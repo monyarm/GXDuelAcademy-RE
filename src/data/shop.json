@@ -1,0 +1,338 @@
+[
+  {
+    "name": "Basic 1-A",
+    "descriptions": [
+      "I recommend this for one of your first purchases.",
+      "\\x81\\xf4Try buying this first!\\x00"
+    ]
+  },
+  {
+    "name": "Basic 1-B",
+    "descriptions": [
+      "I recommend this for one of your first purchases.",
+      "\\x81\\xf4Try buying this first!\\x00"
+    ]
+  },
+  {
+    "name": "Basic 2-A",
+    "descriptions": [
+      "I recommend this for one of your first purchases.",
+      "\\x81\\xf4Try buying this first!\\x00"
+    ]
+  },
+  {
+    "name": "Basic 2-B",
+    "descriptions": [
+      "I recommend this for one of your first purchases.",
+      "\\x81\\xf4Try buying this first!\\x00"
+    ]
+  },
+  {
+    "name": "Basic 3-A",
+    "descriptions": [
+      "This contains many easy-to-use cards.",
+      "\\x81\\xf4I think this has a lot of helpful cards.\\x00"
+    ]
+  },
+  {
+    "name": "Basic 3-B",
+    "descriptions": [
+      "This contains many easy-to-use cards.",
+      "\\x81\\xf4I think this has a lot of helpful cards.\\x00"
+    ]
+  },
+  {
+    "name": "Basic 4-A",
+    "descriptions": [
+      "This contains many easy-to-use cards.",
+      "\\x81\\xf4I think this has a lot of helpful cards.\\x00"
+    ]
+  },
+  {
+    "name": "Basic 4-B",
+    "descriptions": [
+      "This contains many easy-to-use cards.",
+      "\\x81\\xf4I think this has a lot of helpful cards.\\x00"
+    ]
+  },
+  {
+    "name": "Basic 1-C",
+    "descriptions": [
+      "This contains many easy-to-use cards.",
+      "\\x81\\xf4I think this has a lot of helpful cards.\\x00"
+    ]
+  },
+  {
+    "name": "Basic 2-C",
+    "descriptions": [
+      "This contains many easy-to-use cards.",
+      "\\x81\\xf4I think this has a lot of helpful cards.\\x00"
+    ]
+  },
+  {
+    "name": "Basic 3-C",
+    "descriptions": [
+      "This contains many easy-to-use cards.",
+      "\\x81\\xf4I think this has a lot of helpful cards.\\x00"
+    ]
+  },
+  {
+    "name": "Basic 4-C",
+    "descriptions": [
+      "This contains many easy-to-use cards.",
+      "\\x81\\xf4I think this has a lot of helpful cards.\\x00"
+    ]
+  },
+  {
+    "name": "Effect Monsters",
+    "descriptions": [
+      "This pack has lots of Effect Monsters!#kBy the way, what's an Effect Monster?",
+      "\\x81\\xf4Get this pack if you want Effect Monster Cards."
+    ]
+  },
+  {
+    "name": "Various Fields\\x00",
+    "descriptions": [
+      "I heard this one has Field Spell Cards.",
+      "\\x81\\xf4Get this pack if you want Field Spell Cards.\\x00"
+    ]
+  },
+  {
+    "name": "Equipments\\x00",
+    "descriptions": [
+      "This pack contains Equip Spell Cards.",
+      "\\x81\\xf4Get this pack if you want Equip Spell Cards.\\x00"
+    ]
+  },
+  {
+    "name": "Fusions",
+    "descriptions": [
+      "This pack's for you if you want to fuse.\\x00",
+      "\\x81\\xf4Get this pack if you want Fusion Monster Cards."
+    ]
+  },
+  {
+    "name": "Rituals",
+    "descriptions": [
+      "If you like Ritual Monsters, this one's for you!\\x00",
+      "\\x81\\xf4Get this pack if you want Ritual Monster Cards."
+    ]
+  },
+  {
+    "name": "Continuous Effects\\x00",
+    "descriptions": [
+      "If I remember correctly, this pack only has Continuous Spells and Traps.\\x00",
+      "\\x81\\xf4Get this pack if you want Continuous Spell and Trap Cards.\\x00"
+    ]
+  },
+  {
+    "name": "Spell Collection 1\\x00",
+    "descriptions": [
+      "Lots and lots of Spell Cards are in this one!",
+      "\\x81\\xf4Get this pack if you want Spell Cards.\\x00"
+    ]
+  },
+  {
+    "name": "Spell Collection 2\\x00",
+    "descriptions": [
+      "Lots and lots of Spell Cards are in this one!",
+      "\\x81\\xf4Get this pack if you want Spell Cards.\\x00"
+    ]
+  },
+  {
+    "name": "Trap Collection 1",
+    "descriptions": [
+      "This pack will help you collect Trap Cards!",
+      "\\x81\\xf4Get this pack if you want Trap Cards."
+    ]
+  },
+  {
+    "name": "Trap Collection 2",
+    "descriptions": [
+      "This pack will help you collect Trap Cards!",
+      "\\x81\\xf4Get this pack if you want Trap Cards."
+    ]
+  },
+  {
+    "name": "Expert I\\x00",
+    "descriptions": [
+      "This pack is for advanced duelists. #n Are you sure you can use these cards?\\x00",
+      "\\x81\\xf4I think this pack is for advanced players.\\x00"
+    ]
+  },
+  {
+    "name": "Expert II",
+    "descriptions": [
+      "This pack is for advanced duelists. #n Are you sure you can use these cards?\\x00",
+      "\\x81\\xf4I think this pack is for advanced players.\\x00"
+    ]
+  },
+  {
+    "name": "Expert III\\x00",
+    "descriptions": [
+      "This pack is for advanced duelists. #n Are you sure you can use these cards?\\x00",
+      "\\x81\\xf4I think this pack is for advanced players.\\x00"
+    ]
+  },
+  {
+    "name": "Expert IV",
+    "descriptions": [
+      "This pack is for advanced duelists. #n Are you sure you can use these cards?\\x00",
+      "\\x81\\xf4I think this pack is for advanced players.\\x00"
+    ]
+  },
+  {
+    "name": "Power Destructions.",
+    "descriptions": [
+      "This pack is filled with powerful monsters!  #n But umm, how do you summon monsters?\\x00",
+      "No message\\x00"
+    ]
+  },
+  {
+    "name": "Effect Monsters Special",
+    "descriptions": [
+      "Let me see\\x81c #n It says Toon, Spirit and Union on the pack.",
+      "No message\\x00"
+    ]
+  },
+  {
+    "name": "Master Fusions\\x00",
+    "descriptions": [
+      "This contains powerful Fusion Monster Cards!\\x00",
+      "No message\\x00"
+    ]
+  },
+  {
+    "name": "Spell Special 1",
+    "descriptions": [
+      "This has Spell Cards for advanced players.\\x00",
+      "No message\\x00"
+    ]
+  },
+  {
+    "name": "Spell Special 2",
+    "descriptions": [
+      "This has Spell Cards for advanced players.\\x00",
+      "No message\\x00"
+    ]
+  },
+  {
+    "name": "Trap Special 1\\x00",
+    "descriptions": [
+      "This has Trap Cards for advanced players.",
+      "No message\\x00"
+    ]
+  },
+  {
+    "name": "Trap Special 2\\x00",
+    "descriptions": [
+      "This has Trap Cards for advanced players.",
+      "No message\\x00"
+    ]
+  },
+  {
+    "name": "The HERO\\x00",
+    "descriptions": [
+      "No message\\x00",
+      "\\x81\\xf4This pack contains $p01's cards!\\x00"
+    ]
+  },
+  {
+    "name": "Live Vehicles",
+    "descriptions": [
+      "No message\\x00",
+      "\\x81\\xf4This pack contains $p02's cards!\\x00"
+    ]
+  },
+  {
+    "name": "Residents of the Sea\\x00",
+    "descriptions": [
+      "No message\\x00",
+      "\\x81\\xf4I recommend this pack if you want to construct a Sea Deck.\\x00"
+    ]
+  },
+  {
+    "name": "Fairy Dance",
+    "descriptions": [
+      "No message\\x00",
+      "\\x81\\xf4I recommend this pack if you want to construct a Fairy Deck.\\x00"
+    ]
+  },
+  {
+    "name": "Insect's nest",
+    "descriptions": [
+      "No message\\x00",
+      "\\x81\\xf4I recommend this pack if you want to construct an Insect Deck.\\x00"
+    ]
+  },
+  {
+    "name": "Dragons in flight",
+    "descriptions": [
+      "No message\\x00",
+      "\\x81\\xf4I recommend this pack if you want to construct a Dragon Deck."
+    ]
+  },
+  {
+    "name": "Beasts in fight",
+    "descriptions": [
+      "No message\\x00",
+      "\\x81\\xf4This pack has tons of Beast and Beast-Warrior monsters."
+    ]
+  },
+  {
+    "name": "Be Quick\\x00",
+    "descriptions": [
+      "No message\\x00",
+      "\\x81\\xf4This pack is for impatient duelists!\\x00"
+    ]
+  },
+  {
+    "name": "Special Ways\\x00",
+    "descriptions": [
+      "No message\\x00",
+      "\\x81\\xf4Get this pack if you like dueling in unusual ways!\\x00"
+    ]
+  },
+  {
+    "name": "Invitation to the Dark\\x00",
+    "descriptions": [
+      "No message\\x00",
+      "\\x81\\xf4I recommend this pack if you want to construct a Dark Deck."
+    ]
+  },
+  {
+    "name": "Pyrogen",
+    "descriptions": [
+      "No message\\x00",
+      "\\x81\\xf4I recommend this pack if you want to construct a Pyro Deck."
+    ]
+  },
+  {
+    "name": "The Warriors\\x00",
+    "descriptions": [
+      "No message\\x00",
+      "\\x81\\xf4I recommend this pack if you want to construct a Warrior Deck.\\x00"
+    ]
+  },
+  {
+    "name": "The Machines\\x00",
+    "descriptions": [
+      "No message\\x00",
+      "\\x81\\xf4I recommend this pack if you want to construct a Machine Deck.\\x00"
+    ]
+  },
+  {
+    "name": "Spellcaster's Dance",
+    "descriptions": [
+      "No message\\x00",
+      "\\x81\\xf4I recommend this pack if you want to construct a Spellcaster Deck.\\x00"
+    ]
+  },
+  {
+    "name": "Dorothy's Gift\\x00",
+    "descriptions": [
+      "Why don't you come over here.  Hee hee hee.",
+      "No message"
+    ]
+  }
+]

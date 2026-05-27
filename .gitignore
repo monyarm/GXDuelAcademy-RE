@@ -1,0 +1,23 @@
+*.gba
+*.sav
+rom.s
+tmp
+*.4bpp
+src/data/bin
+RE
+tools/bytetoascii
+tools/gba_dumper
+tools/gbagfx
+tools/NamelessSpriteEd
+tools/rgb2gba
+tools/Tile Molester
+tools/palsuite4.exe
+tools/unLZ-GBA.exe
+tools/crystaltile2
+tools/GBA Explorer-win32-x64
+tools/GBA Graphics Editor
+tools/NLZ-GBA
+tools/SuperFamiconv
+tools/YYCHR
+tools/GBAC.exe
+tools/vgmtoolbox
