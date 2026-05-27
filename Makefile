@@ -5,7 +5,7 @@ CC := arm-none-eabi-gcc  # For preprocessing
 LD := arm-none-eabi-ld
 OBJCOPY := arm-none-eabi-objcopy
 FORMAT_CARDS := tools/format_cards.py
-FORMAT_SHOP := tools/format_shop.py
+FORMAT_SHOP  := tools/format_shop.py
 PNGTOBIN := tools/pngtobin.nim
 
 # Files
@@ -27,9 +27,11 @@ ASM_FILES += $(wildcard $(ASM_DIR)/*.inc)
 BIN_FILES := $(wildcard $(BIN_DIR)/*.bin)
 PNG_FILES := $(wildcard $(PNG_DIR)/**/*.png)
 PAL_FILES := $(wildcard $(PNG_DIR)/**/*.pal)
-CARD_JSON := $(DATA_DIR)/card.json
-CARD_DATA := $(wildcard $(DATA_DIR)/bin/card/*/*.bin)
-SHOP_JSON := $(DATA_DIR)/shop.json
+CARD_JSON    := $(DATA_DIR)/card.json
+GENERATED_ASM_DIR := tmp/generated
+CARD_NAMES_S := $(GENERATED_ASM_DIR)/card_names.S
+CARD_DESCS_S := $(GENERATED_ASM_DIR)/card_descriptions.S
+SHOP_JSON    := $(DATA_DIR)/shop.json
 SHOP_DATA := $(DATA_DIR)/bin/shop_items.bin
 
 4BPP_FILES := $(patsubst $(PNG_DIR)/%.png, $(PNG_DIR)/%.4bpp, $(PNG_FILES))
@@ -63,14 +65,15 @@ $(DISASM_ASM): $(ORIG_ROM)
 
 reassemble: $(OUT_ROM)
 
-$(CARD_DATA): $(CARD_JSON) $(FORMAT_CARDS)
+$(CARD_NAMES_S) $(CARD_DESCS_S): $(CARD_JSON) $(FORMAT_CARDS)
+	@mkdir -p $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_CARDS)
 
 $(SHOP_DATA): $(SHOP_JSON) $(FORMAT_SHOP)
 	python3 $(FORMAT_SHOP)
 
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(BIN_FILES) $(CARD_DATA) $(SHOP_DATA) $(4BPP_FILES) $(GBAPAL_FILES) $(LINKER_SCRIPT)
-	$(AS) -march=armv4t -mcpu=arm7tdmi -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(PNG_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_DESCS_S) $(SHOP_DATA) $(4BPP_FILES) $(GBAPAL_FILES) $(LINKER_SCRIPT)
+	$(AS) -march=armv4t -mcpu=arm7tdmi -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(PNG_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR) -I $(ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
 	$(OBJCOPY) -O binary tmp/temp.elf $@
 	rm tmp/temp.o tmp/temp.elf

@@ -21,3 +21,4 @@ tools/SuperFamiconv
 tools/YYCHR
 tools/GBAC.exe
 tools/vgmtoolbox
+tools/__pycache__
