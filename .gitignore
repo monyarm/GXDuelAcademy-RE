@@ -22,3 +22,5 @@ tools/YYCHR
 tools/GBAC.exe
 tools/vgmtoolbox
 tools/__pycache__
+*.log
+.vscode/

@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+import sys
+import re
+
+header_commands = []
+
+def replace_sjis(match):
+    # Extract the text inside the quotes
+    text = match.group(1)
+    text = text.replace('\\"', '"')  # Unescape double quotes
+    # Convert escape sequences to bytes directly
+    sjis_bytes = bytearray()
+    i = 0
+    while i < len(text):
+        if text[i] == '\\' and i + 1 < len(text):
+            if text[i + 1] == 'x' and i + 3 < len(text):
+                try:
+                    # Parse hex escape sequence directly to byte
+                    hex_str = text[i+2:i+4]
+                    sjis_bytes.append(int(hex_str, 16))
+                    i += 4
+                    continue
+                except ValueError:
+                    pass
+        # Encode regular characters to Shift-JIS
+        sjis_bytes.extend(text[i].encode('shift_jis', errors='replace'))
+        i += 1
+    # Build hex string list, plus null terminator
+    hex_list = [f"0x{b:02x}" for b in sjis_bytes] + ["0x00"]
+    return f".byte {', '.join(hex_list)}\n    .balign 2"
+
+def fix_cmd(match):
+    cmd = match.group(1)
+    args = match.group(2).replace(' ', ',')  # Escape quotes in the argument
+    return f"{cmd}(\"{args}\")"
+
+def c_snippet(match):
+    arg = match.group(1)
+    return f".include \"original_code/{arg}.s\""
+
+
+if __name__ == "__main__":
+    # Read the full assembly file from standard input
+    content = sys.stdin.read()
+    # Match pattern: sjis "anything" (ignore escaped quotes)
+    updated_content = re.sub(r'.sjis\s+"((?:[^"\\]|\\.)*)"', replace_sjis, content)
+    for cmd in header_commands:
+        updated_content = re.sub(rf'\.({cmd})\s+\"(.*)\"', fix_cmd, updated_content)
+    updated_content = re.sub(r'\.c_snippet\s+"(.*)"', c_snippet, updated_content)
+    updated_content = re.sub(r'\.asciz\s+"(.*)"', lambda m: f'.asciz "{m.group(1)}"\n    .balign 2', updated_content)
+    # Output the modified code to standard out
+    sys.stdout.write(updated_content)

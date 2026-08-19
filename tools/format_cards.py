@@ -67,6 +67,7 @@ def write_names(cards: list, path: str) -> None:
             f.write(f'{slug}:\n')
             f.write(f'    .asciz "{card["name"]}"\n')
             f.write('    .balign 2\n')
+        f.write('    .balign 8\n')
         f.write('card_name_offsets:\n')
         for slug in slugs:
             f.write(f'    .word {slug} - card_names\n')
@@ -82,8 +83,9 @@ def write_descriptions(cards: list, path: str) -> None:
             f.write(f'{slug}:\n')
             f.write(f'    .asciz "{card["description"]}"\n')
             f.write('    .balign 2\n')
+        f.write('    .balign 8\n')
         f.write('card_desc_offsets:\n')
-        f.write('    .word 0\n')          # dummy entry [0]
+        # f.write('    .word 0\n')          # dummy entry [0]
         for slug in slugs:
             f.write(f'    .word {slug} - card_descriptions\n')
 
