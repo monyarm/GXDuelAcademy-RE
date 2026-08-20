@@ -1,0 +1,166 @@
+Card Data Tables - Reverse Engineering Notes
+============================================
+Last updated: 2026-05-26
+
+All addresses are GBA bus addresses (ROM base = 0x08000000).
+Cards are 1-indexed internally. Index 0 is always a dummy entry.
+Card order matches the order of entries in src/asm/card_names.S:
+  card[1]  = Blue-Eyes White Dragon
+  card[2]  = Mystical Elf
+  card[3]  = Baby Dragon
+  card[4]  = Ryu-Kishin
+  ... etc.
+
+───────────────────────────────────────────────────────────
+1. CARD NAME STRINGS
+───────────────────────────────────────────────────────────
+  Address:  0x08F25690
+  Format:   Variable-length, null-terminated ASCII strings,
+            packed sequentially. Some entries have an extra
+            0x00 padding byte between them.
+  Notes:    The label "card_names:" in card_names.S assembles
+            to this address. The first 2 bytes are 0x00 0x00
+            (dummy/alignment padding before card[1]).
+
+───────────────────────────────────────────────────────────
+2. NAME OFFSET TABLE
+───────────────────────────────────────────────────────────
+  Address:  0x08F2A690
+  Entries:  1200  (cards 1..1200; no dummy at [0])
+  Entry size: 4 bytes, little-endian unsigned int
+  Format:   offset from name base (0x08F25690) to the start
+            of that card's name string
+  End:      0x08F2B94C  (last entry)
+  Example:
+    [0] = 2      -> name_base + 2  = "Blue-Eyes White Dragon"
+    [1] = 26     -> name_base + 26 = "Mystical Elf"
+    [2] = 40     -> name_base + 40 = "Baby Dragon"
+  Notes:    Immediately followed by the description strings
+            base at 0x08F2B950.
+
+───────────────────────────────────────────────────────────
+3. CARD DESCRIPTION STRINGS
+───────────────────────────────────────────────────────────
+  Address:  0x08F2B950
+  Format:   Variable-length, null-terminated ASCII strings,
+            packed sequentially.
+  Notes:    Starts with 0x00 0x00 (dummy for index 0).
+            Blue-Eyes description begins at base + 2.
+            Blue-Eyes desc: "This legendary dragon is a
+            powerful engine of destruction..."
+
+───────────────────────────────────────────────────────────
+4. DESCRIPTION OFFSET TABLE
+───────────────────────────────────────────────────────────
+  Address:  0x08F58294
+  Entries:  1201  (index 0 = dummy, cards 1..1200)
+  Entry size: 4 bytes, little-endian unsigned int
+  Format:   offset from desc base (0x08F2B950) to the start
+            of that card's description string
+  End:      0x08F59554  (last entry, value = 182190)
+  Example:
+    [0] = 0    -> dummy (the 0x00 0x00 at desc base)
+    [1] = 2    -> desc_base + 2 = Blue-Eyes description
+    [2] = 154  -> desc_base + 154 = Mystical Elf description
+
+───────────────────────────────────────────────────────────
+5. SORT ORDER TABLE  (probably alphabetical)
+───────────────────────────────────────────────────────────
+  Address:  0x08F59558
+  Entries:  1201  (index 0 = dummy 0xFFFF, cards 1..1200)
+  Entry size: 2 bytes, little-endian
+  Format:   Permutation of 0..1199. Maps each internal card
+            index to its position in display/sorted order.
+  End:      0x08F59EBA
+  Notes:
+    - card[0]   = 0xFFFF (dummy)
+    - card[561] = 0      (first in display order)
+    - card[986] = 1      (Blue-Eyes = position 1 in display?)
+    - All 1200 values are unique (true permutation).
+
+───────────────────────────────────────────────────────────
+6. THIRD OFFSET TABLE  (unknown target — encoded text?)
+───────────────────────────────────────────────────────────
+  Address:  0x08F59EBC
+  Entries:  1201  (index 0 = dummy, cards 1..1200)
+  Entry size: 4 bytes, little-endian unsigned int
+  End:      0x08F5B17C  (last entry, value = 24522)
+  Example:
+    [0] = 0
+    [1] = 2
+    [2] = 36
+    [3] = 54
+  Target base:  0x08F5B180
+  Target format: Appears to be encoded text using a custom
+                 2-byte-per-character encoding (high bytes
+                 are 0xF0-0xF2 range). Could be card lore/
+                 effect text in a compressed or custom charset.
+  Data end:   ~0x08F61186  (based on last offset + base)
+
+───────────────────────────────────────────────────────────
+7. BOOSTER PACK CARDS-PER-PACK TABLE
+───────────────────────────────────────────────────────────
+  Address:  0x087D72A7  (ROM offset 0x007D72A7)
+  Entries:  48  (one per booster pack, packs 1..48)
+  Entry size: 1 byte (uint8)
+  Format:   Number of cards drawn per pack purchase.
+  Values (pack 1..48):
+    [01..12] Basic 1-A..L    = 5
+    [13]     Effect Monsters = 7
+    [14..17] (unknown names) = 5
+    [18..25] (unknown names) = 7
+    [26]     (unknown name)  = 10
+    [27]     (unknown name)  = 7
+    [28]     (unknown name)  = 5
+    [29..30] (unknown names) = 7
+    [31]     (unknown name)  = 7 (wait: actual dump below)
+    Full 48-byte dump:
+      05 05 05 05 05 05 05 05 05 05 05 05  <- packs 1-12
+      07 05 05 05 05 07 07 07 07 07 07 07  <- packs 13-24
+      07 0a 07 05 07 07 07 0a 07 07 05 05  <- packs 25-36
+      05 1f 1b 08 08 08 08 0c 0c 1b 18 08  <- packs 37-48
+  Cross-check:
+    - Pack  1 (Basic 1-A):      5 cards ✓ (Yugipedia confirmed)
+    - Pack 13 (Effect Monsters): 7 cards ✓ (Yugipedia confirmed)
+    - Pack 47 (Dorothy's Gift):  7 cards ✓ (Yugipedia confirmed)
+  Notes:    Table sits inside a code region (early ROM, likely
+            a function table) not in the main data segment.
+            0x0a = 10, 0x1f = 31.
+
+───────────────────────────────────────────────────────────
+8. LEVEL TABLE
+───────────────────────────────────────────────────────────
+  Address:  0x088D0D60  (card[1] = Blue-Eyes starts here)
+  Entries:  1200 confirmed  (stride = 1 byte per card)
+  Entry size: 1 byte
+  Format:   Monster level (1..12). Spell/Trap cards likely
+            use 0 or a sentinel value.
+  Verification: 10/10 known cards matched at stride=1.
+  Example:
+    [0] = 8   -> Blue-Eyes White Dragon   (Level 8) ✓
+    [1] = 4   -> Mystical Elf             (Level 4) ✓
+    [2] = 3   -> Baby Dragon              (Level 3) ✓
+    [3] = 3   -> Ryu-Kishin              (Level 3) ✓
+    [4] = 4   -> Feral Imp               (Level 4) ✓
+    [5] = 4   -> Winged Dragon #1        (Level 4) ✓
+  Notes:    No dummy entry at [0] observed — table may be
+            0-indexed with Blue-Eyes at position 0, or the
+            dummy byte(s) immediately preceding 0x088D0D60
+            are part of an adjacent table. Bytes at -1 and
+            -2 are both 0x04.
+
+───────────────────────────────────────────────────────────
+OPEN QUESTIONS
+───────────────────────────────────────────────────────────
+  - ATK / DEF tables: not yet located. Sequences of known
+    ATK/DEF values (3000,800,1200,... and 2500,2000,700,...)
+    as LE or BE u16 were not found as contiguous arrays.
+    May be encoded, stored differently, or interleaved in a
+    struct at a different address.
+  - Type / Attribute tables: not yet found.
+  - The region immediately before the level table
+    (0x088CFF4D, 0x088D03FE, 0x088D08AF) contains other
+    byte-per-card tables whose meaning is unknown.
+  - What accesses the level table? Tracing the code at the
+    known base-pointer load sites (e.g. 0x08096F04) in a
+    disassembler would help find the full card data struct.

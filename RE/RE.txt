@@ -1,0 +1,10 @@
+Own Life Points 02022250
+Opponents Life Points 02024d58
+
+Win Count 02004cf0 [2byte LE]
+Loss Count 02004cf2 [2byte LE]
+Tie Count 02004cf4
+Day of the Month 03007dd6
+Weekday 02003844
+
+

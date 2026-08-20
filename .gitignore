@@ -4,7 +4,6 @@ rom.s
 tmp
 *.4bpp
 src/data/bin
-RE
 tools/bytetoascii
 tools/gba_dumper
 tools/gbagfx
@@ -24,3 +23,4 @@ tools/vgmtoolbox
 tools/__pycache__
 *.log
 .vscode/
+.codegraph/
