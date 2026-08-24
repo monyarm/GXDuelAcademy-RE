@@ -1,4 +1,5 @@
-SHELL:=/bin/bash -O globstar
+# Resolve bash from PATH (NixOS has no /bin/bash).
+SHELL:=$(shell command -v bash || echo /bin/bash) -O globstar
 # Tools
 AS := arm-none-eabi-as
 CC := arm-none-eabi-gcc  # For preprocessing
@@ -33,6 +34,7 @@ CARD_JSON    := $(DATA_DIR)/card.json
 GENERATED_ASM_DIR := tmp/generated
 CARD_NAMES_S := $(GENERATED_ASM_DIR)/card_names.S
 CARD_DESCS_S := $(GENERATED_ASM_DIR)/card_descriptions.S
+CARD_STATS_S := $(GENERATED_ASM_DIR)/card_stats.S
 SHOP_JSON       := $(DATA_DIR)/shop.json
 SHOP_STRINGS_S  := $(GENERATED_ASM_DIR)/shop_strings.S
 
@@ -87,14 +89,14 @@ $(DISASM_ASM): $(ORIG_ROM)
 
 reassemble: $(OUT_ROM)
 
-$(CARD_NAMES_S) $(CARD_DESCS_S): $(CARD_JSON) $(FORMAT_CARDS)
+$(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S): $(CARD_JSON) $(FORMAT_CARDS)
 	@mkdir -p $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_CARDS)
 
 $(SHOP_STRINGS_S): $(SHOP_JSON) $(FORMAT_SHOP)
 	@mkdir -p $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_SHOP)
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_DESCS_S) $(SHOP_STRINGS_S) $(SNIPPET_S_FILES) $(4BPP_FILES) $(GBAPAL_FILES) $(LINKER_SCRIPT)
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(SHOP_STRINGS_S) $(SNIPPET_S_FILES) $(4BPP_FILES) $(GBAPAL_FILES) $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(PNG_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
 	$(OBJCOPY) -O binary tmp/temp.elf $@
