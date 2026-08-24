@@ -12,6 +12,73 @@ The target is a 32 MiB ROM. The comparison games are mostly older 16 MiB
 releases, while Ultimate Masters is 32 MiB. Addresses must therefore be treated
 as per-ROM locations, never copied directly.
 
+## Corpus Collected Before Matching
+
+All comparison material is saved under `RE/PreviousGames/`. Matching work is
+deliberately deferred until this corpus is available.
+
+### Data Crystal
+
+Saved HTML pages and source URLs are in `RE/PreviousGames/datacrystal/` and
+`RE/PreviousGames/datacrystal/SOURCES.md`. HTML was saved because Data Crystal
+returned HTTP 403 for `action=raw` requests.
+
+- The Sacred Cards: main page, ROM map, RAM map, Notes
+- Reshef of Destruction: main page, ROM map, RAM map, Notes, CPU data, CPU decks, CPU drops
+- Worldwide Edition: Stairway to the Destined Duel: main page, ROM map, RAM map, Notes
+- Ultimate Masters: World Championship Tournament 2006: main page, ROM map, RAM map, Notes, TBL
+- Duel Monsters 6: Expert 2: main page, ROM map, RAM map
+- The Eternal Duelist Soul: main page, ROM map, RAM map, Notes
+
+No Data Crystal pages were found for World Championship Tournament 2004, 7
+Trials to Glory, Day of the Duelist, Duel Monsters GX, or GX Duel Academy.
+
+### Forum
+
+The PokéCommunity thread [Yu-Gi-Oh! Game Boy ROM Hacking](https://www.pokecommunity.com/threads/yu-gi-oh-game-boy-rom-hacking.527990/)
+is saved at `RE/PreviousGames/forums/pokecommunity-yu-gi-oh-game-boy-rom-hacking.html`.
+Its claims about Reshef, Ultimate Masters, HMA TOMLs, and Eternal Duelist Soul
+work are leads only and require ROM verification.
+
+### Research repositories
+
+Repositories are cloned under `RE/PreviousGames/repos/`; URLs and pinned commits
+are recorded in `RE/PreviousGames/repos/SOURCES.md`.
+
+- [testyourmine/ygowct06](https://github.com/testyourmine/ygowct06) at `5d6ef0c60639fc20cdbb158c3db6da5b2364b42f`: Ultimate Masters disassembly, card data, constants
+- [papielguapo/ygodm8](https://github.com/papielguapo/ygodm8) at `62b6d706ea04e225e308fc098be78269633249a0`: Reshef decompilation and `CardInfo` definitions
+- [coolstuffinc/yugiohgx-da](https://github.com/coolstuffinc/yugiohgx-da) at `4c594e5361d719b098fa842496aa2d0cfa66c23f`: independent RE of this exact GX USA ROM
+- [ryosbsk/yugioh-card-search](https://github.com/ryosbsk/yugioh-card-search) at `b123ab42def46b723052966ea5d3dfaa53e16e29`: Expert 2006 card data
+
+`yugiohgx-da` is a reference, not a source to copy into this repository. Use
+its findings later, credit them in `README.md`, and keep the commit pinned so
+future upstream discoveries are visible as diffs. Do not duplicate research
+already completed there.
+
+### Reference ROMs
+
+Reference ROMs are saved under ignored directory `RE/PreviousGames/ref_roms/`;
+their source is not linked or redistributed here (obtain and verify them
+independently). SHA-1 values:
+
+- Sacred Cards USA: `a06735f9c3d10be9339657026981aef77af34b27`
+- Reshef English: `dad3aa7dd470c9b475236fed2ea867b04ab1b089`
+- Worldwide Edition USA: `53d4ae06d1b605f8925c53d6c585478d73ff55c0`
+- Ultimate Masters multilingual: `9689337d6aac1ce9699ab60aac73fc2cfdccad9b`
+- Duel Monsters 6 Expert 2 Japanese: `e5ee6fb7a6a4eb0e33197549fd30f8fe402b595f`
+- Eternal Duelist Soul English: `e092d4d30f79c9f458790af9942cfd796716cfcd`
+- GX Mezase Duel King Japanese: `ed6d8a33599ef5bfc27b54830116316acc811018`
+
+The GX USA dump used for comparison matches project `original.gba` by md5
+`f62c47cbe08e1e3bcfcf9f1b84841a76`; it is not duplicated in `ref_roms/`.
+
+### Source credit rule
+
+Every external source actually used in analysis must be added to the Sources
+section of the root `README.md`, with URL and repository commit or page
+revision where applicable. Corpus provenance manifests remain under
+`RE/PreviousGames/`.
+
 ## Evidence Collected
 
 Related pages reviewed:
@@ -98,6 +165,16 @@ multiple literal/table references, or a matching caller/callee relationship.
 
 ### 3. Locate GX card tables from known anchors
 
+- Treat `src/data/card.json` as the authoritative GX card list and ordering.
+  Other games' card lists may provide statistics or a name/passcode crosswalk,
+  but must never supply GX indexes.
+- Test documented layouts separately: Worldwide Edition's packed word, Reshef's
+  separate arrays and RAM card format, Sacred Cards' documented card arrays,
+  Ultimate Masters/DM6 ID conversion tables, and WCT06's fixed card record.
+- Test complete chunks, partial field chunks, masked packed words, endian/stride
+  variations, and single-card candidates. A failed full-blob search is not a
+  failed format match.
+
 - Verify all existing name/description bases and offset-table lengths against
   the ROM bytes.
 - Trace code references to the level table at `0x088D0D60`.
@@ -114,6 +191,12 @@ multiple literal/table references, or a matching caller/callee relationship.
   ATK/DEF bit fields through the card display and duel routines.
 
 ### 4. Match code by normalized structure
+
+Function matching starts only after importing function names and analysis
+metadata from the pinned `yugiohgx-da` repository. That repository is an
+independent analysis of the same ROM; use its names and findings as references,
+credit it, and compare future pinned-commit diffs instead of duplicating its
+research.
 
 For every candidate GX function:
 

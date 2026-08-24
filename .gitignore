@@ -24,3 +24,5 @@ tools/__pycache__
 *.log
 .vscode/
 .codegraph/
+RE/PreviousGames/ref_roms/
+RE/PreviousGames/repos/
