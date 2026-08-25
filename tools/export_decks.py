@@ -45,23 +45,44 @@ TERMINATOR_META = 0x0101
 # Story deck identities established by matching against the GameFAQs
 # "Character Deck List FAQ" (see RE/research/decks.md).  Suffix _2 marks a
 # second variant whose exact in-game trigger is not yet traced.
-# Story table entry k (file 0x17E1294 + k*12, k = roster_id - 5).
-# Identities: FAQ deck matching + JP name table at 0x17F468C (see docs).
-STORY_NAMES = [
-    'jaden', 'syrus', 'chumley', 'bastion', 'alexis', 'chazz', 'zane',
-    'crowler', 'banner', 'fontaine', 'sartyr', 'jasmine', 'mindy', 'brier',
-    'beauregard', 'dmitri', 'damon', 'torrey', 'blair', 'blair_disguise',
-    'gerard', 'psycho_torrey', 'lackey_a', 'lackey_b', 'shadow_duelist',
-    'beauregard_dummy',     # deck of unused NPC slot 'dummy26'
-]
+# Story table entry k sits at file 0x17E1294 + k*12, where k = id - 5 and
+# id is the characters.json roster slot: the decks are stored in roster
+# order, so file names come straight from each entry's EN name (generic
+# name when the slot has none).  Extra decks are addressed the same way
+# via their descriptor roster slots.
+import re as _re
 
-# Extra named decks referenced by standalone {ptr,count,zero} descriptors
-# (not part of the 26-entry story table); identities FAQ-verified.
+
+def _slug(text):
+    return _re.sub(r'[^a-z0-9]+', '_', text.lower()).strip('_')
+
+
+ROSTER_JSON = os.path.join(BASE, 'src', 'data', 'characters.json')
+with open(ROSTER_JSON, encoding='utf-8') as _f:
+    ROSTER = json.load(_f)
+if isinstance(ROSTER, dict):
+    ROSTER = ROSTER.get('characters', ROSTER)
+
+
+_slug_counts = {}
+
+
+def roster_slug(cid):
+    idx = cid - 5
+    en = ROSTER[idx].get('en') if 0 <= idx < len(ROSTER) else None
+    slug = _slug(en) if en else f'unnamed{idx:02d}'
+    n = _slug_counts.get(slug, 0)
+    _slug_counts[slug] = n + 1
+    return slug if n == 0 else f'{slug}_{n + 1}'
+
+
+STORY_NAMES = [roster_slug(k + 5) for k in range(1, 27)]
+
 EXTRA_STORY = [
-    # (name, list_ptr_bus, descriptor_file_offset)
-    ('sheppard', 0x097E10DC, 0x17E1408),
-    ('pharoah', 0x097E1164, 0x17E142C),
-    ('test_proctor', 0x097E1224, 0x17E1438),
+    # (roster_id, list_ptr_bus, descriptor_file_offset)
+    (36, 0x097E10DC, 0x17E1408),   # Sheppard
+    (39, 0x097E1164, 0x17E142C),   # Pharaoh
+    (40, 0x097E1224, 0x17E1438),   # Test Proctor
 ]
 
 # Event duel decks inside the pre-union region, delimited by literal-pool
@@ -95,7 +116,65 @@ def main():
     os.makedirs(gen_dir, exist_ok=True)
     os.makedirs(story_dir, exist_ok=True)
 
+    # ---- duelist script blobs ----------------------------------------
+    # Compute the free (unclaimed) ranges of the duelist/generic span so
+    # each script blob can be bounded by the next script or region end.
+    script_addrs = []
+    for i in range(CHAR_COUNT):
+        _p1, p2 = struct.unpack_from('<2I', rom, CHAR_TABLE_OFF + i * 8)
+        script_addrs.append(p2 - 0x08000000)
+
+    claimed = []
+    for i in range(CHAR_COUNT):
+        p1, _p2 = struct.unpack_from('<2I', rom, CHAR_TABLE_OFF + i * 8)
+        st = p1 - 0x08000000
+        cp2, cn2, l2p2, l2n2 = struct.unpack_from('<4I', rom, st + 8)
+        claimed.append((st, st + 24))
+        claimed.append((cp2 - 0x08000000, cp2 - 0x08000000 + cn2 * 8))
+        if l2p2:
+            claimed.append((l2p2 - 0x08000000,
+                            l2p2 - 0x08000000 + max(l2n2, 1) * 8))
+    for dd in range(POOL_COUNT):
+        off2 = POOL_TABLE_OFF + dd * 20
+        ptr2 = struct.unpack_from('<I', rom, off2)[0]
+        st2 = ptr2 - 0x08000000
+        cp3, cn3 = struct.unpack_from('<2I', rom, st2 + 8)
+        claimed.append((st2, st2 + 24))
+        claimed.append((cp3 - 0x08000000, cp3 - 0x08000000 + cn3 * 8))
+    claimed.append((POOL_TABLE_OFF, POOL_TABLE_OFF + POOL_COUNT * 20))
+    claimed.sort()
+
+    def free_end(addr):
+        """End of the unclaimed range containing addr."""
+        for a, b in claimed:
+            if b <= addr:
+                continue
+            if a <= addr < b:
+                return addr         # inside a claimed block: no room
+            return a                # next claimed block bounds the range
+        return 0x17EC6F0
+
+    script_bounds = {}
+    sorted_scripts = sorted(set(script_addrs))
+    for n, sa in enumerate(sorted_scripts):
+        nxt = sorted_scripts[n + 1] if n + 1 < len(sorted_scripts) \
+            else free_end(sa)
+        script_bounds[sa] = min(nxt, free_end(sa))
+
+    def script_dump(sa):
+        out = [f'# script-dump {sa:06X}:']
+        o = sa
+        while o < script_bounds[sa]:
+            h0, h1 = struct.unpack_from('<2H', rom, o)
+            out.append(f'# sc {h0:04X} {h1:04X}')
+            o += 4
+        return out
+
     # ---- character decks --------------------------------------------
+    seen = {}
+    for i in range(CHAR_COUNT):
+        _pa, _pb = struct.unpack_from('<2I', rom, CHAR_TABLE_OFF + i * 8)
+        seen[i] = _pb - 0x08000000
     struct_of = {}
     for i in range(CHAR_COUNT):
         p1, _p2 = struct.unpack_from('<2I', rom, CHAR_TABLE_OFF + i * 8)
@@ -117,15 +196,19 @@ def main():
             f'# rom-cards={cp - 0x08000000:06X}',
             f'# unk1={unk_a & 0xFFFF}',
             f'# unk2={unk_b}',
-            f'# script={p2:08X}',
+            f'# rom-script={p2 - 0x08000000:06X}',
             f'# count={cn}',
         ]
         if canonical[i] != i:
             lines.append(f'# duplicate-of: {canonical[i]}')
-        if l2n:
-            payload = rom[l2p - 0x08000000:l2p - 0x08000000 + l2n * 8]
-            lines.append('# list2: ptr=%08X count=%d data=%s'
-                         % (l2p, l2n, payload.hex()))
+        if l2p or l2n:
+            lines.append(f'# rom-list2={l2p - 0x08000000:06X}')
+            lines.append(f'# list2-count={l2n}')
+            for k2 in range(l2n):
+                hw = struct.unpack_from('<4H', rom,
+                                        l2p - 0x08000000 + k2 * 8)
+                lines.append('# ai-param: ' + ' '.join(f'{x:04X}' for x in hw))
+        lines.extend(script_dump(seen[i]))
         lines.append('#main')
 
         cur_tag = None
@@ -144,7 +227,7 @@ def main():
             lines.append(f'# {name}')
             row = f'{ref(h0)} #x={(meta >> 8) & 0xFF:02x}'
             if copies != 1:
-                row += f' #h2={copies}'
+                row += f' #alt={copies}'
             lines.append(row)
 
         with open(os.path.join(char_dir, f'{i:02d}.ydk'), 'w') as f:
@@ -171,10 +254,13 @@ def main():
             f'# tb={t_unkb}',
             f'# count={cn}',
         ]
-        if l2n:
-            payload = rom[l2p - 0x08000000:l2p - 0x08000000 + l2n * 8]
-            lines.append('# list2: ptr=%08X count=%d data=%s'
-                         % (l2p, l2n, payload.hex()))
+        if l2p or l2n:
+            lines.append(f'# rom-list2={l2p - 0x08000000:06X}')
+            lines.append(f'# list2-count={l2n}')
+            for k2 in range(l2n):
+                hw = struct.unpack_from('<4H', rom,
+                                        l2p - 0x08000000 + k2 * 8)
+                lines.append('# ai-param: ' + ' '.join(f'{x:04X}' for x in hw))
         lines.append('#main')
         cur_tag = None
         for k in range(cn):
@@ -190,7 +276,7 @@ def main():
             lines.append(f'# {name}')
             row = f'{ref(h0)} #x={(meta >> 8) & 0xFF:02x}'
             if copies != 1:
-                row += f' #h2={copies}'
+                row += f' #alt={copies}'
             lines.append(row)
 
         with open(os.path.join(gen_dir, f'tier{tier}_pool{d:02d}.ydk'),
@@ -219,7 +305,8 @@ def main():
                                f'{STORY_NAMES[i]}.ydk'), 'w') as f:
             f.write('\n'.join(lines) + '\n')
 
-    for name, list_ptr, desc_off in EXTRA_STORY:
+    for cid, list_ptr, desc_off in EXTRA_STORY:
+        name = roster_slug(cid)
         p, cnt, zero = struct.unpack_from('<3I', rom, desc_off)
         assert p == list_ptr and zero == 0, name
         s2 = p - 0x08000000

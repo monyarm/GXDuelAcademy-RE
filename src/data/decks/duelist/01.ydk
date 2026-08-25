@@ -3,9 +3,26 @@
 # rom-cards=17E4B08
 # unk1=8000
 # unk2=3600
-# script=097E4BE0
+# rom-script=17E4BE0
 # count=13
 # duplicate-of: 0
+# script-dump 17E4BE0:
+# sc 0101 0002
+# sc 52D0 0000
+# sc 0056 0001
+# sc 0000 0000
+# sc 0101 0002
+# sc 52D1 0000
+# sc 0101 0002
+# sc 52D2 0000
+# sc 0101 0002
+# sc 52D3 0000
+# sc 0101 0002
+# sc 52D4 0000
+# sc 0204 0001
+# sc 0000 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 18
 # Blue-Eyes White Dragon

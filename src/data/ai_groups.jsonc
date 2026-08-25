@@ -1,0 +1,7398 @@
+// AI card-group tables next to the story-deck data.
+// Each group is a list of {card, value} pairs; value semantics TBD
+// (count / weight / AI class).  Consumers are code sites (file
+// offsets of literal refs).  Nearby refs 0x17e154c/1558/1564/15f4
+// point at function-pointer tables, not card data: skipped.
+{
+ "groups": {
+  "17DFF1C": {
+   "consumers": [
+    "code@6e308"
+   ],
+   "records": [
+    {
+     "card": "2111707",
+     "name": "XY-Dragon Cannon",
+     "value": 5504
+    },
+    {
+     "card": "65622692",
+     "name": "Y-Dragon Head",
+     "value": 0
+    },
+    {
+     "card": "91998119",
+     "name": "XYZ-Dragon Cannon",
+     "value": 5504
+    },
+    {
+     "card": "65622692",
+     "name": "Y-Dragon Head",
+     "value": 5555
+    },
+    {
+     "card": "99724761",
+     "name": "XZ-Tank Cannon",
+     "value": 5504
+    },
+    {
+     "card": "64500000",
+     "name": "Z-Metal Tank",
+     "value": 0
+    },
+    {
+     "card": "25119460",
+     "name": "YZ-Tank Dragon",
+     "value": 5552
+    },
+    {
+     "card": "64500000",
+     "name": "Z-Metal Tank",
+     "value": 0
+    }
+   ]
+  },
+  "17DFF3C": {
+   "consumers": [
+    "code@6fa2c"
+   ],
+   "records": [
+    {
+     "card": "99785935",
+     "name": "Alpha The Magnet Warrior",
+     "value": 4763
+    },
+    {
+     "card": "11549357",
+     "name": "Gamma The Magnet Warrior",
+     "value": 0
+    }
+   ]
+  },
+  "17DFF44": {
+   "consumers": [
+    "code@6fd70"
+   ],
+   "records": [
+    {
+     "card": "77527210",
+     "name": "Soul of Purity and Light",
+     "value": 257
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "13522325",
+     "name": "Spirit of Flames",
+     "value": 4
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "40916023",
+     "name": "Aqua Spirit",
+     "value": 3
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "76305638",
+     "name": "The Rock Spirit",
+     "value": 5
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "12800777",
+     "name": "Garuda the Wind Spirit",
+     "value": 6
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "74823665",
+     "name": "Inferno",
+     "value": 4
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "218704",
+     "name": "Fenrir",
+     "value": 771
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "47606319",
+     "name": "Gigantes",
+     "value": 5
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "73001017",
+     "name": "Silpheed",
+     "value": 6
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "9596126",
+     "name": "Chaos Sorcerer",
+     "value": 513
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "72989439",
+     "name": "Black Luster Soldier - Envoy of the Beginning",
+     "value": 513
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "82301904",
+     "name": "Chaos Emperor Dragon - Envoy of the End",
+     "value": 513
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "48766543",
+     "name": "Cyber-Tech Alligator",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "17658803",
+     "name": "Luster Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "11091375",
+     "name": "Luster Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "21844576",
+     "name": "Elemental Hero Avian",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "58932615",
+     "name": "Elemental Hero Burstinatrix",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "84327329",
+     "name": "Elemental Hero Clayman",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "20721928",
+     "name": "Elemental Hero Sparkman",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "34124316",
+     "name": "Cyber Jar",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "31553716",
+     "name": "Spear Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "52824910",
+     "name": "Kaiser Glider",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "57116033",
+     "name": "Winged Kuriboh",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "79979666",
+     "name": "Elemental Hero Bubbleman",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "98585345",
+     "name": "Winged Kuriboh LV10",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "99267150",
+     "name": "F.G.D.",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "35809262",
+     "name": "Elemental Hero Flame Wingman",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "61204971",
+     "name": "Elemental Hero Thunder Giant",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "25366484",
+     "name": "Elemental Hero Shining Flare Wingman",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "24094653",
+     "name": "Polymerization",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "56747793",
+     "name": "United We Stand",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "83746708",
+     "name": "Mage Power",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "27967615",
+     "name": "Fusion Weapon",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "74848038",
+     "name": "Monster Reincarnation",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "63035430",
+     "name": "Skyscraper",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "25573054",
+     "name": "Transcendent Wings",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "45906428",
+     "name": "Miracle Fusion",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "71490127",
+     "name": "Dragon's Mirror",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "14315573",
+     "name": "Negate Attack",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "21597117",
+     "name": "A Hero Emerges",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "22020907",
+     "name": "Hero Signal",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "8715625",
+     "name": "Bokoichi the Freightening Car",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "34100324",
+     "name": "Harpie Girl",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "45945685",
+     "name": "Cycroid",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "14148099",
+     "name": "Big Core",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "87621407",
+     "name": "Dekoichi the Battlechanted Locomotive",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "13026402",
+     "name": "A-Team: Trap Disposal Unit",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "71930383",
+     "name": "Patroid",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "18325492",
+     "name": "Gyroid",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "44729197",
+     "name": "Steamroid",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "71218746",
+     "name": "Drillroid",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "7602840",
+     "name": "UFOroid",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "61204971",
+     "name": "Elemental Hero Thunder Giant",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5368615",
+     "name": "Steam Gyroid",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "65169794",
+     "name": "Black Pendant",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "24094653",
+     "name": "Polymerization",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "26902560",
+     "name": "Fusion Sage",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5318639",
+     "name": "Mystical Space Typhoon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "23171610",
+     "name": "Limiter Removal",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "33550694",
+     "name": "Fusion Gate",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "30683373",
+     "name": "Shield Crash",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "27967615",
+     "name": "Fusion Weapon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "14315573",
+     "name": "Negate Attack",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "98818516",
+     "name": "Frenzied Panda",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "42129512",
+     "name": "Big Koala",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "22567609",
+     "name": "Nimble Momonga",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "69579761",
+     "name": "Des Koala",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "9817927",
+     "name": "Gyaku-Gire Panda",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "78613627",
+     "name": "Des Kangaroo",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "60102563",
+     "name": "Maji-Gire Panda",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "95789089",
+     "name": "Kangaroo Champ",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "22873798",
+     "name": "Hyena",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "9637706",
+     "name": "Des Wombat",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "27134689",
+     "name": "Master of Oz",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "46009906",
+     "name": "Beast Fangs",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "84257639",
+     "name": "Dian Keto the Cure Master",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "24094653",
+     "name": "Polymerization",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "26902560",
+     "name": "Fusion Sage",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "56594520",
+     "name": "Gaia Power",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "33550694",
+     "name": "Fusion Gate",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "76539047",
+     "name": "Poison Fangs",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "62397231",
+     "name": "Hyozanryu",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "99785935",
+     "name": "Alpha The Magnet Warrior",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "39256679",
+     "name": "Beta The Magnet Warrior",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "11549357",
+     "name": "Gamma The Magnet Warrior",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "14898066",
+     "name": "Vorse Raider",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "17658803",
+     "name": "Luster Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "26202165",
+     "name": "Sangan",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "81843628",
+     "name": "Needle Worm",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "78010363",
+     "name": "Witch of the Black Forest",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "93920745",
+     "name": "Penguin Soldier",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "75347539",
+     "name": "Valkyrion the Magna Warrior",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "81383947",
+     "name": "White Magician Pikeru",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "72302403",
+     "name": "Swords of Revealing Light",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "90928333",
+     "name": "Dark Factory of Mass Production",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "14315573",
+     "name": "Negate Attack",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4206964",
+     "name": "Trap Hole",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "36280194",
+     "name": "Backup Soldier",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "83555666",
+     "name": "Ring of Destruction",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "12493482",
+     "name": "Dunames Dark Witch",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "66073051",
+     "name": "Warrior of Zera",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "21297224",
+     "name": "Hysteric Fairy",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "84080938",
+     "name": "The Forgiving Maiden",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "57579381",
+     "name": "Marie the Fallen One",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "77527210",
+     "name": "Soul of Purity and Light",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "82108372",
+     "name": "Mudora",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "54878498",
+     "name": "Kelbek",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "16268841",
+     "name": "Zolga",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "16135253",
+     "name": "Agido",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "11548522",
+     "name": "Outstanding Dog Marron",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "68007326",
+     "name": "Guardian Angel Joan",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "95492061",
+     "name": "Manju of the Ten Thousand Hands",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "18378582",
+     "name": "Archlord Zerato",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "49771608",
+     "name": "Absorbing Kid from the Sky",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "86327225",
+     "name": "Shinato, King of a Higher Plane",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "21175632",
+     "name": "St. Joan",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "24094653",
+     "name": "Polymerization",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "56747793",
+     "name": "United We Stand",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "83746708",
+     "name": "Mage Power",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "28106077",
+     "name": "Cestus of Dagla",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "61127349",
+     "name": "Big Bang Shot",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "60365591",
+     "name": "Shinato's Ark",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "56433456",
+     "name": "The Sanctuary in the Sky",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "2130625",
+     "name": "Numinous Healer",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "96355986",
+     "name": "Enchanted Javelin",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "44472639",
+     "name": "Solar Ray",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "92667214",
+     "name": "Clown Zombie",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "24530661",
+     "name": "Master Kyonshee",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "43793530",
+     "name": "Giga Gagagigo",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "46820049",
+     "name": "Mefist the Infernal General",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "10209545",
+     "name": "Decayed Commander",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "47693640",
+     "name": "Zombie Tiger",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4335645",
+     "name": "Newdoria",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "30778711",
+     "name": "Shadow Ghoul",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "97783659",
+     "name": "Blood Sucker",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "99747800",
+     "name": "Legendary Fiend",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "53129443",
+     "name": "Dark Hole",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "12580477",
+     "name": "Raigeki",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "72302403",
+     "name": "Swords of Revealing Light",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4031928",
+     "name": "Change of Heart",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "45986603",
+     "name": "Snatch Steal",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "83764718",
+     "name": "Monster Reborn",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "90928333",
+     "name": "Dark Factory of Mass Production",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "18161786",
+     "name": "Mystic Plasma Zone",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "83258273",
+     "name": "Robbin' Zombie",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4206964",
+     "name": "Trap Hole",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "77414722",
+     "name": "Magic Jammer",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "3819470",
+     "name": "Seven Tools of the Bandit",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "2047519",
+     "name": "Hidden Soldier",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "7359741",
+     "name": "Mechanicalchaser",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "48094997",
+     "name": "Battle Footballer",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "46700124",
+     "name": "Machine King",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "69015963",
+     "name": "Cyber-Stein",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "81480460",
+     "name": "Barrel Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "2851070",
+     "name": "Reflect Bounder",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "34124316",
+     "name": "Cyber Jar",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "88472456",
+     "name": "Zombyra the Dark",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "72989439",
+     "name": "Black Luster Soldier - Envoy of the Beginning",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "22609617",
+     "name": "Mataza the Zapper",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "25551951",
+     "name": "Blowback Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "18325492",
+     "name": "Gyroid",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "44729197",
+     "name": "Steamroid",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "7602840",
+     "name": "UFOroid",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "70095154",
+     "name": "Cyber Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5405694",
+     "name": "Black Luster Soldier",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "87751584",
+     "name": "Gatling Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "32752319",
+     "name": "UFOroid Fighter",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "74157028",
+     "name": "Cyber Twin Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "1546123",
+     "name": "Cyber End Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "72302403",
+     "name": "Swords of Revealing Light",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "55761792",
+     "name": "Black Luster Ritual",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "24094653",
+     "name": "Polymerization",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "23171610",
+     "name": "Limiter Removal",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "33550694",
+     "name": "Fusion Gate",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "71490127",
+     "name": "Dragon's Mirror",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "37630732",
+     "name": "Power Bond",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "83555666",
+     "name": "Ring of Destruction",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "21598948",
+     "name": "Fairy Box",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "44203504",
+     "name": "Robotic Knight",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "62327910",
+     "name": "Mighty Guard",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "35052053",
+     "name": "Insect Knight",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "46700124",
+     "name": "Machine King",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "41172955",
+     "name": "Green Gadget",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "86445415",
+     "name": "Red Gadget",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "13839120",
+     "name": "Yellow Gadget",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "14148099",
+     "name": "Big Core",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "83104731",
+     "name": "Ancient Gear Golem",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "10509340",
+     "name": "Ancient Gear Beast",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "56094445",
+     "name": "Ancient Gear Soldier",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "18325492",
+     "name": "Gyroid",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "44729197",
+     "name": "Steamroid",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "85306040",
+     "name": "Goblin Elite Attack Force",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5368615",
+     "name": "Steam Gyroid",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "23171610",
+     "name": "Limiter Removal",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "37630732",
+     "name": "Power Bond",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "77414722",
+     "name": "Magic Jammer",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "3819470",
+     "name": "Seven Tools of the Bandit",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "21598948",
+     "name": "Fairy Box",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "76532077",
+     "name": "Bottomless Shifting Sand",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "13955608",
+     "name": "Red Gadget - Stronghold",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "87796900",
+     "name": "Winged Dragon,Guardian of the Fortress #1",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "87564352",
+     "name": "Blackland Fire Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5053103",
+     "name": "Battle Ox",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "6368038",
+     "name": "Gaia The Fierce Knight",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "28279543",
+     "name": "Curse of Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "85639257",
+     "name": "Aqua Madoor",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "20315854",
+     "name": "Fairy Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "79182538",
+     "name": "Mad Dog of Darkness",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "31560081",
+     "name": "Magician of Faith",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "54652250",
+     "name": "Man-Eater Bug",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "7089711",
+     "name": "Hane-Hane",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "93920745",
+     "name": "Penguin Soldier",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "66889139",
+     "name": "Gaia the Dragon Champion",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "94566432",
+     "name": "Kaiser Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "40619825",
+     "name": "Axe of Despair",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "65169794",
+     "name": "Black Pendant",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "24094653",
+     "name": "Polymerization",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "14315573",
+     "name": "Negate Attack",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4206964",
+     "name": "Trap Hole",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "77414722",
+     "name": "Magic Jammer",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "3819470",
+     "name": "Seven Tools of the Bandit",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "3170832",
+     "name": "Takuhee",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "84696266",
+     "name": "Sonic Duck",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "34100324",
+     "name": "Harpie Girl",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "12206212",
+     "name": "Harpie Lady Sisters",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "52040216",
+     "name": "Harpie's Pet Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "45547649",
+     "name": "Birdface",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "12800777",
+     "name": "Garuda the Wind Spirit",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "28143906",
+     "name": "Roc from the Valley of Haze",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "91932350",
+     "name": "Harpie Lady 1",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "27927359",
+     "name": "Harpie Lady 2",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "54415063",
+     "name": "Harpie Lady 3",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "53693416",
+     "name": "Eagle Eye",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "63224564",
+     "name": "Cyber Shield",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "90219263",
+     "name": "Elegant Egotist",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "75782277",
+     "name": "Harpies' Hunting Ground",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "14315573",
+     "name": "Negate Attack",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "10992251",
+     "name": "Gradius",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "36119641",
+     "name": "Space Mambo",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "48202661",
+     "name": "Aitsu",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "60246171",
+     "name": "Soitsu",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "45159319",
+     "name": "Moai Interceptor Cannons",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "14291024",
+     "name": "Gradius' Option",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "13026402",
+     "name": "A-Team: Trap Disposal Unit",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "93920745",
+     "name": "Penguin Soldier",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "21887179",
+     "name": "Getsu Fuhma",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "28725004",
+     "name": "Tainted Wisdom",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5494820",
+     "name": "Cyclon Laser",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "16899564",
+     "name": "Beautiful Headhuntress",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "64501875",
+     "name": "Hibikime",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "25652259",
+     "name": "Queen's Knight",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "51371017",
+     "name": "Princess of Tsurugi",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5901497",
+     "name": "Queen's Double",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "65475294",
+     "name": "The Unfriendly Amazon",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "91869203",
+     "name": "Amazon Archer",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "94004268",
+     "name": "Amazoness Swords Woman",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "55821894",
+     "name": "Amazoness Fighter",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "2460565",
+     "name": "Marauding Captain",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "47480070",
+     "name": "Amazoness Paladin",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "82005435",
+     "name": "Lady Ninja Yae",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "64751286",
+     "name": "Penumbral Soldier Lady",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5438492",
+     "name": "Wasteland Amazon",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "61854111",
+     "name": "Legendary Sword",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "86318356",
+     "name": "Sogen",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "55226821",
+     "name": "Lightning Blade",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "32807846",
+     "name": "Reinforcement of the Army",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "95281259",
+     "name": "The Warrior Returning Alive",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "10012614",
+     "name": "Banner of Courage",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4206964",
+     "name": "Trap Hole",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "91781589",
+     "name": "Thunder of Ruler",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "48276469",
+     "name": "Chain Burst",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "46986414",
+     "name": "Dark Magician",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "50930991",
+     "name": "Neo the Magic Swordsman",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "30532390",
+     "name": "Harpie's Brother",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "2468169",
+     "name": "Sealmaster Meisei",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "37043180",
+     "name": "Dimensional Warrior",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "45425051",
+     "name": "Fairy King Truesdale",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "52077741",
+     "name": "Obnoxious Celtic Guard",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "50725996",
+     "name": "Dark Magician Knight",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "21887179",
+     "name": "Getsu Fuhma",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "50593156",
+     "name": "Sand Gambler",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "89698120",
+     "name": "Tactical Espionage Expert",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "99789342",
+     "name": "Dark Magic Curtain",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "87210505",
+     "name": "Knight's Title",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "11813953",
+     "name": "Great Angus",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "86498013",
+     "name": "D. D. Trainer",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "12057781",
+     "name": "Goblin Calligrapher",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "81843628",
+     "name": "Needle Worm",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "78010363",
+     "name": "Witch of the Black Forest",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "79870141",
+     "name": "Mad Sword Beast",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "78658564",
+     "name": "Goblin Attack Force",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "73698349",
+     "name": "Giant Orc",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "46820049",
+     "name": "Mefist the Infernal General",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "64751286",
+     "name": "Penumbral Soldier Lady",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "85306040",
+     "name": "Goblin Elite Attack Force",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "14315573",
+     "name": "Negate Attack",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "88279736",
+     "name": "Robbin' Goblin",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "1918087",
+     "name": "Minor Goblin Official",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "65830223",
+     "name": "Coffin Seller",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "83258273",
+     "name": "Robbin' Zombie",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5053103",
+     "name": "Battle Ox",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "86498013",
+     "name": "D. D. Trainer",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "12057781",
+     "name": "Goblin Calligrapher",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "78010363",
+     "name": "Witch of the Black Forest",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "79870141",
+     "name": "Mad Sword Beast",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "78658564",
+     "name": "Goblin Attack Force",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "90925163",
+     "name": "Dancing Fairy",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "73698349",
+     "name": "Giant Orc",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "43714890",
+     "name": "Man-Thro' Tro'",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "60229110",
+     "name": "Granmarg the Rock Monarch",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "85306040",
+     "name": "Goblin Elite Attack Force",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "11868825",
+     "name": "Goblin's Secret Remedy",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "70368879",
+     "name": "Upstart Goblin",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "56594520",
+     "name": "Gaia Power",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "97687912",
+     "name": "Fairy Meteor Crush",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "10012614",
+     "name": "Banner of Courage",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "61127349",
+     "name": "Big Bang Shot",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "45311864",
+     "name": "Goblin Thief",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4206964",
+     "name": "Trap Hole",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "77414722",
+     "name": "Magic Jammer",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "3819470",
+     "name": "Seven Tools of the Bandit",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "6368038",
+     "name": "Gaia The Fierce Knight",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "15025844",
+     "name": "Mystical Elf",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "70781052",
+     "name": "Summoned Skull",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5053103",
+     "name": "Battle Ox",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "74677422",
+     "name": "Red-Eyes B. Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "48305365",
+     "name": "Axe Raider",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "55550921",
+     "name": "Battle Warrior",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "88819587",
+     "name": "Baby Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "14898066",
+     "name": "Vorse Raider",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "64428736",
+     "name": "Alligator's Sword",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "52077741",
+     "name": "Obnoxious Celtic Guard",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "423705",
+     "name": "Gearfried the Iron Knight",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "26376390",
+     "name": "Copycat",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "36262024",
+     "name": "Red-Eyes B. Chick",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "82005435",
+     "name": "Lady Ninja Yae",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "96561011",
+     "name": "Red-Eyes Darkness Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "3366982",
+     "name": "Alligator's Sword Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "11901678",
+     "name": "B. Skull Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "74137509",
+     "name": "Graceful Dice",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "73915051",
+     "name": "Scapegoat",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "24094653",
+     "name": "Polymerization",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "126218",
+     "name": "Skull Dice",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "83555666",
+     "name": "Ring of Destruction",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "21598948",
+     "name": "Fairy Box",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "65570596",
+     "name": "Red Archery Girl",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "29491031",
+     "name": "The Snake Hair",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "14531242",
+     "name": "Opticlops",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "75953262",
+     "name": "Warrior Dai Grepher",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "12057781",
+     "name": "Goblin Calligrapher",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "15150365",
+     "name": "White Magical Hat",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "56840658",
+     "name": "Poison Draw Frog",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "60694662",
+     "name": "Skelengel",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "46657337",
+     "name": "Muka Muka",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "91862578",
+     "name": "Enraged Muka Muka",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "18036057",
+     "name": "Airknight Parshath",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "26202165",
+     "name": "Sangan",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "78010363",
+     "name": "Witch of the Black Forest",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "53539634",
+     "name": "Sanwitch",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "70368879",
+     "name": "Upstart Goblin",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "24094653",
+     "name": "Polymerization",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "35346968",
+     "name": "Solemn Wishes",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "83968380",
+     "name": "Jar of Greed",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "37576645",
+     "name": "Reckless Greed",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "67105242",
+     "name": "Earthbound Spirit",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "66989694",
+     "name": "The Earl of Demise",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "32541773",
+     "name": "The Portrait's Secret",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "68049471",
+     "name": "The Gross Ghost of Fled Dreams",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5434080",
+     "name": "Headless Knight",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4920010",
+     "name": "Souls of the Forgotten",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "30325729",
+     "name": "Dokuroyaiba",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "24530661",
+     "name": "Master Kyonshee",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "93788854",
+     "name": "The Wandering Doomed",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "61201220",
+     "name": "Phantom Ghost",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "15025844",
+     "name": "Mystical Elf",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "48659020",
+     "name": "Spirit Caller",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "77585513",
+     "name": "Jinzo",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "51838385",
+     "name": "Theban Nightmare",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "88236094",
+     "name": "Aswan Apparition",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "8034697",
+     "name": "Magical Marionette",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "30606547",
+     "name": "The Dark Door",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "43434803",
+     "name": "The Shallow Grave",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4206964",
+     "name": "Trap Hole",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "77414722",
+     "name": "Magic Jammer",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "3819470",
+     "name": "Seven Tools of the Bandit",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "93343894",
+     "name": "Water Magician",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "93221206",
+     "name": "Ancient Elf",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "69140098",
+     "name": "Gemini Elf",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "38999506",
+     "name": "Cosmo Queen",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "12493482",
+     "name": "Dunames Dark Witch",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "34100324",
+     "name": "Harpie Girl",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "21417692",
+     "name": "Dark Elf",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "65458948",
+     "name": "Toon Mermaid",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "38033121",
+     "name": "Dark Magician Girl",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "51275027",
+     "name": "The Unhappy Maiden",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "17214465",
+     "name": "Maiden of the Aqua",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "90925163",
+     "name": "Dancing Fairy",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "90960358",
+     "name": "Toon Dark Magician Girl",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "42386471",
+     "name": "Toon Gemini Elf",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "81383947",
+     "name": "White Magician Pikeru",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "70095154",
+     "name": "Cyber Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "46128076",
+     "name": "Ebon Magician Curran",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "99597615",
+     "name": "Malevolent Nuzzler",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "15259703",
+     "name": "Toon World",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "60764581",
+     "name": "Stray Lambs",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "126218",
+     "name": "Skull Dice",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "58621589",
+     "name": "Shadow of Eyes",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "93343894",
+     "name": "Water Magician",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "93221206",
+     "name": "Ancient Elf",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "69140098",
+     "name": "Gemini Elf",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "38999506",
+     "name": "Cosmo Queen",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "12493482",
+     "name": "Dunames Dark Witch",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "34100324",
+     "name": "Harpie Girl",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "21417692",
+     "name": "Dark Elf",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "65458948",
+     "name": "Toon Mermaid",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "38033121",
+     "name": "Dark Magician Girl",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "51275027",
+     "name": "The Unhappy Maiden",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "17214465",
+     "name": "Maiden of the Aqua",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "90925163",
+     "name": "Dancing Fairy",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "90960358",
+     "name": "Toon Dark Magician Girl",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "42386471",
+     "name": "Toon Gemini Elf",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "81383947",
+     "name": "White Magician Pikeru",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "70095154",
+     "name": "Cyber Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "46128076",
+     "name": "Ebon Magician Curran",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "99597615",
+     "name": "Malevolent Nuzzler",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "15259703",
+     "name": "Toon World",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "60764581",
+     "name": "Stray Lambs",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "126218",
+     "name": "Skull Dice",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "58621589",
+     "name": "Shadow of Eyes",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "72842870",
+     "name": "Tyhone",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "14977074",
+     "name": "Garoozis",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "92944626",
+     "name": "Wings of Wicked Flame",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "62403074",
+     "name": "Rhaimundos of the Red Sword",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "56342351",
+     "name": "M-Warrior #1",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "92731455",
+     "name": "M-Warrior #2",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "53153481",
+     "name": "Armaill",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "42431843",
+     "name": "Ancient Brain",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "63545455",
+     "name": "Mech Mole Zombie",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "86088138",
+     "name": "Ocubeam",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "81386177",
+     "name": "Bottom Dweller",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "71746462",
+     "name": "Sea Kamen",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "7805359",
+     "name": "Niwatori",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "69572024",
+     "name": "Tongyo",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "94022093",
+     "name": "Behegon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "65623423",
+     "name": "Gruesome Goo",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5438492",
+     "name": "Wasteland Amazon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "40453765",
+     "name": "Swamp Battleguard",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "20394040",
+     "name": "Lava Battleguard",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "54541900",
+     "name": "Karbonala Warrior",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "28593363",
+     "name": "Deepsea Shark",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "58074572",
+     "name": "Mooyan Curry",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "39399168",
+     "name": "Resurrection of Chakra",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "80811661",
+     "name": "Hamburger Recipe",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "69035382",
+     "name": "Contract with the Abyss",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "24094653",
+     "name": "Polymerization",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "15083728",
+     "name": "House of Adhesive Tape",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "42578427",
+     "name": "Eatgaboon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "77754944",
+     "name": "Widespread Ruin",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "30243636",
+     "name": "Hungry Burger",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "65393205",
+     "name": "Chakra",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "67105242",
+     "name": "Earthbound Spirit",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "66989694",
+     "name": "The Earl of Demise",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "32541773",
+     "name": "The Portrait's Secret",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "68049471",
+     "name": "The Gross Ghost of Fled Dreams",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5434080",
+     "name": "Headless Knight",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4920010",
+     "name": "Souls of the Forgotten",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "30325729",
+     "name": "Dokuroyaiba",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "24530661",
+     "name": "Master Kyonshee",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "93788854",
+     "name": "The Wandering Doomed",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "61201220",
+     "name": "Phantom Ghost",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "15025844",
+     "name": "Mystical Elf",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "48659020",
+     "name": "Spirit Caller",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "77585513",
+     "name": "Jinzo",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "51838385",
+     "name": "Theban Nightmare",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "88236094",
+     "name": "Aswan Apparition",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "8034697",
+     "name": "Magical Marionette",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "30606547",
+     "name": "The Dark Door",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "43434803",
+     "name": "The Shallow Grave",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4206964",
+     "name": "Trap Hole",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "77414722",
+     "name": "Magic Jammer",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "3819470",
+     "name": "Seven Tools of the Bandit",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "58538870",
+     "name": "Oppressed People",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "48094997",
+     "name": "Battle Footballer",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4042268",
+     "name": "Island Turtle",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "79575620",
+     "name": "Injection Fairy Lily",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "31812496",
+     "name": "Stone Statue of the Aztecs",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "26302522",
+     "name": "Blast Sphere",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "39892082",
+     "name": "Balloon Lizard",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "87340664",
+     "name": "Atomic Firefly",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "86801871",
+     "name": "Cobra Jar",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "31305911",
+     "name": "Marshmallon",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "95178994",
+     "name": "Giant Germ",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "76321376",
+     "name": "Mine Golem",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "24294108",
+     "name": "Burning Land",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4542651",
+     "name": "Yellow Luster Shield",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "85562745",
+     "name": "Dark Room of Nightmare",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "47233801",
+     "name": "Dark Snake Syndrome",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "63689843",
+     "name": "Attack and Receive",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "43250041",
+     "name": "Draining Shield",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "85519211",
+     "name": "Minefield Eruption",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "97923414",
+     "name": "Inpachi",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5464695",
+     "name": "Blazing Inpachi",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "13179332",
+     "name": "Charcoal Inpachi",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "35322812",
+     "name": "Woodborg Inpachi",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "99171160",
+     "name": "Kozaky",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "11813953",
+     "name": "Great Angus",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "44203504",
+     "name": "Robotic Knight",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "58185394",
+     "name": "Giant Kozaky",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4041838",
+     "name": "Ninja Grandmaster Sasuke",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "84636823",
+     "name": "Spell Canceller",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "54878498",
+     "name": "Kelbek",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "79575620",
+     "name": "Injection Fairy Lily",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "19384334",
+     "name": "Molten Destruction",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "65169794",
+     "name": "Black Pendant",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "40619825",
+     "name": "Axe of Despair",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "21908319",
+     "name": "Kozaky's Self-Destruct Button",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "82705573",
+     "name": "Backfire",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "76848240",
+     "name": "Non Aggression Area",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "32274490",
+     "name": "Skull Servant",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "70781052",
+     "name": "Summoned Skull",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "11761845",
+     "name": "Beast of Talwar",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "49881766",
+     "name": "Archfiend Soldier",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "49218300",
+     "name": "Sorcerer of the Doomed",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "11321183",
+     "name": "Dark Blade",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "36021814",
+     "name": "King of the Skull Servants",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "16475472",
+     "name": "Lesser Fiend",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "71107816",
+     "name": "The Bistro Butcher",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "20939559",
+     "name": "Shadowslayer",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "28933734",
+     "name": "Mask of Darkness",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "72520073",
+     "name": "Dark Artist",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "52624755",
+     "name": "Peten the Dark Clown",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "47415292",
+     "name": "Pitch-Dark Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "86805855",
+     "name": "Dark Blade the Dragon Knight",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "40619825",
+     "name": "Axe of Despair",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "99597615",
+     "name": "Malevolent Nuzzler",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "59197169",
+     "name": "Yami",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4614116",
+     "name": "Dark Energy",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "90928333",
+     "name": "Dark Factory of Mass Production",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "18161786",
+     "name": "Mystic Plasma Zone",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "126218",
+     "name": "Skull Dice",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "2047519",
+     "name": "Hidden Soldier",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "20522190",
+     "name": "Dark Mirror Force",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "86498013",
+     "name": "D. D. Trainer",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "12057781",
+     "name": "Goblin Calligrapher",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "5053103",
+     "name": "Battle Ox",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "78658564",
+     "name": "Goblin Attack Force",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "85306040",
+     "name": "Goblin Elite Attack Force",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "73698349",
+     "name": "Giant Orc",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "78010363",
+     "name": "Witch of the Black Forest",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "79870141",
+     "name": "Mad Sword Beast",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "43714890",
+     "name": "Man-Thro' Tro'",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "60229110",
+     "name": "Granmarg the Rock Monarch",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "90925163",
+     "name": "Dancing Fairy",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "11868825",
+     "name": "Goblin's Secret Remedy",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "70368879",
+     "name": "Upstart Goblin",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "45311864",
+     "name": "Goblin Thief",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "10012614",
+     "name": "Banner of Courage",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "97687912",
+     "name": "Fairy Meteor Crush",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "61127349",
+     "name": "Big Bang Shot",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "56594520",
+     "name": "Gaia Power",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4206964",
+     "name": "Trap Hole",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "77414722",
+     "name": "Magic Jammer",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "3819470",
+     "name": "Seven Tools of the Bandit",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "89631139",
+     "name": "Blue-Eyes White Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "97590747",
+     "name": "La Jinn the Mystical Genie of the Lamp",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "14898066",
+     "name": "Vorse Raider",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "93346024",
+     "name": "The Dragon dwelling in the Cave",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "17658803",
+     "name": "Luster Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "69015963",
+     "name": "Cyber-Stein",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "31553716",
+     "name": "Spear Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "23995346",
+     "name": "Blue-Eyes Ultimate Dragon",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "99267150",
+     "name": "F.G.D.",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "1435851",
+     "name": "Dragon Treasure",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "22046459",
+     "name": "Megamorph",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "22537443",
+     "name": "Sebek's Blessing",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "17655904",
+     "name": "Burst Stream of Destruction",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "71490127",
+     "name": "Dragon's Mirror",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "83555666",
+     "name": "Ring of Destruction",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "54178050",
+     "name": "Dragon's Rage",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "80163754",
+     "name": "Burst Breath",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "56369281",
+     "name": "Wolf Axwielder",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "79182538",
+     "name": "Mad Dog of Darkness",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "8508055",
+     "name": "Chu-Ske the Mouse Fighter",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "86652646",
+     "name": "Skull Dog Marron",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "32269855",
+     "name": "The All-Seeing White Tiger",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "15734813",
+     "name": "Soul Tiger",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "21239280",
+     "name": "Bone Mouse",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "90357090",
+     "name": "Silver Fang",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "8471389",
+     "name": "Giga-Tech Wolf",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "42035044",
+     "name": "Panther Warrior",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "95492061",
+     "name": "Manju of the Ten Thousand Hands",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "88975532",
+     "name": "Pitch-Black Warwolf",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "94667532",
+     "name": "Mecha-Dog Marron",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "11548522",
+     "name": "Outstanding Dog Marron",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "73431236",
+     "name": "Iron Blacksmith Kotetsu",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "22512237",
+     "name": "Mechanical Hound",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "47693640",
+     "name": "Zombie Tiger",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "97017120",
+     "name": "Giant Rat",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "10509340",
+     "name": "Ancient Gear Beast",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "76539047",
+     "name": "Poison Fangs",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "1689516",
+     "name": "The Big March of Animals",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "46009906",
+     "name": "Beast Fangs",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "73915051",
+     "name": "Scapegoat",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "64047146",
+     "name": "Horn of the Unicorn",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "22567609",
+     "name": "Nimble Momonga",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "2130625",
+     "name": "Numinous Healer",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "4266839",
+     "name": "Kiseitai",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "13944422",
+     "name": "Granadora",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "96355986",
+     "name": "Enchanted Javelin",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "64752646",
+     "name": "Fire Princess",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "84080938",
+     "name": "The Forgiving Maiden",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "57579381",
+     "name": "Marie the Fallen One",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "68007326",
+     "name": "Guardian Angel Joan",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "98495314",
+     "name": "Sword of Deep-Seated",
+     "value": 0
+    },
+    {
+     "card": "ORD:1",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "61127349",
+     "name": "Big Bang Shot",
+     "value": 0
+    },
+    {
+     "card": "ORD:3",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "28106077",
+     "name": "Cestus of Dagla",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "86327225",
+     "name": "Shinato, King of a Higher Plane",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "60365591",
+     "name": "Shinato's Ark",
+     "value": 0
+    },
+    {
+     "card": "ORD:2",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:65444",
+     "name": "",
+     "value": 2429
+    },
+    {
+     "card": "ORD:29",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:140",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:22",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:316",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:18",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:460",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:18",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:604",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:27",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:820",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:23",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:1004",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:29",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:1236",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:22",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:1412",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:21",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:1580",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:16",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:1708",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:11",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:1796",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:23",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:1980",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:13",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:2084",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:16",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:2212",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:21",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:2380",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:24",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:2572",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:19",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:2724",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:21",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:2892",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:22",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:3068",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:22",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:3244",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:31",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:3492",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:21",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:3660",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:19",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:3812",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:18",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:3956",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:24",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "34460851",
+     "name": "Flame Manipulator",
+     "value": 2430
+    },
+    {
+     "card": "ORD:21",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "39774685",
+     "name": "Vile Germs",
+     "value": 2430
+    },
+    {
+     "card": "ORD:17",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:4452",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:24",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:4644",
+     "name": "",
+     "value": 2430
+    },
+    {
+     "card": "ORD:14",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "8124921",
+     "name": "Right Leg of the Forbidden One",
+     "value": 4024
+    },
+    {
+     "card": "70903634",
+     "name": "Right Arm of the Forbidden One",
+     "value": 4026
+    },
+    {
+     "card": "33396948",
+     "name": "Exodia the Forbidden One",
+     "value": 4481
+    }
+   ]
+  },
+  "17E144E": {
+   "consumers": [
+    "0x73100"
+   ],
+   "records": [
+    {
+     "card": "8131171",
+     "name": "Sinister Serpent",
+     "value": 4873
+    },
+    {
+     "card": "33413638",
+     "name": "Cockroach Knight",
+     "value": 6407
+    }
+   ]
+  },
+  "17E1454": {
+   "consumers": [
+    "0x74184"
+   ],
+   "records": [
+    {
+     "card": "25573054",
+     "name": "Transcendent Wings",
+     "value": 4344
+    },
+    {
+     "card": "38199696",
+     "name": "Red Medicine",
+     "value": 4346
+    },
+    {
+     "card": "47852924",
+     "name": "Soul of the Pure",
+     "value": 4348
+    },
+    {
+     "card": "20871001",
+     "name": "Blue Medicine",
+     "value": 5982
+    },
+    {
+     "card": "76539047",
+     "name": "Poison Fangs",
+     "value": 4336
+    },
+    {
+     "card": "23424603",
+     "name": "Wasteland",
+     "value": 4338
+    },
+    {
+     "card": "86318356",
+     "name": "Sogen",
+     "value": 4340
+    },
+    {
+     "card": "59197169",
+     "name": "Yami",
+     "value": 4899
+    },
+    {
+     "card": "56594520",
+     "name": "Gaia Power",
+     "value": 4933
+    },
+    {
+     "card": "19384334",
+     "name": "Molten Destruction",
+     "value": 4935
+    },
+    {
+     "card": "81777047",
+     "name": "Luminous Spark",
+     "value": 4937
+    },
+    {
+     "card": "ORD:5329",
+     "name": "",
+     "value": 5387
+    },
+    {
+     "card": "ORD:5533",
+     "name": "",
+     "value": 5791
+    },
+    {
+     "card": "63035430",
+     "name": "Skyscraper",
+     "value": 5330
+    },
+    {
+     "card": "55144522",
+     "name": "Pot of Greed",
+     "value": 4895
+    },
+    {
+     "card": "32807846",
+     "name": "Reinforcement of the Army",
+     "value": 5612
+    },
+    {
+     "card": "74848038",
+     "name": "Monster Reincarnation",
+     "value": 4901
+    },
+    {
+     "card": "19613556",
+     "name": "Heavy Storm",
+     "value": 4909
+    },
+    {
+     "card": "10012614",
+     "name": "Banner of Courage",
+     "value": 4872
+    },
+    {
+     "card": "18144506",
+     "name": "Harpie's Feather Duster",
+     "value": 4354
+    },
+    {
+     "card": "53129443",
+     "name": "Dark Hole",
+     "value": 4842
+    },
+    {
+     "card": "70828912",
+     "name": "Premature Burial",
+     "value": 4860
+    },
+    {
+     "card": "45986603",
+     "name": "Snatch Steal",
+     "value": 5126
+    },
+    {
+     "card": "4542651",
+     "name": "Yellow Luster Shield",
+     "value": 5531
+    },
+    {
+     "card": "47233801",
+     "name": "Dark Snake Syndrome",
+     "value": 4818
+    },
+    {
+     "card": "60764581",
+     "name": "Stray Lambs",
+     "value": 4324
+    },
+    {
+     "card": "79571449",
+     "name": "Graceful Charity",
+     "value": 4343
+    },
+    {
+     "card": "15259703",
+     "name": "Toon World",
+     "value": 4821
+    },
+    {
+     "card": "30606547",
+     "name": "The Dark Door",
+     "value": 6291
+    },
+    {
+     "card": "43434803",
+     "name": "The Shallow Grave",
+     "value": 5985
+    }
+   ]
+  },
+  "17E14CA": {
+   "consumers": [
+    "0x73668",
+    "0x74188"
+   ],
+   "records": [
+    {
+     "card": "45311864",
+     "name": "Goblin Thief",
+     "value": 4344
+    },
+    {
+     "card": "38199696",
+     "name": "Red Medicine",
+     "value": 4346
+    },
+    {
+     "card": "47852924",
+     "name": "Soul of the Pure",
+     "value": 4348
+    },
+    {
+     "card": "20871001",
+     "name": "Blue Medicine",
+     "value": 5982
+    },
+    {
+     "card": "76539047",
+     "name": "Poison Fangs",
+     "value": 4336
+    },
+    {
+     "card": "23424603",
+     "name": "Wasteland",
+     "value": 4338
+    },
+    {
+     "card": "86318356",
+     "name": "Sogen",
+     "value": 4340
+    },
+    {
+     "card": "59197169",
+     "name": "Yami",
+     "value": 4899
+    },
+    {
+     "card": "56594520",
+     "name": "Gaia Power",
+     "value": 4933
+    },
+    {
+     "card": "19384334",
+     "name": "Molten Destruction",
+     "value": 4935
+    },
+    {
+     "card": "81777047",
+     "name": "Luminous Spark",
+     "value": 4937
+    },
+    {
+     "card": "33550694",
+     "name": "Fusion Gate",
+     "value": 5329
+    },
+    {
+     "card": "295517",
+     "name": "A Legendary Ocean",
+     "value": 5533
+    },
+    {
+     "card": "ORD:5791",
+     "name": "",
+     "value": 6399
+    },
+    {
+     "card": "90219263",
+     "name": "Elegant Egotist",
+     "value": 6407
+    },
+    {
+     "card": "83764718",
+     "name": "Monster Reborn",
+     "value": 4966
+    },
+    {
+     "card": "90928333",
+     "name": "Dark Factory of Mass Production",
+     "value": 4860
+    },
+    {
+     "card": "45986603",
+     "name": "Snatch Steal",
+     "value": 5538
+    },
+    {
+     "card": "56747793",
+     "name": "United We Stand",
+     "value": 5213
+    },
+    {
+     "card": "61127349",
+     "name": "Big Bang Shot",
+     "value": 5128
+    },
+    {
+     "card": "63224564",
+     "name": "Cyber Shield",
+     "value": 6138
+    },
+    {
+     "card": "97362768",
+     "name": "Spark Gun",
+     "value": 4847
+    },
+    {
+     "card": "82432018",
+     "name": "Mask of Brutality",
+     "value": 5110
+    },
+    {
+     "card": "40619825",
+     "name": "Axe of Despair",
+     "value": 4311
+    },
+    {
+     "card": "3492538",
+     "name": "Insect Armor with Laser Cannon",
+     "value": 4314
+    },
+    {
+     "card": "65169794",
+     "name": "Black Pendant",
+     "value": 4320
+    },
+    {
+     "card": "65169794",
+     "name": "Black Pendant",
+     "value": 4330
+    },
+    {
+     "card": "74137509",
+     "name": "Graceful Dice",
+     "value": 4873
+    }
+   ]
+  },
+  "17E153A": {
+   "consumers": [
+    "0x73d8c"
+   ],
+   "records": [
+    {
+     "card": "54652250",
+     "name": "Man-Eater Bug",
+     "value": 4547
+    },
+    {
+     "card": "93920745",
+     "name": "Penguin Soldier",
+     "value": 4749
+    }
+   ]
+  },
+  "17E1540": {
+   "consumers": [
+    "0x73e28",
+    "0x73ee4"
+   ],
+   "records": [
+    {
+     "card": "81480460",
+     "name": "Barrel Dragon",
+     "value": 6264
+    },
+    {
+     "card": "95727991",
+     "name": "Catapult Turtle",
+     "value": 4518
+    },
+    {
+     "card": "69015963",
+     "name": "Cyber-Stein",
+     "value": 4022
+    },
+    {
+     "card": "ORD:13561",
+     "name": "",
+     "value": 2055
+    },
+    {
+     "card": "ORD:17669",
+     "name": "",
+     "value": 2055
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:13597",
+     "name": "",
+     "value": 2055
+    },
+    {
+     "card": "ORD:17969",
+     "name": "",
+     "value": 2055
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    },
+    {
+     "card": "ORD:18013",
+     "name": "",
+     "value": 2055
+    },
+    {
+     "card": "ORD:0",
+     "name": "",
+     "value": 0
+    }
+   ]
+  },
+  "17E156C": {
+   "consumers": [
+    "0x772dc",
+    "0x773ec"
+   ],
+   "records": [
+    {
+     "card": "15083728",
+     "name": "House of Adhesive Tape",
+     "value": 4688
+    },
+    {
+     "card": "77754944",
+     "name": "Widespread Ruin",
+     "value": 4836
+    },
+    {
+     "card": "53582587",
+     "name": "Torrential Tribute",
+     "value": 5135
+    },
+    {
+     "card": "2130625",
+     "name": "Numinous Healer",
+     "value": 4954
+    },
+    {
+     "card": "22537443",
+     "name": "Sebek's Blessing",
+     "value": 5113
+    },
+    {
+     "card": "14315573",
+     "name": "Negate Attack",
+     "value": 5994
+    },
+    {
+     "card": "77754944",
+     "name": "Widespread Ruin",
+     "value": 4816
+    },
+    {
+     "card": "57882509",
+     "name": "Mask of Weakness",
+     "value": 5799
+    },
+    {
+     "card": "62279055",
+     "name": "Magic Cylinder",
+     "value": 4992
+    },
+    {
+     "card": "20522190",
+     "name": "Dark Mirror Force",
+     "value": 4887
+    },
+    {
+     "card": "21597117",
+     "name": "A Hero Emerges",
+     "value": 4815
+    },
+    {
+     "card": "70046172",
+     "name": "Rush Recklessly",
+     "value": 4906
+    },
+    {
+     "card": "23171610",
+     "name": "Limiter Removal",
+     "value": 6274
+    },
+    {
+     "card": "98585345",
+     "name": "Winged Kuriboh LV10",
+     "value": 6356
+    },
+    {
+     "card": "83968380",
+     "name": "Jar of Greed",
+     "value": 6071
+    },
+    {
+     "card": "97077563",
+     "name": "Call of the Haunted",
+     "value": 5005
+    },
+    {
+     "card": "98299011",
+     "name": "Gift of The Mystical Elf",
+     "value": 5125
+    },
+    {
+     "card": "73915051",
+     "name": "Scapegoat",
+     "value": 5234
+    },
+    {
+     "card": "26905245",
+     "name": "Metal Reflect Slime",
+     "value": 6153
+    },
+    {
+     "card": "37576645",
+     "name": "Reckless Greed",
+     "value": 6145
+    },
+    {
+     "card": "17484499",
+     "name": "Reversal of Graves",
+     "value": 4953
+    },
+    {
+     "card": "44472639",
+     "name": "Solar Ray",
+     "value": 5490
+    },
+    {
+     "card": "83258273",
+     "name": "Robbin' Zombie",
+     "value": 5440
+    },
+    {
+     "card": "91781589",
+     "name": "Thunder of Ruler",
+     "value": 5492
+    },
+    {
+     "card": "68073522",
+     "name": "Soul Absorption",
+     "value": 5986
+    },
+    {
+     "card": "1918087",
+     "name": "Minor Goblin Official",
+     "value": 4876
+    },
+    {
+     "card": "48276469",
+     "name": "Chain Burst",
+     "value": 5549
+    }
+   ]
+  },
+  "17E15D8": {
+   "consumers": [
+    "0x77470",
+    "0x77524"
+   ],
+   "records": [
+    {
+     "card": "43487744",
+     "name": "White Hole",
+     "value": 4854
+    },
+    {
+     "card": "42364257",
+     "name": "Anti Raigeki",
+     "value": 4892
+    },
+    {
+     "card": "5318639",
+     "name": "Mystical Space Typhoon",
+     "value": 4960
+    },
+    {
+     "card": "77414722",
+     "name": "Magic Jammer",
+     "value": 4863
+    },
+    {
+     "card": "71466592",
+     "name": "Maryokutai",
+     "value": 5628
+    },
+    {
+     "card": "13026402",
+     "name": "A-Team: Trap Disposal Unit",
+     "value": 6366
+    }
+   ]
+  }
+ }
+}

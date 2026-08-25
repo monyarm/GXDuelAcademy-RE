@@ -3,12 +3,17 @@
 # rom-cards=17E8D50
 # unk1=8000
 # unk2=3600
-# script=097E95C0
+# rom-script=17E95C0
 # count=77
+# script-dump 17E95C0:
+# sc 0101 0002
+# sc 3AFC 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 0a
 # Gravity Bind
-85742772 #x=04 #h2=0
+85742772 #x=04 #alt=0
 #section 1e
 # Graceful Dice
 74137509 #x=00

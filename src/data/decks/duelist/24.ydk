@@ -3,14 +3,41 @@
 # rom-cards=17E6938
 # unk1=8000
 # unk2=3600
-# script=097E6C20
+# rom-script=17E6C20
 # count=50
+# script-dump 17E6C20:
+# sc 0101 0002
+# sc 300C 0000
+# sc 0007 0000
+# sc 0000 0001
+# sc 0039 0000
+# sc 0001 0000
+# sc 0055 0000
+# sc 0000 0000
+# sc 0101 0002
+# sc 300D 0000
+# sc 0007 0000
+# sc 0000 0002
+# sc 0039 0001
+# sc 0001 0000
+# sc 0055 0001
+# sc 0000 0000
+# sc 0057 0001
+# sc 0000 0000
+# sc 0007 0001
+# sc 0000 0001
+# sc 0038 0080
+# sc B401 0000
+# sc 0101 0002
+# sc 300E 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 00
 # Elemental Hero Sparkman
-20721928 #x=02 #h2=2
+20721928 #x=02 #alt=2
 # Man-Eater Bug
-54652250 #x=04 #h2=2
+54652250 #x=04 #alt=2
 #section 1e
 # Elemental Hero Clayman
 84327329 #x=00

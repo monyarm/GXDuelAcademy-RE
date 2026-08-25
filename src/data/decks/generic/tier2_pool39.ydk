@@ -9,7 +9,9 @@
 # ta=113
 # tb=94
 # count=6
-# list2: ptr=097E2248 count=1 data=4900010000000100
+# rom-list2=17E2248
+# list2-count=1
+# ai-param: 0049 0001 0000 0001
 #main
 #section 00
 # Indomitable Fighter Lei Lei

@@ -17,7 +17,7 @@
 73698349 #x=02
 #section 0a
 # Mystical Space Typhoon
-5318639 #x=00 #h2=0
+5318639 #x=00 #alt=0
 #section 1e
 # Copycat
 26376390 #x=00
@@ -27,7 +27,7 @@
 19613556 #x=04
 #section 01
 # Mystical Elf
-15025844 #x=07 #h2=3
+15025844 #x=07 #alt=3
 # Luminous Soldier
 57482479 #x=09
 #section 15

@@ -9,11 +9,13 @@
 # ta=115
 # tb=95
 # count=11
-# list2: ptr=097E3088 count=1 data=4800830082000000
+# rom-list2=17E3088
+# list2-count=1
+# ai-param: 0048 0083 0082 0000
 #main
 #section 00
 # Hane-Hane
-7089711 #x=00 #h2=2
+7089711 #x=00 #alt=2
 #section 1a
 # Blue-Eyes White Dragon
 89631139 #x=00

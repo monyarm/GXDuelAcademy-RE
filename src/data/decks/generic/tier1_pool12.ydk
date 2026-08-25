@@ -9,7 +9,9 @@
 # ta=99
 # tb=81
 # count=6
-# list2: ptr=097E19C8 count=1 data=4800820081000100
+# rom-list2=17E19C8
+# list2-count=1
+# ai-param: 0048 0082 0081 0001
 #main
 #section 1e
 # Kozaky's Self-Destruct Button
@@ -20,7 +22,7 @@
 70781052 #x=04
 #section 01
 # Crimson Ninja
-14618326 #x=07 #h2=2
+14618326 #x=07 #alt=2
 # Jinzo
 77585513 #x=09
 #section 0b

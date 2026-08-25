@@ -3,17 +3,36 @@
 # rom-cards=17E5F70
 # unk1=8000
 # unk2=3600
-# script=097E6508
+# rom-script=17E6508
 # count=53
+# script-dump 17E6508:
+# sc 0101 0002
+# sc 2D50 0000
+# sc 001A 0000
+# sc 0000 0000
+# sc 0101 0002
+# sc 2D51 0000
+# sc 0038 0004
+# sc 3400 0000
+# sc 0038 0005
+# sc 3400 0000
+# sc 0038 0006
+# sc 3400 0000
+# sc 0101 0002
+# sc 2D52 0000
+# sc 000E 0000
+# sc 0000 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 00
 # Elemental Hero Avian
 21844576 #x=00
 #section 0a
 # Hero Signal
-22020907 #x=00 #h2=0
+22020907 #x=00 #alt=0
 # Trap Hole
-4206964 #x=02 #h2=0
+4206964 #x=02 #alt=0
 #section 1e
 # Elemental Hero Avian
 21844576 #x=00

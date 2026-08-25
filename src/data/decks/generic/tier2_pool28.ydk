@@ -15,9 +15,9 @@
 97017120 #x=00
 #section 0a
 # Mirror Force
-44095762 #x=02 #h2=0
+44095762 #x=02 #alt=0
 # Attack and Receive
-63689843 #x=04 #h2=0
+63689843 #x=04 #alt=0
 # Spirit Barrier
 53239672 #x=06
 #section 18

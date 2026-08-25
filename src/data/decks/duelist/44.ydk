@@ -3,14 +3,41 @@
 # rom-cards=17E97B8
 # unk1=8000
 # unk2=3600
-# script=097E9DE8
+# rom-script=17E9DE8
 # count=58
+# script-dump 17E9DE8:
+# sc 0101 0004
+# sc 3EE4 0000
+# sc 0007 0000
+# sc 000F 0000
+# sc 0007 0000
+# sc 000F 0001
+# sc 0007 0000
+# sc 000F 0002
+# sc 0007 0000
+# sc 000F 0003
+# sc 0101 0004
+# sc 3EE5 0000
+# sc 0007 0000
+# sc 000F 0004
+# sc 0007 0000
+# sc 0005 0001
+# sc 0007 0000
+# sc 0000 0002
+# sc 0101 0004
+# sc 3EE6 0000
+# sc 0007 0000
+# sc 0005 0003
+# sc 0101 0004
+# sc 3EE7 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 0a
 # Hero Signal
-22020907 #x=02 #h2=0
+22020907 #x=02 #alt=0
 # Trap Jammer
-19252988 #x=06 #h2=0
+19252988 #x=06 #alt=0
 #section 00
 # A-Team: Trap Disposal Unit
 13026402 #x=04

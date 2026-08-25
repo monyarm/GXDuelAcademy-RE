@@ -15,7 +15,7 @@
 66073051 #x=00
 #section 0a
 # Ring of Destruction
-83555666 #x=00 #h2=0
+83555666 #x=00 #alt=0
 #section 1e
 # Breaker the Magical Warrior
 71413901 #x=00
@@ -25,7 +25,7 @@
 # Summoned Skull
 70781052 #x=07
 # Magical Plant Mandragola
-7802006 #x=09 #h2=2
+7802006 #x=09 #alt=2
 #section 0b
 # Chain Burst
 48276469 #x=07

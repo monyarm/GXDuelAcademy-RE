@@ -12,7 +12,7 @@
 #main
 #section 0a
 # Call of the Haunted
-97077563 #x=08 #h2=0
+97077563 #x=08 #alt=0
 #section 1a
 # Byser Shock
 17597059 #x=00
@@ -26,4 +26,4 @@
 22512237 #x=05
 #section 0b
 # Mirror Force
-44095762 #x=05 #h2=0
+44095762 #x=05 #alt=0

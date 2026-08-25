@@ -9,7 +9,9 @@
 # ta=76
 # tb=60
 # count=6
-# list2: ptr=097E3808 count=1 data=4800000081000000
+# rom-list2=17E3808
+# list2-count=1
+# ai-param: 0048 0000 0081 0000
 #main
 #section 0a
 # Snatch Steal
@@ -23,6 +25,6 @@
 53046408 #x=04
 #section 01
 # Wall of Illusion
-13945283 #x=09 #h2=3
+13945283 #x=09 #alt=3
 # Blue-Eyes Ultimate Dragon
 23995346 #x=00

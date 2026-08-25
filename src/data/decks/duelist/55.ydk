@@ -3,15 +3,52 @@
 # rom-cards=17EB4B8
 # unk1=8000
 # unk2=3600
-# script=097EB128
+# rom-script=17EB128
 # count=55
+# script-dump 17EB128:
+# sc 0214 0001
+# sc 0000 0000
+# sc 0101 0005
+# sc 4A9C 0000
+# sc 0038 0082
+# sc 9428 0000
+# sc 0003 0082
+# sc 0000 0000
+# sc 0056 0082
+# sc 0000 0000
+# sc 802A 0320
+# sc 0000 0000
+# sc 0026 0000
+# sc 0000 0000
+# sc 0001 0001
+# sc 0000 0000
+# sc 003A 0001
+# sc 0000 0000
+# sc 0056 0001
+# sc 0000 0000
+# sc 0101 0005
+# sc 4A9D 0000
+# sc 0057 0001
+# sc 0000 0000
+# sc 0001 0082
+# sc 0000 0000
+# sc 0038 0082
+# sc B401 0000
+# sc 0101 0005
+# sc 4A9E 0000
+# sc 0007 0001
+# sc 0005 0002
+# sc 0101 0005
+# sc 4A9F 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 00
 # Elemental Hero Sparkman
 20721928 #x=02
 #section 0a
 # Mystical Space Typhoon
-5318639 #x=04 #h2=0
+5318639 #x=04 #alt=0
 #section 1e
 # Elemental Hero Burstinatrix
 58932615 #x=00

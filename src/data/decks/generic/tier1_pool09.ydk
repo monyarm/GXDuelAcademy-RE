@@ -15,7 +15,7 @@
 65287621 #x=00
 #section 0a
 # Magical Explosion
-32723153 #x=00 #h2=0
+32723153 #x=00 #alt=0
 #section 1e
 # Axe of Despair
 40619825 #x=00
@@ -29,4 +29,4 @@
 53129443 #x=08
 #section 01
 # Marshmallon
-31305911 #x=09 #h2=3
+31305911 #x=09 #alt=3

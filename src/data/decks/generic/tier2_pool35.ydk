@@ -9,7 +9,9 @@
 # ta=86
 # tb=70
 # count=9
-# list2: ptr=097E20D8 count=1 data=4800020080000000
+# rom-list2=17E20D8
+# list2-count=1
+# ai-param: 0048 0002 0080 0000
 #main
 #section 00
 # Kozaky
@@ -32,4 +34,4 @@
 # Giant Kozaky
 58185394 #x=00
 # Marshmallon
-31305911 #x=09 #h2=3
+31305911 #x=09 #alt=3

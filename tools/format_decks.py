@@ -56,6 +56,8 @@ def parse_ydk(path):
     rows: [(passcode_or_ORD_or_TERM, tag-or-None, copies)]."""
     meta = {}
     rows = []
+    ai_params = []
+    sc_words = []
     terminator = None
     cur_tag = None
     for line in open(path, encoding='utf-8'):
@@ -70,8 +72,8 @@ def parse_ydk(path):
             for ann in parts[1:]:
                 if ann.startswith('#x='):
                     x = int(ann[3:], 16)
-                elif ann.startswith('#h2='):
-                    copies = int(ann[4:])
+                elif ann.startswith('#alt='):
+                    copies = int(ann[5:])
                 else:
                     raise SystemExit(f'unexpected annotation {ann!r}')
             rows.append((token, cur_tag, x, copies))
@@ -85,6 +87,18 @@ def parse_ydk(path):
             val = val[1:].strip()
         if key == 'section':
             cur_tag = int(val, 16)
+        elif key == 'ai-param':
+            ai_params.append([int(x, 16) for x in val.split()])
+        elif key == 'sc':
+            sc_words.extend(int(x, 16) for x in val.split())
+        elif key == 'rom-list2':
+            meta['rom-list2'] = val
+        elif key == 'rom-script':
+            meta['rom-script'] = val
+        elif key == 'script-dump':
+            pass
+        elif key == 'list2-count':
+            meta['list2-count'] = val
         elif key == 'terminator':
             terminator = val.split()[0]
             rows.append(('TERM', None, None, None))
@@ -96,7 +110,7 @@ def parse_ydk(path):
                 meta[k2] = v2
         else:
             meta[key] = val
-    return meta, rows, terminator
+    return meta, rows, terminator, ai_params, sc_words
 
 
 def to_ordinal(token, pc_to_ord):
@@ -108,7 +122,7 @@ def to_ordinal(token, pc_to_ord):
 
 
 def read_deck(kind, path, pc_to_ord):
-    meta, rows, terminator = parse_ydk(path)
+    meta, rows, terminator, ai_params, sc_words = parse_ydk(path)
     d = {
         'kind': kind,
         'id': int(meta['id']),
@@ -136,13 +150,22 @@ def read_deck(kind, path, pc_to_ord):
         d['ta'] = int(meta['ta'], 0)
         d['tb'] = int(meta['tb'], 0)
     else:
-        d['script'] = int(meta['script'], 16)
-    if 'list2' in meta:
-        m = re.match(r'ptr=([0-9A-Fa-f]+) count=(\d+) data=([0-9a-f]*)',
-                     meta['list2'])
-        assert m is not None, meta['list2']
-        d['list2'] = (int(m.group(1), 16), int(m.group(2)),
-                      bytes.fromhex(m.group(3)))
+        if 'rom-script' in meta:
+            rs = int(meta['rom-script'], 16)
+            if rs >= 0x8000000:
+                rs -= 0x08000000
+            d['rom_script'] = rs
+            d['sc_words'] = sc_words
+        else:
+            d['script'] = int(meta['script'], 16)
+    if 'rom-list2' in meta:
+        rl = int(meta['rom-list2'], 16)
+        if rl >= 0x8000000:
+            rl -= 0x08000000
+        d['list2'] = (rl,
+                      int(meta.get('list2-count', '0')),
+                      [tuple(hws) for hws in ai_params])
+        assert len(ai_params) == d['list2'][1] or d['list2'][1] == 0, path
     if 'duplicate-of' in meta:
         d['duplicate-of'] = meta['duplicate-of']
     return d
@@ -287,12 +310,12 @@ def main():
         slines.append(f'    .word {cards_label(k, i)}\n')
         slines.append(f'    .word 0x{len(d["records"]):08X}\n')
         if 'list2' in d:
-            ptr, cnt, payload = d['list2']
+            ptr, cnt, quads = d['list2']
             blines = [f'deck_pool_{i}_list2:\n']
-            for off in range(0, len(payload), 4):
-                word = int.from_bytes(payload[off:off + 4], 'little')
-                blines.append(f'    .word 0x{word:08X}\n')
-            emit(ptr - 0x08000000, blines)
+            for h0, h1, h2, h3 in quads:
+                blines.append(f'    .word 0x{(h1 << 16) | h0:08X}, '
+                              f'0x{(h3 << 16) | h2:08X}\n')
+            emit(ptr, blines)
             slines.append(f'    .word deck_pool_{i}_list2\n')
             slines.append(f'    .word 0x{cnt:08X}\n')
         else:
@@ -317,18 +340,31 @@ def main():
         slines.append(f'    .word {cards_label(k, i)}\n')
         slines.append(f'    .word 0x{len(d["records"]):08X}\n')
         if 'list2' in d:
-            ptr, cnt, payload = d['list2']
+            ptr, cnt, quads = d['list2']
             blines = [f'deck_char_{i}_list2:\n']
-            for off in range(0, len(payload), 4):
-                word = int.from_bytes(payload[off:off + 4], 'little')
-                blines.append(f'    .word 0x{word:08X}\n')
-            emit(ptr - 0x08000000, blines)
+            for h0, h1, h2, h3 in quads:
+                blines.append(f'    .word 0x{(h1 << 16) | h0:08X}, '
+                              f'0x{(h3 << 16) | h2:08X}\n')
+            emit(ptr, blines)
             slines.append(f'    .word deck_char_{i}_list2\n')
             slines.append(f'    .word 0x{cnt:08X}\n')
         else:
             slines.append('    .word 0x00000000\n')
             slines.append('    .word 0x00000000\n')
         emit(d['rom_struct'], slines)
+
+    for d in decks:
+        if 'rom_script' not in d:
+            continue
+        i = d['id']
+        lbl = f'deck_char_{i}_script'
+        sc = [f'{lbl}:\n']
+        hw = d['sc_words']
+        for kk in range(0, len(hw) - 1, 2):
+            sc.append(f'    .hword 0x{hw[kk]:04X}, 0x{hw[kk + 1]:04X}\n')
+        if len(hw) % 2:
+            sc.append(f'    .hword 0x{hw[-1]:04X}\n')
+        emit(d['rom_script'], sc)
 
     # ---- generic pool table ----
     tl = ['deck_pool_table:\n']
@@ -343,7 +379,7 @@ def main():
     for d in decks:
         c = canon[d['id']]
         tl.append(f'    .word {struct_label("char", c)}, '
-                  f'0x{d["script"]:08X}\n')
+                  f'deck_char_{d["id"]}_script\n')
     emit(CHAR_TABLE_OFF, tl)
 
     # ---- story deck pair lists + table ----

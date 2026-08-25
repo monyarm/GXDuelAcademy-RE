@@ -3,9 +3,20 @@
 # rom-cards=17E65F8
 # unk1=8000
 # unk2=3600
-# script=097E6BF8
+# rom-script=17E6BF8
 # count=50
 # duplicate-of: 21
+# script-dump 17E6BF8:
+# sc 0101 0002
+# sc 2FA8 0000
+# sc 0007 0000
+# sc 000F 0002
+# sc 0038 0002
+# sc 0024 0000
+# sc 0101 0002
+# sc 2FA9 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 1e
 # Elemental Hero Avian

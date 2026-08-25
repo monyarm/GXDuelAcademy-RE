@@ -12,14 +12,14 @@
 #main
 #section 00
 # Molten Behemoth
-17192817 #x=04 #h2=2
+17192817 #x=04 #alt=2
 #section 0a
 # Backfire
 82705573 #x=04
 # Spirit Barrier
 53239672 #x=06
 # Ring of Destruction
-83555666 #x=08 #h2=0
+83555666 #x=08 #alt=0
 #section 18
 # UFO Turtle
 60806437 #x=00

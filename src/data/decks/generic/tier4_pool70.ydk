@@ -9,11 +9,16 @@
 # ta=74
 # tb=58
 # count=9
-# list2: ptr=097E2CC0 count=4 data=4a00820080000300480083008100010047008000040000004700810004000000
+# rom-list2=17E2CC0
+# list2-count=4
+# ai-param: 004A 0082 0080 0003
+# ai-param: 0048 0083 0081 0001
+# ai-param: 0047 0080 0004 0000
+# ai-param: 0047 0081 0004 0000
 #main
 #section 0a
 # Ring of Destruction
-83555666 #x=00 #h2=0
+83555666 #x=00 #alt=0
 #section 1e
 # Mokey Mokey
 27288416 #x=00

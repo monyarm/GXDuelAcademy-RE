@@ -3,12 +3,39 @@
 # rom-cards=17E8868
 # unk1=8000
 # unk2=3600
-# script=097E9510
+# rom-script=17E9510
 # count=76
+# script-dump 17E9510:
+# sc 0101 0002
+# sc 3A34 0000
+# sc 0038 0080
+# sc 9428 0000
+# sc 0003 0080
+# sc 0000 0000
+# sc 0056 0080
+# sc 0000 0000
+# sc 0007 0000
+# sc 0005 0002
+# sc 003A 0000
+# sc 0000 0000
+# sc 0056 0000
+# sc 0000 0000
+# sc 0038 0002
+# sc 3400 0000
+# sc 004F 0080
+# sc 0001 0000
+# sc 0038 0080
+# sc B401 0000
+# sc 0038 0000
+# sc 3400 0000
+# sc 0101 0002
+# sc 3A38 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 0a
 # Magic Jammer
-77414722 #x=04 #h2=0
+77414722 #x=04 #alt=0
 #section 00
 # Elemental Hero Burstinatrix
 58932615 #x=04

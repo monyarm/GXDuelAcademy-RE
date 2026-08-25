@@ -3,14 +3,35 @@
 # rom-cards=17E6E60
 # unk1=8000
 # unk2=3600
-# script=097E75F0
+# rom-script=17E75F0
 # count=56
+# script-dump 17E75F0:
+# sc 0018 0000
+# sc 0000 0000
+# sc 005E 0001
+# sc 0000 0000
+# sc 0101 0002
+# sc 3390 0000
+# sc 0007 0001
+# sc 0000 0000
+# sc 0007 0001
+# sc 0000 0001
+# sc 0007 0001
+# sc 0000 0002
+# sc 0101 0002
+# sc 3391 0000
+# sc 0007 0001
+# sc 0000 0002
+# sc 0101 0002
+# sc 3392 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 00
 # Elemental Hero Sparkman
 20721928 #x=02
 # Elemental Hero Clayman
-84327329 #x=04 #h2=3
+84327329 #x=04 #alt=3
 # Elemental Hero Avian
 21844576 #x=00
 #section 1e
@@ -115,7 +136,7 @@
 56094445 #x=03
 #terminator 56094445
 # Gear Golem the Moving Fortress
-30190809 #x=05 #h2=2
+30190809 #x=05 #alt=2
 #section 1f
 # Cycroid
 45945685 #x=01

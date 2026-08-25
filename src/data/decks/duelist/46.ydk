@@ -3,8 +3,33 @@
 # rom-cards=17E9B60
 # unk1=8000
 # unk2=3600
-# script=097E9EA8
+# rom-script=17E9EA8
 # count=53
+# script-dump 17E9EA8:
+# sc 0101 0004
+# sc 3FAC 0000
+# sc 0007 0000
+# sc 000F 0000
+# sc 0038 0000
+# sc 1428 0000
+# sc 0003 0000
+# sc 0000 0000
+# sc 0056 0000
+# sc 0000 0000
+# sc 003A 0080
+# sc 0000 0000
+# sc 0055 0080
+# sc 0000 0000
+# sc 003A 0081
+# sc 0000 0000
+# sc 0055 0081
+# sc 0000 0000
+# sc 0038 0000
+# sc 3400 0000
+# sc 0101 0004
+# sc 3FAD 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 1e
 # Dark-Piercing Light
@@ -113,6 +138,6 @@
 1546123 #x=08
 #section 01
 # Man-Eater Bug
-54652250 #x=07 #h2=2
+54652250 #x=07 #alt=2
 # Needle Worm
-81843628 #x=03 #h2=2
+81843628 #x=03 #alt=2

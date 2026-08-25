@@ -3,12 +3,31 @@
 # rom-cards=17E8AE0
 # unk1=8000
 # unk2=3600
-# script=097E9578
+# rom-script=17E9578
 # count=75
+# script-dump 17E9578:
+# sc 0101 0002
+# sc 3A98 0000
+# sc 0038 0080
+# sc 8008 0000
+# sc 0003 0080
+# sc 0000 0000
+# sc 0056 0080
+# sc 0000 0000
+# sc 0007 0000
+# sc 0005 0002
+# sc 003A 0000
+# sc 0000 0000
+# sc 0056 0000
+# sc 0000 0000
+# sc 0101 0002
+# sc 3A99 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 0a
 # Gravity Bind
-85742772 #x=04 #h2=0
+85742772 #x=04 #alt=0
 #section 1e
 # Winged Kuriboh LV10
 98585345 #x=00

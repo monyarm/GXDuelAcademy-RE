@@ -120,6 +120,30 @@ h2!=1 occurs ONLY in the small AI-priority sections (tags 0x00, 0x01,
 year / ban-list state) evaluated by the builder's slot 0-15 jump table;
 exact condition unconfirmed.
 
+## Script blobs are now generated
+Duelist ydk files carry `# rom-script=` plus a full `# sc` halfword dump
+of each blob (bounded by the next script start).  tools/format_decks.py
+emits them as labeled blocks (`deck_char_<id>_script`) and the duelist
+table references those labels - no numeric pointers, and the former gap
+incbins for script storage are gone (decks.S is down to ONE remaining
+gap: the unexplained tail after the generic pool table,
+`0x17E4288..0x17E4B08`).
+
+## Story deck file naming
+Story decks are stored in roster order (entry k = roster id k+5), so
+tools/export_decks.py derives file names from `src/data/characters.json`
+EN names positionally (slugified; duplicates get `_2`, slots without EN
+names get `unnamed<index>`).  Roster slots without EN names:
+27/28/29 = Psycho Torrey & Lackey A/B (JP names only, see
+0x17F468C), 31 = 'dummy26' unused NPC slot, 39 = Pharaoh.
+
+## AI card groups (`src/data/ai_groups.jsonc`)
+Research export (not yet regenerated): {card, value} pair tables next to
+the story data.  Group `0x17E156C` decodes as card -> trigger-card
+mappings (traps paired with the cards they answer); other groups look
+like classification sets with counts/tags.  NOT suitable for card.json
+(membership is paired with values, not a plain flag).
+
 ## TODOs
 - [ ] Identify story decks 22/23; find Yugi-event/Pharoah/Sheppard/Test
       Proctor decks (pre-table pair data or code-driven?).

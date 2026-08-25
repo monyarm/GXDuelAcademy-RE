@@ -12,10 +12,10 @@
 #main
 #section 00
 # White Ninja
-1571945 #x=04 #h2=2
+1571945 #x=04 #alt=2
 #section 0a
 # Ninjitsu Art of Transformation
-70861343 #x=08 #h2=0
+70861343 #x=08 #alt=0
 #section 1e
 # Big Koala
 42129512 #x=02
@@ -25,7 +25,7 @@
 40133511 #x=04
 #section 01
 # Castle Gate
-36931229 #x=05 #h2=2
+36931229 #x=05 #alt=2
 #section 0b
 # Spirit Barrier
 53239672 #x=05

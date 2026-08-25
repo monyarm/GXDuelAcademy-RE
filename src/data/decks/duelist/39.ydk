@@ -3,12 +3,33 @@
 # rom-cards=17E8600
 # unk1=8000
 # unk2=3600
-# script=097E94C0
+# rom-script=17E94C0
 # count=74
+# script-dump 17E94C0:
+# sc 0101 0002
+# sc 39D0 0000
+# sc 0007 0000
+# sc 0005 0002
+# sc 003A 0000
+# sc 0000 0000
+# sc 0056 0000
+# sc 0000 0000
+# sc 0007 0000
+# sc 0000 0002
+# sc 0003 0000
+# sc 0000 0000
+# sc 0101 0002
+# sc 39D2 0000
+# sc 0038 0000
+# sc 3400 0000
+# sc 0101 0002
+# sc 39D3 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 0a
 # Reinforcements
-17814387 #x=04 #h2=0
+17814387 #x=04 #alt=0
 #section 00
 # Elemental Hero Burstinatrix
 58932615 #x=04

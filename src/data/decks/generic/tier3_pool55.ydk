@@ -12,15 +12,15 @@
 #main
 #section 00
 # Iron Blacksmith Kotetsu
-73431236 #x=02 #h2=2
+73431236 #x=02 #alt=2
 #section 0a
 # Black Pendant
-65169794 #x=02 #h2=0
+65169794 #x=02 #alt=0
 #section 18
 # Black Pendant
-65169794 #x=00 #h2=0
+65169794 #x=00 #alt=0
 # Lightning Blade
-55226821 #x=00 #h2=0
+55226821 #x=00 #alt=0
 #section 1e
 # Marauding Captain
 2460565 #x=00
@@ -34,4 +34,4 @@
 42703248 #x=08
 #section 01
 # Marshmallon
-31305911 #x=09 #h2=2
+31305911 #x=09 #alt=2

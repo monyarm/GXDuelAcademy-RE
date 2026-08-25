@@ -3,12 +3,17 @@
 # rom-cards=17EA388
 # unk1=8000
 # unk2=3600
-# script=097E9F08
+# rom-script=17E9F08
 # count=54
+# script-dump 17E9F08:
+# sc 0101 0004
+# sc 4268 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 00
 # Mystical Elf
-15025844 #x=02 #h2=3
+15025844 #x=02 #alt=3
 # Curse of Dragon
 28279543 #x=06
 #section 1e

@@ -3,8 +3,39 @@
 # rom-cards=17EAAF0
 # unk1=8000
 # unk2=3600
-# script=097EA1C0
+# rom-script=17EA1C0
 # count=58
+# script-dump 17EA1C0:
+# sc 0101 0004
+# sc 43F8 0000
+# sc 0001 0000
+# sc 0000 0000
+# sc 0101 0004
+# sc 43F9 0000
+# sc 0007 0000
+# sc 000D 0000
+# sc 0101 0004
+# sc 43FA 0000
+# sc 0007 0000
+# sc 000D 0000
+# sc 0038 0033
+# sc 3800 0000
+# sc 0038 0037
+# sc 3800 0000
+# sc 0101 0004
+# sc 43FB 0000
+# sc 0001 0000
+# sc 0000 0000
+# sc 0038 0000
+# sc 0028 0000
+# sc 0003 0000
+# sc 0000 0000
+# sc 0055 0000
+# sc 0000 0000
+# sc 0101 0004
+# sc 43FC 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 1e
 # Soul of Purity and Light

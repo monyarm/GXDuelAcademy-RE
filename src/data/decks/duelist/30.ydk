@@ -3,8 +3,27 @@
 # rom-cards=17E73C8
 # unk1=8000
 # unk2=3600
-# script=097E78A0
+# rom-script=17E78A0
 # count=53
+# script-dump 17E78A0:
+# sc 0018 0000
+# sc 0000 0000
+# sc 005E 0001
+# sc 0000 0000
+# sc 0101 0002
+# sc 34BC 0000
+# sc 0062 0002
+# sc 0000 0000
+# sc 0062 0000
+# sc 0000 0000
+# sc 0101 0002
+# sc 34BD 0000
+# sc 0019 0000
+# sc 0000 0000
+# sc 0101 0002
+# sc 34BE 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 00
 # Elemental Hero Sparkman

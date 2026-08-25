@@ -15,9 +15,9 @@
 83011277 #x=04
 #section 0a
 # Backup Soldier
-36280194 #x=06 #h2=0
+36280194 #x=06 #alt=0
 # Back to Square One
-47453433 #x=04 #h2=0
+47453433 #x=04 #alt=0
 #section 18
 # Right Leg of the Forbidden One
 8124921 #x=00
@@ -38,6 +38,6 @@
 74191942 #x=04
 #section 01
 # Wall of Illusion
-13945283 #x=03 #h2=3
+13945283 #x=03 #alt=3
 # Blue-Eyes White Dragon
 89631139 #x=05

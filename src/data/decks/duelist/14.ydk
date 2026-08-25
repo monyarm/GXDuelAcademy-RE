@@ -3,9 +3,30 @@
 # rom-cards=17E5A30
 # unk1=8000
 # unk2=3600
-# script=097E63A0
+# rom-script=17E63A0
 # count=52
-# list2: ptr=097E5BD0 count=1 data=4800010000000000
+# rom-list2=17E5BD0
+# list2-count=1
+# ai-param: 0048 0001 0000 0000
+# script-dump 17E63A0:
+# sc 0214 0001
+# sc 0000 0000
+# sc 0101 0002
+# sc 2BC0 0000
+# sc 0016 0000
+# sc 0000 0000
+# sc 0101 0002
+# sc 2BC1 0000
+# sc 0007 0000
+# sc 0005 0002
+# sc 0057 0001
+# sc 0000 0000
+# sc 8029 03E8
+# sc 0000 0000
+# sc 0101 0002
+# sc 2BC2 0000
+# sc 0000 0000
+# sc 0000 0000
 #main
 #section 00
 # Elemental Hero Bubbleman
