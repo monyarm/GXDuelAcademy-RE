@@ -290,7 +290,7 @@ def main():
         assert zero == 0, i
         s = ptr - 0x08000000
         lines = [
-            f'# gxda-story id={i} name={STORY_NAMES[i]}',
+            f'# gxda-story id={i}',
             f'# rom-list={s:06X}',
             f'# count={pair_count}',
             '#main',
@@ -298,9 +298,12 @@ def main():
         for k in range(pair_count):
             o, c = struct.unpack_from('<2I', rom, s + k * 8)
             name = ord_to_name.get(o, f'?ordinal {o}')
-            for _ in range(c):
-                lines.append(f'# {name}')
-                lines.append(ref(o))
+            lines.append(f'# {name}')
+            token = ref(o)
+            if c == 0:
+                lines.append(f'{token} #alt=0')
+            else:
+                lines.extend([token] * c)
         with open(os.path.join(story_dir,
                                f'{STORY_NAMES[i]}.ydk'), 'w') as f:
             f.write('\n'.join(lines) + '\n')
@@ -339,13 +342,11 @@ def main():
             a, b = struct.unpack_from('<2I', rom, o)
             ordinal, count = (b, a) if fmt == 'count-first' else (a, b)
             card_name = ord_to_name.get(ordinal, f'?ordinal {ordinal}')
+            lines.append(f'# {card_name}')
             if count == 0:
-                lines.append(f'# {card_name}')
-                lines.append(f'{ref(ordinal)} #h2=0')
+                lines.append(f'{ref(ordinal)} #alt=0')
             else:
-                for _ in range(count):
-                    lines.append(f'# {card_name}')
-                    lines.append(ref(ordinal))
+                lines.extend([ref(ordinal)] * count)
             o += 8
         with open(os.path.join(story_dir, f'{name}.ydk'), 'w') as f:
             f.write('\n'.join(lines) + '\n')

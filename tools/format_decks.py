@@ -223,8 +223,8 @@ def main():
             token = parts[0]
             copies = None
             for ann in parts[1:]:
-                if ann.startswith('#h2='):
-                    copies = int(ann[4:])
+                if ann.startswith('#alt='):
+                    copies = int(ann[5:])
             o = pc_to_ord.get(token)
             if o is None:
                 assert token.startswith('ORD:'), token
