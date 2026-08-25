@@ -1,0 +1,41 @@
+# gxda-deck id=19
+# rom-struct=17E61A0
+# rom-cards=17E6130
+# unk1=8000
+# unk2=3600
+# script=097E6550
+# count=14
+#main
+#section 00
+# Elemental Hero Avian
+21844576 #x=00
+#section 0a
+# Hero Signal
+22020907 #x=00 #h2=0
+# Trap Hole
+4206964 #x=02 #h2=0
+#section 1e
+# Elemental Hero Avian
+21844576 #x=00
+# Bubble Shuffle
+61968753 #x=02
+# Elemental Hero Burstinatrix
+58932615 #x=04
+# Skyscraper
+63035430 #x=06
+# Elemental Hero Clayman
+84327329 #x=08
+#section 16
+# Elemental Hero Flame Wingman
+35809262 #x=00
+# Elemental Hero Thunder Giant
+61204971 #x=02
+# Steam Gyroid
+5368615 #x=04
+# F.G.D.
+99267150 #x=06
+# Cyber End Dragon
+1546123 #x=08
+#section 1b
+# Cycroid
+45945685 #x=01

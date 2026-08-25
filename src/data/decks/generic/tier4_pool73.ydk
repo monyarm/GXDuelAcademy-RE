@@ -1,0 +1,30 @@
+# gxda-pool id=73
+# rom-struct=17E2EA8
+# rom-cards=17E2E70
+# head_hw0=100
+# head_hw1=5700
+# unk2=3600
+# tier=4
+# tsize=1200
+# ta=88
+# tb=72
+# count=7
+#main
+#section 00
+# Gyaku-Gire Panda
+9817927 #x=00
+# Catapult Turtle
+95727991 #x=02 #h2=2
+#section 0a
+# Ojama Trio
+29843091 #x=00 #h2=0
+# Token Feastevil
+83675475 #x=02 #h2=0
+#section 1e
+# Mystical Space Typhoon
+5318639 #x=02
+# Statue of the Wicked
+65810489 #x=04
+#section 01
+# Kangaroo Champ
+95789089 #x=09

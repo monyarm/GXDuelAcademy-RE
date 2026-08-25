@@ -1,0 +1,32 @@
+# gxda-pool id=29
+# rom-struct=17E1F08
+# rom-cards=17E1EC8
+# head_hw0=1300
+# head_hw1=5400
+# unk2=3600
+# tier=2
+# tsize=660
+# ta=64
+# tb=48
+# count=8
+#main
+#section 00
+# KA-2 Des Scissors
+52768103 #x=00
+#section 18
+# Mystic Plasma Zone
+18161786 #x=00
+#section 1e
+# Archfiend Soldier
+49881766 #x=00
+# Summoned Skull
+70781052 #x=02
+# Limiter Removal
+23171610 #x=04
+# Upstart Goblin
+70368879 #x=06
+#section 01
+# Mecha-Dog Marron
+94667532 #x=07
+# Reshef the Dark Being
+62420419 #x=09

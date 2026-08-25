@@ -1,0 +1,27 @@
+# gxda-pool id=22
+# rom-struct=17E1CE0
+# rom-cards=17E1CB0
+# head_hw0=1500
+# head_hw1=1500
+# unk2=3600
+# tier=2
+# tsize=660
+# ta=32
+# tb=21
+# count=6
+#main
+#section 00
+# Guardian Sphinx
+40659562 #x=04 #h2=2
+#section 1e
+# Delinquent Duo
+44763025 #x=02
+# Don Zaloog
+76922029 #x=04
+#section 01
+# Kuriboh
+40640057 #x=03 #h2=2
+# Kuriboh
+40640057 #x=05 #h2=2
+# Kuriboh
+40640057 #x=07 #h2=2

@@ -1,0 +1,43 @@
+# gxda-pool id=95
+# rom-struct=17E38C8
+# rom-cards=17E3828
+# head_hw0=2000
+# head_hw1=6600
+# unk2=3600
+# tier=5
+# tsize=2040
+# ta=79
+# tb=63
+# count=12
+# list2: ptr=097E3888 count=8 data=48000100000001004a00820080000300480083008100010048008400020001004700000004000000470002000400000047008000040000004700810004000000
+#main
+#section 00
+# Wingweaver
+31447217 #x=00
+#section 0a
+# Premature Burial
+70828912 #x=00
+#section 00
+# Kycoo the Ghost Destroyer
+88240808 #x=09
+#section 1e
+# Special Hurricane
+42598242 #x=00
+# Breaker the Magical Warrior
+71413901 #x=02
+# Chaos Emperor Dragon - Envoy of the End
+82301904 #x=04
+# Giant Trunade
+42703248 #x=06
+#section 01
+# Gogiga Gagagigo
+39674352 #x=05
+# Giga Gagagigo
+43793530 #x=07
+#section 0b
+# Call of the Haunted
+97077563 #x=05
+# Premature Burial
+70828912 #x=07
+# Autonomous Action Unit
+71453557 #x=09

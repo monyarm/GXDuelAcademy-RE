@@ -1,0 +1,29 @@
+# gxda-pool id=4
+# rom-struct=17E1760
+# rom-cards=17E1730
+# head_hw0=650
+# head_hw1=1000
+# unk2=3600
+# tier=1
+# tsize=480
+# ta=43
+# tb=29
+# count=6
+#main
+#section 0a
+# Call of the Haunted
+97077563 #x=08 #h2=0
+#section 1a
+# Cannon Soldier
+11384280 #x=00
+#section 1e
+# Megamorph
+22046459 #x=02
+# Gearfried the Iron Knight
+423705 #x=04
+#section 01
+# Meteor B. Dragon
+90660762 #x=05
+#section 0b
+# Skull Invitation
+98139712 #x=01

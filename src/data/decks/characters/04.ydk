@@ -1,0 +1,38 @@
+# gxda-deck id=4
+# rom-struct=17E4B70
+# rom-cards=17E4B08
+# unk1=8000
+# unk2=3600
+# script=097E4C98
+# count=13
+# duplicate-of: 0
+#main
+#section 18
+# Blue-Eyes White Dragon
+89631139 #x=00
+# Time Wizard
+71625222 #x=02
+# Black Luster Soldier
+5405694 #x=04
+#section 16
+# Flame Swordsman
+45231177 #x=00
+#section 18
+# Dark Hole
+53129443 #x=06
+# Horn of the Unicorn
+64047146 #x=08
+# Umi
+22702055 #x=0a
+# Scapegoat
+73915051 #x=0c
+# Messenger of Peace
+44656491 #x=0e
+# Black Luster Ritual
+55761792 #x=10
+# Trap Hole
+4206964 #x=12
+# Imperial Order
+61740673 #x=14
+# Magic Jammer
+77414722 #x=16

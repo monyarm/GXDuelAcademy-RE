@@ -1,0 +1,26 @@
+# gxda-pool id=6
+# rom-struct=17E17F8
+# rom-cards=17E17C8
+# head_hw0=1000
+# head_hw1=2800
+# unk2=3600
+# tier=1
+# tsize=420
+# ta=77
+# tb=61
+# count=6
+#main
+#section 1e
+# Book of Taiyou
+38699854 #x=00
+# Dark Driceratops
+65287621 #x=02
+# Man-Eater Bug
+54652250 #x=04
+# Ultra Evolution Pill
+22431243 #x=06
+# Change of Heart
+4031928 #x=08
+#section 01
+# Balloon Lizard
+39892082 #x=09 #h2=2

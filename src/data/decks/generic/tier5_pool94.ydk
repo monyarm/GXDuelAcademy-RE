@@ -1,0 +1,28 @@
+# gxda-pool id=94
+# rom-struct=17E3810
+# rom-cards=17E37D8
+# head_hw0=100
+# head_hw1=3400
+# unk2=3600
+# tier=5
+# tsize=1620
+# ta=76
+# tb=60
+# count=6
+# list2: ptr=097E3808 count=1 data=4800000081000000
+#main
+#section 0a
+# Snatch Steal
+45986603 #x=02
+#section 1e
+# Injection Fairy Lily
+79575620 #x=00
+# Dark Hole
+53129443 #x=02
+# Emergency Provisions
+53046408 #x=04
+#section 01
+# Wall of Illusion
+13945283 #x=09 #h2=3
+# Blue-Eyes Ultimate Dragon
+23995346 #x=00

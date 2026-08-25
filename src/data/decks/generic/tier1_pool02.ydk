@@ -1,0 +1,28 @@
+# gxda-pool id=2
+# rom-struct=17E16D8
+# rom-cards=17E16A8
+# head_hw0=1000
+# head_hw1=5500
+# unk2=3600
+# tier=1
+# tsize=480
+# ta=36
+# tb=25
+# count=6
+#main
+#section 0a
+# Royal Surrender
+56058888 #x=04 #h2=0
+# Seven Tools of the Bandit
+3819470 #x=06 #h2=0
+#section 1e
+# Piranha Army
+50823978 #x=02
+# Snatch Steal
+45986603 #x=04
+#section 01
+# Master of Oz
+27134689 #x=05
+#section 0b
+# Imperial Order
+61740673 #x=03 #h2=0

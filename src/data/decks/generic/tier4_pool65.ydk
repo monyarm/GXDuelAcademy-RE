@@ -1,0 +1,32 @@
+# gxda-pool id=65
+# rom-struct=17E2AF0
+# rom-cards=17E2AB0
+# head_hw0=100
+# head_hw1=4500
+# unk2=3600
+# tier=4
+# tsize=1200
+# ta=34
+# tb=23
+# count=8
+#main
+#section 0a
+# Ceasefire
+36468556 #x=08 #h2=0
+# Fatal Abacus
+77910045 #x=06
+#section 1e
+# The Shallow Grave
+43434803 #x=02
+# Back to Square One
+47453433 #x=04
+# Total Defense Shogun
+75372290 #x=06
+# Mataza the Zapper
+22609617 #x=08
+#section 01
+# Jinzo
+77585513 #x=05
+#section 1b
+# Penumbral Soldier Lady
+64751286 #x=01

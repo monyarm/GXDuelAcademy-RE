@@ -1,0 +1,28 @@
+# gxda-pool id=10
+# rom-struct=17E1930
+# rom-cards=17E1900
+# head_hw0=1100
+# head_hw1=1900
+# unk2=3600
+# tier=1
+# tsize=420
+# ta=93
+# tb=77
+# count=6
+#main
+#section 00
+# Gemini Elf
+69140098 #x=00
+# Kangaroo Champ
+95789089 #x=02
+#section 0a
+# Tragedy
+35686187 #x=00 #h2=0
+#section 1e
+# Winged Kuriboh
+57116033 #x=00
+#section 01
+# Earthbound Spirit
+67105242 #x=07 #h2=2
+# Kycoo the Ghost Destroyer
+88240808 #x=09

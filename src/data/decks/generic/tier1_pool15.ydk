@@ -1,0 +1,28 @@
+# gxda-pool id=15
+# rom-struct=17E1AA0
+# rom-cards=17E1A70
+# head_hw0=4700
+# head_hw1=2800
+# unk2=3600
+# tier=1
+# tsize=360
+# ta=109
+# tb=90
+# count=6
+#main
+#section 1a
+# Dark Elf
+21417692 #x=00 #h2=3
+#section 1e
+# Premature Burial
+70828912 #x=00
+# Megamorph
+22046459 #x=02
+# Amphibious Bugroth MK-3
+64342551 #x=04
+#section 14
+# Umi
+22702055 #x=00
+#section 01
+# Empress Mantis
+58818411 #x=05

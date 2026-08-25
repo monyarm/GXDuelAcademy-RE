@@ -1,0 +1,28 @@
+# gxda-pool id=42
+# rom-struct=17E2358
+# rom-cards=17E2320
+# head_hw0=100
+# head_hw1=5400
+# unk2=3600
+# tier=3
+# tsize=720
+# ta=16
+# tb=11
+# count=7
+#main
+#section 1e
+# Book of Moon
+14087893 #x=00
+# Shinato, King of a Higher Plane
+86327225 #x=00
+# Shinato's Ark
+60365591 #x=02
+# Snatch Steal
+45986603 #x=04
+# Mad Dog of Darkness
+79182538 #x=06
+#section 01
+# B. Skull Dragon
+11901678 #x=05
+# Meteor B. Dragon
+90660762 #x=07

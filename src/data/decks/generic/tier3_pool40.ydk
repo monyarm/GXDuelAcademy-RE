@@ -1,0 +1,32 @@
+# gxda-pool id=40
+# rom-struct=17E22A0
+# rom-cards=17E2268
+# head_hw0=3000
+# head_hw1=3000
+# unk2=3600
+# tier=3
+# tsize=780
+# ta=4
+# tb=2
+# count=7
+#main
+#section 00
+# Mine Golem
+76321376 #x=04
+#section 0a
+# Minefield Eruption
+85519211 #x=04 #h2=0
+#section 18
+# Mine Golem
+76321376 #x=00
+#section 1a
+# Mine Golem
+76321376 #x=00
+#section 1e
+# Giant Rat
+97017120 #x=00
+# Premature Burial
+70828912 #x=02
+#section 01
+# Valkyrion the Magna Warrior
+75347539 #x=07

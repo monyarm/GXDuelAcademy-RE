@@ -1,0 +1,37 @@
+# gxda-pool id=91
+# rom-struct=17E36F0
+# rom-cards=17E36A0
+# head_hw0=100
+# head_hw1=6000
+# unk2=3600
+# tier=5
+# tsize=1260
+# ta=54
+# tb=40
+# count=10
+#main
+#section 0a
+# Conscription
+31000575 #x=08 #h2=0
+#section 18
+# B. Skull Dragon
+11901678 #x=06
+# B. Skull Dragon
+11901678 #x=06
+#section 1a
+# Summoned Skull
+70781052 #x=06
+#section 1e
+# Back to Square One
+47453433 #x=00
+# Red-Eyes B. Dragon
+74677422 #x=02
+# Dragon's Mirror
+71490127 #x=04
+# Summoned Skull
+70781052 #x=06
+# Polymerization
+24094653 #x=08
+#section 01
+# Summoned Skull
+70781052 #x=05

@@ -1,0 +1,37 @@
+# gxda-pool id=79
+# rom-struct=17E30F8
+# rom-cards=17E30A8
+# head_hw0=800
+# head_hw1=2900
+# unk2=3600
+# tier=4
+# tsize=780
+# ta=117
+# tb=97
+# count=10
+#main
+#section 00
+# Magician of Faith
+31560081 #x=00
+#section 0a
+# Fatal Abacus
+77910045 #x=00
+#section 1a
+# Swords of Revealing Light
+72302403 #x=00
+#section 1e
+# Tsukuyomi
+34853266 #x=00
+# Man-Eater Bug
+54652250 #x=02
+# Lightning Vortex
+69162969 #x=04
+# Book of Taiyou
+38699854 #x=06
+#section 01
+# Steel Ogre Grotto #1
+29172562 #x=05 #h2=2
+# Steel Ogre Grotto #1
+29172562 #x=07 #h2=2
+# Steel Ogre Grotto #1
+29172562 #x=09 #h2=2

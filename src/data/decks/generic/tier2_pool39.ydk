@@ -1,0 +1,30 @@
+# gxda-pool id=39
+# rom-struct=17E2250
+# rom-cards=17E2218
+# head_hw0=100
+# head_hw1=3500
+# unk2=3600
+# tier=2
+# tsize=660
+# ta=113
+# tb=94
+# count=6
+# list2: ptr=097E2248 count=1 data=4900010000000100
+#main
+#section 00
+# Indomitable Fighter Lei Lei
+84173492 #x=04
+#section 0a
+# Protective Soul Ailin
+11678191 #x=04
+#section 1e
+# Mystic Tomato
+83011277 #x=00
+#section 18
+# Cannon Soldier
+11384280 #x=00
+#section 01
+# Mad Lobster
+97240270 #x=05
+# Mad Sword Beast
+79870141 #x=07

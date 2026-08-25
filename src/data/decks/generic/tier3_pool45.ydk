@@ -1,0 +1,31 @@
+# gxda-pool id=45
+# rom-struct=17E2448
+# rom-cards=17E2410
+# head_hw0=2000
+# head_hw1=2500
+# unk2=3600
+# tier=3
+# tsize=780
+# ta=47
+# tb=33
+# count=7
+#main
+#section 00
+# Mother Grizzly
+57839750 #x=04
+#section 18
+# Maiden of the Aqua
+17214465 #x=00
+#section 1a
+# Mother Grizzly
+57839750 #x=00
+# Amphibious Bugroth MK-3
+64342551 #x=00
+#section 1e
+# Salvage
+96947648 #x=00
+# Axe of Despair
+40619825 #x=00
+#section 01
+# Blue-Eyes White Dragon
+89631139 #x=05

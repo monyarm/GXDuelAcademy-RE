@@ -1,0 +1,34 @@
+# gxda-pool id=16
+# rom-struct=17E1B00
+# rom-cards=17E1AB8
+# head_hw0=100
+# head_hw1=1600
+# unk2=3600
+# tier=1
+# tsize=480
+# ta=110
+# tb=91
+# count=9
+#main
+#section 00
+# Crass Clown
+93889755 #x=04 #h2=3
+#section 0a
+# Call of the Haunted
+97077563 #x=06 #h2=0
+# DNA Surgery
+74701381 #x=08 #h2=0
+#section 1e
+# Tribe-Infecting Virus
+33184167 #x=04
+# Mage Power
+83746708 #x=06
+#section 01
+# Jinzo
+77585513 #x=03
+# Marauding Captain
+2460565 #x=05
+# Marauding Captain
+2460565 #x=07
+# Spell Canceller
+84636823 #x=09

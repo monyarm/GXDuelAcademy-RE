@@ -1,0 +1,32 @@
+# gxda-pool id=8
+# rom-struct=17E1890
+# rom-cards=17E1850
+# head_hw0=1000
+# head_hw1=2400
+# unk2=3600
+# tier=1
+# tsize=420
+# ta=84
+# tb=68
+# count=8
+#main
+#section 00
+# Blue-Eyes White Dragon
+89631139 #x=00
+#section 1e
+# Kaiser Glider
+52824910 #x=00
+# Soul of Purity and Light
+77527210 #x=02
+# Back to Square One
+47453433 #x=04
+# Jinzo
+77585513 #x=06
+# Book of Taiyou
+38699854 #x=08
+#section 01
+# Hane-Hane
+7089711 #x=09 #h2=2
+#section 0b
+# Gravity Bind
+85742772 #x=09

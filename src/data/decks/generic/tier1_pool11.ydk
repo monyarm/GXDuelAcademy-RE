@@ -1,0 +1,30 @@
+# gxda-pool id=11
+# rom-struct=17E1980
+# rom-cards=17E1948
+# head_hw0=4100
+# head_hw1=4000
+# unk2=300
+# tier=1
+# tsize=300
+# ta=97
+# tb=80
+# count=7
+#main
+#section 00
+# Mad Dog of Darkness
+79182538 #x=00
+#section 0a
+# Call of the Haunted
+97077563 #x=00 #h2=0
+#section 1e
+# Megamorph
+22046459 #x=00
+# Axe of Despair
+40619825 #x=02
+# Order to Charge
+78986941 #x=04
+# Premature Burial
+70828912 #x=06
+#section 01
+# Blue-Eyes Ultimate Dragon
+23995346 #x=09

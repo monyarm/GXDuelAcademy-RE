@@ -1,0 +1,25 @@
+# gxda-pool id=7
+# rom-struct=17E1838
+# rom-cards=17E1810
+# head_hw0=1000
+# head_hw1=1600
+# unk2=3600
+# tier=1
+# tsize=360
+# ta=83
+# tb=67
+# count=5
+#main
+#section 00
+# Sasuke Samurai
+16222645 #x=00
+#section 1e
+# Tsukuyomi
+34853266 #x=00
+# Tribute to the Doomed
+79759861 #x=02
+# Lightning Vortex
+69162969 #x=04
+#section 01
+# Spell Canceller
+84636823 #x=09

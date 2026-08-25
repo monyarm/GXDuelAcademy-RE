@@ -1,0 +1,31 @@
+# gxda-pool id=69
+# rom-struct=17E2C60
+# rom-cards=17E2C20
+# head_hw0=1000
+# head_hw1=2400
+# unk2=3600
+# tier=4
+# tsize=960
+# ta=71
+# tb=55
+# count=8
+#main
+#section 00
+# Green Gadget
+41172955 #x=00
+# Red Gadget
+86445415 #x=02
+# Yellow Gadget
+13839120 #x=04
+#section 1e
+# Red Gadget - Stronghold
+13955608 #x=00
+# Catapult Turtle
+95727991 #x=00
+# Dark Hole
+53129443 #x=00
+# Cathedral of Nobles
+29762407 #x=00
+#section 01
+# Summoned Skull
+70781052 #x=09

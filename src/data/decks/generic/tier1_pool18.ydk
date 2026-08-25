@@ -1,0 +1,29 @@
+# gxda-pool id=18
+# rom-struct=17E1B88
+# rom-cards=17E1B58
+# head_hw0=100
+# head_hw1=3600
+# unk2=3600
+# tier=1
+# tsize=480
+# ta=112
+# tb=93
+# count=6
+#main
+#section 00
+# Vorse Raider
+14898066 #x=04 #h2=3
+#section 0a
+# Call of the Haunted
+97077563 #x=04 #h2=0
+#section 16
+# Blue-Eyes Ultimate Dragon
+23995346 #x=00
+#section 1e
+# Cathedral of Nobles
+29762407 #x=00
+# Mystical Beast Serket
+89194033 #x=02
+#section 01
+# St. Joan
+21175632 #x=05

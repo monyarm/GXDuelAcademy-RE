@@ -1,0 +1,45 @@
+# gxda-pool id=96
+# rom-struct=17E3950
+# rom-cards=17E38E0
+# head_hw0=1100
+# head_hw1=2900
+# unk2=3600
+# tier=5
+# tsize=1440
+# ta=104
+# tb=85
+# count=14
+#main
+#section 00
+# Blast Magician
+21051146 #x=04
+#section 1a
+# Marauding Captain
+2460565 #x=00
+#section 18
+# Toon Table of Contents
+89997728 #x=00
+# Toon Table of Contents
+89997728 #x=00
+# Toon World
+15259703 #x=00
+# Gearfried the Iron Knight
+423705 #x=00
+# Upstart Goblin
+70368879 #x=00
+#section 1e
+# Sword of Deep-Seated
+98495314 #x=00
+# The Warrior Returning Alive
+95281259 #x=02
+# Toon Table of Contents
+89997728 #x=04
+# Upstart Goblin
+70368879 #x=06
+# Reinforcement of the Army
+32807846 #x=08
+#section 01
+# Valkyrion the Magna Warrior
+75347539 #x=05
+# Meteor B. Dragon
+90660762 #x=07

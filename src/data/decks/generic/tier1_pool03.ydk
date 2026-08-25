@@ -1,0 +1,25 @@
+# gxda-pool id=3
+# rom-struct=17E1718
+# rom-cards=17E16F0
+# head_hw0=1100
+# head_hw1=1100
+# unk2=3600
+# tier=1
+# tsize=480
+# ta=41
+# tb=28
+# count=5
+#main
+#section 16
+# Thousand-Eyes Restrict
+63519819 #x=00
+#section 1e
+# Magical Scientist
+34206604 #x=02
+# Fusion Weapon
+27967615 #x=04
+#section 01
+# The Fiend Megacyber
+66362965 #x=05
+# Spell Canceller
+84636823 #x=07

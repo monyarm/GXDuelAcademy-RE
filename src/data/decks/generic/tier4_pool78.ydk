@@ -1,0 +1,40 @@
+# gxda-pool id=78
+# rom-struct=17E3090
+# rom-cards=17E3030
+# head_hw0=1000
+# head_hw1=3000
+# unk2=3600
+# tier=4
+# tsize=1080
+# ta=115
+# tb=95
+# count=11
+# list2: ptr=097E3088 count=1 data=4800830082000000
+#main
+#section 00
+# Hane-Hane
+7089711 #x=00 #h2=2
+#section 1a
+# Blue-Eyes White Dragon
+89631139 #x=00
+# Jinzo
+77585513 #x=00
+#section 1e
+# Mystical Space Typhoon
+5318639 #x=00
+# Premature Burial
+70828912 #x=02
+# Thestalos the Firestorm Monarch
+26205777 #x=04
+# Ancient Gear Golem
+83104731 #x=06
+#section 01
+# Wingweaver
+31447217 #x=05
+# Guardian Angel Joan
+68007326 #x=07
+# Shinato, King of a Higher Plane
+86327225 #x=09
+#section 0b
+# Call of the Haunted
+97077563 #x=09

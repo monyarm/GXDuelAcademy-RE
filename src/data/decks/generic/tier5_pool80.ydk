@@ -1,0 +1,86 @@
+# gxda-pool id=80
+# rom-struct=17E3220
+# rom-cards=17E3110
+# head_hw0=100
+# head_hw1=5200
+# unk2=3600
+# tier=5
+# tsize=1320
+# ta=5
+# tb=3
+# count=34
+#main
+#section 00
+# Needle Worm
+81843628 #x=02 #h2=2
+# Penguin Soldier
+93920745 #x=04 #h2=2
+#section 0a
+# D.D. Dynamite
+8628798 #x=04 #h2=0
+#section 1e
+# Banisher of the Light
+61528025 #x=00
+# Card Destruction
+72892473 #x=02
+# Soul Release
+5758500 #x=04
+#section 01
+# Jinzo
+77585513 #x=05
+# Spell Canceller
+84636823 #x=07
+#section 1b
+# Mechanicalchaser
+7359741 #x=01
+# Mechanicalchaser
+7359741 #x=01
+# Mechanicalchaser
+7359741 #x=01
+# Vorse Raider
+14898066 #x=01
+# Vorse Raider
+14898066 #x=01
+#section 19
+# Blue-Eyes White Dragon
+89631139 #x=01
+# Blue-Eyes White Dragon
+89631139 #x=01
+# Blue-Eyes White Dragon
+89631139 #x=01
+# Mystical Elf
+15025844 #x=01
+# Mystical Elf
+15025844 #x=01
+# Mystical Elf
+15025844 #x=01
+# Baby Dragon
+88819587 #x=01
+# Baby Dragon
+88819587 #x=01
+# Baby Dragon
+88819587 #x=01
+# Ryu-Kishin
+15303296 #x=01
+# Ryu-Kishin
+15303296 #x=01
+# Ryu-Kishin
+15303296 #x=01
+# Feral Imp
+41392891 #x=01
+# Feral Imp
+41392891 #x=01
+# Feral Imp
+41392891 #x=01
+# Shadow Specter
+40575313 #x=01
+# Shadow Specter
+40575313 #x=01
+# Shadow Specter
+40575313 #x=01
+# Blackland Fire Dragon
+87564352 #x=01
+# Blackland Fire Dragon
+87564352 #x=01
+# Blackland Fire Dragon
+87564352 #x=01

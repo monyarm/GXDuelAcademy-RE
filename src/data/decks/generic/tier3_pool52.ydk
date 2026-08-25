@@ -1,0 +1,34 @@
+# gxda-pool id=52
+# rom-struct=17E2690
+# rom-cards=17E2648
+# head_hw0=1300
+# head_hw1=3200
+# unk2=3600
+# tier=3
+# tsize=720
+# ta=69
+# tb=53
+# count=9
+#main
+#section 0a
+# Lightning Blade
+55226821 #x=00 #h2=0
+# Curse of Aging
+41398771 #x=02 #h2=0
+# Ring of Destruction
+83555666 #x=04 #h2=0
+#section 1e
+# Marauding Captain
+2460565 #x=00
+# Vorse Raider
+14898066 #x=00
+# Mataza the Zapper
+22609617 #x=02
+#section 01
+# Dragon Zombie
+66672569 #x=07
+# Dragon Zombie
+66672569 #x=09
+#section 0b
+# Chain Burst
+48276469 #x=07

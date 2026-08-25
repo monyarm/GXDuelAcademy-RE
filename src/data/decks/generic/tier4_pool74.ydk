@@ -1,0 +1,39 @@
+# gxda-pool id=74
+# rom-struct=17E2F18
+# rom-cards=17E2EC0
+# head_hw0=2000
+# head_hw1=2000
+# unk2=3600
+# tier=4
+# tsize=960
+# ta=90
+# tb=74
+# count=11
+#main
+#section 00
+# Shining Angel
+95956346 #x=00
+# Shining Angel
+95956346 #x=02
+# Granadora
+13944422 #x=04
+#section 16
+# XYZ-Dragon Cannon
+91998119 #x=02
+#section 1e
+# X-Head Cannon
+62651957 #x=00
+# Y-Dragon Head
+65622692 #x=02
+# Z-Metal Tank
+64500000 #x=04
+# Pot of Generosity
+70278545 #x=06
+# Monster Gate
+43040603 #x=0a
+#section 01
+# Granadora
+13944422 #x=09
+#section 0b
+# Messenger of Peace
+44656491 #x=09

@@ -1,0 +1,35 @@
+# gxda-pool id=41
+# rom-struct=17E2308
+# rom-cards=17E22B8
+# head_hw0=100
+# head_hw1=2000
+# unk2=3600
+# tier=3
+# tsize=780
+# ta=11
+# tb=7
+# count=10
+#main
+#section 1a
+# Skull Servant
+32274490 #x=00
+# Skull Servant
+32274490 #x=00
+# Skull Servant
+32274490 #x=00
+#section 1e
+# King of the Skull Servants
+36021814 #x=00
+# Dark Factory of Mass Production
+90928333 #x=00
+# Back to Square One
+47453433 #x=00
+# Tribute to the Doomed
+79759861 #x=00
+#section 01
+# Blue-Eyes White Dragon
+89631139 #x=03
+# Blue-Eyes White Dragon
+89631139 #x=05
+# Blue-Eyes White Dragon
+89631139 #x=07

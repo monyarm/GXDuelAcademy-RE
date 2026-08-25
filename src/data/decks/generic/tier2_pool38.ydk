@@ -1,0 +1,41 @@
+# gxda-pool id=38
+# rom-struct=17E2200
+# rom-cards=17E21A0
+# head_hw0=100
+# head_hw1=5700
+# unk2=3600
+# tier=2
+# tsize=660
+# ta=101
+# tb=83
+# count=12
+#main
+#section 00
+# Mother Grizzly
+57839750 #x=04
+#section 18
+# Des Frog
+84451804 #x=00
+# Des Frog
+84451804 #x=00
+# Des Frog
+84451804 #x=00
+#section 1a
+# T.A.D.P.O.L.E.
+10456559 #x=00
+#section 1e
+# T.A.D.P.O.L.E.
+10456559 #x=00
+# T.A.D.P.O.L.E.
+10456559 #x=02
+# Des Croaking
+44883830 #x=04
+# Graceful Charity
+79571449 #x=06
+#section 01
+# Blue-Eyes White Dragon
+89631139 #x=03
+# Blue-Eyes White Dragon
+89631139 #x=05
+# Blue-Eyes White Dragon
+89631139 #x=07

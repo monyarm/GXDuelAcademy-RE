@@ -1,0 +1,32 @@
+# gxda-pool id=9
+# rom-struct=17E18E8
+# rom-cards=17E18A8
+# head_hw0=1000
+# head_hw1=4400
+# unk2=3600
+# tier=1
+# tsize=540
+# ta=85
+# tb=69
+# count=8
+#main
+#section 00
+# Dark Driceratops
+65287621 #x=00
+#section 0a
+# Magical Explosion
+32723153 #x=00 #h2=0
+#section 1e
+# Axe of Despair
+40619825 #x=00
+# Tribute to the Doomed
+79759861 #x=02
+# Mystic Plasma Zone
+18161786 #x=04
+# Summoned Skull
+70781052 #x=06
+# Dark Hole
+53129443 #x=08
+#section 01
+# Marshmallon
+31305911 #x=09 #h2=3

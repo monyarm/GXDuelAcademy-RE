@@ -1,0 +1,121 @@
+# gxda-deck id=35
+# rom-struct=17E7FE8
+# rom-cards=17E7E38
+# unk1=8000
+# unk2=3600
+# script=097E91F8
+# count=54
+#main
+#section 00
+# Elemental Hero Avian
+21844576 #x=04
+#section 1e
+# Mystical Space Typhoon
+5318639 #x=00
+# Book of Moon
+14087893 #x=02
+#section 18
+# Elemental Hero Avian
+21844576 #x=00
+# Bubble Shuffle
+61968753 #x=02
+# Elemental Hero Burstinatrix
+58932615 #x=04
+# Skyscraper
+63035430 #x=06
+# Hero Signal
+22020907 #x=08
+# Elemental Hero Clayman
+84327329 #x=0a
+# Winged Kuriboh
+57116033 #x=0c
+# Power Bond
+37630732 #x=0e
+# Blue-Eyes White Dragon
+89631139 #x=10
+# Gravity Bind
+85742772 #x=12
+# Cycroid
+45945685 #x=14
+# Mirror Force
+44095762 #x=16
+# Gyroid
+18325492 #x=18
+# Elemental Hero Sparkman
+20721928 #x=1a
+# Drillroid
+71218746 #x=1c
+# Transcendent Wings
+25573054 #x=1e
+# Cyber Dragon
+70095154 #x=20
+# Mystical Space Typhoon
+5318639 #x=22
+# Wroughtweiler
+6480253 #x=24
+# Axe of Despair
+40619825 #x=26
+# Spark Gun
+97362768 #x=28
+# Steamroid
+44729197 #x=2a
+# Elemental Burst
+61411502 #x=2c
+# Magic Jammer
+77414722 #x=2e
+# UFOroid
+7602840 #x=30
+# Exodia the Forbidden One
+33396948 #x=32
+# Fusion Recovery
+18511384 #x=34
+# Miracle Fusion
+45906428 #x=36
+# Patroid
+71930383 #x=38
+# Black Luster Soldier
+5405694 #x=3a
+# Bokoichi the Freightening Car
+8715625 #x=3c
+# Elemental Hero Bubbleman
+79979666 #x=3e
+# Chain Energy
+79323590 #x=40
+# Black Luster Ritual
+55761792 #x=42
+# A Rival Appears!
+5728014 #x=44
+# Black Luster Soldier - Envoy of the Beginning
+72989439 #x=46
+# Ebon Magician Curran
+46128076 #x=48
+# Warrior Dai Grepher
+75953262 #x=4a
+# Left Arm of the Forbidden One
+7902349 #x=4c
+# Wroughtweiler
+6480253 #x=4e
+# Kaibaman
+34627841 #x=50
+# Right Arm of the Forbidden One
+70903634 #x=52
+# White Magician Pikeru
+81383947 #x=54
+# Left Leg of the Forbidden One
+44519536 #x=56
+# Right Leg of the Forbidden One
+8124921 #x=58
+#section 16
+# Elemental Hero Flame Wingman
+35809262 #x=00
+# Elemental Hero Thunder Giant
+61204971 #x=02
+# Steam Gyroid
+5368615 #x=04
+# F.G.D.
+99267150 #x=06
+# Cyber End Dragon
+1546123 #x=08
+#section 1f
+# Spellbinding Circle
+18807108 #x=01

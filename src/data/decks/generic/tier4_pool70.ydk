@@ -1,0 +1,35 @@
+# gxda-pool id=70
+# rom-struct=17E2CE0
+# rom-cards=17E2C78
+# head_hw0=900
+# head_hw1=3200
+# unk2=3600
+# tier=4
+# tsize=780
+# ta=74
+# tb=58
+# count=9
+# list2: ptr=097E2CC0 count=4 data=4a00820080000300480083008100010047008000040000004700810004000000
+#main
+#section 0a
+# Ring of Destruction
+83555666 #x=00 #h2=0
+#section 1e
+# Mokey Mokey
+27288416 #x=00
+# Sangan
+26202165 #x=02
+# Special Hurricane
+42598242 #x=04
+# Black Luster Soldier - Envoy of the Beginning
+72989439 #x=06
+#section 01
+# Guardian Angel Joan
+68007326 #x=07
+# Blue-Eyes White Dragon
+89631139 #x=09
+#section 0b
+# Call of the Haunted
+97077563 #x=07
+# Premature Burial
+70828912 #x=09

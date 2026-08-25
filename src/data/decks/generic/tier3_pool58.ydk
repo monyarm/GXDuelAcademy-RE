@@ -1,0 +1,31 @@
+# gxda-pool id=58
+# rom-struct=17E28A0
+# rom-cards=17E2868
+# head_hw0=900
+# head_hw1=1400
+# unk2=3600
+# tier=3
+# tsize=780
+# ta=96
+# tb=79
+# count=7
+#main
+#section 00
+# Gear Golem the Moving Fortress
+30190809 #x=00
+#section 1a
+# Mermaid Knight
+24435369 #x=00
+#section 1e
+# Catapult Turtle
+95727991 #x=00
+# Premature Burial
+70828912 #x=02
+# Umi
+22702055 #x=04
+#section 01
+# Big Koala
+42129512 #x=09
+#section 0b
+# Mirror Force
+44095762 #x=09 #h2=0

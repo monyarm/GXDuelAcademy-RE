@@ -1,0 +1,36 @@
+# gxda-pool id=83
+# rom-struct=17E3360
+# rom-cards=17E3310
+# head_hw0=1000
+# head_hw1=3500
+# unk2=3600
+# tier=5
+# tsize=1380
+# ta=13
+# tb=8
+# count=10
+#main
+#section 1a
+# Marauding Captain
+2460565 #x=00
+# Exiled Force
+74131780 #x=00
+#section 1e
+# Mataza the Zapper
+22609617 #x=02
+# Axe of Despair
+40619825 #x=04
+# The Warrior Returning Alive
+95281259 #x=06
+# Premature Burial
+70828912 #x=08
+#section 01
+# Giant Axe Mummy
+78266168 #x=05 #h2=2
+# Giant Germ
+95178994 #x=07
+#section 19
+# Giant Germ
+95178994 #x=01
+# Giant Germ
+95178994 #x=01

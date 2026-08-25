@@ -1,0 +1,37 @@
+# gxda-pool id=20
+# rom-struct=17E1C40
+# rom-cards=17E1BF0
+# head_hw0=1500
+# head_hw1=2500
+# unk2=3600
+# tier=2
+# tsize=600
+# ta=29
+# tb=18
+# count=10
+#main
+#section 18
+# Gilasaurus
+45894482 #x=00
+# Dark Magician
+46986414 #x=00
+# Dark Magician
+46986414 #x=00
+#section 1a
+# Toon Dark Magician Girl
+90960358 #x=00
+#section 1e
+# Toon Dark Magician Girl
+90960358 #x=02
+# Toon World
+15259703 #x=04
+# Graceful Charity
+79571449 #x=06
+#section 01
+# Blue-Eyes White Dragon
+89631139 #x=05
+# Blue-Eyes White Dragon
+89631139 #x=07
+#section 1b
+# Blue-Eyes White Dragon
+89631139 #x=01

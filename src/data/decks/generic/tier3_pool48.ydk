@@ -1,0 +1,30 @@
+# gxda-pool id=48
+# rom-struct=17E2538
+# rom-cards=17E2500
+# head_hw0=100
+# head_hw1=3000
+# unk2=3600
+# tier=3
+# tsize=660
+# ta=57
+# tb=43
+# count=7
+#main
+#section 00
+# Zoa
+24311372 #x=04
+#section 0a
+# Metalmorph
+68540058 #x=08 #h2=0
+#section 1e
+# Metalzoa
+50705071 #x=02
+# Pot of Generosity
+70278545 #x=04
+# Alpha The Magnet Warrior
+99785935 #x=06
+# Limiter Removal
+23171610 #x=08
+#section 01
+# Big Koala
+42129512 #x=05

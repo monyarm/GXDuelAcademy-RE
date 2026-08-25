@@ -1,0 +1,35 @@
+# gxda-pool id=26
+# rom-struct=17E1E10
+# rom-cards=17E1DC8
+# head_hw0=100
+# head_hw1=1900
+# unk2=3600
+# tier=2
+# tsize=660
+# ta=55
+# tb=41
+# count=9
+#main
+#section 00
+# Giant Rat
+97017120 #x=04
+#section 0a
+# Spirit Barrier
+53239672 #x=08
+#section 18
+# Giant Rat
+97017120 #x=00
+# Giant Rat
+97017120 #x=00
+# Hyena
+22873798 #x=00
+# Hyena
+22873798 #x=00
+# Hyena
+22873798 #x=00
+#section 1e
+# Maji-Gire Panda
+60102563 #x=08
+#section 01
+# Gearfried the Swordmaster
+57046845 #x=05

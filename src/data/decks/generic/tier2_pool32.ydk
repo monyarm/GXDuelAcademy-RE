@@ -1,0 +1,28 @@
+# gxda-pool id=32
+# rom-struct=17E1FE0
+# rom-cards=17E1FB0
+# head_hw0=800
+# head_hw1=3500
+# unk2=3600
+# tier=2
+# tsize=600
+# ta=70
+# tb=54
+# count=6
+#main
+#section 00
+# UFO Turtle
+60806437 #x=00
+#section 18
+# Element Dragon
+30314994 #x=00
+# Masked Dragon
+39191307 #x=00
+#section 1e
+# Tricky
+14778250 #x=00
+# Premature Burial
+70828912 #x=02
+#section 01
+# Hibikime
+64501875 #x=09

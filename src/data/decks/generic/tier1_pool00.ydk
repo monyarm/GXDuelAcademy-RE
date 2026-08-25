@@ -1,0 +1,33 @@
+# gxda-pool id=0
+# rom-struct=17E1650
+# rom-cards=17E1608
+# head_hw0=2600
+# head_hw1=2600
+# unk2=3600
+# tier=1
+# tsize=360
+# ta=2
+# tb=1
+# count=9
+#main
+#section 1e
+# Piranha Army
+50823978 #x=00
+# Autonomous Action Unit
+71453557 #x=02
+#section 01
+# Exodia Necross
+12600382 #x=07
+#section 1b
+# Right Leg of the Forbidden One
+8124921 #x=01
+# Left Leg of the Forbidden One
+44519536 #x=01
+# Right Arm of the Forbidden One
+70903634 #x=01
+# Left Arm of the Forbidden One
+7902349 #x=01
+# Exodia the Forbidden One
+33396948 #x=01
+# Contract with Exodia
+33244944 #x=01

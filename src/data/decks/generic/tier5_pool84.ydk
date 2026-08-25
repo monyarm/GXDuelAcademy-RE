@@ -1,0 +1,39 @@
+# gxda-pool id=84
+# rom-struct=17E33D0
+# rom-cards=17E3378
+# head_hw0=900
+# head_hw1=3100
+# unk2=3600
+# tier=5
+# tsize=2100
+# ta=14
+# tb=9
+# count=11
+#main
+#section 00
+# Oppressed People
+58538870 #x=04 #h2=3
+#section 0a
+# Huge Revolution
+65396880 #x=04 #h2=0
+# Call of the Haunted
+97077563 #x=06 #h2=0
+#section 1a
+# People Running About
+12143771 #x=00
+# Bokoichi the Freightening Car
+8715625 #x=00
+#section 1e
+# United Resistance
+85936485 #x=00
+# Tsukuyomi
+34853266 #x=02
+# Monster Reincarnation
+74848038 #x=04
+# Premature Burial
+70828912 #x=06
+#section 01
+# Luster Dragon
+17658803 #x=05
+# Spell Canceller
+84636823 #x=07

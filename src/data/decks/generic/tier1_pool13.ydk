@@ -1,0 +1,26 @@
+# gxda-pool id=13
+# rom-struct=17E1A10
+# rom-cards=17E19E8
+# head_hw0=1000
+# head_hw1=3500
+# unk2=3600
+# tier=1
+# tsize=360
+# ta=100
+# tb=82
+# count=5
+#main
+#section 00
+# Penguin Soldier
+93920745 #x=00 #h2=2
+#section 1a
+# Divine Dragon Ragnarok
+62113340 #x=00
+#section 1e
+# Cave Dragon
+93220472 #x=00
+# Premature Burial
+70828912 #x=00
+#section 01
+# Jack's Knight
+90876561 #x=09

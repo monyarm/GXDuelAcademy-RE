@@ -1,0 +1,30 @@
+# gxda-pool id=47
+# rom-struct=17E24E8
+# rom-cards=17E24B0
+# head_hw0=100
+# head_hw1=6900
+# unk2=3600
+# tier=3
+# tsize=720
+# ta=52
+# tb=38
+# count=7
+#main
+#section 00
+# Manju of the Ten Thousand Hands
+95492061 #x=04
+#section 18
+# Final Ritual of the Ancients
+60369732 #x=02
+#section 1e
+# Reshef the Dark Being
+62420419 #x=02
+# Manju of the Ten Thousand Hands
+95492061 #x=04
+# Soul of Purity and Light
+77527210 #x=06
+# Offerings to the Doomed
+19230407 #x=08
+#section 01
+# Red-Eyes Darkness Dragon
+96561011 #x=05

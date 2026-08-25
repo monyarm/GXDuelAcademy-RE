@@ -1,0 +1,30 @@
+# gxda-pool id=19
+# rom-struct=17E1BD8
+# rom-cards=17E1BA0
+# head_hw0=1000
+# head_hw1=3000
+# unk2=3600
+# tier=1
+# tsize=300
+# ta=118
+# tb=98
+# count=7
+#main
+#section 00
+# King of the Skull Servants
+36021814 #x=00
+#section 18
+# Skull Servant
+32274490 #x=00
+# Tribute to the Doomed
+79759861 #x=00
+#section 1e
+# Skull Servant
+32274490 #x=00
+# Skull Servant
+32274490 #x=00
+# Card Destruction
+72892473 #x=00
+#section 01
+# Blue-Eyes Ultimate Dragon
+23995346 #x=09

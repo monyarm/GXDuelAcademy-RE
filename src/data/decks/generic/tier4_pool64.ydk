@@ -1,0 +1,28 @@
+# gxda-pool id=64
+# rom-struct=17E2A98
+# rom-cards=17E2A68
+# head_hw0=1000
+# head_hw1=4500
+# unk2=3600
+# tier=4
+# tsize=960
+# ta=33
+# tb=22
+# count=6
+#main
+#section 00
+# Mystic Tomato
+83011277 #x=04
+#section 18
+# Cannon Soldier
+11384280 #x=00
+#section 1e
+# Multiplication of Ants
+22493811 #x=00
+# Arsenal Bug
+42364374 #x=02
+# Pinch Hopper
+26185991 #x=04
+#section 01
+# Gemini Elf
+69140098 #x=05

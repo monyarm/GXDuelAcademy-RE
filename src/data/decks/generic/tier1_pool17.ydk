@@ -1,0 +1,24 @@
+# gxda-pool id=17
+# rom-struct=17E1B40
+# rom-cards=17E1B18
+# head_hw0=100
+# head_hw1=2000
+# unk2=3600
+# tier=1
+# tsize=300
+# ta=111
+# tb=92
+# count=5
+#main
+#section 1e
+# Drillago
+99050989 #x=02
+# Mystic Plasma Zone
+18161786 #x=04
+# Offerings to the Doomed
+19230407 #x=06
+#section 01
+# Don Zaloog
+76922029 #x=05
+# Marauding Captain
+2460565 #x=07

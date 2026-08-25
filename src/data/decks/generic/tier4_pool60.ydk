@@ -1,0 +1,26 @@
+# gxda-pool id=60
+# rom-struct=17E2970
+# rom-cards=17E2940
+# head_hw0=100
+# head_hw1=4500
+# unk2=3600
+# tier=4
+# tsize=1080
+# ta=10
+# tb=6
+# count=6
+#main
+#section 1e
+# The Creator Incarnate
+97093037 #x=00
+# The Creator
+61505339 #x=02
+# Monster Reincarnation
+74848038 #x=04
+# Tricky
+14778250 #x=06
+# Dark Driceratops
+65287621 #x=08
+#section 01
+# Gear Golem the Moving Fortress
+30190809 #x=05 #h2=3

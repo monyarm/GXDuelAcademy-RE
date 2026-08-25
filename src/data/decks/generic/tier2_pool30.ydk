@@ -1,0 +1,26 @@
+# gxda-pool id=30
+# rom-struct=17E1F48
+# rom-cards=17E1F20
+# head_hw0=800
+# head_hw1=1600
+# unk2=3600
+# tier=2
+# tsize=540
+# ta=67
+# tb=51
+# count=5
+#main
+#section 00
+# Kuriboh
+40640057 #x=00
+# Airknight Parshath
+18036057 #x=02
+#section 0a
+# Token Feastevil
+83675475 #x=00 #h2=0
+#section 18
+# Multiply
+40703222 #x=00 #h2=0
+#section 01
+# Steel Ogre Grotto #1
+29172562 #x=09 #h2=3

@@ -1,0 +1,31 @@
+# gxda-pool id=51
+# rom-struct=17E2630
+# rom-cards=17E25F8
+# head_hw0=2000
+# head_hw1=1900
+# unk2=3600
+# tier=3
+# tsize=660
+# ta=66
+# tb=50
+# count=7
+#main
+#section 00
+# Warrior of Zera
+66073051 #x=00
+#section 0a
+# Ring of Destruction
+83555666 #x=00 #h2=0
+#section 1e
+# Breaker the Magical Warrior
+71413901 #x=00
+# Swords of Revealing Light
+72302403 #x=02
+#section 01
+# Summoned Skull
+70781052 #x=07
+# Magical Plant Mandragola
+7802006 #x=09 #h2=2
+#section 0b
+# Chain Burst
+48276469 #x=07

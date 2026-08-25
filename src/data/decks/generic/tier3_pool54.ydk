@@ -1,0 +1,30 @@
+# gxda-pool id=54
+# rom-struct=17E2738
+# rom-cards=17E2700
+# head_hw0=900
+# head_hw1=3900
+# unk2=3600
+# tier=3
+# tsize=780
+# ta=82
+# tb=66
+# count=7
+#main
+#section 00
+# The Creator Incarnate
+97093037 #x=00
+# Marshmallon
+31305911 #x=02 #h2=3
+#section 1a
+# Divine Dragon Ragnarok
+62113340 #x=00
+#section 1e
+# The Creator
+61505339 #x=00
+# Bazoo the Soul-Eater
+40133511 #x=00
+# Premature Burial
+70828912 #x=00
+#section 01
+# Gravekeeper's Guard
+37101832 #x=09 #h2=3

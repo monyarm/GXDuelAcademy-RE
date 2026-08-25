@@ -1,0 +1,32 @@
+# gxda-pool id=43
+# rom-struct=17E23B0
+# rom-cards=17E2370
+# head_hw0=400
+# head_hw1=3400
+# unk2=3600
+# tier=3
+# tsize=720
+# ta=22
+# tb=13
+# count=8
+#main
+#section 0a
+# Skull Invitation
+98139712 #x=04
+#section 1e
+# Dark Dust Spirit
+89111398 #x=00
+# Gilasaurus
+45894482 #x=02
+# Swords of Revealing Light
+72302403 #x=04
+#section 01
+# Blazing Inpachi
+5464695 #x=03
+# Blazing Inpachi
+5464695 #x=05
+# Guardian Sphinx
+40659562 #x=07 #h2=2
+#section 1b
+# Blazing Inpachi
+5464695 #x=01

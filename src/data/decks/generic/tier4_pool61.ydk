@@ -1,0 +1,27 @@
+# gxda-pool id=61
+# rom-struct=17E29B8
+# rom-cards=17E2988
+# head_hw0=1100
+# head_hw1=3300
+# unk2=3600
+# tier=4
+# tsize=840
+# ta=17
+# tb=12
+# count=6
+#main
+#section 16
+# Thousand-Eyes Restrict
+63519819 #x=00
+#section 1e
+# Black Illusion Ritual
+41426869 #x=00
+# Magical Scientist
+34206604 #x=02
+# Relinquished
+64631466 #x=04
+#section 01
+# Blue-Eyes White Dragon
+89631139 #x=03
+# Blue-Eyes White Dragon
+89631139 #x=05

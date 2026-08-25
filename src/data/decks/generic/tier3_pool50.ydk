@@ -1,0 +1,34 @@
+# gxda-pool id=50
+# rom-struct=17E25E0
+# rom-cards=17E25A0
+# head_hw0=1000
+# head_hw1=800
+# unk2=3600
+# tier=3
+# tsize=660
+# ta=65
+# tb=49
+# count=8
+#main
+#section 00
+# Giant Rat
+97017120 #x=00
+#section 18
+# Milus Radiant
+7489323 #x=00
+# Gazelle the King of Mythical Beasts
+5818798 #x=00
+#section 1e
+# Zombie Tiger
+47693640 #x=00
+# Decayed Commander
+10209545 #x=02
+#section 01
+# Vorse Raider
+14898066 #x=09
+#section 1f
+# Kuriboh
+40640057 #x=01
+#section 0b
+# Kishido Spirit
+60519422 #x=03

@@ -1,0 +1,27 @@
+# gxda-pool id=14
+# rom-struct=17E1A58
+# rom-cards=17E1A28
+# head_hw0=100
+# head_hw1=1300
+# unk2=3600
+# tier=1
+# tsize=480
+# ta=105
+# tb=86
+# count=6
+#main
+#section 18
+# Gearfried the Swordmaster
+57046845 #x=02
+#section 1e
+# Release Restraint
+75417459 #x=02
+# Gearfried the Iron Knight
+423705 #x=04
+# Lightning Blade
+55226821 #x=06
+#section 01
+# Crab Turtle
+91782219 #x=03
+# Maiden of the Aqua
+17214465 #x=05 #h2=3

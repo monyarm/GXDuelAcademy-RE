@@ -1,0 +1,33 @@
+# gxda-pool id=66
+# rom-struct=17E2B48
+# rom-cards=17E2B08
+# head_hw0=4000
+# head_hw1=8000
+# unk2=3600
+# tier=4
+# tsize=960
+# ta=44
+# tb=30
+# count=8
+#main
+#section 00
+# Granadora
+13944422 #x=04 #h2=2
+# Cyber-Stein
+69015963 #x=06 #h2=2
+#section 16
+# Blue-Eyes Ultimate Dragon
+23995346 #x=00
+#section 1a
+# Sacred Crane
+30914564 #x=00
+#section 1e
+# Back to Square One
+47453433 #x=02
+# Premature Burial
+70828912 #x=04
+# Monster Reincarnation
+74848038 #x=06
+#section 01
+# Des Lacooda
+2326738 #x=05 #h2=3

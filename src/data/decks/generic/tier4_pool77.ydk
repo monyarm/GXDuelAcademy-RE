@@ -1,0 +1,33 @@
+# gxda-pool id=77
+# rom-struct=17E3018
+# rom-cards=17E2FD8
+# head_hw0=2500
+# head_hw1=2200
+# unk2=3600
+# tier=4
+# tsize=1020
+# ta=108
+# tb=89
+# count=8
+#main
+#section 00
+# X-Head Cannon
+62651957 #x=02
+# Mystic Tomato
+83011277 #x=04
+# Catapult Turtle
+95727991 #x=06 #h2=3
+#section 16
+# XZ-Tank Cannon
+99724761 #x=00
+#section 18
+# Sangan
+26202165 #x=00
+# Z-Metal Tank
+64500000 #x=00
+#section 01
+# Luster Dragon
+17658803 #x=05
+#section 0b
+# Coffin Seller
+65830223 #x=05

@@ -1,0 +1,84 @@
+# gxda-pool id=72
+# rom-struct=17E2E58
+# rom-cards=17E2D50
+# head_hw0=900
+# head_hw1=3800
+# unk2=3600
+# tier=4
+# tsize=840
+# ta=80
+# tb=64
+# count=33
+#main
+#section 00
+# Des Koala
+69579761 #x=00
+#section 1e
+# Tsukuyomi
+34853266 #x=00
+# Summoned Skull
+70781052 #x=02
+# Premature Burial
+70828912 #x=04
+#section 1a
+# The Bistro Butcher
+71107816 #x=00
+# Sasuke Samurai #3
+77379481 #x=00
+#section 01
+# Gora Turtle
+80233946 #x=09
+#section 1b
+# Mechanicalchaser
+7359741 #x=01
+# Mechanicalchaser
+7359741 #x=01
+# Mechanicalchaser
+7359741 #x=01
+# Vorse Raider
+14898066 #x=01
+# Vorse Raider
+14898066 #x=01
+#section 19
+# Blue-Eyes White Dragon
+89631139 #x=01
+# Blue-Eyes White Dragon
+89631139 #x=01
+# Blue-Eyes White Dragon
+89631139 #x=01
+# Mystical Elf
+15025844 #x=01
+# Mystical Elf
+15025844 #x=01
+# Mystical Elf
+15025844 #x=01
+# Baby Dragon
+88819587 #x=01
+# Baby Dragon
+88819587 #x=01
+# Baby Dragon
+88819587 #x=01
+# Ryu-Kishin
+15303296 #x=01
+# Ryu-Kishin
+15303296 #x=01
+# Ryu-Kishin
+15303296 #x=01
+# Feral Imp
+41392891 #x=01
+# Feral Imp
+41392891 #x=01
+# Feral Imp
+41392891 #x=01
+# Shadow Specter
+40575313 #x=01
+# Shadow Specter
+40575313 #x=01
+# Shadow Specter
+40575313 #x=01
+# Blackland Fire Dragon
+87564352 #x=01
+# Blackland Fire Dragon
+87564352 #x=01
+# Blackland Fire Dragon
+87564352 #x=01

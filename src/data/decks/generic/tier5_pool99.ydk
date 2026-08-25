@@ -1,0 +1,33 @@
+# gxda-pool id=99
+# rom-struct=17E3AA0
+# rom-cards=17E3A60
+# head_hw0=1500
+# head_hw1=4700
+# unk2=3600
+# tier=5
+# tsize=1320
+# ta=120
+# tb=100
+# count=8
+#main
+#section 00
+# Invader of Darkness
+56647086 #x=00
+#section 0a
+# Call of the Haunted
+97077563 #x=00 #h2=0
+# Torrential Tribute
+53582587 #x=02 #h2=0
+#section 1e
+# Monster Reborn
+83764718 #x=02
+# Goblin Attack Force
+78658564 #x=04
+# Spell Canceller
+84636823 #x=06
+#section 01
+# Goblin Attack Force
+78658564 #x=09
+#section 0b
+# The Dark Door
+30606547 #x=09

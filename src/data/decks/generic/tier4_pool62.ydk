@@ -1,0 +1,30 @@
+# gxda-pool id=62
+# rom-struct=17E2A08
+# rom-cards=17E29D0
+# head_hw0=100
+# head_hw1=6400
+# unk2=3600
+# tier=4
+# tsize=1200
+# ta=24
+# tb=14
+# count=7
+#main
+#section 00
+# Mataza the Zapper
+22609617 #x=04
+#section 0a
+# Ojama Trio
+29843091 #x=04 #h2=0
+# Meteorain
+64274292 #x=06 #h2=0
+#section 1e
+# Master Monk
+49814180 #x=02
+# Legendary Black Belt
+96458440 #x=04
+# Monk Fighter
+3810071 #x=06
+#section 01
+# Des Koala
+69579761 #x=05 #h2=2

@@ -1,0 +1,32 @@
+# gxda-pool id=76
+# rom-struct=17E2FC0
+# rom-cards=17E2F80
+# head_hw0=1000
+# head_hw1=2400
+# unk2=3600
+# tier=4
+# tsize=840
+# ta=107
+# tb=88
+# count=8
+#main
+#section 1a
+# Rare Metal Dragon
+25236056 #x=02
+#section 1e
+# Drillroid
+71218746 #x=02
+# Premature Burial
+70828912 #x=04
+# Shield Crash
+30683373 #x=06
+# Mystical Space Typhoon
+5318639 #x=08
+#section 01
+# Soul Tiger
+15734813 #x=03 #h2=3
+# Battle Footballer
+48094997 #x=05 #h2=3
+#section 0b
+# Red Gadget - Stronghold
+13955608 #x=01 #h2=0

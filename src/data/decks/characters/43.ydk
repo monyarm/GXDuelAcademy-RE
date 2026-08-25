@@ -1,0 +1,131 @@
+# gxda-deck id=43
+# rom-struct=17E97A0
+# rom-cards=17E95D0
+# unk1=8000
+# unk2=3600
+# script=097E9D20
+# count=58
+#main
+#section 00
+# Elemental Hero Sparkman
+20721928 #x=02
+# Elemental Hero Clayman
+84327329 #x=04 #h2=3
+# Elemental Hero Avian
+21844576 #x=00
+#section 0a
+# Magic Jammer
+77414722 #x=04 #h2=0
+#section 1e
+# Elemental Hero Burstinatrix
+58932615 #x=00
+# Elemental Hero Bubbleman
+79979666 #x=02
+# Wroughtweiler
+6480253 #x=04
+#section 18
+# Winged Kuriboh
+57116033 #x=00
+# Power Bond
+37630732 #x=02
+# Blue-Eyes White Dragon
+89631139 #x=04
+# Gravity Bind
+85742772 #x=06
+# Cycroid
+45945685 #x=08
+# Mirror Force
+44095762 #x=0a
+# Gyroid
+18325492 #x=0c
+# Elemental Hero Sparkman
+20721928 #x=0e
+# Drillroid
+71218746 #x=10
+# Transcendent Wings
+25573054 #x=12
+# Cyber Dragon
+70095154 #x=14
+# Mystical Space Typhoon
+5318639 #x=16
+# Wroughtweiler
+6480253 #x=18
+# Axe of Despair
+40619825 #x=1a
+# Spark Gun
+97362768 #x=1c
+# Steamroid
+44729197 #x=1e
+# Elemental Burst
+61411502 #x=20
+# Magic Jammer
+77414722 #x=22
+# UFOroid
+7602840 #x=24
+# Exodia the Forbidden One
+33396948 #x=26
+# Fusion Recovery
+18511384 #x=28
+# Miracle Fusion
+45906428 #x=2a
+# Patroid
+71930383 #x=2c
+# Black Luster Soldier
+5405694 #x=2e
+# Bokoichi the Freightening Car
+8715625 #x=30
+# Elemental Hero Bubbleman
+79979666 #x=32
+# Chain Energy
+79323590 #x=34
+# Black Luster Ritual
+55761792 #x=36
+# A Rival Appears!
+5728014 #x=38
+# Black Luster Soldier - Envoy of the Beginning
+72989439 #x=3a
+# Ebon Magician Curran
+46128076 #x=3c
+# Warrior Dai Grepher
+75953262 #x=3e
+# Left Arm of the Forbidden One
+7902349 #x=40
+# Wroughtweiler
+6480253 #x=42
+# Kaibaman
+34627841 #x=44
+# Right Arm of the Forbidden One
+70903634 #x=46
+# White Magician Pikeru
+81383947 #x=48
+# Left Leg of the Forbidden One
+44519536 #x=4a
+# Right Leg of the Forbidden One
+8124921 #x=4c
+#section 16
+# Elemental Hero Flame Wingman
+35809262 #x=00
+# Elemental Hero Thunder Giant
+61204971 #x=02
+# Steam Gyroid
+5368615 #x=04
+# F.G.D.
+99267150 #x=06
+# Cyber End Dragon
+1546123 #x=08
+#section 01
+# Ancient Gear Soldier
+56094445 #x=03
+#terminator 56094445
+# Gear Golem the Moving Fortress
+30190809 #x=05
+#section 0b
+# Seven Tools of the Bandit
+3819470 #x=05 #h2=0
+#section 1f
+# Cycroid
+45945685 #x=01
+# Patroid
+71930383 #x=03
+# Dark Hole
+53129443 #x=05

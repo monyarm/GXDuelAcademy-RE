@@ -1,0 +1,37 @@
+# gxda-pool id=88
+# rom-struct=17E35A0
+# rom-cards=17E3550
+# head_hw0=100
+# head_hw1=5000
+# unk2=3600
+# tier=5
+# tsize=2160
+# ta=37
+# tb=26
+# count=10
+#main
+#section 1a
+# Gravekeeper's Spy
+24317029 #x=02
+#section 18
+# Gravekeeper's Cannonholder
+99877698 #x=02
+# Gravekeeper's Spear Soldier
+63695531 #x=02
+#section 1e
+# Mystic Tomato
+83011277 #x=02
+# The Shallow Grave
+43434803 #x=04
+# Book of Taiyou
+38699854 #x=06
+# Nobleman of Crossout
+71044499 #x=08
+#section 1b
+# Slate Warrior
+78636495 #x=05
+#section 01
+# Don Zaloog
+76922029 #x=05
+# Giant Axe Mummy
+78266168 #x=03 #h2=2

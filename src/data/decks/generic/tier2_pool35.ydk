@@ -1,0 +1,35 @@
+# gxda-pool id=35
+# rom-struct=17E20E0
+# rom-cards=17E2090
+# head_hw0=1000
+# head_hw1=5000
+# unk2=3600
+# tier=2
+# tsize=540
+# ta=86
+# tb=70
+# count=9
+# list2: ptr=097E20D8 count=1 data=4800020080000000
+#main
+#section 00
+# Kozaky
+99171160 #x=02
+# Burning Algae
+41859700 #x=04
+#section 0a
+# Snatch Steal
+45986603 #x=00
+#section 1e
+# Red-Eyes B. Dragon
+74677422 #x=00
+# Black Pendant
+65169794 #x=02
+# Mystical Space Typhoon
+5318639 #x=04
+# Tribute to the Doomed
+79759861 #x=00
+#section 01
+# Giant Kozaky
+58185394 #x=00
+# Marshmallon
+31305911 #x=09 #h2=3

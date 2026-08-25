@@ -1,0 +1,29 @@
+# gxda-pool id=5
+# rom-struct=17E17B0
+# rom-cards=17E1778
+# head_hw0=100
+# head_hw1=1800
+# unk2=3600
+# tier=1
+# tsize=480
+# ta=59
+# tb=45
+# count=7
+#main
+#section 1e
+# Marauding Captain
+2460565 #x=00
+# Granadora
+13944422 #x=02
+# Ultra Evolution Pill
+22431243 #x=04
+# Dark Driceratops
+65287621 #x=06
+#section 01
+# Gravekeeper's Spy
+24317029 #x=05
+# The Portrait's Secret
+32541773 #x=07 #h2=3
+#section 0b
+# Fatal Abacus
+77910045 #x=05

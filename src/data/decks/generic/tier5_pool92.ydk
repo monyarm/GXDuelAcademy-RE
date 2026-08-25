@@ -1,0 +1,39 @@
+# gxda-pool id=92
+# rom-struct=17E3760
+# rom-cards=17E3708
+# head_hw0=1000
+# head_hw1=4600
+# unk2=3600
+# tier=5
+# tsize=1560
+# ta=58
+# tb=44
+# count=11
+#main
+#section 00
+# Skilled Dark Magician
+73752131 #x=04
+#section 18
+# Megamorph
+22046459 #x=00
+# Tremendous Fire
+46918794 #x=00
+#section 1a
+# Thousand Knives
+63391643 #x=00
+#section 1e
+# A Feather of the Phoenix
+49140998 #x=00
+# Upstart Goblin
+70368879 #x=02
+# Dark Magician of Chaos
+40737112 #x=04
+# Dedication through Light and Darkness
+69542930 #x=06
+# Card of Safe Return
+57953380 #x=08
+# Dark Magician
+46986414 #x=0a
+#section 01
+# Blue-Eyes White Dragon
+89631139 #x=05

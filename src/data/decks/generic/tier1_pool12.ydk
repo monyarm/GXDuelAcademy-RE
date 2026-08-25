@@ -1,0 +1,28 @@
+# gxda-pool id=12
+# rom-struct=17E19D0
+# rom-cards=17E1998
+# head_hw0=500
+# head_hw1=1000
+# unk2=3600
+# tier=1
+# tsize=420
+# ta=99
+# tb=81
+# count=6
+# list2: ptr=097E19C8 count=1 data=4800820081000100
+#main
+#section 1e
+# Kozaky's Self-Destruct Button
+21908319 #x=00
+# Breaker the Magical Warrior
+71413901 #x=02
+# Summoned Skull
+70781052 #x=04
+#section 01
+# Crimson Ninja
+14618326 #x=07 #h2=2
+# Jinzo
+77585513 #x=09
+#section 0b
+# Premature Burial
+70828912 #x=09

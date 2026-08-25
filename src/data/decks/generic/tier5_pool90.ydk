@@ -1,0 +1,43 @@
+# gxda-pool id=90
+# rom-struct=17E3688
+# rom-cards=17E3628
+# head_hw0=1000
+# head_hw1=8900
+# unk2=3600
+# tier=5
+# tsize=1740
+# ta=48
+# tb=34
+# count=12
+#main
+#section 00
+# Mother Grizzly
+57839750 #x=04
+#section 0a
+# Call of the Haunted
+97077563 #x=08 #h2=0
+#section 18
+# Catapult Turtle
+95727991 #x=00 #h2=0
+#section 1a
+# Granadora
+13944422 #x=00
+# Mother Grizzly
+57839750 #x=00
+# Star Boy
+8201910 #x=00
+# Amphibian Beast
+67371383 #x=00
+# Fenrir
+218704 #x=00
+#section 1e
+# Salvage
+96947648 #x=02
+# A Legendary Ocean
+295517 #x=04
+#section 01
+# Blue-Eyes White Dragon
+89631139 #x=05
+#section 15
+# Luminous Spark
+81777047 #x=01

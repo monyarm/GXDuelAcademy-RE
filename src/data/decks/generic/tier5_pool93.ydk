@@ -1,0 +1,34 @@
+# gxda-pool id=93
+# rom-struct=17E37C0
+# rom-cards=17E3778
+# head_hw0=600
+# head_hw1=6900
+# unk2=3600
+# tier=5
+# tsize=1380
+# ta=75
+# tb=59
+# count=9
+#main
+#section 00
+# Sphinx Teleia
+51402177 #x=00
+# Andro Sphinx
+15013468 #x=02
+# Crimson Ninja
+14618326 #x=04 #h2=2
+#section 0a
+# Pyramid of Light
+53569894 #x=00
+#section 1e
+# Theinen the Great Sphinx
+87997872 #x=00
+# Dark Hole
+53129443 #x=02
+# Emergency Provisions
+53046408 #x=04
+# Big Bang Shot
+61127349 #x=08
+#section 01
+# Marshmallon
+31305911 #x=09 #h2=2

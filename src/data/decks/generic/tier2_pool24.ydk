@@ -1,0 +1,29 @@
+# gxda-pool id=24
+# rom-struct=17E1D68
+# rom-cards=17E1D38
+# head_hw0=700
+# head_hw1=2200
+# unk2=300
+# tier=2
+# tsize=600
+# ta=50
+# tb=36
+# count=6
+#main
+#section 00
+# Newdoria
+4335645 #x=04
+#section 0a
+# Call of the Haunted
+97077563 #x=08 #h2=0
+#section 1a
+# Mystic Tomato
+83011277 #x=00
+#section 1e
+# Black Pendant
+65169794 #x=00
+# Marie the Fallen One
+57579381 #x=00
+#section 01
+# Blowback Dragon
+25551951 #x=05

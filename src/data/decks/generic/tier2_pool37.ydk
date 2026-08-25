@@ -1,0 +1,32 @@
+# gxda-pool id=37
+# rom-struct=17E2188
+# rom-cards=17E2148
+# head_hw0=1000
+# head_hw1=2600
+# unk2=3600
+# tier=2
+# tsize=480
+# ta=92
+# tb=76
+# count=8
+#main
+#section 00
+# Marauding Captain
+2460565 #x=00
+#section 0a
+# DNA Transplant
+56769674 #x=00 #h2=0
+#section 1e
+# Summoned Skull
+70781052 #x=00
+# Amazoness Swords Woman
+94004268 #x=02
+# Jinzo
+77585513 #x=04
+# Axe of Despair
+40619825 #x=06
+#section 01
+# Luminous Soldier
+57482479 #x=07
+# Penumbral Soldier Lady
+64751286 #x=09

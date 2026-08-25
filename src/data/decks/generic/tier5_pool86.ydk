@@ -1,0 +1,38 @@
+# gxda-pool id=86
+# rom-struct=17E34B8
+# rom-cards=17E3468
+# head_hw0=2000
+# head_hw1=5000
+# unk2=3600
+# tier=5
+# tsize=1200
+# ta=28
+# tb=17
+# count=10
+#main
+#section 00
+# Injection Fairy Lily
+79575620 #x=04
+#section 1e
+# Premature Burial
+70828912 #x=00
+#section 1a
+# Theban Nightmare
+51838385 #x=00
+#section 1e
+# Theban Nightmare
+51838385 #x=02
+# Smashing Ground
+97169186 #x=04
+# Emergency Provisions
+53046408 #x=06
+# Gilasaurus
+45894482 #x=08
+#section 01
+# Metal Armored Bug
+65957473 #x=05
+# Metal Armored Bug
+65957473 #x=07
+#section 1b
+# Metal Armored Bug
+65957473 #x=01

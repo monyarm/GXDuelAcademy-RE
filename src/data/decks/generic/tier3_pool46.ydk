@@ -1,0 +1,30 @@
+# gxda-pool id=46
+# rom-struct=17E2498
+# rom-cards=17E2460
+# head_hw0=100
+# head_hw1=4000
+# unk2=3600
+# tier=3
+# tsize=660
+# ta=49
+# tb=35
+# count=7
+#main
+#section 00
+# Zombyra the Dark
+88472456 #x=04
+#section 0a
+# Call of the Haunted
+97077563 #x=08 #h2=0
+#section 1e
+# Ritual Weapon
+54351224 #x=02
+# Relinquished
+64631466 #x=04
+# Black Illusion Ritual
+41426869 #x=06
+#section 01
+# Spear Dragon
+31553716 #x=03
+# Jinzo
+77585513 #x=05

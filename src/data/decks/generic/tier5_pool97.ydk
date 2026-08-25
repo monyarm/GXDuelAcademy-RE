@@ -1,0 +1,46 @@
+# gxda-pool id=97
+# rom-struct=17E39D8
+# rom-cards=17E3968
+# head_hw0=100
+# head_hw1=3800
+# unk2=3600
+# tier=5
+# tsize=1260
+# ta=106
+# tb=87
+# count=14
+#main
+#section 00
+# Mother Grizzly
+57839750 #x=04
+#section 18
+# Incandescent Ordeal
+33031674 #x=00
+# Autonomous Action Unit
+71453557 #x=00
+# Salvage
+96947648 #x=00
+# Fenrir
+218704 #x=00
+#section 1a
+# Mother Grizzly
+57839750 #x=00
+# Mother Grizzly
+57839750 #x=00
+#section 1e
+# Legendary Flame Lord
+60258960 #x=02
+# Sonic Bird
+57617178 #x=04
+# Graceful Charity
+79571449 #x=06
+# Mystical Space Typhoon
+5318639 #x=08
+#section 01
+# Wingweaver
+31447217 #x=03
+# Wingweaver
+31447217 #x=05
+#section 0b
+# Swords of Revealing Light
+72302403 #x=05

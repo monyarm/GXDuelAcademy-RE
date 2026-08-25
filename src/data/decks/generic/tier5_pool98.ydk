@@ -1,0 +1,38 @@
+# gxda-pool id=98
+# rom-struct=17E3A48
+# rom-cards=17E39F0
+# head_hw0=1200
+# head_hw1=2000
+# unk2=3600
+# tier=5
+# tsize=1740
+# ta=116
+# tb=96
+# count=11
+#main
+#section 00
+# Kaiser Glider
+52824910 #x=00
+# Reflect Bounder
+2851070 #x=02
+# Breaker the Magical Warrior
+71413901 #x=04
+#section 1a
+# Blue-Eyes White Dragon
+89631139 #x=00
+#section 1e
+# Monster Reborn
+83764718 #x=00
+# Monster Reincarnation
+74848038 #x=02
+# Rare Metal Dragon
+25236056 #x=04
+# Premature Burial
+70828912 #x=06
+#section 01
+# Jinzo
+77585513 #x=05
+# Master of Oz
+27134689 #x=07
+# Big Koala
+42129512 #x=09

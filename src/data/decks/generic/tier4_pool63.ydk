@@ -1,0 +1,28 @@
+# gxda-pool id=63
+# rom-struct=17E2A50
+# rom-cards=17E2A20
+# head_hw0=2500
+# head_hw1=4000
+# unk2=3600
+# tier=4
+# tsize=900
+# ta=27
+# tb=16
+# count=6
+#main
+#section 0a
+# Skull Invitation
+98139712 #x=08
+#section 1a
+# Cannon Soldier
+11384280 #x=00
+#section 1e
+# Vampire Orchis
+46571052 #x=02
+# Des Dendle
+12965761 #x=04
+# Premature Burial
+70828912 #x=06
+#section 01
+# Silpheed
+73001017 #x=05

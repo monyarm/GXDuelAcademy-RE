@@ -1,0 +1,39 @@
+# gxda-pool id=81
+# rom-struct=17E3290
+# rom-cards=17E3238
+# head_hw0=4200
+# head_hw1=9000
+# unk2=3600
+# tier=5
+# tsize=1680
+# ta=6
+# tb=4
+# count=11
+#main
+#section 00
+# Molten Behemoth
+17192817 #x=04 #h2=2
+#section 0a
+# Backfire
+82705573 #x=04
+# Spirit Barrier
+53239672 #x=06
+# Ring of Destruction
+83555666 #x=08 #h2=0
+#section 18
+# UFO Turtle
+60806437 #x=00
+# UFO Turtle
+60806437 #x=00
+# Masked Dragon
+39191307 #x=00
+# Masked Dragon
+39191307 #x=00
+# Masked Dragon
+39191307 #x=00
+#section 1e
+# UFO Turtle
+60806437 #x=00
+#section 01
+# Buster Blader
+78193831 #x=05

@@ -1,0 +1,37 @@
+# gxda-pool id=89
+# rom-struct=17E3610
+# rom-cards=17E35B8
+# head_hw0=1000
+# head_hw1=1600
+# unk2=3600
+# tier=5
+# tsize=2280
+# ta=46
+# tb=32
+# count=11
+#main
+#section 18
+# Mataza the Zapper
+22609617 #x=00
+# Marauding Captain
+2460565 #x=00
+# Big Bang Shot
+61127349 #x=00
+#section 1e
+# Exiled Force
+74131780 #x=00
+# Total Defense Shogun
+75372290 #x=02
+# Mage Power
+83746708 #x=04
+# Premature Burial
+70828912 #x=06
+# Graceful Charity
+79571449 #x=08
+#section 01
+# Millennium Shield
+32012841 #x=03 #h2=3
+# Millennium Shield
+32012841 #x=05 #h2=3
+# Millennium Shield
+32012841 #x=07 #h2=3

@@ -1,0 +1,29 @@
+# gxda-pool id=25
+# rom-struct=17E1DB0
+# rom-cards=17E1D80
+# head_hw0=100
+# head_hw1=5500
+# unk2=3600
+# tier=2
+# tsize=540
+# ta=53
+# tb=39
+# count=6
+#main
+#section 0a
+# Call of the Haunted
+97077563 #x=08 #h2=0
+#section 1a
+# Byser Shock
+17597059 #x=00
+#section 1e
+# Snatch Steal
+45986603 #x=06
+# Cyber Dragon
+70095154 #x=08
+#section 01
+# Mechanical Hound
+22512237 #x=05
+#section 0b
+# Mirror Force
+44095762 #x=05 #h2=0

@@ -1,0 +1,27 @@
+# gxda-pool id=34
+# rom-struct=17E2078
+# rom-cards=17E2048
+# head_hw0=1900
+# head_hw1=4000
+# unk2=3600
+# tier=2
+# tsize=600
+# ta=81
+# tb=65
+# count=6
+#main
+#section 00
+# Summoned Skull
+70781052 #x=00
+#section 1e
+# Lava Golem
+102380 #x=00
+# Lava Golem
+102380 #x=02
+# Change of Heart
+4031928 #x=04
+# Axe of Despair
+40619825 #x=06
+#section 0b
+# Scapegoat
+73915051 #x=01 #h2=0

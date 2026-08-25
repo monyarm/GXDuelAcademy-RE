@@ -1,0 +1,27 @@
+# gxda-pool id=44
+# rom-struct=17E23F8
+# rom-cards=17E23C8
+# head_hw0=100
+# head_hw1=2000
+# unk2=3600
+# tier=3
+# tsize=720
+# ta=26
+# tb=15
+# count=6
+#main
+#section 00
+# Dark Blade
+11321183 #x=02
+# Dark Blade
+11321183 #x=04
+# Man-Thro' Tro'
+43714890 #x=06
+#section 1e
+# Pitch-Dark Dragon
+47415292 #x=02
+#section 01
+# Gyaku-Gire Panda
+9817927 #x=03
+# Gyaku-Gire Panda
+9817927 #x=05

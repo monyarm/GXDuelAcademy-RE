@@ -1,0 +1,43 @@
+# gxda-pool id=85
+# rom-struct=17E3450
+# rom-cards=17E33E8
+# head_hw0=1500
+# head_hw1=4500
+# unk2=3600
+# tier=5
+# tsize=2160
+# ta=15
+# tb=10
+# count=13
+#main
+#section 00
+# Giant Germ
+95178994 #x=04
+#section 18
+# Giant Germ
+95178994 #x=00
+# Giant Germ
+95178994 #x=00
+# Shadow Ghoul
+30778711 #x=00
+# Pyramid Turtle
+77044671 #x=00
+# Pyramid Turtle
+77044671 #x=00
+#section 1e
+# Offerings to the Doomed
+19230407 #x=00
+# Pyramid Turtle
+77044671 #x=00
+#section 01
+# White Magical Hat
+15150365 #x=05
+# Shining Angel
+95956346 #x=07
+#section 19
+# Shining Angel
+95956346 #x=01
+# Shining Angel
+95956346 #x=01
+# Shining Angel
+95956346 #x=01

@@ -1,0 +1,25 @@
+# gxda-pool id=1
+# rom-struct=17E1690
+# rom-cards=17E1668
+# head_hw0=2000
+# head_hw1=5000
+# unk2=3600
+# tier=1
+# tsize=480
+# ta=35
+# tb=24
+# count=5
+#main
+#section 1e
+# Dark Dust Spirit
+89111398 #x=02
+# Gilasaurus
+45894482 #x=04
+# Autonomous Action Unit
+71453557 #x=06
+#section 01
+# Spell Canceller
+84636823 #x=05
+#section 1b
+# Invader of Darkness
+56647086 #x=05

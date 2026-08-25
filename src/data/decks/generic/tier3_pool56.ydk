@@ -1,0 +1,29 @@
+# gxda-pool id=56
+# rom-struct=17E27F0
+# rom-cards=17E27B8
+# head_hw0=900
+# head_hw1=2400
+# unk2=3600
+# tier=3
+# tsize=780
+# ta=91
+# tb=75
+# count=7
+#main
+#section 00
+# Amazon Archer
+91869203 #x=00
+# Marauding Captain
+2460565 #x=02
+#section 1e
+# Scapegoat
+73915051 #x=00
+# Tribute to the Doomed
+79759861 #x=02
+# Summoned Skull
+70781052 #x=04
+#section 01
+# Millennium Shield
+32012841 #x=07 #h2=2
+# Millennium Shield
+32012841 #x=09 #h2=2

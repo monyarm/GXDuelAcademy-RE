@@ -1,0 +1,35 @@
+# gxda-pool id=57
+# rom-struct=17E2850
+# rom-cards=17E2808
+# head_hw0=1000
+# head_hw1=2100
+# unk2=3600
+# tier=3
+# tsize=720
+# ta=94
+# tb=78
+# count=9
+#main
+#section 00
+# Archfiend Soldier
+49881766 #x=00
+# Giant Orc
+73698349 #x=02
+#section 0a
+# Mystical Space Typhoon
+5318639 #x=00 #h2=0
+#section 1e
+# Copycat
+26376390 #x=00
+# Dark Elf
+21417692 #x=02
+# Heavy Storm
+19613556 #x=04
+#section 01
+# Mystical Elf
+15025844 #x=07 #h2=3
+# Luminous Soldier
+57482479 #x=09
+#section 15
+# Luminous Spark
+81777047 #x=01

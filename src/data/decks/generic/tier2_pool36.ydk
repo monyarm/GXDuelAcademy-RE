@@ -1,0 +1,30 @@
+# gxda-pool id=36
+# rom-struct=17E2130
+# rom-cards=17E20F8
+# head_hw0=100
+# head_hw1=5000
+# unk2=3600
+# tier=2
+# tsize=600
+# ta=89
+# tb=73
+# count=7
+#main
+#section 00
+# Cyber-Stein
+69015963 #x=00 #h2=2
+# Hade-Hane
+28357177 #x=02 #h2=2
+# Mysterious Puppeteer
+54098121 #x=04 #h2=2
+#section 0a
+# Spring of Rebirth
+94425169 #x=00
+#section 1e
+# Granadora
+13944422 #x=00
+# Emergency Provisions
+53046408 #x=02
+#section 18
+# Blue-Eyes Ultimate Dragon
+23995346 #x=02

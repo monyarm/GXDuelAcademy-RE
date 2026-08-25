@@ -1,0 +1,33 @@
+# gxda-pool id=28
+# rom-struct=17E1EB0
+# rom-cards=17E1E70
+# head_hw0=1300
+# head_hw1=800
+# unk2=3600
+# tier=2
+# tsize=660
+# ta=62
+# tb=47
+# count=8
+#main
+#section 00
+# Giant Rat
+97017120 #x=00
+#section 0a
+# Mirror Force
+44095762 #x=02 #h2=0
+# Attack and Receive
+63689843 #x=04 #h2=0
+# Spirit Barrier
+53239672 #x=06
+#section 18
+# Enraged Muka Muka
+91862578 #x=00
+#section 1e
+# Giant Trunade
+42703248 #x=00
+# Luminous Soldier
+57482479 #x=00
+#section 01
+# Dark Magician Girl
+38033121 #x=09
