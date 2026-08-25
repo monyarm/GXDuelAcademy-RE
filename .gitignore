@@ -5,6 +5,7 @@ tmp
 *.4bpp
 src/data/bin
 tools/bytetoascii
+tools/pngtobin
 tools/gba_dumper
 tools/gbagfx
 tools/NamelessSpriteEd
