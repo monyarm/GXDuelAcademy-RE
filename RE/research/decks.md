@@ -94,11 +94,39 @@ annotations. Story files repeat passcodes for copies.
 - The region before the story lists (`0x17DFED8..0x17DFFA4`) holds a Thumb
   function-pointer array followed by tag-style pair data of unknown purpose.
 
+## Duelist script blobs (the decks.S gap blocks)
+Every gap inside the regenerated span is script storage for the duelist
+table's second pointer. All 61 entries' scripts fall into these blocks,
+clustered by character group (entries 0-5, 6-11, 12-20, 21-24, 25-30,
+31-42, 43-53, 54-56, 57-60); the remaining gap tail after the generic
+pool table holds the first cluster plus reward-style {count,ordinal}
+pairs.
+Record format: 8 bytes `{u32 word0; u32 word1}` read as halfwords
+`{op_hi, op_lo?, a, b}`. Recurring shapes:
+- `0101 0002 <eventId>` headers introducing an event-keyed section
+  (eventIds increment per story progression: 0x2710.., 0x2904..,
+  0x4E84.., 0x52D0..)
+- op `0007` rows with small args (most common) - likely AI hints
+- assorted parameter rows (`0038/0055/005C/0060..`, sometimes larger
+  immediates like 0x03E8)
+Entries sharing a deck struct get different scripts -> they encode the
+per-duel dialog/AI behaviour, not deck content. Full interpreter decode
+would require tracing the consumers (setup code at file 0x5Exx-0x61xx).
+
+## #h2 (copies) exceptions
+h2!=1 occurs ONLY in the small AI-priority sections (tags 0x00, 0x01,
+0x0a, 0x0b), never in the 0x18 body or fusion groups. Values 0 (21x),
+2 (7x), 3 (10x) - consistent with conditional copy adjustment (school
+year / ban-list state) evaluated by the builder's slot 0-15 jump table;
+exact condition unconfirmed.
+
 ## TODOs
 - [ ] Identify story decks 22/23; find Yugi-event/Pharoah/Sheppard/Test
       Proctor decks (pre-table pair data or code-driven?).
 - [ ] Trace what selects the 61 duelist decks (writer of save+0x20A).
-- [ ] Decode `script_ptr` blobs; decode `list2` meaning.
+- [ ] Full decode of the script blobs (see section above; structure known,
+      semantics need interpreter tracing).
+- [ ] Decode `list2` meaning (ptr-only cases too).
 - [ ] Derivation rules to replace hardcoded values: terminator record,
       `#h2` exceptions, hw0/hw1, pool unkA/unkB, AI tags, tier selection.
 - [ ] Confirm ban-list filtering is applied at runtime to these decks.
