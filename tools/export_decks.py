@@ -6,10 +6,15 @@ with extra #-comments carrying everything the YDK format cannot encode).
 Two systems are exported (see RE/research/decks.md):
 
 Characters  - table at 0x17EC508, 61 entries x {u32 struct_ptr, u32 script_ptr}.
+              NOT story decks (contents are mixed-theme candidate pools;
+              purpose TBD - possibly rank-ladder/free-duel opponents).
               61 entries but only 50 distinct structs; duplicates carry a
-              "# duplicate-of:" comment.  Character/year naming is UNKNOWN
-              (mapping not traced yet), so files are named by deck id.
-Generic     - table at 0x17E3AB8, 100 entries x {ptr, tunk1, tier, tunk3};
+              "# duplicate-of:" comment.  Files named by deck id.
+Story       - table at 0x17E12A0, 26 entries x {u32 list_ptr; u32 pair_count;
+              u32 zero} -> {u32 ordinal; u32 count} pairs at 0x17DFFA4+.
+              These ARE the named character decks (FAQ-verified): Jaden,
+              Syrus, Chumley, ...  Files named after the character.
+Generic     - table at 0x17E3AB8, 100 entries x {ptr, size, tier, unkA, unkB};
               random-duel draw pools grouped in tiers 1..5.
 
 Each deck struct (24 bytes): {u16 unk1; u16 unk1; u32 unk2;
@@ -34,7 +39,18 @@ CHAR_TABLE_OFF = 0x17EC508
 CHAR_COUNT = 61
 POOL_TABLE_OFF = 0x17E3AB8
 POOL_COUNT = 100
+STORY_TABLE_OFF = 0x17E12A0
 TERMINATOR_META = 0x0101
+
+# Story deck identities established by matching against the GameFAQs
+# "Character Deck List FAQ" (see RE/research/decks.md).  Suffix _2 marks a
+# second variant whose exact in-game trigger is not yet traced.
+STORY_NAMES = [
+    'jaden', 'syrus', 'chumley', 'bastion', 'alexis', 'chazz', 'zane',
+    'crowler', 'banner', 'fontaine', 'satyr', 'jasmine', 'mindy', 'brier',
+    'beaugard', 'dmitri', 'damon', 'torrey', 'blair', 'blair_2', 'gerard',
+    'torrey_2', 'unknown_22', 'unknown_23', 'shadow_duelist', 'beaugard_2',
+]
 
 
 def main():
@@ -49,10 +65,12 @@ def main():
     with open(ROM_PATH, 'rb') as f:
         rom = f.read()
 
-    char_dir = os.path.join(OUT_DIR, 'characters')
+    char_dir = os.path.join(OUT_DIR, 'duelist')
     gen_dir = os.path.join(OUT_DIR, 'generic')
+    story_dir = os.path.join(OUT_DIR, 'story')
     os.makedirs(char_dir, exist_ok=True)
     os.makedirs(gen_dir, exist_ok=True)
+    os.makedirs(story_dir, exist_ok=True)
 
     # ---- character decks --------------------------------------------
     struct_of = {}
@@ -156,8 +174,30 @@ def main():
                   'w') as f:
             f.write('\n'.join(lines) + '\n')
 
-    print(f'Wrote {CHAR_COUNT} character decks and {POOL_COUNT} pools '
-          f'under {OUT_DIR}')
+    # ---- story (named character) decks -------------------------------
+    for i in range(len(STORY_NAMES)):
+        off = STORY_TABLE_OFF + i * 12
+        ptr, pair_count, zero = struct.unpack_from('<3I', rom, off)
+        assert zero == 0, i
+        s = ptr - 0x08000000
+        lines = [
+            f'# gxda-story id={i} name={STORY_NAMES[i]}',
+            f'# rom-list={s:06X}',
+            f'# count={pair_count}',
+            '#main',
+        ]
+        for k in range(pair_count):
+            o, c = struct.unpack_from('<2I', rom, s + k * 8)
+            name = ord_to_name.get(o, f'?ordinal {o}')
+            for _ in range(c):
+                lines.append(f'# {name}')
+                lines.append(ref(o))
+        with open(os.path.join(story_dir,
+                               f'{STORY_NAMES[i]}.ydk'), 'w') as f:
+            f.write('\n'.join(lines) + '\n')
+
+    print(f'Wrote {CHAR_COUNT} duelist decks, {POOL_COUNT} pools and '
+          f'{len(STORY_NAMES)} story decks under {OUT_DIR}')
 
 
 if __name__ == '__main__':
