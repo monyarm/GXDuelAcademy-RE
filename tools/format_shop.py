@@ -8,7 +8,6 @@ Converts strings to Shift-JIS bytes and emits them sequentially as explicit byte
 import json
 import os
 import re
-import struct
 
 from format_cards import CARD_JSON, HEADER
 
@@ -99,79 +98,96 @@ def _emit_byte_directive(f, label: str, data_bytes: bytes):
 #     Both are stored packed as (value << 1) | flag in the shop save data.
 # ---------------------------------------------------------------------------
 
-PACK_BLOB_FILE_BASE = 0x17F0000     # origin for offsets stored in records
 PACK_DATA_START     = 0x0DCC        # first pack's cards, relative to base
-PACK_HEADERS_START  = 0x2844        # header table start, relative to base
+
+# Rarity-tier slot order used by the fixed 5-slot directories.
+_TIER_SLUGS = ['common', 'rare', 'super_rare', 'ultra_rare', 'secret_rare']
 
 
 def _write_pack_data(packs: list, out_path: str):
+    """Emit pack_data.S using labels + assembler expressions.
+
+    Every rarity section gets a label; directory/header offset fields are
+    emitted as `<section_label> - shop_pack_base`, so no offsets are ever
+    computed here — the assembler/linker resolve them against the real
+    layout.  `shop_pack_base` itself is a label in main.S placed at file
+    offset 0x17F0000 (inside the preceding incbin), where the original
+    record offsets originate.
+    """
     with open(CARD_JSON, 'r', encoding='utf-8') as f:
         cards = json.load(f)
     passcode_to_ordinal = {c['passcode']: c['ordinal'] for c in cards}
 
-    body = bytearray()
-    headers = []
-    cursor = PACK_DATA_START
+    slugs = _make_slugs(packs)
+    out = [HEADER,
+           '@ Booster-pack card lists, rarity directories and header table\n'
+           '@ (file range 0x17F0DCC..0x17F2B44). See docstring above.\n'
+           '@ Offsets are expressed relative to the shop_pack_base label\n'
+           '@ (defined in main.S at file offset 0x17F0000).\n'
+           '\n'
+           'booster_pack_data:\n']
+    header_rows = []
 
-    for pack in packs:
+    def emit_hwords(values, indent='    '):
+        for i in range(0, len(values), 8):
+            chunk = ', '.join(f'0x{v & 0xFFFF:04X}' for v in values[i:i+8])
+            out.append(f'{indent}.hword {chunk}\n')
+
+    for slug, pack in zip(slugs, packs):
         assert 'sections' not in pack or pack['sections'], pack['name']
         sections = list(pack.get('sections') or ())
         if not sections:
             # Dorothy's Gift deals every card the player lacks, so no card
-            # list is stored — but it still gets a directory slot block
-            # (five all-zero entries) that its header points at.
-            dir_off = cursor
-            body += bytes(40)
-            cursor += 40
-            headers.append([dir_off, 0x97F, pack['cards_per_pack'],
-                            pack['price_dp'], pack['restock_quantity'],
-                            pack['unlock_code'], pack['initial_stock'], 0])
+            # list is stored — but it still gets a five-slot all-zero
+            # directory that its header points at.
+            out.append(f'\n@ {pack["name"]}: no stored card list\n')
+            dir_label = f'{slug}_dir'
+            out.append(f'{dir_label}:\n')
+            emit_hwords([0] * 20)
+            header_rows.append((slug, dir_label, pack))
             continue
 
         # Fixed five rarity-tier slots (common -> secret); JSON omits
         # trailing empty tiers.
         sections += [[]] * (5 - len(sections))
-        slots = []
-        for tier in sections:
+        out.append(f'\n@ {pack["name"]}\n')
+        dir_entries = []
+        emitted_odd = False          # odd number of card bytes so far?
+        for tier_slug, tier in zip(_TIER_SLUGS, sections):
             if not tier:
-                slots.append(None)
+                dir_entries.append(None)
                 continue
-            start = cursor
-            for passcode in tier:
-                body += struct.pack('<H', passcode_to_ordinal[passcode])
-                cursor += 2
-            slots.append((start, len(tier)))
-        if cursor % 4:
-            body += b'\x00\x00'          # pad so the directory is 4-aligned
-            cursor += 2
-        dir_off = cursor
-        for slot in slots:
-            if slot is None:
-                body += struct.pack('<4H', 0, 0, 0, 0)
+            section_label = f'{slug}_{tier_slug}'
+            out.append(f'{section_label}:\n')
+            emit_hwords([passcode_to_ordinal[p] for p in tier])
+            dir_entries.append((section_label, len(tier)))
+            emitted_odd ^= bool(len(tier) % 2)
+        if emitted_odd:
+            # pad so the directory starts on a 4-byte boundary
+            out.append('    .hword 0               @ align directory\n')
+        dir_label = f'{slug}_dir'
+        out.append(f'{dir_label}:\n')
+        for entry in dir_entries:
+            if entry is None:
+                emit_hwords([0] * 4)
             else:
-                body += struct.pack('<4H', slot[0], 0x97F, slot[1], 0)
-            cursor += 8
-        headers.append([dir_off, 0x97F, pack['cards_per_pack'],
-                        pack['price_dp'], pack['restock_quantity'],
-                        pack['unlock_code'], pack['initial_stock'], 0])
+                label, count = entry
+                out.append(f'    .hword {label} - shop_pack_base\n')
+                out.append(f'    .hword 0x097F, {count}, 0\n')
+        header_rows.append((slug, dir_label, pack))
 
-    assert cursor == PACK_HEADERS_START, hex(cursor)
-    for rec in headers:
-        body += struct.pack('<8H', *rec)
+    assert len(header_rows) == len(packs)
+    out.append('\n@ Header table (one 16-byte record per pack, shop display order)\n')
+    for slug, dir_label, pack in header_rows:
+        out.append(f'    .hword {dir_label} - shop_pack_base, 0x097F, '
+                   f'{pack["cards_per_pack"]}, {pack["price_dp"]}, '
+                   f'{pack["restock_quantity"]}, {pack["unlock_code"]}, '
+                   f'{pack["initial_stock"]}, 0'
+                   f'   @ {pack["name"]}\n')
 
     with open(out_path, 'w', encoding='utf-8') as f:
-        f.write(HEADER)
-        f.write('@ Booster-pack card lists, rarity directories and header table\n')
-        f.write('@ (file range 0x17F0DCC..0x17F2B44). See docstring above.\n')
-        f.write('.balign 4\n')
-        f.write('booster_pack_data:\n')
-        for i in range(0, len(body), 16):
-            chunk = body[i:i+16]
-            words = ", ".join(f"0x{int.from_bytes(chunk[j:j+2], 'little'):04X}"
-                              for j in range(0, len(chunk), 2))
-            f.write(f'    .hword {words}\n')
-
-    return len(body)
+        f.writelines(out)
+    return sum(len(line) for line in out)
 
 
 def main():
