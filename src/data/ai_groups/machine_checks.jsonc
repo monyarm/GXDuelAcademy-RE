@@ -3,19 +3,14 @@
 // machine cards incl. non-card rows (ordinal 0)
 // Record order is AUTHORED (AI priority) - preserve it.
 {
- "//": "machine cards incl. non-card rows (ordinal 0)",
- "records": [
-  {
-   "card": "81480460",
-   "v": 6264,
-   "y": 4095,
-   "z": 4518
-  },
-  {
-   "card": "69015963",
-   "v": 4022,
-   "y": 13561,
-   "z": 2055
-  }
+ "81480460": [
+  "87751584",
+  "95727991",
+  "11384280"
+ ],
+ "69015963": [
+  "71625222",
+  "ORD:13561",
+  "ORD:2055"
  ]
 }

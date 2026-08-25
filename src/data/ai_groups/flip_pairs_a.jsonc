@@ -3,13 +3,9 @@
 // Sinister Serpent -> Cockroach Knight
 // Record order is AUTHORED (AI priority) - preserve it.
 {
- "//": "Sinister Serpent -> Cockroach Knight",
- "records": [
-  {
-   "card": "8131171",
-   "v": 4873,
-   "y": 4485,
-   "z": 6407
-  }
+ "8131171": [
+  "98495314",
+  "33413638",
+  "25573054"
  ]
 }

@@ -137,12 +137,16 @@ names get `unnamed<index>`).  Roster slots without EN names:
 27/28/29 = Psycho Torrey & Lackey A/B (JP names only, see
 0x17F468C), 31 = 'dummy26' unused NPC slot, 39 = Pharaoh.
 
-## AI card groups (`src/data/ai_groups.jsonc`)
-Research export (not yet regenerated): {card, value} pair tables next to
-the story data.  Group `0x17E156C` decodes as card -> trigger-card
-mappings (traps paired with the cards they answer); other groups look
-like classification sets with counts/tags.  NOT suitable for card.json
-(membership is paired with values, not a plain flag).
+## AI card groups (`src/data/ai_groups/*.jsonc`, one file per group)
+All groups parse as stride-8 records `{card; v; y; z}` where v/y/z are
+usually OTHER CARD ORDINALS - i.e. each entry maps a card to a set of
+related cards (authored order = AI priority; not sorted).  Files are
+associative arrays of password -> array of passwords (zero columns
+omitted); non-card rows (ordinal 0) are skipped and noted.  Known
+groups: dragon_cannon_materials (contact-fusion materials),
+magnet_pair (Valkyrion pieces), flip_pairs/recovery decks,
+trap_responses (+_b), machine_checks.  NOT suitable for card.json
+(values are per-card relations, not flags).
 
 ## Section tags decoded (partially)
 The duelist builder's 16-way jump table switches on `tag >> 1` (16 AI

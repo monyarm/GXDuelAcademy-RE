@@ -59,34 +59,41 @@ def main():
 
     rom = open(ROM_PATH, 'rb').read()
     out = {}
+    skipped_notes = {}
     for name, (s, e, note) in GROUPS.items():
         recs = []
-        clean = True
+        skipped_noncard = 0
         for o in range(s, e, 8):
             h0, v, y, z = struct.unpack_from('<4H', rom, o)
-            if h0 not in ordinals and h0 != 0:
-                clean = False
+            if h0 == 0:
+                skipped_noncard += 1
+                continue
             recs.append((h0, v, y, z))
-        if all(y == 0 and z == 0 for _, _, y, z in recs) and clean:
-            table = {}
-            for h0, v, _, _ in recs:
-                key = pc_of_ord.get(h0, f'ORD:{h0}')
-                val = pc_of_ord.get(v, v)
-                table[key] = val
-            out[name] = table
-        else:
-            out[name] = {
-                '//': note,
-                'records': [
-                    {'card': pc_of_ord.get(h0, f'ORD:{h0}') if h0 else None,
-                     'v': v, 'y': y, 'z': z}
-                    for h0, v, y, z in recs
-                ],
-            }
+        if skipped_noncard:
+            skipped_notes[f'//{name}'] = (
+                f'{skipped_noncard} non-card rows (ordinal 0) skipped')
 
+        def conv(v):
+            if v == 0:
+                return None
+            return pc_of_ord.get(v, f'ORD:{v}')
+
+        ordinals = ordinals  # noqa: kept for clarity
+
+        if any(y or z for _, _, y, z in recs):
+            # multi-value: password -> [values]; zero columns omitted
+            # (trailing zeros are inferred as "absent")
+            table = {conv(h0): [x for x in (conv(v), conv(y), conv(z))
+                                if x is not None]
+                     for h0, v, y, z in recs}
+        else:
+            table = {conv(h0): conv(v) for h0, v, _, _ in recs}
+        out[name] = table
+
+    out.update(skipped_notes)
     os.makedirs(OUT_DIR, exist_ok=True)
     for name, data in out.items():
-        note = GROUPS[name][2]
+        note = GROUPS[name][2] if name in GROUPS else ''
         header = '\n'.join([
             f'// AI card group "{name}" from original.gba',
             f'// (tools/export_ai_groups.py).  rom {GROUPS[name][0]:07X}..'

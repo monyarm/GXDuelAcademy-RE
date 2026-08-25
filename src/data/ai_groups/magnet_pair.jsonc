@@ -3,13 +3,8 @@
 // Alpha -> Beta magnet pair
 // Record order is AUTHORED (AI priority) - preserve it.
 {
- "//": "Alpha -> Beta magnet pair",
- "records": [
-  {
-   "card": "99785935",
-   "v": 4763,
-   "y": 4792,
-   "z": 0
-  }
+ "99785935": [
+  "39256679",
+  "11549357"
  ]
 }

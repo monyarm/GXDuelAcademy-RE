@@ -3,13 +3,9 @@
 // Man-Eater Bug -> Penguin Soldier
 // Record order is AUTHORED (AI priority) - preserve it.
 {
- "//": "Man-Eater Bug -> Penguin Soldier",
- "records": [
-  {
-   "card": "54652250",
-   "v": 4547,
-   "y": 4608,
-   "z": 4749
-  }
+ "54652250": [
+  "7089711",
+  "93920745",
+  "81480460"
  ]
 }
