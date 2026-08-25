@@ -4,6 +4,7 @@ Fully decoded and regenerable. Source data lives in `src/data/decks/`,
 converted by `tools/format_decks.py` and spliced into main.S:
 - `decks_story.S`: file range `0x17DFFA4..0x17E13D8` (story decks)
 - `decks.S`: file range `0x17E1608..0x17EC6F0` (duelist + generic pools)
+Plus event duel decks in `src/data/decks/story/event_*.ydk`.
 Exported from the ROM by `tools/export_decks.py`.
 
 ## Three systems
@@ -24,9 +25,27 @@ The actual named character decks.
   (Beaugard, near-identical goblin beatdown variants).
 - These decks are NOT year-specific in ROM; the per-year differences the
   FAQ describes are consistent with runtime ban-list filtering instead
-  (unverified). Yugi's event deck, Pharoah and Sheppard do not appear in
-  this table - they may live in the unreferenced pair data at
-  `0x17DFF24..0x17DFFA4` or be code-driven (event decks).
+  (unverified).
+
+### Extra named decks (outside the story table)
+- `{ptr, count, zero}` descriptors at `0x17E1408/0x17E142C/0x17E1438`
+  (12 B apart, first one preceded by zeros) -> pair lists at `0x17E10DC`
+  (**Sheppard**, FAQ-verified), `0x17E1164` (**Pharoah**, FAQ-verified),
+  `0x17E1224` (**Test Proctor**, FAQ-verified). Exported as
+  `story/sheppard.ydk`, `story/pharoah.ydk`, `story/test_proctor.ydk`.
+- Event duel decks inside the pre-union incbin: a run of {ordinal,count}
+  pair lists at `0x17D7CEC..0x17D8054`, split by literal-pool pointers from
+  setup code at file `0x57AC..0x5DF0`:
+  - `0x17D7CEC..0x17D7DBC` = Ojama/D.D.-banish event deck (Ojama King,
+    Ojama Delta Hurricane, D.D. Dynamite...) -> `event_ojama.ydk`
+  - `0x17D7DBC..0x17D7E94` = **Yugi's deck** used by the Dmitri event,
+    matches FAQ exactly (Dark Magician x3, Knights, Dark Paladin...) ->
+    `event_yugi.ydk`
+  - `0x17D7E94..0x17D8054` = Exodia + Destiny Board/Yata-Gorasu event deck
+    -> `event_exodia_board.ydk`
+  In-game triggers for these three are not yet traced (names are thematic).
+- Still-unexplained pair data at `0x17DFF24..0x17DFFA4` (between the Thumb
+  function-pointer array and the story lists).
 
 ### Duelist decks — `src/data/decks/duelist/<id>.ydk` (NOT characters!)
 - Pointer table at `0x17EC508`: **61 entries** x 8 B `{u32 struct_ptr;

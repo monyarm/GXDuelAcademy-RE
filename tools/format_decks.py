@@ -31,13 +31,16 @@ CARD_JSON = os.path.join(BASE, 'src', 'data', 'card.json')
 DECKS_DIR = os.path.join(BASE, 'src', 'data', 'decks')
 OUT_PATH = os.path.join(BASE, 'tmp', 'generated', 'decks.S')
 OUT_STORY_PATH = os.path.join(BASE, 'tmp', 'generated', 'decks_story.S')
+OUT_STORY2_PATH = os.path.join(BASE, 'tmp', 'generated', 'decks_story2.S')
 
 SPAN_START = 0x17E1608
 SPAN_END = 0x17EC6F0
 POOL_TABLE_OFF = 0x17E3AB8
 CHAR_TABLE_OFF = 0x17EC508
-STORY_SPAN_START = 0x17DFFA4
-STORY_SPAN_END = 0x17E13D8
+STORY_SPAN_START = 0x17D7CE8
+STORY_SPAN_END = 0x17DFE78       # up to the union table
+STORY2_SPAN_START = 0x17DFFA4
+STORY2_SPAN_END = 0x17E1444
 STORY_TABLE_OFF = 0x17E12A0
 TERMINATOR_META = 0x0101
 
@@ -70,7 +73,7 @@ def parse_ydk(path):
                 elif ann.startswith('#h2='):
                     copies = int(ann[4:])
                 else:
-                    raise SystemExit(f'unexpected annotation {ann!r} in {path}')
+                    raise SystemExit(f'unexpected annotation {ann!r}')
             rows.append((token, cur_tag, x, copies))
             continue
         body = line[1:].strip()
@@ -176,7 +179,7 @@ def main():
     story = []
     for path in sorted(glob.glob(os.path.join(DECKS_DIR, 'story', '*.ydk'))):
         meta = {}
-        tokens = []
+        rows = []          # (ordinal, copies_or_None)
         for line in open(path, encoding='utf-8'):
             line = line.strip()
             if not line or line == '#main':
@@ -187,29 +190,72 @@ def main():
                     for field in body.split()[1:]:
                         k2, _, v2 = field.partition('=')
                         meta[k2] = v2
-                elif body.startswith(('rom-', 'count=', 'id=', 'name=')):
+                elif body.startswith(('rom-', 'count=', 'id=', 'name=',
+                                      'desc=', 'fmt=', 'rom-start=',
+                                      'rom-end=')):
                     k, _, v = body.partition('=')
                     meta[k.strip()] = v.strip()
                 continue
-            tokens.append(line.split()[0])
-        lst = []
-        for tok in tokens:
-            o = pc_to_ord.get(tok)
+            parts = line.split()
+            token = parts[0]
+            copies = None
+            for ann in parts[1:]:
+                if ann.startswith('#h2='):
+                    copies = int(ann[4:])
+            o = pc_to_ord.get(token)
             if o is None:
-                assert tok.startswith('ORD:'), tok
-                o = int(tok[4:])
-            if lst and lst[-1][0] == o:
+                assert token.startswith('ORD:'), token
+                o = int(token[4:])
+            rows.append((o, copies))
+        # merge runs of implicit copy-1 rows into {ordinal,count} pairs;
+        # explicit #h2 rows always stand alone.
+        merged = []
+        for o, c in rows:
+            if c is None:
+                if merged and merged[-1][2] and merged[-1][0] == o:
+                    merged[-1][1] += 1
+                else:
+                    merged.append([o, 1, True])
+            else:
+                merged.append([o, c, False])
+        rows = [(o, c) for o, c, _ in merged]
+        if 'rom-start' in meta:
+            # event deck: explicit pair sequence, word order per fmt
+            d = {
+                'id': meta['id'],
+                'rom_start': int(meta['rom-start'], 16),
+                'rom_end': int(meta['rom-end'], 16),
+                'fmt': meta.get('fmt', 'ord-first'),
+                'rows': rows,
+            }
+            story.append(d)
+            continue
+        lst = []
+        for o, copies in rows:
+            if copies is not None:      # explicit count (e.g. 0) -> own pair
+                lst.append([o, copies])
+            elif lst and lst[-1][0] == o:
                 lst[-1][1] += 1
             else:
                 lst.append([o, 1])
-        story.append({
-            'id': int(meta['id']),
+        d = {
+            'id': meta['id'],
             'rom_list': int(meta['rom-list'], 16),
             'count': int(meta['count']),
             'pairs': lst,
-        })
-    assert len(story) == 26, len(story)
-    story.sort(key=lambda d: d['id'])
+        }
+        if 'desc' in meta:
+            d['desc'] = int(meta['desc'], 16)
+        story.append(d)
+    table_entries = [d for d in story if 'rom_start' not in d
+                     and 'desc' not in d]
+    extras = [d for d in story if 'desc' in d]
+    events = [d for d in story if 'rom_start' in d]
+    for e in events:
+        assert len(e['rows']) * 8 == e['rom_end'] - e['rom_start']
+    assert len(table_entries) == 26, len(table_entries)
+    story = table_entries
+    story.sort(key=lambda d: int(d['id']))
 
     canon = {}
     for d in decks:
@@ -314,32 +360,68 @@ def main():
             lines.append(f'    .word 0x{o:04X}, 0x{c:08X}\n')
         emit_s(d['rom_list'], lines)
         assert len(d['pairs']) == d['count'], (d['id'], len(d['pairs']))
+    for d in extras:
+        lbl = f"deck_story_{d['id']}"
+        lines = [f'{lbl}:\n']
+        for o, c in d['pairs']:
+            lines.append(f'    .word 0x{o:04X}, 0x{c:08X}\n')
+        emit_s(d['rom_list'], lines)
+
+    for d in events:
+        lbl = f"deck_story_{d['id']}"
+        lines = [f'{lbl}:\n']
+        for o, c in d['rows']:
+            if d['fmt'] == 'count-first':
+                lines.append(f'    .word 0x{c:08X}, 0x{o:04X}\n')
+            else:
+                lines.append(f'    .word 0x{o:04X}, 0x{c:08X}\n')
+        emit_s(d['rom_start'], lines)
+
     tl = ['deck_story_table:\n']
     for d in story:
         tl.append(f"    .word deck_story_{d['id']}, "
                   f"0x{d['count']:08X}, 0x00000000\n")
     emit_s(STORY_TABLE_OFF, tl)
 
-    out_s = ['@ Generated by tools/format_decks.py from src/data/decks/story/'
-             ' -- do not edit.\n',
-             '@ Named character decks: {ordinal,count} pair lists + pointer '
-             'table.\n']
-    pos = STORY_SPAN_START
-    for addr in sorted(sblocks):
-        assert addr >= pos, f'story block overlap at {addr:#x}'
-        if addr > pos:
-            out_s.append(f'@ gap (unregenerated data)\n')
-            out_s.append(f'    .incbin "original.gba", 0x{pos:X}, '
-                         f'0x{addr - pos:X}\n\n')
-        out_s.extend(sblocks[addr])
-        out_s.append('\n')
-        pos = addr + block_size(sblocks[addr])
-    if pos > STORY_SPAN_END:
-        raise SystemExit('story span overrun')
-    if pos < STORY_SPAN_END:
-        out_s.append('@ gap (unregenerated data)\n')
-        out_s.append(f'    .incbin "original.gba", 0x{pos:X}, '
-                     f'0x{STORY_SPAN_END - pos:X}\n')
+    for d in extras:
+        lbl = f"deck_story_{d['id']}"
+        tl2 = [f'{lbl}_desc:\n']
+        tl2.append(f'    .word {lbl}, 0x{d["count"]:08X}, 0x00000000\n')
+        emit_s(d['desc'], tl2)
+
+    def render(blocks, start, end, header):
+        out = [header]
+        pos = start
+        for addr in sorted(blocks):
+            assert addr >= pos, f'story block overlap at {addr:#x}'
+            if addr > pos:
+                out.append('@ gap (unregenerated data)\n')
+                out.append(f'    .incbin "original.gba", 0x{pos:X}, '
+                           f'0x{addr - pos:X}\n\n')
+            out.extend(blocks[addr])
+            out.append('\n')
+            pos = addr + block_size(blocks[addr])
+        if pos > end:
+            raise SystemExit(f'span overrun to {pos:#x} (end {end:#x})')
+        if pos < end:
+            out.append('@ gap (unregenerated data)\n')
+            out.append(f'    .incbin "original.gba", 0x{pos:X}, '
+                       f'0x{end - pos:X}\n')
+        return out
+
+    events_blocks = {a: b for a, b in sblocks.items() if a < STORY_SPAN_END}
+    story2_blocks = {a: b for a, b in sblocks.items()
+                     if a >= STORY2_SPAN_START}
+    assert len(events_blocks) == len(events)
+    out_s = render(
+        events_blocks, STORY_SPAN_START, STORY_SPAN_END,
+        '@ Generated by tools/format_decks.py from src/data/decks/story/'
+        ' -- do not edit.\n@ Event duel decks.\n')
+    out_s2 = render(
+        story2_blocks, STORY2_SPAN_START, STORY2_SPAN_END,
+        '@ Generated by tools/format_decks.py from src/data/decks/story/'
+        ' -- do not edit.\n@ Named character decks: {ordinal,count} pair '
+        'lists + pointer table.\n')
 
     # ---- lay out the span ----
     out = [HEADER]
@@ -366,6 +448,8 @@ def main():
         f.writelines(out)
     with open(OUT_STORY_PATH, 'w', encoding='utf-8') as f:
         f.writelines(out_s)
+    with open(OUT_STORY2_PATH, 'w', encoding='utf-8') as f:
+        f.writelines(out_s2)
     n_gaps = sum(1 for l in out if l.startswith('@ gap'))
     print(f'Generated {OUT_PATH}: {len(blocks)} blocks, span '
           f'0x{SPAN_START:X}..0x{SPAN_END:X}, {n_gaps} gap fillers')

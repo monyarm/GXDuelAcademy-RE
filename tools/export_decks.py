@@ -52,6 +52,26 @@ STORY_NAMES = [
     'torrey_2', 'unknown_22', 'unknown_23', 'shadow_duelist', 'beaugard_2',
 ]
 
+# Extra named decks referenced by standalone {ptr,count,zero} descriptors
+# (not part of the 26-entry story table); identities FAQ-verified.
+EXTRA_STORY = [
+    # (name, list_ptr_bus, descriptor_file_offset)
+    ('sheppard', 0x097E10DC, 0x17E1408),
+    ('pharoah', 0x097E1164, 0x17E142C),
+    ('test_proctor', 0x097E1224, 0x17E1438),
+]
+
+# Event duel decks inside the pre-union region, delimited by literal-pool
+# pointers from setup code at file 0x57AC..0x5DF0.  Pair word order varies
+# per deck ('ord-first' = {ordinal,count}, 'count-first' = {count,ordinal}).
+# Theme-based names; exact in-game triggers TBD (see RE/research/decks.md).
+EVENT_DECKS = [
+    # (name, file_start, file_end, fmt)
+    ('event_ojama', 0x17D7CEC, 0x17D7DBC, 'ord-first'),
+    ('event_yugi', 0x17D7DBC, 0x17D7E94, 'ord-first'),
+    ('event_exodia_board', 0x17D7E94, 0x17D8054, 'ord-first'),
+]
+
 
 def main():
     with open(CARD_JSON, encoding='utf-8') as f:
@@ -196,8 +216,53 @@ def main():
                                f'{STORY_NAMES[i]}.ydk'), 'w') as f:
             f.write('\n'.join(lines) + '\n')
 
-    print(f'Wrote {CHAR_COUNT} duelist decks, {POOL_COUNT} pools and '
-          f'{len(STORY_NAMES)} story decks under {OUT_DIR}')
+    for name, list_ptr, desc_off in EXTRA_STORY:
+        p, cnt, zero = struct.unpack_from('<3I', rom, desc_off)
+        assert p == list_ptr and zero == 0, name
+        s2 = p - 0x08000000
+        lines = [
+            f'# gxda-story id={name}',
+            f'# rom-list={s2:06X}',
+            f'# desc={desc_off:X}',
+            f'# count={cnt}',
+            '#main',
+        ]
+        for k in range(cnt):
+            o, c = struct.unpack_from('<2I', rom, s2 + k * 8)
+            card_name = ord_to_name.get(o, f'?ordinal {o}')
+            for _ in range(c):
+                lines.append(f'# {card_name}')
+                lines.append(ref(o))
+        with open(os.path.join(story_dir, f'{name}.ydk'), 'w') as f:
+            f.write('\n'.join(lines) + '\n')
+
+    for name, fs, fe, fmt in EVENT_DECKS:
+        lines = [
+            f'# gxda-story id={name}',
+            f'# rom-start={fs:06X}',
+            f'# rom-end={fe:06X}',
+            f'# fmt={fmt}',
+            '#main',
+        ]
+        o = fs
+        while o < fe:
+            a, b = struct.unpack_from('<2I', rom, o)
+            ordinal, count = (b, a) if fmt == 'count-first' else (a, b)
+            card_name = ord_to_name.get(ordinal, f'?ordinal {ordinal}')
+            if count == 0:
+                lines.append(f'# {card_name}')
+                lines.append(f'{ref(ordinal)} #h2=0')
+            else:
+                for _ in range(count):
+                    lines.append(f'# {card_name}')
+                    lines.append(ref(ordinal))
+            o += 8
+        with open(os.path.join(story_dir, f'{name}.ydk'), 'w') as f:
+            f.write('\n'.join(lines) + '\n')
+
+    print(f'Wrote {CHAR_COUNT} duelist decks, {POOL_COUNT} pools, '
+          f'{len(STORY_NAMES)}+{len(EXTRA_STORY)} story and '
+          f'{len(EVENT_DECKS)} event decks under {OUT_DIR}')
 
 
 if __name__ == '__main__':
