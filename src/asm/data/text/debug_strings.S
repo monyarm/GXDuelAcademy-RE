@@ -68,6 +68,7 @@ L_08017D7100:
     .asciz "-----dbgprint=%d\n"
     .balign 4
     .asciz "-----dbgprint2=%d\n"
+roster_short_empty:                 @ blank name the roster table aliases (file 0x17D71C0)
     .byte 0x00, 0x00, 0x00, 0x00
     .sjis "スゲー！#kオレ、$C2$p00$C1！#r強いな、お前。#n今年の受験生で$C2二番目$C1くらいに強いかもな。#rそれではセニョール、#k$C3フィールド魔法$C1の説明をお願いしますーノ。#r一つ忠告しておくわ。#kあなたたち、$C2万丈目$C1君たちの挑発にのらないことね。あいつら、ろくでもない連中なんだから。"
     .ascii "Currently accepting applications for the $C2Weekend Tournament$C1"

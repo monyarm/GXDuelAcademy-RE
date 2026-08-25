@@ -37,6 +37,10 @@ CARD_DESCS_S := $(GENERATED_ASM_DIR)/card_descriptions.S
 CARD_STATS_S := $(GENERATED_ASM_DIR)/card_stats.S
 CARD_ORDINALS_S := $(GENERATED_ASM_DIR)/card_ordinals.S
 CARD_PASSWORD_KEYS_S := $(GENERATED_ASM_DIR)/card_password_keys.S
+CHARACTERS_JSON  := $(DATA_DIR)/characters.json
+ROSTER_NAMES_S   := $(GENERATED_ASM_DIR)/roster_en_names.S
+ROSTER_TABLES_S  := $(GENERATED_ASM_DIR)/roster_en_tables.S
+FORMAT_CHARACTERS := tools/format_characters.py
 SHOP_JSON       := $(DATA_DIR)/shop.json
 SHOP_STRINGS_S  := $(GENERATED_ASM_DIR)/shop_strings.S
 PACK_DATA_S     := $(GENERATED_ASM_DIR)/pack_data.S
@@ -59,7 +63,7 @@ print-%:
 
 $(PREPROCESSED_ASM_DIR)/%.S: $(ASM_DIR)/%.S $(ASM_DIR)/main.h $(PREPROCESSOR)
 	@mkdir -p $(dir $@)
-	cat $< | $(PREPROCESSOR) | $(CC) -E -P -x assembler-with-cpp -I $(ASM_DIR) -I src - > $@
+	cat $< | $(PREPROCESSOR) | $(CC) -E -P -x assembler-with-cpp -I $(ASM_DIR) -I $(GENERATED_ASM_DIR) -I src - > $@
 
 # This is a generic pattern rule for anything in the directory.
 # Because the .S rule is more specific, it will take precedence for .S files.
@@ -99,7 +103,13 @@ $(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWO
 $(SHOP_STRINGS_S) $(PACK_DATA_S): $(SHOP_JSON) $(FORMAT_SHOP) $(CARD_JSON)
 	@mkdir -p $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_SHOP)
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(SNIPPET_S_FILES) $(4BPP_FILES) $(GBAPAL_FILES) $(LINKER_SCRIPT)
+ROSTER_FILES := $(ROSTER_NAMES_S) $(ROSTER_TABLES_S)
+
+$(ROSTER_FILES): $(CHARACTERS_JSON) $(FORMAT_CHARACTERS)
+	@mkdir -p $(GENERATED_ASM_DIR)
+	python3 $(FORMAT_CHARACTERS)
+
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(SNIPPET_S_FILES) $(4BPP_FILES) $(GBAPAL_FILES) $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(PNG_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
 	$(OBJCOPY) -O binary tmp/temp.elf $@
