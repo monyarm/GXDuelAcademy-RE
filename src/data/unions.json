@@ -1,0 +1,155 @@
+{
+  "_note": "Extracted from original.gba by tools/export_unions.py. Union monsters equip onto the listed targets. Entries with \"ordinal\" reference master-database ordinals that GX Duel Academy does not ship.",
+  "file_offset": "0x17dfe78",
+  "count": 12,
+  "records": [
+    {
+      "union_monster": {
+        "passcode": "65622692",
+        "_comment": "Y-Dragon Head"
+      },
+      "equips_onto": [
+        {
+          "passcode": "62651957",
+          "_comment": "X-Head Cannon"
+        }
+      ]
+    },
+    {
+      "union_monster": {
+        "passcode": "64500000",
+        "_comment": "Z-Metal Tank"
+      },
+      "equips_onto": [
+        {
+          "passcode": "62651957",
+          "_comment": "X-Head Cannon"
+        },
+        {
+          "passcode": "65622692",
+          "_comment": "Y-Dragon Head"
+        }
+      ]
+    },
+    {
+      "union_monster": {
+        "passcode": "47415292",
+        "_comment": "Pitch-Dark Dragon"
+      },
+      "equips_onto": [
+        {
+          "passcode": "11321183",
+          "_comment": "Dark Blade"
+        }
+      ]
+    },
+    {
+      "union_monster": {
+        "ordinal": 5583,
+        "_comment": "not shipped in GX Duel Academy"
+      },
+      "equips_onto": [
+        {
+          "passcode": "11321183",
+          "_comment": "Dark Blade"
+        }
+      ]
+    },
+    {
+      "union_monster": {
+        "passcode": "47693640",
+        "_comment": "Zombie Tiger"
+      },
+      "equips_onto": [
+        {
+          "passcode": "10209545",
+          "_comment": "Decayed Commander"
+        }
+      ]
+    },
+    {
+      "union_monster": {
+        "ordinal": 5587,
+        "_comment": "not shipped in GX Duel Academy"
+      },
+      "equips_onto": [
+        {
+          "passcode": "73698349",
+          "_comment": "Giant Orc"
+        }
+      ]
+    },
+    {
+      "union_monster": {
+        "passcode": "12965761",
+        "_comment": "Des Dendle"
+      },
+      "equips_onto": [
+        {
+          "passcode": "46571052",
+          "_comment": "Vampire Orchis"
+        }
+      ]
+    },
+    {
+      "union_monster": {
+        "ordinal": 5590,
+        "_comment": "not shipped in GX Duel Academy"
+      },
+      "equips_onto": [
+        {
+          "ordinal": 5591,
+          "_comment": "not shipped in GX Duel Academy"
+        }
+      ]
+    },
+    {
+      "union_monster": {
+        "ordinal": 5591,
+        "_comment": "not shipped in GX Duel Academy"
+      },
+      "equips_onto": [
+        {
+          "ordinal": 5590,
+          "_comment": "not shipped in GX Duel Academy"
+        }
+      ]
+    },
+    {
+      "union_monster": {
+        "passcode": "69456283",
+        "_comment": "Koitsu"
+      },
+      "equips_onto": [
+        {
+          "passcode": "48202661",
+          "_comment": "Aitsu"
+        }
+      ]
+    },
+    {
+      "union_monster": {
+        "passcode": "11678191",
+        "_comment": "Protective Soul Ailin"
+      },
+      "equips_onto": [
+        {
+          "passcode": "84173492",
+          "_comment": "Indomitable Fighter Lei Lei"
+        }
+      ]
+    },
+    {
+      "union_monster": {
+        "passcode": "57062206",
+        "_comment": "Doitsu"
+      },
+      "equips_onto": [
+        {
+          "passcode": "60246171",
+          "_comment": "Soitsu"
+        }
+      ]
+    }
+  ]
+}

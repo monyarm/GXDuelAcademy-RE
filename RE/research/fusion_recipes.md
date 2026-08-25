@@ -1,58 +1,77 @@
-# Fusion Recipe Tables
+# Fusion Pair Table & Union Partner Table
 
-Status: structures decoded; extraction/generation deferred.
+Status: **byte layout decoded; slot semantics not fully understood — no
+export/generation yet** (deliberately, see §3).
 
-GX Duel Academy does **not** use type-based fusion (that was the early DM
-games) — all specific material-pair → product mappings live in explicit
-tables.
+## 1. Main pair table
 
-## 1. Main pair→products table
+- File range: `0x1433CC2` .. `0x14343C2`, 64 groups on a fixed 28-byte
+  stride. Referenced via literal pools (e.g. pointers to `0x143411C`,
+  `0x14345A4` nearby).
 
-- File range: `0x1433CC2` .. ~`0x14343D2` (64 groups; last `0x1231` tag at
-  `0x14343A6`). Referenced from code via literal pools pointing at group
-  starts / interior entries (`0x1433CC2`, `0x143411C`, …).
-- Each group:
+      struct group {
+          u16 tag;        // always 0x1231 (4657)
+          u16 card_a;
+          u16 card_b;
+          u16 0;
+          u16 0;
+          u16 slot1;
+          u16 slot2;
+          u16 slot3;
+          u16 0; u16 0; u16 0; u16 0; u16 0; u16 0;   // zero padding
+      }
 
-      u16 marker;        // always 0x1231 (4657)
-      u16 mat1_ordinal;
-      u16 mat2_ordinal;
-      u16 0;
-      u16 0;
-      u16 result1;       // exactly THREE product ordinals follow
-      u16 result2;
-      u16 result3;
-      u16 pad0s;         // zero padding up to the next marker
+- `card_a`/`card_b` are always a sensible material pair.
+- **slot1 is always the real TCG-correct fusion product of the pair**
+  (Sangan+Witch→Sanwitch; Dark Blade+Pitch-Dark Dragon→Dark Blade the
+  Dragon Knight; Barrel Dragon+Blowback Dragon→Gatling Dragon; Elemental
+  Hero Avian+Burstinatrix→Flame Wingman; Cyber Dragon×2→Cyber Twin
+  Dragon).
+- **slot2/slot3 semantics UNKNOWN.** They are never duplicates of slot1,
+  are sometimes other real fusions sharing a material (Charubin /
+  Darkfire Soldier #1 next to Flame Swordsman), but often completely
+  unrelated cards (`Sangan + Witch → [Sanwitch] Master of Oz, Winged
+  Kuriboh`; `Barrel+Blowback → [Gatling] XYZ-Dragon Cannon, Ancient Gear
+  Golem`).
 
-- Every one of the 64 groups carries exactly **three** products. Example:
-  `Gaia The Fierce Knight + Curse of Dragon → Gaia the Dragon Champion,
-  Swift Gaia the Fierce Knight, Master of Dragon Soldier`.
-- Products are not always "real" TCG fusions of the pair (M-Warrior #1 +
-  #2 offers Karbonala Warrior / Kamionwizard / Armaill); the game presents
-  or selects among the three candidates.
-- All 64 groups' ordinals are valid shipped-card ordinals.
+### Leading hypothesis: exam question data
 
-## 2. Special self-fusion table
+The Practical Exam includes a "Fusions" quiz where the player must name
+the correct fusion result. The three slots look exactly like a multiple-
+choice question bank: slot1 = correct answer, slot2/slot3 = decoys
+(29 of 64 slot2 values and 19 of 64 slot3 values are themselves slot1
+answers of *other* groups, i.e. plausible-looking wrong options). The
+duel-time fusion resolution table has NOT been found yet.
+
+## 2. Union equip-partner table
 
 - File offset `0x17DFE78` (immediately after CARD_SPECIFIC_EFFECTS);
   12 records × 8 bytes, ends `0x17DFED8`.
 
-      struct fusion_self {
-          u16 result_ordinal;
-          u16 material1;
-          u16 material2;    // usually == material1
+      struct union_partner {
+          u16 union_monster;
+          u16 equip_target1;
+          u16 equip_target2;   // == target1 when only one legal target
           u16 zero;
       }
 
-- Contents: Y-Dragon Head, Z-Metal Tank, Pitch-Dark Dragon, Zombie Tiger,
-  Des Dendle, Koitsu, Protective Soul Ailin, Doitsu (+ two mutual entries
-  5590/5591 and two master-DB leftovers 5583/5587 not shipped in card.json).
-- Followed at `0x17DFED8` by an array of Thumb pointers (next unknown table).
+- These are the Union monsters and their legal equip targets (matches all
+  printed effects): Y-Dragon Head→X-Head Cannon; Z-Metal Tank→X-Head
+  Cannon or Y-Dragon Head (only two-target record); Pitch-Dark Dragon→
+  Dark Blade; Zombie Tiger→Decayed Commander; Des Dendle→Vampire Orchis;
+  Koitsu→Aitsu; Doitsu→Soitsu; Protective Soul Ailin→Indomitable Fighter
+  Lei Lei. Four records reference unshipped master-DB ordinals (5583,
+  5587, mutual pair 5590↔5591).
+- Followed at `0x17DFED8` by an array of Thumb pointers (unknown).
 
-## Open questions
+## 3. Why there is no export
 
-- How the engine picks among a group's three products (menu choice vs
-  automatic) — needs the duel-side consumer traced.
-- Whether any additional pair tables exist for the remaining classic
-  fusions not covered by the 64 groups (the pool refs at `0x14345A4`,
-  `0x1434900` point at ascending-u16 lookup tables of unknown purpose;
-  `0x1433078` is text data).
+The pair table's meaning beyond slot1 is unresolved (exam data vs fusion
+options vs something else), so exporting it as "fusion recipes" would
+encode wrong semantics. When the exam-question hypothesis is confirmed
+(or refuted) — e.g. by tracing the practical-exam code or finding the
+actual duel-time fusion lookup — this note should be extended and an
+export added with correct field names.
+
+Contact fusions (XYZ-Dragon Cannon family) are separate mechanics; their
+data, if any, has not been located either.
