@@ -1,51 +1,58 @@
-# Fusion Recipe Table
+# Fusion Recipe Tables
 
-Status: decoded structure; extraction/generation deferred.
+Status: structures decoded; extraction/generation deferred.
 
-## Location
+GX Duel Academy does **not** use type-based fusion (that was the early DM
+games) — all specific material-pair → product mappings live in explicit
+tables.
 
-File offset `0x17DFE78` (immediately after CARD_SPECIFIC_EFFECTS, which ends
-at `0x17DFE78`); 12 records × 8 bytes; ends `0x17DFED8`. Referenced from code
-via literal pools pointing at the table start (same pool sites that reference
-the effects table base).
+## 1. Main pair→products table
 
-## Format
+- File range: `0x1433CC2` .. ~`0x14343D2` (64 groups; last `0x1231` tag at
+  `0x14343A6`). Referenced from code via literal pools pointing at group
+  starts / interior entries (`0x1433CC2`, `0x143411C`, …).
+- Each group:
 
-    struct fusion_recipe {
-        u16 result_ordinal;   // ordinal of the fused monster
-        u16 material1;        // ordinal of first material
-        u16 material2;        // ordinal of second material
-        u16 zero;
-    }
+      u16 marker;        // always 0x1231 (4657)
+      u16 mat1_ordinal;
+      u16 mat2_ordinal;
+      u16 0;
+      u16 0;
+      u16 result1;       // exactly THREE product ordinals follow
+      u16 result2;
+      u16 result3;
+      u16 pad0s;         // zero padding up to the next marker
 
-All ordinals in the same space as CARD_NUMBER_TO_ID / pack data.
+- Every one of the 64 groups carries exactly **three** products. Example:
+  `Gaia The Fierce Knight + Curse of Dragon → Gaia the Dragon Champion,
+  Swift Gaia the Fierce Knight, Master of Dragon Soldier`.
+- Products are not always "real" TCG fusions of the pair (M-Warrior #1 +
+  #2 offers Karbonala Warrior / Kamionwizard / Armaill); the game presents
+  or selects among the three candidates.
+- All 64 groups' ordinals are valid shipped-card ordinals.
 
-## Contents (12 "special" self-fusions)
+## 2. Special self-fusion table
 
-| Result | Material A | Material B |
-|---|---|---|
-| Y-Dragon Head | X-Head Cannon | X-Head Cannon |
-| Z-Metal Tank | X-Head Cannon | Y-Dragon Head |
-| Pitch-Dark Dragon | Dark Blade | Dark Blade |
-| ordinal 5583 (not shipped) | Dark Blade | Dark Blade |
-| Zombie Tiger | Decayed Commander | Decayed Commander |
-| ordinal 5587 (not shipped) | Giant Orc | Giant Orc |
-| Des Dendle | Vampire Orchis | Vampire Orchis |
-| ordinal 5590 | ordinal 5591 | ordinal 5591 |
-| ordinal 5591 | ordinal 5590 | ordinal 5590 |
-| Koitsu | Aitsu | Aitsu |
-| Protective Soul Ailin | Indomitable Fighter Lei Lei | Indomitable Fighter Lei Lei |
-| Doitsu | Soitsu | Soitsu |
+- File offset `0x17DFE78` (immediately after CARD_SPECIFIC_EFFECTS);
+  12 records × 8 bytes, ends `0x17DFED8`.
 
-Notes:
-- Two entries reference ordinals absent from card.json (master-DB leftovers,
-  same phenomenon as the effects table).
-- 5590/5591 form a mutual pair.
-- This covers only the *specific* two-material fusions. The generic fusion
-  results (Flame Swordsman, B. Skull Dragon, …) must be resolved elsewhere —
-  either a larger table or computed from card data. Not yet located.
+      struct fusion_self {
+          u16 result_ordinal;
+          u16 material1;
+          u16 material2;    // usually == material1
+          u16 zero;
+      }
 
-## What follows
+- Contents: Y-Dragon Head, Z-Metal Tank, Pitch-Dark Dragon, Zombie Tiger,
+  Des Dendle, Koitsu, Protective Soul Ailin, Doitsu (+ two mutual entries
+  5590/5591 and two master-DB leftovers 5583/5587 not shipped in card.json).
+- Followed at `0x17DFED8` by an array of Thumb pointers (next unknown table).
 
-`0x17DFED8`: array of Thumb pointers (`0x08061F15`, `0x08206203D`, …) —
-next unknown table; not yet analyzed.
+## Open questions
+
+- How the engine picks among a group's three products (menu choice vs
+  automatic) — needs the duel-side consumer traced.
+- Whether any additional pair tables exist for the remaining classic
+  fusions not covered by the 64 groups (the pool refs at `0x14345A4`,
+  `0x1434900` point at ascending-u16 lookup tables of unknown purpose;
+  `0x1433078` is text data).
