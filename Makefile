@@ -51,6 +51,7 @@ GEN_DECKS_YDK    := $(wildcard $(DECKS_DIR)/generic/*.ydk)
 DECKS_S          := $(GENERATED_ASM_DIR)/decks.S
 DECKS_STORY_S    := $(GENERATED_ASM_DIR)/decks_story.S
 DECKS_STORY2_S   := $(GENERATED_ASM_DIR)/decks_story2.S
+AI_GROUPS_PRE_S  := $(GENERATED_ASM_DIR)/ai_groups_pre.S
 FORMAT_DECKS     := tools/format_decks.py
 SHOP_JSON       := $(DATA_DIR)/shop.json
 SHOP_STRINGS_S  := $(GENERATED_ASM_DIR)/shop_strings.S
@@ -124,15 +125,19 @@ $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S): $(CHAR_DECKS_YDK) $(GEN_DECKS_YDK
 	@mkdir -p $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_DECKS)
 
+$(AI_GROUPS_PRE_S): $(wildcard $(DATA_DIR)/ai_groups/*.jsonc) $(CARD_JSON) tools/format_ai_groups.py
+	@mkdir -p $(GENERATED_ASM_DIR)
+	python3 tools/format_ai_groups.py
+
 $(ROSTER_FILES): $(CHARACTERS_JSON) $(FORMAT_CHARACTERS)
 	@mkdir -p $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_CHARACTERS)
 
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(SNIPPET_S_FILES) $(4BPP_FILES) $(GBAPAL_FILES) $(LINKER_SCRIPT)
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(SNIPPET_S_FILES) $(4BPP_FILES) $(GBAPAL_FILES) $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(PNG_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
 	$(OBJCOPY) -O binary tmp/temp.elf $@
-	rm tmp/temp.o tmp/temp.elf
+	@rm tmp/temp.o tmp/temp.elf
 	@# Ensure exact size match
 	truncate -r $(ORIG_ROM) $@
 

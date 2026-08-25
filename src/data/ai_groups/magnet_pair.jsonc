@@ -3,8 +3,5 @@
 // Alpha -> Beta magnet pair
 // Record order is AUTHORED (AI priority) - preserve it.
 {
- "99785935": [
-  "39256679",
-  "11549357"
- ]
+  "99785935": ["39256679", "11549357"]  // Alpha The Magnet Warrior -> Beta The Magnet Warrior, Gamma The Magnet Warrior
 }

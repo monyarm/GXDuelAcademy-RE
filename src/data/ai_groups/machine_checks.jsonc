@@ -3,14 +3,6 @@
 // machine cards incl. non-card rows (ordinal 0)
 // Record order is AUTHORED (AI priority) - preserve it.
 {
- "81480460": [
-  "87751584",
-  "95727991",
-  "11384280"
- ],
- "69015963": [
-  "71625222",
-  "ORD:13561",
-  "ORD:2055"
- ]
+  "81480460": ["87751584", "95727991", "11384280"],  // Barrel Dragon -> Gatling Dragon, Catapult Turtle, Cannon Soldier
+  "69015963": ["71625222", "ORD:13561", "ORD:2055"]  // Cyber-Stein -> Time Wizard, ?, ?
 }

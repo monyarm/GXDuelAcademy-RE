@@ -56,6 +56,7 @@ def main():
         cards = json.load(f)
     pc_of_ord = {c['ordinal']: c['passcode'] for c in cards}
     ordinals = set(pc_of_ord)
+    nm_of = {c['ordinal']: c['name'] for c in cards}
 
     rom = open(ROM_PATH, 'rb').read()
     out = {}
@@ -92,6 +93,25 @@ def main():
 
     out.update(skipped_notes)
     os.makedirs(OUT_DIR, exist_ok=True)
+
+    def dump_entry(k, v, last):
+        comma = '' if last else ','
+        if k.startswith('//'):
+            return f'  {json.dumps(k)}: {json.dumps(v)}{comma}'
+        knm = nm_of.get(int(k[4:]) if k.startswith('ORD:') else
+                        next(c['ordinal'] for c in cards
+                             if c['passcode'] == k), '?')
+        if isinstance(v, list):
+            vn = ', '.join(nm_of.get(int(x[4:]) if x.startswith('ORD:')
+                                     else next(c['ordinal'] for c in cards
+                                               if c['passcode'] == x), '?')
+                           for x in v if isinstance(x, str))
+            return f'  {json.dumps(k)}: {json.dumps(v)}{comma}  // {knm} -> {vn}'
+        vn = nm_of.get(int(v[4:]) if v.startswith('ORD:') else v, '') \
+            if isinstance(v, str) and not v.startswith('ORD:') else ''
+        tail = f'  // {knm}' + (f' -> {vn}' if vn else '')
+        return f'  {json.dumps(k)}: {json.dumps(v)}{comma}{tail}'
+
     for name, data in out.items():
         note = GROUPS[name][2] if name in GROUPS else ''
         header = '\n'.join([
@@ -101,7 +121,10 @@ def main():
             f'// {note}',
             '// Record order is AUTHORED (AI priority) - preserve it.',
         ])
-        body = json.dumps(data, indent=1, ensure_ascii=False)
+        keys = list(data)
+        body_lines = [dump_entry(k, data[k], i == len(keys) - 1)
+                      for i, k in enumerate(keys)]
+        body = '{\n' + '\n'.join(body_lines) + '\n}'
         with open(os.path.join(OUT_DIR, f'{name}.jsonc'), 'w',
                   encoding='utf-8') as f:
             f.write(header + '\n' + body + '\n')

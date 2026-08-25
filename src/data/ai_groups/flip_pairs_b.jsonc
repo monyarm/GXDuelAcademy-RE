@@ -3,9 +3,5 @@
 // Man-Eater Bug -> Penguin Soldier
 // Record order is AUTHORED (AI priority) - preserve it.
 {
- "54652250": [
-  "7089711",
-  "93920745",
-  "81480460"
- ]
+  "54652250": ["7089711", "93920745", "81480460"]  // Man-Eater Bug -> Hane-Hane, Penguin Soldier, Barrel Dragon
 }

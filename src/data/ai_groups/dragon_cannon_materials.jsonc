@@ -3,21 +3,8 @@
 // fusion products -> material list (v/y/z are the material passcode slots; trailing zeros unused). XYZ lists all three X/Y/Z heads - strong evidence this is THE fusion-material table; consumer verifies presence of these cards
 // Record order is AUTHORED (AI priority) - preserve it.
 {
- "2111707": [
-  "62651957",
-  "65622692"
- ],
- "91998119": [
-  "62651957",
-  "65622692",
-  "64500000"
- ],
- "99724761": [
-  "62651957",
-  "64500000"
- ],
- "25119460": [
-  "65622692",
-  "64500000"
- ]
+  "2111707": ["62651957", "65622692"],  // XY-Dragon Cannon -> X-Head Cannon, Y-Dragon Head
+  "91998119": ["62651957", "65622692", "64500000"],  // XYZ-Dragon Cannon -> X-Head Cannon, Y-Dragon Head, Z-Metal Tank
+  "99724761": ["62651957", "64500000"],  // XZ-Tank Cannon -> X-Head Cannon, Z-Metal Tank
+  "25119460": ["65622692", "64500000"]  // YZ-Tank Dragon -> Y-Dragon Head, Z-Metal Tank
 }
