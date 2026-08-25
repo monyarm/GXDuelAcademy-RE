@@ -1,0 +1,33 @@
+// AI card group "dragon_cannon_materials" from original.gba
+// (tools/export_ai_groups.py).  rom 17DFF1C..17DFF3C.
+// fusion products -> material list (v/y/z are the material passcode slots; trailing zeros unused). XYZ lists all three X/Y/Z heads - strong evidence this is THE fusion-material table; consumer verifies presence of these cards
+// Record order is AUTHORED (AI priority) - preserve it.
+{
+ "//": "fusion products -> material list (v/y/z are the material passcode slots; trailing zeros unused). XYZ lists all three X/Y/Z heads - strong evidence this is THE fusion-material table; consumer verifies presence of these cards",
+ "records": [
+  {
+   "card": "2111707",
+   "v": 5504,
+   "y": 5552,
+   "z": 0
+  },
+  {
+   "card": "91998119",
+   "v": 5504,
+   "y": 5552,
+   "z": 5555
+  },
+  {
+   "card": "99724761",
+   "v": 5504,
+   "y": 5555,
+   "z": 0
+  },
+  {
+   "card": "25119460",
+   "v": 5552,
+   "y": 5555,
+   "z": 0
+  }
+ ]
+}

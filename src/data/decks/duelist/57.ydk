@@ -4,7 +4,6 @@
 # unk1=8000
 # unk2=3600
 # rom-script=17EB850
-# count=54
 # script-dump 17EB850:
 # sc 0101 0005
 # sc 4E20 0000

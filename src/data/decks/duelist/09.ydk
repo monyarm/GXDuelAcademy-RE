@@ -4,7 +4,6 @@
 # unk1=8000
 # unk2=3600
 # rom-script=17E55C8
-# count=50
 # script-dump 17E55C8:
 # sc 0101 0002
 # sc 283C 0000

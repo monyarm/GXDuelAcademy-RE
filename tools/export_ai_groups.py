@@ -18,7 +18,7 @@ import struct
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROM_PATH = os.path.join(BASE, 'original.gba')
 CARD_JSON = os.path.join(BASE, 'src', 'data', 'card.json')
-OUT_PATH = os.path.join(BASE, 'src', 'data', 'ai_groups.jsonc')
+OUT_DIR = os.path.join(BASE, 'src', 'data', 'ai_groups')
 
 # name -> (rom offset of first record, end offset, note)
 GROUPS = {
@@ -84,18 +84,21 @@ def main():
                 ],
             }
 
-    header = '\n'.join([
-        '// AI card-group tables extracted from original.gba by',
-        '// tools/export_ai_groups.py.',
-        '// Keyed by descriptive group name; rom offsets noted per group.',
-        '// Record order inside every group is AUTHORED (AI priority),',
-        '// not sorted by card or value - preserve it.',
-        '// Values that are valid card ordinals are written as passcodes.',
-    ])
-    body = json.dumps(out, indent=1, ensure_ascii=False)
-    with open(OUT_PATH, 'w', encoding='utf-8') as f:
-        f.write(header + '\n' + body + '\n')
-    print(f'Wrote {OUT_PATH} ({len(out)} groups)')
+    os.makedirs(OUT_DIR, exist_ok=True)
+    for name, data in out.items():
+        note = GROUPS[name][2]
+        header = '\n'.join([
+            f'// AI card group "{name}" from original.gba',
+            f'// (tools/export_ai_groups.py).  rom {GROUPS[name][0]:07X}..'
+            f'{GROUPS[name][1]:07X}.',
+            f'// {note}',
+            '// Record order is AUTHORED (AI priority) - preserve it.',
+        ])
+        body = json.dumps(data, indent=1, ensure_ascii=False)
+        with open(os.path.join(OUT_DIR, f'{name}.jsonc'), 'w',
+                  encoding='utf-8') as f:
+            f.write(header + '\n' + body + '\n')
+    print(f'Wrote {len(out)} group files under {OUT_DIR}')
 
 
 if __name__ == '__main__':

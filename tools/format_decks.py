@@ -39,6 +39,8 @@ POOL_TABLE_OFF = 0x17E3AB8
 CHAR_TABLE_OFF = 0x17EC508
 STORY_SPAN_START = 0x17D7CE8
 STORY_SPAN_END = 0x17DFE78       # up to the union table
+STORY_LISTS_START = 0x17DFFA4
+STORY_LISTS_END = 0x17E10DC
 STORY2_SPAN_START = 0x17DFFA4
 STORY2_SPAN_END = 0x17E1444
 STORY_TABLE_OFF = 0x17E12A0
@@ -131,7 +133,6 @@ def read_deck(kind, path, pc_to_ord):
         'hw0': int(meta['head_hw0' if kind == 'pool' else 'unk1'], 0),
         'hw1': int(meta['head_hw1' if kind == 'pool' else 'unk1'], 0),
         'unk2': int(meta['unk2'], 0),
-        'count': int(meta['count'], 0),
     }
     recs = []
     for token, tag, x, copies in rows:
@@ -141,7 +142,6 @@ def read_deck(kind, path, pc_to_ord):
             continue
         assert x is not None, path
         recs.append((to_ordinal(token, pc_to_ord), (x << 8) | tag, copies))
-    assert len(recs) == d['count'], (path, len(recs), d['count'])
     d['records'] = recs
 
     if kind == 'pool':
@@ -263,8 +263,9 @@ def main():
                 lst.append([o, 1])
         d = {
             'id': meta['id'],
-            'rom_list': int(meta['rom-list'], 16),
-            'count': int(meta['count']),
+            'rom_list': int(meta['rom-list'], 16) if 'rom-list' in meta
+                        else None,
+            'count': len(lst),
             'pairs': lst,
         }
         if 'desc' in meta:
@@ -279,6 +280,16 @@ def main():
     assert len(table_entries) == 26, len(table_entries)
     story = table_entries
     story.sort(key=lambda d: int(d['id']))
+    if all(x['rom_list'] is None for x in story):
+        # lists tile the region contiguously in id order
+        pos = STORY_LISTS_START
+        for x in story:
+            x['rom_list'] = pos
+            pos += len(x['pairs']) * 8
+        assert pos == STORY_LISTS_END, hex(pos)
+    else:
+        assert all(x['rom_list'] is not None for x in story), \
+            'rom-list must be present on all story decks or none'
 
     canon = {}
     for d in decks:

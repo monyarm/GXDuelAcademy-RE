@@ -144,6 +144,19 @@ mappings (traps paired with the cards they answer); other groups look
 like classification sets with counts/tags.  NOT suitable for card.json
 (membership is paired with values, not a plain flag).
 
+## Section tags decoded (partially)
+The duelist builder's 16-way jump table switches on `tag >> 1` (16 AI
+behavior classes; tag pairs {0,1},{10,11},{20,21},{22,23},{24,25},
+{26,27},{30,31} share cases), with tag bit0 selecting one of two
+counters in the default path.  Observed tags only use classes
+{0,5,10,11,12,13,15}.  Full per-case behavior still needs tracing.
+
+## Story ydk files no longer carry placement hints
+Story pair-lists tile `0x17DFFA4..0x17E10DC` contiguously in id order,
+so `# rom-list=` was dropped; tools/format_decks.py assigns addresses
+sequentially and asserts the region end.  Duelist/generic files keep
+their rom-* hints (interleaved layout).
+
 ## TODOs
 - [ ] Identify story decks 22/23; find Yugi-event/Pharoah/Sheppard/Test
       Proctor decks (pre-table pair data or code-driven?).

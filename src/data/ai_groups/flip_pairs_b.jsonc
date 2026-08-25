@@ -1,0 +1,15 @@
+// AI card group "flip_pairs_b" from original.gba
+// (tools/export_ai_groups.py).  rom 17E153A..17E1540.
+// Man-Eater Bug -> Penguin Soldier
+// Record order is AUTHORED (AI priority) - preserve it.
+{
+ "//": "Man-Eater Bug -> Penguin Soldier",
+ "records": [
+  {
+   "card": "54652250",
+   "v": 4547,
+   "y": 4608,
+   "z": 4749
+  }
+ ]
+}

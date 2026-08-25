@@ -1,0 +1,27 @@
+// AI card group "trap_responses_b" from original.gba
+// (tools/export_ai_groups.py).  rom 17E15D8..17E15F0.
+// trap/negate responses (continuation)
+// Record order is AUTHORED (AI priority) - preserve it.
+{
+ "//": "trap/negate responses (continuation)",
+ "records": [
+  {
+   "card": "43487744",
+   "v": 4854,
+   "y": 4855,
+   "z": 4892
+  },
+  {
+   "card": "5318639",
+   "v": 4960,
+   "y": 4862,
+   "z": 4863
+  },
+  {
+   "card": "71466592",
+   "v": 5628,
+   "y": 6202,
+   "z": 6366
+  }
+ ]
+}

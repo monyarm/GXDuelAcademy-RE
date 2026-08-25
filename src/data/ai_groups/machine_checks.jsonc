@@ -1,0 +1,21 @@
+// AI card group "machine_checks" from original.gba
+// (tools/export_ai_groups.py).  rom 17E1540..17E154C.
+// machine cards incl. non-card rows (ordinal 0)
+// Record order is AUTHORED (AI priority) - preserve it.
+{
+ "//": "machine cards incl. non-card rows (ordinal 0)",
+ "records": [
+  {
+   "card": "81480460",
+   "v": 6264,
+   "y": 4095,
+   "z": 4518
+  },
+  {
+   "card": "69015963",
+   "v": 4022,
+   "y": 13561,
+   "z": 2055
+  }
+ ]
+}

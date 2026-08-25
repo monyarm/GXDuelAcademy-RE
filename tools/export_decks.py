@@ -197,7 +197,6 @@ def main():
             f'# unk1={unk_a & 0xFFFF}',
             f'# unk2={unk_b}',
             f'# rom-script={p2 - 0x08000000:06X}',
-            f'# count={cn}',
         ]
         if canonical[i] != i:
             lines.append(f'# duplicate-of: {canonical[i]}')
@@ -291,8 +290,6 @@ def main():
         s = ptr - 0x08000000
         lines = [
             f'# gxda-story id={i}',
-            f'# rom-list={s:06X}',
-            f'# count={pair_count}',
             '#main',
         ]
         for k in range(pair_count):

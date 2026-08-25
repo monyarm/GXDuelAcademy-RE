@@ -4,7 +4,6 @@
 # unk1=8000
 # unk2=3600
 # rom-script=17E5528
-# count=50
 # duplicate-of: 6
 # script-dump 17E5528:
 # sc 0101 0002
