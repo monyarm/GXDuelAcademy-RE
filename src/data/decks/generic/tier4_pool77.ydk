@@ -1,14 +1,12 @@
-# gxda-pool id=77
+# gxda-pool
 # rom-struct=17E3018
 # rom-cards=17E2FD8
 # head_hw0=2500
 # head_hw1=2200
 # unk2=3600
-# tier=4
 # tsize=1020
 # ta=108
 # tb=89
-# count=8
 #main
 #section 00
 # X-Head Cannon

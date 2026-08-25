@@ -1,14 +1,12 @@
-# gxda-pool id=75
+# gxda-pool
 # rom-struct=17E2F68
 # rom-cards=17E2F30
 # head_hw0=100
 # head_hw1=5400
 # unk2=3600
-# tier=4
 # tsize=840
 # ta=102
 # tb=84
-# count=7
 #main
 #section 00
 # White Ninja

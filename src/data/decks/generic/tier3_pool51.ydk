@@ -1,14 +1,12 @@
-# gxda-pool id=51
+# gxda-pool
 # rom-struct=17E2630
 # rom-cards=17E25F8
 # head_hw0=2000
 # head_hw1=1900
 # unk2=3600
-# tier=3
 # tsize=660
 # ta=66
 # tb=50
-# count=7
 #main
 #section 00
 # Warrior of Zera

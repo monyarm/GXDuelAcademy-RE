@@ -1,14 +1,12 @@
-# gxda-pool id=6
+# gxda-pool
 # rom-struct=17E17F8
 # rom-cards=17E17C8
 # head_hw0=1000
 # head_hw1=2800
 # unk2=3600
-# tier=1
 # tsize=420
 # ta=77
 # tb=61
-# count=6
 #main
 #section 1e
 # Book of Taiyou

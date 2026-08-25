@@ -1,14 +1,12 @@
-# gxda-pool id=65
+# gxda-pool
 # rom-struct=17E2AF0
 # rom-cards=17E2AB0
 # head_hw0=100
 # head_hw1=4500
 # unk2=3600
-# tier=4
 # tsize=1200
 # ta=34
 # tb=23
-# count=8
 #main
 #section 0a
 # Ceasefire

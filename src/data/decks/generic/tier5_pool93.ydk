@@ -1,14 +1,12 @@
-# gxda-pool id=93
+# gxda-pool
 # rom-struct=17E37C0
 # rom-cards=17E3778
 # head_hw0=600
 # head_hw1=6900
 # unk2=3600
-# tier=5
 # tsize=1380
 # ta=75
 # tb=59
-# count=9
 #main
 #section 00
 # Sphinx Teleia

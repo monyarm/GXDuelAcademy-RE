@@ -1,14 +1,12 @@
-# gxda-pool id=32
+# gxda-pool
 # rom-struct=17E1FE0
 # rom-cards=17E1FB0
 # head_hw0=800
 # head_hw1=3500
 # unk2=3600
-# tier=2
 # tsize=600
 # ta=70
 # tb=54
-# count=6
 #main
 #section 00
 # UFO Turtle

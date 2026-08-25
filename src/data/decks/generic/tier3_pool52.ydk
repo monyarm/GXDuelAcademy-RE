@@ -1,14 +1,12 @@
-# gxda-pool id=52
+# gxda-pool
 # rom-struct=17E2690
 # rom-cards=17E2648
 # head_hw0=1300
 # head_hw1=3200
 # unk2=3600
-# tier=3
 # tsize=720
 # ta=69
 # tb=53
-# count=9
 #main
 #section 0a
 # Lightning Blade

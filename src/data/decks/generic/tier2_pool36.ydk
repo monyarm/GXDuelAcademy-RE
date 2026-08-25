@@ -1,14 +1,12 @@
-# gxda-pool id=36
+# gxda-pool
 # rom-struct=17E2130
 # rom-cards=17E20F8
 # head_hw0=100
 # head_hw1=5000
 # unk2=3600
-# tier=2
 # tsize=600
 # ta=89
 # tb=73
-# count=7
 #main
 #section 00
 # Cyber-Stein

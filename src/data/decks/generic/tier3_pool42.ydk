@@ -1,14 +1,12 @@
-# gxda-pool id=42
+# gxda-pool
 # rom-struct=17E2358
 # rom-cards=17E2320
 # head_hw0=100
 # head_hw1=5400
 # unk2=3600
-# tier=3
 # tsize=720
 # ta=16
 # tb=11
-# count=7
 #main
 #section 1e
 # Book of Moon

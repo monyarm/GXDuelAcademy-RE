@@ -1,14 +1,12 @@
-# gxda-pool id=76
+# gxda-pool
 # rom-struct=17E2FC0
 # rom-cards=17E2F80
 # head_hw0=1000
 # head_hw1=2400
 # unk2=3600
-# tier=4
 # tsize=840
 # ta=107
 # tb=88
-# count=8
 #main
 #section 1a
 # Rare Metal Dragon

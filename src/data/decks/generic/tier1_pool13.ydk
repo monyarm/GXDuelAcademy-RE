@@ -1,14 +1,12 @@
-# gxda-pool id=13
+# gxda-pool
 # rom-struct=17E1A10
 # rom-cards=17E19E8
 # head_hw0=1000
 # head_hw1=3500
 # unk2=3600
-# tier=1
 # tsize=360
 # ta=100
 # tb=82
-# count=5
 #main
 #section 00
 # Penguin Soldier

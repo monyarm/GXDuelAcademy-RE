@@ -1,14 +1,12 @@
-# gxda-pool id=15
+# gxda-pool
 # rom-struct=17E1AA0
 # rom-cards=17E1A70
 # head_hw0=4700
 # head_hw1=2800
 # unk2=3600
-# tier=1
 # tsize=360
 # ta=109
 # tb=90
-# count=6
 #main
 #section 1a
 # Dark Elf

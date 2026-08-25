@@ -1,14 +1,12 @@
-# gxda-pool id=22
+# gxda-pool
 # rom-struct=17E1CE0
 # rom-cards=17E1CB0
 # head_hw0=1500
 # head_hw1=1500
 # unk2=3600
-# tier=2
 # tsize=660
 # ta=32
 # tb=21
-# count=6
 #main
 #section 00
 # Guardian Sphinx

@@ -1,14 +1,12 @@
-# gxda-pool id=20
+# gxda-pool
 # rom-struct=17E1C40
 # rom-cards=17E1BF0
 # head_hw0=1500
 # head_hw1=2500
 # unk2=3600
-# tier=2
 # tsize=600
 # ta=29
 # tb=18
-# count=10
 #main
 #section 18
 # Gilasaurus

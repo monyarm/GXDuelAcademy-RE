@@ -1,14 +1,12 @@
-# gxda-pool id=4
+# gxda-pool
 # rom-struct=17E1760
 # rom-cards=17E1730
 # head_hw0=650
 # head_hw1=1000
 # unk2=3600
-# tier=1
 # tsize=480
 # ta=43
 # tb=29
-# count=6
 #main
 #section 0a
 # Call of the Haunted

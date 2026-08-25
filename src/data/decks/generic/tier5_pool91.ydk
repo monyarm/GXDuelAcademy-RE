@@ -1,14 +1,12 @@
-# gxda-pool id=91
+# gxda-pool
 # rom-struct=17E36F0
 # rom-cards=17E36A0
 # head_hw0=100
 # head_hw1=6000
 # unk2=3600
-# tier=5
 # tsize=1260
 # ta=54
 # tb=40
-# count=10
 #main
 #section 0a
 # Conscription

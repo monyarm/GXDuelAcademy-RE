@@ -1,14 +1,12 @@
-# gxda-pool id=37
+# gxda-pool
 # rom-struct=17E2188
 # rom-cards=17E2148
 # head_hw0=1000
 # head_hw1=2600
 # unk2=3600
-# tier=2
 # tsize=480
 # ta=92
 # tb=76
-# count=8
 #main
 #section 00
 # Marauding Captain

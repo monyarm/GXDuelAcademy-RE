@@ -1,14 +1,12 @@
-# gxda-pool id=81
+# gxda-pool
 # rom-struct=17E3290
 # rom-cards=17E3238
 # head_hw0=4200
 # head_hw1=9000
 # unk2=3600
-# tier=5
 # tsize=1680
 # ta=6
 # tb=4
-# count=11
 #main
 #section 00
 # Molten Behemoth

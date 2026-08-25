@@ -1,7 +1,4 @@
-# gxda-story id=event_ojama
-# rom-start=17D7CEC
-# rom-end=17D7DBC
-# fmt=ord-first
+# gxda-story event=event_ojama
 #main
 # Ojama Green
 12482652

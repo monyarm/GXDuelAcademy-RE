@@ -1,14 +1,12 @@
-# gxda-pool id=88
+# gxda-pool
 # rom-struct=17E35A0
 # rom-cards=17E3550
 # head_hw0=100
 # head_hw1=5000
 # unk2=3600
-# tier=5
 # tsize=2160
 # ta=37
 # tb=26
-# count=10
 #main
 #section 1a
 # Gravekeeper's Spy

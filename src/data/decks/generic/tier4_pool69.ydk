@@ -1,14 +1,12 @@
-# gxda-pool id=69
+# gxda-pool
 # rom-struct=17E2C60
 # rom-cards=17E2C20
 # head_hw0=1000
 # head_hw1=2400
 # unk2=3600
-# tier=4
 # tsize=960
 # ta=71
 # tb=55
-# count=8
 #main
 #section 00
 # Green Gadget

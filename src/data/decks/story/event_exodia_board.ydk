@@ -1,7 +1,4 @@
-# gxda-story id=event_exodia_board
-# rom-start=17D7E94
-# rom-end=17D8054
-# fmt=ord-first
+# gxda-story event=event_exodia_board
 #main
 # Right Leg of the Forbidden One
 8124921

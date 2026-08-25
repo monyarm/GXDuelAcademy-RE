@@ -1,14 +1,12 @@
-# gxda-pool id=92
+# gxda-pool
 # rom-struct=17E3760
 # rom-cards=17E3708
 # head_hw0=1000
 # head_hw1=4600
 # unk2=3600
-# tier=5
 # tsize=1560
 # ta=58
 # tb=44
-# count=11
 #main
 #section 00
 # Skilled Dark Magician

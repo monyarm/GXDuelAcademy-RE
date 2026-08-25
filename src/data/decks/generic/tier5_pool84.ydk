@@ -1,14 +1,12 @@
-# gxda-pool id=84
+# gxda-pool
 # rom-struct=17E33D0
 # rom-cards=17E3378
 # head_hw0=900
 # head_hw1=3100
 # unk2=3600
-# tier=5
 # tsize=2100
 # ta=14
 # tb=9
-# count=11
 #main
 #section 00
 # Oppressed People

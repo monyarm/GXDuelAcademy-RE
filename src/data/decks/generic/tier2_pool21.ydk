@@ -1,14 +1,12 @@
-# gxda-pool id=21
+# gxda-pool
 # rom-struct=17E1C98
 # rom-cards=17E1C58
 # head_hw0=100
 # head_hw1=5800
 # unk2=3600
-# tier=2
 # tsize=540
 # ta=30
 # tb=19
-# count=8
 #main
 #section 00
 # Elemental Hero Avian

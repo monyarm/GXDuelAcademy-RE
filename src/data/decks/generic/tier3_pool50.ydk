@@ -1,14 +1,12 @@
-# gxda-pool id=50
+# gxda-pool
 # rom-struct=17E25E0
 # rom-cards=17E25A0
 # head_hw0=1000
 # head_hw1=800
 # unk2=3600
-# tier=3
 # tsize=660
 # ta=65
 # tb=49
-# count=8
 #main
 #section 00
 # Giant Rat

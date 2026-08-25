@@ -1,14 +1,12 @@
-# gxda-pool id=10
+# gxda-pool
 # rom-struct=17E1930
 # rom-cards=17E1900
 # head_hw0=1100
 # head_hw1=1900
 # unk2=3600
-# tier=1
 # tsize=420
 # ta=93
 # tb=77
-# count=6
 #main
 #section 00
 # Gemini Elf

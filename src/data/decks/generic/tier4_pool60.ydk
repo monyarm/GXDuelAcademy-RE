@@ -1,14 +1,12 @@
-# gxda-pool id=60
+# gxda-pool
 # rom-struct=17E2970
 # rom-cards=17E2940
 # head_hw0=100
 # head_hw1=4500
 # unk2=3600
-# tier=4
 # tsize=1080
 # ta=10
 # tb=6
-# count=6
 #main
 #section 1e
 # The Creator Incarnate

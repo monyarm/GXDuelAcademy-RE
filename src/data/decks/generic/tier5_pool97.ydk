@@ -1,14 +1,12 @@
-# gxda-pool id=97
+# gxda-pool
 # rom-struct=17E39D8
 # rom-cards=17E3968
 # head_hw0=100
 # head_hw1=3800
 # unk2=3600
-# tier=5
 # tsize=1260
 # ta=106
 # tb=87
-# count=14
 #main
 #section 00
 # Mother Grizzly

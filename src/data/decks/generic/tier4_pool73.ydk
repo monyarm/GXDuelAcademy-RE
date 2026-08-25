@@ -1,14 +1,12 @@
-# gxda-pool id=73
+# gxda-pool
 # rom-struct=17E2EA8
 # rom-cards=17E2E70
 # head_hw0=100
 # head_hw1=5700
 # unk2=3600
-# tier=4
 # tsize=1200
 # ta=88
 # tb=72
-# count=7
 #main
 #section 00
 # Gyaku-Gire Panda

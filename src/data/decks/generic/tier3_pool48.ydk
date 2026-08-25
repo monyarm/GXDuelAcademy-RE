@@ -1,14 +1,12 @@
-# gxda-pool id=48
+# gxda-pool
 # rom-struct=17E2538
 # rom-cards=17E2500
 # head_hw0=100
 # head_hw1=3000
 # unk2=3600
-# tier=3
 # tsize=660
 # ta=57
 # tb=43
-# count=7
 #main
 #section 00
 # Zoa

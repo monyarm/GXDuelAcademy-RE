@@ -1,14 +1,12 @@
-# gxda-pool id=16
+# gxda-pool
 # rom-struct=17E1B00
 # rom-cards=17E1AB8
 # head_hw0=100
 # head_hw1=1600
 # unk2=3600
-# tier=1
 # tsize=480
 # ta=110
 # tb=91
-# count=9
 #main
 #section 00
 # Crass Clown

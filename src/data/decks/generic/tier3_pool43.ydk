@@ -1,14 +1,12 @@
-# gxda-pool id=43
+# gxda-pool
 # rom-struct=17E23B0
 # rom-cards=17E2370
 # head_hw0=400
 # head_hw1=3400
 # unk2=3600
-# tier=3
 # tsize=720
 # ta=22
 # tb=13
-# count=8
 #main
 #section 0a
 # Skull Invitation

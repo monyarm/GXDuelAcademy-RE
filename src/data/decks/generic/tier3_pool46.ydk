@@ -1,14 +1,12 @@
-# gxda-pool id=46
+# gxda-pool
 # rom-struct=17E2498
 # rom-cards=17E2460
 # head_hw0=100
 # head_hw1=4000
 # unk2=3600
-# tier=3
 # tsize=660
 # ta=49
 # tb=35
-# count=7
 #main
 #section 00
 # Zombyra the Dark

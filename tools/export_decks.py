@@ -191,10 +191,11 @@ def main():
         unk_a, unk_b, cp, cn, l2p, l2n = w[0], w[1], w[2], w[3], w[4], w[5]
         assert cp - 0x08000000 < s or True
         lines = [
-            f'# gxda-deck id={i}',
+            f'# gxda-deck',
             f'# rom-struct={s:06X}',
             f'# rom-cards={cp - 0x08000000:06X}',
-            f'# unk1={unk_a & 0xFFFF}',
+            f'# head_hw0={unk_a & 0xFFFF}',
+            f'# head_hw1={(unk_a >> 16) & 0xFFFF}',
             f'# unk2={unk_b}',
             f'# rom-script={p2 - 0x08000000:06X}',
         ]
@@ -241,17 +242,15 @@ def main():
         w = struct.unpack_from('<6I', rom, s)
         unk_a, unk_b, cp, cn, l2p, l2n = w[0], w[1], w[2], w[3], w[4], w[5]
         lines = [
-            f'# gxda-pool id={d}',
+            f'# gxda-pool',
             f'# rom-struct={s:06X}',
             f'# rom-cards={cp - 0x08000000:06X}',
             f'# head_hw0={unk_a & 0xFFFF}',
             f'# head_hw1={(unk_a >> 16) & 0xFFFF}',
             f'# unk2={unk_b}',
-            f'# tier={tier}',
             f'# tsize={t_size}',
             f'# ta={t_unka}',
             f'# tb={t_unkb}',
-            f'# count={cn}',
         ]
         if l2p or l2n:
             lines.append(f'# rom-list2={l2p - 0x08000000:06X}')
@@ -289,7 +288,7 @@ def main():
         assert zero == 0, i
         s = ptr - 0x08000000
         lines = [
-            f'# gxda-story id={i}',
+            f'# gxda-story',
             '#main',
         ]
         for k in range(pair_count):
@@ -328,16 +327,12 @@ def main():
 
     for name, fs, fe, fmt in EVENT_DECKS:
         lines = [
-            f'# gxda-story id={name}',
-            f'# rom-start={fs:06X}',
-            f'# rom-end={fe:06X}',
-            f'# fmt={fmt}',
+            f'# gxda-story event={name}',
             '#main',
         ]
         o = fs
         while o < fe:
-            a, b = struct.unpack_from('<2I', rom, o)
-            ordinal, count = (b, a) if fmt == 'count-first' else (a, b)
+            ordinal, count = struct.unpack_from('<2I', rom, o)
             card_name = ord_to_name.get(ordinal, f'?ordinal {ordinal}')
             lines.append(f'# {card_name}')
             if count == 0:

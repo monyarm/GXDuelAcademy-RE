@@ -1,14 +1,12 @@
-# gxda-pool id=86
+# gxda-pool
 # rom-struct=17E34B8
 # rom-cards=17E3468
 # head_hw0=2000
 # head_hw1=5000
 # unk2=3600
-# tier=5
 # tsize=1200
 # ta=28
 # tb=17
-# count=10
 #main
 #section 00
 # Injection Fairy Lily

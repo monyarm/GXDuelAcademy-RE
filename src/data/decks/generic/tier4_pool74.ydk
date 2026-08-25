@@ -1,14 +1,12 @@
-# gxda-pool id=74
+# gxda-pool
 # rom-struct=17E2F18
 # rom-cards=17E2EC0
 # head_hw0=2000
 # head_hw1=2000
 # unk2=3600
-# tier=4
 # tsize=960
 # ta=90
 # tb=74
-# count=11
 #main
 #section 00
 # Shining Angel

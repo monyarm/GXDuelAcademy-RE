@@ -1,14 +1,12 @@
-# gxda-pool id=80
+# gxda-pool
 # rom-struct=17E3220
 # rom-cards=17E3110
 # head_hw0=100
 # head_hw1=5200
 # unk2=3600
-# tier=5
 # tsize=1320
 # ta=5
 # tb=3
-# count=34
 #main
 #section 00
 # Needle Worm

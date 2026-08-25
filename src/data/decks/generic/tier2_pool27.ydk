@@ -1,14 +1,12 @@
-# gxda-pool id=27
+# gxda-pool
 # rom-struct=17E1E58
 # rom-cards=17E1E28
 # head_hw0=100
 # head_hw1=2000
 # unk2=3600
-# tier=2
 # tsize=540
 # ta=56
 # tb=42
-# count=6
 #main
 #section 18
 # Elemental Hero Sparkman

@@ -1,14 +1,12 @@
-# gxda-pool id=24
+# gxda-pool
 # rom-struct=17E1D68
 # rom-cards=17E1D38
 # head_hw0=700
 # head_hw1=2200
 # unk2=300
-# tier=2
 # tsize=600
 # ta=50
 # tb=36
-# count=6
 #main
 #section 00
 # Newdoria

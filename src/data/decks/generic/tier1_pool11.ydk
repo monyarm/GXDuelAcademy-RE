@@ -1,14 +1,12 @@
-# gxda-pool id=11
+# gxda-pool
 # rom-struct=17E1980
 # rom-cards=17E1948
 # head_hw0=4100
 # head_hw1=4000
 # unk2=300
-# tier=1
 # tsize=300
 # ta=97
 # tb=80
-# count=7
 #main
 #section 00
 # Mad Dog of Darkness

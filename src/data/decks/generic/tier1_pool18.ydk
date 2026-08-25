@@ -1,14 +1,12 @@
-# gxda-pool id=18
+# gxda-pool
 # rom-struct=17E1B88
 # rom-cards=17E1B58
 # head_hw0=100
 # head_hw1=3600
 # unk2=3600
-# tier=1
 # tsize=480
 # ta=112
 # tb=93
-# count=6
 #main
 #section 00
 # Vorse Raider

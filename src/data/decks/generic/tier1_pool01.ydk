@@ -1,14 +1,12 @@
-# gxda-pool id=1
+# gxda-pool
 # rom-struct=17E1690
 # rom-cards=17E1668
 # head_hw0=2000
 # head_hw1=5000
 # unk2=3600
-# tier=1
 # tsize=480
 # ta=35
 # tb=24
-# count=5
 #main
 #section 1e
 # Dark Dust Spirit

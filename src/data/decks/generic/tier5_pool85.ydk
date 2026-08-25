@@ -1,14 +1,12 @@
-# gxda-pool id=85
+# gxda-pool
 # rom-struct=17E3450
 # rom-cards=17E33E8
 # head_hw0=1500
 # head_hw1=4500
 # unk2=3600
-# tier=5
 # tsize=2160
 # ta=15
 # tb=10
-# count=13
 #main
 #section 00
 # Giant Germ

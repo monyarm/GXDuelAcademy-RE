@@ -1,14 +1,12 @@
-# gxda-pool id=71
+# gxda-pool
 # rom-struct=17E2D38
 # rom-cards=17E2CF8
 # head_hw0=700
 # head_hw1=2700
 # unk2=3600
-# tier=4
 # tsize=780
 # ta=78
 # tb=62
-# count=8
 #main
 #section 00
 # Magician of Faith

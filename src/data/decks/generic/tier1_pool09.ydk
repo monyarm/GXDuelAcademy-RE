@@ -1,14 +1,12 @@
-# gxda-pool id=9
+# gxda-pool
 # rom-struct=17E18E8
 # rom-cards=17E18A8
 # head_hw0=1000
 # head_hw1=4400
 # unk2=3600
-# tier=1
 # tsize=540
 # ta=85
 # tb=69
-# count=8
 #main
 #section 00
 # Dark Driceratops

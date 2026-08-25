@@ -1,14 +1,12 @@
-# gxda-pool id=55
+# gxda-pool
 # rom-struct=17E27A0
 # rom-cards=17E2750
 # head_hw0=1000
 # head_hw1=1500
 # unk2=3600
-# tier=3
 # tsize=660
 # ta=87
 # tb=71
-# count=10
 #main
 #section 00
 # Iron Blacksmith Kotetsu

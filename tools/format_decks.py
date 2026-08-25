@@ -39,6 +39,7 @@ POOL_TABLE_OFF = 0x17E3AB8
 CHAR_TABLE_OFF = 0x17EC508
 STORY_SPAN_START = 0x17D7CE8
 STORY_SPAN_END = 0x17D8054       # events only; AI groups follow
+ROSTER_JSON_PATH = os.path.join(BASE, 'src', 'data', 'characters.json')
 STORY_LISTS_START = 0x17DFFA4
 STORY_LISTS_END = 0x17E10DC
 STORY2_SPAN_START = 0x17DFFA4
@@ -125,13 +126,18 @@ def to_ordinal(token, pc_to_ord):
 
 def read_deck(kind, path, pc_to_ord):
     meta, rows, terminator, ai_params, sc_words = parse_ydk(path)
+    base = os.path.basename(path)[:-4]
+    if kind == 'pool':
+        deck_id = int(base.rsplit('pool', 1)[1])
+    else:
+        deck_id = int(base)
     d = {
         'kind': kind,
-        'id': int(meta['id']),
+        'id': deck_id,
         'rom_struct': int(meta['rom-struct'], 16),
         'rom_cards': int(meta['rom-cards'], 16),
-        'hw0': int(meta['head_hw0' if kind == 'pool' else 'unk1'], 0),
-        'hw1': int(meta['head_hw1' if kind == 'pool' else 'unk1'], 0),
+        'hw0': int(meta['head_hw0'], 0),
+        'hw1': int(meta['head_hw1'], 0),
         'unk2': int(meta['unk2'], 0),
     }
     recs = []
@@ -145,7 +151,7 @@ def read_deck(kind, path, pc_to_ord):
     d['records'] = recs
 
     if kind == 'pool':
-        d['tier'] = int(meta['tier'])
+        d['tier'] = int(os.path.basename(path).split('_')[0][4:])
         d['tsize'] = int(meta['tsize'], 0)
         d['ta'] = int(meta['ta'], 0)
         d['tb'] = int(meta['tb'], 0)
@@ -199,9 +205,28 @@ def main():
     decks.sort(key=lambda d: d['id'])
     pools.sort(key=lambda d: d['id'])
 
+    # roster slugs, computed identically to tools/export_decks.py so story
+    # files can be identified by filename alone
+    roster = json.load(open(ROSTER_JSON_PATH, encoding='utf-8'))
+    if isinstance(roster, dict):
+        roster = roster.get('characters', roster)
+    slug_counts = {}
+
+    def roster_slug(cid):
+        idx = cid - 5
+        en = roster[idx].get('en') if 0 <= idx < len(roster) else None
+        s_ = re.sub(r'[^a-z0-9]+', '_', en.lower()).strip('_') if en \
+            else f'unnamed{idx:02d}'
+        n = slug_counts.get(s_, 0)
+        slug_counts[s_] = n + 1
+        return s_ if n == 0 else f'{s_}_{n + 1}'
+
+    STORY_SLUGS = [roster_slug(k + 5) for k in range(1, 27)]
+
     story = []
     for path in sorted(glob.glob(os.path.join(DECKS_DIR, 'story', '*.ydk'))):
-        meta = {}
+        name = os.path.basename(path)[:-4]
+        meta = {'name': name}
         rows = []          # (ordinal, copies_or_None)
         for line in open(path, encoding='utf-8'):
             line = line.strip()
@@ -242,13 +267,11 @@ def main():
             else:
                 merged.append([o, c, False])
         rows = [(o, c) for o, c, _ in merged]
-        if 'rom-start' in meta:
-            # event deck: explicit pair sequence, word order per fmt
+        if 'event' in meta:
+            # event deck: explicit {ordinal,count} pair sequence
             d = {
-                'id': meta['id'],
-                'rom_start': int(meta['rom-start'], 16),
-                'rom_end': int(meta['rom-end'], 16),
-                'fmt': meta.get('fmt', 'ord-first'),
+                'id': meta['event'],
+                'event': True,
                 'rows': rows,
             }
             story.append(d)
@@ -262,7 +285,7 @@ def main():
             else:
                 lst.append([o, 1])
         d = {
-            'id': meta['id'],
+            'id': meta['name'],
             'rom_list': int(meta['rom-list'], 16) if 'rom-list' in meta
                         else None,
             'count': len(lst),
@@ -271,25 +294,33 @@ def main():
         if 'desc' in meta:
             d['desc'] = int(meta['desc'], 16)
         story.append(d)
-    table_entries = [d for d in story if 'rom_start' not in d
+    table_entries = [d for d in story if 'event' not in d
                      and 'desc' not in d]
     extras = [d for d in story if 'desc' in d]
-    events = [d for d in story if 'rom_start' in d]
-    for e in events:
-        assert len(e['rows']) * 8 == e['rom_end'] - e['rom_start']
+    events = [d for d in story if 'event' in d]
+    # events tile their region contiguously in this fixed order
+    EVENTS_ORDER = ['event_ojama', 'event_yugi', 'event_exodia_board']
+    assert sorted(e['id'] for e in events) == sorted(EVENTS_ORDER)
+    pos = STORY_SPAN_START + 4          # 4-byte alignment pad
+    for name in EVENTS_ORDER:
+        e = next(x for x in events if x['id'] == name)
+        e['rom_start'] = pos
+        e['rom_end'] = pos + len(e['rows']) * 8
+        pos = e['rom_end']
+    assert pos == 0x17D8054, hex(pos)
     assert len(table_entries) == 26, len(table_entries)
+    assert sorted(x['id'] for x in table_entries) == sorted(STORY_SLUGS), \
+        'story filenames must match roster slugs'
     story = table_entries
-    story.sort(key=lambda d: int(d['id']))
-    if all(x['rom_list'] is None for x in story):
-        # lists tile the region contiguously in id order
-        pos = STORY_LISTS_START
-        for x in story:
-            x['rom_list'] = pos
-            pos += len(x['pairs']) * 8
-        assert pos == STORY_LISTS_END, hex(pos)
-    else:
-        assert all(x['rom_list'] is not None for x in story), \
-            'rom-list must be present on all story decks or none'
+    story.sort(key=lambda d: STORY_SLUGS.index(d['id']))
+    # lists tile the region contiguously in roster order
+    pos = STORY_LISTS_START
+    for x in story:
+        x['rom_list'] = pos
+        pos += len(x['pairs']) * 8
+    assert pos == STORY_LISTS_END, hex(pos)
+    for e in events:
+        e['id'] = e['id'].replace('event_', '')
 
     canon = {}
     for d in decks:
@@ -418,10 +449,7 @@ def main():
         lbl = f"deck_story_{d['id']}"
         lines = [f'{lbl}:\n']
         for o, c in d['rows']:
-            if d['fmt'] == 'count-first':
-                lines.append(f'    .word 0x{c:08X}, 0x{o:04X}\n')
-            else:
-                lines.append(f'    .word 0x{o:04X}, 0x{c:08X}\n')
+            lines.append(f'    .word 0x{o:04X}, 0x{c:08X}\n')
         emit_s(d['rom_start'], lines)
 
     tl = ['deck_story_table:\n']

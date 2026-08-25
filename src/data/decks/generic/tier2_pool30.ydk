@@ -1,14 +1,12 @@
-# gxda-pool id=30
+# gxda-pool
 # rom-struct=17E1F48
 # rom-cards=17E1F20
 # head_hw0=800
 # head_hw1=1600
 # unk2=3600
-# tier=2
 # tsize=540
 # ta=67
 # tb=51
-# count=5
 #main
 #section 00
 # Kuriboh

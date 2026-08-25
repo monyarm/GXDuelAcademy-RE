@@ -1,14 +1,12 @@
-# gxda-pool id=44
+# gxda-pool
 # rom-struct=17E23F8
 # rom-cards=17E23C8
 # head_hw0=100
 # head_hw1=2000
 # unk2=3600
-# tier=3
 # tsize=720
 # ta=26
 # tb=15
-# count=6
 #main
 #section 00
 # Dark Blade

@@ -1,14 +1,12 @@
-# gxda-pool id=57
+# gxda-pool
 # rom-struct=17E2850
 # rom-cards=17E2808
 # head_hw0=1000
 # head_hw1=2100
 # unk2=3600
-# tier=3
 # tsize=720
 # ta=94
 # tb=78
-# count=9
 #main
 #section 00
 # Archfiend Soldier

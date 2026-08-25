@@ -1,14 +1,12 @@
-# gxda-pool id=72
+# gxda-pool
 # rom-struct=17E2E58
 # rom-cards=17E2D50
 # head_hw0=900
 # head_hw1=3800
 # unk2=3600
-# tier=4
 # tsize=840
 # ta=80
 # tb=64
-# count=33
 #main
 #section 00
 # Des Koala

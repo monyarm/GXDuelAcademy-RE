@@ -1,7 +1,8 @@
-# gxda-deck id=38
+# gxda-deck
 # rom-struct=17E85E8
 # rom-cards=17E8398
-# unk1=8000
+# head_hw0=8000
+# head_hw1=8000
 # unk2=3600
 # rom-script=17E9468
 # script-dump 17E9468:

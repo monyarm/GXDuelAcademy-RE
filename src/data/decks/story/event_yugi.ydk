@@ -1,7 +1,4 @@
-# gxda-story id=event_yugi
-# rom-start=17D7DBC
-# rom-end=17D7E94
-# fmt=ord-first
+# gxda-story event=event_yugi
 #main
 # Dark Magician
 46986414

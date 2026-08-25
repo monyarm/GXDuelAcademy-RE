@@ -1,14 +1,12 @@
-# gxda-pool id=0
+# gxda-pool
 # rom-struct=17E1650
 # rom-cards=17E1608
 # head_hw0=2600
 # head_hw1=2600
 # unk2=3600
-# tier=1
 # tsize=360
 # ta=2
 # tb=1
-# count=9
 #main
 #section 1e
 # Piranha Army

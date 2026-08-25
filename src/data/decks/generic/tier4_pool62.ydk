@@ -1,14 +1,12 @@
-# gxda-pool id=62
+# gxda-pool
 # rom-struct=17E2A08
 # rom-cards=17E29D0
 # head_hw0=100
 # head_hw1=6400
 # unk2=3600
-# tier=4
 # tsize=1200
 # ta=24
 # tb=14
-# count=7
 #main
 #section 00
 # Mataza the Zapper

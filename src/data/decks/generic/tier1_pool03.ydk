@@ -1,14 +1,12 @@
-# gxda-pool id=3
+# gxda-pool
 # rom-struct=17E1718
 # rom-cards=17E16F0
 # head_hw0=1100
 # head_hw1=1100
 # unk2=3600
-# tier=1
 # tsize=480
 # ta=41
 # tb=28
-# count=5
 #main
 #section 16
 # Thousand-Eyes Restrict

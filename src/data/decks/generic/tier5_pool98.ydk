@@ -1,14 +1,12 @@
-# gxda-pool id=98
+# gxda-pool
 # rom-struct=17E3A48
 # rom-cards=17E39F0
 # head_hw0=1200
 # head_hw1=2000
 # unk2=3600
-# tier=5
 # tsize=1740
 # ta=116
 # tb=96
-# count=11
 #main
 #section 00
 # Kaiser Glider

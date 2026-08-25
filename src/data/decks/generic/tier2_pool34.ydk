@@ -1,14 +1,12 @@
-# gxda-pool id=34
+# gxda-pool
 # rom-struct=17E2078
 # rom-cards=17E2048
 # head_hw0=1900
 # head_hw1=4000
 # unk2=3600
-# tier=2
 # tsize=600
 # ta=81
 # tb=65
-# count=6
 #main
 #section 00
 # Summoned Skull

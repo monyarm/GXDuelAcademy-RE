@@ -1,14 +1,12 @@
-# gxda-pool id=53
+# gxda-pool
 # rom-struct=17E26E8
 # rom-cards=17E26A8
 # head_hw0=5800
 # head_hw1=6000
 # unk2=3600
-# tier=3
 # tsize=660
 # ta=72
 # tb=56
-# count=8
 #main
 #section 00
 # Mystical Beast Serket

@@ -1,14 +1,12 @@
-# gxda-pool id=14
+# gxda-pool
 # rom-struct=17E1A58
 # rom-cards=17E1A28
 # head_hw0=100
 # head_hw1=1300
 # unk2=3600
-# tier=1
 # tsize=480
 # ta=105
 # tb=86
-# count=6
 #main
 #section 18
 # Gearfried the Swordmaster

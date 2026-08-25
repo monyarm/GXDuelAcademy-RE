@@ -1,14 +1,12 @@
-# gxda-pool id=64
+# gxda-pool
 # rom-struct=17E2A98
 # rom-cards=17E2A68
 # head_hw0=1000
 # head_hw1=4500
 # unk2=3600
-# tier=4
 # tsize=960
 # ta=33
 # tb=22
-# count=6
 #main
 #section 00
 # Mystic Tomato

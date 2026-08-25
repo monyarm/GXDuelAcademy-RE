@@ -1,14 +1,12 @@
-# gxda-pool id=2
+# gxda-pool
 # rom-struct=17E16D8
 # rom-cards=17E16A8
 # head_hw0=1000
 # head_hw1=5500
 # unk2=3600
-# tier=1
 # tsize=480
 # ta=36
 # tb=25
-# count=6
 #main
 #section 0a
 # Royal Surrender

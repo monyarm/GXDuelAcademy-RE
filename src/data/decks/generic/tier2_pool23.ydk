@@ -1,14 +1,12 @@
-# gxda-pool id=23
+# gxda-pool
 # rom-struct=17E1D20
 # rom-cards=17E1CF8
 # head_hw0=100
 # head_hw1=8000
 # unk2=3600
-# tier=2
 # tsize=540
 # ta=39
 # tb=27
-# count=5
 #main
 #section 00
 # Cannon Soldier

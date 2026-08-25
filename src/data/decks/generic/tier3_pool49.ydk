@@ -1,14 +1,12 @@
-# gxda-pool id=49
+# gxda-pool
 # rom-struct=17E2588
 # rom-cards=17E2550
 # head_hw0=1300
 # head_hw1=3800
 # unk2=3600
-# tier=3
 # tsize=720
 # ta=61
 # tb=46
-# count=7
 #main
 #section 00
 # Sasuke Samurai

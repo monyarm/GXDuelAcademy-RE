@@ -1,14 +1,12 @@
-# gxda-pool id=78
+# gxda-pool
 # rom-struct=17E3090
 # rom-cards=17E3030
 # head_hw0=1000
 # head_hw1=3000
 # unk2=3600
-# tier=4
 # tsize=1080
 # ta=115
 # tb=95
-# count=11
 # rom-list2=17E3088
 # list2-count=1
 # ai-param: 0048 0083 0082 0000

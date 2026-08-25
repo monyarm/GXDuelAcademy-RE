@@ -1,14 +1,12 @@
-# gxda-pool id=40
+# gxda-pool
 # rom-struct=17E22A0
 # rom-cards=17E2268
 # head_hw0=3000
 # head_hw1=3000
 # unk2=3600
-# tier=3
 # tsize=780
 # ta=4
 # tb=2
-# count=7
 #main
 #section 00
 # Mine Golem

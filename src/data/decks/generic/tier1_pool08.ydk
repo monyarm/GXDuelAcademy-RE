@@ -1,14 +1,12 @@
-# gxda-pool id=8
+# gxda-pool
 # rom-struct=17E1890
 # rom-cards=17E1850
 # head_hw0=1000
 # head_hw1=2400
 # unk2=3600
-# tier=1
 # tsize=420
 # ta=84
 # tb=68
-# count=8
 #main
 #section 00
 # Blue-Eyes White Dragon

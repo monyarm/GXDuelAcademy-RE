@@ -1,14 +1,12 @@
-# gxda-pool id=96
+# gxda-pool
 # rom-struct=17E3950
 # rom-cards=17E38E0
 # head_hw0=1100
 # head_hw1=2900
 # unk2=3600
-# tier=5
 # tsize=1440
 # ta=104
 # tb=85
-# count=14
 #main
 #section 00
 # Blast Magician

@@ -1,14 +1,12 @@
-# gxda-pool id=41
+# gxda-pool
 # rom-struct=17E2308
 # rom-cards=17E22B8
 # head_hw0=100
 # head_hw1=2000
 # unk2=3600
-# tier=3
 # tsize=780
 # ta=11
 # tb=7
-# count=10
 #main
 #section 1a
 # Skull Servant
