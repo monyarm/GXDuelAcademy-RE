@@ -126,7 +126,11 @@ exact condition unconfirmed.
 - [ ] Trace what selects the 61 duelist decks (writer of save+0x20A).
 - [ ] Full decode of the script blobs (see section above; structure known,
       semantics need interpreter tracing).
-- [ ] Decode `list2` meaning (ptr-only cases too).
+- [x] `list2` shape: 8-byte quads of small ids (0x47..0x83), NOT card
+      refs; consumed record-by-record by `0x8021FE8(h0..h3)` in the
+      duelist builder's second loop -> AI/tuning parameters. Exact
+      field semantics still open. 7 pools + entry14 have non-empty
+      list2; several more are ptr-with-count-0.
 - [ ] Derivation rules to replace hardcoded values: terminator record,
       `#h2` exceptions, hw0/hw1, pool unkA/unkB, AI tags, tier selection.
 - [ ] Confirm ban-list filtering is applied at runtime to these decks.
