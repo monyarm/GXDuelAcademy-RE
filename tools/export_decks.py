@@ -45,11 +45,14 @@ TERMINATOR_META = 0x0101
 # Story deck identities established by matching against the GameFAQs
 # "Character Deck List FAQ" (see RE/research/decks.md).  Suffix _2 marks a
 # second variant whose exact in-game trigger is not yet traced.
+# Story table entry k (file 0x17E1294 + k*12, k = roster_id - 5).
+# Identities: FAQ deck matching + JP name table at 0x17F468C (see docs).
 STORY_NAMES = [
     'jaden', 'syrus', 'chumley', 'bastion', 'alexis', 'chazz', 'zane',
-    'crowler', 'banner', 'fontaine', 'satyr', 'jasmine', 'mindy', 'brier',
-    'beaugard', 'dmitri', 'damon', 'torrey', 'blair', 'blair_2', 'gerard',
-    'torrey_2', 'unknown_22', 'unknown_23', 'shadow_duelist', 'beaugard_2',
+    'crowler', 'banner', 'fontaine', 'sartyr', 'jasmine', 'mindy', 'brier',
+    'beauregard', 'dmitri', 'damon', 'torrey', 'blair', 'blair_disguise',
+    'gerard', 'psycho_torrey', 'lackey_a', 'lackey_b', 'shadow_duelist',
+    'beauregard_dummy',     # deck of unused NPC slot 'dummy26'
 ]
 
 # Extra named decks referenced by standalone {ptr,count,zero} descriptors
