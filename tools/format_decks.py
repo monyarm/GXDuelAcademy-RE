@@ -26,12 +26,12 @@ import json
 import os
 import re
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CARD_JSON = os.path.join(BASE, 'src', 'data', 'card.json')
-DECKS_DIR = os.path.join(BASE, 'src', 'data', 'decks')
-OUT_PATH = os.path.join(BASE, 'tmp', 'generated', 'decks.S')
-OUT_STORY_PATH = os.path.join(BASE, 'tmp', 'generated', 'decks_story.S')
-OUT_STORY2_PATH = os.path.join(BASE, 'tmp', 'generated', 'decks_story2.S')
+from gxda import cards as gxda_cards, jsonc, paths
+
+DECKS_DIR = paths.DECKS_DIR
+OUT_PATH = paths.generated('decks.S')
+OUT_STORY_PATH = paths.generated('decks_story.S')
+OUT_STORY2_PATH = paths.generated('decks_story2.S')
 
 SPAN_START = 0x17E1608
 SPAN_END = 0x17EC6F0
@@ -39,7 +39,7 @@ POOL_TABLE_OFF = 0x17E3AB8
 CHAR_TABLE_OFF = 0x17EC508
 STORY_SPAN_START = 0x17D7CEC
 STORY_SPAN_END = 0x17D8054       # events only; AI groups follow
-ROSTER_JSON_PATH = os.path.join(BASE, 'src', 'data', 'characters.json')
+ROSTER_JSON_PATH = paths.CHARACTERS_JSON
 STORY_LISTS_START = 0x17DFFA4
 STORY_LISTS_END = 0x17E10DC
 STORY2_SPAN_START = 0x17DFFA4
@@ -194,9 +194,7 @@ def block_size(lines):
 
 
 def main():
-    with open(CARD_JSON, encoding='utf-8') as f:
-        cards = json.load(f)
-    pc_to_ord = {c['passcode']: c['ordinal'] for c in cards}
+    pc_to_ord = gxda_cards.passcode_to_ordinal()
 
     decks = [read_deck('char', p, pc_to_ord) for p in
              sorted(glob.glob(os.path.join(DECKS_DIR, 'duelist',
@@ -425,9 +423,7 @@ def main():
 
     # ---- event-id -> script-offset table (rom 0x17E4288) ----
     ev_path = os.path.join(DECKS_DIR, 'event_ids.jsonc')
-    ids = json.loads('\n'.join(
-        l for l in open(ev_path, encoding='utf-8')
-        if not l.lstrip().startswith('//')))
+    ids = jsonc.load_jsonc(ev_path)
     tl = ['deck_event_ids:\n']
     for eid, off in ids:
         tl.append(f'    .word 0x{int(eid, 16):08X}, 0x{int(off, 16):08X}\n')
