@@ -20,32 +20,41 @@ Rationale:
 
 | Artifact | Class | Committed form | Build-time source |
 |---|---|---|---|
-| Card EN names/descriptions, passcodes | curated | `src/data/card.json` | — |
-| Card stat words (packed u32 table) | extracted | *(nothing)* | `extract/card_tables.json` ← ROM `0x7AA24C` |
-| Card ordinals (u16 table) | extracted | *(nothing)* | `extract/card_tables.json` ← ROM `0x7A8624` |
-| Card password keys (hashed u32 table) | extracted | *(nothing)* | `extract/card_tables.json` ← ROM `0x7A8F88` |
+| Card EN names/descriptions/passcodes/ordinals/stats | extracted | *(nothing)* | `extract/card_tables.json` + `extract/cards.json` ← ROM |
+| Booster-pack blob incl. pack names/descriptions | extracted | *(nothing)* | `extract/pack_lists.bin` + `extract/shop.json` ← ROM |
 | Monster-type icons (tiles/palettes/PNG/bitcorr) | extracted | *(nothing)* | `extract/icons/` ← ROM slices + bintopng |
 | Type/attribute/category code registry | curated | `src/data/types.json` | — |
 | SJIS user-glyph table | curated | `src/data/sjis_ext.json` | — |
-| Booster-pack card-list blob | extracted | *(nothing)* | `extract/pack_lists.bin` ← ROM (curated strings/metadata stay in `shop.json`) |
-| Shop pack names/descriptions/metadata | curated | `src/data/shop.json` | — |
 | Roster names/bios | curated | `src/data/characters.json` | — |
 | CPU decks / pools / story decks | curated | `src/data/decks/*.ydk` | — |
 | Union partners, AI groups | curated | `unions.json`, `ai_groups/*.jsonc` | — |
 | JP card name/desc pools | extracted (for now) | *(nothing)* | exporter dumps (optional future task) |
 
+Note: `characters.json`, decks, unions and AI groups are *also* ROM-derivable
+(the original `export_*.py` scripts prove it); they stay committed for now
+because they double as hand-edit surfaces. Applying full extraction to them
+is a deliberate follow-up decision, not an accident of drift.
+
 ## Cross-checks
 
-Curated files may *overlap* extracted data only when a generator asserts
-agreement on every build:
+Because the committed tree carries no card/shop game data, generators
+self-check every build:
 
-- `format_cards.py` asserts `pack_card_stats(card.stats)` equals the
-  extracted stat word per card (semantic JSON ↔ ROM bytes).
+- `export_cards.py` derives semantic stats from ROM words and re-packs
+  them; any field that does not round-trip is a build error.
 - `format_shop.py` asserts its emitted pack blob equals the extracted
-  blob (curated card lists ↔ ROM bytes).
+  blob byte-for-byte.
 
-A mismatch is a build error listing the offending entries — edits to
-curated data that would break identity cannot land silently.
+A mismatch means the extraction model (offsets, codecs, code tables) no
+longer explains the ROM — fix the model, never paper over it.
+
+## Editing extracted data
+
+Extracted files are regenerated, so they are not an edit surface. Until
+the ~99%-disasm milestone flips generators back to semantic sources,
+text/stat changes are made by updating the exporter's model or applied
+as post-extract patches in the generator — with `make verify` as the
+arbiter.
 
 ## Layout
 
