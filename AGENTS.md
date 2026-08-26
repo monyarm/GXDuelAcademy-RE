@@ -31,8 +31,8 @@
 
 ## Graphics
 
-- Each icon source uses `src/png/icons/<name>.png` plus `<name>.gbapal` and optional `<name>.bitcorr`. `make` converts PNGs to ignored `<name>.4bpp` and palette binaries before assembly.
-- `tools/bintopng.nim` decodes 4bpp tiled data using the supplied width and palette; it also derives the bit-correction mask. `tools/pngtobin.nim` re-encodes tiled 4bpp data and reapplies the mask to palette-byte MSBs.
+- Icon tiles/palettes/bitcorr masks are extracted from `original.gba` by `tools/export_icons.py` into gitignored `src/png/icons/`; the build generates them on demand and never overwrites existing files.
+- To edit icons: run `tools/export_icons.py --png` to render viewable PNGs (via compiled `tools/bintopng`), edit, then re-encode with `tools/pngtobin.nim`, which reapplies the `.bitcorr` mask to palette-byte MSBs.
 - For a focused lossless check, run `python3 tools/roundtrip_check.py <path-to-bin-or-4bpp> <width>`; the input needs a matching `.gbapal` and optional `.bitcorr`.
 - `tools/round_robin_gfx.sh <directory> <width>` performs the same conversion loop over `.bin` files; verify the resulting binaries before using them in a rebuild.
 
