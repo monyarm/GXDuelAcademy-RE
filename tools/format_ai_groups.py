@@ -20,14 +20,13 @@ import os
 import re
 import struct
 
-from format_cards import CARD_JSON
+from gxda import cards as gxda_cards, jsonc, paths
 
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GROUPS_DIR = os.path.join(BASE, 'src', 'data', 'ai_groups')
-OUT_PRE = os.path.join(BASE, 'tmp', 'generated', 'ai_groups_pre.S')
-OUT_POST = os.path.join(BASE, 'tmp', 'generated', 'ai_groups_post.S')
+GROUPS_DIR = os.path.join(paths.DATA_DIR, 'ai_groups')
+OUT_PRE = paths.generated('ai_groups_pre.S')
+OUT_POST = paths.generated('ai_groups_post.S')
 
-ROM_PATH = os.path.join(BASE, 'original.gba')
+ROM_PATH = paths.ROM_PATH
 
 PRE_START, PRE_END = 0x17DFF1C, 0x17DFFA4
 BANK_START, BANK_END = 0x17DFF44, 0x17DFFA4
@@ -56,9 +55,7 @@ def parse_group_file(path):
 
 
 def main():
-    with open(CARD_JSON, encoding='utf-8') as f:
-        cards = json.load(f)
-    pc_to_ord = {c['passcode']: c['ordinal'] for c in cards}
+    pc_to_ord = gxda_cards.passcode_to_ordinal()
     rom = open(ROM_PATH, 'rb').read()
 
     def to_ord(tok):
@@ -103,7 +100,7 @@ def main():
     bank_path = os.path.join(GROUPS_DIR, 'special_bank.jsonc')
     bank = []
     if os.path.exists(bank_path):
-        data = json.loads('\n'.join(l for l in open(bank_path, encoding='utf-8') if not l.lstrip().startswith('//')))
+        data = jsonc.load_jsonc(bank_path)
         for k, v in data.items():
             if k.startswith('//'):
                 continue
