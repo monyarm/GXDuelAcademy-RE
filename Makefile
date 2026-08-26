@@ -154,6 +154,14 @@ $(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS)
 $(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S): $(STAMP_DIR)/format_cards.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
+$(STAMP_DIR)/export_shop.stamp: tools/export_shop.py $(ORIG_ROM) $(CARD_JSON)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/export_shop.py
+	@touch $@
+
+$(SHOP_JSON): $(STAMP_DIR)/export_shop.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
 $(STAMP_DIR)/format_shop.stamp: $(SHOP_JSON) $(FORMAT_SHOP) $(CARD_JSON) $(STAMP_DIR)/format_cards.stamp
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_SHOP)
