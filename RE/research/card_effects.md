@@ -33,10 +33,11 @@ Literal-pool constants appearing within +/-60 bytes of converter calls:
 ## Third offset table = Japanese text pool
 
 @ `0x08F59EBC`: 1201 u32 offsets into `0x08F5B180`.
-Target text is **Shift-JIS** (plus a few extra custom codes): lead bytes
-`0xF0-0xF2` are the SJIS user-defined extension range used for a handful of
-game-specific glyphs; everything else decodes as normal SJIS. Strings null-
-terminated by `00 00`.
+Target text uses **custom glyph codes, not Shift-JIS**: every character
+is an `F0-F2` user-range pair (178 distinct codes observed across the
+pool; see `sjis_extensions.md`). Earlier claim that this pool was
+"Shift-JIS plus a few custom glyphs" is wrong — card [1] contains no
+standard SJIS bytes at all. Strings null-terminated by `00 00`.
 
 Card [1] (Blue-Eyes) runs 14 characters then terminator — sentence length,
 so this is the **Japanese card descriptions/effect texts** (English
