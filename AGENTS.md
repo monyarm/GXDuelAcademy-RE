@@ -14,7 +14,13 @@
 - Run `make disassemble` before the first reconstruction when `tmp/rom.s` is needed. It converts the ROM into byte-emitting assembly; it is not a semantic disassembler and is not an automatic prerequisite of the normal build.
 - Run `make` or `make verify` for the acceptance check. It builds `rebuilt.gba` and fails unless it is byte-for-byte identical to `original.gba`.
 - Use `make reassemble` to build without the comparison, and `make clean` to remove ignored ROM/intermediate output.
-- There is no test, lint, or typecheck suite; `make verify` is the primary regression test.
+- There is no test, lint, or typecheck suite; `make verify` is the primary regression test. `make check-tools` runs unittest coverage of the shared tooling library.
+- Multi-output generators (cards, shop, decks, characters, ai_groups) run once behind a `tmp/stamps/<name>.stamp` rule; their outputs depend on the stamp. Do not convert them back to plain multi-target rules.
+
+## Shared Tooling Library
+
+- `tools/gxda/` is the shared Python package for build/export tools: `paths` (repo layout), `jsonc`, `slug` (GAS label slugs), `textcodec` (Shift-JIS + `\xNN` escape codec and GAS escaping), `cards` (card.json indexes), `asmout` (emitters), `rom` (ROM slicing).
+- New tools must import from `gxda` instead of reimplementing SJIS encoding, slug generation, or card lookups. Run scripts directly (`python3 tools/x.py`) or with `PYTHONPATH=tools`; tests live in `tools/selftest.py`.
 
 ## Generated Data
 
