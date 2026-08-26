@@ -50,10 +50,11 @@ class TestTextCodec(unittest.TestCase):
         self.assertEqual(textcodec.decode(b'A\xf0\x01'), 'A\\xf0\\x01')
 
     def test_token_encode(self):
-        self.assertEqual(textcodec.encode('{{alpha}}'), b'\xf0\x80')
+        self.assertEqual(textcodec.encode('{{separator_2}}'), b'\xf0\x80')
         self.assertEqual(
             textcodec.encode('a {{plus}} b', terminator=True),
             b'a \xf0\x9d b\x00')
+        self.assertEqual(textcodec.encode('{{alpha_suffix}}'), b'\xf2\xa4')
 
     def test_unknown_user_code_rejected(self):
         with self.assertRaises(EncodeError):
