@@ -44,7 +44,30 @@ class TestTextCodec(unittest.TestCase):
         self.assertEqual(textcodec.gas_asciz('@5\\xf0\\xae@7'), '@5\\xf0\\xae@7')
 
     def test_decode_control_bytes(self):
-        self.assertEqual(textcodec.decode(b'A\xf0\xae'), 'A\\xf0\\xae')
+        # f0 ae is registered -> named token
+        self.assertEqual(textcodec.decode(b'A\xf0\xae'), 'A{{effect_separator}}')
+        # unknown f0 pair stays raw escapes
+        self.assertEqual(textcodec.decode(b'A\xf0\x01'), 'A\\xf0\\x01')
+
+    def test_token_encode(self):
+        self.assertEqual(textcodec.encode('{{alpha}}'), b'\xf0\x80')
+        self.assertEqual(
+            textcodec.encode('a {{plus}} b', terminator=True),
+            b'a \xf0\x9d b\x00')
+
+    def test_unknown_user_code_rejected(self):
+        with self.assertRaises(EncodeError):
+            textcodec.encode('\\xf0\\x99')      # not in sjis_ext.json
+        with self.assertRaises(EncodeError):
+            textcodec.gas_asciz('\\xf1\\x23')
+
+    def test_gas_asciz_resolves_tokens(self):
+        out = textcodec.gas_asciz('x{{effect_separator}}y')
+        self.assertIn('\\xf0\\xae', out)
+
+    def test_unknown_token_rejected(self):
+        with self.assertRaises(EncodeError):
+            textcodec.encode('{{nope}}')
 
 
 class TestSlug(unittest.TestCase):

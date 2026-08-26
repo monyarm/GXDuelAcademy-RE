@@ -25,7 +25,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import paths, rom  # noqa: E402
+from gxda import paths, rom, textcodec  # noqa: E402
 
 NUM_CARDS = 1200
 
@@ -41,15 +41,13 @@ PASSWORD_DUMMY_KEY = 1376767222  # keys[0], unused by the game
 
 
 def _read_cstring(data: bytes, start: int) -> str:
-    """ROM text bytes -> mixed string with \\xNN escapes for non-printables."""
+    """ROM text bytes -> mixed string via the shared codec.
+
+    Printable ASCII passes through; registered F0-F2 user codes become
+    {{name}} tokens (sjis_ext.json); anything else becomes \\xNN escapes.
+    """
     end = data.index(b'\x00', start)
-    out = []
-    for b in data[start:end]:
-        if 0x20 <= b <= 0x7E:
-            out.append(chr(b))
-        else:
-            out.append(f'\\x{b:02x}')
-    return ''.join(out)
+    return textcodec.decode(data[start:end])
 
 
 def unpack_stats(word: int) -> dict:
@@ -147,16 +145,23 @@ def main() -> int:
             ref = json.load(f)
 
         from format_cards import pack_card_stats
+
+        def norm(text: str) -> str:
+            return textcodec._substitute_tokens(text)
+
         mismatches = 0
         for i, (got, want) in enumerate(zip(cards, ref), 1):
             # Stats compare semantically: re-pack both sides and compare
             # words, so redundant dict-shape quirks in the reference
-            # (e.g. card 1033's explicit zero fields) don't count.
+            # (e.g. card 1033's explicit zero fields) don't count.  Text
+            # fields compare after token substitution so legacy raw
+            # escapes and named tokens are equivalent.
             stats_equal = (pack_card_stats(got['stats'])
                            == pack_card_stats(want['stats']))
-            others_equal = all(got[k] == want[k]
-                               for k in ('passcode', 'ordinal', 'name',
-                                         'description'))
+            others_equal = all(
+                got[k] == want[k] for k in ('passcode', 'ordinal')
+            ) and all(norm(got[k]) == norm(want[k])
+                      for k in ('name', 'description'))
             if not (stats_equal and others_equal):
                 mismatches += 1
                 if mismatches <= 5:

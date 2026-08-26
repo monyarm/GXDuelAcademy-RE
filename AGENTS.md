@@ -19,7 +19,7 @@
 
 ## Shared Tooling Library
 
-- `tools/gxda/` is the shared Python package for build/export tools: `paths` (repo layout), `jsonc`, `slug` (GAS label slugs), `textcodec` (Shift-JIS + `\xNN` escape codec and GAS escaping), `cards` (card.json indexes), `asmout` (emitters), `rom` (ROM slicing).
+- `tools/gxda/` is the shared Python package for build/export tools: `paths` (repo layout), `jsonc`, `slug` (GAS label slugs), `textcodec` (Shift-JIS + `\xNN` escape codec, `{{name}}` user-glyph tokens validated against `src/data/sjis_ext.json`, and GAS escaping), `cards` (card.json indexes), `asmout` (emitters), `rom` (ROM slicing).
 - New tools must import from `gxda` instead of reimplementing SJIS encoding, slug generation, or card lookups. Run scripts directly (`python3 tools/x.py`) or with `PYTHONPATH=tools`; tests live in `tools/selftest.py`.
 
 ## Generated Data
