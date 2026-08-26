@@ -103,7 +103,7 @@ $(SNIPPET_OUT_DIR)/%.c.s: $(SNIPPET_SRC_DIR)/%.c tools/c_snippet.py
 
 # Icon graphics are extracted from the ROM (tiles/palettes/bitcorr masks
 # land in src/png/icons/, gitignored). See tools/export_icons.py.
-$(STAMP_DIR)/export_icons.stamp: tools/export_icons.py $(ORIG_ROM)
+$(STAMP_DIR)/export_icons.stamp: tools/export_icons.py $(TYPES_JSON) $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_icons.py
 	@touch $@
@@ -144,7 +144,7 @@ reassemble: $(OUT_ROM)
 # and gitignored. If present it is used as-is (rom-hack edits survive);
 # on a fresh clone the exporter creates it once. Re-run the exporter
 # explicitly to reset to vanilla ROM content.
-$(STAMP_DIR)/export_cards.stamp: tools/export_cards.py $(ORIG_ROM)
+$(STAMP_DIR)/export_cards.stamp: tools/export_cards.py $(TYPES_JSON) $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_cards.py
 	@touch $@

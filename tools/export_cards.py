@@ -26,6 +26,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from gxda import paths, rom, textcodec  # noqa: E402
+from gxda import types as _types  # noqa: E402
 
 NUM_CARDS = 1200
 
@@ -50,19 +51,22 @@ def _read_cstring(data: bytes, start: int) -> str:
     return textcodec.decode(data[start:end])
 
 
-def unpack_stats(word: int) -> dict:
+def unpack_stats(word: int, types: '_types.Types | None' = None) -> dict:
     """Inverse of format_cards.pack_card_stats.
 
     Spell/Trap cards carry only {category, type}: their words hold no
-    ATK/DEF/attribute information beyond fixed markers.
+    ATK/DEF/attribute information beyond fixed markers.  Codes resolve
+    through src/data/types.json.
     """
+    t = types or _types.Types()
     race = (word >> 20) & 31
-    if race == 22 or race == 21:
-        return {'category': 'Spell' if race == 22 else 'Trap',
-                'type': SUBTYPE_NAMES[(word >> 17) & 7]}
-    category = (word >> 18) & 3
-    return {'category': CATEGORY_NAMES[category], 'type': RACE_NAMES[race],
-            'attribute': ATTRIBUTE_NAMES[(word >> 29) & 7],
+    if t.race_by_code(race)['key'] in ('spell', 'trap'):
+        return {'category': t.race_by_code(race)['en'],
+                'type': t.subtype_name((word >> 17) & 7)}
+    return {'category': t.category_name((word >> 18) & 3),
+            'type': t.race_by_code(race).get('en') or
+                    t.race_by_code(race)['key'],
+            'attribute': t.attr_name((word >> 29) & 7),
             'level': (word >> 25) & 15,
             'atk': ((word >> 9) & 511) * 10,
             'def': (word & 511) * 10}
@@ -82,22 +86,6 @@ def password_from_key(key: int, n: int) -> str:
         assert d <= 9, f'card {n}: hash digit {d} not decimal'
         digits.append(str(d))
     return ''.join(digits).lstrip('0') or '0'
-
-
-# Code -> name tables (temporary until types.json lands in Task 4.1;
-# inverses of the tables in tools/format_cards.py).
-RACE_NAMES = {
-    0: '?', 1: 'Dragon', 2: 'Zombie', 3: 'Fiend', 4: 'Pyro',
-    5: 'Sea Serpent', 6: 'Rock', 7: 'Machine', 8: 'Fish', 9: 'Dinosaur',
-    10: 'Insect', 11: 'Beast', 12: 'Beast-Warrior', 13: 'Plant',
-    14: 'Aqua', 15: 'Warrior', 16: 'Winged Beast', 17: 'Fairy',
-    18: 'Spellcaster', 19: 'Thunder', 20: 'Reptile',
-}
-ATTRIBUTE_NAMES = {0: '?', 1: 'LIGHT', 2: 'DARK', 3: 'WATER', 4: 'FIRE',
-                   5: 'EARTH', 6: 'WIND'}
-CATEGORY_NAMES = {0: 'Normal', 1: 'Effect', 2: 'Fusion', 3: 'Ritual'}
-SUBTYPE_NAMES = {0: 'Normal', 1: 'Counter', 2: 'Field', 3: 'Equip',
-                 4: 'Continuous', 5: 'Quick-Play', 6: 'Ritual'}
 
 
 def extract() -> list:

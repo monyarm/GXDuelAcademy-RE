@@ -19,14 +19,12 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import paths, rom  # noqa: E402
+from gxda import paths, rom, types  # noqa: E402
 
-ICON_KEYS = [
-    'dragon', 'zombie', 'fiend', 'pyro', 'sea-serpent',
-    'rock', 'machine', 'fish', 'dinosaur', 'insect',
-    'beast', 'beast-warrior', 'plant', 'aqua', 'warrior',
-    'winged-beast', 'fairy', 'spellcaster', 'thunder', 'reptile',
-]
+# Icon keys and order come from src/data/types.json (races array) — the
+# same registry that names the icons in generated assembly and defines
+# the packed-word race codes.
+ICON_KEYS = types.race_keys()
 
 # File offsets (bus addresses are +0x08000000).
 TILE_BASE = 0x10BCB38
