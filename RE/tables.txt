@@ -79,7 +79,7 @@ Card order matches the order of entries in src/asm/card_names.S:
     - All 1200 values are unique (true permutation).
 
 ───────────────────────────────────────────────────────────
-6. THIRD OFFSET TABLE  (unknown target — encoded text?)
+6. THIRD OFFSET TABLE  (Japanese description text, Shift-JIS)
 ───────────────────────────────────────────────────────────
   Address:  0x08F59EBC
   Entries:  1201  (index 0 = dummy, cards 1..1200)
@@ -91,10 +91,9 @@ Card order matches the order of entries in src/asm/card_names.S:
     [2] = 36
     [3] = 54
   Target base:  0x08F5B180
-  Target format: Appears to be encoded text using a custom
-                 2-byte-per-character encoding (high bytes
-                 are 0xF0-0xF2 range). Could be card lore/
-                 effect text in a compressed or custom charset.
+  Target format: Shift-JIS text (lead bytes 0xF0-0xF2 are the
+                 SJIS user-defined range used for a few custom
+                 glyphs). Japanese card descriptions/effect text.
   Data end:   ~0x08F61186  (based on last offset + base)
 
 ───────────────────────────────────────────────────────────
@@ -152,12 +151,11 @@ Card order matches the order of entries in src/asm/card_names.S:
 ───────────────────────────────────────────────────────────
 OPEN QUESTIONS
 ───────────────────────────────────────────────────────────
-  - ATK / DEF tables: not yet located. Sequences of known
-    ATK/DEF values (3000,800,1200,... and 2500,2000,700,...)
-    as LE or BE u16 were not found as contiguous arrays.
-    May be encoded, stored differently, or interleaved in a
-    struct at a different address.
-  - Type / Attribute tables: not yet found.
+  - SOLVED: ATK/DEF/type/attribute/level/category live packed
+    one u32 per card at CARD_STATS 0x08F243CC; see
+    research/card_matching_initial.md for the bit layout.
+  - The byte-per-card tables near the level table remain
+    unidentified.
   - The region immediately before the level table
     (0x088CFF4D, 0x088D03FE, 0x088D08AF) contains other
     byte-per-card tables whose meaning is unknown.

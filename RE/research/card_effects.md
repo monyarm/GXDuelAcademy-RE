@@ -1,8 +1,8 @@
 # Card Effect System (P7) — Research Notes
 
 Last updated: 2026-08-26
-Status: preliminary. Core data flow mapped; stats location and effect
-dispatch still open.
+Status: preliminary. Stats table solved (see card_matching_initial.md);
+effect dispatch and handler-table semantics still open.
 
 ## Master card list (verified)
 
@@ -33,15 +33,21 @@ Literal-pool constants appearing within +/-60 bytes of converter calls:
 ## Third offset table = Japanese text pool
 
 @ `0x08F59EBC`: 1201 u32 offsets into `0x08F5B180`.
-Format of target text: **2 bytes per character**, first byte `0xF0-0xF2`,
-second byte `0x80-0xA1+`. Interpreted as value `(hi & 0x03) << 8 | lo`
-gives a ~10-bit symbol space (~640 distinct symbols) — consistent with a
-kana+kanji subset. Strings null-terminated by `00 00`.
+Target text is **Shift-JIS** (plus a few extra custom codes): lead bytes
+`0xF0-0xF2` are the SJIS user-defined extension range used for a handful of
+game-specific glyphs; everything else decodes as normal SJIS. Strings null-
+terminated by `00 00`.
 
-Card [1] (Blue-Eyes) decodes to 14 symbols then terminator — sentence length,
-so this is most likely the **Japanese card descriptions/effect texts**
-(English equivalents live in the plain-ASCII desc strings @ `0x08F2B950`).
-Charset mapping to Shift-JIS/font indices not yet decoded.
+Card [1] (Blue-Eyes) runs 14 characters then terminator — sentence length,
+so this is the **Japanese card descriptions/effect texts** (English
+equivalents live in the plain-ASCII desc strings @ `0x08F2B950`).
+
+## Packed per-card stats table (solved)
+
+Fully documented in `card_matching_initial.md`: `CARD_STATS` @ `0x08F243CC`
+(1201 u32 words, dummy entry 0): DEF/10 bits 0-8, ATK/10 bits 9-17,
+category bits 18-19, type bits 20-24, level bits 25-28, attribute bits
+29-31. Spell/trap subtype expands into bit 17 (ATK always 0 there).
 
 ## Byte-array cluster (per-card property arrays)
 
@@ -85,11 +91,8 @@ tables**. Semantics unconfirmed.
 
 ## Open questions
 
-1. Where are ATK/DEF stored? Not as plain/scaled integers adjacent anywhere
-   obvious. Possibly inside the <=0x3F cluster in a packed form, or derived.
-2. Decode the 10-bit JP text charset (build mapping via font glyph table).
-3. Confirm semantics of the 60/24-entry handler tables; find their dispatcher.
-4. Map exact boundaries of every parallel byte array in the cluster and their
+1. Confirm semantics of the 60/24-entry handler tables; find their dispatcher.
+2. Map exact boundaries of every parallel byte array in the cluster and their
    meanings (level/attribute/type/effect-class candidates).
-5. Find the actual per-card effect dispatch (by effect id field?) used during
+3. Find the actual per-card effect dispatch (by effect id field?) used during
    duels.
