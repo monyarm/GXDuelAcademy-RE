@@ -108,7 +108,10 @@ $(PNG_DIR)/%.4bpp $(PNG_DIR)/%.gbapal: $(PNG_DIR)/%.png $(PNG_DIR)/%.bitcorr
 # 	$(GFX) $< $@
 
 
-.PHONY: all clean verify reassemble disassemble diff-generated
+.PHONY: all clean verify reassemble disassemble diff-generated check-tools
+
+check-tools:
+	python3 tools/selftest.py
 
 diff-generated:
 	@python3 tools/check_generated.py .baseline/generated
