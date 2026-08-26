@@ -186,19 +186,7 @@ $(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN
 	truncate -r $(ORIG_ROM) $@
 
 verify: $(OUT_ROM)
-	@if cmp -s $(ORIG_ROM) $(OUT_ROM); then \
-		echo "Perfect match!"; \
-	else \
-		echo "Differences found:"; \
-		cmp -l $(ORIG_ROM) $(OUT_ROM) | awk '{ \
-			v2=0; for(i=1; i<=length($$2); i++) v2=v2*8+substr($$2,i,1); \
-			v3=0; for(i=1; i<=length($$3); i++) v3=v3*8+substr($$3,i,1); \
-			c2 = (v2 >= 32 && v2 <= 126) ? sprintf("%c", v2) : "."; \
-			c3 = (v3 >= 32 && v3 <= 126) ? sprintf("%c", v3) : "."; \
-			printf "%08X:  %02X  %02X  |  %s  %s\n", $$1-1, v2, v3, c2, c3 \
-		}'; \
-		exit 1; \
-	fi
+	@python3 tools/romdiff.py $(ORIG_ROM) $(OUT_ROM)
 
 clean:
-	rm -f $(DISASM_ASM) $(OUT_ROM) temp.* tmp/generated/**/*.* tmp/preprocessed/asm/**/*.*
+	rm -rf tmp $(OUT_ROM)
