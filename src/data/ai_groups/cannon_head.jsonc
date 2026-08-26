@@ -1,0 +1,8 @@
+// AI card group "cannon_head" from original.gba
+// (tools/export_ai_groups.py).  rom 17E1444..17E144E.
+// leading pairs of the post-story group block
+// Record order is AUTHORED (AI priority) - preserve it.
+{
+  "8124921": ["44519536", "70903634", "7902349"],  // Right Leg of the Forbidden One -> Left Leg of the Forbidden One, Right Arm of the Forbidden One, Left Arm of the Forbidden One
+  "33396948": ["8131171", "98495314", "33413638"]  // Exodia the Forbidden One -> Sinister Serpent, Sword of Deep-Seated, Cockroach Knight
+}

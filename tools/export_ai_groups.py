@@ -23,12 +23,12 @@ OUT_DIR = os.path.join(BASE, 'src', 'data', 'ai_groups')
 # name -> (rom offset of first record, end offset, note)
 GROUPS = {
     'dragon_cannon_materials': (0x17DFF1C, 0x17DFF3C,
-        'fusion products -> material list (v/y/z are the material '
-        'passcode slots; trailing zeros unused). XYZ lists all three '
-        'X/Y/Z heads - strong evidence this is THE fusion-material '
-        'table; consumer verifies presence of these cards'),
+        'contact-fusion products -> materials (v/y/z slots, zero-'
+        'terminated); consumer verifies field presence'),
     'magnet_pair': (0x17DFF3C, 0x17DFF44,
-        'Alpha -> Beta magnet pair'),
+        'Valkyrion combine pieces (Alpha/Beta/Gamma)'),
+    'cannon_head': (0x17E1444, 0x17E144E,
+        'leading pairs of the post-story group block'),
     'flip_pairs_a': (0x17E144E, 0x17E1454,
         'Sinister Serpent -> Cockroach Knight'),
     'recovery_deck_a': (0x17E1454, 0x17E14CA,
@@ -40,7 +40,7 @@ GROUPS = {
     'machine_checks': (0x17E1540, 0x17E154C,
         'machine cards incl. non-card rows (ordinal 0)'),
     'trap_responses': (0x17E156C, 0x17E15D8,
-        'trap -> card it responds to'),
+        'trap -> cards it responds to (three columns)'),
     'trap_responses_b': (0x17E15D8, 0x17E15F0,
         'trap/negate responses (continuation)'),
 }

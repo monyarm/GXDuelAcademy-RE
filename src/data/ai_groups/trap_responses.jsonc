@@ -1,6 +1,6 @@
 // AI card group "trap_responses" from original.gba
 // (tools/export_ai_groups.py).  rom 17E156C..17E15D8.
-// trap -> card it responds to
+// trap -> cards it responds to (three columns)
 // Record order is AUTHORED (AI priority) - preserve it.
 {
   "15083728": ["42578427", "77754944", "4206964"],  // House of Adhesive Tape -> Eatgaboon, Widespread Ruin, Trap Hole

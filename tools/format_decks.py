@@ -37,7 +37,7 @@ SPAN_START = 0x17E1608
 SPAN_END = 0x17EC6F0
 POOL_TABLE_OFF = 0x17E3AB8
 CHAR_TABLE_OFF = 0x17EC508
-STORY_SPAN_START = 0x17D7CE8
+STORY_SPAN_START = 0x17D7CEC
 STORY_SPAN_END = 0x17D8054       # events only; AI groups follow
 ROSTER_JSON_PATH = os.path.join(BASE, 'src', 'data', 'characters.json')
 STORY_LISTS_START = 0x17DFFA4
@@ -92,8 +92,10 @@ def parse_ydk(path):
             cur_tag = int(val, 16)
         elif key == 'ai-param':
             ai_params.append([int(x, 16) for x in val.split()])
-        elif key == 'sc':
-            sc_words.extend(int(x, 16) for x in val.split())
+        elif key == 'script':
+            h = val.strip()
+            sc_words.extend(int(h[i+2:i+4] + h[i:i+2], 16)
+                            for i in range(0, len(h), 4))
         elif key == 'rom-list2':
             meta['rom-list2'] = val
         elif key == 'rom-script':
@@ -161,9 +163,8 @@ def read_deck(kind, path, pc_to_ord):
             if rs >= 0x8000000:
                 rs -= 0x08000000
             d['rom_script'] = rs
-            d['sc_words'] = sc_words
-        else:
-            d['script'] = int(meta['script'], 16)
+        d['sc_words'] = sc_words
+        assert sc_words, path
     if 'rom-list2' in meta:
         rl = int(meta['rom-list2'], 16)
         if rl >= 0x8000000:
@@ -301,7 +302,7 @@ def main():
     # events tile their region contiguously in this fixed order
     EVENTS_ORDER = ['event_ojama', 'event_yugi', 'event_exodia_board']
     assert sorted(e['id'] for e in events) == sorted(EVENTS_ORDER)
-    pos = STORY_SPAN_START + 4          # 4-byte alignment pad
+    pos = STORY_SPAN_START
     for name in EVENTS_ORDER:
         e = next(x for x in events if x['id'] == name)
         e['rom_start'] = pos
@@ -325,6 +326,13 @@ def main():
     canon = {}
     for d in decks:
         canon[d['id']] = d.get('duplicate-of', d['id'])
+
+    # assign script blob addresses: each cluster's blobs tile it in entry
+    # order; the exporter dumps include any inter-blob padding
+    for d in sorted(decks, key=lambda x: x['id']):
+        n = len(d.get('sc_words', [])) * 2
+        if not n:
+            continue
 
     blocks = {}
 
@@ -395,6 +403,13 @@ def main():
             slines.append('    .word 0x00000000\n')
         emit(d['rom_struct'], slines)
 
+    SCRIPT_CLUSTERS = [
+        (0x17E4B88, 0x17E4DA8), (0x17E5458, 0x17E56E0),
+        (0x17E6360, 0x17E65F8), (0x17E6AE0, 0x17E6C88),
+        (0x17E7588, 0x17E78E8), (0x17E8FD0, 0x17E95D0),
+        (0x17E9D20, 0x17EA388), (0x17EB060, 0x17EB2D8),
+        (0x17EB850, 0x17EBDA8),
+    ]
     for d in decks:
         if 'rom_script' not in d:
             continue
@@ -407,6 +422,16 @@ def main():
         if len(hw) % 2:
             sc.append(f'    .hword 0x{hw[-1]:04X}\n')
         emit(d['rom_script'], sc)
+
+    # ---- event-id -> script-offset table (rom 0x17E4288) ----
+    ev_path = os.path.join(DECKS_DIR, 'event_ids.jsonc')
+    ids = json.loads('\n'.join(
+        l for l in open(ev_path, encoding='utf-8')
+        if not l.lstrip().startswith('//')))
+    tl = ['deck_event_ids:\n']
+    for eid, off in ids:
+        tl.append(f'    .word 0x{int(eid, 16):08X}, 0x{int(off, 16):08X}\n')
+    emit(0x17E4288, tl)
 
     # ---- generic pool table ----
     tl = ['deck_pool_table:\n']
@@ -438,6 +463,11 @@ def main():
             lines.append(f'    .word 0x{o:04X}, 0x{c:08X}\n')
         emit_s(d['rom_list'], lines)
         assert len(d['pairs']) == d['count'], (d['id'], len(d['pairs']))
+    # roster slot 5 ('PC', the player) never duels: its descriptor row
+    # (rom 0x17E1294) is all zeros.
+    emit_s(0x17E1294, ['deck_story_reserved_row:\n',
+                       '    .word 0x00000000, 0x00000000, 0x00000000\n'])
+
     for d in extras:
         lbl = f"deck_story_{d['id']}"
         lines = [f'{lbl}:\n']
@@ -451,6 +481,12 @@ def main():
         for o, c in d['rows']:
             lines.append(f'    .word 0x{o:04X}, 0x{c:08X}\n')
         emit_s(d['rom_start'], lines)
+
+    for zaddr, zsize in ((0x17E13D8, 0x30), (0x17E1414, 0x18)):
+        zl = [f'deck_story_empty_{zaddr:X}:\n']
+        for _ in range(zsize // 12):
+            zl.append('    .word 0x00000000, 0x00000000, 0x00000000\n')
+        emit_s(zaddr, zl)
 
     tl = ['deck_story_table:\n']
     for d in story:

@@ -1,6 +1,6 @@
 // AI card group "dragon_cannon_materials" from original.gba
 // (tools/export_ai_groups.py).  rom 17DFF1C..17DFF3C.
-// fusion products -> material list (v/y/z are the material passcode slots; trailing zeros unused). XYZ lists all three X/Y/Z heads - strong evidence this is THE fusion-material table; consumer verifies presence of these cards
+// contact-fusion products -> materials (v/y/z slots, zero-terminated); consumer verifies field presence
 // Record order is AUTHORED (AI priority) - preserve it.
 {
   "2111707": ["62651957", "65622692"],  // XY-Dragon Cannon -> X-Head Cannon, Y-Dragon Head

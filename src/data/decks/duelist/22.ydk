@@ -5,18 +5,9 @@
 # head_hw1=8000
 # unk2=3600
 # rom-script=17E6BF8
+# rom-script=17E6BF8
 # duplicate-of: 21
-# script-dump 17E6BF8:
-# sc 0101 0002
-# sc 2FA8 0000
-# sc 0007 0000
-# sc 000F 0002
-# sc 0038 0002
-# sc 0024 0000
-# sc 0101 0002
-# sc 2FA9 0000
-# sc 0000 0000
-# sc 0000 0000
+# script=01010200a82f0000070000000f000200380002002400000001010200a92f00000000000000000000
 #main
 #section 1e
 # Elemental Hero Avian

@@ -162,13 +162,8 @@ def main():
         script_bounds[sa] = min(nxt, free_end(sa))
 
     def script_dump(sa):
-        out = [f'# script-dump {sa:06X}:']
-        o = sa
-        while o < script_bounds[sa]:
-            h0, h1 = struct.unpack_from('<2H', rom, o)
-            out.append(f'# sc {h0:04X} {h1:04X}')
-            o += 4
-        return out
+        blob = rom[sa:script_bounds[sa]]
+        return ['# script=' + blob.hex()]
 
     # ---- character decks --------------------------------------------
     seen = {}
@@ -197,6 +192,7 @@ def main():
             f'# head_hw0={unk_a & 0xFFFF}',
             f'# head_hw1={(unk_a >> 16) & 0xFFFF}',
             f'# unk2={unk_b}',
+            f'# rom-script={p2 - 0x08000000:06X}',
             f'# rom-script={p2 - 0x08000000:06X}',
         ]
         if canonical[i] != i:
@@ -248,6 +244,7 @@ def main():
             f'# head_hw0={unk_a & 0xFFFF}',
             f'# head_hw1={(unk_a >> 16) & 0xFFFF}',
             f'# unk2={unk_b}',
+            f'# rom-script={p2 - 0x08000000:06X}',
             f'# tsize={t_size}',
             f'# ta={t_unka}',
             f'# tb={t_unkb}',
@@ -342,6 +339,40 @@ def main():
             o += 8
         with open(os.path.join(story_dir, f'{name}.ydk'), 'w') as f:
             f.write('\n'.join(lines) + '\n')
+
+    # ---- special-card bank (0x17DFF44, 12 records) --------------------
+    bank = []
+    for k in range(12):
+        o = 0x17DFF44 + k * 8
+        h0, v, y, z = struct.unpack_from('<4H', rom, o)
+        assert z == 0
+        bank.append((h0, v, y))
+    lines = ['// Special-card lookup bank at rom 0x17DFF44: 12 records',
+             '// {card, param_a, param_b}.  Consumer scans all 12 entries',
+             '// keyed by card ordinal and reads the two byte params.']
+    import re as _re
+    def _slug(t):
+        return _re.sub(r'[^a-z0-9]+', '_', t.lower()).strip('_')
+    body = {}
+    for h0, v, y in bank:
+        key = ord_to_name.get(h0, f'ORD:{h0}')
+        body[f'{ref(h0)}'] = {'//': key, 'param_a': v, 'param_b': y}
+    with open(os.path.join(OUT_DIR, '..', 'ai_groups',
+                           'special_bank.jsonc'), 'w') as f_:
+        f_.write('\n'.join(lines) + '\n' +
+                 json.dumps(body, indent=1, ensure_ascii=False) + '\n')
+
+    # ---- event-id table (0x17E4288, 272 pairs) ------------------------
+    ids = []
+    for k in range(0x880 // 8):
+        eid, off = struct.unpack_from('<2I', rom, 0x17E4288 + k * 8)
+        ids.append((eid, off))
+    with open(os.path.join(OUT_DIR, 'event_ids.jsonc'), 'w') as f_:
+        f_.write('// Event-id -> script-offset table at rom 0x17E4288.\n'
+                 '// Offsets are relative to the first duelist script blob\n'
+                 '// (rom 0x17E4B88).\n'
+                 + json.dumps([[f'{e:04x}', f'{o:#x}'] for e, o in ids],
+                              indent=0) + '\n')
 
     print(f'Wrote {CHAR_COUNT} duelist decks, {POOL_COUNT} pools, '
           f'{len(STORY_NAMES)}+{len(EXTRA_STORY)} story and '

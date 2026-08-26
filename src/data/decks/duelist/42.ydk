@@ -5,11 +5,8 @@
 # head_hw1=8000
 # unk2=3600
 # rom-script=17E95C0
-# script-dump 17E95C0:
-# sc 0101 0002
-# sc 3AFC 0000
-# sc 0000 0000
-# sc 0000 0000
+# rom-script=17E95C0
+# script=01010200fc3a00000000000000000000
 #main
 #section 0a
 # Gravity Bind

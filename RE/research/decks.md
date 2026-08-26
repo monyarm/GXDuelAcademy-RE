@@ -161,17 +161,19 @@ so `# rom-list=` was dropped; tools/format_decks.py assigns addresses
 sequentially and asserts the region end.  Duelist/generic files keep
 their rom-* hints (interleaved layout).
 
+## Generation coverage (current)
+Generated from src/data (no incbin):
+- events CE8..D8054, story lists DFFA4..E10DC, reserved row E1294,
+  story table E12A0..E13D8, empty desc rows E13D8/E1414, extra decks +
+  descriptors E10DC..E1444, AI groups + handler ptrs E1444..E15F0,
+  duelist/pool structs+lists+tables E1608..EC6F0 incl. script blobs,
+  list2 quads, event-id table E4288..E4B08.
+
+Remaining raw incbins in the area:
+- 0x17D7B06..CEC (small: func-ptr array tail / unknown)
+- 0x17D8054..DFE78 (~31 KB unknown block: mostly zeros + code-pointer
+  templates; needs dedicated recon)
+- 0x17DFED8..DFF1C (Thumb function-pointer array)
+- 0x17E15F0..E1608 (pack-section pointer table)
+
 ## TODOs
-- [ ] Identify story decks 22/23; find Yugi-event/Pharoah/Sheppard/Test
-      Proctor decks (pre-table pair data or code-driven?).
-- [ ] Trace what selects the 61 duelist decks (writer of save+0x20A).
-- [ ] Full decode of the script blobs (see section above; structure known,
-      semantics need interpreter tracing).
-- [x] `list2` shape: 8-byte quads of small ids (0x47..0x83), NOT card
-      refs; consumed record-by-record by `0x8021FE8(h0..h3)` in the
-      duelist builder's second loop -> AI/tuning parameters. Exact
-      field semantics still open. 7 pools + entry14 have non-empty
-      list2; several more are ptr-with-count-0.
-- [ ] Derivation rules to replace hardcoded values: terminator record,
-      `#h2` exceptions, hw0/hw1, pool unkA/unkB, AI tags, tier selection.
-- [ ] Confirm ban-list filtering is applied at runtime to these decks.

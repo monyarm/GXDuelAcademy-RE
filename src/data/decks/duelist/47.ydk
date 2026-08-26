@@ -5,11 +5,8 @@
 # head_hw1=8000
 # unk2=3600
 # rom-script=17E9F08
-# script-dump 17E9F08:
-# sc 0101 0004
-# sc 4268 0000
-# sc 0000 0000
-# sc 0000 0000
+# rom-script=17E9F08
+# script=01010400684200000000000000000000
 #main
 #section 00
 # Mystical Elf
