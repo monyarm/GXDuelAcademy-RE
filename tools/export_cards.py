@@ -34,8 +34,8 @@ NAME_BASE_OFF = paths.off(0x08F25690)
 NAME_OFFSETS_OFF = paths.off(0x08F2A690)
 DESC_BASE_OFF = paths.off(0x08F2B950)
 DESC_OFFSETS_OFF = paths.off(0x08F58294)
-ORDINALS_OFF = paths.off(0x08FA8624)
-PASSWORD_KEYS_OFF = paths.off(0x08FA8F88)
+ORDINALS_OFF = paths.off(0x087A8624)
+PASSWORD_KEYS_OFF = paths.off(0x087A8F88)
 
 PASSWORD_DUMMY_KEY = 1376767222  # keys[0], unused by the game
 
@@ -53,31 +53,29 @@ def _read_cstring(data: bytes, start: int) -> str:
 
 
 def unpack_stats(word: int) -> dict:
-    """Inverse of format_cards.pack_card_stats."""
-    attr = (word >> 29) & 7
-    level = (word >> 25) & 15
-    race = (word >> 20) & 31
-    category = (word >> 18) & 3
-    atk = ((word >> 9) & 511) * 10
-    defense = (word & 511) * 10
+    """Inverse of format_cards.pack_card_stats.
 
-    if race == 22:      # Spell
-        return {'category': 'Spell', 'type': SUBTYPE_NAMES[(word >> 17) & 15],
-                'attribute': None, 'level': level, 'atk': 0, 'def': 0}
-    if race == 21:      # Trap
-        return {'category': 'Trap', 'type': SUBTYPE_NAMES[(word >> 17) & 15],
-                'attribute': None, 'level': level, 'atk': 0, 'def': 0}
-    if level == 0 and attr == 0 and race == 0 and category == 0 \
-            and atk == 0 and defense == 0:
-        return {'category': None, 'type': None, 'attribute': None,
-                'level': 0, 'atk': 0, 'def': 0}
+    Spell/Trap cards carry only {category, type}: their words hold no
+    ATK/DEF/attribute information beyond fixed markers.
+    """
+    race = (word >> 20) & 31
+    if race == 22 or race == 21:
+        return {'category': 'Spell' if race == 22 else 'Trap',
+                'type': SUBTYPE_NAMES[(word >> 17) & 7]}
+    category = (word >> 18) & 3
     return {'category': CATEGORY_NAMES[category], 'type': RACE_NAMES[race],
-            'attribute': ATTRIBUTE_NAMES[attr], 'level': level,
-            'atk': atk, 'def': defense}
+            'attribute': ATTRIBUTE_NAMES[(word >> 29) & 7],
+            'level': (word >> 25) & 15,
+            'atk': ((word >> 9) & 511) * 10,
+            'def': (word & 511) * 10}
 
 
 def password_from_key(key: int, n: int) -> str:
-    """Reverse the in-game password hash (see format_cards.py docstring)."""
+    """Reverse the in-game password hash (see format_cards.py docstring).
+
+    Returns the canonical form with leading zeros stripped, matching the
+    historical card.json representation.
+    """
     padding = ((n * 0x343FD + 0x269EC3) >> 16) | 0x9EC30000
     h = key ^ padding
     digits = []
@@ -85,7 +83,7 @@ def password_from_key(key: int, n: int) -> str:
         d = (h >> (4 * (7 - i))) & 15
         assert d <= 9, f'card {n}: hash digit {d} not decimal'
         digits.append(str(d))
-    return ''.join(digits)
+    return ''.join(digits).lstrip('0') or '0'
 
 
 # Code -> name tables (temporary until types.json lands in Task 4.1;
@@ -147,9 +145,19 @@ def main() -> int:
     if len(sys.argv) > 2 and sys.argv[1] == '--verify':
         with open(sys.argv[2], encoding='utf-8') as f:
             ref = json.load(f)
+
+        from format_cards import pack_card_stats
         mismatches = 0
         for i, (got, want) in enumerate(zip(cards, ref), 1):
-            if got != want:
+            # Stats compare semantically: re-pack both sides and compare
+            # words, so redundant dict-shape quirks in the reference
+            # (e.g. card 1033's explicit zero fields) don't count.
+            stats_equal = (pack_card_stats(got['stats'])
+                           == pack_card_stats(want['stats']))
+            others_equal = all(got[k] == want[k]
+                               for k in ('passcode', 'ordinal', 'name',
+                                         'description'))
+            if not (stats_equal and others_equal):
                 mismatches += 1
                 if mismatches <= 5:
                     print(f'card {i} mismatch:\n  extracted: '

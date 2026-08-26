@@ -21,11 +21,11 @@ tools/SuperFamiconv
 tools/YYCHR
 tools/GBAC.exe
 tools/vgmtoolbox
-tools/__pycache__
+__pycache__/
 *.log
 .vscode/
 .codegraph/
 RE/PreviousGames/ref_roms/
 RE/PreviousGames/repos/
 .baseline/
-extract/
+/src/data/card.json

@@ -134,6 +134,18 @@ reassemble: $(OUT_ROM)
 # dependency chain.
 STAMP_DIR := tmp/stamps
 
+# Extracted data: card.json is produced by export_cards.py from the ROM
+# and gitignored. If present it is used as-is (rom-hack edits survive);
+# on a fresh clone the exporter creates it once. Re-run the exporter
+# explicitly to reset to vanilla ROM content.
+$(STAMP_DIR)/export_cards.stamp: tools/export_cards.py $(ORIG_ROM)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/export_cards.py
+	@touch $@
+
+$(CARD_JSON): $(STAMP_DIR)/export_cards.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
 $(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_CARDS)
