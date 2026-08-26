@@ -19,14 +19,15 @@
 
 ## Shared Tooling Library
 
-- `tools/gxda/` is the shared Python package for build/export tools: `paths` (repo layout), `jsonc`, `slug` (GAS label slugs), `textcodec` (Shift-JIS + `\xNN` escape codec, `{{name}}` user-glyph tokens validated against `src/data/sjis_ext.json`, and GAS escaping), `cards` (card.json indexes), `asmout` (emitters), `rom` (ROM slicing).
+- `tools/gxda/` is the shared Python package for build/export tools: `paths` (repo layout), `jsonc`, `slug` (GAS label slugs), `textcodec` (Shift-JIS + `\xNN` escape codec, `{{name}}` user-glyph tokens validated against `src/data/sjis_ext.json`, and GAS escaping), `cards` (card.json indexes), `types` (type CSV registries), `asmout` (emitters), `rom` (ROM slicing).
 - New tools must import from `gxda` instead of reimplementing SJIS encoding, slug generation, or card lookups. Run scripts directly (`python3 tools/x.py`) or with `PYTHONPATH=tools`; tests live in `tools/selftest.py`.
 
 ## Generated Data
 
-- Data classification policy: bytes reproducible from `original.gba` alone are never committed; they are extracted at build time into ignored `extract/`. See `RE/research/data_policy.md` before adding new data files.
+- Data classification policy: bytes reproducible from `original.gba` alone are never committed; they are extracted at build time into gitignored files at their natural `src/data` / `src/png` paths (see `RE/research/data_policy.md`). Extracted today: `card.json`, `shop.json`, type registries (`races.csv`, `attributes.csv`, `categories.csv`, `spelltrap_subtypes.csv`), icon tiles/palettes/bitcorr. Once byte-identity no longer matters, these are ordinary editable files for rom hacks; re-run the exporter for a vanilla reset — `make` never overwrites existing ones.
 - Edit `src/data/card.json` and `src/data/shop.json`, not generated assembly. Make rules regenerate `tmp/generated/card_names.S`, `card_descriptions.S`, and `shop_strings.S` through `tools/format_cards.py` and `tools/format_shop.py`.
-- Card data emits assembly string/offset tables; shop strings are converted to explicit Shift-JIS bytes. Literal `\\xNN` escapes in shop data represent raw bytes.
+- Type codes, display names, and icons come from the extracted CSVs via `gxda.types`; `tools/format_types.py` generates the icon blocks, race/attribute/subtype name runs, and assembler equates from them.
+- SJIS user-defined glyphs (`F0–F2` pairs) must be registered in `src/data/sjis_ext.json`; text tooling accepts `{{name}}` tokens and hard-fails on unknown pairs. See `RE/research/sjis_extensions.md`.
 - `tmp/`, `rebuilt.gba`, and other build artifacts are ignored. Do not add generated output unless the task explicitly requires it.
 
 ## Graphics
