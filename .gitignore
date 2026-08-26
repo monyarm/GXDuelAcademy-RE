@@ -30,3 +30,6 @@ RE/PreviousGames/repos/
 .baseline/
 /src/data/card.json
 /src/data/shop.json
+/src/png/icons/*.png
+/src/png/icons/*.gbapal
+/src/png/icons/*.bitcorr

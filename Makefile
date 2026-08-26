@@ -7,10 +7,10 @@ LD := arm-none-eabi-ld
 OBJCOPY := arm-none-eabi-objcopy
 FORMAT_CARDS := tools/format_cards.py
 FORMAT_SHOP  := tools/format_shop.py
-PNGTOBIN := tools/pngtobin.nim
 PREPROCESSOR := tools/preprocessor.py
 
 # Files
+STAMP_DIR := tmp/stamps
 ORIG_ROM := original.gba
 DISASM_ASM := tmp/rom.s
 ROM_ASM := tmp/preprocessed/asm/main.S
@@ -29,7 +29,9 @@ ASM_FILES += $(shell find $(ASM_DIR) -type f -name "*.inc")
 ASM_FILES += $(shell find $(ASM_DIR) -type f -name "*.h")
 BIN_FILES := $(shell find $(BIN_DIR) -type f -name "*.bin")
 PNG_FILES := $(shell find $(PNG_DIR) -type f -name "*.png")
-PAL_FILES := $(shell find $(PNG_DIR) -type f -name "*.pal")
+ICON_KEYS := dragon zombie fiend pyro sea-serpent rock machine fish dinosaur \
+             insect beast beast-warrior plant aqua warrior winged-beast fairy \
+             spellcaster thunder reptile
 CARD_JSON    := $(DATA_DIR)/card.json
 GENERATED_ASM_DIR := tmp/generated
 CARD_NAMES_S := $(GENERATED_ASM_DIR)/card_names.S
@@ -59,8 +61,6 @@ SHOP_JSON       := $(DATA_DIR)/shop.json
 SHOP_STRINGS_S  := $(GENERATED_ASM_DIR)/shop_strings.S
 PACK_DATA_S     := $(GENERATED_ASM_DIR)/pack_data.S
 
-4BPP_FILES := $(patsubst $(PNG_DIR)/%.png, $(PNG_DIR)/%.4bpp, $(PNG_FILES))
-GBAPAL_FILES := $(patsubst $(PNG_DIR)/%.png, $(PNG_DIR)/%.gbapal, $(PNG_FILES))
 PREPROCESSED_DIR := tmp/preprocessed
 PREPROCESSED_ASM_DIR := $(PREPROCESSED_DIR)/asm
 PREPROCESSED_ASM_FILES := $(filter %.S, $(patsubst $(ASM_DIR)/%, $(PREPROCESSED_ASM_DIR)/%, $(ASM_FILES)))
@@ -101,11 +101,18 @@ $(SNIPPET_OUT_DIR)/%.c.s: $(SNIPPET_SRC_DIR)/%.c tools/c_snippet.py
 	@mkdir -p $(dir $@)
 	python3 tools/c_snippet.py $< $@
 
-$(PNG_DIR)/%.4bpp $(PNG_DIR)/%.gbapal: $(PNG_DIR)/%.png $(PNG_DIR)/%.bitcorr
-	$(PNGTOBIN) $< $(word 2,$^) $(PNG_DIR)/$*.4bpp $(PNG_DIR)/$*.gbapal
+# Icon graphics are extracted from the ROM (tiles/palettes/bitcorr masks
+# land in src/png/icons/, gitignored). See tools/export_icons.py.
+$(STAMP_DIR)/export_icons.stamp: tools/export_icons.py $(ORIG_ROM)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/export_icons.py
+	@touch $@
 
-# $(GBAPAL_FILES): $(PAL_FILES)
-# 	$(GFX) $< $@
+ICON_ASSETS := $(foreach key,$(ICON_KEYS),$(PNG_DIR)/icons/$(key).4bpp \
+                $(PNG_DIR)/icons/$(key).gbapal $(PNG_DIR)/icons/$(key).bitcorr)
+
+$(ICON_ASSETS): $(STAMP_DIR)/export_icons.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 
 .PHONY: all clean verify reassemble disassemble diff-generated check-tools
@@ -132,7 +139,6 @@ reassemble: $(OUT_ROM)
 # several targets runs once per target (racing under -j), and gives outputs
 # that only exist as recipe side effects (e.g. ai_groups_post.S) a real
 # dependency chain.
-STAMP_DIR := tmp/stamps
 
 # Extracted data: card.json is produced by export_cards.py from the ROM
 # and gitignored. If present it is used as-is (rom-hack edits survive);
@@ -200,7 +206,7 @@ $(STAMP_DIR)/format_ai_groups.stamp: $(wildcard $(DATA_DIR)/ai_groups/*.jsonc) $
 $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S): $(STAMP_DIR)/format_ai_groups.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(4BPP_FILES) $(GBAPAL_FILES) $(LINKER_SCRIPT)
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(PNG_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
 	$(OBJCOPY) -O binary tmp/temp.elf $@
