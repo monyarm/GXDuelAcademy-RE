@@ -100,7 +100,7 @@ $(PNG_DIR)/%.4bpp $(PNG_DIR)/%.gbapal: $(PNG_DIR)/%.png $(PNG_DIR)/%.bitcorr
 .PHONY: all clean verify reassemble disassemble diff-generated
 
 diff-generated:
-	@python3 tools/check_generated.py tmp/baseline/generated
+	@python3 tools/check_generated.py .baseline/generated
 
 all: verify
 
@@ -113,30 +113,58 @@ $(DISASM_ASM): $(ORIG_ROM)
 
 reassemble: $(OUT_ROM)
 
-$(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S): $(CARD_JSON) $(FORMAT_CARDS)
-	@mkdir -p $(GENERATED_ASM_DIR)
-	python3 $(FORMAT_CARDS)
+# Multi-output generators run once per stamp; every real output depends on
+# the stamp. This avoids the classic make pitfall where a recipe listed with
+# several targets runs once per target (racing under -j), and gives outputs
+# that only exist as recipe side effects (e.g. ai_groups_post.S) a real
+# dependency chain.
+STAMP_DIR := tmp/stamps
 
-$(SHOP_STRINGS_S) $(PACK_DATA_S): $(SHOP_JSON) $(FORMAT_SHOP) $(CARD_JSON)
-	@mkdir -p $(GENERATED_ASM_DIR)
+$(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS)
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
+	python3 $(FORMAT_CARDS)
+	@touch $@
+
+$(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S): $(STAMP_DIR)/format_cards.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
+$(STAMP_DIR)/format_shop.stamp: $(SHOP_JSON) $(FORMAT_SHOP) $(CARD_JSON) $(STAMP_DIR)/format_cards.stamp
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_SHOP)
+	@touch $@
+
+$(SHOP_STRINGS_S) $(PACK_DATA_S): $(STAMP_DIR)/format_shop.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
 ROSTER_FILES := $(ROSTER_NAMES_S) $(ROSTER_TABLES_S)
 
-$(UNION_PARTNERS_S): $(UNIONS_JSON) $(CARD_JSON) $(FORMAT_UNIONS)
+$(STAMP_DIR)/format_characters.stamp: $(CHARACTERS_JSON) $(FORMAT_CHARACTERS)
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
+	python3 $(FORMAT_CHARACTERS)
+	@touch $@
+
+$(ROSTER_FILES): $(STAMP_DIR)/format_characters.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
+$(UNION_PARTNERS_S): $(UNIONS_JSON) $(CARD_JSON) $(FORMAT_UNIONS) $(STAMP_DIR)/format_cards.stamp
 	@mkdir -p $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_UNIONS)
 
-$(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S): $(CHAR_DECKS_YDK) $(GEN_DECKS_YDK) $(STORY_DECKS_YDK) $(EVENT_IDS_JSONC) $(CARD_JSON) $(FORMAT_DECKS)
-	@mkdir -p $(GENERATED_ASM_DIR)
+$(STAMP_DIR)/format_decks.stamp: $(CHAR_DECKS_YDK) $(GEN_DECKS_YDK) $(STORY_DECKS_YDK) $(EVENT_IDS_JSONC) $(CARD_JSON) $(ROSTER_JSON_PATH) $(FORMAT_DECKS) $(STAMP_DIR)/format_cards.stamp
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_DECKS)
+	@touch $@
 
-$(AI_GROUPS_PRE_S): $(wildcard $(DATA_DIR)/ai_groups/*.jsonc) $(CARD_JSON) tools/format_ai_groups.py
-	@mkdir -p $(GENERATED_ASM_DIR)
+$(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S): $(STAMP_DIR)/format_decks.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
+$(STAMP_DIR)/format_ai_groups.stamp: $(wildcard $(DATA_DIR)/ai_groups/*.jsonc) $(CARD_JSON) tools/format_ai_groups.py $(STAMP_DIR)/format_cards.stamp
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_ai_groups.py
+	@touch $@
 
-$(ROSTER_FILES): $(CHARACTERS_JSON) $(FORMAT_CHARACTERS)
-	@mkdir -p $(GENERATED_ASM_DIR)
-	python3 $(FORMAT_CHARACTERS)
+$(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S): $(STAMP_DIR)/format_ai_groups.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(4BPP_FILES) $(GBAPAL_FILES) $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(PNG_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o

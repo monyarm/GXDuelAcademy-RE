@@ -27,3 +27,4 @@ tools/__pycache__
 .codegraph/
 RE/PreviousGames/ref_roms/
 RE/PreviousGames/repos/
+.baseline/
