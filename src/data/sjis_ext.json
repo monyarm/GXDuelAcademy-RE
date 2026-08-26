@@ -1,8 +1,8 @@
 {
   "//": "SJIS user-defined glyphs (lead bytes F0-F2) used by EN text pools. Evidence and open questions in RE/research/sjis_extensions.md. Keys are the byte pair as uppercase hex. 'status': confirmed | guessed | unidentified.",
   "F0AE": {"name": "effect_separator", "desc": "separator between alternative effect sentences", "count_en_desc": 14, "status": "guessed"},
-  "F080": {"name": "alpha", "desc": "user-reported α rendering; context reads like an effect separator", "count_en_desc": 1, "status": "guessed"},
+  "F080": {"name": "separator_2", "desc": "same sentence-separator context as F0AE; glyph unknown (earlier alpha guess belonged to F2A4)", "count_en_desc": 1, "status": "unidentified"},
   "F09D": {"name": "plus", "desc": "between fusion material names, likely ＋", "count_en_desc": 2, "status": "guessed"},
-  "F2A4": {"name": "alpha_suffix", "desc": "suffix on the card name 'Kuwagata', likely a Greek letter", "count_en_name": 1, "count_en_desc": 1, "status": "guessed"},
+  "F2A4": {"name": "alpha_suffix", "desc": "α appended to the card name 'Kuwagata'; confirmed visually", "status": "confirmed"},
   "F0F3": {"name": "or", "desc": "mid-sentence in 'when you… opponent Sets', likely 'or'", "count_en_desc": 1, "status": "guessed"}
 }

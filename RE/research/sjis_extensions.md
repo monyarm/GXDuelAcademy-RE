@@ -20,9 +20,9 @@ Encoding: printable ASCII plus exactly **5 distinct** user codes:
 | Code    | Count | Context (evidence) |
 |---------|-------|--------------------|
 | `F0 AE` | 14    | Between alternative effects: "…following effects:[F0 AE]Select 1 card…" — separator/bullet between effect options. |
-| `F0 80` | 1     | "…by 500 points.[F0 80]When this card is sent…" — same separator pattern. User report: renders as α. Reconcile visually. |
+| `F0 80` | 1     | "…by 500 points.[F0 80]When this card is sent…" — same separator pattern. Glyph unknown (the earlier "α" report turned out to be F2 A4). |
 | `F0 9D` | 2     | Between fusion materials: "@5"Bottom Dweller"@7[F0 9D]@5"Tongyo"@7" — likely "＋"/"+" glyph. |
-| `F2 A4` | 1     | Name suffix: "Kuwagata [F2 A4]" (name + description) — Greek letter (α?) appended to a card name. |
+| `F2 A4` | 1     | Name suffix: "Kuwagata [F2 A4]" (name + description) — **α, confirmed visually**. |
 | `F0 F3` | 1     | Mid-sentence: "…when you[F0 F3] opponent Sets…" — likely "or" ligature. |
 
 No other reconstructed text region (shop strings, system/UI strings,
@@ -59,8 +59,8 @@ two text encodings coexist in the game.)
 
 ## Verification checklist (emulator)
 
+- [x] `F2 A4`: α after "Kuwagata" — confirmed.
 - [ ] `F0 AE`: confirm bullet/separator rendering in a multi-effect card.
-- [ ] `F0 80`: confirm user-reported α (or separator?) rendering.
+- [ ] `F0 80`: identify glyph (separator context; not α).
 - [ ] `F0 9D`: confirm "＋" rendering in Bottom Dweller fusion text.
-- [ ] `F2 A4`: confirm letter shown after "Kuwagata".
 - [ ] `F0 F3`: confirm "or" rendering in "when you or your opponent…".
