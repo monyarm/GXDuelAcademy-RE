@@ -36,4 +36,4 @@ and the proposed migration.
 - Fusion recipe display strings before the bios (`%c4426＋…`) — recipe data.
 - Deck descriptor rows / story decks — already keyed off roster slugs by
   filename convention (`format_decks.py`), no duplicated strings.
-- Attribute/type strings near the bios — covered by types.json work.
+- Attribute/type strings near the bios — covered by the extracted type-CSV registries.

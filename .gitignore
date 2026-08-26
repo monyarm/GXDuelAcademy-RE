@@ -33,3 +33,7 @@ RE/PreviousGames/repos/
 /src/png/icons/*.png
 /src/png/icons/*.gbapal
 /src/png/icons/*.bitcorr
+/src/data/races.csv
+/src/data/attributes.csv
+/src/data/categories.csv
+/src/data/spelltrap_subtypes.csv

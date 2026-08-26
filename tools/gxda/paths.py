@@ -15,7 +15,9 @@ CARD_JSON = os.path.join(DATA_DIR, 'card.json')
 CHARACTERS_JSON = os.path.join(DATA_DIR, 'characters.json')
 SHOP_JSON = os.path.join(DATA_DIR, 'shop.json')
 UNIONS_JSON = os.path.join(DATA_DIR, 'unions.json')
-TYPES_JSON = os.path.join(DATA_DIR, 'types.json')
+TYPES_JSON = os.path.join(DATA_DIR, 'races.csv')  # legacy pointer; see gxda.types
+TYPE_CSVS = ('races.csv', 'attributes.csv', 'categories.csv',
+             'spelltrap_subtypes.csv')
 SJIS_EXT_JSON = os.path.join(DATA_DIR, 'sjis_ext.json')
 DECKS_DIR = os.path.join(DATA_DIR, 'decks')
 

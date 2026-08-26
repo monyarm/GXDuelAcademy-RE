@@ -1,87 +1,117 @@
-"""Monster-type registry access (src/data/types.json).
+"""Type registries (src/data/*.csv): races, attributes, categories,
+spell/trap subtypes.
 
-Single source for race/attribute/category/subtype codes and display
-names — used by card stat packing/unpacking and icon extraction.
+Each CSV is the single source for its packed-word codes, file keys
+(icon names / label slugs), and display names. Consumers:
+  - format_types.py  -> icon block + name-string runs + .equates
+  - export_icons.py  -> which icons to extract/insert, in order
+  - format_cards.py / export_cards.py -> stat word packing/unpacking
+
+CSV rules: header row required; '#' lines are comments; blank 'code'
+means the entry has no packed-word code yet (e.g. Divine Beast-Type);
+blank 'icon' means no icon art exists.
 """
 
-import json
+import csv
+import os
 
 from gxda import paths
 
 
-def load() -> dict:
-    with open(paths.TYPES_JSON, encoding='utf-8') as f:
-        return json.load(f)
-
-
-def _index(entries, by):
-    return {e[by]: e for e in entries if e['code'] is not None}
-
-
 class Types:
     def __init__(self):
-        self.data = load()
-        self.races = self.data['races']
-        self.special_races = self.data['special_races']
+        self.races = _read('races.csv')          # incl. special races
+        self.attributes = _read('attributes.csv')
+        self.categories = _read('categories.csv')
+        self.subtypes = _read('spelltrap_subtypes.csv')
 
+    # -- lookups by name -------------------------------------------------
     def code_by_name(self, name: str) -> int:
         """Packed-word race code for a race/type display name."""
-        for e in self.races + self.special_races:
-            if e.get('en') == name and e['code'] is not None:
-                return e['code']
-        raise KeyError(name)
+        return _code(_by_en(self.races, name))
 
     def attr_code(self, name: str) -> int:
-        up = name.upper()
-        for e in self.data['attributes']:
-            if e['en'].upper() == up:
-                return e['code']
-        raise KeyError(name)
+        return _code(_by_en(self.attributes, name, fold=True))
 
     def category_code(self, name: str) -> int:
-        for e in self.data['monster_categories']:
-            if e['en'] == name:
-                return e['code']
-        raise KeyError(name)
+        return _code(_by_en(self.categories, name))
 
     def subtype_code(self, name: str) -> int:
-        for e in self.data['spelltrap_subtypes']:
-            if e['en'] == name:
-                return e['code']
-        raise KeyError(name)
-
-    def race_by_code(self, code: int) -> dict:
-        for e in self.races + self.special_races:
-            if e['code'] == code:
-                return e
-        raise KeyError(code)
-
-    def attr_name(self, code: int) -> str:
-        for e in self.data['attributes']:
-            if e['code'] == code:
-                return e['en']
-        raise KeyError(code)
-
-    def category_name(self, code: int) -> str:
-        for e in self.data['monster_categories']:
-            if e['code'] == code:
-                return e['en']
-        raise KeyError(code)
-
-    def subtype_name(self, code: int) -> str:
-        for e in self.data['spelltrap_subtypes']:
-            if e['code'] == code:
-                return e['en']
-        raise KeyError(code)
+        return _code(_by_en(self.subtypes, name))
 
     def st_code(self, key: str) -> int:
-        """Race-field code for 'spell' / 'trap' from special_races."""
-        for e in self.special_races:
-            if e['key'] == key and e['code'] is not None:
-                return e['code']
-        raise KeyError(key)
+        """Race-field code for 'spell' / 'trap'."""
+        return _code(_by_key(self.races, key))
+
+    # -- lookups by code -------------------------------------------------
+    def race_by_code(self, code: int) -> dict:
+        return _by_code(self.races, code)
+
+    def attr_name(self, code: int) -> str:
+        return _by_code(self.attributes, code)['en']
+
+    def category_name(self, code: int) -> str:
+        return _by_code(self.categories, code)['en']
+
+    def subtype_name(self, code: int) -> str:
+        return _by_code(self.subtypes, code)['en']
+
+    # -- convenience -------------------------------------------------------
+    def icon_races(self) -> list:
+        """Race rows that have icon art, in registry order."""
+        return [r for r in self.races if r['icon']]
+
+    def coded_races(self) -> list:
+        """Race rows with a packed-word code, in registry order."""
+        return [r for r in self.races if r['code'] is not None]
 
 
 def race_keys() -> list:
     """Icon/file keys in registry order (drives extraction & insertion)."""
-    return [e['key'] for e in load()['races']]
+    return [r['key'] for r in Types().icon_races()]
+
+
+# -- helpers ---------------------------------------------------------------
+
+def _read(name: str) -> list:
+    path = os.path.join(paths.DATA_DIR, name)
+    rows = []
+    with open(path, encoding='utf-8', newline='') as f:
+        lines = (l for l in f if not l.lstrip().startswith('#'))
+        for row in csv.DictReader(lines):
+            row['code'] = int(row['code']) if row.get('code') else None
+            row['icon'] = (row.get('icon') or '').strip()
+            rows.append(row)
+    keys = rows[0].keys()
+    assert 'code' in keys and 'key' in keys and 'en' in keys, path
+    return rows
+
+
+def _by_en(rows, en: str, fold: bool = False) -> dict:
+    for r in rows:
+        a, b = (r['en'], en)
+        if fold:
+            a, b = a.upper(), b.upper()
+        if a == b:
+            return r
+    raise KeyError(en)
+
+
+def _by_key(rows, key: str) -> dict:
+    for r in rows:
+        if r['key'] == key:
+            return r
+    raise KeyError(key)
+
+
+def _by_code(rows, code: int) -> dict:
+    for r in rows:
+        if r['code'] == code:
+            return r
+    raise KeyError(code)
+
+
+def _code(row: dict) -> int:
+    if row['code'] is None:
+        raise KeyError(f"{row['key']}: no packed-word code")
+    return row['code']

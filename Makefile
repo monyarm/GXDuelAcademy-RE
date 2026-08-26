@@ -103,7 +103,18 @@ $(SNIPPET_OUT_DIR)/%.c.s: $(SNIPPET_SRC_DIR)/%.c tools/c_snippet.py
 
 # Icon graphics are extracted from the ROM (tiles/palettes/bitcorr masks
 # land in src/png/icons/, gitignored). See tools/export_icons.py.
-$(STAMP_DIR)/export_icons.stamp: tools/export_icons.py $(TYPES_JSON) $(ORIG_ROM)
+TYPES_CSVS := $(DATA_DIR)/races.csv $(DATA_DIR)/attributes.csv \
+              $(DATA_DIR)/categories.csv $(DATA_DIR)/spelltrap_subtypes.csv
+
+$(STAMP_DIR)/export_type_names.stamp: tools/export_type_names.py $(ORIG_ROM)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/export_type_names.py
+	@touch $@
+
+$(TYPES_CSVS): $(STAMP_DIR)/export_type_names.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
+$(STAMP_DIR)/export_icons.stamp: tools/export_icons.py $(DATA_DIR)/races.csv $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_icons.py
 	@touch $@
@@ -144,7 +155,7 @@ reassemble: $(OUT_ROM)
 # and gitignored. If present it is used as-is (rom-hack edits survive);
 # on a fresh clone the exporter creates it once. Re-run the exporter
 # explicitly to reset to vanilla ROM content.
-$(STAMP_DIR)/export_cards.stamp: tools/export_cards.py $(TYPES_JSON) $(ORIG_ROM)
+$(STAMP_DIR)/export_cards.stamp: tools/export_cards.py $(TYPES_CSVS) $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_cards.py
 	@touch $@
@@ -152,18 +163,19 @@ $(STAMP_DIR)/export_cards.stamp: tools/export_cards.py $(TYPES_JSON) $(ORIG_ROM)
 $(CARD_JSON): $(STAMP_DIR)/export_cards.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_types.stamp: $(TYPES_JSON) tools/format_types.py
+$(STAMP_DIR)/format_types.stamp: $(TYPES_CSVS) tools/format_types.py
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_types.py
 	@touch $@
 
-TYPES_S := $(GENERATED_ASM_DIR)/types_icons.S $(GENERATED_ASM_DIR)/types_race_names.S
+TYPES_S := $(GENERATED_ASM_DIR)/types_icons.S $(GENERATED_ASM_DIR)/types_race_names.S \
+           $(GENERATED_ASM_DIR)/types_attr_names.S $(GENERATED_ASM_DIR)/types_subtype_names.S
 TYPES_INC := $(GENERATED_ASM_DIR)/types.inc
 
 $(TYPES_S) $(TYPES_INC): $(STAMP_DIR)/format_types.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS) $(TYPES_JSON)
+$(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS) $(TYPES_CSVS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_CARDS)
 	@touch $@

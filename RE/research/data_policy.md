@@ -33,7 +33,7 @@ Rationale:
 | Card names/descriptions/passcodes/ordinals/stats | extracted | *(nothing)* | `src/data/card.json` ← `export_cards.py` |
 | Booster-pack blob incl. pack names/descriptions | extracted | *(nothing)* | `src/data/shop.json` ← `export_shop.py` |
 | Monster-type icons (tiles/palettes/PNG/bitcorr) | extracted | *(nothing)* | `src/png/icons/*` ← ROM slices + bintopng |
-| Type/attribute/category code registry | tracked | `src/data/types.json` | — |
+| Type registries (races/attributes/categories/subtypes) | extracted | *(nothing)* | `src/data/*.csv` ← `export_type_names.py` |
 | SJIS user-glyph table | tracked | `src/data/sjis_ext.json` | — |
 | Roster names/bios | tracked | `src/data/characters.json` | — |
 | CPU decks / pools / story decks | tracked | `src/data/decks/*.ydk` | — |
