@@ -262,14 +262,15 @@ The graphics pipeline keeps its existing formats (4bpp tiles, GBAPAL, PNG, and t
 - Un-commit: `src/png/icons/*.{png,gbapal,bitcorr}` (regenerable from the ROM at any time; add to `.gitignore`).
 - Keep unchanged: `bintopng.nim`, `pngtobin.nim`, `roundtrip_check.py`, `round_robin_gfx.sh` — they remain the view/authoring loop, now fed by extraction instead of committed files.
 
-**Why `.bitcorr` stays:** the PNG round-trip cannot represent the palette-byte MSBs the game actually stores; the mask captures that lossy edge and `pngtobin` reapplies it. That machinery is untouched — extraction just replaces where the pristine binaries come from.
+**Why `.bitcorr` stays (as an output, not an input):** the PNG round-trip cannot represent the palette-byte MSBs the game actually stores; the mask captures that lossy edge so `pngtobin` can reapply it on re-encode. Since `bintopng.nim`/`gencorrection.py` already *derive* the mask by comparing real bytes against the round-trip result, the mask too is generated from ROM bytes at extraction time — nothing about it is authored or committed.
 
 - [ ] **Step 1:** Pin the icon region offsets (Ghidra + current main.S arithmetic); record in `types.json` per entry: `"icon": {"tile_off": "0x...", "pal_off": "0x..."}`.
-- [ ] **Step 2:** Write `export_icons.py`; assert each extracted binary matches what the current committed-PNG pipeline produces (one-time proof):
+- [ ] **Step 2:** Write `export_icons.py`: slice tile + palette binaries from ROM, then run the existing `bintopng.nim` path to produce `<key>.png`, `<key>.gbapal`, `<key>.bitcorr` (all ignored, all derived from ROM). Prove equivalence against the current committed assets:
   ```bash
   cmp extract/icons/dragon.bin src/png/icons/dragon.4bpp   # naming TBD at implementation
+  cmp extract/icons/dragon.bitcorr src/png/icons/dragon.bitcorr
   ```
-  (If the old derivatives differ from ROM bytes, stop and investigate — identity would break.)
+  (If the old derivatives differ from ROM-derived ones, stop and investigate — identity would break.)
 - [ ] **Step 3:** Prove the editing loop survives: regenerate PNG from the extract via `bintopng.nim`, re-encode via `pngtobin.nim`, confirm byte-identical back to the extract (`roundtrip_check.py`).
 - [ ] **Step 4:** Switch `main.S`/Makefile to extracted blobs; `make verify` must pass.
 - [ ] **Step 5:** `git rm --cached` the committed icon assets; add them to `.gitignore`; document "how to view/edit icons" in AGENTS.md (run `export_icons.py`, edit PNG, `pngtobin.nim`, diff against extract).

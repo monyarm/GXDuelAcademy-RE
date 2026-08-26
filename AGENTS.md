@@ -24,6 +24,7 @@
 
 ## Generated Data
 
+- Data classification policy: bytes reproducible from `original.gba` alone are never committed; they are extracted at build time into ignored `extract/`. See `RE/research/data_policy.md` before adding new data files.
 - Edit `src/data/card.json` and `src/data/shop.json`, not generated assembly. Make rules regenerate `tmp/generated/card_names.S`, `card_descriptions.S`, and `shop_strings.S` through `tools/format_cards.py` and `tools/format_shop.py`.
 - Card data emits assembly string/offset tables; shop strings are converted to explicit Shift-JIS bytes. Literal `\\xNN` escapes in shop data represent raw bytes.
 - `tmp/`, `rebuilt.gba`, and other build artifacts are ignored. Do not add generated output unless the task explicitly requires it.
