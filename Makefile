@@ -32,6 +32,7 @@ PNG_FILES := $(shell find $(PNG_DIR) -type f -name "*.png")
 ICON_KEYS := dragon zombie fiend pyro sea-serpent rock machine fish dinosaur \
              insect beast beast-warrior plant aqua warrior winged-beast fairy \
              spellcaster thunder reptile
+CARD_ART_S := $(GENERATED_ASM_DIR)/card_palettes.S $(GENERATED_ASM_DIR)/card_bitmaps.S
 CARD_JSON    := $(DATA_DIR)/card.json
 GENERATED_ASM_DIR := tmp/generated
 CARD_NAMES_S := $(GENERATED_ASM_DIR)/card_names.S
@@ -101,8 +102,11 @@ $(SNIPPET_OUT_DIR)/%.c.s: $(SNIPPET_SRC_DIR)/%.c tools/c_snippet.py
 	@mkdir -p $(dir $@)
 	python3 tools/c_snippet.py $< $@
 
-# Icon graphics are extracted from the ROM (tiles/palettes/bitcorr masks
-# land in src/png/icons/, gitignored). See tools/export_icons.py.
+# Icon graphics are extracted from the ROM (PNGs/bitcorr masks land in
+# src/png/icons/, gitignored). See tools/export_icons.py.
+#
+# Card artwork is likewise extracted into src/png/cards/ (gitignored).
+# See tools/export_card_art.py.
 TYPES_CSVS := $(DATA_DIR)/races.csv $(DATA_DIR)/attributes.csv \
               $(DATA_DIR)/categories.csv $(DATA_DIR)/spelltrap_subtypes.csv \
               $(DATA_DIR)/races_obsolete.csv
@@ -120,11 +124,47 @@ $(STAMP_DIR)/export_icons.stamp: tools/export_icons.py $(DATA_DIR)/races.csv $(O
 	python3 tools/export_icons.py
 	@touch $@
 
-ICON_ASSETS := $(foreach key,$(ICON_KEYS),$(PNG_DIR)/icons/$(key).4bpp \
-                $(PNG_DIR)/icons/$(key).gbapal $(PNG_DIR)/icons/$(key).bitcorr)
+ICON_ASSETS := $(foreach key,$(ICON_KEYS),$(PNG_DIR)/icons/$(key).png \
+                $(PNG_DIR)/icons/$(key).bitcorr)
 
 $(ICON_ASSETS): $(STAMP_DIR)/export_icons.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
+# Card artwork: extracted PNG/bitcorr pairs named after the zero-padded
+# card passwords (see tools/export_card_art.py).  Stems come from
+# card.json; on a fresh clone the bootstrap branch below seeds them.
+ifneq ($(wildcard $(CARD_JSON)),)
+CARD_ART_STEMS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import cards as c; print(" ".join(c.art_file_stems(c.load())))')
+endif
+
+$(STAMP_DIR)/export_card_art.stamp: tools/export_card_art.py $(CARD_JSON) $(ORIG_ROM)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/export_card_art.py
+	@touch $@
+
+CARD_ART_ASSETS := $(foreach stem,$(CARD_ART_STEMS),$(PNG_DIR)/cards/$(stem).png \
+                    $(PNG_DIR)/cards/$(stem).bitcorr)
+
+$(CARD_ART_ASSETS): $(STAMP_DIR)/export_card_art.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
+# Assembler-ready raw bins are derived per image by pngtobin, which
+# replays the .bitcorr MSB mask onto the palette.  Grouped-target
+# pattern rules: editing one PNG refreshes exactly its own bin pair;
+# nothing else is reconverted.  Icons are 16x16 4bpp, card art 80x80
+# 8bpp.  Delete a bin pair (or touch its PNG) to refresh it.
+$(PNG_DIR)/icons/%.4bpp $(PNG_DIR)/icons/%.gbapal &: \
+		$(PNG_DIR)/icons/%.png $(PNG_DIR)/icons/%.bitcorr tools/pngtobin
+	tools/pngtobin $< 4 16
+
+$(PNG_DIR)/cards/%.8bpp $(PNG_DIR)/cards/%.gbapal &: \
+		$(PNG_DIR)/cards/%.png $(PNG_DIR)/cards/%.bitcorr tools/pngtobin
+	tools/pngtobin $< 8 64
+
+ICON_BINS := $(foreach key,$(ICON_KEYS),$(PNG_DIR)/icons/$(key).4bpp \
+              $(PNG_DIR)/icons/$(key).gbapal)
+CARD_ART_BINS := $(foreach stem,$(CARD_ART_STEMS),$(PNG_DIR)/cards/$(stem).8bpp \
+                  $(PNG_DIR)/cards/$(stem).gbapal)
 
 
 .PHONY: all clean verify reassemble disassemble diff-generated check-tools
@@ -135,7 +175,21 @@ check-tools:
 diff-generated:
 	@python3 tools/check_generated.py .baseline/generated
 
+# Fresh clone: card.json (and with it the card-art stems) does not
+# exist when this makefile is parsed, so the per-image rules cannot be
+# listed yet.  Seed the data/art once, then re-execute make, which now
+# sees the full dependency graph.  Every later invocation takes the
+# normal path.
+ifeq ($(strip $(CARD_ART_STEMS)),)
+all: bootstrap-cards
+
+bootstrap-cards:
+	@echo '== First run: seeding card.json + card art =='
+	@$(MAKE) $(MAKEFLAGS) $(STAMP_DIR)/export_card_art.stamp
+	@$(MAKE) $(MAKEFLAGS) all
+else
 all: verify
+endif
 
 .DEFAULT_GOAL := all
 
@@ -183,8 +237,12 @@ $(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS) $(TYPES_CSVS)
 	python3 $(FORMAT_CARDS)
 	@touch $@
 
-$(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S): $(STAMP_DIR)/format_cards.stamp
+$(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S): $(STAMP_DIR)/format_cards.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
+# The generated art .S files incbin the derived card-art bins; make
+# sure those exist (and are current) before assembling.
+$(CARD_ART_S): $(CARD_ART_BINS)
 
 $(STAMP_DIR)/export_shop.stamp: tools/export_shop.py $(ORIG_ROM) $(CARD_JSON)
 	@mkdir -p $(STAMP_DIR)
@@ -232,7 +290,7 @@ $(STAMP_DIR)/format_ai_groups.stamp: $(wildcard $(DATA_DIR)/ai_groups/*.jsonc) $
 $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S): $(STAMP_DIR)/format_ai_groups.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(TYPES_S) $(TYPES_INC) $(LINKER_SCRIPT)
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(TYPES_S) $(TYPES_INC) $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(PNG_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
 	$(OBJCOPY) -O binary tmp/temp.elf $@

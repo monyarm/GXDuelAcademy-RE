@@ -24,7 +24,7 @@
 
 ## Generated Data
 
-- Data classification policy: bytes reproducible from `original.gba` alone are never committed; they are extracted at build time into gitignored files at their natural `src/data` / `src/png` paths (see `RE/research/data_policy.md`). Extracted today: `card.json`, `shop.json`, type registries (`races.csv`, `attributes.csv`, `categories.csv`, `spelltrap_subtypes.csv`), icon tiles/palettes/bitcorr. Once byte-identity no longer matters, these are ordinary editable files for rom hacks; re-run the exporter for a vanilla reset — `make` never overwrites existing ones.
+- Data classification policy: bytes reproducible from `original.gba` alone are never committed; they are extracted at build time into gitignored files at their natural `src/data` / `src/png` paths (see `RE/research/data_policy.md`). Extracted today: `card.json`, `shop.json`, type registries (`races.csv`, `attributes.csv`, `categories.csv`, `spelltrap_subtypes.csv`), icon PNGs/bitcorr, card-artwork PNGs/bitcorr. Once byte-identity no longer matters, these are ordinary editable files for rom hacks; re-run the exporter for a vanilla reset — `make` never overwrites existing ones.
 - Edit `src/data/card.json` and `src/data/shop.json`, not generated assembly. Make rules regenerate `tmp/generated/card_names.S`, `card_descriptions.S`, and `shop_strings.S` through `tools/format_cards.py` and `tools/format_shop.py`.
 - Type codes, display names, and icons come from the extracted CSVs via `gxda.types`; `tools/format_types.py` generates the icon blocks, race/attribute/subtype name runs, and assembler equates from them.
 - SJIS user-defined glyphs (`F0–F2` pairs) must be registered in `src/data/sjis_ext.json`; text tooling accepts `{{name}}` tokens and hard-fails on unknown pairs. See `RE/research/sjis_extensions.md`.
@@ -32,8 +32,10 @@
 
 ## Graphics
 
-- Icon tiles/palettes/bitcorr masks are extracted from `original.gba` by `tools/export_icons.py` into gitignored `src/png/icons/`; the build generates them on demand and never overwrites existing files.
-- To edit icons: run `tools/export_icons.py --png` to render viewable PNGs (via compiled `tools/bintopng`), edit, then re-encode with `tools/pngtobin.nim`, which reapplies the `.bitcorr` mask to palette-byte MSBs.
+- Extracted graphics are stored as PNG + `.bitcorr` mask (MSB of every palette byte, replayed by `tools/pngtobin`); assembler-ready raw bins (`.4bpp`/`.8bpp` + `.gbapal`) are derived per image by grouped-target Makefile pattern rules, so editing one PNG reconverts only that image. Delete a bin pair to refresh it after editing.
+- Type icons: `tools/export_icons.py` extracts 20 icons (16x16 4bpp) from `original.gba` into gitignored `src/png/icons/`; never overwrites existing files (`--force` to redo, `--verify` to compare against the ROM).
+- Card artwork: `tools/export_card_art.py` extracts 1201 slots (80x80 8bpp; palettes at file `0x7AA24C`, bitmaps at `0x7CFACC`, dummy slot 0) into gitignored `src/png/cards/<password>.png`, named after the zero-padded card passwords from `card.json`; same never-overwrite/`--force`/`--verify` semantics. The generated `card_palettes.S`/`card_bitmaps.S` incbin the derived bins in ROM order with no alignment between entries. A fresh clone needs one bootstrap `make` run before the card-art dependency graph is visible.
+- `tools/bintopng.nim <bin> <width> [bpp]` renders PNGs (padding the palette to full depth so out-of-range indices survive); `tools/pngtobin.nim <png> [bpp] [palSize]` re-encodes and reapplies `.bitcorr`. Both disable nimPNG's auto color conversion — do not reintroduce it or round-trips stop being byte-exact.
 - For a focused lossless check, run `python3 tools/roundtrip_check.py <path-to-bin-or-4bpp> <width>`; the input needs a matching `.gbapal` and optional `.bitcorr`.
 - `tools/round_robin_gfx.sh <directory> <width>` performs the same conversion loop over `.bin` files; verify the resulting binaries before using them in a rebuild.
 

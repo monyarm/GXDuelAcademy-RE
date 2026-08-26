@@ -3,6 +3,7 @@
 rom.s
 tmp
 *.4bpp
+*.8bpp
 src/data/bin
 tools/bytetoascii
 tools/pngtobin
@@ -38,3 +39,6 @@ RE/PreviousGames/repos/
 /src/data/categories.csv
 /src/data/spelltrap_subtypes.csv
 /src/data/races_obsolete.csv
+/src/png/cards/*.png
+/src/png/cards/*.gbapal
+/src/png/cards/*.bitcorr

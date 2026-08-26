@@ -3,6 +3,15 @@ import os
 import trick
 import strutils
 
+proc parseBpp(s: string): GfxBpp =
+  case s
+  of "2": gfx2bpp
+  of "4": gfx4bpp
+  of "8": gfx8bpp
+  else:
+    stderr.writeLine("unsupported bpp: " & s)
+    quit(1)
+
 proc applyBitmaskToEveryByte(inputOutputFile, bitmaskFile: string) =
   ## Applies bitmask to MSB of EVERY byte in input file
   var 
@@ -24,22 +33,38 @@ proc applyBitmaskToEveryByte(inputOutputFile, bitmaskFile: string) =
     inc(bitPos)
 
   writeFile(inputOutputFile, inputData)
+  
 when isMainModule:
-  let png = commandLineParams()[0];
-  let bin = commandLineParams()[0].replace(".png", ".4bpp");
-  let pal = commandLineParams()[0].replace(".png", ".gbapal");
-  let bitCorrection = commandLineParams()[0].replace(".png", ".bitcorr");
+  let png = commandLineParams()[0]
+  # Optional second argument: bit depth (default 4). The raw output
+  # extension follows the depth so both formats can live side by side.
+  let bppStr = if commandLineParams().len > 1: commandLineParams()[1] else: "4"
+  let bpp = parseBpp(bppStr)
+  # Optional third argument: number of palette entries to write.  The
+  # PNG may carry a padded palette (see bintopng.nim); the stored
+  # format keeps only the real entries (icons: 16, card art: 64).
+  let palSize = if commandLineParams().len > 2: parseInt(commandLineParams()[2]) else: 0
+  let binExt = if bpp == gfx8bpp: ".8bpp" else: ".4bpp"
+  let bin = png.replace(".png", binExt);
+  let pal = png.replace(".png", ".gbapal");
+  let bitCorrection = png.replace(".png", ".bitcorr");
 
   var conf = GfxInfo(
     pal: @[],   # initial palette
-    bpp: gfx4bpp,       # bit depth
+    bpp: bpp,           # bit depth
     layout: gfxTiles,   # arrange into 8x8 tiles
   )
-
   # do the conversion
   # `data` is now a string containing raw pixel data
   # `conf.pal` will be populated with all the colors in the image
   let data = pngToBin(png, conf, StrictGrowth)
+
+  # Trim (or pad) to the stored palette size before writing.
+  if palSize > 0:
+    while conf.pal.len < palSize:
+      conf.pal.add GfxColor(0)
+    if conf.pal.len > palSize:
+      conf.pal = conf.pal[0 ..< palSize]
 
   # output to files
   writeFile(bin, data)

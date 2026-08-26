@@ -20,7 +20,7 @@ constant, then cards 1..1200).
 import json
 import os
 
-from gxda import paths, types as _types
+from gxda import cards as _cards, paths, types as _types
 from gxda.slug import unique_slugs
 from gxda.textcodec import gas_asciz
 
@@ -30,6 +30,8 @@ DESCS_OUT  = paths.generated('card_descriptions.S')
 STATS_OUT  = paths.generated('card_stats.S')
 ORDINALS_OUT = paths.generated('card_ordinals.S')
 PASSWORD_KEYS_OUT = paths.generated('card_password_keys.S')
+CARD_PALETTES_OUT = paths.generated('card_palettes.S')
+CARD_BITMAPS_OUT = paths.generated('card_bitmaps.S')
 
 # Legacy banner text kept byte-identical on purpose (other generators
 # historically imported it); see tools/gxda.asmout.header for new code.
@@ -199,6 +201,25 @@ def write_descriptions(cards: list, path: str) -> None:
             f.write(f'    .word {slug} - card_descriptions\n')
 
 
+def write_card_art(cards: list, pal_path: str, bmp_path: str) -> None:
+    """Emit the hi-res card artwork incbin runs (palettes and bitmaps).
+
+    The ROM stores 1201 fixed-stride slots starting at file 0x7AA24C
+    (palettes) followed by the bitmaps at 0x7CFACC; slot 0 is a dummy.
+    The raw bins are derived from src/png/cards/<stem>.png by
+    tools/pngtobin (see tools/export_card_art.py).  No alignment
+    directives: the region must stay byte-contiguous.
+    """
+    stems = _cards.art_file_stems(cards)
+    for path, ext in ((pal_path, '.gbapal'), (bmp_path, '.8bpp')):
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(HEADER)
+            f.write(f'@ Card artwork {"palettes" if ext == ".gbapal" else "bitmaps"}; '
+                    f'bins derived from src/png/cards/<passcode>.png\n')
+            for stem in stems:
+                f.write(f'    .incbin "cards/{stem}{ext}"\n')
+
+
 def main() -> None:
     with open(CARD_JSON, 'r', encoding='utf-8') as f:
         cards = json.load(f)
@@ -212,11 +233,14 @@ def main() -> None:
     write_card_stats(cards, STATS_OUT)
     write_card_ordinals(cards, ORDINALS_OUT)
     write_card_password_keys(cards, PASSWORD_KEYS_OUT)
+    write_card_art(cards, CARD_PALETTES_OUT, CARD_BITMAPS_OUT)
     print(f'Generated {NAMES_OUT}')
     print(f'Generated {DESCS_OUT}')
     print(f'Generated {STATS_OUT}')
     print(f'Generated {ORDINALS_OUT}')
     print(f'Generated {PASSWORD_KEYS_OUT}')
+    print(f'Generated {CARD_PALETTES_OUT}')
+    print(f'Generated {CARD_BITMAPS_OUT}')
 
 
 if __name__ == '__main__':

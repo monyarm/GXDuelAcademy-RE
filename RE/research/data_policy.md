@@ -32,7 +32,8 @@ Rationale:
 |---|---|---|---|
 | Card names/descriptions/passcodes/ordinals/stats | extracted | *(nothing)* | `src/data/card.json` ← `export_cards.py` |
 | Booster-pack blob incl. pack names/descriptions | extracted | *(nothing)* | `src/data/shop.json` ← `export_shop.py` |
-| Monster-type icons (tiles/palettes/PNG/bitcorr) | extracted | *(nothing)* | `src/png/icons/*` ← ROM slices + bintopng |
+| Monster-type icons (PNG/bitcorr; raw bins derived at build time) | extracted | *(nothing)* | `src/png/icons/*` ← ROM slices + bintopng |
+| Card artwork, 1201 slots incl. dummy 0 (PNG/bitcorr; raw bins derived at build time) | extracted | *(nothing)* | `src/png/cards/<password>.png` ← palettes `0x7AA24C`, bitmaps `0x7CFACC` + bintopng |
 | Type registries (races/attributes/categories/subtypes) | extracted | *(nothing)* | `src/data/*.csv` ← `export_type_names.py` |
 | SJIS user-glyph table | tracked | `src/data/sjis_ext.json` | — |
 | Roster names/bios | tracked | `src/data/characters.json` | — |

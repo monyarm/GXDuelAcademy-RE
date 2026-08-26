@@ -37,3 +37,17 @@ def ordinal_token(key: str, pc_to_ord: dict) -> int:
         assert key.startswith('ORD:'), key
         o = int(key[4:])
     return o
+
+
+def art_file_stems(cards: list) -> list:
+    """File stems for extracted card artwork, in ROM array order.
+
+    The ROM stores 1201 fixed-stride artwork slots (palettes and
+    bitmaps); slot 0 is a dummy and slot i holds card.json[i-1].  Stems
+    are the zero-padded passcode; the dummy slot is '_dummy'.
+    """
+    stems = ['_dummy']
+    stems += [str(c['passcode']).zfill(8) for c in cards]
+    assert len(stems) == 1201, f'expected 1200 cards, got {len(cards)}'
+    assert len(set(stems)) == 1201, 'passcodes are not unique'
+    return stems
