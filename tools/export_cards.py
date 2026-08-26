@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Extract the full card database from original.gba into src/data/card.json
+(gitignored).  The output uses the historical schema (1200 entries, game
+card index order): passcode, ordinal, name, description, and semantic
+stats unpacked from the packed stat word.  Downstream generators consume
+this file like any other data file; edit it freely once you no longer
+need byte-identical rebuilds, and re-run this exporter for a vanilla reset.
+
+ROM layout (bus addresses; see RE/tables.txt and RE/research/*.md):
+  0x08F243CC  packed stat words   (1201 u32, dummy [0])
+  0x08F25690  name strings        (null-terminated ASCII + raw-byte codes)
+  0x08F2A690  name offset table   (1200 u32, cards 1..1200)
+  0x08F2B950  description strings
+  0x08F58294  desc offset table   (1201 u32, dummy [0])
+  0x08FA8624  ordinals            (1201 u16, dummy [0]; file 0x7A8624)
+  0x08FA8F88  password keys       (hashed; see format_cards docstring)
+
+With --verify, the output is compared against a reference JSON
+(the pre-extraction src/data/card.json snapshot) field by field.
+"""
+
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from gxda import paths, rom  # noqa: E402
+
+NUM_CARDS = 1200
+
+STATS_WORD_OFF = paths.off(0x08F243CC)
+NAME_BASE_OFF = paths.off(0x08F25690)
+NAME_OFFSETS_OFF = paths.off(0x08F2A690)
+DESC_BASE_OFF = paths.off(0x08F2B950)
+DESC_OFFSETS_OFF = paths.off(0x08F58294)
+ORDINALS_OFF = paths.off(0x08FA8624)
+PASSWORD_KEYS_OFF = paths.off(0x08FA8F88)
+
+PASSWORD_DUMMY_KEY = 1376767222  # keys[0], unused by the game
+
+
+def _read_cstring(data: bytes, start: int) -> str:
+    """ROM text bytes -> mixed string with \\xNN escapes for non-printables."""
+    end = data.index(b'\x00', start)
+    out = []
+    for b in data[start:end]:
+        if 0x20 <= b <= 0x7E:
+            out.append(chr(b))
+        else:
+            out.append(f'\\x{b:02x}')
+    return ''.join(out)
+
+
+def unpack_stats(word: int) -> dict:
+    """Inverse of format_cards.pack_card_stats."""
+    attr = (word >> 29) & 7
+    level = (word >> 25) & 15
+    race = (word >> 20) & 31
+    category = (word >> 18) & 3
+    atk = ((word >> 9) & 511) * 10
+    defense = (word & 511) * 10
+
+    if race == 22:      # Spell
+        return {'category': 'Spell', 'type': SUBTYPE_NAMES[(word >> 17) & 15],
+                'attribute': None, 'level': level, 'atk': 0, 'def': 0}
+    if race == 21:      # Trap
+        return {'category': 'Trap', 'type': SUBTYPE_NAMES[(word >> 17) & 15],
+                'attribute': None, 'level': level, 'atk': 0, 'def': 0}
+    if level == 0 and attr == 0 and race == 0 and category == 0 \
+            and atk == 0 and defense == 0:
+        return {'category': None, 'type': None, 'attribute': None,
+                'level': 0, 'atk': 0, 'def': 0}
+    return {'category': CATEGORY_NAMES[category], 'type': RACE_NAMES[race],
+            'attribute': ATTRIBUTE_NAMES[attr], 'level': level,
+            'atk': atk, 'def': defense}
+
+
+def password_from_key(key: int, n: int) -> str:
+    """Reverse the in-game password hash (see format_cards.py docstring)."""
+    padding = ((n * 0x343FD + 0x269EC3) >> 16) | 0x9EC30000
+    h = key ^ padding
+    digits = []
+    for i in range(8):
+        d = (h >> (4 * (7 - i))) & 15
+        assert d <= 9, f'card {n}: hash digit {d} not decimal'
+        digits.append(str(d))
+    return ''.join(digits)
+
+
+# Code -> name tables (temporary until types.json lands in Task 4.1;
+# inverses of the tables in tools/format_cards.py).
+RACE_NAMES = {
+    0: '?', 1: 'Dragon', 2: 'Zombie', 3: 'Fiend', 4: 'Pyro',
+    5: 'Sea Serpent', 6: 'Rock', 7: 'Machine', 8: 'Fish', 9: 'Dinosaur',
+    10: 'Insect', 11: 'Beast', 12: 'Beast-Warrior', 13: 'Plant',
+    14: 'Aqua', 15: 'Warrior', 16: 'Winged Beast', 17: 'Fairy',
+    18: 'Spellcaster', 19: 'Thunder', 20: 'Reptile',
+}
+ATTRIBUTE_NAMES = {0: '?', 1: 'LIGHT', 2: 'DARK', 3: 'WATER', 4: 'FIRE',
+                   5: 'EARTH', 6: 'WIND'}
+CATEGORY_NAMES = {0: 'Normal', 1: 'Effect', 2: 'Fusion', 3: 'Ritual'}
+SUBTYPE_NAMES = {0: 'Normal', 1: 'Counter', 2: 'Field', 3: 'Equip',
+                 4: 'Continuous', 5: 'Quick-Play', 6: 'Ritual'}
+
+
+def extract() -> list:
+    data = rom.read(STATS_WORD_OFF, 4 * (NUM_CARDS + 1))
+    name_offs = rom.read(NAME_OFFSETS_OFF, 4 * NUM_CARDS)
+    desc_offs = rom.read(DESC_OFFSETS_OFF, 4 * (NUM_CARDS + 1))
+    ordinals = rom.read(ORDINALS_OFF, 2 * (NUM_CARDS + 1))
+    keys = rom.read(PASSWORD_KEYS_OFF, 4 * (NUM_CARDS + 1))
+
+    # String pools are large; read them whole once.
+    name_pool_end = NAME_BASE_OFF + max(
+        int.from_bytes(name_offs[i * 4:i * 4 + 4], 'little')
+        for i in range(NUM_CARDS)) + 256
+    desc_base_max = DESC_BASE_OFF + int.from_bytes(desc_offs[-4:], 'little') + 512
+    name_pool = rom.read(NAME_BASE_OFF, name_pool_end - NAME_BASE_OFF)
+    desc_pool = rom.read(DESC_BASE_OFF, desc_base_max - DESC_BASE_OFF)
+
+    cards = []
+    for i in range(1, NUM_CARDS + 1):
+        word = int.from_bytes(data[i * 4:i * 4 + 4], 'little')
+        noff = int.from_bytes(name_offs[(i - 1) * 4:(i - 1) * 4 + 4], 'little')
+        doff = int.from_bytes(desc_offs[i * 4:i * 4 + 4], 'little')
+        ordinal = int.from_bytes(ordinals[i * 2:i * 2 + 2], 'little')
+        key = int.from_bytes(keys[i * 4:i * 4 + 4], 'little')
+
+        # Bounds-check against the slice we actually read.
+        assert noff < len(name_pool), (i, hex(noff))
+        assert doff < len(desc_pool), (i, hex(doff))
+        cards.append({
+            'passcode': password_from_key(key, i),
+            'ordinal': ordinal,
+            'name': _read_cstring(name_pool, noff),
+            'description': _read_cstring(desc_pool, doff),
+            'stats': unpack_stats(word),
+        })
+    return cards
+
+
+def main() -> int:
+    out_path = paths.CARD_JSON
+    cards = extract()
+
+    if len(sys.argv) > 2 and sys.argv[1] == '--verify':
+        with open(sys.argv[2], encoding='utf-8') as f:
+            ref = json.load(f)
+        mismatches = 0
+        for i, (got, want) in enumerate(zip(cards, ref), 1):
+            if got != want:
+                mismatches += 1
+                if mismatches <= 5:
+                    print(f'card {i} mismatch:\n  extracted: '
+                          f'{json.dumps(got, ensure_ascii=False)[:200]}\n'
+                          f'  reference: '
+                          f'{json.dumps(want, ensure_ascii=False)[:200]}')
+        if mismatches or len(cards) != len(ref):
+            print(f'{mismatches} mismatches ({len(cards)} vs {len(ref)} cards)')
+            return 1
+        print(f'verified: all {len(cards)} cards match reference')
+        return 0
+
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, 'w', encoding='utf-8') as f:
+        json.dump(cards, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    print(f'Extracted {len(cards)} cards -> {out_path}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
