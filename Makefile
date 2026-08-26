@@ -71,13 +71,24 @@ SNIPPET_OUT_DIR := $(GENERATED_ASM_DIR)/original_code
 SNIPPET_C_FILES := $(shell find $(SNIPPET_SRC_DIR) -type f -name "*.c")
 SNIPPET_S_FILES := $(patsubst $(SNIPPET_SRC_DIR)/%.c, $(SNIPPET_OUT_DIR)/%.c.s, $(SNIPPET_C_FILES))
 
+# Never keep a partially-written target after a failed recipe.
+.DELETE_ON_ERROR:
+
 print-%:
 	@echo '$* = $($*)'
 	@echo 'origin = $(origin $*)'
 
 $(PREPROCESSED_ASM_DIR)/%.S: $(ASM_DIR)/%.S $(ASM_DIR)/main.h $(PREPROCESSOR)
 	@mkdir -p $(dir $@)
-	cat $< | $(PREPROCESSOR) | $(CC) -E -P -x assembler-with-cpp -I $(ASM_DIR) -I $(GENERATED_ASM_DIR) -I src - > $@
+	cat $< | $(PREPROCESSOR) | $(CC) -E -P -x assembler-with-cpp -I $(ASM_DIR) -I $(GENERATED_ASM_DIR) -I src -MT $@ -MD -MF $(PREPROCESSED_ASM_DIR)/$*.d - > $@
+
+# Note: GAS-level `.include`s (const.inc, data/text/*.S, generated files)
+# are invisible to cpp -MD; they are covered by ASM_FILES and the generated
+# prerequisites on the $(OUT_ROM) link rule.
+DEPFILES := $(shell find $(PREPROCESSED_ASM_DIR) -name '*.d' 2>/dev/null)
+ifneq ($(DEPFILES),)
+include $(DEPFILES)
+endif
 
 # This is a generic pattern rule for anything in the directory.
 # Because the .S rule is more specific, it will take precedence for .S files.
