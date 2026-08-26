@@ -104,7 +104,8 @@ $(SNIPPET_OUT_DIR)/%.c.s: $(SNIPPET_SRC_DIR)/%.c tools/c_snippet.py
 # Icon graphics are extracted from the ROM (tiles/palettes/bitcorr masks
 # land in src/png/icons/, gitignored). See tools/export_icons.py.
 TYPES_CSVS := $(DATA_DIR)/races.csv $(DATA_DIR)/attributes.csv \
-              $(DATA_DIR)/categories.csv $(DATA_DIR)/spelltrap_subtypes.csv
+              $(DATA_DIR)/categories.csv $(DATA_DIR)/spelltrap_subtypes.csv \
+              $(DATA_DIR)/races_obsolete.csv
 
 $(STAMP_DIR)/export_type_names.stamp: tools/export_type_names.py $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
@@ -169,7 +170,9 @@ $(STAMP_DIR)/format_types.stamp: $(TYPES_CSVS) tools/format_types.py
 	@touch $@
 
 TYPES_S := $(GENERATED_ASM_DIR)/types_icons.S $(GENERATED_ASM_DIR)/types_race_names.S \
-           $(GENERATED_ASM_DIR)/types_attr_names.S $(GENERATED_ASM_DIR)/types_subtype_names.S
+           $(GENERATED_ASM_DIR)/types_attr_names.S $(GENERATED_ASM_DIR)/types_attr_names_2.S \
+           $(GENERATED_ASM_DIR)/types_subtype_names.S $(GENERATED_ASM_DIR)/types_race_names_2.S \
+           $(GENERATED_ASM_DIR)/types_ptr_table_main.S $(GENERATED_ASM_DIR)/types_ptr_table_ui.S
 TYPES_INC := $(GENERATED_ASM_DIR)/types.inc
 
 $(TYPES_S) $(TYPES_INC): $(STAMP_DIR)/format_types.stamp

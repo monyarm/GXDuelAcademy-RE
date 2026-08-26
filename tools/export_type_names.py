@@ -31,6 +31,11 @@ RUNS = {
     'categories': {'off': 0x146BC26, 'count': 4},   # run continues w/ ST names
     'attributes': {'off': 0x146BD36, 'count': 6},
     'subtypes':   {'off': 0x146BE28, 'count': 6},
+    # Second type list after the character bios: attributes copy + ST +
+    # a 22-slot race block using obsolete/alternate names (Spirit, Ocean,
+    # Ancient, Vehicle, Flash) and omitting Zombie/Pyro/Beast. Consumer
+    # unknown; see RE/research/type_lists.md.
+    'races2':     {'off': 0x146E0CE, 'count': 22},
 }
 
 RACE_ICON_COUNT = 20     # tiles/palettes exist for these races only
@@ -83,6 +88,14 @@ def extract() -> dict:
     rows += [{'code': i, 'key': key_of(en), 'en': en}
              for i, en in enumerate(subs, start=1)]
     result['spelltrap_subtypes'] = rows
+
+    # Post-bios race block: cross-reference against the main race run to
+    # tag each slot either with its standard race key or as obsolete.
+    main_by_en = {r['en']: r['key'] for r in result['races']}
+    block = read_run(RUNS['races2']['off'], RUNS['races2']['count'])
+    assert len(block) == 22, block
+    result['races_obsolete'] = [
+        {'en': en, 'current_key': main_by_en.get(en, '')} for en in block]
     return result
 
 
@@ -102,12 +115,17 @@ def main() -> int:
         'categories.csv': (['code', 'key', 'en'], data['categories']),
         'spelltrap_subtypes.csv': (['code', 'key', 'en'],
                                    data['spelltrap_subtypes']),
+        'races_obsolete.csv': (['en', 'current_key'], data['races_obsolete']),
     }
     os.makedirs(paths.DATA_DIR, exist_ok=True)
     for name, (header, rows) in layouts.items():
         path = os.path.join(paths.DATA_DIR, name)
         write_csv(path, header, rows)
         print(f'Extracted {len(rows)} rows -> {path}')
+    with open(os.path.join(paths.DATA_DIR, 'races_obsolete.csv'),
+              'a', encoding='utf-8') as f:
+        f.write('# Post-bios type list (consumer unknown). current_key maps\n'
+                '# to races.csv; blank = obsolete/alternate name.\n')
     # Document the one synthetic row.
     with open(os.path.join(paths.DATA_DIR, 'spelltrap_subtypes.csv'),
               'a', encoding='utf-8') as f:

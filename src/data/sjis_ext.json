@@ -1,8 +1,8 @@
 {
-  "//": "SJIS user-defined glyphs (lead bytes F0-F2) used by EN text pools. Evidence and open questions in RE/research/sjis_extensions.md. Keys are the byte pair as uppercase hex. 'status': confirmed | guessed | unidentified.",
-  "F0AE": {"name": "effect_separator", "desc": "separator between alternative effect sentences", "count_en_desc": 14, "status": "guessed"},
-  "F080": {"name": "separator_2", "desc": "same sentence-separator context as F0AE; glyph unknown (earlier alpha guess belonged to F2A4)", "count_en_desc": 1, "status": "unidentified"},
-  "F09D": {"name": "plus", "desc": "between fusion material names, likely ＋", "count_en_desc": 2, "status": "guessed"},
-  "F2A4": {"name": "alpha_suffix", "desc": "α appended to the card name 'Kuwagata'; confirmed visually", "status": "confirmed"},
-  "F0F3": {"name": "or", "desc": "mid-sentence in 'when you… opponent Sets', likely 'or'", "count_en_desc": 1, "status": "guessed"}
+  "//": "SJIS user-defined glyphs (lead bytes F0-F2) used by EN text pools. Keys are the byte pair as uppercase hex. 'unicode' is the equivalent character for conversion/rendering (null while unidentified). 'name' is the stable {{token}} used in data files. Evidence: RE/research/sjis_extensions.md.",
+  "F0AE": {"name": "effect_separator", "unicode": null, "desc": "separator between alternative effect sentences; rendering unconfirmed", "status": "unidentified"},
+  "F080": {"name": "separator_2", "unicode": null, "desc": "sentence-separator context like F0AE; glyph unknown", "status": "unidentified"},
+  "F09D": {"name": "plus", "unicode": "＋", "desc": "between fusion material names", "status": "guessed"},
+  "F2A4": {"name": "alpha_suffix", "unicode": "α", "desc": "appended to the card name Kuwagata", "status": "confirmed"},
+  "F0F3": {"name": "or", "unicode": null, "desc": "mid-sentence 'when you… opponent Sets'; likely 'or' ligature", "status": "unidentified"}
 }
