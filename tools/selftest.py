@@ -3,6 +3,7 @@
 
 import os
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -112,6 +113,49 @@ class TestJsonc(unittest.TestCase):
             os.unlink(path)
         self.assertEqual(data[0], ['a', '0x10'])
         self.assertEqual(data[1][1], '//not a comment')
+
+
+class TestCoverage(unittest.TestCase):
+    @staticmethod
+    def _load():
+        import coverage as cov_mod
+        return cov_mod
+
+    def test_strip_comments(self):
+        cov = self._load()
+        self.assertEqual(cov.strip_comments('a @ b'), 'a ')
+        self.assertEqual(cov.strip_comments('.asciz "x @ y"'),
+                         '.asciz "x @ y"')
+        self.assertEqual(cov.strip_comments('@ .include "z"'), '')
+
+    def test_eval_expr(self):
+        cov = self._load()
+        self.assertEqual(cov.eval_expr('0x0000C0'), 0xC0)
+        self.assertEqual(cov.eval_expr('3339832+40960'), 3380792)
+        self.assertEqual(cov.eval_expr('0x10 << 2 | 1'), 65)
+        self.assertIsNone(cov.eval_expr(''))
+
+    def test_merge_intervals(self):
+        cov = self._load()
+        merged = cov.merge_intervals([(10, 20), (15, 30), (5, 8), (100, 110)])
+        self.assertEqual(merged, [[5, 8], [10, 30], [100, 110]])
+
+    def test_scan_finds_incbin_regions(self):
+        cov = self._load()
+        with tempfile.TemporaryDirectory() as td:
+            inc = os.path.join(td, 'part.S')
+            with open(inc, 'w') as f:
+                f.write('.incbin "original.gba", 0x100, 0x50\n'
+                        '.byte 1,2,3\n'
+                        '@ .incbin "original.gba", 0x999, 1\n'
+                        '.include "sub.S"\n')
+            with open(os.path.join(td, 'sub.S'), 'w') as f:
+                f.write('.incbin "original.gba", 0x200\n')
+            intervals = []
+            stats = {}
+            cov.scan_file(inc, 0x400, intervals, stats, set())
+            merged = cov.merge_intervals(intervals)
+            self.assertEqual(merged, [[0x100, 0x150], [0x200, 0x400]])
 
 
 if __name__ == '__main__':

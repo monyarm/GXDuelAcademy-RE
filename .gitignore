@@ -42,3 +42,12 @@ RE/PreviousGames/repos/
 /src/png/cards/*.png
 /src/png/cards/*.gbapal
 /src/png/cards/*.bitcorr
+/src/png/packs/*.png
+/src/png/packs/*.gbapal
+/src/png/packs/*.bitcorr
+/src/png/locations/*.png
+/src/png/locations/*.gbapal
+/src/png/locations/*.bitcorr
+/src/png/duelists/*.png
+/src/png/duelists/*.gbapal
+/src/png/duelists/*.bitcorr
