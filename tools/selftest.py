@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import jsonc, slug, textcodec  # noqa: E402
+from gxda import jsonc, locations, slug, textcodec  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 
 
@@ -113,6 +113,31 @@ class TestJsonc(unittest.TestCase):
             os.unlink(path)
         self.assertEqual(data[0], ['a', '0x10'])
         self.assertEqual(data[1][1], '//not a comment')
+
+
+class TestLocations(unittest.TestCase):
+    def test_jsonc_derives_ids_areas_and_thumbnail_names(self):
+        rows = locations.load()
+        self.assertEqual(len(rows), 26)
+        self.assertEqual(rows[0]['code'], 0)
+        self.assertEqual(rows[0]['area'], 'Duel Academy')
+        self.assertEqual(rows[9]['code'], 9)
+        self.assertEqual(rows[9]['area'], "Obelisk Blue - Boys' Dorm")
+        self.assertEqual(
+            rows[9]['asset_name']['morning'],
+            "Obelisk Blue - Boys' Dorm (Front of Dorm) [Morning]")
+
+    def test_jsonc_derives_rom_title_views(self):
+        data = locations.load_data()
+        self.assertEqual(
+            locations.area_titles(data),
+            ['Duel Academy', "Obelisk Blue - Boys' Dorm",
+             "Obelisk Blue - Girls' Dorm", 'Ra Yellow Dorm',
+             'Slifer Red Dorm', 'Ocean', 'Volcano', 'Harbor'])
+        self.assertEqual(
+            locations.short_titles(data),
+            ['Slifer Red', 'Ra Yellow', 'Obelisk Blue'])
+        self.assertEqual(data['extras']['zane_room'], "Zane's Room")
 
 
 class TestCoverage(unittest.TestCase):

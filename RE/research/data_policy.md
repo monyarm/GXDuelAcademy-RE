@@ -35,7 +35,7 @@ Rationale:
 | Monster-type icons (PNG/bitcorr; raw bins derived at build time) | extracted | *(nothing)* | `src/png/icons/*` ← ROM slices + bintopng |
 | Card artwork, 1201 slots incl. dummy 0 (PNG/bitcorr; raw bins derived at build time) | extracted | *(nothing)* | `src/png/cards/<password>.png` ← palettes `0x7AA24C`, bitmaps `0x7CFACC` + bintopng |
 | Booster-pack art, 49 slots incl. generic `_extra` (PNG/bitcorr) | extracted | *(nothing)* | `src/png/packs/<pack-slug>.png` ← ptr table `0x147EBB0`, palettes `0x14C2274` + bintopng |
-| Location thumbnails, 26 ids x 3 times-of-day (PNG/bitcorr) | extracted | `src/data/locations.csv` (authored id→name) | `src/png/locations/<slug>_<period>.png` ← root `0x1772E14` + bintopng |
+| Location thumbnails, 26 ids x 3 times-of-day (PNG/bitcorr) | extracted | `src/data/locations.jsonc` (authored ordered hierarchy) | `src/png/locations/<Area> (<Location>) [<Period>].png` ← root `0x1772E14` + bintopng |
 | Duelist portraits, 29 ids x 5 variants (PNG/bitcorr) | extracted | *(nothing; names from characters.json)* | `src/png/duelists/<slug>_v<k>.png` ← roots `0x11F24DC`/`0x1250780` + bintopng |
 | Sound archive MATRIX1, 172 blocks (labeled raw incbin slices) | split, not decoded | *(nothing)* | `tmp/generated/sound_archive.S` ← `0x1EE230..0x5E66C0` |
 | Type registries (races/attributes/categories/subtypes) | extracted | *(nothing)* | `src/data/*.csv` ← `export_type_names.py` |

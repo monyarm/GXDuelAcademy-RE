@@ -1,0 +1,53 @@
+{
+  // Area order and location order define the ROM location IDs when flattened.
+  "areas": {
+    "Duel Academy": [
+      // ID 0; the area dispatcher intentionally has no entry for this ID.
+      // Main academy building.
+      "Duel Academy",
+      "Front of School",
+      "Duel Arena",
+      "Test Room",
+      "Classroom",
+      "Gym",
+      "Shop",
+      "Principal's Office",
+      "Dr. Crowler's Room"
+    ],
+    "Obelisk Blue - Boys' Dorm": [
+      "Front of Dorm",
+      "Lobby",
+      "Your Room"
+    ],
+    "Obelisk Blue - Girls' Dorm": [
+      "Front of Dorm",
+      "Lobby",
+      // Thumbnail is a "Now Printing" placeholder.
+      "Your Room"
+    ],
+    "Ra Yellow Dorm": [
+      "Front of Dorm",
+      "Cafeteria",
+      "Your Room"
+    ],
+    "Slifer Red Dorm": [
+      "Front of Dorm",
+      "Cafeteria",
+      "Your Room",
+      "Headmaster's Room",
+      "Jaden's Room"
+    ],
+    "Ocean": [
+      "Next to Ocean"
+    ],
+    "Volcano": [
+      "Near Crater"
+    ],
+    "Harbor": [
+      "Harbor"
+    ]
+  },
+  "extras": {
+    "zane_room": "Zane's Room"
+  }
+}

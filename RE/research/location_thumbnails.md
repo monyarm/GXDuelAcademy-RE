@@ -31,7 +31,7 @@ Bus addresses (file offset = bus - 0x08000000):
 Thumb dispatcher at `0x080BB670`: `id-1` indexed jump table at
 `0x080BB684` (ids 1..25, default returns null). Every handler returns a
 constant area-title string from the location-titles block
-(`src/asm/data/text/location_titles.S`, base `0x093F6FD0`):
+(`tmp/generated/location_titles.S`, base `0x093F6FD0`):
 
 - ids 1-8   -> "Duel Academy" (Front of School, Duel Arena, Test Room,
                Classroom, Gym, Shop, Principal's Office,
@@ -48,13 +48,14 @@ constant area-title string from the location-titles block
 
 Id 0 is the academy main building ("Duel Academy" itself); the
 dispatcher has no entry for it (returns null). Within each group the
-sub-order follows `location_titles.S` string order; this was
+sub-order follows the ordered groups and arrays in
+`src/data/locations.jsonc`; this was
 cross-checked visually for all six groups (mansion/lobby/bedroom
 progressions, cafeteria tables, shore/crater/pier).
 
-Canonical registry: `src/data/locations.csv` (code = thumbnail id).
+Canonical registry: `src/data/locations.jsonc` (flattened order = thumbnail id).
 Extracted art: `tools/export_locations.py` ->
-`src/png/locations/<slug>_<morning|afternoon|night>.png` +
+`src/png/locations/<Area> (<Location>) [<Period>].png` +
 `.bitcorr`; generated `location_thumbs.S` reproduces root + tables +
 blobs with original addresses preserved (blob headers/padding stay as
 `original.gba` incbin slices).

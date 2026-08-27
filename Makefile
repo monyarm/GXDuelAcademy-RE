@@ -63,6 +63,10 @@ SHOP_STRINGS_S  := $(GENERATED_ASM_DIR)/shop_strings.S
 PACK_DATA_S     := $(GENERATED_ASM_DIR)/pack_data.S
 PACK_ART_S      := $(GENERATED_ASM_DIR)/pack_art.S
 LOC_THUMBS_S    := $(GENERATED_ASM_DIR)/location_thumbs.S
+LOCATION_TITLE_S := $(GENERATED_ASM_DIR)/location_titles.S \
+                    $(GENERATED_ASM_DIR)/location_title_ptrs.S \
+                    $(GENERATED_ASM_DIR)/location_short_title_ptrs.S \
+                    $(GENERATED_ASM_DIR)/location_zane_ref.S
 DUELIST_ART_S   := $(GENERATED_ASM_DIR)/duelist_art.S
 SOUND_ARCHIVE_S := $(GENERATED_ASM_DIR)/sound_archive.S
 SOUND_MIDI_FILES := $(wildcard src/audio/midi/*.mid)
@@ -192,28 +196,13 @@ $(PNG_DIR)/packs/%.8bpp $(PNG_DIR)/packs/%.gbapal &: \
 PACK_ART_BINS := $(foreach stem,$(PACK_ART_STEMS),$(PNG_DIR)/packs/$(stem).8bpp \
                   $(PNG_DIR)/packs/$(stem).gbapal)
 
-# Map location thumbnails: extracted PNG/bitcorr pairs named
-# <slug>_<period> from src/data/locations.csv (see
-# tools/export_locations.py).
-LOC_STEMS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import locations as l; print(" ".join(l.art_names()))')
-
-$(STAMP_DIR)/export_locations.stamp: tools/export_locations.py $(DATA_DIR)/locations.csv $(ORIG_ROM)
+$(STAMP_DIR)/export_locations.stamp: tools/export_locations.py $(DATA_DIR)/locations.jsonc $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_locations.py
 	@touch $@
 
-LOC_ASSETS := $(foreach name,$(LOC_STEMS),$(PNG_DIR)/locations/$(name).png \
-               $(PNG_DIR)/locations/$(name).bitcorr)
-
-$(LOC_ASSETS): $(STAMP_DIR)/export_locations.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
-
-$(PNG_DIR)/locations/%.8bpp $(PNG_DIR)/locations/%.gbapal &: \
-		$(PNG_DIR)/locations/%.png $(PNG_DIR)/locations/%.bitcorr tools/pngtobin
-	tools/pngtobin $< 8 64
-
-LOC_BINS := $(foreach name,$(LOC_STEMS),$(PNG_DIR)/locations/$(name).8bpp \
-            $(PNG_DIR)/locations/$(name).gbapal)
+locations-bins: $(STAMP_DIR)/export_locations.stamp tools/convert_locations.py
+	python3 tools/convert_locations.py
 
 # Duelist portraits: extracted PNG/bitcorr pairs named <slug>_v<k>
 # from src/data/characters.json ids 0..28 (see tools/export_duelists.py).
@@ -245,7 +234,7 @@ CARD_ART_BINS := $(foreach stem,$(CARD_ART_STEMS),$(PNG_DIR)/cards/$(stem).8bpp 
                   $(PNG_DIR)/cards/$(stem).gbapal)
 
 
-.PHONY: all clean verify reassemble disassemble diff-generated check-tools
+.PHONY: all clean verify reassemble disassemble diff-generated check-tools locations-bins
 
 check-tools:
 	python3 tools/selftest.py
@@ -326,16 +315,21 @@ $(CARD_ART_S): $(CARD_ART_BINS)
 # sure those exist (and are current) before assembling.
 $(PACK_ART_S): $(PACK_ART_BINS)
 
-$(LOC_THUMBS_S): tools/format_locations.py $(DATA_DIR)/locations.csv $(STAMP_DIR)/format_locations.stamp
+$(LOC_THUMBS_S): tools/format_locations.py $(DATA_DIR)/locations.jsonc $(STAMP_DIR)/format_locations.stamp locations-bins
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_locations.stamp: tools/format_locations.py $(DATA_DIR)/locations.csv
+$(STAMP_DIR)/format_locations.stamp: tools/format_locations.py tools/gxda/locations.py $(DATA_DIR)/locations.jsonc
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_locations.py
 	@touch $@
 
-# location_thumbs.S incbins the derived thumbnail bins.
-$(LOC_THUMBS_S): $(LOC_BINS)
+$(STAMP_DIR)/format_location_titles.stamp: tools/format_location_titles.py tools/gxda/locations.py $(DATA_DIR)/locations.jsonc
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
+	python3 tools/format_location_titles.py
+	@touch $@
+
+$(LOCATION_TITLE_S): $(STAMP_DIR)/format_location_titles.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(DUELIST_ART_S): tools/format_duelists.py $(CHARACTERS_JSON) $(STAMP_DIR)/format_duelists.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
@@ -402,7 +396,7 @@ $(STAMP_DIR)/format_ai_groups.stamp: $(wildcard $(DATA_DIR)/ai_groups/*.jsonc) $
 $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S): $(STAMP_DIR)/format_ai_groups.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(TYPES_S) $(TYPES_INC) $(LINKER_SCRIPT)
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(TYPES_S) $(TYPES_INC) $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(PNG_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
 	$(OBJCOPY) -O binary tmp/temp.elf $@

@@ -9,7 +9,7 @@ EVENT_DATA:
     .asciz "You do not have enough cards in your Deck.  Will you reconstruct your Deck?"
     .asciz "Students!#nThe \" @3Forbidden/#nLimited Cards@7 \" have changed!#nCheck it out!"
 
-    .include "data/text/location_titles.S"
+    .include "location_titles.S"
 
     .include "data/text/daily_ui_text.S"
     .include "data/text/exam_theme_text.S"
@@ -2308,4 +2308,3 @@ EVENT_DATA:
     .asciz "(......!?)"
     .asciz "It's you, $p00.#rPerfect timing!#nI was yearning to test this Deck.#rIf I lose, I promise to give this Deck back.#r#>0_162Is your Deck ready?#kThen let's begin!  It's time to duel!"
     .asciz "Gave @2 %s @7 card as a present."
-

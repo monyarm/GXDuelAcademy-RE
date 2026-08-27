@@ -84,4 +84,5 @@ when isMainModule:
   let png = binToPngExact(data, conf)
   writeFile(pngOut, png)
 
-  discard os.execShellCmd("python ./tools/gencorrection.py " & palPath & " " & bitCorrection)
+  discard os.execShellCmd("python ./tools/gencorrection.py " &
+                          quoteShell(palPath) & " " & quoteShell(bitCorrection))

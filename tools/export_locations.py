@@ -12,8 +12,9 @@ ROM layout (see RE/research/location_thumbnails.md; bus addresses are
   bitmap ptr -> 4-byte header + 6144 bytes (96x64 8bpp tiled)
   palette ptr -> 128 bytes (64 colors, BGR555)
 
-Ids 0..25 map to src/data/locations.csv in array order; variants are
-morning/afternoon/night.  Files are named <slug>_<period>.png.
+Location IDs are derived from the ordered hierarchy in
+src/data/locations.jsonc; variants are morning/afternoon/night. Files use
+the full human-readable name plus the period.
 
 The PNGs are the stored artifact; assembler-ready raw bins (.8bpp +
 .gbapal) are derived at build time by tools/pngtobin and land next to
@@ -22,7 +23,6 @@ the PNGs (gitignored).  Existing outputs are never overwritten unless
 and compares byte-for-byte against src/png/locations/.
 """
 
-import csv
 import os
 import struct
 import subprocess
@@ -30,7 +30,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import paths, rom  # noqa: E402
+from gxda import locations, paths, rom  # noqa: E402
 
 NUM_LOCATIONS = 26
 PERIODS = ('morning', 'afternoon', 'night')
@@ -40,22 +40,11 @@ BMP_HEADER = 4
 PAL_SIZE = 128             # 64 colors x BGR555
 WIDTH = 96
 BPP = '8'
-LOCATIONS_CSV = os.path.join(paths.DATA_DIR, 'locations.csv')
-
 BINTOPNG = os.path.join(paths.ROOT, 'tools', 'bintopng')
 
 
 def _loc_dir():
     return os.path.join(paths.PNG_DIR, 'locations')
-
-
-def _slugs() -> list:
-    with open(LOCATIONS_CSV, encoding='utf-8') as f:
-        rows = list(csv.DictReader(f))
-    assert len(rows) == NUM_LOCATIONS, len(rows)
-    slugs = [r['slug'] for r in rows]
-    assert len(set(slugs)) == len(slugs), 'location slugs are not unique'
-    return slugs
 
 
 def _tables() -> tuple[list, list]:
@@ -92,19 +81,13 @@ def _assets(name: str, out_dir: str) -> tuple[str, str]:
             os.path.join(out_dir, f'{name}.bitcorr'))
 
 
-def _names(slugs: list) -> list:
-    return [f'{slug}_{period}'
-            for slug in slugs for period in PERIODS]
-
-
 def extract(out_dir: str | None = None, force: bool = False) -> None:
-    slugs = _slugs()
     out_dir = out_dir or _loc_dir()
     os.makedirs(out_dir, exist_ok=True)
     bmp_tbl, pal_tbl = _tables()
-    for i, slug in enumerate(slugs):
+    for i, row in enumerate(locations.load()):
         for v, period in enumerate(PERIODS):
-            name = f'{slug}_{period}'
+            name = row['asset_name'][period]
             png, corr = _assets(name, out_dir)
             if not force and os.path.exists(png) and os.path.exists(corr):
                 continue
@@ -120,7 +103,7 @@ def verify() -> int:
     extract(scratch, force=True)
 
     bad = []
-    names = _names(_slugs())
+    names = locations.art_names()
     for name in names:
         for path in _assets(name, _loc_dir()):
             base = os.path.basename(path)
