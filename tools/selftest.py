@@ -10,6 +10,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from gxda import jsonc, locations, slug, textcodec  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
+import preprocessor  # noqa: E402
+
+
+class TestPreprocessor(unittest.TestCase):
+    def test_namespaces_local_labels_by_source_file(self):
+        source = '.L_exit:\n    b .L_exit\n'
+        self.assertEqual(
+            preprocessor.process(source, 'incrementDP.S'),
+            '.L_incrementDP_exit:\n    b .L_incrementDP_exit\n')
 
 
 class TestTextCodec(unittest.TestCase):

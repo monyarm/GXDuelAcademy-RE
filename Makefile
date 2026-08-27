@@ -92,7 +92,7 @@ print-%:
 
 $(PREPROCESSED_ASM_DIR)/%.S: $(ASM_DIR)/%.S $(ASM_DIR)/main.h $(PREPROCESSOR)
 	@mkdir -p $(dir $@)
-	cat $< | $(PREPROCESSOR) | $(CC) -E -P -x assembler-with-cpp -I $(ASM_DIR) -I $(GENERATED_ASM_DIR) -I src -MT $@ -MD -MF $(PREPROCESSED_ASM_DIR)/$*.d - > $@
+	cat $< | $(PREPROCESSOR) $< | $(CC) -E -P -x assembler-with-cpp -I $(ASM_DIR) -I $(GENERATED_ASM_DIR) -I src -MT $@ -MD -MF $(PREPROCESSED_ASM_DIR)/$*.d - > $@
 
 # Note: GAS-level `.include`s (const.inc, data/text/*.S, generated files)
 # are invisible to cpp -MD; they are covered by ASM_FILES and the generated

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import sys
 import re
+import os
 
 header_commands = []
 
@@ -39,14 +40,22 @@ def c_snippet(match):
     return f".include \"original_code/{arg}.s\""
 
 
-if __name__ == "__main__":
-    # Read the full assembly file from standard input
-    content = sys.stdin.read()
-    # Match pattern: sjis "anything" (ignore escaped quotes)
+def process(content, source_path=None):
+    """Expand custom syntax and namespace file-local labels."""
+    if source_path:
+        stem = os.path.splitext(os.path.basename(source_path))[0]
+        stem = re.sub(r'[^A-Za-z0-9_]', '_', stem)
+        content = re.sub(r'\.L_([A-Za-z0-9_]+)',
+                         lambda m: f'.L_{stem}_{m.group(1)}', content)
     updated_content = re.sub(r'.sjis\s+"((?:[^"\\]|\\.)*)"', replace_sjis, content)
     for cmd in header_commands:
-        updated_content = re.sub(rf'\.({cmd})\s+\"(.*)\"', fix_cmd, updated_content)
+        updated_content = re.sub(rf'\.({cmd})\s+"(.*)"', fix_cmd, updated_content)
     updated_content = re.sub(r'\.c_snippet\s+"(.*)"', c_snippet, updated_content)
-    updated_content = re.sub(r'\.asciz\s+"(.*)"', lambda m: f'.asciz "{m.group(1)}"\n    .balign 2', updated_content)
-    # Output the modified code to standard out
-    sys.stdout.write(updated_content)
+    return re.sub(r'\.asciz\s+"(.*)"',
+                  lambda m: f'.asciz "{m.group(1)}"\n    .balign 2',
+                  updated_content)
+
+
+if __name__ == "__main__":
+    source_path = sys.argv[1] if len(sys.argv) > 1 else None
+    sys.stdout.write(process(sys.stdin.read(), source_path))

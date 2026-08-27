@@ -51,3 +51,24 @@
 - The custom preprocessor converts `.sjis` strings to Shift-JIS `.byte` data with a null terminator, aligns `.asciz` strings, expands `.c_snippet` includes, and handles custom header commands if they are added to `header_commands`.
 - Files under `src/asm/original_code/*.c` are not compiled as C. `tools/c_snippet.py` serializes their source text into assembly strings included by `.c_snippet`.
 - Keep generated/preprocessed paths out of manual edits; change the source assembly or tool that owns them.
+
+## Assembly Functions
+
+- Function sources belong in `src/asm/func/`, with one file per logical function. Use a semantic filename and a matching global label.
+- Begin with the original ROM and Ghidra. Determine each function's exact ROM file-offset range, including any literal pool, padding, or inline data that belongs to that function.
+- Each byte in a decoded range must have exactly one source owner. Do not include a function separately if its bytes are already emitted as raw bytes by another function file. Split the existing file first, then give the function its own include.
+- A function file must emit exactly the bytes in its assigned range. Preserved `.byte`/`.word` data is acceptable for undecoded portions, but a file must not silently absorb the next function or unrelated data.
+- Replace the matching `.incbin` in `src/asm/main.S` with the function include at the original ROM cursor position. Preserve all surrounding offsets, labels, alignment, and range sizes. If a function is not yet independently extracted, leave its include disabled rather than duplicating bytes.
+- Put shared assembler constants in `src/asm/const.inc` using `.equ`. Add known RAM addresses and shared limits there instead of repeating magic numbers in function files.
+- RAM locations in `const.inc` should use their GBA memory addresses. ROM locations used for source boundaries, `.incbin`, or analysis should be documented as file offsets unless explicitly marked as GBA bus addresses. A ROM bus address is the file offset plus `0x08000000`.
+- Use named constants for known RAM locations and values. For unknown or function-local values, use a descriptive local symbol or a comment rather than adding an unverified global constant.
+- Use `.ltorg` deliberately. A literal pool is part of the emitted ROM layout, so place `.ltorg` where the original pool occurs and include its bytes in the owning function's range. Do not add or move `.ltorg` merely for convenience, and do not allow a pool to move into a neighboring function or data region.
+- Use the correct `.arm` or `.thumb` mode, preserve the original calling convention and register behavior, and use local labels for internal control flow. Create global labels only for confirmed callable functions or data symbols.
+- Use four-space indentation for instructions and directives, matching the surrounding function sources. Keep labels at column zero.
+- Use `.L_*` for internal labels. The custom preprocessor namespaces `.L_*` labels by source filename, so do not generate address-per-instruction labels such as `.L_0808XXXX`.
+- Add short semantic `#define` register aliases only when a register has a stable role throughout the function; leave ordinary temporaries, prologue moves, and helper arguments as `rN` operands.
+- For confirmed calls to functions that remain raw elsewhere, use `F_XXXXXXXX` symbols. Define those symbols as labels at the actual ROM positions by splitting the owning `.incbin` in `src/asm/main.S`; do not use `.equ` address aliases or insert duplicate bytes.
+- Decode executable halfwords into assembler instructions whenever GAS can reproduce the original encoding. If an unusual encoding cannot be emitted by a mnemonic, retain a `.hword` with an instruction comment rather than hiding it in a `.byte` run.
+- Represent identified literal pools and tables with labeled `.word`/`.hword` entries and concise comments. Use `.ltorg` only when it corresponds to the original assembler literal-pool placement; do not use it for indexed tables or jump tables.
+- Mark uncertain boundaries, partial decodes, preserved raw regions, and known accidental overlaps in a nearby comment or `RE/` note.
+- Run `make verify` after every function or layout change. It rebuilds all affected prerequisites and is the acceptance check for exact byte identity.
