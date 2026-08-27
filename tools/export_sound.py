@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sound archive (MATRIX1) export CLI.
+"""Sound archive (MATRIX1) export/import CLI.
 
 The archive at bus 0x081EE230 holds 172 typed blocks (~4.1 MB): songs
 (tracker format), SFX sequences, instrument definitions and PCM sample
@@ -14,6 +14,8 @@ Subcommands:
   instruments [DIR]       export sfx_instr blocks as .wav
   sfz [DIR]               build SFZ soundfont (all blocks as instruments)
   sf2 PATH                build SF2 soundfont (FluidSynth compatible)
+  import midi DIR         import songs from .mid files (with SysEx or sidecar .json)
+  import samples DIR      import sample banks and instruments from .wav files
 """
 
 import os
@@ -58,6 +60,23 @@ def main(argv):
     elif cmd == 'sf2':
         p = rest[0] if rest else os.path.join(out, 'ygogxda.sf2')
         print(f'sf2 -> {sa.build_sf2(p)}')
+    elif cmd == 'import':
+        if not rest:
+            print('usage: export_sound.py import <midi|samples> [DIR]',
+                  file=sys.stderr)
+            return 1
+        subcmd, *rest2 = rest
+        if subcmd == 'midi':
+            d = rest2[0] if rest2 else os.path.join(out, 'midi')
+            imported = sa.import_all_songs_from_midi(d)
+            print(f'{len(imported)} songs imported from {d}')
+        elif subcmd == 'samples':
+            d = rest2[0] if rest2 else os.path.join(out, 'samples')
+            imported = sa.import_all_samples_from_wav(d)
+            print(f'{len(imported)} samples imported from {d}')
+        else:
+            print(f'unknown import subcommand: {subcmd}', file=sys.stderr)
+            return 1
     else:
         print(f'unknown command: {cmd}', file=sys.stderr)
         print(__doc__)

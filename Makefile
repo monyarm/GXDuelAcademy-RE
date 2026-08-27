@@ -65,6 +65,9 @@ PACK_ART_S      := $(GENERATED_ASM_DIR)/pack_art.S
 LOC_THUMBS_S    := $(GENERATED_ASM_DIR)/location_thumbs.S
 DUELIST_ART_S   := $(GENERATED_ASM_DIR)/duelist_art.S
 SOUND_ARCHIVE_S := $(GENERATED_ASM_DIR)/sound_archive.S
+SOUND_MIDI_FILES := $(wildcard src/audio/midi/*.mid)
+SOUND_SAMPLE_FILES := $(wildcard src/audio/samples/*.wav) \
+                      $(wildcard src/audio/instruments/*.wav)
 
 PREPROCESSED_DIR := tmp/preprocessed
 PREPROCESSED_ASM_DIR := $(PREPROCESSED_DIR)/asm
@@ -348,7 +351,7 @@ $(DUELIST_ART_S): $(DUELIST_BINS)
 $(SOUND_ARCHIVE_S): tools/format_sound.py $(ORIG_ROM) $(STAMP_DIR)/format_sound.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_sound.stamp: tools/format_sound.py
+$(STAMP_DIR)/format_sound.stamp: tools/format_sound.py $(SOUND_MIDI_FILES) $(SOUND_SAMPLE_FILES)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_sound.py
 	@touch $@

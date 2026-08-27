@@ -17,6 +17,7 @@ them from Ghidra decompilation of the game's sound engine.
 """
 
 import io
+import json
 import struct
 import wave
 from pathlib import Path
@@ -91,6 +92,215 @@ def _note_from_param(param):
     MIDI octaves 2-9.
     """
     return ((param >> 5) & 7) * 12 + (param & 0x1F) + 12
+
+
+def _param_from_note(note):
+    """Reverse of _note_from_param: MIDI note → tracker parameter byte."""
+    n = max(0, min(127, note)) - 12
+    return ((n // 12) << 5) | (n % 12)
+
+
+def _encode_cmd_sysex(cmd, params):
+    """Encode a tracker command as SysEx data: cmd byte + params."""
+    return bytes([cmd]) + bytes(params)
+
+
+def _decode_cmd_sysex(data):
+    """Decode SysEx data back to (cmd, params)."""
+    return data[0], list(data[1:])
+
+
+def events_to_json(header, events):
+    """Export song events as a JSON sidecar for lossless round-trip."""
+    return {
+        'header': {'type_id': header['type_id'],
+                   'size_field': header['size_field'],
+                   'marker': header['marker']},
+        'events': [{'delay': d, 'commands': [[c, p] for c, p in cmds]}
+                   for d, cmds in events],
+    }
+
+
+def json_to_events(sidecar):
+    """Import events from a JSON sidecar dict."""
+    return [(e['delay'], [tuple(c) for c in e['commands']])
+            for e in sidecar['events']]
+
+
+def midi_to_song(midi_path):
+    """Reconstruct tracker binary from MIDI + embedded SysEx.
+
+    Returns (header_dict, raw_bytes) ready to write as a block.
+    Raises ValueError if no SysEx tracker data is found.
+    """
+    with open(midi_path, 'rb') as f:
+        data = f.read()
+
+    # Find MTrk chunks (skip MThd: 8 + 6 = 14 bytes)
+    pos = 0
+    while pos + 8 <= len(data) and data[pos:pos + 4] != b'MTrk':
+        pos += 1
+    tracks = []
+    while pos + 8 <= len(data):
+        if data[pos:pos + 4] != b'MTrk':
+            break
+        length = struct.unpack_from('>I', data, pos + 4)[0]
+        tracks.append(data[pos + 8:pos + 8 + length])
+        pos += 8 + length
+
+    events = []  # (abs_tick, seq_in_tick, bytes)
+    seq = 0
+
+    # The final track is the dedicated lossless tracker stream.  Ignore the
+    # rendered MIDI track so ordinary MIDI bytes cannot be mistaken for data.
+    for track_data in tracks[-1:]:
+        tpos = 0
+        tick = 0
+        running_status = 0
+        local_seq = 0
+        while tpos < len(track_data):
+            # Read variable-length delta
+            delta = 0
+            while tpos < len(track_data):
+                b = track_data[tpos]
+                tpos += 1
+                delta = (delta << 7) | (b & 0x7F)
+                if not (b & 0x80):
+                    break
+            tick += delta
+
+            if tpos >= len(track_data):
+                break
+            status = track_data[tpos]
+            if status & 0x80:
+                tpos += 1
+                running_status = status
+            else:
+                status = running_status
+
+            msg_type = status & 0xF0
+
+            if status == 0xFF:
+                # Meta event
+                if tpos >= len(track_data):
+                    break
+                meta_type = track_data[tpos]
+                tpos += 1
+                mlen = 0
+                while tpos < len(track_data):
+                    b = track_data[tpos]
+                    tpos += 1
+                    mlen = (mlen << 7) | (b & 0x7F)
+                    if not (b & 0x80):
+                        break
+                tpos += mlen
+                continue
+
+            if status == 0xF0:
+                # Standard MIDI SysEx: read data bytes until0xF7 terminator
+                sysex_data = bytearray()
+                while tpos < len(track_data):
+                    b = track_data[tpos]
+                    tpos += 1
+                    if b == 0xF7:
+                        break
+                    sysex_data.append(b)
+                sysex_data = bytes(sysex_data)
+                if (len(sysex_data) >= 2 and sysex_data[0] == 0x7D):
+                    # 7-bit decode all bytes after mfr_id
+                    raw = sysex_data[1:]
+                    decoded = bytearray()
+                    for k in range(0, len(raw) - 1, 2):
+                        decoded.append((raw[k] << 7) | raw[k + 1])
+
+                    if len(decoded) >= 6 and decoded[0] == 0x01:
+                        # New format: full event per SysEx
+                        # [sub_id=0x01, tick bytes (32-bit), ncmds, ...]
+                        abs_delay = int.from_bytes(decoded[1:5], 'big')
+                        ncmds = decoded[5]
+                        cmd_pos = 6
+                        cmds_list = []
+                        for _ in range(ncmds):
+                            if cmd_pos >= len(decoded):
+                                break
+                            c = decoded[cmd_pos]; cmd_pos += 1
+                            if cmd_pos >= len(decoded):
+                                break
+                            np = decoded[cmd_pos]; cmd_pos += 1
+                            params = list(decoded[cmd_pos:cmd_pos + np])
+                            cmd_pos += np
+                            cmds_list.append((c, params))
+                        events.append((abs_delay, local_seq,
+                                       {'cmds': cmds_list}))
+                    elif len(decoded) >= 4 and decoded[0] == 0x00:
+                        # Legacy format: single command per SysEx
+                        cmd = decoded[2]
+                        nparams = decoded[3]
+                        params = list(decoded[4:4 + nparams])
+                        events.append((tick, local_seq,
+                                       {'cmds': [(cmd, params)]}))
+                    local_seq += 1
+                continue
+
+            if msg_type in (0x80, 0x90, 0xA0, 0xB0, 0xE0):
+                tpos += 2
+            elif msg_type == 0xC0 or msg_type == 0xD0:
+                tpos += 1
+            elif status == 0xF2:
+                tpos += 2
+            elif status == 0xF3:
+                tpos += 1
+            elif status >= 0xF8:
+                pass
+
+    if not events:
+        raise ValueError(f'No SysEx tracker data found in {midi_path}')
+
+    events.sort(key=lambda e: (e[0], e[1]))
+
+    # Each event has absolute delay and its commands list
+    parsed_events = [(tick, ev['cmds']) for tick, _seq, ev in events]
+
+    # Rebuild raw bytes (convert absolute ticks back to relative delays)
+    out = bytearray()
+    prev_tick = 0
+    for delay, cmds in parsed_events:
+        relative_delay = delay - prev_tick
+        if relative_delay >= 0xF0:
+            out.append(0xF0 | ((relative_delay >> 8) & 0x0F))
+            out.append(relative_delay & 0xFF)
+        else:
+            out.append(relative_delay)
+        for cmd, params in cmds:
+            out.append(cmd)
+            out.extend(params)
+        prev_tick = delay
+
+    hdr = {'type_id': 0x0C2D, 'size_field': len(out), 'marker': 0}
+    return hdr, bytes(out)
+
+
+def json_to_song(sidecar):
+    """Reconstruct tracker binary from a JSON sidecar dict.
+
+    Returns (header_dict, raw_bytes).
+    """
+    hdr = sidecar.get('header', {'type_id': 0x0C2D, 'size_field': 0,
+                                  'marker': 0})
+    events = json_to_events(sidecar)
+    out = bytearray()
+    for delay, cmds in events:
+        if delay >= 0xF0:
+            out.append(0xF0 | ((delay >> 8) & 0x0F))
+            out.append(delay & 0xFF)
+        else:
+            out.append(delay)
+        for cmd, params in cmds:
+            out.append(cmd)
+            out.extend(params)
+    hdr = dict(hdr)
+    hdr['size_field'] = len(out)
+    return hdr, bytes(out)
 
 
 def parse_song_events(data, max_events=0):
@@ -175,6 +385,17 @@ class _MidiWriter:
         v = max(0, min(16383, value + 8192))
         self._ev(track, time, 0xE0 | channel, v & 0x7F, (v >> 7) & 0x7F)
 
+    def addSysEx(self, track, time, mfr_id, data):
+        # MIDI SysEx data bytes must be 7-bit (bit7=0).  Encode each
+        # 8-bit byte as two 7-bit values (high 7 bits, low 7 bits) so
+        # arbitrary binary data survives losslessly.
+        encoded = bytearray()
+        for b in data:
+            encoded.append((b >> 7) & 0x7F)
+            encoded.append(b & 0x7F)
+        self.tracks[track].append((time, bytes([0xF0, mfr_id])
+                                   + bytes(encoded) + b'\xf7'))
+
     @staticmethod
     def _vlq(value):
         out = [value & 0x7F]
@@ -200,15 +421,23 @@ class _MidiWriter:
 
 
 def song_to_midi(song_data, ticks_per_quart=480, bpm=120, track_name='Song'):
-    """Convert a song block (tracker format) to raw MIDI bytes."""
-    mf = _MidiWriter(1, ticks_per_quart)
+    """Convert a song block (tracker format) to raw MIDI bytes.
+
+    Track 0 carries standard MIDI events (notes, volume, pitch bend,
+    instruments).  Track 1 embeds every tracker command as a SysEx
+    message (manufacturer 0x7D, sub 0x00) for lossless round-trip.
+    """
+    mf = _MidiWriter(2, ticks_per_quart)
     track = 0
+    sysex_track = 1
     time = 0
     mf.addTrackName(track, time, track_name)
     mf.addTempo(track, time, bpm)
+    mf.addTrackName(sysex_track, time, 'tracker_raw')
 
     voices = {}
     global_vol = 100
+    seq = 0
 
     def _close(v, at_time):
         info = voices.pop(v, None)
@@ -221,7 +450,18 @@ def song_to_midi(song_data, ticks_per_quart=480, bpm=120, track_name='Song'):
 
     for delay, cmds in parse_song_events(song_data[12:]):
         time += delay
+        # Encode entire event (delay + commands) as one SysEx
+        # Format: [sub_id=0x01, absolute tick (32-bit), ncmds, ...]
+        event_data = bytearray()
+        event_data.append(0x01)  # sub_id for new format
+        event_data.extend(time.to_bytes(4, 'big'))
+        event_data.append(len(cmds))  # number of commands
         for cmd, params in cmds:
+            event_data.append(cmd)
+            event_data.append(len(params))
+            event_data.extend(params)
+
+            # Musical subset → standard MIDI on track 0
             if 0x10 <= cmd <= 0x1F and params:
                 voice = cmd & 0x0F
                 _close(voice, time)
@@ -252,6 +492,8 @@ def song_to_midi(song_data, ticks_per_quart=480, bpm=120, track_name='Song'):
             elif cmd in (0xF9, 0xFD, 0xFE, 0xFF):
                 for v in list(voices):
                     _close(v, time)
+        mf.addSysEx(sysex_track, time, 0x7D, bytes(event_data))
+        seq += 1
     for v in list(voices):
         _close(v, time)
 
@@ -569,3 +811,95 @@ class SoundArchive:
         sf2 = _chunk(b'RIFF', b'sfbk' + info + sdta + pdta)
         Path(output_path).write_bytes(sf2)
         return str(output_path)
+
+    def import_sample_bank(self, idx, wav_path, sample_rate=16000):
+        """Import a WAV as a sample_bank block (type 0x1000)."""
+        hdr = self.entry_header(idx)
+        if hdr is None or hdr['type_id'] != 0x1000:
+            raise ValueError(f'Block {idx} is not a sample bank')
+        with wave.open(str(wav_path), 'r') as w:
+            frames = w.readframes(w.getnframes())
+        pcm = bytes((b - 128) & 0xFF for b in frames)
+        new_block = struct.pack('<III', hdr['type_id'], hdr['size_field'],
+                                hdr['marker']) + pcm
+        off = self._entry_offset(idx)
+        end = self._entry_end_offset(idx)
+        self.raw = self.raw[:off] + new_block + self.raw[end:]
+
+    def import_instrument(self, idx, wav_path, sample_rate=16000):
+        """Import a WAV as an sfx_instr block (type 0x0AA7)."""
+        hdr = self.entry_header(idx)
+        if hdr is None or hdr['type_id'] != 0x0AA7:
+            raise ValueError(f'Block {idx} is not an sfx_instr')
+        with wave.open(str(wav_path), 'r') as w:
+            frames = w.readframes(w.getnframes())
+        pcm = bytes((b - 128) & 0xFF for b in frames)
+        new_block = struct.pack('<III', hdr['type_id'], len(pcm),
+                                hdr['marker']) + pcm
+        off = self._entry_offset(idx)
+        end = self._entry_end_offset(idx)
+        self.raw = self.raw[:off] + new_block + self.raw[end:]
+
+    def import_song_midi(self, idx, midi_path):
+        """Import a MIDI (+ SysEx or sidecar JSON) as a song block.
+
+        Checks for SysEx tracker data first.  Falls back to
+        ``<midi_path>.json`` sidecar if SysEx is absent.
+        """
+        hdr = self.entry_header(idx)
+        if hdr is None or hdr['type_id'] != 0x0C2D:
+            raise ValueError(f'Block {idx} is not a song')
+
+        midi_path = Path(midi_path)
+        json_path = midi_path.with_suffix('.json')
+
+        try:
+            new_hdr, data = midi_to_song(str(midi_path))
+        except ValueError:
+            if json_path.is_file():
+                sidecar = json.loads(json_path.read_text())
+                new_hdr, data = json_to_song(sidecar)
+            else:
+                raise
+
+        new_block = struct.pack('<III', new_hdr['type_id'],
+                                new_hdr['size_field'],
+                                new_hdr['marker']) + data
+        off = self._entry_offset(idx)
+        end = self._entry_end_offset(idx)
+        self.raw = self.raw[:off] + new_block + self.raw[end:]
+
+    def import_all_songs_from_midi(self, midi_dir):
+        """Batch-import all songs from a directory of .mid files."""
+        midi_dir = Path(midi_dir)
+        imported = []
+        for i in range(self.num_entries):
+            hdr = self.entry_header(i)
+            if hdr and hdr['type_id'] == 0x0C2D:
+                p = midi_dir / f'song_{i:03d}.mid'
+                if p.is_file():
+                    self.import_song_midi(i, str(p))
+                    imported.append(str(p))
+        return imported
+
+    def import_all_samples_from_wav(self, wav_dir, sample_rate=16000):
+        """Batch-import sample banks and instruments from WAV files."""
+        wav_dir = Path(wav_dir)
+        imported = []
+        for i in range(self.num_entries):
+            hdr = self.entry_header(i)
+            if hdr and hdr['type_id'] == 0x1000:
+                p = wav_dir / f'sample_bank_{i:03d}.wav'
+                if p.is_file():
+                    self.import_sample_bank(i, str(p), sample_rate)
+                    imported.append(str(p))
+            elif hdr and hdr['type_id'] == 0x0AA7:
+                p = wav_dir / f'instrument_{i:03d}.wav'
+                if p.is_file():
+                    self.import_instrument(i, str(p), sample_rate)
+                    imported.append(str(p))
+        return imported
+
+    def write_raw(self, output_path):
+        """Write the (possibly modified) archive bytes."""
+        Path(output_path).write_bytes(self.raw)
