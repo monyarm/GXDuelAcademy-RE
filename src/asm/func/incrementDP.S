@@ -5,7 +5,7 @@
 #define OFFSET r3
 #define DP_PTR r2
 #define LIMIT r0
-Increment_Duel_Points:
+IncrementDP:
     push {lr}
     ldr BASE_PTR, =BaseMemoryAddr
     ldr OFFSET, =(DuelPoints - BaseMemoryAddr)

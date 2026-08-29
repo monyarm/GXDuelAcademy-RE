@@ -73,7 +73,7 @@ CalculateDP:
     bl F_080E089C
     bl F_080898CC
     add r0, r7, #0
-    bl F_080E5768
+    bl IncrementDP
     movs r0, #28
     b .L_MainExit
     @ literal pool/table at 0x08AFE2
@@ -596,7 +596,7 @@ CalculateDP:
     bl F_080E089C
     bl F_080898CC
     add r0, r7, #0
-    bl F_080E5768
+    bl IncrementDP
     add r0, r6, #0
 .L_MainExit:
     add sp, #256
