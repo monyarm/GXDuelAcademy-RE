@@ -17,9 +17,12 @@ It writes a markdown plan (same template as the original hand-written one) so
 the iterative work stays reproducible.
 
 Usage:
-  python3 tools/gen_split_functions_plan.py                 # print to stdout
-  python3 tools/gen_split_functions_plan.py --out PLAN.md   # write the plan
-  python3 tools/gen_split_functions_plan.py --json          # machine list
+  python3 tools/gen_split_functions_plan.py                               # stdout
+  python3 tools/gen_split_functions_plan.py --out docs/superpowers/plans/split-referenced-functions.md
+  python3 tools/gen_split_functions_plan.py --json                        # machine list
+
+(``PLAN.md`` at the repo root is the separate cross-game duel-code analysis,
+not a target for this generator.)
 """
 
 import argparse

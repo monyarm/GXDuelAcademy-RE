@@ -30,7 +30,7 @@
 - SJIS user-defined glyphs (`F0–F2` pairs) must be registered in `src/data/sjis_ext.json`; text tooling accepts `{{name}}` tokens and hard-fails on unknown pairs. See `RE/research/sjis_extensions.md`.
 - `tmp/`, `rebuilt.gba`, and other build artifacts are ignored. Do not add generated output unless the task explicitly requires it.
 - ROM coverage: `python3 tools/coverage.py` walks the `.include` graph and reports what fraction of the ROM is still raw `.incbin` slices, listing the largest undecoded regions (the work queue). `python3 tools/find_refs.py --known` finds literal-pool code references to the known asset tables.
-- Decode backlog: `python3 tools/gen_split_functions_plan.py` scans the function sources for `bl F_XXXXXXXX` targets, finds those still emitted as raw `.incbin` slices (no `_F_XXXXXXXX.S` yet), and writes the next "split referenced functions" plan (`--out PLAN.md`, or `--json` for the machine list). Re-run it after each decode pass to refresh the backlog — each pass reveals further referenced raw functions.
+- Decode backlog: `python3 tools/gen_split_functions_plan.py` scans the function sources for `bl F_XXXXXXXX` targets, finds those still emitted as raw `.incbin` slices (no `_F_XXXXXXXX.S` yet), and writes the next "split referenced functions" plan (`--out docs/superpowers/plans/split-referenced-functions.md`, or `--json` for the machine list). Re-run it after each decode pass to refresh the backlog — each pass reveals further referenced raw functions. (The repo-root `PLAN.md` is the unrelated cross-game duel-code analysis; do not confuse it with this generator's output.)
 
 ## Graphics
 
