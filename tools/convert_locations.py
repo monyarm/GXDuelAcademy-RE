@@ -15,12 +15,12 @@ def main() -> None:
     directory = os.path.join(paths.PNG_DIR, 'locations')
     for name in locations.art_names():
         png = os.path.join(directory, f'{name}.png')
-        binary = os.path.join(directory, f'{name}.8bpp')
-        palette = os.path.join(directory, f'{name}.gbapal')
+        out = os.path.join(paths.ROOT, 'tmp', 'gfx', 'locations', name)
+        binary, palette = out + '.8bpp', out + '.gbapal'
         if (not os.path.exists(binary) or not os.path.exists(palette) or
                 os.path.getmtime(png) > min(os.path.getmtime(binary),
                                             os.path.getmtime(palette))):
-            subprocess.run([tool, png, '8', '64'], cwd=paths.ROOT, check=True)
+            subprocess.run([tool, png, '8', '64', out], cwd=paths.ROOT, check=True)
 
 
 if __name__ == '__main__':

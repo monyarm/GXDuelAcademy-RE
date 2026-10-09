@@ -10,8 +10,8 @@ ROM layout (pinned against main.S and the former committed assets):
 Both arrays use the same order as main.S / types.json.
 
 The PNGs are the stored artifact; assembler-ready raw bins (.4bpp +
-.gbapal) are derived at build time by tools/pngtobin and land next to
-the PNGs (gitignored).  Existing outputs are never overwritten unless
+.gbapal) are derived at build time by tools/pngtobin into
+tmp/gfx/<set>/ (gitignored).  Existing outputs are never overwritten unless
 --force is passed.  With --verify, re-renders into a scratch directory
 and compares byte-for-byte against src/png/icons/.
 """

@@ -22,6 +22,8 @@ ASM_DIR := $(SRC_DIR)/asm
 BIN_DIR := $(SRC_DIR)/bin
 DATA_DIR := $(SRC_DIR)/data
 PNG_DIR := $(SRC_DIR)/png
+# Derived assembler-ready bins (.4bpp/.8bpp/.gbapal), kept out of src/.
+GFX_DIR := tmp/gfx
 
 ASM_FILES := $(shell find $(ASM_DIR) -type f -name "*.s")
 ASM_FILES += $(shell find $(ASM_DIR) -type f -name "*.S")
@@ -166,17 +168,17 @@ $(CARD_ART_ASSETS): $(STAMP_DIR)/export_card_art.stamp
 # pattern rules: editing one PNG refreshes exactly its own bin pair;
 # nothing else is reconverted.  Icons are 16x16 4bpp, card art 80x80
 # 8bpp.  Delete a bin pair (or touch its PNG) to refresh it.
-$(PNG_DIR)/icons/%.4bpp $(PNG_DIR)/icons/%.gbapal &: \
+$(GFX_DIR)/icons/%.4bpp $(GFX_DIR)/icons/%.gbapal &: \
 		$(PNG_DIR)/icons/%.png $(PNG_DIR)/icons/%.bitcorr tools/pngtobin
-	tools/pngtobin $< 4 16
+	tools/pngtobin $< 4 16 $(GFX_DIR)/icons/$*
 
-$(PNG_DIR)/cards/%.8bpp $(PNG_DIR)/cards/%.gbapal &: \
+$(GFX_DIR)/cards/%.8bpp $(GFX_DIR)/cards/%.gbapal &: \
 		$(PNG_DIR)/cards/%.png $(PNG_DIR)/cards/%.bitcorr tools/pngtobin
-	tools/pngtobin $< 8 64
+	tools/pngtobin $< 8 64 $(GFX_DIR)/cards/$*
 
-$(PNG_DIR)/card_thumbs/%.8bpp $(PNG_DIR)/card_thumbs/%.gbapal &: \
+$(GFX_DIR)/card_thumbs/%.8bpp $(GFX_DIR)/card_thumbs/%.gbapal &: \
 		$(PNG_DIR)/card_thumbs/%.png $(PNG_DIR)/card_thumbs/%.bitcorr tools/pngtobin
-	tools/pngtobin $< 8 32
+	tools/pngtobin $< 8 32 $(GFX_DIR)/card_thumbs/$*
 
 # Booster-pack art: extracted PNG/bitcorr pairs named after the
 # slugified pack names from shop.json (see tools/export_card_packs.py).
@@ -195,12 +197,12 @@ PACK_ART_ASSETS := $(foreach stem,$(PACK_ART_STEMS),$(PNG_DIR)/packs/$(stem).png
 $(PACK_ART_ASSETS): $(STAMP_DIR)/export_card_packs.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(PNG_DIR)/packs/%.8bpp $(PNG_DIR)/packs/%.gbapal &: \
+$(GFX_DIR)/packs/%.8bpp $(GFX_DIR)/packs/%.gbapal &: \
 		$(PNG_DIR)/packs/%.png $(PNG_DIR)/packs/%.bitcorr tools/pngtobin
-	tools/pngtobin $< 8 48
+	tools/pngtobin $< 8 48 $(GFX_DIR)/packs/$*
 
-PACK_ART_BINS := $(foreach stem,$(PACK_ART_STEMS),$(PNG_DIR)/packs/$(stem).8bpp \
-                  $(PNG_DIR)/packs/$(stem).gbapal)
+PACK_ART_BINS := $(foreach stem,$(PACK_ART_STEMS),$(GFX_DIR)/packs/$(stem).8bpp \
+                  $(GFX_DIR)/packs/$(stem).gbapal)
 
 $(STAMP_DIR)/export_locations.stamp: tools/export_locations.py $(DATA_DIR)/locations.jsonc $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
@@ -226,18 +228,18 @@ DUELIST_ASSETS := $(foreach stem,$(DUELIST_STEMS),$(foreach v,0 1 2 3 4,\
 $(DUELIST_ASSETS): $(STAMP_DIR)/export_duelists.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(PNG_DIR)/duelists/%.8bpp $(PNG_DIR)/duelists/%.gbapal &: \
+$(GFX_DIR)/duelists/%.8bpp $(GFX_DIR)/duelists/%.gbapal &: \
 		$(PNG_DIR)/duelists/%.png $(PNG_DIR)/duelists/%.bitcorr tools/pngtobin
-	tools/pngtobin $< 8 64
+	tools/pngtobin $< 8 64 $(GFX_DIR)/duelists/$*
 
 DUELIST_BINS := $(foreach stem,$(DUELIST_STEMS),$(foreach v,0 1 2 3 4,\
-                 $(PNG_DIR)/duelists/$(stem)_v$(v).8bpp \
-                 $(PNG_DIR)/duelists/$(stem)_v$(v).gbapal))
+                 $(GFX_DIR)/duelists/$(stem)_v$(v).8bpp \
+                 $(GFX_DIR)/duelists/$(stem)_v$(v).gbapal))
 
-ICON_BINS := $(foreach key,$(ICON_KEYS),$(PNG_DIR)/icons/$(key).4bpp \
-              $(PNG_DIR)/icons/$(key).gbapal)
-CARD_ART_BINS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),$(PNG_DIR)/$(d)/$(stem).8bpp \
-                  $(PNG_DIR)/$(d)/$(stem).gbapal))
+ICON_BINS := $(foreach key,$(ICON_KEYS),$(GFX_DIR)/icons/$(key).4bpp \
+              $(GFX_DIR)/icons/$(key).gbapal)
+CARD_ART_BINS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),$(GFX_DIR)/$(d)/$(stem).8bpp \
+                  $(GFX_DIR)/$(d)/$(stem).gbapal))
 
 
 .PHONY: all clean verify reassemble disassemble diff-generated check-tools locations-bins
@@ -408,7 +410,7 @@ $(ROM_FILLER): tools/gen_filler.py
 	python3 $< $@
 
 $(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(LINKER_SCRIPT)
-	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(PNG_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
+	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(GFX_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
 	$(OBJCOPY) -O binary tmp/temp.elf $@
 	@rm tmp/temp.o tmp/temp.elf

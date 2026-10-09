@@ -18,8 +18,8 @@ src/data/card.json in array order.  Files are named after the zero-
 padded card password (card.json passcode); the dummy slot is '_dummy'.
 
 The PNGs are the stored artifact; assembler-ready raw bins (.8bpp +
-.gbapal) are derived at build time by tools/pngtobin and land next to
-the PNGs (gitignored).  Existing outputs are never overwritten unless
+.gbapal) are derived at build time by tools/pngtobin into
+tmp/gfx/<set>/ (gitignored).  Existing outputs are never overwritten unless
 --force is passed.  With --verify, re-renders into a scratch directory
 and compares byte-for-byte against src/png/cards/.
 """

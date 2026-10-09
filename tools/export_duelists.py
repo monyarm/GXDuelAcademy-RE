@@ -16,8 +16,8 @@ Slots are indexed by character id 0..28 from src/data/characters.json
 yet mapped; v0 is the neutral portrait used in menus).
 
 The PNGs are the stored artifact; assembler-ready raw bins (.8bpp +
-.gbapal) are derived at build time by tools/pngtobin and land next to
-the PNGs (gitignored).  Existing outputs are never overwritten unless
+.gbapal) are derived at build time by tools/pngtobin into
+tmp/gfx/<set>/ (gitignored).  Existing outputs are never overwritten unless
 --force is passed.  With --verify, re-renders into a scratch directory
 and compares byte-for-byte against src/png/duelists/.
 """

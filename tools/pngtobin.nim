@@ -45,8 +45,12 @@ when isMainModule:
   # format keeps only the real entries (icons: 16, card art: 64).
   let palSize = if commandLineParams().len > 2: parseInt(commandLineParams()[2]) else: 0
   let binExt = if bpp == gfx8bpp: ".8bpp" else: ".4bpp"
-  let bin = png.replace(".png", binExt);
-  let pal = png.replace(".png", ".gbapal");
+  # Optional fourth argument: output path without extension (default:
+  # next to the PNG).  The build writes derived bins under tmp/gfx/.
+  let outBase = if commandLineParams().len > 3: commandLineParams()[3] else: png.replace(".png", "")
+  createDir(parentDir(outBase))
+  let bin = outBase & binExt
+  let pal = outBase & ".gbapal"
   let bitCorrection = png.replace(".png", ".bitcorr");
 
   var conf = GfxInfo(
