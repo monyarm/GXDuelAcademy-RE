@@ -18,9 +18,10 @@ Conventions (derived from the original ROM):
     first string of the system_strings blob (label `system_strings`),
     EXCEPT ID 5's short-name slot, which points at a blank string inside
     debug_strings.S (label `roster_short_empty`).
-  - Entries with "short_uses_full": true alias their full-name string for
-    the short table (the original ROM does this for Dimitri, Torrey,
-    Sadie and Proctor); every other character has its own short string.
+  - Entries without "en_short" alias their full-name string for the
+    short table (the original ROM does this for Dimitri, Torrey, Shadow
+    Duelist, Sadie and Proctor).  An "en_short" equal to "en" is still
+    stored as its own string, as the ROM does for e.g. Sartyr.
 """
 
 import json
@@ -78,7 +79,7 @@ def generate(characters: list):
             short_entries.append((cid, SHORT_EMPTY_LABEL if cid == FIRST_CHARACTER_ID
                                   else RESERVED_LABEL))
             continue
-        if card.get('short_uses_full'):
+        if 'en_short' not in card:   # short-name table reuses the full name
             short_entries.append((cid, f'char_full_{fslug}'))
             continue
         label = f'char_short_{sslug}'
@@ -98,7 +99,7 @@ def generate(characters: list):
         if 'en' not in characters[cid - FIRST_CHARACTER_ID]:
             comment = f'   @ id {cid} reserved.' + \
                 (' (blank)' if cid == FIRST_CHARACTER_ID else '')
-        elif characters[cid - FIRST_CHARACTER_ID].get('short_uses_full'):
+        elif 'en_short' not in characters[cid - FIRST_CHARACTER_ID]:
             comment = f'   @ id {cid} aliases full name'
         tables.append(f'.word {entry}{comment}\n')
 

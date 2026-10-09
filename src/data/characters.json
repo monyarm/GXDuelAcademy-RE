@@ -79,9 +79,7 @@
  },
  {
   "en": "Dimitri",
-  "en_short": "Dimitri",
-  "jp": "神楽坂",
-  "short_uses_full": true
+  "jp": "神楽坂"
  },
  {
   "en": "Damon",
@@ -90,9 +88,7 @@
  },
  {
   "en": "Torrey",
-  "en_short": "Torrey",
-  "jp": "高寺",
-  "short_uses_full": true
+  "jp": "高寺"
  },
  {
   "en": "Blair",
@@ -122,8 +118,6 @@
  },
  {
   "en": "Shadow Duelist",
-  "en_short": "Shadow Duelist",
-  "short_uses_full": true,
   "jp": "タイタン"
  },
  {
@@ -149,15 +143,11 @@
  },
  {
   "en": "Sadie",
-  "en_short": "Sadie",
-  "jp": "セイコ",
-  "short_uses_full": true
+  "jp": "セイコ"
  },
  {},
  {
   "en": "Proctor",
-  "en_short": "Proctor",
-  "jp": "試験官",
-  "short_uses_full": true
+  "jp": "試験官"
  }
 ]

@@ -90,6 +90,9 @@ Sizes are file offsets; % is of the 32 MiB ROM.
 - 5606 unnamed RAM literals. The top ones are `0x03000040` (885 uses), `0x02019F00` (418), `0x0200A2A0` (388) and `0x02028160` (378).
 - Checked our notes: the cheats file is empty, and `RE/RE.txt` only has the 7 addresses already in `const.inc`. New names will have to come from tracing code (or emulator RAM watching), and any new `.equ` needs your OK, per the earlier LifePoints mix-up.
 
+### [ ] 12. Derive hardcoded counts in older exporters
+- `export_card_art.py` (`NUM_CARDS = 1200`), `export_locations.py` (`NUM_LOCATIONS = 26`), pack slot count in `gxda.shop`: read from card.json / locations.jsonc / ROM tables instead (same rule as the duelist refactor).
+
 ## Suggested order
 1 (the big win, small effort), then 2, then 10, then 3, then 5, then 4/7/9, then 6. 8 and 11 are opportunistic.
 
