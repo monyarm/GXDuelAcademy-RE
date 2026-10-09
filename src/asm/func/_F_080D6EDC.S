@@ -1,0 +1,157 @@
+.file "_F_080D6EDC.S"
+.thumb
+    push	{r4, r5, r6, lr}
+    sub	sp, #8
+    bl	F_080E254C
+    movs	r6, #192
+    lsl	r6, r6, #19
+    movs	r1, #128
+    lsl	r1, r1, #9
+    add	r0, r6, #0
+    bl	FastClearMemory
+    movs	r0, #224
+    lsl	r0, r0, #19
+    movs	r1, #128
+    lsl	r1, r1, #3
+    bl	FastClearMemory
+    movs	r4, #160
+    lsl	r4, r4, #19
+    ldr	r1, =0x0944D1CC
+    add	r0, r4, #0
+    movs	r2, #32
+    bl	LoadDataInWordChuncks
+    movs	r5, #0
+    strh	r5, [r4, #0]
+    ldr	r0, =0x0202B540
+    bl	F_080E137C
+    ldr	r0, =0x0202B0E0
+    bl	F_080E3ED8
+    movs	r0, #128
+    lsl	r0, r0, #19
+    strh	r5, [r0, #0]
+    ldr	r0, =0x03000040
+    movs	r1, #186
+    lsl	r1, r1, #1
+    add	r0, r0, r1
+    movs	r1, #1
+    strh	r1, [r0, #0]
+    ldr	r1, =0x04000008
+    movs	r0, #11
+    strh	r0, [r1, #0]
+    add	r1, #2
+    movs	r2, #133
+    lsl	r2, r2, #1
+    add	r0, r2, #0
+    strh	r0, [r1, #0]
+    add	r1, #2
+    movs	r2, #161
+    lsl	r2, r2, #2
+    add	r0, r2, #0
+    strh	r0, [r1, #0]
+    add	r1, #2
+    add	r2, #132
+    add	r0, r2, #0
+    strh	r0, [r1, #0]
+    ldr	r0, =0x06008040
+    ldr	r1, =0x095352CC
+    movs	r2, #128
+    lsl	r2, r2, #6
+    bl	LoadDataInWordChuncks
+    ldr	r0, =0x05000020
+    ldr	r1, =0x095372CC
+    movs	r2, #32
+    bl	LoadDataInWordChuncks
+    add	r3, r6, #0
+    ldr	r1, =0x095372EC
+    ldr	r6, =0x0953779C
+    movs	r0, #128
+    lsl	r0, r0, #5
+    add	r5, r0, #0
+    movs	r4, #19
+.L_loop_2:
+    movs	r2, #29
+.L_loop:
+    ldrh	r0, [r1, #0]
+    add	r1, #2
+    add	r0, #2
+    orr	r0, r5
+    strh	r0, [r3, #0]
+    add	r3, #2
+    sub	r2, #1
+    cmp	r2, #0
+    bge	.L_loop
+    add	r3, #4
+    sub	r4, #1
+    cmp	r4, #0
+    bge	.L_loop_2
+    ldr	r0, =0x06000800
+    movs	r1, #129
+    lsl	r1, r1, #1
+    str	r1, [sp, #0]
+    str	r6, [sp, #4]
+    movs	r1, #1
+    movs	r2, #0
+    movs	r3, #2
+    bl	CardPileBackgroundLoad
+    ldr	r1, =0x095289D0
+    add	r1, #8
+    ldr	r0, =0x05000060
+    movs	r2, #32
+    bl	LoadDataInWordChuncks
+    ldr	r0, =0x0600B0C0
+    ldr	r1, =0x09528EE8
+    movs	r2, #192
+    bl	LoadDataInWordChuncks
+    ldr	r3, =0x06001826
+.L_loop_4:
+    movs	r6, #195
+    lsl	r6, r6, #1
+    movs	r2, #192
+    lsl	r2, r2, #6
+    add	r1, r2, #0
+    add	r0, r6, #0
+    orr	r0, r1
+    strh	r0, [r3, #0]
+    add	r2, r3, #0
+    add	r2, #64
+    add	r0, r6, #3
+    orr	r0, r1
+    strh	r0, [r2, #0]
+    add	r3, #2
+    add	r5, r6, #1
+    orr	r5, r1
+    add	r2, r6, #4
+    orr	r2, r1
+    movs	r4, #8
+.L_loop_3:
+    strh	r5, [r3, #0]
+    add	r0, r3, #0
+    add	r0, #64
+    strh	r2, [r0, #0]
+    add	r3, #2
+    sub	r4, #1
+    cmp	r4, #0
+    bge	.L_loop_3
+    add	r0, r6, #2
+    movs	r1, #192
+    lsl	r1, r1, #6
+    add	r2, r1, #0
+    orr	r0, r2
+    strh	r0, [r3, #0]
+    add	r1, r3, #0
+    add	r1, #64
+    add	r0, r6, #5
+    orr	r0, r2
+    strh	r0, [r1, #0]
+    bl	F_080D6404
+    movs	r1, #128
+    lsl	r1, r1, #19
+    movs	r2, #152
+    lsl	r2, r2, #5
+    add	r0, r2, #0
+    strh	r0, [r1, #0]
+    add	sp, #8
+    pop	{r4, r5, r6}
+    pop	{r0}
+    bx	r0
+    .ltorg

@@ -1,0 +1,81 @@
+.file "_F_0807C4D0.S"
+.thumb
+    push	{r4, r5, r6, lr}
+    sub	sp, #4
+    bl	F_08008CF4
+    add	r4, r0, #0
+    lsl	r4, r4, #16
+    lsr	r4, r4, #16
+    add	r0, r4, #0
+    bl	F_08008C6C
+    add	r5, r0, #0
+    movs	r1, #127
+    and	r4, r1
+    cmp	r4, #10
+    bhi	.L_skip
+    cmp	r5, #255
+    beq	.L_skip
+    ldr	r3, =PlayerDuelData
+    and	r0, r1
+    lsl	r1, r0, #2
+    add	r1, r1, r0
+    lsl	r1, r1, #4
+    movs	r0, #128
+    and	r0, r5
+    asr	r0, r0, #7
+    ldr	r2, =0x00002B08
+    mul	r0, r2
+    add	r1, r1, r0
+    add	r1, r1, r3
+    add	r1, #51
+    ldrb	r1, [r1, #0]
+    lsl	r0, r1, #27
+    cmp	r0, #0
+    bge	.L_skip
+    add	r0, r5, #0
+    movs	r1, #31
+    bl	F_0800E158
+    lsl	r0, r0, #16
+    cmp	r0, #0
+    beq	.L_skip
+    ldr	r0, =0x060143C0
+    ldr	r1, =0x092731B0
+    movs	r2, #16
+    str	r2, [sp, #0]
+    movs	r2, #2
+    movs	r3, #4
+    bl	F_080E3DA8
+    ldr	r0, =0x02028160
+    add	r1, r0, #0
+    add	r1, #40
+    add	r0, #41
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #8
+    ldrb	r1, [r1, #0]
+    orr	r0, r1
+    bl	F_0807BCD4
+    add	r4, r0, #0
+    lsl	r5, r4, #16
+    lsr	r5, r5, #16
+    lsr	r4, r4, #16
+    add	r0, r5, #0
+    sub	r0, #12
+    sub	r4, #11
+    lsl	r4, r4, #16
+    orr	r0, r4
+    ldr	r1, =0x00008080
+    ldr	r6, =0x0000061E
+    add	r2, r6, #0
+    bl	F_080E2DF4
+    add	r5, #4
+    orr	r5, r4
+    ldr	r1, =0x000080B0
+    add	r0, r5, #0
+    add	r2, r6, #0
+    bl	F_080E2DF4
+.L_skip:
+    add	sp, #4
+    pop	{r4, r5, r6}
+    pop	{r0}
+    bx	r0
+    .ltorg

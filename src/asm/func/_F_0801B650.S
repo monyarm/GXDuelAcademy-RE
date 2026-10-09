@@ -1,0 +1,91 @@
+.file "_F_0801B650.S"
+.thumb
+    push	{r4, r5, r6, r7, lr}
+    mov	r7, r8
+    push	{r7}
+    ldr	r0, =0x020214E0
+    mov	r8, r0
+    ldrh	r1, [r0, #2]
+    movs	r5, #128
+    add	r0, r5, #0
+    and	r0, r1
+    lsl	r0, r0, #16
+    lsr	r6, r0, #23
+    movs	r4, #127
+    add	r7, r4, #0
+    and	r7, r1
+    add	r0, r6, #0
+    add	r1, r7, #0
+    movs	r2, #10
+    bl	F_0800E0E0
+    ldr	r3, =card_number_to_id
+    ldr	r2, =PlayerDuelData
+    mov	r0, r8
+    ldrh	r1, [r0, #2]
+    and	r4, r1
+    lsl	r0, r4, #2
+    add	r0, r0, r4
+    lsl	r0, r0, #4
+    and	r5, r1
+    lsl	r5, r5, #16
+    lsr	r5, r5, #23
+    ldr	r1, =0x00002B08
+    mul	r1, r5
+    add	r0, r0, r1
+    add	r0, r0, r2
+    ldrh	r0, [r0, #36]
+    lsl	r0, r0, #17
+    lsr	r0, r0, #16
+    add	r0, r0, r3
+    ldrh	r1, [r0, #0]
+    ldr	r0, =0x000015D2
+    cmp	r1, r0
+    beq	.L_skip
+    cmp	r1, r0
+    bgt	.L_skip_2
+    ldr	r0, =0x00001419
+    cmp	r1, r0
+    beq	.L_skip
+    ldr	r0, =0x00001566
+    cmp	r1, r0
+    beq	.L_skip
+    b	.L_skip_3
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_2:
+    ldr	r0, =0x00001912
+    cmp	r1, r0
+    beq	.L_skip
+    add	r0, #3
+    cmp	r1, r0
+    bne	.L_skip_3
+.L_skip:
+    add	r0, r6, #0
+    add	r1, r7, #0
+    movs	r2, #14
+    bl	F_0800E11C
+.L_skip_3:
+    add	r0, r6, #0
+    add	r1, r7, #0
+    movs	r2, #12
+    bl	F_0800E11C
+    add	r0, r6, #0
+    add	r1, r7, #0
+    movs	r2, #13
+    bl	F_0800E11C
+    ldr	r1, =0x020214E0
+    movs	r2, #145
+    lsl	r2, r2, #4
+    add	r1, r1, r2
+    movs	r0, #33
+    neg	r0, r0
+    ldrb	r2, [r1, #0]
+    and	r0, r2
+    strb	r0, [r1, #0]
+    pop	{r3}
+    mov	r8, r3
+    pop	{r4, r5, r6, r7}
+    pop	{r0}
+    bx	r0
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg

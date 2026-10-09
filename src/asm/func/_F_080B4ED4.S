@@ -1,0 +1,68 @@
+.file "_F_080B4ED4.S"
+.thumb
+    push	{r4, lr}
+    ldr	r3, =0x0200BBB0
+    ldr	r0, =0x0000E188
+    add	r4, r3, r0
+    ldr	r1, [r4, #0]
+    lsl	r1, r1, #13
+    lsr	r0, r1, #28
+    add	r1, r0, #0
+    ldr	r2, =0x000070C4
+    mul	r1, r2
+    add	r1, r1, r3
+    sub	r2, #4
+    add	r1, r1, r2
+    ldrh	r1, [r1, #0]
+    lsl	r1, r1, #20
+    lsr	r1, r1, #20
+    bl	F_080AA4F4
+    lsl	r0, r0, #16
+    lsr	r0, r0, #16
+    bl	F_080ADF30
+    movs	r0, #4
+    bl	F_080B8B58
+    ldr	r3, =0x0200A2A0
+    ldr	r0, =0x000018D8
+    add	r1, r3, r0
+    movs	r0, #2
+    neg	r0, r0
+    ldrb	r2, [r1, #0]
+    and	r0, r2
+    strb	r0, [r1, #0]
+    ldr	r1, [r4, #0]
+    lsl	r1, r1, #13
+    lsr	r0, r1, #28
+    lsl	r0, r0, #2
+    add	r0, r0, r3
+    ldr	r2, =0x00001804
+    add	r0, r0, r2
+    ldr	r2, [r0, #0]
+    lsl	r2, r2, #14
+    lsr	r2, r2, #20
+    lsr	r1, r1, #28
+    lsl	r1, r1, #2
+    add	r1, r1, r3
+    ldr	r0, =0x00001806
+    add	r1, r1, r0
+    ldrh	r1, [r1, #0]
+    lsr	r0, r1, #2
+    lsl	r0, r0, #24
+    lsr	r0, r0, #24
+    add	r2, r2, r0
+    ldr	r1, =0x000018EC
+    add	r0, r3, r1
+    strh	r2, [r0, #0]
+    ldr	r2, =0x00001818
+    add	r3, r3, r2
+    movs	r0, #63
+    neg	r0, r0
+    ldrb	r1, [r3, #0]
+    and	r0, r1
+    movs	r1, #16
+    orr	r0, r1
+    strb	r0, [r3, #0]
+    pop	{r4}
+    pop	{r0}
+    bx	r0
+    .ltorg

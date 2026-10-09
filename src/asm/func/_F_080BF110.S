@@ -1,0 +1,300 @@
+.file "_F_080BF110.S"
+.thumb
+    push	{r4, r5, r6, r7, lr}
+    mov	r7, sl
+    mov	r6, r9
+    mov	r5, r8
+    push	{r5, r6, r7}
+    sub	sp, #8
+    ldr	r7, =0x0200A1D0
+    ldrh	r6, [r7, #18]
+    cmp	r6, #1
+    bne	.L_skip
+    b	.L_skip_2
+.L_skip:
+    cmp	r6, #1
+    bgt	.L_skip_3
+    cmp	r6, #0
+    beq	.L_skip_4
+    b	.L_skip_5
+    .ltorg
+.L_skip_3:
+    cmp	r6, #2
+    bne	.L_skip_6
+    b	.L_skip_7
+.L_skip_6:
+    cmp	r6, #3
+    bne	.L_skip_8
+    b	.L_skip_9
+.L_skip_8:
+    b	.L_skip_5
+.L_skip_4:
+    ldr	r5, =0x0202B0C0
+    add	r0, r5, #0
+    movs	r1, #48
+    bl	FastClearMemory
+    ldr	r4, =BaseMemoryAddr
+    ldr	r0, =0x00003844
+    add	r4, r4, r0
+    ldr	r0, [r4, #0]
+    add	r1, r5, #0
+    stmia	r1!, {r0}
+    bl	F_080DCA00
+    ldrb	r2, [r5, #4]
+    lsl	r1, r2, #26
+    lsr	r1, r1, #26
+    add	r1, #1
+    movs	r3, #63
+    and	r1, r3
+    movs	r0, #64
+    neg	r0, r0
+    ldrb	r2, [r5, #20]
+    and	r0, r2
+    orr	r0, r1
+    strb	r0, [r5, #20]
+    movs	r7, #15
+    movs	r1, #240
+    lsl	r1, r1, #2
+    ldrh	r3, [r5, #4]
+    and	r1, r3
+    ldr	r0, =0xFFFFFC3F
+    mov	sl, r0
+    ldrh	r2, [r5, #20]
+    and	r0, r2
+    orr	r0, r1
+    strh	r0, [r5, #20]
+    movs	r3, #3
+    mov	r9, r3
+    mov	r0, r9
+    ldrb	r1, [r5, #21]
+    and	r0, r1
+    movs	r2, #4
+    mov	r8, r2
+    mov	r3, r8
+    orr	r0, r3
+    strb	r0, [r5, #21]
+    add	r0, r5, #0
+    add	r0, #20
+    bl	F_080DC8FC
+    str	r0, [r5, #16]
+    ldr	r1, [r4, #0]
+    ldr	r0, =0x0000018B
+    cmp	r1, r0
+    bhi	.L_skip_10
+    str	r6, [r5, #8]
+    add	r1, r5, #0
+    add	r1, #12
+    movs	r0, #0
+    bl	F_080DC970
+    b	.L_skip_11
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_10:
+    ldrb	r1, [r5, #4]
+    lsl	r0, r1, #26
+    lsr	r0, r0, #26
+    sub	r0, #1
+    movs	r2, #63
+    and	r0, r2
+    movs	r1, #64
+    neg	r1, r1
+    ldrb	r3, [r5, #12]
+    and	r1, r3
+    orr	r1, r0
+    strb	r1, [r5, #12]
+    ldrh	r1, [r5, #4]
+    lsl	r0, r1, #22
+    lsr	r0, r0, #28
+    and	r7, r0
+.L_loop:
+    lsl	r1, r7, #6
+    mov	r0, sl
+    ldrh	r2, [r5, #12]
+    and	r0, r2
+    orr	r0, r1
+    strh	r0, [r5, #12]
+    mov	r0, r9
+    ldrb	r3, [r5, #13]
+    and	r0, r3
+    mov	r1, r8
+    orr	r0, r1
+    strb	r0, [r5, #13]
+    add	r0, r5, #0
+    add	r0, #12
+    bl	F_080DC8FC
+    str	r0, [r5, #8]
+.L_skip_11:
+    ldr	r5, =0x0202B0C0
+    ldr	r0, [r5, #0]
+    str	r0, [r5, #24]
+    add	r1, r5, #0
+    add	r1, #32
+    bl	F_080DCA00
+    ldr	r0, [r5, #28]
+    add	r1, r5, #0
+    add	r1, #36
+    bl	F_080DCA00
+    bl	F_080BEB54
+    ldr	r4, =0x06010200
+    movs	r1, #128
+    lsl	r1, r1, #7
+    add	r0, r4, #0
+    bl	FastClearMemory
+    ldr	r0, =0x05000260
+    ldr	r1, =0x0950D9A4
+    movs	r2, #32
+    bl	LoadDataInWordChuncks
+.L_loop_2:
+    ldr	r1, =0x0950C144
+    add	r0, r4, #0
+    movs	r2, #13
+    movs	r3, #15
+    bl	F_080E3D74
+    ldr	r0, =0x05000280
+    ldr	r1, =0x0950E004
+    movs	r2, #192
+    bl	LoadDataInWordChuncks
+    ldr	r0, =0x06015100
+    ldr	r1, =0x0950D9C4
+    movs	r2, #10
+    movs	r3, #5
+    bl	F_080E3D74
+    ldr	r0, =0x05000340
+    ldr	r1, =0x0950E5C4
+    movs	r2, #32
+    bl	LoadDataInWordChuncks
+    ldr	r0, =0x06015000
+    ldr	r1, =0x0950E0C4
+    movs	r2, #8
+    movs	r3, #5
+    bl	F_080E3D74
+    ldr	r1, =0x05000210
+    movs	r0, #0
+    strh	r0, [r1, #0]
+    ldrh	r5, [r5, #32]
+    lsl	r0, r5, #22
+    lsr	r0, r0, #28
+    bl	F_080BEAC8
+    ldr	r1, =0x0200A1D0
+    ldrh	r0, [r1, #18]
+    add	r0, #1
+    strh	r0, [r1, #18]
+    b	.L_skip_5
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_2:
+    movs	r4, #128
+    lsl	r4, r4, #19
+    ldrh	r1, [r4, #0]
+    ldr	r0, =0x0000FDFF
+    and	r0, r1
+    strh	r0, [r4, #0]
+    movs	r0, #192
+    lsl	r0, r0, #19
+    movs	r5, #128
+    lsl	r5, r5, #4
+    add	r1, r5, #0
+    bl	FastClearMemory
+    ldr	r1, =0x0400000E
+    movs	r0, #8
+    strh	r0, [r1, #0]
+    bl	F_080BE954
+    ldr	r1, =0x0400001C
+    movs	r0, #4
+    strh	r0, [r1, #0]
+    ldr	r0, =0x0202B0C0
+    ldr	r0, [r0, #24]
+    bl	F_080BEC70
+    ldr	r1, =0x04000040
+    ldr	r2, =0x000078F0
+    add	r0, r2, #0
+    strh	r0, [r1, #0]
+    add	r1, #4
+    ldr	r3, =0x00009719
+    add	r0, r3, #0
+    strh	r0, [r1, #0]
+    add	r1, #6
+    movs	r0, #63
+    strh	r0, [r1, #0]
+    sub	r1, #2
+    movs	r0, #55
+    strh	r0, [r1, #0]
+    ldrh	r0, [r4, #0]
+    movs	r2, #128
+    lsl	r2, r2, #6
+    add	r1, r2, #0
+    orr	r0, r1
+    strh	r0, [r4, #0]
+    ldr	r4, =0x06001000
+    add	r0, r4, #0
+    add	r1, r5, #0
+    bl	FastClearMemory
+    movs	r0, #200
+    str	r0, [sp, #0]
+    ldr	r0, =0x0950A0D8
+    str	r0, [sp, #4]
+    add	r0, r4, #0
+    movs	r1, #1
+    movs	r2, #15
+    movs	r3, #9
+    b	.L_skip_12
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_7:
+    ldr	r0, =0x06001000
+    movs	r1, #8
+    str	r1, [sp, #0]
+    ldr	r1, =0x094EEF58
+    str	r1, [sp, #4]
+    movs	r1, #1
+    movs	r2, #0
+    movs	r3, #15
+.L_skip_12:
+    bl	CardPileBackgroundLoad
+    ldrh	r0, [r7, #18]
+    add	r0, #1
+    strh	r0, [r7, #18]
+    b	.L_skip_5
+    .ltorg
+.L_skip_9:
+    ldr	r1, =0x04000008
+    movs	r3, #194
+    lsl	r3, r3, #2
+    add	r0, r3, #0
+    strh	r0, [r1, #0]
+    bl	F_080BE980
+    movs	r2, #128
+    lsl	r2, r2, #19
+    ldrh	r0, [r2, #0]
+    movs	r3, #160
+    lsl	r3, r3, #4
+    add	r1, r3, #0
+    orr	r0, r1
+    strh	r0, [r2, #0]
+    ldr	r1, =0x04000050
+    ldr	r2, =0x00001E41
+    add	r0, r2, #0
+    strh	r0, [r1, #0]
+    add	r1, #2
+    ldr	r3, =0x00000808
+    add	r0, r3, #0
+    strh	r0, [r1, #0]
+    bl	F_080BE888
+    movs	r0, #0
+    strh	r0, [r7, #18]
+    movs	r0, #1
+    b	.L_skip_13
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_5:
+    movs	r0, #0
+.L_skip_13:
+    add	sp, #8
+    pop	{r3, r4, r5}
+    mov	r8, r3
+    mov	r9, r4
+    mov	sl, r5
+    pop	{r4, r5, r6, r7}
+    pop	{r1}
+    bx	r1
+    .hword 0x0000   @ pad to 4-byte boundary

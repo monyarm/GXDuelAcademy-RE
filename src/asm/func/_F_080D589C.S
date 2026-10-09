@@ -1,0 +1,62 @@
+.file "_F_080D589C.S"
+.thumb
+    push	{r4, r5, lr}
+    ldr	r4, =0xFFFFF7F8
+    add	sp, r4
+    ldr	r1, =0x0946D82E
+    ldr	r4, =0x0202B0C0
+    ldr	r2, [r4, #12]
+    add	r0, sp, #8
+    bl	F_080E1FF0
+    ldr	r0, =0x0202B510
+    ldr	r5, =0x0202B540
+    movs	r2, #176
+    lsl	r2, r2, #2
+    movs	r1, #6
+    str	r1, [sp, #0]
+    add	r1, r5, #0
+    movs	r3, #15
+    bl	F_0800457C
+    ldr	r0, =0x000A0014
+    movs	r1, #0
+    add	r2, sp, #8
+    bl	F_080046C4
+    ldr	r0, =0x0202B4F0
+    movs	r2, #160
+    lsl	r2, r2, #2
+    movs	r1, #22
+    str	r1, [sp, #0]
+    movs	r1, #4
+    str	r1, [sp, #4]
+    add	r1, r5, #0
+    movs	r3, #14
+    bl	F_08000B14
+    ldr	r2, =0x097F37FC
+    movs	r0, #120
+    str	r0, [sp, #0]
+    movs	r0, #128
+    str	r0, [sp, #4]
+    movs	r0, #3
+    movs	r1, #0
+    movs	r3, #0
+    bl	F_08000BFC
+    movs	r0, #65
+    neg	r0, r0
+    ldrb	r1, [r4, #16]
+    and	r0, r1
+    movs	r1, #32
+    orr	r0, r1
+    strb	r0, [r4, #16]
+    movs	r0, #16
+    neg	r0, r0
+    ldrb	r1, [r4, #17]
+    and	r0, r1
+    movs	r1, #1
+    orr	r0, r1
+    strb	r0, [r4, #17]
+    ldr	r3, =0x00000808
+    add	sp, r3
+    pop	{r4, r5}
+    pop	{r0}
+    bx	r0
+    .ltorg

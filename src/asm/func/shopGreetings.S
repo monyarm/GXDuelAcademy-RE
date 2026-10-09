@@ -1,0 +1,89 @@
+.file "shopGreetings.S"
+.thumb
+ShopGreetings:
+    push	{r4, lr}
+    ldr	r1, =0x0203B540
+    add	r1, #216
+    movs	r0, #1
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+    beq	.L_skip
+    ldr	r0, =0x093FA066
+    b	.L_skip_2
+    .ltorg
+.L_skip:
+    ldr	r0, =BaseMemoryAddr
+    ldr	r1, =0x00003844
+    add	r4, r0, r1
+    movs	r0, #0
+    movs	r1, #10
+    bl	F_080CE7A0
+    sub	r0, #3
+    ldr	r1, [r4, #0]
+    cmp	r1, r0
+    beq	.L_skip_3
+    movs	r0, #0
+    movs	r1, #11
+    bl	F_080CE7A0
+    sub	r0, #3
+    ldr	r1, [r4, #0]
+    cmp	r1, r0
+    beq	.L_skip_3
+    movs	r0, #1
+    movs	r1, #1
+    bl	F_080CE7A0
+    sub	r0, #3
+    ldr	r1, [r4, #0]
+    cmp	r1, r0
+    beq	.L_skip_3
+    movs	r0, #1
+    movs	r1, #2
+    bl	F_080CE7A0
+    sub	r0, #3
+    ldr	r1, [r4, #0]
+    cmp	r1, r0
+    beq	.L_skip_3
+    movs	r0, #1
+    movs	r1, #3
+    bl	F_080CE7A0
+    sub	r0, #3
+    ldr	r1, [r4, #0]
+    cmp	r1, r0
+    beq	.L_skip_3
+    movs	r0, #1
+    movs	r1, #4
+    bl	F_080CE7A0
+    sub	r0, #3
+    ldr	r1, [r4, #0]
+    cmp	r1, r0
+    beq	.L_skip_3
+    movs	r0, #1
+    movs	r1, #5
+    bl	F_080CE7A0
+    sub	r0, #3
+    ldr	r1, [r4, #0]
+    cmp	r1, r0
+    beq	.L_skip_3
+    movs	r0, #1
+    movs	r1, #6
+    bl	F_080CE7A0
+    sub	r0, #3
+    ldr	r1, [r4, #0]
+    cmp	r1, r0
+    bne	.L_skip_4
+.L_skip_3:
+    ldr	r0, =0x093FA196
+    b	.L_skip_2
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_4:
+    ldr	r0, =0x093FA042
+.L_skip_2:
+    movs	r1, #1
+    movs	r2, #1
+    bl	ShopDialogueShow
+    pop	{r4}
+    pop	{r0}
+    bx	r0
+    .ltorg

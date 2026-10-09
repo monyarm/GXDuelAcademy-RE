@@ -1,0 +1,94 @@
+.file "_F_080EBDC4.S"
+.thumb
+    push	{r4, r5, r6, r7, lr}
+    ldr	r0, =0x06017280
+    ldr	r1, =0x097D57C8
+    ldr	r1, [r1, #0]
+    movs	r2, #4
+    movs	r3, #2
+    bl	F_080E3D74
+    ldr	r0, =0x050003E0
+    ldr	r1, =0x097D57CC
+    ldr	r1, [r1, #0]
+    movs	r2, #32
+    bl	F_080E1CBC
+    movs	r5, #229
+    lsl	r5, r5, #2
+    movs	r0, #0
+    movs	r1, #0
+    add	r2, r5, #0
+    bl	F_080A80D4
+    ldr	r4, =0x03002F70
+    str	r0, [r4, #0]
+    movs	r0, #0
+    movs	r1, #0
+    add	r2, r5, #0
+    bl	F_080A80D4
+    str	r0, [r4, #4]
+    add	r5, #2
+    movs	r0, #0
+    movs	r1, #0
+    add	r2, r5, #0
+    bl	F_080A80D4
+    str	r0, [r4, #8]
+    movs	r0, #0
+    movs	r1, #0
+    add	r2, r5, #0
+    bl	F_080A80D4
+    str	r0, [r4, #12]
+    ldr	r1, [r4, #4]
+    movs	r0, #32
+    ldrh	r2, [r1, #12]
+    orr	r0, r2
+    strh	r0, [r1, #12]
+    ldr	r1, [r4, #12]
+    movs	r0, #16
+    ldrh	r2, [r1, #12]
+    orr	r0, r2
+    strh	r0, [r1, #12]
+    movs	r5, #0
+    ldr	r0, =0x097D7178
+    ldrh	r7, [r0, #10]
+    movs	r6, #8
+    add	r3, r4, #0
+.L_loop:
+    ldr	r1, [r3, #0]
+    movs	r0, #31
+    ldrh	r2, [r1, #20]
+    and	r0, r2
+    strh	r0, [r1, #20]
+    ldr	r2, [r3, #0]
+    movs	r0, #96
+    ldrh	r1, [r2, #20]
+    and	r0, r1
+    movs	r1, #2
+    orr	r0, r1
+    strh	r0, [r2, #20]
+    ldr	r1, [r3, #0]
+    movs	r2, #128
+    lsl	r2, r2, #2
+    add	r0, r2, #0
+    ldrh	r2, [r1, #12]
+    orr	r0, r2
+    strh	r0, [r1, #12]
+    ldr	r0, [r3, #0]
+    strh	r7, [r0, #10]
+    ldr	r1, [r3, #0]
+    movs	r0, #240
+    ldrb	r2, [r1, #9]
+    orr	r0, r2
+    strb	r0, [r1, #9]
+    ldr	r0, [r3, #0]
+    strh	r6, [r0, #4]
+    ldmia	r3!, {r0}
+    strh	r6, [r0, #6]
+    add	r5, #1
+    cmp	r5, #3
+    bls	.L_loop
+    movs	r0, #0
+    strh	r0, [r4, #16]
+    pop	{r4, r5, r6, r7}
+    pop	{r0}
+    bx	r0
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg

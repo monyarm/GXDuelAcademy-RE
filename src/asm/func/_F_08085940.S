@@ -1,0 +1,19 @@
+.file "_F_08085940.S"
+.thumb
+    push	{lr}
+    ldr	r0, =0x0200AAA0
+    movs	r1, #128
+    bl	FastClearMemory
+    ldr	r0, =0x03000040
+    movs	r2, #242
+    lsl	r2, r2, #1
+    add	r1, r0, r2
+    ldr	r0, [r1, #0]
+    cmp	r0, #0
+    bne	.L_return
+    ldr	r0, =F_080AD820+1
+    str	r0, [r1, #0]
+.L_return:
+    pop	{r0}
+    bx	r0
+    .ltorg

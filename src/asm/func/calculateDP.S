@@ -80,7 +80,7 @@ CalculateDP:
     .hword 0x0000
     .word 0x03000040
     .word 0x0000020A
-    .word 0x02022250
+    .word PlayerDuelData
     .word 0x00002007
     .word 0x0946C2FC
     .word 0x00002001
@@ -201,9 +201,9 @@ CalculateDP:
     .hword 0x0000
     .word 0x0000169C
     .word 0x080000AE
-    .word 0x02000000
-    .word 0x08F59EBC
-    .word 0x08F5B180
+    .word BaseMemoryAddr
+    .word card_name_offsets_jp
+    .word card_names_jp
 .L_EventText:
     ldr r1, [pc, #552]
     lsl r0, r5, #2
@@ -459,9 +459,9 @@ CalculateDP:
     mov pc, r0
     @ literal pool/table at 0x08B330
     .word 0x08F2A68C
-    .word 0x08F25690
+    .word card_names
     .word 0x00002007
-    .word 0x02022250
+    .word PlayerDuelData
     .word 0x00002B10
     .word 0x0946BFC6
     .word 0x097D6F3C

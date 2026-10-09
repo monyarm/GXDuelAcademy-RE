@@ -1,0 +1,71 @@
+.file "_F_0809BD28.S"
+.thumb
+    push	{r4, r5, r6, r7, lr}
+    ldr	r2, =0x02006190
+    movs	r0, #2
+    neg	r0, r0
+    ldrb	r1, [r2, #8]
+    and	r0, r1
+    movs	r1, #2
+    orr	r0, r1
+    strb	r0, [r2, #8]
+    ldr	r1, =0x097F3D34
+    lsl	r0, r0, #30
+    lsr	r0, r0, #31
+    lsl	r0, r0, #2
+    add	r0, r0, r1
+    ldr	r0, [r0, #0]
+    str	r0, [r2, #4]
+    movs	r0, #16
+    movs	r1, #2
+    bl	F_080DEE70
+    ldr	r4, =0x0946C59A
+    add	r0, r4, #0
+    bl	F_080DE72C
+    lsr	r1, r0, #31
+    add	r0, r0, r1
+    asr	r0, r0, #1
+    movs	r5, #60
+    sub	r7, r5, r0
+    ldr	r6, =0x00002001
+    add	r0, r7, #0
+    movs	r1, #2
+    add	r2, r6, #0
+    add	r3, r4, #0
+    bl	F_080E03B8
+    add	r0, r7, #0
+    movs	r1, #2
+    movs	r2, #15
+    add	r3, r4, #0
+    bl	F_080E03B8
+    ldr	r0, =0x06016A00
+    movs	r1, #0
+    bl	F_080E0EA4
+    movs	r0, #16
+    movs	r1, #2
+    bl	F_080DEE70
+    add	r4, #4
+    add	r0, r4, #0
+    bl	F_080DE72C
+    lsr	r1, r0, #31
+    add	r0, r0, r1
+    asr	r0, r0, #1
+    sub	r7, r5, r0
+    add	r0, r7, #0
+    movs	r1, #2
+    add	r2, r6, #0
+    add	r3, r4, #0
+    bl	F_080E03B8
+    add	r0, r7, #0
+    movs	r1, #2
+    movs	r2, #15
+    add	r3, r4, #0
+    bl	F_080E03B8
+    ldr	r0, =0x06017200
+    movs	r1, #0
+    bl	F_080E0EA4
+    pop	{r4, r5, r6, r7}
+    pop	{r0}
+    bx	r0
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg

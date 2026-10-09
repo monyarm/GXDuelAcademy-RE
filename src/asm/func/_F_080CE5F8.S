@@ -1,0 +1,33 @@
+.file "_F_080CE5F8.S"
+.thumb
+    push	{r4, lr}
+    ldr	r4, =BaseMemoryAddr
+    movs	r0, #83
+    bl	IsOccultDuelist
+    lsl	r0, r0, #16
+    lsr	r0, r0, #16
+    cmp	r0, #1
+    bne	.L_skip
+    ldr	r0, =0x0000384C
+    add	r2, r4, r0
+    ldr	r0, =0xFFFFF000
+    ldrh	r1, [r2, #0]
+    and	r0, r1
+    movs	r1, #6
+    orr	r0, r1
+    strh	r0, [r2, #0]
+    ldr	r0, =0x03000040
+    ldr	r1, =0x00000212
+    add	r0, r0, r1
+    movs	r1, #253
+    lsl	r1, r1, #2
+    strh	r1, [r0, #0]
+    ldr	r1, =0x03001800
+    ldr	r0, =F_0809FCA0+1
+    str	r0, [r1, #0]
+.L_skip:
+    movs	r0, #0
+    pop	{r4}
+    pop	{r1}
+    bx	r1
+    .ltorg

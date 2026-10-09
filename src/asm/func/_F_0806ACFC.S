@@ -1,0 +1,58 @@
+.file "_F_0806ACFC.S"
+.thumb
+    push	{r4, r5, lr}
+    sub	sp, #256
+    ldr	r2, =PlayerDuelData
+    ldr	r0, =0x00005641
+    add	r1, r2, r0
+    movs	r0, #4
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+    beq	.L_skip
+    ldr	r3, =0x00005656
+    add	r1, r2, r3
+    movs	r0, #1
+    strh	r0, [r1, #0]
+    b	.L_skip_2
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip:
+    ldr	r0, =0x00005654
+    add	r5, r2, r0
+    ldrb	r0, [r5, #0]
+    cmp	r0, #0
+    beq	.L_skip_3
+    ldr	r0, =0x020278D0
+    ldr	r1, =0x00000816
+    add	r0, r0, r1
+    ldrh	r1, [r0, #0]
+    ldr	r3, =0x00005656
+    add	r0, r2, r3
+    strh	r1, [r0, #0]
+    movs	r0, #1
+    b	.L_skip_2
+    .ltorg
+.L_skip_3:
+    ldr	r4, =0x09467E06
+    ldr	r0, =0x00001488
+    bl	F_080DD72C
+    lsl	r0, r0, #16
+    lsr	r0, r0, #16
+    bl	GetCardNameFromOrdId
+    add	r2, r0, #0
+    mov	r0, sp
+    add	r1, r4, #0
+    bl	ReplaceStringInTemplate2
+    mov	r0, sp
+    bl	AskYesOrNoQuestion
+    ldrb	r0, [r5, #0]
+    add	r0, #1
+    strb	r0, [r5, #0]
+    movs	r0, #0
+.L_skip_2:
+    add	sp, #256
+    pop	{r4, r5}
+    pop	{r1}
+    bx	r1
+    .ltorg

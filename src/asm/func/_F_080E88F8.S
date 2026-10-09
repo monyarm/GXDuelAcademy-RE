@@ -1,0 +1,114 @@
+.file "_F_080E88F8.S"
+.thumb
+    push	{r4, r5, r6, lr}
+    sub	sp, #4
+    ldr	r0, =0x06000020
+    ldr	r1, =0x0972950C
+    movs	r2, #199
+    lsl	r2, r2, #5
+    bl	LoadDataInWordChuncks
+    movs	r0, #160
+    lsl	r0, r0, #19
+    ldr	r1, =0x0202B0C0
+    ldrb	r3, [r1, #16]
+    lsl	r2, r3, #30
+    lsr	r2, r2, #30
+    lsl	r1, r2, #1
+    add	r1, r1, r2
+    lsl	r2, r1, #4
+    add	r1, r1, r2
+    lsl	r1, r1, #6
+    lsr	r3, r3, #2
+    lsl	r2, r3, #1
+    add	r2, r2, r3
+    lsl	r2, r2, #6
+    ldr	r3, =0x0973427C
+    add	r2, r2, r3
+    add	r1, r1, r2
+    movs	r2, #192
+    bl	LoadDataInWordChuncks
+    ldr	r0, =0x0600F000
+    ldr	r1, =0x09731A0C
+    ldr	r2, =0x00004020
+    movs	r3, #0
+    str	r3, [sp, #0]
+    bl	F_080DC76C
+    ldr	r0, =0x080000AE
+    ldrh	r0, [r0, #0]
+    lsr	r0, r0, #8
+    cmp	r0, #74
+    bne	.L_skip
+    bl	F_080E8BC8
+    b	.L_skip_2
+    .ltorg
+.L_skip:
+    bl	F_080E8B30
+.L_skip_2:
+    ldr	r0, =0x06010000
+    ldr	r1, =0x097368BC
+    movs	r2, #16
+    movs	r3, #16
+    bl	F_080E3D74
+    ldr	r0, =0x06010200
+    ldr	r1, =0x097388BC
+    movs	r2, #16
+    movs	r3, #16
+    bl	F_080E3D74
+    ldr	r0, =0x06014000
+    ldr	r1, =0x0973A8BC
+    movs	r2, #16
+    movs	r3, #8
+    bl	F_080E3D74
+    ldr	r0, =0x05000200
+    ldr	r1, =0x0973BD30
+    movs	r2, #224
+    bl	LoadDataInWordChuncks
+    movs	r5, #0
+    ldr	r4, =0x0202B0DC
+    add	r6, r4, #0
+.L_loop:
+    cmp	r5, #2
+    bne	.L_skip_3
+    add	r0, r6, #0
+    add	r0, #40
+    ldr	r1, =0x0973BA4C
+    movs	r2, #128
+    lsl	r2, r2, #18
+    movs	r3, #1
+    bl	F_080E4618
+    b	.L_skip_4
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_3:
+    add	r0, r4, #0
+    ldr	r1, =0x0973B8BC
+    movs	r2, #0
+    movs	r3, #1
+    bl	F_080E4618
+    lsl	r1, r5, #16
+    lsr	r1, r1, #16
+    add	r0, r4, #0
+    movs	r2, #1
+    bl	F_080E46C0
+.L_skip_4:
+    movs	r0, #1
+    ldrb	r1, [r4, #19]
+    orr	r0, r1
+    movs	r1, #32
+    orr	r0, r1
+    strb	r0, [r4, #19]
+    add	r4, #20
+    add	r5, #1
+    cmp	r5, #2
+    ble	.L_loop
+    ldr	r1, =0x0400001E
+    movs	r2, #164
+    lsl	r2, r2, #1
+    add	r0, r2, #0
+    strh	r0, [r1, #0]
+    add	sp, #4
+    pop	{r4, r5, r6}
+    pop	{r0}
+    bx	r0
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg

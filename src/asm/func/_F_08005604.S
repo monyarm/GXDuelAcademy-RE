@@ -1,0 +1,28 @@
+.file "_F_08005604.S"
+.thumb
+    ldr	r0, =0x03000040
+    ldr	r1, =0x0000020A
+    add	r0, r0, r1
+    ldrh	r0, [r0, #0]
+    cmp	r0, #0
+    blt	.L_skip
+    cmp	r0, #27
+    ble	.L_skip_2
+    cmp	r0, #64
+    bne	.L_skip
+.L_skip_2:
+    ldr	r0, =PlayerDuelData
+    ldr	r1, =0x0000562F
+    add	r0, r0, r1
+    ldrb	r0, [r0, #0]
+    lsr	r0, r0, #5
+    cmp	r0, #1
+    bne	.L_skip
+    movs	r0, #1
+    b	.L_return
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip:
+    movs	r0, #0
+.L_return:
+    bx	lr

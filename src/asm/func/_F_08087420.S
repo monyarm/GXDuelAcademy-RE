@@ -1,0 +1,26 @@
+.file "_F_08087420.S"
+.thumb
+    push	{lr}
+    ldr	r0, =0x0200A2A0
+    ldr	r1, =0x00001818
+    add	r0, r0, r1
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #26
+    lsr	r0, r0, #27
+    cmp	r0, #0
+    beq	.L_skip
+    movs	r0, #0
+    b	.L_return
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip:
+    movs	r0, #12
+    movs	r1, #0
+    movs	r2, #0
+    movs	r3, #0
+    bl	F_080B2508
+    movs	r0, #1
+.L_return:
+    pop	{r1}
+    bx	r1
+    .hword 0x0000   @ pad to 4-byte boundary

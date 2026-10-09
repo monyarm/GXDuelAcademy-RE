@@ -1,0 +1,25 @@
+.file "_F_080A8530.S"
+.thumb
+    push	{lr}
+    sub	sp, #4
+    ldr	r0, =0x0202B530
+    ldr	r1, =0x0202B560
+    movs	r2, #136
+    lsl	r2, r2, #2
+    movs	r3, #2
+    str	r3, [sp, #0]
+    movs	r3, #15
+    bl	F_0800457C
+    ldr	r0, =0x000A0014
+    ldr	r2, =0x0946D2A8
+    movs	r1, #0
+    bl	F_080046C4
+    ldr	r1, =0x0202B0C0
+    movs	r0, #128
+    ldrb	r2, [r1, #1]
+    orr	r0, r2
+    strb	r0, [r1, #1]
+    add	sp, #4
+    pop	{r0}
+    bx	r0
+    .ltorg

@@ -1,0 +1,5 @@
+.file "callFunctionBxR5.S"
+.thumb
+CallFunctionBxR5:
+    bx	r5
+    .hword 0x46C0   @ nop	@ (mov r8, r8)

@@ -1,0 +1,123 @@
+.file "_F_0808E2DC.S"
+.thumb
+    push	{r4, r5, r6, r7, lr}
+    sub	r7, r0, #1
+    cmp	r7, #2
+    bls	.L_skip
+    b	.L_skip_2
+.L_skip:
+    ldr	r6, =0x02019F00
+    ldrb	r5, [r6, #14]
+    cmp	r5, #1
+    beq	.L_skip_3
+    cmp	r5, #1
+    bgt	.L_skip_4
+    cmp	r5, #0
+    beq	.L_skip_5
+    b	.L_skip_2
+    .ltorg
+.L_skip_4:
+    cmp	r5, #2
+    beq	.L_skip_6
+    cmp	r5, #3
+    beq	.L_skip_7
+    b	.L_skip_2
+.L_skip_5:
+    ldr	r0, =0x05000340
+    ldr	r1, =0x0913E250
+    movs	r2, #192
+    bl	LoadDataInWordChuncks
+    ldr	r0, =0x06014000
+    ldr	r1, =0x0913E310
+    movs	r2, #16
+    movs	r3, #12
+    bl	F_080E3D74
+    ldr	r4, =0x020281AC
+    ldr	r1, =0x0913FB10
+    ldr	r2, =0x0200000A
+    add	r0, r4, #0
+    movs	r3, #1
+    bl	F_080E4618
+    movs	r0, #1
+    ldrb	r1, [r4, #19]
+    orr	r0, r1
+    movs	r1, #2
+    strb	r1, [r4, #14]
+    movs	r1, #32
+    orr	r0, r1
+    strb	r0, [r4, #19]
+    lsl	r1, r7, #16
+    lsr	r1, r1, #16
+    add	r0, r4, #0
+    movs	r2, #0
+    bl	F_080E46C0
+    sub	r4, #76
+    strh	r5, [r4, #10]
+    ldr	r1, =0x04000050
+    movs	r0, #206
+    strh	r0, [r1, #0]
+    ldr	r0, =0x04000054
+    strh	r5, [r0, #0]
+    b	.L_skip_8
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_3:
+    ldr	r3, =0x04000054
+    ldr	r0, =0x02028160
+    ldrh	r1, [r0, #10]
+    add	r1, #1
+    strh	r1, [r0, #10]
+    ldr	r0, =0x0000FFFF
+    add	r2, r0, #0
+    add	r0, r1, #0
+    and	r0, r2
+    strh	r0, [r3, #0]
+    lsl	r1, r1, #16
+    lsr	r1, r1, #16
+    cmp	r1, #7
+    bls	.L_skip_9
+    b	.L_skip_8
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_6:
+    ldr	r4, =0x020281AC
+    ldr	r1, =0x002A003C
+    add	r0, r4, #0
+    movs	r2, #0
+    movs	r3, #0
+    bl	F_080E487C
+    add	r0, r4, #0
+    bl	F_080E4784
+    lsl	r0, r0, #16
+    cmp	r0, #0
+    bne	.L_skip_9
+    b	.L_skip_8
+    .ltorg
+.L_skip_7:
+    ldr	r3, =0x04000054
+    ldr	r0, =0x02028160
+    ldrh	r1, [r0, #10]
+    sub	r1, #1
+    strh	r1, [r0, #10]
+    ldr	r0, =0x0000FFFF
+    add	r2, r0, #0
+    add	r0, r1, #0
+    and	r0, r2
+    strh	r0, [r3, #0]
+    lsl	r1, r1, #16
+    cmp	r1, #0
+    bne	.L_skip_9
+.L_skip_8:
+    ldrb	r0, [r6, #14]
+    add	r0, #1
+    strb	r0, [r6, #14]
+.L_skip_9:
+    movs	r0, #0
+    b	.L_return
+    .ltorg
+.L_skip_2:
+    movs	r0, #1
+.L_return:
+    pop	{r4, r5, r6, r7}
+    pop	{r1}
+    bx	r1

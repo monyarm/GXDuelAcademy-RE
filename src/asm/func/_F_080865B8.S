@@ -1,0 +1,76 @@
+.file "_F_080865B8.S"
+.thumb
+    push	{r4, lr}
+    ldr	r0, =0x03000040
+    movs	r1, #242
+    lsl	r1, r1, #1
+    add	r0, r0, r1
+    movs	r1, #0
+    str	r1, [r0, #0]
+    bl	BgResetOffsets
+    ldr	r0, =0x0200AAA0
+    movs	r1, #128
+    lsl	r1, r1, #4
+    bl	FastClearMemory
+    bl	F_080BA09C
+    bl	RenderDuelFieldBackground
+    ldr	r4, =0x050001E0
+    ldr	r1, =0x0926FD50
+    add	r0, r4, #0
+    movs	r2, #32
+    bl	LoadDataInWordChuncks
+    ldr	r0, =0x0600DB00
+    ldr	r1, =0x0926FCD0
+    movs	r2, #128
+    bl	LoadDataInWordChuncks
+    ldr	r1, =0x092706D0
+    add	r0, r4, #0
+    movs	r2, #32
+    bl	LoadDataInWordChuncks
+    ldr	r0, =0x0600DCC0
+    ldr	r1, =0x09270450
+.L_loop:
+    movs	r2, #160
+    lsl	r2, r2, #2
+    bl	LoadDataInWordChuncks
+    ldr	r0, =0x050001A0
+    ldr	r1, =0x0926FCB0
+    movs	r2, #32
+    bl	LoadDataInWordChuncks
+    ldr	r0, =0x0600DB80
+    ldr	r1, =0x0926FC70
+    movs	r2, #64
+    bl	LoadDataInWordChuncks
+    ldr	r0, =0x050001C0
+    ldr	r1, =0x09270050
+.L_loop_2:
+    movs	r2, #32
+    bl	LoadDataInWordChuncks
+    ldr	r0, =0x0600DBC0
+    ldr	r1, =0x0926FF50
+    movs	r2, #128
+    lsl	r2, r2, #1
+    bl	LoadDataInWordChuncks
+    bl	F_08086550
+    ldr	r1, =0x0200A270
+    movs	r0, #1
+    ldrb	r2, [r1, #0]
+    orr	r0, r2
+    strb	r0, [r1, #0]
+    ldr	r1, =0x0400000A
+    ldr	r3, =0x00000309
+    add	r0, r3, #0
+    strh	r0, [r1, #0]
+    movs	r2, #128
+    lsl	r2, r2, #19
+    ldrh	r0, [r2, #0]
+    movs	r3, #128
+    lsl	r3, r3, #2
+    add	r1, r3, #0
+    orr	r0, r1
+    strh	r0, [r2, #0]
+    pop	{r4}
+    pop	{r0}
+    bx	r0
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg

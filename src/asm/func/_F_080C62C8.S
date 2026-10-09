@@ -1,0 +1,111 @@
+.file "_F_080C62C8.S"
+.thumb
+    push	{lr}
+    ldr	r0, =0x0200A1D0
+    ldrb	r0, [r0, #16]
+    lsr	r0, r0, #4
+    cmp	r0, #7
+    bhi	.L_case_3
+    lsl	r0, r0, #2
+    ldr	r1, =.L_jumptable
+    add	r0, r0, r1
+    ldr	r0, [r0, #0]
+    mov	pc, r0
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_jumptable:
+    .word .L_case
+    .word .L_case_2
+    .word .L_case_3
+    .word .L_case_4
+    .word .L_case_5
+    .word .L_case_6
+    .word .L_case_3
+    .word .L_case_7
+.L_case:
+    bl	F_080C6604
+    cmp	r0, #0
+    beq	.L_case_3
+    ldr	r0, =0x0200A1D0
+    movs	r1, #15
+    ldrb	r2, [r0, #16]
+    and	r1, r2
+    movs	r2, #16
+    b	.L_skip
+    .ltorg
+.L_case_2:
+    bl	F_080C86CC
+    ldr	r0, =0x0200A1D0
+    movs	r1, #15
+    ldrb	r2, [r0, #16]
+    and	r1, r2
+    movs	r2, #48
+    b	.L_skip
+    .ltorg
+.L_case_4:
+    bl	F_080C86E0
+    cmp	r0, #0
+    beq	.L_case_3
+    ldr	r0, =0x0200A1D0
+    movs	r1, #15
+    ldrb	r2, [r0, #16]
+    and	r1, r2
+    movs	r2, #64
+    b	.L_skip
+    .ltorg
+.L_case_5:
+    bl	F_080C6CF0
+    ldr	r0, =0x0200A1D0
+    movs	r1, #15
+    ldrb	r2, [r0, #16]
+    and	r1, r2
+    movs	r2, #80
+    b	.L_skip
+    .ltorg
+.L_case_6:
+    bl	F_080C672C
+    cmp	r0, #0
+    beq	.L_case_3
+    ldr	r0, =0x0200A1D0
+    movs	r1, #15
+    ldrb	r2, [r0, #16]
+    and	r1, r2
+    movs	r2, #112
+.L_skip:
+    orr	r1, r2
+    strb	r1, [r0, #16]
+    b	.L_case_3
+    .ltorg
+.L_case_7:
+    bl	F_080C51C4
+    cmp	r0, #0
+    beq	.L_case_3
+    ldr	r2, =0x0200A1D0
+    movs	r0, #15
+    ldrb	r1, [r2, #16]
+    and	r0, r1
+    strb	r0, [r2, #16]
+    movs	r0, #97
+    neg	r0, r0
+    ldrb	r1, [r2, #1]
+    and	r0, r1
+    strb	r0, [r2, #1]
+    ldr	r0, [r2, #0]
+    ldr	r1, =0xFFE07FFF
+    and	r0, r1
+    movs	r1, #240
+    lsl	r1, r1, #11
+    orr	r0, r1
+    str	r0, [r2, #0]
+    movs	r0, #0
+    strh	r0, [r2, #4]
+    movs	r0, #1
+    b	.L_return
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_case_3:
+    .hword 0x2000
+.L_return:
+    pop	{r1}
+    bx	r1
+    .hword 0x0000   @ pad to 4-byte boundary

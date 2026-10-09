@@ -1,0 +1,42 @@
+.file "_F_08005CEC.S"
+.thumb
+    push	{lr}
+    bl	F_08022B6C
+    bl	F_080061E8
+    ldr	r0, =0x02020C88
+    movs	r1, #8
+    bl	FastClearMemory
+    bl	F_080103A8
+    movs	r0, #0
+    bl	F_08010270
+    ldr	r0, =0x03000040
+    movs	r1, #130
+    lsl	r1, r1, #2
+    add	r0, r0, r1
+    ldrh	r0, [r0, #0]
+    lsl	r0, r0, #22
+    lsr	r0, r0, #26
+    bl	F_08072944
+    movs	r0, #1
+    bl	F_08010270
+    movs	r0, #1
+    movs	r1, #8
+    bl	F_08010060
+    movs	r0, #0
+    bl	F_08025664
+    ldr	r2, =0x02019F00
+    ldr	r0, =0x00000437
+    add	r3, r2, r0
+    movs	r0, #16
+    neg	r0, r0
+    movs	r1, #32
+    strb	r1, [r3, #0]
+    ldrb	r1, [r2, #0]
+    and	r0, r1
+    movs	r1, #6
+    orr	r0, r1
+    strb	r0, [r2, #0]
+    movs	r0, #1
+    pop	{r1}
+    bx	r1
+    .ltorg

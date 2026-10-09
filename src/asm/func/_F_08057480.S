@@ -1,0 +1,100 @@
+.file "_F_08057480.S"
+.thumb
+    push	{r4, r5, r6, r7, lr}
+    sub	sp, #256
+    add	r2, r0, #0
+    ldr	r7, =EffectContext
+    movs	r0, #248
+    lsl	r0, r0, #3
+    add	r6, r7, r0
+    ldr	r0, [r6, #0]
+    lsl	r0, r0, #14
+    lsr	r0, r0, #24
+    cmp	r0, #0
+    beq	.L_skip
+    cmp	r0, #1
+    beq	.L_skip_2
+    ldr	r4, =0x02019F00
+    ldr	r1, [r4, #36]
+    lsl	r1, r1, #13
+    lsr	r1, r1, #24
+    add	r0, r2, #0
+    bl	F_08051650
+    ldr	r1, [r4, #36]
+    lsl	r1, r1, #13
+    lsr	r1, r1, #24
+    movs	r0, #2
+    bl	F_08022084
+    movs	r0, #1
+    b	.L_skip_3
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip:
+    movs	r0, #16
+    neg	r0, r0
+    ldrb	r1, [r2, #8]
+    and	r0, r1
+    strb	r0, [r2, #8]
+    ldr	r1, =0x0946824E
+    mov	r0, sp
+    movs	r2, #1
+    bl	F_080E1FF0
+    mov	r0, sp
+    bl	AskQuestion
+    b	.L_skip_4
+    .ltorg
+.L_skip_2:
+    ldrb	r3, [r2, #0]
+    lsl	r0, r3, #31
+    lsr	r0, r0, #31
+    ldr	r5, =card_number_to_id
+    ldr	r4, =PlayerDuelData
+    ldrh	r2, [r2, #0]
+    lsl	r3, r2, #23
+    lsr	r2, r3, #24
+    movs	r1, #127
+    and	r1, r2
+    lsl	r2, r1, #2
+    add	r2, r2, r1
+    lsl	r2, r2, #4
+    lsr	r3, r3, #24
+    movs	r1, #128
+    and	r1, r3
+    lsl	r1, r1, #16
+    lsr	r1, r1, #23
+    ldr	r3, =0x00002B08
+    mul	r1, r3
+    add	r2, r2, r1
+    add	r2, r2, r4
+    ldrh	r2, [r2, #36]
+    lsl	r1, r2, #17
+    lsr	r1, r1, #16
+    add	r1, r1, r5
+    ldrh	r2, [r1, #0]
+    ldr	r3, =0x000007C2
+    add	r1, r7, r3
+    ldrh	r1, [r1, #0]
+    lsl	r3, r1, #22
+    lsr	r3, r3, #24
+    movs	r1, #18
+    bl	FusionSummonDialogue
+.L_skip_4:
+    ldr	r2, [r6, #0]
+    lsl	r1, r2, #14
+    lsr	r1, r1, #24
+    add	r1, #1
+    movs	r0, #255
+    and	r1, r0
+    lsl	r1, r1, #10
+    ldr	r0, =0xFFFC03FF
+    and	r0, r2
+    orr	r0, r1
+    str	r0, [r6, #0]
+    movs	r0, #0
+.L_skip_3:
+    add	sp, #256
+    pop	{r4, r5, r6, r7}
+    pop	{r1}
+    bx	r1
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg

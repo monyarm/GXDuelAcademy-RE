@@ -1,0 +1,54 @@
+.file "_F_0808CFD4.S"
+.thumb
+    push	{r4, r5, r6, lr}
+    lsl	r0, r0, #16
+    lsr	r6, r0, #16
+    ldr	r0, =0x080000AE
+    ldrh	r0, [r0, #0]
+    lsr	r0, r0, #8
+    movs	r1, #74
+    eor	r0, r1
+    neg	r4, r0
+    orr	r4, r0
+    lsr	r4, r4, #31
+    ldr	r0, =0x05000340
+    ldr	r1, =0x0911AA0C
+    movs	r2, #128
+    bl	LoadDataInWordChuncks
+    ldr	r0, =0x0911AA8C
+    lsl	r5, r4, #2
+    add	r0, r5, r0
+    ldr	r1, [r0, #0]
+    movs	r3, #15
+    cmp	r4, #0
+    beq	.L_skip
+    movs	r3, #13
+.L_skip:
+    ldr	r0, =0x06014000
+    movs	r2, #16
+    bl	F_080E3D74
+    ldr	r4, =0x020281AC
+    ldr	r0, =0x0911E294
+    add	r0, r5, r0
+    ldr	r1, [r0, #0]
+    ldr	r2, =0x0200000A
+    add	r0, r4, #0
+    movs	r3, #1
+    bl	F_080E4618
+    movs	r0, #1
+    ldrb	r1, [r4, #19]
+    orr	r0, r1
+    movs	r1, #2
+    strb	r1, [r4, #14]
+    movs	r1, #32
+    orr	r0, r1
+    strb	r0, [r4, #19]
+    add	r0, r4, #0
+    add	r1, r6, #0
+    movs	r2, #0
+    bl	F_080E46C0
+    pop	{r4, r5, r6}
+    pop	{r0}
+    bx	r0
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg

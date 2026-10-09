@@ -1,0 +1,17 @@
+.file "_F_080E5740.S"
+.thumb
+    ldr	r2, =0x03000040
+    ldr	r1, [r2, #0]
+    ldr	r0, =0x000343FD
+    mul	r0, r1
+    ldr	r1, =0x00269EC3
+    add	r0, r0, r1
+    lsl	r1, r0, #16
+    lsr	r0, r0, #16
+    orr	r0, r1
+    str	r0, [r2, #0]
+    lsl	r0, r0, #1
+    lsr	r0, r0, #17
+    bx	lr
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg

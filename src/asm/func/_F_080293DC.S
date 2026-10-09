@@ -1,0 +1,29 @@
+.file "_F_080293DC.S"
+.thumb
+    push	{lr}
+    ldr	r0, =0x02020630
+    ldr	r1, =0x000005E4
+    bl	FastClearMemory
+    ldr	r0, =0x02020C90
+    ldr	r1, =F_08027D3C+1
+    movs	r2, #0
+    bl	F_080DC3C4
+    ldr	r1, =PlayerDuelData
+    ldr	r0, =0x00005630
+    add	r1, r1, r0
+    movs	r0, #2
+    neg	r0, r0
+    ldrb	r2, [r1, #0]
+    and	r0, r2
+    strb	r0, [r1, #0]
+    ldr	r1, =0x03000040
+    movs	r0, #130
+    lsl	r0, r0, #2
+    add	r1, r1, r0
+    movs	r0, #8
+    ldrb	r2, [r1, #0]
+    orr	r0, r2
+    strb	r0, [r1, #0]
+    pop	{r0}
+    bx	r0
+    .ltorg

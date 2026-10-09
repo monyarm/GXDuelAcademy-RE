@@ -1,0 +1,386 @@
+.file "_F_08026250.S"
+.thumb
+    push	{r4, r5, r6, r7, lr}
+    ldr	r1, =0x097D94E8
+    ldr	r0, =0x02019EE0
+    ldrh	r0, [r0, #0]
+    lsl	r0, r0, #23
+    lsr	r0, r0, #24
+    lsl	r0, r0, #2
+    add	r0, r0, r1
+    ldr	r0, [r0, #0]
+    cmp	r0, #0
+    bne	.L_skip
+    b	.L_skip_2
+.L_skip:
+    ldr	r1, =0x03000040
+    ldr	r0, =0x000001FF
+    add	r2, r1, r0
+    movs	r0, #127
+    ldrb	r3, [r2, #0]
+    and	r0, r3
+    strb	r0, [r2, #0]
+    movs	r4, #130
+    lsl	r4, r4, #2
+    add	r1, r1, r4
+    movs	r0, #8
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+    beq	.L_skip_3
+    ldr	r1, =0x02020630
+    movs	r6, #212
+    lsl	r6, r6, #2
+    add	r0, r1, r6
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #30
+    cmp	r0, #0
+    bge	.L_skip_3
+    ldr	r7, =0x000005DC
+    add	r0, r1, r7
+    ldrb	r0, [r0, #0]
+    cmp	r0, #1
+    bne	.L_skip_3
+    ldr	r0, =0x020214E0
+    movs	r2, #145
+    lsl	r2, r2, #4
+    add	r0, r0, r2
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #26
+    cmp	r0, #0
+    bge	.L_skip_3
+    movs	r3, #209
+    lsl	r3, r3, #2
+    add	r0, r1, r3
+    ldrb	r1, [r0, #0]
+    add	r1, #1
+    strb	r1, [r0, #0]
+    movs	r1, #1
+    ldrb	r0, [r0, #0]
+    and	r0, r1
+    cmp	r0, #0
+    bne	.L_skip_3
+    ldr	r0, =0x0000F042
+    bl	F_08026E2C
+.L_skip_3:
+    ldr	r1, =0x02019F00
+    movs	r0, #16
+    ldrb	r4, [r1, #1]
+    and	r0, r4
+    cmp	r0, #0
+    bne	.L_skip_4
+    movs	r0, #15
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+    beq	.L_skip_5
+    ldr	r1, =0x03000040
+    ldr	r6, =0x000001FF
+    add	r1, r1, r6
+    movs	r0, #128
+    ldrb	r7, [r1, #0]
+    orr	r0, r7
+    strb	r0, [r1, #0]
+    bl	F_08025538
+.L_skip_4:
+    movs	r0, #0
+    b	.L_return
+    .ltorg
+.L_skip_5:
+    bl	F_08022868
+    cmp	r0, #0
+    bne	.L_skip_4
+    ldr	r1, =0x03000040
+    movs	r0, #130
+    lsl	r0, r0, #2
+    add	r1, r1, r0
+    movs	r0, #8
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+    beq	.L_skip_6
+    ldr	r0, =0x02020630
+    movs	r1, #212
+    lsl	r1, r1, #2
+    add	r0, r0, r1
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #30
+    cmp	r0, #0
+    bge	.L_skip_6
+    bl	F_08022A88
+    cmp	r0, #0
+    bne	.L_skip_4
+.L_skip_6:
+    bl	F_080260CC
+    lsl	r0, r0, #16
+    cmp	r0, #0
+    beq	.L_skip_4
+    ldr	r0, =0x03000040
+    ldr	r2, =0x000001FF
+    add	r0, r0, r2
+    movs	r1, #128
+    ldrb	r3, [r0, #0]
+    orr	r1, r3
+    strb	r1, [r0, #0]
+    bl	F_08025538
+    bl	F_08079ED0
+    lsl	r0, r0, #16
+    lsr	r6, r0, #16
+    cmp	r6, #0
+    bne	.L_skip_4
+    bl	CheckDuelPhaseValid
+    lsl	r0, r0, #16
+    cmp	r0, #0
+    beq	.L_skip_7
+    ldr	r5, =0x02019EE0
+    ldrh	r4, [r5, #0]
+    lsl	r1, r4, #23
+    lsr	r0, r1, #24
+    cmp	r0, #1
+    bls	.L_skip_7
+    cmp	r0, #8
+    bhi	.L_skip_7
+    ldr	r4, =PlayerDuelData
+    ldr	r0, [r4, #4]
+    cmp	r0, #0
+    beq	.L_skip_8
+    ldr	r7, =0x00002B0C
+    add	r0, r4, r7
+    ldr	r0, [r0, #0]
+    cmp	r0, #0
+    bne	.L_skip_7
+.L_skip_8:
+    bl	HandleWinCondition
+    lsl	r0, r0, #16
+    cmp	r0, #0
+    beq	.L_skip_7
+    ldr	r2, =EffectContext
+    movs	r0, #241
+    lsl	r0, r0, #3
+    add	r3, r2, r0
+    movs	r1, #1
+    add	r0, r1, #0
+    ldrb	r7, [r3, #0]
+    and	r0, r7
+    strb	r0, [r3, #0]
+    ldr	r3, =0x00000545
+    add	r0, r2, r3
+    strb	r6, [r0, #0]
+    ldr	r6, =0x00000544
+    add	r3, r2, r6
+    add	r0, r1, #0
+    ldrb	r7, [r3, #0]
+    and	r0, r7
+    strb	r0, [r3, #0]
+    ldr	r3, =0x000007CC
+    add	r0, r2, r3
+    ldrb	r6, [r0, #0]
+    and	r1, r6
+    strb	r1, [r0, #0]
+    ldr	r7, =0x000007BC
+    add	r2, r2, r7
+    ldr	r0, [r2, #0]
+    ldr	r1, =0xFFFC03FF
+    and	r0, r1
+    str	r0, [r2, #0]
+    ldr	r0, =0xFFFFFE01
+    ldrh	r1, [r5, #0]
+    and	r0, r1
+    movs	r1, #18
+    orr	r0, r1
+    strh	r0, [r5, #0]
+    ldr	r3, =0x00005634
+    add	r2, r4, r3
+    ldr	r0, [r2, #0]
+    ldr	r1, =0xFF807FFF
+    and	r0, r1
+    str	r0, [r2, #0]
+    ldr	r6, =0x00005636
+    add	r1, r4, r6
+    ldr	r0, =0xFFFF807F
+    ldrh	r7, [r1, #0]
+    and	r0, r7
+    strh	r0, [r1, #0]
+    b	.L_skip_4
+    .ltorg
+.L_skip_7:
+    .hword 0xF000
+    .hword 0xF8E0, 0x2800   @ str??.w	r2, [r0, #2048]	@ 0x800
+    beq	.L_skip_9
+    b	.L_skip_4
+.L_skip_9:
+    bl	F_0806BF38
+    cmp	r0, #0
+    beq	.L_skip_10
+    b	.L_skip_4
+.L_skip_10:
+    bl	F_0802503C
+    add	r4, r0, #0
+    cmp	r4, #0
+    beq	.L_skip_11
+    b	.L_skip_4
+.L_skip_11:
+    ldr	r5, =0x02019EE0
+    ldrh	r1, [r5, #0]
+    lsl	r0, r1, #23
+    lsr	r0, r0, #24
+    sub	r0, #2
+    lsl	r0, r0, #16
+    lsr	r0, r0, #16
+    cmp	r0, #6
+    bhi	.L_skip_12
+    bl	HandleWinCondition
+    lsl	r0, r0, #16
+    cmp	r0, #0
+    beq	.L_skip_12
+    ldr	r2, =EffectContext
+    movs	r6, #241
+    lsl	r6, r6, #3
+    add	r3, r2, r6
+    movs	r1, #1
+    add	r0, r1, #0
+    ldrb	r7, [r3, #0]
+    and	r0, r7
+    strb	r0, [r3, #0]
+    ldr	r3, =0x00000545
+    add	r0, r2, r3
+    strb	r4, [r0, #0]
+    ldr	r4, =0x00000544
+    add	r3, r2, r4
+    add	r0, r1, #0
+    ldrb	r6, [r3, #0]
+    and	r0, r6
+    strb	r0, [r3, #0]
+    ldr	r7, =0x000007CC
+    add	r0, r2, r7
+    ldrb	r3, [r0, #0]
+    and	r1, r3
+    strb	r1, [r0, #0]
+    ldr	r4, =0x000007BC
+    add	r2, r2, r4
+    ldr	r0, [r2, #0]
+    ldr	r1, =0xFFFC03FF
+    and	r0, r1
+    str	r0, [r2, #0]
+    ldr	r0, =0xFFFFFE01
+    ldrh	r6, [r5, #0]
+    and	r0, r6
+    movs	r1, #18
+    orr	r0, r1
+    strh	r0, [r5, #0]
+    ldr	r2, =PlayerDuelData
+    ldr	r7, =0x00005634
+    add	r3, r2, r7
+    ldr	r0, [r3, #0]
+    ldr	r1, =0xFF807FFF
+    and	r0, r1
+    str	r0, [r3, #0]
+    ldr	r0, =0x00005636
+    add	r2, r2, r0
+    ldr	r0, =0xFFFF807F
+    ldrh	r1, [r2, #0]
+    and	r0, r1
+    b	.L_skip_13
+    .ltorg
+.L_skip_12:
+    .hword 0x4818
+    ldrh	r0, [r0, #0]
+    lsl	r0, r0, #23
+    lsr	r0, r0, #24
+    ldr	r2, =0x03000040
+    cmp	r0, #6
+    bgt	.L_skip_14
+    cmp	r0, #3
+    blt	.L_skip_14
+    movs	r3, #130
+    lsl	r3, r3, #2
+    add	r1, r2, r3
+    movs	r0, #8
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+    beq	.L_skip_14
+    ldr	r1, =PlayerDuelData
+    ldr	r4, =0x0000562E
+    add	r1, r1, r4
+    movs	r0, #32
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+    beq	.L_skip_14
+    b	.L_skip_4
+.L_skip_14:
+    movs	r6, #130
+    lsl	r6, r6, #2
+    add	r1, r2, r6
+    movs	r0, #7
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #5
+    bne	.L_skip_15
+    bl	F_08005BFC
+    cmp	r0, #0
+    beq	.L_skip_15
+    ldr	r0, =PlayerDuelData
+    ldr	r7, =0x00002B08
+    add	r1, r0, r7
+    ldr	r0, [r1, #0]
+    cmp	r0, #0
+    beq	.L_skip_15
+    movs	r0, #0
+    str	r0, [r1, #0]
+    ldr	r0, =0x09472344
+    bl	ExamDialogueShow
+    b	.L_skip_4
+    ldr	r6, [sp, #896]
+    lsl	r1, r0, #8
+    .ltorg
+.L_skip_15:
+    ldr	r1, =0x097D94E8
+    ldr	r4, =0x02019EE0
+    ldrh	r2, [r4, #0]
+    lsl	r0, r2, #23
+    lsr	r0, r0, #24
+    lsl	r0, r0, #2
+    add	r0, r0, r1
+    ldr	r0, [r0, #0]
+    bl	CallFunctionBxR0
+    lsl	r0, r0, #16
+    cmp	r0, #0
+    bne	.L_skip_16
+    b	.L_skip_4
+.L_skip_16:
+    ldrh	r2, [r4, #0]
+    lsl	r1, r2, #23
+    lsr	r1, r1, #24
+    add	r1, #1
+    movs	r0, #255
+    and	r1, r0
+    lsl	r1, r1, #1
+    ldr	r0, =0xFFFFFE01
+    and	r0, r2
+    orr	r0, r1
+    strh	r0, [r4, #0]
+    ldr	r2, =PlayerDuelData
+    ldr	r4, =0x00005634
+    add	r3, r2, r4
+    ldr	r0, [r3, #0]
+    ldr	r1, =0xFF807FFF
+    and	r0, r1
+    str	r0, [r3, #0]
+    ldr	r6, =0x00005636
+    add	r2, r2, r6
+    ldr	r0, =0xFFFF807F
+    ldrh	r7, [r2, #0]
+    and	r0, r7
+.L_skip_13:
+    strh	r0, [r2, #0]
+    b	.L_skip_4
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_2:
+    .hword 0x2001
+.L_return:
+    pop	{r4, r5, r6, r7}
+    pop	{r1}
+    bx	r1

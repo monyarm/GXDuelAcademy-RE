@@ -1,0 +1,205 @@
+.file "_F_080BA09C.S"
+.thumb
+    push	{r4, r5, r6, lr}
+    mov	r6, r9
+    mov	r5, r8
+    push	{r5, r6}
+    bl	F_080E254C
+    ldr	r4, =0x0200A2A0
+    ldr	r0, =0x00001818
+    add	r1, r4, r0
+    movs	r0, #2
+    neg	r0, r0
+    ldrb	r2, [r1, #0]
+    and	r0, r2
+    strb	r0, [r1, #0]
+    movs	r0, #192
+    lsl	r0, r0, #19
+    movs	r1, #128
+    lsl	r1, r1, #9
+    bl	FastClearMemory
+    bl	BgResetOffsets
+    ldr	r3, =0x04000208
+    movs	r5, #0
+    strh	r5, [r3, #0]
+    ldr	r2, =0x04000200
+    ldrh	r1, [r2, #0]
+    ldr	r0, =0x0000FFFD
+    and	r0, r1
+    strh	r0, [r2, #0]
+    ldr	r1, =0x03000000
+    ldr	r0, =F_080AF5D8+1
+    str	r0, [r1, #4]
+    movs	r0, #1
+    strh	r0, [r3, #0]
+    ldr	r0, =0x0202B0C0
+    bl	F_080E137C
+    ldr	r0, =0x0203B0C0
+    bl	F_080E3ED8
+    bl	F_080B8B14
+    bl	F_080AD6D4
+    bl	LoadDuelUiGraphics080ad728
+    movs	r0, #128
+    lsl	r0, r0, #19
+    strh	r5, [r0, #0]
+    ldr	r0, =0x03000040
+    movs	r3, #186
+    lsl	r3, r3, #1
+    add	r0, r0, r3
+    movs	r1, #1
+    strh	r1, [r0, #0]
+    ldr	r1, =0x0400000E
+    movs	r0, #7
+    strh	r0, [r1, #0]
+    sub	r1, #2
+    movs	r2, #133
+    lsl	r2, r2, #1
+    add	r0, r2, #0
+    strh	r0, [r1, #0]
+    sub	r1, #4
+    add	r3, #149
+    add	r0, r3, #0
+    strh	r0, [r1, #0]
+    movs	r0, #11
+    bl	F_080AD53C
+    ldr	r0, =0x06004000
+    ldr	r1, =0x09453D00
+    movs	r2, #128
+    lsl	r2, r2, #6
+    bl	LoadDataInWordChuncks
+    ldr	r0, =0x05000020
+    ldr	r2, =0x00001903
+    add	r1, r4, r2
+    ldrb	r1, [r1, #0]
+    lsl	r2, r1, #30
+    lsr	r2, r2, #30
+    lsl	r1, r2, #1
+    add	r1, r1, r2
+    lsl	r1, r1, #5
+    ldr	r2, =0x09455D00
+    add	r1, r1, r2
+    movs	r2, #96
+    bl	LoadDataInWordChuncks
+    bl	F_080B97B4
+    bl	F_080B8244
+    ldr	r3, =0x00001804
+    add	r4, r4, r3
+    movs	r0, #32
+    ldrb	r4, [r4, #0]
+    and	r0, r4
+    cmp	r0, #0
+    beq	.L_skip
+    bl	F_080AE6A0
+    b	.L_skip_2
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip:
+    bl	F_080B3150
+.L_skip_2:
+    ldr	r0, =0x0200BBB0
+    ldr	r1, =0x0000E189
+    add	r0, r0, r1
+    movs	r1, #120
+    ldrb	r0, [r0, #0]
+    and	r1, r0
+    cmp	r1, #8
+    beq	.L_skip_3
+    cmp	r1, #24
+    bne	.L_skip_4
+.L_skip_3:
+    ldr	r1, =0x0200A2A0
+    ldr	r2, =0x00001808
+    add	r1, r1, r2
+    movs	r0, #32
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+    beq	.L_skip_5
+    bl	F_080AE8F4
+    b	.L_skip_4
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_5:
+    bl	F_080B31B4
+.L_skip_4:
+    bl	F_080B84CC
+    ldr	r1, =0x0200A2A0
+    ldr	r3, =0x00001818
+    add	r1, r1, r3
+    movs	r0, #62
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #2
+    bne	.L_skip_6
+    ldr	r2, =0x0200BBB0
+    ldr	r1, =0x0000E188
+    add	r0, r2, r1
+    ldr	r0, [r0, #0]
+    lsl	r0, r0, #13
+    lsr	r0, r0, #28
+    ldr	r1, =0x000070C4
+    mul	r0, r1
+    add	r0, r0, r2
+    ldr	r2, =0x000070C0
+    add	r0, r0, r2
+    ldr	r1, [r0, #0]
+    lsl	r1, r1, #12
+    lsr	r1, r1, #24
+    movs	r0, #0
+    bl	F_080AE458
+    b	.L_skip_7
+    .ltorg
+.L_skip_6:
+    ldr	r5, =0x0200BBB0
+    ldr	r3, =0x0000E188
+    add	r3, r3, r5
+    mov	r9, r3
+    ldr	r0, [r3, #0]
+    lsl	r0, r0, #13
+    lsr	r1, r0, #28
+    ldr	r4, =0x000070C4
+    add	r6, r1, #0
+    mul	r6, r4
+    add	r0, r1, #0
+    mul	r0, r4
+    add	r0, r0, r5
+    ldr	r1, =0x000070C0
+    mov	r8, r1
+    add	r0, r8
+    ldrh	r0, [r0, #0]
+    lsl	r0, r0, #20
+    lsr	r0, r0, #18
+    add	r0, r0, r5
+    add	r6, r6, r0
+    add	r0, r6, #0
+    bl	F_080AF904
+    mov	r2, r9
+    ldr	r1, [r2, #0]
+    lsl	r1, r1, #13
+    lsr	r0, r1, #28
+    add	r1, r0, #0
+    mul	r1, r4
+    add	r1, r1, r5
+    add	r1, r8
+    ldrh	r1, [r1, #0]
+    lsl	r1, r1, #20
+    lsr	r1, r1, #20
+    bl	F_080AFE70
+    add	r0, r6, #0
+    bl	CardDisplayRenderer
+.L_skip_7:
+    movs	r0, #128
+    lsl	r0, r0, #19
+    ldrh	r1, [r0, #0]
+    movs	r3, #224
+    lsl	r3, r3, #5
+    add	r2, r3, #0
+    orr	r1, r2
+    strh	r1, [r0, #0]
+    pop	{r3, r4}
+    mov	r8, r3
+    mov	r9, r4
+    pop	{r4, r5, r6}
+    pop	{r0}
+    bx	r0
+    .ltorg

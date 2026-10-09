@@ -1,0 +1,295 @@
+.file "_F_080C395C.S"
+.thumb
+    push	{r4, r5, r6, r7, lr}
+    mov	r7, sl
+    mov	r6, r9
+    mov	r5, r8
+    push	{r5, r6, r7}
+    ldr	r1, =0x02006190
+    add	r1, #44
+    movs	r0, #1
+    ldrb	r2, [r1, #0]
+    orr	r0, r2
+    strb	r0, [r1, #0]
+    movs	r0, #0
+    mov	r8, r0
+    ldr	r1, =0x06010000
+    mov	sl, r1
+    b	.L_skip
+    .ltorg
+.L_loop:
+    ldr	r4, =0x02006190
+    movs	r0, #2
+    ldrb	r2, [r4, #8]
+    orr	r0, r2
+    strb	r0, [r4, #8]
+    movs	r0, #16
+    movs	r1, #2
+    bl	F_080DEE70
+    ldr	r1, =0x097F339C
+    mov	r2, r8
+    lsl	r0, r2, #2
+    add	r7, r0, r1
+    ldr	r0, [r7, #0]
+    bl	F_080DE72C
+    lsl	r0, r0, #16
+    lsr	r0, r0, #16
+    movs	r1, #3
+    mov	r9, r1
+    cmp	r0, #81
+    bls	.L_skip_2
+    movs	r2, #3
+    neg	r2, r2
+    add	r0, r2, #0
+    ldrb	r1, [r4, #8]
+    and	r0, r1
+    strb	r0, [r4, #8]
+    ldr	r0, [r7, #0]
+    bl	F_080DE72C
+    lsl	r0, r0, #16
+    lsr	r0, r0, #16
+    movs	r2, #4
+    mov	r9, r2
+.L_skip_2:
+    movs	r6, #120
+    sub	r6, r6, r0
+    lsr	r0, r6, #31
+    add	r6, r6, r0
+    asr	r6, r6, #1
+    ldr	r3, [r7, #0]
+    add	r0, r6, #0
+    mov	r1, r9
+    ldr	r2, =0x00002007
+    bl	F_080E03B8
+    mov	r0, r8
+    lsl	r4, r0, #1
+    lsl	r5, r0, #17
+    lsr	r5, r5, #11
+    movs	r1, #136
+    lsl	r1, r1, #1
+    add	r0, r5, r1
+    lsl	r0, r0, #5
+    add	r0, sl
+    movs	r1, #0
+    movs	r2, #1
+    bl	F_080B64E8
+    add	r4, #1
+    lsl	r4, r4, #16
+    lsr	r4, r4, #11
+    movs	r2, #136
+    lsl	r2, r2, #1
+    add	r0, r4, r2
+    lsl	r0, r0, #5
+    add	r0, sl
+    movs	r1, #1
+    movs	r2, #1
+    bl	F_080B64E8
+    movs	r0, #16
+    movs	r1, #2
+    bl	F_080DEE70
+    ldr	r3, [r7, #0]
+    add	r0, r6, #0
+    mov	r1, r9
+    movs	r2, #8
+    bl	F_080E03B8
+    movs	r0, #128
+    lsl	r0, r0, #1
+    add	r5, r5, r0
+    lsl	r5, r5, #5
+    add	r5, sl
+    add	r0, r5, #0
+    movs	r1, #0
+    movs	r2, #1
+    bl	F_080B64E8
+    movs	r1, #128
+    lsl	r1, r1, #1
+    add	r4, r4, r1
+    lsl	r4, r4, #5
+    add	r4, sl
+    add	r0, r4, #0
+    movs	r1, #1
+    movs	r2, #1
+    bl	F_080B64E8
+    movs	r2, #1
+    add	r8, r2
+.L_skip:
+    ldr	r0, =0x080000AE
+    ldrh	r0, [r0, #0]
+    lsr	r0, r0, #8
+    cmp	r0, #74
+    bne	.L_skip_3
+    mov	r0, r8
+    cmp	r0, #4
+    ble	.L_loop
+    b	.L_skip_4
+    .ltorg
+.L_skip_3:
+    mov	r1, r8
+    cmp	r1, #3
+    ble	.L_loop
+.L_skip_4:
+    ldr	r2, =0x02006190
+    mov	sl, r2
+    movs	r5, #2
+    ldrb	r0, [r2, #8]
+    orr	r0, r5
+    strb	r0, [r2, #8]
+    movs	r0, #8
+    movs	r1, #2
+    bl	F_080DEE70
+    ldr	r7, =0x0946CF2A
+    add	r0, r7, #0
+    bl	F_080DE72C
+    lsl	r0, r0, #16
+    lsr	r0, r0, #16
+    movs	r1, #3
+    mov	r9, r1
+    cmp	r0, #51
+    bls	.L_skip_5
+    movs	r0, #3
+    neg	r0, r0
+    mov	r2, sl
+    ldrb	r2, [r2, #8]
+    and	r0, r2
+    mov	r1, sl
+    strb	r0, [r1, #8]
+    movs	r2, #4
+    mov	r9, r2
+.L_skip_5:
+    ldr	r0, =0x00002007
+    mov	r8, r0
+    movs	r0, #1
+    mov	r1, r9
+    mov	r2, r8
+    add	r3, r7, #0
+    bl	F_080E03B8
+    movs	r0, #1
+    mov	r1, r9
+    movs	r2, #8
+    add	r3, r7, #0
+    bl	F_080E03B8
+    ldr	r0, =0x06014800
+    movs	r1, #0
+    movs	r2, #1
+    bl	F_080B64E8
+    ldr	r0, =0x06014C00
+    movs	r1, #1
+    movs	r2, #1
+    bl	F_080B64E8
+    movs	r0, #8
+    movs	r1, #2
+    bl	F_080DEE70
+    sub	r7, #6
+    add	r0, r7, #0
+    bl	F_080DE72C
+    lsl	r0, r0, #16
+    lsr	r0, r0, #16
+    movs	r4, #63
+    sub	r4, r4, r0
+    add	r0, r4, #0
+    mov	r1, r9
+    mov	r2, r8
+    add	r3, r7, #0
+    bl	F_080E03B8
+    add	r0, r4, #0
+    mov	r1, r9
+    movs	r2, #8
+    add	r3, r7, #0
+    bl	F_080E03B8
+    ldr	r0, =0x06014A00
+    movs	r1, #0
+    movs	r2, #1
+    bl	F_080B64E8
+    ldr	r0, =0x06014E00
+    movs	r1, #1
+    movs	r2, #1
+    bl	F_080B64E8
+    mov	r1, sl
+    ldrb	r0, [r1, #8]
+    orr	r0, r5
+    strb	r0, [r1, #8]
+    movs	r0, #8
+    movs	r1, #2
+    bl	F_080DEE70
+    ldr	r2, =0x00000A02
+    add	r6, r7, r2
+    add	r0, r6, #0
+    bl	F_080DE72C
+    lsl	r0, r0, #16
+    lsr	r0, r0, #16
+    movs	r5, #64
+    sub	r4, r5, r0
+    lsr	r0, r4, #31
+    add	r4, r4, r0
+    asr	r4, r4, #1
+    add	r0, r4, #0
+    movs	r1, #3
+    mov	r2, r8
+    add	r3, r6, #0
+    bl	F_080E03B8
+    add	r0, r4, #0
+    movs	r1, #3
+    movs	r2, #8
+    add	r3, r6, #0
+    bl	F_080E03B8
+    ldr	r0, =0x06015800
+    movs	r1, #0
+    movs	r2, #1
+    bl	F_080B64E8
+    ldr	r0, =0x06015C00
+    movs	r1, #1
+    movs	r2, #1
+    bl	F_080B64E8
+    movs	r0, #8
+    movs	r1, #2
+    bl	F_080DEE70
+    ldr	r0, =0x00000A06
+    add	r4, r7, r0
+    add	r0, r4, #0
+    bl	F_080DE72C
+    lsl	r0, r0, #16
+    lsr	r0, r0, #16
+    sub	r5, r5, r0
+    lsr	r0, r5, #31
+    add	r5, r5, r0
+    asr	r5, r5, #1
+    add	r0, r5, #0
+    movs	r1, #3
+    mov	r2, r8
+    add	r3, r4, #0
+    bl	F_080E03B8
+    add	r0, r5, #0
+    movs	r1, #3
+    movs	r2, #8
+    add	r3, r4, #0
+    bl	F_080E03B8
+    ldr	r0, =0x06015A00
+    movs	r1, #0
+    movs	r2, #1
+    bl	F_080B64E8
+    ldr	r0, =0x06015E00
+    movs	r1, #1
+    movs	r2, #1
+    bl	F_080B64E8
+    mov	r1, sl
+    add	r1, #44
+    movs	r0, #2
+    neg	r0, r0
+    ldrb	r2, [r1, #0]
+    and	r0, r2
+    strb	r0, [r1, #0]
+    ldr	r1, =0x05000210
+    movs	r0, #0
+    strh	r0, [r1, #0]
+    add	r1, #32
+    ldr	r2, =0x0000FFFF
+    add	r0, r2, #0
+    strh	r0, [r1, #0]
+    pop	{r3, r4, r5}
+    mov	r8, r3
+    mov	r9, r4
+    mov	sl, r5
+    pop	{r4, r5, r6, r7}
+    pop	{r0}
+    bx	r0
+    .ltorg

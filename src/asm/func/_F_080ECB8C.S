@@ -1,0 +1,24 @@
+.file "_F_080ECB8C.S"
+.thumb
+    add	r1, r0, #0
+    ldr	r2, =0x03001860
+    cmp	r1, #6
+    bls	.L_skip
+    movs	r1, #6
+.L_skip:
+    lsl	r0, r1, #3
+    sub	r0, r0, r1
+    lsl	r0, r0, #2
+    add	r2, r0, r2
+    movs	r0, #10
+    ldrh	r1, [r2, #24]
+    sub	r0, r0, r1
+    movs	r1, #0
+    strh	r0, [r2, #26]
+    strh	r1, [r2, #24]
+    ldr	r0, [r2, #0]
+    ldrh	r0, [r0, #0]
+    strh	r0, [r2, #20]
+    strh	r1, [r2, #22]
+    bx	lr
+    .ltorg

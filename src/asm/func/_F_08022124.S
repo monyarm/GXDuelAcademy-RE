@@ -1,0 +1,671 @@
+.file "_F_08022124.S"
+.thumb
+    push	{r4, lr}
+    movs	r4, #0
+    ldr	r0, =0x020214E0
+    ldr	r1, =0x00000FFF
+    ldrh	r2, [r0, #0]
+    and	r1, r2
+    sub	r2, r1, #1
+    movs	r1, #128
+    lsl	r1, r1, #1
+    add	r3, r0, #0
+    cmp	r2, r1
+    bls	.L_skip
+    b	.L_case_103
+.L_skip:
+    lsl	r0, r2, #2
+    ldr	r1, =.L_jumptable
+    add	r0, r0, r1
+    ldr	r0, [r0, #0]
+    mov	pc, r0
+    .ltorg
+.L_jumptable:
+    .word .L_case
+    .word .L_case_2
+    .word .L_case_3
+    .word .L_case_4
+    .word .L_case_5
+    .word .L_case_6
+    .word .L_case_7
+    .word .L_case_8
+    .word .L_case_9
+    .word .L_case_10
+    .word .L_case_11
+    .word .L_case_12
+    .word .L_case_13
+    .word .L_case_14
+    .word .L_case_15
+    .word .L_case_16
+    .word .L_case_17
+    .word .L_case_18
+    .word .L_case_19
+    .word .L_case_20
+    .word .L_case_21
+    .word .L_case_22
+    .word .L_case_23
+    .word .L_case_24
+    .word .L_case_25
+    .word .L_case_26
+    .word .L_case_27
+    .word .L_case_28
+    .word .L_case_29
+    .word .L_case_30
+    .word .L_case_31
+    .word .L_case_32
+    .word .L_case_33
+    .word .L_case_34
+    .word .L_case_35
+    .word .L_case_36
+    .word .L_case_37
+    .word .L_case_38
+    .word .L_case_39
+    .word .L_case_40
+    .word .L_case_41
+    .word .L_case_42
+    .word .L_case_43
+    .word .L_case_44
+    .word .L_case_45
+    .word .L_case_46
+    .word .L_case_47
+    .word .L_case_48
+    .word .L_case_49
+    .word .L_case_50
+    .word .L_case_51
+    .word .L_case_52
+    .word .L_case_53
+    .word .L_case_54
+    .word .L_case_55
+    .word .L_case_56
+    .word .L_case_57
+    .word .L_case_58
+    .word .L_case_59
+    .word .L_case_60
+    .word .L_case_61
+    .word .L_case_62
+    .word .L_case_63
+    .word .L_case_64
+    .word .L_case_65
+    .word .L_case_66
+    .word .L_case_67
+    .word .L_case_68
+    .word .L_case_69
+    .word .L_case_70
+    .word .L_case_71
+    .word .L_case_72
+    .word .L_case_73
+    .word .L_case_74
+    .word .L_case_75
+    .word .L_case_76
+    .word .L_case_77
+    .word .L_case_78
+    .word .L_case_79
+    .word .L_case_80
+    .word .L_case_81
+    .word .L_case_82
+    .word .L_case_83
+    .word .L_case_84
+    .word .L_case_85
+    .word .L_case_86
+    .word .L_case_87
+    .word .L_case_88
+    .word .L_case_89
+    .word .L_case_90
+    .word .L_case_91
+    .word .L_case_92
+    .word .L_case_93
+    .word .L_case_94
+    .word .L_case_95
+    .word .L_case_96
+    .word .L_case_97
+    .word .L_case_98
+    .word .L_case_99
+    .word .L_case_100
+    .word .L_case_101
+    .word .L_case_102
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_103
+    .word .L_case_104
+    .word .L_case_105
+.L_case:
+    bl	F_0801E748
+    b	.L_skip_2
+.L_case_2:
+    bl	F_0801E8E4
+    b	.L_skip_2
+.L_case_3:
+    bl	F_0801E66C
+    b	.L_skip_2
+.L_case_4:
+    bl	F_0801E964
+    b	.L_skip_2
+.L_case_5:
+    bl	F_0801E9BC
+    b	.L_skip_2
+.L_case_8:
+    bl	F_0801F2DC
+    b	.L_skip_2
+.L_case_6:
+    bl	F_0801EA14
+    b	.L_skip_2
+.L_case_7:
+    bl	F_0801EA68
+    b	.L_skip_2
+.L_case_12:
+    bl	F_0801D4F4
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_13:
+    bl	F_0801D7DC
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_14:
+    bl	F_0801EDCC
+    b	.L_skip_2
+.L_case_15:
+    bl	F_0801D20C
+    b	.L_skip_2
+.L_case_16:
+    bl	F_0801D2CC
+    b	.L_skip_2
+.L_case_17:
+    bl	F_0801F024
+    b	.L_skip_2
+.L_case_18:
+    bl	F_0801F074
+    b	.L_skip_2
+.L_case_19:
+    bl	F_0801F0C4
+    b	.L_skip_2
+.L_case_20:
+    bl	F_0801F114
+    b	.L_skip_2
+.L_case_9:
+    bl	F_0801EE2C
+    b	.L_skip_2
+.L_case_10:
+    bl	F_0801EEA8
+    b	.L_skip_2
+.L_case_11:
+    bl	F_0801EF08
+    b	.L_skip_2
+.L_case_27:
+    bl	F_0801EABC
+    b	.L_skip_2
+.L_case_28:
+    bl	F_0801EB1C
+    b	.L_skip_2
+.L_case_29:
+    bl	F_0801EB48
+    b	.L_skip_2
+.L_case_30:
+    bl	F_0801EF6C
+    b	.L_skip_2
+.L_case_31:
+    bl	F_0801EFD4
+    b	.L_skip_2
+.L_case_32:
+    bl	F_0801C80C
+    b	.L_skip_2
+.L_case_33:
+    bl	F_0801CE1C
+    b	.L_skip_2
+.L_case_34:
+    bl	F_0801F164
+    b	.L_skip_2
+.L_case_35:
+    bl	F_0801F1F4
+    b	.L_skip_2
+.L_case_38:
+    bl	F_0801CFCC
+    b	.L_skip_2
+.L_case_39:
+    bl	F_0801D01C
+    b	.L_skip_2
+.L_case_40:
+    bl	F_0801D06C
+    b	.L_skip_2
+.L_case_41:
+    movs	r0, #1
+    b	.L_skip_3
+.L_case_42:
+    movs	r0, #0
+.L_skip_3:
+    bl	F_0801D0BC
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_43:
+    bl	F_0801D17C
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_44:
+    bl	F_0801DD70
+    b	.L_skip_2
+.L_case_48:
+    bl	F_0801DDB4
+    b	.L_skip_2
+.L_case_45:
+    bl	F_0801DBB4
+    b	.L_skip_2
+.L_case_46:
+    bl	F_0801DCC4
+    b	.L_skip_2
+.L_case_47:
+    bl	F_0801DD1C
+    b	.L_skip_2
+.L_case_49:
+    bl	F_0801DDF8
+    b	.L_skip_2
+.L_case_50:
+    bl	F_0801DE4C
+    b	.L_skip_2
+.L_case_51:
+    bl	F_0801DEA4
+    b	.L_skip_2
+.L_case_52:
+    bl	F_0801DF60
+    b	.L_skip_2
+.L_case_53:
+    bl	F_0801E01C
+    b	.L_skip_2
+.L_case_54:
+    bl	F_0801E168
+    b	.L_skip_2
+.L_case_21:
+    movs	r0, #0
+    bl	F_0801E5E0
+    b	.L_skip_2
+.L_case_22:
+    movs	r0, #1
+    bl	F_0801E5E0
+    b	.L_skip_2
+.L_case_23:
+    movs	r0, #2
+    bl	F_0801E5E0
+    b	.L_skip_2
+.L_case_24:
+    bl	F_0801E4F0
+    b	.L_skip_2
+.L_case_25:
+    movs	r0, #4
+    bl	F_0801E5E0
+    b	.L_skip_2
+.L_case_26:
+    movs	r0, #5
+    bl	F_0801E5E0
+    b	.L_skip_2
+.L_case_37:
+    bl	F_0801CB00
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_36:
+    bl	F_0801C9B0
+    b	.L_skip_2
+.L_case_55:
+    bl	F_0801E838
+.L_case_56:
+    bl	F_0801BDB4
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_57:
+    bl	F_0801C148
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_58:
+    bl	F_0801C320
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_59:
+    bl	F_0801B9F4
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_60:
+    bl	F_0801BA28
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_61:
+    bl	F_0801BA5C
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_62:
+    bl	F_0801BAA4
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_63:
+    bl	F_0801BAF4
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_64:
+    bl	F_0801BB3C
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_65:
+    bl	F_0801BB88
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_66:
+    bl	F_0801BBD4
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_67:
+    bl	F_0801BD6C
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_68:
+    bl	F_0801BC1C
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_69:
+    bl	F_0801BCCC
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_70:
+    bl	F_0801BD24
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_71:
+    bl	F_0801CD44
+    b	.L_skip_2
+.L_case_72:
+    bl	F_0801C4C8
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_73:
+    bl	F_0801C4F4
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_74:
+    bl	F_0801C534
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_75:
+    bl	F_0801C560
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_76:
+    bl	F_0801C58C
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_77:
+    bl	F_0801C5B0
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_78:
+    bl	F_0801C5D4
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_79:
+    bl	F_0801C6B0
+    movs	r4, #1
+    b	.L_skip_2
+.L_case_80:
+    bl	F_0801C624
+    b	.L_skip_2
+.L_case_81:
+    bl	F_0801C8BC
+    b	.L_skip_2
+.L_case_82:
+    bl	F_0801C92C
+    b	.L_skip_2
+.L_case_83:
+    bl	F_0801C988
+    b	.L_skip_2
+.L_case_84:
+    bl	F_0801EB6C
+    b	.L_skip_2
+.L_case_85:
+    bl	F_0801EBBC
+    b	.L_skip_2
+.L_case_86:
+    bl	F_0801EC14
+    b	.L_skip_2
+.L_case_87:
+    bl	F_0801EC6C
+    b	.L_skip_2
+.L_case_88:
+    bl	F_0801ECC4
+    b	.L_skip_2
+.L_case_89:
+    bl	F_0801ED1C
+    b	.L_skip_2
+.L_case_90:
+    bl	F_0801ED74
+    b	.L_skip_2
+.L_case_91:
+    bl	F_0801C7E0
+    b	.L_skip_2
+.L_case_92:
+    bl	F_0801B85C
+    b	.L_skip_2
+.L_case_93:
+    bl	F_0801B8B4
+    b	.L_skip_2
+.L_case_94:
+    bl	F_0801B724
+    b	.L_skip_2
+.L_case_95:
+    bl	F_0801B808
+    b	.L_skip_2
+.L_case_96:
+    bl	F_0801B3BC
+    b	.L_skip_2
+.L_case_97:
+    bl	F_0801B520
+    b	.L_skip_2
+.L_case_98:
+    bl	F_0801B610
+    b	.L_skip_2
+.L_case_99:
+    bl	F_0801B650
+    b	.L_skip_2
+.L_case_100:
+    bl	F_0801B8E0
+    b	.L_skip_2
+.L_case_101:
+    bl	F_0801B9A0
+    b	.L_skip_2
+.L_case_102:
+    bl	F_0801B944
+    b	.L_skip_2
+.L_case_104:
+    bl	F_0801F304
+    b	.L_skip_2
+.L_case_105:
+    bl	F_0801F35C
+    b	.L_skip_2
+.L_case_103:
+    movs	r4, #0
+    movs	r0, #145
+    lsl	r0, r0, #4
+    add	r1, r3, r0
+    movs	r0, #33
+    neg	r0, r0
+    ldrb	r2, [r1, #0]
+    and	r0, r2
+    strb	r0, [r1, #0]
+.L_skip_2:
+    ldr	r1, =0x03000040
+    movs	r0, #130
+    lsl	r0, r0, #2
+    add	r1, r1, r0
+    movs	r0, #8
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+    beq	.L_skip_4
+    ldr	r1, =PlayerDuelData
+    ldr	r2, =0x0000562E
+    add	r1, r1, r2
+    movs	r0, #2
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+    bne	.L_return
+.L_skip_4:
+    cmp	r4, #0
+    beq	.L_return
+    ldr	r0, =PlayerDuelData
+    ldr	r1, =0x00005628
+    add	r0, r0, r1
+    movs	r1, #1
+    ldrb	r2, [r0, #0]
+    orr	r1, r2
+    movs	r2, #2
+    orr	r1, r2
+    strb	r1, [r0, #0]
+.L_return:
+    pop	{r4}
+    pop	{r0}
+    bx	r0
+    .ltorg

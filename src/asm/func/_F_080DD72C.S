@@ -27,9 +27,9 @@
     b .L_exit
     .align 2
 .L_pool1:
-    .word 0x087A8620
+    .word card_total_number
 .L_pool2:
-    .word 0x087A8624
+    .word card_number_to_id
 .L_compare:
     cmp r4, r2
     beq .L_ret_zero

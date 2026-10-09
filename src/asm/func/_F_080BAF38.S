@@ -1,0 +1,12 @@
+.file "_F_080BAF38.S"
+.thumb
+    push	{lr}
+    ldr	r0, =0x06012B40
+    ldr	r1, =0x0945D3B8
+    movs	r2, #4
+    movs	r3, #8
+    bl	F_080E3D74
+    pop	{r0}
+    bx	r0
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg

@@ -1,0 +1,78 @@
+.file "_F_0808D938.S"
+.thumb
+    push	{r4, r5, r6, lr}
+    lsl	r0, r0, #16
+    lsr	r4, r0, #16
+    add	r6, r4, #0
+    ldr	r5, =0x02019F00
+    ldrb	r0, [r5, #14]
+    cmp	r0, #0
+    beq	.L_skip
+    cmp	r0, #1
+    beq	.L_skip_2
+    movs	r0, #1
+    b	.L_return
+    .ltorg
+.L_skip:
+    ldr	r0, =0x05000340
+    ldr	r1, =0x09132D08
+    movs	r2, #192
+    bl	LoadDataInWordChuncks
+    ldr	r1, =0x09132DC8
+    cmp	r4, #0
+    beq	.L_skip_3
+    ldr	r1, =0x091355D8
+.L_skip_3:
+    ldr	r0, =0x06014000
+    movs	r2, #16
+    movs	r3, #16
+    bl	F_080E3D74
+    ldr	r4, =0x020281AC
+    ldr	r1, =0x09134DC8
+    cmp	r6, #0
+    beq	.L_skip_4
+    ldr	r1, =0x091375D8
+.L_skip_4:
+    ldr	r2, =0x0200000A
+    add	r0, r4, #0
+    movs	r3, #1
+    bl	F_080E4618
+    movs	r0, #1
+    ldrb	r1, [r4, #19]
+    orr	r0, r1
+    movs	r1, #2
+    strb	r1, [r4, #14]
+    movs	r1, #32
+    orr	r0, r1
+    strb	r0, [r4, #19]
+    add	r0, r4, #0
+    movs	r1, #0
+    movs	r2, #0
+    bl	F_080E46C0
+    b	.L_skip_5
+    .ltorg
+.L_skip_2:
+    ldr	r4, =0x020281AC
+    movs	r1, #200
+    lsl	r1, r1, #14
+    add	r0, r4, #0
+    movs	r2, #0
+    movs	r3, #0
+    bl	F_080E487C
+    add	r0, r4, #0
+    bl	F_080E4784
+    lsl	r0, r0, #16
+    cmp	r0, #0
+    bne	.L_skip_6
+.L_skip_5:
+    ldrb	r0, [r5, #14]
+    add	r0, #1
+    strb	r0, [r5, #14]
+.L_skip_6:
+    movs	r0, #0
+.L_return:
+    pop	{r4, r5, r6}
+    pop	{r1}
+    bx	r1
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg

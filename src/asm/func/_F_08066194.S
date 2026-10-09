@@ -1,0 +1,118 @@
+.file "_F_08066194.S"
+.thumb
+    push	{r4, r5, lr}
+    ldr	r4, =0x02020630
+    ldr	r0, =0x000005DE
+    add	r5, r4, r0
+    ldrb	r1, [r5, #0]
+    cmp	r1, #0
+    beq	.L_skip
+    cmp	r1, #1
+    beq	.L_skip_2
+.L_loop:
+    movs	r0, #1
+    b	.L_return
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip:
+    ldr	r3, =PlayerDuelData
+    ldr	r1, =0x000005A4
+    add	r0, r4, r1
+    ldrh	r0, [r0, #0]
+    lsl	r2, r0, #23
+    lsr	r1, r2, #24
+    movs	r0, #127
+    and	r0, r1
+    lsl	r1, r0, #2
+    add	r1, r1, r0
+    lsl	r1, r1, #4
+    lsr	r2, r2, #24
+    movs	r0, #128
+    and	r0, r2
+    lsl	r0, r0, #16
+    lsr	r0, r0, #23
+    ldr	r2, =0x00002B08
+    mul	r0, r2
+    add	r1, r1, r0
+    add	r1, r1, r3
+    ldrh	r1, [r1, #36]
+    lsl	r0, r1, #17
+    lsr	r0, r0, #17
+    bl	F_0806162C
+    ldr	r4, =EffectContext
+    movs	r2, #250
+    lsl	r2, r2, #3
+    add	r1, r4, r2
+    strh	r0, [r1, #0]
+    lsl	r0, r0, #16
+    cmp	r0, #0
+    blt	.L_loop
+    movs	r0, #252
+    lsl	r0, r0, #3
+    add	r3, r4, r0
+    ldr	r2, =0x097D9BEC
+    movs	r0, #0
+    ldrsh	r1, [r1, r0]
+    lsl	r0, r1, #3
+    sub	r0, r0, r1
+    lsl	r0, r0, #2
+    add	r2, #24
+    add	r0, r0, r2
+    ldr	r0, [r0, #0]
+    str	r0, [r3, #0]
+    cmp	r0, #0
+    beq	.L_loop
+    movs	r1, #248
+    lsl	r1, r1, #3
+    add	r2, r4, r1
+    ldr	r0, [r2, #0]
+    ldr	r1, =0xFFFC03FF
+    and	r0, r1
+    str	r0, [r2, #0]
+    b	.L_skip_3
+    .ltorg
+.L_skip_2:
+    .hword 0x22BC
+    lsl	r2, r2, #3
+    add	r0, r4, r2
+    ldrb	r0, [r0, #0]
+    and	r1, r0
+    cmp	r1, #0
+    beq	.L_skip_4
+    ldr	r2, =EffectContext
+    movs	r3, #252
+    lsl	r3, r3, #3
+    add	r2, r2, r3
+    ldr	r1, =0x000005A4
+    add	r0, r4, r1
+    ldr	r3, =0x000005BC
+    add	r1, r4, r3
+    ldr	r2, [r2, #0]
+    b	.L_skip_5
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_4:
+    ldr	r1, =EffectContext
+    movs	r0, #252
+    lsl	r0, r0, #3
+    add	r1, r1, r0
+    ldr	r2, =0x000005A4
+    add	r0, r4, r2
+    ldr	r2, [r1, #0]
+    movs	r1, #0
+.L_skip_5:
+    bl	CallFunctionBxR2
+    lsl	r0, r0, #16
+    cmp	r0, #0
+    beq	.L_skip_6
+.L_skip_3:
+    ldrb	r0, [r5, #0]
+    add	r0, #1
+    strb	r0, [r5, #0]
+.L_skip_6:
+    movs	r0, #0
+.L_return:
+    pop	{r4, r5}
+    pop	{r1}
+    bx	r1
+    .ltorg

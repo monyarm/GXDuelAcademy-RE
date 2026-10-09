@@ -1,0 +1,179 @@
+.file "_F_08082824.S"
+.thumb
+    push	{r4, r5, r6, lr}
+    sub	sp, #4
+    ldr	r4, =0x0600B000
+    movs	r1, #160
+    lsl	r1, r1, #7
+    add	r0, r4, #0
+    bl	FastClearMemory
+    bl	F_080E2584
+    movs	r1, #128
+    lsl	r1, r1, #19
+    movs	r0, #0
+    strh	r0, [r1, #0]
+    ldr	r0, =0x03000040
+    movs	r1, #186
+    lsl	r1, r1, #1
+    add	r0, r0, r1
+    movs	r5, #0
+    movs	r1, #1
+    strh	r1, [r0, #0]
+    ldr	r1, =0x04000008
+    movs	r0, #4
+    strh	r0, [r1, #0]
+    add	r1, #2
+    ldr	r2, =0x0000DC01
+    add	r0, r2, #0
+    strh	r0, [r1, #0]
+    add	r1, #2
+    ldr	r2, =0x0000D802
+    add	r0, r2, #0
+    strh	r0, [r1, #0]
+    add	r1, #2
+    ldr	r2, =0x00009603
+    add	r0, r2, #0
+    strh	r0, [r1, #0]
+    ldr	r0, =0x06000020
+    ldr	r1, =0x091E10D8
+    movs	r2, #251
+    lsl	r2, r2, #7
+    bl	LoadDataInWordChuncks
+    movs	r0, #160
+    lsl	r0, r0, #19
+    ldr	r1, =0x091EDE58
+    movs	r2, #128
+    bl	LoadDataInWordChuncks
+    ldr	r1, =0x091E8E58
+    ldr	r2, =0x00002620
+    str	r5, [sp, #0]
+    add	r0, r4, #0
+    movs	r3, #0
+    bl	F_080DC76C
+    movs	r4, #0
+    ldr	r5, =0x0600C000
+.L_loop:
+    movs	r1, #1
+    and	r1, r4
+    lsl	r1, r1, #1
+    movs	r0, #2
+    and	r0, r4
+    asr	r0, r0, #1
+    orr	r1, r0
+    lsl	r1, r1, #11
+    ldr	r0, =0x091E9E58
+    add	r1, r1, r0
+    movs	r0, #0
+    str	r0, [sp, #0]
+    add	r0, r5, #0
+    ldr	r2, =0x00002020
+    movs	r3, #0
+    bl	F_080DC76C
+    movs	r0, #128
+    lsl	r0, r0, #4
+    add	r5, r5, r0
+    add	r4, #1
+    cmp	r4, #3
+    ble	.L_loop
+    movs	r4, #0
+    ldr	r5, =0x0600E000
+.L_loop_2:
+    movs	r1, #1
+    and	r1, r4
+    lsl	r1, r1, #1
+    movs	r0, #2
+    and	r0, r4
+    asr	r0, r0, #1
+    orr	r1, r0
+    lsl	r1, r1, #11
+    ldr	r0, =0x091EBE58
+    add	r1, r1, r0
+    movs	r0, #0
+    str	r0, [sp, #0]
+    add	r0, r5, #0
+    ldr	r2, =0x00002020
+    movs	r3, #0
+    bl	F_080DC76C
+    movs	r1, #128
+    lsl	r1, r1, #4
+    add	r5, r5, r1
+    add	r4, #1
+    cmp	r4, #3
+    ble	.L_loop_2
+    ldr	r0, =0x06010400
+    ldr	r1, =0x091EDF58
+    movs	r2, #16
+    movs	r3, #6
+    bl	F_080E3D74
+    ldr	r0, =0x06010600
+    ldr	r1, =0x091F0974
+    movs	r2, #16
+    movs	r3, #13
+    bl	F_080E3D74
+    ldr	r0, =0x05000200
+    ldr	r1, =0x091F249C
+    movs	r2, #64
+    bl	LoadDataInWordChuncks
+    ldr	r4, =0x0202B4D8
+    ldr	r1, =0x091EEB58
+    movs	r2, #128
+    lsl	r2, r2, #14
+    add	r0, r4, #0
+    movs	r3, #1
+    bl	F_080E4618
+    add	r4, #20
+    ldr	r1, =0x091F2374
+    ldr	r2, =0x00300001
+    add	r0, r4, #0
+    movs	r3, #1
+    bl	F_080E4618
+    movs	r4, #0
+    movs	r5, #0
+.L_loop_3:
+    ldr	r6, =0x0202B4D8
+    add	r0, r5, r6
+    movs	r1, #1
+    ldrb	r2, [r0, #19]
+    orr	r1, r2
+    strb	r1, [r0, #19]
+    lsl	r2, r4, #16
+    lsr	r2, r2, #16
+    movs	r1, #0
+    bl	F_080E46C0
+    add	r5, #20
+    add	r4, #1
+    cmp	r4, #1
+    ble	.L_loop_3
+    add	r0, r6, #0
+    add	r0, #20
+    movs	r1, #7
+    neg	r1, r1
+    ldrb	r2, [r0, #19]
+    and	r1, r2
+    movs	r2, #2
+    orr	r1, r2
+    strb	r1, [r0, #19]
+    movs	r2, #136
+    movs	r1, #8
+    ldr	r0, =0x04000018
+    movs	r4, #1
+.L_loop_4:
+    strh	r2, [r0, #2]
+    strh	r1, [r0, #0]
+    add	r0, #4
+    sub	r4, #1
+    cmp	r4, #0
+    bge	.L_loop_4
+    movs	r1, #128
+    lsl	r1, r1, #19
+    movs	r2, #224
+    lsl	r2, r2, #5
+    add	r0, r2, #0
+    strh	r0, [r1, #0]
+    movs	r0, #17
+    bl	F_080E6DAC
+    add	sp, #4
+    pop	{r4, r5, r6}
+    pop	{r0}
+    bx	r0
+    .ltorg
