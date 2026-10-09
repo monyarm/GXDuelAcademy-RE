@@ -43,6 +43,11 @@ class TestTextCodec(unittest.TestCase):
         with self.assertRaises(EncodeError):
             textcodec.encode('\U0001F600')  # emoji: not in Shift-JIS
 
+    def test_undecodable_sjis_pair_escapes(self):
+        text = textcodec.decode(bytes.fromhex('8740'))
+        self.assertEqual(text, '\\x87\\x40')
+        self.assertEqual(textcodec.encode(text), bytes.fromhex('8740'))
+
     def test_jp_pool_round_trip(self):
         raw = bytes.fromhex('f284f299f08bf1d0f0848a8b')
         text = textcodec.decode_jp(raw)

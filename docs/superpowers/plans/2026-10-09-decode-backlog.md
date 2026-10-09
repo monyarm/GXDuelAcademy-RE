@@ -67,9 +67,11 @@ Sizes are file offsets; % is of the 32 MiB ROM.
   - Post-archive `0x5E66C0..0x5EF650` (~36 KB): sound LUTs (`0x5ECCCC` note/frequency table used by `SoundNoteInit`, wave data at `0x5E70CC`, small index tables to `0x5EF650`).
   - The rest of `0x5EF650..0x7A8620` is NOT sound: boot/UI tables (`0x5EF654`, `0x5F8D20`, `0x602348` read by `_F_08000230`/`_F_08000E88`), a pointer table at `0x60BA48` (`_F_08001B44`/`_F_08001C78`), and 8bpp character art tiles (`0x640100..0x790000`; faces visible in a tiled render). Belongs to item 4. Note: the words at `0x17ED690` that look like pointers into this area are `{x, y, u16}` grid records, not pointers.
 
-### [ ] 7. Font: `0x14345A4` glyph index (3792 B, SJIS codes `8140 8141…`) + glyph data `0x1435474` (95 KB)
+### [x] 7. Font: `0x14345A4` glyph index (3792 B, SJIS codes `8140 8141…`) + glyph data `0x1435474` (95 KB)
 - Handle: export to a PNG sheet plus a code list. The SJIS index is regenerated from the list.
 - About +0.3 pts; good for translation work.
+- Done: code list (1895 + 0 terminator) -> `src/data/font_codes.json`; 10-px and 12-px 1bpp fonts (u16 rows, bit 0 = rightmost pixel; sizes/bases from descriptors at `0x17F3D14/24/34`) -> `src/png/font/font10.png`/`font12.png`. Coverage 74.718% -> 74.978%. `textcodec.decode` no longer crashes on undecodable SJIS pairs (NEC 0x87xx).
+- Left: small tables `0x1435478..0x1437548` (192 B of {5,10} pairs, two 2112-B tables pointed to by `0x17F3D3C`, and a block that starts with what looks like half-width glyph rows) and the 0x0C-filled table at `0x1440954` (widths?). The F0-F2 user glyphs (JP pool) map to glyph index `(code & 0x7F) | ((code & 0xF00) >> 1)` in `F_080DE640`, which collides with normal indices, so they are probably drawn from one of those smaller tables; identifying them is the route to naming the 883 unknown JP pairs.
 
 ### [ ] 8. Text-side tables
 - UI string offsets at `0x14280B0` (raw; the strings are already `event_data.S`). Generate them from labels, the same way `card_name_offsets` is.

@@ -132,9 +132,14 @@ def decode(data: bytes) -> str:
             continue
         if 0x81 <= b <= 0x9F or 0xE0 <= b <= 0xEF or 0xF5 <= b <= 0xFC:
             if i + 1 < n and 0x40 <= data[i + 1] <= 0xFC and data[i + 1] != 0x7F:
-                out.append(bytes(data[i:i + 2]).decode('shift_jis'))
-                i += 2
-                continue
+                try:
+                    out.append(bytes(data[i:i + 2]).decode('shift_jis'))
+                    i += 2
+                    continue
+                except UnicodeDecodeError:   # e.g. NEC 0x87xx: keep as escapes
+                    out.append(f'\\x{b:02x}\\x{data[i + 1]:02x}')
+                    i += 2
+                    continue
             out.append(f'\\x{b:02x}')
             i += 1
             continue
