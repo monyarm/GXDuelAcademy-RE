@@ -903,3 +903,26 @@ class SoundArchive:
     def write_raw(self, output_path):
         """Write the (possibly modified) archive bytes."""
         Path(output_path).write_bytes(self.raw)
+
+
+# ---------------------------------------------------------------- direct samples
+# A second, standalone PCM bank precedes the MATRIX1 archive: a table of
+# 37 pointers (file 0xF2D50) to samples laid out back to back up to
+# 0x191970.  Each sample is {u32 0x800, u32 length, u32 0xFFFFFFFF}
+# followed by `length` signed 8-bit PCM bytes, zero-padded to 4 bytes.
+# The 0x800 and loop words are constant across all 37 entries.
+DIRECT_TABLE = 0xF2D50
+DIRECT_COUNT = 37
+DIRECT_END = 0x191970
+DIRECT_HEAD = (0x800, 0xFFFFFFFF)
+
+
+def direct_samples() -> list[bytes]:
+    """Signed PCM payload of each direct sample, in table order."""
+    ptrs = struct.unpack(f'<{DIRECT_COUNT}I', rom.read(DIRECT_TABLE, 4 * DIRECT_COUNT))
+    out = []
+    for p in ptrs:
+        rate, n, loop = struct.unpack('<3I', rom.read(p - paths.ROM_BASE, 12))
+        assert (rate, loop) == DIRECT_HEAD, hex(p)
+        out.append(rom.read(p - paths.ROM_BASE + 12, n))
+    return out

@@ -62,6 +62,7 @@ Sizes are file offsets; % is of the 32 MiB ROM.
 - The second region is 58% zeros. It holds wave/sample data (`SoundLoadWaveData`) plus small lookup tables at `0x5ECCCC`/`0x5EF50C…` (frequency/volume LUTs).
 - Handle: extend `gxda/sound.py` the same way the MATRIX archive was done (labeled slices first, then decoded blocks). Small LUTs become labeled `.hword` tables.
 - Coverage up to +8 pts. Needs real format work; investigate first.
+- Done (part 1): `0xF26AC` memcpy decoded; the pre-archive PCM bank (pointer table `0xF2D50`, 37 samples `{0x800, len, -1}` + signed 8-bit PCM, to `0x191970`) is exported as `src/audio/direct/direct_NN.wav` and rebuilt by `format_sound.py` (`sound_direct.S`). Coverage 72.780% -> 74.718%. Left: `0x191970..0x1EE230` (one pointer -> sequence-like data, `_F_080F0BEC`) and the post-archive `0x5E66C0..0x7A8620`.
 
 ### [ ] 7. Font: `0x14345A4` glyph index (3792 B, SJIS codes `8140 8141…`) + glyph data `0x1435474` (95 KB)
 - Handle: export to a PNG sheet plus a code list. The SJIS index is regenerated from the list.

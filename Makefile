@@ -74,6 +74,8 @@ LOCATION_TITLE_S := $(GENERATED_ASM_DIR)/location_titles.S \
 DUELIST_ART_S   := $(GENERATED_ASM_DIR)/duelist_art.S
 SOUND_ARCHIVE_S := $(GENERATED_ASM_DIR)/sound_archive.S
 SOUND_MIDI_FILES := $(wildcard src/audio/midi/*.mid)
+SOUND_DIRECT_S := $(GENERATED_ASM_DIR)/sound_direct.S
+SOUND_DIRECT_WAVS := $(foreach i,$(shell seq -w 0 36),src/audio/direct/direct_$(i).wav)
 SOUND_SAMPLE_FILES := $(wildcard src/audio/samples/*.wav) \
                       $(wildcard src/audio/instruments/*.wav)
 
@@ -350,10 +352,21 @@ $(STAMP_DIR)/format_duelists.stamp: tools/format_duelists.py $(CHARACTERS_JSON)
 # duelist_art.S incbins the derived portrait bins.
 $(DUELIST_ART_S): $(DUELIST_BINS)
 
+$(STAMP_DIR)/export_sound_direct.stamp: tools/export_sound.py tools/gxda/sound.py $(ORIG_ROM)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/export_sound.py direct
+	@touch $@
+
+$(SOUND_DIRECT_WAVS): $(STAMP_DIR)/export_sound_direct.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
+$(SOUND_DIRECT_S): $(STAMP_DIR)/format_sound.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
 $(SOUND_ARCHIVE_S): tools/format_sound.py $(ORIG_ROM) $(STAMP_DIR)/format_sound.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_sound.stamp: tools/format_sound.py $(SOUND_MIDI_FILES) $(SOUND_SAMPLE_FILES)
+$(STAMP_DIR)/format_sound.stamp: tools/format_sound.py $(SOUND_MIDI_FILES) $(SOUND_SAMPLE_FILES) $(SOUND_DIRECT_WAVS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_sound.py
 	@touch $@
@@ -409,7 +422,7 @@ $(ROM_FILLER): tools/gen_filler.py
 	@mkdir -p $(@D)
 	python3 $< $@
 
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(LINKER_SCRIPT)
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(GFX_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
 	$(OBJCOPY) -O binary tmp/temp.elf $@

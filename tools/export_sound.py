@@ -12,6 +12,7 @@ Subcommands:
   midi [DIR]              export all songs as .mid (default src/audio/midi)
   samples [DIR]           export sample banks as .wav
   instruments [DIR]       export sfx_instr blocks as .wav
+  direct [DIR]            export the pre-archive PCM bank (default src/audio/direct)
   sfz [DIR]               build SFZ soundfont (all blocks as instruments)
   sf2 PATH                build SF2 soundfont (FluidSynth compatible)
   import midi DIR         import songs from .mid files (with SysEx or sidecar .json)
@@ -54,6 +55,12 @@ def main(argv):
         d = rest[0] if rest else os.path.join(out, 'instruments')
         exported = sa.export_all_instruments(d)
         print(f'{len(exported)} instruments -> {d}')
+    elif cmd == 'direct':
+        d = rest[0] if rest else os.path.join(out, 'direct')
+        os.makedirs(d, exist_ok=True)
+        for i, pcm in enumerate(sound.direct_samples()):
+            sound.SoundArchive._write_wav(os.path.join(d, f'direct_{i:02d}.wav'), pcm, 16000)
+        print(f'{sound.DIRECT_COUNT} direct samples -> {d}')
     elif cmd == 'sfz':
         d = rest[0] if rest else os.path.join(out, 'sfz')
         print(f'sfz -> {sa.build_sfz(d)}')
