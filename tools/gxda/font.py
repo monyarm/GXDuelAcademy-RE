@@ -58,17 +58,17 @@ def glyph_rows(name: str) -> list[list[int]]:
 
 # ---------------------------------------------------------------- PNG
 def rows_to_png(path: str, glyphs: list[list[int]], cw: int, h: int) -> None:
-    """Glyph sheet: 8-bit grayscale, ink black on white, cw x h cells."""
+    """Glyph sheet: 8-bit grayscale, white ink on black, cw x h cells."""
     assert all(r >> cw == 0 for g in glyphs for r in g), 'ink outside the cell'
     n_rows = -(-len(glyphs) // PER_ROW)
     w, ht = PER_ROW * cw, n_rows * h
-    px = bytearray(b'\xff' * (w * ht))
+    px = bytearray(w * ht)
     for g, rows in enumerate(glyphs):
         x0, y0 = (g % PER_ROW) * cw, (g // PER_ROW) * h
         for y, r in enumerate(rows):
             for x in range(cw):
                 if r >> (cw - 1 - x) & 1:
-                    px[(y0 + y) * w + x0 + x] = 0
+                    px[(y0 + y) * w + x0 + x] = 255
     raw = b''.join(b'\0' + bytes(px[y * w:(y + 1) * w]) for y in range(ht))
 
     def chunk(t, d):
@@ -131,7 +131,7 @@ def _read_png(path: str):
         if ctype == 3:
             return sum(pal[v[0]]) / 3
         return sum(v[:3]) / 3 if ctype in (2, 6) else v[0]
-    return w, h, lambda x, y: lum(x, y) < 128
+    return w, h, lambda x, y: lum(x, y) >= 128
 
 
 def png_to_rows(path: str, cw: int, h: int, count: int) -> list[list[int]]:

@@ -5,7 +5,7 @@
                              by gxda.textcodec; one entry per glyph)
   src/png/font/font<h>.png   one sheet per font (sizes from the ROM's
                              font descriptors), 32 glyphs per row
-Black pixels are ink.  Layout: tools/gxda/font.py.  Existing outputs are
+White pixels are ink (black background).  Layout: tools/gxda/font.py.  Existing outputs are
 never overwritten unless --force is passed.
 """
 
