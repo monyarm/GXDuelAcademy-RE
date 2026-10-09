@@ -190,3 +190,52 @@ def _gas_plain(segment: str) -> str:
             # Non-ASCII characters are stored Shift-JIS-encoded in the ROM.
             out.extend(f'\\x{b:02x}' for b in ch.encode('shift_jis'))
     return ''.join(out)
+
+
+# ---------------------------------------------------------------- JP pool
+# The Japanese card-name pool (file 0xF5B180) is a stream of F0-F2 glyph
+# pairs, not Shift-JIS.  Kana follow a linear layout (reference:
+# yugiohgx-da japanese_encoding.py); other pairs stay \xNN escapes until
+# identified.
+_JP_RANGES = (  # (lead, first code, last code, unicode of first code)
+    (0xF1, 0x81, 0xCD, 0x3046),   # hiragana
+    (0xF1, 0xD0, 0xFF, 0x30A2),   # katakana
+    (0xF2, 0x80, 0xAC, 0x30D2),   # katakana, continued
+)
+_JP_EXTRA = {(0xF0, 0x84): '・', (0xF0, 0x8B): 'ー'}   # ・ ー
+
+
+def decode_jp(data: bytes) -> str:
+    """JP glyph-pair stream (no terminator) -> kana text + \\xNN escapes."""
+    out = []
+    for i in range(0, len(data), 2):
+        lead, code = data[i], data[i + 1]
+        ch = _JP_EXTRA.get((lead, code))
+        for l, lo, hi, u in _JP_RANGES:
+            if ch is None and lead == l and lo <= code <= hi \
+                    and chr(u + code - lo) not in _JP_EXTRA.values():
+                ch = chr(u + code - lo)
+        out.append(ch or f'\\x{lead:02x}\\x{code:02x}')
+    return ''.join(out)
+
+
+def encode_jp(text: str) -> bytes:
+    """Inverse of `decode_jp`."""
+    rev = {}
+    for l, lo, hi, u in _JP_RANGES:
+        for c in range(lo, hi + 1):
+            rev[chr(u + c - lo)] = bytes((l, c))
+    rev.update({ch: bytes(k) for k, ch in _JP_EXTRA.items()})
+    out = bytearray()
+    i = 0
+    while i < len(text):
+        m = ESCAPE_TOKEN.match(text, i)
+        if m:
+            out.append(int(m.group(1), 16))
+            i = m.end()
+            continue
+        if text[i] not in rev:
+            raise EncodeError(f'no JP glyph for {text[i]!r}')
+        out += rev[text[i]]
+        i += 1
+    return bytes(out)

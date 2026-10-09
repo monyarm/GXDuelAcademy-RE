@@ -28,11 +28,20 @@ Encoding: printable ASCII plus exactly **5 distinct** user codes:
 No other reconstructed text region (shop strings, system/UI strings,
 exam text, debug strings, duelist names) contains any `F0–F2` bytes.
 
-## 2. Japanese card text: fully custom glyph stream
+## 2. Japanese card names: fully custom glyph stream
 
-Pools: desc offset table `0xF59EBC` (1201 u32) into base `0xF5B180`.
+Pools: name offset table `0xF59EBC` (1201 u32, dummy [0]) into base
+`0xF5B180`, ending at `0xF61184`. These are the card **names** (card 1
+decodes to ブルーアイズ・ホワイト・ドラゴン), not descriptions as an
+earlier version of this note said.
 
-**The JP descriptions do not decode as Shift-JIS.** Card 1's
+Kana follow a linear layout (F1 81-CD hiragana, F1 D0-FF and F2 80-AC
+katakana; F0 84 = ・, F0 8B = ー), implemented as
+`gxda.textcodec.decode_jp`/`encode_jp` and extracted into `card.json`
+`name_jp`. The 883 remaining pairs (kanji, symbols) stay `\xNN` escapes
+until identified.
+
+**The JP names do not decode as Shift-JIS.** Card 1's
 description is `f2 84 f2 99 f0 8b f1 d0 f1 d2 … 00 00` — every glyph is
 an `F0–F2` pair. Measured over all 1201 entries: **178 distinct codes,
 11089 occurrences**; strings are uniformly even-length glyph streams

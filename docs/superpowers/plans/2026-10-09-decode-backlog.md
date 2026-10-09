@@ -47,7 +47,7 @@ Sizes are file offsets; % is of the 32 MiB ROM.
 - Handle: walk the code-referenced boundaries (the literal table already gives each asset's start). Size each asset from the loader's length argument (CpuSet/DMA count in the caller) and export it as PNG + `.gbapal`, reusing `tools/bintopng`.
 - Coverage up to +3.8 pts. Medium effort; it's per-loader analysis.
 
-### [ ] 5. Japanese card names: offsets `0xF59EBC`, strings `0xF5B180–0xF61183`
+### [x] 5. Japanese card names: offsets `0xF59EBC`, strings `0xF5B180–0xF61183`
 - Encoding is SJIS plus the F0–F2 user pages: kana sit at F1/F2 by formula (`japanese_encoding.py`), and `ー`/`・` are at F0.
 - Handle:
   - Register the kana pages in `src/data/sjis_ext.json`, or teach `gxda.textcodec` the formula.
@@ -55,6 +55,7 @@ Sizes are file offsets; % is of the 32 MiB ROM.
   - Have `format_cards.py` emit `card_names_jp`/`card_name_offsets_jp` like the English ones.
 - Also: `0xF59558–0xF59EBC` is a per-card u16 table (1201 entries, starts `ffff`). Its meaning is unknown; probe it next to the JP data.
 - Small coverage gain (~30 KB), but it makes the JP strings editable.
+- Done: `card.json` `name_jp` + `card_names_jp.S`; coverage 75.922% -> 76.010%. Follow-ups: identify the 883 non-kana glyph pairs (likely via the font, item 7); the u16 table at `0xF59558` (1202 entries) is still raw.
 
 ### [ ] 6. Sound remainder: `0xF26AC–0x1EE230` (1 MB) and `0x5E66C0–0x7A8620` (1.8 MB)
 - In the first region, the bytes after the last function hold a pointer table at `0xF2D50`, referenced by `SoundNoteInit` (about 650 KB of data behind it), and a block at `0x191970` (379 KB, `_F_080F0BEC`).

@@ -43,6 +43,12 @@ class TestTextCodec(unittest.TestCase):
         with self.assertRaises(EncodeError):
             textcodec.encode('\U0001F600')  # emoji: not in Shift-JIS
 
+    def test_jp_pool_round_trip(self):
+        raw = bytes.fromhex('f284f299f08bf1d0f0848a8b')
+        text = textcodec.decode_jp(raw)
+        self.assertEqual(text, 'ブルーア・\\x8a\\x8b')
+        self.assertEqual(textcodec.encode_jp(text), raw)
+
     def test_gas_asciz_octal_disambiguation(self):
         # '\xae' followed by 'D' would parse as \xaeD; must become octal \256
         self.assertEqual(textcodec.gas_asciz('\\xaeDraw'), '\\256Draw')

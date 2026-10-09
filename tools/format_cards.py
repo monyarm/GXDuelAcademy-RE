@@ -20,12 +20,13 @@ constant, then cards 1..1200).
 import json
 import os
 
-from gxda import cards as _cards, paths, types as _types
+from gxda import cards as _cards, paths, textcodec, types as _types
 from gxda.slug import unique_slugs
 from gxda.textcodec import gas_asciz
 
 GENERATED_DIR = paths.GENERATED_DIR
 NAMES_OUT  = paths.generated('card_names.S')
+NAMES_JP_OUT = paths.generated('card_names_jp.S')
 DESCS_OUT  = paths.generated('card_descriptions.S')
 STATS_OUT  = paths.generated('card_stats.S')
 ORDINALS_OUT = paths.generated('card_ordinals.S')
@@ -184,6 +185,25 @@ def write_names(cards: list, path: str) -> None:
             f.write(f'    .word {slug} - card_names\n')
 
 
+def write_names_jp(cards: list, path: str) -> None:
+    """JP name offset table (1201 u32, dummy [0]) then the glyph pool."""
+    slugs = _make_slugs(cards, 'card_name_jp')
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(HEADER)
+        f.write('card_name_offsets_jp:\n')
+        f.write('    .word 0\n')
+        for slug in slugs:
+            f.write(f'    .word {slug} - card_names_jp\n')
+        f.write('card_names_jp:\n')
+        f.write('    .hword 0\n')
+        for slug, card in zip(slugs, cards):
+            data = textcodec.encode_jp(card['name_jp'])
+            f.write(f'{slug}:   @ {card["name_jp"]}\n')
+            if data:
+                f.write(f'    .byte {", ".join(f"0x{b:02X}" for b in data)}\n')
+            f.write('    .hword 0\n')
+
+
 def write_descriptions(cards: list, path: str) -> None:
     slugs = _make_slugs(cards, 'card_desc')
     with open(path, 'w', encoding='utf-8') as f:
@@ -229,6 +249,7 @@ def main() -> None:
 
     os.makedirs(GENERATED_DIR, exist_ok=True)
     write_names(cards, NAMES_OUT)
+    write_names_jp(cards, NAMES_JP_OUT)
     write_descriptions(cards, DESCS_OUT)
     write_card_stats(cards, STATS_OUT)
     write_card_ordinals(cards, ORDINALS_OUT)

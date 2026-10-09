@@ -37,6 +37,9 @@ DESC_BASE_OFF = paths.off(0x08F2B950)
 DESC_OFFSETS_OFF = paths.off(0x08F58294)
 ORDINALS_OFF = paths.off(0x087A8624)
 PASSWORD_KEYS_OFF = paths.off(0x087A8F88)
+JP_NAME_OFFSETS_OFF = paths.off(0x08F59EBC)   # 1201 u32 (dummy [0])
+JP_NAME_BASE_OFF = paths.off(0x08F5B180)      # F0-F2 glyph pairs, 00 00 end
+JP_NAME_POOL_SIZE = 0xF61184 - 0xF5B180
 
 PASSWORD_DUMMY_KEY = 1376767222  # keys[0], unused by the game
 
@@ -103,6 +106,15 @@ def extract() -> list:
     name_pool = rom.read(NAME_BASE_OFF, name_pool_end - NAME_BASE_OFF)
     desc_pool = rom.read(DESC_BASE_OFF, desc_base_max - DESC_BASE_OFF)
 
+    jp_offs = rom.read(JP_NAME_OFFSETS_OFF, 4 * (NUM_CARDS + 1))
+    jp_pool = rom.read(JP_NAME_BASE_OFF, JP_NAME_POOL_SIZE)
+
+    def jp_name(i: int) -> str:
+        s = e = int.from_bytes(jp_offs[i * 4:i * 4 + 4], 'little')
+        while jp_pool[e:e + 2] != b'\0\0':
+            e += 2
+        return textcodec.decode_jp(jp_pool[s:e])
+
     cards = []
     for i in range(1, NUM_CARDS + 1):
         word = int.from_bytes(data[i * 4:i * 4 + 4], 'little')
@@ -118,6 +130,7 @@ def extract() -> list:
             'passcode': password_from_key(key, i),
             'ordinal': ordinal,
             'name': _read_cstring(name_pool, noff),
+            'name_jp': jp_name(i),
             'description': _read_cstring(desc_pool, doff),
             'stats': unpack_stats(word),
         })
