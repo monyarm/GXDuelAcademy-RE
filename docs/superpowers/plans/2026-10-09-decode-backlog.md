@@ -62,7 +62,10 @@ Sizes are file offsets; % is of the 32 MiB ROM.
 - The second region is 58% zeros. It holds wave/sample data (`SoundLoadWaveData`) plus small lookup tables at `0x5ECCCC`/`0x5EF50C…` (frequency/volume LUTs).
 - Handle: extend `gxda/sound.py` the same way the MATRIX archive was done (labeled slices first, then decoded blocks). Small LUTs become labeled `.hword` tables.
 - Coverage up to +8 pts. Needs real format work; investigate first.
-- Done (part 1): `0xF26AC` memcpy decoded; the pre-archive PCM bank (pointer table `0xF2D50`, 37 samples `{0x800, len, -1}` + signed 8-bit PCM, to `0x191970`) is exported as `src/audio/direct/direct_NN.wav` and rebuilt by `format_sound.py` (`sound_direct.S`). Coverage 72.780% -> 74.718%. Left: `0x191970..0x1EE230` (one pointer -> sequence-like data, `_F_080F0BEC`) and the post-archive `0x5E66C0..0x7A8620`.
+- Done (part 1): `0xF26AC` memcpy decoded; the pre-archive PCM bank (pointer table `0xF2D50`, 37 samples `{0x800, len, -1}` + signed 8-bit PCM, to `0x191970`) is exported as `src/audio/direct/direct_NN.wav` and rebuilt by `format_sound.py` (`sound_direct.S`). Coverage 72.780% -> 74.718%. Left:
+  - `0x191970..0x1EE230`: second song bank read by `_F_080F0BEC`: 46 records x 36 B (`u32` sequence pointer, often odd/unaligned, + 16 `u16` track offsets) at `0x191970`, sequence bytes from `0x191FE8`. Next step: check whether the MATRIX tracker parser (`sound.parse_song_events`) reads these, then export MIDI like the archive songs.
+  - Post-archive `0x5E66C0..0x5EF650` (~36 KB): sound LUTs (`0x5ECCCC` note/frequency table used by `SoundNoteInit`, wave data at `0x5E70CC`, small index tables to `0x5EF650`).
+  - The rest of `0x5EF650..0x7A8620` is NOT sound: boot/UI tables (`0x5EF654`, `0x5F8D20`, `0x602348` read by `_F_08000230`/`_F_08000E88`), a pointer table at `0x60BA48` (`_F_08001B44`/`_F_08001C78`), and 8bpp character art tiles (`0x640100..0x790000`; faces visible in a tiled render). Belongs to item 4. Note: the words at `0x17ED690` that look like pointers into this area are `{x, y, u16}` grid records, not pointers.
 
 ### [ ] 7. Font: `0x14345A4` glyph index (3792 B, SJIS codes `8140 8141…`) + glyph data `0x1435474` (95 KB)
 - Handle: export to a PNG sheet plus a code list. The SJIS index is regenerated from the list.
