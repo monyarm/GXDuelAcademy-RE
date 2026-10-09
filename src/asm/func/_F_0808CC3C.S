@@ -97,7 +97,7 @@
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r1, =0x097D94A0
+    ldr	r1, =D_097D94A0
     ldr	r2, =0x0202B0C0
     ldrh	r4, [r2, #2]
     lsl	r0, r4, #1

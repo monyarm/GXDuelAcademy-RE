@@ -4,7 +4,7 @@
     movs	r6, #1
     neg	r6, r6
     movs	r5, #0
-    ldr	r4, =0x097D94A0
+    ldr	r4, =D_097D94A0
     movs	r7, #1
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool

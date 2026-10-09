@@ -21,7 +21,7 @@
     lsr	r2, r0, #16
 .L_skip:
     movs	r3, #0
-    ldr	r1, =0x097F3848
+    ldr	r1, =D_097F3848
     lsl	r0, r2, #1
     add	r2, r0, r1
     ldr	r1, =0x05000282

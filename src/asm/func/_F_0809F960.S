@@ -10,7 +10,7 @@
     and	r0, r3
     add	r4, r1, #0
     ldr	r5, =0x03000040
-    ldr	r1, =0x097EDA38
+    ldr	r1, =D_097EDA38
     mov	ip, r1
     cmp	r0, #0
     bne	.L_skip

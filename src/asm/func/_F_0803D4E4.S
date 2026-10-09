@@ -61,7 +61,7 @@
     movs	r1, #128
     lsl	r1, r1, #4
     add	r3, r6, r1
-    ldr	r2, =0x097D9BEC
+    ldr	r2, =D_097D9BEC
     lsl	r1, r0, #3
     sub	r1, r1, r0
     lsl	r1, r1, #2

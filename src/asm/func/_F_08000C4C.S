@@ -10,7 +10,7 @@
     bne	.L_skip
     movs	r4, #1
 .L_skip:
-    ldr	r2, =0x097D7B18
+    ldr	r2, =D_097D7B18
     str	r1, [sp, #0]
     str	r3, [sp, #4]
     movs	r0, #2

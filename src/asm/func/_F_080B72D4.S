@@ -6,7 +6,7 @@
     bne	.L_return
     cmp	r2, #11
     bhi	.L_skip
-    ldr	r1, =0x097EF8AC
+    ldr	r1, =D_097EF8AC
     lsl	r0, r2, #2
     add	r0, r0, r1
     ldr	r0, [r0, #0]

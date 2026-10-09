@@ -1,7 +1,7 @@
 .file "_F_08026250.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r1, =0x097D94E8
+    ldr	r1, =D_097D94E8
     ldr	r0, =0x02019EE0
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23
@@ -336,7 +336,7 @@
     lsl	r1, r0, #8
     .ltorg
 .L_skip_15:
-    ldr	r1, =0x097D94E8
+    ldr	r1, =D_097D94E8
     ldr	r4, =0x02019EE0
     ldrh	r2, [r4, #0]
     lsl	r0, r2, #23

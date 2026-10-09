@@ -64,7 +64,7 @@
     and	r0, r2
     orr	r0, r1
     strh	r0, [r6, #0]
-    ldr	r2, =0x097F3388
+    ldr	r2, =D_097F3388
     lsl	r0, r0, #23
     lsr	r0, r0, #30
     lsl	r1, r0, #1
@@ -92,7 +92,7 @@
     neg	r0, r0
     and	r0, r1
     strb	r0, [r6, #1]
-    ldr	r1, =0x097F3388
+    ldr	r1, =D_097F3388
     lsl	r0, r2, #25
     lsr	r0, r0, #29
     lsl	r0, r0, #1
@@ -135,7 +135,7 @@
     and	r0, r2
     orr	r0, r1
     strh	r0, [r6, #0]
-    ldr	r2, =0x097F3388
+    ldr	r2, =D_097F3388
     lsl	r0, r0, #23
     lsr	r0, r0, #30
     lsl	r1, r0, #1
@@ -166,7 +166,7 @@
     movs	r1, #4
     orr	r0, r1
     strb	r0, [r6, #1]
-    ldr	r1, =0x097F3388
+    ldr	r1, =D_097F3388
     lsl	r0, r2, #25
     lsr	r0, r0, #29
     lsl	r0, r0, #1
@@ -229,7 +229,7 @@
     orr	r0, r1
     strh	r0, [r6, #0]
 .L_skip_16:
-    ldr	r2, =0x097F3388
+    ldr	r2, =D_097F3388
     ldrh	r7, [r6, #0]
     lsl	r1, r7, #23
     lsr	r1, r1, #30
@@ -264,7 +264,7 @@
     orr	r0, r1
     strb	r0, [r6, #1]
 .L_skip_18:
-    ldr	r4, =0x097F3388
+    ldr	r4, =D_097F3388
     ldrb	r3, [r6, #0]
     lsl	r2, r3, #25
     lsr	r2, r2, #29
@@ -333,7 +333,7 @@
     orr	r0, r1
     strh	r0, [r6, #0]
 .L_skip_21:
-    ldr	r2, =0x097F3388
+    ldr	r2, =D_097F3388
     ldrh	r7, [r6, #0]
     lsl	r1, r7, #23
     lsr	r1, r1, #30
@@ -368,7 +368,7 @@
     orr	r0, r1
     strb	r0, [r6, #1]
 .L_skip_23:
-    ldr	r4, =0x097F3388
+    ldr	r4, =D_097F3388
     ldrb	r3, [r6, #0]
     lsl	r2, r3, #25
     lsr	r2, r2, #29

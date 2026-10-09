@@ -96,7 +96,7 @@
 .L_skip_15:
     ldr	r7, =0x000007DC
     add	r3, r5, r7
-    ldr	r2, =0x097D9BEC
+    ldr	r2, =D_097D9BEC
     lsl	r1, r4, #3
     sub	r1, r1, r4
     lsl	r1, r1, #2

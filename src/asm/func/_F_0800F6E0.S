@@ -47,7 +47,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x097D9BEC
+    ldr	r0, =D_097D9BEC
     lsl	r1, r2, #3
     sub	r1, r1, r2
     lsl	r1, r1, #2

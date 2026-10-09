@@ -79,7 +79,7 @@
     movs	r2, #7
     add	r3, sp, #8
     bl	F_080E03B8
-    ldr	r6, =0x097F337C
+    ldr	r6, =D_097F337C
     add	r0, r7, #0
     movs	r1, #3
     bl	FastModulo

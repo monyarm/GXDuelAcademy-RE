@@ -40,11 +40,11 @@
     b	.L_skip_6
     .ltorg
 .L_skip_4:
-    ldr	r1, =0x097EDDB4
+    ldr	r1, =D_097EDDB4
     b	.L_skip_6
     .ltorg
 .L_skip_5:
-    ldr	r1, =0x097EDDBC
+    ldr	r1, =D_097EDDBC
 .L_skip_6:
     lsl	r0, r5, #1
     add	r0, r0, r1

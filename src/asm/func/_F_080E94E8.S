@@ -1,7 +1,7 @@
 .file "_F_080E94E8.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r1, =0x097FD66C
+    ldr	r1, =D_097FD66C
     ldr	r0, =0x03000040
     movs	r2, #249
     lsl	r2, r2, #1
@@ -20,7 +20,7 @@
     beq	.L_skip_2
     bl	F_080E8C30
 .L_skip_2:
-    ldr	r1, =0x097FD66C
+    ldr	r1, =D_097FD66C
     ldr	r4, =0x03000040
     movs	r0, #249
     lsl	r0, r0, #1

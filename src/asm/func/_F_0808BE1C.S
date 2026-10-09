@@ -106,7 +106,7 @@
     bl	F_0800DB40
     sub	r4, r4, r0
 .L_skip_4:
-    ldr	r0, =0x097D94A0
+    ldr	r0, =D_097D94A0
     lsl	r1, r4, #1
     add	r1, r1, r0
     movs	r0, #1
@@ -157,7 +157,7 @@
     bl	F_0800DB40
     sub	r4, r4, r0
 .L_skip_7:
-    ldr	r0, =0x097D94A0
+    ldr	r0, =D_097D94A0
     lsl	r1, r4, #1
     add	r1, r1, r0
     movs	r0, #1
@@ -224,7 +224,7 @@
     bl	F_0800DB40
     sub	r4, r4, r0
 .L_skip_11:
-    ldr	r0, =0x097D94A0
+    ldr	r0, =D_097D94A0
     lsl	r1, r4, #1
     add	r1, r1, r0
     movs	r0, #1
@@ -294,7 +294,7 @@
     bl	F_0800DB40
     sub	r4, r4, r0
 .L_skip_14:
-    ldr	r1, =0x097D94A0
+    ldr	r1, =D_097D94A0
     lsl	r0, r4, #1
     add	r0, r0, r1
     movs	r1, #1
@@ -349,7 +349,7 @@
     bl	F_0800DB40
     sub	r4, r4, r0
 .L_skip_17:
-    ldr	r1, =0x097D94A0
+    ldr	r1, =D_097D94A0
     lsl	r0, r4, #1
     add	r0, r0, r1
     movs	r1, #1

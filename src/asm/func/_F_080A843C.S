@@ -9,7 +9,7 @@
     lsr	r0, r0, #16
     movs	r7, #0
     movs	r6, #1
-    ldr	r1, =0x097EDB44
+    ldr	r1, =D_097EDB44
     mov	sl, r1
     ldr	r2, =0x0947EBAE
     mov	r9, r2

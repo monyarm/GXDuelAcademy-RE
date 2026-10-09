@@ -12,7 +12,7 @@
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #0
-    ldr	r2, =0x097D8098
+    ldr	r2, =D_097D8098
     mov	r8, r2
     ldr	r3, =0x03000040
     ldr	r4, =0x0000020A

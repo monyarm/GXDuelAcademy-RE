@@ -4,7 +4,7 @@
     add	r1, r0, #0
     movs	r3, #0
     movs	r4, #1
-    ldr	r2, =0x097D94A0
+    ldr	r2, =D_097D94A0
 .L_loop:
     add	r0, r4, #0
     ldrh	r5, [r2, #0]

@@ -16,7 +16,7 @@
     bl	F_0800DB40
     sub	r4, r0, r4
 .L_skip_2:
-    ldr	r1, =0x097D94A0
+    ldr	r1, =D_097D94A0
     lsl	r0, r4, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

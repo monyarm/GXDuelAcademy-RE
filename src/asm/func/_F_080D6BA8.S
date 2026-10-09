@@ -8,7 +8,7 @@
     movs	r0, #142
     lsl	r0, r0, #15
     orr	r0, r5
-    ldr	r1, =0x097F3838
+    ldr	r1, =D_097F3838
     add	r2, r2, r1
     ldrh	r2, [r2, #0]
     add	r2, #128

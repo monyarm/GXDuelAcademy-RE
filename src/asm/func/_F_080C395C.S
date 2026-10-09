@@ -26,7 +26,7 @@
     movs	r0, #16
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r1, =0x097F339C
+    ldr	r1, =D_097F339C
     mov	r2, r8
     lsl	r0, r2, #2
     add	r7, r0, r1

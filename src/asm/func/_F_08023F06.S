@@ -95,7 +95,7 @@
 .L_skip_2:
     ldr	r0, =0x000007D4
     add	r3, r6, r0
-    ldr	r2, =0x097D9BEC
+    ldr	r2, =D_097D9BEC
     movs	r0, #0
     ldrsh	r1, [r1, r0]
     lsl	r0, r1, #3

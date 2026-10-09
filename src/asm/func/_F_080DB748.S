@@ -1,7 +1,7 @@
 .file "_F_080DB748.S"
 .thumb
     push	{r4, lr}
-    ldr	r1, =0x097F3AE0
+    ldr	r1, =D_097F3AE0
     ldr	r4, =0x02019E60
     ldrb	r2, [r4, #1]
     lsl	r0, r2, #2

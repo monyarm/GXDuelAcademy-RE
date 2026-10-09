@@ -27,7 +27,7 @@
     ldrh	r1, [r4, #4]
     add	r1, #1
     strh	r1, [r4, #4]
-    ldr	r2, =0x097F3520
+    ldr	r2, =D_097F3520
     ldr	r0, =BaseMemoryAddr
     ldrb	r0, [r0, #0]
     lsl	r5, r0, #27
@@ -88,7 +88,7 @@
     add	r1, #1
     movs	r7, #0
     strh	r1, [r4, #4]
-    ldr	r2, =0x097F3520
+    ldr	r2, =D_097F3520
     ldr	r0, =BaseMemoryAddr
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #27

@@ -19,7 +19,7 @@
     lsr	r3, r0, #16
 .L_skip:
     ldr	r2, =0x050003DE
-    ldr	r1, =0x097F34D8
+    ldr	r1, =D_097F34D8
     lsl	r0, r3, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

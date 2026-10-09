@@ -24,7 +24,7 @@ Sizes are file offsets; % is of the 32 MiB ROM.
   - Note it in `RE/research/data_policy.md`. This is generated from a formula, not extracted from the ROM.
 - Done: `tools/gen_filler.py` + `rom_filler.bin` rule; coverage 43.570% → 68.600%.
 
-### [ ] 2. Thumb function-pointer tables in raw data
+### [x] 2. Thumb function-pointer tables in raw data
 - Pointer tables that sit in raw data regions:
   - `0x17FD89C`: 12 thumb pointers just before the filler (`0x080ED461`…)
   - `card_effect_table` `0x17DA800`: 887 × 28 B records containing handler pointers (wiki)
@@ -32,6 +32,7 @@ Sizes are file offsets; % is of the 32 MiB ROM.
   - `0x17D8054–0x17DFE78` (32 KB) and `0x17EDD44–0x17F0BC8` (12 KB): many small tables referenced by 20+ functions
 - Handle: a one-time scan for words equal to `function+1` or a known label inside raw slices, then rewrite those slices as labeled `.word Name+1` tables. Structured records (the effect table's 28 B layout) get a per-field `.hword`/`.word` macro.
 - Gain: semantic links (code xrefs from data), not much coverage.
+- Done (data-table area 0x17D54A0..0x17FD8D0 only): 2146 pointers as `.word Name+1`, 58 `D_XXXXXXXX` labels where code loads the table; `card_effect_table` in 7-word records. Coverage 68.600% -> 68.680%. Pointer-like words in graphics/sound regions were left alone (likely coincidental).
 
 ### [ ] 3. Tiled-scene graphics: ~4 MB (confirmed same format)
 - Format (`RE/research/card_pile_backgrounds.md`): u16 pal_n + 6 B filler + BGR555 palette, u16 tile_count + filler + 4bpp tiles, u16 pairs + filler + {src, dst} map pairs.

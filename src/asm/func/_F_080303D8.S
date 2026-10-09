@@ -288,7 +288,7 @@
     bge	.L_skip_15
     b	.L_skip_13
 .L_skip_15:
-    ldr	r2, =0x097D9BEC
+    ldr	r2, =D_097D9BEC
     lsl	r4, r3, #3
     sub	r1, r4, r3
     lsl	r1, r1, #2
@@ -355,7 +355,7 @@
     bne	.L_skip_17
     add	r6, r2, #0
 .L_skip_17:
-    ldr	r1, =0x097D9BEC
+    ldr	r1, =D_097D9BEC
     ldr	r2, [sp, #12]
     sub	r0, r4, r2
     lsl	r0, r0, #2

@@ -30,7 +30,7 @@
     add	r2, r0, #0
     cmp	r2, #0
     blt	.L_skip_2
-    ldr	r1, =0x097D9BEC
+    ldr	r1, =D_097D9BEC
     lsl	r0, r2, #3
     sub	r0, r0, r2
     lsl	r0, r0, #2

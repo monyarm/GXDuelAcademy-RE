@@ -1,7 +1,7 @@
 .file "_F_08005D9C.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r2, =0x097D8064
+    ldr	r2, =D_097D8064
     ldr	r5, =0x03000040
     movs	r0, #138
     lsl	r0, r0, #2

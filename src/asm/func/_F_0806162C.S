@@ -9,7 +9,7 @@
     lsr	r0, r0, #15
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
-    ldr	r7, =0x097D9BEC
+    ldr	r7, =D_097D9BEC
     mov	ip, r7
 .L_loop:
     add	r0, r5, r4

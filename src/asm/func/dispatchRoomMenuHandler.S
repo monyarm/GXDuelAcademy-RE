@@ -9,7 +9,7 @@ DispatchRoomMenuHandler:
     ldr	r4, [r0, #0]
     cmp	r4, #0
     beq	.L_skip
-    ldr	r1, =0x097EDAFC
+    ldr	r1, =D_097EDAFC
     ldr	r2, =0x0000053C
     add	r0, r4, r2
     ldrh	r2, [r0, #0]
@@ -25,7 +25,7 @@ DispatchRoomMenuHandler:
     beq	.L_skip_2
     bl	F_080A65D8
 .L_skip_2:
-    ldr	r1, =0x097EDAFC
+    ldr	r1, =D_097EDAFC
     ldr	r0, =0x0000053C
     add	r5, r4, r0
     ldrh	r2, [r5, #0]

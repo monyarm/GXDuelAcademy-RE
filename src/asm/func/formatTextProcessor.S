@@ -351,7 +351,7 @@ FormatTextProcessor:
     add	r1, sp, #4
     mov	r2, r9
     bl	PushFormatStack
-    ldr	r0, =0x097F0D94
+    ldr	r0, =D_097F0D94
     ldr	r6, [r0, #0]
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -1272,7 +1272,7 @@ FormatTextProcessor:
     add	r2, #60
     mov	r1, sl
     bl	PushFormatStack
-    ldr	r0, =0x097F0D94
+    ldr	r0, =D_097F0D94
     ldr	r0, [r0, #0]
 .L_skip_40:
     mov	r3, r8
