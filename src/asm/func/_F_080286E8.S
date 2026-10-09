@@ -14,7 +14,8 @@
     bl	F_0802937E
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-    ldr	r0, =MonsterRecord
+F_08028708:
+    ldr	r0, =0x020280F0
     add	r1, r6, #2
     movs	r2, #104
     bl	LoadDataInWordChuncks
@@ -28,6 +29,7 @@
     and	r0, r6
     bl	F_0802938C
     .ltorg
+F_0802872C:
     bl	F_0802794C
     ldr	r1, =0x02020630
     movs	r0, #212
@@ -49,6 +51,7 @@
     and	r0, r2
     bl	F_0802938C
     .ltorg
+F_08028760:
     ldr	r4, =0x0202048C
     add	r1, r6, #2
     add	r0, r4, #0
@@ -83,6 +86,7 @@
     bl	F_0802938C
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
+F_080287B0:
     ldr	r4, =0x02020630
     ldrh	r1, [r4, #4]
     lsl	r0, r1, #16
@@ -110,6 +114,7 @@
     bl	F_0802938C
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
+F_080287EC:
     mov	r2, sp
     ldr	r4, =0x02020630
     movs	r1, #1

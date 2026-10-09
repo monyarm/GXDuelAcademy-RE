@@ -20,6 +20,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
+F_080F19B2:
     movs	r1, #14
     ldrsh	r0, [r2, r1]
     cmp	r0, r5

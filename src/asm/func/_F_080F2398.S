@@ -8,12 +8,14 @@
     b	.L_skip
 .L_loop:
     add	r0, r7, #1
+F_080F23A6:
     lsl	r0, r0, #24
     lsr	r7, r0, #24
 .L_skip:
     cmp	r7, #2
     bhi	.L_skip_2
     add	r0, r6, #0
+F_080F23B0:
     add	r1, r5, #0
     add	r2, r4, #0
     bl	F_080F22C4

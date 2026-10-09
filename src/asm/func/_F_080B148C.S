@@ -111,6 +111,7 @@
     bl	F_080AA5C0
     add	r5, r0, #0
     movs	r1, #0
+F_080B1574:
     ldr	r0, =0x0200A2A0
     mov	sl, r0
     movs	r0, #240

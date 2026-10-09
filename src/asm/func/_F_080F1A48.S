@@ -2,10 +2,13 @@
 .thumb
     push	{r4, r5, r6, lr}
     add	r5, r0, #0
+F_080F1A4C:
     add	r0, r2, #0
     mul	r0, r1
+F_080F1A50:
     asr	r0, r0, #4
     movs	r1, #16
+F_080F1A54:
     sub	r4, r1, r0
     ldr	r2, =0x03000E0C
     movs	r6, #128
@@ -17,6 +20,7 @@
     cmp	r0, #0
     beq	.L_skip
     movs	r1, #14
+F_080F1A68:
     ldrsh	r0, [r2, r1]
     cmp	r0, r5
     bne	.L_skip
@@ -26,6 +30,7 @@
 .L_skip:
     add	r2, #40
     sub	r3, #1
+F_080F1A78:
     cmp	r3, #0
     bge	.L_loop
     add	r0, r4, #0

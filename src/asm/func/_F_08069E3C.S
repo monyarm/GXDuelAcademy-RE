@@ -1,6 +1,7 @@
 .file "_F_08069E3C.S"
 .thumb
     movs	r0, #1
+F_08069E3E:
     add	sp, #24
     pop	{r3, r4, r5}
     mov	r8, r3

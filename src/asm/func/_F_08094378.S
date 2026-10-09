@@ -6,7 +6,7 @@
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #80
-    .hword 0xD810   @ bhi.n	0x80943a8
+    bhi	F_080943A8
     ldr	r2, =0x04000008
     ldrh	r0, [r2, #0]
     movs	r1, #3
@@ -15,5 +15,18 @@
     ldr	r1, =0x04000010
     ldr	r0, =0x02028160
     ldrh	r0, [r0, #14]
-    .hword 0xE00E   @ b.n	0x80943b6
+    b	F_080943B6
+    .ltorg
+F_080943A8:
+    ldr	r2, =0x04000008
+    ldrh	r1, [r2, #0]
+    ldr	r0, =0x0000FFFC
+    and	r0, r1
+    strh	r0, [r2, #0]
+    ldr	r1, =0x04000010
+    movs	r0, #0
+F_080943B6:
+    strh	r0, [r1, #0]
+    bx	lr
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -262,7 +262,7 @@
     movs	r1, #1
 .L_skip_20:
     add	r0, r1, #0
-    .hword 0xF7FA, 0xF849   @ bl	0x80e14a4
+    bl	F_080E14A4
     bl	F_080E7048
 .L_skip_19:
     ldr	r2, =0x03000040

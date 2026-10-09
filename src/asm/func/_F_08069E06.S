@@ -20,9 +20,10 @@
     add	r4, r4, r5
     ldr	r4, [r4, #0]
     str	r4, [sp, #0]
+F_08069E2E:
     bl	F_0806692C
     ldrb	r0, [r6, #11]
     add	r0, #1
     strb	r0, [r6, #11]
     movs	r0, #0
-    .hword 0xE000   @ b.n	0x8069e3e
+    b	F_08069E3E

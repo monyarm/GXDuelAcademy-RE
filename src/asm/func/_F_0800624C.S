@@ -213,7 +213,7 @@
     bl	F_08006DD0
     .ltorg
 .L_case_12:
-    .hword 0xF005, 0xFB62   @ bl	0x800bb04
+    bl	F_0800BB04
     cmp	r0, #0
     bne	.L_skip_16
     bl	F_08006DD2
@@ -247,7 +247,7 @@
     bl	F_08006DD0
     .ltorg
 .L_case_13:
-    .hword 0xF005, 0xFB46   @ bl	0x800bb14
+    bl	F_0800BB14
     cmp	r0, #0
     bne	.L_skip_17
     cmp	r4, #0
@@ -283,7 +283,7 @@
     bl	F_08006DD0
     .ltorg
 .L_case_14:
-    .hword 0xF005, 0xFB28   @ bl	0x800bb24
+    bl	F_0800BB24
     cmp	r0, #0
     bne	.L_skip_18
     bl	F_08006DD2
@@ -374,7 +374,7 @@
     bl	F_08006DD2
     .ltorg
 .L_case_17:
-    .hword 0xF093, 0xFD98   @ bl	0x809a0c8
+    bl	F_0809A0C8
     cmp	r0, #0
     bne	.L_skip_23
     cmp	r4, #0
@@ -1267,7 +1267,7 @@
 .L_case_51:
     bl	F_0800826C
     cmp	r0, #0
-    .hword 0xD04A   @ beq.n	0x8006dd2
+    beq	F_08006DD2
     ldr	r4, =0x02019F00
     ldrb	r6, [r4, #31]
     lsr	r0, r6, #6
@@ -1300,7 +1300,7 @@
 .L_case_52:
     bl	F_08009E7C
     cmp	r0, #0
-    .hword 0xD028   @ beq.n	0x8006dd2
+    beq	F_08006DD2
     ldr	r4, =0x02019F00
     ldrb	r6, [r4, #31]
     lsr	r0, r6, #6
@@ -1334,8 +1334,14 @@
     bl	F_08006210
     bl	F_08009E90
     cmp	r0, #0
-    .hword 0xD004   @ beq.n	0x8006dd2
+    beq	F_08006DD2
     movs	r0, #16
     neg	r0, r0
     ldrb	r1, [r5, #0]
     and	r0, r1
+F_08006DD0:
+    strb	r0, [r5, #0]
+F_08006DD2:
+    pop	{r4, r5, r6}
+    pop	{r0}
+    bx	r0

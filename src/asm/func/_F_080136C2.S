@@ -11,7 +11,8 @@
     movs	r0, #31
     ldrb	r2, [r7, #2]
     and	r0, r2
-    .hword 0xE0CD   @ b.n	0x8013874
+    b	F_08013874
+F_080136D8:
     movs	r0, #3
     ldr	r3, [sp, #48]
     and	r0, r3
@@ -72,5 +73,5 @@
     lsl	r0, r0, #3
     add	r0, r0, r4
     lsl	r0, r0, #5
-    .hword 0xE024   @ b.n	0x8013796
+    b	F_08013796
     .ltorg

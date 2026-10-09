@@ -9,6 +9,7 @@
     add	r1, r5, #0
     bl	F_080F1990
     pop	{r4, r5}
+F_080F19EA:
     pop	{r0}
     bx	r0
     .hword 0x0000   @ pad to 4-byte boundary

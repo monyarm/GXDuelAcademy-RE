@@ -102,6 +102,7 @@
     pop	{r1}
     bx	r1
     .hword 0x0000
+F_0809A0C8:
     push	{r4, lr}
     movs	r4, #0
     ldr	r1, =0x02028160

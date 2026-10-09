@@ -34,6 +34,7 @@
     lsl	r0, r0, #2
     add	r0, r0, r2
     lsl	r0, r0, #2
+F_08013796:
     add	r1, r5, r0
     str	r1, [r7, #4]
     add	r0, sl

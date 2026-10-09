@@ -112,6 +112,7 @@
     strh	r0, [r3, #4]
     strb	r1, [r3, #26]
     add	r2, #2
+F_080F0CE0:
     add	r3, #32
     sub	r4, #1
     cmp	r4, #0

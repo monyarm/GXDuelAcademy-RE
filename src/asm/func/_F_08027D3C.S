@@ -417,7 +417,7 @@
     sub	r0, #5
     cmp	r1, r0
     bne	.L_skip_73
-    .hword 0xE358   @ b.n	0x8028760
+    b	F_08028760
 .L_skip_73:
     cmp	r1, r0
     bgt	.L_skip_74
@@ -431,7 +431,7 @@
     sub	r0, #1
     cmp	r1, r0
     bne	.L_skip_78
-    .hword 0xE332   @ b.n	0x802872c
+    b	F_0802872C
 .L_skip_78:
     bl	F_080293B4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -457,7 +457,7 @@
     sub	r0, #1
     cmp	r1, r0
     bne	.L_skip_84
-    .hword 0xE35B   @ b.n	0x80287b0
+    b	F_080287B0
 .L_skip_84:
     bl	F_080293B4
     .ltorg
@@ -465,7 +465,7 @@
     ldr	r0, =0x0000F05A
     cmp	r1, r0
     bne	.L_skip_85
-    .hword 0xE2FF   @ b.n	0x8028708
+    b	F_08028708
 .L_skip_85:
     cmp	r1, r0
     bgt	.L_skip_86
@@ -476,7 +476,7 @@
 .L_skip_87:
     cmp	r1, r0
     ble	.L_skip_89
-    .hword 0xE368   @ b.n	0x80287ec
+    b	F_080287EC
 .L_skip_89:
     movs	r2, #179
     lsl	r2, r2, #3
@@ -605,7 +605,7 @@
     ldr	r0, =0x0000F0B1
     cmp	r1, r0
     bne	.L_skip_113
-    .hword 0xE3A6   @ b.n	0x8028974
+    b	F_08028974
 .L_skip_113:
     cmp	r1, r0
     bgt	.L_skip_114

@@ -2,9 +2,11 @@
 .thumb
 BiosChecksumUnsigned:
     swi	13
-    ldr	r1, =0xBAAE187F
+    ldr	r1, F_080F2218
+F_080F2210:
     sub	r0, r0, r1
     movs	r1, #1
     and	r0, r1
     bx	lr
-    .ltorg
+F_080F2218:
+    .word 0xBAAE187F

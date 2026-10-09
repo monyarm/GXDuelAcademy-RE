@@ -3,6 +3,7 @@
     ldr	r1, =0x03000B48
     movs	r2, #231
     lsl	r2, r2, #2
+F_080F1CCA:
     add	r1, r1, r2
     strb	r0, [r1, #0]
     bx	lr

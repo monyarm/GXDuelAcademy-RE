@@ -20,4 +20,4 @@
     ldr	r0, [r4, #0]
     str	r0, [sp, #0]
     add	r0, r7, #0
-    .hword 0xE013   @ b.n	0x8069e2e
+    b	F_08069E2E

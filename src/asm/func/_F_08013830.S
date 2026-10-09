@@ -36,6 +36,7 @@
     ldrb	r3, [r7, #2]
     and	r0, r3
     movs	r1, #1
+F_08013874:
     orr	r0, r1
     strb	r0, [r7, #2]
     b	F_08013B40

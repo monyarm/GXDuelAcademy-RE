@@ -15,8 +15,10 @@
     strb	r0, [r1, #0]
     ldr	r1, =0x0000037F
     add	r0, r4, r1
+F_080F1914:
     strb	r2, [r0, #0]
     ldr	r0, =0x0000037E
+F_080F1918:
     add	r4, r4, r0
     strb	r2, [r4, #0]
     pop	{r4, r5}

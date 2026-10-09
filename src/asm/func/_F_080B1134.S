@@ -135,7 +135,7 @@
     movs	r4, #36
     b	.L_skip_11
     .hword 0x0000
-    .hword 0xE188   @ b.n	0x80b1574
+    b	F_080B1574
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:

@@ -34,7 +34,7 @@
     ldr	r0, =0xFFFFFE01
     ldrh	r3, [r2, #0]
     and	r0, r3
-    .hword 0xE06E   @ b.n	0x802474e
+    b	F_0802474E
     .ltorg
 .L_skip:
     ldr	r0, =0x02020630

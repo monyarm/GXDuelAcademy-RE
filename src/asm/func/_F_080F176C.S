@@ -22,6 +22,7 @@
     orr	r0, r1
     strh	r0, [r2, #0]
     movs	r1, #129
+F_080F1798:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
@@ -29,6 +30,7 @@
     movs	r7, #129
 .L_loop:
     add	r0, r5, #0
+F_080F17A4:
     bl	F_080EFA64
     ldrh	r1, [r6, #0]
     add	r0, r7, #0

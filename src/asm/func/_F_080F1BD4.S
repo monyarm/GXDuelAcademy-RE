@@ -8,19 +8,20 @@
     lsl	r0, r0, #2
     ldr	r1, =0x03001054
     add	r1, r0, r1
+F_080F1BE4:
     ldr	r0, [r1, #0]
     cmp	r0, #0
-    bne	.L_skip
+    bne	F_080F1BF4
     strb	r0, [r1, #11]
     strb	r0, [r1, #16]
     b	.L_return
     .ltorg
-.L_skip:
+F_080F1BF4:
     ldrb	r0, [r1, #16]
     cmp	r0, r3
-    beq	.L_skip_2
+    beq	.L_skip
     strb	r3, [r1, #16]
-.L_skip_2:
+.L_skip:
     cmp	r2, #0
     beq	.L_return
     ldrb	r2, [r1, #16]

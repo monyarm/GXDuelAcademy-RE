@@ -14,5 +14,6 @@
     bx	lr
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
+F_080E14A4:
     bx	lr
     .hword 0x0000   @ pad to 4-byte boundary

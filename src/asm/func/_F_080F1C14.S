@@ -6,12 +6,15 @@
     add	r5, r2, #0
     cmp	r3, #2
     bgt	.L_return
+F_080F1C20:
     cmp	r4, #11
     bgt	.L_return
     lsl	r0, r3, #2
     add	r0, r0, r3
     lsl	r0, r0, #2
+F_080F1C2A:
     ldr	r1, =0x03001054
+F_080F1C2C:
     add	r2, r0, r1
     ldr	r0, [r2, #0]
     cmp	r0, #0
@@ -33,8 +36,10 @@
     ldr	r0, [r2, #12]
     lsl	r1, r0, #2
     asr	r1, r1, #2
+F_080F1C54:
     orr	r1, r3
     cmp	r5, #0
+F_080F1C58:
     bne	.L_skip_3
     bic	r1, r3
 .L_skip_3:

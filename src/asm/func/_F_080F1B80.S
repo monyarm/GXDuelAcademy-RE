@@ -6,6 +6,7 @@
     movs	r3, #128
     lsl	r3, r3, #6
     add	r2, r0, r3
+F_080F1B8C:
     str	r2, [r1, #40]
     str	r2, [r1, #20]
     movs	r1, #0

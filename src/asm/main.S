@@ -174,9 +174,7 @@ F_08004638:
 F_080046C4:
     .include "func/_F_080046C4.S"
 F_08004768:
-    .incbin "original.gba", 0x004768, 0x140   @ pool outside function at 0x47a8, not yet decoded
-F_080048A8:
-    .include "func/_F_080048A8.S"
+    .include "func/_F_08004768.S"
 F_0800496C:
     .include "func/_F_0800496C.S"
 F_080049B0:
@@ -240,10 +238,6 @@ F_08006210:
     .include "func/_F_08006210.S"
 F_0800624C:
     .include "func/_F_0800624C.S"
-F_08006DD0:
-    .include "func/_F_08006DD0.S"
-F_08006DD2:
-    .include "func/_F_08006DD2.S"
 F_08006DD8:
     .include "func/_F_08006DD8.S"
 F_08006EC4:
@@ -488,9 +482,7 @@ F_0800D760:
 F_0800D762:
     .include "func/_F_0800D762.S"
 F_0800D766:
-    .incbin "original.gba", 0x00D766, 0x398   @ pool outside function at 0xdaec, not yet decoded
-F_0800DAFE:
-    .include "func/_F_0800DAFE.S"
+    .include "func/_F_0800D766.S"
 F_0800DB10:
     .include "func/_F_0800DB10.S"
 F_0800DB20:
@@ -680,9 +672,7 @@ F_0801231C:
 F_0801240C:
     .include "func/_F_0801240C.S"
 F_08012460:
-    .incbin "original.gba", 0x012460, 0x778   @ pool outside function at 0x12ba2, not yet decoded
-F_08012BD8:
-    .include "func/_F_08012BD8.S"
+    .include "func/_F_08012460.S"
 F_080135B4:
     .include "func/_F_080135B4.S"
 F_080136C2:
@@ -690,9 +680,7 @@ F_080136C2:
 F_08013758:
     .include "func/_F_08013758.S"
 F_080137A8:
-    .incbin "original.gba", 0x0137A8, 0x4A   @ pool outside function at 0x137e0, not yet decoded
-F_080137F2:
-    .include "func/_F_080137F2.S"
+    .include "func/_F_080137A8.S"
 F_08013804:
     .include "func/_F_08013804.S"
 F_08013830:
@@ -718,9 +706,7 @@ F_0801396E:
 F_08013990:
     .include "func/_F_08013990.S"
 F_080139A8:
-    .incbin "original.gba", 0x0139A8, 0x62   @ pool outside function at 0x139f8, not yet decoded
-F_08013A0A:
-    .include "func/_F_08013A0A.S"
+    .include "func/_F_080139A8.S"
 F_08013A1C:
     .include "func/_F_08013A1C.S"
 F_08013A4C:
@@ -739,18 +725,6 @@ F_08013AF6:
     .include "func/_F_08013AF6.S"
 F_08013B02:
     .include "func/_F_08013B02.S"
-F_08013B24:
-    .incbin "original.gba", 0x013B24, 0x18   @ pool outside function at 0x13b3a, not yet decoded
-F_08013B3C:
-    .include "func/_F_08013B3C.S"
-F_08013B3E:
-    .include "func/_F_08013B3E.S"
-F_08013B40:
-    .include "func/_F_08013B40.S"
-F_08013FE4:
-    .incbin "original.gba", 0x013FE4, 0x3A   @ pool outside function at 0x13fe6, not yet decoded
-F_0801401E:
-    .include "func/_F_0801401E.S"
 F_080148EC:
     .include "func/_F_080148EC.S"
 F_08014950:
@@ -824,9 +798,7 @@ F_080152AC:
 F_080152AE:
     .include "func/_F_080152AE.S"
 F_080152B0:
-    .incbin "original.gba", 0x0152B0, 0x6D0   @ pool outside function at 0x1585e, not yet decoded
-F_08015980:
-    .include "func/_F_08015980.S"
+    .include "func/_F_080152B0.S"
 F_080159B8:
     .include "func/_F_080159B8.S"
 F_080159E0:
@@ -854,14 +826,7 @@ F_08015D88:
     .include "func/sendCardToGraveyard.S"
 F_08015E78:
     .include "func/_F_08015E78.S"
-ProcessCardActions:
-    .incbin "original.gba", 0x016AEC, 0x14A   @ pool outside function at 0x16b16, not yet decoded
-F_08016C36:
-    .incbin "original.gba", 0x016C36, 0x129C   @ pool outside function at 0x17dec, not yet decoded
-F_08017ED2:
-    .incbin "original.gba", 0x017ED2, 0x59C   @ pool outside function at 0x1840a, not yet decoded
-F_0801846E:
-    .include "func/_F_0801846E.S"
+    .include "func/processCardActions.S"
     .include "func/cleanupCardActions.S"
 F_080184C0:
     .include "func/_F_080184C0.S"
@@ -1166,9 +1131,7 @@ F_080202DC:
 F_080204D4:
     .include "func/_F_080204D4.S"
 F_080205E0:
-    .incbin "original.gba", 0x0205E0, 0x144E   @ pool outside function at 0x2181a, not yet decoded
-F_08021A2E:
-    .include "func/_F_08021A2E.S"
+    .include "func/_F_080205E0.S"
 F_08021A78:
     .include "func/_F_08021A78.S"
 F_08021A90:
@@ -1208,19 +1171,13 @@ F_08023978:
 F_08023A48:
     .include "func/_F_08023A48.S"
 F_08023D6C:
-    .incbin "original.gba", 0x023D6C, 0x19A   @ pool outside function at 0x23ee2, not yet decoded
-F_08023F06:
-    .include "func/_F_08023F06.S"
+    .include "func/_F_08023D6C.S"
 F_08024628:
     .include "func/_F_08024628.S"
 F_080246B0:
-    .incbin "original.gba", 0x0246B0, 0x66   @ pool outside function at 0x246c6, not yet decoded
-F_08024716:
-    .include "func/_F_08024716.S"
+    .include "func/_F_080246B0.S"
 F_08024F14:
-    .incbin "original.gba", 0x024F14, 0x2C   @ pool outside function at 0x24f1a, not yet decoded
-F_08024F40:
-    .include "func/_F_08024F40.S"
+    .include "func/_F_08024F14.S"
 F_08024F4C:
     .incbin "original.gba", 0x024F4C, 0xD4   @ pool outside function at 0x25010, not yet decoded
 F_08025020:
@@ -1426,9 +1383,7 @@ F_0802955C:
 F_080295E4:
     .include "func/_F_080295E4.S"
 F_080296D0:
-    .incbin "original.gba", 0x0296D0, 0x898   @ pool outside function at 0x29f60, not yet decoded
-F_08029F68:
-    .incbin "original.gba", 0x029F68, 0x8   @ ARM code, not yet decoded
+    .include "func/_F_080296D0.S"
 F_08029F70:
     .include "func/_F_08029F70.S"
 F_0802A008:
@@ -3109,11 +3064,7 @@ F_08061124:
 F_080611D0:
     .include "func/_F_080611D0.S"
 F_08061288:
-    .incbin "original.gba", 0x061288, 0xFA   @ pool outside function at 0x61368, not yet decoded
-F_08061382:
-    .include "func/_F_08061382.S"
-F_08061486:
-    .include "func/_F_08061486.S"
+    .include "func/_F_08061288.S"
 F_0806149C:
     .include "func/_F_0806149C.S"
 F_08061574:
@@ -3167,14 +3118,9 @@ F_08064388:
     .include "func/_F_08064388.S"
 F_08064B20:
     .include "func/_F_08064B20.S"
-StateMachineBattlePhase:
-    .incbin "original.gba", 0x064C1C, 0x38C   @ pool outside function at 0x64c9c, not yet decoded
-F_08064FA8:
-    .include "func/_F_08064FA8.S"
+    .include "func/stateMachineBattlePhase.S"
 F_080652C0:
-    .incbin "original.gba", 0x0652C0, 0x82   @ pool outside function at 0x652ca, not yet decoded
-F_08065342:
-    .include "func/_F_08065342.S"
+    .include "func/_F_080652C0.S"
 F_08065BDC:
     .incbin "original.gba", 0x065BDC, 0x6   @ pool outside function at 0x65bdc, not yet decoded
 F_08065BE2:
@@ -3202,15 +3148,11 @@ F_080666B8:
 F_0806692C:
     .include "func/_F_0806692C.S"
 F_08066B24:
-    .incbin "original.gba", 0x066B24, 0x926   @ pool outside function at 0x67374, not yet decoded
-F_0806744A:
-    .include "func/_F_0806744A.S"
+    .include "func/_F_08066B24.S"
 F_080674CA:
     .include "func/_F_080674CA.S"
 F_080674DC:
     .include "func/_F_080674DC.S"
-F_08067586:
-    .include "func/_F_08067586.S"
 F_08067DAC:
     .incbin "original.gba", 0x067DAC, 0x6C   @ pool outside function at 0x67db4, not yet decoded
 F_08067E18:
@@ -3220,11 +3162,7 @@ F_08067E1A:
 F_08067E60:
     .include "func/_F_08067E60.S"
 F_08068C8C:
-    .incbin "original.gba", 0x068C8C, 0x600   @ pool outside function at 0x69288, not yet decoded
-F_0806928C:
-    .incbin "original.gba", 0x06928C, 0x92   @ pool outside function at 0x692f0, not yet decoded
-F_0806931E:
-    .include "func/_F_0806931E.S"
+    .include "func/_F_08068C8C.S"
 F_08069334:
     .include "func/_F_08069334.S"
 F_0806948C:
@@ -3927,9 +3865,7 @@ F_080898E0:
 F_08089990:
     .include "func/_F_08089990.S"
 F_080899DC:
-    .incbin "original.gba", 0x0899DC, 0xA2E   @ pool outside function at 0x8a2b4, not yet decoded
-F_0808A40A:
-    .include "func/_F_0808A40A.S"
+    .include "func/_F_080899DC.S"
 F_0808A444:
     .include "func/_F_0808A444.S"
 F_0808A45C:
@@ -4096,14 +4032,6 @@ F_0809269C:
     .include "func/_F_0809269C.S"
 F_080929EC:
     .include "func/_F_080929EC.S"
-F_08092AD4:
-    .include "func/_F_08092AD4.S"
-F_08092AE4:
-    .incbin "original.gba", 0x092AE4, 0xA64   @ pool outside function at 0x93520, not yet decoded
-F_08093548:
-    .incbin "original.gba", 0x093548, 0x106   @ pool outside function at 0x93610, not yet decoded
-F_0809364E:
-    .include "func/_F_0809364E.S"
 F_0809366C:
     .include "func/_F_0809366C.S"
 F_08093678:
@@ -4116,8 +4044,6 @@ F_08094318:
     .include "func/_F_08094318.S"
 F_08094378:
     .include "func/_F_08094378.S"
-F_080943A8:
-    .include "func/_F_080943A8.S"
 F_080943C8:
     .include "func/_F_080943C8.S"
 F_0809451C:
@@ -4435,9 +4361,7 @@ F_080A0708:
     .include "func/_F_080A0708.S"
     .include "func/roomScreenStateMachine.S"
 F_080A0BA0:
-    .incbin "original.gba", 0x0A0BA0, 0x52C   @ pool outside function at 0xa10b0, not yet decoded
-F_080A10CC:
-    .include "func/_F_080A10CC.S"
+    .include "func/_F_080A0BA0.S"
 F_080A12F0:
     .include "func/_F_080A12F0.S"
 F_080A14C4:
@@ -4497,9 +4421,7 @@ F_080A2F80:
 F_080A2FD0:
     .include "func/_F_080A2FD0.S"
 F_080A300C:
-    .incbin "original.gba", 0x0A300C, 0x876   @ pool outside function at 0xa3820, not yet decoded
-F_080A3882:
-    .include "func/_F_080A3882.S"
+    .include "func/_F_080A300C.S"
 F_080A38AC:
     .include "func/_F_080A38AC.S"
 F_080A38D0:
@@ -5932,11 +5854,7 @@ F_080CC324:
 F_080CC360:
     .include "func/_F_080CC360.S"
 F_080CC45C:
-    .incbin "original.gba", 0x0CC45C, 0x806   @ pool outside function at 0xccc2c, not yet decoded
-F_080CCC62:
-    .incbin "original.gba", 0x0CCC62, 0x1E   @ pool outside function at 0xccc74, not yet decoded
-F_080CCC80:
-    .include "func/_F_080CCC80.S"
+    .include "func/_F_080CC45C.S"
 F_080CCCEC:
     .include "func/_F_080CCCEC.S"
 F_080CCD7C:
@@ -6743,8 +6661,6 @@ F_080E2048:
     .include "func/stringLength.S"
 F_080E22A0:
     .include "func/_F_080E22A0.S"
-F_080E22AE:
-    .include "func/_F_080E22AE.S"
 F_080E22C0:
     .include "func/_F_080E22C0.S"
 F_080E22D4:
@@ -7340,11 +7256,7 @@ F_080EF25C:
 F_080EF2FC:
     .include "func/_F_080EF2FC.S"
 F_080EFA64:
-    .incbin "original.gba", 0x0EFA64, 0xA8E   @ pool outside function at 0xf0472, not yet decoded
-SoundMixerWriteRegisters:
-    .incbin "original.gba", 0x0F04F2, 0x37A   @ pool outside function at 0xf0814, not yet decoded
-F_080F086C:
-    .include "func/_F_080F086C.S"
+    .include "func/_F_080EFA64.S"
 F_080F0884:
     .include "func/_F_080F0884.S"
 F_080F08E8:
@@ -7520,7 +7432,6 @@ F_080F24A4:
     .include "func/_F_080F24A4.S"
 F_080F2574:
     .include "func/_F_080F2574.S"
-    .incbin "original.gba", 0x0F25E2, 0xA
     .include "func/fastModulo.S"
     .incbin "original.gba", 0x0F26AC, 0xFBB84
     .include "sound_archive.S"     @ auto-generated by tools/format_sound.py (labeled raw blocks; see gxda/sound.py)

@@ -1093,6 +1093,6 @@
     add	r0, #1
     strb	r0, [r1, #11]
     movs	r0, #0
-    .hword 0xE035   @ b.n	0x8069e3e
+    b	F_08069E3E
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

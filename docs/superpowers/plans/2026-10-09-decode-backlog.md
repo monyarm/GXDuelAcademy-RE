@@ -78,6 +78,9 @@ Sizes are file offsets; % is of the 32 MiB ROM.
 - 341 raw `b.n` mark Ghidra mis-splits. Merge each mis-split pair into one file.
 - ARM code: decode with `objdump -marm` using the same import style.
 - Not much coverage, but `gen_split_functions_plan.py` reaches an empty backlog.
+- Partly done: 177 missed entry points labeled inside their owning files (raw `bl`/`b` targets), 29 mis-split groups merged; raw cross-file branches 341 -> 91; coverage 68.680% -> 68.798%.
+- Left: 17 functions with a pool outside their range (merging failed or would cross a non-function include), 3 ARM blocks, 91 raw conditional branches to farther files.
+- `gen_split_functions_plan.py` now over-reports: it expects a `_F_X.S` per `bl` target and does not see global entry labels inside other files. Teach it to accept any defined label.
 
 ### [ ] 11. RAM naming (semantic, ongoing)
 - 5606 unnamed RAM literals. The top ones are `0x03000040` (885 uses), `0x02019F00` (418), `0x0200A2A0` (388) and `0x02028160` (378).

@@ -3,7 +3,8 @@
     movs	r0, #3
     ldr	r1, [sp, #48]
     and	r0, r1
-    .hword 0xE297   @ b.n	0x8013aec
+    b	F_08013AEC
+F_080135BC:
     movs	r0, #1
     ldr	r2, [sp, #48]
     and	r0, r2
@@ -32,6 +33,7 @@
     ldr	r0, [r7, #4]
     sub	r0, r0, r1
     b	F_08013B3E
+F_080135F0:
     movs	r0, #3
     ldr	r6, [sp, #48]
     and	r0, r6
@@ -45,6 +47,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool:
     .word 0xFFFFFE0C
+F_08013608:
     movs	r0, #1
     ldr	r1, [sp, #48]
     and	r0, r1
@@ -67,6 +70,7 @@
     add	r1, r4, #0
     sub	r0, r0, r1
     b	F_08013B3E
+F_08013632:
     movs	r0, #1
     ldr	r5, [sp, #48]
     and	r0, r5
@@ -86,6 +90,7 @@
     lsl	r1, r1, #2
     add	r0, r0, r1
     b	F_08013B3E
+F_08013654:
     movs	r0, #1
     ldr	r2, [sp, #48]
     and	r0, r2
@@ -105,6 +110,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_2:
     .word 0xFFFFFE0C
+F_08013678:
     movs	r0, #3
     ldr	r5, [sp, #48]
     and	r0, r5
@@ -119,9 +125,10 @@
     str	r0, [r7, #4]
     ldr	r0, [r7, #8]
     ldr	r1, .L_pool_3
-    .hword 0xE233   @ b.n	0x8013afc
+    b	F_08013AFC
 .L_pool_3:
     .word 0xFFFFFC18
+F_08013698:
     movs	r0, #1
     ldr	r2, [sp, #48]
     and	r0, r2

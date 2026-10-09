@@ -1,6 +1,6 @@
 .file "_F_080288C0.S"
 .thumb
-    ldr	r1, =EffectContext
+    ldr	r1, =0x0201FD00
     ldr	r2, =0x0000078C
     add	r0, r1, r2
     ldr	r0, [r0, #0]
@@ -77,6 +77,7 @@
     and	r0, r2
     bl	F_0802938C
     .ltorg
+F_08028974:
     ldrh	r3, [r6, #4]
     lsl	r1, r3, #16
     ldrh	r4, [r6, #2]

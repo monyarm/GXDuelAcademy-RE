@@ -25,6 +25,7 @@
     ldrb	r1, [r2, #17]
     add	r0, r7, #0
     and	r0, r1
+F_080F1960:
     cmp	r0, #0
     beq	.L_skip_3
     movs	r1, #0
@@ -36,12 +37,14 @@
     ldrb	r0, [r2, #20]
     mov	r1, ip
     orr	r0, r1
+F_080F1976:
     strb	r0, [r2, #20]
 .L_skip_3:
     add	r2, #40
     sub	r3, #1
     cmp	r3, #0
     bge	.L_loop
+F_080F1980:
     pop	{r3}
     mov	r8, r3
     pop	{r4, r5, r6, r7}

@@ -5,38 +5,46 @@
     add	r4, r0, #0
     add	r5, r1, #0
     add	r6, r2, #0
+F_080F233E:
     ldr	r2, =0x04000204
+F_080F2340:
     ldrh	r0, [r2, #0]
+F_080F2342:
     ldr	r1, =0x0000FFFC
     and	r0, r1
+F_080F2346:
     movs	r1, #3
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r3, =0x080F2305
+    ldr	r3, =F_080F2304+1
     movs	r0, #1
+F_080F2350:
     bic	r3, r0
     mov	r2, sp
     ldr	r0, =F_080F2334+1
-    ldr	r1, =0x080F2305
+    ldr	r1, =F_080F2304+1
     sub	r0, r0, r1
+F_080F235A:
     lsl	r0, r0, #15
-    b	.L_skip
+    b	F_080F237C
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop:
     ldrh	r0, [r3, #0]
+F_080F2372:
     strh	r0, [r2, #0]
     add	r3, #2
     add	r2, #2
     sub	r0, r1, #1
     lsl	r0, r0, #16
-.L_skip:
+F_080F237C:
     lsr	r1, r0, #16
     cmp	r1, #0
     bne	.L_loop
     mov	r3, sp
     add	r3, #1
     add	r0, r4, #0
+F_080F2388:
     add	r1, r5, #0
     add	r2, r6, #0
     bl	CallFunctionBxR3

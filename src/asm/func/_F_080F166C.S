@@ -32,6 +32,7 @@
     bne	.L_loop
 .L_skip:
     ldr	r0, =0x00000381
+F_080F16AA:
     add	r5, r4, r0
     ldrb	r1, [r5, #0]
     mov	r8, r1
@@ -96,14 +97,14 @@
     beq	.L_skip_4
     add	r5, r4, r3
     movs	r7, #129
-.L_loop_4:
+F_080F172A:
     add	r0, r4, #0
     bl	F_080EFA64
     ldrh	r1, [r5, #0]
     add	r0, r7, #0
     and	r0, r1
     cmp	r0, #0
-    bne	.L_loop_4
+    bne	F_080F172A
 .L_skip_4:
     ldr	r1, =0x00000381
     add	r0, r4, r1

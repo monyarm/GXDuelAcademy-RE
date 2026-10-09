@@ -3,6 +3,7 @@
     push	{r4, lr}
     add	r4, r1, #0
     lsl	r1, r0, #2
+F_080F1C76:
     add	r1, r1, r0
     lsl	r1, r1, #2
     ldr	r0, =0x03001054

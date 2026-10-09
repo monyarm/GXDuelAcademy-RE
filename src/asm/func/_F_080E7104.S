@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     movs	r0, #0
-    .hword 0xF7FA, 0xF9CC   @ bl	0x80e14a4
+    bl	F_080E14A4
     ldr	r4, =0x0202B0C0
     add	r0, r4, #0
     movs	r1, #4

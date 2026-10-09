@@ -36,7 +36,7 @@
     ldrh	r0, [r5, #0]
     cmp	r0, #11
     bls	.L_skip_2
-    .hword 0xE1D7   @ b.n	0x80a2a4a
+    b	F_080A2A4A
 .L_skip_2:
     lsl	r0, r0, #2
     ldr	r1, =.L_jumptable
@@ -70,7 +70,7 @@
     ldrh	r0, [r5, #0]
     add	r0, #1
     strh	r0, [r5, #0]
-    .hword 0xE1B0   @ b.n	0x80a2a4a
+    b	F_080A2A4A
 .L_case_2:
     add	r1, sp, #8
     movs	r0, #0
@@ -81,9 +81,9 @@
     lsr	r0, r0, #16
     cmp	r0, #1
     beq	.L_skip_3
-    .hword 0xE1A5   @ b.n	0x80a2a4a
+    b	F_080A2A4A
 .L_skip_3:
-    .hword 0xE124   @ b.n	0x80a294a
+    b	F_080A294A
 .L_case_3:
     movs	r0, #177
     bl	F_080E6A78
@@ -131,6 +131,6 @@
     cmp	r3, #25
     bls	.L_loop_2
     bl	F_080E6EF8
-    .hword 0xE0EF   @ b.n	0x80a294a
+    b	F_080A294A
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
