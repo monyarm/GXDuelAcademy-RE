@@ -9,6 +9,9 @@ byte-checked; bus addresses are +0x08000000):
   0x087AA24C  palettes, 1201 entries x 128 bytes (64 colors, BGR555)
   0x087CFACC  bitmaps,  1201 entries x 6400 bytes
               (80x80 8bpp stored as a 10x10 grid of 8x8 tiles)
+  0x08F61184  thumbnail palettes, 1201 x 64 bytes (32 colors)
+  0x08F73DC4  thumbnail bitmaps,  1201 x 1024 bytes (32x32 8bpp tiles;
+              loaded by LoadCardDisplayToVram) -> src/png/card_thumbs/
 
 Entry 0 is a dummy slot; real cards are indices 1..1200 and map to
 src/data/card.json in array order.  Files are named after the zero-
@@ -23,6 +26,7 @@ and compares byte-for-byte against src/png/cards/.
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 
@@ -31,27 +35,29 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gxda import cards as cards_db, paths, rom  # noqa: E402
 
 NUM_CARDS = 1200           # real cards; entry 0 of each array is dummy
-PAL_BASE = 0x7AA24C        # file offsets (bus - 0x08000000)
-BMP_BASE = 0x7CFACC
-PAL_SIZE = 128             # 64 colors x BGR555
-BMP_SIZE = 6400            # 80x80, 8bpp tiled
-WIDTH = 80
+# subdir: (palette base, bitmap base, palette size, bitmap size, width);
+# file offsets (bus - 0x08000000)
+SETS = {
+    'cards': (0x7AA24C, 0x7CFACC, 128, 6400, 80),
+    'card_thumbs': (0xF61184, 0xF73DC4, 64, 1024, 32),
+}
 BPP = '8'
 
 BINTOPNG = os.path.join(paths.ROOT, 'tools', 'bintopng')
 
 
-def _card_dir():
-    return os.path.join(paths.PNG_DIR, 'cards')
+def _card_dir(subdir: str = 'cards'):
+    return os.path.join(paths.PNG_DIR, subdir)
 
 
 def _names(cards: list) -> list:
     return cards_db.art_file_stems(cards)
 
 
-def _render(index: int, name: str, out_dir: str) -> None:
-    pal = rom.read(PAL_BASE + index * PAL_SIZE, PAL_SIZE)
-    bmp = rom.read(BMP_BASE + index * BMP_SIZE, BMP_SIZE)
+def _render(index: int, name: str, out_dir: str, subdir: str) -> None:
+    pal_base, bmp_base, pal_size, bmp_size, width = SETS[subdir]
+    pal = rom.read(pal_base + index * pal_size, pal_size)
+    bmp = rom.read(bmp_base + index * bmp_size, bmp_size)
     bin_path = os.path.join(out_dir, f'{name}.bin')
     pal_path = os.path.join(out_dir, f'{name}.gbapal')
     with open(bin_path, 'wb') as f:
@@ -60,7 +66,7 @@ def _render(index: int, name: str, out_dir: str) -> None:
         f.write(pal)
     # bintopng shells out to ./tools/gencorrection.py, so it must run
     # from the repo root; give it absolute paths.
-    subprocess.run([BINTOPNG, bin_path, str(WIDTH), BPP], cwd=paths.ROOT,
+    subprocess.run([BINTOPNG, bin_path, str(width), BPP], cwd=paths.ROOT,
                    check=True)
     os.unlink(bin_path)
     os.unlink(pal_path)
@@ -71,41 +77,41 @@ def _assets(name: str, out_dir: str) -> tuple[str, str]:
             os.path.join(out_dir, f'{name}.bitcorr'))
 
 
-def extract(out_dir: str | None = None, force: bool = False) -> None:
+def extract(out_root: str | None = None, force: bool = False) -> None:
     with open(paths.CARD_JSON, encoding='utf-8') as f:
         cards = json.load(f)
-    out_dir = out_dir or _card_dir()
-    os.makedirs(out_dir, exist_ok=True)
-    for index, name in enumerate(_names(cards)):
-        png, corr = _assets(name, out_dir)
-        if not force and os.path.exists(png) and os.path.exists(corr):
-            continue
-        _render(index, name, out_dir)
+    for subdir in SETS:
+        out_dir = os.path.join(out_root, subdir) if out_root else _card_dir(subdir)
+        os.makedirs(out_dir, exist_ok=True)
+        for index, name in enumerate(_names(cards)):
+            png, corr = _assets(name, out_dir)
+            if not force and os.path.exists(png) and os.path.exists(corr):
+                continue
+            _render(index, name, out_dir, subdir)
 
 
 def verify() -> int:
     """Re-render every artwork into a scratch dir and compare byte-for-byte."""
     scratch = os.path.join(paths.ROOT, 'tmp', 'verify_cards')
-    if os.path.exists(scratch):
-        for name in os.listdir(scratch):
-            os.unlink(os.path.join(scratch, name))
+    shutil.rmtree(scratch, ignore_errors=True)
     extract(scratch, force=True)
 
     bad = []
     with open(paths.CARD_JSON, encoding='utf-8') as f:
         cards = json.load(f)
-    for name in _names(cards):
-        for path in _assets(name, _card_dir()):
-            base = os.path.basename(path)
-            fresh = os.path.join(scratch, base)
-            if not os.path.exists(path):
-                bad.append(f'{base}: missing')
-            elif open(path, 'rb').read() != open(fresh, 'rb').read():
-                bad.append(f'{base}: differs')
+    for subdir in SETS:
+        for name in _names(cards):
+            for path in _assets(name, _card_dir(subdir)):
+                base = os.path.basename(path)
+                fresh = os.path.join(scratch, subdir, base)
+                if not os.path.exists(path):
+                    bad.append(f'{subdir}/{base}: missing')
+                elif open(path, 'rb').read() != open(fresh, 'rb').read():
+                    bad.append(f'{subdir}/{base}: differs')
     if bad:
         print('\n'.join(bad))
         return 1
-    print(f'verified: all {NUM_CARDS + 1} card png/bitcorr pairs match ROM')
+    print(f'verified: all {len(SETS) * (NUM_CARDS + 1)} card png/bitcorr pairs match ROM')
     return 0
 
 

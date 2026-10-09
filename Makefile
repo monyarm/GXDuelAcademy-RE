@@ -32,7 +32,8 @@ PNG_FILES := $(shell find $(PNG_DIR) -type f -name "*.png")
 ICON_KEYS := dragon zombie fiend pyro sea-serpent rock machine fish dinosaur \
              insect beast beast-warrior plant aqua warrior winged-beast fairy \
              spellcaster thunder reptile
-CARD_ART_S := $(GENERATED_ASM_DIR)/card_palettes.S $(GENERATED_ASM_DIR)/card_bitmaps.S
+CARD_ART_S := $(GENERATED_ASM_DIR)/card_palettes.S $(GENERATED_ASM_DIR)/card_bitmaps.S \
+              $(GENERATED_ASM_DIR)/card_thumb_palettes.S $(GENERATED_ASM_DIR)/card_thumb_bitmaps.S
 CARD_JSON    := $(DATA_DIR)/card.json
 GENERATED_ASM_DIR := tmp/generated
 CARD_NAMES_S := $(GENERATED_ASM_DIR)/card_names.S
@@ -154,8 +155,8 @@ $(STAMP_DIR)/export_card_art.stamp: tools/export_card_art.py $(CARD_JSON) $(ORIG
 	python3 tools/export_card_art.py
 	@touch $@
 
-CARD_ART_ASSETS := $(foreach stem,$(CARD_ART_STEMS),$(PNG_DIR)/cards/$(stem).png \
-                    $(PNG_DIR)/cards/$(stem).bitcorr)
+CARD_ART_ASSETS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),$(PNG_DIR)/$(d)/$(stem).png \
+                    $(PNG_DIR)/$(d)/$(stem).bitcorr))
 
 $(CARD_ART_ASSETS): $(STAMP_DIR)/export_card_art.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
@@ -172,6 +173,10 @@ $(PNG_DIR)/icons/%.4bpp $(PNG_DIR)/icons/%.gbapal &: \
 $(PNG_DIR)/cards/%.8bpp $(PNG_DIR)/cards/%.gbapal &: \
 		$(PNG_DIR)/cards/%.png $(PNG_DIR)/cards/%.bitcorr tools/pngtobin
 	tools/pngtobin $< 8 64
+
+$(PNG_DIR)/card_thumbs/%.8bpp $(PNG_DIR)/card_thumbs/%.gbapal &: \
+		$(PNG_DIR)/card_thumbs/%.png $(PNG_DIR)/card_thumbs/%.bitcorr tools/pngtobin
+	tools/pngtobin $< 8 32
 
 # Booster-pack art: extracted PNG/bitcorr pairs named after the
 # slugified pack names from shop.json (see tools/export_card_packs.py).
@@ -231,8 +236,8 @@ DUELIST_BINS := $(foreach stem,$(DUELIST_STEMS),$(foreach v,0 1 2 3 4,\
 
 ICON_BINS := $(foreach key,$(ICON_KEYS),$(PNG_DIR)/icons/$(key).4bpp \
               $(PNG_DIR)/icons/$(key).gbapal)
-CARD_ART_BINS := $(foreach stem,$(CARD_ART_STEMS),$(PNG_DIR)/cards/$(stem).8bpp \
-                  $(PNG_DIR)/cards/$(stem).gbapal)
+CARD_ART_BINS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),$(PNG_DIR)/$(d)/$(stem).8bpp \
+                  $(PNG_DIR)/$(d)/$(stem).gbapal))
 
 
 .PHONY: all clean verify reassemble disassemble diff-generated check-tools locations-bins

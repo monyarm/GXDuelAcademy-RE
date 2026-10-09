@@ -33,6 +33,8 @@ ORDINALS_OUT = paths.generated('card_ordinals.S')
 PASSWORD_KEYS_OUT = paths.generated('card_password_keys.S')
 CARD_PALETTES_OUT = paths.generated('card_palettes.S')
 CARD_BITMAPS_OUT = paths.generated('card_bitmaps.S')
+THUMB_PALETTES_OUT = paths.generated('card_thumb_palettes.S')
+THUMB_BITMAPS_OUT = paths.generated('card_thumb_bitmaps.S')
 
 # Legacy banner text kept byte-identical on purpose (other generators
 # historically imported it); see tools/gxda.asmout.header for new code.
@@ -221,7 +223,7 @@ def write_descriptions(cards: list, path: str) -> None:
             f.write(f'    .word {slug} - card_descriptions\n')
 
 
-def write_card_art(cards: list, pal_path: str, bmp_path: str) -> None:
+def write_card_art(cards: list, pal_path: str, bmp_path: str, subdir: str = 'cards') -> None:
     """Emit the hi-res card artwork incbin runs (palettes and bitmaps).
 
     The ROM stores 1201 fixed-stride slots starting at file 0x7AA24C
@@ -235,9 +237,9 @@ def write_card_art(cards: list, pal_path: str, bmp_path: str) -> None:
         with open(path, 'w', encoding='utf-8') as f:
             f.write(HEADER)
             f.write(f'@ Card artwork {"palettes" if ext == ".gbapal" else "bitmaps"}; '
-                    f'bins derived from src/png/cards/<passcode>.png\n')
+                    f'bins derived from src/png/{subdir}/<passcode>.png\n')
             for stem in stems:
-                f.write(f'    .incbin "cards/{stem}{ext}"\n')
+                f.write(f'    .incbin "{subdir}/{stem}{ext}"\n')
 
 
 def main() -> None:
@@ -255,6 +257,7 @@ def main() -> None:
     write_card_ordinals(cards, ORDINALS_OUT)
     write_card_password_keys(cards, PASSWORD_KEYS_OUT)
     write_card_art(cards, CARD_PALETTES_OUT, CARD_BITMAPS_OUT)
+    write_card_art(cards, THUMB_PALETTES_OUT, THUMB_BITMAPS_OUT, 'card_thumbs')
     print(f'Generated {NAMES_OUT}')
     print(f'Generated {DESCS_OUT}')
     print(f'Generated {STATS_OUT}')

@@ -55,3 +55,6 @@ RE/PreviousGames/repos/
 /src/png/scenes/*.gbapal
 /src/png/scenes/*.bitcorr
 /src/png/scenes/*.json
+/src/png/card_thumbs/*.png
+/src/png/card_thumbs/*.gbapal
+/src/png/card_thumbs/*.bitcorr

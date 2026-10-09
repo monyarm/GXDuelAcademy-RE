@@ -71,9 +71,10 @@ Sizes are file offsets; % is of the 32 MiB ROM.
 - UI string offsets at `0x14280B0` (raw; the strings are already `event_data.S`). Generate them from labels, the same way `card_name_offsets` is.
 - Exam database: offset table `0x1430BE0` (0x330 B) and records at `0x1430F10` (wiki layout: type, card id, answer ids, template offset). Turn them into `exam.json` alongside the existing `exam.S` strings.
 
-### [ ] 9. Card-display graphics: `0xF61184–0x10A0490` (1.25 MB)
+### [x] 9. Card-display graphics: `0xF61184–0x10A0490` (1.25 MB)
 - A BGR555 gradient palette is followed by small-index bitmap data. It's loaded by `LoadCardDisplayToVram` and `LoadDuelParticipantCardDisplay`.
 - Handle: trace the loader's stride and dimensions, then use the same PNG + bitcorr path as card art.
+- Done: these are per-card thumbnails, 1201 x (64 B palette at `0xF61184`, 32x32 8bpp at `0xF73DC4`), now `src/png/card_thumbs/<passcode>.png` via `export_card_art.py`. Coverage 76.010% -> 79.904%. Left raw: 716 B after the bitmaps (`0x10A01C4..0x10A0490`).
 
 ### [ ] 10. Code fix-ups left from the import
 - 52 functions still raw (48 with a pool outside the map boundary, 4 ARM, including crt0 at `0xC0`).
