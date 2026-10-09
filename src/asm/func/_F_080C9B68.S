@@ -61,7 +61,7 @@
     bl	F_080BD394
     movs	r0, #18
     str	r0, [sp, #0]
-    ldr	r0, =scene_15179A0
+    ldr	r0, =0x095179A0
     str	r0, [sp, #4]
     add	r0, r5, #0
     movs	r1, #0

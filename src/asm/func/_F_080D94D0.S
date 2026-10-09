@@ -59,7 +59,7 @@
     lsl	r2, r2, #1
     movs	r1, #176
     str	r1, [sp, #0]
-    ldr	r1, =scene_15289D0
+    ldr	r1, =0x095289D0
     str	r1, [sp, #4]
     movs	r1, #3
     movs	r3, #1
@@ -97,7 +97,7 @@
     lsl	r2, r2, #1
     movs	r1, #176
     str	r1, [sp, #0]
-    ldr	r1, =scene_15289D0
+    ldr	r1, =0x095289D0
     str	r1, [sp, #4]
     movs	r1, #2
     movs	r3, #1

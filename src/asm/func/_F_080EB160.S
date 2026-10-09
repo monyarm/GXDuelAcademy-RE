@@ -55,7 +55,7 @@
     strh	r0, [r1, #0]
     movs	r0, #18
     str	r0, [sp, #0]
-    ldr	r0, =scene_1518C18
+    ldr	r0, =0x09518C18
     str	r0, [sp, #4]
     add	r0, r4, #0
     movs	r1, #0
@@ -65,7 +65,7 @@
     ldr	r0, =0x06001800
     movs	r1, #82
     str	r1, [sp, #0]
-    ldr	r1, =scene_1519C30
+    ldr	r1, =0x09519C30
     str	r1, [sp, #4]
     movs	r1, #2
     movs	r2, #0

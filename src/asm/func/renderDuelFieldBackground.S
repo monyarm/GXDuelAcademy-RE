@@ -110,7 +110,7 @@ RenderDuelFieldBackground:
     ldrh	r1, [r1, #8]
     cmp	r1, r0
     bne	.L_skip_6
-    ldr	r2, =scene_1270070
+    ldr	r2, =0x09270070
 .L_skip_6:
     ldr	r0, =0x0000180C
     add	r1, r4, r0

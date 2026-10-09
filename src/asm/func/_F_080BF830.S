@@ -47,7 +47,7 @@
     strh	r0, [r1, #0]
     movs	r0, #8
     str	r0, [sp, #0]
-    ldr	r0, =scene_14EEF58
+    ldr	r0, =0x094EEF58
     str	r0, [sp, #4]
     add	r0, r6, #0
     movs	r1, #0

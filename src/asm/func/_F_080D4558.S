@@ -53,9 +53,9 @@
     ldr	r1, =0x0952D138
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r2, =scene_152AC88
+    ldr	r2, =0x0952AC88
     movs	r0, #0
-    ldr	r6, =scene_152D158
+    ldr	r6, =0x0952D158
     ldr	r7, =0x00001002
     add	r5, r7, #0
 .L_loop_2:
@@ -88,7 +88,7 @@
     movs	r1, #129
     lsl	r1, r1, #1
     str	r1, [sp, #0]
-    ldr	r1, =scene_152E470
+    ldr	r1, =0x0952E470
     str	r1, [sp, #4]
     movs	r1, #3
     movs	r3, #4

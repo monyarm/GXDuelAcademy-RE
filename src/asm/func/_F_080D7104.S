@@ -33,13 +33,13 @@
     bl	LoadDataInWordChuncks
     cmp	r4, #1
     bne	.L_skip_2
-    ldr	r3, =scene_1526480
+    ldr	r3, =0x09526480
     movs	r5, #7
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r3, =scene_15234A4
+    ldr	r3, =0x095234A4
 .L_skip_3:
     ldr	r0, =0x06000800
     movs	r1, #223

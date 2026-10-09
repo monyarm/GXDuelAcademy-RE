@@ -20,13 +20,9 @@ Decoder exists in the reference toolchain
 `_decode_card_pile`); it crops the used screen area and renders with
 palette banks.
 
-## Status: extracted (as part of all tiled scenes)
+## Status: NOT extracted
 
-The same format is used by ~550 more menu/UI scenes (largest block at
-file `0x14EEF58..0x1772E14`). The three section counts are each stored
-four times, which makes a reliable header check. All 558 code/data-
-referenced scenes are extracted by `tools/export_scenes.py` (registry
-`src/data/scenes.jsonc`): the tile sheet becomes a PNG in ROM tile
-order and the palette and map pairs go to JSON, so a rebuild packs them
-back verbatim with no dedup or map synthesis. Rendering a composed
-screen (as the reference decoder does) is left to viewers.
+Deliberately skipped for the PNG-source-of-truth pipeline: re-encoding
+an edited PNG would require reimplementing tile dedup + sparse screen
+map synthesis, and the region is only ~160 KB.  The area stays inside
+the main.S incbin range.  Revisit if pile art editing is ever needed.

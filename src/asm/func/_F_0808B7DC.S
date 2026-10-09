@@ -87,7 +87,7 @@
     bl	FastClearMemory
     ldr	r0, =0x06002000
 .L_loop:
-    ldr	r1, =scene_1143CB4
+    ldr	r1, =0x09143CB4
     ldr	r4, =0x0000141E
     str	r7, [sp, #0]
     add	r2, r4, #0

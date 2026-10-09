@@ -138,7 +138,7 @@
     bl	FastClearMemory
     movs	r2, #179
     lsl	r2, r2, #1
-    ldr	r3, =scene_153E050
+    ldr	r3, =0x0953E050
     movs	r0, #240
     lsl	r0, r0, #5
     str	r0, [sp, #0]

@@ -24,7 +24,7 @@
     bl	LoadDataInWordChuncks
 .L_loop:
     ldr	r0, =0x0600F000
-    ldr	r1, =scene_1143CB4
+    ldr	r1, =0x09143CB4
     ldr	r2, =0x0000141E
     movs	r3, #208
     lsl	r3, r3, #2
