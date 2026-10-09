@@ -62,7 +62,7 @@ def generate(characters: list):
     # Full-name strings and full table.
     full_entries = []           # (id, label or reserved-marker)
     for cid, card, slug in zip(ids, characters, full_slugs):
-        if not card:
+        if 'en' not in card:   # reserved slot (may still carry a portrait name)
             full_entries.append((cid, RESERVED_LABEL))
             continue
         label = f'char_full_{slug}'
@@ -74,7 +74,7 @@ def generate(characters: list):
     # Short-name strings: only entries whose short text is stored separately.
     short_entries = []
     for cid, card, fslug, sslug in zip(ids, characters, full_slugs, short_slugs):
-        if not card:
+        if 'en' not in card:   # reserved slot (may still carry a portrait name)
             short_entries.append((cid, SHORT_EMPTY_LABEL if cid == FIRST_CHARACTER_ID
                                   else RESERVED_LABEL))
             continue
@@ -89,13 +89,13 @@ def generate(characters: list):
 
     tables.append('@ full names\n')
     for cid, entry in full_entries:
-        comment = '' if characters[cid - FIRST_CHARACTER_ID] else \
+        comment = '' if 'en' in characters[cid - FIRST_CHARACTER_ID] else \
             f'   @ id {cid} reserved.'
         tables.append(f'.word {entry}{comment}\n')
     tables.append('@ short names\n')
     for cid, entry in short_entries:
         comment = ''
-        if not characters[cid - FIRST_CHARACTER_ID]:
+        if 'en' not in characters[cid - FIRST_CHARACTER_ID]:
             comment = f'   @ id {cid} reserved.' + \
                 (' (blank)' if cid == FIRST_CHARACTER_ID else '')
         elif characters[cid - FIRST_CHARACTER_ID].get('short_uses_full'):

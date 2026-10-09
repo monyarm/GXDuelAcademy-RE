@@ -1,149 +1,163 @@
 [
-  {},
-  {
-    "en": "Jaden Yuki",
-    "en_short": "Jaden",
-    "jp": "遊城十代"
-  },
-  {
-    "en": "Syrus Truesdale",
-    "en_short": "Syrus",
-    "jp": "丸籐翔"
-  },
-  {
-    "en": "Chumley Huffington",
-    "en_short": "Chumley",
-    "jp": "前田隼人"
-  },
-  {
-    "en": "Bastion Misawa",
-    "en_short": "Bastion",
-    "jp": "三沢大地"
-  },
-  {
-    "en": "Alexis Rhodes",
-    "en_short": "Alexis",
-    "jp": "天上院明日香"
-  },
-  {
-    "en": "Chazz Princeton",
-    "en_short": "Chazz",
-    "jp": "万丈目準"
-  },
-  {
-    "en": "Zane Truesdale",
-    "en_short": "Zane",
-    "jp": "丸籐亮"
-  },
-  {
-    "en": "Vellian Crowler",
-    "en_short": "Crowler",
-    "jp": "クロノス"
-  },
-  {
-    "en": "Lyman Banner",
-    "en_short": "Banner",
-    "jp": "大徳寺先生"
-  },
-  {
-    "en": "Fonda Fontaine",
-    "en_short": "Fontaine",
-    "jp": "鮎川恵美"
-  },
-  {
-    "en": "Sartyr",
-    "en_short": "Sartyr",
-    "jp": "樺山先生"
-  },
-  {
-    "en": "Jasmine",
-    "en_short": "Jasmine",
-    "jp": "枕田ジュンコ"
-  },
-  {
-    "en": "Mindy",
-    "en_short": "Mindy",
-    "jp": "浜口ももえ"
-  },
-  {
-    "en": "Brier",
-    "en_short": "Brier",
-    "jp": "小原洋司"
-  },
-  {
-    "en": "Beauregard",
-    "en_short": "Beauregard",
-    "jp": "大原進"
-  },
-  {
-    "en": "Dimitri",
-    "en_short": "Dimitri",
-    "jp": "神楽坂",
-    "short_uses_full": true
-  },
-  {
-    "en": "Damon",
-    "en_short": "Damon",
-    "jp": "大山平"
-  },
-  {
-    "en": "Torrey",
-    "en_short": "Torrey",
-    "jp": "高寺",
-    "short_uses_full": true
-  },
-  {
-    "en": "Blair",
-    "en_short": "Blair",
-    "jp": "レイ",
-    "note": "Rei"
-  },
-  {
-    "en": "Blair",
-    "en_short": "Blair",
-    "jp": "レイ（男装）",
-    "note": "Rei in male disguise"
-  },
-  {
-    "en": "Gerard",
-    "en_short": "Gerard",
-    "jp": "国崎康介"
-  },
-  {},
-  {},
-  {},
-  {
-    "en": "Shadow Duelist",
-    "en_short": "Shadow Duelist",
-    "short_uses_full": true,
-    "jp": "タイタン"
-  },
-  {},
-  {},
-  {},
-  {},
-  {},
-  {
-    "en": "Sheppard",
-    "en_short": "Sheppard",
-    "jp": "鮫島校長"
-  },
-  {
-    "en": "Dorothy",
-    "en_short": "Dorothy",
-    "jp": "トメ"
-  },
-  {
-    "en": "Sadie",
-    "en_short": "Sadie",
-    "jp": "セイコ",
-    "short_uses_full": true
-  },
-  {},
-  {
-    "en": "Proctor",
-    "en_short": "Proctor",
-    "jp": "試験官",
-    "short_uses_full": true
-  }
+ {
+  "portrait": "Jaden Yuki"
+ },
+ {
+  "en": "Jaden Yuki",
+  "en_short": "Jaden",
+  "jp": "遊城十代"
+ },
+ {
+  "en": "Syrus Truesdale",
+  "en_short": "Syrus",
+  "jp": "丸籐翔"
+ },
+ {
+  "en": "Chumley Huffington",
+  "en_short": "Chumley",
+  "jp": "前田隼人"
+ },
+ {
+  "en": "Bastion Misawa",
+  "en_short": "Bastion",
+  "jp": "三沢大地"
+ },
+ {
+  "en": "Alexis Rhodes",
+  "en_short": "Alexis",
+  "jp": "天上院明日香"
+ },
+ {
+  "en": "Chazz Princeton",
+  "en_short": "Chazz",
+  "jp": "万丈目準"
+ },
+ {
+  "en": "Zane Truesdale",
+  "en_short": "Zane",
+  "jp": "丸籐亮"
+ },
+ {
+  "en": "Vellian Crowler",
+  "en_short": "Crowler",
+  "jp": "クロノス"
+ },
+ {
+  "en": "Lyman Banner",
+  "en_short": "Banner",
+  "jp": "大徳寺先生"
+ },
+ {
+  "en": "Fonda Fontaine",
+  "en_short": "Fontaine",
+  "jp": "鮎川恵美"
+ },
+ {
+  "en": "Sartyr",
+  "en_short": "Sartyr",
+  "jp": "樺山先生"
+ },
+ {
+  "en": "Jasmine",
+  "en_short": "Jasmine",
+  "jp": "枕田ジュンコ"
+ },
+ {
+  "en": "Mindy",
+  "en_short": "Mindy",
+  "jp": "浜口ももえ"
+ },
+ {
+  "en": "Brier",
+  "en_short": "Brier",
+  "jp": "小原洋司"
+ },
+ {
+  "en": "Beauregard",
+  "en_short": "Beauregard",
+  "jp": "大原進"
+ },
+ {
+  "en": "Dimitri",
+  "en_short": "Dimitri",
+  "jp": "神楽坂",
+  "short_uses_full": true
+ },
+ {
+  "en": "Damon",
+  "en_short": "Damon",
+  "jp": "大山平"
+ },
+ {
+  "en": "Torrey",
+  "en_short": "Torrey",
+  "jp": "高寺",
+  "short_uses_full": true
+ },
+ {
+  "en": "Blair",
+  "en_short": "Blair",
+  "jp": "レイ",
+  "note": "Rei"
+ },
+ {
+  "en": "Blair",
+  "en_short": "Blair",
+  "jp": "レイ（男装）",
+  "note": "Rei in male disguise"
+ },
+ {
+  "en": "Gerard",
+  "en_short": "Gerard",
+  "jp": "国崎康介"
+ },
+ {
+  "portrait": "Entourage A"
+ },
+ {
+  "portrait": "Entourage B"
+ },
+ {
+  "portrait": "Titan"
+ },
+ {
+  "en": "Shadow Duelist",
+  "en_short": "Shadow Duelist",
+  "short_uses_full": true,
+  "jp": "タイタン"
+ },
+ {
+  "portrait": "Proctor"
+ },
+ {
+  "portrait": "Pharaoh"
+ },
+ {
+  "portrait": "Beauregard Silhouette"
+ },
+ {},
+ {},
+ {
+  "en": "Sheppard",
+  "en_short": "Sheppard",
+  "jp": "鮫島校長"
+ },
+ {
+  "en": "Dorothy",
+  "en_short": "Dorothy",
+  "jp": "トメ"
+ },
+ {
+  "en": "Sadie",
+  "en_short": "Sadie",
+  "jp": "セイコ",
+  "short_uses_full": true
+ },
+ {},
+ {
+  "en": "Proctor",
+  "en_short": "Proctor",
+  "jp": "試験官",
+  "short_uses_full": true
+ }
 ]

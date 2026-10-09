@@ -19,9 +19,13 @@
 - Slots 22..28 do NOT follow character ids; they follow the CPU
   duelist/deck slot order (deck 24 is also the Shadow Duelist).
   Identified visually: 22/23 Chazz's lackeys (Entourage A/B, JP
-  取り巻きA/B), 24 Titan (character id 25 "Shadow Duelist"), 25 Sheppard
-  (id 31), 26 the generic Proctor (id 35), 27 Pharaoh the cat, 28 a
-  blacked-out Beauregard silhouette.  Which lackey is A vs B is a guess.
+  取り巻きA/B), 24 Titan (masked), 25 the "Shadow Duelist" (Titan
+  unmasked; keeps its characters.json name), 26 the generic Proctor,
+  27 Pharaoh the cat, 28 a blacked-out Beauregard silhouette.  Which
+  lackey is A vs B is a guess.
+- Slot and variant counts are derived from the ROM (gxda.duelists):
+  the root is immediately followed by the first variant array, and each
+  array by its first bitmap.
 - Variants are expression frames; v0 is the neutral portrait.  The
   per-variant semantics (happy/angry/...) are not yet mapped.
 - Code references: bitmap root loaded at `0x08098958`/`0x080BA690`,
@@ -31,8 +35,11 @@
 
 `<slug>_v<k>.png` in `src/png/duelists/`; slugs from characters.json
 `en` names (unique_slugs disambiguation, e.g. `blair`/`blair_1` for
-ids 19/20), `player` for id 0; slots 22-28 use the explicit
-`PORTRAIT_NAMES` in `tools/gxda/characters.py`.
+ids 19/20); a separate `"portrait"` key in characters.json overrides the
+name for slots whose portrait is not that character (slot 0 = Jaden,
+22-24, 26-28).  Each distinct (bitmap, palette) pair is exported once,
+named after the first slot/variant using it, so slot 0's shared Jaden
+art yields only `jaden_yuki_v*` (94 files for 145 slot-variants).
 
 Extraction: `tools/export_duelists.py` (--force/--verify);
 generated `duelist_art.S` by `tools/format_duelists.py` reproduces

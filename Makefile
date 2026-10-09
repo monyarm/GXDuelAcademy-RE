@@ -216,16 +216,15 @@ locations-bins: $(STAMP_DIR)/export_locations.stamp tools/convert_locations.py
 
 # Duelist portraits: extracted PNG/bitcorr pairs named <slug>_v<k>
 # from src/data/characters.json ids 0..28 (see tools/export_duelists.py).
-DUELIST_STEMS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import characters as c; print(" ".join(c.portrait_stems(c.load())))')
+# <slug>_v<k> art names; slot and variant counts are read from the ROM.
+DUELIST_ART := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import duelists as d; print(" ".join(d.art_names()))')
 
-$(STAMP_DIR)/export_duelists.stamp: tools/export_duelists.py tools/gxda/characters.py $(CHARACTERS_JSON) $(ORIG_ROM)
+$(STAMP_DIR)/export_duelists.stamp: tools/export_duelists.py tools/gxda/characters.py tools/gxda/duelists.py $(CHARACTERS_JSON) $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_duelists.py
 	@touch $@
 
-DUELIST_ASSETS := $(foreach stem,$(DUELIST_STEMS),$(foreach v,0 1 2 3 4,\
-                   $(PNG_DIR)/duelists/$(stem)_v$(v).png \
-                   $(PNG_DIR)/duelists/$(stem)_v$(v).bitcorr))
+DUELIST_ASSETS := $(foreach a,$(DUELIST_ART),$(PNG_DIR)/duelists/$(a).png $(PNG_DIR)/duelists/$(a).bitcorr)
 
 $(DUELIST_ASSETS): $(STAMP_DIR)/export_duelists.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
@@ -234,9 +233,7 @@ $(GFX_DIR)/duelists/%.8bpp $(GFX_DIR)/duelists/%.gbapal &: \
 		$(PNG_DIR)/duelists/%.png $(PNG_DIR)/duelists/%.bitcorr tools/pngtobin
 	tools/pngtobin $< 8 64 $(GFX_DIR)/duelists/$*
 
-DUELIST_BINS := $(foreach stem,$(DUELIST_STEMS),$(foreach v,0 1 2 3 4,\
-                 $(GFX_DIR)/duelists/$(stem)_v$(v).8bpp \
-                 $(GFX_DIR)/duelists/$(stem)_v$(v).gbapal))
+DUELIST_BINS := $(foreach a,$(DUELIST_ART),$(GFX_DIR)/duelists/$(a).8bpp $(GFX_DIR)/duelists/$(a).gbapal)
 
 ICON_BINS := $(foreach key,$(ICON_KEYS),$(GFX_DIR)/icons/$(key).4bpp \
               $(GFX_DIR)/icons/$(key).gbapal)
@@ -344,7 +341,7 @@ $(LOCATION_TITLE_S): $(STAMP_DIR)/format_location_titles.stamp
 $(DUELIST_ART_S): tools/format_duelists.py $(CHARACTERS_JSON) $(STAMP_DIR)/format_duelists.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_duelists.stamp: tools/format_duelists.py tools/gxda/characters.py $(CHARACTERS_JSON)
+$(STAMP_DIR)/format_duelists.stamp: tools/format_duelists.py tools/gxda/characters.py tools/gxda/duelists.py $(CHARACTERS_JSON)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_duelists.py
 	@touch $@

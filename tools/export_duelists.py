@@ -6,9 +6,9 @@ replayed by tools/pngtobin after a PNG round-trip).  All outputs are
 ROM-derived; nothing is authored.
 
 ROM layout (see tools/gxda/duelists.py; bus addresses are +0x08000000):
-  0x091F24DC  bitmap root, 29 entries -> 5 variant pointers each
+  0x091F24DC  bitmap root, one entry per slot -> variant pointer arrays
               (64x64 8bpp; blobs deduplicated across entries)
-  0x09250780  palette root, 29 entries -> 128 bytes each (deduplicated)
+  0x09250780  palette root, one entry per slot -> 128 bytes each (deduplicated)
 
 Slots are indexed by character id 0..28 from src/data/characters.json
 (slot 0 is the player, sharing Jaden's art); files are named
@@ -62,17 +62,13 @@ def _assets(name: str, out_dir: str) -> tuple[str, str]:
 
 
 def extract(out_dir: str | None = None, force: bool = False) -> None:
-    variants, pals = duelists.tables()
-    stems = characters.portrait_stems(characters.load())
     out_dir = out_dir or _dir()
     os.makedirs(out_dir, exist_ok=True)
-    for i, stem in enumerate(stems):
-        for k in range(duelists.NUM_VARIANTS):
-            name = f'{stem}_v{k}'
-            png, corr = _assets(name, out_dir)
-            if not force and os.path.exists(png) and os.path.exists(corr):
-                continue
-            _render(name, variants[i][k], pals[i], out_dir)
+    for name, bmp, pal in duelists.art_files():
+        png, corr = _assets(name, out_dir)
+        if not force and os.path.exists(png) and os.path.exists(corr):
+            continue
+        _render(name, bmp, pal, out_dir)
 
 
 def verify() -> int:
@@ -107,7 +103,7 @@ def main() -> int:
         return verify()
 
     extract(force='--force' in args)
-    n = duelists.NUM_PORTRAITS * duelists.NUM_VARIANTS
+    n = len(duelists.art_names())
     print(f'Extracted {n} duelist png/bitcorr pairs -> {_dir()}')
     return 0
 
