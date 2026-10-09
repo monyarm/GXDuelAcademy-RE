@@ -218,7 +218,7 @@ locations-bins: $(STAMP_DIR)/export_locations.stamp tools/convert_locations.py
 # from src/data/characters.json ids 0..28 (see tools/export_duelists.py).
 DUELIST_STEMS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import characters as c; print(" ".join(c.portrait_stems(c.load())))')
 
-$(STAMP_DIR)/export_duelists.stamp: tools/export_duelists.py $(CHARACTERS_JSON) $(ORIG_ROM)
+$(STAMP_DIR)/export_duelists.stamp: tools/export_duelists.py tools/gxda/characters.py $(CHARACTERS_JSON) $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_duelists.py
 	@touch $@
@@ -344,7 +344,7 @@ $(LOCATION_TITLE_S): $(STAMP_DIR)/format_location_titles.stamp
 $(DUELIST_ART_S): tools/format_duelists.py $(CHARACTERS_JSON) $(STAMP_DIR)/format_duelists.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_duelists.stamp: tools/format_duelists.py $(CHARACTERS_JSON)
+$(STAMP_DIR)/format_duelists.stamp: tools/format_duelists.py tools/gxda/characters.py $(CHARACTERS_JSON)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_duelists.py
 	@touch $@

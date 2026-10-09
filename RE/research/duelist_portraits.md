@@ -14,9 +14,14 @@
 
 ## Semantics
 
-- Slot index = character id (`src/data/characters.json` array order).
+- Slots 0..21 = character id (`src/data/characters.json` array order).
   Slot 0 is the player and shares Jaden's block (entries[0]==entries[1]).
-  Ids >= 29 (Sheppard, Dorothy, Sadie, Proctor, ...) have no portrait.
+- Slots 22..28 do NOT follow character ids; they follow the CPU
+  duelist/deck slot order (deck 24 is also the Shadow Duelist).
+  Identified visually: 22/23 Chazz's lackeys (Entourage A/B, JP
+  取り巻きA/B), 24 Titan (character id 25 "Shadow Duelist"), 25 Sheppard
+  (id 31), 26 the generic Proctor (id 35), 27 Pharaoh the cat, 28 a
+  blacked-out Beauregard silhouette.  Which lackey is A vs B is a guess.
 - Variants are expression frames; v0 is the neutral portrait.  The
   per-variant semantics (happy/angry/...) are not yet mapped.
 - Code references: bitmap root loaded at `0x08098958`/`0x080BA690`,
@@ -26,8 +31,8 @@
 
 `<slug>_v<k>.png` in `src/png/duelists/`; slugs from characters.json
 `en` names (unique_slugs disambiguation, e.g. `blair`/`blair_1` for
-ids 19/20), `player` for id 0, `unknown_<id>` for the unnamed ids
-22-24/26-28.  Registry: `src/data/characters.json`.
+ids 19/20), `player` for id 0; slots 22-28 use the explicit
+`PORTRAIT_NAMES` in `tools/gxda/characters.py`.
 
 Extraction: `tools/export_duelists.py` (--force/--verify);
 generated `duelist_art.S` by `tools/format_duelists.py` reproduces
