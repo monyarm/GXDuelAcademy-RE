@@ -51,3 +51,7 @@ RE/PreviousGames/repos/
 /src/png/duelists/*.png
 /src/png/duelists/*.gbapal
 /src/png/duelists/*.bitcorr
+/src/png/scenes/*.png
+/src/png/scenes/*.gbapal
+/src/png/scenes/*.bitcorr
+/src/png/scenes/*.json

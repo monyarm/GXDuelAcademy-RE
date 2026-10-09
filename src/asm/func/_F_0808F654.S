@@ -172,7 +172,7 @@
     blt	.L_skip_11
     movs	r1, #225
     lsl	r1, r1, #1
-    ldr	r2, =0x090BA260
+    ldr	r2, =scene_10BA260
     movs	r0, #224
     bl	F_0808F434
     b	.L_skip_12
@@ -180,7 +180,7 @@
 .L_skip_11:
     movs	r1, #225
     lsl	r1, r1, #1
-    ldr	r2, =0x090B8D48
+    ldr	r2, =scene_10B8D48
     movs	r0, #224
     bl	F_0808F434
 .L_skip_12:

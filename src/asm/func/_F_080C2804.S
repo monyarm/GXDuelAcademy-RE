@@ -30,7 +30,7 @@
     movs	r1, #144
     lsl	r1, r1, #1
     str	r1, [sp, #0]
-    ldr	r1, =0x094F02B8
+    ldr	r1, =scene_14F02B8
     str	r1, [sp, #4]
     movs	r1, #2
     movs	r2, #0

@@ -47,7 +47,7 @@
 .L_skip_3:
     movs	r0, #128
     lsl	r0, r0, #5
-    ldr	r3, =0x090B8D48
+    ldr	r3, =scene_10B8D48
     movs	r1, #80
     movs	r2, #202
     bl	F_080DC594
@@ -103,7 +103,7 @@
 .L_skip:
     movs	r0, #128
     lsl	r0, r0, #5
-    ldr	r3, =0x090BA260
+    ldr	r3, =scene_10BA260
     movs	r1, #80
     movs	r2, #202
     bl	F_080DC594
@@ -128,7 +128,7 @@
 .L_skip_10:
     movs	r0, #128
     lsl	r0, r0, #5
-    ldr	r3, =0x090BA260
+    ldr	r3, =scene_10BA260
     movs	r1, #80
     movs	r2, #202
     bl	F_080DC594

@@ -92,7 +92,7 @@
     movs	r3, #1
     bl	F_080DC76C
     ldr	r0, =0x0600F000
-    ldr	r1, =0x09522518
+    ldr	r1, =scene_1522518
     str	r5, [sp, #0]
     add	r2, r4, #0
     movs	r3, #1

@@ -20,11 +20,11 @@
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r0, =0x090BA260
+    ldr	r0, =scene_10BA260
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x090B8D48
+    ldr	r0, =scene_10B8D48
 .L_return:
     bx	lr
     .ltorg

@@ -6,7 +6,7 @@
     movs	r0, #144
     lsl	r0, r0, #1
     str	r0, [sp, #0]
-    ldr	r0, =0x094F02B8
+    ldr	r0, =scene_14F02B8
     str	r0, [sp, #4]
     add	r0, r4, #0
     movs	r1, #2
@@ -15,7 +15,7 @@
     bl	CardPileBackgroundLoad
     movs	r0, #144
     str	r0, [sp, #0]
-    ldr	r0, =0x094F1E5C
+    ldr	r0, =scene_14F1E5C
     str	r0, [sp, #4]
     add	r0, r4, #0
     movs	r1, #2
@@ -25,7 +25,7 @@
     ldr	r0, =0x06001800
     movs	r1, #8
     str	r1, [sp, #0]
-    ldr	r1, =0x094EEF58
+    ldr	r1, =scene_14EEF58
     str	r1, [sp, #4]
     movs	r1, #0
     movs	r2, #0

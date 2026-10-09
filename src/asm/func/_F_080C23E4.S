@@ -141,7 +141,7 @@
     bl	FastClearMemory
     ldr	r0, =0x00000263
     str	r0, [sp, #0]
-    ldr	r0, =0x094F53C4
+    ldr	r0, =scene_14F53C4
     str	r0, [sp, #4]
     add	r0, r4, #0
     movs	r1, #1
