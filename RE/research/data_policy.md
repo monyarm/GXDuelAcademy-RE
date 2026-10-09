@@ -26,6 +26,13 @@ Rationale:
   gate for identity work. Regenerating from the ROM (`export_*.py`)
   overwrites local edits by design — that is the reset-to-vanilla path.
 
+## Generated (formula, not extracted)
+
+- ROM tail padding, file `0x17FD8D0..0x2000000` (8,398,640 B): MSVC
+  `rand()` seeded with 1 (`s = s*214013 + 2531011`, byte = `s >> 16`),
+  Konami's mastering filler. `tools/gen_filler.py` writes
+  `tmp/generated/rom_filler.bin`; nothing is read from the ROM.
+
 ## Inventory
 
 | Artifact | Class | Committed form | Generated at `src/...` path by |
