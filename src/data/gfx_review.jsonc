@@ -2,16 +2,16 @@
   // Human review of still-raw graphics candidates (tools/review_gfx.py).
   // Key: file offset (hex).  status: ok = correct when composed;
   // palette = needs its palette found; compose = needs composing work;
-  // jumbled = tiles/layout wrong.  name: what it is.
+  // jumbled = tiles/layout wrong; done = extracted.  name: what it is.
   "10B8D48": {"status": "ok", "name": "Ritual card frame"},
   "10BA260": {"status": "ok", "name": "Trap card frame"},
   "10BB858": {"status": "palette", "name": "Small card frame", "note": "needs palettes; composition not quite right"},
-  "10BC138": {"status": "palette", "name": "Attribute icon", "note": "16x16: 4 tiles arranged 2x2, not a row"},
-  "10BC438": {"status": "palette", "name": "Attribute icon"},
-  "10BC4B8": {"status": "palette", "name": "Attribute icon"},
-  "10BC638": {"status": "palette", "name": "Attribute icon"},
-  "10BC938": {"status": "palette", "name": "Attribute icon"},
-  "10BC9B8": {"status": "palette", "name": "Attribute icon"},
+  "10BC138": {"status": "done", "name": "Attribute icon", "note": "16x16: 4 tiles arranged 2x2, not a row"},
+  "10BC438": {"status": "done", "name": "Attribute icon"},
+  "10BC4B8": {"status": "done", "name": "Attribute icon"},
+  "10BC638": {"status": "done", "name": "Attribute icon"},
+  "10BC938": {"status": "done", "name": "Attribute icon"},
+  "10BC9B8": {"status": "done", "name": "Attribute icon"},
   "1105B88": {"status": "palette", "name": "4bpp font"},
   "11D47A8": {"status": "ok", "name": "Explosion effect"},
   "11D71C0": {"status": "ok", "name": "Destiny Board"},

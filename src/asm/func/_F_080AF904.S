@@ -191,12 +191,12 @@
     b	.L_skip_15
     .ltorg
 .L_skip_9:
-    ldr	r6, =0x090BCB18
+    ldr	r6, =icon_attribute_large_trap_pal
     ldr	r0, =0x050000C0
     add	r1, r6, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r6, =0x090BC9B8
+    ldr	r6, =icon_attribute_large_trap
     ldr	r0, =0x060091C0
     add	r1, r6, #0
     movs	r2, #128
@@ -239,12 +239,12 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    ldr	r6, =0x090BCAF8
+    ldr	r6, =icon_attribute_large_spell_pal
     ldr	r0, =0x050000C0
     add	r1, r6, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r6, =0x090BC938
+    ldr	r6, =icon_attribute_large_spell
     ldr	r0, =0x060091C0
     add	r1, r6, #0
     movs	r2, #128
@@ -316,7 +316,7 @@
     lsr	r0, r0, #16
     mov	r9, r0
     lsl	r1, r0, #5
-    ldr	r0, =0x090BCA38
+    ldr	r0, =icon_attribute_large_light_pal
     add	r6, r1, r0
     ldr	r0, =0x050000C0
     add	r1, r6, #0
@@ -324,7 +324,7 @@
     bl	LoadDataInWordChuncks
     mov	r6, r9
     lsl	r1, r6, #7
-    ldr	r0, =0x090BC638
+    ldr	r0, =icon_attribute_large_light
     add	r6, r1, r0
     ldr	r0, =0x060091C0
     add	r1, r6, #0

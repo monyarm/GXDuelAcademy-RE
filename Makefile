@@ -120,7 +120,7 @@ $(SNIPPET_OUT_DIR)/%.c.s: $(SNIPPET_SRC_DIR)/%.c tools/c_snippet.py
 	python3 tools/c_snippet.py $< $@
 
 # Icon graphics are extracted from the ROM (PNGs/bitcorr masks land in
-# src/png/icons/, gitignored). See tools/export_icons.py.
+# src/png/icons/type/, gitignored). See tools/export_icons.py.
 #
 # Card artwork is likewise extracted into src/png/cards/ (gitignored).
 # See tools/export_card_art.py.
@@ -136,12 +136,15 @@ $(STAMP_DIR)/export_type_names.stamp: tools/export_type_names.py $(ORIG_ROM)
 $(TYPES_CSVS): $(STAMP_DIR)/export_type_names.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/export_icons.stamp: tools/export_icons.py $(DATA_DIR)/races.csv $(ORIG_ROM)
+$(STAMP_DIR)/export_icons.stamp: tools/export_icons.py $(DATA_DIR)/races.csv $(DATA_DIR)/icon_sets.jsonc $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_icons.py
 	@touch $@
 
-ICON_ASSETS := $(foreach key,$(ICON_KEYS),$(PNG_DIR)/icons/$(key).png \
+# Attribute icon sets (src/data/icon_sets.jsonc): keys <set>/<name>.
+ICON_SET_KEYS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from export_icons import icon_sets; print(" ".join(f"{s}/{k}" for s, i in icon_sets().items() for k, _, _ in i))')
+ICON_SETS_S := $(GENERATED_ASM_DIR)/icon_sets.S
+ICON_ASSETS := $(foreach key,$(addprefix type/,$(ICON_KEYS)) $(ICON_SET_KEYS),$(PNG_DIR)/icons/$(key).png \
                 $(PNG_DIR)/icons/$(key).bitcorr)
 
 $(ICON_ASSETS): $(STAMP_DIR)/export_icons.stamp
@@ -235,7 +238,7 @@ $(GFX_DIR)/duelists/%.8bpp $(GFX_DIR)/duelists/%.gbapal &: \
 
 DUELIST_BINS := $(foreach a,$(DUELIST_ART),$(GFX_DIR)/duelists/$(a).8bpp $(GFX_DIR)/duelists/$(a).gbapal)
 
-ICON_BINS := $(foreach key,$(ICON_KEYS),$(GFX_DIR)/icons/$(key).4bpp \
+ICON_BINS := $(foreach key,$(addprefix type/,$(ICON_KEYS)) $(ICON_SET_KEYS),$(GFX_DIR)/icons/$(key).4bpp \
               $(GFX_DIR)/icons/$(key).gbapal)
 CARD_ART_BINS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),$(GFX_DIR)/$(d)/$(stem).8bpp \
                   $(GFX_DIR)/$(d)/$(stem).gbapal))
@@ -433,6 +436,10 @@ $(STAMP_DIR)/format_scenes.stamp: tools/format_scenes.py tools/gxda/scenes.py to
 	python3 tools/format_scenes.py
 	@touch $@
 
+$(ICON_SETS_S): tools/format_icon_sets.py tools/export_icons.py $(DATA_DIR)/icon_sets.jsonc $(ICON_BINS)
+	@mkdir -p $(@D)
+	python3 tools/format_icon_sets.py
+
 # Dialogue fonts: code list JSON + glyph-sheet PNGs (tools/export_font.py).
 FONT_S := $(GENERATED_ASM_DIR)/font.S
 FONT_SRC := $(DATA_DIR)/font_codes.json $(PNG_DIR)/font/font10.png $(PNG_DIR)/font/font12.png
@@ -454,7 +461,7 @@ $(ROM_FILLER): tools/gen_filler.py
 	@mkdir -p $(@D)
 	python3 $< $@
 
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(STAMP_DIR)/format_scenes.stamp $(LINKER_SCRIPT)
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(ICON_SETS_S) $(STAMP_DIR)/format_scenes.stamp $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(GFX_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
 	$(OBJCOPY) -O binary tmp/temp.elf $@

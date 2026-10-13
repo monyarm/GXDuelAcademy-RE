@@ -230,12 +230,12 @@
     lsr	r3, r4, #29
     sub	r3, #1
     lsl	r3, r3, #7
-    ldr	r5, =0x090BC138
+    ldr	r5, =icon_attribute_small_light
     add	r3, r3, r5
     lsr	r4, r4, #29
     sub	r4, #1
     lsl	r4, r4, #5
-    ldr	r5, =0x090BC538
+    ldr	r5, =icon_attribute_small_light_pal
     add	r4, r4, r5
     str	r4, [sp, #0]
     bl	F_080021CC

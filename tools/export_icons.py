@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Extract monster-type icon graphics from original.gba into
-src/png/icons/ (gitignored): one PNG per icon plus a .bitcorr mask
+src/png/icons/type/ (gitignored): one PNG per icon plus a .bitcorr mask
 (MSB of every palette byte, replayed by tools/pngtobin after a PNG
 round-trip).  All outputs are ROM-derived; nothing is authored.
 
 ROM layout (pinned against main.S and the former committed assets):
   0x10BCB38  icon tiles,   20 entries x 128 bytes (16x16 4bpp)
   0x10BD538  icon palettes, 20 entries x 32 bytes (16 colors)
+Further icon sets of the same format (attribute icons) are listed in
+src/data/icon_sets.jsonc and go to src/png/icons/<set>/<name>.png.
 Both arrays use the same order as main.S / types.json.
 
 The PNGs are the stored artifact; assembler-ready raw bins (.4bpp +
@@ -17,12 +19,13 @@ and compares byte-for-byte against src/png/icons/.
 """
 
 import os
+import shutil
 import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import paths, rom, types  # noqa: E402
+from gxda import jsonc, paths, rom, types  # noqa: E402
 
 # Icon keys and order come from the type registry (races array) — the
 # same registry that names the icons in generated assembly and defines
@@ -40,14 +43,38 @@ BPP = '4'
 BINTOPNG = os.path.join(paths.ROOT, 'tools', 'bintopng')
 
 
+ICON_SETS_JSON = os.path.join(paths.DATA_DIR, 'icon_sets.jsonc')
+
+
+def icon_sets() -> dict:
+    """set -> [(name, tile offset, palette offset)] from icon_sets.jsonc;
+    the icon count is derived from the tile/palette layout."""
+    out = {}
+    for name, d in jsonc.load_jsonc(ICON_SETS_JSON).items():
+        t, p = int(d['tiles'], 16), int(d['palettes'], 16)
+        n = (p - t) // TILE_SIZE
+        assert n == len(d['names']), f'{ICON_SETS_JSON}: {name} has {n} icons, {len(d["names"])} names'
+        out[name] = [(k, t + i * TILE_SIZE, p + i * PAL_SIZE) for i, k in enumerate(d['names'])]
+    return out
+
+
+def all_icons() -> list:
+    """(key, tile offset, palette offset); set icons keyed '<set>/<name>'."""
+    out = [(f'type/{k}', TILE_BASE + i * TILE_SIZE, PAL_BASE + i * PAL_SIZE) for i, k in enumerate(ICON_KEYS)]
+    for s, icons in icon_sets().items():
+        out += [(f'{s}/{k}', t, p) for k, t, p in icons]
+    return out
+
+
 def _icon_dir():
     return os.path.join(paths.PNG_DIR, 'icons')
 
 
-def _render(key: str, out_dir: str) -> None:
+def _render(key: str, tile_off: int, pal_off: int, out_dir: str) -> None:
     """Render one icon's PNG + bitcorr into out_dir via tools/bintopng."""
-    tiles = rom.read(TILE_BASE + ICON_KEYS.index(key) * TILE_SIZE, TILE_SIZE)
-    pal = rom.read(PAL_BASE + ICON_KEYS.index(key) * PAL_SIZE, PAL_SIZE)
+    tiles = rom.read(tile_off, TILE_SIZE)
+    pal = rom.read(pal_off, PAL_SIZE)
+    os.makedirs(os.path.dirname(os.path.join(out_dir, key)), exist_ok=True)
     bin_path = os.path.join(out_dir, f'{key}.bin')
     pal_path = os.path.join(out_dir, f'{key}.gbapal')
     with open(bin_path, 'wb') as f:
@@ -70,25 +97,23 @@ def _assets(key: str, out_dir: str) -> tuple[str, str]:
 def extract(out_dir: str | None = None, force: bool = False) -> None:
     out_dir = out_dir or _icon_dir()
     os.makedirs(out_dir, exist_ok=True)
-    for key in ICON_KEYS:
+    for key, t, p in all_icons():
         png, corr = _assets(key, out_dir)
         if not force and os.path.exists(png) and os.path.exists(corr):
             continue
-        _render(key, out_dir)
+        _render(key, t, p, out_dir)
 
 
 def verify() -> int:
     """Re-render every icon into a scratch dir and compare byte-for-byte."""
     scratch = os.path.join(paths.ROOT, 'tmp', 'verify_icons')
-    if os.path.exists(scratch):
-        for name in os.listdir(scratch):
-            os.unlink(os.path.join(scratch, name))
+    shutil.rmtree(scratch, ignore_errors=True)
     extract(scratch, force=True)
 
     bad = []
-    for key in ICON_KEYS:
+    for key, _, _ in all_icons():
         for path in _assets(key, _icon_dir()):
-            name = os.path.basename(path)
+            name = os.path.relpath(path, _icon_dir())
             fresh = os.path.join(scratch, name)
             if not os.path.exists(path):
                 bad.append(f'{name}: missing')
@@ -97,7 +122,7 @@ def verify() -> int:
     if bad:
         print('\n'.join(bad))
         return 1
-    print(f'verified: all {len(ICON_KEYS)} icon png/bitcorr pairs match ROM')
+    print(f'verified: all {len(all_icons())} icon png/bitcorr pairs match ROM')
     return 0
 
 
@@ -108,7 +133,7 @@ def main() -> int:
         return verify()
 
     extract(force='--force' in args)
-    print(f'Extracted {len(ICON_KEYS)} icon png/bitcorr pairs '
+    print(f'Extracted {len(all_icons())} icon png/bitcorr pairs '
           f'-> {_icon_dir()}')
     return 0
 

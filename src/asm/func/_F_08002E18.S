@@ -64,13 +64,13 @@
     mov	r4, r8
     sub	r4, #1
     lsl	r1, r4, #5
-    ldr	r2, =0x090BC538
+    ldr	r2, =icon_attribute_small_light_pal
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06017C40
     lsl	r4, r4, #7
-    ldr	r1, =0x090BC138
+    ldr	r1, =icon_attribute_small_light
     add	r4, r4, r1
     add	r1, r4, #0
     movs	r2, #128
@@ -118,11 +118,11 @@
     add	r0, r5, #0
     bl	F_08002AB8
     ldr	r0, =0x050002E0
-    ldr	r1, =0x090BC618
+    ldr	r1, =icon_attribute_small_trap_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06017C40
-    ldr	r1, =0x090BC4B8
+    ldr	r1, =icon_attribute_small_trap
     b	.L_skip_11
     .ltorg
 .L_skip_10:
@@ -142,11 +142,11 @@
     add	r0, r5, #0
     bl	F_08002AB8
     ldr	r0, =0x050002E0
-    ldr	r1, =0x090BC5F8
+    ldr	r1, =icon_attribute_small_spell_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06017C40
-    ldr	r1, =0x090BC438
+    ldr	r1, =icon_attribute_small_spell
 .L_skip_11:
     movs	r2, #128
     bl	LoadDataInWordChuncks

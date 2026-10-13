@@ -225,16 +225,16 @@
     lsr	r0, r0, #29
     sub	r0, #2
     lsl	r0, r0, #5
-    ldr	r1, =0x090BCA38
+    ldr	r1, =icon_attribute_large_light_pal
     add	r1, r0, r1
     b	.L_skip_4
     .ltorg
 .L_skip_3:
-    ldr	r1, =0x090BCB18
+    ldr	r1, =icon_attribute_large_trap_pal
     b	.L_skip_4
     .ltorg
 .L_skip_2:
-    ldr	r1, =0x090BCAF8
+    ldr	r1, =icon_attribute_large_spell_pal
 .L_skip_4:
     ldr	r0, =0x050003C0
     movs	r2, #32
@@ -270,16 +270,16 @@
     lsr	r0, r0, #29
     sub	r0, #2
     lsl	r0, r0, #7
-    ldr	r1, =0x090BC638
+    ldr	r1, =icon_attribute_large_light
     add	r1, r0, r1
     b	.L_skip_7
     .ltorg
 .L_skip_6:
-    ldr	r1, =0x090BC9B8
+    ldr	r1, =icon_attribute_large_trap
     b	.L_skip_7
     .ltorg
 .L_skip_5:
-    ldr	r1, =0x090BC938
+    ldr	r1, =icon_attribute_large_spell
 .L_skip_7:
     ldr	r0, =0x06016900
     movs	r2, #2

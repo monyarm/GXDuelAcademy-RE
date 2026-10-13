@@ -517,7 +517,7 @@
     add	r1, r4, r2
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #5
-    ldr	r2, =0x090BCA38
+    ldr	r2, =icon_attribute_large_light_pal
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks

@@ -1,0 +1,14 @@
+{
+  // 16x16 4bpp icon sets (2x2 tiles, 128 bytes each) with one 16-color
+  // palette per icon.  "tiles"/"palettes" are file offsets; the icon count
+  // is (palettes - tiles) / 128 and must match "names" (ROM order).
+  // Exported to src/png/icons/<set>/<name>.png by tools/export_icons.py.
+  "attribute_small": {
+    "tiles": "0x10BC138", "palettes": "0x10BC538",
+    "names": ["light", "dark", "water", "fire", "earth", "wind", "spell", "trap"]
+  },
+  "attribute_large": {
+    "tiles": "0x10BC638", "palettes": "0x10BCA38",
+    "names": ["light", "dark", "water", "fire", "earth", "wind", "spell", "trap"]
+  }
+}

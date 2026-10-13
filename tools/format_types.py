@@ -43,12 +43,12 @@ def emit_icons(t) -> str:
     w.raw('icon_sprites:')
     for r in t.icon_races():
         sym = r['key'].replace('-', '_')
-        w.raw(f'{sym}_icon:'.ljust(28) + f'.incbin "icons/{r["icon"]}.4bpp"')
+        w.raw(f'{sym}_icon:'.ljust(28) + f'.incbin "icons/type/{r["icon"]}.4bpp"')
     w.raw('icon_palettes:')
     for r in t.icon_races():
         sym = r['key'].replace('-', '_')
         w.raw(f'{sym}_icon_palette:'.ljust(28)
-              + f'.incbin "icons/{r["icon"]}.gbapal"')
+              + f'.incbin "icons/type/{r["icon"]}.gbapal"')
     return w.text()
 
 

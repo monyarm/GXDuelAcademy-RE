@@ -286,7 +286,7 @@
     ldr	r0, =0x05000380
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #5
-    ldr	r2, =0x090BCA38
+    ldr	r2, =icon_attribute_large_light_pal
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -294,7 +294,7 @@
     .ltorg
 .L_skip_10:
     ldr	r0, =0x05000380
-    ldr	r1, =0x090BCA38
+    ldr	r1, =icon_attribute_large_light_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
 .L_skip_11:
@@ -320,7 +320,7 @@
     lsl	r4, r4, #5
     ldr	r2, =0x06010000
     add	r4, r4, r2
-    ldr	r1, =0x090BC638
+    ldr	r1, =icon_attribute_large_light
     add	r1, r8
     add	r0, r4, #0
     movs	r2, #2

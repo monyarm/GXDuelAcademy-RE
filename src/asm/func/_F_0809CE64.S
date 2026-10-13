@@ -387,7 +387,7 @@
     lsr	r1, r1, #29
     sub	r1, #1
     lsl	r1, r1, #7
-    ldr	r2, =0x090BC138
+    ldr	r2, =icon_attribute_small_light
     add	r1, r1, r2
     movs	r2, #2
     movs	r3, #2
@@ -400,7 +400,7 @@
     lsr	r1, r1, #29
     sub	r1, #1
     lsl	r1, r1, #5
-    ldr	r2, =0x090BC538
+    ldr	r2, =icon_attribute_small_light_pal
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -448,7 +448,7 @@
     add	r0, #80
     lsl	r0, r0, #5
     add	r0, r0, r4
-    ldr	r1, =0x090BC438
+    ldr	r1, =icon_attribute_small_spell
     movs	r2, #2
     movs	r3, #2
     bl	F_080E3D74
@@ -456,7 +456,7 @@
     add	r0, #48
     lsl	r0, r0, #1
     add	r0, r0, r5
-    ldr	r1, =0x090BC5F8
+    ldr	r1, =icon_attribute_small_spell_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     cmp	r6, #0
@@ -511,7 +511,7 @@
     lsl	r0, r0, #5
 .L_loop_6:
     add	r0, r0, r4
-    ldr	r1, =0x090BC4B8
+    ldr	r1, =icon_attribute_small_trap
     movs	r2, #2
     movs	r3, #2
     bl	F_080E3D74
@@ -519,7 +519,7 @@
     add	r0, #48
     lsl	r0, r0, #1
     add	r0, r0, r5
-    ldr	r1, =0x090BC618
+    ldr	r1, =icon_attribute_small_trap_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     cmp	r6, #0
