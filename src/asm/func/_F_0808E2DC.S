@@ -24,16 +24,16 @@
     b	.L_skip_2
 .L_skip_5:
     ldr	r0, =0x05000340
-    ldr	r1, =0x0913E250
+    ldr	r1, =ui_duel_text_round_pal_0
     movs	r2, #192
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06014000
-    ldr	r1, =0x0913E310
+    ldr	r1, =ui_duel_text_round
     movs	r2, #16
     movs	r3, #12
     bl	F_080E3D74
     ldr	r4, =0x020281AC
-    ldr	r1, =0x0913FB10
+    ldr	r1, =ui_duel_text_round_layout
     ldr	r2, =0x0200000A
     add	r0, r4, #0
     movs	r3, #1

@@ -62,7 +62,7 @@
     cmp	r3, #0
     beq	.L_skip
     ldr	r0, =0x05000200
-    ldr	r4, =ui_number_glyphs_pal_0
+    ldr	r4, =ui_number_glyphs_pal_token
     add	r1, r4, #0
     movs	r2, #64
     bl	LoadDataInWordChuncks

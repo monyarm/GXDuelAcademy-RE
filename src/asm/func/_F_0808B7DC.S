@@ -69,7 +69,7 @@
     ldr	r0, =0x05000008
     strh	r7, [r0, #0]
     ldr	r0, =0x05000220
-    ldr	r1, =ui_number_glyphs_pal_0
+    ldr	r1, =ui_number_glyphs_pal_token
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06004020
@@ -78,7 +78,7 @@
     lsl	r2, r2, #4
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010040
-    ldr	r1, =0x09144614
+    ldr	r1, =ui_scroll_arrows
     movs	r2, #2
     movs	r3, #1
     bl	F_080E3D74
@@ -158,7 +158,7 @@
     strh	r0, [r5, #2]
 .L_skip_5:
     ldr	r4, =0x02028218
-    ldr	r1, =0x09144654
+    ldr	r1, =ui_scroll_arrows_layout
     ldr	r2, =0x00020001
     add	r0, r4, #0
     movs	r3, #1

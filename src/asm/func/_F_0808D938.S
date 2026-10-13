@@ -15,23 +15,23 @@
     .ltorg
 .L_skip:
     ldr	r0, =0x05000340
-    ldr	r1, =0x09132D08
+    ldr	r1, =ui_duel_text_direct_attack_pal_0
     movs	r2, #192
     bl	LoadDataInWordChuncks
-    ldr	r1, =0x09132DC8
+    ldr	r1, =ui_duel_text_direct_attack
     cmp	r4, #0
     beq	.L_skip_3
-    ldr	r1, =0x091355D8
+    ldr	r1, =ui_duel_text_direct_attack_2
 .L_skip_3:
     ldr	r0, =0x06014000
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
     ldr	r4, =0x020281AC
-    ldr	r1, =0x09134DC8
+    ldr	r1, =ui_duel_text_direct_attack_layout
     cmp	r6, #0
     beq	.L_skip_4
-    ldr	r1, =0x091375D8
+    ldr	r1, =ui_duel_text_direct_attack_2_layout
 .L_skip_4:
     ldr	r2, =0x0200000A
     add	r0, r4, #0

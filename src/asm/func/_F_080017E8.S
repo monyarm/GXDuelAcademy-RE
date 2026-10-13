@@ -35,7 +35,7 @@
     mul	r0, r4
     add	r0, #12
     add	r7, r5, r0
-    ldr	r1, =0x08799A08
+    ldr	r1, =dialog_sprite_layouts_table
     ldrh	r6, [r7, #0]
     lsl	r0, r6, #2
     add	r0, r0, r1

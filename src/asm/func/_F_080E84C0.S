@@ -231,7 +231,7 @@
     ldr	r4, =0x0202B0DC
     add	r4, r6, r4
     add	r0, r4, #0
-    ldr	r1, =0x0973BA4C
+    ldr	r1, =ui_title_menu_buttons_layout
     movs	r2, #128
     lsl	r2, r2, #18
     movs	r3, #1

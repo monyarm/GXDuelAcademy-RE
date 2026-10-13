@@ -1,13 +1,15 @@
 {
   // Scene root tables: a pointer table in the ROM listing scenes or
   // animations.  "root" = file offset of the table; "names" = one name per
-  // slot, in table order (entry stems are <table>_<name>).  The table
+  // slot, in table order (entry stems are scenes/<table>_<name>, or
+  // <dir>/<name> with "dir"; labels scene_<table>_<name>).  The table
   // length is checked against the ROM.  tools/format_scenes.py generates
   // scenes/<table>.S (the entries, contiguous, in ROM order) and
   // scenes/<table>_table.S (the pointer table).
   "card_rotation": {
     // random card rotation animation (picked by _F_080DA6AC); names = card shown
     "root": "0x17F3A1C",
+    "dir": "card_rotation",
     "names": [
       "Blue-Eyes White Dragon",
       "Exodia the Forbidden One",
@@ -54,6 +56,7 @@
   "card_list_background": {
     // duel-screen card list backgrounds (loaded around 0x08085E3C)
     "root": "0x12515F4",
-    "names": ["1", "2", "3", "Fusion", "Ritual", "Bottomless Trap Hole", "7", "8"]
+    "dir": "ui/card_list_background",
+    "names": ["1", "2", "Graveyard", "Fusion", "Ritual", "Bottomless Trap Hole", "7", "8"]
   }
 }

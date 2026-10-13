@@ -34,11 +34,11 @@
     .word .L_case_7
 .L_case:
     ldr	r0, =0x05000340
-    ldr	r1, =0x091E0FE4
+    ldr	r1, =fx_fire_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06014000
-    ldr	r1, =0x091E07E4
+    ldr	r1, =fx_fire
     movs	r2, #16
     movs	r3, #4
     bl	F_080E3D74
@@ -48,7 +48,7 @@
     ldr	r7, =0x0202B4D8
     add	r4, r6, r7
     add	r0, r4, #0
-    ldr	r1, =0x091E1004
+    ldr	r1, =fx_fire_layout
     ldr	r2, =0x0200000A
     movs	r3, #1
     bl	F_080E4618

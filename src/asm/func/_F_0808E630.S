@@ -57,17 +57,17 @@
     orr	r0, r3
     strh	r0, [r7, #4]
     ldr	r0, =0x06014000
-    ldr	r1, =0x09118510
+    ldr	r1, =ui_coin
     movs	r2, #16
     movs	r3, #10
     bl	F_080E3D74
     ldr	r0, =0x050002E0
-    ldr	r1, =0x09119910
+    ldr	r1, =ui_coin_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     add	r4, r7, #0
     add	r4, #76
-    ldr	r1, =0x09119930
+    ldr	r1, =ui_coin_layout
     ldr	r2, =0x02000007
     add	r0, r4, #0
     movs	r3, #1

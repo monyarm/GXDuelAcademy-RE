@@ -87,14 +87,14 @@
     bne	.L_skip_3
 .L_skip_6:
     ldr	r0, =0x06014000
-    ldr	r1, =0x09276C28
+    ldr	r1, =sprites_field_cards_a_tiles_table
     ldr	r1, [r1, #4]
     movs	r2, #16
     movs	r3, #10
     bl	F_080E3D74
     ldr	r0, =0x020281AC
     mov	r8, r0
-    ldr	r0, =0x092765B0
+    ldr	r0, =sprites_field_cards_a_layouts_table
     ldr	r6, [r0, #4]
     add	r0, r7, #0
     bl	F_08091FCC

@@ -9,14 +9,15 @@ toolchain).
 Subcommands:
   info                    print the block table
   blocks DIR              split all blocks to DIR as .bin files
-  midi [DIR]              export all songs as .mid (default src/audio/midi)
-  samples [DIR]           export sample banks as .wav
-  instruments [DIR]       export sfx_instr blocks as .wav
-  direct [DIR]            export the pre-archive PCM bank (default src/audio/direct)
-  sfz [DIR]               build SFZ soundfont (all blocks as instruments)
-  sf2 PATH                build SF2 soundfont (FluidSynth compatible)
-  import midi DIR         import songs from .mid files (with SysEx or sidecar .json)
-  import samples DIR      import sample banks and instruments from .wav files
+  samples [DIR]           every sample of both banks as .wav at its real rate
+                          (default src/audio/samples: arc_NNN.wav, dir_NN.wav)
+  direct [DIR]            export the pre-archive PCM bank (default src/audio/direct;
+                          the build reads these)
+  sf2 [PATH]              SoundFont of both sample banks + the PSG voices
+                          (default src/audio/gxda.sf2)
+  midi [DIR]              every song as a MIDI file for that SoundFont
+                          (default src/audio/music/song_NN.mid)
+The sample/song formats are in RE/research/sound_engine.md (tools/gxda/music.py).
 """
 
 import os
@@ -25,7 +26,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from gxda import paths  # noqa: E402
-from gxda import sound  # noqa: E402
+from gxda import music, sound  # noqa: E402
 
 DEFAULT_OUT = os.path.join(paths.ROOT, 'src', 'audio')
 
@@ -43,47 +44,36 @@ def main(argv):
     elif cmd == 'blocks':
         d = rest[0] if rest else os.path.join(out, 'blocks')
         print(f'blocks -> {sa.extract_blocks(d)}')
-    elif cmd == 'midi':
-        d = rest[0] if rest else os.path.join(out, 'midi')
-        exported = sa.export_all_midis(d)
-        print(f'{len(exported)} songs -> {d}')
     elif cmd == 'samples':
         d = rest[0] if rest else os.path.join(out, 'samples')
-        exported = sa.export_all_samples(d)
-        print(f'{len(exported)} sample banks -> {d}')
-    elif cmd == 'instruments':
-        d = rest[0] if rest else os.path.join(out, 'instruments')
-        exported = sa.export_all_instruments(d)
-        print(f'{len(exported)} instruments -> {d}')
+        os.makedirs(d, exist_ok=True)
+        n = 0
+        for tag, table in (('arc', music.ARCHIVE), ('dir', music.DIRECT)):
+            for i, smp in enumerate(music.samples(table)):
+                sound.SoundArchive._write_wav(os.path.join(d, f'{tag}_{i:03d}.wav'), smp['data'], smp['rate'])
+                n += 1
+        print(f'{n} samples -> {d}')
     elif cmd == 'direct':
         d = rest[0] if rest else os.path.join(out, 'direct')
         os.makedirs(d, exist_ok=True)
+        rate = music.samples(music.DIRECT)[0]['rate']
         for i, pcm in enumerate(sound.direct_samples()):
-            sound.SoundArchive._write_wav(os.path.join(d, f'direct_{i:02d}.wav'), pcm, 16000)
+            sound.SoundArchive._write_wav(os.path.join(d, f'direct_{i:02d}.wav'), pcm, rate)
         print(f'{sound.DIRECT_COUNT} direct samples -> {d}')
-    elif cmd == 'sfz':
-        d = rest[0] if rest else os.path.join(out, 'sfz')
-        print(f'sfz -> {sa.build_sfz(d)}')
     elif cmd == 'sf2':
-        p = rest[0] if rest else os.path.join(out, 'ygogxda.sf2')
-        print(f'sf2 -> {sa.build_sf2(p)}')
-    elif cmd == 'import':
-        if not rest:
-            print('usage: export_sound.py import <midi|samples> [DIR]',
-                  file=sys.stderr)
-            return 1
-        subcmd, *rest2 = rest
-        if subcmd == 'midi':
-            d = rest2[0] if rest2 else os.path.join(out, 'midi')
-            imported = sa.import_all_songs_from_midi(d)
-            print(f'{len(imported)} songs imported from {d}')
-        elif subcmd == 'samples':
-            d = rest2[0] if rest2 else os.path.join(out, 'samples')
-            imported = sa.import_all_samples_from_wav(d)
-            print(f'{len(imported)} samples imported from {d}')
-        else:
-            print(f'unknown import subcommand: {subcmd}', file=sys.stderr)
-            return 1
+        p = rest[0] if rest else os.path.join(out, 'gxda.sf2')
+        keys, waves = music.used_psg(len(music.samples(music.ARCHIVE)))
+        with open(p, 'wb') as f:
+            f.write(music.soundfont(keys, waves))
+        print(f'sf2 -> {p}')
+    elif cmd == 'midi':
+        d = rest[0] if rest else os.path.join(out, 'music')
+        os.makedirs(d, exist_ok=True)
+        n_arc = len(music.samples(music.ARCHIVE))
+        for n in range(music.song_count()):
+            with open(os.path.join(d, f'song_{n:02d}.mid'), 'wb') as f:
+                f.write(music.song_midi(n, n_arc)[0])
+        print(f'{music.song_count()} songs -> {d}')
     else:
         print(f'unknown command: {cmd}', file=sys.stderr)
         print(__doc__)

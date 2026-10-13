@@ -43,7 +43,7 @@
     b	.L_skip_4
 .L_skip_3:
     ldr	r0, =0x05000340
-    ldr	r1, =0x0912B2B0
+    ldr	r1, =ui_duel_text_surrender_pal_0
     movs	r2, #192
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06014000

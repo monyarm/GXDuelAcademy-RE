@@ -1,0 +1,91 @@
+# Sound engine
+
+Findings from the game code (file offsets; bus = +0x08000000). These
+replace parts of the yugiohgx-da interpretation that `tools/gxda/sound.py`
+was ported from.
+
+## Samples
+
+`SoundNoteInit(channel, id, ?, note)` picks a sample by a 16-bit id: the
+low 12 bits index a pointer table chosen by the flag bits:
+
+| id flags | table |
+| --- | --- |
+| bit 15 and bit 13 clear | sound archive `0x1EE230` (172 samples) |
+| bit 15 set, bit 13 clear | pre-archive bank `0xF2D50` (37 samples, `src/audio/direct/`) |
+| bit 13 set | RAM table at `[0x03000B48 + 32]` |
+
+Bit 14 plays the sample backwards (start at the end).
+
+Every entry is a sample, header `{u32 rate, u32 length, s32 loop}` then
+8-bit signed PCM at +12 (if length bit 31 is set the data starts at +76).
+`loop < 0` means no loop. **The archive is not songs/SFX/instruments**: the
+"type_id" the old parser keyed block types on is the rate field.
+
+`rate` is 4096 x sample rate / 21024: playback step = rate x tune[mixer] x
+note[n] >> 24, with `tune` = `0x5EF640` {4096, 4742, 5461, 6436, 8192}
+(mixer at 21024 / 18157 / 15768 / 13379 / 10512 Hz; the tune index is the
+byte at `0x03000B48 + 0x38A`) and `note` = `0x5ECCCC`, 1536 u16 entries,
+4096 x 2^(n / 384): 32 steps per semitone, 4 octaves. Rates come out as
+round sample rates (`0x800` = 10512 Hz for the direct bank; `0xC2D` 16000,
+`0xB6A` 15000, `0xAA7` 14000, `0xF38` 20000, `0x85F` 11000, `0x79C` 10000,
+`0x9E4` 13000 Hz), and note index 0 plays a sample at its recorded rate.
+
+## Songs
+
+`_F_080F0BEC` starts song n from the table at `0x191970`: 46 records of 36
+bytes = u32 data base (two u16 halves), then 16 u16 track offsets from the
+base (unused tracks share one offset). `F_080F0D5C` requests a song and sets
+the tempo to 256 (1 delay unit = 1 frame).
+
+`_F_080EFA64` runs the 16 tracks once a frame. Tracks 0-3 drive the GB
+PSG (square 1, square 2, wave, noise; output structs at sp+8 + 12t, written
+to `0x04000062`...`0x0400007C`), tracks 4-15 play PCM through
+`F_080F15E4` -> `SoundNoteInit`. Eight SFX slots (F_080EF2FC) take over
+tracks 0-3 and 15-12 while they play.
+
+A track starts with a **delay**, then repeats `command [params] delay`.
+The delay is a byte < 0xE0, or 0xE0-0xEF + 1 byte (12-bit), or 0xF0-0xFF +
+2 bytes (16-bit), scaled by the tempo at `0x03000B48 + 0x376`
+(frames = tempo x delay >> 8 with an 8-bit carry). Delay 0 runs the next
+command in the same frame.
+
+| byte | params | meaning |
+| --- | --- | --- |
+| 00-7F | - | PSG length/duty byte = byte - 4 |
+| 80-8F | - | PSG duty byte = (byte & 63) << 6 |
+| 90-9F | lo, hi, n | replay n events from track position hi:lo (which points at a delay), then return; the 9X's own delay is played after the last one. Low nibble != 15 also sets the duty byte to nibble - 4 |
+| A0-AF | [v], id | note on: volume v in the low 3 bits (bit 3: a byte follows); sample id (>= 0xF0: 12-bit with the next byte). PSG tracks: square duty byte / wave shape |
+| B0-BF | [v], id, s8 | as A0, pitch offset s8 semitones from the sample's rate |
+| C0-CF | [v] | PCM: volume change; PSG: retrigger |
+| D0-DF | [v], n | PSG square/wave: pitch = semitone n above C2 (x32); noise: setting n (table `0x5E70C0`); PCM: volume change (pitch kept) |
+| E0-EF | - | note off |
+| F0 | p | pan: <= 63 one side at p/63, else the other at (127-p)/63 |
+| F1 | p | vibrato depth (LFO table `0x5EF30C`) |
+| F2 | p / 1xxx | detune in 1/32 semitones: p - 64, or 12-bit - 0x400 |
+| F3 | (2 bytes on PCM tracks) | loop point: the track restarts here when the song loops |
+| F4 / F5 | p | volume envelope speeds |
+| F6 | p | instrument-table slot (unused by the songs) |
+| F7 / F8 / F9 | p | channel effects (F_080F1BD4 / F_080F1C70 / F_080F1C14) |
+| FA | s8 | flag |
+| FB | p | song volume (`0x03000B48 + 0x39E`, 128 = full) |
+| FC | - | no-op |
+| FD | - | end of track |
+| FE | - | end of track, restarts with the song loop |
+| FF | 00 / nn | end of song / loop all tracks to their F3 points |
+
+Pitch: PCM note index into `0x5ECCCC` (signed, -1536..1535); PSG index
+into `0x5ED8CC` (GB frequency register | 0x8000; index 0 = register 44 =
+C2). The wave channel picks a 16-byte waveform from `0x5E66C0` (or
+`0xF2710` for shape ids >= 0x80) by shape x 16 + volume. PCM volume:
+table `0x5E70CC[v][side] = v x side / 63` (linear).
+
+## Export (tools/gxda/music.py)
+
+`export_sound.py sf2` / `midi`: one MIDI channel per track (noise on the
+drum channel with a noise kit, key = noise setting), PCM program = sample
+id (bank = id / 128), PSG square/wave programs in bank 3, root key 60 =
+a sample's recorded rate, detune as pitch bend (range 12), one pass with
+`loopStart`/`loopEnd` markers. Not exported: vibrato, volume envelopes,
+channel effects, which side F0 pans to (assumed MIDI-like), the PSG/PCM
+mixing ratio, and the SFX sequences.

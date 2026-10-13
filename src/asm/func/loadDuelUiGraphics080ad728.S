@@ -44,7 +44,7 @@ LoadDuelUiGraphics080ad728:
     bl	F_080E3D74
 .L_loop:
     ldr	r0, =0x05000260
-    ldr	r1, =0x0945C318
+    ldr	r1, =ui_ui_elements_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06016300

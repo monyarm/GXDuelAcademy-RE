@@ -40,19 +40,19 @@
     orr	r0, r2
     strh	r0, [r7, #4]
     ldr	r0, =0x06014000
-    ldr	r1, =0x09115D88
+    ldr	r1, =ui_dice
     movs	r2, #16
     movs	r3, #11
     bl	F_080E3D74
     ldr	r0, =0x050002E0
     lsl	r1, r4, #5
-    ldr	r2, =0x09117388
+    ldr	r2, =ui_dice_pal
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
     add	r5, r7, #0
     add	r5, #76
-    ldr	r6, =0x09117408
+    ldr	r6, =ui_dice_layout
     ldr	r0, =0x02000007
     mov	r8, r0
     add	r0, r5, #0

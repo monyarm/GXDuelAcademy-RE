@@ -85,7 +85,7 @@ def extract(out_root: str | None = None, force: bool = False) -> None:
         os.makedirs(out_dir, exist_ok=True)
         for index, name in enumerate(_names(cards)):
             png, corr = _assets(name, out_dir)
-            if not force and os.path.exists(png) and os.path.exists(corr):
+            if not force and os.path.exists(png):
                 continue
             _render(index, name, out_dir, subdir)
 
@@ -104,9 +104,9 @@ def verify() -> int:
             for path in _assets(name, _card_dir(subdir)):
                 base = os.path.basename(path)
                 fresh = os.path.join(scratch, subdir, base)
-                if not os.path.exists(path):
-                    bad.append(f'{subdir}/{base}: missing')
-                elif open(path, 'rb').read() != open(fresh, 'rb').read():
+                if os.path.exists(path) != os.path.exists(fresh):   # no .bitcorr when nothing to correct
+                    bad.append(f'{subdir}/{base}: ' + ('missing' if os.path.exists(fresh) else 'unexpected'))
+                elif os.path.exists(path) and open(path, 'rb').read() != open(fresh, 'rb').read():
                     bad.append(f'{subdir}/{base}: differs')
     if bad:
         print('\n'.join(bad))

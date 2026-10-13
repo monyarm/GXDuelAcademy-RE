@@ -12,7 +12,7 @@
     orr	r4, r0
     lsr	r4, r4, #31
     ldr	r0, =0x05000340
-    ldr	r1, =0x0911AA0C
+    ldr	r1, =ui_duel_text_phases_pal_0
     movs	r2, #128
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0911AA8C

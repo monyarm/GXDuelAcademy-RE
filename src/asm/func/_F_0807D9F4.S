@@ -30,7 +30,7 @@
     movs	r3, #0
     bl	F_08009FE4
     ldr	r0, =0x06015000
-    ldr	r1, =0x09287374
+    ldr	r1, =sprites_field_cards_b_tiles_table
     movs	r4, #22
     sub	r4, r4, r5
     lsl	r4, r4, #2
@@ -44,7 +44,7 @@
     movs	r2, #16
     bl	F_080E3D74
     ldr	r5, =0x020281AC
-    ldr	r0, =0x092845A0
+    ldr	r0, =sprites_field_cards_b_layouts_table
     add	r4, r4, r0
     ldr	r1, [r4, #0]
     ldr	r2, =0x02800001

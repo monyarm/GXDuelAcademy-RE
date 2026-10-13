@@ -5,12 +5,12 @@
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     ldr	r0, =0x06014000
-    ldr	r1, =0x09119FCC
+    ldr	r1, =fx_sparkle
     movs	r2, #16
     movs	r3, #4
     bl	F_080E3D74
     ldr	r5, =0x020281AC
-    ldr	r1, =0x0911A7CC
+    ldr	r1, =fx_sparkle_layout
     ldr	r2, =BaseMemoryAddr+1
     add	r0, r5, #0
     movs	r3, #1

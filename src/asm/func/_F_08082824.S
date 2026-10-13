@@ -101,28 +101,28 @@
     cmp	r4, #3
     ble	.L_loop_2
     ldr	r0, =0x06010400
-    ldr	r1, =0x091EDF58
+    ldr	r1, =fx_spiral
     movs	r2, #16
     movs	r3, #6
     bl	F_080E3D74
     ldr	r0, =0x06010600
-    ldr	r1, =0x091F0974
+    ldr	r1, =fx_wipe_mask
     movs	r2, #16
     movs	r3, #13
     bl	F_080E3D74
     ldr	r0, =0x05000200
-    ldr	r1, =0x091F249C
+    ldr	r1, =fx_spiral_pal_0
     movs	r2, #64
     bl	LoadDataInWordChuncks
     ldr	r4, =0x0202B4D8
-    ldr	r1, =0x091EEB58
+    ldr	r1, =fx_spiral_layout
     movs	r2, #128
     lsl	r2, r2, #14
     add	r0, r4, #0
     movs	r3, #1
     bl	F_080E4618
     add	r4, #20
-    ldr	r1, =0x091F2374
+    ldr	r1, =fx_wipe_mask_layout
     ldr	r2, =0x00300001
     add	r0, r4, #0
     movs	r3, #1

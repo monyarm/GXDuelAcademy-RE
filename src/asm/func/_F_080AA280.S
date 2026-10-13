@@ -28,7 +28,7 @@
     ldr	r4, [r0, #0]
     add	r6, r1, #0
     add	r2, #1
-    ldr	r7, =0x0945155C
+    ldr	r7, =ui_menu_tabs
     movs	r1, #19
 .L_loop_2:
     movs	r3, #29
@@ -71,11 +71,11 @@
     movs	r3, #16
     bl	F_080E3D74
     ldr	r0, =0x05000200
-    ldr	r1, =0x0945355C
+    ldr	r1, =ui_menu_tabs_pal_0
     movs	r2, #128
     bl	LoadDataInWordChuncks
     ldr	r4, =0x0202B0EC
-    ldr	r1, =0x094535DC
+    ldr	r1, =ui_menu_tabs_layout
     ldr	r2, =0x00200003
     add	r0, r4, #0
     movs	r3, #1

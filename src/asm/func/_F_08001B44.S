@@ -34,7 +34,7 @@
     mov	r1, r8
     cmp	r1, #0
     bne	.L_skip_3
-    ldr	r0, =0x0860BA48
+    ldr	r0, =dialog_sprite_tiles_table
     lsl	r4, r4, #2
     add	r0, r4, r0
     ldr	r1, [r0, #0]
@@ -57,7 +57,7 @@
     lsl	r0, r5, #1
     ldr	r1, =0x05000200
     add	r0, r0, r1
-    ldr	r1, =0x08798018
+    ldr	r1, =dialog_sprite_palettes_table
     add	r4, r4, r1
     ldr	r1, [r4, #0]
     movs	r2, #224
@@ -71,7 +71,7 @@
     lsl	r0, r0, #1
     add	r1, r6, r0
     add	r1, r1, r3
-    ldr	r0, =0x08798018
+    ldr	r0, =dialog_sprite_palettes_table
     add	r0, r5, r0
     ldr	r0, [r0, #0]
     str	r0, [r1, #0]
@@ -105,7 +105,7 @@
     b	.L_return
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x0860BA48
+    ldr	r0, =dialog_sprite_tiles_table
     lsl	r5, r4, #2
     add	r0, r5, r0
     ldr	r1, [r0, #0]

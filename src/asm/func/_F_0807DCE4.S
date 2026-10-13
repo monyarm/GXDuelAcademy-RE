@@ -43,13 +43,13 @@
     lsl	r0, r0, #24
     lsr	r4, r0, #24
     ldr	r0, =0x06014000
-    ldr	r1, =0x09287374
+    ldr	r1, =sprites_field_cards_b_tiles_table
     ldr	r1, [r1, #104]
     movs	r2, #16
     movs	r3, #4
     bl	F_080E3D74
     ldr	r3, =0x020281AC
-    ldr	r0, =0x092845A0
+    ldr	r0, =sprites_field_cards_b_layouts_table
     ldr	r1, [r0, #104]
     cmp	r4, #7
     beq	.L_skip_4

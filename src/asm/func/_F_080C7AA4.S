@@ -124,16 +124,16 @@
     add	r0, r3, #0
     strh	r0, [r6, #0]
     ldr	r0, =0x05000240
-    ldr	r1, =0x09511CD4
+    ldr	r1, =ui_cursor_arrows_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010400
-    ldr	r1, =0x095118D4
+    ldr	r1, =ui_cursor_arrows
     movs	r2, #16
     movs	r3, #2
     bl	F_080E3D74
     ldr	r4, =0x02019D80
-    ldr	r6, =0x09511CF4
+    ldr	r6, =ui_cursor_arrows_layout
     ldr	r5, =0x00200002
     mov	r8, r5
     add	r0, r4, #0

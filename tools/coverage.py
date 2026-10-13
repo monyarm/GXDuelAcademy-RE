@@ -181,37 +181,59 @@ def literal_stats(func_dir=os.path.join(paths.ASM_DIR, 'func')):
             'address_literals': addr_total, 'address_named': addr_named}
 
 
+README_START, README_END = '<!-- coverage:start -->', '<!-- coverage:end -->'
+
+
+def report(rep: dict, lit: dict, limit: int) -> str:
+    rom = rep['rom_size']
+    out = [f'ROM size : {rom} bytes ({rom / 1048576:.2f} MiB)',
+           f'Decoded  : {rep["decoded"]} bytes ({rep["percent_decoded"]:.3f}% of ROM)',
+           f'Incbin\'d : {rep["undecoded"]} bytes ({100 - rep["percent_decoded"]:.3f}% of ROM) across '
+           f'{len(rep["regions"])} contiguous region(s)',
+           f'Literals : {lit["named"]}/{lit["literals"]} named '
+           f'({lit["named"] / max(1, lit["literals"]) * 100:.3f}%) in function pools/tables',
+           f'  address-like: {lit["address_named"]}/{lit["address_literals"]} named '
+           f'({lit["address_named"] / max(1, lit["address_literals"]) * 100:.3f}%)']
+    if limit:
+        out += ['', f'Undecoded regions ({"all" if limit == len(rep["regions"]) else f"top {limit}"}, '
+                'largest first):',
+                f'  {"bus range":<27} {"file range":<27} {"size":>12} {"%rom":>8}']
+        for size, s, e in rep['regions'][:limit]:
+            bus_s, bus_e = s + paths.ROM_BASE, e + paths.ROM_BASE
+            out.append(f'  0x{bus_s:08X}-0x{bus_e:08X} 0x{s:08X}-0x{e:08X} '
+                       f'{size:>10} B {size / rom * 100:>7.2f}%')
+    return '\n'.join(out) + '\n'
+
+
+def update_readme(path: str, text: str) -> None:
+    """Replace the fenced block between the coverage markers of `path`."""
+    doc = open(path).read()
+    a, b = doc.index(README_START) + len(README_START), doc.index(README_END)
+    new = doc[:a] + '\n```text\n' + text + '```\n' + doc[b:]
+    if new != doc:
+        with open(path, 'w') as f:
+            f.write(new)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--all', action='store_true',
                     help='list every undecoded region, not just the top ones')
     ap.add_argument('--top', type=int, default=20)
     ap.add_argument('--json', metavar='PATH', help='also write JSON report')
+    ap.add_argument('--readme', metavar='PATH',
+                    help='also rewrite the block between the coverage markers of PATH '
+                         '(README.md; run by the tools/hooks/pre-commit hook)')
     args = ap.parse_args(argv)
 
     rep = coverage()
-    rom = rep['rom_size']
-    print(f'ROM size : {rom} bytes ({rom / 1048576:.2f} MiB)')
-    print(f'Decoded  : {rep["decoded"]} bytes '
-          f'({rep["percent_decoded"]:.3f}% of ROM)')
-    print(f'Incbin\'d : {rep["undecoded"]} bytes '
-          f'({100 - rep["percent_decoded"]:.3f}% of ROM) across '
-          f'{len(rep["regions"])} contiguous region(s)')
     lit = literal_stats()
     rep['literal_stats'] = lit
-    print(f'Literals : {lit["named"]}/{lit["literals"]} named '
-          f'({lit["named"] / max(1, lit["literals"]) * 100:.3f}%) in function pools/tables')
-    print(f'  address-like: {lit["address_named"]}/{lit["address_literals"]} named '
-          f'({lit["address_named"] / max(1, lit["address_literals"]) * 100:.3f}%)')
     limit = len(rep['regions']) if args.all else min(args.top, len(rep['regions']))
-    if limit:
-        print(f'\nUndecoded regions ({"all" if args.all else f"top {limit}"}, '
-              'largest first):')
-        print(f'  {"bus range":<27} {"file range":<27} {"size":>12} {"%rom":>8}')
-        for size, s, e in rep['regions'][:limit]:
-            bus_s, bus_e = s + paths.ROM_BASE, e + paths.ROM_BASE
-            print(f'  0x{bus_s:08X}-0x{bus_e:08X} 0x{s:08X}-0x{e:08X} '
-                  f'{size:>10} B {size / rom * 100:>7.2f}%')
+    text = report(rep, lit, limit)
+    print(text, end='')
+    if args.readme:
+        update_readme(args.readme, report(rep, lit, min(10, len(rep['regions']))))
     if args.json:
         with open(args.json, 'w') as fh:
             json.dump({**rep, 'regions': [[size, s, e]

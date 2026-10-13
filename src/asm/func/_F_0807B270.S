@@ -54,7 +54,7 @@
     .ltorg
 .L_skip_3:
     ldr	r0, =0x06014000
-    ldr	r1, =0x09276C28
+    ldr	r1, =sprites_field_cards_a_tiles_table
     lsl	r4, r7, #2
     add	r1, r4, r1
     ldr	r1, [r1, #0]
@@ -63,7 +63,7 @@
     bl	F_080E3D74
     add	r3, r5, #0
     add	r3, #76
-    ldr	r0, =0x092765B0
+    ldr	r0, =sprites_field_cards_a_layouts_table
     add	r4, r4, r0
     ldr	r1, [r4, #0]
     ldrh	r4, [r5, #10]

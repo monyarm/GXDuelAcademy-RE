@@ -99,7 +99,7 @@ def extract(out_dir: str | None = None, force: bool = False) -> None:
     os.makedirs(out_dir, exist_ok=True)
     for key, t, p in all_icons():
         png, corr = _assets(key, out_dir)
-        if not force and os.path.exists(png) and os.path.exists(corr):
+        if not force and os.path.exists(png):
             continue
         _render(key, t, p, out_dir)
 
@@ -115,9 +115,9 @@ def verify() -> int:
         for path in _assets(key, _icon_dir()):
             name = os.path.relpath(path, _icon_dir())
             fresh = os.path.join(scratch, name)
-            if not os.path.exists(path):
-                bad.append(f'{name}: missing')
-            elif open(path, 'rb').read() != open(fresh, 'rb').read():
+            if os.path.exists(path) != os.path.exists(fresh):   # no .bitcorr when nothing to correct
+                bad.append(f'{name}: ' + ('missing' if os.path.exists(fresh) else 'unexpected'))
+            elif os.path.exists(path) and open(path, 'rb').read() != open(fresh, 'rb').read():
                 bad.append(f'{name}: differs')
     if bad:
         print('\n'.join(bad))

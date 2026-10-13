@@ -8,8 +8,11 @@ be reached through data tables; raw blobs need a code reference):
     Rendered as the composed screen (map pairs applied) and as the raw
     tile sheet.
   - "raw": any other target in the graphics regions below.  Rendered as
-    4bpp and 8bpp tile sheets with a grey ramp, plus the 4bpp sheet with
-    the nearest following 32-byte block treated as a palette.
+    4bpp and 8bpp tile sheets with a grey ramp and, when a function that
+    loads it also copies a ROM block into palette RAM (0x05000000..), as a
+    4bpp sheet with each such palette.
+The page has filters: kind, has palette, has index (screen map), status,
+and a text search.
 Verdicts go into src/data/gfx_review.jsonc (keyed by file offset); the
 page shows any recorded verdict next to each candidate.
 
@@ -137,6 +140,28 @@ def raw_slices():
     return sorted(out)
 
 
+PAL_DEST = re.compile(r'=0x050[0-3][0-9A-F]{4}\b|movs\s+(r\d+),\s*#160\s*\n\s*lsl\s+\1,\s*\1,\s*#19')
+ROM_LIT = re.compile(r'=0x(0[89][0-9A-F]{6})\b')
+
+
+def function_palettes() -> dict:
+    """function name -> ROM offsets it copies into palette RAM: the first
+    ROM literal within a few lines after a palette-RAM destination."""
+    out = {}
+    for p in glob.glob(os.path.join(paths.ASM_DIR, 'func', '*.S')):
+        text = open(p).read()
+        pals = []
+        for m in PAL_DEST.finditer(text):
+            lit = ROM_LIT.search(text, m.end(), m.end() + 200)
+            if lit:
+                off = int(lit.group(1), 16) - paths.ROM_BASE
+                if off not in pals:
+                    pals.append(off)
+        if pals:
+            out[os.path.basename(p)[:-2]] = pals
+    return out
+
+
 def targets():
     refs = {}
     for p in glob.glob(os.path.join(paths.ASM_DIR, 'func', '*.S')):
@@ -155,6 +180,7 @@ def main() -> int:
     verdicts = jsonc.load_jsonc(REVIEW_JSON) if os.path.exists(REVIEW_JSON) else {}
     slices = raw_slices()
     refs = targets()
+    fpals = function_palettes()
     cards = []
     for off in sorted(refs):
         sl = next(((a, b) for a, b in slices if a <= off < b), None)
@@ -169,30 +195,80 @@ def main() -> int:
                 pal, tiles, pairs, end = sc
                 imgs = [('composed', composed(pal, tiles, pairs)),
                         ('tiles', tile4(tiles, 16, lambda v: rgb(pal[v]) if v < len(pal) else (255, 0, 255)))]
-                cards.append(('scene', off, end - off, who, imgs, f'{len(pal)} colors, {len(tiles) // 32} tiles, {len(pairs)} map pairs'))
+                cards.append(('scene', off, end - off, who, imgs, f'{len(pal)} colors, {len(tiles) // 32} tiles, {len(pairs)} map pairs', True, True))
         elif code_ref and only in (None, 'raw'):   # data-only raw hits are mostly coincidental
             size = min(nxt - off, 0x8000)
             data = rom[off:off + size]
             pal_off = next((r for r in sorted(refs) if off < r < sl[1] and r - off >= size), None)
             imgs = [('4bpp grey', tile4(data, 16, lambda v: (v * 17,) * 3)),
                     ('8bpp grey', tile8(data, 16))]
-            cards.append(('raw', off, nxt - off, who, imgs, f'next target +0x{nxt - off:X}'))
+            pals = [q for w in who for q in fpals.get(w, []) if q != off]
+            for q in list(dict.fromkeys(pals))[:3]:
+                words = struct.unpack_from('<16H', rom, q)
+                imgs.append((f'4bpp, palette 0x{q:07X}',
+                             tile4(data, 16, lambda v, words=words: rgb(words[v]) if v else (40, 0, 40))))
+            cards.append(('raw', off, nxt - off, who, imgs, f'next target +0x{nxt - off:X}', bool(pals), False))
         if len(cards) >= limit:
             break
+    # Every open review entry gets a card, even if it is not a candidate
+    # (wrong region, no code reference, already partly extracted, ...).
+    shown = {c[1] for c in cards}
+    for key, v in verdicts.items():
+        if key.startswith('_') or not isinstance(v, dict):
+            continue
+        off = int(key, 16)
+        if off in shown or only == 'scene':
+            continue
+        sl = next(((a, b) for a, b in slices if a <= off < b), None)
+        end = min([r for r in refs if off < r < (sl[1] if sl else off + 0x8000)] + [off + 0x8000])
+        data = rom[off:off + min(end - off, 0x8000)]
+        imgs = [('4bpp grey', tile4(data, 16, lambda v: (v * 17,) * 3)),
+                ('8bpp grey', tile8(data, 16))]
+        pals = [int(x, 16) for x in re.findall(r'palette (0x[0-9A-Fa-f]+)', v.get('note', ''))]
+        pals += [q for w in refs.get(off, ()) for q in fpals.get(w, []) if q != off]
+        for q in list(dict.fromkeys(pals))[:3]:
+            words = struct.unpack_from('<16H', rom, q)
+            imgs.append((f'4bpp, palette 0x{q:07X}',
+                         tile4(data, 16, lambda v, words=words: rgb(words[v]) if v else (40, 0, 40))))
+        cards.append(('raw', off, end - off, sorted(refs.get(off, ())), imgs,
+                      'review entry' + ('' if sl else ' (not in a raw slice)'), bool(pals), False))
     os.makedirs(OUT_DIR, exist_ok=True)
     parts = ['<!doctype html><meta charset=utf-8><title>GFX review</title><style>'
              'body{font:13px sans-serif;background:#222;color:#ddd}'
              '.c{display:inline-block;vertical-align:top;margin:6px;padding:6px;background:#333;max-width:560px}'
              'img{image-rendering:pixelated;width:auto;height:auto;transform-origin:0 0;margin:2px;background:#000;max-width:540px}'
-             '.v{color:#9f9}.k{color:#fc6}</style>',
+             '.v{color:#9f9}.k{color:#fc6}.bar{position:sticky;top:0;background:#111;padding:6px;z-index:1}'
+             '.bar label{margin-right:12px}</style>',
+             '<div class=bar>'
+             '<label>kind <select id=kind><option value="">any</option><option>scene</option><option>raw</option></select></label>'
+             '<label>palette <select id=pal><option value="">any</option><option value=1>found</option><option value=0>none</option></select></label>'
+             '<label>index (screen map) <select id=idx><option value="">any</option><option value=1>yes</option><option value=0>no</option></select></label>'
+             '<label>status <select id=st><option value="">any</option><option value="-">unreviewed</option>'
+             + ''.join(f'<option>{x}</option>' for x in sorted({v.get("status", "") for k, v in verdicts.items() if isinstance(v, dict)} - {""}))
+             + '</select></label>'
+             '<label>search <input id=q placeholder="offset / function / note"></label>'
+             '<span id=n></span></div>',
              f'<h2>{len(cards)} candidates</h2><p>Reply with the offset (bold) and what it is / what looks wrong.</p>']
-    for kind, off, size, who, imgs, info in cards:
+    for kind, off, size, who, imgs, info, has_pal, has_idx in cards:
         v = verdicts.get(f'{off:07X}')
-        parts.append(f'<div class=c><b>{off:07X}</b> <span class=k>{kind}</span> {size} B, {html.escape(info)}<br>'
+        status = v.get('status', '-') if isinstance(v, dict) else '-'
+        search = html.escape(f'{off:07X} {" ".join(who)} {v or ""}'.lower())
+        parts.append(f'<div class=c data-kind={kind} data-pal={int(has_pal)} data-idx={int(has_idx)} '
+                     f'data-st="{html.escape(status)}" data-q="{search}">'
+                     f'<b>{off:07X}</b> <span class=k>{kind}</span> {size} B, {html.escape(info)}<br>'
                      f'<small>{html.escape(", ".join(who[:4]))}</small>'
                      + (f'<div class=v>{html.escape(str(v))}</div>' if v else '')
                      + ''.join(f'<div>{t}<br><img src="{u}" style="zoom:2"></div>' for t, u in imgs if u)
                      + '</div>')
+    parts.append('<script>'
+                 'const f={kind:"kind",pal:"pal",idx:"idx",st:"st"};'
+                 'function go(){let n=0;const q=document.getElementById("q").value.toLowerCase();'
+                 'for(const c of document.querySelectorAll(".c")){let ok=true;'
+                 'for(const[k,id]of Object.entries(f)){const v=document.getElementById(id).value;if(v&&c.dataset[k]!==v)ok=false}'
+                 'if(q&&!c.dataset.q.includes(q))ok=false;c.style.display=ok?"":"none";n+=ok}'
+                 'document.getElementById("n").textContent=n+" shown"}'
+                 'for(const id of["kind","pal","idx","st","q"])document.getElementById(id).oninput=go;go()'
+                 '</script>')
     path = os.path.join(OUT_DIR, 'index.html')
     open(path, 'w').write('\n'.join(parts))
     print(f'{len(cards)} candidates -> {path}')

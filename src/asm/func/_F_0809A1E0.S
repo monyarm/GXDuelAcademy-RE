@@ -46,7 +46,7 @@
     strh	r0, [r1, #0]
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r4, =ui_number_glyphs_pal_0
+    ldr	r4, =ui_number_glyphs_pal_token
     add	r1, r4, #0
     movs	r2, #224
     bl	LoadDataInWordChuncks

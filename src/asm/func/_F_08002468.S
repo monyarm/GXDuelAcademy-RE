@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     ldr	r0, =0x050000C0
-    ldr	r1, =ui_number_glyphs_pal_0
+    ldr	r1, =ui_number_glyphs_pal_token
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06008740
@@ -39,7 +39,7 @@
     cmp	r2, #7
     ble	.L_loop
     ldr	r0, =0x05000320
-    ldr	r4, =ui_number_glyphs_pal_1
+    ldr	r4, =ui_number_glyphs_pal_normal
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks

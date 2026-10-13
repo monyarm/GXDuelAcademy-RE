@@ -27,21 +27,21 @@
     .word .L_case_6
 .L_case:
     ldr	r0, =0x05000340
-    ldr	r1, =0x091D7CB4
+    ldr	r1, =sprites_destiny_board_letters_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06014000
-    ldr	r1, =0x091D7CD4
+    ldr	r1, =sprites_destiny_board_letters
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
     ldr	r0, =0x06014200
-    ldr	r1, =0x091D9CD4
+    ldr	r1, =sprites_destiny_board_letters_part2
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
     ldr	r4, =0x0202B4D8
-    ldr	r1, =0x091DFCD4
+    ldr	r1, =sprites_destiny_board_letters_layout
     ldr	r2, =0x0200000A
     add	r0, r4, #0
     movs	r3, #1

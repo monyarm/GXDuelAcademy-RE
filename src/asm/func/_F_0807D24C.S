@@ -96,7 +96,7 @@
     .ltorg
 .L_skip_10:
     ldr	r0, =0x06014000
-    ldr	r1, =0x09287374
+    ldr	r1, =sprites_field_cards_b_tiles_table
     mov	r2, r8
     lsl	r4, r2, #2
     add	r1, r4, r1
@@ -106,7 +106,7 @@
     bl	F_080E3D74
     add	r3, r7, #0
     add	r3, #76
-    ldr	r0, =0x092845A0
+    ldr	r0, =sprites_field_cards_b_layouts_table
     add	r4, r4, r0
     ldr	r1, [r4, #0]
     ldrh	r4, [r7, #10]

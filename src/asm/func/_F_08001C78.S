@@ -31,7 +31,7 @@
     ldr	r3, [sp, #20]
     cmp	r3, #0
     bne	.L_skip_3
-    ldr	r1, =0x0860BA48
+    ldr	r1, =dialog_sprite_tiles_table
     lsl	r0, r6, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]
@@ -90,7 +90,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r1, =0x0860BA48
+    ldr	r1, =dialog_sprite_tiles_table
     lsl	r0, r6, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]

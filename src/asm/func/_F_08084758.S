@@ -34,7 +34,7 @@
     lsr	r2, r2, #16
     movs	r0, #128
     lsl	r0, r0, #3
-    ldr	r3, =scene_explosion_effect
+    ldr	r3, =scene_explosion
     movs	r1, #32
     bl	F_080DC594
     ldr	r0, =0x05000040
@@ -44,26 +44,26 @@
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000340
-    ldr	r1, =0x091D7CB4
+    ldr	r1, =sprites_destiny_board_letters_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010000
-    ldr	r1, =0x091D7CD4
+    ldr	r1, =sprites_destiny_board_letters
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
     ldr	r0, =0x06010200
-    ldr	r1, =0x091D9CD4
+    ldr	r1, =sprites_destiny_board_letters_part2
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
     ldr	r0, =0x06014000
-    ldr	r1, =0x091DBCD4
+    ldr	r1, =sprites_destiny_board_effects
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
     ldr	r0, =0x06014200
-    ldr	r1, =0x091DDCD4
+    ldr	r1, =sprites_destiny_board_effects_part2
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
@@ -76,7 +76,7 @@
     mov	r9, r0
     add	r4, r5, r0
     add	r0, r4, #0
-    ldr	r1, =0x091DFCD4
+    ldr	r1, =sprites_destiny_board_letters_layout
     movs	r2, #10
     movs	r3, #1
     bl	F_080E4618
@@ -100,7 +100,7 @@
     movs	r5, #0
     mov	r4, r9
     sub	r4, #40
-    ldr	r1, =0x091E0224
+    ldr	r1, =sprites_destiny_board_effects_layout
     ldr	r2, =0x0200000A
     add	r0, r4, #0
     movs	r3, #1

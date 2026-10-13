@@ -55,7 +55,7 @@
     strh	r0, [r1, #0]
     movs	r0, #18
     str	r0, [sp, #0]
-    ldr	r0, =scene_tutorial_background
+    ldr	r0, =scene_backgrounds_tutorial
     str	r0, [sp, #4]
     add	r0, r4, #0
     movs	r1, #0
@@ -65,7 +65,7 @@
     ldr	r0, =0x06001800
     movs	r1, #82
     str	r1, [sp, #0]
-    ldr	r1, =0x09519C30
+    ldr	r1, =scene_ui_unknown_02
     str	r1, [sp, #4]
     movs	r1, #2
     movs	r2, #0
@@ -88,25 +88,25 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06014000
-    ldr	r1, =0x0951D648
+    ldr	r1, =ui_duel_puzzle_bars
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
     ldr	r0, =0x05000200
-    ldr	r1, =0x0951F648
+    ldr	r1, =ui_duel_puzzle_bars_pal_0
     movs	r2, #160
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06014200
-    ldr	r1, =0x0951F804
+    ldr	r1, =ui_duel_puzzle_digits
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
     ldr	r0, =0x050002A0
-    ldr	r1, =0x09521804
+    ldr	r1, =ui_duel_puzzle_digits_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r5, =0x0202B024
-    ldr	r1, =0x0951F6E8
+    ldr	r1, =ui_duel_puzzle_bars_layout
     movs	r2, #128
     lsl	r2, r2, #18
     add	r0, r5, #0
@@ -127,7 +127,7 @@
     strb	r1, [r5, #19]
     add	r4, r5, #0
     add	r4, #20
-    ldr	r1, =0x09521824
+    ldr	r1, =ui_duel_puzzle_digits_layout
     ldr	r2, =0x02100005
     add	r0, r4, #0
     movs	r3, #1

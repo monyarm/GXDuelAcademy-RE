@@ -403,18 +403,18 @@
     add	r0, r2, #0
     strh	r0, [r3, #4]
     ldr	r0, =0x06014000
-    ldr	r1, =0x091482A4
+    ldr	r1, =fx_shatter
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
     ldr	r0, =0x06014200
-    ldr	r1, =0x0914A2A4
+    ldr	r1, =fx_shatter_part2
     movs	r2, #16
     movs	r3, #15
     bl	F_080E3D74
     add	r5, r4, #0
     add	r5, #76
-    ldr	r6, =0x0914C0A4
+    ldr	r6, =fx_shatter_layout
     ldr	r0, =0x02000003
     mov	r8, r0
     add	r0, r5, #0

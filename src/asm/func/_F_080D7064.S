@@ -15,7 +15,7 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010200
-    ldr	r1, =0x09528FA8
+    ldr	r1, =ui_ui_elements
     movs	r2, #16
     movs	r3, #6
     bl	F_080E3D74

@@ -88,7 +88,7 @@
     movs	r3, #0
     bl	F_080DC76C
     ldr	r0, =0x05000220
-    ldr	r4, =ui_number_glyphs_pal_5
+    ldr	r4, =ui_number_glyphs_pal_spell
     add	r1, r4, #0
     movs	r2, #64
     bl	LoadDataInWordChuncks
@@ -103,12 +103,12 @@
     movs	r3, #2
     bl	F_080E3D74
     ldr	r0, =0x06014400
-    ldr	r1, =0x091462A8
+    ldr	r1, =fx_burst_ring
     movs	r2, #16
     movs	r3, #15
     bl	F_080E3D74
     ldr	r4, =0x020281AC
-    ldr	r6, =0x091480A8
+    ldr	r6, =fx_burst_ring_layout
     ldr	r0, =0x02200003
     mov	r8, r0
     add	r0, r4, #0

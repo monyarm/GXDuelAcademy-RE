@@ -54,7 +54,7 @@
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
     ldr	r0, =0x050001E0
-    ldr	r1, =ui_number_glyphs_pal_0
+    ldr	r1, =ui_number_glyphs_pal_token
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r2, =0x02028250

@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import jsonc, locations, slug, textcodec  # noqa: E402
+from gxda import jsonc, locations, pngio, slug, sprites, textcodec  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
 
@@ -158,6 +158,31 @@ class TestLocations(unittest.TestCase):
             locations.short_titles(data),
             ['Slifer Red', 'Ra Yellow', 'Obelisk Blue'])
         self.assertEqual(data['extras']['zane_room'], "Zane's Room")
+
+
+class TestSpriteLayouts(unittest.TestCase):
+    def test_darkfunction_round_trip(self):
+        # duplicate frame 2 (= frame 0) used by a step, out-of-order and
+        # unused frames, flips and per-object palettes must all survive
+        a = {'tile': [4, 7], 'x': -3, 'y': 9, 'size': '32x8', 'flip': 'h', 'pal': 10}
+        b = {'tile': [0, 0], 'x': 0, 'y': 0, 'size': '64x32'}
+        lay = {'frames': [[a, b], [b], [a, b], [a]],
+               'anims': [{'steps': [[2, 5], [1, 3], [0, 8]]}, {'steps': [[1, 1]]}]}
+        xml = sprites.to_darkfunction(lay, 'x.png', 128, 64, 'x.sprites')
+        back = sprites.from_darkfunction(*xml)
+        self.assertEqual(sprites.pack(back), sprites.pack(lay))
+
+
+class TestApng(unittest.TestCase):
+    def test_round_trip(self):
+        frames = [bytes([0, 1, 2, 3]), bytes([3, 2, 1, 0]), bytes(4)]
+        pal = [(0, 0, 0), (255, 0, 0), (0, 255, 0), (0, 0, 255)]
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'a.png')
+            pngio.write_apng_indexed(path, 2, 2, frames, pal, [(1, 15)] * 3, transparent=[0])
+            got = [bytes(im.value(x, y)[0] for y in range(2) for x in range(2))
+                   for im in pngio.read_apng_frames(path)]
+        self.assertEqual(got, frames)
 
 
 class TestCoverage(unittest.TestCase):

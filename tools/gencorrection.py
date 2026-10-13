@@ -1,3 +1,6 @@
+import os
+
+
 def extract_first_bits(input_file, output_file):
     """
     Reads a file and extracts the first bit of every byte,
@@ -14,6 +17,16 @@ def extract_first_bits(input_file, output_file):
             # Get first bit of the byte (MSB)
             first_bit = (byte[0] >> 7) & 0x01
             bits.append(str(first_bit))
+
+        # Only bit 15 of a BGR555 color is lost in a PNG round trip (the
+        # other byte MSB is a real green bit): without any bit 15 set there
+        # is nothing to correct, so no .bitcorr is written (and a missing
+        # .bitcorr means no correction).
+        if not any(b == '1' for b in bits[1::2]):
+            outfile.close()
+            os.unlink(output_file)
+            print(f"No high bits set: {output_file} not needed")
+            return
 
         # Convert bits to bytes
         bit_string = ''.join(bits)

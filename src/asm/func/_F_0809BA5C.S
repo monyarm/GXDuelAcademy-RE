@@ -28,16 +28,16 @@
     add	r0, r2, #0
     strh	r0, [r1, #30]
     ldr	r0, =0x06014000
-    ldr	r1, =0x09118510
+    ldr	r1, =ui_coin
     movs	r2, #16
     movs	r3, #10
     bl	F_080E3D74
     ldr	r0, =0x050002E0
-    ldr	r1, =0x09119910
+    ldr	r1, =ui_coin_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r5, =0x020281AC
-    ldr	r6, =0x09119930
+    ldr	r6, =ui_coin_layout
     ldr	r0, =0x02000007
     mov	r8, r0
     add	r0, r5, #0

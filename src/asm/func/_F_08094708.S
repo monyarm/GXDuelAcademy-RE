@@ -94,7 +94,7 @@
     mov	r8, r6
 .L_skip_5:
     ldr	r0, =0x050002E0
-    ldr	r1, =0x0918D1E0
+    ldr	r1, =cutin_palettes_table
     lsl	r6, r6, #2
     add	r1, r6, r1
     ldr	r1, [r1, #0]
@@ -102,7 +102,7 @@
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06014000
-    ldr	r1, =0x0914D17C
+    ldr	r1, =cutin_tiles_table
     add	r1, r6, r1
     ldr	r1, [r1, #0]
     mov	r2, r8
@@ -116,7 +116,7 @@
     bl	F_0809469C
     add	r4, r7, #0
     add	r4, #56
-    ldr	r0, =0x0918DA04
+    ldr	r0, =cutin_layouts_table
     add	r6, r6, r0
     ldr	r0, [r6, #0]
     add	r5, r5, r0

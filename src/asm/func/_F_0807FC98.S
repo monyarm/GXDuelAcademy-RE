@@ -106,7 +106,7 @@
     strb	r1, [r0, #6]
 .L_skip_14:
     ldr	r0, =0x06014000
-    ldr	r1, =0x092A09B0
+    ldr	r1, =sprites_field_cards_c_tiles_table
     lsl	r4, r6, #2
     add	r1, r4, r1
     ldr	r1, [r1, #0]
@@ -115,7 +115,7 @@
     bl	F_080E3D74
     add	r3, r7, #0
     add	r3, #76
-    ldr	r0, =0x092A02A0
+    ldr	r0, =sprites_field_cards_c_layouts_table
     add	r4, r4, r0
     ldr	r1, [r4, #0]
     ldrh	r4, [r7, #10]

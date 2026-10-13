@@ -66,7 +66,7 @@ def extract(out_dir: str | None = None, force: bool = False) -> None:
     os.makedirs(out_dir, exist_ok=True)
     for name, bmp, pal in duelists.art_files():
         png, corr = _assets(name, out_dir)
-        if not force and os.path.exists(png) and os.path.exists(corr):
+        if not force and os.path.exists(png):
             continue
         _render(name, bmp, pal, out_dir)
 
@@ -85,9 +85,9 @@ def verify() -> int:
         for path in _assets(name, _dir()):
             base = os.path.basename(path)
             fresh = os.path.join(scratch, base)
-            if not os.path.exists(path):
-                bad.append(f'{base}: missing')
-            elif open(path, 'rb').read() != open(fresh, 'rb').read():
+            if os.path.exists(path) != os.path.exists(fresh):   # no .bitcorr when nothing to correct
+                bad.append(f'{base}: missing' if os.path.exists(fresh) else f'{base}: unexpected')
+            elif os.path.exists(path) and open(path, 'rb').read() != open(fresh, 'rb').read():
                 bad.append(f'{base}: differs')
     if bad:
         print('\n'.join(bad))

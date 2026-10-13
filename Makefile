@@ -73,11 +73,9 @@ LOCATION_TITLE_S := $(GENERATED_ASM_DIR)/location_titles.S \
                     $(GENERATED_ASM_DIR)/location_zane_ref.S
 DUELIST_ART_S   := $(GENERATED_ASM_DIR)/duelist_art.S
 SOUND_ARCHIVE_S := $(GENERATED_ASM_DIR)/sound_archive.S
-SOUND_MIDI_FILES := $(wildcard src/audio/midi/*.mid)
 SOUND_DIRECT_S := $(GENERATED_ASM_DIR)/sound_direct.S
 SOUND_DIRECT_WAVS := $(foreach i,$(shell seq -w 0 36),src/audio/direct/direct_$(i).wav)
-SOUND_SAMPLE_FILES := $(wildcard src/audio/samples/*.wav) \
-                      $(wildcard src/audio/instruments/*.wav)
+SOUND_SAMPLE_FILES := $(wildcard src/audio/samples/arc_*.wav)
 
 PREPROCESSED_DIR := tmp/preprocessed
 PREPROCESSED_ASM_DIR := $(PREPROCESSED_DIR)/asm
@@ -144,8 +142,7 @@ $(STAMP_DIR)/export_icons.stamp: tools/export_icons.py $(DATA_DIR)/races.csv $(D
 # Attribute icon sets (src/data/icon_sets.jsonc): keys <set>/<name>.
 ICON_SET_KEYS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from export_icons import icon_sets; print(" ".join(f"{s}/{k}" for s, i in icon_sets().items() for k, _, _ in i))')
 ICON_SETS_S := $(GENERATED_ASM_DIR)/icon_sets.S
-ICON_ASSETS := $(foreach key,$(addprefix type/,$(ICON_KEYS)) $(ICON_SET_KEYS),$(PNG_DIR)/icons/$(key).png \
-                $(PNG_DIR)/icons/$(key).bitcorr)
+ICON_ASSETS := $(foreach key,$(addprefix type/,$(ICON_KEYS)) $(ICON_SET_KEYS),$(PNG_DIR)/icons/$(key).png)
 
 $(ICON_ASSETS): $(STAMP_DIR)/export_icons.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
@@ -162,27 +159,29 @@ $(STAMP_DIR)/export_card_art.stamp: tools/export_card_art.py $(CARD_JSON) $(ORIG
 	python3 tools/export_card_art.py
 	@touch $@
 
-CARD_ART_ASSETS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),$(PNG_DIR)/$(d)/$(stem).png \
-                    $(PNG_DIR)/$(d)/$(stem).bitcorr))
+CARD_ART_ASSETS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),$(PNG_DIR)/$(d)/$(stem).png))
 
 $(CARD_ART_ASSETS): $(STAMP_DIR)/export_card_art.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
+.SECONDEXPANSION:
+
 # Assembler-ready raw bins are derived per image by pngtobin, which
-# replays the .bitcorr MSB mask onto the palette.  Grouped-target
+# replays the .bitcorr MSB mask onto the palette (only written when some
+# color has bit 15 set; a missing .bitcorr means no correction).  Grouped-target
 # pattern rules: editing one PNG refreshes exactly its own bin pair;
 # nothing else is reconverted.  Icons are 16x16 4bpp, card art 80x80
 # 8bpp.  Delete a bin pair (or touch its PNG) to refresh it.
 $(GFX_DIR)/icons/%.4bpp $(GFX_DIR)/icons/%.gbapal &: \
-		$(PNG_DIR)/icons/%.png $(PNG_DIR)/icons/%.bitcorr tools/pngtobin
+		$(PNG_DIR)/icons/%.png $$(wildcard $(PNG_DIR)/icons/$$*.bitcorr) tools/pngtobin
 	tools/pngtobin $< 4 16 $(GFX_DIR)/icons/$*
 
 $(GFX_DIR)/cards/%.8bpp $(GFX_DIR)/cards/%.gbapal &: \
-		$(PNG_DIR)/cards/%.png $(PNG_DIR)/cards/%.bitcorr tools/pngtobin
+		$(PNG_DIR)/cards/%.png $$(wildcard $(PNG_DIR)/cards/$$*.bitcorr) tools/pngtobin
 	tools/pngtobin $< 8 64 $(GFX_DIR)/cards/$*
 
 $(GFX_DIR)/card_thumbs/%.8bpp $(GFX_DIR)/card_thumbs/%.gbapal &: \
-		$(PNG_DIR)/card_thumbs/%.png $(PNG_DIR)/card_thumbs/%.bitcorr tools/pngtobin
+		$(PNG_DIR)/card_thumbs/%.png $$(wildcard $(PNG_DIR)/card_thumbs/$$*.bitcorr) tools/pngtobin
 	tools/pngtobin $< 8 32 $(GFX_DIR)/card_thumbs/$*
 
 # Booster-pack art: extracted PNG/bitcorr pairs named after the
@@ -196,14 +195,13 @@ $(STAMP_DIR)/export_card_packs.stamp: tools/export_card_packs.py $(SHOP_JSON) $(
 	python3 tools/export_card_packs.py
 	@touch $@
 
-PACK_ART_ASSETS := $(foreach stem,$(PACK_ART_STEMS),$(PNG_DIR)/packs/$(stem).png \
-                    $(PNG_DIR)/packs/$(stem).bitcorr)
+PACK_ART_ASSETS := $(foreach stem,$(PACK_ART_STEMS),$(PNG_DIR)/packs/$(stem).png)
 
 $(PACK_ART_ASSETS): $(STAMP_DIR)/export_card_packs.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(GFX_DIR)/packs/%.8bpp $(GFX_DIR)/packs/%.gbapal &: \
-		$(PNG_DIR)/packs/%.png $(PNG_DIR)/packs/%.bitcorr tools/pngtobin
+		$(PNG_DIR)/packs/%.png $$(wildcard $(PNG_DIR)/packs/$$*.bitcorr) tools/pngtobin
 	tools/pngtobin $< 8 48 $(GFX_DIR)/packs/$*
 
 PACK_ART_BINS := $(foreach stem,$(PACK_ART_STEMS),$(GFX_DIR)/packs/$(stem).8bpp \
@@ -227,13 +225,13 @@ $(STAMP_DIR)/export_duelists.stamp: tools/export_duelists.py tools/gxda/characte
 	python3 tools/export_duelists.py
 	@touch $@
 
-DUELIST_ASSETS := $(foreach a,$(DUELIST_ART),$(PNG_DIR)/duelists/$(a).png $(PNG_DIR)/duelists/$(a).bitcorr)
+DUELIST_ASSETS := $(foreach a,$(DUELIST_ART),$(PNG_DIR)/duelists/$(a).png)
 
 $(DUELIST_ASSETS): $(STAMP_DIR)/export_duelists.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(GFX_DIR)/duelists/%.8bpp $(GFX_DIR)/duelists/%.gbapal &: \
-		$(PNG_DIR)/duelists/%.png $(PNG_DIR)/duelists/%.bitcorr tools/pngtobin
+		$(PNG_DIR)/duelists/%.png $$(wildcard $(PNG_DIR)/duelists/$$*.bitcorr) tools/pngtobin
 	tools/pngtobin $< 8 64 $(GFX_DIR)/duelists/$*
 
 DUELIST_BINS := $(foreach a,$(DUELIST_ART),$(GFX_DIR)/duelists/$(a).8bpp $(GFX_DIR)/duelists/$(a).gbapal)
@@ -244,10 +242,14 @@ CARD_ART_BINS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),
                   $(GFX_DIR)/$(d)/$(stem).gbapal))
 
 
-.PHONY: all clean verify reassemble disassemble diff-generated check-tools locations-bins
+.PHONY: all clean verify reassemble disassemble diff-generated check-tools locations-bins hooks
 
 check-tools:
 	python3 tools/selftest.py
+
+# Use the repo's git hooks (tools/hooks: pre-commit refreshes the README coverage block).
+hooks:
+	git config core.hooksPath tools/hooks
 
 diff-generated:
 	@python3 tools/check_generated.py .baseline/generated
@@ -366,7 +368,7 @@ $(SOUND_DIRECT_S): $(STAMP_DIR)/format_sound.stamp
 $(SOUND_ARCHIVE_S): tools/format_sound.py $(ORIG_ROM) $(STAMP_DIR)/format_sound.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_sound.stamp: tools/format_sound.py $(SOUND_MIDI_FILES) $(SOUND_SAMPLE_FILES) $(SOUND_DIRECT_WAVS)
+$(STAMP_DIR)/format_sound.stamp: tools/format_sound.py tools/gxda/sound.py $(SOUND_SAMPLE_FILES) $(SOUND_DIRECT_WAVS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_sound.py
 	@touch $@
@@ -417,11 +419,11 @@ $(STAMP_DIR)/format_ai_groups.stamp: $(wildcard $(DATA_DIR)/ai_groups/*.jsonc) $
 $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S): $(STAMP_DIR)/format_ai_groups.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-# Tiled scenes: composed PNG + JSON per `.include "scenes/<name>.S"   @ 0xOFFSET`
-# line of main.S (tools/export_scenes.py, tools/gxda/scenes.py).
+# Tiled scenes: composed PNG + JSON per `.include "<dir>/<name>.S"   @ 0xOFFSET`
+# line of main.S, dir scenes or ui (tools/export_scenes.py, tools/gxda/scenes.py).
 SCENES_LAYOUT := $(ASM_DIR)/main.S
 SCENE_FILES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import scenes as s; print(" ".join(e["stem"] for e in s.entries()))')
-SCENE_SRC := $(foreach f,$(SCENE_FILES),$(PNG_DIR)/scenes/$(f).png $(PNG_DIR)/scenes/$(f).json)
+SCENE_SRC := $(foreach f,$(SCENE_FILES),$(PNG_DIR)/$(f).png $(PNG_DIR)/$(f).json)
 
 $(STAMP_DIR)/export_scenes.stamp: tools/export_scenes.py tools/gxda/scenes.py tools/gxda/pngio.py $(SCENES_LAYOUT) $(DATA_DIR)/scene_tables.jsonc $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
@@ -440,26 +442,80 @@ $(ICON_SETS_S): tools/format_icon_sets.py tools/export_icons.py $(DATA_DIR)/icon
 	@mkdir -p $(@D)
 	python3 tools/format_icon_sets.py
 
-# Multi-palette UI tile sheets: one PNG per palette
+# UI/sprite tile sheets: one PNG per palette
 # (src/data/ui_gfx.jsonc, tools/export_ui_gfx.py).
 UI_ART := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import ui_gfx; print(" ".join(ui_gfx.art_names()))')
-UI_ASSETS := $(foreach a,$(UI_ART),$(PNG_DIR)/ui/$(a).png $(PNG_DIR)/ui/$(a).bitcorr)
-UI_BINS := $(foreach a,$(UI_ART),$(GFX_DIR)/ui/$(a).4bpp $(GFX_DIR)/ui/$(a).gbapal)
+UI_ASSETS := $(foreach a,$(UI_ART),$(PNG_DIR)/$(a).png)
+UI_BINS := $(foreach a,$(UI_ART),$(GFX_DIR)/$(a).8bpp)
+UI_LAYOUTS := $(foreach a,$(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import ui_gfx; print(" ".join(ui_gfx.layout_names()))'),$(PNG_DIR)/$(a).sprites $(PNG_DIR)/$(a).anim)
 
-$(STAMP_DIR)/export_ui_gfx.stamp: tools/export_ui_gfx.py tools/gxda/ui_gfx.py $(DATA_DIR)/ui_gfx.jsonc $(ORIG_ROM)
+$(STAMP_DIR)/export_ui_gfx.stamp: tools/export_ui_gfx.py tools/gxda/ui_gfx.py tools/gxda/sprites.py $(DATA_DIR)/ui_gfx.jsonc $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_ui_gfx.py
 	@touch $@
 
-$(UI_ASSETS): $(STAMP_DIR)/export_ui_gfx.stamp
+$(UI_ASSETS) $(UI_LAYOUTS): $(STAMP_DIR)/export_ui_gfx.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(GFX_DIR)/ui/%.4bpp $(GFX_DIR)/ui/%.gbapal &: $(PNG_DIR)/ui/%.png $(PNG_DIR)/ui/%.bitcorr tools/pngtobin
-	tools/pngtobin $< 4 16 $(GFX_DIR)/ui/$*
+$(GFX_DIR)/ui/%.8bpp $(GFX_DIR)/ui/%.gbapal &: $(PNG_DIR)/ui/%.png $$(wildcard $(PNG_DIR)/ui/$$*.bitcorr) tools/pngtobin
+	tools/pngtobin $< 8 0 $(GFX_DIR)/ui/$*
 
-$(STAMP_DIR)/format_ui_gfx.stamp: tools/format_ui_gfx.py tools/gxda/ui_gfx.py $(DATA_DIR)/ui_gfx.jsonc $(UI_BINS)
+$(GFX_DIR)/sprites/%.8bpp $(GFX_DIR)/sprites/%.gbapal &: $(PNG_DIR)/sprites/%.png $$(wildcard $(PNG_DIR)/sprites/$$*.bitcorr) tools/pngtobin
+	tools/pngtobin $< 8 0 $(GFX_DIR)/sprites/$*
+
+$(GFX_DIR)/fx/%.8bpp $(GFX_DIR)/fx/%.gbapal &: $(PNG_DIR)/fx/%.png $$(wildcard $(PNG_DIR)/fx/$$*.bitcorr) tools/pngtobin
+	tools/pngtobin $< 8 0 $(GFX_DIR)/fx/$*
+
+$(STAMP_DIR)/format_ui_gfx.stamp: tools/format_ui_gfx.py tools/gxda/ui_gfx.py tools/gxda/sprites.py $(DATA_DIR)/ui_gfx.jsonc $(UI_BINS) $(UI_LAYOUTS)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/format_ui_gfx.py
+	@touch $@
+
+# Duel cut-ins: 8bpp sheet PNG + darkFunction layouts per character
+# (tools/export_cutins.py, tools/gxda/cutins.py; names from characters.json).
+CUTIN_STEMS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import cutins; print(" ".join(c["stem"] for c in cutins.load()))')
+CUTIN_SRC := $(foreach c,$(CUTIN_STEMS),$(PNG_DIR)/cutins/$(c).png $(foreach k,0 1,$(PNG_DIR)/cutins/$(c)_$(k).sprites $(PNG_DIR)/cutins/$(c)_$(k).anim))
+CUTIN_BINS := $(foreach c,$(CUTIN_STEMS),$(GFX_DIR)/cutins/$(c).8bpp $(GFX_DIR)/cutins/$(c).gbapal)
+
+$(STAMP_DIR)/export_cutins.stamp: tools/export_cutins.py tools/gxda/cutins.py tools/gxda/sprites.py $(CHARACTERS_JSON) $(ORIG_ROM)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/export_cutins.py
+	@touch $@
+
+$(CUTIN_SRC): $(STAMP_DIR)/export_cutins.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
+$(GFX_DIR)/cutins/%.8bpp $(GFX_DIR)/cutins/%.gbapal &: $(PNG_DIR)/cutins/%.png $$(wildcard $(PNG_DIR)/cutins/$$*.bitcorr) tools/pngtobin
+	tools/pngtobin $< 8 128 $(GFX_DIR)/cutins/$*
+
+$(STAMP_DIR)/format_cutins.stamp: tools/format_cutins.py tools/gxda/cutins.py tools/gxda/sprites.py $(CHARACTERS_JSON) $(CUTIN_SRC) $(CUTIN_BINS)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/format_cutins.py
+	@touch $@
+
+# Character dialog sprites: 8bpp body+face images, palette swatches and
+# darkFunction layouts (tools/export_dialog_sprites.py, tools/gxda/dialog_sprites.py).
+DIALOG_IMAGES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import dialog_sprites as p; d = p.load(); print(" ".join([i["stem"] for i in p.images(d)] + ["palettes/" + n for n in d["pal_names"].values()]))')
+DIALOG_LAYOUTS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import dialog_sprites as p; print(" ".join(l["stem"] for l in p.layout_files(p.load())))')
+DIALOG_SRC := $(foreach i,$(DIALOG_IMAGES),$(PNG_DIR)/dialog_sprites/$(i).png) \
+           $(foreach l,$(DIALOG_LAYOUTS),$(PNG_DIR)/dialog_sprites/$(l).sprites $(PNG_DIR)/dialog_sprites/$(l).anim)
+DIALOG_BINS := $(foreach i,$(DIALOG_IMAGES),$(GFX_DIR)/dialog_sprites/$(i).8bpp $(GFX_DIR)/dialog_sprites/$(i).gbapal)
+
+$(STAMP_DIR)/export_dialog_sprites.stamp: tools/export_dialog_sprites.py tools/gxda/dialog_sprites.py tools/gxda/sprites.py $(CHARACTERS_JSON) $(ORIG_ROM)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/export_dialog_sprites.py
+	@touch $@
+
+$(DIALOG_SRC): $(STAMP_DIR)/export_dialog_sprites.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
+$(GFX_DIR)/dialog_sprites/%.8bpp $(GFX_DIR)/dialog_sprites/%.gbapal &: $(PNG_DIR)/dialog_sprites/%.png $$(wildcard $(PNG_DIR)/dialog_sprites/$$*.bitcorr) tools/pngtobin
+	@mkdir -p $(@D)
+	tools/pngtobin $< 8 112 $(GFX_DIR)/dialog_sprites/$*
+
+$(STAMP_DIR)/format_dialog_sprites.stamp: tools/format_dialog_sprites.py tools/gxda/dialog_sprites.py tools/gxda/sprites.py $(CHARACTERS_JSON) $(DIALOG_SRC) $(DIALOG_BINS)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/format_dialog_sprites.py
 	@touch $@
 
 # Shopkeeper art (src/data/shop.json "shopkeepers"): body + face sheet
@@ -503,7 +559,7 @@ $(ROM_FILLER): tools/gen_filler.py
 	@mkdir -p $(@D)
 	python3 $< $@
 
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(LINKER_SCRIPT)
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(GFX_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
 	$(OBJCOPY) -O binary tmp/temp.elf $@

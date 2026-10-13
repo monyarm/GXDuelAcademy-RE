@@ -13,10 +13,13 @@ Editable form: the composed screen as an 8-bit palette PNG (index =
 bank * 16 + pixel; every bank's color 0 transparent) plus JSON with the
 exact map pairs, tiles not visible on screen, and palette high bits.
 Scenes are declared by their includes in the ROM layout itself:
-`.include "scenes/<name>.S"   @ 0xOFFSET` lines in src/asm/main.S, where
-the comment gives the scene's file offset for extraction.  An offset holding a
+`.include "<dir>/<name>.S"   @ 0xOFFSET` lines in src/asm/main.S (any
+folder, subfolders allowed), where the comment gives the scene's file
+offset for extraction.  Entry stems keep the folder ("ui/pda_ui_1");
+labels are scene_ + the path, minus a leading ui/fx/sprites/scenes folder
+("scene_pda_ui_1", "scene_card_rotation_back").  An offset holding a
 frame-pointer table immediately followed by its first frame is an
-animation, exported as one spritesheet.
+animation, exported as one animated PNG.
 """
 
 import os
@@ -27,7 +30,8 @@ from gxda import jsonc, paths, pngio, rom
 
 LAYOUT = os.path.join(paths.ASM_DIR, 'main.S')
 TABLES_JSON = os.path.join(paths.DATA_DIR, 'scene_tables.jsonc')
-SCENE_LINE = re.compile(r'^\s*\.include\s+"scenes/([^"]+)\.S"\s*@\s*(0x[0-9A-Fa-f]+)', re.M)
+SCENE_LINE = re.compile(r'^\s*\.include\s+"(\w+/[^"]+)\.S"\s*@\s*(0x[0-9A-Fa-f]+)', re.M)
+CATEGORIES = ('ui', 'fx', 'sprites', 'scenes')   # top folders left out of labels
 SCREEN_W = 32          # cells per screen row
 MAGENTA = (255, 0, 255)
 
@@ -216,9 +220,16 @@ def _rebuild(im, png_path: str, side: dict, x0: int, y0: int, base: int,
     return pal, b''.join(tiles), side['pairs']
 
 
-def _entry(stem: str, off: int) -> dict:
+def name(stem: str) -> str:
+    """Stem without its category folder, '/' as '_'."""
+    top, rest = stem.split('/', 1)
+    return (rest if top in CATEGORIES else stem).replace('/', '_')
+
+
+def _entry(stem: str, off: int, label: str = None) -> dict:
     frames = anim_frames(off)
-    return dict(stem=stem, table=off if frames else None, frames=frames or [off])
+    return dict(stem=stem, label=label or 'scene_' + name(stem),
+                table=off if frames else None, frames=frames or [off])
 
 
 def tables() -> dict:
@@ -232,8 +243,12 @@ def tables() -> dict:
         nxt = struct.unpack('<I', rom.read(root + 4 * len(names), 4))[0] - paths.ROM_BASE
         assert nxt not in range(min(ptrs), max(ptrs) + 0x40000) or nxt in ptrs, \
             f'{TABLES_JSON}: table {name} seems longer than its {len(names)} names'
-        stems = slug.unique_slugs(names, prefix=name)
-        out[name] = (root, [_entry(st, p) for st, p in zip(stems, ptrs)])
+        if 'dir' in t:      # own folder: <dir>/<name slug>, label scene_<table>_<name slug>
+            out[name] = (root, [_entry(f'{t["dir"]}/{st}', p, f'scene_{name}_{st}')
+                                for st, p in zip(slug.unique_slugs(names), ptrs)])
+        else:
+            out[name] = (root, [_entry(f'scenes/{st}', p)
+                                for st, p in zip(slug.unique_slugs(names, prefix=name), ptrs)])
     return out
 
 
@@ -246,55 +261,47 @@ def entries() -> list[dict]:
     return declared_entries() + [e for _, es in tables().values() for e in es]
 
 
-SHEET_COLUMNS = 4
-
-
 def _banks(pal_n: int) -> int:
     return -(-pal_n // 16)
 
 
 def export_sheet(frames: list, png_path: str) -> dict:
-    """Animation spritesheet: frames in a SHEET_COLUMNS grid, each frame's
-    palette in its own run of 16-color blocks of the sheet palette."""
+    """Animation as an animated PNG: one frame per animation frame, all
+    sharing one crop; each frame's palette in its own run of 16-color
+    blocks of the shared palette.  The ROM has no timing for these (the
+    code sets it); frames are written at 15 fps."""
     comps = [compose(s) for s in frames]
     boxes = [content_box(*c) for c in comps]
     box = (min(b[0] for b in boxes), min(b[1] for b in boxes),
            max(b[2] for b in boxes), max(b[3] for b in boxes))   # shared by all frames
     fw, fh = box[2] - box[0], box[3] - box[1]
-    cols = min(SHEET_COLUMNS, len(frames))
-    rows = -(-len(frames) // cols)
-    w, h = cols * fw, rows * fh
-    px = bytearray(w * h)
-    palette, sides, base = [], [], 0
-    for k, (s, (cw, ch, cpx)) in enumerate(zip(frames, comps)):
+    pics, palette, sides, base = [], [], [], 0
+    for s, (cw, ch, cpx) in zip(frames, comps):
         used = max(cpx) + 1
         banks = max(_banks(len(s['pal'])), _banks(used))
         assert base + banks * 16 <= 256, 'animation needs more than 256 colors'
-        fpal = [rgb(c) for c in s['pal']] + [MAGENTA] * (banks * 16 - len(s['pal']))
-        palette += fpal
-        x0, y0 = (k % cols) * fw, (k // cols) * fh
+        palette += [rgb(c) for c in s['pal']] + [MAGENTA] * (banks * 16 - len(s['pal']))
+        px = bytearray(fw * fh)
         for y in range(box[1], min(box[3], ch)):
             for x in range(box[0], min(box[2], cw)):
-                px[(y0 + y - box[1]) * w + x0 + x - box[0]] = base + cpx[y * cw + x]
+                px[(y - box[1]) * fw + x - box[0]] = base + cpx[y * cw + x]
+        pics.append(bytes(px))
         side = sidecar(s, cw, ch, box)
         side['palette_base'] = base
         sides.append(side)
         base += banks * 16
-    pngio.write_indexed(png_path, w, h, bytes(px), palette,
-                        transparent=range(0, len(palette), 16))
-    return {'frame_width': fw, 'frame_height': fh, 'columns': cols, 'frames': sides}
+    pngio.write_apng_indexed(png_path, fw, fh, pics, palette, [(1, 15)] * len(pics),
+                             transparent=range(0, len(palette), 16))
+    return {'frames': sides}
 
 
 def rebuild_sheet(png_path: str, sheet: dict) -> list:
-    """[(palette, tiles, pairs)] per frame from the edited spritesheet."""
-    im = pngio.Image(png_path)
-    out = []
-    for k, side in enumerate(sheet['frames']):
-        x0 = (k % sheet['columns']) * sheet['frame_width']
-        y0 = (k // sheet['columns']) * sheet['frame_height']
-        out.append(_rebuild(im, png_path, side, x0, y0, side['palette_base'],
-                            sheet['frame_width'], sheet['frame_height']))
-    return out
+    """[(palette, tiles, pairs)] per frame from the edited animated PNG."""
+    ims = pngio.read_apng_frames(png_path)
+    assert len(ims) == len(sheet['frames']), \
+        f'{png_path}: {len(ims)} frames, expected {len(sheet["frames"])}'
+    return [_rebuild(im, png_path, side, 0, 0, side['palette_base'], im.w, im.h)
+            for im, side in zip(ims, sheet['frames'])]
 
 
 # ---------------------------------------------------------------- face overlays

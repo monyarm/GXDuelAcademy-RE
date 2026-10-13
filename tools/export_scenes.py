@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extract the tiled scenes included by src/asm/main.S (gitignored):
 
-  src/png/scenes/<name>.png + .json   single scene, or an animation as a
+  src/png/<dir>/<name>.png + .json    single scene, or an animation as a
                                       spritesheet (frames in a grid, each
                                       frame's palette in its own blocks)
 The PNG is the composed screen (palette PNG, every bank's color 0
@@ -19,8 +19,6 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from gxda import paths, rom, scenes  # noqa: E402
 
-DIR = os.path.join(paths.PNG_DIR, 'scenes')
-
 
 def pack(pal, tiles, pairs) -> bytes:
     def counted(n):
@@ -34,10 +32,10 @@ def main() -> int:
     force = '--force' in sys.argv
     n = 0
     for e in scenes.entries():
-        base = os.path.join(DIR, e['stem'])
+        base = os.path.join(paths.PNG_DIR, e['stem'])
         if not force and os.path.exists(base + '.png') and os.path.exists(base + '.json'):
             continue
-        os.makedirs(DIR, exist_ok=True)
+        os.makedirs(os.path.dirname(base), exist_ok=True)
         frames = [scenes.parse(off) for off in e['frames']]
         if e['table'] is None:
             side = scenes.export(frames[0], base + '.png')
@@ -50,7 +48,7 @@ def main() -> int:
         for off, s, b in zip(e['frames'], frames, built):
             assert pack(*b) == rom.read(off, s['size']), e['stem']
         n += 1
-    print(f'Extracted {n} scene images -> {DIR}')
+    print(f'Extracted {n} scene images')
     return 0
 
 

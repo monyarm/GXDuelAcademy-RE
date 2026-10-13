@@ -170,13 +170,13 @@
     b	.L_skip_5
 .L_skip_18:
     ldr	r0, =0x06014000
-    ldr	r1, =0x092A09B0
+    ldr	r1, =sprites_field_cards_c_tiles_table
     ldr	r1, [r1, #4]
     movs	r2, #16
     movs	r3, #14
     bl	F_080E3D74
     ldr	r7, =0x020281AC
-    ldr	r0, =0x092A02A0
+    ldr	r0, =sprites_field_cards_c_layouts_table
     ldr	r5, [r0, #4]
     mov	r0, r8
     bl	F_08091FCC

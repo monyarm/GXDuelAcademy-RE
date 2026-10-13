@@ -15,12 +15,12 @@
     bl	F_080BA09C
     bl	RenderDuelFieldBackground
     ldr	r4, =0x050001E0
-    ldr	r1, =0x0926FD50
+    ldr	r1, =ui_card_check_icon_pal
     add	r0, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0600DB00
-    ldr	r1, =0x0926FCD0
+    ldr	r1, =ui_card_check_icon
     movs	r2, #128
     bl	LoadDataInWordChuncks
     ldr	r1, =0x092706D0

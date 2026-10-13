@@ -21,7 +21,7 @@
     .ltorg
 .L_skip:
     ldr	r0, =0x05000340
-    ldr	r1, =0x09139E6C
+    ldr	r1, =ui_duel_text_just_a_moment_pal_0
     movs	r2, #192
     bl	LoadDataInWordChuncks
     ldr	r0, =0x09139F2C

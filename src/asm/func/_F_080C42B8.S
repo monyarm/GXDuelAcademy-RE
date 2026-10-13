@@ -54,17 +54,17 @@
     movs	r3, #2
     bl	F_080E3D74
     ldr	r0, =0x05000260
-    ldr	r1, =ui_number_glyphs_pal_1
+    ldr	r1, =ui_number_glyphs_pal_normal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010800
-    ldr	r1, =0x09287374
+    ldr	r1, =sprites_field_cards_b_tiles_table
     ldr	r1, [r1, #88]
     movs	r2, #16
     movs	r3, #4
     bl	F_080E3D74
     add	r5, #4
-    ldr	r0, =0x092845A0
+    ldr	r0, =sprites_field_cards_b_layouts_table
     ldr	r1, [r0, #88]
     ldr	r2, =0x00400003
     add	r0, r5, #0

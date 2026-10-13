@@ -33,8 +33,8 @@ def write_indexed(path: str, w: int, h: int, px: bytes, palette: list, transpare
 class Image:
     """Decoded PNG: .w, .h, .ctype, .depth, .palette [(r,g,b)], value(x, y)."""
 
-    def __init__(self, path: str):
-        data = open(path, 'rb').read()
+    def __init__(self, path, data: bytes = None):
+        data = data if data is not None else open(path, 'rb').read()
         assert data[:8] == b'\x89PNG\r\n\x1a\n', path
         pos, idat, self.palette = 8, b'', []
         while pos < len(data):
@@ -88,3 +88,74 @@ class Image:
         if self.depth < 8:
             return v[0] * 255 / ((1 << self.depth) - 1)
         return sum(v[:3]) / 3 if self.ctype in (2, 6) else v[0]
+
+
+def write_apng_indexed(path: str, w: int, h: int, frames: list, palette: list, delays: list,
+                       transparent=()) -> None:
+    """Animated 8-bit palette PNG: frames = [pixels], delays = [(num, den)]
+    seconds per frame; every frame is full size and replaces the last."""
+    trns = bytes(0 if i in set(transparent) else 255 for i in range(len(palette)))
+    out = [b'\x89PNG\r\n\x1a\n', _chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 3, 0, 0, 0)),
+           _chunk(b'acTL', struct.pack('>II', len(frames), 0)),
+           _chunk(b'PLTE', b''.join(bytes(c) for c in palette)), _chunk(b'tRNS', trns)]
+    seq = 0
+    for k, (px, (num, den)) in enumerate(zip(frames, delays)):
+        out.append(_chunk(b'fcTL', struct.pack('>IIIIIHHBB', seq, w, h, 0, 0, num, den, 1, 0)))
+        seq += 1
+        data = zlib.compress(b''.join(b'\0' + px[y * w:(y + 1) * w] for y in range(h)), 9)
+        if k == 0:
+            out.append(_chunk(b'IDAT', data))
+        else:
+            out.append(_chunk(b'fdAT', struct.pack('>I', seq) + data))
+            seq += 1
+    out.append(_chunk(b'IEND', b''))
+    with open(path, 'wb') as f:
+        f.write(b''.join(out))
+
+
+def read_apng_frames(path: str) -> list:
+    """Frames of an indexed APNG as full-canvas Images, composited per the
+    fcTL offsets, dispose and blend ops (blend 'over' treats tRNS-0
+    indices as transparent).  A plain PNG gives one frame."""
+    data = open(path, 'rb').read()
+    head, pos, chunks = data[:8], 8, []
+    while pos < len(data):
+        n, t = struct.unpack('>I4s', data[pos:pos + 8])
+        chunks.append((t, data[pos + 8:pos + 8 + n]))
+        pos += 12 + n
+    ihdr = next(b for t, b in chunks if t == b'IHDR')
+    W, H = struct.unpack('>II', ihdr[:8])
+    common = b''.join(_chunk(t, b) for t, b in chunks if t in (b'PLTE', b'tRNS'))
+    trns = next((b for t, b in chunks if t == b'tRNS'), b'')
+    frames, cur = [], None
+    for t, b in chunks:
+        if t == b'fcTL':
+            cur = dict(ctl=struct.unpack('>IIIIIHHBB', b), data=b'')
+            frames.append(cur)
+        elif t == b'IDAT' and cur is not None:
+            cur['data'] += b
+        elif t == b'fdAT':
+            cur['data'] += b[4:]
+    if not frames:          # plain PNG
+        return [Image(path, data)]
+    canvas, out = bytearray(W * H), []
+    for f in frames:
+        _, w, h, x0, y0, _, _, dispose, blend = f['ctl']
+        sub = Image(None, head + _chunk(b'IHDR', struct.pack('>II', w, h) + ihdr[8:]) + common
+                    + _chunk(b'IDAT', f['data']) + _chunk(b'IEND', b''))
+        before = bytes(canvas)
+        for y in range(h):
+            for x in range(w):
+                v = sub.value(x, y)[0]
+                if blend == 1 and v < len(trns) and trns[v] == 0:
+                    continue
+                canvas[(y0 + y) * W + x0 + x] = v
+        out.append(Image(None, head + _chunk(b'IHDR', ihdr) + common + _chunk(
+            b'IDAT', zlib.compress(b''.join(b'\0' + canvas[y * W:(y + 1) * W] for y in range(H))))
+            + _chunk(b'IEND', b'')))
+        if dispose == 1:
+            for y in range(h):
+                canvas[(y0 + y) * W + x0:(y0 + y) * W + x0 + w] = bytes(w)
+        elif dispose == 2:
+            canvas[:] = before
+    return out

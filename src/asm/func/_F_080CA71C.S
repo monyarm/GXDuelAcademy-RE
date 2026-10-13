@@ -72,7 +72,7 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010020
-    ldr	r1, =0x09522F88
+    ldr	r1, =ui_selector_arrows
     movs	r2, #16
     movs	r3, #2
     bl	F_080E3D74
@@ -81,7 +81,7 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000220
-    ldr	r1, =0x09523388
+    ldr	r1, =ui_selector_arrows_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0600F800
@@ -99,7 +99,7 @@
     bl	F_080DC76C
     mov	r6, r9
     add	r6, #132
-    ldr	r4, =0x095233A8
+    ldr	r4, =ui_selector_arrows_layout
     ldr	r0, =0x00010001
     mov	r8, r0
     add	r0, r6, #0

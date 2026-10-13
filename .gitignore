@@ -52,9 +52,16 @@ RE/PreviousGames/repos/
 /src/png/card_thumbs/*.gbapal
 /src/png/card_thumbs/*.bitcorr
 /src/audio/direct/
+/src/audio/samples/
+/src/audio/music/
+/src/audio/*.sf2
 /src/data/font_codes.json
 /src/png/font/
-/src/png/scenes/
+/src/png/card_rotation/
 /src/png/icons/*/
 /src/png/ui/
 /src/png/shopkeepers/
+/src/png/sprites/
+/src/png/fx/
+/src/png/cutins/
+/src/png/dialog_sprites/

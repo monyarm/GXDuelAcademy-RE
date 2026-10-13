@@ -40,7 +40,7 @@
     movs	r3, #3
     bl	F_080E3D74
     ldr	r0, =0x05000260
-    ldr	r1, =0x0945C318
+    ldr	r1, =ui_ui_elements_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06016300
@@ -57,7 +57,7 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06015180
-    ldr	r4, =0x09528FA8
+    ldr	r4, =ui_ui_elements
     movs	r2, #160
     lsl	r2, r2, #1
     add	r1, r4, #0

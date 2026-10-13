@@ -45,22 +45,22 @@
     bl	F_080E8B30
 .L_skip_2:
     ldr	r0, =0x06010000
-    ldr	r1, =0x097368BC
+    ldr	r1, =ui_title_backdrop
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
     ldr	r0, =0x06010200
-    ldr	r1, =0x097388BC
+    ldr	r1, =ui_title_backdrop_part2
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
     ldr	r0, =0x06014000
-    ldr	r1, =0x0973A8BC
+    ldr	r1, =ui_title_menu_buttons
     movs	r2, #16
     movs	r3, #8
     bl	F_080E3D74
     ldr	r0, =0x05000200
-    ldr	r1, =0x0973BD30
+    ldr	r1, =ui_title_backdrop_pal_0
     movs	r2, #224
     bl	LoadDataInWordChuncks
     movs	r5, #0
@@ -71,7 +71,7 @@
     bne	.L_skip_3
     add	r0, r6, #0
     add	r0, #40
-    ldr	r1, =0x0973BA4C
+    ldr	r1, =ui_title_menu_buttons_layout
     movs	r2, #128
     lsl	r2, r2, #18
     movs	r3, #1
@@ -81,7 +81,7 @@
     .ltorg
 .L_skip_3:
     add	r0, r4, #0
-    ldr	r1, =0x0973B8BC
+    ldr	r1, =ui_title_backdrop_layout
     movs	r2, #0
     movs	r3, #1
     bl	F_080E4618

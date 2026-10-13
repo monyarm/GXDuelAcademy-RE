@@ -71,11 +71,11 @@
     movs	r2, #1
     bl	F_080DA438
     ldr	r0, =0x05000200
-    ldr	r1, =0x0953DD34
+    ldr	r1, =sprites_winged_kuriboh_pal
     movs	r2, #64
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010400
-    ldr	r4, =0x09539D34
+    ldr	r4, =sprites_winged_kuriboh
     add	r1, r4, #0
     movs	r2, #16
     movs	r3, #16
@@ -90,7 +90,7 @@
     bl	F_080E3D74
     add	r4, r6, #0
     add	r4, #71
-    ldr	r0, =0x0953DD74
+    ldr	r0, =sprites_winged_kuriboh_layout
     mov	r8, r0
     movs	r2, #128
     lsl	r2, r2, #14

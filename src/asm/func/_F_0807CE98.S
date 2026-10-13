@@ -157,7 +157,7 @@
     lsl	r0, r0, #24
     lsr	r6, r0, #24
     ldr	r0, =0x06014000
-    ldr	r1, =0x09287374
+    ldr	r1, =sprites_field_cards_b_tiles_table
     mov	r2, r9
     lsl	r4, r2, #2
     add	r1, r4, r1
@@ -166,7 +166,7 @@
     mov	r3, r8
     bl	F_080E3D74
     ldr	r3, =0x020281AC
-    ldr	r0, =0x092845A0
+    ldr	r0, =sprites_field_cards_b_layouts_table
     add	r4, r4, r0
     ldr	r1, [r4, #0]
     cmp	r6, #7

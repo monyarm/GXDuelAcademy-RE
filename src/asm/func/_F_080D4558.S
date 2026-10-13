@@ -110,7 +110,7 @@
     movs	r3, #8
     bl	F_080E3D74
     ldr	r4, =0x05000200
-    ldr	r1, =0x0952ECC4
+    ldr	r1, =ui_card_backs_pal
     add	r0, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -119,22 +119,22 @@
     movs	r2, #3
     movs	r3, #1
     bl	F_080E3D74
-    ldr	r1, =0x0952F4E4
+    ldr	r1, =fx_transition_patterns_pal
     add	r0, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010140
-    ldr	r1, =0x0952ECE4
+    ldr	r1, =ui_card_backs
     movs	r2, #8
     movs	r3, #8
     bl	F_080E3D74
     ldr	r0, =0x06012200
-    ldr	r1, =0x0952F504
+    ldr	r1, =fx_transition_patterns
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
     ldr	r4, =0x0203CDE0
-    ldr	r1, =0x09531504
+    ldr	r1, =fx_transition_patterns_layout
     movs	r2, #136
     lsl	r2, r2, #17
     add	r0, r4, #0

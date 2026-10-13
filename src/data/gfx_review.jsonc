@@ -1,60 +1,21 @@
 {
-  // Human review of still-raw graphics candidates (tools/review_gfx.py).
-  // Key: file offset (hex).  status: ok = correct when composed;
-  // palette = needs its palette found; compose = needs composing work;
-  // jumbled = tiles/layout wrong; done = extracted.  name: what it is.
-  "10B8D48": {"status": "ok", "name": "Ritual card frame"},
-  "10BA260": {"status": "ok", "name": "Trap card frame"},
-  "10BB858": {"status": "done", "name": "Small card frame", "note": "needs palettes; composition not quite right"},
-  "10BC138": {"status": "done", "name": "Attribute icon", "note": "16x16: 4 tiles arranged 2x2, not a row"},
-  "10BC438": {"status": "done", "name": "Attribute icon"},
-  "10BC4B8": {"status": "done", "name": "Attribute icon"},
-  "10BC638": {"status": "done", "name": "Attribute icon"},
-  "10BC938": {"status": "done", "name": "Attribute icon"},
-  "10BC9B8": {"status": "done", "name": "Attribute icon"},
-  "1105B88": {"status": "done", "name": "4bpp font"},
-  "11D47A8": {"status": "ok", "name": "Explosion effect"},
-  "11D71C0": {"status": "ok", "name": "Destiny Board"},
-  "1251614": {"status": "ok", "name": "Card list background 1"},
-  "12552E2": {"status": "ok", "name": "Card list background 2"},
-  "1258FBA": {"status": "ok", "name": "Card list background 3"},
-  "125CC88": {"status": "ok", "name": "Card list background (fusion)"},
-  "1260956": {"status": "ok", "name": "Card list background (ritual)"},
-  "1264624": {"status": "ok", "name": "Card list background (Bottomless Trap Hole)"},
-  "12682D2": {"status": "ok", "name": "Card list background 7"},
-  "126BFA0": {"status": "ok", "name": "Card list background 8"},
-  "1270070": {"status": "ok", "name": "UI elements"},
-  "14EEF58": {"status": "ok", "name": "PDA UI 1"},
-  "14F02B8": {"status": "ok", "name": "PDA UI 2"},
-  "14F1E5C": {"status": "ok", "name": "PDA UI 3"},
-  "14F53C4": {"status": "ok", "name": "PDA call dialog element", "note": "possibly PDA phone-call dialog"},
-  "150E884": {"status": "ok", "name": "PDA call dialog element 2"},
-  "15179A0": {"status": "ok", "name": "Duel Puzzle background"},
-  "1518C18": {"status": "ok", "name": "Tutorial background"},
-  "15234A4": {"status": "ok", "name": "Dorothy full body", "note": "face is separate; several transparent colors"},
-  "152581C": {"status": "done", "name": "Dorothy face"},
-  "1526480": {"status": "ok", "name": "Sadie full body", "note": "face is separate; several transparent colors"},
-  "1527D6C": {"status": "done", "name": "Sadie face"},
-  "15289D0": {"status": "ok", "name": "Text background"},
-  "152D158": {"status": "ok", "name": "Pack opening briefcase"},
-  "152E470": {"status": "ok", "name": "Pack opening controls"},
-  "153779C": {"status": "ok", "name": "Password entry screen"},
-  "153E050": {"status": "ok", "name": "Konami logo"},
-  "153EB0C": {"status": "ok", "name": "Congratulations"},
-  "153F954": {"status": "ok", "name": "King of Games title"},
-  "1540678": {"status": "ok", "name": "Card back rotation 01"},
-  "1540CE0": {"status": "ok", "name": "Card back rotation 02"},
-  "15417EC": {"status": "ok", "name": "Card back rotation 03"},
-  "1542758": {"status": "ok", "name": "Card back rotation 04"},
-  "1543A00": {"status": "ok", "name": "Card back rotation 05"},
-  "1544EC0": {"status": "ok", "name": "Card back rotation 06"},
-  "1546480": {"status": "ok", "name": "Card back rotation 07"},
-  "1547A3C": {"status": "ok", "name": "Card back rotation 08"},
-  "1548E30": {"status": "ok", "name": "Card back rotation 09"},
-  "1549FB4": {"status": "ok", "name": "Card back rotation 10"},
-  "154AD54": {"status": "ok", "name": "Card back rotation 11"},
-  "154B6D4": {"status": "ok", "name": "Card back rotation 12"},
-  // 154B6D4 .. 1729054 inclusive: rotating card-front animations for many
-  // cards (status ok when composed; not listed individually).
-  "_ranges": [{"from": "154B6D4", "to": "1729054", "status": "ok", "name": "Card front rotation"}]
+  // Open graphics review items (tools/review_gfx.py shows these next to the
+  // matching candidate, or as their own card).  Key: file offset (hex).
+  // status: todo = known area not yet decoded; palette = needs its palette
+  // found; compose = needs an index/screen map or layout work; split = one
+  // sheet holding several variants; jumbled = tiles/layout wrong.
+  // Reviewed items that have been extracted are removed (see git history).
+  "11D79B4": {"status": "todo", "name": "Destiny Board BG palettes", "note": "0x300 B; _F_08084758 loads 128 B into BG palettes 2-5 (not the OBJ sheets' palette)"},
+  "172ADEC": {"status": "todo", "name": "Japanese title screen", "note": "palette missing, broken or not found (candidate 0x173417C); do not work on yet"},
+  "172D2CC": {"status": "compose", "name": "Title screen", "note": "index found. _F_080E88F8: scenery tiles 0x172950C (199 tiles at VRAM tile 1) + map 0x1731A0C (32x64) + BG palettes 0-5 from table 0x173427C (variant picked by bit fields of 0x0202B0C0+16, likely time of day x season). _F_080E8B30 (EN): tiles 0x172D2CC @VRAM tile 200 + 0x172F48C @470, palette 0x17341FC (4 banks -> BG 6-9), maps (30x20, F_080DC76C with tile offset) 0x1732EBC logo, 0x173381C copyright, 0x1733CCC castle silhouette (uses scenery banks 0-4, hence the off colors). JP: _F_080E8BC8, map 0x173336C?, palette 0x173417C"},
+  "118ED38": {"status": "todo", "name": "Unknown 8bpp", "note": "palette candidate 0x118EB78; 0x11A8A0C seems connected (same loader _F_08083BA8)"},
+  "11A8A0C": {"status": "todo", "name": "Unknown 8bpp (part 2?)", "note": "connected to 0x118ED38"},
+  "10BD7B8": {"status": "palette", "name": "Spell type icons", "note": "6 icons, 2x2 tiles each (768 B); palette unknown (candidates 0x11138C8, 0x144D1CC, 0x11420F4 all look wrong or unconfirmed)"},
+  "05EF654": {"status": "todo", "name": "Boot/UI table", "note": "read by _F_08000230 via 0x5EF650; mostly zeros"},
+  "05F8D20": {"status": "todo", "name": "Boot/UI graphics?", "note": "read by _F_08000E88/_F_08001094; starts with a count (0x0F) then BGR555-looking words"},
+  "0602348": {"status": "todo", "name": "Boot/UI graphics?", "note": "read by _F_08000E88; starts with a count (0x7C) then BGR555-looking words"},
+  "10BDC58": {"status": "todo", "name": "1bpp 8x8 digits", "note": "UI bank; read by _F_08002B88/_F_08002CB0/_F_08090B64"},
+  "144C9CC": {"status": "todo", "name": "8x8 font", "note": "256 x 8-byte glyphs, read by _F_080DFD34"},
+  "144D20C": {"status": "palette", "name": "Shared UI tiles", "note": "4064 B of 4bpp tiles loaded by many screens (_F_08002E18, _F_08090BF4, _F_0809CE64)"},
+  "14C34D4": {"status": "todo", "name": "Card pack tilemaps", "note": "174 KB; 49 pack cover layouts (yugiohgx-da wiki: CARD_PACK_TILES)"}
 }
