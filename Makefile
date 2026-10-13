@@ -414,6 +414,25 @@ $(STAMP_DIR)/format_ai_groups.stamp: $(wildcard $(DATA_DIR)/ai_groups/*.jsonc) $
 $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S): $(STAMP_DIR)/format_ai_groups.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
+# Tiled scenes: composed PNG + JSON per scene/frame, listed in
+# src/data/scenes.jsonc (tools/export_scenes.py, tools/gxda/scenes.py).
+SCENES_JSONC := $(DATA_DIR)/scenes.jsonc
+SCENE_FILES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import scenes as s; print(" ".join(f for e in s.entries() for f in s.frame_files(e)))')
+SCENE_SRC := $(foreach f,$(SCENE_FILES),$(PNG_DIR)/scenes/$(f).png $(PNG_DIR)/scenes/$(f).json)
+
+$(STAMP_DIR)/export_scenes.stamp: tools/export_scenes.py tools/gxda/scenes.py tools/gxda/pngio.py $(SCENES_JSONC) $(ORIG_ROM)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/export_scenes.py
+	@touch $@
+
+$(SCENE_SRC): $(STAMP_DIR)/export_scenes.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
+$(STAMP_DIR)/format_scenes.stamp: tools/format_scenes.py tools/gxda/scenes.py tools/gxda/pngio.py $(SCENES_JSONC) $(SCENE_SRC)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/format_scenes.py
+	@touch $@
+
 # Dialogue fonts: code list JSON + glyph-sheet PNGs (tools/export_font.py).
 FONT_S := $(GENERATED_ASM_DIR)/font.S
 FONT_SRC := $(DATA_DIR)/font_codes.json $(PNG_DIR)/font/font10.png $(PNG_DIR)/font/font12.png
@@ -435,7 +454,7 @@ $(ROM_FILLER): tools/gen_filler.py
 	@mkdir -p $(@D)
 	python3 $< $@
 
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(LINKER_SCRIPT)
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(STAMP_DIR)/format_scenes.stamp $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(GFX_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
 	$(OBJCOPY) -O binary tmp/temp.elf $@

@@ -34,7 +34,7 @@ Sizes are file offsets; % is of the 32 MiB ROM.
 - Gain: semantic links (code xrefs from data), not much coverage.
 - Done (data-table area 0x17D54A0..0x17FD8D0 only): 2146 pointers as `.word Name+1`, 58 `D_XXXXXXXX` labels where code loads the table; `card_effect_table` in 7-word records. Coverage 68.600% -> 68.680%. Pointer-like words in graphics/sound regions were left alone (likely coincidental).
 
-### [ ] 3. Tiled-scene graphics: ~4 MB (confirmed same format)
+### [x] 3. Tiled-scene graphics: ~4 MB (confirmed same format)
 - Format (`RE/research/card_pile_backgrounds.md`): u16 pal_n + 6 B filler + BGR555 palette, u16 tile_count + filler + 4bpp tiles, u16 pairs + filler + {src, dst} map pairs.
 - `0x14EEF58–0x1772E14` (2.6 MB, 158 code refs from menu/UI functions such as `_F_080BF110` and `_F_080C4838`) starts with exactly this header (`10 00 ×4`, then 16 colors).
 - `0x12515F4–0x13F6DF0` (1.7 MB) holds the 8 card piles (~160 KB) followed by more scenes (62 code refs).
@@ -42,6 +42,7 @@ Sizes are file offsets; % is of the 32 MiB ROM.
 - Coverage up to about +12 pts. Needs an exporter, a formatter and Make rules, using the same pattern as `export_duelists.py`/`format_duelists.py`.
 - Attempt reverted (d1af52d): the 558 "scenes" were byte-exact but most rendered as garbage. The triple-repeat header check accepts things that are not tiled scenes, or the format differs per screen. Next attempt is reviewer-in-the-loop: render each candidate (composed screen and raw tile sheet) into a contact sheet keyed by offset; the user labels which are real, what they are, and what looks wrong; only confirmed formats get an exporter.
 - Review tool landed: `tools/review_gfx.py`. Composed renders (map pairs applied, palette banks, flips) look correct for the first samples (UI card frame at `0x14EEF58`, duel card-pile background at `0x1251614`), so the reverted extraction was probably right about the format; the misleading part was the PNG form (raw deduplicated tile sheet with a 16-color preview palette). The next export should keep an image the user can recognise: the composed screen as the editable PNG, plus the tile order/map in JSON.
+- Done (reviewed): 41 named scenes + card-back and 42 card-front rotation animations (546 images) via `export_scenes.py`/`format_scenes.py`, registry `src/data/scenes.jsonc`, review verdicts in `src/data/gfx_review.jsonc`. Coverage 74.978% -> 81.592%. Remaining scene-format candidates stay raw until reviewed.
 
 ### [ ] 4. UI graphics bank, `0x10BD7B8–0x11F24DC` (1.26 MB, 153 refs, 67 functions)
 - Mixed small assets: 4bpp tiles and 32 B palettes, and 1bpp 8×8 fonts (`0x10BDC58`: digit glyphs `70 50 50 50…`).

@@ -20,9 +20,13 @@ Decoder exists in the reference toolchain
 `_decode_card_pile`); it crops the used screen area and renders with
 palette banks.
 
-## Status: NOT extracted
+## Status: extracted (composed)
 
-Deliberately skipped for the PNG-source-of-truth pipeline: re-encoding
-an edited PNG would require reimplementing tile dedup + sparse screen
-map synthesis, and the region is only ~160 KB.  The area stays inside
-the main.S incbin range.  Revisit if pile art editing is ever needed.
+All human-confirmed scenes in this format (card lists, PDA UI, title
+screens, character bodies, card back/front rotation animations) are
+extracted by `tools/export_scenes.py` from `src/data/scenes.jsonc`. The
+editable PNG is the composed screen (palette banks and flips applied),
+not the deduplicated tile sheet: an earlier attempt exported tile sheets
+with a 16-color preview palette and looked like garbage although the
+data was right. Rebuild reads each tile back from its first visible
+screen cell; off-screen tiles are kept in the JSON sidecar.

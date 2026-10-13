@@ -17,9 +17,8 @@ a flag bit in the text state).
 """
 
 import struct
-import zlib
 
-from gxda import paths, rom
+from gxda import paths, pngio, rom
 
 CODES = 0x14345A4
 COUNT = 0x1435474
@@ -69,77 +68,15 @@ def rows_to_png(path: str, glyphs: list[list[int]], cw: int, h: int) -> None:
             for x in range(cw):
                 if r >> (cw - 1 - x) & 1:
                     px[(y0 + y) * w + x0 + x] = 255
-    raw = b''.join(b'\0' + bytes(px[y * w:(y + 1) * w]) for y in range(ht))
-
-    def chunk(t, d):
-        return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d))
-    with open(path, 'wb') as f:
-        f.write(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, ht, 8, 0, 0, 0, 0))
-                + chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b''))
-
-
-def _read_png(path: str):
-    """Minimal PNG reader -> (w, h, ink(x, y) -> bool).  Handles 8-bit
-    gray/RGB/RGBA/gray-alpha and 1/2/4/8-bit palette or gray, any filter."""
-    data = open(path, 'rb').read()
-    assert data[:8] == b'\x89PNG\r\n\x1a\n', path
-    pos, idat, pal = 8, b'', None
-    while pos < len(data):
-        n, t = struct.unpack('>I4s', data[pos:pos + 8])
-        body = data[pos + 8:pos + 8 + n]
-        if t == b'IHDR':
-            w, h, depth, ctype, _, _, interlace = struct.unpack('>IIBBBBB', body)
-            assert interlace == 0, f'{path}: interlaced PNG not supported'
-        elif t == b'PLTE':
-            pal = [body[i:i + 3] for i in range(0, len(body), 3)]
-        elif t == b'IDAT':
-            idat += body
-        pos += 12 + n
-    chans = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[ctype]
-    bpp_bits = depth * chans
-    stride = (w * bpp_bits + 7) // 8
-    step = max(1, bpp_bits // 8)
-    raw = zlib.decompress(idat)
-    out, prev = [], bytearray(stride)
-    for y in range(h):
-        ft, line = raw[y * (stride + 1)], bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
-        for i in range(stride):
-            a = line[i - step] if i >= step else 0
-            b, c = prev[i], prev[i - step] if i >= step else 0
-            if ft == 1:
-                line[i] = (line[i] + a) & 255
-            elif ft == 2:
-                line[i] = (line[i] + b) & 255
-            elif ft == 3:
-                line[i] = (line[i] + (a + b) // 2) & 255
-            elif ft == 4:
-                p = a + b - c
-                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
-                line[i] = (line[i] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
-        out.append(bytes(line))
-        prev = line
-
-    def lum(x, y):
-        line = out[y]
-        if depth < 8:
-            per = 8 // depth
-            v = (line[x // per] >> (8 - depth * (x % per + 1))) & ((1 << depth) - 1)
-            if ctype == 3:
-                return sum(pal[v]) / 3
-            return v * 255 / ((1 << depth) - 1)
-        v = line[x * chans:(x + 1) * chans]
-        if ctype == 3:
-            return sum(pal[v[0]]) / 3
-        return sum(v[:3]) / 3 if ctype in (2, 6) else v[0]
-    return w, h, lambda x, y: lum(x, y) >= 128
+    pngio.write_gray(path, w, ht, bytes(px))
 
 
 def png_to_rows(path: str, cw: int, h: int, count: int) -> list[list[int]]:
-    w, ht, ink = _read_png(path)
-    assert w == PER_ROW * cw, f'{path}: width must be {PER_ROW * cw}'
+    im = pngio.Image(path)
+    assert im.w == PER_ROW * cw, f'{path}: width must be {PER_ROW * cw}'
     glyphs = []
     for g in range(count):
         x0, y0 = (g % PER_ROW) * cw, (g // PER_ROW) * h
-        glyphs.append([sum(1 << (cw - 1 - x) for x in range(cw) if ink(x0 + x, y0 + y))
+        glyphs.append([sum(1 << (cw - 1 - x) for x in range(cw) if im.luminance(x0 + x, y0 + y) >= 128)
                        for y in range(h)])
     return glyphs
