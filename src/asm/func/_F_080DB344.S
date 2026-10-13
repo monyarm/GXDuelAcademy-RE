@@ -62,7 +62,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r1, =0x0954BB8C
+    ldr	r1, =scene_card_rotation_hero_signal
     lsl	r0, r0, #2
     add	r0, r0, r1
     ldr	r3, [r0, #0]

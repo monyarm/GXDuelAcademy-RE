@@ -153,6 +153,34 @@ def coverage(rom_path=paths.ROM_PATH, main_asm=ROOT_MAIN):
     }
 
 
+LITERAL = re.compile(r'(?:\bldr\s+\w+,\s*=|^\s*\.word\s+)([^@\n]+)', re.M)
+NUMBER = re.compile(r'^(?:0x[0-9A-Fa-f]+|\d+)$')
+ADDRESS = re.compile(r'^0x0?[2389][0-9A-Fa-f]{6}$')
+
+
+def literal_stats(func_dir=os.path.join(paths.ASM_DIR, 'func')):
+    """Pool literals (`ldr rX, =...`) and `.word` entries in function
+    sources: how many are symbolic (label/constant) vs raw numbers."""
+    total = named = addr_total = addr_named = 0
+    for name in os.listdir(func_dir):
+        if not name.endswith('.S'):
+            continue
+        with open(os.path.join(func_dir, name)) as fh:
+            for m in LITERAL.finditer(fh.read()):
+                for item in m.group(1).split(','):
+                    item = item.strip()
+                    raw = bool(NUMBER.match(item))
+                    total += 1
+                    named += not raw
+                    if raw and ADDRESS.match(item):
+                        addr_total += 1
+                    elif not raw and not item.startswith('.L'):
+                        addr_total += 1
+                        addr_named += 1
+    return {'literals': total, 'named': named,
+            'address_literals': addr_total, 'address_named': addr_named}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--all', action='store_true',
@@ -169,6 +197,12 @@ def main(argv=None):
     print(f'Incbin\'d : {rep["undecoded"]} bytes '
           f'({100 - rep["percent_decoded"]:.3f}% of ROM) across '
           f'{len(rep["regions"])} contiguous region(s)')
+    lit = literal_stats()
+    rep['literal_stats'] = lit
+    print(f'Literals : {lit["named"]}/{lit["literals"]} named '
+          f'({lit["named"] / max(1, lit["literals"]) * 100:.3f}%) in function pools/tables')
+    print(f'  address-like: {lit["address_named"]}/{lit["address_literals"]} named '
+          f'({lit["address_named"] / max(1, lit["address_literals"]) * 100:.3f}%)')
     limit = len(rep['regions']) if args.all else min(args.top, len(rep['regions']))
     if limit:
         print(f'\nUndecoded regions ({"all" if args.all else f"top {limit}"}, '

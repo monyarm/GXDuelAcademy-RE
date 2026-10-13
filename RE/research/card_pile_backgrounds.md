@@ -24,7 +24,7 @@ palette banks.
 
 All human-confirmed scenes in this format (card lists, PDA UI, title
 screens, character bodies, card back/front rotation animations) are
-extracted by `tools/export_scenes.py` from `src/data/scenes.jsonc`. The
+extracted by `tools/export_scenes.py` (scene includes in `main.S`, root tables in `src/data/scene_tables.jsonc`). The
 editable PNG is the composed screen (palette banks and flips applied),
 not the deduplicated tile sheet: an earlier attempt exported tile sheets
 with a 16-color preview palette and looked like garbage although the

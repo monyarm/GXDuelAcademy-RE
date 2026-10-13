@@ -51,7 +51,7 @@
     bgt	.L_skip
     cmp	r6, #2
     blt	.L_skip
-    ldr	r3, =0x09270070
+    ldr	r3, =scene_ui_elements
 .L_skip:
     ldr	r2, =0x0200A2A0
     ldr	r0, =0x0000180C

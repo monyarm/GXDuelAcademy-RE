@@ -19,7 +19,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x09559330
+    ldr	r0, =scene_card_rotation_winged_kuriboh
     ldr	r3, [r0, #48]
     movs	r0, #240
     lsl	r0, r0, #5

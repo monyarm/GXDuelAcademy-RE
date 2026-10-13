@@ -1,0 +1,59 @@
+{
+  // Scene root tables: a pointer table in the ROM listing scenes or
+  // animations.  "root" = file offset of the table; "names" = one name per
+  // slot, in table order (entry stems are <table>_<name>).  The table
+  // length is checked against the ROM.  tools/format_scenes.py generates
+  // scenes/<table>.S (the entries, contiguous, in ROM order) and
+  // scenes/<table>_table.S (the pointer table).
+  "card_rotation": {
+    // random card rotation animation (picked by _F_080DA6AC); names = card shown
+    "root": "0x17F3A1C",
+    "names": [
+      "Blue-Eyes White Dragon",
+      "Exodia the Forbidden One",
+      "Summoned Skull",
+      "Dark Magician",
+      "Kuriboh",
+      "B. Skull Dragon",
+      "Raigeki",
+      "Dark Hole",
+      "Black Luster Soldier",
+      "Gemini Elf",
+      "Meteor B. Dragon",
+      "Magician of Black Chaos",
+      "Jinzo",
+      "Dark Magician Girl",
+      "Polymerization",
+      "Soul Release",
+      "The Unhappy Maiden",
+      "Mirror Force",
+      "Cyber Jar",
+      "Aqua Chorus",
+      "Injection Fairy Lily",
+      "Goblin Attack Force",
+      "Destiny Board",
+      "Toon Dark Magician Girl",
+      "F.G.D.",
+      "Des Koala",
+      "Ojama Yellow",
+      "A Hero Emerges",
+      "Mokey Mokey",
+      "Master of Oz",
+      "Elemental Hero Avian",
+      "Elemental Hero Burstinatrix",
+      "Elemental Hero Clayman",
+      "Kangaroo Champ",
+      "Ancient Gear Golem",
+      "Elemental Hero Flame Wingman",
+      "Steam Gyroid",
+      "Gyroid",
+      "UFOroid",
+      "Cyber End Dragon"
+    ]
+  },
+  "card_list_background": {
+    // duel-screen card list backgrounds (loaded around 0x08085E3C)
+    "root": "0x12515F4",
+    "names": ["1", "2", "3", "Fusion", "Ritual", "Bottomless Trap Hole", "7", "8"]
+  }
+}

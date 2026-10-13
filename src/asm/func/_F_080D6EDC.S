@@ -63,7 +63,7 @@
     bl	LoadDataInWordChuncks
     add	r3, r6, #0
     ldr	r1, =0x095372EC
-    ldr	r6, =0x0953779C
+    ldr	r6, =scene_password_entry_screen
     movs	r0, #128
     lsl	r0, r0, #5
     add	r5, r0, #0
@@ -93,7 +93,7 @@
     movs	r2, #0
     movs	r3, #2
     bl	CardPileBackgroundLoad
-    ldr	r1, =0x095289D0
+    ldr	r1, =scene_text_background
     add	r1, #8
     ldr	r0, =0x05000060
     movs	r2, #32

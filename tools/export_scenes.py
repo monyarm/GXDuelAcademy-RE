@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Extract the tiled scenes listed in src/data/scenes.jsonc (gitignored):
+"""Extract the tiled scenes included by src/asm/main.S (gitignored):
 
-  src/png/scenes/<name>.png  + .json    single scene
-  src/png/scenes/<name>/fNN.png + .json animation frames
+  src/png/scenes/<name>.png + .json   single scene, or an animation as a
+                                      spritesheet (frames in a grid, each
+                                      frame's palette in its own blocks)
 The PNG is the composed screen (palette PNG, every bank's color 0
 transparent); the JSON keeps the map pairs, off-screen tiles and palette
 high bits.  Each export is checked to rebuild byte-exactly.  Existing
@@ -33,17 +34,22 @@ def main() -> int:
     force = '--force' in sys.argv
     n = 0
     for e in scenes.entries():
-        for off, stem in zip(e['frames'], scenes.frame_files(e)):
-            base = os.path.join(DIR, stem)
-            if not force and os.path.exists(base + '.png') and os.path.exists(base + '.json'):
-                continue
-            os.makedirs(os.path.dirname(base), exist_ok=True)
-            s = scenes.parse(off)
-            side = scenes.export(s, base + '.png')
-            with open(base + '.json', 'w') as f:
-                json.dump(side, f, separators=(',', ':'))
-            assert pack(*scenes.rebuild(base + '.png', side)) == rom.read(off, s['size']), stem
-            n += 1
+        base = os.path.join(DIR, e['stem'])
+        if not force and os.path.exists(base + '.png') and os.path.exists(base + '.json'):
+            continue
+        os.makedirs(DIR, exist_ok=True)
+        frames = [scenes.parse(off) for off in e['frames']]
+        if e['table'] is None:
+            side = scenes.export(frames[0], base + '.png')
+            built = [scenes.rebuild(base + '.png', side)]
+        else:
+            side = scenes.export_sheet(frames, base + '.png')
+            built = scenes.rebuild_sheet(base + '.png', side)
+        with open(base + '.json', 'w') as f:
+            json.dump(side, f, separators=(',', ':'))
+        for off, s, b in zip(e['frames'], frames, built):
+            assert pack(*b) == rom.read(off, s['size']), e['stem']
+        n += 1
     print(f'Extracted {n} scene images -> {DIR}')
     return 0
 

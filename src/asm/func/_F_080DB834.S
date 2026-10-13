@@ -61,7 +61,7 @@
     ldr	r6, =0x02019E71
     add	r0, r6, #0
     bl	F_080DB78C
-    ldr	r0, =0x0954BB8C
+    ldr	r0, =scene_card_rotation_hero_signal
     ldr	r3, [r0, #0]
     movs	r0, #240
     lsl	r0, r0, #5

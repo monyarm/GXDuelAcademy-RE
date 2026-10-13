@@ -12,21 +12,29 @@ palette bank (12-15).  See RE/research/card_pile_backgrounds.md.
 Editable form: the composed screen as an 8-bit palette PNG (index =
 bank * 16 + pixel; every bank's color 0 transparent) plus JSON with the
 exact map pairs, tiles not visible on screen, and palette high bits.
-Scenes and animations are listed in src/data/scenes.jsonc.
+Scenes are declared by their includes in the ROM layout itself:
+`.include "scenes/<name>.S"   @ 0xOFFSET` lines in src/asm/main.S, where
+the comment gives the scene's file offset for extraction.  An offset holding a
+frame-pointer table immediately followed by its first frame is an
+animation, exported as one spritesheet.
 """
 
 import os
+import re
 import struct
 
 from gxda import jsonc, paths, pngio, rom
 
-REGISTRY = os.path.join(paths.DATA_DIR, 'scenes.jsonc')
+LAYOUT = os.path.join(paths.ASM_DIR, 'main.S')
+TABLES_JSON = os.path.join(paths.DATA_DIR, 'scene_tables.jsonc')
+SCENE_LINE = re.compile(r'^\s*\.include\s+"scenes/([^"]+)\.S"\s*@\s*(0x[0-9A-Fa-f]+)', re.M)
 SCREEN_W = 32          # cells per screen row
 MAGENTA = (255, 0, 255)
 
 
-def load() -> list[dict]:
-    return jsonc.load_jsonc(REGISTRY)['scenes']
+def declared() -> list[tuple[str, int]]:
+    """(name, file offset) for every scene include of the layout."""
+    return [(m.group(1), int(m.group(2), 16)) for m in SCENE_LINE.finditer(open(LAYOUT).read())]
 
 
 def _count(data: bytes, pos: int) -> int:
@@ -51,11 +59,13 @@ def parse(off: int) -> dict:
                 size=size)
 
 
-def anim_frames(table: int) -> list[int]:
-    """Frame offsets of an animation: its pointer table is immediately
-    followed by the first frame, which gives the frame count."""
+def anim_frames(table: int) -> list[int] | None:
+    """Frame offsets if `table` is an animation: a pointer table immediately
+    followed by its first frame (which gives the frame count); else None."""
     first = struct.unpack('<I', rom.read(table, 4))[0] - paths.ROM_BASE
     n = (first - table) // 4
+    if not (2 <= n <= 256 and first == table + 4 * n):
+        return None
     return [p - paths.ROM_BASE for p in struct.unpack(f'<{n}I', rom.read(table, 4 * n))]
 
 
@@ -95,14 +105,52 @@ def compose(s: dict) -> tuple[int, int, bytes]:
     return w, h, bytes(px)
 
 
-def visible_tiles(s_pairs: list, tile_n: int) -> dict:
-    """Tile index -> (cell, dst) of its first visible use."""
+def content_box(w: int, h: int, px: bytes) -> tuple:
+    """(left, top, right, bottom) in pixels of the non-transparent area,
+    rounded out to whole 8x8 cells (empty image -> one cell)."""
+    xs = [i % w for i, v in enumerate(px) if v & 15]
+    ys = [i // w for i, v in enumerate(px) if v & 15]
+    if not xs:
+        return (0, 0, 8, 8)
+    return (min(xs) // 8 * 8, min(ys) // 8 * 8,
+            -(-(max(xs) + 1) // 8) * 8, -(-(max(ys) + 1) // 8) * 8)
+
+
+def _inside(pos: int, box: tuple) -> bool:
+    x, y = (pos % SCREEN_W) * 8, (pos // SCREEN_W) * 8
+    return box[0] <= x < box[2] and box[1] <= y < box[3]
+
+
+def visible_tiles(s_pairs: list, tile_n: int, box: tuple) -> dict:
+    """Tile index -> (cell, dst) of its first use inside the kept box."""
     out = {}
     for pos, dst in sorted(cells(s_pairs).items()):
         t = dst & 0x3FF
-        if t < tile_n and t not in out:
+        if t < tile_n and t not in out and _inside(pos, box):
             out[t] = (pos, dst)
     return out
+
+
+def _crop(w: int, px: bytes, box: tuple) -> bytes:
+    return b''.join(px[y * w + box[0]:y * w + box[2]] for y in range(box[1], box[3]))
+
+
+FULL_SCREEN = (SCREEN_W * 8, 160)
+
+
+def _trim(w: int, h: int, box: tuple) -> dict:
+    """Only what can't be inferred: "screen" when not the full 256x160,
+    "trim" left/top when nonzero (right/bottom follow from the image size)."""
+    out = {} if (w, h) == FULL_SCREEN else {'screen': [w, h]}
+    trim = {k: v for k, v in (('left', box[0]), ('top', box[1])) if v}
+    return {**out, **({'trim': trim} if trim else {})}
+
+
+def _box(side: dict, iw: int, ih: int) -> tuple:
+    """Kept area in screen pixels, from the sidecar and the image size."""
+    t = side.get('trim', {})
+    x, y = t.get('left', 0), t.get('top', 0)
+    return (x, y, x + iw, y + ih)
 
 
 def rgb(c: int) -> tuple:
@@ -114,14 +162,23 @@ def bgr(r: int, g: int, b: int) -> int:
 
 
 def export(s: dict, png_path: str) -> dict:
-    """Write the composed PNG; return the JSON sidecar."""
+    """Write the composed PNG, trimmed to its content; return the sidecar."""
     w, h, px = compose(s)
+    box = content_box(w, h, px)
     used = max(px) + 1 if px else 1
     palette = [rgb(c) for c in s['pal']] + [MAGENTA] * max(0, used - len(s['pal']))
-    pngio.write_indexed(png_path, w, h, px, palette,
+    pngio.write_indexed(png_path, box[2] - box[0], box[3] - box[1], _crop(w, px, box), palette,
                         transparent=range(0, len(palette), 16))
-    vis = visible_tiles(s['pairs'], len(s['tiles']))
-    return {'palette_size': len(s['pal']),
+    return sidecar(s, w, h, box)
+
+
+def sidecar(s: dict, w: int, h: int, box: tuple) -> dict:
+    """JSON sidecar.  "screen" is the full composed size and "trim" how many
+    pixels were cut from each side, so the original placement (e.g. a
+    centered character) can be restored."""
+    vis = visible_tiles(s['pairs'], len(s['tiles']), box)
+    return {**_trim(w, h, box),
+            'palette_size': len(s['pal']),
             'palette_high_bits': [i for i, c in enumerate(s['pal']) if c & 0x8000],
             'tile_count': len(s['tiles']),
             'hidden_tiles': {str(t): s['tiles'][t].hex() for t in range(len(s['tiles'])) if t not in vis},
@@ -131,43 +188,110 @@ def export(s: dict, png_path: str) -> dict:
 def rebuild(png_path: str, side: dict) -> tuple[list, bytes, list]:
     """(palette words, tile bytes, pairs) from the edited PNG + sidecar."""
     im = pngio.Image(png_path)
+    return _rebuild(im, png_path, side, 0, 0, 0, im.w, im.h)
+
+
+def _rebuild(im, png_path: str, side: dict, x0: int, y0: int, base: int,
+             iw: int, ih: int) -> tuple[list, bytes, list]:
     assert im.ctype == 3, f'{png_path}: must stay an indexed (palette) PNG'
     n = side['palette_size']
-    assert len(im.palette) >= n, f'{png_path}: palette shrank below {n} colors'
+    assert len(im.palette) >= base + n, f'{png_path}: palette shrank below {base + n} colors'
     high = set(side['palette_high_bits'])
-    pal = [bgr(*im.palette[i]) | (0x8000 if i in high else 0) for i in range(n)]
+    pal = [bgr(*im.palette[base + i]) | (0x8000 if i in high else 0) for i in range(n)]
     tile_n = side['tile_count']
     tiles = [bytes.fromhex(side['hidden_tiles'][str(t)]) if str(t) in side['hidden_tiles'] else None
              for t in range(tile_n)]
-    for t, (pos, dst) in visible_tiles(side['pairs'], tile_n).items():
+    box = _box(side, iw, ih)
+    for t, (pos, dst) in visible_tiles(side['pairs'], tile_n, box).items():
         hf, vf, bank = dst >> 10 & 1, dst >> 11 & 1, dst >> 12
         nib = [0] * 64
         for y in range(8):
             for x in range(8):
-                v = im.value((pos % SCREEN_W) * 8 + x, (pos // SCREEN_W) * 8 + y)[0]
-                assert v >> 4 == bank, (f'{png_path}: cell {pos} uses colors outside '
-                                        f'palette bank {bank} (index {v})')
+                v = im.value(x0 + (pos % SCREEN_W) * 8 - box[0] + x,
+                             y0 + (pos // SCREEN_W) * 8 - box[1] + y)[0] - base
+                assert 0 <= v and v >> 4 == bank, (f'{png_path}: cell {pos} uses colors outside '
+                                                   f'palette bank {bank} (index {v + base})')
                 nib[(7 - y if vf else y) * 8 + (7 - x if hf else x)] = v & 15
         tiles[t] = bytes(nib[i] | nib[i + 1] << 4 for i in range(0, 64, 2))
     return pal, b''.join(tiles), side['pairs']
 
 
-def entries() -> list[dict]:
-    """Registry entries with slug, kind and frame offsets resolved."""
+def _entry(stem: str, off: int) -> dict:
+    frames = anim_frames(off)
+    return dict(stem=stem, table=off if frames else None, frames=frames or [off])
+
+
+def tables() -> dict:
+    """Scene root tables from src/data/scene_tables.jsonc:
+    name -> (root offset, [entries in table order])."""
     from gxda import slug
-    items = load()
-    out = []
-    for item, stem in zip(items, slug.unique_slugs([i['name'] for i in items], fallback='scene')):
-        if 'table' in item:
-            table = int(item['table'], 16)
-            out.append(dict(stem=stem, table=table, frames=anim_frames(table)))
-        else:
-            out.append(dict(stem=stem, table=None, frames=[int(item['offset'], 16)]))
+    out = {}
+    for name, t in jsonc.load_jsonc(TABLES_JSON).items():
+        root, names = int(t['root'], 16), t['names']
+        ptrs = [p - paths.ROM_BASE for p in struct.unpack(f'<{len(names)}I', rom.read(root, 4 * len(names)))]
+        nxt = struct.unpack('<I', rom.read(root + 4 * len(names), 4))[0] - paths.ROM_BASE
+        assert nxt not in range(min(ptrs), max(ptrs) + 0x40000) or nxt in ptrs, \
+            f'{TABLES_JSON}: table {name} seems longer than its {len(names)} names'
+        stems = slug.unique_slugs(names, prefix=name)
+        out[name] = (root, [_entry(st, p) for st, p in zip(stems, ptrs)])
     return out
 
 
-def frame_files(e: dict) -> list[str]:
-    """PNG stem (relative to src/png/scenes) for each frame of an entry."""
-    if e['table'] is None:
-        return [e['stem']]
-    return [f'{e["stem"]}/f{k:02d}' for k in range(len(e['frames']))]
+def declared_entries() -> list[dict]:
+    """Scenes/animations included individually by the layout."""
+    return [_entry(stem, off) for stem, off in declared()]
+
+
+def entries() -> list[dict]:
+    return declared_entries() + [e for _, es in tables().values() for e in es]
+
+
+SHEET_COLUMNS = 4
+
+
+def _banks(pal_n: int) -> int:
+    return -(-pal_n // 16)
+
+
+def export_sheet(frames: list, png_path: str) -> dict:
+    """Animation spritesheet: frames in a SHEET_COLUMNS grid, each frame's
+    palette in its own run of 16-color blocks of the sheet palette."""
+    comps = [compose(s) for s in frames]
+    boxes = [content_box(*c) for c in comps]
+    box = (min(b[0] for b in boxes), min(b[1] for b in boxes),
+           max(b[2] for b in boxes), max(b[3] for b in boxes))   # shared by all frames
+    fw, fh = box[2] - box[0], box[3] - box[1]
+    cols = min(SHEET_COLUMNS, len(frames))
+    rows = -(-len(frames) // cols)
+    w, h = cols * fw, rows * fh
+    px = bytearray(w * h)
+    palette, sides, base = [], [], 0
+    for k, (s, (cw, ch, cpx)) in enumerate(zip(frames, comps)):
+        used = max(cpx) + 1
+        banks = max(_banks(len(s['pal'])), _banks(used))
+        assert base + banks * 16 <= 256, 'animation needs more than 256 colors'
+        fpal = [rgb(c) for c in s['pal']] + [MAGENTA] * (banks * 16 - len(s['pal']))
+        palette += fpal
+        x0, y0 = (k % cols) * fw, (k // cols) * fh
+        for y in range(box[1], min(box[3], ch)):
+            for x in range(box[0], min(box[2], cw)):
+                px[(y0 + y - box[1]) * w + x0 + x - box[0]] = base + cpx[y * cw + x]
+        side = sidecar(s, cw, ch, box)
+        side['palette_base'] = base
+        sides.append(side)
+        base += banks * 16
+    pngio.write_indexed(png_path, w, h, bytes(px), palette,
+                        transparent=range(0, len(palette), 16))
+    return {'frame_width': fw, 'frame_height': fh, 'columns': cols, 'frames': sides}
+
+
+def rebuild_sheet(png_path: str, sheet: dict) -> list:
+    """[(palette, tiles, pairs)] per frame from the edited spritesheet."""
+    im = pngio.Image(png_path)
+    out = []
+    for k, side in enumerate(sheet['frames']):
+        x0 = (k % sheet['columns']) * sheet['frame_width']
+        y0 = (k // sheet['columns']) * sheet['frame_height']
+        out.append(_rebuild(im, png_path, side, x0, y0, side['palette_base'],
+                            sheet['frame_width'], sheet['frame_height']))
+    return out

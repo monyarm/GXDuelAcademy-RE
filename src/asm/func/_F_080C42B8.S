@@ -28,7 +28,7 @@
     bl	FastClearMemory
     movs	r0, #2
     str	r0, [sp, #0]
-    ldr	r0, =0x0950E884
+    ldr	r0, =scene_pda_call_dialog_element_2
     str	r0, [sp, #4]
     add	r0, r4, #0
     movs	r1, #1

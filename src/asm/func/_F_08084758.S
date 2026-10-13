@@ -23,7 +23,7 @@
     lsl	r2, r2, #1
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r3, =0x091D71C0
+    ldr	r3, =scene_destiny_board
     movs	r0, #0
     movs	r1, #16
     movs	r2, #1
@@ -34,7 +34,7 @@
     lsr	r2, r2, #16
     movs	r0, #128
     lsl	r0, r0, #3
-    ldr	r3, =0x091D47A8
+    ldr	r3, =scene_explosion_effect
     movs	r1, #32
     bl	F_080DC594
     ldr	r0, =0x05000040

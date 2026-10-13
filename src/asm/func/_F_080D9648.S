@@ -35,7 +35,7 @@
     lsl	r2, r2, #1
     movs	r1, #176
     str	r1, [sp, #0]
-    ldr	r1, =0x095289D0
+    ldr	r1, =scene_text_background
     str	r1, [sp, #4]
     movs	r1, #3
     movs	r3, #1

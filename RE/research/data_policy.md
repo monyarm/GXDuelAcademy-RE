@@ -44,7 +44,7 @@ Rationale:
 | Card thumbnails, 1201 slots (32x32 8bpp PNG/bitcorr) | extracted | *(nothing)* | `src/png/card_thumbs/<password>.png` ← palettes `0xF61184`, bitmaps `0xF73DC4` + bintopng |
 | Booster-pack art, 49 slots incl. generic `_extra` (PNG/bitcorr) | extracted | *(nothing)* | `src/png/packs/<pack-slug>.png` ← ptr table `0x147EBB0`, palettes `0x14C2274` + bintopng |
 | Location thumbnails, 26 ids x 3 times-of-day (PNG/bitcorr) | extracted | `src/data/locations.jsonc` (authored ordered hierarchy) | `src/png/locations/<Area> (<Location>) [<Period>].png` ← root `0x1772E14` + bintopng |
-| Tiled scenes, 72 entries / 546 images (composed PNG + JSON) | extracted | `src/data/scenes.jsonc` (names, offsets, animation tables) | `src/png/scenes/<name>[/fNN].{png,json}` ← `tools/export_scenes.py` |
+| Tiled scenes, 72 images (composed PNG / spritesheet + JSON) | extracted | scene includes in `main.S`; `src/data/scene_tables.jsonc` (root tables, names) | `src/png/scenes/<name>[/fNN].{png,json}` ← `tools/export_scenes.py` |
 | Dialogue fonts (code list + 2 glyph sheets) | extracted | *(nothing)* | `src/data/font_codes.json`, `src/png/font/font<h>.png` ← `tools/export_font.py` |
 | Duelist portraits, 29 ids x 5 variants (PNG/bitcorr) | extracted | *(nothing; names from characters.json)* | `src/png/duelists/<slug>_v<k>.png` ← roots `0x11F24DC`/`0x1250780` + bintopng |
 | Sound archive MATRIX1, 172 blocks (labeled raw incbin slices) | split, not decoded | *(nothing)* | `tmp/generated/sound_archive.S` ← `0x1EE230..0x5E66C0` |

@@ -14,7 +14,7 @@
     add	r6, r4, #0
     cmp	r0, #0
     bne	.L_skip
-    ldr	r7, =0x09540648
+    ldr	r7, =scene_card_rotation_back
     ldrb	r0, [r6, #2]
     cmp	r0, #2
     bne	.L_skip_2
@@ -37,7 +37,7 @@
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r7, =0x09559330
+    ldr	r7, =scene_card_rotation_winged_kuriboh
     add	r0, r5, #0
     movs	r1, #12
     bl	FastModulo
@@ -51,7 +51,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip_3:
-    ldr	r4, =0x097F3A1C
+    ldr	r4, =card_rotation_table
     lsr	r0, r1, #1
     movs	r1, #70
     bl	F_080F24A4

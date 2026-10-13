@@ -39,7 +39,7 @@
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r3, =0x0953EB0C
+    ldr	r3, =scene_congratulations
     movs	r4, #232
     lsl	r4, r4, #5
     str	r4, [sp, #0]
@@ -48,7 +48,7 @@
     movs	r2, #245
     bl	F_080DA438
     ldr	r0, =0x00000163
-    ldr	r3, =0x0953F954
+    ldr	r3, =scene_king_of_games_title
     str	r4, [sp, #0]
     movs	r1, #64
     movs	r2, #155

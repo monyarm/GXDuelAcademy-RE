@@ -414,13 +414,13 @@ $(STAMP_DIR)/format_ai_groups.stamp: $(wildcard $(DATA_DIR)/ai_groups/*.jsonc) $
 $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S): $(STAMP_DIR)/format_ai_groups.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-# Tiled scenes: composed PNG + JSON per scene/frame, listed in
-# src/data/scenes.jsonc (tools/export_scenes.py, tools/gxda/scenes.py).
-SCENES_JSONC := $(DATA_DIR)/scenes.jsonc
-SCENE_FILES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import scenes as s; print(" ".join(f for e in s.entries() for f in s.frame_files(e)))')
+# Tiled scenes: composed PNG + JSON per `.include "scenes/<name>.S"   @ 0xOFFSET`
+# line of main.S (tools/export_scenes.py, tools/gxda/scenes.py).
+SCENES_LAYOUT := $(ASM_DIR)/main.S
+SCENE_FILES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import scenes as s; print(" ".join(e["stem"] for e in s.entries()))')
 SCENE_SRC := $(foreach f,$(SCENE_FILES),$(PNG_DIR)/scenes/$(f).png $(PNG_DIR)/scenes/$(f).json)
 
-$(STAMP_DIR)/export_scenes.stamp: tools/export_scenes.py tools/gxda/scenes.py tools/gxda/pngio.py $(SCENES_JSONC) $(ORIG_ROM)
+$(STAMP_DIR)/export_scenes.stamp: tools/export_scenes.py tools/gxda/scenes.py tools/gxda/pngio.py $(SCENES_LAYOUT) $(DATA_DIR)/scene_tables.jsonc $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_scenes.py
 	@touch $@
@@ -428,7 +428,7 @@ $(STAMP_DIR)/export_scenes.stamp: tools/export_scenes.py tools/gxda/scenes.py to
 $(SCENE_SRC): $(STAMP_DIR)/export_scenes.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_scenes.stamp: tools/format_scenes.py tools/gxda/scenes.py tools/gxda/pngio.py $(SCENES_JSONC) $(SCENE_SRC)
+$(STAMP_DIR)/format_scenes.stamp: tools/format_scenes.py tools/gxda/scenes.py tools/gxda/pngio.py $(SCENES_LAYOUT) $(DATA_DIR)/scene_tables.jsonc $(SCENE_SRC)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/format_scenes.py
 	@touch $@

@@ -244,7 +244,7 @@
     ldr	r0, =0x06001000
     movs	r1, #8
     str	r1, [sp, #0]
-    ldr	r1, =0x094EEF58
+    ldr	r1, =scene_pda_ui_1
     str	r1, [sp, #4]
     movs	r1, #1
     movs	r2, #0

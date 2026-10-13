@@ -73,7 +73,7 @@
     add	r4, #2
     lsl	r4, r4, #16
     lsr	r4, r4, #16
-    ldr	r3, =0x090B8D48
+    ldr	r3, =scene_ritual_card_frame
     add	r0, r5, #0
     add	r2, r4, #0
     bl	F_08090A28
