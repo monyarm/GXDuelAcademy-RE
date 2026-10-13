@@ -88,7 +88,7 @@
     movs	r3, #0
     bl	F_080DC76C
     ldr	r0, =0x05000220
-    ldr	r4, =0x09112F68
+    ldr	r4, =ui_number_glyphs_pal_5
     add	r1, r4, #0
     movs	r2, #64
     bl	LoadDataInWordChuncks

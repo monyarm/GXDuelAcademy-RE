@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Extract the full shop database from original.gba into src/data/shop.json
-(gitignored).  Output uses the historical schema: 48 packs in display
-order with name, dorothy/sadie descriptions, rarity-tier card sections
+(gitignored).  Output: {"shopkeepers": [...], "packs": [...]}; shopkeepers
+give each shopkeeper's art offset (body scene + face overlay, exported by
+tools/export_shopkeepers.py); packs use the historical schema: 48 packs
+in display order with name, dorothy/sadie descriptions, rarity-tier card sections
 (passcodes), and the header-table metadata.  Edit freely once you no
 longer need byte-identical rebuilds; re-run for a vanilla reset.
 
@@ -35,6 +37,10 @@ STRINGS_OFF = 0x14EDD78
 STRINGS_END = 0x14EEF58
 BLOB_BASE = 0x17F0000
 HEADER_TABLE_OFF = 0x17F2844
+# Shopkeeper art (file offsets): a body scene immediately followed by its
+# face overlay; _F_080D7104 picks one of the two bodies by shopkeeper.
+SHOPKEEPERS = [{'key': 'dorothy', 'name': 'Dorothy', 'art': '0x15234A4'},
+               {'key': 'sadie', 'name': 'Sadie', 'art': '0x1526480'}]
 
 
 def _read_dir_string(data: bytes, pos: int) -> tuple:
@@ -123,6 +129,7 @@ def main() -> int:
     if len(sys.argv) > 2 and sys.argv[1] == '--verify':
         with open(sys.argv[2], encoding='utf-8') as f:
             ref = json.load(f)
+        ref = ref['packs'] if isinstance(ref, dict) else ref
         mismatches = 0
         for i, (got, want) in enumerate(zip(packs, ref), 1):
             g = json.loads(json.dumps(got))
@@ -146,7 +153,7 @@ def main() -> int:
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, 'w', encoding='utf-8') as f:
-        json.dump(packs, f, ensure_ascii=False, indent=2)
+        json.dump({'shopkeepers': SHOPKEEPERS, 'packs': packs}, f, ensure_ascii=False, indent=2)
         f.write('\n')
     print(f'Extracted {len(packs)} packs -> {out_path}')
     return 0

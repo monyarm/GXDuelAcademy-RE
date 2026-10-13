@@ -69,7 +69,7 @@
     ldr	r0, =0x05000008
     strh	r7, [r0, #0]
     ldr	r0, =0x05000220
-    ldr	r1, =0x09112EC8
+    ldr	r1, =ui_number_glyphs_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06004020

@@ -44,7 +44,7 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06016300
-    ldr	r1, =0x090BB858
+    ldr	r1, =ui_card_frame_small
     movs	r2, #8
     movs	r3, #8
     bl	F_080E3D74

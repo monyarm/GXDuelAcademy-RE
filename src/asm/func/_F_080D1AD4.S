@@ -43,7 +43,7 @@
     ldr	r5, =0x05000200
     add	r0, r0, r5
     lsl	r1, r1, #5
-    ldr	r2, =0x090BC058
+    ldr	r2, =ui_card_frame_small_pal_normal
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks

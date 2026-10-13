@@ -1,0 +1,17 @@
+{
+  // 4bpp tile sheets used with several 16-color palettes.  One PNG per
+  // palette (src/png/ui/<asset>/<palette>.png); all of an asset's PNGs must
+  // keep the same tiles.  "tiles"/"palettes" are file offsets; "size" (tile
+  // bytes) may be omitted when the palettes directly follow the tiles;
+  // "width" is the sheet width in tiles; one palette per name, in ROM order.
+  "card_frame_small": {
+    "tiles": "0x10BB858", "width": 8, "palettes": "0x10BC058",
+    "names": ["normal", "effect", "fusion", "ritual", "spell", "trap", "token"]
+  },
+  "number_glyphs": {
+    // digits, LP and bar glyphs (loaded by _F_0809A1E0); which glyphs use
+    // which palette is not known yet, so palettes are numbered
+    "tiles": "0x1105B88", "size": "0x7C0", "width": 31, "palettes": "0x1112EC8",
+    "names": ["0", "1", "2", "3", "4", "5", "6"]
+  }
+}

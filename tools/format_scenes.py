@@ -65,6 +65,7 @@ def write(name: str, lines: list[str]) -> None:
 
 def main() -> int:
     os.makedirs(OUT_DIR, exist_ok=True)
+    os.makedirs(BIN_DIR, exist_ok=True)
     declared = scenes.declared_entries()
     for e in declared:
         write(e['stem'] + '.S', entry_lines(e))

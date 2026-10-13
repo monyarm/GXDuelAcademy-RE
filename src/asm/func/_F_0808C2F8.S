@@ -291,12 +291,12 @@
     add	r1, r0, #0
     ldr	r0, =0x05000360
     lsl	r1, r1, #5
-    ldr	r2, =0x090BC058
+    ldr	r2, =ui_card_frame_small_pal_normal
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06015800
-    ldr	r1, =0x090BB858
+    ldr	r1, =ui_card_frame_small
     movs	r2, #8
     movs	r3, #8
     bl	F_080E3D74

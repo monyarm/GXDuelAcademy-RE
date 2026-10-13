@@ -775,7 +775,7 @@
     movs	r4, #0
     ldr	r2, =card_stats
     mov	r9, r2
-    ldr	r3, =0x090BC058
+    ldr	r3, =ui_card_frame_small_pal_normal
     mov	ip, r3
     ldr	r0, =0x00004040
     add	r1, r0, #0
@@ -885,7 +885,7 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06011C00
-    ldr	r1, =0x090BB858
+    ldr	r1, =ui_card_frame_small
     movs	r2, #8
     movs	r3, #8
     bl	F_080E3D74

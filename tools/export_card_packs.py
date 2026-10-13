@@ -78,7 +78,7 @@ def _assets(name: str, out_dir: str) -> tuple[str, str]:
 
 
 def extract(out_dir: str | None = None, force: bool = False) -> None:
-    packs = shop_db.load()
+    packs = shop_db.packs()
     out_dir = out_dir or _pack_dir()
     os.makedirs(out_dir, exist_ok=True)
     ptrs = _pointers()
@@ -98,7 +98,7 @@ def verify() -> int:
     extract(scratch, force=True)
 
     bad = []
-    for name in _names(shop_db.load()):
+    for name in _names(shop_db.packs()):
         for path in _assets(name, _pack_dir()):
             base = os.path.basename(path)
             fresh = os.path.join(scratch, base)

@@ -38,7 +38,8 @@ Rationale:
 | Artifact | Class | Committed form | Generated at `src/...` path by |
 |---|---|---|---|
 | Card names/descriptions/passcodes/ordinals/stats | extracted | *(nothing)* | `src/data/card.json` ← `export_cards.py` |
-| Booster-pack blob incl. pack names/descriptions | extracted | *(nothing)* | `src/data/shop.json` ← `export_shop.py` |
+| Booster-pack blob incl. pack names/descriptions, shopkeeper art offsets | extracted | *(nothing)* | `src/data/shop.json` ({shopkeepers, packs}) ← `export_shop.py` |
+| Shopkeeper art (body + face sheet, composed PNG + JSON) | extracted | *(nothing)* | `src/png/shopkeepers/<key>.{png,json}` ← `export_shopkeepers.py` |
 | Monster-type icons (PNG/bitcorr; raw bins derived at build time) | extracted | *(nothing)* | `src/png/icons/type/*` ← ROM slices + bintopng |
 | Card artwork, 1201 slots incl. dummy 0 (PNG/bitcorr; raw bins derived at build time) | extracted | *(nothing)* | `src/png/cards/<password>.png` ← palettes `0x7AA24C`, bitmaps `0x7CFACC` + bintopng |
 | Card thumbnails, 1201 slots (32x32 8bpp PNG/bitcorr) | extracted | *(nothing)* | `src/png/card_thumbs/<password>.png` ← palettes `0xF61184`, bitmaps `0xF73DC4` + bintopng |

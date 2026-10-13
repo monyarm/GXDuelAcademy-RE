@@ -5,10 +5,10 @@
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     movs	r5, #9
-    ldr	r3, =0x0952581C
+    ldr	r3, =shopkeeper_dorothy_face
     cmp	r4, #1
     bne	.L_skip
-    ldr	r3, =0x09527D6C
+    ldr	r3, =shopkeeper_sadie_face
 .L_skip:
     add	r3, #2
     ldr	r0, =0x0203B540
@@ -33,13 +33,13 @@
     bl	LoadDataInWordChuncks
     cmp	r4, #1
     bne	.L_skip_2
-    ldr	r3, =scene_sadie_full_body
+    ldr	r3, =shopkeeper_sadie_body
     movs	r5, #7
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r3, =scene_dorothy_full_body
+    ldr	r3, =shopkeeper_dorothy_body
 .L_skip_3:
     ldr	r0, =0x06000800
     movs	r1, #223

@@ -188,7 +188,7 @@ def write_pack_art(packs: list, out_path: str) -> None:
 
 def main():
     with open(SHOP_JSON, 'r', encoding='utf-8') as f:
-        packs = json.load(f)
+        packs = json.load(f)['packs']
 
     slugs = _make_slugs(packs)
     os.makedirs(GENERATED_DIR, exist_ok=True)

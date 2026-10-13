@@ -12,9 +12,18 @@ NUM_PACK_SLOTS = 49
 EXTRA_PACK_STEM = '_extra'
 
 
-def load():
+def load() -> dict:
+    """shop.json: {"shopkeepers": [...], "packs": [...]}."""
     with open(paths.SHOP_JSON, encoding='utf-8') as f:
         return json.load(f)
+
+
+def packs() -> list:
+    return load()['packs']
+
+
+def shopkeepers() -> list:
+    return load()['shopkeepers']
 
 
 def pack_art_stems(packs: list) -> list:

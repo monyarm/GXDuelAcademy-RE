@@ -295,3 +295,78 @@ def rebuild_sheet(png_path: str, sheet: dict) -> list:
         out.append(_rebuild(im, png_path, side, x0, y0, side['palette_base'],
                             sheet['frame_width'], sheet['frame_height']))
     return out
+
+
+# ---------------------------------------------------------------- face overlays
+# A face overlay (shopkeepers; directly follows the body scene) is
+# {u8 width, u8 height} in cells, one palette-bank byte per cell, then
+# width*height 4bpp tiles in row-major order.  It has no palette of its
+# own and draws with the body scene's palette.
+
+def parse_face(off: int) -> dict:
+    w, h = rom.read(off, 2)
+    n = w * h
+    data = rom.read(off + 2, n + 32 * n)
+    return dict(w=w, h=h, banks=list(data[:n]), tiles=data[n:], size=2 + n + 32 * n)
+
+
+def draw_face(f: dict, px: bytearray, stride: int, x0: int, y0: int) -> None:
+    for c in range(f['w'] * f['h']):
+        for y in range(8):
+            for x in range(8):
+                px[(y0 + (c // f['w']) * 8 + y) * stride + x0 + (c % f['w']) * 8 + x] = \
+                    f['banks'][c] * 16 + _pixel(f['tiles'][32 * c:32 * c + 32], x, y)
+
+
+def face_sidecar(f: dict) -> dict:
+    # banks of fully transparent cells cannot be read back from the image
+    return {'cells': [f['w'], f['h']],
+            'blank_cell_banks': {str(c): f['banks'][c] for c in range(f['w'] * f['h'])
+                                 if not any(f['tiles'][32 * c:32 * c + 32])}}
+
+
+def read_face(im, png_path: str, side: dict, x0: int, y0: int) -> bytes:
+    """Face overlay bytes (header, banks, tiles) from an image region."""
+    w, h = side['cells']
+    banks, tiles = [], b''
+    for c in range(w * h):
+        vals = [im.value(x0 + (c % w) * 8 + x, y0 + (c // w) * 8 + y)[0] for y in range(8) for x in range(8)]
+        nib = [v & 15 for v in vals]
+        used = {v >> 4 for v in vals if v & 15}
+        assert len(used) <= 1, f'{png_path}: face cell {c} mixes palette banks {sorted(used)}'
+        banks.append(used.pop() if used else side['blank_cell_banks'][str(c)])
+        tiles += bytes(nib[i] | nib[i + 1] << 4 for i in range(0, 64, 2))
+    return bytes([w, h] + banks) + tiles
+
+
+# ---------------------------------------------------------------- shopkeepers
+def export_shopkeeper(off: int, png_path: str) -> dict:
+    """One image: the trimmed body scene with the face sheet to its right,
+    all in the body's palette.  Returns the sidecar."""
+    s = parse(off)
+    f = parse_face(off + s['size'])
+    w, h, px = compose(s)
+    box = content_box(w, h, px)
+    bw, bh = box[2] - box[0], box[3] - box[1]
+    fw, fh = f['w'] * 8, f['h'] * 8
+    W, H = bw + fw, max(bh, fh)
+    out = bytearray(W * H)
+    for y in range(bh):
+        out[y * W:y * W + bw] = px[(box[1] + y) * w + box[0]:(box[1] + y) * w + box[2]]
+    draw_face(f, out, W, bw, 0)
+    used = max(out) + 1
+    palette = [rgb(c) for c in s['pal']] + [MAGENTA] * max(0, used - len(s['pal']))
+    pngio.write_indexed(png_path, W, H, bytes(out), palette, transparent=range(0, len(palette), 16))
+    side = {'body': sidecar(s, w, h, box), 'face': face_sidecar(f)}
+    if bh != H:
+        side['body']['height'] = bh
+    return side
+
+
+def rebuild_shopkeeper(png_path: str, side: dict) -> tuple:
+    """((palette, tiles, pairs) of the body, face overlay bytes)."""
+    im = pngio.Image(png_path)
+    fw = side['face']['cells'][0] * 8
+    bw, bh = im.w - fw, side['body'].get('height', im.h)
+    body = _rebuild(im, png_path, side['body'], 0, 0, 0, bw, bh)
+    return body, read_face(im, png_path, side['face'], bw, 0)

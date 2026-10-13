@@ -46,7 +46,7 @@
     strh	r0, [r1, #0]
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r4, =0x09112EC8
+    ldr	r4, =ui_number_glyphs_pal_0
     add	r1, r4, #0
     movs	r2, #224
     bl	LoadDataInWordChuncks
@@ -67,7 +67,7 @@
     movs	r1, #64
     bl	FastClearMemory
     ldr	r0, =0x0600C040
-    ldr	r1, =0x09105B88
+    ldr	r1, =ui_number_glyphs
     movs	r2, #248
     lsl	r2, r2, #3
     bl	LoadDataInWordChuncks

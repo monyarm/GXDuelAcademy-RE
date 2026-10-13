@@ -188,7 +188,7 @@ $(GFX_DIR)/card_thumbs/%.8bpp $(GFX_DIR)/card_thumbs/%.gbapal &: \
 # Booster-pack art: extracted PNG/bitcorr pairs named after the
 # slugified pack names from shop.json (see tools/export_card_packs.py).
 ifneq ($(wildcard $(SHOP_JSON)),)
-PACK_ART_STEMS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import shop as s; print(" ".join(s.pack_art_stems(s.load())))')
+PACK_ART_STEMS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import shop as s; print(" ".join(s.pack_art_stems(s.packs())))')
 endif
 
 $(STAMP_DIR)/export_card_packs.stamp: tools/export_card_packs.py $(SHOP_JSON) $(ORIG_ROM)
@@ -440,6 +440,48 @@ $(ICON_SETS_S): tools/format_icon_sets.py tools/export_icons.py $(DATA_DIR)/icon
 	@mkdir -p $(@D)
 	python3 tools/format_icon_sets.py
 
+# Multi-palette UI tile sheets: one PNG per palette
+# (src/data/ui_gfx.jsonc, tools/export_ui_gfx.py).
+UI_ART := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import ui_gfx; print(" ".join(ui_gfx.art_names()))')
+UI_ASSETS := $(foreach a,$(UI_ART),$(PNG_DIR)/ui/$(a).png $(PNG_DIR)/ui/$(a).bitcorr)
+UI_BINS := $(foreach a,$(UI_ART),$(GFX_DIR)/ui/$(a).4bpp $(GFX_DIR)/ui/$(a).gbapal)
+
+$(STAMP_DIR)/export_ui_gfx.stamp: tools/export_ui_gfx.py tools/gxda/ui_gfx.py $(DATA_DIR)/ui_gfx.jsonc $(ORIG_ROM)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/export_ui_gfx.py
+	@touch $@
+
+$(UI_ASSETS): $(STAMP_DIR)/export_ui_gfx.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
+$(GFX_DIR)/ui/%.4bpp $(GFX_DIR)/ui/%.gbapal &: $(PNG_DIR)/ui/%.png $(PNG_DIR)/ui/%.bitcorr tools/pngtobin
+	tools/pngtobin $< 4 16 $(GFX_DIR)/ui/$*
+
+$(STAMP_DIR)/format_ui_gfx.stamp: tools/format_ui_gfx.py tools/gxda/ui_gfx.py $(DATA_DIR)/ui_gfx.jsonc $(UI_BINS)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/format_ui_gfx.py
+	@touch $@
+
+# Shopkeeper art (src/data/shop.json "shopkeepers"): body + face sheet
+# per shopkeeper (tools/export_shopkeepers.py, tools/format_shopkeepers.py).
+ifneq ($(wildcard $(SHOP_JSON)),)
+SHOPKEEPERS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import shop; print(" ".join(k["key"] for k in shop.shopkeepers()))')
+endif
+SHOPKEEPER_SRC := $(foreach k,$(SHOPKEEPERS),$(PNG_DIR)/shopkeepers/$(k).png $(PNG_DIR)/shopkeepers/$(k).json)
+
+$(STAMP_DIR)/export_shopkeepers.stamp: tools/export_shopkeepers.py tools/gxda/scenes.py $(SHOP_JSON) $(ORIG_ROM)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/export_shopkeepers.py
+	@touch $@
+
+$(SHOPKEEPER_SRC): $(STAMP_DIR)/export_shopkeepers.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
+$(STAMP_DIR)/format_shopkeepers.stamp: tools/format_shopkeepers.py tools/format_scenes.py tools/gxda/scenes.py $(SHOP_JSON) $(SHOPKEEPER_SRC)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/format_shopkeepers.py
+	@touch $@
+
 # Dialogue fonts: code list JSON + glyph-sheet PNGs (tools/export_font.py).
 FONT_S := $(GENERATED_ASM_DIR)/font.S
 FONT_SRC := $(DATA_DIR)/font_codes.json $(PNG_DIR)/font/font10.png $(PNG_DIR)/font/font12.png
@@ -461,7 +503,7 @@ $(ROM_FILLER): tools/gen_filler.py
 	@mkdir -p $(@D)
 	python3 $< $@
 
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(ICON_SETS_S) $(STAMP_DIR)/format_scenes.stamp $(LINKER_SCRIPT)
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(GFX_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
 	$(OBJCOPY) -O binary tmp/temp.elf $@

@@ -56,7 +56,7 @@ LoadDuelParticipantCardDisplay:
     ldr	r5, =0x06015100
 .L_skip_2:
     movs	r0, #0
-    ldr	r7, =0x090BC118
+    ldr	r7, =ui_card_frame_small_pal_token
     mov	r8, r7
     lsl	r2, r4, #12
     mov	r9, r2
@@ -235,7 +235,7 @@ LoadDuelParticipantCardDisplay:
     ldr	r6, =0x05000200
     add	r0, r0, r6
     lsl	r1, r1, #5
-    ldr	r7, =0x090BC058
+    ldr	r7, =ui_card_frame_small_pal_normal
     add	r1, r1, r7
     movs	r2, #32
     bl	LoadDataInWordChuncks
