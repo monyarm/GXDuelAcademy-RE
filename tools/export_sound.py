@@ -15,8 +15,12 @@ Subcommands:
                           the build reads these)
   sf2 [PATH]              SoundFont of both sample banks + the PSG voices
                           (default src/audio/gxda.sf2)
-  midi [DIR]              every song as a MIDI file for that SoundFont
-                          (default src/audio/music/song_NN.mid)
+  midi [DIR] [--force]    every song as a lossless MIDI file for that SoundFont
+                          (default src/audio/music/song_NN.mid; the build
+                          rebuilds the songs from these, gxda/songs.py);
+                          existing files are kept unless --force
+  preview [DIR]           the older playback-style MIDI rendering (vibrato as
+                          pitch bends, mixed volumes; default tmp/music_preview)
 The sample/song formats are in RE/research/sound_engine.md (tools/gxda/music.py).
 """
 
@@ -26,7 +30,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from gxda import paths  # noqa: E402
-from gxda import music, sound  # noqa: E402
+from gxda import music, songs, sound  # noqa: E402
 
 DEFAULT_OUT = os.path.join(paths.ROOT, 'src', 'audio')
 
@@ -67,7 +71,17 @@ def main(argv):
             f.write(music.soundfont(keys, waves))
         print(f'sf2 -> {p}')
     elif cmd == 'midi':
-        d = rest[0] if rest else os.path.join(out, 'music')
+        args = [a for a in rest if not a.startswith('--')]
+        d = args[0] if args else os.path.join(out, 'music')
+        os.makedirs(d, exist_ok=True)
+        for n in range(songs.song_count()):
+            path = os.path.join(d, f'song_{n:02d}.mid')
+            if '--force' in rest or not os.path.exists(path):
+                with open(path, 'wb') as f:
+                    f.write(songs.to_midi(songs.rom_song(n)))
+        print(f'{songs.song_count()} songs -> {d}')
+    elif cmd == 'preview':
+        d = rest[0] if rest else os.path.join(paths.ROOT, 'tmp', 'music_preview')
         os.makedirs(d, exist_ok=True)
         n_arc = len(music.samples(music.ARCHIVE))
         for n in range(music.song_count()):

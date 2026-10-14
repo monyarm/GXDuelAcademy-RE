@@ -80,7 +80,15 @@ C2). The wave channel picks a 16-byte waveform from `0x5E66C0` (or
 `0xF2710` for shape ids >= 0x80) by shape x 16 + volume. PCM volume:
 table `0x5E70CC[v][side] = v x side / 63` (linear).
 
-## Export (tools/gxda/music.py)
+## Song source (tools/gxda/songs.py)
+
+The song data is fully canonical (every delay and command in its shortest
+form, no 9X calls used, tracks stored back to back after the table), so it
+rebuilds from lossless MIDI files: see the module docstring.  Only
+~1.5% of commands (PSG length/duty bytes, F3/F7-F9, end commands,
+volume-0 notes) travel as sequencer-specific meta events.
+
+## Playback-style export (tools/gxda/music.py, `export_sound.py preview`)
 
 `export_sound.py sf2` / `midi`: one MIDI channel per track (noise on the
 drum channel with a noise kit, key = noise setting), PCM program = sample

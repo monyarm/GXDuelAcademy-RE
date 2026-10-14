@@ -1085,7 +1085,7 @@
     lsl	r0, r0, #1
     add	r0, sl
     add	r5, r0, #2
-    ldr	r1, =0x08191970
+    ldr	r1, =song_table
     lsl	r0, r5, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

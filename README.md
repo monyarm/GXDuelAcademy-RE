@@ -11,14 +11,13 @@ the hook once with `make hooks`).
 <!-- coverage:start -->
 ```text
 ROM size : 33554432 bytes (32.00 MiB)
-Decoded  : 32451102 bytes (96.712% of ROM)
-Incbin'd : 1103330 bytes (3.288% of ROM) across 260 contiguous region(s)
-Literals : 10271/35231 named (29.153%) in function pools/tables
-  address-like: 5648/13552 named (41.677%)
+Decoded  : 32830166 bytes (97.842% of ROM)
+Incbin'd : 724266 bytes (2.158% of ROM) across 260 contiguous region(s)
+Literals : 10273/35231 named (29.159%) in function pools/tables
+  address-like: 5650/13552 named (41.691%)
 
 Undecoded regions (top 10, largest first):
   bus range                   file range                          size     %rom
-  0x08191970-0x081EE230 0x00191970-0x001EE230     379072 B    1.13%
   0x094F59D8-0x0950A0D8 0x014F59D8-0x0150A0D8      83712 B    0.25%
   0x0972950C-0x097368BC 0x0172950C-0x017368BC      54192 B    0.16%
   0x091E10D8-0x091EDF58 0x011E10D8-0x011EDF58      52864 B    0.16%
@@ -28,6 +27,7 @@ Undecoded regions (top 10, largest first):
   0x09453D00-0x0945C318 0x01453D00-0x0145C318      34328 B    0.10%
   0x085E66C0-0x085ECCCC 0x005E66C0-0x005ECCCC      26124 B    0.08%
   0x09270450-0x092765B0 0x01270450-0x012765B0      24928 B    0.07%
+  0x09511EA4-0x095179A0 0x01511EA4-0x015179A0      23292 B    0.07%
 ```
 <!-- coverage:end -->
 

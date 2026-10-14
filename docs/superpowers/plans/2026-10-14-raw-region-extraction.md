@@ -80,3 +80,41 @@ user verifies and says so.
 - [x] E3. `format_events.py`: compile back to the stream + offset table (byte-identical)
 - [x] E4. Inline editable text: `say [id] "text"`; the text pool and its offset table are generated
       (`format_text_pool.py`), event texts from the .evt files, the rest from `text_pool.json`
+
+## Round 2 survey (2026-10-14, after commit 3398d70; 96.71% decoded, 1.10 MB raw)
+
+Method: every copy call in the function sources (LoadDataInWordChuncks,
+F_080E1CBC, F_080E3D74, F_080DC76C, ...) with its tracked dst/src/size,
+mapped onto the remaining raw regions (sizes and kinds are exact where the
+call has constants).
+
+- [x] R1. Songs `0x191970..0x1EE230` (379 KB, biggest item): format solved (gxda/music.py);
+      needs a per-track command text form that rebuilds byte-exactly (like the event DSL),
+      MIDI stays an export.
+- [ ] R2. OBJ sprite sheets + palettes still raw (~60, F_080E3D74 w x h tiles + 32-byte
+      palettes) in 0x1112FA8, 0x1270450, 0x1279440, 0x129A9E0, 0x1453D00, 0x145C338,
+      0x14F34C4, 0x14F59D8, 0x150C144, 0x150EC74, 0x1511EA4, 0x1529BA8, 0x1532B1C,
+      0x1538B54, 0x1119DAC: add to ui_gfx.jsonc (names from the loading screens).
+- [ ] R3. BG screens: tile block + palette + 30x20 map(s) drawn by F_080DC76C (title
+      screen 0x172950C..0x17368BC incl. EN/JP variants; 0x11E10D8 special-win BG;
+      0x1141354/0x1142E24/0x1143CB4; 0x1144708 + maps; 0x114C38C; 0x1521A48 + 3 maps;
+      0x150F9F4; 0x1532FCC; 0x15352CC; 0x152B138; 0x1453D00; 0x1511EA4; 0x144E1EC ...):
+      new registry + tool that composes them through their maps (tile base from the
+      VRAM destination).
+- [ ] R4. AI duel quotes `0x17D80C0..0x17D948C`: records {u16 card ordinal / u16 ?,
+      text pointer} -> duelist lines ("It's my turn!  C'mon, no whammies..."); JSON with
+      the strings.
+- [ ] R5. Written exam questions `0x1430BE0` (offset table) / `0x1430F10` (28-byte
+      records, RE/written_exam_structure.md) + `0x142C75C` index table -> exam JSON.
+- [ ] R6. JP token names `0x10A01C4..0x10A0490` (user-glyph kana) -> tokens.json name_jp.
+- [ ] R7. Misc tables near the end: `0x17F3BE4` (u16 pairs of card ordinals),
+      `0x17F4578` (cumulative u16 table, many refs), `0x17D643E` (duel-field sprite
+      positions), `0x17EC6F0` / `0x17ED434` / `0x17ED590` (field layouts), `0x17EFA54`,
+      `0x17F2B44` (before pack data), `0x17D9678` card_type_category_lut.
+- [ ] R8. Sound: wave shapes `0x5E66C0` (GB wave channel), volume table, PSG fine steps;
+      boot table `0x5EF650` + tiles after it (`0x5EF658..0x5F8D20`).
+- [ ] R9. Font side tables `0x1435478` (narrow glyph data?) and `0x1440954` (all 0x0C).
+- [ ] R10. Location-background extras `0x13E9130..0x13EB200` (overlay set + animated tiles),
+      `0x13F6012..0x13F6DF0` after the event stream (referenced by _F_080CC45C).
+- [ ] R11. Code: ~50 functions still raw (pool outside range, ARM code incl. crt0);
+      literal naming 29% (RAM addresses mostly unnamed).
