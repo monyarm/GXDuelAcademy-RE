@@ -69,13 +69,13 @@
     cmp	r5, r0
     bcc	.L_loop
     ldr	r0, =0x06010000
-    ldr	r1, =0x0942CA90
+    ldr	r1, =exam_ui_tiles_table
     ldr	r1, [r1, #104]
     movs	r2, #1
     movs	r3, #2
     bl	F_080E3D74
     ldr	r0, =0x05000600
-    ldr	r1, =0x0942CB54
+    ldr	r1, =exam_ui_palettes_table
     ldr	r1, [r1, #104]
     movs	r2, #32
     bl	F_080E1CBC

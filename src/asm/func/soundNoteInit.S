@@ -69,7 +69,7 @@ SoundNoteInit:
 .L_skip_5:
     mov	r1, r8
     lsl	r0, r1, #1
-    ldr	r1, =0x085ECCCC
+    ldr	r1, =sound_pcm_pitch
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     mul	r0, r2

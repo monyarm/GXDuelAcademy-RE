@@ -16,13 +16,13 @@
     mov	r8, r3
     cmp	r0, #1
     bne	.L_skip
-    ldr	r0, =0x0942CA90
+    ldr	r0, =exam_ui_tiles_table
     ldr	r5, [r0, #28]
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =0x0942CA90
+    ldr	r0, =exam_ui_tiles_table
     ldr	r5, [r0, #32]
 .L_skip_2:
     mov	r4, sl

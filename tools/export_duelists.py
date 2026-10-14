@@ -28,7 +28,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import characters, duelists, paths, rom  # noqa: E402
+from gxda import characters, duelists, paths, pngio, rom  # noqa: E402
 
 WIDTH = 64
 BPP = '8'
@@ -54,6 +54,7 @@ def _render(name: str, bmp_off: int, pal_off: int, out_dir: str) -> None:
                    check=True)
     os.unlink(bin_path)
     os.unlink(pal_path)
+    pngio.set_transparent(bin_path[:-4] + '.png', [0])   # GBA color 0
 
 
 def _assets(name: str, out_dir: str) -> tuple[str, str]:

@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import paths, rom, sprites, ui_gfx  # noqa: E402
+from gxda import paths, pngio, rom, sprites, ui_gfx  # noqa: E402
 
 BINTOPNG = os.path.join(paths.ROOT, 'tools', 'bintopng')
 
@@ -59,6 +59,10 @@ def main() -> int:
                        cwd=paths.ROOT, check=True, stdout=subprocess.DEVNULL)
         os.unlink(base + '.bin')
         os.unlink(base + '.gbapal')
+        pngio.set_transparent(base + '.png', range(0, 16 * len(d['pal_labels']), 16))   # color 0 per palette
+        if d['trim']:
+            pngio.resize_indexed(base + '.png', base + '.png', pngio.trim_box(base + '.png')[0],
+                                 ui_gfx.full_size(d['image'])[1])
         n += 1
     print(f'Extracted {n} ui sheets/layouts')
     return 0

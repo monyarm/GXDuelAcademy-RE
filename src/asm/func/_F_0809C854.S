@@ -7,15 +7,15 @@
     push	{r4, r5, r6}
     mov	r9, r0
     mov	sl, r1
-    ldr	r0, =0x092A45D0
+    ldr	r0, =location_bg_tiles_table
     mov	r2, r9
     lsl	r1, r2, #2
     add	r0, r1, r0
     ldr	r5, [r0, #0]
-    ldr	r0, =0x092A46A0
+    ldr	r0, =location_bg_map_table
     add	r0, r1, r0
     ldr	r6, [r0, #0]
-    ldr	r0, =0x092A4638
+    ldr	r0, =location_bg_palette_table
     add	r1, r1, r0
     ldr	r1, [r1, #0]
     mov	r8, r1

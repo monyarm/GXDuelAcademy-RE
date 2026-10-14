@@ -33,7 +33,7 @@
     ldr	r2, =0x00001C81
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r3, =0x09196D38
+    ldr	r3, =scene_exodia_head
     str	r4, [sp, #0]
     movs	r0, #30
     str	r0, [sp, #4]

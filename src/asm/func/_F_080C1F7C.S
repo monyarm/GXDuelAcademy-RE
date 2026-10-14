@@ -4,14 +4,14 @@
     mov	r6, r8
     push	{r6}
     add	r4, r1, #0
-    ldr	r1, =0x092A45D0
+    ldr	r1, =location_bg_tiles_table
     lsl	r0, r0, #2
     add	r1, r0, r1
     ldr	r5, [r1, #0]
-    ldr	r1, =0x092A46A0
+    ldr	r1, =location_bg_map_table
     add	r1, r0, r1
     ldr	r6, [r1, #0]
-    ldr	r1, =0x092A4638
+    ldr	r1, =location_bg_palette_table
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	r8, r0

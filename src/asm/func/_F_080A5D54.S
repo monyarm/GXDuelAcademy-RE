@@ -9,7 +9,7 @@
     add	r0, r0, r1
     ldr	r5, [r0, #0]
     ldr	r0, =0x06012E80
-    ldr	r1, =0x0942CA90
+    ldr	r1, =exam_ui_tiles_table
     add	r4, #10
     lsl	r4, r4, #2
     add	r1, r4, r1
@@ -18,7 +18,7 @@
     movs	r3, #4
     bl	F_080E3D74
     ldr	r0, =0x05000200
-    ldr	r1, =0x0942CB54
+    ldr	r1, =exam_ui_palettes_table
     add	r4, r4, r1
     ldr	r1, [r4, #0]
     movs	r2, #32

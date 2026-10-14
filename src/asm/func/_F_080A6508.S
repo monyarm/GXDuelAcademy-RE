@@ -15,23 +15,23 @@
     lsr	r7, r3, #16
     cmp	r1, #1
     bne	.L_skip
-    ldr	r0, =0x0942CA90
+    ldr	r0, =exam_ui_tiles_table
     ldr	r5, [r0, #28]
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r0, =0x0942CA90
+    ldr	r0, =exam_ui_tiles_table
     ldr	r5, [r0, #32]
 .L_skip_2:
     mov	r4, r9
     cmp	r1, #1
     bne	.L_skip_3
-    ldr	r0, =0x0942CB54
+    ldr	r0, =exam_ui_palettes_table
     ldr	r1, [r0, #28]
     b	.L_skip_4
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x0942CB54
+    ldr	r0, =exam_ui_palettes_table
     ldr	r1, [r0, #32]
 .L_skip_4:
     mov	r0, sp

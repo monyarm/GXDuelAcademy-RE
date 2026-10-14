@@ -20,12 +20,12 @@
     add	r6, r0, #0
 .L_skip_2:
     ldr	r0, =0x050002E0
-    ldr	r1, =0x0942CB54
+    ldr	r1, =exam_ui_palettes_table
     ldr	r1, [r1, #52]
     movs	r2, #32
     bl	F_080E1CBC
     ldr	r5, =0x06013C00
-    ldr	r4, =0x0942CA90
+    ldr	r4, =exam_ui_tiles_table
     add	r0, r6, #0
     movs	r1, #100
     bl	BiosDiv
@@ -52,7 +52,7 @@
     cmp	r4, #3
     bls	.L_loop
     ldr	r5, =0x06013C60
-    ldr	r4, =0x0942CA90
+    ldr	r4, =exam_ui_tiles_table
     add	r0, r6, #0
     movs	r1, #100
     bl	BiosMod
@@ -79,7 +79,7 @@
     cmp	r4, #3
     bls	.L_loop_2
     ldr	r5, =0x06013CC0
-    ldr	r4, =0x0942CA90
+    ldr	r4, =exam_ui_tiles_table
     add	r0, r6, #0
     movs	r1, #10
     bl	BiosMod

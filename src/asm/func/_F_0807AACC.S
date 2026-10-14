@@ -15,7 +15,7 @@
     lsl	r2, r2, #4
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06004040
-    ldr	r1, =0x090BDE20
+    ldr	r1, =duel_field_designs
     ldr	r4, =0x02028160
     ldrh	r3, [r4, #8]
     lsl	r2, r3, #2

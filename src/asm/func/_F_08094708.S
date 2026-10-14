@@ -169,14 +169,14 @@
     bl	F_080F24A4
     add	r1, r0, #0
     lsl	r1, r1, #5
-    ldr	r0, =0x0918EAD8
+    ldr	r0, =fx_cutin_backdrop_pal_blue
     add	r1, r1, r0
     add	r0, r4, #0
     movs	r2, #32
 .L_loop:
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0600D800
-    ldr	r1, =0x0918E2D8
+    ldr	r1, =fx_cutin_backdrop
     movs	r2, #128
     lsl	r2, r2, #4
     bl	LoadDataInWordChuncks

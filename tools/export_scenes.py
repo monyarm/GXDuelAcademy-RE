@@ -20,11 +20,11 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gxda import paths, rom, scenes  # noqa: E402
 
 
-def pack(pal, tiles, pairs) -> bytes:
+def pack(pal, tiles, pairs, bpp=4) -> bytes:
     def counted(n):
         return struct.pack('<4H', n, n, n, n)
     return (counted(len(pal)) + struct.pack(f'<{len(pal)}H', *pal)
-            + counted(len(tiles) // 32) + tiles
+            + counted(len(tiles) // (8 * bpp)) + tiles
             + counted(len(pairs)) + b''.join(struct.pack('<2H', *p) for p in pairs))
 
 
@@ -36,7 +36,7 @@ def main() -> int:
         if not force and os.path.exists(base + '.png') and os.path.exists(base + '.json'):
             continue
         os.makedirs(os.path.dirname(base), exist_ok=True)
-        frames = [scenes.parse(off) for off in e['frames']]
+        frames = [scenes.parse(off, e['bpp']) for off in e['frames']]
         if e['table'] is None:
             side = scenes.export(frames[0], base + '.png')
             built = [scenes.rebuild(base + '.png', side)]
@@ -46,7 +46,7 @@ def main() -> int:
         with open(base + '.json', 'w') as f:
             json.dump(side, f, separators=(',', ':'))
         for off, s, b in zip(e['frames'], frames, built):
-            assert pack(*b) == rom.read(off, s['size']), e['stem']
+            assert pack(*b, e['bpp']) == rom.read(off, s['size']), e['stem']
         n += 1
     print(f'Extracted {n} scene images')
     return 0

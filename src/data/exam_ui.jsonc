@@ -1,0 +1,20 @@
+// Written-exam screen graphics (tools/exam_ui.py): one sheet per run of
+// adjacent tile objects in the ROM, in ROM order, with the width in tiles
+// of each piece (pieces sit side by side in the sheet).  A sheet's palette
+// is what the ROM stores right after the run (maps in between skipped);
+// with one palette per piece, piece i uses palette i.  "bpp" defaults to 4.
+// "at" places each piece at [x, y] tiles instead (pieces must not overlap):
+// the frame is the answer cursor as _F_080A3F08 assembles it from four
+// arm sprites (left, top, right, bottom), each carrying one corner.
+[
+  {"name": "panel", "widths": [11]},
+  {"name": "background", "widths": [8]},
+  {"name": "strip", "widths": [1]},
+  {"name": "frame", "widths": [1, 4, 4, 1, 1], "at": [[5, 0], [1, 0], [0, 4], [0, 0], [4, 1]]},
+  {"name": "marks", "widths": [5, 5], "bpp": 8},
+  {"name": "glyphs", "widths": [4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]},
+  {"name": "correct_answer", "widths": [12]},
+  {"name": "mistake", "widths": [12]},
+  {"name": "time_is_up", "widths": [12]},
+  {"name": "symbols", "widths": [2, 2, 1]}
+]

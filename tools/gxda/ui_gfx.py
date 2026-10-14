@@ -22,7 +22,9 @@ def load() -> dict:
     palette.  An entry with "palettes_from" draws with another asset's
     palettes ("asset" = all of them, "asset/name" = one) and does not own
     (emit) a palette block itself.
-    layout = file offset of the sprite layout drawing the sheet (or None)."""
+    layout = file offset of the sprite layout drawing the sheet (or None).
+    trim = the image drops blank (color 0) columns on the right; the build
+    pads them back (tools/pngpad.py)."""
     raw = jsonc.load_jsonc(REGISTRY)
     out = {}
     for name, d in raw.items():
@@ -47,8 +49,15 @@ def load() -> dict:
         out[name] = dict(dir=d.get('dir', 'ui'), label=label, tiles=parts, sizes=sizes, size=max(sizes),
                          width=d['width'], palettes=p, own_palettes=not pf, pal_labels=pals,
                          image=f'{base}/sheet' if group else base,
-                         layout=int(d['layout'], 16) if 'layout' in d else None, group=group)
+                         layout=int(d['layout'], 16) if 'layout' in d else None, group=group,
+                         trim=bool(d.get('trim')))
     return out
+
+
+def full_size(image: str) -> tuple[int, int]:
+    """Pixel size of a sheet image before trimming (see "trim")."""
+    d = next(d for d in load().values() if d['image'] == image)
+    return 8 * d['width'] * len(d['tiles']), d['size'] // (4 * d['width']) * len(d['pal_labels'])
 
 
 def _group(d: dict) -> dict:

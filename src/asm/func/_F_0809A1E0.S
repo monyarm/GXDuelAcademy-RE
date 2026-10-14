@@ -55,7 +55,7 @@
     movs	r2, #224
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000100
-    ldr	r2, =0x091049D0
+    ldr	r2, =duel_field_palettes
     ldr	r1, =0x02028160
     ldrh	r1, [r1, #8]
     lsl	r1, r1, #2
@@ -75,7 +75,7 @@
     add	r4, r0, #0
     lsl	r4, r4, #16
     ldr	r0, =0x0600C800
-    ldr	r1, =0x09106818
+    ldr	r1, =room_frame_tiles_table
     lsr	r4, r4, #14
     add	r1, r4, r1
     ldr	r1, [r1, #0]
@@ -83,7 +83,7 @@
     lsl	r2, r2, #5
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000120
-    ldr	r1, =0x09112848
+    ldr	r1, =room_frame_palette_table
     add	r4, r4, r1
     ldr	r1, [r4, #0]
     movs	r2, #32

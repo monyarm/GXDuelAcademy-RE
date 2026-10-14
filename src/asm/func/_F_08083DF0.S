@@ -183,7 +183,7 @@
     lsr	r2, r2, #24
     cmp	r2, #5
     bls	.L_skip_4
-    ldr	r3, =0x091C8EA8
+    ldr	r3, =fx_exodia_attack_2
     movs	r4, #0
     str	r4, [sp, #0]
     movs	r0, #30
@@ -229,7 +229,7 @@
     and	r0, r1
     cmp	r0, #15
     bne	.L_skip_7
-    ldr	r2, =0x091C8EA8
+    ldr	r2, =fx_exodia_attack_2
     movs	r0, #30
     str	r0, [sp, #0]
     movs	r0, #0
@@ -252,7 +252,7 @@
     b	.L_skip_6
     .ltorg
 .L_skip_7:
-    ldr	r2, =0x091BD5A8
+    ldr	r2, =fx_exodia_attack_1
     movs	r0, #27
     str	r0, [sp, #0]
     movs	r0, #0

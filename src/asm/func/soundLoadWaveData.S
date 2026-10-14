@@ -3,7 +3,7 @@
 SoundLoadWaveData:
     push	{r4, lr}
     add	r4, r0, #0
-    ldr	r3, =0x085E66C0
+    ldr	r3, =sound_waves
     cmp	r2, #0
     beq	.L_skip
     movs	r0, #128

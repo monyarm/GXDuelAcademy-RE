@@ -1230,7 +1230,7 @@
     ldrb	r0, [r6, #14]
     add	r0, #24
     strb	r0, [r6, #14]
-    ldr	r1, =0x085EF30C
+    ldr	r1, =sound_vibrato_lfo
     ldrb	r0, [r6, #14]
     lsl	r0, r0, #1
     add	r0, r0, r1
@@ -1540,7 +1540,7 @@ SoundMixerWriteRegisters:
     ldrh	r0, [r5, #4]
     cmp	r0, #0
     beq	.L_skip_117
-    ldr	r0, =0x085ED8CC
+    ldr	r0, =sound_psg_pitch
     movs	r7, #0
     ldrsh	r1, [r5, r7]
     lsl	r1, r1, #1
@@ -1582,7 +1582,7 @@ SoundMixerWriteRegisters:
     cmp	r0, #0
     bne	.L_skip_121
 .L_skip_120:
-    ldr	r1, =0x085ED8CC
+    ldr	r1, =sound_psg_pitch
     lsl	r0, r5, #1
     add	r0, r0, r1
     ldrh	r5, [r0, #0]
@@ -1622,7 +1622,7 @@ SoundMixerWriteRegisters:
     ldrh	r0, [r3, #28]
     cmp	r0, #0
     beq	.L_skip_124
-    ldr	r0, =0x085ED8CC
+    ldr	r0, =sound_psg_pitch
     movs	r4, #24
     ldrsh	r1, [r3, r4]
     lsl	r1, r1, #1
@@ -1671,7 +1671,7 @@ SoundMixerWriteRegisters:
     ldr	r0, =0x04000078
     strh	r4, [r0, #0]
     ldr	r2, =0x0400007C
-    ldr	r1, =0x085E70C0
+    ldr	r1, =sound_noise
     movs	r4, #36
     ldrsh	r0, [r3, r4]
     lsl	r0, r0, #1
@@ -1703,7 +1703,7 @@ SoundMixerWriteRegisters:
     beq	.L_skip_129
     ldrb	r2, [r2, #3]
     lsl	r1, r2, #6
-    ldr	r0, =0x085E70CC
+    ldr	r0, =sound_volume
     add	r1, r1, r0
     mov	r3, r8
     ldrb	r0, [r3, #8]
@@ -1769,7 +1769,7 @@ SoundMixerWriteRegisters:
     movs	r3, #0
     ldrsh	r1, [r2, r3]
     lsl	r1, r1, #1
-    ldr	r2, =0x085ECCCC
+    ldr	r2, =sound_pcm_pitch
     add	r1, r1, r2
     ldrh	r1, [r1, #0]
     mul	r0, r1

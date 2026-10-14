@@ -6,7 +6,7 @@ RenderCardPackTiles:
     push	{r7}
     lsl	r0, r0, #16
     lsr	r7, r0, #16
-    ldr	r1, =card_pack_tilemaps
+    ldr	r1, =pack_small_bitmap_table
     lsl	r0, r7, #2
     add	r0, r0, r1
     ldr	r6, [r0, #0]

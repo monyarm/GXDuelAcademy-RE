@@ -18,6 +18,7 @@ constant, then cards 1..1200).
 """
 
 import json
+import re
 import os
 
 from gxda import cards as _cards, paths, textcodec, types as _types
@@ -31,6 +32,7 @@ DESCS_OUT  = paths.generated('card_descriptions.S')
 STATS_OUT  = paths.generated('card_stats.S')
 ORDINALS_OUT = paths.generated('card_ordinals.S')
 PASSWORD_KEYS_OUT = paths.generated('card_password_keys.S')
+SORT_RANK_OUT = paths.generated('card_sort_rank.S')
 CARD_PALETTES_OUT = paths.generated('card_palettes.S')
 CARD_BITMAPS_OUT = paths.generated('card_bitmaps.S')
 THUMB_PALETTES_OUT = paths.generated('card_thumb_palettes.S')
@@ -113,6 +115,29 @@ def write_card_ordinals(cards: list, path: str) -> None:
         f.write('    .hword 0x0000               @ card 0: dummy entry\n')
         for index, card in enumerate(cards, 1):
             f.write(f'    .hword 0x{card["ordinal"]:04X}               @ {index}: {card["name"]}\n')
+
+
+def sort_key(name: str) -> str:
+    """Card-list name order: case-insensitive, punctuation other than '.'
+    ignored, space sorting before letters (verified against all 1200 ROM
+    ranks)."""
+    return re.sub(r'[^a-z0-9 .]', '', name.lower())
+
+
+def write_card_sort_rank(cards: list, path: str) -> None:
+    """Emit the alphabetical rank of every card (file offset 0xF59558;
+    _F_080B70B0 compares two cards by it).  Ties keep card order."""
+    order = sorted(range(len(cards)), key=lambda i: (sort_key(cards[i]['name']), i))
+    rank = [0] * len(cards)
+    for r, i in enumerate(order):
+        rank[i] = r
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(HEADER)
+        f.write('card_sort_rank:\n')
+        f.write('    .hword 0xFFFF               @ card 0: dummy entry\n')
+        for index, card in enumerate(cards):
+            f.write(f'    .hword {rank[index]:4d}               @ {index + 1}: {card["name"]}\n')
+        f.write('    .hword 0                    @ pad to 4 bytes\n')
 
 
 # In-game password system (CARD_PASSWORD_KEYS table at file offset 0x7A8F88,
@@ -256,6 +281,7 @@ def main() -> None:
     write_card_stats(cards, STATS_OUT)
     write_card_ordinals(cards, ORDINALS_OUT)
     write_card_password_keys(cards, PASSWORD_KEYS_OUT)
+    write_card_sort_rank(cards, SORT_RANK_OUT)
     write_card_art(cards, CARD_PALETTES_OUT, CARD_BITMAPS_OUT)
     write_card_art(cards, THUMB_PALETTES_OUT, THUMB_BITMAPS_OUT, 'card_thumbs')
     print(f'Generated {NAMES_OUT}')

@@ -11,8 +11,9 @@
   // and is src/png/<dir>/<asset>.png; with "names", one palette per name in
   // ROM order, each its own src/png/<dir>/<asset>/<name>.png (all of an
   // asset's PNGs must keep the same tiles).
+  // "trim": true drops blank columns on the right of the image.
   "card_frame_small": {
-    "tiles": "0x10BB858", "width": 8, "palettes": "0x10BC058",
+    "tiles": "0x10BB858", "width": 8, "palettes": "0x10BC058", "trim": true,
     "names": ["normal", "effect", "fusion", "ritual", "spell", "trap", "token"]
   },
   "number_glyphs": {
@@ -86,5 +87,26 @@
   // two sheets loaded side by side into OBJ VRAM; both draw with OBJ
   // palette 10 (0x11D7CB4).
   "destiny_board_letters": {"dir": "sprites", "layout": "0x11DFCD4", "tiles": ["0x11D7CD4", "0x11D9CD4"], "size": "0x2000", "width": 16, "palettes": "0x11D7CB4"},
-  "destiny_board_effects": {"dir": "sprites", "layout": "0x11E0224", "tiles": ["0x11DBCD4", "0x11DDCD4"], "size": "0x2000", "width": 16, "palettes_from": "destiny_board_letters"}
+  "destiny_board_effects": {"dir": "sprites", "layout": "0x11E0224", "tiles": ["0x11DBCD4", "0x11DDCD4"], "size": "0x2000", "width": 16, "palettes_from": "destiny_board_letters"},
+  // Room UI frame themes (_F_0809A1E0; theme = room via _F_0809A108:,
+  // offices = Classroom/Principal/Crowler, outdoors = school and dorm fronts;,
+  // default when a flag is set): 128-tile sheet + palette each, drawn by the,
+  // maps at 0x1106368 / 0x1112A18; their pointer tables are in main.S.,
+  "default": {"dir": "ui/room_frames", "tiles": "0x1106848", "size": "0x1000", "width": 16, "palettes": "0x1112878"},
+  "duel_arena": {"dir": "ui/room_frames", "tiles": "0x1107848", "size": "0x1000", "width": 16, "palettes": "0x11128B8"},
+  "test_room": {"dir": "ui/room_frames", "tiles": "0x1108848", "size": "0x1000", "width": 16, "palettes": "0x11128D8"},
+  "offices": {"dir": "ui/room_frames", "tiles": "0x1109848", "size": "0x1000", "width": 16, "palettes": "0x11128F8"},
+  "gym_shop": {"dir": "ui/room_frames", "tiles": "0x110A848", "size": "0x1000", "width": 16, "palettes": "0x1112918"},
+  "obelisk_dorm": {"dir": "ui/room_frames", "tiles": "0x110B848", "size": "0x1000", "width": 16, "palettes": "0x1112938"},
+  "ra_dorm": {"dir": "ui/room_frames", "tiles": "0x110C848", "size": "0x1000", "width": 16, "palettes": "0x1112958"},
+  "slifer_dorm": {"dir": "ui/room_frames", "tiles": "0x110D848", "size": "0x1000", "width": 16, "palettes": "0x1112978"},
+  "ocean": {"dir": "ui/room_frames", "tiles": "0x110E848", "size": "0x1000", "width": 16, "palettes": "0x1112998"},
+  "volcano": {"dir": "ui/room_frames", "tiles": "0x110F848", "size": "0x1000", "width": 16, "palettes": "0x11129B8"},
+  "harbor": {"dir": "ui/room_frames", "tiles": "0x1110848", "size": "0x1000", "width": 16, "palettes": "0x11129D8"},
+  "outdoors": {"dir": "ui/room_frames", "tiles": "0x1111848", "size": "0x1000", "width": 16, "palettes": "0x11129F8"},
+  // Speed-line backdrop of the duel cut-ins (_F_08094708 loads it into BG
+  // tile VRAM with one of the 5 palettes at random; _F_08094378 scrolls BG0
+  // on scanlines 23-103, the cut-in band)
+  "cutin_backdrop": {"dir": "fx", "tiles": "0x118E2D8", "size": "0x800", "width": 8, "palettes": "0x118EAD8",
+    "names": ["blue", "green", "yellow", "orange", "pink"]}
 }

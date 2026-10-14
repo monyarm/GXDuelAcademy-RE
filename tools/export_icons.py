@@ -25,7 +25,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import jsonc, paths, rom, types  # noqa: E402
+from gxda import jsonc, paths, pngio, rom, types  # noqa: E402
 
 # Icon keys and order come from the type registry (races array) — the
 # same registry that names the icons in generated assembly and defines
@@ -87,6 +87,7 @@ def _render(key: str, tile_off: int, pal_off: int, out_dir: str) -> None:
                    check=True)
     os.unlink(bin_path)
     os.unlink(pal_path)
+    pngio.set_transparent(bin_path[:-4] + '.png', [0])   # GBA color 0
 
 
 def _assets(key: str, out_dir: str) -> tuple[str, str]:

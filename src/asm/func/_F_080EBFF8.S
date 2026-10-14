@@ -23,7 +23,7 @@
     lsl	r2, r4, #1
     ldr	r3, =0x0600F800
     add	r6, r2, r3
-    ldr	r2, =0x0973E920
+    ldr	r2, =island_map_columns
     lsl	r0, r0, #2
     add	r0, r0, r2
     ldr	r0, [r0, #0]

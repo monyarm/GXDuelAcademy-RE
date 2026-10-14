@@ -159,3 +159,51 @@ def read_apng_frames(path: str) -> list:
         elif dispose == 2:
             canvas[:] = before
     return out
+
+
+def set_transparent(path: str, indices) -> None:
+    """Rewrite an indexed PNG's tRNS chunk so exactly `indices` are
+    transparent (GBA color 0 of a palette or bank); pixels are untouched."""
+    data = open(path, 'rb').read()
+    out, pos, n_pal = [data[:8]], 8, 0
+    while pos < len(data):
+        n, t = struct.unpack('>I4s', data[pos:pos + 8])
+        body = data[pos + 8:pos + 8 + n]
+        if t == b'PLTE':
+            n_pal = n // 3
+            out.append(data[pos:pos + 12 + n])
+            idx = set(indices)
+            out.append(_chunk(b'tRNS', bytes(0 if i in idx else 255 for i in range(n_pal))))
+        elif t != b'tRNS':
+            out.append(data[pos:pos + 12 + n])
+        pos += 12 + n
+    with open(path, 'wb') as f:
+        f.write(b''.join(out))
+
+
+def _transparent(data: bytes) -> list[int]:
+    pos = 8
+    while pos < len(data):
+        n, t = struct.unpack('>I4s', data[pos:pos + 8])
+        if t == b'tRNS':
+            return [i for i, a in enumerate(data[pos + 8:pos + 8 + n]) if a == 0]
+        pos += 12 + n
+    return []
+
+
+def resize_indexed(src: str, dst: str, w: int, h: int, keep_transparency: bool = True) -> None:
+    """Copy an 8-bit palette PNG cropped or padded (with index 0) to w x h
+    from the top-left, keeping its palette (and transparency unless told
+    not to)."""
+    im, data = Image(src), open(src, 'rb').read()
+    assert im.ctype == 3, f'{src}: must be a palette PNG'
+    px = bytes(im.value(x, y)[0] if x < im.w and y < im.h else 0 for y in range(h) for x in range(w))
+    write_indexed(dst, w, h, px, im.palette, transparent=_transparent(data) if keep_transparency else ())
+
+
+def trim_box(path: str) -> tuple[int, int]:
+    """(w, h) after dropping right columns and bottom rows of index 0."""
+    im = Image(path)
+    cols = [x for x in range(im.w) if any(im.value(x, y)[0] for y in range(im.h))]
+    rows = [y for y in range(im.h) if any(im.value(x, y)[0] for x in range(im.w))]
+    return (cols[-1] + 1 if cols else 1), (rows[-1] + 1 if rows else 1)

@@ -212,7 +212,7 @@
     movs	r6, #206
 .L_skip_26:
     ldr	r0, =0x06004040
-    ldr	r2, =0x090BDE20
+    ldr	r2, =duel_field_designs
     lsl	r4, r7, #2
     add	r2, r4, r2
     ldr	r5, =0x02028160
@@ -226,7 +226,7 @@
     lsl	r2, r6, #5
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000100
-    ldr	r1, =0x091049D0
+    ldr	r1, =duel_field_palettes
     add	r4, r4, r1
     ldr	r1, [r4, #0]
     movs	r2, #32

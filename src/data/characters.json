@@ -5,37 +5,101 @@
  {
   "en": "Jaden Yuki",
   "en_short": "Jaden",
-  "jp": "遊城十代"
+  "jp": "遊城十代",
+  "duel_accept": [
+   "Sure!",
+   "There's nothing I love better than dueling.  And I love a challenge!",
+   "I'll wait for ya at $m!"
+  ],
+  "duel_decline": "Sorry - I have a report on duel theory due, like, yesterday.  Another day, I promise!",
+  "bio": "The ace of Slifer Red.  Uses Elemental Heroes.  Rumored to hear the voices of a monster.",
+  "bio_slot": 0
  },
  {
   "en": "Syrus Truesdale",
   "en_short": "Syrus",
-  "jp": "丸籐翔"
+  "jp": "丸籐翔",
+  "duel_accept": [
+   "Sure, why not.",
+   "If I don't duel, I'll never be as good as $p01.",
+   "Is $m good for you?"
+  ],
+  "duel_decline": [
+   "Aww, sorry!",
+   "I promised I'd help Jaden write his report."
+  ],
+  "bio": "Slifer Red boy who looks up to Jaden.  Uses vehicle Bikroid Deck.",
+  "bio_slot": 1
  },
  {
   "en": "Chumley Huffington",
   "en_short": "Chumley",
-  "jp": "前田隼人"
+  "jp": "前田隼人",
+  "duel_accept": [
+   "Sure.",
+   "I oughta get out of bed sometime.  How about we duel at $m?"
+  ],
+  "duel_decline": "Nah, I gotta take a make-up class on duel strategy.  I can't flunk again.",
+  "bio": "Slifer Red flunk.  Uses Australian Deck with koalas and kangaroos.",
+  "bio_slot": 2
  },
  {
   "en": "Bastion Misawa",
   "en_short": "Bastion",
-  "jp": "三沢大地"
+  "jp": "三沢大地",
+  "duel_accept": [
+   "Interesting.  I accept your challenge.  We shall meet at $m.",
+   "Now that that's decided, I'll research your Deck to exploit all its weaknesses."
+  ],
+  "duel_decline": "I don't have time.  The housekeeping staff are checking our rooms.  I have to erase all my equations off the walls.",
+  "bio": "Ra Yellow genius who earned the highest score in the entrance exam.  Calculating and uses 6 decks.",
+  "bio_slot": 3
  },
  {
   "en": "Alexis Rhodes",
   "en_short": "Alexis",
-  "jp": "天上院明日香"
+  "jp": "天上院明日香",
+  "duel_accept": [
+   "Sounds like fun.  I knew our paths would cross sometime.  Better now than never.",
+   "I'll be waiting at $m."
+  ],
+  "duel_decline": [
+   "I'm sorry, but there's something I need to look into.",
+   "Some other day, okay?"
+  ],
+  "bio": "Idol of Duel Academy.  Top Obelisk Blue girl with excellent dueling skills.",
+  "bio_slot": 4
  },
  {
   "en": "Chazz Princeton",
   "en_short": "Chazz",
-  "jp": "万丈目準"
+  "jp": "万丈目準",
+  "duel_accept": [
+   "Humph, you dare challenge me!",
+   "Fine!  Come to $m, $p!  I'll show you how pathetic you are!"
+  ],
+  "duel_decline": [
+   "I refuse!",
+   "Unlike you, I'm a busy man!",
+   "If you really want to duel me, work your schedule around mine!"
+  ],
+  "bio": "Elite Obelisk Blue student who's almost as skilled as Zane.  Full of pride.",
+  "bio_slot": 6
  },
  {
   "en": "Zane Truesdale",
   "en_short": "Zane",
-  "jp": "丸籐亮"
+  "jp": "丸籐亮",
+  "duel_accept": [
+   "I accept.",
+   "I will wait for you at $m.  I hope you present a challenge, $p."
+  ],
+  "duel_decline": [
+   "I promised to duel someone else that day.",
+   "I cannot accept your duel."
+  ],
+  "bio": "Top duelist in Duel Academy.  Known as the best.",
+  "bio_slot": 5
  },
  {
   "en": "Vellian Crowler",

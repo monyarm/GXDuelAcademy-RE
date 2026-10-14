@@ -1,3 +1,4 @@
+str_do_timed_duel:
     .asciz "Do \"Timed Duel\""
     .asciz "(Select new $C3dorm$C1.)"
     .asciz "(First, it's the written exam.)"

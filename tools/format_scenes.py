@@ -23,20 +23,21 @@ def words(vals, per=8):
             for i in range(0, len(vals), per)]
 
 
-def frame_lines(label: str, stem: str, built) -> list[str]:
+def frame_lines(label: str, stem: str, built, bpp: int = 4) -> list[str]:
     """stem: derived bin path relative to tmp/gfx."""
     pal, tiles, pairs = built
+    ext = f'.{bpp}bpp'
     base = os.path.join(BIN_DIR, stem)
     os.makedirs(os.path.dirname(base), exist_ok=True)
-    with open(base + '.4bpp', 'wb') as f:
+    with open(base + ext, 'wb') as f:
         f.write(tiles)
     with open(base + '.gbapal', 'wb') as f:
         f.write(struct.pack(f'<{len(pal)}H', *pal))
-    n_pal, n_tiles, n_pairs = len(pal), len(tiles) // 32, len(pairs)
+    n_pal, n_tiles, n_pairs = len(pal), len(tiles) // (8 * bpp), len(pairs)
     return ([f'{label}:', f'    .hword {n_pal}, {n_pal}, {n_pal}, {n_pal}',
              f'    .incbin "{stem}.gbapal"',
              f'    .hword {n_tiles}, {n_tiles}, {n_tiles}, {n_tiles}',
-             f'    .incbin "{stem}.4bpp"',
+             f'    .incbin "{stem}{ext}"',
              f'    .hword {n_pairs}, {n_pairs}, {n_pairs}, {n_pairs}']
             + words([v for p in pairs for v in p]))
 
@@ -46,7 +47,7 @@ def entry_lines(e: dict) -> list[str]:
     base = os.path.join(paths.PNG_DIR, e['stem'])
     side = json.load(open(base + '.json'))
     if e['table'] is None:
-        return frame_lines(label, e['stem'], scenes.rebuild(base + '.png', side))
+        return frame_lines(label, e['stem'], scenes.rebuild(base + '.png', side), e['bpp'])
     built = scenes.rebuild_sheet(base + '.png', side)
     lines = [f'{label}:'] + [f'    .word {label}_f{k:02d}' for k in range(len(built))]
     for k, b in enumerate(built):

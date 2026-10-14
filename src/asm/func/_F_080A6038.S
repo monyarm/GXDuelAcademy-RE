@@ -19,13 +19,13 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =0x0942CB54
+    ldr	r0, =exam_ui_palettes_table
     ldr	r1, [r0, #28]
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x0942CB54
+    ldr	r0, =exam_ui_palettes_table
     ldr	r1, [r0, #32]
 .L_skip_3:
     cmp	r5, #1

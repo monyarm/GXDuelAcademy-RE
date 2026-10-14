@@ -119,7 +119,7 @@
     b	.L_skip_8
     .ltorg
 .L_skip_6:
-    ldr	r3, =0x091A4144
+    ldr	r3, =scene_exodia_blast
     movs	r0, #0
     str	r0, [sp, #0]
     movs	r0, #30

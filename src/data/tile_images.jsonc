@@ -1,0 +1,16 @@
+// Plain tile pictures (tools/tile_images.py): "tiles" file offset, tile
+// "count", "width" in tiles, "bpp" (4 or 8); "palette" = file offset and
+// "colors" of the palette stored with the image (it must directly precede
+// the tiles; the include goes at the palette); "view_palette" = offset of
+// a palette owned elsewhere, used only to display the image;
+// "transparent": true shows color 0 transparent (sprites).
+// Images: src/png/<key>.png (+ .bitcorr).
+{
+  // Exodia's special win (_F_08083BA8): the OBJ sheet of the rising
+  // Exodia (arranged by the _F_080835E4 state machine, not traced) ...
+  "fx/exodia/sprites": {"tiles": "0x118ED38", "count": 512, "width": 16, "bpp": 8, "palette": "0x118EB78", "colors": 224, "transparent": true},
+  // ... and the two frames of its attack, drawn through a sequential
+  // 37x20 map (_F_08083480) with the charge scene's palette
+  "fx/exodia/attack_1": {"tiles": "0x11BD5A8", "count": 740, "width": 37, "bpp": 8, "view_palette": "0x11AE708", "colors": 256},
+  "fx/exodia/attack_2": {"tiles": "0x11C8EA8", "count": 740, "width": 37, "bpp": 8, "view_palette": "0x11AE708", "colors": 256}
+}

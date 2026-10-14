@@ -10,6 +10,12 @@ ROM layout (byte-checked against original.gba; bus addresses are
               (stride 0x1600; table is immediately followed by the
               bitmap data it points at)
   0x094C2274  palettes, 49 entries x 96 bytes (48 colors, BGR555)
+  0x094C34D4  small pack images (pack piles): pointer table, 49 entries
+              -> 48x72 8bpp bitmaps (0xD80 bytes), followed by them
+  0x094ECB18  small-image palettes, 49 x 96 bytes
+  -> src/png/packs/small/<name>.png
+Images drop blank (color 0) space on the right and bottom; the build pads
+it back (tools/pngpad.py).
 
 Slots 0..47 map in array order to src/data/shop.json packs and are
 named after the slugified pack name; slot 48 is the generic pack-pile
@@ -23,20 +29,23 @@ and compares byte-for-byte against src/png/packs/.
 """
 
 import os
+import shutil
 import struct
 import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import paths, rom, shop as shop_db  # noqa: E402
+from gxda import paths, pngio, rom, shop as shop_db  # noqa: E402
 
 NUM_PACK_SLOTS = shop_db.NUM_PACK_SLOTS
-PTR_TABLE = 0x147EBB0      # file offsets (bus - 0x08000000)
-PAL_BASE = 0x14C2274
 PAL_SIZE = 96              # 48 colors x BGR555
-BMP_SIZE = 0x1600          # 64x88, 8bpp tiled
-WIDTH = 64
+# subdir of src/png/packs: (pointer table, palettes, bitmap size, width);
+# file offsets (bus - 0x08000000)
+SETS = {
+    '': (0x147EBB0, 0x14C2274, 0x1600, 64),        # 64x88
+    'small': (0x14C34D4, 0x14ECB18, 0xD80, 48),     # 48x72
+}
 BPP = '8'
 
 BINTOPNG = os.path.join(paths.ROOT, 'tools', 'bintopng')
@@ -50,14 +59,14 @@ def _names(packs: list) -> list:
     return shop_db.pack_art_stems(packs)
 
 
-def _pointers() -> list:
-    table = rom.read(PTR_TABLE, 4 * NUM_PACK_SLOTS)
-    return list(struct.unpack(f'<{NUM_PACK_SLOTS}I', table))
+def _pointers(table: int) -> list:
+    return list(struct.unpack(f'<{NUM_PACK_SLOTS}I', rom.read(table, 4 * NUM_PACK_SLOTS)))
 
 
-def _render(index: int, name: str, out_dir: str, ptrs: list) -> None:
-    pal = rom.read(PAL_BASE + index * PAL_SIZE, PAL_SIZE)
-    bmp = rom.read(ptrs[index] - paths.ROM_BASE, BMP_SIZE)
+def _render(index: int, name: str, out_dir: str, subdir: str) -> None:
+    table, pal_base, bmp_size, width = SETS[subdir]
+    pal = rom.read(pal_base + index * PAL_SIZE, PAL_SIZE)
+    bmp = rom.read(_pointers(table)[index] - paths.ROM_BASE, bmp_size)
     bin_path = os.path.join(out_dir, f'{name}.bin')
     pal_path = os.path.join(out_dir, f'{name}.gbapal')
     with open(bin_path, 'wb') as f:
@@ -66,10 +75,13 @@ def _render(index: int, name: str, out_dir: str, ptrs: list) -> None:
         f.write(pal)
     # bintopng shells out to ./tools/gencorrection.py, so it must run
     # from the repo root; give it absolute paths.
-    subprocess.run([BINTOPNG, bin_path, str(WIDTH), BPP], cwd=paths.ROOT,
-                   check=True)
+    subprocess.run([BINTOPNG, bin_path, str(width), BPP], cwd=paths.ROOT,
+                   check=True, stdout=subprocess.DEVNULL)
     os.unlink(bin_path)
     os.unlink(pal_path)
+    pngio.set_transparent(bin_path[:-4] + '.png', [0])   # GBA color 0
+    png = bin_path[:-4] + '.png'
+    pngio.resize_indexed(png, png, *pngio.trim_box(png))   # drop blank right/bottom space
 
 
 def _assets(name: str, out_dir: str) -> tuple[str, str]:
@@ -77,24 +89,22 @@ def _assets(name: str, out_dir: str) -> tuple[str, str]:
             os.path.join(out_dir, f'{name}.bitcorr'))
 
 
-def extract(out_dir: str | None = None, force: bool = False) -> None:
+def extract(out_root: str | None = None, force: bool = False) -> None:
     packs = shop_db.packs()
-    out_dir = out_dir or _pack_dir()
-    os.makedirs(out_dir, exist_ok=True)
-    ptrs = _pointers()
-    for index, name in enumerate(_names(packs)):
-        png, corr = _assets(name, out_dir)
-        if not force and os.path.exists(png):
-            continue
-        _render(index, name, out_dir, ptrs)
+    for subdir in SETS:
+        out_dir = os.path.join(out_root or _pack_dir(), subdir)
+        os.makedirs(out_dir, exist_ok=True)
+        for index, name in enumerate(_names(packs)):
+            png, corr = _assets(name, out_dir)
+            if not force and os.path.exists(png):
+                continue
+            _render(index, name, out_dir, subdir)
 
 
 def verify() -> int:
     """Re-render every pack into a scratch dir and compare byte-for-byte."""
     scratch = os.path.join(paths.ROOT, 'tmp', 'verify_packs')
-    if os.path.exists(scratch):
-        for name in os.listdir(scratch):
-            os.unlink(os.path.join(scratch, name))
+    shutil.rmtree(scratch, ignore_errors=True)
     extract(scratch, force=True)
 
     bad = []

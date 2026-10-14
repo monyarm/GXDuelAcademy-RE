@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Generate the debug duel menu from src/data/debug_menu.json:
+debug_menu_strings.S (duelist then category names, each in reverse
+table order, 4-byte aligned, as the compiler pooled them) and
+debug_menu_tables.S (the two pointer tables and the 516-byte story-duel
+records, file 0x17F468C..0x17FD654)."""
+
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from gxda import asmout, paths, textcodec  # noqa: E402
+
+from export_debug_menu import OUT as JSON, RECORD  # noqa: E402
+
+
+def main() -> int:
+    with open(JSON, encoding='utf-8') as f:
+        data = json.load(f)
+    head = asmout.header('format_debug_menu.py')
+    s = asmout.Writer().raw(head).label('japanese_duelists')
+    t = asmout.Writer().raw(head)
+    for group in ('duelists', 'categories'):
+        names = data[group]
+        labels = [f'debug_{group}_{i}' for i in range(len(names))]
+        for i in reversed(range(len(names))):
+            s.raw('    .balign 4').label(labels[i])
+            s.raw(f'    .asciz "{textcodec.gas_asciz(names[i])}"')
+            s.raw("    .balign 2")
+        t.label(f'debug_{group}_table').words(labels)
+    duels = data['story_duels']
+    t.label('debug_story_duels')
+    for i, title in enumerate(duels['titles']):
+        text = textcodec.encode(title, terminator=True)
+        assert len(text) <= RECORD - 2, title
+        t.hwords([duels['first_id'] + i]).bytes(text)
+        t.raw(f'    .space {RECORD - 2 - len(text)}')
+    asmout.write_file(paths.generated('debug_menu_strings.S'), s.text())
+    asmout.write_file(paths.generated('debug_menu_tables.S'), t.text())
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

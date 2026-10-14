@@ -156,8 +156,7 @@ def emit_ptr_table_ui(t) -> str:
            'ui_win', 'ui_loss', 'ui_draw', 'ui_end',
            'ui_go_first', 'ui_go_second', 'ui_link_battle',
            'ui_basic', 'ui_title', 'ui_space']
-        + [f'ui_{d}' for d in ('sunday', 'monday', 'tuesday', 'wednesday',
-                               'thursday', 'friday', 'saturday')]
+        + [f'calendar_weekday_{i}' for i in range(7)]   # calendar.json
         + ['ui_am', 'ui_pm', 'ui_night']
         + ['ui_black', 'ui_white', 'ui_red', 'ui_blue', 'ui_yellow',
            'ui_green']

@@ -9,6 +9,15 @@ Outputs (all in tmp/generated/):
   roster_en_tables.S  The two 36-entry pointer tables at file offsets
                       0x17F0BC8 (full names) and 0x17F0C58 (short names),
                       emitted as absolute `.word label` references.
+  roster_en_bios.S / roster_en_bio_ptrs.S
+                      "bio" strings (system_string.S) and their table
+                      (file 0x17F3360), ordered by "bio_slot".
+  roster_en_duel_replies.S / roster_en_duel_reply_ptrs.S
+                      "duel_accept"/"duel_decline" strings, interleaved per
+                      character (event_data.S), and the accept and decline
+                      tables (file 0x17F31EC / 0x17F320C), indexed by array
+                      position up to the last character with replies; 0 for
+                      characters without.
 
 Conventions (derived from the original ROM):
   - Array order in characters.json is character-ID order; the tables cover
@@ -27,7 +36,7 @@ Conventions (derived from the original ROM):
 import json
 import os
 
-from gxda import paths
+from gxda import asmout, paths, strtab
 from gxda.slug import unique_slugs
 
 CHARACTERS_JSON = paths.CHARACTERS_JSON
@@ -106,6 +115,33 @@ def generate(characters: list):
     return ''.join(names), ''.join(tables)
 
 
+def generate_bios(characters: list) -> tuple[str, str]:
+    bios = sorted((c['bio_slot'], c['bio']) for c in characters if 'bio' in c)
+    assert [slot for slot, _ in bios] == list(range(len(bios))), 'bio_slot gaps'
+    head = asmout.header('format_characters.py')
+    w = asmout.Writer().raw(head)
+    labels = strtab.emit_strings(w, 'char_bio', [b for _, b in bios])
+    t = asmout.Writer().raw(head).label('char_bio_table').words(labels)
+    return w.text(), t.text()
+
+
+def generate_duel_replies(characters: list) -> tuple[str, str]:
+    head = asmout.header('format_characters.py')
+    w = asmout.Writer().raw(head)
+    accept, decline = [], []
+    last = max(i for i, c in enumerate(characters) if 'duel_accept' in c)
+    for i, c in enumerate(characters[:last + 1]):
+        for key, table in (('duel_accept', accept), ('duel_decline', decline)):
+            if key in c:
+                table += strtab.emit_strings(w, f'char_{key}_{i}', [c[key]])
+            else:
+                table.append(0)
+    t = asmout.Writer().raw(head)
+    t.label('char_duel_accept_table').words(accept)
+    t.label('char_duel_decline_table').words(decline)
+    return w.text(), t.text()
+
+
 def main():
     with open(CHARACTERS_JSON, encoding='utf-8') as f:
         characters = json.load(f)
@@ -116,6 +152,11 @@ def main():
         f.write(names)
     with open(TABLES_OUT, 'w', encoding='utf-8') as f:
         f.write(tables)
+    for name, text in zip(('roster_en_bios.S', 'roster_en_bio_ptrs.S'), generate_bios(characters)):
+        asmout.write_file(paths.generated(name), text)
+    for name, text in zip(('roster_en_duel_replies.S', 'roster_en_duel_reply_ptrs.S'),
+                          generate_duel_replies(characters)):
+        asmout.write_file(paths.generated(name), text)
     print(f'Generated {NAMES_OUT}')
     print(f'Generated {TABLES_OUT}')
 

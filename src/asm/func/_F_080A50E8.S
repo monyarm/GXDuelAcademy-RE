@@ -48,7 +48,7 @@
     bcc	.L_loop
 .L_skip:
     ldr	r6, =0x06005300
-    ldr	r5, =0x0942CA90
+    ldr	r5, =exam_ui_tiles_table
     ldr	r1, [r5, #96]
     movs	r4, #192
     lsl	r4, r4, #1

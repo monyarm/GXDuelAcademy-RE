@@ -31,7 +31,7 @@
     ldr	r2, =0x0600F000
     ldr	r1, =0x0600E83A
     movs	r0, #0
-    ldr	r3, =0x091A8A0C
+    ldr	r3, =scene_exodia_hand
     mov	ip, r3
     movs	r3, #128
     lsl	r3, r3, #3
@@ -72,12 +72,12 @@
     .ltorg
 .L_case_2:
     ldr	r0, =0x05000200
-    ldr	r1, =0x0918EB78
+    ldr	r1, =fx_exodia_sprites_pal
     movs	r2, #224
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010000
-    ldr	r1, =0x0918ED38
+    ldr	r1, =fx_exodia_sprites
     movs	r2, #128
     lsl	r2, r2, #8
     bl	LoadDataInWordChuncks

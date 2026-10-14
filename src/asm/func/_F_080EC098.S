@@ -4,7 +4,7 @@
     sub	sp, #4
     add	r5, r0, #0
     ldr	r0, =0x0203B4C0
-    ldr	r2, =0x0973E938
+    ldr	r2, =island_map_banks
     lsl	r1, r5, #2
     add	r1, r1, r2
     ldr	r2, [r1, #0]
@@ -32,7 +32,7 @@
     bls	.L_loop
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r2, =0x0973E92C
+    ldr	r2, =island_map_palettes
     lsl	r1, r5, #2
     add	r1, r1, r2
     ldr	r1, [r1, #0]

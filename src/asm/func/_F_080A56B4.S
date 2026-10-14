@@ -17,7 +17,7 @@
     movs	r6, #99
 .L_skip_2:
     ldr	r0, =0x06012E80
-    ldr	r5, =0x0942CA90
+    ldr	r5, =exam_ui_tiles_table
     ldr	r1, [r5, #52]
     movs	r2, #4
     movs	r3, #4
@@ -50,7 +50,7 @@
     cmp	r4, #3
     bls	.L_loop_2
     ldr	r0, =0x06012F20
-    ldr	r2, =0x0942CA90
+    ldr	r2, =exam_ui_tiles_table
     lsl	r1, r6, #2
     add	r1, r1, r2
     ldr	r1, [r1, #0]
@@ -86,7 +86,7 @@
     bl	F_080E3D74
 .L_skip_4:
     ldr	r0, =0x05000200
-    ldr	r1, =0x0942CB54
+    ldr	r1, =exam_ui_palettes_table
     ldr	r1, [r1, #52]
     movs	r2, #32
     bl	F_080E1CBC
