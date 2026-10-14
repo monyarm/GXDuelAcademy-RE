@@ -67,7 +67,7 @@ RoomMenuInputHandler:
     .ltorg
 .L_case_2:
     .hword 0x204F
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

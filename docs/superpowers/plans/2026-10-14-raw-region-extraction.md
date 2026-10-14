@@ -41,7 +41,7 @@ user verifies and says so.
 - [x] 10. Background sets `0x173E920` (map/palette/tiles triplets)
 - [x] 11. Duel-field backgrounds `0x10BDE20` (19, palettes `0x11049D0`)
 - [x] 12. Tile sheets `0x1106818` (12, palettes `0x1112848`, maps `0x1106368`)
-- [ ] 13. Event scripts `0x13EB200` (u16 offsets, 1224) / `0x13EBB90` (stream) -> event DSL, one file per event
+- [~] 13. Event scripts `0x13EB200` (u16 offsets, 1224) / `0x13EBB90` (stream) -> event DSL, one file per event
 - [x] 14. UI asset table `0x142CA90` (76 slots -> 39 distinct blobs, `0x142CBC0` used by 35 slots as a
       placeholder): mixed 32-byte palettes, 4bpp tiles and 1280-byte maps, some size-prefixed;
       needs each slot's loader traced (`_F_0809D650`, `_F_080A3F08`..`_F_080A6038`)
@@ -57,12 +57,26 @@ user verifies and says so.
 - Command = u16 header + params: bits 0-10 opcode, bit 11 "run immediately /
   continue", bits 12-15 length in halfwords (header included). Stream parses
   cleanly to `0x13F6012`.
-- `RoomScriptExecutor` runs commands while bit 11 is set, via handler table
-  `0x17D6F98` (64 entries: DialogShowReserve, DialogShowWithDuelistPortrait,
-  DialogInteractSelectorSm, RankAndDormEvaluationSm, ShowRankChangeNotification,
-  wait-N-frames (op 6), jump/call script (ops 40, 63 via F_0809FEE8), ...).
-  How commands with bit 11 clear are run is still open (`RoomMenuTransitionUpdate`).
-- Opcode 5: first param is a text id (all 1895 uses valid); text id ->
+- Commands with bit 11 clear are "step" commands: the stepper in `roomUiUpdate`
+  skips bit-11 commands and runs the next step command through `F_0809E280`
+  (handler table `0x17D6FAC` = `0x17D6F98` + 5 entries); a handler returning 0
+  waits (rerun next frame), step opcode 0 ends the script. Bit-11 ("immediate")
+  commands use the table at `0x17D6F98` directly (only opcodes 1, 2, 3 occur) and
+  run as a block via `RoomScriptExecutor` (called from `RoomMenuTransitionUpdate`).
+- 1224 table entries, 1042 distinct starts (script 0 shared by 183 = empty event).
+  Scripts are not all terminated (e.g. script 10 ends with step op 14 and runs into
+  script 11), so events are cut at every distinct start; files rebuild in ROM order.
+- Step opcode 5 (`DialogShowWithDuelistPortrait`): first param is a text id (all 1895 uses valid); text id ->
   `ui_string_offsets_en` (u32 offsets from `EVENT_DATA`) -> string
   (`GameUiStringById`, ids 1..0x11AA). So the event dialogue already in
   `event_data.S` is what the scripts display.
+
+### Event DSL plan
+- [ ] E1. Name every opcode + params from its handler -> committed `src/data/event_opcodes.jsonc`
+      (all used opcodes named; still "?": card_mark, npc_fade, timed_duel(_end), pick_gift_card, appointment,
+      name_entry, graduation, op_39/45 screens, op_57, if_cards(_else); packed params + enums done)
+- [x] E2. `export_events.py`: one `.evt` file per event start (gitignored, ROM-derived),
+      one command per line, registry names, dialogue text shown with its id
+- [x] E3. `format_events.py`: compile back to the stream + offset table (byte-identical)
+- [x] E4. Inline editable text: `say [id] "text"`; the text pool and its offset table are generated
+      (`format_text_pool.py`), event texts from the .evt files, the rest from `text_pool.json`

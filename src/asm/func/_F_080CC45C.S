@@ -495,7 +495,7 @@
     bl	F_080CC2D8
     bl	F_080CC2F8
     movs	r0, #2
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -602,7 +602,7 @@
     b	.L_skip_29
 .L_skip_28:
     movs	r0, #65
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     movs	r7, #3
     cmp	r0, #0
@@ -768,7 +768,7 @@
     orr	r0, r5
     strb	r0, [r1, #0]
     movs	r0, #14
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -797,7 +797,7 @@
     and	r1, r2
     strb	r1, [r0, #0]
     movs	r0, #14
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -825,7 +825,7 @@
     and	r0, r2
     strb	r0, [r1, #0]
     movs	r0, #14
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -881,7 +881,7 @@ F_080CCC80:
     cmp	r0, #0
     beq	.L_skip_40
     movs	r0, #2
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

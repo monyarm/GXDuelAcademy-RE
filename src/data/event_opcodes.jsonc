@@ -1,0 +1,88 @@
+// Event script opcodes (tools/gxda/events.py).  A command is a u16 header
+// (bits 0-10 opcode, bit 11 immediate, bits 12-15 length in halfwords incl.
+// the header) + u16 params.  Step commands run one at a time through the
+// handler table at 0x17D6FAC (= 0x17D6F98 + 5 entries); immediate commands
+// (written "!name") use 0x17D6F98 itself and run as a block.
+// "params": types of the params in order ("script" = event index, shown
+// @NNNN; "text" = text id, shown with its text; "num" = plain number);
+// "rest": type of any further params.  "int" = decimal, "count" = decimal
+// left out when 1 (last param), "len" = number of params after it (not
+// written).  Enum types: "character"
+// (characters.json index), "room" (locations.jsonc order), "pack"
+// (shop.json order), "music" (song_NN), "sound" (sfx_NN), "flag" (flags.jsonc
+// names, else a number), "card" (card
+// number), "card_ordinal" (cards and tokens), "card_signed" (+card / -card).  A "?" in a name marks a guess.
+// A packed param is {"pack": [[type, low bit, bits, stored offset?], ...]}:
+// one DSL value per field, in the listed order.  "enums" lists named
+// values by number.  Unlisted opcodes are written op_<n>.
+{
+  "enums": {
+    // x positions of the stage slots (table 0x17D6F8C: -128, -128, 60, 120, 180, 368)
+    "position": ["off_left", "off_left_2", "left", "center", "right", "off_right"],
+    "period": ["morning", "afternoon", "night", "current_period"]
+  },
+  // extra names for values of the built-in enums
+  "enum_extra": {"room": {"26": "current_room"}},
+  "step": {
+    "0":  {"name": "end", "note": "end of script (handler also rolls a daily random flag)"},
+    "1":  {"name": "wait", "params": ["int"], "note": "wait n frames"},
+    "3":  {"name": "window_open", "note": "grow the dialog window to 30x9 tiles (F_0809C9FC)"},
+    "4":  {"name": "window_close", "note": "shrink the dialog window away"},
+    "5":  {"name": "say", "params": ["text", "character"], "note": "show text with the speaker's portrait (36 = ?)"},
+    "6":  {"name": "npc_move", "params": [{"pack": [["character", 0, 8], ["position", 8, 7], ["int", 15, 1]]}, "int"],
+           "note": "slide an on-stage character to a position over n frames; the last flag is unknown"},
+    "8":  {"name": "npc", "params": [{"pack": [["int", 14, 2, 1], ["position", 8, 6], ["character", 0, 8]]}, {"pack": [["int", 8, 8], ["int", 0, 8, 1]]}],
+           "note": "put a character in stage slot n at a position with expression and part (dialog sprite layouts)"},
+    "9":  {"name": "npc_expression", "params": [{"pack": [["character", 8, 8], ["int", 0, 8]]}]},
+    "10": {"name": "npc_part", "params": [{"pack": [["character", 8, 8], ["int", 0, 8, 1]]}]},
+    "11": {"name": "duel", "params": ["int", "script", "script", "script"], "note": "duel id (60..130 = the story duels listed in debug_menu.json); result scripts (Jaden: 11 \"No wonder you're $L!\", 12 \"great duel!\", 13 \"thought $L would do better\")"},
+    "12": {"name": "ask", "params": ["text", "script", "script"], "note": "yes/no question; script for yes (@0000 = go on), script for no"},
+    "13": {"name": "show_card", "params": ["card_ordinal"]},
+    "14": {"name": "goto", "params": ["script"]},
+    "16": {"name": "goto_room", "params": ["room"]},
+    "18": {"name": "give_dp", "params": ["num", "int"]},
+    "21": {"name": "menu", "params": ["len"], "rest": "text", "note": "DialogBatchLoaderSm: option texts"},
+    "22": {"name": "switch", "params": ["len"], "rest": "script", "note": "goto the script for the last choice / random value"},
+    "23": {"name": "set_flag", "params": ["flag"]},
+    "24": {"name": "clear_flag", "params": ["flag"]},
+    "25": {"name": "if_flag", "params": ["flag", "script"], "note": "goto if the flag is set"},
+    "26": {"name": "if_not_flag", "params": ["flag", "script"], "note": "goto if the flag is clear"},
+    "27": {"name": "met", "params": ["character"], "note": "after a character introduces themselves: sets bits 0 and 2 of their record at 0x2004CEC + 12 * id"},
+    "30": {"name": "appointment?", "params": ["num", "num", "num", "num", "num"], "note": "after \"Come to ... tonight\": sets bit fields (F_080E63BC)"},
+    "29": {"name": "unlock_mail", "params": ["character"], "note": "\"You can now send mail to ...\""},
+    "31": {"name": "written_exam", "params": ["int", "script", "script"], "note": "RoomScreenStateMachine; follows \"(First, it's the written exam.)\""},
+    "32": {"name": "name_entry?", "note": "after \"write your name on this document\""},
+    "33": {"name": "unmet", "params": ["character"], "note": "clears bits 0 and 2 of the character record"},
+    "35": {"name": "card_mark?", "params": ["num", "num"], "note": "F_080E6CF8 on the record table at 0x20060E4 + 4 * id (the table give_card counts in); ids 1..0x26 with 7..120 (days?) and two flag bits, unclear"},
+    "37": {"name": "rank_dorm_check", "note": "RankAndDormEvaluationSm"},
+    "38": {"name": "timed_duel_end?", "note": "screen launch (F_080CA71C, selector arrows); used after the Timed Duel rules"},
+    "39": {"name": "op_39_screen?", "note": "screen launch (F_0807A050, deck pools)"},
+    "40": {"name": "switch_dorm", "params": ["script", "script", "script"], "note": "goto by the player's dorm (0x2004CE8 bits 0-1)"},
+    "41": {"name": "roll7", "params": ["int"], "note": "0: choice = new value 0..6 (first rolls from a counter, then random), stored at 0x2005B06; 1: choice = the stored value"},
+    "42": {"name": "timed_duel?", "note": "screen launch (F_080B0234); used after the Timed Duel rules"},
+    "43": {"name": "music", "params": ["music"], "note": "song_NN = src/audio/music/song_NN.mid; bits 8-15 (options) are never used"},
+    "44": {"name": "stop_music"},
+    "45": {"name": "op_45_screen?", "note": "screen launch (F_080E967C)"},
+    "46": {"name": "rank_notify", "params": ["num"], "note": "\"Your title is now ...\""},
+    "47": {"name": "npc_fade_out", "params": ["character"], "note": "36 = everyone on stage"},
+    "48": {"name": "npc_fade?", "params": [{"pack": [["character", 0, 8], ["int", 8, 8]]}]},
+    "49": {"name": "random", "params": ["int"], "note": "choice = random value below n (for switch)"},
+    "50": {"name": "if_not_met", "params": ["character", "script"], "note": "goto unless the character has been met (record bit 2)"},
+    "51": {"name": "dorm_notify", "params": ["num"], "note": "\"Your dorm is now ...\""},
+    "52": {"name": "give_pack", "params": ["pack"], "note": "\"Acquired ...!\" with the pack name"},
+    "53": {"name": "if_rank_above", "params": ["int", "script"], "note": "goto if the rank (0x2004CE8 bits 2-5) is above n"},
+    "54": {"name": "sound", "params": ["sound"], "note": "sound effect sfx_NN (id from the table at 0x5EF5F4)"},
+    "56": {"name": "graduation?", "note": "after the \"engraved forever\" speech"},
+    "57": {"name": "op_57?", "params": ["script"]},
+    "58": {"name": "if_cards?", "params": ["script"], "note": "goto if F_080ABBF8 finds matching cards"},
+    "59": {"name": "pick_gift_card?", "note": "\"Select 1 Level 4-or-above Monster Card to give as a present\""},
+    "60": {"name": "card", "params": ["card_signed", "count"], "note": "+card gives, -card takes; count (default 1)"},
+    "61": {"name": "if_cards_else?", "params": ["script", "script"], "note": "F_080ABBF8 test, goto first or second"}
+  },
+  "immediate": {
+    "1": {"name": "npc", "params": [{"pack": [["int", 14, 2, 1], ["position", 8, 6], ["character", 0, 8]]}, {"pack": [["int", 8, 8], ["int", 0, 8, 1]]}],
+          "note": "as step npc, set up before the script runs"},
+    "2": {"name": "dialog_reserve"},
+    "3": {"name": "background", "params": [{"pack": [["room", 8, 8], ["period", 0, 8]]}], "note": "load a room background (_F_0809C854)"}
+  }
+}

@@ -69,6 +69,8 @@ RE/PreviousGames/repos/
 /src/data/debug_menu.json
 /src/data/tokens.json
 /src/data/keyboard.json
+/src/data/events/
+/src/data/text_pool.json
 /src/png/font/
 /src/png/card_rotation/
 /src/png/icons/*/

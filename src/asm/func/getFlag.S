@@ -1,6 +1,6 @@
-.file "isOccultDuelist.S"
+.file "getFlag.S"
 .thumb
-IsOccultDuelist:
+GetFlag:
     lsr	r2, r0, #4
     movs	r1, #15
     and	r1, r0

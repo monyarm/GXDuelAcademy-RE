@@ -81,7 +81,7 @@
     strh	r0, [r2, #0]
 .L_skip_4:
     movs	r0, #178
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

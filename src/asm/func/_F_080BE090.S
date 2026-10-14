@@ -40,20 +40,20 @@
     .ltorg
 .L_case_2:
     movs	r0, #63
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_loop
     b	.L_skip_2
 .L_case_3:
     movs	r0, #63
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip
 .L_skip_2:
     movs	r0, #64
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip

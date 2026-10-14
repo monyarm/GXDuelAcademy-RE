@@ -59,7 +59,7 @@
     .word .L_case_7
 .L_case_2:
     movs	r0, #22
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -67,7 +67,7 @@
     b	.L_case
 .L_skip_2:
     movs	r0, #19
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3
@@ -108,7 +108,7 @@
     .ltorg
 .L_case_3:
     movs	r0, #13
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -126,7 +126,7 @@
     b	.L_case
 .L_skip_7:
     movs	r0, #57
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -134,7 +134,7 @@
     b	.L_case
 .L_skip_8:
     movs	r0, #58
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -142,7 +142,7 @@
     b	.L_case
 .L_skip_9:
     movs	r0, #59
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_10
@@ -162,7 +162,7 @@
     .ltorg
 .L_case_4:
     movs	r0, #10
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -170,7 +170,7 @@
     b	.L_case
 .L_skip_13:
     movs	r0, #66
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -193,7 +193,7 @@
     b	.L_case
 .L_skip_16:
     movs	r0, #22
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_17
@@ -288,7 +288,7 @@
     cmp	r6, #0
     bne	.L_case
     movs	r0, #13
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -302,13 +302,13 @@
     cmp	r0, #32
     bne	.L_case
     movs	r0, #57
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_case
     movs	r0, #58
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_case
@@ -327,7 +327,7 @@
     cmp	r6, #0
     bne	.L_case
     movs	r0, #13
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -341,7 +341,7 @@
     cmp	r0, #32
     bne	.L_case
     movs	r0, #57
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_case

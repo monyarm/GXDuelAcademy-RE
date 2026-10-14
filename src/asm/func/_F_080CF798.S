@@ -114,7 +114,7 @@
     cmp	r0, #14
     bls	.L_skip_3
     movs	r0, #18
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_3
@@ -237,7 +237,7 @@
     cmp	r0, #2
     bhi	.L_skip_8
     movs	r0, #13
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     cmp	r2, #1
@@ -320,7 +320,7 @@
     cmp	r0, #9
     ble	.L_skip_14
     movs	r0, #5
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_14
@@ -386,7 +386,7 @@
     cmp	r0, #7
     bhi	.L_skip_13
     movs	r0, #6
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     cmp	r4, #1
@@ -406,7 +406,7 @@
     bne	.L_skip_13
 .L_skip_15:
     movs	r0, #18
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_13
@@ -480,7 +480,7 @@
     b	.L_skip_17
 .L_skip_16:
     movs	r0, #28
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -488,7 +488,7 @@
     b	.L_skip_17
 .L_skip_18:
     movs	r0, #36
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_19
@@ -796,13 +796,13 @@
     cmp	r0, #0
     beq	.L_skip_32
     movs	r0, #13
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_32
     movs	r0, #17
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_32
@@ -914,7 +914,7 @@
     bls	.L_skip_48
 .L_skip_47:
     movs	r0, #18
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_48
@@ -1004,7 +1004,7 @@
     b	.L_skip_50
 .L_skip_51:
     movs	r0, #36
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -1017,7 +1017,7 @@
     b	.L_skip_50
 .L_skip_53:
     movs	r0, #26
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -1025,7 +1025,7 @@
     b	.L_skip_50
 .L_skip_54:
     movs	r0, #25
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_55
@@ -1248,19 +1248,19 @@
     cmp	r0, #1
     bne	.L_skip_67
     movs	r0, #23
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_67
     movs	r0, #33
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     cmp	r4, #1
     bne	.L_skip_67
     movs	r0, #66
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_67
@@ -1317,13 +1317,13 @@
     cmp	r0, #4
     ble	.L_skip_68
     movs	r0, #25
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     cmp	r4, #1
     bne	.L_skip_68
     movs	r0, #24
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_68
@@ -1390,7 +1390,7 @@
     cmp	r2, #6
     bhi	.L_skip_69
     movs	r0, #23
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_69
@@ -1452,7 +1452,7 @@
     cmp	r4, #1
     bhi	.L_skip_70
     movs	r0, #28
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_70
@@ -1576,12 +1576,12 @@
     cmp	r1, r0
     bhi	.L_skip_71
     movs	r0, #159
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_71
     movs	r0, #112
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_71
@@ -1672,12 +1672,12 @@
     cmp	r0, #10
     bls	.L_skip_73
     movs	r0, #115
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_73
     movs	r0, #161
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_73
@@ -1742,12 +1742,12 @@
     cmp	r0, #0
     bne	.L_skip_74
     movs	r0, #121
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_74
     movs	r0, #162
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_74
@@ -1815,7 +1815,7 @@
     str	r3, [sp, #56]
 .L_skip_74:
     movs	r0, #7
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     cmp	r5, #1
@@ -1824,17 +1824,17 @@
     cmp	r4, #2
     bne	.L_skip_76
     movs	r0, #124
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_76
     movs	r0, #163
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_76
     movs	r0, #35
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_76
@@ -1918,12 +1918,12 @@
     cmp	r0, #0
     bne	.L_skip_78
     movs	r0, #13
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_78
     movs	r0, #164
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_78
@@ -1999,23 +1999,23 @@
     cmp	r0, #0
     beq	.L_skip_80
     movs	r0, #28
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     cmp	r5, #1
     bne	.L_skip_80
     movs	r0, #146
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_80
     movs	r0, #129
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_80
     movs	r0, #165
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_80
@@ -2112,17 +2112,17 @@
     cmp	r0, #4
     ble	.L_skip_83
     movs	r0, #133
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_83
     movs	r0, #166
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_83
     movs	r0, #18
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_83
@@ -2206,12 +2206,12 @@
     cmp	r0, #49
     bls	.L_skip_85
     movs	r0, #134
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_85
     movs	r0, #167
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_85
@@ -2312,12 +2312,12 @@
     cmp	r0, #13
     bhi	.L_skip_88
     movs	r0, #135
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_88
     movs	r0, #168
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_88
@@ -2405,17 +2405,17 @@
     cmp	r0, #9
     bhi	.L_skip_90
     movs	r0, #25
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_90
     movs	r0, #136
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_90
     movs	r0, #169
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_90
@@ -2512,17 +2512,17 @@
     cmp	r0, #9
     bhi	.L_skip_93
     movs	r0, #66
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_93
     movs	r0, #137
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_93
     movs	r0, #170
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_93
@@ -2596,23 +2596,23 @@
     str	r4, [sp, #56]
 .L_skip_93:
     movs	r0, #25
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     cmp	r5, #1
     bne	.L_skip_95
     movs	r0, #23
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_95
     movs	r0, #139
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_95
     movs	r0, #171
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_95
@@ -2714,14 +2714,14 @@
     b	.L_skip_98
 .L_skip_99:
     movs	r0, #152
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_100
     b	.L_skip_98
 .L_skip_100:
     movs	r0, #174
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_101
@@ -2894,14 +2894,14 @@
     b	.L_skip_110
 .L_skip_111:
     movs	r0, #154
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_112
     b	.L_skip_110
 .L_skip_112:
     movs	r0, #175
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_113
@@ -3051,25 +3051,25 @@
     cmp	r0, #6
     bhi	.L_skip_121
     movs	r0, #56
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     cmp	r5, #1
     bne	.L_skip_121
     movs	r0, #18
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_122
     movs	r0, #20
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_121
 .L_skip_122:
     movs	r0, #176
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_121

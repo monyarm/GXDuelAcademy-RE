@@ -31,7 +31,7 @@
     orr	r0, r2
     strb	r0, [r3, #0]
     movs	r0, #4
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -60,7 +60,7 @@
     str	r0, [r1, #0]
 .L_skip_4:
     movs	r0, #2
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

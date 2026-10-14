@@ -16,7 +16,7 @@ DialogShowWithDuelistPortrait:
     cmp	r5, #11
     bne	.L_skip_2
     movs	r0, #84
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2

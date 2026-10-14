@@ -16,7 +16,7 @@ RenderRoomMenu:
     b	.L_skip_2
 .L_skip:
     movs	r0, #79
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r5, #0
@@ -39,7 +39,7 @@ RenderRoomMenu:
     .ltorg
 .L_skip_4:
     movs	r0, #82
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_6

@@ -134,7 +134,7 @@
     ldrh	r1, [r0, #0]
     ldrh	r4, [r0, #2]
     add	r0, r1, #0
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -160,7 +160,7 @@
     ldrh	r1, [r0, #0]
     ldrh	r4, [r0, #2]
     add	r0, r1, #0
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_8

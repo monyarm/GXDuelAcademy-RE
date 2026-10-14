@@ -16,7 +16,7 @@ SetPlayerDormFlags:
     b	.L_skip_5
 .L_skip_4:
     movs	r0, #63
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_6
@@ -91,7 +91,7 @@ SetPlayerDormFlags:
     .ltorg
 .L_skip:
     movs	r0, #64
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_8
@@ -223,7 +223,7 @@ SetPlayerDormFlags:
     and	r0, r1
     strb	r0, [r2, #0]
     movs	r0, #65
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_10

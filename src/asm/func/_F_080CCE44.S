@@ -23,7 +23,7 @@
     .ltorg
 .L_skip_3:
     movs	r0, #2
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

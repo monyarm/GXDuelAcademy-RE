@@ -39,7 +39,7 @@
     cmp	r7, #12
     bne	.L_skip_3
     movs	r0, #13
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_3

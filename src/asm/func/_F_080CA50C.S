@@ -49,7 +49,7 @@
     b	.L_skip
 .L_case_7:
     movs	r0, #10
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     movs	r1, #20
     cmp	r0, #0

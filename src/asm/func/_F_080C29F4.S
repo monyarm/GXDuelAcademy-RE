@@ -131,7 +131,7 @@
     cmp	r5, #6
     bne	.L_skip_6
     movs	r0, #18
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

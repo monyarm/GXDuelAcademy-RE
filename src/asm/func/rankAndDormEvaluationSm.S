@@ -214,7 +214,7 @@ RankAndDormEvaluationSm:
     cmp	r0, #0
     bne	.L_skip_19
     movs	r0, #123
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -242,7 +242,7 @@ RankAndDormEvaluationSm:
     cmp	r0, #0
     bne	.L_skip_20
     movs	r0, #119
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -262,7 +262,7 @@ RankAndDormEvaluationSm:
     cmp	r0, #0
     bne	.L_skip_18
     movs	r0, #120
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -571,7 +571,7 @@ RankAndDormEvaluationSm:
     b	.L_skip_10
 .L_case_8:
     movs	r0, #113
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_53
@@ -586,7 +586,7 @@ RankAndDormEvaluationSm:
     cmp	r0, #30
     bhi	.L_skip_54
     movs	r0, #117
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_54
@@ -602,7 +602,7 @@ RankAndDormEvaluationSm:
     cmp	r0, #4
     bne	.L_skip_55
     movs	r0, #14
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_55

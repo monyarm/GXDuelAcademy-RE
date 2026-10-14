@@ -243,7 +243,7 @@
     ldr	r6, =0x03001930
     str	r7, [r6, #12]
     movs	r0, #2
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

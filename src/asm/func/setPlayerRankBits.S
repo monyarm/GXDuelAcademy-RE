@@ -15,7 +15,7 @@ SetPlayerRankBits:
     cmp	r6, #2
     bhi	.L_skip_2
     movs	r0, #13
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

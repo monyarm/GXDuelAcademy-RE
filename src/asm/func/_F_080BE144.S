@@ -123,7 +123,7 @@
 .L_case_14:
     movs	r0, #66
 .L_skip_3:
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
 .L_skip_6:
     cmp	r0, #0

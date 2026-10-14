@@ -3,13 +3,13 @@
     push	{r4, lr}
     movs	r4, #0
     movs	r0, #14
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip
     movs	r0, #16
-    bl	IsOccultDuelist
+    bl	GetFlag
     lsl	r0, r0, #16
     ldr	r4, =0x000004BF
     cmp	r0, #0
