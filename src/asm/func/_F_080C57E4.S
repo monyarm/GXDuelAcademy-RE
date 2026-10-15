@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     sub	sp, #8
-    ldr	r1, =0x0200A1D0
+    ldr	r1, =PdaScreen
     ldrb	r2, [r1, #16]
     lsl	r0, r2, #28
     lsr	r0, r0, #28
@@ -34,7 +34,7 @@
     bne	.L_skip_2
     b	.L_case_8
 .L_skip_2:
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     movs	r1, #16
     neg	r1, r1
     ldrb	r2, [r0, #16]
@@ -43,8 +43,8 @@
     b	.L_skip_3
     .ltorg
 .L_case_2:
-    ldr	r0, =0x0202B0F0
-    ldr	r4, =0x0202B550
+    ldr	r0, =ScreenWork + 0x30
+    ldr	r4, =UnkRam_0202B550
     movs	r1, #6
     str	r1, [sp, #0]
     add	r1, r4, #0
@@ -52,10 +52,10 @@
     movs	r3, #1
     bl	F_0800457C
     ldr	r0, =0x000A0014
-    ldr	r2, =0x0946D5F6
+    ldr	r2, =str_save_game_data_ok
     movs	r1, #0
     bl	F_080046C4
-    ldr	r0, =0x0202B120
+    ldr	r0, =UnkRam_0202B120
     movs	r1, #22
     str	r1, [sp, #0]
     movs	r1, #2
@@ -68,7 +68,7 @@
     movs	r1, #120
     movs	r2, #128
     bl	F_08000C4C
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r0, #16
     neg	r0, r0
     ldrb	r1, [r2, #16]
@@ -82,7 +82,7 @@
 .L_case_3:
     movs	r0, #0
     bl	F_08004768
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #232
     lsl	r2, r2, #1
     add	r0, r0, r2
@@ -93,7 +93,7 @@
     b	.L_case_8
 .L_skip_4:
     bl	F_080C47B8
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     movs	r1, #16
     neg	r1, r1
     ldrb	r2, [r0, #16]
@@ -112,7 +112,7 @@
     beq	.L_skip_5
     movs	r0, #1
     bl	F_08004768
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     movs	r1, #16
     neg	r1, r1
     ldrb	r2, [r0, #16]
@@ -137,7 +137,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_case_8
-    ldr	r4, =0x0200A1D0
+    ldr	r4, =PdaScreen
     movs	r6, #16
     neg	r6, r6
     add	r0, r6, #0
@@ -148,15 +148,15 @@
     strb	r0, [r4, #16]
     cmp	r5, #1
     bne	.L_case_8
-    ldr	r0, =0x0202B0F0
-    ldr	r1, =0x0202B550
+    ldr	r0, =ScreenWork + 0x30
+    ldr	r1, =UnkRam_0202B550
     movs	r2, #6
     str	r2, [sp, #0]
     movs	r2, #128
     movs	r3, #1
     bl	F_0800457C
     ldr	r0, =0x000A0014
-    ldr	r2, =0x0946CB02
+    ldr	r2, =str_saving_data_now
     movs	r1, #0
     bl	F_080046C4
     add	r0, r6, #0
@@ -188,7 +188,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_case_8
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r0, #16
     neg	r0, r0
     ldrb	r1, [r2, #16]

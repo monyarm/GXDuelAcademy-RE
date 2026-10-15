@@ -9,7 +9,7 @@
     cmp	r1, #0
     beq	.L_skip
     movs	r4, #1
-    ldr	r3, =0x0203B540
+    ldr	r3, =ShopState
     movs	r7, #1
     add	r5, #47
 .L_loop:
@@ -43,7 +43,7 @@
     b	.L_skip_5
 .L_skip:
     movs	r4, #1
-    ldr	r3, =0x0203B540
+    ldr	r3, =ShopState
     movs	r7, #1
 .L_loop_2:
     add	r0, r5, r4

@@ -1,6 +1,6 @@
 .file "_F_08026DF4.S"
 .thumb
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     movs	r3, #0
     ldr	r1, =0x0001DB04
     add	r2, r0, r1

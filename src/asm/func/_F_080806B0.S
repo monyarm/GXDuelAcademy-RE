@@ -4,7 +4,7 @@
     mov	r7, r8
     push	{r7}
     add	r5, r0, #0
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrb	r1, [r0, #14]
     add	r2, r0, #0
     cmp	r1, #4
@@ -33,13 +33,13 @@
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_3
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     strb	r1, [r0, #6]
 .L_skip_3:
-    ldr	r3, =0x02019F00
+    ldr	r3, =DuelState
     movs	r0, #2
     strb	r0, [r3, #14]
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     movs	r2, #1
     add	r0, r2, #0
     ldrb	r1, [r1, #10]
@@ -52,7 +52,7 @@
     b	.L_skip_5
     .ltorg
 .L_case_2:
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     movs	r0, #1
     ldrb	r1, [r1, #10]
     and	r0, r1
@@ -72,7 +72,7 @@
     movs	r2, #0
     movs	r3, #0
     bl	F_08009FE4
-    ldr	r0, =0x06015000
+    ldr	r0, =OBJ_VRAM + 0x5000
     ldr	r1, =sprites_field_cards_c_tiles_table
     movs	r4, #3
     sub	r4, r4, r5
@@ -82,7 +82,7 @@
     movs	r2, #16
     movs	r3, #4
     bl	F_080E3D74
-    ldr	r5, =0x020281AC
+    ldr	r5, =DuelFieldState + 0x4C
     ldr	r0, =sprites_field_cards_c_layouts_table
     add	r4, r4, r0
     ldr	r1, [r4, #0]
@@ -101,11 +101,11 @@
     sub	r5, #76
     movs	r0, #0
     strh	r0, [r5, #6]
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     b	.L_skip_7
     .ltorg
 .L_case_4:
-    ldr	r7, =0x02028160
+    ldr	r7, =DuelFieldState
     ldrh	r4, [r7, #6]
     ldr	r2, =BaseMemoryAddr
     mov	r8, r2
@@ -160,7 +160,7 @@
     blt	.L_skip_5
     movs	r0, #0
     strh	r0, [r7, #6]
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #15]
     add	r0, #1
     strb	r0, [r1, #15]
@@ -182,7 +182,7 @@
     movs	r2, #1
     movs	r3, #0
     bl	F_08009FE4
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #0
     strh	r0, [r1, #6]
 .L_skip_2:

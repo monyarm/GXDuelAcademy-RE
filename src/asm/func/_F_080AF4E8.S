@@ -7,15 +7,15 @@
     lsr	r7, r1, #16
     cmp	r6, #0
     beq	.L_skip
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     movs	r5, #0
     strh	r5, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x03000000
+    ldr	r1, =IrqHandlerTable
     ldr	r0, =F_080AF5D8+1
     str	r0, [r1, #4]
     movs	r4, #1
@@ -26,20 +26,20 @@
     orr	r0, r1
     strh	r0, [r2, #0]
     strh	r4, [r3, #0]
-    ldr	r3, =0x0200A2A0
+    ldr	r3, =CardListScreen
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     strh	r6, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1
     strh	r0, [r2, #0]
     movs	r4, #1
     strh	r4, [r3, #0]
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x00001818
     add	r1, r2, r0
     movs	r0, #1
@@ -48,12 +48,12 @@
     add	r3, r2, #0
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003F41
     add	r0, r2, #0
     strh	r0, [r1, #0]
 .L_skip_3:
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     ldrh	r2, [r1, #0]
     ldr	r0, =0x0000FFFC
     and	r0, r2
@@ -62,7 +62,7 @@
     orr	r0, r4
     strh	r0, [r1, #0]
 .L_skip_2:
-    ldr	r1, =0x04000010
+    ldr	r1, =REG_BG0HOFS
     movs	r0, #0
     strh	r0, [r1, #0]
     ldr	r4, =0x000018D8

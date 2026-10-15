@@ -48,7 +48,7 @@
     b	.L_skip_2
 .L_skip:
     ldr	r2, =0x00002007
-    ldr	r4, =0x0946C100
+    ldr	r4, =str_effects_that_can_be_used_during_turn
     movs	r0, #10
     add	r1, r7, #0
     add	r3, r4, #0
@@ -293,7 +293,7 @@
     cmp	r0, #0
     beq	.L_skip_14
     ldr	r5, =0x00002007
-    ldr	r4, =0x0946BFC6
+    ldr	r4, =str_total_damage_dealt_to_opponent
     movs	r0, #10
     add	r1, r7, #0
     add	r2, r5, #0
@@ -323,7 +323,7 @@
     cmp	r0, #0
     beq	.L_skip_15
     ldr	r5, =0x00002007
-    ldr	r4, =0x0946BFE6
+    ldr	r4, =str_total_damage_dealt_in_battle
     movs	r0, #10
     add	r1, r7, #0
     add	r2, r5, #0
@@ -353,7 +353,7 @@
     cmp	r0, #0
     beq	.L_skip_16
     ldr	r5, =0x00002007
-    ldr	r4, =0x0946C004
+    ldr	r4, =str_of_opponent_s_monsters_destroyed
     movs	r0, #10
     add	r1, r7, #0
     add	r2, r5, #0
@@ -383,7 +383,7 @@
     cmp	r0, #0
     beq	.L_skip_17
     ldr	r5, =0x00002007
-    ldr	r4, =0x0946C028
+    ldr	r4, =str_of_monsters_destroyed_in_battle
     movs	r0, #10
     add	r1, r7, #0
     add	r2, r5, #0
@@ -417,7 +417,7 @@
     b	.L_skip_19
 .L_skip_18:
     mov	r4, sp
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -445,7 +445,7 @@
 .L_skip_20:
     ldr	r0, =0x0000169C
     bl	F_080DD72C
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1
@@ -455,14 +455,14 @@
     add	r1, r1, r0
     add	r0, r4, #0
     bl	F_080E1E08
-    ldr	r1, =0x097D6F34
+    ldr	r1, =str_item_12
     mov	r0, sp
     bl	F_080E1E20
     ldr	r5, =ui_you
     mov	r0, sp
     add	r1, r5, #0
     bl	F_080E1E20
-    ldr	r1, =0x097D6F38
+    ldr	r1, =str_item_11
     mov	r0, sp
     bl	F_080E1E20
     ldr	r6, =0x00002007
@@ -582,7 +582,7 @@
     b	.L_skip_26
 .L_skip_25:
     mov	r4, sp
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -607,7 +607,7 @@
 .L_skip_27:
     ldr	r0, =0x0000169C
     bl	F_080DD72C
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1
@@ -617,14 +617,14 @@
     add	r1, r1, r0
     add	r0, r4, #0
     bl	F_080E1E08
-    ldr	r1, =0x097D6F34
+    ldr	r1, =str_item_12
     mov	r0, sp
     bl	F_080E1E20
     ldr	r5, =ui_opponent
     mov	r0, sp
     add	r1, r5, #0
     bl	F_080E1E20
-    ldr	r1, =0x097D6F38
+    ldr	r1, =str_item_11
     mov	r0, sp
     bl	F_080E1E20
     ldr	r6, =0x00002007
@@ -744,7 +744,7 @@
     b	.L_skip_32
 .L_skip_31:
     mov	r4, sp
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -769,7 +769,7 @@
 .L_skip_33:
     ldr	r0, =0x0000123B
     bl	F_080DD72C
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1
@@ -779,14 +779,14 @@
     add	r1, r1, r0
     add	r0, r4, #0
     bl	F_080E1E08
-    ldr	r1, =0x097D6F34
+    ldr	r1, =str_item_12
     mov	r0, sp
     bl	F_080E1E20
     ldr	r5, =ui_you
     mov	r0, sp
     add	r1, r5, #0
     bl	F_080E1E20
-    ldr	r1, =0x097D6F38
+    ldr	r1, =str_item_11
     mov	r0, sp
     bl	F_080E1E20
     ldr	r6, =0x00002007
@@ -887,7 +887,7 @@
     b	.L_skip_38
 .L_skip_37:
     mov	r4, sp
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -911,7 +911,7 @@
 .L_skip_39:
     ldr	r0, =0x0000123B
     bl	F_080DD72C
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1
@@ -921,14 +921,14 @@
     add	r1, r1, r0
     add	r0, r4, #0
     bl	F_080E1E08
-    ldr	r1, =0x097D6F34
+    ldr	r1, =str_item_12
     mov	r0, sp
     bl	F_080E1E20
     ldr	r5, =ui_opponent
     mov	r0, sp
     add	r1, r5, #0
     bl	F_080E1E20
-    ldr	r1, =0x097D6F38
+    ldr	r1, =str_item_11
     mov	r0, sp
     bl	F_080E1E20
     ldr	r6, =0x00002007

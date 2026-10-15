@@ -5,33 +5,33 @@
     mov	r5, r9
     mov	r4, r8
     push	{r4, r5, r6}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldr	r5, [r0, #0]
-    ldr	r0, =0x06012A80
+    ldr	r0, =OBJ_VRAM + 0x2A80
     ldr	r4, =exam_ui_tiles_table
     ldr	r1, [r4, #12]
     movs	r2, #4
     movs	r3, #1
     bl	F_080E3D74
-    ldr	r0, =0x06012B00
+    ldr	r0, =OBJ_VRAM + 0x2B00
     ldr	r1, [r4, #16]
     movs	r2, #4
     movs	r3, #1
     bl	F_080E3D74
-    ldr	r0, =0x060103C0
+    ldr	r0, =OBJ_VRAM + 0x3C0
     ldr	r1, [r4, #20]
     movs	r2, #1
     movs	r3, #4
     bl	F_080E3D74
-    ldr	r0, =0x060103E0
+    ldr	r0, =OBJ_VRAM + 0x3E0
     ldr	r1, [r4, #24]
     movs	r2, #1
     movs	r3, #4
     bl	F_080E3D74
-    ldr	r0, =0x05000220
+    ldr	r0, =OBJ_PLTT + 0x20
     ldr	r1, =exam_ui_palettes_table
     ldr	r1, [r1, #12]
     movs	r2, #32
@@ -97,7 +97,7 @@
     str	r0, [r5, #0]
     mov	r2, r8
     ldr	r0, [r2, #0]
-    ldr	r1, =0x097D7178
+    ldr	r1, =L_08017D7100 + 0x78
     ldrh	r2, [r1, #16]
     strh	r2, [r0, #10]
     mov	r3, sl

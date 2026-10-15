@@ -23,7 +23,7 @@
     ldrb	r0, [r5, #0]
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
@@ -34,7 +34,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip_3:
-    ldr	r4, =0x09467E06
+    ldr	r4, =str_your_opponent_has_special_summoned_5_s_7
     ldr	r0, =0x00001488
     bl	F_080DD72C
     lsl	r0, r0, #16

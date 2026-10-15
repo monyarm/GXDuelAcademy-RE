@@ -37,7 +37,7 @@
     bl	AskYesOrNoQuestion
     b	.L_skip_3
 .L_pool_4:
-    .word 0x09468628
+    .word str_will_you_special_summon_a_monster_to_the
 .L_case_2:
     ldr	r0, .L_pool_5
     ldr	r1, .L_pool_6
@@ -50,7 +50,7 @@
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_5:
-    .word 0x020278D0
+    .word PromptState
 .L_pool_6:
     .word 0x00000816
 .L_pool_7:
@@ -60,7 +60,7 @@
     bl	AskQuestion
     b	.L_skip_3
 .L_pool_8:
-    .word 0x09468DBC
+    .word str_select_fusion_monster_in_the_list_to_spe
 .L_case_3:
     ldr	r2, .L_pool_9
     movs	r0, #0
@@ -150,7 +150,7 @@
     add	r3, r5, r0
     b	.L_skip_6
 .L_pool_16:
-    .word 0x02019F00
+    .word DuelState
 .L_pool_17:
     .word 0x00002B08
 .L_pool_18:
@@ -158,7 +158,7 @@
 .L_pool_19:
     .word 0x0000566C
 .L_pool_20:
-    .word 0x09469D50
+    .word str_select_5_s_7_to_remove_from_the_field
 .L_pool_21:
     .word 0x00005668
 .L_skip_7:
@@ -455,7 +455,7 @@
 .L_pool_41:
     .word MonsterRecord
 .L_pool_42:
-    .word 0x02019F00
+    .word DuelState
 .L_pool_43:
     .word 0x000007FF
 .L_pool_44:

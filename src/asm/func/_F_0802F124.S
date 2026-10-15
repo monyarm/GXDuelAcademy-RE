@@ -17,7 +17,7 @@
     ldrb	r1, [r3, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -37,7 +37,7 @@
     movs	r0, #1
     b	.L_skip_3
 .L_skip_4:
-    ldr	r1, =0x0946A80A
+    ldr	r1, =str_select_5_s_7_monster_to_send_to_the_grav
     ldr	r0, =0x00001478
     add	r2, r1, r0
     mov	r0, sp

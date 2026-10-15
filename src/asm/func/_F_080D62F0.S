@@ -4,7 +4,7 @@
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #254
     lsl	r2, r2, #1
     add	r0, r0, r2
@@ -23,7 +23,7 @@
     lsl	r0, r0, #16
     lsr	r3, r0, #16
 .L_skip:
-    ldr	r2, =0x050002EE
+    ldr	r2, =OBJ_PLTT + 0xEE
     ldr	r1, =password_color_ramp
     lsl	r0, r3, #1
     add	r0, r0, r1

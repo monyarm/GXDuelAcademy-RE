@@ -94,7 +94,7 @@
 .L_skip_9:
     cmp	r5, #13
     bne	.L_skip_5
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #130
     lsl	r1, r1, #2
     add	r0, r0, r1
@@ -120,7 +120,7 @@
     beq	.L_skip_11
     cmp	r5, #12
     bne	.L_skip_11
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #130
     lsl	r3, r3, #2
     add	r0, r0, r3
@@ -132,7 +132,7 @@
     movs	r3, #0
     bl	ShowEffectActivationDialogue
 .L_skip_11:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r2, r0
@@ -156,7 +156,7 @@
     bne	.L_skip_12
     cmp	r6, #0
     beq	.L_skip_12
-    ldr	r0, =0x09472396
+    ldr	r0, =str_hmm_nice_attack
     bl	ExamDialogueShow
 .L_skip_12:
     ldr	r3, =PlayerDuelData

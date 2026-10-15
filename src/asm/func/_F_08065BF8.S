@@ -21,7 +21,7 @@
     bne	.L_skip_2
     b	.L_skip_3
 .L_skip_2:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r2, r0

@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     mov	r8, r0
     ldr	r0, =0x000070C0
     add	r0, r8
@@ -29,12 +29,12 @@
     add	r0, r0, r1
     add	r0, r8
     mov	sl, r0
-    ldr	r4, =0x06001900
+    ldr	r4, =VRAM + 0x1900
     movs	r1, #160
     lsl	r1, r1, #2
     add	r0, r4, #0
     bl	FastClearMemory
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r2, =0x0000E188
     add	r2, r8
     ldr	r0, [r2, #0]
@@ -61,7 +61,7 @@
     bcs	.L_skip_3
     add	r5, r0, #0
 .L_skip_3:
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     movs	r0, #1
     ldrb	r6, [r1, #0]
     orr	r0, r6
@@ -72,8 +72,8 @@
     blt	.L_skip_4
     b	.L_return
 .L_skip_4:
-    ldr	r2, =0x0200A2A0
-    ldr	r0, =0x0200BBB0
+    ldr	r2, =CardListScreen
+    ldr	r0, =CardListData
     ldr	r7, =0x0000E188
     add	r1, r0, r7
     ldr	r0, [r1, #0]
@@ -144,7 +144,7 @@
     movs	r2, #0
     add	r5, r6, #0
 .L_loop_2:
-    ldr	r7, =0x02019D38
+    ldr	r7, =CardListData + 0xE188
     ldr	r0, [r7, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #28

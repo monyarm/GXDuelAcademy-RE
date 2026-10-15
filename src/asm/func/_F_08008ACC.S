@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -13,7 +13,7 @@
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     ldr	r2, =0xFFFFFE1F
     mov	r8, r2
     movs	r0, #15
@@ -43,7 +43,7 @@
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     ldr	r1, =0xFFFFFE1F
     mov	r8, r1
     movs	r2, #15
@@ -73,12 +73,12 @@
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r0, =0xFFFFFE1F
     ldrh	r2, [r1, #24]
     and	r0, r2
     strh	r0, [r1, #24]
-    ldr	r1, =0x020281F8
+    ldr	r1, =UnkRam_020281F8
     movs	r0, #1
     strb	r0, [r1, #0]
     sub	r0, #2

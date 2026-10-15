@@ -5,7 +5,7 @@ DrawCardDescriptionPopup:
     sub	sp, #256
     add	r4, r0, #0
     movs	r5, #0
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -20,7 +20,7 @@ DrawCardDescriptionPopup:
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r0, =0x0000E189
     add	r1, r1, r0
     movs	r0, #120
@@ -42,7 +42,7 @@ DrawCardDescriptionPopup:
 .L_skip:
     cmp	r5, #0
     bne	.L_skip_2
-    ldr	r1, =0x08F58294
+    ldr	r1, =card_desc_offsets - 0x4
     ldr	r0, [r4, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #19
@@ -55,8 +55,8 @@ DrawCardDescriptionPopup:
     movs	r2, #7
     bl	F_080E03B8
 .L_skip_2:
-    ldr	r5, =0x0200A2A0
-    ldr	r4, =0x02006190
+    ldr	r5, =CardListScreen
+    ldr	r4, =TextState
     ldrh	r1, [r4, #14]
     lsl	r0, r1, #22
     lsr	r0, r0, #22
@@ -65,7 +65,7 @@ DrawCardDescriptionPopup:
     ldr	r2, =0x000018E6
     add	r0, r5, r2
     strh	r1, [r0, #0]
-    ldr	r0, =0x06012C00
+    ldr	r0, =OBJ_VRAM + 0x2C00
     movs	r1, #0
     movs	r2, #14
     bl	F_080B64E8

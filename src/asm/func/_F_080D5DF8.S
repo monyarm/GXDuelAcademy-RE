@@ -1,7 +1,7 @@
 .file "_F_080D5DF8.S"
 .thumb
     push	{r4, lr}
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r2, [r1, #18]
     lsl	r0, r2, #20
     lsr	r0, r0, #24
@@ -23,7 +23,7 @@
     .word .L_case_5
     .word .L_case_6
 .L_case_2:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -79,7 +79,7 @@
 .L_skip_2:
     orr	r0, r1
     strh	r0, [r4, #18]
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     movs	r0, #0
     strh	r0, [r1, #22]
     b	.L_case_5

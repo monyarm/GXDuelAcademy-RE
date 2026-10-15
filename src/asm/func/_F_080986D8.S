@@ -3,7 +3,7 @@
     push	{r4, lr}
     sub	sp, #4
     add	r4, r0, #0
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #0
     strh	r0, [r1, #10]
     strh	r0, [r1, #12]
@@ -13,8 +13,8 @@
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -47,18 +47,18 @@
     movs	r1, #2
     movs	r2, #32
     bl	F_08098504
-    ldr	r0, =0x06017800
+    ldr	r0, =OBJ_VRAM + 0x7800
     movs	r1, #0
     bl	F_080E0A84
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r0, =0x06017800
+    ldr	r0, =OBJ_VRAM + 0x7800
     movs	r1, #128
     lsl	r1, r1, #4
     bl	FastClearMemory
 .L_skip_2:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     movs	r2, #128
     lsl	r2, r2, #3
     add	r1, r2, #0

@@ -5,21 +5,21 @@
     lsr	r6, r0, #16
     movs	r0, #226
     lsl	r0, r0, #2
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldrh	r2, [r4, #8]
     lsl	r1, r2, #20
     lsr	r1, r1, #20
     movs	r2, #4
     bl	F_0808C2A0
-    ldr	r1, =0x04000014
+    ldr	r1, =REG_BG1HOFS
     movs	r0, #208
     strh	r0, [r1, #0]
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r3, [r1, #8]
     orr	r0, r3
     strb	r0, [r1, #8]
-    ldr	r0, =0x0600C000
+    ldr	r0, =VRAM + 0xC000
     movs	r1, #32
     bl	FastClearMemory
     movs	r0, #64
@@ -40,7 +40,7 @@
     bne	.L_skip_3
     b	.L_skip_2
 .L_skip_3:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -59,8 +59,8 @@
     b	.L_skip_5
     .ltorg
 .L_skip_4:
-    ldr	r1, =0x08F2A68C
-    ldr	r0, =0x0202B0C0
+    ldr	r1, =card_name_offsets - 0x4
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #8]
     lsl	r0, r0, #20
     lsr	r0, r0, #18
@@ -95,7 +95,7 @@
 .L_skip_8:
     cmp	r1, #189
     ble	.L_skip_10
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     movs	r0, #1
     ldrb	r7, [r1, #23]
     orr	r0, r7
@@ -106,12 +106,12 @@
     movs	r0, #208
     strb	r0, [r1, #20]
 .L_skip_10:
-    ldr	r4, =0x05000002
+    ldr	r4, =PLTT + 0x2
     movs	r0, #0
     strh	r0, [r4, #0]
     cmp	r6, #0
     bne	.L_skip_11
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldrh	r1, [r4, #8]
     lsl	r0, r1, #20
     lsr	r0, r0, #20
@@ -136,10 +136,10 @@
     movs	r2, #7
     add	r3, r5, #0
     bl	F_080E03B8
-    ldr	r0, =0x0600C020
+    ldr	r0, =VRAM + 0xC020
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r4, =0x06000C00
+    ldr	r4, =VRAM + 0xC00
     movs	r0, #1
     movs	r7, #0
     movs	r5, #1
@@ -179,7 +179,7 @@
     bge	.L_loop_2
 .L_skip_2:
     ldr	r2, =card_stats
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r7, [r1, #8]
     lsl	r3, r7, #20
     lsr	r0, r3, #18
@@ -289,32 +289,32 @@
     movs	r0, #7
 .L_skip_20:
     add	r1, r0, #0
-    ldr	r0, =0x05000360
+    ldr	r0, =OBJ_PLTT + 0x160
     lsl	r1, r1, #5
     ldr	r2, =ui_card_info_frame_small_pal_normal
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06015800
+    ldr	r0, =OBJ_VRAM + 0x5800
     ldr	r1, =ui_card_info_frame_small
     movs	r2, #8
     movs	r3, #8
     bl	F_080E3D74
-    ldr	r0, =0x05000380
-    ldr	r4, =0x0202B0C0
+    ldr	r0, =OBJ_PLTT + 0x180
+    ldr	r4, =ScreenWork
     ldrh	r2, [r4, #8]
     lsl	r1, r2, #20
     lsr	r1, r1, #14
-    ldr	r2, =0x08F61184
+    ldr	r2, =card_thumb_palettes
     add	r1, r1, r2
     movs	r2, #64
     bl	LoadDataInWordChuncks
     ldrh	r4, [r4, #8]
     lsl	r0, r4, #20
     lsr	r0, r0, #10
-    ldr	r1, =0x08F73DC4
+    ldr	r1, =card_thumb_bitmaps
     add	r3, r0, r1
-    ldr	r4, =0x06015900
+    ldr	r4, =OBJ_VRAM + 0x5900
     movs	r5, #0
     ldr	r7, =0x0000C0C0
     add	r6, r7, #0

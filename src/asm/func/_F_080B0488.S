@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     bl	F_080B01AC
-    ldr	r5, =0x0200BBB0
+    ldr	r5, =CardListData
     ldr	r0, =0x0000E189
     add	r3, r5, r0
     movs	r1, #121
@@ -35,7 +35,7 @@
     lsr	r1, r1, #28
     movs	r0, #1
     bl	F_080AB528
-    ldr	r3, =0x0200A2A0
+    ldr	r3, =CardListScreen
     ldr	r4, =0x00004CE8
     add	r6, r6, r4
     ldrb	r6, [r6, #0]

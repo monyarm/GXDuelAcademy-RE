@@ -17,7 +17,7 @@
     mov	r9, r6
     str	r4, [sp, #4]
     movs	r7, #0
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #63
     ldrh	r3, [r1, #12]
     and	r0, r3
@@ -35,19 +35,19 @@
     beq	.L_skip_2
     cmp	r0, #10
     bgt	.L_skip_3
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     cmp	r0, #9
     beq	.L_skip_4
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     cmp	r0, #13
     bne	.L_skip_5
 .L_skip_2:
     mov	r6, r9
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     ldrb	r3, [r1, #15]
     lsl	r0, r3, #25
     lsr	r0, r0, #27
@@ -80,7 +80,7 @@
     ldrb	r0, [r4, #0]
     bl	F_080DE6B8
     add	r0, r6, r0
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldrh	r3, [r2, #10]
     lsl	r1, r3, #20
     lsr	r1, r1, #22
@@ -141,7 +141,7 @@
     mov	r2, r8
     ldr	r3, [sp, #0]
     bl	F_080DFD34
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     ldrh	r2, [r3, #12]
     lsr	r0, r2, #6
     add	r1, r7, #0

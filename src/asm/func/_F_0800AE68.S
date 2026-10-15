@@ -1,10 +1,10 @@
 .file "_F_0800AE68.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     ldrh	r1, [r0, #0]
     lsr	r2, r1, #15
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldr	r3, [r4, #8]
     movs	r5, #0
     ldr	r0, =0x00000FFF

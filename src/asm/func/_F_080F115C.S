@@ -4,7 +4,7 @@
     add	r6, r0, #0
     add	r5, r1, #0
     add	r7, r2, #0
-    ldr	r4, =0x03000D6C
+    ldr	r4, =UnkRam_03000D6C
     movs	r1, #162
     lsl	r1, r1, #1
     add	r0, r4, r1

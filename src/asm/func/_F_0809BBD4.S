@@ -9,7 +9,7 @@
     movs	r0, #32
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r2, #8]
@@ -43,7 +43,7 @@
     movs	r2, #15
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r0, =0x06013800
+    ldr	r0, =OBJ_VRAM + 0x3800
     movs	r1, #0
     bl	F_080E0EA4
     cmp	r6, #0
@@ -68,7 +68,7 @@
     movs	r2, #15
     add	r3, r6, #0
     bl	F_080E03B8
-    ldr	r0, =0x06015200
+    ldr	r0, =OBJ_VRAM + 0x5200
     movs	r1, #0
     bl	F_080E0EA4
 .L_skip:
@@ -94,7 +94,7 @@
     movs	r2, #15
     add	r3, r7, #0
     bl	F_080E03B8
-    ldr	r0, =0x06015A00
+    ldr	r0, =OBJ_VRAM + 0x5A00
     movs	r1, #0
     bl	F_080E0EA4
 .L_return:

@@ -2,7 +2,7 @@
 .thumb
 .L_loop:
     push	{r4, lr}
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     ldr	r2, =0x00000E02
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -23,7 +23,7 @@
     movs	r1, #192
     lsl	r1, r1, #9
     bl	CallsFastClearMemory
-    ldr	r0, =0x050003E0
+    ldr	r0, =OBJ_PLTT + 0x1E0
     ldr	r4, =ui_system_debug_font_pal
     add	r1, r4, #0
     movs	r2, #32

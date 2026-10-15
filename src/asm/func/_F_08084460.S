@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r7, r0, #16
-    ldr	r1, =0x0202B4D0
+    ldr	r1, =UnkRam_0202B4D0
     ldrh	r2, [r1, #0]
     lsl	r0, r2, #20
     lsr	r0, r0, #24
@@ -26,23 +26,23 @@
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =sprites_destiny_board_letters_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =sprites_destiny_board_letters
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r0, =0x06014200
+    ldr	r0, =OBJ_VRAM + 0x4200
     ldr	r1, =sprites_destiny_board_letters_part2
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r4, =0x0202B4D8
+    ldr	r4, =UnkRam_0202B4D8
     ldr	r1, =sprites_destiny_board_letters_layout
-    ldr	r2, =0x0200000A
+    ldr	r2, =UnkRam_0200000A
     add	r0, r4, #0
     movs	r3, #1
     bl	F_080E4618
@@ -54,7 +54,7 @@
     movs	r1, #0
     movs	r2, #0
     bl	F_080E46C0
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #206
     strh	r0, [r1, #0]
     add	r1, #4
@@ -68,7 +68,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r4, =0x04000054
+    ldr	r4, =REG_BLDY
     ldr	r2, [r5, #0]
     lsl	r1, r2, #12
     lsr	r3, r1, #24
@@ -148,7 +148,7 @@
     lsl	r2, r0, #8
     .ltorg
 .L_case_4:
-    ldr	r4, =0x0202B4D8
+    ldr	r4, =UnkRam_0202B4D8
     ldr	r1, =0x00200058
     add	r0, r4, #0
     movs	r2, #0
@@ -229,7 +229,7 @@
     .hword 0x4818
     movs	r7, #255
     strh	r7, [r0, #0]
-    ldr	r4, =0x04000054
+    ldr	r4, =REG_BLDY
     ldr	r3, [r5, #0]
     lsl	r1, r3, #12
     lsr	r2, r1, #24

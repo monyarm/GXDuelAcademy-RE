@@ -31,7 +31,7 @@
     ldrb	r1, [r2, #8]
     and	r0, r1
     strb	r0, [r2, #8]
-    ldr	r1, =0x094689FE
+    ldr	r1, =str_will_you_add_5_s_7_card_from_your_gravey
     ldr	r0, =0x00003360
     add	r2, r1, r0
     mov	r0, sp
@@ -41,13 +41,13 @@
     b	.L_skip_7
     .ltorg
 .L_skip:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r0, =0x09468C94
+    ldr	r0, =str_select_spell_card_in_the_list_to_add_to
     bl	AskQuestion
     b	.L_skip_7
     .ltorg
@@ -85,7 +85,7 @@
     b	.L_skip_7
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

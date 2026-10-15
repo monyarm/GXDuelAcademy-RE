@@ -73,7 +73,7 @@
     orr	r0, r1
     strb	r0, [r5, #0]
 .L_skip_2:
-    ldr	r5, =0x09467F5E
+    ldr	r5, =str_select_5_s_7_to_offer
     ldr	r0, =0x0000566A
     add	r4, r4, r0
     ldrh	r1, [r4, #0]
@@ -240,7 +240,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24

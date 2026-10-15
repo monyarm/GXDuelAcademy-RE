@@ -4,7 +4,7 @@ DialogShowWithDuelistPortrait:
     push	{r4, r5, r6, lr}
     ldrh	r4, [r0, #0]
     ldrh	r5, [r0, #2]
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -33,7 +33,7 @@ DialogShowWithDuelistPortrait:
     add	r0, r4, #0
     bl	DialogFormatSetup
     movs	r4, #0
-    ldr	r3, =0x03002EF0
+    ldr	r3, =UnkRam_03002EF0
     movs	r2, #2
     neg	r2, r2
     movs	r6, #228
@@ -72,7 +72,7 @@ DialogShowWithDuelistPortrait:
     add	r4, #1
     cmp	r4, #1
     bls	.L_loop
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -82,7 +82,7 @@ DialogShowWithDuelistPortrait:
     strb	r0, [r1, #0]
 .L_skip:
     movs	r4, #0
-    ldr	r0, =0x03002EF0
+    ldr	r0, =UnkRam_03002EF0
     movs	r5, #0
     movs	r1, #228
     lsl	r1, r1, #1
@@ -120,7 +120,7 @@ DialogShowWithDuelistPortrait:
     add	r4, #1
     cmp	r4, #1
     bls	.L_loop_2
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #163
     lsl	r2, r2, #1
     add	r1, r0, r2

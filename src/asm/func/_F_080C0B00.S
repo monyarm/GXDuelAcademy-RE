@@ -33,7 +33,7 @@
     bl	F_080E347C
     movs	r5, #0
     lsl	r6, r6, #16
-    ldr	r7, =0x0200BAC2
+    ldr	r7, =CardListScreen + 0x1822
 .L_loop:
     add	r0, r4, #0
     orr	r0, r6

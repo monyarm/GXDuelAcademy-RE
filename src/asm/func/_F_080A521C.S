@@ -1,7 +1,7 @@
 .file "_F_080A521C.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -11,7 +11,7 @@
     ldrsh	r0, [r3, r2]
     cmp	r0, #0
     bne	.L_skip
-    ldr	r2, =0x0400000C
+    ldr	r2, =REG_BG2CNT
     ldrh	r0, [r2, #0]
     movs	r1, #128
     orr	r0, r1
@@ -35,7 +35,7 @@
     orr	r0, r1
     strh	r0, [r2, #0]
 .L_skip_2:
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003A45
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -52,7 +52,7 @@
     asr	r0, r0, #16
     cmp	r0, #10
     bne	.L_skip_3
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003F3F
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -68,7 +68,7 @@
     lsl	r0, r0, #4
     movs	r1, #10
     bl	BiosDiv
-    ldr	r3, =0x04000052
+    ldr	r3, =REG_BLDALPHA
     lsl	r2, r0, #24
     lsr	r2, r2, #24
     movs	r1, #16

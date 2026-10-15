@@ -1,10 +1,10 @@
 .file "_F_080E8A30.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r3, =0x0600D000
+    ldr	r3, =VRAM + 0xD000
     movs	r0, #1
     movs	r1, #0
-    ldr	r5, =0x02006190
+    ldr	r5, =TextState
     movs	r6, #0
 .L_loop_4:
     add	r4, r1, #1
@@ -70,7 +70,7 @@
     add	r1, r1, r2
     ldr	r0, [r1, #0]
     str	r0, [r5, #4]
-    ldr	r4, =0x0946C53E
+    ldr	r4, =str_warning
     add	r0, r4, #0
     bl	F_080DE72C
     lsr	r1, r0, #31
@@ -104,7 +104,7 @@
     movs	r2, #7
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r0, =0x06000020
+    ldr	r0, =VRAM + 0x20
     movs	r1, #0
     bl	F_080E0EA4
     pop	{r4, r5, r6}

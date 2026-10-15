@@ -13,8 +13,9 @@ the hook once with `make hooks`).
 ROM size : 33554432 bytes (32.00 MiB)
 Decoded  : 33554432 bytes (100.000% of ROM)
 Incbin'd : 0 bytes (0.000% of ROM) across 0 contiguous region(s)
-Literals : 11300/35933 named (31.447%) in function pools/tables
-  address-like: 6541/13866 named (47.173%)
+Raw data : 22108 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: card_effect_table 15164, D_097D9BEC 2128, table_17F3594 600, table_17D9524 320, table_17D621C 290)
+Literals : 20449/35933 named (56.909%) in function pools/tables
+  address-like: 15690/15690 named (100.000%)
 ```
 <!-- coverage:end -->
 

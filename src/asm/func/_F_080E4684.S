@@ -12,8 +12,8 @@
     ldrh	r0, [r4, #0]
     cmp	r5, r0
     bcc	.L_skip
-    ldr	r0, =0x097D76F8
-    ldr	r2, =0x097D770C
+    ldr	r0, =str_system_s_opdobj_c
+    ldr	r2, =str_ptnno_aob_ptnsect_header_p_ptnsect_ptnnu
     movs	r1, #189
     movs	r3, #1
     bl	DebugPrint

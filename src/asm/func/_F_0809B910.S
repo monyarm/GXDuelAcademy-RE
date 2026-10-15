@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     movs	r5, #0
-    ldr	r0, =0x03000270
+    ldr	r0, =UnkRam_03000270
     ldr	r1, =0x0000042C
     add	r0, r0, r1
     movs	r1, #4
@@ -13,7 +13,7 @@
     bne	.L_skip
     movs	r4, #4
 .L_skip:
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     ldrb	r2, [r1, #0]
     cmp	r2, #1
     bls	.L_skip_2
@@ -25,9 +25,9 @@
     ldrb	r5, [r1, #1]
     lsl	r5, r0
     lsl	r1, r4, #5
-    ldr	r0, =0x05000216
+    ldr	r0, =OBJ_PLTT + 0x16
     add	r0, r1, r0
-    ldr	r2, =0x09112EDE
+    ldr	r2, =ui_duel_number_glyphs_pal_token + 0x16
     add	r1, r1, r2
     movs	r3, #128
     lsl	r3, r3, #1
@@ -37,15 +37,15 @@
     .ltorg
 .L_skip_2:
     lsl	r1, r4, #5
-    ldr	r0, =0x05000216
+    ldr	r0, =OBJ_PLTT + 0x16
     add	r0, r1, r0
-    ldr	r2, =0x09112EDE
+    ldr	r2, =ui_duel_number_glyphs_pal_token + 0x16
     add	r1, r1, r2
     ldr	r3, =0x00600140
     movs	r2, #4
     bl	F_080E282C
 .L_skip_3:
-    ldr	r0, =0x02028198
+    ldr	r0, =DuelFieldState + 0x38
     movs	r1, #16
     neg	r1, r1
     ldrb	r2, [r0, #18]

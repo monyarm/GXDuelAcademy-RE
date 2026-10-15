@@ -76,7 +76,7 @@
     bl	ShowConfirmationPrompt
     cmp	r0, #0
     bne	.L_skip_10
-    ldr	r0, =0x0946A520
+    ldr	r0, =str_there_is_no_card_that_can_be_the_target
     bl	AskQuestion
 .L_skip_2:
     movs	r0, #1
@@ -84,7 +84,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x094691E2
+    ldr	r0, =str_will_you_return_a_monster_to_the_hand
     bl	AskYesOrNoQuestion
 .L_loop:
     ldr	r2, [r4, #0]
@@ -109,14 +109,14 @@
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =0x09469136
+    ldr	r0, =str_select_monster_to_return_to_the_hand
     bl	AskQuestion
     b	.L_loop
     ldrb	r0, [r2, #3]
     lsl	r2, r0, #8
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r6, #164
     lsl	r6, r6, #1
     add	r0, r0, r6
@@ -255,7 +255,7 @@
     bl	F_080E6D88
     b	.L_skip_6
 .L_skip_9:
-    ldr	r0, =0x0946922C
+    ldr	r0, =str_will_you_return_another_monster_to_the_h
     bl	AskYesOrNoQuestion
     ldr	r0, [r4, #0]
     ldr	r1, =0xFFFC03FF

@@ -6,7 +6,7 @@
     sub	sp, #8
     lsl	r0, r0, #16
     lsr	r6, r0, #16
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r1, =bg_deck_edit_maps
     lsl	r0, r6, #2
     add	r0, r0, r1
@@ -53,7 +53,7 @@
     blt	.L_skip
     ldr	r3, =scene_card_list_filters
 .L_skip:
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x0000180C
     add	r1, r2, r0
     movs	r0, #1
@@ -72,7 +72,7 @@
     movs	r3, #5
     bl	CardPileBackgroundLoad
 .L_skip_2:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #242
     lsl	r2, r2, #1
     add	r1, r0, r2

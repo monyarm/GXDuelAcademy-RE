@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     movs	r3, #1
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     movs	r1, #193
     lsl	r1, r1, #5
     add	r0, r4, r1

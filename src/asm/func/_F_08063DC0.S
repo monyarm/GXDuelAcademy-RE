@@ -72,7 +72,7 @@
     and	r0, r2
     b	.L_skip_15
 .L_pool_3:
-    .word 0x0946B79E
+    .word str_skip_the_draw_phase
 .L_pool_4:
     .word 0xFF807FFF
 .L_skip_7:
@@ -395,7 +395,7 @@
 .L_pool_24:
     .word 0x00002AA4
 .L_pool_25:
-    .word 0x020214E0
+    .word UnkRam_020214E0
 .L_pool_26:
     .word 0x0000090C
 .L_pool_27:
@@ -403,11 +403,11 @@
 .L_pool_28:
     .word 0x00005628
 .L_pool_29:
-    .word 0x02020630
+    .word UnkRam_02020630
 .L_pool_30:
     .word 0x0000034F
 .L_pool_31:
-    .word 0x02019EE0
+    .word UnkRam_02019EE0
 .L_pool_32:
     .word 0xFFFFFE01
 .L_pool_33:
@@ -451,7 +451,7 @@
 .L_pool_36:
     .word 0x0000562C
 .L_pool_37:
-    .word 0x03000040
+    .word SysState
 .L_pool_38:
     .word 0x000013A7
 .L_skip_31:

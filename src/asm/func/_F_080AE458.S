@@ -21,12 +21,12 @@
     b	.L_return
 .L_skip_3:
     ldr	r4, =ui_deck_buttons_filters
-    ldr	r6, =0x0200A2A0
+    ldr	r6, =CardListScreen
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r5, =0x0200BBB0
+    ldr	r5, =CardListData
     ldr	r1, =0x0000E189
     add	r0, r5, r1
     movs	r1, #120
@@ -34,7 +34,7 @@
     and	r1, r0
     cmp	r1, #40
     bne	.L_skip_7
-    ldr	r6, =0x0200A2A0
+    ldr	r6, =CardListScreen
     cmp	r3, #1
     bhi	.L_skip_8
     ldr	r4, =ui_deck_buttons_sort_order
@@ -42,7 +42,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r6, =0x0200A2A0
+    ldr	r6, =CardListScreen
     cmp	r3, #0
     bne	.L_skip_8
     cmp	r1, #24
@@ -105,13 +105,13 @@
     .ltorg
 .L_skip_4:
     ldr	r4, =ui_deck_buttons_deck_parts
-    ldr	r6, =0x0200A2A0
+    ldr	r6, =CardListScreen
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     ldr	r4, =ui_deck_buttons_sort_keys
-    ldr	r6, =0x0200A2A0
+    ldr	r6, =CardListScreen
     cmp	r3, #11
     bne	.L_skip_6
     movs	r3, #10
@@ -139,7 +139,7 @@
     lsl	r0, r0, #5
     add	r0, #20
     lsl	r0, r0, #5
-    ldr	r1, =0x06010000
+    ldr	r1, =OBJ_VRAM
     add	r0, r0, r1
     add	r1, r4, #0
     movs	r2, #12

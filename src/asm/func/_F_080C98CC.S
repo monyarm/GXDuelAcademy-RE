@@ -12,7 +12,7 @@
     lsr	r7, r1, #16
     mov	sl, r7
     lsl	r2, r2, #16
-    ldr	r5, =0x0202B000
+    ldr	r5, =TimedDuelScreen
     lsr	r2, r2, #15
     add	r2, r2, r5
     ldrh	r0, [r2, #0]
@@ -45,7 +45,7 @@
     add	r1, #3
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r0, =0x0202B024
+    ldr	r0, =UnkRam_0202B024
     movs	r2, #0
     bl	F_080E46C0
     add	r1, r6, #0
@@ -53,40 +53,40 @@
     mov	r0, sl
     lsl	r5, r0, #16
     orr	r1, r5
-    ldr	r0, =0x0202B024
+    ldr	r0, =UnkRam_0202B024
     movs	r2, #0
     movs	r3, #1
     bl	F_080E487C
-    ldr	r0, =0x0202B024
+    ldr	r0, =UnkRam_0202B024
     movs	r1, #2
     movs	r2, #0
     bl	F_080E46C0
     add	r1, r6, #0
     add	r1, #16
     orr	r1, r5
-    ldr	r0, =0x0202B024
+    ldr	r0, =UnkRam_0202B024
     movs	r2, #0
     movs	r3, #1
     bl	F_080E487C
-    ldr	r0, =0x0202B024
+    ldr	r0, =UnkRam_0202B024
     movs	r1, #5
     movs	r2, #0
     bl	F_080E46C0
     add	r1, r6, #0
     add	r1, #24
     orr	r1, r5
-    ldr	r0, =0x0202B024
+    ldr	r0, =UnkRam_0202B024
     movs	r2, #0
     movs	r3, #1
     bl	F_080E487C
-    ldr	r0, =0x0202B024
+    ldr	r0, =UnkRam_0202B024
     movs	r1, #3
     movs	r2, #0
     bl	F_080E46C0
     add	r1, r6, #0
     add	r1, #32
     orr	r1, r5
-    ldr	r0, =0x0202B024
+    ldr	r0, =UnkRam_0202B024
     movs	r2, #0
     movs	r3, #1
     bl	F_080E487C

@@ -6,7 +6,7 @@
     movs	r1, #128
     lsl	r1, r1, #4
     bl	FastClearMemory
-    ldr	r3, =0x06000140
+    ldr	r3, =VRAM + 0x140
     movs	r0, #16
     movs	r2, #191
 .L_loop:
@@ -19,7 +19,7 @@
     sub	r2, #1
     cmp	r2, #0
     bge	.L_loop
-    ldr	r3, =0x060000C0
+    ldr	r3, =VRAM + 0xC0
     movs	r0, #208
     movs	r2, #63
 .L_loop_2:

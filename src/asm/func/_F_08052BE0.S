@@ -118,7 +118,7 @@
     bne	.L_skip_14
     b	.L_skip_2
 .L_skip_14:
-    ldr	r0, =0x09469686
+    ldr	r0, =str_select_1_opponent_s_monster_to_switch_co
     bl	AskQuestion
     b	.L_skip_15
     .ltorg
@@ -134,7 +134,7 @@
     bne	.L_skip_16
     b	.L_skip_2
 .L_skip_16:
-    ldr	r0, =0x0946927A
+    ldr	r0, =str_select_and_gain_control_of_1_opponent_s_2
     bl	AskQuestion
     b	.L_skip_15
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -151,7 +151,7 @@
     bne	.L_skip_17
     b	.L_skip_2
 .L_skip_17:
-    ldr	r0, =0x094692AC
+    ldr	r0, =str_select_and_gain_control_of_1_opponent_s
     bl	AskQuestion
     b	.L_skip_15
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -168,7 +168,7 @@
     bne	.L_skip_18
     b	.L_skip_2
 .L_skip_18:
-    ldr	r0, =0x09468F6C
+    ldr	r0, =str_select_opponent_s_monster_as_a_target
     bl	AskQuestion
 .L_skip_15:
     ldr	r2, =EffectContext
@@ -269,13 +269,13 @@
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
-    ldr	r1, =0x02019EE0
+    ldr	r1, =UnkRam_02019EE0
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_27
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r2, =0x0000020A
     add	r0, r0, r2
     ldrh	r0, [r0, #0]

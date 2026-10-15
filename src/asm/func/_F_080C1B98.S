@@ -18,13 +18,13 @@
 .L_skip:
     cmp	r1, #8
     bcs	.L_skip_4
-    ldr	r0, =0x097F31EC
+    ldr	r0, =char_duel_accept_table
     b	.L_skip_5
     .ltorg
 .L_skip_2:
     cmp	r1, #8
     bcs	.L_skip_4
-    ldr	r0, =0x097F320C
+    ldr	r0, =char_duel_decline_table
 .L_skip_5:
     lsl	r1, r1, #2
 .L_skip_3:

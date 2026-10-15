@@ -34,13 +34,13 @@
     beq	.L_skip_7
     b	.L_skip_2
 .L_skip_7:
-    ldr	r0, =0x09468CFE
+    ldr	r0, =str_will_you_change_the_position_of_your_opp
     bl	AskYesOrNoQuestion
     movs	r0, #127
     b	.L_return
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
@@ -89,11 +89,11 @@
     b	.L_skip_2
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x09468CC8
+    ldr	r0, =str_select_opponent_s_face_up_monster_to_cha
     b	.L_skip_12
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x09469834
+    ldr	r0, =str_select_monster_to_switch_to_face_down_de
 .L_skip_12:
     bl	AskQuestion
 .L_loop:

@@ -8,8 +8,8 @@ ShowDormChangeNotification:
     add	r7, r1, #0
     movs	r0, #0
     mov	r8, r0
-    ldr	r6, =0x0203B610
-    ldr	r0, =0x03001820
+    ldr	r6, =UnkRam_0203B610
+    ldr	r0, =RoomState
     movs	r2, #170
     lsl	r2, r2, #1
     add	r5, r0, r2
@@ -18,7 +18,7 @@ ShowDormChangeNotification:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip
-    ldr	r4, =0x0946CEE4
+    ldr	r4, =str_your_dorm_is_now_5_s_7
     add	r0, r1, #0
     bl	GetDormText
     add	r2, r0, #0
@@ -59,13 +59,13 @@ ShowDormChangeNotification:
     and	r0, r1
     add	r1, r4, #0
     bl	BiosMod
-    ldr	r1, =0x03002EC0
+    ldr	r1, =UnkRam_03002EC0
     strh	r0, [r1, #36]
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x03002EC0
+    ldr	r0, =UnkRam_03002EC0
     strh	r4, [r0, #36]
 .L_skip_4:
     movs	r0, #1

@@ -73,7 +73,7 @@
 .L_skip:
     movs	r0, #11
     mul	r0, r4
-    ldr	r2, =0x02027860
+    ldr	r2, =TargetSelect
     add	r4, r0, r2
     movs	r5, #10
 .L_loop_2:

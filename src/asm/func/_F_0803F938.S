@@ -37,7 +37,7 @@
     bl	F_08033370
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =0x0946860C
+    ldr	r0, =str_select_5_cards_in_the_deck
     bl	AskQuestion
     movs	r0, #127
     b	.L_return
@@ -47,7 +47,7 @@
     movs	r0, #2
     movs	r1, #0
     bl	ClearZoneEffects
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #5
     add	r2, r4, #0
@@ -77,8 +77,8 @@
     .ltorg
 .L_case_3:
     movs	r4, #0
-    ldr	r3, =0x02020622
-    ldr	r2, =0x02019F00
+    ldr	r3, =UnkRam_02020622
+    ldr	r2, =DuelState
 .L_loop:
     add	r1, r4, r3
     ldr	r0, [r2, #36]
@@ -98,7 +98,7 @@
     lsr	r1, r1, #31
     movs	r0, #1
     sub	r0, r0, r1
-    ldr	r2, =0x02020622
+    ldr	r2, =UnkRam_02020622
     movs	r1, #15
     movs	r3, #3
     bl	F_080269D0
@@ -108,8 +108,8 @@
 .L_case:
     bl	CleanupCardActions
     movs	r4, #0
-    ldr	r7, =0x02020622
-    ldr	r6, =0x020278A6
+    ldr	r7, =UnkRam_02020622
+    ldr	r6, =UnkRam_020278A6
 .L_loop_2:
     add	r0, r4, r7
     ldrb	r0, [r0, #0]

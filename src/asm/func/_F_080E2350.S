@@ -1,6 +1,6 @@
 .file "_F_080E2350.S"
 .thumb
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #248
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -9,7 +9,7 @@
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r0, =0x04000050
+    ldr	r0, =REG_BLDCNT
     movs	r1, #0
     strh	r1, [r0, #0]
     add	r0, #4

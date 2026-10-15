@@ -2,14 +2,14 @@
 .thumb
     push	{r4, r5, r6, lr}
     sub	sp, #4
-    ldr	r0, =0x06000020
+    ldr	r0, =VRAM + 0x20
     ldr	r1, =bg_title_scenery
     movs	r2, #199
     lsl	r2, r2, #5
     bl	LoadDataInWordChuncks
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrb	r3, [r1, #16]
     lsl	r2, r3, #30
     lsr	r2, r2, #30
@@ -27,13 +27,13 @@
     add	r1, r1, r2
     movs	r2, #192
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x0600F000
+    ldr	r0, =VRAM + 0xF000
     ldr	r1, =bg_title_scenery_map_0
     ldr	r2, =0x00004020
     movs	r3, #0
     str	r3, [sp, #0]
     bl	F_080DC76C
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -44,27 +44,27 @@
 .L_skip:
     bl	F_080E8B30
 .L_skip_2:
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     ldr	r1, =ui_title_backdrop
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r0, =0x06010200
+    ldr	r0, =OBJ_VRAM + 0x200
     ldr	r1, =ui_title_backdrop_part2
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =ui_title_menu_buttons
     movs	r2, #16
     movs	r3, #8
     bl	F_080E3D74
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     ldr	r1, =ui_title_backdrop_pal_0
     movs	r2, #224
     bl	LoadDataInWordChuncks
     movs	r5, #0
-    ldr	r4, =0x0202B0DC
+    ldr	r4, =ScreenWork + 0x1C
     add	r6, r4, #0
 .L_loop:
     cmp	r5, #2
@@ -101,7 +101,7 @@
     add	r5, #1
     cmp	r5, #2
     ble	.L_loop
-    ldr	r1, =0x0400001E
+    ldr	r1, =REG_BG3VOFS
     movs	r2, #164
     lsl	r2, r2, #1
     add	r0, r2, #0

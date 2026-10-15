@@ -10,7 +10,7 @@ FusionSummonDialogue:
     add	r1, r2, #0
     add	r2, r3, #0
     bl	F_0805AEB0
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #1
     add	r2, r4, #0

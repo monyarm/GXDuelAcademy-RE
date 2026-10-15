@@ -183,7 +183,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_3:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
@@ -191,7 +191,7 @@
     bne	.L_skip_10
     b	.L_skip_2
 .L_skip_10:
-    ldr	r0, =0x094688C6
+    ldr	r0, =str_select_card_in_the_list_to_set_on_the_fi
     bl	AskQuestion
     movs	r0, #125
     b	.L_return
@@ -234,7 +234,7 @@
 .L_case:
     ldr	r3, =card_stats
     ldr	r5, =PlayerDuelData
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldr	r2, [r4, #36]
     lsl	r2, r2, #13
     lsr	r2, r2, #24
@@ -324,7 +324,7 @@
     bl	F_080188AC
     b	.L_skip_2
 .L_skip_9:
-    ldr	r0, =0x09468886
+    ldr	r0, =str_will_you_set_a_spell_or_trap_card_from_y
     bl	AskYesOrNoQuestion
     movs	r0, #126
     b	.L_return

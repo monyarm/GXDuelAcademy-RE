@@ -28,7 +28,7 @@
     mov	r9, r0
     ldr	r3, [sp, #4]
     lsl	r0, r3, #5
-    ldr	r5, =0x06010000
+    ldr	r5, =OBJ_VRAM
     add	r5, r0, r5
     str	r5, [sp, #16]
     movs	r4, #0
@@ -174,7 +174,7 @@
 .L_skip_2:
     ldr	r5, [sp, #8]
     lsl	r4, r5, #1
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     add	r4, r4, r0
     ldr	r0, [sp, #0]
     bl	F_080DD7C4
@@ -185,7 +185,7 @@
     movs	r0, #9
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     movs	r0, #1
     ldrb	r1, [r3, #16]
     orr	r0, r1
@@ -212,12 +212,12 @@
     add	r0, r0, r4
     ldr	r0, [r0, #0]
     str	r0, [r3, #4]
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_6
-    ldr	r0, =0x08F2A68C
+    ldr	r0, =card_name_offsets - 0x4
     ldr	r1, [sp, #0]
     lsl	r2, r1, #2
     add	r0, r2, r0
@@ -249,7 +249,7 @@
     str	r2, [sp, #20]
     movs	r5, #0
     mov	sl, r5
-    ldr	r0, =0x08F2A68C
+    ldr	r0, =card_name_offsets - 0x4
     ldr	r1, [sp, #0]
     lsl	r2, r1, #2
     add	r0, r2, r0
@@ -366,14 +366,14 @@
     ldr	r0, [sp, #4]
     add	r0, #16
     lsl	r0, r0, #5
-    ldr	r4, =0x06010000
+    ldr	r4, =OBJ_VRAM
     add	r0, r0, r4
     movs	r1, #0
     bl	F_080E0EA4
     ldr	r0, [sp, #8]
     add	r0, #32
     lsl	r0, r0, #1
-    ldr	r5, =0x05000200
+    ldr	r5, =OBJ_PLTT
     add	r0, r0, r5
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
@@ -431,14 +431,14 @@
     ldr	r0, [sp, #4]
     add	r0, #16
     lsl	r0, r0, #5
-    ldr	r4, =0x06010000
+    ldr	r4, =OBJ_VRAM
     add	r0, r0, r4
     movs	r1, #0
     bl	F_080E0EA4
     ldr	r0, [sp, #8]
     add	r0, #32
     lsl	r0, r0, #1
-    ldr	r5, =0x05000200
+    ldr	r5, =OBJ_PLTT
     add	r0, r0, r5
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
@@ -465,14 +465,14 @@
 .L_skip_21:
     ldr	r1, [sp, #4]
     lsl	r0, r1, #5
-    ldr	r2, =0x06011200
+    ldr	r2, =OBJ_VRAM + 0x1200
     add	r0, r0, r2
     movs	r1, #192
     lsl	r1, r1, #1
     bl	FastClearMemory
     ldr	r3, [sp, #4]
     lsl	r0, r3, #5
-    ldr	r5, =0x06011340
+    ldr	r5, =OBJ_VRAM + 0x1340
     add	r0, r0, r5
     sub	r1, r6, #1
     lsl	r1, r1, #5
@@ -482,7 +482,7 @@
     bl	LoadDataInWordChuncks
     ldr	r1, [sp, #8]
     lsl	r0, r1, #1
-    ldr	r2, =0x05000280
+    ldr	r2, =OBJ_PLTT + 0x80
     add	r0, r0, r2
     b	.L_skip_22
     .ltorg
@@ -494,14 +494,14 @@
     ldr	r0, [sp, #4]
     add	r0, #16
     lsl	r0, r0, #5
-    ldr	r4, =0x06010000
+    ldr	r4, =OBJ_VRAM
     add	r0, r0, r4
     movs	r1, #0
     bl	F_080E0EA4
     ldr	r0, [sp, #8]
     add	r0, #32
     lsl	r0, r0, #1
-    ldr	r5, =0x05000200
+    ldr	r5, =OBJ_PLTT
     add	r0, r0, r5
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
@@ -528,14 +528,14 @@
 .L_skip_23:
     ldr	r3, [sp, #4]
     lsl	r0, r3, #5
-    ldr	r5, =0x06011200
+    ldr	r5, =OBJ_VRAM + 0x1200
     add	r0, r0, r5
     movs	r1, #192
     lsl	r1, r1, #1
     bl	FastClearMemory
     ldr	r1, [sp, #4]
     lsl	r0, r1, #5
-    ldr	r2, =0x06011340
+    ldr	r2, =OBJ_VRAM + 0x1340
     add	r0, r0, r2
     sub	r1, r6, #1
     lsl	r1, r1, #5
@@ -545,7 +545,7 @@
     bl	LoadDataInWordChuncks
     ldr	r3, [sp, #8]
     lsl	r0, r3, #1
-    ldr	r5, =0x05000280
+    ldr	r5, =OBJ_PLTT + 0x80
     add	r0, r0, r5
 .L_skip_22:
     ldr	r1, =ui_duel_subtype_marks_pal_main
@@ -571,7 +571,7 @@
     ldr	r1, [sp, #4]
     add	r0, r1, r0
     lsl	r0, r0, #5
-    ldr	r2, =0x06010000
+    ldr	r2, =OBJ_VRAM
     add	r0, r0, r2
     ldr	r1, =ui_system_debug_font + 0x20
     movs	r2, #32
@@ -585,7 +585,7 @@
     ldr	r3, [sp, #4]
     add	r0, r3, r0
     lsl	r0, r0, #5
-    ldr	r1, =0x06010000
+    ldr	r1, =OBJ_VRAM
     add	r0, r0, r1
     movs	r1, #32
     bl	FastClearMemory
@@ -595,7 +595,7 @@
 .L_skip_28:
     ble	.L_skip_19
     lsl	r0, r5, #1
-    ldr	r2, =0x05000200
+    ldr	r2, =OBJ_PLTT
     add	r0, r0, r2
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
@@ -810,7 +810,7 @@
 .L_skip_35:
     ldr	r3, [sp, #4]
     lsl	r0, r3, #5
-    ldr	r5, =0x06014000
+    ldr	r5, =OBJ_VRAM + 0x4000
     add	r0, r0, r5
     movs	r1, #0
     bl	F_080E0FC8

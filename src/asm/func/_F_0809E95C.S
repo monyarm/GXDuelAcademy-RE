@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     sub	sp, #4
     mov	r2, sp
-    ldr	r6, =0x03001820
+    ldr	r6, =RoomState
     movs	r1, #163
     lsl	r1, r1, #1
     add	r0, r6, r1
@@ -26,7 +26,7 @@
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r5, =0x03000040
+    ldr	r5, =SysState
     ldr	r7, =0x00000222
     add	r4, r5, r7
     movs	r0, #64
@@ -91,7 +91,7 @@
     cmp	r0, #5
     bne	.L_skip_4
     bl	F_080E6E10
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r7, #249
     lsl	r7, r7, #1
     add	r2, r0, r7
@@ -136,7 +136,7 @@
     push	{r4, r5, r6, r7, lr}
     sub	sp, #4
     movs	r7, #0
-    ldr	r3, =0x03000040
+    ldr	r3, =SysState
     ldr	r1, =0x000001F3
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
@@ -179,9 +179,9 @@
     movs	r1, #28
     add	r2, r4, #0
     bl	F_080A80D4
-    ldr	r3, =0x03001820
+    ldr	r3, =RoomState
     str	r0, [r3, #36]
-    ldr	r1, =0x097D7178
+    ldr	r1, =L_08017D7100 + 0x78
     ldrh	r1, [r1, #12]
     strh	r1, [r0, #10]
     ldr	r2, [r3, #36]
@@ -208,12 +208,12 @@
     ldrh	r2, [r1, #20]
     and	r0, r2
     strh	r0, [r1, #20]
-    ldr	r1, =0x04000052
+    ldr	r1, =REG_BLDALPHA
     movs	r0, #16
     strh	r0, [r1, #0]
     movs	r0, #60
     strh	r0, [r3, #18]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r3, =0x000001F3
     add	r6, r1, r3
     ldrb	r5, [r6, #0]
@@ -249,7 +249,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     ldrh	r1, [r0, #18]
     sub	r1, #1
     strh	r1, [r0, #18]
@@ -279,7 +279,7 @@
     ble	.L_skip_11
     b	.L_skip_8
 .L_skip_11:
-    ldr	r1, =0x04000048
+    ldr	r1, =REG_WININ
     ldr	r2, =0x00003F3F
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -302,7 +302,7 @@
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003FD8
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -325,7 +325,7 @@
     str	r4, [sp, #0]
     bl	F_080A8194
     strh	r0, [r5, #20]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r3, =0x000001F3
     add	r6, r1, r3
     ldrb	r5, [r6, #0]
@@ -337,7 +337,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r5, =0x03001820
+    ldr	r5, =RoomState
     ldr	r0, =BaseMemoryAddr
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -377,15 +377,15 @@
     bl	BiosDiv
     movs	r2, #8
     sub	r2, r2, r0
-    ldr	r0, =0x04000040
+    ldr	r0, =REG_WIN0H
     lsl	r4, r4, #24
     lsr	r4, r4, #24
     strh	r4, [r0, #0]
-    ldr	r1, =0x04000044
+    ldr	r1, =REG_WIN0V
     ldr	r3, =0x00001830
     add	r0, r3, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x04000054
+    ldr	r0, =REG_BLDY
     strh	r2, [r0, #0]
     movs	r1, #18
     ldrsh	r0, [r5, r1]
@@ -395,7 +395,7 @@
 .L_skip_14:
     movs	r0, #30
     strh	r0, [r5, #18]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x000001F3
     add	r6, r1, r2
     ldrb	r5, [r6, #0]
@@ -407,7 +407,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r4, =0x03001820
+    ldr	r4, =RoomState
     ldrh	r0, [r4, #18]
     sub	r0, #1
     strh	r0, [r4, #18]
@@ -437,7 +437,7 @@
 .L_skip_15:
     movs	r0, #60
     strh	r0, [r4, #18]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x000001F3
     add	r6, r1, r2
     ldrb	r5, [r6, #0]
@@ -448,7 +448,7 @@
     b	.L_skip_12
     .ltorg
 .L_case_5:
-    ldr	r5, =0x03001820
+    ldr	r5, =RoomState
     ldrh	r0, [r5, #18]
     sub	r0, #1
     strh	r0, [r5, #18]
@@ -475,7 +475,7 @@
     cmp	r4, r0
     bls	.L_loop
 .L_skip_17:
-    ldr	r1, =0x04000048
+    ldr	r1, =REG_WININ
     ldr	r3, =0x00003F3F
     add	r0, r3, #0
     strh	r0, [r1, #0]
@@ -483,10 +483,10 @@
     ldr	r2, =0x00003F1F
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r0, #30
     strh	r0, [r1, #18]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r3, =0x000001F3
     add	r6, r1, r3
     ldrb	r5, [r6, #0]
@@ -497,7 +497,7 @@
     b	.L_skip_12
     .ltorg
 .L_case_6:
-    ldr	r5, =0x03001820
+    ldr	r5, =RoomState
     ldr	r0, =BaseMemoryAddr
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -529,10 +529,10 @@
     movs	r1, #30
     bl	BiosDiv
     movs	r4, #8
-    ldr	r2, =0x04000040
+    ldr	r2, =REG_WIN0H
     movs	r1, #240
     strh	r1, [r2, #0]
-    ldr	r3, =0x04000044
+    ldr	r3, =REG_WIN0V
     add	r2, r0, #0
     add	r2, #36
     lsl	r2, r2, #24
@@ -543,13 +543,13 @@
     lsr	r1, r1, #16
     orr	r2, r1
     strh	r2, [r3, #0]
-    ldr	r0, =0x04000054
+    ldr	r0, =REG_BLDY
     strh	r4, [r0, #0]
     movs	r1, #18
     ldrsh	r0, [r5, r1]
     cmp	r0, #0
     bne	.L_skip_8
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x000001F3
     add	r6, r1, r2
     ldrb	r5, [r6, #0]
@@ -561,13 +561,13 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_7:
-    ldr	r0, =0x04000048
+    ldr	r0, =REG_WININ
     ldr	r1, =0x00003F3F
     add	r3, r1, #0
     strh	r3, [r0, #0]
     add	r0, #2
     strh	r3, [r0, #0]
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     movs	r0, #240
     strh	r0, [r1, #0]
     add	r1, #4
@@ -579,9 +579,9 @@
     ldr	r0, =0x0000DFFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x04000050
+    ldr	r0, =REG_BLDCNT
     strh	r3, [r0, #0]
-    ldr	r1, =0x04000054
+    ldr	r1, =REG_BLDY
     movs	r0, #0
     strh	r0, [r1, #0]
     ldr	r2, =0x000001F3

@@ -1,7 +1,7 @@
 .file "_F_0808D728.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r6, =0x02019F00
+    ldr	r6, =DuelState
     ldrb	r5, [r6, #14]
     cmp	r5, #1
     beq	.L_skip
@@ -18,18 +18,18 @@
 .L_skip_5:
     b	.L_skip_4
 .L_skip_3:
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =ui_duel_text_duel_pal_0
     movs	r2, #96
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =ui_duel_text_duel
     movs	r2, #16
     movs	r3, #10
     bl	F_080E3D74
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     ldr	r1, =ui_duel_text_duel_layout
-    ldr	r2, =0x0200000A
+    ldr	r2, =UnkRam_0200000A
     add	r0, r4, #0
     movs	r3, #1
     bl	F_080E4618
@@ -45,7 +45,7 @@
     movs	r1, #0
     movs	r2, #0
     bl	F_080E46C0
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #206
     strh	r0, [r1, #0]
 .L_loop_2:
@@ -80,7 +80,7 @@
     b	.L_skip_7
     .ltorg
 .L_skip:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r1, r0, #0
     add	r1, #89
     ldrb	r1, [r1, #0]
@@ -110,7 +110,7 @@
     .word .L_case_8
     .word .L_case_8
 .L_case:
-    ldr	r1, =0x04000054
+    ldr	r1, =REG_BLDY
     add	r0, r4, #0
     add	r0, #89
     ldrb	r0, [r0, #0]
@@ -120,7 +120,7 @@
     b	.L_case_7
     .ltorg
 .L_case_2:
-    ldr	r0, =0x04000044
+    ldr	r0, =REG_WIN0V
     ldrb	r1, [r4, #10]
     add	r2, r1, #3
     lsl	r2, r2, #24
@@ -130,7 +130,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r0, =0x04000044
+    ldr	r0, =REG_WIN0V
     ldrb	r1, [r4, #10]
     add	r2, r1, #6
     lsl	r2, r2, #24
@@ -140,7 +140,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r0, =0x04000044
+    ldr	r0, =REG_WIN0V
     ldrb	r1, [r4, #10]
     add	r2, r1, #0
     add	r2, #8
@@ -150,7 +150,7 @@
     b	.L_skip_13
     .ltorg
 .L_case_5:
-    ldr	r0, =0x04000044
+    ldr	r0, =REG_WIN0V
     ldrb	r1, [r4, #10]
 .L_skip_8:
     add	r2, r1, #0
@@ -178,7 +178,7 @@
     strh	r0, [r4, #14]
     b	.L_case_7
 .L_case_8:
-    ldr	r2, =0x04000054
+    ldr	r2, =REG_BLDY
     add	r0, r4, #0
     add	r0, #89
     ldrb	r1, [r0, #0]
@@ -189,7 +189,7 @@
     sub	r0, r0, r1
     strh	r0, [r2, #0]
 .L_case_7:
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     movs	r1, #208
     lsl	r1, r1, #14
     add	r0, r4, #0
@@ -201,7 +201,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_14
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
 .L_skip_12:
@@ -209,7 +209,7 @@
     b	.L_skip_14
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x04000050
+    ldr	r0, =REG_BLDCNT
     movs	r1, #0
     strh	r1, [r0, #0]
     add	r0, #4

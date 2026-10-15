@@ -2,7 +2,7 @@
 .thumb
     push	{lr}
     sub	sp, #8
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     ldrh	r0, [r0, #18]
     cmp	r0, #4
     bhi	.L_skip
@@ -26,7 +26,7 @@
     ldr	r0, =0x0000FDFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x06000800
+    ldr	r0, =VRAM + 0x800
     movs	r1, #144
     lsl	r1, r1, #1
     str	r1, [sp, #0]
@@ -40,18 +40,18 @@
     .ltorg
 .L_case_2:
     bl	F_080E27CC
-    ldr	r1, =0x05000010
+    ldr	r1, =PLTT + 0x10
     movs	r0, #0
     strh	r0, [r1, #0]
     b	.L_skip_2
     .ltorg
 .L_case_3:
-    ldr	r0, =0x06001000
+    ldr	r0, =VRAM + 0x1000
     movs	r1, #128
     lsl	r1, r1, #4
     bl	FastClearMemory
     bl	BgResetOffsets
-    ldr	r0, =0x04000050
+    ldr	r0, =REG_BLDCNT
     movs	r1, #0
     strh	r1, [r0, #0]
     add	r0, #2
@@ -69,7 +69,7 @@
 .L_case_4:
     bl	ShowPdaScreen
 .L_skip_2:
-    ldr	r1, =0x0200A1D0
+    ldr	r1, =PdaScreen
     ldrh	r0, [r1, #18]
     add	r0, #1
     strh	r0, [r1, #18]
@@ -86,7 +86,7 @@
     orr	r0, r1
     strh	r0, [r2, #0]
     bl	F_080C4BDC
-    ldr	r1, =0x0200A1D0
+    ldr	r1, =PdaScreen
     movs	r0, #0
     strh	r0, [r1, #18]
     movs	r0, #1

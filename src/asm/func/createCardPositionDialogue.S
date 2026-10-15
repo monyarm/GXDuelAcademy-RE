@@ -9,7 +9,7 @@ CreateCardPositionDialogue:
     lsl	r5, r5, #16
     lsr	r5, r5, #16
     bl	CreateQuestion
-    ldr	r2, =0x020278D0
+    ldr	r2, =PromptState
     ldr	r0, =0x00000801
     add	r1, r2, r0
     movs	r0, #4
@@ -41,7 +41,7 @@ CreateCardPositionDialogue:
     lsl	r4, r3, #16
     lsr	r4, r4, #16
     bl	CreateQuestion
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000802
     add	r1, r0, r2
     strb	r4, [r1, #0]

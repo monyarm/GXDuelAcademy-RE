@@ -4,7 +4,7 @@
     movs	r2, #0
     movs	r4, #0
     movs	r5, #0
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #18]
     lsl	r0, r0, #20
     lsr	r0, r0, #24

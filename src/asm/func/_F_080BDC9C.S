@@ -16,7 +16,7 @@
     b	.L_skip_2
 .L_skip:
     lsl	r1, r0, #4
-    ldr	r0, =0x097F2844
+    ldr	r0, =shop_pack_dorothy_s_gift_dir + 0x28
     add	r3, r1, r0
     movs	r2, #0
 .L_loop_2:

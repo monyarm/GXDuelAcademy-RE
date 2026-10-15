@@ -21,7 +21,7 @@
     add	r0, r4, r0
     str	r0, [sp, #0]
     lsr	r1, r1, #11
-    ldr	r7, =0x06010000
+    ldr	r7, =OBJ_VRAM
     add	r7, r7, r1
     mov	sl, r7
     ldrh	r3, [r3, #0]
@@ -33,7 +33,7 @@
     mov	r9, r0
     mov	r3, r8
     lsl	r0, r3, #1
-    ldr	r7, =0x05000200
+    ldr	r7, =OBJ_PLTT
     add	r0, r0, r7
     add	r4, #8
     add	r1, r4, #0

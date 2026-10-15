@@ -16,7 +16,7 @@
     movs	r2, #1
     str	r2, [sp, #0]
 .L_skip:
-    ldr	r0, =0x097D63CC
+    ldr	r0, =table_17D621C + 0x1B0
     bl	Adds4RegistersInStackAndReturns
     movs	r4, #255
     mov	sl, r4
@@ -65,7 +65,7 @@
     ldr	r0, =0x00002B08
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r0, =0x02022278
+    ldr	r0, =UnkRam_02022278
     add	r1, r1, r0
     ldr	r1, [r1, #0]
     cmp	r3, r1
@@ -122,7 +122,7 @@
     ldr	r0, =0x00002B08
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r0, =0x02022278
+    ldr	r0, =UnkRam_02022278
     add	r1, r1, r0
     ldr	r1, [r1, #0]
     cmp	r3, r1

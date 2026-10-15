@@ -4,7 +4,7 @@
     add	r5, r0, #0
     lsl	r1, r1, #16
     lsr	r7, r1, #16
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #248
     lsl	r0, r0, #1
     add	r4, r1, r0
@@ -43,7 +43,7 @@
     movs	r0, #1
     b	.L_return
 .L_skip_3:
-    ldr	r0, =0x04000054
+    ldr	r0, =REG_BLDY
     lsl	r1, r1, #26
     lsr	r1, r1, #26
     strh	r1, [r0, #0]

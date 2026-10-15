@@ -4,7 +4,7 @@
     mov	r7, r9
     mov	r6, r8
     push	{r6, r7}
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r0, #96
     ldrb	r1, [r2, #1]
     and	r0, r1
@@ -32,7 +32,7 @@
     lsr	r0, r0, #16
     mov	r9, r0
 .L_skip_3:
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     ldr	r0, [r0, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #26
@@ -42,7 +42,7 @@
     mov	r8, r6
     movs	r7, #0
 .L_loop:
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     ldr	r1, [r0, #0]
     movs	r0, #252
     lsl	r0, r0, #13
@@ -97,7 +97,7 @@
     mov	r1, r9
     cmp	r1, #0
     beq	.L_skip_8
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     ldrb	r0, [r0, #1]
     lsl	r0, r0, #29
     lsr	r0, r0, #31

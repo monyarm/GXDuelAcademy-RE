@@ -4,7 +4,7 @@
     sub	sp, #4
     add	r2, r1, #0
     lsl	r0, r0, #3
-    ldr	r1, =0x03002E90
+    ldr	r1, =UnkRam_03002E90
     add	r4, r0, r1
     cmp	r2, #0
     bne	.L_skip
@@ -44,7 +44,7 @@
     ldrh	r0, [r0, #8]
     lsl	r0, r0, #20
     lsr	r0, r0, #14
-    ldr	r2, =0x06010000
+    ldr	r2, =OBJ_VRAM
     add	r0, r0, r2
     movs	r2, #232
     str	r2, [sp, #0]

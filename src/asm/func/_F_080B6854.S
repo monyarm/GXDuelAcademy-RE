@@ -3,7 +3,7 @@
     push	{r4, lr}
     lsl	r0, r0, #18
     lsr	r0, r0, #16
-    ldr	r3, =0x0200A2A0
+    ldr	r3, =CardListScreen
     ldr	r1, =0x000018EA
     add	r3, r3, r1
     movs	r1, #15
@@ -15,11 +15,11 @@
     and	r1, r4
     orr	r1, r2
     strb	r1, [r3, #0]
-    ldr	r2, =0x04000050
+    ldr	r2, =REG_BLDCNT
     ldr	r3, =0x00000FDF
     add	r1, r3, #0
     strh	r1, [r2, #0]
-    ldr	r1, =0x04000054
+    ldr	r1, =REG_BLDY
     strh	r0, [r1, #0]
     pop	{r4}
     pop	{r0}

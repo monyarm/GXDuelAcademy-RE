@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     sub	sp, #4
     mov	r8, r0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #232
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -110,7 +110,7 @@
     movs	r2, #1
     mov	r3, r9
     bl	F_080DF004
-    ldr	r6, =0x02006190
+    ldr	r6, =TextState
     movs	r1, #1
     ldrb	r0, [r6, #16]
     orr	r0, r1
@@ -193,7 +193,7 @@
     ldrb	r1, [r7, #3]
     lsr	r0, r1, #6
     lsl	r0, r0, #1
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     movs	r0, #12
@@ -214,7 +214,7 @@
     ldrh	r7, [r7, #2]
     lsl	r0, r7, #18
     lsr	r0, r0, #13
-    ldr	r2, =0x06010420
+    ldr	r2, =OBJ_VRAM + 0x420
     add	r0, r0, r2
     movs	r1, #0
     bl	F_080E0FC8

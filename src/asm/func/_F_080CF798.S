@@ -3697,11 +3697,11 @@
     lsl	r2, r2, #16
     cmp	r2, #0
     beq	.L_skip_147
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     movs	r1, #228
     bl	FastClearMemory
 .L_skip_147:
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     lsl	r1, r4, #1
     add	r0, #6
     add	r1, r1, r0

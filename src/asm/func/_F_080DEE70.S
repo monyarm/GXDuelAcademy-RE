@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     add	r5, r0, #0
     add	r4, r1, #0
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     movs	r0, #255
     add	r1, r5, #0
     and	r1, r0
@@ -87,8 +87,8 @@
     cmp	r4, #0
     bne	.L_loop
 .L_skip:
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74

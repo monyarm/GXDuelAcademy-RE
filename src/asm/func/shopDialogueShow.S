@@ -13,7 +13,7 @@ ShopDialogueShow:
     ldr	r2, =0x0000081E
     movs	r0, #0
     bl	DialogFormatSetup
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #228
     lsl	r1, r1, #1
     add	r6, r0, r1
@@ -37,7 +37,7 @@ ShopDialogueShow:
     add	r0, r7, #0
     movs	r1, #0
     bl	F_080D9B1C
-    ldr	r1, =0x0203B540
+    ldr	r1, =ShopState
     add	r1, #216
     movs	r0, #64
     ldrb	r2, [r1, #0]

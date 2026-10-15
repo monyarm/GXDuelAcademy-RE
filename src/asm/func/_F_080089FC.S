@@ -4,7 +4,7 @@
     mov	r7, r8
     push	{r7}
     add	r4, r0, #0
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldr	r1, [r0, #0]
     movs	r2, #255
     lsl	r2, r2, #9
@@ -12,7 +12,7 @@
     add	r5, r0, #0
     cmp	r1, #0
     bne	.L_skip
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r3, =0xFFFFFE1F
     add	r1, r3, #0
     ldrh	r0, [r2, #24]

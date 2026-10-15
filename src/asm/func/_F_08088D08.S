@@ -1,13 +1,13 @@
 .file "_F_08088D08.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r5, =0x0200AAA0
+    ldr	r5, =CardListScreen + 0x800
     add	r5, #46
     ldr	r7, =0x000090A5
     movs	r4, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     mov	ip, r0
-    ldr	r6, =0x0200A270
+    ldr	r6, =CardListParams
 .L_loop:
     cmp	r4, #7
     bne	.L_skip

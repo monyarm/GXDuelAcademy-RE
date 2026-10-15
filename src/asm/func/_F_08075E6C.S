@@ -118,7 +118,7 @@
     blt	.L_loop
 .L_skip_6:
     movs	r5, #0
-    ldr	r1, =0x0202786B
+    ldr	r1, =UnkRam_0202786B
 .L_loop_2:
     add	r0, r5, r1
     ldrb	r4, [r0, #0]

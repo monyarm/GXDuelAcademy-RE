@@ -16,7 +16,7 @@
     ldrb	r1, [r4, #8]
     and	r0, r1
     strb	r0, [r4, #8]
-    ldr	r0, =0x09469732
+    ldr	r0, =str_select_opponent_s_monster_to_offer_2
     bl	AskQuestion
     ldr	r2, [r5, #0]
     lsl	r1, r2, #14

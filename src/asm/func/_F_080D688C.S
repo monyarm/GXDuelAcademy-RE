@@ -218,7 +218,7 @@
 .L_skip_8:
     movs	r0, #224
     lsl	r0, r0, #6
-    ldr	r1, =0x06004040
+    ldr	r1, =VRAM + 0x4040
     add	r0, r0, r1
     ldr	r1, =0x00000808
     bl	F_080E0CB8

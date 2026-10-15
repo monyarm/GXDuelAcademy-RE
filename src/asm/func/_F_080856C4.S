@@ -8,7 +8,7 @@
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     mov	r8, r5
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r3, =0x000018DB
     add	r1, r2, r3
     strb	r5, [r1, #0]
@@ -43,13 +43,13 @@
     movs	r1, #15
 .L_skip:
     lsl	r0, r1, #5
-    ldr	r7, =0x05000200
+    ldr	r7, =OBJ_PLTT
     add	r0, r0, r7
     ldr	r1, =ui_card_info_frame_small_pal_normal
     add	r1, #192
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06016300
+    ldr	r0, =OBJ_VRAM + 0x6300
     ldr	r1, =ui_card_info_frame_small
     movs	r2, #8
     movs	r3, #8
@@ -66,10 +66,10 @@
     add	r1, #128
 .L_skip_2:
     lsl	r1, r1, #5
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     add	r4, r1, r0
     lsl	r1, r5, #10
-    ldr	r0, =0x090B51C8
+    ldr	r0, =token_thumbs
     add	r5, r1, r0
     movs	r0, #10
     cmp	r2, #0
@@ -81,7 +81,7 @@
     add	r0, r0, r7
     mov	r2, r8
     lsl	r1, r2, #6
-    ldr	r2, =0x090B89C8
+    ldr	r2, =token_thumb_palettes
     add	r1, r1, r2
     movs	r2, #64
     bl	LoadDataInWordChuncks

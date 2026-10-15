@@ -6,7 +6,7 @@
     sub	sp, #4
     movs	r7, #1
     bl	F_08094FB0
-    ldr	r4, =0x020278D0
+    ldr	r4, =PromptState
     ldrb	r0, [r4, #1]
     cmp	r0, #0
     beq	.L_skip
@@ -41,7 +41,7 @@
     .word .L_case_7
     .word .L_case_8
 .L_case:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     sub	r1, r7, #3
     ldr	r2, =0x00000808
     add	r0, r0, r2
@@ -49,7 +49,7 @@
     b	.L_case_8
     .ltorg
 .L_case_2:
-    ldr	r4, =0x020278D0
+    ldr	r4, =PromptState
     add	r1, r7, #0
     add	r1, #11
     ldr	r3, =0x00000808
@@ -72,7 +72,7 @@
     b	.L_skip_3
     .ltorg
 .L_case_3:
-    ldr	r4, =0x020278D0
+    ldr	r4, =PromptState
     add	r1, r7, #0
     add	r1, #11
     ldr	r2, =0x00000808
@@ -97,7 +97,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r4, =0x020278D0
+    ldr	r4, =PromptState
     add	r1, r7, #0
     add	r1, #11
     ldr	r2, =0x00000808
@@ -139,14 +139,14 @@
     b	.L_case_8
     .ltorg
 .L_case_5:
-    ldr	r4, =0x020278D0
+    ldr	r4, =PromptState
     add	r1, r7, #0
     add	r1, #14
     ldr	r2, =0x00000808
     add	r0, r4, r2
     strh	r1, [r0, #0]
     add	r7, #28
-    ldr	r0, =0x06010800
+    ldr	r0, =OBJ_VRAM + 0x800
     ldr	r5, =ui_duel_cursor
     add	r1, r5, #0
     movs	r2, #4
@@ -159,7 +159,7 @@
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =0x06011080
+    ldr	r0, =OBJ_VRAM + 0x1080
     movs	r2, #144
     lsl	r2, r2, #2
     add	r1, r5, r2
@@ -171,7 +171,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x06011080
+    ldr	r0, =OBJ_VRAM + 0x1080
     movs	r3, #208
     lsl	r3, r3, #2
     add	r1, r5, r3
@@ -181,7 +181,7 @@
     movs	r3, #2
     bl	F_080E3DA8
 .L_skip_5:
-    ldr	r0, =0x06010880
+    ldr	r0, =OBJ_VRAM + 0x880
     ldr	r1, =ui_duel_cursor + 0x200
     movs	r2, #4
     str	r2, [sp, #0]
@@ -192,13 +192,13 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
-    ldr	r4, =0x020278D0
+    ldr	r4, =PromptState
     ldr	r0, =0x00000808
     add	r1, r4, r0
     movs	r0, #0
     strh	r0, [r1, #0]
     add	r7, #48
-    ldr	r0, =0x05000360
+    ldr	r0, =OBJ_PLTT + 0x160
     ldr	r1, =ui_duel_cursor_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -212,7 +212,7 @@
     ldr	r3, =0x00000814
     add	r1, r4, r3
     strh	r0, [r1, #0]
-    ldr	r0, =0x05000380
+    ldr	r0, =OBJ_PLTT + 0x180
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #5
     ldr	r2, =icon_palettes
@@ -222,7 +222,7 @@
     b	.L_skip_7
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x05000380
+    ldr	r0, =OBJ_PLTT + 0x180
     ldr	r1, =icon_palettes
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -246,7 +246,7 @@
     add	r0, r0, r1
     add	r4, r4, r0
     lsl	r4, r4, #5
-    ldr	r2, =0x06010000
+    ldr	r2, =OBJ_VRAM
     add	r4, r4, r2
     ldr	r1, =dragon_icon
     add	r1, r8
@@ -262,13 +262,13 @@
     b	.L_case_8
     .ltorg
 .L_case_7:
-    ldr	r4, =0x020278D0
+    ldr	r4, =PromptState
     ldr	r0, =0x00000808
     add	r1, r4, r0
     movs	r0, #0
     strh	r0, [r1, #0]
     add	r7, #32
-    ldr	r0, =0x05000360
+    ldr	r0, =OBJ_PLTT + 0x160
     ldr	r1, =ui_duel_cursor_pal
 .L_skip_8:
     movs	r2, #32
@@ -283,7 +283,7 @@
     ldr	r3, =0x00000814
     add	r1, r4, r3
     strh	r0, [r1, #0]
-    ldr	r0, =0x05000380
+    ldr	r0, =OBJ_PLTT + 0x180
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #5
     ldr	r2, =icon_attribute_large_light_pal
@@ -293,7 +293,7 @@
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x05000380
+    ldr	r0, =OBJ_PLTT + 0x180
     ldr	r1, =icon_attribute_large_light_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -318,7 +318,7 @@
     add	r0, r0, r1
     add	r4, r4, r0
     lsl	r4, r4, #5
-    ldr	r2, =0x06010000
+    ldr	r2, =OBJ_VRAM
     add	r4, r4, r2
     ldr	r1, =icon_attribute_large_light
     add	r1, r8
@@ -350,7 +350,7 @@
     lsr	r4, r0, #24
 .L_skip_13:
     ldr	r5, =0x00000221
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r0, [r0, #28]
     lsl	r1, r0, #20
     lsr	r1, r1, #20
@@ -372,12 +372,12 @@
     movs	r0, #28
     bl	F_08094E64
     lsl	r0, r5, #5
-    ldr	r1, =0x06010000
+    ldr	r1, =OBJ_VRAM
     add	r0, r0, r1
     movs	r1, #0
     bl	F_080E0FC8
     movs	r6, #15
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     ldr	r2, =0x00000812
     add	r0, r1, r2
     ldrb	r5, [r0, #0]
@@ -411,8 +411,8 @@
     movs	r0, #26
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -450,7 +450,7 @@
     movs	r1, #2
     add	r2, r6, #0
     bl	F_080E03B8
-    ldr	r0, =0x06016800
+    ldr	r0, =OBJ_VRAM + 0x6800
     movs	r1, #0
     bl	F_080E0EA4
     b	.L_skip_20
@@ -459,8 +459,8 @@
     movs	r0, #26
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -486,7 +486,7 @@
     ldr	r0, [r1, #0]
     str	r0, [r2, #4]
     ldr	r2, =0x0000200B
-    ldr	r0, =0x097D7B9C
+    ldr	r0, =type_ptr_table_main + 0x64
     lsl	r4, r5, #2
     add	r4, r4, r0
     ldr	r3, [r4, #0]
@@ -498,11 +498,11 @@
     movs	r1, #2
     add	r2, r6, #0
     bl	F_080E03B8
-    ldr	r0, =0x06016800
+    ldr	r0, =OBJ_VRAM + 0x6800
     movs	r1, #0
     bl	F_080E0EA4
 .L_skip_20:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     lsl	r1, r7, #3
     ldr	r2, =0x00000805
     add	r0, r0, r2

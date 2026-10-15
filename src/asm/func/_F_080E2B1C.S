@@ -8,7 +8,7 @@
     lsr	r5, r0, #16
     lsl	r1, r1, #16
     lsr	r4, r1, #16
-    ldr	r0, =0x030001FC
+    ldr	r0, =UnkRam_030001FC
     ldr	r0, [r0, #0]
     mov	r8, r0
     ldr	r0, =0x000003FF

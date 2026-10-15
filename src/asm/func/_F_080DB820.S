@@ -1,7 +1,7 @@
 .file "_F_080DB820.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x02019E60
+    ldr	r0, =UnkRam_02019E60
     movs	r1, #128
     bl	FastClearMemory
     pop	{r0}

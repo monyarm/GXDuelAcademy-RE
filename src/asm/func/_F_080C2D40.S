@@ -9,7 +9,7 @@
     lsl	r6, r4, #2
     add	r0, r6, r0
     ldrh	r7, [r0, #0]
-    ldr	r5, =0x02006190
+    ldr	r5, =TextState
     movs	r0, #2
     ldrb	r1, [r5, #8]
     orr	r0, r1
@@ -25,7 +25,7 @@
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r0, =0x0203B710
+    ldr	r0, =UnkRam_0203B710
     ldrh	r0, [r0, #2]
     lsl	r0, r0, #21
     lsr	r0, r0, #24
@@ -39,7 +39,7 @@
     ldrb	r1, [r5, #8]
     and	r0, r1
     strb	r0, [r5, #8]
-    ldr	r0, =0x097F3360
+    ldr	r0, =char_bio_table
     add	r0, r6, r0
     ldr	r3, [r0, #0]
     movs	r0, #4
@@ -53,7 +53,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r3, =0x0946BEC4
+    ldr	r3, =str_item
 .L_skip_2:
     movs	r0, #8
     str	r0, [sp, #0]
@@ -63,10 +63,10 @@
     movs	r1, #44
     movs	r2, #2
     bl	F_080C4898
-    ldr	r0, =0x0600A940
+    ldr	r0, =VRAM + 0xA940
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     add	r1, #44
     movs	r0, #2
     neg	r0, r0

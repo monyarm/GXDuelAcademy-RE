@@ -9,9 +9,9 @@
     movs	r1, #28
     movs	r2, #0
     bl	F_080A80D4
-    ldr	r4, =0x03002F10
+    ldr	r4, =UnkRam_03002F10
     str	r0, [r4, #0]
-    ldr	r1, =0x097D7178
+    ldr	r1, =L_08017D7100 + 0x78
     ldrh	r1, [r1, #12]
     strh	r1, [r0, #10]
     ldr	r1, [r4, #0]

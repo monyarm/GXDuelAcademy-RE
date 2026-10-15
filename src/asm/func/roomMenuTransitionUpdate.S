@@ -5,7 +5,7 @@ RoomMenuTransitionUpdate:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r7, #0
-    ldr	r4, =0x03001820
+    ldr	r4, =RoomState
     ldr	r2, =0x00000155
     add	r6, r4, r2
     ldrb	r3, [r6, #0]
@@ -76,7 +76,7 @@ RoomMenuTransitionUpdate:
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_loop
-    ldr	r4, =0x03001820
+    ldr	r4, =RoomState
     str	r5, [r4, #12]
     bl	F_0809C8E4
     bl	RoomUiUpdate
@@ -89,7 +89,7 @@ RoomMenuTransitionUpdate:
 .L_skip_5:
     lsl	r4, r3, #26
     lsr	r2, r4, #29
-    ldr	r0, =0x03002EF0
+    ldr	r0, =UnkRam_03002EF0
     lsl	r1, r2, #2
     add	r1, r1, r2
     lsl	r1, r1, #2
@@ -102,7 +102,7 @@ RoomMenuTransitionUpdate:
     cmp	r0, #0
     bge	.L_skip_12
     add	r4, r2, #0
-    ldr	r1, =0x0203B610
+    ldr	r1, =UnkRam_0203B610
     add	r0, r4, #0
     bl	F_08001A60
     lsl	r0, r0, #16
@@ -138,7 +138,7 @@ RoomMenuTransitionUpdate:
     orr	r1, r0
     strb	r1, [r6, #0]
 .L_skip_13:
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     ldr	r1, =0x00000155
     add	r3, r0, r1
     ldrb	r1, [r3, #0]
@@ -182,14 +182,14 @@ RoomMenuTransitionUpdate:
 .L_skip_4:
     cmp	r1, #1
     bne	.L_skip_14
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     movs	r1, #162
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     bl	F_080E6DAC
 .L_skip_14:
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     ldr	r2, =0x00000155
     add	r1, r0, r2
     movs	r0, #8

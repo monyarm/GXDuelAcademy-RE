@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     sub	sp, #8
     add	r7, r0, #0
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     ldrb	r0, [r4, #30]
     mov	r9, r0
     ldrh	r1, [r4, #30]
@@ -33,8 +33,8 @@
     movs	r0, #18
     movs	r1, #8
     bl	F_080DEE70
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -111,13 +111,13 @@
 .L_skip_17:
     b	.L_skip_8
 .L_skip_16:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #128
     ldrb	r2, [r1, #29]
     orr	r0, r2
     strb	r0, [r1, #29]
 .L_skip_14:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     movs	r0, #64
     ldrb	r3, [r2, #29]
     orr	r0, r3
@@ -152,7 +152,7 @@
     add	r7, #1
     ldrb	r1, [r7, #0]
     add	r6, r1, r0
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     mov	ip, r2
     ldrh	r4, [r2, #28]
     lsl	r2, r4, #20
@@ -195,7 +195,7 @@
     add	r7, #1
     ldrb	r3, [r7, #0]
     add	r6, r3, r0
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     mov	ip, r0
     ldrh	r3, [r0, #28]
     lsl	r0, r3, #20
@@ -249,7 +249,7 @@
     add	r7, #1
     ldrb	r1, [r7, #0]
     add	r6, r1, r0
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     mov	ip, r2
     ldrh	r4, [r2, #28]
     lsl	r1, r4, #20
@@ -279,7 +279,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     movs	r1, #64
     ldrb	r2, [r0, #29]
     orr	r1, r2
@@ -368,7 +368,7 @@
 .L_skip_27:
     str	r1, [sp, #0]
 .L_skip_26:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     add	r1, #34
     movs	r0, #16
     neg	r0, r0
@@ -439,7 +439,7 @@
     cmp	r0, #25
     bne	.L_skip_34
 .L_skip_33:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     movs	r0, #128
     ldrb	r1, [r2, #29]
     orr	r0, r1
@@ -542,7 +542,7 @@
     cmp	r2, #23
     bne	.L_skip_41
 .L_skip_40:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     movs	r0, #128
     ldrb	r3, [r2, #29]
     orr	r0, r3
@@ -601,7 +601,7 @@
     beq	.L_skip_44
     b	.L_loop_2
 .L_skip_44:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     str	r7, [r2, #36]
     mov	r3, r9
     lsl	r1, r3, #24

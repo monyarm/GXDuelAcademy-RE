@@ -1,7 +1,7 @@
 .file "_F_080AD104.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001901
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -33,10 +33,10 @@
     bne	.L_skip_4
     b	.L_skip_2
 .L_skip_4:
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     movs	r0, #0
     strh	r0, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1
@@ -45,7 +45,7 @@
     strh	r5, [r3, #0]
     bl	F_080A88AC
     bl	F_080A8810
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     ldr	r3, =0x00001822
     add	r0, r4, r3
     ldrb	r0, [r0, #0]
@@ -68,7 +68,7 @@
     bl	F_080A88FC
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001901
     add	r0, r0, r1
     movs	r1, #2
@@ -79,7 +79,7 @@
     bl	F_080A9458
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r2, =0x00001901
     add	r0, r0, r2
     movs	r1, #3
@@ -91,7 +91,7 @@
     cmp	r0, #0
     beq	.L_skip_5
     bl	F_080A94DC
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     ldr	r3, =0x00001822
     add	r4, r4, r3
     ldrb	r0, [r4, #0]
@@ -100,7 +100,7 @@
     lsl	r0, r1, #3
     add	r0, r0, r1
     lsl	r0, r0, #2
-    ldr	r1, =0x02004AE8
+    ldr	r1, =UnkRam_02004AE8
     add	r0, r0, r1
     bl	F_080A94A0
     bl	F_080BA09C
@@ -112,7 +112,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_loop
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r2, =0x00001901
     add	r0, r0, r2
     movs	r1, #4
@@ -125,7 +125,7 @@
     bl	F_080B056C
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r3, =0x00001901
     add	r0, r2, r3
     movs	r1, #0
@@ -142,7 +142,7 @@
     movs	r1, #22
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =0x0203B520
+    ldr	r2, =UnkRam_0203B520
     movs	r0, #3
     neg	r0, r0
     ldrb	r3, [r2, #0]

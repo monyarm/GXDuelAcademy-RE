@@ -7,7 +7,7 @@
     ldrb	r0, [r4, #0]
     cmp	r0, #0
     beq	.L_return
-    ldr	r7, =0x097D76D4
+    ldr	r7, =str_item_9
 .L_loop_2:
     cmp	r0, #37
     bne	.L_skip
@@ -36,7 +36,7 @@
     lsl	r0, r6, #16
     lsr	r0, r0, #16
     bl	F_080DD72C
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1

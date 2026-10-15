@@ -9,12 +9,12 @@
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     str	r0, [sp, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldr	r6, [r0, #0]
-    ldr	r2, =0x05000220
+    ldr	r2, =OBJ_PLTT + 0x20
     mov	sl, r2
     ldr	r0, =0x00000544
     add	r0, r0, r6

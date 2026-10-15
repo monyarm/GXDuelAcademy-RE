@@ -7,7 +7,7 @@
     sub	sp, #32
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r4, =0x06008040
+    ldr	r4, =VRAM + 0x8040
     movs	r1, #15
     and	r0, r1
     lsl	r1, r0, #4
@@ -101,7 +101,7 @@
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     movs	r3, #11
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r0, =0x0000E189
     add	r1, r1, r0
     movs	r0, #120
@@ -121,7 +121,7 @@
     lsl	r1, r1, #6
     add	r0, r1, #0
     orr	r5, r0
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -140,7 +140,7 @@
     b	.L_skip_6
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x08F2A68C
+    ldr	r0, =card_name_offsets - 0x4
     lsl	r2, r4, #2
     add	r0, r2, r0
     ldr	r1, [r0, #0]
@@ -152,7 +152,7 @@
     add	r1, r6, #0
     add	r2, r5, #0
     bl	F_080E03B8
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -170,7 +170,7 @@
     b	.L_skip_8
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x08F2A68C
+    ldr	r0, =card_name_offsets - 0x4
     add	r0, r4, r0
     ldr	r1, [r0, #0]
     ldr	r0, =card_names

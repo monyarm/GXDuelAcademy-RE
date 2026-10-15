@@ -14,7 +14,7 @@
     ldr	r0, [r7, #8]
     mov	sl, r0
     movs	r6, #0
-    ldr	r0, =0x02019EE0
+    ldr	r0, =UnkRam_02019EE0
     ldr	r1, =PlayerDuelData
     mov	r9, r1
     add	r4, r7, #0
@@ -33,7 +33,7 @@
     add	r6, #1
     cmp	r6, #1
     ble	.L_loop
-    ldr	r2, =0x02020C88
+    ldr	r2, =UnkRam_02020C88
     movs	r0, #49
     neg	r0, r0
     ldrb	r1, [r2, #6]
@@ -72,7 +72,7 @@
     bl	F_08010270
     movs	r0, #1
     bl	F_08010270
-    ldr	r4, =0x0200A220
+    ldr	r4, =UnkRam_0200A220
     add	r0, r4, #0
     movs	r1, #12
     bl	FastClearMemory

@@ -5,7 +5,7 @@
     push	{r7}
     add	r3, r0, #0
     movs	r4, #0
-    ldr	r6, =0x02006190
+    ldr	r6, =TextState
     ldrh	r1, [r6, #8]
     lsl	r0, r1, #22
     lsr	r0, r0, #24

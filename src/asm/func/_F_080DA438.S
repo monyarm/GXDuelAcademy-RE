@@ -68,7 +68,7 @@
     and	r2, r6
     cmp	r4, #31
     bls	.L_skip_2
-    ldr	r0, =0x06000800
+    ldr	r0, =VRAM + 0x800
     add	r0, ip
     str	r0, [sp, #8]
     add	r0, r4, #0

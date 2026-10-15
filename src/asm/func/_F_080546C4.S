@@ -34,7 +34,7 @@
 .L_skip_7:
     b	.L_skip_4
 .L_skip_3:
-    ldr	r0, =0x09469F5C
+    ldr	r0, =str_select_monster_card_zone_location_to_ren
     bl	AskQuestion
     movs	r0, #16
     neg	r0, r0
@@ -264,7 +264,7 @@
     beq	.L_skip_21
     b	.L_skip_19
 .L_skip_18:
-    ldr	r0, =0x09468BDC
+    ldr	r0, =str_select_your_monster_to_offer
     bl	AskQuestion
     movs	r0, #16
     neg	r0, r0
@@ -322,12 +322,12 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
-    ldr	r0, =0x0946986C
+    ldr	r0, =str_select_another_monster_to_offer
     bl	AskQuestion
     b	.L_loop_2
     .ltorg
 .L_skip_21:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -386,7 +386,7 @@
     beq	.L_skip_28
     b	.L_skip_27
 .L_skip_26:
-    ldr	r0, =0x09468F94
+    ldr	r0, =str_select_monster_to_equip
     bl	AskQuestion
     movs	r0, #16
     neg	r0, r0
@@ -396,7 +396,7 @@
     b	.L_skip_29
     .ltorg
 .L_skip_24:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0

@@ -13,7 +13,7 @@
     lsl	r1, r1, #8
     ldr	r2, =card_bitmaps
     add	r1, r1, r2
-    ldr	r4, =0x06004EC0
+    ldr	r4, =VRAM + 0x4EC0
     movs	r2, #0
     ldr	r3, =card_palettes
     mov	r8, r3
@@ -42,7 +42,7 @@
     add	r2, r3, #0
     cmp	r2, #9
     ble	.L_loop_2
-    ldr	r0, =0x050000E0
+    ldr	r0, =PLTT + 0xE0
     mov	r1, r9
     add	r1, r8
     movs	r2, #128

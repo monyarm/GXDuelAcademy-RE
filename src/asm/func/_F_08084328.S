@@ -4,7 +4,7 @@
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     add	r6, r5, #0
-    ldr	r4, =0x0202B4D0
+    ldr	r4, =UnkRam_0202B4D0
     add	r0, r4, #0
     movs	r1, #148
     bl	FastClearMemory
@@ -13,9 +13,9 @@
     movs	r1, #128
     lsl	r1, r1, #6
     bl	FastClearMemory
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     bl	F_080E3ED8
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #242
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -52,7 +52,7 @@
 .L_skip_5:
     bl	F_08082824
 .L_skip_4:
-    ldr	r1, =0x0202B4D0
+    ldr	r1, =UnkRam_0202B4D0
     ldr	r0, =0xFFFFF00F
     ldrh	r2, [r1, #0]
     and	r0, r2

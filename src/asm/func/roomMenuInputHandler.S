@@ -3,11 +3,11 @@
 RoomMenuInputHandler:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #4
-    ldr	r3, =0x097D70BF
-    ldr	r0, =0x03002EC0
+    ldr	r3, =L_08017D7000 + 0xBF
+    ldr	r0, =UnkRam_03002EC0
     movs	r1, #36
     ldrsh	r2, [r0, r1]
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r4, #164
     lsl	r4, r4, #1
     add	r1, r1, r4
@@ -36,7 +36,7 @@ RoomMenuInputHandler:
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #249
     lsl	r1, r1, #1
     add	r2, r0, r1
@@ -83,7 +83,7 @@ RoomMenuInputHandler:
     cmp	r4, #2
     bhi	.L_skip_5
     add	r2, r1, #0
-    ldr	r6, =0x03001966
+    ldr	r6, =UnkRam_03001966
     movs	r7, #91
 .L_loop:
     ldr	r3, =0x00003844
@@ -132,7 +132,7 @@ RoomMenuInputHandler:
     cmp	r5, #0
     beq	.L_skip_4
     bl	F_0809E254
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #249
     lsl	r3, r3, #1
     add	r2, r0, r3
@@ -179,7 +179,7 @@ RoomMenuInputHandler:
     cmp	r0, #1
     bls	.L_loop_2
 .L_skip_9:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #249
     lsl	r3, r3, #1
     add	r2, r0, r3

@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #8
-    ldr	r7, =0x020214E0
+    ldr	r7, =UnkRam_020214E0
     ldrh	r1, [r7, #2]
     movs	r2, #128
     add	r0, r1, #0
@@ -119,7 +119,7 @@
     movs	r2, #31
     bl	F_0800E11C
 .L_skip_4:
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     movs	r5, #145
     lsl	r5, r5, #4
     add	r1, r1, r5

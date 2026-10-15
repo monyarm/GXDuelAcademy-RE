@@ -1,7 +1,7 @@
 .file "_F_080B93F4.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x03000040
+    ldr	r4, =SysState
     movs	r0, #254
     lsl	r0, r0, #1
     add	r4, r4, r0
@@ -13,7 +13,7 @@
     movs	r0, #1
     movs	r1, #10
     bl	F_080AE0C0
-    ldr	r3, =0x0200A2A0
+    ldr	r3, =CardListScreen
     ldr	r2, =0x0000180C
     add	r1, r3, r2
     movs	r0, #1
@@ -39,7 +39,7 @@
     bl	F_080B8548
     bl	F_080B8BA8
     bl	F_080ADC6C
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001818
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -65,7 +65,7 @@
     .word .L_case_2
     .word .L_case_3
 .L_case:
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     ldr	r2, =0x00001822
     add	r0, r4, r2
     ldrb	r1, [r0, #0]
@@ -80,7 +80,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r3, r1
     ldr	r1, [r0, #0]
@@ -121,8 +121,8 @@
     cmp	r0, #0
     beq	.L_return
 .L_skip_5:
-    ldr	r2, =0x0200A2A0
-    ldr	r0, =0x0200BBB0
+    ldr	r2, =CardListScreen
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r0, r1
     ldr	r0, [r0, #0]

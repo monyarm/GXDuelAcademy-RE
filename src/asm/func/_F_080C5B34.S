@@ -1,7 +1,7 @@
 .file "_F_080C5B34.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     ldrb	r0, [r0, #16]
     lsl	r0, r0, #28
     lsr	r0, r0, #28
@@ -29,7 +29,7 @@
     bne	.L_skip_2
     b	.L_return
 .L_skip_2:
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     movs	r1, #16
     neg	r1, r1
     ldrb	r2, [r0, #16]
@@ -40,7 +40,7 @@
     b	.L_return
     .ltorg
 .L_case_2:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r4, =0x00000222
     add	r0, r2, r4
     ldrh	r0, [r0, #0]
@@ -67,7 +67,7 @@
     bl	F_080C23E4
     cmp	r0, #0
     beq	.L_return
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r0, #0
     strh	r0, [r2, #18]
     sub	r0, #16
@@ -80,7 +80,7 @@
     bl	F_080C2624
     cmp	r0, #0
     beq	.L_return
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r0, #0
     strh	r0, [r2, #18]
     sub	r0, #16
@@ -93,7 +93,7 @@
     bl	F_080C26B0
     cmp	r0, #0
     beq	.L_return
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r0, #0
     strh	r0, [r2, #18]
     sub	r0, #16
@@ -106,7 +106,7 @@
     bl	F_080C27A8
     cmp	r0, #0
     beq	.L_return
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r0, #0
     strh	r0, [r2, #18]
     sub	r0, #16
@@ -122,7 +122,7 @@
     bl	F_080C2804
     cmp	r0, #0
     beq	.L_return
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x00000222
     add	r1, r1, r2
     movs	r0, #65
@@ -130,7 +130,7 @@
     ldrb	r4, [r1, #0]
     and	r0, r4
     strb	r0, [r1, #0]
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r3, #0
     strh	r3, [r2, #18]
     movs	r0, #16

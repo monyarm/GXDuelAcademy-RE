@@ -3,12 +3,12 @@
     push	{r4, r5, r6, r7, lr}
     sub	sp, #4
     add	r4, r0, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldr	r5, [r0, #0]
-    ldr	r0, =0x06012E80
+    ldr	r0, =OBJ_VRAM + 0x2E80
     ldr	r1, =exam_ui_tiles_table
     add	r4, #10
     lsl	r4, r4, #2
@@ -17,7 +17,7 @@
     movs	r2, #12
     movs	r3, #4
     bl	F_080E3D74
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     ldr	r1, =exam_ui_palettes_table
     add	r4, r4, r1
     ldr	r1, [r4, #0]

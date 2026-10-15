@@ -8,7 +8,7 @@
     movs	r0, #64
     mov	sl, r0
     bl	F_080B0E18
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     movs	r1, #193
     lsl	r1, r1, #5
     add	r2, r0, r1
@@ -140,7 +140,7 @@
     ldr	r2, =0x00004420
     add	r1, r5, #0
     bl	F_080E2DF4
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     movs	r1, #193
     lsl	r1, r1, #5
     add	r0, r0, r1

@@ -1,7 +1,7 @@
 .file "_F_0800A8CC.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #10]
     lsr	r6, r0, #7
     add	r7, r6, #0
@@ -28,7 +28,7 @@
     lsr	r4, r2, #16
     cmp	r5, #15
     bne	.L_skip
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     lsr	r0, r2, #24
     add	r1, r3, #0
     add	r1, #41
@@ -94,7 +94,7 @@
     strb	r4, [r0, #0]
     b	.L_skip_6
 .L_skip:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     add	r0, r1, #0
     add	r0, #40
     strb	r4, [r0, #0]
@@ -109,14 +109,14 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_7
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #3
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
 .L_skip_7:
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     movs	r0, #1
     ldrb	r1, [r1, #10]
     and	r0, r1
@@ -126,7 +126,7 @@
     ldrh	r1, [r3, #4]
     and	r0, r1
     strh	r0, [r3, #4]
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #17
     neg	r0, r0
     ldrb	r2, [r1, #1]

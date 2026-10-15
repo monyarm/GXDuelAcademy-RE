@@ -28,7 +28,7 @@
     add	r1, r7, #0
     orr	r1, r0
     mov	ip, r1
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     add	r1, r2, #0
     add	r1, #44
     movs	r0, #1
@@ -54,7 +54,7 @@
     add	r7, r4, #1
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldrh	r2, [r2, #8]
     lsl	r0, r2, #22
     lsr	r0, r0, #24
@@ -62,7 +62,7 @@
     mul	r0, r3
     add	r0, r6, r0
     lsl	r0, r0, #6
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     ldr	r3, [r1, #0]
     add	r3, r3, r0
     lsr	r0, r4, #31

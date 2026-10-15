@@ -79,7 +79,7 @@ StateMachineEffectSelectionUi:
     beq	.L_skip_7
     b	.L_case_5
 .L_skip_4:
-    ldr	r0, =0x0946A7EE
+    ldr	r0, =str_select_effect_to_activate
     ldr	r4, =0x00000A2E
     add	r1, r0, r4
     ldr	r3, =0x00000B28
@@ -165,7 +165,7 @@ StateMachineEffectSelectionUi:
     bl	F_08051650
     b	.L_skip_11
 .L_case_3:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r4, =0x00000816
     add	r0, r0, r4
     ldrh	r0, [r0, #0]
@@ -193,7 +193,7 @@ StateMachineEffectSelectionUi:
     b	.L_skip_16
     .ltorg
 .L_case_4:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r1, [r0, #0]

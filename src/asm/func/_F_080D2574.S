@@ -16,7 +16,7 @@
     mov	r1, sp
     add	r0, r1, #0
     str	r0, [r7, #8]
-    ldr	r1, =0x097F2844
+    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
     mov	r2, r9
     lsl	r0, r2, #4
     add	r0, r0, r1
@@ -46,7 +46,7 @@
     mov	r0, r8
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r1, =0x0203B630
+    ldr	r1, =UnkRam_0203B630
     ldr	r2, =0x00001734
     add	r6, r1, r2
     movs	r0, #63
@@ -57,7 +57,7 @@
 .L_loop:
     ldrh	r3, [r6, #0]
     lsl	r1, r3, #2
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     add	r1, r1, r0
     movs	r0, #64
     neg	r0, r0
@@ -67,7 +67,7 @@
     strb	r0, [r1, #0]
     ldrh	r3, [r6, #0]
     lsl	r2, r3, #2
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     add	r2, r2, r0
     movs	r1, #224
     lsl	r1, r1, #8
@@ -86,7 +86,7 @@
     strh	r0, [r6, #0]
     lsl	r3, r3, #16
     lsr	r3, r3, #14
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     add	r3, r3, r0
     ldr	r1, =0x00001FFF
     mov	r2, ip

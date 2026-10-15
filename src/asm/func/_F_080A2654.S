@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     sub	sp, #24
-    ldr	r2, =0x03001820
+    ldr	r2, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r1, r2, r0
@@ -11,7 +11,7 @@
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #24
-    ldr	r5, =0x03001800
+    ldr	r5, =UnkRam_03001800
     cmp	r0, #0
     bne	.L_skip
     strh	r0, [r5, #0]

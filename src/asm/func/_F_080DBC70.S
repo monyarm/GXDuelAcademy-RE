@@ -1,7 +1,7 @@
 .file "_F_080DBC70.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #224
     lsl	r1, r1, #1
     add	r4, r0, r1

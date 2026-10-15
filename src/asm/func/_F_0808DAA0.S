@@ -7,7 +7,7 @@
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r9, r0
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -15,7 +15,7 @@
     neg	r0, r1
     orr	r0, r1
     lsr	r5, r0, #31
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #253
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -28,7 +28,7 @@
     bl	FastModulo
     lsl	r0, r0, #16
     lsr	r2, r0, #16
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrb	r1, [r0, #14]
     add	r3, r0, #0
     cmp	r1, #5
@@ -50,7 +50,7 @@
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =result_banner_palettes
     mov	r2, r9
     lsl	r4, r2, #2
@@ -59,7 +59,7 @@
     ldr	r1, [r1, #0]
     movs	r2, #192
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =result_banner_images
     add	r4, r4, r1
     ldr	r2, [r4, #0]
@@ -91,7 +91,7 @@
     orr	r0, r6
     mov	r2, r8
     orr	r2, r4
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     ldrh	r7, [r3, #6]
     lsl	r1, r7, #4
     add	r3, r7, #0
@@ -125,7 +125,7 @@
     movs	r6, #56
     movs	r5, #1
 .L_skip_4:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r1, [r0, #6]
     lsl	r0, r1, #18
     movs	r2, #212
@@ -151,7 +151,7 @@
     mov	r3, r9
     cmp	r3, #0
     beq	.L_skip_12
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r0, [r0, #6]
     lsr	r0, r0, #2
     cmp	r0, #8
@@ -162,7 +162,7 @@
     b	.L_skip_13
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r0, [r0, #6]
     lsr	r0, r0, #2
     cmp	r0, #8
@@ -170,7 +170,7 @@
     movs	r0, #23
     bl	F_080E6D88
 .L_skip_13:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r0, [r1, #6]
     add	r0, #1
     strh	r0, [r1, #6]
@@ -182,7 +182,7 @@
 .L_skip_14:
     movs	r0, #0
     strh	r0, [r1, #6]
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
     strb	r0, [r1, #14]
@@ -206,7 +206,7 @@
     orr	r4, r7
     mov	r2, r8
     orr	r2, r6
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r1, [r0, #6]
     lsr	r0, r1, #2
     cmp	r0, #4
@@ -245,7 +245,7 @@
     movs	r6, #128
     lsl	r6, r6, #2
 .L_loop_3:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r4, [r0, #6]
     lsr	r1, r4, #2
     movs	r0, #40
@@ -269,7 +269,7 @@
     cmp	r5, #1
     ble	.L_loop_3
 .L_skip_19:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r0, [r1, #6]
     add	r0, #1
     strh	r0, [r1, #6]
@@ -281,7 +281,7 @@
 .L_skip_20:
     movs	r0, #0
     strh	r0, [r1, #6]
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
     strb	r0, [r1, #14]
@@ -310,7 +310,7 @@
     add	r5, #1
     cmp	r5, #1
     ble	.L_loop_4
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r0, [r1, #6]
     add	r0, #1
     strh	r0, [r1, #6]
@@ -322,7 +322,7 @@
 .L_skip_21:
     movs	r0, #0
     strh	r0, [r1, #6]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r7, #253
     lsl	r7, r7, #6
     add	r0, r7, #0
@@ -330,7 +330,7 @@
     add	r1, #2
     movs	r0, #16
     strh	r0, [r1, #0]
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
     strb	r0, [r1, #14]
@@ -353,7 +353,7 @@
 .L_loop_5:
     add	r2, r7, #0
     orr	r2, r4
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r3, [r1, #6]
     lsl	r0, r3, #2
     add	r0, r0, r3
@@ -387,7 +387,7 @@
 .L_loop_6:
     add	r2, r7, #0
     orr	r2, r6
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r0, [r0, #6]
     lsl	r3, r0, #18
     movs	r0, #128
@@ -406,8 +406,8 @@
     cmp	r5, #0
     bge	.L_loop_6
 .L_skip_23:
-    ldr	r2, =0x04000052
-    ldr	r3, =0x02028160
+    ldr	r2, =REG_BLDALPHA
+    ldr	r3, =DuelFieldState
     ldrh	r7, [r3, #6]
     lsr	r1, r7, #1
     movs	r0, #16
@@ -428,7 +428,7 @@
     movs	r0, #0
     strh	r0, [r3, #6]
 .L_skip_8:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
     strb	r0, [r1, #14]

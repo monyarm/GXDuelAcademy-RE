@@ -1,10 +1,10 @@
 .file "_F_0809CBF4.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r6, =0x0600E000
+    ldr	r6, =VRAM + 0xE000
     movs	r7, #128
     lsl	r7, r7, #1
-    ldr	r5, =0x0600A000
+    ldr	r5, =VRAM + 0xA000
     ldr	r4, =clock_day_icons
     ldr	r0, =BaseMemoryAddr
     ldr	r1, =0x00003844

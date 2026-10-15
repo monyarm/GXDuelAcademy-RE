@@ -54,14 +54,14 @@
     bl	F_0805AEB0
     cmp	r0, #0
     bne	.L_skip_6
-    ldr	r0, =0x0946A520
+    ldr	r0, =str_there_is_no_card_that_can_be_the_target
     bl	AskQuestion
     movs	r0, #10
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r1, =0x094697E6
+    ldr	r1, =str_select_6_d_7_of_your_opponent_s_cards_in
     mov	r0, sp
     movs	r2, #1
     bl	F_080E1FF0
@@ -107,7 +107,7 @@
     ldrb	r1, [r7, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -135,7 +135,7 @@
     bne	.L_skip_8
     movs	r6, #0
     movs	r4, #0
-    ldr	r7, =0x02027860
+    ldr	r7, =TargetSelect
 .L_loop:
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31

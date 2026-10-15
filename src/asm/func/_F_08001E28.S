@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #230
     lsl	r1, r1, #1
     add	r0, r0, r1

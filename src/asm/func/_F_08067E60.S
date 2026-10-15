@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     sub	sp, #280
     add	r7, r0, #0
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     ldrb	r0, [r1, #11]
     add	r6, r1, #0
     cmp	r0, #12
@@ -206,7 +206,7 @@
     strb	r0, [r6, #10]
     bl	F_0806931E
 .L_skip_9:
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     ldr	r1, [r0, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
@@ -243,7 +243,7 @@
     bl	F_0806931E
     .ltorg
 .L_skip_12:
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     movs	r0, #1
     ldrb	r4, [r1, #0]
     and	r0, r4
@@ -364,7 +364,7 @@
     movs	r5, #1
     str	r5, [sp, #272]
 .L_skip_22:
-    ldr	r5, =0x02020C20
+    ldr	r5, =UnkRam_02020C20
     movs	r4, #1
     sub	r3, r4, r7
     lsl	r0, r3, #1
@@ -418,7 +418,7 @@
 .L_skip_25:
     ldr	r4, =card_number_to_id
     ldr	r3, =PlayerDuelData
-    ldr	r2, =0x02020C20
+    ldr	r2, =UnkRam_02020C20
     mov	r8, r2
     ldrh	r0, [r2, #2]
     lsl	r5, r0, #19
@@ -467,7 +467,7 @@
     sub	r0, r1, r7
     and	r0, r1
     lsl	r0, r0, #31
-    ldr	r4, =0x02020C20
+    ldr	r4, =UnkRam_02020C20
     ldrh	r5, [r4, #2]
     lsl	r1, r5, #19
     lsr	r2, r1, #24
@@ -492,7 +492,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_27:
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     mov	r4, sl
     add	r3, r4, r7
     lsl	r3, r3, #3
@@ -513,7 +513,7 @@
     movs	r1, #20
     bl	F_08059478
 .L_skip_4:
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     ldrb	r0, [r1, #11]
     add	r0, #1
     bl	F_0806928C
@@ -620,7 +620,7 @@
     cmp	r6, r0
     blt	.L_loop
 .L_skip_28:
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     ldrb	r0, [r1, #11]
     add	r0, #1
     bl	F_0806928C
@@ -724,7 +724,7 @@
     strb	r0, [r6, #10]
     bl	F_0806931E
 .L_skip_38:
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     ldrh	r0, [r0, #2]
     lsl	r1, r0, #19
     lsr	r1, r1, #24
@@ -916,7 +916,7 @@
 .L_skip_47:
     movs	r0, #1
     sub	r0, r0, r7
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     ldr	r1, [r1, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
@@ -925,7 +925,7 @@
 .L_skip_48:
     ldr	r3, =card_number_to_id
     ldr	r6, =PlayerDuelData
-    ldr	r5, =0x02020C20
+    ldr	r5, =UnkRam_02020C20
     ldr	r0, [r5, #0]
     lsl	r4, r0, #11
     lsr	r1, r4, #24
@@ -1005,7 +1005,7 @@
     ldr	r1, =card_number_to_id
     mov	sl, r1
     ldr	r5, =PlayerDuelData
-    ldr	r3, =0x02020C20
+    ldr	r3, =UnkRam_02020C20
     ldr	r2, [r3, #0]
     lsl	r2, r2, #11
     lsr	r1, r2, #24
@@ -1262,7 +1262,7 @@
 .L_skip_56:
     movs	r4, #1
     lsl	r0, r7, #31
-    ldr	r5, =0x02020C20
+    ldr	r5, =UnkRam_02020C20
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
     lsr	r2, r1, #24
@@ -1291,7 +1291,7 @@
 .L_skip_77:
     movs	r0, #1
     sub	r0, r0, r7
-    ldr	r4, =0x02020C20
+    ldr	r4, =UnkRam_02020C20
     lsl	r3, r0, #1
     add	r3, r3, r0
     lsl	r3, r3, #3
@@ -1311,7 +1311,7 @@
     movs	r1, #20
     bl	F_08059478
 .L_skip_31:
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     ldrb	r0, [r1, #11]
     add	r0, #1
     bl	F_0806928C
@@ -1319,7 +1319,7 @@
     .ltorg
 .L_case_4:
     bl	CleanupCardActions
-    ldr	r6, =0x02020C20
+    ldr	r6, =UnkRam_02020C20
     movs	r0, #1
     sub	r5, r0, r7
     lsl	r0, r5, #1
@@ -1399,7 +1399,7 @@
     movs	r2, #9
     bl	F_0806CB30
 .L_skip_78:
-    ldr	r6, =0x02020C20
+    ldr	r6, =UnkRam_02020C20
     lsl	r0, r7, #1
     add	r0, r0, r7
     lsl	r0, r0, #3
@@ -1480,7 +1480,7 @@
     bl	F_0806CB30
 .L_skip_79:
     bl	ProcessCardActions
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     ldrb	r0, [r1, #11]
     add	r0, #1
     b	F_0806928C
@@ -1488,7 +1488,7 @@
     cmp	r7, #0
     beq	.L_skip_80
     add	r4, sp, #16
-    ldr	r5, =0x0946A356
+    ldr	r5, =str_you_have_received_battle_damage_will_you
     movs	r0, #254
     lsl	r0, r0, #4
     bl	F_080DD72C
@@ -1505,7 +1505,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_80:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #130
     lsl	r2, r2, #2
     add	r1, r1, r2
@@ -1514,13 +1514,13 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_82
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r3, =0x00000816
     add	r0, r0, r3
     movs	r1, #1
     strh	r1, [r0, #0]
 .L_skip_81:
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     ldrb	r0, [r1, #11]
     add	r0, #1
     strb	r0, [r1, #11]
@@ -1537,7 +1537,7 @@
     lsr	r1, r1, #16
     add	r0, r4, #0
     bl	F_08026E60
-    ldr	r1, =0x02020630
+    ldr	r1, =UnkRam_02020630
     movs	r4, #179
     lsl	r4, r4, #3
     add	r1, r1, r4
@@ -1547,12 +1547,12 @@
     and	r0, r5
     strb	r0, [r1, #0]
 .L_skip_83:
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     ldrb	r0, [r1, #11]
     add	r0, #1
     b	F_0806928C
     .ltorg
-    ldr	r1, =0x02020630
+    ldr	r1, =UnkRam_02020630
     movs	r7, #179
     lsl	r7, r7, #3
     add	r0, r1, r7
@@ -1562,7 +1562,7 @@
     blt	.L_skip_84
     .hword 0xE371   @ b.n	0x806928e
 .L_skip_84:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x000005A2
     add	r1, r1, r2
     ldrh	r1, [r1, #0]
@@ -1574,7 +1574,7 @@
     strb	r0, [r6, #11]
     .hword 0xE366   @ b.n	0x806928e
     .ltorg
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r4, =0x00000816
     add	r0, r0, r4
     ldrh	r0, [r0, #0]
@@ -1653,7 +1653,7 @@
     cmp	r6, r0
     blt	.L_loop_6
 .L_skip_85:
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     movs	r0, #2
     b	F_0806928C
     .ltorg

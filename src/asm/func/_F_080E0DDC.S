@@ -13,7 +13,7 @@
     movs	r0, #0
     mov	r9, r0
     movs	r2, #0
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     ldr	r0, [r1, #8]
     lsl	r0, r0, #14
     lsr	r0, r0, #24
@@ -31,7 +31,7 @@
     str	r2, [sp, #8]
     cmp	r1, r0
     bge	.L_skip_2
-    ldr	r0, =0x02006190
+    ldr	r0, =TextState
     ldr	r0, [r0, #0]
     mov	r8, r0
     movs	r2, #255
@@ -78,7 +78,7 @@
     cmp	r1, #0
     bge	.L_loop
     ldr	r1, [sp, #12]
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldrh	r2, [r2, #8]
     lsl	r0, r2, #22
     lsr	r0, r0, #24
@@ -89,7 +89,7 @@
     lsl	r4, r4, #3
     add	sl, r4
     ldr	r2, [sp, #8]
-    ldr	r6, =0x02006190
+    ldr	r6, =TextState
     ldr	r0, [r6, #8]
     lsl	r0, r0, #14
     lsr	r0, r0, #24

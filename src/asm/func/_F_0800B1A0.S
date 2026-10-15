@@ -1,7 +1,7 @@
 .file "_F_0800B1A0.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r4, [r1, #8]
     lsr	r3, r4, #22
     movs	r0, #1
@@ -15,7 +15,7 @@
     cmp	r2, #0
     bne	.L_skip_2
 .L_skip:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r1, r0, #0
     add	r1, #144
     movs	r2, #0
@@ -27,7 +27,7 @@
 .L_skip_2:
     cmp	r3, #0
     beq	.L_skip_4
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     add	r1, #144
     ldr	r0, [r1, #0]
     orr	r0, r2
@@ -35,14 +35,14 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     add	r1, #144
     ldr	r0, [r1, #0]
     and	r0, r6
     and	r0, r4
 .L_skip_5:
     str	r0, [r1, #0]
-    ldr	r4, =0x020281C4
+    ldr	r4, =DuelFieldState + 0x64
     add	r0, r4, #0
     movs	r1, #22
     bl	FastClearMemory
@@ -51,7 +51,7 @@
     strb	r0, [r4, #0]
     movs	r4, #0
 .L_loop:
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     add	r2, r3, #0
     add	r2, #144
     movs	r1, #1
@@ -173,7 +173,7 @@
     strb	r0, [r2, #0]
 .L_skip_8:
     add	r4, #1
-    ldr	r7, =0x02019F00
+    ldr	r7, =DuelState
     cmp	r4, #10
     bgt	.L_skip_3
     b	.L_loop

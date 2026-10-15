@@ -10,7 +10,7 @@ F_080F1A50:
     movs	r1, #16
 F_080F1A54:
     sub	r4, r1, r0
-    ldr	r2, =0x03000E0C
+    ldr	r2, =UnkRam_03000E0C
     movs	r6, #128
     movs	r3, #7
 .L_loop:

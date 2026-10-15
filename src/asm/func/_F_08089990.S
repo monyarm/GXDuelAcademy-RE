@@ -9,7 +9,7 @@
     mov r5, #0
     ldr r0, =font_desc_height
     mov TABLE_BASE, r0
-    ldr r0, =0x02006190
+    ldr r0, =TextState
     ldrb r4, [r0, #8]
     lsl r6, r4, #31
 .L_Loop:

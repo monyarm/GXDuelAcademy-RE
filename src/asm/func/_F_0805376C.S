@@ -26,7 +26,7 @@
     beq	.L_skip_6
     b	.L_skip_4
 .L_skip_3:
-    ldr	r0, =0x094695A2
+    ldr	r0, =str_select_equip_card_to_switch
     bl	AskQuestion
     movs	r0, #16
     neg	r0, r0
@@ -62,7 +62,7 @@
     bl	F_080E6D88
     b	.L_skip_8
 .L_skip_5:
-    ldr	r4, =0x094695C0
+    ldr	r4, =str_select_monster_to_switch_5_s_7_to
     ldrb	r0, [r5, #9]
     movs	r1, #0
     bl	F_0800E874

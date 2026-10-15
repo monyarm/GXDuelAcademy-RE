@@ -3,14 +3,14 @@
     push	{r4, lr}
     add	r4, r1, #0
     lsl	r0, r0, #5
-    ldr	r1, =0x06010000
+    ldr	r1, =OBJ_VRAM
     add	r0, r0, r1
     ldr	r1, =ui_pda_mail_icon
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74
     lsl	r4, r4, #5
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     add	r4, r4, r0
     ldr	r1, =ui_pda_mail_icon_pal
     add	r0, r4, #0

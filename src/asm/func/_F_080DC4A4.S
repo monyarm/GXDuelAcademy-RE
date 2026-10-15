@@ -1,6 +1,6 @@
 .file "_F_080DC4A4.S"
 .thumb
-    ldr	r0, =0x04000028
+    ldr	r0, =REG_BG2X
     movs	r1, #0
     str	r1, [r0, #0]
     add	r0, #4
@@ -28,7 +28,7 @@
     strh	r1, [r0, #0]
     add	r0, #2
     strh	r2, [r0, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #4
     strh	r0, [r1, #0]
     bx	lr

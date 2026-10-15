@@ -5,17 +5,17 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #0]
-    ldr	r2, =0x03001800
-    ldr	r3, =0x0202B0D0
+    ldr	r2, =UnkRam_03001800
+    ldr	r3, =ScreenWork + 0x10
     movs	r1, #0
     bl	F_08003B5C
     movs	r1, #128
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r0, =0x000001F3
     add	r0, r0, r1
     mov	ip, r0

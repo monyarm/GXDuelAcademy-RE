@@ -29,7 +29,7 @@
     bge	.L_skip
     mov	r9, r2
 .L_loop_2:
-    ldr	r2, =0x0202757C
+    ldr	r2, =UnkRam_0202757C
     add	r0, r5, r2
     ldrb	r3, [r0, #0]
     movs	r0, #127

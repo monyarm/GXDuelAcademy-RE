@@ -1,7 +1,7 @@
 .file "_F_080DB540.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r5, =0x02019E60
+    ldr	r5, =UnkRam_02019E60
     ldrb	r0, [r5, #3]
     cmp	r0, #1
     beq	.L_skip
@@ -130,7 +130,7 @@
     ldrb	r0, [r5, #4]
     cmp	r0, #95
     bls	.L_skip_7
-    ldr	r1, =0x04000044
+    ldr	r1, =REG_WIN0V
     ldr	r2, =0x00003969
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -166,7 +166,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x02019EB8
+    ldr	r0, =UnkRam_02019EB8
     ldr	r1, =0x00080054
     movs	r2, #0
     movs	r3, #0

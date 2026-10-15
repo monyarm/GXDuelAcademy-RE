@@ -14,7 +14,7 @@
     beq	.L_skip
     cmp	r0, #1
     beq	.L_skip_2
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r0, [r0, #36]
     lsl	r0, r0, #13
     lsr	r2, r0, #24
@@ -39,7 +39,7 @@
 .L_skip:
     cmp	r3, #0
     beq	.L_skip_7
-    ldr	r0, =0x097D63AC
+    ldr	r0, =table_17D621C + 0x190
     bl	Adds4RegistersInStackAndReturns
     bl	JustReturnsToo
     add	r0, r4, #0
@@ -47,7 +47,7 @@
     bl	F_08072ECC
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r0, [r0, #36]
     lsl	r0, r0, #13
     lsr	r0, r0, #24
@@ -80,15 +80,15 @@
     b	.L_skip_4
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x0946A572
+    ldr	r0, =str_select_monster_in_the_list_to_play_from
     b	.L_skip_12
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x0946A5AA
+    ldr	r0, =str_select_monster_in_the_list_to_set_from_t
     b	.L_skip_12
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x0946A5E0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su
 .L_skip_12:
     bl	AskQuestion
     ldr	r0, =PlayerDuelData

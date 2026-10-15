@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #12
-    ldr	r6, =0x03001860
+    ldr	r6, =UnkRam_03001860
     movs	r0, #0
     str	r0, [sp, #8]
     movs	r3, #0
@@ -54,7 +54,7 @@
     orr	r1, r2
     strb	r1, [r0, #9]
     ldr	r1, [r4, #0]
-    ldr	r0, =0x097D7178
+    ldr	r0, =L_08017D7100 + 0x78
     ldrh	r0, [r0, #12]
     strh	r0, [r1, #10]
     ldr	r1, [r4, #0]

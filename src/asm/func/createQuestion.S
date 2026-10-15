@@ -5,15 +5,15 @@ CreateQuestion:
     add	r1, r0, #0
     cmp	r1, #0
     beq	.L_skip
-    ldr	r0, =0x020278D1
+    ldr	r0, =UnkRam_020278D1
     bl	F_080E1E08
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     strb	r1, [r0, #1]
 .L_skip_2:
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     ldr	r2, =0x00000201
     add	r0, r1, r2
     movs	r2, #0

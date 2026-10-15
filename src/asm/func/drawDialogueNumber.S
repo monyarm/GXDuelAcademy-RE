@@ -2,7 +2,7 @@
 .thumb
 DrawDialogueNumber:
     push	{r4, r5, r6, lr}
-    ldr	r4, =0x020214E0
+    ldr	r4, =UnkRam_020214E0
     ldr	r3, =0x0000090C
     add	r5, r4, r3
     ldrb	r6, [r5, #0]

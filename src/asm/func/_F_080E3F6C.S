@@ -14,7 +14,7 @@
     movs	r1, #64
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x050003E0
+    ldr	r0, =OBJ_PLTT + 0x1E0
     add	r1, r3, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -27,7 +27,7 @@
     str	r0, [r6, #4]
     ldrh	r1, [r6, #8]
     lsl	r0, r1, #5
-    ldr	r4, =0x06010000
+    ldr	r4, =OBJ_VRAM
     add	r3, r0, r4
     mov	r8, r1
     movs	r7, #0
@@ -68,7 +68,7 @@
     strh	r0, [r6, #12]
     add	r0, r6, #0
     bl	F_080E401C
-    ldr	r0, =0x097D76D8
+    ldr	r0, =str_objanime_loadano_use_d_d_n
     ldrh	r1, [r6, #8]
     mov	r2, r8
     bl	Adds4RegistersInStackAndReturns

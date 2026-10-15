@@ -5,7 +5,7 @@
     movs	r0, #16
     movs	r1, #4
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r2, #8]
@@ -20,7 +20,7 @@
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r0, =0x097F471C
+    ldr	r0, =debug_categories_table
     lsl	r4, r4, #2
     add	r4, r4, r0
     ldr	r3, [r4, #0]
@@ -28,7 +28,7 @@
     movs	r1, #0
     movs	r2, #7
     bl	F_080E03B8
-    ldr	r0, =0x06013200
+    ldr	r0, =OBJ_VRAM + 0x3200
     movs	r1, #0
     bl	F_080E0EA4
     pop	{r4}

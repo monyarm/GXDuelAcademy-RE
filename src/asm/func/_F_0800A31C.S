@@ -1,6 +1,6 @@
 .file "_F_0800A31C.S"
 .thumb
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     movs	r1, #0
     strb	r1, [r0, #14]
     strb	r1, [r0, #15]

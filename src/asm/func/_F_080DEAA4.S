@@ -12,7 +12,7 @@
     lsr	r3, r0, #16
     lsl	r1, r1, #16
     ldr	r2, =font_desc_height
-    ldr	r7, =0x02006190
+    ldr	r7, =TextState
     ldrb	r0, [r7, #8]
     lsl	r4, r0, #30
     lsr	r0, r4, #31
@@ -58,7 +58,7 @@
     mul	r0, r2
     add	r0, r3, r0
     lsl	r0, r0, #5
-    ldr	r7, =0x06004000
+    ldr	r7, =VRAM + 0x4000
     add	r0, r0, r7
     mov	r2, r9
     lsl	r1, r2, #3
@@ -89,7 +89,7 @@
     add	r5, #1
     cmp	r5, #7
     ble	.L_skip_3
-    ldr	r0, =0x02006190
+    ldr	r0, =TextState
     ldrh	r0, [r0, #8]
     lsl	r0, r0, #22
     lsr	r0, r0, #24
@@ -98,7 +98,7 @@
     add	r0, r1, #0
     add	r0, sl
     lsl	r0, r0, #5
-    ldr	r2, =0x06004000
+    ldr	r2, =VRAM + 0x4000
     add	r4, r0, r2
     movs	r5, #0
     b	.L_skip_4

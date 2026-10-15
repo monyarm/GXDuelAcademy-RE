@@ -7,7 +7,7 @@
     movs	r0, #1
 .L_skip:
     add	r1, r0, #0
-    ldr	r4, =0x03001820
+    ldr	r4, =RoomState
     ldr	r0, =BaseMemoryAddr
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -27,7 +27,7 @@
     ldrsh	r0, [r4, r3]
     lsl	r0, r0, #4
     bl	BiosDiv
-    ldr	r2, =0x04000052
+    ldr	r2, =REG_BLDALPHA
     movs	r1, #16
     sub	r1, r1, r0
     lsl	r1, r1, #24

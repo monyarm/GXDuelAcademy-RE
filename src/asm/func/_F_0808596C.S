@@ -10,7 +10,7 @@
     movs	r0, #10
     mov	r9, r0
     movs	r6, #0
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r2, r1
     ldr	r0, [r0, #0]
@@ -60,7 +60,7 @@
     lsl	r0, r0, #12
     lsr	r6, r0, #24
 .L_skip_4:
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r7, [r0, #8]
     ldr	r2, =0x00000FFF
     and	r2, r7
@@ -73,7 +73,7 @@
     bne	.L_skip_7
     movs	r5, #1
 .L_skip_7:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r4, =0x00001818
     add	r1, r1, r4
     movs	r0, #62
@@ -99,7 +99,7 @@
     strb	r0, [r1, #0]
     cmp	r2, #7
     bne	.L_skip_10
-    ldr	r5, =0x0946D6AA
+    ldr	r5, =str_select_card_order
     b	.L_skip_11
     .ltorg
 .L_skip_10:
@@ -114,7 +114,7 @@
     cmp	r1, r0
     bne	.L_skip_13
 .L_skip_12:
-    ldr	r5, =0x0946D722
+    ldr	r5, =str_select
     b	.L_skip_11
     .ltorg
 .L_skip_13:
@@ -142,7 +142,7 @@
     .word .L_case_6
 .L_case_3:
     add	r4, sp, #4
-    ldr	r5, =0x0946D6BC
+    ldr	r5, =str_6_d_7_more_fusion_material_required
     ldr	r0, [r3, #0]
     lsl	r2, r0, #11
     ldrh	r3, [r3, #0]
@@ -165,9 +165,9 @@
     movs	r3, #1
     bl	F_080E2048
     add	r5, sp, #132
-    ldr	r6, =0x0946D6BC
+    ldr	r6, =str_6_d_7_more_fusion_material_required
 .L_loop_2:
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldr	r0, [r1, #0]
     lsl	r2, r0, #11
     ldrh	r1, [r1, #0]
@@ -183,7 +183,7 @@
     .ltorg
 .L_case_2:
     add	r4, sp, #4
-    ldr	r5, =0x0946D6E2
+    ldr	r5, =str_6_d_7_more_stars_required
     ldr	r0, [r3, #0]
     lsl	r2, r0, #11
     ldrh	r3, [r3, #0]
@@ -205,13 +205,13 @@
     movs	r3, #1
     bl	F_080E2048
     add	r5, sp, #132
-    ldr	r6, =0x0946D6E2
+    ldr	r6, =str_6_d_7_more_stars_required
     b	.L_loop_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     add	r4, sp, #4
-    ldr	r5, =0x0946D6FE
+    ldr	r5, =str_remove_6_d_7_more
     ldr	r0, [r3, #0]
     lsl	r2, r0, #11
     ldrh	r3, [r3, #0]
@@ -233,13 +233,13 @@
     movs	r3, #1
     bl	F_080E2048
     add	r5, sp, #132
-    ldr	r6, =0x0946D6FE
+    ldr	r6, =str_remove_6_d_7_more
     b	.L_loop_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     add	r4, sp, #4
-    ldr	r5, =0x0946D712
+    ldr	r5, =str_add_6_d_7_more
     ldr	r0, [r3, #0]
     lsl	r2, r0, #11
     ldrh	r3, [r3, #0]
@@ -261,7 +261,7 @@
     movs	r3, #1
     bl	F_080E2048
     add	r5, sp, #132
-    ldr	r6, =0x0946D712
+    ldr	r6, =str_add_6_d_7_more
     b	.L_loop_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -276,7 +276,7 @@
 .L_loop_3:
     beq	.L_skip_28
     add	r4, sp, #4
-    ldr	r5, =0x0946D62E
+    ldr	r5, =str_you_can_still_select_6_d_7_cards
     lsl	r2, r2, #11
     ldrh	r3, [r3, #0]
     lsl	r3, r3, #21
@@ -297,7 +297,7 @@
     movs	r3, #1
     bl	F_080E2048
     add	r5, sp, #132
-    ldr	r6, =0x0946D62E
+    ldr	r6, =str_you_can_still_select_6_d_7_cards
 .L_loop_4:
     b	.L_loop_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -311,7 +311,7 @@
     cmp	r0, r1
     bne	.L_skip_33
 .L_skip_28:
-    ldr	r5, =0x0946D5CC
+    ldr	r5, =str_select_card
 .L_skip_11:
     add	r0, sp, #4
     add	r1, r5, #0
@@ -324,7 +324,7 @@
     .ltorg
 .L_skip_33:
     add	r4, sp, #4
-    ldr	r5, =0x0946D5D8
+    ldr	r5, =str_select_remaining_6_d_7_cards
     lsl	r2, r2, #11
     ldrh	r3, [r3, #0]
     lsl	r3, r3, #21
@@ -347,9 +347,9 @@
     movs	r3, #1
     bl	F_080E2048
     add	r5, sp, #132
-    ldr	r6, =0x0946D5D8
+    ldr	r6, =str_select_remaining_6_d_7_cards
 .L_skip_32:
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldr	r0, [r1, #0]
     lsl	r2, r0, #11
     ldrh	r1, [r1, #0]
@@ -392,7 +392,7 @@
     lsr	r0, r0, #16
     mov	r8, r0
 .L_skip_34:
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -416,10 +416,10 @@
     mov	r2, r8
     add	r3, sp, #4
     bl	F_080E03B8
-    ldr	r0, =0x060080C0
+    ldr	r0, =VRAM + 0x80C0
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r1, =0x0200AAA0
+    ldr	r1, =CardListScreen + 0x800
     movs	r2, #6
     movs	r0, #28
 .L_loop_5:
@@ -439,7 +439,7 @@
     cmp	r0, #0
     bge	.L_loop_6
     bl	F_08088D88
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r4, #242
     lsl	r4, r4, #1
     add	r1, r0, r4

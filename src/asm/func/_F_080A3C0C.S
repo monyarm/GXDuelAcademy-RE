@@ -34,7 +34,7 @@
     beq	.L_skip_6
     add	r0, r2, #0
     bl	F_0809FEE8
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     str	r0, [r1, #12]
     movs	r0, #170
     lsl	r0, r0, #1
@@ -64,7 +64,7 @@
     lsr	r4, r0, #3
     cmp	r4, #6
     bhi	.L_skip_10
-    ldr	r0, =0x03002EC0
+    ldr	r0, =UnkRam_03002EC0
     strh	r4, [r0, #36]
     movs	r0, #1
     movs	r1, #1
@@ -81,7 +81,7 @@
     bl	BiosMod
     add	r4, r0, #0
 .L_skip_11:
-    ldr	r0, =0x03002EC0
+    ldr	r0, =UnkRam_03002EC0
     strh	r4, [r0, #36]
     ldr	r0, =BaseMemoryAddr
     ldr	r2, =0x00005B06
@@ -91,7 +91,7 @@
     b	.L_skip_9
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x03002EC0
+    ldr	r0, =UnkRam_03002EC0
     ldr	r1, =BaseMemoryAddr
     ldr	r2, =0x00005B06
     add	r1, r1, r2

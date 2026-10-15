@@ -60,7 +60,7 @@
     lsr	r0, r0, #25
     cmp	r0, r1
     blt	.L_skip_7
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     strh	r2, [r0, #0]
@@ -68,7 +68,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     movs	r1, #0
@@ -76,7 +76,7 @@
     b	.L_skip_8
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x09469D78
+    ldr	r0, =str_will_you_draw_a_card
     bl	AskYesOrNoQuestion
 .L_skip_8:
     movs	r0, #127
@@ -84,7 +84,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r4, =0x00000816
     add	r0, r0, r4
     ldrh	r0, [r0, #0]

@@ -1,7 +1,7 @@
 .file "_F_080E7A70.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #250
     lsl	r2, r2, #1
     add	r0, r1, r2
@@ -28,7 +28,7 @@
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r5, =0x06004400
+    ldr	r5, =VRAM + 0x4400
     movs	r1, #160
     lsl	r1, r1, #7
     add	r0, r5, #0
@@ -36,7 +36,7 @@
     movs	r0, #32
     movs	r1, #20
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
     ldrb	r4, [r2, #8]
@@ -51,7 +51,7 @@
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r4, =0x097D7994
+    ldr	r4, =str_item_8
     movs	r0, #33
     movs	r1, #9
     movs	r2, #1
@@ -62,7 +62,7 @@
     movs	r2, #5
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r3, =0x097D7A30
+    ldr	r3, =str_item_2
     movs	r0, #16
     movs	r1, #32
     movs	r2, #7
@@ -70,10 +70,10 @@
     add	r0, r5, #0
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r0, =0x0200A200
+    ldr	r0, =UnkRam_0200A200
     ldrh	r0, [r0, #4]
     bl	F_080E79C0
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #250
     lsl	r0, r0, #1
     add	r2, r2, r0
@@ -131,7 +131,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r1, =0x0200A200
+    ldr	r1, =UnkRam_0200A200
     ldrh	r0, [r1, #4]
     cmp	r0, #69
     bhi	.L_skip_5
@@ -140,7 +140,7 @@
     ldrh	r0, [r1, #4]
     bl	F_080E79C0
 .L_skip_5:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -149,7 +149,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r1, =0x0200A200
+    ldr	r1, =UnkRam_0200A200
     ldrh	r0, [r1, #4]
     cmp	r0, #0
     beq	.L_skip_6
@@ -158,7 +158,7 @@
     ldrh	r0, [r1, #4]
     bl	F_080E79C0
 .L_skip_6:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -167,7 +167,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r0, =0x0200A200
+    ldr	r0, =UnkRam_0200A200
     ldrh	r1, [r0, #4]
     add	r6, r0, #0
     cmp	r1, #60
@@ -183,7 +183,7 @@
     ldrh	r0, [r6, #4]
     bl	F_080E79C0
 .L_skip_7:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r4, #164
     lsl	r4, r4, #1
     add	r1, r1, r4
@@ -192,7 +192,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r0, =0x0200A200
+    ldr	r0, =UnkRam_0200A200
     ldrh	r1, [r0, #4]
     add	r6, r0, #0
     cmp	r1, #10
@@ -208,7 +208,7 @@
     ldrh	r0, [r6, #4]
     bl	F_080E79C0
 .L_skip_10:
-    ldr	r4, =0x03000040
+    ldr	r4, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r4, r0
@@ -238,7 +238,7 @@
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r4, #250
     lsl	r4, r4, #1
     add	r2, r2, r4
@@ -256,7 +256,7 @@
     .ltorg
 .L_case_4:
     .hword 0x490E
-    ldr	r4, =0x0200A200
+    ldr	r4, =UnkRam_0200A200
     ldrh	r2, [r4, #4]
     lsl	r0, r2, #7
     add	r0, r0, r2
@@ -267,7 +267,7 @@
     bl	F_08006DD8
     ldrh	r0, [r4, #4]
     bl	F_080E75A8
-    ldr	r3, =0x03000040
+    ldr	r3, =SysState
     movs	r4, #130
     lsl	r4, r4, #2
     add	r2, r3, r4
@@ -366,7 +366,7 @@
 .L_skip_19:
     movs	r0, #120
     movs	r1, #50
-    ldr	r2, =0x097D7A44
+    ldr	r2, =table_17D7A44
     bl	F_080E7998
     ldr	r0, =0x00300088
     add	r1, r7, #0
@@ -426,7 +426,7 @@
     add	r6, #1
     cmp	r6, #5
     ble	.L_loop_2
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r4, #164
     lsl	r4, r4, #1
     add	r1, r2, r4
@@ -434,7 +434,7 @@
     ldrh	r1, [r1, #0]
     and	r0, r1
     add	r4, r2, #0
-    ldr	r6, =0x0200A200
+    ldr	r6, =UnkRam_0200A200
     cmp	r0, #0
     beq	.L_skip_23
     ldrb	r2, [r6, #0]
@@ -586,7 +586,7 @@
     sub	r1, #1
     strh	r1, [r0, #0]
 .L_skip_38:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -687,7 +687,7 @@
     sub	r1, #1
     strh	r1, [r0, #0]
 .L_skip_45:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -721,7 +721,7 @@
     strh	r7, [r0, #0]
     b	.L_skip_26
 .L_skip_31:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r4, #164
     lsl	r4, r4, #1
     add	r1, r1, r4
@@ -738,7 +738,7 @@
     ldrh	r0, [r3, #2]
     bl	F_080E75E0
 .L_skip_46:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -747,7 +747,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_26
-    ldr	r1, =0x0200A200
+    ldr	r1, =UnkRam_0200A200
     ldrh	r0, [r1, #2]
     cmp	r0, #34
     bhi	.L_skip_26
@@ -758,7 +758,7 @@
     b	.L_skip_26
     .ltorg
 .L_skip_34:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r4, #164
     lsl	r4, r4, #1
     add	r1, r1, r4
@@ -787,7 +787,7 @@
     ldrh	r0, [r0, #0]
     bl	F_080E7640
 .L_skip_47:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -796,7 +796,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_26
-    ldr	r4, =0x0200A200
+    ldr	r4, =UnkRam_0200A200
     ldrb	r1, [r4, #0]
     lsl	r2, r1, #29
     lsr	r0, r2, #28
@@ -819,7 +819,7 @@
     ldrh	r0, [r0, #0]
     bl	F_080E7640
 .L_skip_26:
-    ldr	r4, =0x03000040
+    ldr	r4, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r0, r4, r2
@@ -828,7 +828,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_48
-    ldr	r1, =0x0200A200
+    ldr	r1, =UnkRam_0200A200
     movs	r0, #7
     ldrb	r1, [r1, #0]
     and	r0, r1

@@ -12,7 +12,7 @@
     mov	r8, r0
     movs	r2, #0
     mov	sl, r2
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r4, r1, r0
@@ -28,7 +28,7 @@
     orr	r0, r2
     strb	r0, [r4, #0]
     movs	r5, #0
-    ldr	r4, =0x03002EF0
+    ldr	r4, =UnkRam_03002EF0
 .L_loop:
     movs	r0, #172
     mul	r0, r5
@@ -51,14 +51,14 @@
     b	.L_return
     .ltorg
 .L_skip_3:
-    ldr	r1, =0x04000052
+    ldr	r1, =REG_BLDALPHA
     movs	r0, #16
     strh	r0, [r1, #0]
     sub	r1, #2
     ldr	r2, =0x0000104F
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r0, #20
     strh	r0, [r1, #18]
     movs	r0, #0
@@ -77,7 +77,7 @@
     movs	r1, #20
     bl	BiosDiv
     add	r5, r0, #0
-    ldr	r2, =0x04000052
+    ldr	r2, =REG_BLDALPHA
     lsl	r1, r5, #24
     lsr	r1, r1, #24
     movs	r0, #16
@@ -90,15 +90,15 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r1, =0x04000052
+    ldr	r1, =REG_BLDALPHA
     movs	r2, #128
     lsl	r2, r2, #5
     add	r0, r2, #0
     strh	r0, [r1, #0]
 .L_skip_5:
     movs	r5, #0
-    ldr	r7, =0x03002EF0
-    ldr	r1, =0x097D6F8C
+    ldr	r7, =UnkRam_03002EF0
+    ldr	r1, =table_17D6F8C
     movs	r0, #220
     lsl	r0, r0, #1
     add	r6, r7, r0
@@ -129,13 +129,13 @@
     add	r5, #1
     cmp	r5, #1
     bls	.L_loop_2
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     movs	r2, #18
     ldrsh	r1, [r0, r2]
     cmp	r1, #0
     bne	.L_skip_7
     movs	r5, #0
-    ldr	r4, =0x03002EF0
+    ldr	r4, =UnkRam_03002EF0
 .L_loop_3:
     movs	r0, #172
     mul	r0, r5
@@ -159,7 +159,7 @@
     neg	r0, r0
     cmp	r1, r0
     bne	.L_skip_9
-    ldr	r1, =0x04000052
+    ldr	r1, =REG_BLDALPHA
     ldr	r2, =0x00001010
     add	r0, r2, #0
     strh	r0, [r1, #0]

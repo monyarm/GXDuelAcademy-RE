@@ -6,7 +6,7 @@
 F_080F1C76:
     add	r1, r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0x03001054
+    ldr	r0, =UnkRam_03001054
     add	r3, r1, r0
     ldr	r0, [r3, #0]
     cmp	r0, #0
@@ -22,8 +22,8 @@ F_080F1C76:
     strb	r4, [r3, #17]
     strb	r4, [r3, #9]
 .L_skip_2:
-    ldr	r1, =0x085EF50C
-    ldr	r0, =0x03000B48
+    ldr	r1, =sound_rate_scale
+    ldr	r0, =SoundDriver
     ldr	r2, =0x0000038A
     add	r0, r0, r2
     ldrb	r0, [r0, #0]

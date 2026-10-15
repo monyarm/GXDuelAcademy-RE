@@ -1,7 +1,7 @@
 .file "_F_0800B374.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrh	r0, [r4, #8]
     bl	F_08090644
     cmp	r0, #0

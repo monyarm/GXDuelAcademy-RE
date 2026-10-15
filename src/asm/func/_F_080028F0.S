@@ -13,7 +13,7 @@
     mov	r9, r0
     movs	r1, #1
     mov	r8, r1
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     movs	r7, #2
     ldrb	r1, [r4, #8]
     orr	r1, r7
@@ -29,7 +29,7 @@
     add	r0, r0, r2
     ldr	r0, [r0, #0]
     str	r0, [r4, #4]
-    ldr	r5, =0x080000AE
+    ldr	r5, =rom_game_code + 0x2
     ldrh	r1, [r5, #0]
     lsr	r0, r1, #8
     cmp	r0, #74

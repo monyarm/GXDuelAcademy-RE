@@ -64,17 +64,17 @@
     b	.L_skip_7
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x094693C6
+    ldr	r0, =str_select_1_of_your_monsters_to_remove
     bl	AskQuestion
     b	.L_skip_7
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x094693A0
+    ldr	r0, =str_select_1_of_your_monsters_to_recover
     bl	AskQuestion
     b	.L_skip_7
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x0946911A
+    ldr	r0, =str_select_monster_to_destroy
     bl	AskQuestion
 .L_skip_7:
     ldr	r2, =EffectContext

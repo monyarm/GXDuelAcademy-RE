@@ -1,7 +1,7 @@
 .file "_F_080BF3F8.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     add	r7, r4, #0
     add	r7, #40
     movs	r0, #1
@@ -9,7 +9,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -23,7 +23,7 @@
     beq	.L_skip_2
     bl	F_080BF094
 .L_skip_2:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r3, #164
     lsl	r3, r3, #1
     add	r1, r1, r3
@@ -32,7 +32,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r0, [r1, #44]
     add	r0, #16
     ldrh	r1, [r1, #42]
@@ -40,7 +40,7 @@
     bge	.L_skip_3
     bl	F_080BF0D4
 .L_skip_3:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -50,7 +50,7 @@
     cmp	r0, #0
     beq	.L_skip_4
     bl	F_080BE980
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     add	r1, #40
     movs	r0, #2
     neg	r0, r0
@@ -64,7 +64,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #165
     lsl	r3, r3, #1
     add	r1, r0, r3
@@ -161,7 +161,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_6:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #165
     lsl	r2, r2, #1
     add	r1, r0, r2
@@ -171,7 +171,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_9
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldr	r0, [r4, #24]
     movs	r1, #4
     bl	F_080BE3A8
@@ -258,7 +258,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_9:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -267,7 +267,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     ldr	r0, [r5, #24]
     movs	r1, #0
     bl	F_080BE3A8
@@ -307,7 +307,7 @@
     movs	r0, #3
     bl	F_080E6D88
 .L_skip_12:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -316,7 +316,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_15
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     ldr	r0, [r5, #24]
     movs	r1, #1
     bl	F_080BE3A8
@@ -355,7 +355,7 @@
     movs	r0, #3
     bl	F_080E6D88
 .L_skip_15:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -364,7 +364,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_18
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     ldr	r0, [r5, #24]
     movs	r1, #2
     bl	F_080BE3A8
@@ -403,7 +403,7 @@
     movs	r0, #3
     bl	F_080E6D88
 .L_skip_18:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -412,7 +412,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_21
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     ldr	r0, [r5, #24]
     movs	r1, #3
     bl	F_080BE3A8
@@ -451,7 +451,7 @@
     movs	r0, #3
     bl	F_080E6D88
 .L_skip_21:
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     add	r4, r1, #0
     add	r4, #40
     ldrb	r2, [r4, #0]
@@ -463,7 +463,7 @@
     bl	F_080BEC70
 .L_skip_24:
     bl	F_080BE888
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #164
     lsl	r3, r3, #1
     add	r0, r0, r3

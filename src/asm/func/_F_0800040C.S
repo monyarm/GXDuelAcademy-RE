@@ -5,7 +5,7 @@
     mov	r6, r8
     push	{r6, r7}
     add	r1, r0, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #236
     lsl	r2, r2, #1
     add	r0, r0, r2
@@ -45,7 +45,7 @@
     lsl	r0, r3, #26
     lsr	r4, r0, #23
 .L_skip_3:
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -65,7 +65,7 @@
     movs	r0, #3
     mov	r8, r0
 .L_skip_5:
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r1, #1
     ldrb	r0, [r2, #16]
     orr	r0, r1
@@ -142,7 +142,7 @@
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #30
     lsr	r0, r0, #29
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     movs	r0, #12
@@ -164,7 +164,7 @@
     ldrh	r3, [r5, #0]
     lsr	r0, r3, #2
     lsl	r0, r0, #5
-    ldr	r1, =0x06010080
+    ldr	r1, =OBJ_VRAM + 0x80
     add	r0, r0, r1
     movs	r1, #0
     bl	F_080E0FC8
@@ -182,7 +182,7 @@
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #30
     lsr	r0, r0, #29
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     movs	r0, #12
@@ -205,7 +205,7 @@
     ldrh	r5, [r5, #0]
     lsr	r0, r5, #2
     lsl	r0, r0, #5
-    ldr	r2, =0x06010040
+    ldr	r2, =OBJ_VRAM + 0x40
     add	r0, r0, r2
     add	r1, r3, #0
     movs	r2, #2

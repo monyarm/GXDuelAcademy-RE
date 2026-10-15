@@ -12,7 +12,7 @@ ShowPdaScreen:
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     mov	r8, r0
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -26,7 +26,7 @@ ShowPdaScreen:
     movs	r1, #20
     bl	F_080DEE70
     movs	r7, #4
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -60,7 +60,7 @@ ShowPdaScreen:
     bl	F_080C4898
     add	r7, #18
     ldr	r2, =0x00002008
-    ldr	r0, =0x0946D60C
+    ldr	r0, =str_name
     mov	sl, r0
     movs	r0, #16
     add	r1, r7, #0
@@ -72,7 +72,7 @@ ShowPdaScreen:
     mov	r3, sl
     bl	F_080E03B8
     ldr	r2, =0x00002007
-    ldr	r1, =0x02004CC8
+    ldr	r1, =UnkRam_02004CC8
     mov	r9, r1
     movs	r0, #60
     add	r1, r7, #0
@@ -84,7 +84,7 @@ ShowPdaScreen:
     mov	r3, r9
     bl	F_080E03B8
     add	r7, #18
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     movs	r0, #3
     neg	r0, r0
     ldrb	r2, [r4, #8]
@@ -129,7 +129,7 @@ ShowPdaScreen:
     bl	F_080DE72C
     cmp	r0, #115
     ble	.L_skip_6
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #3
     neg	r0, r0
     ldrb	r2, [r1, #8]
@@ -161,7 +161,7 @@ ShowPdaScreen:
     bl	F_080C4898
 .L_skip_7:
     add	r7, #18
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     movs	r0, #3
     neg	r0, r0
     ldrb	r1, [r4, #8]
@@ -169,7 +169,7 @@ ShowPdaScreen:
     strb	r0, [r4, #8]
     lsl	r2, r7, #16
     lsr	r2, r2, #16
-    ldr	r3, =0x0946C93A
+    ldr	r3, =str_duel_points
     movs	r0, #8
     str	r0, [sp, #0]
     movs	r0, #7
@@ -177,7 +177,7 @@ ShowPdaScreen:
     movs	r0, #1
     movs	r1, #60
     bl	F_080C4898
-    ldr	r0, =0x060083C0
+    ldr	r0, =VRAM + 0x83C0
     movs	r1, #0
     bl	F_080E0A84
     add	r4, #44
@@ -186,7 +186,7 @@ ShowPdaScreen:
     ldrb	r2, [r4, #0]
     and	r0, r2
     strb	r0, [r4, #0]
-    ldr	r4, =0x0600101E
+    ldr	r4, =VRAM + 0x101E
     movs	r0, #30
     movs	r1, #0
 .L_loop_2:
@@ -209,7 +209,7 @@ ShowPdaScreen:
     add	r1, r6, #0
     cmp	r1, #19
     ble	.L_loop_2
-    ldr	r4, =0x060012A2
+    ldr	r4, =VRAM + 0x12A2
     ldr	r1, =0x0000C00C
     add	r0, r1, #0
     strh	r0, [r4, #0]

@@ -1,8 +1,8 @@
 .file "_F_080B8634.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x0200BBB0
-    ldr	r1, =0x0200A2A0
+    ldr	r4, =CardListData
+    ldr	r1, =CardListScreen
     ldr	r0, =0x0000180C
     add	r1, r1, r0
     movs	r0, #1

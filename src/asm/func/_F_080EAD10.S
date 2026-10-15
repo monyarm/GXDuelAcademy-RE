@@ -13,24 +13,24 @@
     lsr	r5, r1, #16
     movs	r0, #0
     mov	r9, r0
-    ldr	r1, =0x06000800
+    ldr	r1, =VRAM + 0x800
     mov	r8, r1
     movs	r4, #0
-    ldr	r0, =0x0400001C
+    ldr	r0, =REG_BG3HOFS
     mov	r2, r9
     strh	r2, [r0, #0]
-    ldr	r1, =0x0202B000
+    ldr	r1, =TimedDuelScreen
     movs	r0, #33
     neg	r0, r0
     ldrb	r2, [r1, #25]
     and	r0, r2
     strb	r0, [r1, #25]
-    ldr	r6, =0x060023C0
+    ldr	r6, =VRAM + 0x23C0
     movs	r1, #160
     lsl	r1, r1, #1
     add	r0, r6, #0
     bl	FastClearMemory
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -157,11 +157,11 @@
     movs	r2, #1
     bl	F_080E03B8
 .L_skip_4:
-    ldr	r0, =0x0600A360
+    ldr	r0, =VRAM + 0xA360
     movs	r1, #0
 .L_loop_8:
     bl	F_080E0A84
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     add	r1, #44
     movs	r0, #2
     neg	r0, r0
@@ -244,7 +244,7 @@
     sub	r0, #2
     cmp	r0, r6
     bge	.L_loop_6
-    ldr	r2, =0x0202B000
+    ldr	r2, =TimedDuelScreen
     movs	r4, #31
     add	r1, r5, #0
     add	r1, #127

@@ -12,14 +12,14 @@
     bl	FastClearMemory
     movs	r6, #0
     movs	r5, #4
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     ldr	r1, =0x00001734
     add	r0, r0, r1
     mov	r9, r0
 .L_loop_2:
     add	r7, r6, #0
     movs	r4, #0
-    ldr	r1, =0x0203B630
+    ldr	r1, =UnkRam_0203B630
     add	r2, r1, #0
     mov	sl, r2
     sub	r0, r5, #1
@@ -56,7 +56,7 @@
     lsr	r6, r0, #16
 .L_skip_2:
     add	r4, #1
-    ldr	r1, =0x0203B630
+    ldr	r1, =UnkRam_0203B630
     mov	r0, r9
     ldrh	r0, [r0, #0]
     cmp	r4, r0

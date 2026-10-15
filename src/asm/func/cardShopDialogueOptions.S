@@ -7,7 +7,7 @@ CardShopDialogueOptions:
     push	{r5, r6}
     mov	r8, r0
     mov	r9, r1
-    ldr	r5, =0x02006190
+    ldr	r5, =TextState
     movs	r4, #2
     ldrb	r0, [r5, #8]
     orr	r0, r4
@@ -21,7 +21,7 @@ CardShopDialogueOptions:
     add	r2, r6, #0
     mov	r3, r8
     bl	F_080E03B8
-    ldr	r0, =0x0600C280
+    ldr	r0, =VRAM + 0xC280
     movs	r1, #0
     bl	F_080E0A84
     ldrb	r0, [r5, #8]
@@ -35,10 +35,10 @@ CardShopDialogueOptions:
     add	r2, r6, #0
     mov	r3, r9
     bl	F_080E03B8
-    ldr	r0, =0x0600C980
+    ldr	r0, =VRAM + 0xC980
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     ldr	r0, [r0, #112]
     lsl	r0, r0, #15
     lsr	r0, r0, #28

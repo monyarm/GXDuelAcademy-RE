@@ -1,7 +1,7 @@
 .file "_F_08005640.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r4, =0x03000040
+    ldr	r4, =SysState
     ldr	r0, =0x0000022A
     add	r5, r4, r0
     ldrh	r2, [r5, #0]
@@ -76,10 +76,10 @@
 .L_skip_4:
     bl	F_08022B6C
     bl	F_080061E8
-    ldr	r0, =0x02020C88
+    ldr	r0, =UnkRam_02020C88
     movs	r1, #8
     bl	FastClearMemory
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r2, =0x0000020A
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
@@ -97,7 +97,7 @@
     beq	.L_skip_11
     b	.L_skip_10
 .L_skip_8:
-    ldr	r1, =0x02019EE0
+    ldr	r1, =UnkRam_02019EE0
     movs	r0, #1
     ldrb	r3, [r1, #0]
     orr	r0, r3
@@ -106,7 +106,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r1, =0x02019EE0
+    ldr	r1, =UnkRam_02019EE0
     movs	r0, #1
     ldrb	r2, [r1, #0]
     orr	r0, r2
@@ -117,7 +117,7 @@
     bl	F_080103A8
     movs	r0, #0
     bl	F_08010270
-    ldr	r4, =0x03000040
+    ldr	r4, =SysState
     movs	r3, #130
     lsl	r3, r3, #2
     add	r0, r4, r3
@@ -152,7 +152,7 @@
     movs	r4, #0
 .L_loop:
     add	r0, r4, #0
-    ldr	r1, =0x097D7F44
+    ldr	r1, =deck_story_exodia_board + 0xB0
     movs	r2, #34
     bl	F_0800557C
     add	r0, r4, #0
@@ -203,7 +203,7 @@
 .L_skip_16:
     movs	r0, #0
     bl	F_08025664
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r1, =0x00000437
     add	r3, r2, r1
     movs	r0, #16

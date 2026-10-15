@@ -5,7 +5,7 @@
     ldr	r0, =EffectContext
     ldr	r1, =0x0000092C
     bl	FastClearMemory
-    ldr	r2, =0x020214E0
+    ldr	r2, =UnkRam_020214E0
     ldrh	r1, [r2, #4]
     lsl	r0, r1, #16
     ldrh	r1, [r2, #2]

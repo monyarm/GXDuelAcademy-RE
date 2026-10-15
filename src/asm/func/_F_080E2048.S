@@ -42,7 +42,7 @@
     bl	StringConcatenateWithInt
     b	.L_skip_6
 .L_skip_5:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74

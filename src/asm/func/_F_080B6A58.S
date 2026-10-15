@@ -1,7 +1,7 @@
 .file "_F_080B6A58.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r7, =0x0200A2A0
+    ldr	r7, =CardListScreen
     ldr	r0, =0x00001901
     add	r5, r7, r0
     ldrb	r4, [r5, #0]
@@ -34,7 +34,7 @@
     movs	r1, #14
     orr	r0, r1
     strb	r0, [r6, #0]
-    ldr	r1, =0x0203B520
+    ldr	r1, =UnkRam_0203B520
     movs	r0, #1
     ldrb	r3, [r1, #0]
     orr	r0, r3
@@ -62,7 +62,7 @@
     neg	r5, r5
     and	r0, r5
     strb	r0, [r1, #0]
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     movs	r0, #240
     strh	r0, [r1, #0]
     add	r1, #4
@@ -89,19 +89,19 @@
     lsl	r4, r4, #2
     add	r1, r4, #0
     bl	FastClearMemory
-    ldr	r0, =0x06001000
+    ldr	r0, =VRAM + 0x1000
     add	r1, r4, #0
     bl	FastClearMemory
     ldrb	r2, [r6, #0]
     and	r5, r2
     strb	r5, [r6, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #242
     lsl	r3, r3, #1
     add	r0, r0, r3
     ldr	r1, =F_080B6898+1
     str	r1, [r0, #0]
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r3, r1
     ldr	r1, [r0, #0]
@@ -123,7 +123,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #242
     lsl	r3, r3, #1
     add	r1, r0, r3
@@ -135,7 +135,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_7:
-    ldr	r1, =0x0203B520
+    ldr	r1, =UnkRam_0203B520
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]

@@ -8,7 +8,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =0x0202048C
+    ldr	r2, =UnkRam_0202048C
     movs	r0, #0
     add	r1, r3, #0
     bl	F_0803123C
@@ -19,7 +19,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r0, =0x020204A4
+    ldr	r0, =UnkRam_020204A4
     add	r1, r3, #0
     bl	F_08031540
     b	.L_skip_2

@@ -2,8 +2,8 @@
 .thumb
     push	{r4, r5, lr}
     bl	F_080EB7C4
-    ldr	r4, =0x03001930
-    ldr	r5, =0x03002ED0
+    ldr	r4, =MapScreen
+    ldr	r5, =UnkRam_03002ED0
     ldr	r0, [r5, #4]
     ldr	r1, =0xFFFFF880
     add	r0, r0, r1

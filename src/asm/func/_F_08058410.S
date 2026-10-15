@@ -75,7 +75,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r1, =0x09468658
+    ldr	r1, =str_select_1_5_s_7_in_the_list_to_add_to_you
     ldr	r0, =0x00002902
     add	r2, r1, r0
     mov	r0, sp
@@ -84,7 +84,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r1, =0x09468658
+    ldr	r1, =str_select_1_5_s_7_in_the_list_to_add_to_you
     ldr	r0, =0x0000292A
     add	r2, r1, r0
     mov	r0, sp
@@ -131,7 +131,7 @@
     b	.L_skip_9
     .ltorg
 .L_case_3:
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldr	r1, [r4, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -150,7 +150,7 @@
     .ltorg
 .L_case_4:
     add	r4, sp, #256
-    ldr	r5, =0x09468658
+    ldr	r5, =str_select_1_5_s_7_in_the_list_to_add_to_you
     ldr	r0, =0x000012E5
     bl	F_080DD72C
     lsl	r0, r0, #16

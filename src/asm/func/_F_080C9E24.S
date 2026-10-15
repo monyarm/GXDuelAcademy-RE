@@ -20,7 +20,7 @@
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     str	r0, [sp, #4]
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r1, #2
     ldrb	r0, [r2, #8]
     orr	r1, r0
@@ -47,7 +47,7 @@
     movs	r1, #2
     movs	r2, #135
     bl	F_080E03B8
-    ldr	r0, =0x06006020
+    ldr	r0, =VRAM + 0x6020
     movs	r1, #0
     bl	F_080E0A84
     ldr	r6, =0x00000311
@@ -62,7 +62,7 @@
     and	r1, r0
     cmp	r1, #2
     beq	.L_skip
-    ldr	r3, =0x0946D494
+    ldr	r3, =str_slifer_red
     cmp	r1, #1
     bne	.L_skip_2
     add	r3, #12
@@ -70,7 +70,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r3, =0x0946D4AA
+    ldr	r3, =str_obelisk_blue
 .L_skip_2:
     movs	r0, #2
     movs	r1, #2
@@ -151,18 +151,18 @@
     beq	.L_skip_13
     b	.L_skip_12
 .L_skip_11:
-    ldr	r0, =0x0946E334
+    ldr	r0, =str_written_exam
     b	.L_skip_14
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r1, =0x0946E342
+    ldr	r1, =str_skill_exam
     mov	r8, r1
     b	.L_skip_12
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x0946E34E
+    ldr	r0, =str_practical_exam
 .L_skip_14:
     mov	r8, r0
 .L_skip_12:

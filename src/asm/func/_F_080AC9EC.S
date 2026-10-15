@@ -7,7 +7,7 @@
     lsl	r0, r4, #3
     add	r0, r0, r4
     lsl	r0, r0, #2
-    ldr	r1, =0x02004AE8
+    ldr	r1, =UnkRam_02004AE8
     add	r0, r0, r1
     movs	r1, #32
     bl	FastClearMemory

@@ -10,7 +10,7 @@
     lsr	r0, r2, #24
     cmp	r0, #0
     bne	.L_skip
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     movs	r0, #3
     neg	r0, r0
     ldrb	r6, [r1, #0]

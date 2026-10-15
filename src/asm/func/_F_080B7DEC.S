@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =0x0202824C
+    ldr	r0, =UnkRam_0202824C
     movs	r1, #4
     bl	FastClearMemory
     bl	F_080E254C
@@ -26,16 +26,16 @@
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r1, #0
     strh	r1, [r0, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #7
     strh	r0, [r1, #0]
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r2, #8]
@@ -59,7 +59,7 @@
     sub	r6, #1
     cmp	r6, #0
     bne	.L_loop
-    ldr	r0, =0x06004040
+    ldr	r0, =VRAM + 0x4040
     movs	r1, #160
     lsl	r1, r1, #7
     bl	FastClearMemory
@@ -102,12 +102,12 @@
     add	r6, #1
     cmp	r6, #3
     bls	.L_loop_2
-    ldr	r0, =0x06015980
+    ldr	r0, =OBJ_VRAM + 0x5980
     ldr	r1, =ui_deck_stat_glyphs
     movs	r2, #160
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000260
+    ldr	r0, =OBJ_PLTT + 0x60
     ldr	r1, =ui_deck_stat_glyphs_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks

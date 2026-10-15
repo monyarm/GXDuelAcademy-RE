@@ -22,20 +22,20 @@
     bl	LoadDataInWordChuncks
     movs	r5, #0
     strh	r5, [r4, #0]
-    ldr	r0, =0x0202B540
+    ldr	r0, =UnkRam_0202B540
     bl	F_080E137C
-    ldr	r0, =0x0202B0E0
+    ldr	r0, =ScreenWork + 0x20
     bl	F_080E3ED8
     movs	r0, #128
     lsl	r0, r0, #19
     strh	r5, [r0, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r1, #1
     strh	r1, [r0, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #11
     strh	r0, [r1, #0]
     add	r1, #2
@@ -52,12 +52,12 @@
     add	r2, #132
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x06008040
+    ldr	r0, =VRAM + 0x8040
     ldr	r1, =bg_gradient
     movs	r2, #128
     lsl	r2, r2, #6
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000020
+    ldr	r0, =PLTT + 0x20
     ldr	r1, =bg_gradient_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -84,7 +84,7 @@
     sub	r4, #1
     cmp	r4, #0
     bge	.L_loop_2
-    ldr	r0, =0x06000800
+    ldr	r0, =VRAM + 0x800
     movs	r1, #129
     lsl	r1, r1, #1
     str	r1, [sp, #0]
@@ -95,14 +95,14 @@
     bl	CardPileBackgroundLoad
     ldr	r1, =scene_text_background
     add	r1, #8
-    ldr	r0, =0x05000060
+    ldr	r0, =PLTT + 0x60
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x0600B0C0
+    ldr	r0, =VRAM + 0xB0C0
     ldr	r1, =ui_bg_tiles_yellow_grid
     movs	r2, #192
     bl	LoadDataInWordChuncks
-    ldr	r3, =0x06001826
+    ldr	r3, =VRAM + 0x1826
 .L_loop_4:
     movs	r6, #195
     lsl	r6, r6, #1

@@ -37,7 +37,7 @@
     lsr	r0, r0, #24
     bl	F_08018850
     movs	r4, #0
-    ldr	r6, =0x02027860
+    ldr	r6, =TargetSelect
 .L_loop:
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
@@ -60,7 +60,7 @@
     add	r4, #1
     cmp	r4, #10
     ble	.L_loop
-    ldr	r0, =0x0946A520
+    ldr	r0, =str_there_is_no_card_that_can_be_the_target
     bl	AskQuestion
     movs	r0, #1
     b	.L_skip_6
@@ -105,7 +105,7 @@
     bl	F_080E6D88
     b	.L_skip_7
 .L_case_3:
-    ldr	r4, =0x0946A4AC
+    ldr	r4, =str_you_will_see_the_details_of_the_card_5_s_2
     ldr	r3, =PlayerDuelData
     ldrb	r2, [r5, #9]
     movs	r0, #127
@@ -158,7 +158,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x0946A66A
+    ldr	r0, =str_select_face_down_card_on_your_opponent_s
     bl	AskQuestion
 .L_skip_7:
     movs	r0, #127

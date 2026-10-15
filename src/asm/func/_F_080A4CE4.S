@@ -11,7 +11,7 @@
     add	r0, #1
     cmp	r0, #15
     bls	.L_loop
-    ldr	r1, =0x06004000
+    ldr	r1, =VRAM + 0x4000
     movs	r0, #0
     movs	r2, #0
 .L_loop_2:

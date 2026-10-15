@@ -1,7 +1,7 @@
 .file "_F_080BACC0.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r5, =0x02028250
+    ldr	r5, =UnkRam_02028250
     ldrb	r4, [r5, #16]
     cmp	r4, #1
     beq	.L_skip
@@ -39,14 +39,14 @@
 .L_skip:
     ldr	r0, [r5, #12]
     bl	F_080BA834
-    ldr	r0, =0x06006000
+    ldr	r0, =VRAM + 0x6000
     movs	r1, #0
     bl	F_080E0A84
     ldrb	r0, [r5, #16]
     add	r0, #1
     strb	r0, [r5, #16]
 .L_skip_5:
-    ldr	r4, =0x02028250
+    ldr	r4, =UnkRam_02028250
     ldrh	r0, [r4, #2]
     lsl	r2, r0, #19
     lsr	r1, r2, #20
@@ -116,7 +116,7 @@
     cmp	r6, r0
     bne	.L_skip_21
     add	r5, #8
-    ldr	r3, =0x04000040
+    ldr	r3, =REG_WIN0H
     lsl	r0, r5, #24
     lsr	r0, r0, #24
     movs	r7, #160
@@ -144,13 +144,13 @@
     add	r5, #8
     cmp	r5, #223
     ble	.L_skip_23
-    ldr	r4, =0x04000040
+    ldr	r4, =REG_WIN0H
     ldr	r1, =0x000050E0
     add	r0, r1, #0
     strh	r0, [r4, #0]
     movs	r5, #80
     add	r6, #14
-    ldr	r3, =0x04000046
+    ldr	r3, =REG_WIN1V
     sub	r1, r6, #1
     lsl	r1, r1, #24
     lsr	r1, r1, #16
@@ -160,7 +160,7 @@
     strh	r0, [r3, #0]
     ldr	r0, =0x00005050
     strh	r0, [r4, #0]
-    ldr	r2, =0x04000044
+    ldr	r2, =REG_WIN0V
     add	r0, r6, #0
     add	r0, #13
     lsl	r0, r0, #24
@@ -171,7 +171,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
-    ldr	r0, =0x04000040
+    ldr	r0, =REG_WIN0H
     lsl	r1, r5, #24
     lsr	r1, r1, #24
     movs	r3, #160
@@ -180,7 +180,7 @@
     orr	r1, r2
     strh	r1, [r0, #0]
 .L_skip_22:
-    ldr	r2, =0x02028250
+    ldr	r2, =UnkRam_02028250
     lsl	r1, r5, #24
     lsr	r1, r1, #24
     lsl	r0, r6, #24
@@ -190,7 +190,7 @@
     b	.L_skip_14
     .ltorg
 .L_skip_11:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r5, #164
     lsl	r5, r5, #1
     add	r0, r2, r5
@@ -255,12 +255,12 @@
 .L_skip_25:
     ldr	r0, [r4, #12]
     bl	F_080BA834
-    ldr	r0, =0x06006000
+    ldr	r0, =VRAM + 0x6000
     movs	r1, #0
     bl	F_080E0BAC
     strb	r5, [r4, #17]
 .L_skip_14:
-    ldr	r2, =0x02028250
+    ldr	r2, =UnkRam_02028250
     ldrh	r0, [r2, #6]
     sub	r0, #1
     lsl	r0, r0, #16

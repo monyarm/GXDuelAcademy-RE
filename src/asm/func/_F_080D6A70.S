@@ -17,7 +17,7 @@
     bl	F_080D67C8
     add	r0, r4, #0
     bl	F_080D688C
-    ldr	r3, =0x06001040
+    ldr	r3, =VRAM + 0x1040
     movs	r0, #1
     movs	r1, #0
 .L_loop_2:

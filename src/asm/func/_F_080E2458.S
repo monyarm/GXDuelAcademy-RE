@@ -4,7 +4,7 @@
     add	r5, r0, #0
     lsl	r1, r1, #16
     lsr	r7, r1, #16
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #248
     lsl	r0, r0, #1
     add	r4, r1, r0
@@ -43,7 +43,7 @@
     movs	r0, #1
     b	.L_return
 .L_skip_3:
-    ldr	r3, =0x04000052
+    ldr	r3, =REG_BLDALPHA
     lsl	r1, r1, #26
     lsr	r2, r1, #26
     add	r1, r2, #0
@@ -52,7 +52,7 @@
     lsl	r0, r0, #8
     add	r2, r2, r0
     strh	r2, [r3, #0]
-    ldr	r0, =0x04000050
+    ldr	r0, =REG_BLDCNT
     strh	r7, [r0, #0]
     movs	r0, #0
 .L_return:

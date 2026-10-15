@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     bl	F_08092210
-    ldr	r4, =0x020281F8
+    ldr	r4, =UnkRam_020281F8
     ldrb	r2, [r4, #1]
     add	r2, #1
     strb	r2, [r4, #1]

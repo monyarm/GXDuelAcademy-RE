@@ -1,13 +1,13 @@
 .file "_F_080EBE9C.S"
 .thumb
     push	{r4, lr}
-    ldr	r1, =0x03001930
+    ldr	r1, =MapScreen
     ldr	r0, [r1, #4]
     asr	r0, r0, #4
     add	r3, r1, #0
     cmp	r0, #0
     ble	.L_skip
-    ldr	r2, =0x03002F70
+    ldr	r2, =UnkRam_03002F70
     ldr	r1, [r2, #0]
     ldr	r0, =0x0000FCFF
     ldrh	r4, [r1, #12]
@@ -16,7 +16,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r2, =0x03002F70
+    ldr	r2, =UnkRam_03002F70
     ldr	r1, [r2, #0]
     movs	r4, #128
     lsl	r4, r4, #2

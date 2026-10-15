@@ -1,6 +1,6 @@
 .file "_F_0809E094.S"
 .thumb
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     ldrh	r0, [r1, #8]
     add	r0, #1
     strh	r0, [r1, #8]

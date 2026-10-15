@@ -129,7 +129,7 @@
     bne	.L_skip_6
     b	.L_skip_2
 .L_skip_6:
-    ldr	r4, =0x09467DD8
+    ldr	r4, =str_will_you_special_summon_5_s_7_to_the_fie
     ldr	r0, =0x00001918
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -146,13 +146,13 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =0x094680D0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_3
     bl	AskQuestion
     movs	r0, #125
     b	.L_skip_7
@@ -197,7 +197,7 @@
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -297,7 +297,7 @@
     bl	F_0805AEB0
     cmp	r0, #0
     beq	.L_skip_16
-    ldr	r4, =0x09468190
+    ldr	r4, =str_will_you_add_5_s_7_to_your_hand_from_the
     ldrh	r6, [r6, #0]
     lsl	r2, r6, #23
     lsr	r1, r2, #24
@@ -326,7 +326,7 @@
     b	.L_skip_10
     .ltorg
 .L_skip_16:
-    ldr	r0, =0x09467FB2
+    ldr	r0, =str_there_are_no_cards_in_your_deck_that_you
     bl	AskQuestion
 .L_loop_2:
     movs	r0, #10
@@ -334,7 +334,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

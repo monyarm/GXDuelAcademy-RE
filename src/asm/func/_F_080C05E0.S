@@ -1,7 +1,7 @@
 .file "_F_080C05E0.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x02019DA8
+    ldr	r0, =UnkRam_02019DA8
     ldrb	r1, [r0, #3]
     lsr	r2, r1, #4
     movs	r1, #15
@@ -41,7 +41,7 @@
     bl	F_080C0504
     b	.L_skip_2
 .L_case_3:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x000018DE
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -54,7 +54,7 @@
     b	.L_return
     .ltorg
 .L_case_6:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x000018DE
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

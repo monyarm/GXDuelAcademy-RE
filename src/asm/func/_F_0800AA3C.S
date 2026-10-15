@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #8
-    ldr	r7, =0x02019F00
+    ldr	r7, =DuelState
     ldr	r2, [r7, #8]
     movs	r5, #1
     mov	r9, r2
@@ -57,7 +57,7 @@
     mov	r0, r8
     cmp	r0, #15
     bne	.L_skip_4
-    ldr	r5, =0x02028160
+    ldr	r5, =DuelFieldState
     lsr	r0, r2, #24
     add	r1, r5, #0
     add	r1, #41
@@ -122,7 +122,7 @@
     strb	r4, [r0, #0]
     b	.L_skip_10
 .L_skip_4:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r1, r0, #0
     add	r1, #40
     strb	r5, [r1, #0]
@@ -138,7 +138,7 @@
     mov	r2, r8
     mov	r3, sl
     bl	F_08094318
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0x0000FFFD
     ldrh	r2, [r1, #4]
     and	r0, r2
@@ -146,14 +146,14 @@
     ldr	r0, [sp, #4]
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
     strb	r0, [r1, #14]
     b	.L_skip_3
     .ltorg
 .L_skip_11:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #17
     neg	r0, r0
     ldrb	r2, [r1, #1]
@@ -163,7 +163,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #10]
     and	r3, r0
     cmp	r3, #0

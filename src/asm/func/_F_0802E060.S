@@ -21,7 +21,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r0, =0x09467E68
+    ldr	r0, =str_select_2_spell_cards_in_your_hand_to_dis
     bl	AskQuestion
     ldrh	r2, [r5, #0]
     lsl	r1, r2, #22
@@ -118,7 +118,7 @@
     cmp	r5, r0
     blt	.L_loop
 .L_skip_4:
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #2
     add	r2, r4, #0
@@ -162,7 +162,7 @@
     b	.L_return
     .ltorg
 .L_skip_3:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     lsl	r0, r5, #2
     add	r0, r0, r1
     ldr	r0, [r0, #36]

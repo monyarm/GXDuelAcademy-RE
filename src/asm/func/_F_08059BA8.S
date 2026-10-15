@@ -69,12 +69,12 @@
     lsr	r0, r0, #20
     cmp	r0, #20
     bhi	.L_skip_3
-    ldr	r4, =0x09467CA0
+    ldr	r4, =str_the_effect_of_5_s_7_has_activated_will_y
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r4, =0x09467CD6
+    ldr	r4, =str_5_s_7_has_activated_will_you_chain
 .L_skip_4:
     lsr	r0, r5, #24
     bl	GetCardName
@@ -102,7 +102,7 @@
     b	.L_skip_6
     .ltorg
 .L_case_2:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -121,12 +121,12 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r0, =0x09469E72
+    ldr	r0, =str_select_spell_trap_card_to_chain_and_acti
     bl	AskQuestion
     b	.L_skip_9
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x09469EA0
+    ldr	r0, =str_select_spell_trap_card_to_activate
     bl	AskQuestion
 .L_skip_9:
     ldr	r2, =EffectContext
@@ -203,7 +203,7 @@
     and	r0, r2
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrh	r0, [r0, #24]
     lsl	r0, r0, #23
     lsr	r0, r0, #28

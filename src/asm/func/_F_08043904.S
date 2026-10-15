@@ -26,7 +26,7 @@
     bl	F_0805AEB0
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =0x09468B40
+    ldr	r0, =str_select_spell_card_to_return_to_the_deck
     bl	AskQuestion
     movs	r0, #127
     b	.L_return

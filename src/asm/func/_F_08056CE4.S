@@ -16,7 +16,7 @@
     beq	.L_skip
     cmp	r0, #1
     beq	.L_skip_2
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     ldrh	r1, [r0, #0]
@@ -84,7 +84,7 @@
     ldrb	r3, [r6, #8]
     and	r0, r3
     strb	r0, [r6, #8]
-    ldr	r0, =0x09467C66
+    ldr	r0, =str_select_monster_to_offer_as_a_tribute
     bl	AskQuestion
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -112,7 +112,7 @@
     bl	F_08051680
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r0, =0x0946A05A
+    ldr	r0, =str_will_you_target_atk_or_def
     ldr	r2, =0x00000D92
     add	r1, r0, r2
     ldr	r3, =0x00000D96

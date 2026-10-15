@@ -9,7 +9,7 @@
     movs	r0, #72
     mov	r9, r0
     movs	r6, #0
-    ldr	r1, =0x02019D3C
+    ldr	r1, =CardListData + 0xE18C
     mov	sl, r1
 .L_loop:
     mov	r3, sl
@@ -22,7 +22,7 @@
     mov	r8, r0
     cmp	r1, #0
     beq	.L_skip
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001821
     add	r5, r0, r1
     ldrb	r3, [r5, #0]

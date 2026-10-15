@@ -18,7 +18,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r1, =0x09467F22
+    ldr	r1, =str_select_5_s_7_monster_with_6_d_7_or_great
     ldr	r0, =0x00003E1A
     add	r2, r1, r0
     mov	r0, sp
@@ -92,7 +92,7 @@
     movs	r0, #1
     b	.L_skip_7
 .L_skip_4:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0

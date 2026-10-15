@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     ldr	r3, =0x00000424
     add	r2, r5, r3
     str	r0, [r2, #0]
@@ -43,7 +43,7 @@
     movs	r0, #3
     orr	r1, r0
     strb	r1, [r5, #0]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #206
     strh	r0, [r1, #0]
     add	r1, #4

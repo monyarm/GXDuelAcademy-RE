@@ -8,7 +8,7 @@
     lsl	r1, r1, #16
     lsr	r7, r1, #16
     ldr	r1, =table_17F322C
-    ldr	r0, =0x0203B710
+    ldr	r0, =UnkRam_0203B710
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
     lsr	r0, r0, #26
@@ -16,7 +16,7 @@
     ldrh	r0, [r0, #0]
     bl	LoadDuelistShortName
     add	r4, r0, #0
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -40,7 +40,7 @@
     movs	r2, #2
     add	r3, r4, #0
     bl	F_080C4898
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -98,15 +98,15 @@
     movs	r1, #44
     movs	r2, #7
     bl	F_080E03B8
-    ldr	r3, =0x0946CFAE
+    ldr	r3, =str_request_duel_with
     movs	r0, #4
     movs	r1, #68
     movs	r2, #8
     bl	F_080E03B8
-    ldr	r0, =0x0600A940
+    ldr	r0, =VRAM + 0xA940
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     add	r1, #44
     movs	r0, #2
     neg	r0, r0

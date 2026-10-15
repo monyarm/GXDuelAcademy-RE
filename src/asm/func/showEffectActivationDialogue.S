@@ -19,7 +19,7 @@ ShowEffectActivationDialogue:
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     add	r2, r3, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #130
     lsl	r1, r1, #2
     add	r0, r0, r1
@@ -36,7 +36,7 @@ ShowEffectActivationDialogue:
     beq	.L_skip_3
     b	.L_skip_2
 .L_skip_3:
-    ldr	r1, =0x02019EE0
+    ldr	r1, =UnkRam_02019EE0
     add	r0, r4, #0
     ldrb	r1, [r1, #0]
     and	r0, r1
@@ -50,7 +50,7 @@ ShowEffectActivationDialogue:
     bne	.L_skip_5
     b	.L_skip_2
 .L_skip_5:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r0, =0x0000063C
     add	r1, r1, r0
     add	r0, r3, #0
@@ -60,7 +60,7 @@ ShowEffectActivationDialogue:
     beq	.L_skip_4
     b	.L_skip_2
 .L_skip_4:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, =0x0000063C
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
@@ -131,7 +131,7 @@ ShowEffectActivationDialogue:
     bl	F_08072A34
 .L_case:
     ldr	r2, =char_duel_quote_table
-    ldr	r6, =0x03000040
+    ldr	r6, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r5, r6, r0
@@ -172,7 +172,7 @@ ShowEffectActivationDialogue:
     mov	r8, r3
 .L_skip_9:
     ldr	r6, =char_duel_quote_table
-    ldr	r4, =0x03000040
+    ldr	r4, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r4, r4, r0
@@ -212,7 +212,7 @@ ShowEffectActivationDialogue:
     ldrb	r0, [r0, #2]
     lsl	r0, r0, #8
     orr	r1, r0
-    ldr	r3, =0x0201A33B
+    ldr	r3, =DuelState + 0x43B
     lsl	r2, r3, #16
     lsr	r2, r2, #16
     lsr	r3, r3, #16

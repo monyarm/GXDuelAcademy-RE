@@ -1,6 +1,6 @@
 .file "_F_08008CF4.S"
 .thumb
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     add	r0, r1, #0
     add	r0, #41
     ldrb	r0, [r0, #0]

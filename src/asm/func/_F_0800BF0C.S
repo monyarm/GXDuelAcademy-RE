@@ -7,7 +7,7 @@
     pop	{r1}
     bx	r1
     .hword 0x0000
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r0, =0x00000434
     add	r1, r1, r0
     movs	r0, #17

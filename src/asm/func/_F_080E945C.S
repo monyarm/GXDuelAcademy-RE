@@ -6,7 +6,7 @@
     movs	r0, #0
     strh	r0, [r1, #0]
     bl	BgResetOffsets
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #249
     lsl	r0, r0, #1
     add	r3, r2, r0

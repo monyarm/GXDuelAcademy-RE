@@ -93,7 +93,7 @@
     ldrb	r0, [r0, #0]
     cmp	r0, #2
     bne	.L_skip_9
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r3, =0x00000816
     add	r0, r0, r3
     movs	r1, #1
@@ -106,7 +106,7 @@
     bl	GetCardName
     add	r2, r0, #0
     mov	r0, sp
-    ldr	r1, =0x09468190
+    ldr	r1, =str_will_you_add_5_s_7_to_your_hand_from_the
     bl	ReplaceStringInTemplate2
     mov	r0, sp
     bl	AskYesOrNoQuestion
@@ -131,7 +131,7 @@
     and	r0, r1
     b	.L_skip_12
 .L_skip_5:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     ldrh	r0, [r0, #0]

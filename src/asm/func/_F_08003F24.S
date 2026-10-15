@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     mov	sl, r0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #232
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -23,20 +23,20 @@
     ldrh	r2, [r2, #2]
     lsl	r4, r2, #18
     lsr	r4, r4, #13
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     add	r7, r4, r0
     add	r0, r7, #0
     add	r1, r6, #0
     movs	r2, #32
     bl	F_080E1CBC
     add	r6, #32
-    ldr	r1, =0x06010020
+    ldr	r1, =OBJ_VRAM + 0x20
     add	r7, r4, r1
     add	r0, r7, #0
     add	r1, r6, #0
     movs	r2, #32
     bl	F_080E1CBC
-    ldr	r3, =0x06010040
+    ldr	r3, =OBJ_VRAM + 0x40
     add	r4, r4, r3
     mov	r0, sl
     lsl	r0, r0, #16

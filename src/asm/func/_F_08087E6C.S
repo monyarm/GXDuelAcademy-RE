@@ -8,7 +8,7 @@
     sub	sp, #8
     movs	r0, #0
     mov	sl, r0
-    ldr	r0, =0x0203B520
+    ldr	r0, =UnkRam_0203B520
     ldrh	r1, [r0, #0]
     lsl	r3, r1, #21
     ldr	r1, [r0, #0]
@@ -20,7 +20,7 @@
     bne	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r2, =0x000018DE
     add	r1, r0, r2
     mov	r8, r0
@@ -135,7 +135,7 @@
     b	.L_case_5
 .L_skip_7:
     bl	F_080BA09C
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     movs	r1, #1
     ldrb	r2, [r0, #0]
     orr	r1, r2
@@ -175,7 +175,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     add	r4, r1, r0
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r7, =0x000070C0
     add	r0, r1, r7
     ldrh	r0, [r0, #0]
@@ -273,7 +273,7 @@
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r6, r0, #0
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x0000180C
     add	r0, r0, r1
     movs	r1, #30
@@ -384,7 +384,7 @@
     movs	r7, #1
     mov	sl, r7
 .L_skip_27:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001804
     add	r0, r0, r1
     ldr	r0, [r0, #0]
@@ -393,7 +393,7 @@
     ldr	r2, [sp, #4]
     cmp	r2, r0
     beq	.L_skip_35
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     movs	r0, #1
     ldrb	r4, [r1, #0]
     orr	r0, r4
@@ -409,7 +409,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_3:
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     movs	r0, #1
     ldrb	r2, [r1, #0]
     orr	r0, r2
@@ -420,7 +420,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     movs	r0, #1
     ldrb	r4, [r1, #0]
     orr	r0, r4
@@ -458,7 +458,7 @@
     strb	r0, [r2, #0]
     movs	r0, #4
     bl	F_080B8B58
-    ldr	r2, =0x0203B520
+    ldr	r2, =UnkRam_0203B520
     movs	r0, #2
     ldrb	r1, [r2, #0]
     orr	r0, r1
@@ -504,14 +504,14 @@
     bl	F_080B4F80
     b	.L_case_5
 .L_case_14:
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r7, =0x000070C0
     add	r0, r0, r7
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20
     lsr	r0, r0, #20
     str	r0, [sp, #0]
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     movs	r0, #1
     ldrb	r2, [r1, #0]
     orr	r0, r2
@@ -536,20 +536,20 @@
     bl	F_080B7A34
     b	.L_skip_10
 .L_case_26:
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     movs	r0, #1
     ldrb	r4, [r1, #0]
     orr	r0, r4
     strb	r0, [r1, #0]
     lsl	r0, r5, #2
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     add	r0, r0, r1
     bl	F_08088F00
     b	.L_case_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_27:
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     movs	r0, #1
     ldrb	r7, [r1, #0]
     orr	r0, r7
@@ -602,7 +602,7 @@
     bl	F_0808897C
     b	.L_case_5
 .L_case_22:
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldrh	r4, [r1, #8]
     lsl	r0, r4, #20
     lsr	r0, r0, #20
@@ -636,7 +636,7 @@
     bl	F_080E6D88
     b	.L_case_5
 .L_case_30:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     movs	r1, #32
     ldrb	r2, [r0, #31]
     orr	r1, r2
@@ -678,7 +678,7 @@
     bne	.L_case_5
     b	.L_skip_2
 .L_case_5:
-    ldr	r3, =0x0203B520
+    ldr	r3, =UnkRam_0203B520
     ldrh	r4, [r3, #0]
     lsl	r0, r4, #21
     lsr	r0, r0, #24

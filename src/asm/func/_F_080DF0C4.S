@@ -60,7 +60,7 @@
     and	r4, r0
     cmp	r4, #0
     beq	.L_skip_2
-    ldr	r0, =0x02006190
+    ldr	r0, =TextState
     ldr	r0, [r0, #0]
     str	r0, [sp, #20]
     ldr	r2, [sp, #0]
@@ -73,7 +73,7 @@
     ldr	r7, [sp, #8]
     add	r2, r2, r7
     asr	r1, r1, #3
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     ldrh	r3, [r3, #8]
     lsl	r0, r3, #22
     lsr	r0, r0, #24

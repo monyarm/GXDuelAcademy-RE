@@ -1,7 +1,7 @@
 .file "_F_08098804.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r4, [r0, #10]
     add	r5, r0, #0
     cmp	r4, #1
@@ -25,7 +25,7 @@
     movs	r0, #240
     movs	r1, #0
     bl	F_08098784
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1

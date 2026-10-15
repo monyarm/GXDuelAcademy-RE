@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     ldr	r1, =PlayerDuelData
-    ldr	r3, =0x020214E0
+    ldr	r3, =UnkRam_020214E0
     movs	r0, #128
     lsl	r0, r0, #8
     ldrh	r2, [r3, #0]

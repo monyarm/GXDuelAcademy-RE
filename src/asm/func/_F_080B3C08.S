@@ -1,7 +1,7 @@
 .file "_F_080B3C08.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     ldr	r1, =0x00001818
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
@@ -24,7 +24,7 @@
     beq	.L_skip_6
     b	.L_return
 .L_skip_3:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r5, r0, r2
@@ -103,7 +103,7 @@
     and	r0, r1
     cmp	r0, #8
     bne	.L_return
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #165
     lsl	r0, r0, #1
     add	r1, r2, r0
@@ -137,7 +137,7 @@
     bl	F_080B2508
     b	.L_return
 .L_skip_6:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #163
     lsl	r2, r2, #1
     add	r1, r0, r2
@@ -154,7 +154,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #163
     lsl	r2, r2, #1
     add	r1, r0, r2
@@ -170,7 +170,7 @@
     movs	r2, #0
     movs	r3, #0
     bl	F_080B2508
-    ldr	r1, =0x0203B520
+    ldr	r1, =UnkRam_0203B520
     movs	r0, #1
     ldrb	r2, [r1, #0]
     orr	r0, r2

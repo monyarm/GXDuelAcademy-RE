@@ -3,11 +3,11 @@
     push	{r4, lr}
     sub	sp, #12
     add	r4, r0, #0
-    ldr	r1, =0x085EF640
+    ldr	r1, =sound_rate_tune
     mov	r0, sp
     movs	r2, #10
     .hword 0xF000, 0xFCB2   @ bl	0x80f26ac
-    ldr	r0, =0x03000B48
+    ldr	r0, =SoundDriver
     ldr	r1, =0x0000038A
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

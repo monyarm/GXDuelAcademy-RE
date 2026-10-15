@@ -1,7 +1,7 @@
 .file "_F_080DB6C0.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r4, =0x02019E60
+    ldr	r4, =UnkRam_02019E60
     ldrb	r5, [r4, #3]
     cmp	r5, #0
     beq	.L_skip
@@ -20,10 +20,10 @@
     ldrb	r0, [r0, #0]
     cmp	r0, #63
     bls	.L_skip_3
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #255
     strh	r0, [r1, #0]
-    ldr	r0, =0x04000054
+    ldr	r0, =REG_BLDY
     strh	r5, [r0, #0]
     ldrb	r0, [r4, #3]
     add	r0, #1
@@ -46,7 +46,7 @@
     ldrb	r0, [r4, #4]
     cmp	r0, #47
     bls	.L_skip_4
-    ldr	r1, =0x04000054
+    ldr	r1, =REG_BLDY
     sub	r0, #48
     strh	r0, [r1, #0]
 .L_skip_4:

@@ -1,7 +1,7 @@
 .file "_F_080CCCEC.S"
 .thumb
     push	{r4, lr}
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r1, =0x00000222
     add	r0, r2, r1
     movs	r1, #1
@@ -18,9 +18,9 @@
     strh	r0, [r4, #0]
 .L_skip_2:
     strh	r1, [r4, #0]
-    ldr	r0, =0x0202C5D0
+    ldr	r0, =UnkRam_0202C5D0
     bl	F_080E137C
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     bl	F_080A7D64
     bl	F_080E254C
     ldr	r0, =BaseMemoryAddr
@@ -29,7 +29,7 @@
     ldr	r0, [r0, #0]
     ldrh	r4, [r4, #0]
     sub	r0, r0, r4
-    ldr	r4, =0x03001808
+    ldr	r4, =UnkRam_03001808
     movs	r1, #0
     movs	r2, #0
     add	r3, r4, #0

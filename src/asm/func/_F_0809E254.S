@@ -1,6 +1,6 @@
 .file "_F_0809E254.S"
 .thumb
-    ldr	r3, =0x03001820
+    ldr	r3, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r2, r3, r0

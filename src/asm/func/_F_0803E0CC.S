@@ -155,7 +155,7 @@
     b	.L_skip_18
     .ltorg
 .L_loop:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r0, [r0, #36]
     lsl	r0, r0, #13
     lsr	r0, r0, #24
@@ -164,7 +164,7 @@
     bl	SendCardToGraveyard
     add	r4, #1
 .L_skip_18:
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22
@@ -176,7 +176,7 @@
 .L_skip_16:
     cmp	r6, #1
     ble	.L_skip_19
-    ldr	r1, =0x09468390
+    ldr	r1, =str_select_up_to_6_d_7_cards_in_the_list_to
     mov	r0, sp
     add	r2, r6, #0
     bl	F_080E1FF0
@@ -186,7 +186,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
-    ldr	r0, =0x09468358
+    ldr	r0, =str_select_card_in_the_list_to_remove_from_t
     bl	AskQuestion
 .L_skip_20:
     movs	r0, #127
@@ -222,7 +222,7 @@
     ldrh	r1, [r1, #0]
     movs	r2, #0
     bl	F_0805AEB0
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r1, r6, #0
     add	r2, r4, #0
@@ -286,7 +286,7 @@
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -316,13 +316,13 @@
 .L_skip_12:
     bl	CleanupCardActions
     movs	r4, #0
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22
     cmp	r4, r0
     bge	.L_skip_23
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
 .L_loop_2:
     ldr	r0, [r5, #36]
     lsl	r0, r0, #13
@@ -332,7 +332,7 @@
     bl	SendCardToGraveyard
     add	r5, #4
     add	r4, #1
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22

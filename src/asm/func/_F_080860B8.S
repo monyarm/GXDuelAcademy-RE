@@ -3,8 +3,8 @@
     push	{r4, r5, lr}
     lsl	r0, r0, #16
     lsr	r5, r0, #16
-    ldr	r3, =0x0200BBB0
-    ldr	r2, =0x0200A2A0
+    ldr	r3, =CardListData
+    ldr	r2, =CardListScreen
     ldr	r1, =0x00001804
     add	r0, r2, r1
     ldr	r1, [r0, #0]
@@ -24,7 +24,7 @@
     ldrb	r1, [r2, #0]
     and	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #8]
     lsl	r0, r0, #20
     lsr	r0, r0, #20

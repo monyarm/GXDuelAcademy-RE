@@ -5,7 +5,7 @@
     ldrb	r0, [r2, #0]
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x02006190
+    ldr	r0, =TextState
     ldrb	r0, [r0, #8]
     lsl	r3, r0, #30
 .L_loop:
@@ -26,7 +26,7 @@
     ldrb	r0, [r2, #0]
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =0x02006190
+    ldr	r0, =TextState
     ldrb	r0, [r0, #8]
     lsl	r3, r0, #30
 .L_loop_2:

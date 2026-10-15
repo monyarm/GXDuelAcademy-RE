@@ -10,16 +10,16 @@
     movs	r0, #128
     lsl	r0, r0, #2
     mov	r8, r0
-    ldr	r0, =0x020281F8
+    ldr	r0, =UnkRam_020281F8
     movs	r1, #8
     bl	FastClearMemory
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #32
     ldrh	r2, [r1, #4]
     orr	r0, r2
     strh	r0, [r1, #4]
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -75,23 +75,23 @@
     .word .L_case_12
     .word .L_case_13
 .L_case:
-    ldr	r5, =0x0946BB7C
+    ldr	r5, =str_detail_screen
     b	.L_skip_4
     .ltorg
 .L_case_2:
-    ldr	r5, =0x0946BB8A
+    ldr	r5, =str_defense_position
     b	.L_skip_4
     .ltorg
 .L_case_3:
-    ldr	r5, =0x0946BB9C
+    ldr	r5, =str_attack_position
     b	.L_skip_4
     .ltorg
 .L_case_4:
-    ldr	r5, =0x0946BBAC
+    ldr	r5, =str_flip_summon_2
     b	.L_skip_4
     .ltorg
 .L_case_5:
-    ldr	r5, =0x0946BBB8
+    ldr	r5, =str_set
     b	.L_skip_4
     .ltorg
 .L_case_6:
@@ -99,7 +99,7 @@
     b	.L_skip_4
     .ltorg
 .L_case_7:
-    ldr	r5, =0x0946BBC4
+    ldr	r5, =str_activate_effect
     b	.L_skip_4
     .ltorg
 .L_case_8:
@@ -107,11 +107,11 @@
     b	.L_skip_4
     .ltorg
 .L_case_9:
-    ldr	r5, =0x0946BBDC
+    ldr	r5, =str_draw
     b	.L_skip_4
     .ltorg
 .L_case_10:
-    ldr	r5, =0x0946BBE2
+    ldr	r5, =str_surrender
     b	.L_skip_4
     .ltorg
 .L_case_11:
@@ -119,18 +119,18 @@
     b	.L_skip_4
     .ltorg
 .L_case_12:
-    ldr	r5, =0x0946BBF4
+    ldr	r5, =str_special_summon_2
     b	.L_skip_4
     .ltorg
 .L_case_13:
-    ldr	r5, =0x0946BC04
+    ldr	r5, =str_activation_setting
 .L_skip_4:
     add	r0, r5, #0
     bl	F_080DE72C
     add	r4, r0, #0
 .L_skip_3:
     add	r4, #3
-    ldr	r6, =0x020281F8
+    ldr	r6, =UnkRam_020281F8
     ldrh	r0, [r6, #4]
     cmp	r4, r0
     ble	.L_skip_5
@@ -151,7 +151,7 @@
     bl	F_080E03B8
     mov	r1, r8
     lsl	r0, r1, #5
-    ldr	r2, =0x06010000
+    ldr	r2, =OBJ_VRAM
     add	r0, r0, r2
     movs	r1, #0
     bl	F_080E0EA4
@@ -169,20 +169,20 @@
     bgt	.L_skip_6
     b	.L_loop
 .L_skip_6:
-    ldr	r0, =0x06010020
+    ldr	r0, =OBJ_VRAM + 0x20
     ldr	r4, =ui_duel_slash
     add	r1, r4, #0
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x06010040
+    ldr	r0, =OBJ_VRAM + 0x40
     ldr	r3, =0xFFFFFF00
     add	r4, r4, r3
     add	r1, r4, #0
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x06013800
+    ldr	r0, =OBJ_VRAM + 0x3800
     ldr	r1, =ui_duel_command_icons
     movs	r2, #26
     movs	r3, #2

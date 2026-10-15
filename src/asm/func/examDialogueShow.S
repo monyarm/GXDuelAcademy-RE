@@ -3,7 +3,7 @@
 ExamDialogueShow:
     push	{r4, lr}
     add	r1, r0, #0
-    ldr	r4, =0x0201A33B
+    ldr	r4, =DuelState + 0x43B
     add	r0, r4, #0
     bl	F_080E1E08
     ldr	r0, =0x00000101

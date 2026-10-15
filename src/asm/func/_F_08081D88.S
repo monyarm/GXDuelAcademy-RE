@@ -6,7 +6,7 @@
     add	r5, r0, #0
     mov	r8, r1
     movs	r1, #0
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r2, =0x00000424
     add	r0, r0, r2
     ldr	r3, [r0, #0]

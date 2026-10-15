@@ -61,20 +61,20 @@
     cmp	r5, #0
     blt	.L_skip
 .L_skip_4:
-    ldr	r0, =0x05000100
+    ldr	r0, =PLTT + 0x100
     lsl	r1, r5, #5
     ldr	r2, =icon_deck_marks_effect_pal
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x060092C0
+    ldr	r0, =VRAM + 0x92C0
     lsl	r1, r5, #7
     ldr	r2, =icon_deck_marks_effect
     add	r1, r1, r2
     movs	r2, #128
     bl	LoadDataInWordChuncks
     movs	r3, #0
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     movs	r0, #128
     lsl	r0, r0, #4
     add	r2, r2, r0

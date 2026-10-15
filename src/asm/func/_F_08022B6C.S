@@ -5,17 +5,17 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =0x02019EE0
+    ldr	r0, =UnkRam_02019EE0
     movs	r1, #16
     bl	FastClearMemory
     ldr	r4, =PlayerDuelData
     ldr	r1, =0x00005674
     add	r0, r4, #0
     bl	FastClearMemory
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x0000081C
     bl	FastClearMemory
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     movs	r1, #215
     lsl	r1, r1, #4
     bl	FastClearMemory
@@ -25,10 +25,10 @@
     ldr	r0, =EffectContext
     ldr	r1, =0x0000092C
     bl	FastClearMemory
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     movs	r1, #100
     bl	FastClearMemory
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     ldr	r1, =0x000005E4
     bl	FastClearMemory
     ldr	r0, =0x0000562F
@@ -95,7 +95,7 @@
     add	r5, r6, #0
     cmp	r5, #1
     ble	.L_loop_3
-    ldr	r1, =0x02019EE0
+    ldr	r1, =UnkRam_02019EE0
     movs	r0, #250
     lsl	r0, r0, #5
     str	r0, [r1, #4]

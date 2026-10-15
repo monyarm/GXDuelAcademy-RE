@@ -84,8 +84,8 @@ effect_dispatch_table_execute:
     and	r0, r7
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r3, =0x02019F00
-    ldr	r0, =0x0201A550
+    ldr	r3, =DuelState
+    ldr	r0, =UnkRam_0201A550
     add	r0, #229
     ldrb	r0, [r0, #0]
     lsl	r2, r0, #11
@@ -142,7 +142,7 @@ effect_dispatch_table_execute:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     mov	r8, r0
     ldr	r0, [r0, #36]
     lsr	r0, r0, #11
@@ -187,7 +187,7 @@ effect_dispatch_table_execute:
     movs	r5, #0
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r0, =0x0201A550
+    ldr	r0, =UnkRam_0201A550
     mov	ip, r6
     mov	r3, r8
     add	r3, #36
@@ -269,7 +269,7 @@ effect_dispatch_table_execute:
     ldrb	r0, [r0, #2]
     lsl	r1, r0, #29
     lsr	r1, r1, #29
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r2, r4, #0
     movs	r3, #6
@@ -311,7 +311,7 @@ effect_dispatch_table_execute:
     cmp	r0, #0
     beq	.L_skip_12
     add	r2, r1, #0
-    ldr	r3, =0x02019F00
+    ldr	r3, =DuelState
 .L_loop_3:
     mov	r0, sp
     add	r0, r0, r5
@@ -471,7 +471,7 @@ effect_dispatch_table_execute:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r1, =0x02019EE0
+    ldr	r1, =UnkRam_02019EE0
     movs	r2, #1
     add	r0, r2, #0
     ldrb	r1, [r1, #0]
@@ -507,7 +507,7 @@ effect_dispatch_table_execute:
     and	r0, r7
     cmp	r0, #0
     beq	.L_skip_22
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #130
     lsl	r3, r3, #2
     add	r0, r0, r3
@@ -544,7 +544,7 @@ effect_dispatch_table_execute:
     orr	r1, r0
     strh	r1, [r3, #22]
 .L_skip_23:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r2, r0
@@ -570,7 +570,7 @@ effect_dispatch_table_execute:
     and	r0, r7
     cmp	r0, #0
     bne	.L_skip_24
-    ldr	r0, =0x0947240C
+    ldr	r0, =str_special_summon_a_monster_via_fusion_good
     bl	ExamDialogueShow
 .L_skip_24:
     movs	r0, #97

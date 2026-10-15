@@ -1,7 +1,7 @@
 .file "_F_080AA280.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x06004000
+    ldr	r0, =VRAM + 0x4000
     ldr	r1, =bg_name_entry
     movs	r2, #128
     lsl	r2, r2, #6
@@ -11,7 +11,7 @@
     ldr	r1, =bg_name_entry_pal_0
     movs	r2, #160
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r2, #2
@@ -21,7 +21,7 @@
     orr	r0, r1
     asr	r0, r0, #31
     and	r2, r0
-    ldr	r5, =0x06000800
+    ldr	r5, =VRAM + 0x800
     ldr	r1, =bg_name_entry_maps
     lsl	r0, r2, #2
     add	r0, r0, r1
@@ -65,16 +65,16 @@
     add	r1, r2, #0
     cmp	r1, #19
     ble	.L_loop_4
-    ldr	r0, =0x06010400
+    ldr	r0, =OBJ_VRAM + 0x400
     add	r1, r7, #0
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     ldr	r1, =ui_name_entry_menu_tabs_pal_0
     movs	r2, #128
     bl	LoadDataInWordChuncks
-    ldr	r4, =0x0202B0EC
+    ldr	r4, =ScreenWork + 0x2C
     ldr	r1, =ui_name_entry_menu_tabs_layout
     ldr	r2, =0x00200003
     add	r0, r4, #0
@@ -121,25 +121,25 @@
     .word .L_case_5
     .word .L_case_5
 .L_case_3:
-    ldr	r0, =0x0202B0EC
+    ldr	r0, =ScreenWork + 0x2C
     movs	r1, #2
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r0, =0x0202B0EC
+    ldr	r0, =ScreenWork + 0x2C
     movs	r1, #3
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r0, =0x0202B0EC
+    ldr	r0, =ScreenWork + 0x2C
     movs	r1, #22
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
-    ldr	r0, =0x0202B0EC
+    ldr	r0, =ScreenWork + 0x2C
     movs	r1, #0
 .L_skip:
     movs	r2, #0
@@ -147,18 +147,18 @@
     b	.L_skip_2
     .ltorg
 .L_case_2:
-    ldr	r0, =0x0202B0EC
+    ldr	r0, =ScreenWork + 0x2C
     movs	r1, #1
     movs	r2, #0
     bl	F_080E46C0
 .L_skip_2:
-    ldr	r4, =0x0202B0D8
+    ldr	r4, =ScreenWork + 0x18
     add	r1, r4, #0
     add	r1, #20
     add	r0, r4, #0
     movs	r2, #20
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -172,7 +172,7 @@
     movs	r2, #0
     bl	F_080E46C0
 .L_skip_4:
-    ldr	r1, =0x0202B0EC
+    ldr	r1, =ScreenWork + 0x2C
     movs	r0, #32
     ldrb	r2, [r1, #19]
     orr	r0, r2

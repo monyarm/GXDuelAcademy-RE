@@ -8,7 +8,7 @@
     bl	F_0809E29C
     add	r4, r0, #0
 .L_skip:
-    ldr	r5, =0x03001820
+    ldr	r5, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r2, r5, r0
@@ -66,7 +66,7 @@
     and	r0, r3
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x03002EB8
+    ldr	r0, =UnkRam_03002EB8
     strh	r4, [r0, #4]
     bl	F_080E6EF8
     b	.L_skip_10

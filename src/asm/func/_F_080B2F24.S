@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     lsl	r0, r0, #16
     lsr	r6, r0, #16
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -13,7 +13,7 @@
     movs	r2, #1
     movs	r3, #12
     bl	F_080DF004
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x0000180C
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -23,7 +23,7 @@
     beq	.L_skip
     cmp	r0, #3
     beq	.L_skip_2
-    ldr	r0, =0x0946BED0
+    ldr	r0, =str_there_are_no_cards
     bl	F_080DE72C
     movs	r1, #232
     sub	r1, r1, r0
@@ -34,14 +34,14 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =0x0946BED0
+    ldr	r0, =str_there_are_no_cards
     bl	F_080DE72C
     movs	r1, #112
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x0946BED0
+    ldr	r0, =str_there_are_no_cards
     bl	F_080DE72C
     movs	r1, #152
 .L_skip_4:
@@ -52,7 +52,7 @@
     add	r5, r1, #1
 .L_skip_3:
     ldr	r2, =0x0000200B
-    ldr	r4, =0x0946BED0
+    ldr	r4, =str_there_are_no_cards
     add	r0, r5, #0
     movs	r1, #3
     add	r3, r4, #0
@@ -64,7 +64,7 @@
     bl	F_080E03B8
     cmp	r6, #1
     bne	.L_skip_5
-    ldr	r0, =0x0600E240
+    ldr	r0, =VRAM + 0xE240
     movs	r1, #0
     bl	F_080E0A84
     bl	F_080B2D54
@@ -72,7 +72,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x0600B6C0
+    ldr	r0, =VRAM + 0xB6C0
     movs	r1, #0
     bl	F_080E0A84
     bl	F_080B2BC0

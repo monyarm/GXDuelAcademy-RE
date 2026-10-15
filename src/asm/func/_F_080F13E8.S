@@ -14,7 +14,7 @@
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #3
-    ldr	r1, =0x03000E0C
+    ldr	r1, =UnkRam_03000E0C
     add	r2, r0, r1
     cmp	r3, #0
     bge	.L_skip_2
@@ -40,7 +40,7 @@
     movs	r0, #1
     b	.L_return
 .L_skip_5:
-    ldr	r0, =0x03000B48
+    ldr	r0, =SoundDriver
     movs	r1, #218
     lsl	r1, r1, #2
     add	r0, r0, r1

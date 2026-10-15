@@ -31,7 +31,7 @@
     cmp	r4, #0
     bne	.L_skip_4
 .L_skip_3:
-    ldr	r6, =0x0200AAA0
+    ldr	r6, =CardListScreen + 0x800
     movs	r4, #224
     lsl	r4, r4, #2
     add	r6, r6, r4
@@ -56,7 +56,7 @@
 .L_skip_4:
     add	r0, r2, #0
     bl	F_080AF698
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r4, =0x0000E189
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
@@ -158,7 +158,7 @@
     beq	.L_skip_9
     cmp	r7, #22
     beq	.L_skip_10
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x00000C9E
     add	r2, r1, r0
     ldr	r0, =0x000090A6
@@ -192,19 +192,19 @@
     .ltorg
 .L_skip_9:
     ldr	r6, =icon_attribute_large_trap_pal
-    ldr	r0, =0x050000C0
+    ldr	r0, =PLTT + 0xC0
     add	r1, r6, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r6, =icon_attribute_large_trap
-    ldr	r0, =0x060091C0
+    ldr	r0, =VRAM + 0x91C0
     add	r1, r6, #0
     movs	r2, #128
     bl	LoadDataInWordChuncks
     mov	r6, r8
     cmp	r6, #0
     beq	.L_skip_16
-    ldr	r0, =0x050000E0
+    ldr	r0, =PLTT + 0xE0
     ldr	r1, =icon_spell_trap_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -213,7 +213,7 @@
     lsl	r0, r0, #7
     ldr	r1, =icon_spell_trap_counter
     add	r6, r0, r1
-    ldr	r0, =0x06009240
+    ldr	r0, =VRAM + 0x9240
     add	r1, r6, #0
     movs	r2, #128
     bl	LoadDataInWordChuncks
@@ -221,11 +221,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
-    ldr	r0, =0x06009240
+    ldr	r0, =VRAM + 0x9240
     movs	r1, #128
     bl	FastClearMemory
 .L_skip_17:
-    ldr	r6, =0x0200AF3E
+    ldr	r6, =CardListScreen + 0xC9E
     add	r0, r6, #0
     movs	r1, #30
     bl	FastClearMemory
@@ -240,19 +240,19 @@
     .ltorg
 .L_skip_10:
     ldr	r6, =icon_attribute_large_spell_pal
-    ldr	r0, =0x050000C0
+    ldr	r0, =PLTT + 0xC0
     add	r1, r6, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r6, =icon_attribute_large_spell
-    ldr	r0, =0x060091C0
+    ldr	r0, =VRAM + 0x91C0
     add	r1, r6, #0
     movs	r2, #128
     bl	LoadDataInWordChuncks
     mov	r1, r8
     cmp	r1, #0
     beq	.L_skip_19
-    ldr	r0, =0x050000E0
+    ldr	r0, =PLTT + 0xE0
     ldr	r1, =icon_spell_trap_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -261,7 +261,7 @@
     lsl	r0, r0, #7
     ldr	r1, =icon_spell_trap_counter
     add	r6, r0, r1
-    ldr	r0, =0x06009240
+    ldr	r0, =VRAM + 0x9240
     add	r1, r6, #0
     movs	r2, #128
     bl	LoadDataInWordChuncks
@@ -269,11 +269,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
-    ldr	r0, =0x06009240
+    ldr	r0, =VRAM + 0x9240
     movs	r1, #128
     bl	FastClearMemory
 .L_skip_20:
-    ldr	r6, =0x0200AF3E
+    ldr	r6, =CardListScreen + 0xC9E
     add	r0, r6, #0
     movs	r1, #30
     bl	FastClearMemory
@@ -298,7 +298,7 @@
     bne	.L_skip_12
     ldr	r6, =0x0000FFFF
 .L_skip_12:
-    ldr	r4, =0x0200AF40
+    ldr	r4, =CardListScreen + 0xCA0
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #4
@@ -318,7 +318,7 @@
     lsl	r1, r0, #5
     ldr	r0, =icon_attribute_large_light_pal
     add	r6, r1, r0
-    ldr	r0, =0x050000C0
+    ldr	r0, =PLTT + 0xC0
     add	r1, r6, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -326,7 +326,7 @@
     lsl	r1, r6, #7
     ldr	r0, =icon_attribute_large_light
     add	r6, r1, r0
-    ldr	r0, =0x060091C0
+    ldr	r0, =VRAM + 0x91C0
     add	r1, r6, #0
     movs	r2, #128
     bl	LoadDataInWordChuncks
@@ -336,14 +336,14 @@
     lsl	r1, r7, #5
     ldr	r0, =icon_palettes
     add	r6, r1, r0
-    ldr	r0, =0x050000E0
+    ldr	r0, =PLTT + 0xE0
     add	r1, r6, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     lsl	r1, r7, #7
     ldr	r0, =dragon_icon
     add	r6, r1, r0
-    ldr	r0, =0x06009240
+    ldr	r0, =VRAM + 0x9240
     add	r1, r6, #0
     movs	r2, #128
     bl	LoadDataInWordChuncks
@@ -373,7 +373,7 @@
     beq	.L_skip_25
     add	r6, #2
 .L_skip_25:
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r0, =0x0000E189
     add	r1, r1, r0
     movs	r0, #120
@@ -394,7 +394,7 @@
     cmp	r6, r0
     bhi	.L_skip_21
     lsl	r5, r6, #1
-    ldr	r0, =0x0200AAA0
+    ldr	r0, =CardListScreen + 0x800
     add	r5, r5, r0
     movs	r0, #31
     and	r6, r0
@@ -413,21 +413,21 @@
     ldr	r1, [sp, #8]
     cmp	r1, #0
     beq	.L_skip_27
-    ldr	r0, =0x0200AE6C
+    ldr	r0, =CardListScreen + 0xBCC
     movs	r1, #8
     bl	FastClearMemory
     b	.L_skip_28
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
-    ldr	r0, =0x0200AE6C
+    ldr	r0, =CardListScreen + 0xBCC
     ldr	r1, [sp, #0]
     movs	r2, #4
     movs	r3, #1
     bl	F_080AD3F4
 .L_skip_28:
     movs	r2, #0
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     movs	r3, #0
     ldr	r4, =0x00000C0C
     add	r1, r0, r4
@@ -443,7 +443,7 @@
     ble	.L_loop_4
     bl	F_080AF874
     movs	r2, #0
-    ldr	r3, =0x0200AAA0
+    ldr	r3, =CardListScreen + 0x800
     movs	r0, #192
     lsl	r0, r0, #7
     add	r5, r0, #0
@@ -489,7 +489,7 @@
     cmp	r2, #1
     ble	.L_loop_5
 .L_skip_5:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #242
     lsl	r2, r2, #1
     add	r1, r0, r2

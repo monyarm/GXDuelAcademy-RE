@@ -4,19 +4,19 @@
     sub	sp, #4
     lsl	r0, r0, #16
     lsr	r7, r0, #16
-    ldr	r5, =0x0600D800
+    ldr	r5, =VRAM + 0xD800
     movs	r4, #128
     lsl	r4, r4, #4
     add	r0, r5, #0
     add	r1, r4, #0
     bl	FastClearMemory
-    ldr	r0, =0x0600E800
+    ldr	r0, =VRAM + 0xE800
     add	r1, r4, #0
     bl	FastClearMemory
-    ldr	r0, =0x0600B800
+    ldr	r0, =VRAM + 0xB800
     add	r1, r4, #0
     bl	FastClearMemory
-    ldr	r0, =0x0600C800
+    ldr	r0, =VRAM + 0xC800
     add	r1, r4, #0
     bl	FastClearMemory
     movs	r1, #161
@@ -32,7 +32,7 @@
     lsr	r0, r0, #16
     movs	r1, #130
     lsl	r1, r1, #2
-    ldr	r4, =0x0600B806
+    ldr	r4, =VRAM + 0xB806
     ldr	r3, =0x00000301
     add	r2, r4, #0
     bl	F_080C9D34
@@ -56,7 +56,7 @@
     lsl	r3, r3, #16
     lsr	r3, r3, #16
     ldr	r1, =0x00000206
-    ldr	r2, =0x0600B82A
+    ldr	r2, =VRAM + 0xB82A
     bl	F_080C9D34
     add	r6, #12
     add	r5, #2
@@ -75,7 +75,7 @@
     lsr	r3, r3, #16
     movs	r1, #132
     lsl	r1, r1, #2
-    ldr	r2, =0x0600B806
+    ldr	r2, =VRAM + 0xB806
     bl	F_080C9D34
     add	r5, #2
     add	r4, #1

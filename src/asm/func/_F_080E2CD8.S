@@ -3,7 +3,7 @@
     lsl	r0, r0, #16
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r3, #222
     lsl	r3, r3, #1
     add	r2, r2, r3

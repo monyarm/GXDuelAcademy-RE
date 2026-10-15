@@ -66,7 +66,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x094690B4
+    ldr	r0, =str_select_card_on_the_field_to_destroy
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14

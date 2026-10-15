@@ -103,7 +103,7 @@
     blt	.L_skip_9
     b	.L_skip_10
 .L_skip_9:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     str	r2, [sp, #16]
 .L_loop:
     movs	r1, #1
@@ -134,13 +134,13 @@
     ldrb	r0, [r0, #0]
     cmp	r4, r0
     bne	.L_skip_12
-    ldr	r2, =0x02028189
+    ldr	r2, =DuelFieldState + 0x29
     ldrb	r0, [r2, #0]
     cmp	r0, #0
     bne	.L_skip_12
     movs	r1, #115
 .L_skip_12:
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrh	r4, [r0, #2]
     cmp	r4, #48
     bls	.L_skip_13
@@ -179,7 +179,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_11:
-    ldr	r4, =0x02028240
+    ldr	r4, =UnkRam_02028240
     ldrh	r0, [r4, #2]
     sub	r0, #1
     lsl	r0, r0, #16
@@ -326,14 +326,14 @@
     ldr	r2, [sp, #4]
     cmp	r2, r9
     bne	.L_skip_31
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     movs	r3, #1
     add	r0, r3, #0
     ldrb	r1, [r1, #10]
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_31
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r4, #164
     lsl	r4, r4, #1
     add	r0, r1, r4

@@ -1,7 +1,7 @@
 .file "_F_080EA740.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     add	r1, r2, #0
     add	r1, #44
     movs	r0, #1
@@ -10,7 +10,7 @@
     strb	r0, [r1, #0]
     movs	r5, #0
     add	r7, r2, #0
-    ldr	r6, =0x06004B40
+    ldr	r6, =VRAM + 0x4B40
 .L_loop:
     movs	r0, #2
     ldrb	r1, [r7, #8]
@@ -41,7 +41,7 @@
     add	r5, #1
     cmp	r5, #10
     ble	.L_loop
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     add	r1, #44
     movs	r0, #2
     neg	r0, r0

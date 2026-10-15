@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     add	r4, r0, #0
     mov	sl, r1
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrb	r1, [r0, #14]
     add	r5, r0, #0
     cmp	r1, #5
@@ -29,22 +29,22 @@
     .word .L_case_6
 .L_case:
     bl	F_080E2350
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #206
     strh	r0, [r1, #0]
-    ldr	r7, =0x02028160
+    ldr	r7, =DuelFieldState
     movs	r0, #64
     movs	r1, #0
     mov	r9, r1
     ldrh	r2, [r7, #4]
     orr	r0, r2
     strh	r0, [r7, #4]
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =ui_duel_dice
     movs	r2, #16
     movs	r3, #11
     bl	F_080E3D74
-    ldr	r0, =0x050002E0
+    ldr	r0, =OBJ_PLTT + 0xE0
     lsl	r1, r4, #5
     ldr	r2, =ui_duel_dice_pal_0
     add	r1, r1, r2
@@ -53,7 +53,7 @@
     add	r5, r7, #0
     add	r5, #76
     ldr	r6, =ui_duel_dice_layout
-    ldr	r0, =0x02000007
+    ldr	r0, =UnkRam_02000007
     mov	r8, r0
     add	r0, r5, #0
     add	r1, r6, #0
@@ -93,11 +93,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r1, [r0, #6]
     add	r1, #1
     strh	r1, [r0, #6]
-    ldr	r0, =0x04000054
+    ldr	r0, =REG_BLDY
     strh	r1, [r0, #0]
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -109,7 +109,7 @@
     .ltorg
 .L_case_3:
     ldr	r1, =sine_table
-    ldr	r6, =0x02028160
+    ldr	r6, =DuelFieldState
     movs	r0, #127
     ldrh	r2, [r6, #10]
     and	r0, r2
@@ -172,13 +172,13 @@
     b	.L_skip_2
     .ltorg
 .L_case_4:
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     ldr	r1, =0x00580068
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     ldr	r1, =0x00580068
     add	r0, r4, #0
     movs	r2, #0
@@ -197,7 +197,7 @@
     cmp	r0, #0
     bne	.L_skip_2
 .L_skip_3:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
     strb	r0, [r1, #14]
@@ -205,11 +205,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     ldrh	r0, [r4, #6]
     sub	r0, #1
     strh	r0, [r4, #6]
-    ldr	r1, =0x04000054
+    ldr	r1, =REG_BLDY
     strh	r0, [r1, #0]
     lsl	r0, r0, #16
     cmp	r0, #0

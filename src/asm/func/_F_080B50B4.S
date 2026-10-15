@@ -55,7 +55,7 @@
     movs	r1, #9
     b	.L_skip_3
 .L_pool:
-    .word 0x0200BBB0
+    .word CardListData
 .L_pool_2:
     .word 0x0000E188
 .L_pool_3:
@@ -63,7 +63,7 @@
 .L_pool_4:
     .word 0x000070C0
 .L_pool_5:
-    .word 0x0200A2A0
+    .word CardListScreen
 .L_pool_6:
     .word 0x00001804
 .L_pool_7:

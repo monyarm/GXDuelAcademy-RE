@@ -10,7 +10,7 @@
     movs	r0, #1
     movs	r2, #112
     bl	F_08001DCC
-    ldr	r2, =0x03002EF0
+    ldr	r2, =UnkRam_03002EF0
     add	r0, r2, #0
     add	r0, #180
     movs	r1, #1

@@ -29,7 +29,7 @@
     cmp	r7, #0
     beq	.L_skip_7
     bl	F_080E5740
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     movs	r2, #1
     and	r0, r2
     ldr	r2, =0x00000816
@@ -38,7 +38,7 @@
     b	.L_skip_8
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x094687DA
+    ldr	r0, =str_select_heads_or_tails
     ldr	r3, =0x0000289C
     add	r1, r0, r3
     add	r3, #6
@@ -53,7 +53,7 @@
     add	r4, r0, #0
     movs	r1, #1
     and	r4, r1
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
@@ -100,7 +100,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x0946A83A
+    ldr	r0, =str_redo_coin_toss
     bl	AskYesOrNoQuestion
 .L_skip_8:
     ldr	r0, =PlayerDuelData
@@ -115,7 +115,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     ldrh	r0, [r0, #0]

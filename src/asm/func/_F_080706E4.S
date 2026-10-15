@@ -34,7 +34,7 @@
     and	r0, r2
     strb	r0, [r1, #0]
 .L_skip_7:
-    ldr	r0, =0x0946A0FA
+    ldr	r0, =str_select_opponent_s_monster_to_offer
     bl	AskQuestion
     b	.L_skip_8
     .ltorg
@@ -79,7 +79,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x0946A11E
+    ldr	r0, =str_select_another_opponent_s_monster_to_off
     bl	AskQuestion
     b	.L_skip_8
     .ltorg
@@ -111,7 +111,7 @@
     lsl	r4, r4, #15
     movs	r1, #129
     orr	r4, r1
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     ldr	r2, [r5, #28]
     lsl	r2, r2, #15
     lsr	r2, r2, #24

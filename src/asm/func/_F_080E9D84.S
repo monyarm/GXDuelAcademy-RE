@@ -4,7 +4,7 @@
     mov	r7, r9
     mov	r6, r8
     push	{r6, r7}
-    ldr	r6, =0x0202B000
+    ldr	r6, =TimedDuelScreen
     ldrb	r3, [r6, #23]
     lsl	r2, r3, #28
     lsr	r1, r2, #28
@@ -71,7 +71,7 @@
     and	r0, r3
     orr	r0, r1
     strb	r0, [r6, #28]
-    ldr	r0, =0x06000800
+    ldr	r0, =VRAM + 0x800
     movs	r1, #128
     lsl	r1, r1, #5
     bl	FastClearMemory
@@ -296,7 +296,7 @@
     bhi	.L_skip_13
     add	r0, r1, #1
     strh	r0, [r6, #30]
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     add	r0, r4, #0
     add	r0, #216
     strh	r0, [r1, #0]
@@ -304,7 +304,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     movs	r0, #0
     strh	r0, [r1, #0]
     lsl	r0, r3, #24

@@ -1,7 +1,7 @@
 .file "_F_080A44A0.S"
 .thumb
     push	{r4, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -14,9 +14,9 @@
     add	r2, #2
     add	r0, r3, r2
     strh	r1, [r0, #0]
-    ldr	r0, =0x0400004C
+    ldr	r0, =REG_MOSAIC
     strh	r4, [r0, #0]
-    ldr	r2, =0x0400000C
+    ldr	r2, =REG_BG2CNT
     ldrh	r0, [r2, #0]
     movs	r1, #64
     orr	r0, r1

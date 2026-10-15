@@ -32,7 +32,7 @@
     lsr	r0, r0, #16
     mov	sl, r0
     lsr	r3, r3, #16
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r5, #222
     lsl	r5, r5, #1
     add	r0, r1, r5

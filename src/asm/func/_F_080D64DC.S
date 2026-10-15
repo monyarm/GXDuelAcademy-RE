@@ -1,6 +1,6 @@
 .file "_F_080D64DC.S"
 .thumb
-    ldr	r1, =0x0400004A
+    ldr	r1, =REG_WINOUT
     movs	r0, #63
     strh	r0, [r1, #0]
     sub	r1, #2

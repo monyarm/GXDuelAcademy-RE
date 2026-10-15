@@ -13,7 +13,7 @@
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x0946C836
+    ldr	r0, =str_custom
 .L_return:
     bx	lr
     .ltorg

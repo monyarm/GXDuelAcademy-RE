@@ -1,7 +1,7 @@
 .file "_F_08085234.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldr	r1, [r0, #0]
     lsl	r1, r1, #11
     lsr	r3, r1, #22
@@ -12,7 +12,7 @@
     bgt	.L_skip
     cmp	r0, #7
     blt	.L_skip
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x000070BE
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
@@ -20,7 +20,7 @@
     movs	r2, #0
     cmp	r2, r3
     bge	.L_return
-    ldr	r7, =0x0200A270
+    ldr	r7, =CardListParams
     mov	ip, r7
     movs	r5, #255
     lsl	r5, r5, #11

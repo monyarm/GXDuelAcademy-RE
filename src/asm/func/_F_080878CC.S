@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     movs	r4, #0
     movs	r5, #0
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
 .L_loop:
     ldr	r1, =0x0000181C
     add	r0, r2, r1
@@ -19,7 +19,7 @@
     add	r1, r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #11
-    ldr	r3, =0x06011400
+    ldr	r3, =OBJ_VRAM + 0x1400
     add	r1, r1, r3
     ldr	r0, =ui_deck_command_arrows
     movs	r2, #8
@@ -32,7 +32,7 @@
     add	r1, r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #11
-    ldr	r0, =0x06011400
+    ldr	r0, =OBJ_VRAM + 0x1400
     add	r1, r1, r0
     ldr	r0, =ui_deck_edit_commands
     movs	r2, #32
@@ -42,7 +42,7 @@
     add	r0, r4, #1
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
 .L_skip:
     add	r5, #1
     cmp	r5, #15

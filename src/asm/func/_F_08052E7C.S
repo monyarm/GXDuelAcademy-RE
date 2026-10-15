@@ -24,7 +24,7 @@
     bl	F_08010C10
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =0x094692E6
+    ldr	r0, =str_select_your_monster_to_equip
     bl	AskQuestion
     ldr	r2, [r5, #0]
     lsl	r1, r2, #14

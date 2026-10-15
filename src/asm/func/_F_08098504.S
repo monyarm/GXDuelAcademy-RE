@@ -213,7 +213,7 @@
     beq	.L_skip_14
     b	.L_loop
 .L_skip_14:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     strb	r5, [r0, #27]
     mov	r0, r8
     add	sp, #12

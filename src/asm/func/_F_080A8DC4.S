@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldrh	r0, [r4, #0]
     lsl	r2, r0, #21
     lsr	r1, r2, #28
@@ -58,7 +58,7 @@
     movs	r2, #0
     bl	F_080E46C0
 .L_skip_2:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -68,7 +68,7 @@
     cmp	r0, #0
     beq	.L_skip_5
     bl	F_080A89F8
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrb	r1, [r2, #0]
     movs	r0, #96
     and	r0, r1
@@ -95,7 +95,7 @@
 .L_skip_6:
     movs	r6, #1
 .L_skip_5:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -106,7 +106,7 @@
     cmp	r0, #0
     beq	.L_skip_7
     bl	F_080A8A44
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldrb	r1, [r4, #0]
     movs	r0, #96
     and	r0, r1
@@ -137,7 +137,7 @@
 .L_skip_7:
     cmp	r6, #0
     beq	.L_skip_9
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #0]
     lsl	r2, r0, #21
     lsr	r1, r2, #28
@@ -160,7 +160,7 @@
     beq	.L_skip_9
     bl	F_080AA048
 .L_skip_9:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -172,7 +172,7 @@
     mov	r1, r8
     cmp	r1, #0
     beq	.L_skip_12
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     movs	r1, #64
     neg	r1, r1
     ldrb	r2, [r0, #20]
@@ -183,7 +183,7 @@
 .L_skip_12:
     cmp	r7, #0
     beq	.L_skip_14
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     movs	r1, #64
     neg	r1, r1
     ldrb	r3, [r0, #20]
@@ -193,7 +193,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     movs	r1, #64
     neg	r1, r1
     ldrb	r2, [r0, #20]
@@ -207,7 +207,7 @@
     movs	r3, #1
     mov	r9, r3
 .L_skip_11:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r4, r0, r1
@@ -216,7 +216,7 @@
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_15
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     movs	r0, #64
     neg	r0, r0
     ldrb	r3, [r1, #20]
@@ -232,7 +232,7 @@
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_16
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     movs	r1, #64
     neg	r1, r1
     ldrb	r2, [r0, #20]
@@ -250,7 +250,7 @@
     mov	r1, r9
     cmp	r1, #0
     beq	.L_skip_4
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     movs	r0, #17
     neg	r0, r0
     ldrb	r3, [r2, #0]
@@ -300,7 +300,7 @@
     movs	r2, #0
     bl	F_080E46C0
 .L_skip_20:
-    ldr	r0, =0x0202B0EC
+    ldr	r0, =ScreenWork + 0x2C
     movs	r1, #7
     neg	r1, r1
     ldrb	r2, [r0, #19]

@@ -4,13 +4,13 @@
     mov	r7, r9
     mov	r6, r8
     push	{r6, r7}
-    ldr	r6, =0x0200BBB0
+    ldr	r6, =CardListData
     ldr	r0, =0x0000E188
     add	r0, r0, r6
     mov	r9, r0
     ldr	r1, =0x000070C4
     mov	r8, r1
-    ldr	r5, =0x0200A2A0
+    ldr	r5, =CardListScreen
     ldr	r2, =0x00001901
     add	r7, r5, r2
     ldrb	r4, [r7, #0]
@@ -70,9 +70,9 @@
     lsr	r0, r0, #18
     add	r0, r0, r6
     add	r5, r1, r0
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     strh	r4, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1
@@ -82,8 +82,8 @@
     ldr	r0, [r5, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #21
-    ldr	r2, =0x0203B0C0
-    ldr	r3, =0x0202B0C0
+    ldr	r2, =UnkRam_0203B0C0
+    ldr	r3, =ScreenWork
     movs	r1, #0
     bl	F_08003B5C
     ldr	r0, =0x0000E189
@@ -137,7 +137,7 @@
 .L_skip_11:
     movs	r0, #0
     bl	F_080B8B58
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001901
     add	r0, r0, r1
     movs	r1, #3
@@ -160,7 +160,7 @@
     movs	r0, #5
     bl	F_080B8B58
     bl	F_080B986C
-    ldr	r2, =0x0203B520
+    ldr	r2, =UnkRam_0203B520
     movs	r0, #3
     neg	r0, r0
     ldrb	r1, [r2, #0]

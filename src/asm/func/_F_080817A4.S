@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     movs	r7, #0
     movs	r3, #0
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     movs	r0, #1
     ldrb	r1, [r1, #10]
     and	r0, r1
@@ -11,7 +11,7 @@
     beq	.L_skip
     b	.L_return
 .L_skip:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     movs	r1, #144
     lsl	r1, r1, #1
     ldrh	r2, [r0, #4]
@@ -21,7 +21,7 @@
     add	r4, r0, #0
     cmp	r1, r2
     bne	.L_skip_2
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     ldrb	r1, [r1, #1]
     and	r0, r1
@@ -31,7 +31,7 @@
 .L_skip_2:
     cmp	r3, #0
     bne	.L_skip_3
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #32
     ldrb	r1, [r1, #31]
     and	r0, r1
@@ -84,7 +84,7 @@
     and	r0, r2
     strh	r0, [r4, #4]
 .L_skip_8:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     ldrb	r2, [r1, #1]
     and	r0, r2
@@ -106,20 +106,20 @@
     and	r0, r1
     cmp	r0, #12
     bne	.L_skip_11
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #32
     ldrh	r1, [r1, #4]
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_11
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     ldrb	r1, [r1, #1]
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_12
 .L_skip_11:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #32
     ldrb	r1, [r1, #31]
     and	r0, r1
@@ -130,13 +130,13 @@
     b	.L_skip_14
     .ltorg
 .L_skip_13:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0x0000FF7F
     ldrh	r2, [r1, #4]
     and	r0, r2
     strh	r0, [r1, #4]
 .L_skip_14:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     ldrb	r2, [r1, #1]
     and	r0, r2

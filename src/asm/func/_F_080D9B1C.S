@@ -8,7 +8,7 @@
     movs	r5, #0
     cmp	r1, #0
     bne	.L_skip
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r0, #216
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -16,7 +16,7 @@
     cmp	r0, r2
     beq	.L_skip_2
 .L_skip:
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     add	r2, r4, #0
     add	r2, #216
     movs	r0, #15
@@ -40,7 +40,7 @@
     strh	r0, [r1, #0]
     movs	r5, #1
 .L_skip_2:
-    ldr	r2, =0x0203B540
+    ldr	r2, =ShopState
     add	r1, r2, #0
     add	r1, #216
     movs	r0, #64

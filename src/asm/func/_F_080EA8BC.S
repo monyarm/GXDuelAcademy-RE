@@ -18,7 +18,7 @@
     sub	r0, r0, r2
     lsl	r0, r0, #1
     add	r0, r0, r1
-    ldr	r1, =0x060009C2
+    ldr	r1, =VRAM + 0x9C2
     add	r0, r0, r1
     ldr	r2, =0x0000300C
     add	r1, r2, #0

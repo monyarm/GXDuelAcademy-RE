@@ -58,16 +58,16 @@
     beq	.L_skip_6
     b	.L_case_2
 .L_skip_5:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #128
     strh	r0, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_7
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_7:
     lsl	r1, r4, #7
     ldr	r0, =sprites_field_hands + 0x2400
@@ -80,16 +80,16 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     ldr	r0, =0x00008080
     strh	r0, [r1, #2]
     add	r0, r5, #0
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_9
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_9:
     lsl	r1, r4, #6
     ldr	r0, =sprites_field_hands + 0x4000
@@ -103,17 +103,17 @@
     beq	.L_skip_12
     b	.L_case_2
 .L_skip_11:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_13
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_13:
     lsl	r1, r4, #7
     ldr	r0, =sprites_field_hands + 0x2000
@@ -121,16 +121,16 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     ldr	r0, =0x00008080
     strh	r0, [r1, #2]
     add	r0, r5, #0
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_15
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_15:
     lsl	r1, r4, #6
     ldr	r0, =sprites_field_hands + 0x4000
@@ -144,17 +144,17 @@
     beq	.L_skip_17
     b	.L_case_2
 .L_skip_16:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_18
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_18:
     lsl	r1, r4, #7
     ldr	r0, =sprites_field_hands + 0x1C00
@@ -162,16 +162,16 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     ldr	r0, =0x00008080
     strh	r0, [r1, #2]
     add	r0, r5, #0
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_19
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_19:
     lsl	r1, r4, #6
     ldr	r0, =sprites_field_hands + 0x3800
@@ -222,16 +222,16 @@
     beq	.L_skip_22
     b	.L_case_2
 .L_skip_21:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #64
     strh	r0, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_23
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_23:
     lsl	r1, r4, #6
     ldr	r0, =sprites_field_hands + 0x1000
@@ -244,16 +244,16 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #64
     strh	r0, [r1, #2]
     add	r0, r5, #0
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_25
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_25:
     lsl	r1, r4, #6
     ldr	r0, =sprites_field_hands + 0x2C00
@@ -271,17 +271,17 @@
     beq	.L_skip_27
     b	.L_case_2
 .L_skip_26:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_28
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_28:
     lsl	r1, r4, #7
     ldr	r0, =sprites_field_hands + 0x1400
@@ -289,16 +289,16 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #64
     strh	r0, [r1, #2]
     add	r0, r5, #0
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_29
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_29:
     lsl	r1, r4, #6
     ldr	r0, =sprites_field_hands + 0x2C00
@@ -316,17 +316,17 @@
     beq	.L_skip_31
     b	.L_case_2
 .L_skip_30:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_32
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_32:
     lsl	r1, r4, #7
     ldr	r0, =sprites_field_hands + 0x1800
@@ -343,16 +343,16 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     ldr	r0, =0x00008080
     strh	r0, [r1, #2]
     add	r0, r5, #0
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_33
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_33:
     lsl	r1, r4, #6
     ldr	r0, =sprites_field_hands + 0x3000
@@ -422,7 +422,7 @@
 .L_skip_34:
     lsl	r3, r2, #16
     orr	r3, r1
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     ldrh	r4, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]

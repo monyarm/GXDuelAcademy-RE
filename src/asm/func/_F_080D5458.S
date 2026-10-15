@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     movs	r4, #0
     movs	r5, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #254
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -13,7 +13,7 @@
     movs	r1, #10
     bl	F_080AE0C0
     bl	F_080D4788
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     ldr	r2, =0x000017A4
     add	r0, r0, r2
     ldr	r0, [r0, #0]
@@ -42,7 +42,7 @@
     bl	F_080B8AA4
     b	.L_case_4
 .L_case:
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     ldr	r3, =0x000017A4
     add	r0, r0, r3
     movs	r4, #1
@@ -54,11 +54,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x000018EC
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r3, =0x000070C0
     add	r1, r2, r3
     ldr	r1, [r1, #0]
@@ -75,7 +75,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x000018E4
     add	r1, r1, r0
     movs	r0, #2
@@ -86,7 +86,7 @@
     bl	F_080B6710
 .L_case_4:
     movs	r2, #0
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     ldr	r1, =0x000017A4
     add	r0, r0, r1
     ldr	r0, [r0, #0]
@@ -108,8 +108,8 @@
     bl	F_080ADC6C
     cmp	r5, #0
     beq	.L_skip_2
-    ldr	r1, =0x0200A2A0
-    ldr	r0, =0x0200BBB0
+    ldr	r1, =CardListScreen
+    ldr	r0, =CardListData
     ldr	r2, =0x0000E188
     add	r0, r0, r2
     ldr	r0, [r0, #0]

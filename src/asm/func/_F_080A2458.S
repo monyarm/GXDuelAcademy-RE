@@ -8,7 +8,7 @@
     sub	sp, #116
     movs	r0, #0
     mov	sl, r0
-    ldr	r2, =0x03001820
+    ldr	r2, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r1, r2, r0
@@ -16,7 +16,7 @@
     ldrb	r1, [r1, #0]
     and	r0, r1
     add	r5, r2, #0
-    ldr	r6, =0x03001800
+    ldr	r6, =UnkRam_03001800
     cmp	r0, #0
     bne	.L_skip
     mov	r1, sl
@@ -140,7 +140,7 @@
     and	r0, r1
     add	r1, r5, #0
     bl	BiosMod
-    ldr	r1, =0x03001800
+    ldr	r1, =UnkRam_03001800
     add	r0, r8
     ldrb	r0, [r0, #0]
     movs	r2, #0
@@ -225,7 +225,7 @@
 .L_case_6:
     bl	F_080E6EF8
 .L_skip_4:
-    ldr	r1, =0x03001800
+    ldr	r1, =UnkRam_03001800
 .L_skip_9:
     ldrh	r0, [r1, #0]
     add	r0, #1

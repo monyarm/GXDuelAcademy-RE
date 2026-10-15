@@ -13,7 +13,7 @@
     movs	r0, #142
     lsl	r0, r0, #15
     orr	r0, r6
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     add	r1, r4, r1
     ldrb	r1, [r1, #0]
     lsl	r2, r1, #1

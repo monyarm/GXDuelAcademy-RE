@@ -7,7 +7,7 @@ ExamDuelDisplayCardIcons:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #8
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -22,9 +22,9 @@ ExamDuelDisplayCardIcons:
     ldrh	r0, [r0, #0]
     cmp	r7, r0
     bcs	.L_skip
-    ldr	r0, =0x097D7124
+    ldr	r0, =L_08017D7100 + 0x24
     mov	sl, r0
-    ldr	r1, =0x06010000
+    ldr	r1, =OBJ_VRAM
     mov	r8, r1
 .L_loop_2:
     lsl	r5, r7, #1
@@ -44,7 +44,7 @@ ExamDuelDisplayCardIcons:
     bl	F_080A60A0
     movs	r1, #0
     ldrsh	r0, [r4, r1]
-    ldr	r2, =0x097D712C
+    ldr	r2, =L_08017D7100 + 0x2C
     add	r5, r5, r2
     ldrh	r4, [r5, #0]
     lsl	r1, r4, #5

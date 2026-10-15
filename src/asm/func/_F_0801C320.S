@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #20
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     mov	r9, r0
     ldrh	r1, [r0, #2]
     mov	r8, r1
@@ -55,7 +55,7 @@
     lsr	r0, r0, #25
     cmp	r0, #1
     bne	.L_skip
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     ldrb	r1, [r1, #1]
     and	r0, r1
@@ -169,7 +169,7 @@
     add	r2, sp, #4
     mov	r1, sp
     bl	F_0800A3B4
-    ldr	r2, =0x020214E0
+    ldr	r2, =UnkRam_020214E0
     ldr	r0, =0x0000090D
     add	r2, r2, r0
     ldrb	r3, [r2, #0]

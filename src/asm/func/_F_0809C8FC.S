@@ -7,7 +7,7 @@
     ldr	r0, [r0, #0]
     movs	r1, #240
     lsl	r1, r1, #2
-    ldr	r4, =0x03001844
+    ldr	r4, =UnkRam_03001844
     movs	r2, #15
     add	r3, r4, #0
     bl	F_080CBAEC

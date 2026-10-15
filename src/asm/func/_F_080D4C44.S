@@ -4,7 +4,7 @@
     add	r6, r0, #0
     lsl	r6, r6, #16
     lsr	r6, r6, #16
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -14,7 +14,7 @@
     movs	r2, #1
     movs	r3, #12
     bl	F_080DF004
-    ldr	r5, =0x0946BED0
+    ldr	r5, =str_there_are_no_cards
     add	r0, r5, #0
     bl	F_080DE72C
     movs	r4, #168
@@ -35,14 +35,14 @@
     bl	F_080E03B8
     cmp	r6, #1
     bne	.L_skip
-    ldr	r0, =0x0600E240
+    ldr	r0, =VRAM + 0xE240
     movs	r1, #0
     bl	F_080E0A84
     bl	F_080B2D54
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r0, =0x0600B6C0
+    ldr	r0, =VRAM + 0xB6C0
     movs	r1, #0
     bl	F_080E0A84
     bl	F_080B2BC0

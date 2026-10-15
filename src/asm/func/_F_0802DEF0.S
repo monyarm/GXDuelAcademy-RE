@@ -20,7 +20,7 @@
     lsr	r0, r0, #24
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r4, =0x0946AA4A
+    ldr	r4, =str_select_5_s_7_to_send_to_the_graveyard
     ldr	r0, =0x0000147A
     bl	F_080DD72C
     lsl	r0, r0, #16

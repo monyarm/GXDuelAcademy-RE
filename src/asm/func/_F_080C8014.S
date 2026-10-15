@@ -1,7 +1,7 @@
 .file "_F_080C8014.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x02019D70
+    ldr	r4, =UnkRam_02019D70
     ldrb	r0, [r4, #1]
     cmp	r0, #1
     beq	.L_skip
@@ -19,7 +19,7 @@
     b	.L_skip_4
 .L_skip_3:
     bl	F_080C6EF8
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -136,7 +136,7 @@
     .hword 0x0000
     push	{r4, r5, r6, r7, lr}
     bl	F_080C6EF8
-    ldr	r0, =0x02019D70
+    ldr	r0, =UnkRam_02019D70
     ldrb	r0, [r0, #1]
     cmp	r0, #6
     bls	.L_skip_15
@@ -158,7 +158,7 @@
     .word .L_case_6
     .word .L_case_7
 .L_case:
-    ldr	r4, =0x02019D94
+    ldr	r4, =UnkRam_02019D94
     add	r0, r4, #0
     movs	r1, #3
     movs	r2, #1
@@ -167,7 +167,7 @@
     b	.L_skip_17
     .ltorg
 .L_case_2:
-    ldr	r3, =0x02019D70
+    ldr	r3, =UnkRam_02019D70
     ldrh	r2, [r3, #8]
     lsr	r1, r2, #4
     lsl	r1, r1, #24
@@ -198,7 +198,7 @@
     .ltorg
 .L_case_3:
     bl	F_080293DC
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     ldr	r0, =0x0000042C
     add	r1, r1, r0
     movs	r0, #4
@@ -206,13 +206,13 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_20
-    ldr	r0, =0x04000128
+    ldr	r0, =REG_SIOCNT
     ldrh	r1, [r0, #0]
     movs	r0, #8
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_20
-    ldr	r2, =0x02019D70
+    ldr	r2, =UnkRam_02019D70
     ldrh	r0, [r2, #6]
     add	r0, #1
     strh	r0, [r2, #6]
@@ -237,7 +237,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_20:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #224
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -250,7 +250,7 @@
     ldr	r1, =0x0000082E
     add	r0, r0, r1
     strh	r2, [r0, #0]
-    ldr	r0, =0x02019D70
+    ldr	r0, =UnkRam_02019D70
     strh	r2, [r0, #6]
     ldrb	r1, [r0, #1]
     add	r1, #1
@@ -260,7 +260,7 @@
     b	.L_return_2
     .ltorg
 .L_case_4:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r3, #224
     lsl	r3, r3, #1
     add	r6, r2, r3
@@ -283,7 +283,7 @@
     cmp	r0, #0
     beq	.L_skip_24
 .L_skip_23:
-    ldr	r1, =0x02019D70
+    ldr	r1, =UnkRam_02019D70
     movs	r0, #2
     ldrb	r3, [r1, #8]
     orr	r0, r3
@@ -291,7 +291,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_24:
-    ldr	r0, =0x02019D70
+    ldr	r0, =UnkRam_02019D70
     ldrh	r1, [r0, #6]
     add	r1, #1
     strh	r1, [r0, #6]
@@ -309,7 +309,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     ldr	r2, =0x0000042C
     add	r1, r1, r2
     movs	r0, #4
@@ -365,7 +365,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #224
     lsl	r3, r3, #1
     add	r0, r0, r3
@@ -387,7 +387,7 @@
     cmp	r0, #0
     beq	.L_skip_30
 .L_skip_29:
-    ldr	r1, =0x02019D70
+    ldr	r1, =UnkRam_02019D70
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -396,7 +396,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_30:
-    ldr	r4, =0x02019D70
+    ldr	r4, =UnkRam_02019D70
     ldrh	r0, [r4, #2]
     ldr	r3, =0x0000082C
     add	r1, r2, r3
@@ -408,9 +408,9 @@
     b	.L_skip_17
     .ltorg
 .L_case_6:
-    ldr	r5, =0x02019D70
+    ldr	r5, =UnkRam_02019D70
     ldrh	r0, [r5, #2]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #224
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -427,7 +427,7 @@
     movs	r0, #15
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #3
     neg	r0, r0
     ldrb	r2, [r1, #8]
@@ -441,7 +441,7 @@
     ldr	r0, [r0, #0]
     str	r0, [r1, #4]
     ldr	r2, =0x00002008
-    ldr	r4, =0x0946D126
+    ldr	r4, =str_traded_cards
     movs	r0, #2
     movs	r1, #3
     add	r3, r4, #0
@@ -451,7 +451,7 @@
     movs	r2, #7
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r0, =0x06006040
+    ldr	r0, =VRAM + 0x6040
     movs	r1, #0
     bl	F_080E0A84
     ldrh	r0, [r5, #4]
@@ -463,9 +463,9 @@
     b	.L_skip_22
     .ltorg
 .L_case_7:
-    ldr	r4, =0x02019D70
+    ldr	r4, =UnkRam_02019D70
     ldrh	r0, [r4, #2]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r3, #224
     lsl	r3, r3, #1
     add	r1, r1, r3

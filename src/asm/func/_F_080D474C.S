@@ -4,7 +4,7 @@
     movs	r4, #160
     lsl	r4, r4, #19
     bl	F_080AD6D4
-    ldr	r0, =0x06009540
+    ldr	r0, =VRAM + 0x9540
     ldr	r1, =ui_deck_slot_blink
     movs	r2, #64
     bl	LoadDataInWordChuncks

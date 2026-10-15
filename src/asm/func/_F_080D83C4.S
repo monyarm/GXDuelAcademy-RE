@@ -1,7 +1,7 @@
 .file "_F_080D83C4.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     add	r6, r4, #0
     add	r6, #222
     ldrb	r5, [r6, #0]

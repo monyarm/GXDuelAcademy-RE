@@ -76,7 +76,7 @@
 .L_pool_3:
     .word card_number_to_id
 .L_pool_4:
-    .word 0x02020C20
+    .word UnkRam_02020C20
 .L_pool_5:
     .word 0x00002B08
 .L_pool_6:
@@ -413,7 +413,7 @@
     b	.L_skip_21
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_18:
-    .word 0x02027860
+    .word TargetSelect
 .L_pool_19:
     .word 0x00008062
 .L_pool_20:
@@ -434,7 +434,7 @@
     b	.L_skip_25
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_23:
-    .word 0x020278D0
+    .word PromptState
 .L_pool_24:
     .word 0x00000816
 .L_skip_24:
@@ -457,7 +457,7 @@
     strh	r0, [r2, #0]
     b	.L_skip_21
 .L_pool_25:
-    .word 0x0946AFD2
+    .word str_this_card_destroyed_your_opponent_s_mons
 .L_pool_26:
     .word PlayerDuelData
 .L_pool_27:
@@ -596,7 +596,7 @@
 .L_pool_29:
     .word 0x00000816
 .L_pool_30:
-    .word 0x02020C20
+    .word UnkRam_02020C20
 .L_pool_31:
     .word 0x0000803B
 .L_pool_32:
@@ -651,7 +651,7 @@
 .L_pool_40:
     .word 0x0000803C
 .L_pool_41:
-    .word 0x02020C20
+    .word UnkRam_02020C20
 .L_pool_42:
     .word 0x0000803B
 .L_pool_43:

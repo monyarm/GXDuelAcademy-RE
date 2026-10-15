@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     ldr	r4, =0xFFFFFDFC
     add	sp, r4
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     add	r1, r2, #0
     add	r1, #44
     movs	r0, #1
@@ -24,7 +24,7 @@
     movs	r0, #1
     str	r0, [sp, #0]
     add	r0, sp, #4
-    ldr	r1, =0x0946D964
+    ldr	r1, =str_timed_duel_level_6_d_7
     add	r2, r4, #0
     movs	r3, #0
     bl	F_080E2048
@@ -39,14 +39,14 @@
     add	r3, sp, #4
     bl	F_080E03B8
     lsl	r0, r5, #11
-    ldr	r2, =0x06004B40
+    ldr	r2, =VRAM + 0x4B40
     add	r0, r0, r2
     movs	r1, #0
     bl	F_080E0A84
     add	r5, r4, #0
     cmp	r5, #4
     ble	.L_loop
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     add	r1, #44
     movs	r0, #2
     neg	r0, r0

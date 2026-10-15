@@ -46,7 +46,7 @@
 .L_skip_3:
     asr	r1, r0, #8
     add	r1, #80
-    ldr	r0, =0x02019ECC
+    ldr	r0, =UnkRam_02019ECC
     lsl	r1, r1, #16
     orr	r3, r1
     add	r1, r3, #0

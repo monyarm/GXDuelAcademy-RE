@@ -8,7 +8,7 @@
     lsl	r0, r0, #24
     lsr	r6, r0, #24
     movs	r3, #0
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r2, =0x000070BE
     add	r0, r1, r2
     ldrh	r5, [r0, #0]
@@ -32,7 +32,7 @@
     lsr	r0, r0, #31
     mov	r2, ip
     mul	r2, r0
-    ldr	r4, =0x0200BBB0
+    ldr	r4, =CardListData
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #4
@@ -70,7 +70,7 @@
     cmp	r3, r5
     blt	.L_loop
 .L_skip:
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x000070BE
     add	r4, r0, r1
     ldrh	r2, [r4, #0]
@@ -100,7 +100,7 @@
     strh	r0, [r3, #0]
     ldrh	r0, [r4, #0]
     lsl	r2, r0, #2
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     add	r2, r1, r2
     lsl	r3, r6, #11
     ldr	r0, [r2, #0]
@@ -110,7 +110,7 @@
     str	r0, [r2, #0]
     ldrh	r2, [r4, #0]
     lsl	r1, r2, #2
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     add	r1, r0, r1
     movs	r0, #25
     neg	r0, r0

@@ -52,7 +52,7 @@
     mul	r2, r0
     add	r0, r2, #0
     add	r0, r5, r0
-    ldr	r3, =0x02024A74
+    ldr	r3, =UnkRam_02024A74
     add	r0, r0, r3
     ldrb	r2, [r0, #0]
     movs	r1, #127
@@ -130,7 +130,7 @@
     ldr	r1, =0x00002B08
     mul	r0, r1
     add	r0, r5, r0
-    ldr	r2, =0x02024AF4
+    ldr	r2, =UnkRam_02024AF4
     add	r0, r0, r2
     ldrb	r2, [r0, #0]
     add	r0, r2, #0

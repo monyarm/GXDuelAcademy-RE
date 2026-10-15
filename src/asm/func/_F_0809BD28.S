@@ -1,7 +1,7 @@
 .file "_F_0809BD28.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r2, #8]
@@ -19,7 +19,7 @@
     movs	r0, #16
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r4, =0x0946C59A
+    ldr	r4, =str_yes
     add	r0, r4, #0
     bl	F_080DE72C
     lsr	r1, r0, #31
@@ -38,7 +38,7 @@
     movs	r2, #15
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r0, =0x06016A00
+    ldr	r0, =OBJ_VRAM + 0x6A00
     movs	r1, #0
     bl	F_080E0EA4
     movs	r0, #16
@@ -61,7 +61,7 @@
     movs	r2, #15
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r0, =0x06017200
+    ldr	r0, =OBJ_VRAM + 0x7200
     movs	r1, #0
     bl	F_080E0EA4
     pop	{r4, r5, r6, r7}

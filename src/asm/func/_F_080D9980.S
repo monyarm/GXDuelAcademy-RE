@@ -1,7 +1,7 @@
 .file "_F_080D9980.S"
 .thumb
     push	{lr}
-    ldr	r1, =0x06001A10
+    ldr	r1, =VRAM + 0x1A10
     movs	r0, #0
     movs	r3, #186
 .L_loop_2:
@@ -25,7 +25,7 @@
     bl	F_080D9938
     movs	r0, #132
     lsl	r0, r0, #1
-    ldr	r1, =0x0203B540
+    ldr	r1, =ShopState
     add	r1, #114
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #23

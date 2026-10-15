@@ -5,7 +5,7 @@
     ldr	r0, [r5, #0]
     lsl	r0, r0, #21
     lsr	r4, r0, #21
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x000018D8
     add	r1, r2, r0
     movs	r6, #1
@@ -20,7 +20,7 @@
     movs	r1, #128
     bl	FastClearMemory
 .L_skip:
-    ldr	r0, =0x02006190
+    ldr	r0, =TextState
     movs	r1, #2
     ldrb	r2, [r0, #8]
     orr	r1, r2
@@ -36,7 +36,7 @@
     bhi	.L_skip_2
     cmp	r4, #0
     beq	.L_skip_2
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -55,14 +55,14 @@
     b	.L_skip_4
     .ltorg
 .L_skip_3:
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r4, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]
     ldr	r0, =card_names
 .L_skip_4:
     add	r4, r1, r0
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001810
     add	r0, r0, r1
     ldr	r3, [r0, #0]
@@ -87,7 +87,7 @@
     movs	r1, #0
     bl	F_080AF4E8
 .L_skip_2:
-    ldr	r0, =0x06009840
+    ldr	r0, =VRAM + 0x9840
     movs	r1, #0
     bl	F_080E0A84
     pop	{r4, r5, r6}

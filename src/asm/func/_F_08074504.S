@@ -1,7 +1,7 @@
 .file "_F_08074504.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r5, =0x02019EF0
+    ldr	r5, =UnkRam_02019EF0
     ldrb	r4, [r5, #2]
     cmp	r4, #4
     bne	.L_skip
@@ -122,7 +122,7 @@
     cmp	r0, #0
     bne	.L_skip_7
 .L_skip_13:
-    ldr	r0, =0x02019EF0
+    ldr	r0, =UnkRam_02019EF0
     movs	r1, #0
     strb	r1, [r0, #3]
     movs	r1, #100
@@ -138,7 +138,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_17
-    ldr	r0, =0x02019EF0
+    ldr	r0, =UnkRam_02019EF0
     movs	r2, #0
     movs	r1, #100
     strb	r1, [r0, #2]

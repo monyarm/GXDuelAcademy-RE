@@ -2,11 +2,11 @@
 .thumb
     push	{r4, r5, lr}
     sub	sp, #16
-    ldr	r1, =0x0946D8E2
+    ldr	r1, =str_deck_list
     mov	r0, sp
     bl	F_080E1E08
     movs	r4, #8
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #3
     neg	r0, r0
     ldrb	r2, [r1, #8]
@@ -25,10 +25,10 @@
     movs	r2, #11
     mov	r3, sp
     bl	F_080E03B8
-    ldr	r0, =0x060080C0
+    ldr	r0, =VRAM + 0x80C0
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r2, =0x0200AAA0
+    ldr	r2, =CardListScreen + 0x800
     movs	r3, #6
     movs	r1, #8
 .L_loop:
@@ -42,7 +42,7 @@
     sub	r0, r0, r4
     lsl	r0, r0, #1
     add	r2, r2, r0
-    ldr	r5, =0x0200AACC
+    ldr	r5, =CardListScreen + 0x82C
     cmp	r4, #0
     ble	.L_skip
     add	r1, r4, #0
@@ -62,7 +62,7 @@
     add	r0, #64
     movs	r1, #16
     bl	FastClearMemory
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r0, =0x0000E188
     add	r1, r1, r0
     movs	r0, #1
@@ -96,7 +96,7 @@
     lsl	r1, r0, #3
     add	r1, r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0x02004AE8
+    ldr	r0, =UnkRam_02004AE8
     add	r1, r1, r0
     mov	r0, sp
     bl	F_080E1E08
@@ -104,7 +104,7 @@
     mov	r1, sp
     movs	r0, #0
     strb	r0, [r1, #8]
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -135,10 +135,10 @@
     movs	r2, #11
     mov	r3, sp
     bl	F_080E03B8
-    ldr	r0, =0x060082C0
+    ldr	r0, =VRAM + 0x82C0
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r2, =0x0200AAA0
+    ldr	r2, =CardListScreen + 0x800
     movs	r0, #30
     sub	r0, r0, r4
     lsl	r0, r0, #1
@@ -159,7 +159,7 @@
     sub	r0, r0, r4
     lsl	r0, r0, #1
     add	r2, r2, r0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     cmp	r4, #0
     ble	.L_skip_8
     add	r1, r4, #0

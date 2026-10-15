@@ -22,7 +22,7 @@
     movs	r2, #15
     movs	r3, #14
     bl	CardPileBackgroundLoad
-    ldr	r0, =0x06001800
+    ldr	r0, =VRAM + 0x1800
     movs	r1, #8
     str	r1, [sp, #0]
     ldr	r1, =scene_pda_ui_1

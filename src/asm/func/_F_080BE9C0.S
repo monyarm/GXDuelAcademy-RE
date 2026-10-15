@@ -1,6 +1,6 @@
 .file "_F_080BE9C0.S"
 .thumb
-    ldr	r1, =0x0600181E
+    ldr	r1, =VRAM + 0x181E
     movs	r3, #0
     movs	r2, #19
 .L_loop_2:
@@ -15,7 +15,7 @@
     sub	r2, #1
     cmp	r2, #0
     bge	.L_loop_2
-    ldr	r1, =0x06001800
+    ldr	r1, =VRAM + 0x1800
     movs	r2, #0
     movs	r3, #2
 .L_loop_4:

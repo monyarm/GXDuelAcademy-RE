@@ -9,9 +9,9 @@
     lsr	r6, r1, #16
     lsl	r2, r2, #16
     lsr	r7, r2, #16
-    ldr	r0, =0x060008DC
+    ldr	r0, =VRAM + 0x8DC
     mov	ip, r0
-    ldr	r2, =0x0203B540
+    ldr	r2, =ShopState
     add	r1, r2, #0
     add	r1, #216
     movs	r0, #1
@@ -112,7 +112,7 @@
     lsr	r4, r0, #16
 .L_skip_14:
     movs	r0, #0
-    ldr	r1, =0x0203B5B8
+    ldr	r1, =UnkRam_0203B5B8
     mov	r8, r1
     movs	r1, #175
     lsl	r1, r1, #1

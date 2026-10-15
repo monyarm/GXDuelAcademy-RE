@@ -142,7 +142,7 @@
     and	r0, r4
     cmp	r0, #0
     bne	.L_skip_13
-    ldr	r2, =0x020204C7
+    ldr	r2, =UnkRam_020204C7
     ldrb	r0, [r2, #0]
     cmp	r0, #0
     bne	.L_skip_14
@@ -153,14 +153,14 @@
     bl	GetCardNameFromOrdId
     add	r2, r0, #0
     mov	r0, sp
-    ldr	r1, =0x09467DD8
+    ldr	r1, =str_will_you_special_summon_5_s_7_to_the_fie
     bl	ReplaceStringInTemplate2
     mov	r0, sp
     bl	AskYesOrNoQuestion
     b	.L_skip_15
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x094682F6
+    ldr	r0, =str_will_you_special_summon_another_monster
     bl	AskYesOrNoQuestion
     b	.L_skip_15
     .ltorg
@@ -186,7 +186,7 @@
     and	r0, r4
     cmp	r0, #0
     bne	.L_skip_16
-    ldr	r0, =0x09467FF2
+    ldr	r0, =str_there_is_no_card_you_can_special_summon
     bl	AskQuestion
 .L_skip_16:
     movs	r0, #10
@@ -194,7 +194,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -219,7 +219,7 @@
     b	.L_skip_17
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     strh	r2, [r0, #0]

@@ -1,7 +1,7 @@
 .file "_F_080E77D8.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #250
     lsl	r1, r1, #1
     add	r5, r0, r1
@@ -28,7 +28,7 @@
     .ltorg
 .L_skip:
     bl	F_080E254C
-    ldr	r0, =0x0202B0D0
+    ldr	r0, =ScreenWork + 0x10
     bl	F_080E137C
     movs	r3, #192
     lsl	r3, r3, #19
@@ -45,11 +45,11 @@
     sub	r2, #1
     cmp	r2, #0
     bne	.L_loop
-    ldr	r0, =0x06004400
+    ldr	r0, =VRAM + 0x4400
     movs	r1, #160
     lsl	r1, r1, #7
     bl	FastClearMemory
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #250
     lsl	r0, r0, #1
     add	r2, r2, r0
@@ -70,7 +70,7 @@
     .hword 0x2020
     movs	r1, #20
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r2, #8]
@@ -85,7 +85,7 @@
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r4, =0x097D7994
+    ldr	r4, =str_item_8
     movs	r0, #33
     movs	r1, #9
     movs	r2, #1
@@ -96,40 +96,40 @@
     movs	r2, #5
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r3, =0x097D79A8
+    ldr	r3, =str_item_7
     movs	r0, #16
     movs	r1, #32
     movs	r2, #7
     bl	F_080E03B8
-    ldr	r3, =0x097D79B4
+    ldr	r3, =str_item_6
     movs	r0, #16
     movs	r1, #48
     movs	r2, #7
     bl	F_080E03B8
-    ldr	r3, =0x097D79C8
+    ldr	r3, =str_item_5
     movs	r0, #16
     movs	r1, #64
     movs	r2, #7
     bl	F_080E03B8
-    ldr	r3, =0x097D79DC
+    ldr	r3, =str_item_4
     movs	r0, #16
     movs	r1, #80
     movs	r2, #7
     bl	F_080E03B8
-    ldr	r3, =0x097D79F0
+    ldr	r3, =str_item_3
     movs	r0, #16
     movs	r1, #96
     movs	r2, #7
     bl	F_080E03B8
-    ldr	r3, =0x097D7A04
+    ldr	r3, =str_duel
     movs	r0, #16
     movs	r1, #112
     movs	r2, #7
     bl	F_080E03B8
-    ldr	r0, =0x06004400
+    ldr	r0, =VRAM + 0x4400
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r4, =0x0200A200
+    ldr	r4, =UnkRam_0200A200
     ldrh	r0, [r4, #2]
     bl	F_080E75E0
     ldrh	r0, [r4, #16]

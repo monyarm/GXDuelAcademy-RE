@@ -4,7 +4,7 @@
     mov	r7, r8
     push	{r7}
     movs	r6, #0
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r0, =0x0000E188
     add	r2, r1, r0
     ldr	r3, =0x0000E189
@@ -28,7 +28,7 @@
     beq	.L_skip_5
     b	.L_return
 .L_skip_3:
-    ldr	r7, =0x0946BF78
+    ldr	r7, =str_trunk
     ldrb	r2, [r2, #0]
     and	r0, r2
     cmp	r0, #0
@@ -52,7 +52,7 @@
     lsl	r1, r0, #3
     add	r1, r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0x02004AE8
+    ldr	r0, =UnkRam_02004AE8
     add	r6, r1, r0
 .L_skip_7:
     movs	r0, #2
@@ -61,7 +61,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r7, =0x0946D68E
+    ldr	r7, =str_main
     add	r6, r7, #6
     movs	r2, #2
     mov	r8, r2
@@ -69,7 +69,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r7, =0x0946C67A
+    ldr	r7, =str_select_card_3
     movs	r3, #1
     mov	r8, r3
     b	.L_skip_8
@@ -79,7 +79,7 @@
     bl	F_0808596C
     b	.L_return
 .L_skip_8:
-    ldr	r5, =0x0200AAA0
+    ldr	r5, =CardListScreen + 0x800
     add	r0, r5, #0
     movs	r1, #16
     bl	FastClearMemory
@@ -95,7 +95,7 @@
     bne	.L_skip_10
     movs	r4, #29
 .L_skip_10:
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -113,7 +113,7 @@
     movs	r2, #11
     add	r3, r7, #0
     bl	F_080E03B8
-    ldr	r0, =0x060080C0
+    ldr	r0, =VRAM + 0x80C0
     movs	r1, #0
     bl	F_080E0A84
     add	r1, r5, #0
@@ -144,7 +144,7 @@
     cmp	r0, #0
     bne	.L_loop_2
 .L_skip_9:
-    ldr	r5, =0x0200AACC
+    ldr	r5, =CardListScreen + 0x82C
     add	r0, r5, #0
     movs	r1, #16
     bl	FastClearMemory
@@ -155,7 +155,7 @@
     mov	r3, r8
     cmp	r3, #1
     bls	.L_skip_12
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -189,7 +189,7 @@
     add	r3, r6, #0
     bl	F_080E03B8
 .L_skip_15:
-    ldr	r0, =0x060082C0
+    ldr	r0, =VRAM + 0x82C0
     movs	r1, #0
     bl	F_080E0A84
     add	r1, r5, #0
@@ -225,7 +225,7 @@
     cmp	r0, #0
     bne	.L_loop_4
 .L_skip_12:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #242
     lsl	r3, r3, #1
     add	r1, r0, r3

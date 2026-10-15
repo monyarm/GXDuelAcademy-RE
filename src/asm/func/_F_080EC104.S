@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     sub	sp, #4
-    ldr	r2, =0x03001930
+    ldr	r2, =MapScreen
     ldr	r0, [r2, #0]
     asr	r0, r0, #4
     movs	r3, #8
@@ -11,7 +11,7 @@
     cmp	r0, #8
     ble	.L_skip
     add	r5, r2, #0
-    ldr	r6, =0x0200384D
+    ldr	r6, =UnkRam_0200384D
 .L_loop:
     movs	r1, #8
     ldrsh	r0, [r5, r1]
@@ -41,7 +41,7 @@
     cmp	r0, #8
     bgt	.L_loop
 .L_skip:
-    ldr	r2, =0x03001930
+    ldr	r2, =MapScreen
     movs	r3, #8
     ldrsh	r0, [r2, r3]
     lsl	r0, r0, #4
@@ -49,7 +49,7 @@
     cmp	r0, r1
     ble	.L_skip_2
     add	r5, r2, #0
-    ldr	r6, =0x0200384D
+    ldr	r6, =UnkRam_0200384D
 .L_loop_2:
     movs	r1, #8
     ldrsh	r0, [r5, r1]

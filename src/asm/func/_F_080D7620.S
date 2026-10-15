@@ -5,7 +5,7 @@
     push	{r6}
     sub	sp, #8
     lsl	r0, r0, #16
-    ldr	r1, =0x097F2844
+    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
     lsr	r0, r0, #12
     add	r0, r0, r1
     ldrh	r5, [r0, #4]

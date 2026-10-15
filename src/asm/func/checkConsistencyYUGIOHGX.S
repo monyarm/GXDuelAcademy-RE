@@ -2,8 +2,8 @@
 .thumb
 CheckConsistencyYUGIOHGX:
     push	{lr}
-    ldr	r0, =0x097D7678
-    ldr	r1, =0x0200384E
+    ldr	r0, =str_yugiohgx
+    ldr	r1, =UnkRam_0200384E
     movs	r2, #8
     bl	StringIsDifferent
     cmp	r0, #0

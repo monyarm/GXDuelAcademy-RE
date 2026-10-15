@@ -7,7 +7,7 @@
     bl	F_0800624C
     cmp	r4, #0
     beq	.L_skip
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r0, =0x00000226
     add	r1, r1, r0
     movs	r0, #128

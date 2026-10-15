@@ -44,7 +44,7 @@
     bl	F_08010BEC
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =0x094689AC
+    ldr	r0, =str_select_opponent_s_monster_to_switch_atk
     bl	AskQuestion
     ldr	r2, [r5, #0]
     lsl	r1, r2, #14
@@ -111,7 +111,7 @@
     beq	.L_skip_10
     b	.L_skip_9
 .L_skip_8:
-    ldr	r0, =0x09468F94
+    ldr	r0, =str_select_monster_to_equip
     bl	AskQuestion
     movs	r0, #16
     neg	r0, r0
@@ -121,7 +121,7 @@
     b	.L_skip_11
     .ltorg
 .L_skip_6:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r3, #164
     lsl	r3, r3, #1
     add	r1, r1, r3
@@ -177,7 +177,7 @@
     bl	F_080E6D88
     b	.L_loop
 .L_skip_10:
-    ldr	r0, =0x094693EC
+    ldr	r0, =str_which_points_will_you_increase_by_700
     ldr	r2, =0x00001CF6
     add	r1, r0, r2
     movs	r3, #232

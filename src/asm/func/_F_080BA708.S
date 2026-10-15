@@ -1,7 +1,7 @@
 .file "_F_080BA708.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x02028250
+    ldr	r0, =UnkRam_02028250
     ldrh	r1, [r0, #6]
     lsr	r2, r1, #8
     lsl	r0, r2, #3
@@ -27,7 +27,7 @@
     lsl	r1, r5, #16
 .L_skip_2:
     orr	r1, r3
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #254
     lsl	r2, r2, #1
     add	r0, r0, r2

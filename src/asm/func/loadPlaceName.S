@@ -8,7 +8,7 @@ LoadPlaceName:
     movs	r0, #0
     b	.L_return
 .L_skip:
-    ldr	r0, =0x097F0CE8
+    ldr	r0, =D_097F0BB4 + 0x134
     lsl	r1, r1, #2
     add	r1, r1, r0
     ldr	r0, [r1, #0]

@@ -3,8 +3,8 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r1, =0x0200A2A0
-    ldr	r2, =0x0200BBB0
+    ldr	r1, =CardListScreen
+    ldr	r2, =CardListData
     ldr	r3, =0x0000E188
     add	r0, r2, r3
     ldr	r0, [r0, #0]

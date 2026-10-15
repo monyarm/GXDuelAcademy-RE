@@ -147,14 +147,14 @@ ProcessCardActions:
     mov	r0, sl
     cmp	r0, #1
     ble	.L_loop_2
-    ldr	r5, =0x02022244
+    ldr	r5, =UnkRam_02022244
 .L_loop_3:
     ldrb	r4, [r5, #0]
     bl	F_08015E78
     ldrb	r1, [r5, #0]
     cmp	r1, r4
     bne	.L_loop_3
-    ldr	r2, =0x020214E0
+    ldr	r2, =UnkRam_020214E0
     ldr	r3, =0x00000D64
     add	r1, r2, r3
     ldrb	r0, [r1, #0]
@@ -467,7 +467,7 @@ F_08016C36:
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_8
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     and	r2, r5
     asr	r0, r2, #7
     lsl	r2, r0, #1
@@ -958,7 +958,7 @@ F_08016C36:
     add	r2, r6, #0
     add	r0, r5, #0
     bl	SendCardToGraveyard
-    ldr	r5, =0x02022244
+    ldr	r5, =UnkRam_02022244
 .L_loop_4:
     ldrb	r4, [r5, #0]
     bl	F_08015E78
@@ -1223,7 +1223,7 @@ F_08016C36:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_52
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r7, =0x00000E3E
     add	r0, r1, r7
     ldrb	r0, [r0, #0]
@@ -1236,7 +1236,7 @@ F_08016C36:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_52
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #130
     lsl	r3, r3, #2
     add	r0, r0, r3
@@ -2481,7 +2481,7 @@ F_08016C36:
 .L_skip_88:
     movs	r7, #1
     add	sl, r7
-    ldr	r2, =0x020214E0
+    ldr	r2, =UnkRam_020214E0
     ldr	r1, =0x00000D64
     add	r0, r2, r1
     ldrb	r0, [r0, #0]
@@ -2980,7 +2980,7 @@ F_08017ED2:
     ldr	r0, [sp, #52]
     bl	F_0802D23C
 .L_skip_165:
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     ldr	r4, =0x00000D64
     add	r2, r0, r4
     movs	r1, #0
@@ -2990,7 +2990,7 @@ F_08017ED2:
     movs	r1, #128
     lsl	r1, r1, #1
     bl	FastClearMemory
-    ldr	r0, =0x0201FD00
+    ldr	r0, =EffectContext
     movs	r7, #192
     lsl	r7, r7, #2
     add	r0, r0, r7

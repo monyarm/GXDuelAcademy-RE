@@ -70,7 +70,7 @@
     str	r0, [r3, #0]
 .L_case_2:
     ldr	r3, =card_number_to_id
-    ldr	r6, =0x02019F00
+    ldr	r6, =DuelState
     ldr	r0, [r6, #28]
     lsl	r4, r0, #15
     lsr	r1, r4, #24
@@ -280,7 +280,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24
@@ -290,7 +290,7 @@
     bne	.L_skip_35
     b	F_08077F52
 .L_skip_35:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r1, [r2, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24
@@ -633,7 +633,7 @@
     .ltorg
 .L_skip_59:
     ldr	r5, =PlayerDuelData
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldr	r0, [r4, #28]
     lsl	r3, r0, #15
     lsr	r1, r3, #24
@@ -751,7 +751,7 @@
     b	.L_skip_78
     .ltorg
 .L_case_3:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
@@ -782,7 +782,7 @@
     b	.L_skip_78
     .ltorg
 .L_case_5:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -809,7 +809,7 @@
     beq	.L_skip_67
     movs	r1, #2
 .L_skip_67:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r2, [r0, #28]
     lsl	r2, r2, #15
     lsr	r2, r2, #24
@@ -854,7 +854,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -888,7 +888,7 @@
     beq	.L_skip_72
     movs	r1, #2
 .L_skip_72:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r2, [r0, #28]
     lsl	r2, r2, #15
     lsr	r2, r2, #24
@@ -940,7 +940,7 @@
     movs	r2, #255
     bl	SendCardToGraveyard
     bl	ProcessCardActions
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24
@@ -953,7 +953,7 @@
     b	.L_skip_75
     .ltorg
 .L_skip_74:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24
@@ -973,7 +973,7 @@
     b	F_08077F48
     .ltorg
 .L_case_10:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -1009,7 +1009,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_11:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -1048,7 +1048,7 @@
     beq	.L_skip_83
     movs	r1, #2
 .L_skip_83:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r2, [r0, #28]
     lsl	r2, r2, #15
     lsr	r2, r2, #24
@@ -1101,7 +1101,7 @@
     movs	r2, #255
     bl	SendCardToGraveyard
     bl	ProcessCardActions
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24
@@ -1114,7 +1114,7 @@
     b	.L_skip_87
     .ltorg
 .L_skip_86:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24

@@ -8,7 +8,7 @@
     cmp	r0, #0
     bne	.L_skip
     movs	r6, #0
-    ldr	r7, =0x02027860
+    ldr	r7, =TargetSelect
 .L_loop:
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #31

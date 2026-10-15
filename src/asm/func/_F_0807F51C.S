@@ -13,7 +13,7 @@
     lsl	r2, r2, #24
     lsr	r2, r2, #24
     mov	r9, r2
-    ldr	r0, =0x06000800
+    ldr	r0, =VRAM + 0x800
     mov	sl, r0
     ldr	r2, =field_c_map
     lsl	r0, r3, #1

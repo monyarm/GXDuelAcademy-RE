@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     movs	r4, #0
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrh	r2, [r1, #24]
     lsl	r0, r2, #23
     lsr	r0, r0, #28
@@ -90,7 +90,7 @@
     cmp	r0, #0
     beq	.L_skip_11
     ldr	r0, =0x0000F056
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24
@@ -107,7 +107,7 @@
     lsl	r0, r0, #25
     lsl	r1, r4, #21
     orr	r0, r1
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24

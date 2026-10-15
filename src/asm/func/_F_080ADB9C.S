@@ -4,7 +4,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6}
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     ldr	r0, =0x00001821
     add	r4, r4, r0
     ldrb	r1, [r4, #0]

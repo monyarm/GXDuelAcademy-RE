@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     sub	sp, #8
     add	r7, r0, #0
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     movs	r0, #8
     ldrb	r2, [r1, #0]
     and	r0, r2
@@ -44,7 +44,7 @@
 .L_skip_3:
     ldr	r2, =PlayerDuelData
     mov	ip, r2
-    ldr	r3, =0x02020C20
+    ldr	r3, =UnkRam_02020C20
     ldrh	r0, [r3, #2]
     lsl	r5, r0, #19
     lsr	r1, r5, #24

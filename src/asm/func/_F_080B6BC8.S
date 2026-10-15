@@ -1,7 +1,7 @@
 .file "_F_080B6BC8.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r2, =0x000018E8
     add	r1, r0, r2
     ldrh	r0, [r1, #0]
@@ -21,7 +21,7 @@
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #7
-    ldr	r0, =0x06012C00
+    ldr	r0, =OBJ_VRAM + 0x2C00
     add	r4, r4, r0
     add	r0, r4, #0
     add	r1, r5, #0

@@ -9,7 +9,7 @@ ClearZoneEffects:
     add	r5, r1, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #16
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     add	r2, #32
     movs	r0, #15
     add	r1, r4, #0
@@ -21,7 +21,7 @@ ClearZoneEffects:
     and	r0, r3
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E19C
     bl	FastClearMemory
     sub	r0, r4, #1

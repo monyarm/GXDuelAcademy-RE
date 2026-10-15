@@ -157,7 +157,7 @@
     ldr	r2, =PlayerDuelData
     strh	r1, [r2, #24]
 .L_skip_10:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r3, #130
     lsl	r3, r3, #2
     add	r1, r2, r3
@@ -174,7 +174,7 @@
     mov	r5, sl
     cmp	r5, #0
     bne	.L_skip_11
-    ldr	r0, =0x09472464
+    ldr	r0, =str_special_summon_a_monster_good
     bl	ExamDialogueShow
 .L_skip_11:
     movs	r1, #71
@@ -1034,7 +1034,7 @@
 .L_skip_129:
     movs	r0, #11
     mul	r0, r4
-    ldr	r1, =0x0202786A
+    ldr	r1, =UnkRam_0202786A
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
     add	r0, r5, #0
@@ -1113,7 +1113,7 @@
     lsr	r0, r0, #23
     mul	r0, r5
     add	r0, r7, r0
-    ldr	r1, =0x02024B74
+    ldr	r1, =UnkRam_02024B74
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
     cmp	r2, r8

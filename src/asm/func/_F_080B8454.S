@@ -1,7 +1,7 @@
 .file "_F_080B8454.S"
 .thumb
     push	{lr}
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r1, =0x0000E189
     add	r0, r2, r1
     ldrb	r0, [r0, #0]
@@ -17,7 +17,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x0000180C
     add	r1, r1, r0
     movs	r0, #240

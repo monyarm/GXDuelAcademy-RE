@@ -10,7 +10,7 @@
     lsr	r6, r0, #16
     movs	r0, #6
     mov	r8, r0
-    ldr	r1, =0x06001800
+    ldr	r1, =VRAM + 0x1800
     mov	sl, r1
     movs	r2, #175
     lsl	r2, r2, #1
@@ -37,7 +37,7 @@
     lsr	r1, r1, #17
     cmp	r1, #0
     beq	.L_skip_2
-    ldr	r0, =0x097D7BB8
+    ldr	r0, =type_ptr_table_main + 0x80
     lsl	r1, r1, #2
     add	r1, r1, r0
     ldr	r1, [r1, #0]
@@ -100,7 +100,7 @@
     bl	F_080DCDC0
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r1, =0x0946BD9E
+    ldr	r1, =str_toon
     mov	r0, sp
     bl	F_080E1E20
     movs	r4, #1
@@ -109,7 +109,7 @@
     bl	F_080DCE18
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r1, =0x0946BDA4
+    ldr	r1, =str_spirit
     mov	r0, sp
     bl	F_080E1E20
     movs	r4, #1
@@ -118,7 +118,7 @@
     bl	F_080DCE58
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r1, =0x0946BDAC
+    ldr	r1, =str_union
     mov	r0, sp
     bl	F_080E1E20
     movs	r4, #1
@@ -127,7 +127,7 @@
     beq	.L_skip_13
     b	.L_skip_4
 .L_skip_13:
-    ldr	r1, =0x0946BD72
+    ldr	r1, =str_effect
     b	.L_skip_14
     .ltorg
 .L_skip_7:
@@ -243,12 +243,12 @@
     cmp	r1, r0
     bne	.L_skip_25
 .L_skip_15:
-    ldr	r1, =0x0946BD8A
+    ldr	r1, =str_fus_ef
     b	.L_skip_14
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
-    ldr	r1, =0x0946BD7A
+    ldr	r1, =str_fusion
     b	.L_skip_14
     .ltorg
 .L_skip_9:
@@ -286,7 +286,7 @@
     cmp	r1, r0
     blt	.L_skip_31
 .L_skip_28:
-    ldr	r1, =0x0946BD94
+    ldr	r1, =str_rit_ef
 .L_skip_14:
     mov	r0, sp
     bl	F_080E1E20
@@ -294,12 +294,12 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
-    ldr	r1, =0x0946BD82
+    ldr	r1, =str_ritual
     mov	r0, sp
     bl	F_080E1E20
 .L_skip_4:
-    ldr	r6, =0x02006190
-    ldr	r5, =0x080000AE
+    ldr	r6, =TextState
+    ldr	r5, =rom_game_code + 0x2
     ldrh	r0, [r5, #0]
     lsr	r1, r0, #8
     movs	r7, #74
@@ -356,11 +356,11 @@
     movs	r2, #8
     mov	r3, sp
     bl	F_080E03B8
-    ldr	r0, =0x06006BC0
+    ldr	r0, =VRAM + 0x6BC0
     mov	r1, r8
     bl	F_080E0A84
     movs	r1, #0
-    ldr	r2, =0x08F58294
+    ldr	r2, =card_desc_offsets - 0x4
     mov	ip, r2
     ldr	r0, =card_descriptions
     mov	r8, r0

@@ -6,10 +6,10 @@
     push	{r6, r7}
     movs	r0, #0
     mov	r9, r0
-    ldr	r6, =0x09453C60
+    ldr	r6, =keyboard_en
     movs	r2, #2
     mov	r8, r2
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -53,10 +53,10 @@
     cmp	r0, #0
     beq	.L_loop_2
 .L_skip_2:
-    ldr	r0, =0x060083A0
+    ldr	r0, =VRAM + 0x83A0
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r1, =0x06001184
+    ldr	r1, =VRAM + 0x1184
     movs	r0, #29
     movs	r7, #0
 .L_loop_4:

@@ -6,7 +6,7 @@
     lsl	r0, r4, #2
     add	r0, r0, r4
     lsl	r0, r0, #2
-    ldr	r1, =0x03001054
+    ldr	r1, =UnkRam_03001054
     add	r1, r0, r1
 F_080F1BE4:
     ldr	r0, [r1, #0]

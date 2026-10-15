@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     add	r4, r0, #0
-    ldr	r3, =0x03000D6C
+    ldr	r3, =UnkRam_03000D6C
     cmp	r4, #0
     bge	.L_skip
     movs	r2, #8
@@ -17,7 +17,7 @@
     sub	r2, #1
     cmp	r2, #0
     bne	.L_loop
-    ldr	r0, =0x03000B48
+    ldr	r0, =SoundDriver
     movs	r1, #218
     lsl	r1, r1, #2
     add	r0, r0, r1
@@ -46,7 +46,7 @@
     sub	r2, #1
     cmp	r2, #0
     bne	.L_loop_2
-    ldr	r0, =0x03000B48
+    ldr	r0, =SoundDriver
     movs	r1, #218
     lsl	r1, r1, #2
     add	r0, r0, r1

@@ -14,7 +14,7 @@
     beq	.L_skip
     cmp	r0, #1
     beq	.L_skip_2
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldr	r1, [r4, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -35,7 +35,7 @@
     ldrb	r1, [r2, #8]
     and	r0, r1
     strb	r0, [r2, #8]
-    ldr	r1, =0x0946824E
+    ldr	r1, =str_select_6_d_7_cards_in_the_list_to_return
     mov	r0, sp
     movs	r2, #1
     bl	F_080E1FF0

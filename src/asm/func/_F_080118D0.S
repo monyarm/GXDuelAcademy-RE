@@ -60,7 +60,7 @@
     mov	sl, r7
     add	r5, r3, #0
     add	r6, r2, #0
-    ldr	r7, =0x02024A74
+    ldr	r7, =UnkRam_02024A74
     add	r0, r5, r7
     add	r3, r4, r0
     ldr	r0, =0xFFFFF00F
@@ -68,7 +68,7 @@
 .L_loop:
     add	r0, r5, #1
     add	r0, r4, r0
-    ldr	r1, =0x02024A74
+    ldr	r1, =UnkRam_02024A74
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     strb	r1, [r3, #0]

@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -18,14 +18,14 @@
     bl	F_080DC4A4
     bl	BgResetOffsets
     bl	F_080E254C
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     ldr	r2, =0x00001F01
     add	r0, r2, #0
     strh	r0, [r1, #0]
     movs	r3, #0
-    ldr	r5, =0x097D7A7C
+    ldr	r5, =table_17D7A7C
     mov	r8, r5
-    ldr	r7, =0x03001940
+    ldr	r7, =UnkRam_03001940
     mov	sl, r7
     mov	r9, r3
 .L_loop_2:
@@ -49,7 +49,7 @@
     bcs	.L_skip
     ldr	r0, =BaseMemoryAddr
     mov	ip, r0
-    ldr	r0, =0x03001940
+    ldr	r0, =UnkRam_03001940
     add	r2, r2, r0
     add	r0, r6, r1
     ldrh	r3, [r0, #4]
@@ -82,9 +82,9 @@
     add	r3, r7, #0
     cmp	r3, #7
     bls	.L_loop_2
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     bl	F_080E137C
-    ldr	r4, =0x03001960
+    ldr	r4, =UnkRam_03001960
     add	r0, r4, #0
     bl	F_080A7D64
     add	r5, r4, #0
@@ -97,7 +97,7 @@
     add	r0, r4, #0
     bl	F_080CDB68
     strh	r0, [r5, #38]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #242
     lsl	r1, r1, #1
     add	r0, r0, r1

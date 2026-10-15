@@ -12,18 +12,18 @@
     movs	r4, #40
     movs	r5, #88
 .L_skip_2:
-    ldr	r0, =0x04000040
+    ldr	r0, =REG_WIN0H
     ldr	r1, =0x000035BB
     add	r3, r1, #0
     strh	r3, [r0, #0]
-    ldr	r2, =0x04000044
+    ldr	r2, =REG_WIN0V
     add	r1, r4, #0
     add	r1, #27
     add	r0, r4, #5
     lsl	r0, r0, #8
     orr	r1, r0
     strh	r1, [r2, #0]
-    ldr	r0, =0x04000042
+    ldr	r0, =REG_WIN1H
     strh	r3, [r0, #0]
     add	r2, #2
     add	r1, r5, #0
@@ -32,7 +32,7 @@
     lsl	r0, r0, #8
     orr	r1, r0
     strh	r1, [r2, #0]
-    ldr	r1, =0x04000048
+    ldr	r1, =REG_WININ
     ldr	r2, =0x00003F3F
     add	r0, r2, #0
     strh	r0, [r1, #0]

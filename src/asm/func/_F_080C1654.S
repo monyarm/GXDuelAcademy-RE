@@ -4,7 +4,7 @@
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     lsl	r0, r1, #2
     add	r5, r0, r2
     movs	r0, #0
@@ -28,7 +28,7 @@
     ldr	r5, [r5, #0]
     lsl	r5, r5, #13
     lsr	r5, r5, #24
-    ldr	r4, =0x0200AF2C
+    ldr	r4, =CardListScreen + 0xC8C
     ldr	r2, =0x000090A8
     add	r0, r2, #0
     strh	r0, [r4, #0]
@@ -47,7 +47,7 @@
     movs	r2, #2
     movs	r3, #0
     bl	F_080AD3F4
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #242
     lsl	r2, r2, #1
     add	r1, r0, r2

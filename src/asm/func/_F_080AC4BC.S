@@ -4,7 +4,7 @@
     sub	sp, #20
     lsl	r0, r0, #16
     lsr	r5, r0, #16
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -14,7 +14,7 @@
     movs	r2, #1
     movs	r3, #12
     bl	F_080DF004
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r0, =0x0000E188
     add	r1, r1, r0
     movs	r0, #1
@@ -38,7 +38,7 @@
     lsl	r1, r5, #3
     add	r1, r1, r5
     lsl	r1, r1, #2
-    ldr	r0, =0x02004AE8
+    ldr	r0, =UnkRam_02004AE8
     add	r1, r1, r0
     add	r2, r5, #1
     lsl	r2, r2, #16
@@ -75,11 +75,11 @@
     lsl	r1, r1, #1
     add	r4, r4, r1
     lsl	r0, r4, #5
-    ldr	r2, =0x06008000
+    ldr	r2, =VRAM + 0x8000
     add	r0, r0, r2
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r3, =0x0200AAA0
+    ldr	r3, =CardListScreen + 0x800
     lsl	r0, r5, #7
     movs	r1, #128
     lsl	r1, r1, #1

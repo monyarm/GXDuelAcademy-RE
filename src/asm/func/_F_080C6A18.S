@@ -5,7 +5,7 @@
     ldr	r2, =0x0000E34E
     movs	r1, #64
     bl	F_080E2DF4
-    ldr	r4, =0x0200A1D0
+    ldr	r4, =PdaScreen
     ldrh	r0, [r4, #6]
     movs	r1, #88
     movs	r2, #36
@@ -56,7 +56,7 @@
     movs	r1, #64
     bl	F_080E2DF4
     add	r5, #26
-    ldr	r1, =0x0200A1D0
+    ldr	r1, =PdaScreen
     ldr	r0, =0x000003E7
     ldrh	r2, [r1, #14]
     cmp	r2, r0

@@ -1,6 +1,6 @@
 .file "_F_080A4374.S"
 .thumb
-    ldr	r2, =0x0400000C
+    ldr	r2, =REG_BG2CNT
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FF7F
     and	r0, r1

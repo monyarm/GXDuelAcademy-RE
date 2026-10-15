@@ -22,9 +22,9 @@
     beq	.L_skip_2
     b	.L_skip_3
 .L_skip:
-    ldr	r0, =0x060111C0
+    ldr	r0, =OBJ_VRAM + 0x11C0
     lsl	r1, r1, #7
-    ldr	r2, =0x092739B0
+    ldr	r2, =sprites_field_hands_a + 0x1000
     add	r1, r1, r2
     movs	r2, #16
     str	r2, [sp, #0]
@@ -34,9 +34,9 @@
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x060111C0
+    ldr	r0, =OBJ_VRAM + 0x11C0
     lsl	r1, r1, #7
-    ldr	r2, =0x092741B0
+    ldr	r2, =sprites_field_hands_a + 0x1800
     add	r1, r1, r2
     movs	r2, #16
     str	r2, [sp, #0]

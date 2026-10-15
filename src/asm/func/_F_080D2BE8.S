@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r2, =0x0203B630
+    ldr	r2, =UnkRam_0203B630
     ldr	r0, =0x000017A7
     add	r0, r0, r2
     mov	ip, r0
@@ -148,7 +148,7 @@
     lsl	r0, r0, #16
     lsr	r2, r0, #16
 .L_skip_4:
-    ldr	r1, =0x04000014
+    ldr	r1, =REG_BG1HOFS
     movs	r4, #128
     lsl	r4, r4, #1
     add	r0, r4, #0

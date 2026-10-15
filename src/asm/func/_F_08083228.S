@@ -116,7 +116,7 @@
     lsr	r6, r0, #16
     cmp	r6, r3
     bls	.L_loop
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #162
     lsl	r1, r1, #1
     add	r2, r0, r1
@@ -142,7 +142,7 @@
     cmp	r0, #0
     beq	.L_loop_2
 .L_skip:
-    ldr	r1, =0x05000002
+    ldr	r1, =PLTT + 0x2
     ldrh	r2, [r7, #0]
     sub	r2, #1
     lsr	r2, r2, #1
@@ -181,7 +181,7 @@
     add	r3, sp
     ldr	r1, [r3, #0]
     bl	BiosChecksum
-    ldr	r4, =0x0600F000
+    ldr	r4, =VRAM + 0xF000
     ldr	r0, =0x00000808
     add	r0, sp
     str	r4, [r0, #0]

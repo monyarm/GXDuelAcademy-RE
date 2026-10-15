@@ -5,13 +5,13 @@ ShopService:
     bl	F_080D8570
     cmp	r0, #0
     bne	.L_skip
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     add	r1, r4, #0
     add	r1, #216
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r1, =0x093FA158
+    ldr	r1, =text_512
     cmp	r0, #0
     beq	.L_skip_2
     add	r1, #30
@@ -26,13 +26,13 @@ ShopService:
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     add	r1, r4, #0
     add	r1, #216
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r1, =0x093FA074
+    ldr	r1, =text_502
     cmp	r0, #0
     beq	.L_skip_4
     add	r1, #26

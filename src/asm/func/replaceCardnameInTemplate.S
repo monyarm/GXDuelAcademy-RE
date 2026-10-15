@@ -56,7 +56,7 @@ ReplaceCardnameInTemplate:
     movs	r0, #0
     strb	r0, [r6, #0]
     add	r0, r6, #0
-    ldr	r1, =0x097D7134
+    ldr	r1, =L_08017D7100 + 0x34
     bl	F_080E1E20
     add	r6, #2
     movs	r1, #2
@@ -67,7 +67,7 @@ ReplaceCardnameInTemplate:
     bhi	.L_skip_10
     cmp	r4, #9
     bhi	.L_skip_11
-    ldr	r1, =0x097D7B9C
+    ldr	r1, =type_ptr_table_main + 0x64
     lsl	r0, r4, #2
     b	.L_skip_12
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -86,7 +86,7 @@ ReplaceCardnameInTemplate:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -112,7 +112,7 @@ ReplaceCardnameInTemplate:
     lsl	r0, r4, #16
     lsr	r0, r0, #16
     bl	F_080DD72C
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1
@@ -164,13 +164,13 @@ ReplaceCardnameInTemplate:
     movs	r0, #0
     strb	r0, [r6, #0]
     add	r0, r6, #0
-    ldr	r1, =0x097D7134
+    ldr	r1, =L_08017D7100 + 0x34
     bl	F_080E1E20
     add	r6, #2
     movs	r1, #2
     add	r8, r1
 .L_skip_17:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -197,7 +197,7 @@ ReplaceCardnameInTemplate:
     lsl	r0, r4, #16
     lsr	r0, r0, #16
     bl	F_080DD72C
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1
@@ -225,7 +225,7 @@ ReplaceCardnameInTemplate:
     movs	r0, #0
     strb	r0, [r6, #0]
     add	r0, r6, #0
-    ldr	r1, =0x097D7138
+    ldr	r1, =L_08017D7100 + 0x38
     bl	F_080E1E20
     add	r6, #2
     movs	r1, #2

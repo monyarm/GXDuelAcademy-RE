@@ -4,7 +4,7 @@
     movs	r4, #0
     bl	F_080E84C0
     bl	F_080E845C
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #4]
     cmp	r0, #60
     bls	.L_skip

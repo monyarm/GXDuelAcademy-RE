@@ -1,7 +1,7 @@
 .file "_F_080846FC.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r4, =0x0202B4D0
+    ldr	r4, =UnkRam_0202B4D0
     ldrh	r3, [r4, #2]
     lsl	r2, r3, #20
     lsr	r0, r2, #24
@@ -20,7 +20,7 @@
     and	r1, r5
     strh	r1, [r4, #2]
 .L_skip:
-    ldr	r0, =0x05000040
+    ldr	r0, =PLTT + 0x40
     ldr	r2, =field_position_sequence
     ldrh	r4, [r4, #2]
     lsl	r1, r4, #20

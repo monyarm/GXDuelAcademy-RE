@@ -84,7 +84,7 @@
     mov	r0, r8
     cmp	r0, #0
     beq	.L_skip_9
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #253
     lsl	r1, r1, #1
     add	r0, r0, r1

@@ -1,7 +1,7 @@
 .file "_F_080E19A0.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r5, =0x03000184
+    ldr	r5, =UnkRam_03000184
     ldr	r0, =0xFFFFFEBC
     add	r6, r5, r0
 .L_loop_2:
@@ -16,7 +16,7 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r2, =0x03000184
+    ldr	r2, =UnkRam_03000184
     movs	r3, #1
 .L_loop:
     ldrh	r1, [r2, #0]

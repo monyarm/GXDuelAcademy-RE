@@ -18,7 +18,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r5, =0x03000040
+    ldr	r5, =SysState
     mov	r8, r5
     movs	r3, #222
     lsl	r3, r3, #1

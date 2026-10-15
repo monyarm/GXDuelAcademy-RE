@@ -1,7 +1,7 @@
 .file "_F_080E845C.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r1, [r0, #0]
     cmp	r1, #1
     bne	.L_skip

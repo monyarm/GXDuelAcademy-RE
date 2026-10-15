@@ -72,7 +72,7 @@
     add	r0, r1, #0
     add	r2, r2, r0
     add	r2, r2, r6
-    ldr	r3, =0x090A053E
+    ldr	r3, =token_records
     mov	r8, r3
     ldrh	r0, [r7, #0]
     sub	r0, #1
@@ -187,7 +187,7 @@
     add	r0, r8
     ldrh	r0, [r0, #14]
     str	r0, [r1, #0]
-    ldr	r0, =0x0946A722
+    ldr	r0, =str_select_card_position
     ldrb	r1, [r7, #2]
     ldrb	r7, [r7, #5]
     lsl	r2, r7, #30
@@ -197,7 +197,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     movs	r1, #1

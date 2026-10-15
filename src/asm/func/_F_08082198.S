@@ -1,6 +1,6 @@
 .file "_F_08082198.S"
 .thumb
-    ldr	r3, =0x0202822C
+    ldr	r3, =UnkRam_0202822C
     ldrb	r2, [r3, #0]
     cmp	r2, #15
     bhi	.L_skip
@@ -12,7 +12,7 @@
     lsl	r0, r1
     add	r0, r2, r0
     strb	r0, [r3, #0]
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     movs	r0, #133
     lsl	r0, r0, #3
     add	r2, r2, r0

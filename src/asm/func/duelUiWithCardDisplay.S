@@ -8,7 +8,7 @@ DuelUiWithCardDisplay:
     push	{r5, r6, r7}
     movs	r5, #0
     movs	r6, #0
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x000018DE
     add	r1, r2, r0
     movs	r0, #240
@@ -32,7 +32,7 @@ DuelUiWithCardDisplay:
     and	r4, r2
     orr	r4, r0
     strh	r4, [r3, #0]
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r0, r1
     ldr	r0, [r0, #0]
@@ -63,13 +63,13 @@ DuelUiWithCardDisplay:
     lsr	r0, r2, #15
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r0, =0x04000014
+    ldr	r0, =REG_BG1HOFS
     add	r1, r1, r5
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x04000014
+    ldr	r0, =REG_BG1HOFS
     ldr	r4, =0xFFFFFE00
     add	r1, r1, r4
     sub	r1, r5, r1
@@ -94,13 +94,13 @@ DuelUiWithCardDisplay:
     lsr	r0, r2, #15
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =0x04000016
+    ldr	r0, =REG_BG1VOFS
     add	r1, r1, r6
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x04000016
+    ldr	r0, =REG_BG1VOFS
     ldr	r4, =0xFFFFFF00
     add	r1, r1, r4
     sub	r1, r6, r1
@@ -129,7 +129,7 @@ DuelUiWithCardDisplay:
     and	r0, r2
     mov	r1, r9
     strh	r0, [r1, #0]
-    ldr	r0, =0x06001800
+    ldr	r0, =VRAM + 0x1800
     movs	r1, #128
     lsl	r1, r1, #5
     bl	FastClearMemory
@@ -171,7 +171,7 @@ DuelUiWithCardDisplay:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r5, =0x0200BBB0
+    ldr	r5, =CardListData
     ldr	r3, =0x0000E188
     add	r7, r5, r3
     ldr	r1, [r7, #0]

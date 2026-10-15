@@ -6,7 +6,7 @@ CardSelectionOrDisplayHandler:
     push	{r6}
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r0, =0x0000E188
     add	r3, r2, r0
     ldr	r0, [r3, #0]
@@ -54,7 +54,7 @@ CardSelectionOrDisplayHandler:
     strb	r0, [r2, #1]
 .L_skip_2:
     bl	F_080ABE58
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r6, =0x00001808
     add	r1, r1, r6
     movs	r0, #32
@@ -68,7 +68,7 @@ CardSelectionOrDisplayHandler:
 .L_skip_3:
     bl	F_080B31B4
 .L_skip_4:
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     ldr	r0, =0x00001822
     add	r1, r4, r0
     movs	r0, #65
@@ -100,7 +100,7 @@ CardSelectionOrDisplayHandler:
 .L_skip_5:
     bl	F_080B3150
 .L_skip_6:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r2, =0x00001808
     add	r1, r1, r2
     movs	r0, #32
@@ -118,7 +118,7 @@ CardSelectionOrDisplayHandler:
     bl	F_080B8244
     movs	r0, #0
     bl	F_080AF904
-    ldr	r4, =0x0200B2A0
+    ldr	r4, =CardListScreen + 0x1000
     movs	r1, #128
     lsl	r1, r1, #1
     add	r0, r4, #0
@@ -154,7 +154,7 @@ CardSelectionOrDisplayHandler:
     and	r0, r2
     orr	r0, r1
     strh	r0, [r5, #0]
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r0, =0x0000E188
     add	r6, r3, r0
     ldr	r0, [r6, #0]
@@ -205,7 +205,7 @@ CardSelectionOrDisplayHandler:
     ldrh	r3, [r1, #0]
     orr	r0, r3
     strh	r0, [r1, #0]
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r6, =0x0000E188
     add	r0, r0, r6
     ldr	r0, [r0, #0]
@@ -223,7 +223,7 @@ CardSelectionOrDisplayHandler:
     strh	r1, [r0, #0]
 .L_skip_10:
     bl	F_080B986C
-    ldr	r1, =0x0203B520
+    ldr	r1, =UnkRam_0203B520
     movs	r0, #2
     neg	r0, r0
     ldrb	r3, [r1, #0]

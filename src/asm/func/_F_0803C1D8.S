@@ -144,7 +144,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    ldr	r4, =0x094688F4
+    ldr	r4, =str_will_you_add_1_5_s_7_from_your_deck_to_y
     ldr	r0, =0x00001291
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -160,17 +160,17 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x0946868A
+    ldr	r0, =str_will_you_add_a_ritual_monster_card_from
     bl	AskYesOrNoQuestion
     b	.L_skip_11
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x094686CA
+    ldr	r0, =str_will_you_add_a_ritual_spell_card_from_yo
     bl	AskYesOrNoQuestion
     b	.L_skip_11
     .ltorg
 .L_skip_13:
-    ldr	r4, =0x094688F4
+    ldr	r4, =str_will_you_add_1_5_s_7_from_your_deck_to_y
     ldr	r0, =0x00000FE4
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -187,13 +187,13 @@
     b	.L_skip_7
     .ltorg
 .L_case_5:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =0x09468708
+    ldr	r0, =str_select_card_in_the_list_to_add_to_your_h
     bl	AskQuestion
     movs	r0, #126
     b	.L_skip_7
@@ -235,7 +235,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -249,7 +249,7 @@
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

@@ -2,7 +2,7 @@
 .thumb
     push	{lr}
     bl	F_080C4BDC
-    ldr	r1, =0x0200A1D0
+    ldr	r1, =PdaScreen
     movs	r0, #0
     strh	r0, [r1, #18]
     movs	r0, #1

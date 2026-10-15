@@ -56,7 +56,7 @@ StateMachineDuelPhases:
     .word .L_case_3
     .word .L_case_7
 .L_case:
-    ldr	r2, =0x02020C20
+    ldr	r2, =UnkRam_02020C20
     movs	r0, #5
     neg	r0, r0
     ldrb	r3, [r2, #0]
@@ -138,13 +138,13 @@ StateMachineDuelPhases:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r1, =0x02019EE0
+    ldr	r1, =UnkRam_02019EE0
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     bne	.L_loop
-    ldr	r2, =0x0946B166
-    ldr	r1, =0x03000040
+    ldr	r2, =str_end_turn
+    ldr	r1, =SysState
     movs	r4, #130
     lsl	r4, r4, #2
     add	r1, r1, r4
@@ -161,7 +161,7 @@ StateMachineDuelPhases:
     lsl	r0, r0, #26
     cmp	r0, #0
     bge	.L_skip_9
-    ldr	r0, =0x0946A14A
+    ldr	r0, =str_will_you_end_the_battle_phase
     movs	r3, #252
     lsl	r3, r3, #4
     add	r1, r0, r3
@@ -172,7 +172,7 @@ StateMachineDuelPhases:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x0946A14A
+    ldr	r0, =str_will_you_end_the_battle_phase
     ldr	r3, =0x00001008
     add	r1, r0, r3
     ldr	r4, =0x00000FDE
@@ -198,7 +198,7 @@ StateMachineDuelPhases:
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     bl	F_08071B84
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     ldr	r0, [r0, #0]
     movs	r1, #255
     lsl	r1, r1, #13
@@ -221,7 +221,7 @@ StateMachineDuelPhases:
 .L_skip_12:
     cmp	r4, #0
     beq	.L_skip_13
-    ldr	r2, =0x02020C20
+    ldr	r2, =UnkRam_02020C20
     add	r0, sp, #8
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #13
@@ -468,7 +468,7 @@ StateMachineDuelPhases:
     cmp	r0, #0
     bne	.L_skip_25
     add	r4, sp, #16
-    ldr	r5, =0x0946AD7A
+    ldr	r5, =str_the_battle_has_been_rewound_will_you_con
     ldr	r0, [r7, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
@@ -487,7 +487,7 @@ StateMachineDuelPhases:
     add	r4, sp, #272
     add	r0, r4, #0
     bl	F_08071A68
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     ldr	r2, =0x00000816
     add	r5, r1, r2
     strh	r0, [r5, #0]
@@ -552,7 +552,7 @@ StateMachineDuelPhases:
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_28
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     ldr	r0, [r0, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
@@ -583,7 +583,7 @@ StateMachineDuelPhases:
     lsl	r2, r0, #8
 .L_case_7:
     add	r6, r5, #0
-    ldr	r7, =0x02020C20
+    ldr	r7, =UnkRam_02020C20
     ldr	r0, [r7, #0]
     lsl	r4, r0, #11
     lsr	r1, r4, #24
@@ -679,7 +679,7 @@ StateMachineDuelPhases:
     beq	.L_skip_35
     ldr	r0, =0x00008001
 .L_skip_35:
-    ldr	r4, =0x02020C20
+    ldr	r4, =UnkRam_02020C20
     ldr	r1, [r4, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24

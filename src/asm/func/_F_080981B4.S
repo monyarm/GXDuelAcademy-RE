@@ -20,7 +20,7 @@
     bne	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #32
     ldrh	r1, [r1, #4]
     and	r0, r1
@@ -308,13 +308,13 @@
     sub	r0, #8
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #6
     ldrb	r1, [r1, #3]
     and	r0, r1
     cmp	r0, #4
     bne	.L_skip_30
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_31

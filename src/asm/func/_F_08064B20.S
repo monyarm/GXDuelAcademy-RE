@@ -26,7 +26,7 @@
 .L_skip_2:
     cmp	r0, #100
     bne	.L_skip_4
-    ldr	r0, =0x02019EE0
+    ldr	r0, =UnkRam_02019EE0
     ldr	r1, =0xFFFFFE01
     ldrh	r2, [r0, #0]
     and	r1, r2
@@ -94,7 +94,7 @@
     neg	r0, r0
     and	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x0946B81A
+    ldr	r0, =str_skip_this_turn
     bl	AskQuestion
     ldr	r2, =0x00005634
     add	r2, r8

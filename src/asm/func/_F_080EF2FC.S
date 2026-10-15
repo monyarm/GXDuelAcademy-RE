@@ -232,12 +232,12 @@
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_22
-    ldr	r0, =0x085EF52C
+    ldr	r0, =sound_channel_map
     add	r0, r8
     ldrb	r2, [r0, #0]
     cmp	r2, #0
     beq	.L_skip_23
-    ldr	r1, =0x03000EE8
+    ldr	r1, =UnkRam_03000EE8
     lsl	r0, r2, #1
     add	r0, r0, r2
     lsl	r0, r0, #3
@@ -309,7 +309,7 @@
     add	r6, #1
     b	.L_skip_29
 .L_loop_5:
-    ldr	r0, =0x04000082
+    ldr	r0, =REG_SOUNDCNT_H
     ldrh	r1, [r0, #0]
     movs	r3, #136
     lsl	r3, r3, #8
@@ -952,7 +952,7 @@
     cmp	r0, #0
     beq	.L_skip_88
     strb	r1, [r2, #0]
-    ldr	r0, =0x03001054
+    ldr	r0, =UnkRam_03001054
     add	r0, #56
     ldrb	r1, [r0, #0]
     movs	r0, #70

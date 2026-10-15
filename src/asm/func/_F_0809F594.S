@@ -1,7 +1,7 @@
 .file "_F_0809F594.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r0, =0x000001F3
     add	r7, r2, r0
     ldrb	r3, [r7, #0]
@@ -42,7 +42,7 @@
     lsl	r0, r0, #19
     strh	r4, [r0, #0]
     bl	F_080F163C
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r2, #162
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -120,7 +120,7 @@
     .ltorg
     .hword 0xB5F0
     movs	r7, #0
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r0, =0x000001F3
     add	r0, r0, r2
     mov	ip, r0
@@ -163,7 +163,7 @@
     beq	.L_skip_11
     b	.L_skip_12
 .L_skip_11:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r0, =0x000001F3
     add	r0, r0, r1
     mov	ip, r0
@@ -197,7 +197,7 @@
     b	.L_skip_12
 .L_skip_14:
     bl	F_080E6DF4
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r6, =0x000001F3
     add	r6, r6, r1
     mov	ip, r6
@@ -242,7 +242,7 @@
     lsl	r1, r1, #26
     lsr	r1, r1, #30
     bl	F_0809C854
-    ldr	r6, =0x03001820
+    ldr	r6, =RoomState
     movs	r3, #170
     lsl	r3, r3, #1
     add	r1, r6, r3
@@ -256,7 +256,7 @@
     lsl	r5, r5, #1
     cmp	r4, r5
     beq	.L_skip_17
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r3, =0x00000212
     add	r0, r0, r3
     strh	r4, [r0, #0]
@@ -269,7 +269,7 @@
     bne	.L_skip_19
     movs	r0, #178
     bl	F_080E6A4C
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r6, =0x00000222
     add	r1, r1, r6
     movs	r0, #6
@@ -279,7 +279,7 @@
     b	.L_skip_20
     .ltorg
 .L_skip_19:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r3, =0x00000222
     add	r0, r0, r3
     movs	r1, #7
@@ -290,10 +290,10 @@
     orr	r1, r2
     strb	r1, [r0, #0]
 .L_skip_20:
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r0, #60
     strh	r0, [r1, #18]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r0, =0x000001F3
     add	r0, r0, r1
     mov	ip, r0
@@ -323,7 +323,7 @@
     add	r0, r4, #0
     bl	F_0809FEE8
     str	r0, [r6, #12]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r6, #249
     lsl	r6, r6, #1
     add	r2, r0, r6
@@ -404,7 +404,7 @@
     bl	F_080E2634
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r6, #249
     lsl	r6, r6, #1
     add	r2, r0, r6

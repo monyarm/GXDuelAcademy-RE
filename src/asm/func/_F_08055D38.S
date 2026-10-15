@@ -16,7 +16,7 @@
     ldrb	r1, [r3, #8]
     and	r0, r1
     strb	r0, [r3, #8]
-    ldr	r0, =0x0946A7AA
+    ldr	r0, =str_select_1_face_down_monster
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14

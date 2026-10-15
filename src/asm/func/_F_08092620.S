@@ -1,7 +1,7 @@
 .file "_F_08092620.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r5, =0x020281F8
+    ldr	r5, =UnkRam_020281F8
     ldrb	r0, [r5, #0]
     cmp	r0, #0
     beq	.L_skip
@@ -47,7 +47,7 @@
     ldrb	r0, [r5, #0]
     add	r0, #1
     strb	r0, [r5, #0]
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0x0000FFDF
     ldrh	r2, [r1, #4]
     and	r0, r2

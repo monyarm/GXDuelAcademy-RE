@@ -1,6 +1,6 @@
 .file "_F_080002DC.S"
 .thumb
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #236
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -14,7 +14,7 @@
     beq	.L_skip
     ldrb	r1, [r1, #2]
     lsl	r1, r1, #5
-    ldr	r0, =0x05000006
+    ldr	r0, =PLTT + 0x6
     add	r1, r1, r0
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -22,7 +22,7 @@
 .L_skip:
     ldrb	r1, [r1, #2]
     lsl	r0, r1, #5
-    ldr	r2, =0x05000206
+    ldr	r2, =OBJ_PLTT + 0x6
     add	r1, r0, r2
 .L_skip_2:
     ldrh	r3, [r1, #0]

@@ -44,7 +44,7 @@
     ldrh	r1, [r6, #0]
     mov	r3, r9
     ldrh	r2, [r3, #0]
-    ldr	r0, =0x02019D40
+    ldr	r0, =CardListData + 0xE190
     ldr	r3, [r0, #0]
     ldr	r0, [sp, #4]
     bl	CallFunctionBxR3
@@ -52,7 +52,7 @@
     bne	.L_skip_3
     ldrh	r2, [r6, #0]
     lsl	r1, r2, #2
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     add	r1, r1, r3
     add	r1, r8
     mov	r2, r9

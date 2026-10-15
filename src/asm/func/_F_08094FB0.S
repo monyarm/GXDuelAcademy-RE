@@ -6,8 +6,8 @@
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74

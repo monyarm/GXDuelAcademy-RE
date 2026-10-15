@@ -1,12 +1,12 @@
 .file "_F_080BEAC8.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r1, =0x097F3B4C
+    ldr	r1, =calendar_month_table
     sub	r0, #1
     lsl	r0, r0, #2
     add	r0, r0, r1
     ldr	r6, [r0, #0]
-    ldr	r5, =0x02006190
+    ldr	r5, =TextState
     movs	r0, #2
     ldrb	r1, [r5, #8]
     orr	r0, r1
@@ -38,11 +38,11 @@
     movs	r2, #8
     add	r3, r6, #0
     bl	F_080E03B8
-    ldr	r0, =0x06014800
+    ldr	r0, =OBJ_VRAM + 0x4800
     movs	r1, #0
     movs	r2, #1
     bl	F_080B64E8
-    ldr	r0, =0x06014C00
+    ldr	r0, =OBJ_VRAM + 0x4C00
     movs	r1, #1
     movs	r2, #1
     bl	F_080B64E8

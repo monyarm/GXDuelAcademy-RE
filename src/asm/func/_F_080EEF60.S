@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     add	r6, r0, #0
-    ldr	r0, =0x03000B48
+    ldr	r0, =SoundDriver
     movs	r1, #217
     lsl	r1, r1, #2
     add	r5, r0, r1
@@ -15,7 +15,7 @@
     beq	.L_skip
     movs	r2, #1
 .L_skip:
-    ldr	r3, =0x04000082
+    ldr	r3, =REG_SOUNDCNT_H
     ldrh	r1, [r3, #0]
     cmp	r6, #0
     bne	.L_skip_2

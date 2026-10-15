@@ -1,6 +1,6 @@
 .file "_F_080F1CC4.S"
 .thumb
-    ldr	r1, =0x03000B48
+    ldr	r1, =SoundDriver
     movs	r2, #231
     lsl	r2, r2, #2
 F_080F1CCA:

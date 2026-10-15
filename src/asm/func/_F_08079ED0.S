@@ -1,7 +1,7 @@
 .file "_F_08079ED0.S"
 .thumb
     push	{r4, lr}
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     movs	r0, #1
     ldrb	r2, [r1, #0]
     and	r0, r2
@@ -35,7 +35,7 @@
     bl	CheckDuelPhaseValid
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r0, =0x02019EE0
+    ldr	r0, =UnkRam_02019EE0
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #23
     lsr	r0, r1, #24
@@ -56,7 +56,7 @@
     bl	F_08009C94
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000818
     add	r0, r0, r1
     ldrb	r1, [r0, #0]

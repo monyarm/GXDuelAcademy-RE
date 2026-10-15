@@ -6,7 +6,7 @@
     cmp	r1, #1
     bne	.L_skip
     lsl	r0, r0, #1
-    ldr	r1, =0x05000200
+    ldr	r1, =OBJ_PLTT
     b	.L_skip_2
     .ltorg
 .L_skip:

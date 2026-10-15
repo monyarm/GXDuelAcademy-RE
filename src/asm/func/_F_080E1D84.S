@@ -6,7 +6,7 @@
     add	r3, r2, #0
     cmp	r3, #255
     ble	.L_skip
-    ldr	r1, =0x040000D4
+    ldr	r1, =REG_DMA3SAD
     movs	r6, #128
     lsl	r6, r6, #1
     ldr	r0, =0x80000080
@@ -40,7 +40,7 @@
 .L_skip:
     cmp	r3, #0
     ble	.L_skip_3
-    ldr	r2, =0x040000D4
+    ldr	r2, =REG_DMA3SAD
     str	r4, [r2, #0]
     str	r5, [r2, #4]
     lsr	r0, r3, #31
@@ -52,7 +52,7 @@
     str	r0, [r2, #8]
     ldr	r0, [r2, #8]
 .L_skip_3:
-    ldr	r2, =0x040000D4
+    ldr	r2, =REG_DMA3SAD
     ldr	r0, [r2, #8]
     movs	r1, #128
     lsl	r1, r1, #24

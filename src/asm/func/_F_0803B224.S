@@ -43,19 +43,19 @@
     orr	r0, r2
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x094681D8
+    ldr	r0, =str_will_you_place_a_card_in_your_hand_at_th
     bl	AskYesOrNoQuestion
     movs	r0, #127
     b	.L_skip_5
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x09468216
+    ldr	r0, =str_select_6_d_7_cards_in_your_hand_to_retur
     bl	AskQuestion
 .L_loop:
     movs	r0, #126

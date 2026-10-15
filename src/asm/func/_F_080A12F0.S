@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     movs	r7, #0
     ldrh	r6, [r0, #0]
-    ldr	r2, =0x03001820
+    ldr	r2, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r1, r2, r0
@@ -23,7 +23,7 @@
     add	r0, #1
     cmp	r0, #7
     bls	.L_loop
-    ldr	r4, =0x03001820
+    ldr	r4, =RoomState
     movs	r5, #0
     strh	r5, [r4, #18]
     bl	F_080E2350
@@ -36,7 +36,7 @@
     orr	r0, r2
     strb	r0, [r4, #0]
 .L_skip:
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     ldrh	r0, [r1, #16]
     add	r4, r1, #0
     cmp	r0, #8
@@ -83,7 +83,7 @@
     b	.L_skip_3
 .L_skip_6:
     bl	F_080A8810
-    ldr	r0, =0x02004CC8
+    ldr	r0, =UnkRam_02004CC8
     bl	F_080A8820
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -115,11 +115,11 @@
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_3
-    ldr	r0, =0x02004CC8
+    ldr	r0, =UnkRam_02004CC8
     bl	F_080A94A0
     cmp	r0, #1
     bne	.L_skip_7
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     ldr	r2, =0x00000155
     add	r1, r0, r2
     movs	r0, #64
@@ -129,7 +129,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     ldr	r2, =0x00000155
     add	r1, r0, r2
     movs	r0, #65
@@ -177,7 +177,7 @@
     bne	.L_skip_3
     movs	r7, #0
 .L_skip_5:
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     ldrh	r0, [r1, #16]
     add	r0, #1
     strh	r0, [r1, #16]

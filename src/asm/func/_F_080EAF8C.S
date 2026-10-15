@@ -1,7 +1,7 @@
 .file "_F_080EAF8C.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x06000C00
+    ldr	r0, =VRAM + 0xC00
     movs	r3, #128
     lsl	r3, r3, #19
     ldrh	r2, [r3, #0]

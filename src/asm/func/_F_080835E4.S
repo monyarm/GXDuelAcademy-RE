@@ -10,7 +10,7 @@
     asr	r2, r0, #31
     movs	r0, #16
     and	r2, r0
-    ldr	r1, =0x0202B4D0
+    ldr	r1, =UnkRam_0202B4D0
     ldrh	r3, [r1, #2]
     lsl	r0, r3, #20
     lsr	r0, r0, #24
@@ -113,7 +113,7 @@
     add	r0, r4, #0
     add	r1, r5, #0
     bl	F_080E30D8
-    ldr	r4, =0x0202B4D0
+    ldr	r4, =UnkRam_0202B4D0
     ldrb	r2, [r4, #3]
     lsr	r0, r2, #4
     movs	r5, #15
@@ -207,7 +207,7 @@
     add	r0, r4, #0
     add	r1, r5, #0
     bl	F_080E30D8
-    ldr	r4, =0x0202B4D0
+    ldr	r4, =UnkRam_0202B4D0
     ldrb	r2, [r4, #3]
     lsr	r0, r2, #4
     movs	r5, #15
@@ -320,7 +320,7 @@
     add	r0, r4, #0
     add	r1, r5, #0
     bl	F_080E30D8
-    ldr	r4, =0x0202B4D0
+    ldr	r4, =UnkRam_0202B4D0
     ldrb	r2, [r4, #3]
     lsr	r0, r2, #4
     movs	r5, #15

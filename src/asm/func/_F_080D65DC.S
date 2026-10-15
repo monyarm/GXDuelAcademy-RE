@@ -8,7 +8,7 @@
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r8, r0
-    ldr	r0, =0x06004040
+    ldr	r0, =VRAM + 0x4040
     mov	r9, r0
     mov	r0, r8
     bl	F_080DD78C
@@ -67,7 +67,7 @@
     mov	r0, r8
     bl	F_080DD7C4
     add	r2, r0, #0
-    ldr	r0, =0x05000080
+    ldr	r0, =PLTT + 0x80
     add	r1, r2, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks

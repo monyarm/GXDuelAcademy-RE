@@ -77,7 +77,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x094690DA
+    ldr	r0, =str_select_spell_card_to_destroy
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14

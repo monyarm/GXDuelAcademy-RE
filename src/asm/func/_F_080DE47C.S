@@ -12,7 +12,7 @@
     ble	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r4, =0x030006A6
+    ldr	r4, =UnkRam_030006A6
     add	r0, r4, #0
     bl	F_080DDEE0
     sub	r3, r4, #6
@@ -96,7 +96,7 @@
     add	r2, r2, r4
     add	r1, r1, r2
     lsl	r3, r3, #1
-    ldr	r7, =0x03000684
+    ldr	r7, =UnkRam_03000684
     add	r3, r3, r7
     ldrh	r7, [r3, #0]
     lsl	r2, r7, #1
@@ -108,7 +108,7 @@
     bl	F_080F21FC
     ldrh	r1, [r5, #0]
     lsl	r0, r1, #1
-    ldr	r2, =0x03000684
+    ldr	r2, =UnkRam_03000684
     add	r0, r0, r2
     ldrh	r1, [r0, #0]
     add	r1, #1
@@ -120,7 +120,7 @@
     lsl	r0, r0, #1
     add	r0, r8
     ldrh	r0, [r0, #0]
-    ldr	r7, =0x030006A2
+    ldr	r7, =UnkRam_030006A2
     strh	r0, [r7, #0]
     movs	r0, #206
     lsl	r0, r0, #2
@@ -177,13 +177,13 @@
     strh	r2, [r1, #0]
     ldrh	r3, [r5, #0]
     lsl	r0, r3, #1
-    ldr	r4, =0x03000684
+    ldr	r4, =UnkRam_03000684
     add	r0, r0, r4
     strh	r2, [r0, #0]
     ldrh	r0, [r5, #0]
     add	r0, #1
     strh	r0, [r5, #0]
-    ldr	r7, =0x0300068C
+    ldr	r7, =UnkRam_0300068C
     ldr	r0, [r7, #0]
     add	r0, #1
     str	r0, [r7, #0]

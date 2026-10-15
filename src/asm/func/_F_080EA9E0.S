@@ -14,7 +14,7 @@
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     mov	r9, r2
-    ldr	r6, =0x0202B000
+    ldr	r6, =TimedDuelScreen
     lsl	r0, r2, #1
     add	r0, r0, r6
     ldrh	r5, [r0, #0]

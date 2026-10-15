@@ -1,7 +1,7 @@
 .file "_F_0800B86C.S"
 .thumb
     add	r1, r0, #0
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r3, =0x000070BE
     add	r0, r2, r3
     ldrh	r0, [r0, #0]

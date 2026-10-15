@@ -11,14 +11,14 @@ FormatSpecialSummonDescription:
     movs	r0, #0
     b	.L_skip_2
 .L_skip:
-    ldr	r0, =0x090A053E
+    ldr	r0, =token_records
     sub	r4, #1
     lsl	r4, r4, #4
     add	r4, r4, r0
-    ldr	r5, =0x0946BDBA
+    ldr	r5, =str_will_special_summon_due_to_the_effect_of
     ldrh	r0, [r4, #0]
     bl	F_080DD72C
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1
@@ -28,7 +28,7 @@ FormatSpecialSummonDescription:
     mov	r0, sp
     add	r1, r5, #0
     bl	ReplaceStringInTemplate2
-    ldr	r1, =0x097D7B9C
+    ldr	r1, =type_ptr_table_main + 0x64
     ldrb	r2, [r4, #8]
     lsl	r0, r2, #2
     add	r0, r0, r1

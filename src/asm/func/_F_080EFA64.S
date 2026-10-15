@@ -130,7 +130,7 @@
     bl	SoundMixerWriteRegisters
     .ltorg
 .L_skip_7:
-    ldr	r3, =0x03001054
+    ldr	r3, =UnkRam_03001054
     ldr	r0, =0x00000382
     add	r0, r9
     ldrh	r0, [r0, #0]
@@ -245,7 +245,7 @@
     mov	r1, sl
     cmp	r1, #1
     ble	.L_loop_2
-    ldr	r3, =0x03001054
+    ldr	r3, =UnkRam_03001054
     ldr	r2, [r3, #4]
     ldr	r1, [r3, #24]
     bic	r2, r1
@@ -257,7 +257,7 @@
     lsl	r0, r0, #23
     orr	r2, r0
 .L_skip_18:
-    ldr	r0, =0x03001090
+    ldr	r0, =UnkRam_03001090
     lsl	r1, r1, #1
     orr	r1, r2
     str	r1, [r0, #0]
@@ -440,7 +440,7 @@
     strb	r0, [r5, #0]
     ldr	r2, [sp, #208]
     strb	r0, [r2, #2]
-    ldr	r0, =0x04000072
+    ldr	r0, =REG_SOUND3CNT_H
     strh	r1, [r0, #0]
     mov	r0, r9
     movs	r2, #0
@@ -1466,7 +1466,7 @@ SoundMixerWriteRegisters:
     strb	r1, [r0, #0]
     add	r3, sp, #8
     mov	r8, r3
-    ldr	r0, =0x04000081
+    ldr	r0, =REG_SOUNDCNT_L + 1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #4
     movs	r4, #3
@@ -1529,7 +1529,7 @@ SoundMixerWriteRegisters:
     neg	r0, r0
     and	r1, r0
 .L_skip_114:
-    ldr	r2, =0x04000081
+    ldr	r2, =REG_SOUNDCNT_L + 1
     ldrb	r0, [r2, #0]
     cmp	r0, r1
     beq	.L_skip_116
@@ -1555,14 +1555,14 @@ SoundMixerWriteRegisters:
     lsl	r0, r0, #12
     ldrb	r1, [r1, #2]
     orr	r0, r1
-    ldr	r1, =0x04000062
+    ldr	r1, =REG_SOUND1CNT_H
     strh	r0, [r1, #0]
-    ldr	r0, =0x04000064
+    ldr	r0, =REG_SOUND1CNT_X
     strh	r5, [r0, #0]
     b	.L_skip_117
     .ltorg
 .L_skip_118:
-    ldr	r1, =0x04000064
+    ldr	r1, =REG_SOUND1CNT_X
     ldr	r2, =0x000007FF
     add	r0, r2, #0
     and	r5, r0
@@ -1605,14 +1605,14 @@ SoundMixerWriteRegisters:
     lsl	r0, r0, #12
     ldrb	r1, [r7, #14]
     orr	r0, r1
-    ldr	r1, =0x04000068
+    ldr	r1, =REG_SOUND2CNT_L
     strh	r0, [r1, #0]
-    ldr	r0, =0x0400006C
+    ldr	r0, =REG_SOUND2CNT_H
     strh	r5, [r0, #0]
     b	.L_skip_119
     .ltorg
 .L_skip_123:
-    ldr	r1, =0x0400006C
+    ldr	r1, =REG_SOUND2CNT_H
     ldr	r2, =0x000007FF
     add	r0, r2, #0
     and	r5, r0
@@ -1633,7 +1633,7 @@ SoundMixerWriteRegisters:
     ldrb	r1, [r3, #27]
     cmp	r1, #0
     bne	.L_skip_125
-    ldr	r0, =0x04000072
+    ldr	r0, =REG_SOUND3CNT_H
     strh	r1, [r0, #0]
     b	.L_skip_126
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -1647,13 +1647,13 @@ SoundMixerWriteRegisters:
     ldrb	r2, [r7, #27]
     mov	r0, r9
     bl	SoundLoadWaveData
-    ldr	r1, =0x04000072
+    ldr	r1, =REG_SOUND3CNT_H
     movs	r2, #128
     lsl	r2, r2, #6
     add	r0, r2, #0
     strh	r0, [r1, #0]
 .L_skip_126:
-    ldr	r0, =0x04000074
+    ldr	r0, =REG_SOUND3CNT_X
     strh	r5, [r0, #0]
 .L_skip_124:
     mov	r3, r8
@@ -1668,9 +1668,9 @@ SoundMixerWriteRegisters:
     and	r5, r0
     cmp	r5, #0
     bne	.L_skip_128
-    ldr	r0, =0x04000078
+    ldr	r0, =REG_SOUND4CNT_L
     strh	r4, [r0, #0]
-    ldr	r2, =0x0400007C
+    ldr	r2, =REG_SOUND4CNT_H
     ldr	r1, =sound_noise
     movs	r4, #36
     ldrsh	r0, [r3, r4]
@@ -1682,14 +1682,14 @@ SoundMixerWriteRegisters:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_128:
-    ldr	r0, =0x04000078
+    ldr	r0, =REG_SOUND4CNT_L
     strh	r4, [r0, #0]
-    ldr	r1, =0x0400007C
+    ldr	r1, =REG_SOUND4CNT_H
     mov	r5, r8
     ldrh	r0, [r5, #36]
     strh	r0, [r1, #0]
 .L_skip_127:
-    ldr	r4, =0x03000FF0
+    ldr	r4, =UnkRam_03000FF0
     movs	r7, #11
     mov	sl, r7
     movs	r0, #180

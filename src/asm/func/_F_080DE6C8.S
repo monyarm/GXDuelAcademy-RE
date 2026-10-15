@@ -1,6 +1,6 @@
 .file "_F_080DE6C8.S"
 .thumb
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r1, [r1, #8]
     and	r0, r1

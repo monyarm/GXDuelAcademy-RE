@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     ldr	r1, =D_097D94E8
-    ldr	r0, =0x02019EE0
+    ldr	r0, =UnkRam_02019EE0
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23
     lsr	r0, r0, #24
@@ -13,7 +13,7 @@
     bne	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r0, =0x000001FF
     add	r2, r1, r0
     movs	r0, #127
@@ -28,7 +28,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r1, =0x02020630
+    ldr	r1, =UnkRam_02020630
     movs	r6, #212
     lsl	r6, r6, #2
     add	r0, r1, r6
@@ -41,7 +41,7 @@
     ldrb	r0, [r0, #0]
     cmp	r0, #1
     bne	.L_skip_3
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     movs	r2, #145
     lsl	r2, r2, #4
     add	r0, r0, r2
@@ -63,7 +63,7 @@
     ldr	r0, =0x0000F042
     bl	F_08026E2C
 .L_skip_3:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     ldrb	r4, [r1, #1]
     and	r0, r4
@@ -74,7 +74,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r6, =0x000001FF
     add	r1, r1, r6
     movs	r0, #128
@@ -90,7 +90,7 @@
     bl	F_08022868
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -99,7 +99,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     movs	r1, #212
     lsl	r1, r1, #2
     add	r0, r0, r1
@@ -115,7 +115,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r2, =0x000001FF
     add	r0, r0, r2
     movs	r1, #128
@@ -132,7 +132,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r5, =0x02019EE0
+    ldr	r5, =UnkRam_02019EE0
     ldrh	r4, [r5, #0]
     lsl	r1, r4, #23
     lsr	r0, r1, #24
@@ -220,7 +220,7 @@
     beq	.L_skip_11
     b	.L_skip_4
 .L_skip_11:
-    ldr	r5, =0x02019EE0
+    ldr	r5, =UnkRam_02019EE0
     ldrh	r1, [r5, #0]
     lsl	r0, r1, #23
     lsr	r0, r0, #24
@@ -287,7 +287,7 @@
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23
     lsr	r0, r0, #24
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     cmp	r0, #6
     bgt	.L_skip_14
     cmp	r0, #3
@@ -329,7 +329,7 @@
     beq	.L_skip_15
     movs	r0, #0
     str	r0, [r1, #0]
-    ldr	r0, =0x09472344
+    ldr	r0, =str_okay_nit_s_so_enough_for_the_examination
     bl	ExamDialogueShow
     b	.L_skip_4
     ldr	r6, [sp, #896]
@@ -337,7 +337,7 @@
     .ltorg
 .L_skip_15:
     ldr	r1, =D_097D94E8
-    ldr	r4, =0x02019EE0
+    ldr	r4, =UnkRam_02019EE0
     ldrh	r2, [r4, #0]
     lsl	r0, r2, #23
     lsr	r0, r0, #24

@@ -33,7 +33,7 @@ DialogBatchLoaderSm:
     movs	r0, #64
 .L_skip_4:
     add	r6, r0, #0
-    ldr	r2, =0x03001820
+    ldr	r2, =RoomState
     movs	r3, #170
     lsl	r3, r3, #1
     add	r1, r2, r3
@@ -43,7 +43,7 @@ DialogBatchLoaderSm:
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #24
-    ldr	r4, =0x03002EC0
+    ldr	r4, =UnkRam_03002EC0
     cmp	r0, #0
     bne	.L_skip_5
     cmp	r5, #0
@@ -92,7 +92,7 @@ DialogBatchLoaderSm:
     add	r0, r5, #0
     bl	DialogFormatSetup
     movs	r5, #0
-    ldr	r0, =0x03002EF0
+    ldr	r0, =UnkRam_03002EF0
     movs	r2, #2
     neg	r2, r2
     movs	r3, #228
@@ -107,7 +107,7 @@ DialogBatchLoaderSm:
     add	r5, #1
     cmp	r5, #1
     bls	.L_loop
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #228
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -146,7 +146,7 @@ DialogBatchLoaderSm:
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_9
-    ldr	r7, =0x0203F210
+    ldr	r7, =UnkRam_0203F210
     movs	r5, #0
     cmp	r5, r6
     bcs	.L_skip_11
@@ -160,8 +160,8 @@ DialogBatchLoaderSm:
     cmp	r5, r6
     bcc	.L_loop_2
 .L_skip_11:
-    ldr	r4, =0x03002EC0
-    ldr	r1, =0x0202B0C0
+    ldr	r4, =UnkRam_03002EC0
+    ldr	r1, =ScreenWork
     movs	r2, #240
     lsl	r2, r2, #2
     movs	r0, #24
@@ -171,7 +171,7 @@ DialogBatchLoaderSm:
     add	r0, r4, #0
     movs	r3, #15
     bl	F_08000B14
-    ldr	r2, =0x0203F210
+    ldr	r2, =UnkRam_0203F210
     movs	r0, #120
     str	r0, [sp, #0]
     movs	r0, #140
@@ -185,7 +185,7 @@ DialogBatchLoaderSm:
     .ltorg
 .L_case_6:
     bl	F_08000C7C
-    ldr	r4, =0x03002EC0
+    ldr	r4, =UnkRam_03002EC0
     strh	r0, [r4, #36]
     lsl	r0, r0, #16
     cmp	r0, #0
@@ -217,7 +217,7 @@ DialogBatchLoaderSm:
     bne	.L_skip_9
     bl	F_080BD478
 .L_skip_10:
-    ldr	r1, =0x03002EC0
+    ldr	r1, =UnkRam_03002EC0
     ldrh	r0, [r1, #40]
     add	r0, #1
     strh	r0, [r1, #40]

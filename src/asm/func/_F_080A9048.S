@@ -1,7 +1,7 @@
 .file "_F_080A9048.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #0]
     lsl	r2, r0, #21
     lsr	r1, r2, #28
@@ -33,7 +33,7 @@
     bne	.L_skip_3
     movs	r7, #20
 .L_skip_3:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r4, r0, r2
@@ -68,7 +68,7 @@
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r2, [r1, #20]
     movs	r0, #240
     lsl	r0, r0, #2
@@ -141,7 +141,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_8:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -150,7 +150,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_13
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r4, [r1, #20]
     lsl	r2, r4, #22
     lsr	r0, r2, #28
@@ -220,7 +220,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_13:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -229,7 +229,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_18
-    ldr	r3, =0x0202B0C0
+    ldr	r3, =ScreenWork
     ldrb	r2, [r3, #20]
     movs	r0, #63
     and	r0, r2
@@ -276,7 +276,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_18:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -285,7 +285,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_21
-    ldr	r3, =0x0202B0C0
+    ldr	r3, =ScreenWork
     ldrb	r4, [r3, #20]
     lsl	r2, r4, #26
     lsr	r1, r2, #26
@@ -333,7 +333,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_21:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -343,7 +343,7 @@
     cmp	r0, #0
     beq	.L_skip_7
     bl	F_080A85C8
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrb	r0, [r2, #11]
     cmp	r0, #0
     beq	.L_skip_24

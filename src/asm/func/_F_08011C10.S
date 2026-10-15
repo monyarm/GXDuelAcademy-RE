@@ -38,7 +38,7 @@
     sub	r2, r0, #1
     cmp	r6, #0
     beq	.L_skip_4
-    ldr	r0, =0x090A053E
+    ldr	r0, =token_records
     lsl	r1, r2, #4
     add	r1, r1, r0
     ldrh	r0, [r1, #12]
@@ -48,7 +48,7 @@
     bne	.L_skip_5
     b	.L_skip_2
 .L_skip_5:
-    ldr	r0, =0x090A053E
+    ldr	r0, =token_records
     lsl	r1, r2, #4
     add	r1, r1, r0
     ldrh	r0, [r1, #14]
@@ -656,7 +656,7 @@
     add	r1, r0, #0
     mul	r1, r4
     add	r1, r7, r1
-    ldr	r2, =0x02024C74
+    ldr	r2, =UnkRam_02024C74
     add	r1, r1, r2
     movs	r0, #127
     ldrb	r1, [r1, #0]
@@ -672,7 +672,7 @@
     add	r1, r0, #0
     mul	r1, r4
     add	r1, r7, r1
-    ldr	r3, =0x02024C74
+    ldr	r3, =UnkRam_02024C74
     add	r1, r1, r3
     add	r0, r5, #0
     ldrb	r1, [r1, #0]

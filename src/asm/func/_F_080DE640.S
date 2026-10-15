@@ -4,7 +4,7 @@
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     movs	r5, #0
-    ldr	r0, =0x09435474
+    ldr	r0, =font_glyph_count
     ldrh	r3, [r0, #0]
     sub	r3, #1
     ldr	r0, =0x0000EFFF
@@ -20,7 +20,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r6, =0x094345A4
+    ldr	r6, =font_codes
 .L_loop:
     add	r0, r5, r3
     lsr	r1, r0, #31

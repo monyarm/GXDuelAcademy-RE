@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r6, =0x06001C00
+    ldr	r6, =VRAM + 0x1C00
     ldr	r7, =0x0000021E
     bl	F_080DD924
     add	r4, r0, #0
@@ -20,7 +20,7 @@
     bl	F_080DEE70
     add	r0, r4, #0
     bl	F_08002CB0
-    ldr	r0, =0x060083C0
+    ldr	r0, =VRAM + 0x83C0
     movs	r1, #0
     bl	F_080E0A84
     movs	r0, #0

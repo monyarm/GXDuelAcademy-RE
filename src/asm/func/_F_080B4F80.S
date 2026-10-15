@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     lsl	r0, r0, #16
     lsr	r3, r0, #16
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r2, r1
     ldr	r0, [r0, #0]
@@ -25,7 +25,7 @@
     ldrh	r1, [r1, #0]
     cmp	r3, r1
     bcs	.L_return
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r6, =0x000018EC
     add	r1, r0, r6
     ldrh	r0, [r1, #0]

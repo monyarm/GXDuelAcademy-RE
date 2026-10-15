@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r0, =0x0000E188
     add	r0, r0, r2
     mov	r8, r0
@@ -26,7 +26,7 @@
     add	r1, r1, r5
     add	r1, r1, r0
     ldrh	r4, [r1, #0]
-    ldr	r6, =0x0200A2A0
+    ldr	r6, =CardListScreen
     lsr	r0, r3, #28
     lsl	r0, r0, #2
     add	r0, r0, r6
@@ -176,7 +176,7 @@
     orr	r0, r2
     str	r0, [r3, #0]
 .L_skip_9:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x0000E188
     add	r0, sl
     ldr	r0, [r0, #0]
@@ -351,7 +351,7 @@
     lsl	r1, r1, #8
     cmp	r0, r1
     bne	.L_skip_18
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r3, =0x00001808
     add	r1, r1, r3
     movs	r0, #32
@@ -366,7 +366,7 @@
     bl	F_080B31B4
     b	.L_skip_20
 .L_skip_18:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r4, =0x00001804
     add	r1, r1, r4
     movs	r0, #32

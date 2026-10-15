@@ -6,7 +6,7 @@
     lsr	r5, r1, #24
     lsl	r2, r2, #24
     lsr	r7, r2, #24
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     ldrh	r0, [r3, #10]
     add	r6, r3, #0
     cmp	r0, #4
@@ -69,9 +69,9 @@
     add	r1, r7, #0
     movs	r3, #12
     bl	F_08098884
-    ldr	r0, =0x097D6F88
+    ldr	r0, =table_17D6F88
     bl	AskQuestion
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]
@@ -89,7 +89,7 @@
     bl	F_08009814
     cmp	r0, #0
     beq	.L_loop
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r0, [r1, #10]
     add	r0, #1
     strh	r0, [r1, #10]
@@ -99,15 +99,15 @@
 .L_case_3:
     add	r0, r4, #0
     bl	F_08098AAC
-    ldr	r0, =0x0600D800
+    ldr	r0, =VRAM + 0xD800
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r0, [r1, #10]
     add	r0, #1
     strh	r0, [r1, #10]
 .L_case_4:
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     ldrh	r3, [r4, #28]
     lsl	r2, r3, #20
     lsr	r1, r2, #20
@@ -176,13 +176,13 @@
     add	r5, #8
     cmp	r5, #223
     ble	.L_skip_16
-    ldr	r4, =0x04000040
+    ldr	r4, =REG_WIN0H
     ldr	r1, =0x000050E0
     add	r0, r1, #0
     strh	r0, [r4, #0]
     movs	r5, #80
     add	r6, #14
-    ldr	r3, =0x04000046
+    ldr	r3, =REG_WIN1V
     sub	r1, r6, #1
     lsl	r1, r1, #24
     lsr	r1, r1, #16
@@ -192,7 +192,7 @@
     strh	r0, [r3, #0]
     ldr	r0, =0x00005050
     strh	r0, [r4, #0]
-    ldr	r2, =0x04000044
+    ldr	r2, =REG_WIN0V
     add	r0, r6, #0
     add	r0, #13
     lsl	r0, r0, #24
@@ -215,7 +215,7 @@
     and	r0, r3
     strb	r0, [r4, #29]
 .L_skip_16:
-    ldr	r0, =0x04000040
+    ldr	r0, =REG_WIN0H
     lsl	r1, r5, #24
     lsr	r1, r1, #24
     movs	r3, #160
@@ -224,7 +224,7 @@
     orr	r1, r2
     strh	r1, [r0, #0]
 .L_skip_17:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     lsl	r1, r5, #24
     lsr	r1, r1, #24
     lsl	r0, r6, #24
@@ -239,7 +239,7 @@
     strh	r0, [r4, #12]
     b	.L_skip_10
 .L_skip_7:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r3, #164
     lsl	r3, r3, #1
     add	r0, r2, r3
@@ -303,12 +303,12 @@
 .L_skip_20:
     ldr	r0, [r4, #36]
     bl	F_08098AAC
-    ldr	r0, =0x0600D800
+    ldr	r0, =VRAM + 0xD800
     movs	r1, #0
     bl	F_080E0BAC
     strh	r5, [r4, #12]
 .L_skip_10:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     ldrh	r3, [r2, #30]
     sub	r0, r3, #1
     lsl	r0, r0, #16
@@ -350,7 +350,7 @@
     lsl	r3, r5, #16
 .L_skip_24:
     orr	r3, r1
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #254
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -370,7 +370,7 @@
     bne	.L_skip_25
     b	.L_loop
 .L_skip_25:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0xFFFFF000
     ldrh	r2, [r1, #28]
     and	r0, r2

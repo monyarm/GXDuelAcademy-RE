@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     add	r3, r0, #0
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r4, r1, r0

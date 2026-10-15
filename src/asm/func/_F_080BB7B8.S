@@ -29,43 +29,43 @@
     .word .L_case_9
     .word .L_case_10
 .L_case:
-    ldr	r0, =0x093F8400
+    ldr	r0, =text_113
     b	.L_return
     .ltorg
 .L_case_2:
-    ldr	r0, =0x093F8402
+    ldr	r0, =text_114
     b	.L_return
     .ltorg
 .L_case_3:
-    ldr	r0, =0x093F8404
+    ldr	r0, =text_115
     b	.L_return
     .ltorg
 .L_case_4:
-    ldr	r0, =0x093F8406
+    ldr	r0, =text_116
     b	.L_return
     .ltorg
 .L_case_5:
-    ldr	r0, =0x093F841C
+    ldr	r0, =text_118
     b	.L_return
     .ltorg
 .L_case_6:
-    ldr	r0, =0x093F8422
+    ldr	r0, =text_119
     b	.L_return
     .ltorg
 .L_case_7:
-    ldr	r0, =0x093F842A
+    ldr	r0, =text_120
     b	.L_return
     .ltorg
 .L_case_8:
-    ldr	r0, =0x093F8436
+    ldr	r0, =text_121
     b	.L_return
     .ltorg
 .L_case_9:
-    ldr	r0, =0x093F8440
+    ldr	r0, =text_122
     b	.L_return
     .ltorg
 .L_case_10:
-    ldr	r0, =0x093F8452
+    ldr	r0, =text_123
     b	.L_return
     .ltorg
 .L_skip:

@@ -2,7 +2,7 @@
 .thumb
 RoomScriptExecutor:
     push	{r4, r5, r6, lr}
-    ldr	r3, =0x03001820
+    ldr	r3, =RoomState
     ldr	r4, [r3, #12]
     movs	r0, #170
     lsl	r0, r0, #1
@@ -19,7 +19,7 @@ RoomScriptExecutor:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r6, =0x097D6F98
+    ldr	r6, =table_17D6F98
     add	r5, r3, #0
 .L_loop:
     lsl	r1, r2, #21

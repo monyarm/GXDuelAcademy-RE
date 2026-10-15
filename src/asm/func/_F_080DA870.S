@@ -1,7 +1,7 @@
 .file "_F_080DA870.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r5, =0x02019E60
+    ldr	r5, =UnkRam_02019E60
     ldrh	r0, [r5, #14]
     movs	r1, #96
     bl	FastModulo
@@ -11,7 +11,7 @@
     movs	r0, #30
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     add	r4, #44
     movs	r0, #1
     ldrb	r1, [r4, #0]
@@ -26,7 +26,7 @@
     lsl	r0, r0, #2
     add	r0, #1
     lsl	r0, r0, #5
-    ldr	r1, =0x06008000
+    ldr	r1, =VRAM + 0x8000
     add	r0, r0, r1
     movs	r1, #0
     bl	F_080E0A84

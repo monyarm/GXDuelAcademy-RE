@@ -1,7 +1,7 @@
 .file "_F_080F1130.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r4, =0x03000B48
+    ldr	r4, =SoundDriver
     movs	r5, #220
     lsl	r5, r5, #2
     add	r3, r4, r5

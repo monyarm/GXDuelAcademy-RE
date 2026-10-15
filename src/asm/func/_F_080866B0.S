@@ -1,7 +1,7 @@
 .file "_F_080866B0.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     ldr	r1, =0x00001818
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
@@ -20,7 +20,7 @@
     beq	.L_skip_4
     b	.L_return
 .L_skip_3:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r5, r0, r2
@@ -113,7 +113,7 @@
     lsl	r0, r0, #12
     .ltorg
 .L_skip:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #163
     lsl	r2, r2, #1
     add	r1, r0, r2

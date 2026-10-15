@@ -9,13 +9,13 @@
     bl	F_080E2634
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     ldr	r1, =0x000017AD
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #4
     bne	.L_skip_2
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     ldr	r3, =0x00001818
     add	r4, r4, r3
     movs	r0, #63
@@ -52,7 +52,7 @@
     bl	F_080D1F54
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -71,18 +71,18 @@
     bx	r1
     .hword 0x0000
     push	{r4, r5, r6, lr}
-    ldr	r6, =0x0200BBB0
+    ldr	r6, =CardListData
     ldr	r1, =0x0000E19C
     add	r0, r6, #0
     bl	FastClearMemory
-    ldr	r5, =0x0200A2A0
+    ldr	r5, =CardListScreen
     ldr	r1, =0x00001908
     add	r0, r5, #0
     bl	FastClearMemory
     movs	r0, #192
     lsl	r0, r0, #5
     add	r2, r5, r0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #242
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -95,7 +95,7 @@
     bl	F_080D2550
     cmp	r0, #1
     bgt	.L_skip_4
-    ldr	r1, =0x0203B630
+    ldr	r1, =UnkRam_0203B630
     ldr	r2, =0x000017A4
     add	r1, r1, r2
     movs	r0, #1
@@ -105,7 +105,7 @@
 .L_skip_4:
     movs	r0, #47
     bl	F_080D2514
-    ldr	r4, =0x0203B630
+    ldr	r4, =UnkRam_0203B630
     movs	r2, #189
     lsl	r2, r2, #5
     add	r1, r4, r2
@@ -113,7 +113,7 @@
     bl	F_080D2A2C
     ldr	r0, =0x00001810
     add	r1, r5, r0
-    ldr	r0, =0x080D4B2D
+    ldr	r0, =F_080D4A48 + 0xE5
     str	r0, [r1, #0]
     ldr	r2, =0x00001814
     add	r1, r5, r2
@@ -151,7 +151,7 @@
     add	r3, r4, #0
     cmp	r4, #0
     beq	.L_skip_5
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x00001818
     add	r1, r1, r0
     movs	r0, #2
@@ -166,7 +166,7 @@
     and	r0, r1
     strh	r0, [r2, #0]
 .L_skip_5:
-    ldr	r1, =0x0203B630
+    ldr	r1, =UnkRam_0203B630
     ldr	r0, =0x000017A5
     add	r1, r1, r0
     movs	r0, #1

@@ -11,7 +11,7 @@
     lsl	r1, r0, #1
     add	r1, r1, r0
     str	r1, [sp, #0]
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     movs	r0, #193
     lsl	r0, r0, #5
     add	r4, r4, r0

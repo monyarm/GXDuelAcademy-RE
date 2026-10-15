@@ -1,6 +1,6 @@
 .file "_F_080BB890.S"
 .thumb
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #228
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -9,7 +9,7 @@
     beq	.L_return
     ldrb	r0, [r0, #8]
     lsl	r0, r0, #1
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     movs	r0, #248

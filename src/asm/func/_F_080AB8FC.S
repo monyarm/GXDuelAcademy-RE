@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r0, =0x02012C74
+    ldr	r0, =CardListData + 0x70C4
     mov	r8, r0
     movs	r0, #1
     movs	r1, #0
@@ -38,7 +38,7 @@
     add	r7, r2, #1
     cmp	r4, r0
     bge	.L_skip_2
-    ldr	r5, =0x02019D3A
+    ldr	r5, =CardListData + 0xE18A
 .L_loop:
     lsl	r0, r1, #11
     lsr	r0, r0, #30

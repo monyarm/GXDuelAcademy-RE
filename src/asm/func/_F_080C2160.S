@@ -4,7 +4,7 @@
     lsr	r0, r0, #16
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r3, =0x04000040
+    ldr	r3, =REG_WIN0H
     lsl	r2, r0, #1
     add	r2, r2, r0
     lsl	r2, r2, #26
@@ -15,7 +15,7 @@
     movs	r0, #230
     orr	r2, r0
     strh	r2, [r3, #0]
-    ldr	r2, =0x04000044
+    ldr	r2, =REG_WIN0V
     lsl	r0, r1, #28
     movs	r3, #160
     lsl	r3, r3, #22

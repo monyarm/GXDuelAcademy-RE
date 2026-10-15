@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =0x02019E60
+    ldr	r0, =UnkRam_02019E60
     ldrb	r1, [r0, #3]
     add	r5, r0, #0
     cmp	r1, #4
@@ -25,7 +25,7 @@
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    ldr	r6, =0x02006190
+    ldr	r6, =TextState
     movs	r0, #3
     neg	r0, r0
     ldrb	r1, [r6, #8]
@@ -42,7 +42,7 @@
     movs	r0, #30
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r0, =0x097F3880
+    ldr	r0, =credits_opening
     mov	r8, r0
     ldr	r0, [r0, #0]
     bl	F_080DE72C
@@ -64,14 +64,14 @@
     movs	r1, #2
     movs	r2, #6
     bl	F_080E03B8
-    ldr	r4, =0x02019E60
+    ldr	r4, =UnkRam_02019E60
     ldrb	r1, [r4, #10]
     lsl	r0, r1, #4
     sub	r0, r0, r1
     lsl	r0, r0, #2
     add	r0, #1
     lsl	r0, r0, #5
-    ldr	r1, =0x06008000
+    ldr	r1, =VRAM + 0x8000
     mov	r9, r1
     add	r0, r9
     movs	r1, #0
@@ -140,7 +140,7 @@
     ldrh	r1, [r5, #14]
     add	r1, #1
     strh	r1, [r5, #14]
-    ldr	r4, =0x04000052
+    ldr	r4, =REG_BLDALPHA
     lsl	r1, r1, #16
     lsr	r3, r1, #16
     lsr	r1, r1, #17
@@ -180,7 +180,7 @@
     ldrh	r1, [r5, #14]
     add	r1, #1
     strh	r1, [r5, #14]
-    ldr	r3, =0x04000052
+    ldr	r3, =REG_BLDALPHA
     lsl	r1, r1, #16
     lsr	r2, r1, #16
     lsr	r1, r1, #17

@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     mov	r8, r0
     movs	r6, #255
     lsl	r6, r6, #1
@@ -36,7 +36,7 @@
     ldrh	r1, [r6, #0]
     and	r0, r1
     strh	r0, [r6, #0]
-    ldr	r0, =0x02019EE0
+    ldr	r0, =UnkRam_02019EE0
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23
     lsr	r1, r0, #24
@@ -97,7 +97,7 @@
 .L_skip_7:
     str	r2, [r1, #0]
 .L_skip_4:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #130
     lsl	r2, r2, #2
     add	r1, r1, r2

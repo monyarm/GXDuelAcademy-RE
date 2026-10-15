@@ -3,14 +3,14 @@
     push	{r4, r5, lr}
     sub	sp, #4
     add	r5, r0, #0
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrb	r0, [r4, #14]
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #10
     bl	F_080E6D88
 .L_skip:
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     lsl	r1, r5, #11
     movs	r2, #144
     lsl	r2, r2, #7

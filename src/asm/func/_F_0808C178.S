@@ -24,7 +24,7 @@
     lsl	r4, r0
     bl	F_0800BD0C
     add	r5, r0, #0
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldr	r1, [r0, #12]
     movs	r0, #1
     neg	r0, r0
@@ -48,8 +48,8 @@
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -106,16 +106,16 @@
     add	r3, r5, #0
     bl	F_080E03B8
 .L_skip_7:
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     movs	r0, #104
     ldrh	r1, [r1, #2]
     mul	r0, r1
     lsl	r0, r0, #5
-    ldr	r1, =0x06004DE0
+    ldr	r1, =VRAM + 0x4DE0
     add	r0, r0, r1
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     add	r1, #44
     movs	r0, #2
     neg	r0, r0

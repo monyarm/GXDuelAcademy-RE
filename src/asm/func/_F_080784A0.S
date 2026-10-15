@@ -5,7 +5,7 @@
     mov	r6, r8
     push	{r6, r7}
     ldr	r6, =PlayerDuelData
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     mov	r8, r0
     ldr	r0, [r0, #28]
     lsl	r3, r0, #15
@@ -87,7 +87,7 @@
     beq	.L_skip_5
     ldr	r2, =0x0000803C
 .L_skip_5:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24

@@ -2,7 +2,7 @@
 .thumb
 DrawDialogueText:
     push	{r4, r5, r6, r7, lr}
-    ldr	r5, =0x020214E0
+    ldr	r5, =UnkRam_020214E0
     ldr	r4, =0x0000090C
     add	r6, r5, r4
     ldrb	r7, [r6, #0]

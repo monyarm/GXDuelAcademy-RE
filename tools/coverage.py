@@ -13,6 +13,7 @@ Usage: python3 tools/coverage.py [--all] [--top N] [--json PATH]
 
 import argparse
 import ast
+import glob
 import json
 import os
 import re
@@ -155,7 +156,7 @@ def coverage(rom_path=paths.ROM_PATH, main_asm=ROOT_MAIN):
 
 LITERAL = re.compile(r'(?:\bldr\s+\w+,\s*=|^\s*\.word\s+)([^@\n]+)', re.M)
 NUMBER = re.compile(r'^(?:0x[0-9A-Fa-f]+|\d+)$')
-ADDRESS = re.compile(r'^0x0?[2389][0-9A-Fa-f]{6}$')
+ADDRESS = re.compile(r'^0x0?(?:20[0-3][0-9A-Fa-f]{4}|300[0-7][0-9A-Fa-f]{3}|[89][0-9A-Fa-f]{6})$')   # EWRAM, IWRAM, ROM
 
 
 def literal_stats(func_dir=os.path.join(paths.ASM_DIR, 'func')):
@@ -184,12 +185,42 @@ def literal_stats(func_dir=os.path.join(paths.ASM_DIR, 'func')):
 README_START, README_END = '<!-- coverage:start -->', '<!-- coverage:end -->'
 
 
+RAW_DATA_LINE = re.compile(r'^\s*\.(byte|hword|short|word)\s+(.*)')
+RAW_NUMBER = re.compile(r'^(0x[0-9A-Fa-f]+|-?\d+)$')
+DATA_SIZES = {'byte': 1, 'hword': 2, 'short': 2, 'word': 4}
+
+
+def raw_data_stats(main_asm=ROOT_MAIN) -> dict:
+    """Bytes the hand-written data sources (main.S, src/asm/data) spell out as
+    plain numbers in .byte/.hword/.word lines: built from source but not yet
+    decoded into a format (labels/expressions do not count).  Per label."""
+    files = [main_asm] + sorted(glob.glob(os.path.join(paths.ASM_DIR, 'data', '**', '*.S'), recursive=True))
+    per, label = {}, None
+    for path in files:
+        label = os.path.relpath(path, paths.ASM_DIR)
+        for line in open(path):
+            m = re.match(r'^(\w+):', line)
+            if m:
+                label = m.group(1)
+                continue
+            m = RAW_DATA_LINE.match(line)
+            if m:
+                items = [x.strip() for x in strip_comments(m.group(2)).split(',') if x.strip()]
+                n = sum(DATA_SIZES[m.group(1)] for x in items if RAW_NUMBER.match(x))
+                if n:
+                    per[label] = per.get(label, 0) + n
+    return {'bytes': sum(per.values()), 'largest': sorted(per.items(), key=lambda kv: -kv[1])[:10]}
+
+
 def report(rep: dict, lit: dict, limit: int) -> str:
     rom = rep['rom_size']
     out = [f'ROM size : {rom} bytes ({rom / 1048576:.2f} MiB)',
            f'Decoded  : {rep["decoded"]} bytes ({rep["percent_decoded"]:.3f}% of ROM)',
            f'Incbin\'d : {rep["undecoded"]} bytes ({100 - rep["percent_decoded"]:.3f}% of ROM) across '
            f'{len(rep["regions"])} contiguous region(s)',
+           f'Raw data : {rep["raw_data"]["bytes"]} bytes of the decoded part are plain numbers in '
+           f'.byte/.hword/.word lines (format not decoded yet; largest: '
+           + ', '.join(f'{k} {v}' for k, v in rep['raw_data']['largest'][:5]) + ')',
            f'Literals : {lit["named"]}/{lit["literals"]} named '
            f'({lit["named"] / max(1, lit["literals"]) * 100:.3f}%) in function pools/tables',
            f'  address-like: {lit["address_named"]}/{lit["address_literals"]} named '
@@ -227,6 +258,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     rep = coverage()
+    rep['raw_data'] = raw_data_stats()
     lit = literal_stats()
     rep['literal_stats'] = lit
     limit = len(rep['regions']) if args.all else min(args.top, len(rep['regions']))

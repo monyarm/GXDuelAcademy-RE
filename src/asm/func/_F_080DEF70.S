@@ -6,7 +6,7 @@
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     bl	F_080DEE70
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #1
     and	r4, r0
     movs	r0, #2

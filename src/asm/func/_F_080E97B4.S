@@ -1,7 +1,7 @@
 .file "_F_080E97B4.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r6, =0x0202B000
+    ldr	r6, =TimedDuelScreen
     ldrh	r1, [r6, #26]
     lsl	r0, r1, #21
     lsr	r0, r0, #28
@@ -72,14 +72,14 @@
     movs	r0, #4
     add	r1, r4, #0
     bl	F_08006DD8
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #129
     lsl	r1, r1, #2
     add	r0, r0, r1
     ldr	r0, [r0, #0]
 .L_skip_8:
     str	r0, [r6, #32]
-    ldr	r3, =0x0202B000
+    ldr	r3, =TimedDuelScreen
     ldrh	r2, [r3, #26]
     lsl	r1, r2, #21
     lsr	r1, r1, #28
@@ -167,7 +167,7 @@
     lsl	r1, r2, #20
     lsr	r1, r1, #24
     bl	F_080EA92C
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     movs	r0, #0
     strh	r0, [r1, #0]
     ldrb	r2, [r6, #23]

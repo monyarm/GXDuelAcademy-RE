@@ -1,6 +1,6 @@
 .file "_F_080ED120.S"
 .thumb
-    ldr	r1, =0x04000048
+    ldr	r1, =REG_WININ
     ldr	r2, =0x00003F3F
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -23,7 +23,7 @@
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003FFF
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -33,7 +33,7 @@
     sub	r1, #2
     movs	r0, #16
     strh	r0, [r1, #0]
-    ldr	r1, =0x03002F10
+    ldr	r1, =UnkRam_03002F10
     movs	r0, #30
     strh	r0, [r1, #32]
     bx	lr

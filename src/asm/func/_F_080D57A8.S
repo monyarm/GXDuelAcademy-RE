@@ -1,7 +1,7 @@
 .file "_F_080D57A8.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     add	r0, r4, #0
     movs	r1, #24
     bl	FastClearMemory

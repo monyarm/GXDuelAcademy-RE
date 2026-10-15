@@ -2,7 +2,7 @@
 .thumb
 TimedDuelPackChoiceSm:
     push	{r4, r5, lr}
-    ldr	r4, =0x0202B000
+    ldr	r4, =TimedDuelScreen
     ldrb	r0, [r4, #11]
     lsr	r1, r0, #6
     movs	r5, #3
@@ -66,7 +66,7 @@ TimedDuelPackChoiceSm:
     and	r0, r2
     b	.L_skip_6
 .L_skip:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #129
     lsl	r1, r1, #2
     add	r0, r0, r1
@@ -98,7 +98,7 @@ TimedDuelPackChoiceSm:
     bl	F_080C8A2C
     bl	F_080C8A68
     bl	F_080C9B68
-    ldr	r4, =0x0202B000
+    ldr	r4, =TimedDuelScreen
     ldrb	r1, [r4, #10]
     lsl	r0, r1, #28
     lsr	r0, r0, #28

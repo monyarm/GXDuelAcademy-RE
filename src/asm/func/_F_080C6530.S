@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     sub	sp, #8
-    ldr	r5, =0x02006190
+    ldr	r5, =TextState
     movs	r6, #2
     ldrb	r0, [r5, #8]
     orr	r0, r6
@@ -18,7 +18,7 @@
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     ldrb	r0, [r0, #1]
     lsl	r0, r0, #29
     lsr	r0, r0, #31
@@ -49,7 +49,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r4, =0x0946C702
+    ldr	r4, =str_trade_card
     movs	r0, #8
     str	r0, [sp, #0]
     movs	r0, #7
@@ -70,10 +70,10 @@
     add	r3, r4, #0
     bl	F_080E03B8
 .L_skip_2:
-    ldr	r0, =0x0600A940
+    ldr	r0, =VRAM + 0xA940
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     add	r1, #44
     movs	r0, #2
     neg	r0, r0

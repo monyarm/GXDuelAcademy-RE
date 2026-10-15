@@ -10,19 +10,19 @@
     mov	r9, r0
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x02019D70
+    ldr	r0, =UnkRam_02019D70
     ldrh	r0, [r0, #4]
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =0x02019D70
+    ldr	r0, =UnkRam_02019D70
     ldrh	r0, [r0, #2]
 .L_skip_2:
     mov	sl, r0
-    ldr	r0, =0x0203B0C0
+    ldr	r0, =UnkRam_0203B0C0
     bl	F_080E3ED8
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     bl	F_080E137C
     bl	F_080E254C
     bl	BgResetOffsets
@@ -35,14 +35,14 @@
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r4, #0
     movs	r1, #1
     strh	r1, [r0, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #4
     strh	r0, [r1, #0]
     add	r1, #2
@@ -57,12 +57,12 @@
     ldr	r5, =0x00000307
     add	r0, r5, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x05000040
+    ldr	r0, =PLTT + 0x40
     ldr	r5, =ui_system_debug_font_pal
     add	r1, r5, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r6, =0x05000050
+    ldr	r6, =PLTT + 0x50
     strh	r4, [r6, #0]
     movs	r0, #160
     lsl	r0, r0, #19
@@ -70,7 +70,7 @@
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000020
+    ldr	r0, =PLTT + 0x20
     ldr	r1, =BaseMemoryAddr
     ldr	r2, =0x00004CE8
     add	r1, r1, r2
@@ -81,12 +81,12 @@
     add	r1, r1, r4
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06004040
+    ldr	r0, =VRAM + 0x4040
     ldr	r1, =bg_gray_panels
     movs	r2, #168
     lsl	r2, r2, #5
     bl	LoadDataInWordChuncks
-    ldr	r6, =0x06001800
+    ldr	r6, =VRAM + 0x1800
     ldr	r7, =bg_gray_panels_map_0
     mov	r8, r5
     ldr	r1, =0x000003FF
@@ -112,27 +112,27 @@
     sub	r5, #1
     cmp	r5, #0
     bge	.L_loop_2
-    ldr	r0, =0x05000220
+    ldr	r0, =OBJ_PLTT + 0x20
     mov	r1, r8
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r6, =0x05000230
+    ldr	r6, =OBJ_PLTT + 0x30
     movs	r0, #0
     strh	r0, [r6, #0]
     sub	r6, #34
     ldr	r3, =0x00001CE7
     add	r0, r3, #0
     strh	r0, [r6, #0]
-    ldr	r0, =0x05000240
+    ldr	r0, =OBJ_PLTT + 0x40
     ldr	r1, =ui_cursor_arrows_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06010400
+    ldr	r0, =OBJ_VRAM + 0x400
     ldr	r1, =ui_cursor_arrows
     movs	r2, #16
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r4, =0x02019D80
+    ldr	r4, =UnkRam_02019D80
     ldr	r6, =ui_cursor_arrows_layout
     ldr	r5, =0x00200002
     mov	r8, r5
@@ -154,7 +154,7 @@
     ldrb	r0, [r4, #19]
     orr	r5, r0
     strb	r5, [r4, #19]
-    ldr	r6, =0x06000008
+    ldr	r6, =VRAM + 0x8
     movs	r0, #208
     movs	r5, #0
     movs	r1, #128
@@ -185,8 +185,8 @@
     movs	r0, #25
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -209,7 +209,7 @@
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
     ldr	r2, =0x00002008
-    ldr	r4, =0x0946C702
+    ldr	r4, =str_trade_card
     movs	r0, #2
     movs	r1, #3
     add	r3, r4, #0
@@ -219,10 +219,10 @@
     movs	r2, #7
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r0, =0x06005A00
+    ldr	r0, =VRAM + 0x5A00
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r2, =0x02019D70
+    ldr	r2, =UnkRam_02019D70
     movs	r1, #5
     neg	r1, r1
     ldrb	r5, [r2, #8]
@@ -234,12 +234,12 @@
     movs	r0, #4
     orr	r1, r0
     strb	r1, [r2, #8]
-    ldr	r6, =0x0500020E
+    ldr	r6, =OBJ_PLTT + 0xE
     ldr	r1, =0x00007FFF
     add	r0, r1, #0
     strh	r0, [r6, #0]
-    ldr	r6, =0x06001000
-    ldr	r7, =0x09510F74
+    ldr	r6, =VRAM + 0x1000
+    ldr	r7, =bg_gray_panels_map_1
     ldr	r3, =0x000003FF
     movs	r5, #19
 .L_loop_6:
@@ -263,7 +263,7 @@
     sub	r5, #1
     cmp	r5, #0
     bge	.L_loop_6
-    ldr	r6, =0x0600010A
+    ldr	r6, =VRAM + 0x10A
     movs	r0, #129
     lsl	r0, r0, #1
     movs	r5, #0
@@ -295,7 +295,7 @@
     movs	r0, #15
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r3, =0x0946D0FC
+    ldr	r3, =str_selected_cards
     mov	r0, r9
     cmp	r0, #0
     beq	.L_skip_6
@@ -305,7 +305,7 @@
     movs	r1, #3
     ldr	r2, =0x00002008
     bl	F_080E03B8
-    ldr	r3, =0x0946D0FC
+    ldr	r3, =str_selected_cards
     mov	r1, r9
     cmp	r1, #0
     beq	.L_skip_7
@@ -315,7 +315,7 @@
     movs	r1, #3
     movs	r2, #7
     bl	F_080E03B8
-    ldr	r0, =0x06006040
+    ldr	r0, =VRAM + 0x6040
     movs	r1, #0
     bl	F_080E0A84
     mov	r0, sl
@@ -326,7 +326,7 @@
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r7, =0x02006190
+    ldr	r7, =TextState
     movs	r0, #3
     neg	r0, r0
     ldrb	r2, [r7, #8]
@@ -342,7 +342,7 @@
     str	r0, [r7, #4]
     ldr	r5, =0x00002008
     mov	r8, r5
-    ldr	r3, =0x0946C70E
+    ldr	r3, =str_select_card_2
     mov	r0, r9
     cmp	r0, #0
     beq	.L_skip_8
@@ -353,7 +353,7 @@
     movs	r1, #5
     mov	r2, r8
     bl	F_080E03B8
-    ldr	r3, =0x0946C70E
+    ldr	r3, =str_select_card_2
     mov	r2, r9
     cmp	r2, #0
     beq	.L_skip_9
@@ -364,7 +364,7 @@
     movs	r1, #5
     movs	r2, #7
     bl	F_080E03B8
-    ldr	r3, =0x0946C71A
+    ldr	r3, =str_start_trade
     mov	r0, r9
     cmp	r0, #0
     beq	.L_skip_10
@@ -375,7 +375,7 @@
     movs	r1, #21
     mov	r2, r8
     bl	F_080E03B8
-    ldr	r3, =0x0946C71A
+    ldr	r3, =str_start_trade
     mov	r2, r9
     cmp	r2, #0
     beq	.L_skip_11
@@ -386,7 +386,7 @@
     movs	r1, #21
     movs	r2, #7
     bl	F_080E03B8
-    ldr	r0, =0x06010C00
+    ldr	r0, =OBJ_VRAM + 0xC00
     movs	r1, #0
     bl	F_080E0EA4
     movs	r0, #26
@@ -408,7 +408,7 @@
     add	r1, sl
     ldr	r0, [r1, #0]
     str	r0, [r7, #4]
-    ldr	r5, =0x0946C726
+    ldr	r5, =str_transmitting
     movs	r0, #2
     movs	r1, #3
     mov	r2, r8
@@ -431,7 +431,7 @@
     movs	r2, #7
     add	r3, r6, #0
     bl	F_080E03B8
-    ldr	r0, =0x06013C00
+    ldr	r0, =OBJ_VRAM + 0x3C00
     movs	r1, #0
     bl	F_080E0EA4
     movs	r0, #26
@@ -480,7 +480,7 @@
     movs	r2, #7
     add	r3, r5, #0
     bl	F_080E03B8
-    ldr	r0, =0x06014C00
+    ldr	r0, =OBJ_VRAM + 0x4C00
     movs	r1, #0
     bl	F_080E0EA4
     movs	r1, #128

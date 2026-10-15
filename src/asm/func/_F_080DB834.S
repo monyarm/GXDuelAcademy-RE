@@ -4,9 +4,9 @@
     mov	r6, r8
     push	{r6}
     sub	sp, #4
-    ldr	r0, =0x0202B4D0
+    ldr	r0, =UnkRam_0202B4D0
     bl	F_080E137C
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     bl	F_080E3ED8
     movs	r0, #192
     lsl	r0, r0, #19
@@ -14,14 +14,14 @@
     lsl	r4, r4, #3
     add	r1, r4, #0
     bl	FastClearMemory
-    ldr	r0, =0x06008000
+    ldr	r0, =VRAM + 0x8000
     add	r1, r4, #0
     bl	FastClearMemory
-    ldr	r0, =0x0600E800
+    ldr	r0, =VRAM + 0xE800
     movs	r1, #192
     lsl	r1, r1, #5
     bl	FastClearMemory
-    ldr	r6, =0x03000040
+    ldr	r6, =SysState
     movs	r1, #242
     lsl	r1, r1, #1
     add	r0, r6, r1
@@ -37,7 +37,7 @@
     add	r1, r6, r2
     movs	r0, #1
     strh	r0, [r1, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     ldr	r2, =0x00001F08
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -58,7 +58,7 @@
     lsl	r1, r1, #4
     add	r0, r1, #0
     strh	r0, [r5, #0]
-    ldr	r6, =0x02019E71
+    ldr	r6, =UnkRam_02019E71
     add	r0, r6, #0
     bl	F_080DB78C
     ldr	r0, =scene_card_rotation_hero_signal
@@ -70,17 +70,17 @@
     movs	r1, #16
     movs	r2, #1
     bl	F_080DA438
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     ldr	r1, =sprites_winged_kuriboh_pal
     movs	r2, #64
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06010400
+    ldr	r0, =OBJ_VRAM + 0x400
     ldr	r4, =sprites_winged_kuriboh
     add	r1, r4, #0
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r0, =0x06010600
+    ldr	r0, =OBJ_VRAM + 0x600
     movs	r2, #128
     lsl	r2, r2, #6
     add	r4, r4, r2

@@ -30,7 +30,7 @@
     .word .L_case_13
     .word .L_case_14
 .L_case:
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x00001822
     add	r1, r2, r0
     movs	r6, #1
@@ -43,7 +43,7 @@
     add	r0, r2, r1
     ldrb	r0, [r0, #0]
     lsr	r5, r0, #7
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r2, =0x0000E188
     add	r0, r3, r2
     ldr	r1, [r0, #0]
@@ -72,7 +72,7 @@
     b	.L_case_3
     .ltorg
 .L_skip_2:
-    ldr	r6, =0x0200A2A0
+    ldr	r6, =CardListScreen
     ldr	r4, =0x00001818
     add	r1, r6, r4
     movs	r0, #62
@@ -86,7 +86,7 @@
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     lsr	r5, r0, #7
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r2, =0x0000E188
     add	r0, r3, r2
     ldr	r1, [r0, #0]
@@ -137,7 +137,7 @@
     bl	F_080B1134
     b	.L_case_3
 .L_case_7:
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r3, r1
     ldr	r1, [r0, #0]
@@ -159,7 +159,7 @@
     movs	r0, #0
     movs	r1, #1
     bl	F_080B148C
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x000018DE
     add	r0, r0, r1
     movs	r1, #0
@@ -177,7 +177,7 @@
     movs	r1, #0
     b	.L_skip_5
 .L_case_2:
-    ldr	r3, =0x0203B520
+    ldr	r3, =UnkRam_0203B520
     ldrh	r2, [r3, #0]
     lsl	r0, r2, #21
     lsr	r1, r0, #24
@@ -200,7 +200,7 @@
     ldrb	r1, [r3, #0]
     orr	r0, r1
     strb	r0, [r3, #0]
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r2, =0x00001822
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
@@ -213,7 +213,7 @@
 .L_case_9:
     movs	r0, #4
     bl	F_080B8B58
-    ldr	r3, =0x0203B520
+    ldr	r3, =UnkRam_0203B520
     ldrh	r1, [r3, #0]
     lsl	r0, r1, #21
     lsr	r1, r0, #24
@@ -236,7 +236,7 @@
     ldrb	r2, [r3, #0]
     orr	r0, r2
     strb	r0, [r3, #0]
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E18A
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -250,7 +250,7 @@
     b	.L_case_3
     .ltorg
 .L_case_10:
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x00001818
     add	r2, r2, r0
     movs	r0, #63
@@ -264,7 +264,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_11:
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x00001818
     add	r2, r2, r0
     movs	r0, #63
@@ -278,7 +278,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_12:
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x00001818
     add	r2, r2, r0
     movs	r0, #63
@@ -292,7 +292,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_13:
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x00001818
     add	r2, r2, r0
     movs	r0, #63
@@ -305,7 +305,7 @@
     movs	r0, #4
     bl	F_080B8B58
 .L_skip_6:
-    ldr	r2, =0x0203B520
+    ldr	r2, =UnkRam_0203B520
     movs	r0, #2
     ldrb	r1, [r2, #0]
     orr	r0, r1
@@ -330,7 +330,7 @@
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     lsl	r3, r3, #26
     ldr	r4, =0x0000E18A
     add	r2, r2, r4

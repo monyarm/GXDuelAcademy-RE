@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     lsl	r0, r0, #16
     lsr	r2, r0, #16
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -22,14 +22,14 @@
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r2, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]
     ldr	r0, =card_names
 .L_skip_2:
     add	r5, r1, r0
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     add	r4, r1, #0
     add	r4, #44
     movs	r0, #1
@@ -54,7 +54,7 @@
     movs	r2, #7
     add	r3, r5, #0
     bl	F_080ADE9C
-    ldr	r0, =0x06011400
+    ldr	r0, =OBJ_VRAM + 0x1400
     movs	r1, #0
     bl	F_080E0A84
     movs	r0, #2

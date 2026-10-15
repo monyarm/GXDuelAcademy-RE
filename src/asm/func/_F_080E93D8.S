@@ -1,7 +1,7 @@
 .file "_F_080E93D8.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #2]
     cmp	r0, #0
     bne	.L_skip
@@ -23,12 +23,12 @@
     ldr	r0, =0x0000F0FF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r0, [r1, #2]
     cmp	r0, #0
     bne	.L_skip_3
     strh	r3, [r1, #2]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #249
     lsl	r2, r2, #1
     add	r1, r0, r2

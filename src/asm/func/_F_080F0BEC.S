@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     bl	F_080F091C
-    ldr	r5, =0x03000B48
+    ldr	r5, =SoundDriver
     ldr	r0, =0x00000366
     add	r2, r5, r0
     movs	r1, #0

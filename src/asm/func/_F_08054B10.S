@@ -13,7 +13,7 @@
     lsr	r0, r0, #24
     cmp	r0, #0
     bne	.L_skip
-    ldr	r4, =0x09469756
+    ldr	r4, =str_select_face_up_5_s_7_or_5_s_7_monster_on
     ldr	r0, =0x00000FBC
     bl	F_080DD72C
     lsl	r0, r0, #16

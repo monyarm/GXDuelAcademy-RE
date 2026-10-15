@@ -3,8 +3,8 @@
 #define BASE_PTR r4
 #define FLAG_VAL r5
     push {r4, r5, lr}
-    ldr BASE_PTR, =0x02006190
-    ldr r1, =0x080000AE
+    ldr BASE_PTR, =TextState
+    ldr r1, =rom_game_code + 0x2
     ldrh r1, [r1, #0]
     lsr r2, r1, #8
     movs r1, #74

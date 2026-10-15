@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     add	r4, r0, #0
-    ldr	r5, =0x02028198
+    ldr	r5, =DuelFieldState + 0x38
     add	r0, r5, #0
     movs	r1, #3
     movs	r2, #1
@@ -33,7 +33,7 @@
 .L_loop:
     mov	r3, r9
     orr	r3, r7
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     movs	r0, #1
     ldrb	r1, [r1, #2]
     and	r0, r1
@@ -59,7 +59,7 @@
     orr	r3, r7
     movs	r6, #129
     lsl	r6, r6, #7
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     movs	r0, #1
     ldrb	r1, [r1, #2]
     and	r0, r1

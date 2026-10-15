@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r3, r0, #16
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     ldr	r1, [r2, #0]
     lsl	r0, r1, #15
     lsr	r0, r0, #24
@@ -26,7 +26,7 @@
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =ui_duel_zone_parts
     movs	r2, #4
     movs	r3, #14
@@ -34,8 +34,8 @@
     movs	r0, #12
     movs	r1, #4
     bl	F_080DEE70
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -71,11 +71,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r7, =0x0946C6BA
+    ldr	r7, =str_you
     b	.L_skip_5
     .ltorg
 .L_skip_4:
-    ldr	r7, =0x0946C6BE
+    ldr	r7, =str_opponent
 .L_skip_5:
     add	r0, r7, #0
     bl	F_080DE72C
@@ -103,21 +103,21 @@
     add	r5, #1
     cmp	r5, #1
     ble	.L_loop
-    ldr	r0, =0x06014080
+    ldr	r0, =OBJ_VRAM + 0x4080
     movs	r1, #0
     bl	F_080E0EA4
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #206
     strh	r0, [r1, #0]
     add	r1, #4
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r3, =0x04000054
+    ldr	r3, =REG_BLDY
     ldrh	r1, [r4, #6]
     add	r1, #1
     strh	r1, [r4, #6]
@@ -153,7 +153,7 @@
     movs	r0, #0
     add	r1, r3, #0
     bl	F_080903E0
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     ldrh	r0, [r3, #6]
     add	r0, #1
     strh	r0, [r3, #6]
@@ -193,7 +193,7 @@
     bls	.L_skip_8
     b	.L_skip_9
 .L_case_6:
-    ldr	r3, =0x04000054
+    ldr	r3, =REG_BLDY
     ldrh	r2, [r4, #6]
     add	r2, #1
     strh	r2, [r4, #6]

@@ -1,7 +1,7 @@
 .file "_F_0807A3F0.S"
 .thumb
     push	{r4, lr}
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     ldrb	r2, [r1, #1]
     and	r0, r2
@@ -31,7 +31,7 @@
     bl	F_0802503C
     cmp	r0, #0
     bne	.L_skip
-    ldr	r4, =0x0200A220
+    ldr	r4, =UnkRam_0200A220
     ldrb	r0, [r4, #6]
     cmp	r0, #1
     beq	.L_skip_2

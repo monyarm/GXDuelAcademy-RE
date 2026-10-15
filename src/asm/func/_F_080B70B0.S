@@ -11,7 +11,7 @@
     add	r0, r4, #0
     add	r1, r6, #0
     bl	F_080AA4F4
-    ldr	r1, =0x08F59558
+    ldr	r1, =card_sort_rank
     lsl	r5, r5, #1
     add	r5, r5, r1
     lsl	r0, r0, #1

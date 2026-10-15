@@ -1,7 +1,7 @@
 .file "_F_080E76E8.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r5, =0x03000040
+    ldr	r5, =SysState
     movs	r0, #250
     lsl	r0, r0, #1
     add	r7, r5, r0
@@ -10,7 +10,7 @@
     lsr	r6, r0, #24
     cmp	r6, #0
     beq	.L_skip
-    ldr	r4, =0x03001800
+    ldr	r4, =UnkRam_03001800
     add	r0, r4, #0
     bl	F_080E3ED8
     movs	r0, #186
@@ -22,7 +22,7 @@
     movs	r0, #128
     lsl	r0, r0, #19
     strh	r6, [r0, #0]
-    ldr	r0, =0x06004000
+    ldr	r0, =VRAM + 0x4000
     movs	r1, #128
     lsl	r1, r1, #6
     bl	FastClearMemory
@@ -37,7 +37,7 @@
     bl	F_080E27CC
     add	r0, r4, #0
     bl	F_080E3ED8
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #5
     strh	r0, [r1, #0]
     movs	r4, #160
@@ -48,12 +48,12 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     strh	r6, [r4, #0]
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     ldr	r1, =ui_system_debug_font
     movs	r2, #128
     lsl	r2, r2, #5
     bl	LoadDataInWordChuncks
-    ldr	r4, =0x05000200
+    ldr	r4, =OBJ_PLTT
     add	r0, r4, #0
     add	r1, r5, #0
 .L_loop_2:
@@ -64,7 +64,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r4, =0x0200A200
+    ldr	r4, =UnkRam_0200A200
     add	r0, r4, #0
     movs	r1, #20
     bl	FastClearMemory

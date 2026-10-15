@@ -6,7 +6,7 @@
     add	r5, r0, #0
     add	r4, r1, #0
     mov	r8, r3
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #230
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -45,7 +45,7 @@
     add	r1, #164
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #5
-    ldr	r2, =0x06010000
+    ldr	r2, =OBJ_VRAM
     add	r1, r1, r2
     add	r5, r7, #0
     add	r5, #166
@@ -55,7 +55,7 @@
     bl	F_08001AA4
     ldrh	r5, [r5, #0]
     lsl	r0, r5, #1
-    ldr	r1, =0x05000200
+    ldr	r1, =OBJ_PLTT
     add	r0, r0, r1
     ldr	r1, =dialog_sprite_palettes_table
     add	r4, r4, r1
@@ -83,7 +83,7 @@
     add	r0, #164
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #5
-    ldr	r2, =0x06010000
+    ldr	r2, =OBJ_VRAM
     add	r0, r0, r2
     str	r0, [r1, #0]
     movs	r0, #186
@@ -92,7 +92,7 @@
     add	r1, r1, r3
     ldrh	r4, [r4, #0]
     lsl	r0, r4, #1
-    ldr	r2, =0x05000200
+    ldr	r2, =OBJ_PLTT
     add	r0, r0, r2
     str	r0, [r1, #0]
     add	r0, r6, r3

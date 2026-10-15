@@ -4,7 +4,7 @@
     mov	r7, r8
     push	{r7}
     sub	sp, #4
-    ldr	r3, =0x020214E0
+    ldr	r3, =UnkRam_020214E0
     ldrb	r5, [r3, #2]
     ldr	r4, =PlayerDuelData
     movs	r0, #127
@@ -65,7 +65,7 @@
     lsl	r0, r6, #8
     orr	r0, r7
     lsl	r2, r0, #16
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     movs	r0, #128
     lsl	r0, r0, #8
     ldrh	r1, [r1, #0]
@@ -81,7 +81,7 @@
     orr	r1, r2
     movs	r0, #2
     bl	F_0800A37C
-    ldr	r2, =0x020214E0
+    ldr	r2, =UnkRam_020214E0
     ldr	r0, =0x0000090D
     add	r2, r2, r0
     ldrb	r3, [r2, #0]

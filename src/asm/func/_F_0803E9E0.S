@@ -50,7 +50,7 @@
     ldrb	r4, [r4, #0]
     cmp	r4, #3
     bne	.L_skip_8
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     movs	r1, #1
@@ -60,20 +60,20 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x09468456
+    ldr	r0, =str_will_you_discard_a_monster_card_in_your
     bl	AskYesOrNoQuestion
     movs	r0, #126
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =0x09468496
+    ldr	r0, =str_select_monster_card_in_your_hand_to_disc
     bl	AskQuestion
 .L_loop:
     movs	r0, #125

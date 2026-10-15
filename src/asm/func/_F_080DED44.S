@@ -12,7 +12,7 @@
     lsr	r6, r0, #16
     lsl	r1, r1, #16
     ldr	r2, =font_desc_width
-    ldr	r0, =0x02006190
+    ldr	r0, =TextState
     ldrb	r0, [r0, #8]
     lsl	r0, r0, #30
     lsr	r0, r0, #31

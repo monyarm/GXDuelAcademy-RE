@@ -13,7 +13,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003F44
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -21,7 +21,7 @@
     ldr	r3, =0x00000808
     add	r0, r3, #0
     strh	r0, [r1, #0]
-    ldr	r1, =0x0203B540
+    ldr	r1, =ShopState
     add	r1, #119
     movs	r0, #32
     ldrb	r2, [r1, #0]

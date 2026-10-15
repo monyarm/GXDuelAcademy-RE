@@ -47,11 +47,11 @@
 .L_skip_3:
     movs	r0, #128
     lsl	r0, r0, #5
-    ldr	r3, =scene_card_info_ritual_card_frame
+    ldr	r3, =scene_card_info_monster_card_frame
     movs	r1, #80
     movs	r2, #202
     bl	F_080DC594
-    ldr	r4, =0x050000A0
+    ldr	r4, =PLTT + 0xA0
     add	r0, r5, #0
     bl	F_080DD7C4
     add	r1, r0, #0
@@ -60,7 +60,7 @@
     bl	LoadDataInWordChuncks
     add	r0, r5, #0
     bl	F_08002AB8
-    ldr	r0, =0x050002E0
+    ldr	r0, =OBJ_PLTT + 0xE0
     mov	r4, r8
     sub	r4, #1
     lsl	r1, r4, #5
@@ -68,14 +68,14 @@
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06017C40
+    ldr	r0, =OBJ_VRAM + 0x7C40
     lsl	r4, r4, #7
     ldr	r1, =icon_attribute_small_light
     add	r4, r4, r1
     add	r1, r4, #0
     movs	r2, #128
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06010020
+    ldr	r0, =OBJ_VRAM + 0x20
     ldr	r1, =ui_system_debug_font + 0x20
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -103,11 +103,11 @@
 .L_skip:
     movs	r0, #128
     lsl	r0, r0, #5
-    ldr	r3, =scene_card_info_trap_card_frame
+    ldr	r3, =scene_card_info_spell_trap_card_frame
     movs	r1, #80
     movs	r2, #202
     bl	F_080DC594
-    ldr	r4, =0x050000A0
+    ldr	r4, =PLTT + 0xA0
     add	r0, r5, #0
 .L_skip_9:
     bl	F_080DD7C4
@@ -117,22 +117,22 @@
     bl	LoadDataInWordChuncks
     add	r0, r5, #0
     bl	F_08002AB8
-    ldr	r0, =0x050002E0
+    ldr	r0, =OBJ_PLTT + 0xE0
     ldr	r1, =icon_attribute_small_trap_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06017C40
+    ldr	r0, =OBJ_VRAM + 0x7C40
     ldr	r1, =icon_attribute_small_trap
     b	.L_skip_11
     .ltorg
 .L_skip_10:
     movs	r0, #128
     lsl	r0, r0, #5
-    ldr	r3, =scene_card_info_trap_card_frame
+    ldr	r3, =scene_card_info_spell_trap_card_frame
     movs	r1, #80
     movs	r2, #202
     bl	F_080DC594
-    ldr	r4, =0x050000A0
+    ldr	r4, =PLTT + 0xA0
     add	r0, r5, #0
     bl	F_080DD7C4
     add	r1, r0, #0
@@ -141,22 +141,22 @@
     bl	LoadDataInWordChuncks
     add	r0, r5, #0
     bl	F_08002AB8
-    ldr	r0, =0x050002E0
+    ldr	r0, =OBJ_PLTT + 0xE0
     ldr	r1, =icon_attribute_small_spell_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06017C40
+    ldr	r0, =OBJ_VRAM + 0x7C40
     ldr	r1, =icon_attribute_small_spell
 .L_skip_11:
     movs	r2, #128
     bl	LoadDataInWordChuncks
     cmp	r6, #0
     beq	.L_skip_4
-    ldr	r0, =0x05000300
+    ldr	r0, =OBJ_PLTT + 0x100
     ldr	r1, =ui_duel_subtype_marks_pal_main
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06017CC0
+    ldr	r0, =OBJ_VRAM + 0x7CC0
     sub	r1, r6, #1
     lsl	r1, r1, #5
     ldr	r2, =ui_duel_subtype_marks

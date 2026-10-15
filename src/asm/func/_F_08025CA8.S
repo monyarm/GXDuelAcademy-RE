@@ -11,7 +11,7 @@
     bne	.L_skip
     bl	F_080E6E10
 .L_skip:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     movs	r3, #135
     lsl	r3, r3, #3
     add	r0, r0, r3
@@ -46,7 +46,7 @@
     ldrb	r3, [r1, #0]
     and	r0, r3
     strb	r0, [r1, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -62,7 +62,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =0x02019EE0
+    ldr	r0, =UnkRam_02019EE0
     ldr	r1, =0xFFFFFE01
     ldrh	r2, [r0, #0]
     and	r1, r2

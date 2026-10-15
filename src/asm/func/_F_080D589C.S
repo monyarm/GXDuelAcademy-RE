@@ -3,13 +3,13 @@
     push	{r4, r5, lr}
     ldr	r4, =0xFFFFF7F8
     add	sp, r4
-    ldr	r1, =0x0946D82E
-    ldr	r4, =0x0202B0C0
+    ldr	r1, =str_you_need_6_d_7_dp_to_acquire_this_card_w
+    ldr	r4, =ScreenWork
     ldr	r2, [r4, #12]
     add	r0, sp, #8
     bl	F_080E1FF0
-    ldr	r0, =0x0202B510
-    ldr	r5, =0x0202B540
+    ldr	r0, =UnkRam_0202B510
+    ldr	r5, =UnkRam_0202B540
     movs	r2, #176
     lsl	r2, r2, #2
     movs	r1, #6
@@ -21,7 +21,7 @@
     movs	r1, #0
     add	r2, sp, #8
     bl	F_080046C4
-    ldr	r0, =0x0202B4F0
+    ldr	r0, =UnkRam_0202B4F0
     movs	r2, #160
     lsl	r2, r2, #2
     movs	r1, #22
@@ -31,7 +31,7 @@
     add	r1, r5, #0
     movs	r3, #14
     bl	F_08000B14
-    ldr	r2, =0x097F37FC
+    ldr	r2, =D_097F37F0 + 0xC
     movs	r0, #120
     str	r0, [sp, #0]
     movs	r0, #128

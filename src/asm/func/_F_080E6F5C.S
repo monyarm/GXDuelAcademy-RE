@@ -11,7 +11,7 @@
     movs	r0, #32
     movs	r1, #6
     bl	F_080DEE70
-    ldr	r5, =0x02006190
+    ldr	r5, =TextState
     movs	r4, #2
     neg	r4, r4
     add	r0, r4, #0
@@ -30,7 +30,7 @@
     add	r0, sl
     ldr	r0, [r0, #0]
     str	r0, [r5, #4]
-    ldr	r0, =0x08F2A68C
+    ldr	r0, =card_name_offsets - 0x4
     lsl	r1, r6, #2
     mov	r8, r1
     add	r8, r0
@@ -89,7 +89,7 @@
     movs	r1, #32
     movs	r2, #7
     bl	F_080E089C
-    ldr	r0, =0x06004200
+    ldr	r0, =VRAM + 0x4200
     movs	r1, #9
     bl	F_080E0A84
     pop	{r3, r4, r5}

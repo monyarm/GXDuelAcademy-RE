@@ -4,7 +4,7 @@
     mov	r7, r8
     push	{r7}
     sub	sp, #4
-    ldr	r1, =0x02019D70
+    ldr	r1, =UnkRam_02019D70
     movs	r0, #16
     ldrb	r2, [r1, #10]
     and	r0, r2
@@ -15,7 +15,7 @@
     beq	.L_skip
     bl	F_080C6DE0
 .L_skip:
-    ldr	r1, =0x02019D70
+    ldr	r1, =UnkRam_02019D70
     movs	r0, #4
     ldrb	r3, [r1, #8]
     and	r0, r3
@@ -37,14 +37,14 @@
     add	r0, #36
     bl	F_080E4784
 .L_skip_4:
-    ldr	r0, =0x02019D94
+    ldr	r0, =UnkRam_02019D94
     movs	r1, #128
     lsl	r1, r1, #14
     movs	r2, #0
     movs	r3, #0
     bl	F_080E487C
 .L_skip_2:
-    ldr	r5, =0x02019D70
+    ldr	r5, =UnkRam_02019D70
     ldrb	r0, [r5, #0]
     cmp	r0, #0
     blt	.L_skip_5
@@ -98,7 +98,7 @@
     movs	r3, #0
     bl	F_080E487C
 .L_skip_5:
-    ldr	r1, =0x02019D70
+    ldr	r1, =UnkRam_02019D70
     ldrb	r3, [r1, #0]
     cmp	r3, #2
     bls	.L_skip_9
@@ -110,7 +110,7 @@
 .L_skip_10:
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r4, =0x02019D70
+    ldr	r4, =UnkRam_02019D70
     ldrh	r1, [r4, #8]
     lsl	r0, r1, #20
     asr	r0, r0, #24
@@ -134,7 +134,7 @@
     movs	r2, #116
     bl	F_080E30D8
 .L_skip_11:
-    ldr	r0, =0x02019D70
+    ldr	r0, =UnkRam_02019D70
     ldrb	r1, [r0, #0]
     add	r2, r0, #0
     cmp	r1, #4
@@ -159,7 +159,7 @@
     movs	r0, #129
     lsl	r0, r0, #7
     mov	r8, r0
-    ldr	r7, =0x02019D70
+    ldr	r7, =UnkRam_02019D70
     movs	r6, #32
 .L_loop:
     movs	r0, #240

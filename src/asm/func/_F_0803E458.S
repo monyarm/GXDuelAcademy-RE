@@ -66,7 +66,7 @@
     cmp	r5, #4
     ble	.L_loop
 .L_skip_2:
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r1, r5, #0
     add	r2, r4, #0

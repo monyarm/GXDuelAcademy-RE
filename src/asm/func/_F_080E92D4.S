@@ -4,7 +4,7 @@
     sub	sp, #4
     bl	F_080E8A30
     bl	BgResetOffsets
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r2, #208
     lsl	r2, r2, #5
     add	r0, r2, #0
@@ -13,17 +13,17 @@
     ldr	r3, =0x00009E03
     add	r0, r3, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x05000020
+    ldr	r0, =PLTT + 0x20
     ldr	r1, =bg_menu_b_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06006820
+    ldr	r0, =VRAM + 0x6820
     ldr	r1, =bg_menu_b
     movs	r2, #158
     lsl	r2, r2, #4
     bl	LoadDataInWordChuncks
 .L_loop:
-    ldr	r0, =0x0600F000
+    ldr	r0, =VRAM + 0xF000
     ldr	r1, =bg_menu_b_map_1
     ldr	r2, =0x0000141E
     movs	r3, #208

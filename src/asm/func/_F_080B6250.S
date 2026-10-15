@@ -47,7 +47,7 @@
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool:
-    .word 0x0200A2A0
+    .word CardListScreen
 .L_pool_2:
     .word 0x000018F4
 .L_pool_3:
@@ -102,15 +102,15 @@
     strb	r5, [r3, #0]
     b	.L_skip_3
 .L_pool_7:
-    .word 0x0203B4F0
+    .word UnkRam_0203B4F0
 .L_pool_8:
-    .word 0x0202B0C0
+    .word ScreenWork
 .L_pool_9:
     .word 0x000A0014
 .L_pool_10:
-    .word 0x0946D618
+    .word str_select_related_cards
 .L_pool_11:
-    .word 0x0203B4D0
+    .word UnkRam_0203B4D0
 .L_pool_12:
     .word 0x000018F8
 .L_skip_2:
@@ -202,13 +202,13 @@
 .L_pool_14:
     .word 0x000070C4
 .L_pool_15:
-    .word 0x0200BBB0
+    .word CardListData
 .L_pool_16:
     .word 0x0000E188
 .L_pool_17:
     .word 0x00001818
 .L_pool_18:
-    .word 0x0203B520
+    .word UnkRam_0203B520
 .L_pool_19:
     .word 0xFFF807FF
 .L_pool_20:
@@ -275,7 +275,7 @@
     bl	F_080B8B58
     b	.L_skip_7
 .L_pool_21:
-    .word 0x0203B4D0
+    .word UnkRam_0203B4D0
 .L_pool_22:
     .word 0x000018F8
 .L_pool_23:
@@ -283,7 +283,7 @@
 .L_pool_24:
     .word 0x000070C4
 .L_pool_25:
-    .word 0x0200BBB0
+    .word CardListData
 .L_pool_26:
     .word 0x0000E188
 .L_skip_6:
@@ -315,8 +315,8 @@
     bx	r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_27:
-    .word 0x0200A2A0
+    .word CardListScreen
 .L_pool_28:
-    .word 0x0203B4D0
+    .word UnkRam_0203B4D0
 .L_pool_29:
     .word 0x000018F8

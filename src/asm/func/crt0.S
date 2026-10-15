@@ -18,9 +18,9 @@ Crt0Start:
     bx	r1
     b	Crt0Start
 .L_sp_sys:
-    .word 0x03007800
+    .word STACK_SYS_TOP
 .L_sp_irq:
-    .word 0x03007E00
+    .word STACK_IRQ_TOP
 
 @ IRQ dispatcher: find the first raised interrupt in priority order
 @ (Serial, HBlank, VBlank, VCount, timers, DMA, keypad, cartridge: the bit
@@ -105,8 +105,8 @@ IrqHandler:
     nop
     nop
 .L_irq_vector:
-    .word 0x03007FFC
+    .word INTR_VECTOR
 .L_main:
     .word F_080E1B9C+1
 .L_irq_table:
-    .word 0x03000000
+    .word IrqHandlerTable

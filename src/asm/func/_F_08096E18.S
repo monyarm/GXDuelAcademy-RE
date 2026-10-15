@@ -1,9 +1,9 @@
 .file "_F_08096E18.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r1, =0x060004AE
+    ldr	r1, =VRAM + 0x4AE
     movs	r0, #0
-    ldr	r5, =0x02028160
+    ldr	r5, =DuelFieldState
     movs	r4, #19
 .L_loop_2:
     add	r3, r1, #0

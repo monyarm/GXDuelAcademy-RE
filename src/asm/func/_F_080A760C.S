@@ -1,7 +1,7 @@
 .file "_F_080A760C.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r2, r1
@@ -45,7 +45,7 @@
     and	r1, r2
     cmp	r1, #32
     bne	.L_skip_5
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r0, r0, r2
@@ -66,7 +66,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_6:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -108,7 +108,7 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_9
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -126,7 +126,7 @@
     movs	r0, #27
     bl	F_080E6D88
 .L_skip_10:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -159,7 +159,7 @@
 .L_skip_8:
     cmp	r1, #48
     bne	.L_skip_4
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -178,7 +178,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_12:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2

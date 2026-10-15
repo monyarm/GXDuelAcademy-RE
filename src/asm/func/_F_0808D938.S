@@ -4,7 +4,7 @@
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     add	r6, r4, #0
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     ldrb	r0, [r5, #14]
     cmp	r0, #0
     beq	.L_skip
@@ -14,7 +14,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =ui_duel_text_direct_attack_pal_0
     movs	r2, #192
     bl	LoadDataInWordChuncks
@@ -23,17 +23,17 @@
     beq	.L_skip_3
     ldr	r1, =ui_duel_text_direct_attack_2
 .L_skip_3:
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     ldr	r1, =ui_duel_text_direct_attack_layout
     cmp	r6, #0
     beq	.L_skip_4
     ldr	r1, =ui_duel_text_direct_attack_2_layout
 .L_skip_4:
-    ldr	r2, =0x0200000A
+    ldr	r2, =UnkRam_0200000A
     add	r0, r4, #0
     movs	r3, #1
     bl	F_080E4618
@@ -52,7 +52,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_2:
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     movs	r1, #200
     lsl	r1, r1, #14
     add	r0, r4, #0

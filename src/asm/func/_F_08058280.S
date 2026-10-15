@@ -16,7 +16,7 @@
     ldrb	r1, [r5, #8]
     and	r0, r1
     strb	r0, [r5, #8]
-    ldr	r0, =0x0946907A
+    ldr	r0, =str_select_1_card_on_opponent_s_field_to_ret
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14
@@ -124,7 +124,7 @@
     .ltorg
 .L_skip_6:
     movs	r5, #0
-    ldr	r6, =0x02027860
+    ldr	r6, =TargetSelect
 .L_loop:
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #31
@@ -159,7 +159,7 @@
     b	.L_return_2
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x0946915C
+    ldr	r0, =str_select_1_monster_as_a_target
     bl	AskQuestion
     ldr	r2, =EffectContext
     movs	r0, #248

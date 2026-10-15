@@ -15,14 +15,14 @@
     bls	.L_skip_2
     movs	r4, #1
 .L_skip_2:
-    ldr	r0, =0x05000300
+    ldr	r0, =OBJ_PLTT + 0x100
     ldr	r1, =puzzle_plate_palettes
     lsl	r4, r4, #2
     add	r1, r4, r1
     ldr	r1, [r1, #0]
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r5, =0x06010020
+    ldr	r5, =OBJ_VRAM + 0x20
     ldr	r0, =puzzle_plate_tiles
     add	r4, r4, r0
     ldr	r4, [r4, #0]

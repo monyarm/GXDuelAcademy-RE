@@ -9,7 +9,7 @@
     add	r4, #1
     cmp	r4, #7
     ble	.L_loop
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #242
     lsl	r2, r2, #1
     add	r1, r0, r2

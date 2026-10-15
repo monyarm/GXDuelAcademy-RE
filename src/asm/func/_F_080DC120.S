@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #224
     lsl	r1, r1, #1
     add	r6, r0, r1
@@ -34,8 +34,8 @@
     lsl	r5, r5, #2
     add	r0, r0, r5
     strh	r7, [r0, #0]
-    ldr	r2, =0x097D7568
-    ldr	r0, =0x04000128
+    ldr	r2, =str_trade_04x_04d_04d_n - 0x4
+    ldr	r0, =REG_SIOCNT
     ldrh	r1, [r0, #0]
     movs	r0, #48
     and	r0, r1
@@ -135,7 +135,7 @@
     .ltorg
 .L_skip_17:
     bl	F_080DBC70
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #224
     lsl	r0, r0, #1
     add	r2, r2, r0
@@ -196,7 +196,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x097D756C
+    ldr	r0, =str_trade_04x_04d_04d_n
     ldrh	r1, [r2, #0]
     ldr	r4, =0x00000392
     add	r2, r3, r4
@@ -242,7 +242,7 @@
 .L_skip_5:
     bl	F_080DBC70
 .L_skip_20:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #224
     lsl	r1, r1, #1
     add	r3, r0, r1

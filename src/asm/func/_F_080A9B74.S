@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     bl	F_080A97E8
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     movs	r0, #128
     ldrb	r1, [r4, #1]
     and	r0, r1
@@ -28,7 +28,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r5, r0, r1
@@ -108,7 +108,7 @@
     movs	r0, #0
     b	.L_return
 .L_skip_4:
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     movs	r0, #12
     ldrb	r1, [r1, #0]
     and	r0, r1

@@ -1,7 +1,7 @@
 .file "_F_080D3BBC.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     ldr	r1, =0x000017A4
     add	r0, r0, r1
     ldr	r0, [r0, #0]
@@ -46,7 +46,7 @@
     bl	F_080D36AC
     b	.L_skip_2
 .L_case_3:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x000018DE
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -60,7 +60,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x000018DE
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

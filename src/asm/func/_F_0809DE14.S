@@ -6,8 +6,8 @@
     movs	r1, #0
     mov	r8, r1
     ldrh	r3, [r0, #0]
-    ldr	r7, =0x0203B610
-    ldr	r0, =0x03001820
+    ldr	r7, =UnkRam_0203B610
+    ldr	r0, =RoomState
     movs	r1, #170
     lsl	r1, r1, #1
     add	r5, r0, r1
@@ -35,7 +35,7 @@
     add	r0, r2, #0
     orr	r0, r6
     strb	r0, [r1, #0]
-    ldr	r4, =0x093F7244
+    ldr	r4, =text_58
     add	r0, r3, #0
     bl	LoadDuelistFullName
     add	r2, r0, #0

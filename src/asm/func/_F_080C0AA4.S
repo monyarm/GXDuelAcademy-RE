@@ -8,7 +8,7 @@
     add	r2, r2, r0
     lsl	r2, r2, #8
     add	r1, r2, r1
-    ldr	r3, =0x0200A2A0
+    ldr	r3, =CardListScreen
     ldr	r0, =0x00001822
     add	r3, r3, r0
     ldrb	r4, [r3, #0]
@@ -28,7 +28,7 @@
     lsl	r0, r0, #5
     add	r0, #20
     lsl	r0, r0, #5
-    ldr	r2, =0x06010000
+    ldr	r2, =OBJ_VRAM
     add	r0, r0, r2
     movs	r2, #12
     movs	r3, #2

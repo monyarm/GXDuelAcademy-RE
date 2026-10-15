@@ -20,9 +20,9 @@
     bl	FastClearMemory
     bl	BgResetOffsets
     bl	F_080E27CC
-    ldr	r0, =0x0202B2A0
+    ldr	r0, =UnkRam_0202B2A0
     bl	F_080E137C
-    ldr	r0, =0x0203B2A0
+    ldr	r0, =UnkRam_0203B2A0
     bl	F_080E3ED8
     movs	r0, #128
     lsl	r0, r0, #19
@@ -30,7 +30,7 @@
     movs	r0, #0
     mov	r1, sl
     strh	r0, [r1, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #186
     lsl	r2, r2, #1
     add	r0, r0, r2
@@ -38,7 +38,7 @@
     mov	r9, r1
     movs	r1, #1
     strh	r1, [r0, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #7
     strh	r0, [r1, #0]
     add	r1, #2
@@ -62,7 +62,7 @@
     movs	r2, #0
     movs	r3, #1
     bl	CardPileBackgroundLoad
-    ldr	r0, =0x06001800
+    ldr	r0, =VRAM + 0x1800
     movs	r1, #82
     str	r1, [sp, #0]
     ldr	r1, =scene_puzzle_unknown_02
@@ -71,41 +71,41 @@
     movs	r2, #0
     movs	r3, #2
     bl	CardPileBackgroundLoad
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     movs	r0, #216
     strh	r0, [r1, #0]
-    ldr	r0, =0x06004040
+    ldr	r0, =VRAM + 0x4040
     ldr	r1, =ui_puzzle_numbers
     movs	r2, #128
     lsl	r2, r2, #2
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000060
+    ldr	r0, =PLTT + 0x60
     ldr	r1, =ui_puzzle_numbers_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000080
+    ldr	r0, =PLTT + 0x80
     ldr	r1, =ui_puzzle_numbers_pal_1
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =ui_puzzle_puzzle_bars
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     ldr	r1, =ui_puzzle_puzzle_bars_pal_0
     movs	r2, #160
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06014200
+    ldr	r0, =OBJ_VRAM + 0x4200
     ldr	r1, =ui_puzzle_puzzle_digits
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r0, =0x050002A0
+    ldr	r0, =OBJ_PLTT + 0xA0
     ldr	r1, =ui_puzzle_puzzle_digits_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r5, =0x0202B024
+    ldr	r5, =UnkRam_0202B024
     ldr	r1, =ui_puzzle_puzzle_bars_layout
     movs	r2, #128
     lsl	r2, r2, #18
@@ -158,14 +158,14 @@
     movs	r1, #14
     movs	r2, #1
     bl	F_080E46C0
-    ldr	r0, =0x05000002
+    ldr	r0, =PLTT + 0x2
     mov	r1, r9
     strh	r1, [r0, #0]
-    ldr	r0, =0x050003E0
+    ldr	r0, =OBJ_PLTT + 0x1E0
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x050003E2
+    ldr	r0, =OBJ_PLTT + 0x1E2
     mov	r2, r9
     strh	r2, [r0, #0]
     bl	F_080EA740

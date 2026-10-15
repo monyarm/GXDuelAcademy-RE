@@ -8,7 +8,7 @@
 .L_loop:
     lsr	r1, r4, #16
     lsl	r1, r1, #5
-    ldr	r0, =0x06011400
+    ldr	r0, =OBJ_VRAM + 0x1400
     add	r1, r1, r0
     lsr	r3, r5, #16
     ldr	r0, =ui_deck_edit_commands
@@ -23,7 +23,7 @@
     add	r6, #1
     cmp	r6, #3
     ble	.L_loop
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     ldr	r2, =0x0000180C
     add	r5, r4, r2
     ldrh	r0, [r5, #0]

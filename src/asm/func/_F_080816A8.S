@@ -8,7 +8,7 @@
     add	r0, r4, #0
     bl	F_08008C6C
     add	r5, r0, #0
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip
@@ -68,14 +68,14 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =0x060143C0
-    ldr	r1, =0x0929C6A0
+    ldr	r0, =OBJ_VRAM + 0x43C0
+    ldr	r1, =sprites_field_hands_c + 0x800
     movs	r2, #16
     str	r2, [sp, #0]
     movs	r2, #2
     movs	r3, #4
     bl	F_080E3DA8
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r1, r0, #0
     add	r1, #40
     add	r0, #41

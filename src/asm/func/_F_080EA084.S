@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     movs	r6, #0
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -11,7 +11,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r4, =0x0202B000
+    ldr	r4, =TimedDuelScreen
     ldrb	r5, [r4, #23]
     lsr	r1, r5, #4
     movs	r3, #15
@@ -43,7 +43,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -52,7 +52,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r3, =0x0202B000
+    ldr	r3, =TimedDuelScreen
     ldrb	r5, [r3, #23]
     lsr	r0, r5, #4
     movs	r4, #15
@@ -87,7 +87,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_2:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -96,7 +96,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r4, =0x0202B000
+    ldr	r4, =TimedDuelScreen
     ldrb	r5, [r4, #23]
     lsr	r1, r5, #4
     movs	r3, #15
@@ -128,7 +128,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_3:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -137,7 +137,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r4, =0x0202B000
+    ldr	r4, =TimedDuelScreen
     ldrb	r5, [r4, #23]
     lsr	r0, r5, #4
     movs	r3, #15
@@ -174,7 +174,7 @@
 .L_skip_4:
     cmp	r6, #0
     beq	.L_skip_5
-    ldr	r0, =0x0202B000
+    ldr	r0, =TimedDuelScreen
     ldrb	r2, [r0, #23]
     lsr	r1, r2, #4
     movs	r4, #15
@@ -201,7 +201,7 @@
     add	r0, r5, #0
     bl	F_080EAD10
 .L_skip_5:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -211,7 +211,7 @@
     cmp	r3, #0
     beq	.L_skip_6
     ldr	r5, =lesson_topic_values
-    ldr	r6, =0x0202B000
+    ldr	r6, =TimedDuelScreen
     ldrb	r1, [r6, #22]
     lsr	r0, r1, #4
     ldrb	r4, [r6, #23]
@@ -302,7 +302,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r0, =0x0202B000
+    ldr	r0, =TimedDuelScreen
     movs	r1, #121
     neg	r1, r1
     ldrb	r2, [r0, #27]
@@ -315,7 +315,7 @@
     movs	r0, #2
     bl	F_080E6D88
 .L_skip_8:
-    ldr	r3, =0x0202B000
+    ldr	r3, =TimedDuelScreen
     movs	r0, #32
     ldrb	r1, [r3, #25]
     and	r0, r1
@@ -332,7 +332,7 @@
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #24]
-    ldr	r1, =0x0400001C
+    ldr	r1, =REG_BG3HOFS
     lsl	r0, r0, #9
     lsr	r0, r0, #23
     strh	r0, [r1, #0]

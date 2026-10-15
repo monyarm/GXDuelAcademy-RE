@@ -1,7 +1,7 @@
 .file "_F_080ECE7C.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x03002E70
+    ldr	r4, =UnkRam_03002E70
     ldrh	r0, [r4, #18]
     cmp	r0, #1
     beq	.L_skip

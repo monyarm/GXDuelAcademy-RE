@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     sub	sp, #32
     add	r5, r0, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #232
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -28,7 +28,7 @@
     lsl	r1, r3, #24
     lsr	r0, r1, #30
     lsl	r0, r0, #1
-    ldr	r4, =0x04000008
+    ldr	r4, =REG_BG0CNT
     add	r0, r0, r4
     ldrh	r0, [r0, #0]
     movs	r4, #12
@@ -44,7 +44,7 @@
     add	r4, r4, r0
     lsr	r1, r1, #30
     lsl	r1, r1, #1
-    ldr	r3, =0x04000008
+    ldr	r3, =REG_BG0CNT
     add	r1, r1, r3
     ldrh	r0, [r1, #0]
     movs	r1, #248
@@ -116,7 +116,7 @@
     ldrb	r3, [r3, #3]
     lsr	r0, r3, #6
     lsl	r0, r0, #1
-    ldr	r4, =0x04000008
+    ldr	r4, =REG_BG0CNT
     add	r0, r0, r4
     ldrh	r0, [r0, #0]
     movs	r5, #248

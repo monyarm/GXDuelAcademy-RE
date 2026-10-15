@@ -7,8 +7,8 @@
     movs	r0, #14
     movs	r1, #2
     bl	F_080DF06C
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -64,7 +64,7 @@
     bhi	.L_skip
     ldr	r1, =0x00000C0C
 .L_skip:
-    ldr	r0, =0x06013C40
+    ldr	r0, =OBJ_VRAM + 0x3C40
     bl	F_080E0EA4
     pop	{r4, r5}
     pop	{r0}

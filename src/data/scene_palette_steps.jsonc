@@ -13,6 +13,6 @@
   // _F_0809CE64); the token palette is loaded directly by _F_0808F654.
   "card_frame_palettes": {"at": "0x10BB778",
     "names": ["normal", "effect", "fusion", "ritual", "trap", "spell", "token"],
-    "scenes": {"ui/card_info/ritual_card_frame": ["normal", "effect", "fusion", "ritual", "token"],
-               "ui/card_info/trap_card_frame": ["trap", "spell"]}}
+    "scenes": {"ui/card_info/monster_card_frame": ["normal", "effect", "fusion", "ritual", "token"],
+               "ui/card_info/spell_trap_card_frame": ["trap", "spell"]}}
 }

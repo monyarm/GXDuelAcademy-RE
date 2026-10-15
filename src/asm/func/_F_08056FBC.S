@@ -88,7 +88,7 @@
     movs	r1, #1
     b	.L_skip_5
 .L_skip_6:
-    ldr	r0, =0x0946A7EE
+    ldr	r0, =str_select_effect_to_activate
     movs	r2, #230
     lsl	r2, r2, #4
     add	r1, r0, r2

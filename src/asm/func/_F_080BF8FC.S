@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #4
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     mov	r8, r0
     movs	r7, #0
     ldr	r1, =BaseMemoryAddr

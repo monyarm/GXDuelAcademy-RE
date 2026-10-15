@@ -170,31 +170,31 @@
     ldrb	r0, [r1, #0]
     orr	r0, r6
     strb	r0, [r1, #0]
-    ldr	r4, =0x02004CF8
+    ldr	r4, =UnkRam_02004CF8
     ldrb	r0, [r4, #0]
     orr	r0, r6
-    ldr	r5, =0x02004D04
+    ldr	r5, =UnkRam_02004D04
     ldrb	r1, [r5, #0]
     orr	r1, r6
-    ldr	r7, =0x02004D10
+    ldr	r7, =UnkRam_02004D10
     ldrb	r3, [r7, #0]
     orr	r3, r6
-    ldr	r5, =0x02004D28
+    ldr	r5, =UnkRam_02004D28
     ldrb	r4, [r5, #0]
     orr	r4, r6
-    ldr	r7, =0x02004D4C
+    ldr	r7, =UnkRam_02004D4C
     ldrb	r5, [r7, #0]
     orr	r5, r6
     str	r5, [sp, #20]
-    ldr	r7, =0x02004D58
+    ldr	r7, =UnkRam_02004D58
     ldrb	r5, [r7, #0]
     orr	r5, r6
     mov	r8, r5
-    ldr	r7, =0x02004E6C
+    ldr	r7, =UnkRam_02004E6C
     ldrb	r5, [r7, #0]
     orr	r5, r6
     mov	r9, r5
-    ldr	r7, =0x02004E78
+    ldr	r7, =UnkRam_02004E78
     ldrb	r5, [r7, #0]
     orr	r5, r6
     mov	sl, r5
@@ -205,32 +205,32 @@
     mov	ip, r5
     movs	r7, #4
     orr	r0, r7
-    ldr	r5, =0x02004CF8
+    ldr	r5, =UnkRam_02004CF8
     strb	r0, [r5, #0]
     orr	r1, r7
-    ldr	r0, =0x02004D04
+    ldr	r0, =UnkRam_02004D04
     strb	r1, [r0, #0]
     orr	r3, r7
-    ldr	r1, =0x02004D10
+    ldr	r1, =UnkRam_02004D10
     strb	r3, [r1, #0]
     orr	r4, r7
-    ldr	r3, =0x02004D28
+    ldr	r3, =UnkRam_02004D28
     strb	r4, [r3, #0]
     ldr	r4, [sp, #20]
     orr	r4, r7
-    ldr	r5, =0x02004D4C
+    ldr	r5, =UnkRam_02004D4C
     strb	r4, [r5, #0]
     mov	r0, r8
     orr	r0, r7
-    ldr	r1, =0x02004D58
+    ldr	r1, =UnkRam_02004D58
     strb	r0, [r1, #0]
     mov	r3, r9
     orr	r3, r7
-    ldr	r4, =0x02004E6C
+    ldr	r4, =UnkRam_02004E6C
     strb	r3, [r4, #0]
     mov	r5, sl
     orr	r5, r7
-    ldr	r0, =0x02004E78
+    ldr	r0, =UnkRam_02004E78
     strb	r5, [r0, #0]
     mov	r1, ip
     orr	r1, r7
@@ -359,7 +359,7 @@
     ldr	r0, [sp, #8]
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r1, =0x00000212
     add	r0, r0, r1
     mov	r2, sp

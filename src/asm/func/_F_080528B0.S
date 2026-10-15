@@ -44,7 +44,7 @@
     movs	r0, #1
     b	.L_return
 .L_skip_8:
-    ldr	r0, =0x094691AA
+    ldr	r0, =str_select_1st_card_to_destroy
 .L_loop:
     bl	AskQuestion
 .L_loop_3:
@@ -89,11 +89,11 @@
     lsl	r2, r0, #0
     lsl	r2, r0, #0
 .L_skip_6:
-    ldr	r0, =0x094691C6
+    ldr	r0, =str_select_2nd_card_to_destroy
     b	.L_loop
     .ltorg
 .L_skip_7:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0

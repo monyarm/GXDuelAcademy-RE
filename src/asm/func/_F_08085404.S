@@ -2,7 +2,7 @@
 .thumb
     lsl	r0, r0, #16
     lsr	r2, r0, #16
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldr	r0, =0x00000FFF
     ldrh	r3, [r1, #8]
     and	r0, r3

@@ -1,6 +1,6 @@
 .file "_F_080B19D0.S"
 .thumb
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001821
     add	r0, r0, r1
     ldrb	r1, [r0, #0]

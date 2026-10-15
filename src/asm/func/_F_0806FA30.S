@@ -50,7 +50,7 @@
     orr	r0, r1
     strb	r0, [r5, #0]
 .L_skip:
-    ldr	r5, =0x09467F5E
+    ldr	r5, =str_select_5_s_7_to_offer
     ldr	r1, =ai_group_magnet_warriors
     ldr	r0, =0x0000566A
     add	r4, r3, r0
@@ -269,7 +269,7 @@
 .L_skip_17:
     cmp	r7, #0
     bne	.L_skip_14
-    ldr	r4, =0x094683D6
+    ldr	r4, =str_you_cannot_special_summon_5_s_7_because
     ldr	r0, =0x0000138A
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -317,7 +317,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24

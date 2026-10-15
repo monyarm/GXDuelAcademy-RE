@@ -1,10 +1,10 @@
 .file "_F_080EA7DC.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r5, =0x06000900
+    ldr	r5, =VRAM + 0x900
     movs	r4, #0
 .L_loop:
-    ldr	r0, =0x0202B000
+    ldr	r0, =TimedDuelScreen
     ldrb	r1, [r0, #22]
     lsr	r0, r1, #4
     add	r0, r0, r4

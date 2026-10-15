@@ -1,11 +1,11 @@
 .file "_F_08099C20.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r0, [r0, #8]
     cmp	r0, #7
     bhi	.L_skip
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrb	r0, [r0, #3]
     lsl	r0, r0, #29
     lsr	r0, r0, #30

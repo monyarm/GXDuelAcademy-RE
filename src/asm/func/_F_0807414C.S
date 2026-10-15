@@ -19,7 +19,7 @@
     ldr	r2, =ai_group_spell_priority_b
     mov	r8, r2
 .L_skip_2:
-    ldr	r0, =0x02019EF0
+    ldr	r0, =UnkRam_02019EF0
     ldrb	r1, [r0, #3]
     add	r2, r0, #0
     cmp	r1, #13
@@ -79,7 +79,7 @@
     cmp	r6, r7
     blt	.L_loop
 .L_skip_4:
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -179,21 +179,21 @@
     cmp	r6, r7
     blt	.L_loop_3
 .L_skip_7:
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
     b	.L_skip_13
     .ltorg
 .L_case_4:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #130
     lsl	r1, r1, #2
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     lsl	r4, r0, #22
     lsr	r4, r4, #26
-    ldr	r5, =0x0201A550
+    ldr	r5, =UnkRam_0201A550
     ldr	r2, =0x000057A8
     add	r6, r5, r2
     ldrh	r0, [r6, #0]
@@ -278,7 +278,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_14:
-    ldr	r1, =0x0201A550
+    ldr	r1, =UnkRam_0201A550
     ldr	r2, =0x000057A8
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
@@ -295,7 +295,7 @@
 .L_skip_16:
     movs	r0, #1
     bl	F_08061574
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -313,7 +313,7 @@
     bl	F_0801AAA4
     b	.L_skip_17
 .L_case_6:
-    ldr	r0, =0x0201A550
+    ldr	r0, =UnkRam_0201A550
     ldr	r1, =0x000057A8
     add	r4, r0, r1
     ldrh	r0, [r4, #0]
@@ -368,7 +368,7 @@
     movs	r0, #1
     bl	F_0801ABF0
 .L_skip_18:
-    ldr	r1, =0x0201A550
+    ldr	r1, =UnkRam_0201A550
     ldr	r2, =0x000057A8
     add	r1, r1, r2
     ldr	r0, =0x80200000
@@ -376,7 +376,7 @@
     orr	r0, r1
     movs	r1, #0
     bl	F_080234F4
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -384,11 +384,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x0201A550
+    ldr	r0, =UnkRam_0201A550
     ldr	r1, =0x000057A8
     add	r0, r0, r1
     strh	r4, [r0, #0]
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     movs	r0, #10
     strb	r0, [r1, #3]
     b	.L_skip_13

@@ -2,14 +2,14 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     movs	r4, #0
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r1, r0, #0
     add	r1, #98
     ldrb	r2, [r1, #0]
     cmp	r4, r2
     bge	.L_return
     add	r5, r0, #0
-    ldr	r7, =0x0300023A
+    ldr	r7, =UnkRam_0300023A
     add	r6, r1, #0
 .L_loop:
     lsl	r0, r4, #1

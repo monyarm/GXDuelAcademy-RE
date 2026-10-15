@@ -15,7 +15,7 @@
     lsr	r7, r0, #24
     cmp	r5, #3
     bls	.L_case
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldrh	r2, [r1, #8]
     lsl	r0, r2, #20
     lsr	r0, r0, #20
@@ -82,7 +82,7 @@
     lsr	r0, r0, #17
     bl	F_080DD954
     add	r4, r0, #0
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -101,7 +101,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -121,7 +121,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r3, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]

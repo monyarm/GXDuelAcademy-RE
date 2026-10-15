@@ -52,7 +52,7 @@
     bne	.L_skip_5
     b	.L_skip_2
 .L_skip_5:
-    ldr	r0, =0x09468BDC
+    ldr	r0, =str_select_your_monster_to_offer
     bl	AskQuestion
 .L_loop:
     movs	r0, #127
@@ -112,7 +112,7 @@
     bl	F_0805AEB0
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =0x094680FE
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_2
     bl	AskQuestion
     movs	r0, #125
     b	.L_return
@@ -156,7 +156,7 @@
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -174,7 +174,7 @@
     ldrh	r6, [r6, #0]
     lsl	r1, r6, #23
     lsr	r1, r1, #24
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r2, [r2, #36]
     lsl	r2, r2, #13
     lsr	r2, r2, #24

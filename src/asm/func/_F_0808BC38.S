@@ -1,8 +1,8 @@
 .file "_F_0808BC38.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x04000012
-    ldr	r2, =0x0202B0C0
+    ldr	r0, =REG_BG0VOFS
+    ldr	r2, =ScreenWork
     ldrh	r1, [r2, #6]
     strh	r1, [r0, #0]
     add	r0, #12
@@ -22,14 +22,14 @@
     beq	.L_skip
     bl	F_0808BB94
 .L_skip:
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrb	r3, [r0, #23]
     movs	r0, #6
     and	r0, r3
     cmp	r0, #0
     beq	.L_return
-    ldr	r2, =0x05000002
-    ldr	r0, =0x03000040
+    ldr	r2, =PLTT + 0x2
+    ldr	r0, =SysState
     movs	r1, #254
     lsl	r1, r1, #1
     add	r0, r0, r1

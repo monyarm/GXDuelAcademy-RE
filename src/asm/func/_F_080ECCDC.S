@@ -4,10 +4,10 @@
     mov	r7, r8
     push	{r7}
     add	r7, r0, #0
-    ldr	r6, =0x03002E70
+    ldr	r6, =UnkRam_03002E70
     ldr	r0, =0x00008080
     mov	r8, r0
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     ldr	r4, =location_thumb_root
     ldr	r0, =BaseMemoryAddr
     ldr	r1, =0x0000384D

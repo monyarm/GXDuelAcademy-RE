@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r6, =0x02028160
+    ldr	r6, =DuelFieldState
     ldr	r5, [r6, #0]
     lsl	r3, r5, #15
     lsr	r0, r3, #24
@@ -61,7 +61,7 @@
     add	r0, r0, r2
     movs	r1, #0
     str	r1, [r0, #0]
-    ldr	r0, =0x04000016
+    ldr	r0, =REG_BG1VOFS
     strh	r1, [r0, #0]
     add	r0, #4
     strh	r1, [r0, #0]

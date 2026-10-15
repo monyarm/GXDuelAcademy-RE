@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     sub	sp, #8
-    ldr	r5, =0x0202B4D0
+    ldr	r5, =UnkRam_0202B4D0
     ldr	r0, [r5, #0]
     lsl	r0, r0, #12
     lsr	r0, r0, #24
@@ -22,7 +22,7 @@
     beq	.L_skip_6
     b	.L_skip_4
 .L_skip_3:
-    ldr	r3, =0x04000044
+    ldr	r3, =REG_WIN0V
     ldrh	r4, [r5, #2]
     lsl	r2, r4, #20
     lsr	r1, r2, #25
@@ -74,12 +74,12 @@
     movs	r0, #1
     bl	F_080E271C
 .L_skip_9:
-    ldr	r1, =0x04000010
+    ldr	r1, =REG_BG0HOFS
     ldrh	r3, [r5, #2]
     lsl	r2, r3, #20
     lsr	r0, r2, #25
     strh	r0, [r1, #0]
-    ldr	r0, =0x04000012
+    ldr	r0, =REG_BG0VOFS
     strh	r4, [r0, #0]
     lsr	r0, r2, #24
     add	r0, #1

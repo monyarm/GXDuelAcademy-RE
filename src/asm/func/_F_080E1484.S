@@ -1,7 +1,7 @@
 .file "_F_080E1484.S"
 .thumb
-    ldr	r3, =0x097D7678
-    ldr	r2, =0x0200384E
+    ldr	r3, =str_yugiohgx
+    ldr	r2, =UnkRam_0200384E
     movs	r1, #7
 .L_loop:
     ldrb	r0, [r3, #0]

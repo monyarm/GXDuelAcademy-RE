@@ -11,7 +11,7 @@
     cmp	r0, #0
     bne	.L_skip
     movs	r4, #0
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r2, [r0, #28]
     lsl	r2, r2, #15
     lsr	r1, r2, #24
@@ -68,7 +68,7 @@
     beq	.L_skip_4
     cmp	r4, #2
     beq	.L_skip_5
-    ldr	r0, =0x0946BAEC
+    ldr	r0, =str_you_can_summon_this_card_without_a_tribu
     bl	AskYesOrNoQuestion
     ldr	r2, =PlayerDuelData
     ldr	r0, =0x0000566A
@@ -89,7 +89,7 @@
     b	.L_return
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x09467BCE
+    ldr	r0, =str_you_must_offer_2_monsters_to_summon_this
     bl	AskYesOrNoQuestion
     ldr	r2, =PlayerDuelData
     ldr	r3, =0x0000566C
@@ -108,13 +108,13 @@
     b	.L_skip_6
     .ltorg
 .L_skip:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =0x09467BCE
+    ldr	r0, =str_you_must_offer_2_monsters_to_summon_this
     bl	AskYesOrNoQuestion
     ldr	r3, =0x0000566C
     add	r1, r6, r3

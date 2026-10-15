@@ -10,7 +10,7 @@ DialogInteractSelectorSm:
     ldrh	r5, [r0, #0]
     ldrh	r6, [r0, #2]
     ldrh	r7, [r0, #4]
-    ldr	r2, =0x03001820
+    ldr	r2, =RoomState
     movs	r4, #170
     lsl	r4, r4, #1
     add	r1, r2, r4
@@ -18,7 +18,7 @@ DialogInteractSelectorSm:
     add	r0, r3, #0
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r4, =0x03002EC0
+    ldr	r4, =UnkRam_03002EC0
     cmp	r0, #0
     bne	.L_skip
     cmp	r5, #0
@@ -68,7 +68,7 @@ DialogInteractSelectorSm:
     add	r0, r5, #0
     bl	DialogFormatSetup
     movs	r2, #0
-    ldr	r0, =0x03002EF0
+    ldr	r0, =UnkRam_03002EF0
     movs	r3, #2
     neg	r3, r3
     movs	r4, #228
@@ -83,7 +83,7 @@ DialogInteractSelectorSm:
     add	r2, #1
     cmp	r2, #1
     bls	.L_loop
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #228
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -124,8 +124,8 @@ DialogInteractSelectorSm:
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_5
-    ldr	r4, =0x03002EC0
-    ldr	r1, =0x0202B0C0
+    ldr	r4, =UnkRam_03002EC0
+    ldr	r1, =ScreenWork
     movs	r2, #240
     lsl	r2, r2, #2
     movs	r0, #24
@@ -143,7 +143,7 @@ DialogInteractSelectorSm:
     .ltorg
 .L_case_6:
     bl	F_08000C7C
-    ldr	r4, =0x03002EC0
+    ldr	r4, =UnkRam_03002EC0
     strh	r0, [r4, #36]
     lsl	r0, r0, #16
     cmp	r0, #0
@@ -176,7 +176,7 @@ DialogInteractSelectorSm:
     bne	.L_skip_5
     bl	F_080BD478
 .L_skip_6:
-    ldr	r1, =0x03002EC0
+    ldr	r1, =UnkRam_03002EC0
     ldrh	r0, [r1, #40]
     add	r0, #1
     strh	r0, [r1, #40]
@@ -191,7 +191,7 @@ DialogInteractSelectorSm:
     beq	.L_skip_9
     add	r0, r6, #0
     bl	F_0809FEE8
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     str	r0, [r1, #12]
     movs	r0, #170
     lsl	r0, r0, #1
@@ -199,7 +199,7 @@ DialogInteractSelectorSm:
     b	.L_skip_10
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x03002EC0
+    ldr	r0, =UnkRam_03002EC0
     ldrh	r0, [r0, #36]
     cmp	r0, #2
     bne	.L_skip_11
@@ -207,7 +207,7 @@ DialogInteractSelectorSm:
     beq	.L_skip_11
     add	r0, r7, #0
     bl	F_0809FEE8
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     str	r0, [r1, #12]
     movs	r4, #170
     lsl	r4, r4, #1
@@ -218,7 +218,7 @@ DialogInteractSelectorSm:
     orr	r0, r2
     strb	r0, [r1, #0]
 .L_skip_11:
-    ldr	r1, =0x03002EC0
+    ldr	r1, =UnkRam_03002EC0
     movs	r0, #0
     strh	r0, [r1, #40]
     movs	r4, #1

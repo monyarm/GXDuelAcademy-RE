@@ -139,7 +139,7 @@
     bne	.L_skip_10
     b	.L_skip_7
 .L_skip_10:
-    ldr	r1, =0x094682C0
+    ldr	r1, =str_will_you_special_summon_5_s_7_monster_to
     ldr	r0, =0x0000399A
     add	r2, r1, r0
     mov	r0, sp
@@ -148,7 +148,7 @@
     b	.L_skip_11
     .ltorg
 .L_case_3:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -158,7 +158,7 @@
     cmp	r0, #0
     beq	.L_skip_12
     add	r4, sp, #256
-    ldr	r1, =0x094682C0
+    ldr	r1, =str_will_you_special_summon_5_s_7_monster_to
     ldr	r0, =0x0000399A
     add	r2, r1, r0
     add	r0, r4, #0
@@ -271,14 +271,14 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_7
     add	r4, sp, #512
-    ldr	r1, =0x09468320
+    ldr	r1, =str_select_5_s_7_monster_to_special_summon_f
     ldr	r0, =0x0000393A
     add	r2, r1, r0
     add	r0, r4, #0
@@ -290,7 +290,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x094682F6
+    ldr	r0, =str_will_you_special_summon_another_monster
 .L_skip_11:
     bl	AskYesOrNoQuestion
     movs	r0, #124

@@ -7,7 +7,7 @@
     and	r1, r0
     lsr	r5, r1, #16
     lsr	r3, r0, #19
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     add	r1, r4, #0
     add	r1, #44
     movs	r0, #1

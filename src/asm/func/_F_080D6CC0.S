@@ -14,7 +14,7 @@
     cmp	r2, r1
     bcc	.L_skip
     movs	r6, #24
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     movs	r1, #242
     lsl	r1, r1, #4
     ldrh	r0, [r0, #16]

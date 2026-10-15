@@ -9,7 +9,7 @@
     add	r4, r1, #0
     mov	sl, r2
     mov	r9, r3
-    ldr	r5, =0x03000B48
+    ldr	r5, =SoundDriver
     movs	r0, #217
     lsl	r0, r0, #2
     add	r2, r5, r0

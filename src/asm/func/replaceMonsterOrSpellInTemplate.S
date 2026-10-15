@@ -5,7 +5,7 @@ ReplaceMonsterOrSpellInTemplate:
     add	r5, r1, #0
     add	r6, r2, #0
     add	r4, r0, #0
-    ldr	r2, =0x0201A33B
+    ldr	r2, =DuelState + 0x43B
     b	.L_skip
     .ltorg
 .L_loop:
@@ -43,7 +43,7 @@ ReplaceMonsterOrSpellInTemplate:
     add	r0, r2, #0
     bl	F_080E1E08
     add	r2, r0, #0
-    ldr	r1, =0x02004CC8
+    ldr	r1, =UnkRam_02004CC8
     bl	F_080E1E08
     add	r2, r0, #0
     ldr	r1, =table_17D5F68

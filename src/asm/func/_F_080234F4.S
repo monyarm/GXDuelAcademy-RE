@@ -57,7 +57,7 @@
     mov	r1, sp
     lsr	r0, r5, #16
     strh	r0, [r1, #6]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0

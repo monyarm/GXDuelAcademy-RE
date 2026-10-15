@@ -1,7 +1,7 @@
 .file "_F_08000E88.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r3, =0x03000040
+    ldr	r3, =SysState
     ldr	r1, =0x000001F3
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
@@ -36,14 +36,14 @@
 .L_case:
     ldr	r0, =boot_screen_konami
     bl	F_08000E28
-    ldr	r1, =0x0400000C
+    ldr	r1, =REG_BG2CNT
     movs	r0, #1
     strh	r0, [r1, #0]
     sub	r1, #12
     ldr	r2, =0x00000404
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r0, =0x000001F3
     add	r6, r1, r0
     ldrb	r5, [r6, #0]
@@ -110,9 +110,9 @@
     bl	F_080E26A4
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =0x08602348
+    ldr	r0, =boot_screen_jp
     bl	F_08000E28
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r0, =0x000001F3
     add	r6, r1, r0
     ldrb	r5, [r6, #0]
@@ -128,7 +128,7 @@
     bl	F_080E271C
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #250
     lsl	r0, r0, #1
     add	r4, r1, r0

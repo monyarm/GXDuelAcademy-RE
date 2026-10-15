@@ -5,14 +5,14 @@
     mov	r6, r8
     push	{r6, r7}
     movs	r5, #0
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r1, r0, #0
     add	r1, #98
     ldrb	r2, [r1, #0]
     cmp	r5, r2
     bge	.L_return
     add	r6, r0, #0
-    ldr	r7, =0x0300023A
+    ldr	r7, =UnkRam_0300023A
     mov	r8, r7
     mov	r9, r1
 .L_loop:

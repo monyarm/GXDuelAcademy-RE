@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     bl	F_080B7F48
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -11,7 +11,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =0x0202824C
+    ldr	r1, =UnkRam_0202824C
     ldrh	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_skip_2
@@ -23,7 +23,7 @@
 .L_skip_3:
     strh	r0, [r1, #0]
 .L_skip:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r4, #164
     lsl	r4, r4, #1
     add	r1, r2, r4
@@ -31,7 +31,7 @@
     ldrh	r1, [r1, #0]
     and	r0, r1
     add	r3, r2, #0
-    ldr	r2, =0x0202824C
+    ldr	r2, =UnkRam_0202824C
     cmp	r0, #0
     beq	.L_skip_4
     ldrh	r0, [r2, #0]

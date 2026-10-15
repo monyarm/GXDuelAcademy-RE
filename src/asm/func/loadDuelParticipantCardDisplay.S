@@ -39,21 +39,21 @@ LoadDuelParticipantCardDisplay:
     add	r4, r0, #0
     add	r4, #12
     lsl	r0, r4, #5
-    ldr	r2, =0x05000200
+    ldr	r2, =OBJ_PLTT
     add	r0, r0, r2
     lsl	r1, r6, #6
-    ldr	r2, =0x090B89C8
+    ldr	r2, =token_thumb_palettes
     add	r1, r1, r2
     movs	r2, #64
     bl	LoadDataInWordChuncks
     lsl	r1, r6, #10
-    ldr	r0, =0x090B51C8
+    ldr	r0, =token_thumbs
     add	r1, r1, r0
-    ldr	r5, =0x06014100
+    ldr	r5, =OBJ_VRAM + 0x4100
     mov	r6, sl
     cmp	r6, #0
     beq	.L_skip_2
-    ldr	r5, =0x06015100
+    ldr	r5, =OBJ_VRAM + 0x5100
 .L_skip_2:
     movs	r0, #0
     ldr	r7, =ui_card_info_frame_small_pal_token
@@ -87,7 +87,7 @@ LoadDuelParticipantCardDisplay:
     and	r0, r1
     add	r0, #10
     lsl	r0, r0, #5
-    ldr	r2, =0x05000200
+    ldr	r2, =OBJ_PLTT
     add	r0, r0, r2
     mov	r1, r8
     movs	r2, #32
@@ -103,20 +103,20 @@ LoadDuelParticipantCardDisplay:
     add	r4, r0, #0
     add	r4, #12
     lsl	r0, r4, #5
-    ldr	r1, =0x05000200
+    ldr	r1, =OBJ_PLTT
     add	r0, r0, r1
     lsl	r1, r6, #6
-    ldr	r2, =0x08F61184
+    ldr	r2, =card_thumb_palettes
     add	r1, r1, r2
     movs	r2, #64
     bl	LoadDataInWordChuncks
     lsl	r1, r6, #10
-    ldr	r0, =0x08F73DC4
+    ldr	r0, =card_thumb_bitmaps
     add	r1, r1, r0
-    ldr	r5, =0x06014100
+    ldr	r5, =OBJ_VRAM + 0x4100
     cmp	r7, #0
     beq	.L_skip_4
-    ldr	r5, =0x06015100
+    ldr	r5, =OBJ_VRAM + 0x5100
 .L_skip_4:
     movs	r0, #0
     ldr	r2, =card_stats
@@ -232,7 +232,7 @@ LoadDuelParticipantCardDisplay:
     and	r0, r2
     add	r0, #10
     lsl	r0, r0, #5
-    ldr	r6, =0x05000200
+    ldr	r6, =OBJ_PLTT
     add	r0, r0, r6
     lsl	r1, r1, #5
     ldr	r7, =ui_card_info_frame_small_pal_normal

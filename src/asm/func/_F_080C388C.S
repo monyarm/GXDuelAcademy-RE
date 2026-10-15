@@ -1,7 +1,7 @@
 .file "_F_080C388C.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r4, =0x02019D50
+    ldr	r4, =UnkRam_02019D50
     ldr	r5, =BaseMemoryAddr
     ldrb	r3, [r5, #0]
     movs	r1, #24

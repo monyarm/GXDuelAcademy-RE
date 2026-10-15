@@ -8,7 +8,7 @@ LoadCardDisplayToVram:
     add	sp, r4
     lsl	r0, r0, #16
     lsr	r7, r0, #16
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r3, =0x000018DB
     add	r1, r2, r3
     strb	r7, [r1, #0]
@@ -74,7 +74,7 @@ LoadCardDisplayToVram:
     movs	r1, #15
 .L_skip_5:
     lsl	r0, r1, #5
-    ldr	r1, =0x05000200
+    ldr	r1, =OBJ_PLTT
     mov	r8, r1
     add	r0, r8
     lsl	r1, r3, #5
@@ -94,10 +94,10 @@ LoadCardDisplayToVram:
     add	r1, #128
 .L_skip_6:
     lsl	r1, r1, #5
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     add	r4, r1, r0
     lsl	r1, r7, #10
-    ldr	r0, =0x08F73DC4
+    ldr	r0, =card_thumb_bitmaps
     add	r5, r1, r0
     movs	r0, #10
     cmp	r2, #0
@@ -108,7 +108,7 @@ LoadCardDisplayToVram:
     lsl	r0, r6, #5
     add	r0, r8
     lsl	r1, r7, #6
-    ldr	r2, =0x08F61184
+    ldr	r2, =card_thumb_palettes
     add	r1, r1, r2
     movs	r2, #64
     bl	LoadDataInWordChuncks

@@ -4,7 +4,7 @@
     movs	r0, #1
     mov	r3, r8
     sub	r0, r0, r3
-    ldr	r2, =0x02027860
+    ldr	r2, =TargetSelect
     movs	r1, #11
     mul	r0, r1
     add	r4, r0, r2

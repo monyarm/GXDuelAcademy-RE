@@ -4,7 +4,7 @@
     bl	F_080D7CBC
     movs	r0, #1
     bl	F_080D9D68
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r0, #223
     movs	r1, #1
     strb	r1, [r0, #0]

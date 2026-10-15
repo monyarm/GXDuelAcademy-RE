@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r5, r0, #16
-    ldr	r7, =0x02019F00
+    ldr	r7, =DuelState
     movs	r2, #7
     and	r2, r5
     ldr	r1, =0x0000042B

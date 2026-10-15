@@ -17,7 +17,7 @@
     movs	r0, #0
     b	.L_return
 .L_skip_2:
-    ldr	r3, =0x03000040
+    ldr	r3, =SysState
     ldr	r0, =0x00000222
     add	r2, r3, r0
     movs	r0, #64

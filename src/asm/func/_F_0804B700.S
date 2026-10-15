@@ -21,7 +21,7 @@
     bl	F_080616B8
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r0, =0x09467CFE
+    ldr	r0, =str_target_is_incorrect
     b	.L_skip_4
     .ltorg
 .L_skip_3:
@@ -30,7 +30,7 @@
     bl	F_08036AD0
     cmp	r0, #0
     bne	.L_skip_5
-    ldr	r0, =0x0946A520
+    ldr	r0, =str_there_is_no_card_that_can_be_the_target
 .L_skip_4:
     bl	AskQuestion
     movs	r0, #10
@@ -38,7 +38,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x09468F20
+    ldr	r0, =str_select_opponent_s_monster_to_destroy
     bl	AskQuestion
 .L_loop:
     movs	r0, #127

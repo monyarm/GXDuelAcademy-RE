@@ -1,7 +1,7 @@
 .file "_F_080ECBB8.S"
 .thumb
     add	r1, r0, #0
-    ldr	r2, =0x03001860
+    ldr	r2, =UnkRam_03001860
     cmp	r1, #6
     bls	.L_skip
     movs	r1, #6

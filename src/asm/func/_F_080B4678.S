@@ -1,7 +1,7 @@
 .file "_F_080B4678.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r2, =0x00001818
     add	r1, r0, r2
     ldrb	r1, [r1, #0]
@@ -68,7 +68,7 @@
     movs	r2, #0
     movs	r3, #0
     bl	F_080B2508
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     movs	r1, #193
     lsl	r1, r1, #5
     add	r0, r0, r1
@@ -88,7 +88,7 @@
     movs	r2, #0
     movs	r3, #0
     bl	F_080B2508
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r2, =0x00001821
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
@@ -103,7 +103,7 @@
     movs	r2, #0
     movs	r3, #0
     bl	F_080B2508
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001821
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

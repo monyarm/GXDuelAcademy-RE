@@ -18,7 +18,7 @@
     pop	{r0}
     bx	r0
 .L_pool:
-    .word 0x03000B48
+    .word SoundDriver
 .L_pool_2:
     .word 0x0000037A
     push	{lr}

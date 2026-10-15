@@ -1,7 +1,7 @@
 .file "_F_080E71D4.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r3, =0x03000040
+    ldr	r3, =SysState
     movs	r0, #250
     lsl	r0, r0, #1
     add	r5, r3, r0
@@ -32,10 +32,10 @@
     bne	.L_skip_6
     b	.L_skip_7
 .L_skip_6:
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #0]
-    ldr	r2, =0x03001800
-    ldr	r3, =0x0202B0D0
+    ldr	r2, =UnkRam_03001800
+    ldr	r3, =ScreenWork + 0x10
     movs	r1, #0
     bl	F_08003B5C
     b	.L_skip_8
@@ -98,7 +98,7 @@
     .hword 0xFFFF
     .ltorg
 .L_skip_4:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -107,7 +107,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_9
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r0, [r1, #0]
     cmp	r0, #1
     bls	.L_skip_9
@@ -116,7 +116,7 @@
     ldrh	r0, [r1, #0]
     bl	F_080E6F5C
 .L_skip_9:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -125,7 +125,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldr	r0, =card_total_number
     ldrh	r1, [r2, #0]
     ldrh	r0, [r0, #0]
@@ -136,7 +136,7 @@
     ldrh	r0, [r2, #0]
     bl	F_080E6F5C
 .L_skip_10:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r6, #164
     lsl	r6, r6, #1
     add	r1, r1, r6
@@ -145,7 +145,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r0, [r1, #0]
     cmp	r0, #10
     bls	.L_skip_12
@@ -161,7 +161,7 @@
     strh	r0, [r1, #0]
     bl	F_080E6F5C
 .L_skip_11:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -170,7 +170,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_13
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldr	r0, =card_total_number
     ldrh	r2, [r1, #0]
     ldrh	r0, [r0, #0]
@@ -188,7 +188,7 @@
     ldrh	r0, [r1, #0]
     bl	F_080E6F5C
 .L_skip_13:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -198,7 +198,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_15
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r0, [r1, #0]
     cmp	r0, #100
     bls	.L_skip_16
@@ -213,7 +213,7 @@
     strh	r0, [r1, #0]
     bl	F_080E6F5C
 .L_skip_15:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r6, #164
     lsl	r6, r6, #1
     add	r1, r1, r6
@@ -223,7 +223,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_17
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrh	r3, [r2, #0]
     ldr	r0, =card_total_number
     ldrh	r1, [r0, #0]
@@ -244,7 +244,7 @@
     ldrh	r0, [r2, #0]
     bl	F_080E6F5C
 .L_skip_17:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -254,7 +254,7 @@
     cmp	r0, #0
     beq	.L_skip_19
     movs	r1, #0
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -265,7 +265,7 @@
     bl	F_080E14A4
     bl	F_080E7048
 .L_skip_19:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r2, r1

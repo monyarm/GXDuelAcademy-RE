@@ -23,7 +23,7 @@
     lsl	r0, r0, #19
     movs	r1, #32
     bl	CallsFastClearMemory
-    ldr	r0, =0x06000020
+    ldr	r0, =VRAM + 0x20
     mov	r1, sl
     lsl	r4, r1, #2
     add	r5, r4, r5
@@ -31,7 +31,7 @@
     add	r1, r2, #4
     ldr	r2, [r2, #0]
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x0600F800
+    ldr	r0, =VRAM + 0xF800
     add	r6, r4, r6
     ldr	r2, [r6, #0]
     add	r1, r2, #4
@@ -44,7 +44,7 @@
     movs	r2, #128
     lsl	r2, r2, #1
     bl	F_080E1CBC
-    ldr	r0, =0x03002EB8
+    ldr	r0, =UnkRam_03002EB8
     mov	r2, r9
     strh	r2, [r0, #4]
     mov	r1, sl

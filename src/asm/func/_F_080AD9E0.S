@@ -7,7 +7,7 @@
     lsr	r5, r1, #16
     lsl	r2, r2, #16
     lsr	r4, r2, #16
-    ldr	r3, =0x0200A2A0
+    ldr	r3, =CardListScreen
     ldr	r0, =0x000018DB
     add	r2, r3, r0
     add	r0, #1
@@ -63,7 +63,7 @@
     bl	F_080E30D8
     cmp	r4, #0
     beq	.L_skip_4
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x000018DD
     add	r0, r0, r1
     movs	r1, #16
@@ -75,7 +75,7 @@
     b	.L_skip_6
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r3, =0x000018DD
     add	r0, r0, r3
     ldrb	r0, [r0, #0]

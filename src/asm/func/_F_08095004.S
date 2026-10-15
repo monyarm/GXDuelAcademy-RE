@@ -5,7 +5,7 @@
     add	r7, r0, #0
     add	r4, r1, #0
     movs	r5, #26
-    ldr	r6, =0x02028160
+    ldr	r6, =DuelFieldState
     ldrh	r0, [r6, #28]
     lsl	r1, r0, #20
     lsr	r1, r1, #20
@@ -22,7 +22,7 @@
     add	r2, r5, #0
     bl	F_08098504
     add	r4, r0, #0
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000801
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -36,7 +36,7 @@
     strb	r7, [r6, #27]
     add	r4, #14
 .L_skip_2:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     ldrh	r0, [r2, #28]
     lsl	r1, r0, #20
     lsr	r1, r1, #20

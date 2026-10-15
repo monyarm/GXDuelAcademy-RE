@@ -22,7 +22,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r4, =0x09467F5E
+    ldr	r4, =str_select_5_s_7_to_offer
     movs	r0, #254
     lsl	r0, r0, #4
     bl	F_080DD72C

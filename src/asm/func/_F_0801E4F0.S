@@ -1,7 +1,7 @@
 .file "_F_0801E4F0.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r3, =0x020214E0
+    ldr	r3, =UnkRam_020214E0
     ldr	r0, =0x0000090D
     add	r4, r3, r0
     ldrb	r1, [r4, #0]
@@ -88,7 +88,7 @@
     movs	r0, #1
     bl	F_0800A37C
 .L_skip_4:
-    ldr	r2, =0x020214E0
+    ldr	r2, =UnkRam_020214E0
     ldr	r0, =0x0000090D
     add	r2, r2, r0
     ldrb	r3, [r2, #0]

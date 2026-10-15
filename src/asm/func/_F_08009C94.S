@@ -2,7 +2,7 @@
 .thumb
     push	{lr}
     bl	F_08095FF8
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000801
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

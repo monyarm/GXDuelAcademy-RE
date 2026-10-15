@@ -5,7 +5,7 @@ ExamDuelDisplayCardTextbox:
     mov	r7, r9
     mov	r6, r8
     push	{r6, r7}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -39,7 +39,7 @@ ExamDuelDisplayCardTextbox:
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r1, #2
     ldrb	r3, [r2, #8]
     orr	r1, r3
@@ -83,7 +83,7 @@ ExamDuelDisplayCardTextbox:
     cmp	r5, #223
     ble	.L_loop
 .L_skip:
-    ldr	r0, =0x06017800
+    ldr	r0, =OBJ_VRAM + 0x7800
     movs	r1, #0
     bl	F_080E0EA4
     cmp	r5, #162
@@ -149,7 +149,7 @@ ExamDuelDisplayCardTextbox:
     add	r2, r6, r1
     add	r2, r2, r4
     str	r0, [r2, #0]
-    ldr	r1, =0x097D7178
+    ldr	r1, =L_08017D7100 + 0x78
     ldrh	r1, [r1, #12]
     strh	r1, [r0, #10]
     ldr	r1, [r2, #0]

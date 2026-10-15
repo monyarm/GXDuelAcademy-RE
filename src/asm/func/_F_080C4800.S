@@ -1,14 +1,14 @@
 .file "_F_080C4800.S"
 .thumb
-    ldr	r0, =0x04000042
+    ldr	r0, =REG_WIN1H
     movs	r1, #0
     strh	r1, [r0, #0]
     add	r0, #4
     strh	r1, [r0, #0]
-    ldr	r1, =0x0400004A
+    ldr	r1, =REG_WINOUT
     movs	r0, #63
     strh	r0, [r1, #0]
-    ldr	r2, =0x04000048
+    ldr	r2, =REG_WININ
     ldrh	r1, [r2, #0]
     movs	r0, #15
     and	r0, r1

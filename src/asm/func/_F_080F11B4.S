@@ -3,7 +3,7 @@
     push	{r4, lr}
     add	r4, r1, #0
     bl	F_080F0F94
-    ldr	r0, =0x03000B48
+    ldr	r0, =SoundDriver
     movs	r1, #3
     and	r4, r1
     movs	r1, #226

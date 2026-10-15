@@ -8,21 +8,21 @@
     sub	sp, #304
     movs	r0, #1
     mov	sl, r0
-    ldr	r1, =0x02019DB0
+    ldr	r1, =UnkRam_02019DB0
     mov	r9, r1
     mov	r0, r9
     movs	r1, #172
     bl	FastClearMemory
-    ldr	r0, =0x0202B4D0
+    ldr	r0, =UnkRam_0202B4D0
     bl	F_080E137C
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     bl	F_080E3ED8
     movs	r0, #192
     lsl	r0, r0, #19
     movs	r1, #128
     lsl	r1, r1, #3
     bl	FastClearMemory
-    ldr	r0, =0x0600B000
+    ldr	r0, =VRAM + 0xB000
     movs	r1, #160
     lsl	r1, r1, #8
     bl	FastClearMemory
@@ -32,7 +32,7 @@
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #186
     lsl	r2, r2, #1
     add	r0, r0, r2
@@ -56,7 +56,7 @@
     sub	r6, #253
     add	r0, r6, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x06000020
+    ldr	r0, =VRAM + 0x20
     ldr	r1, =bg_puzzle
     movs	r2, #192
     lsl	r2, r2, #3
@@ -67,31 +67,31 @@
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000020
+    ldr	r0, =PLTT + 0x20
     ldr	r1, =bg_puzzle_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06010020
+    ldr	r0, =OBJ_VRAM + 0x20
     ldr	r1, =ui_puzzle_selector_arrows
     movs	r2, #16
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000220
+    ldr	r0, =OBJ_PLTT + 0x20
     ldr	r1, =ui_puzzle_selector_arrows_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x0600F800
+    ldr	r0, =VRAM + 0xF800
     ldr	r1, =bg_puzzle_map_0
     ldr	r4, =0x0000141E
     str	r5, [sp, #0]
     add	r2, r4, #0
     movs	r3, #1
     bl	F_080DC76C
-    ldr	r0, =0x0600F000
+    ldr	r0, =VRAM + 0xF000
     ldr	r1, =bg_puzzle_map_1
     str	r5, [sp, #0]
     add	r2, r4, #0
@@ -160,10 +160,10 @@
     add	r4, #1
     cmp	r4, #14
     ble	.L_loop
-    ldr	r7, =0x02019DB0
+    ldr	r7, =UnkRam_02019DB0
     movs	r3, #0
     strh	r3, [r7, #8]
-    ldr	r5, =0x03000040
+    ldr	r5, =SysState
     ldr	r2, =0x0000020E
     add	r6, r5, r2
     ldrb	r1, [r6, #0]
@@ -223,7 +223,7 @@
     movs	r0, #24
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r1, #2
     ldrb	r6, [r2, #8]
     orr	r1, r6
@@ -239,7 +239,7 @@
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r4, =0x0946E326
+    ldr	r4, =str_test_results
     add	r0, r4, #0
     bl	F_080DE72C
     add	r1, r0, #0
@@ -253,7 +253,7 @@
     movs	r2, #135
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r0, =0x06010820
+    ldr	r0, =OBJ_VRAM + 0x820
     movs	r1, #0
     bl	F_080E0EA4
     movs	r2, #128
@@ -309,14 +309,14 @@
 .L_skip_4:
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     lsl	r0, r0, #23
     lsr	r0, r0, #23
     strh	r0, [r1, #0]
     sub	r1, #4
     strh	r0, [r1, #0]
 .L_skip_2:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r6, =0x0000020E
     add	r3, r2, r6
     ldrb	r1, [r3, #0]

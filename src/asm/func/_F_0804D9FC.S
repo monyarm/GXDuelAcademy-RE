@@ -247,9 +247,9 @@
     .ltorg
 .L_skip_23:
     movs	r2, #0
-    ldr	r0, =0x02027860
+    ldr	r0, =TargetSelect
     mov	r9, r0
-    ldr	r1, =0x020204C7
+    ldr	r1, =UnkRam_020204C7
     mov	r8, r1
 .L_loop_2:
     movs	r6, #0
@@ -300,7 +300,7 @@
     ble	.L_loop_2
     b	.L_skip_8
 .L_skip_20:
-    ldr	r0, =0x0946911A
+    ldr	r0, =str_select_monster_to_destroy
     bl	AskQuestion
 .L_loop_3:
     movs	r0, #125

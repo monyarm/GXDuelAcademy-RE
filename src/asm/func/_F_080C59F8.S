@@ -1,7 +1,7 @@
 .file "_F_080C59F8.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     ldrb	r0, [r0, #16]
     lsl	r0, r0, #28
     lsr	r0, r0, #28
@@ -27,7 +27,7 @@
     bl	F_080C4E78
     cmp	r0, #0
     beq	.L_return
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r0, #0
     strh	r0, [r2, #18]
     sub	r0, #16
@@ -40,7 +40,7 @@
     bl	F_080C3090
     cmp	r0, #0
     beq	.L_return
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r0, #97
     neg	r0, r0
     ldrb	r1, [r2, #1]
@@ -65,7 +65,7 @@
     .hword 0xF7FD
     .hword 0xF8A2, 0x2800   @ strh.w	r2, [r2, #2048]	@ 0x800
     beq	.L_return
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r0, #0
     strh	r0, [r2, #18]
     sub	r0, #16
@@ -78,7 +78,7 @@
     bl	F_080C3140
     cmp	r0, #0
     beq	.L_return
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r0, #97
     neg	r0, r0
     ldrb	r1, [r2, #1]
@@ -103,7 +103,7 @@
     .hword 0xF7FD
     .hword 0xF878, 0x2800   @ ldr??.w	r2, [r8, <undefined>]
     beq	.L_return
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r0, #0
     strh	r0, [r2, #18]
     sub	r0, #16
@@ -119,7 +119,7 @@
     bl	F_080C3800
     cmp	r0, #0
     beq	.L_return
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r3, #0
     strh	r3, [r2, #18]
     str	r3, [r2, #20]

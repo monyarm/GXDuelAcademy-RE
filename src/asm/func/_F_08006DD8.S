@@ -14,7 +14,7 @@
     movs	r0, #0
     ldr	r2, =D_097D8098
     mov	r8, r2
-    ldr	r3, =0x03000040
+    ldr	r3, =SysState
     ldr	r4, =0x0000020A
     add	r4, r4, r3
     mov	r9, r4
@@ -57,9 +57,9 @@
     add	r0, #4
     add	r0, r4, r0
     ldr	r0, [r0, #0]
-    ldr	r1, =0x03000244
+    ldr	r1, =UnkRam_03000244
     str	r0, [r1, #0]
-    ldr	r2, =0x03000268
+    ldr	r2, =UnkRam_03000268
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFFC03FF
     and	r0, r1

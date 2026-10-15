@@ -5,7 +5,7 @@
     movs	r3, #0
     cmp	r3, r1
     bge	.L_return
-    ldr	r4, =0x020278A6
+    ldr	r4, =UnkRam_020278A6
 .L_loop:
     asr	r2, r3, #1
     movs	r0, #1

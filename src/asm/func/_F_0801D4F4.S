@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #12
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #15
     ldr	r6, =PlayerDuelData
@@ -95,7 +95,7 @@
     mov	r1, r8
     mul	r1, r0
     add	r0, r1, #0
-    ldr	r2, =0x02027860
+    ldr	r2, =TargetSelect
     add	r0, r0, r2
     add	r5, r0, #5
 .L_loop_2:
@@ -335,7 +335,7 @@
     bgt	.L_skip_13
     b	.L_loop_7
 .L_skip_13:
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     movs	r2, #145
     lsl	r2, r2, #4
     add	r1, r1, r2

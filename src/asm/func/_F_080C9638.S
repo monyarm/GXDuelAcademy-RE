@@ -4,7 +4,7 @@
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #16
-    ldr	r5, =0x0202B024
+    ldr	r5, =UnkRam_0202B024
     add	r0, r5, #0
     movs	r1, #0
     movs	r2, #0

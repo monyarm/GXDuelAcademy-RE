@@ -8,7 +8,7 @@
     add	r6, r2, #0
     lsl	r3, r3, #16
     lsr	r3, r3, #11
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     add	r3, r3, r0
     add	r0, r4, #0
     cmp	r4, #0

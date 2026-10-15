@@ -4,7 +4,7 @@
     add	r3, r0, #0
     cmp	r3, #63
     bgt	.L_skip
-    ldr	r0, =0x03000B48
+    ldr	r0, =SoundDriver
     movs	r2, #223
     lsl	r2, r2, #2
     add	r1, r0, r2
@@ -16,7 +16,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r1, =0x03000B48
+    ldr	r1, =SoundDriver
     movs	r0, #223
     lsl	r0, r0, #2
     add	r2, r1, r0

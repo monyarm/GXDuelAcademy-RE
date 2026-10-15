@@ -1,7 +1,7 @@
 .file "_F_080B6898.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x00001901
     add	r5, r2, r0
     ldrb	r1, [r5, #0]
@@ -31,7 +31,7 @@
     bhi	.L_skip_7
     add	r0, #1
     strb	r0, [r1, #0]
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r3, r1
     ldr	r0, [r0, #0]
@@ -61,7 +61,7 @@
     bls	.L_skip_8
     b	.L_return
 .L_skip_8:
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r0, =0x0000E189
     add	r1, r3, r0
     movs	r0, #120
@@ -111,10 +111,10 @@
     ldr	r1, =card_palettes
     add	r1, r0, r1
 .L_skip_10:
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     movs	r2, #128
     bl	LoadDataInWordChuncks
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r4, =0x000018E8
     add	r1, r2, r4
     movs	r3, #0
@@ -180,7 +180,7 @@
     ldrb	r0, [r5, #0]
     add	r0, #1
     strb	r0, [r5, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #242
     lsl	r1, r1, #1
     add	r0, r0, r1

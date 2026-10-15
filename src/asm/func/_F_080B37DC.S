@@ -4,7 +4,7 @@
     lsl	r0, r0, #16
     lsr	r0, r0, #15
     add	r4, r0, #4
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r0, r1
     ldr	r0, [r0, #0]

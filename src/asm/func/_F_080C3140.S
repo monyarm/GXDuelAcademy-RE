@@ -6,14 +6,14 @@
     push	{r6, r7}
     movs	r0, #0
     mov	r8, r0
-    ldr	r6, =0x0203B710
+    ldr	r6, =UnkRam_0203B710
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #28
     lsr	r0, r0, #28
     mov	r9, r0
     bl	F_080C50C8
     bl	F_080C2BD0
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     ldrh	r0, [r0, #18]
     cmp	r0, #1
     bne	.L_skip
@@ -33,7 +33,7 @@
 .L_skip_6:
     b	.L_skip_5
 .L_skip_4:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r3, #164
     lsl	r3, r3, #1
     add	r1, r2, r3
@@ -113,7 +113,7 @@
     movs	r0, #128
     ldrh	r1, [r1, #0]
     and	r0, r1
-    ldr	r6, =0x0203B710
+    ldr	r6, =UnkRam_0203B710
     cmp	r0, #0
     beq	.L_skip_11
     ldrb	r2, [r6, #0]
@@ -286,7 +286,7 @@
     orr	r0, r1
     strb	r0, [r6, #0]
 .L_skip_14:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -399,7 +399,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_24:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -432,7 +432,7 @@
     ldr	r1, =0xFFF807FF
     and	r0, r1
     str	r0, [r6, #0]
-    ldr	r1, =0x0200A1D0
+    ldr	r1, =PdaScreen
     ldrh	r0, [r1, #18]
     add	r0, #1
     strh	r0, [r1, #18]
@@ -457,7 +457,7 @@
     mov	r8, r7
     b	.L_skip_5
 .L_skip_2:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -500,7 +500,7 @@
     and	r0, r1
     strh	r0, [r2, #0]
 .L_skip_30:
-    ldr	r0, =0x0203B710
+    ldr	r0, =UnkRam_0203B710
     ldr	r4, [r0, #0]
     lsl	r4, r4, #13
     lsr	r0, r4, #24
@@ -521,7 +521,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_28:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -530,7 +530,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_31
-    ldr	r3, =0x0203B710
+    ldr	r3, =UnkRam_0203B710
     ldr	r2, [r3, #0]
     lsl	r1, r2, #13
     lsr	r0, r1, #24
@@ -565,7 +565,7 @@
     and	r0, r1
     strh	r0, [r2, #0]
 .L_skip_33:
-    ldr	r0, =0x0203B710
+    ldr	r0, =UnkRam_0203B710
     ldr	r4, [r0, #0]
     lsl	r4, r4, #13
     lsr	r0, r4, #24
@@ -586,7 +586,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_31:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #164
     lsl	r3, r3, #1
     add	r0, r0, r3
@@ -603,7 +603,7 @@
     strh	r0, [r4, #0]
     movs	r0, #1
     bl	F_080E6D88
-    ldr	r1, =0x0200A1D0
+    ldr	r1, =PdaScreen
     ldrh	r0, [r1, #18]
     add	r0, #1
     strh	r0, [r1, #18]
@@ -625,12 +625,12 @@
     ldr	r0, =0x0000DFFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x0203B710
+    ldr	r0, =UnkRam_0203B710
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
     lsr	r0, r0, #28
     bl	F_080C2D40
-    ldr	r1, =0x0200A1D0
+    ldr	r1, =PdaScreen
     ldrh	r0, [r1, #18]
     sub	r0, #1
     strh	r0, [r1, #18]
@@ -687,7 +687,7 @@
     lsr	r1, r1, #31
     mov	r9, r1
 .L_skip_36:
-    ldr	r5, =0x03000040
+    ldr	r5, =SysState
     lsl	r2, r7, #16
     lsr	r1, r2, #16
     movs	r0, #1

@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0
     movs	r5, #0
-    ldr	r7, =0x02027860
+    ldr	r7, =TargetSelect
 .L_loop:
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
@@ -47,7 +47,7 @@
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0
     movs	r5, #0
-    ldr	r7, =0x02027860
+    ldr	r7, =TargetSelect
 .L_loop_2:
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31

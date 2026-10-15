@@ -99,7 +99,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #17
     add	r4, r0, #0
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r5, r0, r2
     movs	r6, #0
@@ -132,7 +132,7 @@
     b	.L_skip_7
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r3, =0x00000816
     add	r0, r0, r3
     movs	r1, #1
@@ -143,7 +143,7 @@
     strh	r6, [r5, #0]
     b	.L_skip_7
 .L_skip_8:
-    ldr	r0, =0x0946A722
+    ldr	r0, =str_select_card_position
     ldrb	r1, [r4, #2]
     ldrb	r3, [r4, #5]
     lsl	r2, r3, #30
@@ -153,7 +153,7 @@
     .ltorg
 .L_case_3:
     ldr	r6, =MonsterRecord
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     movs	r4, #1

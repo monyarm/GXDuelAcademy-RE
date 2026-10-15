@@ -13,7 +13,7 @@
     sub	r4, r7, #1
     add	r4, r4, r5
     lsl	r4, r4, #5
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     add	r4, r4, r0
     add	r0, r6, #0
     movs	r1, #10

@@ -1,7 +1,7 @@
 .file "_F_080D61D4.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldr	r0, [r0, #16]
     lsl	r0, r0, #12
     lsr	r0, r0, #24
@@ -24,7 +24,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldr	r0, [r2, #16]
     ldr	r1, =0xFFF00FFF
     and	r0, r1
@@ -37,7 +37,7 @@
     .hword 0xFAD6, 0x0400   @ @	<UNDEFINED> instruction: 0xfad60400
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldr	r0, [r2, #16]
     ldr	r1, =0xFFF00FFF
     and	r0, r1
@@ -50,7 +50,7 @@
     .hword 0xFF62, 0x0400   @ vshl.u32	d16, d0, d2
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldr	r0, [r2, #16]
     ldr	r1, =0xFFF00FFF
     and	r0, r1
@@ -63,7 +63,7 @@
     .hword 0xFF84, 0x0400   @ vraddhn.i16	d0, q2, q0
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldr	r0, [r2, #16]
     ldr	r1, =0xFFF00FFF
     and	r0, r1

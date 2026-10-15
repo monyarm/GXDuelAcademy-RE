@@ -1,14 +1,14 @@
 .file "_F_080A1910.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     movs	r1, #170
     lsl	r1, r1, #1
     add	r2, r0, r1
     movs	r0, #2
     ldrb	r1, [r2, #0]
     and	r0, r1
-    ldr	r5, =0x030030D0
+    ldr	r5, =UnkRam_030030D0
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #210

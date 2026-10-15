@@ -123,7 +123,7 @@
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_14
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     strh	r1, [r0, #0]
@@ -132,7 +132,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
-    ldr	r4, =0x09468190
+    ldr	r4, =str_will_you_add_5_s_7_to_your_hand_from_the
     add	r0, r7, #0
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -148,7 +148,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x09467FB2
+    ldr	r0, =str_there_are_no_cards_in_your_deck_that_you
     bl	AskQuestion
 .L_loop:
     movs	r0, #10
@@ -156,7 +156,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

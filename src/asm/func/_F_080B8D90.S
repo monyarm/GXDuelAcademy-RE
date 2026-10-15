@@ -19,7 +19,7 @@
     ldr	r2, =0x000070C4
     mov	r0, r8
     mul	r0, r2
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     add	r0, r0, r1
     add	r4, r7, #0
     mul	r4, r2
@@ -43,17 +43,17 @@
     add	r5, r0, #0
     movs	r0, #0
     mov	r9, r0
-    ldr	r1, =0x0400000A
+    ldr	r1, =REG_BG1CNT
     ldr	r2, =0x00004308
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x04000014
+    ldr	r0, =REG_BG1HOFS
     movs	r4, #0
     mov	r3, r9
     strh	r3, [r0, #0]
     add	r0, #2
     strh	r3, [r0, #0]
-    ldr	r3, =0x0200A2A0
+    ldr	r3, =CardListScreen
     ldr	r0, =0x000018DE
     add	r2, r3, r0
     ldr	r0, =0x0000FF0F
@@ -128,8 +128,8 @@
     mov	r1, r9
     lsr	r1, r1, #3
     mov	r9, r1
-    ldr	r1, =0x0200A2A0
-    ldr	r0, =0x0200BBB0
+    ldr	r1, =CardListScreen
+    ldr	r0, =CardListData
     ldr	r2, =0x0000E188
     add	r0, r0, r2
     ldr	r0, [r0, #0]
@@ -281,7 +281,7 @@
     add	r1, r7, #0
     bl	F_080F240C
     lsl	r0, r0, #7
-    ldr	r3, =0x06001900
+    ldr	r3, =VRAM + 0x1900
     add	r4, r0, r3
     mov	r1, r9
     lsl	r0, r1, #1
@@ -397,7 +397,7 @@
 .L_skip_31:
     movs	r5, #194
     lsl	r0, r6, #7
-    ldr	r3, =0x06001900
+    ldr	r3, =VRAM + 0x1900
     add	r4, r0, r3
     mov	r1, r9
     lsl	r0, r1, #1
@@ -469,7 +469,7 @@
     cmp	r3, r6
     blt	.L_loop_2
 .L_skip_35:
-    ldr	r1, =0x04000014
+    ldr	r1, =REG_BG1HOFS
     ldr	r3, =0x000001FD
     add	r0, r3, #0
     strh	r0, [r1, #0]

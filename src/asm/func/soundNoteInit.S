@@ -29,7 +29,7 @@ SoundNoteInit:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x03000B48
+    ldr	r0, =SoundDriver
     ldr	r1, [r0, #32]
 .L_skip_2:
     lsl	r0, r3, #2
@@ -47,11 +47,11 @@ SoundNoteInit:
     and	r0, r1
     strh	r0, [r4, #12]
     ldr	r6, [r5, #0]
-    ldr	r1, =0x085EF640
+    ldr	r1, =sound_rate_tune
     mov	r0, sp
     movs	r2, #10
     .hword 0xF001, 0xF8B8   @ bl	0x80f26ac
-    ldr	r0, =0x03000B48
+    ldr	r0, =SoundDriver
     ldr	r1, =0x0000038A
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

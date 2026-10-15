@@ -110,7 +110,7 @@
     b	.L_skip_13
 .L_skip_12:
     add	r5, sp, #256
-    ldr	r4, =0x0946A408
+    ldr	r4, =str_you_must_pay_6_d_7_lp_to_maintain_5_s_7
     ldrh	r6, [r6, #36]
     lsl	r0, r6, #17
     lsr	r0, r0, #17
@@ -129,13 +129,13 @@
     .ltorg
 .L_skip_10:
     add	r5, sp, #256
-    ldr	r4, =0x0946A464
+    ldr	r4, =str_will_you_offer_a_monster_on_your_field_t_2
     b	.L_skip_16
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     add	r5, sp, #256
-    ldr	r4, =0x0946AEF6
+    ldr	r4, =str_you_must_remove_1_spell_counter_to_maint
 .L_skip_16:
     ldrh	r6, [r6, #36]
     lsl	r0, r6, #17
@@ -170,7 +170,7 @@
     b	.L_loop
     .ltorg
 .L_skip_9:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #130
     lsl	r2, r2, #2
     add	r1, r1, r2
@@ -209,7 +209,7 @@
 .L_skip_17:
     add	r0, r5, #0
     bl	F_080511D4
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     ldr	r2, =0x00000816
     add	r1, r1, r2
     strh	r0, [r1, #0]
@@ -249,7 +249,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r1, =0x02020630
+    ldr	r1, =UnkRam_02020630
     movs	r5, #179
     lsl	r5, r5, #3
     add	r0, r1, r5
@@ -257,7 +257,7 @@
     lsl	r0, r0, #30
     cmp	r0, #0
     bge	.L_loop_2
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r3, =0x000005A2
     add	r1, r1, r3
     ldrh	r1, [r1, #0]
@@ -282,7 +282,7 @@
     add	r0, r5, #0
     bl	F_08051088
     add	r2, r0, #0
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r3, =0x00000816
     add	r0, r0, r3
     ldrh	r0, [r0, #0]

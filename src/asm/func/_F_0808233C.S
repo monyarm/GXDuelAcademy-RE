@@ -9,7 +9,7 @@
     movs	r0, #0
     mov	r9, r0
     ldr	r4, =0x00080078
-    ldr	r1, =0x0202B4D0
+    ldr	r1, =UnkRam_0202B4D0
     ldrh	r2, [r1, #0]
     lsl	r0, r2, #20
     lsr	r0, r0, #24
@@ -33,11 +33,11 @@
     .word .L_case_6
     .word .L_case_7
 .L_case:
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =fx_fire_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =fx_fire
     movs	r2, #16
     movs	r3, #4
@@ -45,11 +45,11 @@
     movs	r5, #0
     movs	r6, #0
 .L_loop:
-    ldr	r7, =0x0202B4D8
+    ldr	r7, =UnkRam_0202B4D8
     add	r4, r6, r7
     add	r0, r4, #0
     ldr	r1, =fx_fire_layout
-    ldr	r2, =0x0200000A
+    ldr	r2, =UnkRam_0200000A
     movs	r3, #1
     bl	F_080E4618
     movs	r0, #1
@@ -73,10 +73,10 @@
     ldrh	r1, [r3, #4]
     and	r0, r1
     strh	r0, [r3, #4]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #206
     strh	r0, [r1, #0]
-    ldr	r0, =0x04000054
+    ldr	r0, =REG_BLDY
     strh	r4, [r0, #0]
     ldrh	r4, [r3, #0]
     lsl	r0, r4, #20
@@ -93,7 +93,7 @@
     b	.L_return
     .ltorg
 .L_case_2:
-    ldr	r4, =0x04000054
+    ldr	r4, =REG_BLDY
     ldr	r2, [r6, #0]
     lsl	r0, r2, #12
     lsr	r3, r0, #24
@@ -132,7 +132,7 @@
     .hword 0x2500
     cmp	r5, r7
     bge	.L_skip_3
-    ldr	r6, =0x0202B4D0
+    ldr	r6, =UnkRam_0202B4D0
     movs	r2, #8
     add	r2, r2, r6
     mov	r8, r2
@@ -182,7 +182,7 @@
     b	.L_skip_7
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x0202B4EC
+    ldr	r0, =UnkRam_0202B4EC
     add	r1, r4, #0
     movs	r2, #0
     movs	r3, #0
@@ -195,7 +195,7 @@
     cmp	r5, r7
     blt	.L_loop_3
 .L_skip_3:
-    ldr	r4, =0x0202B4EC
+    ldr	r4, =UnkRam_0202B4EC
     add	r0, r4, #0
     bl	F_080E4784
     mov	r0, r9
@@ -228,7 +228,7 @@
     cmp	r5, r7
     bge	.L_skip_9
 .L_loop_4:
-    ldr	r0, =0x0202B4EC
+    ldr	r0, =UnkRam_0202B4EC
     add	r1, r4, #0
     movs	r2, #0
     movs	r3, #0
@@ -240,7 +240,7 @@
     cmp	r5, r7
     blt	.L_loop_4
 .L_skip_9:
-    ldr	r4, =0x0202B4EC
+    ldr	r4, =UnkRam_0202B4EC
     add	r0, r4, #0
     bl	F_080E4784
     sub	r4, #28
@@ -324,7 +324,7 @@
     movs	r5, #0
     cmp	r5, r7
     bge	.L_skip_13
-    ldr	r6, =0x0202B4D0
+    ldr	r6, =UnkRam_0202B4D0
 .L_loop_5:
     ldr	r1, [r6, #0]
     lsl	r1, r1, #12
@@ -347,10 +347,10 @@
     cmp	r5, r7
     blt	.L_loop_5
 .L_skip_13:
-    ldr	r4, =0x0202B4EC
+    ldr	r4, =UnkRam_0202B4EC
     add	r0, r4, #0
     bl	F_080E4784
-    ldr	r5, =0x04000054
+    ldr	r5, =REG_BLDY
     add	r6, r4, #0
     sub	r6, #28
     ldr	r2, [r6, #0]
@@ -375,7 +375,7 @@
     bhi	.L_skip_14
     b	.L_loop_2
 .L_skip_14:
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #191
     strh	r0, [r1, #0]
     and	r4, r7
@@ -432,7 +432,7 @@
     cmp	r5, r7
     blt	.L_loop_6
 .L_skip_15:
-    ldr	r4, =0x0202B4EC
+    ldr	r4, =UnkRam_0202B4EC
     add	r0, r4, #0
     bl	F_080E4784
     mov	r3, r8
@@ -441,7 +441,7 @@
     movs	r0, #31
     mov	r8, r0
 .L_skip_16:
-    ldr	r0, =0x04000054
+    ldr	r0, =REG_BLDY
     mov	r1, r8
     strh	r1, [r0, #0]
     sub	r4, #28

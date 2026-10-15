@@ -11,7 +11,7 @@
     lsr	r0, r0, #16
     add	r4, r0, #0
     lsl	r1, r4, #4
-    ldr	r0, =0x097F2844
+    ldr	r0, =shop_pack_dorothy_s_gift_dir + 0x28
     add	r1, r1, r0
     str	r1, [sp, #4]
     bl	F_080E5740

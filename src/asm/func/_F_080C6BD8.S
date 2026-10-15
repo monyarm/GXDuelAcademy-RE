@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r6, r0, #16
-    ldr	r4, =0x0200A1D0
+    ldr	r4, =PdaScreen
     ldrb	r0, [r4, #1]
     mov	ip, r0
     mov	r1, ip

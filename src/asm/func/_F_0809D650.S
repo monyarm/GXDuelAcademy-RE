@@ -19,12 +19,12 @@
     bls	.L_skip_2
     add	r6, r0, #0
 .L_skip_2:
-    ldr	r0, =0x050002E0
+    ldr	r0, =OBJ_PLTT + 0xE0
     ldr	r1, =exam_ui_palettes_table
     ldr	r1, [r1, #52]
     movs	r2, #32
     bl	F_080E1CBC
-    ldr	r5, =0x06013C00
+    ldr	r5, =OBJ_VRAM + 0x3C00
     ldr	r4, =exam_ui_tiles_table
     add	r0, r6, #0
     movs	r1, #100
@@ -51,7 +51,7 @@
     add	r4, #1
     cmp	r4, #3
     bls	.L_loop
-    ldr	r5, =0x06013C60
+    ldr	r5, =OBJ_VRAM + 0x3C60
     ldr	r4, =exam_ui_tiles_table
     add	r0, r6, #0
     movs	r1, #100
@@ -78,7 +78,7 @@
     add	r4, #1
     cmp	r4, #3
     bls	.L_loop_2
-    ldr	r5, =0x06013CC0
+    ldr	r5, =OBJ_VRAM + 0x3CC0
     ldr	r4, =exam_ui_tiles_table
     add	r0, r6, #0
     movs	r1, #10
@@ -91,7 +91,7 @@
     movs	r2, #2
     movs	r3, #4
     bl	F_080E3D74
-    ldr	r5, =0x03001844
+    ldr	r5, =UnkRam_03001844
     ldr	r1, =0x00280058
     ldr	r2, =0x00040008
     ldr	r3, =0x000701E0
@@ -132,7 +132,7 @@
     movs	r0, #32
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #1
     ldrb	r3, [r2, #16]
     orr	r0, r3
@@ -157,7 +157,7 @@
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r4, =0x093F749E
+    ldr	r4, =text_66
     mov	r0, r9
     movs	r1, #60
     bl	BiosDiv
@@ -187,14 +187,14 @@
     movs	r1, #1
     add	r3, sp, #4
     bl	F_080E03B8
-    ldr	r0, =0x06014C00
+    ldr	r0, =OBJ_VRAM + 0x4C00
     movs	r1, #0
     bl	F_080E0EA4
-    ldr	r0, =0x050003C0
+    ldr	r0, =OBJ_PLTT + 0x1C0
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	F_080E1CBC
-    ldr	r5, =0x03001820
+    ldr	r5, =RoomState
     movs	r1, #20
     ldrsh	r0, [r5, r1]
     lsl	r0, r0, #2
@@ -241,12 +241,12 @@
     cmp	r4, r0
     bcc	.L_loop_4
 .L_skip_4:
-    ldr	r1, =0x03002EC0
+    ldr	r1, =UnkRam_03002EC0
     movs	r2, #0
     movs	r0, #10
     strh	r0, [r1, #38]
     strh	r2, [r1, #36]
-    ldr	r1, =0x04000048
+    ldr	r1, =REG_WININ
     ldr	r2, =0x00003F3F
     add	r0, r2, #0
     strh	r0, [r1, #0]

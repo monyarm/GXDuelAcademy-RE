@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     movs	r7, #0
-    ldr	r3, =0x03000040
+    ldr	r3, =SysState
     ldr	r1, =0x000001F3
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
@@ -36,12 +36,12 @@
 .L_case:
     movs	r4, #0
     movs	r2, #0
-    ldr	r0, =0x03001930
+    ldr	r0, =MapScreen
     add	r3, r0, #0
     ldrh	r0, [r3, #32]
     cmp	r4, r0
     bcs	.L_skip_3
-    ldr	r0, =0x03001860
+    ldr	r0, =UnkRam_03001860
     movs	r5, #26
     ldrsh	r1, [r0, r5]
     add	r5, r0, #0
@@ -63,7 +63,7 @@
 .L_skip_4:
     movs	r4, #1
 .L_skip_3:
-    ldr	r1, =0x03001930
+    ldr	r1, =MapScreen
     add	r1, #44
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -87,7 +87,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r4, =0x03001930
+    ldr	r4, =MapScreen
     ldr	r0, [r4, #12]
     movs	r1, #4
     bl	BiosMod
@@ -101,7 +101,7 @@
     cmp	r0, r1
     bcc	.L_skip_9
     str	r5, [r4, #12]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x000001F3
     add	r6, r1, r2
     ldrb	r5, [r6, #0]
@@ -135,7 +135,7 @@
 .L_skip_9:
     bl	F_080ECB8C
 .L_skip_8:
-    ldr	r1, =0x03001930
+    ldr	r1, =MapScreen
     ldr	r0, [r1, #12]
     add	r0, #1
     str	r0, [r1, #12]
@@ -143,8 +143,8 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r2, =0x03001860
-    ldr	r5, =0x03001930
+    ldr	r2, =UnkRam_03001860
+    ldr	r5, =MapScreen
     ldrh	r3, [r5, #32]
     sub	r1, r3, #1
     lsl	r0, r1, #3
@@ -168,21 +168,21 @@
     cmp	r4, r2
     bcc	.L_loop_2
 .L_skip_11:
-    ldr	r1, =0x03001930
+    ldr	r1, =MapScreen
     add	r1, #44
     movs	r0, #1
     ldrb	r5, [r1, #0]
     orr	r0, r5
     strb	r0, [r1, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r0, =0x000001F3
     add	r6, r1, r0
     b	.L_skip_12
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r2, =0x03001860
-    ldr	r0, =0x03001930
+    ldr	r2, =UnkRam_03001860
+    ldr	r0, =MapScreen
     ldrh	r1, [r0, #32]
     sub	r1, #1
     lsl	r0, r1, #3
@@ -203,7 +203,7 @@
     b	.L_skip_7
     .ltorg
 .L_case_5:
-    ldr	r0, =0x03001930
+    ldr	r0, =MapScreen
     add	r4, r0, #0
     add	r4, #44
     movs	r0, #1
@@ -219,7 +219,7 @@
     ldrb	r2, [r4, #0]
     and	r0, r2
     strb	r0, [r4, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r5, =0x000001F3
     add	r6, r1, r5
 .L_skip_12:
@@ -259,10 +259,10 @@
     movs	r0, #1
     bl	F_080EC398
     bl	F_080EC8E0
-    ldr	r1, =0x03001930
+    ldr	r1, =MapScreen
     movs	r0, #0
     str	r0, [r1, #12]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #249
     lsl	r1, r1, #1
     add	r2, r0, r1
@@ -280,7 +280,7 @@
     bl	F_080EC850
     bl	F_080ED030
 .L_skip_13:
-    ldr	r0, =0x03001930
+    ldr	r0, =MapScreen
     add	r4, r0, #0
     add	r4, #44
     movs	r0, #1

@@ -74,7 +74,7 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_9
-    ldr	r0, =0x09468628
+    ldr	r0, =str_will_you_special_summon_a_monster_to_the
     bl	AskYesOrNoQuestion
 .L_loop_2:
     mov	r0, r9
@@ -111,7 +111,7 @@
     cmp	r6, r0
     blt	.L_loop
 .L_skip_7:
-    ldr	r0, =0x09467FF2
+    ldr	r0, =str_there_is_no_card_you_can_special_summon
     bl	AskQuestion
 .L_skip_6:
     movs	r0, #1
@@ -119,13 +119,13 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =0x09468AA2
+    ldr	r0, =str_select_monster_card_in_your_hand
     bl	AskQuestion
     b	.L_loop_2
     .ltorg
@@ -184,7 +184,7 @@
     ldrb	r1, [r5, #8]
     and	r0, r1
     strb	r0, [r5, #8]
-    ldr	r0, =0x09469552
+    ldr	r0, =str_select_monster_to_turn_face_down
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14
@@ -254,7 +254,7 @@
     ldrb	r1, [r6, #8]
     and	r0, r1
     strb	r0, [r6, #8]
-    ldr	r0, =0x09468BDC
+    ldr	r0, =str_select_your_monster_to_offer
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14

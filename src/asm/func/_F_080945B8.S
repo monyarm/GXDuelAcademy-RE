@@ -1,7 +1,7 @@
 .file "_F_080945B8.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     ldrh	r0, [r4, #30]
     bl	F_0809451C
     add	r5, r4, #0
@@ -32,7 +32,7 @@
     add	r0, #1
     b	.L_skip_7
 .L_skip:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r2, r0
@@ -60,7 +60,7 @@
     cmp	r1, #64
     bls	.L_skip_6
 .L_skip_8:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r0, #96
     ldrb	r1, [r0, #0]
     add	r1, #1
@@ -83,7 +83,7 @@
 .L_skip_9:
     add	r0, r2, #2
     strh	r0, [r4, #30]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r5, #163
     lsl	r5, r5, #1
     add	r1, r0, r5

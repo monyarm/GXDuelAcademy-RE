@@ -30,7 +30,7 @@
     beq	.L_skip_5
     cmp	r2, #128
     bne	.L_skip
-    ldr	r0, =0x094680D0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_3
     bl	AskQuestion
     movs	r0, #127
     b	.L_return
@@ -73,7 +73,7 @@
     ldrb	r1, [r1, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

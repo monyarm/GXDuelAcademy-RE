@@ -24,7 +24,7 @@
     add	r0, r7, r0
     lsl	r0, r0, #16
     lsr	r7, r0, #16
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x0000180C
     add	r0, r0, r1
     movs	r1, #30
@@ -34,7 +34,7 @@
     mov	r8, r0
     cmp	r1, #2
     bne	.L_skip
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r0, r1
     ldr	r0, [r0, #0]

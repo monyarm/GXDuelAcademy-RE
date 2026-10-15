@@ -13,7 +13,7 @@
     add	r4, r0, #0
     cmp	r4, #0
     bne	.L_skip
-    ldr	r4, =0x097D73F4
+    ldr	r4, =table_17D738C + 0x68
 .L_skip:
     movs	r6, #128
     lsl	r6, r6, #4
@@ -28,7 +28,7 @@
     add	r2, r5, #0
     movs	r3, #1
     bl	SimpleTextFormatProcessor
-    ldr	r5, =0x02006190
+    ldr	r5, =TextState
     movs	r0, #2
     ldrb	r1, [r5, #8]
     orr	r0, r1
@@ -54,7 +54,7 @@
     movs	r2, #7
     mov	r3, sp
     bl	F_080E03B8
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     movs	r1, #0
     movs	r2, #15
     bl	F_080B64E8
@@ -63,7 +63,7 @@
     ldrb	r1, [r4, #0]
     and	r0, r1
     strb	r0, [r4, #0]
-    ldr	r2, =0x0203B710
+    ldr	r2, =UnkRam_0203B710
     ldrh	r5, [r5, #14]
     lsl	r0, r5, #22
     lsr	r0, r0, #22

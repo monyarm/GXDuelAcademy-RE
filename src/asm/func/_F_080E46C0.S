@@ -20,8 +20,8 @@
     ldrh	r2, [r5, #0]
     cmp	r6, r2
     bcc	.L_skip
-    ldr	r0, =0x097D76F8
-    ldr	r2, =0x097D7740
+    ldr	r0, =str_system_s_opdobj_c
+    ldr	r2, =str_anmno_aob_anmsect_header_p_anmsect_anmnu
     movs	r1, #209
     movs	r3, #1
     bl	DebugPrint

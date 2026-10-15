@@ -1,8 +1,8 @@
 .file "_F_080ED030.S"
 .thumb
     push	{r4, lr}
-    ldr	r3, =0x03002E90
-    ldr	r2, =0x03001860
+    ldr	r3, =UnkRam_03002E90
+    ldr	r2, =UnkRam_03001860
     movs	r4, #0
 .L_loop:
     ldr	r1, [r3, #0]

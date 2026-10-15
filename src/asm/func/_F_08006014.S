@@ -1,7 +1,7 @@
 .file "_F_08006014.S"
 .thumb
     push	{lr}
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r0, =0x00000226
     add	r1, r1, r0
     movs	r0, #128

@@ -3,7 +3,7 @@
     push	{lr}
     lsl	r0, r0, #16
     lsr	r2, r0, #16
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x0000180C
     add	r1, r1, r0
     movs	r0, #30

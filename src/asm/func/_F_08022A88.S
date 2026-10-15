@@ -1,7 +1,7 @@
 .file "_F_08022A88.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r1, =0x02020630
+    ldr	r1, =UnkRam_02020630
     ldr	r0, =0x000005DC
     add	r5, r1, r0
     ldrb	r0, [r5, #0]
@@ -9,7 +9,7 @@
     beq	.L_skip
     cmp	r0, #1
     beq	.L_skip_2
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     ldr	r1, =0x00000FFF
     ldrh	r0, [r0, #0]
     and	r1, r0
@@ -20,7 +20,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip:
-    ldr	r4, =0x020214E0
+    ldr	r4, =UnkRam_020214E0
     ldr	r2, =0x000005D4
     add	r1, r1, r2
     add	r0, r4, #0
@@ -54,7 +54,7 @@
     .ltorg
 .L_skip_2:
     bl	F_08022124
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     movs	r6, #145
     lsl	r6, r6, #4
     add	r0, r0, r6
@@ -80,7 +80,7 @@
     bl	F_0801F4C0
 .L_skip_4:
     ldr	r0, =0x0000F043
-    ldr	r4, =0x02020630
+    ldr	r4, =UnkRam_02020630
     ldr	r2, =0x000005D4
     add	r1, r4, r2
     ldrh	r1, [r1, #0]

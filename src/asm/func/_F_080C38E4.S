@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     ldr	r4, =BaseMemoryAddr
-    ldr	r6, =0x02019D50
+    ldr	r6, =UnkRam_02019D50
     ldrb	r3, [r6, #0]
     movs	r1, #24
     and	r1, r3
@@ -29,7 +29,7 @@
     and	r0, r1
     orr	r0, r3
     strb	r0, [r4, #0]
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74

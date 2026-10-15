@@ -47,7 +47,7 @@
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     movs	r0, #1
     sub	r0, r0, r7
     lsl	r0, r0, #2
@@ -71,8 +71,8 @@
     movs	r0, #78
     add	r5, r7, #0
     mul	r5, r0
-    ldr	r4, =0x097D6F60
-    ldr	r0, =0x03000040
+    ldr	r4, =table_17D6F60
+    ldr	r0, =SysState
     movs	r3, #253
     lsl	r3, r3, #1
     add	r0, r0, r3
@@ -104,7 +104,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     movs	r0, #1
     sub	r0, r0, r7
     lsl	r0, r0, #2

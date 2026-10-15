@@ -1,7 +1,7 @@
 .file "_F_080B47AC.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001818
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -44,7 +44,7 @@
     movs	r2, #0
     movs	r3, #0
     bl	F_080B2508
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x0000180C
     add	r1, r1, r0
     movs	r0, #1
@@ -83,7 +83,7 @@
     movs	r1, #0
     b	.L_skip_2
 .L_case_6:
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E18A
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

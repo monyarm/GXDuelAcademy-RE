@@ -5,7 +5,7 @@
     lsl	r1, r0, #8
     lsr	r3, r1, #24
     lsr	r5, r0, #24
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r1, =0x0000181C
     add	r0, r2, r1
     ldr	r0, [r0, #0]

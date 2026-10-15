@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     sub	sp, #4
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003A44
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -11,14 +11,14 @@
     lsl	r3, r3, #5
     add	r0, r3, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x04000040
+    ldr	r0, =REG_WIN0H
     movs	r2, #240
     strh	r2, [r0, #0]
     sub	r1, #14
     ldr	r3, =0x0000203C
     add	r0, r3, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x04000042
+    ldr	r0, =REG_WIN1H
     strh	r2, [r0, #0]
     add	r1, #2
     ldr	r2, =0x00002020

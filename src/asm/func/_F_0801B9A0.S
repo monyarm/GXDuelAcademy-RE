@@ -1,6 +1,6 @@
 .file "_F_0801B9A0.S"
 .thumb
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -18,13 +18,13 @@
     cmp	r0, #0
     bne	.L_skip_2
 .L_skip:
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     movs	r0, #8
     ldrb	r2, [r1, #1]
     orr	r0, r2
     strb	r0, [r1, #1]
 .L_skip_2:
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     movs	r0, #145
     lsl	r0, r0, #4
     add	r1, r1, r0

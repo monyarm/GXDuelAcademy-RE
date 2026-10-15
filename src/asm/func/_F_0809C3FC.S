@@ -7,7 +7,7 @@
     and	r0, r1
     sub	r5, r0, #1
     movs	r3, #1
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     movs	r2, #170
     lsl	r2, r2, #1
     add	r1, r0, r2
@@ -21,7 +21,7 @@
     strb	r0, [r1, #0]
 .L_skip:
     movs	r2, #0
-    ldr	r4, =0x03002EF0
+    ldr	r4, =UnkRam_03002EF0
     lsl	r1, r5, #16
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -40,7 +40,7 @@
     lsl	r0, r2, #16
     lsr	r0, r0, #16
     lsr	r1, r1, #16
-    ldr	r2, =0x0203B610
+    ldr	r2, =UnkRam_0203B610
     bl	F_080017E8
     lsl	r0, r0, #16
     lsr	r3, r0, #16

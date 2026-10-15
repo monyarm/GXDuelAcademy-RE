@@ -105,7 +105,7 @@
     beq	.L_skip_12
     ldr	r2, =0x00008062
 .L_skip_12:
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     ldr	r1, [r0, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
@@ -208,7 +208,7 @@
     beq	.L_skip_18
     ldr	r2, =0x00008062
 .L_skip_18:
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     ldr	r1, [r0, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
@@ -236,7 +236,7 @@
     ldr	r3, =card_number_to_id
     ldr	r0, =PlayerDuelData
     mov	r8, r0
-    ldr	r7, =0x02020C20
+    ldr	r7, =UnkRam_02020C20
     ldr	r0, [r7, #0]
     lsl	r4, r0, #11
     lsr	r1, r4, #24
@@ -527,7 +527,7 @@
     add	r0, r5, #0
     bl	F_0801ABD0
 .L_skip_24:
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     ldr	r1, [r0, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24

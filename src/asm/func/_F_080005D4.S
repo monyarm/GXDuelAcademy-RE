@@ -4,7 +4,7 @@
     mov	r7, r9
     mov	r6, r8
     push	{r6, r7}
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #236
     lsl	r2, r2, #1
     add	r0, r1, r2
@@ -23,7 +23,7 @@
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #30
     lsr	r0, r0, #29
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     movs	r2, #248

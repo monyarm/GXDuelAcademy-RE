@@ -5,7 +5,7 @@
     add	r5, r1, #0
     cmp	r2, #0
     bne	.L_skip
-    ldr	r4, =0x0202048C
+    ldr	r4, =UnkRam_0202048C
     add	r0, r4, #0
     movs	r1, #24
     bl	FastClearMemory
@@ -15,7 +15,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r4, =0x0202048C
+    ldr	r4, =UnkRam_0202048C
     add	r0, r4, #0
     add	r1, r2, #0
     movs	r2, #24

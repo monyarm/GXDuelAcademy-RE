@@ -61,7 +61,7 @@
     cmp	r0, #0
     beq	.L_skip_3
     movs	r4, #0
-    ldr	r6, =0x02027860
+    ldr	r6, =TargetSelect
 .L_loop:
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31

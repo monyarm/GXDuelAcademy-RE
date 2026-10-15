@@ -1,7 +1,7 @@
 .file "_F_0807A93C.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x0200A220
+    ldr	r0, =UnkRam_0200A220
     ldr	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip
@@ -67,10 +67,10 @@
     add	r4, r0, #0
     cmp	r4, #0
     bne	.L_skip_14
-    ldr	r0, =0x097D640C
+    ldr	r0, =table_17D621C + 0x1F0
     movs	r1, #211
     lsl	r1, r1, #1
-    ldr	r2, =0x097D642C
+    ldr	r2, =table_17D621C + 0x210
     movs	r3, #1
     bl	DebugPrint
 .L_skip_14:
@@ -185,7 +185,7 @@
     mov	r3, ip
     bl	DrawDialogueText
 .L_skip_15:
-    ldr	r1, =0x0200A220
+    ldr	r1, =UnkRam_0200A220
     ldr	r0, [r1, #0]
     add	r0, #8
     str	r0, [r1, #0]

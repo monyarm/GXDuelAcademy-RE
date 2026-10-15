@@ -122,7 +122,7 @@
 .L_skip_12:
     movs	r0, #0
     bl	F_0800B86C
-    ldr	r3, =0x02019F00
+    ldr	r3, =DuelState
     movs	r1, #255
     and	r1, r0
     lsl	r1, r1, #11
@@ -181,7 +181,7 @@
     b	.L_skip_14
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r4, [r0, #36]
     lsl	r4, r4, #13
     lsr	r4, r4, #24
@@ -271,13 +271,13 @@
     beq	.L_skip_23
     b	.L_skip_21
 .L_skip_23:
-    ldr	r0, =0x09468BA4
+    ldr	r0, =str_will_you_add_a_spell_card_from_your_deck
     bl	AskYesOrNoQuestion
     movs	r0, #127
     b	.L_return
     .ltorg
 .L_skip_22:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r3, =0x00000816
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
@@ -319,7 +319,7 @@
     b	.L_return
     .ltorg
 .L_skip_25:
-    ldr	r0, =0x09468708
+    ldr	r0, =str_select_card_in_the_list_to_add_to_your_h
     bl	AskQuestion
     movs	r0, #126
     b	.L_return
@@ -364,7 +364,7 @@
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -376,7 +376,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
-    ldr	r2, =0x09467FB2
+    ldr	r2, =str_there_are_no_cards_in_your_deck_that_you
     lsl	r1, r2, #16
     lsr	r1, r1, #16
     lsr	r2, r2, #16

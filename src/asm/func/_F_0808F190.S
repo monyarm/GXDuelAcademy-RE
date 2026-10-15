@@ -25,7 +25,7 @@
     lsr	r3, r3, #24
     cmp	r3, #26
     bhi	.L_skip
-    ldr	r1, =0x090A053E
+    ldr	r1, =token_records
     lsr	r0, r0, #13
     sub	r0, #16
     add	r0, r0, r1
@@ -52,7 +52,7 @@
     lsr	r0, r0, #24
     cmp	r0, #26
     bhi	.L_skip_3
-    ldr	r3, =0x090A053E
+    ldr	r3, =token_records
     lsl	r1, r2, #2
     add	r1, r1, r2
     lsl	r1, r1, #4
@@ -113,7 +113,7 @@
     beq	.L_skip_7
     ldr	r1, =0x00000F0F
 .L_skip_7:
-    ldr	r0, =0x06017840
+    ldr	r0, =OBJ_VRAM + 0x7840
     bl	F_080E0EA4
     pop	{r4, r5, r6, r7}
     pop	{r0}

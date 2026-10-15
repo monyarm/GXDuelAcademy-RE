@@ -77,7 +77,7 @@
     b	.L_skip_5
     .ltorg
 .L_case_3:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -163,7 +163,7 @@
     cmp	r4, r7
     bcc	.L_loop
 .L_skip_10:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x00000222
     add	r1, r1, r2
     movs	r0, #1

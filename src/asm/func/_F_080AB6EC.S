@@ -89,7 +89,7 @@
     cmp	r7, sl
     blt	.L_loop_2
 .L_skip_4:
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E189
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -160,7 +160,7 @@
     cmp	r7, sl
     blt	.L_loop_4
 .L_skip_8:
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r3, =0x0000E194
     add	r1, r2, r3
     add	r3, #2

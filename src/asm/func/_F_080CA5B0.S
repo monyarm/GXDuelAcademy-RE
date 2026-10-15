@@ -12,7 +12,7 @@
     movs	r7, #0
     lsl	r0, r1, #16
     str	r0, [sp, #12]
-    ldr	r1, =0x097D73F8
+    ldr	r1, =table_17D738C + 0x6C
     mov	r9, r1
     movs	r2, #0
     mov	r8, r2
@@ -42,7 +42,7 @@
     cmp	r7, #49
     ble	.L_loop_2
     movs	r7, #1
-    ldr	r2, =0x097D742A
+    ldr	r2, =L_08017D7400 + 0x2A
     mov	sl, r2
     movs	r3, #4
     add	r3, sl
@@ -51,7 +51,7 @@
     lsl	r0, r7, #16
     lsr	r0, r0, #16
     bl	F_080CA50C
-    ldr	r1, =0x02019DB0
+    ldr	r1, =UnkRam_02019DB0
     mov	r8, r1
     lsl	r1, r7, #3
     mov	r2, r8
@@ -94,7 +94,7 @@
     strh	r0, [r3, #12]
     ldr	r2, [sp, #12]
     lsr	r1, r2, #16
-    ldr	r3, =0x080CA599
+    ldr	r3, =F_080CA50C + 0x8D
     ldr	r0, [sp, #4]
     movs	r2, #2
     bl	F_080E2908
@@ -131,7 +131,7 @@
     beq	.L_skip_3
     mov	r1, r9
     add	r0, r2, r1
-    ldr	r1, =0x080CA5A9
+    ldr	r1, =F_080CA50C + 0x9D
     str	r1, [sp, #0]
     ldr	r1, [sp, #4]
     ldr	r3, [sp, #12]
@@ -155,8 +155,8 @@
     add	r7, #1
     cmp	r7, #14
     ble	.L_loop_4
-    ldr	r0, =0x02019DB8
-    ldr	r3, =0x080CA5A1
+    ldr	r0, =UnkRam_02019DB8
+    ldr	r3, =F_080CA50C + 0x95
     movs	r1, #15
     movs	r2, #8
     bl	F_080E2908

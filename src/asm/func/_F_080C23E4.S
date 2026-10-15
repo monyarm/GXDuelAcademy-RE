@@ -24,7 +24,7 @@
     add	r2, r4, #0
     add	r3, r6, #0
     bl	F_080C23A0
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     mov	r8, r0
     ldrh	r0, [r0, #18]
     mov	r9, r4
@@ -45,7 +45,7 @@
 .L_skip_6:
     b	.L_skip_4
 .L_skip_3:
-    ldr	r0, =0x0203B710
+    ldr	r0, =UnkRam_0203B710
     movs	r1, #12
     bl	FastClearMemory
     cmp	r7, #3
@@ -72,7 +72,7 @@
     strb	r4, [r5, #0]
     bl	F_080E6EF8
 .L_skip_8:
-    ldr	r0, =0x0203B550
+    ldr	r0, =UnkRam_0203B550
     movs	r1, #1
     movs	r2, #0
     bl	F_08001D90
@@ -95,28 +95,28 @@
     cmp	r0, #0
     beq	.L_loop
     bl	F_080C1F54
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     movs	r0, #1
     movs	r1, #0
     bl	F_080E1388
-    ldr	r1, =0x05000202
+    ldr	r1, =OBJ_PLTT + 0x2
     strh	r0, [r1, #0]
     movs	r0, #6
     movs	r1, #0
     bl	F_080E1388
-    ldr	r1, =0x05000204
+    ldr	r1, =OBJ_PLTT + 0x4
     strh	r0, [r1, #0]
     movs	r0, #8
     movs	r1, #0
     bl	F_080E1388
-    ldr	r1, =0x05000206
+    ldr	r1, =OBJ_PLTT + 0x6
     strh	r0, [r1, #0]
-    ldr	r0, =0x05000210
+    ldr	r0, =OBJ_PLTT + 0x10
     strh	r4, [r0, #0]
-    ldr	r1, =0x0200A1D0
+    ldr	r1, =PdaScreen
     b	.L_skip_9
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -134,7 +134,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r4, =0x06001000
+    ldr	r4, =VRAM + 0x1000
     movs	r1, #128
     lsl	r1, r1, #4
     add	r0, r4, #0
@@ -148,27 +148,27 @@
     movs	r2, #79
     movs	r3, #9
     bl	CardPileBackgroundLoad
-    ldr	r0, =0x05000140
+    ldr	r0, =PLTT + 0x140
     ldr	r1, =ui_bg_tiles_grass_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x0600CB60
+    ldr	r0, =VRAM + 0xCB60
     ldr	r1, =ui_bg_tiles_grass
     movs	r2, #128
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks
     movs	r0, #0
     bl	F_080C22B8
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =ui_pda_mail_icon_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06016980
+    ldr	r0, =OBJ_VRAM + 0x6980
     ldr	r1, =ui_pda_mail_icon
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00001C42
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -190,7 +190,7 @@
     ldrh	r2, [r6, #0]
     add	r0, r7, #0
     bl	F_080C201C
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     ldr	r2, =0x000078F0
     add	r0, r2, #0
     strh	r0, [r1, #0]

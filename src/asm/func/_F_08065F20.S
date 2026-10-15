@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     sub	sp, #256
-    ldr	r1, =0x02020630
+    ldr	r1, =UnkRam_02020630
     ldr	r2, =0x0000059A
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
@@ -54,11 +54,11 @@
     b	.L_skip_7
     .ltorg
 .L_skip_5:
-    ldr	r4, =0x0946A26A
+    ldr	r4, =str_5_s_7_has_been_selected_as_attack_target_3
     b	.L_skip_12
     .ltorg
 .L_skip_6:
-    ldr	r4, =0x0946A356
+    ldr	r4, =str_you_have_received_battle_damage_will_you
     add	r0, r1, #0
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -67,11 +67,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    ldr	r4, =0x0946A2D4
+    ldr	r4, =str_5_s_7_has_been_selected_as_attack_target_2
     b	.L_skip_12
     .ltorg
 .L_skip_8:
-    ldr	r4, =0x0946A738
+    ldr	r4, =str_5_s_7_has_been_selected_as_attack_target
 .L_skip_12:
     add	r0, r2, #0
 .L_skip_13:
@@ -86,7 +86,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r4, =0x0946AEF6
+    ldr	r4, =str_you_must_remove_1_spell_counter_to_maint
     add	r0, r2, #0
     bl	GetCardNameFromOrdId
     add	r2, r0, #0
@@ -96,7 +96,7 @@
     mov	r0, sp
     bl	AskYesOrNoQuestion
 .L_skip_7:
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     ldr	r1, =0x0000059A
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
@@ -141,7 +141,7 @@
     cmp	r1, r0
     bne	.L_skip_14
 .L_skip_16:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r1, [r0, #0]

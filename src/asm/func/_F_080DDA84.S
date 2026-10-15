@@ -1,8 +1,8 @@
 .file "_F_080DDA84.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r2, =0x03000674
-    ldr	r0, =0x04000120
+    ldr	r2, =UnkRam_03000674
+    ldr	r0, =REG_SIODATA32
     ldr	r1, [r0, #4]
     ldr	r0, [r0, #0]
     str	r0, [r2, #0]
@@ -24,7 +24,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r0, =0x03000270
+    ldr	r0, =UnkRam_03000270
     movs	r1, #211
     lsl	r1, r1, #2
     add	r2, r0, r1
@@ -100,7 +100,7 @@
     ldrb	r0, [r3, #0]
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r1, =0x0400010E
+    ldr	r1, =REG_TM3CNT_H
     movs	r0, #0
     strh	r0, [r1, #0]
 .L_skip_4:
@@ -109,7 +109,7 @@
     bgt	.L_return
     cmp	r0, #0
     blt	.L_skip_5
-    ldr	r2, =0x04000128
+    ldr	r2, =REG_SIOCNT
     lsl	r0, r0, #1
     movs	r4, #215
     lsl	r4, r4, #2
@@ -121,12 +121,12 @@
     ldrb	r0, [r3, #0]
     cmp	r0, #0
     beq	.L_return
-    ldr	r2, =0x04000128
+    ldr	r2, =REG_SIOCNT
     ldrh	r0, [r2, #0]
     movs	r1, #128
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x0400010E
+    ldr	r1, =REG_TM3CNT_H
     movs	r0, #192
     strh	r0, [r1, #0]
 .L_return:

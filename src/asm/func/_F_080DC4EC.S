@@ -37,7 +37,7 @@
     lsl	r0, r0, #16
     lsl	r1, r1, #16
     lsr	r0, r0, #11
-    ldr	r2, =0x06004000
+    ldr	r2, =VRAM + 0x4000
     add	r0, r0, r2
     lsr	r1, r1, #11
     bl	FastClearMemory

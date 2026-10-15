@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     ldrh	r1, [r0, #0]
     lsr	r5, r1, #15
     ldrh	r1, [r0, #4]
@@ -98,7 +98,7 @@
     ldr	r0, =0x00002B08
     add	r1, r5, #0
     mul	r1, r0
-    ldr	r2, =0x02024CFA
+    ldr	r2, =UnkRam_02024CFA
     add	r0, r1, r7
     ldr	r7, =0x00002AA8
     add	r5, r0, r7

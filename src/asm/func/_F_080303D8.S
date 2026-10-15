@@ -174,7 +174,7 @@
     b	.L_skip_6
 .L_skip_12:
     ldr	r3, =card_number_to_id
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     ldr	r2, [r0, #0]
     lsl	r2, r2, #11
     lsr	r1, r2, #24
@@ -340,7 +340,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_17
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0

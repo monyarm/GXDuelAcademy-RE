@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     sub	sp, #8
     mov	r9, r0
-    ldr	r0, =0x097F2844
+    ldr	r0, =shop_pack_dorothy_s_gift_dir + 0x28
     movs	r1, #189
     lsl	r1, r1, #2
     add	r0, r0, r1

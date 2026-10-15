@@ -150,7 +150,7 @@
     mul	r2, r0
     add	r0, r2, #0
     add	r1, r1, r0
-    ldr	r0, =0x02022278
+    ldr	r0, =UnkRam_02022278
     add	r1, r1, r0
     ldr	r2, [r3, #0]
     ldr	r0, [r1, #0]
@@ -383,7 +383,7 @@
     ldrb	r2, [r2, #9]
     orr	r1, r2
 .L_skip_22:
-    ldr	r3, =0x0202227C
+    ldr	r3, =UnkRam_0202227C
     add	r0, r5, r3
     ldr	r0, [r0, #0]
     cmp	r0, r1
@@ -479,7 +479,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    ldr	r1, =0x09468766
+    ldr	r1, =str_select_5_s_7_monster_to_offer
     ldr	r3, =0x00003562
     add	r2, r1, r3
     mov	r0, sp
@@ -558,7 +558,7 @@
     b	.L_loop_8
     .ltorg
 .L_skip_23:
-    ldr	r0, =0x0946911A
+    ldr	r0, =str_select_monster_to_destroy
     b	.L_loop_9
     .ltorg
 .L_skip_16:

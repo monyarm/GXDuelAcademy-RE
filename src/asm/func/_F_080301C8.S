@@ -23,7 +23,7 @@
     movs	r0, #0
     mov	r8, r0
     mov	sl, r3
-    ldr	r7, =0x020214E0
+    ldr	r7, =UnkRam_020214E0
 .L_loop_2:
     movs	r6, #0
     movs	r1, #1

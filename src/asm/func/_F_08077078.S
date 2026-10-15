@@ -87,7 +87,7 @@
     bl	F_080220D4
     movs	r0, #5
     bl	F_080086EC
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #130
     lsl	r3, r3, #2
     add	r0, r0, r3
@@ -134,7 +134,7 @@
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
     mov	r0, sl
-    ldr	r3, =0x02024D74
+    ldr	r3, =UnkRam_02024D74
     ldrb	r3, [r3, #0]
     and	r0, r3
     lsl	r0, r0, #1
@@ -184,7 +184,7 @@
     bl	F_08022084
     movs	r0, #7
     bl	F_080086EC
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #130
     lsl	r2, r2, #2
     add	r0, r0, r2

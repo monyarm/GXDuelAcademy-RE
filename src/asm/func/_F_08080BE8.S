@@ -46,7 +46,7 @@
 .L_skip_7:
     cmp	r0, #5
     bhi	.L_skip_8
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r0, #42
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #21
@@ -59,7 +59,7 @@
     sub	r1, r0, #1
     movs	r0, #128
     bl	F_080F240C
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     add	r1, #42
     ldrb	r1, [r1, #0]
     mul	r0, r1
@@ -72,7 +72,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     bne	.L_skip_4
@@ -86,7 +86,7 @@
     ldrh	r2, [r0, #0]
     b	.L_skip_4
 .L_skip_5:
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     bne	.L_skip_4
@@ -115,7 +115,7 @@
 .L_skip_11:
     cmp	r0, #5
     bhi	.L_skip_12
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r0, #42
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #5
@@ -125,7 +125,7 @@
     sub	r1, r0, #1
     movs	r0, #128
     bl	F_080F240C
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     add	r1, #42
     ldrb	r1, [r1, #0]
     mul	r1, r0

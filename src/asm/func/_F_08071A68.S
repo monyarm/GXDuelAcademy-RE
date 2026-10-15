@@ -8,7 +8,7 @@
     mov	r8, r0
     movs	r7, #0
     movs	r5, #0
-    ldr	r0, =0x0202786B
+    ldr	r0, =UnkRam_0202786B
     mov	r9, r0
     mov	r6, sp
 .L_loop:

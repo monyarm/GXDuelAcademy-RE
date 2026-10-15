@@ -35,83 +35,83 @@
     .word .L_case_20
     .word .L_case_21
 .L_case:
-    ldr	r0, =0x0946B708
+    ldr	r0, =str_draw_phase
     b	.L_return
     .ltorg
 .L_case_2:
-    ldr	r0, =0x0946B714
+    ldr	r0, =str_standby_phase
     b	.L_return
     .ltorg
 .L_case_3:
-    ldr	r0, =0x0946B754
+    ldr	r0, =str_when_the_main_phase_ends
     b	.L_return
     .ltorg
 .L_case_4:
-    ldr	r0, =0x0946B76E
+    ldr	r0, =str_when_the_battle_phase_ends
     b	.L_return
     .ltorg
 .L_case_5:
-    ldr	r0, =0x0946B74A
+    ldr	r0, =str_end_phase
     b	.L_return
     .ltorg
 .L_case_6:
-    ldr	r0, =0x0946B82A
+    ldr	r0, =str_when_monster_is_successfully_summoned
     b	.L_return
     .ltorg
 .L_case_7:
-    ldr	r0, =0x0946B850
+    ldr	r0, =str_when_monster_is_successfully_flip_summon
     b	.L_return
     .ltorg
 .L_case_8:
-    ldr	r0, =0x0946B87C
+    ldr	r0, =str_when_monster_is_successfully_special_sum
     b	.L_return
     .ltorg
 .L_case_9:
-    ldr	r0, =0x0946B8AA
+    ldr	r0, =str_when_monster_is_set
     b	.L_return
     .ltorg
 .L_case_10:
-    ldr	r0, =0x0946B9E4
+    ldr	r0, =str_when_spell_trap_card_is_set
     b	.L_return
     .ltorg
 .L_case_11:
-    ldr	r0, =0x0946B99E
+    ldr	r0, =str_when_position_of_monster_changes
     b	.L_return
     .ltorg
 .L_case_12:
-    ldr	r0, =0x0946BA02
+    ldr	r0, =str_when_card_on_the_field_is_destroyed
     b	.L_return
     .ltorg
 .L_case_13:
-    ldr	r0, =0x0946B9C0
+    ldr	r0, =str_when_monster_is_destroyed_in_battle
     b	.L_return
     .ltorg
 .L_case_14:
-    ldr	r0, =0x0946B93A
+    ldr	r0, =str_when_card_is_sent_to_the_graveyard
     b	.L_return
     .ltorg
 .L_case_15:
-    ldr	r0, =0x0946B91E
+    ldr	r0, =str_when_equip_card_is_equipped
     b	.L_return
     .ltorg
 .L_case_16:
-    ldr	r0, =0x0946B8BE
+    ldr	r0, =str_when_attack_is_declared
     b	.L_return
     .ltorg
 .L_case_17:
-    ldr	r0, =0x0946BA26
+    ldr	r0, =str_damage_step_before_damage_calculation
     b	.L_return
     .ltorg
 .L_case_19:
-    ldr	r0, =0x0946B8D6
+    ldr	r0, =str_during_the_damage_step
     b	.L_return
     .ltorg
 .L_case_20:
-    ldr	r0, =0x0946B8EE
+    ldr	r0, =str_when_battle_damage_occurs
     b	.L_return
     .ltorg
 .L_case_21:
-    ldr	r0, =0x0946B90A
+    ldr	r0, =str_when_damage_occurs
     b	.L_return
     .ltorg
 .L_case_18:

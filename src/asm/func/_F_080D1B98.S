@@ -18,7 +18,7 @@
     lsl	r2, r2, #17
     add	r2, r2, r0
     mov	r9, r2
-    ldr	r4, =0x0203B630
+    ldr	r4, =UnkRam_0203B630
     lsl	r0, r5, #2
     add	r0, r0, r5
     lsl	r2, r0, #2

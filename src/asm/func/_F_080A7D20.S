@@ -1,7 +1,7 @@
 .file "_F_080A7D20.S"
 .thumb
     push	{r4, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -15,7 +15,7 @@
     beq	.L_skip
     bl	F_08001F60
 .L_skip:
-    ldr	r1, =0x04000010
+    ldr	r1, =REG_BG0HOFS
     add	r0, r4, #0
     add	r0, #82
     ldrh	r0, [r0, #0]

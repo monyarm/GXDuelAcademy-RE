@@ -149,7 +149,7 @@ StateMachineBattlePhase:
     lsl	r0, r0, #1
     lsl	r0, r0, #12
 .L_pool_25:
-    .word 0x09467C8C
+    .word str_will_you_surrender
 .L_skip_4:
     ldr	r0, .L_pool_26
     bl	AskYesOrNoQuestion
@@ -168,7 +168,7 @@ StateMachineBattlePhase:
     and	r0, r3
     b	.L_skip_2
 .L_pool_26:
-    .word 0x0946A3E6
+    .word str_will_you_end_your_turn
 .L_pool_27:
     .word PlayerDuelData
 .L_pool_28:
@@ -206,7 +206,7 @@ StateMachineBattlePhase:
 .L_pool_30:
     .word 0x00000816
 .L_pool_31:
-    .word 0x03000040
+    .word SysState
 .L_pool_32:
     .word PlayerDuelData
 .L_pool_33:
@@ -263,7 +263,7 @@ StateMachineBattlePhase:
     lsl	r1, r1, #8
     b	.L_skip_2
 .L_pool_37:
-    .word 0x020278D0
+    .word PromptState
 .L_pool_38:
     .word 0x00000816
 .L_pool_39:

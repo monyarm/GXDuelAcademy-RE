@@ -14,7 +14,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #217
     strh	r0, [r1, #0]
     add	r1, #4

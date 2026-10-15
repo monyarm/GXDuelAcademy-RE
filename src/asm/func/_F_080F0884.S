@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r2, =0x03000B48
+    ldr	r2, =SoundDriver
     movs	r1, #217
     lsl	r1, r1, #2
     add	r0, r2, r1
@@ -17,7 +17,7 @@
     bne	.L_return
     add	r0, r2, #0
     bl	F_080EFA64
-    ldr	r4, =0x0300100C
+    ldr	r4, =UnkRam_0300100C
     movs	r0, #66
     add	r0, r0, r4
     mov	r8, r0

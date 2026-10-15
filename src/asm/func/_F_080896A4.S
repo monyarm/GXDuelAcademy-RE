@@ -11,7 +11,7 @@
     lsr	r5, r3, #16
     cmp	r4, #0
     bne	.L_skip
-    ldr	r0, =0x02028250
+    ldr	r0, =UnkRam_02028250
     movs	r1, #20
     bl	FastClearMemory
 .L_skip:
@@ -26,7 +26,7 @@
     .ltorg
     push	{r4, r5, lr}
     movs	r5, #0
-    ldr	r1, =0x0203B520
+    ldr	r1, =UnkRam_0203B520
     movs	r0, #2
     ldrb	r1, [r1, #0]
     and	r0, r1
@@ -37,7 +37,7 @@
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r4, =0x02028250
+    ldr	r4, =UnkRam_02028250
     movs	r0, #1
     ldrb	r1, [r4, #0]
     and	r0, r1

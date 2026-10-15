@@ -1,12 +1,12 @@
 .file "_F_0808CC3C.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldrh	r5, [r0, #0]
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrb	r2, [r0, #0]
     add	r6, r0, #0
     cmp	r2, #4
@@ -32,7 +32,7 @@
     and	r0, r5
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrb	r2, [r1, #4]
     lsl	r0, r2, #28
     lsr	r0, r0, #28
@@ -64,7 +64,7 @@
     and	r0, r5
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrb	r3, [r1, #4]
     lsl	r0, r3, #28
     lsr	r0, r0, #28
@@ -98,7 +98,7 @@
     cmp	r0, #0
     beq	.L_skip_11
     ldr	r1, =D_097D94A0
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrh	r4, [r2, #2]
     lsl	r0, r4, #1
     add	r0, r0, r1
@@ -118,7 +118,7 @@
     and	r0, r5
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldrh	r1, [r4, #8]
     lsl	r0, r1, #20
     lsr	r0, r0, #20
@@ -145,7 +145,7 @@
     cmp	r0, #0
     beq	.L_skip_13
     bl	F_0800DC84
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     str	r0, [r1, #16]
 .L_skip_13:
     movs	r0, #2
@@ -160,7 +160,7 @@
     ldr	r0, =0x00001FFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r3, #255
     lsl	r3, r3, #6
     add	r0, r3, #0
@@ -173,7 +173,7 @@
     .ltorg
 .L_case_2:
     bl	F_0808BE1C
-    ldr	r3, =0x0202B0C0
+    ldr	r3, =ScreenWork
     ldrh	r0, [r3, #24]
     add	r0, #1
     strh	r0, [r3, #24]
@@ -197,7 +197,7 @@
     movs	r0, #0
     strh	r0, [r3, #24]
     strb	r0, [r3, #0]
-    ldr	r2, =0x04000044
+    ldr	r2, =REG_WIN0V
     lsl	r1, r1, #28
     lsr	r0, r1, #23
     sub	r0, #32
@@ -213,7 +213,7 @@
     .ltorg
 .L_case_3:
     bl	F_0808BE1C
-    ldr	r3, =0x0202B0C0
+    ldr	r3, =ScreenWork
     ldrh	r0, [r3, #24]
     add	r0, #1
     strh	r0, [r3, #24]
@@ -235,7 +235,7 @@
     movs	r0, #0
     strh	r0, [r3, #24]
     strb	r0, [r3, #0]
-    ldr	r2, =0x04000044
+    ldr	r2, =REG_WIN0V
     lsl	r1, r1, #28
     lsr	r0, r1, #23
     sub	r0, #32

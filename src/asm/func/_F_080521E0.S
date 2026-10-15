@@ -134,7 +134,7 @@
     bl	F_080E6D88
     b	.L_skip_5
 .L_skip_6:
-    ldr	r0, =0x0946925A
+    ldr	r0, =str_select_2nd_monster_to_destroy
     bl	AskQuestion
     ldr	r0, [r4, #0]
     ldr	r1, =0xFFFC03FF

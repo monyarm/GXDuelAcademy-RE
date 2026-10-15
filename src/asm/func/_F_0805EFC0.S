@@ -25,7 +25,7 @@
     add	r7, r4, #0
     add	r5, r2, #0
     add	r4, r3, #0
-    ldr	r0, =0x02020622
+    ldr	r0, =UnkRam_02020622
     mov	r9, r0
 .L_loop:
     add	r0, r6, r7

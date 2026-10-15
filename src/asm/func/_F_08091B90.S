@@ -7,7 +7,7 @@
     lsr	r6, r1, #16
     lsl	r2, r2, #16
     lsr	r5, r2, #16
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r2, [r1, #2]
     lsl	r0, r2, #23
     lsr	r0, r0, #24
@@ -47,7 +47,7 @@
     lsr	r0, r0, #16
     cmp	r0, #24
     bls	.L_skip_3
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     str	r7, [r0, #68]
     str	r6, [r0, #72]
     add	r0, #76
@@ -57,7 +57,7 @@
     b	.L_skip_4
     .ltorg
 .L_case_3:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r0, [r0, #10]
     cmp	r0, #0
     bne	.L_skip_5
@@ -75,7 +75,7 @@
     movs	r0, #8
     bl	F_080E6D88
 .L_skip_5:
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     ldrh	r1, [r4, #2]
     lsl	r0, r1, #23
     lsr	r0, r0, #24
@@ -152,7 +152,7 @@
     ldr	r0, =0x0000DFFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     ldr	r0, =0x0000FFBF
     ldrh	r1, [r2, #4]
     and	r0, r1

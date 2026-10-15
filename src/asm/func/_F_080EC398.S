@@ -3,9 +3,9 @@
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r5, r0, #16
-    ldr	r2, =0x03001800
+    ldr	r2, =UnkRam_03001800
     movs	r4, #0
-    ldr	r0, =0x03001930
+    ldr	r0, =MapScreen
     ldr	r1, =0x0000FCFF
     mov	ip, r1
     add	r3, r0, #0

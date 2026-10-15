@@ -7,7 +7,7 @@
     cmp	r4, #1
     bne	.L_skip
     movs	r1, #0
-    ldr	r2, =0x03001820
+    ldr	r2, =RoomState
     movs	r3, #0
     add	r0, r2, #0
     add	r0, #20

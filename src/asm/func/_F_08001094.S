@@ -1,7 +1,7 @@
 .file "_F_08001094.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r3, =0x03000040
+    ldr	r3, =SysState
     ldr	r1, =0x000001F3
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
@@ -64,7 +64,7 @@
     movs	r0, #32
     movs	r1, #20
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r1, #1
     ldrb	r3, [r2, #8]
     orr	r1, r3
@@ -83,7 +83,7 @@
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r5, =0x097D5F24
+    ldr	r5, =str_licensed_by_nintendo
     add	r0, r5, #0
     bl	F_080DE6D8
     movs	r4, #240
@@ -101,7 +101,7 @@
     movs	r1, #74
     add	r3, r5, #0
     bl	F_080E087C
-    ldr	r0, =0x06004400
+    ldr	r0, =VRAM + 0x4400
     movs	r1, #7
     bl	F_080E0A84
     movs	r2, #128
@@ -112,7 +112,7 @@
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r0, =0x000001F3
     add	r0, r0, r1
     mov	ip, r0
@@ -132,14 +132,14 @@
 .L_skip_4:
     ldr	r0, =boot_screen_konami
     bl	F_08000E28
-    ldr	r1, =0x0400000C
+    ldr	r1, =REG_BG2CNT
     movs	r0, #1
     strh	r0, [r1, #0]
     sub	r1, #12
     ldr	r2, =0x00000404
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r3, =0x000001F3
     add	r3, r3, r1
     mov	ip, r3
@@ -155,7 +155,7 @@
     bl	F_080E271C
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #250
     lsl	r0, r0, #1
     add	r4, r1, r0

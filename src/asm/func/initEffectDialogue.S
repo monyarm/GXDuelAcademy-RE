@@ -13,10 +13,10 @@ InitEffectDialogue:
     lsr	r5, r3, #16
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001908
     bl	FastClearMemory
-    ldr	r4, =0x0200A270
+    ldr	r4, =CardListParams
     add	r0, r4, #0
     movs	r1, #48
     bl	FastClearMemory
@@ -52,7 +52,7 @@ InitEffectDialogue:
     str	r0, [r4, #8]
     movs	r0, #0
     bl	F_08086008
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     movs	r2, #10
     ldr	r1, =0x000070A8
     add	r0, r0, r1
@@ -64,16 +64,16 @@ InitEffectDialogue:
     cmp	r1, #0
     bge	.L_loop
 .L_skip:
-    ldr	r0, =0x0203B520
+    ldr	r0, =UnkRam_0203B520
     movs	r1, #8
     bl	FastClearMemory
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #33
     neg	r0, r0
     ldrb	r2, [r1, #31]
     and	r0, r2
     strb	r0, [r1, #31]
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r0, =0x0000E189
     add	r2, r3, r0
     movs	r0, #121
@@ -100,7 +100,7 @@ InitEffectDialogue:
     movs	r0, #5
     orr	r1, r0
     strb	r1, [r3, #0]
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     ldr	r0, =0x00001810
     add	r1, r4, r0
     ldr	r0, =F_08085444+1
@@ -109,7 +109,7 @@ InitEffectDialogue:
     add	r1, r4, r2
     ldr	r0, =F_080B2F24+1
     str	r0, [r1, #0]
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldr	r0, =0x00000FFF
     ldrh	r1, [r1, #8]
     and	r0, r1

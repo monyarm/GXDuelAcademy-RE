@@ -41,7 +41,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #130
     lsl	r2, r2, #2
     add	r1, r1, r2
@@ -64,7 +64,7 @@
     strh	r5, [r1, #4]
     lsr	r0, r5, #16
     strh	r0, [r1, #6]
-    ldr	r3, =0x02020630
+    ldr	r3, =UnkRam_02020630
     ldr	r2, =0x00000351
     add	r0, r3, r2
     ldrb	r2, [r0, #0]

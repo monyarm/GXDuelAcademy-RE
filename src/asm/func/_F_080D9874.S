@@ -6,7 +6,7 @@
     lsr	r4, r1, #16
     ldr	r3, =0x000010AA
     lsr	r0, r0, #15
-    ldr	r1, =0x06001000
+    ldr	r1, =VRAM + 0x1000
     add	r2, r0, r1
     strh	r3, [r2, #0]
     add	r1, r2, #0

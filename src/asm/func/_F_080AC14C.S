@@ -7,7 +7,7 @@
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r8, r0
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r0, =0x0000E189
     add	r1, r1, r0
     movs	r0, #120
@@ -23,7 +23,7 @@
     movs	r4, #0
     movs	r2, #9
     mov	r9, r2
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     movs	r1, #128
     lsl	r1, r1, #5
     add	r1, r1, r0
@@ -63,7 +63,7 @@
     ble	.L_loop_2
     cmp	r4, #3
     bgt	.L_skip_2
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     movs	r3, #2
     lsl	r0, r4, #6
     movs	r2, #128
@@ -86,7 +86,7 @@
     ble	.L_loop_4
 .L_skip_2:
     movs	r4, #4
-    ldr	r7, =0x0200A2A0
+    ldr	r7, =CardListScreen
     movs	r0, #128
     lsl	r0, r0, #5
     add	r6, r7, r0
@@ -143,7 +143,7 @@
     add	r4, r3, #0
     cmp	r4, #19
     ble	.L_loop_7
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #242
     lsl	r2, r2, #1
     add	r1, r0, r2

@@ -97,7 +97,7 @@
     ldr	r0, =0x00002B08
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r2, =0x02022278
+    ldr	r2, =UnkRam_02022278
     add	r1, r1, r2
     ldr	r1, [r1, #0]
     cmp	r1, r7
@@ -120,7 +120,7 @@
     beq	.L_skip_4
     cmp	r6, #1
     beq	.L_skip_9
-    ldr	r1, =0x094684C4
+    ldr	r1, =str_there_are_several_face_up_attack_positio
     mov	r0, sp
     add	r2, r7, #0
     bl	F_080E1FF0

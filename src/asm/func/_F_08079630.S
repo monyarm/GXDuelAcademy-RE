@@ -239,7 +239,7 @@
     and	r0, r7
     cmp	r0, #0
     beq	.L_skip_24
-    ldr	r0, =0x020204A4
+    ldr	r0, =UnkRam_020204A4
     add	r1, r6, #0
     bl	F_08031540
     cmp	r0, #0
@@ -253,7 +253,7 @@
     and	r0, r7
     cmp	r0, #0
     beq	.L_skip_25
-    ldr	r2, =0x0202048C
+    ldr	r2, =UnkRam_0202048C
     movs	r0, #0
     add	r1, r6, #0
     bl	F_0803123C
@@ -389,7 +389,7 @@
     lsl	r4, r4, #1
     add	r0, r4, #0
     orr	r5, r0
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     ldr	r0, [r0, #0]
     movs	r1, #255
     lsl	r1, r1, #13
@@ -440,7 +440,7 @@
     and	r0, r7
     cmp	r0, #0
     beq	.L_skip_35
-    ldr	r0, =0x020204A4
+    ldr	r0, =UnkRam_020204A4
     add	r1, r6, #0
     bl	F_08031540
     cmp	r0, #0
@@ -454,7 +454,7 @@
     and	r0, r7
     cmp	r0, #0
     beq	.L_skip_34
-    ldr	r2, =0x0202048C
+    ldr	r2, =UnkRam_0202048C
     movs	r0, #0
     add	r1, r6, #0
     bl	F_0803123C
@@ -522,7 +522,7 @@
     and	r0, r7
     cmp	r0, #0
     beq	.L_skip_38
-    ldr	r0, =0x020204A4
+    ldr	r0, =UnkRam_020204A4
     add	r1, r6, #0
     bl	F_08031540
     cmp	r0, #0

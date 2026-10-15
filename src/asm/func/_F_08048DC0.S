@@ -103,7 +103,7 @@
     lsr	r0, r0, #16
     b	.L_return
 .L_case_3:
-    ldr	r0, =0x09468F20
+    ldr	r0, =str_select_opponent_s_monster_to_destroy
     bl	AskQuestion
 .L_loop:
     movs	r0, #111
@@ -146,7 +146,7 @@
 .L_case:
     bl	CleanupCardActions
     movs	r4, #0
-    ldr	r6, =0x02027860
+    ldr	r6, =TargetSelect
 .L_loop_2:
     ldrb	r0, [r5, #0]
     lsl	r2, r0, #31

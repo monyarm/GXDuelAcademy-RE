@@ -7,7 +7,7 @@ RoomScreenStateMachine:
     add	r7, r0, #0
     movs	r0, #0
     mov	r8, r0
-    ldr	r2, =0x03001820
+    ldr	r2, =RoomState
     movs	r3, #170
     lsl	r3, r3, #1
     add	r1, r2, r3
@@ -17,9 +17,9 @@ RoomScreenStateMachine:
     add	r5, r2, #0
     cmp	r0, #0
     bne	.L_skip
-    ldr	r6, =0x0203B0C0
-    ldr	r1, =0x03002EF0
-    ldr	r2, =0x0203B610
+    ldr	r6, =UnkRam_0203B0C0
+    ldr	r1, =UnkRam_03002EF0
+    ldr	r2, =UnkRam_0203B610
     movs	r4, #0
     movs	r3, #7
     add	r0, r5, #0
@@ -30,7 +30,7 @@ RoomScreenStateMachine:
     sub	r3, #1
     cmp	r3, #0
     bge	.L_loop
-    ldr	r5, =0x03001820
+    ldr	r5, =RoomState
     movs	r4, #0
     strh	r4, [r5, #18]
     add	r0, r6, #0
@@ -58,7 +58,7 @@ RoomScreenStateMachine:
     orr	r0, r2
     strb	r0, [r1, #0]
 .L_skip:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #238
     lsl	r3, r3, #1
     add	r0, r0, r3
@@ -80,7 +80,7 @@ RoomScreenStateMachine:
 .L_skip_3:
     ldrh	r2, [r7, #4]
 .L_skip_4:
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     ldrh	r1, [r0, #16]
     add	r5, r0, #0
     cmp	r1, #4
@@ -120,7 +120,7 @@ RoomScreenStateMachine:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r2, r1
@@ -148,7 +148,7 @@ RoomScreenStateMachine:
     bl	RoomMenuTransitionUpdate
     cmp	r0, #1
     bne	.L_skip_6
-    ldr	r4, =0x03001820
+    ldr	r4, =RoomState
     movs	r0, #168
     lsl	r0, r0, #1
     add	r1, r4, r0
@@ -172,7 +172,7 @@ RoomScreenStateMachine:
     movs	r1, #0
     mov	r8, r1
 .L_skip_7:
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     ldrh	r0, [r1, #16]
     add	r0, #1
     strh	r0, [r1, #16]
@@ -183,7 +183,7 @@ RoomScreenStateMachine:
     beq	.L_skip_8
     add	r0, r2, #0
     bl	F_0809FEE8
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     str	r0, [r1, #12]
     movs	r2, #170
     lsl	r2, r2, #1
@@ -203,7 +203,7 @@ RoomScreenStateMachine:
     pop	{r1}
     bx	r1
     .ltorg
-    ldr	r3, =0x03001820
+    ldr	r3, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r2, r3, r0

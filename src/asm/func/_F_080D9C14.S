@@ -1,7 +1,7 @@
 .file "_F_080D9C14.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     add	r1, r4, #0
     add	r1, #119
     movs	r0, #32
@@ -44,7 +44,7 @@
     .word .L_case_3
     .word .L_case_3
 .L_case_3:
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     ldr	r0, [r0, #112]
     lsl	r0, r0, #15
     lsr	r0, r0, #28
@@ -53,11 +53,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r5, =0x0203B540
+    ldr	r5, =ShopState
     b	.L_skip_3
     .ltorg
 .L_case_5:
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     add	r0, r4, #0
     add	r0, #118
     ldrh	r0, [r0, #0]
@@ -75,7 +75,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
-    ldr	r5, =0x0203B540
+    ldr	r5, =ShopState
     add	r0, r5, #0
     add	r0, #226
     ldrb	r0, [r0, #0]
@@ -121,7 +121,7 @@
     b	.L_case_2
     .ltorg
 .L_case_6:
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     add	r5, r4, #0
     add	r5, #112
     ldrb	r1, [r5, #0]

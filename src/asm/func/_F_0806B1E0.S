@@ -20,7 +20,7 @@
     beq	.L_skip_5
     b	.L_skip_4
 .L_skip_3:
-    ldr	r1, =0x09468286
+    ldr	r1, =str_select_card_in_the_list_and_remove_6_d_7
     ldr	r2, =0x00005644
     add	r0, r4, r2
     ldrh	r2, [r0, #0]
@@ -73,7 +73,7 @@
     ldr	r1, =0x00005644
     add	r0, r5, r1
     ldrh	r1, [r0, #0]
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r2, r4, #0
     movs	r3, #9
@@ -108,13 +108,13 @@
     .ltorg
 .L_skip_5:
     movs	r5, #0
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22
     cmp	r5, r0
     bge	.L_skip_9
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     add	r4, r0, #0
     add	r4, #36
 .L_loop_2:
@@ -126,7 +126,7 @@
     bl	F_08019718
     add	r4, #4
     add	r5, #1
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22

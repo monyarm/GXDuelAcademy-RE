@@ -25,7 +25,7 @@
     add	r1, r6, #0
     cmp	r1, #1
     ble	.L_loop_2
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     movs	r0, #145
     lsl	r0, r0, #4
     add	r1, r1, r0

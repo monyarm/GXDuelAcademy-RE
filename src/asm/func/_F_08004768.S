@@ -22,7 +22,7 @@
     mov	pc, r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool:
-    .word 0x03000040
+    .word SysState
 .L_pool_2:
     .word .L_jumptable
 .L_jumptable:
@@ -195,7 +195,7 @@ F_080048A8:
 .L_pool_5:
     .word 0x00005634
 .L_pool_6:
-    .word 0x03000040
+    .word SysState
 .L_pool_7:
     .word 0x0000020A
 .L_skip_12:
@@ -239,7 +239,7 @@ F_080048A8:
     b	.L_return_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_8:
-    .word 0x02019F00
+    .word DuelState
 .L_pool_9:
     .word 0x00005634
 .L_pool_10:

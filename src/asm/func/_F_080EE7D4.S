@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     movs	r6, #0
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x000001F3
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
@@ -37,12 +37,12 @@
     .word .L_case_8
 .L_case:
     bl	F_080ED064
-    ldr	r1, =0x03002F10
+    ldr	r1, =UnkRam_03002F10
     movs	r0, #60
     strh	r0, [r1, #32]
     movs	r0, #19
     bl	F_080E6D88
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x000001F3
     add	r2, r2, r1
     mov	ip, r2
@@ -54,7 +54,7 @@
     b	.L_skip_3
     .ltorg
 .L_case_2:
-    ldr	r0, =0x03002F10
+    ldr	r0, =UnkRam_03002F10
     ldrh	r1, [r0, #32]
     sub	r1, #1
     strh	r1, [r0, #32]
@@ -70,13 +70,13 @@
     movs	r0, #1
     bl	F_080ED0EC
 .L_skip_5:
-    ldr	r0, =0x03002F10
+    ldr	r0, =UnkRam_03002F10
     movs	r1, #32
     ldrsh	r0, [r0, r1]
     cmp	r0, #0
     bgt	.L_skip_2
     bl	F_080ED120
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x000001F3
     add	r2, r2, r1
     mov	ip, r2
@@ -97,14 +97,14 @@
     bl	F_080ED244
     cmp	r0, #1
     bne	.L_skip_2
-    ldr	r1, =0x03002F10
+    ldr	r1, =UnkRam_03002F10
     movs	r0, #60
     strh	r0, [r1, #32]
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r1, =0x03002F10
+    ldr	r1, =UnkRam_03002F10
     ldrh	r0, [r1, #32]
     sub	r0, #1
     strh	r0, [r1, #32]
@@ -122,7 +122,7 @@
 .L_case_7:
     bl	F_080ED358
 .L_skip_6:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r0, =0x000001F3
     add	r0, r0, r1
     mov	ip, r0

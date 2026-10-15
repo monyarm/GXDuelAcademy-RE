@@ -110,7 +110,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x094680FE
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_2
     bl	AskQuestion
     movs	r0, #127
     b	.L_skip_10
@@ -153,7 +153,7 @@
     ldrb	r1, [r7, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldr	r1, [r4, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -265,7 +265,7 @@
     ble	.L_loop
     cmp	r7, #0
     ble	.L_skip_19
-    ldr	r1, =0x09468286
+    ldr	r1, =str_select_card_in_the_list_and_remove_6_d_7
     mov	r0, sp
     movs	r2, #1
     bl	F_080E1FF0
@@ -328,7 +328,7 @@
     add	r5, #1
     cmp	r5, #9
     ble	.L_loop_2
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #1
     add	r2, r4, #0
@@ -359,13 +359,13 @@
     .ltorg
 .L_skip_14:
     movs	r5, #0
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22
     cmp	r5, r0
     bge	.L_skip_15
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
 .L_loop_3:
     ldr	r1, [r4, #36]
     lsl	r1, r1, #13
@@ -375,7 +375,7 @@
     bl	DrawDialogueNumber
     add	r4, #4
     add	r5, #1
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22

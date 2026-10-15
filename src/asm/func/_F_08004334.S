@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     sub	sp, #16
     str	r0, [sp, #0]
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r3, #232
     lsl	r3, r3, #1
     add	r0, r2, r3

@@ -46,7 +46,7 @@ DuelistAnnouncingMove:
     lsr	r1, r1, #8
     orr	r1, r2
     lsr	r1, r1, #16
-    ldr	r3, =0x0201A33B
+    ldr	r3, =DuelState + 0x43B
     lsl	r2, r3, #16
     lsr	r2, r2, #16
     lsr	r3, r3, #16

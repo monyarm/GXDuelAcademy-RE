@@ -56,7 +56,7 @@
     ldr	r1, [r4, #0]
     movs	r2, #128
     bl	F_080E1CBC
-    ldr	r5, =0x06004000
+    ldr	r5, =VRAM + 0x4000
     add	r5, r9
     ldr	r1, [r4, #0]
     add	r1, #128

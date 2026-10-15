@@ -5,7 +5,7 @@
     add	r5, r1, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #16
-    ldr	r6, =0x0202B0C0
+    ldr	r6, =ScreenWork
     add	r0, r6, #0
     movs	r1, #28
     bl	FastClearMemory

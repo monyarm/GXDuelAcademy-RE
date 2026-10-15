@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     sub	sp, #4
     add	r5, r0, #0
-    ldr	r0, =0x0203B4C0
+    ldr	r0, =UnkRam_0203B4C0
     ldr	r2, =island_map_banks
     lsl	r1, r5, #2
     add	r1, r1, r2
@@ -11,7 +11,7 @@
     add	r1, r2, #4
     ldr	r2, [r2, #0]
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x03001930
+    ldr	r0, =MapScreen
     ldrh	r0, [r0, #8]
     lsl	r0, r0, #16
     asr	r6, r0, #19

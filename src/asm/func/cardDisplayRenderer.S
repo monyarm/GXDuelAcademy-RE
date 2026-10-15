@@ -3,7 +3,7 @@
 CardDisplayRenderer:
     push	{lr}
     add	r2, r0, #0
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r0, =0x0000E189
     add	r1, r1, r0
     movs	r0, #120

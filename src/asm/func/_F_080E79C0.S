@@ -7,7 +7,7 @@
     movs	r0, #32
     movs	r1, #8
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r2, #8]
@@ -19,12 +19,12 @@
     ldr	r0, =font_desc_glyphs
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r3, =0x097D7A18
+    ldr	r3, =str_eventid
     movs	r0, #0
     movs	r1, #1
     movs	r2, #5
     bl	F_080E03B8
-    ldr	r6, =0x097F4738
+    ldr	r6, =debug_story_duels
     mov	r0, r8
     lsl	r4, r0, #7
     add	r4, r8
@@ -35,12 +35,12 @@
     movs	r1, #1
     movs	r2, #7
     bl	F_080E08DC
-    ldr	r3, =0x097D7A24
+    ldr	r3, =str_v_s_who
     movs	r0, #0
     movs	r1, #16
     movs	r2, #4
     bl	F_080E03B8
-    ldr	r5, =0x097F468C
+    ldr	r5, =debug_duelists_table
     mov	r0, r8
     bl	F_080E75A8
     lsl	r0, r0, #2
@@ -57,7 +57,7 @@
     movs	r2, #7
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r0, =0x06005C00
+    ldr	r0, =VRAM + 0x5C00
     movs	r1, #9
     bl	F_080E0A84
     pop	{r3}

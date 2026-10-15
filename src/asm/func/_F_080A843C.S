@@ -11,9 +11,9 @@
     movs	r6, #1
     ldr	r1, =D_097EDB44
     mov	sl, r1
-    ldr	r2, =0x0947EBAE
+    ldr	r2, =pack_bitmap_table - 0x2
     mov	r9, r2
-    ldr	r1, =0x0202B0C4
+    ldr	r1, =ScreenWork + 0x4
     add	r0, r0, r1
     mov	r8, r0
 .L_loop:

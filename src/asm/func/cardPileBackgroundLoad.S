@@ -21,7 +21,7 @@ CardPileBackgroundLoad:
     lsr	r0, r0, #16
     str	r0, [sp, #12]
     lsr	r1, r1, #15
-    ldr	r0, =0x04000008
+    ldr	r0, =REG_BG0CNT
     add	r1, r1, r0
     ldrh	r0, [r1, #0]
     movs	r2, #12

@@ -4,7 +4,7 @@
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     lsl	r0, r4, #2
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     add	r0, r0, r1
     ldr	r3, =PlayerDuelData
     ldr	r2, [r0, #0]
@@ -22,7 +22,7 @@
     add	r0, r0, r3
     add	r0, #59
     ldrb	r2, [r0, #0]
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldrh	r3, [r1, #8]
     lsl	r0, r3, #20
     lsr	r0, r0, #20
@@ -46,7 +46,7 @@
 .L_skip_2:
     lsl	r0, r0, #16
     lsr	r2, r0, #16
-    ldr	r4, =0x0200AF2C
+    ldr	r4, =CardListScreen + 0xC8C
     ldr	r1, =0x0000D2DD
     add	r0, r1, #0
     strh	r0, [r4, #0]
@@ -70,7 +70,7 @@
     movs	r3, #0
     bl	F_080AD3F4
 .L_skip_4:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #242
     lsl	r2, r2, #1
     add	r1, r0, r2

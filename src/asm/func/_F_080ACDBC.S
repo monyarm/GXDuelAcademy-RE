@@ -8,7 +8,7 @@
     movs	r0, #1
     b	.L_return
 .L_skip:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001902
     add	r6, r0, r1
     ldrb	r4, [r6, #0]
@@ -26,7 +26,7 @@
     lsr	r0, r0, #28
     cmp	r0, r5
     beq	.L_skip_4
-    ldr	r1, =0x0203B520
+    ldr	r1, =UnkRam_0203B520
     movs	r0, #1
     ldrb	r4, [r1, #0]
     orr	r0, r4
@@ -52,7 +52,7 @@
     .ltorg
 .L_skip_3:
     bl	F_080AC288
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -70,7 +70,7 @@
     bl	F_080AB268
 .L_skip_6:
     bl	F_080ABE58
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r2, =0x00001808
     add	r1, r1, r2
     movs	r0, #32
@@ -85,13 +85,13 @@
 .L_skip_7:
     bl	F_080B31B4
 .L_skip_8:
-    ldr	r1, =0x0203B520
+    ldr	r1, =UnkRam_0203B520
     movs	r0, #2
     neg	r0, r0
     ldrb	r4, [r1, #0]
     and	r0, r4
     strb	r0, [r1, #0]
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001902
     add	r0, r0, r1
     movs	r1, #0

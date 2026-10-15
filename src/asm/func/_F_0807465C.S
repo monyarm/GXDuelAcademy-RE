@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #8
-    ldr	r4, =0x02019EF0
+    ldr	r4, =UnkRam_02019EF0
     ldrb	r0, [r4, #2]
     cmp	r0, #1
     beq	.L_skip
@@ -29,7 +29,7 @@
     add	r0, #1
     strb	r0, [r4, #2]
 .L_skip:
-    ldr	r5, =0x02019EF0
+    ldr	r5, =UnkRam_02019EF0
     ldr	r1, =PlayerDuelData
     ldr	r2, =0x00002B23
     add	r0, r1, r2
@@ -416,7 +416,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
-    ldr	r0, =0x02019EF0
+    ldr	r0, =UnkRam_02019EF0
     ldrb	r1, [r0, #3]
     add	r1, #1
     strb	r1, [r0, #3]
@@ -427,7 +427,7 @@
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
     movs	r0, #63
-    ldr	r2, =0x02024D74
+    ldr	r2, =UnkRam_02024D74
     ldrb	r2, [r2, #0]
     and	r0, r2
     lsl	r0, r0, #1
@@ -437,7 +437,7 @@
     bcs	.L_skip_8
     b	.L_skip_7
 .L_skip_8:
-    ldr	r4, =0x02019EF0
+    ldr	r4, =UnkRam_02019EF0
     b	.L_skip_38
     .ltorg
 .L_skip_6:
@@ -468,7 +468,7 @@
     lsl	r0, r0, #2
     cmp	r1, r0
     bne	.L_skip_12
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r5, #130
     lsl	r5, r5, #2
     add	r0, r0, r5

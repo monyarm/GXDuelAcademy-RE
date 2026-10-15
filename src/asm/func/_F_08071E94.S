@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r4, =0x02019EF0
+    ldr	r4, =UnkRam_02019EF0
     ldrb	r0, [r4, #1]
     cmp	r0, #1
     bne	.L_skip
@@ -59,7 +59,7 @@
     lsl	r0, r1, #26
     cmp	r0, #0
     bge	.L_skip_9
-    ldr	r0, =0x0201A550
+    ldr	r0, =UnkRam_0201A550
     ldrh	r0, [r0, #2]
     cmp	r0, r6
     bge	.L_skip_8
@@ -133,7 +133,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x0201A550
+    ldr	r0, =UnkRam_0201A550
     ldrh	r0, [r0, #2]
     cmp	r0, r6
     bgt	.L_skip_11
@@ -194,7 +194,7 @@
     cmp	r7, #4
     ble	.L_loop_2
 .L_skip_20:
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     ldrb	r0, [r1, #1]
     add	r0, #1
     strb	r0, [r1, #1]
@@ -253,7 +253,7 @@
     bl	DrawDialogueNumber
     movs	r0, #6
     bl	F_080086EC
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #130
     lsl	r1, r1, #2
     add	r0, r0, r1

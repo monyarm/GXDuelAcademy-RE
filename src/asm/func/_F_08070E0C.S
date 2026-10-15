@@ -45,7 +45,7 @@
 .L_skip:
     cmp	r6, #0
     bne	.L_skip_7
-    ldr	r0, =0x09468358
+    ldr	r0, =str_select_card_in_the_list_to_remove_from_t
     bl	AskQuestion
 .L_skip_7:
     ldr	r2, =PlayerDuelData
@@ -87,7 +87,7 @@
     movs	r2, #0
     bl	F_0805AEB0
     add	r1, r0, #0
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r2, r4, #0
     movs	r3, #3
@@ -130,13 +130,13 @@
 .L_skip_4:
     bl	CleanupCardActions
     movs	r5, #0
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22
     cmp	r5, r0
     bge	.L_skip_9
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     add	r7, r4, #0
 .L_loop:
     ldr	r0, [r4, #36]
@@ -149,7 +149,7 @@
     bl	SendCardToGraveyard
     add	r4, #4
     add	r5, #1
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22
@@ -162,11 +162,11 @@
     beq	.L_skip_10
     ldr	r3, =0x0000803D
 .L_skip_10:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r2, r0, #21
     lsr	r2, r2, #22

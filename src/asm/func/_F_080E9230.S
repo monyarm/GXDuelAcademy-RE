@@ -19,7 +19,7 @@
     ldr	r0, =0x0000F0FF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r0, [r1, #2]
     cmp	r0, #0
     beq	.L_skip_2
@@ -32,7 +32,7 @@
     ldrh	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #249
     lsl	r1, r1, #1
     add	r2, r0, r1

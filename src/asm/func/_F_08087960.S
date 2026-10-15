@@ -1,7 +1,7 @@
 .file "_F_08087960.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r4, =0x0200BBB0
+    ldr	r4, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r4, r1
     ldr	r1, [r0, #0]
@@ -19,7 +19,7 @@
     bl	F_080AA4F4
     lsl	r0, r0, #16
     lsr	r5, r0, #16
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r3, =0x00001804
     add	r0, r2, r3
     ldr	r1, [r0, #0]
@@ -39,7 +39,7 @@
     add	r2, r2, r1
     ldr	r0, =0x0000407C
     str	r0, [r2, #0]
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #8]
     lsl	r0, r0, #20
     lsr	r0, r0, #20
@@ -65,7 +65,7 @@
     .word .L_case_6
     .word .L_case_6
 .L_case:
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r3, =0x0000181C
     add	r2, r2, r3
     ldr	r0, [r2, #0]
@@ -112,7 +112,7 @@
     add	r4, r3, r0
     .hword 0x0000
 .L_case_6:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r2, =0x0000181C
     add	r3, r0, r2
     ldr	r2, [r3, #0]
@@ -120,7 +120,7 @@
     neg	r0, r0
     and	r2, r0
     str	r2, [r3, #0]
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldr	r1, [r0, #0]
     lsl	r1, r1, #11
     ldrh	r0, [r0, #0]
@@ -136,7 +136,7 @@
     b	.L_case_3
     .ltorg
 .L_case_2:
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldr	r1, [r0, #0]
     lsl	r1, r1, #11
     ldrh	r0, [r0, #0]
@@ -161,14 +161,14 @@
     strb	r0, [r1, #0]
     b	.L_skip_5
 .L_case_4:
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldr	r0, =0x000007FE
     ldrh	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     bne	.L_case_3
 .L_skip_4:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r3, =0x0000181C
     add	r0, r0, r3
     ldr	r1, [r0, #0]
@@ -177,11 +177,11 @@
     and	r1, r2
     str	r1, [r0, #0]
 .L_case_3:
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldr	r0, =0x00000FFF
     ldrh	r2, [r1, #8]
     and	r0, r2
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     cmp	r0, #5
     beq	.L_skip_6
     ldr	r0, [r1, #0]
@@ -242,7 +242,7 @@
     ble	.L_loop_2
 .L_skip_5:
     bl	F_080878CC
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     movs	r2, #193
     lsl	r2, r2, #5
     add	r0, r0, r2

@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     add	r2, r0, #0
     ldr	r6, =D_097DFF00
-    ldr	r4, =0x02020C20
+    ldr	r4, =UnkRam_02020C20
     ldrb	r1, [r4, #10]
     lsl	r0, r1, #2
     add	r0, r0, r6
@@ -54,7 +54,7 @@
     ldr	r1, =0xFFFC03FF
     and	r0, r1
     str	r0, [r2, #0]
-    ldr	r2, =0x02019EE0
+    ldr	r2, =UnkRam_02019EE0
     ldr	r0, =0xFFFFFE01
     ldrh	r1, [r2, #0]
     and	r0, r1

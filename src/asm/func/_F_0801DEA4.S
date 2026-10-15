@@ -4,7 +4,7 @@
     mov	r7, r8
     push	{r7}
     ldr	r4, =PlayerDuelData
-    ldr	r5, =0x020214E0
+    ldr	r5, =UnkRam_020214E0
     movs	r0, #128
     lsl	r0, r0, #8
     mov	ip, r0

@@ -5,7 +5,7 @@ RoomCleanupForMenu:
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     movs	r6, #0
-    ldr	r0, =0x03002EF0
+    ldr	r0, =UnkRam_03002EF0
     movs	r1, #228
     lsl	r1, r1, #1
     add	r5, r0, r1
@@ -39,7 +39,7 @@ RoomCleanupForMenu:
     add	r6, #1
     cmp	r6, #1
     bls	.L_loop
-    ldr	r4, =0x03001820
+    ldr	r4, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r2, r4, r0
@@ -50,7 +50,7 @@ RoomCleanupForMenu:
     orr	r0, r1
     strb	r0, [r2, #0]
     bl	BgResetOffsets
-    ldr	r1, =0x030030D0
+    ldr	r1, =UnkRam_030030D0
     movs	r2, #210
     lsl	r2, r2, #1
     add	r1, r1, r2

@@ -6,7 +6,7 @@
     push	{r6, r7}
     ldr	r4, =0xFFFFFCFC
     add	sp, r4
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     movs	r6, #0
     movs	r5, #0
     ldr	r2, =0x000070BE
@@ -91,7 +91,7 @@
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23
     lsr	r5, r0, #24
-    ldr	r1, =0x02020630
+    ldr	r1, =UnkRam_02020630
     ldr	r2, =0x00000351
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
@@ -129,10 +129,10 @@
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     beq	.L_skip_3
-    ldr	r0, =0x097D6F00
+    ldr	r0, =str_duel_visual_list_d_list_selcard_c
     movs	r1, #171
     lsl	r1, r1, #1
-    ldr	r2, =0x097D6F24
+    ldr	r2, =str_item_15 - 0x4
     movs	r3, #1
     bl	DebugPrint
 .L_skip_3:
@@ -214,10 +214,10 @@
     lsr	r7, r0, #16
     b	.L_skip_14
 .L_skip_12:
-    ldr	r0, =0x097D6F00
+    ldr	r0, =str_duel_visual_list_d_list_selcard_c
     movs	r1, #182
     lsl	r1, r1, #1
-    ldr	r2, =0x097D6F24
+    ldr	r2, =str_item_15 - 0x4
     movs	r3, #1
     bl	DebugPrint
 .L_skip_14:
@@ -277,7 +277,7 @@
     cmp	r4, r0
     blt	.L_skip_22
 .L_skip_19:
-    ldr	r4, =0x09468E30
+    ldr	r4, =str_incorrect_fusion_material_for_5_s_7_sele
     ldr	r0, =EffectContext
     ldr	r1, =0x00000808
     add	r0, r0, r1
@@ -306,7 +306,7 @@
     b	.L_skip_22
     .ltorg
 .L_skip_17:
-    ldr	r4, =0x0946ABEE
+    ldr	r4, =str_you_did_not_correctly_pay_the_activation
     lsr	r0, r1, #17
     bl	GetCardNameFromOrdId
     add	r2, r0, #0
@@ -337,8 +337,8 @@
     add	r2, r4, #0
     bl	ReplaceStringInTemplate2
 .L_skip_22:
-    ldr	r0, =0x0203B4F0
-    ldr	r1, =0x0202B0C0
+    ldr	r0, =UnkRam_0203B4F0
+    ldr	r1, =ScreenWork
     movs	r2, #144
     lsl	r2, r2, #1
     movs	r3, #0
@@ -349,7 +349,7 @@
     movs	r1, #0
     add	r2, sp, #4
     bl	F_080046C4
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r2, =0x000018EE
     add	r1, r1, r2
     movs	r0, #1

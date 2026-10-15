@@ -123,8 +123,8 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r1, =0x0946A0BE
-    ldr	r2, =0x097D7B9C
+    ldr	r1, =str_select_6_d_7_5_s_7_monsters_to_remove_fr
+    ldr	r2, =type_ptr_table_main + 0x64
     ldrb	r5, [r5, #2]
     lsl	r0, r5, #2
     add	r0, r0, r2
@@ -143,8 +143,8 @@
     ldrb	r0, [r5, #3]
     cmp	r3, r0
     bne	.L_skip_15
-    ldr	r1, =0x0946A0BE
-    ldr	r2, =0x097D7B9C
+    ldr	r1, =str_select_6_d_7_5_s_7_monsters_to_remove_fr
+    ldr	r2, =type_ptr_table_main + 0x64
     lsl	r0, r3, #2
     add	r0, r0, r2
     ldr	r2, [r0, #0]
@@ -157,8 +157,8 @@
     b	.L_skip_14
     .ltorg
 .L_skip_15:
-    ldr	r1, =0x0946A076
-    ldr	r4, =0x097D7B9C
+    ldr	r1, =str_select_5_s_7_monster_and_5_s_7_monster_t
+    ldr	r4, =type_ptr_table_main + 0x64
     ldrb	r2, [r5, #2]
     lsl	r0, r2, #2
     add	r0, r0, r4
@@ -269,7 +269,7 @@
     lsl	r0, r6, #3
     add	r0, r0, r1
     ldrb	r1, [r0, #4]
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r2, r4, #0
     movs	r3, #1
@@ -324,7 +324,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     ldr	r0, [r5, #36]
     lsl	r0, r0, #13
     lsr	r0, r0, #24
@@ -352,7 +352,7 @@
     ldrb	r1, [r4, #3]
     cmp	r0, r1
     bne	.L_skip_25
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     ldr	r0, [r5, #36]
     lsl	r0, r0, #13
     lsr	r0, r0, #24
@@ -403,7 +403,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     ldr	r0, [r5, #36]
     lsl	r0, r0, #13
     lsr	r0, r0, #24
@@ -450,7 +450,7 @@
     b	.L_skip_28
     .ltorg
 .L_skip_29:
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     ldr	r0, [r5, #36]
     lsl	r0, r0, #13
     lsr	r0, r0, #24
@@ -499,7 +499,7 @@
     .ltorg
 .L_skip_22:
     add	r5, sp, #512
-    ldr	r4, =0x0946902A
+    ldr	r4, =str_that_monster_is_not_required_to_special
     add	r0, r7, #0
     bl	GetCardNameFromOrdId
     add	r2, r0, #0

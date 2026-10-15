@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     sub	sp, #4
-    ldr	r7, =0x0200BBB0
+    ldr	r7, =CardListData
     ldr	r1, =0x0000E18A
     add	r0, r7, r1
     ldrb	r0, [r0, #0]
@@ -36,7 +36,7 @@
     add	r6, r2, #1
     cmp	r4, r0
     bge	.L_skip_2
-    ldr	r2, =0x02019D3A
+    ldr	r2, =CardListData + 0xE18A
 .L_loop:
     ldrb	r3, [r2, #0]
     lsl	r0, r3, #25
@@ -61,7 +61,7 @@
     ldrh	r0, [r0, #0]
     cmp	r2, r0
     blt	.L_loop_2
-    ldr	r7, =0x02012C74
+    ldr	r7, =CardListData + 0x70C4
     movs	r0, #1
     movs	r1, #0
     movs	r2, #0
@@ -89,7 +89,7 @@
     add	r6, r2, #1
     cmp	r4, r0
     bge	.L_skip_4
-    ldr	r2, =0x02019D3A
+    ldr	r2, =CardListData + 0xE18A
 .L_loop_3:
     ldrb	r3, [r2, #0]
     lsl	r0, r3, #25

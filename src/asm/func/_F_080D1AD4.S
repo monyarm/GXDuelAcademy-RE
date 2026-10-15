@@ -40,7 +40,7 @@
     add	r4, r4, r7
     add	r0, r4, #1
     lsl	r0, r0, #5
-    ldr	r5, =0x05000200
+    ldr	r5, =OBJ_PLTT
     add	r0, r0, r5
     lsl	r1, r1, #5
     ldr	r2, =ui_card_info_frame_small_pal_normal
@@ -53,15 +53,15 @@
     lsl	r0, r4, #5
     add	r0, r0, r5
     lsl	r1, r6, #6
-    ldr	r2, =0x08F61184
+    ldr	r2, =card_thumb_palettes
     add	r1, r1, r2
     movs	r2, #64
     bl	LoadDataInWordChuncks
     lsl	r0, r7, #12
-    ldr	r1, =0x06012000
+    ldr	r1, =OBJ_VRAM + 0x2000
     add	r2, r0, r1
     lsl	r1, r6, #10
-    ldr	r0, =0x08F73DC4
+    ldr	r0, =card_thumb_bitmaps
     add	r1, r1, r0
     movs	r5, #0
     lsl	r0, r4, #12

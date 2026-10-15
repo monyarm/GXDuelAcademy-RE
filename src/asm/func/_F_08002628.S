@@ -1,7 +1,7 @@
 .file "_F_08002628.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x0200A240
+    ldr	r0, =UnkRam_0200A240
     movs	r1, #44
     bl	FastClearMemory
     pop	{r0}

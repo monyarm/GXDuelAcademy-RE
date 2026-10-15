@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     movs	r0, #2
     mov	ip, r0
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r1, =0x0000E189
     add	r0, r2, r1
     movs	r1, #120
@@ -29,7 +29,7 @@
     cmp	r0, r1
     bne	.L_skip_2
     movs	r3, #0
-    ldr	r0, =0x0200B2A0
+    ldr	r0, =CardListScreen + 0x1000
     mov	r8, r0
     movs	r1, #9
     mov	r9, r1
@@ -87,7 +87,7 @@
     .ltorg
 .L_skip_2:
     movs	r3, #0
-    ldr	r0, =0x0200B2A0
+    ldr	r0, =CardListScreen + 0x1000
     mov	r9, r0
     mov	r8, r9
     ldr	r1, =0x00000404

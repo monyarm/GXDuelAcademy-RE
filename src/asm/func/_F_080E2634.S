@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     add	r4, r0, #0
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #248
     lsl	r0, r0, #1
     add	r5, r1, r0
@@ -41,7 +41,7 @@
     movs	r0, #1
     b	.L_return
 .L_skip_3:
-    ldr	r1, =0x04000054
+    ldr	r1, =REG_BLDY
     lsl	r0, r2, #26
     lsr	r0, r0, #26
     strh	r0, [r1, #0]

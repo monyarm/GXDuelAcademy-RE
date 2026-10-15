@@ -8,7 +8,7 @@
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     mov	r8, r2
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r1, [r1, #14]
     lsl	r1, r1, #3
     add	r6, r1, #0

@@ -2,11 +2,11 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     movs	r7, #0
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x000018EC
     add	r0, r0, r1
     ldrh	r5, [r0, #0]
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r2, =0x000070C0
     add	r0, r1, r2
     ldr	r0, [r0, #0]
@@ -27,7 +27,7 @@
     bne	.L_skip
     movs	r4, #1
 .L_skip:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -49,7 +49,7 @@
     bl	F_080B4F80
     movs	r7, #1
 .L_skip_2:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -78,7 +78,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_8:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #163
     lsl	r2, r2, #1
     add	r1, r0, r2
@@ -87,13 +87,13 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_return
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x000018EC
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     bl	F_080B50B4
     bl	F_080D4984
-    ldr	r1, =0x0203B630
+    ldr	r1, =UnkRam_0203B630
     ldr	r2, =0x000017A4
     add	r1, r1, r2
     ldr	r0, [r1, #0]

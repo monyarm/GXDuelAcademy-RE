@@ -31,7 +31,7 @@
     mov	r0, r8
     mov	r2, r9
     bl	F_080DEBA4
-    ldr	r0, =0x02006190
+    ldr	r0, =TextState
     ldrb	r0, [r0, #8]
     lsl	r0, r0, #30
     lsr	r0, r0, #31
@@ -57,7 +57,7 @@
     add	r1, r4, #0
     mov	r2, r9
     bl	F_080DEAA4
-    ldr	r0, =0x02006190
+    ldr	r0, =TextState
     ldrb	r0, [r0, #8]
     lsl	r0, r0, #30
     lsr	r0, r0, #31

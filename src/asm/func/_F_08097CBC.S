@@ -55,7 +55,7 @@
     movs	r2, #164
     lsl	r2, r2, #1
     bl	F_080E30D8
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r0, #45
     ldrb	r1, [r0, #0]
     movs	r2, #0
@@ -113,7 +113,7 @@
 .L_skip_2:
     mov	r2, sl
 .L_skip:
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     ldr	r0, [r3, #52]
     cmp	r0, #14
     ble	.L_skip_3

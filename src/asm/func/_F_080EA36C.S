@@ -1,7 +1,7 @@
 .file "_F_080EA36C.S"
 .thumb
     push	{lr}
-    ldr	r1, =0x0202B000
+    ldr	r1, =TimedDuelScreen
     movs	r0, #16
     ldrb	r2, [r1, #25]
     and	r0, r2
@@ -33,7 +33,7 @@
     bl	F_080EA540
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r2, =0x0202B000
+    ldr	r2, =TimedDuelScreen
     movs	r0, #16
     neg	r0, r0
     ldrb	r1, [r2, #23]

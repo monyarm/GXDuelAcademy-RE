@@ -26,7 +26,7 @@
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r0, =0x02019EE0
+    ldr	r0, =UnkRam_02019EE0
     ldrh	r1, [r0, #4]
     ldrh	r2, [r0, #6]
     ldrh	r3, [r0, #8]
@@ -35,7 +35,7 @@
     movs	r0, #28
     movs	r1, #0
     bl	F_08022084
-    ldr	r0, =0x02020C88
+    ldr	r0, =UnkRam_02020C88
     ldrb	r1, [r0, #6]
     movs	r0, #12
     and	r0, r1
@@ -102,7 +102,7 @@
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
-    ldr	r2, =0x02019EE0
+    ldr	r2, =UnkRam_02019EE0
     ldr	r0, =0xFFFFFE01
     ldrh	r1, [r2, #0]
     and	r0, r1
@@ -261,7 +261,7 @@
     ldrh	r2, [r7, #0]
     lsl	r4, r2, #17
     lsr	r4, r4, #24
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r1, =0x0000020A
     add	r6, r0, r1
     ldrh	r0, [r6, #0]
@@ -350,7 +350,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #130
     lsl	r1, r1, #2
     add	r0, r0, r1
@@ -359,12 +359,12 @@
     lsr	r0, r0, #29
     cmp	r0, #5
     bne	.L_skip_15
-    ldr	r0, =0x0947232A
+    ldr	r0, =str_begin_the_practical_exam
     bl	ExamDialogueShow
 .L_skip_15:
     movs	r0, #30
     bl	F_080220D4
-    ldr	r4, =0x02019EE0
+    ldr	r4, =UnkRam_02019EE0
     movs	r2, #1
     ldrb	r0, [r4, #0]
     and	r2, r0
@@ -405,7 +405,7 @@
     lsl	r2, r0, #8
     .ltorg
 .L_skip_18:
-    ldr	r0, =0x02019EF0
+    ldr	r0, =UnkRam_02019EF0
     strb	r2, [r0, #0]
     strb	r2, [r0, #1]
     ldr	r0, =0xFFFFFE01

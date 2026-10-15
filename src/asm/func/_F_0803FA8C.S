@@ -194,7 +194,7 @@
     strh	r2, [r0, #0]
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r2, =0x02020622
+    ldr	r2, =UnkRam_02020622
     add	r1, r1, r2
     strb	r5, [r1, #0]
     movs	r7, #0
@@ -211,7 +211,7 @@
     lsr	r2, r2, #24
     add	r1, r5, #0
     bl	F_08018570
-    ldr	r1, =0x020204C8
+    ldr	r1, =UnkRam_020204C8
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]

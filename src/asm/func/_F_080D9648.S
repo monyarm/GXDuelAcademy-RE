@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
-    ldr	r5, =0x0203B540
+    ldr	r5, =ShopState
     add	r6, r5, #0
     add	r6, #224
     ldrb	r4, [r6, #0]
@@ -21,16 +21,16 @@
     b	.L_skip_4
 .L_skip_3:
     bl	F_080D9908
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     strh	r4, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r0, [r2, #0]
     movs	r1, #2
     orr	r0, r1
     strh	r0, [r2, #0]
     movs	r0, #1
     strh	r0, [r3, #0]
-    ldr	r0, =0x06001800
+    ldr	r0, =VRAM + 0x1800
     movs	r2, #192
     lsl	r2, r2, #1
     movs	r1, #176
@@ -100,21 +100,21 @@
     strb	r0, [r6, #0]
     b	.L_skip_4
 .L_skip_5:
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     movs	r4, #0
     strh	r4, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1
     strh	r0, [r2, #0]
     movs	r0, #1
     strh	r0, [r3, #0]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003F44
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x0400001E
+    ldr	r0, =REG_BG3VOFS
     strh	r4, [r0, #0]
     add	r3, r5, #0
     add	r3, #115

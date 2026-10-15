@@ -67,7 +67,7 @@
     beq	.L_skip_10
     b	.L_skip_11
 .L_skip_10:
-    ldr	r0, =0x09467FB2
+    ldr	r0, =str_there_are_no_cards_in_your_deck_that_you
     bl	AskQuestion
     movs	r0, #100
     b	.L_return
@@ -103,13 +103,13 @@
     movs	r0, #126
     b	.L_return
 .L_skip_12:
-    ldr	r0, =0x0946A89C
+    ldr	r0, =str_will_you_add_1_ritual_monster_card_or_ri
     bl	AskYesOrNoQuestion
     movs	r0, #127
     b	.L_return
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -152,7 +152,7 @@
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -166,7 +166,7 @@
     ldrb	r1, [r7, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

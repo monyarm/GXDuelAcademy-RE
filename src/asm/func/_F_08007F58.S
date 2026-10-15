@@ -187,7 +187,7 @@
     movs	r0, #11
     mul	r0, r1
     add	r4, r4, r0
-    ldr	r0, =0x02027860
+    ldr	r0, =TargetSelect
     add	r4, r4, r0
     strb	r7, [r4, #0]
     b	.L_case_2

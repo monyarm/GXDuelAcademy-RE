@@ -46,7 +46,7 @@
     add	r1, r1, r2
     ldrh	r2, [r1, #0]
     lsl	r0, r2, #1
-    ldr	r2, =0x06000800
+    ldr	r2, =VRAM + 0x800
     add	r2, r2, r0
     mov	r9, r2
     add	r6, #2

@@ -1,7 +1,7 @@
 .file "_F_0800B058.S"
 .thumb
     push	{r4, lr}
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrb	r1, [r0, #14]
     add	r4, r0, #0
     cmp	r1, #1
@@ -25,7 +25,7 @@
     ldrb	r0, [r4, #14]
     add	r0, #1
     strb	r0, [r4, #14]
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]

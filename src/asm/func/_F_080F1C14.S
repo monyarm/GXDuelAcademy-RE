@@ -13,7 +13,7 @@ F_080F1C20:
     add	r0, r0, r3
     lsl	r0, r0, #2
 F_080F1C2A:
-    ldr	r1, =0x03001054
+    ldr	r1, =UnkRam_03001054
 F_080F1C2C:
     add	r2, r0, r1
     ldr	r0, [r2, #0]

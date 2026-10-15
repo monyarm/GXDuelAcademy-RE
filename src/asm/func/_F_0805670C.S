@@ -21,7 +21,7 @@
     ldrb	r1, [r5, #8]
     and	r0, r1
     strb	r0, [r5, #8]
-    ldr	r0, =0x0946A9C8
+    ldr	r0, =str_select_1_monster_on_the_field_to_remove
     bl	AskQuestion
     ldr	r2, [r6, #0]
     lsl	r1, r2, #14
@@ -70,7 +70,7 @@
     movs	r0, #3
     bl	F_080E6D88
 .L_skip_4:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0

@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     bl	F_080CA2F8
-    ldr	r0, =0x02019DB0
+    ldr	r0, =UnkRam_02019DB0
     ldrb	r0, [r0, #0]
     cmp	r0, #4
     bls	.L_skip
@@ -22,7 +22,7 @@
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    ldr	r1, =0x02019DB0
+    ldr	r1, =UnkRam_02019DB0
     ldrb	r0, [r1, #1]
     add	r4, r1, #0
     cmp	r0, #2
@@ -71,7 +71,7 @@
     strb	r0, [r4, #1]
     b	.L_skip_2
 .L_skip_3:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r2, r0
@@ -125,7 +125,7 @@
     and	r0, r2
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     lsl	r0, r0, #23
     lsr	r0, r0, #23
     strh	r0, [r1, #0]
@@ -164,14 +164,14 @@
     and	r1, r2
     orr	r1, r0
     strh	r1, [r3, #0]
-    ldr	r0, =0x0400001A
+    ldr	r0, =REG_BG2VOFS
     lsl	r1, r1, #23
     lsr	r1, r1, #23
     strh	r1, [r0, #0]
     sub	r0, #4
     strh	r1, [r0, #0]
 .L_skip_11:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r5, #164
     lsl	r5, r5, #1
     add	r1, r1, r5
@@ -203,7 +203,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_12:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r6, #164
     lsl	r6, r6, #1
     add	r1, r1, r6
@@ -215,7 +215,7 @@
     bne	.L_skip_14
     b	.L_skip_2
 .L_skip_14:
-    ldr	r4, =0x02019DB0
+    ldr	r4, =UnkRam_02019DB0
     add	r2, r4, #0
     add	r2, #128
     ldr	r0, [r2, #0]
@@ -241,7 +241,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r4, =0x02019DB0
+    ldr	r4, =UnkRam_02019DB0
     add	r3, r4, #0
     add	r3, #128
     ldrh	r2, [r3, #0]
@@ -256,7 +256,7 @@
     and	r1, r2
     orr	r1, r0
     strh	r1, [r3, #0]
-    ldr	r0, =0x0400001A
+    ldr	r0, =REG_BG2VOFS
     lsl	r1, r1, #23
     lsr	r2, r1, #23
     strh	r2, [r0, #0]
@@ -272,7 +272,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r4, =0x02019DB0
+    ldr	r4, =UnkRam_02019DB0
     add	r3, r4, #0
     add	r3, #128
     ldrh	r2, [r3, #0]
@@ -284,7 +284,7 @@
     b	.L_loop
     .ltorg
 .L_case_4:
-    ldr	r5, =0x02019DB0
+    ldr	r5, =UnkRam_02019DB0
     add	r3, r5, #0
     add	r3, #128
     ldr	r2, [r3, #0]
@@ -298,7 +298,7 @@
     and	r4, r2
     orr	r4, r0
     str	r4, [r3, #0]
-    ldr	r0, =0x04000014
+    ldr	r0, =REG_BG1HOFS
     lsl	r2, r4, #14
     lsr	r1, r2, #23
     strh	r1, [r0, #0]
@@ -321,7 +321,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r4, =0x02019DB0
+    ldr	r4, =UnkRam_02019DB0
     add	r2, r4, #0
     add	r2, #128
     ldr	r1, [r2, #0]
@@ -334,7 +334,7 @@
     and	r3, r1
     orr	r3, r0
     str	r3, [r2, #0]
-    ldr	r0, =0x04000014
+    ldr	r0, =REG_BG1HOFS
     lsl	r2, r3, #14
     lsr	r1, r2, #23
     strh	r1, [r0, #0]

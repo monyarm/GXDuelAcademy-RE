@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     add	r1, #44
     movs	r0, #1
     ldrb	r2, [r1, #0]
@@ -13,12 +13,12 @@
     strb	r0, [r1, #0]
     movs	r0, #0
     mov	r8, r0
-    ldr	r1, =0x06010000
+    ldr	r1, =OBJ_VRAM
     mov	sl, r1
     b	.L_skip
     .ltorg
 .L_loop:
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     movs	r0, #2
     ldrb	r2, [r4, #8]
     orr	r0, r2
@@ -113,7 +113,7 @@
     movs	r2, #1
     add	r8, r2
 .L_skip:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -128,7 +128,7 @@
     cmp	r1, #3
     ble	.L_loop
 .L_skip_4:
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     mov	sl, r2
     movs	r5, #2
     ldrb	r0, [r2, #8]
@@ -137,7 +137,7 @@
     movs	r0, #8
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r7, =0x0946CF2A
+    ldr	r7, =str_manual
     add	r0, r7, #0
     bl	F_080DE72C
     lsl	r0, r0, #16
@@ -168,11 +168,11 @@
     movs	r2, #8
     add	r3, r7, #0
     bl	F_080E03B8
-    ldr	r0, =0x06014800
+    ldr	r0, =OBJ_VRAM + 0x4800
     movs	r1, #0
     movs	r2, #1
     bl	F_080B64E8
-    ldr	r0, =0x06014C00
+    ldr	r0, =OBJ_VRAM + 0x4C00
     movs	r1, #1
     movs	r2, #1
     bl	F_080B64E8
@@ -196,11 +196,11 @@
     movs	r2, #8
     add	r3, r7, #0
     bl	F_080E03B8
-    ldr	r0, =0x06014A00
+    ldr	r0, =OBJ_VRAM + 0x4A00
     movs	r1, #0
     movs	r2, #1
     bl	F_080B64E8
-    ldr	r0, =0x06014E00
+    ldr	r0, =OBJ_VRAM + 0x4E00
     movs	r1, #1
     movs	r2, #1
     bl	F_080B64E8
@@ -232,11 +232,11 @@
     movs	r2, #8
     add	r3, r6, #0
     bl	F_080E03B8
-    ldr	r0, =0x06015800
+    ldr	r0, =OBJ_VRAM + 0x5800
     movs	r1, #0
     movs	r2, #1
     bl	F_080B64E8
-    ldr	r0, =0x06015C00
+    ldr	r0, =OBJ_VRAM + 0x5C00
     movs	r1, #1
     movs	r2, #1
     bl	F_080B64E8
@@ -263,11 +263,11 @@
     movs	r2, #8
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r0, =0x06015A00
+    ldr	r0, =OBJ_VRAM + 0x5A00
     movs	r1, #0
     movs	r2, #1
     bl	F_080B64E8
-    ldr	r0, =0x06015E00
+    ldr	r0, =OBJ_VRAM + 0x5E00
     movs	r1, #1
     movs	r2, #1
     bl	F_080B64E8
@@ -278,7 +278,7 @@
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r1, =0x05000210
+    ldr	r1, =OBJ_PLTT + 0x10
     movs	r0, #0
     strh	r0, [r1, #0]
     add	r1, #32

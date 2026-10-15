@@ -19,7 +19,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E189
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -77,7 +77,7 @@
     bl	F_080DD52C
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r2, =0x0000E194
     add	r1, r0, r2
     ldr	r3, =0x0000E196
@@ -91,7 +91,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r1, =0x0000E194
     add	r0, r2, r1
     ldr	r3, =0x0000E196

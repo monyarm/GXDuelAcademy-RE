@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     lsl	r0, r0, #16
     lsr	r6, r0, #16
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     movs	r1, #74
@@ -11,7 +11,7 @@
     neg	r4, r0
     orr	r4, r0
     lsr	r4, r4, #31
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =ui_duel_text_phases_pal_0
     movs	r2, #128
     bl	LoadDataInWordChuncks
@@ -24,14 +24,14 @@
     beq	.L_skip
     movs	r3, #13
 .L_skip:
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     movs	r2, #16
     bl	F_080E3D74
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     ldr	r0, =duel_text_phases_layouts
     add	r0, r5, r0
     ldr	r1, [r0, #0]
-    ldr	r2, =0x0200000A
+    ldr	r2, =UnkRam_0200000A
     add	r0, r4, #0
     movs	r3, #1
     bl	F_080E4618

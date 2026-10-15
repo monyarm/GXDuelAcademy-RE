@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     ldr	r1, =ai_group_handler_ptrs + 12
-    ldr	r4, =0x02019EF0
+    ldr	r4, =UnkRam_02019EF0
     ldrb	r2, [r4, #1]
     lsl	r0, r2, #2
     add	r0, r0, r1

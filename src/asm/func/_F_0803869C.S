@@ -300,7 +300,7 @@
     beq	.L_skip_13
     b	.L_case_2
 .L_skip_13:
-    ldr	r4, =0x09467DD8
+    ldr	r4, =str_will_you_special_summon_5_s_7_to_the_fie
     ldr	r0, =0x0000146E
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -316,7 +316,7 @@
     b	.L_skip_3
     .ltorg
 .L_case_7:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -360,7 +360,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
-    ldr	r4, =0x09467F5E
+    ldr	r4, =str_select_5_s_7_to_offer
     ldr	r0, =0x00000FC9
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -429,7 +429,7 @@
     bl	F_080E6D88
     b	.L_loop_4
 .L_case_5:
-    ldr	r0, =0x094680D0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_3
     bl	AskQuestion
     movs	r0, #96
     b	.L_skip_3
@@ -474,7 +474,7 @@
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -487,7 +487,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
-    ldr	r2, =0x09467FF2
+    ldr	r2, =str_there_is_no_card_you_can_special_summon
     lsl	r1, r2, #16
     lsr	r1, r1, #16
     lsr	r2, r2, #16

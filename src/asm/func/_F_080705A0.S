@@ -42,7 +42,7 @@
 .L_skip_2:
     cmp	r5, #0
     bne	.L_loop
-    ldr	r4, =0x094685F0
+    ldr	r4, =str_select_5_s_7_as_a_target
     mov	r0, r8
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -116,7 +116,7 @@
     beq	.L_skip_6
     ldr	r2, =0x0000804A
 .L_skip_6:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24

@@ -5,7 +5,7 @@
     mov	r6, r8
     push	{r6, r7}
     add	r5, r0, #0
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     mov	r8, r0
     ldrb	r6, [r0, #14]
     cmp	r6, #1
@@ -29,7 +29,7 @@
     movs	r2, #0
     movs	r3, #0
     bl	F_08009FE4
-    ldr	r0, =0x06015000
+    ldr	r0, =OBJ_VRAM + 0x5000
     ldr	r1, =sprites_field_cards_a_tiles_table
     movs	r4, #3
     sub	r4, r4, r5
@@ -39,7 +39,7 @@
     movs	r2, #16
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r5, =0x020281AC
+    ldr	r5, =DuelFieldState + 0x4C
     ldr	r0, =sprites_field_cards_a_layouts_table
     add	r4, r4, r0
     ldr	r1, [r4, #0]
@@ -67,7 +67,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r7, =0x02028160
+    ldr	r7, =DuelFieldState
     ldrh	r4, [r7, #6]
     ldr	r0, =BaseMemoryAddr
     mov	r9, r0
@@ -142,7 +142,7 @@
     movs	r2, #1
     movs	r3, #0
     bl	F_08009FE4
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #0
     strh	r0, [r1, #6]
 .L_skip_4:

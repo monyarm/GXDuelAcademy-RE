@@ -3,7 +3,7 @@
 RenderDuelFieldBackground:
     push	{r4, lr}
     sub	sp, #8
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldrh	r2, [r1, #8]
     lsl	r0, r2, #20
     lsr	r0, r0, #20
@@ -89,7 +89,7 @@ RenderDuelFieldBackground:
     ldr	r0, =card_pile_backgrounds
     ldr	r2, [r0, #0]
 .L_skip_5:
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     movs	r0, #0
     str	r0, [sp, #0]
     str	r2, [sp, #4]
@@ -104,7 +104,7 @@ RenderDuelFieldBackground:
     movs	r1, #128
     bl	FastClearMemory
     ldr	r2, =scene_card_list_filters_types
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     movs	r0, #128
     lsl	r0, r0, #5
     ldrh	r1, [r1, #8]
@@ -130,7 +130,7 @@ RenderDuelFieldBackground:
     movs	r3, #5
     bl	CardPileBackgroundLoad
 .L_skip_7:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #242
     lsl	r2, r2, #1
     add	r1, r0, r2

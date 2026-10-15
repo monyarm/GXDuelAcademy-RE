@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     movs	r6, #0
     movs	r5, #0
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -12,7 +12,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r3, =0x02019D50
+    ldr	r3, =UnkRam_02019D50
     ldrb	r2, [r3, #0]
     movs	r0, #7
     and	r0, r2
@@ -31,7 +31,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -40,11 +40,11 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r1, =0x02019D50
+    ldr	r1, =UnkRam_02019D50
     ldrb	r2, [r1, #0]
     lsl	r0, r2, #29
     lsr	r3, r0, #29
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     add	r4, r1, #0
@@ -73,7 +73,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_2:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -82,7 +82,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r3, =0x02019D50
+    ldr	r3, =UnkRam_02019D50
     ldrb	r2, [r3, #0]
     movs	r0, #7
     and	r0, r2
@@ -111,7 +111,7 @@
     movs	r6, #1
     movs	r5, #1
 .L_skip_5:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -120,7 +120,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r3, =0x02019D50
+    ldr	r3, =UnkRam_02019D50
     ldrb	r2, [r3, #0]
     movs	r0, #7
     and	r0, r2
@@ -149,7 +149,7 @@
 .L_skip_7:
     cmp	r6, #0
     beq	.L_skip_9
-    ldr	r3, =0x02019D50
+    ldr	r3, =UnkRam_02019D50
     ldrb	r2, [r3, #0]
     lsl	r0, r2, #29
     lsr	r0, r0, #29
@@ -215,7 +215,7 @@
     bl	F_080E6D88
 .L_skip_9:
     bl	F_080C40B4
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1

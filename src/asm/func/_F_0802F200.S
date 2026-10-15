@@ -63,7 +63,7 @@
     lsr	r0, r0, #31
     mul	r0, r3
     add	r0, r5, r0
-    ldr	r1, =0x02024A74
+    ldr	r1, =UnkRam_02024A74
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
     movs	r1, #127
@@ -234,7 +234,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_12:
-    ldr	r4, =0x0946AA4A
+    ldr	r4, =str_select_5_s_7_to_send_to_the_graveyard
     ldr	r0, =0x000018AA
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -381,19 +381,19 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
-    ldr	r1, =0x09468766
+    ldr	r1, =str_select_5_s_7_monster_to_offer
     ldr	r0, =0x000035E8
     b	.L_skip_25
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
-    ldr	r1, =0x09468766
+    ldr	r1, =str_select_5_s_7_monster_to_offer
     ldr	r0, =0x000035DC
     b	.L_skip_25
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
-    ldr	r1, =0x09468766
+    ldr	r1, =str_select_5_s_7_monster_to_offer
     ldr	r0, =0x000035E2
 .L_skip_25:
     add	r2, r1, r0
@@ -403,7 +403,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
-    ldr	r1, =0x09468766
+    ldr	r1, =str_select_5_s_7_monster_to_offer
     ldr	r0, =0x000035EE
     add	r2, r1, r0
     mov	r0, sp

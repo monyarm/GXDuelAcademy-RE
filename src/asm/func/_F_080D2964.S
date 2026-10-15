@@ -10,7 +10,7 @@
     lsr	r7, r2, #16
     lsl	r3, r3, #16
     lsr	r3, r3, #16
-    ldr	r6, =0x0200BBB0
+    ldr	r6, =CardListData
     ldr	r0, =0x000070BE
     add	r2, r6, r0
     ldrh	r0, [r2, #0]

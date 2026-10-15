@@ -40,12 +40,12 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_loop
-    ldr	r1, =0x03002EF0
+    ldr	r1, =UnkRam_03002EF0
     lsl	r0, r7, #2
     add	r0, r0, r7
     lsl	r0, r0, #2
     add	r3, r0, r1
-    ldr	r1, =0x097D6F8C
+    ldr	r1, =table_17D6F8C
     mov	r2, r8
     lsl	r0, r2, #1
     add	r0, r0, r1

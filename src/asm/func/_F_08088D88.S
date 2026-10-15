@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     sub	sp, #132
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldrh	r2, [r1, #8]
     lsl	r0, r2, #20
     lsr	r0, r0, #20
@@ -39,12 +39,12 @@
     bne	.L_skip
     b	.L_case
 .L_skip:
-    ldr	r5, =0x0946D668
+    ldr	r5, =str_up_to_6_d_7_cards
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r5, =0x0946D67C
+    ldr	r5, =str_6_d_7_remaining
     b	.L_skip_2
     .ltorg
 .L_case_2:
@@ -55,9 +55,9 @@
     lsl	r1, r1, #4
     cmp	r0, r1
     beq	.L_case
-    ldr	r5, =0x0946D650
+    ldr	r5, =str_6_d_7_cards_remaining
 .L_skip_2:
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -66,7 +66,7 @@
     movs	r1, #2
     bl	F_080DEE70
     add	r4, sp, #4
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldr	r0, [r1, #0]
     lsl	r2, r0, #11
     ldrh	r1, [r1, #0]
@@ -94,7 +94,7 @@
     add	r3, sp, #4
     bl	F_080E03B8
     add	r4, sp, #4
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldr	r0, [r1, #0]
     lsl	r2, r0, #11
 .L_loop_2:
@@ -121,10 +121,10 @@
     movs	r2, #10
     add	r3, sp, #4
     bl	F_080E03B8
-    ldr	r0, =0x0600D3C0
+    ldr	r0, =VRAM + 0xD3C0
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r1, =0x0200AAA0
+    ldr	r1, =CardListScreen + 0x800
     add	r1, #46
     ldr	r3, =0x0000029E
     movs	r2, #6
@@ -137,7 +137,7 @@
     bge	.L_loop
     add	r1, #50
     add	r3, #22
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #6
 .L_skip_3:
     strh	r3, [r1, #0]

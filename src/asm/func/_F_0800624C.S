@@ -11,7 +11,7 @@
     bne	.L_skip
     movs	r4, #1
 .L_skip:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r2, [r1, #0]
     lsl	r0, r2, #28
     lsr	r0, r0, #28
@@ -85,8 +85,8 @@
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    ldr	r2, =0x0202B0C0
-    ldr	r3, =0x0202B4D0
+    ldr	r2, =ScreenWork
+    ldr	r3, =UnkRam_0202B4D0
     movs	r1, #0
     bl	F_08003B5C
     ldrh	r1, [r5, #30]
@@ -98,13 +98,13 @@
     lsr	r4, r4, #16
     cmp	r4, #26
     bhi	.L_skip_9
-    ldr	r1, =0x0200A240
+    ldr	r1, =UnkRam_0200A240
     movs	r0, #2
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
 .L_skip_9:
-    ldr	r1, =0x0200A240
+    ldr	r1, =UnkRam_0200A240
     movs	r0, #4
     ldrb	r2, [r1, #0]
     orr	r0, r2
@@ -184,7 +184,7 @@
     bl	F_08006DD2
 .L_skip_15:
     bl	F_080865B8
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrb	r6, [r4, #31]
     lsr	r0, r6, #6
     add	r5, r4, #0
@@ -218,7 +218,7 @@
     bne	.L_skip_16
     bl	F_08006DD2
 .L_skip_16:
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrb	r6, [r4, #31]
     lsr	r0, r6, #6
     add	r5, r4, #0
@@ -254,7 +254,7 @@
     bne	.L_skip_17
     bl	F_08006DD2
 .L_skip_17:
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrb	r6, [r4, #31]
     lsr	r0, r6, #6
     add	r5, r4, #0
@@ -289,7 +289,7 @@
     bl	F_08006DD2
 .L_skip_18:
     bl	BgResetOffsets
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrb	r6, [r4, #31]
     lsr	r0, r6, #6
     add	r5, r4, #0
@@ -323,7 +323,7 @@
     bne	.L_skip_19
     bl	F_08006DD2
 .L_skip_19:
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrb	r6, [r4, #31]
     lsr	r0, r6, #6
     add	r5, r4, #0
@@ -358,7 +358,7 @@
     bne	.L_skip_20
     bl	F_08006DD2
 .L_skip_20:
-    ldr	r6, =0x02019F00
+    ldr	r6, =DuelState
     ldrb	r5, [r6, #31]
     movs	r0, #32
     and	r0, r5
@@ -381,7 +381,7 @@
     bne	.L_skip_23
     bl	F_08006DD2
 .L_skip_23:
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     movs	r0, #33
     neg	r0, r0
     ldrb	r2, [r4, #31]
@@ -429,8 +429,8 @@
     .word .L_case_21
     .word .L_case_22
 .L_case_18:
-    ldr	r2, =0x04000054
-    ldr	r3, =0x02028160
+    ldr	r2, =REG_BLDY
+    ldr	r3, =DuelFieldState
     ldrh	r1, [r3, #6]
     add	r0, r1, #1
     strh	r0, [r3, #6]
@@ -454,7 +454,7 @@
     bne	.L_skip_27
     bl	F_08006DD2
 .L_skip_27:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     movs	r0, #133
     lsl	r0, r0, #3
     add	r2, r2, r0
@@ -475,7 +475,7 @@
     bne	.L_skip_29
     b	F_08006DD2
 .L_skip_29:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     movs	r1, #133
     lsl	r1, r1, #3
     add	r2, r2, r1
@@ -495,7 +495,7 @@
     bne	.L_skip_30
     b	F_08006DD2
 .L_skip_30:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     movs	r0, #133
     lsl	r0, r0, #3
     add	r2, r2, r0
@@ -510,8 +510,8 @@
     b	.L_skip_28
     .ltorg
 .L_case_22:
-    ldr	r3, =0x04000054
-    ldr	r4, =0x02028160
+    ldr	r3, =REG_BLDY
+    ldr	r4, =DuelFieldState
     ldrh	r2, [r4, #6]
     add	r1, r2, #1
     strh	r1, [r4, #6]
@@ -558,7 +558,7 @@
     bne	.L_skip_35
     b	F_08006DD2
 .L_skip_35:
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldr	r2, =0x0000042C
     add	r0, r4, r2
     ldr	r0, [r0, #0]
@@ -587,7 +587,7 @@
     bne	.L_skip_37
     b	F_08006DD2
 .L_skip_37:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r1, =0x00000434
     add	r2, r2, r1
     ldrb	r3, [r2, #0]
@@ -609,7 +609,7 @@
     bne	.L_skip_38
     b	F_08006DD2
 .L_skip_38:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r0, =0x00000434
     add	r2, r2, r0
     ldrb	r3, [r2, #0]
@@ -631,7 +631,7 @@
     b	F_08006DD2
 .L_skip_39:
     bl	BgResetOffsets
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r1, =0x00000434
     add	r2, r2, r1
     ldrb	r3, [r2, #0]
@@ -650,7 +650,7 @@
     bne	.L_skip_40
     b	F_08006DD2
 .L_skip_40:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r0, =0x00000434
     add	r2, r2, r0
     ldrb	r3, [r2, #0]
@@ -693,7 +693,7 @@
     b	F_08006DD2
 .L_skip_42:
     bl	F_0800BBD8
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r0, =0x00000436
     add	r2, r2, r0
     ldrb	r3, [r2, #0]
@@ -709,7 +709,7 @@
     bne	.L_skip_43
     b	F_08006DD2
 .L_skip_43:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r1, =0x00000436
     add	r2, r2, r1
     ldrb	r3, [r2, #0]
@@ -727,7 +727,7 @@
     bne	.L_skip_44
     b	F_08006DD2
 .L_skip_44:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r0, =0x00000436
     add	r2, r2, r0
     ldrb	r3, [r2, #0]
@@ -743,7 +743,7 @@
     bne	.L_skip_45
     b	F_08006DD2
 .L_skip_45:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r1, =0x00000436
     add	r2, r2, r1
     ldrb	r3, [r2, #0]
@@ -759,7 +759,7 @@
     bne	.L_skip_46
     b	F_08006DD2
 .L_skip_46:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r0, =0x00000436
     add	r2, r2, r0
     ldrb	r3, [r2, #0]
@@ -794,7 +794,7 @@
     .word .L_case_37
 .L_case_33:
     bl	F_0800BF38
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r0, =0x00000437
     add	r2, r2, r0
     ldrb	r3, [r2, #0]
@@ -813,7 +813,7 @@
     bne	.L_skip_48
     b	F_08006DD2
 .L_skip_48:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r1, =0x00000437
     add	r2, r2, r1
     ldrb	r3, [r2, #0]
@@ -833,7 +833,7 @@
     bne	.L_skip_49
     b	F_08006DD2
 .L_skip_49:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r2, =0x00000437
     add	r3, r0, r2
     ldrb	r2, [r3, #0]
@@ -874,7 +874,7 @@
 .L_skip_32:
     bl	F_08006210
 .L_skip_13:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     neg	r0, r0
     ldrb	r2, [r1, #0]
@@ -936,7 +936,7 @@
     bne	.L_skip_54
     b	F_08006DD2
 .L_skip_54:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     movs	r1, #135
     lsl	r1, r1, #3
     add	r2, r2, r1
@@ -957,7 +957,7 @@
     bne	.L_skip_57
     b	F_08006DD2
 .L_skip_57:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     movs	r1, #135
     lsl	r1, r1, #3
     add	r2, r2, r1
@@ -969,7 +969,7 @@
     bne	.L_skip_53
     b	F_08006DD2
 .L_skip_53:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     movs	r0, #135
     lsl	r0, r0, #3
     add	r2, r2, r0
@@ -1018,15 +1018,15 @@
     bne	.L_skip_59
     b	F_08006DD2
 .L_skip_59:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #242
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r5, #0
     str	r5, [r0, #0]
-    ldr	r4, =0x04000208
+    ldr	r4, =REG_IME
     strh	r5, [r4, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r3, [r2, #0]
     ldr	r1, =0x0000FFFD
     add	r0, r1, #0
@@ -1038,7 +1038,7 @@
     ldrh	r0, [r2, #0]
     and	r1, r0
     strh	r1, [r2, #0]
-    ldr	r0, =0x03000000
+    ldr	r0, =IrqHandlerTable
     str	r5, [r0, #4]
     strh	r3, [r4, #0]
     bl	BgResetOffsets
@@ -1052,7 +1052,7 @@
     bne	.L_skip_61
     b	F_08006DD2
 .L_skip_61:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     movs	r1, #135
     lsl	r1, r1, #3
     add	r2, r2, r1
@@ -1067,7 +1067,7 @@
     bne	.L_skip_64
     b	F_08006DD2
 .L_skip_64:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     movs	r1, #135
     lsl	r1, r1, #3
     add	r2, r2, r1
@@ -1081,7 +1081,7 @@
     bne	.L_skip_60
     b	F_08006DD2
 .L_skip_60:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     movs	r0, #135
     lsl	r0, r0, #3
     add	r2, r2, r0
@@ -1129,7 +1129,7 @@
     .word .L_case_52
 .L_case_48:
     bl	F_08006210
-    ldr	r3, =0x02019F00
+    ldr	r3, =DuelState
     ldr	r0, =0xFFFFC03F
     ldrh	r2, [r3, #32]
     and	r0, r2
@@ -1222,20 +1222,20 @@
     bne	.L_skip_67
     b	F_08006DD2
 .L_skip_67:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #242
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r1, #0
     str	r1, [r0, #0]
     bl	F_08008178
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrb	r6, [r4, #31]
     lsr	r0, r6, #6
     add	r5, r4, #0
@@ -1268,7 +1268,7 @@
     bl	F_0800826C
     cmp	r0, #0
     beq	F_08006DD2
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrb	r6, [r4, #31]
     lsr	r0, r6, #6
     add	r5, r4, #0
@@ -1301,7 +1301,7 @@
     bl	F_08009E7C
     cmp	r0, #0
     beq	F_08006DD2
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrb	r6, [r4, #31]
     lsr	r0, r6, #6
     add	r5, r4, #0

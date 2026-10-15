@@ -45,7 +45,7 @@
     movs	r1, #11
     mul	r0, r1
     add	r0, r4, r0
-    ldr	r1, =0x02027860
+    ldr	r1, =TargetSelect
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
     cmp	r3, #255
@@ -100,7 +100,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r1, =0x094684C4
+    ldr	r1, =str_there_are_several_face_up_attack_positio
     mov	r0, sp
     add	r2, r6, #0
     bl	F_080E1FF0

@@ -1,11 +1,11 @@
 .file "_F_080C21A4.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x0203B710
+    ldr	r4, =UnkRam_0203B710
     ldrh	r0, [r4, #8]
     cmp	r0, #0
     beq	.L_return
-    ldr	r3, =0x06014000
+    ldr	r3, =OBJ_VRAM + 0x4000
     add	r1, r0, #0
     sub	r2, r1, #1
     add	r0, r2, #0

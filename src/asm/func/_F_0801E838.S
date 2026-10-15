@@ -1,7 +1,7 @@
 .file "_F_0801E838.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r6, =0x020214E0
+    ldr	r6, =UnkRam_020214E0
     ldrb	r1, [r6, #2]
     ldr	r4, =PlayerDuelData
     movs	r5, #127

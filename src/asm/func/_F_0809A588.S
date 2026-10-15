@@ -3,22 +3,22 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r2, r1
     ldrh	r4, [r0, #0]
     movs	r6, #0
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r3, [r1, #4]
     movs	r0, #32
     and	r0, r3
     add	r5, r2, #0
     add	r7, r1, #0
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     cmp	r0, #0
     bne	.L_skip
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
@@ -72,7 +72,7 @@
     cmp	r0, #4
     bne	.L_skip_5
     bl	F_0807F4D4
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     movs	r0, #1
     ldrb	r2, [r1, #10]
     and	r0, r2
@@ -97,7 +97,7 @@
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     add	r0, r2, #0
     ldrh	r1, [r1, #4]
     and	r0, r1
@@ -114,19 +114,19 @@
     lsl	r0, r0, #1
     cmp	r1, r0
     bne	.L_skip_9
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     ldrb	r1, [r1, #1]
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_9
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_9
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldr	r1, =0xFFFFFE01
     ldrh	r2, [r0, #0]
     and	r1, r2
@@ -140,7 +140,7 @@
     bne	.L_skip_11
     b	.L_return
 .L_skip_11:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #32
     ldrb	r1, [r1, #31]
     and	r0, r1
@@ -148,7 +148,7 @@
     beq	.L_skip_12
     b	.L_return
 .L_skip_12:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r4, #130
     lsl	r4, r4, #2
     add	r0, r0, r4
@@ -161,16 +161,16 @@
     bgt	.L_skip_14
     cmp	r0, #2
     beq	.L_skip_15
-    ldr	r7, =0x02028160
+    ldr	r7, =DuelFieldState
     b	.L_skip_16
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
-    ldr	r7, =0x02028160
+    ldr	r7, =DuelFieldState
     cmp	r0, #5
     bne	.L_skip_16
 .L_skip_15:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldr	r1, =0xFFFFFE01
     ldrh	r2, [r0, #0]
     and	r1, r2
@@ -179,7 +179,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldr	r1, =0xFFFFFE01
     ldrh	r4, [r0, #0]
     and	r1, r4
@@ -206,7 +206,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_18
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     movs	r0, #128
     lsl	r0, r0, #8
     ldrh	r1, [r1, #0]
@@ -222,7 +222,7 @@
     beq	.L_skip_20
     b	.L_skip_19
 .L_skip_20:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     movs	r2, #1
     ldrb	r0, [r0, #0]
     and	r2, r0
@@ -330,7 +330,7 @@
     cmp	r6, #0
     beq	.L_skip_27
 .L_skip_31:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     strh	r5, [r0, #46]
     ldr	r1, =0xFFFFFE01
     ldrh	r4, [r0, #0]
@@ -364,7 +364,7 @@
     bge	.L_skip_36
     movs	r6, #1
 .L_skip_36:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -378,7 +378,7 @@
     cmp	r6, #0
     beq	.L_skip_27
 .L_skip_35:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     strh	r5, [r0, #46]
     ldr	r1, =0xFFFFFE01
     ldrh	r2, [r0, #0]
@@ -421,7 +421,7 @@
     bl	F_08099EF8
     cmp	r0, #0
     beq	.L_return
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0xFFFFFE01
     ldrh	r2, [r1, #0]
     and	r0, r2
@@ -433,7 +433,7 @@
     cmp	r0, #0
     beq	.L_return
 .L_skip_27:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0xFFFFFE01
     ldrh	r4, [r1, #0]
     and	r0, r4

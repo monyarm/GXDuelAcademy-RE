@@ -1,7 +1,7 @@
 .file "_F_0806629C.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     ldr	r1, =0x000005DF
     add	r6, r0, r1
     ldrb	r2, [r6, #0]
@@ -111,7 +111,7 @@
     ldrb	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_5
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     ldr	r3, =0x000005DF
     add	r0, r0, r3
     ldrb	r1, [r0, #0]

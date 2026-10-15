@@ -13,7 +13,7 @@
     movs	r6, #0
 .L_loop_2:
     lsl	r1, r6, #3
-    ldr	r3, =0x02019DB0
+    ldr	r3, =UnkRam_02019DB0
     add	r0, r1, r3
     ldrh	r0, [r0, #12]
     str	r1, [sp, #12]
@@ -33,14 +33,14 @@
     movs	r3, #49
     bl	F_080C9FCC
     str	r6, [sp, #0]
-    ldr	r0, =0x0600D0C0
+    ldr	r0, =VRAM + 0xD0C0
     ldr	r1, =bg_puzzle_map_3
     movs	r2, #136
     lsl	r2, r2, #2
     movs	r3, #1
     bl	F_080DC76C
     add	r7, #2
-    ldr	r3, =0x02019E32
+    ldr	r3, =UnkRam_02019E32
     ldrh	r2, [r3, #0]
     lsr	r0, r2, #2
     lsl	r0, r0, #24
@@ -54,7 +54,7 @@
     and	r2, r1
     orr	r2, r0
     strh	r2, [r3, #0]
-    ldr	r0, =0x02019DB0
+    ldr	r0, =UnkRam_02019DB0
     ldrh	r2, [r0, #12]
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -73,7 +73,7 @@
     mov	sl, r2
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r5, =0x02019E32
+    ldr	r5, =UnkRam_02019E32
     add	r4, r0, #0
     ldr	r3, =0xFFFFFC03
     mov	r9, r3
@@ -84,7 +84,7 @@
     str	r1, [sp, #0]
     movs	r1, #144
     lsl	r1, r1, #1
-    ldr	r2, =0x0600D000
+    ldr	r2, =VRAM + 0xD000
     ldr	r3, =bg_puzzle_map_4
     bl	F_080C9DA4
     add	r7, #1
@@ -104,7 +104,7 @@
     bne	.L_loop
 .L_skip_5:
     ldr	r2, [sp, #12]
-    ldr	r3, =0x02019DB0
+    ldr	r3, =UnkRam_02019DB0
     add	r5, r2, r3
     ldrh	r0, [r5, #12]
     ldrh	r1, [r5, #10]
@@ -127,11 +127,11 @@
     add	r0, r4, #0
     movs	r1, #136
     lsl	r1, r1, #2
-    ldr	r2, =0x0600D000
+    ldr	r2, =VRAM + 0xD000
     ldr	r3, =bg_puzzle_map_3
     bl	F_080C9DA4
     add	r7, #2
-    ldr	r0, =0x02019E32
+    ldr	r0, =UnkRam_02019E32
     ldrh	r2, [r0, #0]
     lsr	r0, r2, #2
     lsl	r0, r0, #24
@@ -144,17 +144,17 @@
     add	r1, r3, #0
     and	r2, r1
     orr	r2, r0
-    ldr	r6, =0x02019E32
+    ldr	r6, =UnkRam_02019E32
     strh	r2, [r6, #0]
     ldrh	r2, [r5, #12]
 .L_skip_4:
-    ldr	r0, =0x02019DB0
+    ldr	r0, =UnkRam_02019DB0
     ldr	r1, [sp, #12]
     add	r0, r1, r0
     ldrh	r0, [r0, #8]
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r3, =0x02019E32
+    ldr	r3, =UnkRam_02019E32
     ldrh	r3, [r3, #0]
     lsl	r0, r3, #22
     lsr	r0, r0, #24

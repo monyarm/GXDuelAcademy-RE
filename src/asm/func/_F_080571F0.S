@@ -106,7 +106,7 @@
     bl	F_08072ECC
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldr	r1, [r4, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -120,18 +120,18 @@
     b	.L_skip_10
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x09468628
+    ldr	r0, =str_will_you_special_summon_a_monster_to_the
     bl	AskYesOrNoQuestion
     b	.L_skip_12
     .ltorg
 .L_skip:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r0, =0x0946A5E0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su
     bl	AskQuestion
     b	.L_skip_12
     .ltorg
@@ -169,7 +169,7 @@
     b	.L_skip_12
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

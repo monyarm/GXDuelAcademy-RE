@@ -4,8 +4,8 @@
     mov	r7, r8
     push	{r7}
     sub	sp, #4
-    ldr	r2, =0x097F3A10
-    ldr	r1, =0x02019E60
+    ldr	r2, =credits_roll2
+    ldr	r1, =UnkRam_02019E60
     ldrb	r3, [r1, #4]
     lsl	r0, r3, #2
     add	r0, r0, r2
@@ -43,7 +43,7 @@
     movs	r1, #6
     mov	r8, r1
 .L_skip_6:
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     movs	r0, #2
     ldrb	r1, [r4, #8]
     orr	r0, r1
@@ -109,7 +109,7 @@
     lsl	r0, r0, #2
     add	r0, #1
     lsl	r0, r0, #5
-    ldr	r1, =0x06008000
+    ldr	r1, =VRAM + 0x8000
     add	r0, r0, r1
     movs	r1, #0
     bl	F_080E0A84
@@ -166,7 +166,7 @@
     ldrb	r3, [r6, #5]
     and	r0, r3
     strb	r0, [r6, #5]
-    ldr	r0, =0x0600F800
+    ldr	r0, =VRAM + 0xF800
     movs	r1, #128
     lsl	r1, r1, #4
     bl	FastClearMemory

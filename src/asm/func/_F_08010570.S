@@ -57,24 +57,24 @@
     ldr	r0, [sp, #0]
     cmp	r0, r3
     beq	.L_skip
-    ldr	r0, =0x097D6184
-    ldr	r2, =0x097D61A8
+    ldr	r0, =table_17D6064 + 0x120
+    ldr	r2, =table_17D6064 + 0x144
     movs	r1, #63
     movs	r3, #1
     bl	DebugPrint
 .L_skip:
     cmp	r6, #14
     beq	.L_skip_2
-    ldr	r0, =0x097D6184
-    ldr	r2, =0x097D61BC
+    ldr	r0, =table_17D6064 + 0x120
+    ldr	r2, =table_17D6064 + 0x158
     movs	r1, #64
     movs	r3, #1
     bl	DebugPrint
 .L_skip_2:
     cmp	r4, r5
     blt	.L_skip_3
-    ldr	r0, =0x097D6184
-    ldr	r2, =0x097D61D4
+    ldr	r0, =table_17D6064 + 0x120
+    ldr	r2, =table_17D6064 + 0x170
     movs	r1, #65
     movs	r3, #1
     bl	DebugPrint
@@ -88,8 +88,8 @@
     ldrb	r0, [r0, #0]
     cmp	r0, sl
     beq	.L_skip_4
-    ldr	r0, =0x097D6184
-    ldr	r2, =0x097D61E4
+    ldr	r0, =table_17D6064 + 0x120
+    ldr	r2, =table_17D6064 + 0x180
     movs	r1, #66
     movs	r3, #1
     bl	DebugPrint

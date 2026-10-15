@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     movs	r4, #0
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
     lsr	r0, r0, #28

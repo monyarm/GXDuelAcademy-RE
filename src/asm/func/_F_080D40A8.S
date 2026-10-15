@@ -16,7 +16,7 @@
     ldr	r0, [r0, #0]
     mov	pc, r0
 .L_pool:
-    .word 0x0200A2A0
+    .word CardListScreen
 .L_pool_2:
     .word 0x00001901
 .L_pool_3:
@@ -43,7 +43,7 @@
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_4:
-    .word 0x0200A2A0
+    .word CardListScreen
 .L_pool_5:
     .word 0x00001902
 .L_pool_6:
@@ -161,15 +161,15 @@
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_9:
-    .word 0x03000040
+    .word SysState
 .L_pool_10:
-    .word 0x0200A2A0
+    .word CardListScreen
 .L_pool_11:
     .word 0x00001821
 .L_pool_12:
     .word 0x00000101
 .L_pool_13:
-    .word 0x0203B630
+    .word UnkRam_0203B630
 .L_pool_14:
     .word 0x000017A4
 .L_pool_15:
@@ -211,9 +211,9 @@
     strb	r0, [r3, #0]
     b	.L_loop
 .L_pool_17:
-    .word 0x0203B630
+    .word UnkRam_0203B630
 .L_pool_18:
-    .word 0x0200A2A0
+    .word CardListScreen
 .L_pool_19:
     .word 0x00001821
 .L_pool_20:
@@ -249,11 +249,11 @@
     strb	r1, [r0, #0]
     b	.L_loop
 .L_pool_23:
-    .word 0x0203B630
+    .word UnkRam_0203B630
 .L_pool_24:
     .word 0x000017A4
 .L_pool_25:
-    .word 0x0200A2A0
+    .word CardListScreen
 .L_pool_26:
     .word 0x00001902
 .L_pool_27:
@@ -304,7 +304,7 @@
     bl	F_080E6D88
     b	.L_skip_11
 .L_pool_30:
-    .word 0x0203B630
+    .word UnkRam_0203B630
 .L_pool_31:
     .word 0x000017A4
 .L_pool_32:
@@ -345,11 +345,11 @@
     bx	r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_33:
-    .word 0x0200A2A0
+    .word CardListScreen
 .L_pool_34:
     .word 0x00001821
 .L_pool_35:
-    .word 0x0200BBB0
+    .word CardListData
 .L_pool_36:
     .word 0x000070C0
 .L_pool_37:

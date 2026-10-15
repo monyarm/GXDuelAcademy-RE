@@ -7,7 +7,7 @@
     ldrb	r0, [r4, #0]
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
@@ -18,7 +18,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r0, =0x0946A84A
+    ldr	r0, =str_select_card_type
     ldr	r5, =0x00001408
     add	r1, r0, r5
     ldr	r3, =0x000014BC

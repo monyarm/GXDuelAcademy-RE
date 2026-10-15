@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r0, =0x0000063C
     add	r1, r2, r0
     movs	r0, #0

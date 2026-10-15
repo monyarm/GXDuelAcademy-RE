@@ -1,6 +1,6 @@
 .file "_F_080B22E8.S"
 .thumb
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x00001821
     add	r1, r2, r0
     movs	r0, #128

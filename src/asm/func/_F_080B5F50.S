@@ -22,7 +22,7 @@
     add	r5, r0, #0
     cmp	r5, #0
     beq	.L_skip
-    ldr	r3, =0x0200A2A0
+    ldr	r3, =CardListScreen
     movs	r1, #1
     mov	r2, r8
     and	r2, r1
@@ -92,7 +92,7 @@
     movs	r0, #0
     b	.L_skip_5
 .L_skip_2:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r4, =0x000018EE
     add	r1, r1, r4
     movs	r0, #8

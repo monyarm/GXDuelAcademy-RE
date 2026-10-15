@@ -1,7 +1,7 @@
 .file "_F_080861A8.S"
 .thumb
     push	{lr}
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldrh	r2, [r1, #8]
     lsl	r0, r2, #20
     lsr	r0, r0, #20

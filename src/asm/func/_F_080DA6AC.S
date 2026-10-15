@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     sub	sp, #4
-    ldr	r4, =0x02019E60
+    ldr	r4, =UnkRam_02019E60
     ldrh	r5, [r4, #8]
     add	r0, r5, #0
     movs	r1, #12

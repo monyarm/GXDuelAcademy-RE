@@ -37,7 +37,7 @@
 .L_skip_6:
     b	.L_skip_5
 .L_skip_4:
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrb	r2, [r4, #27]
     lsl	r0, r2, #30
     lsr	r0, r0, #31
@@ -137,7 +137,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r0, [r1, #28]
     lsl	r0, r0, #15
     lsr	r0, r0, #24
@@ -163,7 +163,7 @@
     orr	r1, r4
     bl	F_080188AC
 .L_skip_10:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrb	r0, [r0, #27]
     lsl	r0, r0, #30
     lsr	r0, r0, #31
@@ -200,7 +200,7 @@
     bne	.L_skip_13
     b	.L_skip_14
 .L_skip_13:
-    ldr	r6, =0x02019F00
+    ldr	r6, =DuelState
     ldr	r2, [r6, #28]
     lsl	r2, r2, #15
     lsr	r1, r2, #24
@@ -263,7 +263,7 @@
     cmp	r4, #4
     ble	.L_loop_2
 .L_skip_12:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrb	r0, [r0, #27]
     lsl	r0, r0, #30
     lsr	r0, r0, #31
@@ -276,7 +276,7 @@
     bne	.L_skip_17
     cmp	r5, #0
     bne	.L_skip_17
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r3, [r1, #27]
     lsl	r0, r3, #30
     lsr	r0, r0, #31
@@ -293,7 +293,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_17:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldrb	r1, [r2, #27]
     lsl	r0, r1, #30
     lsr	r0, r0, #31
@@ -318,7 +318,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r0, [r0, #28]
     lsl	r0, r0, #15
     lsr	r5, r0, #24
@@ -350,7 +350,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_19
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -479,7 +479,7 @@
     movs	r2, #30
     bl	DrawDialogueNumber
 .L_skip_29:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrb	r0, [r0, #27]
     lsl	r0, r0, #30
     lsr	r0, r0, #31
@@ -514,7 +514,7 @@
     lsr	r0, r0, #29
     cmp	r0, #1
     bls	.L_skip_30
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrb	r0, [r0, #27]
     lsl	r0, r0, #30
     lsr	r0, r0, #31

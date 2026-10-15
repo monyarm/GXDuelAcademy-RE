@@ -1,7 +1,7 @@
 .file "_F_080ED61C.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -10,7 +10,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r4, =0x03002ED0
+    ldr	r4, =UnkRam_03002ED0
     movs	r2, #48
     ldrsh	r0, [r4, r2]
     cmp	r0, #0
@@ -60,7 +60,7 @@
     add	r1, r2, #0
     orr	r0, r1
     strh	r0, [r4, #40]
-    ldr	r2, =0x097D7A7C
+    ldr	r2, =table_17D7A7C
     movs	r3, #44
     ldrsh	r1, [r4, r3]
     lsl	r1, r1, #4
@@ -115,7 +115,7 @@
     cmp	r0, #7
     bgt	.L_loop
 .L_skip_6:
-    ldr	r1, =0x03002ED0
+    ldr	r1, =UnkRam_03002ED0
     ldrh	r0, [r1, #48]
     strh	r0, [r1, #46]
     movs	r0, #0
@@ -126,11 +126,11 @@
     bl	F_080EC104
     bl	F_080EC2D4
     bl	F_080EC48C
-    ldr	r6, =0x03001930
+    ldr	r6, =MapScreen
     ldrh	r5, [r6, #38]
     cmp	r5, #0
     beq	.L_skip_8
-    ldr	r5, =0x03000040
+    ldr	r5, =SysState
     ldr	r1, =0x00000222
     add	r4, r5, r1
     movs	r0, #64
@@ -232,10 +232,10 @@
     bl	F_080EC398
     movs	r0, #1
     bl	F_080E6D88
-    ldr	r1, =0x03001930
+    ldr	r1, =MapScreen
     movs	r0, #0
     str	r0, [r1, #12]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r7, #249
     lsl	r7, r7, #1
     add	r2, r0, r7

@@ -1,7 +1,7 @@
 .file "_F_0809E0A4.S"
 .thumb
     push	{lr}
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r1, r1, r0

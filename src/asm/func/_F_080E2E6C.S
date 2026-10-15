@@ -21,7 +21,7 @@
     and	r1, r0
     lsl	r1, r1, #16
     lsr	r6, r1, #16
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #222
     lsl	r1, r1, #1
     add	r7, r0, r1

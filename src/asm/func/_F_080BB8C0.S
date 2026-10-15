@@ -9,7 +9,7 @@
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     str	r2, [sp, #0]
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r3, #228
     lsl	r3, r3, #1
     add	r2, r2, r3
@@ -44,8 +44,8 @@
     bne	.L_skip_3
     cmp	r4, #0
     bne	.L_skip_3
-    ldr	r0, =0x097D739C
-    ldr	r2, =0x097D73AC
+    ldr	r0, =table_17D738C + 0x10
+    ldr	r2, =table_17D738C + 0x20
     movs	r1, #218
     movs	r3, #0
     bl	DebugPrint
@@ -53,16 +53,16 @@
     mov	r3, sl
     cmp	r3, #28
     bls	.L_skip_4
-    ldr	r0, =0x097D739C
-    ldr	r2, =0x097D73B4
+    ldr	r0, =table_17D738C + 0x10
+    ldr	r2, =table_17D738C + 0x28
     movs	r1, #223
     movs	r3, #0
     bl	DebugPrint
 .L_skip_4:
     cmp	r4, #18
     bls	.L_skip_5
-    ldr	r0, =0x097D739C
-    ldr	r2, =0x097D73BC
+    ldr	r0, =table_17D738C + 0x10
+    ldr	r2, =table_17D738C + 0x30
     movs	r1, #224
     movs	r3, #0
     bl	DebugPrint
@@ -71,8 +71,8 @@
     add	r0, r1, r7
     cmp	r0, #30
     bls	.L_skip_6
-    ldr	r0, =0x097D739C
-    ldr	r2, =0x097D73C4
+    ldr	r0, =table_17D738C + 0x10
+    ldr	r2, =table_17D738C + 0x38
     movs	r1, #225
     movs	r3, #0
     bl	DebugPrint
@@ -87,8 +87,8 @@
     add	r0, r4, r1
     cmp	r0, #19
     bls	.L_skip_8
-    ldr	r0, =0x097D739C
-    ldr	r2, =0x097D73D4
+    ldr	r0, =table_17D738C + 0x10
+    ldr	r2, =table_17D738C + 0x48
     movs	r1, #227
     movs	r3, #0
     bl	DebugPrint
@@ -100,8 +100,8 @@
     add	r0, r4, r2
     cmp	r0, #20
     bls	.L_skip_8
-    ldr	r0, =0x097D739C
-    ldr	r2, =0x097D73E4
+    ldr	r0, =table_17D738C + 0x10
+    ldr	r2, =table_17D738C + 0x58
     movs	r1, #230
     movs	r3, #0
     bl	DebugPrint

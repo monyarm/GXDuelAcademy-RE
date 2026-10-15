@@ -7,7 +7,7 @@
 .L_loop:
     lsr	r0, r5, #16
     lsl	r0, r0, #6
-    ldr	r1, =0x06000804
+    ldr	r1, =VRAM + 0x804
     add	r0, r0, r1
     movs	r1, #22
     bl	FastClearMemory
@@ -17,7 +17,7 @@
     add	r4, #1
     cmp	r4, #8
     ble	.L_loop
-    ldr	r0, =0x06007CC0
+    ldr	r0, =VRAM + 0x7CC0
     ldr	r1, =ui_pda_progress_bar_pal
     ldr	r6, =0x00001111
     add	r3, r6, #0
@@ -38,17 +38,17 @@
 .L_loop_3:
     lsr	r0, r2, #16
     lsl	r0, r0, #1
-    ldr	r6, =0x06000B80
+    ldr	r6, =VRAM + 0xB80
     add	r0, r0, r6
     strh	r5, [r0, #0]
     add	r2, r2, r3
     add	r4, #1
     cmp	r4, #8
     ble	.L_loop_3
-    ldr	r0, =0x05000320
+    ldr	r0, =OBJ_PLTT + 0x120
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x060163E0
+    ldr	r0, =OBJ_VRAM + 0x63E0
     ldr	r1, =ui_pda_progress_bar
     movs	r2, #8
     movs	r3, #1

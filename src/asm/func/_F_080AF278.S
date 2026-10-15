@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r5, r0, #16
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r2, =0x0000180C
     add	r0, r1, r2
     movs	r2, #30
@@ -56,7 +56,7 @@
     lsr	r4, r0, #16
     cmp	r4, r5
     bcc	.L_skip_7
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r7, =0x0000E188
     add	r3, r3, r7
     ldr	r0, [r3, #0]
@@ -89,7 +89,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r7, =0x0000E188
     add	r3, r3, r7
     ldr	r1, [r3, #0]

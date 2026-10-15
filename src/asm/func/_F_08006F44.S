@@ -152,7 +152,7 @@
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r2, =0x0201A550
+    ldr	r2, =UnkRam_0201A550
     add	r1, r2, #0
     add	r1, #232
     movs	r0, #128
@@ -169,7 +169,7 @@
     b	.L_skip_9
     .ltorg
 .L_case_8:
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     movs	r0, #0
     strb	r0, [r1, #1]
     ldr	r0, =0x00005636
@@ -492,7 +492,7 @@
     movs	r1, #5
     movs	r2, #13
     bl	DrawDialogueNumber
-    ldr	r2, =0x02020C20
+    ldr	r2, =UnkRam_02020C20
     movs	r0, #1
     ldrb	r1, [r2, #0]
     orr	r0, r1

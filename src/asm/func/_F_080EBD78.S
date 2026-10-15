@@ -4,7 +4,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x03002ED0
+    ldr	r0, =UnkRam_03002ED0
     ldr	r1, [r0, #0]
     ldr	r0, =0x0000FCFF
     ldrh	r2, [r1, #12]
@@ -14,7 +14,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r3, =0x03002ED0
+    ldr	r3, =UnkRam_03002ED0
     ldr	r1, [r3, #0]
     movs	r0, #128
     lsl	r0, r0, #2

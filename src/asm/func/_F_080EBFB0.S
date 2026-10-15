@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r5, r0, #16
-    ldr	r4, =0x03002F70
+    ldr	r4, =UnkRam_03002F70
     add	r7, r4, #0
     ldr	r0, =0x0000FCFF
     add	r6, r0, #0

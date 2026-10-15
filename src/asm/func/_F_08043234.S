@@ -78,7 +78,7 @@
     bl	GetCardNameFromOrdId
     add	r2, r0, #0
     mov	r0, sp
-    ldr	r1, =0x0946A464
+    ldr	r1, =str_will_you_offer_a_monster_on_your_field_t_2
     bl	ReplaceStringInTemplate2
     mov	r0, sp
     bl	AskYesOrNoQuestion
@@ -101,7 +101,7 @@
     bl	F_080184C0
     b	.L_skip_2
 .L_skip_3:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
@@ -121,7 +121,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     strh	r1, [r0, #0]

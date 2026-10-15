@@ -2,7 +2,7 @@
 .thumb
 TimedDuelRulesPopupSm:
     push	{r4, r5, r6, lr}
-    ldr	r4, =0x0202B000
+    ldr	r4, =TimedDuelScreen
     ldrh	r5, [r4, #12]
     lsl	r6, r5, #22
     lsr	r0, r6, #28
@@ -21,10 +21,10 @@ TimedDuelRulesPopupSm:
     beq	.L_skip_6
     b	.L_skip_4
 .L_skip_3:
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #247
     strh	r0, [r1, #0]
-    ldr	r3, =0x04000054
+    ldr	r3, =REG_BLDY
     ldrh	r1, [r4, #14]
     add	r1, #1
     strh	r1, [r4, #14]
@@ -55,12 +55,12 @@ TimedDuelRulesPopupSm:
     ldr	r2, =0x0000091E
     movs	r0, #0
     bl	DialogFormatSetup
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #228
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldr	r1, [r0, #0]
-    ldr	r0, =0x093F72F6
+    ldr	r0, =text_65
     str	r0, [r1, #64]
     movs	r2, #128
     lsl	r2, r2, #19
@@ -97,10 +97,10 @@ TimedDuelRulesPopupSm:
     b	.L_skip_4
     .ltorg
 .L_skip_6:
-    ldr	r6, =0x04000050
+    ldr	r6, =REG_BLDCNT
     movs	r0, #247
     strh	r0, [r6, #0]
-    ldr	r3, =0x04000054
+    ldr	r3, =REG_BLDY
     ldrh	r1, [r4, #14]
     sub	r1, #1
     strh	r1, [r4, #14]

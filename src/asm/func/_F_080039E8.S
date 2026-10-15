@@ -1,7 +1,7 @@
 .file "_F_080039E8.S"
 .thumb
     push	{r4, lr}
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r2, r0
@@ -17,7 +17,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r0, =0x0200A240
+    ldr	r0, =UnkRam_0200A240
     ldrh	r1, [r0, #6]
     add	r4, r0, #0
     cmp	r1, #0
@@ -99,7 +99,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_9
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74

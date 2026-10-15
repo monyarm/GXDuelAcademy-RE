@@ -6,12 +6,12 @@
     mov	r5, r8
     push	{r5, r6, r7}
     movs	r7, #1
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     movs	r1, #189
     lsl	r1, r1, #5
     add	r0, r0, r1
     ldrb	r6, [r0, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -20,7 +20,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =0x0203B540
+    ldr	r1, =ShopState
     add	r3, r1, #0
     add	r3, #118
     ldrb	r2, [r3, #0]
@@ -49,7 +49,7 @@
     bl	F_080D8898
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r0, #118
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
@@ -57,7 +57,7 @@
     bl	F_080D1EDC
 .L_skip_3:
     bl	F_080D1EF0
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #163
     lsl	r0, r0, #1
     add	r1, r2, r0
@@ -75,7 +75,7 @@
     sub	r0, #72
     ldrh	r1, [r1, #0]
     and	r0, r1
-    ldr	r4, =0x0203B630
+    ldr	r4, =UnkRam_0203B630
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r1, =0x000017A7
@@ -116,11 +116,11 @@
     lsl	r2, r2, #5
     add	r1, r4, r2
     strb	r0, [r1, #0]
-    ldr	r1, =0x04000014
+    ldr	r1, =REG_BG1HOFS
     movs	r0, #80
     strh	r0, [r1, #0]
 .L_skip_7:
-    ldr	r2, =0x0203B630
+    ldr	r2, =UnkRam_0203B630
     ldr	r0, =0x000017A7
     add	r3, r2, r0
     movs	r0, #1
@@ -203,24 +203,24 @@
     lsl	r2, r2, #5
     add	r1, r4, r2
     strb	r0, [r1, #0]
-    ldr	r1, =0x04000014
+    ldr	r1, =REG_BG1HOFS
     movs	r0, #80
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x04000014
+    ldr	r0, =REG_BG1HOFS
     strh	r1, [r0, #0]
     b	.L_skip_9
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r1, =0x04000018
+    ldr	r1, =REG_BG2HOFS
     movs	r0, #64
     strh	r0, [r1, #0]
     add	r1, #2
     movs	r0, #220
     strh	r0, [r1, #0]
-    ldr	r4, =0x0203B630
+    ldr	r4, =UnkRam_0203B630
     movs	r3, #189
     lsl	r3, r3, #5
     add	r0, r4, r3
@@ -279,12 +279,12 @@
     asr	r0, r0, #9
     lsl	r0, r0, #9
     sub	r0, r1, r0
-    ldr	r1, =0x04000018
+    ldr	r1, =REG_BG2HOFS
     b	.L_skip_11
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r1, =0x04000018
+    ldr	r1, =REG_BG2HOFS
     movs	r2, #252
     lsl	r2, r2, #1
     add	r0, r2, #0
@@ -307,11 +307,11 @@
     asr	r0, r0, #8
     lsl	r0, r0, #8
     sub	r0, r1, r0
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     b	.L_skip_11
     .ltorg
 .L_skip_14:
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     movs	r0, #140
     strh	r0, [r1, #0]
     movs	r0, #0
@@ -367,7 +367,7 @@
     movs	r5, #0
 .L_skip_18:
     movs	r6, #4
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     ldr	r2, =0x0000173C
     add	r1, r0, r2
 .L_loop_2:
@@ -433,7 +433,7 @@
     sub	r1, r4, #1
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r0, =0x0203CDE0
+    ldr	r0, =UnkRam_0203CDE0
     add	r0, r8
     movs	r2, #1
     bl	F_080E46C0
@@ -461,7 +461,7 @@
     movs	r1, #0
     movs	r2, #0
     bl	F_080D1D14
-    ldr	r0, =0x0203CDD2
+    ldr	r0, =UnkRam_0203CDD2
     strh	r6, [r0, #0]
     b	.L_skip_9
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -475,7 +475,7 @@
     cmp	r6, r0
     blt	.L_loop_3
 .L_skip_20:
-    ldr	r4, =0x0203B630
+    ldr	r4, =UnkRam_0203B630
     ldr	r2, =0x00001734
     add	r0, r4, r2
     ldrh	r1, [r0, #0]
@@ -633,7 +633,7 @@
     bls	.L_skip_29
     movs	r2, #44
 .L_skip_29:
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     movs	r0, #140
     sub	r0, r0, r2
 .L_skip_11:

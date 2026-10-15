@@ -4,7 +4,7 @@
     movs	r4, #0
     movs	r5, #67
     movs	r2, #0
-    ldr	r3, =0x0200A2A0
+    ldr	r3, =CardListScreen
     add	r6, r3, #0
     ldr	r0, =0x00001821
     add	r7, r3, r0
@@ -55,7 +55,7 @@
     cmp	r2, #15
     ble	.L_loop
 .L_skip_4:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     movs	r1, #193
     lsl	r1, r1, #5
     add	r0, r0, r1

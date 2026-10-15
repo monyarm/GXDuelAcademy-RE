@@ -11,7 +11,7 @@
     lsr	r0, r0, #24
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =0x09469416
+    ldr	r0, =str_select_1_face_up_trap_card_to_destroy
     bl	AskQuestion
     movs	r0, #16
     neg	r0, r0

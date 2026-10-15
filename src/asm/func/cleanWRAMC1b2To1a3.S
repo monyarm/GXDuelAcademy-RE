@@ -1,7 +1,7 @@
 .file "cleanWRAMC1b2To1a3.S"
 .thumb
 CleanWRAMC1b2To1a3:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #0
     movs	r1, #15
     movs	r3, #185

@@ -11,7 +11,7 @@
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     mov	r9, r1
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrb	r1, [r0, #14]
     mov	r8, r0
     cmp	r1, #6
@@ -54,13 +54,13 @@
     .word .L_case_9
     .word .L_case_8
 .L_case_9:
-    ldr	r1, =0x04000052
+    ldr	r1, =REG_BLDALPHA
     movs	r0, #0
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
-    ldr	r1, =0x04000052
+    ldr	r1, =REG_BLDALPHA
     movs	r3, #128
     lsl	r3, r3, #5
     add	r0, r3, #0
@@ -70,7 +70,7 @@
     add	r0, r2, #0
     bl	F_0808F654
     bl	F_080E2350
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     ldr	r2, =0x000046AA
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -100,10 +100,10 @@
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #0
     strh	r0, [r1, #6]
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -143,7 +143,7 @@
     movs	r1, #8
     mov	r2, r8
     sub	r0, r1, r2
-    ldr	r7, =0x02028160
+    ldr	r7, =DuelFieldState
     ldrh	r5, [r7, #6]
     mul	r0, r5
     ldr	r3, =BaseMemoryAddr
@@ -257,7 +257,7 @@
     cmp	r2, r0
     blt	.L_skip_7
     bl	F_080E2350
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #144
     strh	r0, [r1, #0]
     strh	r4, [r7, #6]
@@ -266,7 +266,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_12:
-    ldr	r6, =0x02028160
+    ldr	r6, =DuelFieldState
     ldrh	r0, [r6, #6]
     ldr	r5, =BaseMemoryAddr
     ldrb	r2, [r5, #0]
@@ -277,7 +277,7 @@
     bl	F_080F240C
     lsl	r0, r0, #16
     lsr	r7, r0, #16
-    ldr	r3, =0x04000052
+    ldr	r3, =REG_BLDALPHA
     lsl	r2, r7, #2
     lsl	r1, r7, #26
     lsr	r1, r1, #24
@@ -306,7 +306,7 @@
     b	.L_skip_9
     .ltorg
 .L_case_10:
-    ldr	r6, =0x02028160
+    ldr	r6, =DuelFieldState
     ldrh	r0, [r6, #6]
     ldr	r5, =BaseMemoryAddr
     ldrb	r3, [r5, #0]
@@ -317,7 +317,7 @@
     bl	F_080F240C
     lsl	r0, r0, #16
     lsr	r7, r0, #16
-    ldr	r3, =0x04000052
+    ldr	r3, =REG_BLDALPHA
     lsl	r2, r7, #2
     lsl	r1, r7, #26
     lsr	r1, r1, #24
@@ -342,18 +342,18 @@
     lsl	r4, r4, #2
     cmp	r1, r4
     blt	.L_skip_7
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #144
     strh	r0, [r1, #0]
     strh	r2, [r6, #6]
     strh	r2, [r6, #10]
 .L_skip_9:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
     strb	r0, [r1, #14]
 .L_skip_7:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrb	r0, [r0, #14]
     cmp	r0, #2
     beq	.L_skip_10
@@ -401,7 +401,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_14:
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     ldrh	r2, [r3, #6]
     add	r2, #1
     strh	r2, [r3, #6]
@@ -415,7 +415,7 @@
     sub	r0, r0, r1
     cmp	r2, r0
     blt	.L_skip_12
-    ldr	r1, =0x04000052
+    ldr	r1, =REG_BLDALPHA
     movs	r0, #16
     strh	r0, [r1, #0]
     movs	r0, #0
@@ -458,7 +458,7 @@
     bl	F_080E2378
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     ldrh	r2, [r3, #6]
     add	r2, #1
     strh	r2, [r3, #6]
@@ -473,13 +473,13 @@
     blt	.L_skip_12
     movs	r0, #0
     strh	r0, [r3, #6]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r2, #253
     lsl	r2, r2, #6
     add	r0, r2, #0
     strh	r0, [r1, #0]
 .L_skip_13:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
 .L_skip_14:
     ldrb	r0, [r1, #14]
     add	r0, #1
@@ -492,7 +492,7 @@
 .L_case_16:
     movs	r3, #0
     str	r3, [sp, #0]
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r0, [r0, #6]
     cmp	r0, #0
     bne	.L_skip_16
@@ -522,7 +522,7 @@
     mov	r2, r9
     sub	r4, r0, r2
     movs	r0, #70
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     ldrh	r3, [r3, #6]
     add	r2, r3, #0
     mul	r2, r0
@@ -638,7 +638,7 @@
     bgt	.L_skip_21
     b	.L_loop_3
 .L_skip_21:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r3, [r0, #6]
     mov	r1, sl
     ldrb	r1, [r1, #0]
@@ -648,7 +648,7 @@
     movs	r4, #20
     sub	r0, r4, r0
     asr	r0, r0, #1
-    ldr	r5, =0x02028160
+    ldr	r5, =DuelFieldState
     mov	r6, sl
     cmp	r3, r0
     blt	.L_skip_22
@@ -679,7 +679,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #16
     orr	r0, r1
-    ldr	r1, =0x04000052
+    ldr	r1, =REG_BLDALPHA
     strh	r0, [r1, #0]
 .L_skip_22:
     ldrh	r2, [r5, #6]
@@ -695,7 +695,7 @@
     sub	r0, r0, r1
     cmp	r2, r0
     blt	.L_skip_2
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     b	.L_skip_5
     .ltorg
 .L_case_5:
@@ -720,7 +720,7 @@
     .word .L_case_17
     .word .L_case_17
 .L_case_17:
-    ldr	r6, =0x02028160
+    ldr	r6, =DuelFieldState
     ldrh	r0, [r6, #6]
     ldr	r1, =BaseMemoryAddr
     ldrb	r1, [r1, #0]
@@ -731,7 +731,7 @@
     bl	F_080F240C
     lsl	r0, r0, #16
     lsr	r7, r0, #16
-    ldr	r2, =0x04000052
+    ldr	r2, =REG_BLDALPHA
     lsl	r1, r7, #2
     movs	r0, #16
     sub	r0, r0, r1
@@ -768,7 +768,7 @@
     strb	r0, [r1, #14]
     b	.L_skip_2
 .L_case_6:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #0
     strh	r0, [r1, #6]
     movs	r2, #128
@@ -800,7 +800,7 @@
     pop	{r1}
     bx	r1
     .hword 0x0000
-    ldr	r1, =0x04000006
+    ldr	r1, =REG_VCOUNT
     ldrh	r0, [r1, #0]
     cmp	r0, #79
     bls	.L_skip_27
@@ -808,8 +808,8 @@
     cmp	r0, #227
     bne	.L_skip_28
 .L_skip_27:
-    ldr	r2, =0x04000012
-    ldr	r1, =0x02028160
+    ldr	r2, =REG_BG0VOFS
+    ldr	r1, =DuelFieldState
     movs	r0, #40
     ldrh	r1, [r1, #6]
     sub	r0, r0, r1
@@ -817,8 +817,8 @@
     b	.L_return
     .ltorg
 .L_skip_28:
-    ldr	r0, =0x04000012
-    ldr	r1, =0x02028160
+    ldr	r0, =REG_BG0VOFS
+    ldr	r1, =DuelFieldState
     ldrh	r1, [r1, #6]
     ldr	r2, =0x0000FFD8
     add	r1, r1, r2

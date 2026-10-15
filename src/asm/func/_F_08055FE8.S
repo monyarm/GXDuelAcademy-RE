@@ -16,7 +16,7 @@
     ldrb	r1, [r5, #8]
     and	r0, r1
     strb	r0, [r5, #8]
-    ldr	r0, =0x094690B4
+    ldr	r0, =str_select_card_on_the_field_to_destroy
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14
@@ -142,7 +142,7 @@
     .ltorg
 .L_skip_8:
     movs	r5, #5
-    ldr	r7, =0x02027860
+    ldr	r7, =TargetSelect
 .L_loop:
     add	r0, r5, r7
     ldrb	r4, [r0, #0]
@@ -173,7 +173,7 @@
     .ltorg
 .L_skip_12:
     movs	r5, #0
-    ldr	r7, =0x02027860
+    ldr	r7, =TargetSelect
 .L_loop_2:
     add	r0, r5, r7
     ldrb	r4, [r0, #0]
@@ -279,15 +279,15 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x09469608
+    ldr	r0, =str_select_opponent_s_spell_trap_card_to_des
     b	.L_skip_22
     .ltorg
 .L_skip_21:
-    ldr	r0, =0x0946A9A4
+    ldr	r0, =str_select_opponent_s_card_to_destroy
     b	.L_skip_22
     .ltorg
 .L_skip_20:
-    ldr	r0, =0x0946911A
+    ldr	r0, =str_select_monster_to_destroy
 .L_skip_22:
     bl	AskQuestion
     ldr	r2, =EffectContext

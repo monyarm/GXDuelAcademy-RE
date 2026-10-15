@@ -64,7 +64,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x0946A5E0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su
     bl	AskQuestion
     b	.L_skip_8
     .ltorg
@@ -102,7 +102,7 @@
     b	.L_skip_8
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -129,7 +129,7 @@
     ldrb	r1, [r6, #8]
     and	r0, r1
     strb	r0, [r6, #8]
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

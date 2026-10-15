@@ -7,9 +7,9 @@
     push	{r5, r6, r7}
     sub	sp, #4
     add	r4, r0, #0
-    ldr	r0, =0x03001860
+    ldr	r0, =UnkRam_03001860
     mov	sl, r0
-    ldr	r3, =0x097D7A7C
+    ldr	r3, =table_17D7A7C
     lsl	r1, r1, #4
     add	r0, r3, #0
     add	r0, #8
@@ -34,10 +34,10 @@
     lsl	r0, r0, #1
     add	r9, r0
     lsl	r4, r4, #11
-    ldr	r1, =0x06014000
+    ldr	r1, =OBJ_VRAM + 0x4000
     add	r5, r4, r1
     movs	r0, #16
-    ldr	r2, =0x06014180
+    ldr	r2, =OBJ_VRAM + 0x4180
     add	r6, r4, r2
     mov	r3, sl
     strh	r0, [r3, #18]
@@ -72,7 +72,7 @@
     movs	r0, #14
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
     ldrb	r5, [r2, #16]
@@ -108,12 +108,12 @@
     add	r2, r4, #0
     bl	F_080E03B8
     ldr	r1, [sp, #0]
-    ldr	r2, =0x06014000
+    ldr	r2, =OBJ_VRAM + 0x4000
     add	r0, r1, r2
     movs	r1, #0
     bl	F_080E0FC8
     movs	r7, #0
-    ldr	r0, =0x097D7178
+    ldr	r0, =L_08017D7100 + 0x78
     ldrh	r3, [r0, #12]
     movs	r4, #31
     mov	r2, sl

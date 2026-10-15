@@ -1,7 +1,7 @@
 .file "_F_080C8A68.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r4, =0x0202B000
+    ldr	r4, =TimedDuelScreen
     add	r0, r4, #0
     movs	r1, #10
     bl	FastClearMemory

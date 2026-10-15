@@ -6,7 +6,7 @@
     movs	r7, #0
     cmp	r4, #47
     bls	.L_skip
-    ldr	r5, =0x0946D25C
+    ldr	r5, =str_all_packs
     b	.L_skip_2
     .ltorg
 .L_skip:
@@ -17,7 +17,7 @@
     beq	.L_skip_2
     movs	r7, #1
 .L_skip_2:
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -38,7 +38,7 @@
     bl	F_080E03B8
     cmp	r7, #0
     beq	.L_skip_3
-    ldr	r4, =0x0946D612
+    ldr	r4, =str_comp
     add	r0, r4, #0
     bl	F_080DE72C
     lsl	r0, r0, #16
@@ -56,10 +56,10 @@
     add	r3, r4, #0
     bl	F_080E03B8
 .L_skip_3:
-    ldr	r0, =0x060080C0
+    ldr	r0, =VRAM + 0x80C0
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r2, =0x0200AAA0
+    ldr	r2, =CardListScreen + 0x800
     movs	r1, #6
     movs	r0, #63
 .L_loop:

@@ -82,7 +82,7 @@
     cmp	r0, #3
     blt	.L_skip_7
 .L_skip_8:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0

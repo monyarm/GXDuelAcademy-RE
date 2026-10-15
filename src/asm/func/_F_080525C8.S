@@ -169,18 +169,18 @@
     cmp	r1, r0
     bne	.L_skip_14
 .L_skip_12:
-    ldr	r0, =0x0946911A
+    ldr	r0, =str_select_monster_to_destroy
     bl	AskQuestion
     b	.L_skip_18
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x09469136
+    ldr	r0, =str_select_monster_to_return_to_the_hand
     bl	AskQuestion
     b	.L_skip_18
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x0946915C
+    ldr	r0, =str_select_1_monster_as_a_target
     bl	AskQuestion
 .L_skip_18:
     mov	r0, sl
@@ -212,7 +212,7 @@
 .L_skip_21:
     b	.L_skip_8
 .L_skip_2:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0

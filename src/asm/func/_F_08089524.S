@@ -4,10 +4,10 @@
     mov	r7, r9
     mov	r6, r8
     push	{r6, r7}
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     mov	r9, r0
     movs	r4, #0
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #8]
     lsl	r0, r0, #20
     lsr	r0, r0, #20
@@ -22,7 +22,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r2, =0x00001818
     add	r1, r1, r2
     b	.L_skip_5
@@ -33,7 +33,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x00001818
     add	r1, r1, r0
 .L_skip_5:
@@ -48,7 +48,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldr	r0, [r0, #0]
     ldr	r1, =0x001FF800
     and	r0, r1
@@ -66,7 +66,7 @@
     lsl	r1, r0, #20
     lsr	r1, r1, #18
     add	r1, r9
-    ldr	r4, =0x0200A270
+    ldr	r4, =CardListParams
     ldr	r0, [r4, #4]
     movs	r2, #4
     bl	LoadDataInWordChuncks
@@ -81,7 +81,7 @@
     .ltorg
 .L_skip_6:
     movs	r6, #0
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldrh	r2, [r1, #8]
     lsl	r0, r2, #20
     lsr	r0, r0, #20
@@ -125,7 +125,7 @@
     ldrh	r0, [r0, #0]
     cmp	r5, r0
     bge	.L_skip_8
-    ldr	r7, =0x0200A270
+    ldr	r7, =CardListParams
     mov	r8, r7
     mov	r4, r9
 .L_loop_2:

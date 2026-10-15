@@ -8,9 +8,9 @@
     lsr	r5, r0, #16
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r3, =0x0200AF2C
+    ldr	r3, =CardListScreen + 0xC8C
     movs	r4, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     mov	r8, r0
     ldr	r7, =0x000090AA
     mov	ip, r7

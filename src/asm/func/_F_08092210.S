@@ -11,7 +11,7 @@
     str	r0, [sp, #0]
     movs	r1, #0
     str	r1, [sp, #4]
-    ldr	r0, =0x020281F8
+    ldr	r0, =UnkRam_020281F8
     ldrh	r1, [r0, #4]
     lsr	r0, r1, #4
     lsl	r0, r0, #24
@@ -35,7 +35,7 @@
     lsr	r0, r0, #24
     str	r0, [sp, #8]
 .L_skip:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     ldrb	r4, [r2, #3]
     lsl	r0, r4, #29
     lsr	r0, r0, #30
@@ -111,7 +111,7 @@
     mov	r9, r1
     lsr	r3, r3, #16
     mov	r8, r3
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     add	r2, r1, #0
     add	r2, #41
     add	r4, r1, #0
@@ -167,7 +167,7 @@
     lsr	r0, r0, #16
     mov	r9, r0
 .L_skip_12:
-    ldr	r1, =0x020281F8
+    ldr	r1, =UnkRam_020281F8
     ldrh	r2, [r1, #6]
     lsl	r0, r2, #4
     mov	r6, r8
@@ -185,7 +185,7 @@
     add	r0, r9
     str	r0, [sp, #20]
 .L_loop_4:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r0, [r0, #24]
     lsl	r0, r0, #7
     lsr	r0, r0, #16
@@ -213,7 +213,7 @@
     lsr	r0, r0, #16
     mov	r8, r0
     movs	r4, #0
-    ldr	r6, =0x02019F00
+    ldr	r6, =DuelState
     ldrh	r6, [r6, #24]
     lsl	r0, r6, #23
     lsr	r0, r0, #28
@@ -239,7 +239,7 @@
     sub	r2, #18
     cmp	r3, #0
     beq	.L_skip_20
-    ldr	r3, =0x020281F8
+    ldr	r3, =UnkRam_020281F8
     ldrb	r3, [r3, #1]
     ldr	r5, [sp, #12]
     add	r0, r3, #0
@@ -275,7 +275,7 @@
     mov	sl, r2
     mov	r6, r8
     add	r6, sl
-    ldr	r3, =0x020281F8
+    ldr	r3, =UnkRam_020281F8
     ldrb	r3, [r3, #1]
     ldr	r5, [sp, #12]
     add	r0, r3, #0
@@ -295,7 +295,7 @@
     movs	r1, #128
     lsl	r1, r1, #8
     bl	F_080E2DF4
-    ldr	r3, =0x020281F8
+    ldr	r3, =UnkRam_020281F8
     ldrb	r3, [r3, #1]
     add	r0, r3, #0
     mul	r0, r5
@@ -333,7 +333,7 @@
     add	r0, #2
     add	r0, r8
     str	r0, [sp, #24]
-    ldr	r2, =0x020281F8
+    ldr	r2, =UnkRam_020281F8
     mov	sl, r2
     str	r6, [sp, #28]
     ldr	r0, =table_17ED9F8
@@ -397,7 +397,7 @@
     lsl	r0, r4, #16
     lsr	r0, r0, #16
     str	r0, [sp, #4]
-    ldr	r5, =0x020281F8
+    ldr	r5, =UnkRam_020281F8
 .L_skip_15:
     ldr	r6, [sp, #32]
     lsl	r0, r6, #16
@@ -410,7 +410,7 @@
     lsl	r0, r1, #16
     lsr	r0, r0, #16
     mov	r9, r0
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #6
     ldrb	r2, [r1, #3]
     and	r0, r2

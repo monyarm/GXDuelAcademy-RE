@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r5, =0x03002E70
+    ldr	r5, =UnkRam_03002E70
     ldrh	r0, [r5, #18]
     cmp	r0, #1
     beq	.L_skip
@@ -32,10 +32,10 @@
     strh	r0, [r1, #0]
     b	.L_skip_7
 .L_skip:
-    ldr	r4, =0x0202B0C0
-    ldr	r0, =0x06014200
+    ldr	r4, =ScreenWork
+    ldr	r0, =OBJ_VRAM + 0x4200
     mov	r8, r0
-    ldr	r7, =0x06016300
+    ldr	r7, =OBJ_VRAM + 0x6300
     movs	r6, #0
     movs	r1, #128
     lsl	r1, r1, #2
@@ -62,8 +62,8 @@
     add	r6, #1
     cmp	r6, #7
     bls	.L_loop
-    ldr	r0, =0x05000300
-    ldr	r2, =0x09772E20
+    ldr	r0, =OBJ_PLTT + 0x100
+    ldr	r2, =location_thumb_root + 0xC
     ldr	r1, =BaseMemoryAddr
     ldr	r3, =0x0000384D
     add	r1, r1, r3

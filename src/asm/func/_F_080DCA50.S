@@ -18,15 +18,15 @@
     add	r0, r4, #0
     mov	r1, sp
     bl	F_080DC970
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip
-    ldr	r1, =0x0946CD24
+    ldr	r1, =str_6_d_7
     add	r0, r5, #0
     bl	F_080E1E08
-    ldr	r1, =0x097F3B4C
+    ldr	r1, =calendar_month_table
     ldr	r0, [sp, #4]
     sub	r0, #1
     lsl	r0, r0, #2
@@ -56,7 +56,7 @@
     beq	.L_skip_4
     add	r0, r5, #0
     add	r0, #10
-    ldr	r2, =0x097F3BAC
+    ldr	r2, =calendar_weekday_table
     lsl	r1, r7, #2
     add	r1, r1, r2
     ldr	r1, [r1, #0]
@@ -69,7 +69,7 @@
     strb	r6, [r5, #8]
     b	.L_skip_5
 .L_skip:
-    ldr	r1, =0x0946CD24
+    ldr	r1, =str_6_d_7
     ldr	r2, [sp, #8]
     add	r0, r5, #0
     bl	ReplaceIntegerInTemplate
@@ -116,15 +116,15 @@
     .word .L_case_4
     .word .L_case
 .L_case:
-    ldr	r1, =0x097D7588
+    ldr	r1, =str_st
     b	.L_skip_6
     .ltorg
 .L_case_2:
-    ldr	r1, =0x097D758C
+    ldr	r1, =str_nd
     b	.L_skip_6
     .ltorg
 .L_case_3:
-    ldr	r1, =0x097D7590
+    ldr	r1, =str_rd
 .L_skip_6:
     add	r0, r5, #0
     bl	F_080E1E20
@@ -132,11 +132,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r1, =0x097D7594
+    ldr	r1, =str_th
     add	r0, r5, #0
     bl	F_080E1E20
 .L_skip_7:
-    ldr	r0, =0x097F3B4C
+    ldr	r0, =calendar_month_table
     ldr	r1, [sp, #4]
     sub	r1, #1
     lsl	r1, r1, #2
@@ -146,10 +146,10 @@
     bl	F_080E1E20
     cmp	r6, #0
     beq	.L_skip_5
-    ldr	r1, =0x097D7598
+    ldr	r1, =str_item_10
     add	r0, r5, #0
     bl	F_080E1E20
-    ldr	r1, =0x097F3BAC
+    ldr	r1, =calendar_weekday_table
     lsl	r0, r7, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]

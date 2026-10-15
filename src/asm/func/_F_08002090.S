@@ -25,7 +25,7 @@
     lsl	r3, r3, #1
     add	r5, r5, r3
     lsl	r5, r5, #5
-    ldr	r3, =0x06004000
+    ldr	r3, =VRAM + 0x4000
     add	r5, r5, r3
     lsr	r3, r0, #18
     lsl	r3, r3, #2

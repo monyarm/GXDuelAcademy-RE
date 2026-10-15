@@ -4,8 +4,8 @@
     mov	r7, r9
     mov	r6, r8
     push	{r6, r7}
-    ldr	r2, =0x0200B2A0
-    ldr	r1, =0x04000050
+    ldr	r2, =CardListScreen + 0x1000
+    ldr	r1, =REG_BLDCNT
     ldr	r3, =0x00003F41
     add	r0, r3, #0
     strh	r0, [r1, #0]
@@ -19,10 +19,10 @@
     movs	r3, #0
     ldr	r1, =0xFFFFEF00
     add	r6, r2, r1
-    ldr	r7, =0x03000040
+    ldr	r7, =SysState
     mov	r8, r7
     mov	ip, r6
-    ldr	r0, =0x02019D38
+    ldr	r0, =CardListData + 0xE188
     mov	r9, r0
 .L_loop_2:
     add	r5, r3, #1

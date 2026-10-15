@@ -11,7 +11,7 @@
     lsr	r0, r0, #24
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =0x09469636
+    ldr	r0, =str_select_face_down_monster_to_remove
     bl	AskQuestion
     movs	r0, #16
     neg	r0, r0

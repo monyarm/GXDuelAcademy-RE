@@ -1,7 +1,7 @@
 .file "_F_080BFA24.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r0, =0x000070C0
     add	r6, r3, r0
     ldr	r0, [r6, #0]
@@ -15,7 +15,7 @@
     ldrh	r0, [r0, #0]
     cmp	r0, #4
     bhi	.L_skip
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     ldr	r0, =0x0000E188
     add	r3, r3, r0
     ldr	r0, [r3, #0]
@@ -69,7 +69,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r6, =0x0200A2A0
+    ldr	r6, =CardListScreen
     ldr	r1, =0x0000E188
     add	r0, r3, r1
     ldr	r0, [r0, #0]

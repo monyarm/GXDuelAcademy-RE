@@ -1,9 +1,9 @@
 .file "_F_080C47B8.S"
 .thumb
     push	{r4, lr}
-    ldr	r2, =0x04000048
+    ldr	r2, =REG_WININ
     ldrh	r3, [r2, #0]
-    ldr	r1, =0x04000042
+    ldr	r1, =REG_WIN1H
     movs	r0, #240
     strh	r0, [r1, #0]
     add	r1, #4

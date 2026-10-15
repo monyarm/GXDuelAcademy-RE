@@ -5,7 +5,7 @@
     push	{r7}
     sub	sp, #4
     movs	r7, #16
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, [r1, #0]
     lsl	r0, r0, #15
     lsr	r0, r0, #24
@@ -31,7 +31,7 @@
     .word .L_case_8
     .word .L_case_9
 .L_case:
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     movs	r0, #32
     movs	r1, #0
     ldrh	r2, [r3, #4]
@@ -85,7 +85,7 @@
     sub	r0, r1, #2
 .L_skip_5:
     strb	r0, [r2, #25]
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     ldrb	r1, [r4, #25]
     add	r1, #2
     lsl	r1, r1, #24
@@ -114,7 +114,7 @@
     sub	r0, r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r5, =0x020278D0
+    ldr	r5, =PromptState
     ldr	r1, =0x00000805
     add	r5, r5, r1
     ldrb	r3, [r5, #0]
@@ -183,13 +183,13 @@
     strh	r0, [r6, #6]
     b	.L_skip_2
 .L_case_4:
-    ldr	r6, =0x02028160
+    ldr	r6, =DuelFieldState
     movs	r0, #104
     ldrh	r2, [r6, #6]
     sub	r0, r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r5, =0x020278D0
+    ldr	r5, =PromptState
     ldr	r1, =0x00000805
     add	r5, r5, r1
     ldrb	r3, [r5, #0]
@@ -234,13 +234,13 @@
     b	.L_skip_7
     .ltorg
 .L_case_5:
-    ldr	r6, =0x02028160
+    ldr	r6, =DuelFieldState
     movs	r0, #88
     ldrh	r2, [r6, #6]
     sub	r0, r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r5, =0x020278D0
+    ldr	r5, =PromptState
     ldr	r1, =0x00000805
     add	r5, r5, r1
     ldrb	r3, [r5, #0]
@@ -286,14 +286,14 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     mov	r8, r2
     movs	r0, #72
     ldrh	r1, [r2, #6]
     sub	r0, r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r5, =0x020278D0
+    ldr	r5, =PromptState
     ldr	r2, =0x00000805
     add	r5, r5, r2
     ldrb	r3, [r5, #0]
@@ -344,14 +344,14 @@
     b	.L_skip_8
     .ltorg
 .L_case_7:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     mov	r8, r2
     movs	r0, #56
     ldrh	r1, [r2, #6]
     sub	r0, r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r5, =0x020278D0
+    ldr	r5, =PromptState
     ldr	r2, =0x00000805
     add	r5, r5, r2
     ldrb	r3, [r5, #0]
@@ -421,14 +421,14 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     mov	r8, r2
     movs	r0, #40
     ldrh	r1, [r2, #6]
     sub	r0, r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r5, =0x020278D0
+    ldr	r5, =PromptState
     ldr	r2, =0x00000805
     add	r5, r5, r2
     ldrb	r3, [r5, #0]
@@ -547,14 +547,14 @@
     b	.L_skip_2
     .ltorg
 .L_case_9:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     mov	r8, r2
     movs	r0, #24
     ldrh	r1, [r2, #6]
     sub	r0, r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r5, =0x020278D0
+    ldr	r5, =PromptState
     ldr	r2, =0x00000805
     add	r5, r5, r2
     ldrb	r3, [r5, #0]
@@ -668,7 +668,7 @@
     movs	r2, #4
     bl	F_08095898
 .L_skip_2:
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     ldr	r4, [r3, #0]
     lsl	r1, r4, #15
     lsr	r0, r1, #24

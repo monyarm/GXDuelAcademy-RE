@@ -1,7 +1,7 @@
 .file "_F_0800AF48.S"
 .thumb
     push	{r4, lr}
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrb	r1, [r0, #4]
     ldrh	r3, [r0, #4]
     lsr	r2, r3, #8

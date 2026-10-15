@@ -7,7 +7,7 @@ GetCardNameOrYesNoString:
     beq	.L_skip
     cmp	r2, #1
     beq	.L_skip_2
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -21,11 +21,11 @@ GetCardNameOrYesNoString:
     b	.L_skip_4
     .ltorg
 .L_skip:
-    ldr	r0, =0x0946C59A
+    ldr	r0, =str_yes
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x0946C59E
+    ldr	r0, =str_no
     b	.L_return
     .ltorg
 .L_skip_4:
@@ -45,7 +45,7 @@ GetCardNameOrYesNoString:
     lsl	r0, r2, #16
     lsr	r0, r0, #16
     bl	F_080DD72C
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1

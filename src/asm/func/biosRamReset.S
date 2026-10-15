@@ -1,10 +1,10 @@
 .file "biosRamReset.S"
 .thumb
 BiosRamReset:
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     movs	r2, #0
     strb	r2, [r3, #0]
-    ldr	r3, =0x03007FFA
+    ldr	r3, =UnkRam_03007FFA
 F_080F2224:
     movs	r2, #0
     strb	r2, [r3, #0]

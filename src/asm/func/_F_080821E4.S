@@ -1,6 +1,6 @@
 .file "_F_080821E4.S"
 .thumb
-    ldr	r0, =0x0202822C
+    ldr	r0, =UnkRam_0202822C
     ldrb	r1, [r0, #1]
     add	r2, r1, #1
     strb	r2, [r0, #1]
@@ -8,7 +8,7 @@
     lsr	r1, r1, #24
     cmp	r1, #64
     bhi	.L_skip
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r2, r0

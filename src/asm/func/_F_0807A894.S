@@ -15,7 +15,7 @@
     movs	r2, #4
     add	r2, sl
     mov	ip, r2
-    ldr	r7, =0x09472826
+    ldr	r7, =str_on_the_duel_screen_you_place_your_cards
     mov	r8, r7
 .L_loop:
     add	r0, r6, r5

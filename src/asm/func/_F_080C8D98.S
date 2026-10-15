@@ -1,7 +1,7 @@
 .file "_F_080C8D98.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r5, =0x0202B000
+    ldr	r5, =TimedDuelScreen
     ldrb	r0, [r5, #10]
     lsl	r2, r0, #28
     lsr	r0, r2, #28
@@ -29,7 +29,7 @@
     bl	F_080C8940
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =0x06000800
+    ldr	r0, =VRAM + 0x800
     movs	r1, #128
     lsl	r1, r1, #5
     bl	FastClearMemory

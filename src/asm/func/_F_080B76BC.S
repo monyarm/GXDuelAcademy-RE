@@ -12,7 +12,7 @@
     mov	r9, r0
     movs	r1, #0
     movs	r4, #0
-    ldr	r0, =0x02019D3C
+    ldr	r0, =CardListData + 0xE18C
     ldrh	r2, [r0, #0]
     movs	r3, #1
 .L_loop:
@@ -44,7 +44,7 @@
     lsl	r4, r4, #16
     lsr	r7, r4, #16
     movs	r4, #11
-    ldr	r1, =0x02019D3C
+    ldr	r1, =CardListData + 0xE18C
     mov	sl, r1
 .L_loop_2:
     mov	r3, sl

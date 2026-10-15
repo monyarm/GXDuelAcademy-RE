@@ -41,7 +41,7 @@
     mov	r8, r0
     movs	r1, #1
     mov	r9, r1
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     movs	r0, #128
     lsl	r0, r0, #4
     add	r2, r2, r0
@@ -91,7 +91,7 @@
     movs	r3, #0
     add	r5, #1
     mov	r9, r5
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     movs	r0, #128
     lsl	r0, r0, #4
     add	r2, r2, r0

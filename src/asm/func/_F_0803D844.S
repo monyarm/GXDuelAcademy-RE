@@ -165,7 +165,7 @@
     asr	r0, r0, #7
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r2, =0x0202227C
+    ldr	r2, =UnkRam_0202227C
     add	r1, r1, r2
 .L_skip_15:
     ldr	r7, [r1, #0]
@@ -286,14 +286,14 @@
     bl	F_080184C0
     b	.L_skip_2
 .L_skip_22:
-    ldr	r1, =0x0946859A
+    ldr	r1, =str_there_are_several_face_up_monsters_with
     mov	r0, sp
     ldr	r2, [sp, #256]
     bl	F_080E1FF0
     b	.L_skip_24
     .ltorg
 .L_skip_23:
-    ldr	r1, =0x0946852A
+    ldr	r1, =str_there_are_several_face_up_monsters_with_2
     mov	r0, sp
     ldr	r2, [sp, #256]
     bl	F_080E1FF0

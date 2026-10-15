@@ -5,7 +5,7 @@
     movs	r0, #128
     lsl	r0, r0, #19
     ldrh	r4, [r0, #0]
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     movs	r1, #128
     lsl	r1, r1, #2
     bl	CallsFastClearMemory
@@ -28,28 +28,28 @@
     .word .L_case_2
     .word .L_case_3
 .L_case:
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     movs	r1, #128
     lsl	r1, r1, #8
     bl	CallsFastClearMemory
     b	.L_skip
     .ltorg
 .L_case_2:
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     movs	r1, #128
     lsl	r1, r1, #7
     bl	CallsFastClearMemory
     b	.L_skip
     .ltorg
 .L_case_3:
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     movs	r1, #128
     lsl	r1, r1, #7
     bl	CallsFastClearMemory
 .L_skip:
     cmp	r5, #0
     beq	.L_skip_2
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #222
     lsl	r1, r1, #1
     add	r0, r0, r1

@@ -74,7 +74,7 @@
     beq	.L_skip_11
     b	.L_skip_2
 .L_skip_11:
-    ldr	r0, =0x09467FF2
+    ldr	r0, =str_there_is_no_card_you_can_special_summon
     bl	AskQuestion
     b	.L_skip_2
     .ltorg
@@ -108,7 +108,7 @@
     movs	r0, #126
     b	.L_return
 .L_skip_12:
-    ldr	r0, =0x094680D0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_3
     bl	AskQuestion
     movs	r0, #127
     b	.L_return
@@ -147,7 +147,7 @@
     b	.L_return
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -161,7 +161,7 @@
     ldrb	r1, [r7, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldr	r1, [r4, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -296,7 +296,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_20:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r3, =0x00000816
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
@@ -304,7 +304,7 @@
     bne	.L_skip_27
     b	.L_skip_16
 .L_skip_27:
-    ldr	r0, =0x0946970C
+    ldr	r0, =str_select_card_to_put_spell_counter_on
     b	.L_skip_28
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -375,12 +375,12 @@
     bl	F_08035718
     cmp	r0, #0
     beq	.L_skip_16
-    ldr	r0, =0x09468860
+    ldr	r0, =str_will_you_set_a_monster_on_the_field
     b	.L_skip_38
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_36:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r3, =0x00000816
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
@@ -390,7 +390,7 @@
     bl	F_080318E4
     cmp	r0, #0
     beq	.L_skip_39
-    ldr	r0, =0x094688C6
+    ldr	r0, =str_select_card_in_the_list_to_set_on_the_fi
 .L_skip_28:
     bl	AskQuestion
 .L_skip_29:
@@ -398,7 +398,7 @@
     b	.L_skip_40
     .ltorg
 .L_skip_39:
-    ldr	r0, =0x0946A520
+    ldr	r0, =str_there_is_no_card_that_can_be_the_target
     bl	AskQuestion
     movs	r0, #10
     b	.L_skip_40
@@ -443,7 +443,7 @@
     ldrb	r7, [r7, #0]
     lsl	r0, r7, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -469,7 +469,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
-    ldr	r0, =0x09469380
+    ldr	r0, =str_put_spell_counter_on_the_card
 .L_skip_38:
     bl	AskYesOrNoQuestion
     movs	r0, #127

@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     movs	r4, #0
     movs	r2, #0
-    ldr	r6, =0x0203B540
+    ldr	r6, =ShopState
     movs	r5, #1
     ldr	r3, =BaseMemoryAddr
 .L_loop:

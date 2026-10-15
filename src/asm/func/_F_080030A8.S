@@ -13,7 +13,7 @@
     mov	sl, r1
     movs	r2, #0
     str	r2, [sp, #0]
-    ldr	r2, =0x0200A240
+    ldr	r2, =UnkRam_0200A240
     ldrb	r1, [r2, #0]
     and	r7, r1
     cmp	r7, #0
@@ -53,7 +53,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_4:
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     ldr	r0, [r2, #0]
     lsl	r0, r0, #15
     lsr	r0, r0, #18
@@ -64,13 +64,13 @@
 .L_skip_5:
     add	r5, r1, r0
 .L_skip_3:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_6
     add	r4, r5, #0
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
     ldrb	r3, [r2, #8]
@@ -109,7 +109,7 @@
     ldrb	r0, [r5, #0]
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r7, =0x02006190
+    ldr	r7, =TextState
     ldr	r6, =font_desc_glyphs
     movs	r3, #3
     neg	r3, r3
@@ -145,7 +145,7 @@
     b	.L_skip_9
     .ltorg
 .L_skip_8:
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     movs	r0, #1
     ldrb	r1, [r3, #8]
     orr	r1, r0
@@ -173,10 +173,10 @@
     cmp	r0, #0
     bne	.L_loop_2
 .L_skip_7:
-    ldr	r0, =0x0200A240
+    ldr	r0, =UnkRam_0200A240
     mov	r1, r8
     str	r1, [r0, #20]
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -184,12 +184,12 @@
     add	r6, r5, #0
     movs	r0, #2
     neg	r0, r0
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldrb	r2, [r2, #8]
     and	r0, r2
     movs	r1, #2
     orr	r0, r1
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     strb	r0, [r3, #8]
     lsl	r0, r0, #30
     lsr	r0, r0, #31
@@ -253,10 +253,10 @@
 .L_skip_10:
     add	r6, r5, #0
     movs	r0, #2
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldrb	r2, [r2, #8]
     orr	r0, r2
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     strb	r0, [r3, #8]
     lsl	r1, r0, #30
     lsr	r1, r1, #31
@@ -296,7 +296,7 @@
     ldrb	r0, [r6, #0]
     cmp	r0, #0
     beq	.L_skip_14
-    ldr	r0, =0x02006190
+    ldr	r0, =TextState
     mov	r9, r0
     ldr	r1, =font_desc_glyphs
     mov	r8, r1
@@ -346,7 +346,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #1
     ldrb	r1, [r2, #8]
     orr	r1, r0
@@ -410,7 +410,7 @@
     cmp	r0, #0
     bne	.L_loop_3
 .L_skip_14:
-    ldr	r0, =0x06007040
+    ldr	r0, =VRAM + 0x7040
     movs	r1, #15
     bl	F_080E0A84
     ldr	r2, [sp, #0]
@@ -419,13 +419,13 @@
     movs	r4, #193
     lsl	r4, r4, #1
     movs	r1, #0
-    ldr	r6, =0x0200A240
+    ldr	r6, =UnkRam_0200A240
 .L_loop_6:
     add	r0, r1, #0
     add	r0, #18
     lsl	r0, r0, #16
     lsr	r0, r0, #10
-    ldr	r3, =0x06000800
+    ldr	r3, =VRAM + 0x800
     add	r2, r0, r3
     add	r5, r1, #1
     movs	r3, #31
@@ -460,9 +460,9 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
-    ldr	r1, =0x06000C80
+    ldr	r1, =VRAM + 0xC80
     movs	r3, #0
-    ldr	r6, =0x0200A240
+    ldr	r6, =UnkRam_0200A240
     movs	r0, #193
     lsl	r0, r0, #1
     add	r2, r0, #0
@@ -476,7 +476,7 @@
 .L_skip_22:
     movs	r1, #0
     str	r1, [r6, #24]
-    ldr	r0, =0x04000014
+    ldr	r0, =REG_BG1HOFS
     strh	r1, [r0, #0]
     add	sp, #4
     pop	{r3, r4, r5}

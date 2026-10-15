@@ -6,7 +6,7 @@
     mov	r8, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r4, =0x02028250
+    ldr	r4, =UnkRam_02028250
     ldrh	r5, [r4, #2]
     lsl	r2, r5, #19
     lsr	r2, r2, #20

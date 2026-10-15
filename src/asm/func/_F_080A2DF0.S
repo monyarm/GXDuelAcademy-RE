@@ -1,6 +1,6 @@
 .file "_F_080A2DF0.S"
 .thumb
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     ldrh	r2, [r1, #0]
     ldr	r3, =0x0000FFFC
     add	r0, r3, #0
@@ -8,7 +8,7 @@
     strh	r0, [r1, #0]
     ldrh	r0, [r1, #0]
     strh	r0, [r1, #0]
-    ldr	r2, =0x0400000A
+    ldr	r2, =REG_BG1CNT
     ldrh	r1, [r2, #0]
     add	r0, r3, #0
     and	r0, r1
@@ -17,7 +17,7 @@
     movs	r1, #1
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x0400000C
+    ldr	r1, =REG_BG2CNT
     ldrh	r2, [r1, #0]
     add	r0, r3, #0
     and	r0, r2

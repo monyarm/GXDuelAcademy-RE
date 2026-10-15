@@ -1,7 +1,7 @@
 .file "_F_0809022C.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, [r1, #0]
     lsl	r0, r0, #15
     lsr	r0, r0, #24
@@ -23,7 +23,7 @@
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     movs	r0, #240
     strh	r0, [r1, #0]
     add	r1, #4
@@ -58,7 +58,7 @@
     add	r2, r0, r2
     movs	r6, #0
     strh	r2, [r5, #6]
-    ldr	r4, =0x04000044
+    ldr	r4, =REG_WIN0V
     add	r3, r2, #0
     add	r1, r3, #0
     add	r1, #80
@@ -77,15 +77,15 @@
     b	.L_skip_2
 .L_skip_4:
     strh	r6, [r5, #6]
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     strh	r6, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x03000000
-    ldr	r0, =0x08090131
+    ldr	r1, =IrqHandlerTable
+    ldr	r0, =F_0808FA20 + 0x711
     str	r0, [r1, #4]
     strh	r7, [r3, #0]
     strh	r6, [r3, #0]
@@ -121,15 +121,15 @@
     ldrh	r2, [r5, #6]
     cmp	r2, #39
     bls	.L_skip_2
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     strh	r4, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1
     strh	r0, [r2, #0]
     strh	r6, [r3, #0]
-    ldr	r0, =0x04000012
+    ldr	r0, =REG_BG0VOFS
     strh	r4, [r0, #0]
     movs	r2, #128
     lsl	r2, r2, #19
@@ -159,7 +159,7 @@
     cmp	r0, #0
     beq	.L_skip_2
     bl	F_08099A84
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     ldr	r2, [r3, #0]
     lsl	r1, r2, #15
     lsr	r1, r1, #24

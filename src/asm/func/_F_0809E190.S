@@ -1,11 +1,11 @@
 .file "_F_0809E190.S"
 .thumb
     push	{lr}
-    ldr	r1, =0x085EF5F4
+    ldr	r1, =sound_sfx_index
     lsl	r0, r0, #1
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     movs	r1, #170
     lsl	r1, r1, #1
     add	r2, r0, r1

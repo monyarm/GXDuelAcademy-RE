@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     movs	r5, #0
-    ldr	r2, =0x0203B520
+    ldr	r2, =UnkRam_0203B520
     movs	r0, #2
     ldrb	r1, [r2, #0]
     and	r0, r1
@@ -13,7 +13,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r4, =0x02028250
+    ldr	r4, =UnkRam_02028250
     movs	r0, #1
     ldrb	r1, [r4, #0]
     and	r0, r1

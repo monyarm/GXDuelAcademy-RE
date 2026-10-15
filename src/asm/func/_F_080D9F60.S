@@ -5,8 +5,8 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r4, =0x0203B540
-    ldr	r0, =0x0203B5B3
+    ldr	r4, =ShopState
+    ldr	r0, =UnkRam_0203B5B3
     ldrb	r1, [r0, #0]
     lsl	r0, r1, #29
     lsr	r0, r0, #30
@@ -79,7 +79,7 @@
     sub	r3, r4, r5
     add	r0, r6, #0
     bl	F_080D7978
-    ldr	r3, =0x0203B5B3
+    ldr	r3, =UnkRam_0203B5B3
     ldrb	r3, [r3, #0]
     lsr	r0, r3, #3
     movs	r1, #31
@@ -120,7 +120,7 @@
     sub	r4, r4, r5
     add	r3, r4, #0
     bl	F_080D7978
-    ldr	r4, =0x0203B5B3
+    ldr	r4, =UnkRam_0203B5B3
     ldrb	r4, [r4, #0]
     lsr	r1, r4, #3
     movs	r0, #31
@@ -169,7 +169,7 @@
     bl	F_080D7978
 .L_skip_5:
     ldr	r2, =sine_table
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     movs	r0, #115
     add	r0, r0, r4
     mov	r8, r0
@@ -321,7 +321,7 @@
     add	r0, r1, #0
     add	r1, r6, #0
     bl	F_080D7978
-    ldr	r3, =0x0203B5B3
+    ldr	r3, =UnkRam_0203B5B3
     ldrb	r3, [r3, #0]
     lsr	r0, r3, #3
     movs	r1, #31
@@ -362,7 +362,7 @@
     sub	r4, r4, r5
     add	r3, r4, #0
     bl	F_080D7978
-    ldr	r0, =0x0203B5B3
+    ldr	r0, =UnkRam_0203B5B3
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #3
     movs	r0, #31
@@ -411,7 +411,7 @@
     bl	F_080D7978
 .L_skip_10:
     ldr	r2, =sine_table
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     movs	r0, #115
     add	r0, r0, r4
     mov	r8, r0
@@ -524,7 +524,7 @@
     movs	r0, #1
     b	.L_return
 .L_skip_12:
-    ldr	r2, =0x0203B540
+    ldr	r2, =ShopState
     add	r3, r2, #0
     add	r3, #115
     movs	r0, #7

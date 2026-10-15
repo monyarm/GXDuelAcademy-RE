@@ -7,7 +7,7 @@
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     bl	F_080B01AC
-    ldr	r5, =0x0200BBB0
+    ldr	r5, =CardListData
     ldr	r0, =BaseMemoryAddr
     mov	r8, r0
     ldrb	r1, [r0, #1]
@@ -50,7 +50,7 @@
     and	r0, r1
     orr	r0, r4
     strb	r0, [r5, #0]
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r3, =0x00004CE8
     add	r8, r3
     mov	r4, r8

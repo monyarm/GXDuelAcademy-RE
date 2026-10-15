@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     ldr	r1, =D_097F3528
-    ldr	r4, =0x02019D70
+    ldr	r4, =UnkRam_02019D70
     ldrb	r2, [r4, #0]
     lsl	r0, r2, #2
     add	r0, r0, r1
@@ -29,9 +29,9 @@
     pop	{r4}
     pop	{r1}
     bx	r1
-    ldr	r2, =0x04000014
-    ldr	r1, =0x0202B0C0
-    ldr	r0, =0x04000006
+    ldr	r2, =REG_BG1HOFS
+    ldr	r1, =ScreenWork
+    ldr	r0, =REG_VCOUNT
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #1
     add	r0, r0, r1

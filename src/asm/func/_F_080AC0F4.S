@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r1, =0x0203B520
+    ldr	r1, =UnkRam_0203B520
     movs	r0, #2
     ldrb	r1, [r1, #0]
     and	r0, r1

@@ -4,7 +4,7 @@
     movs	r0, #32
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r1, #2
     neg	r1, r1
     ldrb	r0, [r2, #8]
@@ -33,12 +33,12 @@
     add	r0, r0, r4
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r3, =0x097D77A8
+    ldr	r3, =str_push_select_button
     movs	r0, #80
     movs	r1, #1
     movs	r2, #21
     bl	F_080E087C
-    ldr	r0, =0x06005A00
+    ldr	r0, =VRAM + 0x5A00
     movs	r1, #12
     bl	F_080E0A84
     pop	{r4}

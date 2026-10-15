@@ -11,7 +11,7 @@
     beq	.L_skip
     cmp	r2, #1
     beq	.L_skip_2
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -23,7 +23,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r1, [r0, #14]
     add	r1, #8
     b	.L_skip_5
@@ -36,13 +36,13 @@
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r1, [r0, #14]
     add	r1, #8
     b	.L_skip_5
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r1, [r0, #14]
     sub	r1, #8
 .L_skip_5:
@@ -78,7 +78,7 @@
     add	r2, r3, #0
     orr	r1, r2
     strh	r1, [r0, #0]
-    ldr	r2, =0x06000100
+    ldr	r2, =VRAM + 0x100
     movs	r3, #192
     movs	r0, #0
     ldr	r1, =0xFFFFA000
@@ -178,10 +178,10 @@
     movs	r1, #128
     lsl	r1, r1, #2
     bl	FastClearMemory
-    ldr	r4, =0x04000208
+    ldr	r4, =REG_IME
     movs	r5, #0
     strh	r5, [r4, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r3, [r2, #0]
     ldr	r1, =0x0000FFFD
     add	r0, r1, #0
@@ -193,7 +193,7 @@
     ldrh	r0, [r2, #0]
     and	r1, r0
     strh	r1, [r2, #0]
-    ldr	r1, =0x03000000
+    ldr	r1, =IrqHandlerTable
     movs	r0, #0
     str	r0, [r1, #4]
     strh	r3, [r4, #0]

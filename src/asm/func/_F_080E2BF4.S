@@ -4,7 +4,7 @@
     movs	r0, #0
     movs	r1, #128
     bl	F_080E2B98
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #222
     lsl	r0, r0, #1
     add	r2, r2, r0

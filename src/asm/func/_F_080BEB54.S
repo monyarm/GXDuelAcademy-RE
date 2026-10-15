@@ -1,7 +1,7 @@
 .file "_F_080BEB54.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     add	r0, r5, #0
     add	r0, #32
     ldrb	r0, [r0, #0]

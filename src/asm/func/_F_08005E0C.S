@@ -13,11 +13,11 @@
     mov	sl, r1
     ldr	r2, [r1, #0]
     mov	r8, r2
-    ldr	r3, =0x02027881
+    ldr	r3, =UnkRam_02027881
     ldrb	r3, [r3, #0]
     lsl	r0, r3, #25
     lsr	r7, r0, #28
-    ldr	r5, =0x03000040
+    ldr	r5, =SysState
     movs	r6, #138
     lsl	r6, r6, #2
     add	r2, r5, r6
@@ -104,11 +104,11 @@
     lsl	r1, r7, #3
     movs	r0, #121
     neg	r0, r0
-    ldr	r3, =0x02027881
+    ldr	r3, =UnkRam_02027881
     ldrb	r3, [r3, #0]
     and	r0, r3
     orr	r0, r1
-    ldr	r6, =0x02027881
+    ldr	r6, =UnkRam_02027881
     strb	r0, [r6, #0]
 .L_skip:
     bl	F_080061E8

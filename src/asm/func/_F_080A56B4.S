@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     sub	sp, #4
     add	r6, r0, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -16,7 +16,7 @@
     bls	.L_skip_2
     movs	r6, #99
 .L_skip_2:
-    ldr	r0, =0x06012E80
+    ldr	r0, =OBJ_VRAM + 0x2E80
     ldr	r5, =exam_ui_tiles_table
     ldr	r1, [r5, #52]
     movs	r2, #4
@@ -24,7 +24,7 @@
     bl	F_080E3D74
     cmp	r6, #9
     bhi	.L_skip_3
-    ldr	r5, =0x06012F00
+    ldr	r5, =OBJ_VRAM + 0x2F00
     movs	r4, #0
     add	r6, #14
 .L_loop:
@@ -37,7 +37,7 @@
     add	r4, #1
     cmp	r4, #3
     bls	.L_loop
-    ldr	r5, =0x06012F60
+    ldr	r5, =OBJ_VRAM + 0x2F60
     movs	r4, #0
 .L_loop_2:
     add	r0, r5, #0
@@ -49,7 +49,7 @@
     add	r4, #1
     cmp	r4, #3
     bls	.L_loop_2
-    ldr	r0, =0x06012F20
+    ldr	r0, =OBJ_VRAM + 0x2F20
     ldr	r2, =exam_ui_tiles_table
     lsl	r1, r6, #2
     add	r1, r1, r2
@@ -60,7 +60,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_3:
-    ldr	r4, =0x06012F00
+    ldr	r4, =OBJ_VRAM + 0x2F00
     add	r0, r6, #0
     movs	r1, #10
     bl	BiosDiv
@@ -85,7 +85,7 @@
     movs	r3, #4
     bl	F_080E3D74
 .L_skip_4:
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     ldr	r1, =exam_ui_palettes_table
     ldr	r1, [r1, #52]
     movs	r2, #32

@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     ldr	r1, =D_097F3858
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     add	r5, r4, #0
     add	r5, #223
     ldrb	r2, [r5, #0]

@@ -55,7 +55,7 @@
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x09469834
+    ldr	r0, =str_select_monster_to_switch_to_face_down_de
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14

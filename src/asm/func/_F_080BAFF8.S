@@ -5,7 +5,7 @@
     lsr	r3, r0, #16
     lsl	r1, r1, #16
     lsr	r2, r1, #16
-    ldr	r5, =0x02028250
+    ldr	r5, =UnkRam_02028250
     ldrb	r4, [r5, #16]
     cmp	r4, #0
     beq	.L_skip
@@ -14,7 +14,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r0, =0x06012B40
+    ldr	r0, =OBJ_VRAM + 0x2B40
     ldr	r1, =ui_hand_cursor
     movs	r2, #4
     movs	r3, #8

@@ -1,10 +1,10 @@
 .file "_F_0800BF38.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     movs	r1, #4
     bl	FastClearMemory
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #135
     lsl	r0, r0, #3
     add	r1, r1, r0

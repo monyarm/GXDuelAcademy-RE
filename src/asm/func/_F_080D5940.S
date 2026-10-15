@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     sub	sp, #8
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r5, r0, r1
@@ -11,7 +11,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrb	r1, [r2, #8]
     lsl	r0, r1, #28
     lsr	r1, r0, #28
@@ -39,7 +39,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrb	r1, [r2, #8]
     lsl	r0, r1, #28
     lsr	r1, r0, #28
@@ -67,7 +67,7 @@
     and	r0, r5
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r3, =0x0202B0C0
+    ldr	r3, =ScreenWork
     ldrb	r2, [r3, #8]
     movs	r0, #15
     and	r0, r2
@@ -92,7 +92,7 @@
     movs	r0, #3
     bl	F_080E6D88
 .L_skip_3:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -101,7 +101,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldrb	r3, [r4, #8]
     lsl	r1, r3, #28
     lsr	r0, r1, #28
@@ -147,7 +147,7 @@
     movs	r0, #3
     bl	F_080E6D88
 .L_skip_5:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -157,8 +157,8 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_9
-    ldr	r0, =0x0202B510
-    ldr	r4, =0x0202B540
+    ldr	r0, =UnkRam_0202B510
+    ldr	r4, =UnkRam_0202B540
     movs	r2, #176
     lsl	r2, r2, #2
     movs	r1, #6
@@ -167,10 +167,10 @@
     movs	r3, #15
     bl	F_0800457C
     ldr	r0, =0x000A0014
-    ldr	r2, =0x0946D74E
+    ldr	r2, =str_stop_entering_password
     movs	r1, #0
     bl	F_080046C4
-    ldr	r0, =0x0202B4F0
+    ldr	r0, =UnkRam_0202B4F0
     movs	r2, #160
     lsl	r2, r2, #2
     movs	r1, #22
@@ -183,7 +183,7 @@
     movs	r1, #120
     movs	r2, #128
     bl	F_08000C4C
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     movs	r0, #65
     neg	r0, r0
     ldrb	r1, [r2, #16]

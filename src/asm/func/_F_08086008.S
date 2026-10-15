@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     lsl	r0, r0, #16
     lsr	r6, r0, #16
-    ldr	r5, =0x0200BBB0
+    ldr	r5, =CardListData
     bl	F_08085F1C
     lsl	r0, r0, #16
     cmp	r0, #0
@@ -21,7 +21,7 @@
     bge	.L_return
 .L_loop:
     lsl	r0, r4, #2
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     add	r0, r0, r1
     ldr	r2, [r0, #0]
     lsl	r0, r2, #13

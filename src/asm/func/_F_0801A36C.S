@@ -186,7 +186,7 @@
     cmp	r1, r0
     bne	.L_skip_10
 .L_skip_11:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r2, [r0, #28]
     lsl	r2, r2, #15
     lsr	r1, r2, #24

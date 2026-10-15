@@ -2,7 +2,7 @@
 .thumb
     push	{lr}
     bl	F_080C6A18
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0

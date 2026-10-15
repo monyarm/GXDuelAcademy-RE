@@ -1,7 +1,7 @@
 .file "_F_08080A44.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r3, =0x02019F00
+    ldr	r3, =DuelState
     ldrb	r1, [r3, #20]
     lsl	r0, r1, #31
     lsr	r4, r0, #31
@@ -32,7 +32,7 @@
     lsl	r0, r0, #16
     lsr	r5, r0, #16
 .L_skip:
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     add	r3, r0, #0
     ldrb	r2, [r3, #6]
     cmp	r2, #2
@@ -83,7 +83,7 @@
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_11
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     strb	r1, [r0, #6]
 .L_skip_11:
     add	r0, r4, #0
@@ -91,13 +91,13 @@
     bl	F_08091FCC
     lsl	r0, r0, #24
     lsr	r4, r0, #24
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =sprites_field_cards_c_tiles_table
     ldr	r1, [r1, #20]
     movs	r2, #16
     movs	r3, #4
     bl	F_080E3D74
-    ldr	r3, =0x020281AC
+    ldr	r3, =DuelFieldState + 0x4C
     ldr	r0, =sprites_field_cards_c_layouts_table
     ldr	r1, [r0, #20]
     cmp	r4, #7
@@ -118,7 +118,7 @@
     add	r0, r3, #0
     movs	r3, #1
     bl	F_080E4618
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     movs	r0, #1
     ldrb	r1, [r4, #19]
     orr	r0, r1
@@ -141,19 +141,19 @@
     bl	F_080E46C0
     sub	r4, #76
     strh	r5, [r4, #6]
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     movs	r2, #1
     add	r0, r2, #0
     ldrb	r1, [r1, #10]
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_14
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     strb	r2, [r0, #15]
     b	.L_skip_9
     .ltorg
 .L_skip_14:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #2
     strb	r0, [r1, #15]
     b	.L_skip_15
@@ -171,7 +171,7 @@
     bl	F_080E6D88
     b	.L_skip_9
 .L_skip_10:
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     lsl	r0, r5, #16
     orr	r1, r0
     add	r0, r4, #0

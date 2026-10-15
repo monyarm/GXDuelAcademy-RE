@@ -13,7 +13,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00001442
     add	r0, r2, #0
     strh	r0, [r1, #0]

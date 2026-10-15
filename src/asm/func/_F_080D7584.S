@@ -5,7 +5,7 @@
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #16
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r0, #116
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #17

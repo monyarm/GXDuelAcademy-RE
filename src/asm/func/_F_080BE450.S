@@ -1,14 +1,14 @@
 .file "_F_080BE450.S"
 .thumb
     push	{r4, lr}
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldr	r0, [r0, #24]
     movs	r1, #5
     bl	F_080BE3A8
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #163
     lsl	r2, r2, #1
     add	r1, r0, r2
@@ -25,14 +25,14 @@
     movs	r1, #64
     bl	F_080E2DF4
 .L_skip:
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldr	r0, [r0, #24]
     movs	r1, #4
     bl	F_080BE3A8
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #163
     lsl	r3, r3, #1
     add	r1, r0, r3
@@ -49,7 +49,7 @@
     movs	r1, #64
     bl	F_080E2DF4
 .L_skip_3:
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r0, [r1, #44]
     cmp	r0, #0
     beq	.L_skip_5
@@ -60,7 +60,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r4, #163
     lsl	r4, r4, #1
     add	r1, r0, r4
@@ -80,7 +80,7 @@
     add	r2, r3, #0
     bl	F_080E2DF4
 .L_skip_5:
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r0, [r1, #44]
     add	r0, #16
     ldrh	r2, [r1, #42]
@@ -93,7 +93,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #163
     lsl	r3, r3, #1
     add	r1, r0, r3

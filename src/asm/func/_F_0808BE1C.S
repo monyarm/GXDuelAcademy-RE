@@ -50,7 +50,7 @@
     ldr	r2, =0x0000F34A
     movs	r1, #64
     bl	F_080E2DF4
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     movs	r0, #1
     ldrb	r1, [r1, #1]
     and	r0, r1
@@ -63,7 +63,7 @@
     ldr	r0, [r0, #4]
     bl	F_0808BCD4
 .L_skip:
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrb	r0, [r0, #0]
     cmp	r0, #4
     bls	.L_skip_2
@@ -83,7 +83,7 @@
     .word .L_case_5
 .L_case:
     movs	r6, #0
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     movs	r7, #252
     lsl	r7, r7, #17
 .L_loop_2:
@@ -132,7 +132,7 @@
     .ltorg
 .L_case_2:
     movs	r6, #0
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     movs	r7, #252
     lsl	r7, r7, #17
 .L_loop_3:
@@ -179,8 +179,8 @@
     add	r6, #1
     cmp	r6, #5
     ble	.L_loop_3
-    ldr	r3, =0x04000044
-    ldr	r2, =0x0202B0C0
+    ldr	r3, =REG_WIN0V
+    ldr	r2, =ScreenWork
     ldrb	r0, [r2, #4]
     lsl	r1, r0, #28
     lsr	r0, r1, #23
@@ -199,7 +199,7 @@
     .ltorg
 .L_case_3:
     movs	r6, #0
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     movs	r7, #252
     lsl	r7, r7, #17
 .L_loop_4:
@@ -246,8 +246,8 @@
     add	r6, #1
     cmp	r6, #5
     ble	.L_loop_4
-    ldr	r3, =0x04000044
-    ldr	r2, =0x0202B0C0
+    ldr	r3, =REG_WIN0V
+    ldr	r2, =ScreenWork
     ldrb	r0, [r2, #4]
     lsl	r1, r0, #28
     lsr	r0, r1, #23
@@ -272,7 +272,7 @@
 .L_case_4:
     movs	r6, #0
 .L_loop_5:
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r1, [r0, #2]
     add	r1, #1
     ldrb	r0, [r0, #4]
@@ -300,7 +300,7 @@
     movs	r1, #1
     ldrh	r0, [r0, #0]
     lsl	r1, r0
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldr	r0, [r2, #16]
     and	r1, r0
     cmp	r1, #0
@@ -327,7 +327,7 @@
 .L_case_5:
     movs	r6, #0
 .L_loop_6:
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r1, [r0, #2]
     sub	r1, #1
     ldrb	r0, [r0, #4]
@@ -355,7 +355,7 @@
     movs	r1, #1
     ldrh	r0, [r0, #0]
     lsl	r1, r0
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldr	r0, [r2, #16]
     and	r1, r0
     cmp	r1, #0

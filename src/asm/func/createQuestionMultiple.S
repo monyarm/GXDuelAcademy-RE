@@ -8,19 +8,19 @@ CreateQuestionMultiple:
     bl	CreateQuestion
     cmp	r4, #0
     beq	.L_skip
-    ldr	r0, =0x02027AD1
+    ldr	r0, =UnkRam_02027AD1
     add	r1, r4, #0
     bl	F_080E1E08
 .L_skip:
     cmp	r5, #0
     beq	.L_skip_2
-    ldr	r0, =0x02027CD1
+    ldr	r0, =UnkRam_02027CD1
     add	r1, r5, #0
     bl	F_080E1E08
 .L_skip_2:
     cmp	r6, #0
     bne	.L_skip_3
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000801
     add	r0, r0, r1
     movs	r1, #2
@@ -28,7 +28,7 @@ CreateQuestionMultiple:
     b	.L_return
     .ltorg
 .L_skip_3:
-    ldr	r4, =0x02027ED1
+    ldr	r4, =UnkRam_02027ED1
     add	r0, r4, #0
     add	r1, r6, #0
     bl	F_080E1E08

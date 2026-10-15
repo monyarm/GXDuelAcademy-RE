@@ -288,7 +288,7 @@ SimpleTextFormatProcessor:
     lsr	r0, r0, #16
     mov	r9, r0
     lsr	r1, r1, #15
-    ldr	r0, =0x04000008
+    ldr	r0, =REG_BG0CNT
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
     movs	r0, #12

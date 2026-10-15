@@ -1,7 +1,7 @@
 .file "_F_080C2BD0.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r4, =0x0200A1D0
+    ldr	r4, =PdaScreen
     movs	r0, #96
     ldrb	r1, [r4, #1]
     and	r0, r1
@@ -31,7 +31,7 @@
     and	r0, r1
     str	r0, [r4, #0]
 .L_skip_3:
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     ldr	r0, [r0, #0]
     movs	r1, #252
     lsl	r1, r1, #13
@@ -39,7 +39,7 @@
     cmp	r0, #0
     bne	.L_skip_5
     ldr	r2, =table_17F3248
-    ldr	r0, =0x0203B710
+    ldr	r0, =UnkRam_0203B710
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #28
     lsr	r0, r1, #27
@@ -63,7 +63,7 @@
     ldr	r7, =table_17F3248
 .L_loop:
     lsl	r3, r5, #1
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     ldr	r2, [r0, #0]
     lsl	r2, r2, #11
     lsr	r1, r2, #26
@@ -86,7 +86,7 @@
     add	r1, #35
     cmp	r6, #0
     beq	.L_skip_6
-    ldr	r0, =0x0203B710
+    ldr	r0, =UnkRam_0203B710
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
     lsr	r0, r0, #28

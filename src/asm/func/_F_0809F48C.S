@@ -1,7 +1,7 @@
 .file "_F_0809F48C.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r0, =0x000001F3
     add	r7, r2, r0
     ldrb	r3, [r7, #0]
@@ -42,7 +42,7 @@
     lsl	r0, r0, #19
     strh	r4, [r0, #0]
     bl	F_080F163C
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r2, #162
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -111,7 +111,7 @@
     ldr	r1, =0xFFC03FFF
     and	r0, r1
     str	r0, [r5, #0]
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     movs	r1, #162
     lsl	r1, r1, #1
     add	r0, r0, r1

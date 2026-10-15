@@ -18,7 +18,7 @@
     lsr	r0, r0, #24
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r0, =0x0946A7C6
+    ldr	r0, =str_select_1_card_on_the_field_as_a_target
     bl	AskQuestion
     movs	r0, #16
     neg	r0, r0

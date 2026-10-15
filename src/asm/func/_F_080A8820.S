@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     add	r4, r0, #0
-    ldr	r6, =0x0202B0C4
+    ldr	r6, =ScreenWork + 0x4
     add	r0, r6, #0
     movs	r1, #8
     bl	FastClearMemory
@@ -22,7 +22,7 @@
     cmp	r1, #0
     bne	.L_loop
 .L_skip:
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldrb	r0, [r4, #11]
     cmp	r0, #0
     beq	.L_skip_2

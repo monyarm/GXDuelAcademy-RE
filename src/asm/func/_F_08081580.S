@@ -4,13 +4,13 @@
     mov	r7, r8
     push	{r7}
     sub	sp, #4
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     movs	r0, #128
     ldrh	r1, [r4, #4]
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =0x06011180
+    ldr	r0, =OBJ_VRAM + 0x1180
     ldr	r1, =PlayerDuelData
     ldr	r2, =0x0000562E
     add	r1, r1, r2
@@ -33,7 +33,7 @@
     strh	r0, [r4, #4]
 .L_skip:
     movs	r5, #0
-    ldr	r6, =0x0202787E
+    ldr	r6, =UnkRam_0202787E
     movs	r2, #1
     mov	r8, r2
     movs	r7, #128
@@ -80,7 +80,7 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #3
     bne	.L_skip_4
@@ -89,14 +89,14 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #1
     bne	.L_skip_4
     movs	r2, #248
     lsl	r2, r2, #1
 .L_skip_4:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #253
     lsl	r1, r1, #1
     add	r0, r0, r1

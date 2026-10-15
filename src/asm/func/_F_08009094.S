@@ -2,12 +2,12 @@
 .thumb
     push	{r4, r5, lr}
     add	r1, r0, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r0, r0, r2
     ldrh	r4, [r0, #0]
-    ldr	r5, =0x02028160
+    ldr	r5, =DuelFieldState
     movs	r0, #255
     lsl	r0, r0, #1
     ldrh	r2, [r5, #0]

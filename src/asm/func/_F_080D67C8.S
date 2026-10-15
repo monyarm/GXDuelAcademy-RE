@@ -29,7 +29,7 @@
     sub	r0, r4, #1
     lsl	r0, r0, #5
     add	r8, r0
-    ldr	r0, =0x050000C0
+    ldr	r0, =PLTT + 0xC0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x00150058

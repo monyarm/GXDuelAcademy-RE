@@ -8,7 +8,7 @@
     mov	sl, r1
     lsl	r0, r0, #16
     lsr	r7, r0, #16
-    ldr	r6, =0x02019F00
+    ldr	r6, =DuelState
     movs	r0, #30
     ldrb	r1, [r6, #24]
     and	r0, r1
@@ -67,7 +67,7 @@
     .word .L_case_2
     .word .L_case
 .L_case:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r2, [r0, #28]
     movs	r1, #255
     lsl	r1, r1, #9
@@ -83,7 +83,7 @@
     b	.L_case_2
     .ltorg
 .L_case_3:
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrb	r0, [r4, #27]
     lsl	r1, r0, #30
     lsr	r1, r1, #31
@@ -97,7 +97,7 @@
     b	.L_case_2
     .ltorg
 .L_case_4:
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrb	r2, [r4, #27]
     lsl	r1, r2, #30
     lsr	r1, r1, #31
@@ -237,7 +237,7 @@
     add	r1, r7, #0
     mov	r2, sl
     bl	F_08021A90
-    ldr	r7, =0x02019F00
+    ldr	r7, =DuelState
     lsl	r0, r0, #16
     lsr	r0, r0, #7
     ldr	r1, [r7, #24]
@@ -316,7 +316,7 @@
     bl	F_080E6D88
     b	.L_case_2
 .L_skip_9:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -325,7 +325,7 @@
     and	r0, r2
     cmp	r0, #0
     beq	.L_case_2
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #255
     lsl	r0, r0, #1
     ldrh	r1, [r1, #0]

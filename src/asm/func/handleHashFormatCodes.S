@@ -3,7 +3,7 @@
 HandleHashFormatCodes:
     push	{r4, lr}
     add	r1, r0, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #228
     lsl	r2, r2, #1
     add	r0, r0, r2

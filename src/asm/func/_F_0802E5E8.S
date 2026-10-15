@@ -54,7 +54,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_2:
-    ldr	r4, =0x09469F40
+    ldr	r4, =str_offer_5_s_7_on_the_field
     ldr	r0, =0x00000FC9
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -67,7 +67,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_5:
-    ldr	r1, =0x09468766
+    ldr	r1, =str_select_5_s_7_monster_to_offer
     ldr	r0, =0x00003592
     add	r2, r1, r0
     mov	r0, sp

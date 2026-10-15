@@ -32,14 +32,14 @@
     lsr	r0, r0, #25
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x09469D78
+    ldr	r0, =str_will_you_draw_a_card
     bl	AskYesOrNoQuestion
     movs	r0, #127
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     ldrh	r0, [r0, #0]

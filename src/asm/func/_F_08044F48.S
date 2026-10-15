@@ -44,7 +44,7 @@
     bl	F_0805AEB0
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x09468D80
+    ldr	r0, =str_select_removed_card_in_the_list_to_retur
     bl	AskQuestion
     movs	r0, #126
     b	.L_return
@@ -88,7 +88,7 @@
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

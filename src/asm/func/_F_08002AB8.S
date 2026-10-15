@@ -4,14 +4,14 @@
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #16
-    ldr	r6, =0x06001840
+    ldr	r6, =VRAM + 0x1840
     ldr	r7, =0x00000202
     movs	r0, #14
     movs	r1, #2
     bl	F_080DEE70
     add	r0, r4, #0
     bl	F_080026DC
-    ldr	r0, =0x06008040
+    ldr	r0, =VRAM + 0x8040
     movs	r1, #0
     bl	F_080E0A84
     movs	r0, #0

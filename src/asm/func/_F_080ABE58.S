@@ -9,7 +9,7 @@
     movs	r6, #0
     movs	r7, #0
     movs	r3, #0
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r1, =0x0000E189
     add	r0, r2, r1
     ldrb	r1, [r0, #0]
@@ -71,7 +71,7 @@
     cmp	r4, r0
     blt	.L_loop
 .L_skip_4:
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     mov	r8, r2
 .L_skip_3:
     movs	r4, #0
@@ -80,7 +80,7 @@
     ldrh	r0, [r0, #0]
     cmp	r4, r0
     bge	.L_skip_7
-    ldr	r0, =0x02019D39
+    ldr	r0, =CardListData + 0xE189
     mov	r9, r0
     mov	r5, r8
 .L_loop_2:
@@ -138,7 +138,7 @@
     cmp	r4, r0
     blt	.L_loop_2
 .L_skip_7:
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r2, =0x0000E194
     add	r0, r1, r2
     strb	r6, [r0, #0]
@@ -192,7 +192,7 @@
     lsl	r0, r0, #2
     mov	r7, r8
     add	r2, r7, r0
-    ldr	r1, =0x0200BAAC
+    ldr	r1, =CardListScreen + 0x180C
     ldrh	r1, [r1, #0]
     lsl	r0, r1, #23
     lsr	r0, r0, #28
@@ -243,7 +243,7 @@
     ldr	r4, [sp, #12]
     cmp	r4, #9
     ble	.L_loop_4
-    ldr	r7, =0x0200BBB0
+    ldr	r7, =CardListData
     ldr	r0, =0x0000E189
     add	r1, r7, r0
     movs	r0, #120

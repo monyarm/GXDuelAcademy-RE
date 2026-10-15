@@ -35,7 +35,7 @@
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     lsl	r0, r5, #1
-    ldr	r1, =0x0203CD66
+    ldr	r1, =UnkRam_0203CD66
     add	r0, r0, r1
     ldrh	r2, [r0, #0]
     cmp	r2, #5
@@ -100,7 +100,7 @@
     asr	r0, r0, #8
     sub	r0, #56
     mov	r9, r0
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     ldr	r2, =0x0000173E
     add	r6, r0, r2
     ldrh	r3, [r6, #0]

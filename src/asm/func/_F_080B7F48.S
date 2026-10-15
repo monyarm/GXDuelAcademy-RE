@@ -6,7 +6,7 @@
     movs	r1, #24
     bl	FastClearMemory
     mov	r2, sp
-    ldr	r7, =0x0202824C
+    ldr	r7, =UnkRam_0202824C
     ldrh	r1, [r7, #0]
     lsl	r0, r1, #4
     add	r0, #4

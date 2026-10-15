@@ -4,7 +4,7 @@
     mov	r7, r8
     push	{r7}
     sub	sp, #4
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrh	r0, [r2, #0]
     lsl	r4, r0, #21
     lsr	r1, r4, #28
@@ -31,7 +31,7 @@
     ldrb	r1, [r7, #20]
     lsl	r0, r1, #26
     lsr	r0, r0, #26
-    ldr	r1, =0x09453A70
+    ldr	r1, =keyboard_jp_2
     add	r0, r0, r1
     add	r4, r2, r0
     lsr	r1, r3, #28
@@ -108,7 +108,7 @@
     cmp	r5, #6
     bls	.L_loop_2
 .L_skip_7:
-    ldr	r3, =0x0202B0C0
+    ldr	r3, =ScreenWork
     ldrb	r2, [r3, #2]
     lsr	r0, r2, #4
     cmp	r0, r5
@@ -142,23 +142,23 @@
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r4, =0x09453978
+    ldr	r4, =keyboard_jp_0
     b	.L_skip_11
     .ltorg
 .L_case_2:
-    ldr	r4, =0x094539F4
+    ldr	r4, =keyboard_jp_1
     b	.L_skip_11
     .ltorg
 .L_case_3:
-    ldr	r4, =0x09453AEC
+    ldr	r4, =keyboard_jp_3
     b	.L_skip_11
     .ltorg
 .L_case_5:
-    ldr	r4, =0x09453B68
+    ldr	r4, =keyboard_jp_4
     b	.L_skip_11
     .ltorg
 .L_case_6:
-    ldr	r4, =0x09453BE4
+    ldr	r4, =keyboard_jp_5
 .L_skip_11:
     ldrh	r0, [r7, #20]
     lsl	r1, r0, #22
@@ -236,7 +236,7 @@
     mov	r3, r8
     cmp	r3, #0
     bne	.L_skip_3
-    ldr	r3, =0x0202B0C0
+    ldr	r3, =ScreenWork
     ldrb	r5, [r3, #2]
     lsl	r1, r5, #24
     lsr	r0, r1, #28

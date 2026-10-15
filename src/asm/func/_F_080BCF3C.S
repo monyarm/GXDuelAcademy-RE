@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r3, =0x03000040
+    ldr	r3, =SysState
     movs	r1, #228
     lsl	r1, r1, #1
     add	r0, r3, r1
@@ -189,12 +189,12 @@
     and	r1, r0
     cmp	r1, #0
     bne	.L_skip_17
-    ldr	r2, =0x097D738C
+    ldr	r2, =table_17D738C
     b	.L_skip_18
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    ldr	r2, =0x097D7380
+    ldr	r2, =table_17D7380
 .L_skip_18:
     asr	r1, r6, #4
     lsl	r1, r1, #2

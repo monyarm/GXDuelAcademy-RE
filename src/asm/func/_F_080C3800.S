@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     sub	sp, #8
-    ldr	r5, =0x0200A1D0
+    ldr	r5, =PdaScreen
     ldrh	r4, [r5, #18]
     cmp	r4, #1
     beq	.L_skip
@@ -21,9 +21,9 @@
     b	.L_skip_4
 .L_skip_3:
     bl	F_080E27CC
-    ldr	r0, =0x05000010
+    ldr	r0, =PLTT + 0x10
     strh	r4, [r0, #0]
-    ldr	r0, =0x06000800
+    ldr	r0, =VRAM + 0x800
     movs	r1, #144
     lsl	r1, r1, #1
     str	r1, [sp, #0]

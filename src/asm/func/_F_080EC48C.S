@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =0x03002F40
+    ldr	r0, =UnkRam_03002F40
     ldrh	r1, [r0, #32]
     mov	r9, r1
     ldrh	r1, [r0, #30]
@@ -33,10 +33,10 @@
 .L_skip_4:
     movs	r2, #0
     mov	r8, r2
-    ldr	r3, =0x03002ED0
-    ldr	r4, =0x02006190
+    ldr	r3, =UnkRam_03002ED0
+    ldr	r4, =TextState
     mov	r9, r4
-    ldr	r2, =0x097D7A7C
+    ldr	r2, =table_17D7A7C
     movs	r7, #0
     mov	sl, r7
 .L_loop_2:
@@ -54,7 +54,7 @@
     beq	.L_skip_11
     b	.L_skip_10
 .L_skip_11:
-    ldr	r0, =0x03001930
+    ldr	r0, =MapScreen
     mov	r7, r8
     lsl	r1, r7, #1
     add	r0, #16
@@ -68,14 +68,14 @@
 .L_skip_12:
     ldr	r0, =island_map_sprites_c
     ldr	r4, [r0, #4]
-    ldr	r5, =0x06017A80
+    ldr	r5, =OBJ_VRAM + 0x7A80
     add	r0, r5, #0
     add	r1, r4, #0
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74
     add	r4, r5, #0
-    ldr	r5, =0x06017800
+    ldr	r5, =OBJ_VRAM + 0x7800
     movs	r6, #0
     movs	r7, #128
     lsl	r7, r7, #3
@@ -95,10 +95,10 @@
     add	r6, #1
     cmp	r6, #1
     bls	.L_loop
-    ldr	r5, =0x06017800
+    ldr	r5, =OBJ_VRAM + 0x7800
     ldr	r0, =island_map_sprites_c + 16
     ldr	r1, [r0, #0]
-    ldr	r0, =0x050003A0
+    ldr	r0, =OBJ_PLTT + 0x1A0
     movs	r2, #32
     bl	F_080E1CBC
     movs	r0, #22
@@ -134,7 +134,7 @@
     ldr	r0, [r0, #0]
     mov	r4, r9
     str	r0, [r4, #4]
-    ldr	r4, =0x097D7A7C
+    ldr	r4, =table_17D7A7C
     add	r4, sl
     ldrh	r0, [r4, #4]
     bl	LoadAreaName
@@ -154,7 +154,7 @@
     add	r0, r5, #0
     movs	r1, #0
     bl	F_080E0FC8
-    ldr	r1, =0x03002F40
+    ldr	r1, =UnkRam_03002F40
     mov	r7, r8
     strh	r7, [r1, #32]
     movs	r0, #1
@@ -180,7 +180,7 @@
     movs	r0, #128
     lsl	r0, r0, #2
     add	r3, r0, #0
-    ldr	r2, =0x03002F40
+    ldr	r2, =UnkRam_03002F40
 .L_loop_3:
     ldmia	r2!, {r1}
     ldrh	r0, [r1, #12]
@@ -244,13 +244,13 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
-    ldr	r1, =0x097D7A7C
+    ldr	r1, =table_17D7A7C
     mov	r3, r9
     lsl	r0, r3, #4
     add	r2, r0, r1
     ldrh	r7, [r2, #0]
     lsl	r1, r7, #4
-    ldr	r3, =0x03002ED0
+    ldr	r3, =UnkRam_03002ED0
     ldr	r0, [r3, #4]
     cmp	r1, r0
     bne	.L_skip_17
@@ -267,13 +267,13 @@
     b	.L_skip_16
     .ltorg
 .L_skip_6:
-    ldr	r1, =0x097D7A7C
+    ldr	r1, =table_17D7A7C
     mov	r2, r9
     lsl	r0, r2, #4
     add	r2, r0, r1
     ldrh	r3, [r2, #0]
     lsl	r1, r3, #4
-    ldr	r3, =0x03002ED0
+    ldr	r3, =UnkRam_03002ED0
     ldr	r0, [r3, #4]
     cmp	r1, r0
     bne	.L_skip_18

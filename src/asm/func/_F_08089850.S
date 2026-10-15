@@ -4,7 +4,7 @@
 #define OUTER_PTR r4
 #define ROW r5
     push {r4, r5, lr}
-    ldr PTR, =0x06000084
+    ldr PTR, =VRAM + 0x84
     movs r0, #136
     movs r1, #0
 .L_outer_loop:
@@ -29,8 +29,8 @@
     movs r0, #27
     movs r1, #5
     bl F_080DEE70
-    ldr PTR, =0x02006190
-    ldr r0, =0x080000AE
+    ldr PTR, =TextState
+    ldr r0, =rom_game_code + 0x2
     ldrh r0, [r0, #0]
     lsr r1, r0, #8
     movs r0, #74

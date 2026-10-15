@@ -1,14 +1,14 @@
 .file "_F_080A4F50.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldr	r6, [r0, #0]
     add	r4, r6, #0
     add	r4, #88
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     ldr	r5, [r3, #0]
     movs	r2, #128
     lsl	r2, r2, #19
@@ -43,7 +43,7 @@
     movs	r1, #4
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r0, =0x06000020
+    ldr	r0, =VRAM + 0x20
     movs	r1, #0
     bl	F_080E0A84
     b	.L_skip
@@ -61,7 +61,7 @@
     ldrb	r0, [r4, #0]
     cmp	r0, #0
     bne	.L_loop
-    ldr	r0, =0x02006190
+    ldr	r0, =TextState
     ldr	r0, [r0, #0]
     bl	F_080DE72C
     add	r0, #7

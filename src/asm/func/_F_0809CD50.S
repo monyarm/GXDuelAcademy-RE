@@ -9,7 +9,7 @@
     lsr	r0, r0, #20
     bl	LoadPlaceName
     add	r5, r0, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r1, =0x00000212
     add	r0, r0, r1
     add	r1, #129
@@ -23,19 +23,19 @@
     bne	.L_skip
     ldr	r5, =location_title_zane
 .L_skip:
-    ldr	r0, =0x0600A480
+    ldr	r0, =VRAM + 0xA480
     ldr	r1, =location_banner_set
     ldr	r2, [r1, #0]
     add	r1, r2, #4
     ldr	r2, [r2, #0]
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x0600E000
+    ldr	r0, =VRAM + 0xE000
     ldr	r1, =location_banner_set + 8
     ldr	r2, [r1, #0]
     add	r1, r2, #4
     ldr	r2, [r2, #0]
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x050001A0
+    ldr	r0, =PLTT + 0x1A0
     ldr	r1, =location_banner_set + 4
     ldr	r1, [r1, #0]
     movs	r2, #32
@@ -45,7 +45,7 @@
     movs	r0, #24
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #1
     ldrb	r3, [r2, #16]
     orr	r0, r3
@@ -90,7 +90,7 @@
     movs	r1, #2
     add	r3, r5, #0
     bl	F_080E03B8
-    ldr	r0, =0x0600A4E0
+    ldr	r0, =VRAM + 0xA4E0
     movs	r1, #0
     bl	F_080E0FC8
 .L_skip_2:

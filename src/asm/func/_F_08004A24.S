@@ -18,7 +18,7 @@
     mov	pc, r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool:
-    .word 0x03000040
+    .word SysState
 .L_pool_2:
     .word 0x0000022A
 .L_pool_3:
@@ -117,9 +117,9 @@
     movs	r1, #16
     b	.L_skip_4
 .L_pool_5:
-    .word 0x02020C88
+    .word UnkRam_02020C88
 .L_pool_6:
-    .word 0x03000040
+    .word SysState
 .L_pool_7:
     .word 0x000001FF
 .L_pool_8:
@@ -129,7 +129,7 @@
 .L_pool_10:
     .word 0xFFFFFC03
 .L_pool_11:
-    .word 0x02019F00
+    .word DuelState
 .L_pool_12:
     .word 0x00000437
 .L_skip_3:
@@ -138,7 +138,7 @@
     add	r2, r2, r3
     b	.L_skip_5
 .L_pool_13:
-    .word 0x03000040
+    .word SysState
 .L_pool_14:
     .word 0x0000022A
 .L_case_3:
@@ -158,11 +158,11 @@
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_15:
-    .word 0x02019F00
+    .word DuelState
 .L_pool_16:
     .word 0x00000437
 .L_pool_17:
-    .word 0x03000040
+    .word SysState
 .L_pool_18:
     .word 0x0000022A
 .L_case_4:
@@ -189,7 +189,7 @@
     strh	r0, [r2, #0]
     b	.L_skip_7
 .L_pool_19:
-    .word 0x03000040
+    .word SysState
 .L_pool_20:
     .word 0x0000022A
 .L_pool_21:
@@ -213,11 +213,11 @@
     movs	r2, #40
     b	.L_skip_9
 .L_pool_23:
-    .word 0x03000270
+    .word UnkRam_03000270
 .L_pool_24:
     .word 0x0000042C
 .L_pool_25:
-    .word 0x03000040
+    .word SysState
 .L_pool_26:
     .word 0x0000022A
 .L_pool_27:
@@ -236,7 +236,7 @@
     bl	F_0800C090
     b	.L_case_6
 .L_pool_29:
-    .word 0x03000040
+    .word SysState
     lsl	r2, r5, #8
     .hword 0x0000
     .hword 0xFC03, 0xFFFF   @ stc2	15, cr15, [r3], {255}	@ 0xff
@@ -258,7 +258,7 @@
     bl	F_08026F80
     b	.L_skip_11
 .L_pool_30:
-    .word 0x02020630
+    .word UnkRam_02020630
 .L_pool_31:
     .word 0x0000F001
 .L_case_8:
@@ -280,13 +280,13 @@
     b	.L_skip_13
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_32:
-    .word 0x02020630
+    .word UnkRam_02020630
 .L_pool_33:
     .word 0x0000034D
 .L_pool_34:
     .word 0x0000F011
 .L_pool_35:
-    .word 0x03000040
+    .word SysState
 .L_pool_36:
     .word 0x0000022A
 .L_case_9:
@@ -318,11 +318,11 @@
     b	.L_case_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_37:
-    .word 0x02020630
+    .word UnkRam_02020630
 .L_pool_38:
     .word 0x0000034E
 .L_pool_39:
-    .word 0x03000040
+    .word SysState
 .L_pool_40:
     .word 0x0000022A
 .L_pool_41:
@@ -353,9 +353,9 @@
     b	.L_skip_15
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_44:
-    .word 0x02020C88
+    .word UnkRam_02020C88
 .L_pool_45:
-    .word 0x02019F00
+    .word DuelState
 .L_pool_46:
     .word 0x00000437
 .L_pool_47:
@@ -459,11 +459,11 @@
     bl	F_08026E2C
     b	.L_case_6
 .L_pool_57:
-    .word 0x02020630
+    .word UnkRam_02020630
 .L_pool_58:
     .word 0x0000034D
 .L_pool_59:
-    .word 0x03000040
+    .word SysState
 .L_pool_60:
     .word 0x0000022A
 .L_pool_61:
@@ -492,9 +492,9 @@
     movs	r1, #80
     b	.L_skip_19
 .L_pool_63:
-    .word 0x02020C88
+    .word UnkRam_02020C88
 .L_pool_64:
-    .word 0x02019F00
+    .word DuelState
 .L_pool_65:
     .word 0x00000437
 .L_skip_18:
@@ -556,9 +556,9 @@
     b	.L_skip_16
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_67:
-    .word 0x02019F00
+    .word DuelState
 .L_pool_68:
-    .word 0x02020C88
+    .word UnkRam_02020C88
 .L_pool_69:
     .word 0x00000437
 .L_case_6:
@@ -585,7 +585,7 @@
     add	r2, r4, r3
     b	.L_skip_24
 .L_pool_70:
-    .word 0x03000040
+    .word SysState
 .L_pool_71:
     .word 0x000004A4
 .L_pool_72:

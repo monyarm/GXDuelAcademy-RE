@@ -20,7 +20,7 @@
     beq	.L_skip_5
     b	.L_skip_4
 .L_skip_3:
-    ldr	r4, =0x0946A6A2
+    ldr	r4, =str_you_will_see_the_details_of_the_card_5_s
     ldr	r1, =0x00005644
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

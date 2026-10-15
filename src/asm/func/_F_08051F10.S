@@ -98,7 +98,7 @@
     and	r0, r1
     strb	r0, [r6, #8]
     movs	r5, #0
-    ldr	r0, =0x0202786B
+    ldr	r0, =UnkRam_0202786B
     mov	r8, r0
     ldr	r1, =card_number_to_id
     lsl	r0, r4, #1
@@ -128,7 +128,7 @@
     cmp	r5, #4
     ble	.L_loop
     movs	r5, #0
-    ldr	r7, =0x0202786B
+    ldr	r7, =UnkRam_0202786B
 .L_loop_2:
     add	r0, r5, r7
     ldrb	r4, [r0, #0]
@@ -149,7 +149,7 @@
     cmp	r5, #4
     ble	.L_loop_2
     movs	r5, #0
-    ldr	r7, =0x02027860
+    ldr	r7, =TargetSelect
 .L_loop_3:
     add	r0, r5, r7
     ldrb	r4, [r0, #0]
@@ -181,7 +181,7 @@
     lsr	r0, r0, #24
     cmp	r0, #0
     bne	.L_skip_6
-    ldr	r0, =0x09468F94
+    ldr	r0, =str_select_monster_to_equip
     bl	AskQuestion
     movs	r0, #16
     neg	r0, r0

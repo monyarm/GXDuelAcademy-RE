@@ -22,7 +22,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r4, =0x0946AA4A
+    ldr	r4, =str_select_5_s_7_to_send_to_the_graveyard
     ldr	r0, =0x00001806
     bl	F_080DD72C
     lsl	r0, r0, #16

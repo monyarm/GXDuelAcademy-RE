@@ -15,7 +15,7 @@
     lsr	r6, r2, #16
     movs	r0, #0
     str	r0, [sp, #8]
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     mov	r8, r1
     movs	r2, #1
     neg	r2, r2
@@ -35,7 +35,7 @@
     ldr	r3, [sp, #4]
     add	r1, r3, #0
     mul	r1, r0
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     add	r1, r1, r0
     str	r1, [sp, #12]
     movs	r0, #150
@@ -92,7 +92,7 @@
     mov	r7, r9
     mul	r7, r0
     add	r0, r7, #0
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     add	r0, r0, r1
     str	r0, [sp, #12]
     mov	r0, r9
@@ -112,11 +112,11 @@
     add	r5, r0, #0
     movs	r1, #0
 F_080B1574:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     mov	sl, r0
     movs	r0, #240
     lsl	r0, r0, #1
-    ldr	r2, =0x0200BAAC
+    ldr	r2, =CardListScreen + 0x180C
     ldrh	r2, [r2, #0]
     and	r0, r2
     str	r4, [sp, #24]
@@ -163,7 +163,7 @@ F_080B1574:
     bne	.L_skip_7
     movs	r6, #2
     movs	r4, #0
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r2, =0x0000E188
     add	r0, r1, r2
     ldr	r0, [r0, #0]
@@ -180,7 +180,7 @@ F_080B1574:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r2, =0x0000E188
     add	r0, r1, r2
     ldr	r0, [r0, #0]
@@ -202,7 +202,7 @@ F_080B1574:
     blt	.L_skip_13
     add	r7, r0, #0
     movs	r0, #30
-    ldr	r4, =0x0200BAAC
+    ldr	r4, =CardListScreen + 0x180C
     ldrb	r4, [r4, #0]
     and	r0, r4
     cmp	r0, #2
@@ -224,7 +224,7 @@ F_080B1574:
     cmp	r2, #34
     ble	.L_skip_16
 .L_skip_17:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r3, =0x0000180C
     add	r0, r1, r3
     movs	r2, #30
@@ -277,7 +277,7 @@ F_080B1574:
 .L_skip_13:
     sub	r1, r7, r6
     movs	r0, #30
-    ldr	r2, =0x0200BAAC
+    ldr	r2, =CardListScreen + 0x180C
     ldrb	r2, [r2, #0]
     and	r0, r2
     cmp	r0, #2
@@ -303,7 +303,7 @@ F_080B1574:
     bgt	.L_skip_26
     b	.L_skip_9
 .L_skip_26:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r3, =0x0000180C
     add	r0, r1, r3
     movs	r2, #30
@@ -440,7 +440,7 @@ F_080B1574:
     lsl	r0, r0, #16
     lsr	r4, r0, #16
 .L_skip_42:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     movs	r0, #1
     ldr	r2, [sp, #24]
     and	r0, r2
@@ -457,7 +457,7 @@ F_080B1574:
     add	r5, r5, r0
     str	r5, [sp, #20]
 .L_skip_9:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     movs	r1, #1
     ldr	r7, [sp, #24]
     and	r1, r7
@@ -528,7 +528,7 @@ F_080B1574:
     orr	r0, r1
     strh	r0, [r3, #0]
 .L_skip_6:
-    ldr	r7, =0x0200A2A0
+    ldr	r7, =CardListScreen
     ldr	r3, =0x00001804
     add	r1, r7, r3
     movs	r6, #32

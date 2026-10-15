@@ -21,10 +21,10 @@
     and	r0, r1
     strb	r0, [r5, #8]
     movs	r6, #0
-    ldr	r3, =0x02027860
+    ldr	r3, =TargetSelect
     mov	r9, r3
     mov	r8, r2
-    ldr	r7, =0x09467F5E
+    ldr	r7, =str_select_5_s_7_to_offer
 .L_loop:
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31

@@ -18,7 +18,7 @@
     str	r0, [sp, #12]
     lsr	r3, r3, #4
     str	r3, [sp, #16]
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     add	r1, r2, #0
     add	r1, #44
     movs	r0, #1

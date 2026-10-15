@@ -13,7 +13,7 @@
     mov	ip, r7
     movs	r4, #0
     mov	sl, r4
-    ldr	r5, =0x02028160
+    ldr	r5, =DuelFieldState
     ldrh	r1, [r5, #4]
     movs	r0, #2
     and	r0, r1
@@ -34,8 +34,8 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -77,7 +77,7 @@
     beq	.L_skip_9
     b	.L_skip_7
 .L_skip_6:
-    ldr	r1, =0x0946BEE4
+    ldr	r1, =str_fusion_deck_2
     mov	r9, r1
     ldr	r1, =PlayerDuelData
     ldr	r0, =0x00002B08
@@ -91,7 +91,7 @@
     b	.L_skip_7
     .ltorg
 .L_skip_4:
-    ldr	r3, =0x0946BF00
+    ldr	r3, =str_deck
     mov	r9, r3
     ldr	r1, =PlayerDuelData
     ldr	r0, =0x00002B08
@@ -105,7 +105,7 @@
     b	.L_skip_7
     .ltorg
 .L_skip_8:
-    ldr	r3, =0x0946BF0C
+    ldr	r3, =str_graveyard
     mov	r9, r3
     ldr	r1, =PlayerDuelData
     ldr	r0, =0x00002B08
@@ -119,7 +119,7 @@
     b	.L_skip_7
     .ltorg
 .L_skip_9:
-    ldr	r3, =0x0946BF24
+    ldr	r3, =str_cards_removed_from_play
     mov	r9, r3
     ldr	r2, =PlayerDuelData
     ldr	r0, =0x00002B08
@@ -143,7 +143,7 @@
     cmp	r1, #0
     bne	.L_skip_10
 .L_loop:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -187,7 +187,7 @@
     mov	r3, sl
     cmp	r3, #0
     bne	.L_skip_13
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -224,10 +224,10 @@
     add	r3, r6, #0
     bl	F_080E08DC
 .L_skip_13:
-    ldr	r0, =0x06012800
+    ldr	r0, =OBJ_VRAM + 0x2800
     movs	r1, #0
     bl	F_080E0EA4
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     mov	r0, r8
     strh	r0, [r2, #22]
     movs	r0, #2

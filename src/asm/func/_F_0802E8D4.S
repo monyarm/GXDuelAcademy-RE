@@ -21,7 +21,7 @@
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -33,7 +33,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r1, =0x09467EA8
+    ldr	r1, =str_select_5_s_7_monster_in_your_hand_to_dis
     ldr	r0, =0x00003E8E
     add	r2, r1, r0
     mov	r0, sp
@@ -137,7 +137,7 @@
     lsl	r2, r2, #3
     add	r0, r5, r2
     strb	r1, [r0, #0]
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #1
     add	r2, r4, #0

@@ -73,11 +73,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x09468B1A
+    ldr	r0, =str_select_monster_to_return_to_the_deck
     b	.L_skip_10
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x09469136
+    ldr	r0, =str_select_monster_to_return_to_the_hand
 .L_skip_10:
     bl	AskQuestion
     movs	r0, #127
@@ -142,7 +142,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r0, [r0, #36]
     lsl	r0, r0, #13
     lsr	r0, r0, #24
@@ -152,7 +152,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r0, [r0, #36]
     lsl	r0, r0, #13
     lsr	r0, r0, #24
@@ -162,7 +162,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r0, [r0, #36]
     lsl	r0, r0, #13
     lsr	r0, r0, #24

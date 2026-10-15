@@ -4,7 +4,7 @@
     mov	r7, r8
     push	{r7}
     sub	sp, #8
-    ldr	r5, =0x0203B540
+    ldr	r5, =ShopState
     movs	r0, #224
     add	r0, r0, r5
     mov	r8, r0
@@ -45,16 +45,16 @@
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     strh	r4, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r0, [r2, #0]
     movs	r1, #2
     orr	r0, r1
     strh	r0, [r2, #0]
     movs	r0, #1
     strh	r0, [r3, #0]
-    ldr	r0, =0x06001800
+    ldr	r0, =VRAM + 0x1800
     movs	r2, #192
     lsl	r2, r2, #1
     movs	r1, #176
@@ -92,7 +92,7 @@
     cmp	r0, #4
     bhi	.L_skip_6
     bl	F_080D9908
-    ldr	r0, =0x06001000
+    ldr	r0, =VRAM + 0x1000
     movs	r2, #192
     lsl	r2, r2, #1
     movs	r1, #176
@@ -102,21 +102,21 @@
     movs	r1, #2
     movs	r3, #1
     bl	CardPileBackgroundLoad
-    ldr	r4, =0x04000208
+    ldr	r4, =REG_IME
     movs	r3, #0
     strh	r3, [r4, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1
     strh	r0, [r2, #0]
     movs	r0, #1
     strh	r0, [r4, #0]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003F44
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x0400001E
+    ldr	r0, =REG_BG3VOFS
     strh	r3, [r0, #0]
     movs	r1, #7
     ldrb	r0, [r7, #0]

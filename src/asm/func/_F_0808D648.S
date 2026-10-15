@@ -1,7 +1,7 @@
 .file "_F_0808D648.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #253
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -14,7 +14,7 @@
     bl	FastModulo
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     ldrb	r2, [r5, #14]
     cmp	r2, #0
     beq	.L_skip
@@ -24,18 +24,18 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =ui_duel_text_draw_pal_0
     movs	r2, #192
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =ui_duel_text_draw
     movs	r2, #16
     movs	r3, #8
     bl	F_080E3D74
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     ldr	r1, =ui_duel_text_draw_layout
-    ldr	r2, =0x0200000A
+    ldr	r2, =UnkRam_0200000A
     add	r0, r4, #0
     movs	r3, #1
     bl	F_080E4618
@@ -57,7 +57,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     add	r1, r0, #0
     add	r1, #10
     movs	r0, #15

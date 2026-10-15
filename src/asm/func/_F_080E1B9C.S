@@ -1,7 +1,7 @@
 .file "_F_080E1B9C.S"
 .thumb
     push	{r4, lr}
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -15,7 +15,7 @@
     bl	F_080E14A4
 .L_skip_2:
     bl	F_080E1A24
-    ldr	r1, =0x0200A1C0
+    ldr	r1, =UnkRam_0200A1C0
     ldr	r2, =0x0000FFFF
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -44,7 +44,7 @@
     bl	CheckConsistencyYUGIOHGX
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -61,7 +61,7 @@
     bl	F_080E6EF8
     bl	F_080E6F18
 .L_skip_4:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74

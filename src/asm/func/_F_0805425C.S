@@ -34,11 +34,11 @@
     bl	F_08033D7C
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =0x094696BA
+    ldr	r0, =str_select_monster_to_halve_its_atk
     b	.L_skip_7
     .ltorg
 .L_skip:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -60,7 +60,7 @@
     b	.L_skip_10
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x094694B8
+    ldr	r0, =str_select_monster_to_increase_atk
 .L_skip_7:
     bl	AskQuestion
 .L_skip_10:
@@ -186,7 +186,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_13:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0

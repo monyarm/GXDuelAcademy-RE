@@ -61,7 +61,7 @@
     and	r2, r6
     cmp	r1, #31
     bls	.L_skip_2
-    ldr	r0, =0x06000800
+    ldr	r0, =VRAM + 0x800
     str	r0, [sp, #4]
     add	r0, r1, #0
     sub	r0, #32

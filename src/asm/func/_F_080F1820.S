@@ -5,7 +5,7 @@
     push	{r7}
     mov	r8, r0
     add	r4, r1, #0
-    ldr	r6, =0x03000B48
+    ldr	r6, =SoundDriver
     movs	r0, #217
     lsl	r0, r0, #2
     add	r2, r6, r0

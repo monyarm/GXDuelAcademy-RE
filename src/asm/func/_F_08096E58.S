@@ -8,7 +8,7 @@
     mov	r8, r0
     lsl	r1, r1, #16
     lsr	r2, r1, #16
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -28,7 +28,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r2, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]
@@ -41,7 +41,7 @@
     movs	r0, #28
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r1, #2
     ldrb	r0, [r2, #8]
     orr	r1, r0
@@ -81,7 +81,7 @@
     movs	r6, #1
     movs	r7, #0
 .L_loop:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -138,7 +138,7 @@
     cmp	r7, #35
     ble	.L_loop
 .L_skip_5:
-    ldr	r0, =0x06012800
+    ldr	r0, =OBJ_VRAM + 0x2800
     movs	r1, #0
     bl	F_080E0EA4
     pop	{r3}

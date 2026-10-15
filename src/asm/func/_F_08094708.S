@@ -11,7 +11,7 @@
     lsl	r1, r1, #24
     lsr	r1, r1, #24
     mov	r8, r1
-    ldr	r7, =0x02028160
+    ldr	r7, =DuelFieldState
     ldr	r0, [r7, #0]
     mov	ip, r0
     lsl	r0, r0, #15
@@ -20,15 +20,15 @@
     beq	.L_skip
     cmp	r0, #1
     beq	.L_skip_2
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     movs	r5, #0
     strh	r5, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x03000000
+    ldr	r1, =IrqHandlerTable
     ldr	r0, =F_08094378+1
     str	r0, [r1, #4]
     movs	r4, #1
@@ -63,7 +63,7 @@
     strb	r1, [r0, #0]
     add	r0, #1
     strb	r1, [r0, #0]
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     movs	r0, #240
     strh	r0, [r1, #0]
     add	r1, #4
@@ -93,7 +93,7 @@
     movs	r6, #0
     mov	r8, r6
 .L_skip_5:
-    ldr	r0, =0x050002E0
+    ldr	r0, =OBJ_PLTT + 0xE0
     ldr	r1, =cutin_palettes_table
     lsl	r6, r6, #2
     add	r1, r6, r1
@@ -101,7 +101,7 @@
     movs	r2, #128
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =cutin_tiles_table
     add	r1, r6, r1
     ldr	r1, [r1, #0]
@@ -121,7 +121,7 @@
     ldr	r0, [r6, #0]
     add	r5, r5, r0
     ldr	r1, [r5, #0]
-    ldr	r0, =0x02000007
+    ldr	r0, =UnkRam_02000007
     mov	sl, r0
     add	r0, r4, #0
     mov	r2, sl
@@ -163,7 +163,7 @@
     movs	r2, #1
     bl	F_080E46C0
 .L_skip_6:
-    ldr	r4, =0x05000140
+    ldr	r4, =PLTT + 0x140
     bl	F_080E5740
     movs	r1, #5
     bl	F_080F24A4
@@ -175,7 +175,7 @@
     movs	r2, #32
 .L_loop:
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x0600D800
+    ldr	r0, =VRAM + 0xD800
     ldr	r1, =fx_cutin_backdrop
     movs	r2, #128
     lsl	r2, r2, #4

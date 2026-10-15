@@ -28,7 +28,7 @@
     mov	r8, r1
     movs	r4, #1
     movs	r1, #0
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     mov	r9, r2
 .L_loop_2:
     movs	r3, #64

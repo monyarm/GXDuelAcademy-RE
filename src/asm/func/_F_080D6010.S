@@ -1,7 +1,7 @@
 .file "_F_080D6010.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldrb	r0, [r4, #19]
     lsr	r1, r0, #4
     movs	r5, #15
@@ -29,8 +29,8 @@
     cmp	r0, #0
     beq	.L_return
     ldrh	r0, [r4, #10]
-    ldr	r2, =0x0202B0E0
-    ldr	r3, =0x0202B540
+    ldr	r2, =ScreenWork + 0x20
+    ldr	r3, =UnkRam_0202B540
     movs	r1, #0
     bl	F_08003B5C
     ldrb	r3, [r4, #19]

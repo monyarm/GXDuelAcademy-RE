@@ -187,7 +187,7 @@
 .L_skip_7:
     cmp	r6, #0
     beq	.L_skip_10
-    ldr	r2, =0x02004F0C
+    ldr	r2, =UnkRam_02004F0C
     ldr	r0, =0x00000BF8
     add	r1, r2, r0
     movs	r0, #0
@@ -280,7 +280,7 @@
     ldr	r0, [r1, #0]
     add	r0, r0, r6
     str	r0, [r1, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x00000222
     add	r1, r1, r2
     movs	r0, #2

@@ -95,7 +95,7 @@ card_specific_effect_table:
     lsr	r0, r0, #24
     cmp	r0, #1
     bne	.L_skip_4
-    ldr	r3, =0x02019F00
+    ldr	r3, =DuelState
     mov	r0, sp
     ldrb	r0, [r0, #0]
     lsl	r2, r0, #11
@@ -124,14 +124,14 @@ card_specific_effect_table:
     cmp	r5, r2
     blt	.L_loop
 .L_skip_6:
-    ldr	r0, =0x094680D0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_3
     bl	AskQuestion
     movs	r0, #127
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #1
     add	r2, r4, #0
@@ -160,7 +160,7 @@ card_specific_effect_table:
     b	.L_skip_5
     .ltorg
 .L_case_7:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r2, [r0, #36]
     lsl	r2, r2, #13
     lsr	r2, r2, #24
@@ -195,7 +195,7 @@ card_specific_effect_table:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x09469EC4
+    ldr	r0, =str_offer_monsters_to_meet_level_stars_requi
     bl	AskQuestion
     movs	r0, #125
     b	.L_skip_5
@@ -225,7 +225,7 @@ card_specific_effect_table:
     orr	r0, r2
     cmp	r5, r0
     bge	.L_skip_8
-    ldr	r1, =0x02020508
+    ldr	r1, =UnkRam_02020508
     mov	r8, r1
 .L_loop_2:
     lsl	r0, r3, #31
@@ -269,7 +269,7 @@ card_specific_effect_table:
     blt	.L_loop_2
 .L_skip_8:
     movs	r5, #0
-    ldr	r1, =0x02027860
+    ldr	r1, =TargetSelect
     mov	r8, r1
 .L_loop_3:
     ldrb	r2, [r6, #0]
@@ -300,7 +300,7 @@ card_specific_effect_table:
     add	r0, r0, r1
     ldrb	r0, [r0, #3]
     lsr	r1, r0, #2
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r2, r4, #0
     movs	r3, #5
@@ -333,7 +333,7 @@ card_specific_effect_table:
 .L_case_5:
     bl	CleanupCardActions
     movs	r5, #0
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22
@@ -341,7 +341,7 @@ card_specific_effect_table:
     blt	.L_skip_11
     b	.L_skip_12
 .L_skip_11:
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
 .L_loop_4:
     ldr	r0, [r4, #36]
     lsl	r0, r0, #13
@@ -353,7 +353,7 @@ card_specific_effect_table:
     bl	SendCardToGraveyard
     add	r4, #4
     add	r5, #1
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22
@@ -404,7 +404,7 @@ card_specific_effect_table:
     orr	r0, r2
     strb	r0, [r4, #24]
 .L_skip_13:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r2, r0
@@ -430,7 +430,7 @@ card_specific_effect_table:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_15
-    ldr	r0, =0x09472438
+    ldr	r0, =str_special_summon_a_monster_via_ritual_good
     bl	ExamDialogueShow
 .L_skip_14:
     movs	r0, #1
@@ -439,14 +439,14 @@ card_specific_effect_table:
     cmp	r0, #0
     beq	.L_case_3
 .L_skip_15:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #130
     lsl	r2, r2, #2
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
     lsl	r4, r0, #22
     lsr	r4, r4, #26
-    ldr	r0, =0x0201A550
+    ldr	r0, =UnkRam_0201A550
     add	r0, #229
     ldrb	r0, [r0, #0]
     bl	GetCardName
@@ -458,7 +458,7 @@ card_specific_effect_table:
     b	.L_case_3
     .ltorg
 .L_case_4:
-    ldr	r4, =0x0201A550
+    ldr	r4, =UnkRam_0201A550
     add	r1, r4, #0
     add	r1, #230
     ldrh	r2, [r6, #0]

@@ -49,7 +49,7 @@
     b	.L_skip_2
 .L_skip_8:
     movs	r4, #0
-    ldr	r6, =0x02027860
+    ldr	r6, =TargetSelect
 .L_loop:
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
@@ -76,20 +76,20 @@
     add	r4, #1
     cmp	r4, #4
     ble	.L_loop
-    ldr	r0, =0x0946A520
+    ldr	r0, =str_there_is_no_card_that_can_be_the_target
     bl	AskQuestion
     movs	r0, #10
     b	.L_skip_11
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =0x09469834
+    ldr	r0, =str_select_monster_to_switch_to_face_down_de
     bl	AskQuestion
 .L_loop_2:
     movs	r0, #126
@@ -165,7 +165,7 @@
     bl	F_080E6D88
     b	.L_loop_2
 .L_skip_10:
-    ldr	r0, =0x0946A20E
+    ldr	r0, =str_will_you_switch_your_opponent_s_face_up
     bl	AskYesOrNoQuestion
     movs	r0, #127
     b	.L_skip_11
@@ -312,7 +312,7 @@
     movs	r1, #0
     ldrb	r4, [r4, #0]
     lsl	r2, r4, #31
-    ldr	r5, =0x02027860
+    ldr	r5, =TargetSelect
     movs	r4, #1
     movs	r3, #11
 .L_loop_3:
@@ -358,7 +358,7 @@
     movs	r0, #10
     b	.L_return
 .L_skip_21:
-    ldr	r0, =0x09468F20
+    ldr	r0, =str_select_opponent_s_monster_to_destroy
     bl	AskQuestion
 .L_loop_4:
     movs	r0, #99
@@ -386,7 +386,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
-    ldr	r0, =0x0946A520
+    ldr	r0, =str_there_is_no_card_that_can_be_the_target
     bl	AskQuestion
     movs	r0, #10
     b	.L_return

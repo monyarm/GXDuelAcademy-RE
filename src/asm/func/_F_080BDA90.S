@@ -50,7 +50,7 @@
     cmp	r0, #6
     bne	.L_skip
 .L_skip_5:
-    ldr	r1, =0x097F2844
+    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
     lsl	r0, r6, #4
     add	r0, r0, r1
     ldrh	r4, [r0, #12]
@@ -96,7 +96,7 @@
     movs	r1, #7
     bl	F_080F2574
     add	r0, #1
-    ldr	r1, =0x097F2844
+    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
     add	r1, r7, r1
     ldrh	r1, [r1, #10]
     bl	FastModulo
@@ -125,7 +125,7 @@
     mov	r0, r8
     ldrb	r2, [r0, #0]
     lsr	r1, r2, #1
-    ldr	r0, =0x097F2844
+    ldr	r0, =shop_pack_dorothy_s_gift_dir + 0x28
     add	r0, r7, r0
     ldrh	r0, [r0, #8]
     add	r1, r0, r1
@@ -164,7 +164,7 @@
     bhi	.L_skip_12
     cmp	r2, #4
     bhi	.L_skip_12
-    ldr	r1, =0x097F2844
+    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
     lsl	r0, r0, #4
     add	r0, r0, r1
     ldr	r1, [r0, #0]
@@ -186,7 +186,7 @@
     b	.L_return_3
 .L_skip_13:
     lsl	r0, r0, #4
-    ldr	r1, =0x097F2844
+    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
     add	r0, r0, r1
     ldr	r1, [r0, #0]
     movs	r2, #4

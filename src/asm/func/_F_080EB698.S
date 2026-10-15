@@ -6,7 +6,7 @@
     push	{r6, r7}
     sub	sp, #16
     movs	r5, #0
-    ldr	r0, =0x03002ED0
+    ldr	r0, =UnkRam_03002ED0
     mov	ip, r0
     movs	r4, #160
     lsl	r4, r4, #11
@@ -25,8 +25,8 @@
     cmp	r5, #3
     bls	.L_loop
     movs	r5, #0
-    ldr	r0, =0x03001930
-    ldr	r7, =0x03002ED0
+    ldr	r0, =MapScreen
+    ldr	r7, =UnkRam_03002ED0
     movs	r2, #32
     add	r2, r2, r7
     mov	r9, r2
@@ -45,7 +45,7 @@
     ldrsh	r0, [r7, r1]
     cmp	r5, r0
     beq	.L_skip
-    ldr	r0, =0x097D7A7C
+    ldr	r0, =table_17D7A7C
     lsl	r1, r5, #4
     add	r1, r1, r0
     mov	r2, ip

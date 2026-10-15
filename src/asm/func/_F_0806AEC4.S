@@ -24,7 +24,7 @@
     blt	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     mov	r8, r1
     b	.L_skip_5
     .ltorg
@@ -35,7 +35,7 @@
     cmp	r6, r2
     bge	.L_skip_7
     add	r3, r5, #0
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     add	r4, r0, #0
     add	r4, #36
 .L_loop:
@@ -76,7 +76,7 @@
     b	.L_return
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x0946BABA
+    ldr	r0, =str_select_the_order_of_effects_to_add_to_th
     bl	AskQuestion
     ldrb	r0, [r4, #0]
     add	r0, #1
@@ -150,7 +150,7 @@
     ldr	r4, =0x00005644
     add	r0, r5, r4
     ldrh	r1, [r0, #0]
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r2, r4, #0
     movs	r3, #7

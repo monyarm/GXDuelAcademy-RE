@@ -32,12 +32,12 @@
     movs	r0, #1
     b	.L_return
 .L_case_4:
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r0, #216
     movs	r1, #1
     ldrb	r0, [r0, #0]
     and	r1, r0
-    ldr	r0, =0x093FA0FA
+    ldr	r0, =text_508
     cmp	r1, #0
     beq	.L_skip
     add	r0, #20
@@ -46,7 +46,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_5:
-    ldr	r1, =0x0203B540
+    ldr	r1, =ShopState
     add	r0, r1, #0
     add	r0, #112
     ldrb	r0, [r0, #0]
@@ -64,24 +64,24 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r0, #216
     movs	r1, #1
     ldrb	r0, [r0, #0]
     and	r1, r0
-    ldr	r0, =0x093FA0A4
+    ldr	r0, =text_504
     cmp	r1, #0
     beq	.L_skip_3
     add	r0, #14
     b	.L_skip_3
     .ltorg
 .L_case_7:
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r0, #216
     movs	r1, #1
     ldrb	r0, [r0, #0]
     and	r1, r0
-    ldr	r0, =0x093FA126
+    ldr	r0, =text_510
     cmp	r1, #0
     beq	.L_skip_3
     add	r0, #26

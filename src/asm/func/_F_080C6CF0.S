@@ -1,16 +1,16 @@
 .file "_F_080C6CF0.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r5, =0x03000040
+    ldr	r5, =SysState
     movs	r0, #186
     lsl	r0, r0, #1
     add	r1, r5, r0
     movs	r6, #0
     movs	r0, #1
     strh	r0, [r1, #0]
-    ldr	r0, =0x0202B550
+    ldr	r0, =UnkRam_0202B550
     bl	F_080E137C
-    ldr	r0, =0x0202B140
+    ldr	r0, =UnkRam_0202B140
     bl	F_080E3ED8
     movs	r7, #128
     lsl	r7, r7, #19
@@ -22,9 +22,9 @@
     bl	FastClearMemory
     bl	BgResetOffsets
     bl	F_080E27CC
-    ldr	r0, =0x05000010
+    ldr	r0, =PLTT + 0x10
     strh	r6, [r0, #0]
-    ldr	r1, =0x0400000C
+    ldr	r1, =REG_BG2CNT
     movs	r2, #131
     lsl	r2, r2, #1
     add	r0, r2, #0
@@ -38,8 +38,8 @@
     add	r0, r2, #0
     strh	r0, [r1, #0]
     bl	F_080C4838
-    ldr	r0, =0x050001C0
-    ldr	r4, =0x0200A1D0
+    ldr	r0, =PLTT + 0x1C0
+    ldr	r4, =PdaScreen
     add	r1, r4, #0
     add	r1, #32
     ldrb	r1, [r1, #0]

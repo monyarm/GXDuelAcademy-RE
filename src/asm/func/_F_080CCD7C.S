@@ -4,7 +4,7 @@
     mov	r7, r8
     push	{r7}
     sub	sp, #8
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     mov	r8, r0
     ldr	r7, =0x000001F3
     add	r7, r8
@@ -12,13 +12,13 @@
     lsr	r1, r2, #6
     movs	r5, #63
     add	r0, r5, #0
-    ldr	r3, =0x03000234
+    ldr	r3, =UnkRam_03000234
     ldrb	r3, [r3, #0]
     and	r0, r3
     lsl	r0, r0, #2
     orr	r0, r1
     str	r0, [sp, #0]
-    ldr	r4, =0x03001800
+    ldr	r4, =UnkRam_03001800
     movs	r1, #6
     ldrsh	r0, [r4, r1]
     str	r0, [sp, #4]
@@ -43,11 +43,11 @@
     and	r2, r5
     movs	r0, #64
     neg	r0, r0
-    ldr	r1, =0x03000234
+    ldr	r1, =UnkRam_03000234
     ldrb	r1, [r1, #0]
     and	r0, r1
     orr	r0, r2
-    ldr	r2, =0x03000234
+    ldr	r2, =UnkRam_03000234
     strb	r0, [r2, #0]
     ldr	r0, [sp, #4]
     strh	r0, [r4, #6]

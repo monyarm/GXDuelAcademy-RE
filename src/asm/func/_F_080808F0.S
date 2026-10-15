@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r3, r0, #16
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     ldrb	r1, [r5, #16]
     lsl	r0, r1, #31
     lsr	r4, r0, #31
@@ -40,10 +40,10 @@
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_6
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     strb	r1, [r0, #6]
 .L_skip_6:
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     movs	r2, #1
     add	r0, r2, #0
     ldrb	r1, [r1, #10]
@@ -58,7 +58,7 @@
     movs	r0, #2
     b	.L_skip_9
 .L_skip:
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #10]
     and	r1, r0
     cmp	r1, #0
@@ -78,7 +78,7 @@
     lsr	r1, r1, #16
     lsr	r0, r0, #16
     add	r0, #8
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     lsl	r0, r0, #16
     orr	r1, r0
     add	r0, r4, #0

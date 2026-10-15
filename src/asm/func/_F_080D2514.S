@@ -4,7 +4,7 @@
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r5, #0
-    ldr	r6, =0x0203B540
+    ldr	r6, =ShopState
     add	r4, r0, #1
 .L_loop:
     add	r0, r4, #0

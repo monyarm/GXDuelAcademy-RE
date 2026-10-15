@@ -7,7 +7,7 @@
 F_080F2268:
     add	r6, r2, #0
 F_080F226A:
-    ldr	r2, =0x04000204
+    ldr	r2, =REG_WAITCNT
 F_080F226C:
     ldrh	r0, [r2, #0]
     ldr	r1, =0x0000FFFC

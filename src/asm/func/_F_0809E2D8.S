@@ -1,6 +1,6 @@
 .file "_F_0809E2D8.S"
 .thumb
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     ldr	r2, =0x000004EC
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -24,7 +24,7 @@
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x04000054
+    ldr	r1, =REG_BLDY
     movs	r0, #6
     strh	r0, [r1, #0]
     sub	r1, #4

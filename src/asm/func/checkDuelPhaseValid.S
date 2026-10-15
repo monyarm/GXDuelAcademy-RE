@@ -1,7 +1,7 @@
 .file "checkDuelPhaseValid.S"
 .thumb
 CheckDuelPhaseValid:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #130
     lsl	r1, r1, #2
     add	r0, r0, r1
@@ -18,7 +18,7 @@ CheckDuelPhaseValid:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r1, =0x02020C88
+    ldr	r1, =UnkRam_02020C88
     movs	r0, #48
     ldrb	r1, [r1, #6]
     and	r0, r1

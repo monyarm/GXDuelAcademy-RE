@@ -1,7 +1,7 @@
 .file "_F_08006210.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     movs	r0, #1
     ldrb	r1, [r4, #0]
     and	r0, r1

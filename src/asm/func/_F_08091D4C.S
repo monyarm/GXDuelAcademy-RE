@@ -5,7 +5,7 @@
     lsr	r2, r0, #24
     lsl	r1, r1, #24
     lsr	r3, r1, #24
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r1, r0, #0
     add	r1, #149
     strb	r2, [r1, #0]

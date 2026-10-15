@@ -10,7 +10,7 @@
     bhi	.L_return
     ldr	r2, =0xFFFF1400
     add	r0, r1, r2
-    ldr	r2, =0x02020630
+    ldr	r2, =UnkRam_02020630
     movs	r1, #210
     lsl	r1, r1, #2
     add	r2, r2, r1

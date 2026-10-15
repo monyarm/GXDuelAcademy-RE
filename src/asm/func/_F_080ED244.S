@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     movs	r5, #0
-    ldr	r4, =0x03002F10
+    ldr	r4, =UnkRam_03002F10
     ldrh	r0, [r4, #32]
     sub	r0, #1
     strh	r0, [r4, #32]

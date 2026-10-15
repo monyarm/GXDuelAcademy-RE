@@ -51,7 +51,7 @@
     add	r3, r2, #0
     mul	r3, r0
     str	r3, [sp, #32]
-    ldr	r5, =0x02027860
+    ldr	r5, =TargetSelect
     add	r5, r3, r5
     str	r5, [sp, #28]
     ldr	r0, =0x0000561A
@@ -82,7 +82,7 @@
 .L_skip_7:
     movs	r6, #0
     ldr	r2, [sp, #32]
-    ldr	r3, =0x02027860
+    ldr	r3, =TargetSelect
     add	r5, r2, r3
 .L_loop:
     ldrb	r4, [r5, #0]

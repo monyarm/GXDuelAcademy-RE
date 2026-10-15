@@ -41,7 +41,7 @@
     and	r3, r2
     orr	r3, r0
     str	r3, [r5, #0]
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     movs	r0, #16
     ldrb	r1, [r1, #1]
     and	r0, r1

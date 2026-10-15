@@ -4,7 +4,7 @@
     add	r2, r1, #0
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r0, =0x0000E189
     add	r1, r1, r0
     movs	r0, #120
@@ -36,7 +36,7 @@
     lsr	r0, r0, #15
     add	r1, r1, r0
     lsl	r0, r4, #10
-    ldr	r2, =0x06010400
+    ldr	r2, =OBJ_VRAM + 0x400
     add	r3, r0, r2
     ldr	r5, =0x0000A0A0
     add	r4, r5, #0

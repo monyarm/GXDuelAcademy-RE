@@ -3,15 +3,15 @@
     push	{r4, r5, r6, lr}
     sub	sp, #20
     movs	r6, #0
-    ldr	r5, =0x0203B610
-    ldr	r2, =0x03001820
+    ldr	r5, =UnkRam_0203B610
+    ldr	r2, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r1, r2, r0
     movs	r0, #128
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r4, =0x03001800
+    ldr	r4, =UnkRam_03001800
     cmp	r0, #0
     bne	.L_skip
     strh	r6, [r4, #0]
@@ -72,7 +72,7 @@
     bl	F_080E2350
     b	.L_skip_5
 .L_skip_4:
-    ldr	r1, =0x03001800
+    ldr	r1, =UnkRam_03001800
     movs	r0, #10
     strh	r0, [r1, #0]
     b	.L_skip_6
@@ -112,7 +112,7 @@
     b	.L_skip_6
 .L_skip_9:
     bl	F_080ABAB0
-    ldr	r1, =0x03001800
+    ldr	r1, =UnkRam_03001800
     strh	r0, [r1, #4]
     b	.L_skip_10
     .ltorg
@@ -147,7 +147,7 @@
     strh	r0, [r4, #0]
     b	.L_skip_6
 .L_case_9:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -158,7 +158,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r1, =0x09428080
+    ldr	r1, =text_4522
     ldr	r2, =card_name_offsets_jp
     movs	r3, #4
     ldrsh	r0, [r4, r3]
@@ -173,8 +173,8 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r1, =0x09428080
-    ldr	r2, =0x08F2A68C
+    ldr	r1, =text_4522
+    ldr	r2, =card_name_offsets - 0x4
     movs	r3, #4
     ldrsh	r0, [r4, r3]
     lsl	r0, r0, #2
@@ -217,7 +217,7 @@
 .L_case_11:
     bl	F_080E6EF8
 .L_skip_5:
-    ldr	r1, =0x03001800
+    ldr	r1, =UnkRam_03001800
 .L_skip_10:
     ldrh	r0, [r1, #0]
     add	r0, #1

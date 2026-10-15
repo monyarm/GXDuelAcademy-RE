@@ -5,7 +5,7 @@
     add	r4, r1, #0
     lsl	r5, r2, #16
     lsr	r5, r5, #16
-    ldr	r6, =0x02028198
+    ldr	r6, =DuelFieldState + 0x38
     add	r0, r6, #0
     movs	r1, #4
     movs	r2, #1

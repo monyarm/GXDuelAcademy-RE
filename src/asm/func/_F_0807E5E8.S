@@ -4,13 +4,13 @@
     mov	r7, r8
     push	{r7}
     sub	sp, #4
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     movs	r0, #128
     ldrh	r1, [r4, #4]
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =0x06011180
+    ldr	r0, =OBJ_VRAM + 0x1180
     ldr	r2, =PlayerDuelData
     ldr	r1, =0x0000562E
     add	r2, r2, r1
@@ -33,7 +33,7 @@
     strh	r0, [r4, #4]
 .L_skip:
     movs	r5, #0
-    ldr	r7, =0x0202787E
+    ldr	r7, =UnkRam_0202787E
     movs	r0, #1
     mov	r8, r0
     movs	r6, #128
@@ -75,7 +75,7 @@
     lsl	r1, r0, #16
     lsr	r1, r1, #16
     lsr	r3, r0, #16
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #253
     lsl	r2, r2, #1
     add	r0, r0, r2

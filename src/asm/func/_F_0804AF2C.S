@@ -70,13 +70,13 @@
     bl	F_0805AEB0
     cmp	r0, #0
     bne	.L_skip_12
-    ldr	r0, =0x09467FF2
+    ldr	r0, =str_there_is_no_card_you_can_special_summon
     bl	AskQuestion
     movs	r0, #10
     b	.L_return
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x094680D0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_3
     bl	AskQuestion
     movs	r0, #127
     b	.L_return
@@ -119,7 +119,7 @@
     ldrb	r7, [r7, #0]
     lsl	r0, r7, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -142,7 +142,7 @@
     ldrh	r7, [r7, #0]
     lsl	r1, r7, #23
     lsr	r1, r1, #24
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r2, [r0, #36]
     lsl	r2, r2, #13
     lsr	r2, r2, #24

@@ -1,7 +1,7 @@
 .file "_F_0809F3DC.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r1, =0x000001F3
     add	r7, r0, r1
     ldrb	r2, [r7, #0]
@@ -67,13 +67,13 @@
     cmp	r4, #2
     bls	.L_loop
     bl	F_080A80C0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #242
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r1, #0
     str	r1, [r0, #0]
-    ldr	r0, =0x080C5239
+    ldr	r0, =F_080C51C4 + 0x75
     bl	F_080E17E0
 .L_skip_3:
     movs	r0, #0

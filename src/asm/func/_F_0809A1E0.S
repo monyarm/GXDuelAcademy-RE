@@ -4,9 +4,9 @@
     mov	r7, r8
     push	{r7}
     sub	sp, #4
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     bl	F_080E3ED8
-    ldr	r0, =0x0202B4D0
+    ldr	r0, =UnkRam_0202B4D0
     bl	F_080E137C
     bl	F_080E254C
     movs	r5, #192
@@ -15,7 +15,7 @@
     lsl	r1, r1, #6
     add	r0, r5, #0
     bl	FastClearMemory
-    ldr	r0, =0x06004000
+    ldr	r0, =VRAM + 0x4000
     movs	r1, #128
     lsl	r1, r1, #4
     bl	FastClearMemory
@@ -23,13 +23,13 @@
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r1, #1
     strh	r1, [r0, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #12
     strh	r0, [r1, #0]
     add	r1, #2
@@ -50,23 +50,23 @@
     add	r1, r4, #0
     movs	r2, #224
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     add	r1, r4, #0
     movs	r2, #224
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000100
+    ldr	r0, =PLTT + 0x100
     ldr	r2, =duel_field_palettes
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r1, [r1, #8]
     lsl	r1, r1, #2
     add	r1, r1, r2
     ldr	r1, [r1, #0]
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x0600C000
+    ldr	r0, =VRAM + 0xC000
     movs	r1, #64
     bl	FastClearMemory
-    ldr	r0, =0x0600C040
+    ldr	r0, =VRAM + 0xC040
     ldr	r1, =ui_duel_number_glyphs
     movs	r2, #248
     lsl	r2, r2, #3
@@ -74,7 +74,7 @@
     bl	F_0809A108
     add	r4, r0, #0
     lsl	r4, r4, #16
-    ldr	r0, =0x0600C800
+    ldr	r0, =VRAM + 0xC800
     ldr	r1, =room_frame_tiles_table
     lsr	r4, r4, #14
     add	r1, r4, r1
@@ -82,7 +82,7 @@
     movs	r2, #128
     lsl	r2, r2, #5
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000120
+    ldr	r0, =PLTT + 0x120
     ldr	r1, =room_frame_palette_table
     add	r4, r4, r1
     ldr	r1, [r4, #0]
@@ -117,7 +117,7 @@
     sub	r5, #1
     cmp	r5, #0
     bge	.L_loop_2
-    ldr	r6, =0x06001800
+    ldr	r6, =VRAM + 0x1800
     mov	r1, ip
     movs	r5, #0
     ldr	r0, =0x000003FF
@@ -145,39 +145,39 @@
     add	r5, r3, #0
     cmp	r5, #19
     ble	.L_loop_4
-    ldr	r0, =0x06010240
+    ldr	r0, =OBJ_VRAM + 0x240
     mov	r1, r8
     movs	r2, #10
     movs	r3, #1
     bl	F_080E3D74
-    ldr	r0, =0x06010380
+    ldr	r0, =OBJ_VRAM + 0x380
     ldr	r5, =ui_duel_counters
     add	r1, r5, #0
     movs	r2, #4
     movs	r3, #10
     bl	F_080E3D74
-    ldr	r0, =0x06012180
+    ldr	r0, =OBJ_VRAM + 0x2180
     movs	r2, #160
     lsl	r2, r2, #3
     add	r1, r5, r2
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x06012200
+    ldr	r0, =OBJ_VRAM + 0x2200
     movs	r2, #192
     lsl	r2, r2, #3
     add	r1, r5, r2
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x06012280
+    ldr	r0, =OBJ_VRAM + 0x2280
     movs	r2, #224
     lsl	r2, r2, #3
     add	r1, r5, r2
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x06010640
+    ldr	r0, =OBJ_VRAM + 0x640
     movs	r2, #128
     lsl	r2, r2, #4
     add	r1, r5, r2
@@ -186,13 +186,13 @@
     movs	r2, #1
     movs	r3, #2
     bl	F_080E3DA8
-    ldr	r0, =0x06011700
+    ldr	r0, =OBJ_VRAM + 0x1700
     ldr	r4, =ui_duel_counter_boxes
     add	r1, r4, #0
     movs	r2, #4
     movs	r3, #4
     bl	F_080E3D74
-    ldr	r0, =0x06012760
+    ldr	r0, =OBJ_VRAM + 0x2760
     movs	r1, #128
     lsl	r1, r1, #2
     add	r4, r4, r1
@@ -200,13 +200,13 @@
     movs	r2, #1
     movs	r3, #1
     bl	F_080E3D74
-    ldr	r0, =0x06012700
+    ldr	r0, =OBJ_VRAM + 0x2700
     movs	r2, #130
     lsl	r2, r2, #4
     add	r1, r5, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06012720
+    ldr	r0, =OBJ_VRAM + 0x2720
     movs	r1, #138
     lsl	r1, r1, #4
     add	r5, r5, r1
@@ -214,7 +214,7 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     bl	F_08099340
-    ldr	r5, =0x02028160
+    ldr	r5, =DuelFieldState
     movs	r0, #1
     ldrb	r2, [r5, #0]
     orr	r0, r2
@@ -224,7 +224,7 @@
     ldrh	r0, [r5, #4]
     and	r2, r0
     strh	r2, [r5, #4]
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #1
     ldrb	r1, [r1, #24]
     and	r0, r1

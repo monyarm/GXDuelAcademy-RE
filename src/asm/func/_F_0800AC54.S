@@ -1,7 +1,7 @@
 .file "_F_0800AC54.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
     lsr	r0, r0, #25
@@ -76,7 +76,7 @@
 .L_skip_3:
     cmp	r0, #0
     beq	.L_return
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #17
     neg	r0, r0
     ldrb	r2, [r1, #1]

@@ -238,7 +238,7 @@
     beq	.L_skip_17
     b	.L_skip_15
 .L_skip_14:
-    ldr	r0, =0x0946B18A
+    ldr	r0, =str_there_is_no_valid_effect_you_can_select
     bl	AskQuestion
     movs	r0, #1
     b	.L_return
@@ -252,8 +252,8 @@
     movs	r0, #100
     b	.L_return
 .L_skip_16:
-    ldr	r0, =0x0946A7EE
-    ldr	r3, =0x097D9664
+    ldr	r0, =str_select_effect_to_activate
+    ldr	r3, =D_097D9664
     add	r1, r6, #4
     add	r1, r5, r1
 .L_skip_10:
@@ -273,8 +273,8 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x0946A7EE
-    ldr	r4, =0x097D9664
+    ldr	r0, =str_select_effect_to_activate
+    ldr	r4, =D_097D9664
     add	r1, r6, #4
     add	r1, r5, r1
     ldr	r1, [r1, #0]
@@ -301,7 +301,7 @@
     b	.L_return
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r3, =0x00000816
     add	r0, r0, r3
     movs	r1, #2
@@ -314,7 +314,7 @@
     strb	r0, [r1, #0]
     add	r4, r2, #0
 .L_case_5:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r5, =0x00000816
     add	r0, r0, r5
     ldrh	r0, [r0, #0]
@@ -322,7 +322,7 @@
     beq	.L_skip_19
     cmp	r0, #1
     beq	.L_skip_20
-    ldr	r0, =0x0946A7EE
+    ldr	r0, =str_select_effect_to_activate
     ldr	r2, =0x00000B8E
     add	r1, r0, r2
     ldr	r3, =0x00000BB8
@@ -347,7 +347,7 @@
     movs	r0, #4
     b	.L_skip_21
 .L_case_4:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -355,7 +355,7 @@
     beq	.L_skip_22
     cmp	r0, #1
     beq	.L_skip_23
-    ldr	r0, =0x0946A7EE
+    ldr	r0, =str_select_effect_to_activate
     ldr	r2, =0x00000BEA
     add	r1, r0, r2
     ldr	r3, =0x00000E7C
@@ -384,7 +384,7 @@
     b	.L_return
 .L_case_3:
     ldr	r3, =table_17D9524
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     ldr	r2, =0x00000816
     add	r1, r1, r2
     ldr	r5, =0x000007C7
@@ -431,7 +431,7 @@
     bl	CleanupCardActions
     movs	r4, #0
     movs	r5, #1
-    ldr	r7, =0x02027860
+    ldr	r7, =TargetSelect
 .L_loop_26:
     ldrb	r0, [r6, #0]
     lsl	r2, r0, #31

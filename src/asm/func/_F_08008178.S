@@ -1,7 +1,7 @@
 .file "_F_08008178.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r1, =0x0000020A
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -12,7 +12,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r4, =0x02024D58
+    ldr	r4, =UnkRam_02024D58
     ldr	r5, =0x00002B08
     add	r0, r4, #0
     add	r1, r5, #0
@@ -27,7 +27,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r4, =0x02024D58
+    ldr	r4, =UnkRam_02024D58
     ldr	r5, =0x00002B08
     add	r0, r4, #0
     add	r1, r5, #0
@@ -39,7 +39,7 @@
     bl	FastClearMemory
     bl	F_08007484
 .L_skip_3:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -49,7 +49,7 @@
     movs	r0, #128
     lsl	r0, r0, #19
     strh	r2, [r0, #0]
-    ldr	r0, =0x06004000
+    ldr	r0, =VRAM + 0x4000
     movs	r1, #128
     lsl	r1, r1, #6
     bl	FastClearMemory
@@ -58,7 +58,7 @@
     movs	r1, #128
     lsl	r1, r1, #4
     bl	FastClearMemory
-    ldr	r3, =0x06000200
+    ldr	r3, =VRAM + 0x200
     movs	r0, #16
     movs	r2, #127
 .L_loop:
@@ -73,7 +73,7 @@
     bge	.L_loop
     bl	BgResetOffsets
     bl	F_080E2350
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #5
     strh	r0, [r1, #0]
     movs	r4, #160
@@ -84,7 +84,7 @@
     bl	LoadDataInWordChuncks
     movs	r1, #0
     strh	r1, [r4, #0]
-    ldr	r0, =0x0200A230
+    ldr	r0, =UnkRam_0200A230
     strb	r1, [r0, #0]
     pop	{r4, r5}
     pop	{r0}

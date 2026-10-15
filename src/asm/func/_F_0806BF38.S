@@ -61,7 +61,7 @@
     bl	F_08071518
     b	.L_skip_4
 .L_skip_3:
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     movs	r1, #212
     lsl	r1, r1, #2
     add	r0, r0, r1

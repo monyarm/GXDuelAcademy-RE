@@ -39,7 +39,7 @@
     blt	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r4, #222
     lsl	r4, r4, #1
     add	r2, r2, r4
@@ -106,7 +106,7 @@
     neg	r0, r0
     cmp	r2, r0
     bne	.L_loop
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #222
     lsl	r2, r2, #1
     add	r5, r1, r2

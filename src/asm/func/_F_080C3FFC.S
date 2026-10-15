@@ -1,7 +1,7 @@
 .file "_F_080C3FFC.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #254
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -11,7 +11,7 @@
     bl	FastModulo
     lsl	r0, r0, #16
     lsr	r6, r0, #16
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #46
@@ -35,7 +35,7 @@
     movs	r0, #6
     sub	r6, r0, r6
 .L_skip_3:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r2, r0, #8
     movs	r1, #46
@@ -43,7 +43,7 @@
     bne	.L_skip_4
     movs	r1, #30
 .L_skip_4:
-    ldr	r0, =0x02019D50
+    ldr	r0, =UnkRam_02019D50
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #29
     lsr	r5, r0, #29

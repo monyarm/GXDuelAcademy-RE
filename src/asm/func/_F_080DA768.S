@@ -1,7 +1,7 @@
 .file "_F_080DA768.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x02019E60
+    ldr	r4, =UnkRam_02019E60
     ldrh	r0, [r4, #6]
     add	r1, r0, #1
     strh	r1, [r4, #6]
@@ -22,7 +22,7 @@
     ldrh	r0, [r4, #14]
     add	r0, #1
     strh	r0, [r4, #14]
-    ldr	r1, =0x04000012
+    ldr	r1, =REG_BG0VOFS
     lsl	r0, r0, #16
     lsr	r0, r0, #18
     strh	r0, [r1, #0]

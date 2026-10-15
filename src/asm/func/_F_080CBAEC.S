@@ -11,7 +11,7 @@
     add	r6, r3, #0
     movs	r1, #0
     mov	r8, r1
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     movs	r1, #1
     ldrb	r2, [r3, #16]
     orr	r1, r2
@@ -60,7 +60,7 @@
     add	r3, sp, #4
     bl	F_080E03B8
     lsl	r0, r5, #5
-    ldr	r1, =0x06010000
+    ldr	r1, =OBJ_VRAM
     add	r0, r0, r1
     movs	r1, #0
     bl	F_080E0EA4
@@ -118,7 +118,7 @@
     strh	r1, [r0, #14]
     mov	r2, sl
     lsl	r0, r2, #5
-    ldr	r7, =0x05000200
+    ldr	r7, =OBJ_PLTT
     add	r0, r0, r7
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32

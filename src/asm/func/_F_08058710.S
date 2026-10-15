@@ -16,7 +16,7 @@
     ldrb	r1, [r5, #8]
     and	r0, r1
     strb	r0, [r5, #8]
-    ldr	r0, =0x09469518
+    ldr	r0, =str_select_opponent_s_monster_to_switch_to_d
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14
@@ -136,16 +136,16 @@
     b	.L_skip_10
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x097D6380
+    ldr	r0, =table_17D621C + 0x164
     ldr	r1, =0x0000080D
-    ldr	r2, =0x097D63A4
+    ldr	r2, =table_17D621C + 0x188
     movs	r3, #1
     bl	DebugPrint
     movs	r0, #1
     b	.L_return_2
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x0946A7EE
+    ldr	r0, =str_select_effect_to_activate
     ldr	r3, =0x00000E9A
     add	r1, r0, r3
     add	r3, #34

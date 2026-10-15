@@ -140,11 +140,11 @@
     beq	.L_skip_16
     b	.L_skip_2
 .L_skip_16:
-    ldr	r0, =0x09468BFA
+    ldr	r0, =str_select_card_in_the_list_to_discard_from
     b	.L_skip_17
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x09468C4A
+    ldr	r0, =str_select_card_in_the_list_to_return_from_y
 .L_skip_17:
     bl	AskQuestion
     movs	r0, #127
@@ -185,7 +185,7 @@
     b	.L_return
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -239,7 +239,7 @@
     ldrb	r7, [r7, #0]
     lsl	r0, r7, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -253,7 +253,7 @@
     ldrb	r1, [r7, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

@@ -11,7 +11,7 @@
     lsr	r0, r0, #24
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     ldrh	r1, [r0, #0]
@@ -26,7 +26,7 @@
     ldrb	r1, [r3, #8]
     and	r0, r1
     strb	r0, [r3, #8]
-    ldr	r0, =0x0946A7EE
+    ldr	r0, =str_select_effect_to_activate
     ldr	r2, =0x00000B42
     add	r1, r0, r2
     ldr	r3, =0x000009C6

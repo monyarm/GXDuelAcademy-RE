@@ -1,7 +1,7 @@
 .file "_F_080A14D0.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x03002EC0
+    ldr	r4, =UnkRam_03002EC0
     ldr	r0, =BaseMemoryAddr
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -26,7 +26,7 @@
     lsl	r0, r0, #3
     movs	r1, #20
     bl	BiosDiv
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     strh	r0, [r1, #6]
     movs	r1, #38
     ldrsh	r0, [r4, r1]

@@ -3,13 +3,13 @@
     push	{r4, r5, r6, lr}
     add	r4, r0, #0
     add	r5, r1, #0
-    ldr	r6, =0x093F727E
+    ldr	r6, =text_60
     add	r0, r6, #0
     bl	F_080DE72C
     movs	r0, #28
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #1
     ldrb	r1, [r2, #16]
     orr	r0, r1
@@ -46,13 +46,13 @@
     add	r3, r6, #0
     bl	F_080E03B8
     lsl	r4, r4, #5
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     add	r4, r4, r0
     add	r0, r4, #0
     movs	r1, #0
     bl	F_080E0EA4
     lsl	r5, r5, #5
-    ldr	r1, =0x05000200
+    ldr	r1, =OBJ_PLTT
     add	r5, r5, r1
     ldr	r1, =ui_system_debug_font_pal
     add	r0, r5, #0

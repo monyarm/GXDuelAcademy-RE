@@ -78,7 +78,7 @@
     mov	r2, r8
     lsl	r1, r2, #16
     lsr	r1, r1, #16
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     ldrb	r2, [r2, #26]
     lsl	r2, r2, #28
     lsr	r2, r2, #2
@@ -134,7 +134,7 @@
     mov	r2, r8
     lsl	r1, r2, #16
     lsr	r1, r1, #16
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     ldrb	r2, [r2, #26]
     lsl	r2, r2, #28
     lsr	r2, r2, #2

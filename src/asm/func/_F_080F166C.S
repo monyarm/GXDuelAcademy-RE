@@ -4,7 +4,7 @@
     mov	r7, r8
     push	{r7}
     add	r7, r0, #0
-    ldr	r4, =0x03000B48
+    ldr	r4, =SoundDriver
     movs	r0, #217
     lsl	r0, r0, #2
     add	r2, r4, r0
@@ -81,7 +81,7 @@ F_080F16AA:
     cmp	r0, #0
     bne	.L_loop_3
 .L_skip_3:
-    ldr	r1, =0x03000B48
+    ldr	r1, =SoundDriver
     movs	r3, #217
     lsl	r3, r3, #2
     add	r1, r1, r3

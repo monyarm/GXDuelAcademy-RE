@@ -155,7 +155,7 @@
     cmp	r3, #1
     bne	.L_skip_3
     ldr	r4, [sp, #16]
-    ldr	r7, =0x05000200
+    ldr	r7, =OBJ_PLTT
     add	r0, r4, r7
     ldr	r2, [sp, #20]
     ldr	r3, =card_palettes

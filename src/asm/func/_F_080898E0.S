@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     add	r6, r0, #0
-    ldr	r2, =0x06000002
+    ldr	r2, =VRAM + 0x2
     movs	r0, #80
     movs	r1, #0
 .L_loop_2:
@@ -27,8 +27,8 @@
     movs	r0, #28
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -67,7 +67,7 @@
     movs	r2, #7
     add	r3, r6, #0
     bl	F_080E03B8
-    ldr	r0, =0x06004A00
+    ldr	r0, =VRAM + 0x4A00
     movs	r1, #0
     bl	F_080E0A84
     pop	{r4, r5, r6}

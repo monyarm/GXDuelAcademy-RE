@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     movs	r5, #3
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrb	r3, [r1, #2]
     lsl	r0, r3, #28
     lsr	r0, r0, #28
@@ -91,7 +91,7 @@
     movs	r4, #4
     movs	r2, #64
 .L_skip:
-    ldr	r0, =0x0202B0EC
+    ldr	r0, =ScreenWork + 0x2C
     lsl	r1, r2, #16
     orr	r4, r1
     add	r3, r5, #0

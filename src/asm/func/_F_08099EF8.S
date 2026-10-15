@@ -1,7 +1,7 @@
 .file "_F_08099EF8.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     ldrh	r1, [r4, #10]
     cmp	r1, #1
     beq	.L_skip
@@ -16,7 +16,7 @@
     beq	.L_skip_5
     b	.L_skip_4
 .L_skip_3:
-    ldr	r1, =0x0946D294
+    ldr	r1, =str_status
     ldr	r0, =0xFFFFF6F4
     add	r2, r1, r0
     ldr	r0, =0x00000406
@@ -30,7 +30,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldrb	r0, [r0, #0]
     and	r1, r0
     cmp	r1, #0
@@ -40,11 +40,11 @@
     b	.L_skip_4
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r2, [r0, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r3, #130
     lsl	r3, r3, #2
     add	r1, r1, r3
@@ -71,7 +71,7 @@
     beq	.L_skip_10
     b	.L_skip_4
 .L_skip_9:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     movs	r0, #135
     lsl	r0, r0, #3
     add	r1, r2, r0
@@ -88,7 +88,7 @@
     b	.L_skip_11
     .ltorg
 .L_skip_7:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r3, =0x00000436
     add	r1, r2, r3
     movs	r0, #15

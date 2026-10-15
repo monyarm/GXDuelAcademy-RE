@@ -22,7 +22,7 @@
     ldrb	r2, [r1, #3]
     ldrh	r1, [r1, #0]
     lsl	r0, r1, #1
-    ldr	r1, =0x06000800
+    ldr	r1, =VRAM + 0x800
     add	r5, r0, r1
     cmp	r2, #0
     beq	.L_return

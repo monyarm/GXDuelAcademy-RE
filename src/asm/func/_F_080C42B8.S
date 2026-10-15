@@ -10,7 +10,7 @@
     beq	.L_skip_2
     b	.L_skip_3
 .L_skip:
-    ldr	r5, =0x02019D50
+    ldr	r5, =UnkRam_02019D50
     add	r0, r5, #0
     movs	r1, #24
     bl	FastClearMemory
@@ -21,7 +21,7 @@
     ldr	r0, =0x0000FDFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r4, =0x06001000
+    ldr	r4, =VRAM + 0x1000
     movs	r1, #128
     lsl	r1, r1, #4
     add	r0, r4, #0
@@ -35,29 +35,29 @@
     movs	r2, #207
     movs	r3, #10
     bl	CardPileBackgroundLoad
-    ldr	r0, =0x05000280
+    ldr	r0, =OBJ_PLTT + 0x80
     ldr	r1, =ui_pda_green_panel_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06010200
+    ldr	r0, =OBJ_VRAM + 0x200
     ldr	r1, =ui_pda_green_panel
     movs	r2, #12
     movs	r3, #8
     bl	F_080E3D74
-    ldr	r0, =0x05000240
+    ldr	r0, =OBJ_PLTT + 0x40
     ldr	r1, =ui_pda_red_arrows_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06016180
+    ldr	r0, =OBJ_VRAM + 0x6180
     ldr	r1, =ui_pda_red_arrows
     movs	r2, #5
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x05000260
+    ldr	r0, =OBJ_PLTT + 0x60
     ldr	r1, =ui_duel_number_glyphs_pal_normal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06010800
+    ldr	r0, =OBJ_VRAM + 0x800
     ldr	r1, =sprites_field_cards_b_tiles_table
     ldr	r1, [r1, #88]
     movs	r2, #16

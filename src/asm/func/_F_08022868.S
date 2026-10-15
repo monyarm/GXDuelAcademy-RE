@@ -22,7 +22,7 @@
 .L_skip_5:
     b	.L_skip_4
 .L_skip_3:
-    ldr	r4, =0x020214E0
+    ldr	r4, =UnkRam_020214E0
     ldr	r2, =0x0000090C
     add	r5, r4, r2
     ldrb	r0, [r5, #0]
@@ -67,7 +67,7 @@
     cmp	r6, r1
     blt	.L_loop
 .L_skip_8:
-    ldr	r7, =0x02020630
+    ldr	r7, =UnkRam_02020630
     movs	r2, #212
     lsl	r2, r2, #2
     add	r4, r7, r2
@@ -75,7 +75,7 @@
     ldrb	r1, [r4, #0]
     orr	r0, r1
     strb	r0, [r4, #0]
-    ldr	r5, =0x020214E0
+    ldr	r5, =UnkRam_020214E0
     movs	r2, #145
     lsl	r2, r2, #4
     add	r6, r5, r2
@@ -83,7 +83,7 @@
     ldrb	r1, [r6, #0]
     orr	r0, r1
     strb	r0, [r6, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #130
     lsl	r2, r2, #2
     add	r1, r1, r2
@@ -137,7 +137,7 @@
     strb	r1, [r0, #0]
 .L_skip:
     bl	F_08022124
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     movs	r1, #145
     lsl	r1, r1, #4
     add	r0, r0, r1
@@ -152,7 +152,7 @@
     add	r1, #1
     strb	r1, [r0, #0]
 .L_skip_6:
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     movs	r2, #212
     lsl	r2, r2, #2
     add	r1, r0, r2
@@ -161,7 +161,7 @@
     add	r4, r0, #0
     cmp	r1, #0
     blt	.L_skip_4
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -202,7 +202,7 @@
     add	r0, r4, r1
     movs	r1, #0
     strh	r1, [r0, #0]
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     ldr	r1, =0x00000FFF
     ldrh	r0, [r0, #0]
     and	r1, r0
@@ -217,7 +217,7 @@
 .L_skip_12:
     bl	F_0801F4C0
 .L_skip_13:
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     ldr	r2, =0x0000090C
     add	r0, r0, r2
     ldrb	r0, [r0, #0]

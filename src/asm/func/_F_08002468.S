@@ -1,16 +1,16 @@
 .file "_F_08002468.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r0, =0x050000C0
+    ldr	r0, =PLTT + 0xC0
     ldr	r1, =ui_duel_number_glyphs_pal_token
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06008740
+    ldr	r0, =VRAM + 0x8740
     ldr	r1, =ui_duel_timer
     movs	r2, #128
     lsl	r2, r2, #2
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06001B80
+    ldr	r0, =VRAM + 0x1B80
     ldr	r5, =0x0000023A
     movs	r2, #0
     movs	r1, #192
@@ -38,17 +38,17 @@
     add	r2, #1
     cmp	r2, #7
     ble	.L_loop
-    ldr	r0, =0x05000320
+    ldr	r0, =OBJ_PLTT + 0x120
     ldr	r4, =ui_duel_number_glyphs_pal_normal
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     add	r4, #96
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06017CE0
+    ldr	r0, =OBJ_VRAM + 0x7CE0
     ldr	r1, =ui_duel_small_digits
     movs	r2, #160
     lsl	r2, r2, #1

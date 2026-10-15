@@ -45,7 +45,7 @@
     add	r0, r1, r7
     ldrh	r0, [r0, #36]
     lsl	r0, r0, #17
-    ldr	r2, =0x02022278
+    ldr	r2, =UnkRam_02022278
     add	r1, r1, r2
     ldrh	r2, [r1, #0]
     ldr	r1, =card_number_to_id

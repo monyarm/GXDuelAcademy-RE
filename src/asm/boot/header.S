@@ -3,6 +3,7 @@ rom_header_start:
     .incbin "nintendo_logo.bin"
     .ascii "YUGIOHGXDA" @ Game Title
     .byte 0x00, 0x00 @ null
+rom_game_code:   @ the code reads the halfword at +2 and takes its high byte (the region letter)
     .ascii "BYGE" @ Game Code
     .ascii "A4" @ Maker Code
     .byte 0x96 @ Fixed Value (must be 0x96)

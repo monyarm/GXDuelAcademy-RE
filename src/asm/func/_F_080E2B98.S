@@ -8,7 +8,7 @@
     add	r3, r0, #0
     cmp	r3, r4
     bge	.L_return
-    ldr	r6, =0x030001FC
+    ldr	r6, =UnkRam_030001FC
     movs	r5, #0
     movs	r0, #4
     neg	r0, r0

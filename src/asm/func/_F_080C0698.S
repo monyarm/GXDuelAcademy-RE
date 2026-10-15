@@ -1,7 +1,7 @@
 .file "_F_080C0698.S"
 .thumb
     push	{lr}
-    ldr	r1, =0x02019DA8
+    ldr	r1, =UnkRam_02019DA8
     ldrh	r2, [r1, #4]
     lsl	r0, r2, #20
     lsr	r0, r0, #24
@@ -24,12 +24,12 @@
     .word .L_case_5
 .L_case:
     bl	F_080C14DC
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001902
     add	r0, r0, r1
     movs	r1, #0
     strb	r1, [r0, #0]
-    ldr	r2, =0x02019DA8
+    ldr	r2, =UnkRam_02019DA8
     ldr	r0, =0xFFFFF00F
     ldrh	r1, [r2, #4]
     and	r0, r1
@@ -40,7 +40,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001902
     add	r3, r0, r1
     ldrb	r0, [r3, #0]
@@ -58,7 +58,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -74,7 +74,7 @@
     orr	r0, r1
     strh	r0, [r2, #4]
 .L_skip_5:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r2, =0x00001902
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
@@ -82,7 +82,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_4:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001902
     add	r3, r0, r1
     ldrb	r0, [r3, #0]

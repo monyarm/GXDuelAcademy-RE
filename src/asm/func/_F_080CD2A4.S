@@ -11,7 +11,7 @@
     ldr	r0, [r0, #0]
     mov	r1, sp
     bl	F_080DCA00
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r3, =0x00000222
     add	r2, r1, r3
     movs	r0, #33

@@ -1,7 +1,7 @@
 .file "_F_080C50C8.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #254
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -18,7 +18,7 @@
     lsl	r0, r0, #16
     lsr	r3, r0, #16
 .L_skip:
-    ldr	r2, =0x050003DE
+    ldr	r2, =OBJ_PLTT + 0x1DE
     ldr	r1, =D_097F34D8
     lsl	r0, r3, #1
     add	r0, r0, r1

@@ -1,11 +1,11 @@
 .file "_F_080C26B0.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r5, =0x0200A1D0
+    ldr	r5, =PdaScreen
     ldrh	r2, [r5, #18]
     add	r2, #1
     strh	r2, [r5, #18]
-    ldr	r7, =0x03000040
+    ldr	r7, =SysState
     movs	r0, #163
     lsl	r0, r0, #1
     add	r1, r7, r0
@@ -22,7 +22,7 @@
     bl	F_080F2574
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r6, =0x0203B710
+    ldr	r6, =UnkRam_0203B710
     ldrh	r1, [r6, #6]
     lsr	r0, r1, #1
     cmp	r4, r0

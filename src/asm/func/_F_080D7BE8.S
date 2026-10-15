@@ -9,7 +9,7 @@
     lsr	r4, r1, #16
     cmp	r4, #239
     bhi	.L_return
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #254
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -19,7 +19,7 @@
     bl	FastModulo
     lsl	r0, r0, #16
     lsr	r2, r0, #16
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r0, #118
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

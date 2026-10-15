@@ -2,14 +2,14 @@
 .thumb
 ShopGreetings:
     push	{r4, lr}
-    ldr	r1, =0x0203B540
+    ldr	r1, =ShopState
     add	r1, #216
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x093FA066
+    ldr	r0, =text_501
     b	.L_skip_2
     .ltorg
 .L_skip:
@@ -73,12 +73,12 @@ ShopGreetings:
     cmp	r1, r0
     bne	.L_skip_4
 .L_skip_3:
-    ldr	r0, =0x093FA196
+    ldr	r0, =text_514
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x093FA042
+    ldr	r0, =text_268
 .L_skip_2:
     movs	r1, #1
     movs	r2, #1

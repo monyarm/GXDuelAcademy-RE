@@ -1,7 +1,7 @@
 .file "_F_08097DE8.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #163
     lsl	r0, r0, #1
     add	r2, r1, r0
@@ -12,7 +12,7 @@
     add	r6, r1, #0
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     ldr	r0, [r2, #52]
     cmp	r0, #11
     ble	.L_skip_2
@@ -49,7 +49,7 @@
     lsr	r0, r0, #24
 .L_skip_4:
     lsl	r0, r0, #9
-    ldr	r1, =0x06016400
+    ldr	r1, =OBJ_VRAM + 0x6400
     add	r0, r0, r1
     ldrb	r1, [r3, #0]
     sub	r1, #1
@@ -76,7 +76,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     add	r3, r2, #0
     add	r3, #48
     ldrb	r1, [r3, #0]
@@ -97,7 +97,7 @@
     add	r4, #45
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #9
-    ldr	r1, =0x06016400
+    ldr	r1, =OBJ_VRAM + 0x6400
     add	r0, r0, r1
     ldrb	r1, [r3, #0]
     add	r1, #12

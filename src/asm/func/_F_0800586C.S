@@ -1,7 +1,7 @@
 .file "_F_0800586C.S"
 .thumb
     push	{lr}
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x0000022A
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
@@ -38,7 +38,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_5
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r0, =0x0000022A
     add	r2, r2, r0
     ldrh	r3, [r2, #0]
@@ -57,7 +57,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r0, =0x0000022A
     add	r2, r2, r0
     ldr	r0, =0xFFFFFC03

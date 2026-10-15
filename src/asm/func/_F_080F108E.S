@@ -3,7 +3,7 @@
     .hword 0x0000
     push	{r4, r5, r6, lr}
     add	r6, r0, #0
-    ldr	r0, =0x03000B48
+    ldr	r0, =SoundDriver
     movs	r1, #218
     lsl	r1, r1, #2
     add	r0, r0, r1

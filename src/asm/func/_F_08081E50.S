@@ -6,18 +6,18 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #4
-    ldr	r0, =0x0202822C
+    ldr	r0, =UnkRam_0202822C
     movs	r1, #4
     bl	FastClearMemory
-    ldr	r0, =0x050002E0
+    ldr	r0, =OBJ_PLTT + 0xE0
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =fx_special_win_a_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06012B80
+    ldr	r0, =OBJ_VRAM + 0x2B80
     ldr	r1, =sprites_field_card_icon
 .L_loop:
     movs	r2, #4
@@ -26,7 +26,7 @@
     movs	r0, #30
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r2, #8]
@@ -41,7 +41,7 @@
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r2, #133
     lsl	r2, r2, #3
     add	r1, r1, r2
@@ -50,13 +50,13 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x06013800
+    ldr	r0, =OBJ_VRAM + 0x3800
     ldr	r1, =fx_special_win_b
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74
     ldr	r2, =0x00001086
-    ldr	r3, =0x0946BF60
+    ldr	r3, =str_chain_resolving
     movs	r0, #2
     movs	r1, #2
     bl	F_080E03B8
@@ -64,22 +64,22 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =0x06013800
+    ldr	r0, =OBJ_VRAM + 0x3800
     ldr	r1, =fx_special_win_a
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74
     ldr	r2, =0x00001087
-    ldr	r3, =0x0946BF4E
+    ldr	r3, =str_chain_activating
     movs	r0, #2
     movs	r1, #2
     bl	F_080E03B8
 .L_skip_2:
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     movs	r1, #0
     bl	F_080E0EA4
     movs	r2, #0
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r3, =0x00000424
     add	r0, r0, r3
     ldr	r0, [r0, #0]
@@ -110,7 +110,7 @@
     lsl	r0, r0, #3
     mov	sl, r0
 .L_loop_2:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, =0x00000424
     add	r0, r0, r1
     ldr	r0, [r0, #0]
@@ -126,14 +126,14 @@
     movs	r1, #2
     neg	r1, r1
     add	r0, r1, #0
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldrb	r2, [r2, #8]
     and	r0, r2
     movs	r3, #3
     neg	r3, r3
     add	r1, r3, #0
     and	r0, r1
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     strb	r0, [r1, #8]
     ldr	r0, =font_desc_glyphs
     ldr	r0, [r0, #0]
@@ -141,9 +141,9 @@
     movs	r0, #2
     movs	r1, #4
     movs	r2, #7
-    ldr	r3, =0x0946BF72
+    ldr	r3, =str_block
     bl	F_080E03B8
-    ldr	r0, =0x0946BF72
+    ldr	r0, =str_block
     bl	F_080DE72C
     add	r5, r0, #2
     cmp	r7, #9
@@ -161,7 +161,7 @@
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r4, =0x0946BF72
+    ldr	r4, =str_block
     add	r4, #12
     add	r0, r5, #0
     movs	r1, #4
@@ -216,7 +216,7 @@
     movs	r5, #2
     movs	r2, #16
     add	r8, r2
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -277,7 +277,7 @@
     ldrh	r2, [r2, #36]
     lsl	r0, r2, #17
     lsr	r0, r0, #15
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     add	r0, r0, r1
     ldr	r1, [r0, #0]
     ldr	r0, =card_names
@@ -289,7 +289,7 @@
     bl	F_080E03B8
     mov	r2, r9
     lsl	r0, r2, #12
-    ldr	r3, =0x06014800
+    ldr	r3, =OBJ_VRAM + 0x4800
     add	r0, r0, r3
     movs	r1, #0
     bl	F_080E0EA4
@@ -303,17 +303,17 @@
     bge	.L_skip_5
     b	.L_loop_2
 .L_skip_5:
-    ldr	r0, =0x0202822C
+    ldr	r0, =UnkRam_0202822C
     movs	r2, #0
     strb	r2, [r0, #0]
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r3, =0x0000042A
     add	r1, r1, r3
     ldr	r0, =0xFFFFE01F
     ldrh	r3, [r1, #0]
     and	r0, r3
     strh	r0, [r1, #0]
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     movs	r1, #64
     ldrh	r3, [r0, #4]
     orr	r1, r3

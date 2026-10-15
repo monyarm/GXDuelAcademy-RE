@@ -241,7 +241,7 @@
     asr	r0, r0, #2
     cmp	r6, r0
     blt	.L_loop_7
-    ldr	r0, =0x06004020
+    ldr	r0, =VRAM + 0x4020
     ldr	r3, [r7, #36]
     lsl	r2, r3, #1
     ldr	r1, [r7, #12]

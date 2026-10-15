@@ -18,7 +18,7 @@
     sub	r4, #1
     cmp	r4, #0
     bge	.L_loop
-    ldr	r0, =0x02019DB0
+    ldr	r0, =UnkRam_02019DB0
     ldrb	r1, [r0, #0]
     add	r2, r0, #0
     cmp	r1, #4
@@ -55,7 +55,7 @@
     .word .L_case_9
     .word .L_case_9
 .L_case_7:
-    ldr	r0, =0x02019E48
+    ldr	r0, =UnkRam_02019E48
     add	r1, r0, #0
     sub	r1, #152
     ldrb	r1, [r1, #2]
@@ -65,7 +65,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
-    ldr	r2, =0x02019DB0
+    ldr	r2, =UnkRam_02019DB0
     add	r0, r2, #0
     add	r0, #130
     ldrh	r0, [r0, #0]
@@ -111,7 +111,7 @@
     bl	F_080E46C0
     b	.L_skip_2
 .L_case_9:
-    ldr	r0, =0x02019E48
+    ldr	r0, =UnkRam_02019E48
     add	r1, r0, #0
     sub	r1, #152
     ldrb	r1, [r1, #2]
@@ -123,7 +123,7 @@
     movs	r2, #0
     bl	F_080E46C0
 .L_skip_2:
-    ldr	r2, =0x02019DB0
+    ldr	r2, =UnkRam_02019DB0
     add	r0, r2, #0
     add	r0, #128
     ldr	r0, [r0, #0]
@@ -138,19 +138,19 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r0, =0x02019E48
+    ldr	r0, =UnkRam_02019E48
     ldr	r1, =0x00900070
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r0, =0x02019E48
+    ldr	r0, =UnkRam_02019E48
     ldr	r1, =0x00900070
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r0, =0x02019E34
+    ldr	r0, =UnkRam_02019E34
     ldr	r1, =0x009000E0
 .L_skip_7:
     movs	r2, #0
@@ -160,7 +160,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r0, =0x02019E34
+    ldr	r0, =UnkRam_02019E34
     movs	r1, #144
     lsl	r1, r1, #16
     movs	r2, #0

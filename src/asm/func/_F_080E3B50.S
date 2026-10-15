@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     add	r2, r0, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #222
     lsl	r1, r1, #1
     add	r4, r0, r1

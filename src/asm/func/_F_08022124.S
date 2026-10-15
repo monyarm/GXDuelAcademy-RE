@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     movs	r4, #0
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     ldr	r1, =0x00000FFF
     ldrh	r2, [r0, #0]
     and	r1, r2
@@ -635,7 +635,7 @@
     and	r0, r2
     strb	r0, [r1, #0]
 .L_skip_2:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0

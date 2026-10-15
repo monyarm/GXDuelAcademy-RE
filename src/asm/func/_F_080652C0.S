@@ -45,7 +45,7 @@
     ldr	r1, =0xFFFC03FF
     and	r0, r1
     str	r0, [r2, #0]
-    ldr	r2, =0x02019EE0
+    ldr	r2, =UnkRam_02019EE0
     ldr	r0, =0xFFFFFE01
     ldrh	r1, [r2, #0]
     and	r0, r1
@@ -288,7 +288,7 @@ F_08065342:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_25
-    ldr	r0, =0x0946BA4E
+    ldr	r0, =str_you_have_multiple_cards_on_the_field_wit
     bl	AskQuestion
     ldr	r3, =PlayerDuelData
     ldr	r5, =0x00005634
@@ -598,7 +598,7 @@ F_08065342:
     ldr	r7, =PlayerDuelData
     movs	r3, #1
     mov	r8, r3
-    ldr	r0, =0x02020594
+    ldr	r0, =UnkRam_02020594
     mov	r9, r0
     mov	r6, r9
     add	r6, #128
@@ -841,7 +841,7 @@ F_08065342:
     ldr	r2, =0x00000914
     add	r0, r0, r2
     ldrb	r1, [r0, #0]
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r2, r4, #0
     movs	r3, #7
@@ -890,7 +890,7 @@ F_08065342:
     sub	r2, #128
     add	r4, r0, r2
     add	r3, r1, #0
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
 .L_loop_8:
     add	r1, r5, r4
     ldr	r0, [r2, #36]
@@ -1009,7 +1009,7 @@ F_08065342:
     bl	F_08065342
     .ltorg
 F_08065BDC:
-    ldr	r0, =0x0946B7B4
+    ldr	r0, =str_skip_the_standby_phase
     bl	AskQuestion
 F_08065BE2:
     movs	r0, #1

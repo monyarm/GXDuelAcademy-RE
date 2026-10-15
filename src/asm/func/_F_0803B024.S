@@ -49,7 +49,7 @@
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     strh	r1, [r0, #0]
@@ -58,7 +58,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r4, =0x09469EF4
+    ldr	r4, =str_return_5_s_7_in_the_graveyard_to_the_han
     ldr	r0, =0x00001181
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -74,7 +74,7 @@
     b	.L_skip_6
     .ltorg
 .L_skip:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r3, =0x00000816
     add	r0, r0, r3
     ldrh	r0, [r0, #0]

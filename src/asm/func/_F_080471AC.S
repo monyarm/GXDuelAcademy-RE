@@ -33,7 +33,7 @@
     bl	F_0803545C
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r4, =0x09467DD8
+    ldr	r4, =str_will_you_special_summon_5_s_7_to_the_fie
     ldr	r0, =0x000015B7
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -49,7 +49,7 @@
     and	r0, r5
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     strh	r1, [r0, #0]
@@ -64,7 +64,7 @@
     movs	r0, #127
     b	.L_skip_8
 .L_skip_3:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

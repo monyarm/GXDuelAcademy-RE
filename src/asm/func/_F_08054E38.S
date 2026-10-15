@@ -16,7 +16,7 @@
     ldrb	r2, [r1, #8]
     and	r0, r2
     strb	r0, [r1, #8]
-    ldr	r0, =0x0946991A
+    ldr	r0, =str_select_trap_card_to_activate_by_force
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14

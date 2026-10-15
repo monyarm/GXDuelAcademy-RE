@@ -250,7 +250,7 @@
     lsl	r0, r3, #31
     b	.L_loop_3
 .L_skip_18:
-    ldr	r1, =0x0946859A
+    ldr	r1, =str_there_are_several_face_up_monsters_with
     ldrb	r3, [r5, #9]
     movs	r0, #127
     and	r0, r3

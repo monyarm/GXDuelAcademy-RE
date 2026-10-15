@@ -5,24 +5,24 @@
     lsr	r4, r0, #24
     lsl	r1, r1, #24
     lsr	r5, r1, #24
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =ui_card_info_frame_small
     movs	r2, #8
     movs	r3, #8
     bl	F_080E3D74
-    ldr	r0, =0x06013800
+    ldr	r0, =OBJ_VRAM + 0x3800
     ldr	r1, =ui_duel_lp_digits
     movs	r2, #26
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     movs	r0, #128
     lsl	r0, r0, #8
     ldrh	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
@@ -33,14 +33,14 @@
     add	r1, r4, #0
     bl	LoadDuelParticipantCardDisplay
 .L_skip_2:
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     movs	r0, #128
     lsl	r0, r0, #8
     ldrh	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
@@ -51,14 +51,14 @@
     add	r1, r5, #0
     bl	LoadDuelParticipantCardDisplay
 .L_skip_4:
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     ldr	r0, =0xFFFFFE01
     ldrh	r1, [r3, #2]
     and	r0, r1
     strh	r0, [r3, #2]
     movs	r0, #0
     strh	r0, [r3, #10]
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     movs	r0, #240
     strh	r0, [r1, #0]
     add	r1, #4

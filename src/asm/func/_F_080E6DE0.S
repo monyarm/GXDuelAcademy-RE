@@ -1,6 +1,6 @@
 .file "_F_080E6DE0.S"
 .thumb
-    ldr	r1, =0x0200A1C0
+    ldr	r1, =UnkRam_0200A1C0
     ldr	r2, =0x0000FFFF
     add	r0, r2, #0
     strh	r0, [r1, #0]

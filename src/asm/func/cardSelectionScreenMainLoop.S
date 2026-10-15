@@ -2,7 +2,7 @@
 .thumb
 CardSelectionScreenMainLoop:
     push	{r4, r5, lr}
-    ldr	r1, =0x0203B520
+    ldr	r1, =UnkRam_0203B520
     movs	r0, #2
     ldrb	r1, [r1, #0]
     and	r0, r1
@@ -14,7 +14,7 @@ CardSelectionScreenMainLoop:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r5, =0x0200A2A0
+    ldr	r5, =CardListScreen
     ldr	r0, =0x000018EE
     add	r1, r5, r0
     movs	r0, #1
@@ -47,7 +47,7 @@ CardSelectionScreenMainLoop:
     ldr	r0, =0x0000FEFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E189
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

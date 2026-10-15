@@ -78,7 +78,7 @@
     sub	r0, r1, r0
     sub	r6, r6, r0
 .L_skip_4:
-    ldr	r0, =0x04000018
+    ldr	r0, =REG_BG2HOFS
     strh	r5, [r0, #0]
     add	r0, #2
     strh	r6, [r0, #0]

@@ -1,7 +1,7 @@
 .file "_F_0808E044.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -9,7 +9,7 @@
     neg	r0, r1
     orr	r0, r1
     lsr	r4, r0, #31
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #253
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -22,7 +22,7 @@
     bl	FastModulo
     lsl	r0, r0, #16
     lsr	r1, r0, #16
-    ldr	r6, =0x02019F00
+    ldr	r6, =DuelState
     ldrb	r0, [r6, #14]
     cmp	r0, #1
     beq	.L_skip
@@ -42,11 +42,11 @@
 .L_skip_6:
     b	.L_skip_4
 .L_skip_3:
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =ui_duel_text_time_is_up_pal_0
     movs	r2, #192
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =duel_text_time_is_up_tiles
     lsl	r4, r4, #2
     add	r1, r4, r1
@@ -54,11 +54,11 @@
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r5, =0x020281AC
+    ldr	r5, =DuelFieldState + 0x4C
     ldr	r0, =duel_text_time_is_up_layouts
     add	r4, r4, r0
     ldr	r1, [r4, #0]
-    ldr	r2, =0x0200000A
+    ldr	r2, =UnkRam_0200000A
     add	r0, r5, #0
     movs	r3, #1
     bl	F_080E4618
@@ -75,7 +75,7 @@
     movs	r1, #0
     movs	r2, #0
     bl	F_080E46C0
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r2, #253
     lsl	r2, r2, #6
     add	r0, r2, #0
@@ -88,7 +88,7 @@
     b	.L_skip_8
     .ltorg
 .L_skip:
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     add	r1, #10
     movs	r0, #15
     and	r1, r0
@@ -103,7 +103,7 @@
     movs	r2, #0
     movs	r3, #0
     bl	F_080E487C
-    ldr	r5, =0x04000052
+    ldr	r5, =REG_BLDALPHA
     sub	r4, #76
     ldrh	r1, [r4, #6]
     lsr	r3, r1, #1
@@ -132,7 +132,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     movs	r0, #7
     neg	r0, r0
     ldrb	r2, [r4, #19]
@@ -166,7 +166,7 @@
     b	.L_skip_8
     .ltorg
 .L_skip_7:
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     add	r1, #10
     movs	r0, #15
     and	r1, r0

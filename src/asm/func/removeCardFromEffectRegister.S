@@ -4,7 +4,7 @@ RemoveCardFromEffectRegister:
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #24
     lsr	r6, r0, #24
-    ldr	r7, =0x0200BBB0
+    ldr	r7, =CardListData
     movs	r1, #0
     ldr	r2, =0x000070BE
     add	r0, r7, r2

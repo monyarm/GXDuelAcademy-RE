@@ -5,7 +5,7 @@
     mov	r6, r8
     push	{r6, r7}
     add	r6, r0, #0
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     mov	r9, r0
@@ -15,7 +15,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_return
-    ldr	r7, =0x02020630
+    ldr	r7, =UnkRam_02020630
     movs	r1, #129
     lsl	r1, r1, #2
     add	r3, r7, r1

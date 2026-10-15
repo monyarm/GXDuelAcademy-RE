@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #16
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -53,7 +53,7 @@
     .ltorg
 .L_skip_4:
     movs	r3, #0
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     mov	sl, r4
     ldr	r0, =0x000004F6
     add	r0, r0, r6
@@ -92,7 +92,7 @@
     ldrh	r0, [r0, #8]
     lsl	r0, r0, #20
     lsr	r0, r0, #15
-    ldr	r1, =0x06010000
+    ldr	r1, =OBJ_VRAM
     add	r1, r1, r0
     mov	r8, r1
     mov	r2, sl

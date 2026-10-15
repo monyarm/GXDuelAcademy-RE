@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     sub	sp, #4
-    ldr	r4, =0x0600B000
+    ldr	r4, =VRAM + 0xB000
     movs	r1, #160
     lsl	r1, r1, #7
     add	r0, r4, #0
@@ -12,14 +12,14 @@
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r5, #0
     movs	r1, #1
     strh	r1, [r0, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #4
     strh	r0, [r1, #0]
     add	r1, #2
@@ -34,7 +34,7 @@
     ldr	r2, =0x00009603
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x06000020
+    ldr	r0, =VRAM + 0x20
     ldr	r1, =bg_final_countdown
     movs	r2, #251
     lsl	r2, r2, #7
@@ -51,7 +51,7 @@
     movs	r3, #0
     bl	F_080DC76C
     movs	r4, #0
-    ldr	r5, =0x0600C000
+    ldr	r5, =VRAM + 0xC000
 .L_loop:
     movs	r1, #1
     and	r1, r4
@@ -76,7 +76,7 @@
     cmp	r4, #3
     ble	.L_loop
     movs	r4, #0
-    ldr	r5, =0x0600E000
+    ldr	r5, =VRAM + 0xE000
 .L_loop_2:
     movs	r1, #1
     and	r1, r4
@@ -100,21 +100,21 @@
     add	r4, #1
     cmp	r4, #3
     ble	.L_loop_2
-    ldr	r0, =0x06010400
+    ldr	r0, =OBJ_VRAM + 0x400
     ldr	r1, =fx_spiral
     movs	r2, #16
     movs	r3, #6
     bl	F_080E3D74
-    ldr	r0, =0x06010600
+    ldr	r0, =OBJ_VRAM + 0x600
     ldr	r1, =fx_wipe_mask
     movs	r2, #16
     movs	r3, #13
     bl	F_080E3D74
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     ldr	r1, =fx_spiral_pal_0
     movs	r2, #64
     bl	LoadDataInWordChuncks
-    ldr	r4, =0x0202B4D8
+    ldr	r4, =UnkRam_0202B4D8
     ldr	r1, =fx_spiral_layout
     movs	r2, #128
     lsl	r2, r2, #14
@@ -130,7 +130,7 @@
     movs	r4, #0
     movs	r5, #0
 .L_loop_3:
-    ldr	r6, =0x0202B4D8
+    ldr	r6, =UnkRam_0202B4D8
     add	r0, r5, r6
     movs	r1, #1
     ldrb	r2, [r0, #19]
@@ -155,7 +155,7 @@
     strb	r1, [r0, #19]
     movs	r2, #136
     movs	r1, #8
-    ldr	r0, =0x04000018
+    ldr	r0, =REG_BG2HOFS
     movs	r4, #1
 .L_loop_4:
     strh	r2, [r0, #2]

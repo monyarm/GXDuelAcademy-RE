@@ -2,7 +2,7 @@
 .thumb
     push	{lr}
     sub	sp, #8
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r2, =0x0000E189
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
@@ -17,7 +17,7 @@
 .L_skip:
     cmp	r0, #5
     beq	.L_skip_2
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r2, =0x0000180C
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
@@ -70,7 +70,7 @@
     movs	r0, #4
     bl	F_080B96E8
 .L_skip_6:
-    ldr	r0, =0x0200AAA0
+    ldr	r0, =CardListScreen + 0x800
     movs	r1, #70
     str	r1, [sp, #0]
     ldr	r1, =scene_deck_part_marks

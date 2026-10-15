@@ -70,7 +70,7 @@
 .L_skip_2:
     movs	r4, #0
     movs	r6, #1
-    ldr	r7, =0x02027860
+    ldr	r7, =TargetSelect
 .L_loop_2:
     ldrb	r1, [r5, #0]
     lsl	r2, r1, #31

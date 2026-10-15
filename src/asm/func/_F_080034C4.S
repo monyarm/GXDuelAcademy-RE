@@ -1,7 +1,7 @@
 .file "_F_080034C4.S"
 .thumb
     push	{r4, lr}
-    ldr	r3, =0x0200A240
+    ldr	r3, =UnkRam_0200A240
     ldr	r0, [r3, #20]
     cmp	r0, #223
     ble	.L_return
@@ -19,7 +19,7 @@
     lsl	r0, r0, #9
     sub	r0, r1, r0
     str	r0, [r3, #24]
-    ldr	r1, =0x04000014
+    ldr	r1, =REG_BG1HOFS
     strh	r0, [r1, #0]
 .L_return:
     pop	{r4}

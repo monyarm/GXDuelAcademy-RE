@@ -12,7 +12,7 @@
     movs	r4, #0
     movs	r5, #1
 .L_loop:
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     add	r2, r4, r0
     add	r0, r2, #0
     add	r0, #36

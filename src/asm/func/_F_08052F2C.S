@@ -16,7 +16,7 @@
     ldrb	r1, [r5, #8]
     and	r0, r1
     strb	r0, [r5, #8]
-    ldr	r0, =0x09469304
+    ldr	r0, =str_select_1_face_down_defense_position_mons
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14

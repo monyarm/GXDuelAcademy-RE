@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #8
-    ldr	r7, =0x0200A1D0
+    ldr	r7, =PdaScreen
     ldrh	r6, [r7, #18]
     cmp	r6, #1
     bne	.L_skip
@@ -29,7 +29,7 @@
 .L_skip_8:
     b	.L_skip_5
 .L_skip_4:
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     add	r0, r5, #0
     movs	r1, #48
     bl	FastClearMemory
@@ -124,7 +124,7 @@
     bl	F_080DC8FC
     str	r0, [r5, #8]
 .L_skip_11:
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     ldr	r0, [r5, #0]
     str	r0, [r5, #24]
     add	r1, r5, #0
@@ -135,12 +135,12 @@
     add	r1, #36
     bl	F_080DCA00
     bl	F_080BEB54
-    ldr	r4, =0x06010200
+    ldr	r4, =OBJ_VRAM + 0x200
     movs	r1, #128
     lsl	r1, r1, #7
     add	r0, r4, #0
     bl	FastClearMemory
-    ldr	r0, =0x05000260
+    ldr	r0, =OBJ_PLTT + 0x60
     ldr	r1, =ui_calendar_grid_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -150,32 +150,32 @@
     movs	r2, #13
     movs	r3, #15
     bl	F_080E3D74
-    ldr	r0, =0x05000280
+    ldr	r0, =OBJ_PLTT + 0x80
     ldr	r1, =ui_calendar_days_pal_0
     movs	r2, #192
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06015100
+    ldr	r0, =OBJ_VRAM + 0x5100
     ldr	r1, =ui_calendar_days
     movs	r2, #10
     movs	r3, #5
     bl	F_080E3D74
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =ui_calendar_icons_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06015000
+    ldr	r0, =OBJ_VRAM + 0x5000
     ldr	r1, =ui_calendar_icons
     movs	r2, #8
     movs	r3, #5
     bl	F_080E3D74
-    ldr	r1, =0x05000210
+    ldr	r1, =OBJ_PLTT + 0x10
     movs	r0, #0
     strh	r0, [r1, #0]
     ldrh	r5, [r5, #32]
     lsl	r0, r5, #22
     lsr	r0, r0, #28
     bl	F_080BEAC8
-    ldr	r1, =0x0200A1D0
+    ldr	r1, =PdaScreen
     ldrh	r0, [r1, #18]
     add	r0, #1
     strh	r0, [r1, #18]
@@ -195,17 +195,17 @@
     lsl	r5, r5, #4
     add	r1, r5, #0
     bl	FastClearMemory
-    ldr	r1, =0x0400000E
+    ldr	r1, =REG_BG3CNT
     movs	r0, #8
     strh	r0, [r1, #0]
     bl	F_080BE954
-    ldr	r1, =0x0400001C
+    ldr	r1, =REG_BG3HOFS
     movs	r0, #4
     strh	r0, [r1, #0]
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldr	r0, [r0, #24]
     bl	F_080BEC70
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     ldr	r2, =0x000078F0
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -225,7 +225,7 @@
     add	r1, r2, #0
     orr	r0, r1
     strh	r0, [r4, #0]
-    ldr	r4, =0x06001000
+    ldr	r4, =VRAM + 0x1000
     add	r0, r4, #0
     add	r1, r5, #0
     bl	FastClearMemory
@@ -241,7 +241,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x06001000
+    ldr	r0, =VRAM + 0x1000
     movs	r1, #8
     str	r1, [sp, #0]
     ldr	r1, =scene_pda_ui_1
@@ -257,7 +257,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_9:
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r3, #194
     lsl	r3, r3, #2
     add	r0, r3, #0
@@ -271,7 +271,7 @@
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00001E41
     add	r0, r2, #0
     strh	r0, [r1, #0]

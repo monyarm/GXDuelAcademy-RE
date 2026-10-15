@@ -15,21 +15,21 @@
     movs	r1, #128
     lsl	r1, r1, #3
     bl	FastClearMemory
-    ldr	r0, =0x0202B540
+    ldr	r0, =UnkRam_0202B540
     bl	F_080E137C
-    ldr	r0, =0x0202B0E0
+    ldr	r0, =ScreenWork + 0x20
     bl	F_080E3ED8
     movs	r1, #128
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r1, #1
     strh	r1, [r0, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #11
     strh	r0, [r1, #0]
     add	r1, #2
@@ -44,12 +44,12 @@
     ldr	r2, =0x00004508
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x06008040
+    ldr	r0, =VRAM + 0x8040
     ldr	r1, =bg_card_spread
     movs	r2, #128
     lsl	r2, r2, #6
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000020
+    ldr	r0, =PLTT + 0x20
     ldr	r1, =bg_card_spread_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -74,7 +74,7 @@
     add	r0, r3, #0
     cmp	r0, #19
     ble	.L_loop_2
-    ldr	r0, =0x06001000
+    ldr	r0, =VRAM + 0x1000
     movs	r1, #2
     str	r1, [sp, #0]
     str	r6, [sp, #4]
@@ -82,7 +82,7 @@
     movs	r2, #0
     movs	r3, #2
     bl	CardPileBackgroundLoad
-    ldr	r0, =0x06002800
+    ldr	r0, =VRAM + 0x2800
     movs	r2, #128
     lsl	r2, r2, #2
     movs	r1, #129
@@ -93,8 +93,8 @@
     movs	r1, #3
     movs	r3, #4
     bl	CardPileBackgroundLoad
-    ldr	r1, =0x0400001C
-    ldr	r0, =0x0203B540
+    ldr	r1, =REG_BG3HOFS
+    ldr	r0, =ShopState
     add	r0, #118
     ldrh	r2, [r0, #0]
     lsr	r0, r2, #2
@@ -104,17 +104,17 @@
     lsl	r7, r7, #1
     add	r0, r0, r7
     strh	r0, [r1, #0]
-    ldr	r0, =0x06010040
+    ldr	r0, =OBJ_VRAM + 0x40
     ldr	r1, =ui_card_info_frame_small
     movs	r2, #8
     movs	r3, #8
     bl	F_080E3D74
-    ldr	r4, =0x05000200
+    ldr	r4, =OBJ_PLTT
     ldr	r1, =ui_pack_card_backs_pal
     add	r0, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06010240
+    ldr	r0, =OBJ_VRAM + 0x240
     ldr	r1, =ui_pack_opening_bits
     movs	r2, #3
     movs	r3, #1
@@ -123,17 +123,17 @@
     add	r0, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06010140
+    ldr	r0, =OBJ_VRAM + 0x140
     ldr	r1, =ui_pack_card_backs
     movs	r2, #8
     movs	r3, #8
     bl	F_080E3D74
-    ldr	r0, =0x06012200
+    ldr	r0, =OBJ_VRAM + 0x2200
     ldr	r1, =fx_transition_patterns
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r4, =0x0203CDE0
+    ldr	r4, =UnkRam_0203CDE0
     ldr	r1, =fx_transition_patterns_layout
     movs	r2, #136
     lsl	r2, r2, #17

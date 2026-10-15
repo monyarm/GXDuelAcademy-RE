@@ -1,7 +1,7 @@
 .file "_F_080B5AA0.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001818
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -55,7 +55,7 @@
     bl	F_080B002C
     b	.L_return
 .L_case_2:
-    ldr	r2, =0x0203B520
+    ldr	r2, =UnkRam_0203B520
     movs	r0, #3
     neg	r0, r0
     ldrb	r1, [r2, #0]

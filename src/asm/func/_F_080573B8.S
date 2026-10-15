@@ -17,7 +17,7 @@
     ldrb	r1, [r5, #8]
     and	r0, r1
     strb	r0, [r5, #8]
-    ldr	r1, =0x09468766
+    ldr	r1, =str_select_5_s_7_monster_to_offer
     movs	r0, #211
     lsl	r0, r0, #6
     add	r2, r1, r0

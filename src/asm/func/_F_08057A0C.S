@@ -92,12 +92,12 @@
     and	r0, r7
     cmp	r0, #0
     bne	.L_skip_10
-    ldr	r0, =0x09469FD0
+    ldr	r0, =str_will_you_make_your_opponent_s_monster_ca
     bl	AskYesOrNoQuestion
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x0946A014
+    ldr	r0, =str_will_you_make_another_opponent_s_monster
     bl	AskYesOrNoQuestion
 .L_skip_11:
     ldr	r2, =EffectContext
@@ -125,7 +125,7 @@
     bne	.L_skip_13
     b	.L_skip_4
 .L_skip_13:
-    ldr	r0, =0x09469F5C
+    ldr	r0, =str_select_monster_card_zone_location_to_ren
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14
@@ -369,7 +369,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
-    ldr	r1, =0x09467D62
+    ldr	r1, =str_select_6_d_7_cards_in_the_list_to_add_to
     mov	r0, sp
     movs	r2, #2
     bl	F_080E1FF0
@@ -408,7 +408,7 @@
     ldrh	r1, [r1, #0]
     movs	r2, #0
     bl	F_0805AEB0
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #2
     add	r2, r4, #0

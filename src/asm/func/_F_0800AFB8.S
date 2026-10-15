@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     sub	sp, #256
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrh	r2, [r0, #8]
     ldrb	r1, [r0, #14]
     add	r5, r0, #0
@@ -22,7 +22,7 @@
     beq	.L_skip_6
     b	.L_skip_4
 .L_skip_3:
-    ldr	r4, =0x0946A874
+    ldr	r4, =str_5_s_7_has_been_selected_as_the_target
     add	r0, r2, #0
     bl	GetCardNameFromOrdId
     add	r2, r0, #0
@@ -34,7 +34,7 @@
     ldrb	r0, [r5, #14]
     add	r0, #1
     strb	r0, [r5, #14]
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]

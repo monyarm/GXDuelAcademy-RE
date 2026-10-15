@@ -1,6 +1,6 @@
 .file "_F_08008B94.S"
 .thumb
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldrb	r1, [r2, #24]
     movs	r0, #30
     and	r0, r1

@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     sub	sp, #8
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -17,7 +17,7 @@
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
     lsr	r0, r0, #24
@@ -41,7 +41,7 @@
     .word .L_case_7
     .word .L_case_8
 .L_case:
-    ldr	r4, =0x0946C950
+    ldr	r4, =str_status_2
     movs	r0, #8
     str	r0, [sp, #0]
     movs	r0, #7
@@ -51,7 +51,7 @@
     movs	r2, #2
     add	r3, r4, #0
     bl	F_080C4898
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -60,7 +60,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_2:
-    ldr	r4, =0x0946C958
+    ldr	r4, =str_limitation
     movs	r0, #8
     str	r0, [sp, #0]
     movs	r0, #7
@@ -70,7 +70,7 @@
     movs	r2, #2
     add	r3, r4, #0
     bl	F_080C4898
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -79,7 +79,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_3:
-    ldr	r4, =0x0946C964
+    ldr	r4, =str_calendar
     movs	r0, #8
     str	r0, [sp, #0]
     movs	r0, #7
@@ -89,7 +89,7 @@
     movs	r2, #2
     add	r3, r4, #0
     bl	F_080C4898
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -98,7 +98,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_4:
-    ldr	r4, =0x0946C96E
+    ldr	r4, =str_edit_deck
     movs	r0, #8
     str	r0, [sp, #0]
     movs	r0, #7
@@ -108,7 +108,7 @@
     movs	r2, #2
     add	r3, r4, #0
     bl	F_080C4898
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -117,7 +117,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_5:
-    ldr	r4, =0x0946C978
+    ldr	r4, =str_save
     movs	r0, #8
     str	r0, [sp, #0]
     movs	r0, #7
@@ -127,7 +127,7 @@
     movs	r2, #2
     add	r3, r4, #0
     bl	F_080C4898
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -136,7 +136,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_6:
-    ldr	r4, =0x0946C97E
+    ldr	r4, =str_send_mail
     movs	r0, #8
     str	r0, [sp, #0]
     movs	r0, #7
@@ -146,7 +146,7 @@
     movs	r2, #2
     add	r3, r4, #0
     bl	F_080C4898
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -155,7 +155,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_7:
-    ldr	r4, =0x0946C988
+    ldr	r4, =str_option
     movs	r0, #8
     str	r0, [sp, #0]
     movs	r0, #7
@@ -165,7 +165,7 @@
     movs	r2, #2
     add	r3, r4, #0
     bl	F_080C4898
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -180,7 +180,7 @@
     b	.L_skip_3
     .ltorg
 .L_case_8:
-    ldr	r4, =0x0946C990
+    ldr	r4, =str_transmit
     movs	r0, #8
     str	r0, [sp, #0]
     movs	r0, #7
@@ -190,7 +190,7 @@
     movs	r2, #2
     add	r3, r4, #0
     bl	F_080C4898
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -202,10 +202,10 @@
     add	r3, r4, #0
     bl	F_080E03B8
 .L_skip_3:
-    ldr	r0, =0x0600A940
+    ldr	r0, =VRAM + 0xA940
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     add	r1, #44
     movs	r0, #2
     neg	r0, r0

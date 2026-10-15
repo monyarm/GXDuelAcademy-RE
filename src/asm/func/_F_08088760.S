@@ -5,13 +5,13 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =0x06001900
+    ldr	r0, =VRAM + 0x1900
     mov	r8, r0
     movs	r1, #128
     lsl	r1, r1, #3
     bl	FastClearMemory
-    ldr	r1, =0x0200A2A0
-    ldr	r2, =0x0200BBB0
+    ldr	r1, =CardListScreen
+    ldr	r2, =CardListData
     ldr	r3, =0x0000E188
     add	r0, r2, r3
     ldr	r0, [r0, #0]
@@ -30,7 +30,7 @@
     mov	r9, r2
     ldr	r0, =0xFFFFF000
     add	r5, r0, #0
-    ldr	r6, =0x06001940
+    ldr	r6, =VRAM + 0x1940
 .L_loop:
     ldr	r0, =0x0000E188
     add	r0, r9
@@ -80,7 +80,7 @@
     cmp	r7, #4
     ble	.L_loop
 .L_skip:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #242
     lsl	r3, r3, #1
     add	r1, r0, r3

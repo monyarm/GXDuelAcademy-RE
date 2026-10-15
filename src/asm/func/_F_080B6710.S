@@ -53,7 +53,7 @@
     add	r0, r4, #0
     movs	r1, #64
     bl	F_080E3200
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r7, =0x000018E4
     add	r1, r2, r7
     movs	r0, #1
@@ -67,7 +67,7 @@
     movs	r1, #1
     mov	sl, r1
 .L_loop_2:
-    ldr	r2, =0x0200BB88
+    ldr	r2, =CardListScreen + 0x18E8
     ldrh	r2, [r2, #0]
     add	r0, r2, r4
     movs	r1, #14

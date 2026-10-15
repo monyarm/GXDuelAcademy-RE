@@ -78,11 +78,11 @@ CalculateDP:
     b .L_MainExit
     @ literal pool/table at 0x08AFE2
     .hword 0x0000
-    .word 0x03000040
+    .word SysState
     .word 0x0000020A
     .word PlayerDuelData
     .word 0x00002007
-    .word 0x0946C2FC
+    .word str_remaining_lp
     .word 0x00002001
     .word 0xFFFFFDE8
 .L_MainBranch:
@@ -114,15 +114,15 @@ CalculateDP:
     @ literal pool/table at 0x08B036
     .hword 0x0000
     .word 0x00002007
-    .word 0x0946C0D0
+    .word str_victory_conditions_2
     .word 0x00000209
-    .word 0x0808B048
+    .word CalculateDP + 0x10C
 .L_CaseDefault:
-    .word 0x0808B05C
-    .word 0x0808B070
-    .word 0x0808B088
-    .word 0x0808B0A0
-    .word 0x0808B0B8
+    .word CalculateDP + 0x120
+    .word CalculateDP + 0x134
+    .word CalculateDP + 0x14C
+    .word CalculateDP + 0x164
+    .word CalculateDP + 0x17C
 .L_Case30:
     ldr r3, [pc, #12]
     movs r0, #30
@@ -132,7 +132,7 @@ CalculateDP:
     add r7, #100
     b .L_RewardContinue
     @ literal pool/table at 0x08B06C
-    .word 0x0946C098
+    .word str_your_opponent_has_0_lp
 .L_Case30Alt:
     ldr r3, [pc, #16]
     movs r0, #30
@@ -144,7 +144,7 @@ CalculateDP:
     b .L_RewardScale
     @ literal pool/table at 0x08B082
     .hword 0x0000
-    .word 0x0946C0B0
+    .word str_your_opponent_s_deck_is_empty
 .L_CaseRandom:
     ldr r0, [pc, #16]
     bl F_080DD72C
@@ -200,7 +200,7 @@ CalculateDP:
     @ literal pool/table at 0x08B0EE
     .hword 0x0000
     .word 0x0000169C
-    .word 0x080000AE
+    .word rom_game_code + 0x2
     .word BaseMemoryAddr
     .word card_name_offsets_jp
     .word card_names_jp
@@ -458,33 +458,33 @@ CalculateDP:
     ldr r0, [r0, #0]
     mov pc, r0
     @ literal pool/table at 0x08B330
-    .word 0x08F2A68C
+    .word card_name_offsets - 0x4
     .word card_names
     .word 0x00002007
     .word PlayerDuelData
     .word 0x00002B10
-    .word 0x0946BFC6
-    .word 0x097D6F3C
+    .word str_total_damage_dealt_to_opponent
+    .word str_item_16
     .word 0x00002B14
-    .word 0x0946BFE6
+    .word str_total_damage_dealt_in_battle
     .word 0x00002B1A
-    .word 0x0946C028
+    .word str_of_monsters_destroyed_in_battle
     .word 0x0000562C
-    .word 0x0946C062
+    .word str_of_turns
     .word 0x000003E7
-    .word 0x0808B36C
+    .word CalculateDP + 0x430
     @ literal pool/table at 0x08B36C
 .L_StatCases:
-    .word 0x0808B394
-    .word 0x0808B394
-    .word 0x0808B3B0
-    .word 0x0808B3B0
-    .word 0x0808B3C8
-    .word 0x0808B3C8
-    .word 0x0808B3C8
-    .word 0x0808B3C8
-    .word 0x0808B3C8
-    .word 0x0808B3C8
+    .word CalculateDP + 0x458
+    .word CalculateDP + 0x458
+    .word CalculateDP + 0x474
+    .word CalculateDP + 0x474
+    .word CalculateDP + 0x48C
+    .word CalculateDP + 0x48C
+    .word CalculateDP + 0x48C
+    .word CalculateDP + 0x48C
+    .word CalculateDP + 0x48C
+    .word CalculateDP + 0x48C
 .L_Case0:
     lsl r0, r7, #2
     add r0, r0, r7
@@ -496,7 +496,7 @@ CalculateDP:
     b .L_EventTextDone
     @ literal pool/table at 0x08B3A6
     .hword 0x0000
-    .word 0x0946C0E4
+    .word str_mid_duel_progress - 0xA
     ldr r0, [r0, #116]
     lsr r5, r7, #5
 .L_Case1:
@@ -508,7 +508,7 @@ CalculateDP:
     ldr r1, [pc, #4]
     b .L_EventTextDone
     @ literal pool/table at 0x08B3C0
-    .word 0x0946C0E4
+    .word str_mid_duel_progress - 0xA
     ldr r0, [r1, #116]
     lsr r5, r7, #5
 .L_Case2:
@@ -538,8 +538,8 @@ CalculateDP:
     bl F_080E03B8
     b .L_StatAdvance
     @ literal pool/table at 0x08B404
-    .word 0x0946C0E4
-    .word 0x097D6F50
+    .word str_mid_duel_progress - 0xA
+    .word table_17D6F60 - 0x10
     .word 0x00002007
 .L_Case40:
     cmp r0, #40

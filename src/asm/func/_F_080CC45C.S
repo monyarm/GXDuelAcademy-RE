@@ -12,7 +12,7 @@
     bl	F_080CAE2C
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =0x03001800
+    ldr	r1, =UnkRam_03001800
     ldr	r0, =F_0809FCA0+1
     str	r0, [r1, #0]
     bl	F_080CCC62
@@ -55,7 +55,7 @@
     .word .L_case
     .word .L_case_6
 .L_case:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     add	r1, r6, r5
     ldr	r3, =0x00004F0A
     add	r0, r1, r3
@@ -95,7 +95,7 @@
     orr	r0, r1
     strh	r0, [r2, #0]
 .L_skip_5:
-    ldr	r1, =0x03001800
+    ldr	r1, =UnkRam_03001800
     ldr	r0, =F_0809FCA0+1
     str	r0, [r1, #0]
     movs	r7, #1
@@ -171,7 +171,7 @@
     strh	r0, [r1, #0]
     add	r0, r3, #0
     bl	F_080CC324
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r3, =0x00000222
     add	r1, r1, r3
     movs	r0, #32
@@ -224,7 +224,7 @@
     strh	r0, [r5, #0]
     add	r0, r6, #0
     bl	F_080CC324
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x00000222
     add	r1, r1, r2
     movs	r0, #32
@@ -247,7 +247,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     add	r2, r6, r5
     ldr	r3, =0x00004F0A
     add	r0, r2, r3
@@ -268,7 +268,7 @@
     and	r0, r5
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r1, =0x03001800
+    ldr	r1, =UnkRam_03001800
     ldr	r0, =F_0809FCA0+1
     str	r0, [r1, #0]
     ldr	r0, =0x00004F07
@@ -294,7 +294,7 @@
     movs	r1, #6
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x03001800
+    ldr	r1, =UnkRam_03001800
     ldr	r0, =F_0809FE48+1
     str	r0, [r1, #0]
     add	r1, r6, r5
@@ -420,7 +420,7 @@
     cmp	r2, #1
     bne	.L_skip_16
     bl	F_080E67A4
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r3, =0x0000021E
     add	r1, r2, r3
     ldrh	r4, [r1, #0]
@@ -481,7 +481,7 @@
     beq	.L_skip_19
     b	F_080CCC62
 .L_skip_19:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x00000222
     add	r1, r1, r2
     movs	r0, #32
@@ -512,7 +512,7 @@
 .L_skip_22:
     movs	r7, #0
     movs	r6, #0
-    ldr	r0, =0x03001800
+    ldr	r0, =UnkRam_03001800
     movs	r1, #0
     add	r0, #40
 .L_loop_2:
@@ -551,7 +551,7 @@
     cmp	r1, #16
     bne	.L_skip_24
 .L_skip_25:
-    ldr	r0, =0x03001800
+    ldr	r0, =UnkRam_03001800
     add	r0, #106
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -653,7 +653,7 @@
     ldrb	r1, [r1, #0]
     mov	sl, r1
     movs	r6, #1
-    ldr	r4, =0x03001828
+    ldr	r4, =UnkRam_03001828
     mov	r9, r4
     movs	r7, #12
     ldr	r5, =npc_schedules
@@ -739,7 +739,7 @@
     cmp	r6, #25
     bls	.L_loop_5
 .L_skip_23:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x00000222
     add	r1, r1, r2
     movs	r0, #32
@@ -868,7 +868,7 @@ F_080CCC80:
 .L_skip_38:
     movs	r5, #1
 .L_skip_39:
-    ldr	r0, =0x03001800
+    ldr	r0, =UnkRam_03001800
     ldr	r1, [r0, #0]
     ldr	r0, =F_0809FE48+1
     cmp	r1, r0

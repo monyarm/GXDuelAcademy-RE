@@ -43,23 +43,23 @@
     .word .L_case_20
     .word .L_case_21
 .L_case:
-    ldr	r1, =0x0946AE62
+    ldr	r1, =str_it_s_the_draw_phase
     b	.L_skip_2
     .ltorg
 .L_case_2:
-    ldr	r1, =0x0946AE78
+    ldr	r1, =str_it_s_the_standby_phase
     b	.L_skip_2
     .ltorg
 .L_case_3:
-    ldr	r1, =0x0946AE90
+    ldr	r1, =str_your_opponent_is_ending_the_main_phase
     b	.L_skip_2
     .ltorg
 .L_case_4:
-    ldr	r1, =0x0946AEB8
+    ldr	r1, =str_your_opponent_is_ending_the_battle_phase
     b	.L_skip_2
     .ltorg
 .L_case_5:
-    ldr	r1, =0x0946AEE2
+    ldr	r1, =str_it_s_the_end_phase
     b	.L_skip_2
     .ltorg
 .L_case_6:
@@ -93,11 +93,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r1, =0x09469970
+    ldr	r1, =str_you_summoned_a_monster
     b	.L_skip_2
     .ltorg
 .L_skip_4:
-    ldr	r1, =0x09469988
+    ldr	r1, =str_your_opponent_summoned_a_monster
     b	.L_skip_2
     .ltorg
 .L_case_7:
@@ -131,11 +131,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r1, =0x094699AA
+    ldr	r1, =str_you_flip_summoned_a_monster
     b	.L_skip_2
     .ltorg
 .L_skip_6:
-    ldr	r1, =0x094699C8
+    ldr	r1, =str_your_opponent_flip_summoned_a_monster
     b	.L_skip_2
     .ltorg
 .L_case_8:
@@ -169,11 +169,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r1, =0x094699F0
+    ldr	r1, =str_you_special_summoned_a_monster
     b	.L_skip_2
     .ltorg
 .L_skip_8:
-    ldr	r1, =0x09469A10
+    ldr	r1, =str_your_opponent_special_summoned_a_monster
     b	.L_skip_2
     .ltorg
 .L_case_9:
@@ -207,35 +207,35 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r1, =0x09469A3A
+    ldr	r1, =str_you_he_set_a_monster
     b	.L_skip_2
     .ltorg
 .L_skip_10:
-    ldr	r1, =0x09469A50
+    ldr	r1, =str_your_opponent_set_a_monster
     b	.L_skip_2
     .ltorg
 .L_case_10:
-    ldr	r1, =0x0946AD58
+    ldr	r1, =str_spell_or_trap_card_has_been_set
     b	.L_skip_2
     .ltorg
 .L_case_11:
-    ldr	r1, =0x09469AA6
+    ldr	r1, =str_monster_has_switched_position
     b	.L_skip_2
     .ltorg
 .L_case_12:
-    ldr	r1, =0x0946AE3C
+    ldr	r1, =str_card_on_the_field_has_been_destroyed
     b	.L_skip_2
     .ltorg
 .L_case_13:
-    ldr	r1, =0x09469B6C
+    ldr	r1, =str_a_monster_was_destroyed_in_battle
     b	.L_skip_2
     .ltorg
 .L_case_14:
-    ldr	r1, =0x09469E20
+    ldr	r1, =str_card_was_sent_to_the_graveyard
     b	.L_skip_2
     .ltorg
 .L_case_15:
-    ldr	r1, =0x09469D24
+    ldr	r1, =str_the_equip_card_has_equipped_on_the_monst
     b	.L_skip_2
     .ltorg
 .L_case_16:
@@ -269,11 +269,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r1, =0x09469B32
+    ldr	r1, =str_you_declared_an_attack
     b	.L_skip_2
     .ltorg
 .L_skip_12:
-    ldr	r1, =0x09469B4A
+    ldr	r1, =str_your_opponent_declared_an_attack
     b	.L_skip_2
     .ltorg
 .L_case_17:
@@ -282,7 +282,7 @@
     ldrh	r2, [r6, #6]
     cmp	r2, #255
     bne	.L_skip_13
-    ldr	r1, =0x0946A16A
+    ldr	r1, =str_it_s_the_damage_step
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -318,7 +318,7 @@
     bl	GetCardName
     add	r2, r0, #0
     add	r0, r5, #0
-    ldr	r1, =0x09469A6E
+    ldr	r1, =str_the_target_of_attack_is_5_s_7_6_d_7_atk
     bl	ReplaceStringInTemplate2
     mov	r0, sp
     add	r1, r5, #0
@@ -331,11 +331,11 @@
     b	.L_case_19
     .ltorg
 .L_case_18:
-    ldr	r1, =0x0946920A
+    ldr	r1, =str_start_to_calculate_battle_damage
     b	.L_skip_2
     .ltorg
 .L_case_20:
-    ldr	r1, =0x09469B90
+    ldr	r1, =str_you_received_battle_damage
 .L_skip_2:
     add	r0, r5, #0
     bl	F_080E1E08
@@ -343,7 +343,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_21:
-    ldr	r1, =0x09469C50
+    ldr	r1, =str_you_received_damage
     add	r0, r5, #0
     bl	F_080E1E08
 .L_case_19:
@@ -351,23 +351,23 @@
     bl	StringLength
     cmp	r0, #0
     ble	.L_skip_14
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
     beq	.L_skip_15
-    ldr	r1, =0x097D63A8
+    ldr	r1, =table_17D621C + 0x18C
     add	r0, r5, #0
     bl	F_080E1E20
 .L_skip_15:
-    ldr	r1, =0x09469E40
+    ldr	r1, =str_activate_the_effect_of_spell_trap_effect
     add	r0, r5, #0
     bl	F_080E1E20
     b	.L_skip_16
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
-    ldr	r1, =0x09469E40
+    ldr	r1, =str_activate_the_effect_of_spell_trap_effect
     add	r0, r5, #0
     bl	F_080E1E08
 .L_skip_16:

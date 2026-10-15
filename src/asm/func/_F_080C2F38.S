@@ -6,17 +6,17 @@
     beq	.L_skip
     movs	r3, #84
 .L_skip:
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     movs	r2, #225
     lsl	r2, r2, #6
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r2, =0x04000044
+    ldr	r2, =REG_WIN0V
     add	r0, r3, #6
     lsl	r1, r3, #8
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x0400004A
+    ldr	r1, =REG_WINOUT
     movs	r0, #63
     strh	r0, [r1, #0]
     sub	r1, #2

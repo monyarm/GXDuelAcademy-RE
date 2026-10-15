@@ -65,7 +65,7 @@
     lsr	r0, r1, #1
     cmp	r5, r0
     bge	.L_skip_4
-    ldr	r7, =0x02020248
+    ldr	r7, =UnkRam_02020248
     movs	r0, #144
     lsl	r0, r0, #2
     add	r3, r7, r0
@@ -97,7 +97,7 @@
     and	r0, r2
     orr	r0, r1
     strb	r0, [r3, #0]
-    ldr	r5, =0x02020245
+    ldr	r5, =UnkRam_02020245
     ldrb	r0, [r5, #0]
     sub	r0, #1
     strb	r0, [r5, #0]
@@ -204,7 +204,7 @@
     cmp	r8, r0
     blt	.L_loop_4
 .L_skip_6:
-    ldr	r1, =0x02020614
+    ldr	r1, =UnkRam_02020614
     ldrb	r2, [r1, #0]
     sub	r2, #1
     str	r2, [sp, #0]
@@ -275,7 +275,7 @@
     add	r3, #1
     movs	r0, #1
     add	r8, r0
-    ldr	r1, =0x02020614
+    ldr	r1, =UnkRam_02020614
     ldrb	r0, [r1, #0]
     sub	r0, #1
     cmp	r8, r0

@@ -6,7 +6,7 @@
     push	{r6, r7}
     lsl	r0, r0, #16
     lsr	r5, r0, #16
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r2, r1
     ldr	r0, [r0, #0]
@@ -30,7 +30,7 @@
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r8, r0
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x00001822
     add	r1, r1, r0
     movs	r0, #64
@@ -40,7 +40,7 @@
     bne	.L_return
     cmp	r5, #0
     beq	.L_skip
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #254
     lsl	r1, r1, #1
     add	r0, r0, r1

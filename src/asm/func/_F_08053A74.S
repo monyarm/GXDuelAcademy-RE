@@ -15,7 +15,7 @@
     cmp	r0, #1
     beq	.L_skip_2
     movs	r4, #0
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22
@@ -79,7 +79,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r1, =0x09467D14
+    ldr	r1, =str_select_up_to_6_d_7_cards_in_the_list_to_2
     mov	r0, sp
     movs	r2, #3
     bl	F_080E1FF0
@@ -118,7 +118,7 @@
     ldrh	r1, [r1, #0]
     movs	r2, #0
     bl	F_0805AEB0
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #3
     add	r2, r4, #0
@@ -169,7 +169,7 @@
     add	r0, r6, #0
     bl	F_08051650
     add	r4, #1
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22

@@ -27,7 +27,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_5
-    ldr	r0, =0x0946B022
+    ldr	r0, =str_the_application_requirements_for_the_eff
     b	.L_skip_6
     .ltorg
 .L_skip_5:
@@ -37,14 +37,14 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_7
-    ldr	r0, =0x0946A520
+    ldr	r0, =str_there_is_no_card_that_can_be_the_target
 .L_skip_6:
     bl	AskQuestion
     movs	r0, #10
     b	.L_return
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x094680D0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_3
     bl	AskQuestion
     movs	r0, #127
     b	.L_return
@@ -87,7 +87,7 @@
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

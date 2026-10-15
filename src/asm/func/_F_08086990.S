@@ -1,7 +1,7 @@
 .file "_F_08086990.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     mov	ip, r0
     ldr	r0, =0x00001818
     add	r0, ip
@@ -35,7 +35,7 @@
     bl	F_080E6D88
     b	.L_return
 .L_skip_3:
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r3, r1
     ldr	r2, [r0, #0]
@@ -127,7 +127,7 @@
     ldr	r0, =0x000018EC
     add	r0, ip
     ldrh	r6, [r0, #0]
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r2, r1
     ldr	r1, [r0, #0]

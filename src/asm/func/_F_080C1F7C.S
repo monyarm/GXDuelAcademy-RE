@@ -15,17 +15,17 @@
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	r8, r0
-    ldr	r0, =0x06008000
+    ldr	r0, =VRAM + 0x8000
     movs	r1, #32
     bl	FastClearMemory
-    ldr	r0, =0x06008020
+    ldr	r0, =VRAM + 0x8020
     lsl	r4, r4, #2
     add	r5, r4, r5
     ldr	r2, [r5, #0]
     add	r1, r2, #4
     ldr	r2, [r2, #0]
     bl	LoadDataInWordChuncks
-    ldr	r1, =0x0400000E
+    ldr	r1, =REG_BG3CNT
     movs	r0, #11
     strh	r0, [r1, #0]
     movs	r0, #192
@@ -42,7 +42,7 @@
     movs	r2, #128
     lsl	r2, r2, #1
     bl	F_080E1CBC
-    ldr	r1, =0x0400001E
+    ldr	r1, =REG_BG3VOFS
     movs	r0, #40
     strh	r0, [r1, #0]
     sub	r1, #2

@@ -1,12 +1,12 @@
 .file "_F_080A4160.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldr	r4, [r0, #0]
-    ldr	r0, =0x06007800
+    ldr	r0, =VRAM + 0x7800
     movs	r3, #128
     lsl	r3, r3, #19
     ldrh	r2, [r3, #0]

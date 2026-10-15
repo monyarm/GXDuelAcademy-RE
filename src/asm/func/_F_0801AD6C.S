@@ -87,7 +87,7 @@
     ldr	r1, [r1, #0]
     cmp	r1, r0
     bhi	.L_skip
-    ldr	r2, =0x02019EE0
+    ldr	r2, =UnkRam_02019EE0
     ldr	r0, =0xFFFFFE01
     ldrh	r1, [r2, #0]
     and	r0, r1

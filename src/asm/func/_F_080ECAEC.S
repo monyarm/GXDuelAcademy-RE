@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     add	r5, r0, #0
-    ldr	r7, =0x03001860
+    ldr	r7, =UnkRam_03001860
     cmp	r5, #6
     bls	.L_skip
     movs	r5, #6
@@ -14,7 +14,7 @@
     ldr	r0, =island_map_sprites_c
     ldr	r4, [r0, #8]
     lsl	r5, r5, #11
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     add	r6, r5, r0
     movs	r0, #16
     strh	r0, [r7, #18]
@@ -22,28 +22,28 @@
     add	r1, r4, #0
     movs	r2, #32
     bl	F_080E1CBC
-    ldr	r1, =0x06014020
+    ldr	r1, =OBJ_VRAM + 0x4020
     add	r0, r5, r1
     movs	r2, #224
     lsl	r2, r2, #1
     add	r1, r6, #0
     bl	F_080E1CBC
     add	r4, #32
-    ldr	r0, =0x060140E0
+    ldr	r0, =OBJ_VRAM + 0x40E0
     add	r6, r5, r0
     add	r0, r6, #0
     add	r1, r4, #0
     movs	r2, #32
     bl	F_080E1CBC
     add	r4, #64
-    ldr	r1, =0x060141E0
+    ldr	r1, =OBJ_VRAM + 0x41E0
     add	r6, r5, r1
     add	r0, r6, #0
     add	r1, r4, #0
     movs	r2, #32
     bl	F_080E1CBC
     movs	r3, #0
-    ldr	r0, =0x097D7178
+    ldr	r0, =L_08017D7100 + 0x78
     ldrh	r4, [r0, #4]
     add	r2, r7, #0
     movs	r6, #31

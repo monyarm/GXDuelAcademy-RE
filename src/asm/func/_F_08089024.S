@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     ldr	r4, =0xFFFFFDFC
     add	sp, r4
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     movs	r2, #0
     movs	r5, #0
     ldr	r3, =0x000070BE
@@ -33,7 +33,7 @@
     cmp	r5, r0
     blt	.L_loop
 .L_skip:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x000018EE
     add	r6, r0, r1
     movs	r0, #2
@@ -60,12 +60,12 @@
     beq	.L_skip_7
     b	.L_skip_6
 .L_skip_4:
-    ldr	r4, =0x0946AA72
+    ldr	r4, =str_you_have_not_selected_the_correct_offeri_2
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r4, =0x09468928
+    ldr	r4, =str_you_did_not_select_a_correct_offering_to
     ldr	r3, =PlayerDuelData
     ldrb	r2, [r5, #0]
     movs	r0, #127
@@ -95,7 +95,7 @@
     b	.L_skip_9
     .ltorg
 .L_skip_5:
-    ldr	r4, =0x0946AAD4
+    ldr	r4, =str_you_have_not_selected_the_correct_offeri
 .L_skip_8:
     ldr	r3, =PlayerDuelData
     ldrb	r2, [r5, #0]
@@ -126,7 +126,7 @@
 .L_skip_9:
     strb	r0, [r6, #0]
 .L_skip_6:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r3, =0x000018EE
     add	r1, r1, r3
     movs	r0, #1
@@ -138,8 +138,8 @@
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x0203B4F0
-    ldr	r1, =0x0202B0C0
+    ldr	r0, =UnkRam_0203B4F0
+    ldr	r1, =ScreenWork
     movs	r2, #144
     lsl	r2, r2, #1
     movs	r3, #0

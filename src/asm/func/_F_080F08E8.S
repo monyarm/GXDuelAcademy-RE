@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     movs	r4, #16
     movs	r3, #7
-    ldr	r2, =0x03000E84
+    ldr	r2, =UnkRam_03000E84
     movs	r5, #128
 .L_loop:
     ldrb	r1, [r2, #31]

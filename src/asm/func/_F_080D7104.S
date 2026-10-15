@@ -11,7 +11,7 @@
     ldr	r3, =shopkeeper_sadie_face
 .L_skip:
     add	r3, #2
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r1, r0, #0
     add	r1, #120
     movs	r2, #47
@@ -28,7 +28,7 @@
     bge	.L_loop
     movs	r2, #192
     lsl	r2, r2, #4
-    ldr	r0, =0x06006BC0
+    ldr	r0, =VRAM + 0x6BC0
     add	r1, r3, #0
     bl	LoadDataInWordChuncks
     cmp	r4, #1
@@ -41,7 +41,7 @@
 .L_skip_2:
     ldr	r3, =shopkeeper_dorothy_body
 .L_skip_3:
-    ldr	r0, =0x06000800
+    ldr	r0, =VRAM + 0x800
     movs	r1, #223
     lsl	r1, r1, #1
     str	r1, [sp, #0]

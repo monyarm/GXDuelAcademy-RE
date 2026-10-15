@@ -3,14 +3,14 @@
     push	{r4, r5, lr}
     sub	sp, #4
     ldr	r1, =table_17F37EC
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldrb	r2, [r4, #16]
     lsl	r0, r2, #28
     lsr	r0, r0, #26
     add	r0, r0, r1
     ldr	r5, [r0, #0]
-    ldr	r0, =0x0202B510
-    ldr	r1, =0x0202B540
+    ldr	r0, =UnkRam_0202B510
+    ldr	r1, =UnkRam_0202B540
     movs	r2, #176
     lsl	r2, r2, #2
     movs	r3, #2

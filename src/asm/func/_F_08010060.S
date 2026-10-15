@@ -64,7 +64,7 @@
     ldrh	r6, [r1, #28]
     lsl	r0, r6, #19
     lsr	r0, r0, #25
-    ldr	r7, =0x03000040
+    ldr	r7, =SysState
     mov	ip, r7
     cmp	r5, r0
     bge	.L_skip_5

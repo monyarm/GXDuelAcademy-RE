@@ -2,12 +2,12 @@
 .thumb
 RoomUiInit:
     push	{r4, r5, r6, r7, lr}
-    ldr	r7, =0x03001820
+    ldr	r7, =RoomState
     movs	r1, #172
     lsl	r1, r1, #1
     add	r0, r7, #0
     bl	CallsFastClearMemory
-    ldr	r6, =0x03000040
+    ldr	r6, =SysState
     movs	r0, #186
     lsl	r0, r0, #1
     add	r1, r6, r0
@@ -19,7 +19,7 @@ RoomUiInit:
     strh	r4, [r5, #0]
     bl	F_080DC4A4
     bl	BgResetOffsets
-    ldr	r0, =0x04000050
+    ldr	r0, =REG_BLDCNT
     ldr	r2, =0x00003F3F
     add	r1, r2, #0
     strh	r1, [r0, #0]
@@ -29,7 +29,7 @@ RoomUiInit:
     strh	r1, [r0, #0]
     add	r0, #2
     strh	r1, [r0, #0]
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     movs	r0, #240
     strh	r0, [r1, #0]
     add	r1, #4
@@ -78,7 +78,7 @@ RoomUiInit:
     movs	r1, #127
     and	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x03002EC0
+    ldr	r0, =UnkRam_03002EC0
     movs	r1, #44
     bl	CallsFastClearMemory
     movs	r2, #162

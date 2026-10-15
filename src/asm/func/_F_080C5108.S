@@ -1,7 +1,7 @@
 .file "_F_080C5108.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r5, =0x0200A1D0
+    ldr	r5, =PdaScreen
     add	r0, r5, #0
     movs	r1, #36
     bl	FastClearMemory
@@ -19,7 +19,7 @@
     and	r0, r3
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r4, =0x03000040
+    ldr	r4, =SysState
     ldr	r0, =0x00000202
     add	r4, r4, r0
     ldrb	r2, [r4, #0]
@@ -62,7 +62,7 @@
     movs	r0, #1
     bl	F_080E6DAC
 .L_skip_4:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r3, =0x00000202
     add	r1, r1, r3
     movs	r0, #3

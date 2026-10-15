@@ -10,7 +10,7 @@
     mov	r8, r3
     ldr	r6, [sp, #28]
     ldr	r4, [sp, #32]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #228
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -32,7 +32,7 @@
     bl	F_080BB860
     lsl	r6, r6, #5
     add	r0, r0, r6
-    ldr	r1, =0x09467340
+    ldr	r1, =ui_deck_buttons_sort_keys + 0x2708
     ldr	r2, [r1, #0]
     add	r1, r2, #4
     ldr	r2, [r2, #0]
@@ -41,7 +41,7 @@
     movs	r0, #160
     lsl	r0, r0, #19
     add	r4, r4, r0
-    ldr	r0, =0x09467344
+    ldr	r0, =ui_deck_buttons_sort_keys + 0x270C
     ldr	r1, [r0, #0]
     add	r0, r4, #0
     movs	r2, #32

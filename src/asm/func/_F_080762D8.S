@@ -50,7 +50,7 @@
     mov	ip, r1
     mov	r9, r3
 .L_loop:
-    ldr	r0, =0x0202757C
+    ldr	r0, =UnkRam_0202757C
     add	r0, r8
     ldrb	r3, [r0, #0]
     movs	r0, #127

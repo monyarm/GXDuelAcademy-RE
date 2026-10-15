@@ -48,7 +48,7 @@
     str	r0, [r3, #0]
 .L_case_2:
     movs	r4, #5
-    ldr	r6, =0x02027860
+    ldr	r6, =TargetSelect
 .L_loop:
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
@@ -108,7 +108,7 @@
     b	.L_skip_4
 .L_case_4:
     movs	r4, #5
-    ldr	r6, =0x02027860
+    ldr	r6, =TargetSelect
 .L_loop_2:
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
@@ -129,7 +129,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -158,7 +158,7 @@
     lsr	r6, r0, #5
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x0946A976
+    ldr	r0, =str_will_you_send_another_card_to_the_gravey
     bl	AskYesOrNoQuestion
 .L_skip_6:
     ldr	r2, =EffectContext

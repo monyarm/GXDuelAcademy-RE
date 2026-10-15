@@ -42,7 +42,7 @@
     add	r0, r5, r1
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
-    ldr	r4, =0x0946AFD2
+    ldr	r4, =str_this_card_destroyed_your_opponent_s_mons
     cmp	r0, #0
     beq	.L_skip_5
     sub	r4, #38
@@ -78,7 +78,7 @@
     b	.L_skip_6
     .ltorg
 .L_skip:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r1, [r0, #0]

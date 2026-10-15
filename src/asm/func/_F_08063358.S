@@ -24,7 +24,7 @@
     .ltorg
 .L_skip:
     movs	r6, #0
-    ldr	r3, =0x02020C7C
+    ldr	r3, =UnkRam_02020C7C
     movs	r0, #1
     mov	r2, r9
     sub	r0, r0, r2
@@ -116,7 +116,7 @@
     lsl	r1, r1, #22
     orr	r4, r1
     orr	r0, r4
-    ldr	r2, =0x02020C20
+    ldr	r2, =UnkRam_02020C20
     ldr	r1, [r2, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
@@ -140,7 +140,7 @@
     bne	.L_skip_6
     mov	r3, r9
     sub	r0, r0, r3
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     ldr	r2, [r1, #0]
     lsl	r2, r2, #11
     lsr	r2, r2, #24

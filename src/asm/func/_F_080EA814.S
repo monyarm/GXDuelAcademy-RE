@@ -17,7 +17,7 @@
     bls	.L_skip_2
     movs	r1, #1
 .L_skip_2:
-    ldr	r4, =0x0202B024
+    ldr	r4, =UnkRam_0202B024
     add	r0, r4, #0
     movs	r2, #0
     bl	F_080E46C0

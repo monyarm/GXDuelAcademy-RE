@@ -35,7 +35,7 @@
     and	r3, r0
     cmp	r3, #0
     bne	.L_skip
-    ldr	r0, =0x094693C6
+    ldr	r0, =str_select_1_of_your_monsters_to_remove
     bl	AskQuestion
 .L_loop:
     movs	r0, #127

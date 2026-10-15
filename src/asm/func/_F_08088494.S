@@ -13,8 +13,8 @@
     lsl	r1, r1, #3
     add	r1, sp
     str	r0, [r1, #0]
-    ldr	r2, =0x0200BBB0
-    ldr	r1, =0x0200A2A0
+    ldr	r2, =CardListData
+    ldr	r1, =CardListScreen
     ldr	r3, =0x00001806
     add	r0, r1, r3
     ldrh	r0, [r0, #0]
@@ -144,8 +144,8 @@
     lsl	r0, r0, #20
     lsr	r0, r0, #20
     strh	r0, [r1, #0]
-    ldr	r6, =0x0200A2A0
-    ldr	r1, =0x0200BBB0
+    ldr	r6, =CardListScreen
+    ldr	r1, =CardListData
     ldr	r2, =0x0000E188
     add	r0, r1, r2
     ldr	r0, [r0, #0]
@@ -244,12 +244,12 @@
     mov	r0, ip
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #2
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     add	r1, r1, r2
     mov	r0, r8
     bl	F_080B304C
     lsl	r0, r7, #7
-    ldr	r3, =0x06000900
+    ldr	r3, =VRAM + 0x900
     add	r7, r0, r3
     add	r0, r7, #0
     movs	r1, #128
@@ -266,7 +266,7 @@
     lsl	r6, r6, #1
     add	r0, r0, r6
     lsl	r0, r0, #5
-    ldr	r5, =0x06008000
+    ldr	r5, =VRAM + 0x8000
     add	r7, r0, r5
     mov	r0, r8
     movs	r1, #6

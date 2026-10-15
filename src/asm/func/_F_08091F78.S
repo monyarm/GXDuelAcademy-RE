@@ -16,7 +16,7 @@
     orr	r3, r2
     cmp	r3, #10
     ble	.L_skip
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r0, #43
     add	r1, r4, r0
     add	r0, r3, #0
@@ -28,7 +28,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r0, #43
     add	r0, r4, r0
     movs	r1, #0

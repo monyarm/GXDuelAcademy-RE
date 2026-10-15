@@ -8,7 +8,7 @@
     lsr	r6, r0, #16
     lsl	r1, r1, #16
     lsr	r3, r1, #16
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r0, =0x000070C4
     add	r1, r6, #0
     mul	r1, r0

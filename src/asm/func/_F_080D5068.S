@@ -2,7 +2,7 @@
 .thumb
     push	{lr}
     lsl	r0, r0, #16
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     lsr	r0, r0, #14
     add	r0, r0, r1
     ldr	r0, [r0, #0]
@@ -15,7 +15,7 @@
     bls	.L_skip
     movs	r2, #99
 .L_skip:
-    ldr	r0, =0x0200AF2C
+    ldr	r0, =CardListScreen + 0xC8C
     ldr	r3, =0x000090AA
     add	r1, r3, #0
     strh	r1, [r0, #0]
@@ -24,7 +24,7 @@
     movs	r2, #2
     movs	r3, #0
     bl	F_080AD3F4
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #242
     lsl	r2, r2, #1
     add	r1, r0, r2

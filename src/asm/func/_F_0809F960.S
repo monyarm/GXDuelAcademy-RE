@@ -1,7 +1,7 @@
 .file "_F_0809F960.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r6, r1, r0
@@ -9,7 +9,7 @@
     movs	r0, #1
     and	r0, r3
     add	r4, r1, #0
-    ldr	r5, =0x03000040
+    ldr	r5, =SysState
     ldr	r1, =D_097EDA38
     mov	ip, r1
     cmp	r0, #0
@@ -142,7 +142,7 @@
     .ltorg
     .hword 0xB500
     bl	F_080E67A4
-    ldr	r2, =0x03001820
+    ldr	r2, =RoomState
     movs	r0, #30
     strh	r0, [r2, #18]
     movs	r0, #170

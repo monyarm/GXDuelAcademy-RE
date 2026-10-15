@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     lsl	r0, r0, #24
     lsr	r6, r0, #24
-    ldr	r5, =0x02028160
+    ldr	r5, =DuelFieldState
     ldrh	r4, [r5, #4]
     movs	r0, #2
     and	r0, r4
@@ -29,7 +29,7 @@
     ldr	r1, =0x0000FFFB
     and	r0, r1
     strh	r0, [r5, #4]
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #1
     ldrb	r1, [r1, #24]
     and	r0, r1
@@ -68,7 +68,7 @@
     lsl	r1, r2, #17
     lsr	r1, r1, #17
     bl	F_08096FB0
-    ldr	r0, =0x06010180
+    ldr	r0, =OBJ_VRAM + 0x180
     add	r4, #48
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #27
@@ -79,7 +79,7 @@
     movs	r2, #2
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x05000300
+    ldr	r0, =OBJ_PLTT + 0x100
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #27
     lsr	r1, r1, #22
@@ -88,7 +88,7 @@
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06010980
+    ldr	r0, =OBJ_VRAM + 0x980
     ldrb	r2, [r4, #0]
     lsr	r1, r2, #5
     sub	r1, #1
@@ -98,7 +98,7 @@
     movs	r2, #2
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x05000320
+    ldr	r0, =OBJ_PLTT + 0x120
     ldrb	r4, [r4, #0]
     lsr	r1, r4, #5
     sub	r1, #1
@@ -131,7 +131,7 @@
     lsr	r0, r1, #27
     cmp	r0, #20
     bhi	.L_skip_9
-    ldr	r0, =0x06010180
+    ldr	r0, =OBJ_VRAM + 0x180
     lsr	r1, r1, #20
     sub	r1, #128
     ldr	r2, =dragon_icon
@@ -139,7 +139,7 @@
     movs	r2, #2
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x05000300
+    ldr	r0, =OBJ_PLTT + 0x100
     ldrb	r2, [r5, #0]
     lsl	r1, r2, #27
     lsr	r1, r1, #22
@@ -148,7 +148,7 @@
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06010980
+    ldr	r0, =OBJ_VRAM + 0x980
     ldrb	r2, [r5, #0]
     lsr	r1, r2, #5
     sub	r1, #1
@@ -159,7 +159,7 @@
     movs	r2, #2
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x05000320
+    ldr	r0, =OBJ_PLTT + 0x120
     ldrb	r5, [r5, #0]
     lsr	r1, r5, #5
     sub	r1, #1
@@ -206,7 +206,7 @@
 .L_skip_11:
     ldr	r1, =icon_attribute_large_spell
 .L_skip_13:
-    ldr	r0, =0x06010980
+    ldr	r0, =OBJ_VRAM + 0x980
     movs	r2, #2
     movs	r3, #2
     bl	F_080E3D74
@@ -261,7 +261,7 @@
 .L_skip_14:
     ldr	r1, =icon_attribute_large_spell_pal
 .L_skip_16:
-    ldr	r0, =0x05000320
+    ldr	r0, =OBJ_PLTT + 0x120
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r4, =card_stats
@@ -291,7 +291,7 @@
     bne	.L_skip_17
     b	.L_return
 .L_skip_17:
-    ldr	r0, =0x06010180
+    ldr	r0, =OBJ_VRAM + 0x180
     lsr	r1, r1, #15
     add	r1, r1, r4
     ldr	r1, [r1, #0]
@@ -303,7 +303,7 @@
     movs	r2, #2
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x05000300
+    ldr	r0, =OBJ_PLTT + 0x100
     ldr	r1, =icon_spell_trap_pal
 .L_skip_7:
     movs	r2, #32

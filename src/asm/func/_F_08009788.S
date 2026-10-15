@@ -4,9 +4,9 @@
     add	r4, r0, #0
     lsl	r4, r4, #24
     lsr	r4, r4, #24
-    ldr	r0, =0x0946A622
+    ldr	r0, =str_select_type
     bl	CreateQuestion
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000801
     add	r2, r0, r1
     movs	r1, #5

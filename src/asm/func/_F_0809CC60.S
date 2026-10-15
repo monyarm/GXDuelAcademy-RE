@@ -1,9 +1,9 @@
 .file "_F_0809CC60.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r4, =0x0600E036
+    ldr	r4, =VRAM + 0xE036
     ldr	r5, =0x00000109
-    ldr	r0, =0x0600A120
+    ldr	r0, =VRAM + 0xA120
     ldr	r3, =clock_period_icons
     ldr	r1, =BaseMemoryAddr
     ldr	r2, =0x0000384D

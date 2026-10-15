@@ -76,8 +76,8 @@ effect_dispatch_table_condition:
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r3, =0x02019F00
-    ldr	r0, =0x0201A550
+    ldr	r3, =DuelState
+    ldr	r0, =UnkRam_0201A550
     add	r0, #229
     ldrb	r0, [r0, #0]
     lsl	r2, r0, #11
@@ -132,7 +132,7 @@ effect_dispatch_table_condition:
     b	.L_skip_5
     .ltorg
 .L_case_6:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     mov	r8, r0
     ldr	r0, [r0, #36]
     lsr	r0, r0, #11
@@ -177,7 +177,7 @@ effect_dispatch_table_condition:
     movs	r4, #0
     cmp	r0, #0
     beq	.L_skip_9
-    ldr	r0, =0x0201A550
+    ldr	r0, =UnkRam_0201A550
     mov	ip, r7
     mov	r3, r8
     add	r3, #36
@@ -259,7 +259,7 @@ effect_dispatch_table_condition:
     ldrb	r0, [r0, #2]
     lsl	r1, r0, #29
     lsr	r1, r1, #29
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r2, r4, #0
     movs	r3, #6
@@ -301,7 +301,7 @@ effect_dispatch_table_condition:
     cmp	r0, #0
     beq	.L_skip_11
     add	r2, r1, #0
-    ldr	r3, =0x02019F00
+    ldr	r3, =DuelState
 .L_loop_3:
     mov	r7, sp
     add	r0, r7, r4
@@ -412,7 +412,7 @@ effect_dispatch_table_condition:
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_15
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r7, #130
     lsl	r7, r7, #2
     add	r0, r0, r7
@@ -450,7 +450,7 @@ effect_dispatch_table_condition:
     orr	r1, r0
     strh	r1, [r3, #22]
 .L_skip_16:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r7, #130
     lsl	r7, r7, #2
     add	r1, r2, r7
@@ -476,7 +476,7 @@ effect_dispatch_table_condition:
     and	r0, r6
     cmp	r0, #0
     bne	.L_skip_17
-    ldr	r0, =0x0947240C
+    ldr	r0, =str_special_summon_a_monster_via_fusion_good
     bl	ExamDialogueShow
 .L_skip_17:
     movs	r0, #97

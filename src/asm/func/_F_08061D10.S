@@ -4,7 +4,7 @@
     mov	r7, r8
     push	{r7}
     ldr	r5, =PlayerDuelData
-    ldr	r6, =0x02020C20
+    ldr	r6, =UnkRam_02020C20
     ldr	r0, [r6, #0]
     lsl	r4, r0, #11
     lsr	r1, r4, #24
@@ -112,7 +112,7 @@
     cmp	r0, #0
     beq	.L_skip
 .L_skip_3:
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     ldr	r0, [r0, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24

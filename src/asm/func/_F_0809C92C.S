@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r1, =0x000001F3
     add	r7, r0, r1
     ldrb	r2, [r7, #0]
@@ -17,7 +17,7 @@
     lsl	r0, r0, #2
     orr	r0, r1
     str	r0, [sp, #0]
-    ldr	r4, =0x03001820
+    ldr	r4, =RoomState
     movs	r1, #18
     ldrsh	r0, [r4, r1]
     str	r0, [sp, #4]

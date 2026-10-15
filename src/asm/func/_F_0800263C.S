@@ -1,7 +1,7 @@
 .file "_F_0800263C.S"
 .thumb
     push	{r4, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -11,7 +11,7 @@
     lsl	r1, r1, #19
     movs	r0, #64
     strh	r0, [r1, #0]
-    ldr	r0, =0x06004000
+    ldr	r0, =VRAM + 0x4000
     movs	r1, #128
     lsl	r1, r1, #6
     bl	FastClearMemory
@@ -20,13 +20,13 @@
     movs	r1, #160
     lsl	r1, r1, #6
     bl	FastClearMemory
-    ldr	r4, =0x0200A240
+    ldr	r4, =UnkRam_0200A240
     ldr	r0, [r4, #36]
     bl	F_080E3ED8
 .L_loop:
     ldr	r0, [r4, #40]
     bl	F_080E137C
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #134
     strh	r0, [r1, #0]
     add	r1, #2
@@ -48,7 +48,7 @@
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks

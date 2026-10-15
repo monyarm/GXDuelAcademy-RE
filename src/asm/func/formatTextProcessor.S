@@ -7,7 +7,7 @@ FormatTextProcessor:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #52
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #228
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -186,7 +186,7 @@ FormatTextProcessor:
     add	r1, sp, #4
     mov	r2, r9
     bl	PushFormatStack
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -206,7 +206,7 @@ FormatTextProcessor:
     b	.L_skip_2
     .ltorg
 .L_skip_7:
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r4, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]
@@ -379,7 +379,7 @@ FormatTextProcessor:
     bne	.L_skip_11
     b	.L_loop
 .L_skip_11:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -421,7 +421,7 @@ FormatTextProcessor:
     movs	r2, #1
     movs	r3, #2
     bl	F_080DF004
-    ldr	r5, =0x02006190
+    ldr	r5, =TextState
     movs	r0, #1
     ldrb	r2, [r5, #16]
     orr	r0, r2
@@ -530,7 +530,7 @@ FormatTextProcessor:
     movs	r2, #0
     movs	r3, #2
     bl	F_080DF004
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r1, #1
     ldrb	r0, [r2, #16]
     orr	r0, r1
@@ -654,7 +654,7 @@ FormatTextProcessor:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -885,7 +885,7 @@ FormatTextProcessor:
     and	r0, r3
 .L_skip_31:
     strb	r0, [r1, #0]
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -905,7 +905,7 @@ FormatTextProcessor:
     b	.L_skip_33
     .ltorg
 .L_skip_32:
-    ldr	r1, =0x08F2A68C
+    ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r4, #2
     add	r0, r0, r1
     ldr	r0, [r0, #0]

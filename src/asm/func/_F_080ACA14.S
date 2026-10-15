@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
-    ldr	r6, =0x0200A2A0
+    ldr	r6, =CardListScreen
     ldr	r0, =0x00001901
     add	r7, r6, r0
     ldrb	r2, [r7, #0]
@@ -14,8 +14,8 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =0x0203B4F0
-    ldr	r5, =0x0202B0C0
+    ldr	r0, =UnkRam_0203B4F0
+    ldr	r5, =ScreenWork
     movs	r2, #144
     lsl	r2, r2, #1
     movs	r1, #6
@@ -24,10 +24,10 @@
     movs	r3, #5
     bl	F_0800457C
     ldr	r0, =0x000A0014
-    ldr	r2, =0x0946C46C
+    ldr	r2, =str_this_deck_will_be_erased_ok
     movs	r1, #0
     bl	F_080046C4
-    ldr	r0, =0x0203B4D0
+    ldr	r0, =UnkRam_0203B4D0
     movs	r2, #136
     lsl	r2, r2, #2
     movs	r1, #22
@@ -67,7 +67,7 @@
 .L_skip_5:
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #232
     lsl	r2, r2, #1
     add	r0, r0, r2
@@ -83,7 +83,7 @@
     bl	F_080C4800
     cmp	r4, #1
     bne	.L_skip_7
-    ldr	r5, =0x0200A2A0
+    ldr	r5, =CardListScreen
     ldr	r0, =0x00001822
     add	r4, r5, r0
     ldrb	r1, [r4, #0]
@@ -114,7 +114,7 @@
 .L_skip_8:
     bl	F_080B31B4
 .L_skip_7:
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x00001901
     add	r1, r2, r0
     movs	r0, #0
@@ -127,7 +127,7 @@
     movs	r1, #22
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =0x0203B520
+    ldr	r2, =UnkRam_0203B520
     movs	r0, #3
     neg	r0, r0
     ldrb	r1, [r2, #0]
@@ -142,7 +142,7 @@
     and	r0, r1
     strh	r0, [r2, #0]
 .L_skip_6:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #232
     lsl	r2, r2, #1
     add	r0, r0, r2
@@ -158,7 +158,7 @@
     .ltorg
 .L_skip_9:
     bl	F_080C47B8
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x000018EE
     add	r1, r1, r0
     movs	r0, #2
@@ -169,7 +169,7 @@
     .ltorg
 .L_skip_10:
     bl	F_080C4800
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x000018EE
     add	r1, r1, r0
     movs	r0, #3

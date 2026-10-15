@@ -1,7 +1,7 @@
 .file "_F_080A15E4.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r6, =0x03002EC0
+    ldr	r6, =UnkRam_03002EC0
     ldr	r0, =BaseMemoryAddr
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -31,7 +31,7 @@
     add	r0, r4, #0
     movs	r1, #20
     bl	BiosDiv
-    ldr	r3, =0x04000040
+    ldr	r3, =REG_WIN0H
     add	r2, r5, #0
     add	r2, #120
     lsl	r2, r2, #24
@@ -42,11 +42,11 @@
     lsr	r1, r1, #16
     orr	r2, r1
     strh	r2, [r3, #0]
-    ldr	r2, =0x04000044
+    ldr	r2, =REG_WIN0V
     ldr	r3, =0x000088A0
     add	r1, r3, #0
     strh	r1, [r2, #0]
-    ldr	r1, =0x04000054
+    ldr	r1, =REG_BLDY
     strh	r0, [r1, #0]
     movs	r1, #38
     ldrsh	r0, [r6, r1]

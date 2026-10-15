@@ -2,17 +2,17 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
-    ldr	r0, =0x06004000
+    ldr	r0, =VRAM + 0x4000
     ldr	r1, =bg_deck
     movs	r2, #128
     lsl	r2, r2, #6
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000020
+    ldr	r0, =PLTT + 0x20
     ldr	r1, =bg_deck_pal_0
     movs	r2, #64
     bl	LoadDataInWordChuncks
     ldr	r3, =bg_deck_map_0
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     movs	r0, #0
     movs	r1, #136
     lsl	r1, r1, #4

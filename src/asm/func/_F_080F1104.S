@@ -4,7 +4,7 @@
     add	r4, r1, #0
     add	r5, r2, #0
     bl	F_080F0F94
-    ldr	r0, =0x03000B48
+    ldr	r0, =SoundDriver
     ldr	r2, =0x00000387
     add	r1, r0, r2
     strb	r4, [r1, #0]

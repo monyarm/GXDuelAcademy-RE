@@ -6,7 +6,7 @@
     lsl	r1, r1, #16
     lsr	r6, r1, #16
     movs	r3, #0
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r1, [r0, #0]
     lsl	r2, r1, #21
     lsr	r1, r2, #28

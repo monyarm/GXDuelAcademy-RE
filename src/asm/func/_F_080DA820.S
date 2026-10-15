@@ -1,11 +1,11 @@
 .file "_F_080DA820.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x0600F800
+    ldr	r0, =VRAM + 0xF800
     movs	r1, #128
     lsl	r1, r1, #4
     bl	CallsFastClearMemory
-    ldr	r1, =0x02019E60
+    ldr	r1, =UnkRam_02019E60
     ldrb	r2, [r1, #10]
     lsl	r0, r2, #1
     add	r0, r0, r2
@@ -27,7 +27,7 @@
     bl	F_080DA7AC
     add	r4, #3
     add	r5, #1
-    ldr	r0, =0x02019E60
+    ldr	r0, =UnkRam_02019E60
     ldrb	r0, [r0, #10]
     cmp	r5, r0
     blt	.L_loop

@@ -85,7 +85,7 @@ StateMachineEffectResolution:
     b	.L_skip_6
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x0946ACEE
+    ldr	r0, =str_will_you_destroy_a_spell_trap_card_on_th
 .L_loop_6:
     bl	AskYesOrNoQuestion
 .L_loop_3:
@@ -96,18 +96,18 @@ StateMachineEffectResolution:
     b	.L_skip_7
     .ltorg
 .L_case_2:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =0x094695E4
+    ldr	r0, =str_select_spell_trap_card_to_destroy
     bl	AskQuestion
     b	.L_loop_3
     .ltorg
 .L_case_3:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -179,11 +179,11 @@ StateMachineEffectResolution:
     lsl	r6, r7, #3
     .ltorg
 .L_case_4:
-    ldr	r0, =0x0946AD20
+    ldr	r0, =str_will_you_destroy_another_spell_trap_card
     b	.L_loop_6
     .ltorg
 .L_case_5:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0

@@ -39,7 +39,7 @@
 .L_skip_3:
     movs	r0, #0
     str	r0, [sp, #60]
-    ldr	r1, =0x03000684
+    ldr	r1, =UnkRam_03000684
     mov	r9, r1
     add	r2, sp, #32
     mov	sl, r2
@@ -100,7 +100,7 @@
 .L_skip_13:
     b	.L_skip_10
 .L_skip_11:
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     movs	r2, #131
     lsl	r2, r2, #3
     add	r0, r1, r2
@@ -110,7 +110,7 @@
     and	r0, r4
     movs	r1, #0
     strh	r0, [r3, #0]
-    ldr	r2, =0x03000680
+    ldr	r2, =UnkRam_03000680
     add	r4, r5, r2
     ldrh	r2, [r3, #0]
     add	r0, r2, #0
@@ -132,7 +132,7 @@
     lsl	r1, r1, #4
     add	r1, r1, r6
     lsl	r1, r1, #2
-    ldr	r7, =0x03000270
+    ldr	r7, =UnkRam_03000270
     mov	r2, r9
     add	r4, r5, r2
     ldrh	r2, [r4, #0]
@@ -151,7 +151,7 @@
     add	r2, #1
     movs	r3, #0
     strh	r2, [r4, #0]
-    ldr	r0, =0x04000128
+    ldr	r0, =REG_SIOCNT
     ldrh	r1, [r0, #0]
     movs	r0, #48
     and	r0, r1
@@ -177,7 +177,7 @@
     .ltorg
 .L_skip_16:
     ldrh	r0, [r4, #0]
-    ldr	r2, =0x03000680
+    ldr	r2, =UnkRam_03000680
     add	r1, r5, r2
     ldrh	r1, [r1, #0]
     sub	r1, #1
@@ -200,7 +200,7 @@
     add	r0, r5, r2
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #4
-    ldr	r3, =0x03000278
+    ldr	r3, =UnkRam_03000278
     add	r0, r0, r3
     mov	r1, sp
     add	r1, #34
@@ -218,9 +218,9 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r7, =0x03000270
+    ldr	r7, =UnkRam_03000270
     lsl	r0, r6, #1
-    ldr	r2, =0x03000680
+    ldr	r2, =UnkRam_03000680
     add	r1, r0, r2
     ldrh	r1, [r1, #0]
     add	r5, r0, #0
@@ -235,7 +235,7 @@
     and	r1, r4
     strh	r1, [r0, #0]
 .L_skip_19:
-    ldr	r0, =0x04000128
+    ldr	r0, =REG_SIOCNT
     ldrh	r1, [r0, #0]
     movs	r0, #48
     and	r0, r1
@@ -275,7 +275,7 @@
     b	.L_skip_10
     .ltorg
 .L_skip_14:
-    ldr	r4, =0x03000270
+    ldr	r4, =UnkRam_03000270
     mov	r3, r9
     add	r2, r5, r3
     ldrh	r3, [r2, #0]
@@ -283,7 +283,7 @@
     movs	r0, #0
     mov	ip, r0
     strh	r3, [r2, #0]
-    ldr	r0, =0x04000128
+    ldr	r0, =REG_SIOCNT
     ldrh	r1, [r0, #0]
     movs	r0, #48
     and	r0, r1
@@ -308,7 +308,7 @@
     .ltorg
 .L_skip_21:
     ldrh	r0, [r2, #0]
-    ldr	r2, =0x03000680
+    ldr	r2, =UnkRam_03000680
     add	r1, r5, r2
     ldrh	r1, [r1, #0]
     sub	r1, #1
@@ -328,7 +328,7 @@
     add	r0, r5, r2
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #4
-    ldr	r3, =0x03000278
+    ldr	r3, =UnkRam_03000278
     add	r0, r0, r3
     mov	r1, sp
     add	r1, #34
@@ -337,7 +337,7 @@
     add	r0, r4, #0
     bl	F_080DDD58
 .L_skip_10:
-    ldr	r2, =0x03000270
+    ldr	r2, =UnkRam_03000270
     mov	r0, r9
     add	r4, r5, r0
     ldrh	r3, [r4, #0]
@@ -410,7 +410,7 @@
     sub	sp, #32
     add	r5, r0, #0
     add	r6, r1, #0
-    ldr	r0, =0x04000128
+    ldr	r0, =REG_SIOCNT
     ldrh	r0, [r0, #0]
     movs	r7, #0
     mov	r0, sp
@@ -444,7 +444,7 @@
     movs	r1, #162
     add	r4, r5, #0
     mul	r4, r1
-    ldr	r1, =0x0300031C
+    ldr	r1, =UnkRam_0300031C
     add	r4, r4, r1
     add	r1, r4, #0
     movs	r2, #7
@@ -459,7 +459,7 @@
     add	r1, r6, #0
     bl	F_080F21FC
 .L_skip_28:
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     lsl	r2, r5, #1
     movs	r3, #131
     lsl	r3, r3, #3

@@ -89,7 +89,7 @@
 .L_skip_9:
     movs	r5, #0
     lsl	r7, r7, #16
-    ldr	r3, =0x0200BAC2
+    ldr	r3, =CardListScreen + 0x1822
     mov	r8, r3
     add	r4, r6, #0
 .L_loop_2:

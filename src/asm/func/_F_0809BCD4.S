@@ -25,7 +25,7 @@
     movs	r2, #15
     add	r3, r5, #0
     bl	F_080E03B8
-    ldr	r0, =0x06016200
+    ldr	r0, =OBJ_VRAM + 0x6200
     movs	r1, #0
     bl	F_080E0EA4
 .L_return:

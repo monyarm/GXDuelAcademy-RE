@@ -1,7 +1,7 @@
 .file "_F_080C3090.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r5, =0x0200A1D0
+    ldr	r5, =PdaScreen
     ldrh	r0, [r5, #18]
     cmp	r0, #1
     beq	.L_skip
@@ -16,7 +16,7 @@
     beq	.L_skip_5
     b	.L_skip_4
 .L_skip_3:
-    ldr	r4, =0x0203B710
+    ldr	r4, =UnkRam_0203B710
     add	r0, r4, #0
     movs	r1, #12
     bl	FastClearMemory
@@ -33,7 +33,7 @@
     movs	r1, #128
     orr	r0, r1
     strh	r0, [r4, #0]
-    ldr	r0, =0x06001000
+    ldr	r0, =VRAM + 0x1000
     movs	r1, #128
     lsl	r1, r1, #4
     bl	FastClearMemory
@@ -42,7 +42,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =0x0203B710
+    ldr	r0, =UnkRam_0203B710
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
     lsr	r0, r0, #28
@@ -54,11 +54,11 @@
     b	.L_skip_4
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =ui_pda_schedule_panels_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =ui_pda_schedule_panels
     movs	r2, #22
     movs	r3, #12

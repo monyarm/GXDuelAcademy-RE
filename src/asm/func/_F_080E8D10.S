@@ -10,7 +10,7 @@
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #8]
     cmp	r0, #0
     beq	.L_skip
@@ -20,7 +20,7 @@
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     movs	r2, #128
     lsl	r2, r2, #1
     add	r0, r2, #0
@@ -28,7 +28,7 @@
     movs	r5, #0
     movs	r6, #0
 .L_loop:
-    ldr	r7, =0x0202B0DC
+    ldr	r7, =ScreenWork + 0x1C
     add	r4, r6, r7
     add	r0, r4, #0
     ldr	r1, =ui_title_menu_buttons_layout
@@ -56,7 +56,7 @@
     ldrh	r0, [r0, #0]
     cmp	r0, #1
     bne	.L_skip_2
-    ldr	r4, =0x080000AE
+    ldr	r4, =rom_game_code + 0x2
     ldrh	r1, [r4, #0]
     lsr	r0, r1, #8
     movs	r1, #6
@@ -82,7 +82,7 @@
     b	.L_skip
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     movs	r1, #5

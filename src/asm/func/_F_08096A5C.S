@@ -40,7 +40,7 @@
     lsr	r4, r4, #24
     cmp	r4, #26
     bhi	.L_skip
-    ldr	r1, =0x090A053E
+    ldr	r1, =token_records
     ldrh	r5, [r5, #36]
     lsl	r0, r5, #17
     lsr	r0, r0, #13
@@ -149,7 +149,7 @@
 .L_skip_7:
     mov	r1, r9
     strh	r4, [r1, #0]
-    ldr	r1, =0x060004B0
+    ldr	r1, =VRAM + 0x4B0
     movs	r0, #21
     strh	r0, [r1, #0]
     movs	r0, #127
@@ -170,7 +170,7 @@
     ldrh	r5, [r0, #0]
     movs	r0, #0
     mov	r8, r0
-    ldr	r1, =0x060004BA
+    ldr	r1, =VRAM + 0x4BA
     mov	r9, r1
     mov	sl, r2
 .L_loop:
@@ -292,7 +292,7 @@
     bgt	.L_skip_20
     b	.L_loop
 .L_skip_20:
-    ldr	r1, =0x060004F0
+    ldr	r1, =VRAM + 0x4F0
     movs	r0, #22
     strh	r0, [r1, #0]
     movs	r0, #127
@@ -313,7 +313,7 @@
     ldrh	r5, [r0, #0]
     movs	r0, #0
     mov	r8, r0
-    ldr	r1, =0x060004FA
+    ldr	r1, =VRAM + 0x4FA
     mov	r9, r1
     mov	sl, r2
 .L_loop_2:
@@ -437,10 +437,10 @@
     b	.L_loop_2
 .L_skip_31:
     movs	r0, #8
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r1, [r1, #4]
     orr	r0, r1
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     strh	r0, [r2, #4]
     add	sp, #8
     pop	{r3, r4, r5}

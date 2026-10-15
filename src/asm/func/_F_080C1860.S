@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     movs	r4, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #254
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -11,7 +11,7 @@
     movs	r0, #1
     movs	r1, #10
     bl	F_080AE0C0
-    ldr	r1, =0x02019DA8
+    ldr	r1, =UnkRam_02019DA8
     ldrb	r3, [r1, #3]
     lsr	r2, r3, #4
     movs	r0, #15
@@ -35,7 +35,7 @@
     beq	.L_skip_5
     b	.L_skip_3
 .L_skip:
-    ldr	r1, =0x02019DA8
+    ldr	r1, =UnkRam_02019DA8
     movs	r0, #2
     ldrb	r1, [r1, #0]
     and	r0, r1
@@ -46,11 +46,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x000018EC
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r3, =0x000070C0
     add	r1, r2, r3
     ldr	r1, [r1, #0]
@@ -67,7 +67,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x000018E4
     add	r1, r1, r0
     movs	r0, #2
@@ -83,8 +83,8 @@
     bl	F_080C1788
     cmp	r4, #0
     beq	.L_return
-    ldr	r1, =0x0200A2A0
-    ldr	r0, =0x0200BBB0
+    ldr	r1, =CardListScreen
+    ldr	r0, =CardListData
     ldr	r2, =0x0000E188
     add	r0, r0, r2
     ldr	r0, [r0, #0]

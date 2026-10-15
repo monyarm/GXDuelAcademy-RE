@@ -1,7 +1,7 @@
 .file "_F_0801F304.S"
 .thumb
     push	{r4, lr}
-    ldr	r2, =0x020214E0
+    ldr	r2, =UnkRam_020214E0
     ldr	r0, =0x0000090D
     add	r4, r2, r0
     ldrb	r1, [r4, #0]

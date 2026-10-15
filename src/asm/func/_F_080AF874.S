@@ -1,7 +1,7 @@
 .file "_F_080AF874.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x000018D8
     add	r1, r2, r0
     movs	r0, #1
@@ -31,7 +31,7 @@
     bl	FastClearMemory
 .L_skip_2:
     movs	r3, #0
-    ldr	r6, =0x03000040
+    ldr	r6, =SysState
     movs	r0, #129
     lsl	r0, r0, #1
     add	r5, r0, #0

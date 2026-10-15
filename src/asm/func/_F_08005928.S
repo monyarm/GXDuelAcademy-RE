@@ -4,7 +4,7 @@
     mov	r7, r8
     push	{r7}
     ldr	r2, =D_097D8054
-    ldr	r5, =0x03000040
+    ldr	r5, =SysState
     movs	r0, #138
     lsl	r0, r0, #2
     add	r4, r5, r0

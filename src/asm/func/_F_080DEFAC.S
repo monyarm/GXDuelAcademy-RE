@@ -6,7 +6,7 @@
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldr	r1, =0x000003FF
     add	r0, r1, #0
     and	r5, r0

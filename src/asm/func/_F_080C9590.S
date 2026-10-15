@@ -1,7 +1,7 @@
 .file "_F_080C9590.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r5, =0x06000900
+    ldr	r5, =VRAM + 0x900
     movs	r4, #0
 .L_loop:
     lsl	r1, r4, #16

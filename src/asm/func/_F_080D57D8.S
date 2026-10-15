@@ -15,7 +15,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003F48
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -23,7 +23,7 @@
     ldr	r3, =0x00000808
     add	r0, r3, #0
     strh	r0, [r1, #0]
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     movs	r0, #128
     ldrb	r2, [r1, #16]
     orr	r0, r2

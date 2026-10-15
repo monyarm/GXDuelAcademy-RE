@@ -2,7 +2,7 @@
 .thumb
 ShowBedtimeThought:
     push	{r4, lr}
-    ldr	r4, =0x03001820
+    ldr	r4, =RoomState
     ldr	r1, =BaseMemoryAddr
     ldrb	r2, [r1, #0]
     lsl	r0, r2, #27

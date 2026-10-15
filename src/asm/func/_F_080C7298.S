@@ -9,16 +9,16 @@
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r8, r0
-    ldr	r0, =0x05000060
+    ldr	r0, =PLTT + 0x60
     ldr	r1, =ui_deck_stat_glyphs_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06005540
+    ldr	r0, =VRAM + 0x5540
     ldr	r1, =ui_deck_stat_glyphs
     movs	r2, #224
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x060001D2
+    ldr	r0, =VRAM + 0x1D2
     mov	r1, r8
     movs	r2, #4
     movs	r3, #1
@@ -36,7 +36,7 @@
     bls	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r7, =0x060001D6
+    ldr	r7, =VRAM + 0x1D6
     movs	r4, #0
     mov	r9, r3
     mov	sl, r1
@@ -67,7 +67,7 @@
     add	r4, #1
     cmp	r4, #11
     ble	.L_loop
-    ldr	r0, =0x06005700
+    ldr	r0, =VRAM + 0x5700
     mov	r4, sl
     add	r4, r9
     ldr	r1, [r4, #0]
@@ -77,7 +77,7 @@
     add	r1, r1, r5
     movs	r2, #128
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000080
+    ldr	r0, =PLTT + 0x80
     ldr	r1, [r4, #0]
     lsr	r1, r1, #29
     sub	r1, #1
@@ -86,7 +86,7 @@
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06005780
+    ldr	r0, =VRAM + 0x5780
     ldr	r1, [r4, #0]
     movs	r5, #248
     lsl	r5, r5, #17
@@ -97,7 +97,7 @@
     add	r1, r1, r2
     movs	r2, #128
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x050000A0
+    ldr	r0, =PLTT + 0xA0
     ldr	r1, [r4, #0]
     and	r1, r5
     lsr	r1, r1, #15
@@ -149,14 +149,14 @@
     beq	.L_skip_6
     movs	r6, #4
 .L_skip_6:
-    ldr	r7, =0x060002AA
+    ldr	r7, =VRAM + 0x2AA
     cmp	r6, #0
     beq	.L_skip_10
     sub	r4, r6, #1
     lsl	r5, r4, #2
     add	r5, #192
     lsl	r0, r5, #5
-    ldr	r2, =0x06004000
+    ldr	r2, =VRAM + 0x4000
     add	r0, r0, r2
     lsl	r1, r4, #7
     ldr	r2, =icon_deck_marks_effect
@@ -215,7 +215,7 @@
     cmp	r4, #0
     bge	.L_loop_5
 .L_skip_11:
-    ldr	r7, =0x06000294
+    ldr	r7, =VRAM + 0x294
     movs	r5, #184
     movs	r3, #128
     lsl	r3, r3, #7
@@ -245,7 +245,7 @@
     sub	r4, #1
     cmp	r4, #0
     bge	.L_loop_7
-    ldr	r7, =0x0600029E
+    ldr	r7, =VRAM + 0x29E
     movs	r5, #182
     movs	r0, #192
     lsl	r0, r0, #6
@@ -277,14 +277,14 @@
     ldrb	r1, [r1, #2]
     cmp	r1, #63
     bne	.L_skip_13
-    ldr	r7, =0x060002A6
+    ldr	r7, =VRAM + 0x2A6
     ldr	r1, =0x000030B4
     add	r0, r1, #0
     strh	r0, [r7, #0]
     b	.L_skip_14
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x060002A6
+    ldr	r0, =VRAM + 0x2A6
     ldr	r1, =card_stats
     add	r1, sl
     ldr	r2, [r1, #0]
@@ -299,7 +299,7 @@
     b	.L_skip_14
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x060002A6
+    ldr	r0, =VRAM + 0x2A6
     ldr	r1, =card_stats
     add	r1, sl
     ldr	r2, [r1, #0]
@@ -327,7 +327,7 @@
     ldrb	r1, [r1, #10]
     cmp	r1, #63
     bne	.L_skip_15
-    ldr	r7, =0x060002E6
+    ldr	r7, =VRAM + 0x2E6
     ldr	r2, =0x000030B4
     add	r0, r2, #0
     strh	r0, [r7, #0]
@@ -335,7 +335,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x060002E6
+    ldr	r0, =VRAM + 0x2E6
     ldr	r1, =card_stats
     add	r1, sl
     ldr	r2, [r1, #0]
@@ -350,7 +350,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_2:
-    ldr	r7, =0x060001D4
+    ldr	r7, =VRAM + 0x1D4
     mov	sl, r1
     mov	r3, r8
     lsl	r3, r3, #6
@@ -366,7 +366,7 @@
     sub	r4, #1
     cmp	r4, #0
     bge	.L_loop_9
-    ldr	r7, =0x0600029E
+    ldr	r7, =VRAM + 0x29E
     movs	r2, #0
     add	r1, r7, #0
     add	r1, #64
@@ -380,7 +380,7 @@
     sub	r4, #1
     cmp	r4, #0
     bge	.L_loop_10
-    ldr	r7, =0x060002AA
+    ldr	r7, =VRAM + 0x2AA
     movs	r2, #0
     add	r1, r7, #0
     add	r1, #64
@@ -419,7 +419,7 @@
 .L_skip_17:
     ldr	r1, =icon_attribute_large_spell
 .L_skip_19:
-    ldr	r0, =0x06005700
+    ldr	r0, =VRAM + 0x5700
     movs	r2, #128
     bl	LoadDataInWordChuncks
     ldr	r0, =card_stats
@@ -447,10 +447,10 @@
 .L_skip_20:
     ldr	r1, =icon_attribute_large_spell_pal
 .L_skip_22:
-    ldr	r0, =0x05000080
+    ldr	r0, =PLTT + 0x80
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r7, =0x06000294
+    ldr	r7, =VRAM + 0x294
     movs	r5, #184
     movs	r0, #128
     lsl	r0, r0, #7
@@ -486,19 +486,19 @@
     lsr	r1, r0, #17
     cmp	r1, #0
     beq	.L_skip_23
-    ldr	r0, =0x06005780
+    ldr	r0, =VRAM + 0x5780
     sub	r1, #1
     lsl	r1, r1, #7
     ldr	r2, =icon_spell_trap_counter
     add	r1, r1, r2
     movs	r2, #128
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x050000A0
+    ldr	r0, =PLTT + 0xA0
     ldr	r1, =icon_spell_trap_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
 .L_skip_23:
-    ldr	r7, =0x06000298
+    ldr	r7, =VRAM + 0x298
     movs	r5, #188
     ldr	r0, [r4, #0]
     and	r0, r6
@@ -534,7 +534,7 @@
     cmp	r4, #0
     bge	.L_loop_17
 .L_skip_16:
-    ldr	r7, =0x06000A00
+    ldr	r7, =VRAM + 0xA00
     movs	r5, #144
     lsl	r5, r5, #1
     movs	r1, #128
@@ -583,11 +583,11 @@
     sub	r4, #1
     cmp	r4, #0
     bge	.L_loop_19
-    ldr	r0, =0x06006400
+    ldr	r0, =VRAM + 0x6400
     movs	r1, #128
     lsl	r1, r1, #5
     bl	FastClearMemory
-    ldr	r2, =0x02019D70
+    ldr	r2, =UnkRam_02019D70
     ldr	r0, [r2, #8]
     ldr	r1, =0xFFF00FFF
     and	r0, r1
@@ -595,7 +595,7 @@
     lsl	r1, r1, #12
     orr	r0, r1
     str	r0, [r2, #8]
-    ldr	r1, =0x04000014
+    ldr	r1, =REG_BG1HOFS
     lsl	r0, r0, #12
     asr	r0, r0, #24
     strh	r0, [r1, #0]
@@ -604,7 +604,7 @@
     movs	r2, #1
     movs	r3, #3
     bl	F_080DEF70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r1, #2
     ldrb	r3, [r2, #8]
     orr	r1, r3
@@ -620,7 +620,7 @@
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -639,7 +639,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_28:
-    ldr	r0, =0x08F2A68C
+    ldr	r0, =card_name_offsets - 0x4
     add	r0, sl
     ldr	r1, [r0, #0]
     ldr	r0, =card_names
@@ -649,7 +649,7 @@
     movs	r1, #2
     ldr	r2, =0x00002008
     bl	F_080E03B8
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -667,7 +667,7 @@
     b	.L_skip_31
     .ltorg
 .L_skip_30:
-    ldr	r0, =0x08F2A68C
+    ldr	r0, =card_name_offsets - 0x4
     add	r0, sl
     ldr	r1, [r0, #0]
     ldr	r0, =card_names
@@ -677,10 +677,10 @@
     movs	r1, #2
     movs	r2, #7
     bl	F_080E03B8
-    ldr	r0, =0x06006400
+    ldr	r0, =VRAM + 0x6400
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -698,7 +698,7 @@
     b	.L_skip_33
     .ltorg
 .L_skip_32:
-    ldr	r0, =0x08F2A68C
+    ldr	r0, =card_name_offsets - 0x4
     add	r0, sl
     ldr	r1, [r0, #0]
     ldr	r0, =card_names
@@ -730,7 +730,7 @@
 .L_skip_36:
     cmp	r1, #189
     ble	.L_skip_38
-    ldr	r1, =0x02019D70
+    ldr	r1, =UnkRam_02019D70
     movs	r0, #31
     ldrb	r4, [r1, #11]
     and	r0, r4
@@ -762,16 +762,16 @@
     and	r0, r3
 .L_skip_39:
     strb	r0, [r1, #10]
-    ldr	r0, =0x05000280
-    ldr	r1, =0x08F61184
+    ldr	r0, =OBJ_PLTT + 0x80
+    ldr	r1, =card_thumb_palettes
     ldr	r4, [sp, #0]
     add	r1, r4, r1
     movs	r2, #64
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x08F73DC4
+    ldr	r0, =card_thumb_bitmaps
     ldr	r1, [sp, #4]
     add	r5, r1, r0
-    ldr	r7, =0x06011D00
+    ldr	r7, =OBJ_VRAM + 0x1D00
     movs	r4, #0
     ldr	r2, =card_stats
     mov	r9, r2
@@ -879,12 +879,12 @@
     movs	r0, #7
 .L_skip_47:
     add	r1, r0, #0
-    ldr	r0, =0x05000260
+    ldr	r0, =OBJ_PLTT + 0x60
     lsl	r1, r1, #5
     add	r1, ip
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06011C00
+    ldr	r0, =OBJ_VRAM + 0x1C00
     ldr	r1, =ui_card_info_frame_small
     movs	r2, #8
     movs	r3, #8

@@ -1,7 +1,7 @@
 .file "_F_080EA678.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r5, =0x0202B000
+    ldr	r5, =TimedDuelScreen
     ldrh	r0, [r5, #30]
     ldr	r2, =0x0000FFFF
     add	r1, r0, r2
@@ -11,7 +11,7 @@
     cmp	r4, #0
     beq	.L_skip
     ldrh	r2, [r5, #30]
-    ldr	r3, =0x0202B0C0
+    ldr	r3, =ScreenWork
     movs	r0, #6
     movs	r1, #3
     bl	F_080C8874
@@ -19,16 +19,16 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     strh	r4, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1
     strh	r0, [r2, #0]
     movs	r0, #1
     strh	r0, [r3, #0]
-    ldr	r0, =0x04000014
+    ldr	r0, =REG_BG1HOFS
     movs	r2, #136
     lsl	r2, r2, #1
     add	r1, r2, #0

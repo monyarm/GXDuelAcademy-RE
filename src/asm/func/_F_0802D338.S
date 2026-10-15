@@ -83,13 +83,13 @@
     cmp	r1, r0
     bne	.L_skip_9
 .L_skip_8:
-    ldr	r0, =0x0946A90E
+    ldr	r0, =str_select_monster_on_the_field_to_send_to_t
     bl	AskQuestion
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x09467C66
+    ldr	r0, =str_select_monster_to_offer_as_a_tribute
     bl	AskQuestion
 .L_skip_10:
     ldr	r2, =EffectContext

@@ -1,7 +1,7 @@
 .file "_F_080A97F8.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldrb	r5, [r4, #2]
     lsl	r3, r5, #24
     lsr	r0, r3, #28
@@ -16,7 +16,7 @@
     ldrb	r1, [r4, #20]
     lsl	r0, r1, #26
     lsr	r0, r0, #26
-    ldr	r1, =0x09453C60
+    ldr	r1, =keyboard_en
     add	r0, r0, r1
     add	r2, r2, r0
     lsr	r1, r3, #28

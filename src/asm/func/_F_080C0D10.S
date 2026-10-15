@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r7, =0x02019DA8
+    ldr	r7, =UnkRam_02019DA8
     ldrh	r1, [r7, #4]
     lsl	r0, r1, #20
     lsr	r5, r0, #24
@@ -24,7 +24,7 @@
 .L_skip_4:
     b	.L_return
 .L_skip_3:
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     ldr	r2, =0x00001818
     add	r0, r4, r2
     movs	r1, #2
@@ -37,9 +37,9 @@
     bne	.L_skip_6
     b	.L_return
 .L_skip_6:
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     strh	r5, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1
@@ -49,7 +49,7 @@
     ldrb	r1, [r7, #0]
     orr	r0, r1
     strb	r0, [r7, #0]
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r3, =0x000070C0
     add	r0, r2, r3
     ldr	r1, [r0, #0]
@@ -63,7 +63,7 @@
     and	r0, r2
     orr	r0, r1
     strb	r0, [r7, #1]
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r3, r1
     ldr	r3, [r0, #0]
@@ -123,18 +123,18 @@
     strh	r0, [r7, #4]
     bl	F_080B06F4
     ldr	r1, =0x0000E19C
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     bl	FastClearMemory
-    ldr	r6, =0x0200A2A0
+    ldr	r6, =CardListScreen
     ldr	r1, =0x00001908
     add	r0, r6, #0
     bl	FastClearMemory
     bl	F_080BF8FC
     ldr	r3, =0x00001810
     add	r1, r6, r3
-    ldr	r0, =0x080C1305
+    ldr	r0, =F_080C10B0 + 0x255
     str	r0, [r1, #0]
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E189
     add	r2, r0, r1
     movs	r0, #121
@@ -146,7 +146,7 @@
     strb	r0, [r2, #0]
     ldrb	r0, [r7, #1]
     lsl	r2, r0, #28
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r3, =0x000070C0
     add	r1, r1, r3
     mov	r8, r1
@@ -158,7 +158,7 @@
     orr	r0, r2
     mov	r1, r8
     str	r0, [r1, #0]
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r3, =0x0000E188
     add	r4, r2, r3
     ldr	r1, [r4, #0]
@@ -225,7 +225,7 @@
     sub	r0, r0, r1
     lsl	r0, r0, #5
     add	r2, r2, r0
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r3, =0x000012E8
     add	r0, r1, r3
     add	r2, r2, r0

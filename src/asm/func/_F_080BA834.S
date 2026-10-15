@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     sub	sp, #4
     add	r7, r0, #0
-    ldr	r4, =0x02028250
+    ldr	r4, =UnkRam_02028250
     ldrb	r0, [r4, #6]
     mov	sl, r0
     ldrh	r1, [r4, #6]
@@ -29,8 +29,8 @@
     movs	r0, #18
     movs	r1, #8
     bl	F_080DEE70
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -109,13 +109,13 @@
     add	r8, r0
     b	.L_skip_15
 .L_skip_16:
-    ldr	r1, =0x02028250
+    ldr	r1, =UnkRam_02028250
     movs	r0, #1
     ldrb	r2, [r1, #4]
     orr	r0, r2
     strb	r0, [r1, #4]
 .L_skip_14:
-    ldr	r2, =0x02028250
+    ldr	r2, =UnkRam_02028250
     movs	r0, #128
     ldrb	r3, [r2, #3]
     orr	r0, r3
@@ -151,7 +151,7 @@
     add	r7, #1
     ldrb	r1, [r7, #0]
     add	r6, r1, r0
-    ldr	r2, =0x02028250
+    ldr	r2, =UnkRam_02028250
     mov	ip, r2
     ldrh	r4, [r2, #2]
     lsl	r2, r4, #19
@@ -189,7 +189,7 @@
 .L_skip_23:
     ldrb	r6, [r7, #0]
     sub	r6, #48
-    ldr	r0, =0x02028250
+    ldr	r0, =UnkRam_02028250
     mov	ip, r0
     ldrh	r2, [r0, #2]
     lsl	r0, r2, #19
@@ -242,7 +242,7 @@
     add	r7, #1
     ldrb	r2, [r7, #0]
     add	r6, r2, r0
-    ldr	r3, =0x02028250
+    ldr	r3, =UnkRam_02028250
     mov	ip, r3
     ldrh	r4, [r3, #2]
     lsl	r1, r4, #19
@@ -358,7 +358,7 @@
 .L_skip_28:
     str	r0, [sp, #0]
 .L_skip_27:
-    ldr	r1, =0x02028250
+    ldr	r1, =UnkRam_02028250
     movs	r0, #16
     neg	r0, r0
     ldrb	r2, [r1, #10]
@@ -484,7 +484,7 @@
     cmp	r0, #23
     bne	.L_skip_38
 .L_skip_33:
-    ldr	r2, =0x02028250
+    ldr	r2, =UnkRam_02028250
     movs	r0, #1
     ldrb	r1, [r2, #4]
     orr	r0, r1
@@ -543,7 +543,7 @@
     beq	.L_skip_40
     b	.L_loop
 .L_skip_40:
-    ldr	r2, =0x02028250
+    ldr	r2, =UnkRam_02028250
     str	r7, [r2, #12]
     mov	r3, sl
     lsl	r1, r3, #24

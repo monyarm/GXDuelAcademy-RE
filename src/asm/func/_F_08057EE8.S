@@ -17,7 +17,7 @@
     ldrb	r1, [r5, #8]
     and	r0, r1
     strb	r0, [r5, #8]
-    ldr	r4, =0x094685F0
+    ldr	r4, =str_select_5_s_7_as_a_target
     ldr	r0, =0x000027DE
     add	r2, r4, r0
     mov	r0, sp

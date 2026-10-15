@@ -9,7 +9,7 @@
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r4, =0x02028200
+    ldr	r4, =DuelSettings
     movs	r5, #0
     movs	r0, #4
     strb	r0, [r4, #1]
@@ -57,7 +57,7 @@
 .L_skip_3:
     add	r0, r2, #0
     bl	F_0809C854
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r2, #170
     lsl	r2, r2, #1
     add	r1, r1, r2

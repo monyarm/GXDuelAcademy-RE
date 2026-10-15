@@ -1,7 +1,7 @@
 .file "_F_080C8AB4.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x0202B000
+    ldr	r4, =TimedDuelScreen
     add	r0, r4, #0
     movs	r1, #56
     bl	FastClearMemory
@@ -19,7 +19,7 @@
     movs	r1, #5
     orr	r0, r1
     strb	r0, [r4, #10]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x00000226
     add	r1, r1, r2
     movs	r0, #128

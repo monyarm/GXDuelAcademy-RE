@@ -1,7 +1,7 @@
 .file "_F_080EEB54.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r5, =0x03000040
+    ldr	r5, =SysState
     ldr	r0, =0x000001F3
     add	r7, r5, r0
     ldrb	r2, [r7, #0]
@@ -38,7 +38,7 @@
     bl	F_080E25BC
     cmp	r0, #1
     bne	.L_skip_4
-    ldr	r0, =0x03002ED0
+    ldr	r0, =UnkRam_03002ED0
     ldrh	r1, [r0, #40]
     movs	r3, #136
     lsl	r3, r3, #2

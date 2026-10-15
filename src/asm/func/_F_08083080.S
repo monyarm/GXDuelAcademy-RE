@@ -123,7 +123,7 @@
     cmp	r3, r7
     bcc	.L_loop
 .L_skip:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #162
     lsl	r1, r1, #1
     add	r2, r0, r1
@@ -150,7 +150,7 @@
     cmp	r0, #0
     beq	.L_loop_2
 .L_skip_2:
-    ldr	r1, =0x05000002
+    ldr	r1, =PLTT + 0x2
     ldrh	r2, [r6, #0]
     sub	r2, #1
     ldr	r4, =0x001FFFFF

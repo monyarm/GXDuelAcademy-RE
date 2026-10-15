@@ -33,9 +33,9 @@
     strh	r0, [r5, #14]
     b .L_loop_test
 .L_poolA:
-    .word 0x097F3D24
+    .word font_desc_height
 .L_poolA_2:
-    .word 0x02006190
+    .word TextState
 .L_poolA_3:
     .word 0xFFFFFC00
 .L_loop_body:
@@ -110,7 +110,7 @@
     add	r9, r0
     b .L_wrap
 .L_poolB:
-    .word 0x02006190
+    .word TextState
 .L_digit:
     cmp	r6, #57	@ 0x39
     bgt .L_wrap
@@ -143,7 +143,7 @@
     b .L_ctl_common
     .hword 0x0000 @ pad to align pool
 .L_poolD:
-    .word 0x02006190
+    .word TextState
 .L_ctl_neg:
     movs	r0, #2
     ldr	r2, [pc, #56]
@@ -177,7 +177,7 @@
     b .L_104
     .hword 0x0000 @ pad to align pool
 .L_poolE:
-    .word 0x02006190
+    .word TextState
 .L_100:
     movs	r0, #2
     ldrb	r5, [r5, #8]
@@ -232,7 +232,7 @@
     add	r2, r4, r5
     b .L_130
 .L_poolF:
-    .word 0x02006190
+    .word TextState
 .L_128:
     add	r0, r4, r5
     movs	r1, #0
@@ -337,7 +337,7 @@
     b .L_168
     .hword 0x0000 @ pad to align pool
 .L_poolG:
-    .word 0x02006190
+    .word TextState
 .L_16c:
     cmp	r0, #64	@ 0x40
     bne .L_16e
@@ -451,7 +451,7 @@
     pop	{r1}
     bx	r1
 .L_poolI:
-    .word 0x02006190
+    .word TextState
 .L_poolI_2:
     .word 0x000003FF
 .L_poolI_3:

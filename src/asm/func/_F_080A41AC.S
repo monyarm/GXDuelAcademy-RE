@@ -1,19 +1,19 @@
 .file "_F_080A41AC.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldr	r6, [r0, #0]
-    ldr	r7, =0x06004040
+    ldr	r7, =VRAM + 0x4040
     movs	r2, #128
     lsl	r2, r2, #19
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FBFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r1, #3
     neg	r1, r1
     ldrb	r3, [r2, #8]
@@ -68,7 +68,7 @@
     ldrh	r0, [r0, #0]
     cmp	r5, r0
     bcc	.L_loop
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     ldr	r1, =exam_ui_tiles_table
     ldr	r1, [r1, #104]
     movs	r2, #1
@@ -112,7 +112,7 @@
     orr	r0, r3
     strh	r0, [r1, #12]
     ldr	r1, [r2, #0]
-    ldr	r0, =0x097D7178
+    ldr	r0, =L_08017D7100 + 0x78
     ldrh	r0, [r0, #8]
     strh	r0, [r1, #10]
     ldr	r1, [r2, #0]

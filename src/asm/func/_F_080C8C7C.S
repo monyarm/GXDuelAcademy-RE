@@ -1,7 +1,7 @@
 .file "_F_080C8C7C.S"
 .thumb
     push	{r4, lr}
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -10,7 +10,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r3, =0x0202B000
+    ldr	r3, =TimedDuelScreen
     ldrb	r2, [r3, #10]
     movs	r0, #15
     and	r0, r2
@@ -29,7 +29,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -38,7 +38,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r3, =0x0202B000
+    ldr	r3, =TimedDuelScreen
     ldrb	r2, [r3, #10]
     lsl	r1, r2, #28
     lsr	r0, r1, #28
@@ -55,7 +55,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_2:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -64,7 +64,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r0, =0x0202B000
+    ldr	r0, =TimedDuelScreen
     movs	r1, #32
     ldrb	r2, [r0, #11]
     orr	r1, r2
@@ -80,7 +80,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r4, =0x0202B000
+    ldr	r4, =TimedDuelScreen
     movs	r0, #61
     neg	r0, r0
     ldrb	r1, [r4, #12]
@@ -105,7 +105,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r2, =0x0202B000
+    ldr	r2, =TimedDuelScreen
     movs	r0, #61
     neg	r0, r0
     ldrb	r1, [r2, #12]

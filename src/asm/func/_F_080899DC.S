@@ -9,7 +9,7 @@
     add	r7, r0, #0
     movs	r0, #0
     str	r0, [sp, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r1, =0x0000020A
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -36,12 +36,12 @@
     mov	r9, r2
     movs	r0, #10
     add	r1, r7, #0
-    ldr	r3, =0x0946C23E
+    ldr	r3, =str_practical_exam_1_battle
     bl	F_080E03B8
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
-    ldr	r3, =0x0946C23E
+    ldr	r3, =str_practical_exam_1_battle
     bl	F_080E03B8
     add	r7, #24
     ldr	r3, =PlayerDuelData
@@ -60,7 +60,7 @@
     ble	.L_skip_2
     movs	r5, #200
 .L_skip_2:
-    ldr	r0, =0x0946C23E
+    ldr	r0, =str_practical_exam_1_battle
     ldr	r1, =0xFFFFFDA8
     add	r4, r0, r1
     movs	r0, #10
@@ -75,7 +75,7 @@
     bl	F_080E03B8
     add	r7, #12
     movs	r6, #206
-    ldr	r2, =0x093F6E14
+    ldr	r2, =text_2
     mov	sl, r2
     movs	r0, #206
     add	r1, r7, #0
@@ -84,7 +84,7 @@
     bl	F_080E03B8
     mov	r0, sl
     bl	StringLength
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     ldrb	r3, [r3, #8]
     lsl	r1, r3, #30
     lsr	r1, r1, #31
@@ -108,7 +108,7 @@
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    ldr	r3, =0x097D6F28
+    ldr	r3, =str_item_15
     bl	F_080E03B8
     sub	r6, #24
     add	r0, r6, #0
@@ -132,7 +132,7 @@
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    ldr	r3, =0x097D6F2C
+    ldr	r3, =str_item_14
     bl	F_080E03B8
     sub	r6, #24
     add	r0, r6, #0
@@ -161,7 +161,7 @@
     ble	.L_skip_3
     movs	r5, #100
 .L_skip_3:
-    ldr	r3, =0x0946C23E
+    ldr	r3, =str_practical_exam_1_battle
     ldr	r0, =0xFFFFFDEA
     add	r4, r3, r0
     movs	r0, #10
@@ -183,7 +183,7 @@
     bl	F_080E03B8
     mov	r0, sl
     bl	StringLength
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldrb	r2, [r2, #8]
     lsl	r1, r2, #30
     lsr	r1, r1, #31
@@ -207,7 +207,7 @@
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    ldr	r3, =0x097D6F28
+    ldr	r3, =str_item_15
     bl	F_080E03B8
     sub	r6, #24
     add	r0, r6, #0
@@ -231,7 +231,7 @@
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    ldr	r3, =0x097D6F2C
+    ldr	r3, =str_item_14
     bl	F_080E03B8
     sub	r6, #24
     add	r0, r6, #0
@@ -250,7 +250,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
-    ldr	r4, =0x097D6F30
+    ldr	r4, =str_item_13
     add	r0, r6, #0
     add	r1, r7, #0
     mov	r2, r9
@@ -261,7 +261,7 @@
     movs	r2, #8
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     ldrb	r4, [r4, #8]
     lsl	r0, r4, #30
     lsr	r0, r0, #31
@@ -290,7 +290,7 @@
 .L_case_2:
     ldr	r3, =0x00002007
     mov	sl, r3
-    ldr	r4, =0x0946C258
+    ldr	r4, =str_practical_exam_2_spells
     movs	r0, #10
     add	r1, r7, #0
     mov	r2, sl
@@ -331,7 +331,7 @@
     bl	F_080E03B8
     add	r7, #12
     movs	r6, #206
-    ldr	r4, =0x093F6E14
+    ldr	r4, =text_2
     movs	r0, #206
     add	r1, r7, #0
     movs	r2, #7
@@ -339,7 +339,7 @@
     bl	F_080E03B8
     add	r0, r4, #0
     bl	StringLength
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     ldrb	r3, [r3, #8]
     lsl	r1, r3, #30
     lsr	r1, r1, #31
@@ -360,7 +360,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
-    ldr	r3, =0x097D6F28
+    ldr	r3, =str_item_15
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
@@ -384,7 +384,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r1, r0
-    ldr	r3, =0x097D6F2C
+    ldr	r3, =str_item_14
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
@@ -405,7 +405,7 @@
 .L_case_3:
     ldr	r4, =0x00002007
     mov	sl, r4
-    ldr	r4, =0x0946C272
+    ldr	r4, =str_practical_exam_3_traps
     movs	r0, #10
     add	r1, r7, #0
     mov	r2, sl
@@ -446,7 +446,7 @@
     bl	F_080E03B8
     add	r7, #12
     movs	r6, #206
-    ldr	r4, =0x093F6E14
+    ldr	r4, =text_2
     movs	r0, #206
     add	r1, r7, #0
     movs	r2, #7
@@ -454,7 +454,7 @@
     bl	F_080E03B8
     add	r0, r4, #0
     bl	StringLength
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     ldrb	r3, [r3, #8]
     lsl	r1, r3, #30
     lsr	r1, r1, #31
@@ -475,7 +475,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
-    ldr	r3, =0x097D6F28
+    ldr	r3, =str_item_15
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
@@ -499,7 +499,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r1, r0
-    ldr	r3, =0x097D6F2C
+    ldr	r3, =str_item_14
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
@@ -520,7 +520,7 @@
 .L_case_4:
     ldr	r4, =0x00002007
     mov	sl, r4
-    ldr	r4, =0x0946C28C
+    ldr	r4, =str_practical_exam_4_damage
     movs	r0, #10
     add	r1, r7, #0
     mov	r2, sl
@@ -577,7 +577,7 @@
     bl	F_080E03B8
     add	r7, #12
     movs	r6, #206
-    ldr	r4, =0x093F6E14
+    ldr	r4, =text_2
     movs	r0, #206
     add	r1, r7, #0
     movs	r2, #7
@@ -586,7 +586,7 @@
     add	r0, r4, #0
     bl	StringLength
     ldr	r2, =font_desc_width
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     ldrb	r1, [r1, #8]
     lsl	r1, r1, #30
     lsr	r1, r1, #31
@@ -607,7 +607,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
-    ldr	r3, =0x097D6F28
+    ldr	r3, =str_item_15
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
@@ -631,7 +631,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r1, r0
-    ldr	r3, =0x097D6F2C
+    ldr	r3, =str_item_14
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
@@ -642,7 +642,7 @@
 .L_case_5:
     ldr	r4, =0x00002007
     mov	sl, r4
-    ldr	r4, =0x0946C2A6
+    ldr	r4, =str_practical_exam_5_fusion
     movs	r0, #10
     add	r1, r7, #0
     mov	r2, sl
@@ -681,7 +681,7 @@
     bl	F_080E03B8
     add	r7, #12
     movs	r6, #206
-    ldr	r4, =0x093F6E14
+    ldr	r4, =text_2
     movs	r0, #206
     add	r1, r7, #0
     movs	r2, #7
@@ -689,7 +689,7 @@
     bl	F_080E03B8
     add	r0, r4, #0
     bl	StringLength
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     ldrb	r3, [r3, #8]
     lsl	r1, r3, #30
     lsr	r1, r1, #31
@@ -710,7 +710,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
-    ldr	r3, =0x097D6F28
+    ldr	r3, =str_item_15
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
@@ -734,7 +734,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r1, r0
-    ldr	r3, =0x097D6F2C
+    ldr	r3, =str_item_14
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
@@ -757,7 +757,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
-    ldr	r4, =0x097D6F30
+    ldr	r4, =str_item_13
     add	r0, r6, #0
     add	r1, r7, #0
     mov	r2, sl
@@ -768,7 +768,7 @@
     movs	r2, #8
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     ldrb	r1, [r1, #8]
     lsl	r0, r1, #30
     lsr	r0, r0, #31
@@ -797,7 +797,7 @@
 .L_case_6:
     ldr	r4, =0x00002007
     mov	sl, r4
-    ldr	r4, =0x0946C2C0
+    ldr	r4, =str_practical_exam_6_ritual
     movs	r0, #10
     add	r1, r7, #0
     mov	r2, sl
@@ -843,7 +843,7 @@
     bl	F_080E03B8
     add	r7, #12
     movs	r6, #206
-    ldr	r4, =0x093F6E14
+    ldr	r4, =text_2
     movs	r0, #206
     add	r1, r7, #0
     movs	r2, #7
@@ -851,7 +851,7 @@
     bl	F_080E03B8
     add	r0, r4, #0
     bl	StringLength
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     ldrb	r4, [r4, #8]
     lsl	r1, r4, #30
     lsr	r1, r1, #31
@@ -872,7 +872,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
-    ldr	r3, =0x097D6F28
+    ldr	r3, =str_item_15
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
@@ -896,7 +896,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r1, r0
-    ldr	r3, =0x097D6F2C
+    ldr	r3, =str_item_14
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
@@ -916,7 +916,7 @@
 .L_case_7:
     ldr	r1, =0x00002007
     mov	sl, r1
-    ldr	r4, =0x0946C2DA
+    ldr	r4, =str_practical_exam_7_special_summon
     movs	r0, #10
     add	r1, r7, #0
     mov	r2, sl
@@ -957,7 +957,7 @@
     bl	F_080E03B8
     add	r7, #12
     movs	r6, #206
-    ldr	r4, =0x093F6E14
+    ldr	r4, =text_2
     movs	r0, #206
     add	r1, r7, #0
     movs	r2, #7
@@ -965,7 +965,7 @@
     bl	F_080E03B8
     add	r0, r4, #0
     bl	StringLength
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     ldrb	r4, [r4, #8]
     lsl	r1, r4, #30
     lsr	r1, r1, #31
@@ -986,7 +986,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
-    ldr	r3, =0x097D6F28
+    ldr	r3, =str_item_15
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
@@ -1010,7 +1010,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r1, r0
-    ldr	r3, =0x097D6F2C
+    ldr	r3, =str_item_14
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
@@ -1033,7 +1033,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r6, r6, r0
-    ldr	r4, =0x097D6F30
+    ldr	r4, =str_item_13
     add	r0, r6, #0
     add	r1, r7, #0
     mov	r2, sl
@@ -1044,7 +1044,7 @@
     movs	r2, #8
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     ldrb	r3, [r3, #8]
     lsl	r0, r3, #30
     lsr	r0, r0, #31

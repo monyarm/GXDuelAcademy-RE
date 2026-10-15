@@ -8,9 +8,9 @@
     movs	r0, #0
     mov	r8, r0
     movs	r5, #0
-    ldr	r1, =0x02019D3C
+    ldr	r1, =CardListData + 0xE18C
     mov	sl, r1
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     mov	r9, r0
     ldr	r0, =ui_deck_sort_icons
     movs	r1, #192

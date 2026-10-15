@@ -8,7 +8,7 @@
     sub	sp, #28
     movs	r0, #0
     mov	sl, r0
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     ldr	r2, =0x00000D64
     add	r0, r1, r2
     b	.L_skip
@@ -451,7 +451,7 @@
 .L_skip_6:
     ldr	r2, [sp, #20]
     mov	sl, r2
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     ldr	r3, =0x00000D64
     add	r0, r1, r3
 .L_skip:
@@ -1370,7 +1370,7 @@
 .L_skip_39:
     movs	r2, #1
     add	sl, r2
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     ldr	r3, =0x00000D64
     add	r0, r1, r3
     mov	r9, r1
@@ -1457,7 +1457,7 @@
     beq	.L_skip_76
     movs	r7, #0
     mov	sl, r7
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     ldr	r2, =0x00000D64
     add	r1, r0, r2
     mov	r9, r0

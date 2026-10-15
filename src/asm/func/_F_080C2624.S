@@ -1,13 +1,13 @@
 .file "_F_080C2624.S"
 .thumb
     push	{lr}
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     ldrh	r1, [r2, #18]
     movs	r0, #224
     lsl	r0, r0, #1
     cmp	r1, r0
     bls	.L_skip
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     ldr	r3, =0x00008686
     add	r0, r3, #0
     strh	r0, [r1, #0]

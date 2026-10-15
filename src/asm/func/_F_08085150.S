@@ -1,7 +1,7 @@
 .file "_F_08085150.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r6, =0x02028160
+    ldr	r6, =DuelFieldState
     ldr	r3, [r6, #0]
     lsl	r2, r3, #15
     lsr	r0, r2, #24
@@ -18,7 +18,7 @@
     beq	.L_skip_5
     b	.L_skip_4
 .L_skip_3:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -44,7 +44,7 @@
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r4, =0x0946C74A
+    ldr	r4, =str_check_game_link_cable_connection
     add	r0, r4, #0
     bl	F_080DE72C
     add	r5, r0, #0
@@ -63,14 +63,14 @@
     movs	r2, #7
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r0, =0x06004940
+    ldr	r0, =VRAM + 0x4940
     movs	r1, #0
     bl	F_080E0A84
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0

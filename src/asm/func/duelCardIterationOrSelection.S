@@ -7,7 +7,7 @@ DuelCardIterationOrSelection:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #4
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r1, =0x000018EE
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
@@ -77,7 +77,7 @@ DuelCardIterationOrSelection:
     add	r1, r4, #0
     mul	r1, r0
     lsl	r0, r7, #2
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     add	r0, r0, r3
     add	r4, r1, r0
     ldrb	r1, [r6, #0]
@@ -106,7 +106,7 @@ DuelCardIterationOrSelection:
     beq	.L_skip_3
     add	r0, r4, #0
     bl	F_080AF904
-    ldr	r1, =0x02019D38
+    ldr	r1, =CardListData + 0xE188
     ldr	r0, [r1, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #28

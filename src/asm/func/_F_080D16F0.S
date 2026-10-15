@@ -1,10 +1,10 @@
 .file "_F_080D16F0.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     ldr	r1, =0x00001814
     bl	FastClearMemory
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r2, r0, #0
     add	r2, #118
     ldrh	r1, [r2, #0]
@@ -42,7 +42,7 @@
     strb	r0, [r2, #0]
     bl	F_080D4558
     movs	r4, #0
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r5, r0, #6
 .L_loop:
     ldrh	r1, [r5, #0]

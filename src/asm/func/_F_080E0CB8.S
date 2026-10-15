@@ -9,7 +9,7 @@
     lsl	r1, r1, #16
     lsr	r4, r1, #16
     movs	r3, #0
-    ldr	r7, =0x02006190
+    ldr	r7, =TextState
     ldrh	r0, [r7, #8]
     lsl	r1, r0, #22
     lsr	r1, r1, #24

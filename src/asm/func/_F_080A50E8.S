@@ -1,12 +1,12 @@
 .file "_F_080A50E8.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldr	r5, [r0, #0]
-    ldr	r6, =0x06004040
+    ldr	r6, =VRAM + 0x4040
     movs	r2, #128
     lsl	r2, r2, #19
     ldrh	r1, [r2, #0]
@@ -47,7 +47,7 @@
     cmp	r4, r0
     bcc	.L_loop
 .L_skip:
-    ldr	r6, =0x06005300
+    ldr	r6, =VRAM + 0x5300
     ldr	r5, =exam_ui_tiles_table
     ldr	r1, [r5, #96]
     movs	r4, #192

@@ -12,7 +12,7 @@
     lsr	r2, r2, #16
     str	r2, [sp, #0]
     ldr	r4, =font_desc_height
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     ldrb	r6, [r3, #8]
     lsl	r2, r6, #30
     lsr	r2, r2, #31
@@ -163,7 +163,7 @@
     add	r1, r0, #0
     add	r1, #10
 .L_skip_21:
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     ldrh	r2, [r4, #10]
     lsl	r0, r2, #20
     lsr	r0, r0, #22
@@ -256,12 +256,12 @@
     cmp	r3, #128
     bls	.L_skip_34
     movs	r1, #2
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldrb	r2, [r2, #8]
     and	r1, r2
     add	r1, #10
     add	r1, r7, r1
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     ldrh	r4, [r4, #10]
     lsl	r0, r4, #20
     lsr	r0, r0, #22
@@ -275,7 +275,7 @@
     movs	r6, #1
     mov	r9, r6
 .L_skip_34:
-    ldr	r7, =0x02006190
+    ldr	r7, =TextState
     mov	r0, r9
     cmp	r0, #0
     beq	.L_skip_35
@@ -345,13 +345,13 @@
     ldr	r0, [sp, #0]
     cmp	r0, #0
     beq	.L_skip_40
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     ldrh	r4, [r1, #14]
     lsl	r3, r4, #22
     ldrb	r2, [r1, #11]
     lsr	r0, r2, #4
     movs	r1, #63
-    ldr	r6, =0x02006190
+    ldr	r6, =TextState
     ldrb	r6, [r6, #12]
     and	r1, r6
     lsl	r1, r1, #4

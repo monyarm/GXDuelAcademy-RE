@@ -18,7 +18,7 @@ SoundLoadWaveData:
     add	r0, r0, r2
     lsl	r0, r0, #4
     add	r3, r3, r0
-    ldr	r1, =0x04000090
+    ldr	r1, =REG_WAVE_RAM
     ldr	r0, [r3, #0]
     str	r0, [r1, #0]
     add	r1, #4
@@ -34,7 +34,7 @@ SoundLoadWaveData:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =0x04000090
+    ldr	r0, =REG_WAVE_RAM
     str	r2, [r0, #0]
     add	r0, #4
     str	r2, [r0, #0]
@@ -59,7 +59,7 @@ SoundLoadWaveData:
     add	r0, r4, #0
     eor	r0, r1
     strh	r0, [r3, #0]
-    ldr	r1, =0x04000070
+    ldr	r1, =REG_SOUND3CNT_L
     movs	r0, #128
     orr	r2, r0
     strh	r2, [r1, #0]

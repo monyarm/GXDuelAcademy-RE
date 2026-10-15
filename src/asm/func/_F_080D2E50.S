@@ -6,7 +6,7 @@
     movs	r0, #0
     mov	r8, r0
     movs	r7, #0
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -15,7 +15,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =0x0203B630
+    ldr	r2, =UnkRam_0203B630
     ldr	r3, =0x000017A4
     add	r1, r2, r3
     movs	r0, #1
@@ -29,7 +29,7 @@
     add	r0, r5, r1
     ldrb	r1, [r0, #0]
     movs	r4, #0
-    ldr	r6, =0x0203B546
+    ldr	r6, =UnkRam_0203B546
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -90,7 +90,7 @@
     strh	r4, [r0, #0]
     movs	r7, #1
 .L_skip:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -99,7 +99,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r2, =0x0203B630
+    ldr	r2, =UnkRam_0203B630
     ldr	r3, =0x000017A4
     add	r1, r2, r3
     movs	r0, #1
@@ -113,7 +113,7 @@
     add	r0, r5, r1
     ldrb	r1, [r0, #0]
     movs	r4, #0
-    ldr	r6, =0x0203B546
+    ldr	r6, =UnkRam_0203B546
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -183,7 +183,7 @@
     bl	F_080E2B1C
     bl	F_080D2A2C
     bl	F_080B84CC
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x00001804
     add	r1, r1, r0
     movs	r0, #32
@@ -197,13 +197,13 @@
 .L_skip_9:
     bl	F_080B3150
 .L_skip_10:
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     movs	r1, #189
     lsl	r1, r1, #5
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     bl	F_080D4CC8
-    ldr	r5, =0x0200BBB0
+    ldr	r5, =CardListData
     ldr	r2, =0x000070C0
     add	r0, r5, r2
     ldr	r0, [r0, #0]
@@ -224,7 +224,7 @@
     b	.L_return
     .ltorg
 .L_skip_11:
-    ldr	r6, =0x0200A2A0
+    ldr	r6, =CardListScreen
     ldr	r0, =0x0000E188
     add	r5, r5, r0
     ldr	r0, [r5, #0]
@@ -295,7 +295,7 @@
     bl	F_080D50C4
     mov	r0, r8
     bl	F_080B8B58
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     ldr	r1, =0x000017A4
     add	r0, r0, r1
     ldr	r1, [r0, #0]

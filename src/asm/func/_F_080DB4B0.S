@@ -20,7 +20,7 @@
     add	r4, #1
     cmp	r4, #7
     ble	.L_loop
-    ldr	r0, =0x02019ECC
+    ldr	r0, =UnkRam_02019ECC
     bl	F_080E4784
     pop	{r4, r5, r6}
     pop	{r0}

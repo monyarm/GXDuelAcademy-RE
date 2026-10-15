@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     sub	sp, #28
     mov	r9, r0
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     add	r0, r1, #0
     add	r0, #40
     ldrb	r0, [r0, #0]
@@ -112,7 +112,7 @@
     orr	r0, r1
     cmp	r6, r0
     blt	.L_loop
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -123,7 +123,7 @@
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
     movs	r0, #63
-    ldr	r4, =0x02024D74
+    ldr	r4, =UnkRam_02024D74
     ldrb	r4, [r4, #0]
     and	r0, r4
     lsl	r0, r0, #1
@@ -175,11 +175,11 @@
     orr	r0, r1
     cmp	r6, r0
     blt	.L_loop_2
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     b	.L_skip_6
     .ltorg
 .L_skip_4:
-    ldr	r7, =0x02028160
+    ldr	r7, =DuelFieldState
     add	r5, r7, #0
     add	r5, #40
     ldrb	r4, [r5, #0]
@@ -274,7 +274,7 @@
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_21
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     strb	r1, [r0, #6]
 .L_skip_21:
     ldr	r4, [sp, #24]
@@ -282,7 +282,7 @@
     bne	.L_skip_22
     b	.L_skip_23
 .L_skip_22:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r1, r0, #0
     add	r1, #41
     ldrb	r1, [r1, #0]
@@ -315,13 +315,13 @@
 .L_skip_12:
     movs	r4, #1
     str	r4, [sp, #24]
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     b	.L_skip_19
     .ltorg
 .L_skip_9:
     movs	r5, #1
     str	r5, [sp, #24]
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     b	.L_skip_19
     .ltorg
 .L_skip_24:
@@ -350,7 +350,7 @@
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_23
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #3
     neg	r0, r0
     ldrb	r5, [r1, #0]
@@ -383,7 +383,7 @@
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_23
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #3
     neg	r0, r0
     ldrb	r5, [r1, #0]
@@ -400,7 +400,7 @@
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_23
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #3
     neg	r0, r0
     ldrb	r2, [r1, #0]

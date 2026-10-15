@@ -76,7 +76,7 @@
     blt	.L_skip_6
     b	.L_skip_7
 .L_skip_6:
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     mov	sl, r3
 .L_loop:
     movs	r1, #1
@@ -107,7 +107,7 @@
     ldrb	r0, [r0, #0]
     cmp	r7, r0
     bne	.L_skip_9
-    ldr	r3, =0x02028189
+    ldr	r3, =DuelFieldState + 0x29
     ldrb	r0, [r3, #0]
     cmp	r0, #0
     bne	.L_skip_9
@@ -238,7 +238,7 @@
     ldr	r1, [sp, #8]
     cmp	r1, r9
     bne	.L_skip_19
-    ldr	r3, =0x03000040
+    ldr	r3, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r0, r3, r2

@@ -43,7 +43,7 @@
     bne	.L_skip_4
     b	.L_skip_2
 .L_skip_4:
-    ldr	r0, =0x09468AA2
+    ldr	r0, =str_select_monster_card_in_your_hand
     bl	AskQuestion
 .L_loop:
     movs	r0, #127
@@ -58,7 +58,7 @@
     bl	F_080E6D88
     b	.L_loop
 .L_case_7:
-    ldr	r0, =0x09468AC4
+    ldr	r0, =str_select_1_spell_trap_card_in_your_hand
     bl	AskQuestion
 .L_loop_2:
     movs	r0, #125
@@ -73,7 +73,7 @@
     bl	F_080E6D88
     b	.L_loop_2
 .L_case_5:
-    ldr	r0, =0x09468AEC
+    ldr	r0, =str_select_another_spell_trap_card_in_your_h
     bl	AskQuestion
 .L_loop_3:
     movs	r0, #123
@@ -90,7 +90,7 @@
 .L_case_3:
     add	r7, r5, #0
     add	r7, #9
-    ldr	r6, =0x020204C8
+    ldr	r6, =UnkRam_020204C8
 .L_loop_4:
     bl	F_080E5740
     movs	r1, #3
@@ -153,7 +153,7 @@
     .ltorg
 .L_case_2:
     movs	r4, #0
-    ldr	r6, =0x020204C8
+    ldr	r6, =UnkRam_020204C8
 .L_loop_5:
     ldrb	r0, [r6, #0]
     cmp	r4, r0

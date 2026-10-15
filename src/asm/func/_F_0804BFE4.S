@@ -158,7 +158,7 @@
     b	.L_skip_5
 .L_skip_11:
     add	r4, sp, #256
-    ldr	r1, =0x094687F8
+    ldr	r1, =str_will_you_pay_6_d_7_lp_to_special_summon
     movs	r2, #250
     lsl	r2, r2, #1
     add	r0, r4, #0
@@ -200,7 +200,7 @@
     b	.L_skip_13
     .ltorg
 .L_case_4:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -218,7 +218,7 @@
     b	.L_skip_15
     .ltorg
 .L_case_3:
-    ldr	r0, =0x094680D0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_3
     bl	AskQuestion
     movs	r0, #125
     b	.L_skip_15
@@ -263,7 +263,7 @@
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -287,7 +287,7 @@
     cmp	r0, #0
     beq	.L_skip_5
     add	r4, sp, #768
-    ldr	r1, =0x0946882A
+    ldr	r1, =str_will_you_pay_6_d_7_lp_to_increase_the_at
     movs	r2, #250
     lsl	r2, r2, #1
     add	r0, r4, #0
@@ -329,7 +329,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_16:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

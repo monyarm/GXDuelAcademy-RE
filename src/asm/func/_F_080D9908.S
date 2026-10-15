@@ -1,6 +1,6 @@
 .file "_F_080D9908.S"
 .thumb
-    ldr	r1, =0x06001B00
+    ldr	r1, =VRAM + 0x1B00
     movs	r2, #186
     movs	r0, #255
 .L_loop:

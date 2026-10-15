@@ -4,12 +4,12 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip
-    ldr	r5, =0x0200AAA0
+    ldr	r5, =CardListScreen + 0x800
     add	r0, r5, #0
     movs	r1, #128
     bl	FastClearMemory
     movs	r6, #32
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -18,7 +18,7 @@
     movs	r1, #2
     bl	F_080DEE70
     ldr	r2, =0x0000200A
-    ldr	r4, =0x0946D72A
+    ldr	r4, =str_current_forbidden_limited_card_list
     movs	r0, #10
     movs	r1, #3
     add	r3, r4, #0
@@ -29,7 +29,7 @@
     add	r3, r4, #0
     bl	F_080E03B8
 .L_loop_3:
-    ldr	r0, =0x060080C0
+    ldr	r0, =VRAM + 0x80C0
     movs	r1, #0
     bl	F_080E0A84
     add	r4, r5, #0
@@ -57,7 +57,7 @@
     cmp	r0, #0
     bne	.L_loop_2
 .L_skip:
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x000070C0
     add	r0, r0, r1
     ldr	r0, [r0, #0]
@@ -77,19 +77,19 @@
     beq	.L_skip_6
     b	.L_return
 .L_skip_4:
-    ldr	r4, =0x0946D0C2
+    ldr	r4, =str_forbidden_cards
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r4, =0x0946D0D2
+    ldr	r4, =str_limited_cards
     b	.L_skip_7
     .ltorg
 .L_skip_6:
-    ldr	r4, =0x0946D0E0
+    ldr	r4, =str_semi_limited_cards
 .L_skip_7:
     movs	r6, #16
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -107,11 +107,11 @@
     movs	r2, #11
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r0, =0x0600D3C0
+    ldr	r0, =VRAM + 0xD3C0
 .L_skip_5:
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r4, =0x0200AB20
+    ldr	r4, =CardListScreen + 0x880
     add	r0, r4, #0
     movs	r1, #128
     bl	FastClearMemory

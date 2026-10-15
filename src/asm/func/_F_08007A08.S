@@ -372,7 +372,7 @@
 .L_case_17:
     .hword 0x480E
     bl	AnnounceMove
-    ldr	r2, =0x02020C20
+    ldr	r2, =UnkRam_02020C20
     movs	r0, #1
     ldrb	r1, [r2, #0]
     orr	r0, r1
@@ -409,7 +409,7 @@
     bl	ReplaceMonsterOrSpellInTemplate
     movs	r0, #128
     lsl	r0, r0, #1
-    ldr	r3, =0x0201A33B
+    ldr	r3, =DuelState + 0x43B
     lsl	r2, r3, #16
     lsr	r2, r2, #16
     lsr	r3, r3, #16
@@ -424,7 +424,7 @@
     b	.L_skip_5
     .ltorg
 .L_case_19:
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     ldr	r1, [r0, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24

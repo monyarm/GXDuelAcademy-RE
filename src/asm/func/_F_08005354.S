@@ -1,7 +1,7 @@
 .file "_F_08005354.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r1, =0x0000022A
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -39,15 +39,15 @@
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r6, =0x03000040
+    ldr	r6, =SysState
     movs	r3, #242
     lsl	r3, r3, #1
     add	r0, r6, r3
     movs	r5, #0
     str	r5, [r0, #0]
-    ldr	r4, =0x04000208
+    ldr	r4, =REG_IME
     strh	r5, [r4, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r3, [r2, #0]
     ldr	r1, =0x0000FFFD
     add	r0, r1, #0
@@ -59,7 +59,7 @@
     ldrh	r0, [r2, #0]
     and	r1, r0
     strh	r1, [r2, #0]
-    ldr	r0, =0x03000000
+    ldr	r0, =IrqHandlerTable
     str	r5, [r0, #4]
     strh	r3, [r4, #0]
     bl	BgResetOffsets
@@ -85,7 +85,7 @@
     cmp	r0, #0
     beq	.L_skip_4
     bl	F_08029430
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r1, =0x0000022A
     add	r2, r2, r1
     b	.L_skip_5
@@ -95,7 +95,7 @@
     cmp	r0, #0
     beq	.L_skip_4
     bl	F_08029430
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r3, =0x0000022A
     add	r2, r2, r3
     b	.L_skip_5
@@ -105,7 +105,7 @@
     cmp	r0, #0
     beq	.L_skip_4
     bl	F_08029430
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     b	.L_skip_6
     .ltorg
 .L_case_5:
@@ -114,7 +114,7 @@
     beq	.L_skip_4
     bl	F_08029430
     bl	F_080E6DF4
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r3, =0x00000202
     add	r1, r2, r3
     movs	r0, #2

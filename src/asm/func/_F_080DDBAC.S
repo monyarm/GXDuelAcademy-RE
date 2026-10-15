@@ -8,10 +8,10 @@
     sub	sp, #4
     mov	r9, r0
     mov	sl, r1
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     movs	r0, #0
     strh	r0, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FF3F
     and	r0, r1
@@ -20,8 +20,8 @@
     strh	r0, [r3, #0]
     movs	r0, #0
     str	r0, [sp, #0]
-    ldr	r4, =0x03000270
-    ldr	r2, =0x05000116
+    ldr	r4, =UnkRam_03000270
+    ldr	r2, =PLTT + 0x116
     mov	r0, sp
     add	r1, r4, #0
     bl	F_080F21FC
@@ -77,12 +77,12 @@
     add	r0, r5, r2
     movs	r3, #0
     strh	r3, [r0, #0]
-    ldr	r4, =0x04000134
+    ldr	r4, =REG_RCNT
     movs	r6, #192
     lsl	r6, r6, #8
     add	r0, r6, #0
     strh	r0, [r4, #0]
-    ldr	r2, =0x04000128
+    ldr	r2, =REG_SIOCNT
     movs	r1, #128
     lsl	r1, r1, #5
     add	r0, r1, #0
@@ -114,7 +114,7 @@
     str	r1, [r5, #4]
     add	r4, #212
     strh	r3, [r4, #0]
-    ldr	r3, =0x04000200
+    ldr	r3, =REG_IE
     ldrh	r0, [r3, #0]
     movs	r1, #128
     orr	r0, r1

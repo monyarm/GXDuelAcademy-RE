@@ -1,7 +1,7 @@
 .file "_F_080260CC.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r2, =0x02020630
+    ldr	r2, =UnkRam_02020630
     movs	r1, #212
     lsl	r1, r1, #2
     add	r0, r2, r1
@@ -11,7 +11,7 @@
     bge	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -30,7 +30,7 @@
     beq	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
-    ldr	r0, =0x02019EE0
+    ldr	r0, =UnkRam_02019EE0
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23
     lsr	r0, r0, #24
@@ -72,7 +72,7 @@
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -81,7 +81,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     ldr	r1, =0x0000034F
     add	r4, r0, r1
     ldrb	r1, [r4, #0]
@@ -89,7 +89,7 @@
     cmp	r0, #0
     blt	.L_skip_9
     bl	F_0801C80C
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0x0000FFFD
     ldrh	r2, [r1, #4]
     and	r0, r2
@@ -120,7 +120,7 @@
     b	.L_skip_11
 .L_skip_8:
     bl	F_0801C80C
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldr	r1, =0x0000FFFD
     ldrh	r2, [r0, #4]
     and	r1, r2
@@ -142,7 +142,7 @@
     cmp	r0, #0
     bge	.L_skip_2
     bl	F_0801C80C
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0x0000FFFD
     ldrh	r2, [r1, #4]
     and	r0, r2

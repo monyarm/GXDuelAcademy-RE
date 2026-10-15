@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     lsl	r0, r0, #16
     lsr	r6, r0, #16
-    ldr	r3, =0x06001BC6
+    ldr	r3, =VRAM + 0x1BC6
     movs	r0, #133
     lsl	r0, r0, #2
     movs	r1, #0

@@ -27,7 +27,7 @@
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     add	r1, #80
     add	r0, r0, r1
     mov	r2, ip
@@ -84,7 +84,7 @@
     beq	.L_skip_7
     b	.L_skip_4
 .L_skip_7:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     movs	r1, #1
@@ -94,7 +94,7 @@
     .ltorg
 .L_skip_9:
     mov	sl, sp
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -131,7 +131,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    ldr	r4, =0x08F2A68C
+    ldr	r4, =card_name_offsets - 0x4
     ldr	r3, =PlayerDuelData
     lsl	r2, r2, #23
     lsr	r1, r2, #24
@@ -158,7 +158,7 @@
 .L_skip_11:
     add	r2, r1, r0
     mov	r0, sl
-    ldr	r1, =0x09469472
+    ldr	r1, =str_will_you_remove_this_card_5_s_7_and_your
     bl	ReplaceStringInTemplate2
     ldrh	r1, [r5, #0]
     lsl	r0, r1, #23
@@ -168,7 +168,7 @@
     bne	.L_skip_12
     add	r6, sp, #256
     mov	r7, sp
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -205,7 +205,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r4, =0x08F2A68C
+    ldr	r4, =card_name_offsets - 0x4
     ldr	r3, =PlayerDuelData
     ldrh	r2, [r5, #6]
     movs	r0, #127
@@ -237,7 +237,7 @@
 .L_skip_12:
     add	r6, sp, #256
     mov	r7, sp
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -273,7 +273,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
-    ldr	r4, =0x08F2A68C
+    ldr	r4, =card_name_offsets - 0x4
     ldr	r3, =PlayerDuelData
     ldrh	r2, [r5, #4]
     movs	r0, #127
@@ -307,7 +307,7 @@
     b	.L_skip_6
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     ldrh	r0, [r0, #0]

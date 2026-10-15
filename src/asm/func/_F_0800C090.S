@@ -5,7 +5,7 @@
     push	{r7}
     sub	sp, #32
     bl	F_0809B9AC
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, =0x00000437
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -36,7 +36,7 @@
     .word .L_case_60
     .word .L_case_68
 .L_case:
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r3, [r0, #0]
     add	r6, r0, #0
     cmp	r3, #4
@@ -56,7 +56,7 @@
     .word .L_case_5
     .word .L_case_6
 .L_case_2:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r4, r0, r2
@@ -86,7 +86,7 @@
     bne	.L_skip_4
     bl	F_0800D766
 .L_skip_4:
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     movs	r1, #1
     ldrh	r0, [r0, #2]
     and	r1, r0
@@ -98,7 +98,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     movs	r3, #135
     lsl	r3, r3, #3
     add	r0, r0, r3
@@ -110,7 +110,7 @@
     b	.L_skip_7
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     movs	r6, #135
     lsl	r6, r6, #3
     add	r0, r0, r6
@@ -125,7 +125,7 @@
 .L_skip_8:
     movs	r0, #1
     bl	F_0809BB44
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
@@ -143,11 +143,11 @@
     bne	.L_skip_9
     bl	F_0800D766
 .L_skip_9:
-    ldr	r4, =0x02028200
+    ldr	r4, =DuelSettings
     movs	r0, #1
     ldrb	r3, [r4, #2]
     and	r0, r3
-    ldr	r1, =0x0946C7D0
+    ldr	r1, =str_you_go_first
     cmp	r0, #0
     beq	.L_skip_10
     add	r1, #14
@@ -175,7 +175,7 @@
 .L_skip_11:
     movs	r0, #0
     bl	F_0809BB44
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
@@ -227,7 +227,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_7:
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r3, [r0, #0]
     add	r6, r0, #0
     cmp	r3, #4
@@ -247,7 +247,7 @@
     .word .L_case_11
     .word .L_case_12
 .L_case_8:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r4, r0, r1
@@ -278,7 +278,7 @@
     bl	F_0800D766
 .L_skip_16:
     bl	F_080E5740
-    ldr	r3, =0x02028200
+    ldr	r3, =DuelSettings
     movs	r1, #1
     and	r0, r1
     lsl	r0, r0, #1
@@ -305,7 +305,7 @@
     and	r2, r0
 .L_skip_18:
     strb	r2, [r3, #2]
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
@@ -387,7 +387,7 @@
     beq	.L_skip_23
     b	.L_skip_24
 .L_skip_22:
-    ldr	r0, =0x0946C6CE
+    ldr	r0, =str_opponent_is_processing
     add	r1, r0, #0
     sub	r1, #40
     add	r2, r0, #0
@@ -396,18 +396,18 @@
     b	.L_skip_24
     .ltorg
 .L_skip_23:
-    ldr	r0, =0x0946C688
+    ldr	r0, =str_select_to_go_first_or_second
     add	r1, r0, #0
     add	r1, #30
     add	r2, r0, #0
     add	r2, #40
     bl	F_0809BBD4
 .L_skip_24:
-    ldr	r0, =0x020281AC
+    ldr	r0, =DuelFieldState + 0x4C
     movs	r1, #5
     movs	r2, #1
     bl	F_080E46C0
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
@@ -431,7 +431,7 @@
     beq	.L_skip_27
     b	.L_skip_29
 .L_skip_26:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r4, =0x00000437
     add	r0, r0, r4
     movs	r1, #15
@@ -441,7 +441,7 @@
     b	.L_skip_28
     .ltorg
 .L_skip_27:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r3, =0x00000437
     add	r0, r0, r3
     movs	r1, #15
@@ -458,7 +458,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_13:
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r3, [r0, #0]
     add	r6, r0, #0
     cmp	r3, #4
@@ -523,7 +523,7 @@
     b	.L_skip_36
     .ltorg
 .L_skip_33:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     movs	r4, #135
     lsl	r4, r4, #3
     add	r0, r0, r4
@@ -535,7 +535,7 @@
     b	.L_skip_35
     .ltorg
 .L_skip_34:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     movs	r1, #135
     lsl	r1, r1, #3
     add	r0, r0, r1
@@ -550,7 +550,7 @@
 .L_skip_36:
     movs	r0, #1
     bl	F_0809BB44
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     movs	r1, #0
     strb	r1, [r0, #1]
     ldrb	r1, [r0, #0]
@@ -570,11 +570,11 @@
     bne	.L_skip_37
     bl	F_0800D766
 .L_skip_37:
-    ldr	r4, =0x02028200
+    ldr	r4, =DuelSettings
     movs	r0, #1
     ldrb	r3, [r4, #2]
     and	r0, r3
-    ldr	r1, =0x0946C7DE
+    ldr	r1, =str_you_go_second
     cmp	r0, #0
     beq	.L_skip_38
     sub	r1, #14
@@ -602,7 +602,7 @@
 .L_skip_39:
     movs	r0, #0
     bl	F_0809BB44
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
@@ -654,7 +654,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_19:
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r3, [r0, #0]
     add	r6, r0, #0
     cmp	r3, #4
@@ -674,7 +674,7 @@
     .word .L_case_23
     .word .L_case_24
 .L_case_20:
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     ldr	r4, =0x0000042C
     add	r1, r1, r4
     movs	r0, #4
@@ -682,7 +682,7 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_46
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -756,7 +756,7 @@
     beq	.L_skip_47
     add	r0, r4, #0
     bl	F_08026DC0
-    ldr	r3, =0x02028200
+    ldr	r3, =DuelSettings
     movs	r2, #1
     and	r0, r2
     movs	r1, #2
@@ -829,7 +829,7 @@
     bgt	.L_skip_49
     bl	F_0800D766
 .L_skip_49:
-    ldr	r4, =0x0946D320
+    ldr	r4, =str_6_d_7_minutes
     mov	r0, sp
     add	r1, r4, #0
     movs	r2, #10
@@ -839,7 +839,7 @@
     add	r1, r4, #0
     movs	r2, #30
     bl	ReplaceIntegerInTemplate
-    ldr	r0, =0x03000270
+    ldr	r0, =UnkRam_03000270
     ldr	r2, =0x0000042C
     add	r0, r0, r2
     movs	r1, #4
@@ -880,7 +880,7 @@
     strb	r0, [r6, #2]
     bl	F_0800D766
 .L_case_24:
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     ldr	r6, =0x0000042C
     add	r1, r1, r6
     movs	r0, #4
@@ -903,7 +903,7 @@
     bl	F_08026D54
     ldr	r0, =0x0000EC07
     bl	F_08026D54
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r0, =0x00000437
     add	r2, r2, r0
     movs	r0, #15
@@ -912,7 +912,7 @@
     movs	r1, #96
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     strb	r5, [r0, #0]
     bl	F_0800D766
     .ltorg
@@ -923,7 +923,7 @@
     bl	F_08026D54
     ldr	r0, =0x0000EC07
     bl	F_08026D54
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r3, =0x00000437
     add	r2, r2, r3
     movs	r0, #15
@@ -932,14 +932,14 @@
     movs	r1, #96
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     movs	r0, #0
     strb	r0, [r1, #0]
     bl	F_0800D766
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_25:
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r3, [r0, #0]
     add	r6, r0, #0
     cmp	r3, #4
@@ -959,7 +959,7 @@
     .word .L_case_29
     .word .L_case_30
 .L_case_26:
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     ldr	r0, =0x0000042C
     add	r1, r1, r0
     movs	r0, #4
@@ -969,7 +969,7 @@
     lsr	r5, r0, #24
     cmp	r5, #0
     bne	.L_skip_62
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -1082,7 +1082,7 @@
     beq	.L_skip_63
     add	r0, r4, #0
     bl	F_08026DC0
-    ldr	r2, =0x02028200
+    ldr	r2, =DuelSettings
     movs	r1, #3
     and	r0, r1
     lsl	r0, r0, #4
@@ -1110,7 +1110,7 @@
 .L_skip_64:
     add	r0, r4, #0
     bl	F_08026DC0
-    ldr	r2, =0x02028200
+    ldr	r2, =DuelSettings
     movs	r1, #1
     and	r0, r1
     lsl	r0, r0, #6
@@ -1184,19 +1184,19 @@
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_69
-    ldr	r0, =0x03000270
+    ldr	r0, =UnkRam_03000270
     ldr	r3, =0x0000042C
     add	r0, r0, r3
     movs	r1, #4
     ldrb	r0, [r0, #0]
     and	r1, r0
-    ldr	r0, =0x0946C6CE
+    ldr	r0, =str_opponent_is_processing
     cmp	r1, #0
     bne	.L_skip_68
     ldr	r4, =0x00000C28
     add	r0, r0, r4
 .L_skip_68:
-    ldr	r1, =0x0946D300
+    ldr	r1, =str_single
     add	r2, r1, #0
     add	r2, #8
     bl	F_0809BBD4
@@ -1211,7 +1211,7 @@
     cmp	r0, #1
     beq	.L_skip_71
     add	r4, sp, #16
-    ldr	r1, =0x0946D320
+    ldr	r1, =str_6_d_7_minutes
     add	r0, r4, #0
     movs	r2, #30
     bl	ReplaceIntegerInTemplate
@@ -1220,17 +1220,17 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_70:
-    ldr	r2, =0x0946D31A
+    ldr	r2, =str_none
     b	.L_skip_72
     .ltorg
 .L_skip_71:
-    ldr	r1, =0x0946D320
+    ldr	r1, =str_6_d_7_minutes
     mov	r0, sp
     movs	r2, #10
     bl	ReplaceIntegerInTemplate
     mov	r2, sp
 .L_skip_72:
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     ldr	r6, =0x0000042C
     add	r1, r1, r6
     movs	r0, #4
@@ -1238,8 +1238,8 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_74
-    ldr	r3, =0x0946C7B8
-    ldr	r1, =0x02028200
+    ldr	r3, =str_are_these_settings_ok
+    ldr	r1, =DuelSettings
     movs	r0, #8
     ldrb	r1, [r1, #2]
     and	r0, r1
@@ -1257,8 +1257,8 @@
     b	.L_skip_76
     .ltorg
 .L_skip_74:
-    ldr	r3, =0x0946C6CE
-    ldr	r1, =0x02028200
+    ldr	r3, =str_opponent_is_processing
+    ldr	r1, =DuelSettings
     movs	r0, #8
     ldrb	r1, [r1, #2]
     and	r0, r1
@@ -1272,7 +1272,7 @@
     add	r0, r3, #0
     bl	F_0809BBD4
 .L_skip_76:
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
@@ -1292,7 +1292,7 @@
     strb	r0, [r6, #0]
     bl	F_0800D766
 .L_case_30:
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     ldr	r0, =0x0000042C
     add	r1, r1, r0
     movs	r0, #4
@@ -1309,7 +1309,7 @@
 .L_skip_78:
     add	r0, r4, #0
     bl	F_08026D54
-    ldr	r3, =0x02028200
+    ldr	r3, =DuelSettings
     ldrb	r1, [r3, #2]
     movs	r0, #64
     and	r0, r1
@@ -1327,7 +1327,7 @@
     and	r0, r2
     orr	r0, r1
     strb	r0, [r3, #2]
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r1, =0x00000437
     add	r2, r2, r1
     movs	r0, #15
@@ -1337,7 +1337,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_79:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r4, =0x00000437
     add	r2, r2, r4
     movs	r0, #15
@@ -1349,7 +1349,7 @@
 .L_skip_80:
     ldr	r0, =0x0000EC01
     bl	F_08026E2C
-    ldr	r3, =0x02028200
+    ldr	r3, =DuelSettings
     ldrb	r1, [r3, #2]
     movs	r0, #64
     and	r0, r1
@@ -1367,7 +1367,7 @@
     and	r0, r2
     orr	r0, r1
     strb	r0, [r3, #2]
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r0, =0x00000437
     add	r2, r2, r0
     movs	r0, #15
@@ -1382,7 +1382,7 @@
     b	.L_skip_84
     .ltorg
 .L_skip_82:
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r3, =0x00000437
     add	r2, r2, r3
     movs	r0, #15
@@ -1397,13 +1397,13 @@
     ldr	r0, =0x0000EC09
     bl	F_08026D54
 .L_skip_84:
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     movs	r0, #0
     strb	r0, [r1, #0]
     bl	F_0800D766
     .ltorg
 .L_case_31:
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r3, [r0, #0]
     add	r6, r0, #0
     cmp	r3, #6
@@ -1425,7 +1425,7 @@
     .word .L_case_37
     .word .L_case_38
 .L_case_32:
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     ldr	r0, =0x0000042C
     add	r1, r1, r0
     movs	r2, #4
@@ -1437,7 +1437,7 @@
     beq	.L_skip_86
     b	.L_skip_95
 .L_skip_86:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r3, #164
     lsl	r3, r3, #1
     add	r0, r1, r3
@@ -1499,7 +1499,7 @@
     orr	r1, r0
     strb	r1, [r6, #2]
 .L_skip_89:
-    ldr	r4, =0x02020C88
+    ldr	r4, =UnkRam_02020C88
     ldr	r2, [r6, #0]
     lsl	r2, r2, #10
     lsr	r1, r2, #30
@@ -1539,7 +1539,7 @@
     strb	r0, [r4, #6]
     movs	r0, #2
     bl	F_0809BB44
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r1, [r0, #0]
     add	r1, #1
     movs	r2, #0
@@ -1604,7 +1604,7 @@
     beq	.L_skip_99
     add	r0, r4, #0
     bl	F_08026DC0
-    ldr	r4, =0x02028200
+    ldr	r4, =DuelSettings
     movs	r1, #1
     and	r0, r1
     movs	r2, #2
@@ -1613,7 +1613,7 @@
     and	r2, r3
     orr	r2, r0
     strb	r2, [r4, #2]
-    ldr	r5, =0x02020C88
+    ldr	r5, =UnkRam_02020C88
     ldr	r0, [r4, #0]
     lsl	r3, r0, #10
 F_0800CF2C:
@@ -1671,7 +1671,7 @@ F_0800CF2C:
     strb	r0, [r5, #6]
     movs	r0, #1
     bl	F_0809BB44
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r1, [r0, #0]
     add	r1, #1
     movs	r2, #0
@@ -1689,7 +1689,7 @@ F_0800CF2C:
 .L_skip_100:
     add	r0, r4, #0
     bl	F_08026DC0
-    ldr	r2, =0x02028200
+    ldr	r2, =DuelSettings
     movs	r1, #1
     and	r0, r1
     lsl	r0, r0, #6
@@ -1720,7 +1720,7 @@ F_0800CF2C:
     bne	.L_skip_101
     b	F_0800D766
 .L_skip_101:
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
@@ -1740,11 +1740,11 @@ F_0800CF2C:
 .L_skip_102:
     movs	r0, #0
     bl	F_0809BB44
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r1, [r0, #0]
     add	r1, #1
     strb	r1, [r0, #0]
-    ldr	r0, =0x0946D330
+    ldr	r0, =str_start_duel
     movs	r1, #0
     movs	r2, #0
     bl	F_0809BBD4
@@ -1799,7 +1799,7 @@ F_0800CF2C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_106
-    ldr	r4, =0x0946D320
+    ldr	r4, =str_6_d_7_minutes
     mov	r0, sp
     add	r1, r4, #0
     movs	r2, #10
@@ -1809,7 +1809,7 @@ F_0800CF2C:
     add	r1, r4, #0
     movs	r2, #30
     bl	ReplaceIntegerInTemplate
-    ldr	r0, =0x03000270
+    ldr	r0, =UnkRam_03000270
     ldr	r3, =0x0000042C
     add	r0, r0, r3
     movs	r1, #4
@@ -1829,7 +1829,7 @@ F_0800CF2C:
     b	.L_skip_108
     .ltorg
 .L_skip_106:
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     ldr	r0, =0x0000042C
     add	r1, r1, r0
     movs	r0, #4
@@ -1837,7 +1837,7 @@ F_0800CF2C:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_107
-    ldr	r0, =0x0946C6CE
+    ldr	r0, =str_opponent_is_processing
     ldr	r2, =0xFFFFE9A8
     add	r1, r0, r2
     ldr	r3, =0xFFFFE9AE
@@ -1846,14 +1846,14 @@ F_0800CF2C:
     b	.L_skip_108
     .ltorg
 .L_skip_107:
-    ldr	r0, =0x094687DA
+    ldr	r0, =str_select_heads_or_tails
     ldr	r4, =0x0000289C
     add	r1, r0, r4
     ldr	r6, =0x000028A2
     add	r2, r0, r6
     bl	F_0809BBD4
 .L_skip_108:
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
@@ -1873,7 +1873,7 @@ F_0800CF2C:
     strb	r0, [r6, #0]
     b	F_0800D766
 .L_case_38:
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     ldr	r0, =0x0000042C
     add	r1, r1, r0
     movs	r0, #4
@@ -1890,7 +1890,7 @@ F_0800CF2C:
 .L_skip_110:
     add	r0, r4, #0
     bl	F_08026D54
-    ldr	r2, =0x02028200
+    ldr	r2, =DuelSettings
     ldrb	r1, [r2, #2]
     movs	r0, #64
     and	r0, r1
@@ -1900,7 +1900,7 @@ F_0800CF2C:
     neg	r0, r0
     and	r0, r1
     strb	r0, [r2, #2]
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r1, =0x00000437
     add	r2, r2, r1
     movs	r0, #15
@@ -1909,7 +1909,7 @@ F_0800CF2C:
     b	.L_skip_113
     .ltorg
 .L_skip_111:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r4, =0x00000437
     add	r0, r0, r4
     movs	r1, #15
@@ -1921,7 +1921,7 @@ F_0800CF2C:
 .L_skip_112:
     ldr	r0, =0x0000EC01
     bl	F_08026E2C
-    ldr	r2, =0x02028200
+    ldr	r2, =DuelSettings
     ldrb	r1, [r2, #2]
     movs	r0, #64
     and	r0, r1
@@ -1931,7 +1931,7 @@ F_0800CF2C:
     neg	r0, r0
     and	r0, r1
     strb	r0, [r2, #2]
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r0, =0x00000437
     add	r2, r2, r0
     movs	r0, #15
@@ -1949,7 +1949,7 @@ F_0800CF2C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_114:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r2, =0x00000437
     add	r0, r0, r2
     movs	r1, #15
@@ -1960,14 +1960,14 @@ F_0800CF2C:
     orr	r1, r2
     strb	r1, [r0, #0]
 .L_skip_116:
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     movs	r0, #0
     strb	r0, [r1, #0]
     b	F_0800D766
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_39:
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r3, [r0, #0]
     add	r6, r0, #0
     cmp	r3, #5
@@ -1997,7 +1997,7 @@ F_0800CF2C:
     b	F_0800D766
 .L_skip_118:
     bl	F_080E5740
-    ldr	r5, =0x02028200
+    ldr	r5, =DuelSettings
     movs	r1, #1
     and	r0, r1
     movs	r4, #1
@@ -2035,7 +2035,7 @@ F_0800CF2C:
 .L_skip_120:
     strb	r2, [r5, #2]
     ldr	r0, =0x0000EC0B
-    ldr	r4, =0x02028200
+    ldr	r4, =DuelSettings
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14
     lsr	r1, r1, #31
@@ -2129,7 +2129,7 @@ F_0800CF2C:
     bne	.L_skip_124
     b	F_0800D766
 .L_skip_124:
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #31
@@ -2141,7 +2141,7 @@ F_0800CF2C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_125:
-    ldr	r0, =0x0946C688
+    ldr	r0, =str_select_to_go_first_or_second
     add	r1, r0, #0
     add	r1, #30
     add	r2, r0, #0
@@ -2150,18 +2150,18 @@ F_0800CF2C:
     b	.L_skip_127
     .ltorg
 .L_skip_126:
-    ldr	r0, =0x0946C6CE
+    ldr	r0, =str_opponent_is_processing
     add	r1, r0, #0
     sub	r1, #40
     add	r2, r0, #0
     sub	r2, #30
     bl	F_0809BBD4
 .L_skip_127:
-    ldr	r0, =0x020281AC
+    ldr	r0, =DuelFieldState + 0x4C
     movs	r1, #5
     movs	r2, #1
     bl	F_080E46C0
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
@@ -2186,7 +2186,7 @@ F_0800CF2C:
     beq	.L_skip_130
     b	.L_skip_132
 .L_skip_129:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r2, =0x00000437
     add	r0, r0, r2
     movs	r1, #15
@@ -2197,7 +2197,7 @@ F_0800CF2C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_130:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r4, =0x00000437
     add	r0, r0, r4
     movs	r1, #15
@@ -2215,7 +2215,7 @@ F_0800CF2C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_46:
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r3, [r0, #0]
     add	r6, r0, #0
     cmp	r3, #5
@@ -2237,7 +2237,7 @@ F_0800CF2C:
     .word .L_case_51
     .word .L_case_52
 .L_case_47:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #164
     lsl	r3, r3, #1
     add	r0, r0, r3
@@ -2288,7 +2288,7 @@ F_0800CF2C:
 .L_skip_136:
     add	r0, r6, #0
     bl	F_08026DC0
-    ldr	r4, =0x02028200
+    ldr	r4, =DuelSettings
     movs	r5, #1
     and	r0, r5
     lsl	r0, r0, #1
@@ -2389,7 +2389,7 @@ F_0800CF2C:
     b	.L_skip_142
     .ltorg
 .L_skip_140:
-    ldr	r0, =0x0946C6CE
+    ldr	r0, =str_opponent_is_processing
     add	r1, r0, #0
     sub	r1, #40
     add	r2, r0, #0
@@ -2398,20 +2398,20 @@ F_0800CF2C:
     b	.L_skip_142
     .ltorg
 .L_skip_141:
-    ldr	r0, =0x0946C688
+    ldr	r0, =str_select_to_go_first_or_second
     add	r1, r0, #0
     add	r1, #30
     add	r2, r0, #0
     add	r2, #40
     bl	F_0809BBD4
 .L_skip_142:
-    ldr	r4, =0x02028200
+    ldr	r4, =DuelSettings
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r4, #2]
     and	r0, r1
     strb	r0, [r4, #2]
-    ldr	r0, =0x020281AC
+    ldr	r0, =DuelFieldState + 0x4C
     movs	r1, #5
     movs	r2, #1
     bl	F_080E46C0
@@ -2438,7 +2438,7 @@ F_0800CF2C:
     beq	.L_skip_145
     b	.L_skip_147
 .L_skip_144:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r2, =0x00000437
     add	r0, r0, r2
     movs	r1, #15
@@ -2449,7 +2449,7 @@ F_0800CF2C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_145:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r4, =0x00000437
     add	r0, r0, r4
     movs	r1, #15
@@ -2467,7 +2467,7 @@ F_0800CF2C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_53:
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r3, [r0, #0]
     add	r6, r0, #0
     cmp	r3, #5
@@ -2489,7 +2489,7 @@ F_0800CF2C:
     .word .L_case_58
     .word .L_case_59
 .L_case_54:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #164
     lsl	r3, r3, #1
     add	r0, r0, r3
@@ -2526,7 +2526,7 @@ F_0800CF2C:
     beq	.L_skip_151
     b	.L_skip_153
 .L_skip_150:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     movs	r3, #135
     lsl	r3, r3, #3
     add	r0, r0, r3
@@ -2538,7 +2538,7 @@ F_0800CF2C:
     b	.L_skip_152
     .ltorg
 .L_skip_151:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     movs	r6, #135
     lsl	r6, r6, #3
     add	r0, r0, r6
@@ -2553,7 +2553,7 @@ F_0800CF2C:
 .L_skip_153:
     movs	r0, #1
     bl	F_0809BB44
-    ldr	r2, =0x02028200
+    ldr	r2, =DuelSettings
     ldrb	r0, [r2, #0]
     add	r0, #1
     strb	r0, [r2, #0]
@@ -2581,11 +2581,11 @@ F_0800D766:
     bl	F_080E23E4
     cmp	r0, #0
     beq	F_0800D766
-    ldr	r4, =0x02028200
+    ldr	r4, =DuelSettings
     movs	r0, #1
     ldrb	r3, [r4, #2]
     and	r0, r3
-    ldr	r1, =0x0946C7D0
+    ldr	r1, =str_you_go_first
     cmp	r0, #0
     beq	.L_skip_154
     add	r1, #14
@@ -2612,7 +2612,7 @@ F_0800D766:
     beq	F_0800D766
     movs	r0, #0
     bl	F_0809BB44
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
@@ -2671,7 +2671,7 @@ F_0800D766:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_60:
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r3, [r0, #0]
     add	r6, r0, #0
     cmp	r3, #5
@@ -2702,7 +2702,7 @@ F_0800D766:
 .L_skip_156:
     add	r0, r4, #0
     bl	F_08026DC0
-    ldr	r2, =0x02028200
+    ldr	r2, =DuelSettings
     movs	r3, #1
     and	r0, r3
     movs	r1, #2
@@ -2722,7 +2722,7 @@ F_0800D766:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_157:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     movs	r1, #135
     lsl	r1, r1, #3
     add	r0, r0, r1
@@ -2736,7 +2736,7 @@ F_0800D766:
     b	.L_skip_159
     .ltorg
 .L_skip_158:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r4, #135
     lsl	r4, r4, #3
     add	r1, r1, r4
@@ -2749,7 +2749,7 @@ F_0800D766:
 .L_skip_159:
     movs	r0, #1
     bl	F_0809BB44
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
@@ -2767,11 +2767,11 @@ F_0800D766:
     bne	.L_skip_160
     b	F_0800D766
 .L_skip_160:
-    ldr	r4, =0x02028200
+    ldr	r4, =DuelSettings
     movs	r0, #1
     ldrb	r1, [r4, #2]
     and	r0, r1
-    ldr	r1, =0x0946C7DE
+    ldr	r1, =str_you_go_second
     cmp	r0, #0
     beq	.L_skip_161
     sub	r1, #14
@@ -2799,7 +2799,7 @@ F_0800D766:
 .L_skip_162:
     movs	r0, #0
     bl	F_0809BB44
-    ldr	r1, =0x02028200
+    ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
@@ -2864,7 +2864,7 @@ F_0800D766:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_67:
-    ldr	r6, =0x02028200
+    ldr	r6, =DuelSettings
     ldrb	r2, [r6, #0]
     add	r0, r2, #0
     cmp	r0, #1
@@ -2882,7 +2882,7 @@ F_0800D766:
     beq	.L_skip_175
     b	F_0800DAFE
 .L_skip_167:
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     ldr	r3, =0x0000042C
     add	r1, r1, r3
     movs	r0, #4
@@ -2890,7 +2890,7 @@ F_0800D766:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_168
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     ldr	r4, =0x0000034E
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
@@ -2899,7 +2899,7 @@ F_0800D766:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_168:
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     ldr	r1, =0x0000034D
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -2940,7 +2940,7 @@ F_0800D766:
     b	F_0800D766
     .ltorg
 .L_skip_175:
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     ldr	r2, =0x0000042C
     add	r1, r1, r2
     movs	r0, #4
@@ -2974,7 +2974,7 @@ F_0800D766:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_68:
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     movs	r3, #211
     lsl	r3, r3, #2
     add	r0, r0, r3

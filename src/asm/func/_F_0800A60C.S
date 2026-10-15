@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #16
-    ldr	r7, =0x02019F00
+    ldr	r7, =DuelState
     ldrb	r1, [r7, #16]
     lsl	r0, r1, #31
     lsr	r6, r0, #31
@@ -137,7 +137,7 @@
     bl	F_08009FE4
     b	.L_case_5
 .L_case_6:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
     strb	r0, [r1, #14]
@@ -154,12 +154,12 @@
     strb	r0, [r4, #1]
     b	.L_skip_9
 .L_case_5:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0x0000FFFD
     ldrh	r2, [r1, #4]
     and	r0, r2
     strh	r0, [r1, #4]
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
     strb	r0, [r1, #14]
@@ -235,7 +235,7 @@
     bl	F_08009EE8
     b	.L_case_8
 .L_case_9:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrh	r0, [r0, #12]
     cmp	r0, #0
     beq	.L_case_8
@@ -251,7 +251,7 @@
     movs	r3, #0
     bl	F_08009FE4
 .L_case_8:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #17
     neg	r0, r0
     ldrb	r2, [r1, #1]

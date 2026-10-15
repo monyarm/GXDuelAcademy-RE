@@ -2,7 +2,7 @@
 .thumb
 DialogShowReserve:
     push	{lr}
-    ldr	r1, =0x030030D0
+    ldr	r1, =UnkRam_030030D0
     movs	r0, #0
     strh	r0, [r1, #0]
     strh	r0, [r1, #2]

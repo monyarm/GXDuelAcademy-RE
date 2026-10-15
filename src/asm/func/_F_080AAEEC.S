@@ -11,7 +11,7 @@
     ldr	r0, =0x000070C4
     mov	r2, r9
     mul	r2, r0
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     add	r0, r2, r1
     mov	r8, r0
     movs	r5, #0
@@ -57,7 +57,7 @@
     strb	r0, [r3, #2]
     lsl	r1, r4, #16
     lsr	r1, r1, #16
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     add	r0, r7, r2
     add	r2, r5, #0
     bl	F_080AA648

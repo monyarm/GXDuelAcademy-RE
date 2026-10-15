@@ -4,7 +4,7 @@
     add	r4, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r3, =0x02019F00
+    ldr	r3, =DuelState
     movs	r0, #1
     add	r2, r1, #0
     and	r2, r0
@@ -16,7 +16,7 @@
     strb	r0, [r3, #24]
     cmp	r1, #0
     bne	.L_skip
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #255
     strb	r0, [r1, #20]
     ldr	r0, =0x0000FFED
@@ -26,7 +26,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     strb	r4, [r0, #20]
     ldr	r1, =0x0000FFF9
     ldrh	r5, [r0, #4]

@@ -1,7 +1,7 @@
 .file "_F_080ED298.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r5, =0x03002F10
+    ldr	r5, =UnkRam_03002F10
     ldr	r0, [r5, #0]
     bl	F_080A8164
     movs	r4, #0
@@ -17,11 +17,11 @@
     cmp	r4, r2
     bcc	.L_loop
 .L_skip:
-    ldr	r1, =0x0400004A
+    ldr	r1, =REG_WINOUT
     ldr	r2, =0x00003F1F
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r1, =0x03002F10
+    ldr	r1, =UnkRam_03002F10
     movs	r0, #30
     strh	r0, [r1, #32]
     pop	{r4, r5, r6}

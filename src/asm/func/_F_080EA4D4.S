@@ -1,7 +1,7 @@
 .file "_F_080EA4D4.S"
 .thumb
     push	{r4, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #249
     lsl	r1, r1, #1
     add	r4, r0, r1
@@ -37,8 +37,8 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
     .hword 0x4A04
-    ldr	r1, =0x0202B0C0
-    ldr	r0, =0x04000006
+    ldr	r1, =ScreenWork
+    ldr	r0, =REG_VCOUNT
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #1
     add	r0, r0, r1

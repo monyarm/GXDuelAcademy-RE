@@ -65,7 +65,7 @@
     bgt	.L_skip_9
     b	.L_skip_2
 .L_skip_9:
-    ldr	r1, =0x09468390
+    ldr	r1, =str_select_up_to_6_d_7_cards_in_the_list_to
     mov	r0, sp
     movs	r2, #3
     bl	F_080E1FF0
@@ -104,7 +104,7 @@
     ldrh	r1, [r1, #0]
     movs	r2, #0
     bl	F_0805AEB0
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #3
     add	r2, r4, #0
@@ -138,7 +138,7 @@
     movs	r4, #0
     b	.L_skip_11
 .L_loop:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     lsl	r0, r4, #2
     add	r0, r0, r1
     ldr	r0, [r0, #36]
@@ -158,7 +158,7 @@
     bl	F_0801A5BC
     add	r4, #1
 .L_skip_11:
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22

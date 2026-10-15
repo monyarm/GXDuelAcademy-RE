@@ -17,7 +17,7 @@
     bge	.L_skip_2
     ldr	r0, =BaseMemoryAddr
     mov	r8, r0
-    ldr	r7, =0x0203CD64
+    ldr	r7, =UnkRam_0203CD64
 .L_loop_2:
     lsl	r0, r4, #1
     add	r0, ip
@@ -41,7 +41,7 @@
     .ltorg
 .L_skip_3:
     movs	r1, #0
-    ldr	r5, =0x0203B630
+    ldr	r5, =UnkRam_0203B630
     add	r4, #1
     ldrh	r0, [r7, #0]
     cmp	r1, r0

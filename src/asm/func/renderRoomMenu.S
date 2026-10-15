@@ -3,7 +3,7 @@
 RenderRoomMenu:
     push	{r4, r5, r6, lr}
     sub	sp, #8
-    ldr	r4, =0x03001820
+    ldr	r4, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r1, r4, r0
@@ -55,8 +55,8 @@ RenderRoomMenu:
     movs	r0, #2
     strh	r0, [r1, #0]
 .L_skip_5:
-    ldr	r4, =0x03002EC0
-    ldr	r1, =0x0202B0C0
+    ldr	r4, =UnkRam_03002EC0
+    ldr	r1, =ScreenWork
     movs	r2, #240
     lsl	r2, r2, #2
     movs	r0, #24
@@ -67,8 +67,8 @@ RenderRoomMenu:
     add	r0, r4, #0
     movs	r3, #15
     bl	F_08000B14
-    ldr	r1, =0x097D70BC
-    ldr	r5, =0x03001820
+    ldr	r1, =L_08017D7000 + 0xBC
+    ldr	r5, =RoomState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r0, r5, r2
@@ -89,7 +89,7 @@ RenderRoomMenu:
     movs	r3, #0
     movs	r0, #20
     strh	r0, [r4, #38]
-    ldr	r1, =0x04000048
+    ldr	r1, =REG_WININ
     ldr	r4, =0x00003F3F
     add	r0, r4, #0
     strh	r0, [r1, #0]
@@ -112,11 +112,11 @@ RenderRoomMenu:
     add	r1, r4, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003FC8
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x04000054
+    ldr	r0, =REG_BLDY
     strh	r3, [r0, #0]
     movs	r4, #170
     lsl	r4, r4, #1
@@ -130,7 +130,7 @@ RenderRoomMenu:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r6, =0x03002EC0
+    ldr	r6, =UnkRam_03002EC0
     ldr	r0, =BaseMemoryAddr
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -160,10 +160,10 @@ RenderRoomMenu:
     movs	r1, #20
     bl	BiosDiv
     sub	r5, r5, r0
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     movs	r0, #240
     strh	r0, [r1, #0]
-    ldr	r2, =0x04000044
+    ldr	r2, =REG_WIN0V
     add	r1, r4, #0
     add	r1, #88
     lsl	r1, r1, #24
@@ -174,7 +174,7 @@ RenderRoomMenu:
     lsr	r0, r0, #16
     orr	r1, r0
     strh	r1, [r2, #0]
-    ldr	r0, =0x04000054
+    ldr	r0, =REG_BLDY
     strh	r5, [r0, #0]
     movs	r4, #38
     ldrsh	r0, [r6, r4]
@@ -194,7 +194,7 @@ RenderRoomMenu:
     .hword 0x0000
     push	{lr}
     bl	F_08000C7C
-    ldr	r1, =0x03002EC0
+    ldr	r1, =UnkRam_03002EC0
     strh	r0, [r1, #36]
     lsl	r0, r0, #16
     cmp	r0, #0
@@ -213,7 +213,7 @@ RenderRoomMenu:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r5, =0x03002EC0
+    ldr	r5, =UnkRam_03002EC0
     ldr	r0, =BaseMemoryAddr
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -240,7 +240,7 @@ RenderRoomMenu:
     lsl	r0, r0, #3
     movs	r1, #20
     bl	BiosDiv
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     mov	r8, r1
     movs	r7, #240
     strh	r7, [r1, #0]
@@ -257,7 +257,7 @@ RenderRoomMenu:
     orr	r2, r1
     mov	r1, ip
     strh	r2, [r1, #0]
-    ldr	r6, =0x04000054
+    ldr	r6, =REG_BLDY
     strh	r0, [r6, #0]
     movs	r0, #38
     ldrsh	r4, [r5, r0]
@@ -267,7 +267,7 @@ RenderRoomMenu:
     b	.L_return_2
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x04000048
+    ldr	r0, =REG_WININ
     ldr	r1, =0x00003F3F
     add	r3, r1, #0
     strh	r3, [r0, #0]
@@ -284,7 +284,7 @@ RenderRoomMenu:
     ldr	r0, =0x0000DFFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x04000050
+    ldr	r0, =REG_BLDCNT
     strh	r3, [r0, #0]
     strh	r4, [r6, #0]
     movs	r0, #1

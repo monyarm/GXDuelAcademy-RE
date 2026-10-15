@@ -21,7 +21,7 @@
     ldrb	r2, [r5, #8]
     and	r0, r2
     strb	r0, [r5, #8]
-    ldr	r0, =0x094689DA
+    ldr	r0, =str_select_monster_to_change_position
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14

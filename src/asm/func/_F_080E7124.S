@@ -1,7 +1,7 @@
 .file "_F_080E7124.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #250
     lsl	r0, r0, #1
     add	r4, r2, r0
@@ -52,7 +52,7 @@
     .hword 0xF8DE, 0x480C   @ ldr.w	r4, [lr, #2060]	@ 0x80c
     bl	F_080E137C
     bl	F_080E7048
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #0]
     bl	F_080E6F5C
     bl	F_080E70B8

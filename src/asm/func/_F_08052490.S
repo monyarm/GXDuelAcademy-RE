@@ -24,7 +24,7 @@
     mov	r1, r8
     strb	r0, [r1, #8]
     movs	r7, #0
-    ldr	r3, =0x02027860
+    ldr	r3, =TargetSelect
     mov	sl, r3
     mov	r9, r2
 .L_loop_2:
@@ -49,7 +49,7 @@
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r2, =0x094690F8
+    ldr	r2, =str_select_5_s_7_monster_to_destroy
     mov	r0, sp
     add	r1, r2, #0
     ldr	r3, =0x00002B62
@@ -83,7 +83,7 @@
     movs	r0, #1
     b	.L_skip_5
 .L_skip:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0

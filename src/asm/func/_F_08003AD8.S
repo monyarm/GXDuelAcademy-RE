@@ -3,7 +3,7 @@
     push	{r4, lr}
     sub	sp, #260
     bl	F_0800263C
-    ldr	r1, =0x0200A240
+    ldr	r1, =UnkRam_0200A240
     movs	r0, #4
     ldrb	r1, [r1, #0]
     and	r0, r1
@@ -14,7 +14,7 @@
     beq	.L_skip
     bl	F_08002468
 .L_skip:
-    ldr	r4, =0x0200A240
+    ldr	r4, =UnkRam_0200A240
     movs	r0, #2
     ldrb	r1, [r4, #0]
     and	r0, r1

@@ -15,7 +15,7 @@
     bl	F_08008C6C
     lsl	r0, r0, #24
     lsr	r4, r0, #24
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     movs	r0, #1
     ldrb	r1, [r2, #24]
     and	r0, r1

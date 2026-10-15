@@ -44,7 +44,7 @@
     and	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r0, =0x060143C0
+    ldr	r0, =OBJ_VRAM + 0x43C0
     lsl	r2, r2, #2
     movs	r1, #68
     sub	r1, r1, r2
@@ -57,7 +57,7 @@
     movs	r3, #4
     bl	F_080E3DA8
     ldr	r2, =field_positions_6
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r3, r0, #0
     add	r3, #40
     add	r0, #41

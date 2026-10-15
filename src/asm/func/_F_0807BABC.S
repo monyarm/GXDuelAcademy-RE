@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     ldrb	r1, [r5, #16]
     lsl	r0, r1, #31
     lsr	r2, r0, #31
@@ -35,7 +35,7 @@
     add	r1, #4
     lsr	r0, r0, #16
     add	r0, #4
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     lsl	r0, r0, #16
     orr	r1, r0
     add	r0, r4, #0

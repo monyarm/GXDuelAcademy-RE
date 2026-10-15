@@ -4,7 +4,7 @@
     mov	r7, r9
     mov	r6, r8
     push	{r6, r7}
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     add	r0, r4, #0
     add	r0, #216
     ldrb	r0, [r0, #0]
@@ -43,7 +43,7 @@
     .word .L_case_14
     .word .L_case_15
 .L_case:
-    ldr	r3, =0x0203B540
+    ldr	r3, =ShopState
     movs	r0, #115
     add	r0, r0, r3
     mov	ip, r0
@@ -116,7 +116,7 @@
     add	r1, #4
     movs	r0, #2
     strb	r0, [r1, #0]
-    ldr	r0, =0x04000014
+    ldr	r0, =REG_BG1HOFS
     strh	r2, [r0, #0]
     b	.L_skip_2
     .ltorg
@@ -135,11 +135,11 @@
     bls	.L_skip_5
     movs	r0, #240
 .L_skip_5:
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     strh	r0, [r1, #0]
-    ldr	r3, =0x04000014
+    ldr	r3, =REG_BG1HOFS
     add	r0, r7, #0
     add	r0, #115
     ldrb	r0, [r0, #0]
@@ -160,7 +160,7 @@
     bne	.L_skip_6
     b	.L_skip_2
 .L_skip_6:
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     add	r5, r4, #0
     add	r5, #226
     ldrb	r0, [r5, #0]
@@ -191,7 +191,7 @@
     bne	.L_skip_11
     b	.L_skip_2
 .L_skip_11:
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     ldr	r0, [r4, #112]
     ldr	r1, =0xFFFE1FFF
     and	r0, r1
@@ -220,13 +220,13 @@
     beq	.L_skip_10
     b	.L_skip_2
 .L_skip_12:
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     add	r1, r4, #0
     add	r1, #216
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r1, =0x093FA1C6
+    ldr	r1, =text_517
     cmp	r0, #0
     beq	.L_skip_13
     add	r1, #20
@@ -253,7 +253,7 @@
     movs	r0, #0
     movs	r1, #0
     bl	F_080D9B1C
-    ldr	r2, =0x0203B540
+    ldr	r2, =ShopState
     add	r4, r2, #0
     add	r4, #118
     ldrb	r5, [r4, #0]
@@ -280,7 +280,7 @@
     b	.L_skip_17
     .ltorg
 .L_skip_16:
-    ldr	r2, =0x0203B540
+    ldr	r2, =ShopState
     add	r4, r2, #0
     add	r4, #118
     ldr	r0, =0xFFFFFC03
@@ -314,7 +314,7 @@
     b	.L_skip_2
 .L_skip_10:
     bl	ShopService
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r0, #222
     movs	r1, #3
     strb	r1, [r0, #0]
@@ -322,7 +322,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
-    ldr	r2, =0x0203B540
+    ldr	r2, =ShopState
     ldr	r0, [r2, #112]
     ldr	r1, =0xFFFE1FFF
     and	r0, r1
@@ -339,7 +339,7 @@
     bne	.L_skip_20
     b	.L_skip_2
 .L_skip_20:
-    ldr	r2, =0x0203B540
+    ldr	r2, =ShopState
     add	r3, r2, #0
     add	r3, #115
     movs	r0, #7
@@ -360,7 +360,7 @@
     bl	F_080D8F48
     b	.L_skip_21
 .L_case_12:
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     add	r1, r4, #0
     add	r1, #224
     movs	r0, #0
@@ -386,7 +386,7 @@
     add	r0, #216
     ldrb	r0, [r0, #0]
     and	r1, r0
-    ldr	r0, =0x093FA1B0
+    ldr	r0, =text_515
     cmp	r1, #0
     beq	.L_skip_24
     add	r0, #12
@@ -402,7 +402,7 @@
     bl	F_080D87D8
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     add	r0, r4, #0
     add	r0, #225
     ldrb	r0, [r0, #0]
@@ -425,7 +425,7 @@
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r1, =0x093FA1C6
+    ldr	r1, =text_517
     cmp	r0, #0
     beq	.L_skip_26
     add	r1, #20
@@ -449,7 +449,7 @@
 .L_skip_21:
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r3, r0, #0
     add	r3, #222
     movs	r2, #0
@@ -464,7 +464,7 @@
     bl	F_080D9648
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r1, =0x0203B540
+    ldr	r1, =ShopState
     add	r3, r1, #0
     add	r3, #226
     ldrb	r0, [r3, #0]

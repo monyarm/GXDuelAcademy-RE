@@ -1,7 +1,7 @@
 .file "_F_080C5518.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     ldrb	r0, [r0, #16]
     lsl	r0, r0, #28
     lsr	r0, r0, #28
@@ -29,7 +29,7 @@
     bl	F_080C4E78
     cmp	r0, #0
     beq	.L_case_7
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     movs	r1, #16
     neg	r1, r1
     ldrb	r2, [r0, #16]
@@ -42,7 +42,7 @@
     bl	F_080C08A4
     cmp	r0, #0
     beq	.L_case_7
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     movs	r1, #16
     neg	r1, r1
     ldrb	r2, [r0, #16]
@@ -55,7 +55,7 @@
     bl	F_080C0974
     cmp	r0, #0
     beq	.L_case_7
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     movs	r1, #16
     neg	r1, r1
     ldrb	r2, [r0, #16]
@@ -68,7 +68,7 @@
     bl	F_080C09B0
     cmp	r0, #0
     beq	.L_case_7
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     movs	r1, #16
     neg	r1, r1
     ldrb	r2, [r0, #16]
@@ -81,7 +81,7 @@
     bl	F_080C0A30
     cmp	r0, #0
     beq	.L_case_7
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     movs	r1, #16
     neg	r1, r1
     ldrb	r2, [r0, #16]
@@ -95,7 +95,7 @@
     cmp	r0, #0
     beq	.L_case_7
     bl	F_080C6CF0
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     movs	r1, #16
     neg	r1, r1
     ldrb	r2, [r0, #16]
@@ -111,7 +111,7 @@
     bl	F_080C51C4
     cmp	r0, #0
     beq	.L_case_7
-    ldr	r2, =0x0200A1D0
+    ldr	r2, =PdaScreen
     movs	r0, #16
     neg	r0, r0
     ldrb	r1, [r2, #16]

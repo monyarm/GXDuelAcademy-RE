@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #12
-    ldr	r0, =0x02012C74
+    ldr	r0, =CardListData + 0x70C4
     mov	sl, r0
     ldr	r0, =0x000070C0
     add	r0, sl
@@ -27,7 +27,7 @@
     beq	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r4, =0x0000180C
     add	r0, r2, r4
     ldrb	r0, [r0, #0]
@@ -66,7 +66,7 @@
     .ltorg
 .L_skip_6:
     lsl	r6, r3, #1
-    ldr	r0, =0x0200AAA0
+    ldr	r0, =CardListScreen + 0x800
     movs	r1, #128
     lsl	r1, r1, #1
     add	r4, r0, r1
@@ -82,7 +82,7 @@
     cmp	r5, #0
     bge	.L_loop_2
 .L_skip_8:
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r2, =0x0000E184
     add	r0, r1, r2
     ldr	r0, [r0, #0]
@@ -102,13 +102,13 @@
     movs	r5, #0
     add	r3, #128
     str	r3, [sp, #4]
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x0000180C
     add	r3, r0, r1
     movs	r2, #30
     mov	r8, r2
 .L_loop_4:
-    ldr	r4, =0x0200AAA0
+    ldr	r4, =CardListScreen + 0x800
     lsl	r0, r5, #6
     ldr	r1, [sp, #4]
     add	r0, r0, r1
@@ -176,7 +176,7 @@
     cmp	r6, #6
     bgt	.L_skip_15
 .L_skip_17:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r2, =0x00001808
     add	r0, r1, r2
     ldr	r0, [r0, #0]
@@ -300,7 +300,7 @@
     bgt	.L_skip_26
     b	.L_loop_4
 .L_skip_26:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #242
     lsl	r2, r2, #1
     add	r1, r0, r2

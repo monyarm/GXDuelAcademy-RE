@@ -7,7 +7,7 @@
     add	r5, r0, #0
     lsl	r4, r1, #24
     lsr	r4, r4, #24
-    ldr	r0, =0x050002C0
+    ldr	r0, =OBJ_PLTT + 0xC0
     ldr	r1, =duelist_pal_root
     lsl	r5, r5, #2
     add	r1, r5, r1
@@ -20,7 +20,7 @@
     lsl	r4, r4, #2
     add	r4, r4, r0
     ldr	r4, [r4, #0]
-    ldr	r7, =0x06012400
+    ldr	r7, =OBJ_VRAM + 0x2400
     movs	r0, #0
     movs	r1, #255
     lsl	r1, r1, #8

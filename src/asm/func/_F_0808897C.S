@@ -8,7 +8,7 @@
     mov	r8, r0
     lsl	r1, r1, #16
     lsl	r2, r0, #2
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     add	r2, r2, r0
     movs	r7, #1
     cmp	r1, #0
@@ -31,7 +31,7 @@
     add	r0, r0, r3
     add	r0, #59
     ldrb	r6, [r0, #0]
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldr	r0, =0x00000FFF
     ldrh	r2, [r1, #8]
     and	r0, r2
@@ -91,13 +91,13 @@
 .L_skip_7:
     cmp	r2, #0
     bge	.L_skip_9
-    ldr	r0, =0x097D6ED8
+    ldr	r0, =str_scc_num_is_orign_n
     b	.L_skip_8
     .ltorg
 .L_skip_9:
     cmp	r6, #0
     bge	.L_skip_10
-    ldr	r0, =0x097D6EEC
+    ldr	r0, =str_scc_num_is_zero_n
 .L_skip_8:
     bl	Adds4RegistersInStackAndReturns
     bl	JustReturnsToo

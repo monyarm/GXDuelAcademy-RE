@@ -7,7 +7,7 @@
     ldr	r4, =0xFFFFFD00
     add	sp, r4
     mov	r8, r0
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     add	r0, #40
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -29,7 +29,7 @@
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -42,12 +42,12 @@
     movs	r0, #8
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_3
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldr	r0, [r0, #24]
     mov	r1, sp
     movs	r2, #0
@@ -55,7 +55,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldr	r0, [r0, #24]
     mov	r1, sp
     movs	r2, #0
@@ -71,7 +71,7 @@
     movs	r2, #8
     mov	r3, sp
     bl	F_080E03B8
-    ldr	r4, =0x06014A00
+    ldr	r4, =OBJ_VRAM + 0x4A00
     add	r0, r4, #0
     movs	r1, #0
     bl	F_080E0A84
@@ -79,17 +79,17 @@
     movs	r1, #0
     movs	r2, #1
     bl	F_080B64E8
-    ldr	r4, =0x06014E00
+    ldr	r4, =OBJ_VRAM + 0x4E00
     add	r0, r4, #0
     movs	r1, #1
     movs	r2, #1
     bl	F_080B64E8
-    ldr	r1, =0x06014B00
+    ldr	r1, =OBJ_VRAM + 0x4B00
     movs	r2, #128
     lsl	r2, r2, #1
     add	r0, r4, #0
     bl	LoadDataInWordChuncks
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     add	r2, #40
     movs	r0, #31
     neg	r0, r0
@@ -101,7 +101,7 @@
     b	.L_skip_5
     .ltorg
 .L_case_2:
-    ldr	r5, =0x02006190
+    ldr	r5, =TextState
     movs	r0, #3
     neg	r0, r0
     ldrb	r2, [r5, #8]
@@ -144,7 +144,7 @@
     lsr	r0, r0, #16
     bl	F_080BEBF0
     add	r6, #6
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldr	r3, =0x000003FF
     add	r0, r3, #0
     add	r1, r6, #0
@@ -154,7 +154,7 @@
     and	r0, r3
     orr	r0, r1
     strh	r0, [r2, #14]
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     add	r2, #40
     movs	r0, #31
     neg	r0, r0
@@ -165,7 +165,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r7, =0x02006190
+    ldr	r7, =TextState
     ldrh	r2, [r7, #14]
     lsl	r0, r2, #22
     lsr	r6, r0, #22
@@ -228,7 +228,7 @@
     lsr	r0, r0, #16
     bl	F_080BEBF0
     add	r6, #6
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldr	r3, =0x000003FF
     add	r0, r3, #0
     add	r1, r6, #0
@@ -238,7 +238,7 @@
     and	r0, r3
     orr	r0, r1
     strh	r0, [r2, #14]
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     add	r2, #40
     movs	r0, #31
     neg	r0, r0
@@ -248,7 +248,7 @@
     b	.L_skip_8
     .ltorg
 .L_case_4:
-    ldr	r7, =0x02006190
+    ldr	r7, =TextState
     ldrh	r2, [r7, #14]
     lsl	r0, r2, #22
     lsr	r6, r0, #22
@@ -311,7 +311,7 @@
     lsr	r0, r0, #16
     bl	F_080BEBF0
     add	r6, #6
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldr	r3, =0x000003FF
     add	r0, r3, #0
     add	r1, r6, #0
@@ -321,7 +321,7 @@
     and	r0, r3
     orr	r0, r1
     strh	r0, [r2, #14]
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     add	r2, #40
     movs	r0, #31
     neg	r0, r0
@@ -334,7 +334,7 @@
     b	.L_skip_13
     .ltorg
 .L_case_5:
-    ldr	r7, =0x02006190
+    ldr	r7, =TextState
     ldrh	r2, [r7, #14]
     lsl	r0, r2, #22
     lsr	r6, r0, #22
@@ -392,7 +392,7 @@
     add	r6, r5, #0
     add	r6, #14
 .L_skip_15:
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     add	r1, r2, #0
     add	r1, #44
     movs	r0, #2
@@ -410,7 +410,7 @@
     orr	r0, r1
     strh	r0, [r2, #14]
 .L_skip_2:
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     add	r0, #40
     movs	r1, #31
     neg	r1, r1
@@ -420,7 +420,7 @@
     orr	r1, r2
     strb	r1, [r0, #0]
 .L_skip_13:
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     movs	r0, #0
     strh	r0, [r1, #44]
     add	r0, r6, #7
@@ -430,7 +430,7 @@
 .L_skip_16:
     asr	r0, r0, #3
     strh	r0, [r1, #42]
-    ldr	r0, =0x0600B7C0
+    ldr	r0, =VRAM + 0xB7C0
     movs	r1, #0
     movs	r2, #16
     bl	F_080B64E8

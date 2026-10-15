@@ -108,27 +108,27 @@
     cmp	r1, r0
     bne	.L_skip_11
 .L_skip_10:
-    ldr	r0, =0x094694B8
+    ldr	r0, =str_select_monster_to_increase_atk
     bl	AskQuestion
     b	.L_skip_15
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x094694D8
+    ldr	r0, =str_select_monster_to_increase_def
     bl	AskQuestion
     b	.L_skip_15
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x094694F8
+    ldr	r0, =str_select_monster_to_decrease_def
     bl	AskQuestion
     b	.L_skip_15
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x094689DA
+    ldr	r0, =str_select_monster_to_change_position
     bl	AskQuestion
     b	.L_skip_15
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x0946915C
+    ldr	r0, =str_select_1_monster_as_a_target
     bl	AskQuestion
 .L_skip_15:
     ldr	r2, =EffectContext

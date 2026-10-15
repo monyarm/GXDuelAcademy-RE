@@ -1,11 +1,11 @@
 .file "_F_080BA538.S"
 .thumb
     push	{r4, lr}
-    ldr	r0, =0x06001800
+    ldr	r0, =VRAM + 0x1800
     movs	r1, #128
     lsl	r1, r1, #4
     bl	FastClearMemory
-    ldr	r1, =0x0400000A
+    ldr	r1, =REG_BG1CNT
     movs	r2, #193
     lsl	r2, r2, #2
     add	r0, r2, #0
@@ -18,7 +18,7 @@
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x04000014
+    ldr	r0, =REG_BG1HOFS
     movs	r1, #0
     strh	r1, [r0, #0]
     add	r0, #2
@@ -28,8 +28,8 @@
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -53,11 +53,11 @@
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r0, =0x050001E0
+    ldr	r0, =PLTT + 0x1E0
     ldr	r1, =ui_duel_number_glyphs_pal_token
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r2, =0x02028250
+    ldr	r2, =UnkRam_02028250
     movs	r0, #65
     neg	r0, r0
     ldrb	r1, [r2, #3]

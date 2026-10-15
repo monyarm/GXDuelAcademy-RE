@@ -3,7 +3,7 @@
     push	{r4, lr}
     movs	r0, #2
     bl	F_08098960
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     movs	r0, #16
     neg	r0, r0
     ldrb	r1, [r2, #26]

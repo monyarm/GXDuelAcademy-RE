@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     ldr	r2, =0x00000801
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
@@ -27,7 +27,7 @@
     .word .L_case_6
     .word .L_case_7
 .L_case:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r2, r0
@@ -50,7 +50,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -93,7 +93,7 @@
     b	.L_return
     .ltorg
 .L_skip_6:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -104,13 +104,13 @@
     bne	.L_skip_9
     b	.L_skip_2
 .L_skip_9:
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     ldr	r0, =0x00000814
     add	r1, r1, r0
     b	.L_skip_10
     .ltorg
 .L_case_3:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -141,7 +141,7 @@
     b	.L_skip_10
     .ltorg
 .L_case_4:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r0, r1, r2
@@ -217,7 +217,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -277,7 +277,7 @@
 .L_skip_27:
     b	.L_skip_2
 .L_skip_26:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -400,7 +400,7 @@
     strh	r0, [r7, #0]
     b	.L_skip_2
 .L_skip_28:
-    ldr	r0, =0x05000380
+    ldr	r0, =OBJ_PLTT + 0x180
     ldr	r2, =0x00000814
     add	r1, r4, r2
     ldrh	r1, [r1, #0]
@@ -433,7 +433,7 @@
     beq	.L_skip_43
     b	.L_skip_2
 .L_skip_42:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -512,7 +512,7 @@
     movs	r0, #2
     b	.L_skip_47
 .L_skip_43:
-    ldr	r0, =0x05000380
+    ldr	r0, =OBJ_PLTT + 0x180
     ldr	r2, =0x00000814
     add	r1, r4, r2
     ldrh	r1, [r1, #0]

@@ -6,12 +6,12 @@
     push	{r6, r7}
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r5, =0x06000154
+    ldr	r5, =VRAM + 0x154
     movs	r0, #192
     mov	r8, r0
     movs	r1, #42
     mov	r9, r1
-    ldr	r0, =0x0600D800
+    ldr	r0, =VRAM + 0xD800
     movs	r1, #144
     lsl	r1, r1, #5
     bl	FastClearMemory
@@ -51,14 +51,14 @@
     cmp	r0, #7
     ble	.L_loop_2
 .L_skip:
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     movs	r0, #0
     strh	r0, [r3, #30]
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     ldr	r2, =0x00005050
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r2, =0x04000044
+    ldr	r2, =REG_WIN0V
     mov	r1, r9
     add	r1, #12
     mov	r0, r9
@@ -72,7 +72,7 @@
     movs	r1, #80
     orr	r0, r1
     strh	r0, [r3, #32]
-    ldr	r1, =0x04000042
+    ldr	r1, =REG_WIN1H
     ldr	r2, =0x000050E0
     add	r0, r2, #0
     strh	r0, [r1, #0]

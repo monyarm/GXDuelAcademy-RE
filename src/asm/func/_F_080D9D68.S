@@ -19,21 +19,21 @@
     lsl	r1, r1, #3
     bl	FastClearMemory
     bl	F_080E27CC
-    ldr	r0, =0x0202B540
+    ldr	r0, =UnkRam_0202B540
     bl	F_080E137C
-    ldr	r0, =0x0202B0E0
+    ldr	r0, =ScreenWork + 0x20
     bl	F_080E3ED8
     movs	r1, #128
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r1, #1
     strh	r1, [r0, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #3
     strh	r0, [r1, #0]
     add	r1, #2
@@ -56,7 +56,7 @@
     ldr	r4, [r0, #24]
     ldr	r0, =location_bg_palette_table
     ldr	r6, [r0, #24]
-    ldr	r0, =0x06002000
+    ldr	r0, =VRAM + 0x2000
     ldr	r2, [r1, #0]
     add	r1, r2, #4
     ldr	r2, [r2, #0]
@@ -80,12 +80,12 @@
     sub	r1, #1
     cmp	r1, #0
     bne	.L_loop
-    ldr	r0, =0x05000040
+    ldr	r0, =PLTT + 0x40
     ldr	r1, [r6, #0]
     movs	r2, #128
     lsl	r2, r2, #1
     bl	F_080E1CBC
-    ldr	r5, =0x06000800
+    ldr	r5, =VRAM + 0x800
     movs	r1, #174
     lsl	r1, r1, #1
     add	r0, r1, #0
@@ -97,13 +97,13 @@
     sub	r1, #1
     cmp	r1, #0
     bne	.L_loop_2
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r0, #216
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31
     lsr	r0, r0, #31
     bl	F_080D7104
-    ldr	r5, =0x06001000
+    ldr	r5, =VRAM + 0x1000
     movs	r0, #186
     movs	r1, #128
     lsl	r1, r1, #3
@@ -113,18 +113,18 @@
     sub	r1, #1
     cmp	r1, #0
     bne	.L_loop_3
-    ldr	r0, =0x06009540
+    ldr	r0, =VRAM + 0x9540
     ldr	r1, =ui_bg_tiles_yellow_grid
     movs	r2, #192
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000020
-    ldr	r1, =0x095289D8
+    ldr	r0, =PLTT + 0x20
+    ldr	r1, =scene_text_background + 0x8
     movs	r2, #32
     bl	LoadDataInWordChuncks
     movs	r0, #19
     movs	r1, #11
     bl	F_080D9874
-    ldr	r5, =0x06001800
+    ldr	r5, =VRAM + 0x1800
     movs	r0, #186
     movs	r1, #128
     lsl	r1, r1, #3
@@ -134,8 +134,8 @@
     sub	r1, #1
     cmp	r1, #0
     bne	.L_loop_4
-    ldr	r0, =0x0203CE50
-    ldr	r1, =0x0202B540
+    ldr	r0, =UnkRam_0203CE50
+    ldr	r1, =UnkRam_0202B540
     movs	r3, #146
     lsl	r3, r3, #1
     movs	r2, #228
@@ -152,10 +152,10 @@
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r0, =0x04000014
+    ldr	r0, =REG_BG1HOFS
     movs	r2, #240
     strh	r2, [r0, #0]
-    ldr	r1, =0x0400004A
+    ldr	r1, =REG_WINOUT
     movs	r0, #63
     strh	r0, [r1, #0]
     sub	r1, #2
@@ -164,7 +164,7 @@
     sub	r1, #4
     movs	r0, #160
     strh	r0, [r1, #0]
-    ldr	r0, =0x04000040
+    ldr	r0, =REG_WIN0H
     strh	r2, [r0, #0]
     movs	r2, #128
     lsl	r2, r2, #19

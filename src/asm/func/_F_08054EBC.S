@@ -16,7 +16,7 @@
     ldrb	r2, [r1, #8]
     and	r0, r2
     strb	r0, [r1, #8]
-    ldr	r0, =0x0946A7C6
+    ldr	r0, =str_select_1_card_on_the_field_as_a_target
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14

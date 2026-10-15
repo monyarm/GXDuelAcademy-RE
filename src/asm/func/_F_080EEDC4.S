@@ -1,11 +1,11 @@
 .file "_F_080EEDC4.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x03000EE8
+    ldr	r0, =UnkRam_03000EE8
     movs	r1, #12
-    ldr	r3, =0x0300100C
-    ldr	r4, =0x080F1D78
-    ldr	r5, =0x030006C8
+    ldr	r3, =UnkRam_0300100C
+    ldr	r4, =F_080F1D38 + 0x40
+    ldr	r5, =UnkRam_030006C8
     movs	r2, #0
 .L_loop:
     strb	r2, [r0, #14]
@@ -22,7 +22,7 @@
     add	r1, #1
     cmp	r1, #63
     bls	.L_loop_2
-    ldr	r1, =0x040000D4
+    ldr	r1, =REG_DMA3SAD
     str	r4, [r1, #0]
     str	r5, [r1, #4]
     ldr	r0, =0x84000120

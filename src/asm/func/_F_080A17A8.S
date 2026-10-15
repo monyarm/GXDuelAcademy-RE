@@ -2,14 +2,14 @@
 .thumb
     push	{r4, r5, lr}
     sub	sp, #8
-    ldr	r5, =0x030030D0
+    ldr	r5, =UnkRam_030030D0
     movs	r1, #212
     lsl	r1, r1, #1
     add	r0, r5, #0
     bl	CallsFastClearMemory
     add	r0, r5, #0
     add	r0, #8
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     movs	r4, #0
     str	r4, [sp, #0]
     movs	r2, #15

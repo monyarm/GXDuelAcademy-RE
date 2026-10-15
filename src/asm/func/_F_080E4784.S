@@ -20,8 +20,8 @@
     ldrb	r0, [r4, #12]
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r0, =0x097D76F8
-    ldr	r2, =0x097D7774
+    ldr	r0, =str_system_s_opdobj_c
+    ldr	r2, =str_pwork_canmwait_0
     movs	r1, #243
     movs	r3, #1
     bl	DebugPrint
@@ -36,8 +36,8 @@
     ldrb	r0, [r4, #13]
     cmp	r0, r5
     bcc	.L_skip_4
-    ldr	r0, =0x097D76F8
-    ldr	r2, =0x097D7788
+    ldr	r0, =str_system_s_opdobj_c
+    ldr	r2, =str_pwork_canmcrntfrm_frmnum
     movs	r1, #247
     movs	r3, #1
     bl	DebugPrint

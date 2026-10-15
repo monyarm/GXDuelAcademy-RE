@@ -1,7 +1,7 @@
 .file "_F_0808BA24.S"
 .thumb
     push	{lr}
-    ldr	r1, =0x02028210
+    ldr	r1, =UnkRam_02028210
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1

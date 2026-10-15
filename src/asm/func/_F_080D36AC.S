@@ -1,7 +1,7 @@
 .file "_F_080D36AC.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r4, =0x0203B630
+    ldr	r4, =UnkRam_0203B630
     ldr	r1, =0x000017A7
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
@@ -20,7 +20,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_return
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r0, r0, r1

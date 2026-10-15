@@ -31,7 +31,7 @@ F_080F1A14:
 F_080F1A1A:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 F_080F1A1C:
-    .word 0x03000B48
+    .word SoundDriver
 .L_pool:
     .word 0x0000036A
 F_080F1A24:

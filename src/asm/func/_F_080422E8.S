@@ -57,7 +57,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_5:
-    ldr	r4, =0x0946898C
+    ldr	r4, =str_select_monster_to_equip_5_s_7
     ldr	r0, =0x000013EA
     bl	F_080DD72C
     lsl	r0, r0, #16

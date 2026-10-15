@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
-    ldr	r7, =0x0200A1D0
+    ldr	r7, =PdaScreen
     ldrh	r0, [r7, #18]
     cmp	r0, #1
     beq	.L_skip
@@ -25,7 +25,7 @@
     movs	r1, #128
     lsl	r1, r1, #3
     bl	FastClearMemory
-    ldr	r0, =0x06001000
+    ldr	r0, =VRAM + 0x1000
     movs	r5, #128
     lsl	r5, r5, #4
     add	r1, r5, #0
@@ -36,11 +36,11 @@
     ldr	r0, =0x0000FDFF
     and	r0, r1
     strh	r0, [r4, #0]
-    ldr	r6, =0x06001800
+    ldr	r6, =VRAM + 0x1800
     add	r0, r6, #0
     add	r1, r5, #0
     bl	FastClearMemory
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r2, #193
     lsl	r2, r2, #2
     add	r0, r2, #0

@@ -17,8 +17,8 @@
     mov	r9, r0
     ldr	r1, [r7, #12]
     str	r1, [sp, #8]
-    ldr	r4, =0x02020C88
-    ldr	r0, =0x02019EE0
+    ldr	r4, =UnkRam_02020C88
+    ldr	r0, =UnkRam_02019EE0
     add	r1, r7, #0
     add	r3, r0, #4
     movs	r6, #1
@@ -51,7 +51,7 @@
     cmp	r0, #0
     bne	.L_skip_2
     ldrh	r1, [r5, #0]
-    ldr	r0, =0x097D63E8
+    ldr	r0, =table_17D621C + 0x1CC
     bl	Adds4RegistersInStackAndReturns
     b	.L_skip_3
     .ltorg
@@ -235,7 +235,7 @@
     movs	r0, #11
     mul	r0, r1
     add	r4, r4, r0
-    ldr	r0, =0x02027860
+    ldr	r0, =TargetSelect
     add	r4, r4, r0
     strb	r7, [r4, #0]
     b	.L_case_2

@@ -118,7 +118,7 @@
     bl	CleanupCardActions
     movs	r4, #0
     movs	r6, #1
-    ldr	r7, =0x02027860
+    ldr	r7, =TargetSelect
 .L_loop:
     ldrb	r0, [r5, #0]
     lsl	r2, r0, #31

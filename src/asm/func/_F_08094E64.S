@@ -15,13 +15,13 @@
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     str	r2, [sp, #4]
-    ldr	r0, =0x06011680
+    ldr	r0, =OBJ_VRAM + 0x1680
     ldr	r4, =ui_duel_small_icons
     add	r1, r4, #0
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x06012740
+    ldr	r0, =OBJ_VRAM + 0x2740
     movs	r1, #224
     lsl	r1, r1, #3
     add	r4, r4, r1
@@ -50,7 +50,7 @@
     lsl	r0, r0, #5
     mov	r9, r0
     ldr	r0, [sp, #12]
-    ldr	r1, =0x06010000
+    ldr	r1, =OBJ_VRAM
     add	r6, r0, r1
     ldr	r2, [sp, #0]
     sub	r2, #1
@@ -63,7 +63,7 @@
     cmp	r5, #0
     bne	.L_skip_5
     ldr	r1, [sp, #12]
-    ldr	r2, =0x06010000
+    ldr	r2, =OBJ_VRAM
     add	r0, r1, r2
     ldr	r1, =ui_duel_lp_bar_a
     b	.L_skip_6
@@ -71,13 +71,13 @@
 .L_skip_5:
     cmp	r5, r8
     bne	.L_skip_7
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     add	r0, r9
     ldr	r1, =ui_duel_lp_bar_b + 0x40
     b	.L_skip_6
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     add	r0, r9
     ldr	r1, =ui_duel_lp_bar_a + 0x80
     b	.L_skip_6

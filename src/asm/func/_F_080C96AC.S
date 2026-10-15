@@ -64,7 +64,7 @@
     lsl	r0, r1, #30
     cmp	r0, #0
     bge	.L_skip_4
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     movs	r3, #3

@@ -1,7 +1,7 @@
 .file "_F_080B23E0.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001901
     add	r3, r0, r1
     ldrb	r2, [r3, #0]
@@ -14,7 +14,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r1, =0x0203B520
+    ldr	r1, =UnkRam_0203B520
     movs	r0, #1
     ldrb	r4, [r1, #0]
     orr	r0, r4
@@ -59,7 +59,7 @@
     b	.L_skip_6
     .ltorg
 .L_skip_5:
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r4, =0x0000E188
     add	r0, r2, r4
     ldr	r1, [r0, #0]
@@ -95,7 +95,7 @@
     orr	r1, r2
     strb	r1, [r0, #0]
 .L_skip_7:
-    ldr	r1, =0x0203B520
+    ldr	r1, =UnkRam_0203B520
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]

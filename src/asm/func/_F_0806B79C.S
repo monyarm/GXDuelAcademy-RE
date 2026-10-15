@@ -35,7 +35,7 @@
     mov	r9, r1
     add	r5, #1
     mov	r8, r5
-    ldr	r2, =0x020278A6
+    ldr	r2, =UnkRam_020278A6
     add	r2, r0, r2
     str	r2, [sp, #4]
 .L_loop_2:
@@ -49,7 +49,7 @@
     orr	r1, r2
     bl	F_080F24A4
     add	r0, sl
-    ldr	r7, =0x02024A74
+    ldr	r7, =UnkRam_02024A74
     add	r0, r0, r7
     ldrb	r0, [r0, #0]
     ldr	r1, [sp, #4]
@@ -58,7 +58,7 @@
     movs	r2, #0
     cmp	r1, r6
     bge	.L_skip_2
-    ldr	r0, =0x020278A6
+    ldr	r0, =UnkRam_020278A6
     ldr	r3, [sp, #8]
     add	r0, r3, r0
     ldrh	r3, [r0, #0]

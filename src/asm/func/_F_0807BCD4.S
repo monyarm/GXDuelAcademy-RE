@@ -38,7 +38,7 @@
 .L_skip_4:
     cmp	r0, #5
     bhi	.L_skip_5
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     add	r1, #42
     ldrb	r2, [r1, #0]
     lsl	r0, r2, #1
@@ -54,7 +54,7 @@
     sub	r1, r0, #1
     movs	r0, #95
     bl	F_080F240C
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     add	r1, #42
     ldrb	r1, [r1, #0]
     mul	r0, r1
@@ -85,7 +85,7 @@
 .L_skip_7:
     cmp	r0, #5
     bhi	.L_skip_8
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r0, #42
     ldrb	r2, [r0, #0]
     lsl	r1, r2, #1
@@ -97,7 +97,7 @@
     sub	r1, r0, #1
     movs	r0, #95
     bl	F_080F240C
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     add	r1, #42
     ldrb	r1, [r1, #0]
     mul	r1, r0

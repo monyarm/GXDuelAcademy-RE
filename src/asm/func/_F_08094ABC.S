@@ -1,7 +1,7 @@
 .file "_F_08094ABC.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r6, =0x02028160
+    ldr	r6, =DuelFieldState
     ldrh	r1, [r6, #2]
     lsl	r0, r1, #23
     lsr	r5, r0, #24
@@ -27,7 +27,7 @@
     ldrh	r2, [r6, #6]
     add	r2, #1
     strh	r2, [r6, #6]
-    ldr	r4, =0x04000044
+    ldr	r4, =REG_WIN0V
     lsl	r3, r2, #1
     add	r1, r3, #0
     add	r1, #64
@@ -67,7 +67,7 @@
     bhi	.L_skip_8
     add	r5, r6, #0
     add	r5, #56
-    ldr	r4, =0x097D6F74
+    ldr	r4, =table_17D6F74
     ldrh	r0, [r6, #6]
     movs	r1, #10
     bl	FastModulo
@@ -107,7 +107,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     movs	r0, #0
     strh	r0, [r2, #6]
     ldrh	r3, [r2, #2]
@@ -134,7 +134,7 @@
     ldrh	r2, [r6, #6]
     add	r2, #1
     strh	r2, [r6, #6]
-    ldr	r3, =0x04000044
+    ldr	r3, =REG_WIN0V
     lsl	r1, r2, #1
     movs	r0, #96
     sub	r0, r0, r1

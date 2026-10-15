@@ -4,14 +4,14 @@
     mov	r7, r9
     mov	r6, r8
     push	{r6, r7}
-    ldr	r5, =0x03001800
-    ldr	r0, =0x05000380
+    ldr	r5, =UnkRam_03001800
+    ldr	r0, =OBJ_PLTT + 0x180
     ldr	r1, =island_map_sprites_a + 4
     ldr	r1, [r1, #0]
     movs	r2, #32
     bl	LoadDataInWordChuncks
     movs	r6, #0
-    ldr	r7, =0x03001930
+    ldr	r7, =MapScreen
     movs	r1, #16
     add	r1, r1, r7
     mov	r8, r1
@@ -37,14 +37,14 @@
     lsl	r0, r0, #1
     add	r4, r4, r0
     lsl	r0, r4, #5
-    ldr	r1, =0x06010000
+    ldr	r1, =OBJ_VRAM
     add	r0, r0, r1
     ldr	r1, =island_map_sprites_a
     ldr	r1, [r1, #0]
     movs	r2, #2
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x097D7A7C
+    ldr	r0, =table_17D7A7C
     lsl	r2, r6, #4
     add	r2, r2, r0
     ldr	r0, [r7, #0]
@@ -76,7 +76,7 @@
     orr	r0, r1
     strh	r0, [r2, #20]
     ldr	r1, [r5, #0]
-    ldr	r0, =0x097D7178
+    ldr	r0, =L_08017D7100 + 0x78
     ldrh	r0, [r0, #10]
     strh	r0, [r1, #10]
     lsl	r1, r6, #1

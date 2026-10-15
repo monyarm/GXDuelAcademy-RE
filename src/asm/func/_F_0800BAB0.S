@@ -17,7 +17,7 @@
     movs	r1, #0
     movs	r2, #0
     bl	InitEffectDialogue
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     movs	r0, #63
     ldrb	r1, [r2, #31]
     and	r0, r1

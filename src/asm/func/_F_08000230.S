@@ -1,7 +1,7 @@
 .file "_F_08000230.S"
 .thumb
     push	{r4, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #236
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -16,7 +16,7 @@
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #30
     lsr	r0, r0, #29
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     movs	r0, #12
@@ -49,7 +49,7 @@
     ldrh	r1, [r4, #0]
     lsr	r0, r1, #2
     lsl	r0, r0, #5
-    ldr	r2, =0x06010000
+    ldr	r2, =OBJ_VRAM
     add	r0, r0, r2
     ldr	r1, =skip_arrows_ptrs
     ldr	r1, [r1, #0]
@@ -58,7 +58,7 @@
     bl	F_080E3D74
     ldrb	r4, [r4, #2]
     lsl	r0, r4, #5
-    ldr	r1, =0x05000200
+    ldr	r1, =OBJ_PLTT
     add	r0, r0, r1
     ldr	r1, =skip_arrows_ptrs + 4
     ldr	r1, [r1, #0]

@@ -13,12 +13,12 @@
     cmp	r0, #2
     bhi	.L_skip_2
 .L_skip:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r1, =0x00000212
     add	r0, r0, r1
     ldr	r1, =0x000004C6
     strh	r1, [r0, #0]
-    ldr	r1, =0x03001800
+    ldr	r1, =UnkRam_03001800
     ldr	r0, =F_0809FCA0+1
     str	r0, [r1, #0]
 .L_skip_2:

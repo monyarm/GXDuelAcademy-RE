@@ -6,7 +6,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrb	r1, [r0, #14]
     mov	sl, r0
     cmp	r1, #6
@@ -28,20 +28,20 @@
     .word .L_case_6
     .word .L_case_7
 .L_case:
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =ui_duel_text_win_pal_0
     movs	r2, #192
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =ui_duel_text_win
     movs	r2, #16
 .L_skip_3:
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #0
     strh	r0, [r1, #10]
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
     strb	r0, [r1, #14]
@@ -61,7 +61,7 @@
     lsr	r0, r0, #24
     cmp	r0, #4
     bls	.L_skip_6
-    ldr	r5, =0x02028160
+    ldr	r5, =DuelFieldState
     ldrh	r4, [r5, #10]
     lsl	r0, r4, #7
     movs	r1, #18
@@ -131,7 +131,7 @@
     cmp	r0, #17
     bls	.L_loop_2
 .L_skip_4:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r0, [r1, #10]
     strb	r0, [r4, #15]
     movs	r0, #0
@@ -151,7 +151,7 @@
     lsr	r0, r0, #24
     cmp	r0, #4
     bls	.L_skip_7
-    ldr	r5, =0x02028160
+    ldr	r5, =DuelFieldState
     ldrh	r4, [r5, #10]
     lsl	r0, r4, #7
     movs	r1, #18
@@ -225,7 +225,7 @@
     bhi	.L_skip_8
     b	.L_loop_2
 .L_skip_8:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r0, [r1, #10]
     strb	r0, [r3, #15]
     movs	r0, #0
@@ -307,7 +307,7 @@
     ldr	r2, =0x0000A208
     movs	r1, #192
     bl	F_080E2DF4
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldrb	r0, [r2, #15]
     add	r0, #1
     strb	r0, [r2, #15]
@@ -317,7 +317,7 @@
     bhi	.L_skip_10
     b	.L_loop_2
 .L_skip_10:
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r3, #253
     lsl	r3, r3, #6
     add	r0, r3, #0
@@ -333,7 +333,7 @@
     b	.L_loop_2
     .ltorg
 .L_case_6:
-    ldr	r4, =0x04000052
+    ldr	r4, =REG_BLDALPHA
     mov	r1, sl
     ldrb	r1, [r1, #15]
     lsl	r0, r1, #4
@@ -359,7 +359,7 @@
     movs	r0, #134
     lsl	r0, r0, #2
     sub	r0, r0, r5
-    ldr	r3, =0x02020000
+    ldr	r3, =UnkRam_02020000
     mov	r8, r3
     orr	r0, r3
     movs	r1, #152
@@ -382,7 +382,7 @@
     add	r2, r4, #0
     add	r3, r6, #0
     bl	F_080E3764
-    ldr	r0, =0x02020260
+    ldr	r0, =UnkRam_02020260
     ldr	r1, =0x000084C0
     mov	r3, sl
     ldrb	r3, [r3, #15]

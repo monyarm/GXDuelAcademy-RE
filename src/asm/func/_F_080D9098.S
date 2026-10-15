@@ -10,11 +10,11 @@
     lsr	r4, r3, #16
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     movs	r1, #104
     bl	CallsFastClearMemory
 .L_skip:
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     ldrh	r2, [r0, #4]
     add	r1, r2, r4
     add	r5, r0, #0

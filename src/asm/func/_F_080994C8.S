@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #20
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrb	r2, [r1, #3]
     lsl	r0, r2, #29
     lsr	r0, r0, #30
@@ -22,7 +22,7 @@
 .L_skip_4:
     movs	r5, #0
     str	r5, [sp, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r6, #222
     lsl	r6, r6, #1
     add	r0, r1, r6
@@ -43,7 +43,7 @@
 .L_skip:
     movs	r5, #0
     str	r5, [sp, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r6, #222
     lsl	r6, r6, #1
     add	r1, r0, r6
@@ -195,10 +195,10 @@
     blt	.L_skip_6
 .L_skip_3:
     ldr	r0, =0x0000DFFF
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r1, [r1, #4]
     and	r0, r1
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     strh	r0, [r2, #4]
     add	sp, #20
     pop	{r3, r4, r5}

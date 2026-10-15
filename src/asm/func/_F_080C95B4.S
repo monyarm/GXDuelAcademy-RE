@@ -10,7 +10,7 @@
     lsr	r4, r4, #16
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r6, =0x0202B010
+    ldr	r6, =UnkRam_0202B010
     add	r0, r6, #0
     movs	r2, #0
     bl	F_080E46C0

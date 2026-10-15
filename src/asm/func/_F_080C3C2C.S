@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #46
@@ -25,7 +25,7 @@
     b	.L_skip_3
 .L_loop_2:
     movs	r4, #0
-    ldr	r0, =0x02019D50
+    ldr	r0, =UnkRam_02019D50
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #29
     lsr	r0, r0, #29
@@ -62,7 +62,7 @@
     add	r5, #1
     cmp	r5, #3
     ble	.L_loop
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #46
@@ -82,7 +82,7 @@
     add	r2, r7, r0
     mov	r3, r8
 .L_skip_3:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74

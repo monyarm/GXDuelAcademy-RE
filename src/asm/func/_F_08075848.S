@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #24
-    ldr	r0, =0x02019EF0
+    ldr	r0, =UnkRam_02019EF0
     ldrb	r1, [r0, #3]
     add	r3, r0, #0
     cmp	r1, #2
@@ -50,7 +50,7 @@
     mov	r8, r0
     bl	F_08071B84
     movs	r7, #255
-    ldr	r4, =0x0201A610
+    ldr	r4, =UnkRam_0201A610
     movs	r0, #1
     add	r1, r4, #0
     bl	F_08074C20
@@ -128,13 +128,13 @@
     lsr	r0, r0, #24
     cmp	r0, #255
     beq	.L_skip_19
-    ldr	r1, =0x0201A634
+    ldr	r1, =UnkRam_0201A634
     add	r0, r7, #0
     bl	F_080750A0
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_19
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -144,7 +144,7 @@
     mov	r1, r8
     cmp	r1, #0
     beq	.L_skip_21
-    ldr	r0, =0x02019EF0
+    ldr	r0, =UnkRam_02019EF0
     movs	r2, #0
     movs	r1, #100
     strb	r1, [r0, #2]
@@ -153,7 +153,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
-    ldr	r0, =0x02019EF0
+    ldr	r0, =UnkRam_02019EF0
     ldrb	r1, [r0, #2]
     add	r1, #1
     strb	r1, [r0, #2]
@@ -165,7 +165,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r1, =0x0201A550
+    ldr	r1, =UnkRam_0201A550
     add	r0, r1, #0
     add	r0, #228
     ldrb	r0, [r0, #0]
@@ -199,7 +199,7 @@
     movs	r0, #1
     movs	r3, #1
     bl	RecordMonsterReposition
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #130
     lsl	r3, r3, #2
     add	r0, r0, r3
@@ -213,7 +213,7 @@
     movs	r1, #2
     movs	r3, #0
     bl	ShowEffectActivationDialogue
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     movs	r0, #100
     strb	r0, [r1, #3]
     b	.L_skip_20
@@ -233,7 +233,7 @@
     movs	r0, #1
     movs	r3, #1
     bl	RecordMonsterReposition
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r7, #130
     lsl	r7, r7, #2
     add	r0, r0, r7
@@ -256,7 +256,7 @@
     movs	r0, #1
     movs	r3, #1
     bl	RecordMonsterReposition
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #130
     lsl	r1, r1, #2
     add	r0, r0, r1
@@ -279,7 +279,7 @@
 .L_case_7:
     bl	CleanupCardActions
     movs	r6, #0
-    ldr	r1, =0x0201A550
+    ldr	r1, =UnkRam_0201A550
     add	r2, r1, #0
     add	r2, #231
     ldrb	r3, [r2, #0]
@@ -322,7 +322,7 @@
     blt	.L_loop_2
 .L_skip_25:
     bl	ProcessCardActions
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -332,7 +332,7 @@
 .L_case_8:
     bl	CleanupCardActions
     movs	r6, #0
-    ldr	r1, =0x0201A550
+    ldr	r1, =UnkRam_0201A550
     add	r2, r1, #0
     add	r2, #231
     ldrb	r3, [r2, #0]
@@ -417,7 +417,7 @@
     blt	.L_loop_3
 .L_skip_28:
     bl	ProcessCardActions
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -441,7 +441,7 @@
     strb	r0, [r3, #3]
     b	.L_skip_20
 .L_skip_2:
-    ldr	r5, =0x0201A550
+    ldr	r5, =UnkRam_0201A550
     add	r5, #229
     ldrb	r1, [r5, #0]
     movs	r0, #1
@@ -450,7 +450,7 @@
     bl	RecordMonsterSet
     movs	r0, #0
     bl	F_08061574
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r4, #130
     lsl	r4, r4, #2
     add	r0, r0, r4
@@ -464,7 +464,7 @@
     movs	r1, #3
     movs	r3, #0
     bl	ShowEffectActivationDialogue
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     movs	r0, #100
     strb	r0, [r1, #3]
     b	.L_skip_20
@@ -472,7 +472,7 @@
     .ltorg
 .L_skip_12:
     ldr	r3, =PlayerDuelData
-    ldr	r0, =0x0201A550
+    ldr	r0, =UnkRam_0201A550
     add	r5, r0, #0
     add	r5, #230
     movs	r1, #127
@@ -503,7 +503,7 @@
 .L_skip_34:
     movs	r0, #5
     bl	F_080086EC
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r7, #130
     lsl	r7, r7, #2
     add	r0, r0, r7
@@ -534,7 +534,7 @@
 .L_skip_33:
     movs	r0, #7
     bl	F_080086EC
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #130
     lsl	r1, r1, #2
     add	r0, r0, r1
@@ -552,14 +552,14 @@
     ldrb	r1, [r5, #0]
     bl	F_08022084
 .L_skip_35:
-    ldr	r1, =0x0201A550
+    ldr	r1, =UnkRam_0201A550
     add	r1, #230
     ldr	r0, =0x80400000
     ldrb	r1, [r1, #0]
     orr	r0, r1
     movs	r1, #0
     bl	F_080234F4
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     movs	r0, #100
     strb	r0, [r1, #3]
     b	.L_skip_20
@@ -567,7 +567,7 @@
     .ltorg
 .L_skip_9:
     ldr	r3, =PlayerDuelData
-    ldr	r0, =0x0201A550
+    ldr	r0, =UnkRam_0201A550
     add	r6, r0, #0
     add	r6, #230
     ldrb	r5, [r6, #0]
@@ -606,7 +606,7 @@
     bne	.L_skip_39
     movs	r0, #5
     bl	F_080086EC
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #130
     lsl	r2, r2, #2
     add	r0, r0, r2
@@ -641,7 +641,7 @@
     bl	F_08022084
     movs	r0, #7
     bl	F_080086EC
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #130
     lsl	r3, r3, #2
     add	r0, r0, r3
@@ -669,7 +669,7 @@
     movs	r1, #0
     bl	F_080234F4
 .L_skip_39:
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     movs	r0, #100
     strb	r0, [r1, #3]
     b	.L_skip_20

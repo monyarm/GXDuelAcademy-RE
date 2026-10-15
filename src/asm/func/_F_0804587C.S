@@ -48,7 +48,7 @@
     mov	r2, r8
     mul	r2, r0
     add	r0, r2, #0
-    ldr	r3, =0x02027860
+    ldr	r3, =TargetSelect
     add	r5, r0, r3
     movs	r6, #10
 .L_loop:

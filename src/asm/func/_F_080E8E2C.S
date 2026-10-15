@@ -1,11 +1,11 @@
 .file "_F_080E8E2C.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrh	r0, [r2, #8]
     cmp	r0, #0
     bne	.L_skip
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -18,7 +18,7 @@
     strh	r0, [r2, #22]
 .L_skip:
     bl	F_080E84C0
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldrh	r0, [r4, #22]
     cmp	r0, #0
     beq	.L_skip_2
@@ -52,7 +52,7 @@
     .word .L_case_5
     .word .L_case_2
 .L_case:
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrh	r0, [r2, #12]
     add	r1, r0, #1
     strh	r1, [r2, #12]
@@ -69,7 +69,7 @@
     cmp	r0, #0
     beq	.L_skip_6
     bl	F_080E2584
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     movs	r0, #30
     strh	r0, [r1, #0]
     movs	r2, #128
@@ -80,7 +80,7 @@
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r0, [r1, #10]
     add	r0, #1
     strh	r0, [r1, #10]
@@ -94,7 +94,7 @@
     beq	.L_skip_6
     b	.L_case_2
 .L_case_5:
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrh	r0, [r2, #12]
     add	r1, r0, #1
     strh	r1, [r2, #12]
@@ -102,7 +102,7 @@
     lsr	r0, r0, #16
     cmp	r0, #128
     bls	.L_skip_6
-    ldr	r1, =0x0400001E
+    ldr	r1, =REG_BG3VOFS
     movs	r3, #176
     lsl	r3, r3, #1
     add	r0, r3, #0
@@ -110,7 +110,7 @@
     b	.L_skip_7
     .ltorg
 .L_case_2:
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrh	r0, [r2, #12]
     add	r1, r0, #1
     strh	r1, [r2, #12]
@@ -145,7 +145,7 @@
     bne	.L_skip_8
     add	r2, r4, #0
     add	r2, #28
-    ldr	r5, =0x080000AE
+    ldr	r5, =rom_game_code + 0x2
     ldrh	r1, [r5, #0]
     lsr	r0, r1, #8
     movs	r1, #6
@@ -174,7 +174,7 @@
 .L_skip_8:
     add	r2, r4, #0
     add	r2, #28
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     movs	r1, #5
@@ -186,7 +186,7 @@
     movs	r2, #1
     bl	F_080E46C0
 .L_skip_11:
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     movs	r0, #0
     strh	r0, [r1, #12]
     movs	r0, #18

@@ -19,7 +19,7 @@
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldr	r0, [r0, #8]
     add	r0, #6
     b	.L_skip_2
@@ -30,7 +30,7 @@
 .L_case_4:
     add	r0, r4, #1
 .L_skip_3:
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldr	r1, [r1, #16]
     cmp	r0, r1
     bcs	.L_skip
@@ -49,7 +49,7 @@
     ldr	r0, [sp, #8]
     sub	r4, r1, r0
 .L_case_3:
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldr	r0, [r0, #8]
 .L_skip_2:
     cmp	r4, r0
@@ -69,7 +69,7 @@
     ldr	r1, [sp, #16]
     bl	GetNumberOfDaysInMonth
     add	r4, r4, r0
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldr	r0, [r0, #16]
     cmp	r4, r0
     bcc	.L_loop

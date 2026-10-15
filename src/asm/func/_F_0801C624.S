@@ -1,7 +1,7 @@
 .file "_F_0801C624.S"
 .thumb
     push	{r4, lr}
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -16,7 +16,7 @@
     movs	r1, #2
     ldrb	r0, [r0, #0]
     and	r1, r0
-    ldr	r3, =0x020214E0
+    ldr	r3, =UnkRam_020214E0
     cmp	r1, #0
     bne	.L_skip_2
 .L_skip:
@@ -26,7 +26,7 @@
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #24
     lsr	r0, r1, #25
-    ldr	r3, =0x020214E0
+    ldr	r3, =UnkRam_020214E0
     cmp	r0, #1
     bls	.L_skip_2
     add	r1, r0, #0

@@ -50,7 +50,7 @@ F_080F1B48:
     bx	r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool:
-    .word 0x03001054
+    .word UnkRam_03001054
 F_080F1B54:
     .word 0x040000D4
 .L_pool_2:

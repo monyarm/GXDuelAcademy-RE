@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrh	r2, [r1, #24]
     lsl	r0, r2, #23
     lsr	r0, r0, #28
@@ -89,7 +89,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r2, =0x0202048C
+    ldr	r2, =UnkRam_0202048C
     movs	r0, #0
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -156,7 +156,7 @@
     bl	F_08077F68
     b	.L_return
 .L_case_6:
-    ldr	r3, =0x02020C20
+    ldr	r3, =UnkRam_02020C20
     ldr	r0, [r5, #28]
     lsl	r0, r0, #15
     lsr	r0, r0, #24
@@ -296,7 +296,7 @@
     b	.L_skip_21
     .ltorg
 .L_skip_19:
-    ldr	r2, =0x0202048C
+    ldr	r2, =UnkRam_0202048C
     movs	r0, #1
 .L_skip_8:
     movs	r1, #0
@@ -552,7 +552,7 @@
     mov	r9, r2
     add	r7, r1, #0
 .L_loop:
-    ldr	r0, =0x02024AF4
+    ldr	r0, =UnkRam_02024AF4
     add	r4, r3, r0
     ldrb	r2, [r4, #0]
     mov	r0, ip
@@ -633,7 +633,7 @@
     b	.L_return
     .ltorg
 .L_skip_39:
-    ldr	r0, =0x09467C8C
+    ldr	r0, =str_will_you_surrender
     bl	AskYesOrNoQuestion
     ldr	r2, [r5, #0]
     lsl	r1, r2, #15

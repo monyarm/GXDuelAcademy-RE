@@ -12,7 +12,7 @@
     add	r0, r2, #4
     lsl	r0, r0, #16
     lsr	r0, r0, #10
-    ldr	r3, =0x06001004
+    ldr	r3, =VRAM + 0x1004
     add	r0, r0, r3
     add	r3, r2, #1
     movs	r2, #10

@@ -88,7 +88,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -135,7 +135,7 @@
     movs	r0, #1
     b	.L_return
 .L_skip_6:
-    ldr	r0, =0x09468E9E
+    ldr	r0, =str_select_trap_card_to_destroy
     bl	AskQuestion
     ldr	r2, =EffectContext
     movs	r0, #248

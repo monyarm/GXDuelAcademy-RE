@@ -4,7 +4,7 @@
     movs	r0, #0
     bl	GetCardCollectionCount
     add	r1, r0, #0
-    ldr	r4, =0x0200A1D0
+    ldr	r4, =PdaScreen
     lsl	r0, r1, #5
     sub	r0, r0, r1
     lsl	r0, r0, #2
@@ -35,12 +35,12 @@
     movs	r1, #128
     lsl	r1, r1, #3
     bl	FastClearMemory
-    ldr	r0, =0x060161C0
+    ldr	r0, =OBJ_VRAM + 0x61C0
     ldr	r1, =ui_pda_record_digits
     movs	r2, #11
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x05000300
+    ldr	r0, =OBJ_PLTT + 0x100
     ldr	r1, =ui_pda_record_digits_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks

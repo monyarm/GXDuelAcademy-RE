@@ -1,7 +1,7 @@
 .file "_F_080C6DE0.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x02019D70
+    ldr	r0, =UnkRam_02019D70
     ldr	r1, [r0, #8]
     lsr	r1, r1, #12
     add	r1, #48
@@ -46,7 +46,7 @@
     lsr	r1, r0, #24
 .L_skip_3:
     lsl	r3, r3, #1
-    ldr	r0, =0x06000A00
+    ldr	r0, =VRAM + 0xA00
     add	r5, r3, r0
     movs	r0, #144
     lsl	r0, r0, #1
@@ -55,7 +55,7 @@
     cmp	r1, r0
     bls	.L_skip_4
     strh	r7, [r5, #0]
-    ldr	r1, =0x06000A40
+    ldr	r1, =VRAM + 0xA40
     add	r0, r3, r1
     strh	r7, [r0, #0]
     b	.L_skip_5
@@ -68,7 +68,7 @@
     add	r0, r4, #0
     orr	r0, r2
     strh	r0, [r5, #0]
-    ldr	r0, =0x06000A40
+    ldr	r0, =VRAM + 0xA40
     add	r1, r3, r0
     add	r0, r4, #0
     add	r0, #64
@@ -113,7 +113,7 @@
     and	r2, r5
     strb	r2, [r6, #12]
 .L_skip:
-    ldr	r3, =0x04000014
+    ldr	r3, =REG_BG1HOFS
     ldr	r2, [r6, #8]
     lsr	r1, r2, #12
     add	r1, #1

@@ -143,7 +143,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -235,14 +235,14 @@
     b	.L_case_3
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x09469380
+    ldr	r0, =str_put_spell_counter_on_the_card
     bl	AskYesOrNoQuestion
     movs	r0, #120
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x0946970C
+    ldr	r0, =str_select_card_to_put_spell_counter_on
     bl	AskQuestion
 .L_skip_10:
     movs	r0, #99

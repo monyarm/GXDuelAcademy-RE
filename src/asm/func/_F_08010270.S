@@ -10,7 +10,7 @@
     mov	r8, r0
     mov	r5, r8
     mul	r5, r7
-    ldr	r4, =0x02024AF4
+    ldr	r4, =UnkRam_02024AF4
     add	r0, r5, r4
     movs	r1, #128
     bl	FastClearMemory
@@ -39,7 +39,7 @@
     movs	r2, #128
     mov	r9, r2
     mov	r8, r5
-    ldr	r0, =0x02000008
+    ldr	r0, =UnkRam_02000008
     mov	sl, r0
 .L_loop:
     movs	r0, #1

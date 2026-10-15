@@ -26,7 +26,7 @@
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	ip, r0
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r5, #222
     lsl	r5, r5, #1
     add	r0, r1, r5

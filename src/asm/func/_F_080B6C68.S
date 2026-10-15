@@ -1,7 +1,7 @@
 .file "_F_080B6C68.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r5, =0x0200A2A0
+    ldr	r5, =CardListScreen
     ldr	r0, =0x00001901
     add	r7, r5, r0
     ldrb	r4, [r7, #0]
@@ -22,7 +22,7 @@
 .L_skip_6:
     b	.L_skip_4
 .L_skip_3:
-    ldr	r0, =0x0203B520
+    ldr	r0, =UnkRam_0203B520
     movs	r1, #1
     ldrb	r2, [r0, #0]
     orr	r1, r2
@@ -80,7 +80,7 @@
     b	.L_skip_9
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x04000050
+    ldr	r0, =REG_BLDCNT
     movs	r6, #0
     strh	r6, [r0, #0]
     add	r0, #2
@@ -88,7 +88,7 @@
     add	r0, #2
     strh	r6, [r0, #0]
     bl	LoadDuelUiGraphics080ad728
-    ldr	r4, =0x0200BBB0
+    ldr	r4, =CardListData
     ldr	r0, =0x0000E189
     add	r1, r4, r0
     movs	r0, #120
@@ -147,7 +147,7 @@
     ldr	r0, =0x0000DFFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x0203B520
+    ldr	r1, =UnkRam_0203B520
     movs	r0, #2
     neg	r0, r0
     ldrb	r3, [r1, #0]

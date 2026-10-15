@@ -25,7 +25,7 @@
     lsr	r6, r6, #16
     str	r3, [sp, #4]
     bl	F_080B01AC
-    ldr	r5, =0x0200BBB0
+    ldr	r5, =CardListData
     ldr	r0, =0x0000E189
     add	r2, r5, r0
     movs	r0, #121
@@ -61,7 +61,7 @@
     movs	r1, #5
     orr	r0, r1
     strb	r0, [r5, #0]
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =BaseMemoryAddr
     ldr	r3, =0x00004CE8
     add	r0, r0, r3

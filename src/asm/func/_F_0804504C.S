@@ -15,7 +15,7 @@
     movs	r6, #5
     movs	r0, #1
     mov	r8, r0
-    ldr	r1, =0x02027860
+    ldr	r1, =TargetSelect
     mov	r9, r1
 .L_loop:
     ldrb	r1, [r5, #0]

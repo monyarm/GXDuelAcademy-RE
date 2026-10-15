@@ -3,11 +3,11 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r5, =0x0202B0C4
+    ldr	r5, =ScreenWork + 0x4
     movs	r7, #2
     movs	r0, #6
     mov	r8, r0
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -67,10 +67,10 @@
     cmp	r0, #0
     bne	.L_loop
 .L_skip_4:
-    ldr	r0, =0x06008040
+    ldr	r0, =VRAM + 0x8040
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r1, =0x06001816
+    ldr	r1, =VRAM + 0x1816
     movs	r0, #2
     movs	r6, #0
 .L_loop_3:

@@ -5,8 +5,8 @@
     push	{r7}
     movs	r4, #0
     movs	r5, #0
-    ldr	r2, =0x0200A2A0
-    ldr	r0, =0x02019D39
+    ldr	r2, =CardListScreen
+    ldr	r0, =CardListData + 0xE189
     mov	r8, r0
     ldr	r1, =0x00001821
     add	r7, r2, r1
@@ -31,7 +31,7 @@
     add	r1, r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #11
-    ldr	r2, =0x06011400
+    ldr	r2, =OBJ_VRAM + 0x1400
     add	r1, r1, r2
     ldr	r0, =ui_deck_edit_commands
     movs	r2, #32
@@ -45,7 +45,7 @@
     add	r1, r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #11
-    ldr	r3, =0x06011400
+    ldr	r3, =OBJ_VRAM + 0x1400
     add	r1, r1, r3
     lsl	r3, r5, #16
     lsr	r3, r3, #16
@@ -60,7 +60,7 @@
     cmp	r5, #0
     bne	.L_skip_3
     add	r0, r6, #0
-    ldr	r1, =0x060117A0
+    ldr	r1, =OBJ_VRAM + 0x17A0
     movs	r2, #32
     movs	r3, #16
     bl	F_080B0998
@@ -68,7 +68,7 @@
     add	r0, r4, #1
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
 .L_skip:
     add	r5, #1
     cmp	r5, #15

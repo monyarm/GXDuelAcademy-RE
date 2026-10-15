@@ -1,6 +1,6 @@
 .file "_F_080F1D20.S"
 .thumb
-    ldr	r0, =0x03000B48
+    ldr	r0, =SoundDriver
     movs	r1, #217
     lsl	r1, r1, #2
     add	r0, r0, r1

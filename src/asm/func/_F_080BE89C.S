@@ -27,7 +27,7 @@
     lsr	r0, r0, #28
     cmp	r0, #3
     bne	.L_skip_3
-    ldr	r4, =0x0946D952
+    ldr	r4, =str_5_s_7_and_5_s_7
     sub	r2, #2
     add	r0, r1, r2
     ldrb	r0, [r0, #0]

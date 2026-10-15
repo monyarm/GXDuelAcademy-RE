@@ -58,7 +58,7 @@
     movs	r1, #11
     mul	r0, r1
     add	r0, r3, r0
-    ldr	r1, =0x02027860
+    ldr	r1, =TargetSelect
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
     cmp	r2, #255

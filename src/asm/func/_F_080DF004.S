@@ -6,7 +6,7 @@
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r1, #1
     ldrb	r0, [r2, #16]
     orr	r0, r1
@@ -33,7 +33,7 @@
     push	{r4, lr}
     ldr	r4, [sp, #12]
     bl	F_080DEFAC
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #31
     and	r4, r0
     lsl	r4, r4, #2

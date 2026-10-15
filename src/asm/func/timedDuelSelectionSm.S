@@ -2,7 +2,7 @@
 .thumb
 TimedDuelSelectionSm:
     push	{lr}
-    ldr	r2, =0x0202B000
+    ldr	r2, =TimedDuelScreen
     ldrb	r1, [r2, #11]
     movs	r0, #16
     and	r0, r1
@@ -42,7 +42,7 @@ TimedDuelSelectionSm:
     bl	F_080C87A0
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r2, =0x0202B000
+    ldr	r2, =TimedDuelScreen
     movs	r0, #16
     neg	r0, r0
     ldrb	r1, [r2, #10]

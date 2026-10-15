@@ -3,7 +3,7 @@
     push	{r4, lr}
     ldr	r4, =duel_id_pairs
     ldr	r3, =duel_id_pair_index
-    ldr	r2, =0x097F4738
+    ldr	r2, =debug_story_duels
     lsl	r1, r0, #7
     add	r1, r1, r0
     lsl	r1, r1, #2

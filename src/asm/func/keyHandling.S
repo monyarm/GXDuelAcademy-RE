@@ -6,12 +6,12 @@ KeyHandling:
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =0x04000130
+    ldr	r0, =REG_KEYINPUT
     ldrh	r0, [r0, #0]
     mvn	r0, r0
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #163
     lsl	r0, r0, #1
     add	r3, r2, r0

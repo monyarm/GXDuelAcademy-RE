@@ -225,7 +225,7 @@ ProcessMonsterRecord:
     lsl	r0, r1, #31
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r3, #130
     lsl	r3, r3, #2
     add	r1, r1, r3
@@ -244,7 +244,7 @@ ProcessMonsterRecord:
     add	r1, r2, #0
     movs	r2, #104
     bl	F_08026F30
-    ldr	r1, =0x02020630
+    ldr	r1, =UnkRam_02020630
     movs	r0, #212
     lsl	r0, r0, #2
     add	r1, r1, r0

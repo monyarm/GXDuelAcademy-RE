@@ -9,7 +9,7 @@ BlitTilesToVram:
     lsl	r2, r2, #24
     lsr	r7, r2, #24
     movs	r5, #0
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     ldrh	r2, [r1, #8]
     lsl	r0, r2, #22
     lsr	r0, r0, #24

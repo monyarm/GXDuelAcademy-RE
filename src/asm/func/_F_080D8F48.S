@@ -1,7 +1,7 @@
 .file "_F_080D8F48.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -10,7 +10,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     ldr	r0, [r4, #112]
     movs	r1, #240
     lsl	r1, r1, #9
@@ -27,7 +27,7 @@
     movs	r0, #0
     bl	F_080D7190
 .L_skip:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -36,7 +36,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     ldr	r0, [r4, #112]
     movs	r1, #240
     lsl	r1, r1, #9
@@ -56,7 +56,7 @@
     movs	r0, #1
     bl	F_080D7190
 .L_skip_3:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #164
     lsl	r3, r3, #1
     add	r0, r0, r3
@@ -65,7 +65,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     ldr	r0, [r4, #112]
     movs	r1, #240
     lsl	r1, r1, #9
@@ -96,7 +96,7 @@
     ldrh	r0, [r4, #4]
     add	r0, #1
     strh	r0, [r4, #4]
-    ldr	r1, =0x097F2844
+    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
     ldrb	r3, [r3, #0]
     lsl	r0, r3, #25
     lsr	r0, r0, #26
@@ -145,7 +145,7 @@
     beq	.L_skip_9
     movs	r0, #2
     bl	F_080E6D88
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r2, r0, #0
     add	r2, #117
     movs	r1, #127

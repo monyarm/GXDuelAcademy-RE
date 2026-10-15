@@ -4,14 +4,14 @@ RankAndDormEvaluationSm:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #16
     movs	r7, #0
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     movs	r2, #170
     lsl	r2, r2, #1
     add	r1, r0, r2
     movs	r0, #128
     ldrb	r3, [r1, #0]
     and	r0, r3
-    ldr	r5, =0x03001800
+    ldr	r5, =UnkRam_03001800
     cmp	r0, #0
     bne	.L_skip
     strh	r7, [r5, #0]
@@ -67,7 +67,7 @@ RankAndDormEvaluationSm:
     mov	r1, sp
     movs	r0, #35
     strh	r0, [r1, #2]
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r0, =0x0000020E
     add	r3, r2, r0
     ldrb	r1, [r3, #0]
@@ -125,7 +125,7 @@ RankAndDormEvaluationSm:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
     lsr	r5, r0, #28
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r0, =0x0000020E
     add	r3, r2, r0
     ldrb	r1, [r3, #0]
@@ -176,14 +176,14 @@ RankAndDormEvaluationSm:
     cmp	r5, r4
     bls	.L_skip_15
     mov	r2, sp
-    ldr	r1, =0x097D70D0
+    ldr	r1, =L_08017D7000 + 0xD0
     b	.L_skip_16
     .ltorg
 .L_skip_15:
     cmp	r5, r4
     bcs	.L_skip_17
     mov	r2, sp
-    ldr	r1, =0x097D7108
+    ldr	r1, =L_08017D7100 + 0x8
 .L_skip_16:
     lsl	r0, r4, #1
     add	r0, r0, r1
@@ -194,12 +194,12 @@ RankAndDormEvaluationSm:
     .ltorg
 .L_skip_17:
     mov	r2, sp
-    ldr	r1, =0x097D70EC
+    ldr	r1, =L_08017D7000 + 0xEC
     lsl	r0, r4, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     strh	r0, [r2, #0]
-    ldr	r0, =0x03001800
+    ldr	r0, =UnkRam_03001800
     ldrh	r0, [r0, #2]
     cmp	r0, #0
     bne	.L_skip_18
@@ -270,7 +270,7 @@ RankAndDormEvaluationSm:
     movs	r0, #120
     bl	F_080E6A78
 .L_skip_18:
-    ldr	r5, =0x03001800
+    ldr	r5, =UnkRam_03001800
     movs	r0, #1
     strh	r0, [r5, #2]
     movs	r0, #5
@@ -307,7 +307,7 @@ RankAndDormEvaluationSm:
     add	r0, r4, #0
     movs	r1, #0
     bl	SetPlayerRankBits
-    ldr	r1, =0x03001800
+    ldr	r1, =UnkRam_03001800
     movs	r0, #0
     strh	r0, [r1, #2]
     b	.L_skip_10
@@ -347,7 +347,7 @@ RankAndDormEvaluationSm:
     strh	r0, [r1, #8]
     b	.L_skip_31
 .L_skip_30:
-    ldr	r0, =0x03002EC0
+    ldr	r0, =UnkRam_03002EC0
     movs	r3, #36
     ldrsh	r0, [r0, r3]
     cmp	r0, #1
@@ -468,7 +468,7 @@ RankAndDormEvaluationSm:
     strh	r0, [r5, #2]
     b	.L_skip_10
 .L_skip_45:
-    ldr	r0, =0x03002EC0
+    ldr	r0, =UnkRam_03002EC0
     movs	r2, #36
     ldrsh	r0, [r0, r2]
     cmp	r0, #0
@@ -611,7 +611,7 @@ RankAndDormEvaluationSm:
 .L_skip_55:
     bl	F_080E6EF8
 .L_skip_11:
-    ldr	r1, =0x03001800
+    ldr	r1, =UnkRam_03001800
     ldrh	r0, [r1, #0]
     add	r0, #1
     strh	r0, [r1, #0]

@@ -1,7 +1,7 @@
 .file "_F_0809E280.S"
 .thumb
     push	{lr}
-    ldr	r2, =0x097D6FAC
+    ldr	r2, =table_17D6FAC
     lsl	r0, r0, #2
     add	r0, r0, r2
     ldr	r2, [r0, #0]

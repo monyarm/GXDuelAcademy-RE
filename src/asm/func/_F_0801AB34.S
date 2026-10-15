@@ -3,7 +3,7 @@
     push	{lr}
     add	r2, r0, #0
     add	r3, r1, #0
-    ldr	r1, =0x020278D0
+    ldr	r1, =PromptState
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1

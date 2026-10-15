@@ -24,7 +24,7 @@
     orr	r1, r0
     strh	r1, [r3, #22]
 .L_skip_3:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r2, r0
@@ -50,7 +50,7 @@
     and	r0, r3
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r0, =0x0947240C
+    ldr	r0, =str_special_summon_a_monster_via_fusion_good
     bl	ExamDialogueShow
 .L_skip_4:
     ldrb	r1, [r7, #0]

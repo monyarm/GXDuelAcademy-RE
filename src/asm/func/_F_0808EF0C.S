@@ -17,7 +17,7 @@
     bne	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     ldrb	r4, [r5, #14]
     cmp	r4, #1
     beq	.L_skip_3
@@ -33,7 +33,7 @@
     beq	.L_skip_6
     b	.L_skip_2
 .L_skip_5:
-    ldr	r0, =0x06013800
+    ldr	r0, =OBJ_VRAM + 0x3800
     ldr	r1, =ui_duel_lp_digits
     movs	r2, #26
     movs	r3, #2
@@ -48,7 +48,7 @@
     add	r8, r1
     cmp	r5, #0
     bne	.L_loop
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     mov	r0, r8
     add	r0, #1
     strh	r0, [r4, #14]
@@ -64,7 +64,7 @@
     add	r1, r6, #0
     mov	r2, r9
     bl	F_0808EE60
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     ldrh	r2, [r3, #6]
     add	r2, #1
     strh	r2, [r3, #6]
@@ -92,7 +92,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #253
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -120,7 +120,7 @@
     movs	r1, #1
     mov	sl, r1
 .L_skip_10:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r1, [r0, #12]
     lsl	r4, r1, #16
     ldrh	r0, [r0, #10]
@@ -193,7 +193,7 @@
     add	r1, r5, #0
     mov	r2, r9
     bl	F_0808EE60
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     strh	r4, [r1, #10]
     lsr	r0, r4, #16
     strh	r0, [r1, #12]
@@ -202,7 +202,7 @@
     strh	r5, [r1, #10]
     strh	r5, [r1, #12]
 .L_skip_7:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
     strb	r0, [r1, #14]

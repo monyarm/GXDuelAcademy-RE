@@ -57,7 +57,7 @@
     bl	BiosMod
     cmp	r0, #9
     bhi	.L_skip_5
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r0, =0x00000212
     add	r1, r2, r0
     ldr	r0, =0x000003F1

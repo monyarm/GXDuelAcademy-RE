@@ -4,8 +4,8 @@
     mov	r7, r9
     mov	r6, r8
     push	{r6, r7}
-    ldr	r1, =0x097F3908
-    ldr	r2, =0x02019E60
+    ldr	r1, =credits_roll0
+    ldr	r2, =UnkRam_02019E60
     ldrb	r3, [r2, #4]
     lsl	r0, r3, #2
     add	r0, r0, r1
@@ -34,11 +34,11 @@
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    ldr	r0, =0x0600F800
+    ldr	r0, =VRAM + 0xF800
     movs	r1, #128
     lsl	r1, r1, #4
     bl	FastClearMemory
-    ldr	r1, =0x02019E60
+    ldr	r1, =UnkRam_02019E60
     ldrb	r2, [r1, #10]
     lsl	r0, r2, #2
     add	r0, r0, r7
@@ -46,7 +46,7 @@
     cmp	r0, #0
     beq	.L_skip_5
     add	r5, r1, #0
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     mov	r8, r3
     ldr	r0, =font_desc_glyphs
     mov	r9, r0
@@ -119,7 +119,7 @@
     lsl	r0, r0, #2
     add	r0, #1
     lsl	r0, r0, #5
-    ldr	r3, =0x06008000
+    ldr	r3, =VRAM + 0x8000
     add	r0, r0, r3
     movs	r1, #0
     bl	F_080E0A84
@@ -127,7 +127,7 @@
     lsl	r0, r1, #2
     add	r0, r0, r7
     ldr	r0, [r0, #0]
-    ldr	r1, =0x097D7564
+    ldr	r1, =blank_string
     bl	F_080E22A0
     cmp	r0, #0
     bne	.L_skip_8
@@ -144,7 +144,7 @@
     cmp	r0, #0
     bne	.L_loop
 .L_skip_5:
-    ldr	r0, =0x02019E60
+    ldr	r0, =UnkRam_02019E60
     ldrb	r2, [r0, #10]
     lsl	r1, r2, #1
     add	r1, r1, r2
@@ -167,7 +167,7 @@
     add	r5, r7, #0
 .L_loop_2:
     ldr	r0, [r5, #0]
-    ldr	r1, =0x097D7564
+    ldr	r1, =blank_string
     bl	F_080E22A0
     cmp	r0, #0
     beq	.L_skip_11
@@ -184,7 +184,7 @@
 .L_skip_12:
     add	r5, #4
     add	r6, #1
-    ldr	r0, =0x02019E60
+    ldr	r0, =UnkRam_02019E60
     ldrb	r0, [r0, #10]
     cmp	r6, r0
     blt	.L_loop_2
@@ -201,7 +201,7 @@
     add	r1, #1
     movs	r5, #0
     strh	r1, [r2, #14]
-    ldr	r4, =0x04000052
+    ldr	r4, =REG_BLDALPHA
     lsl	r1, r1, #16
     lsr	r3, r1, #16
     lsr	r1, r1, #17
@@ -245,7 +245,7 @@
     add	r1, #1
     movs	r4, #0
     strh	r1, [r3, #14]
-    ldr	r3, =0x04000052
+    ldr	r3, =REG_BLDALPHA
     lsl	r1, r1, #16
     lsr	r2, r1, #16
     lsr	r1, r1, #17
@@ -296,11 +296,11 @@
     movs	r0, #0
     b	.L_return
 .L_skip_2:
-    ldr	r0, =0x0600F800
+    ldr	r0, =VRAM + 0xF800
     movs	r1, #128
     lsl	r1, r1, #4
     bl	FastClearMemory
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #0
     strh	r0, [r1, #0]
     movs	r0, #1

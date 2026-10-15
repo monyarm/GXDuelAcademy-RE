@@ -1,7 +1,7 @@
 .file "_F_0808E218.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -9,7 +9,7 @@
     neg	r0, r1
     orr	r0, r1
     lsr	r4, r0, #31
-    ldr	r6, =0x02019F00
+    ldr	r6, =DuelState
     ldrb	r0, [r6, #14]
     cmp	r0, #0
     beq	.L_skip
@@ -20,7 +20,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =ui_duel_text_just_a_moment_pal_0
     movs	r2, #192
     bl	LoadDataInWordChuncks
@@ -33,14 +33,14 @@
     beq	.L_skip_3
     movs	r3, #16
 .L_skip_3:
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     movs	r2, #16
     bl	F_080E3D74
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     ldr	r0, =duel_text_just_a_moment_layouts
     add	r0, r5, r0
     ldr	r1, [r0, #0]
-    ldr	r2, =0x0200000A
+    ldr	r2, =UnkRam_0200000A
     add	r0, r4, #0
     movs	r3, #1
     bl	F_080E4618
@@ -59,7 +59,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_2:
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     add	r0, r4, #0
     movs	r1, #0
     movs	r2, #0

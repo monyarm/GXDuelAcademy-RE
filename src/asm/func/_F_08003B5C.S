@@ -12,7 +12,7 @@
     lsl	r5, r5, #16
     lsr	r5, r5, #16
     bl	F_08002628
-    ldr	r3, =0x0200A240
+    ldr	r3, =UnkRam_0200A240
     ldr	r1, =0x00003FFF
     and	r1, r4
     lsl	r1, r1, #3

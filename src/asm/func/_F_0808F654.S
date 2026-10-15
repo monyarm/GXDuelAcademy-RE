@@ -30,7 +30,7 @@
     lsr	r3, r3, #24
     cmp	r3, #26
     bhi	.L_skip
-    ldr	r1, =0x090A053E
+    ldr	r1, =token_records
     lsr	r0, r0, #13
     sub	r0, #16
     add	r0, r0, r1
@@ -53,7 +53,7 @@
     lsr	r0, r0, #24
     cmp	r0, #26
     bhi	.L_skip_3
-    ldr	r3, =0x090A053E
+    ldr	r3, =token_records
     lsl	r1, r2, #2
     add	r1, r1, r2
     lsl	r1, r1, #4
@@ -93,7 +93,7 @@
     lsr	r0, r0, #24
     cmp	r0, #26
     bhi	.L_skip_5
-    ldr	r3, =0x090A053E
+    ldr	r3, =token_records
     lsl	r1, r2, #2
     add	r1, r1, r2
     lsl	r1, r1, #4
@@ -172,7 +172,7 @@
     blt	.L_skip_11
     movs	r1, #225
     lsl	r1, r1, #1
-    ldr	r2, =scene_card_info_trap_card_frame
+    ldr	r2, =scene_card_info_spell_trap_card_frame
     movs	r0, #224
     bl	F_0808F434
     b	.L_skip_12
@@ -180,7 +180,7 @@
 .L_skip_11:
     movs	r1, #225
     lsl	r1, r1, #1
-    ldr	r2, =scene_card_info_ritual_card_frame
+    ldr	r2, =scene_card_info_monster_card_frame
     movs	r0, #224
     bl	F_0808F434
 .L_skip_12:
@@ -191,7 +191,7 @@
     lsr	r0, r0, #24
     cmp	r0, #26
     bhi	.L_skip_13
-    ldr	r0, =0x050003C0
+    ldr	r0, =OBJ_PLTT + 0x1C0
     ldr	r1, =card_frame_palettes_token
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -199,7 +199,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r4, =0x050003C0
+    ldr	r4, =OBJ_PLTT + 0x1C0
     add	r0, r5, #0
     bl	F_080DD7C4
     add	r1, r0, #0
@@ -217,7 +217,7 @@
     bge	.L_skip_17
     b	.L_skip_18
 .L_skip_17:
-    ldr	r0, =0x050003E0
+    ldr	r0, =OBJ_PLTT + 0x1E0
     mov	r9, r0
     ldr	r4, [sp, #0]
     sub	r4, #1
@@ -261,7 +261,7 @@
     beq	.L_skip_20
     b	.L_skip_18
 .L_skip_15:
-    ldr	r0, =0x050003E0
+    ldr	r0, =OBJ_PLTT + 0x1E0
     ldr	r1, =icon_attribute_small_trap_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -278,7 +278,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
-    ldr	r0, =0x050003E0
+    ldr	r0, =OBJ_PLTT + 0x1E0
     ldr	r1, =icon_attribute_small_spell_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -292,7 +292,7 @@
     cmp	r1, #0
     beq	.L_skip_18
 .L_skip_21:
-    ldr	r0, =0x050002E0
+    ldr	r0, =OBJ_PLTT + 0xE0
     ldr	r1, =ui_duel_subtype_marks_pal_main
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -324,7 +324,7 @@
     orr	r0, r1
     movs	r1, #129
     lsl	r1, r1, #2
-    ldr	r2, =0x09113A28
+    ldr	r2, =ui_duel_small_icons + 0x20
     movs	r3, #0
     bl	F_0808F314
     add	r4, #1

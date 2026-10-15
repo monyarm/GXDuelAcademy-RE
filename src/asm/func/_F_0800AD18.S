@@ -1,7 +1,7 @@
 .file "_F_0800AD18.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrh	r0, [r4, #8]
     ldrb	r1, [r4, #14]
     add	r2, r4, #0
@@ -153,7 +153,7 @@
 .L_skip_11:
     movs	r1, #0
 .L_skip_27:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     strh	r1, [r0, #8]
     ldrb	r0, [r2, #14]
     add	r0, #1
@@ -162,7 +162,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r0, [r0, #8]
     bl	F_08099C84
     cmp	r0, #0

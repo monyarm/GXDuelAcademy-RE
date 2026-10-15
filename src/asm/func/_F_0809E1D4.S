@@ -1,7 +1,7 @@
 .file "_F_0809E1D4.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     ldr	r2, =0x00001C08
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -22,17 +22,17 @@
     movs	r1, #192
     lsl	r1, r1, #9
     bl	CallsFastClearMemory
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #242
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldr	r1, =F_0809E018+1
     str	r1, [r0, #0]
-    ldr	r0, =0x030019B0
+    ldr	r0, =UnkRam_030019B0
     bl	F_080A7D64
     bl	F_080A17A8
     movs	r5, #0
-    ldr	r4, =0x097D70A4
+    ldr	r4, =L_08017D7000 + 0xA4
 .L_loop:
     ldrh	r1, [r4, #4]
     ldr	r2, [r4, #0]

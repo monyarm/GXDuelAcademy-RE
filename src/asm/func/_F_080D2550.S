@@ -1,7 +1,7 @@
 .file "_F_080D2550.S"
 .thumb
     movs	r3, #0
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r2, r0, #6
     movs	r1, #47
 .L_loop:

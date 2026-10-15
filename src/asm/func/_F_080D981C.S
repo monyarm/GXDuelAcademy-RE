@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     movs	r5, #0
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -21,7 +21,7 @@
     add	r4, #1
     cmp	r4, #47
     ble	.L_loop
-    ldr	r2, =0x0203B540
+    ldr	r2, =ShopState
     add	r1, r5, #7
     asr	r1, r1, #3
     add	r1, #2

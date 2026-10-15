@@ -5,7 +5,7 @@
     add	r3, r0, #0
     cmp	r3, #0
     beq	.L_skip
-    ldr	r1, =0x0203B540
+    ldr	r1, =ShopState
     add	r1, #216
     movs	r0, #64
     ldrb	r2, [r1, #0]
@@ -15,7 +15,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r2, =0x0203B540
+    ldr	r2, =ShopState
     add	r1, r2, #0
     add	r1, #216
     movs	r0, #65
@@ -40,7 +40,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r2, =0x0203B540
+    ldr	r2, =ShopState
     add	r1, r2, #0
     add	r1, #216
     movs	r0, #65

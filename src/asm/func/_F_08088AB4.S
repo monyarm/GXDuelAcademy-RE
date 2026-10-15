@@ -4,8 +4,8 @@
     mov	r7, r8
     push	{r7}
     sub	sp, #4
-    ldr	r3, =0x0200BBB0
-    ldr	r2, =0x0200A270
+    ldr	r3, =CardListData
+    ldr	r2, =CardListParams
     ldr	r1, [r2, #0]
     lsl	r1, r1, #11
     ldrh	r4, [r2, #0]
@@ -51,7 +51,7 @@
     cmp	r5, r0
     blt	.L_loop
 .L_skip_2:
-    ldr	r2, =0x0200A270
+    ldr	r2, =CardListParams
     ldr	r1, =0x000070BE
     add	r0, r3, r1
     ldr	r1, =0x000003FF

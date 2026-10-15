@@ -1,7 +1,7 @@
 .file "_F_0809B9AC.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, =0x00000437
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -29,7 +29,7 @@
     .word .L_case_10
     .word .L_case
 .L_case_2:
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r0, [r0, #0]
     cmp	r0, #3
     beq	.L_return
@@ -41,7 +41,7 @@
     bl	F_0809AB78
     b	.L_return
 .L_case_7:
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     ldrb	r0, [r0, #0]
     cmp	r0, #3
     beq	.L_return

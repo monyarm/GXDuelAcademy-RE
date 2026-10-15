@@ -9,7 +9,7 @@
     movs	r0, #250
     lsl	r0, r0, #3
     str	r0, [r1, #0]
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     movs	r1, #135
     lsl	r1, r1, #3
     add	r0, r0, r1

@@ -13,7 +13,7 @@
     ldr	r0, =0x000070C4
     add	r1, r6, #0
     mul	r1, r0
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     add	r1, r1, r0
     mov	r9, r1
     ldr	r1, =0x000070BE

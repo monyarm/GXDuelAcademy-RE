@@ -13,7 +13,7 @@
     add	r5, r0, #0
     bl	StringLength
     add	r6, r0, #0
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -31,8 +31,8 @@
     movs	r0, #28
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -81,7 +81,7 @@
     movs	r6, #1
     movs	r7, #0
 .L_loop:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -138,7 +138,7 @@
     cmp	r7, #35
     ble	.L_loop
 .L_skip_4:
-    ldr	r0, =0x06012800
+    ldr	r0, =OBJ_VRAM + 0x2800
     movs	r1, #0
     bl	F_080E0EA4
     pop	{r3}

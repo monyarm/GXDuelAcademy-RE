@@ -8,7 +8,7 @@
     sub	sp, #16
     movs	r0, #12
     str	r0, [sp, #8]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r1, =0x0000020A
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -35,12 +35,12 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r2, =0x0946C1EC
+    ldr	r2, =str_correct
     mov	r8, r2
     mov	r0, r8
     bl	StringLength
     ldr	r2, =font_desc_width
-    ldr	r3, =0x02006190
+    ldr	r3, =TextState
     ldrb	r3, [r3, #8]
     lsl	r1, r3, #30
     lsr	r1, r1, #31
@@ -86,7 +86,7 @@
     add	r0, r4, #0
     bl	StringLength
     add	r0, #6
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldrb	r2, [r2, #8]
     lsl	r1, r2, #30
     lsr	r1, r1, #31
@@ -117,7 +117,7 @@
     add	r0, r4, #0
     bl	StringLength
     add	r0, #1
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldrb	r2, [r2, #8]
     lsl	r1, r2, #30
     lsr	r1, r1, #31
@@ -150,7 +150,7 @@
     add	r0, r4, #0
     bl	StringLength
     add	r0, #4
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldrb	r2, [r2, #8]
     lsl	r1, r2, #30
     lsr	r1, r1, #31
@@ -178,7 +178,7 @@
     add	r0, r4, #0
     bl	StringLength
     add	r0, #1
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     ldrb	r2, [r2, #8]
     lsl	r1, r2, #30
     lsr	r1, r1, #31
@@ -214,11 +214,11 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r4, =0x0946C1F4
+    ldr	r4, =str_incorrect
     add	r0, r4, #0
     bl	StringLength
     ldr	r2, =font_desc_width
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     ldrb	r1, [r1, #8]
     lsl	r1, r1, #30
     lsr	r1, r1, #31
@@ -253,7 +253,7 @@
     bl	F_080897FC
     bl	F_08089850
     ldr	r2, =0x00002001
-    ldr	r4, =0x0946C1DA
+    ldr	r4, =str_timed_duel_score
     movs	r0, #2
     movs	r1, #9
     add	r3, r4, #0
@@ -274,7 +274,7 @@
     add	r3, r6, #0
     bl	F_080E089C
     bl	F_080898CC
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r5, =0x0000020E
     add	r1, r1, r5
     movs	r0, #127

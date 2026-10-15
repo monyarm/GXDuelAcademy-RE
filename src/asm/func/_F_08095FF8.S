@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r0, [r0, #28]
     lsl	r1, r0, #20
     lsr	r1, r1, #20
@@ -14,7 +14,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r4, =0x020278D0
+    ldr	r4, =PromptState
     ldr	r0, =0x00000805
     add	r4, r4, r0
     ldrb	r1, [r4, #0]
@@ -44,7 +44,7 @@
     add	r1, r6, #0
     bl	F_080E30D8
 .L_skip:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000801
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
@@ -69,7 +69,7 @@
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0x00000FFF
     ldrh	r3, [r1, #28]
     and	r0, r3
@@ -79,7 +79,7 @@
 .L_skip_3:
     ldrb	r0, [r1, #27]
     add	r0, #18
-    ldr	r3, =0x020278D0
+    ldr	r3, =PromptState
     ldr	r4, =0x00000805
     add	r2, r3, r4
     movs	r1, #128
@@ -95,7 +95,7 @@
     add	r1, r1, r2
     lsl	r1, r1, #16
     orr	r0, r1
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r3, #254
     lsl	r3, r3, #1
     add	r1, r1, r3
@@ -109,7 +109,7 @@
     b	.L_case_6
     .ltorg
 .L_case_2:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r0, [r0, #6]
     lsr	r0, r0, #1
     movs	r1, #1
@@ -118,7 +118,7 @@
     beq	.L_skip_4
     b	.L_case_6
 .L_skip_4:
-    ldr	r2, =0x020278D0
+    ldr	r2, =PromptState
     ldr	r4, =0x00000805
     add	r1, r2, r4
     movs	r0, #128
@@ -147,7 +147,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r2, =0x020278D0
+    ldr	r2, =PromptState
     ldr	r0, =0x00000805
     add	r1, r2, r0
     movs	r0, #128
@@ -198,7 +198,7 @@
     add	r0, r4, #0
     movs	r1, #64
     bl	F_080E2DF4
-    ldr	r2, =0x020278D0
+    ldr	r2, =PromptState
     ldr	r3, =0x00000805
     add	r0, r2, r3
     movs	r3, #128
@@ -260,7 +260,7 @@
     add	r0, r4, #0
     movs	r1, #64
     bl	F_080E2DF4
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r0, [r0, #6]
     lsr	r0, r0, #1
     movs	r1, #1
@@ -269,7 +269,7 @@
     beq	.L_skip_10
     b	.L_case_6
 .L_skip_10:
-    ldr	r2, =0x020278D0
+    ldr	r2, =PromptState
     ldr	r3, =0x00000805
     add	r0, r2, r3
     movs	r3, #128
@@ -301,7 +301,7 @@
     b	.L_case_6
 .L_case_4:
     movs	r7, #1
-    ldr	r1, =0x020280E4
+    ldr	r1, =UnkRam_020280E4
     mov	r9, r1
 .L_loop:
     movs	r2, #0
@@ -360,7 +360,7 @@
     cmp	r7, #20
     ble	.L_loop
     ldr	r1, =type_ptr_table_main
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000814
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
@@ -375,7 +375,7 @@
     .ltorg
 .L_case_5:
     movs	r7, #1
-    ldr	r3, =0x020280E4
+    ldr	r3, =UnkRam_020280E4
     mov	sl, r3
     movs	r4, #32
     mov	r9, r4
@@ -430,8 +430,8 @@
     add	r7, #1
     cmp	r7, #6
     ble	.L_loop_2
-    ldr	r1, =0x097D7B9C
-    ldr	r0, =0x020278D0
+    ldr	r1, =type_ptr_table_main + 0x64
+    ldr	r0, =PromptState
     ldr	r3, =0x00000814
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
@@ -443,7 +443,7 @@
     movs	r1, #82
     bl	F_08095688
 .L_case_6:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r4, =0x00000805
     add	r0, r0, r4
     ldrb	r2, [r0, #0]

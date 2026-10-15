@@ -9,7 +9,7 @@
     lsr	r0, r0, #16
     cmp	r0, #26
     bhi	.L_return
-    ldr	r1, =0x0200A240
+    ldr	r1, =UnkRam_0200A240
     movs	r0, #2
     ldrb	r2, [r1, #0]
     orr	r0, r2

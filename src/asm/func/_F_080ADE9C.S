@@ -37,7 +37,7 @@
     bl	F_080DE6C8
 .L_skip_5:
     add	r1, r0, #0
-    ldr	r0, =0x02006190
+    ldr	r0, =TextState
     ldrh	r0, [r0, #10]
     lsl	r0, r0, #20
     lsr	r0, r0, #22

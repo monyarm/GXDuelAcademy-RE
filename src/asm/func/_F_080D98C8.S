@@ -9,7 +9,7 @@
     bl	F_080D9874
     movs	r0, #132
     lsl	r0, r0, #1
-    ldr	r1, =0x0203B540
+    ldr	r1, =ShopState
     add	r1, #114
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #23

@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     bl	F_080A80C0
-    ldr	r4, =0x03000040
+    ldr	r4, =SysState
     movs	r1, #242
     lsl	r1, r1, #1
     add	r0, r4, r1
@@ -11,7 +11,7 @@
     movs	r0, #128
     lsl	r0, r0, #19
     strh	r1, [r0, #0]
-    ldr	r0, =0x03001930
+    ldr	r0, =MapScreen
     ldr	r2, =0x00001538
     add	r0, r0, r2
     ldr	r0, [r0, #0]

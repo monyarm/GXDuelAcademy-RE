@@ -28,7 +28,7 @@
     and	r0, r1
     strb	r0, [r4, #8]
     movs	r5, #0
-    ldr	r7, =0x02027860
+    ldr	r7, =TargetSelect
 .L_loop:
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #31
@@ -57,7 +57,7 @@
     cmp	r0, #0
     beq	.L_skip_7
 .L_loop_2:
-    ldr	r0, =0x09467C66
+    ldr	r0, =str_select_monster_to_offer_as_a_tribute
     bl	AskYesOrNoQuestion
     ldr	r0, [r6, #0]
     ldr	r1, =0xFFFC03FF
@@ -75,7 +75,7 @@
     ble	.L_loop
     b	.L_skip_8
 .L_skip:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -118,7 +118,7 @@
     b	.L_return
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x0946ADF4
+    ldr	r0, =str_will_you_offer_a_monster_on_your_field_t
     bl	AskYesOrNoQuestion
     ldr	r2, =EffectContext
     movs	r0, #248

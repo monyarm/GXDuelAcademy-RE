@@ -1,11 +1,11 @@
 .file "_F_080A88AC.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     add	r0, r4, #0
     movs	r1, #84
     bl	FastClearMemory
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74

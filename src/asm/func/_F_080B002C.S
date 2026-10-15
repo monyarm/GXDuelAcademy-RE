@@ -1,7 +1,7 @@
 .file "_F_080B002C.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r5, =0x0200A2A0
+    ldr	r5, =CardListScreen
     ldr	r0, =0x00001804
     add	r1, r5, r0
     movs	r2, #1
@@ -47,7 +47,7 @@
     lsl	r0, r3, #3
     cmp	r1, r0
     blt	.L_skip_4
-    ldr	r4, =0x0600140C
+    ldr	r4, =VRAM + 0x140C
     movs	r2, #6
     movs	r3, #0
     add	r1, r4, #0
@@ -103,7 +103,7 @@
     cmp	r2, #0
     bgt	.L_loop_3
     movs	r2, #0
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x0000140C
     add	r3, r0, r1
     movs	r5, #129
@@ -167,7 +167,7 @@
     lsl	r2, r2, #1
     add	r0, r3, r2
     strh	r0, [r4, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #242
     lsl	r3, r3, #1
     add	r1, r0, r3

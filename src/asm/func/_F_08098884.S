@@ -16,7 +16,7 @@
     lsl	r3, r3, #24
     lsr	r3, r3, #24
     lsl	r0, r3, #5
-    ldr	r1, =0x05000200
+    ldr	r1, =OBJ_PLTT
     add	r0, r0, r1
     ldr	r1, =duelist_pal_root
     lsl	r6, r6, #2
@@ -32,7 +32,7 @@
     add	r4, r4, r0
     ldr	r4, [r4, #0]
     lsl	r0, r5, #5
-    ldr	r2, =0x06010000
+    ldr	r2, =OBJ_VRAM
     add	r7, r0, r2
     movs	r1, #0
     add	r5, #16
@@ -92,7 +92,7 @@
     cmp	r0, #3
     ble	.L_loop_2
     ldr	r0, [sp, #0]
-    ldr	r1, =0x06010000
+    ldr	r1, =OBJ_VRAM
     add	r7, r0, r1
     mov	r1, r9
     cmp	r1, #1

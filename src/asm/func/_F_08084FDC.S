@@ -7,23 +7,23 @@
     movs	r1, #192
     lsl	r1, r1, #9
     bl	FastClearMemory
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     bl	F_080E3ED8
-    ldr	r0, =0x0202B4D0
+    ldr	r0, =UnkRam_0202B4D0
     bl	F_080E137C
     bl	F_080E254C
     movs	r4, #128
     lsl	r4, r4, #19
     movs	r0, #0
     strh	r0, [r4, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r5, #0
     movs	r1, #1
     strh	r1, [r0, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #4
     strh	r0, [r1, #0]
     add	r1, #2
@@ -35,16 +35,16 @@
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000140
+    ldr	r0, =PLTT + 0x140
     ldr	r1, =bg_menu_d_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06004020
+    ldr	r0, =VRAM + 0x4020
     ldr	r1, =bg_menu_d
     movs	r2, #146
     lsl	r2, r2, #4
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06000800
+    ldr	r0, =VRAM + 0x800
     ldr	r1, =bg_menu_d_map_0
     ldr	r2, =0x0000141E
     str	r5, [sp, #0]
@@ -57,7 +57,7 @@
     orr	r0, r1
     strh	r0, [r4, #0]
     movs	r0, #74
-    ldr	r2, =0x06000382
+    ldr	r2, =VRAM + 0x382
     movs	r1, #0
 .L_loop_2:
     add	r4, r2, #0
@@ -83,7 +83,7 @@
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r1, #2
     ldrb	r0, [r2, #8]
     orr	r1, r0
@@ -100,7 +100,7 @@
 .L_loop_3:
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r4, =0x0946C736
+    ldr	r4, =str_transmission_error
     add	r0, r4, #0
     bl	F_080DE72C
     add	r5, r0, #0
@@ -119,10 +119,10 @@
     movs	r2, #7
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r0, =0x06004940
+    ldr	r0, =VRAM + 0x4940
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFFE01FF
     and	r0, r1

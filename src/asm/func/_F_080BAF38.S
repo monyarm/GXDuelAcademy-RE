@@ -1,7 +1,7 @@
 .file "_F_080BAF38.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x06012B40
+    ldr	r0, =OBJ_VRAM + 0x2B40
     ldr	r1, =ui_hand_cursor
     movs	r2, #4
     movs	r3, #8

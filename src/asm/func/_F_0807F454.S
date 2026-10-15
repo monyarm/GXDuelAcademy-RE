@@ -19,7 +19,7 @@
     .word .L_case_4
     .word .L_case_4
 .L_case:
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #1
     beq	.L_skip
@@ -27,7 +27,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_2:
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #3
     bne	.L_skip
@@ -35,7 +35,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_3:
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #1
     bne	.L_skip
@@ -43,7 +43,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_4:
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #3
     beq	.L_skip
@@ -52,7 +52,7 @@
     cmp	r2, #0
     beq	.L_skip_3
 .L_skip_2:
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     movs	r0, #1
     ldrb	r3, [r1, #10]
     orr	r0, r3

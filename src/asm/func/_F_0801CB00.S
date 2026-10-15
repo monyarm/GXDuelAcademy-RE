@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #12
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     mov	r9, r0
     ldrh	r1, [r0, #0]
     lsr	r2, r1, #15
@@ -44,7 +44,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     ldrb	r1, [r1, #1]
     and	r0, r1
@@ -94,7 +94,7 @@
     mov	r3, sl
     strb	r0, [r3, #0]
 .L_skip_2:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     ldrb	r1, [r1, #1]
     and	r0, r1

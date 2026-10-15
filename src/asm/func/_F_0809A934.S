@@ -13,13 +13,13 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #242
     lsl	r1, r1, #1
     add	r0, r0, r1

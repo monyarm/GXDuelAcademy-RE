@@ -19,7 +19,7 @@
     movs	r1, #8
 .L_skip_2:
     add	r5, r1, #0
-    ldr	r2, =0x02028240
+    ldr	r2, =UnkRam_02028240
     ldrh	r3, [r2, #0]
     add	r4, r2, #0
     cmp	r3, #0
@@ -133,7 +133,7 @@
     bx	r1
     .hword 0x0000
     push	{lr}
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     strb	r0, [r1, #6]
     bl	F_0807F350
     lsl	r0, r0, #16

@@ -1,7 +1,7 @@
 .file "_F_0801BC1C.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r4, =0x020214E0
+    ldr	r4, =UnkRam_020214E0
     ldrh	r6, [r4, #2]
     movs	r7, #20
     ldr	r5, =card_number_to_id

@@ -10,7 +10,7 @@
     bl	F_080E2634
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #8]
     cmp	r0, #0
     beq	.L_skip_2

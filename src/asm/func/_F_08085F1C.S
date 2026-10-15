@@ -1,6 +1,6 @@
 .file "_F_08085F1C.S"
 .thumb
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     movs	r0, #128
     lsl	r0, r0, #5
     ldrh	r1, [r1, #8]

@@ -11,7 +11,7 @@
     ble	.L_skip_2
     movs	r3, #16
 .L_skip_2:
-    ldr	r2, =0x03000D6C
+    ldr	r2, =UnkRam_03000D6C
     movs	r6, #128
     movs	r4, #15
 .L_loop:

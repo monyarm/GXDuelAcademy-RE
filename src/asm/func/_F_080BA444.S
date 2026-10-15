@@ -6,13 +6,13 @@
     push	{r6, r7}
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r5, =0x06001954
+    ldr	r5, =VRAM + 0x1954
     movs	r0, #128
     lsl	r0, r0, #1
     mov	r8, r0
     movs	r1, #42
     mov	r9, r1
-    ldr	r0, =0x06006000
+    ldr	r0, =VRAM + 0x6000
     movs	r1, #144
     lsl	r1, r1, #5
     bl	FastClearMemory
@@ -57,14 +57,14 @@
     cmp	r0, #7
     ble	.L_loop_2
 .L_skip:
-    ldr	r3, =0x02028250
+    ldr	r3, =UnkRam_02028250
     movs	r0, #0
     strh	r0, [r3, #6]
-    ldr	r1, =0x04000040
+    ldr	r1, =REG_WIN0H
     ldr	r2, =0x00005050
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r2, =0x04000044
+    ldr	r2, =REG_WIN0V
     mov	r1, r9
     add	r1, #14
     mov	r0, r9
@@ -78,7 +78,7 @@
     movs	r1, #80
     orr	r0, r1
     strh	r0, [r3, #8]
-    ldr	r1, =0x04000042
+    ldr	r1, =REG_WIN1H
     ldr	r2, =0x000050E0
     add	r0, r2, #0
     strh	r0, [r1, #0]

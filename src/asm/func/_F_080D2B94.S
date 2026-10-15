@@ -1,7 +1,7 @@
 .file "_F_080D2B94.S"
 .thumb
     push	{lr}
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r2, =0x000070C0
     add	r0, r1, r2
     ldr	r0, [r0, #0]
@@ -19,7 +19,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     ldr	r1, =0x000017A4
     add	r0, r0, r1
     ldr	r1, [r0, #0]

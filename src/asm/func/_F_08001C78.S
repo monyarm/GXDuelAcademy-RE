@@ -4,7 +4,7 @@
     add	r7, r0, #0
     add	r6, r1, #0
     add	r4, r2, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #230
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -42,7 +42,7 @@
     add	r1, #164
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #5
-    ldr	r6, =0x06012400
+    ldr	r6, =OBJ_VRAM + 0x2400
     add	r1, r1, r6
     add	r2, r7, #0
     add	r2, #166
@@ -72,7 +72,7 @@
     add	r0, #164
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #5
-    ldr	r6, =0x06012400
+    ldr	r6, =OBJ_VRAM + 0x2400
     add	r0, r0, r6
     str	r0, [r1, #0]
     movs	r1, #186

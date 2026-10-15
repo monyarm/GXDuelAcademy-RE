@@ -1,7 +1,7 @@
 .file "_F_080E81D0.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #250
     lsl	r0, r0, #1
     add	r6, r1, r0
@@ -98,7 +98,7 @@
 .L_skip_10:
     bl	F_08006DD8
 .L_skip_11:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #250
     lsl	r0, r0, #1
     add	r2, r2, r0

@@ -76,7 +76,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r1, =0x094697C4
+    ldr	r1, =str_select_6_d_7_cards_in_the_list
     mov	r0, sp
     movs	r2, #2
     bl	F_080E1FF0
@@ -115,7 +115,7 @@
     ldrh	r1, [r1, #0]
     movs	r2, #0
     bl	F_0805AEB0
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #2
     add	r2, r4, #0

@@ -72,7 +72,7 @@
     and	r0, r7
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r0, =0x09467FB2
+    ldr	r0, =str_there_are_no_cards_in_your_deck_that_you
     bl	AskQuestion
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -107,7 +107,7 @@
     movs	r0, #126
     b	.L_return
 .L_skip_11:
-    ldr	r0, =0x094680D0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_3
     bl	AskQuestion
     movs	r0, #127
     b	.L_return
@@ -149,7 +149,7 @@
     ldrb	r7, [r7, #0]
     lsl	r0, r7, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -235,7 +235,7 @@
     ldrb	r1, [r6, #8]
     and	r0, r1
     strb	r0, [r6, #8]
-    ldr	r4, =0x09469574
+    ldr	r4, =str_select_5_s_7_to_switch_to_defense_positi
     ldr	r0, =0x000018F9
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -313,7 +313,7 @@
     bl	F_080E6D88
     b	.L_loop
 .L_case_7:
-    ldr	r0, =0x09469518
+    ldr	r0, =str_select_opponent_s_monster_to_switch_to_d
     bl	AskQuestion
 .L_loop_2:
     movs	r0, #125
@@ -396,7 +396,7 @@
     movs	r0, #122
     b	.L_skip_17
 .L_case_3:
-    ldr	r0, =0x094680D0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_3
     bl	AskQuestion
     movs	r0, #121
     b	.L_skip_17
@@ -441,7 +441,7 @@
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

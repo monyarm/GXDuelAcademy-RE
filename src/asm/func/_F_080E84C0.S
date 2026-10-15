@@ -1,8 +1,8 @@
 .file "_F_080E84C0.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r4, =0x0400001C
-    ldr	r5, =0x0202B0C0
+    ldr	r4, =REG_BG3HOFS
+    ldr	r5, =ScreenWork
     ldrh	r3, [r5, #6]
     lsl	r2, r3, #23
     lsr	r1, r2, #23
@@ -16,7 +16,7 @@
     strh	r0, [r5, #6]
     lsr	r2, r2, #24
     strh	r2, [r4, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #249
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -79,7 +79,7 @@
     .word .L_case_6
     .word .L_case_7
 .L_case:
-    ldr	r4, =0x0202B0DC
+    ldr	r4, =ScreenWork + 0x1C
     movs	r1, #192
     lsl	r1, r1, #15
     add	r0, r4, #0
@@ -104,7 +104,7 @@
     bl	F_080E487C
     add	r0, r5, #0
     bl	F_080E4784
-    ldr	r1, =0x0400001E
+    ldr	r1, =REG_BG3VOFS
     ldrh	r4, [r4, #12]
     lsr	r0, r4, #3
     movs	r3, #164
@@ -115,7 +115,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r4, =0x0202B0DC
+    ldr	r4, =ScreenWork + 0x1C
     movs	r1, #192
     lsl	r1, r1, #15
     add	r0, r4, #0
@@ -136,7 +136,7 @@
     b	.L_case_5
     .ltorg
 .L_case_3:
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     ldrh	r6, [r5, #12]
     cmp	r6, #7
     bhi	.L_skip_11
@@ -171,7 +171,7 @@
     add	r0, r4, #0
     bl	F_080E4784
 .L_skip_12:
-    ldr	r2, =0x0400001E
+    ldr	r2, =REG_BG3VOFS
     ldrh	r3, [r5, #12]
     lsl	r1, r3, #3
     movs	r6, #164
@@ -197,7 +197,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r0, =0x0202B104
+    ldr	r0, =ScreenWork + 0x44
     movs	r1, #88
 .L_skip_14:
     movs	r2, #0
@@ -207,8 +207,8 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
-    ldr	r1, =0x0400001E
-    ldr	r2, =0x0202B0C0
+    ldr	r1, =REG_BG3VOFS
+    ldr	r2, =ScreenWork
     ldrh	r3, [r2, #12]
     lsl	r0, r3, #1
     add	r0, #96
@@ -221,14 +221,14 @@
     b	.L_case_5
     .ltorg
 .L_case_7:
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #8]
     cmp	r0, #0
     bne	.L_skip_7
     movs	r5, #0
     movs	r6, #0
 .L_loop:
-    ldr	r4, =0x0202B0DC
+    ldr	r4, =ScreenWork + 0x1C
     add	r4, r6, r4
     add	r0, r4, #0
     ldr	r1, =ui_title_menu_buttons_layout

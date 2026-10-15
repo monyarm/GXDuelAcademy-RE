@@ -3,7 +3,7 @@
     push	{lr}
     lsl	r0, r0, #16
     lsr	r0, r0, #11
-    ldr	r1, =0x06010000
+    ldr	r1, =OBJ_VRAM
     add	r0, r0, r1
     movs	r1, #32
     bl	FastClearMemory

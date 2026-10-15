@@ -39,11 +39,11 @@ DrawCardArtWithDescription:
     add	r0, r5, #0
     movs	r2, #11
     bl	BlitCardSpriteDirect
-    ldr	r0, =0x06016400
+    ldr	r0, =OBJ_VRAM + 0x6400
     movs	r1, #128
     lsl	r1, r1, #2
     bl	FastClearMemory
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     movs	r0, #2
     ldrb	r1, [r4, #8]
     orr	r0, r1
@@ -58,7 +58,7 @@ DrawCardArtWithDescription:
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r1, =0x08F58294
+    ldr	r1, =card_desc_offsets - 0x4
     lsl	r0, r5, #2
     add	r0, r0, r1
     ldr	r3, [r0, #0]
@@ -76,11 +76,11 @@ DrawCardArtWithDescription:
     add	r0, r5, #0
     movs	r2, #11
     bl	RenderCardSpriteToVram
-    ldr	r0, =0x06016400
+    ldr	r0, =OBJ_VRAM + 0x6400
     movs	r1, #128
     lsl	r1, r1, #2
     bl	FastClearMemory
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     movs	r0, #2
     ldrb	r1, [r4, #8]
     orr	r0, r1
@@ -109,8 +109,8 @@ DrawCardArtWithDescription:
     ldrb	r1, [r4, #0]
     and	r0, r1
     strb	r0, [r4, #0]
-    ldr	r5, =0x02028160
-    ldr	r0, =0x02006190
+    ldr	r5, =DuelFieldState
+    ldr	r0, =TextState
     ldrh	r0, [r0, #14]
     lsl	r0, r0, #22
 .L_loop:
@@ -140,10 +140,10 @@ DrawCardArtWithDescription:
 .L_skip_5:
     lsl	r2, r2, #24
     lsr	r2, r2, #24
-    ldr	r0, =0x06016600
+    ldr	r0, =OBJ_VRAM + 0x6600
     movs	r1, #0
     bl	BlitTilesToVram
-    ldr	r0, =0x050002E0
+    ldr	r0, =OBJ_PLTT + 0xE0
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks

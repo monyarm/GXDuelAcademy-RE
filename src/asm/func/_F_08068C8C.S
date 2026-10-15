@@ -4,7 +4,7 @@
     ldr	r3, =card_number_to_id
     ldr	r4, =PlayerDuelData
     mov	sl, r4
-    ldr	r5, =0x02020C20
+    ldr	r5, =UnkRam_02020C20
     ldr	r0, [r5, #0]
     lsl	r4, r0, #11
     lsr	r1, r4, #24
@@ -86,7 +86,7 @@
     b	.L_skip_7
     .ltorg
 .L_skip_6:
-    ldr	r4, =0x02020C20
+    ldr	r4, =UnkRam_02020C20
     movs	r1, #1
     add	r0, r1, #0
     ldrb	r2, [r4, #0]
@@ -136,7 +136,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r3, =0x02020C20
+    ldr	r3, =UnkRam_02020C20
     lsl	r0, r7, #1
     add	r0, r0, r7
     lsl	r0, r0, #3
@@ -328,7 +328,7 @@
     movs	r3, #0
     bl	F_0801A36C
 .L_skip_7:
-    ldr	r4, =0x02020C20
+    ldr	r4, =UnkRam_02020C20
     mov	r8, r4
     movs	r0, #1
     ldrb	r5, [r4, #0]
@@ -743,7 +743,7 @@
     bl	F_08022084
     b	.L_skip_15
     .ltorg
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     movs	r0, #10
 F_0806928C:
     strb	r0, [r1, #11]
@@ -759,7 +759,7 @@ F_0806928C:
     add	r1, r4, #0
     movs	r2, #0
     bl	F_08018518
-    ldr	r2, =0x02020C20
+    ldr	r2, =UnkRam_02020C20
     lsl	r0, r5, #1
     add	r0, r0, r5
     lsl	r0, r0, #3

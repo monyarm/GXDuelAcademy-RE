@@ -1,7 +1,7 @@
 .file "_F_080B3884.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x000018DE
     add	r1, r2, r0
     movs	r0, #15
@@ -18,7 +18,7 @@
     and	r0, r2
     cmp	r0, #1
     bne	.L_skip_2
-    ldr	r6, =0x0200BBB0
+    ldr	r6, =CardListData
     ldr	r7, =0x000070C0
     add	r0, r6, r7
     ldr	r0, [r0, #0]
@@ -85,13 +85,13 @@
 .L_skip_4:
     strb	r0, [r5, #0]
 .L_skip_3:
-    ldr	r5, =0x0200BAA8
+    ldr	r5, =CardListScreen + 0x1808
     ldrb	r2, [r5, #0]
     movs	r0, #33
     and	r0, r2
     cmp	r0, #1
     bne	.L_skip_5
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E189
     add	r0, r0, r1
     movs	r1, #120
@@ -102,7 +102,7 @@
     cmp	r1, #24
     bne	.L_skip_5
 .L_skip_6:
-    ldr	r6, =0x02012C74
+    ldr	r6, =CardListData + 0x70C4
     ldr	r2, =0x000070C0
     add	r0, r6, r2
     ldr	r0, [r0, #0]

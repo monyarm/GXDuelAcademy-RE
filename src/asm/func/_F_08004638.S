@@ -4,7 +4,7 @@
     add	r6, r0, #0
     add	r5, r1, #0
     add	r7, r2, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #232
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -47,7 +47,7 @@
     beq	.L_skip_4
     ldrh	r1, [r4, #4]
     lsl	r0, r1, #5
-    ldr	r1, =0x05000200
+    ldr	r1, =OBJ_PLTT
     add	r0, r0, r1
     lsl	r1, r5, #16
     lsr	r1, r1, #16

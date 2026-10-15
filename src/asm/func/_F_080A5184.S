@@ -1,7 +1,7 @@
 .file "_F_080A5184.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -10,7 +10,7 @@
     movs	r2, #150
     lsl	r2, r2, #2
     add	r0, r0, r2
-    ldr	r5, =0x06007882
+    ldr	r5, =VRAM + 0x7882
     ldrh	r1, [r0, #0]
     cmp	r1, #2
     bne	.L_skip

@@ -5,7 +5,7 @@
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     bl	F_080B01AC
-    ldr	r5, =0x02028250
+    ldr	r5, =UnkRam_02028250
     add	r0, r5, #0
     movs	r1, #20
     bl	FastClearMemory
@@ -17,7 +17,7 @@
     and	r0, r1
     orr	r0, r4
     strh	r0, [r5, #0]
-    ldr	r4, =0x0200BBB0
+    ldr	r4, =CardListData
     ldr	r0, =0x0000E188
     add	r5, r4, r0
     movs	r0, #1
@@ -47,7 +47,7 @@
     ldr	r1, =0xFFF87FFF
     and	r0, r1
     str	r0, [r5, #0]
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r1, =0x0000180C
     add	r2, r2, r1
     movs	r0, #31

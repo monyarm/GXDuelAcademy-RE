@@ -9,10 +9,10 @@
     ldr	r0, =0x000070C4
     add	r6, r3, #0
     mul	r6, r0
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     mov	ip, r0
     add	r5, r6, r0
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     lsl	r0, r3, #2
     add	r0, r0, r1
     ldr	r1, =0x00001804

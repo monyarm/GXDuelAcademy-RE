@@ -8,7 +8,7 @@
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -17,7 +17,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     ldr	r1, =0x0000034F
     add	r4, r0, r1
     ldrb	r1, [r4, #0]
@@ -39,7 +39,7 @@
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
-    ldr	r3, =0x02019EE0
+    ldr	r3, =UnkRam_02019EE0
     ldrh	r2, [r3, #0]
     lsl	r1, r2, #23
     lsr	r1, r1, #24
@@ -75,7 +75,7 @@
     cmp	r0, #0
     beq	.L_skip_3
 .L_skip_4:
-    ldr	r3, =0x02019EE0
+    ldr	r3, =UnkRam_02019EE0
     ldrh	r2, [r3, #0]
     lsr	r0, r2, #1
     lsl	r0, r0, #24
@@ -101,7 +101,7 @@
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0

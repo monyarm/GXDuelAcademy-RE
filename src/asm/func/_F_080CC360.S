@@ -1,13 +1,13 @@
 .file "_F_080CC360.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r5, =0x03000040
+    ldr	r5, =SysState
     movs	r0, #222
     lsl	r0, r0, #1
     add	r1, r5, r0
     movs	r0, #0
     str	r0, [r1, #0]
-    ldr	r6, =0x03001800
+    ldr	r6, =UnkRam_03001800
     add	r0, r6, #0
     movs	r1, #112
     bl	CallsFastClearMemory
@@ -36,7 +36,7 @@
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_2
-    ldr	r0, =0x080C5239
+    ldr	r0, =F_080C51C4 + 0x75
     str	r0, [r6, #0]
     movs	r1, #249
     lsl	r1, r1, #1
@@ -55,7 +55,7 @@
     .hword 0x6034
     b	.L_skip_4
 .L_skip:
-    ldr	r1, =0x03001800
+    ldr	r1, =UnkRam_03001800
     movs	r0, #0
     str	r0, [r1, #0]
 .L_skip_4:
@@ -65,7 +65,7 @@
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_5
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r0, =0x00000222
     add	r1, r1, r0
     movs	r0, #6
@@ -80,7 +80,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r5, =0x03000040
+    ldr	r5, =SysState
     ldr	r1, =0x00000222
     add	r4, r5, r1
     movs	r0, #8

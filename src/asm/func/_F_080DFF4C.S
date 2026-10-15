@@ -8,7 +8,7 @@
     sub	sp, #8
     add	r5, r3, #0
     ldr	r3, =font_desc_height
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     ldrb	r6, [r4, #8]
     lsl	r2, r6, #30
     lsr	r2, r2, #31
@@ -82,7 +82,7 @@
     ldrb	r0, [r5, #0]
     bl	F_080DE6B8
     add	r0, r7, r0
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     ldrh	r2, [r4, #10]
     lsl	r1, r2, #20
     lsr	r1, r1, #22
@@ -139,7 +139,7 @@
 .L_skip_12:
     ldrb	r0, [r5, #0]
     bl	F_080DE6B8
-    ldr	r6, =0x02006190
+    ldr	r6, =TextState
     ldrh	r2, [r6, #12]
     lsr	r1, r2, #6
     add	r3, r7, r0

@@ -225,12 +225,12 @@
     cmp	r1, r0
     bne	.L_skip_11
 .L_skip_10:
-    ldr	r0, =0x0946911A
+    ldr	r0, =str_select_monster_to_destroy
     bl	AskQuestion
     b	.L_skip_12
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x0946915C
+    ldr	r0, =str_select_1_monster_as_a_target
     bl	AskQuestion
 .L_skip_12:
     ldr	r2, =EffectContext

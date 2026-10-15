@@ -3,13 +3,13 @@
     push	{lr}
     bl	F_08022B6C
     bl	F_080061E8
-    ldr	r0, =0x02020C88
+    ldr	r0, =UnkRam_02020C88
     movs	r1, #8
     bl	FastClearMemory
     bl	F_080103A8
     movs	r0, #0
     bl	F_08010270
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #130
     lsl	r1, r1, #2
     add	r0, r0, r1
@@ -24,7 +24,7 @@
     bl	F_08010060
     movs	r0, #0
     bl	F_08025664
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldr	r0, =0x00000437
     add	r3, r2, r0
     movs	r0, #16

@@ -6,7 +6,7 @@
     lsr	r7, r2, #16
     lsl	r0, r3, #16
     lsr	r0, r0, #10
-    ldr	r2, =0x0600F800
+    ldr	r2, =VRAM + 0xF800
     add	r4, r0, r2
     lsl	r0, r1, #4
     sub	r0, r0, r1
@@ -42,7 +42,7 @@
     add	r3, r5, #0
     cmp	r3, #31
     ble	.L_skip_3
-    ldr	r4, =0x0600F800
+    ldr	r4, =VRAM + 0xF800
     movs	r3, #0
     b	.L_skip_4
     .ltorg

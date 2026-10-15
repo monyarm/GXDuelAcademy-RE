@@ -245,7 +245,7 @@
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
     movs	r0, #63
-    ldr	r2, =0x02024D74
+    ldr	r2, =UnkRam_02024D74
     ldrb	r2, [r2, #0]
     and	r0, r2
     lsl	r0, r0, #1
@@ -782,7 +782,7 @@
     movs	r2, #0
     cmp	r2, r3
     bge	.L_skip_41
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
 .L_loop_6:
     ldr	r0, [r1, #36]
     lsl	r0, r0, #13

@@ -22,7 +22,7 @@
     ldrb	r6, [r1, #3]
     ldrh	r1, [r1, #0]
     lsl	r0, r1, #1
-    ldr	r1, =0x06000800
+    ldr	r1, =VRAM + 0x800
     add	r0, r0, r1
     movs	r1, #0
     cmp	r1, r6

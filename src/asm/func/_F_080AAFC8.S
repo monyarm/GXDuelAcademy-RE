@@ -55,7 +55,7 @@
     mov	sl, r2
     movs	r0, #198
     mul	r0, r5
-    ldr	r2, =0x02003858
+    ldr	r2, =UnkRam_02003858
     add	r4, r0, r2
 .L_loop:
     ldrh	r6, [r4, #0]
@@ -101,7 +101,7 @@
     str	r1, [r7, #12]
     movs	r0, #198
     mul	r0, r5
-    ldr	r6, =0x02003E88
+    ldr	r6, =UnkRam_02003E88
     add	r4, r0, r6
 .L_loop_2:
     ldrh	r0, [r4, #0]
@@ -147,7 +147,7 @@
     add	r6, r1, r0
     movs	r0, #198
     mul	r0, r5
-    ldr	r1, =0x020044B8
+    ldr	r1, =UnkRam_020044B8
     add	r4, r0, r1
 .L_loop_3:
     ldrh	r2, [r4, #0]

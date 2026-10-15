@@ -1834,7 +1834,7 @@
     ldrb	r5, [r0, #0]
     and	r1, r5
     strb	r1, [r0, #0]
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     cmp	r7, r0
     bne	.L_skip_85
     movs	r0, #60
@@ -2275,7 +2275,7 @@
     neg	r0, r0
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     cmp	r7, r0
     bne	.L_skip_118
     movs	r0, #60

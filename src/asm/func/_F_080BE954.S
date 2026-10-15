@@ -1,10 +1,10 @@
 .file "_F_080BE954.S"
 .thumb
-    ldr	r1, =0x0500000C
+    ldr	r1, =PLTT + 0xC
     ldr	r2, =0x0000294A
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r1, =0x06008040
+    ldr	r1, =VRAM + 0x8040
     ldr	r0, =0x00006666
     add	r2, r0, #0
     movs	r0, #15

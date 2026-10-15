@@ -9,7 +9,7 @@
     add	r2, r0, #0
     movs	r0, #0
     str	r0, [sp, #0]
-    ldr	r3, =0x03001820
+    ldr	r3, =RoomState
     movs	r1, #170
     lsl	r1, r1, #1
     add	r4, r3, r1
@@ -38,7 +38,7 @@
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     ldrh	r1, [r0, #16]
     mov	r9, r0
     cmp	r1, #12
@@ -80,7 +80,7 @@
     beq	.L_skip_6
     b	F_080A3882
 .L_skip_6:
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     movs	r1, #128
     lsl	r1, r1, #7
     bl	CallsFastClearMemory
@@ -117,7 +117,7 @@
     mov	r3, r9
     add	r3, #72
     str	r3, [sp, #8]
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     mov	r0, r9
     lsl	r6, r0, #16
     mov	r2, sl
@@ -157,7 +157,7 @@
     orr	r0, r1
     strh	r0, [r2, #20]
     ldmia	r4!, {r1}
-    ldr	r0, =0x097D7178
+    ldr	r0, =L_08017D7100 + 0x78
     ldrh	r0, [r0, #10]
     strh	r0, [r1, #10]
     movs	r2, #1
@@ -187,7 +187,7 @@
     mov	r6, sl
     lsl	r0, r6, #2
     add	r0, #36
-    ldr	r2, =0x03001820
+    ldr	r2, =RoomState
     add	r4, r0, r2
     add	r1, #40
     lsl	r6, r1, #16
@@ -224,7 +224,7 @@
     orr	r0, r3
     strh	r0, [r1, #12]
     ldmia	r4!, {r0}
-    ldr	r1, =0x097D7178
+    ldr	r1, =L_08017D7100 + 0x78
     ldrh	r2, [r1, #10]
     mov	r1, sp
     strh	r2, [r1, #4]
@@ -245,7 +245,7 @@
     add	r1, r6, #0
     movs	r2, #16
     bl	F_080A80D4
-    ldr	r7, =0x03001820
+    ldr	r7, =RoomState
     mov	r1, sl
     lsl	r2, r1, #2
     movs	r3, #36
@@ -273,7 +273,7 @@
     orr	r0, r5
     strb	r0, [r1, #9]
     ldr	r0, [r2, #0]
-    ldr	r1, =0x097D7178
+    ldr	r1, =L_08017D7100 + 0x78
     ldrh	r1, [r1, #12]
     mov	r9, r1
     strh	r1, [r0, #10]
@@ -335,7 +335,7 @@
     orr	r0, r5
     strb	r0, [r1, #9]
     ldr	r1, [r2, #0]
-    ldr	r5, =0x097D7178
+    ldr	r5, =L_08017D7100 + 0x78
     ldrh	r0, [r5, #8]
     strh	r0, [r1, #10]
     movs	r6, #1
@@ -402,7 +402,7 @@
     orr	r0, r6
     strb	r0, [r1, #9]
     ldr	r0, [r2, #0]
-    ldr	r1, =0x097D7178
+    ldr	r1, =L_08017D7100 + 0x78
     ldrh	r5, [r1, #4]
     strh	r5, [r0, #10]
     movs	r2, #1
@@ -463,12 +463,12 @@
     strb	r4, [r0, #9]
     ldr	r0, [r2, #0]
     strh	r5, [r0, #10]
-    ldr	r0, =0x04000052
+    ldr	r0, =REG_BLDALPHA
     movs	r3, #128
     lsl	r3, r3, #5
     add	r2, r3, #0
     strh	r2, [r0, #0]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r5, =0x00002F50
     add	r0, r5, #0
     strh	r0, [r1, #0]
@@ -508,7 +508,7 @@
     lsl	r0, r0, #4
     movs	r1, #40
     bl	BiosDiv
-    ldr	r2, =0x04000052
+    ldr	r2, =REG_BLDALPHA
     movs	r1, #16
     sub	r1, r1, r0
     lsl	r1, r1, #24
@@ -526,7 +526,7 @@
 .L_skip_10:
     movs	r0, #16
     strh	r0, [r2, #0]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003F3F
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -536,7 +536,7 @@
     b	F_080A3882
     .ltorg
 .L_case_7:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -547,8 +547,8 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r0, =0x0203B610
-    ldr	r1, =0x0946CE6E
+    ldr	r0, =UnkRam_0203B610
+    ldr	r1, =str_acquired_2_5_s_7_7_card
     ldr	r3, =card_name_offsets_jp
     lsl	r2, r4, #2
     add	r2, r2, r3
@@ -559,9 +559,9 @@
     b	.L_skip_12
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x0203B610
-    ldr	r1, =0x0946CE6E
-    ldr	r3, =0x08F2A68C
+    ldr	r0, =UnkRam_0203B610
+    ldr	r1, =str_acquired_2_5_s_7_7_card
+    ldr	r3, =card_name_offsets - 0x4
     lsl	r2, r4, #2
     add	r2, r2, r3
     ldr	r2, [r2, #0]
@@ -569,10 +569,10 @@
     add	r2, r2, r3
     bl	ReplaceStringInTemplate
 .L_skip_12:
-    ldr	r0, =0x0203B610
+    ldr	r0, =UnkRam_0203B610
     movs	r1, #10
     bl	F_0809DB58
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     movs	r1, #90
     strh	r1, [r0, #18]
     b	.L_skip_13
@@ -629,7 +629,7 @@
     ldr	r0, =0x0000FDFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     movs	r1, #90
     strh	r1, [r0, #18]
     b	.L_skip_13
@@ -732,7 +732,7 @@
     add	r7, r6, #2
     add	r6, r1, r0
     mov	r2, r8
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     add	r3, r5, r0
 .L_loop_7:
     ldr	r0, [r3, #0]
@@ -885,7 +885,7 @@
     cmp	r6, #17
     bls	.L_loop_11
     movs	r6, #0
-    ldr	r3, =0x03001820
+    ldr	r3, =RoomState
     mov	r8, r3
     mov	r5, sl
     lsl	r0, r5, #2
@@ -909,7 +909,7 @@
     cmp	r6, #9
     bls	.L_loop_13
     movs	r4, #0
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     mov	r2, sl
     lsl	r0, r2, #2
     add	r0, #36
@@ -928,7 +928,7 @@
     ldr	r0, =0x0000EFFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     mov	r5, sl
     strh	r5, [r0, #18]
 .L_skip_13:
@@ -939,7 +939,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_11:
-    ldr	r4, =0x03001820
+    ldr	r4, =RoomState
     movs	r6, #18
     ldrsh	r0, [r4, r6]
     lsl	r0, r0, #1
@@ -950,7 +950,7 @@
     cmp	r0, #1
     bne	.L_skip_26
     ldrh	r0, [r4, #18]
-    ldr	r1, =0x0203B610
+    ldr	r1, =UnkRam_0203B610
     bl	F_08001A60
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -963,7 +963,7 @@
     add	r0, #1
     strh	r0, [r4, #18]
 .L_skip_27:
-    ldr	r4, =0x03001820
+    ldr	r4, =RoomState
     ldrh	r0, [r4, #18]
     cmp	r0, #2
     bne	F_080A3882
@@ -983,14 +983,14 @@
     cmp	r0, #1
     bne	F_080A3882
 .L_skip_5:
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     ldrh	r0, [r1, #16]
     add	r0, #1
     strh	r0, [r1, #16]
     b	F_080A3882
     .ltorg
 .L_case_13:
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     ldrh	r2, [r1, #0]
     ldr	r3, =0x0000FFFC
     add	r0, r3, #0
@@ -998,7 +998,7 @@
     strh	r0, [r1, #0]
     ldrh	r0, [r1, #0]
     strh	r0, [r1, #0]
-    ldr	r2, =0x0400000A
+    ldr	r2, =REG_BG1CNT
     ldrh	r1, [r2, #0]
     add	r0, r3, #0
     and	r0, r1
@@ -1007,7 +1007,7 @@
     movs	r1, #1
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x0400000C
+    ldr	r1, =REG_BG2CNT
     ldrh	r2, [r1, #0]
     add	r0, r3, #0
     and	r0, r2
@@ -1033,7 +1033,7 @@
     add	r0, r4, #0
     movs	r1, #1
     bl	F_080E58B8
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r0, #0
     strh	r0, [r1, #16]
     movs	r3, #1

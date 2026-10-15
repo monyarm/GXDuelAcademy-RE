@@ -60,7 +60,7 @@
     bl	CleanupCardActions
     movs	r5, #0
     movs	r6, #1
-    ldr	r7, =0x02027860
+    ldr	r7, =TargetSelect
 .L_loop:
     ldrb	r0, [r4, #0]
     lsl	r2, r0, #31
@@ -355,7 +355,7 @@
     movs	r0, #10
     b	.L_return_5
 .L_skip_28:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2

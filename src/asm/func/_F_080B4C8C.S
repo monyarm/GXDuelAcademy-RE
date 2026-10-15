@@ -1,7 +1,7 @@
 .file "_F_080B4C8C.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x0203B520
+    ldr	r0, =UnkRam_0203B520
     ldrb	r2, [r0, #0]
     movs	r3, #1
     add	r0, r3, #0
@@ -10,7 +10,7 @@
     beq	.L_skip
     b	.L_return
 .L_skip:
-    ldr	r6, =0x0200A2A0
+    ldr	r6, =CardListScreen
     ldr	r0, =0x000018EE
     add	r1, r6, r0
     add	r0, r3, #0
@@ -34,7 +34,7 @@
     bls	.L_skip_4
     b	.L_return
 .L_skip_4:
-    ldr	r4, =0x03000040
+    ldr	r4, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r7, r4, r0
@@ -95,7 +95,7 @@
     cmp	r0, #0
     bne	.L_return
 .L_skip_8:
-    ldr	r4, =0x03000040
+    ldr	r4, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r4, r0
@@ -123,7 +123,7 @@
     cmp	r0, #0
     bne	.L_return
 .L_skip_10:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x0000180D
     add	r1, r1, r0
     add	r0, r5, #0
@@ -144,7 +144,7 @@
     cmp	r0, #0
     bne	.L_return
 .L_skip_11:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #164
     lsl	r1, r1, #1
     add	r4, r0, r1

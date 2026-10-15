@@ -42,7 +42,7 @@
     add	r0, r0, r3
     ldrh	r5, [r0, #0]
 .L_skip_2:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r1, =0x00000209
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -72,7 +72,7 @@
 .L_skip_6:
     movs	r4, #0
 .L_skip_8:
-    ldr	r2, =0x03001820
+    ldr	r2, =RoomState
     movs	r3, #170
     lsl	r3, r3, #1
     add	r1, r2, r3
@@ -104,7 +104,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r1, #130
     lsl	r1, r1, #2
     add	r2, r2, r1
@@ -183,7 +183,7 @@
     b	.L_skip_17
     .ltorg
 .L_case_2:
-    ldr	r4, =0x03000040
+    ldr	r4, =SysState
     movs	r3, #129
     lsl	r3, r3, #2
     add	r1, r4, r3
@@ -284,7 +284,7 @@
     movs	r4, #0
     str	r4, [sp, #0]
 .L_skip_17:
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     ldrh	r0, [r1, #16]
     add	r0, #1
     strh	r0, [r1, #16]
@@ -295,7 +295,7 @@
     beq	.L_skip_23
     add	r0, r4, #0
     bl	F_0809FEE8
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     str	r0, [r1, #12]
     movs	r0, #170
     lsl	r0, r0, #1

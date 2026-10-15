@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     movs	r6, #0
     mov	sl, r6
-    ldr	r0, =0x02028200
+    ldr	r0, =DuelSettings
     add	r3, r0, #0
     ldrb	r0, [r3, #0]
     cmp	r0, #2
@@ -56,7 +56,7 @@
 .L_skip_5:
     add	r5, r1, #0
 .L_skip_4:
-    ldr	r4, =0x02028198
+    ldr	r4, =DuelFieldState + 0x38
     movs	r1, #15
     mov	r9, r1
     movs	r7, #16
@@ -69,7 +69,7 @@
     strb	r0, [r4, #18]
     add	r0, r6, #0
     bl	F_0809A98C
-    ldr	r6, =0x02028200
+    ldr	r6, =DuelSettings
     movs	r0, #1
     mov	r8, r0
     ldrb	r1, [r6, #2]

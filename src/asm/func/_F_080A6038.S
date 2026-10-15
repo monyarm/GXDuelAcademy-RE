@@ -31,7 +31,7 @@
     cmp	r5, #1
     bne	.L_skip_4
     lsl	r0, r4, #1
-    ldr	r2, =0x05000200
+    ldr	r2, =OBJ_PLTT
     add	r0, r0, r2
     movs	r2, #128
     bl	F_080E1CBC

@@ -8,7 +8,7 @@
     ldrh	r0, [r0, #2]
     add	r4, r0, r1
     movs	r7, #0
-    ldr	r6, =0x0203B610
+    ldr	r6, =UnkRam_0203B610
     ldr	r0, =BaseMemoryAddr
     ldr	r1, =0x00003848
     add	r0, r0, r1
@@ -22,7 +22,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     movs	r2, #170
     lsl	r2, r2, #1
     add	r5, r0, r2
@@ -33,7 +33,7 @@
     lsr	r0, r0, #24
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r1, =0x0946CEB2
+    ldr	r1, =str_lost_2_6_d_7_7
     str	r0, [sp, #0]
     add	r0, r6, #0
     add	r2, r4, #0
@@ -65,7 +65,7 @@
     push	{lr}
     ldrh	r0, [r0, #0]
     bl	F_0809FEE8
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     str	r0, [r1, #12]
     movs	r0, #170
     lsl	r0, r0, #1
@@ -81,7 +81,7 @@
     push	{r4, lr}
     ldrh	r2, [r0, #0]
     add	r3, r0, #2
-    ldr	r1, =0x03002EC0
+    ldr	r1, =UnkRam_03002EC0
     movs	r4, #36
     ldrsh	r0, [r1, r4]
     cmp	r0, #0
@@ -94,7 +94,7 @@
     cmp	r0, #0
     beq	.L_skip_5
     bl	F_0809FEE8
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     str	r0, [r1, #12]
     movs	r0, #170
     lsl	r0, r0, #1

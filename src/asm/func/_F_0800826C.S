@@ -1,7 +1,7 @@
 .file "_F_0800826C.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x0200A230
+    ldr	r0, =UnkRam_0200A230
     ldrb	r1, [r0, #0]
     add	r7, r0, #0
     cmp	r1, #1
@@ -21,7 +21,7 @@
     movs	r0, #32
     movs	r1, #4
     bl	F_080DEE70
-    ldr	r5, =0x02006190
+    ldr	r5, =TextState
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r5, #8]
@@ -36,7 +36,7 @@
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     str	r0, [r5, #4]
-    ldr	r6, =0x09472486
+    ldr	r6, =str_after_a_few_turns
     add	r0, r6, #0
     bl	StringLength
     ldr	r4, =font_desc_width
@@ -70,7 +70,7 @@
     movs	r2, #135
     add	r3, r6, #0
     bl	F_080E03B8
-    ldr	r0, =0x06004200
+    ldr	r0, =VRAM + 0x4200
     movs	r1, #0
     bl	F_080E0A84
     b	.L_skip_6
@@ -103,7 +103,7 @@
     lsr	r0, r0, #16
     cmp	r0, #180
     bhi	.L_skip_6
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r2, r0

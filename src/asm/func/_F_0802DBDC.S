@@ -16,7 +16,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r0, =0x0946A8E2
+    ldr	r0, =str_select_equip_card_to_send_to_the_graveya
     bl	AskQuestion
     ldrh	r2, [r5, #0]
     lsl	r1, r2, #22

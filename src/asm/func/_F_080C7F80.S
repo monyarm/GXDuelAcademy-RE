@@ -21,7 +21,7 @@
     add	r0, #1
     cmp	r0, #254
     ble	.L_skip
-    ldr	r1, =0x02019D70
+    ldr	r1, =UnkRam_02019D70
     movs	r0, #8
     ldrb	r2, [r1, #8]
     orr	r0, r2

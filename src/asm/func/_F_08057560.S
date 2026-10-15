@@ -51,7 +51,7 @@
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     strh	r1, [r0, #0]
@@ -63,7 +63,7 @@
     lsl	r0, r0, #1
     add	r0, sp
     mov	sl, r0
-    ldr	r1, =0x0946AB4C
+    ldr	r1, =str_will_you_special_summon_5_s_7_from_the_d
     mov	r8, r1
     ldr	r2, =PlayerDuelData
     mov	r9, r2
@@ -122,7 +122,7 @@
     b	.L_skip_6
     .ltorg
 .L_case_2:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
@@ -151,7 +151,7 @@
     and	r0, r7
     cmp	r0, #0
     beq	.L_skip_9
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -217,7 +217,7 @@
     b	.L_skip_8
     .ltorg
 .L_case_5:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

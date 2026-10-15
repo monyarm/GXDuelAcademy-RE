@@ -21,7 +21,7 @@
     bl	F_08034F04
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =0x09468320
+    ldr	r1, =str_select_5_s_7_monster_to_special_summon_f
     ldr	r0, =0x00003942
     add	r2, r1, r0
     mov	r0, sp

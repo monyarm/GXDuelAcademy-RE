@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #40
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     ldrb	r1, [r2, #16]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
@@ -70,22 +70,22 @@
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_3
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     strb	r1, [r0, #6]
 .L_skip_3:
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     movs	r2, #1
     add	r0, r2, #0
     ldrb	r1, [r1, #10]
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     strb	r2, [r0, #15]
     b	.L_skip_2
     .ltorg
 .L_skip_4:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #2
     strb	r0, [r1, #15]
     b	.L_skip_2
@@ -156,7 +156,7 @@
     bne	.L_skip_9
     movs	r6, #7
 .L_skip_9:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     strh	r6, [r0, #10]
     mov	r2, sl
     lsl	r1, r2, #7
@@ -190,14 +190,14 @@
     movs	r1, #8
 .L_skip_11:
     str	r1, [sp, #28]
-    ldr	r5, =0x02028240
+    ldr	r5, =UnkRam_02028240
     ldrb	r3, [r5, #6]
     mov	r0, sl
     mov	r1, r9
     add	r2, r4, #0
     bl	F_0807FC28
     add	r1, r0, #0
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     strh	r1, [r4, #12]
     lsr	r0, r1, #16
     strh	r0, [r4, #14]
@@ -233,7 +233,7 @@
     ble	.L_skip_13
     cmp	r1, #15
     beq	.L_skip_13
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     movs	r1, #3
     ldrh	r0, [r0, #4]
     and	r1, r0
@@ -241,15 +241,15 @@
     bgt	.L_skip_14
     cmp	r1, #1
     blt	.L_skip_14
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #3
     strb	r0, [r1, #15]
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     b	.L_skip_15
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r0, [r0, #10]
     cmp	r0, #7
     beq	.L_skip_16
@@ -293,7 +293,7 @@
     add	r3, r5, #0
     bl	F_080E3574
 .L_skip_16:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r3, #128
     lsl	r3, r3, #6
     add	r0, r3, #0
@@ -302,7 +302,7 @@
     b	.L_skip_21
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r0, [r0, #10]
     cmp	r0, #7
     beq	.L_skip_22
@@ -346,7 +346,7 @@
     add	r3, r5, #0
     bl	F_080E3574
 .L_skip_22:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r2, #128
     lsl	r2, r2, #6
     add	r0, r2, #0
@@ -354,7 +354,7 @@
     orr	r0, r3
 .L_skip_21:
     strh	r0, [r1, #4]
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
     movs	r0, #4
     strb	r0, [r2, #15]
     add	r4, r1, #0
@@ -365,7 +365,7 @@
     str	r0, [r4, #0]
     movs	r3, #0
     strh	r3, [r4, #6]
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     ldrb	r2, [r1, #10]
     movs	r0, #1
     and	r0, r2
@@ -438,7 +438,7 @@
     bl	F_080E6D88
     b	.L_skip_2
 .L_case_4:
-    ldr	r6, =0x020214E0
+    ldr	r6, =UnkRam_020214E0
     movs	r5, #3
     add	r0, r5, #0
     ldrb	r1, [r6, #4]
@@ -449,7 +449,7 @@
     bne	.L_skip_36
     b	.L_skip_2
 .L_skip_36:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFFE01FF
     and	r0, r1
@@ -513,7 +513,7 @@
     movs	r1, #8
 .L_skip_42:
     add	r5, r1, #0
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     ldrb	r2, [r1, #10]
     movs	r0, #1
     and	r0, r2
@@ -585,7 +585,7 @@
     strb	r0, [r4, #10]
     b	.L_skip_2
 .L_case_5:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r4, [r1, #10]
     cmp	r4, #7
     bne	.L_skip_52
@@ -601,7 +601,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_52:
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r3, [r0, #6]
     ldr	r0, [sp, #0]
     add	r1, r7, #0
@@ -633,7 +633,7 @@
     mov	r9, r0
     movs	r1, #0
     str	r1, [sp, #32]
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     movs	r2, #12
     ldrsh	r0, [r4, r2]
     ldrh	r5, [r4, #6]
@@ -723,7 +723,7 @@
     ldr	r0, [sp, #32]
     cmp	r0, #0
     beq	.L_skip_62
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r0, [r0, #6]
     lsl	r0, r0, #5
     movs	r1, #12
@@ -740,14 +740,14 @@
     movs	r1, #128
     add	r2, r7, #0
     bl	F_080E3574
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r2, #128
     lsl	r2, r2, #6
     add	r0, r2, #0
     ldrh	r3, [r1, #4]
     orr	r0, r3
     strh	r0, [r1, #4]
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     movs	r0, #2
     ldrb	r1, [r1, #10]
     and	r0, r1
@@ -759,7 +759,7 @@
     movs	r0, #8
     mov	r9, r0
 .L_skip_64:
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     ldrh	r2, [r1, #8]
     lsl	r0, r2, #16
     cmp	r0, #0
@@ -789,7 +789,7 @@
 .L_skip_67:
     strh	r0, [r1, #4]
 .L_skip_65:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     ldrh	r1, [r2, #6]
     add	r1, #1
     ldr	r0, =BaseMemoryAddr
@@ -807,7 +807,7 @@
     movs	r0, #0
     strh	r0, [r2, #6]
 .L_skip_6:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #15]
     add	r0, #1
     strb	r0, [r1, #15]
@@ -828,7 +828,7 @@
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_69
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     strb	r1, [r0, #6]
 .L_skip_69:
     mov	r3, sl
@@ -842,7 +842,7 @@
     beq	.L_skip_70
     add	r5, #32
 .L_skip_70:
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r3, [r0, #6]
     mov	r0, sl
     mov	r1, r9
@@ -859,7 +859,7 @@
     add	r0, r8
     lsl	r0, r0, #16
     orr	r3, r0
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrh	r1, [r0, #10]
     cmp	r1, #7
     beq	.L_skip_71
@@ -894,7 +894,7 @@
     movs	r1, #128
     add	r3, r5, #0
     bl	F_080E3574
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     movs	r3, #128
     lsl	r3, r3, #6
     add	r0, r3, #0
@@ -902,13 +902,13 @@
     ldrh	r1, [r4, #4]
     orr	r0, r1
     strh	r0, [r4, #4]
-    ldr	r1, =0x02028240
+    ldr	r1, =UnkRam_02028240
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #10]
     and	r0, r2
     strb	r0, [r1, #10]
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #15]
     add	r0, #1
     strb	r0, [r1, #15]

@@ -1,6 +1,6 @@
 .file "_F_080F0EE8.S"
 .thumb
-    ldr	r1, =0x03000B48
+    ldr	r1, =SoundDriver
     ldr	r2, =0x00000381
     add	r3, r1, r2
     movs	r2, #0

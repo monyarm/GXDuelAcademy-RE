@@ -84,7 +84,7 @@
     blt	.L_skip_7
     b	.L_skip_8
 .L_skip_7:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     str	r1, [sp, #20]
 .L_loop:
     movs	r1, #1
@@ -118,7 +118,7 @@
     ldrb	r0, [r0, #0]
     cmp	r3, r0
     bne	.L_skip_10
-    ldr	r1, =0x02028189
+    ldr	r1, =DuelFieldState + 0x29
     ldrb	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_skip_10
@@ -268,7 +268,7 @@
     ldr	r1, [sp, #8]
     cmp	r1, sl
     bne	.L_skip_22
-    ldr	r3, =0x03000040
+    ldr	r3, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r0, r3, r2
@@ -362,11 +362,11 @@
     bx	r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-    ldr	r2, =0x04000016
-    ldr	r0, =0x02028240
+    ldr	r2, =REG_BG1VOFS
+    ldr	r0, =UnkRam_02028240
     ldrh	r1, [r0, #2]
     strh	r1, [r2, #0]
-    ldr	r0, =0x0400001A
+    ldr	r0, =REG_BG2VOFS
     strh	r1, [r0, #0]
     bx	lr
     .hword 0x0000   @ pad to 4-byte boundary before the pool

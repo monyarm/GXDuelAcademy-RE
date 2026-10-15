@@ -3,7 +3,7 @@
 ShowMorningThought:
     push	{r4, lr}
     sub	sp, #4
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -32,7 +32,7 @@ ShowMorningThought:
     bl	F_080E6DAC
 .L_skip_4:
     bl	F_0809E2D8
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     movs	r2, #170
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -103,7 +103,7 @@ ShowMorningThought:
     bl	F_0809C030
     bl	F_080A1814
     bl	F_080A80C0
-    ldr	r4, =0x03000040
+    ldr	r4, =SysState
     movs	r0, #242
     lsl	r0, r0, #1
     add	r1, r4, r0
@@ -144,7 +144,7 @@ ShowMorningThought:
     add	r4, #1
     cmp	r4, #25
     bls	.L_loop_2
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r0, =0x00000222
     add	r1, r1, r0
     movs	r0, #7
@@ -181,7 +181,7 @@ ShowMorningThought:
     .hword 0x0000
     push	{lr}
     bl	F_080E67A4
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     ldr	r2, =0x0000021E
     add	r1, r1, r2
     strh	r0, [r1, #0]

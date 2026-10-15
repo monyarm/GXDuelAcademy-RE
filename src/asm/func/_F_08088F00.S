@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     add	r4, r0, #0
     movs	r5, #1
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldrh	r2, [r1, #8]
     lsl	r0, r2, #20
     lsr	r0, r0, #20
@@ -50,7 +50,7 @@
     ldrb	r1, [r4, #2]
     and	r0, r1
     strb	r0, [r4, #2]
-    ldr	r3, =0x0200A270
+    ldr	r3, =CardListParams
     ldrh	r2, [r3, #0]
     lsl	r1, r2, #21
     lsr	r0, r1, #22
@@ -111,13 +111,13 @@
     movs	r0, #1
     bl	F_080E6D88
 .L_skip_6:
-    ldr	r1, =0x0200A270
+    ldr	r1, =CardListParams
     ldr	r0, =0x000007FE
     ldrh	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_8
-    ldr	r0, =0x06001800
+    ldr	r0, =VRAM + 0x1800
     movs	r1, #160
     lsl	r1, r1, #3
     bl	FastClearMemory

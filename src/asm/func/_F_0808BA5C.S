@@ -1,7 +1,7 @@
 .file "_F_0808BA5C.S"
 .thumb
     push	{r4, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #163
     lsl	r2, r2, #1
     add	r1, r0, r2
@@ -10,7 +10,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =0x02028210
+    ldr	r1, =UnkRam_02028210
     movs	r3, #4
     ldrsh	r2, [r1, r3]
     movs	r0, #1
@@ -27,7 +27,7 @@
     cmp	r2, #23
     bgt	.L_skip
 .L_skip_3:
-    ldr	r4, =0x02028218
+    ldr	r4, =UnkRam_02028218
     add	r0, r4, #0
     movs	r1, #2
     movs	r2, #1
@@ -36,13 +36,13 @@
     ldrh	r0, [r4, #4]
     add	r0, #4
     strh	r0, [r4, #4]
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     movs	r2, #4
     ldrsh	r0, [r4, r2]
     neg	r0, r0
     strh	r0, [r1, #0]
 .L_skip:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #163
     lsl	r3, r3, #1
     add	r1, r0, r3
@@ -51,7 +51,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r1, =0x02028210
+    ldr	r1, =UnkRam_02028210
     movs	r0, #4
     ldrsh	r2, [r1, r0]
     movs	r0, #1
@@ -83,7 +83,7 @@
     cmp	r0, r3
     bge	.L_skip_4
 .L_skip_8:
-    ldr	r4, =0x02028218
+    ldr	r4, =UnkRam_02028218
     add	r0, r4, #0
     movs	r1, #1
     movs	r2, #1
@@ -92,14 +92,14 @@
     ldrh	r0, [r4, #4]
     sub	r0, #4
     strh	r0, [r4, #4]
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     movs	r2, #4
     ldrsh	r0, [r4, r2]
     neg	r0, r0
     strh	r0, [r1, #0]
 .L_skip_4:
     bl	F_0808973C
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r3, #164
     lsl	r3, r3, #1
     add	r1, r1, r3

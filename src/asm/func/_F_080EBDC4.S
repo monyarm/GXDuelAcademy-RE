@@ -1,13 +1,13 @@
 .file "_F_080EBDC4.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x06017280
+    ldr	r0, =OBJ_VRAM + 0x7280
     ldr	r1, =island_map_sprites_b
     ldr	r1, [r1, #0]
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x050003E0
+    ldr	r0, =OBJ_PLTT + 0x1E0
     ldr	r1, =island_map_sprites_b + 4
     ldr	r1, [r1, #0]
     movs	r2, #32
@@ -18,7 +18,7 @@
     movs	r1, #0
     add	r2, r5, #0
     bl	F_080A80D4
-    ldr	r4, =0x03002F70
+    ldr	r4, =UnkRam_03002F70
     str	r0, [r4, #0]
     movs	r0, #0
     movs	r1, #0
@@ -47,7 +47,7 @@
     orr	r0, r2
     strh	r0, [r1, #12]
     movs	r5, #0
-    ldr	r0, =0x097D7178
+    ldr	r0, =L_08017D7100 + 0x78
     ldrh	r7, [r0, #10]
     movs	r6, #8
     add	r3, r4, #0

@@ -26,11 +26,11 @@
     ldr	r0, =0x0000FDFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x06001000
+    ldr	r0, =VRAM + 0x1000
     movs	r1, #128
     lsl	r1, r1, #4
     bl	FastClearMemory
-    ldr	r0, =0x04000050
+    ldr	r0, =REG_BLDCNT
     strh	r4, [r0, #0]
     add	r0, #2
     strh	r4, [r0, #0]

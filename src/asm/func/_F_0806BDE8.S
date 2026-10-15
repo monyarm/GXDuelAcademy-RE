@@ -52,7 +52,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x09467C66
+    ldr	r0, =str_select_monster_to_offer_as_a_tribute
     bl	AskQuestion
     b	.L_skip_4
     .ltorg

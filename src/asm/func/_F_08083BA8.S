@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
-    ldr	r1, =0x0202B4D0
+    ldr	r1, =UnkRam_0202B4D0
     ldr	r0, [r1, #0]
     lsl	r0, r0, #12
     lsr	r0, r0, #24
@@ -28,8 +28,8 @@
     .word .L_case_6
     .word .L_case_7
 .L_case:
-    ldr	r2, =0x0600F000
-    ldr	r1, =0x0600E83A
+    ldr	r2, =VRAM + 0xF000
+    ldr	r1, =VRAM + 0xE83A
     movs	r0, #0
     ldr	r3, =scene_exodia_hand
     mov	ip, r3
@@ -67,21 +67,21 @@
     movs	r1, #32
     mov	r3, ip
     bl	F_080841EC
-    ldr	r3, =0x0202B4D0
+    ldr	r3, =UnkRam_0202B4D0
     b	.L_skip_3
     .ltorg
 .L_case_2:
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     ldr	r1, =fx_exodia_sprites_pal
     movs	r2, #224
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     ldr	r1, =fx_exodia_sprites
     movs	r2, #128
     lsl	r2, r2, #8
     bl	LoadDataInWordChuncks
-    ldr	r3, =0x0202B4D0
+    ldr	r3, =UnkRam_0202B4D0
     b	.L_skip_3
     .ltorg
 .L_case_3:
@@ -90,7 +90,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r3, =0x0202B4D0
+    ldr	r3, =UnkRam_0202B4D0
     ldr	r2, [r3, #0]
     lsl	r1, r2, #12
     lsr	r1, r1, #24
@@ -112,8 +112,8 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r0, =0x0600E000
-    ldr	r2, =0x0600E03A
+    ldr	r0, =VRAM + 0xE000
+    ldr	r2, =VRAM + 0xE03A
     movs	r1, #0
     movs	r3, #128
     lsl	r3, r3, #3
@@ -166,7 +166,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r3, =0x0202B4D0
+    ldr	r3, =UnkRam_0202B4D0
     ldr	r2, [r3, #0]
     lsl	r1, r2, #12
     lsr	r1, r1, #24
@@ -211,7 +211,7 @@
     ldr	r0, =0x0000F7FF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r2, =0x0202B4D0
+    ldr	r2, =UnkRam_0202B4D0
     ldr	r0, =0xFFFFF00F
 .L_skip_6:
     ldrh	r1, [r2, #2]

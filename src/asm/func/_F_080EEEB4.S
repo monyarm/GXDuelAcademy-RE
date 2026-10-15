@@ -1,7 +1,7 @@
 .file "_F_080EEEB4.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x03000B48
+    ldr	r4, =SoundDriver
     movs	r1, #217
     lsl	r1, r1, #2
     add	r0, r4, r1
@@ -64,7 +64,7 @@
     movs	r1, #0
     movs	r2, #0
     bl	SoundLoadWaveData
-    ldr	r1, =0x04000074
+    ldr	r1, =REG_SOUND3CNT_X
     movs	r2, #128
     lsl	r2, r2, #8
     add	r0, r2, #0

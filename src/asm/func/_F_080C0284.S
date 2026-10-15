@@ -1,8 +1,8 @@
 .file "_F_080C0284.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r6, =0x0200BBB0
-    ldr	r5, =0x02019DA8
+    ldr	r6, =CardListData
+    ldr	r5, =UnkRam_02019DA8
     ldrh	r1, [r5, #4]
     lsl	r0, r1, #20
     lsr	r4, r0, #24
@@ -20,7 +20,7 @@
     beq	.L_skip_4
     b	.L_return
 .L_skip_3:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r2, =0x000018DE
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
@@ -40,9 +40,9 @@
     bne	.L_skip_6
     b	.L_return
 .L_skip_6:
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     strh	r4, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1
@@ -58,8 +58,8 @@
     bl	F_080AA4F4
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r2, =0x0203B0C0
-    ldr	r3, =0x0202B0C0
+    ldr	r2, =UnkRam_0203B0C0
+    ldr	r3, =ScreenWork
     movs	r1, #0
     bl	F_08003B5C
     movs	r0, #0
@@ -79,7 +79,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_return
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x000018D8
     add	r1, r2, r0
     movs	r0, #1

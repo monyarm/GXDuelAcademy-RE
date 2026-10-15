@@ -22,7 +22,7 @@
     bhi	.L_skip
     ldr	r1, =0x00000808
 .L_skip:
-    ldr	r0, =0x060043C0
+    ldr	r0, =VRAM + 0x43C0
     bl	F_080E0CB8
     pop	{r4}
     pop	{r0}

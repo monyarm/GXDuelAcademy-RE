@@ -1,7 +1,7 @@
 .file "_F_080C9B28.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x0202B000
+    ldr	r0, =TimedDuelScreen
     ldrb	r0, [r0, #12]
     lsl	r0, r0, #26
     lsr	r0, r0, #28

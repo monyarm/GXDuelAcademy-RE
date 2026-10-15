@@ -29,7 +29,7 @@
     ldrb	r1, [r5, #8]
     and	r0, r1
     strb	r0, [r5, #8]
-    ldr	r0, =0x0946911A
+    ldr	r0, =str_select_monster_to_destroy
     bl	AskQuestion
 .L_loop:
     ldr	r2, [r6, #0]
@@ -98,7 +98,7 @@
     add	r1, #1
     bl	F_080F2574
     add	r2, r0, #0
-    ldr	r1, =0x0946933C
+    ldr	r1, =str_you_must_remove_6_d_7_spell_counters_to
     mov	r0, sp
     bl	F_080E1FF0
     mov	r0, sp
@@ -113,7 +113,7 @@
     bl	F_080E6D88
     b	.L_skip_4
 .L_skip_5:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

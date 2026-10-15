@@ -3,7 +3,7 @@
     add	r2, r1, #0
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =0x02019EE0
+    ldr	r1, =UnkRam_02019EE0
     movs	r3, #12
     ldrsh	r0, [r1, r3]
     sub	r0, r0, r2
@@ -19,7 +19,7 @@
     .hword 0x818B
     b	.L_return
 .L_skip:
-    ldr	r3, =0x02019EE0
+    ldr	r3, =UnkRam_02019EE0
     movs	r1, #12
     ldrsh	r0, [r3, r1]
     add	r0, r0, r2

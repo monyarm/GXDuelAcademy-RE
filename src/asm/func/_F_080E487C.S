@@ -192,9 +192,9 @@
     str	r1, [sp, #56]
     b	.L_skip_24
 .L_skip_13:
-    ldr	r0, =0x097D76F8
+    ldr	r0, =str_system_s_opdobj_c
     ldr	r1, =0x0000014D
-    ldr	r2, =0x097D77A4
+    ldr	r2, =str_0
     movs	r3, #1
     bl	DebugPrint
 .L_skip_24:
@@ -244,7 +244,7 @@
     bne	.L_skip_29
     mov	r7, sl
     lsl	r0, r7, #5
-    ldr	r1, =0x06010000
+    ldr	r1, =OBJ_VRAM
     add	r0, r0, r1
     mov	r2, r9
     ldrh	r2, [r2, #0]
@@ -276,7 +276,7 @@
     add	r7, r4, r0
     mov	r5, sl
     lsl	r0, r5, #5
-    ldr	r1, =0x06010000
+    ldr	r1, =OBJ_VRAM
     add	r6, r0, r1
     ldr	r2, [sp, #36]
     mov	r8, r2

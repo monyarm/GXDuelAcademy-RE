@@ -65,15 +65,15 @@
     neg	r0, r0
     cmp	r1, r0
     bne	.L_skip_5
-    ldr	r0, =0x097D633C
+    ldr	r0, =table_17D621C + 0x120
     movs	r1, #42
-    ldr	r2, =0x097D6358
+    ldr	r2, =table_17D621C + 0x13C
     movs	r3, #0
     bl	DebugPrint
 .L_skip_5:
     add	r5, r9
     lsl	r5, r5, #3
-    ldr	r0, =0x02020248
+    ldr	r0, =UnkRam_02020248
     add	r5, r5, r0
     mov	r0, sp
     add	r1, r5, #0
@@ -82,7 +82,7 @@
     lsl	r4, r7, #1
     add	r4, r4, r7
     lsl	r4, r4, #3
-    ldr	r1, =0x02020248
+    ldr	r1, =UnkRam_02020248
     add	r4, r4, r1
     add	r0, r5, #0
     add	r1, r4, #0

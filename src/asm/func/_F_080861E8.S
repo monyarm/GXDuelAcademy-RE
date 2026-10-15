@@ -36,7 +36,7 @@
 .L_skip:
     cmp	r4, #0
     beq	.L_skip_2
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #253
     lsl	r2, r2, #1
     add	r0, r0, r2

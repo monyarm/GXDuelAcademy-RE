@@ -10,7 +10,7 @@
 .L_skip:
     cmp	r1, #0
     beq	.L_skip_2
-    ldr	r0, =0x03000193
+    ldr	r0, =UnkRam_03000193
     ldrb	r4, [r0, #0]
     lsl	r3, r4, #24
     add	r5, r0, #1

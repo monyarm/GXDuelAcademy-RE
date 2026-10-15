@@ -13,22 +13,22 @@
     lsl	r1, r1, #3
     bl	FastClearMemory
     bl	BgResetOffsets
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     movs	r4, #0
     strh	r4, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x03000000
+    ldr	r1, =IrqHandlerTable
     ldr	r0, =F_080AF5D8+1
     str	r0, [r1, #4]
     movs	r0, #1
     strh	r0, [r3, #0]
-    ldr	r0, =0x0202B540
+    ldr	r0, =UnkRam_0202B540
     bl	F_080E137C
-    ldr	r0, =0x0202B0E0
+    ldr	r0, =ScreenWork + 0x20
     bl	F_080E3ED8
     bl	F_080B8B14
     bl	F_080D474C
@@ -36,13 +36,13 @@
     movs	r0, #128
     lsl	r0, r0, #19
     strh	r4, [r0, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r1, #1
     strh	r1, [r0, #0]
-    ldr	r1, =0x0400000E
+    ldr	r1, =REG_BG3CNT
     movs	r0, #6
     strh	r0, [r1, #0]
     sub	r1, #2
@@ -61,7 +61,7 @@
     movs	r0, #1
     bl	F_080AD53C
     bl	F_080D48F8
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x00001804
     add	r1, r1, r0
     movs	r0, #32
@@ -76,16 +76,16 @@
 .L_skip:
     bl	F_080B3150
 .L_skip_2:
-    ldr	r4, =0x0203B630
+    ldr	r4, =UnkRam_0203B630
     movs	r1, #189
     lsl	r1, r1, #5
     add	r5, r4, r1
     ldrb	r0, [r5, #0]
     bl	F_080D4CC8
-    ldr	r1, =0x04000016
+    ldr	r1, =REG_BG1VOFS
     movs	r0, #217
     strh	r0, [r1, #0]
-    ldr	r2, =0x04000014
+    ldr	r2, =REG_BG1HOFS
     ldr	r1, =0x000017A6
     add	r0, r4, r1
     ldrh	r0, [r0, #0]
@@ -110,7 +110,7 @@
     lsl	r1, r1, #2
     cmp	r0, r1
     bne	.L_skip_3
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r2, r1
     ldr	r0, [r0, #0]
@@ -129,7 +129,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_3:
-    ldr	r4, =0x0200BBB0
+    ldr	r4, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r4, r1
     ldr	r0, [r0, #0]
@@ -158,7 +158,7 @@
     add	r0, r5, #0
     bl	CardDisplayRenderer
 .L_skip_4:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #242
     lsl	r2, r2, #1
     add	r1, r0, r2

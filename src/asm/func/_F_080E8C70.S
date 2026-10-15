@@ -6,7 +6,7 @@
     movs	r1, #192
     lsl	r1, r1, #9
     bl	FastClearMemory
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -14,16 +14,16 @@
     ldr	r1, =0x00001001
     strh	r1, [r0, #0]
     bl	F_080DC4A4
-    ldr	r0, =0x0203B120
+    ldr	r0, =UnkRam_0203B120
     bl	F_080E3ED8
-    ldr	r0, =0x0202B120
+    ldr	r0, =UnkRam_0202B120
     bl	F_080E137C
     bl	BgResetOffsets
     bl	F_080E254C
     movs	r2, #128
     lsl	r2, r2, #19
     strh	r4, [r2, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r3, #208
     lsl	r3, r3, #5
     add	r0, r3, #0
@@ -45,7 +45,7 @@
     lsl	r1, r1, #19
     movs	r0, #15
     strh	r0, [r1, #0]
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     movs	r0, #4
     neg	r0, r0
     ldrb	r2, [r1, #20]

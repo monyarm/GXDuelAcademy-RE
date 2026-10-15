@@ -17,7 +17,7 @@
     ldrb	r1, [r5, #8]
     and	r0, r1
     strb	r0, [r5, #8]
-    ldr	r4, =0x094685F0
+    ldr	r4, =str_select_5_s_7_as_a_target
     ldr	r0, =0x00000FF8
     bl	F_080DD72C
     lsl	r0, r0, #16

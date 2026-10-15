@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     movs	r6, #0
-    ldr	r5, =0x03002F10
+    ldr	r5, =UnkRam_03002F10
     ldr	r0, =BaseMemoryAddr
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -26,10 +26,10 @@
     movs	r1, #30
     bl	BiosDiv
     movs	r4, #8
-    ldr	r2, =0x04000040
+    ldr	r2, =REG_WIN0H
     movs	r1, #240
     strh	r1, [r2, #0]
-    ldr	r3, =0x04000044
+    ldr	r3, =REG_WIN0V
     add	r2, r0, #0
     add	r2, #36
     lsl	r2, r2, #24
@@ -40,7 +40,7 @@
     lsr	r1, r1, #16
     orr	r2, r1
     strh	r2, [r3, #0]
-    ldr	r0, =0x04000054
+    ldr	r0, =REG_BLDY
     strh	r4, [r0, #0]
     movs	r1, #32
     ldrsh	r0, [r5, r1]

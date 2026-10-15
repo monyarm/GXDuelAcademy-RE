@@ -8,8 +8,8 @@ ShowRankChangeNotification:
     add	r7, r1, #0
     movs	r0, #0
     mov	r8, r0
-    ldr	r6, =0x0203B610
-    ldr	r0, =0x03001820
+    ldr	r6, =UnkRam_0203B610
+    ldr	r0, =RoomState
     movs	r2, #170
     lsl	r2, r2, #1
     add	r5, r0, r2
@@ -18,7 +18,7 @@ ShowRankChangeNotification:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip
-    ldr	r4, =0x0946CEC8
+    ldr	r4, =str_your_title_is_now_5_s_7
     add	r0, r1, #0
     bl	GetRankTitle
     add	r2, r0, #0

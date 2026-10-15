@@ -9,7 +9,7 @@
     bl	F_080897FC
     bl	F_08089850
     ldr	r2, =0x00002001
-    ldr	r5, =0x0946C1C2
+    ldr	r5, =str_practical_exam_grade
     movs	r0, #2
     movs	r1, #9
     add	r3, r5, #0
@@ -30,7 +30,7 @@
     add	r3, r4, #0
     bl	F_080E089C
     bl	F_080898CC
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     lsl	r4, r4, #16
     lsr	r1, r4, #16
     movs	r0, #31

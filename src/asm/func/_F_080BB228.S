@@ -1,7 +1,7 @@
 .file "_F_080BB228.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r1, =0x0203B520
+    ldr	r1, =UnkRam_0203B520
     movs	r0, #4
     ldrb	r1, [r1, #0]
     and	r0, r1
@@ -13,7 +13,7 @@
     .ltorg
 .L_skip:
     ldr	r1, =tutorial_scripts
-    ldr	r3, =0x02028250
+    ldr	r3, =UnkRam_02028250
     ldrh	r2, [r3, #0]
     lsl	r0, r2, #23
     lsr	r0, r0, #24
@@ -108,7 +108,7 @@
     strb	r0, [r3, #18]
     b	.L_case_7
 .L_case_5:
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r1, =0x000018DE
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
@@ -183,7 +183,7 @@
     bl	F_080E6D88
     b	.L_case_9
 .L_case_11:
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r3, r1
     ldr	r1, [r0, #0]
@@ -208,7 +208,7 @@
     movs	r3, #0
     bl	F_080B2508
 .L_case_7:
-    ldr	r3, =0x02028250
+    ldr	r3, =UnkRam_02028250
     ldr	r2, [r3, #0]
     lsl	r1, r2, #15
     lsr	r1, r1, #24

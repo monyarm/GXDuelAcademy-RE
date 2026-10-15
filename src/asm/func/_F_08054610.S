@@ -40,7 +40,7 @@
     ldrb	r2, [r1, #8]
     and	r0, r2
     strb	r0, [r1, #8]
-    ldr	r0, =0x09469942
+    ldr	r0, =str_select_fusion_monster_to_return_to_the_d
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14

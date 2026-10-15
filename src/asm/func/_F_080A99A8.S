@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     movs	r1, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r6, r0, r2
@@ -11,7 +11,7 @@
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     ldrb	r4, [r5, #20]
     lsl	r0, r4, #26
     lsr	r0, r0, #26
@@ -34,7 +34,7 @@
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     ldrb	r4, [r5, #20]
     lsl	r0, r4, #26
     lsr	r0, r0, #26
@@ -61,7 +61,7 @@
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r2, [r1, #20]
     movs	r0, #240
     lsl	r0, r0, #2
@@ -119,7 +119,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_5:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -128,7 +128,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r4, [r1, #20]
     lsl	r2, r4, #22
     lsr	r0, r2, #28
@@ -183,7 +183,7 @@
     movs	r0, #0
     bl	F_080E6D88
 .L_skip_4:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -193,7 +193,7 @@
     cmp	r0, #0
     beq	.L_skip_14
     bl	F_080A97F8
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrb	r0, [r2, #11]
     cmp	r0, #0
     beq	.L_skip_14

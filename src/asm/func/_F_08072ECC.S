@@ -26,8 +26,8 @@
     sub	r7, #1
     cmp	r5, r9
     bge	.L_skip_3
-    ldr	r6, =0x02019F24
-    ldr	r4, =0x0200BBB0
+    ldr	r6, =DuelState + 0x24
+    ldr	r4, =CardListData
 .L_loop:
     add	r0, r6, #0
     add	r1, r4, #0
@@ -49,11 +49,11 @@
     bge	.L_skip_4
     ldr	r2, =0x00002B08
     mov	sl, r2
-    ldr	r7, =0x02022278
+    ldr	r7, =UnkRam_02022278
     mov	r8, r7
 .L_loop_2:
     lsl	r0, r5, #2
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     add	r0, r0, r1
     mov	ip, r0
     ldr	r2, [r0, #36]
@@ -78,7 +78,7 @@
     ldr	r2, [r1, #0]
     add	r6, r5, #1
     lsl	r0, r6, #2
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     add	r5, r0, r1
     ldr	r0, [r5, #36]
     lsl	r0, r0, #13
@@ -132,8 +132,8 @@
     movs	r5, #0
     cmp	r5, r9
     bge	.L_skip_6
-    ldr	r0, =0x02019F00
-    ldr	r7, =0x0201A635
+    ldr	r0, =DuelState
+    ldr	r7, =UnkRam_0201A635
     add	r4, r0, #0
     add	r4, #36
     add	r6, r4, #0

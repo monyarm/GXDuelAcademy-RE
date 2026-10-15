@@ -23,7 +23,7 @@
     ldrb	r1, [r6, #8]
     and	r0, r1
     strb	r0, [r6, #8]
-    ldr	r0, =0x094696DC
+    ldr	r0, =str_select_2_cards_in_the_list_to_add_to_you
     bl	AskQuestion
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -61,7 +61,7 @@
     ldrh	r1, [r1, #0]
     movs	r2, #0
     bl	F_0805AEB0
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #2
     add	r2, r4, #0

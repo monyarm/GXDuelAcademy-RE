@@ -9,7 +9,7 @@
     b	.L_return
 .L_skip:
     movs	r1, #0
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     cmp	r1, r2
     bge	.L_skip_2
     add	r4, r5, #4

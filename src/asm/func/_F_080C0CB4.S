@@ -4,7 +4,7 @@
     movs	r4, #0
     bl	F_080B0FB4
     movs	r2, #0
-    ldr	r3, =0x0200A2A0
+    ldr	r3, =CardListScreen
     movs	r0, #193
     lsl	r0, r0, #5
     add	r5, r3, r0

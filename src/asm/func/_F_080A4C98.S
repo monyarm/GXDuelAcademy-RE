@@ -1,7 +1,7 @@
 .file "_F_080A4C98.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r1, =0x06007040
+    ldr	r1, =VRAM + 0x7040
     movs	r4, #0
     movs	r3, #30
     movs	r6, #20
@@ -22,7 +22,7 @@
     add	r2, #1
     cmp	r2, r6
     bcc	.L_loop_2
-    ldr	r1, =0x06007800
+    ldr	r1, =VRAM + 0x7800
     movs	r4, #0
     movs	r2, #0
 .L_loop_4:

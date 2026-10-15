@@ -15,7 +15,7 @@
     blt	.L_skip
     bl	F_08061382
 .L_skip:
-    ldr	r5, =0x02020620
+    ldr	r5, =UnkRam_02020620
     mov	r9, r5
 .L_loop_2:
     mov	r0, r8
@@ -32,7 +32,7 @@
     ldrh	r0, [r0, #0]
     cmp	r5, r0
     bge	.L_skip_2
-    ldr	r4, =0x02020622
+    ldr	r4, =UnkRam_02020622
     sub	r0, r4, #2
     ldrh	r2, [r0, #0]
 .L_loop:

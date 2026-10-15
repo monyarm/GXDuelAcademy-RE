@@ -5,7 +5,7 @@
     add	r4, r2, #0
     add	r5, r3, #0
     bl	F_080F0DA0
-    ldr	r2, =0x03000B48
+    ldr	r2, =SoundDriver
     cmp	r4, #3
     ble	.L_skip
     add	r1, r4, #1

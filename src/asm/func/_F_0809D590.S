@@ -18,7 +18,7 @@
     add	r0, r0, r2
     mov	r8, r0
     lsl	r1, r1, #5
-    ldr	r7, =0x06010000
+    ldr	r7, =OBJ_VRAM
     add	r5, r1, r7
     movs	r6, #0
     mov	r1, sl
@@ -70,7 +70,7 @@
     ldr	r6, [sp, #8]
     cmp	r6, #9
     bls	.L_loop_2
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     add	r0, ip
     ldr	r1, =card_palettes
     ldr	r2, [sp, #4]

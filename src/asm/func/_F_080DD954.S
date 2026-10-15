@@ -4,11 +4,11 @@
     lsr	r1, r0, #16
     cmp	r1, #0
     bne	.L_skip
-    ldr	r0, =0x097D759C
+    ldr	r0, =table_17D759C
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r0, =0x090A053E
+    ldr	r0, =token_records
     sub	r1, #1
     lsl	r1, r1, #4
     add	r1, r1, r0

@@ -8,7 +8,7 @@
     pop	{r1}
     bx	r1
     .hword 0x0000
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #133
     lsl	r0, r0, #3
     add	r1, r1, r0
@@ -17,7 +17,7 @@
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0x0000FFBF
     ldrh	r2, [r1, #4]
     and	r0, r2

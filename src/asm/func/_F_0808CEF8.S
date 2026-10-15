@@ -16,7 +16,7 @@
     bl	BgResetOffsets
     cmp	r4, #0
     beq	.L_skip_2
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r2, =0x0000042B
     add	r7, r0, r2
     ldrb	r2, [r7, #0]
@@ -29,10 +29,10 @@
     and	r0, r2
     lsl	r0, r0, #3
     orr	r0, r1
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldr	r1, [r4, #16]
     bl	F_0800F7D8
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -56,7 +56,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrh	r0, [r2, #8]
     lsl	r1, r0, #20
     lsr	r1, r1, #20
@@ -74,13 +74,13 @@
     lsl	r0, r0, #19
     movs	r2, #0
     strh	r2, [r0, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #242
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r1, #0
     str	r1, [r0, #0]
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     strb	r2, [r0, #0]
     strh	r1, [r0, #24]
     movs	r0, #1

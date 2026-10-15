@@ -10,12 +10,12 @@
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
     strh	r4, [r0, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #5
     strh	r0, [r1, #0]
     add	r1, #2
@@ -37,32 +37,32 @@
     ldr	r3, =scene_explosion
     movs	r1, #32
     bl	F_080DC594
-    ldr	r0, =0x05000040
+    ldr	r0, =PLTT + 0x40
     ldrh	r0, [r0, #0]
     ldr	r1, =destiny_board_palette_steps
     movs	r2, #128
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =sprites_destiny_board_letters_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06010000
+    ldr	r0, =OBJ_VRAM
     ldr	r1, =sprites_destiny_board_letters
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r0, =0x06010200
+    ldr	r0, =OBJ_VRAM + 0x200
     ldr	r1, =sprites_destiny_board_letters_part2
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =sprites_destiny_board_effects
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r0, =0x06014200
+    ldr	r0, =OBJ_VRAM + 0x4200
     ldr	r1, =sprites_destiny_board_effects_part2
     movs	r2, #16
     movs	r3, #16
@@ -72,7 +72,7 @@
     lsl	r6, r6, #11
     movs	r5, #0
 .L_loop:
-    ldr	r0, =0x0202B500
+    ldr	r0, =UnkRam_0202B500
     mov	r9, r0
     add	r4, r5, r0
     add	r0, r4, #0
@@ -101,7 +101,7 @@
     mov	r4, r9
     sub	r4, #40
     ldr	r1, =sprites_destiny_board_effects_layout
-    ldr	r2, =0x0200000A
+    ldr	r2, =UnkRam_0200000A
     add	r0, r4, #0
     movs	r3, #1
     bl	F_080E4618
@@ -113,7 +113,7 @@
     movs	r1, #0
     movs	r2, #0
     bl	F_080E46C0
-    ldr	r1, =0x04000012
+    ldr	r1, =REG_BG0VOFS
     ldr	r2, =0x0000FFC0
     add	r0, r2, #0
     strh	r0, [r1, #0]

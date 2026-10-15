@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     add	r5, r0, #0
     add	r4, r2, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #186
     lsl	r2, r2, #1
     add	r0, r0, r2
@@ -36,7 +36,7 @@
     ldr	r0, =0x000003FF
     cmp	r4, r0
     ble	.L_skip_3
-    ldr	r3, =0x040000D4
+    ldr	r3, =REG_DMA3SAD
     movs	r6, #128
     lsl	r6, r6, #3
     ldr	r0, =0x80000200
@@ -71,7 +71,7 @@
 .L_skip_3:
     cmp	r4, #0
     ble	.L_skip_5
-    ldr	r2, =0x040000D4
+    ldr	r2, =REG_DMA3SAD
     str	r1, [r2, #0]
     str	r5, [r2, #4]
     lsr	r0, r4, #31
@@ -83,7 +83,7 @@
     str	r0, [r2, #8]
     ldr	r0, [r2, #8]
 .L_skip_5:
-    ldr	r2, =0x040000D4
+    ldr	r2, =REG_DMA3SAD
     ldr	r0, [r2, #8]
     movs	r1, #128
     lsl	r1, r1, #24

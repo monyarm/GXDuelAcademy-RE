@@ -84,7 +84,7 @@
     beq	.L_skip_6
     b	.L_skip_2
 .L_skip_6:
-    ldr	r0, =0x09467FF2
+    ldr	r0, =str_there_is_no_card_you_can_special_summon
     bl	AskQuestion
     movs	r0, #100
     b	.L_skip_7
@@ -124,14 +124,14 @@
     movs	r0, #125
     b	.L_skip_7
 .L_skip_8:
-    ldr	r0, =0x09468628
+    ldr	r0, =str_will_you_special_summon_a_monster_to_the
     bl	AskYesOrNoQuestion
     movs	r0, #127
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -139,7 +139,7 @@
     bne	.L_skip_10
     b	.L_skip_2
 .L_skip_10:
-    ldr	r0, =0x094680D0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_3
     bl	AskQuestion
     movs	r0, #126
     b	.L_skip_7
@@ -231,7 +231,7 @@
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -245,7 +245,7 @@
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

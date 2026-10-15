@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     add	r5, r0, #0
     add	r4, r1, #0
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -22,7 +22,7 @@
     bgt	.L_skip
     cmp	r1, #0
     beq	.L_skip
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001810
     add	r0, r0, r1
     ldr	r3, [r0, #0]

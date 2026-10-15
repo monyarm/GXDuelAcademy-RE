@@ -9,7 +9,7 @@
     beq	.L_skip
     cmp	r0, #1
     beq	.L_skip_2
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldr	r1, [r4, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -80,7 +80,7 @@
     b	.L_skip_9
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x0946A708
+    ldr	r0, =str_select_1_of_the_5_cards
     bl	AskQuestion
     ldrb	r0, [r4, #0]
     add	r0, #1
@@ -141,7 +141,7 @@
     add	r4, #1
     cmp	r4, #4
     ble	.L_loop
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #1
     add	r2, r4, #0

@@ -8,7 +8,7 @@
     movs	r0, #0
     mov	r8, r0
     mov	sl, r0
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     ldr	r2, =0x0000042C
     add	r1, r1, r2
     movs	r0, #4
@@ -21,7 +21,7 @@
     bne	.L_skip
     movs	r7, #4
 .L_skip:
-    ldr	r3, =0x02028200
+    ldr	r3, =DuelSettings
     ldrb	r5, [r3, #0]
     cmp	r5, #1
     bls	.L_skip_2
@@ -74,7 +74,7 @@
 .L_skip_6:
     movs	r5, #0
 .L_skip_8:
-    ldr	r4, =0x02028198
+    ldr	r4, =DuelFieldState + 0x38
     movs	r6, #15
     movs	r0, #16
     neg	r0, r0
@@ -85,7 +85,7 @@
     strb	r7, [r4, #18]
     mov	r0, r8
     bl	F_0809A98C
-    ldr	r7, =0x02028200
+    ldr	r7, =DuelSettings
     ldrb	r2, [r7, #0]
     cmp	r2, #2
     bhi	.L_skip_9
@@ -192,11 +192,11 @@
     movs	r1, #112
     bl	F_0809AAB4
 .L_skip_12:
-    ldr	r3, =0x02028200
+    ldr	r3, =DuelSettings
     ldrb	r0, [r3, #0]
     cmp	r0, #0
     bne	.L_return
-    ldr	r1, =0x03000270
+    ldr	r1, =UnkRam_03000270
     ldr	r0, =0x0000042C
     add	r1, r1, r0
     movs	r0, #4
@@ -204,7 +204,7 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_return
-    ldr	r2, =0x020281AC
+    ldr	r2, =DuelFieldState + 0x4C
     movs	r0, #16
     neg	r0, r0
     ldrb	r1, [r2, #18]

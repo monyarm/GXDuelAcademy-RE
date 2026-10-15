@@ -41,7 +41,7 @@ StateMachineDuelScreen:
     b	.L_skip_3
     .ltorg
 .L_case_2:
-    ldr	r1, =0x02019EF0
+    ldr	r1, =UnkRam_02019EF0
     movs	r0, #0
     strb	r0, [r1, #1]
     ldr	r4, =0x00005636
@@ -275,7 +275,7 @@ StateMachineDuelScreen:
     beq	.L_skip_10
     b	.L_skip_5
 .L_skip_10:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrh	r0, [r0, #24]
     lsl	r0, r0, #23
     lsr	r0, r0, #28
@@ -434,7 +434,7 @@ StateMachineDuelScreen:
     bne	.L_skip_16
     b	.L_skip_5
 .L_skip_16:
-    ldr	r4, =0x02020C20
+    ldr	r4, =UnkRam_02020C20
     movs	r0, #1
     ldrb	r1, [r4, #0]
     orr	r0, r1
@@ -454,7 +454,7 @@ StateMachineDuelScreen:
     movs	r2, #0
     add	r6, r4, #0
     add	r6, #92
-    ldr	r3, =0x0202786B
+    ldr	r3, =UnkRam_0202786B
     ldr	r0, =0xFFFFA9E5
     add	r5, r3, r0
 .L_loop:

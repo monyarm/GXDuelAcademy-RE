@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r7, r0, #16
-    ldr	r6, =0x0200BBB0
+    ldr	r6, =CardListData
     movs	r4, #0
     ldr	r1, =0x000070BE
     add	r0, r6, r1

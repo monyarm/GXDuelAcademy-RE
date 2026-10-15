@@ -8,7 +8,7 @@
     and	r5, r4
     lsr	r5, r5, #16
     lsr	r4, r4, #18
-    ldr	r6, =0x0202B038
+    ldr	r6, =UnkRam_0202B038
     add	r0, r6, #0
     movs	r1, #1
     movs	r2, #0

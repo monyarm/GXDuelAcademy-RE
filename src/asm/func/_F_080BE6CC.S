@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #4
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldr	r5, [r0, #36]
     movs	r1, #0
     mov	r9, r1
@@ -25,7 +25,7 @@
     ldr	r2, =0x0000FFFF
     and	r1, r2
     add	r0, r2, #0
-    ldr	r3, =0x0202B0C0
+    ldr	r3, =ScreenWork
     ldrh	r3, [r3, #32]
     and	r0, r3
     cmp	r1, r0
@@ -40,7 +40,7 @@
     movs	r3, #0
     lsl	r1, r5, #22
     mov	r8, r1
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrh	r2, [r2, #32]
     lsl	r0, r2, #22
     lsr	r1, r1, #28
@@ -53,7 +53,7 @@
     add	r1, r4, #0
     mov	r2, ip
     bl	F_080BE55C
-    ldr	r3, =0x0202B0C0
+    ldr	r3, =ScreenWork
     ldr	r0, [r3, #28]
     add	r0, r9
     bl	F_080BE928
@@ -66,7 +66,7 @@
     add	r1, r5, #0
     ldr	r0, =0x0000FFFF
     and	r1, r0
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     ldrh	r2, [r2, #4]
     and	r0, r2
     cmp	r1, r0

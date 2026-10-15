@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     sub	sp, #8
-    ldr	r1, =0x0202B4D0
+    ldr	r1, =UnkRam_0202B4D0
     ldr	r0, [r1, #0]
     lsl	r0, r0, #12
     lsr	r0, r0, #24
@@ -49,7 +49,7 @@
     ldr	r0, =0x0000FBFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x0400000E
+    ldr	r1, =REG_BG3CNT
     ldr	r2, =0x00005B81
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -85,7 +85,7 @@
     cmp	r2, #1
 .L_loop:
     bls	.L_skip_4
-    ldr	r1, =0x04000010
+    ldr	r1, =REG_BG0HOFS
     movs	r2, #128
     lsl	r2, r2, #1
     add	r0, r2, #0
@@ -147,9 +147,9 @@
     movs	r1, #0
     movs	r2, #2
     bl	F_08083480
-    ldr	r0, =0x04000010
+    ldr	r0, =REG_BG0HOFS
     strh	r4, [r0, #0]
-    ldr	r3, =0x0202B4D0
+    ldr	r3, =UnkRam_0202B4D0
     ldr	r2, [r3, #0]
     lsl	r1, r2, #12
     lsr	r1, r1, #24
@@ -208,15 +208,15 @@
     and	r0, r2
     orr	r0, r1
     str	r0, [r6, #0]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #191
     strh	r0, [r1, #0]
-    ldr	r0, =0x04000054
+    ldr	r0, =REG_BLDY
     strh	r4, [r0, #0]
     b	.L_skip_4
     .ltorg
 .L_case_6:
-    ldr	r4, =0x0202B4D0
+    ldr	r4, =UnkRam_0202B4D0
     ldrh	r0, [r4, #2]
     lsl	r2, r0, #20
     lsr	r0, r2, #24
@@ -247,7 +247,7 @@
     bne	.L_skip_8
     movs	r1, #254
 .L_skip_8:
-    ldr	r0, =0x04000012
+    ldr	r0, =REG_BG0VOFS
     strh	r1, [r0, #0]
     b	.L_skip_6
     .ltorg
@@ -259,11 +259,11 @@
     movs	r1, #2
     movs	r3, #0
     bl	F_08083558
-    ldr	r1, =0x04000012
+    ldr	r1, =REG_BG0VOFS
     movs	r0, #0
     strh	r0, [r1, #0]
 .L_skip_6:
-    ldr	r0, =0x0202B4D0
+    ldr	r0, =UnkRam_0202B4D0
     ldrh	r1, [r0, #2]
     lsl	r4, r1, #20
     lsr	r3, r4, #24
@@ -275,7 +275,7 @@
     sub	r1, r1, r0
     cmp	r1, #1
     bne	.L_skip_9
-    ldr	r1, =0x04000054
+    ldr	r1, =REG_BLDY
     movs	r0, #31
     b	.L_skip_10
     .ltorg
@@ -283,7 +283,7 @@
     lsr	r0, r4, #24
     cmp	r0, #49
     bls	.L_skip_11
-    ldr	r0, =0x04000054
+    ldr	r0, =REG_BLDY
     lsr	r1, r4, #24
     sub	r1, #50
     lsr	r2, r1, #31
@@ -294,7 +294,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r1, =0x04000054
+    ldr	r1, =REG_BLDY
     movs	r0, #0
 .L_skip_10:
     strh	r0, [r1, #0]
@@ -306,7 +306,7 @@
     and	r0, r1
     cmp	r0, #1
     bne	.L_skip_13
-    ldr	r1, =0x04000010
+    ldr	r1, =REG_BG0HOFS
     lsr	r0, r2, #25
     strh	r0, [r1, #0]
     add	r1, #12

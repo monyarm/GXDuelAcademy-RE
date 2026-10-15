@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r2, =0x0203B630
+    ldr	r2, =UnkRam_0203B630
     ldr	r3, =0x000017A4
     add	r1, r2, r3
     ldrb	r1, [r1, #0]
@@ -26,7 +26,7 @@
     ldr	r3, =0x0000014F
     add	r3, r3, r1
     mov	ip, r3
-    ldr	r1, =0x06001800
+    ldr	r1, =VRAM + 0x1800
     mov	r8, r1
     ldr	r3, =0x000017A6
     add	r1, r2, r3

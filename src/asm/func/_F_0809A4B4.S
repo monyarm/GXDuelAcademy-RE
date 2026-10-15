@@ -1,7 +1,7 @@
 .file "_F_0809A4B4.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     add	r0, r4, #0
     movs	r1, #152
     bl	FastClearMemory
@@ -25,7 +25,7 @@
     movs	r0, #1
     strb	r0, [r4, #0]
     bl	F_0809A1E0
-    ldr	r4, =0x02019EE0
+    ldr	r4, =UnkRam_02019EE0
     ldr	r1, [r4, #4]
     movs	r0, #0
     bl	F_08099BD0

@@ -1,10 +1,10 @@
 .file "_F_080293DC.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     ldr	r1, =0x000005E4
     bl	FastClearMemory
-    ldr	r0, =0x02020C90
+    ldr	r0, =UnkRam_02020C90
     ldr	r1, =F_08027D3C+1
     movs	r2, #0
     bl	F_080DC3C4
@@ -16,7 +16,7 @@
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0

@@ -7,10 +7,10 @@
     push	{r5, r6, r7}
     sub	sp, #4
     mov	sl, r0
-    ldr	r4, =0x04000208
+    ldr	r4, =REG_IME
     movs	r3, #0
     strh	r3, [r4, #0]
-    ldr	r5, =0x03000270
+    ldr	r5, =UnkRam_03000270
     movs	r0, #133
     lsl	r0, r0, #3
     add	r0, r0, r5
@@ -58,7 +58,7 @@
     lsl	r1, r0, #1
     add	r1, r1, r0
     lsl	r1, r1, #3
-    ldr	r3, =0x030005C8
+    ldr	r3, =UnkRam_030005C8
     ldr	r0, [r3, #0]
     add	r0, r0, r1
     mov	r1, r9
@@ -115,7 +115,7 @@
     ldr	r1, [r2, #0]
     add	r1, #4
     mov	r0, sp
-    ldr	r2, =0x05000004
+    ldr	r2, =PLTT + 0x4
     bl	F_080F21FC
     ldr	r0, [r4, #0]
     add	r0, #1
@@ -123,7 +123,7 @@
     cmp	r0, #1
     ble	.L_loop_2
 .L_skip:
-    ldr	r0, =0x03000270
+    ldr	r0, =UnkRam_03000270
     movs	r3, #208
     lsl	r3, r3, #2
     add	r2, r0, r3

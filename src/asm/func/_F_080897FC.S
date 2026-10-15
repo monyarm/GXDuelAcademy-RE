@@ -4,7 +4,7 @@
 #define END_PTR r4
 #define ROW r5
     push {r4, r5, lr}
-    ldr BASE_PTR, =0x06001002
+    ldr BASE_PTR, =VRAM + 0x1002
     movs r0, #1
     movs r1, #0
 .L_outer_loop:
@@ -26,10 +26,10 @@
     add r1, ROW, #0
     cmp r1, #26
     ble .L_outer_loop
-    ldr r0, =0x06008020
+    ldr r0, =VRAM + 0x8020
     movs r1, #0
     bl F_080E0A84
-    ldr r1, =0x02006190
+    ldr r1, =TextState
     add r1, #0x2c
     movs r0, #2
     neg r0, r0

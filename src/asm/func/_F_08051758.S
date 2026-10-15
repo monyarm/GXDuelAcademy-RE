@@ -44,7 +44,7 @@
     bne	.L_skip_2
     b	.L_skip_3
 .L_skip_2:
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldr	r1, [r4, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -364,50 +364,50 @@
     b	.L_skip_36
     .ltorg
 .L_skip_25:
-    ldr	r0, =0x09468EBC
+    ldr	r0, =str_select_trap_card_in_the_list_to_add_to_y
     bl	AskQuestion
     b	.L_skip_52
     .ltorg
 .L_skip_22:
-    ldr	r0, =0x09468C94
+    ldr	r0, =str_select_spell_card_in_the_list_to_add_to
     bl	AskQuestion
     b	.L_skip_52
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x094680D0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_3
     bl	AskQuestion
     b	.L_skip_52
     .ltorg
 .L_skip_19:
-    ldr	r0, =0x0946A5E0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su
     bl	AskQuestion
     b	.L_skip_52
     .ltorg
 .L_skip_33:
-    ldr	r0, =0x09469F20
+    ldr	r0, =str_select_card_to_add_to_the_deck
     bl	AskQuestion
     b	.L_skip_52
     .ltorg
 .L_skip_50:
-    ldr	r1, =0x09467D62
+    ldr	r1, =str_select_6_d_7_cards_in_the_list_to_add_to
     mov	r0, sp
     movs	r2, #1
     bl	F_080E1FF0
     b	.L_skip_53
     .ltorg
 .L_skip_46:
-    ldr	r0, =0x09468358
+    ldr	r0, =str_select_card_in_the_list_to_remove_from_t
     bl	AskQuestion
     b	.L_skip_52
     .ltorg
 .L_skip_43:
-    ldr	r1, =0x09468320
+    ldr	r1, =str_select_5_s_7_monster_to_special_summon_f
     ldr	r0, =0x00003976
     b	.L_skip_54
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_38:
-    ldr	r1, =0x09468320
+    ldr	r1, =str_select_5_s_7_monster_to_special_summon_f
     ldr	r0, =0x00003A1C
 .L_skip_54:
     add	r2, r1, r0
@@ -419,7 +419,7 @@
     b	.L_skip_52
     .ltorg
 .L_skip_36:
-    ldr	r0, =0x09468E80
+    ldr	r0, =str_select_target_card_from_list
     bl	AskQuestion
 .L_skip_52:
     ldr	r2, =EffectContext
@@ -475,7 +475,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

@@ -2,7 +2,7 @@
 .thumb
 RoomHandlerSlot0:
     push	{r4, r5, r6, lr}
-    ldr	r5, =0x03000040
+    ldr	r5, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r5, r1

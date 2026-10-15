@@ -1,7 +1,7 @@
 .file "_F_080DB18C.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x02019E60
+    ldr	r0, =UnkRam_02019E60
     ldrb	r1, [r0, #3]
     add	r5, r0, #0
     cmp	r1, #7
@@ -27,7 +27,7 @@
     ldrb	r0, [r5, #4]
     add	r0, #1
     strb	r0, [r5, #4]
-    ldr	r3, =0x04000052
+    ldr	r3, =REG_BLDALPHA
     lsl	r0, r0, #24
     lsr	r2, r0, #24
     lsr	r0, r0, #25
@@ -41,7 +41,7 @@
     bhi	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
-    ldr	r1, =0x04000046
+    ldr	r1, =REG_WIN1V
     ldr	r2, =0x0000203C
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -60,7 +60,7 @@
     ldrb	r0, [r5, #4]
     add	r0, #1
     strb	r0, [r5, #4]
-    ldr	r3, =0x04000052
+    ldr	r3, =REG_BLDALPHA
     lsl	r0, r0, #24
     lsr	r2, r0, #24
     lsr	r0, r0, #25
@@ -74,7 +74,7 @@
     bhi	.L_skip_5
     b	.L_skip_4
 .L_skip_5:
-    ldr	r1, =0x04000046
+    ldr	r1, =REG_WIN1V
     ldr	r2, =0x00002058
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -97,7 +97,7 @@
     lsr	r0, r0, #24
     cmp	r0, #63
     bls	.L_skip_4
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #191
     strh	r0, [r1, #0]
     add	r1, #4
@@ -112,7 +112,7 @@
     b	.L_case_4
     .ltorg
 .L_case_5:
-    ldr	r3, =0x04000054
+    ldr	r3, =REG_BLDY
     ldrb	r2, [r5, #4]
     lsl	r1, r2, #24
     lsr	r4, r1, #24
@@ -135,7 +135,7 @@
     lsr	r0, r0, #24
     cmp	r0, #95
     bls	.L_skip_4
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003A44
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -149,7 +149,7 @@
     ldrb	r1, [r5, #4]
     add	r1, #1
     strb	r1, [r5, #4]
-    ldr	r3, =0x04000052
+    ldr	r3, =REG_BLDALPHA
     lsl	r1, r1, #24
     lsr	r2, r1, #24
     lsr	r1, r1, #25
@@ -168,7 +168,7 @@
     ldr	r0, =0x0000FBFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r2, #0
     movs	r0, #0
     strh	r0, [r1, #0]

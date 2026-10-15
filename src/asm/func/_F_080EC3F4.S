@@ -19,7 +19,7 @@
     lsr	r2, r2, #16
     movs	r1, #0
     bl	F_080A80D4
-    ldr	r3, =0x03002F40
+    ldr	r3, =UnkRam_03002F40
     add	r4, r4, r3
     str	r0, [r4, #0]
     movs	r1, #31
@@ -43,7 +43,7 @@
     ldr	r0, [r4, #0]
     strh	r6, [r0, #6]
     ldr	r1, [r4, #0]
-    ldr	r0, =0x097D7178
+    ldr	r0, =L_08017D7100 + 0x78
     ldrh	r0, [r0, #12]
     strh	r0, [r1, #10]
     ldr	r2, [r4, #0]

@@ -14,7 +14,7 @@
     movs	r2, #1
     add	r3, r4, #0
     bl	F_080DF004
-    ldr	r5, =0x02006190
+    ldr	r5, =TextState
     movs	r1, #1
     ldrb	r0, [r5, #16]
     orr	r0, r1

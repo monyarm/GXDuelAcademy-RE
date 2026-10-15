@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     lsl	r0, r0, #16
     lsr	r2, r0, #16
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     ldrh	r1, [r0, #0]
     lsr	r4, r1, #15
     ldrh	r1, [r0, #4]
@@ -76,7 +76,7 @@
 .L_skip_5:
     bl	F_08009EC0
 .L_skip_3:
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     movs	r2, #145
     lsl	r2, r2, #4
     add	r1, r1, r2

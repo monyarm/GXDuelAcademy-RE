@@ -38,7 +38,7 @@
     ldr	r5, [r7, #0]
     add	r6, r5, #0
     mul	r6, r4
-    ldr	r4, =0x0200BBB0
+    ldr	r4, =CardListData
     mov	r8, r4
     add	r5, r6, #0
     add	r5, r8
@@ -106,7 +106,7 @@
     cmp	r4, r0
     ble	.L_loop
 .L_skip:
-    ldr	r2, =0x0200BBB0
+    ldr	r2, =CardListData
     ldr	r0, =0x000070C4
     ldr	r4, [r7, #0]
     add	r1, r4, #0

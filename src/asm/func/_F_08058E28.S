@@ -126,7 +126,7 @@
 .L_skip:
     .hword 0x2D00
     beq	.L_skip_36
-    ldr	r4, =0x020204A4
+    ldr	r4, =UnkRam_020204A4
     add	r0, r4, #0
     sub	r0, #24
     ldrb	r0, [r0, #0]
@@ -240,7 +240,7 @@
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_43
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -316,11 +316,11 @@
     lsr	r0, r0, #20
     cmp	r0, #20
     bhi	.L_skip_47
-    ldr	r4, =0x09467CA0
+    ldr	r4, =str_the_effect_of_5_s_7_has_activated_will_y
     b	.L_skip_48
     .ltorg
 .L_skip_47:
-    ldr	r4, =0x09467CD6
+    ldr	r4, =str_5_s_7_has_activated_will_you_chain
 .L_skip_48:
     lsr	r0, r5, #24
     bl	GetCardName
@@ -344,7 +344,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -410,13 +410,13 @@
 .L_skip_13:
     cmp	r5, #0
     beq	.L_skip_55
-    ldr	r1, =0x020204A4
+    ldr	r1, =UnkRam_020204A4
     movs	r0, #9
     b	.L_skip_56
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_55:
-    ldr	r1, =0x0202048C
+    ldr	r1, =UnkRam_0202048C
     movs	r0, #5
 .L_skip_56:
     bl	F_0800912C
@@ -466,7 +466,7 @@
     and	r0, r3
     orr	r0, r1
     str	r0, [r2, #0]
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldrh	r0, [r0, #24]
     lsl	r0, r0, #23
     lsr	r0, r0, #28
@@ -546,18 +546,18 @@
     cmp	r5, #0
     beq	.L_skip_62
     ldr	r0, =0x0000F054
-    ldr	r1, =0x020204A4
+    ldr	r1, =UnkRam_020204A4
     movs	r2, #24
     bl	F_08026F30
     b	.L_skip_63
     .ltorg
 .L_skip_62:
     ldr	r0, =0x0000F051
-    ldr	r1, =0x0202048C
+    ldr	r1, =UnkRam_0202048C
     movs	r2, #24
     bl	F_08026F30
 .L_skip_63:
-    ldr	r1, =0x02020630
+    ldr	r1, =UnkRam_02020630
     movs	r2, #212
     lsl	r2, r2, #2
     add	r1, r1, r2
@@ -626,7 +626,7 @@
 .L_skip_22:
     cmp	r5, #0
     beq	.L_skip_66
-    ldr	r4, =0x020204A4
+    ldr	r4, =UnkRam_020204A4
     add	r0, r4, #0
     bl	F_08077414
     cmp	r0, #0
@@ -637,7 +637,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_66:
-    ldr	r4, =0x0202048C
+    ldr	r4, =UnkRam_0202048C
     add	r0, r4, #0
     movs	r1, #0
     bl	F_080772A4

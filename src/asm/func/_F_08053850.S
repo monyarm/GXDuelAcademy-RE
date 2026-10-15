@@ -84,7 +84,7 @@
     cmp	r4, #9
     ble	.L_loop
     movs	r4, #5
-    ldr	r6, =0x02027860
+    ldr	r6, =TargetSelect
 .L_loop_2:
     add	r0, r4, r6
     ldrb	r1, [r0, #0]
@@ -99,7 +99,7 @@
     cmp	r4, #10
     ble	.L_loop_2
     movs	r4, #5
-    ldr	r6, =0x0202786B
+    ldr	r6, =UnkRam_0202786B
 .L_loop_3:
     add	r0, r4, r6
     ldrb	r1, [r0, #0]
@@ -128,7 +128,7 @@
     lsr	r0, r0, #24
     cmp	r0, #0
     bne	.L_skip_11
-    ldr	r0, =0x094695E4
+    ldr	r0, =str_select_spell_trap_card_to_destroy
     bl	AskQuestion
     movs	r0, #16
     neg	r0, r0

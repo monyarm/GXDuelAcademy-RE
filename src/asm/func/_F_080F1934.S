@@ -17,7 +17,7 @@
     movs	r0, #128
     mov	ip, r0
     movs	r3, #7
-    ldr	r0, =0x03000E0C
+    ldr	r0, =UnkRam_03000E0C
     add	r2, r0, #0
     add	r2, #14
     movs	r7, #128

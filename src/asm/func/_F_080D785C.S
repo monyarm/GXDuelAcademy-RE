@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     lsl	r0, r0, #16
     lsr	r5, r0, #16
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #254
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -24,7 +24,7 @@
     ldr	r1, =D_097F3848
     lsl	r0, r2, #1
     add	r2, r0, r1
-    ldr	r1, =0x05000282
+    ldr	r1, =OBJ_PLTT + 0x82
     movs	r4, #0
 .L_loop:
     cmp	r3, r5

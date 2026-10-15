@@ -4,7 +4,7 @@
     movs	r0, #16
     movs	r1, #4
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r2, #8]
@@ -19,8 +19,8 @@
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r1, =0x097F468C
-    ldr	r0, =0x0200A200
+    ldr	r1, =debug_duelists_table
+    ldr	r0, =UnkRam_0200A200
     ldrh	r0, [r0, #2]
     lsl	r0, r0, #2
     add	r0, r0, r1
@@ -29,7 +29,7 @@
     movs	r1, #0
     movs	r2, #7
     bl	F_080E03B8
-    ldr	r0, =0x06013000
+    ldr	r0, =OBJ_VRAM + 0x3000
     movs	r1, #0
     bl	F_080E0EA4
     pop	{r0}

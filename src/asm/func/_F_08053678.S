@@ -23,7 +23,7 @@
     mov	r1, r8
     strb	r0, [r1, #8]
     movs	r7, #0
-    ldr	r3, =0x02027860
+    ldr	r3, =TargetSelect
     mov	sl, r3
     mov	r9, r2
 .L_loop_2:
@@ -47,7 +47,7 @@
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r0, =0x09469552
+    ldr	r0, =str_select_monster_to_turn_face_down
     bl	AskQuestion
     mov	r3, r9
     ldr	r2, [r3, #0]

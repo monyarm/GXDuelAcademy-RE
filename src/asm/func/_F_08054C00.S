@@ -35,7 +35,7 @@
     ldrb	r1, [r4, #8]
     and	r0, r1
     strb	r0, [r4, #8]
-    ldr	r0, =0x0946911A
+    ldr	r0, =str_select_monster_to_destroy
     bl	AskQuestion
     ldr	r2, =EffectContext
     movs	r0, #248
@@ -53,7 +53,7 @@
     b	.L_skip_4
     .ltorg
 .L_case_2:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -84,7 +84,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r1, =0x0946988E
+    ldr	r1, =str_select_6_d_7_monsters_to_remove_from_the
     ldr	r2, =0x000007C2
     add	r0, r5, r2
     ldrh	r0, [r0, #0]
@@ -161,7 +161,7 @@
     cmp	r0, #0
     beq	.L_skip_5
     add	r4, sp, #64
-    ldr	r1, =0x094698C4
+    ldr	r1, =str_there_are_6_d_7_remaining
     lsl	r2, r2, #22
     lsr	r2, r2, #24
     add	r0, r4, #0

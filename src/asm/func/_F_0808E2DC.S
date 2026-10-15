@@ -6,7 +6,7 @@
     bls	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r6, =0x02019F00
+    ldr	r6, =DuelState
     ldrb	r5, [r6, #14]
     cmp	r5, #1
     beq	.L_skip_3
@@ -23,18 +23,18 @@
     beq	.L_skip_7
     b	.L_skip_2
 .L_skip_5:
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =ui_duel_text_round_pal_0
     movs	r2, #192
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =ui_duel_text_round
     movs	r2, #16
     movs	r3, #12
     bl	F_080E3D74
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     ldr	r1, =ui_duel_text_round_layout
-    ldr	r2, =0x0200000A
+    ldr	r2, =UnkRam_0200000A
     add	r0, r4, #0
     movs	r3, #1
     bl	F_080E4618
@@ -53,17 +53,17 @@
     bl	F_080E46C0
     sub	r4, #76
     strh	r5, [r4, #10]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #206
     strh	r0, [r1, #0]
-    ldr	r0, =0x04000054
+    ldr	r0, =REG_BLDY
     strh	r5, [r0, #0]
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r3, =0x04000054
-    ldr	r0, =0x02028160
+    ldr	r3, =REG_BLDY
+    ldr	r0, =DuelFieldState
     ldrh	r1, [r0, #10]
     add	r1, #1
     strh	r1, [r0, #10]
@@ -80,7 +80,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     ldr	r1, =0x002A003C
     add	r0, r4, #0
     movs	r2, #0
@@ -94,8 +94,8 @@
     b	.L_skip_8
     .ltorg
 .L_skip_7:
-    ldr	r3, =0x04000054
-    ldr	r0, =0x02028160
+    ldr	r3, =REG_BLDY
+    ldr	r0, =DuelFieldState
     ldrh	r1, [r0, #10]
     sub	r1, #1
     strh	r1, [r0, #10]

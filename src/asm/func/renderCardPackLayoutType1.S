@@ -4,7 +4,7 @@ RenderCardPackLayoutType1:
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r6, r0, #16
-    ldr	r3, =0x06005100
+    ldr	r3, =VRAM + 0x5100
     ldr	r1, =pack_bitmap_table
     lsl	r0, r6, #2
     add	r0, r0, r1
@@ -41,14 +41,14 @@ RenderCardPackLayoutType1:
     sub	r4, #1
     cmp	r4, #0
     bne	.L_loop
-    ldr	r0, =0x05000140
+    ldr	r0, =PLTT + 0x140
     lsl	r1, r6, #1
     add	r1, r1, r6
     lsl	r1, r1, #5
     add	r1, ip
     movs	r2, #96
     bl	LoadDataInWordChuncks
-    ldr	r3, =0x06001800
+    ldr	r3, =VRAM + 0x1800
     movs	r4, #0
 .L_loop_3:
     add	r4, #1

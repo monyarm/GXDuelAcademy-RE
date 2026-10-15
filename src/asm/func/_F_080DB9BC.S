@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     sub	sp, #4
-    ldr	r0, =0x02019E60
+    ldr	r0, =UnkRam_02019E60
     ldrb	r1, [r0, #2]
     add	r4, r0, #0
     cmp	r1, #7
@@ -40,7 +40,7 @@
 .L_skip_6:
     bl	BgResetOffsets
 .L_skip_5:
-    ldr	r1, =0x02019E60
+    ldr	r1, =UnkRam_02019E60
     ldrb	r0, [r1, #2]
     add	r0, #1
     strb	r0, [r1, #2]
@@ -54,7 +54,7 @@
     bne	.L_skip_7
     b	.L_skip_4
 .L_skip_7:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #242
     lsl	r2, r2, #1
     add	r0, r0, r2
@@ -89,7 +89,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r4, =0x02019EB8
+    ldr	r4, =UnkRam_02019EB8
     ldr	r1, =0x00080054
     add	r0, r4, #0
     movs	r2, #0
@@ -121,7 +121,7 @@
     b	.L_skip_8
     .ltorg
 .L_case_6:
-    ldr	r5, =0x02019EB8
+    ldr	r5, =UnkRam_02019EB8
     ldr	r1, =0x00080054
     add	r0, r5, #0
     movs	r2, #0
@@ -131,7 +131,7 @@
     bl	F_080E25BC
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =0x0600F000
+    ldr	r0, =VRAM + 0xF000
     movs	r4, #128
     lsl	r4, r4, #4
     add	r1, r4, #0
@@ -157,7 +157,7 @@
     bl	F_080E2634
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =0x02019E60
+    ldr	r0, =UnkRam_02019E60
 .L_skip_10:
     movs	r1, #0
     strb	r1, [r0, #3]

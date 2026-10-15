@@ -40,7 +40,7 @@
     bne	.L_skip_7
     movs	r6, #0
 .L_skip_7:
-    ldr	r1, =0x0201A550
+    ldr	r1, =UnkRam_0201A550
     lsr	r0, r2, #16
     ldrh	r1, [r1, #2]
     cmp	r1, r0

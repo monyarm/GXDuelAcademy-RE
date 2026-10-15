@@ -56,7 +56,7 @@
     ble	.L_skip_5
     b	.L_skip
 .L_skip_6:
-    ldr	r0, =0x097D6364
+    ldr	r0, =table_17D621C + 0x148
     mov	ip, r0
     ldr	r5, =PlayerDuelData
     movs	r0, #11

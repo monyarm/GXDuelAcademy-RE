@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r6, =0x0202B0C0
+    ldr	r6, =ScreenWork
     ldrb	r1, [r6, #2]
     movs	r0, #240
     and	r0, r1

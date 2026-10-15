@@ -10,7 +10,7 @@
     bhi	.L_skip
     ldr	r0, =0xFFFF1400
     add	r2, r2, r0
-    ldr	r1, =0x02020630
+    ldr	r1, =UnkRam_02020630
     movs	r0, #210
     lsl	r0, r0, #2
     add	r1, r1, r0

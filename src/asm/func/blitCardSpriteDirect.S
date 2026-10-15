@@ -30,7 +30,7 @@ BlitCardSpriteDirect:
     lsl	r0, r1, #5
     add	r0, r8
     lsl	r0, r0, #5
-    ldr	r2, =0x06010000
+    ldr	r2, =OBJ_VRAM
     add	r5, r0, r2
     add	r7, r1, #1
     ldr	r4, =0x0000013F
@@ -50,7 +50,7 @@ BlitCardSpriteDirect:
     add	r1, r7, #0
     cmp	r1, #9
     ble	.L_loop_2
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     add	r0, r9
     ldr	r1, =card_palettes
     add	r1, sl

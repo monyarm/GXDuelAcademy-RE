@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     movs	r5, #0
-    ldr	r4, =0x02019DA8
+    ldr	r4, =UnkRam_02019DA8
     movs	r0, #2
     ldrb	r1, [r4, #0]
     and	r0, r1
@@ -24,7 +24,7 @@
     lsr	r5, r0, #16
     cmp	r5, #0
     beq	.L_skip_2
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x00001818
     add	r1, r1, r0
     movs	r0, #2
@@ -39,7 +39,7 @@
     and	r0, r1
     strh	r0, [r2, #0]
 .L_skip_2:
-    ldr	r1, =0x02019DA8
+    ldr	r1, =UnkRam_02019DA8
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1

@@ -536,7 +536,7 @@
     beq	.L_skip_87
     b	.L_skip_14
 .L_skip_87:
-    ldr	r1, =0x0202787E
+    ldr	r1, =UnkRam_0202787E
     ldrb	r1, [r1, #0]
     lsl	r0, r1, #30
     lsr	r0, r0, #31

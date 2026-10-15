@@ -12,7 +12,7 @@
     cmp	r0, #1
     beq	.L_skip_2
     ldr	r2, =BaseMemoryAddr
-    ldr	r1, =0x0200A230
+    ldr	r1, =UnkRam_0200A230
     movs	r0, #1
     ldrb	r1, [r1, #1]
     and	r1, r0

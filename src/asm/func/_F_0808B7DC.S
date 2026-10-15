@@ -6,7 +6,7 @@
     sub	sp, #4
     lsl	r0, r0, #16
     lsr	r6, r0, #16
-    ldr	r5, =0x02028210
+    ldr	r5, =UnkRam_02028210
     add	r0, r5, #0
     movs	r1, #28
     bl	FastClearMemory
@@ -17,9 +17,9 @@
     bl	FastClearMemory
     bl	BgResetOffsets
     bl	F_080E254C
-    ldr	r0, =0x0202B4D0
+    ldr	r0, =UnkRam_0202B4D0
     bl	F_080E137C
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     bl	F_080E3ED8
     movs	r0, #1
     add	r1, r6, #0
@@ -34,7 +34,7 @@
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r3, =0x03000040
+    ldr	r3, =SysState
     mov	r8, r3
     movs	r1, #186
     lsl	r1, r1, #1
@@ -42,7 +42,7 @@
     movs	r7, #0
     movs	r0, #1
     strh	r0, [r1, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #4
     strh	r0, [r1, #0]
     add	r1, #2
@@ -57,7 +57,7 @@
     ldr	r2, =0x00000407
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x05000020
+    ldr	r0, =PLTT + 0x20
     ldr	r1, =bg_menu_b_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -66,26 +66,26 @@
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000008
+    ldr	r0, =PLTT + 0x8
     strh	r7, [r0, #0]
-    ldr	r0, =0x05000220
+    ldr	r0, =OBJ_PLTT + 0x20
     ldr	r1, =ui_duel_number_glyphs_pal_token
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06004020
+    ldr	r0, =VRAM + 0x4020
     ldr	r1, =bg_menu_b
     movs	r2, #158
     lsl	r2, r2, #4
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06010040
+    ldr	r0, =OBJ_VRAM + 0x40
     ldr	r1, =ui_scroll_arrows
     movs	r2, #2
     movs	r3, #1
     bl	F_080E3D74
-    ldr	r0, =0x06008000
+    ldr	r0, =VRAM + 0x8000
     movs	r1, #32
     bl	FastClearMemory
-    ldr	r0, =0x06002000
+    ldr	r0, =VRAM + 0x2000
 .L_loop:
     ldr	r1, =bg_menu_b_map_1
     ldr	r4, =0x0000141E
@@ -99,7 +99,7 @@
     ldr	r1, =bg_menu_b_map_2
 .L_skip:
     str	r7, [sp, #0]
-    ldr	r0, =0x06000800
+    ldr	r0, =VRAM + 0x800
     add	r2, r4, #0
     movs	r3, #1
     bl	F_080DC76C
@@ -124,20 +124,20 @@
 .L_skip_4:
     cmp	r6, #0
     beq	.L_skip_7
-    ldr	r0, =0x0946BFB8
+    ldr	r0, =str_duel_results
     bl	F_080898E0
     bl	CalculateDP
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x0946C0EE
+    ldr	r0, =str_mid_duel_progress
     bl	F_080898E0
     bl	F_0808A4F8
     b	.L_skip_8
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x0946C1AC
+    ldr	r0, =str_timed_duel_results
     bl	F_080898E0
     bl	F_0808B51C
     b	.L_skip_8
@@ -145,19 +145,19 @@
 .L_skip_6:
     cmp	r6, #0
     beq	.L_skip_9
-    ldr	r0, =0x0946C224
+    ldr	r0, =str_practical_exam_decision
     bl	F_080898E0
     bl	F_0808A45C
     b	.L_skip_8
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x0946C20A
+    ldr	r0, =str_practical_exam_progress
     bl	F_080898E0
     bl	F_0808A444
 .L_skip_8:
     strh	r0, [r5, #2]
 .L_skip_5:
-    ldr	r4, =0x02028218
+    ldr	r4, =UnkRam_02028218
     ldr	r1, =ui_scroll_arrows_layout
     ldr	r2, =0x00020001
     add	r0, r4, #0
@@ -177,7 +177,7 @@
     movs	r1, #56
 .L_skip_10:
     strh	r1, [r4, #4]
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     ldrh	r4, [r4, #4]
     neg	r0, r4
     strh	r0, [r1, #0]
@@ -189,9 +189,9 @@
     beq	.L_skip_11
     movs	r1, #54
 .L_skip_11:
-    ldr	r0, =0x04000044
+    ldr	r0, =REG_WIN0V
     strh	r1, [r0, #0]
-    ldr	r1, =0x04000048
+    ldr	r1, =REG_WININ
     movs	r0, #43
     strh	r0, [r1, #0]
     add	r1, #2

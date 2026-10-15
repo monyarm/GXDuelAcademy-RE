@@ -19,7 +19,7 @@
     add	r1, r4, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r2, =0x03001820
+    ldr	r2, =RoomState
     ldr	r0, =BaseMemoryAddr
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -40,7 +40,7 @@
     lsl	r0, r0, #4
     add	r1, r3, #0
     bl	BiosDiv
-    ldr	r3, =0x04000052
+    ldr	r3, =REG_BLDALPHA
     lsl	r2, r0, #24
     lsr	r2, r2, #24
     movs	r1, #16

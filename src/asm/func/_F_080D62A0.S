@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     lsl	r0, r0, #16
     lsr	r5, r0, #16
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #254
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -24,7 +24,7 @@
     ldr	r1, =ui_password_ui_password_digits_pal_glow_0
     lsr	r2, r2, #11
     add	r1, r2, r1
-    ldr	r0, =0x05000280
+    ldr	r0, =OBJ_PLTT + 0x80
     movs	r2, #32
     bl	LoadDataInWordChuncks
 .L_return:

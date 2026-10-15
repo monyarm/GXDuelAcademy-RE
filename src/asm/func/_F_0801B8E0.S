@@ -1,6 +1,6 @@
 .file "_F_0801B8E0.S"
 .thumb
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     movs	r0, #16
     ldrb	r2, [r1, #1]
     orr	r0, r2
@@ -25,7 +25,7 @@
     ldrh	r1, [r2, #0]
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     movs	r2, #145
     lsl	r2, r2, #4
     add	r1, r1, r2

@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     add	r4, r0, #0
-    ldr	r5, =0x0201A33B
+    ldr	r5, =DuelState + 0x43B
     add	r0, r5, #0
     bl	F_080E1E08
     movs	r0, #128

@@ -16,7 +16,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r4, =0x09467F5E
+    ldr	r4, =str_select_5_s_7_to_offer
     ldr	r0, =0x0000173B
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -89,7 +89,7 @@
     lsr	r0, r0, #24
     and	r4, r0
     lsr	r0, r4, #7
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r2, [r1, #28]
     lsl	r2, r2, #15
     lsr	r2, r2, #24

@@ -73,7 +73,7 @@
     ldrb	r1, [r6, #8]
     and	r0, r1
     strb	r0, [r6, #8]
-    ldr	r1, =0x09467F5E
+    ldr	r1, =str_select_5_s_7_to_offer
     ldr	r0, =0x00002E70
     add	r2, r1, r0
     mov	r0, sp

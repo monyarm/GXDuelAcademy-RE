@@ -5,7 +5,7 @@
     lsr	r0, r0, #16
     add	r6, r0, #0
     movs	r7, #0
-    ldr	r5, =0x0202B000
+    ldr	r5, =TimedDuelScreen
     cmp	r6, #0
     bne	.L_skip
     movs	r0, #60
@@ -46,7 +46,7 @@
     bl	F_080EA814
     cmp	r6, #0
     beq	.L_skip_2
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #254
     lsl	r1, r1, #1
     add	r0, r0, r1

@@ -16,13 +16,13 @@
     movs	r1, #6
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     ldr	r1, =0x00000212
     add	r0, r0, r1
     movs	r1, #253
     lsl	r1, r1, #2
     strh	r1, [r0, #0]
-    ldr	r1, =0x03001800
+    ldr	r1, =UnkRam_03001800
     ldr	r0, =F_0809FCA0+1
     str	r0, [r1, #0]
 .L_skip:

@@ -4,7 +4,7 @@
     mov	r6, r8
     push	{r6}
     sub	sp, #8
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     movs	r0, #3
     neg	r0, r0
     ldrb	r1, [r4, #8]
@@ -20,7 +20,7 @@
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r5, =0x0946D2E8
+    ldr	r5, =str_result_record
     movs	r0, #8
     mov	r8, r0
     str	r0, [sp, #0]
@@ -51,7 +51,7 @@
     add	r3, r5, #0
 .L_loop:
     bl	F_080C4898
-    ldr	r0, =0x0600A940
+    ldr	r0, =VRAM + 0xA940
     movs	r1, #0
     bl	F_080E0A84
     movs	r0, #2

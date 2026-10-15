@@ -13,7 +13,7 @@
     beq	.L_skip_2
     b	.L_skip_3
 .L_skip_2:
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r2, r0
@@ -33,7 +33,7 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r1, =0x02019EE0
+    ldr	r1, =UnkRam_02019EE0
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1

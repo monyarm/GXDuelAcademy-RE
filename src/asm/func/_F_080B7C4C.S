@@ -12,7 +12,7 @@
     lsr	r5, r5, #16
     lsl	r3, r3, #16
     lsr	r3, r3, #16
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     mov	r8, r0
     ldr	r6, =0x0000E188
     add	r6, r8
@@ -35,7 +35,7 @@
     lsr	r1, r1, #24
     add	r2, r5, #0
     bl	F_080B7568
-    ldr	r3, =0x0200A2A0
+    ldr	r3, =CardListScreen
     ldr	r0, [r6, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #28
@@ -142,7 +142,7 @@
 .L_skip_3:
     add	r0, r4, #0
     bl	F_080AF904
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E188
     add	r0, r0, r1
     ldr	r0, [r0, #0]

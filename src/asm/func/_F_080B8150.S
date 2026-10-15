@@ -13,12 +13,12 @@
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFFE01FF
     and	r0, r1
     str	r0, [r2, #0]
-    ldr	r4, =0x0202824C
+    ldr	r4, =UnkRam_0202824C
     ldrh	r0, [r4, #0]
     cmp	r0, #0
     bne	.L_skip_2

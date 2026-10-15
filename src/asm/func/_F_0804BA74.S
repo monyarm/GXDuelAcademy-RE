@@ -162,7 +162,7 @@
     b	.L_skip_10
     .ltorg
 .L_skip_9:
-    ldr	r4, =0x0946A9F2
+    ldr	r4, =str_select_5_s_7_in_the_list_to_place_on_the
     mov	r0, r9
     bl	F_080DD72C
     lsl	r0, r0, #16
@@ -211,7 +211,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     ldr	r4, [r5, #36]
     lsl	r4, r4, #13
     lsr	r4, r4, #24
@@ -390,7 +390,7 @@
     b	.L_skip_10
     .ltorg
 .L_skip_20:
-    ldr	r0, =0x094680D0
+    ldr	r0, =str_select_monster_in_the_list_to_special_su_3
     bl	AskQuestion
     movs	r0, #119
     b	.L_skip_10
@@ -440,7 +440,7 @@
     ldrb	r2, [r6, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldr	r1, [r4, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

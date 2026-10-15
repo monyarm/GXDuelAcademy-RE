@@ -1,6 +1,6 @@
 .file "_F_080E8C30.S"
 .thumb
-    ldr	r1, =0x0202B0C0
+    ldr	r1, =ScreenWork
     ldrh	r0, [r1, #4]
     add	r0, #1
     strh	r0, [r1, #4]

@@ -34,7 +34,7 @@ ScreenRouterDispatch:
 .L_pool_2:
     .word 0x00005630
 .L_pool_3:
-    .word 0x03000040
+    .word SysState
 .L_pool_4:
     .word 0x0000022A
 .L_pool_5:
@@ -66,7 +66,7 @@ ScreenRouterDispatch:
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_6:
-    .word 0x02020C88
+    .word UnkRam_02020C88
 .L_skip_5:
     add	r2, #1
     b	.L_skip_7
@@ -189,9 +189,9 @@ ScreenRouterDispatch:
 .L_pool_11:
     .word 0x0000F00A
 .L_pool_12:
-    .word 0x02019F00
+    .word DuelState
 .L_pool_13:
-    .word 0x03000040
+    .word SysState
 .L_pool_14:
     .word 0x0000022A
 .L_pool_15:
@@ -222,9 +222,9 @@ ScreenRouterDispatch:
     ldr	r0, [r0, #0]
     mov	pc, r0
 .L_pool_16:
-    .word 0x02020630
+    .word UnkRam_02020630
 .L_pool_17:
-    .word 0x02019F00
+    .word DuelState
 .L_pool_18:
     .word .L_jumptable_2
 .L_jumptable_2:
@@ -277,7 +277,7 @@ ScreenRouterDispatch:
     b	.L_loop_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_19:
-    .word 0x02019F00
+    .word DuelState
 .L_case_12:
     ldr	r0, .L_pool_20
     bl	F_08026E2C
@@ -299,7 +299,7 @@ ScreenRouterDispatch:
 .L_pool_20:
     .word 0x0000F00B
 .L_pool_21:
-    .word 0x03000040
+    .word SysState
 .L_pool_22:
     .word 0x0000022A
 .L_pool_23:
@@ -330,11 +330,11 @@ ScreenRouterDispatch:
     and	r0, r3
     b	.L_skip_14
 .L_pool_24:
-    .word 0x02019F00
+    .word DuelState
 .L_pool_25:
     .word 0x00000437
 .L_pool_26:
-    .word 0x03000040
+    .word SysState
 .L_pool_27:
     .word 0x0000022A
 .L_pool_28:
@@ -361,7 +361,7 @@ ScreenRouterDispatch:
     strh	r0, [r2, #0]
     b	.L_loop_2
 .L_pool_29:
-    .word 0x03000040
+    .word SysState
 .L_pool_30:
     .word 0x0000022A
 .L_pool_31:
@@ -394,9 +394,9 @@ ScreenRouterDispatch:
     strh	r0, [r2, #0]
     b	.L_loop_2
 .L_pool_32:
-    .word 0x02020630
+    .word UnkRam_02020630
 .L_pool_33:
-    .word 0x03000040
+    .word SysState
 .L_pool_34:
     .word 0x0000022A
 .L_pool_35:
@@ -432,7 +432,7 @@ ScreenRouterDispatch:
     lsl	r3, r3, #2
     b	.L_skip_23
 .L_pool_38:
-    .word 0x02020C88
+    .word UnkRam_02020C88
 .L_pool_39:
     .word 0xFFFFFC3F
 .L_skip_18:
@@ -445,7 +445,7 @@ ScreenRouterDispatch:
     b	.L_skip_23
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_41:
-    .word 0x02020C88
+    .word UnkRam_02020C88
     .hword 0xFC3F, 0xFFFF   @ ldc2	15, cr15, [pc], #-1020	@ 0x8004ed4
 .L_skip_22:
     ldr	r1, .L_pool_42
@@ -465,11 +465,11 @@ ScreenRouterDispatch:
     b	.L_skip_23
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_42:
-    .word 0x03000270
+    .word UnkRam_03000270
 .L_pool_43:
     .word 0x0000042C
 .L_pool_44:
-    .word 0x02020C88
+    .word UnkRam_02020C88
 .L_pool_45:
     .word 0xFFFFFC3F
 .L_skip_24:
@@ -503,11 +503,11 @@ ScreenRouterDispatch:
     strh	r0, [r2, #0]
     b	.L_loop_2
 .L_pool_46:
-    .word 0x02020C88
+    .word UnkRam_02020C88
 .L_pool_47:
     .word 0xFFFFFC3F
 .L_pool_48:
-    .word 0x03000040
+    .word SysState
 .L_pool_49:
     .word 0xFFFC03FF
 .L_pool_50:

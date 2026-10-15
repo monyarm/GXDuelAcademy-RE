@@ -1,7 +1,7 @@
 .file "_F_080C10B0.S"
 .thumb
     push	{r4, lr}
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r2, =0x00001901
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
@@ -24,7 +24,7 @@
     .word .L_case_5
 .L_case:
     bl	F_080C0BF0
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r3, =0x00001902
     add	r2, r1, r3
     movs	r0, #0
@@ -60,7 +60,7 @@
     bl	F_080B0EB4
     b	.L_skip_2
 .L_case_3:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r4, r0, r2
@@ -71,7 +71,7 @@
     beq	.L_skip_4
     bl	F_080B21F4
     add	r2, r0, #0
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     movs	r0, #193
     lsl	r0, r0, #5
     add	r1, r1, r0
@@ -96,7 +96,7 @@
     beq	.L_skip_5
     bl	F_080B2254
     add	r2, r0, #0
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     movs	r3, #193
     lsl	r3, r3, #5
     add	r1, r1, r3
@@ -119,8 +119,8 @@
     and	r3, r1
     cmp	r3, #0
     beq	.L_skip_6
-    ldr	r3, =0x02019DA8
-    ldr	r2, =0x0200A2A0
+    ldr	r3, =UnkRam_02019DA8
+    ldr	r2, =CardListScreen
     movs	r4, #193
     lsl	r4, r4, #5
     add	r0, r2, r4
@@ -148,14 +148,14 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_loop
-    ldr	r2, =0x02019DA8
+    ldr	r2, =UnkRam_02019DA8
     ldr	r0, =0xFFFFFC03
     ldrh	r4, [r2, #0]
     and	r0, r4
     movs	r1, #12
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r2, =0x00001902
     add	r1, r0, r2
     strb	r3, [r1, #0]
@@ -193,7 +193,7 @@
     add	r1, r2, r3
     movs	r0, #0
     strb	r0, [r1, #0]
-    ldr	r1, =0x02019DA8
+    ldr	r1, =UnkRam_02019DA8
     ldrh	r4, [r1, #0]
     lsl	r0, r4, #22
     lsr	r0, r0, #24
@@ -276,7 +276,7 @@
     lsl	r0, r0, #16
     lsr	r5, r0, #16
 .L_skip_14:
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -296,7 +296,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x08F2A68C
+    ldr	r0, =card_name_offsets - 0x4
     lsl	r2, r2, #2
     add	r0, r2, r0
     ldr	r1, [r0, #0]
@@ -308,7 +308,7 @@
     add	r1, r6, #0
     ldr	r2, =0x0000200B
     bl	F_080E03B8
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -326,7 +326,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x08F2A68C
+    ldr	r0, =card_name_offsets - 0x4
     add	r0, r4, r0
     ldr	r1, [r0, #0]
     ldr	r0, =card_names

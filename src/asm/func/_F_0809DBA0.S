@@ -1,6 +1,6 @@
 .file "_F_0809DBA0.S"
 .thumb
-    ldr	r2, =0x03003280
+    ldr	r2, =UnkRam_03003280
     movs	r3, #0
     strh	r3, [r2, #0]
     strh	r3, [r2, #2]

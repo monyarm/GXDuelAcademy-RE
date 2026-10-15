@@ -24,7 +24,7 @@
     beq	.L_skip_5
     b	.L_skip_4
 .L_skip_3:
-    ldr	r1, =0x0946ABB4
+    ldr	r1, =str_select_6_d_7_monsters_in_the_list_to_off
     mov	r0, sp
     movs	r2, #4
     bl	F_080E1FF0
@@ -49,7 +49,7 @@
     movs	r1, #0
     bl	ClearZoneEffects
     movs	r5, #0
-    ldr	r7, =0x02027860
+    ldr	r7, =TargetSelect
 .L_loop:
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #31
@@ -83,7 +83,7 @@
     lsl	r2, r2, #3
     add	r0, r5, r2
     strb	r1, [r0, #0]
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #4
     add	r2, r4, #0
@@ -128,7 +128,7 @@
     bl	CleanupCardActions
     movs	r5, #0
 .L_loop_2:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     lsl	r0, r5, #2
     add	r0, r0, r1
     ldr	r0, [r0, #36]
@@ -177,7 +177,7 @@
     ldrb	r1, [r3, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -215,7 +215,7 @@
     movs	r0, #1
     b	.L_skip_10
 .L_skip_11:
-    ldr	r0, =0x09468A66
+    ldr	r0, =str_select_1_monster_in_the_list_to_remove_f
     bl	AskQuestion
     b	.L_skip_12
     .hword 0x0000   @ pad to 4-byte boundary before the pool

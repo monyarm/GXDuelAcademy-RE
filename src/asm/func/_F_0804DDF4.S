@@ -121,7 +121,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r1, =0x09468216
+    ldr	r1, =str_select_6_d_7_cards_in_your_hand_to_retur
     mov	r0, sp
     movs	r2, #1
     bl	F_080E1FF0
@@ -134,7 +134,7 @@
     movs	r0, #5
     movs	r1, #0
     bl	ClearZoneEffects
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #1
     add	r2, r4, #0
@@ -166,7 +166,7 @@
     ldrb	r2, [r4, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

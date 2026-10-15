@@ -1,7 +1,7 @@
 .file "_F_080B4E2C.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r3, =0x0200BBB0
+    ldr	r3, =CardListData
     ldr	r0, =0x0000E188
     add	r6, r3, r0
     ldr	r1, [r6, #0]
@@ -11,7 +11,7 @@
     add	r4, r2, #0
     mul	r4, r0
     add	r4, r4, r3
-    ldr	r5, =0x0200A2A0
+    ldr	r5, =CardListScreen
     ldr	r2, =0x00001818
     add	r3, r5, r2
     movs	r0, #63

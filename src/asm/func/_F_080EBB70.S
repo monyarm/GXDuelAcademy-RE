@@ -4,12 +4,12 @@
     mov	r7, r9
     mov	r6, r8
     push	{r6, r7}
-    ldr	r4, =0x03002ED0
+    ldr	r4, =UnkRam_03002ED0
     movs	r1, #48
     ldrsh	r0, [r4, r1]
     cmp	r0, #0
     ble	.L_skip
-    ldr	r1, =0x097D7A7C
+    ldr	r1, =table_17D7A7C
     movs	r2, #42
     ldrsh	r0, [r4, r2]
     lsl	r0, r0, #4
@@ -68,8 +68,8 @@
     strh	r1, [r4, #44]
     bl	F_080EB698
 .L_skip:
-    ldr	r6, =0x03002ED0
-    ldr	r2, =0x03001930
+    ldr	r6, =UnkRam_03002ED0
+    ldr	r2, =MapScreen
     ldr	r0, [r6, #4]
     ldr	r1, [r2, #0]
     sub	r0, r0, r1

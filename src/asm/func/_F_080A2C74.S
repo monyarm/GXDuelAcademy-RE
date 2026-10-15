@@ -20,7 +20,7 @@
     beq	.L_skip
     cmp	r5, #1
     beq	.L_skip_2
-    ldr	r1, =0x085EF594
+    ldr	r1, =sound_music_index
     lsl	r0, r5, #1
     add	r0, r0, r1
     ldrh	r4, [r0, #0]
@@ -92,7 +92,7 @@
     bl	F_080F1CF0
     b	.L_skip_10
 .L_skip_9:
-    ldr	r0, =0x085EF5F4
+    ldr	r0, =sound_sfx_index
     lsl	r1, r1, #1
     add	r1, r1, r0
     ldrh	r0, [r1, #0]

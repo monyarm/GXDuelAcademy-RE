@@ -14,7 +14,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r1, =0x02019DB0
+    ldr	r1, =UnkRam_02019DB0
     ldrb	r0, [r1, #1]
     add	r0, #1
     strb	r0, [r1, #1]

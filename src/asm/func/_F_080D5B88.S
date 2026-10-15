@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     movs	r2, #0
     movs	r1, #0
-    ldr	r3, =0x0202B0C0
+    ldr	r3, =ScreenWork
 .L_loop:
     lsl	r2, r2, #4
     add	r0, r1, r3
@@ -19,7 +19,7 @@
     lsr	r4, r0, #16
     cmp	r4, #0
     bne	.L_skip
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     movs	r1, #16
     neg	r1, r1
     ldrb	r2, [r0, #16]
@@ -28,7 +28,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     strh	r4, [r5, #10]
     movs	r0, #250
     lsl	r0, r0, #2
@@ -74,7 +74,7 @@
     b	.L_return
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     movs	r1, #16
     neg	r1, r1
     ldrb	r2, [r0, #16]

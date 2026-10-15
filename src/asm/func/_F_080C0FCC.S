@@ -1,7 +1,7 @@
 .file "_F_080C0FCC.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r7, =0x0200BBB0
+    ldr	r7, =CardListData
     movs	r3, #0
     ldr	r1, =0x000070BE
     add	r0, r7, r1
@@ -71,7 +71,7 @@
     ldrh	r0, [r0, #0]
     cmp	r3, r0
     blt	.L_loop_3
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x000070C0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -93,7 +93,7 @@
     lsr	r0, r0, #25
     cmp	r0, #39
     bhi	.L_return
-    ldr	r1, =0x02019DA8
+    ldr	r1, =UnkRam_02019DA8
     movs	r0, #2
     ldrb	r2, [r1, #0]
     orr	r0, r2

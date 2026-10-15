@@ -65,7 +65,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -149,7 +149,7 @@
     beq	.L_skip_13
     b	.L_skip_14
 .L_skip_13:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -184,7 +184,7 @@
     lsl	r0, r0, #27
     cmp	r0, #0
     blt	.L_skip_18
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -234,7 +234,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -293,7 +293,7 @@
     lsl	r0, r0, #27
     cmp	r0, #0
     blt	.L_skip_14
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0

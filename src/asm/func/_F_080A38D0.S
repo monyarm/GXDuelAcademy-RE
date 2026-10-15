@@ -3,7 +3,7 @@
     push	{lr}
     ldrh	r0, [r0, #0]
     bl	F_0809FEE8
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     str	r0, [r1, #12]
     movs	r0, #170
     lsl	r0, r0, #1

@@ -10,10 +10,10 @@
     str	r3, [sp, #0]
     ldr	r2, [sp, #36]
     mov	sl, r2
-    ldr	r3, =0x0203B0C0
+    ldr	r3, =UnkRam_0203B0C0
     mov	r9, r3
     lsl	r3, r1, #1
-    ldr	r2, =0x0203B4C0
+    ldr	r2, =UnkRam_0203B4C0
     add	r3, r3, r2
     mov	r8, r3
     lsl	r2, r4, #5
@@ -21,7 +21,7 @@
     lsl	r3, r3, #19
     add	r7, r2, r3
     lsl	r2, r4, #1
-    ldr	r3, =0x0600F800
+    ldr	r3, =VRAM + 0xF800
     add	r6, r2, r3
     ldr	r2, =island_map_columns
     lsl	r0, r0, #2

@@ -1,7 +1,7 @@
 .file "_F_080E9B30.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r5, =0x0202B000
+    ldr	r5, =TimedDuelScreen
     ldrb	r0, [r5, #23]
     lsl	r2, r0, #28
     lsr	r1, r2, #28
@@ -43,7 +43,7 @@
     bhi	.L_skip_8
     add	r0, r1, #1
     strh	r0, [r5, #30]
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     movs	r3, #128
     lsl	r3, r3, #1
     add	r0, r3, #0
@@ -53,7 +53,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r1, =0x0400001A
+    ldr	r1, =REG_BG2VOFS
     movs	r0, #216
     strh	r0, [r1, #0]
     movs	r0, #0
@@ -95,7 +95,7 @@
     bl	F_080EA678
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r0, =0x06000800
+    ldr	r0, =VRAM + 0x800
     movs	r1, #128
     lsl	r1, r1, #5
     bl	FastClearMemory

@@ -5,7 +5,7 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =0x0203B710
+    ldr	r0, =UnkRam_0203B710
     movs	r1, #7
     ldrb	r2, [r0, #3]
     and	r1, r2
@@ -184,7 +184,7 @@
     add	r0, r4, r0
     add	r0, #8
     lsl	r0, r0, #5
-    ldr	r6, =0x06010000
+    ldr	r6, =OBJ_VRAM
     add	r0, r0, r6
     mov	r1, sl
     add	r2, r7, #0
@@ -208,7 +208,7 @@
     bgt	.L_skip_9
     b	.L_loop
 .L_skip_9:
-    ldr	r0, =0x05000240
+    ldr	r0, =OBJ_PLTT + 0x40
     ldr	r1, =ui_pda_duelist_icons_gray_pal
     movs	r2, #144
     lsl	r2, r2, #1

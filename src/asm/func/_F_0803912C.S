@@ -99,7 +99,7 @@
     bne	.L_skip_13
     b	.L_skip_2
 .L_skip_13:
-    ldr	r0, =0x0946A642
+    ldr	r0, =str_you_can_change_the_order_of_the_cards
     bl	AskQuestion
     movs	r0, #127
     b	.L_skip_14
@@ -130,7 +130,7 @@
     cmp	r4, r5
     blt	.L_loop
 .L_skip_15:
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r1, r5, #0
     add	r2, r4, #0
@@ -160,14 +160,14 @@
     .ltorg
 .L_skip_7:
     movs	r4, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     mov	ip, r0
     cmp	r4, r5
     bge	.L_skip_16
     add	r7, r2, #0
     ldr	r1, =0x000028A4
     add	r3, r3, r1
-    ldr	r2, =0x02019F00
+    ldr	r2, =DuelState
 .L_loop_2:
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
@@ -201,7 +201,7 @@
     b	.L_skip_14
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x02020630
+    ldr	r0, =UnkRam_02020630
     ldr	r4, =0x0000034D
     add	r0, r0, r4
     ldrb	r0, [r0, #0]

@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     add	r5, r0, #0
-    ldr	r4, =0x02028198
+    ldr	r4, =DuelFieldState + 0x38
     add	r0, r4, #0
     movs	r1, #3
     movs	r2, #1

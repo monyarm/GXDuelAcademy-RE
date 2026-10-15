@@ -1,7 +1,7 @@
 .file "_F_0809DBB4.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x03003280
+    ldr	r0, =UnkRam_03003280
     ldrh	r5, [r0, #0]
     add	r4, r0, #0
     cmp	r5, #4
@@ -70,7 +70,7 @@
     ldr	r0, =0x0000FDFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0x03003280
+    ldr	r0, =UnkRam_03003280
     movs	r1, #30
     strh	r1, [r0, #2]
     ldrh	r1, [r0, #0]
@@ -141,7 +141,7 @@
     bne	.L_skip_7
     add	r0, r4, #0
     bl	F_0809FEE8
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     str	r0, [r1, #12]
     movs	r0, #170
     lsl	r0, r0, #1
@@ -166,7 +166,7 @@
     bne	.L_skip_8
     add	r0, r4, #0
     bl	F_0809FEE8
-    ldr	r1, =0x03001820
+    ldr	r1, =RoomState
     str	r0, [r1, #12]
     movs	r0, #170
     lsl	r0, r0, #1

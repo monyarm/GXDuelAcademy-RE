@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     sub	sp, #4
     movs	r3, #0
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     movs	r1, #144
     lsl	r1, r1, #1
     ldrh	r2, [r0, #4]
@@ -13,7 +13,7 @@
     add	r5, r0, #0
     cmp	r1, r2
     bne	.L_skip
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     ldrb	r1, [r1, #1]
     and	r0, r1
@@ -23,7 +23,7 @@
 .L_skip:
     cmp	r3, #0
     bne	.L_skip_2
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #32
     ldrb	r1, [r1, #31]
     and	r0, r1
@@ -31,7 +31,7 @@
     bne	.L_skip_2
     b	.L_skip_3
 .L_skip_2:
-    ldr	r2, =0x02028234
+    ldr	r2, =UnkRam_02028234
     ldrb	r3, [r2, #0]
     movs	r0, #2
     and	r0, r3
@@ -51,7 +51,7 @@
     and	r0, r3
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r0, #41
     ldrb	r0, [r0, #0]
     cmp	r0, #5
@@ -73,16 +73,16 @@
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #128
     strh	r0, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_8
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_8:
     ldr	r1, =sprites_field_hands + 0x2400
     movs	r0, #16
@@ -95,68 +95,68 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_9
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_9:
     ldr	r1, =sprites_field_hands + 0x2000
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_11
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_11:
     ldr	r1, =sprites_field_hands + 0x1C00
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_12
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_12:
     ldr	r1, =sprites_field_hands + 0x1800
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_13
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_13:
     ldr	r1, =sprites_field_hands + 0x1400
 .L_skip_10:
@@ -169,16 +169,16 @@
     b	.L_skip_7
     .ltorg
 .L_case_6:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #64
     strh	r0, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r2, =0x060111C0
+    ldr	r2, =OBJ_VRAM + 0x11C0
     cmp	r0, #0
     bne	.L_skip_14
-    ldr	r2, =0x060101C0
+    ldr	r2, =OBJ_VRAM + 0x1C0
 .L_skip_14:
     ldr	r1, =sprites_field_hands + 0x1000
     movs	r0, #16
@@ -188,12 +188,12 @@
     movs	r3, #2
     bl	F_080E3DA8
 .L_skip_7:
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #2
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r5, =0x02028160
+    ldr	r5, =DuelFieldState
 .L_skip_5:
     add	r6, r5, #0
     add	r6, #40
@@ -214,7 +214,7 @@
     lsr	r0, r0, #16
     lsl	r3, r0, #16
     orr	r3, r4
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     ldrh	r4, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -235,14 +235,14 @@
     ldrh	r1, [r5, #4]
     and	r0, r1
     strh	r0, [r5, #4]
-    ldr	r1, =0x02028234
+    ldr	r1, =UnkRam_02028234
     movs	r0, #3
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
 .L_skip_16:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     ldrb	r2, [r1, #1]
     and	r0, r2
@@ -264,20 +264,20 @@
     and	r0, r1
     cmp	r0, #12
     bne	.L_skip_19
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #32
     ldrh	r1, [r1, #4]
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_19
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     ldrb	r1, [r1, #1]
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_20
 .L_skip_19:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #32
     ldrb	r1, [r1, #31]
     and	r0, r1
@@ -288,13 +288,13 @@
     b	.L_skip_22
     .ltorg
 .L_skip_21:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0x0000FF7F
     ldrh	r2, [r1, #4]
     and	r0, r2
     strh	r0, [r1, #4]
 .L_skip_22:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #16
     ldrb	r2, [r1, #1]
     and	r0, r2

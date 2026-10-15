@@ -74,7 +74,7 @@
     beq	.L_skip_11
     b	.L_skip_2
 .L_skip_11:
-    ldr	r0, =0x09467FB2
+    ldr	r0, =str_there_are_no_cards_in_your_deck_that_you
     bl	AskQuestion
     b	.L_skip_2
     .ltorg
@@ -108,7 +108,7 @@
     movs	r0, #126
     b	.L_return
 .L_skip_12:
-    ldr	r0, =0x09468708
+    ldr	r0, =str_select_card_in_the_list_to_add_to_your_h
     bl	AskQuestion
     movs	r0, #127
     b	.L_return
@@ -147,7 +147,7 @@
     b	.L_return
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -161,7 +161,7 @@
     ldrb	r3, [r7, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldr	r1, [r4, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

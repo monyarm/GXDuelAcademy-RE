@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     ldr	r2, =D_097EDDD8
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E188
     add	r4, r0, r1
     ldrh	r0, [r4, #0]

@@ -5,7 +5,7 @@
     push	{r7}
     lsl	r0, r0, #24
     lsr	r0, r0, #24
-    ldr	r3, =0x02019F00
+    ldr	r3, =DuelState
     ldrb	r2, [r3, #16]
     lsl	r1, r2, #31
     lsr	r4, r1, #31
@@ -82,7 +82,7 @@
     lsl	r0, r0, #16
     lsr	r6, r0, #16
 .L_skip_9:
-    ldr	r7, =0x02028160
+    ldr	r7, =DuelFieldState
     ldr	r0, [r7, #0]
     lsl	r0, r0, #15
     lsr	r0, r0, #24
@@ -95,7 +95,7 @@
     b	.L_return
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =sprites_field_cards_b_tiles_table
     mov	r2, r8
     lsl	r4, r2, #2
@@ -128,7 +128,7 @@
     add	r0, r3, #0
     movs	r3, #1
     bl	F_080E4618
-    ldr	r0, =0x020281AC
+    ldr	r0, =DuelFieldState + 0x4C
     movs	r1, #1
     ldrb	r2, [r0, #19]
     orr	r1, r2
@@ -160,7 +160,7 @@
     movs	r0, #6
     bl	F_080E6D88
 .L_skip_16:
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     movs	r0, #0
     strh	r0, [r2, #6]
     ldr	r3, [r2, #0]

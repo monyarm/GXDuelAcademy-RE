@@ -28,7 +28,7 @@
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r0, =0x0946943E
+    ldr	r0, =str_select_your_1st_monster
     bl	AskQuestion
     movs	r0, #16
     neg	r0, r0
@@ -39,7 +39,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -63,7 +63,7 @@
     b	.L_skip_3
     .ltorg
 .L_case_3:
-    ldr	r0, =0x09469458
+    ldr	r0, =str_select_your_2nd_monster
     bl	AskQuestion
     ldr	r2, =EffectContext
     movs	r1, #248
@@ -72,7 +72,7 @@
     b	.L_skip_6
     .ltorg
 .L_case_4:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -108,7 +108,7 @@
     bl	F_080E6D88
     b	.L_skip_5
 .L_case_5:
-    ldr	r0, =0x09468F20
+    ldr	r0, =str_select_opponent_s_monster_to_destroy
     bl	AskQuestion
 .L_skip_3:
     ldr	r2, =EffectContext

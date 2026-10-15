@@ -2,12 +2,12 @@
 .thumb
     lsl	r0, r0, #18
     lsr	r0, r0, #16
-    ldr	r2, =0x04000050
+    ldr	r2, =REG_BLDCNT
     movs	r3, #253
     lsl	r3, r3, #6
     add	r1, r3, #0
     strh	r1, [r2, #0]
-    ldr	r3, =0x04000052
+    ldr	r3, =REG_BLDALPHA
     lsl	r2, r0, #24
     lsr	r2, r2, #24
     movs	r1, #16

@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     mov	ip, r0
     add	r3, r1, #0
-    ldr	r4, =0x03000270
+    ldr	r4, =UnkRam_03000270
     ldr	r1, =0x0000042C
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
@@ -60,7 +60,7 @@
     add	r0, r3, #0
     orr	r0, r1
     strh	r0, [r4, #8]
-    ldr	r4, =0x0300027A
+    ldr	r4, =UnkRam_0300027A
     lsr	r2, r3, #31
     add	r2, r3, r2
     lsl	r2, r2, #10

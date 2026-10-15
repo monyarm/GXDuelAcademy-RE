@@ -1,23 +1,23 @@
 .file "_F_080C08A4.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r5, =0x0200BBB0
+    ldr	r5, =CardListData
     ldr	r1, =0x0000E19C
     add	r0, r5, #0
     bl	FastClearMemory
-    ldr	r4, =0x0200A2A0
+    ldr	r4, =CardListScreen
     ldr	r1, =0x00001908
     add	r0, r4, #0
     bl	FastClearMemory
     bl	F_080BF8FC
     ldr	r0, =0x00001810
     add	r1, r4, r0
-    ldr	r0, =0x080C1305
+    ldr	r0, =F_080C10B0 + 0x255
     str	r0, [r1, #0]
     movs	r1, #192
     lsl	r1, r1, #5
     add	r4, r4, r1
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r3, #242
     lsl	r3, r3, #1
     add	r0, r0, r3
@@ -25,7 +25,7 @@
     str	r1, [r4, #0]
     movs	r1, #0
     str	r1, [r0, #0]
-    ldr	r4, =0x02019DA8
+    ldr	r4, =UnkRam_02019DA8
     add	r0, r4, #0
     movs	r1, #8
     bl	FastClearMemory

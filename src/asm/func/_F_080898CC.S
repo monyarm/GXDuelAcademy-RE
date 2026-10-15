@@ -1,7 +1,7 @@
 .file "_F_080898CC.S"
 .thumb
     push {lr}
-    ldr r0, =0x06005100
+    ldr r0, =VRAM + 0x5100
     movs r1, #0
     bl F_080E0A84
     pop {r0}

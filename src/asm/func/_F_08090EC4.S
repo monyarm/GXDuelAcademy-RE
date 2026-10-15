@@ -15,21 +15,21 @@
     bl	FastClearMemory
     bl	BgResetOffsets
     bl	F_080E254C
-    ldr	r0, =0x0202B4D0
+    ldr	r0, =UnkRam_0202B4D0
     bl	F_080E137C
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     bl	F_080E3ED8
     movs	r7, #128
     lsl	r7, r7, #19
     movs	r0, #0
     strh	r0, [r7, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r5, #1
     strh	r5, [r0, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     ldr	r2, =0x00008086
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -62,52 +62,52 @@
     add	r1, r6, #0
     bl	F_08090BF4
 .L_skip_2:
-    ldr	r0, =0x0600C000
+    ldr	r0, =VRAM + 0xC000
     movs	r1, #64
     bl	FastClearMemory
-    ldr	r0, =0x050001A0
+    ldr	r0, =PLTT + 0x1A0
     ldr	r1, =bg_menu_c_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x0600C040
+    ldr	r0, =VRAM + 0xC040
     ldr	r1, =bg_menu_c
     movs	r2, #145
     lsl	r2, r2, #5
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06002000
+    ldr	r0, =VRAM + 0x2000
     ldr	r1, =bg_menu_c_map_0
     ldr	r4, =0x0000141E
     str	r5, [sp, #0]
     add	r2, r4, #0
     movs	r3, #0
     bl	F_080DC76C
-    ldr	r0, =0x06002800
+    ldr	r0, =VRAM + 0x2800
     ldr	r1, =bg_menu_c_map_1
     str	r5, [sp, #0]
     add	r2, r4, #0
     movs	r3, #0
     bl	F_080DC76C
-    ldr	r0, =0x05000220
+    ldr	r0, =OBJ_PLTT + 0x20
     ldr	r4, =ui_duel_number_glyphs_pal_spell
     add	r1, r4, #0
     movs	r2, #64
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000260
+    ldr	r0, =OBJ_PLTT + 0x60
     sub	r4, #128
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06010400
+    ldr	r0, =OBJ_VRAM + 0x400
     ldr	r1, =ui_duel_lp_digits
     movs	r2, #26
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x06014400
+    ldr	r0, =OBJ_VRAM + 0x4400
     ldr	r1, =fx_burst_ring
     movs	r2, #16
     movs	r3, #15
     bl	F_080E3D74
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     ldr	r6, =fx_burst_ring_layout
     ldr	r0, =0x02200003
     mov	r8, r0
@@ -148,7 +148,7 @@
     movs	r2, #0
     bl	F_080E46C0
 .L_loop:
-    ldr	r1, =0x04000012
+    ldr	r1, =REG_BG0VOFS
     ldr	r2, =0x0000FF40
     add	r0, r2, #0
     strh	r0, [r1, #0]

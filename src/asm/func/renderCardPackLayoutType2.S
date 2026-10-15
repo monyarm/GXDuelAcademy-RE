@@ -22,7 +22,7 @@ RenderCardPackLayoutType2:
     lsr	r0, r0, #11
     add	r2, r2, r0
     lsl	r2, r2, #5
-    ldr	r1, =0x06012000
+    ldr	r1, =OBJ_VRAM + 0x2000
     add	r2, r2, r1
     ldr	r1, =pack_bitmap_table
     mov	r3, r8
@@ -75,7 +75,7 @@ RenderCardPackLayoutType2:
     mov	r0, r9
     add	r0, ip
     lsl	r0, r0, #5
-    ldr	r2, =0x05000280
+    ldr	r2, =OBJ_PLTT + 0x80
     add	r0, r0, r2
     mov	r1, sl
     add	r1, r8

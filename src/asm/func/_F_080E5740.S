@@ -1,6 +1,6 @@
 .file "_F_080E5740.S"
 .thumb
-    ldr	r2, =0x03000040
+    ldr	r2, =SysState
     ldr	r1, [r2, #0]
     ldr	r0, =0x000343FD
     mul	r0, r1

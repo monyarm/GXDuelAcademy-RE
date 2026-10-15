@@ -11,7 +11,7 @@
     lsr	r4, r1, #16
     lsl	r2, r2, #16
     lsr	r7, r2, #16
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldrh	r2, [r1, #2]
     lsl	r0, r2, #23
     lsr	r0, r0, #24
@@ -47,7 +47,7 @@
     bne	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
-    ldr	r1, =0x02020C20
+    ldr	r1, =UnkRam_02020C20
     str	r5, [r1, #68]
     str	r4, [r1, #72]
     add	r0, r1, #0
@@ -56,7 +56,7 @@
     movs	r5, #0
     ldr	r0, =card_stats
     mov	sl, r0
-    ldr	r4, =0x06005E40
+    ldr	r4, =VRAM + 0x5E40
     add	r6, r1, #0
     add	r6, #68
     mov	r8, r5
@@ -85,7 +85,7 @@
     movs	r2, #0
     bl	F_08090B64
 .L_skip_6:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -94,7 +94,7 @@
     and	r0, r1
     cmp	r0, #4
     beq	.L_skip_7
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r0, #149
     add	r0, r5, r0
     ldrb	r3, [r0, #0]
@@ -170,7 +170,7 @@
     ldrh	r4, [r3, #10]
     add	r0, r4, r0
     strh	r0, [r3, #10]
-    ldr	r2, =0x04000012
+    ldr	r2, =REG_BG0VOFS
     ldr	r5, =0x0000FF40
     add	r1, r0, r5
     strh	r1, [r2, #0]
@@ -204,7 +204,7 @@
     bhi	.L_skip_14
     b	.L_skip_4
 .L_skip_14:
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r0, #128
     strh	r0, [r1, #0]
     movs	r5, #0
@@ -236,7 +236,7 @@
     add	r5, #1
     cmp	r5, #1
     ble	.L_loop_2
-    ldr	r1, =0x04000054
+    ldr	r1, =REG_BLDY
     movs	r0, #0
     strh	r0, [r1, #0]
     movs	r0, #0
@@ -263,11 +263,11 @@
     bl	F_080E6D88
 .L_skip_18:
     movs	r5, #0
-    ldr	r4, =0x02020C64
+    ldr	r4, =UnkRam_02020C64
     mov	sl, r4
-    ldr	r0, =0x0300023A
+    ldr	r0, =UnkRam_0300023A
     mov	r9, r0
-    ldr	r6, =0x04000010
+    ldr	r6, =REG_BG0HOFS
     mov	r8, r5
 .L_loop_3:
     lsl	r4, r5, #3
@@ -300,7 +300,7 @@
     bl	FastModulo
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r2, =0x097D6F60
+    ldr	r2, =table_17D6F60
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #24
@@ -312,7 +312,7 @@
     bl	FastModulo
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r1, =0x097D6F6A
+    ldr	r1, =table_17D6F6A
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #24
@@ -329,7 +329,7 @@
     strh	r0, [r6, #0]
     cmp	r5, #0
     bne	.L_skip_24
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     add	r0, r4, #0
     bl	F_080E4784
     lsl	r0, r0, #16
@@ -343,7 +343,7 @@
     b	.L_skip_21
     .ltorg
 .L_skip_24:
-    ldr	r4, =0x02028198
+    ldr	r4, =DuelFieldState + 0x38
     add	r0, r4, #0
     bl	F_080E4784
     lsl	r0, r0, #16
@@ -361,9 +361,9 @@
     add	r5, #1
     cmp	r5, #1
     ble	.L_loop_3
-    ldr	r3, =0x04000010
-    ldr	r2, =0x04000054
-    ldr	r0, =0x03000040
+    ldr	r3, =REG_BG0HOFS
+    ldr	r2, =REG_BLDY
+    ldr	r0, =SysState
     movs	r4, #253
     lsl	r4, r4, #1
     add	r0, r0, r4
@@ -374,7 +374,7 @@
     lsl	r0, r1, #5
     sub	r0, r0, r1
     strh	r0, [r2, #0]
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     ldrh	r1, [r4, #10]
     add	r1, #1
     ldr	r5, =BaseMemoryAddr
@@ -392,7 +392,7 @@
 .L_skip_25:
     movs	r5, #0
     mov	r9, r5
-    ldr	r0, =0x04000012
+    ldr	r0, =REG_BG0VOFS
     mov	r1, r9
     strh	r1, [r0, #0]
     add	r0, #4
@@ -402,12 +402,12 @@
     ldr	r2, =0x0000FFFC
     add	r0, r2, #0
     strh	r0, [r3, #4]
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =fx_shatter
     movs	r2, #16
     movs	r3, #16
     bl	F_080E3D74
-    ldr	r0, =0x06014200
+    ldr	r0, =OBJ_VRAM + 0x4200
     ldr	r1, =fx_shatter_part2
     movs	r2, #16
     movs	r3, #15
@@ -415,7 +415,7 @@
     add	r5, r4, #0
     add	r5, #76
     ldr	r6, =fx_shatter_layout
-    ldr	r0, =0x02000003
+    ldr	r0, =UnkRam_02000003
     mov	r8, r0
     add	r0, r5, #0
     add	r1, r6, #0
@@ -471,12 +471,12 @@
     mov	r9, r1
     cmp	r5, #0
     bne	.L_skip_27
-    ldr	r0, =0x020281AC
+    ldr	r0, =DuelFieldState + 0x4C
     ldr	r1, =0x000A0004
     b	.L_skip_28
     .ltorg
 .L_skip_27:
-    ldr	r0, =0x020281AC
+    ldr	r0, =DuelFieldState + 0x4C
     ldr	r1, =0x000A007C
 .L_skip_28:
     movs	r2, #0
@@ -491,7 +491,7 @@
     mov	r2, r9
     cmp	r2, #0
     beq	.L_skip_30
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     movs	r4, #244
     lsl	r4, r4, #4
     add	r0, r4, #0
@@ -503,7 +503,7 @@
     add	r5, #1
     cmp	r5, #1
     ble	.L_loop_4
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     movs	r0, #0
     strh	r0, [r2, #10]
     ldrh	r3, [r2, #2]
@@ -522,10 +522,10 @@
     .ltorg
 .L_case_5:
     movs	r5, #0
-    ldr	r0, =0x02020C20
+    ldr	r0, =UnkRam_02020C20
     add	r0, #68
     mov	r8, r0
-    ldr	r0, =0x04000052
+    ldr	r0, =REG_BLDALPHA
     mov	r9, r0
     mov	r6, r8
 .L_loop_5:
@@ -559,7 +559,7 @@
     ldrh	r0, [r2, #0]
     bic	r0, r1
     strh	r0, [r2, #0]
-    ldr	r4, =0x02028160
+    ldr	r4, =DuelFieldState
     ldrh	r0, [r4, #10]
     movs	r1, #3
     bl	F_080F240C
@@ -605,7 +605,7 @@
     add	r5, #1
     cmp	r5, #1
     ble	.L_loop_5
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
     ldrh	r1, [r3, #10]
     add	r1, #1
     ldr	r0, =BaseMemoryAddr
@@ -667,7 +667,7 @@
     cmp	r0, #0
     beq	.L_skip_4
 .L_skip_11:
-    ldr	r3, =0x02028160
+    ldr	r3, =DuelFieldState
 .L_skip_13:
     ldrh	r2, [r3, #2]
     lsl	r1, r2, #23

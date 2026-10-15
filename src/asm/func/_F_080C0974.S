@@ -14,7 +14,7 @@
     .ltorg
 .L_skip:
     bl	F_080C195C
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r0, =0x00001818
     add	r1, r1, r0
     movs	r0, #1

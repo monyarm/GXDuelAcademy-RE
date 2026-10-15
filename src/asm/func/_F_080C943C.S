@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     ldr	r2, =D_097F3540
-    ldr	r4, =0x0202B000
+    ldr	r4, =TimedDuelScreen
     ldrb	r0, [r4, #13]
     lsl	r1, r0, #27
     lsr	r0, r1, #29

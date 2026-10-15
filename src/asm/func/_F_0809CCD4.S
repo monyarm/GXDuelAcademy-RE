@@ -1,8 +1,8 @@
 .file "_F_0809CCD4.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r4, =0x0600E036
-    ldr	r0, =0x03001820
+    ldr	r4, =VRAM + 0xE036
+    ldr	r0, =RoomState
     ldrh	r0, [r0, #8]
     movs	r1, #20
     bl	BiosDiv

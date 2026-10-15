@@ -10,13 +10,13 @@
     mov	ip, r0
     add	r0, r6, #1
     lsr	r6, r0, #1
-    ldr	r0, =0x03000000
+    ldr	r0, =IrqHandlerTable
     ldr	r0, [r0, #24]
     cmp	r0, #0
     bne	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #224
     lsl	r1, r1, #1
     add	r4, r0, r1
@@ -111,7 +111,7 @@
     orr	r0, r1
     strh	r0, [r2, #0]
     movs	r3, #0
-    ldr	r6, =0x03000200
+    ldr	r6, =UnkRam_03000200
     mov	r8, r6
     mov	r4, ip
     movs	r5, #2
@@ -160,7 +160,7 @@
     orr	r0, r1
     strh	r0, [r2, #0]
     movs	r3, #0
-    ldr	r5, =0x03000200
+    ldr	r5, =UnkRam_03000200
     mov	r8, r5
     lsl	r0, r6, #1
     mov	r1, ip

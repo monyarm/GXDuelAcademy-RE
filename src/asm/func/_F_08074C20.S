@@ -395,7 +395,7 @@
     mov	r9, r0
 .L_skip_22:
     add	r7, #1
-    ldr	r2, =0x02024D76
+    ldr	r2, =UnkRam_02024D76
     ldrh	r2, [r2, #0]
     lsl	r0, r2, #21
     lsr	r0, r0, #25
@@ -506,7 +506,7 @@
     add	r6, r7, #1
     cmp	r0, #0
     ble	.L_skip_31
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
     add	r4, r0, #0
 .L_loop_5:
     ldr	r2, [r5, #36]

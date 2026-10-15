@@ -1,8 +1,8 @@
 .file "_F_080D3850.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r7, =0x0200BBB0
-    ldr	r5, =0x0203B630
+    ldr	r7, =CardListData
+    ldr	r5, =UnkRam_0203B630
     ldr	r0, =0x000017AC
     add	r6, r5, r0
     ldrb	r4, [r6, #0]
@@ -20,7 +20,7 @@
     beq	.L_skip_5
     .hword 0xE096   @ b.n	0x80d39ac
 .L_skip_3:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r2, =0x000018DE
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
@@ -40,9 +40,9 @@
     bne	.L_skip_7
     .hword 0xE083   @ b.n	0x80d39ac
 .L_skip_7:
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     strh	r4, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1
@@ -58,8 +58,8 @@
     bl	F_080AA4F4
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r2, =0x0202B0E0
-    ldr	r3, =0x0202B540
+    ldr	r2, =ScreenWork + 0x20
+    ldr	r3, =UnkRam_0202B540
     movs	r1, #0
     bl	F_08003B5C
     movs	r0, #0
@@ -79,7 +79,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     .hword 0xD048   @ beq.n	0x80d39ac
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     ldr	r0, =0x000018D8
     add	r1, r2, r0
     movs	r0, #1
@@ -106,7 +106,7 @@
     cmp	r0, #0
     beq	.L_skip_9
     bl	F_080D4984
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r2, =0x00001818
     add	r1, r1, r2
     movs	r0, #1

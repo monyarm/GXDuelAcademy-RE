@@ -5,9 +5,9 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     mov	r8, r0
-    ldr	r4, =0x0203B630
+    ldr	r4, =UnkRam_0203B630
     movs	r1, #189
     lsl	r1, r1, #5
     add	r0, r4, r1

@@ -8,8 +8,8 @@
     bne	.L_skip
     movs	r3, #2
 .L_skip:
-    ldr	r0, =0x03001980
-    ldr	r1, =0x0202B0C0
+    ldr	r0, =UnkRam_03001980
+    ldr	r1, =ScreenWork
     movs	r2, #1
     orr	r3, r2
     str	r3, [sp, #0]

@@ -42,7 +42,7 @@
     beq	.L_skip_3
     cmp	r0, #128
     bne	.L_skip_2
-    ldr	r1, =0x094681C0
+    ldr	r1, =str_will_you_pay_6_d_7_lp
     movs	r2, #250
     lsl	r2, r2, #3
     mov	r0, sp
@@ -54,7 +54,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

@@ -6,7 +6,7 @@
     ldr	r0, =0x000070C4
     add	r1, r6, #0
     mul	r1, r0
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     add	r5, r1, r0
     ldr	r0, =0x000070BC
     add	r1, r5, r0
@@ -15,7 +15,7 @@
     and	r0, r1
     cmp	r0, #1
     bne	.L_skip
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x0000180C
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

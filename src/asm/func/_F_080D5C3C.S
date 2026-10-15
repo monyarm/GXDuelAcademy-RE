@@ -4,7 +4,7 @@
     ldr	r4, =0xFFFFF7FC
     add	sp, r4
     movs	r6, #0
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldrb	r3, [r4, #19]
     lsr	r1, r3, #4
     movs	r5, #15
@@ -75,11 +75,11 @@
     b	.L_skip_5
     .ltorg
 .L_skip_9:
-    ldr	r1, =0x0946D804
+    ldr	r1, =str_you_need_6_d_7_dp_to_acquire_this_card
     add	r0, sp, #4
     bl	F_080E1FF0
-    ldr	r0, =0x0202B510
-    ldr	r1, =0x0202B540
+    ldr	r0, =UnkRam_0202B510
+    ldr	r1, =UnkRam_0202B540
     movs	r2, #176
     lsl	r2, r2, #2
     movs	r3, #2
@@ -116,7 +116,7 @@
     orr	r2, r0
     strb	r2, [r4, #17]
 .L_skip_8:
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #22]
     movs	r1, #24
     bl	F_080D6CC0
@@ -154,7 +154,7 @@
     b	.L_skip_12
     .ltorg
 .L_skip_11:
-    ldr	r2, =0x04000044
+    ldr	r2, =REG_WIN0V
     lsl	r0, r6, #24
     lsr	r0, r0, #16
     movs	r1, #160

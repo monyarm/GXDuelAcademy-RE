@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     add	r6, r0, #0
-    ldr	r0, =0x02004F0C
+    ldr	r0, =UnkRam_02004F0C
     mov	ip, r0
     movs	r0, #127
     ldrb	r1, [r6, #3]

@@ -1,10 +1,10 @@
 .file "_F_08085940.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x0200AAA0
+    ldr	r0, =CardListScreen + 0x800
     movs	r1, #128
     bl	FastClearMemory
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #242
     lsl	r2, r2, #1
     add	r1, r0, r2

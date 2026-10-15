@@ -11,7 +11,7 @@ F_080F18CE:
     bl	F_080F1820
     b	.L_return
 .L_skip:
-    ldr	r5, =0x03000B48
+    ldr	r5, =SoundDriver
     b	.L_skip_2
     .ltorg
 F_080F18E0:

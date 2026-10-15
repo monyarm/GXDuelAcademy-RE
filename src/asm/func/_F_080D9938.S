@@ -4,7 +4,7 @@
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     lsr	r0, r0, #15
-    ldr	r3, =0x06001000
+    ldr	r3, =VRAM + 0x1000
     add	r2, r0, r3
     cmp	r1, #0
     beq	.L_return

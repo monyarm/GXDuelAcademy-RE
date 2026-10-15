@@ -7,7 +7,7 @@
     beq	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r1, =0x0203B540
+    ldr	r1, =ShopState
     add	r6, r1, #0
     add	r6, #119
     ldrb	r5, [r6, #0]
@@ -39,7 +39,7 @@
     ldrh	r0, [r2, #4]
     sub	r0, #1
     strh	r0, [r2, #4]
-    ldr	r1, =0x097F2844
+    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
     ldrb	r7, [r7, #0]
     lsl	r0, r7, #25
     lsr	r0, r0, #26
@@ -93,7 +93,7 @@
     add	r0, #1
     cmp	r0, #99
     bgt	.L_skip_6
-    ldr	r6, =0x097F2844
+    ldr	r6, =shop_pack_dorothy_s_gift_dir + 0x28
     lsr	r0, r3, #26
     lsl	r0, r0, #4
     add	r0, r0, r6
@@ -137,7 +137,7 @@
     and	r0, r3
     strb	r0, [r1, #0]
 .L_skip_5:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r5, #164
     lsl	r5, r5, #1
     add	r1, r1, r5
@@ -169,7 +169,7 @@
     movs	r0, #3
     bl	F_080E6D88
 .L_skip_7:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r7, #164
     lsl	r7, r7, #1
     add	r1, r1, r7
@@ -179,7 +179,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_9
-    ldr	r3, =0x0203B540
+    ldr	r3, =ShopState
     add	r0, r3, #0
     add	r0, #112
     ldrb	r0, [r0, #0]
@@ -204,7 +204,7 @@
     add	r0, #1
     cmp	r0, #99
     bgt	.L_skip_10
-    ldr	r1, =0x097F2844
+    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
     lsr	r0, r2, #26
     lsl	r0, r0, #4
     add	r0, r0, r1
@@ -229,7 +229,7 @@
     movs	r0, #3
     bl	F_080E6D88
 .L_skip_9:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -238,7 +238,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r5, =0x0203B540
+    ldr	r5, =ShopState
     add	r4, r5, #0
     add	r4, #112
     ldrb	r1, [r4, #0]
@@ -309,7 +309,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_13
-    ldr	r5, =0x0203B540
+    ldr	r5, =ShopState
     add	r4, r5, #0
     add	r4, #112
     ldrb	r6, [r4, #0]
@@ -381,7 +381,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_15
-    ldr	r4, =0x0203B540
+    ldr	r4, =ShopState
     add	r5, r4, #0
     add	r5, #112
     ldrb	r7, [r5, #0]
@@ -405,7 +405,7 @@
     ldrh	r0, [r4, #4]
     sub	r0, #1
     strh	r0, [r4, #4]
-    ldr	r1, =0x097F2844
+    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
     ldrb	r5, [r5, #0]
     lsl	r0, r5, #25
     lsr	r0, r0, #26
@@ -427,7 +427,7 @@
     movs	r0, #3
     bl	F_080E6D88
 .L_skip_15:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -436,7 +436,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_17
-    ldr	r3, =0x0203B540
+    ldr	r3, =ShopState
     movs	r1, #112
     add	r1, r1, r3
     mov	ip, r1
@@ -462,7 +462,7 @@
     add	r0, #1
     cmp	r0, #99
     bgt	.L_skip_18
-    ldr	r6, =0x097F2844
+    ldr	r6, =shop_pack_dorothy_s_gift_dir + 0x28
     lsr	r0, r2, #26
     lsl	r0, r0, #4
     add	r0, r0, r6
@@ -505,7 +505,7 @@
     movs	r0, #3
     bl	F_080E6D88
 .L_skip_17:
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r1, r2
@@ -514,7 +514,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_19
-    ldr	r1, =0x0203B540
+    ldr	r1, =ShopState
     add	r4, r1, #0
     add	r4, #118
     ldrb	r3, [r4, #0]
@@ -545,7 +545,7 @@
     movs	r0, #1
     bl	F_080E6D88
 .L_skip_19:
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r5, #164
     lsl	r5, r5, #1
     add	r7, r0, r5
@@ -554,7 +554,7 @@
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_22
-    ldr	r5, =0x0203B540
+    ldr	r5, =ShopState
     add	r1, r5, #0
     add	r1, #224
     movs	r0, #0
@@ -615,7 +615,7 @@
     movs	r0, #2
     bl	F_080E6D88
     bl	F_080D9980
-    ldr	r2, =0x0203B540
+    ldr	r2, =ShopState
     add	r1, r2, #0
     add	r1, #224
     movs	r0, #0
@@ -635,7 +635,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r3, =0x0203B540
+    ldr	r3, =ShopState
     ldrh	r0, [r3, #4]
     cmp	r0, #0
     bne	.L_skip_24
@@ -663,7 +663,7 @@
     add	r0, #1
     cmp	r0, #99
     bgt	.L_skip_25
-    ldr	r1, =0x097F2844
+    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
     lsr	r0, r2, #26
     lsl	r0, r0, #4
     add	r0, r0, r1
@@ -692,7 +692,7 @@
     movs	r0, #1
     bl	F_080E6D88
     bl	F_080D9980
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r2, r0, #0
     add	r2, #222
     movs	r1, #1

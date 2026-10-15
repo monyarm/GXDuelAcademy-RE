@@ -14,22 +14,22 @@
     bl	FastClearMemory
     bl	BgResetOffsets
     bl	F_080E254C
-    ldr	r0, =0x0202B560
+    ldr	r0, =UnkRam_0202B560
     bl	F_080E137C
-    ldr	r0, =0x0202B120
+    ldr	r0, =UnkRam_0202B120
     bl	F_080E3ED8
     bl	F_080E27CC
     movs	r1, #128
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r1, #1
     strh	r1, [r0, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #7
     strh	r0, [r1, #0]
     add	r1, #2
@@ -45,7 +45,7 @@
     add	r0, r2, #0
     strh	r0, [r1, #0]
     bl	F_080AA280
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -54,7 +54,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r1, =0x0400001E
+    ldr	r1, =REG_BG3VOFS
     movs	r0, #248
     strh	r0, [r1, #0]
     bl	F_080A96A0

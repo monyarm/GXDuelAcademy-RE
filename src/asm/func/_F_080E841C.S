@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     add	r1, r0, #0
-    ldr	r4, =0x0202B0DC
+    ldr	r4, =ScreenWork + 0x1C
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0

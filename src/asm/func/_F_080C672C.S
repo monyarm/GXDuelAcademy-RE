@@ -1,7 +1,7 @@
 .file "_F_080C672C.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x06001000
+    ldr	r0, =VRAM + 0x1000
     movs	r1, #128
     lsl	r1, r1, #3
     bl	FastClearMemory

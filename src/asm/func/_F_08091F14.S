@@ -1,7 +1,7 @@
 .file "_F_08091F14.S"
 .thumb
     push	{r4, lr}
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrb	r0, [r0, #3]
     lsl	r0, r0, #29
     lsr	r0, r0, #30
@@ -30,7 +30,7 @@
     bl	F_0807C78C
     b	.L_return
 .L_skip_4:
-    ldr	r4, =0x02028240
+    ldr	r4, =UnkRam_02028240
     ldrh	r0, [r4, #2]
     cmp	r0, #48
     bls	.L_skip_5

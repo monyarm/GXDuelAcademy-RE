@@ -1,7 +1,7 @@
 .file "_F_0800B398.S"
 .thumb
     push	{r4, lr}
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrh	r4, [r1, #8]
     ldr	r0, [r1, #0]
     lsl	r0, r0, #12
@@ -48,7 +48,7 @@
     bne	.L_skip_8
     b	.L_return
 .L_skip_8:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r2, =0x00008040
     add	r0, r2, #0
     ldrh	r3, [r1, #4]
@@ -79,7 +79,7 @@
     bne	.L_skip_12
     b	.L_return
 .L_skip_12:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0x00007FBF
     ldrh	r3, [r1, #4]
     and	r0, r3
@@ -111,7 +111,7 @@
     .word .L_case_6
 .L_case_7:
     bl	F_08084440
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #64
     ldrh	r3, [r1, #4]
     orr	r0, r3
@@ -125,7 +125,7 @@
     bne	.L_skip_15
     b	.L_return
 .L_skip_15:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
     strb	r0, [r1, #14]
@@ -136,7 +136,7 @@
     b	.L_skip_17
     .ltorg
 .L_case_9:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldr	r1, =0x0000FFBF
     ldrh	r3, [r0, #4]
     and	r1, r3
@@ -144,7 +144,7 @@
     b	.L_skip_4
     .ltorg
 .L_case_10:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r2, #128
     lsl	r2, r2, #8
     add	r0, r2, #0
@@ -179,7 +179,7 @@
     bne	.L_skip_20
     b	.L_return
 .L_skip_20:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0x00007FBF
     ldrh	r3, [r1, #4]
     and	r0, r3
@@ -192,7 +192,7 @@
     bne	.L_skip_21
     b	.L_return
 .L_skip_21:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #17
     neg	r0, r0
     ldrb	r2, [r1, #1]
@@ -222,7 +222,7 @@
     .word .L_case_22
 .L_case_15:
     bl	F_0808231C
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r0, #64
     ldrh	r3, [r1, #4]
     orr	r0, r3
@@ -234,7 +234,7 @@
     bl	F_0808233C
     cmp	r0, #0
     beq	.L_return
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
     strb	r0, [r1, #14]
@@ -243,7 +243,7 @@
     b	.L_skip_17
     .ltorg
 .L_case_17:
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     movs	r2, #128
     lsl	r2, r2, #8
     add	r0, r2, #0
@@ -275,14 +275,14 @@
 .L_skip_11:
     cmp	r0, #0
     beq	.L_return
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     ldr	r0, =0x00007FBF
     ldrh	r2, [r1, #4]
     and	r0, r2
 .L_skip_13:
     strh	r0, [r1, #4]
 .L_skip_9:
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
 .L_skip_17:
     add	r0, #1
@@ -294,7 +294,7 @@
     bl	F_08009E90
     cmp	r0, #0
     beq	.L_return
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     movs	r0, #17
     neg	r0, r0
     ldrb	r3, [r1, #1]

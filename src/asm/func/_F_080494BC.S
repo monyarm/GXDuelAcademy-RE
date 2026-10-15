@@ -10,7 +10,7 @@
     bne	.L_skip
     bl	CleanupCardActions
     movs	r4, #0
-    ldr	r7, =0x02027860
+    ldr	r7, =TargetSelect
 .L_loop:
     ldrb	r0, [r5, #0]
     lsl	r2, r0, #31

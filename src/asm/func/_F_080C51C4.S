@@ -19,7 +19,7 @@
     bx	r1
     .hword 0x0000
     push	{lr}
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     ldr	r0, [r0, #20]
     cmp	r0, #0
     beq	.L_skip_2
@@ -58,7 +58,7 @@
     .hword 0x0000
     push	{r4, r5, lr}
     ldr	r2, =D_097F34E8
-    ldr	r4, =0x03000040
+    ldr	r4, =SysState
     movs	r0, #248
     lsl	r0, r0, #1
     add	r5, r4, r0

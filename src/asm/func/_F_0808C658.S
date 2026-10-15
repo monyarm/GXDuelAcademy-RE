@@ -12,7 +12,7 @@
     lsr	r2, r2, #16
     str	r2, [sp, #4]
     bl	F_0808C5F4
-    ldr	r2, =0x0202B0C0
+    ldr	r2, =ScreenWork
     movs	r0, #1
     ldr	r1, [sp, #4]
     and	r1, r0
@@ -28,21 +28,21 @@
     lsl	r1, r1, #6
     bl	FastClearMemory
     bl	BgResetOffsets
-    ldr	r0, =0x0202B0E0
+    ldr	r0, =ScreenWork + 0x20
     bl	F_080E137C
-    ldr	r0, =0x0203B0E0
+    ldr	r0, =UnkRam_0203B0E0
     bl	F_080E3ED8
     movs	r1, #128
     lsl	r1, r1, #19
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #186
     lsl	r1, r1, #1
     add	r0, r0, r1
     movs	r1, #1
     strh	r1, [r0, #0]
-    ldr	r1, =0x04000008
+    ldr	r1, =REG_BG0CNT
     movs	r0, #6
     strh	r0, [r1, #0]
     add	r1, #2
@@ -61,22 +61,22 @@
     ldr	r3, [sp, #4]
     cmp	r3, #0
     beq	.L_skip
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     ldr	r4, =ui_duel_number_glyphs_pal_token
     add	r1, r4, #0
     movs	r2, #64
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000240
+    ldr	r0, =OBJ_PLTT + 0x40
     add	r4, #128
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06017180
+    ldr	r0, =OBJ_VRAM + 0x7180
     ldr	r1, =ui_duel_small_digits
     movs	r2, #10
     movs	r3, #1
     bl	F_080E3D74
-    ldr	r0, =0x060169C0
+    ldr	r0, =OBJ_VRAM + 0x69C0
     ldr	r5, =ui_duel_timer
     movs	r4, #4
     str	r4, [sp, #0]
@@ -84,7 +84,7 @@
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3DA8
-    ldr	r0, =0x06016A40
+    ldr	r0, =OBJ_VRAM + 0x6A40
     movs	r2, #128
     lsl	r2, r2, #1
     add	r1, r5, r2
@@ -92,7 +92,7 @@
     movs	r2, #2
     movs	r3, #2
     bl	F_080E3DA8
-    ldr	r6, =0x060169A0
+    ldr	r6, =OBJ_VRAM + 0x69A0
     movs	r3, #160
     lsl	r3, r3, #1
     add	r7, r5, r3
@@ -164,7 +164,7 @@
     cmp	r4, #0
     bge	.L_loop
     mov	r7, sl
-    ldr	r6, =0x06016DA0
+    ldr	r6, =OBJ_VRAM + 0x6DA0
     sub	r5, #1
     cmp	r5, #0
     bge	.L_loop_2
@@ -175,22 +175,22 @@
     add	r1, r5, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r6, =0x05000010
+    ldr	r6, =PLTT + 0x10
     movs	r4, #0
     strh	r4, [r6, #0]
-    ldr	r0, =0x05000140
+    ldr	r0, =PLTT + 0x140
     ldr	r1, =bg_menu_a_pal_0
     movs	r2, #128
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x05000340
+    ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =ui_duel_checkbox_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x050002E0
+    ldr	r0, =OBJ_PLTT + 0xE0
     add	r1, r5, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r6, =0x050002F0
+    ldr	r6, =OBJ_PLTT + 0xF0
     strh	r4, [r6, #0]
     sub	r6, #14
     strh	r4, [r6, #0]
@@ -199,7 +199,7 @@
     add	r0, r1, #0
     strh	r0, [r6, #0]
     ldr	r2, =card_stats
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #8]
     lsl	r1, r0, #20
     lsr	r0, r1, #18
@@ -236,16 +236,16 @@
 .L_skip_2:
     ldr	r1, =icon_attribute_large_spell_pal
 .L_skip_4:
-    ldr	r0, =0x050003C0
+    ldr	r0, =OBJ_PLTT + 0x1C0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06004040
+    ldr	r0, =VRAM + 0x4040
     ldr	r1, =bg_menu_a
     movs	r2, #218
     lsl	r2, r2, #4
     bl	LoadDataInWordChuncks
     ldr	r2, =card_stats
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #8]
     lsl	r1, r0, #20
     lsr	r0, r1, #18
@@ -281,17 +281,17 @@
 .L_skip_5:
     ldr	r1, =icon_attribute_large_spell
 .L_skip_7:
-    ldr	r0, =0x06016900
+    ldr	r0, =OBJ_VRAM + 0x6900
     movs	r2, #2
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r0, =0x06014000
+    ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =ui_duel_checkbox
     movs	r2, #2
     movs	r3, #2
     bl	F_080E3D74
     ldr	r6, =card_stats
-    ldr	r5, =0x0202B0C0
+    ldr	r5, =ScreenWork
     ldrh	r2, [r5, #8]
     lsl	r0, r2, #20
     lsr	r0, r0, #18
@@ -302,11 +302,11 @@
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r0, =0x050003E0
+    ldr	r0, =OBJ_PLTT + 0x1E0
     ldr	r1, =icon_spell_trap_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x06016940
+    ldr	r0, =OBJ_VRAM + 0x6940
     ldrh	r5, [r5, #8]
     lsl	r1, r5, #20
     lsr	r1, r1, #18
@@ -324,18 +324,18 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x06016940
+    ldr	r0, =OBJ_VRAM + 0x6940
     movs	r1, #64
     bl	FastClearMemory
-    ldr	r0, =0x06016D40
+    ldr	r0, =OBJ_VRAM + 0x6D40
     movs	r1, #64
     bl	FastClearMemory
 .L_skip_9:
     movs	r0, #12
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
-    ldr	r0, =0x080000AE
+    ldr	r2, =TextState
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
@@ -358,7 +358,7 @@
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
     ldr	r2, =0x00002008
-    ldr	r4, =0x0946BC04
+    ldr	r4, =str_activation_setting
     movs	r0, #2
     movs	r1, #4
     add	r3, r4, #0
@@ -368,14 +368,14 @@
     movs	r2, #7
     add	r3, r4, #0
     bl	F_080E03B8
-    ldr	r0, =0x06015000
+    ldr	r0, =OBJ_VRAM + 0x5000
     movs	r1, #0
     bl	F_080E0EA4
     ldr	r0, [sp, #4]
     bl	F_0808C2F8
-    ldr	r6, =0x06001000
+    ldr	r6, =VRAM + 0x1000
     ldr	r7, =bg_menu_a_map_0
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     mov	r8, r0
     ldr	r1, =bg_menu_a_map_1
     mov	r9, r1
@@ -402,7 +402,7 @@
     sub	r5, #1
     cmp	r5, #0
     bge	.L_loop_5
-    ldr	r6, =0x06001800
+    ldr	r6, =VRAM + 0x1800
     mov	r7, r9
     ldr	r3, =0x000003FF
     movs	r5, #31
@@ -427,7 +427,7 @@
     sub	r5, #1
     cmp	r5, #0
     bge	.L_loop_7
-    ldr	r6, =0x06000784
+    ldr	r6, =VRAM + 0x784
     movs	r0, #111
     movs	r5, #1
 .L_loop_9:
@@ -446,7 +446,7 @@
     sub	r5, #1
     cmp	r5, #0
     bge	.L_loop_9
-    ldr	r6, =0x06000004
+    ldr	r6, =VRAM + 0x4
     movs	r0, #163
     movs	r5, #1
 .L_loop_11:
@@ -465,7 +465,7 @@
     sub	r5, #1
     cmp	r5, #0
     bge	.L_loop_11
-    ldr	r6, =0x06000084
+    ldr	r6, =VRAM + 0x84
     movs	r0, #215
     movs	r5, #27
 .L_loop_13:
@@ -520,27 +520,27 @@
     add	r5, #1
     cmp	r5, #3
     ble	.L_loop_14
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     movs	r2, #0
     movs	r1, #0
     strh	r1, [r0, #2]
     strb	r2, [r0, #0]
     strh	r1, [r0, #24]
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r2, #242
     lsl	r2, r2, #1
     add	r0, r0, r2
     ldr	r1, =F_0808BC38+1
     str	r1, [r0, #0]
     bl	F_080E254C
-    ldr	r0, =0x04000040
+    ldr	r0, =REG_WIN0H
     movs	r2, #240
     strh	r2, [r0, #0]
-    ldr	r1, =0x04000044
+    ldr	r1, =REG_WIN0V
     ldr	r3, =0x00001030
     add	r0, r3, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x04000042
+    ldr	r0, =REG_WIN1H
     strh	r2, [r0, #0]
     add	r1, #2
     ldr	r2, =0x000070A0

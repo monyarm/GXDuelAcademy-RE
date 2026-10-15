@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     lsl	r0, r0, #16
     lsr	r2, r0, #16
-    ldr	r4, =0x02019F00
+    ldr	r4, =DuelState
     ldrb	r1, [r4, #16]
     lsl	r0, r1, #31
     lsr	r6, r0, #31
@@ -45,7 +45,7 @@
     bne	.L_skip_4
     add	r1, r2, #6
 .L_skip_4:
-    ldr	r4, =0x020281AC
+    ldr	r4, =DuelFieldState + 0x4C
     lsl	r0, r0, #16
     orr	r1, r0
     add	r0, r4, #0
@@ -57,7 +57,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r1, =0x02019F00
+    ldr	r1, =DuelState
     ldrb	r0, [r1, #14]
     add	r0, #1
     strb	r0, [r1, #14]

@@ -79,7 +79,7 @@
 .L_skip_3:
     .hword 0x2E01
     bne	.L_skip_5
-    ldr	r2, =0x0200A2A0
+    ldr	r2, =CardListScreen
     mov	r0, sp
     ldr	r3, =0x000018F8
     add	r2, r2, r3
@@ -96,10 +96,10 @@
     .ltorg
 .L_skip_5:
     movs	r4, #0
-    ldr	r5, =0x0200A2A0
+    ldr	r5, =CardListScreen
     lsl	r0, r6, #4
     mov	ip, r0
-    ldr	r7, =0x0203B520
+    ldr	r7, =UnkRam_0203B520
     cmp	r4, r6
     bge	.L_skip_7
     ldr	r1, =0x000018F9

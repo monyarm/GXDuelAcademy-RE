@@ -10,7 +10,7 @@ RenderCardPackTiles:
     lsl	r0, r7, #2
     add	r0, r0, r1
     ldr	r6, [r0, #0]
-    ldr	r0, =0x0203B630
+    ldr	r0, =UnkRam_0203B630
     ldr	r1, =0x000017A4
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -23,13 +23,13 @@ RenderCardPackTiles:
     movs	r0, #108
     mul	r0, r1
     lsl	r0, r0, #5
-    ldr	r2, =0x0600D3C0
+    ldr	r2, =VRAM + 0xD3C0
     add	r3, r0, r2
     lsl	r0, r1, #1
     add	r0, r0, r1
     add	r0, #10
     mov	ip, r0
-    ldr	r0, =0x094ECB18
+    ldr	r0, =pack_small_pal_basic_1_a
     mov	r8, r0
     mov	r1, ip
     lsl	r4, r1, #4

@@ -26,7 +26,7 @@
     movs	r0, #24
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r1, #2
     ldrb	r0, [r2, #8]
     orr	r1, r0
@@ -52,7 +52,7 @@
     movs	r2, #135
     add	r3, r6, #0
     bl	F_080E08DC
-    ldr	r0, =0x02019DB0
+    ldr	r0, =UnkRam_02019DB0
     lsl	r4, r4, #3
     add	r4, r4, r0
     ldrh	r0, [r4, #8]
@@ -71,7 +71,7 @@
     bl	F_080E0A84
     movs	r1, #134
     lsl	r1, r1, #2
-    ldr	r2, =0x0600B006
+    ldr	r2, =VRAM + 0xB006
     mov	r0, r9
     mov	r3, r8
     bl	F_080C9D34

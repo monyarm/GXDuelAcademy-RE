@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r4, =0x03002E90
+    ldr	r4, =UnkRam_03002E90
     movs	r5, #0
     movs	r6, #0
     movs	r7, #31
@@ -74,7 +74,7 @@
     add	r5, #1
     cmp	r5, #6
     bls	.L_loop
-    ldr	r0, =0x05000200
+    ldr	r0, =OBJ_PLTT
     ldr	r1, =ui_pda_duelist_icons_pal
     movs	r2, #128
     lsl	r2, r2, #1

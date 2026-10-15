@@ -3,7 +3,7 @@
     push	{lr}
     lsl	r0, r0, #16
     lsr	r1, r0, #16
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     ldrb	r0, [r0, #3]
     lsl	r0, r0, #29
     lsr	r0, r0, #30

@@ -128,19 +128,19 @@
     blt	.L_loop
     b	.L_skip_15
 .L_skip_13:
-    ldr	r0, =0x09468B6A
+    ldr	r0, =str_will_you_remove_a_monster_from_your_oppo
     bl	AskYesOrNoQuestion
     movs	r0, #127
     b	.L_skip_16
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r1, =0x09468390
+    ldr	r1, =str_select_up_to_6_d_7_cards_in_the_list_to
     mov	r0, sp
     add	r2, r7, #0
     bl	F_080E1FF0
@@ -176,7 +176,7 @@
     ldrh	r1, [r1, #0]
     movs	r2, #0
     bl	F_0805AEB0
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r1, r7, #0
     add	r2, r4, #0
@@ -208,13 +208,13 @@
 .L_skip_9:
     bl	CleanupCardActions
     movs	r4, #0
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22
     cmp	r4, r0
     bge	.L_skip_15
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
 .L_loop_2:
     ldr	r0, [r5, #36]
     lsl	r0, r0, #13
@@ -224,7 +224,7 @@
     bl	SendCardToGraveyard
     add	r5, #4
     add	r4, #1
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22

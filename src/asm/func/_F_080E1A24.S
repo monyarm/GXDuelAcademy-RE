@@ -4,7 +4,7 @@
     sub	sp, #4
     movs	r4, #0
     str	r4, [sp, #0]
-    ldr	r5, =0x040000D4
+    ldr	r5, =REG_DMA3SAD
     mov	r0, sp
     str	r0, [r5, #0]
     movs	r0, #128
@@ -22,16 +22,16 @@
     ldr	r0, =0x85001D80
     str	r0, [r5, #8]
     ldr	r0, [r5, #8]
-    ldr	r6, =0x03000040
+    ldr	r6, =SysState
     movs	r1, #139
     lsl	r1, r1, #2
     add	r0, r6, #0
     bl	FastClearMemory
     bl	JustReturns_080E83F4
-    ldr	r0, =0x097D76C0
+    ldr	r0, =str_start_initialize_n
     bl	Adds4RegistersInStackAndReturns
     bl	JustReturnsToo
-    ldr	r0, =0x03000000
+    ldr	r0, =IrqHandlerTable
     str	r4, [r0, #0]
     str	r4, [r0, #4]
     ldr	r1, =F_080E1884+1
@@ -46,15 +46,15 @@
     str	r4, [r0, #40]
     str	r4, [r0, #44]
     str	r4, [r0, #48]
-    ldr	r1, =0x080E1931
+    ldr	r1, =F_080E1884 + 0xAD
     str	r1, [r0, #52]
     str	r4, [r0, #56]
     str	r4, [r0, #60]
-    ldr	r1, =0x080000FC
+    ldr	r1, =IrqHandler
     str	r1, [r5, #0]
     add	r6, #4
     str	r6, [r5, #4]
-    ldr	r0, =0x08000220
+    ldr	r0, =IrqHandler + 0x124
     sub	r0, r0, r1
     add	r0, #16
     lsr	r1, r0, #31
@@ -70,22 +70,22 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_loop
-    ldr	r0, =0x03007FFC
-    ldr	r4, =0x03000044
+    ldr	r0, =INTR_VECTOR
+    ldr	r4, =UnkRam_03000044
     str	r4, [r0, #0]
-    ldr	r2, =0x04000208
+    ldr	r2, =REG_IME
     movs	r0, #0
     strh	r0, [r2, #0]
-    ldr	r1, =0x04000200
+    ldr	r1, =REG_IE
     ldr	r3, =0x00002601
     add	r0, r3, #0
     strh	r0, [r1, #0]
-    ldr	r1, =0x04000004
+    ldr	r1, =REG_DISPSTAT
     movs	r0, #24
     strh	r0, [r1, #0]
     movs	r0, #1
     strh	r0, [r2, #0]
-    ldr	r1, =0x04000204
+    ldr	r1, =REG_WAITCNT
     ldr	r2, =0x00004014
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -124,9 +124,9 @@
     and	r0, r3
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x03000024
+    ldr	r0, =UnkRam_03000024
     add	r1, r0, #4
-    ldr	r2, =0x020061C0
+    ldr	r2, =UnkRam_020061C0
     bl	F_080EF234
     movs	r0, #184
     lsl	r0, r0, #1

@@ -1,7 +1,7 @@
 .file "_F_080EB39C.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #226
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -62,7 +62,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_9
-    ldr	r2, =0x040000D4
+    ldr	r2, =REG_DMA3SAD
     ldr	r0, [r4, #0]
     str	r0, [r2, #0]
     ldr	r0, [r4, #4]
@@ -74,7 +74,7 @@
     b	.L_skip_10
     .ltorg
 .L_skip_9:
-    ldr	r2, =0x040000D4
+    ldr	r2, =REG_DMA3SAD
     ldr	r0, [r4, #0]
     str	r0, [r2, #0]
     ldr	r0, [r4, #4]
@@ -87,7 +87,7 @@
     orr	r0, r1
     str	r0, [r2, #8]
     ldr	r0, [r2, #8]
-    ldr	r2, =0x040000D4
+    ldr	r2, =REG_DMA3SAD
     ldr	r0, [r2, #8]
     movs	r1, #128
     lsl	r1, r1, #24
@@ -106,7 +106,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r2, =0x040000B0
+    ldr	r2, =REG_DMA0SAD
     ldr	r0, [r4, #0]
     str	r0, [r2, #0]
     ldr	r0, [r4, #4]
@@ -118,7 +118,7 @@
     b	.L_skip_12
     .ltorg
 .L_skip_11:
-    ldr	r2, =0x040000B0
+    ldr	r2, =REG_DMA0SAD
     ldr	r0, [r4, #0]
     str	r0, [r2, #0]
     ldr	r0, [r4, #4]
@@ -131,7 +131,7 @@
     orr	r0, r1
     str	r0, [r2, #8]
     ldr	r0, [r2, #8]
-    ldr	r2, =0x040000B0
+    ldr	r2, =REG_DMA0SAD
     ldr	r0, [r2, #8]
     movs	r1, #128
     lsl	r1, r1, #24
@@ -171,7 +171,7 @@
     bne	.L_skip_13
     b	.L_loop_3
 .L_skip_13:
-    ldr	r0, =0x04000006
+    ldr	r0, =REG_VCOUNT
     ldrh	r0, [r0, #0]
     cmp	r0, #159
     bls	.L_return

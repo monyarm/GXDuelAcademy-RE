@@ -3,9 +3,9 @@
     push	{r4, r5, r6, lr}
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r6, =0x03000000
-    ldr	r4, =0x080EA521
-    ldr	r2, =0x0202B0C0
+    ldr	r6, =IrqHandlerTable
+    ldr	r4, =F_080EA4D4 + 0x4D
+    ldr	r2, =ScreenWork
     movs	r3, #239
     lsl	r3, r3, #1
     add	r1, r2, r3
@@ -15,9 +15,9 @@
     cmp	r1, r2
     bge	.L_loop
     movs	r5, #0
-    ldr	r3, =0x04000208
+    ldr	r3, =REG_IME
     strh	r5, [r3, #0]
-    ldr	r2, =0x04000200
+    ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000FFFD
     and	r0, r1

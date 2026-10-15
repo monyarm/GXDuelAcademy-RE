@@ -1,7 +1,7 @@
 .file "_F_080C5C98.S"
 .thumb
     push	{r4, lr}
-    ldr	r1, =0x0200A1D0
+    ldr	r1, =PdaScreen
     ldrb	r2, [r1, #16]
     lsl	r0, r2, #28
     lsr	r0, r0, #28
@@ -27,7 +27,7 @@
     bl	F_080C4E78
     cmp	r0, #0
     beq	.L_case_5
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     movs	r1, #16
     neg	r1, r1
     ldrb	r4, [r0, #16]
@@ -37,7 +37,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r4, =0x0200A1E2
+    ldr	r4, =UnkRam_0200A1E2
     add	r0, r4, #0
     bl	F_080C42B8
     cmp	r0, #0
@@ -52,7 +52,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_3:
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r4, =0x00001442
     add	r0, r4, #0
     strh	r0, [r1, #0]
@@ -79,7 +79,7 @@
     bl	F_080C4444
     cmp	r0, #0
     beq	.L_case_5
-    ldr	r0, =0x0200A1D0
+    ldr	r0, =PdaScreen
     movs	r1, #16
     neg	r1, r1
     ldrb	r2, [r0, #16]
@@ -91,7 +91,7 @@
     b	.L_case_5
     .ltorg
 .L_case_6:
-    ldr	r4, =0x0200A1E2
+    ldr	r4, =UnkRam_0200A1E2
     add	r0, r4, #0
     bl	F_080C44D0
     cmp	r0, #0

@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""Replace raw ROM-address literals with labels.
+
+Every raw 0x08xxxxxx / 0x09xxxxxx value in pool literals (`ldr rX, =...`)
+and `.word` lists of the hand-written sources (src/asm/func, src/asm/main.S,
+src/asm/data) is resolved against the symbols of tmp/rebuilt.elf (run
+`make` first):
+  - a label at that address -> the label;
+  - an odd value in the code region -> <function>+1 / <label> + 0xNN + 1
+    style Thumb entry;
+  - otherwise the nearest label before it -> `label + 0xNN` (data inside a
+    labelled object), unless the target is past the end of that object (a
+    string's terminator, a palette's 32 bytes): then `next - 0xN` when the
+    next label is at most 16 bytes on (1-based tables), else left raw.
+Generated names (F_*, L_*, D_*) lose to semantic labels at the same
+address.  With --label-strings, targets that are the start of a string in
+the text sources (src/asm/data/text/*.S) first get a `str_<slug>` label
+there (the string addresses come from one build with a temporary label on
+every string line).  Values with no label within --max-offset bytes before them are
+left raw and listed.  Bytes never change; run `make verify` afterwards.
+
+With --hardware, raw I/O register, palette RAM, VRAM and OAM addresses
+(0x04000000-0x040003FF, 0x05, 0x06, 0x07) become the names / bases of
+src/asm/gba.inc instead (REG_DISPCNT, OBJ_PLTT + 0x40, VRAM + 0x4040 ...).
+
+  python3 tools/name_literals.py [--dry-run] [--max-offset N] [--label-strings]
+  python3 tools/name_literals.py --hardware [--dry-run]
+  python3 tools/name_literals.py --ram [--dry-run]   (exact RAM names of const.inc)
+  python3 tools/name_literals.py --placeholders      (UnkRam_<ADDR> for the rest)
+
+--placeholders gives every RAM literal still raw an `UnkRam_<ADDR>` name in
+the marked "unidentified" section of const.inc (regenerated each time), then
+runs --ram.  --ram prefers a real name over an UnkRam_ one at the same
+address and rewrites UnkRam_ uses to it, so approving a name is: add its
+.equ, rerun --placeholders (drops the placeholder), done."""
+
+import argparse
+import bisect
+import glob
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from gxda import paths  # noqa: E402
+
+ELF = os.path.join(paths.ROOT, 'tmp', 'rebuilt.elf')
+CODE_END = 0x080F2710           # end of the Thumb/ARM code region (sound tables follow)
+GENERATED = re.compile(r'^(F|L|D)_[0-9A-F]{8,9}$')
+LITERAL = re.compile(r'(=\s*)(0x0[89][0-9A-Fa-f]{6})\b')
+WORD_LINE = re.compile(r'^(\s*\.word\s+)(.*)$')
+RAW = re.compile(r'^0x0[89][0-9A-Fa-f]{6}$')
+
+
+def symbols() -> tuple[list, list]:
+    out = subprocess.run(['arm-none-eabi-nm', '-n', ELF], capture_output=True, text=True, check=True).stdout
+    best = {}
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) != 3 or parts[1] not in 'tTdDbB':
+            continue
+        addr, name = int(parts[0], 16), parts[2]
+        if name.startswith(('.L', '$', 'zz_')) or not 0x08000000 <= addr < 0x0A000000:
+            continue
+        rank = 1 if GENERATED.match(name) else 0
+        if addr not in best or rank < best[addr][0]:
+            best[addr] = (rank, name)
+    addrs = sorted(best)
+    return addrs, [best[a][1] for a in addrs]
+
+
+TEXT_GLOB = os.path.join(paths.ASM_DIR, 'data', 'text', '*.S')
+STRING_LINE = re.compile(r'^\s+\.(?:asciz|sjis)\s+"(.*)"')
+
+
+def _string_lines() -> dict:
+    """{address: (path, line index)} of every string line in the text
+    sources, from a build with a temporary label on each."""
+    saved = {p: open(p).read() for p in glob.glob(TEXT_GLOB)}
+    try:
+        for k, (p, text) in enumerate(saved.items()):
+            out = []
+            for i, line in enumerate(text.split('\n')):
+                if STRING_LINE.match(line):
+                    out.append(f'zz_str_{k}_{i}:')
+                out.append(line)
+            with open(p, 'w') as f:
+                f.write('\n'.join(out))
+        subprocess.run(['make', 'reassemble'], cwd=paths.ROOT, capture_output=True, check=True)
+        nm = subprocess.run(['arm-none-eabi-nm', ELF], capture_output=True, text=True, check=True).stdout
+    finally:
+        for p, text in saved.items():
+            with open(p, 'w') as f:
+                f.write(text)
+    keys = list(saved)
+    found = {}
+    for line in nm.splitlines():
+        a, _, n = line.split()
+        if n.startswith('zz_str_'):
+            k, i = n[7:].split('_')
+            found[int(a, 16)] = (keys[int(k)], int(i))
+    return found
+
+
+def label_strings(targets: set) -> int:
+    """Add str_<slug> labels at the targeted strings; returns how many."""
+    from gxda import slug
+    lines = _string_lines()
+    want = {}
+    for t in targets:
+        if t in lines:
+            want.setdefault(lines[t][0], set()).add(lines[t][1])
+    taken = set()
+    for p in glob.glob(os.path.join(paths.ASM_DIR, '**', '*.S'), recursive=True):
+        taken |= set(re.findall(r'^(\w+):', open(p).read(), re.M))
+    n = 0
+    for p, idx in want.items():
+        L = open(p).read().split('\n')
+        for i in sorted(idx, reverse=True):
+            if re.match(r'^\w+:', L[i - 1]):
+                continue
+            base = 'str_' + slug.unique_slugs([STRING_LINE.match(L[i])[1]], strip_escapes=True)[0][:40].rstrip('_')
+            lab, k = base, 2
+            while lab in taken:
+                lab, k = f'{base}_{k}', k + 1
+            taken.add(lab)
+            L.insert(i, lab + ':')
+            n += 1
+        with open(p, 'w') as f:
+            f.write('\n'.join(L))
+    return n
+
+
+STRING_LABEL = re.compile(r'^(str_|card_name_|card_desc_|help_text_|text_\d|roster_|blank_string|quote_|rank_title_)')
+_ROM = None
+
+
+def _outside(name: str, addr: int, off: int) -> bool:
+    """True when the target lies past the end of the labelled object:
+    beyond a string's terminator, or 32+ bytes into a single palette."""
+    global _ROM
+    if STRING_LABEL.match(name) and not name.endswith(('_offsets', '_table', '_ptrs', '_index', '_tables')):
+        if _ROM is None:
+            _ROM = open(paths.ROM_PATH, 'rb').read()
+        a = addr - paths.ROM_BASE
+        return off > _ROM.index(b'\0', a) - a
+    return bool(re.search(r'_pal(_\w+)?$', name)) and off >= 32
+
+
+def resolve(v: int, addrs: list, names: list, max_off: int) -> str | None:
+    thumb = v & 1 and v < CODE_END
+    t = v - 1 if thumb else v
+    i = bisect.bisect_right(addrs, t) - 1
+    if i < 0:
+        return None
+    off = t - addrs[i]
+    if off > max_off or (off and _outside(names[i], addrs[i], off)):
+        # just before the next label (a table indexed from 1, alignment)
+        if i + 1 < len(addrs) and 0 < addrs[i + 1] - t <= 16 and not thumb:
+            return f'{names[i + 1]} - 0x{addrs[i + 1] - t:X}'
+        return None
+    total = off + (1 if thumb else 0)
+    return names[i] if total == 0 else (f'{names[i]}+1' if off == 0 else f'{names[i]} + 0x{total:X}')
+
+
+GBA_INC = os.path.join(paths.ASM_DIR, 'gba.inc')
+HW_LITERAL = re.compile(r'(=\s*)(0x0[4-7][0-9A-Fa-f]{6})\b')
+BASES = [('OAM', 0x07000000, 0x400), ('OBJ_VRAM', 0x06010000, 0x8000), ('VRAM', 0x06000000, 0x10000),
+         ('OBJ_PLTT', 0x05000200, 0x200), ('PLTT', 0x05000000, 0x200)]
+
+
+def hardware_name(v: int, regs: dict) -> str | None:
+    if 0x04000000 <= v < 0x04000400:
+        if v in regs:
+            return regs[v]
+        below = max((a for a in regs if a < v), default=None)
+        return f'{regs[below]} + {v - below}' if below is not None and v - below < 4 else None
+    for name, base, size in BASES:
+        if base <= v < base + size:
+            return name if v == base else f'{name} + 0x{v - base:X}'
+    return None
+
+
+def hardware(dry_run: bool) -> int:
+    regs = {int(v, 16): n for n, v in re.findall(r'^\.equ\s+(REG_\w+),\s*(0x[0-9A-Fa-f]+)', open(GBA_INC).read(), re.M)}
+    done, left = 0, {}
+
+    def sub(m):
+        nonlocal done
+        r = hardware_name(int(m[2], 16), regs)
+        if r is None:
+            left[m[2]] = left.get(m[2], 0) + 1
+            return m[0]
+        done += 1
+        return m[1] + r
+    for path in files():
+        if os.path.exists(path):
+            text = open(path).read()
+            new = HW_LITERAL.sub(sub, text)
+            if new != text and not dry_run:
+                with open(path, 'w') as f:
+                    f.write(new)
+    print(f'{done} hardware literals named; {sum(left.values())} left raw ({len(left)} values)')
+    for v, n in sorted(left.items(), key=lambda kv: -kv[1])[:20]:
+        print(f'  {v}: {n}')
+    return 0
+
+
+RAM_LITERAL = re.compile(r'(=\s*)(0x0[23][0-9A-Fa-f]{6})\b')
+
+
+def _word_items(line: str, fn) -> str:
+    """Apply fn to each item of a `.word` line (comment kept)."""
+    m = WORD_LINE.match(line)
+    if not m or line.lstrip().startswith('@'):
+        return line
+    body, _, comment = m[2].partition('@')
+    items = [fn(x.strip()) for x in body.split(',')]
+    return m[1] + ', '.join(items) + (('   @' + comment) if comment else '')
+
+
+def ram(dry_run: bool) -> int:
+    """Literals equal to a RAM name of const.inc -> that name; inside a
+    block with a known size (`.equ <NAME>_SIZE`) -> `Block + 0xNN`."""
+    text = open(os.path.join(paths.ASM_DIR, 'const.inc')).read() + open(GBA_INC).read()
+    names, blocks = {}, []
+    for n, v in re.findall(r'^\.equ\s+(\w+),\s*(0x0[23][0-9A-Fa-f]{6})\b', text, re.M):
+        if int(v, 16) not in names or names[int(v, 16)].startswith('UnkRam_'):
+            names[int(v, 16)] = n
+    sizes = dict(re.findall(r'^\.equ\s+(\w+)_SIZE,\s*(0x[0-9A-Fa-f]+)', text, re.M))
+    for v, n in names.items():     # blocks with a known size: <Name> + <NAME>_SIZE
+        key = re.sub(r'(?<!^)(?=[A-Z])', '_', n).upper()
+        if key in sizes:
+            blocks.append((v, v + int(sizes[key], 16), n))
+    done = 0
+
+    def sub(m):
+        nonlocal done
+        v = int(m[2], 16)
+        n = names.get(v) if _is_ram(v) else None
+        if n is None and _is_ram(v):
+            n = next((f'{b} + 0x{v - lo:X}' for lo, hi, b in blocks if lo < v < hi), None)
+        if n is None:
+            return m[0]
+        done += 1
+        return m[1] + n
+    def sub_word(x: str) -> str:
+        m = re.match(r'^0x0[23][0-9A-Fa-f]{6}$', x)
+        return sub(re.match(r'()(.*)', x)).lstrip() if m else x
+
+    stale = {f'UnkRam_{v:08X}': n for v, n in names.items() if not n.startswith('UnkRam_')}
+    for path in files():
+        if os.path.exists(path):
+            text = open(path).read()
+            new = RAM_LITERAL.sub(sub, text)
+            new = '\n'.join(_word_items(line, lambda x: sub_word(x)) for line in new.split('\n'))
+            new = re.sub(r'\bUnkRam_[0-9A-F]{8}\b', lambda m: stale.get(m[0], m[0]), new)
+            if new != text and not dry_run:
+                with open(path, 'w') as f:
+                    f.write(new)
+    print(f'{done} RAM literals named')
+    return 0
+
+
+def _is_ram(v: int) -> bool:
+    return 0x02000000 <= v < 0x02040000 or 0x03000000 <= v < 0x03008000
+
+
+UNK_START = '@ ---- unidentified RAM (tools/name_literals.py --placeholders; replace with real names after review) ----'
+UNK_END = '@ ---- end of unidentified RAM ----'
+
+
+def placeholders(dry_run: bool) -> int:
+    path = os.path.join(paths.ASM_DIR, 'const.inc')
+    text = open(path).read()
+    if UNK_START in text:
+        text = text[:text.index(UNK_START)] + text[text.index(UNK_END) + len(UNK_END) + 1:]
+    known = {int(v, 16) for v in re.findall(r'^\.equ\s+\w+,\s*(0x0[23][0-9A-Fa-f]{6})\b', text + open(GBA_INC).read(), re.M)}
+    used = set()
+    for p in files():
+        if os.path.exists(p):
+            t = open(p).read()
+            used |= {int(v, 16) for v in RAM_LITERAL.findall(t) for v in [v[1]]}
+            for line in t.split('\n'):
+                m = WORD_LINE.match(line)
+                if m:
+                    used |= {int(x.strip(), 16) for x in m[2].partition('@')[0].split(',')
+                             if re.match(r'^0x0[23][0-9A-Fa-f]{6}$', x.strip())}
+            used |= {int(v, 16) for v in re.findall(r'\bUnkRam_([0-9A-F]{8})\b', t)}
+    new = sorted(v for v in used - known if _is_ram(v))
+    for p in files():      # earlier placeholders for values that are not RAM addresses -> numbers again
+        if os.path.exists(p):
+            t = open(p).read()
+            u = re.sub(r'\bUnkRam_([0-9A-F]{8})\b', lambda m: m[0] if _is_ram(int(m[1], 16)) else f'0x{m[1]}', t)
+            if u != t and not dry_run:
+                with open(p, 'w') as f:
+                    f.write(u)
+    block = [UNK_START] + [f'.equ UnkRam_{v:08X}, 0x{v:08X}' for v in new] + [UNK_END]
+    if not dry_run:
+        with open(path, 'w') as f:
+            f.write(text.rstrip('\n') + '\n\n' + '\n'.join(block) + '\n')
+    print(f'{len(new)} UnkRam_ placeholders')
+    return ram(dry_run)
+
+
+def files() -> list:
+    return (sorted(glob.glob(os.path.join(paths.ASM_DIR, 'func', '*.S'))) + [os.path.join(paths.ASM_DIR, 'main.S')]
+            + sorted(glob.glob(os.path.join(paths.ASM_DIR, 'data', '**', '*.S'), recursive=True))
+            + [os.path.join(paths.ASM_DIR, 'boot', 'header.S')])
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--max-offset', type=lambda s: int(s, 0), default=0x10000)
+    ap.add_argument('--label-strings', action='store_true')
+    ap.add_argument('--hardware', action='store_true')
+    ap.add_argument('--ram', action='store_true')
+    ap.add_argument('--placeholders', action='store_true')
+    args = ap.parse_args()
+    if args.hardware:
+        return hardware(args.dry_run)
+    if args.ram:
+        return ram(args.dry_run)
+    if args.placeholders:
+        return placeholders(args.dry_run)
+    addrs, names = symbols()
+    if args.label_strings:
+        targets = set()
+        for path in files():
+            if os.path.exists(path):
+                text = open(path).read()
+                targets |= {int(m[2], 16) for m in LITERAL.finditer(text)}
+                for line in text.split('\n'):
+                    m = WORD_LINE.match(line)
+                    if m:
+                        targets |= {int(x.strip(), 16) for x in m[2].partition('@')[0].split(',')
+                                    if RAW.match(x.strip())}
+        targets -= set(addrs)
+        print(f'labelled {label_strings(targets)} strings')
+        subprocess.run(['make', 'reassemble'], cwd=paths.ROOT, capture_output=True, check=True)
+        addrs, names = symbols()
+    done, left = 0, {}
+
+    def sub(v_text: str) -> str:
+        nonlocal done
+        r = resolve(int(v_text, 16), addrs, names, args.max_offset)
+        if r is None:
+            left[v_text] = left.get(v_text, 0) + 1
+            return v_text
+        done += 1
+        return r
+
+    for path in files():
+        if not os.path.exists(path):
+            continue
+        text = open(path).read()
+        new = LITERAL.sub(lambda m: m[1] + sub(m[2]), text)
+        lines = []
+        for line in new.split('\n'):
+            m = WORD_LINE.match(line)
+            if m and not line.lstrip().startswith('@'):
+                body, _, comment = m[2].partition('@')
+                items = [x.strip() for x in body.split(',')]
+                if any(RAW.match(x) for x in items):
+                    items = [sub(x) if RAW.match(x) else x for x in items]
+                    line = m[1] + ', '.join(items) + (('   @' + comment) if comment else '')
+            lines.append(line)
+        new = '\n'.join(lines)
+        if new != text and not args.dry_run:
+            with open(path, 'w') as f:
+                f.write(new)
+    print(f'{done} literals named; {sum(left.values())} left raw ({len(left)} values)')
+    for v, n in sorted(left.items(), key=lambda kv: -kv[1])[:30]:
+        print(f'  {v}: {n}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

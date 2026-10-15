@@ -8,7 +8,7 @@
     add	r4, r0, #0
     lsl	r1, r1, #16
     lsr	r5, r1, #16
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r0, #128
     ldrb	r1, [r2, #15]
     and	r0, r1

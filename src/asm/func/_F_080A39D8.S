@@ -8,8 +8,8 @@
     ldrh	r0, [r0, #2]
     add	r6, r0, r1
     movs	r5, #0
-    ldr	r7, =0x0203B610
-    ldr	r0, =0x03001820
+    ldr	r7, =UnkRam_0203B610
+    ldr	r0, =RoomState
     movs	r1, #170
     lsl	r1, r1, #1
     add	r4, r0, r1
@@ -18,7 +18,7 @@
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip
-    ldr	r1, =0x0946CE12
+    ldr	r1, =str_gained_2_6_d_7_7
     str	r5, [sp, #0]
     add	r0, r7, #0
     add	r2, r6, #0

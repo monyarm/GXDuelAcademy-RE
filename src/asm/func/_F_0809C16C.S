@@ -18,7 +18,7 @@
     ldrh	r0, [r0, #2]
     str	r0, [sp, #0]
     movs	r6, #0
-    ldr	r2, =0x03001820
+    ldr	r2, =RoomState
     movs	r5, #170
     lsl	r5, r5, #1
     add	r1, r2, r5
@@ -29,9 +29,9 @@
     bne	.L_skip
     movs	r6, #1
     movs	r4, #0
-    ldr	r0, =0x03002EF0
+    ldr	r0, =UnkRam_03002EF0
     mov	ip, r0
-    ldr	r1, =0x097D6F8C
+    ldr	r1, =table_17D6F8C
     lsl	r0, r3, #1
     add	r0, r0, r1
     mov	r8, r0
@@ -111,7 +111,7 @@
     movs	r0, #1
     b	.L_skip_5
 .L_skip_4:
-    ldr	r0, =0x03001820
+    ldr	r0, =RoomState
     movs	r2, #170
     lsl	r2, r2, #1
     add	r1, r0, r2
@@ -121,7 +121,7 @@
     strb	r0, [r1, #0]
 .L_skip:
     movs	r4, #0
-    ldr	r5, =0x03002EF0
+    ldr	r5, =UnkRam_03002EF0
 .L_loop_2:
     movs	r0, #172
     mul	r0, r4

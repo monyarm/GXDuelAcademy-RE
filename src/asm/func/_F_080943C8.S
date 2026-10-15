@@ -7,12 +7,12 @@
     push	{r5, r6, r7}
     sub	sp, #16
     str	r0, [sp, #0]
-    ldr	r0, =0x06012800
+    ldr	r0, =OBJ_VRAM + 0x2800
     str	r0, [sp, #4]
     movs	r0, #96
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r4, =0x02006190
+    ldr	r4, =TextState
     movs	r1, #2
     ldrb	r3, [r4, #8]
     orr	r1, r3
@@ -139,7 +139,7 @@
     ble	.L_loop_3
     ldr	r0, [sp, #0]
     bl	F_080DE72C
-    ldr	r2, =0x02028160
+    ldr	r2, =DuelFieldState
     add	r0, #2
     strh	r0, [r2, #10]
     ldrh	r1, [r2, #10]

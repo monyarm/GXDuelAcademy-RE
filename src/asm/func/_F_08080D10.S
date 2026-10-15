@@ -179,7 +179,7 @@
     lsl	r3, r3, #1
     lsl	r0, r5, #24
     lsr	r1, r0, #24
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_13
@@ -264,7 +264,7 @@
     bgt	.L_skip_16
     b	.L_loop_4
 .L_skip_16:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r1, r0, #0
     add	r1, #40
     add	r0, #41
@@ -280,7 +280,7 @@
     movs	r3, #128
     lsl	r3, r3, #1
     movs	r2, #1
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_20
@@ -483,7 +483,7 @@
     lsl	r0, r1, #16
     lsr	r6, r0, #16
     lsr	r4, r1, #16
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_34
@@ -562,7 +562,7 @@
     bge	.L_skip_27
     b	.L_skip_26
 .L_skip_27:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r1, r0, #0
     add	r1, #40
     add	r0, #41
@@ -577,7 +577,7 @@
     lsr	r6, r0, #16
     lsr	r4, r1, #16
     movs	r2, #1
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_41
@@ -808,7 +808,7 @@
     lsl	r0, r5, #1
     add	r0, r0, r3
     add	r0, r0, r2
-    ldr	r1, =0x02022290
+    ldr	r1, =UnkRam_02022290
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     mov	r7, r9
@@ -839,7 +839,7 @@
     beq	.L_skip_57
     add	r3, #64
 .L_skip_57:
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_56
@@ -896,7 +896,7 @@
     cmp	r3, r0
     blt	.L_loop_5
 .L_skip_54:
-    ldr	r0, =0x02028160
+    ldr	r0, =DuelFieldState
     add	r1, r0, #0
     add	r1, #40
     add	r0, #41
@@ -911,7 +911,7 @@
     lsr	r6, r0, #16
     lsr	r4, r1, #16
     movs	r2, #1
-    ldr	r0, =0x02028240
+    ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_61

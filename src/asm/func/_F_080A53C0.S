@@ -7,7 +7,7 @@
     add	r6, r0, #0
     movs	r0, #158
     mov	r9, r0
-    ldr	r2, =0x02006190
+    ldr	r2, =TextState
     movs	r1, #2
     ldrb	r3, [r2, #8]
     orr	r1, r3
@@ -56,7 +56,7 @@
 .L_skip_2:
     mov	r1, r9
     lsl	r0, r1, #5
-    ldr	r5, =0x06010000
+    ldr	r5, =OBJ_VRAM
     add	r0, r0, r5
     movs	r1, #0
     bl	F_080E0EA4
@@ -92,7 +92,7 @@
     movs	r0, #2
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r4, =0x093F6E14
+    ldr	r4, =text_2
     movs	r0, #1
     movs	r1, #1
     mov	r2, r8

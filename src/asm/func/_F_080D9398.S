@@ -24,28 +24,28 @@
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    ldr	r0, =0x0946D866
+    ldr	r0, =str_select_a_pack
     add	r1, r0, #0
     add	r1, #16
     bl	CardShopDialogueOptions
     b	.L_case_3
     .ltorg
 .L_case_2:
-    ldr	r0, =0x0946C59A
+    ldr	r0, =str_yes
     add	r1, r0, #4
     bl	CardShopDialogueOptions
     b	.L_case_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r0, =0x0946D92E
+    ldr	r0, =str_yes_i_do
     add	r1, r0, #0
     add	r1, #12
     bl	CardShopDialogueOptions
     b	.L_case_3
     .ltorg
 .L_case_5:
-    ldr	r0, =0x0946D876
+    ldr	r0, =str_use_password_machine
     add	r1, r0, #0
     add	r1, #210
     bl	CardShopDialogueOptions

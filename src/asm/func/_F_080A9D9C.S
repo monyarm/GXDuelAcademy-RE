@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #12
-    ldr	r4, =0x0202B0C0
+    ldr	r4, =ScreenWork
     ldrh	r0, [r4, #0]
     lsl	r1, r0, #21
     lsr	r1, r1, #28
@@ -19,7 +19,7 @@
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     str	r0, [sp, #0]
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -47,41 +47,41 @@
     .word .L_case_6
     .word .L_case
 .L_case_2:
-    ldr	r1, =0x094539F4
+    ldr	r1, =keyboard_jp_1
     mov	r8, r1
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r2, =0x09453A70
+    ldr	r2, =keyboard_jp_2
     mov	r8, r2
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r0, =0x09453AEC
+    ldr	r0, =keyboard_jp_3
     b	.L_skip_2
     .ltorg
 .L_case_5:
-    ldr	r1, =0x09453B68
+    ldr	r1, =keyboard_jp_4
     mov	r8, r1
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
-    ldr	r2, =0x09453BE4
+    ldr	r2, =keyboard_jp_5
     mov	r8, r2
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
-    ldr	r0, =0x09453978
+    ldr	r0, =keyboard_jp_0
 .L_skip_2:
     mov	r8, r0
 .L_skip:
     movs	r1, #2
     mov	sl, r1
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #21
     lsr	r0, r1, #28
@@ -303,10 +303,10 @@
     cmp	r5, #0
     bne	.L_loop_4
 .L_skip_6:
-    ldr	r0, =0x060083A0
+    ldr	r0, =VRAM + 0x83A0
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r2, =0x0600110E
+    ldr	r2, =VRAM + 0x110E
     mov	r8, r2
     movs	r0, #29
     movs	r1, #0

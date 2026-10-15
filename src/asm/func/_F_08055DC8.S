@@ -39,7 +39,7 @@
     ldrb	r2, [r6, #8]
     and	r0, r2
     strb	r0, [r6, #8]
-    ldr	r0, =0x09467C66
+    ldr	r0, =str_select_monster_to_offer_as_a_tribute
     bl	AskQuestion
     mov	r3, r8
     ldr	r2, [r3, #0]
@@ -229,7 +229,7 @@
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31
-    ldr	r3, =0x02019F00
+    ldr	r3, =DuelState
     ldr	r1, [r3, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

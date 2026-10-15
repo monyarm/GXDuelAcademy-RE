@@ -47,7 +47,7 @@
     add	r6, r6, r4
     cmp	r6, r0
     bne	.L_skip_4
-    ldr	r1, =0x02028160
+    ldr	r1, =DuelFieldState
     sub	r0, r4, #2
     ldrb	r1, [r1, #25]
     sub	r0, r1, r0

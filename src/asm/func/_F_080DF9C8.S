@@ -12,7 +12,7 @@
     lsl	r3, r3, #16
     lsr	r1, r3, #24
     ldr	r2, =font_desc_height
-    ldr	r0, =0x02006190
+    ldr	r0, =TextState
     mov	r9, r0
     ldrb	r4, [r0, #8]
     lsl	r0, r4, #30

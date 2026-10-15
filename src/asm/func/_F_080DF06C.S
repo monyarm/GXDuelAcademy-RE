@@ -2,7 +2,7 @@
 .thumb
     push	{lr}
     bl	F_080DEE70
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #128
     ldrb	r2, [r1, #15]
     orr	r0, r2

@@ -26,7 +26,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -53,7 +53,7 @@
     mov	r1, sp
     movs	r2, #18
     bl	F_08026F30
-    ldr	r1, =0x02020630
+    ldr	r1, =UnkRam_02020630
     ldr	r0, =0x00000351
     add	r1, r1, r0
     add	r0, r5, #0

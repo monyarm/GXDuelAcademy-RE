@@ -5,19 +5,19 @@
     add	r4, r1, #0
     cmp	r2, #0
     beq	.L_skip
-    ldr	r0, =0x02019F10
+    ldr	r0, =DuelState + 0x10
     add	r1, r2, #0
     movs	r2, #4
     bl	LoadDataInWordChuncks
 .L_skip:
     cmp	r4, #0
     beq	.L_skip_2
-    ldr	r0, =0x02019F14
+    ldr	r0, =DuelState + 0x14
     add	r1, r4, #0
     movs	r2, #4
     bl	LoadDataInWordChuncks
 .L_skip_2:
-    ldr	r0, =0x02019F00
+    ldr	r0, =DuelState
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
     lsr	r0, r0, #25

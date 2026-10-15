@@ -9,7 +9,7 @@
     ldr	r0, =PlayerDuelData
     mov	sl, r0
     movs	r1, #255
-    ldr	r0, =0x0201A550
+    ldr	r0, =UnkRam_0201A550
     movs	r2, #1
     mov	r9, r2
 .L_loop:
@@ -24,7 +24,7 @@
     bge	.L_loop
     movs	r3, #0
     mov	r9, r3
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     str	r0, [sp, #4]
 .L_loop_3:
     movs	r1, #0
@@ -117,7 +117,7 @@
     cmp	r1, #0
     beq	.L_skip_4
     lsl	r0, r7, #2
-    ldr	r2, =0x0201A558
+    ldr	r2, =UnkRam_0201A558
     add	r1, r0, r2
     ldrh	r3, [r1, #2]
     cmp	r3, r5
@@ -128,7 +128,7 @@
     .ltorg
 .L_skip_4:
     lsl	r0, r7, #2
-    ldr	r2, =0x0201A550
+    ldr	r2, =UnkRam_0201A550
     add	r1, r0, r2
     ldrh	r3, [r1, #2]
     cmp	r3, r6

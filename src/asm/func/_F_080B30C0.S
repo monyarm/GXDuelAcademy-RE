@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     add	r4, r0, #0
     add	r5, r1, #0
-    ldr	r0, =0x0200BBB0
+    ldr	r0, =CardListData
     ldr	r1, =0x0000E189
     add	r0, r0, r1
     movs	r1, #120
@@ -19,7 +19,7 @@
     movs	r1, #6
     bl	F_080F24A4
     add	r4, r0, #0
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -38,7 +38,7 @@
     bgt	.L_skip_2
     cmp	r1, #0
     beq	.L_skip_2
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x00001810
     add	r0, r0, r1
     ldr	r3, [r0, #0]
@@ -50,7 +50,7 @@
     movs	r0, #58
     mul	r0, r4
     lsl	r0, r0, #5
-    ldr	r2, =0x0600D3C0
+    ldr	r2, =VRAM + 0xD3C0
     add	r0, r0, r2
     movs	r1, #0
     bl	F_080E0A84

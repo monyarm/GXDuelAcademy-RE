@@ -5,8 +5,8 @@
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r5, =0x0200B2A0
-    ldr	r1, =0x04000050
+    ldr	r5, =CardListScreen + 0x1000
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003F41
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -55,7 +55,7 @@
     b	.L_return
 .L_case_2:
     movs	r2, #0
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     mov	r9, r0
     movs	r4, #2
 .L_loop_2:
@@ -74,7 +74,7 @@
     b	.L_skip
     .ltorg
 .L_case:
-    ldr	r0, =0x0200A2A0
+    ldr	r0, =CardListScreen
     ldr	r1, =0x0000180C
     add	r0, r0, r1
     movs	r1, #30
@@ -82,7 +82,7 @@
     and	r1, r0
     movs	r2, #29
     mov	sl, r2
-    ldr	r6, =0x0200BBB0
+    ldr	r6, =CardListData
     cmp	r1, #2
     bne	.L_skip_2
     ldr	r3, =0x0000E188
@@ -113,7 +113,7 @@
     bl	F_080AA4F4
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r2, [r4, #0]
     lsl	r0, r2, #13
     lsr	r0, r0, #28
@@ -148,7 +148,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r1, =0x0200A2A0
+    ldr	r1, =CardListScreen
     ldr	r3, [r4, #0]
     lsl	r2, r3, #13
     lsr	r0, r2, #28
@@ -196,7 +196,7 @@
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r4, r0, #0
-    ldr	r1, =0x0200BBB0
+    ldr	r1, =CardListData
     ldr	r6, =0x0000E188
     add	r0, r1, r6
     ldr	r0, [r0, #0]
@@ -315,7 +315,7 @@
     movs	r0, #29
 .L_skip_20:
     movs	r2, #0
-    ldr	r1, =0x03000040
+    ldr	r1, =SysState
     mov	r9, r1
     movs	r3, #2
     mov	r8, r3

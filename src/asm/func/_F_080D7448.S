@@ -8,7 +8,7 @@
     sub	sp, #8
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r2, =0x097F2844
+    ldr	r2, =shop_pack_dorothy_s_gift_dir + 0x28
     lsl	r1, r0, #4
     add	r1, r1, r2
     ldrh	r2, [r1, #4]
@@ -22,7 +22,7 @@
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsr	r4, r1, #1
-    ldr	r1, =0x0203B540
+    ldr	r1, =ShopState
     lsl	r0, r0, #1
     add	r1, #6
     add	r0, r0, r1

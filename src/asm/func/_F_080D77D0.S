@@ -5,7 +5,7 @@
     lsr	r0, r0, #16
     bl	F_080BDC30
     add	r5, r0, #0
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     movs	r4, #3
@@ -13,7 +13,7 @@
     bne	.L_skip
     movs	r4, #2
 .L_skip:
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -31,10 +31,10 @@
     movs	r2, #7
     add	r3, r5, #0
     bl	F_080E03B8
-    ldr	r0, =0x06009780
+    ldr	r0, =VRAM + 0x9780
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r3, =0x06001A10
+    ldr	r3, =VRAM + 0x1A10
     movs	r0, #188
     movs	r1, #0
 .L_loop_2:

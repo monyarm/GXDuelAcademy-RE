@@ -20,11 +20,11 @@
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r0, =scene_card_info_trap_card_frame
+    ldr	r0, =scene_card_info_spell_trap_card_frame
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r0, =scene_card_info_ritual_card_frame
+    ldr	r0, =scene_card_info_monster_card_frame
 .L_return:
     bx	lr
     .ltorg

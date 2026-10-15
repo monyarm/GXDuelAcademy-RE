@@ -120,7 +120,7 @@
     blt	.L_loop
     b	.L_skip_4
 .L_skip:
-    ldr	r0, =0x0946A54A
+    ldr	r0, =str_select_level_4_or_below_monster_to_set
     bl	AskQuestion
     b	.L_skip_9
     .hword 0x0000   @ pad to 4-byte boundary before the pool

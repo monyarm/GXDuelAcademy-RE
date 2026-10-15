@@ -1,10 +1,10 @@
 .file "_F_080D941C.S"
 .thumb
     push	{r4, r5, r6, lr}
-    ldr	r0, =0x04000006
+    ldr	r0, =REG_VCOUNT
     ldrh	r0, [r0, #0]
     add	r2, r0, #0
-    ldr	r0, =0x0203B540
+    ldr	r0, =ShopState
     add	r1, r0, #0
     add	r1, #115
     ldrb	r1, [r1, #0]
@@ -28,11 +28,11 @@
     add	r1, r6, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003F4C
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    ldr	r2, =0x0400001E
+    ldr	r2, =REG_BG3VOFS
     add	r0, r5, #0
     ldrb	r4, [r4, #0]
     and	r0, r4
@@ -46,7 +46,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r6, =0x00003F44
     add	r0, r6, #0
     strh	r0, [r1, #0]
@@ -71,7 +71,7 @@
     orr	r1, r2
     strh	r1, [r0, #0]
 .L_skip_3:
-    ldr	r1, =0x0400001E
+    ldr	r1, =REG_BG3VOFS
     movs	r0, #0
     strh	r0, [r1, #0]
 .L_return:

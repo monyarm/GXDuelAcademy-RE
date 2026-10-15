@@ -1,14 +1,14 @@
 .file "_F_080A4D14.S"
 .thumb
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #238
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldr	r7, [r0, #0]
     add	r2, r7, #0
     add	r2, #88
-    ldr	r1, =0x02006190
+    ldr	r1, =TextState
     ldr	r0, [r1, #0]
     ldr	r3, =0x0000FDFE
     add	r4, r0, r3
@@ -117,10 +117,10 @@
     movs	r1, #0
     bl	F_080E03B8
 .L_skip_5:
-    ldr	r0, =0x06000020
+    ldr	r0, =VRAM + 0x20
     movs	r1, #0
     bl	F_080E0A84
-    ldr	r0, =0x02006190
+    ldr	r0, =TextState
     ldrh	r0, [r0, #14]
     lsl	r0, r0, #22
     lsr	r0, r0, #22

@@ -20,7 +20,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r1, =0x00000816
     add	r0, r0, r1
     strh	r2, [r0, #0]
@@ -28,7 +28,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    ldr	r4, =0x09468A3A
+    ldr	r4, =str_will_you_place_5_s_7_on_top_of_your_deck
     ldr	r0, =0x000012A1
     bl	F_080DD72C
     lsl	r0, r0, #16

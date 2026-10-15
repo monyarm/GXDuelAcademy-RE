@@ -10,177 +10,336 @@ str_select_2nd_monster_to_offer_as_a_tribute:
     .asciz "Select 2nd monster to offer as a Tribute."
 str_select_monster_to_offer_as_a_tribute:
     .asciz "Select monster to offer as a Tribute."
+str_will_you_surrender:
     .asciz "Will you surrender?"
+str_the_effect_of_5_s_7_has_activated_will_y:
     .asciz "The effect of @5%s@7 has activated.  Will you chain?"
+str_5_s_7_has_activated_will_you_chain:
     .asciz "@5%s@7 has activated.  Will you chain?"
+str_target_is_incorrect:
     .asciz "Target is incorrect."
+str_select_up_to_6_d_7_cards_in_the_list_to_2:
     .asciz "Select up to @6%d@7 cards in the list to add to your hand from the Graveyard."
+str_select_6_d_7_cards_in_the_list_to_add_to:
     .asciz "Select @6%d@7 cards in the list to add to your hand from the Graveyard."
+str_select_spell_card_to_discard_from_your_h:
     .asciz "Select Spell Card to discard from your hand."
+str_will_you_special_summon_5_s_7_to_the_fie:
     .asciz "Will you Special Summon @5%s@7 to the field?"
+str_your_opponent_has_special_summoned_5_s_7:
     .asciz "Your opponent has Special Summoned @5%s@7.  Will you Special Summon a monster from the Graveyard?"
+str_select_2_spell_cards_in_your_hand_to_dis:
     .asciz "Select 2 Spell Cards in your hand to discard to the Graveyard."
+str_select_5_s_7_monster_in_your_hand_to_dis:
     .asciz "Select @5%s@7 monster in your hand to discard to the Graveyard."
+str_select_5_s_7_monster_with_6_d_7_or_fewer:
     .asciz "Select @5%s@7 monster with @6%d@7-or-fewer ATK to offer."
+str_select_5_s_7_monster_with_6_d_7_or_great:
     .asciz "Select @5%s@7 monster with @6%d@7-or-greater ATK to offer."
+str_select_5_s_7_to_offer:
     .asciz "Select @5%s@7 to offer."
+str_select_spell_card_in_your_deck_to_discar:
     .asciz "Select Spell Card in your Deck to discard to the Graveyard."
+str_there_are_no_cards_in_your_deck_that_you:
     .asciz "There are no cards in your Deck that you can add to your hand."
+str_there_is_no_card_you_can_special_summon:
     .asciz "There is no card you can Special Summon."
+str_5_s_7_has_been_sent_to_the_graveyard_wil_2:
     .asciz "@5%s@7 has been sent to the Graveyard.  Will you offer to put the card in your Deck?"
+str_5_s_7_has_been_sent_to_the_graveyard_wil:
     .asciz "@5%s@7 has been sent to the Graveyard.  Will you pay @6%d@7 LP to put the card in your Deck?"
+str_select_monster_in_the_list_to_special_su_3:
     .asciz "Select monster in the list to Special Summon."
+str_select_monster_in_the_list_to_special_su_2:
     .asciz "Select monster in the list to Special Summon from the Fusion Deck."
+str_select_monster_in_the_list_to_discard_to:
     .asciz "Select monster in the list to discard to the Graveyard from the Fusion Deck."
+str_will_you_add_5_s_7_to_your_hand_from_the:
     .asciz "Will you add @5%s@7 to your hand from the Deck?"
+str_will_you_pay_6_d_7_lp:
     .asciz "Will you pay @6%d@7 LP?"
+str_will_you_place_a_card_in_your_hand_at_th:
     .asciz "Will you place a card in your hand at the bottom of the Deck?"
+str_select_6_d_7_cards_in_your_hand_to_retur:
     .asciz "Select @6%d@7 cards in your hand to return to the Deck."
+str_select_6_d_7_cards_in_the_list_to_return:
     .asciz "Select @6%d@7 cards in the list to return to the Deck."
+str_select_card_in_the_list_and_remove_6_d_7:
     .asciz "Select card in the list and remove @6%d@7 Spell Counters."
+str_will_you_special_summon_5_s_7_monster_to:
     .asciz "Will you Special Summon @5%s@7 monster to the field?"
+str_will_you_special_summon_another_monster:
     .asciz "Will you Special Summon another monster?"
+str_select_5_s_7_monster_to_special_summon_f:
     .asciz "Select @5%s@7 monster to Special Summon from the hand."
+str_select_card_in_the_list_to_remove_from_t:
     .asciz "Select card in the list to remove from the Graveyard. "
+str_select_up_to_6_d_7_cards_in_the_list_to:
     .asciz "Select up to @6%d@7 cards in the list to remove from the Graveyard. "
+str_you_cannot_special_summon_5_s_7_because:
     .asciz "You cannot Special Summon @5%s@7 because there is no open space on your field.  You must select at least 1 space on your field."
+str_will_you_discard_a_monster_card_in_your:
     .asciz "Will you discard a Monster Card in your hand to the Graveyard?"
+str_select_monster_card_in_your_hand_to_disc:
     .asciz "Select Monster Card in your hand to discard."
+str_there_are_several_face_up_attack_positio:
     .asciz "There are several face-up Attack Position monsters with @6%d@7 ATK.  Select which monster to destroy."
+str_there_are_several_face_up_monsters_with_2:
     .asciz "There are several face-up monsters with @6%d@7 DEF on your opponent's field.  Select which monster to destroy."
+str_there_are_several_face_up_monsters_with:
     .asciz "There are several face-up monsters with @6%d@7 ATK.  Select which monster to destroy."
+str_select_5_s_7_as_a_target:
     .asciz "Select @5%s@7 as a target."
+str_select_5_cards_in_the_deck:
     .asciz "Select 5 cards in the Deck."
+str_will_you_special_summon_a_monster_to_the:
     .asciz "Will you Special Summon a monster to the Field?"
+str_select_1_5_s_7_in_the_list_to_add_to_you:
     .asciz "Select 1 @5%s@7 in the list to add to your hand."
+str_will_you_add_a_ritual_monster_card_from:
     .asciz "Will you add a Ritual Monster Card from your Deck to your hand?"
+str_will_you_add_a_ritual_spell_card_from_yo:
     .asciz "Will you add a Ritual Spell Card from your Deck to your hand?"
+str_select_card_in_the_list_to_add_to_your_h:
     .asciz "Select card in the list to add to your hand from your Deck."
+str_will_you_set_5_s_7_on_the_field:
     .asciz "Will you Set @5%s@7 on the Field?"
+str_select_5_s_7_monster_to_offer:
     .asciz "Select @5%s@7 monster to offer."
     .asciz "You were unable to draw a Normal Monster."
+str_select_monster_card_to_add_to_your_hand:
     .asciz "Select Monster Card to add to your hand."
+str_select_heads_or_tails:
     .asciz "Select heads or tails."
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+str_will_you_pay_6_d_7_lp_to_special_summon:
     .asciz "Will you pay @6%d@7 LP to Special Summon @5%s@7?"
+str_will_you_pay_6_d_7_lp_to_increase_the_at:
     .asciz "Will you pay @6%d@7 LP to increase the ATK of @5%s@7?"
+str_will_you_set_a_monster_on_the_field:
     .asciz "Will you Set a monster on the Field?"
+str_will_you_set_a_spell_or_trap_card_from_y:
     .asciz "Will you Set a Spell or Trap Card from your hand on the Field?"
+str_select_card_in_the_list_to_set_on_the_fi:
     .asciz "Select card in the list to Set on the Field."
+str_will_you_add_1_5_s_7_from_your_deck_to_y:
     .asciz "Will you add 1 @5%s@7 from your Deck to your hand?"
+str_you_did_not_select_a_correct_offering_to:
     .asciz "You did not select a correct offering to Special Summon @5%s@7.  Select at least 1 from the Field."
+str_select_monster_to_equip_5_s_7:
     .asciz "Select monster to equip @5%s@7."
+str_select_opponent_s_monster_to_switch_atk:
     .asciz "Select opponent's monster to switch ATK/DEF."
+str_select_monster_to_change_position:
     .asciz "Select monster to change position."
+str_will_you_add_5_s_7_card_from_your_gravey:
     .asciz "Will you add @5%s@7 card from your Graveyard to your hand?"
+str_will_you_place_5_s_7_on_top_of_your_deck:
     .asciz "Will you place @5%s@7 on top of your Deck?"
+str_select_1_monster_in_the_list_to_remove_f:
     .asciz "Select 1 monster in the list to remove from the Graveyard."
+str_select_monster_card_in_your_hand:
     .asciz "Select Monster Card in your hand."
+str_select_1_spell_trap_card_in_your_hand:
     .asciz "Select 1 Spell/Trap Card in your hand."
+str_select_another_spell_trap_card_in_your_h:
     .asciz "Select another Spell/Trap Card in your hand."
+str_select_monster_to_return_to_the_deck:
     .asciz "Select monster to return to the Deck."
+str_select_spell_card_to_return_to_the_deck:
     .asciz "Select Spell Card to return to the Deck."
+str_will_you_remove_a_monster_from_your_oppo:
     .asciz "Will you remove a monster from your opponent's Graveyard?"
+str_will_you_add_a_spell_card_from_your_deck:
     .asciz "Will you add a Spell Card from your Deck to your hand?"
+str_select_your_monster_to_offer:
     .asciz "Select your monster to offer."
+str_select_card_in_the_list_to_discard_from:
     .asciz "Select card in the list to discard from your opponent's hand to the Graveyard."
+str_select_card_in_the_list_to_return_from_y:
     .asciz "Select card in the list to return from your opponent's hand to the Deck."
+str_select_spell_card_in_the_list_to_add_to:
     .asciz "Select Spell Card in the list to add to your hand."
+str_select_opponent_s_face_up_monster_to_cha:
     .asciz "Select opponent's face-up monster to change position."
+str_will_you_change_the_position_of_your_opp:
     .asciz "Will you change the position of your opponent's face-up monster?"
+str_will_you_special_summon_a_fusion_materia:
     .asciz "Will you Special Summon a Fusion-Material Monster to the field?"
+str_select_removed_card_in_the_list_to_retur:
     .asciz "Select removed card in the list to return to the Graveyard."
+str_select_fusion_monster_in_the_list_to_spe:
     .asciz "Select Fusion Monster in the list to Special Summon."
     .asciz "Select @6%d@7 monsters in the list to use as Fusion-Material."
+str_incorrect_fusion_material_for_5_s_7_sele:
     .asciz "Incorrect Fusion-Material for @5%s@7.  Select correct Fusion-Material Monsters."
+str_select_target_card_from_list:
     .asciz "Select target card from list."
+str_select_trap_card_to_destroy:
     .asciz "Select Trap Card to destroy."
+str_select_trap_card_in_the_list_to_add_to_y:
     .asciz "Select Trap Card in the list to add to your hand."
+str_select_opponent_s_monster_to_return_to_t:
     .asciz "Select opponent's monster to return to the hand."
+str_select_opponent_s_monster_to_destroy:
     .asciz "Select opponent's monster to destroy."
+str_select_opponent_s_monster_to_absorb:
     .asciz "Select opponent's monster to absorb."
+str_select_opponent_s_monster_as_a_target:
     .asciz "Select opponent's monster as a target."
+str_select_monster_to_equip:
     .asciz "Select monster to equip."
+str_select_opponent_s_monster_to_switch_to_a:
     .asciz "Select opponent's monster to switch to Attack Position."
+str_select_2_fusion_material_monsters_in_the:
     .asciz "Select 2 Fusion-Material Monsters in the list to add to your hand."
+str_that_monster_is_not_required_to_special:
     .asciz "That monster is not required to Special Summon @5%s@7.  Select correct monster."
+str_select_1_card_on_opponent_s_field_to_ret:
     .asciz "Select 1 card on opponent's field to return to the Deck."
+str_select_card_on_the_field_to_destroy:
     .asciz "Select card on the field to destroy."
+str_select_spell_card_to_destroy:
     .asciz "Select Spell Card to destroy."
+str_select_5_s_7_monster_to_destroy:
     .asciz "Select @5%s@7 monster to destroy."
+str_select_monster_to_destroy:
     .asciz "Select monster to destroy."
+str_select_monster_to_return_to_the_hand:
     .asciz "Select monster to return to the hand."
+str_select_1_monster_as_a_target:
     .asciz "Select 1 monster as a target."
+str_select_1_opponent_s_face_down_card_as_a:
     .asciz "Select 1 opponent's face-down card as a target."
+str_select_1st_card_to_destroy:
     .asciz "Select 1st card to destroy."
+str_select_2nd_card_to_destroy:
     .asciz "Select 2nd card to destroy."
+str_will_you_return_a_monster_to_the_hand:
     .asciz "Will you return a monster to the hand?"
+str_start_to_calculate_battle_damage:
     .asciz "Start to calculate battle damage."
+str_will_you_return_another_monster_to_the_h:
     .asciz "Will you return another monster to the hand?"
+str_select_2nd_monster_to_destroy:
     .asciz "Select 2nd monster to destroy."
+str_select_and_gain_control_of_1_opponent_s_2:
     .asciz "Select and gain control of 1 opponent's monster."
+str_select_and_gain_control_of_1_opponent_s:
     .asciz "Select and gain control of 1 opponent's face-up monster."
+str_select_your_monster_to_equip:
     .asciz "Select your monster to equip."
+str_select_1_face_down_defense_position_mons:
     .asciz "Select 1 face-down Defense Position monster to destroy."
+str_you_must_remove_6_d_7_spell_counters_to:
     .asciz "You must remove @6%d@7 Spell Counters to destroy this monster.  OK?"
+str_put_spell_counter_on_the_card:
     .asciz "Put Spell Counter on the card?"
+str_select_1_of_your_monsters_to_recover:
     .asciz "Select 1 of your monsters to recover."
+str_select_1_of_your_monsters_to_remove:
     .asciz "Select 1 of your monsters to remove."
+str_which_points_will_you_increase_by_700:
     .asciz "Which points will you increase by 700?"
     .space 2
+str_select_1_face_up_trap_card_to_destroy:
     .asciz "Select 1 face-up Trap Card to destroy."
+str_select_your_1st_monster:
     .asciz "Select your 1st monster."
+str_select_your_2nd_monster:
     .asciz "Select your 2nd monster."
+str_will_you_remove_this_card_5_s_7_and_your:
     .asciz "Will you remove this card @5%s@7 and your opponent's monster @5%s@7?"
+str_select_monster_to_increase_atk:
     .asciz "Select monster to increase ATK."
+str_select_monster_to_increase_def:
     .asciz "Select monster to increase DEF."
+str_select_monster_to_decrease_def:
     .asciz "Select monster to decrease DEF."
+str_select_opponent_s_monster_to_switch_to_d:
     .asciz "Select opponent's monster to switch to Defense Position."
+str_select_monster_to_turn_face_down:
     .asciz "Select monster to turn face-down."
+str_select_5_s_7_to_switch_to_defense_positi:
     .asciz "Select @5%s@7 to switch to Defense Position."
+str_select_equip_card_to_switch:
     .asciz "Select Equip Card to switch."
+str_select_monster_to_switch_5_s_7_to:
     .asciz "Select monster to switch @5%s@7 to."
+str_select_spell_trap_card_to_destroy:
     .asciz "Select Spell/Trap Card to destroy."
+str_select_opponent_s_spell_trap_card_to_des:
     .asciz "Select opponent's Spell/Trap Card to destroy."
+str_select_face_down_monster_to_remove:
     .asciz "Select face-down monster to remove."
+str_select_face_down_spell_trap_card_to_remo:
     .asciz "Select face-down Spell/Trap Card to remove."
+str_select_1_opponent_s_monster_to_switch_co:
     .asciz "Select 1 opponent's monster to switch control with."
+str_select_monster_to_halve_its_atk:
     .asciz "Select monster to halve its ATK."
+str_select_2_cards_in_the_list_to_add_to_you:
     .asciz "Select 2 cards in the list to add to your hand."
+str_select_card_to_put_spell_counter_on:
     .asciz "Select card to put Spell Counter on."
+str_select_opponent_s_monster_to_offer_2:
     .asciz "Select opponent's monster to offer."
+str_select_face_up_5_s_7_or_5_s_7_monster_on:
     .asciz "Select face-up @5%s@7 or @5%s@7 monster on your field."
     .asciz "Select opponent's @5%s@7 monster to gain control of."
+str_select_6_d_7_cards_in_the_list:
     .asciz "Select @6%d@7 cards in the list."
+str_select_6_d_7_of_your_opponent_s_cards_in:
     .asciz "Select @6%d@7 of your opponent's cards in the list to send to the Graveyard."
+str_select_monster_to_switch_to_face_down_de:
     .asciz "Select monster to switch to face-down Defense Position."
+str_select_another_monster_to_offer:
     .asciz "Select another monster to offer."
+str_select_6_d_7_monsters_to_remove_from_the:
     .asciz "Select @6%d@7 monsters to remove from the Graveyard."
+str_there_are_6_d_7_remaining:
     .asciz "There are @6%d@7 remaining."
     .asciz "Select opponent's Spell/Trap Card to return to the hand."
+str_select_trap_card_to_activate_by_force:
     .asciz "Select Trap Card to activate by force."
+str_select_fusion_monster_to_return_to_the_d:
     .asciz "Select Fusion Monster to return to the Deck."
+str_you_summoned_a_monster:
     .asciz "You Summoned a monster."
+str_your_opponent_summoned_a_monster:
     .asciz "Your opponent Summoned a monster."
+str_you_flip_summoned_a_monster:
     .asciz "You Flip Summoned a monster."
+str_your_opponent_flip_summoned_a_monster:
     .asciz "Your opponent Flip Summoned a monster."
+str_you_special_summoned_a_monster:
     .asciz "You Special Summoned a monster."
+str_your_opponent_special_summoned_a_monster:
     .asciz "Your opponent Special Summoned a monster."
+str_you_he_set_a_monster:
     .asciz "You he Set a monster."
+str_your_opponent_set_a_monster:
     .asciz "Your opponent Set a monster."
+str_the_target_of_attack_is_5_s_7_6_d_7_atk:
     .asciz "The target of attack is @5%s@7 (@6%d@7 ATK/@6%d@7 DEF)."
+str_monster_has_switched_position:
     .asciz "Monster has switched position."
     .asciz "Monster Flipped face-up."
     .asciz "Control of monster transferred."
 L_0801469B00:
     .asciz "Reverse Effect activated as the result of battle."
+str_you_declared_an_attack:
     .asciz "You declared an attack."
+str_your_opponent_declared_an_attack:
     .asciz "Your opponent declared an attack."
+str_a_monster_was_destroyed_in_battle:
     .asciz "A monster was destroyed in battle."
+str_you_received_battle_damage:
     .asciz "You received battle damage."
     .asciz "You dealt battle damage to your opponent."
     .asciz "You have received Counter Damage as a result of battle."
     .asciz "Your opponent has received Counter Damage as a result of battle."
+str_you_received_damage:
     .asciz "You received damage."
     .asciz "You dealt damage to your opponent."
     .asciz "Spell Card destroyed."
@@ -188,110 +347,194 @@ L_0801469B00:
     .asciz "A Continuous Trap Card has been played."
     .asciz "A Continuous Spell Card has been played."
     .asciz "Field Spell has been used."
+str_the_equip_card_has_equipped_on_the_monst:
     .asciz "The Equip Card has equipped on the monster."
+str_select_5_s_7_to_remove_from_the_field:
     .asciz "Select @5%s@7 to remove from the field."
+str_will_you_draw_a_card:
     .asciz "Will you draw a card?"
     .asciz "A monster has been returned from the field to the hand."
     .asciz "A card has been sent from the Deck to the Graveyard."
     .asciz "Discarded."
     .asciz "Opponent has discarded."
+str_card_was_sent_to_the_graveyard:
     .asciz "Card was sent to the Graveyard."
+str_activate_the_effect_of_spell_trap_effect:
     .asciz "Activate the effect of Spell/Trap/Effect Monster?"
+str_select_spell_trap_card_to_chain_and_acti:
     .asciz "Select Spell/Trap Card to chain and activate."
+str_select_spell_trap_card_to_activate:
     .asciz "Select Spell/Trap Card to activate."
+str_offer_monsters_to_meet_level_stars_requi:
     .asciz "Offer monsters to meet Level Stars requirement."
+str_return_5_s_7_in_the_graveyard_to_the_han:
     .asciz "Return @5%s@7 in the Graveyard to the hand?"
+str_select_card_to_add_to_the_deck:
     .asciz "Select card to add to the Deck."
+str_offer_5_s_7_on_the_field:
     .asciz "Offer @5%s@7 on the field."
+str_select_monster_card_zone_location_to_ren:
     .asciz "Select Monster Card Zone location to render unusable."
     .asciz "Select another Monster Card Zone location to render unusable."
+str_will_you_make_your_opponent_s_monster_ca:
     .asciz "Will you make your opponent's Monster Card Zone location unusable?"
+str_will_you_make_another_opponent_s_monster:
     .asciz "Will you make another opponent's Monster Card Zone location unusable?"
+str_will_you_target_atk_or_def:
     .asciz "Will you target ATK or DEF?"
+str_select_5_s_7_monster_and_5_s_7_monster_t:
     .asciz "Select @5%s@7 monster and @5%s@7 monster to remove from the Graveyard."
+str_select_6_d_7_5_s_7_monsters_to_remove_fr:
     .asciz "Select @6%d@7 @5%s@7 monsters to remove from the Graveyard."
+str_select_opponent_s_monster_to_offer:
     .asciz "Select opponent's monster to offer."
+str_select_another_opponent_s_monster_to_off:
     .asciz "Select another opponent's monster to offer."
+str_will_you_end_the_battle_phase:
     .asciz "Will you end the Battle Phase?"
+str_it_s_the_damage_step:
     .asciz "It's the Damage Step."
     .asciz "Select your opponent's monster to attack."
     .asciz "This monster can attack your opponent's LP directly.  Will you attack your opponent's LP directly?"
+str_will_you_switch_your_opponent_s_face_up:
     .asciz "Will you switch your opponent's face-up monster on the field to face-down Defense Position?"
+str_5_s_7_has_been_selected_as_attack_target_3:
     .asciz "@5%s@7 has been selected as attack target.  Will you activate effect to reduce your opponent's ATK to 0?"
+str_5_s_7_has_been_selected_as_attack_target_2:
     .asciz "@5%s@7 has been selected as attack target.  Will you activate effect and have your opponent's monster receive the attack instead?"
+str_you_have_received_battle_damage_will_you:
     .asciz "You have received battle damage.  Will you discard @5%s@7 from your hand and reduce the damage to 0?"
+str_start_over:
     .asciz "Start over"
     .asciz "Will you end the Main Phase?"
+str_will_you_end_your_turn:
     .asciz "Will you end your turn?"
     .asciz "Continue"
+str_you_must_pay_6_d_7_lp_to_maintain_5_s_7:
     .asciz "You must pay @6%d@7 LP to maintain @5%s@7 on the field.  Will you pay the maintenance cost?"
+str_will_you_offer_a_monster_on_your_field_t_2:
     .asciz "Will you offer a monster on your field to maintain @5%s@7 on the field?"
+str_you_will_see_the_details_of_the_card_5_s_2:
     .asciz "You will see the details of the card @5%s@7.  When you are finished, press the A Button or B Button."
+str_discard_hand:
     .asciz "Discard hand."
+str_there_is_no_card_that_can_be_the_target:
     .asciz "There is no card that can be the target."
+str_select_level_4_or_below_monster_to_set:
     .asciz "Select Level 4-or-below monster to Set."
+str_select_monster_in_the_list_to_play_from:
     .asciz "Select monster in the list to play from the Graveyard."
+str_select_monster_in_the_list_to_set_from_t:
     .asciz "Select monster in the list to Set from the Graveyard."
+str_select_monster_in_the_list_to_special_su:
     .asciz "Select monster in the list to Special Summon from the Graveyard."
+str_select_type:
     .asciz "Select Type."
+str_select_attribute:
     .asciz "Select Attribute."
+str_you_can_change_the_order_of_the_cards:
     .asciz "You can change the order of the cards."
+str_select_face_down_card_on_your_opponent_s:
     .asciz "Select face-down card on your opponent's field to see."
+str_you_will_see_the_details_of_the_card_5_s:
     .asciz "You will see the details of the card @5%s@7.  When you are finished, press the A Button or B Button."
+str_select_1_of_the_5_cards:
     .asciz "Select 1 of the 5 cards."
+str_select_card_position:
     .asciz "Select card position."
+str_5_s_7_has_been_selected_as_attack_target:
     .asciz "@5%s@7 has been selected as attack target.  Will you activate effect to change attack target to another monster?"
+str_select_1_face_down_monster:
     .asciz "Select 1 face-down monster."
+str_select_1_card_on_the_field_as_a_target:
     .asciz "Select 1 card on the field as a target."
+str_select_effect_to_activate:
     .asciz "Select effect to activate:"
+str_select_5_s_7_monster_to_send_to_the_grav:
     .asciz "Select @5%s@7 monster to send to the Graveyard."
+str_redo_coin_toss:
     .asciz "Redo coin toss?"
+str_select_card_type:
     .asciz "Select card type."
     .asciz "Declare monster Level."
+str_5_s_7_has_been_selected_as_the_target:
     .asciz "@5%s@7 has been selected as the target."
+str_will_you_add_1_ritual_monster_card_or_ri:
     .asciz "Will you add 1 Ritual Monster Card or Ritual Spell Card to your hand?"
+str_select_equip_card_to_send_to_the_graveya:
     .asciz "Select Equip Card to send to the Graveyard."
+str_select_monster_on_the_field_to_send_to_t:
     .asciz "Select monster on the field to send to the Graveyard."
     .asciz "Select Spell/Trap Card to send to the Graveyard."
+str_will_you_send_another_card_to_the_gravey:
     .asciz "Will you send another card to the Graveyard?"
+str_select_opponent_s_card_to_destroy:
     .asciz "Select opponent's card to destroy."
+str_select_1_monster_on_the_field_to_remove:
     .asciz "Select 1 monster on the field to remove."
+str_select_5_s_7_in_the_list_to_place_on_the:
     .asciz "Select @5%s@7 in the list to place on the field."
+str_discard_6_d_7_cards_from_your_hand:
     .asciz "Discard @6%d@7 cards from your hand."
+str_select_5_s_7_to_send_to_the_graveyard:
     .asciz "Select @5%s@7 to send to the Graveyard."
+str_you_have_not_selected_the_correct_offeri_2:
     .asciz "You have not selected the correct offerings to Special Summon @5%s@7: You have unnecessary cards."
+str_you_have_not_selected_the_correct_offeri:
     .sjis "You have not selected the correct offerings to Special Summon @5%s@7: You do not have enough ★."
+str_will_you_draw_again:
     .asciz "Will you draw again?"
+str_will_you_special_summon_5_s_7_from_the_d:
     .asciz "Will you Special Summon @5%s@7 from the Deck or hand by removing @5%s@7 that was sent to the Graveyard?"
+str_select_6_d_7_monsters_in_the_list_to_off:
     .asciz "Select @6%d@7 monsters in the list to offer on the field."
+str_you_did_not_correctly_pay_the_activation:
     .asciz "You did not correctly pay the activation cost for @5%s@7.  Select 1 @5%s@7, @5%s@7, @5%s@7, and @5%s@7 monster."
+str_will_you_place_a_trap_card_in_your_grave:
     .asciz "Will you place a Trap Card in your Graveyard on top of your Deck?"
+str_will_you_place_a_continuous_spell_card_i:
     .asciz "Will you place a Continuous Spell Card in your Graveyard on top of your Deck?"
+str_will_you_destroy_a_spell_trap_card_on_th:
     .asciz "Will you destroy a Spell/Trap Card on the field?"
+str_will_you_destroy_another_spell_trap_card:
     .asciz "Will you destroy another Spell/Trap Card on the field?"
+str_spell_or_trap_card_has_been_set:
     .asciz "Spell or Trap Card has been Set."
+str_the_battle_has_been_rewound_will_you_con:
     .asciz "The battle has been rewound.  Will you continue to battle with this monster @5%s@7?"
     .asciz "Card with \"Ninja\" in its name"
     .asciz "ATK"
     .asciz "DEF"
+str_will_you_offer_a_monster_on_your_field_t:
     .asciz "Will you offer a monster on your field to deal damage to your opponent?"
+str_card_on_the_field_has_been_destroyed:
     .asciz "Card on the field has been destroyed."
+str_it_s_the_draw_phase:
     .asciz "It's the Draw Phase."
+str_it_s_the_standby_phase:
     .asciz "It's the Standby Phase."
+str_your_opponent_is_ending_the_main_phase:
     .asciz "Your opponent is ending the Main Phase."
+str_your_opponent_is_ending_the_battle_phase:
     .asciz "Your opponent is ending the Battle Phase."
+str_it_s_the_end_phase:
     .asciz "It's the End Phase."
+str_you_must_remove_1_spell_counter_to_maint:
     .asciz "You must remove 1 Spell Counter to maintain @5%s@7 on the field.  Will you remove a Spell Counter?"
     .asciz "Card with \"Elemental Hero\" in its name"
     .asciz "Fusion-Material Monsters used in fusion"
     .balign 4
     .asciz "Will you apply the effect of @5%s@7?"
+str_this_card_destroyed_your_opponent_s_mons:
     .asciz "This card destroyed your opponent's monster in battle.  Will you attack again?"
+str_the_application_requirements_for_the_eff:
     .asciz "The application requirements for the effect has changed.  The effect will misfire."
+str_heads:
     .asciz "Heads"
     .asciz "Tails"
 str_hand:
     .asciz "Hand"
+str_deck_2:
     .asciz "Deck"
     .asciz "Set/Summon high-level monster"
     .asciz "Activate effect"
@@ -304,9 +547,12 @@ str_hand:
     .asciz "Continue Battle Phase"
     .asciz "Continue Main Phase"
     .asciz "Go to Main Phase 2"
+str_end_turn:
     .asciz "End Turn"
+str_surrender_2:
     .asciz "Surrender"
     .asciz "Correct!"
+str_miss:
     .asciz "Miss!"
 str_there_is_no_valid_effect_you_can_select:
     .asciz "There is no valid effect you can select."
@@ -320,6 +566,7 @@ str_there_is_no_valid_effect_you_can_select:
     .asciz "Select one monster from your side of the field and destroy it. "
     .asciz "Effect does not activate"
     .asciz "You regain 1200 LP."
+str_select_monster_equipped_with_5_s_7_to_re:
     .asciz "Select monster equipped with @5%s@7 to receive attack."
 str_destroy_all_monsters_on_opponent_s_field:
     .asciz "Destroy all monsters on opponent's field."
@@ -355,53 +602,87 @@ str_main_phase_2:
     .asciz "Main Phase 2"
 str_end_phase:
     .asciz "End Phase"
+str_when_the_main_phase_ends:
     .asciz "When the Main Phase ends"
+str_when_the_battle_phase_ends:
     .asciz "When the Battle Phase ends"
     .asciz "End of Main Phase 2"
+str_skip_the_draw_phase:
     .asciz "Skip the Draw Phase."
+str_skip_the_standby_phase:
     .asciz "Skip the Standby Phase."
     .asciz "Skip Main Phase."
+str_skip_the_battle_phase:
     .asciz "Skip the Battle Phase."
     .asciz "Skip Main Phase 2."
     .asciz "Skip End Phase."
+str_skip_this_turn:
     .asciz "Skip this turn."
+str_when_monster_is_successfully_summoned:
     .asciz "When monster is successfully summoned"
+str_when_monster_is_successfully_flip_summon:
     .asciz "When monster is successfully Flip Summoned"
+str_when_monster_is_successfully_special_sum:
     .asciz "When monster is successfully Special Summoned"
+str_when_monster_is_set:
     .asciz "When monster is Set"
+str_when_attack_is_declared:
     .asciz "When attack is declared"
+str_during_the_damage_step:
     .asciz "During the Damage Step"
+str_when_battle_damage_occurs:
     .asciz "When Battle Damage occurs"
     .space 2
+str_when_damage_occurs:
     .asciz "When damage occurs"
+str_when_equip_card_is_equipped:
     .asciz "When Equip Card is equipped"
+str_when_card_is_sent_to_the_graveyard:
     .asciz "When card is sent to the Graveyard"
     .asciz "When a Spell Card is destroyed."
     .asciz "When a Trap Card is destroyed."
+str_when_position_of_monster_changes:
     .asciz "When position of monster changes"
+str_when_monster_is_destroyed_in_battle:
     .asciz "When monster is destroyed in battle"
+str_when_spell_trap_card_is_set:
     .asciz "When Spell/Trap Card is Set"
     .space 2
+str_when_card_on_the_field_is_destroyed:
     .asciz "When card on the field is destroyed"
+str_damage_step_before_damage_calculation:
     .asciz "Damage Step: Before damage calculation"
+str_you_have_multiple_cards_on_the_field_wit:
     .asciz "You have multiple cards on the field with maintenance costs.  Select the order of maintenance costs to pay."
+str_select_the_order_of_effects_to_add_to_th:
     .asciz "Select the order of effects to add to the chain."
+str_you_can_summon_this_card_without_a_tribu:
     .asciz "You can summon this card without a Tribute.  If you want to Tribute Summon, you must offer 2 monsters as a Tribute.  Will you offer 2 monsters?"
+str_detail_screen:
     .asciz "Detail Screen"
+str_defense_position:
     .asciz "Defense Position"
+str_attack_position:
     .asciz "Attack Position"
+str_flip_summon_2:
     .asciz "Flip Summon"
+str_set:
     .asciz "Set"
 ui_summon:
     .asciz "Summon"
+str_activate_effect:
     .asciz "Activate Effect"
 ui_attack:
     .asciz "Attack"
+str_draw:
     .asciz "Draw"
+str_surrender:
     .asciz "Surrender"
 ui_fusion:
     .asciz "Fusion"
+str_special_summon_2:
     .asciz "Special Summon"
+str_activation_setting:
     .asciz "Activation Setting"
     .asciz "Drop"
     .asciz "Tribute"
@@ -428,15 +709,24 @@ ui_st_trap_uc:
     .asciz "TRAP"
 ui_st_divine_uc:
     .asciz "DIVINE"
+str_effect:
     .asciz "/Effect"
+str_fusion:
     .asciz "/Fusion"
+str_ritual:
     .asciz "/Ritual"
+str_fus_ef:
     .asciz "/Fus./Ef."
+str_rit_ef:
     .asciz "/Rit./Ef."
+str_toon:
     .asciz "/Toon"
+str_spirit:
     .asciz "/Spirit"
+str_union:
     .asciz "/Union"
     .asciz "Token"
+str_will_special_summon_due_to_the_effect_of:
     .sjis "Will Special Summon due to the effect of @5「@7@5%s@7@5」@7. @5%s@7・@5%s@7・★@6%d@7・@6%d@7 ATK／@6%d@7 DEF"
 .include "types_subtype_names.S"   @ generated by tools/format_types.py from the type CSVs
     .asciz "["
@@ -450,19 +740,29 @@ ui_st_divine_uc:
     .asciz "Activate!"
     .asciz "Solution!"
     .asciz "Invalidated!"
+str_item:
     .sjis "？？？？？"
+str_there_are_no_cards:
     .asciz "There are no cards."
+str_fusion_deck_2:
     .asciz "Fusion Deck:"
     .asciz "Fusion Deck:"
+str_deck:
     .asciz "Deck:"
     .asciz "Deck:"
+str_graveyard:
     .asciz "Graveyard:"
     .asciz "Graveyard:"
+str_cards_removed_from_play:
     .asciz "Cards removed from play:"
     .asciz "Removed Cards:"
+str_chain_activating:
     .asciz "Chain: Activating"
+str_chain_resolving:
     .asciz "Chain: Resolving"
+str_block:
     .asciz "BLOCK"
+str_trunk:
     .asciz "Trunk"
 ui_opponent:
     .asciz "Opponent"
@@ -474,19 +774,30 @@ ui_negate:
     .asciz "Negate"
     .asciz "Turns Passed"
     .asciz "Turns Passed"
+str_duel_results:
     .asciz "Duel Results"
+str_total_damage_dealt_to_opponent:
     .asciz "Total damage dealt to opponent"
+str_total_damage_dealt_in_battle:
     .asciz "Total damage dealt in battle"
+str_of_opponent_s_monsters_destroyed:
     .asciz "# of opponent's monsters destroyed"
+str_of_monsters_destroyed_in_battle:
     .asciz "# of monsters destroyed in battle"
     .asciz "# of effects activated"
+str_of_turns:
     .asciz "# of turns"
     .asciz "The effect of @5%s@7 decided the victory"
+str_your_opponent_has_0_lp:
     .asciz "Your opponent has 0 LP."
+str_your_opponent_s_deck_is_empty:
     .asciz "Your opponent's deck is empty."
+str_victory_conditions_2:
     .asciz "Victory Conditions"
     .asciz "DP Earned"
+str_mid_duel_progress:
     .asciz "Mid-Duel Progress"
+str_effects_that_can_be_used_during_turn:
     .asciz "Effects that can be used during turn"
     .asciz "Spells used during turn"
     .asciz "Traps used during turn"
@@ -494,22 +805,37 @@ ui_negate:
     .asciz "# of Ritual Summons"
     .asciz "# of Special Summons"
     .asciz "Non-battle damage dealt"
+str_timed_duel_results:
     .asciz "Timed Duel Results"
     .space 2
+str_practical_exam_grade:
     .asciz "Practical Exam - Grade"
+str_timed_duel_score:
     .asciz "Timed Duel Score"
+str_correct:
     .asciz "Correct"
+str_incorrect:
     .asciz "Incorrect"
     .asciz "Time Passed"
+str_practical_exam_progress:
     .asciz "Practical Exam - Progress"
+str_practical_exam_decision:
     .asciz "Practical Exam - Decision"
+str_practical_exam_1_battle:
     .asciz "Practical Exam 1 - Battle"
+str_practical_exam_2_spells:
     .asciz "Practical Exam 2 - Spells"
+str_practical_exam_3_traps:
     .asciz "Practical Exam 3 - Traps"
+str_practical_exam_4_damage:
     .asciz "Practical Exam 4 - Damage"
+str_practical_exam_5_fusion:
     .asciz "Practical Exam 5 - Fusion"
+str_practical_exam_6_ritual:
     .asciz "Practical Exam 6 - Ritual"
+str_practical_exam_7_special_summon:
     .asciz "Practical Exam 7 - Special Summon"
+str_remaining_lp:
     .asciz "Remaining LP"
     .asciz "# of Retries"
     .asciz "Points"
@@ -539,8 +865,11 @@ ui_def_1:
     .asciz "DEF"
     .asciz "Deck can hold up to 60 cards."
     .asciz "Fusion Deck can hold up to 20 cards."
+str_where_will_you_copy_the_deck:
     .asciz "Where will you copy the Deck?"
+str_the_deck_will_be_overwritten_ok:
     .asciz "The Deck will be overwritten.  OK?"
+str_this_deck_will_be_erased_ok:
     .asciz "This Deck will be erased.  OK?"
     .asciz "COPY"
     .asciz "CLEAR"
@@ -549,6 +878,7 @@ deck_name_static:
     .asciz "Sorting now."
     .asciz "STATIC"
     .asciz "Starting a new game will erase previously saved data. Press START to erase data and begin a new game, or press the B Button to cancel."
+str_warning:
     .sjis "■■■Warning■■■"
     .asciz "The game is saving now. Do not turn the power off."
     .asciz "New Game"
@@ -577,32 +907,52 @@ ui_end:
     .asciz "EDIT"
     .asciz "SELECT"
     .asciz "LICENSED BY NINTENDO"
+str_your_graveyard:
     .asciz "Your Graveyard"
+str_opponent_s_graveyard:
     .asciz "Opponent's Graveyard"
+str_your_cards_removed_from_play:
     .asciz "Your cards removed from play"
+str_opponent_s_cards_removed_from_play:
     .asciz "Opponent's cards removed from play"
+str_fusion_deck:
     .asciz "Fusion Deck"
+str_select_card_3:
     .asciz "Select card."
+str_select_to_go_first_or_second:
     .asciz "Select to go first or second."
 ui_go_first:
     .asciz "Go First"
 ui_go_second:
     .asciz "Go Second"
+str_you:
     .asciz "You"
+str_opponent:
     .asciz "Opponent"
     .asciz "Ready"
+str_opponent_is_processing:
     .sjis "Opponent is processing…"
     .asciz "Not enough cards in Deck."
+str_trade_card:
     .asciz "Trade Card"
+str_select_card_2:
     .asciz "Select Card"
+str_start_trade:
     .asciz "Start Trade"
+str_transmitting:
     .sjis "Transmitting…"
+str_transmission_error:
     .asciz "Transmission Error"
+str_check_game_link_cable_connection:
     .asciz "Check Game Link cable connection."
     .asciz "You cannot hold more copies of this card."
+str_before_duel_select_card_to_ante:
     .asciz "Before Duel, select card to ante."
+str_are_these_settings_ok:
     .asciz "Are these settings OK?"
+str_you_go_first:
     .asciz "You go first."
+str_you_go_second:
     .asciz "You go second."
     .asciz "Campaign"
 ui_link_battle:
@@ -612,6 +962,7 @@ ui_link_battle:
     .asciz "Main Menu"
     .asciz "Complete:"
     .asciz "Limitation"
+str_custom:
     .asciz "Custom"
 ui_basic:
     .asciz "Basic"
@@ -645,15 +996,24 @@ rank_title_apprentice_duelist:
 rank_title_dropout_boy:
     .asciz "Dropout Boy"
     .asciz "Occult Duelist"
+str_duel_points:
     .asciz "Duel Points"
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+str_status_2:
     .asciz "Status"
+str_limitation:
     .asciz "Limitation"
+str_calendar:
     .asciz "Calendar"
+str_edit_deck:
     .asciz "Edit Deck"
+str_save:
     .asciz "Save"
+str_send_mail:
     .asciz "Send Mail"
+str_option:
     .asciz "Option"
+str_transmit:
     .asciz "Transmit"
     .asciz "Look at current record."
     .asciz "Look at current limitation rule."
@@ -665,6 +1025,7 @@ rank_title_dropout_boy:
     .asciz "Use the Game Boy Advance Game Link cable to trade cards or link battle."
     .asciz "Duel against another GBA via Game Link cable."
     .asciz "Trade cards with another GBA via Game Link cable."
+str_saving_data_now:
     .asciz "Saving data now."
 .include "roster_en_names.S"        @ generated from src/data/characters.json
     .asciz "Option"
@@ -675,22 +1036,30 @@ ui_pm:
     .asciz "PM"
 ui_night:
     .asciz "Night"
+str_6_d_7:
     .asciz "@6%d@7"
     .include "calendar_strings.S"   @ generated by tools/format_calendar.py
+str_gained_2_6_d_7_7:
     .sjis "Gained @2@6%d@7@7 ＤＰ！"
+str_acquired_5_s_7:
     .asciz "Acquired @5%s@7!"
     .asciz "Your DP decreased to half."
     .asciz "You lost \"@5%s@7\"!"
+str_acquired_2_5_s_7_7_card:
     .asciz "Acquired @2@5%s@7@7 card!"
     .asciz "The Harpies in your Deck have gone away."
+str_lost_2_6_d_7_7:
     .sjis "Lost @2@6%d@7@7 ＤＰ!"
+str_your_title_is_now_5_s_7:
     .asciz "Your title is now \"@5%s@7.\""
+str_your_dorm_is_now_5_s_7:
     .asciz "Your dorm is now \"@5%s@7!\""
 str_animation_speed:
     .asciz "Animation Speed"
 str_confirm_activation:
     .asciz "Confirm Activation"
     .asciz "Auto"
+str_manual:
     .asciz "Manual"
     .asciz "Enter the password."
     .asciz "Analyzing now."
@@ -699,6 +1068,7 @@ str_confirm_activation:
     .asciz "All Field Spell."
     .asciz "All Equip Spell."
     .asciz "All Infinite Spell."
+str_request_duel_with:
     .asciz "Request Duel with"
     .asciz "All Spell."
     .asciz "All Trap."
@@ -712,13 +1082,18 @@ str_confirm_activation:
     .asciz "All Middle Level Monsters."
     .asciz "All Level 5 or above Monsters."
     .asciz "Remove Forbidden/Limited cards."
+str_forbidden_cards:
     .asciz "Forbidden Cards"
+str_limited_cards:
     .asciz "Limited Cards"
+str_semi_limited_cards:
     .asciz "Semi-Limited Cards"
     .asciz "Remove"
+str_selected_cards:
     .asciz "Selected Cards"
     .asciz "Your card"
     .asciz "Opponent's card"
+str_traded_cards:
     .asciz "Traded Cards"
     .asciz "Are you sure you want to start trading?"
     .asciz "Details of opponent's card"
@@ -734,23 +1109,32 @@ str_confirm_activation:
     .asciz "MAIN DECK"
     .asciz "SIDE DECK"
     .asciz "FILTER"
+str_all_packs:
     .asciz "All Packs"
     .asciz "Prohibited/Limited for the \"@5%s@7\""
     .asciz "This week"
+str_status:
     .asciz "Status"
     .asciz "Duel Point"
+str_return_to_original_screen_without_changi:
     .asciz "Return to original screen without changing name."
     .asciz "Today/@5%s@7"
+str_result_record:
     .asciz "Result Record"
     .asciz "Duel Type"
+str_single:
     .asciz "Single"
     .asciz "Match"
     .asciz "Time Limit"
+str_none:
     .asciz "None"
+str_6_d_7_minutes:
     .asciz "@6%d@7 Minutes"
+str_start_duel:
     .asciz "Start Duel"
     .asciz "Linked as @6%d@7"
     .sjis "Another player is selecting now…"
+str_there_are_words_unsuitable_in_a_name:
     .asciz "There are words unsuitable in a name."
     .asciz "All"
 str_effect_monster:
@@ -773,35 +1157,61 @@ str_ritual_monster:
     .asciz "Opponent is choosing a card now."
     .asciz "Opponent cancelled the Duel."
     .asciz "DECK IN USE"
+str_slifer_red:
     .asciz "Slifer Red"
     .asciz "Ra Yellow"
+str_obelisk_blue:
     .asciz "Obelisk Blue"
+str_this_deck_cannot_be_edited:
     .asciz "This Deck cannot be edited."
+str_there_are_not_enough_related_cards:
     .asciz "There are not enough related cards."
+str_cannot_move_all_related_cards:
     .asciz "Cannot move all related cards."
+str_there_are_not_enough_cards_in_the_deck_t:
     .asciz "There are not enough cards in the Deck.  The Deck must have at least 40 cards."
+str_you_cannot_change_the_number_of_cards_in:
     .asciz "You cannot change the number of cards in the Deck during a Duel."
     .asciz "You can't get the card any more."
+str_select_card:
     .asciz "Select card"
+str_select_remaining_6_d_7_cards:
     .asciz "Select remaining @6%d@7 cards"
+str_save_game_data_ok:
     .asciz "Save game data.  OK?"
+str_name:
     .asciz "Name:"
+str_comp:
     .asciz "Comp."
+str_select_related_cards:
     .asciz "Select related cards"
+str_you_can_still_select_6_d_7_cards:
     .asciz "You can still select @6%d@7 cards"
+str_6_d_7_cards_remaining:
     .asciz "@6%d@7 cards remaining"
+str_up_to_6_d_7_cards:
     .asciz "Up to @6%d@7 cards"
+str_6_d_7_remaining:
     .asciz "@6%d@7 remaining"
+str_main:
     .asciz "Main"
     .asciz "Side"
     .asciz "Return to Duel"
+str_select_card_order:
     .asciz "Select card order"
+str_6_d_7_more_fusion_material_required:
     .asciz "@6%d@7 more Fusion-Material required"
+str_6_d_7_more_stars_required:
     .asciz "@6%d@7 more Stars required"
+str_remove_6_d_7_more:
     .asciz "Remove @6%d@7 more"
+str_add_6_d_7_more:
     .asciz "Add @6%d@7 more"
+str_select:
     .asciz "Select"
+str_current_forbidden_limited_card_list:
     .asciz "Current Forbidden/Limited Card List"
+str_stop_entering_password:
     .asciz "Stop entering password?"
 str_the_card_password_is_incorrect_or_cannot:
     .asciz "The card password is incorrect or cannot be used in this game."
@@ -809,11 +1219,17 @@ str_you_cannot_acquire_this_card_from_the_pa:
     .asciz "You cannot acquire this card from the password machine."
 str_you_have_already_used_this_password:
     .asciz "You have already used this password."
+str_you_need_6_d_7_dp_to_acquire_this_card:
     .asciz "You need @6%d@7 DP to acquire this card."
+str_you_need_6_d_7_dp_to_acquire_this_card_w:
     .asciz "You need @6%d@7 DP to acquire this card.  Will you pay?"
+str_select_a_pack:
     .asciz "Select a pack."
+str_use_password_machine:
     .asciz "Use Password Machine."
+str_you_have_too_many_forbidden_limited_card:
     .asciz "You have too many Forbidden/Limited Cards in your Deck.  Remove cards from your Deck."
+str_deck_list:
     .asciz "Deck List"
 str_simple_battle:
     .asciz "Simple Battle"
@@ -825,10 +1241,13 @@ str_card_name:
     .asciz "Normal"
     .asciz "ON"
     .asciz "OFF"
+str_yes_i_do:
     .asciz "Yes, I do."
     .asciz "No, I don't."
     .asciz "Exit Shop"
+str_5_s_7_and_5_s_7:
     .asciz "@5%s@7 and @5%s@7"
+str_timed_duel_level_6_d_7:
     .asciz "Timed Duel Level @6%d@7"
 str_1_card_types:
     .asciz "1. Card Types"
@@ -1074,24 +1493,36 @@ ui_special_1:
     .asciz "Special"
 ui_not_use:
     .asciz "Not Use"
+str_test_results:
     .asciz "Test Results"
+str_written_exam:
     .asciz "Written Exam"
+str_skill_exam:
     .asciz "Skill Exam"
+str_practical_exam:
     .asciz "Practical Exam"
     .include "credits_strings.S"   @ generated by tools/format_credits.py
     .byte 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
     .include "roster_en_duel_quotes.S"   @ generated by tools/format_characters.py
+str_begin_the_practical_exam:
     .asciz "Begin the practical exam!"
+str_okay_nit_s_so_enough_for_the_examination:
     .asciz "Okay.#nIt's so enough for the examination, finish the duel now.#nYou're perfect."
+str_hmm_nice_attack:
     .asciz "Hmm, nice attack."
     .asciz "Hmm, so you're using that Spell."
     .asciz "I see, you choose to activate a Trap..."
     .asciz "Excellent direct damage."
+str_special_summon_a_monster_via_fusion_good:
     .asciz "Special Summon a monster via fusion. Good!"
+str_special_summon_a_monster_via_ritual_good:
     .asciz "Special Summon a monster via ritual. Good!"
+str_special_summon_a_monster_good:
     .asciz "Special Summon a monster... Good!"
+str_after_a_few_turns:
     .asciz "After a few turns."
     .include "demo_duels_strings.S"   @ generated by tools/format_demo_duels.py
+str_on_the_duel_screen_you_place_your_cards:
     .asciz "On the duel screen, you place your cards in 8 locations: #r Deck Zone"
     .asciz "Fusion Deck Zone"
     .asciz "Monster Card Zone"

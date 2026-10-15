@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     sub	sp, #4
-    ldr	r5, =0x02019E60
+    ldr	r5, =UnkRam_02019E60
     ldrb	r4, [r5, #3]
     cmp	r4, #0
     beq	.L_skip
@@ -12,11 +12,11 @@
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r0, =0x0600E800
+    ldr	r0, =VRAM + 0xE800
     movs	r1, #128
     lsl	r1, r1, #4
     bl	CallsFastClearMemory
-    ldr	r1, =0x04000050
+    ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00003E41
     add	r0, r2, #0
     strh	r0, [r1, #0]
@@ -47,7 +47,7 @@
     lsr	r0, r0, #24
     cmp	r0, #11
     bls	.L_skip_6
-    ldr	r0, =0x03000040
+    ldr	r0, =SysState
     movs	r1, #242
     lsl	r1, r1, #1
     add	r0, r0, r1

@@ -2,7 +2,7 @@
 .thumb
     push	{r4, lr}
     ldr	r2, =D_097D948C
-    ldr	r4, =0x02028210
+    ldr	r4, =UnkRam_02028210
     ldrh	r0, [r4, #0]
     lsl	r1, r0, #23
     lsr	r0, r1, #24

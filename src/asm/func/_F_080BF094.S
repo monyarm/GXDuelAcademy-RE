@@ -1,7 +1,7 @@
 .file "_F_080BF094.S"
 .thumb
     push	{r4, r5, lr}
-    ldr	r0, =0x0202B0C0
+    ldr	r0, =ScreenWork
     ldrh	r1, [r0, #44]
     sub	r1, #1
     strh	r1, [r0, #44]
@@ -14,7 +14,7 @@
     lsl	r4, r0, #1
     add	r4, r4, r0
     lsl	r4, r4, #7
-    ldr	r0, =0x0600B7C0
+    ldr	r0, =VRAM + 0xB7C0
     add	r4, r4, r0
     add	r0, r4, #0
     add	r1, r5, #0

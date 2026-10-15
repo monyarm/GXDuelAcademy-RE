@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r0, =0x020214E0
+    ldr	r0, =UnkRam_020214E0
     mov	r8, r0
     ldrh	r1, [r0, #2]
     movs	r5, #128
@@ -73,7 +73,7 @@
     add	r1, r7, #0
     movs	r2, #13
     bl	F_0800E11C
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     movs	r2, #145
     lsl	r2, r2, #4
     add	r1, r1, r2

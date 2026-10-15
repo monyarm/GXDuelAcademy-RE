@@ -59,9 +59,9 @@
     b	.L_skip_13
 .L_skip_12:
     mov	r7, sp
-    ldr	r2, =0x0946801C
+    ldr	r2, =str_5_s_7_has_been_sent_to_the_graveyard_wil_2
     mov	ip, r2
-    ldr	r0, =0x080000AE
+    ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
@@ -98,7 +98,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_14:
-    ldr	r4, =0x08F2A68C
+    ldr	r4, =card_name_offsets - 0x4
     ldr	r3, =PlayerDuelData
     ldrh	r6, [r6, #0]
     lsl	r2, r6, #23
@@ -135,7 +135,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x020278D0
+    ldr	r0, =PromptState
     ldr	r2, =0x00000816
     add	r0, r0, r2
     ldrh	r0, [r0, #0]

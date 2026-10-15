@@ -149,7 +149,7 @@
     lsl	r1, r2, #8
     ldrb	r6, [r6, #9]
     orr	r1, r6
-    ldr	r4, =0x02019F24
+    ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r2, r4, #0
     movs	r3, #1
@@ -179,13 +179,13 @@
 .L_skip_6:
     bl	CleanupCardActions
     movs	r4, #0
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22
     cmp	r4, r0
     bge	.L_skip_10
-    ldr	r5, =0x02019F00
+    ldr	r5, =DuelState
 .L_loop_2:
     ldr	r0, [r5, #36]
     lsl	r0, r0, #13
@@ -197,7 +197,7 @@
     bl	SendCardToGraveyard
     add	r5, #4
     add	r4, #1
-    ldr	r0, =0x0200A270
+    ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #22

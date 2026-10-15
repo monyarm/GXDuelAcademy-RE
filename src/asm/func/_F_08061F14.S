@@ -24,7 +24,7 @@
     beq	.L_skip_6
     b	.L_skip_4
 .L_skip_5:
-    ldr	r0, =0x0946B7DE
+    ldr	r0, =str_skip_the_battle_phase
     bl	AskQuestion
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -78,7 +78,7 @@
     movs	r1, #1
     movs	r2, #0
     bl	DrawDialogueNumber
-    ldr	r2, =0x02020C20
+    ldr	r2, =UnkRam_02020C20
     ldr	r0, [r2, #0]
     movs	r1, #255
     lsl	r1, r1, #13

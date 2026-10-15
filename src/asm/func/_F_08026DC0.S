@@ -14,7 +14,7 @@
 .L_skip:
     ldr	r2, =0xFFFF1400
     add	r0, r1, r2
-    ldr	r1, =0x02020630
+    ldr	r1, =UnkRam_02020630
     lsl	r0, r0, #1
     movs	r2, #193
     lsl	r2, r2, #2

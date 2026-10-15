@@ -51,7 +51,7 @@ SendCardToGraveyard:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_return
-    ldr	r1, =0x020214E0
+    ldr	r1, =UnkRam_020214E0
     ldr	r0, =0x00000D64
     add	r3, r1, r0
     ldr	r2, =0x00000964

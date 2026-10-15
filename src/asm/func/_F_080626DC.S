@@ -172,7 +172,7 @@
     b	.L_case_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool:
-    .word 0x02020C20
+    .word UnkRam_02020C20
 .L_pool_2:
     .word card_number_to_id
 .L_pool_3:
@@ -182,11 +182,11 @@
 .L_pool_5:
     .word 0x000014FE
 .L_pool_6:
-    .word 0x02019F00
+    .word DuelState
 .L_pool_7:
     .word 0x00000646
 .L_pool_8:
-    .word 0x03000040
+    .word SysState
 .L_pool_9:
     .word 0x00008061
 .L_skip_3:
@@ -342,7 +342,7 @@
 .L_pool_18:
     .word 0x00002B08
 .L_pool_19:
-    .word 0x02020C20
+    .word UnkRam_02020C20
 .L_pool_20:
     .word 0xFFFFE01F
 .L_pool_21:
@@ -377,7 +377,7 @@
     b	.L_skip_19
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_22:
-    .word 0x02020C20
+    .word UnkRam_02020C20
 .L_pool_23:
     .word 0xFFFFE01F
 .L_pool_24:
@@ -454,7 +454,7 @@
 .L_pool_31:
     .word 0xFFFF807F
 .L_pool_32:
-    .word 0x02020C20
+    .word UnkRam_02020C20
 .L_skip_23:
     movs	r2, #98
     cmp	r7, #0
@@ -487,7 +487,7 @@
 .L_pool_33:
     .word 0x00008062
 .L_pool_34:
-    .word 0x02020C20
+    .word UnkRam_02020C20
 .L_pool_35:
     .word PlayerDuelData
 .L_pool_36:
@@ -570,7 +570,7 @@
 .L_pool_44:
     .word 0x00005668
 .L_pool_45:
-    .word 0x02020C20
+    .word UnkRam_02020C20
 .L_pool_46:
     .word 0xFFFFE01F
 .L_pool_47:
@@ -619,9 +619,9 @@
     lsl	r1, r1, #10
     b	.L_skip_31
 .L_pool_49:
-    .word 0x03000040
+    .word SysState
 .L_pool_50:
-    .word 0x02020C20
+    .word UnkRam_02020C20
 .L_pool_51:
     .word PlayerDuelData
 .L_pool_52:
@@ -759,7 +759,7 @@
 .L_pool_64:
     .word 0x00002B08
 .L_pool_65:
-    .word 0x03000040
+    .word SysState
 .L_pool_66:
     .word 0x00005632
 .L_pool_67:
@@ -791,7 +791,7 @@
     strh	r1, [r0, #0]
     b	.L_skip_37
 .L_pool_69:
-    .word 0x020278D0
+    .word PromptState
 .L_pool_70:
     .word 0x00000816
 .L_skip_36:
@@ -829,13 +829,13 @@
     b	.L_skip_19
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_71:
-    .word 0x02019EE0
+    .word UnkRam_02019EE0
 .L_pool_72:
-    .word 0x03000040
+    .word SysState
 .L_pool_73:
     .word 0x0000020A
 .L_pool_74:
-    .word 0x020278D0
+    .word PromptState
 .L_pool_75:
     .word 0x00000816
 .L_pool_76:
