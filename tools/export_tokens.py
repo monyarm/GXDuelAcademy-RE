@@ -28,9 +28,18 @@ def extract_json() -> list:
             '<HHHHBBHHH', rom.read(tokens.RECORDS + k * tokens.RECORD, tokens.RECORD))
         assert name1 == name2 and art == k + 1, k
         raw = rom.read(tokens.NAMES + name1, 64)
-        out.append({'ordinal': ordinal, 'name': textcodec.decode(raw[:raw.index(b'\0')]),
-                    'attribute': t.attr_name(attr), 'type': t.race_by_code(race)['en'],
-                    'level': level, 'atk': atk, 'def': df})
+        jp = struct.unpack('<HHHHBBHHH', rom.read(tokens.JP_RECORDS + k * tokens.RECORD, tokens.RECORD))
+        assert (jp[0],) + jp[3:] == (ordinal, art, attr, race, level, atk, df), f'JP record {k} differs'
+        def jp_text(off):
+            data = rom.read(tokens.JP_NAMES + off, 64)
+            return textcodec.decode_jp(data[:data.index(b'\0')])
+        entry = {'ordinal': ordinal, 'name': textcodec.decode(raw[:raw.index(b'\0')]),
+                 'name_jp': jp_text(jp[1]),
+                 'attribute': t.attr_name(attr), 'type': t.race_by_code(race)['en'],
+                 'level': level, 'atk': atk, 'def': df}
+        if jp_text(jp[2]) != entry['name_jp']:
+            entry['reading_jp'] = jp_text(jp[2])
+        out.append(entry)
     return out
 
 

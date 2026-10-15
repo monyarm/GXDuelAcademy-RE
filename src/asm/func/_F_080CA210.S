@@ -21,7 +21,7 @@
     bl	FastClearMemory
     movs	r1, #161
     lsl	r1, r1, #5
-    ldr	r3, =0x095229C8
+    ldr	r3, =bg_puzzle_map_2
     movs	r0, #1
     str	r0, [sp, #0]
     add	r0, r7, #0

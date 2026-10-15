@@ -34,7 +34,7 @@
     bl	F_080C9FCC
     str	r6, [sp, #0]
     ldr	r0, =0x0600D0C0
-    ldr	r1, =0x09522EC8
+    ldr	r1, =bg_puzzle_map_3
     movs	r2, #136
     lsl	r2, r2, #2
     movs	r3, #1
@@ -85,7 +85,7 @@
     movs	r1, #144
     lsl	r1, r1, #1
     ldr	r2, =0x0600D000
-    ldr	r3, =0x09522F48
+    ldr	r3, =bg_puzzle_map_4
     bl	F_080C9DA4
     add	r7, #1
     ldrh	r2, [r5, #0]
@@ -128,7 +128,7 @@
     movs	r1, #136
     lsl	r1, r1, #2
     ldr	r2, =0x0600D000
-    ldr	r3, =0x09522EC8
+    ldr	r3, =bg_puzzle_map_3
     bl	F_080C9DA4
     add	r7, #2
     ldr	r0, =0x02019E32

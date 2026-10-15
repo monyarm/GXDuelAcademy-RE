@@ -35,16 +35,16 @@
     add	r0, r2, #0
     strh	r0, [r1, #0]
     ldr	r0, =0x06000020
-    ldr	r1, =0x091E10D8
+    ldr	r1, =bg_final_countdown
     movs	r2, #251
     lsl	r2, r2, #7
     bl	LoadDataInWordChuncks
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r1, =0x091EDE58
+    ldr	r1, =bg_final_countdown_pal_0
     movs	r2, #128
     bl	LoadDataInWordChuncks
-    ldr	r1, =0x091E8E58
+    ldr	r1, =bg_final_countdown_map_0
     ldr	r2, =0x00002620
     str	r5, [sp, #0]
     add	r0, r4, #0
@@ -61,7 +61,7 @@
     asr	r0, r0, #1
     orr	r1, r0
     lsl	r1, r1, #11
-    ldr	r0, =0x091E9E58
+    ldr	r0, =bg_final_countdown_map_1
     add	r1, r1, r0
     movs	r0, #0
     str	r0, [sp, #0]
@@ -86,7 +86,7 @@
     asr	r0, r0, #1
     orr	r1, r0
     lsl	r1, r1, #11
-    ldr	r0, =0x091EBE58
+    ldr	r0, =bg_final_countdown_map_2
     add	r1, r1, r0
     movs	r0, #0
     str	r0, [sp, #0]

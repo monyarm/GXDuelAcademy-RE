@@ -21,7 +21,7 @@
     lsr	r1, r1, #11
     ldr	r3, =0x06011400
     add	r1, r1, r3
-    ldr	r0, =0x09271990
+    ldr	r0, =ui_deck_command_arrows
     movs	r2, #8
     add	r3, r5, #0
     bl	F_080B0998
@@ -34,7 +34,7 @@
     lsr	r1, r1, #11
     ldr	r0, =0x06011400
     add	r1, r1, r0
-    ldr	r0, =0x09459318
+    ldr	r0, =ui_deck_edit_commands
     movs	r2, #32
     add	r3, r5, #0
     bl	F_080B0998

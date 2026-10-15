@@ -5,14 +5,14 @@
     push	{r6}
     movs	r4, #160
     lsl	r4, r4, #19
-    ldr	r0, =0x0944D1CC
+    ldr	r0, =ui_system_debug_font_pal
     mov	r8, r0
     add	r0, r4, #0
     mov	r1, r8
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06004000
-    ldr	r6, =0x0944D1EC
+    ldr	r6, =ui_system_debug_font
     add	r1, r6, #0
     movs	r2, #128
     bl	LoadDataInWordChuncks

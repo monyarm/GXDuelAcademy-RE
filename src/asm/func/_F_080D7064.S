@@ -2,16 +2,16 @@
 .thumb
     push	{lr}
     ldr	r0, =0x05000260
-    ldr	r1, =0x0952A168
+    ldr	r1, =ui_pack_ui_pack_icons_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010800
-    ldr	r1, =0x09529E68
+    ldr	r1, =ui_pack_ui_pack_icons
     movs	r2, #12
     movs	r3, #2
     bl	F_080E3D74
     ldr	r0, =0x05000220
-    ldr	r1, =0x09529BA8
+    ldr	r1, =ui_password_ui_password_digits_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010200
@@ -20,20 +20,20 @@
     movs	r3, #6
     bl	F_080E3D74
     ldr	r0, =0x05000240
-    ldr	r1, =0x09529E48
+    ldr	r1, =ui_pack_ui_pack_digits_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010020
-    ldr	r1, =0x09529BC8
+    ldr	r1, =ui_pack_ui_pack_digits
     movs	r2, #10
     movs	r3, #2
     bl	F_080E3D74
     ldr	r0, =0x05000200
-    ldr	r1, =0x0952AA88
+    ldr	r1, =ui_pack_buttons_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06011000
-    ldr	r1, =0x0952A188
+    ldr	r1, =ui_pack_buttons
     movs	r2, #18
     movs	r3, #4
     bl	F_080E3D74

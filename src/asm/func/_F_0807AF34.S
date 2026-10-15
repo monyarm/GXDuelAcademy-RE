@@ -51,7 +51,7 @@
     .ltorg
 .L_skip_2:
     ldr	r3, =0x02028160
-    ldr	r2, =0x097D6440
+    ldr	r2, =field_positions_0
     mov	r0, ip
     add	r1, r6, r0
     lsl	r0, r7, #4

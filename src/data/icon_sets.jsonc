@@ -3,6 +3,8 @@
   // palette per icon.  "tiles"/"palettes" are file offsets; the icon count
   // is (palettes - tiles) / 128 and must match "names" (ROM order).
   // Exported to src/png/icons/<set>/<name>.png by tools/export_icons.py.
+  // "palette" instead of "palettes": one palette shared by the whole set;
+  // "names_from": the coded rows of a type CSV, in code order.
   "attribute_small": {
     "tiles": "0x10BC138", "palettes": "0x10BC538",
     "names": ["light", "dark", "water", "fire", "earth", "wind", "spell", "trap"]
@@ -10,5 +12,17 @@
   "attribute_large": {
     "tiles": "0x10BC638", "palettes": "0x10BCA38",
     "names": ["light", "dark", "water", "fire", "earth", "wind", "spell", "trap"]
+  },
+  // Spell/Trap subtype icons (counter, field, equip, continuous, quick-play,
+  // ritual) with one shared palette (also the duel checkbox's)
+  "spell_trap": {
+    "tiles": "0x10BD7B8", "palette": "0x10BDAB8",
+    "names_from": "spelltrap_subtypes.csv"
+  },
+  // Deck list marks (_F_080AF788): effect monster (_F_080DD1CC), Toon
+  // (_F_080DCDC0), Union (_F_080DCE58), Spirit (_F_080DCE18)
+  "deck_marks": {
+    "tiles": "0x145D7B8", "palettes": "0x145D9B8",
+    "names": ["effect", "toon", "union", "spirit"]
   }
 }

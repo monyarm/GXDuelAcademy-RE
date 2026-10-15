@@ -90,7 +90,7 @@
     add	r0, r5, #0
     bl	F_08051088
     add	r2, r0, #0
-    ldr	r1, =0x097D9B78
+    ldr	r1, =upkeep_costs
     lsl	r0, r2, #2
     add	r7, r0, r1
     ldrb	r1, [r7, #1]
@@ -308,7 +308,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
-    ldr	r1, =0x097D9B78
+    ldr	r1, =upkeep_costs
     lsl	r0, r2, #2
     add	r0, r0, r1
     mov	ip, r0

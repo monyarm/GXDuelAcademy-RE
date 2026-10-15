@@ -44,7 +44,7 @@
     beq	.L_skip_5
     add	r0, r4, #0
     bl	F_080DD924
-    ldr	r2, =0x097F3C4C
+    ldr	r2, =card_stat_text
     lsl	r1, r0, #2
     add	r1, r1, r0
     lsl	r1, r1, #2

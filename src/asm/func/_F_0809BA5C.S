@@ -16,7 +16,7 @@
     strh	r4, [r0, #0]
     bl	BgResetOffsets
     ldr	r0, =0x06017A00
-    ldr	r1, =0x09114128
+    ldr	r1, =ui_duel_arrow_parts + 0xA0
     movs	r2, #4
     str	r2, [sp, #0]
     movs	r2, #1
@@ -28,16 +28,16 @@
     add	r0, r2, #0
     strh	r0, [r1, #30]
     ldr	r0, =0x06014000
-    ldr	r1, =ui_coin
+    ldr	r1, =ui_duel_coin
     movs	r2, #16
     movs	r3, #10
     bl	F_080E3D74
     ldr	r0, =0x050002E0
-    ldr	r1, =ui_coin_pal
+    ldr	r1, =ui_duel_coin_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r5, =0x020281AC
-    ldr	r6, =ui_coin_layout
+    ldr	r6, =ui_duel_coin_layout
     ldr	r0, =0x02000007
     mov	r8, r0
     add	r0, r5, #0

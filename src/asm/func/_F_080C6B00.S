@@ -36,12 +36,12 @@
     lsl	r1, r1, #3
     bl	FastClearMemory
     ldr	r0, =0x060161C0
-    ldr	r1, =0x094F50E4
+    ldr	r1, =ui_pda_record_digits
     movs	r2, #11
     movs	r3, #2
     bl	F_080E3D74
     ldr	r0, =0x05000300
-    ldr	r1, =0x094F53A4
+    ldr	r1, =ui_pda_record_digits_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     bl	F_080C68AC

@@ -5,7 +5,11 @@ row-major order at a fixed width, no map.
   python3 tools/tile_images.py export [--force] -> src/png/<key>.png (+ .bitcorr)
   python3 tools/tile_images.py format           -> tmp/generated/<key>.S
 The generated file holds the image's own palette (if any) followed by its
-tiles; labels <key with / as _> and <...>_pal."""
+tiles; labels <key with / as _> and <...>_pal.  "sized": the tiles carry a
+u32 byte count before them (the label marks it) and are padded to 16
+bytes after ("tiles" is still the offset of the first tile).  A palette
+not next to the tiles is written to <key>_palette.S, included at its own
+place."""
 
 import os
 import struct
@@ -27,7 +31,8 @@ def images() -> dict:
             if k in e:
                 e[k] = int(e[k], 16)
         if 'palette' in e:
-            assert e['palette'] + 2 * e['colors'] == e['tiles'], f'{key}: palette must precede the tiles'
+            tile_end = e['tiles'] + 8 * e['bpp'] * e['count'] + (4 if e.get('sized') else 0)
+            e['palette_apart'] = not (e['palette'] + 2 * e['colors'] == e['tiles'] or e['palette'] == tile_end)
         out[key] = e
     return out
 
@@ -65,9 +70,15 @@ def fmt() -> None:
         assert im.ctype == 3 and im.w == 8 * e['width'], _png(key)
         label = key.replace('/', '_')
         w = asmout.Writer().raw(asmout.header('tile_images.py'))
+        pal_first = 'palette' in e and e['palette'] < e['tiles']
         if 'palette' in e:
             pal = bitcorr.apply(_png(key)[:-4] + '.bitcorr', [bgr(*c) for c in im.palette[:e['colors']]])
-            w.label(label + '_pal').hwords(pal)
+            pw = asmout.Writer().label(label + '_pal').hwords(pal)
+            if e['palette_apart']:   # its own include, at the palette's place
+                asmout.write_file(paths.generated(key + '_palette.S'),
+                                  asmout.header('tile_images.py') + pw.text())
+            elif pal_first:
+                w.raw(pw.text())
         out = bytearray()
         for t in range(e['count']):
             vals = [im.value((t % e['width']) * 8 + i % 8, (t // e['width']) * 8 + i // 8)[0] for i in range(64)]
@@ -81,7 +92,12 @@ def fmt() -> None:
         os.makedirs(os.path.dirname(bin_path), exist_ok=True)
         with open(bin_path, 'wb') as f:
             f.write(out)
-        w.label(label).raw(f'    .incbin "{rel}"')
+        if e.get('sized'):
+            w.label(label).words([len(out)]).raw(f'    .incbin "{rel}"').balign(16)
+        else:
+            w.label(label).raw(f'    .incbin "{rel}"')
+        if 'palette' in e and not pal_first and not e['palette_apart']:
+            w.raw(pw.text())
         asmout.write_file(paths.generated(key + '.S'), w.text())
 
 

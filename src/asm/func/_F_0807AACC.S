@@ -10,7 +10,7 @@
     lsl	r1, r1, #5
     bl	FastClearMemory
     ldr	r0, =0x06005A00
-    ldr	r1, =0x09271D90
+    ldr	r1, =ui_duel_field_zones_a
     movs	r2, #162
     lsl	r2, r2, #4
     bl	LoadDataInWordChuncks
@@ -31,7 +31,7 @@
     lsl	r2, r2, #4
     bl	LoadDataInWordChuncks
     ldr	r2, =0x06001000
-    ldr	r1, =0x09104C7C
+    ldr	r1, =duel_field_maps
     ldrb	r4, [r4, #3]
     lsl	r0, r4, #29
     lsr	r0, r0, #30
@@ -39,7 +39,7 @@
     add	r0, r0, r1
     ldr	r4, [r0, #0]
     movs	r0, #0
-    ldr	r1, =0x092727B0
+    ldr	r1, =sprites_field_card_back_a
     mov	ip, r1
     ldr	r7, =0x000003FF
 .L_loop_2:
@@ -72,7 +72,7 @@
     movs	r3, #4
     bl	F_080E3D74
     ldr	r0, =0x06010740
-    ldr	r1, =0x092728B0
+    ldr	r1, =sprites_field_card_slot
     movs	r2, #2
     movs	r3, #4
     bl	F_080E3D74

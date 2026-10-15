@@ -25,7 +25,7 @@
     blt	.L_skip
     add	r4, #6
 .L_skip:
-    ldr	r1, =0x097EFA58
+    ldr	r1, =deck_edit_columns + 4
     ldr	r2, =0x000070C0
     add	r0, r5, r2
     ldr	r0, [r0, #0]

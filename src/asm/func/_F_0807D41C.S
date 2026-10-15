@@ -432,7 +432,7 @@
     bge	.L_skip_42
     neg	r2, r2
 .L_skip_42:
-    ldr	r1, =0x097F4578
+    ldr	r1, =sine_table
     movs	r0, #127
     and	r0, r4
     lsl	r0, r0, #1

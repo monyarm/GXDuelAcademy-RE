@@ -27,7 +27,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r7, =0x097F4578
+    ldr	r7, =sine_table
     lsl	r1, r1, #24
     lsr	r1, r1, #27
     movs	r2, #116
@@ -168,7 +168,7 @@
     add	r0, r4, #0
     bl	F_080D7978
 .L_skip_5:
-    ldr	r2, =0x097F4578
+    ldr	r2, =sine_table
     ldr	r4, =0x0203B540
     movs	r0, #115
     add	r0, r0, r4
@@ -268,7 +268,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r7, =0x097F4578
+    ldr	r7, =sine_table
     lsl	r1, r1, #24
     lsr	r1, r1, #27
     movs	r5, #116
@@ -410,7 +410,7 @@
     add	r0, r4, #0
     bl	F_080D7978
 .L_skip_10:
-    ldr	r2, =0x097F4578
+    ldr	r2, =sine_table
     ldr	r4, =0x0203B540
     movs	r0, #115
     add	r0, r0, r4

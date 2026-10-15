@@ -12,7 +12,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r1, =0x097F08A4
+    ldr	r1, =tutorial_scripts
     ldr	r3, =0x02028250
     ldrh	r2, [r3, #0]
     lsl	r0, r2, #23

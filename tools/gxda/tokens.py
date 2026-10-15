@@ -10,7 +10,13 @@ ROM (file offsets):
   0x10A0648  art, per token 64-color palette (128 B) + 80x80 8bpp bitmap
   0x10B51C8  thumbnails, 32x32 8bpp (1024 B) per art index incl. dummy 0
   0x10B89C8  thumbnail palettes, 32 colors (64 B) per art index incl. 0
-Record count = (art pointer table - records) // 16."""
+Record count = (art pointer table - records) // 16.
+
+Unused JP data (left from the Japanese build, before the EN data):
+  0x10A01C4  JP name pool (glyph pairs, gxda.textcodec decode_jp), per
+             token its name then its kana reading, each padded to 2 bytes
+  0x10A03BE  JP records: as the EN records with the name and reading offsets
+  0x10A048E  u16 token count"""
 
 import json
 import os
@@ -19,6 +25,7 @@ from gxda import paths
 
 JSON = os.path.join(paths.DATA_DIR, 'tokens.json')
 NAMES, RECORDS, ART_TABLE = 0x10A0490, 0x10A053E, 0x10A0610
+JP_NAMES, JP_RECORDS = 0x10A01C4, 0x10A03BE
 RECORD = 16
 COUNT = (ART_TABLE - RECORDS) // RECORD
 ART, ART_PAL, ART_BMP = 0x10A0648, 128, 6400

@@ -18,7 +18,7 @@
     ldrb	r3, [r5, #14]
     lsr	r2, r3, #3
     lsl	r2, r2, #7
-    ldr	r3, =0x092729B0
+    ldr	r3, =sprites_field_hands_a
     add	r2, r2, r3
     add	r1, r1, r2
     movs	r2, #16

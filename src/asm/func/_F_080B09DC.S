@@ -33,14 +33,14 @@
     lsr	r1, r1, #11
     ldr	r2, =0x06011400
     add	r1, r1, r2
-    ldr	r0, =0x09459318
+    ldr	r0, =ui_deck_edit_commands
     movs	r2, #32
     movs	r3, #21
     bl	F_080B0998
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    ldr	r6, =0x09459318
+    ldr	r6, =ui_deck_edit_commands
     lsl	r1, r4, #1
     add	r1, r1, r4
     lsl	r1, r1, #16

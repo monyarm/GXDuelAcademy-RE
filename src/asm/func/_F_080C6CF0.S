@@ -45,7 +45,7 @@
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30
     lsr	r1, r1, #25
-    ldr	r2, =0x094F34C4
+    ldr	r2, =ui_pda_dp_digits_pal_slifer
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks

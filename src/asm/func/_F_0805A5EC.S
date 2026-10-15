@@ -41,7 +41,7 @@
     add	r0, #126
     cmp	r1, r0
     beq	.L_skip_2
-    ldr	r0, =0x097D9B90
+    ldr	r0, =ritual_table
     add	r0, r5, r0
     ldr	r1, [r0, #0]
     lsl	r1, r1, #6
@@ -53,7 +53,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r0, =0x097D9B90
+    ldr	r0, =ritual_table
     add	r0, r5, r0
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #19
@@ -70,7 +70,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x097D9B90
+    ldr	r0, =ritual_table
     add	r4, r5, r0
     ldrh	r2, [r4, #0]
     lsl	r0, r2, #19

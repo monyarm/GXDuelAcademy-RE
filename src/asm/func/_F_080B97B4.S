@@ -73,7 +73,7 @@
     ldr	r0, =0x0200AAA0
     movs	r1, #70
     str	r1, [sp, #0]
-    ldr	r1, =0x09457A58
+    ldr	r1, =scene_deck_part_marks
     str	r1, [sp, #4]
     movs	r1, #2
     movs	r2, #0

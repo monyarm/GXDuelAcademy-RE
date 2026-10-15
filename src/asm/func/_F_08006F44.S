@@ -36,7 +36,7 @@
     .word .L_case_15
     .word .L_case_16
 .L_case:
-    ldr	r0, =0x097D8138
+    ldr	r0, =demo_power_bond_lines
     bl	AnnounceMove
     b	.L_skip_3
     .ltorg
@@ -67,7 +67,7 @@
     lsl	r0, r1, #1
     add	r0, r0, r1
     lsl	r0, r0, #2
-    ldr	r1, =0x097D8138
+    ldr	r1, =demo_power_bond_lines
     add	r0, r0, r1
     bl	AnnounceMove
     ldrh	r1, [r5, #0]
@@ -116,7 +116,7 @@
     bl	F_080220D4
     ldr	r0, =0x00008017
     bl	F_080220D4
-    ldr	r0, =0x097D8198
+    ldr	r0, =demo_power_bond_lines_8
     bl	AnnounceMove
     ldr	r2, =PlayerDuelData
     ldr	r0, =0x00005634
@@ -125,7 +125,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r0, =0x097D81A4
+    ldr	r0, =demo_power_bond_lines_9
     bl	AnnounceMove
     ldr	r2, =PlayerDuelData
     ldr	r1, =0x00005634

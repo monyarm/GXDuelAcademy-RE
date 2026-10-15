@@ -36,25 +36,25 @@
     movs	r3, #10
     bl	CardPileBackgroundLoad
     ldr	r0, =0x05000280
-    ldr	r1, =0x0950F874
+    ldr	r1, =ui_pda_green_panel_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010200
-    ldr	r1, =0x0950EC74
+    ldr	r1, =ui_pda_green_panel
     movs	r2, #12
     movs	r3, #8
     bl	F_080E3D74
     ldr	r0, =0x05000240
-    ldr	r1, =0x0950F9D4
+    ldr	r1, =ui_pda_red_arrows_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06016180
-    ldr	r1, =0x0950F894
+    ldr	r1, =ui_pda_red_arrows
     movs	r2, #5
     movs	r3, #2
     bl	F_080E3D74
     ldr	r0, =0x05000260
-    ldr	r1, =ui_number_glyphs_pal_normal
+    ldr	r1, =ui_duel_number_glyphs_pal_normal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010800

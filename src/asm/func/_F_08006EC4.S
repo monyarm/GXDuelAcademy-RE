@@ -39,7 +39,7 @@
 .L_skip_4:
     strh	r0, [r1, #0]
 .L_skip_3:
-    ldr	r0, =0x097D80C0
+    ldr	r0, =demo_power_bond_setup
     movs	r1, #15
     bl	F_08007F58
     ldr	r1, =PlayerDuelData

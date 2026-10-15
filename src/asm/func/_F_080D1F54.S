@@ -568,7 +568,7 @@
     bls	.L_skip_26
     movs	r2, #64
 .L_skip_26:
-    ldr	r0, =0x097F4578
+    ldr	r0, =sine_table
     movs	r3, #0
     ldrsh	r1, [r0, r3]
     lsl	r0, r1, #1

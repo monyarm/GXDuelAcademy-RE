@@ -69,7 +69,7 @@
     lsl	r0, r7, #5
     ldr	r3, =0x06013300
     add	r0, r0, r3
-    ldr	r1, =0x097D54A0
+    ldr	r1, =island_map_sprites_a
     ldrh	r5, [r5, #6]
     lsl	r2, r5, #7
     ldr	r1, [r1, #0]

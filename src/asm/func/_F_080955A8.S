@@ -23,7 +23,7 @@
     add	r1, r1, r0
     ldr	r4, [r1, #0]
     ldr	r0, =0x05000380
-    ldr	r1, =0x09112FA8
+    ldr	r1, =ui_duel_cursor_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x020278D0

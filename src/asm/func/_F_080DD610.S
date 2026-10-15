@@ -8,7 +8,7 @@
     lsr	r0, r0, #15
     add	r0, r0, r1
     ldrh	r4, [r0, #0]
-    ldr	r1, =0x097F3BE4
+    ldr	r1, =same_name_cards
 .L_loop:
     ldrh	r0, [r1, #0]
     cmp	r4, r0
@@ -33,7 +33,7 @@
     ldr	r1, =card_number_to_id
     lsr	r0, r0, #15
     add	r0, r0, r1
-    ldr	r1, =0x097F3BE4
+    ldr	r1, =same_name_cards
 .L_loop_2:
     ldrh	r3, [r0, #0]
     ldrh	r4, [r1, #0]

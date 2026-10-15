@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     sub	sp, #4
     ldr	r0, =0x06000020
-    ldr	r1, =0x0972950C
+    ldr	r1, =bg_title_scenery
     movs	r2, #199
     lsl	r2, r2, #5
     bl	LoadDataInWordChuncks
@@ -22,13 +22,13 @@
     lsl	r2, r3, #1
     add	r2, r2, r3
     lsl	r2, r2, #6
-    ldr	r3, =0x0973427C
+    ldr	r3, =bg_title_scenery_palettes
     add	r2, r2, r3
     add	r1, r1, r2
     movs	r2, #192
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0600F000
-    ldr	r1, =0x09731A0C
+    ldr	r1, =bg_title_scenery_map_0
     ldr	r2, =0x00004020
     movs	r3, #0
     str	r3, [sp, #0]

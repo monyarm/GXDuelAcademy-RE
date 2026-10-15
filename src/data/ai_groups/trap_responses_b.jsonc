@@ -1,9 +1,0 @@
-// AI card group "trap_responses_b" from original.gba
-// (tools/export_ai_groups.py).  rom 17E15D8..17E15F0.
-// trap/negate responses (continuation)
-// Record order is AUTHORED (AI priority) - preserve it.
-{
-  "43487744": ["16970158", "42364257", "55608151"],  // White Hole -> Call of the Grave, Anti Raigeki, Gryphon Wing
-  "5318639": ["61740673", "77414722", "3819470"],  // Mystical Space Typhoon -> Imperial Order, Magic Jammer, Seven Tools of the Bandit
-  "71466592": ["98502113", "13026402", "56058888"]  // Maryokutai -> Dark Paladin, A-Team: Trap Disposal Unit, Royal Surrender
-}

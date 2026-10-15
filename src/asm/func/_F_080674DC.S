@@ -27,24 +27,15 @@
     .word .L_case_3
     .word .L_case_4
     .word .L_case_5
-    ldrb	r4, [r5, #22]
-    lsr	r6, r0, #32
-    ldrb	r4, [r5, #22]
-    lsr	r6, r0, #32
-    ldrb	r4, [r5, #22]
-    lsr	r6, r0, #32
-    ldrb	r4, [r5, #22]
-    lsr	r6, r0, #32
-    ldrb	r4, [r5, #22]
-    lsr	r6, r0, #32
-    ldrb	r0, [r7, #16]
-    lsr	r6, r0, #32
-    ldrb	r4, [r0, #20]
-    lsr	r6, r0, #32
-    ldrb	r4, [r7, #20]
-    lsr	r6, r0, #32
-    ldrb	r4, [r2, #22]
-    lsr	r6, r0, #32
+    .word F_08067DAC
+    .word F_08067DAC
+    .word F_08067DAC
+    .word F_08067DAC
+    .word F_08067DAC
+    .word .L_case_6
+    .word .L_case_7
+    .word .L_case_8
+    .word .L_case_9
 .L_case:
     movs	r0, #2
     ldrb	r1, [r5, #0]
@@ -52,16 +43,16 @@
     lsl	r0, r0, #24
     lsr	r4, r0, #24
     cmp	r4, #0
-    beq	.L_skip_2
+    beq	.L_skip_3
     ldr	r0, [r5, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
     bl	F_080666B8
     movs	r0, #59
     cmp	r7, #0
-    beq	.L_skip_3
+    beq	.L_skip_2
     ldr	r0, =0x0000803B
-.L_skip_3:
+.L_skip_2:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
@@ -69,7 +60,7 @@
     bl	DrawDialogueNumber
     bl	F_08067E18
     .ltorg
-.L_skip_2:
+.L_skip_3:
     bl	F_08066668
     lsl	r0, r0, #16
     cmp	r0, #0
@@ -107,83 +98,83 @@ F_08067586:
     ldr	r0, =0x000015D2
     cmp	r1, r0
     bne	.L_skip_5
-    b	.L_skip_6
+    b	.L_skip_32
 .L_skip_5:
     cmp	r1, r0
-    bgt	.L_skip_7
+    bgt	.L_skip_9
     ldr	r0, =0x000013A7
     cmp	r1, r0
-    bne	.L_skip_8
-    b	.L_skip_9
-.L_skip_8:
+    bne	.L_skip_6
+    b	.L_skip_23
+.L_skip_6:
     cmp	r1, r0
-    bgt	.L_skip_10
+    bgt	.L_skip_7
     ldr	r0, =0x00001184
     cmp	r1, r0
-    beq	.L_skip_11
+    beq	.L_skip_16
     ldr	r0, =0x00001397
     cmp	r1, r0
-    beq	.L_skip_12
-    b	.L_skip_13
+    beq	.L_skip_20
+    b	.L_skip_36
     .hword 0x0000   @ pad to 4-byte boundary before the pool
-    .ltorg
-.L_skip_10:
-    ldr	r0, =0x00001419
-    cmp	r1, r0
-    bne	.L_skip_14
-    b	.L_skip_6
-.L_skip_14:
-    ldr	r0, =0x00001566
-    b	.L_skip_15
     .ltorg
 .L_skip_7:
+    ldr	r0, =0x00001419
+    cmp	r1, r0
+    bne	.L_skip_8
+    b	.L_skip_32
+.L_skip_8:
+    ldr	r0, =0x00001566
+    b	.L_skip_14
+    .ltorg
+.L_skip_9:
     ldr	r0, =0x00001829
     cmp	r1, r0
-    bne	.L_skip_16
-    b	.L_skip_17
-.L_skip_16:
+    bne	.L_skip_10
+    b	.L_skip_35
+.L_skip_10:
     cmp	r1, r0
-    bgt	.L_skip_18
+    bgt	.L_skip_11
     ldr	r0, =0x00001643
     cmp	r1, r0
-    beq	.L_skip_19
+    beq	.L_skip_24
     ldr	r0, =0x000017ED
     cmp	r1, r0
-    beq	.L_skip_20
-    b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-    .ltorg
-.L_skip_18:
-    ldr	r0, =0x00001912
-    cmp	r1, r0
-    bne	.L_skip_21
-    b	.L_skip_6
-.L_skip_21:
-    cmp	r1, r0
-    bgt	.L_skip_22
-    sub	r0, #32
-    cmp	r1, r0
-    beq	.L_skip_23
-    b	.L_skip_13
-    .ltorg
-.L_skip_22:
-    ldr	r0, =0x00001915
-.L_skip_15:
-    cmp	r1, r0
-    bne	.L_skip_24
-    b	.L_skip_6
-.L_skip_24:
-    b	.L_skip_13
+    beq	.L_skip_26
+    b	.L_skip_36
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
+    ldr	r0, =0x00001912
+    cmp	r1, r0
+    bne	.L_skip_12
+    b	.L_skip_32
+.L_skip_12:
+    cmp	r1, r0
+    bgt	.L_skip_13
+    sub	r0, #32
+    cmp	r1, r0
+    beq	.L_skip_28
+    b	.L_skip_36
+    .ltorg
+.L_skip_13:
+    ldr	r0, =0x00001915
+.L_skip_14:
+    cmp	r1, r0
+    bne	.L_skip_15
+    b	.L_skip_32
+.L_skip_15:
+    b	.L_skip_36
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_16:
     movs	r0, #1
     ldrb	r2, [r5, #0]
     and	r0, r2
     cmp	r0, #0
-    beq	.L_skip_25
-    b	.L_skip_13
-.L_skip_25:
+    beq	.L_skip_17
+    b	.L_skip_36
+.L_skip_17:
     ldrh	r3, [r5, #2]
     lsl	r0, r3, #19
     lsr	r0, r0, #24
@@ -191,29 +182,29 @@ F_08067586:
     bl	F_0800DDC0
     lsl	r0, r0, #16
     cmp	r0, #0
-    bne	.L_skip_26
-    b	.L_skip_13
-.L_skip_26:
+    bne	.L_skip_18
+    b	.L_skip_36
+.L_skip_18:
     movs	r0, #59
     cmp	r7, #0
-    beq	.L_skip_27
+    beq	.L_skip_19
     ldr	r0, =0x0000803B
-.L_skip_27:
+.L_skip_19:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #14
-    b	.L_skip_28
+    b	.L_skip_30
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_12:
+.L_skip_20:
     movs	r0, #1
     ldrb	r4, [r5, #0]
     and	r0, r4
     cmp	r0, #0
-    beq	.L_skip_29
-    b	.L_skip_13
-.L_skip_29:
+    beq	.L_skip_21
+    b	.L_skip_36
+.L_skip_21:
     ldrh	r1, [r5, #2]
     lsl	r0, r1, #19
     lsr	r0, r0, #24
@@ -221,19 +212,19 @@ F_08067586:
     bl	F_0800DDC0
     lsl	r0, r0, #16
     cmp	r0, #0
-    beq	.L_skip_13
+    beq	.L_skip_36
     movs	r0, #59
     cmp	r7, #0
-    beq	.L_skip_30
+    beq	.L_skip_22
     ldr	r0, =0x0000803B
-.L_skip_30:
+.L_skip_22:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #14
-    b	.L_skip_28
+    b	.L_skip_30
     .ltorg
-.L_skip_9:
+.L_skip_23:
     lsr	r2, r6, #24
     ldrh	r3, [r5, #2]
     lsl	r0, r3, #19
@@ -245,23 +236,23 @@ F_08067586:
     bl	F_08059478
     ldrb	r0, [r5, #11]
     add	r0, #1
-    b	.L_skip_31
-.L_skip_19:
+    b	.L_skip_86
+.L_skip_24:
     movs	r0, #59
     cmp	r7, #0
-    beq	.L_skip_32
+    beq	.L_skip_25
     ldr	r0, =0x0000803B
-.L_skip_32:
+.L_skip_25:
     lsr	r1, r6, #24
-    b	.L_skip_33
+    b	.L_skip_34
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_20:
+.L_skip_26:
     movs	r0, #1
     ldrb	r4, [r5, #0]
     and	r0, r4
     cmp	r0, #0
-    bne	.L_skip_13
+    bne	.L_skip_36
     ldrh	r1, [r5, #2]
     lsl	r0, r1, #19
     lsr	r0, r0, #24
@@ -269,64 +260,64 @@ F_08067586:
     bl	F_0800DDC0
     lsl	r0, r0, #16
     cmp	r0, #0
-    beq	.L_skip_13
+    beq	.L_skip_36
     movs	r0, #59
     cmp	r7, #0
-    beq	.L_skip_34
+    beq	.L_skip_27
     ldr	r0, =0x0000803B
-.L_skip_34:
+.L_skip_27:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #14
-    b	.L_skip_28
+    b	.L_skip_30
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_23:
+.L_skip_28:
     movs	r0, #1
     ldrb	r2, [r5, #0]
     and	r0, r2
     cmp	r0, #0
-    bne	.L_skip_13
+    bne	.L_skip_36
     movs	r0, #59
     cmp	r7, #0
-    beq	.L_skip_35
+    beq	.L_skip_29
     ldr	r0, =0x0000803B
-.L_skip_35:
+.L_skip_29:
     lsr	r1, r6, #24
     movs	r2, #27
-.L_skip_28:
+.L_skip_30:
     bl	DrawDialogueNumber
     movs	r0, #1
     cmp	r7, #0
-    beq	.L_skip_36
+    beq	.L_skip_31
     ldr	r0, =0x00008001
-.L_skip_36:
+.L_skip_31:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     bl	F_08022084
-    b	.L_skip_13
+    b	.L_skip_36
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_6:
+.L_skip_32:
     movs	r2, #59
     cmp	r7, #0
-    beq	.L_skip_37
+    beq	.L_skip_33
     ldr	r2, =0x0000803B
-.L_skip_37:
+.L_skip_33:
     ldr	r0, =0x02020C20
     ldr	r1, [r0, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     add	r0, r2, #0
-.L_skip_33:
+.L_skip_34:
     movs	r2, #14
     bl	DrawDialogueNumber
-    b	.L_skip_13
+    b	.L_skip_36
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_17:
+.L_skip_35:
     lsl	r0, r7, #31
     lsr	r1, r6, #24
     ldr	r2, =0x24600000
@@ -339,12 +330,12 @@ F_08067586:
     lsl	r2, r2, #16
     orr	r1, r2
     bl	F_080234F4
-.L_skip_13:
+.L_skip_36:
     movs	r0, #3
     cmp	r7, #0
-    beq	.L_skip_38
+    beq	.L_skip_37
     ldr	r0, =0x00008003
-.L_skip_38:
+.L_skip_37:
     ldr	r5, =0x02020C20
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
@@ -355,9 +346,9 @@ F_08067586:
     ldrb	r3, [r5, #0]
     and	r0, r3
     cmp	r0, #0
-    beq	.L_skip_39
-    b	.L_skip_40
-.L_skip_39:
+    beq	.L_skip_38
+    b	.L_skip_56
+.L_skip_38:
     ldr	r3, =card_number_to_id
     ldr	r4, =PlayerDuelData
     mov	sl, r4
@@ -391,40 +382,40 @@ F_08067586:
     ldrh	r1, [r0, #0]
     ldr	r0, =0x00001643
     cmp	r1, r0
-    beq	.L_skip_41
+    beq	.L_skip_46
     cmp	r1, r0
-    bgt	.L_skip_42
+    bgt	.L_skip_39
     ldr	r0, =0x00001397
     cmp	r1, r0
-    beq	.L_skip_43
+    beq	.L_skip_42
     add	r0, #16
     cmp	r1, r0
-    beq	.L_skip_44
-    b	.L_skip_40
+    beq	.L_skip_45
+    b	.L_skip_56
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_39:
+    ldr	r0, =0x00001829
+    cmp	r1, r0
+    beq	.L_skip_52
+    cmp	r1, r0
+    bgt	.L_skip_40
+    sub	r0, #60
+    cmp	r1, r0
+    beq	.L_skip_48
+    b	.L_skip_56
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_40:
+    ldr	r0, =0x000018F2
+    cmp	r1, r0
+    bne	.L_skip_41
+    b	.L_skip_53
+.L_skip_41:
+    b	.L_skip_56
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_42:
-    ldr	r0, =0x00001829
-    cmp	r1, r0
-    beq	.L_skip_45
-    cmp	r1, r0
-    bgt	.L_skip_46
-    sub	r0, #60
-    cmp	r1, r0
-    beq	.L_skip_47
-    b	.L_skip_40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-    .ltorg
-.L_skip_46:
-    ldr	r0, =0x000018F2
-    cmp	r1, r0
-    bne	.L_skip_48
-    b	.L_skip_49
-.L_skip_48:
-    b	.L_skip_40
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-    .ltorg
-.L_skip_43:
     ldr	r0, [r5, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
@@ -432,20 +423,20 @@ F_08067586:
     bl	F_0800DDC0
     lsl	r0, r0, #16
     cmp	r0, #0
-    bne	.L_skip_50
-    b	.L_skip_40
-.L_skip_50:
+    bne	.L_skip_43
+    b	.L_skip_56
+.L_skip_43:
     movs	r0, #59
     cmp	r7, #1
-    beq	.L_skip_51
+    beq	.L_skip_44
     ldr	r0, =0x0000803B
-.L_skip_51:
+.L_skip_44:
     ldrh	r3, [r5, #2]
     lsl	r1, r3, #19
-    b	.L_skip_52
+    b	.L_skip_50
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_44:
+.L_skip_45:
     sub	r0, r6, r7
     lsr	r2, r4, #24
     ldr	r1, [r5, #0]
@@ -457,19 +448,19 @@ F_08067586:
     bl	F_08059478
     ldrb	r0, [r5, #11]
     add	r0, #1
-    b	.L_skip_31
-.L_skip_41:
+    b	.L_skip_86
+.L_skip_46:
     movs	r0, #59
     cmp	r7, #1
-    beq	.L_skip_53
+    beq	.L_skip_47
     ldr	r0, =0x0000803B
-.L_skip_53:
+.L_skip_47:
     lsr	r1, r4, #24
     movs	r2, #14
     bl	DrawDialogueNumber
-    b	.L_skip_40
+    b	.L_skip_56
     .ltorg
-.L_skip_47:
+.L_skip_48:
     ldr	r0, [r5, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
@@ -477,31 +468,31 @@ F_08067586:
     bl	F_0800DDC0
     lsl	r0, r0, #16
     cmp	r0, #0
-    beq	.L_skip_40
+    beq	.L_skip_56
     movs	r0, #59
     cmp	r7, #1
-    beq	.L_skip_54
+    beq	.L_skip_49
     ldr	r0, =0x0000803B
-.L_skip_54:
+.L_skip_49:
     ldrh	r4, [r5, #2]
     lsl	r1, r4, #19
-.L_skip_52:
+.L_skip_50:
     lsr	r1, r1, #24
     movs	r2, #14
     bl	DrawDialogueNumber
     movs	r0, #1
     cmp	r7, #1
-    beq	.L_skip_55
+    beq	.L_skip_51
     ldr	r0, =0x00008001
-.L_skip_55:
+.L_skip_51:
     ldrh	r5, [r5, #2]
     lsl	r1, r5, #19
     lsr	r1, r1, #24
     bl	F_08022084
-    b	.L_skip_40
+    b	.L_skip_56
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_45:
+.L_skip_52:
     lsr	r1, r4, #24
     mov	r0, r9
     and	r0, r1
@@ -522,7 +513,7 @@ F_08067586:
     ldrb	r1, [r1, #0]
     lsl	r0, r1, #27
     cmp	r0, #0
-    bge	.L_skip_40
+    bge	.L_skip_56
     sub	r0, r6, r7
     and	r0, r6
     lsl	r0, r0, #31
@@ -539,33 +530,33 @@ F_08067586:
     bl	F_080234F4
     ldrb	r0, [r5, #11]
     add	r0, #1
-    b	.L_skip_31
+    b	.L_skip_86
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_49:
+.L_skip_53:
     movs	r0, #59
     cmp	r7, #1
-    beq	.L_skip_56
+    beq	.L_skip_54
     ldr	r0, =0x0000803B
-.L_skip_56:
+.L_skip_54:
     lsr	r1, r4, #24
     movs	r2, #28
     bl	DrawDialogueNumber
     movs	r0, #1
     cmp	r7, #1
-    beq	.L_skip_57
+    beq	.L_skip_55
     ldr	r0, =0x00008001
-.L_skip_57:
+.L_skip_55:
     ldrh	r5, [r5, #2]
     lsl	r1, r5, #19
     lsr	r1, r1, #24
     bl	F_08022084
-.L_skip_40:
+.L_skip_56:
     movs	r0, #3
     cmp	r7, #0
-    beq	.L_skip_58
+    beq	.L_skip_57
     ldr	r0, =0x00008003
-.L_skip_58:
+.L_skip_57:
     ldr	r4, =0x02020C20
     ldrh	r3, [r4, #2]
     lsl	r1, r3, #19
@@ -579,7 +570,7 @@ F_08067586:
     bl	F_08066668
     lsl	r0, r0, #16
     cmp	r0, #0
-    beq	.L_skip_60
+    beq	.L_skip_58
     ldr	r2, =PlayerDuelData
     ldr	r4, =0x00005632
     add	r2, r2, r4
@@ -598,7 +589,7 @@ F_08067586:
     b	F_08067E1A
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_60:
+.L_skip_58:
     add	r0, r7, #0
     movs	r1, #0
     bl	F_08021A78
@@ -608,7 +599,7 @@ F_08067586:
     ldrb	r1, [r4, #0]
     and	r0, r1
     cmp	r0, #0
-    bne	.L_skip_61
+    bne	.L_skip_60
     ldr	r2, =PlayerDuelData
     mov	r9, r2
     ldrh	r3, [r4, #2]
@@ -634,7 +625,7 @@ F_08067586:
     ldrb	r1, [r1, #0]
     lsl	r0, r1, #27
     cmp	r0, #0
-    bge	.L_skip_61
+    bge	.L_skip_60
     ldr	r3, =card_number_to_id
     add	r1, r2, #0
     add	r0, r7, #0
@@ -656,16 +647,16 @@ F_08067586:
     ldrh	r1, [r0, #0]
     ldr	r0, =0x0000111B
     cmp	r1, r0
-    bgt	.L_skip_61
+    bgt	.L_skip_60
     sub	r0, #2
     cmp	r1, r0
-    blt	.L_skip_61
+    blt	.L_skip_60
     add	r0, r2, #0
     movs	r1, #14
     bl	F_0800E158
     lsl	r0, r0, #16
     cmp	r0, #0
-    beq	.L_skip_61
+    beq	.L_skip_60
     movs	r0, #10
     mov	r4, r8
 .L_skip_59:
@@ -673,37 +664,37 @@ F_08067586:
     b	F_08067586
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_61:
+.L_skip_60:
     ldr	r1, =0x02020C20
     ldrb	r0, [r1, #11]
     add	r0, #1
-    b	.L_skip_62
+    b	.L_skip_87
     .ltorg
 .L_case_3:
     movs	r3, #92
     cmp	r7, #0
-    beq	.L_skip_63
+    beq	.L_skip_61
     ldr	r3, =0x0000805C
     ldrh	r1, [r5, #2]
     lsr	r0, r1, #5
-    b	.L_skip_64
+    b	.L_skip_62
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_63:
+.L_skip_61:
     ldr	r0, [r5, #0]
     lsr	r0, r0, #13
-.L_skip_64:
+.L_skip_62:
     lsl	r0, r0, #24
     lsr	r1, r0, #24
     cmp	r7, #0
-    beq	.L_skip_65
+    beq	.L_skip_63
     ldr	r0, [r5, #0]
     lsr	r0, r0, #13
-    b	.L_skip_66
-.L_skip_65:
+    b	.L_skip_64
+.L_skip_63:
     ldrh	r5, [r5, #2]
     lsr	r0, r5, #5
-.L_skip_66:
+.L_skip_64:
     lsl	r0, r0, #24
     lsr	r2, r0, #24
     add	r0, r3, #0
@@ -711,30 +702,30 @@ F_08067586:
     ldr	r1, =0x02020C20
     ldrb	r0, [r1, #11]
     add	r0, #1
-    b	.L_skip_62
+    b	.L_skip_87
     .ltorg
 .L_case_4:
     movs	r2, #93
     mov	r9, r2
     cmp	r7, #0
-    beq	.L_skip_67
+    beq	.L_skip_65
     ldr	r3, =0x0000805D
     mov	r9, r3
-.L_skip_67:
+.L_skip_65:
     ldrh	r4, [r5, #28]
     mov	r8, r4
     ldrh	r2, [r5, #52]
     movs	r4, #0
     cmp	r7, #0
-    bne	.L_skip_68
+    bne	.L_skip_66
     movs	r0, #1
     ldrb	r1, [r5, #0]
     and	r0, r1
     cmp	r0, #0
-    bne	.L_skip_69
-.L_skip_68:
+    bne	.L_skip_67
+.L_skip_66:
     movs	r4, #1
-.L_skip_69:
+.L_skip_67:
     add	r0, r5, #0
     add	r0, #60
     ldrb	r0, [r0, #0]
@@ -747,14 +738,14 @@ F_08067586:
     orr	r3, r0
     movs	r6, #0
     cmp	r7, #1
-    bne	.L_skip_70
+    bne	.L_skip_68
     ldrb	r4, [r5, #0]
     and	r7, r4
     cmp	r7, #0
-    bne	.L_skip_71
-.L_skip_70:
+    bne	.L_skip_69
+.L_skip_68:
     movs	r6, #1
-.L_skip_71:
+.L_skip_69:
     add	r0, r5, #0
     add	r0, #36
     ldrb	r0, [r0, #0]
@@ -767,20 +758,20 @@ F_08067586:
     orr	r4, r0
     ldr	r0, [r5, #32]
     cmp	r0, #0
-    beq	.L_skip_72
+    beq	.L_skip_70
     movs	r1, #8
     orr	r1, r4
-    b	.L_skip_73
+    b	.L_skip_71
     .ltorg
-.L_skip_72:
+.L_skip_70:
     add	r1, r4, #0
-.L_skip_73:
+.L_skip_71:
     ldr	r0, [r5, #56]
     cmp	r0, #0
-    beq	.L_skip_74
+    beq	.L_skip_72
     movs	r0, #8
     orr	r3, r0
-.L_skip_74:
+.L_skip_72:
     lsl	r3, r3, #8
     orr	r3, r1
     mov	r0, r9
@@ -789,7 +780,7 @@ F_08067586:
     ldr	r1, =0x02020C20
     ldrb	r0, [r1, #11]
     add	r0, #1
-    b	.L_skip_62
+    b	.L_skip_87
     .ltorg
 .L_case_5:
     ldr	r5, =0x02020C20
@@ -799,9 +790,9 @@ F_08067586:
     bl	F_080666B8
     movs	r0, #59
     cmp	r7, #0
-    beq	.L_skip_75
+    beq	.L_skip_73
     ldr	r0, =0x0000803B
-.L_skip_75:
+.L_skip_73:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
@@ -833,22 +824,22 @@ F_08067586:
     ldrh	r1, [r0, #0]
     ldr	r0, =0x00001135
     cmp	r1, r0
-    beq	.L_skip_76
+    beq	.L_skip_75
     cmp	r1, r0
-    bgt	.L_skip_77
+    bgt	.L_skip_74
     sub	r0, #6
     cmp	r1, r0
-    beq	.L_skip_76
+    beq	.L_skip_75
     b	.L_skip_78
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_77:
+.L_skip_74:
     ldr	r0, =0x000012AC
     cmp	r1, r0
-    beq	.L_skip_79
+    beq	.L_skip_76
     b	.L_skip_78
     .ltorg
-.L_skip_76:
+.L_skip_75:
     lsl	r0, r7, #31
     ldr	r4, =0x02020C20
     ldr	r1, [r4, #0]
@@ -867,23 +858,24 @@ F_08067586:
     b	.L_skip_78
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_79:
+.L_skip_76:
     movs	r0, #66
     cmp	r7, #0
-    beq	.L_skip_80
+    beq	.L_skip_77
     ldr	r0, =0x00008042
-.L_skip_80:
+.L_skip_77:
     lsr	r1, r5, #24
     bl	F_08022084
 .L_skip_78:
     ldr	r1, =0x02020C20
     ldrb	r0, [r1, #11]
     add	r0, #1
-    b	.L_skip_62
+    b	.L_skip_87
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
+.L_case_6:
     cmp	r7, #0
-    beq	.L_skip_81
+    beq	.L_skip_79
     ldr	r5, =0x0946A26A
     ldr	r4, =0x02020C20
     ldrh	r1, [r4, #2]
@@ -899,10 +891,10 @@ F_08067586:
     ldrb	r0, [r4, #11]
     add	r0, #1
     strb	r0, [r4, #11]
-    b	.L_skip_82
+    b	.L_skip_81
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_81:
+.L_skip_79:
     ldr	r1, =0x03000040
     movs	r2, #130
     lsl	r2, r2, #2
@@ -911,7 +903,7 @@ F_08067586:
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
-    bne	.L_skip_83
+    bne	.L_skip_80
     ldr	r0, =0x020278D0
     ldr	r3, =0x00000816
     add	r0, r0, r3
@@ -921,10 +913,10 @@ F_08067586:
     ldrb	r0, [r1, #11]
     add	r0, #1
     strb	r0, [r1, #11]
-    b	.L_skip_82
+    b	.L_skip_81
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_83:
+.L_skip_80:
     ldr	r0, =0x0000F057
     ldr	r4, =PlayerDuelData
     ldr	r1, =0x02020C20
@@ -958,12 +950,13 @@ F_08067586:
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-.L_skip_82:
+.L_skip_81:
     ldr	r1, =0x02020C20
     ldrb	r0, [r1, #11]
     add	r0, #1
-    b	.L_skip_62
+    b	.L_skip_87
     .ltorg
+.L_case_7:
     ldr	r1, =0x02020630
     movs	r3, #179
     lsl	r3, r3, #3
@@ -971,9 +964,9 @@ F_08067586:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
     cmp	r0, #0
-    blt	.L_skip_84
+    blt	.L_skip_82
     b	F_08067586
-.L_skip_84:
+.L_skip_82:
     ldr	r0, =0x020278D0
     ldr	r4, =0x000005A2
     add	r1, r1, r4
@@ -983,9 +976,10 @@ F_08067586:
     strh	r1, [r0, #0]
     ldrb	r0, [r5, #11]
     add	r0, #1
-    b	.L_skip_31
+    b	.L_skip_86
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
+.L_case_8:
     ldr	r0, =0x020278D0
     ldr	r3, =0x00000816
     add	r0, r0, r3
@@ -1000,9 +994,9 @@ F_08067586:
     bl	F_0801AA84
     movs	r0, #60
     cmp	r7, #1
-    beq	.L_skip_86
+    beq	.L_skip_83
     ldr	r0, =0x0000803C
-.L_skip_86:
+.L_skip_83:
     ldrh	r2, [r5, #2]
     lsl	r1, r2, #19
     lsr	r1, r1, #24
@@ -1010,26 +1004,94 @@ F_08067586:
     bl	DrawDialogueNumber
     movs	r0, #101
     cmp	r7, #0
-    beq	.L_skip_87
+    beq	.L_skip_84
     ldr	r0, =0x00008065
-.L_skip_87:
+.L_skip_84:
     bl	F_080220D4
     ldrb	r0, [r5, #11]
     add	r0, #1
-    b	.L_skip_31
+    b	.L_skip_86
     .ltorg
 .L_skip_85:
     movs	r0, #2
-.L_skip_31:
+.L_skip_86:
     strb	r0, [r5, #11]
     bl	F_08067586
+.L_case_9:
     add	r0, r7, #0
     movs	r1, #1
     bl	F_08021A78
     ldr	r1, =0x02020C20
     movs	r0, #2
-.L_skip_62:
+.L_skip_87:
     strb	r0, [r1, #11]
     bl	F_08067586
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+F_08067DAC:
+    bl	HandleWinCondition
+    cmp	r0, #0
+    beq	F_08067E18
+    ldr	r2, =EffectContext
+    movs	r4, #241
+    lsl	r4, r4, #3
+    add	r3, r2, r4
+    movs	r1, #1
+    add	r0, r1, #0
+    ldrb	r4, [r3, #0]
+    and	r0, r4
+    strb	r0, [r3, #0]
+    ldr	r0, =0x00000545
+    add	r3, r2, r0
+    movs	r0, #0
+    strb	r0, [r3, #0]
+    ldr	r4, =0x00000544
+    add	r3, r2, r4
+    add	r0, r1, #0
+    ldrb	r4, [r3, #0]
+    and	r0, r4
+    strb	r0, [r3, #0]
+    ldr	r3, =0x000007CC
+    add	r0, r2, r3
+    ldrb	r4, [r0, #0]
+    and	r1, r4
+    strb	r1, [r0, #0]
+    ldr	r0, =0x000007BC
+    add	r2, r2, r0
+    ldr	r0, [r2, #0]
+    ldr	r1, =0xFFFC03FF
+    and	r0, r1
+    str	r0, [r2, #0]
+    ldr	r2, =0x02019EE0
+    ldr	r0, =0xFFFFFE01
+    ldrh	r1, [r2, #0]
+    and	r0, r1
+    movs	r1, #18
+    orr	r0, r1
+    strh	r0, [r2, #0]
+    ldr	r2, =PlayerDuelData
+    ldr	r4, =0x00005634
+    add	r3, r2, r4
+    ldr	r0, [r3, #0]
+    ldr	r1, =0xFF807FFF
+    and	r0, r1
+    str	r0, [r3, #0]
+    ldr	r0, =0x00005636
+    add	r2, r2, r0
+    ldr	r0, =0xFFFF807F
+    ldrh	r1, [r2, #0]
+    and	r0, r1
+    strh	r0, [r2, #0]
+F_08067E18:
+    movs	r0, #1
+F_08067E1A:
+    add	sp, #256
+    pop	{r3, r4, r5}
+    mov	r8, r3
+    mov	r9, r4
+    mov	sl, r5
+    pop	{r4, r5, r6, r7}
+    pop	{r1}
+    bx	r1
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

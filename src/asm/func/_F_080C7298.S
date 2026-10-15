@@ -10,11 +10,11 @@
     lsr	r0, r0, #16
     mov	r8, r0
     ldr	r0, =0x05000060
-    ldr	r1, =0x09458958
+    ldr	r1, =ui_deck_stat_glyphs_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06005540
-    ldr	r1, =0x094586D8
+    ldr	r1, =ui_deck_stat_glyphs
     movs	r2, #224
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks
@@ -159,7 +159,7 @@
     ldr	r2, =0x06004000
     add	r0, r0, r2
     lsl	r1, r4, #7
-    ldr	r2, =0x0945D7B8
+    ldr	r2, =icon_deck_marks_effect
     add	r1, r1, r2
     movs	r2, #128
     bl	LoadDataInWordChuncks
@@ -169,7 +169,7 @@
     lsl	r1, r1, #19
     add	r0, r0, r1
     lsl	r4, r4, #5
-    ldr	r1, =0x0945D9B8
+    ldr	r1, =icon_deck_marks_effect_pal
     add	r4, r4, r1
     add	r1, r4, #0
     movs	r2, #32
@@ -269,7 +269,7 @@
     beq	.L_skip_12
     mov	r0, r8
     bl	F_080DD924
-    ldr	r2, =0x097F3C4C
+    ldr	r2, =card_stat_text
     lsl	r1, r0, #2
     add	r1, r1, r0
     lsl	r1, r1, #2
@@ -319,7 +319,7 @@
     beq	.L_skip_15
     mov	r0, r8
     bl	F_080DD924
-    ldr	r2, =0x097F3C4C
+    ldr	r2, =card_stat_text
     lsl	r1, r0, #2
     add	r1, r1, r0
     lsl	r1, r1, #2
@@ -489,12 +489,12 @@
     ldr	r0, =0x06005780
     sub	r1, #1
     lsl	r1, r1, #7
-    ldr	r2, =0x090BD7B8
+    ldr	r2, =icon_spell_trap_counter
     add	r1, r1, r2
     movs	r2, #128
     bl	LoadDataInWordChuncks
     ldr	r0, =0x050000A0
-    ldr	r1, =0x090BDAB8
+    ldr	r1, =icon_spell_trap_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
 .L_skip_23:
@@ -775,7 +775,7 @@
     movs	r4, #0
     ldr	r2, =card_stats
     mov	r9, r2
-    ldr	r3, =ui_card_frame_small_pal_normal
+    ldr	r3, =ui_card_info_frame_small_pal_normal
     mov	ip, r3
     ldr	r0, =0x00004040
     add	r1, r0, #0
@@ -885,7 +885,7 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06011C00
-    ldr	r1, =ui_card_frame_small
+    ldr	r1, =ui_card_info_frame_small
     movs	r2, #8
     movs	r3, #8
     bl	F_080E3D74

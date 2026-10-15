@@ -9,7 +9,7 @@
     lsl	r2, r1, #2
     add	r2, r2, r1
     lsl	r2, r2, #4
-    ldr	r5, =0x097D9B78
+    ldr	r5, =upkeep_costs
     movs	r1, #128
     and	r1, r0
     asr	r1, r1, #7

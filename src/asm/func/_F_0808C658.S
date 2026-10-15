@@ -62,7 +62,7 @@
     cmp	r3, #0
     beq	.L_skip
     ldr	r0, =0x05000200
-    ldr	r4, =ui_number_glyphs_pal_token
+    ldr	r4, =ui_duel_number_glyphs_pal_token
     add	r1, r4, #0
     movs	r2, #64
     bl	LoadDataInWordChuncks
@@ -72,12 +72,12 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06017180
-    ldr	r1, =0x091138C8
+    ldr	r1, =ui_duel_small_digits
     movs	r2, #10
     movs	r3, #1
     bl	F_080E3D74
     ldr	r0, =0x060169C0
-    ldr	r5, =0x091134C8
+    ldr	r5, =ui_duel_timer
     movs	r4, #4
     str	r4, [sp, #0]
     add	r1, r5, #0
@@ -171,7 +171,7 @@
 .L_skip:
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r5, =0x0944D1CC
+    ldr	r5, =ui_system_debug_font_pal
     add	r1, r5, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -179,7 +179,7 @@
     movs	r4, #0
     strh	r4, [r6, #0]
     ldr	r0, =0x05000140
-    ldr	r1, =0x091420F4
+    ldr	r1, =bg_menu_a_pal_0
     movs	r2, #128
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000340
@@ -240,7 +240,7 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06004040
-    ldr	r1, =0x09141354
+    ldr	r1, =bg_menu_a
     movs	r2, #218
     lsl	r2, r2, #4
     bl	LoadDataInWordChuncks
@@ -286,7 +286,7 @@
     movs	r3, #2
     bl	F_080E3D74
     ldr	r0, =0x06014000
-    ldr	r1, =0x09142D64
+    ldr	r1, =ui_duel_checkbox
     movs	r2, #2
     movs	r3, #2
     bl	F_080E3D74
@@ -303,7 +303,7 @@
     cmp	r0, #0
     beq	.L_skip_8
     ldr	r0, =0x050003E0
-    ldr	r1, =0x090BDAB8
+    ldr	r1, =icon_spell_trap_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06016940
@@ -315,7 +315,7 @@
     and	r1, r4
     lsr	r1, r1, #10
     sub	r1, #128
-    ldr	r2, =0x090BD7B8
+    ldr	r2, =icon_spell_trap_counter
     add	r1, r1, r2
     movs	r2, #2
     movs	r3, #2
@@ -374,10 +374,10 @@
     ldr	r0, [sp, #4]
     bl	F_0808C2F8
     ldr	r6, =0x06001000
-    ldr	r7, =0x09142134
+    ldr	r7, =bg_menu_a_map_0
     ldr	r0, =0x0202B0C0
     mov	r8, r0
-    ldr	r1, =0x091425E4
+    ldr	r1, =bg_menu_a_map_1
     mov	r9, r1
     ldr	r3, =0x000003FF
     movs	r5, #19

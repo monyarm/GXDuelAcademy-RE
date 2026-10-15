@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     add	r2, r0, #0
-    ldr	r1, =0x097F4578
+    ldr	r1, =sine_table
     lsl	r0, r2, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

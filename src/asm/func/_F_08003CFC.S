@@ -17,7 +17,7 @@
     bne	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r1, =0x090BDCD8
+    ldr	r1, =blue_box_set
     ldrh	r2, [r0, #8]
     lsl	r0, r2, #2
     add	r0, r0, r1

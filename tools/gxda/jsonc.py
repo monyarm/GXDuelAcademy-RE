@@ -4,7 +4,7 @@ import json
 
 
 def load_jsonc(path: str):
-    """Parse a JSONC file, stripping `//` comments.
+    """Parse a JSONC file, stripping `//` comments; duplicate keys are an error.
 
     Full-line comments are dropped outright; trailing comments after a
     value are removed with a quote-aware scan (a `//` inside a string
@@ -16,7 +16,15 @@ def load_jsonc(path: str):
         if stripped.startswith('//'):
             continue
         lines.append(_strip_trailing_comment(line))
-    return json.loads('\n'.join(lines))
+    return json.loads('\n'.join(lines), object_pairs_hook=lambda pairs: _unique(path, pairs))
+
+
+def _unique(path: str, pairs: list) -> dict:
+    out = dict(pairs)
+    if len(out) != len(pairs):
+        dup = sorted({k for k, _ in pairs if sum(1 for j, _ in pairs if j == k) > 1})
+        raise ValueError(f'{path}: duplicate keys {dup}')
+    return out
 
 
 def _strip_trailing_comment(line: str) -> str:

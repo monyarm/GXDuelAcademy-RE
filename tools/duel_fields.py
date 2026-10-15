@@ -8,8 +8,11 @@ ROM (file offsets):
   record     3 pointers (layout 0..2) to the tile blocks that follow it;
              a block has as many 4bpp tiles as its layout's map uses
   0x11049D0  table, one pointer per design -> 16-color palette (bank 8)
-  0x1104C7C  table, one pointer per layout -> 30x20 map (raw, shared)
-Map entry tile t (bits 0-9, 0 = empty) draws block tile t - 1.
+  0x1104C7C  table, one pointer per layout -> 30x20 map (shared by all
+             designs; also read by the field-mode loaders F_0807AACC ...)
+Map entry tile t (bits 0-9, 0 = empty) draws block tile t - 1.  The maps
+are src/png/duel_fields/maps.json (layout -> u16 entries as hex strings,
+extracted when missing) and are emitted as duel_field_maps.S.
 
   python3 tools/duel_fields.py export [--force] -> src/png/duel_fields/<design>/<layout>.png
   python3 tools/duel_fields.py format           -> tmp/generated/duel_fields.S
@@ -43,9 +46,19 @@ def designs() -> list[str]:
     return names
 
 
+MAPS_JSON = os.path.join(DIR, 'maps.json')
+LAYOUTS = 3
+
+
 def maps() -> list[list[int]]:
-    return [list(struct.unpack(f'<{COLS * ROWS}H', rom.read(_w(MAPS + 4 * v) - paths.ROM_BASE,
-                                                         2 * COLS * ROWS))) for v in range(3)]
+    if not os.path.exists(MAPS_JSON):
+        ms = [list(struct.unpack(f'<{COLS * ROWS}H', rom.read(_w(MAPS + 4 * v) - paths.ROM_BASE, 2 * COLS * ROWS)))
+              for v in range(LAYOUTS)]
+        os.makedirs(DIR, exist_ok=True)
+        with open(MAPS_JSON, 'w', encoding='utf-8') as f:
+            json.dump([[f'{e:04X}' for e in m] for m in ms], f)
+    with open(MAPS_JSON, encoding='utf-8') as f:
+        return [[int(e, 16) for e in m] for m in json.load(f)]
 
 
 def _cell(e: int, tile: bytes, x: int, y: int) -> int:
@@ -123,6 +136,11 @@ def fmt() -> None:
     for d, pal in enumerate(pals):
         out.label(f'duel_field_{d}_palette').hwords(pal)
     asmout.write_file(paths.generated('duel_fields.S'), out.text())
+    mw = asmout.Writer().raw(asmout.header('duel_fields.py')).label('duel_field_maps')
+    mw.words([f'duel_field_map_{v}' for v in range(len(ms))])
+    for v, m in enumerate(ms):
+        mw.label(f'duel_field_map_{v}').hwords(m)
+    asmout.write_file(paths.generated('duel_field_maps.S'), mw.text())
 
 
 if __name__ == '__main__':

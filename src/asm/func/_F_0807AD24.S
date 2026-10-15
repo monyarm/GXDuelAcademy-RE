@@ -4,7 +4,7 @@
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     lsl	r1, r1, #16
-    ldr	r3, =0x097EC8F4
+    ldr	r3, =field_a_map
     lsr	r1, r1, #15
     movs	r2, #110
     mul	r2, r0
@@ -12,7 +12,7 @@
     add	r1, r1, r3
     ldrh	r1, [r1, #0]
     lsr	r2, r1, #12
-    ldr	r3, =0x097EC87C
+    ldr	r3, =field_a_areas
     lsl	r1, r0, #4
     sub	r1, r1, r0
     add	r1, r1, r2

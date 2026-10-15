@@ -6,7 +6,7 @@
     push	{r6, r7}
     ldr	r5, =0x03001800
     ldr	r0, =0x05000380
-    ldr	r1, =0x097D54A4
+    ldr	r1, =island_map_sprites_a + 4
     ldr	r1, [r1, #0]
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -39,7 +39,7 @@
     lsl	r0, r4, #5
     ldr	r1, =0x06010000
     add	r0, r0, r1
-    ldr	r1, =0x097D54A0
+    ldr	r1, =island_map_sprites_a
     ldr	r1, [r1, #0]
     movs	r2, #2
     movs	r3, #2

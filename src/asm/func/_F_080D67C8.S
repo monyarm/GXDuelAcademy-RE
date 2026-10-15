@@ -23,8 +23,8 @@
     lsr	r4, r2, #17
     cmp	r4, #0
     beq	.L_return
-    ldr	r1, =0x090BDC38
-    ldr	r0, =0x090BDB78
+    ldr	r1, =ui_duel_subtype_marks_pal_main
+    ldr	r0, =ui_duel_subtype_marks
     mov	r8, r0
     sub	r0, r4, #1
     lsl	r0, r0, #5
@@ -47,7 +47,7 @@
     lsl	r1, r1, #21
     and	r0, r1
     lsr	r4, r0, #25
-    ldr	r0, =0x0944D20C
+    ldr	r0, =ui_system_debug_font + 0x20
     mov	r8, r0
     movs	r5, #0
     cmp	r5, r4

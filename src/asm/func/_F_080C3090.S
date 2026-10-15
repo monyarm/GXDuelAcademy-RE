@@ -55,11 +55,11 @@
     .ltorg
 .L_skip_5:
     ldr	r0, =0x05000340
-    ldr	r1, =0x0950A0B8
+    ldr	r1, =ui_pda_schedule_panels_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06014000
-    ldr	r1, =0x09507FB8
+    ldr	r1, =ui_pda_schedule_panels
     movs	r2, #22
     movs	r3, #12
     bl	F_080E3D74

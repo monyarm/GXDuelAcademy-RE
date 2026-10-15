@@ -21,7 +21,7 @@
     movs	r4, #4
 .L_skip:
     add	r6, r4, #0
-    ldr	r2, =0x097D6B60
+    ldr	r2, =field_positions_7
     mov	r1, r8
     add	r1, ip
     lsl	r0, r5, #4

@@ -375,7 +375,7 @@
     lsl	r0, r0, #1
     ldr	r5, =0x05000200
     add	r0, r0, r5
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
 .L_loop_4:
     bl	F_080E1CBC
@@ -440,7 +440,7 @@
     lsl	r0, r0, #1
     ldr	r5, =0x05000200
     add	r0, r0, r5
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
 .L_loop_5:
     bl	F_080E1CBC
@@ -476,7 +476,7 @@
     add	r0, r0, r5
     sub	r1, r6, #1
     lsl	r1, r1, #5
-    ldr	r2, =0x090BDB78
+    ldr	r2, =ui_duel_subtype_marks
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -503,7 +503,7 @@
     lsl	r0, r0, #1
     ldr	r5, =0x05000200
     add	r0, r0, r5
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	F_080E1CBC
     ldr	r0, [sp, #4]
@@ -539,7 +539,7 @@
     add	r0, r0, r2
     sub	r1, r6, #1
     lsl	r1, r1, #5
-    ldr	r2, =0x090BDB78
+    ldr	r2, =ui_duel_subtype_marks
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -548,7 +548,7 @@
     ldr	r5, =0x05000280
     add	r0, r0, r5
 .L_skip_22:
-    ldr	r1, =0x090BDC38
+    ldr	r1, =ui_duel_subtype_marks_pal_main
     movs	r2, #32
     bl	F_080E1CBC
     b	.L_skip_18
@@ -573,7 +573,7 @@
     lsl	r0, r0, #5
     ldr	r2, =0x06010000
     add	r0, r0, r2
-    ldr	r1, =0x0944D20C
+    ldr	r1, =ui_system_debug_font + 0x20
     movs	r2, #32
     bl	LoadDataInWordChuncks
     b	.L_skip_27
@@ -597,13 +597,13 @@
     lsl	r0, r5, #1
     ldr	r2, =0x05000200
     add	r0, r0, r2
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	F_080E1CBC
     movs	r0, #14
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r4, =0x090BDCA8
+    ldr	r4, =stat_font + 10 * 8
     add	r0, r4, #0
 .L_skip_25:
     movs	r1, #26
@@ -671,7 +671,7 @@
     bl	FastModulo
     lsl	r0, r0, #3
 .L_loop_9:
-    ldr	r1, =0x090BDC58
+    ldr	r1, =stat_font
     add	r0, r0, r1
     lsl	r2, r4, #2
     movs	r1, #54
@@ -698,7 +698,7 @@
     movs	r1, #10
     bl	FastModulo
     lsl	r0, r0, #3
-    ldr	r1, =0x090BDC58
+    ldr	r1, =stat_font
     add	r0, r0, r1
     lsl	r2, r4, #2
     movs	r1, #92
@@ -721,7 +721,7 @@
     lsl	r5, r7, #2
     add	r4, r5, r7
     lsl	r4, r4, #2
-    ldr	r0, =0x097F3C4E
+    ldr	r0, =card_stat_text + 2
     add	r4, r4, r0
     add	r0, r4, #0
     bl	StringLength
@@ -749,7 +749,7 @@
     movs	r0, #15
 .L_skip_40:
     lsl	r0, r0, #3
-    ldr	r1, =0x090BDC58
+    ldr	r1, =stat_font
     add	r0, r0, r1
     lsl	r2, r4, #2
     movs	r1, #54
@@ -764,7 +764,7 @@
 .L_skip_37:
     add	r4, r5, r7
     lsl	r4, r4, #2
-    ldr	r0, =0x097F3C56
+    ldr	r0, =card_stat_text + 10
     add	r4, r4, r0
     add	r0, r4, #0
     bl	StringLength
@@ -794,7 +794,7 @@
     movs	r0, #15
 .L_skip_43:
     lsl	r0, r0, #3
-    ldr	r1, =0x090BDC58
+    ldr	r1, =stat_font
     add	r0, r0, r1
     lsl	r2, r4, #2
     movs	r1, #92

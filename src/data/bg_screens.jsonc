@@ -1,0 +1,126 @@
+// Background screens (tools/bg_screens.py): a 4bpp tile block drawn through
+// its screen maps.  Offsets are file offsets; "first_tile" = map tile number
+// of block tile 0 (VRAM tile of the block minus the map copy's tile offset);
+// banks are BG palette banks.  Maps and tile offsets come from the loading
+// code (F_080DC76C calls); see tools/find_loads.py.
+{
+  // Title screen (_F_080E88F8 scenery, _F_080E8B30 EN, _F_080E8BC8 JP).  The
+  // scenery palette (banks 0-5) is picked from 3 times of day x 17 stages by
+  // the bit fields of 0x0202B0C0+16: offset = period * 3264 + stage * 192.
+  "title_scenery": {"dir": "ui/title", "tiles": "0x172950C", "tiles_size": "0x18E0", "first_tile": 1,
+    "maps": [{"at": "0x1731A0C", "width": 32, "rows": 64}],
+    "palette_sets": {"at": "0x173427C", "colors": 96, "count": 51, "bank": 0,
+      "names": ["morning", "afternoon", "night"]}},
+  "title_logo_jp": {"dir": "ui/title", "tiles": "0x172ADEC", "tiles_size": "0x24E0", "first_tile": 1,
+    "maps": [{"at": "0x1732A0C", "width": 30, "rows": 20, "name": "title_logo_jp"}, {"at": "0x173336C", "width": 30, "rows": 20, "name": "title_copyright_jp"}],
+    "palettes": [{"at": "0x173417C", "colors": 64, "bank": 6}]},
+  "title_logo_en": {"dir": "ui/title", "tiles": "0x172D2CC", "tiles_size": "0x21C0", "first_tile": 1,
+    "maps": [{"at": "0x1732EBC", "width": 30, "rows": 20, "name": "title_logo_en"}, {"at": "0x173381C", "width": 30, "rows": 20, "name": "title_copyright_en"}],
+    "palettes": [{"at": "0x17341FC", "colors": 64, "bank": 6}]},
+  "title_castle": {"dir": "ui/title", "tiles": "0x172F48C", "tiles_size": "0x2580", "first_tile": 1,
+    "maps": [{"at": "0x1733CCC", "width": 30, "rows": 20}],
+    "view_palettes": [{"at": "0x173427C", "colors": 96, "bank": 0}]},
+  // Unreferenced trial-version (体験版) JP logo: a 30x20 map then its tiles,
+  // between the title palettes and the island map; banks 6-8 as the title
+  // logos (palette shown from title_logo_en)
+  "title_logo_trial": {"dir": "ui/title", "tiles": "0x173C2C0", "tiles_size": "0x2660", "first_tile": 1,
+    "maps": [{"at": "0x173BE10", "width": 30, "rows": 20}],
+    "view_palettes": [{"at": "0x17341FC", "colors": 64, "bank": 6}]},
+  // Final Countdown backdrop (_F_08082824; the maps are taller than the copies)
+  "final_countdown": {"dir": "fx/final_countdown", "tiles": "0x11E10D8", "tiles_size": "0x7D80", "first_tile": 1,
+    "maps": [{"at": "0x11E8E58", "width": 32, "rows": 64}, {"at": "0x11E9E58", "width": 32, "rows": 128},
+             {"at": "0x11EBE58", "width": 32, "rows": 128}],
+    "palettes": [{"at": "0x11EDE58", "colors": 48, "bank": 0}],
+    // bank 3: its palette, then 4 animation steps (_F_08082A04 loads step i
+    // from pal_0 + (i + 4) * 32; _F_08082824 loads banks 0-3 from pal_0)
+    "palette_sets": {"at": "0x11EDEB8", "colors": 16, "count": 5, "bank": 3}},
+  // Menu backgrounds; bank 0 is the shared UI palette at 0x144D1CC
+  "menu_a": {"dir": "ui/bg", "tiles": "0x1141354", "tiles_size": "0xDA0", "first_tile": 2,
+    "maps": [{"at": "0x1142134", "width": 30, "rows": 20}, {"at": "0x11425E4", "width": 30, "rows": 32}],
+    "palettes": [{"at": "0x11420F4", "colors": 16, "bank": 10}, {"at": "0x1142114", "colors": 16, "bank": 11}],
+    "view_palettes": [{"at": "0x144D1CC", "colors": 16, "bank": 0}]},
+  "menu_b": {"dir": "ui/bg", "tiles": "0x1142E24", "tiles_size": "0x9E0", "first_tile": 1,
+    "maps": [{"at": "0x1143804", "width": 30, "rows": 20, "bank_offset": 1}, {"at": "0x1143CB4", "width": 30, "rows": 20, "bank_offset": 1},
+             {"at": "0x1144164", "width": 30, "rows": 20, "bank_offset": 1}],
+    "palettes": [{"at": "0x1142E04", "colors": 16, "bank": 1}],
+    "view_palettes": [{"at": "0x144D1CC", "colors": 16, "bank": 0}]},
+  "menu_c": {"dir": "ui/bg", "tiles": "0x1144708", "tiles_size": "0x1220", "first_tile": 1,
+    "maps": [{"at": "0x1145948", "width": 30, "rows": 20}, {"at": "0x1145DF8", "width": 30, "rows": 20}],
+    "palettes": [{"at": "0x1145928", "colors": 16, "bank": 13}],
+    "view_palettes": [{"at": "0x144D1CC", "colors": 16, "bank": 0}]},
+  "menu_d": {"dir": "ui/bg", "tiles": "0x114C38C", "tiles_size": "0x920", "first_tile": 1,
+    "maps": [{"at": "0x114CCCC", "width": 30, "rows": 20}],
+    "palettes": [{"at": "0x114CCAC", "colors": 16, "bank": 10}],
+    "view_palettes": [{"at": "0x144D1CC", "colors": 16, "bank": 0}]},
+  // Duel puzzle screen (_F_080CA71C)
+  "puzzle": {"dir": "ui/bg", "tiles": "0x1521A48", "tiles_size": "0x600", "first_tile": 1,
+    "maps": [{"at": "0x1522068", "width": 30, "rows": 20, "bank_offset": 1}, {"at": "0x1522518", "width": 30, "rows": 20, "bank_offset": 1},
+             {"at": "0x15229C8", "width": 32, "rows": 20, "bank_offset": 1},
+             // strips placed by _F_080CA08C (F_080DC76C / F_080C9DA4, bank 1)
+             {"at": "0x1522EC8", "width": 32, "rows": 2, "bank_offset": 1}, {"at": "0x1522F48", "width": 32, "rows": 1, "bank_offset": 1}],
+    "palettes": [{"at": "0x1522048", "colors": 16, "bank": 1}],
+    "view_palettes": [{"at": "0x144D1CC", "colors": 16, "bank": 0}]},
+  // Tile sets whose 30x20 maps are copied by a code loop that adds a fixed
+  // value to each entry (so tile 0 is drawn): card spread (_F_080D4558,
+  // +0x1002), deck editor (_F_080D48F8, +0x1000), gradient (_F_080D6EDC,
+  // |0x1002)
+  "card_spread": {"dir": "ui/bg", "tiles": "0x152B138", "tiles_size": "0x2000", "first_tile": 0,
+    "maps": [{"at": "0x152AC88", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false}],
+    "palettes": [{"at": "0x152D138", "colors": 16, "bank": 1}]},
+  "deck": {"dir": "ui/bg", "tiles": "0x1532FCC", "tiles_size": "0x2000", "first_tile": 0,
+    "maps": [{"at": "0x1532B1C", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false}],
+    "palettes": [{"at": "0x1534FCC", "colors": 16, "bank": 1}, {"at": "0x1534FEC", "colors": 16, "bank": 2}]},
+  "gradient": {"dir": "ui/bg", "tiles": "0x15352CC", "tiles_size": "0x2000", "first_tile": 0,
+    "maps": [{"at": "0x15372EC", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false}],
+    "palettes": [{"at": "0x15372CC", "colors": 16, "bank": 1}]},
+  // Name entry screen (_F_080AA280): keyboard panels + backdrop per region, picked through
+  // the map table by the header's region byte (JP: maps 0-1, else 2-3)
+  "name_entry": {"dir": "ui/bg", "tiles": "0x144E1EC", "tiles_size": "0x2000", "first_tile": 0,
+    "map_table": {"at": "0x145028C"},
+    "maps": [{"at": "0x145029C", "width": 30, "rows": 20, "zero_is_blank": false, "name": "name_entry_jp"},
+             {"at": "0x145074C", "width": 30, "rows": 20, "zero_is_blank": false, "name": "name_entry_jp_back"},
+             {"at": "0x1450BFC", "width": 30, "rows": 20, "zero_is_blank": false, "name": "name_entry_en"},
+             {"at": "0x14510AC", "width": 30, "rows": 20, "zero_is_blank": false, "name": "name_entry_en_back"}],
+    "palettes": [{"at": "0x14501EC", "colors": 16, "bank": 0}, {"at": "0x145020C", "colors": 16, "bank": 1},
+                 {"at": "0x145022C", "colors": 16, "bank": 2}, {"at": "0x145024C", "colors": 16, "bank": 3},
+                 {"at": "0x145026C", "colors": 16, "bank": 4}]},
+  // Deck editor background (_F_080BA09C tiles + palette set chosen by the
+  // low 2 bits of 0x0200A2A0+0x1903; F_080B96E8 copies map k of the table
+  // with +0x1000 per entry)
+  "deck_edit": {"dir": "ui/bg", "tiles": "0x1453D00", "tiles_size": "0x2000", "first_tile": 0,
+    "palette_sets": {"at": "0x1455D00", "colors": 48, "count": 3, "bank": 1},
+    "map_table": {"at": "0x1455E20"},
+    "maps": [{"at": "0x1455E38", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false},
+             {"at": "0x14562E8", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false},
+             {"at": "0x1456798", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false},
+             {"at": "0x1456C48", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false},
+             {"at": "0x14570F8", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false},
+             {"at": "0x14575A8", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false}]},
+  // PDA background (_F_080C1A1C tiles + banks 1-4; F_080C13CC copies map k
+  // of the table with +0x1000 per entry)
+  "pda": {"dir": "ui/bg", "tiles": "0x1511EA4", "tiles_size": "0x2000", "first_tile": 0,
+    "palettes": [{"at": "0x1513EA4", "colors": 16, "bank": 1}, {"at": "0x1513EC4", "colors": 16, "bank": 2},
+                 {"at": "0x1513EE4", "colors": 16, "bank": 3}, {"at": "0x1513F04", "colors": 16, "bank": 4}],
+    "map_table": {"at": "0x1513F24"},
+    "maps": [{"at": "0x1513F30", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false},
+             {"at": "0x15143E0", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false},
+             {"at": "0x1514890", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false}]},
+  // Gray panels (_F_080C7AA4): map entries + 1 (tile 0 blank), bank 1 takes
+  // the dorm palette (Slifer / Ra / Obelisk)
+  "gray_panels": {"dir": "ui/bg", "tiles": "0x150F9F4", "tiles_size": "0x1500", "first_tile": 1,
+    "maps": [{"at": "0x1511424", "width": 30, "rows": 20},
+             // unreferenced second layout, right before the first
+             {"at": "0x1510F74", "width": 30, "rows": 20, "name": "gray_panels_unused"}],
+    "palettes": [{"at": "0x1510EF4", "colors": 16, "bank": 0}],
+    "palette_sets": {"at": "0x1510F14", "colors": 16, "count": 3, "bank": 1}},
+  // Room screen overlays (pointer triples {tiles, palette, map, 0}; tiles and
+  // maps sized): the message window panel at the bottom (_F_0809C9A8, triple
+  // at 0x13E9130) and the location name banner at the top (F_0809CD50,
+  // triple at 0x13E9660; its palette also colors the clock icons)
+  "message_window": {"dir": "ui/bg", "tiles": "0x13E9144", "tiles_size": "0x2A0", "first_tile": 1, "sized": true,
+    "maps": [{"at": "0x13E93F4", "width": 32, "rows": 9}],
+    "palettes": [{"at": "0x13E9640", "colors": 16, "bank": 14}]},
+  "location_banner": {"dir": "ui/bg", "tiles": "0x13E9674", "tiles_size": "0x800", "first_tile": 292, "sized": true,
+    "maps": [{"at": "0x13E9E84", "width": 32, "rows": 2}],
+    "palettes": [{"at": "0x13E9F10", "colors": 16, "bank": 13}]}
+}

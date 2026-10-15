@@ -134,6 +134,17 @@ class TestJsonc(unittest.TestCase):
         self.assertEqual(data[0], ['a', '0x10'])
         self.assertEqual(data[1][1], '//not a comment')
 
+    def test_duplicate_keys_rejected(self):
+        with tempfile.NamedTemporaryFile('w', suffix='.jsonc', delete=False,
+                                         encoding='utf-8') as f:
+            f.write('{"a": 1, // first\n "a": 2}')
+            path = f.name
+        try:
+            with self.assertRaises(ValueError):
+                jsonc.load_jsonc(path)
+        finally:
+            os.unlink(path)
+
 
 class TestLocations(unittest.TestCase):
     def test_jsonc_derives_ids_areas_and_thumbnail_names(self):

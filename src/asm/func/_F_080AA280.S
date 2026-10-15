@@ -2,13 +2,13 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     ldr	r0, =0x06004000
-    ldr	r1, =0x0944E1EC
+    ldr	r1, =bg_name_entry
     movs	r2, #128
     lsl	r2, r2, #6
     bl	LoadDataInWordChuncks
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r1, =0x094501EC
+    ldr	r1, =bg_name_entry_pal_0
     movs	r2, #160
     bl	LoadDataInWordChuncks
     ldr	r0, =0x080000AE
@@ -22,13 +22,13 @@
     asr	r0, r0, #31
     and	r2, r0
     ldr	r5, =0x06000800
-    ldr	r1, =0x0945028C
+    ldr	r1, =bg_name_entry_maps
     lsl	r0, r2, #2
     add	r0, r0, r1
     ldr	r4, [r0, #0]
     add	r6, r1, #0
     add	r2, #1
-    ldr	r7, =ui_menu_tabs
+    ldr	r7, =ui_name_entry_menu_tabs
     movs	r1, #19
 .L_loop_2:
     movs	r3, #29
@@ -71,11 +71,11 @@
     movs	r3, #16
     bl	F_080E3D74
     ldr	r0, =0x05000200
-    ldr	r1, =ui_menu_tabs_pal_0
+    ldr	r1, =ui_name_entry_menu_tabs_pal_0
     movs	r2, #128
     bl	LoadDataInWordChuncks
     ldr	r4, =0x0202B0EC
-    ldr	r1, =ui_menu_tabs_layout
+    ldr	r1, =ui_name_entry_menu_tabs_layout
     ldr	r2, =0x00200003
     add	r0, r4, #0
     movs	r3, #1

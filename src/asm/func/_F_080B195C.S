@@ -11,7 +11,7 @@
     ldr	r0, =0x06011400
     add	r1, r1, r0
     lsr	r3, r5, #16
-    ldr	r0, =0x09459318
+    ldr	r0, =ui_deck_edit_commands
     movs	r2, #32
     bl	F_080B0998
     movs	r2, #128

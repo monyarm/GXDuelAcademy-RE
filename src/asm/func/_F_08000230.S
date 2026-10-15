@@ -29,7 +29,7 @@
     lsl	r2, r2, #19
     add	r1, r1, r2
     add	r0, r0, r1
-    ldr	r1, =0x085EF650
+    ldr	r1, =skip_arrows_ptrs
     ldr	r1, [r1, #0]
     movs	r2, #128
     bl	F_080E1CBC
@@ -38,7 +38,7 @@
     movs	r1, #160
     lsl	r1, r1, #19
     add	r0, r0, r1
-    ldr	r1, =0x085EF654
+    ldr	r1, =skip_arrows_ptrs + 4
     ldr	r1, [r1, #0]
     movs	r2, #16
     bl	F_080E1CBC
@@ -51,7 +51,7 @@
     lsl	r0, r0, #5
     ldr	r2, =0x06010000
     add	r0, r0, r2
-    ldr	r1, =0x085EF650
+    ldr	r1, =skip_arrows_ptrs
     ldr	r1, [r1, #0]
     movs	r2, #2
     movs	r3, #2
@@ -60,7 +60,7 @@
     lsl	r0, r4, #5
     ldr	r1, =0x05000200
     add	r0, r0, r1
-    ldr	r1, =0x085EF654
+    ldr	r1, =skip_arrows_ptrs + 4
     ldr	r1, [r1, #0]
     movs	r2, #16
     bl	F_080E1CBC

@@ -70,7 +70,7 @@
     ldr	r2, =0x060101C0
 .L_skip_7:
     lsl	r1, r4, #7
-    ldr	r0, =0x0927F9A0
+    ldr	r0, =sprites_field_hands + 0x2400
     add	r1, r1, r0
     movs	r0, #16
     str	r0, [sp, #0]
@@ -92,7 +92,7 @@
     ldr	r2, =0x060101C0
 .L_skip_9:
     lsl	r1, r4, #6
-    ldr	r0, =0x092815A0
+    ldr	r0, =sprites_field_hands + 0x4000
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -116,7 +116,7 @@
     ldr	r2, =0x060101C0
 .L_skip_13:
     lsl	r1, r4, #7
-    ldr	r0, =0x0927F5A0
+    ldr	r0, =sprites_field_hands + 0x2000
     b	.L_skip_14
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -133,7 +133,7 @@
     ldr	r2, =0x060101C0
 .L_skip_15:
     lsl	r1, r4, #6
-    ldr	r0, =0x092815A0
+    ldr	r0, =sprites_field_hands + 0x4000
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -157,7 +157,7 @@
     ldr	r2, =0x060101C0
 .L_skip_18:
     lsl	r1, r4, #7
-    ldr	r0, =0x0927F1A0
+    ldr	r0, =sprites_field_hands + 0x1C00
     b	.L_skip_14
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -174,7 +174,7 @@
     ldr	r2, =0x060101C0
 .L_skip_19:
     lsl	r1, r4, #6
-    ldr	r0, =0x09280DA0
+    ldr	r0, =sprites_field_hands + 0x3800
 .L_skip_10:
     add	r1, r1, r0
     movs	r0, #16
@@ -234,7 +234,7 @@
     ldr	r2, =0x060101C0
 .L_skip_23:
     lsl	r1, r4, #6
-    ldr	r0, =0x0927E5A0
+    ldr	r0, =sprites_field_hands + 0x1000
     add	r1, r1, r0
     movs	r0, #16
     str	r0, [sp, #0]
@@ -256,7 +256,7 @@
     ldr	r2, =0x060101C0
 .L_skip_25:
     lsl	r1, r4, #6
-    ldr	r0, =0x092801A0
+    ldr	r0, =sprites_field_hands + 0x2C00
     add	r1, r1, r0
     movs	r0, #16
     str	r0, [sp, #0]
@@ -284,7 +284,7 @@
     ldr	r2, =0x060101C0
 .L_skip_28:
     lsl	r1, r4, #7
-    ldr	r0, =0x0927E9A0
+    ldr	r0, =sprites_field_hands + 0x1400
     b	.L_skip_14
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -301,7 +301,7 @@
     ldr	r2, =0x060101C0
 .L_skip_29:
     lsl	r1, r4, #6
-    ldr	r0, =0x092801A0
+    ldr	r0, =sprites_field_hands + 0x2C00
     add	r1, r1, r0
     movs	r0, #16
     str	r0, [sp, #0]
@@ -329,7 +329,7 @@
     ldr	r2, =0x060101C0
 .L_skip_32:
     lsl	r1, r4, #7
-    ldr	r0, =0x0927EDA0
+    ldr	r0, =sprites_field_hands + 0x1800
 .L_skip_14:
     add	r1, r1, r0
     movs	r0, #16
@@ -355,7 +355,7 @@
     ldr	r2, =0x060101C0
 .L_skip_33:
     lsl	r1, r4, #6
-    ldr	r0, =0x092805A0
+    ldr	r0, =sprites_field_hands + 0x3000
     add	r1, r1, r0
     movs	r0, #16
     str	r0, [sp, #0]

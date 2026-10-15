@@ -3,7 +3,7 @@
     push	{r4, lr}
     movs	r4, #160
     lsl	r4, r4, #19
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     add	r0, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks

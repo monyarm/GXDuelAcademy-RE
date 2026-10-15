@@ -11,7 +11,7 @@
     sub	r0, r0, r5
     lsl	r0, r0, #2
     add	r7, r0, r7
-    ldr	r0, =0x097D58F0
+    ldr	r0, =island_map_sprites_c
     ldr	r4, [r0, #8]
     lsl	r5, r5, #11
     ldr	r0, =0x06014000

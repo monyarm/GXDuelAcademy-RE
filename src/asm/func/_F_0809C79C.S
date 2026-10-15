@@ -54,7 +54,7 @@
     lsl	r5, r5, #5
     ldr	r1, =0x05000200
     add	r5, r5, r1
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     add	r0, r5, #0
     movs	r2, #32
     bl	F_080E1CBC

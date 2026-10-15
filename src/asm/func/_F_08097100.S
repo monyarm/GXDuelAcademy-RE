@@ -298,13 +298,13 @@
     and	r1, r2
     lsr	r1, r1, #10
     sub	r1, #128
-    ldr	r2, =0x090BD7B8
+    ldr	r2, =icon_spell_trap_counter
     add	r1, r1, r2
     movs	r2, #2
     movs	r3, #2
     bl	F_080E3D74
     ldr	r0, =0x05000300
-    ldr	r1, =0x090BDAB8
+    ldr	r1, =icon_spell_trap_pal
 .L_skip_7:
     movs	r2, #32
     bl	LoadDataInWordChuncks

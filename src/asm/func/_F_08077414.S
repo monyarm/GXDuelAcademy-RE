@@ -31,7 +31,7 @@
     movs	r5, #0
 .L_loop:
     movs	r4, #1
-    ldr	r0, =ai_group_trap_responses_b
+    ldr	r0, =ai_group_chain_responses
     add	r0, r5, r0
     ldrh	r1, [r0, #0]
     ldr	r0, =0x000012FF
@@ -116,7 +116,7 @@
     cmp	r4, #0
     beq	.L_skip_12
 .L_skip_6:
-    ldr	r2, =ai_group_trap_responses_b
+    ldr	r2, =ai_group_chain_responses
     add	r0, r5, r2
     ldrh	r2, [r0, #0]
     mov	r0, sp

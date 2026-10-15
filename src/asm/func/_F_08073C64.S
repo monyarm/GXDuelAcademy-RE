@@ -36,7 +36,7 @@
     movs	r0, #0
     str	r0, [sp, #0]
     ldr	r3, =PlayerDuelData
-    ldr	r1, =ai_group_flip_pairs_b
+    ldr	r1, =ai_group_flip_monsters
     str	r1, [sp, #8]
 .L_loop_3:
     movs	r2, #0
@@ -145,7 +145,7 @@
     ldr	r7, =PlayerDuelData
     ldr	r1, =card_number_to_id
     mov	sl, r1
-    ldr	r6, =ai_group_machine_checks
+    ldr	r6, =ai_group_ignition_monsters
 .L_loop_5:
     movs	r2, #0
     mov	r8, r2
@@ -255,7 +255,7 @@
     lsl	r1, r2, #17
     lsr	r1, r1, #16
     add	r1, r1, r3
-    ldr	r2, =ai_group_machine_checks
+    ldr	r2, =ai_group_ignition_monsters
     mov	r3, r9
     lsl	r0, r3, #1
     add	r0, r0, r2

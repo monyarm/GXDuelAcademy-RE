@@ -2,13 +2,13 @@
 .thumb
     push	{r4, r5, r6, r7, lr}
     ldr	r0, =0x06017280
-    ldr	r1, =0x097D57C8
+    ldr	r1, =island_map_sprites_b
     ldr	r1, [r1, #0]
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74
     ldr	r0, =0x050003E0
-    ldr	r1, =0x097D57CC
+    ldr	r1, =island_map_sprites_b + 4
     ldr	r1, [r1, #0]
     movs	r2, #32
     bl	F_080E1CBC

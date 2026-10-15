@@ -3,7 +3,7 @@
     push	{r4, lr}
     add	r4, r0, #0
     bl	F_08051088
-    ldr	r1, =0x097D9B78
+    ldr	r1, =upkeep_costs
     lsl	r0, r0, #2
     add	r0, r0, r1
     ldrb	r0, [r0, #1]

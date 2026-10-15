@@ -5,7 +5,7 @@
     lsr	r5, r0, #16
     lsl	r1, r1, #16
     lsr	r6, r1, #16
-    ldr	r4, =0x090BDCA8
+    ldr	r4, =stat_font + 10 * 8
     add	r0, r4, #0
     movs	r1, #26
 .L_loop_3:
@@ -42,7 +42,7 @@
     bl	FastModulo
     lsl	r0, r0, #16
     lsr	r0, r0, #13
-    ldr	r1, =0x090BDC58
+    ldr	r1, =stat_font
     add	r0, r0, r1
     lsl	r2, r4, #2
     movs	r1, #54
@@ -71,7 +71,7 @@
     bl	FastModulo
     lsl	r0, r0, #16
     lsr	r0, r0, #13
-    ldr	r1, =0x090BDC58
+    ldr	r1, =stat_font
     add	r0, r0, r1
     lsl	r2, r4, #2
     movs	r1, #92

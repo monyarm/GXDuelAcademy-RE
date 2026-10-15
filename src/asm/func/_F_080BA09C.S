@@ -63,7 +63,7 @@
     movs	r0, #11
     bl	F_080AD53C
     ldr	r0, =0x06004000
-    ldr	r1, =0x09453D00
+    ldr	r1, =bg_deck_edit
     movs	r2, #128
     lsl	r2, r2, #6
     bl	LoadDataInWordChuncks
@@ -76,7 +76,7 @@
     lsl	r1, r2, #1
     add	r1, r1, r2
     lsl	r1, r1, #5
-    ldr	r2, =0x09455D00
+    ldr	r2, =bg_deck_edit_palettes
     add	r1, r1, r2
     movs	r2, #96
     bl	LoadDataInWordChuncks

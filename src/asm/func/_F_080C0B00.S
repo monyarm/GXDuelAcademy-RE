@@ -9,7 +9,7 @@
     add	r2, r2, r1
     lsr	r4, r2, #16
     movs	r3, #0
-    ldr	r1, =0x097F2F8C
+    ldr	r1, =D_097F2F8C
     lsr	r0, r0, #15
     add	r0, r0, r1
     ldrh	r1, [r0, #0]

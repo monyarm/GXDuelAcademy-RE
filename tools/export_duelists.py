@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Extract duelist portrait art from original.gba into
-src/png/duelists/ (gitignored): one 64x64 PNG per character id and
-expression variant plus a .bitcorr mask (MSB of every palette byte,
-replayed by tools/pngtobin after a PNG round-trip).  All outputs are
-ROM-derived; nothing is authored.
+src/png/duelists/ (gitignored): one spritesheet per character,
+<stem>.png, its distinct 64x64 portraits side by side in that
+character's palette (frame k at x = 64 k), plus a .bitcorr mask (MSB of
+every palette byte, replayed by tools/pngtobin).  Which frame each of the
+5 expression variants shows is "portrait_variants" in characters.json
+(on the owning slot, see gxda.duelists.owner; added here when missing).
 
 ROM layout (see tools/gxda/duelists.py; bus addresses are +0x08000000):
   0x091F24DC  bitmap root, one entry per slot -> variant pointer arrays
@@ -65,11 +67,35 @@ def _assets(name: str, out_dir: str) -> tuple[str, str]:
 def extract(out_dir: str | None = None, force: bool = False) -> None:
     out_dir = out_dir or _dir()
     os.makedirs(out_dir, exist_ok=True)
-    for name, bmp, pal in duelists.art_files():
-        png, corr = _assets(name, out_dir)
+    variants, _ = duelists.tables()
+    chars = characters.load()
+    changed = False
+    for stem, pal, frames, slots in duelists.sheets():
+        mapping = duelists.variant_frames(variants[slots[0]], frames)
+        o = duelists.owner(chars, slots)
+        if 'portrait_variants' not in chars[o]:
+            chars[o]['portrait_variants'] = mapping
+            changed = True
+        png, corr = _assets(stem, out_dir)
         if not force and os.path.exists(png):
             continue
-        _render(name, bmp, pal, out_dir)
+        tmp = []
+        for k, bmp in enumerate(frames):
+            _render(f'{stem}__f{k}', bmp, pal, out_dir)
+            tmp.append(pngio.Image(os.path.join(out_dir, f'{stem}__f{k}.png')))
+        w = WIDTH * len(frames)
+        px = bytes(tmp[x // WIDTH].value(x % WIDTH, y)[0] for y in range(WIDTH) for x in range(w))
+        pngio.write_indexed(png, w, WIDTH, px, tmp[0].palette, transparent=[0])
+        first_corr = os.path.join(out_dir, f'{stem}__f0.bitcorr')
+        if os.path.exists(first_corr):
+            os.replace(first_corr, corr)
+        for k in range(len(frames)):
+            for ext in ('.png', '.bitcorr'):
+                path = os.path.join(out_dir, f'{stem}__f{k}{ext}')
+                if os.path.exists(path):
+                    os.unlink(path)
+    if changed and out_dir == _dir():
+        characters.save(chars)
 
 
 def verify() -> int:
@@ -81,7 +107,7 @@ def verify() -> int:
     extract(scratch, force=True)
 
     bad = []
-    names = duelists.art_names()
+    names = duelists.sheet_names()
     for name in names:
         for path in _assets(name, _dir()):
             base = os.path.basename(path)
@@ -104,8 +130,7 @@ def main() -> int:
         return verify()
 
     extract(force='--force' in args)
-    n = len(duelists.art_names())
-    print(f'Extracted {n} duelist png/bitcorr pairs -> {_dir()}')
+    print(f'Extracted {len(duelists.sheets())} duelist sheets -> {_dir()}')
     return 0
 
 

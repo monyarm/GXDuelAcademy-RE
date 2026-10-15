@@ -34,7 +34,7 @@
     b	.L_skip_2
 .L_skip_5:
     ldr	r0, =0x06013800
-    ldr	r1, =0x09114188
+    ldr	r1, =ui_duel_lp_digits
     movs	r2, #26
     movs	r3, #2
     bl	F_080E3D74

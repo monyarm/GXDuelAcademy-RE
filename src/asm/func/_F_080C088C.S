@@ -5,7 +5,7 @@
     cmp	r0, #62
     bgt	.L_skip
     lsl	r0, r0, #3
-    ldr	r1, =0x097F2D94
+    ldr	r1, =banlist
     add	r0, r0, r1
     b	.L_return
     .ltorg

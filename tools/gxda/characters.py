@@ -18,6 +18,12 @@ def load():
         return json.load(f)
 
 
+def save(characters: list) -> None:
+    with open(CHARACTERS_JSON, 'w', encoding='utf-8') as f:
+        json.dump(characters, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+
+
 def portrait_stems(characters: list) -> list:
     """File stems for the portrait slots (count read from the ROM)."""
     from gxda import duelists

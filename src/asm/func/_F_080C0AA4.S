@@ -3,7 +3,7 @@
     push	{r4, lr}
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r1, =0x09515860
+    ldr	r1, =ui_pda_deck_menu_buttons
     lsl	r2, r0, #1
     add	r2, r2, r0
     lsl	r2, r2, #8

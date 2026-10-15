@@ -46,7 +46,7 @@
     strh	r0, [r1, #0]
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r4, =ui_number_glyphs_pal_token
+    ldr	r4, =ui_duel_number_glyphs_pal_token
     add	r1, r4, #0
     movs	r2, #224
     bl	LoadDataInWordChuncks
@@ -67,7 +67,7 @@
     movs	r1, #64
     bl	FastClearMemory
     ldr	r0, =0x0600C040
-    ldr	r1, =ui_number_glyphs
+    ldr	r1, =ui_duel_number_glyphs
     movs	r2, #248
     lsl	r2, r2, #3
     bl	LoadDataInWordChuncks
@@ -92,7 +92,7 @@
     ldr	r1, =0x09106368
     ldr	r0, =0x09112A18
     mov	ip, r0
-    ldr	r2, =0x091138C8
+    ldr	r2, =ui_duel_small_digits
     mov	r8, r2
     ldr	r7, =0x000003FF
     movs	r5, #19
@@ -151,7 +151,7 @@
     movs	r3, #1
     bl	F_080E3D74
     ldr	r0, =0x06010380
-    ldr	r5, =0x09112FC8
+    ldr	r5, =ui_duel_counters
     add	r1, r5, #0
     movs	r2, #4
     movs	r3, #10
@@ -187,7 +187,7 @@
     movs	r3, #2
     bl	F_080E3DA8
     ldr	r0, =0x06011700
-    ldr	r4, =0x09113E88
+    ldr	r4, =ui_duel_counter_boxes
     add	r1, r4, #0
     movs	r2, #4
     movs	r3, #4

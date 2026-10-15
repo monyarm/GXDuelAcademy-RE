@@ -12,7 +12,7 @@
     neg	r1, r1
     mov	r8, r1
     ldr	r0, =0x06016280
-    ldr	r4, =0x097D5C24
+    ldr	r4, =island_map_sprites_d
     ldr	r1, [r4, #0]
     movs	r2, #2
     movs	r3, #2
@@ -23,7 +23,7 @@
     movs	r3, #2
     bl	F_080E3D74
     ldr	r0, =0x050003C0
-    ldr	r5, =0x097D5C34
+    ldr	r5, =island_map_sprites_d + 16
     ldr	r1, [r5, #0]
     movs	r2, #32
     bl	F_080E1CBC

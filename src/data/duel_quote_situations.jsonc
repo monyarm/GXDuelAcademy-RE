@@ -1,0 +1,20 @@
+// Situations of the in-duel character lines (characters.json "duel_quotes"),
+// in table order: row k + 1 of the quote table at file 0x17D83AC (36 eight-byte
+// records per row, one per character id).  Row 0 is never used and points at
+// the shared empty string for every character.  Names inferred from the lines.
+[
+  "draw",
+  "summon",
+  "special_summon",
+  "fusion_summon",
+  "spell",
+  "effect",
+  "trap",
+  "direct_attack",
+  "winning_attack",
+  "attack",
+  "monster_destroyed",
+  "damaged",
+  "defeated",
+  "end_turn"
+]

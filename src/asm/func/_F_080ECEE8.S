@@ -75,7 +75,7 @@
     cmp	r5, #6
     bls	.L_loop
     ldr	r0, =0x05000200
-    ldr	r1, =0x09504278
+    ldr	r1, =ui_pda_duelist_icons_pal
     movs	r2, #128
     lsl	r2, r2, #1
     bl	F_080E1CBC

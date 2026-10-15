@@ -1,7 +1,8 @@
 // Plain tile pictures (tools/tile_images.py): "tiles" file offset, tile
 // "count", "width" in tiles, "bpp" (4 or 8); "palette" = file offset and
 // "colors" of the palette stored with the image (it must directly precede
-// the tiles; the include goes at the palette); "view_palette" = offset of
+// or follow the tiles, the include going at the first of the two, or sit
+// elsewhere: then <key>_palette.S is its own include); "view_palette" = offset of
 // a palette owned elsewhere, used only to display the image;
 // "transparent": true shows color 0 transparent (sprites).
 // Images: src/png/<key>.png (+ .bitcorr).
@@ -12,5 +13,33 @@
   // ... and the two frames of its attack, drawn through a sequential
   // 37x20 map (_F_08083480) with the charge scene's palette
   "fx/exodia/attack_1": {"tiles": "0x11BD5A8", "count": 740, "width": 37, "bpp": 8, "view_palette": "0x11AE708", "colors": 256},
-  "fx/exodia/attack_2": {"tiles": "0x11C8EA8", "count": 740, "width": 37, "bpp": 8, "view_palette": "0x11AE708", "colors": 256}
+  "fx/exodia/attack_2": {"tiles": "0x11C8EA8", "count": 740, "width": 37, "bpp": 8, "view_palette": "0x11AE708", "colors": 256},
+  // Clock icons drawn into the BG at the top of the room screen (bank 13,
+  // the location banner's palette): the weekday (_F_0809CBF4, 7 pointers at
+  // 0x13E9F30, picked by the day counter mod 7) and the period
+  // (_F_0809CC60, 3 pointers + 0 at 0x13E9F4C; 3 frames of 3x3 tiles each)
+  "ui/clock/sun": {"tiles": "0x13E9F64", "count": 9, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},
+  "ui/clock/mon": {"tiles": "0x13EA094", "count": 9, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},
+  "ui/clock/tue": {"tiles": "0x13EA1C4", "count": 9, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},
+  "ui/clock/wed": {"tiles": "0x13EA2F4", "count": 9, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},
+  "ui/clock/thu": {"tiles": "0x13EA424", "count": 9, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},
+  "ui/clock/fri": {"tiles": "0x13EA554", "count": 9, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},
+  "ui/clock/sat": {"tiles": "0x13EA684", "count": 9, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},
+  "ui/clock/morning": {"tiles": "0x13EA7B4", "count": 27, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},
+  "ui/clock/afternoon": {"tiles": "0x13EAB24", "count": 27, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},
+  "ui/clock/night": {"tiles": "0x13EAE94", "count": 27, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},
+  // PDA duelist face icons: 29 hexagon faces (last "?"), normal row above the
+  // highlighted one; F_080ECFA0 copies face n as 4x4 tiles from n * 256
+  // bytes with a row stride of 116 tiles (F_080E3DA8), index from F_080EB584
+  "ui/pda/duelist_icons": {"tiles": "0x14F5A78", "count": 928, "width": 116, "bpp": 8, "palette": "0x1504278", "colors": 128, "transparent": true},
+  // ... and 7 grayed-out faces (F_080C2940, 7 per row; pixels + 32 drawn
+  // from OBJ color 32, the palette loaded there by F_080C29F4)
+  "ui/pda/duelist_icons_gray": {"tiles": "0x15045B8", "count": 224, "width": 28, "bpp": 8, "palette": "0x1507DB8", "colors": 256, "transparent": true},
+  // Duel puzzle plates (empty + ticked) in 5 colors (_F_080C9820: tiles from
+  // the table at 0x151A100, palette from the one at 0x151D594)
+  "ui/puzzle/plate_0": {"tiles": "0x151A114", "count": 84, "width": 7, "bpp": 4, "palette": "0x151D5A8", "colors": 16, "transparent": true},
+  "ui/puzzle/plate_1": {"tiles": "0x151AB94", "count": 84, "width": 7, "bpp": 4, "palette": "0x151D5C8", "colors": 16, "transparent": true},
+  "ui/puzzle/plate_2": {"tiles": "0x151B614", "count": 84, "width": 7, "bpp": 4, "palette": "0x151D5E8", "colors": 16, "transparent": true},
+  "ui/puzzle/plate_3": {"tiles": "0x151C094", "count": 84, "width": 7, "bpp": 4, "palette": "0x151D608", "colors": 16, "transparent": true},
+  "ui/puzzle/plate_4": {"tiles": "0x151CB14", "count": 84, "width": 7, "bpp": 4, "palette": "0x151D628", "colors": 16, "transparent": true}
 }

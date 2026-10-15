@@ -12,19 +12,27 @@ REGISTRY = os.path.join(paths.DATA_DIR, 'ui_gfx.jsonc')
 
 def load() -> dict:
     """asset -> dict(dir, label, tiles, sizes, size, width, palettes,
-    own_palettes, pal_labels, image, layout, group).
+    pal_at, own_palettes, pal_labels, image, layout, group).
     tiles = file offsets of the sheet's parts (one, or several sheets of
     `width` tiles each, shown side by side in one image); sizes = their byte
-    sizes (a shorter part is padded with blank rows in the image).
+    sizes (a shorter part, or a partial last row, is padded with blank tiles in
+    the image and cut back on rebuild).
     image = the sheet's PNG stem (relative to src/png): one 8bpp image with
     the sheet drawn once per palette, the copies stacked vertically (copy i
     uses colors 16i..16i+15 = palette i).  pal_labels = one label per
     palette.  An entry with "palettes_from" draws with another asset's
     palettes ("asset" = all of them, "asset/name" = one) and does not own
-    (emit) a palette block itself.
+    (emit) a palette block itself; "view_palettes" (file offset) shows the
+    sheet with a palette some other source owns.  "palettes" is the offset
+    of consecutive palettes, or a list of offsets (one per palette) when
+    they are apart; pal_at = the offset of each palette, and each run of
+    adjacent palettes is emitted as its own <asset>_palettes[_<k>].S.
     layout = file offset of the sprite layout drawing the sheet (or None).
     trim = the image drops blank (color 0) columns on the right; the build
-    pads them back (tools/pngpad.py)."""
+    pads them back (tools/pngpad.py).
+    draw_by_layout = each copy shows only the tiles the sprite layouts draw
+    with that palette (tiles no layout uses stay in copy 0); otherwise every
+    copy draws the whole sheet."""
     raw = jsonc.load_jsonc(REGISTRY)
     out = {}
     for name, d in raw.items():
@@ -34,30 +42,33 @@ def load() -> dict:
         if group:
             d = dict(d, tiles=hex(group['start']), size=hex(group['end'] - group['start']))
         parts = [int(t, 16) for t in (d['tiles'] if isinstance(d['tiles'], list) else [d['tiles']])]
-        p = int(src['palettes'], 16)
+        pv = src['view_palettes' if 'view_palettes' in src else 'palettes']
+        p = int(pv[0] if isinstance(pv, list) else pv, 16)
         sizes = [int(z, 16) for z in d['size']] if isinstance(d.get('size'), list) else \
             [int(d['size'], 16) if 'size' in d else p - parts[0]] * len(parts)
-        for z in sizes:
-            assert z % (32 * d['width']) == 0, f'{name}: {z // 32} tiles do not fill rows of {d["width"]}'
+        for z in sizes:     # a partial last row is padded with blank tiles in the image
+            assert z % 32 == 0, f'{name}: size {z:#x} is not whole tiles'
         base = f'{d.get("dir", "ui")}/{name}'
         label = base.replace('/', '_')
+        pals = [f'{label}_pal_{n}' for n in src['names']] if 'names' in src else [f'{label}_pal']
+        # one offset per palette ("palettes" may list them when they are apart)
+        pal_at = [int(x, 16) for x in pv] if isinstance(pv, list) else [p + 32 * i for i in range(len(pals))]
         if '/' in pf:       # one palette of another asset
-            p += 32 * src['names'].index(pf.split('/')[1])
-            pals = [f'{label}_pal']
-        else:
-            pals = [f'{label}_pal_{n}' for n in src['names']] if 'names' in src else [f'{label}_pal']
+            pal_at = [pal_at[src['names'].index(pf.split('/')[1])]]
+            p, pals = pal_at[0], [f'{label}_pal']
         out[name] = dict(dir=d.get('dir', 'ui'), label=label, tiles=parts, sizes=sizes, size=max(sizes),
-                         width=d['width'], palettes=p, own_palettes=not pf, pal_labels=pals,
+                         width=d['width'], palettes=p, pal_at=pal_at, own_palettes=not pf and 'view_palettes' not in d, pal_labels=pals,
                          image=f'{base}/sheet' if group else base,
                          layout=int(d['layout'], 16) if 'layout' in d else None, group=group,
-                         trim=bool(d.get('trim')))
+                         trim=bool(d.get('trim')), draw_by_layout=bool(d.get('draw_by_layout')))
     return out
 
 
 def full_size(image: str) -> tuple[int, int]:
     """Pixel size of a sheet image before trimming (see "trim")."""
     d = next(d for d in load().values() if d['image'] == image)
-    return 8 * d['width'] * len(d['tiles']), d['size'] // (4 * d['width']) * len(d['pal_labels'])
+    row = 32 * d['width']
+    return 8 * d['width'] * len(d['tiles']), -(-d['size'] // row) * 8 * len(d['pal_labels'])
 
 
 def _group(d: dict) -> dict:
@@ -114,15 +125,43 @@ def stack(tiles4: bytes, n: int) -> bytes:
 
 
 def unstack(tiles8: bytes, n: int, where: str) -> bytes:
-    """4bpp sheet from the stacked image; every copy must draw the same
-    pixels in its own palette."""
+    """4bpp sheet from the stacked image.  Each tile is taken from the copies
+    that draw it (any non-zero pixel), which must all draw the same pixels in
+    their own palette; a tile no copy draws is blank."""
     k = len(tiles8) // n
-    first = tiles8[:k]
-    for i in range(n):
-        if tiles8[i * k:(i + 1) * k] != bytes(16 * i + (v & 15) for v in first) or max(first, default=0) > 15:
-            raise SystemExit(f'{where}: copy {i} does not draw the same pixels as copy 0 in palette '
-                             f'{i} (colors {16 * i}-{16 * i + 15})')
-    return bytes(first[j] | first[j + 1] << 4 for j in range(0, k, 2))
+    out = bytearray(k)
+    for t in range(0, k, 64):
+        pixels = None
+        for i in range(n):
+            tile = tiles8[i * k + t:i * k + t + 64]
+            if not any(v & 15 for v in tile):
+                continue
+            if any(v >> 4 != i for v in tile if v & 15):
+                raise SystemExit(f'{where}: tile {t // 64} of copy {i} uses colors outside palette {i} '
+                                 f'({16 * i}-{16 * i + 15})')
+            plain = bytes(v & 15 for v in tile)
+            if pixels is not None and plain != pixels:
+                raise SystemExit(f'{where}: tile {t // 64} differs between the copies that draw it')
+            pixels = plain
+        out[t:t + 64] = pixels or bytes(64)
+    return bytes(out[j] | out[j + 1] << 4 for j in range(0, k, 2))
+
+
+def layout_palettes(d: dict) -> dict:
+    """(tile column, row) -> palettes the sprite layouts draw that sheet tile
+    with (pieces without their own palette use palette 0)."""
+    from gxda import sprites
+    lays = ([(d['layout'], 0)] if d['layout'] is not None else []) + \
+        [(g['layout'], g['row']) for g in (d['group']['layouts'] if d['group'] else [])]
+    use = {}
+    for off, rows in lays:
+        for f in shift_rows(sprites.parse(off), rows)['frames']:
+            for o in f:
+                w, h = (int(v) // 8 for v in o['size'].split('x'))
+                for dy in range(h):
+                    for dx in range(w):
+                        use.setdefault((o['tile'][0] + dx, o['tile'][1] + dy), set()).add(o.get('pal', 0))
+    return use
 
 
 def layout_names() -> list:

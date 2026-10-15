@@ -24,12 +24,12 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06011000
-    ldr	r1, =0x09538B54
+    ldr	r1, =ui_password_ui_password_digits
     movs	r2, #24
     movs	r3, #4
     bl	F_080E3D74
     ldr	r0, =0x05000220
-    ldr	r1, =0x09529BA8
+    ldr	r1, =ui_password_ui_password_digits_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010200
@@ -38,11 +38,11 @@
     movs	r3, #4
     bl	F_080E3D74
     ldr	r0, =0x05000300
-    ldr	r1, =0x09539D14
+    ldr	r1, =ui_password_swirl_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06011300
-    ldr	r4, =0x09539914
+    ldr	r4, =ui_password_swirl
     add	r1, r4, #0
     movs	r2, #8
     movs	r3, #3

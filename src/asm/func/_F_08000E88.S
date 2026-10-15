@@ -34,7 +34,7 @@
     .word .L_case_2
     .word .L_case_5
 .L_case:
-    ldr	r0, =0x085F8D20
+    ldr	r0, =boot_screen_konami
     bl	F_08000E28
     ldr	r1, =0x0400000C
     movs	r0, #1

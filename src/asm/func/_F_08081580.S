@@ -20,7 +20,7 @@
     lsl	r1, r1, #2
     add	r1, #24
     lsl	r1, r1, #9
-    ldr	r2, =0x0929BEA0
+    ldr	r2, =sprites_field_hands_c
     add	r1, r1, r2
     movs	r2, #16
     str	r2, [sp, #0]

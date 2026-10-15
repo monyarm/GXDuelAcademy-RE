@@ -27,7 +27,7 @@
     .word .L_case_6
 .L_case:
     ldr	r0, =0x06014000
-    ldr	r1, =0x09115688
+    ldr	r1, =ui_duel_zone_parts
     movs	r2, #4
     movs	r3, #14
     bl	F_080E3D74

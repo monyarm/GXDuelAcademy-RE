@@ -172,7 +172,7 @@
     blt	.L_skip_11
     movs	r1, #225
     lsl	r1, r1, #1
-    ldr	r2, =scene_trap_card_frame
+    ldr	r2, =scene_card_info_trap_card_frame
     movs	r0, #224
     bl	F_0808F434
     b	.L_skip_12
@@ -180,7 +180,7 @@
 .L_skip_11:
     movs	r1, #225
     lsl	r1, r1, #1
-    ldr	r2, =scene_ritual_card_frame
+    ldr	r2, =scene_card_info_ritual_card_frame
     movs	r0, #224
     bl	F_0808F434
 .L_skip_12:
@@ -293,7 +293,7 @@
     beq	.L_skip_18
 .L_skip_21:
     ldr	r0, =0x050002E0
-    ldr	r1, =0x090BDC38
+    ldr	r1, =ui_duel_subtype_marks_pal_main
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x00050050
@@ -302,7 +302,7 @@
     mov	r2, r8
     sub	r2, #1
     lsl	r2, r2, #5
-    ldr	r3, =0x090BDB78
+    ldr	r3, =ui_duel_subtype_marks
     add	r2, r2, r3
     movs	r3, #7
     bl	F_0808F314

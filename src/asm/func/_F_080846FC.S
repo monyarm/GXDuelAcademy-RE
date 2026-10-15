@@ -21,7 +21,7 @@
     strh	r1, [r4, #2]
 .L_skip:
     ldr	r0, =0x05000040
-    ldr	r2, =0x097D6E60
+    ldr	r2, =field_position_sequence
     ldrh	r4, [r4, #2]
     lsl	r1, r4, #20
     lsr	r1, r1, #24
@@ -29,7 +29,7 @@
     add	r1, r1, r2
     ldr	r1, [r1, #0]
     lsl	r1, r1, #5
-    ldr	r2, =0x091D79B4
+    ldr	r2, =destiny_board_palette_steps
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks

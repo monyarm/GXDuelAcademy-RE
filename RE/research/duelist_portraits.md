@@ -33,13 +33,14 @@
 
 ## Naming
 
-`<slug>_v<k>.png` in `src/png/duelists/`; slugs from characters.json
-`en` names (unique_slugs disambiguation, e.g. `blair`/`blair_1` for
-ids 19/20); a separate `"portrait"` key in characters.json overrides the
-name for slots whose portrait is not that character (slot 0 = Jaden,
-22-24, 26-28).  Each distinct (bitmap, palette) pair is exported once,
-named after the first slot/variant using it, so slot 0's shared Jaden
-art yields only `jaden_yuki_v*` (94 files for 145 slot-variants).
+One spritesheet per character, `src/png/duelists/<slug>.png`: the
+distinct portraits of its variant array side by side (frame k at x =
+64 k), in its one palette.  Slugs from characters.json `en` names (or the
+separate `"portrait"` key for slots whose portrait is not that
+character).  `characters.json` `portrait_variants` lists the frame each
+of the 5 expression variants shows; it sits on the owning slot (slot 0,
+the player, borrows Jaden's array).  Two bitmaps of the ROM have
+identical pixels but are stored separately; they stay separate frames.
 
 Extraction: `tools/export_duelists.py` (--force/--verify);
 generated `duelist_art.S` by `tools/format_duelists.py` reproduces

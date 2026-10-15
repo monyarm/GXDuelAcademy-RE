@@ -22,7 +22,7 @@
     lsr	r4, r0, #24
     movs	r3, #3
     movs	r2, #2
-    ldr	r1, =0x097EFA58
+    ldr	r1, =deck_edit_columns + 4
     lsl	r0, r4, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -60,7 +60,7 @@
     lsl	r0, r3, #2
     add	r0, r0, r3
     lsl	r0, r0, #2
-    ldr	r1, =0x097EFABC
+    ldr	r1, =deck_edit_boxes + 80
     add	r7, r0, r1
     mov	r0, r8
     sub	r0, #4
@@ -74,7 +74,7 @@
     lsl	r0, r3, #2
     add	r0, r0, r3
     lsl	r0, r0, #2
-    ldr	r1, =0x097EFA6C
+    ldr	r1, =deck_edit_boxes
     add	r7, r0, r1
 .L_skip_3:
     ldrb	r1, [r7, #0]

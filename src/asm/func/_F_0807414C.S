@@ -12,11 +12,11 @@
     beq	.L_skip
     movs	r7, #56
 .L_skip:
-    ldr	r1, =ai_group_recovery_deck_a
+    ldr	r1, =ai_group_spell_priority_a
     mov	r8, r1
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r2, =ai_group_recovery_deck_b
+    ldr	r2, =ai_group_spell_priority_b
     mov	r8, r2
 .L_skip_2:
     ldr	r0, =0x02019EF0

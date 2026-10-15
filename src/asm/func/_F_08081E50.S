@@ -10,15 +10,15 @@
     movs	r1, #4
     bl	FastClearMemory
     ldr	r0, =0x050002E0
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000340
-    ldr	r1, =0x09119FAC
+    ldr	r1, =fx_special_win_a_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06012B80
-    ldr	r1, =0x0929BCA0
+    ldr	r1, =sprites_field_card_icon
 .L_loop:
     movs	r2, #4
     movs	r3, #4
@@ -51,7 +51,7 @@
     cmp	r0, #0
     beq	.L_skip
     ldr	r0, =0x06013800
-    ldr	r1, =0x09119EAC
+    ldr	r1, =fx_special_win_b
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74
@@ -65,7 +65,7 @@
     .ltorg
 .L_skip:
     ldr	r0, =0x06013800
-    ldr	r1, =0x09119DAC
+    ldr	r1, =fx_special_win_a
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74

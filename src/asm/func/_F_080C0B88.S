@@ -17,7 +17,7 @@
     lsr	r1, r1, #11
     ldr	r0, =0x06011400
     add	r1, r1, r0
-    ldr	r0, =0x09514F40
+    ldr	r0, =ui_pda_deck_menu_icons
     movs	r2, #12
     add	r3, r4, #0
     bl	F_080B0998

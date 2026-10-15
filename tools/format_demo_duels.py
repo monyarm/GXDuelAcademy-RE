@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Generate demo_duels_strings.S (the lines' text, system_string.S pool order)
+and demo_duels_tables.S (file 0x17D80C0..0x17D8364) from
+src/data/demo_duels.json; record layouts in export_demo_duels.py.  Labels:
+demo_<duel>_<table>, demo_<duel>_<table>_<k> per line record."""
+
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from gxda import asmout, paths, strtab  # noqa: E402
+from gxda.events import enums  # noqa: E402
+
+from export_demo_duels import OUT as JSON, TABLES  # noqa: E402
+
+
+def main() -> int:
+    with open(JSON, encoding='utf-8') as f:
+        data = json.load(f)
+    en = enums()
+    card, who = en['card_ordinal'][1], en['character'][1]
+    head = asmout.header('format_demo_duels.py')
+    s, t = asmout.Writer().raw(head), asmout.Writer().raw(head)
+    for duel, table, kind, _ in TABLES:
+        name = f'demo_{duel}_{table}'
+        t.label(name)
+        rows = data[duel][table]
+        labels = strtab.emit_strings(s, f'{name}_text', [r['text'] for r in rows]) if kind == 'lines' else []
+        for k, r in enumerate(rows):
+            if kind == 'setup':
+                t.hwords([card[r['card']], r['side'] | r['location'] << 1 | r['slot'] << 8])
+                t.bytes([r['mode'], 0, 0, 0])
+                continue
+            cards = [card[c] for c in r.get('cards', [])] + [0, 0]
+            t.label(f'{name}_{k}').bytes([who[r['speaker']], r.get('expression', 0)]).hwords([0])
+            t.words([labels[k]]).hwords(cards[:2])
+    asmout.write_file(paths.generated('demo_duels_strings.S'), s.text())
+    asmout.write_file(paths.generated('demo_duels_tables.S'), t.text())
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

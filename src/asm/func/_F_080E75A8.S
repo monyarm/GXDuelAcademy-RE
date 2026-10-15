@@ -1,8 +1,8 @@
 .file "_F_080E75A8.S"
 .thumb
     push	{r4, lr}
-    ldr	r4, =0x0942C88C
-    ldr	r3, =0x0942C760
+    ldr	r4, =duel_id_pairs
+    ldr	r3, =duel_id_pair_index
     ldr	r2, =0x097F4738
     lsl	r1, r0, #7
     add	r1, r1, r0

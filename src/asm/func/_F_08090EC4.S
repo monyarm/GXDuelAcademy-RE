@@ -47,7 +47,7 @@
     strh	r0, [r1, #0]
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     cmp	r4, #255
@@ -66,29 +66,29 @@
     movs	r1, #64
     bl	FastClearMemory
     ldr	r0, =0x050001A0
-    ldr	r1, =0x09145928
+    ldr	r1, =bg_menu_c_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0600C040
-    ldr	r1, =0x09144708
+    ldr	r1, =bg_menu_c
     movs	r2, #145
     lsl	r2, r2, #5
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06002000
-    ldr	r1, =0x09145948
+    ldr	r1, =bg_menu_c_map_0
     ldr	r4, =0x0000141E
     str	r5, [sp, #0]
     add	r2, r4, #0
     movs	r3, #0
     bl	F_080DC76C
     ldr	r0, =0x06002800
-    ldr	r1, =0x09145DF8
+    ldr	r1, =bg_menu_c_map_1
     str	r5, [sp, #0]
     add	r2, r4, #0
     movs	r3, #0
     bl	F_080DC76C
     ldr	r0, =0x05000220
-    ldr	r4, =ui_number_glyphs_pal_spell
+    ldr	r4, =ui_duel_number_glyphs_pal_spell
     add	r1, r4, #0
     movs	r2, #64
     bl	LoadDataInWordChuncks
@@ -98,7 +98,7 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010400
-    ldr	r1, =0x09114188
+    ldr	r1, =ui_duel_lp_digits
     movs	r2, #26
     movs	r3, #2
     bl	F_080E3D74

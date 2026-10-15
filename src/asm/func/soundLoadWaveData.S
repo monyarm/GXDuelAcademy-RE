@@ -10,7 +10,7 @@ SoundLoadWaveData:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r3, =0x080F2710
+    ldr	r3, =sfx_direct_table
     movs	r0, #127
     and	r1, r0
 .L_skip_2:

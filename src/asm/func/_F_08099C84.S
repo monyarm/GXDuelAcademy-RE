@@ -133,7 +133,7 @@
     cmp	r0, #0
     bne	.L_skip_21
     ldr	r0, =0x06014000
-    ldr	r1, =0x09283DA0
+    ldr	r1, =sprites_field_shadow
     movs	r2, #8
     movs	r3, #8
     bl	F_080E3D74

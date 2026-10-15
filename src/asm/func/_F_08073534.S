@@ -119,7 +119,7 @@
     mov	r0, r8
     cmp	r0, #0
     bne	.L_skip_9
-    ldr	r4, =ai_group_recovery_deck_b
+    ldr	r4, =ai_group_spell_priority_b
 .L_loop:
     ldrh	r1, [r4, #0]
     movs	r0, #1

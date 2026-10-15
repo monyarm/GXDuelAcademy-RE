@@ -3,7 +3,7 @@
     push	{r4, lr}
     add	r4, r0, #0
     ldr	r0, =0x0600C020
-    ldr	r1, =0x093E9130
+    ldr	r1, =message_window_set
     lsl	r4, r4, #2
     add	r1, r4, r1
     ldr	r2, [r1, #0]
@@ -11,14 +11,14 @@
     ldr	r2, [r2, #0]
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0600F5C0
-    ldr	r1, =0x093E9138
+    ldr	r1, =message_window_set + 8
     add	r1, r4, r1
     ldr	r2, [r1, #0]
     add	r1, r2, #4
     ldr	r2, [r2, #0]
     bl	LoadDataInWordChuncks
     ldr	r0, =0x050001C0
-    ldr	r1, =0x093E9134
+    ldr	r1, =message_window_set + 4
     add	r4, r4, r1
     ldr	r1, [r4, #0]
     movs	r2, #32

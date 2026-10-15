@@ -141,30 +141,30 @@
     add	r0, r4, #0
     bl	FastClearMemory
     ldr	r0, =0x05000260
-    ldr	r1, =0x0950D9A4
+    ldr	r1, =ui_calendar_grid_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
 .L_loop_2:
-    ldr	r1, =0x0950C144
+    ldr	r1, =ui_calendar_grid
     add	r0, r4, #0
     movs	r2, #13
     movs	r3, #15
     bl	F_080E3D74
     ldr	r0, =0x05000280
-    ldr	r1, =0x0950E004
+    ldr	r1, =ui_calendar_days_pal_0
     movs	r2, #192
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06015100
-    ldr	r1, =0x0950D9C4
+    ldr	r1, =ui_calendar_days
     movs	r2, #10
     movs	r3, #5
     bl	F_080E3D74
     ldr	r0, =0x05000340
-    ldr	r1, =0x0950E5C4
+    ldr	r1, =ui_calendar_icons_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06015000
-    ldr	r1, =0x0950E0C4
+    ldr	r1, =ui_calendar_icons
     movs	r2, #8
     movs	r3, #5
     bl	F_080E3D74
@@ -231,7 +231,7 @@
     bl	FastClearMemory
     movs	r0, #200
     str	r0, [sp, #0]
-    ldr	r0, =scene_ui_unknown_01
+    ldr	r0, =scene_pda_unknown_01
     str	r0, [sp, #4]
     add	r0, r4, #0
     movs	r1, #1

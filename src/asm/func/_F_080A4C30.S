@@ -24,7 +24,7 @@
     lsl	r1, r1, #9
     bl	CallsFastClearMemory
     ldr	r0, =0x050003E0
-    ldr	r4, =0x0944D1CC
+    ldr	r4, =ui_system_debug_font_pal
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks

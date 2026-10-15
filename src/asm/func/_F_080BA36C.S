@@ -5,7 +5,7 @@
     push	{r7}
     ldr	r7, =0x09113A88
     ldr	r0, =0x050002A0
-    ldr	r1, =ui_number_glyphs_pal_token
+    ldr	r1, =ui_duel_number_glyphs_pal_token
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06012740

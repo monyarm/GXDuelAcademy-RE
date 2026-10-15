@@ -38,7 +38,7 @@
     lsl	r1, r0, #3
     add	r1, r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =0x080F2710
+    ldr	r0, =sfx_direct_table
     add	r1, r1, r0
     str	r1, [sp, #0]
 .L_skip_4:
@@ -58,14 +58,14 @@
     add	r0, r6, r7
     ldrb	r5, [r0, #0]
     lsl	r1, r5, #3
-    ldr	r0, =0x085EF53B
+    ldr	r0, =sound_channel_rot + 7
     add	r1, r1, r0
     mov	sl, r1
     cmp	r5, #0
     beq	.L_skip_5
     movs	r1, #240
     and	r1, r3
-    ldr	r2, =0x085EF554
+    ldr	r2, =sound_interleave
     movs	r0, #15
     and	r3, r0
     mov	r8, r3

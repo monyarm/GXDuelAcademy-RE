@@ -29,11 +29,11 @@
     .word .L_case_7
 .L_case:
     ldr	r0, =0x05000340
-    ldr	r1, =0x0911FF84
+    ldr	r1, =ui_duel_text_win_pal_0
     movs	r2, #192
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06014000
-    ldr	r1, =0x09120044
+    ldr	r1, =ui_duel_text_win
     movs	r2, #16
 .L_skip_3:
     movs	r3, #16

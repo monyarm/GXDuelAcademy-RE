@@ -191,7 +191,7 @@
     movs	r1, #0
     bl	F_080E0EA4
     ldr	r0, =0x050003C0
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	F_080E1CBC
     ldr	r5, =0x03001820

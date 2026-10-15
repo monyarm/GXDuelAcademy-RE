@@ -50,17 +50,17 @@
     orr	r0, r2
     strh	r0, [r7, #4]
     ldr	r0, =0x06014000
-    ldr	r1, =ui_coin
+    ldr	r1, =ui_duel_coin
     movs	r2, #16
     movs	r3, #10
     bl	F_080E3D74
     ldr	r0, =0x050002E0
-    ldr	r1, =ui_coin_pal
+    ldr	r1, =ui_duel_coin_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     add	r5, r7, #0
     add	r5, #76
-    ldr	r6, =ui_coin_layout
+    ldr	r6, =ui_duel_coin_layout
     ldr	r3, =0x02000007
     mov	r8, r3
     add	r0, r5, #0
@@ -199,7 +199,7 @@
     b	.L_skip_2
     .ltorg
 .L_case_3:
-    ldr	r1, =0x097F4578
+    ldr	r1, =sine_table
     ldr	r4, =0x02028160
     movs	r0, #127
     ldrh	r3, [r4, #10]

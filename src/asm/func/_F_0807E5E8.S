@@ -19,7 +19,7 @@
     and	r1, r2
     add	r1, #44
     lsl	r1, r1, #9
-    ldr	r2, =0x0927D5A0
+    ldr	r2, =sprites_field_hands
     add	r1, r1, r2
     movs	r2, #16
 .L_loop_2:

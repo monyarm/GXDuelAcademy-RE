@@ -321,7 +321,7 @@
     lsl	r2, r3, #1
     add	r2, r2, r3
     lsl	r2, r2, #6
-    ldr	r3, =0x0973427C
+    ldr	r3, =bg_title_scenery_palettes
     add	r2, r2, r3
     add	r1, r1, r2
     movs	r2, #192

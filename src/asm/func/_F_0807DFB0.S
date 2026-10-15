@@ -30,7 +30,7 @@
     add	r0, r6, #0
     bl	F_08008ED8
     lsl	r0, r0, #16
-    ldr	r3, =0x097D6A40
+    ldr	r3, =field_positions_6
     lsl	r2, r0, #8
     lsr	r2, r2, #21
     lsr	r0, r0, #24
@@ -207,7 +207,7 @@
     cmp	r3, #1
     ble	.L_loop_4
 .L_skip_5:
-    ldr	r3, =0x097D6A40
+    ldr	r3, =field_positions_6
     ldr	r0, =0x02028160
     add	r4, r0, #0
     add	r4, #40
@@ -388,7 +388,7 @@
     orr	r0, r2
     bl	F_08008ED8
     lsl	r0, r0, #16
-    ldr	r3, =0x097D6A40
+    ldr	r3, =field_positions_6
     lsl	r2, r0, #8
     lsr	r2, r2, #21
     lsr	r0, r0, #24
@@ -434,7 +434,7 @@
     bge	.L_skip_15
     b	.L_skip_14
 .L_skip_15:
-    ldr	r3, =0x097D6A40
+    ldr	r3, =field_positions_6
     ldr	r0, =0x02028160
     add	r1, r0, #0
     add	r1, #40
@@ -665,10 +665,10 @@
     add	r1, r1, r0
     lsl	r1, r1, #3
     add	r2, r2, r1
-    ldr	r3, =0x097D6A40
+    ldr	r3, =field_positions_6
     add	r1, r2, r3
     ldrh	r4, [r1, #0]
-    ldr	r1, =0x097D6A44
+    ldr	r1, =field_positions_6 + 4
     add	r2, r2, r1
     ldrh	r6, [r2, #0]
     lsl	r0, r0, #1
@@ -703,7 +703,7 @@
     cmp	r0, r1
     blt	.L_loop_5
 .L_skip_27:
-    ldr	r3, =0x097D6A40
+    ldr	r3, =field_positions_6
     ldr	r0, =0x02028160
     add	r1, r0, #0
     add	r1, #40

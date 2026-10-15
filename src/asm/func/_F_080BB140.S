@@ -36,7 +36,7 @@
     movs	r6, #0
 .L_loop:
     lsl	r1, r6, #3
-    ldr	r0, =0x097F08C4
+    ldr	r0, =tutorial_cards
     add	r4, r1, r0
     cmp	r5, #0
     beq	.L_skip_2

@@ -84,7 +84,7 @@
     bne	.L_skip_8
     ldr	r2, =0x060101C0
 .L_skip_8:
-    ldr	r1, =0x0927F9A0
+    ldr	r1, =sprites_field_hands + 0x2400
     movs	r0, #16
     str	r0, [sp, #0]
     add	r0, r2, #0
@@ -107,7 +107,7 @@
     bne	.L_skip_9
     ldr	r2, =0x060101C0
 .L_skip_9:
-    ldr	r1, =0x0927F5A0
+    ldr	r1, =sprites_field_hands + 0x2000
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -124,7 +124,7 @@
     bne	.L_skip_11
     ldr	r2, =0x060101C0
 .L_skip_11:
-    ldr	r1, =0x0927F1A0
+    ldr	r1, =sprites_field_hands + 0x1C00
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -141,7 +141,7 @@
     bne	.L_skip_12
     ldr	r2, =0x060101C0
 .L_skip_12:
-    ldr	r1, =0x0927EDA0
+    ldr	r1, =sprites_field_hands + 0x1800
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -158,7 +158,7 @@
     bne	.L_skip_13
     ldr	r2, =0x060101C0
 .L_skip_13:
-    ldr	r1, =0x0927E9A0
+    ldr	r1, =sprites_field_hands + 0x1400
 .L_skip_10:
     movs	r0, #16
     str	r0, [sp, #0]
@@ -180,7 +180,7 @@
     bne	.L_skip_14
     ldr	r2, =0x060101C0
 .L_skip_14:
-    ldr	r1, =0x0927E5A0
+    ldr	r1, =sprites_field_hands + 0x1000
     movs	r0, #16
     str	r0, [sp, #0]
     add	r0, r2, #0

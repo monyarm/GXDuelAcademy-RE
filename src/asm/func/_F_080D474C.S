@@ -5,10 +5,10 @@
     lsl	r4, r4, #19
     bl	F_080AD6D4
     ldr	r0, =0x06009540
-    ldr	r1, =0x0953500C
+    ldr	r1, =ui_deck_slot_blink
     movs	r2, #64
     bl	LoadDataInWordChuncks
-    ldr	r1, =0x0953504C
+    ldr	r1, =ui_deck_slot_blink_pal_0
     add	r0, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks

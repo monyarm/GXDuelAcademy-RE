@@ -96,7 +96,7 @@
     beq	.L_loop
     bl	F_080C1F54
     ldr	r0, =0x05000200
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     movs	r0, #1
@@ -149,22 +149,22 @@
     movs	r3, #9
     bl	CardPileBackgroundLoad
     ldr	r0, =0x05000140
-    ldr	r1, =0x094F5A58
+    ldr	r1, =ui_bg_tiles_grass_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0600CB60
-    ldr	r1, =0x094F59D8
+    ldr	r1, =ui_bg_tiles_grass
     movs	r2, #128
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks
     movs	r0, #0
     bl	F_080C22B8
     ldr	r0, =0x05000340
-    ldr	r1, =0x09504598
+    ldr	r1, =ui_pda_mail_icon_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06016980
-    ldr	r1, =0x09504498
+    ldr	r1, =ui_pda_mail_icon
     movs	r2, #4
     movs	r3, #2
     bl	F_080E3D74

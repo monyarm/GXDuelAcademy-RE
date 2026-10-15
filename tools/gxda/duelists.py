@@ -75,3 +75,37 @@ def art_files() -> list:
 
 def art_names() -> list:
     return [name for name, _, _ in art_files()]
+
+
+def sheets() -> list:
+    """One spritesheet per distinct variant array: (stem, palette offset,
+    frame bitmap offsets, slots using it).  A frame is a distinct bitmap of
+    the array, in first-use order; the stem is the first slot's."""
+    from gxda import characters
+    stems = characters.portrait_stems(characters.load())
+    variants, pals = tables()
+    out, by_array = [], {}
+    for i, stem in enumerate(stems):
+        key = tuple(variants[i])
+        if key in by_array:
+            out[by_array[key]][3].append(i)
+            continue
+        by_array[key] = len(out)
+        out.append((stem, pals[i], list(dict.fromkeys(variants[i])), [i]))
+    return out
+
+
+def owner(chars: list, slots: list) -> int:
+    """The slot whose characters.json entry holds the sheet's
+    "portrait_variants": the first one that is not borrowing another
+    character's portrait (the player slot borrows Jaden's)."""
+    return next((i for i in slots if 'portrait' not in chars[i]), slots[0])
+
+
+def variant_frames(variant_offsets: list, frames: list) -> list[int]:
+    """Frame index of each expression variant."""
+    return [frames.index(v) for v in variant_offsets]
+
+
+def sheet_names() -> list:
+    return [s[0] for s in sheets()]

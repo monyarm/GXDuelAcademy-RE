@@ -4,7 +4,7 @@
     ldr	r4, =0x0600E036
     ldr	r5, =0x00000109
     ldr	r0, =0x0600A120
-    ldr	r3, =0x093E9F4C
+    ldr	r3, =clock_period_icons
     ldr	r1, =BaseMemoryAddr
     ldr	r2, =0x0000384D
     add	r1, r1, r2

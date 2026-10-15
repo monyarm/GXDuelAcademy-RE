@@ -51,7 +51,7 @@
     strb	r0, [r5, #0]
 .L_skip:
     ldr	r5, =0x09467F5E
-    ldr	r1, =ai_group_magnet_pair
+    ldr	r1, =ai_group_magnet_warriors
     ldr	r0, =0x0000566A
     add	r4, r3, r0
     ldrh	r2, [r4, #0]
@@ -121,7 +121,7 @@
     lsl	r1, r0, #17
     lsr	r1, r1, #16
     add	r1, r1, r2
-    ldr	r2, =ai_group_magnet_pair
+    ldr	r2, =ai_group_magnet_warriors
     ldrh	r3, [r5, #0]
     lsl	r0, r3, #23
     lsr	r0, r0, #28

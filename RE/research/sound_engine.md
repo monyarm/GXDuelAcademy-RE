@@ -78,7 +78,15 @@ Pitch: PCM note index into `0x5ECCCC` (signed, -1536..1535); PSG index
 into `0x5ED8CC` (GB frequency register | 0x8000; index 0 = register 44 =
 C2). The wave channel picks a 16-byte waveform from `0x5E66C0` (or
 `0xF2710` for shape ids >= 0x80) by shape x 16 + volume. PCM volume:
-table `0x5E70CC[v][side] = v x side / 63` (linear).
+table `0x5E70CC[v][pan]` (the mixer reads the channel volume byte as v and
+its left / right pan bytes as pan, 0..63) is v times a pan gain that runs from
+0 to 1 over pan 0..61 (about pan / 61, slightly S-shaped; 1 from 61 on). It is
+not exactly `floor(v * gain)`: the original was evidently made with float math
+that adds a small, column-dependent bias (`floor((v + ~0.04) * gain)` fits all
+but 4 entries). The build regenerates it exactly as `(v * H + K) >> 14` from one
+[H, K] pair per pan column (`src/data/pan_gains.json`). The 7 KB after it are
+unread: a GB-style nibble table `(a*b//15) << 4 | a*c//15` and
+`round(256 * 2^(n/384))` (the 1/16 copy of the PCM pitch table).
 
 ## Song source (tools/gxda/songs.py)
 

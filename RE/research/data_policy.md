@@ -53,10 +53,11 @@ Rationale:
 | SJIS user-glyph table | tracked | `src/data/sjis_ext.json` | — |
 | Roster names/bios | tracked | `src/data/characters.json` | — |
 | CPU decks / pools / story decks | tracked | `src/data/decks/*.ydk` | — |
-| Union partners, AI groups | tracked | `unions.json`, `ai_groups/*.jsonc` | — |
+| AI card lists | extracted | `ai_groups/*.json` | `tools/export_ai_groups.py` |
+| Per-card rule tables (fusions, rituals, unions, AI bank, ...) | extracted | `card.json` properties, `cut_cards.json` | `tools/format_card_tables.py` |
 | JP card name/desc pools | extracted (for now) | *(nothing)* | exporter dumps (optional future task) |
 
-Note: `characters.json`, decks, unions and AI groups are *also* ROM-derivable
+Note: `characters.json` and decks are *also* ROM-derivable
 (the original `export_*.py` scripts prove it); they stay tracked for now.
 Converting them to the extracted workflow is a deliberate follow-up decision.
 

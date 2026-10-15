@@ -28,7 +28,7 @@ def main() -> int:
         img = d['image']
         tiles = ui_gfx.unstack(open(os.path.join(GFX, img + '.8bpp'), 'rb').read(), len(d['pal_labels']),
                                f'src/png/{img}.png')
-        parts = ui_gfx.split(d, tiles) if len(d['tiles']) > 1 else [tiles]
+        parts = ui_gfx.split(d, tiles)
         lines = []
         for k, part in enumerate(parts):
             name = f'{img}_part{k + 1}.4bpp'
@@ -50,10 +50,17 @@ def main() -> int:
             name = f'{asset}_tiles.S'
         with open(os.path.join(out, name), 'w') as f:
             f.write('\n'.join([HEAD] + lines) + '\n')
-        if d['own_palettes']:
-            with open(os.path.join(out, f'{asset}_palettes.S'), 'w') as f:
-                f.write('\n'.join([HEAD] + [f'{lab}:\n    .incbin "{img}.gbapal", {32 * i}, 32'
-                                            for i, lab in enumerate(d['pal_labels'])]) + '\n')
+        if d['own_palettes']:   # one file per run of adjacent palettes: <asset>_palettes[_<k>].S
+            runs = []
+            for i, a in enumerate(d['pal_at']):
+                if runs and a == d['pal_at'][runs[-1][-1]] + 32:
+                    runs[-1].append(i)
+                else:
+                    runs.append([i])
+            for k, run in enumerate(runs):
+                with open(os.path.join(out, f'{asset}_palettes{f"_{k}" if k else ""}.S'), 'w') as f:
+                    f.write('\n'.join([HEAD] + [f'{d["pal_labels"][i]}:\n    .incbin "{img}.gbapal", {32 * i}, 32'
+                                                for i in run]) + '\n')
         if d['layout'] is not None:
             with open(os.path.join(out, f'{asset}_layout.S'), 'w') as f:
                 f.write('\n'.join([HEAD] + sprites.asm(d['label'] + '_layout',

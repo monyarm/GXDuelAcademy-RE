@@ -91,7 +91,7 @@
 .L_case_4:
     ldr	r0, =0x00008015
     bl	F_080220D4
-    ldr	r0, =0x097D82C8
+    ldr	r0, =demo_cyber_end_lines_0
     bl	AnnounceMove
     movs	r0, #1
     movs	r1, #1
@@ -106,7 +106,7 @@
     bl	F_080220D4
     ldr	r0, =0x00008017
     bl	F_080220D4
-    ldr	r0, =0x097D82D4
+    ldr	r0, =demo_cyber_end_lines_1
     bl	AnnounceMove
     b	.L_skip_8
     .ltorg
@@ -145,7 +145,7 @@
 .L_case_8:
     movs	r0, #21
     bl	F_080220D4
-    ldr	r0, =0x097D82E0
+    ldr	r0, =demo_cyber_end_lines_2
     bl	AnnounceMove
     movs	r0, #0
     movs	r1, #1
@@ -191,7 +191,7 @@
     movs	r1, #4
     movs	r2, #1
     bl	DrawDialogueNumber
-    ldr	r0, =0x097D82EC
+    ldr	r0, =demo_cyber_end_lines_3
     bl	AnnounceMove
     movs	r0, #0
     movs	r1, #4
@@ -201,7 +201,7 @@
     b	.L_skip_7
     .ltorg
 .L_case_11:
-    ldr	r0, =0x097D82F8
+    ldr	r0, =demo_cyber_end_lines_4
     bl	AnnounceMove
     bl	CleanupCardActions
     movs	r0, #5
@@ -223,7 +223,7 @@
     b	.L_skip_5
     .ltorg
 .L_case_12:
-    ldr	r0, =0x097D8304
+    ldr	r0, =demo_cyber_end_lines_5
     bl	AnnounceMove
     b	.L_skip_8
     .ltorg
@@ -281,7 +281,7 @@
     lsl	r0, r1, #1
     add	r0, r0, r1
     lsl	r0, r0, #2
-    ldr	r1, =0x097D82C8
+    ldr	r1, =demo_cyber_end_lines
     add	r0, r0, r1
     bl	AnnounceMove
     ldrh	r2, [r4, #0]
@@ -401,7 +401,7 @@
     lsr	r5, r7, #5
     .ltorg
 .L_case_18:
-    ldr	r0, =0x097D82C8
+    ldr	r0, =demo_cyber_end_lines   @ + 136: line 11 text
     add	r0, #136
     ldr	r0, [r0, #0]
     movs	r1, #0
@@ -471,7 +471,7 @@
     ldrb	r3, [r1, #0]
     and	r0, r3
     strb	r0, [r1, #0]
-    ldr	r0, =0x097D8358
+    ldr	r0, =demo_cyber_end_lines_12
     bl	AnnounceMove
     ldr	r0, =0x0000802A
     movs	r1, #250

@@ -13,7 +13,7 @@
     mov	r9, r2
     ldr	r0, =0x06000800
     mov	sl, r0
-    ldr	r3, =0x097EC8F4
+    ldr	r3, =field_a_map
     lsl	r0, r1, #1
     movs	r2, #110
     mul	r2, r4
@@ -26,7 +26,7 @@
     ldr	r2, =0x000003FF
     and	r0, r2
     lsl	r0, r0, #1
-    ldr	r2, =0x097EC6F0
+    ldr	r2, =field_a_pieces
     add	r6, r0, r2
     movs	r7, #192
     lsl	r7, r7, #4
@@ -36,7 +36,7 @@
     bhi	.L_skip
     movs	r3, #6
 .L_skip:
-    ldr	r0, =0x097EC87C
+    ldr	r0, =field_a_areas
     lsl	r1, r4, #4
     sub	r1, r1, r4
     add	r1, r1, r5

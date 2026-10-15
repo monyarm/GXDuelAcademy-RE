@@ -67,7 +67,7 @@
     movs	r4, #128
     lsl	r4, r4, #7
 .L_skip_4:
-    ldr	r1, =0x097F2D84
+    ldr	r1, =D_097F2D84
     mov	r2, r9
     lsl	r0, r2, #1
     add	r0, r0, r1

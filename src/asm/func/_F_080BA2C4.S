@@ -8,13 +8,13 @@
     add	r4, r0, #0
     movs	r6, #0
     movs	r5, #85
-    ldr	r0, =0x097EFB0C
+    ldr	r0, =help_text_table
     mov	sl, r0
     mov	r9, sl
     movs	r2, #4
     add	r2, sl
     mov	ip, r2
-    ldr	r7, =0x0947D2AA
+    ldr	r7, =help_texts
     mov	r8, r7
 .L_loop:
     add	r0, r6, r5

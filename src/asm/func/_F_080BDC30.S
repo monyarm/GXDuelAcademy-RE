@@ -7,7 +7,7 @@
     movs	r0, #0
     b	.L_return
 .L_skip:
-    ldr	r1, =0x097F2B44
+    ldr	r1, =shop_string_offsets
     lsl	r0, r2, #1
     add	r0, r0, r2
     lsl	r0, r0, #2

@@ -17,7 +17,7 @@
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #6
-    ldr	r2, =0x097F2D94
+    ldr	r2, =banlist
     mov	ip, r2
     mov	r9, ip
     lsl	r0, r0, #1

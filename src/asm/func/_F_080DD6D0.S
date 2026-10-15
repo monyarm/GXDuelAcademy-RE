@@ -15,7 +15,7 @@
     lsl	r1, r3, #1
     lsl	r2, r2, #1
     add	r1, r1, r0
-    ldr	r3, =0x097F3BE4
+    ldr	r3, =same_name_cards
     mov	ip, r3
     ldrh	r5, [r1, #0]
     add	r2, r2, r0

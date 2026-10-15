@@ -1,7 +1,7 @@
 .file "_F_080079F4.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x097D8238
+    ldr	r0, =demo_cyber_end_setup_2
     movs	r1, #18
     bl	F_08007F58
     pop	{r0}

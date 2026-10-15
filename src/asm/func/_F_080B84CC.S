@@ -25,7 +25,7 @@
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     lsl	r4, r0, #6
-    ldr	r0, =0x0945C338
+    ldr	r0, =ui_deck_sort_icons
     add	r4, r4, r0
     ldr	r0, =0x06015AC0
     add	r1, r4, #0

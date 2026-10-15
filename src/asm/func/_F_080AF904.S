@@ -178,7 +178,7 @@
     ldr	r0, [sp, #0]
 .L_loop_2:
     bl	F_080DD924
-    ldr	r2, =0x097F3C4C
+    ldr	r2, =card_stat_text
     lsl	r1, r0, #2
     add	r1, r1, r0
     lsl	r1, r1, #2
@@ -205,13 +205,13 @@
     cmp	r6, #0
     beq	.L_skip_16
     ldr	r0, =0x050000E0
-    ldr	r1, =0x090BDAB8
+    ldr	r1, =icon_spell_trap_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     mov	r0, r8
     sub	r0, #1
     lsl	r0, r0, #7
-    ldr	r1, =0x090BD7B8
+    ldr	r1, =icon_spell_trap_counter
     add	r6, r0, r1
     ldr	r0, =0x06009240
     add	r1, r6, #0
@@ -253,13 +253,13 @@
     cmp	r1, #0
     beq	.L_skip_19
     ldr	r0, =0x050000E0
-    ldr	r1, =0x090BDAB8
+    ldr	r1, =icon_spell_trap_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     mov	r0, r8
     sub	r0, #1
     lsl	r0, r0, #7
-    ldr	r1, =0x090BD7B8
+    ldr	r1, =icon_spell_trap_counter
     add	r6, r0, r1
     ldr	r0, =0x06009240
     add	r1, r6, #0

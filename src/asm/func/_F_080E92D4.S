@@ -14,17 +14,17 @@
     add	r0, r3, #0
     strh	r0, [r1, #0]
     ldr	r0, =0x05000020
-    ldr	r1, =0x09142E04
+    ldr	r1, =bg_menu_b_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06006820
-    ldr	r1, =0x09142E24
+    ldr	r1, =bg_menu_b
     movs	r2, #158
     lsl	r2, r2, #4
     bl	LoadDataInWordChuncks
 .L_loop:
     ldr	r0, =0x0600F000
-    ldr	r1, =0x09143CB4
+    ldr	r1, =bg_menu_b_map_1
     ldr	r2, =0x0000141E
     movs	r3, #208
     lsl	r3, r3, #2
@@ -33,7 +33,7 @@
     bl	F_080DC76C
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     bl	F_080E254C

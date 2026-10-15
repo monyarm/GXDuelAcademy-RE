@@ -417,7 +417,7 @@
     movs	r1, #127
     and	r0, r1
     lsl	r0, r0, #1
-    ldr	r3, =0x097F4578
+    ldr	r3, =sine_table
     add	r0, r0, r3
     ldrh	r2, [r0, #0]
     add	r3, r5, #0
@@ -425,7 +425,7 @@
     ldr	r0, [sp, #48]
     and	r0, r1
     lsl	r0, r0, #1
-    ldr	r1, =0x097F4578
+    ldr	r1, =sine_table
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     add	r0, r4, #0
@@ -721,7 +721,7 @@
     movs	r1, #127
     and	r0, r1
     lsl	r0, r0, #1
-    ldr	r3, =0x097F4578
+    ldr	r3, =sine_table
     add	r0, r0, r3
     ldrh	r2, [r0, #0]
     add	r3, r7, #0
@@ -729,7 +729,7 @@
     ldr	r0, [sp, #48]
     and	r0, r1
     lsl	r0, r0, #1
-    ldr	r4, =0x097F4578
+    ldr	r4, =sine_table
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
     add	r0, r6, #0

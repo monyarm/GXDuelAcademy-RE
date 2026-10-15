@@ -2,11 +2,11 @@
 .thumb
     push	{r4, r5, r6, lr}
     ldr	r0, =0x050000C0
-    ldr	r1, =ui_number_glyphs_pal_token
+    ldr	r1, =ui_duel_number_glyphs_pal_token
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06008740
-    ldr	r1, =0x091134C8
+    ldr	r1, =ui_duel_timer
     movs	r2, #128
     lsl	r2, r2, #2
     bl	LoadDataInWordChuncks
@@ -39,7 +39,7 @@
     cmp	r2, #7
     ble	.L_loop
     ldr	r0, =0x05000320
-    ldr	r4, =ui_number_glyphs_pal_normal
+    ldr	r4, =ui_duel_number_glyphs_pal_normal
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -49,7 +49,7 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06017CE0
-    ldr	r1, =0x091138C8
+    ldr	r1, =ui_duel_small_digits
     movs	r2, #160
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks

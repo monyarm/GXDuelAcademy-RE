@@ -52,7 +52,7 @@
     asr	r0, r0, #5
     add	r6, r0, #0
     add	r6, #56
-    ldr	r0, =0x097F4578
+    ldr	r0, =sine_table
     ldrb	r2, [r5, #4]
     lsl	r1, r2, #1
     add	r1, r1, r0
@@ -97,7 +97,7 @@
     bl	F_080F240C
     add	r6, r0, #0
     add	r6, #70
-    ldr	r4, =0x097F4578
+    ldr	r4, =sine_table
     ldrb	r0, [r5, #4]
     movs	r1, #3
     bl	F_080F2574

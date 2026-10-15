@@ -26,7 +26,7 @@
     add	r0, r5, r0
     lsl	r0, r0, #24
     lsr	r5, r0, #24
-    ldr	r1, =0x097F4578
+    ldr	r1, =sine_table
     movs	r3, #127
     add	r0, r5, #0
     and	r0, r3

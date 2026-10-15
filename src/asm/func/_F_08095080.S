@@ -147,7 +147,7 @@
     strh	r1, [r0, #0]
     add	r7, #28
     ldr	r0, =0x06010800
-    ldr	r5, =0x09114E88
+    ldr	r5, =ui_duel_cursor
     add	r1, r5, #0
     movs	r2, #4
     movs	r3, #4
@@ -182,7 +182,7 @@
     bl	F_080E3DA8
 .L_skip_5:
     ldr	r0, =0x06010880
-    ldr	r1, =0x09115088
+    ldr	r1, =ui_duel_cursor + 0x200
     movs	r2, #4
     str	r2, [sp, #0]
     movs	r2, #2
@@ -199,7 +199,7 @@
     strh	r0, [r1, #0]
     add	r7, #48
     ldr	r0, =0x05000360
-    ldr	r1, =0x09112FA8
+    ldr	r1, =ui_duel_cursor_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r2, =0x00000812
@@ -269,7 +269,7 @@
     strh	r0, [r1, #0]
     add	r7, #32
     ldr	r0, =0x05000360
-    ldr	r1, =0x09112FA8
+    ldr	r1, =ui_duel_cursor_pal
 .L_skip_8:
     movs	r2, #32
     bl	LoadDataInWordChuncks

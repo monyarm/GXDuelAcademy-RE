@@ -130,7 +130,7 @@ ShowEffectActivationDialogue:
     ldr	r0, =0x000018F6
     bl	F_08072A34
 .L_case:
-    ldr	r2, =0x097D83AC
+    ldr	r2, =char_duel_quote_table
     ldr	r6, =0x03000040
     movs	r0, #130
     lsl	r0, r0, #2
@@ -150,7 +150,7 @@ ShowEffectActivationDialogue:
     add	r2, r4, #0
     cmp	r0, #0
     ble	.L_skip_2
-    ldr	r0, =0x097D8364
+    ldr	r0, =char_duel_portraits
     ldrh	r3, [r5, #0]
     lsl	r1, r3, #22
     lsr	r1, r1, #26
@@ -171,7 +171,7 @@ ShowEffectActivationDialogue:
     movs	r3, #28
     mov	r8, r3
 .L_skip_9:
-    ldr	r6, =0x097D83AC
+    ldr	r6, =char_duel_quote_table
     ldr	r4, =0x03000040
     movs	r0, #130
     lsl	r0, r0, #2

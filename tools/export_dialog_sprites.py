@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import paths, dialog_sprites as ds, rom, sprites  # noqa: E402
+from gxda import paths, dialog_sprites as ds, pngio, rom, sprites  # noqa: E402
 
 DIR = os.path.join(paths.PNG_DIR, 'dialog_sprites')
 BINTOPNG = os.path.join(paths.ROOT, 'tools', 'bintopng')
@@ -22,7 +22,7 @@ BINTOPNG = os.path.join(paths.ROOT, 'tools', 'bintopng')
 SWATCH = bytes(y * 16 + t * 8 + x for t in range(2) for y in range(8) for x in range(8))
 
 
-def render(base: str, tiles: bytes, pal: bytes, width: int) -> None:
+def render(base: str, tiles: bytes, pal: bytes, width: int, transparent: bool = False) -> None:
     os.makedirs(os.path.dirname(base), exist_ok=True)
     with open(base + '.bin', 'wb') as f:
         f.write(tiles)
@@ -32,6 +32,8 @@ def render(base: str, tiles: bytes, pal: bytes, width: int) -> None:
                    stdout=subprocess.DEVNULL)
     os.unlink(base + '.bin')
     os.unlink(base + '.gbapal')
+    if transparent:   # OBJ color 0
+        pngio.set_transparent(base + '.png', [0])
 
 
 def fresh(base: str, *exts: str) -> bool:
@@ -45,7 +47,7 @@ def main() -> int:
         base = os.path.join(DIR, im['stem'])
         if force or fresh(base, '.png'):
             render(base, rom.read(im['body'], ds.BODY) + rom.read(im['face'], ds.FACE),
-                   rom.read(im['pal'], ds.PAL_SIZE), 128)
+                   rom.read(im['pal'], ds.PAL_SIZE), 128, transparent=True)
             n += 1
     for off, name in d['pal_names'].items():
         base = os.path.join(DIR, 'palettes', name)

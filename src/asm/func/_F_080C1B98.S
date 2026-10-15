@@ -8,7 +8,7 @@
     beq	.L_skip
     cmp	r2, #1
     beq	.L_skip_2
-    ldr	r0, =0x097F2F94
+    ldr	r0, =pda_mails
     lsl	r1, r2, #1
     add	r1, r1, r2
     lsl	r1, r1, #2

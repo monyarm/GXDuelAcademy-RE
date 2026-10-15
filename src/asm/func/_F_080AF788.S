@@ -63,13 +63,13 @@
 .L_skip_4:
     ldr	r0, =0x05000100
     lsl	r1, r5, #5
-    ldr	r2, =0x0945D9B8
+    ldr	r2, =icon_deck_marks_effect_pal
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x060092C0
     lsl	r1, r5, #7
-    ldr	r2, =0x0945D7B8
+    ldr	r2, =icon_deck_marks_effect
     add	r1, r1, r2
     movs	r2, #128
     bl	LoadDataInWordChuncks

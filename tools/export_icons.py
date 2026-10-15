@@ -51,10 +51,13 @@ def icon_sets() -> dict:
     the icon count is derived from the tile/palette layout."""
     out = {}
     for name, d in jsonc.load_jsonc(ICON_SETS_JSON).items():
-        t, p = int(d['tiles'], 16), int(d['palettes'], 16)
+        names = d['names'] if 'names' in d else \
+            [r['key'] for r in types._read(d['names_from']) if r['code']]   # coded rows, in order
+        shared = 'palette' in d
+        t, p = int(d['tiles'], 16), int(d['palette' if shared else 'palettes'], 16)
         n = (p - t) // TILE_SIZE
-        assert n == len(d['names']), f'{ICON_SETS_JSON}: {name} has {n} icons, {len(d["names"])} names'
-        out[name] = [(k, t + i * TILE_SIZE, p + i * PAL_SIZE) for i, k in enumerate(d['names'])]
+        assert n == len(names), f'{ICON_SETS_JSON}: {name} has {n} icons, {len(names)} names'
+        out[name] = [(k, t + i * TILE_SIZE, p + (0 if shared else i * PAL_SIZE)) for i, k in enumerate(names)]
     return out
 
 

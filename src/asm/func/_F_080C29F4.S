@@ -209,7 +209,7 @@
     b	.L_loop
 .L_skip_9:
     ldr	r0, =0x05000240
-    ldr	r1, =0x09507DB8
+    ldr	r1, =ui_pda_duelist_icons_gray_pal
     movs	r2, #144
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks

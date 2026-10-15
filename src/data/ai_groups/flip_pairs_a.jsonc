@@ -1,7 +1,0 @@
-// AI card group "flip_pairs_a" from original.gba
-// (tools/export_ai_groups.py).  rom 17E144E..17E1454.
-// Sinister Serpent -> Cockroach Knight
-// Record order is AUTHORED (AI priority) - preserve it.
-{
-  "8131171": ["98495314", "33413638", "25573054"]  // Sinister Serpent -> Sword of Deep-Seated, Cockroach Knight, Transcendent Wings
-}

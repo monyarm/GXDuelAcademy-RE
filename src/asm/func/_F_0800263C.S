@@ -44,7 +44,7 @@
     bl	BgResetOffsets
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r4, =0x0944D1CC
+    ldr	r4, =ui_system_debug_font_pal
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks

@@ -265,7 +265,7 @@
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     movs	r3, #0
-    ldr	r5, =0x097D9B90
+    ldr	r5, =ritual_table
     ldr	r0, [r5, #0]
     lsl	r0, r0, #6
     lsr	r0, r0, #19

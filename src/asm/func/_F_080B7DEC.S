@@ -103,12 +103,12 @@
     cmp	r6, #3
     bls	.L_loop_2
     ldr	r0, =0x06015980
-    ldr	r1, =0x094586D8
+    ldr	r1, =ui_deck_stat_glyphs
     movs	r2, #160
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000260
-    ldr	r1, =0x09458958
+    ldr	r1, =ui_deck_stat_glyphs_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     movs	r1, #128

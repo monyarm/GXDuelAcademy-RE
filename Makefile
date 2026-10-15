@@ -49,9 +49,6 @@ CHARACTERS_JSON  := $(DATA_DIR)/characters.json
 ROSTER_NAMES_S   := $(GENERATED_ASM_DIR)/roster_en_names.S
 ROSTER_TABLES_S  := $(GENERATED_ASM_DIR)/roster_en_tables.S
 FORMAT_CHARACTERS := tools/format_characters.py
-UNIONS_JSON      := $(DATA_DIR)/unions.json
-UNION_PARTNERS_S := $(GENERATED_ASM_DIR)/union_partners.S
-FORMAT_UNIONS    := tools/format_unions.py
 DECKS_DIR        := $(DATA_DIR)/decks
 CHAR_DECKS_YDK   := $(wildcard $(DECKS_DIR)/duelist/*.ydk)
 STORY_DECKS_YDK  := $(wildcard $(DECKS_DIR)/story/*.ydk)
@@ -70,8 +67,7 @@ PACK_ART_S      := $(GENERATED_ASM_DIR)/pack_art.S $(GENERATED_ASM_DIR)/pack_art
 LOC_THUMBS_S    := $(GENERATED_ASM_DIR)/location_thumbs.S
 LOCATION_TITLE_S := $(GENERATED_ASM_DIR)/location_titles.S \
                     $(GENERATED_ASM_DIR)/location_title_ptrs.S \
-                    $(GENERATED_ASM_DIR)/location_short_title_ptrs.S \
-                    $(GENERATED_ASM_DIR)/location_zane_ref.S
+                    $(GENERATED_ASM_DIR)/location_short_title_ptrs.S
 DUELIST_ART_S   := $(GENERATED_ASM_DIR)/duelist_art.S
 SOUND_ARCHIVE_S := $(GENERATED_ASM_DIR)/sound_archive.S
 SOUND_DIRECT_S := $(GENERATED_ASM_DIR)/sound_direct.S
@@ -227,7 +223,7 @@ locations-bins: $(STAMP_DIR)/export_locations.stamp tools/convert_locations.py
 # Duelist portraits: extracted PNG/bitcorr pairs named <slug>_v<k>
 # from src/data/characters.json ids 0..28 (see tools/export_duelists.py).
 # <slug>_v<k> art names; slot and variant counts are read from the ROM.
-DUELIST_ART := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import duelists as d; print(" ".join(d.art_names()))')
+DUELIST_ART := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import duelists as d; print(" ".join(d.sheet_names()))')
 
 $(STAMP_DIR)/export_duelists.stamp: tools/export_duelists.py tools/gxda/characters.py tools/gxda/duelists.py $(CHARACTERS_JSON) $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
@@ -396,22 +392,18 @@ $(STAMP_DIR)/format_shop.stamp: $(SHOP_JSON) $(FORMAT_SHOP) $(CARD_JSON) $(STAMP
 	python3 $(FORMAT_SHOP)
 	@touch $@
 
-$(SHOP_STRINGS_S) $(PACK_DATA_S) $(PACK_ART_S): $(STAMP_DIR)/format_shop.stamp
+$(SHOP_STRINGS_S) $(PACK_DATA_S) $(PACK_ART_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S: $(STAMP_DIR)/format_shop.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-ROSTER_FILES := $(ROSTER_NAMES_S) $(ROSTER_TABLES_S) $(addprefix $(GENERATED_ASM_DIR)/,roster_en_bios.S roster_en_bio_ptrs.S roster_en_duel_replies.S roster_en_duel_reply_ptrs.S)
+ROSTER_FILES := $(ROSTER_NAMES_S) $(ROSTER_TABLES_S) $(addprefix $(GENERATED_ASM_DIR)/,roster_en_bios.S roster_en_bio_ptrs.S roster_en_duel_replies.S roster_en_duel_reply_ptrs.S roster_en_duel_quotes.S roster_en_duel_quote_table.S)
 
-$(STAMP_DIR)/format_characters.stamp: $(CHARACTERS_JSON) $(FORMAT_CHARACTERS)
+$(STAMP_DIR)/format_characters.stamp: $(CHARACTERS_JSON) $(DATA_DIR)/duel_quote_situations.jsonc $(FORMAT_CHARACTERS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_CHARACTERS)
 	@touch $@
 
 $(ROSTER_FILES): $(STAMP_DIR)/format_characters.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
-
-$(UNION_PARTNERS_S): $(UNIONS_JSON) $(CARD_JSON) $(FORMAT_UNIONS) $(STAMP_DIR)/format_cards.stamp
-	@mkdir -p $(GENERATED_ASM_DIR)
-	python3 $(FORMAT_UNIONS)
 
 $(STAMP_DIR)/format_decks.stamp: $(CHAR_DECKS_YDK) $(GEN_DECKS_YDK) $(STORY_DECKS_YDK) $(EVENT_IDS_JSONC) $(CARD_JSON) $(ROSTER_JSON_PATH) $(FORMAT_DECKS) $(STAMP_DIR)/format_cards.stamp
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
@@ -421,7 +413,7 @@ $(STAMP_DIR)/format_decks.stamp: $(CHAR_DECKS_YDK) $(GEN_DECKS_YDK) $(STORY_DECK
 $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S): $(STAMP_DIR)/format_decks.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_ai_groups.stamp: $(wildcard $(DATA_DIR)/ai_groups/*.jsonc) $(CARD_JSON) tools/format_ai_groups.py $(STAMP_DIR)/format_cards.stamp
+$(STAMP_DIR)/format_ai_groups.stamp: $(wildcard $(DATA_DIR)/ai_groups/*.json) $(CARD_JSON) tools/format_ai_groups.py tools/gxda/ai_lists.py tools/gxda/events.py $(STAMP_DIR)/format_cards.stamp
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_ai_groups.py
 	@touch $@
@@ -431,7 +423,7 @@ $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S): $(STAMP_DIR)/format_ai_groups.stamp
 
 # Tiled scenes: composed PNG + JSON per `.include "<dir>/<name>.S"   @ 0xOFFSET`
 # line of main.S, dir scenes or ui (tools/export_scenes.py, tools/gxda/scenes.py).
-SCENES_LAYOUT := $(ASM_DIR)/main.S
+SCENES_LAYOUT := $(ASM_DIR)/main.S $(ASM_DIR)/data/text/exam.S
 SCENE_FILES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import scenes as s; print(" ".join(e["stem"] for e in s.entries()))')
 SCENE_SRC := $(foreach f,$(SCENE_FILES),$(PNG_DIR)/$(f).png $(PNG_DIR)/$(f).json)
 
@@ -498,8 +490,9 @@ $(STAMP_DIR)/export_cutins.stamp: tools/export_cutins.py tools/gxda/cutins.py to
 $(CUTIN_SRC): $(STAMP_DIR)/export_cutins.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(GFX_DIR)/cutins/%.8bpp $(GFX_DIR)/cutins/%.gbapal &: $(PNG_DIR)/cutins/%.png $$(wildcard $(PNG_DIR)/cutins/$$*.bitcorr) tools/pngtobin
-	tools/pngtobin $< 8 128 $(GFX_DIR)/cutins/$*
+$(GFX_DIR)/cutins/%.8bpp $(GFX_DIR)/cutins/%.gbapal &: $(PNG_DIR)/cutins/%.png $$(wildcard $(PNG_DIR)/cutins/$$*.bitcorr) tools/pngtobin tools/pngpad.py
+	python3 tools/pngpad.py $< $(GFX_DIR)/cutins/$*.png
+	tools/pngtobin $(GFX_DIR)/cutins/$*.png 8 128 $(GFX_DIR)/cutins/$*
 
 $(STAMP_DIR)/format_cutins.stamp: tools/format_cutins.py tools/gxda/cutins.py tools/gxda/sprites.py $(CHARACTERS_JSON) $(CUTIN_SRC) $(CUTIN_BINS)
 	@mkdir -p $(STAMP_DIR)
@@ -522,9 +515,10 @@ $(STAMP_DIR)/export_dialog_sprites.stamp: tools/export_dialog_sprites.py tools/g
 $(DIALOG_SRC): $(STAMP_DIR)/export_dialog_sprites.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(GFX_DIR)/dialog_sprites/%.8bpp $(GFX_DIR)/dialog_sprites/%.gbapal &: $(PNG_DIR)/dialog_sprites/%.png $$(wildcard $(PNG_DIR)/dialog_sprites/$$*.bitcorr) tools/pngtobin
+$(GFX_DIR)/dialog_sprites/%.8bpp $(GFX_DIR)/dialog_sprites/%.gbapal &: $(PNG_DIR)/dialog_sprites/%.png $$(wildcard $(PNG_DIR)/dialog_sprites/$$*.bitcorr) tools/pngtobin tools/pngpad.py
 	@mkdir -p $(@D)
-	tools/pngtobin $< 8 112 $(GFX_DIR)/dialog_sprites/$*
+	python3 tools/pngpad.py $< $(GFX_DIR)/dialog_sprites/$*.png
+	tools/pngtobin $(GFX_DIR)/dialog_sprites/$*.png 8 112 $(GFX_DIR)/dialog_sprites/$*
 
 $(STAMP_DIR)/format_dialog_sprites.stamp: tools/format_dialog_sprites.py tools/gxda/dialog_sprites.py tools/gxda/sprites.py $(CHARACTERS_JSON) $(DIALOG_SRC) $(DIALOG_BINS)
 	@mkdir -p $(STAMP_DIR)
@@ -557,14 +551,41 @@ $(STAMP_DIR)/format_shopkeepers.stamp: tools/format_shopkeepers.py tools/format_
 # Image folders a dataset also reads go in DATASET_DIRS_<name>; file names
 # may contain spaces, so a change there forces the format step instead of
 # being listed as prerequisites.
-JSON_DATASETS := calendar credits debug_menu tokens keyboard
+JSON_DATASETS := calendar credits debug_menu tokens keyboard demo_duels exam field_positions field_stamps pda_mails sfx_direct duel_ids
 DATASET_STAMPS := $(JSON_DATASETS:%=$(STAMP_DIR)/format_%.stamp)
 DATASET_DIRS_tokens := $(PNG_DIR)/cards/tokens $(PNG_DIR)/card_thumbs/tokens
 $(foreach d,$(JSON_DATASETS),$(eval $(STAMP_DIR)/format_$(d).stamp: $(wildcard tools/gxda/$(d).py) \
   $(if $(DATASET_DIRS_$(d)),$(if $(shell find $(DATASET_DIRS_$(d)) -newer $(STAMP_DIR)/format_$(d).stamp 2>/dev/null | head -1),FORCE))))
+$(STAMP_DIR)/format_demo_duels.stamp: $(CHARACTERS_JSON) $(CARD_JSON) tools/gxda/events.py
+$(STAMP_DIR)/format_exam.stamp: $(CARD_JSON) tools/gxda/events.py
 FORCE:
 
-$(GENERATED_ASM_DIR)/sound_tables.S: tools/format_sound_tables.py tools/gxda/asmout.py
+# Per-card rule tables: properties in card.json + cut_cards.json
+# (tools/gxda/card_tables.py; fusions, rituals, upkeep, stat text, same-name groups).
+$(STAMP_DIR)/format_pda_mails.stamp: $(STAMP_DIR)/format_text_pool.stamp
+$(STAMP_DIR)/card_tables.stamp: tools/format_card_tables.py tools/gxda/card_tables.py tools/gxda/events.py $(CARD_JSON) $(wildcard $(DATA_DIR)/cut_cards.json)
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
+	python3 tools/format_card_tables.py
+	@touch $@
+
+# Starter decks (tools/export_starter_decks.py): gitignored .ydk files under
+# src/data/decks/starter, extracted when the folder is missing.
+$(DATA_DIR)/decks/starter/fire.ydk: | tools/export_starter_decks.py
+	python3 tools/export_starter_decks.py
+$(STAMP_DIR)/starter_decks.stamp: tools/format_starter_decks.py tools/export_starter_decks.py $(CARD_JSON) $(DATA_DIR)/decks/starter/fire.ydk $(wildcard $(DATA_DIR)/decks/starter/*.ydk)
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
+	python3 tools/format_starter_decks.py
+	@touch $@
+
+$(GENERATED_ASM_DIR)/debug_font.S $(GENERATED_ASM_DIR)/stat_font.S &: tools/font_1bpp.py $(wildcard $(PNG_DIR)/font/debug8.png $(PNG_DIR)/font/stat8.png)
+	@mkdir -p $(@D)
+	python3 $< format
+
+$(GENERATED_ASM_DIR)/math_tables.S: tools/format_math_tables.py tools/gxda/asmout.py
+	@mkdir -p $(@D)
+	python3 $<
+
+$(GENERATED_ASM_DIR)/sound_tables.S: tools/format_sound_tables.py tools/gxda/asmout.py $(wildcard $(DATA_DIR)/wave_shapes.json) $(wildcard $(DATA_DIR)/pan_gains.json)
 	@mkdir -p $(@D)
 	python3 $<
 
@@ -618,6 +639,13 @@ $(STAMP_DIR)/format_music.stamp: tools/format_music.py tools/gxda/songs.py tools
 	python3 tools/format_music.py
 	@touch $@
 
+# Background screens (src/data/bg_screens.jsonc, tools/bg_screens.py).
+BG_SCREEN_DIRS := $(PNG_DIR)/ui/title $(PNG_DIR)/ui/bg $(PNG_DIR)/fx/special_win
+$(STAMP_DIR)/bg_screens.stamp: tools/bg_screens.py $(DATA_DIR)/bg_screens.jsonc $(if $(shell find $(BG_SCREEN_DIRS) -newer $(STAMP_DIR)/bg_screens.stamp 2>/dev/null | head -1),FORCE)
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
+	python3 tools/bg_screens.py format
+	@touch $@
+
 # Boot screens (tools/boot_screens.py): src/png/boot/<n>.png.
 $(STAMP_DIR)/boot_screens.stamp: tools/boot_screens.py $(DATA_DIR)/boot_screens.jsonc $(if $(shell find $(PNG_DIR)/boot -newer $(STAMP_DIR)/boot_screens.stamp 2>/dev/null | head -1),FORCE)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
@@ -634,7 +662,7 @@ $(DATASET_STAMPS): $(STAMP_DIR)/format_%.stamp: tools/format_%.py tools/export_%
 
 # Dialogue fonts: code list JSON + glyph-sheet PNGs (tools/export_font.py).
 FONT_S := $(GENERATED_ASM_DIR)/font.S
-FONT_SRC := $(DATA_DIR)/font_codes.json $(PNG_DIR)/font/font10.png $(PNG_DIR)/font/font12.png
+FONT_SRC := $(DATA_DIR)/font_codes.json $(addprefix $(PNG_DIR)/font/,font10.png font12.png half10.png half12.png)
 
 $(STAMP_DIR)/export_font.stamp: tools/export_font.py tools/gxda/font.py $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
@@ -653,7 +681,7 @@ $(ROM_FILLER): tools/gen_filler.py
 	@mkdir -p $(@D)
 	python3 $< $@
 
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(PACK_DATA_S) $(ROSTER_FILES) $(UNION_PARTNERS_S) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(GENERATED_ASM_DIR)/sound_tables.S $(LINKER_SCRIPT)
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S $(PACK_DATA_S) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/debug_font.S $(GENERATED_ASM_DIR)/stat_font.S $(GENERATED_ASM_DIR)/math_tables.S $(GENERATED_ASM_DIR)/sound_tables.S $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(GFX_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
 	$(OBJCOPY) -O binary tmp/temp.elf $@

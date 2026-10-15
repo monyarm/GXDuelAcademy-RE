@@ -43,7 +43,7 @@
     strh	r0, [r1, #0]
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     movs	r3, #192
@@ -130,7 +130,7 @@
     bne	.L_skip_4
     b	.L_skip_5
 .L_skip_4:
-    ldr	r0, =0x085F8D20
+    ldr	r0, =boot_screen_konami
     bl	F_08000E28
     ldr	r1, =0x0400000C
     movs	r0, #1

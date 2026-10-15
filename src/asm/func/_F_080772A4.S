@@ -17,7 +17,7 @@
     mov	r9, r0
 .L_loop_2:
     movs	r4, #1
-    ldr	r0, =ai_group_trap_responses
+    ldr	r0, =ai_group_trap_priority
     add	r0, r9
     ldrh	r1, [r0, #0]
     ldr	r0, =0x000013FA
@@ -144,7 +144,7 @@
     cmp	r4, #0
     beq	.L_skip_9
 .L_skip_8:
-    ldr	r0, =ai_group_trap_responses
+    ldr	r0, =ai_group_trap_priority
     add	r0, r9
     ldrh	r1, [r0, #0]
     add	r0, r6, #0

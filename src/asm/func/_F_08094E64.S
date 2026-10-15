@@ -16,7 +16,7 @@
     lsr	r2, r2, #16
     str	r2, [sp, #4]
     ldr	r0, =0x06011680
-    ldr	r4, =0x09113A08
+    ldr	r4, =ui_duel_small_icons
     add	r1, r4, #0
     movs	r2, #4
     movs	r3, #2
@@ -65,7 +65,7 @@
     ldr	r1, [sp, #12]
     ldr	r2, =0x06010000
     add	r0, r1, r2
-    ldr	r1, =0x09113B08
+    ldr	r1, =ui_duel_lp_bar_a
     b	.L_skip_6
     .ltorg
 .L_skip_5:
@@ -73,13 +73,13 @@
     bne	.L_skip_7
     ldr	r0, =0x06010000
     add	r0, r9
-    ldr	r1, =0x09113C08
+    ldr	r1, =ui_duel_lp_bar_b + 0x40
     b	.L_skip_6
     .ltorg
 .L_skip_7:
     ldr	r0, =0x06010000
     add	r0, r9
-    ldr	r1, =0x09113B88
+    ldr	r1, =ui_duel_lp_bar_a + 0x80
     b	.L_skip_6
     .ltorg
 .L_skip_4:
@@ -90,7 +90,7 @@
     cmp	r5, #0
     bne	.L_skip_9
     add	r0, r6, #0
-    ldr	r1, =0x09113B48
+    ldr	r1, =ui_duel_lp_bar_a + 0x40
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -98,13 +98,13 @@
     cmp	r5, r8
     bne	.L_skip_10
     add	r0, r4, #0
-    ldr	r1, =0x09113C48
+    ldr	r1, =ui_duel_lp_bar_b + 0x80
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     add	r0, r4, #0
-    ldr	r1, =0x09113BC8
+    ldr	r1, =ui_duel_lp_bar_b
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -112,7 +112,7 @@
     cmp	r5, #0
     bne	.L_skip_11
     add	r0, r6, #0
-    ldr	r1, =0x09113B28
+    ldr	r1, =ui_duel_lp_bar_a + 0x20
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -120,7 +120,7 @@
     cmp	r5, r8
     bne	.L_skip_12
     add	r0, r4, #0
-    ldr	r1, =0x09113C28
+    ldr	r1, =ui_duel_lp_bar_b + 0x60
 .L_skip_6:
     movs	r2, #1
     movs	r3, #1
@@ -130,7 +130,7 @@
     .ltorg
 .L_skip_12:
     add	r0, r4, #0
-    ldr	r1, =0x09113BA8
+    ldr	r1, =ui_duel_bar_tile
     movs	r2, #1
     movs	r3, #1
     bl	F_080E3D74

@@ -45,15 +45,15 @@
     add	r0, r2, #0
     strh	r0, [r1, #0]
     ldr	r0, =0x06008040
-    ldr	r1, =0x0952B138
+    ldr	r1, =bg_card_spread
     movs	r2, #128
     lsl	r2, r2, #6
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000020
-    ldr	r1, =0x0952D138
+    ldr	r1, =bg_card_spread_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r2, =0x0952AC88
+    ldr	r2, =bg_card_spread_map_0
     movs	r0, #0
     ldr	r6, =scene_pack_opening_briefcase
     ldr	r7, =0x00001002
@@ -105,17 +105,17 @@
     add	r0, r0, r7
     strh	r0, [r1, #0]
     ldr	r0, =0x06010040
-    ldr	r1, =ui_card_frame_small
+    ldr	r1, =ui_card_info_frame_small
     movs	r2, #8
     movs	r3, #8
     bl	F_080E3D74
     ldr	r4, =0x05000200
-    ldr	r1, =ui_card_backs_pal
+    ldr	r1, =ui_pack_card_backs_pal
     add	r0, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010240
-    ldr	r1, =0x0952EC64
+    ldr	r1, =ui_pack_opening_bits
     movs	r2, #3
     movs	r3, #1
     bl	F_080E3D74
@@ -124,7 +124,7 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010140
-    ldr	r1, =ui_card_backs
+    ldr	r1, =ui_pack_card_backs
     movs	r2, #8
     movs	r3, #8
     bl	F_080E3D74

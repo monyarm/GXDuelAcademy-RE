@@ -6,7 +6,7 @@
     lsr	r0, r0, #15
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x097F3C4C
+    ldr	r0, =card_stat_text
 .L_loop:
     ldrh	r3, [r0, #0]
     cmp	r3, r1

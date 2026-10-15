@@ -2,7 +2,8 @@
 """Extract the full card database from original.gba into src/data/card.json
 (gitignored).  The output uses the historical schema (1200 entries, game
 card index order): passcode, ordinal, name, description, and semantic
-stats unpacked from the packed stat word.  Downstream generators consume
+stats unpacked from the packed stat word, plus the optional rule-table
+properties of tools/gxda/card_tables.py (cut cards: src/data/cut_cards.json).  Downstream generators consume
 this file like any other data file; edit it freely once you no longer
 need byte-identical rebuilds, and re-run this exporter for a vanilla reset.
 
@@ -25,7 +26,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import paths, rom, textcodec  # noqa: E402
+from gxda import card_tables, paths, rom, textcodec  # noqa: E402
 from gxda import types as _types  # noqa: E402
 
 NUM_CARDS = 1200
@@ -177,9 +178,13 @@ def main() -> int:
         return 0
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    if os.path.exists(card_tables.CUT_JSON):   # re-extracted with the rule tables below
+        os.unlink(card_tables.CUT_JSON)
     with open(out_path, 'w', encoding='utf-8') as f:
         json.dump(cards, f, ensure_ascii=False, indent=1)
         f.write('\n')
+    from format_card_tables import ensure   # adds the rule-table properties + cut_cards.json
+    ensure()
     print(f'Extracted {len(cards)} cards -> {out_path}')
     return 0
 

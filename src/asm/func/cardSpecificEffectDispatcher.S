@@ -291,7 +291,7 @@ card_specific_effect_table:
     add	r5, #1
     cmp	r5, #4
     ble	.L_loop_3
-    ldr	r1, =0x097D9B90
+    ldr	r1, =ritual_table
     ldr	r5, =EffectContext
     ldr	r2, =0x00000809
     add	r0, r5, r2

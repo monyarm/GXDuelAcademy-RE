@@ -21,7 +21,7 @@
     beq	.L_skip_5
     b	.L_skip_4
 .L_skip_3:
-    ldr	r6, =0x094F5A78
+    ldr	r6, =ui_pda_duelist_icons
     movs	r1, #29
     movs	r2, #232
     lsl	r2, r2, #7
@@ -30,13 +30,13 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r6, =0x095045B8
+    ldr	r6, =ui_pda_duelist_icons_gray
     movs	r1, #7
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r6, =0x095045B8
+    ldr	r6, =ui_pda_duelist_icons_gray
     movs	r1, #7
     movs	r2, #224
     lsl	r2, r2, #5
@@ -44,7 +44,7 @@
     b	.L_skip_6
     .ltorg
 .L_skip_4:
-    ldr	r6, =0x094F5A78
+    ldr	r6, =ui_pda_duelist_icons
     movs	r1, #29
 .L_skip_6:
     lsl	r0, r0, #8

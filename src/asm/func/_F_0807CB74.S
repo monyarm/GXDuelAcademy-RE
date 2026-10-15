@@ -11,7 +11,7 @@
     lsl	r1, r1, #16
     lsl	r2, r2, #24
     mov	sl, r2
-    ldr	r3, =0x097ED4B4
+    ldr	r3, =field_b_map
     lsr	r1, r1, #15
     movs	r2, #110
     mul	r2, r0
@@ -21,7 +21,7 @@
     ldr	r1, =0x0000FBFF
     and	r1, r4
     lsr	r5, r1, #12
-    ldr	r2, =0x097ED434
+    ldr	r2, =field_b_piece_ptrs
     lsl	r3, r0, #2
     add	r3, r3, r2
 .L_loop:
@@ -38,7 +38,7 @@
     lsr	r1, r1, #16
     mov	r8, r1
     ldrb	r3, [r6, #0]
-    ldr	r2, =0x097ED43C
+    ldr	r2, =field_b_areas
     lsl	r1, r0, #4
     sub	r1, r1, r0
     add	r1, r1, r5

@@ -633,7 +633,7 @@
     movs	r1, #4
     bl	BiosMod
     add	r6, r0, #0
-    ldr	r2, =0x097D7504
+    ldr	r2, =npc_schedule_selector
     ldr	r3, =0x0000384D
     add	r5, r5, r3
     ldrb	r5, [r5, #0]
@@ -656,7 +656,7 @@
     ldr	r4, =0x03001828
     mov	r9, r4
     movs	r7, #12
-    ldr	r5, =0x093F6020
+    ldr	r5, =npc_schedules
     mov	r8, r5
 .L_loop_4:
     lsl	r0, r6, #1

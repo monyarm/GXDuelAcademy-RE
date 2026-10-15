@@ -42,14 +42,14 @@
     strh	r0, [r1, #0]
     movs	r4, #160
     lsl	r4, r4, #19
-    ldr	r5, =0x0944D1CC
+    ldr	r5, =ui_system_debug_font_pal
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     strh	r6, [r4, #0]
     ldr	r0, =0x06010000
-    ldr	r1, =0x0944D1EC
+    ldr	r1, =ui_system_debug_font
     movs	r2, #128
     lsl	r2, r2, #5
     bl	LoadDataInWordChuncks

@@ -20,7 +20,7 @@
     beq	.L_skip_5
     b	.L_return
 .L_skip_3:
-    ldr	r4, =0x09462538
+    ldr	r4, =ui_deck_buttons_filters
     ldr	r6, =0x0200A2A0
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -37,7 +37,7 @@
     ldr	r6, =0x0200A2A0
     cmp	r3, #1
     bhi	.L_skip_8
-    ldr	r4, =0x09271210
+    ldr	r4, =ui_deck_buttons_sort_order
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -100,17 +100,17 @@
 .L_skip_10:
     movs	r3, #16
 .L_skip_8:
-    ldr	r4, =0x0945DA38
+    ldr	r4, =ui_deck_buttons_menu
     b	.L_skip_6
     .ltorg
 .L_skip_4:
-    ldr	r4, =0x09461938
+    ldr	r4, =ui_deck_buttons_deck_parts
     ldr	r6, =0x0200A2A0
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r4, =0x09464C38
+    ldr	r4, =ui_deck_buttons_sort_keys
     ldr	r6, =0x0200A2A0
     cmp	r3, #11
     bne	.L_skip_6

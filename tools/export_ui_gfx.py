@@ -28,6 +28,27 @@ def write_layout(base: str, lay: dict, d: dict, rows: int = 0) -> None:
             f.write(text)
 
 
+def blank_unused(path: str, d: dict) -> None:
+    """Clear each tile from the copies whose palette no layout draws it with."""
+    im, n = pngio.Image(path), len(d['pal_labels'])
+    use, h = ui_gfx.layout_palettes(d), im.h // n
+    px = bytearray(b''.join(bytes(im.value(x, y)[0] for x in range(im.w)) for y in range(im.h)))
+    for i in range(n):
+        for ty in range(h // 8):
+            for tx in range(im.w // 8):
+                pals = use.get((tx, ty))
+                if i in pals if pals else i == 0:
+                    continue
+                for y in range(8):
+                    row = (i * h + ty * 8 + y) * im.w + tx * 8
+                    px[row:row + 8] = bytes([16 * i]) * 8
+    # drop trailing copies that draw nothing; their palettes stay in the PNG
+    # palette and the build pads the image back (tools/pngpad.py)
+    while n > 1 and not any(v & 15 for v in px[(n - 1) * h * im.w:n * h * im.w]):
+        n -= 1
+    pngio.write_indexed(path, im.w, n * h, bytes(px[:n * h * im.w]), im.palette)
+
+
 def exists(base: str) -> bool:
     return os.path.exists(base + '.sprites') and os.path.exists(base + '.anim')
 
@@ -53,12 +74,14 @@ def main() -> int:
         with open(base + '.bin', 'wb') as f:
             f.write(ui_gfx.stack(tiles, len(d['pal_labels'])))
         with open(base + '.gbapal', 'wb') as f:
-            f.write(rom.read(d['palettes'], 32 * len(d['pal_labels'])))
+            f.write(b''.join(rom.read(a, 32) for a in d['pal_at']))
         # bintopng shells out to tools/gencorrection.py: run from the root.
         subprocess.run([BINTOPNG, base + '.bin', str(8 * d['width'] * len(d['tiles'])), '8'],
                        cwd=paths.ROOT, check=True, stdout=subprocess.DEVNULL)
         os.unlink(base + '.bin')
         os.unlink(base + '.gbapal')
+        if d['draw_by_layout']:
+            blank_unused(base + '.png', d)
         pngio.set_transparent(base + '.png', range(0, 16 * len(d['pal_labels']), 16))   # color 0 per palette
         if d['trim']:
             pngio.resize_indexed(base + '.png', base + '.png', pngio.trim_box(base + '.png')[0],

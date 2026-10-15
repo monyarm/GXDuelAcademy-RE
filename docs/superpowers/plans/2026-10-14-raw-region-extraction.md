@@ -91,30 +91,92 @@ call has constants).
 - [x] R1. Songs `0x191970..0x1EE230` (379 KB, biggest item): format solved (gxda/music.py);
       needs a per-track command text form that rebuilds byte-exactly (like the event DSL),
       MIDI stays an export.
-- [ ] R2. OBJ sprite sheets + palettes still raw (~60, F_080E3D74 w x h tiles + 32-byte
+- [x] R2. OBJ sprite sheets + palettes still raw (~60, F_080E3D74 w x h tiles + 32-byte
       palettes) in 0x1112FA8, 0x1270450, 0x1279440, 0x129A9E0, 0x1453D00, 0x145C338,
       0x14F34C4, 0x14F59D8, 0x150C144, 0x150EC74, 0x1511EA4, 0x1529BA8, 0x1532B1C,
       0x1538B54, 0x1119DAC: add to ui_gfx.jsonc (names from the loading screens).
-- [ ] R3. BG screens: tile block + palette + 30x20 map(s) drawn by F_080DC76C (title
+- [x] R3. BG screens: tile block + palette + 30x20 map(s) drawn by F_080DC76C (title
       screen 0x172950C..0x17368BC incl. EN/JP variants; 0x11E10D8 special-win BG;
       0x1141354/0x1142E24/0x1143CB4; 0x1144708 + maps; 0x114C38C; 0x1521A48 + 3 maps;
       0x150F9F4; 0x1532FCC; 0x15352CC; 0x152B138; 0x1453D00; 0x1511EA4; 0x144E1EC ...):
       new registry + tool that composes them through their maps (tile base from the
       VRAM destination).
-- [ ] R4. AI duel quotes `0x17D80C0..0x17D948C`: records {u16 card ordinal / u16 ?,
-      text pointer} -> duelist lines ("It's my turn!  C'mon, no whammies..."); JSON with
-      the strings.
-- [ ] R5. Written exam questions `0x1430BE0` (offset table) / `0x1430F10` (28-byte
-      records, RE/written_exam_structure.md) + `0x142C75C` index table -> exam JSON.
-- [ ] R6. JP token names `0x10A01C4..0x10A0490` (user-glyph kana) -> tokens.json name_jp.
-- [ ] R7. Misc tables near the end: `0x17F3BE4` (u16 pairs of card ordinals),
-      `0x17F4578` (cumulative u16 table, many refs), `0x17D643E` (duel-field sprite
-      positions), `0x17EC6F0` / `0x17ED434` / `0x17ED590` (field layouts), `0x17EFA54`,
-      `0x17F2B44` (before pack data), `0x17D9678` card_type_category_lut.
-- [ ] R8. Sound: wave shapes `0x5E66C0` (GB wave channel), volume table, PSG fine steps;
-      boot table `0x5EF650` + tiles after it (`0x5EF658..0x5F8D20`).
-- [ ] R9. Font side tables `0x1435478` (narrow glyph data?) and `0x1440954` (all 0x0C).
-- [ ] R10. Location-background extras `0x13E9130..0x13EB200` (overlay set + animated tiles),
-      `0x13F6012..0x13F6DF0` after the event stream (referenced by _F_080CC45C).
-- [ ] R11. Code: ~50 functions still raw (pool outside range, ARM code incl. crt0);
-      literal naming 29% (RAM addresses mostly unnamed).
+- [x] R4. Duel quotes `0x17D8364..0x17D948C` -> characters.json "duel_quotes" (situations
+      in src/data/duel_quote_situations.jsonc) + "duel_portrait"; the scripted tutorial
+      duels `0x17D80C0..0x17D8364` (card placements + AnnounceMove lines) -> demo_duels.json.
+      Both own their strings in system_string.S.
+- [x] R5. Written exam `0x1430BE0..0x14345A4` -> exam.json (format_exam.py). `0x142C75C`
+      is not exam data: two u16 tables (0x142C760 index, 0x142C88C {type<<12 | value})
+      indexed through the 0x17F4738 records (_F_080A0708, _F_080E75A8); still raw.
+- [x] R6. JP token names `0x10A01C4..0x10A0490` (user-glyph kana) -> tokens.json name_jp.
+- [x] R7. Misc tables near the end.  Card properties in card.json (+ cut_cards.json): fusion,
+      ritual_spell, upkeep, stat_text, same_name_group, union_partners, contact_fusion,
+      banlist, ai.  AI card lists (ai_groups/*.json, real ordered lists); starter decks
+      (decks/starter/*.ydk); sine table computed; datasets field_positions (0x17D643E),
+      field_stamps (0x17EC6F0, BG tile stamps of the 3 field modes), deck_edit_boxes
+      (0x17EFA54), help_texts (0x17EFB0C + the string pool 0x147D2AA), tutorial (0x17EFDBC:
+      hand positions, 8 scripts, card list), pda_mails (0x17F2F94); shop string offsets
+      (0x17F2B44) from format_shop; konami_code (0x17F455C) and two small unknown u16
+      tables labelled in main.S.
+- [x] R8. Sound: wave shapes (wave_shapes.json, volumes derived); PSG fine steps, mixing-rate
+      scale / timer reloads / tune, channel rotations, interleaves and the music / sfx index
+      tables all computed (format_sound_tables.py).  Raw: the volume table [volume][side]
+      (no formula found), 7 KB after it that nothing reads, noise settings (12 B) and an
+      8-byte channel table.  0x5EF650 = {tiles, palette} pointers of the >>> arrows
+      (ui/system/skip_arrows); 0x5EF6F8 is an unused full-screen "KONAMI Computer
+      Entertainment Japan" logo in the boot-screen format (boot/kcej_unused.png).
+- [x] R9. Font tables: per-glyph {width, height} tables before each font (derived) and two
+      half-width ASCII fonts (half10 / half12, 96 glyphs each) -> src/png/font/half*.png.
+- [x] R10. 0x13E9130..0x13EB200: message window panel and location banner (bg_screens,
+      sized blocks), weekday and period clock icons (tile_images "sized", ui/clock/);
+      0x13F6020: NPC location schedule (npc_schedules.json; its selector 0x17D7504 is
+      index + 2, derived).  0x13F6012 (14 bytes) left raw.
+- [~] R11. Code: every raw code slice decoded.  The 16 "pool outside function" slices were
+      bulk-split mid-function (their pools sat in the next file): each was merged with the
+      files it reaches into and re-split at clean function boundaries (no pool / branch edge
+      crossing), generated from the ROM by following control flow (scratch converter).
+      crt0 (0xC0) hand-written as src/asm/func/crt0.S (reset + IRQ dispatcher); the two
+      "ARM" 8-byte pieces were Thumb fragments.  The mid-function pieces were merged
+      back into their functions (F_0800C090, F_08012460 from 59 files, F_08027D3C from 38,
+      F_08023D6C, F_080652C0, F_080674DC, F_08077544).  Left: literal naming 30%, RAM names
+      need the user's OK.
+
+## Deferred (user, 2026-10-14)
+- E1 opcode names and R11 (literal / RAM naming, promoting the converter tools) wait until
+  the round-3 survey of the remaining raw data is done.
+
+## Round 3 survey (remaining 350 KB raw, 98.96% decoded)
+
+Method: find_loads.py plus the literals that point into each raw region; then
+the unreferenced leftovers by content.
+
+- [x] S1. OBJ/BG sheets (ui_gfx): PDA duelist icons, puzzle plates/numbers, deck
+      buttons/command icons/status marks, debug font, result banners (failed /
+      succeeded), field hands_a / hands_c (hand cursors of field modes a / c), card backs
+      a-c, field zone stamp tiles zones_a-c (BG, palettes = number_glyphs banks),
+      deck card_type_frames / stat_glyphs / command_arrows, duel_text "win".  ui_gfx sheets
+      may now end in a partial row (padded in the PNG, cut on rebuild).
+- [x] S2. Scenes in exam.S (gxda/scenes.py scans main.S + data/text/exam.S): deck
+      part_marks (M/F/S) and card_list filters_types.
+- [x] S3. BG screens: deck_edit (ex red_panels; 6 maps from table 0x1455E20, 3 palette
+      sets = Slifer / Ra / Obelisk dorm colors), title_logo_trial (unreferenced JP
+      "trial version" logo, 0x173BE10).
+- [x] S4. related_cards (0x17EDE50..0x17EF8AC): 4 card-keyed tables of related cards
+      (_F_080B5B64); ritual tables derived from ritual_spell, the rest card.json
+      "related_cards" {kind, cards}.
+- [x] S5. Sound: the [volume][pan] table is (v * H + K) >> 14 from pan_gains.json (the
+      original float table needs a per-column bias); the 7 KB after it are a GB nibble mix
+      table and round(256 * 2^(n/384)); the built-in sfx records 0xF2710 -> sfx_direct.json.
+- [x] S6. More sheets / maps: island-map sprites (4 pointer tables), PDA deck menu
+      (icons + buttons, unreferenced tile grid), deck sort icons, sort_order buttons, duel
+      cursor (extended), timer, LP bar pieces, arrow parts, subtype marks, blue box, stat
+      font (font_1bpp.py), dp_digits (dorm palettes), card-list pieces, slot_blink,
+      yellow_grid, grass, slots dorm palettes, puzzle strip maps, gray_panels (3 dorm
+      palettes + unreferenced second layout), final_countdown bank-3 steps, dice palettes,
+      fillers; duel_ids.json (0x142C75C); ui_gfx palette lists; JSONC duplicate keys rejected.
+- [ ] Left (~12 KB in ~200 regions, 99.96%): duel HUD maps 0x1106368 / 0x1112A18 (draw
+      tiles owned by number_glyphs and the room frames), destiny_board_palette_steps
+      (labelled, raw), password palettes 0x1539754, small end-of-ROM tables
+      (0x17F358C, 0x17D5F3A, 0x17D9520, 0x17FD75C, 0x17F322C, ...), unreferenced bits
+      (0x150E5E4, 0x1467938, 0x1105A98, 0x1539C14).
+

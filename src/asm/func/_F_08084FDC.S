@@ -32,20 +32,20 @@
     strh	r0, [r1, #0]
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000140
-    ldr	r1, =0x0914CCAC
+    ldr	r1, =bg_menu_d_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06004020
-    ldr	r1, =0x0914C38C
+    ldr	r1, =bg_menu_d
     movs	r2, #146
     lsl	r2, r2, #4
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06000800
-    ldr	r1, =0x0914CCCC
+    ldr	r1, =bg_menu_d_map_0
     ldr	r2, =0x0000141E
     str	r5, [sp, #0]
     movs	r3, #0

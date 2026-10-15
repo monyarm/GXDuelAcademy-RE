@@ -84,7 +84,7 @@
     ldr	r0, [sp, #0]
     cmp	r6, r0
     bge	.L_skip_6
-    ldr	r0, =0x097D9B90
+    ldr	r0, =ritual_table
     ldr	r1, [sp, #8]
     add	r5, r1, r0
 .L_loop_3:
@@ -112,7 +112,7 @@
     cmp	r6, r0
     blt	.L_loop_3
 .L_skip_6:
-    ldr	r0, =0x097D9B90
+    ldr	r0, =ritual_table
     ldr	r1, [sp, #8]
     add	r0, r1, r0
     ldrb	r0, [r0, #3]

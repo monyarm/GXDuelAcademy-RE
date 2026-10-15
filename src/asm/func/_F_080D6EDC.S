@@ -16,7 +16,7 @@
     bl	FastClearMemory
     movs	r4, #160
     lsl	r4, r4, #19
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     add	r0, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -53,16 +53,16 @@
     add	r0, r2, #0
     strh	r0, [r1, #0]
     ldr	r0, =0x06008040
-    ldr	r1, =0x095352CC
+    ldr	r1, =bg_gradient
     movs	r2, #128
     lsl	r2, r2, #6
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000020
-    ldr	r1, =0x095372CC
+    ldr	r1, =bg_gradient_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     add	r3, r6, #0
-    ldr	r1, =0x095372EC
+    ldr	r1, =bg_gradient_map_0
     ldr	r6, =scene_password_entry_screen
     movs	r0, #128
     lsl	r0, r0, #5
@@ -99,7 +99,7 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0600B0C0
-    ldr	r1, =0x09528EE8
+    ldr	r1, =ui_bg_tiles_yellow_grid
     movs	r2, #192
     bl	LoadDataInWordChuncks
     ldr	r3, =0x06001826

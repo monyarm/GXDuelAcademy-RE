@@ -17,7 +17,7 @@
     b	.L_skip_4
 .L_skip_2:
     movs	r4, #1
-    ldr	r2, =0x097F4578
+    ldr	r2, =sine_table
     movs	r6, #127
 .L_loop:
     add	r0, r4, #0
@@ -47,7 +47,7 @@
     .ltorg
 .L_skip:
     movs	r4, #65
-    ldr	r2, =0x097F4578
+    ldr	r2, =sine_table
     movs	r6, #127
 .L_loop_2:
     add	r0, r4, #0

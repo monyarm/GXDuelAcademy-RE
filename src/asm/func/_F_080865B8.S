@@ -15,39 +15,39 @@
     bl	F_080BA09C
     bl	RenderDuelFieldBackground
     ldr	r4, =0x050001E0
-    ldr	r1, =ui_card_check_icon_pal
+    ldr	r1, =ui_card_list_check_icon_pal
     add	r0, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0600DB00
-    ldr	r1, =ui_card_check_icon
+    ldr	r1, =ui_card_list_check_icon
     movs	r2, #128
     bl	LoadDataInWordChuncks
-    ldr	r1, =0x092706D0
+    ldr	r1, =ui_card_list_big_digits_pal
     add	r0, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0600DCC0
-    ldr	r1, =0x09270450
+    ldr	r1, =ui_card_list_big_digits
 .L_loop:
     movs	r2, #160
     lsl	r2, r2, #2
     bl	LoadDataInWordChuncks
     ldr	r0, =0x050001A0
-    ldr	r1, =0x0926FCB0
+    ldr	r1, =ui_card_list_count_gems_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0600DB80
-    ldr	r1, =0x0926FC70
+    ldr	r1, =ui_card_list_count_gems
     movs	r2, #64
     bl	LoadDataInWordChuncks
     ldr	r0, =0x050001C0
-    ldr	r1, =0x09270050
+    ldr	r1, =ui_card_list_frame_parts_pal
 .L_loop_2:
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0600DBC0
-    ldr	r1, =0x0926FF50
+    ldr	r1, =ui_card_list_frame_parts
     movs	r2, #128
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks

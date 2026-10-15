@@ -2,43 +2,43 @@
 .thumb
     push	{lr}
     ldr	r0, =0x05000180
-    ldr	r1, =0x094F38A4
+    ldr	r1, =ui_pda_dp_digits_pal_normal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06008040
-    ldr	r1, =0x094F3524
+    ldr	r1, =ui_pda_dp_digits
     movs	r2, #224
     lsl	r2, r2, #2
     bl	LoadDataInWordChuncks
     ldr	r0, =0x050003C0
-    ldr	r1, =0x094F50C4
+    ldr	r1, =ui_pda_record_labels_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x060169C0
-    ldr	r1, =0x094F4E84
+    ldr	r1, =ui_pda_record_labels
     movs	r2, #9
     movs	r3, #2
     bl	F_080E3D74
     ldr	r0, =0x050003E0
-    ldr	r1, =0x094F3CC4
+    ldr	r1, =ui_pda_hex_tiles_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06017180
-    ldr	r1, =0x094F38C4
+    ldr	r1, =ui_pda_hex_tiles
     movs	r2, #8
     movs	r3, #4
     bl	F_080E3D74
     ldr	r0, =0x06017280
-    ldr	r1, =0x094F4C64
+    ldr	r1, =ui_pda_hexagon
     movs	r2, #4
     movs	r3, #4
     bl	F_080E3D74
     ldr	r0, =0x05000340
-    ldr	r1, =0x094F45E4
+    ldr	r1, =ui_pda_menu_icons_pal_0
     movs	r2, #128
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06016800
-    ldr	r1, =0x094F3CE4
+    ldr	r1, =ui_pda_menu_icons
     movs	r2, #12
     movs	r3, #6
     bl	F_080E3D74
@@ -49,11 +49,11 @@
     cmp	r0, #0
     beq	.L_skip
     ldr	r0, =0x05000320
-    ldr	r1, =0x094F49E4
+    ldr	r1, =ui_pda_icon_2_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06017300
-    ldr	r1, =0x094F47E4
+    ldr	r1, =ui_pda_icon_2
     movs	r2, #4
     movs	r3, #4
     bl	F_080E3D74
@@ -62,11 +62,11 @@
     .ltorg
 .L_skip:
     ldr	r0, =0x05000320
-    ldr	r1, =0x094F4C44
+    ldr	r1, =ui_pda_vs_icons_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06017300
-    ldr	r1, =0x094F4A04
+    ldr	r1, =ui_pda_vs_icons
     movs	r2, #6
     movs	r3, #3
     bl	F_080E3D74

@@ -10,7 +10,7 @@
     lsl	r3, r3, #24
     lsr	r7, r3, #24
     lsr	r0, r0, #21
-    ldr	r1, =0x0944C9CC
+    ldr	r1, =debug_font
     add	r6, r0, r1
     movs	r0, #4
     mov	r9, r0

@@ -52,7 +52,7 @@
     ldr	r4, =card_number_to_id
     add	r0, r0, r4
     ldrh	r2, [r0, #0]
-    ldr	r0, =ai_group_flip_pairs_a
+    ldr	r0, =ai_group_recycling_monsters
 .L_loop:
     ldrh	r4, [r0, #0]
     cmp	r2, r4

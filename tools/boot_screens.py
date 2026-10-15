@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Boot screens: two full-screen mode-4 bitmaps loaded by F_08000E28
-(file 0x5F8D20, 0x602348; the next starts where one ends).  Format:
+"""Boot screens: full-screen mode-4 bitmaps (file 0x5EF6F8, 0x5F8D20,
+0x602348; the next starts where one ends).  The first, an unused
+"KONAMI Computer Entertainment Japan" logo, nothing loads; the other two
+are loaded by F_08000E28.  Format:
 u32 color count, BGR555 colors, u16 width, u16 height, width*height
 palette indices (linear, not tiled), padded to 4.
 
@@ -18,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gxda import asmout, jsonc, paths, pngio, rom  # noqa: E402
 from gxda.scenes import bgr, rgb  # noqa: E402
 
-FIRST, END = 0x5F8D20, 0x60BA48
+FIRST, END = 0x5EF6F8, 0x60BA48
 DIR = os.path.join(paths.PNG_DIR, 'boot')
 NAMES = os.path.join(paths.DATA_DIR, 'boot_screens.jsonc')
 

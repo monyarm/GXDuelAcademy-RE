@@ -39,7 +39,7 @@
     bl	F_080DC594
     ldr	r0, =0x05000040
     ldrh	r0, [r0, #0]
-    ldr	r1, =0x091D79B4
+    ldr	r1, =destiny_board_palette_steps
     movs	r2, #128
     lsl	r2, r2, #1
     bl	LoadDataInWordChuncks

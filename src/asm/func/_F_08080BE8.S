@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, r6, lr}
     lsl	r0, r0, #16
-    ldr	r2, =0x097D6D40
+    ldr	r2, =field_positions_9
     lsl	r1, r0, #8
     lsr	r4, r1, #24
     lsl	r5, r4, #3

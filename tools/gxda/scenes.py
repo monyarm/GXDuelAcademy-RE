@@ -15,7 +15,7 @@ exact map pairs, tiles not visible on screen, and palette high bits.
 Scenes are declared by their includes in the ROM layout itself:
 `.include "<dir>/<name>.S"   @ 0xOFFSET` lines in src/asm/main.S (any
 folder, subfolders allowed), where the comment gives the scene's file
-offset for extraction.  Entry stems keep the folder ("ui/pda_ui_1");
+offset for extraction.  Entry stems keep the folder ("ui/pda/ui_1");
 labels are scene_ + the path, minus a leading ui/fx/sprites/scenes folder
 ("scene_pda_ui_1", "scene_card_rotation_back").  An offset holding a
 frame-pointer table immediately followed by its first frame is an
@@ -29,6 +29,7 @@ import struct
 from gxda import jsonc, paths, pngio, rom
 
 LAYOUT = os.path.join(paths.ASM_DIR, 'main.S')
+LAYOUT_PARTS = [LAYOUT, os.path.join(paths.ASM_DIR, 'data', 'text', 'exam.S')]   # main.S and its data parts
 TABLES_JSON = os.path.join(paths.DATA_DIR, 'scene_tables.jsonc')
 SCENE_LINE = re.compile(r'^\s*\.include\s+"(\w+/[^"]+)\.S"\s*@\s*(0x[0-9A-Fa-f]+)(\s+8bpp)?', re.M)
 CATEGORIES = ('ui', 'fx', 'sprites', 'scenes')   # top folders left out of labels
@@ -41,7 +42,7 @@ def declared() -> list[tuple[str, int, int]]:
     "8bpp" after the offset marks a 256-color scene (64-byte tiles, no
     palette banks)."""
     return [(m.group(1), int(m.group(2), 16), 8 if m.group(3) else 4)
-            for m in SCENE_LINE.finditer(open(LAYOUT).read())]
+            for part in LAYOUT_PARTS for m in SCENE_LINE.finditer(open(part).read())]
 
 
 def _count(data: bytes, pos: int) -> int:

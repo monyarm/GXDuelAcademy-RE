@@ -45,12 +45,12 @@
     lsl	r0, r1, #5
     ldr	r7, =0x05000200
     add	r0, r0, r7
-    ldr	r1, =ui_card_frame_small_pal_normal
+    ldr	r1, =ui_card_info_frame_small_pal_normal
     add	r1, #192
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06016300
-    ldr	r1, =ui_card_frame_small
+    ldr	r1, =ui_card_info_frame_small
     movs	r2, #8
     movs	r3, #8
     bl	F_080E3D74

@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Generate help_texts_strings.S (the string pool, file 0x147D2AA, included
+from system_string.S) and help_texts_table.S (0x17EFB0C) from
+src/data/help_texts.json; layout in export_help_texts.py."""
+
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from gxda import asmout, paths, strtab  # noqa: E402
+
+from export_help_texts import OUT as JSON  # noqa: E402
+
+
+def main() -> int:
+    with open(JSON, encoding='utf-8') as f:
+        data = json.load(f)
+    ids = sorted(data, key=int)
+    head = asmout.header('format_help_texts.py')
+    s = asmout.Writer().raw(head).label('help_texts')
+    labels = strtab.emit_strings(s, 'help_text', [data[i] for i in ids])
+    t = asmout.Writer().raw(head).label('help_text_table')
+    for i, lab in zip(ids, labels):
+        t.words([int(i), f'{lab} - help_texts'])
+    asmout.write_file(paths.generated('help_texts_strings.S'), s.text())
+    asmout.write_file(paths.generated('help_texts_table.S'), t.text())
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

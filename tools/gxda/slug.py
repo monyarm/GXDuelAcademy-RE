@@ -1,7 +1,7 @@
 """GAS label slug generation.
 
 Single implementation of the slug logic previously duplicated across
-format_cards / format_shop / format_characters / format_unions /
+format_cards / format_shop / format_characters /
 format_decks.  Variants differ only in whether `\\xNN` escape tokens are
 stripped first (data strings containing raw-byte escapes) and the
 fallback label used when nothing survives.

@@ -3,15 +3,15 @@
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
     ldr	r0, =0x06004000
-    ldr	r1, =0x09532FCC
+    ldr	r1, =bg_deck
     movs	r2, #128
     lsl	r2, r2, #6
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000020
-    ldr	r1, =0x09534FCC
+    ldr	r1, =bg_deck_pal_0
     movs	r2, #64
     bl	LoadDataInWordChuncks
-    ldr	r3, =0x09532B1C
+    ldr	r3, =bg_deck_map_0
     ldr	r2, =0x0200A2A0
     movs	r0, #0
     movs	r1, #136
@@ -43,7 +43,7 @@
     sub	r0, #128
     movs	r1, #78
     str	r1, [sp, #0]
-    ldr	r1, =0x09457B68
+    ldr	r1, =scene_card_list_filters_types
     str	r1, [sp, #4]
     movs	r1, #2
     movs	r2, #64

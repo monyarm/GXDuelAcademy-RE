@@ -66,7 +66,7 @@
     bne	.L_skip_12
     b	.L_skip_10
 .L_skip_12:
-    ldr	r0, =0x097D58F0
+    ldr	r0, =island_map_sprites_c
     ldr	r4, [r0, #4]
     ldr	r5, =0x06017A80
     add	r0, r5, #0
@@ -96,7 +96,7 @@
     cmp	r6, #1
     bls	.L_loop
     ldr	r5, =0x06017800
-    ldr	r0, =0x097D5900
+    ldr	r0, =island_map_sprites_c + 16
     ldr	r1, [r0, #0]
     ldr	r0, =0x050003A0
     movs	r2, #32

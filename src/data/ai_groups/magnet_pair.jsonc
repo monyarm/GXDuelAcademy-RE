@@ -1,7 +1,0 @@
-// AI card group "magnet_pair" from original.gba
-// (tools/export_ai_groups.py).  rom 17DFF3C..17DFF44.
-// Valkyrion combine pieces (Alpha/Beta/Gamma)
-// Record order is AUTHORED (AI priority) - preserve it.
-{
-  "99785935": ["39256679", "11549357"]  // Alpha The Magnet Warrior -> Beta The Magnet Warrior, Gamma The Magnet Warrior
-}

@@ -69,6 +69,20 @@ RE/PreviousGames/repos/
 /src/data/debug_menu.json
 /src/data/tokens.json
 /src/data/keyboard.json
+/src/data/demo_duels.json
+/src/data/exam.json
+/src/data/field_positions.json
+/src/data/field_stamps.json
+/src/data/pda_mails.json
+/src/data/help_texts.json
+/src/data/tutorial.json
+/src/data/deck_edit_boxes.json
+/src/data/npc_schedules.json
+/src/data/cut_cards.json
+/src/data/wave_shapes.json
+/src/data/pan_gains.json
+/src/data/sfx_direct.json
+/src/data/duel_ids.json
 /src/data/events/
 /src/data/text_pool.json
 /src/png/font/
@@ -80,3 +94,5 @@ RE/PreviousGames/repos/
 /src/png/fx/
 /src/png/cutins/
 /src/png/dialog_sprites/
+/src/data/decks/starter/
+/src/data/ai_groups/

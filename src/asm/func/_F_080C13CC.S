@@ -3,7 +3,7 @@
     push	{r4, r5, r6, lr}
     lsl	r0, r0, #16
     ldr	r3, =0x0200A2A0
-    ldr	r1, =0x09513F24
+    ldr	r1, =bg_pda_maps
     lsr	r0, r0, #14
     add	r0, r0, r1
     ldr	r1, [r0, #0]

@@ -14,7 +14,7 @@
     add	r3, r3, r4
     ldr	r3, [r3, #0]
     mov	r8, r3
-    ldr	r6, =0x097F4578
+    ldr	r6, =sine_table
     movs	r4, #127
     add	r3, r2, #0
     and	r3, r4

@@ -47,7 +47,7 @@
     bl	F_080F240C
     add	r4, r4, r0
     lsl	r4, r4, #1
-    ldr	r3, =0x097F4578
+    ldr	r3, =sine_table
     add	r4, r4, r3
     movs	r1, #0
     ldrsh	r0, [r4, r1]
@@ -82,7 +82,7 @@
     b	.L_skip_5
 .L_skip_4:
     movs	r5, #186
-    ldr	r4, =0x097F4578
+    ldr	r4, =sine_table
     lsl	r0, r7, #4
     mov	r1, r8
     bl	F_080F240C

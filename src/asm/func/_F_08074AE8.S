@@ -1,7 +1,7 @@
 .file "_F_08074AE8.S"
 .thumb
     push	{r4, lr}
-    ldr	r1, =0x097E1564
+    ldr	r1, =ai_group_handler_ptrs + 24
     ldr	r4, =0x02019EF0
     ldrb	r2, [r4, #1]
     lsl	r0, r2, #2

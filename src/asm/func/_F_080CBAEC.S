@@ -120,7 +120,7 @@
     lsl	r0, r2, #5
     ldr	r7, =0x05000200
     add	r0, r0, r7
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     movs	r0, #160

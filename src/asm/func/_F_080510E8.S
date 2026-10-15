@@ -11,7 +11,7 @@
     movs	r7, #0
     cmp	r1, #0
     blt	.L_skip
-    ldr	r0, =0x097D9B78
+    ldr	r0, =upkeep_costs
     lsl	r1, r1, #2
     add	r5, r1, r0
     ldrb	r2, [r5, #1]
@@ -96,7 +96,7 @@
     add	r1, r7, #0
     bl	Adds4RegistersInStackAndReturns
     bl	JustReturnsToo
-    ldr	r0, =0x097D9B78
+    ldr	r0, =upkeep_costs
     add	r0, r8
     ldrh	r0, [r0, #2]
     cmp	r7, r0

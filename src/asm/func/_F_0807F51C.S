@@ -15,7 +15,7 @@
     mov	r9, r2
     ldr	r0, =0x06000800
     mov	sl, r0
-    ldr	r2, =0x097ED8F8
+    ldr	r2, =field_c_map
     lsl	r0, r3, #1
     movs	r1, #110
     mul	r1, r4
@@ -28,7 +28,7 @@
     ldr	r1, =0x000003FF
     and	r0, r1
     lsl	r0, r0, #1
-    ldr	r1, =0x097ED590
+    ldr	r1, =field_c_pieces
     add	r6, r0, r1
     movs	r7, #192
     lsl	r7, r7, #4
@@ -43,7 +43,7 @@
     movs	r1, #0
     mov	r9, r1
 .L_skip_2:
-    ldr	r0, =0x097ED880
+    ldr	r0, =field_c_areas
     lsl	r1, r4, #4
     sub	r1, r1, r4
     add	r1, r1, r5

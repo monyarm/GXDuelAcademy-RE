@@ -47,7 +47,7 @@
 .L_skip_3:
     movs	r0, #128
     lsl	r0, r0, #5
-    ldr	r3, =scene_ritual_card_frame
+    ldr	r3, =scene_card_info_ritual_card_frame
     movs	r1, #80
     movs	r2, #202
     bl	F_080DC594
@@ -76,7 +76,7 @@
     movs	r2, #128
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010020
-    ldr	r1, =0x0944D20C
+    ldr	r1, =ui_system_debug_font + 0x20
     movs	r2, #32
     bl	LoadDataInWordChuncks
     add	r0, r5, #0
@@ -103,7 +103,7 @@
 .L_skip:
     movs	r0, #128
     lsl	r0, r0, #5
-    ldr	r3, =scene_trap_card_frame
+    ldr	r3, =scene_card_info_trap_card_frame
     movs	r1, #80
     movs	r2, #202
     bl	F_080DC594
@@ -128,7 +128,7 @@
 .L_skip_10:
     movs	r0, #128
     lsl	r0, r0, #5
-    ldr	r3, =scene_trap_card_frame
+    ldr	r3, =scene_card_info_trap_card_frame
     movs	r1, #80
     movs	r2, #202
     bl	F_080DC594
@@ -153,13 +153,13 @@
     cmp	r6, #0
     beq	.L_skip_4
     ldr	r0, =0x05000300
-    ldr	r1, =0x090BDC38
+    ldr	r1, =ui_duel_subtype_marks_pal_main
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06017CC0
     sub	r1, r6, #1
     lsl	r1, r1, #5
-    ldr	r2, =0x090BDB78
+    ldr	r2, =ui_duel_subtype_marks
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks

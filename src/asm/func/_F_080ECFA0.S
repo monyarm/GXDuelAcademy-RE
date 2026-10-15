@@ -38,7 +38,7 @@
     bl	F_080EB584
     add	r3, r0, #0
     lsl	r1, r3, #8
-    ldr	r0, =0x094F5A78
+    ldr	r0, =ui_pda_duelist_icons
     add	r1, r1, r0
     ldr	r0, [r4, #0]
     ldrh	r0, [r0, #8]

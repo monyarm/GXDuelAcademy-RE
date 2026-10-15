@@ -15,7 +15,7 @@
     .ltorg
 .L_skip:
     ldr	r0, =0x06012B40
-    ldr	r1, =0x0945D3B8
+    ldr	r1, =ui_hand_cursor
     movs	r2, #4
     movs	r3, #8
     bl	F_080E3D74
@@ -40,7 +40,7 @@
     movs	r0, #1
     b	.L_return
 .L_skip_4:
-    ldr	r2, =0x097EFDBC
+    ldr	r2, =tutorial_hand_positions
     lsl	r1, r3, #3
     add	r0, r2, #4
     add	r0, r1, r0

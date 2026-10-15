@@ -49,14 +49,14 @@
     movs	r1, #68
     sub	r1, r1, r2
     lsl	r1, r1, #5
-    ldr	r2, =0x0927D5A0
+    ldr	r2, =sprites_field_hands
     add	r1, r1, r2
     movs	r2, #16
     str	r2, [sp, #0]
     movs	r2, #2
     movs	r3, #4
     bl	F_080E3DA8
-    ldr	r2, =0x097D6A40
+    ldr	r2, =field_positions_6
     ldr	r0, =0x02028160
     add	r3, r0, #0
     add	r3, #40

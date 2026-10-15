@@ -52,12 +52,12 @@
     movs	r0, #11
     bl	F_080AD53C
     ldr	r0, =0x06004000
-    ldr	r1, =0x09511EA4
+    ldr	r1, =bg_pda
     movs	r2, #128
     lsl	r2, r2, #6
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000020
-    ldr	r1, =0x09513EA4
+    ldr	r1, =bg_pda_pal_0
     movs	r2, #128
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0200BBB0

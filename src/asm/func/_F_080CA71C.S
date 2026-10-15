@@ -57,22 +57,22 @@
     add	r0, r6, #0
     strh	r0, [r1, #0]
     ldr	r0, =0x06000020
-    ldr	r1, =0x09521A48
+    ldr	r1, =bg_puzzle
     movs	r2, #192
     lsl	r2, r2, #3
     bl	LoadDataInWordChuncks
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r4, =0x0944D1CC
+    ldr	r4, =ui_system_debug_font_pal
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000020
-    ldr	r1, =0x09522048
+    ldr	r1, =bg_puzzle_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010020
-    ldr	r1, =ui_selector_arrows
+    ldr	r1, =ui_puzzle_selector_arrows
     movs	r2, #16
     movs	r3, #2
     bl	F_080E3D74
@@ -81,25 +81,25 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000220
-    ldr	r1, =ui_selector_arrows_pal
+    ldr	r1, =ui_puzzle_selector_arrows_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x0600F800
-    ldr	r1, =0x09522068
+    ldr	r1, =bg_puzzle_map_0
     ldr	r4, =0x0000141E
     str	r5, [sp, #0]
     add	r2, r4, #0
     movs	r3, #1
     bl	F_080DC76C
     ldr	r0, =0x0600F000
-    ldr	r1, =0x09522518
+    ldr	r1, =bg_puzzle_map_1
     str	r5, [sp, #0]
     add	r2, r4, #0
     movs	r3, #1
     bl	F_080DC76C
     mov	r6, r9
     add	r6, #132
-    ldr	r4, =ui_selector_arrows_layout
+    ldr	r4, =ui_puzzle_selector_arrows_layout
     ldr	r0, =0x00010001
     mov	r8, r0
     add	r0, r6, #0

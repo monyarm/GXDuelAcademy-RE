@@ -58,22 +58,22 @@
     add	r0, r2, #0
     strh	r0, [r1, #0]
     ldr	r0, =0x05000020
-    ldr	r1, =0x09142E04
+    ldr	r1, =bg_menu_b_pal_0
     movs	r2, #32
     bl	LoadDataInWordChuncks
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000008
     strh	r7, [r0, #0]
     ldr	r0, =0x05000220
-    ldr	r1, =ui_number_glyphs_pal_token
+    ldr	r1, =ui_duel_number_glyphs_pal_token
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06004020
-    ldr	r1, =0x09142E24
+    ldr	r1, =bg_menu_b
     movs	r2, #158
     lsl	r2, r2, #4
     bl	LoadDataInWordChuncks
@@ -87,16 +87,16 @@
     bl	FastClearMemory
     ldr	r0, =0x06002000
 .L_loop:
-    ldr	r1, =0x09143CB4
+    ldr	r1, =bg_menu_b_map_1
     ldr	r4, =0x0000141E
     str	r7, [sp, #0]
     add	r2, r4, #0
     movs	r3, #1
     bl	F_080DC76C
-    ldr	r1, =0x09143804
+    ldr	r1, =bg_menu_b_map_0
     cmp	r6, #0
     beq	.L_skip
-    ldr	r1, =0x09144164
+    ldr	r1, =bg_menu_b_map_2
 .L_skip:
     str	r7, [sp, #0]
     ldr	r0, =0x06000800

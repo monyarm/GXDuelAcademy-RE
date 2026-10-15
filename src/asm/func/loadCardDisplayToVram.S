@@ -78,7 +78,7 @@ LoadCardDisplayToVram:
     mov	r8, r1
     add	r0, r8
     lsl	r1, r3, #5
-    ldr	r2, =ui_card_frame_small_pal_normal
+    ldr	r2, =ui_card_info_frame_small_pal_normal
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks

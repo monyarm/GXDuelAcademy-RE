@@ -18,6 +18,15 @@ Outputs (all in tmp/generated/):
                       tables (file 0x17F31EC / 0x17F320C), indexed by array
                       position up to the last character with replies; 0 for
                       characters without.
+  roster_en_duel_quotes.S / roster_en_duel_quote_table.S
+                      "duel_quotes" in-duel lines (system_string.S, situation
+                      by situation in character order) and their table (file
+                      0x17D8364): the u16 "duel_portrait" per character (the
+                      character id when absent), then one row of 8-byte
+                      records {u16 flag, u8 expression, u8 0, text} per
+                      situation of src/data/duel_quote_situations.jsonc, after
+                      an unused first row; characters without quotes point at
+                      the shared empty string `quote_none`.
 
 Conventions (derived from the original ROM):
   - Array order in characters.json is character-ID order; the tables cover
@@ -36,7 +45,7 @@ Conventions (derived from the original ROM):
 import json
 import os
 
-from gxda import asmout, paths, strtab
+from gxda import asmout, jsonc, paths, strtab, textcodec
 from gxda.slug import unique_slugs
 
 CHARACTERS_JSON = paths.CHARACTERS_JSON
@@ -142,6 +151,28 @@ def generate_duel_replies(characters: list) -> tuple[str, str]:
     return w.text(), t.text()
 
 
+def generate_duel_quotes(characters: list) -> tuple[str, str]:
+    situations = jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'duel_quote_situations.jsonc'))
+    head = asmout.header('format_characters.py')
+    w = asmout.Writer().raw(head)
+    t = asmout.Writer().raw(head).label('char_duel_portraits')
+    t.raw('    .hword ' + ', '.join(str(c.get('duel_portrait', i)) for i, c in enumerate(characters)))
+    t.label('char_duel_quote_table')
+    t.raw('    .rept %d\n    .hword 0, 0\n    .word quote_none\n    .endr' % len(characters))
+    for situation in situations:
+        for i, c in enumerate(characters):
+            q = c.get('duel_quotes', {}).get(situation)
+            if q is None:
+                assert 'duel_quotes' not in c, f'character {i}: no "{situation}" line'
+                t.raw('    .hword 0, 0\n    .word quote_none')
+                continue
+            q = q if isinstance(q, dict) else {'text': q}
+            label = f'char_quote_{situation}_{i}'
+            w.label(label).raw(f'    .asciz "{textcodec.gas_asciz(strtab.join_lines(q["text"]))}"').balign(2)
+            t.raw(f"    .hword {q.get('flag', 0)}\n    .byte {q.get('expression', 0)}, 0\n    .word {label}")
+    return w.text(), t.text()
+
+
 def main():
     with open(CHARACTERS_JSON, encoding='utf-8') as f:
         characters = json.load(f)
@@ -156,6 +187,9 @@ def main():
         asmout.write_file(paths.generated(name), text)
     for name, text in zip(('roster_en_duel_replies.S', 'roster_en_duel_reply_ptrs.S'),
                           generate_duel_replies(characters)):
+        asmout.write_file(paths.generated(name), text)
+    for name, text in zip(('roster_en_duel_quotes.S', 'roster_en_duel_quote_table.S'),
+                          generate_duel_quotes(characters)):
         asmout.write_file(paths.generated(name), text)
     print(f'Generated {NAMES_OUT}')
     print(f'Generated {TABLES_OUT}')

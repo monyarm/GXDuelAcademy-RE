@@ -114,7 +114,7 @@
     cmp	r1, #0
     bne	.L_loop_3
     ldr	r0, =0x06009540
-    ldr	r1, =0x09528EE8
+    ldr	r1, =ui_bg_tiles_yellow_grid
     movs	r2, #192
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000020

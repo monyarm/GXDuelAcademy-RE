@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Extract the built-in sound effects into src/data/sfx_direct.json
+(gitignored, ROM-derived): one entry per sound id 0.. (ids with bit 13 set
+come from the archive instead, _F_080F091C), each playing one sample of the
+direct PCM bank once:
+
+  {"sample": n, "volume": v, "params": [priority, channels, a, b]}
+
+ROM (file offsets): 0xF2710, 36-byte records {u32 track[8], u8 params[4]}
+(only track 4 used; params[0] is compared with the priority of the playing
+channel, params[1] is a channel mask, a and b unknown), then one 7-byte
+track per record: 00 68 sample 80 volume 01 FF; zero padding to 16 bytes.
+The record count follows from the first track pointer.  Never overwrites
+an existing file unless --force."""
+
+import json
+import os
+import struct
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from gxda import paths, rom  # noqa: E402
+
+OUT = os.path.join(paths.DATA_DIR, 'sfx_direct.json')
+TABLE, RECORD, TRACK, SLOT = 0xF2710, 36, 7, 4
+
+
+def track(sample: int, volume: int) -> bytes:
+    return bytes([0x00, 0x68, sample, 0x80, volume, 0x01, 0xFF])
+
+
+def extract() -> list:
+    first = struct.unpack('<I', rom.read(TABLE + 4 * SLOT, 4))[0] - paths.ROM_BASE
+    out = []
+    for k in range((first - TABLE) // RECORD):
+        rec = rom.read(TABLE + RECORD * k, RECORD)
+        ptrs = struct.unpack_from('<8I', rec)
+        assert ptrs[SLOT] - paths.ROM_BASE == first + TRACK * k and not any(ptrs[:SLOT] + ptrs[SLOT + 1:]), k
+        t = rom.read(first + TRACK * k, TRACK)
+        assert t == track(t[2], t[4]), k
+        out.append({'sample': t[2], 'volume': t[4], 'params': list(rec[32:])})
+    return out
+
+
+def main() -> int:
+    if os.path.exists(OUT) and '--force' not in sys.argv:
+        return 0
+    with open(OUT, 'w', encoding='utf-8') as f:
+        f.write('[\n' + ',\n'.join(' ' + json.dumps(e) for e in extract()) + '\n]\n')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -57,7 +57,7 @@
     movs	r5, #0
     cmp	r5, r7
     bge	.L_return
-    ldr	r6, =0x097EFA58
+    ldr	r6, =deck_edit_columns + 4
 .L_loop:
     ldrh	r0, [r6, #0]
     add	r0, #11

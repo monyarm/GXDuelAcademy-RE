@@ -15,7 +15,7 @@
     bne	.L_skip
     strh	r2, [r3, #0]
 .L_skip:
-    ldr	r1, =0x097F2F94
+    ldr	r1, =pda_mails
     lsl	r0, r2, #1
     add	r0, r0, r2
     lsl	r0, r0, #2

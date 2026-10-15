@@ -1,7 +1,7 @@
 .file "_F_080E17AC.S"
 .thumb
     push	{lr}
-    ldr	r0, =0x097F455C
+    ldr	r0, =konami_code
     movs	r1, #10
     bl	F_080E1768
     lsl	r0, r0, #16

@@ -170,7 +170,7 @@
     b	.L_loop
 .L_skip_6:
     ldr	r0, =0x06010020
-    ldr	r4, =0x09113D88
+    ldr	r4, =ui_duel_slash
     add	r1, r4, #0
     movs	r2, #4
     movs	r3, #2
@@ -183,7 +183,7 @@
     movs	r3, #2
     bl	F_080E3D74
     ldr	r0, =0x06013800
-    ldr	r1, =0x09114808
+    ldr	r1, =ui_duel_command_icons
     movs	r2, #26
     movs	r3, #2
     bl	F_080E3D74

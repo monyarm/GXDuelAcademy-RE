@@ -51,7 +51,7 @@
     b	.L_skip_8
     .ltorg
 .L_skip:
-    ldr	r4, =0x097F4578
+    ldr	r4, =sine_table
     ldrh	r0, [r5, #2]
     lsl	r6, r0, #20
     lsr	r0, r6, #24

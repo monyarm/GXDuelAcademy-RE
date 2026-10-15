@@ -24,7 +24,7 @@ SoundNoteInit:
     and	r0, r7
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r1, =0x080F2D50
+    ldr	r1, =sound_direct_table
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

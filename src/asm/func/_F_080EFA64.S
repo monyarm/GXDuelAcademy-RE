@@ -1752,7 +1752,7 @@ SoundMixerWriteRegisters:
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_133
-    ldr	r1, =0x080F2D50
+    ldr	r1, =sound_direct_table
     b	.L_skip_134
     .ltorg
 .L_skip_133:

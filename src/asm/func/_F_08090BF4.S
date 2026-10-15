@@ -73,7 +73,7 @@
     add	r4, #2
     lsl	r4, r4, #16
     lsr	r4, r4, #16
-    ldr	r3, =scene_ritual_card_frame
+    ldr	r3, =scene_card_info_ritual_card_frame
     add	r0, r5, #0
     add	r2, r4, #0
     bl	F_08090A28
@@ -260,7 +260,7 @@
     lsl	r1, r1, #13
     orr	r0, r1
     movs	r1, #0
-    ldr	r2, =0x0944D20C
+    ldr	r2, =ui_system_debug_font + 0x20
     add	r3, r6, #0
     orr	r3, r7
     bl	F_08002138
@@ -275,7 +275,7 @@
     lsl	r1, r1, #13
     orr	r0, r1
     movs	r1, #0
-    ldr	r2, =0x0944D20C
+    ldr	r2, =ui_system_debug_font + 0x20
     add	r3, r6, #0
     orr	r3, r7
 .L_skip_9:

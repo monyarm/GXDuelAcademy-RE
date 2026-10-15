@@ -190,7 +190,7 @@
     lsr	r1, r2, #27
     add	r1, #4
     lsl	r1, r1, #5
-    ldr	r2, =0x091EDE58
+    ldr	r2, =bg_final_countdown_pal_0
     add	r1, r1, r2
     movs	r2, #32
     bl	LoadDataInWordChuncks

@@ -12,7 +12,7 @@
     mov	sl, r1
     ldr	r0, =0x06010000
     mov	r9, r0
-    ldr	r0, =0x0945C338
+    ldr	r0, =ui_deck_sort_icons
     movs	r1, #192
     lsl	r1, r1, #2
     add	r7, r0, r1

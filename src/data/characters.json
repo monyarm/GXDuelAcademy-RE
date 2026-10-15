@@ -13,7 +13,74 @@
   ],
   "duel_decline": "Sorry - I have a report on duel theory due, like, yesterday.  Another day, I promise!",
   "bio": "The ace of Slifer Red.  Uses Elemental Heroes.  Rumored to hear the voices of a monster.",
-  "bio_slot": 0
+  "bio_slot": 0,
+  "duel_quotes": {
+   "draw": [
+    "Get your game on!",
+    "It's my turn, so I draw!"
+   ],
+   "summon": "I'm gonna summon #M1 in Attack Position!",
+   "special_summon": [
+    "Sweet!  I summon a new hero!",
+    "Meet my #M1!"
+   ],
+   "fusion_summon": [
+    "Cool!  It's my favorite card!  ",
+    "#M1!"
+   ],
+   "spell": [
+    "Check out this primo card!",
+    "#S!"
+   ],
+   "effect": [
+    "Strap in for the ride of your life!",
+    "I activate the effect of #E!"
+   ],
+   "trap": [
+    "Alright, perfect timing!",
+    "Check out the card I threw down earlier!",
+    "#R!"
+   ],
+   "direct_attack": {
+    "text": "Yeah! Direct attack!",
+    "flag": 1
+   },
+   "winning_attack": {
+    "text": "Heroes always win!",
+    "flag": 1
+   },
+   "attack": {
+    "text": [
+     "Sorry #P!",
+     "My #M1 is gonna attack #M2!"
+    ],
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": [
+     "No way!",
+     "I'm sorry, #M1…"
+    ],
+    "expression": 2
+   },
+   "damaged": {
+    "text": "Argh!  But this duel isn't over yet!",
+    "expression": 2
+   },
+   "defeated": {
+    "text": "Hey, nice move!",
+    "expression": 1,
+    "flag": 1
+   },
+   "end_turn": "You're up!"
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
  },
  {
   "en": "Syrus Truesdale",
@@ -29,7 +96,58 @@
    "I promised I'd help Jaden write his report."
   ],
   "bio": "Slifer Red boy who looks up to Jaden.  Uses vehicle Bikroid Deck.",
-  "bio_slot": 1
+  "bio_slot": 1,
+  "duel_quotes": {
+   "draw": "Okay Syrus, don't choke don't choke don't choke!",
+   "summon": "I summon #M1!  In Attack Position!",
+   "special_summon": [
+    "I know I can win!  I just gotta believe!",
+    "I Special Summon #M1!"
+   ],
+   "fusion_summon": "If I don't do it now, I never will!  I Fusion Summon #M1!",
+   "spell": [
+    "This Spell Card is gonna do wonders!",
+    "#S!"
+   ],
+   "effect": "Okay, think think think...  I activate the effect of #E!",
+   "trap": [
+    "I don't think so!",
+    "I reveal my face-down card!  #R!"
+   ],
+   "direct_attack": {
+    "text": "You're wide open!",
+    "flag": 1
+   },
+   "winning_attack": {
+    "text": "Watch me win, Zane!",
+    "flag": 1
+   },
+   "attack": {
+    "text": "Let me see…  Since #M1 has more attack points, it can destroy your #M2!",
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "Aww, man!  I can't believe you destroyed #M1 so easily!",
+    "expression": 3
+   },
+   "damaged": {
+    "text": "That wasn't very nice!",
+    "expression": 3
+   },
+   "defeated": {
+    "text": "Aww, man!",
+    "expression": 1,
+    "flag": 1
+   },
+   "end_turn": "That's everything, I guess.  I end my turn."
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   3,
+   3
+  ]
  },
  {
   "en": "Chumley Huffington",
@@ -41,7 +159,58 @@
   ],
   "duel_decline": "Nah, I gotta take a make-up class on duel strategy.  I can't flunk again.",
   "bio": "Slifer Red flunk.  Uses Australian Deck with koalas and kangaroos.",
-  "bio_slot": 2
+  "bio_slot": 2,
+  "duel_quotes": {
+   "draw": "After I win, I'm gonna celebrate with grilled cheese sandwiches!",
+   "summon": "Lishus, I'll attack with this!  I summon #M1!",
+   "special_summon": "It's the perfect time to Special Summon #M1!",
+   "fusion_summon": "I'm gonna Fusion Summon #M1!",
+   "spell": [
+    "Time to rock this!",
+    "I activate my Spell Card #S!"
+   ],
+   "effect": "Bad news, dude!  I activate the effect of #E!",
+   "trap": [
+    "I gotta do what I gotta do!",
+    "I activate my face-down card!"
+   ],
+   "direct_attack": {
+    "text": "Lishus! I got ya!",
+    "flag": 1
+   },
+   "winning_attack": {
+    "text": "Burn like hot sauce!",
+    "flag": 1
+   },
+   "attack": {
+    "text": "I'll attack #M2 with #M1!",
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": [
+     "Not lishus!",
+     "My #M1's toast!"
+    ],
+    "expression": 3
+   },
+   "damaged": {
+    "text": "I shoulda stayed in bed!",
+    "expression": 2
+   },
+   "defeated": {
+    "text": "Totally bogus!",
+    "expression": 1,
+    "flag": 1
+   },
+   "end_turn": "I'm done for now."
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   3,
+   3
+  ]
  },
  {
   "en": "Bastion Misawa",
@@ -53,7 +222,59 @@
   ],
   "duel_decline": "I don't have time.  The housekeeping staff are checking our rooms.  I have to erase all my equations off the walls.",
   "bio": "Ra Yellow genius who earned the highest score in the entrance exam.  Calculating and uses 6 decks.",
-  "bio_slot": 3
+  "bio_slot": 3,
+  "duel_quotes": {
+   "draw": "I've already done the math - I will win!",
+   "summon": "My choicest maneuver is to summon #M1 in Attack Position!",
+   "special_summon": "It's all proceeding as planned!  I Special Summon #M1!",
+   "fusion_summon": "I Fusion Summon #M1!  My odds of victory is now 97.6%!",
+   "spell": "Quantum duel theory states that I should activate the Spell Card #S from my hand!",
+   "effect": "Now I activate the effect of #E!",
+   "trap": [
+    "You're an easy problem to solve, #P!",
+    "I activate my face-down card!",
+    "#R!"
+   ],
+   "direct_attack": {
+    "text": "I will not ease up!",
+    "flag": 1
+   },
+   "winning_attack": {
+    "text": "Victory assured!",
+    "flag": 1
+   },
+   "attack": {
+    "text": [
+     "I attack with #M1!",
+     "According to my calculations, this will send your #M2 to the Graveyard!"
+    ],
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "I should reanalyze my formulas!",
+    "expression": 3
+   },
+   "damaged": {
+    "text": [
+     "Ahhh!",
+     "Not bad, #P!"
+    ],
+    "expression": 2
+   },
+   "defeated": {
+    "text": "Is my Deck flawed?",
+    "expression": 1,
+    "flag": 1
+   },
+   "end_turn": "You're just a theorem to be cracked!"
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   3,
+   3
+  ]
  },
  {
   "en": "Alexis Rhodes",
@@ -68,7 +289,62 @@
    "Some other day, okay?"
   ],
   "bio": "Idol of Duel Academy.  Top Obelisk Blue girl with excellent dueling skills.",
-  "bio_slot": 4
+  "bio_slot": 4,
+  "duel_quotes": {
+   "draw": [
+    "Let's see how good you are.",
+    "It's my turn.  I draw!"
+   ],
+   "summon": "I kinda feel bad for you now that I'm summoning #M1 to the field!",
+   "special_summon": "My patience's paid off!  I Special Summon #M1!",
+   "fusion_summon": "It's not too late to surrender!  I Fusion Summon #M1!",
+   "spell": [
+    "Can you can handle this?",
+    "I activate my Spell Card!"
+   ],
+   "effect": "You're so going down! I activate the effect of #E!",
+   "trap": [
+    "Seriously, are you trying at all?",
+    "I reveal my face-down card!",
+    "#R!"
+   ],
+   "direct_attack": {
+    "text": "You can't duck this!",
+    "flag": 1
+   },
+   "winning_attack": {
+    "text": "Take 'em down!",
+    "flag": 1
+   },
+   "attack": {
+    "text": [
+     "Here goes!",
+     "I attack your #M2 with my #M1!"
+    ],
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "I'll get your revenge, #M1!",
+    "expression": 3
+   },
+   "damaged": {
+    "text": "I was afraid of that!",
+    "expression": 2
+   },
+   "defeated": {
+    "text": "Ahh! Not good!",
+    "expression": 1,
+    "flag": 1
+   },
+   "end_turn": "That's it for my turn."
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   3,
+   3
+  ]
  },
  {
   "en": "Chazz Princeton",
@@ -84,7 +360,70 @@
    "If you really want to duel me, work your schedule around mine!"
   ],
   "bio": "Elite Obelisk Blue student who's almost as skilled as Zane.  Full of pride.",
-  "bio_slot": 6
+  "bio_slot": 6,
+  "duel_quotes": {
+   "draw": [
+    "Heh, I hope you're ready for your worst nightmare!",
+    "I draw!"
+   ],
+   "summon": "Ooh, you're about to wet your pants!  I summon #M1 in Attack Position!",
+   "special_summon": "You'll see why I'm the champ and you're the chump!  I Special Summon #M1!",
+   "fusion_summon": [
+    "Game over!",
+    "I Fusion Summon #M1!"
+   ],
+   "spell": "My Spell Card #S will send you running home to mommy!",
+   "effect": [
+    "It just gets worse and worse for you!",
+    "I activate the effect of #E!"
+   ],
+   "trap": [
+    "You're just wasting your cards!",
+    "I reveal my face-down card!"
+   ],
+   "direct_attack": {
+    "text": "Eat this, slacker!",
+    "flag": 1
+   },
+   "winning_attack": {
+    "text": "I'd hate to be you!",
+    "flag": 1
+   },
+   "attack": {
+    "text": [
+     "Go, #M1!",
+     "Tear that wimpy #M2 to shreds!"
+    ],
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "Ahh! Not my #M1!",
+    "expression": 2
+   },
+   "damaged": {
+    "text": [
+     "Heh, you better not get cocky!",
+     "You haven't finished me off yet!"
+    ],
+    "expression": 3
+   },
+   "defeated": {
+    "text": "This wimp can't win!",
+    "expression": 1,
+    "flag": 1
+   },
+   "end_turn": [
+    "Won't you just lose already!",
+    "I'll make sure you won't survive the next turn!"
+   ]
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   3,
+   3
+  ]
  },
  {
   "en": "Zane Truesdale",
@@ -99,119 +438,1514 @@
    "I cannot accept your duel."
   ],
   "bio": "Top duelist in Duel Academy.  Known as the best.",
-  "bio_slot": 5
+  "bio_slot": 5,
+  "duel_quotes": {
+   "draw": "Make no mistake - I am the best duelist.",
+   "summon": "I summon #M1 in Attack Position.",
+   "special_summon": "I Special Summon #M1.",
+   "fusion_summon": [
+    "May as well get this over with…",
+    "I Fusion Summon #M1."
+   ],
+   "spell": "This is the perfect Spell Card to use.  I activate #S.",
+   "effect": "I will activate the effect of #E.",
+   "trap": [
+    "Everything action you make is worthless.",
+    "I activate my facedown card #R."
+   ],
+   "direct_attack": {
+    "text": "You're finished.",
+    "flag": 1
+   },
+   "winning_attack": {
+    "text": "Too simple.",
+    "flag": 1
+   },
+   "attack": {
+    "text": [
+     "My #M1 attacks.",
+     "Destroy #M2."
+    ],
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "So you've destroyed my #M1…  Oh well.",
+    "expression": 3
+   },
+   "damaged": {
+    "text": "……",
+    "expression": 2
+   },
+   "defeated": {
+    "text": "Heh.",
+    "expression": 1,
+    "flag": 1
+   },
+   "end_turn": "I end my turn."
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   3,
+   3
+  ]
  },
  {
   "en": "Vellian Crowler",
   "en_short": "Crowler",
-  "jp": "クロノス"
+  "jp": "クロノス",
+  "duel_quotes": {
+   "draw": "It's time to start your lesson in humiliation!",
+   "summon": "Ooh, perfect!  I summon #M1 in Attack Position!",
+   "special_summon": "Next agenda in my lesson plan: Special Summon #M1!",
+   "fusion_summon": [
+    "Time for detention!",
+    "I Fusion Summon #M1!"
+   ],
+   "spell": "I activate my Spell Card #S! This is why I'm the teacher and you're…well…worthless!",
+   "effect": "If you stayed awake in my class, you would know that I would now activate the effect of #E!",
+   "trap": [
+    "You'll wish you stayed in Duel Monsters community college! ",
+    " I activate my face-down card!  #R!"
+   ],
+   "direct_attack": {
+    "text": "You failed the test!",
+    "flag": 1
+   },
+   "winning_attack": {
+    "text": "You're expelled!",
+    "flag": 1
+   },
+   "attack": {
+    "text": "#M2 can't even shine the shoes of my #M1!",
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "My #M1 is gone?  How embarrassing that a loser like you destroyed it!",
+    "expression": 2
+   },
+   "damaged": {
+    "text": "Fine!  I'll give that move a C+!",
+    "expression": 3
+   },
+   "defeated": {
+    "text": "You can't school me!",
+    "expression": 1,
+    "flag": 1
+   },
+   "end_turn": {
+    "text": "Kids these days…  Always thinking they're better than they actually are…",
+    "expression": 1
+   }
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   3,
+   3
+  ]
  },
  {
   "en": "Lyman Banner",
   "en_short": "Banner",
-  "jp": "大徳寺先生"
+  "jp": "大徳寺先生",
+  "duel_quotes": {
+   "draw": [
+    "It is now my move.",
+    "I draw."
+   ],
+   "summon": "Summoning #M1 is my best option.",
+   "special_summon": "The correct move is to Special Summon #M1.",
+   "fusion_summon": [
+    "Alchemy teaches to combine elements into new and richer creations.",
+    "I Fusion Summon #M1!"
+   ],
+   "spell": "My Spell Card will do wonders in this duel.",
+   "effect": "Watch and learn, young one. I activate the effect of #E!",
+   "trap": [
+    "I activate my face-down card.",
+    "This is why I'm the teacher and you are the student."
+   ],
+   "direct_attack": {
+    "text": "I taught you better!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "You failed the test!",
+    "expression": 1
+   },
+   "attack": {
+    "text": "I shall attack #M2 with #M1.",
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "My #M1! Now I am the one being taught a lesson!",
+    "expression": 3
+   },
+   "damaged": {
+    "text": [
+     "Aiyaiyai!",
+     "What are you doing!"
+    ],
+    "expression": 2
+   },
+   "defeated": {
+    "text": "How unprecedented!",
+    "expression": 3
+   },
+   "end_turn": [
+    "That ends my turn.",
+    "Show me what you can do!"
+   ]
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   3,
+   3
+  ]
  },
  {
   "en": "Fonda Fontaine",
   "en_short": "Fontaine",
-  "jp": "鮎川恵美"
+  "jp": "鮎川恵美",
+  "duel_quotes": {
+   "draw": "Remember the first rule of dueling: Have fun!",
+   "summon": "Yay! I summon #M1 in Attack Position!",
+   "special_summon": "This is a no-brainer! I summon #M1!",
+   "fusion_summon": "I'll Fusion Summon!  Take a look at my favorite card, #M1!",
+   "spell": "It must be exciting for you to see the cards in your teacher's Deck. I'll let you see another one! I activate the Spell Card #S!",
+   "effect": [
+    "This is the effect of #E!",
+    "Make sure to write about it in your notebook!"
+   ],
+   "trap": "You ready to sweat? I activate my face-down card #R!",
+   "direct_attack": {
+    "text": "Ready, set, go!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "This is tough love!",
+    "expression": 1
+   },
+   "attack": {
+    "text": [
+     "Keep your eyes on the ball or you'll get hurt!",
+     "I attack #M2!!"
+    ],
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": [
+     "My #M1…",
+     "I didn't know you had it in you!"
+    ],
+    "expression": 2
+   },
+   "damaged": {
+    "text": "Eek! I shouldn't have let my guard down.",
+    "expression": 2
+   },
+   "defeated": {
+    "text": "Way to go, #P!",
+    "expression": 1
+   },
+   "end_turn": {
+    "text": "Time for you to pump it up!",
+    "expression": 1
+   }
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   3,
+   3
+  ]
  },
  {
   "en": "Sartyr",
   "en_short": "Sartyr",
-  "jp": "樺山先生"
+  "jp": "樺山先生",
+  "duel_quotes": {
+   "draw": [
+    "Dueling lesson one:",
+    "Draw a card!  Oh, you already knew that?"
+   ],
+   "summon": [
+    "Dueling lesson two:",
+    "I summon #M1 in Attack Position!"
+   ],
+   "special_summon": [
+    "Dueling lesson three:",
+    "I Special Summon #M1!"
+   ],
+   "fusion_summon": [
+    "Dueling lesson four:",
+    "Fuse and form #M1!"
+   ],
+   "spell": "According to dueling theory, now's the time to activate my Spell Card!",
+   "effect": "Ah, this is a case scenario for activating the effect of #E!",
+   "trap": "Here's another lesson: Learn to activate your face-down cards, like this!",
+   "direct_attack": {
+    "text": "You need detention!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "Study harder!",
+    "expression": 1
+   },
+   "attack": {
+    "text": [
+     "Dueling lesson five!",
+     "I attack #M2!"
+    ],
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "Excellent!  Your mastery of dueling theory grows!",
+    "expression": 1
+   },
+   "damaged": {
+    "text": "Hmm! Well done, but not enough to ruin my lesson plan!",
+    "expression": 2
+   },
+   "defeated": {
+    "text": "You learn quick!",
+    "expression": 3
+   },
+   "end_turn": [
+    "Dueling lesson six!",
+    "I end my turn!"
+   ]
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   3,
+   3
+  ]
  },
  {
   "en": "Jasmine",
   "en_short": "Jasmine",
-  "jp": "枕田ジュンコ"
+  "jp": "枕田ジュンコ",
+  "duel_quotes": {
+   "draw": [
+    "You really think you can beat me?  How cute.",
+    "I draw!"
+   ],
+   "summon": "You have no chance!  I summon #M1 from my hand!",
+   "special_summon": "Countdown to your doom!  I Special Summon #M1!",
+   "fusion_summon": "I'm just better than you! I Fusion Summon #M1!",
+   "spell": [
+    "How did you get accepted to Duel Academy with those skills?",
+    "I'm activating a Spell Card from my hand!"
+   ],
+   "effect": [
+    "Like, are you taking this duel seriously?",
+    "I activate the effect of #E!"
+   ],
+   "trap": [
+    "Don't start bragging yet!",
+    "I reveal my face-down card!"
+   ],
+   "direct_attack": {
+    "text": "Learn to duel!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "Over in a sec!",
+    "expression": 1
+   },
+   "attack": {
+    "text": "#M1 attacks #M2!",
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "Not my #M1… That wasn't very nice!",
+    "expression": 2
+   },
+   "damaged": {
+    "text": [
+     "Ouch!",
+     "That's no way to treat a lady!"
+    ],
+    "expression": 2
+   },
+   "defeated": {
+    "text": "I'm in trouble?  Me?!?",
+    "expression": 2
+   },
+   "end_turn": [
+    "My turn's done!",
+    "If you want to give up, now's your chance!"
+   ]
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   2,
+   2
+  ]
  },
  {
   "en": "Mindy",
   "en_short": "Mindy",
-  "jp": "浜口ももえ"
+  "jp": "浜口ももえ",
+  "duel_quotes": {
+   "draw": "Yay!  Let's get it started!",
+   "summon": "Like, I'm gonna summon #M1 in Attack Position!",
+   "special_summon": "Three cheers for me!  I Special Summon #M1!",
+   "fusion_summon": "Hee hee, thanks for letting me summon #M1!",
+   "spell": "I can't believe you're allowing me activate #S from my hand!  You're sooo nice!",
+   "effect": "Ooh ooh ooh!  I activate the effect of #E!",
+   "trap": [
+    "I don't think so!",
+    "I activate my face-down card, #R!"
+   ],
+   "direct_attack": {
+    "text": "Piece of cake!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "Thanks for playing!",
+    "expression": 1
+   },
+   "attack": {
+    "text": "I wonder what will happen if I attack your #M2 with my #M1!",
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "How dare you beat up my #M1!",
+    "expression": 2
+   },
+   "damaged": {
+    "text": "Aaah! Not cool!",
+    "expression": 2
+   },
+   "defeated": {
+    "text": "This is a nightmare!",
+    "expression": 2
+   },
+   "end_turn": "I'm done!  It's your turn!  Be gentle!"
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   2,
+   2
+  ]
  },
  {
   "en": "Brier",
   "en_short": "Brier",
-  "jp": "小原洋司"
+  "jp": "小原洋司",
+  "duel_quotes": {
+   "draw": "I-It's my turn.  I d-d-draw!",
+   "summon": "I th-th-think I'll summon #M1 in a-a-Attack Position…",
+   "special_summon": "I special…I mean #M1…I mean I Special Summon #M1!",
+   "fusion_summon": "I'll Fusion Summon #M1…no, yes, wait… Yes, I'll Fusion Summon!",
+   "spell": [
+    "Umm, well, uh・・・",
+    "I-I activate #S from my hand!"
+   ],
+   "effect": "How lame・・・ I activate the effect of #E!",
+   "trap": "I-I-I reveal the face-down card on my field!",
+   "direct_attack": {
+    "text": "E-Eat t-t-this!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "I w-w-won't lose!",
+    "expression": 1
+   },
+   "attack": {
+    "text": [
+     "A-Attack!",
+     "With what?  Oh yeah… I attack with #M1!"
+    ],
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "No! My #M1 is gone!",
+    "expression": 2
+   },
+   "damaged": {
+    "text": [
+     "Ergh…!",
+     "But I still have life points left!"
+    ],
+    "expression": 2
+   },
+   "defeated": {
+    "text": "W-What can I d-do?",
+    "expression": 2
+   },
+   "end_turn": "My t-t-turn's done!"
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   2,
+   2
+  ]
  },
  {
   "en": "Beauregard",
   "en_short": "Beauregard",
-  "jp": "大原進"
+  "jp": "大原進",
+  "duel_quotes": {
+   "draw": [
+    "It's my turn.",
+    "So I draw."
+   ],
+   "summon": "Uh, I'll just summon #M1 in Attack Position.",
+   "special_summon": "Well, umm, uhh… I'll Special Summon #M1.",
+   "fusion_summon": "What I need to do is Fusion Summon #M1, right?",
+   "spell": "My gut tells me to activate the Spell Card #S from my hand.",
+   "effect": "I'm sorry, but the effect of #E is gonna activate.",
+   "trap": [
+    "I'll let you see my face-down card.",
+    "#R!"
+   ],
+   "direct_attack": {
+    "text": "No monsters for you!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "You're finished!",
+    "expression": 1
+   },
+   "attack": {
+    "text": "I'll use #M1 to attack your #M2.",
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "You're incredible, #P.  I never had a chance.",
+    "expression": 1
+   },
+   "damaged": {
+    "text": "Help me, Brier!",
+    "expression": 2
+   },
+   "defeated": {
+    "text": "Brier, save me!",
+    "expression": 2
+   },
+   "end_turn": [
+    "Uh, there's nothing left to do.",
+    "I end my turn"
+   ]
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   2,
+   2
+  ]
  },
  {
   "en": "Dimitri",
-  "jp": "神楽坂"
+  "jp": "神楽坂",
+  "duel_quotes": {
+   "draw": "You will learn how powerful I am when I believe in the heart of the cards!",
+   "summon": [
+    "You will quickly learn why I'm a legendary duelist!",
+    "I call forth #M1!"
+   ],
+   "special_summon": "This is the ace up my sleeve!  Here comes #M1!",
+   "fusion_summon": [
+    "I Fusion Summon #M1!",
+    "#M1 will end this duel in my victory!"
+   ],
+   "spell": "I have faith in my cards!  I activate my Spell Card #S!",
+   "effect": [
+    "You still have much to learn, #P!",
+    "I activate the effect of #E!"
+   ],
+   "trap": [
+    "Don't think you'll defeat me so easily!",
+    "I activate my face-down card!"
+   ],
+   "direct_attack": {
+    "text": "Playtime is over!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "You have no chance!",
+    "expression": 1
+   },
+   "attack": {
+    "text": "#M1! Destroy that monster and send it to the Graveyard!",
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "Thank you for all you have done, #M1…",
+    "expression": 2
+   },
+   "damaged": {
+    "text": [
+     "Ahh!",
+     "This does not look good... but as long as I have a single life point, I will not give up!"
+    ],
+    "expression": 2
+   },
+   "defeated": {
+    "text": "This can't be!",
+    "expression": 2
+   },
+   "end_turn": "I end my turn.  It's your move!"
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   2,
+   2
+  ]
  },
  {
   "en": "Damon",
   "en_short": "Damon",
-  "jp": "大山平"
+  "jp": "大山平",
+  "duel_quotes": {
+   "draw": "Me always draw card best!",
+   "summon": [
+    "Me draw perfect!  Me summon #M1!",
+    "Aaaaahhhhhhh!!"
+   ],
+   "special_summon": [
+    "Me good!",
+    "Me Special Summon #M1!"
+   ],
+   "fusion_summon": [
+    "Me see victory!",
+    "Me Fusion Summon #M1!"
+   ],
+   "spell": "Me use Spell Card, #S!",
+   "effect": [
+    "Effect me activate of #E!",
+    "Aaaaaaaaaaaaahhhhhhh!"
+   ],
+   "trap": "Me activate face-down that is card, #R!",
+   "direct_attack": {
+    "text": "You over is!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "Me know me can win!",
+    "expression": 1
+   },
+   "attack": {
+    "text": "Me win, lose never!",
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": [
+     "Ergh!",
+     "#M1, me get you revenge!"
+    ],
+    "expression": 2
+   },
+   "damaged": {
+    "text": [
+     "Ahhhh!",
+     "But me no hurt much!"
+    ],
+    "expression": 2
+   },
+   "defeated": {
+    "text": "Me no believe lose!",
+    "expression": 2
+   },
+   "end_turn": "Me end me turn!"
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   2,
+   2
+  ]
  },
  {
   "en": "Torrey",
-  "jp": "高寺"
+  "jp": "高寺",
+  "duel_quotes": {
+   "draw": [
+    "Spirits, guide me!",
+    "I draw!"
+   ],
+   "summon": "Ohmmm…  The spirits tell me to summon #M1 in Attack Position!",
+   "special_summon": [
+    "Feel the energies of the unending mystic!",
+    "I Special Summon #M1!"
+   ],
+   "fusion_summon": [
+    "You can't fathom the powers of the cosmic!",
+    "I Fusion Summon #M1!"
+   ],
+   "spell": [
+    "I know what I must do!",
+    "I activate my Spell Card!"
+   ],
+   "effect": "Yes… I feel it… I must use the effect of #E!",
+   "trap": [
+    "Nothing can stop me from winning!",
+    "I reveal my face-down card!"
+   ],
+   "direct_attack": {
+    "text": "My celestial energy!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "Power of the cosmic!",
+    "expression": 1
+   },
+   "attack": {
+    "text": "My #M1 attacks your #M2!",
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": [
+     "Not my #M1!",
+     "It's gonna haunt you from the great beyond!"
+    ],
+    "expression": 2
+   },
+   "damaged": {
+    "text": [
+     "Ahh!",
+     "Grr, but I'm not finished yet!"
+    ],
+    "expression": 2
+   },
+   "defeated": {
+    "text": "My seances failed!",
+    "expression": 2
+   },
+   "end_turn": "Hee hee!  I hope you're not getting spooked out!"
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   2,
+   2
+  ]
  },
  {
   "en": "Blair",
   "en_short": "Blair",
   "jp": "レイ",
-  "note": "Rei"
+  "note": "Rei",
+  "duel_quotes": {
+   "draw": [
+    "I'm all about this!",
+    "I draw!"
+   ],
+   "summon": "You're in trouble now!  I summon #M1 in Attack Position!",
+   "special_summon": [
+    "Give me an inch, I'll take a mile!",
+    "I Special Summon #M1!"
+   ],
+   "fusion_summon": "Fusion Summon!  Here comes #M1!",
+   "spell": "I activate the Spell Card #S from my hand!",
+   "effect": "I'm sorry, but you leave me no choice but use the effect of #E!",
+   "trap": [
+    "I won't let you do that!",
+    "I reveal my face-down card!"
+   ],
+   "direct_attack": {
+    "text": "You can't stop me!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "The power of love!",
+    "expression": 1
+   },
+   "attack": {
+    "text": "Your monster's gonna have nightmares!",
+    "expression": 1
+   },
+   "monster_destroyed": [
+    "#M1!？",
+    "You're sooooo mean!"
+   ],
+   "damaged": {
+    "text": [
+     "Aieeee!",
+     "You're sooo mean, #P!"
+    ],
+    "expression": 2
+   },
+   "defeated": "That's not fair!",
+   "end_turn": {
+    "text": [
+     "My turn ends!",
+     "I don't think you have much left!"
+    ],
+    "expression": 1
+   }
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   2,
+   2
+  ]
  },
  {
   "en": "Blair",
   "en_short": "Blair",
   "jp": "レイ（男装）",
-  "note": "Rei in male disguise"
+  "note": "Rei in male disguise",
+  "duel_quotes": {
+   "draw": [
+    "It's my turn, buddy!",
+    "I draw!"
+   ],
+   "summon": "You're in trouble now!  I summon #M1 in Attack Position!",
+   "special_summon": [
+    "Give me an inch, I'll take a mile!",
+    "I Special Summon #M1!"
+   ],
+   "fusion_summon": "Fusion Summon!  Here comes #M1!",
+   "spell": "I activate the Spell Card #S from my hand!",
+   "effect": "The effect of #E is gonna activate!  Booyah!",
+   "trap": [
+    "Stop interfering with my plans!",
+    "I activate my face-down card #R!"
+   ],
+   "direct_attack": {
+    "text": "I'm awesome!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "Pounded to pulp!",
+    "expression": 1
+   },
+   "attack": {
+    "text": [
+     "It's time to battle!",
+     "I attack #M2 with #M1!"
+    ],
+    "expression": 1
+   },
+   "monster_destroyed": "Humph!  I'm not worried that #M1 is gone!  Not at all!",
+   "damaged": "…Humph, I'll make my comeback as if it was nuthin'!",
+   "defeated": "No stinkin' way!",
+   "end_turn": "I'm gonna end my turn.  How do you like that!"
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   2,
+   2
+  ]
  },
  {
   "en": "Gerard",
   "en_short": "Gerard",
-  "jp": "国崎康介"
+  "jp": "国崎康介",
+  "duel_quotes": {
+   "draw": [
+    "Dueling is nothing more than a game.",
+    "And every game can be beaten!"
+   ],
+   "summon": "I may as well just summon #M1 in Attack Position!",
+   "special_summon": [
+    "I Special Summon #M1!",
+    "Stick a fork in you - you're done."
+   ],
+   "fusion_summon": [
+    "Bingo!",
+    "I Fusion Summon #M1!"
+   ],
+   "spell": "Well then, I activate my Spell Card #S.",
+   "effect": [
+    "Let's see you handle this.",
+    "I activate the effect of #E!"
+   ],
+   "trap": [
+    "Your strategies are so obvious!",
+    "I activate my face-down card!"
+   ],
+   "direct_attack": {
+    "text": "I see the headlines!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "You're old news!",
+    "expression": 1
+   },
+   "attack": {
+    "text": [
+     "Today's feature:",
+     "I attack your #M2 with #M1!"
+    ],
+    "expression": 1
+   },
+   "monster_destroyed": [
+    "Ooh, feisty!",
+    "You destroyed my #M1!"
+   ],
+   "damaged": {
+    "text": "I never give up!",
+    "expression": 2
+   },
+   "defeated": {
+    "text": "I may actually lose?",
+    "expression": 2
+   },
+   "end_turn": [
+    "I end my turn!",
+    "I'll write about you in the obituaries!"
+   ]
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   2,
+   2
+  ]
  },
  {
-  "portrait": "Entourage A"
+  "portrait": "Entourage A",
+  "duel_portrait": 18,
+  "duel_quotes": {
+   "draw": "",
+   "summon": "",
+   "special_summon": "",
+   "fusion_summon": "",
+   "spell": "",
+   "effect": "",
+   "trap": "",
+   "direct_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "attack": {
+    "text": "",
+    "expression": 1
+   },
+   "monster_destroyed": "",
+   "damaged": "",
+   "defeated": "",
+   "end_turn": ""
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   2,
+   2
+  ]
  },
  {
-  "portrait": "Entourage B"
+  "portrait": "Entourage B",
+  "duel_portrait": 22,
+  "duel_quotes": {
+   "draw": [
+    "When I get #M1 on the field, you'll be wishing you never came to Duel Academy!",
+    "I draw my card!"
+   ],
+   "summon": "You're a joke!  I summon #M1 in Attack Position!",
+   "special_summon": "Allow me to Special Summon #M1!",
+   "fusion_summon": [
+    "You'll see why I'm an elite and you're nothing but a chump!",
+    "I Fusion Summon #M1!"
+   ],
+   "spell": [
+    "Don't be so scared, #P!",
+    "I activate #S from my hand!"
+   ],
+   "effect": [
+    "I activate the effect of #E!",
+    "This is why I'm in Obelisk Blue!"
+   ],
+   "trap": [
+    "Uh huh, like I'm going to let you get even the slightest opportunity!",
+    "I activate my face-down card!"
+   ],
+   "direct_attack": {
+    "text": "Such an amateur!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "You amateur!",
+    "expression": 1
+   },
+   "attack": {
+    "text": "When are you going to drop out of school?",
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": [
+     "My #M1!",
+     "Is #P really this tough!？"
+    ],
+    "expression": 2
+   },
+   "damaged": {
+    "text": [
+     "Ahh!",
+     "Chazz, help me!"
+    ],
+    "expression": 2
+   },
+   "defeated": {
+    "text": [
+     "Nooo!",
+     "Chazz!"
+    ],
+    "expression": 2
+   },
+   "end_turn": {
+    "text": [
+     "I end my turn!",
+     "Nobody can beat my Deck!"
+    ],
+    "expression": 1
+   }
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   2,
+   2
+  ]
  },
  {
-  "portrait": "Titan"
+  "portrait": "Titan",
+  "duel_portrait": 23,
+  "duel_quotes": {
+   "draw": [
+    "Let's do this, Inpachi!",
+    "I'll show you brawn over brain!"
+   ],
+   "summon": [
+    "I summon #M1 in Attack Position!",
+    "Growl! Scary, huh?"
+   ],
+   "special_summon": [
+    "Booyah!",
+    "I Special Summon #M1!"
+   ],
+   "fusion_summon": [
+    "Booyah!",
+    "I Fusion Summon #M1!"
+   ],
+   "spell": [
+    "Uh… how do I use this again?  Oh yeah!",
+    "I activate #S from my hand!"
+   ],
+   "effect": [
+    "I'll get the win, not you, #P!",
+    "I activate the effect of #E!"
+   ],
+   "trap": [
+    "Duh, even I know what to do.",
+    "I reveal my face-down card!"
+   ],
+   "direct_attack": {
+    "text": "This is gonna hurt!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "You ain't nuthin'!",
+    "expression": 1
+   },
+   "attack": {
+    "text": [
+     "Go, #M1!",
+     "#P is going down!"
+    ],
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": [
+     "My #M1!",
+     "Is #P really this tough!？"
+    ],
+    "expression": 2
+   },
+   "damaged": {
+    "text": [
+     "Ahh!",
+     "Chazz, help me!"
+    ],
+    "expression": 2
+   },
+   "defeated": {
+    "text": [
+     "Nooo!",
+     "Chazz!"
+    ],
+    "expression": 2
+   },
+   "end_turn": {
+    "text": [
+     "I end my turn!",
+     "Nobody can beat my Deck!"
+    ],
+    "expression": 1
+   }
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   2,
+   2
+  ]
  },
  {
   "en": "Shadow Duelist",
-  "jp": "タイタン"
+  "jp": "タイタン",
+  "duel_portrait": 24,
+  "duel_quotes": {
+   "draw": [
+    "It's my turn.",
+    "Prepare to taste the greatest horror in your miserable life!"
+   ],
+   "summon": [
+    "How does it feel to be embraced by the darkness?",
+    "I summon #M1 in Attack Position!"
+   ],
+   "special_summon": [
+    "Ha ha ha!  Struggle all you want - your fate is already sealed!",
+    "I summon #M1!"
+   ],
+   "fusion_summon": [
+    "Your time's run out!",
+    "I Fusion Summon #M1!"
+   ],
+   "spell": "By activating the Spell Card #S from my hand, you're one step closer to oblivion!",
+   "effect": "I activate the effect of #E to seal your doom!",
+   "trap": [
+    "Your strategies are worthless against my fiends!",
+    "I activate my face-down card #R!"
+   ],
+   "direct_attack": {
+    "text": "Enter the shadows!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "Feel my fury!",
+    "expression": 1
+   },
+   "attack": {
+    "text": [
+     "Go, #M1!",
+     "Make sure I never see that monster again!"
+    ],
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "You still think you can duel!？",
+    "expression": 2
+   },
+   "damaged": {
+    "text": [
+     "Gwaaaa!",
+     "But you're still not tough enough to defeat my fiends!"
+    ],
+    "expression": 2
+   },
+   "defeated": {
+    "text": "Shadow Games…real?",
+    "expression": 2
+   },
+   "end_turn": [
+    "I end my turn, but all I'm doing is delaying your destruction!",
+    "It's your turn - it may be your last!"
+   ]
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   2,
+   2
+  ]
  },
  {
-  "portrait": "Proctor"
+  "portrait": "Proctor",
+  "duel_portrait": 0,
+  "duel_quotes": {
+   "draw": "",
+   "summon": "",
+   "special_summon": "",
+   "fusion_summon": "",
+   "spell": "",
+   "effect": "",
+   "trap": "",
+   "direct_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "attack": {
+    "text": "",
+    "expression": 1
+   },
+   "monster_destroyed": "",
+   "damaged": "",
+   "defeated": "",
+   "end_turn": ""
+  },
+  "portrait_variants": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
  },
  {
-  "portrait": "Pharaoh"
+  "portrait": "Pharaoh",
+  "duel_portrait": 0,
+  "duel_quotes": {
+   "draw": "",
+   "summon": "",
+   "special_summon": "",
+   "fusion_summon": "",
+   "spell": "",
+   "effect": "",
+   "trap": "",
+   "direct_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "attack": {
+    "text": "",
+    "expression": 1
+   },
+   "monster_destroyed": "",
+   "damaged": "",
+   "defeated": "",
+   "end_turn": ""
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   0,
+   0
+  ]
  },
  {
-  "portrait": "Beauregard Silhouette"
+  "portrait": "Beauregard Silhouette",
+  "duel_portrait": 0,
+  "duel_quotes": {
+   "draw": "",
+   "summon": "",
+   "special_summon": "",
+   "fusion_summon": "",
+   "spell": "",
+   "effect": "",
+   "trap": "",
+   "direct_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "attack": {
+    "text": "",
+    "expression": 1
+   },
+   "monster_destroyed": "",
+   "damaged": "",
+   "defeated": "",
+   "end_turn": ""
+  },
+  "portrait_variants": [
+   0,
+   1,
+   2,
+   0,
+   0
+  ]
  },
- {},
- {},
+ {
+  "duel_portrait": 0,
+  "duel_quotes": {
+   "draw": "",
+   "summon": "",
+   "special_summon": "",
+   "fusion_summon": "",
+   "spell": "",
+   "effect": "",
+   "trap": "",
+   "direct_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "attack": {
+    "text": "",
+    "expression": 1
+   },
+   "monster_destroyed": "",
+   "damaged": "",
+   "defeated": "",
+   "end_turn": ""
+  }
+ },
+ {
+  "duel_portrait": 0,
+  "duel_quotes": {
+   "draw": "",
+   "summon": "",
+   "special_summon": "",
+   "fusion_summon": "",
+   "spell": "",
+   "effect": "",
+   "trap": "",
+   "direct_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "attack": {
+    "text": "",
+    "expression": 1
+   },
+   "monster_destroyed": "",
+   "damaged": "",
+   "defeated": "",
+   "end_turn": ""
+  }
+ },
  {
   "en": "Sheppard",
   "en_short": "Sheppard",
-  "jp": "鮫島校長"
+  "jp": "鮫島校長",
+  "duel_portrait": 25,
+  "duel_quotes": {
+   "draw": "#P, show me that you're a true duelist!",
+   "summon": [
+    "Let me show you one of Duel Academy's treasured cards.",
+    "",
+    " I summon #M1 in Attack Position!"
+   ],
+   "special_summon": [
+    "Excellent.",
+    "I will Special Summon #M1!"
+   ],
+   "fusion_summon": [
+    "Teaching is what I do best!",
+    "I Fusion Summon #M1!"
+   ],
+   "spell": [
+    "Ooh, I just drew a nice card.",
+    "I activate #S from my hand!"
+   ],
+   "effect": [
+    "I activate the effect of #E!",
+    "I won't let you win so easily, #P."
+   ],
+   "trap": [
+    "What!？",
+    "I don't think I'll let you do that!",
+    "I reveal my face-down card!"
+   ],
+   "direct_attack": {
+    "text": "Here's your lesson!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "Combos are the key!",
+    "expression": 1
+   },
+   "attack": {
+    "text": [
+     "Tsk tsk tsk.",
+     "You should pay more attention in class."
+    ],
+    "expression": 1
+   },
+   "monster_destroyed": "Ooh, your monsters are as tough as you, #P!",
+   "damaged": {
+    "text": [
+     "Now, #P!",
+     "That's disrespectful!"
+    ],
+    "expression": 2
+   },
+   "defeated": {
+    "text": "You make me proud!",
+    "expression": 2
+   },
+   "end_turn": [
+    "I end my turn!",
+    "But remember, #P, a duel isn't over until the last life point."
+   ]
+  }
  },
  {
   "en": "Dorothy",
   "en_short": "Dorothy",
-  "jp": "トメ"
+  "jp": "トメ",
+  "duel_portrait": 0,
+  "duel_quotes": {
+   "draw": "",
+   "summon": "",
+   "special_summon": "",
+   "fusion_summon": "",
+   "spell": "",
+   "effect": "",
+   "trap": "",
+   "direct_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "attack": {
+    "text": "",
+    "expression": 1
+   },
+   "monster_destroyed": "",
+   "damaged": "",
+   "defeated": "",
+   "end_turn": ""
+  }
  },
  {
   "en": "Sadie",
-  "jp": "セイコ"
+  "jp": "セイコ",
+  "duel_portrait": 0,
+  "duel_quotes": {
+   "draw": "",
+   "summon": "",
+   "special_summon": "",
+   "fusion_summon": "",
+   "spell": "",
+   "effect": "",
+   "trap": "",
+   "direct_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "attack": {
+    "text": "",
+    "expression": 1
+   },
+   "monster_destroyed": "",
+   "damaged": "",
+   "defeated": "",
+   "end_turn": ""
+  }
  },
- {},
+ {
+  "duel_portrait": 27,
+  "duel_quotes": {
+   "draw": "Meow.",
+   "summon": "Rowr!",
+   "special_summon": "Meow meow!",
+   "fusion_summon": "Rowr rowr!",
+   "spell": "Mew mew meow!",
+   "effect": "Meoooow!",
+   "trap": "Hack, meow!",
+   "direct_attack": {
+    "text": "Purrrr!",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "Meoooooow!",
+    "expression": 1
+   },
+   "attack": {
+    "text": "Mew.",
+    "expression": 1
+   },
+   "monster_destroyed": {
+    "text": "Meow…",
+    "expression": 2
+   },
+   "damaged": {
+    "text": "Meow?",
+    "expression": 2
+   },
+   "defeated": {
+    "text": "Hiss!",
+    "expression": 2
+   },
+   "end_turn": {
+    "text": "Meow meow meow!",
+    "expression": 1
+   }
+  }
+ },
  {
   "en": "Proctor",
-  "jp": "試験官"
+  "jp": "試験官",
+  "duel_portrait": 26,
+  "duel_quotes": {
+   "draw": "",
+   "summon": "",
+   "special_summon": "",
+   "fusion_summon": "",
+   "spell": "",
+   "effect": "",
+   "trap": "",
+   "direct_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "winning_attack": {
+    "text": "",
+    "expression": 1
+   },
+   "attack": {
+    "text": "",
+    "expression": 1
+   },
+   "monster_destroyed": "",
+   "damaged": "",
+   "defeated": "",
+   "end_turn": ""
+  }
  }
 ]

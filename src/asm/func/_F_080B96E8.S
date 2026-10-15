@@ -7,7 +7,7 @@
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     ldr	r2, =0x0200A2A0
-    ldr	r1, =0x09455E20
+    ldr	r1, =bg_deck_edit_maps
     lsl	r0, r6, #2
     add	r0, r0, r1
     ldr	r3, [r0, #0]
@@ -38,7 +38,7 @@
     mov	r0, r8
     movs	r1, #128
     bl	FastClearMemory
-    ldr	r3, =0x09457B68
+    ldr	r3, =scene_card_list_filters_types
     ldr	r1, =0x00000F8C
     add	r1, r8
     movs	r0, #240

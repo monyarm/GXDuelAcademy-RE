@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     movs	r3, #0
-    ldr	r0, =0x097F451C
+    ldr	r0, =starter_deck_table
     mov	r9, r0
     movs	r2, #12
     add	r2, r9

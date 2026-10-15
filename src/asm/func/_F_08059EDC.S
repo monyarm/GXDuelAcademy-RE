@@ -30,7 +30,7 @@
     ldr	r2, =0x00002824
     add	r0, r6, r2
     add	r3, r5, r0
-    ldr	r1, =0x097D9B90
+    ldr	r1, =ritual_table
     mov	r7, ip
     lsl	r0, r7, #2
     add	r0, r0, r1

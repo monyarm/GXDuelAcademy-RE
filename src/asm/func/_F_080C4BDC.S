@@ -1,0 +1,220 @@
+.file "_F_080C4BDC.S"
+.thumb
+    push	{r4, lr}
+    sub	sp, #8
+    ldr	r1, =0x02006190
+    movs	r0, #2
+    ldrb	r2, [r1, #8]
+    orr	r0, r2
+    strb	r0, [r1, #8]
+    add	r1, #44
+    movs	r0, #1
+    ldrb	r2, [r1, #0]
+    orr	r0, r2
+    strb	r0, [r1, #0]
+    movs	r0, #11
+    movs	r1, #13
+    movs	r2, #1
+    movs	r3, #2
+    bl	F_080DEF70
+    ldr	r0, =0x0200A1D0
+    ldrh	r0, [r0, #0]
+    lsl	r0, r0, #22
+    lsr	r0, r0, #24
+    cmp	r0, #7
+    bls	.L_skip
+    b	.L_skip_3
+.L_skip:
+    lsl	r0, r0, #2
+    ldr	r1, =.L_jumptable
+    add	r0, r0, r1
+    ldr	r0, [r0, #0]
+    mov	pc, r0
+    .ltorg
+.L_jumptable:
+    .word .L_case
+    .word .L_case_2
+    .word .L_case_3
+    .word .L_case_4
+    .word .L_case_5
+    .word .L_case_6
+    .word .L_case_7
+    .word .L_case_8
+.L_case:
+    ldr	r4, =0x0946C950
+    movs	r0, #8
+    str	r0, [sp, #0]
+    movs	r0, #7
+    str	r0, [sp, #4]
+    movs	r0, #0
+    movs	r1, #44
+    movs	r2, #2
+    add	r3, r4, #0
+    bl	F_080C4898
+    ldr	r1, =0x02006190
+    movs	r0, #2
+    ldrb	r2, [r1, #8]
+    orr	r0, r2
+    strb	r0, [r1, #8]
+    add	r4, #74
+    b	.L_skip_2
+    .ltorg
+.L_case_2:
+    ldr	r4, =0x0946C958
+    movs	r0, #8
+    str	r0, [sp, #0]
+    movs	r0, #7
+    str	r0, [sp, #4]
+    movs	r0, #0
+    movs	r1, #44
+    movs	r2, #2
+    add	r3, r4, #0
+    bl	F_080C4898
+    ldr	r1, =0x02006190
+    movs	r0, #2
+    ldrb	r2, [r1, #8]
+    orr	r0, r2
+    strb	r0, [r1, #8]
+    add	r4, #90
+    b	.L_skip_2
+    .ltorg
+.L_case_3:
+    ldr	r4, =0x0946C964
+    movs	r0, #8
+    str	r0, [sp, #0]
+    movs	r0, #7
+    str	r0, [sp, #4]
+    movs	r0, #0
+    movs	r1, #44
+    movs	r2, #2
+    add	r3, r4, #0
+    bl	F_080C4898
+    ldr	r1, =0x02006190
+    movs	r0, #2
+    ldrb	r2, [r1, #8]
+    orr	r0, r2
+    strb	r0, [r1, #8]
+    add	r4, #112
+    b	.L_skip_2
+    .ltorg
+.L_case_4:
+    ldr	r4, =0x0946C96E
+    movs	r0, #8
+    str	r0, [sp, #0]
+    movs	r0, #7
+    str	r0, [sp, #4]
+    movs	r0, #0
+    movs	r1, #44
+    movs	r2, #2
+    add	r3, r4, #0
+    bl	F_080C4898
+    ldr	r1, =0x02006190
+    movs	r0, #2
+    ldrb	r2, [r1, #8]
+    orr	r0, r2
+    strb	r0, [r1, #8]
+    add	r4, #120
+    b	.L_skip_2
+    .ltorg
+.L_case_5:
+    ldr	r4, =0x0946C978
+    movs	r0, #8
+    str	r0, [sp, #0]
+    movs	r0, #7
+    str	r0, [sp, #4]
+    movs	r0, #0
+    movs	r1, #44
+    movs	r2, #2
+    add	r3, r4, #0
+    bl	F_080C4898
+    ldr	r1, =0x02006190
+    movs	r0, #2
+    ldrb	r2, [r1, #8]
+    orr	r0, r2
+    strb	r0, [r1, #8]
+    add	r4, #126
+    b	.L_skip_2
+    .ltorg
+.L_case_6:
+    ldr	r4, =0x0946C97E
+    movs	r0, #8
+    str	r0, [sp, #0]
+    movs	r0, #7
+    str	r0, [sp, #4]
+    movs	r0, #0
+    movs	r1, #44
+    movs	r2, #2
+    add	r3, r4, #0
+    bl	F_080C4898
+    ldr	r1, =0x02006190
+    movs	r0, #2
+    ldrb	r2, [r1, #8]
+    orr	r0, r2
+    strb	r0, [r1, #8]
+    add	r4, #136
+    b	.L_skip_2
+    .ltorg
+.L_case_7:
+    ldr	r4, =0x0946C988
+    movs	r0, #8
+    str	r0, [sp, #0]
+    movs	r0, #7
+    str	r0, [sp, #4]
+    movs	r0, #0
+    movs	r1, #44
+    movs	r2, #2
+    add	r3, r4, #0
+    bl	F_080C4898
+    ldr	r1, =0x02006190
+    movs	r0, #2
+    ldrb	r2, [r1, #8]
+    orr	r0, r2
+    strb	r0, [r1, #8]
+    add	r4, #158
+.L_skip_2:
+    movs	r0, #4
+    movs	r1, #20
+    movs	r2, #8
+    add	r3, r4, #0
+    bl	F_080E03B8
+    b	.L_skip_3
+    .ltorg
+.L_case_8:
+    ldr	r4, =0x0946C990
+    movs	r0, #8
+    str	r0, [sp, #0]
+    movs	r0, #7
+    str	r0, [sp, #4]
+    movs	r0, #0
+    movs	r1, #44
+    movs	r2, #2
+    add	r3, r4, #0
+    bl	F_080C4898
+    ldr	r1, =0x02006190
+    movs	r0, #2
+    ldrb	r2, [r1, #8]
+    orr	r0, r2
+    strb	r0, [r1, #8]
+    add	r4, #202
+    movs	r0, #4
+    movs	r1, #20
+    movs	r2, #8
+    add	r3, r4, #0
+    bl	F_080E03B8
+.L_skip_3:
+    ldr	r0, =0x0600A940
+    movs	r1, #0
+    bl	F_080E0A84
+    ldr	r1, =0x02006190
+    add	r1, #44
+    movs	r0, #2
+    neg	r0, r0
+    ldrb	r2, [r1, #0]
+    and	r0, r2
+    strb	r0, [r1, #0]
+    bl	F_080C4BA4
+    add	sp, #8
+    pop	{r4}
+    pop	{r0}
+    bx	r0
+    .ltorg

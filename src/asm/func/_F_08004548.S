@@ -3,7 +3,7 @@
     push	{r4, lr}
     add	r4, r0, #0
     lsl	r1, r1, #16
-    ldr	r0, =0x090BDCDC
+    ldr	r0, =blue_box_set + 4
     lsr	r1, r1, #14
     add	r1, r1, r0
     ldr	r1, [r1, #0]

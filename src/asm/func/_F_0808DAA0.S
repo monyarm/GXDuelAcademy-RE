@@ -51,7 +51,7 @@
     .word .L_case_6
 .L_case:
     ldr	r0, =0x05000340
-    ldr	r1, =0x09127110
+    ldr	r1, =result_banner_palettes
     mov	r2, r9
     lsl	r4, r2, #2
 .L_skip_6:
@@ -60,7 +60,7 @@
     movs	r2, #192
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06014000
-    ldr	r1, =0x09127298
+    ldr	r1, =result_banner_images
     add	r4, r4, r1
     ldr	r2, [r4, #0]
     lsl	r1, r5, #2

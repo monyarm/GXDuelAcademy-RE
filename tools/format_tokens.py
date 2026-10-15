@@ -53,6 +53,26 @@ def main() -> int:
         w.raw(f'    .incbin "{tokens.ART_DIR}/{s}.gbapal"').raw(f'    .incbin "{tokens.ART_DIR}/{s}.8bpp"')
     asmout.write_file(paths.generated('tokens.S'), w.text())
 
+    # unused JP data before the EN names
+    j = asmout.Writer().raw(asmout.header('format_tokens.py')).label('token_names_jp')
+    jp_offsets, pos = [], 0
+    for k in toks:
+        offs = []
+        for text in (k['name_jp'], k.get('reading_jp', k['name_jp'])):
+            raw = textcodec.encode_jp(text) + b'\0'
+            raw += bytes(len(raw) % 2)
+            offs.append(pos)
+            pos += len(raw)
+            j.bytes(raw)
+        jp_offsets.append(offs)
+    j.label('token_records_jp')
+    for i, k in enumerate(toks):
+        j.hwords([k['ordinal'], *jp_offsets[i], i + 1])
+        j.bytes([t.attr_code(k['attribute']), t.code_by_name(k['type'])])
+        j.hwords([k['level'], k['atk'], k['def']])
+    j.hwords([len(toks)])                        # token count
+    asmout.write_file(paths.generated('tokens_jp.S'), j.text())
+
     th = asmout.Writer().raw(head).label('token_thumbs')
     thumbs = ['_dummy'] + stems
     for s in thumbs:

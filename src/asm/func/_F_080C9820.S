@@ -4,14 +4,14 @@
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     ldr	r0, =0x05000300
-    ldr	r1, =0x0951D594
+    ldr	r1, =puzzle_plate_palettes
     lsl	r4, r7, #2
     add	r1, r4, r1
     ldr	r1, [r1, #0]
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r5, =0x06010020
-    ldr	r0, =0x0951A100
+    ldr	r0, =puzzle_plate_tiles
     add	r4, r4, r0
     ldr	r4, [r4, #0]
     movs	r6, #0

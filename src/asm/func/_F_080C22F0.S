@@ -49,7 +49,7 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x060163E0
-    ldr	r1, =0x09504378
+    ldr	r1, =ui_pda_progress_bar
     movs	r2, #8
     movs	r3, #1
     bl	F_080E3D74

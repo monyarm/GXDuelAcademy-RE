@@ -58,7 +58,7 @@
     add	r0, r5, #0
     strh	r0, [r1, #0]
     ldr	r0, =0x05000040
-    ldr	r5, =0x0944D1CC
+    ldr	r5, =ui_system_debug_font_pal
     add	r1, r5, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -66,7 +66,7 @@
     strh	r4, [r6, #0]
     movs	r0, #160
     lsl	r0, r0, #19
-    ldr	r4, =0x09510EF4
+    ldr	r4, =bg_gray_panels_pal_0
     add	r1, r4, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -82,12 +82,12 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06004040
-    ldr	r1, =0x0950F9F4
+    ldr	r1, =bg_gray_panels
     movs	r2, #168
     lsl	r2, r2, #5
     bl	LoadDataInWordChuncks
     ldr	r6, =0x06001800
-    ldr	r7, =0x09511424
+    ldr	r7, =bg_gray_panels_map_0
     mov	r8, r5
     ldr	r1, =0x000003FF
     movs	r5, #19

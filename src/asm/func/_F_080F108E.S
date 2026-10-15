@@ -17,7 +17,7 @@
     lsl	r1, r0, #3
     add	r1, r1, r0
     lsl	r1, r1, #2
-    ldr	r4, =0x080F2710
+    ldr	r4, =sfx_direct_table
     add	r0, r1, r4
     ldr	r1, [r0, #32]
     movs	r3, #255

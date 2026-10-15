@@ -4,7 +4,7 @@
     add	r2, r0, #0
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    ldr	r0, =0x097EEB54
+    ldr	r0, =related_cards_other
     movs	r1, #121
     bl	F_080B5B64
     pop	{r1}

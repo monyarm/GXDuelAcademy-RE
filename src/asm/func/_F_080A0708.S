@@ -11,8 +11,8 @@
     mov	sl, r0
     movs	r1, #0
     str	r1, [sp, #0]
-    ldr	r3, =0x0942C88C
-    ldr	r1, =0x0942C760
+    ldr	r3, =duel_id_pairs
+    ldr	r1, =duel_id_pair_index
     lsl	r0, r0, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]

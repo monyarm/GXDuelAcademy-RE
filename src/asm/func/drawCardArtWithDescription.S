@@ -144,7 +144,7 @@ DrawCardArtWithDescription:
     movs	r1, #0
     bl	BlitTilesToVram
     ldr	r0, =0x050002E0
-    ldr	r1, =0x0944D1CC
+    ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     add	r0, r4, #1

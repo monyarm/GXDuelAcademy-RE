@@ -10,7 +10,7 @@
     movs	r1, #3
     bl	FastModulo
     lsl	r0, r0, #16
-    ldr	r1, =0x0953504C
+    ldr	r1, =ui_deck_slot_blink_pal_0
     lsr	r0, r0, #11
     add	r1, r0, r1
     movs	r4, #160

@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import cutins, paths, rom, sprites  # noqa: E402
+from gxda import cutins, paths, pngio, rom, sprites  # noqa: E402
 
 DIR = os.path.join(paths.PNG_DIR, 'cutins')
 BINTOPNG = os.path.join(paths.ROOT, 'tools', 'bintopng')
@@ -32,6 +32,7 @@ def main() -> int:
             subprocess.run([BINTOPNG, base + '.bin', str(128 * cutins.BLOCKS), '8'], cwd=paths.ROOT, check=True)
             os.unlink(base + '.bin')
             os.unlink(base + '.gbapal')
+            pngio.set_transparent(base + '.png', [0])   # OBJ color 0
             n += 1
         for k, off in enumerate(c['layouts']):
             lb = f'{base}_{k}'

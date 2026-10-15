@@ -103,7 +103,7 @@ RenderDuelFieldBackground:
     add	r0, r4, r1
     movs	r1, #128
     bl	FastClearMemory
-    ldr	r2, =0x09457B68
+    ldr	r2, =scene_card_list_filters_types
     ldr	r1, =0x0200A270
     movs	r0, #128
     lsl	r0, r0, #5

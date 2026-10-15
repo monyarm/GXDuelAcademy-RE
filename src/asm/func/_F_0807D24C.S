@@ -19,7 +19,7 @@
     movs	r1, #23
 .L_skip:
     mov	r8, r1
-    ldr	r2, =0x097D6740
+    ldr	r2, =field_positions_3
     add	r1, r7, r3
     lsl	r0, r4, #4
     sub	r0, r0, r4

@@ -30,6 +30,14 @@ def write_indexed(path: str, w: int, h: int, px: bytes, palette: list, transpare
                 + _chunk(b'IDAT', zlib.compress(raw, 9)) + _chunk(b'IEND', b''))
 
 
+def write_rgb(path: str, w: int, h: int, px: list) -> None:
+    """8-bit truecolor PNG; px = [(r, g, b)] row-major."""
+    raw = b''.join(b'\0' + b''.join(bytes(c) for c in px[y * w:(y + 1) * w]) for y in range(h))
+    with open(path, 'wb') as f:
+        f.write(b'\x89PNG\r\n\x1a\n' + _chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0))
+                + _chunk(b'IDAT', zlib.compress(raw, 9)) + _chunk(b'IEND', b''))
+
+
 class Image:
     """Decoded PNG: .w, .h, .ctype, .depth, .palette [(r,g,b)], value(x, y)."""
 

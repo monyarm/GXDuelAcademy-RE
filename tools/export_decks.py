@@ -340,28 +340,6 @@ def main():
         with open(os.path.join(story_dir, f'{name}.ydk'), 'w') as f:
             f.write('\n'.join(lines) + '\n')
 
-    # ---- special-card bank (0x17DFF44, 12 records) --------------------
-    bank = []
-    for k in range(12):
-        o = 0x17DFF44 + k * 8
-        h0, v, y, z = struct.unpack_from('<4H', rom, o)
-        assert z == 0
-        bank.append((h0, v, y))
-    lines = ['// Special-card lookup bank at rom 0x17DFF44: 12 records',
-             '// {card, param_a, param_b}.  Consumer scans all 12 entries',
-             '// keyed by card ordinal and reads the two byte params.']
-    import re as _re
-    def _slug(t):
-        return _re.sub(r'[^a-z0-9]+', '_', t.lower()).strip('_')
-    body = {}
-    for h0, v, y in bank:
-        key = ord_to_name.get(h0, f'ORD:{h0}')
-        body[f'{ref(h0)}'] = {'//': key, 'param_a': v, 'param_b': y}
-    with open(os.path.join(OUT_DIR, '..', 'ai_groups',
-                           'special_bank.jsonc'), 'w') as f_:
-        f_.write('\n'.join(lines) + '\n' +
-                 json.dumps(body, indent=1, ensure_ascii=False) + '\n')
-
     # ---- event-id table (0x17E4288, 272 pairs) ------------------------
     ids = []
     for k in range(0x880 // 8):

@@ -6,8 +6,7 @@ _start:
 .include "const.inc"
 L_080000000:
     .include "boot/header.S"
-L_0800000C0:
-    .incbin "original.gba", 0x0000C0, 0x170   @ ARM code, not yet decoded
+    .include "func/crt0.S"
 F_08000230:
     .include "func/_F_08000230.S"
 F_080002DC:
@@ -254,7 +253,7 @@ F_08007A08:
 F_08007F58:
     .include "func/_F_08007F58.S"
 F_08008178:
-    .incbin "original.gba", 0x008178, 0xF4   @ pool outside function at 0x8248, not yet decoded
+    .include "func/_F_08008178.S"
 F_0800826C:
     .include "func/_F_0800826C.S"
 F_080083A4:
@@ -474,15 +473,7 @@ F_0800BF38:
 F_0800BF64:
     .include "func/_F_0800BF64.S"
 F_0800C090:
-    .incbin "original.gba", 0x00C090, 0xE9C   @ pool outside function at 0xcf00, not yet decoded
-F_0800CF2C:
-    .incbin "original.gba", 0x00CF2C, 0x834   @ pool outside function at 0xd730, not yet decoded
-F_0800D760:
-    .include "func/_F_0800D760.S"
-F_0800D762:
-    .include "func/_F_0800D762.S"
-F_0800D766:
-    .include "func/_F_0800D766.S"
+    .include "func/_F_0800C090.S"
 F_0800DB10:
     .include "func/_F_0800DB10.S"
 F_0800DB20:
@@ -673,132 +664,6 @@ F_0801240C:
     .include "func/_F_0801240C.S"
 F_08012460:
     .include "func/_F_08012460.S"
-F_080135B4:
-    .include "func/_F_080135B4.S"
-F_080136C2:
-    .include "func/_F_080136C2.S"
-F_08013758:
-    .include "func/_F_08013758.S"
-F_080137A8:
-    .include "func/_F_080137A8.S"
-F_08013804:
-    .include "func/_F_08013804.S"
-F_08013830:
-    .include "func/_F_08013830.S"
-F_0801387A:
-    .include "func/_F_0801387A.S"
-F_0801389C:
-    .include "func/_F_0801389C.S"
-F_080138C8:
-    .include "func/_F_080138C8.S"
-F_080138FE:
-    .include "func/_F_080138FE.S"
-F_0801390A:
-    .include "func/_F_0801390A.S"
-F_08013920:
-    .include "func/_F_08013920.S"
-F_0801393E:
-    .include "func/_F_0801393E.S"
-F_08013958:
-    .include "func/_F_08013958.S"
-F_0801396E:
-    .include "func/_F_0801396E.S"
-F_08013990:
-    .include "func/_F_08013990.S"
-F_080139A8:
-    .include "func/_F_080139A8.S"
-F_08013A1C:
-    .include "func/_F_08013A1C.S"
-F_08013A4C:
-    .include "func/_F_08013A4C.S"
-F_08013A80:
-    .include "func/_F_08013A80.S"
-F_08013A9C:
-    .include "func/_F_08013A9C.S"
-F_08013AAE:
-    .include "func/_F_08013AAE.S"
-F_08013ACA:
-    .include "func/_F_08013ACA.S"
-F_08013ADC:
-    .include "func/_F_08013ADC.S"
-F_08013AF6:
-    .include "func/_F_08013AF6.S"
-F_08013B02:
-    .include "func/_F_08013B02.S"
-F_080148EC:
-    .include "func/_F_080148EC.S"
-F_08014950:
-    .include "func/_F_08014950.S"
-F_080149A4:
-    .include "func/_F_080149A4.S"
-F_080149D0:
-    .include "func/_F_080149D0.S"
-F_080149FA:
-    .include "func/_F_080149FA.S"
-F_08014A28:
-    .include "func/_F_08014A28.S"
-F_08014A4A:
-    .include "func/_F_08014A4A.S"
-F_08014A90:
-    .include "func/_F_08014A90.S"
-F_08014AD4:
-    .include "func/_F_08014AD4.S"
-F_08014B68:
-    .include "func/_F_08014B68.S"
-F_08014C10:
-    .include "func/_F_08014C10.S"
-F_08014C4C:
-    .include "func/_F_08014C4C.S"
-F_08014CF4:
-    .include "func/_F_08014CF4.S"
-F_08014D2C:
-    .include "func/_F_08014D2C.S"
-F_08014D64:
-    .include "func/_F_08014D64.S"
-F_08014DA4:
-    .include "func/_F_08014DA4.S"
-F_08014DC2:
-    .include "func/_F_08014DC2.S"
-F_08014DFC:
-    .include "func/_F_08014DFC.S"
-F_08014E6C:
-    .include "func/_F_08014E6C.S"
-F_08014E94:
-    .include "func/_F_08014E94.S"
-F_08014F18:
-    .include "func/_F_08014F18.S"
-F_08014FB8:
-    .include "func/_F_08014FB8.S"
-F_08015018:
-    .include "func/_F_08015018.S"
-F_0801503C:
-    .include "func/_F_0801503C.S"
-F_08015078:
-    .include "func/_F_08015078.S"
-F_080150BC:
-    .include "func/_F_080150BC.S"
-F_08015140:
-    .include "func/_F_08015140.S"
-F_08015178:
-    .include "func/_F_08015178.S"
-F_0801517A:
-    .incbin "original.gba", 0x01517A, 0x8   @ ARM code, not yet decoded
-F_08015182:
-    .include "func/_F_08015182.S"
-F_080151C4:
-    .include "func/_F_080151C4.S"
-F_08015200:
-    .incbin "original.gba", 0x015200, 0xA8   @ pool outside function at 0x15288, not yet decoded
-F_080152A8:
-    .include "func/_F_080152A8.S"
-F_080152AA:
-    .include "func/_F_080152AA.S"
-F_080152AC:
-    .include "func/_F_080152AC.S"
-F_080152AE:
-    .include "func/_F_080152AE.S"
-F_080152B0:
-    .include "func/_F_080152B0.S"
 F_080159B8:
     .include "func/_F_080159B8.S"
 F_080159E0:
@@ -1172,18 +1037,6 @@ F_08023A48:
     .include "func/_F_08023A48.S"
 F_08023D6C:
     .include "func/_F_08023D6C.S"
-F_08024628:
-    .include "func/_F_08024628.S"
-F_080246B0:
-    .include "func/_F_080246B0.S"
-F_08024F14:
-    .include "func/_F_08024F14.S"
-F_08024F4C:
-    .incbin "original.gba", 0x024F4C, 0xD4   @ pool outside function at 0x25010, not yet decoded
-F_08025020:
-    .include "func/_F_08025020.S"
-F_08025022:
-    .include "func/_F_08025022.S"
 F_0802503C:
     .include "func/_F_0802503C.S"
 F_080253E4:
@@ -1284,94 +1137,6 @@ F_0802794C:
     .include "func/_F_0802794C.S"
 F_08027D3C:
     .include "func/_F_08027D3C.S"
-F_080286D0:
-    .include "func/_F_080286D0.S"
-F_080286E8:
-    .include "func/_F_080286E8.S"
-F_08028868:
-    .include "func/_F_08028868.S"
-F_080288C0:
-    .include "func/_F_080288C0.S"
-F_08028994:
-    .include "func/_F_08028994.S"
-F_080289C0:
-    .include "func/_F_080289C0.S"
-F_08028A00:
-    .include "func/_F_08028A00.S"
-F_08028A6C:
-    .include "func/_F_08028A6C.S"
-F_08028ACC:
-    .include "func/_F_08028ACC.S"
-F_08028B38:
-    .include "func/_F_08028B38.S"
-F_08028B80:
-    .include "func/_F_08028B80.S"
-F_08028BD4:
-    .include "func/_F_08028BD4.S"
-F_08028CA8:
-    .include "func/_F_08028CA8.S"
-F_08028CE4:
-    .include "func/_F_08028CE4.S"
-F_08028D08:
-    .include "func/_F_08028D08.S"
-F_08028D30:
-    .include "func/_F_08028D30.S"
-F_08028D4C:
-    .include "func/_F_08028D4C.S"
-F_08028D52:
-    .include "func/_F_08028D52.S"
-F_08028D5A:
-    .include "func/_F_08028D5A.S"
-F_08028D60:
-    .incbin "original.gba", 0x028D60, 0x8   @ ARM code, not yet decoded
-F_08028D68:
-    .include "func/_F_08028D68.S"
-F_08028D84:
-    .include "func/_F_08028D84.S"
-F_08028D9A:
-    .include "func/_F_08028D9A.S"
-F_08028E40:
-    .include "func/_F_08028E40.S"
-F_08028F3C:
-    .include "func/_F_08028F3C.S"
-F_08029028:
-    .include "func/_F_08029028.S"
-F_08029110:
-    .include "func/_F_08029110.S"
-F_080291FC:
-    .include "func/_F_080291FC.S"
-F_080292F4:
-    .include "func/_F_080292F4.S"
-F_08029314:
-    .include "func/_F_08029314.S"
-F_0802933C:
-    .include "func/_F_0802933C.S"
-F_08029364:
-    .include "func/_F_08029364.S"
-F_08029378:
-    .include "func/_F_08029378.S"
-F_0802937E:
-    .include "func/_F_0802937E.S"
-F_08029388:
-    .include "func/_F_08029388.S"
-F_0802938C:
-    .include "func/_F_0802938C.S"
-F_08029392:
-    .incbin "original.gba", 0x029392, 0x8   @ pool outside function at 0x29392, not yet decoded
-F_0802939A:
-    .include "func/_F_0802939A.S"
-F_080293A0:
-    .include "func/_F_080293A0.S"
-F_080293A8:
-    .include "func/_F_080293A8.S"
-F_080293B4:
-    .incbin "original.gba", 0x0293B4, 0x10   @ pool outside function at 0x293b4, not yet decoded
-F_080293C4:
-    .include "func/_F_080293C4.S"
-F_080293C6:
-    .include "func/_F_080293C6.S"
-F_080293C8:
-    .include "func/_F_080293C8.S"
 F_080293DC:
     .include "func/_F_080293DC.S"
 F_08029430:
@@ -2688,7 +2453,7 @@ F_080546C4:
 F_08054B10:
     .include "func/_F_08054B10.S"
 F_08054C00:
-    .incbin "original.gba", 0x054C00, 0x238   @ pool outside function at 0x54c34, not yet decoded
+    .include "func/_F_08054C00.S"
 F_08054E38:
     .include "func/_F_08054E38.S"
 F_08054EBC:
@@ -3121,12 +2886,6 @@ F_08064B20:
     .include "func/stateMachineBattlePhase.S"
 F_080652C0:
     .include "func/_F_080652C0.S"
-F_08065BDC:
-    .incbin "original.gba", 0x065BDC, 0x6   @ pool outside function at 0x65bdc, not yet decoded
-F_08065BE2:
-    .include "func/_F_08065BE2.S"
-F_08065BE4:
-    .include "func/_F_08065BE4.S"
 F_08065BF8:
     .include "func/_F_08065BF8.S"
 F_08065F20:
@@ -3153,12 +2912,6 @@ F_080674CA:
     .include "func/_F_080674CA.S"
 F_080674DC:
     .include "func/_F_080674DC.S"
-F_08067DAC:
-    .incbin "original.gba", 0x067DAC, 0x6C   @ pool outside function at 0x67db4, not yet decoded
-F_08067E18:
-    .include "func/_F_08067E18.S"
-F_08067E1A:
-    .include "func/_F_08067E1A.S"
 F_08067E60:
     .include "func/_F_08067E60.S"
 F_08068C8C:
@@ -3239,15 +2992,7 @@ F_0806CB30:
 F_0806CB58:
     .include "func/_F_0806CB58.S"
 F_0806CE2C:
-    .incbin "original.gba", 0x06CE2C, 0xD40   @ pool outside function at 0x6daa0, not yet decoded
-F_0806DB6C:
-    .incbin "original.gba", 0x06DB6C, 0x132   @ pool outside function at 0x6dc08, not yet decoded
-F_0806DC9E:
-    .include "func/_F_0806DC9E.S"
-F_0806DCA2:
-    .include "func/_F_0806DCA2.S"
-F_0806DCA4:
-    .include "func/_F_0806DCA4.S"
+    .include "func/_F_0806CE2C.S"
 F_0806DCC0:
     .include "func/_F_0806DCC0.S"
 F_0806DF2C:
@@ -3454,12 +3199,6 @@ F_08077414:
     .include "func/_F_08077414.S"
 F_08077544:
     .include "func/_F_08077544.S"
-F_08077F44:
-    .incbin "original.gba", 0x077F44, 0x4   @ pool outside function at 0x77f44, not yet decoded
-F_08077F48:
-    .include "func/_F_08077F48.S"
-F_08077F52:
-    .include "func/_F_08077F52.S"
 F_08077F68:
     .include "func/_F_08077F68.S"
 F_08077FA8:
@@ -4266,9 +4005,7 @@ F_0809CC60:
 F_0809CCD4:
     .include "func/_F_0809CCD4.S"
 F_0809CD50:
-    .incbin "original.gba", 0x09CD50, 0xE4   @ pool outside function at 0x9cd7c, not yet decoded
-    .include "location_zane_ref.S"
-    .incbin "original.gba", 0x09CE38, 0x2C
+    .include "func/_F_0809CD50.S"
 F_0809CE64:
     .include "func/_F_0809CE64.S"
 F_0809D590:
@@ -5006,7 +4743,7 @@ F_080B440C:
 F_080B4678:
     .include "func/_F_080B4678.S"
 F_080B47AC:
-    .incbin "original.gba", 0x0B47AC, 0xF4   @ pool outside function at 0xb47dc, not yet decoded
+    .include "func/_F_080B47AC.S"
 F_080B48A0:
     .include "func/_F_080B48A0.S"
 F_080B4934:
@@ -5581,7 +5318,7 @@ F_080C4898:
 F_080C4BA4:
     .include "func/_F_080C4BA4.S"
 F_080C4BDC:
-    .incbin "original.gba", 0x0C4BDC, 0x204   @ pool outside function at 0xc4c28, not yet decoded
+    .include "func/_F_080C4BDC.S"
 F_080C4DE0:
     .include "func/_F_080C4DE0.S"
 F_080C4E78:
@@ -7213,11 +6950,7 @@ F_080ED5F4:
 F_080ED61C:
     .include "func/_F_080ED61C.S"
 F_080ED890:
-    .incbin "original.gba", 0x0ED890, 0x99E   @ pool outside function at 0xee210, not yet decoded
-F_080EE22E:
-    .include "func/_F_080EE22E.S"
-F_080EE230:
-    .include "func/_F_080EE230.S"
+    .include "func/_F_080ED890.S"
 F_080EE254:
     .include "func/_F_080EE254.S"
 F_080EE534:
@@ -7435,14 +7168,17 @@ F_080F2574:
     .include "func/fastModulo.S"
 F_080F26AC:
     .include "func/_F_080F26AC.S"
-    .incbin "original.gba", 0x0F2710, (0xF2D50 - 0xF2710)
+    .include "sfx_direct.S"   @ 0xF2710; generated by tools/format_sfx_direct.py from src/data/sfx_direct.json
     .include "sound_direct.S"      @ auto-generated by tools/format_sound.py from src/audio/direct WAVs
     .include "music.S"   @ songs (0x191970); generated by tools/format_music.py from the song MIDI files
     .incbin "original.gba", 0x1EE228, 0x1EE230 - 0x1EE228   @ padding
     .include "sound_archive.S"     @ auto-generated by tools/format_sound.py (labeled raw blocks; see gxda/sound.py)
     .include "sound_tables.S"   @ 0x5E66C0; generated by tools/format_sound_tables.py
-    .incbin "original.gba", 0x5EF650, 0x5F8D20 - 0x5EF650
-    .include "boot_screens.S"   @ 0x5F8D20; generated by tools/boot_screens.py from src/png/boot
+skip_arrows_ptrs:
+    .word ui_system_skip_arrows, ui_system_skip_arrows_pal
+    .include "ui/system/skip_arrows_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/system/skip_arrows_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "boot_screens.S"   @ 0x5EF6F8; generated by tools/boot_screens.py from src/png/boot
     .include "dialog_sprites.S"   @ generated by tools/format_dialog_sprites.py
 card_total_number:
     .incbin "original.gba", 0x7A8620, 0x4
@@ -7462,24 +7198,31 @@ card_thumb_palettes:
     .include "card_thumb_palettes.S"  @ auto-generated by tools/format_cards.py; bins from src/png/card_thumbs PNGs
 card_thumb_bitmaps:
     .include "card_thumb_bitmaps.S"
-    .incbin "original.gba", 0x10A01C4, (0xF5B180 + 0x145310 - 0x10A01C4)
-
+    .include "tokens_jp.S"   @ unused JP token names/records; generated by tools/format_tokens.py
     .include "tokens.S"         @ 0x10A0490; generated by tools/format_tokens.py from src/data/tokens.json
     .include "token_thumbs.S"   @ 0x10B51C8; generated by tools/format_tokens.py
-    .include "ui/ritual_card_frame.S"   @ 0x10B8D48
-    .include "ui/trap_card_frame.S"   @ 0x10BA260
+    .include "ui/card_info/ritual_card_frame.S"   @ 0x10B8D48
+    .include "ui/card_info/trap_card_frame.S"   @ 0x10BA260
     .incbin "original.gba", 0x10BB778, 0xE0
-    .include "ui/card_frame_small_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/card_frame_small_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "icon_sets.S"         @ generated by tools/format_icon_sets.py from src/data/icon_sets.jsonc
+    .include "ui/card_info/frame_small_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/card_info/frame_small_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "icon_set_attribute_small.S"   @ generated by tools/format_icon_sets.py from src/data/icon_sets.jsonc
+    .include "icon_set_attribute_large.S"   @ generated by tools/format_icon_sets.py from src/data/icon_sets.jsonc
 
 .include "types_icons.S"       @ generated by tools/format_types.py from the type CSVs
-L_080BD7B8:
-    .incbin "original.gba", 0x10BD7B8, 0x300
-    .incbin "original.gba", 0x10BDAB8, 0x10BDE20 - 0x10BDAB8
+    .include "icon_set_spell_trap.S"   @ 0x10BD7B8; generated by tools/format_icon_sets.py from src/data/icon_sets.jsonc
+    .include "ui/duel/subtype_marks_palettes_1.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/subtype_marks_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/subtype_marks_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "stat_font.S"   @ 0x10BDC58; generated by tools/font_1bpp.py from src/png/font/stat8.png
+blue_box_set:   @ {tiles, palette}
+    .word ui_duel_blue_box, ui_duel_blue_box_pal
+    .include "ui/duel/blue_box_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/blue_box_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "duel_fields.S"   @ 0x10BDE20; generated by tools/duel_fields.py from src/png/duel_fields
-    .incbin "original.gba", 0x1104C7C, 0x1105B88 - 0x1104C7C
-    .include "ui/number_glyphs_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "duel_field_maps.S"   @ 0x1104C7C; generated by tools/duel_fields.py
+    .incbin "original.gba", 0x1105A98, 0xF0
+    .include "ui/duel/number_glyphs_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .incbin "original.gba", 0x1106348, 0x1106818 - 0x1106348
 room_frame_tiles_table:
     .word ui_room_frames_default
@@ -7533,16 +7276,31 @@ room_frame_palette_table:
     .include "ui/room_frames/harbor_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/room_frames/outdoors_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .incbin "original.gba", 0x1112A18, 0x1112EC8 - 0x1112A18
-    .include "ui/number_glyphs_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x1112FA8, 0x2DE0
-    .include "ui/dice_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/dice_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x11173A8, 0x60
-    .include "ui/dice_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/coin_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/coin_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/coin_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x1119DAC, 0x220
+    .include "ui/duel/number_glyphs_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/cursor_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/counters_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/timer_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/small_digits_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/small_icons_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/lp_bar_a_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/bar_tile_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/lp_bar_b_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/slash_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/counter_boxes_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/arrow_parts_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/lp_digits_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/command_icons_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/cursor_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/zone_parts_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/dice_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/dice_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/dice_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/coin_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/coin_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel/coin_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "fx/special_win_a_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "fx/special_win_b_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "fx/special_win_a_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "fx/sparkle_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "fx/sparkle_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/duel_text/phases_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
@@ -7552,7 +7310,8 @@ room_frame_palette_table:
     .incbin "original.gba", 0x111E294, 0x8
     .include "ui/duel_text/phases_jp_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/duel_text/phases_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x111FF84, 0x20C0
+    .include "ui/duel_text/win_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel_text/win_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/duel_text/lose_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/duel_text/lose_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/duel_text/lose_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
@@ -7562,7 +7321,18 @@ room_frame_palette_table:
     .include "ui/duel_text/duel_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/duel_text/duel_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/duel_text/duel_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x1127110, 0x41A0
+result_banner_palettes:   @ by result (_F_0808DAA0)
+    .word fx_result_failed_pal_0, fx_result_succeeded_pal_0
+    .include "fx/result/failed_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "fx/result/succeeded_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+result_banner_images:   @ by result, then {JP, EN}
+    .word .L_result_failed, .L_result_succeeded
+.L_result_failed:
+    .word fx_result_failed, fx_result_failed + 0x1000
+.L_result_succeeded:
+    .word fx_result_succeeded, fx_result_succeeded + 0x1000
+    .include "fx/result/failed_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "fx/result/succeeded_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/duel_text/surrender_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .incbin "original.gba", 0x112B370, 0x8
     .include "ui/duel_text/surrender_jp_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
@@ -7595,17 +7365,31 @@ room_frame_palette_table:
     .include "ui/duel_text/round_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/duel_text/round_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/duel_text/round_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x1141354, 0xDA0
-    .incbin "original.gba", 0x11420F4, 0x20
-    .incbin "original.gba", 0x1142114, 0x2500
+    .include "bg/bg_menu_a.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_menu_a_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_menu_a_pal_1.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_menu_a_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_menu_a_map_1.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "ui/duel/checkbox_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .incbin "original.gba", 0x1142DE4, 0x20
+    .include "bg/bg_menu_b_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_menu_b.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_menu_b_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_menu_b_map_1.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_menu_b_map_2.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
     .include "ui/scroll_arrows_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/scroll_arrows_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x1144708, 0x1BA0
+    .include "bg/bg_menu_c.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_menu_c_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_menu_c_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_menu_c_map_1.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
     .include "fx/burst_ring_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "fx/burst_ring_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "fx/shatter_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "fx/shatter_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x114C38C, 0xDF0
+    .include "bg/bg_menu_d.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_menu_d_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_menu_d_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
     .include "cutins.S"   @ generated by tools/format_cutins.py
     .include "fx/cutin_backdrop_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "fx/cutin_backdrop_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
@@ -7618,6 +7402,7 @@ room_frame_palette_table:
     .include "fx/exodia/attack_2.S"   @ tile image (tools/tile_images.py), file 0x11C8EA8
     .include "fx/explosion.S"   @ 0x11D47A8
     .include "sprites/destiny_board.S"   @ 0x11D71C0
+destiny_board_palette_steps:   @ 24 BG palettes cycled into bank 2+ over scene_destiny_board (_F_080846FC, _F_08084758); raw for now
     .incbin "original.gba", 0x11D79B4, 0x300
     .include "sprites/destiny_board_letters_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "sprites/destiny_board_letters_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
@@ -7627,7 +7412,12 @@ room_frame_palette_table:
     .include "fx/fire_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "fx/fire_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "fx/fire_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x11E10D8, 0xCE80
+    .include "bg/bg_final_countdown.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_final_countdown_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_final_countdown_map_1.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_final_countdown_map_2.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_final_countdown_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_final_countdown_palettes.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
     .include "fx/spiral_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "fx/spiral_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "fx/wipe_mask_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
@@ -7637,115 +7427,315 @@ room_frame_palette_table:
 card_pile_backgrounds:
     .include "scenes/card_list_background_table.S"
     .include "scenes/card_list_background.S"   @ generated from src/data/scene_tables.jsonc
-    .incbin "original.gba", 0x126FC6E, 0x62
-    .include "ui/card_check_icon_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/card_check_icon_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x126FD70, 0x300
-    .include "ui/card_list_filters.S"   @ 0x1270070
-    .incbin "original.gba", 0x1270450, 0x6160
+    .balign 4
+    .include "ui/card_list/count_gems_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/card_list/count_gems_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/card_list/check_icon_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/card_list/check_icon_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+palettes_unused_126FD70:   @ 15 palettes, nothing references them
+    .rept 60
+    .hword 0x0842, 0xCE73, 0xCA52, 0x0000
+    .endr
+    .include "ui/card_list/frame_parts_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/card_list/frame_parts_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/card_list/filters.S"   @ 0x1270070
+    .include "ui/card_list/big_digits_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/card_list/big_digits_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/card_info/frame_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/card_info/frame_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/card_info/digits_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/deck/buttons/sort_order_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/deck/buttons/sort_order_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/card_info/lr_buttons_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/deck/command_arrows_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/duel_field/zones_a_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "sprites/field/card_back_a_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "sprites/field/card_slot_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "sprites/field/hands_a_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "sprites/field_cards/a.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x1279440, 0xB160
+    .include "ui/duel_field/zones_b_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "sprites/field/card_back_b_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "sprites/field/marker_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "sprites/field/card_dark_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "sprites/field/card_light_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "sprites/field/hands_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "sprites/field/shadow_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "sprites/field_cards/b.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x129A9E0, 0x58C0
+    .include "ui/duel_field/zones_c_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "sprites/field/card_back_c_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "sprites/field/card_icon_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "sprites/field/hands_c_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "sprites/field_cards/c.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .incbin "original.gba", 0x12A45C8, 8
     .include "location_backgrounds.S"   @ 0x12A45D0; generated by tools/format_location_backgrounds.py
-    .incbin "original.gba", 0x13E9130, 0x13EB200 - 0x13E9130
+message_window_set:   @ {tiles, palette, map, 0} (_F_0809C9A8)
+    .word bg_message_window, bg_message_window_pal_0, bg_message_window_map_0, 0
+    .include "bg/bg_message_window.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_message_window_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_message_window_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+location_banner_set:   @ {tiles, palette, map, 0} (F_0809CD50)
+    .word bg_location_banner, bg_location_banner_pal_0, bg_location_banner_map_0, 0
+    .include "bg/bg_location_banner.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_location_banner_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_location_banner_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+clock_day_icons:   @ by the day counter mod 7 (_F_0809CBF4)
+    .word ui_clock_sun, ui_clock_mon, ui_clock_tue, ui_clock_wed, ui_clock_thu, ui_clock_fri, ui_clock_sat
+clock_period_icons:   @ by period (_F_0809CC60)
+    .word ui_clock_morning, ui_clock_afternoon, ui_clock_night, 0
+    .balign 16
+    .include "ui/clock/sun.S"   @ generated by tools/tile_images.py from src/data/tile_images.jsonc
+    .include "ui/clock/mon.S"   @ generated by tools/tile_images.py from src/data/tile_images.jsonc
+    .include "ui/clock/tue.S"   @ generated by tools/tile_images.py from src/data/tile_images.jsonc
+    .include "ui/clock/wed.S"   @ generated by tools/tile_images.py from src/data/tile_images.jsonc
+    .include "ui/clock/thu.S"   @ generated by tools/tile_images.py from src/data/tile_images.jsonc
+    .include "ui/clock/fri.S"   @ generated by tools/tile_images.py from src/data/tile_images.jsonc
+    .include "ui/clock/sat.S"   @ generated by tools/tile_images.py from src/data/tile_images.jsonc
+    .include "ui/clock/morning.S"   @ generated by tools/tile_images.py from src/data/tile_images.jsonc
+    .include "ui/clock/afternoon.S"   @ generated by tools/tile_images.py from src/data/tile_images.jsonc
+    .include "ui/clock/night.S"   @ generated by tools/tile_images.py from src/data/tile_images.jsonc
     .include "events.S"   @ event scripts (0x13EB200); generated by tools/format_events.py from src/data/events
-    .incbin "original.gba", 0x13F6012, 0x13F6DF0 - 0x13F6012
+    .incbin "original.gba", 0x13F6012, 0xE   @ after the event scripts (unknown)
+    .include "npc_schedules.S"   @ 0x13F6020; generated by tools/format_npc_schedules.py
+    .balign 16
 
     .include "text_pool.S"   @ text pool (0x13F6DF0); generated by tools/format_text_pool.py
     .incbin "original.gba", 0x14280A2, 0xE
     .include "text_offsets.S"   @ 0x14280B0; generated by tools/format_text_pool.py
-    .incbin "original.gba", 0x142C75C, 0x142CA90 - 0x142C75C
+    .include "duel_ids.S"   @ 0x142C75C; generated by tools/format_duel_ids.py from src/data/duel_ids.json
     .include "exam_ui.S"   @ 0x142CA90; generated by tools/exam_ui.py from src/png/exam_ui
-exam_offset_table:
-    .incbin "original.gba", 0x1430BE0, 0x330
-exam_data:
-    .incbin "original.gba", 0x1430F10, 0x1C
-
+    .include "exam_questions.S"   @ 0x1430BE0; generated by tools/format_exam.py
     .include "data/text/exam.S"
 
     .include "data/text/system_string.S"
-L_08147EBA0:
-    .incbin "original.gba", 0x147EBA0, 0x10
+    .incbin "original.gba", 0x147EBAE, 2
     .include "pack_art.S"             @ auto-generated by tools/format_shop.py; bins derived from src/png/packs PNGs (see tools/export_card_packs.py)
     .include "pack_art_small.S"   @ 0x14C34D4; generated by tools/format_shop.py; bins from src/png/packs/small
 
     .include "shop_strings.S"         @ auto-generated by tools/format_shop.py from src/data/shop.json
 L_0814EEF58:
-    .include "ui/pda_ui_1.S"   @ 0x14EEF58
-    .include "ui/pda_ui_2.S"   @ 0x14F02B8
-    .include "ui/pda_ui_3.S"   @ 0x14F1E5C
-    .incbin "original.gba", 0x14F34C4, 0x1F00
-    .include "ui/pda_call_dialog_element.S"   @ 0x14F53C4
-    .incbin "original.gba", 0x14F59D8, 0x14700
-    .include "ui/ui_unknown_01.S"   @ 0x150A0D8
-    .incbin "original.gba", 0x150C144, 0x2740
-    .include "ui/pda_call_dialog_element_2.S"   @ 0x150E884
-    .incbin "original.gba", 0x150EC74, 0x2C60
+    .include "ui/pda/ui_1.S"   @ 0x14EEF58
+    .include "ui/pda/ui_2.S"   @ 0x14F02B8
+    .include "ui/pda/ui_3.S"   @ 0x14F1E5C
+    .include "ui/pda/dp_digits_palettes_1.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/dp_digits_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/dp_digits_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/hex_tiles_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/hex_tiles_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/menu_icons_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/menu_icons_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+palettes_unused_14F4664:   @ 12 all-white palettes, nothing references them
+    .rept 12 * 16
+    .hword 0x7FFF
+    .endr
+    .include "ui/pda/icon_2_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/icon_2_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/vs_icons_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/vs_icons_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/hexagon_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .incbin "original.gba", 0x14F4E64, 0x20
+    .include "ui/pda/record_labels_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/record_labels_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/record_digits_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/record_digits_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/call_dialog_element.S"   @ 0x14F53C4
+    .include "ui/bg_tiles/grass_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/bg_tiles/grass_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/duelist_icons.S"   @ tile image (tools/tile_images.py), file 0x14F5A78
+    .include "ui/pda/progress_bar_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .incbin "original.gba", 0x1504478, 0x20
+    .include "ui/pda/mail_icon_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/mail_icon_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/duelist_icons_gray.S"   @ tile image (tools/tile_images.py), file 0x15045B8
+    .include "ui/pda/schedule_panels_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/schedule_panels_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/unknown_01.S"   @ 0x150A0D8
+    .include "ui/calendar/grid_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/calendar/grid_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/calendar/days_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/calendar/days_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/calendar/icons_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/calendar/icons_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .incbin "original.gba", 0x150E5E4, 0x2A0
+    .include "ui/pda/call_dialog_element_2.S"   @ 0x150E884
+    .include "ui/pda/green_panel_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/green_panel_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/red_arrows_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/red_arrows_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "bg/bg_gray_panels.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_gray_panels_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_gray_panels_palettes.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_gray_panels_map_1.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_gray_panels_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
     .include "ui/cursor_arrows_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/cursor_arrows_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/cursor_arrows_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x1511EA4, 0x5AFC
+    .include "bg/bg_pda.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_pda_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_pda_pal_1.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_pda_pal_2.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_pda_pal_3.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_pda_maps.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_pda_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_pda_map_1.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_pda_map_2.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "ui/card_info/lr_buttons_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+tile_grid_unused:   @ 15 x 16 u16: 0x40 * (row + 1) + 2 * col; nothing references it
+    .set tile_grid_row, 1
+    .rept 15
+    .set tile_grid_col, 0
+    .rept 16
+    .hword 0x40 * tile_grid_row + 2 * tile_grid_col
+    .set tile_grid_col, tile_grid_col + 1
+    .endr
+    .set tile_grid_row, tile_grid_row + 1
+    .endr
+    .include "ui/pda/deck_menu_icons_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/deck/status_icons_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/deck/status_icons_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/deck_menu_buttons_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pda/deck_menu_buttons_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/deck/warning_box_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/deck/warning_box_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/backgrounds/duel_puzzle.S"   @ 0x15179A0
     .include "ui/backgrounds/tutorial.S"   @ 0x1518C18
-    .include "ui/ui_unknown_02.S"   @ 0x1519C30
-    .incbin "original.gba", 0x1519F40, 0x3708
-    .include "ui/duel_puzzle_bars_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/duel_puzzle_bars_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/duel_puzzle_bars_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/duel_puzzle_digits_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/duel_puzzle_digits_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/duel_puzzle_digits_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x1521A48, 0x1540
-    .include "ui/selector_arrows_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/selector_arrows_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/selector_arrows_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/puzzle/unknown_02.S"   @ 0x1519C30
+    .include "ui/puzzle/numbers_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/puzzle/numbers_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+puzzle_plate_tiles:   @ by color (_F_080C9820)
+    .word ui_puzzle_plate_0, ui_puzzle_plate_1, ui_puzzle_plate_2, ui_puzzle_plate_3, ui_puzzle_plate_4
+    .include "ui/puzzle/plate_0.S"   @ tile image (tools/tile_images.py), file 0x151A114
+    .include "ui/puzzle/plate_1.S"   @ tile image (tools/tile_images.py), file 0x151AB94
+    .include "ui/puzzle/plate_2.S"   @ tile image (tools/tile_images.py), file 0x151B614
+    .include "ui/puzzle/plate_3.S"   @ tile image (tools/tile_images.py), file 0x151C094
+    .include "ui/puzzle/plate_4.S"   @ tile image (tools/tile_images.py), file 0x151CB14
+puzzle_plate_palettes:
+    .word ui_puzzle_plate_0_pal, ui_puzzle_plate_1_pal, ui_puzzle_plate_2_pal, ui_puzzle_plate_3_pal, ui_puzzle_plate_4_pal
+    .include "ui/puzzle/plate_0_palette.S"   @ generated by tools/tile_images.py
+    .include "ui/puzzle/plate_1_palette.S"   @ generated by tools/tile_images.py
+    .include "ui/puzzle/plate_2_palette.S"   @ generated by tools/tile_images.py
+    .include "ui/puzzle/plate_3_palette.S"   @ generated by tools/tile_images.py
+    .include "ui/puzzle/plate_4_palette.S"   @ generated by tools/tile_images.py
+    .include "ui/puzzle/puzzle_bars_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/puzzle/puzzle_bars_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/puzzle/puzzle_bars_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/puzzle/puzzle_digits_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/puzzle/puzzle_digits_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/puzzle/puzzle_digits_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "bg/bg_puzzle.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_puzzle_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_puzzle_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_puzzle_map_1.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_puzzle_map_2.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_puzzle_map_3.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_puzzle_map_4.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "ui/puzzle/selector_arrows_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/puzzle/selector_arrows_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/puzzle/selector_arrows_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "shopkeepers/dorothy.S"   @ generated by tools/format_shopkeepers.py (src/data/shop.json)
     .incbin "original.gba", 0x152647E, 0x2
     .include "shopkeepers/sadie.S"   @ generated by tools/format_shopkeepers.py (src/data/shop.json)
     .incbin "original.gba", 0x15289CE, 0x2
     .include "ui/text_background.S"   @ 0x15289D0
-    .incbin "original.gba", 0x1528EE8, 0xC0
+    .include "ui/bg_tiles/yellow_grid_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/ui_elements_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x1529BA8, 0x35B0
-    .include "ui/pack_opening_briefcase.S"   @ 0x152D158
-    .include "ui/pack_opening_controls.S"   @ 0x152E470
-    .incbin "original.gba", 0x152EC64, 0x60
-    .include "ui/card_backs_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/card_backs_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/password/ui_password_digits_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pack/ui_pack_digits_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pack/ui_pack_digits_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pack/ui_pack_icons_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pack/ui_pack_icons_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pack/buttons_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pack/buttons_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .fill 0x1E0, 1, 0xFF   @ unreferenced filler
+    .include "bg/bg_card_spread_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_card_spread.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_card_spread_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "ui/pack/opening_briefcase.S"   @ 0x152D158
+    .include "ui/pack/opening_controls.S"   @ 0x152E470
+    .include "ui/pack/opening_bits_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pack/card_backs_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pack/card_backs_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "fx/transition_patterns_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "fx/transition_patterns_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "fx/transition_patterns_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x1532B1C, 0x4C80
-    .include "ui/password_entry_screen.S"   @ 0x153779C
-    .incbin "original.gba", 0x1538B54, 0x11E0
+    .include "bg/bg_deck_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_deck.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_deck_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_deck_pal_1.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "ui/deck/slot_blink_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/deck/slot_blink_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/pack/complete_new_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .incbin "original.gba", 0x15352AC, 0x20
+    .include "bg/bg_gradient.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_gradient_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_gradient_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "ui/password/entry_screen.S"   @ 0x153779C
+    .include "ui/password/ui_password_digits_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .incbin "original.gba", 0x1539754, 0x1C0
+    .include "ui/password/swirl_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .incbin "original.gba", 0x1539C14, 0x100
+    .include "ui/password/swirl_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "sprites/winged_kuriboh_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "sprites/winged_kuriboh_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .incbin "original.gba", 0x153DD54, 0x20
     .include "sprites/winged_kuriboh_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .include "ui/konami_logo.S"   @ 0x153E050
-    .include "ui/congratulations.S"   @ 0x153EB0C
-    .include "ui/king_of_games_title.S"   @ 0x153F954
+    .include "ui/title/konami_logo.S"   @ 0x153E050
+    .include "ui/ending/congratulations.S"   @ 0x153EB0C
+    .include "ui/ending/king_of_games_title.S"   @ 0x153F954
     .include "card_rotation/back.S"   @ 0x1540648
     .include "card_rotation/hero_signal.S"   @ 0x154BB8C; loaded directly by code for a specific use, not part of the random card-rotation table at 0x17F3A18
     .include "card_rotation/winged_kuriboh.S"   @ 0x1559330; loaded directly by code for a specific use, not part of the random card-rotation table at 0x17F3A18
     .include "scenes/card_rotation.S"   @ generated from src/data/scene_tables.jsonc
-    .incbin "original.gba", 0x172950C, 0xD3B0
+    .include "bg/bg_title_scenery.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_title_logo_jp.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_title_logo_en.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_title_castle.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_title_scenery_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_title_logo_jp_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_title_logo_en_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_title_logo_jp_map_1.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_title_logo_en_map_1.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_title_castle_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_title_logo_jp_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_title_logo_en_pal_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_title_scenery_palettes.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
     .include "ui/title/backdrop_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/title/menu_buttons_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/title/backdrop_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/title/menu_buttons_layout.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
     .include "ui/title/backdrop_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
-    .incbin "original.gba", 0x173BE10, 0x173E920 - 0x173BE10
+    .include "bg/bg_title_logo_trial_map_0.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
+    .include "bg/bg_title_logo_trial.S"   @ generated by tools/bg_screens.py from src/data/bg_screens.jsonc
     .include "island_map.S"   @ 0x173E920; generated by tools/island_map.py from src/png/island_map
     .include "location_thumbs.S"   @ auto-generated by tools/format_locations.py; bins derived from src/png/locations PNGs
-    .incbin "original.gba", 0x17D54A0, 0xA84
+island_map_sprites_a:   @ {tiles, palette} (_F_080EC1B4)
+    .word ui_island_map_location_marker, ui_island_map_location_marker_pal
+    .include "ui/island_map/location_marker_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/island_map/location_marker_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+island_map_sprites_b:   @ {tiles, palette} (_F_080EBDC4)
+    .word ui_island_map_arrows, ui_island_map_arrows_pal
+    .include "ui/island_map/arrows_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/island_map/arrows_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+island_map_sprites_c:   @ 4 tile blocks, palette (_F_080EC48C)
+    .word ui_island_map_panel_blue, ui_island_map_panel_red, ui_island_map_bar_blue, ui_island_map_bar_red, ui_island_map_panel_blue_pal
+    .include "ui/island_map/panel_blue_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/island_map/panel_red_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/island_map/bar_blue_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/island_map/bar_red_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/island_map/panel_blue_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+island_map_sprites_d:   @ 4 tile blocks, 4 palettes (_F_080EB7C4)
+    .word ui_island_map_ring, ui_island_map_ring_plus, ui_island_map_arrow_left, ui_island_map_arrow_up
+    .word ui_island_map_ring_pal_0, ui_island_map_ring_pal_1, ui_island_map_ring_pal_2, ui_island_map_ring_pal_2
+    .include "ui/island_map/ring_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/island_map/ring_plus_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/island_map/arrow_left_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/island_map/arrow_up_tiles.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
+    .include "ui/island_map/ring_palettes.S"   @ generated by tools/format_ui_gfx.py from src/data/ui_gfx.jsonc
 
     .asciz "LICENSED BY NINTENDO"
 L_0817D5F3A:
-    .incbin "original.gba", 0x17D5F3A, 586
+    .incbin "original.gba", 0x17D5F3A, 0x26
+quote_none:   @ a zero byte the duel-quote table uses as its empty string
+    .incbin "original.gba", 0x17D5F60, 586 - 0x26
 
     .c_snippet "duel/kernel/basic/d_accs_exclude.c"
 L_0817D621C:
@@ -7754,8 +7744,7 @@ L_0817D621C:
     .c_snippet "duel/kernel/d_duelmagic.c"
     .c_snippet "duel/kernel/effects/d_magic_lock3.c"
     .c_snippet "duel/tutorial/d_tut_script.c"
-L_0817D643E:
-    .incbin "original.gba", 0x17D643E, 2690
+    .include "field_positions.S"   @ 0x17D643E; generated by tools/format_field_positions.py
 
     .include "data/text/debug_strings.S"
     .include "data/text/duelist_names.S"
@@ -7800,7 +7789,8 @@ D_097D8098:
     .word 0x00010001, F_080054C4+1, 0x00000002, F_08005928+1
     .word 0x00000003, F_08006040+1, 0x00000004, F_08006178+1
     .word 0x00000005, F_08005D9C+1
-    .incbin "original.gba", 0x17D80C0, 0x13CC
+    .include "demo_duels_tables.S"   @ 0x17D80C0; generated by tools/format_demo_duels.py
+    .include "roster_en_duel_quote_table.S"   @ 0x17D8364; generated by tools/format_characters.py
 D_097D948C:
     .word 0x0800BC31, 0x0800BC41, 0x0800BC51, 0x0800BC61
     .word 0x00000000
@@ -7821,8 +7811,9 @@ D_097D9664:
     .word str_there_is_no_valid_effect_you_can_select, str_destroy_all_monsters_on_opponent_s_field
     .word str_destroy_all_spell_trap_cards_on_opponent, str_discard_2_random_cards_in_opponent_s_han
     .word str_draw_2_cards_from_your_deck
-card_type_category_lut:
-    .incbin "original.gba", 0x17D9678, 0x574
+    .include "fusions.S"   @ 0x17D9678; generated by tools/format_fusions.py
+    .include "upkeep_costs.S"   @ 0x17D9B78; generated by tools/format_upkeep_costs.py
+    .include "rituals.S"   @ 0x17D9B90; generated by tools/format_rituals.py
 D_097D9BEC:
     .word 0x00000FB6, F_0803869C+1, 0xFFFFFFFF, 0x00000000
     .word F_080318A8+1, 0x00000000, 0x00000000, 0x00000FD6
@@ -8810,18 +8801,20 @@ card_effect_table:
     .word 0x00000000, F_0803865C+1, 0x00000000, 0x00000000, 0x00001939, F_0803FD30+1, 0xFFFFFFFF
     .word 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00001943, F_08049D78+1, 0xFFFFFFFF
     .incbin "original.gba", 0x17DFE68, 0x10
-    .include "union_partners.S"       @ auto-generated by tools/format_unions.py from src/data/unions.json
+    .include "union_partners.S"       @ generated by tools/format_card_tables.py (card.json "union_partners")
 D_097DFED8:
     .word F_08061F14+1, StateMachineDuelPhases+1, F_080626DC+1, F_08062E78+1, F_08063358+1, F_08063548+1, F_0806359C+1
     .word F_08063AE0+1, F_08063B18+1, 0x00000000
 D_097DFF00:
     .word F_08066B24+1, F_080674DC+1, F_08067E60+1, F_08069334+1, F_0806948C+1, 0x08069E51, 0x00000000
+    .include "contact_fusions.S"      @ generated by tools/format_card_tables.py (card.json "contact_fusion")
     .include "ai_groups_pre.S"        @ auto-generated by tools/format_ai_groups.py from src/data/ai_groups/
+    .include "ai_special_bank.S"      @ generated by tools/format_card_tables.py (card.json "ai")
     .include "decks_story2.S"         @ auto-generated by tools/format_decks.py from src/data/decks/story/
     .include "ai_groups_post.S"       @ auto-generated by tools/format_ai_groups.py from src/data/ai_groups/
     .incbin "original.gba", 0x17E15F0, 0x18
     .include "decks.S"                @ auto-generated by tools/format_decks.py from src/data/decks/
-    .incbin "original.gba", 0x17EC6F0, 0x12E4
+    .include "field_stamps.S"   @ 0x17EC6F0; generated by tools/format_field_stamps.py
 D_097ED9D4:
     .word 0x00D900D2, 0x00E500DE, 0x000000EA, 0x00000000
     .word F_080B056C+1, F_08087780+1, F_080B06CC+1, F_080B06F4+1
@@ -8872,7 +8865,8 @@ D_097EDDEC:
     .word 0x00000000
 D_097EDE00:
     .word F_080B056C+1, CardSelectionScreenMainLoop+1, F_080B06CC+1, F_080B06F4+1
-    .incbin "original.gba", 0x17EDE10, 0x1A9C
+    .incbin "original.gba", 0x17EDE10, 0x40
+    .include "related_cards.S"        @ 0x17EDE50; generated by tools/format_card_tables.py (card.json "related_cards", "ritual_spell")
 D_097EF8AC:
     .word F_080B708C+1, F_080B70B0+1, F_080B70E4+1, 0x080B711D
     .word 0x080B7155, F_080B7188+1, F_080B71BC+1, 0x080B7229
@@ -8888,9 +8882,12 @@ D_097EF8AC:
 D_097EFA38:
     .word F_080B7DEC+1, F_080B7F24+1, F_080B7FE8+1, F_080B80F8+1
     .word F_080B811C+1, 0x00000000, F_080B8150+1
-    .incbin "original.gba", 0x17EFA54, 0x5AC
-shop_pack_base:                     @ blob origin the pack records reference (file 0x17F0000)
-    .incbin "original.gba", 0x17F0000, 0xBB4
+    .include "deck_edit_boxes.S"   @ 0x17EFA54; generated by tools/format_deck_edit_boxes.py
+    .include "help_texts_table.S"   @ 0x17EFB0C; generated by tools/format_help_texts.py
+    .include "tutorial.S"   @ 0x17EFDBC; generated by tools/format_tutorial.py
+    @ the shop pack directory stores pointers as {offset from shop_pack_base,
+    @ 0x097F}: the base must stay at file 0x17F0000 (inside the tutorial data)
+    .set shop_pack_base, tutorial_hand_positions + (0x17F0000 - 0x17EFDBC)
 D_097F0BB4:
     .word F_080B056C+1, F_080BB4F4+1, F_080B06CC+1, F_080B06F4+1
     .incbin "original.gba", 0x17F0BC4, 0x4
@@ -8907,7 +8904,13 @@ D_097F0D98:
     .word F_080BD20C+1, F_080BD358+1
     .incbin "original.gba", 0x17F0DC0, 0xC
     .include "pack_data.S"            @ auto-generated by tools/format_shop.py from src/data/shop.json
-    .incbin "original.gba", 0x17F2B44, 0x17F31EC - 0x17F2B44
+    .include "shop_string_offsets.S"   @ 0x17F2B44; generated by tools/format_shop.py
+D_097F2D84:   @ u16 per index, read by _F_080BE55C (meaning unknown)
+    .hword 1, 0, 0, 0, 0, 0, 2, 0
+    .include "banlist.S"   @ 0x17F2D94; generated by tools/format_card_tables.py (card.json "banlist")
+D_097F2F8C:   @ u16 per index, read by _F_080C0B00 (meaning unknown)
+    .hword 64, 96, 40, 0
+    .include "pda_mails.S"   @ 0x17F2F94; generated by tools/format_pda_mails.py
     .include "roster_en_duel_reply_ptrs.S"   @ 0x17F31EC; generated by tools/format_characters.py
     .incbin "original.gba", 0x17F322C, 0x17F3360 - 0x17F322C
     .include "roster_en_bio_ptrs.S"   @ 0x17F3360; generated by tools/format_characters.py
@@ -8977,7 +8980,15 @@ D_097F3AF0:
     .word F_080DBB6C+1
     .incbin "original.gba", 0x17F3B04, 0x30
     .include "calendar_tables.S"   @ 0x17F3B34; generated by tools/format_calendar.py
-    .incbin "original.gba", 0x17F3BE4, 0x17F4678 - 0x17F3BE4
+    .include "same_name_cards.S"   @ 0x17F3BE4; generated by tools/format_same_name_cards.py
+    .include "card_stat_text.S"   @ 0x17F3C4C; generated by tools/format_card_stat_text.py
+    .incbin "original.gba", 0x17F3D14, 0x17F3D44 - 0x17F3D14   @ font descriptors (tools/gxda/font.py reads them)
+    .include "starter_decks.S"   @ 0x17F3D44; generated by tools/format_starter_decks.py
+    .include "starter_deck_table.S"   @ 0x17F451C; generated by tools/format_starter_decks.py
+konami_code:   @ key bits matched against the input history by F_080E1768
+    .hword 0x40, 0x40, 0x80, 0x80, 0x20, 0x10, 0x20, 0x10, 0x02, 0x01   @ Up Up Down Down Left Right Left Right B A
+    .hword 0, 0, 0, 0
+    .include "math_tables.S"   @ 0x17F4578; generated by tools/format_math_tables.py
 D_097F4678:
     .word F_080E7104+1, F_080E7124+1, F_080E71D4+1, F_080E74E8+1
     .incbin "original.gba", 0x17F4688, 4
