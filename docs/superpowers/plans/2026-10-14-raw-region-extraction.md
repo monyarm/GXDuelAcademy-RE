@@ -174,7 +174,7 @@ the unreferenced leftovers by content.
       yellow_grid, grass, slots dorm palettes, puzzle strip maps, gray_panels (3 dorm
       palettes + unreferenced second layout), final_countdown bank-3 steps, dice palettes,
       fillers; duel_ids.json (0x142C75C); ui_gfx palette lists; JSONC duplicate keys rejected.
-- [ ] Left (~12 KB in ~200 regions, 99.96%): duel HUD maps 0x1106368 / 0x1112A18 (draw
+- [x] Round 4 (docs/superpowers/plans/2026-10-15-remaining-raw.md): 100% covered. Was: Left (~12 KB in ~200 regions, 99.96%): duel HUD maps 0x1106368 / 0x1112A18 (draw
       tiles owned by number_glyphs and the room frames), destiny_board_palette_steps
       (labelled, raw), password palettes 0x1539754, small end-of-ROM tables
       (0x17F358C, 0x17D5F3A, 0x17D9520, 0x17FD75C, 0x17F322C, ...), unreferenced bits

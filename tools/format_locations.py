@@ -5,8 +5,9 @@ Reproduces the map-location thumbnail region (file 0x1772E14..0x17D54A0)
 with original addresses preserved: root table, six 26-entry pointer
 tables (bitmaps morning/afternoon/night, then palettes), then the blob
 area in ROM order.  Bitmap/palette data comes from the derived bins
-under src/png/locations/ (see tools/export_locations.py); blob headers
-and inter-blob padding stay as original.gba incbin slices.
+under src/png/locations/ (see tools/export_locations.py); each bitmap is
+preceded by a u32 holding its byte size, and blobs are 16-byte aligned
+(zero padding).
 """
 
 import os
@@ -57,15 +58,16 @@ def emit(out_path: str) -> None:
     for off, kind in ordered:
         assert off >= pos, f'blob overlap at 0x{off:X} ({kind})'
         if off > pos:
-            lines.append(f'    .incbin "original.gba", 0x{pos:X}, {off - pos}')
+            assert off == -(-pos // 16) * 16, f'gap 0x{pos:X}..0x{off:X} is not 16-byte alignment'
+            lines.append('    .balign 16')
         names = events[(off, kind)]
         for code, period in names:
             lines.append(f'loc_{kind}_{code:02d}_{period}:')
         code, period = names[0]
         row = rows[code]
         if kind == 'bmp':
-            lines.append(f'    .incbin "original.gba", 0x{off:X}, '
-                         f'{locations.BMP_HEADER}')
+            assert locations.BMP_HEADER == 4
+            lines.append(f'    .word {locations.BMP_SIZE}   @ byte size')
             asset = row['asset_name'][period]
             lines.append(f'    .incbin "locations/{asset}.8bpp"')
             pos = off + locations.BMP_HEADER + locations.BMP_SIZE

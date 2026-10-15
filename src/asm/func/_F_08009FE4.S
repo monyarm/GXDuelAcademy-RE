@@ -106,7 +106,7 @@
     mov	r9, r1
     mov	sl, r1
 .L_skip_8:
-    ldr	r2, =0x097D5F74
+    ldr	r2, =table_17D5F74
     lsl	r1, r6, #4
     sub	r1, r1, r6
     add	r1, r1, r7

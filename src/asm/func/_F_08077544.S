@@ -663,7 +663,7 @@
     ble	.L_skip_60
     cmp	r0, #6
     bgt	.L_skip_63
-    ldr	r0, =0x097E15F4
+    ldr	r0, =tribute_prompts
     ldr	r0, [r0, #0]
     bl	AskYesOrNoQuestion
     ldr	r2, =0x0000566C
@@ -738,7 +738,7 @@
     b	F_08077F48
     .ltorg
 .L_skip_63:
-    ldr	r0, =0x097E15F4
+    ldr	r0, =tribute_prompts
     ldr	r0, [r0, #4]
     bl	AskYesOrNoQuestion
     ldr	r2, =PlayerDuelData
@@ -773,7 +773,7 @@
     orr	r0, r1
     str	r0, [r3, #0]
 .L_case_4:
-    ldr	r0, =0x097E15F4
+    ldr	r0, =tribute_prompts
     ldr	r0, [r0, #8]
     bl	AskQuestion
     ldr	r2, =PlayerDuelData
@@ -848,7 +848,7 @@
     b	F_08077F52
     .ltorg
 .L_case_7:
-    ldr	r0, =0x097E15F4
+    ldr	r0, =tribute_prompts
     ldr	r0, [r0, #12]
     b	.L_skip_77
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -985,7 +985,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_76:
-    ldr	r0, =0x097E15F4
+    ldr	r0, =tribute_prompts
     ldr	r0, [r0, #16]
 .L_skip_77:
     bl	AskQuestion

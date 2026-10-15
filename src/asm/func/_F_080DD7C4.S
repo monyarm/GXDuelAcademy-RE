@@ -24,11 +24,11 @@
     b	.L_skip_5
     .ltorg
 .L_skip:
-    ldr	r0, =0x090BB818
+    ldr	r0, =card_frame_palettes_spell
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x090BB7F8
+    ldr	r0, =card_frame_palettes_trap
     b	.L_return
     .ltorg
 .L_skip_5:
@@ -40,19 +40,19 @@
     beq	.L_skip_8
     b	.L_skip_7
 .L_skip_6:
-    ldr	r0, =0x090BB798
+    ldr	r0, =card_frame_palettes_effect
     b	.L_return
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x090BB7B8
+    ldr	r0, =card_frame_palettes_fusion
     b	.L_return
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x090BB7D8
+    ldr	r0, =card_frame_palettes_ritual
     b	.L_return
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x090BB778
+    ldr	r0, =card_frame_palettes_normal
 .L_return:
     bx	lr
     .ltorg

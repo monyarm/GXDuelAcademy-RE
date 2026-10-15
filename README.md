@@ -11,23 +11,10 @@ the hook once with `make hooks`).
 <!-- coverage:start -->
 ```text
 ROM size : 33554432 bytes (32.00 MiB)
-Decoded  : 33543400 bytes (99.967% of ROM)
-Incbin'd : 11032 bytes (0.033% of ROM) across 199 contiguous region(s)
-Literals : 11073/35933 named (30.816%) in function pools/tables
-  address-like: 6314/13866 named (45.536%)
-
-Undecoded regions (top 10, largest first):
-  bus range                   file range                          size     %rom
-  0x09106348-0x09106818 0x01106348-0x01106818       1232 B    0.00%
-  0x09112A18-0x09112EC8 0x01112A18-0x01112EC8       1200 B    0.00%
-  0x091D79B4-0x091D7CB4 0x011D79B4-0x011D7CB4        768 B    0.00%
-  0x0950E5E4-0x0950E884 0x0150E5E4-0x0150E884        672 B    0.00%
-  0x097F358C-0x097F37F0 0x017F358C-0x017F37F0        612 B    0.00%
-  0x097D5F3A-0x097D6184 0x017D5F3A-0x017D6184        586 B    0.00%
-  0x09467938-0x09467B80 0x01467938-0x01467B80        584 B    0.00%
-  0x09539754-0x09539914 0x01539754-0x01539914        448 B    0.00%
-  0x097D9520-0x097D9664 0x017D9520-0x017D9664        324 B    0.00%
-  0x097FD75C-0x097FD89C 0x017FD75C-0x017FD89C        320 B    0.00%
+Decoded  : 33554432 bytes (100.000% of ROM)
+Incbin'd : 0 bytes (0.000% of ROM) across 0 contiguous region(s)
+Literals : 11300/35933 named (31.447%) in function pools/tables
+  address-like: 6541/13866 named (47.173%)
 ```
 <!-- coverage:end -->
 

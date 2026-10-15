@@ -10,7 +10,7 @@
     bhi	.L_return
     neg	r2, r3
     orr	r2, r3
-    ldr	r3, =0x097D5F74
+    ldr	r3, =table_17D5F74
     lsl	r1, r0, #4
     sub	r1, r1, r0
     add	r1, r1, r4

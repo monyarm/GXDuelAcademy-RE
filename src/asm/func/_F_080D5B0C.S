@@ -8,7 +8,7 @@
     ldrh	r3, [r0, #0]
     movs	r5, #0
     movs	r4, #74
-    ldr	r6, =0x097F3594
+    ldr	r6, =table_17F3594
     add	r7, r6, #0
 .L_loop:
     add	r0, r5, r4

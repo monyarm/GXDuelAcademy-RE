@@ -225,7 +225,7 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_18
-    ldr	r1, =0x097ED9F8
+    ldr	r1, =table_17ED9F8
     add	r0, r7, r1
 .L_loop:
     ldrb	r4, [r0, #0]
@@ -233,7 +233,7 @@
     .ltorg
 .L_skip_18:
     movs	r4, #0
-    ldr	r1, =0x097ED9F8
+    ldr	r1, =table_17ED9F8
 .L_skip_19:
     mov	r2, r9
     sub	r2, #18
@@ -336,7 +336,7 @@
     ldr	r2, =0x020281F8
     mov	sl, r2
     str	r6, [sp, #28]
-    ldr	r0, =0x097ED9F8
+    ldr	r0, =table_17ED9F8
     add	r6, r7, r0
 .L_loop_3:
     lsl	r4, r5, #4

@@ -18,7 +18,7 @@
     cmp	r0, #0
     beq	.L_return
     lsl	r7, r1, #8
-    ldr	r1, =0x097F3D14
+    ldr	r1, =font_desc_width
     mov	sl, r1
 .L_loop:
     lsl	r0, r0, #24
@@ -36,7 +36,7 @@
     lsl	r0, r0, #30
     lsr	r0, r0, #31
     lsl	r0, r0, #2
-    ldr	r1, =0x097F3D1C
+    ldr	r1, =font_desc_width + 8
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     add	r6, r6, r0

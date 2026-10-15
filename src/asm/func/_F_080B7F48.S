@@ -17,7 +17,7 @@
     mov	r1, sp
     movs	r0, #1
     strh	r0, [r1, #4]
-    ldr	r1, =0x097EF918
+    ldr	r1, =deck_screen_records
     ldrh	r2, [r7, #0]
     lsl	r0, r2, #3
     add	r0, r0, r2

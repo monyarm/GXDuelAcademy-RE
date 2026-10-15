@@ -12,7 +12,7 @@ GetNumberOfDaysInMonth:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x097F3B34
+    ldr	r0, =calendar_month_days
     ldrh	r0, [r0, #2]
     add	r0, #1
     lsl	r0, r0, #16
@@ -20,7 +20,7 @@ GetNumberOfDaysInMonth:
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r4, =0x097F3B34
+    ldr	r4, =calendar_month_days
     add	r0, r5, #0
     add	r0, #11
     movs	r1, #12

@@ -1,0 +1,18 @@
+// Palette variants of one-bank scenes (tools/scene_palette_steps.py):
+// label -> {at: file offset of the block, count + per_file (numbered steps)
+// or names (named palettes), scenes: scene stem -> "all" | [names]}.
+{
+  // Destiny Board: _F_080846FC loads step sequence[n] (field_positions.json
+  // "sequence", steps 0-7) into its bank each frame; _F_08084758 loads the
+  // first 8 at once.  Steps 8-23: reader not traced.
+  "destiny_board_palette_steps": {"at": "0x11D79B4", "count": 24, "per_file": 8,
+    "scenes": {"sprites/destiny_board": "all"}},
+  // Card frame colors: F_080DD78C picks the frame scene (spells/traps vs
+  // monsters), F_080DD7C4 the palette by card type, loaded into the frame's
+  // BG bank (_F_080D65DC bank 4, _F_08002E18, _F_0808F654, _F_08090BF4,
+  // _F_0809CE64); the token palette is loaded directly by _F_0808F654.
+  "card_frame_palettes": {"at": "0x10BB778",
+    "names": ["normal", "effect", "fusion", "ritual", "trap", "spell", "token"],
+    "scenes": {"ui/card_info/ritual_card_frame": ["normal", "effect", "fusion", "ritual", "token"],
+               "ui/card_info/trap_card_frame": ["trap", "spell"]}}
+}

@@ -24,7 +24,7 @@
     ldr	r1, =ui_duel_text_just_a_moment_pal_0
     movs	r2, #192
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x09139F2C
+    ldr	r0, =duel_text_just_a_moment_tiles
     lsl	r5, r4, #2
     add	r0, r5, r0
     ldr	r1, [r0, #0]
@@ -37,7 +37,7 @@
     movs	r2, #16
     bl	F_080E3D74
     ldr	r4, =0x020281AC
-    ldr	r0, =0x0913DB34
+    ldr	r0, =duel_text_just_a_moment_layouts
     add	r0, r5, r0
     ldr	r1, [r0, #0]
     ldr	r2, =0x0200000A

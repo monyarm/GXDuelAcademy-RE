@@ -4,7 +4,7 @@
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     movs	r2, #0
-    ldr	r4, =0x097FD6AC
+    ldr	r4, =lesson_chapter_start
 .L_loop:
     add	r1, r2, #1
     lsl	r0, r1, #1

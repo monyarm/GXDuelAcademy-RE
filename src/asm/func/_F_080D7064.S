@@ -11,7 +11,7 @@
     movs	r3, #2
     bl	F_080E3D74
     ldr	r0, =0x05000220
-    ldr	r1, =ui_password_ui_password_digits_pal
+    ldr	r1, =ui_password_ui_password_digits_pal_main
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06010200

@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     sub	sp, #12
     add	r7, r3, #0
-    ldr	r4, =0x097F3D24
+    ldr	r4, =font_desc_height
     ldr	r3, =0x02006190
     ldrb	r5, [r3, #8]
     lsl	r2, r5, #30

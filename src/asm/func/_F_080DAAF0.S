@@ -48,7 +48,7 @@
     add	r5, r1, #0
     ldr	r3, =0x02006190
     mov	r8, r3
-    ldr	r0, =0x097F3D34
+    ldr	r0, =font_desc_glyphs
     mov	r9, r0
 .L_loop:
     movs	r6, #7

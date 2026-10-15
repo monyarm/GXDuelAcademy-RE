@@ -11,7 +11,7 @@
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     str	r2, [sp, #0]
-    ldr	r4, =0x097F3D24
+    ldr	r4, =font_desc_height
     ldr	r3, =0x02006190
     ldrb	r6, [r3, #8]
     lsl	r2, r6, #30

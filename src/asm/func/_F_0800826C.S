@@ -29,7 +29,7 @@
     movs	r1, #2
     orr	r0, r1
     strb	r0, [r5, #8]
-    ldr	r1, =0x097F3D34
+    ldr	r1, =font_desc_glyphs
     lsl	r0, r0, #30
     lsr	r0, r0, #31
     lsl	r0, r0, #2
@@ -39,7 +39,7 @@
     ldr	r6, =0x09472486
     add	r0, r6, #0
     bl	StringLength
-    ldr	r4, =0x097F3D14
+    ldr	r4, =font_desc_width
     ldrb	r3, [r5, #8]
     lsl	r2, r3, #30
     lsr	r1, r2, #31
@@ -53,7 +53,7 @@
     asr	r1, r1, #1
     movs	r0, #120
     sub	r0, r0, r1
-    ldr	r1, =0x097F3D24
+    ldr	r1, =font_desc_height
     lsr	r2, r2, #31
     lsl	r2, r2, #2
     lsl	r3, r3, #31

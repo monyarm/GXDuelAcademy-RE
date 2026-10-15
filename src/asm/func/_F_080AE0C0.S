@@ -15,7 +15,7 @@
     movs	r1, #14
     bl	FastModulo
     lsl	r0, r0, #16
-    ldr	r1, =0x097EDD54
+    ldr	r1, =table_17EDD54
     lsr	r0, r0, #15
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

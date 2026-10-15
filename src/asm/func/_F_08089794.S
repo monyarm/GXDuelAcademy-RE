@@ -23,7 +23,7 @@
     and r1, r2
     orr r1, r0
     strb r1, [BASE_PTR, #8]
-    ldr r2, =0x097F3D34
+    ldr r2, =font_desc_glyphs
     lsl r0, r1, #30
     lsr r0, r0, #31
     lsl r0, r0, #2

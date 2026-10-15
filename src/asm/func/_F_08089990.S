@@ -7,7 +7,7 @@
     add r2, r0, #0
     add r7, r1, #0
     mov r5, #0
-    ldr r0, =0x097F3D24
+    ldr r0, =font_desc_height
     mov TABLE_BASE, r0
     ldr r0, =0x02006190
     ldrb r4, [r0, #8]

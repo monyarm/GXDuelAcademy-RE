@@ -6,7 +6,7 @@
     lsr	r4, r2, #16
     cmp	r3, #4
     bgt	.L_return
-    ldr	r2, =0x097D5F74
+    ldr	r2, =table_17D5F74
     lsl	r1, r0, #4
     sub	r1, r1, r0
     add	r1, r1, r3

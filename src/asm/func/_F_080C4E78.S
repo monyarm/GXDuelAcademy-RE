@@ -43,11 +43,11 @@
     cmp	r0, #0
     beq	.L_skip_5
     movs	r7, #0
-    ldr	r1, =0x097F33E8
+    ldr	r1, =table_17F33E8
     mov	r8, r1
     add	r4, r2, #0
 .L_loop:
-    ldr	r1, =0x097F33D8
+    ldr	r1, =table_17F33D8
     lsl	r0, r7, #1
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
@@ -100,7 +100,7 @@
     add	r2, r2, r0
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    ldr	r1, =0x097F33C8
+    ldr	r1, =table_17F33C8
     lsl	r0, r3, #1
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
@@ -122,7 +122,7 @@
 .L_skip_5:
     ldrh	r2, [r2, #0]
     lsl	r1, r2, #22
-    ldr	r2, =0x097F33E8
+    ldr	r2, =table_17F33E8
     lsr	r0, r1, #24
     lsl	r0, r0, #1
     add	r0, r0, r2
@@ -143,11 +143,11 @@
     bl	F_080E2DF4
     movs	r7, #0
 .L_loop_2:
-    ldr	r1, =0x097F33D8
+    ldr	r1, =table_17F33D8
     lsl	r0, r7, #1
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
-    ldr	r1, =0x097F33E8
+    ldr	r1, =table_17F33E8
     lsl	r0, r3, #1
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -188,7 +188,7 @@
     add	r2, r2, r1
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    ldr	r1, =0x097F33C8
+    ldr	r1, =table_17F33C8
     lsl	r0, r3, #1
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
@@ -202,7 +202,7 @@
     ldr	r4, =0x0200A1D0
     ldrh	r0, [r4, #0]
     lsl	r1, r0, #22
-    ldr	r2, =0x097F33E8
+    ldr	r2, =table_17F33E8
     lsr	r0, r1, #24
     lsl	r0, r0, #1
     add	r0, r0, r2
@@ -223,11 +223,11 @@
     bl	F_080E2DF4
     movs	r7, #0
 .L_loop_3:
-    ldr	r1, =0x097F33D8
+    ldr	r1, =table_17F33D8
     lsl	r0, r7, #1
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
-    ldr	r1, =0x097F33E8
+    ldr	r1, =table_17F33E8
     lsl	r0, r3, #1
     add	r0, r0, r1
     ldrb	r5, [r0, #0]

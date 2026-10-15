@@ -15,7 +15,7 @@
     add	r3, r4, #0
     ldrb	r0, [r2, #0]
     add	r6, r1, #0
-    ldr	r5, =0x097F3D34
+    ldr	r5, =font_desc_glyphs
     cmp	r0, #0
     beq	.L_skip
 .L_loop:

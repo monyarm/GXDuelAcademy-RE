@@ -47,7 +47,7 @@
     movs	r2, #192
     bl	LoadDataInWordChuncks
     ldr	r0, =0x06014000
-    ldr	r1, =0x0912F8C0
+    ldr	r1, =duel_text_time_is_up_tiles
     lsl	r4, r4, #2
     add	r1, r4, r1
     ldr	r1, [r1, #0]
@@ -55,7 +55,7 @@
     movs	r3, #16
     bl	F_080E3D74
     ldr	r5, =0x020281AC
-    ldr	r0, =0x091328C8
+    ldr	r0, =duel_text_time_is_up_layouts
     add	r4, r4, r0
     ldr	r1, [r4, #0]
     ldr	r2, =0x0200000A

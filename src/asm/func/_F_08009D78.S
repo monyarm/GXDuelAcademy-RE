@@ -6,7 +6,7 @@
     bhi	.L_skip
     cmp	r2, #3
     bhi	.L_skip
-    ldr	r0, =0x097D6064
+    ldr	r0, =table_17D6064
     lsl	r1, r2, #3
     add	r1, r1, r2
     add	r1, r1, r3

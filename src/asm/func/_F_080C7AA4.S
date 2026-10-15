@@ -201,7 +201,7 @@
     neg	r1, r1
     and	r0, r1
     strb	r0, [r2, #8]
-    ldr	r1, =0x097F3D34
+    ldr	r1, =font_desc_glyphs
     lsl	r0, r0, #31
     lsr	r0, r0, #31
     lsl	r0, r0, #3
@@ -332,7 +332,7 @@
     ldrb	r2, [r7, #8]
     and	r0, r2
     strb	r0, [r7, #8]
-    ldr	r3, =0x097F3D34
+    ldr	r3, =font_desc_glyphs
     mov	sl, r3
     lsl	r0, r0, #31
     lsr	r0, r0, #31

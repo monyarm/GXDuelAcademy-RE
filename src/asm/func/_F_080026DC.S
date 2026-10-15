@@ -17,7 +17,7 @@
     ldrb	r0, [r3, #8]
     orr	r1, r0
     strb	r1, [r3, #8]
-    ldr	r4, =0x097F3D34
+    ldr	r4, =font_desc_glyphs
     lsl	r0, r1, #30
     lsr	r0, r0, #31
     lsl	r0, r0, #2
@@ -170,7 +170,7 @@
     add	r6, #2
     b	.L_skip_15
 .L_skip_11:
-    ldr	r0, =0x097D7BD4
+    ldr	r0, =toupper_table
     add	r0, r5, r0
     ldrb	r1, [r0, #0]
     cmp	r1, r5
@@ -185,7 +185,7 @@
     lsl	r0, r0, #31
     lsr	r0, r0, #31
     lsl	r0, r0, #3
-    ldr	r1, =0x097F3D34
+    ldr	r1, =font_desc_glyphs
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     str	r0, [r7, #4]
@@ -205,7 +205,7 @@
     lsr	r0, r0, #31
     lsl	r0, r0, #3
     add	r1, r1, r0
-    ldr	r0, =0x097F3D34
+    ldr	r0, =font_desc_glyphs
     add	r1, r1, r0
     ldr	r0, [r1, #0]
     str	r0, [r7, #4]

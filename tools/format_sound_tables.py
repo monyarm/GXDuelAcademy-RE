@@ -9,7 +9,7 @@ build); the rest stay labeled original.gba slices:
                                src/data/wave_shapes.json (extracted from the
                                loudest copy when missing; {"fixed": hex} =
                                the same bytes at every volume)
-  sound_noise        0x5E70C0  noise settings                       (raw)
+  sound_noise        0x5E70C0  noise settings: 0x8000 | GB NR43 value
   sound_volume       0x5E70CC  [volume 0-255][pan 0-63] output levels
                                (_F_080EFA64 reads [channel volume][left /
                                right pan]): (v * H + K) >> 14 per pan
@@ -34,7 +34,7 @@ build); the rest stay labeled original.gba slices:
   sound_vibrato_lfo  0x5EF30C  256 s16: int(4096 * sin(2 pi i / 256))
   sound_rate_scale   0x5EF50C  per mixing rate: 4096 * rate / 21024
   sound_timer_reload 0x5EF518  per mixing rate: 0x10000 - 2^24 / rate
-  sound_channel_map  0x5EF52C  8 bytes                              (raw)
+  sound_channel_map  0x5EF52C  8 bytes 0 0 0 0 11 10 9 8, unread
   sound_channel_rot  0x5EF534  4 rows: channels 0-3, then 4-7 rotated by k
   sound_interleave   0x5EF554  4 rows of 16: (i mod 2^r) * 16/2^r + i / 2^r
   sound_music_index  0x5EF594  music id -> song: 0 for stop / weekday, id - 2
@@ -61,6 +61,7 @@ C2 = 440 * 2 ** (-33 / 12)
 RATES = [21024, 18157, 15768, 13379, 10512]
 MUSIC_IDS, SFX_IDS = (0x5EF5F4 - 0x5EF594) // 2, (0x5EF640 - 0x5EF5F4) // 2   # table sizes
 PCM_STEPS, PSG_STEPS, LFO_STEPS = 1536, 2688, 256
+NOISE_NR43 = [0x00, 0x88, 0x60, 0x00, 0x00, 0x00]
 
 
 def pcm_pitch(n: int) -> int:
@@ -137,10 +138,6 @@ def psg_steps() -> list[int]:
     return out
 
 
-def raw(w, label: str, start: int, end: int) -> None:
-    w.label(label).raw(f'    .incbin "original.gba", 0x{start:X}, 0x{end - start:X}')
-
-
 def main() -> int:
     w = asmout.Writer().raw(asmout.header('format_sound_tables.py'))
     if not os.path.exists(WAVES):
@@ -150,7 +147,9 @@ def main() -> int:
     w.label('sound_waves')
     for i in range(0, len(waves), 16):
         w.raw('    .byte ' + ', '.join(f'0x{b:02X}' for b in waves[i:i + 16]))
-    raw(w, 'sound_noise', 0x5E70C0, 0x5E70CC)
+    # noise settings n (D0 command on the noise track): GB NR43 value | 0x8000
+    # (restart), written to REG_SOUND4CNT_H by _F_080EFA64
+    w.label('sound_noise').hwords([0x8000 | v for v in NOISE_NR43])
     if not os.path.exists(PAN_GAINS):
         export_pan_gains()
     with open(PAN_GAINS, encoding='utf-8') as f:
@@ -167,7 +166,7 @@ def main() -> int:
     w.label('sound_vibrato_lfo').hwords([lfo(i) & 0xFFFF for i in range(LFO_STEPS)])
     w.label('sound_rate_scale').hwords([4096 * r // 21024 for r in RATES]).balign(4)
     w.label('sound_timer_reload').words([0x10000 - round(2 ** 24 / r) for r in RATES])
-    raw(w, 'sound_channel_map', 0x5EF52C, 0x5EF534)
+    w.label('sound_channel_map').bytes([0] * 4 + [11 - k for k in range(4)])   # nothing reads it
     w.label('sound_channel_rot')
     for k in range(4):
         w.bytes([0, 1, 2, 3] + [4 + (i - k) % 4 for i in range(4)])

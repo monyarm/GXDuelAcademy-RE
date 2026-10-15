@@ -216,7 +216,7 @@
     movs	r0, #0
     str	r0, [sp, #4]
 .L_skip_14:
-    ldr	r2, =0x097D5F74
+    ldr	r2, =table_17D5F74
     mov	r3, r8
     lsl	r1, r3, #4
     sub	r1, r1, r3

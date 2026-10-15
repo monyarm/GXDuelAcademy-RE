@@ -11,7 +11,7 @@
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     lsl	r1, r1, #16
-    ldr	r2, =0x097F3D24
+    ldr	r2, =font_desc_height
     ldr	r7, =0x02006190
     ldrb	r0, [r7, #8]
     lsl	r4, r0, #30
@@ -42,7 +42,7 @@
     add	r3, r9
     ldrh	r7, [r7, #8]
     lsl	r2, r7, #22
-    ldr	r0, =0x097F3D34
+    ldr	r0, =font_desc_glyphs
     lsr	r1, r4, #31
     lsl	r1, r1, #2
     add	r0, #8

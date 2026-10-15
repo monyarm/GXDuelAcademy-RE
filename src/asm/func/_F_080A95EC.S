@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     add	r5, r0, #0
     ldrh	r4, [r5, #0]
-    ldr	r0, =0x097EDD44
+    ldr	r0, =table_17EDD44
     ldrh	r1, [r0, #0]
     cmp	r4, r1
     bcc	.L_skip

@@ -11,7 +11,7 @@
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     lsl	r1, r1, #16
-    ldr	r2, =0x097F3D14
+    ldr	r2, =font_desc_width
     ldr	r0, =0x02006190
     ldrb	r0, [r0, #8]
     lsl	r0, r0, #30

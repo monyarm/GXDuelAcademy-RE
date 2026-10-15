@@ -6,6 +6,7 @@ the copies stacked vertically (copy i in colors 16i..16i+15), plus
 layout (<asset>/sheet.png + <asset>/<n>.sprites/.anim for a table group).
 Existing outputs are never overwritten unless --force is passed."""
 
+import fnmatch
 import os
 import subprocess
 import sys
@@ -49,6 +50,27 @@ def blank_unused(path: str, d: dict) -> None:
     pngio.write_indexed(path, im.w, n * h, bytes(px[:n * h * im.w]), im.palette)
 
 
+def blank_by_rects(path: str, d: dict) -> None:
+    """Clear, in each copy whose palette palette_tiles lists, every tile
+    outside its rectangles."""
+    im, n = pngio.Image(path), len(d['pal_labels'])
+    h = im.h // n
+    px = bytearray(b''.join(bytes(im.value(x, y)[0] for x in range(im.w)) for y in range(im.h)))
+    names = [lab.rsplit('_pal_', 1)[-1] for lab in d['pal_labels']]
+    for i, name in enumerate(names):
+        rects = [r for pat, rs in d['palette_tiles'].items() if fnmatch.fnmatch(name, pat) for r in rs]
+        if not rects:
+            continue
+        keep = {(x, y) for rx, ry, rw, rh in rects for x in range(rx, rx + rw) for y in range(ry, ry + rh)}
+        for ty in range(h // 8):
+            for tx in range(im.w // 8):
+                if (tx, ty) not in keep:
+                    for y in range(8):
+                        row = (i * h + ty * 8 + y) * im.w + tx * 8
+                        px[row:row + 8] = bytes([16 * i]) * 8
+    pngio.write_indexed(path, im.w, im.h, bytes(px), im.palette)
+
+
 def exists(base: str) -> bool:
     return os.path.exists(base + '.sprites') and os.path.exists(base + '.anim')
 
@@ -82,6 +104,8 @@ def main() -> int:
         os.unlink(base + '.gbapal')
         if d['draw_by_layout']:
             blank_unused(base + '.png', d)
+        if d['palette_tiles']:
+            blank_by_rects(base + '.png', d)
         pngio.set_transparent(base + '.png', range(0, 16 * len(d['pal_labels']), 16))   # color 0 per palette
         if d['trim']:
             pngio.resize_indexed(base + '.png', base + '.png', pngio.trim_box(base + '.png')[0],

@@ -2,7 +2,7 @@
 .thumb
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r2, =0x097FD6AC
+    ldr	r2, =lesson_chapter_start
     add	r1, r0, #1
     lsl	r1, r1, #1
     add	r1, r1, r2

@@ -201,7 +201,7 @@
     movs	r2, #64
     orr	r0, r2
     strb	r0, [r3, #15]
-    ldr	r4, =0x097F3D34
+    ldr	r4, =font_desc_glyphs
     lsl	r0, r1, #30
     lsr	r0, r0, #31
     lsl	r0, r0, #2
@@ -263,7 +263,7 @@
     mov	r8, r3
 .L_loop_3:
     ldrb	r5, [r6, #0]
-    ldr	r0, =0x097D7BD4
+    ldr	r0, =toupper_table
     add	r0, r5, r0
     ldrb	r2, [r0, #0]
     cmp	r2, r5
@@ -280,7 +280,7 @@
     lsl	r0, r0, #31
     lsr	r0, r0, #31
     lsl	r0, r0, #3
-    ldr	r3, =0x097F3D34
+    ldr	r3, =font_desc_glyphs
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
@@ -301,7 +301,7 @@
     lsr	r0, r0, #31
     lsl	r0, r0, #3
     add	r1, r1, r0
-    ldr	r3, =0x097F3D34
+    ldr	r3, =font_desc_glyphs
     add	r1, r1, r3
     ldr	r0, [r1, #0]
     str	r0, [r2, #4]

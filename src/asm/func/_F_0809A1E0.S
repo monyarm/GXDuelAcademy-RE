@@ -89,8 +89,8 @@
     movs	r2, #32
     bl	LoadDataInWordChuncks
     add	r6, r5, #0
-    ldr	r1, =0x09106368
-    ldr	r0, =0x09112A18
+    ldr	r1, =bg_duel_hud_map_0
+    ldr	r0, =bg_duel_hud_map_1
     mov	ip, r0
     ldr	r2, =ui_duel_small_digits
     mov	r8, r2

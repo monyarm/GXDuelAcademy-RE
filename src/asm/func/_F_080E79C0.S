@@ -16,7 +16,7 @@
     neg	r1, r1
     and	r0, r1
     strb	r0, [r2, #8]
-    ldr	r0, =0x097F3D34
+    ldr	r0, =font_desc_glyphs
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
     ldr	r3, =0x097D7A18

@@ -11,7 +11,7 @@
     add	r6, r2, #0
     lsl	r3, r3, #16
     lsr	r1, r3, #24
-    ldr	r2, =0x097F3D24
+    ldr	r2, =font_desc_height
     ldr	r0, =0x02006190
     mov	r9, r0
     ldrb	r4, [r0, #8]
@@ -67,14 +67,14 @@
     ldrb	r0, [r4, #8]
     and	r1, r0
     strb	r1, [r4, #8]
-    ldr	r2, =0x097F3D34
+    ldr	r2, =font_desc_glyphs
     lsl	r1, r1, #30
     lsr	r0, r1, #31
     lsl	r0, r0, #2
     add	r0, r0, r2
     ldr	r2, [r0, #0]
     str	r2, [r4, #4]
-    ldr	r0, =0x097F3D14
+    ldr	r0, =font_desc_width
     lsr	r1, r1, #31
     lsl	r1, r1, #2
     add	r1, r1, r0

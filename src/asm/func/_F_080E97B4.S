@@ -27,7 +27,7 @@
     bne	.L_skip_6
     b	.L_return
 .L_skip_6:
-    ldr	r5, =0x097FD6C4
+    ldr	r5, =lesson_topic_values
     ldrb	r1, [r6, #22]
     lsr	r0, r1, #4
     ldrb	r4, [r6, #23]

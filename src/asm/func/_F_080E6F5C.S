@@ -22,7 +22,7 @@
     mov	r1, r9
     orr	r0, r1
     strb	r0, [r5, #8]
-    ldr	r1, =0x097F3D34
+    ldr	r1, =font_desc_glyphs
     mov	sl, r1
     lsl	r0, r0, #30
     lsr	r0, r0, #31

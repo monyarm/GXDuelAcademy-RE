@@ -39,7 +39,7 @@
     mov	r8, r2
     mov	r0, r8
     bl	StringLength
-    ldr	r2, =0x097F3D14
+    ldr	r2, =font_desc_width
     ldr	r3, =0x02006190
     ldrb	r3, [r3, #8]
     lsl	r1, r3, #30
@@ -217,7 +217,7 @@
     ldr	r4, =0x0946C1F4
     add	r0, r4, #0
     bl	StringLength
-    ldr	r2, =0x097F3D14
+    ldr	r2, =font_desc_width
     ldr	r1, =0x02006190
     ldrb	r1, [r1, #8]
     lsl	r1, r1, #30

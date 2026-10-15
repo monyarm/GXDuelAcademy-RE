@@ -551,7 +551,7 @@ $(STAMP_DIR)/format_shopkeepers.stamp: tools/format_shopkeepers.py tools/format_
 # Image folders a dataset also reads go in DATASET_DIRS_<name>; file names
 # may contain spaces, so a change there forces the format step instead of
 # being listed as prerequisites.
-JSON_DATASETS := calendar credits debug_menu tokens keyboard demo_duels exam field_positions field_stamps pda_mails sfx_direct duel_ids
+JSON_DATASETS := calendar credits debug_menu tokens keyboard demo_duels exam field_positions field_stamps pda_mails sfx_direct duel_ids deck_edit_boxes help_texts tutorial npc_schedules
 DATASET_STAMPS := $(JSON_DATASETS:%=$(STAMP_DIR)/format_%.stamp)
 DATASET_DIRS_tokens := $(PNG_DIR)/cards/tokens $(PNG_DIR)/card_thumbs/tokens
 $(foreach d,$(JSON_DATASETS),$(eval $(STAMP_DIR)/format_$(d).stamp: $(wildcard tools/gxda/$(d).py) \
@@ -581,7 +581,7 @@ $(GENERATED_ASM_DIR)/debug_font.S $(GENERATED_ASM_DIR)/stat_font.S &: tools/font
 	@mkdir -p $(@D)
 	python3 $< format
 
-$(GENERATED_ASM_DIR)/math_tables.S: tools/format_math_tables.py tools/gxda/asmout.py
+$(GENERATED_ASM_DIR)/math_tables.S $(GENERATED_ASM_DIR)/toupper_table.S &: tools/format_math_tables.py tools/gxda/asmout.py
 	@mkdir -p $(@D)
 	python3 $<
 
@@ -640,10 +640,16 @@ $(STAMP_DIR)/format_music.stamp: tools/format_music.py tools/gxda/songs.py tools
 	@touch $@
 
 # Background screens (src/data/bg_screens.jsonc, tools/bg_screens.py).
-BG_SCREEN_DIRS := $(PNG_DIR)/ui/title $(PNG_DIR)/ui/bg $(PNG_DIR)/fx/special_win
+BG_SCREEN_DIRS := $(PNG_DIR)/ui/title $(PNG_DIR)/ui/bg $(PNG_DIR)/fx/final_countdown $(PNG_DIR)/ui/duel/duel_hud.json
 $(STAMP_DIR)/bg_screens.stamp: tools/bg_screens.py $(DATA_DIR)/bg_screens.jsonc $(if $(shell find $(BG_SCREEN_DIRS) -newer $(STAMP_DIR)/bg_screens.stamp 2>/dev/null | head -1),FORCE)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/bg_screens.py format
+	@touch $@
+
+# Scene palette animation steps (tools/scene_palette_steps.py).
+$(STAMP_DIR)/scene_palette_steps.stamp: tools/scene_palette_steps.py $(DATA_DIR)/scene_palette_steps.jsonc $(wildcard $(PNG_DIR)/*/*_steps_*.* $(PNG_DIR)/*/*/*_palettes.*)
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
+	python3 tools/scene_palette_steps.py format
 	@touch $@
 
 # Boot screens (tools/boot_screens.py): src/png/boot/<n>.png.
@@ -672,7 +678,7 @@ $(STAMP_DIR)/export_font.stamp: tools/export_font.py tools/gxda/font.py $(ORIG_R
 $(FONT_SRC): $(STAMP_DIR)/export_font.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(FONT_S): tools/format_font.py tools/gxda/font.py tools/gxda/textcodec.py $(FONT_SRC)
+$(FONT_S) $(GENERATED_ASM_DIR)/font_descriptors.S &: tools/format_font.py tools/gxda/font.py tools/gxda/textcodec.py $(FONT_SRC)
 	@mkdir -p $(@D)
 	python3 tools/format_font.py
 
@@ -681,11 +687,11 @@ $(ROM_FILLER): tools/gen_filler.py
 	@mkdir -p $(@D)
 	python3 $< $@
 
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S $(PACK_DATA_S) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/debug_font.S $(GENERATED_ASM_DIR)/stat_font.S $(GENERATED_ASM_DIR)/math_tables.S $(GENERATED_ASM_DIR)/sound_tables.S $(LINKER_SCRIPT)
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S $(PACK_DATA_S) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(GENERATED_ASM_DIR)/font_descriptors.S $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/scene_palette_steps.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/debug_font.S $(GENERATED_ASM_DIR)/stat_font.S $(GENERATED_ASM_DIR)/math_tables.S $(GENERATED_ASM_DIR)/toupper_table.S $(GENERATED_ASM_DIR)/sound_tables.S $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(GFX_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
-	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/temp.elf
-	$(OBJCOPY) -O binary tmp/temp.elf $@
-	@rm tmp/temp.o tmp/temp.elf
+	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/rebuilt.elf
+	$(OBJCOPY) -O binary tmp/rebuilt.elf $@
+	@rm tmp/temp.o   # tmp/rebuilt.elf stays for symbol lookups (arm-none-eabi-nm)
 	@# Ensure exact size match
 	truncate -r $(ORIG_ROM) $@
 

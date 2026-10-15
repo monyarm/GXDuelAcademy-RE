@@ -86,7 +86,7 @@
     movs	r1, #160
     lsl	r1, r1, #19
     add	r0, r0, r1
-    ldr	r1, =0x090BB838
+    ldr	r1, =card_frame_palettes_token
     movs	r2, #32
     bl	LoadDataInWordChuncks
     b	.L_skip_2
@@ -122,7 +122,7 @@
     movs	r1, #2
     orr	r0, r1
     strb	r0, [r2, #8]
-    ldr	r3, =0x097F3D34
+    ldr	r3, =font_desc_glyphs
     lsl	r1, r0, #30
     lsr	r1, r1, #31
     lsl	r1, r1, #2

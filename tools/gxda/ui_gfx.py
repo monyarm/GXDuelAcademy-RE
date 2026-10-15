@@ -32,7 +32,10 @@ def load() -> dict:
     pads them back (tools/pngpad.py).
     draw_by_layout = each copy shows only the tiles the sprite layouts draw
     with that palette (tiles no layout uses stay in copy 0); otherwise every
-    copy draws the whole sheet."""
+    copy draws the whole sheet.  palette_tiles = {palette name pattern
+    (fnmatch): [[tile x, tile y, width, height], ...]}: the copies of the
+    matching palettes show only those tiles (what the game draws with that
+    palette); other copies show the whole sheet."""
     raw = jsonc.load_jsonc(REGISTRY)
     out = {}
     for name, d in raw.items():
@@ -60,7 +63,8 @@ def load() -> dict:
                          width=d['width'], palettes=p, pal_at=pal_at, own_palettes=not pf and 'view_palettes' not in d, pal_labels=pals,
                          image=f'{base}/sheet' if group else base,
                          layout=int(d['layout'], 16) if 'layout' in d else None, group=group,
-                         trim=bool(d.get('trim')), draw_by_layout=bool(d.get('draw_by_layout')))
+                         trim=bool(d.get('trim')), draw_by_layout=bool(d.get('draw_by_layout')),
+                         palette_tiles=d.get('palette_tiles', {}))
     return out
 
 

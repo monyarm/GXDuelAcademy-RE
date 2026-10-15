@@ -70,7 +70,7 @@
     .word .L_case_3
     .word .L_case_4
 .L_case:
-    ldr	r0, =0x097FD78C
+    ldr	r0, =lesson_titles + 0x30
     lsl	r1, r5, #2
     add	r1, r1, r0
     ldr	r1, [r1, #0]
@@ -82,7 +82,7 @@
     movs	r4, #128
     lsl	r4, r4, #3
     add	r4, sp
-    ldr	r1, =0x097FD78C
+    ldr	r1, =lesson_titles + 0x30
     lsl	r0, r5, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]
@@ -95,7 +95,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r1, =0x097FD78C
+    ldr	r1, =lesson_titles + 0x30
     lsl	r0, r5, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]
@@ -136,7 +136,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r1, =0x097FD78C
+    ldr	r1, =lesson_titles + 0x30
     lsl	r0, r5, #2
     add	r4, r0, r1
     ldr	r0, [r4, #0]

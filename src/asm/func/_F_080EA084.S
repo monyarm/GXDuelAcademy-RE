@@ -210,7 +210,7 @@
     and	r3, r1
     cmp	r3, #0
     beq	.L_skip_6
-    ldr	r5, =0x097FD6C4
+    ldr	r5, =lesson_topic_values
     ldr	r6, =0x0202B000
     ldrb	r1, [r6, #22]
     lsr	r0, r1, #4

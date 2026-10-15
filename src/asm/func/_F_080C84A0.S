@@ -79,7 +79,7 @@
     ldrb	r2, [r1, #8]
     and	r0, r2
     strb	r0, [r1, #8]
-    ldr	r2, =0x097F3D34
+    ldr	r2, =font_desc_glyphs
     lsl	r0, r0, #31
     lsr	r0, r0, #31
     lsl	r0, r0, #3

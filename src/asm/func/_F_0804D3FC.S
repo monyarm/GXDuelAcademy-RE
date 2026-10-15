@@ -215,7 +215,7 @@
     lsl	r5, r5, #3
     add	r3, r3, r5
     strb	r2, [r3, #0]
-    ldr	r6, =0x097D9524
+    ldr	r6, =table_17D9524
     ldrb	r2, [r1, #0]
     lsl	r0, r2, #2
     add	r0, r0, r2
@@ -383,7 +383,7 @@
     movs	r0, #100
     b	.L_return
 .L_case_3:
-    ldr	r3, =0x097D9524
+    ldr	r3, =table_17D9524
     ldr	r1, =0x020278D0
     ldr	r2, =0x00000816
     add	r1, r1, r2

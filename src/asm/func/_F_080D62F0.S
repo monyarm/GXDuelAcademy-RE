@@ -24,7 +24,7 @@
     lsr	r3, r0, #16
 .L_skip:
     ldr	r2, =0x050002EE
-    ldr	r1, =0x097F3808
+    ldr	r1, =password_color_ramp
     lsl	r0, r3, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

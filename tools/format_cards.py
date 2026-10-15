@@ -111,6 +111,7 @@ def write_card_ordinals(cards: list, path: str) -> None:
         f.write('@ docstring in tools/format_cards.py); emitted verbatim from\n')
         f.write('@ src/data/card.json to keep the rebuild byte-identical.\n')
         f.write('.balign 4\n')
+        f.write(f'card_total_number:\n    .word {len(cards)}\n')
         f.write('card_number_to_id:\n')
         f.write('    .hword 0x0000               @ card 0: dummy entry\n')
         for index, card in enumerate(cards, 1):

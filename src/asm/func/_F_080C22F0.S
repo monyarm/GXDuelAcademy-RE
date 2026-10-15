@@ -18,7 +18,7 @@
     cmp	r4, #8
     ble	.L_loop
     ldr	r0, =0x06007CC0
-    ldr	r1, =0x09504478
+    ldr	r1, =ui_pda_progress_bar_pal
     ldr	r6, =0x00001111
     add	r3, r6, #0
     add	r2, r0, #0

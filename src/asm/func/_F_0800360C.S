@@ -334,7 +334,7 @@
     bne	.L_skip_33
     movs	r4, #3
 .L_skip_33:
-    ldr	r2, =0x097F3D34
+    ldr	r2, =font_desc_glyphs
     ldrb	r0, [r6, #8]
     lsl	r1, r0, #30
     lsr	r1, r1, #31

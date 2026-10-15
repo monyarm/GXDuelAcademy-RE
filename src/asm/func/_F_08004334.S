@@ -84,7 +84,7 @@
     cmp	r5, r0
     blt	.L_loop_2
 .L_skip_7:
-    ldr	r4, =0x097D5F40
+    ldr	r4, =table_17D5F40
     ldr	r3, =0x0000FFFF
     mov	r0, r8
     lsl	r2, r0, #2
@@ -131,7 +131,7 @@
     mov	r2, sl
     add	r1, r2, r6
     lsl	r1, r1, #1
-    ldr	r3, =0x097D5F40
+    ldr	r3, =table_17D5F40
     add	r1, r1, r3
     ldrh	r1, [r1, #0]
     ldrh	r4, [r7, #4]

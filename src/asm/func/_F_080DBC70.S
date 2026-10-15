@@ -63,7 +63,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r0, =0x097F3B08
+    ldr	r0, =table_17F3B08
     bl	F_080DBBC0
 .L_return:
     pop	{r4, r5}

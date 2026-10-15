@@ -2,7 +2,7 @@
 .thumb
     push	{r4, r5, lr}
     sub	sp, #4
-    ldr	r1, =0x097F37EC
+    ldr	r1, =table_17F37EC
     ldr	r4, =0x0202B0C0
     ldrb	r2, [r4, #16]
     lsl	r0, r2, #28

@@ -129,7 +129,7 @@
     lsr	r1, r1, #31
     lsl	r1, r1, #3
     add	r0, r0, r1
-    ldr	r3, =0x097F3D34
+    ldr	r3, =font_desc_glyphs
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     mov	r4, r9

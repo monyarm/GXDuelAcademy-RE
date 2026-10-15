@@ -12,6 +12,12 @@ Per screen (file offsets in the registry):
                       the map is copied by a code loop that also draws
                       tile 0)
   map_table           {at}: a pointer table naming the maps in order
+  tiles_from          [{at, size, vram_tile}] instead of tiles / tiles_size:
+                      the maps draw tile blocks owned elsewhere (file offset,
+                      byte size, VRAM tile number of its first tile); the
+                      screen owns only its maps (and palettes), its PNGs are
+                      previews and the maps are edited in the sidecar
+  first_tile (per map) overrides the screen's for that map
   sized               the tile block and the maps carry a u32 byte count
                       before them (the label marks it; "tiles"/"at" stay the
                       data offsets) and are padded to 16 bytes after
@@ -55,7 +61,11 @@ def _int(v):
 def screens() -> dict:
     out = {}
     for name, s in jsonc.load_jsonc(REGISTRY).items():
-        s = dict(s, tiles=_int(s['tiles']), tiles_size=_int(s['tiles_size']))
+        if 'tiles_from' in s:
+            s = dict(s, tiles=None, tiles_size=0, first_tile=s.get('first_tile', 0),
+                     tiles_from=[{k: _int(v) for k, v in b.items()} for b in s['tiles_from']])
+        else:
+            s = dict(s, tiles=_int(s['tiles']), tiles_size=_int(s['tiles_size']), tiles_from=[])
         for key in ('maps', 'palettes', 'view_palettes'):
             s[key] = [dict(m, at=_int(m['at'])) for m in s.get(key, [])]
         if 'palette_sets' in s:
@@ -134,8 +144,8 @@ def _render(s: dict, m: dict, cells: list, tiles: list, remap, shown: set) -> by
     w = 8 * m['width']
     px = bytearray(w * 8 * m['rows'])
     for i, e in enumerate(cells):
-        t = (e & 0x3FF) - s['first_tile']
-        if (m.get('zero_is_blank', True) and not e & 0x3FF) or not 0 <= t < len(tiles):
+        t = (e & 0x3FF) - m.get('first_tile', s['first_tile'])
+        if (m.get('zero_is_blank', True) and not e & 0x3FF) or not 0 <= t < len(tiles) or tiles[t] is None:
             continue
         shown.add(t)
         bank = remap((e >> 12) + m.get('bank_offset', 0) & 15)
@@ -150,8 +160,7 @@ def export(force: bool) -> None:
         if not force and os.path.exists(side_path):
             continue
         os.makedirs(os.path.dirname(side_path), exist_ok=True)
-        block = rom.read(s['tiles'], s['tiles_size'])
-        tiles = [block[32 * k:32 * k + 32] for k in range(len(block) // 32)]
+        tiles = _tiles(s)
         pal, shown, slots, own = _palette(s), set(), _slots(s), _set_banks(s)
         maps = []
         for k, m in enumerate(s['maps']):
@@ -180,8 +189,23 @@ def export(force: bool) -> None:
         high = {f"{p['at']:X}": [i for i, c in enumerate(_colors(p['at'], p['colors'])) if c & 0x8000]
                 for p in s['palettes'] + _sets(s)}
         with open(side_path, 'w', encoding='utf-8') as f:
-            json.dump({'maps': maps, 'hidden_tiles': {str(t): tiles[t].hex() for t in range(len(tiles)) if t not in shown},
+            json.dump({'maps': maps, 'hidden_tiles': {} if s['tiles_from'] else
+                       {str(t): tiles[t].hex() for t in range(len(tiles)) if t not in shown},
                        'palette_high_bits': high}, f)
+
+
+def _tiles(s: dict) -> list:
+    """Tiles by index (map tile - first_tile): the owned block, or the
+    foreign blocks at their VRAM tile numbers (None where nothing is)."""
+    if not s.get('tiles_from'):
+        block = rom.read(s['tiles'], s['tiles_size'])
+        return [block[32 * k:32 * k + 32] for k in range(len(block) // 32)]
+    tiles = [None] * 1024
+    for b in s['tiles_from']:
+        block = rom.read(b['at'], b['size'])
+        for k in range(len(block) // 32):
+            tiles[b['vram_tile'] + k] = block[32 * k:32 * k + 32]
+    return tiles
 
 
 def _sets(s: dict) -> list:
@@ -203,6 +227,9 @@ def build(name: str, s: dict) -> dict:
     for k, m in enumerate(s['maps']):
         cells = [int(e, 16) for e in side['maps'][k]]
         out[f'bg_{name}_map_{k}'] = struct.pack(f'<{len(cells)}H', *cells)
+        if s['tiles_from']:     # foreign tiles: the PNG is a preview
+            assert not s['palettes'] and 'palette_sets' not in s, f'{name}: owned palettes need owned tiles'
+            continue
         path = _png(s, name, k) if slots is not None else _variant_paths(s, name, k)[0]
         im = pngio.Image(path)
         copies = len(slots) if slots is not None else 1
@@ -220,8 +247,9 @@ def build(name: str, s: dict) -> dict:
                 assert v >> 4 == bank, f'{path}: cell {i} uses colors outside bank {bank}'
                 nib[(7 - y if e >> 11 & 1 else y) * 8 + (7 - x if e >> 10 & 1 else x)] = v & 15
             tiles[t] = bytes(nib[j] | nib[j + 1] << 4 for j in range(0, 64, 2))
-    assert all(t is not None for t in tiles), f'{name}: tiles missing'
-    out[f'bg_{name}'] = b''.join(tiles)
+    if not s['tiles_from']:
+        assert all(t is not None for t in tiles), f'{name}: tiles missing'
+        out[f'bg_{name}'] = b''.join(tiles)
     for i, p in enumerate(s['palettes']):
         high = set(side['palette_high_bits'][f"{p['at']:X}"])
         cols = [bgr(*im0.palette[16 * p['bank'] + c]) | (0x8000 if c in high else 0) for c in range(p['colors'])]
@@ -243,7 +271,8 @@ def build(name: str, s: dict) -> dict:
 
 def objects(name: str, s: dict) -> list[tuple[int, str]]:
     """(file offset, label) of every object, for placing the includes."""
-    objs = [(s['tiles'], f'bg_{name}')] + [(m['at'], f'bg_{name}_map_{k}') for k, m in enumerate(s['maps'])]
+    objs = [] if s['tiles_from'] else [(s['tiles'], f'bg_{name}')]
+    objs += [(m['at'], f'bg_{name}_map_{k}') for k, m in enumerate(s['maps'])]
     objs += [(p['at'], f'bg_{name}_pal_{i}') for i, p in enumerate(s['palettes'])]
     if 'palette_sets' in s:
         objs.append((s['palette_sets']['at'], f'bg_{name}_palettes'))

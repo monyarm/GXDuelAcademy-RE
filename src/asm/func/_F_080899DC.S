@@ -89,7 +89,7 @@
     lsl	r1, r3, #30
     lsr	r1, r1, #31
     lsl	r1, r1, #2
-    ldr	r4, =0x097F3D1C
+    ldr	r4, =font_desc_width + 8
     add	r1, r1, r4
     ldr	r1, [r1, #0]
     mul	r0, r1
@@ -188,7 +188,7 @@
     lsl	r1, r2, #30
     lsr	r1, r1, #31
     lsl	r1, r1, #2
-    ldr	r3, =0x097F3D1C
+    ldr	r3, =font_desc_width + 8
     add	r1, r1, r3
     ldr	r1, [r1, #0]
     mul	r0, r1
@@ -266,7 +266,7 @@
     lsl	r0, r4, #30
     lsr	r0, r0, #31
     lsl	r0, r0, #2
-    ldr	r1, =0x097F3D1C
+    ldr	r1, =font_desc_width + 8
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #1
@@ -344,7 +344,7 @@
     lsl	r1, r3, #30
     lsr	r1, r1, #31
     lsl	r1, r1, #2
-    ldr	r4, =0x097F3D1C
+    ldr	r4, =font_desc_width + 8
     add	r1, r1, r4
     ldr	r1, [r1, #0]
     mul	r0, r1
@@ -459,7 +459,7 @@
     lsl	r1, r3, #30
     lsr	r1, r1, #31
     lsl	r1, r1, #2
-    ldr	r4, =0x097F3D1C
+    ldr	r4, =font_desc_width + 8
     add	r1, r1, r4
     ldr	r1, [r1, #0]
     mul	r0, r1
@@ -585,7 +585,7 @@
     bl	F_080E03B8
     add	r0, r4, #0
     bl	StringLength
-    ldr	r2, =0x097F3D14
+    ldr	r2, =font_desc_width
     ldr	r1, =0x02006190
     ldrb	r1, [r1, #8]
     lsl	r1, r1, #30
@@ -694,7 +694,7 @@
     lsl	r1, r3, #30
     lsr	r1, r1, #31
     lsl	r1, r1, #2
-    ldr	r4, =0x097F3D1C
+    ldr	r4, =font_desc_width + 8
     add	r1, r1, r4
     ldr	r1, [r1, #0]
     mul	r0, r1
@@ -773,7 +773,7 @@
     lsl	r0, r1, #30
     lsr	r0, r0, #31
     lsl	r0, r0, #2
-    ldr	r2, =0x097F3D1C
+    ldr	r2, =font_desc_width + 8
     add	r0, r0, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #1
@@ -856,7 +856,7 @@
     lsl	r1, r4, #30
     lsr	r1, r1, #31
     lsl	r1, r1, #2
-    ldr	r2, =0x097F3D1C
+    ldr	r2, =font_desc_width + 8
     add	r1, r1, r2
     ldr	r1, [r1, #0]
     mul	r0, r1
@@ -970,7 +970,7 @@
     lsl	r1, r4, #30
     lsr	r1, r1, #31
     lsl	r1, r1, #2
-    ldr	r2, =0x097F3D1C
+    ldr	r2, =font_desc_width + 8
     add	r1, r1, r2
     ldr	r1, [r1, #0]
     mul	r0, r1
@@ -1049,7 +1049,7 @@
     lsl	r0, r3, #30
     lsr	r0, r0, #31
     lsl	r0, r0, #2
-    ldr	r4, =0x097F3D1C
+    ldr	r4, =font_desc_width + 8
     add	r0, r0, r4
     ldr	r0, [r0, #0]
     lsl	r0, r0, #1

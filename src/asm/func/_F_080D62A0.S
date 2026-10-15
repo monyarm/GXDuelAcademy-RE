@@ -21,7 +21,7 @@
     movs	r2, #224
     lsl	r2, r2, #11
     and	r2, r0
-    ldr	r1, =0x09539754
+    ldr	r1, =ui_password_ui_password_digits_pal_glow_0
     lsr	r2, r2, #11
     add	r1, r2, r1
     ldr	r0, =0x05000280

@@ -31,12 +31,12 @@
     beq	.L_skip_5
     b	.L_return
 .L_skip_3:
-    ldr	r1, =0x097EDD70
+    ldr	r1, =table_17EDD70
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r1, =0x097EDD8A
+    ldr	r1, =table_17EDD8A
     b	.L_skip_6
     .ltorg
 .L_skip_4:

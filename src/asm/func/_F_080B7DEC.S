@@ -44,7 +44,7 @@
     neg	r1, r1
     and	r0, r1
     strb	r0, [r2, #8]
-    ldr	r0, =0x097F3D34
+    ldr	r0, =font_desc_glyphs
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
     movs	r0, #2
@@ -79,7 +79,7 @@
     lsl	r1, r1, #8
     mov	r2, sl
     orr	r1, r2
-    ldr	r4, =0x097EF919
+    ldr	r4, =deck_screen_records + 1
     add	r4, r7, r4
     movs	r0, #2
     movs	r2, #15

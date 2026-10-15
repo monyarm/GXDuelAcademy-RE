@@ -105,6 +105,14 @@
     "maps": [{"at": "0x1513F30", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false},
              {"at": "0x15143E0", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false},
              {"at": "0x1514890", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false}]},
+  // Duel screen HUD maps (_F_0809A1E0), BG char base 3: number_glyphs at VRAM
+  // tile 2, the room's frame tiles at 64 (shown with the default room);
+  // the first map is copied with +1 per entry, the second as it is
+  "duel_hud": {"dir": "ui/duel",
+    "tiles_from": [{"at": "0x1105B88", "size": "0x7C0", "vram_tile": 2}, {"at": "0x1106848", "size": "0x1000", "vram_tile": 64}],
+    "maps": [{"at": "0x1106368", "width": 30, "rows": 20, "first_tile": -1, "name": "duel_hud_frame"},
+             {"at": "0x1112A18", "width": 30, "rows": 20, "name": "duel_hud_back"}],
+    "view_palettes": [{"at": "0x1112EC8", "colors": 112, "bank": 0}, {"at": "0x1112878", "colors": 16, "bank": 9}]},
   // Gray panels (_F_080C7AA4): map entries + 1 (tile 0 blank), bank 1 takes
   // the dorm palette (Slifer / Ra / Obelisk)
   "gray_panels": {"dir": "ui/bg", "tiles": "0x150F9F4", "tiles_size": "0x1500", "first_tile": 1,

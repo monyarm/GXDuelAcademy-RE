@@ -9,7 +9,7 @@
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #0
-    ldr	r1, =0x097EDD48
+    ldr	r1, =table_17EDD48
     b	.L_skip_2
     .ltorg
 .L_loop:

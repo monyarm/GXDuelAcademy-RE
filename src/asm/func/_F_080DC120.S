@@ -70,7 +70,7 @@
     ldrh	r0, [r2, #0]
     cmp	r0, r1
     bne	.L_skip_6
-    ldr	r0, =0x097F3B16
+    ldr	r0, =table_17F3B16
     bl	F_080DBBC0
     ldr	r0, [r6, #0]
     add	r0, r0, r4
@@ -235,7 +235,7 @@
     b	.L_return
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x097F3B24
+    ldr	r0, =table_17F3B24
     bl	F_080DBBC0
     b	.L_skip_20
     .ltorg

@@ -7,7 +7,7 @@
     lsr	r5, r0, #16
     lsl	r1, r1, #16
     lsr	r7, r1, #16
-    ldr	r1, =0x097F322C
+    ldr	r1, =table_17F322C
     ldr	r0, =0x0203B710
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28

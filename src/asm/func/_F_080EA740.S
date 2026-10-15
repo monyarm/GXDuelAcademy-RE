@@ -19,7 +19,7 @@
     movs	r0, #32
     movs	r1, #2
     bl	F_080DEE70
-    ldr	r0, =0x097FD760
+    ldr	r0, =lesson_titles + 4
     lsl	r4, r5, #2
     add	r4, r4, r0
     ldr	r3, [r4, #0]

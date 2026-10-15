@@ -111,7 +111,7 @@
     and	r0, r3
     mov	r4, sl
     strb	r0, [r4, #16]
-    ldr	r2, =0x097F3D34
+    ldr	r2, =font_desc_glyphs
     lsl	r0, r1, #30
     lsr	r0, r0, #31
     lsl	r0, r0, #2

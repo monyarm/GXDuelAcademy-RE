@@ -183,7 +183,7 @@
     movs	r2, #128
     bl	LoadDataInWordChuncks
     ldr	r0, =0x05000340
-    ldr	r1, =0x09142DE4
+    ldr	r1, =ui_duel_checkbox_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =0x050002E0
@@ -350,7 +350,7 @@
     neg	r1, r1
     and	r0, r1
     strb	r0, [r2, #8]
-    ldr	r1, =0x097F3D34
+    ldr	r1, =font_desc_glyphs
     lsl	r0, r0, #31
     lsr	r0, r0, #31
     lsl	r0, r0, #3

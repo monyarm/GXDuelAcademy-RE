@@ -440,7 +440,7 @@ FormatTextProcessor:
     movs	r2, #8
     orr	r0, r2
     strb	r0, [r5, #15]
-    ldr	r2, =0x097F3D34
+    ldr	r2, =font_desc_glyphs
     lsl	r0, r1, #30
     lsr	r0, r0, #31
     lsl	r0, r0, #2
@@ -552,7 +552,7 @@ FormatTextProcessor:
     and	r0, r6
     orr	r0, r3
     strb	r0, [r2, #15]
-    ldr	r3, =0x097F3D34
+    ldr	r3, =font_desc_glyphs
     lsl	r0, r1, #30
     lsr	r0, r0, #31
     lsl	r0, r0, #2

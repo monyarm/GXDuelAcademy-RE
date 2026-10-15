@@ -192,7 +192,7 @@
     cmp	r0, #26
     bhi	.L_skip_13
     ldr	r0, =0x050003C0
-    ldr	r1, =0x090BB838
+    ldr	r1, =card_frame_palettes_token
     movs	r2, #32
     bl	LoadDataInWordChuncks
     b	.L_skip_14

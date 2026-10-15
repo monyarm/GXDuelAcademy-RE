@@ -39,14 +39,14 @@ ReplaceMonsterOrSpellInTemplate:
     .word .L_case
     .word .L_case
 .L_case_4:
-    ldr	r1, =0x097D5F64
+    ldr	r1, =table_17D5F64
     add	r0, r2, #0
     bl	F_080E1E08
     add	r2, r0, #0
     ldr	r1, =0x02004CC8
     bl	F_080E1E08
     add	r2, r0, #0
-    ldr	r1, =0x097D5F68
+    ldr	r1, =table_17D5F68
     bl	F_080E1E08
     add	r2, r0, #0
     add	r4, #2
@@ -63,7 +63,7 @@ ReplaceMonsterOrSpellInTemplate:
 .L_skip_2:
     cmp	r5, #0
     beq	.L_case_2
-    ldr	r1, =0x097D5F6C
+    ldr	r1, =table_17D5F6C
     add	r0, r2, #0
     bl	F_080E1E08
     add	r2, r0, #0
@@ -74,7 +74,7 @@ ReplaceMonsterOrSpellInTemplate:
 .L_skip_3:
     cmp	r6, #0
     beq	.L_case_2
-    ldr	r1, =0x097D5F70
+    ldr	r1, =table_17D5F70
     add	r0, r2, #0
     bl	F_080E1E08
     add	r2, r0, #0
@@ -82,7 +82,7 @@ ReplaceMonsterOrSpellInTemplate:
 .L_skip_4:
     bl	F_080E1E08
     add	r2, r0, #0
-    ldr	r1, =0x097D5F68
+    ldr	r1, =table_17D5F68
     bl	F_080E1E08
     add	r2, r0, #0
     add	r4, #3
@@ -90,14 +90,14 @@ ReplaceMonsterOrSpellInTemplate:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
-    ldr	r1, =0x097D5F6C
+    ldr	r1, =table_17D5F6C
     add	r0, r2, #0
     bl	F_080E1E08
     add	r2, r0, #0
     add	r1, r5, #0
     bl	F_080E1E08
     add	r2, r0, #0
-    ldr	r1, =0x097D5F68
+    ldr	r1, =table_17D5F68
     bl	F_080E1E08
     add	r2, r0, #0
     add	r4, #2

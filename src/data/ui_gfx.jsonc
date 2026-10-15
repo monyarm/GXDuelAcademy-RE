@@ -1,4 +1,9 @@
 {
+  // Unreferenced tile blocks, not identified yet (shown with the nearest palette)
+  "tiles_150E5E4": {"dir": "ui/unused", "tiles": "0x150E5E4", "size": "0x2A0", "width": 7, "view_palettes": "0x150E5C4"},
+  "tiles_1539C14": {"dir": "ui/unused", "tiles": "0x1539C14", "size": "0x100", "width": 8, "view_palettes": "0x1539D14"},
+  "tiles_1467AE0": {"dir": "ui/unused", "tiles": "0x1467AE0", "size": "0x80", "width": 4, "palettes": "0x1467B60"},
+  "tile_1106348": {"dir": "ui/unused", "tiles": "0x1106348", "size": "0x20", "width": 1, "view_palettes": "0x1112878"},
   "slot_blink": {"dir": "ui/deck", "tiles": "0x153500C", "size": "0x40", "width": 2, "palettes": "0x153504C", "names": ["0", "1", "2", "3"]},   // BG, palette cycled (_F_080D474C, _F_080D4788)
   "yellow_grid": {"dir": "ui/bg_tiles", "tiles": "0x1528EE8", "size": "0xC0", "width": 6, "view_palettes": "0x15289D8"},   // _F_080D6EDC, drawn with scene_text_background's palette
   "grass": {"dir": "ui/bg_tiles", "tiles": "0x14F59D8", "size": "0x80", "width": 2, "palettes": "0x14F5A58"},   // _F_080C23E4 (it copies 0x100, reading past the palette)
@@ -39,8 +44,9 @@
   // ROM order, each its own src/png/<dir>/<asset>/<name>.png (all of an
   // asset's PNGs must keep the same tiles).
   // "trim": true drops blank columns on the right of the image.
-  "frame_small": {"dir": "ui/card_info", 
-    "tiles": "0x10BB858", "width": 8, "palettes": "0x10BC058", "trim": true,
+  "frame_small": {"dir": "ui/card_info",
+    "tiles": "0x10BB858", "width": 8, "trim": true,
+    "palettes": "0x10BC058",
     "names": ["normal", "effect", "fusion", "ritual", "spell", "trap", "token"]
   },
   "number_glyphs": {"dir": "ui/duel", 
@@ -124,7 +130,7 @@
   // offices = Classroom/Principal/Crowler, outdoors = school and dorm fronts;,
   // default when a flag is set): 128-tile sheet + palette each, drawn by the,
   // maps at 0x1106368 / 0x1112A18; their pointer tables are in main.S.,
-  "default": {"dir": "ui/room_frames", "tiles": "0x1106848", "size": "0x1000", "width": 16, "palettes": "0x1112878"},
+  "default": {"dir": "ui/room_frames", "tiles": "0x1106848", "size": "0x1000", "width": 16, "palettes": "0x1112878", "names": ["main", "unused"]},
   "duel_arena": {"dir": "ui/room_frames", "tiles": "0x1107848", "size": "0x1000", "width": 16, "palettes": "0x11128B8"},
   "test_room": {"dir": "ui/room_frames", "tiles": "0x1108848", "size": "0x1000", "width": 16, "palettes": "0x11128D8"},
   "offices": {"dir": "ui/room_frames", "tiles": "0x1109848", "size": "0x1000", "width": 16, "palettes": "0x11128F8"},
@@ -166,7 +172,7 @@
   "zone_parts": {"dir": "ui/duel", "tiles": "0x1115688", "size": "0x700", "width": 4, "palettes_from": "number_glyphs/normal"},
   "special_win_a": {"dir": "fx", "tiles": "0x1119DAC", "size": "0x100", "width": 4, "palettes": "0x1119FAC"},
   "special_win_b": {"dir": "fx", "tiles": "0x1119EAC", "size": "0x100", "width": 4, "palettes_from": "special_win_a"},
-  "checkbox": {"dir": "ui/duel", "tiles": "0x1142D64", "size": "0x80", "width": 2, "view_palettes": "0x10BDAB8"},   // the Spell/Trap icons' palette (icon_sets.jsonc)
+  "checkbox": {"dir": "ui/duel", "tiles": "0x1142D64", "size": "0x80", "width": 2, "palettes": "0x1142DE4"},   // palette: OBJ bank 10 (_F_0808C658)
   "frame": {"dir": "ui/card_info", "tiles": "0x12706F0", "size": "0x980", "width": 19, "palettes": "0x1271070"},
   "digits": {"dir": "ui/card_info", "tiles": "0x1271090", "size": "0x160", "width": 11, "palettes_from": "frame"},
   "lr_buttons": {"dir": "ui/card_info", "tiles": "0x1271810", "size": "0x180", "width": 6, "palettes": "0x1514D40"},
@@ -197,10 +203,10 @@
   "menu_icons": {"dir": "ui/pda", "tiles": "0x14F3CE4", "size": "0x900", "width": 12, "palettes": "0x14F45E4", "names": ["0", "1", "2", "3"]},
   "icon_2": {"dir": "ui/pda", "tiles": "0x14F47E4", "size": "0x200", "width": 4, "palettes": "0x14F49E4"},
   "vs_icons": {"dir": "ui/pda", "tiles": "0x14F4A04", "size": "0x240", "width": 6, "palettes": "0x14F4C44"},
-  "hexagon": {"dir": "ui/pda", "tiles": "0x14F4C64", "size": "0x200", "width": 4, "palettes_from": "menu_icons/0"},
+  "hexagon": {"dir": "ui/pda", "tiles": "0x14F4C64", "size": "0x200", "width": 4, "palettes": "0x14F4E64"},
   "record_labels": {"dir": "ui/pda", "tiles": "0x14F4E84", "size": "0x240", "width": 9, "palettes": "0x14F50C4"},
   "record_digits": {"dir": "ui/pda", "tiles": "0x14F50E4", "size": "0x2c0", "width": 11, "palettes": "0x14F53A4"},
-  "progress_bar": {"dir": "ui/pda", "tiles": "0x1504378", "size": "0x100", "width": 8, "palettes_from": "number_glyphs/normal"},
+  "progress_bar": {"dir": "ui/pda", "tiles": "0x1504378", "size": "0x100", "width": 8, "palettes": "0x1504478"},
   "mail_icon": {"dir": "ui/pda", "tiles": "0x1504498", "size": "0x100", "width": 4, "palettes": "0x1504598"},
   "schedule_panels": {"dir": "ui/pda", "tiles": "0x1507FB8", "size": "0x2100", "width": 22, "palettes": "0x150A0B8"},
   "grid": {"dir": "ui/calendar", "tiles": "0x150C144", "size": "0x1860", "width": 13, "palettes": "0x150D9A4"},
@@ -214,8 +220,24 @@
   "ui_pack_icons": {"dir": "ui/pack", "tiles": "0x1529E68", "size": "0x300", "width": 12, "palettes": "0x152A168"},
   "buttons": {"dir": "ui/pack", "tiles": "0x152A188", "size": "0x900", "width": 18, "palettes": "0x152AA88"},
   "opening_bits": {"dir": "ui/pack", "tiles": "0x152EC64", "size": "0x60", "width": 3, "palettes_from": "card_backs"},
-  "complete_new": {"dir": "ui/pack", "tiles": "0x15350CC", "size": "0x1e0", "width": 5, "palettes_from": "ui_elements"},
-  "ui_password_digits": {"dir": "ui/password", "tiles": "0x1538B54", "size": "0xc00", "width": 24, "palettes": "0x1529BA8"},
+  "complete_new": {"dir": "ui/pack", "tiles": "0x15350CC", "size": "0x1e0", "width": 5, "palettes": "0x15352AC"},
+  // Password screen OBJ palettes (0x1539754, _F_080D6404 / _F_080D62A0), all
+  // drawn on this sheet: glow_0-7 cycle in bank 4 (cursor tiles 70-71, the
+  // label from D_097F3838, tile 64, the bank-4 swirl copy; glow_0 also stays
+  // in bank 3 for the 3-frame cursor tiles 70/72/74 and tile 20, _F_080D7284),
+  // entered = banks 6-7 (entered characters; bank 7 = the one at the cursor,
+  // _F_080D6ACC / _F_080D6B68), empty_slot = bank 5 (tile 0 of empty slots);
+  // unread_* are never loaded
+  "ui_password_digits": {"dir": "ui/password", "tiles": "0x1538B54", "size": "0xc00", "width": 24,
+    "palettes": ["0x1529BA8", "0x1539754", "0x1539774", "0x1539794", "0x15397B4", "0x15397D4", "0x15397F4", "0x1539814", "0x1539834", "0x1539854", "0x1539874", "0x1539894", "0x15398B4", "0x15398D4", "0x15398F4"],
+    "names": ["main", "glow_0", "glow_1", "glow_2", "glow_3", "glow_4", "glow_5", "glow_6", "glow_7", "entered", "unread_9", "unread_10", "empty_slot", "unread_12", "unread_13"],
+    // tiles drawn with each palette (OBJ VRAM 2D, the sheet at tile 128):
+    // glow: the 8x8 arrows (tiles 70-71, _F_080D6BE4), the "-ERROR-" label
+    // letters E R - 0 (_F_080D6BA8, D_097F3838) and the 32x32 orb
+    // (_F_080D6C5C, also with glow_0 in bank 3); entered: the digits 0-9;
+    // empty_slot: the 0 glyph (_F_080D6ACC)
+    "palette_tiles": {"glow_*": [[6, 2, 2, 1], [0, 0, 2, 2], [0, 2, 6, 2], [20, 0, 4, 4]],
+                      "entered": [[0, 0, 20, 2]], "empty_slot": [[0, 0, 2, 2]]}},
   "swirl": {"dir": "ui/password", "tiles": "0x1539914", "size": "0x300", "width": 8, "palettes": "0x1539D14"},
   // BG tile sets whose screen maps are built by code (loaders named per entry),
   // >>> arrows drawn by _F_08000230 as a 2x2 sprite or BG tiles (the pointer

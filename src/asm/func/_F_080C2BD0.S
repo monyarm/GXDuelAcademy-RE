@@ -38,7 +38,7 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_5
-    ldr	r2, =0x097F3248
+    ldr	r2, =table_17F3248
     ldr	r0, =0x0203B710
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #28
@@ -60,7 +60,7 @@
     bl	F_080E2DF4
 .L_skip_5:
     movs	r5, #0
-    ldr	r7, =0x097F3248
+    ldr	r7, =table_17F3248
 .L_loop:
     lsl	r3, r5, #1
     ldr	r0, =0x0200A1D0
@@ -151,7 +151,7 @@
     bx	r1
     push	{lr}
     lsl	r0, r0, #16
-    ldr	r1, =0x097F3248
+    ldr	r1, =table_17F3248
     ldrb	r3, [r1, #0]
     add	r3, #143
     ldrh	r1, [r1, #0]

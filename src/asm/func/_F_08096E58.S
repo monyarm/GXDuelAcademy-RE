@@ -46,7 +46,7 @@
     ldrb	r0, [r2, #8]
     orr	r1, r0
     strb	r1, [r2, #8]
-    ldr	r3, =0x097F3D34
+    ldr	r3, =font_desc_glyphs
     lsl	r0, r1, #30
     lsr	r0, r0, #31
     lsl	r0, r0, #2

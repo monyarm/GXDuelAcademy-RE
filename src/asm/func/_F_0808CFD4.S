@@ -15,7 +15,7 @@
     ldr	r1, =ui_duel_text_phases_pal_0
     movs	r2, #128
     bl	LoadDataInWordChuncks
-    ldr	r0, =0x0911AA8C
+    ldr	r0, =duel_text_phases_tiles
     lsl	r5, r4, #2
     add	r0, r5, r0
     ldr	r1, [r0, #0]
@@ -28,7 +28,7 @@
     movs	r2, #16
     bl	F_080E3D74
     ldr	r4, =0x020281AC
-    ldr	r0, =0x0911E294
+    ldr	r0, =duel_text_phases_layouts
     add	r0, r5, r0
     ldr	r1, [r0, #0]
     ldr	r2, =0x0200000A

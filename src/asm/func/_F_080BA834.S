@@ -44,7 +44,7 @@
     movs	r1, #2
     orr	r0, r1
     strb	r0, [r2, #8]
-    ldr	r3, =0x097F3D34
+    ldr	r3, =font_desc_glyphs
     lsl	r1, r0, #30
     lsr	r1, r1, #31
     lsl	r1, r1, #2
