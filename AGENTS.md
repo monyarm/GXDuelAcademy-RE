@@ -64,6 +64,14 @@
 - For a focused lossless check, run `python3 tools/roundtrip_check.py <path-to-bin-or-4bpp> <width>`; the input needs a matching `.gbapal` and optional `.bitcorr`.
 - `tools/round_robin_gfx.sh <directory> <width>` performs the same conversion loop over `.bin` files; verify the resulting binaries before using them in a rebuild.
 
+## C Decompilation
+
+- Toolchain: agbcc `-O2 -mthumb-interwork` (confirmed by matching output; gcc 2.9x + the SDK's libagbsyscall/libgcc/newlib at the end of the code region). Not checked in: pret's prebuilt agbcc release unpacked into gitignored `tools/agbcc/` (on NixOS, point its ELF interpreter at the system glibc with `nix run nixpkgs#patchelf -- --set-interpreter ...`), asmlift via `npm install --prefix tools/asmlift @asmlift/cli`. No leaked SDK material.
+- Build: `src/c/<name>.c` (`#include "global.h"`) is preprocessed, compiled by agbcc into `tmp/generated/c/<name>.s` (`.text` dropped so it stays in main.S's `.rom` section, `.L` labels namespaced) and included by `main.S` where the function's `.S` was (`.balign 4, 0` after it where the original had a trailing pad). agbcc aligns every function to 4: a function starting at 2 mod 4 cannot be C (and usually means a mis-split).
+- `python3 tools/lift.py [--min-insns N] [--max-insns N] [--only ...]` runs asmlift (`decomp.yaml`) over the function sources, smallest first: converts each to agbcc-style text (`ldr =` pools made explicit), assembles it as the target object (address-valued const.inc names left as relocations), and scores asmlift's C against it; results in `tmp/lift/results.json` and per-function `tmp/lift/<stem>/`. `--apply` moves the matches into `src/c/` (deleting the `.S`; functions with inner entry labels stay asm). `make verify` remains the gate.
+- Types: `include/global.h` (u8..s32, `ram.h`); `include/structs/<Name>.h` hold the RAM block structs (skeletons from `tools/struct_skeleton.py` on top of `tools/ram_inventory.py`, which also reports bitfields; fields `unk_<off>[_<bit>]` until named; names go through the batch review). lift.py compiles a sidecar defining every block with modern gcc `-g` and adds its DWARF to `tmp/lift/symbols.elf`, so asmlift names struct fields and bitfields.
+- Asm that stays asm is marked `@ stays asm: <reason>` (libgcc, BIOS wrappers); `coverage.py` reports C vs asm functions/bytes separately from those and ARM-mode code.
+
 ## Assembly Preprocessing
 
 - `.S` sources are piped through `tools/preprocessor.py`, then `arm-none-eabi-gcc -E -P -x assembler-with-cpp` with include paths `src/asm` and `src`. Other assembly/include/header files are symlinked into `tmp/preprocessed/asm`.

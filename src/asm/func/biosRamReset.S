@@ -1,5 +1,6 @@
 .file "biosRamReset.S"
 .thumb
+@ stays asm: SDK BIOS call wrapper (swi; bx lr)
 BiosRamReset:
     ldr	r3, =REG_IME
     movs	r2, #0

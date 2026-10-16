@@ -212,6 +212,54 @@ def raw_data_stats(main_asm=ROOT_MAIN) -> dict:
     return {'bytes': sum(per.values()), 'largest': sorted(per.items(), key=lambda kv: -kv[1])[:10]}
 
 
+FUNC_INCLUDE = re.compile(r'^\s*\.include\s+"(func/\w+\.S|c/[\w/]+\.s)"', re.M)
+ELF = os.path.join(paths.ROOT, 'tmp', 'rebuilt.elf')
+
+
+def code_stats(main_asm=ROOT_MAIN, elf=ELF):
+    """Functions (and bytes) built from C (src/c, included as c/*.s) vs still
+    assembly (func/*.S), in main.S order.  Assembly files marked `@ stays asm:`
+    (libgcc, BIOS wrappers) and ARM-mode files are counted apart: they are not
+    C-shaped.  Sizes come from the start addresses in tmp/rebuilt.elf (None
+    when it is missing)."""
+    if not os.path.exists(elf):
+        return None
+    import subprocess
+    syms = {}
+    for line in subprocess.run(['arm-none-eabi-nm', elf], capture_output=True, text=True).stdout.splitlines():
+        v, _, name = line.split()
+        syms[name] = int(v, 16)
+    text = open(main_asm).read()
+    entries = []   # (address, kind, name)
+    for m in FUNC_INCLUDE.finditer(text):
+        inc = m.group(1)
+        before = text[:m.start()].rstrip().rsplit('\n', 1)[-1].strip()
+        if inc.startswith('c/'):
+            src = os.path.join(paths.SRC_DIR, 'c', inc[2:-2] + '.c')
+            body = open(src).read()
+            name = re.search(r'^\w[\w\s\*]*?\b(\w+)\s*\([^;]*\)\s*\{', body, re.M).group(1)
+            kind = 'c'
+        else:
+            body = open(os.path.join(paths.ASM_DIR, inc)).read()
+            lab = re.search(r'^([A-Za-z_]\w*):', body, re.M)
+            name = before[:-1] if before.endswith(':') else (lab.group(1) if lab else None)
+            kind = ('arm' if re.search(r'^\s*\.arm\b', body, re.M)
+                    else 'lib' if '@ stays asm:' in body else 'asm')
+        if name in syms:
+            entries.append((syms[name], kind, name))
+    entries.sort()
+    out = {k: [0, 0] for k in ('c', 'asm', 'lib', 'arm')}
+    largest = []
+    for i, (addr, kind, name) in enumerate(entries):
+        nxt = entries[i + 1][0] if i + 1 < len(entries) else min(
+            (v for v in syms.values() if v > addr), default=addr)
+        out[kind][0] += 1
+        out[kind][1] += nxt - addr
+        if kind == 'asm':
+            largest.append((nxt - addr, name))
+    return {'kinds': out, 'largest_asm': sorted(largest, reverse=True)[:5]}
+
+
 def report(rep: dict, lit: dict, limit: int) -> str:
     rom = rep['rom_size']
     out = [f'ROM size : {rom} bytes ({rom / 1048576:.2f} MiB)',
@@ -225,6 +273,16 @@ def report(rep: dict, lit: dict, limit: int) -> str:
            f'({lit["named"] / max(1, lit["literals"]) * 100:.3f}%) in function pools/tables',
            f'  address-like: {lit["address_named"]}/{lit["address_literals"]} named '
            f'({lit["address_named"] / max(1, lit["address_literals"]) * 100:.3f}%)']
+    code = rep.get('code')
+    if code:
+        k = code['kinds']
+        fn = k['c'][0] + k['asm'][0]
+        by = k['c'][1] + k['asm'][1]
+        out += [f'Code in C: {k["c"][0]}/{fn} functions ({k["c"][0] / max(1, fn) * 100:.3f}%), '
+                f'{k["c"][1]}/{by} bytes ({k["c"][1] / max(1, by) * 100:.3f}%) of the Thumb code',
+                f'  stays asm: {k["lib"][0]} library functions ({k["lib"][1]} bytes), '
+                f'{k["arm"][0]} ARM-mode ({k["arm"][1]} bytes); largest asm: '
+                + ', '.join(f'{n} {b}' for b, n in code['largest_asm'])]
     if limit:
         out += ['', f'Undecoded regions ({"all" if limit == len(rep["regions"]) else f"top {limit}"}, '
                 'largest first):',
@@ -261,6 +319,7 @@ def main(argv=None):
     rep['raw_data'] = raw_data_stats()
     lit = literal_stats()
     rep['literal_stats'] = lit
+    rep['code'] = code_stats()
     limit = len(rep['regions']) if args.all else min(args.top, len(rep['regions']))
     text = report(rep, lit, limit)
     print(text, end='')

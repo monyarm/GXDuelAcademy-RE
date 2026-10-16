@@ -14,8 +14,10 @@ ROM size : 33554432 bytes (32.00 MiB)
 Decoded  : 33554432 bytes (100.000% of ROM)
 Incbin'd : 0 bytes (0.000% of ROM) across 0 contiguous region(s)
 Raw data : 22108 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: card_effect_table 15164, D_097D9BEC 2128, table_17F3594 600, table_17D9524 320, table_17D621C 290)
-Literals : 20449/35933 named (56.909%) in function pools/tables
-  address-like: 15690/15690 named (100.000%)
+Literals : 20304/35762 named (56.775%) in function pools/tables
+  address-like: 15561/15561 named (100.000%)
+Code in C: 268/3532 functions (7.588%), 7780/991680 bytes (0.785%) of the Thumb code
+  stays asm: 27 library functions (800 bytes), 1 ARM-mode (368 bytes); largest asm: F_0805AEB0 26092, F_08012460 13656, F_080CF798 8024, F_0800C090 6784, ProcessCardActions 6560
 ```
 <!-- coverage:end -->
 

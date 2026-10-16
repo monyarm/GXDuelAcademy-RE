@@ -1,0 +1,8 @@
+#include "global.h"
+
+extern u32 TextState;
+
+struct Off0 { u8 _pad0[8]; u8 m8; };
+s32 F_080DE6B8(void) {
+    return ((u32)(((struct Off0 *)&TextState)->m8 << 30) >> 31) + 5;
+}

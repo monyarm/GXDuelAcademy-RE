@@ -1,5 +1,6 @@
 .file "biosMod.S"
 .thumb
+@ stays asm: SDK BIOS call wrapper (swi; bx lr)
 BiosMod:
     swi	6
 F_080F2206:

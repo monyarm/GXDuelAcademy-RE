@@ -1,5 +1,6 @@
 .file "_F_080F24A4.S"
 .thumb
+@ stays asm: libgcc lib1funcs.asm __modsi3
     movs	r3, #1
     cmp	r1, #0
     beq	.L_skip

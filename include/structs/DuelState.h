@@ -1,0 +1,71 @@
+#ifndef DUEL_STATE_H
+#define DUEL_STATE_H
+
+/* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
+struct DuelState
+{
+    u32 unk_0_0:13;
+    u32 unk_0_13:7;
+    u32 unk_0_20:12;
+    u16 unk_4_0:8;
+    u16 unk_4_8:8;
+    u8 unk_6[0x2];
+    u32 unk_8_0:16;
+    u32 unk_8_16:16;
+    u16 unk_C;
+    u8 unk_E_0:3;
+    u8 unk_E_3:5;
+    u8 unk_F_0:8;
+    u8 unk_10_0:1;
+    u8 unk_10_1:7;
+    u8 unk_11_0:6;
+    u8 unk_11_6:1;
+    u8 unk_11_7:1;
+    u8 unk_12[0x2];
+    u8 unk_14_0:1;
+    u8 unk_14_1:7;
+    u8 unk_15_0:6;
+    u8 unk_15_6:1;
+    u8 unk_15_7:1;
+    u8 unk_16[0x2];
+    u32 unk_18_0:9;
+    u32 unk_18_9:16;
+    u32 unk_18_25:7;
+    u32 unk_1C_0:9;
+    u32 unk_1C_9:8;
+    u32 unk_1C_17:15;
+    u16 unk_20_0:6;
+    u16 unk_20_6:8;
+    u16 unk_20_14:2;
+    u8 unk_22[0x2];
+    u32 unk_24_0:11;
+    u32 unk_24_11:21;
+    u32 unk_28_0:11;
+    u32 unk_28_11:8;
+    u32 unk_28_19:13;
+    u8 unk_2C[0x3F8];
+    u32 unk_424;
+    u32 unk_428_0:13;
+    u32 unk_428_13:8;
+    u32 unk_428_21:11;
+    u32 unk_42C_0:5;
+    u32 unk_42C_5:12;
+    u32 unk_42C_17:15;
+    u32 unk_430;
+    u32 unk_434_0:12;
+    u32 unk_434_12:8;
+    u32 unk_434_20:12;
+    u16 unk_438_0:6;
+    u16 unk_438_6:4;
+    u16 unk_438_10:6;
+    u8 unk_43A[0x202];
+    u16 unk_63C_0:6;
+    u16 unk_63C_6:2;
+    u16 unk_63C_8:8;
+    u8 unk_63E;
+    u8 unk_63F[0x11];
+}; /* size 0x650 */
+
+extern struct DuelState DuelState;
+
+#endif

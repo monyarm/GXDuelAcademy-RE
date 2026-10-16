@@ -1,0 +1,21 @@
+# decomp_settings config, read by asmlift (tools/lift.py).  Tools: tools/agbcc (pret's
+# prebuilt agbcc release), tools/asmlift (npm install --prefix tools/asmlift @asmlift/cli).
+name: Yu-Gi-Oh! GX Duel Academy
+platform: gba
+versions:
+  - name: us
+    fullname: US
+    paths:
+      target: original.gba
+      build_dir: tmp
+      map: tmp/rebuilt.map
+      compiled_target: rebuilt.gba
+
+tools:
+  asmlift:
+    target: agbcc
+    elf: tmp/lift/symbols.elf
+    compiler: |
+      arm-none-eabi-gcc -E -P -x c -I include {{inputPath}} -o {{outputPath}}.i
+      tools/agbcc/bin/agbcc {{outputPath}}.i -o {{outputPath}}.s {{flags}}
+      arm-none-eabi-as -mcpu=arm7tdmi -mthumb-interwork {{outputPath}}.s -o {{outputPath}}

@@ -1,0 +1,7 @@
+#include "global.h"
+
+s32 F_080B708C(u16 a0, s32 a1, u32 a2) {
+    s32 v0;
+    v0 = F_080AA4F4(a0);
+    return v0 - F_080AA4F4(a0, a2);
+}

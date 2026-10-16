@@ -239,5 +239,38 @@ class TestCoverage(unittest.TestCase):
             self.assertEqual(merged, [[0x100, 0x150], [0x200, 0x400]])
 
 
+class TestRamInventory(unittest.TestCase):
+    def test_mask_field(self):
+        import ram_inventory as ri
+        self.assertEqual(ri.mask_field(0x7FF, 32), (0, 11))
+        self.assertEqual(ri.mask_field(~0xFFE007FF, 32), (11, 10))
+        self.assertEqual(ri.mask_field(~-33, 8), (5, 1))      # movs #33; neg; and = clear bit 5
+        self.assertIsNone(ri.mask_field(0x5, 8))              # not one run of bits
+
+    def test_bitfields(self):
+        import ram_inventory as ri
+        src = (".thumb\n    ldr\tr4, =0x0200A270\n    ldr\tr1, [r4, #0]\n    ldr\tr2, =0xFFE007FF\n"
+               "    and\tr1, r2\n    orr\tr1, r0\n    str\tr1, [r4, #0]\n"
+               "    ldrb\tr0, [r4, #8]\n    lsl\tr0, r0, #26\n    asr\tr0, r0, #27\n")
+        with tempfile.NamedTemporaryFile('w', suffix='.S', delete=False) as f:
+            f.write(src)
+        acc, lits, fields = [], [], []
+        ri.scan(f.name, {}, acc, lits, fields)
+        os.remove(f.name)
+        self.assertIn((0x0200A270, 4, 11, 10, 'u', 'W', os.path.basename(f.name)[:-2]), fields)
+        self.assertIn((0x0200A278, 1, 1, 5, 's', 'R', os.path.basename(f.name)[:-2]), fields)
+
+
+class TestLiftConvert(unittest.TestCase):
+    def test_pools(self):
+        import lift
+        out = lift.convert(".file \"x.S\"\n.thumb\n    ldr\tr0, =Foo\n    ldr\tr1, =Foo + 4\n"
+                           "    ldr\tr2, =Foo\n    bx\tlr\n    .ltorg\n", 'F_X')
+        self.assertIn('F_X:', out)
+        self.assertEqual(out.count('.word Foo\n'), 1)            # identical expressions share a word
+        self.assertIn('.word Foo + 4', out)
+        self.assertNotIn('=', out)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

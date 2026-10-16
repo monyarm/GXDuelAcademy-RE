@@ -1,5 +1,6 @@
 .file "_F_080F240C.S"
 .thumb
+@ stays asm: libgcc lib1funcs.asm __divsi3
     cmp	r1, #0
     beq	.L_skip
     push	{r4}

@@ -1,0 +1,104 @@
+#ifndef PLAYER_DUEL_DATA_H
+#define PLAYER_DUEL_DATA_H
+
+/* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
+struct PlayerDuelData
+{
+    u32 unk_0_0:1;
+    u32 unk_0_1:8;
+    u32 unk_0_9:23;
+    u32 unk_4;
+    u8 unk_8[0xC];
+    u32 unk_14_0:14;
+    u32 unk_14_14:7;
+    u32 unk_14_21:11;
+    u16 unk_18_0:3;
+    u16 unk_18_3:7;
+    u16 unk_18_10:6;
+    u8 unk_1A_0:1;
+    u8 unk_1A_1:1;
+    u8 unk_1A_2:1;
+    u8 unk_1A_3:3;
+    u8 unk_1A_6:1;
+    u8 unk_1A_7:1;
+    u8 unk_1B_0:7;
+    u8 unk_1B_7:1;
+    u32 unk_1C_0:13;
+    u32 unk_1C_13:7;
+    u32 unk_1C_20:12;
+    u8 unk_20[0x4];
+    u32 unk_24_0:11;
+    u32 unk_24_11:8;
+    u32 unk_24_19:13;
+    u8 unk_28[0x8];
+    u32 unk_30_0:12;
+    u32 unk_30_12:8;
+    u32 unk_30_20:12;
+    u8 unk_34[0x479];
+    u8 unk_4AD_0:5;
+    u8 unk_4AD_5:1;
+    u8 unk_4AD_6:2;
+    u8 unk_4AE[0x96];
+    u8 unk_544_0:1;
+    u8 unk_544_1:7;
+    u8 unk_545;
+    u8 unk_546[0x242];
+    u8 unk_788;
+    u8 unk_789[0x33];
+    u32 unk_7BC_0:10;
+    u32 unk_7BC_10:8;
+    u32 unk_7BC_18:14;
+    u8 unk_7C0[0x6];
+    u8 unk_7C6;
+    u8 unk_7C7[0xD];
+    u32 unk_7D4;
+    u8 unk_7D8_0:7;
+    u8 unk_7D8_7:1;
+    u8 unk_7D9[0x204B];
+    u8 unk_2824_0:7;
+    u8 unk_2824_7:1;
+    u8 unk_2825[0x7F];
+    u8 unk_28A4_0:7;
+    u8 unk_28A4_7:1;
+    u8 unk_28A5[0xFF];
+    u8 unk_29A4_0:7;
+    u8 unk_29A4_7:1;
+    u8 unk_29A5[0xFF];
+    u8 unk_2AA4_0:1;
+    u8 unk_2AA4_1:3;
+    u8 unk_2AA4_4:3;
+    u8 unk_2AA4_7:1;
+    u8 unk_2AA5_0:2;
+    u8 unk_2AA5_2:1;
+    u8 unk_2AA5_3:5;
+    u8 unk_2AA6_0:6;
+    u8 unk_2AA6_6:1;
+    u8 unk_2AA6_7:1;
+    u8 unk_2AA7[0x1];
+    u16 unk_2AA8_0:7;
+    u16 unk_2AA8_7:7;
+    u16 unk_2AA8_14:2;
+    u8 unk_2AAA_0:7;
+    u8 unk_2AAA_7:1;
+    u8 unk_2AAB[0x3F];
+    u8 unk_2AEA_0:5;
+    u8 unk_2AEA_5:3;
+    u8 unk_2AEB_0:1;
+    u8 unk_2AEB_1:1;
+    u8 unk_2AEB_2:6;
+    u8 unk_2AEC[0x2];
+    u8 unk_2AEE_0:6;
+    u8 unk_2AEE_6:1;
+    u8 unk_2AEE_7:1;
+    u8 unk_2AEF_0:3;
+    u8 unk_2AEF_3:1;
+    u8 unk_2AEF_4:4;
+    u16 unk_2AF0_0:6;
+    u16 unk_2AF0_6:7;
+    u16 unk_2AF0_13:3;
+    u8 unk_2AF2[0x2];
+}; /* size 0x2AF4 */
+
+extern struct PlayerDuelData PlayerDuelData;
+
+#endif

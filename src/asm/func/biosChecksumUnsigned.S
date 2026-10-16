@@ -1,5 +1,6 @@
 .file "biosChecksumUnsigned.S"
 .thumb
+@ stays asm: SDK BIOS call wrapper (swi; bx lr)
 BiosChecksumUnsigned:
     swi	13
     ldr	r1, F_080F2218

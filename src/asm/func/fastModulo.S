@@ -1,5 +1,6 @@
 .file "fastModulo.S"
 .thumb
+@ stays asm: libgcc lib1funcs.asm __umodsi3
 FastModulo:
     cmp	r1, #0
     beq	.L_skip
