@@ -130,3 +130,18 @@ Lessons that are already systematic in `tools/lift.py`:
 - The 128 "union ... does not fit" declines are pointer fields (e.g. `*(SysState + 0x1D8)`) to
   records whose first halfword is a u16 bitfield unit read with both `ldrb` and `ldrh`; typing those
   pointer fields in the struct headers is the fix.
+
+## Progress (2026-10-22)
+
+- Large functions (> 80 instructions) re-lifted against old_agbcc; 560 of them crashed because
+  `tmp/preprocessed` was deleted mid-run and were redone: 1 new match from the large set, 3 from
+  the split-off stubs.
+- 5 more glued functions split out (labels after a pool/pad that nothing in the file references
+  and that are not `bl` long-branch targets; `F_0805AEB0`'s pieces and `F_08065BDC` stay whole).
+- `include/structs/CardEffectArgs.h`: the record the card-effect handlers get in r0 (asmlift
+  declines these ~128 functions: "union ... does not fit this compiler's 4-byte aggregate
+  boundary"). Hand matches with it: `_F_0803B2F4`, `_F_0803DC38`, `_F_0803DC04`, `_F_08045AEC`.
+  The handlers are `(struct CardEffectArgs *, s32 a1)` and pass `a1` through to their condition
+  check (`F_08032470(a0, a1)`), which is why a temp lands in r2.
+- decomp-permuter wired in (`lift.py --permute`): the target is built without the trailing pad
+  (otherwise every candidate is 100 points off); a batch runs over the 32 small near misses.

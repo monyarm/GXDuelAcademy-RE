@@ -26,6 +26,7 @@ import concurrent.futures as cf
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -237,6 +238,52 @@ def classify(stem: str) -> dict:
     return {'kind': kind, 'lines': n, 'len': len(b)}
 
 
+def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> int:
+    """Run decomp-permuter (tools/permuter, gitignored) on STEM's C (default asmlift's out.c):
+    tmp/permute/STEM/ gets base.c (preprocessed with the headers and fitted declarations),
+    target.o, compile.sh (the file's compiler) and settings.toml.  Improved candidates land in
+    its output-*/ folders; a score of 0 is a match."""
+    d = os.path.join(OUT, stem)
+    cfile = cfile or os.path.join(d, 'out.c')
+    pd = os.path.join(ROOT, 'tmp', 'permute', stem)
+    shutil.rmtree(pd, ignore_errors=True)
+    os.makedirs(pd)
+    src = '#include "global.h"\n' + ''.join(x + '\n' for x in fitted_decls(stem, cfile)) + open(cfile).read()
+    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', os.path.join(ROOT, 'include'), '-'],
+                         input=src, capture_output=True, text=True, check=True).stdout
+    open(os.path.join(pd, 'base.c'), 'w').write(pre)
+    # the target without the trailing pad to the next function (agbcc's output ends at the
+    # return; the permuter would count the pad as a missing instruction)
+    text = open(os.path.join(d, 'in.s')).read()
+    text = re.sub(r'\n\s*\.hword 0x0000[^\n]*\s*$', '\n', text)
+    if not assemble(text, os.path.join(pd, 'target.o')):
+        shutil.copy(os.path.join(d, 'target.o'), os.path.join(pd, 'target.o'))
+    cc = 'agbcc' if open(cfile).readline().strip() == AGBCC_MARK else 'old_agbcc'
+    sh = os.path.join(pd, 'compile.sh')
+    open(sh, 'w').write(f'#!/bin/sh\nset -e\n"{os.path.join(ROOT, "tools", "agbcc", "bin", cc)}" -O2 -mthumb-interwork '
+                        f'"$1" -o "$3.s"\n{" ".join(AS)} "$3.s" -o "$3"\n')
+    os.chmod(sh, 0o755)
+    name = json.load(open(os.path.join(OUT, 'results.json'))).get(stem, {}).get('name', stem.lstrip('_'))
+    open(os.path.join(pd, 'settings.toml'), 'w').write(f'func_name = "{name}"\ncompiler_type = "gcc"\n')
+    # the permuter imports `toml`; Python's tomllib reads the same files
+    shim = os.path.join(ROOT, 'tmp', 'permute', 'shim')
+    os.makedirs(shim, exist_ok=True)
+    open(os.path.join(shim, 'toml.py'), 'w').write(
+        'import tomllib\n\ndef load(f):\n    return tomllib.loads(f.read())\n\n\ndef loads(s):\n    return tomllib.loads(s)\n')
+    env = dict(os.environ, PYTHONPATH=shim)
+    try:
+        log = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'permuter', 'permuter.py'), pd,
+                              '-j', str(jobs), '--stop-on-zero'], env=env, timeout=seconds,
+                             capture_output=True, text=True).stdout
+    except subprocess.TimeoutExpired as e:
+        log = e.stdout.decode() if isinstance(e.stdout, bytes) else (e.stdout or '')
+    base = re.search(r'base score = (\d+)', log)
+    outs = sorted((int(m[1]), o) for o in os.listdir(pd) if (m := re.match(r'output-(\d+)-', o)))
+    print(f'base score: {base[1] if base else "?"}; '
+          + (f'best: {outs[0][0]} in {os.path.join(pd, outs[0][1])}' if outs else 'no improvement'))
+    return 0 if (outs and outs[0][0] == 0) or (base and base[1] == '0') else 1
+
+
 def apply(stems: list, results: dict) -> int:
     main_s = os.path.join(paths.ASM_DIR, 'main.S')
     addrs = {}
@@ -445,6 +492,9 @@ def main() -> int:
     ap.add_argument('--cflags', default='-mthumb-interwork -O2')
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--diff', nargs='+', metavar=('STEM', 'C_FILE'))
+    ap.add_argument('--permute', nargs='+', metavar=('STEM', 'C_FILE'),
+                    help='run decomp-permuter (tools/permuter) on STEM, default 600 s')
+    ap.add_argument('--seconds', type=int, default=600)
     ap.add_argument('--classify', action='store_true',
                     help='sort the mismatches by kind and distance into tmp/lift/near.json')
     ap.add_argument('--max-insns', type=int, help='only functions with at most N instructions')
@@ -452,6 +502,8 @@ def main() -> int:
     args = ap.parse_args()
     if args.diff:
         return diff(*args.diff)
+    if args.permute:
+        return permute(*args.permute, seconds=args.seconds, jobs=min(args.jobs, 4))
     os.makedirs(OUT, exist_ok=True)
     build_symbol_elf()
     write_protos()

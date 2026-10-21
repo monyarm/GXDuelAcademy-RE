@@ -21,5 +21,6 @@
 #include "structs/EffectContext.h"
 #include "structs/PlayerDuelData.h"
 #include "structs/MonsterRecord.h"
+#include "structs/CardEffectArgs.h"
 
 #endif
