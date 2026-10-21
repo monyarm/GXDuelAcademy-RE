@@ -145,3 +145,10 @@ Lessons that are already systematic in `tools/lift.py`:
   check (`F_08032470(a0, a1)`), which is why a temp lands in r2.
 - decomp-permuter wired in (`lift.py --permute`): the target is built without the trailing pad
   (otherwise every candidate is 100 points off); a batch runs over the 32 small near misses.
+- More CardEffectArgs handlers by hand: `_F_0803E400` (early returns, `n`/`idx` locals: gcc reuses
+  the register known to hold `n == 1` as the `& 1` mask), `_F_0804D030` (EffectContext+0x7C6 and
+  PlayerDuelData+0x5656 as struct members, so base and offset load separately; both headers are
+  too small: EffectContext is 4 bytes, PlayerDuelData 0x2AF4), and the empty handlers
+  `_F_0803B7C4`/`_F_0803BE10` (`if (a0->unk_2 & 8) return 0; return 0;`, found via the permuter).
+- Permuter matches, cleaned up by hand: `_F_080DE6C8` (`s32 v = p[8]`), `_F_080E7104`
+  (`v = 1; return *(u16 *)&ScreenWork = v;`). Its outputs are hints for a natural spelling.

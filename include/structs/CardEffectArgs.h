@@ -12,7 +12,7 @@ struct CardEffectArgs
     u8 unk_2;           /* bit 3 set: the handlers return at once */
     u8 unk_3;
     u16 unk_4;
-    u8 unk_6[0x2];
+    u16 unk_6;
     u8 unk_8;
     u8 unk_9;
 };

@@ -1,0 +1,14 @@
+#include "global.h"
+
+s32 F_0803E400(struct CardEffectArgs *a0) {
+    u8 n, idx;
+    if (a0->unk_2 & 8) return 0;
+    n = a0->unk_8 & 15;
+    if (n != 1) return 0;
+    idx = a0->unk_9;
+    if (F_080616B8(a0, idx)) {
+        F_0801A5BC(a0->unk_0_0, a0->unk_0_1, idx, 4);
+        F_08022084(a0->unk_0_0 ? 0x8003 : 3, idx);
+    }
+    return 0;
+}
