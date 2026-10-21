@@ -408,6 +408,12 @@ F_0800B86C:
     .include "func/clearZoneEffects.S"
 F_0800BAB0:
     .include "func/_F_0800BAB0.S"
+F_0800BB04:
+    .include "func/_F_0800BB04.S"
+F_0800BB14:
+    .include "func/_F_0800BB14.S"
+F_0800BB24:
+    .include "func/_F_0800BB24.S"
 F_0800BB3C:
     .include "func/_F_0800BB3C.S"
 F_0800BB70:
@@ -3521,6 +3527,8 @@ F_08099EF8:
     .include "func/_F_08099EF8.S"
 F_08099FE4:
     .include "func/_F_08099FE4.S"
+F_0809A0C8:
+    .include "func/_F_0809A0C8.S"
 F_0809A108:
     .include "func/_F_0809A108.S"
 F_0809A1E0:
@@ -5137,6 +5145,8 @@ F_080CC360:
     .include "func/_F_080CC360.S"
 F_080CC45C:
     .include "func/_F_080CC45C.S"
+F_080CCC80:
+    .include "func/_F_080CCC80.S"
 F_080CCCEC:
     .include "func/_F_080CCCEC.S"
 F_080CCD7C:

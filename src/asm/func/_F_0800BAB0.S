@@ -40,32 +40,3 @@
     bx	r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-F_0800BB04:
-    push	{lr}
-    bl	F_080B056C
-    lsl	r0, r0, #16
-    lsr	r0, r0, #16
-    pop	{r1}
-    bx	r1
-    .hword 0x0000
-F_0800BB14:
-    push	{lr}
-    bl	F_08087780
-    lsl	r0, r0, #16
-    lsr	r0, r0, #16
-    pop	{r1}
-    bx	r1
-    .hword 0x0000
-F_0800BB24:
-    push	{lr}
-    bl	F_080B06CC
-    cmp	r0, #0
-    bne	.L_skip
-    movs	r0, #0
-    b	.L_return
-.L_skip:
-    bl	F_080B06F4
-    movs	r0, #1
-.L_return:
-    pop	{r1}
-    bx	r1
