@@ -765,7 +765,7 @@
     b	.L_skip_29
     .ltorg
 .L_skip_56:
-    .hword 0x2B7F
+    cmp	r3, #127
     .hword 0xDD15   @ ble.n	0x80ef8b8	@ unpredictable <IT:<und>>
     .hword 0x210F   @ mov<und>	r1, #15
     .hword 0x1C18   @ add<und>	r0, r3, #0

@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u32 OBJ_VRAM;
 extern u32 ui_hand_cursor;
 
 void F_080BAF38(void) {

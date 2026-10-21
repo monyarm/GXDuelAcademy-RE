@@ -1,0 +1,35 @@
+#include "global.h"
+
+s32 F_0808707C(void) {
+    s32 v0;
+    s32 v1;
+    u8 *p0;
+    p0 = (u8 *)&CardListScreen;
+    v0 = (u32)(p0[6168] << 26) >> 27;
+    switch (v0) {
+        case 1:
+            F_080B2508(35, 0, 0, 0);
+            return 1;
+        case 9:
+            F_080B2508(1, 0, 0, 0);
+            if ((1 & p0[6156]) != 0) {
+                F_080E6D88(3);
+            } else {
+                F_080E6D88(2);
+            }
+            return 1;
+        case 2:
+            v1 = 22;
+            F_080B2508(v1, 0, 0, 0);
+            F_080E6D88(2);
+            return 1;
+        case 4:
+            F_080B2508(29, 0, 0, 0);
+            v1 = 19;
+            F_080B2508(v1, 0, 0, 0);
+            F_080E6D88(2);
+            return 1;
+        default:
+            return 0;
+    }
+}

@@ -115,7 +115,7 @@
     b	.L_skip_7
     .ltorg
 .L_skip_5:
-    .hword 0x0EB8
+    lsr	r0, r7, #26
     add	r0, #1
     movs	r1, #63
     and	r0, r1

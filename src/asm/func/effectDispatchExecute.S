@@ -99,7 +99,7 @@ effect_dispatch_table_execute:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    .hword 0x4802
+    ldr	r0, [pc, #8]
     bl	AskQuestion
     movs	r0, #127
     b	.L_skip_6
@@ -219,7 +219,7 @@ effect_dispatch_table_execute:
     b	.L_skip_10
     .ltorg
 .L_skip_9:
-    .hword 0x4907
+    ldr	r1, [pc, #28]
     ldr	r2, =card_type_category_lut
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #4

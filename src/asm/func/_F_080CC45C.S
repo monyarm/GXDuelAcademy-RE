@@ -466,7 +466,7 @@
     b	.L_skip_17
     .ltorg
 .L_skip_16:
-    .hword 0x2F00
+    cmp	r7, #0
     beq	.L_skip_18
     b	F_080CCC62
 .L_skip_18:

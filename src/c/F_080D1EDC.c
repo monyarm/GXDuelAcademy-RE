@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u16 REG_BG3HOFS;
 
 s32 F_080D1EDC(u16 a0) {
     s32 w0;

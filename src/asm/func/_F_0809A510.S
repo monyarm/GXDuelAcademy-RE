@@ -35,7 +35,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    .hword 0x4807
+    ldr	r0, [pc, #28]
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -54,7 +54,7 @@
     lsl	r0, r0, #8
     .ltorg
 .L_skip_3:
-    .hword 0x2000
+    movs	r0, #0
 .L_return:
     pop	{r4}
     pop	{r1}

@@ -177,7 +177,7 @@
     b	.L_skip_17
     .ltorg
 .L_skip_11:
-    .hword 0x88F8
+    ldrh	r0, [r7, #6]
     add	r1, r0, #1
     strh	r1, [r7, #6]
     lsl	r0, r0, #16

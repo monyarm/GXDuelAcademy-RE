@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u32 SysState;
 
 s32 F_080BD358(void) {
     s32 *v0;

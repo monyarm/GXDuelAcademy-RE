@@ -45,7 +45,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    .hword 0x4A0A
+    ldr	r2, [pc, #40]
     ldr	r0, =0x00000202
     add	r1, r2, r0
     movs	r0, #1

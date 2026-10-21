@@ -334,7 +334,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
-    .hword 0x782A
+    ldrb	r2, [r5, #0]
     lsr	r1, r2, #1
     sub	r1, #1
     lsl	r1, r1, #1

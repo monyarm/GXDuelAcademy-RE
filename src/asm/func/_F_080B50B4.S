@@ -97,7 +97,7 @@
 .L_pool_10:
     .word 0xFFFC003F
 .L_skip_4:
-    .hword 0x4817
+    ldr	r0, [pc, #92]
     add	r0, sl
     ldr	r4, [r0, #0]
     lsl	r4, r4, #13

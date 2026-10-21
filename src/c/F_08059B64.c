@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u32 EffectContext;
 
 s32 F_08059B64(u16 a0) {
     s32 *p0;

@@ -475,7 +475,7 @@
     b	.L_skip_40
     .ltorg
 .L_skip_39:
-    .hword 0x490F
+    ldr	r1, [pc, #60]
     ldrb	r0, [r1, #15]
     add	r0, #1
     strb	r0, [r1, #15]

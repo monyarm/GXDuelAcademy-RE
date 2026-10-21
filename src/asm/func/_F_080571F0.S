@@ -191,7 +191,7 @@
     b	.L_return
     .ltorg
 .L_skip_4:
-    .hword 0x4807
+    ldr	r0, [pc, #28]
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

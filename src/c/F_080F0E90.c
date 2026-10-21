@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u32 SoundDriver;
 
 s32 F_080F0E90(u32 a0) {
     u8 *p0;

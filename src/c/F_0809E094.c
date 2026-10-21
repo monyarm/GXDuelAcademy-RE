@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u32 RoomState;
 
 struct Off0 { u8 _pad0[8]; u16 m8; };
 s32 F_0809E094(void) {

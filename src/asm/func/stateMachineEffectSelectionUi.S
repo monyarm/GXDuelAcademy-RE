@@ -98,7 +98,7 @@ StateMachineEffectSelectionUi:
     b	.L_skip_8
     .ltorg
 .L_skip_6:
-    .hword 0x4808
+    ldr	r0, [pc, #32]
     ldr	r2, =0x00000A6A
     add	r1, r0, r2
     ldr	r3, =0x00000B28
@@ -119,7 +119,7 @@ StateMachineEffectSelectionUi:
     lsr	r6, r0, #5
     .ltorg
 .L_skip_7:
-    .hword 0x4809
+    ldr	r0, [pc, #36]
     ldr	r2, =0x00000A2E
     add	r1, r0, r2
     ldr	r3, =0x00000A6A

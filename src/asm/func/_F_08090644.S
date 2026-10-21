@@ -228,7 +228,7 @@
     b	.L_return
     .ltorg
 .L_skip_2:
-    .hword 0x4803
+    ldr	r0, [pc, #12]
     and	r1, r0
     str	r1, [r2, #0]
     movs	r0, #1

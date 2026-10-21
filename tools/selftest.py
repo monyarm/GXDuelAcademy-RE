@@ -272,5 +272,15 @@ class TestLiftConvert(unittest.TestCase):
         self.assertNotIn('=', out)
 
 
+class TestLiftArity(unittest.TestCase):
+    def test_arity(self):
+        import lift
+        fcm = "F:\n    add\tr2, r0, #0\n    add\tr0, r1, #1\n    strh\tr0, [r2, #0]\n    bx\tlr\n"
+        self.assertEqual(lift.arity(fcm, {}), 2)
+        call = "    push\t{lr}\n    movs\tr1, #0\n    bl\tG\n    pop\t{r0}\n    bx\tr0\n"
+        self.assertEqual(lift.arity(call, {'G': 3}), 3)    # r0 and r2 pass through to G
+        self.assertEqual(lift.arity(call, {'G': 1}), 1)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

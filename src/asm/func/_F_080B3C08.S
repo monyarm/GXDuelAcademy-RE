@@ -95,7 +95,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    .hword 0x490A
+    ldr	r1, [pc, #40]
     ldr	r2, =0x0000E189
     add	r1, r1, r2
     movs	r0, #120

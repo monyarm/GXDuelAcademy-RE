@@ -257,7 +257,7 @@
 .L_pool_14:
     .word 0xFFFF807F
 .L_loop:
-    .hword 0x1C28
+    add	r0, r5, #0
     add	r1, r3, #0
     bl	F_0801AAA4
     b	.L_skip_12
@@ -387,7 +387,7 @@
 .L_pool_26:
     .word 0xFFFF807F
 .L_skip_18:
-    .hword 0x4804
+    ldr	r0, [pc, #16]
     ldr	r4, .L_pool_27
     add	r0, r0, r4
     ldr	r1, .L_pool_28
@@ -404,7 +404,7 @@
 .L_pool_28:
     .word 0xFFFF807F
 .L_skip_14:
-    .hword 0x4A14
+    ldr	r2, [pc, #80]
     ldr	r4, .L_pool_30
     add	r2, r2, r4
     ldrh	r3, [r2, #0]
@@ -499,7 +499,7 @@
 .L_pool_39:
     .word 0xFFFF807F
 .L_skip_22:
-    .hword 0x4807
+    ldr	r0, [pc, #28]
     bl	AskQuestion
     ldr	r2, .L_pool_40
     ldr	r3, .L_pool_41
@@ -578,7 +578,7 @@
 .L_pool_48:
     .word 0xFFFF807F
 .L_skip_28:
-    .hword 0x2003
+    movs	r0, #3
     bl	F_080E6D88
 .L_skip_27:
     ldr	r1, .L_pool_49
@@ -633,7 +633,7 @@
 .L_pool_55:
     .word 0xFF807FFF
 .L_skip_30:
-    .hword 0x2003
+    movs	r0, #3
     cmp	r7, #0
     beq	.L_skip_32
     ldr	r0, .L_pool_56
@@ -843,7 +843,7 @@
 .L_pool_77:
     .word 0xFFFF807F
 .L_skip_38:
-    .hword 0x4807
+    ldr	r0, [pc, #28]
     bl	AskYesOrNoQuestion
     ldr	r2, .L_pool_78
     ldr	r3, .L_pool_79
@@ -969,7 +969,7 @@
 .L_pool_90:
     .word 0xFFFF807F
 .L_case_6:
-    .hword 0x2001
+    movs	r0, #1
 .L_return:
     pop	{r3, r4, r5}
     mov	r8, r3

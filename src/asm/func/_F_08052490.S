@@ -73,7 +73,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_2:
-    .hword 0x3401
+    add	r4, #1
     add	r6, #1
     cmp	r6, #4
     ble	.L_loop
@@ -98,7 +98,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_6:
-    .hword 0x480B
+    ldr	r0, [pc, #44]
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_4

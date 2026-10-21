@@ -115,7 +115,7 @@
     b	.L_return
     .ltorg
 .L_skip_2:
-    .hword 0x4805
+    ldr	r0, [pc, #20]
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r1, [r0, #0]

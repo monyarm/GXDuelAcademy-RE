@@ -64,7 +64,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_2:
-    .hword 0x3401
+    add	r4, #1
     add	r6, #1
     cmp	r6, #4
     ble	.L_loop

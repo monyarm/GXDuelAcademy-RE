@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u32 SoundDriver;
 
 struct Off0 { u8 _pad0[16]; s32 m16; };
 void F_080F0E4C(s32 a0, u32 a1) {

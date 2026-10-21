@@ -131,7 +131,7 @@
     b	.L_skip_10
     .ltorg
 .L_skip_4:
-    .hword 0x1C2C
+    add	r4, r5, #0
     add	r4, #76
     lsl	r0, r2, #16
     orr	r1, r0

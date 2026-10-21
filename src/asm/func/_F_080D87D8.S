@@ -78,7 +78,7 @@
     b	.L_skip_7
     .ltorg
 .L_skip_6:
-    .hword 0x1C11
+    add	r1, r2, #0
     add	r1, #225
     movs	r0, #0
 .L_skip_7:

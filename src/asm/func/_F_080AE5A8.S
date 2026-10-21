@@ -25,7 +25,7 @@
     b	.L_return
     .ltorg
 .L_skip_2:
-    .hword 0x2B02
+    cmp	r3, #2
     beq	.L_skip_4
     cmp	r3, #3
     beq	.L_skip_5

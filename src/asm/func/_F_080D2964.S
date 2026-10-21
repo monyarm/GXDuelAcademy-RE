@@ -52,7 +52,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip:
-    .hword 0x21FF
+    movs	r1, #255
     and	r1, r3
     lsl	r1, r1, #11
     ldr	r0, [r4, #0]

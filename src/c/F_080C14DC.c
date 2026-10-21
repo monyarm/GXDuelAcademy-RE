@@ -1,7 +1,5 @@
 #include "global.h"
 
-extern u32 OBJ_PLTT;
-extern u32 OBJ_VRAM;
 extern u32 ui_deck_warning_box;
 extern u32 ui_deck_warning_box_pal;
 

@@ -1,7 +1,5 @@
 #include "global.h"
 
-extern u32 TimedDuelScreen;
-extern u32 VRAM;
 
 struct Off0 { u8 _pad0[22]; u8 m22; };
 void F_080EA7DC(void) {

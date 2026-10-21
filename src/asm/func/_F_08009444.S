@@ -212,7 +212,7 @@
     b	.L_case_2
     .ltorg
 .L_skip_15:
-    .hword 0x2003
+    movs	r0, #3
     bl	F_080E6D88
     b	.L_case_2
 .L_skip_13:

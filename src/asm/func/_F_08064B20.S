@@ -54,7 +54,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip:
-    .hword 0x200C
+    movs	r0, #12
     cmp	r3, #0
     beq	.L_skip_6
     ldr	r0, =0x0000800C
@@ -74,7 +74,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_4:
-    .hword 0x4805
+    ldr	r0, [pc, #20]
     mul	r0, r3
     add	r0, r8
     ldr	r1, =0x00002AA6

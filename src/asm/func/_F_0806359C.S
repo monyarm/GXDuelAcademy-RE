@@ -180,7 +180,7 @@
 .L_pool_10:
     .word 0xFFFF807F
 .L_skip_11:
-    .hword 0x0E21
+    lsr	r1, r4, #24
     add	r0, r6, #0
     and	r0, r1
     lsl	r1, r0, #2
@@ -330,7 +330,7 @@
 .L_pool_15:
     .word 0xFFFF807F
 .L_skip_12:
-    .hword 0x4A07
+    ldr	r2, [pc, #28]
     ldr	r6, .L_pool_16
     add	r2, r2, r6
     ldrh	r3, [r2, #0]
@@ -353,7 +353,7 @@
 .L_pool_17:
     .word 0xFFFF807F
 .L_skip_2:
-    .hword 0x2500
+    movs	r5, #0
     movs	r0, #11
     mov	r1, r9
     mul	r1, r0
@@ -423,7 +423,7 @@
 .L_pool_22:
     .word 0xFFFF807F
 .L_skip_7:
-    .hword 0x464E
+    mov	r6, r9
     cmp	r6, #0
     beq	.L_skip_24
     ldr	r0, .L_pool_23
@@ -465,7 +465,7 @@
 .L_pool_28:
     .word 0xFFFF807F
 .L_skip_9:
-    .hword 0x483F
+    ldr	r0, [pc, #252]
     ldr	r6, .L_pool_29
     add	r0, r0, r6
     ldrh	r0, [r0, #0]
@@ -616,7 +616,7 @@
 .L_pool_39:
     .word 0xFFFFE01F
 .L_skip_27:
-    .hword 0x203C
+    movs	r0, #60
     mov	r1, r9
     cmp	r1, #0
     beq	.L_skip_31
@@ -657,7 +657,7 @@
 .L_pool_43:
     .word 0xFFFF807F
 .L_skip_5:
-    .hword 0x480C
+    ldr	r0, [pc, #48]
     ldr	r1, .L_pool_45
     add	r2, r0, r1
     ldr	r0, [r2, #0]

@@ -40,7 +40,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip:
-    .hword 0x4906
+    ldr	r1, [pc, #24]
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -58,7 +58,7 @@
     lsl	r0, r0, #12
     .ltorg
 .L_skip_4:
-    .hword 0x20E0
+    movs	r0, #224
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_3

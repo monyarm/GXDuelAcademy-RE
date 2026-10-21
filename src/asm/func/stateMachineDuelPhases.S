@@ -265,7 +265,7 @@ StateMachineDuelPhases:
     b	.L_loop
     .ltorg
 .L_skip_13:
-    .hword 0x4A07
+    ldr	r2, [pc, #28]
     ldr	r1, =0x00005630
     add	r3, r2, r1
     ldr	r0, [r3, #0]
@@ -328,7 +328,7 @@ StateMachineDuelPhases:
     b	.L_skip_19
     .ltorg
 .L_skip_15:
-    .hword 0x4910
+    ldr	r1, [pc, #64]
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -390,7 +390,7 @@ StateMachineDuelPhases:
     b	.L_loop
     .ltorg
 .L_skip_18:
-    .hword 0x4904
+    ldr	r1, [pc, #16]
     add	r0, r5, r1
     ldr	r1, =0xFFFF807F
     ldrh	r2, [r0, #0]
@@ -441,7 +441,7 @@ StateMachineDuelPhases:
     lsl	r2, r0, #8
     .ltorg
 .L_skip_21:
-    .hword 0x0E20
+    lsr	r0, r4, #24
     bl	F_0801FC5C
     cmp	r0, #0
     bne	.L_skip_22
@@ -464,7 +464,7 @@ StateMachineDuelPhases:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
-    .hword 0x4640
+    mov	r0, r8
     cmp	r0, #0
     bne	.L_skip_25
     add	r4, sp, #16
@@ -569,7 +569,7 @@ StateMachineDuelPhases:
     lsl	r2, r0, #8
     .ltorg
 .L_skip_28:
-    .hword 0x4804
+    ldr	r0, [pc, #16]
     movs	r1, #2
     neg	r1, r1
     ldrb	r4, [r0, #0]
@@ -627,7 +627,7 @@ StateMachineDuelPhases:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
-    .hword 0x6838
+    ldr	r0, [r7, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
     movs	r1, #13
@@ -673,7 +673,7 @@ StateMachineDuelPhases:
     b	.L_loop
     .ltorg
 .L_case_3:
-    .hword 0x2001
+    movs	r0, #1
     mov	r3, r8
     cmp	r3, #0
     beq	.L_skip_35

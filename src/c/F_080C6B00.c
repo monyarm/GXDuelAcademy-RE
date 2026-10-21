@@ -1,8 +1,5 @@
 #include "global.h"
 
-extern u32 OBJ_PLTT;
-extern u32 OBJ_VRAM;
-extern u32 PdaScreen;
 extern u16 card_total_number;
 extern u32 ui_pda_record_digits;
 extern u32 ui_pda_record_digits_pal;

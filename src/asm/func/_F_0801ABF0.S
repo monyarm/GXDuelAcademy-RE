@@ -152,7 +152,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip_7:
-    .hword 0x9804
+    ldr	r0, [sp, #16]
     lsr	r2, r0, #16
     lsl	r0, r5, #16
     orr	r2, r0

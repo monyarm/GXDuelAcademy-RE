@@ -1,0 +1,14 @@
+#include "global.h"
+
+s32 F_0804DDC0(u8 *a0) {
+    s32 v0;
+    if ((8 & a0[2]) == 0) {
+        if ((1 & *a0) == 0) {
+            v0 = 32822;
+        } else {
+            v0 = 54;
+        }
+        DrawDialogueNumber(v0, 6278, 1);
+    }
+    return 0;
+}

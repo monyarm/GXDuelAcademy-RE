@@ -147,7 +147,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    .hword 0x4803
+    ldr	r0, [pc, #12]
     bl	AskQuestion
     ldr	r2, =EffectContext
     movs	r1, #248
@@ -183,7 +183,7 @@
     b	.L_return
     .ltorg
 .L_skip_2:
-    .hword 0x2001
+    movs	r0, #1
 .L_return:
     pop	{r4, r5, r6}
     pop	{r1}

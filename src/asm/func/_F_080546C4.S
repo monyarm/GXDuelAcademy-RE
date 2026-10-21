@@ -146,7 +146,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_6:
-    .hword 0x4801
+    ldr	r0, [pc, #4]
     bl	AskQuestion
     b	.L_loop
     ldr	r7, [sp, #584]
@@ -287,7 +287,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
-    .hword 0x4906
+    ldr	r1, [pc, #24]
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -306,7 +306,7 @@
     lsl	r0, r0, #12
     .ltorg
 .L_skip_22:
-    .hword 0x20F0
+    movs	r0, #240
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_19
@@ -413,7 +413,7 @@
     b	.L_return_3
     .ltorg
 .L_skip_30:
-    .hword 0x4810
+    ldr	r0, [pc, #64]
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop_4
@@ -448,7 +448,7 @@
     lsl	r0, r4, #3
     .ltorg
 .L_skip_31:
-    .hword 0x2003
+    movs	r0, #3
     bl	F_080E6D88
     b	.L_loop_4
 .L_skip_28:
@@ -490,7 +490,7 @@
     b	.L_loop_4
     .ltorg
 .L_skip_27:
-    .hword 0x4805
+    ldr	r0, [pc, #20]
     ldr	r1, =0x00005656
     add	r0, r0, r1
     ldrh	r1, [r0, #0]

@@ -1,0 +1,20 @@
+#include "global.h"
+
+extern s32 calendar_month_table[];
+
+void F_080BEAC8(u32 a0) {
+    s32 v0;
+    u16 v1;
+    u8 *p0;
+    v0 = calendar_month_table[a0 - 1];
+    p0 = (u8 *)&TextState;
+    p0[8] = 2 | p0[8];
+    p0[44] = 1 | p0[44];
+    F_080DEE70(8, 2);
+    v1 = F_080DE72C(v0);
+    F_080E03B8((64 - v1) / 2, 1, 8199, v0);
+    F_080E03B8((64 - v1) / 2, 1, 8, v0);
+    F_080B64E8((u32)&OBJ_VRAM + 18432, 0, 1);
+    F_080B64E8((u32)&OBJ_VRAM + 19456, 1, 1);
+    TextState.unk_2C_0 = 0;
+}

@@ -77,7 +77,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    .hword 0x2E01
+    cmp	r6, #1
     bne	.L_skip_5
     ldr	r2, =CardListScreen
     mov	r0, sp

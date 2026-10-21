@@ -138,7 +138,7 @@
     b	.L_return
     .ltorg
 .L_skip_4:
-    .hword 0x2001
+    movs	r0, #1
 .L_return:
     pop	{r4, r5, r6}
     pop	{r1}

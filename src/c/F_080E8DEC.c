@@ -1,7 +1,6 @@
 #include "global.h"
 
 extern u8 BaseMemoryAddr;
-extern u32 ScreenWork;
 
 struct Off0 { u8 _pad0[8]; u16 m8; };
 s32 F_080E8DEC(void) {

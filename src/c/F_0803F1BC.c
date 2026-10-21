@@ -1,0 +1,31 @@
+#include "global.h"
+
+s32 F_0803F1BC(u8 *a0, s32 a1, s32 a2, s32 a3) {
+    s32 v0;
+    s32 v1;
+    s32 v2;
+    if ((8 & a0[2]) == 0) {
+        v0 = 0;
+        do {
+            v1 = 0;
+            do {
+                if (F_0800E874(v0, v1) != 0) {
+                    if (F_0800E888(v0, v1) != 0) {
+                        F_0801A36C(v0, v1, 0, 0);
+                    } else {
+                        F_0801A36C(v0, v1, 1, 1);
+                    }
+                }
+                v1 = v1 + 1;
+            } while (v1 <= 4);
+            v0 = v0 + 1;
+        } while (v0 <= 1);
+        if ((1 & *a0) != 0) {
+            v2 = 32818;
+        } else {
+            v2 = 50;
+        }
+        DrawDialogueNumber(v2, 1, 0);
+    }
+    return 0;
+}

@@ -16,7 +16,7 @@
     b	.L_return
     .ltorg
 .L_skip_2:
-    .hword 0x818B
+    strh	r3, [r1, #12]
     b	.L_return
 .L_skip:
     ldr	r3, =UnkRam_02019EE0

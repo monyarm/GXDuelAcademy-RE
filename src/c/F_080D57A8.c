@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u32 ScreenWork;
 
 s32 F_080D57A8(void) {
     FastClearMemory(&ScreenWork, 24);

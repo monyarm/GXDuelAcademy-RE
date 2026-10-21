@@ -147,7 +147,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    .hword 0x480C
+    ldr	r0, [pc, #48]
     bl	AskQuestion
     ldr	r2, =EffectContext
     movs	r1, #248

@@ -45,7 +45,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_2:
-    .hword 0x78E1
+    ldrb	r1, [r4, #3]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldrb	r1, [r4, #2]

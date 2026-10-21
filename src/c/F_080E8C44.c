@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u32 ScreenWork;
 
 s32 F_080E8C44(void) {
     s32 v0;

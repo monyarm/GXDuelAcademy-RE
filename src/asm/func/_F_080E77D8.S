@@ -67,7 +67,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    .hword 0x2020
+    movs	r0, #32
     movs	r1, #20
     bl	F_080DEE70
     ldr	r2, =TextState

@@ -96,7 +96,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip:
-    .hword 0x20FF
+    movs	r0, #255
 .L_skip_3:
     add	sp, #8
     pop	{r3, r4, r5}

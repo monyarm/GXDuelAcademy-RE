@@ -305,7 +305,7 @@
     b	.L_skip_10
     .ltorg
 .L_skip_9:
-    .hword 0x4C0C
+    ldr	r4, [pc, #48]
     add	r1, r5, r4
     ldr	r0, [r1, #0]
     ldr	r2, =0xFF807FFF
@@ -503,7 +503,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_2:
-    .hword 0x2001
+    movs	r0, #1
 .L_skip_10:
     add	sp, #4
     pop	{r4, r5}

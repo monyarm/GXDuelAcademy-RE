@@ -189,7 +189,7 @@
     b	.L_skip_19
     .ltorg
 .L_skip_6:
-    .hword 0x4C11
+    ldr	r4, [pc, #68]
     ldr	r3, =PlayerDuelData
     ldrh	r1, [r5, #0]
     lsl	r2, r1, #23

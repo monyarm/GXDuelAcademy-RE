@@ -36,7 +36,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    .hword 0x2001
+    movs	r0, #1
 .L_return:
     pop	{r4}
     pop	{r1}

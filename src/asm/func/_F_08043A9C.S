@@ -135,7 +135,7 @@
     b	.L_skip_14
     .ltorg
 .L_skip_13:
-    .hword 0x4C08
+    ldr	r4, [pc, #32]
     mov	r0, r8
     bl	F_080DD72C
     lsl	r0, r0, #16

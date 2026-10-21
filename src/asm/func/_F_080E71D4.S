@@ -62,7 +62,7 @@
     b	.L_skip_7
     .ltorg
 .L_skip_5:
-    .hword 0x480F
+    ldr	r0, [pc, #60]
     and	r0, r1
     strh	r0, [r5, #0]
     ldr	r1, =0x000001F3

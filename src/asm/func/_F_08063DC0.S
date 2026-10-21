@@ -76,7 +76,7 @@
 .L_pool_4:
     .word 0xFF807FFF
 .L_skip_7:
-    .hword 0x481B
+    ldr	r0, [pc, #108]
     movs	r2, #130
     lsl	r2, r2, #2
     add	r0, r0, r2
@@ -154,7 +154,7 @@
 .L_pool_13:
     .word 0xFF807FFF
 .L_loop:
-    .hword 0x4640
+    mov	r0, r8
     add	r1, r2, #0
     bl	F_0801AAA4
     b	.L_skip_22
@@ -325,7 +325,7 @@
 .L_pool_23:
     .word 0xFF807FFF
 .L_skip_5:
-    .hword 0x4820
+    ldr	r0, [pc, #128]
     mov	r3, r8
     mul	r3, r0
     add	r0, r3, #0
@@ -417,7 +417,7 @@
 .L_pool_35:
     .word 0xFFFF807F
 .L_skip_29:
-    .hword 0x4640
+    mov	r0, r8
     cmp	r0, #0
     beq	.L_skip_30
     ldr	r1, .L_pool_36
@@ -647,7 +647,7 @@
 .L_pool_49:
     .word 0xFF807FFF
 .L_skip_36:
-    .hword 0x480F
+    ldr	r0, [pc, #60]
     ldr	r1, .L_pool_51
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -689,7 +689,7 @@
 .L_pool_53:
     .word 0xFF807FFF
 .L_skip_10:
-    .hword 0x0E00
+    lsr	r0, r0, #24
     add	r0, #1
     movs	r1, #255
     and	r0, r1
@@ -704,7 +704,7 @@
 .L_pool_54:
     .word 0xFF807FFF
 .L_skip_2:
-    .hword 0x4806
+    ldr	r0, [pc, #24]
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #9
@@ -722,7 +722,7 @@
 .L_pool_55:
     .word 0xFF807FFF
 .L_skip_14:
-    .hword 0x0FD0
+    lsr	r0, r2, #31
     ldr	r1, [sp, #8]
     lsl	r2, r1, #24
     lsr	r2, r2, #24
@@ -745,7 +745,7 @@
 .L_pool_56:
     .word 0xFF807FFF
 .L_skip_8:
-    .hword 0x2001
+    movs	r0, #1
 .L_skip_28:
     add	sp, #16
     pop	{r3, r4, r5}

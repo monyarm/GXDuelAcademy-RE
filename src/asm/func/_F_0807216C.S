@@ -86,7 +86,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_2:
-    .hword 0x3550
+    add	r5, #80
     movs	r7, #80
     add	r9, r7
     add	r2, #80

@@ -198,7 +198,7 @@
     b	.L_skip_13
     .ltorg
 .L_skip_5:
-    .hword 0x4C13
+    ldr	r4, [pc, #76]
     ldrh	r3, [r6, #36]
     lsl	r2, r3, #17
     lsr	r2, r2, #17
@@ -241,7 +241,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
-    .hword 0x2000
+    movs	r0, #0
 .L_return:
     pop	{r3, r4}
     mov	r8, r3

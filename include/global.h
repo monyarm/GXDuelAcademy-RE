@@ -8,6 +8,7 @@ typedef signed char s8;
 typedef signed short s16;
 typedef signed int s32;
 
+#include "gba.h"
 #include "ram.h"
 
 #endif

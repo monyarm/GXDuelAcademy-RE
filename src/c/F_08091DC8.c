@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u32 DuelFieldState;
 
 struct Off0 { u8 _pad0[3]; u8 m3; };
 void F_08091DC8(u8 a0, u8 a1, u8 a2) {

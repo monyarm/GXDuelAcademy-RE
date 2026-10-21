@@ -204,7 +204,7 @@
     b	.L_case_2
     .ltorg
 .L_skip_12:
-    .hword 0x2C0E
+    cmp	r4, #14
     beq	.L_skip_15
     b	.L_skip_13
 .L_skip_11:

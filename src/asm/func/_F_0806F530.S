@@ -121,7 +121,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    .hword 0x78A1
+    ldrb	r1, [r4, #2]
     movs	r0, #85
     movs	r2, #1
     bl	DrawDialogueNumber
@@ -182,7 +182,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_4:
-    .hword 0x2001
+    movs	r0, #1
 .L_skip_16:
     add	sp, #24
     pop	{r3, r4}

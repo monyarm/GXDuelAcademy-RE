@@ -80,12 +80,15 @@ SOUND_SAMPLE_FILES := $(wildcard src/audio/samples/arc_*.wav)
 C_DIR := $(SRC_DIR)/c
 C_FILES := $(shell find $(C_DIR) -type f -name "*.c" 2>/dev/null)
 C_S_FILES := $(patsubst $(C_DIR)/%.c,$(GENERATED_ASM_DIR)/c/%.s,$(C_FILES))
-AGBCC := tools/agbcc/bin/agbcc
+# The game code matches old_agbcc; a file whose first line is `// compiler: agbcc` (the
+# sound library) is built with pret's newer agbcc.
+AGBCC_DIR := tools/agbcc/bin
 AGBCC_FLAGS := -mthumb-interwork -O2
+AGBCC_FOR = $(AGBCC_DIR)/$(if $(shell head -1 $(1) | grep -x '// compiler: agbcc'),agbcc,old_agbcc)
 
 $(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c $(wildcard include/*.h)
 	@mkdir -p $(@D)
-	$(CC) -E -P -x c -I include $< | $(AGBCC) $(AGBCC_FLAGS) -o - \
+	set -o pipefail; $(CC) -E -P -x c -I include $< | $(call AGBCC_FOR,$<) $(AGBCC_FLAGS) -o - \
 	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' > $@
 
 PREPROCESSED_DIR := tmp/preprocessed

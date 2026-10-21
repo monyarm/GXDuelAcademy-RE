@@ -214,7 +214,7 @@ StateMachineBattlePhase:
 .L_pool_34:
     .word 0xFF807FFF
 .L_skip_7:
-    .hword 0x2001
+    movs	r0, #1
     movs	r1, #3
     movs	r2, #0
     bl	F_08059478
@@ -271,7 +271,7 @@ StateMachineBattlePhase:
 .L_pool_40:
     .word 0xFF807FFF
 .L_skip_9:
-    .hword 0x4D0E
+    ldr	r5, [pc, #56]
     add	r1, r4, r5
     movs	r0, #127
     ldrb	r2, [r1, #0]
@@ -307,7 +307,7 @@ StateMachineBattlePhase:
 .L_pool_42:
     .word 0xFF807FFF
 .L_skip_10:
-    .hword 0x490C
+    ldr	r1, [pc, #48]
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -374,7 +374,7 @@ StateMachineBattlePhase:
 .L_pool_49:
     .word 0xFF807FFF
 .L_case_2:
-    .hword 0x1C26
+    add	r6, r4, #0
     ldr	r0, .L_pool_50
     add	r5, r6, r0
     movs	r0, #1

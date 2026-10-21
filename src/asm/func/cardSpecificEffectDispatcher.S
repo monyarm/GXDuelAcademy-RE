@@ -109,7 +109,7 @@ card_specific_effect_table:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    .hword 0x2500
+    movs	r5, #0
     ldrb	r0, [r1, #0]
     cmp	r5, r0
     bge	.L_skip_6

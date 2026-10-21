@@ -51,7 +51,7 @@
     b	.L_return
     .ltorg
 .L_skip_2:
-    .hword 0x4C12
+    ldr	r4, [pc, #72]
     lsl	r0, r5, #3
     add	r0, r0, r5
     lsl	r0, r0, #2

@@ -47,7 +47,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip:
-    .hword 0x2600
+    movs	r6, #0
     ldr	r4, =PlayerDuelData
     ldr	r0, =0x00002B08
     add	r1, r5, #0

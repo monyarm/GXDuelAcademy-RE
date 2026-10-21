@@ -26,7 +26,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    .hword 0x8820
+    ldrh	r0, [r4, #0]
     cmp	r0, #1
     beq	.L_skip_2
     b	.L_skip_3

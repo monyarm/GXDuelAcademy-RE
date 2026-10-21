@@ -310,7 +310,7 @@
 .L_pool_32:
     .word 0xFFFE01FF
 .L_skip_10:
-    .hword 0x4811
+    ldr	r0, [pc, #68]
     ldr	r2, .L_pool_34
     add	r0, r0, r2
     ldrb	r0, [r0, #0]

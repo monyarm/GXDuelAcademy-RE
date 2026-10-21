@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u32 TimedDuelScreen;
 
 struct Off0 { u8 _pad0[12]; u8 m12; };
 void F_080C9B28(void) {

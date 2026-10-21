@@ -155,7 +155,7 @@
     lsl	r0, r0, #12
     .ltorg
 .L_skip_8:
-    .hword 0x21F0
+    movs	r1, #240
     lsl	r1, r1, #16
     add	r0, r4, #0
     movs	r2, #0

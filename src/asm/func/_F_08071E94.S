@@ -224,7 +224,7 @@
     b	.L_return
     .ltorg
 .L_skip_24:
-    .hword 0x2000
+    movs	r0, #0
     movs	r1, #3
     movs	r2, #0
     bl	F_08059478

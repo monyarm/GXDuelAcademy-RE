@@ -323,7 +323,7 @@
     bl	SoundMixerWriteRegisters
     .ltorg
 .L_skip_20:
-    .hword 0x20C0
+    movs	r0, #192
     .hword 0x4020   @ andvc	r0, r4
     .hword 0x2800   @ cmpvc	r0, #0
     bne	.L_skip_21
@@ -1007,7 +1007,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_86:
-    .hword 0x2280
+    movs	r2, #128
     lsl	r2, r2, #8
     orr	r2, r1
     movs	r0, #219

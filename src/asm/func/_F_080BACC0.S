@@ -85,7 +85,7 @@
     b	.L_skip_14
     .ltorg
 .L_skip_12:
-    .hword 0x2902
+    cmp	r1, #2
 .L_skip_15:
     bne	.L_skip_16
     b	.L_skip_17

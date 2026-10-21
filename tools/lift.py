@@ -13,6 +13,7 @@ tmp/preprocessed/asm/func; run `make` first):
 
   python3 tools/lift.py [--only NAME,...] [--min-insns N] [--max-insns N] [--jobs N] [--cflags FLAGS]
   python3 tools/lift.py --apply [--only ...]
+  python3 tools/lift.py --diff STEM [C_FILE]   (default C_FILE: tmp/lift/STEM/out.c)
 
 Writes tmp/lift/<func>/{in.s,target.o,out.c,log.txt} and tmp/lift/results.json
 (merged across runs).  --apply moves the matches into the build: src/c/<name>.c
@@ -95,15 +96,17 @@ CONSTS = os.path.join(OUT, 'consts.inc')
 
 
 def write_consts() -> None:
-    """const.inc (and what it includes) minus the address-valued names: those stay
+    """const.inc (and what it includes) minus the RAM/ROM address names: those stay
     undefined in the target object, i.e. relocations, which is what the extern
     declarations in asmlift's C compile to."""
     obj = os.path.join(OUT, 'consts.o')
     subprocess.run(AS + ['-o', obj, '-'], input='.include "const.inc"\n', text=True, check=True)
     lines = []
+    # hardware names are plain numbers too: include/gba.h spells them as constant addresses
+    hw = set(re.findall(r'^\.equ (\w+),', open(os.path.join(paths.ASM_DIR, 'gba.inc')).read(), re.M))
     for l in subprocess.run(['arm-none-eabi-nm', obj], capture_output=True, text=True).stdout.splitlines():
         v, t, name = l.split()
-        if t in 'aA' and int(v, 16) < 0x02000000:
+        if t in 'aA' and (int(v, 16) < 0x02000000 or name in hw):
             lines.append(f'.equ {name}, 0x{v}')
     open(CONSTS, 'w').write('\n'.join(lines) + '\n')
 
@@ -139,12 +142,99 @@ def lift(stem: str, name: str, cflags: str) -> dict:
         return {'name': name, 'status': 'convert-mismatch'}
     p = subprocess.run([ASMLIFT, os.path.join(d, 'in.s'), '--name', name, '--config',
                         os.path.join(ROOT, 'decomp.yaml'), '--cflags', cflags,
-                        '--score-against', tgt], capture_output=True, text=True, timeout=900)
+                        '--proto', os.path.join(OUT, 'proto.json'),
+                        '--score-against', tgt], capture_output=True, text=True, timeout=300)
     open(os.path.join(d, 'out.c'), 'w').write(p.stdout)
     open(os.path.join(d, 'log.txt'), 'w').write(p.stderr)
     score = re.findall(r'\[score\].*', p.stderr)
     status = 'match' if p.returncode == 0 else ('error' if 'ASMLIFT_ERROR' in p.stdout else 'mismatch')
+    if status == 'mismatch':
+        # asmlift compiles without our headers; with them (global.h: structs, gba.h) the
+        # printed C can match where its own candidates did not
+        decls = drop_declared(re.findall(r'^asmlift:   (extern .*)$', p.stderr, re.M))
+        cand = os.path.join(d, 'cand.o')
+        for cc in ('old_agbcc', 'agbcc'):
+            if not compile_c(os.path.join(d, 'out.c'), decls, cand, cc) and disasm(cand) == disasm(tgt):
+                return {'name': name, 'status': 'match', 'compiler': cc,
+                        'score': score[-1] if score else None, 'rc': p.returncode}
     return {'name': name, 'status': status, 'score': score[-1] if score else None, 'rc': p.returncode}
+
+
+AGBCC_MARK = '// compiler: agbcc'     # first line of a file built with agbcc, not old_agbcc
+
+
+def compile_c(cfile: str, decls: list, obj: str, cc: str = None) -> str:
+    """Compile like the Makefile does (global.h + asmlift's fitted declarations; old_agbcc
+    unless the file starts with AGBCC_MARK, or CC / $AGBCC say otherwise);
+    returns the compiler's error text, empty on success."""
+    cc = cc or os.environ.get('AGBCC') or \
+        ('agbcc' if open(cfile).readline().strip() == AGBCC_MARK else 'old_agbcc')
+    src = '#include "global.h"\n' + ''.join(d + '\n' for d in decls) + open(cfile).read()
+    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', os.path.join(ROOT, 'include'), '-'],
+                         input=src, capture_output=True, text=True)
+    asm = subprocess.run([os.path.join(ROOT, 'tools', 'agbcc', 'bin', cc), '-O2', '-mthumb-interwork',
+                          '-o', '-'], input=pre.stdout, capture_output=True, text=True)
+    if pre.returncode or asm.returncode:
+        return pre.stderr + asm.stderr
+    p = subprocess.run(AS + ['-o', obj, '-'], input=asm.stdout, capture_output=True, text=True)
+    return p.stderr if p.returncode else ''
+
+
+def disasm(obj: str) -> list:
+    """Instruction lines (mnemonic + operands, relocations folded in), function body only."""
+    out = []
+    for l in subprocess.run(['arm-none-eabi-objdump', '-dr', obj], capture_output=True, text=True).stdout.splitlines():
+        m = re.match(r'^\s+[0-9a-f]+:\s+(?:[0-9a-f]{4} ?){1,2}\s+(.*)$', l)
+        if m:
+            out.append(re.sub(r'\s*<[^>]*>|\s*@.*$', '', m[1]).replace('\t', ' ').strip())
+        elif re.match(r'^\s+[0-9a-f]+: R_ARM', l) and out:
+            out[-1] += '  ; ' + l.split()[-1]
+    while out and out[-1] in ('nop', 'movs r0, r0', '.short 0x0000', 'lsls r0, r0, #0'):
+        out.pop()
+    return out
+
+
+def diff(stem: str, cfile: str = None) -> int:
+    import difflib
+    d = os.path.join(OUT, stem)
+    cfile = cfile or os.path.join(d, 'out.c')
+    decls = fitted_decls(stem, cfile)
+    obj = os.path.join(d, 'cand.o')
+    err = compile_c(cfile, decls, obj)
+    if err:
+        print(err)
+        return 2
+    a, b = disasm(obj), disasm(os.path.join(d, 'target.o'))
+    n = sum(1 for op in difflib.SequenceMatcher(None, a, b).get_opcodes() if op[0] != 'equal')
+    for l in difflib.unified_diff(a, b, 'candidate', 'target', n=2, lineterm=''):
+        print(l)
+    print(f'{"match" if a == b else f"{n} differing hunk(s)"} ({len(a)} vs {len(b)} instructions)')
+    return 0 if a == b else 1
+
+
+def classify(stem: str) -> dict:
+    """How far asmlift's printed C (compiled with our headers) is from the target."""
+    import difflib
+    d = os.path.join(OUT, stem)
+    decls = drop_declared(re.findall(r'^asmlift:   (extern .*)$', open(os.path.join(d, 'log.txt')).read(), re.M))
+    obj = os.path.join(d, 'cls.o')
+    if compile_c(os.path.join(d, 'out.c'), decls, obj):
+        return {'kind': 'compile-error'}
+    a, b = disasm(obj), disasm(os.path.join(d, 'target.o'))
+    ops = [op for op in difflib.SequenceMatcher(None, a, b).get_opcodes() if op[0] != 'equal']
+    n = sum(max(i2 - i1, j2 - j1) for _, i1, i2, j1, j2 in ops)
+    if not ops:
+        kind = 'match'
+    elif len(a) < len(b):
+        kind = 'candidate shorter'
+    elif len(a) > len(b):
+        kind = 'candidate longer'
+    elif sorted(re.sub(r'\br\d+\b', 'r', x) for x in a) == sorted(re.sub(r'\br\d+\b', 'r', x) for x in b):
+        kind = 'registers only' if [re.sub(r'\br\d+\b', 'r', x) for x in a] == \
+            [re.sub(r'\br\d+\b', 'r', x) for x in b] else 'instruction order'
+    else:
+        kind = 'same length, other'
+    return {'kind': kind, 'lines': n, 'len': len(b)}
 
 
 def apply(stems: list, results: dict) -> int:
@@ -168,13 +258,19 @@ def apply(stems: list, results: dict) -> int:
         code = [l.split('@')[0].strip() for l in asm.splitlines() if l.split('@')[0].strip()]
         pad = code[-1] == '.hword 0x0000'   # trailing pad up to the next function
         d = os.path.join(OUT, stem)
-        decls = re.findall(r'^asmlift:   (extern .*)$', open(os.path.join(d, 'log.txt')).read(), re.M)
+        decls = fitted_decls(stem, os.path.join(d, 'out.c'))
         cname = stem.lstrip('_')
         cfile = os.path.join(ROOT, 'src', 'c', cname + '.c')
         os.makedirs(os.path.dirname(cfile), exist_ok=True)
         body = open(os.path.join(d, 'out.c')).read()
-        open(cfile, 'w').write('#include "global.h"\n\n' + ''.join(x + '\n' for x in decls)
+        mark = AGBCC_MARK + '\n' if r.get('compiler') == 'agbcc' else ''
+        open(cfile, 'w').write(mark + '#include "global.h"\n\n' + ''.join(x + '\n' for x in decls)
                                + ('\n' if decls else '') + body)
+        cand = os.path.join(d, 'cand.o')
+        if compile_c(cfile, [], cand) or disasm(cand) != disasm(os.path.join(d, 'target.o')):
+            os.remove(cfile)              # must compile to the target as written into src/c
+            r['status'] = 'mismatch'
+            continue
         new, n = re.subn(rf'^(?:{name}:\n)?(\s*)\.include "func/{stem}\.S"[^\n]*$',
                          rf'\1.include "c/{cname}.s"   @ generated by agbcc from src/c/{cname}.c'
                          + (r'\n\1.balign 4, 0' if pad else ''),
@@ -190,17 +286,137 @@ def apply(stems: list, results: dict) -> int:
     return 0
 
 
+def fitted_decls(stem: str, cfile: str) -> list:
+    """asmlift's fitted `extern`s for STEM minus what the headers or CFILE itself declare
+    (a hand-edited file may give a name a better type)."""
+    decls = drop_declared(re.findall(r'^asmlift:   (extern .*)$',
+                                     open(os.path.join(OUT, stem, 'log.txt')).read(), re.M))
+    own = set(re.findall(r'^extern [^;(]*?(\w+)\s*(?:\[[^\]]*\])*;', open(cfile).read(), re.M))
+    return [x for x in decls if re.search(r'(\w+)\s*(?:\[[^\]]*\])*\s*;', x)[1] not in own]
+
+
+def header_names() -> set:
+    """Names include/gba.h and include/ram.h (via its includes) declare."""
+    hdrs = [os.path.join(ROOT, 'include', 'gba.h')]
+    hdrs += [os.path.join(ROOT, 'include', i) for i in
+             re.findall(r'#include "([^"]+)"', open(os.path.join(ROOT, 'include', 'ram.h')).read())]
+    return {n for h in hdrs for n in re.findall(r'^(?:extern (?:struct )?\w+|#define) (\w+)', open(h).read(), re.M)}
+
+
+def drop_declared(decls: list) -> list:
+    """asmlift's fitted `extern` lines minus the names our headers already declare."""
+    names = header_names()
+    def name(x):
+        m = re.search(r'(\w+)\s*(?:\[[^\]]*\])*\s*;', x)
+        return m[1] if m else None
+    return [x for x in decls if name(x) not in names]
+
+
+ARG_REGS = ('r0', 'r1', 'r2', 'r3')
+NO_DEST_OPS = ('str', 'cmp', 'cmn', 'tst', 'push', 'b', 'bx', 'stm', '.')
+
+
+def arity(text: str, callee: dict) -> int:
+    """Argument count of a Thumb function source: the highest of r0-r3 read before
+    being written, scanning linearly past returns (calls read the callee's
+    known arguments and clobber r0-r3).  Approximate (no control flow)."""
+    written, used = set(), -1
+    for line in text.splitlines():
+        s = re.sub(r'\s+', ' ', line.split('@')[0]).strip()
+        if not s or s.startswith(('.', '#')) or s.endswith(':'):
+            continue
+        op, _, rest = s.partition(' ')
+        op = op.rstrip('s') if op not in ('bls', 'bcs', 'bhs', 'bcc', 'bvs') else op
+        regs = re.findall(r'\b(r[0-3])\b', rest)
+        if op == 'bl':
+            for i in range(min(callee.get(rest.strip(), 0), 4)):   # args 5+ go on the stack
+                if ARG_REGS[i] not in written:
+                    used = max(used, i)
+            written |= set(ARG_REGS)
+            continue
+        if op in ('bx', 'pop') and ('pc' in rest or op == 'bx') or s.startswith('mov pc'):
+            continue    # code after an early return is reached by a branch from above
+        if op.startswith('push') or op.startswith(NO_DEST_OPS) and op not in ('bic',):
+            reads = regs
+            dest = None
+        else:
+            ops = [o.strip() for o in re.split(r',(?![^\[]*\])', rest)]
+            dest = ops[0] if re.fullmatch(r'r[0-3]', ops[0] or '') else None
+            two_op = len(ops) == 2 and not op.startswith(('ldr', 'mov', 'neg', 'mvn'))
+            reads = re.findall(r'\b(r[0-3])\b', ', '.join(ops[1:])) + ([dest] if two_op and dest else [])
+        for rg in reads:
+            if rg not in written:
+                used = max(used, ARG_REGS.index(rg))
+        if dest:
+            written.add(dest)
+    return used + 1
+
+
+def write_protos() -> str:
+    """tmp/lift/proto.json: {function: {params: N}} for every function source (named
+    by main.S), iterated so callees' counts propagate through calls."""
+    names = names_from_main()
+    texts = {}
+    for f in os.listdir(os.path.join(paths.ASM_DIR, 'func')):
+        if f.endswith('.S'):
+            stem = f[:-2]
+            pre = os.path.join(PRE, f)    # register #defines expanded
+            t = open(pre if os.path.exists(pre) else os.path.join(paths.ASM_DIR, 'func', f)).read()
+            lab = re.search(r'^([A-Za-z_]\w*):', t, re.M)
+            name = names.get(stem) or (lab[1] if lab else None)
+            if name and not re.search(r'^\s*\.arm\b', t, re.M):
+                texts[name] = t
+    fixed = {}     # functions already in C: their signature's parameter count
+    cdir = os.path.join(ROOT, 'src', 'c')
+    for f in os.listdir(cdir) if os.path.isdir(cdir) else []:
+        for name, params in re.findall(r'^\w[\w \*]*?\b(\w+)\(([^)]*)\)\s*\{', open(os.path.join(cdir, f)).read(), re.M):
+            fixed[name] = 0 if params.strip() in ('', 'void') else params.count(',') + 1
+    callee = dict(fixed)
+    for _ in range(4):
+        callee = {**{n: arity(t, callee) for n, t in texts.items()}, **fixed}
+    # call-site evidence (a stub like DebugPrint ignores arguments its callers pass): the
+    # most common count of r0-r3 set since the previous call/label before `bl NAME`
+    sites = {}
+    for t in texts.values():
+        setr = set()
+        for line in t.splitlines():
+            s = re.sub(r'\s+', ' ', line.split('@')[0]).strip()
+            if not s or s.endswith(':') or re.match(r'b\w* ', s) and not s.startswith('bl '):
+                setr = set()
+                continue
+            m = re.match(r'bl (\w+)$', s)
+            if m:
+                n = max((ARG_REGS.index(x) + 1 for x in setr), default=0)
+                sites.setdefault(m[1], []).append(n)
+                setr = set()
+                continue
+            d = re.match(r'[a-z]+ (r[0-3])\b', s)
+            if d and not s.startswith(('str', 'cmp', 'cmn', 'tst')):
+                setr.add(d[1])
+    for n, counts in sites.items():
+        if n in texts and len(re.findall(r'^\s+[a-z]', texts[n], re.M)) > 2:
+            continue      # a real body: its own count stands (callers leave values in r0-r3)
+        mode = max(set(counts), key=counts.count)
+        callee[n] = max(callee.get(n, 0), mode)
+    path = os.path.join(OUT, 'proto.json')
+    json.dump({n: {'params': k} for n, k in sorted(callee.items())}, open(path, 'w'), indent=0)
+    return path
+
+
 def build_symbol_elf() -> None:
-    """tmp/rebuilt.elf (symbols made global) plus the DWARF of include/ram.h: each
-    `extern struct T Name;` there is defined in a sidecar compiled by modern gcc
+    """tmp/rebuilt.elf (symbols made global) plus the DWARF of include/gba.h and
+    include/ram.h: each `extern T Name;` there is defined in a sidecar compiled by modern gcc
     with -g, so asmlift sees the RAM blocks' struct layouts (field names,
     bitfields) at the addresses the symbol table gives them."""
     side = os.path.join(OUT, 'types.c')
-    hdr = open(os.path.join(ROOT, 'include', 'ram.h')).read()
-    names = []
-    for inc in re.findall(r'#include "([^"]+)"', hdr):
-        names += re.findall(r'^extern (struct \w+) (\w+);', open(os.path.join(ROOT, 'include', inc)).read(), re.M)
-    open(side, 'w').write('#include "global.h"\n' + ''.join(f'{t} {n};\n' for t, n in names))
+    hdrs = [os.path.join(ROOT, 'include', 'gba.h')]
+    hdrs += [os.path.join(ROOT, 'include', i) for i in
+             re.findall(r'#include "([^"]+)"', open(os.path.join(ROOT, 'include', 'ram.h')).read())]
+    defs = []
+    for h in hdrs:
+        for t, n, arr in re.findall(r'^extern ((?:struct )?\w+) (\w+)(\[\])?;', open(h).read(), re.M):
+            defs.append(f'{t} {n}{"[1]" if arr else ""};\n')
+    open(side, 'w').write('#include "global.h"\n' + ''.join(defs))
     obj = os.path.join(OUT, 'types.o')
     subprocess.run(['arm-none-eabi-gcc', '-g', '-gdwarf-4', '-c', '-mthumb', '-I', os.path.join(ROOT, 'include'),
                     '-o', obj, side], check=True)
@@ -209,8 +425,16 @@ def build_symbol_elf() -> None:
         b = os.path.join(OUT, sec[1:] + '.bin')
         subprocess.run(['arm-none-eabi-objcopy', f'--dump-section={sec}={b}', obj], check=True)
         add += ['--add-section', f'{sec}={b}']
-    subprocess.run(['arm-none-eabi-objcopy', *add, '--wildcard', '--globalize-symbol=*', ELF, SYM_ELF + '.new'],
-                   check=True)
+    # absolute symbols (RAM, I/O) without a declaration above are left out: asmlift then
+    # declares them itself (an untyped ELF symbol would be used undeclared)
+    typed = {re.search(r'(\w+)(\[1\])?;', d)[1] for d in defs}
+    strip = os.path.join(OUT, 'untyped_abs.txt')
+    open(strip, 'w').write(''.join(
+        l.split()[2] + '\n' for l in subprocess.run(['arm-none-eabi-nm', ELF], capture_output=True,
+                                                    text=True).stdout.splitlines()
+        if l.split()[1] in 'aA' and l.split()[2] not in typed))
+    subprocess.run(['arm-none-eabi-objcopy', *add, f'--strip-symbols={strip}', '--wildcard',
+                    '--globalize-symbol=*', ELF, SYM_ELF + '.new'], check=True)
     os.replace(SYM_ELF + '.new', SYM_ELF)   # atomic: a running lift may be reading it
 
 
@@ -220,11 +444,17 @@ def main() -> int:
     ap.add_argument('--jobs', type=int, default=os.cpu_count())
     ap.add_argument('--cflags', default='-mthumb-interwork -O2')
     ap.add_argument('--apply', action='store_true')
+    ap.add_argument('--diff', nargs='+', metavar=('STEM', 'C_FILE'))
+    ap.add_argument('--classify', action='store_true',
+                    help='sort the mismatches by kind and distance into tmp/lift/near.json')
     ap.add_argument('--max-insns', type=int, help='only functions with at most N instructions')
     ap.add_argument('--min-insns', type=int, default=0, help='only functions with at least N instructions')
     args = ap.parse_args()
+    if args.diff:
+        return diff(*args.diff)
     os.makedirs(OUT, exist_ok=True)
     build_symbol_elf()
+    write_protos()
     write_consts()
     names = names_from_main()
     # the current sources (tmp/preprocessed keeps files of functions merged away since)
@@ -245,6 +475,20 @@ def main() -> int:
     results = json.load(open(res_path)) if os.path.exists(res_path) else {}
     if args.apply:
         return apply([s for s, _ in todo], results)
+    if args.classify:
+        miss = [s for s, _ in todo if results.get(s, {}).get('status') == 'mismatch'
+                and os.path.exists(os.path.join(OUT, s, 'log.txt'))
+                and '@ stays asm' not in open(os.path.join(paths.ASM_DIR, 'func', s + '.S')).read()]
+        with cf.ThreadPoolExecutor(args.jobs) as ex:
+            near = dict(zip(miss, ex.map(classify, miss)))
+        json.dump(near, open(os.path.join(OUT, 'near.json'), 'w'), indent=1, sort_keys=True)
+        counts = {}
+        for c in near.values():
+            k = (c['kind'], 'within 3' if c.get('lines', 99) <= 3 else 'more')
+            counts[k] = counts.get(k, 0) + 1
+        for k in sorted(counts):
+            print(f'{counts[k]:5} {k[0]} ({k[1]})')
+        return 0
     with cf.ThreadPoolExecutor(args.jobs) as ex:
         futs = {ex.submit(lift, s, n, args.cflags): s for s, n in todo}
         for i, f in enumerate(cf.as_completed(futs), 1):

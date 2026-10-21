@@ -127,7 +127,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    .hword 0x2A00
+    cmp	r2, #0
     beq	.L_skip_15
     cmp	r2, #1
     beq	.L_skip_16
@@ -174,7 +174,7 @@
     b	.L_skip_17
     .ltorg
 .L_skip_10:
-    .hword 0x4814
+    ldr	r0, [pc, #80]
     movs	r1, #128
     lsl	r1, r1, #2
     bl	FastClearMemory
@@ -256,7 +256,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    .hword 0x4641
+    mov	r1, r8
     ldr	r0, [r1, #0]
     ldr	r1, =0xFFFE01FF
     and	r0, r1

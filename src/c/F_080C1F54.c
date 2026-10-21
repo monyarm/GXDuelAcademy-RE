@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u32 SysState;
 
 void F_080C1F54(void) {
     u16 *v0;

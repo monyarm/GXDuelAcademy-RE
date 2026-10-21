@@ -32,7 +32,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    .hword 0x3504
+    add	r5, #4
     add	r4, #1
     ldr	r2, =0x000070BE
     add	r0, r6, r2

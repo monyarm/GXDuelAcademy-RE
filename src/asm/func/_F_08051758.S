@@ -165,7 +165,7 @@
     b	.L_skip_14
     .ltorg
 .L_skip_12:
-    .hword 0x8836
+    ldrh	r6, [r6, #0]
     lsl	r2, r6, #23
     lsr	r1, r2, #24
     add	r0, r4, #0
@@ -442,7 +442,7 @@
     b	.L_skip_55
     .ltorg
 .L_skip_5:
-    .hword 0x07C8
+    lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r5, =card_number_to_id
     ldr	r4, =PlayerDuelData
@@ -499,7 +499,7 @@
     b	.L_skip_55
     .ltorg
 .L_skip_8:
-    .hword 0x4807
+    ldr	r0, [pc, #28]
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

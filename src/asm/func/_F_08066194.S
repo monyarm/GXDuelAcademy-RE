@@ -72,7 +72,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    .hword 0x22BC
+    movs	r2, #188
     lsl	r2, r2, #3
     add	r0, r4, r2
     ldrb	r0, [r0, #0]

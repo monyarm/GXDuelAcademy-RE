@@ -37,7 +37,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    .hword 0x480D
+    ldr	r0, [pc, #52]
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_4

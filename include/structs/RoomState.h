@@ -35,8 +35,21 @@ struct RoomState
     u16 unk_5A;
     u8 unk_5C[0x9C];
     u16 unk_F8;
-    u8 unk_FA[0x2];
-}; /* size 0xFC */
+    u8 unk_FA[0x46];
+    /* 0x110.. overlaps MapScreen (0x03001930): the room and map screens share this work area */
+    u32 unk_140;
+    u16 unk_144;
+    u16 unk_146;
+    u16 unk_148;
+    u16 unk_14A;
+    u8 unk_14C[0x2];
+    u8 unk_14E;
+    u8 unk_14F;
+    u32 unk_150;
+    u8 unk_154;
+    u8 unk_155;
+    u8 unk_156[0x2];
+}; /* size 0x158 (room code reads up to +0x155) */
 
 extern struct RoomState RoomState;
 

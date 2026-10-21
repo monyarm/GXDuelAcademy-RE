@@ -1,0 +1,10 @@
+#include "global.h"
+
+extern u32 str_select_type;
+
+void F_08009788(u8 a0) {
+    CreateQuestion(&str_select_type);
+    PromptState.unk_801 = 5;
+    PromptState.unk_812 = a0;
+    F_08095080((u32)&PromptState + 2066, 2066, (u32)&PromptState + 2049);
+}

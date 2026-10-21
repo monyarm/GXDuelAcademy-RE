@@ -151,7 +151,7 @@
     b	.L_return
     .ltorg
 .L_skip_2:
-    .hword 0x4C13
+    ldr	r4, [pc, #76]
     ldr	r3, =PlayerDuelData
     ldrh	r1, [r5, #0]
     lsl	r2, r1, #23

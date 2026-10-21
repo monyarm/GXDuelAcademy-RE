@@ -1,7 +1,5 @@
 #include "global.h"
 
-extern u32 OBJ_PLTT;
-extern u32 OBJ_VRAM;
 extern u32 ui_pda_mail_icon;
 extern u32 ui_pda_mail_icon_pal;
 

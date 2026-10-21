@@ -315,7 +315,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_2:
-    .hword 0x4E0D
+    ldr	r6, [pc, #52]
     movs	r5, #3
     add	r0, r5, #0
     ldrb	r3, [r6, #4]
@@ -347,7 +347,7 @@
     lsl	r2, r0, #8
     .ltorg
 .L_skip_34:
-    .hword 0x466B
+    mov	r3, sp
     ldrh	r3, [r3, #12]
     strh	r3, [r2, #6]
     movs	r0, #1

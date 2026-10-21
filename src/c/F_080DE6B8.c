@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u32 TextState;
 
 struct Off0 { u8 _pad0[8]; u8 m8; };
 s32 F_080DE6B8(void) {

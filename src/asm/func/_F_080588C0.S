@@ -124,7 +124,7 @@
     b	.L_skip_9
     .ltorg
 .L_skip_4:
-    .hword 0x2010
+    movs	r0, #16
     neg	r0, r0
     ldrb	r1, [r6, #8]
     and	r0, r1

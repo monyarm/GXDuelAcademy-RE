@@ -200,7 +200,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    .hword 0x3501
+    add	r5, #1
     cmp	r5, #4
     bgt	.L_skip_20
     b	.L_loop
@@ -227,7 +227,7 @@
     b	.L_skip_19
     .ltorg
 .L_skip_22:
-    .hword 0x4810
+    ldr	r0, [pc, #64]
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_19

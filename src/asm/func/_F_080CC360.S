@@ -52,7 +52,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    .hword 0x6034
+    str	r4, [r6, #0]
     b	.L_skip_4
 .L_skip:
     ldr	r1, =UnkRam_03001800

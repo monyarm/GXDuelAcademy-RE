@@ -124,7 +124,7 @@
     b	.L_skip_35
     .ltorg
 .L_skip:
-    .hword 0x2D00
+    cmp	r5, #0
     beq	.L_skip_36
     ldr	r4, =UnkRam_020204A4
     add	r0, r4, #0
@@ -154,7 +154,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_36:
-    .hword 0x4C0A
+    ldr	r4, [pc, #40]
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #31
     lsr	r1, r1, #31
@@ -179,7 +179,7 @@
     lsl	r2, r0, #8
     .ltorg
 .L_skip_37:
-    .hword 0x2301
+    movs	r3, #1
     ldr	r2, =EffectContext
     ldr	r1, =0x000007BC
     add	r0, r2, r1
@@ -226,7 +226,7 @@
     b	.L_skip_41
     .ltorg
 .L_skip_39:
-    .hword 0x4901
+    ldr	r1, [pc, #4]
     add	r0, r6, r1
     b	.L_skip_42
     .hword 0x0000
@@ -282,7 +282,7 @@
     b	.L_skip_34
     .ltorg
 .L_skip_43:
-    .hword 0x2D00
+    cmp	r5, #0
     beq	.L_skip_46
     ldr	r4, =card_stats
     ldr	r3, =PlayerDuelData
@@ -397,7 +397,7 @@
     b	.L_skip_41
     .ltorg
 .L_skip_51:
-    .hword 0x4803
+    ldr	r0, [pc, #12]
     bl	AskQuestion
     ldr	r2, =EffectContext
     ldr	r3, =0x000007BC
@@ -504,7 +504,7 @@
     b	.L_skip_34
     .ltorg
 .L_skip_4:
-    .hword 0x4905
+    ldr	r1, [pc, #20]
     ldr	r2, =0x00005669
     add	r1, r1, r2
     movs	r0, #1
@@ -536,7 +536,7 @@
     b	.L_skip_34
     .ltorg
 .L_skip_18:
-    .hword 0x4901
+    ldr	r1, [pc, #4]
     add	r0, r6, r1
     b	.L_skip_42
     .hword 0x0000
@@ -585,7 +585,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
-    .hword 0x480D
+    ldr	r0, [pc, #52]
     movs	r1, #212
     lsl	r1, r1, #2
     add	r0, r0, r1
@@ -650,7 +650,7 @@
     b	.L_skip_68
     .ltorg
 .L_skip_67:
-    .hword 0x4B0F
+    ldr	r3, [pc, #60]
     ldr	r2, =0x000007BC
     add	r4, r3, r2
     ldr	r2, [r4, #0]

@@ -214,7 +214,7 @@
 .L_pool_20:
     .word 0xFFFFF807
 .L_skip_5:
-    .hword 0x4820
+    ldr	r0, [pc, #128]
     ldrb	r2, [r0, #7]
     add	r1, r2, #1
     ldr	r3, .L_pool_22

@@ -136,7 +136,7 @@
     b	.L_skip_13
     .ltorg
 .L_skip_14:
-    .hword 0x2006
+    movs	r0, #6
     movs	r1, #0
     bl	ClearZoneEffects
     movs	r5, #0

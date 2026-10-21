@@ -90,7 +90,7 @@
     b	.L_skip_10
     .ltorg
 .L_skip_6:
-    .hword 0x4801
+    ldr	r0, [pc, #4]
     bl	F_08009094
     b	.L_skip_8
     lsl	r0, r4, #3

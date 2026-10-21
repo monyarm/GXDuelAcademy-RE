@@ -136,7 +136,7 @@
     b	.L_return
     .ltorg
 .L_skip_7:
-    .hword 0x2003
+    movs	r0, #3
     bl	F_080E6D88
     b	.L_skip_6
 .L_skip_3:

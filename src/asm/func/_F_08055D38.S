@@ -33,7 +33,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    .hword 0x4906
+    ldr	r1, [pc, #24]
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -51,7 +51,7 @@
     lsl	r0, r0, #12
     .ltorg
 .L_skip_2:
-    .hword 0x4904
+    ldr	r1, [pc, #16]
     add	r0, r3, #0
     movs	r2, #0
     movs	r3, #0

@@ -346,7 +346,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_2:
-    .hword 0x2001
+    movs	r0, #1
 .L_skip_5:
     add	sp, #8
     pop	{r4, r5, r6}

@@ -169,7 +169,7 @@
     b	.L_skip_10
     .ltorg
 .L_skip_9:
-    .hword 0x4803
+    ldr	r0, [pc, #12]
     bl	AskQuestion
     ldr	r2, =EffectContext
     movs	r0, #248
@@ -245,7 +245,7 @@
     b	.L_skip_11
     .ltorg
 .L_skip_2:
-    .hword 0x4808
+    ldr	r0, [pc, #32]
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

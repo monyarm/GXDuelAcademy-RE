@@ -1,3 +1,4 @@
+// compiler: agbcc
 #include "global.h"
 
 extern u32 UnkRam_03000E84;

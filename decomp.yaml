@@ -17,5 +17,5 @@ tools:
     elf: tmp/lift/symbols.elf
     compiler: |
       arm-none-eabi-gcc -E -P -x c -I include {{inputPath}} -o {{outputPath}}.i
-      tools/agbcc/bin/agbcc {{outputPath}}.i -o {{outputPath}}.s {{flags}}
+      tools/agbcc/bin/old_agbcc {{outputPath}}.i -o {{outputPath}}.s {{flags}}
       arm-none-eabi-as -mcpu=arm7tdmi -mthumb-interwork {{outputPath}}.s -o {{outputPath}}

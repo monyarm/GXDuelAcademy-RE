@@ -217,7 +217,7 @@
     b	.L_skip_11
     .ltorg
 .L_skip_2:
-    .hword 0x4C09
+    ldr	r4, [pc, #36]
     ldr	r1, [r4, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24

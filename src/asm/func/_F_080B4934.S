@@ -50,7 +50,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    .hword 0x2002
+    movs	r0, #2
     bl	F_080E6D88
 .L_skip_3:
     movs	r0, #1
