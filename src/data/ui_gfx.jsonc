@@ -1,36 +1,36 @@
 {
   // Unreferenced tile blocks, not identified yet (shown with the nearest palette)
-  "tiles_150E5E4": {"dir": "ui/unused", "tiles": "0x150E5E4", "size": "0x2A0", "width": 7, "view_palettes": "0x150E5C4"},
-  "tiles_1539C14": {"dir": "ui/unused", "tiles": "0x1539C14", "size": "0x100", "width": 8, "view_palettes": "0x1539D14"},
-  "tiles_1467AE0": {"dir": "ui/unused", "tiles": "0x1467AE0", "size": "0x80", "width": 4, "palettes": "0x1467B60"},
-  "tile_1106348": {"dir": "ui/unused", "tiles": "0x1106348", "size": "0x20", "width": 1, "view_palettes": "0x1112878"},
-  "slot_blink": {"dir": "ui/deck", "tiles": "0x153500C", "size": "0x40", "width": 2, "palettes": "0x153504C", "names": ["0", "1", "2", "3"]},   // BG, palette cycled (_F_080D474C, _F_080D4788)
-  "yellow_grid": {"dir": "ui/bg_tiles", "tiles": "0x1528EE8", "size": "0xC0", "width": 6, "view_palettes": "0x15289D8"},   // _F_080D6EDC, drawn with scene_text_background's palette
-  "grass": {"dir": "ui/bg_tiles", "tiles": "0x14F59D8", "size": "0x80", "width": 2, "palettes": "0x14F5A58"},   // _F_080C23E4 (it copies 0x100, reading past the palette)
+  "tiles_150E5E4": {"run": "grid", "dir": "ui/unused", "tiles": "0x150E5E4", "size": "0x2A0", "width": 7, "view_palettes": "0x150E5C4"},
+  "tiles_1539C14": {"run": "ui_password_digits", "dir": "ui/unused", "tiles": "0x1539C14", "size": "0x100", "width": 8, "view_palettes": "0x1539D14"},
+  "tiles_1467AE0": {"run": "tiles_1467AE0", "dir": "ui/unused", "tiles": "0x1467AE0", "size": "0x80", "width": 4, "palettes": "0x1467B60"},
+  "tile_1106348": {"run": "number_glyphs", "dir": "ui/unused", "tiles": "0x1106348", "size": "0x20", "width": 1, "view_palettes": "0x1112878"},
+  "slot_blink": {"run": "slot_blink", "dir": "ui/deck", "tiles": "0x153500C", "size": "0x40", "width": 2, "palettes": "0x153504C", "names": ["0", "1", "2", "3"]},   // BG, palette cycled (_F_080D474C, _F_080D4788)
+  "yellow_grid": {"run": "yellow_grid", "dir": "ui/bg_tiles", "tiles": "0x1528EE8", "size": "0xC0", "width": 6, "view_palettes": "0x15289D8"},   // _F_080D6EDC, drawn with scene_text_background's palette
+  "grass": {"run": "grass", "dir": "ui/bg_tiles", "tiles": "0x14F59D8", "size": "0x80", "width": 2, "palettes": "0x14F5A58"},   // _F_080C23E4 (it copies 0x100, reading past the palette)
   // PDA duel-point digits (_F_080C46A4: BG tiles, normal palette in bank 12;
   // _F_080C6CF0 puts the dorm's palette in bank 14)
-  "dp_digits": {"dir": "ui/pda", "tiles": "0x14F3524", "size": "0x380", "width": 14,
+  "dp_digits": {"run": "dp_digits", "dir": "ui/pda", "tiles": "0x14F3524", "size": "0x380", "width": 14,
     "palettes": ["0x14F38A4", "0x14F34C4", "0x14F34E4", "0x14F3504"], "names": ["normal", "slifer", "ra", "obelisk"]},
   // Deck sort-key icons, 16x16: top halves then bottom halves, 2x1 tiles per
   // key (_F_080B7634, _F_080B84CC; palette _F_080D47C8)
-  "sort_icons": {"dir": "ui/deck", "tiles": "0x145C338", "size": "0x600", "width": 24, "palettes": "0x145C938"},
+  "sort_icons": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x145C338", "size": "0x600", "width": 24, "palettes": "0x145C938"},
   // PDA deck menu: three 3x3 icons in a 12-tile-wide sheet (F_080B0998 from
   // _F_080C0B88; palette shown from lr_buttons) and the menu button strips
   // (_F_080C0AA4, 12x2 each)
-  "deck_menu_icons": {"dir": "ui/pda", "tiles": "0x1514F40", "size": "0x600", "width": 12, "palettes_from": "lr_buttons"},
-  "deck_menu_buttons": {"dir": "ui/pda", "tiles": "0x1515860", "size": "0x900", "width": 12, "palettes": "0x1516160"},
+  "deck_menu_icons": {"run": "deck_menu_icons", "dir": "ui/pda", "tiles": "0x1514F40", "size": "0x600", "width": 12, "palettes_from": "lr_buttons"},
+  "deck_menu_buttons": {"run": "deck_menu_icons", "dir": "ui/pda", "tiles": "0x1515860", "size": "0x900", "width": 12, "palettes": "0x1516160"},
   // Island map screen sprites (_F_080EB7C4, _F_080EBDC4, _F_080EC1B4,
   // _F_080EC48C; pointer tables island_map_sprites_a..d in main.S)
-  "location_marker": {"dir": "ui/island_map", "tiles": "0x17D54A8", "size": "0x300", "width": 2, "palettes": "0x17D57A8"},
-  "arrows": {"dir": "ui/island_map", "tiles": "0x17D57D0", "size": "0x100", "width": 4, "palettes": "0x17D58D0"},
-  "panel_blue": {"dir": "ui/island_map", "tiles": "0x17D5904", "size": "0x100", "width": 4, "palettes": "0x17D5C04"},
-  "panel_red": {"dir": "ui/island_map", "tiles": "0x17D5A04", "size": "0x100", "width": 4, "palettes_from": "panel_blue"},
-  "bar_blue": {"dir": "ui/island_map", "tiles": "0x17D5B04", "size": "0x80", "width": 4, "palettes_from": "panel_blue"},
-  "bar_red": {"dir": "ui/island_map", "tiles": "0x17D5B84", "size": "0x80", "width": 4, "palettes_from": "panel_blue"},
-  "ring": {"dir": "ui/island_map", "tiles": "0x17D5C44", "size": "0x80", "width": 2, "palettes": "0x17D5EC4", "names": ["0", "1", "2"]},
-  "ring_plus": {"dir": "ui/island_map", "tiles": "0x17D5CC4", "size": "0x80", "width": 2, "palettes_from": "ring"},
-  "arrow_left": {"dir": "ui/island_map", "tiles": "0x17D5D44", "size": "0xC0", "width": 1, "palettes_from": "ring"},
-  "arrow_up": {"dir": "ui/island_map", "tiles": "0x17D5E04", "size": "0xC0", "width": 1, "palettes_from": "ring"},
+  "location_marker": {"run": "location_marker", "dir": "ui/island_map", "tiles": "0x17D54A8", "size": "0x300", "width": 2, "palettes": "0x17D57A8"},
+  "arrows": {"run": "arrows", "dir": "ui/island_map", "tiles": "0x17D57D0", "size": "0x100", "width": 4, "palettes": "0x17D58D0"},
+  "panel_blue": {"run": "panel_blue", "dir": "ui/island_map", "tiles": "0x17D5904", "size": "0x100", "width": 4, "palettes": "0x17D5C04"},
+  "panel_red": {"run": "panel_blue", "dir": "ui/island_map", "tiles": "0x17D5A04", "size": "0x100", "width": 4, "palettes_from": "panel_blue"},
+  "bar_blue": {"run": "panel_blue", "dir": "ui/island_map", "tiles": "0x17D5B04", "size": "0x80", "width": 4, "palettes_from": "panel_blue"},
+  "bar_red": {"run": "panel_blue", "dir": "ui/island_map", "tiles": "0x17D5B84", "size": "0x80", "width": 4, "palettes_from": "panel_blue"},
+  "ring": {"run": "ring", "dir": "ui/island_map", "tiles": "0x17D5C44", "size": "0x80", "width": 2, "palettes": "0x17D5EC4", "names": ["0", "1", "2"]},
+  "ring_plus": {"run": "ring", "dir": "ui/island_map", "tiles": "0x17D5CC4", "size": "0x80", "width": 2, "palettes_from": "ring"},
+  "arrow_left": {"run": "ring", "dir": "ui/island_map", "tiles": "0x17D5D44", "size": "0xC0", "width": 1, "palettes_from": "ring"},
+  "arrow_up": {"run": "ring", "dir": "ui/island_map", "tiles": "0x17D5E04", "size": "0xC0", "width": 1, "palettes_from": "ring"},
   // 4bpp tile sheets.  "tiles"/"palettes" are file offsets; "size" (tile
   // bytes) may be omitted when the palettes directly follow the tiles;
   // "width" is the sheet width in tiles; a list of "tiles" offsets is several
@@ -44,12 +44,15 @@
   // ROM order, each its own src/png/<dir>/<asset>/<name>.png (all of an
   // asset's PNGs must keep the same tiles).
   // "trim": true drops blank columns on the right of the image.
-  "frame_small": {"dir": "ui/card_info",
+  // "run": the stretch of ROM the entry's objects sit in (tmp/generated/ld/ui_gfx/<run>.ld,
+  // INCLUDEd by src/ld; per part {"tiles": .., "palettes[_k]": .., "layout": ..} when they
+  // lie apart); an entry without one is new data, linked after the original data (gxda.ldruns).
+  "frame_small": {"run": "frame_small", "dir": "ui/card_info",
     "tiles": "0x10BB858", "width": 8, "trim": true,
     "palettes": "0x10BC058",
     "names": ["normal", "effect", "fusion", "ritual", "spell", "trap", "token"]
   },
-  "number_glyphs": {"dir": "ui/duel", 
+  "number_glyphs": {"run": {"tiles": "number_glyphs", "palettes": "number_glyphs_2"}, "dir": "ui/duel", 
     // digits, LP and bar glyphs (loaded by _F_0809A1E0).  _F_0809A1E0 puts
     // these 7 palettes in OBJ banks 0-6 for the whole duel screen; they are
     // the card-type colors (0 gray, 1 yellow, 2 orange, 3 purple, 4 blue,
@@ -58,169 +61,169 @@
     "names": ["token", "normal", "effect", "fusion", "ritual", "spell", "trap"]
   },
   // Single-palette sheets dumped as-is (sizes from the loaders' copy lengths)
-  "coin": {"dir": "ui/duel", "layout": "0x1119930", "tiles": "0x1118510", "width": 16, "palettes": "0x1119910"},
-  "dice": {"dir": "ui/duel", "layout": "0x1117408", "tiles": "0x1115D88", "width": 16, "palettes": "0x1117388", "names": ["0", "1", "2", "3"]},
-  "card_backs": {"dir": "ui/pack", "tiles": "0x152ECE4", "size": "0x800", "width": 8, "palettes": "0x152ECC4"},
-  "winged_kuriboh": {"dir": "sprites", "layout": "0x153DD74", "tiles": "0x1539D34", "width": 16, "palettes": "0x153DD34"},
+  "coin": {"run": "number_glyphs_2", "dir": "ui/duel", "layout": "0x1119930", "tiles": "0x1118510", "width": 16, "palettes": "0x1119910"},
+  "dice": {"run": "number_glyphs_2", "dir": "ui/duel", "layout": "0x1117408", "tiles": "0x1115D88", "width": 16, "palettes": "0x1117388", "names": ["0", "1", "2", "3"]},
+  "card_backs": {"run": "opening_bits", "dir": "ui/pack", "tiles": "0x152ECE4", "size": "0x800", "width": 8, "palettes": "0x152ECC4"},
+  "winged_kuriboh": {"run": {"tiles": "ui_password_digits", "palettes": "ui_password_digits", "layout": "winged_kuriboh"}, "dir": "sprites", "layout": "0x153DD74", "tiles": "0x1539D34", "width": 16, "palettes": "0x153DD34"},
   // Card list BG pieces loaded by _F_080865B8 (no screen map found)
-  "count_gems": {"dir": "ui/card_list", "tiles": "0x126FC70", "size": "0x40", "width": 2, "palettes": "0x126FCB0"},
-  "frame_parts": {"dir": "ui/card_list", "tiles": "0x126FF50", "size": "0x100", "width": 8, "palettes": "0x1270050"},
-  "big_digits": {"dir": "ui/card_list", "tiles": "0x1270450", "size": "0x280", "width": 10, "palettes": "0x12706D0"},
-  "check_icon": {"dir": "ui/card_list", "tiles": "0x126FCD0", "width": 2, "palettes": "0x126FD50"},
-  "ui_elements": {"tiles": "0x1528FA8", "size": "0xC00", "width": 16, "palettes": "0x145C318"},
+  "count_gems": {"run": "count_gems", "dir": "ui/card_list", "tiles": "0x126FC70", "size": "0x40", "width": 2, "palettes": "0x126FCB0"},
+  "frame_parts": {"run": "frame_parts", "dir": "ui/card_list", "tiles": "0x126FF50", "size": "0x100", "width": 8, "palettes": "0x1270050"},
+  "big_digits": {"run": "big_digits", "dir": "ui/card_list", "tiles": "0x1270450", "size": "0x280", "width": 10, "palettes": "0x12706D0"},
+  "check_icon": {"run": "count_gems", "dir": "ui/card_list", "tiles": "0x126FCD0", "width": 2, "palettes": "0x126FD50"},
+  "ui_elements": {"run": {"palettes": "card_type_frames", "tiles": "yellow_grid"}, "tiles": "0x1528FA8", "size": "0xC00", "width": 16, "palettes": "0x145C318"},
   // Duel banner texts (OBJ; loaded by _F_0808D648/D728/D938/D9F4).  Palette
   // counts come from the loaders' copy sizes; DRAW picks palette
   // 10 + random % 6, so the palettes are random color variants.
-  "win": {"dir": "ui/duel_text", "tiles": "0x1120044", "size": "0x2000", "width": 16, "palettes": "0x111FF84", "names": ["0", "1", "2", "3", "4", "5"]},   // _F_0808D15C (16x16 OBJ)
-  "draw": {"dir": "ui/duel_text", "layout": "0x1125508", "tiles": "0x1124508", "size": "0x1000", "width": 16, "palettes": "0x1124448", "names": ["0", "1", "2", "3", "4", "5"]},
-  "duel": {"dir": "ui/duel_text", "layout": "0x1126A6C", "tiles": "0x112566C", "size": "0x1400", "width": 16, "palettes": "0x112560C", "names": ["0", "1", "2"]},
+  "win": {"run": "phases_jp_2", "dir": "ui/duel_text", "tiles": "0x1120044", "size": "0x2000", "width": 16, "palettes": "0x111FF84", "names": ["0", "1", "2", "3", "4", "5"]},   // _F_0808D15C (16x16 OBJ)
+  "draw": {"run": "phases_jp_2", "dir": "ui/duel_text", "layout": "0x1125508", "tiles": "0x1124508", "size": "0x1000", "width": 16, "palettes": "0x1124448", "names": ["0", "1", "2", "3", "4", "5"]},
+  "duel": {"run": "phases_jp_2", "dir": "ui/duel_text", "layout": "0x1126A6C", "tiles": "0x112566C", "size": "0x1400", "width": 16, "palettes": "0x112560C", "names": ["0", "1", "2"]},
   // _F_0808D938 picks one of two tile sets: "ATTACK" alone or "DIRECT ATTACK"
-  "direct_attack": {"dir": "ui/duel_text", "layout": "0x1134DC8", "tiles": "0x1132DC8", "size": "0x2000", "width": 16, "palettes": "0x1132D08", "names": ["0", "1", "2", "3", "4", "5"]},
-  "direct_attack_2": {"dir": "ui/duel_text", "layout": "0x11375D8", "tiles": "0x11355D8", "size": "0x2000", "width": 16, "palettes_from": "direct_attack"},
-  "chain": {"dir": "ui/duel_text", "layout": "0x1139860", "tiles": "0x1137FA0", "size": "0x1800", "width": 16, "palettes": "0x11397A0", "names": ["0", "1", "2", "3", "4", "5"]},
+  "direct_attack": {"run": "time_is_up_jp_2", "dir": "ui/duel_text", "layout": "0x1134DC8", "tiles": "0x1132DC8", "size": "0x2000", "width": 16, "palettes": "0x1132D08", "names": ["0", "1", "2", "3", "4", "5"]},
+  "direct_attack_2": {"run": "time_is_up_jp_2", "dir": "ui/duel_text", "layout": "0x11375D8", "tiles": "0x11355D8", "size": "0x2000", "width": 16, "palettes_from": "direct_attack"},
+  "chain": {"run": "time_is_up_jp_2", "dir": "ui/duel_text", "layout": "0x1139860", "tiles": "0x1137FA0", "size": "0x1800", "width": 16, "palettes": "0x11397A0", "names": ["0", "1", "2", "3", "4", "5"]},
   // More duel banners: _F_0808CFD4 (phases), _F_0808DE54 (SURRENDER),
   // _F_0808E044 (TIME IS UP), _F_0808E218 (JUST A MOMENT) pick the JP or EN
   // sheet + layout from 2-entry tables by the game code; _F_0808E2DC (ROUND).
-  "phases": {"dir": "ui/duel_text", "layout": "0x111F1BC", "tiles": "0x111C894", "size": "0x1A00", "width": 16, "palettes": "0x111AA0C", "names": ["0", "1", "2", "3"]},
-  "phases_jp": {"dir": "ui/duel_text", "layout": "0x111E29C", "tiles": "0x111AA94", "size": "0x1E00", "width": 16, "palettes_from": "phases"},
-  "surrender": {"dir": "ui/duel_text", "layout": "0x112F5D8", "tiles": "0x112D378", "size": "0x2000", "width": 16, "palettes": "0x112B2B0", "names": ["0", "1", "2", "3", "4", "5"]},
-  "surrender_jp": {"dir": "ui/duel_text", "layout": "0x112F380", "tiles": "0x112B378", "size": "0x2000", "width": 16, "palettes_from": "surrender"},
-  "time_is_up": {"dir": "ui/duel_text", "layout": "0x1132AF8", "tiles": "0x11310C8", "size": "0x1800", "width": 16, "palettes": "0x112F800", "names": ["0", "1", "2", "3", "4", "5"]},
-  "time_is_up_jp": {"dir": "ui/duel_text", "layout": "0x11328D0", "tiles": "0x112F8C8", "size": "0x1800", "width": 16, "palettes_from": "time_is_up"},
-  "just_a_moment": {"dir": "ui/duel_text", "layout": "0x113DEA8", "tiles": "0x113BB34", "size": "0x2000", "width": 16, "palettes": "0x1139E6C", "names": ["0", "1", "2", "3", "4", "5"]},
-  "just_a_moment_jp": {"dir": "ui/duel_text", "layout": "0x113DB3C", "tiles": "0x1139F34", "size": "0x1C00", "width": 16, "palettes_from": "just_a_moment"},
-  "round": {"dir": "ui/duel_text", "layout": "0x113FB10", "tiles": "0x113E310", "size": "0x1800", "width": 16, "palettes": "0x113E250", "names": ["0", "1", "2", "3", "4", "5"]},
+  "phases": {"run": {"palettes": "number_glyphs_2", "tiles": "phases_jp", "layout": "phases_jp_2"}, "dir": "ui/duel_text", "layout": "0x111F1BC", "tiles": "0x111C894", "size": "0x1A00", "width": 16, "palettes": "0x111AA0C", "names": ["0", "1", "2", "3"]},
+  "phases_jp": {"run": {"tiles": "phases_jp", "layout": "phases_jp_2"}, "dir": "ui/duel_text", "layout": "0x111E29C", "tiles": "0x111AA94", "size": "0x1E00", "width": 16, "palettes_from": "phases"},
+  "surrender": {"run": {"palettes": "failed_2", "tiles": "surrender_jp", "layout": "surrender_jp_2"}, "dir": "ui/duel_text", "layout": "0x112F5D8", "tiles": "0x112D378", "size": "0x2000", "width": 16, "palettes": "0x112B2B0", "names": ["0", "1", "2", "3", "4", "5"]},
+  "surrender_jp": {"run": {"tiles": "surrender_jp", "layout": "surrender_jp_2"}, "dir": "ui/duel_text", "layout": "0x112F380", "tiles": "0x112B378", "size": "0x2000", "width": 16, "palettes_from": "surrender"},
+  "time_is_up": {"run": {"palettes": "surrender_jp_2", "tiles": "time_is_up_jp", "layout": "time_is_up_jp_2"}, "dir": "ui/duel_text", "layout": "0x1132AF8", "tiles": "0x11310C8", "size": "0x1800", "width": 16, "palettes": "0x112F800", "names": ["0", "1", "2", "3", "4", "5"]},
+  "time_is_up_jp": {"run": {"tiles": "time_is_up_jp", "layout": "time_is_up_jp_2"}, "dir": "ui/duel_text", "layout": "0x11328D0", "tiles": "0x112F8C8", "size": "0x1800", "width": 16, "palettes_from": "time_is_up"},
+  "just_a_moment": {"run": {"palettes": "time_is_up_jp_2", "tiles": "just_a_moment_jp", "layout": "just_a_moment_jp_2"}, "dir": "ui/duel_text", "layout": "0x113DEA8", "tiles": "0x113BB34", "size": "0x2000", "width": 16, "palettes": "0x1139E6C", "names": ["0", "1", "2", "3", "4", "5"]},
+  "just_a_moment_jp": {"run": {"tiles": "just_a_moment_jp", "layout": "just_a_moment_jp_2"}, "dir": "ui/duel_text", "layout": "0x113DB3C", "tiles": "0x1139F34", "size": "0x1C00", "width": 16, "palettes_from": "just_a_moment"},
+  "round": {"run": "just_a_moment_jp_2", "dir": "ui/duel_text", "layout": "0x113FB10", "tiles": "0x113E310", "size": "0x1800", "width": 16, "palettes": "0x113E250", "names": ["0", "1", "2", "3", "4", "5"]},
   // Duel/UI sprites found by scanning for layouts; names are descriptive
   // guesses.  Palettes borrowed as "asset/name" are the OBJ palettes the
   // duel screen loads from number_glyphs (_F_08090EC4); the sparkle's bank-1
   // palette is inferred from that, not seen loaded next to it.
-  "lose": {"dir": "ui/duel_text", "layout": "0x1124104", "tiles": "0x1122104", "size": "0x2000", "width": 16, "palettes": "0x1122044", "names": ["0", "1", "2", "3", "4", "5"]},
-  "sparkle": {"dir": "fx", "layout": "0x111A7CC", "tiles": "0x1119FCC", "size": "0x800", "width": 16, "palettes_from": "number_glyphs/spell"},
-  "scroll_arrows": {"layout": "0x1144654", "tiles": "0x1144614", "size": "0x40", "width": 2, "palettes_from": "number_glyphs/token"},
-  "burst_ring": {"dir": "fx", "layout": "0x11480A8", "tiles": "0x11462A8", "size": "0x1E00", "width": 16, "palettes_from": "number_glyphs/normal"},
-  "shatter": {"dir": "fx", "layout": "0x114C0A4", "tiles": ["0x11482A4", "0x114A2A4"], "size": ["0x2000", "0x1E00"], "width": 16, "palettes_from": "number_glyphs/normal"},
-  "fire": {"dir": "fx", "layout": "0x11E1004", "tiles": "0x11E07E4", "size": "0x800", "width": 16, "palettes": "0x11E0FE4"},
+  "lose": {"run": "phases_jp_2", "dir": "ui/duel_text", "layout": "0x1124104", "tiles": "0x1122104", "size": "0x2000", "width": 16, "palettes": "0x1122044", "names": ["0", "1", "2", "3", "4", "5"]},
+  "sparkle": {"run": "number_glyphs_2", "dir": "fx", "layout": "0x111A7CC", "tiles": "0x1119FCC", "size": "0x800", "width": 16, "palettes_from": "number_glyphs/spell"},
+  "scroll_arrows": {"run": "scroll_arrows", "layout": "0x1144654", "tiles": "0x1144614", "size": "0x40", "width": 2, "palettes_from": "number_glyphs/token"},
+  "burst_ring": {"run": "burst_ring", "dir": "fx", "layout": "0x11480A8", "tiles": "0x11462A8", "size": "0x1E00", "width": 16, "palettes_from": "number_glyphs/normal"},
+  "shatter": {"run": "burst_ring", "dir": "fx", "layout": "0x114C0A4", "tiles": ["0x11482A4", "0x114A2A4"], "size": ["0x2000", "0x1E00"], "width": 16, "palettes_from": "number_glyphs/normal"},
+  "fire": {"run": "destiny_board_letters", "dir": "fx", "layout": "0x11E1004", "tiles": "0x11E07E4", "size": "0x800", "width": 16, "palettes": "0x11E0FE4"},
   // _F_08082824: both sheets side by side in OBJ VRAM, palette block 0x11F249C (2 banks)
-  "spiral": {"dir": "fx", "layout": "0x11EEB58", "tiles": "0x11EDF58", "size": "0xC00", "width": 16, "palettes": "0x11F249C", "names": ["0", "1"]},
-  "wipe_mask": {"dir": "fx", "layout": "0x11F2374", "tiles": "0x11F0974", "size": "0x1A00", "width": 16, "palettes_from": "spiral/1"},
-  "menu_tabs": {"dir": "ui/name_entry", "layout": "0x14535DC", "tiles": "0x145155C", "size": "0x2000", "width": 16, "palettes": "0x145355C", "names": ["0", "1", "2", "3"]},
-  "cursor_arrows": {"layout": "0x1511CF4", "tiles": "0x15118D4", "size": "0x400", "width": 16, "palettes": "0x1511CD4"},
-  "puzzle_bars": {"dir": "ui/puzzle", "layout": "0x151F6E8", "tiles": "0x151D648", "size": "0x2000", "width": 16, "palettes": "0x151F648", "names": ["0", "1", "2", "3", "4"]},
-  "puzzle_digits": {"dir": "ui/puzzle", "layout": "0x1521824", "tiles": "0x151F804", "size": "0x2000", "width": 16, "palettes": "0x1521804"},
-  "selector_arrows": {"dir": "ui/puzzle", "layout": "0x15233A8", "tiles": "0x1522F88", "size": "0x400", "width": 16, "palettes": "0x1523388"},
-  "transition_patterns": {"dir": "fx", "layout": "0x1531504", "tiles": "0x152F504", "size": "0x2000", "width": 16, "palettes": "0x152F4E4"},
+  "spiral": {"run": "spiral", "dir": "fx", "layout": "0x11EEB58", "tiles": "0x11EDF58", "size": "0xC00", "width": 16, "palettes": "0x11F249C", "names": ["0", "1"]},
+  "wipe_mask": {"run": "spiral", "dir": "fx", "layout": "0x11F2374", "tiles": "0x11F0974", "size": "0x1A00", "width": 16, "palettes_from": "spiral/1"},
+  "menu_tabs": {"run": "menu_tabs", "dir": "ui/name_entry", "layout": "0x14535DC", "tiles": "0x145155C", "size": "0x2000", "width": 16, "palettes": "0x145355C", "names": ["0", "1", "2", "3"]},
+  "cursor_arrows": {"run": "cursor_arrows", "layout": "0x1511CF4", "tiles": "0x15118D4", "size": "0x400", "width": 16, "palettes": "0x1511CD4"},
+  "puzzle_bars": {"run": "puzzle_bars", "dir": "ui/puzzle", "layout": "0x151F6E8", "tiles": "0x151D648", "size": "0x2000", "width": 16, "palettes": "0x151F648", "names": ["0", "1", "2", "3", "4"]},
+  "puzzle_digits": {"run": "puzzle_bars", "dir": "ui/puzzle", "layout": "0x1521824", "tiles": "0x151F804", "size": "0x2000", "width": 16, "palettes": "0x1521804"},
+  "selector_arrows": {"run": "selector_arrows", "dir": "ui/puzzle", "layout": "0x15233A8", "tiles": "0x1522F88", "size": "0x400", "width": 16, "palettes": "0x1523388"},
+  "transition_patterns": {"run": "opening_bits", "dir": "fx", "layout": "0x1531504", "tiles": "0x152F504", "size": "0x2000", "width": 16, "palettes": "0x152F4E4"},
   // Title screen sprites (_F_080E88F8): backdrop = sky + volcano, sheets side by side
-  "backdrop": {"dir": "ui/title", "layout": "0x173B8BC", "tiles": ["0x17368BC", "0x17388BC"], "size": "0x2000", "width": 16, "palettes": "0x173BD30", "names": ["0", "1", "2", "3", "4", "5", "6"], "draw_by_layout": true},
-  "menu_buttons": {"dir": "ui/title", "layout": "0x173BA4C", "tiles": "0x173A8BC", "size": "0x1000", "width": 16, "palettes_from": "backdrop"},
+  "backdrop": {"run": "backdrop", "dir": "ui/title", "layout": "0x173B8BC", "tiles": ["0x17368BC", "0x17388BC"], "size": "0x2000", "width": 16, "palettes": "0x173BD30", "names": ["0", "1", "2", "3", "4", "5", "6"], "draw_by_layout": true},
+  "menu_buttons": {"run": "backdrop", "dir": "ui/title", "layout": "0x173BA4C", "tiles": "0x173A8BC", "size": "0x1000", "width": 16, "palettes_from": "backdrop"},
   // Duel field card sprites (rotating/flipping/set cards): each group is a
   // table pair ("layouts_table", "tiles_table") followed by its layouts and
   // one shared tile block; edited as <dir>/<asset>.png + <asset>/<n>.sprites
   // + .anim.  Drawn in OBJ bank card type + 1 (F_08091FCC), i.e. the
   // number_glyphs palettes the duel screen loads (_F_0809A1E0); shown with
   // the Normal-monster one.  Group meanings not known yet.
-  "a": {"dir": "sprites/field_cards", "layouts_table": "0x12765B0", "tiles_table": "0x1276C28", "width": 16, "palettes_from": "number_glyphs/normal"},
-  "b": {"dir": "sprites/field_cards", "layouts_table": "0x12845A0", "tiles_table": "0x1287374", "width": 16, "palettes_from": "number_glyphs/normal"},
-  "c": {"dir": "sprites/field_cards", "layouts_table": "0x12A02A0", "tiles_table": "0x12A09B0", "width": 16, "palettes_from": "number_glyphs/normal"},
+  "a": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12765B0", "tiles_table": "0x1276C28", "width": 16, "palettes_from": "number_glyphs/normal"},
+  "b": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12845A0", "tiles_table": "0x1287374", "width": 16, "palettes_from": "number_glyphs/normal"},
+  "c": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12A02A0", "tiles_table": "0x12A09B0", "width": 16, "palettes_from": "number_glyphs/normal"},
   // Destiny Board (_F_08084758): letters F I N A L and ghost effects, each
   // two sheets loaded side by side into OBJ VRAM; both draw with OBJ
   // palette 10 (0x11D7CB4).
-  "destiny_board_letters": {"dir": "sprites", "layout": "0x11DFCD4", "tiles": ["0x11D7CD4", "0x11D9CD4"], "size": "0x2000", "width": 16, "palettes": "0x11D7CB4"},
-  "destiny_board_effects": {"dir": "sprites", "layout": "0x11E0224", "tiles": ["0x11DBCD4", "0x11DDCD4"], "size": "0x2000", "width": 16, "palettes_from": "destiny_board_letters"},
+  "destiny_board_letters": {"run": "destiny_board_letters", "dir": "sprites", "layout": "0x11DFCD4", "tiles": ["0x11D7CD4", "0x11D9CD4"], "size": "0x2000", "width": 16, "palettes": "0x11D7CB4"},
+  "destiny_board_effects": {"run": "destiny_board_letters", "dir": "sprites", "layout": "0x11E0224", "tiles": ["0x11DBCD4", "0x11DDCD4"], "size": "0x2000", "width": 16, "palettes_from": "destiny_board_letters"},
   // Room UI frame themes (_F_0809A1E0; theme = room via _F_0809A108:,
   // offices = Classroom/Principal/Crowler, outdoors = school and dorm fronts;,
   // default when a flag is set): 128-tile sheet + palette each, drawn by the,
   // maps at 0x1106368 / 0x1112A18; their pointer tables are in main.S.,
-  "default": {"dir": "ui/room_frames", "tiles": "0x1106848", "size": "0x1000", "width": 16, "palettes": "0x1112878", "names": ["main", "unused"]},
-  "duel_arena": {"dir": "ui/room_frames", "tiles": "0x1107848", "size": "0x1000", "width": 16, "palettes": "0x11128B8"},
-  "test_room": {"dir": "ui/room_frames", "tiles": "0x1108848", "size": "0x1000", "width": 16, "palettes": "0x11128D8"},
-  "offices": {"dir": "ui/room_frames", "tiles": "0x1109848", "size": "0x1000", "width": 16, "palettes": "0x11128F8"},
-  "gym_shop": {"dir": "ui/room_frames", "tiles": "0x110A848", "size": "0x1000", "width": 16, "palettes": "0x1112918"},
-  "obelisk_dorm": {"dir": "ui/room_frames", "tiles": "0x110B848", "size": "0x1000", "width": 16, "palettes": "0x1112938"},
-  "ra_dorm": {"dir": "ui/room_frames", "tiles": "0x110C848", "size": "0x1000", "width": 16, "palettes": "0x1112958"},
-  "slifer_dorm": {"dir": "ui/room_frames", "tiles": "0x110D848", "size": "0x1000", "width": 16, "palettes": "0x1112978"},
-  "ocean": {"dir": "ui/room_frames", "tiles": "0x110E848", "size": "0x1000", "width": 16, "palettes": "0x1112998"},
-  "volcano": {"dir": "ui/room_frames", "tiles": "0x110F848", "size": "0x1000", "width": 16, "palettes": "0x11129B8"},
-  "harbor": {"dir": "ui/room_frames", "tiles": "0x1110848", "size": "0x1000", "width": 16, "palettes": "0x11129D8"},
-  "outdoors": {"dir": "ui/room_frames", "tiles": "0x1111848", "size": "0x1000", "width": 16, "palettes": "0x11129F8"},
+  "default": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x1106848", "size": "0x1000", "width": 16, "palettes": "0x1112878", "names": ["main", "unused"]},
+  "duel_arena": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x1107848", "size": "0x1000", "width": 16, "palettes": "0x11128B8"},
+  "test_room": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x1108848", "size": "0x1000", "width": 16, "palettes": "0x11128D8"},
+  "offices": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x1109848", "size": "0x1000", "width": 16, "palettes": "0x11128F8"},
+  "gym_shop": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x110A848", "size": "0x1000", "width": 16, "palettes": "0x1112918"},
+  "obelisk_dorm": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x110B848", "size": "0x1000", "width": 16, "palettes": "0x1112938"},
+  "ra_dorm": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x110C848", "size": "0x1000", "width": 16, "palettes": "0x1112958"},
+  "slifer_dorm": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x110D848", "size": "0x1000", "width": 16, "palettes": "0x1112978"},
+  "ocean": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x110E848", "size": "0x1000", "width": 16, "palettes": "0x1112998"},
+  "volcano": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x110F848", "size": "0x1000", "width": 16, "palettes": "0x11129B8"},
+  "harbor": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x1110848", "size": "0x1000", "width": 16, "palettes": "0x11129D8"},
+  "outdoors": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x1111848", "size": "0x1000", "width": 16, "palettes": "0x11129F8"},
   // Speed-line backdrop of the duel cut-ins (_F_08094708 loads it into BG
   // tile VRAM with one of the 5 palettes at random; _F_08094378 scrolls BG0
   // on scanlines 23-103, the cut-in band)
-  "cutin_backdrop": {"dir": "fx", "tiles": "0x118E2D8", "size": "0x800", "width": 8, "palettes": "0x118EAD8",
+  "cutin_backdrop": {"run": "cutin_backdrop", "dir": "fx", "tiles": "0x118E2D8", "size": "0x800", "width": 8, "palettes": "0x118EAD8",
     "names": ["blue", "green", "yellow", "orange", "pink"]},
   // OBJ sheets found by tools/find_loads.py (F_080E3D74 copies) with the palette,
   // their screen loads next to them; unpaired sheets show with the duel screen's,
   // number_glyphs palette (display only).,
-  "counters": {"dir": "ui/duel", "tiles": "0x1112FC8", "size": "0x500", "width": 4, "palettes_from": "number_glyphs/normal"},
-  "small_digits": {"dir": "ui/duel", "tiles": "0x11138C8", "size": "0x140", "width": 10, "palettes_from": "number_glyphs/token"},
-  "small_icons": {"dir": "ui/duel", "tiles": "0x1113A08", "size": "0x100", "width": 4, "palettes_from": "number_glyphs/normal"},
-  "lp_bar_a": {"dir": "ui/duel", "tiles": "0x1113B08", "size": "0xA0", "width": 5, "palettes_from": "number_glyphs/normal"},   // LP bar segments, single tiles (_F_08094E64)
-  "lp_bar_b": {"dir": "ui/duel", "tiles": "0x1113BC8", "size": "0x1C0", "width": 14, "palettes_from": "number_glyphs/normal"},   // after bar_tile
-  "arrow_parts": {"dir": "ui/duel", "tiles": "0x1114088", "size": "0x100", "width": 4, "palettes_from": "number_glyphs/normal"},   // _F_0809BA5C
-  "bar_tile": {"dir": "ui/duel", "tiles": "0x1113BA8", "size": "0x20", "width": 1, "palettes_from": "number_glyphs/normal"},
-  "slash": {"dir": "ui/duel", "tiles": "0x1113D88", "size": "0x100", "width": 4, "palettes_from": "number_glyphs/normal"},
-  "counter_boxes": {"dir": "ui/duel", "tiles": "0x1113E88", "size": "0x200", "width": 4, "palettes_from": "number_glyphs/normal"},
-  "lp_digits": {"dir": "ui/duel", "tiles": "0x1114188", "size": "0x680", "width": 26, "palettes_from": "number_glyphs/spell"},
-  "command_icons": {"dir": "ui/duel", "tiles": "0x1114808", "size": "0x680", "width": 26, "palettes_from": "number_glyphs/normal"},
+  "counters": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1112FC8", "size": "0x500", "width": 4, "palettes_from": "number_glyphs/normal"},
+  "small_digits": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x11138C8", "size": "0x140", "width": 10, "palettes_from": "number_glyphs/token"},
+  "small_icons": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1113A08", "size": "0x100", "width": 4, "palettes_from": "number_glyphs/normal"},
+  "lp_bar_a": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1113B08", "size": "0xA0", "width": 5, "palettes_from": "number_glyphs/normal"},   // LP bar segments, single tiles (_F_08094E64)
+  "lp_bar_b": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1113BC8", "size": "0x1C0", "width": 14, "palettes_from": "number_glyphs/normal"},   // after bar_tile
+  "arrow_parts": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1114088", "size": "0x100", "width": 4, "palettes_from": "number_glyphs/normal"},   // _F_0809BA5C
+  "bar_tile": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1113BA8", "size": "0x20", "width": 1, "palettes_from": "number_glyphs/normal"},
+  "slash": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1113D88", "size": "0x100", "width": 4, "palettes_from": "number_glyphs/normal"},
+  "counter_boxes": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1113E88", "size": "0x200", "width": 4, "palettes_from": "number_glyphs/normal"},
+  "lp_digits": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1114188", "size": "0x680", "width": 26, "palettes_from": "number_glyphs/spell"},
+  "command_icons": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1114808", "size": "0x680", "width": 26, "palettes_from": "number_glyphs/normal"},
   // Spell/Trap subtype marks, one 8x8 tile per subtype 1-6 (_F_08002E18);
   // the 5 palettes before the tiles are unreferenced copies of the one after
-  "subtype_marks": {"dir": "ui/duel", "tiles": "0x10BDB78", "size": "0xC0", "width": 6,
+  "subtype_marks": {"run": "subtype_marks", "dir": "ui/duel", "tiles": "0x10BDB78", "size": "0xC0", "width": 6,
     "palettes": ["0x10BDC38", "0x10BDAD8", "0x10BDAF8", "0x10BDB18", "0x10BDB38", "0x10BDB58"],
     "names": ["main", "copy_1", "copy_2", "copy_3", "copy_4", "copy_5"]},
-  "blue_box": {"dir": "ui/duel", "tiles": "0x10BDCE0", "size": "0x120", "width": 3, "palettes": "0x10BDE00"},   // blue_box_set (_F_08003CFC, _F_08004548)
-  "timer": {"dir": "ui/duel", "tiles": "0x11134C8", "size": "0x400", "width": 4, "palettes_from": "number_glyphs/token"},   // TIME m:ss (_F_08002468 as BG, _F_0808C658 as OBJ)
-  "cursor": {"dir": "ui/duel", "tiles": "0x1114E88", "size": "0x800", "width": 4, "palettes": "0x1112FA8"},
-  "zone_parts": {"dir": "ui/duel", "tiles": "0x1115688", "size": "0x700", "width": 4, "palettes_from": "number_glyphs/normal"},
-  "special_win_a": {"dir": "fx", "tiles": "0x1119DAC", "size": "0x100", "width": 4, "palettes": "0x1119FAC"},
-  "special_win_b": {"dir": "fx", "tiles": "0x1119EAC", "size": "0x100", "width": 4, "palettes_from": "special_win_a"},
-  "checkbox": {"dir": "ui/duel", "tiles": "0x1142D64", "size": "0x80", "width": 2, "palettes": "0x1142DE4"},   // palette: OBJ bank 10 (_F_0808C658)
-  "frame": {"dir": "ui/card_info", "tiles": "0x12706F0", "size": "0x980", "width": 19, "palettes": "0x1271070"},
-  "digits": {"dir": "ui/card_info", "tiles": "0x1271090", "size": "0x160", "width": 11, "palettes_from": "frame"},
-  "lr_buttons": {"dir": "ui/card_info", "tiles": "0x1271810", "size": "0x180", "width": 6, "palettes": "0x1514D40"},
-  "hands_a": {"dir": "sprites/field", "tiles": "0x12729B0", "size": "0x3C00", "width": 16, "palettes_from": "number_glyphs/normal"},   // F_0807BA34, F_0807C3E0 (F_080E3DA8, 16-tile rows)
-  "hands_c": {"dir": "sprites/field", "tiles": "0x129BEA0", "size": "0x4400", "width": 16, "palettes_from": "number_glyphs/normal"},   // F_08080868, F_08081580
-  "zones_a": {"dir": "ui/duel_field", "tiles": "0x1271D90", "size": "0xA20", "width": 9, "palettes_from": "number_glyphs"},   // BG tiles 0xD0+ drawn by the field stamps (_F_0807AACC); BG banks 0-6 = number_glyphs
-  "zones_b": {"dir": "ui/duel_field", "tiles": "0x1279440", "size": "0x3D60", "width": 16, "palettes_from": "number_glyphs"},   // _F_0807CA38
-  "zones_c": {"dir": "ui/duel_field", "tiles": "0x129A9E0", "size": "0x10C0", "width": 16, "palettes_from": "number_glyphs"},   // _F_0807F1C8
-  "card_back_a": {"dir": "sprites/field", "tiles": "0x12727B0", "size": "0x100", "width": 2, "palettes_from": "number_glyphs"},   // _F_0807AACC, 2x4 OBJ
-  "card_back_b": {"dir": "sprites/field", "tiles": "0x127D1A0", "size": "0x80", "width": 2, "palettes_from": "number_glyphs"},   // _F_0807CA38, 2x2 OBJ
-  "card_back_c": {"dir": "sprites/field", "tiles": "0x129BAA0", "size": "0x200", "width": 4, "palettes_from": "number_glyphs"},   // _F_0807F1C8, 4x4 OBJ
-  "command_arrows": {"dir": "ui/deck", "tiles": "0x1271990", "size": "0x400", "width": 2, "palettes_from": "number_glyphs"},   // _F_080878CC (F_080B0998)
-  "card_slot": {"dir": "sprites/field", "tiles": "0x12728B0", "size": "0x100", "width": 2, "palettes_from": "number_glyphs/normal"},
-  "marker": {"dir": "sprites/field", "tiles": "0x127D220", "size": "0x80", "width": 2, "palettes_from": "number_glyphs/normal"},
-  "card_dark": {"dir": "sprites/field", "tiles": "0x127D2A0", "size": "0x180", "width": 3, "palettes_from": "number_glyphs/normal"},
-  "card_light": {"dir": "sprites/field", "tiles": "0x127D420", "size": "0x180", "width": 3, "palettes_from": "number_glyphs/normal"},
-  "shadow": {"dir": "sprites/field", "tiles": "0x1283DA0", "size": "0x800", "width": 8, "palettes_from": "number_glyphs/normal"},
-  "card_icon": {"dir": "sprites/field", "tiles": "0x129BCA0", "size": "0x200", "width": 4, "palettes_from": "number_glyphs/normal"},
-  "card_type_frames": {"dir": "ui/deck", "tiles": "0x1458138", "size": "0x300", "width": 8, "palettes": "0x1458438"},   // F_080AD6D4, BG bank 10
-  "stat_glyphs": {"dir": "ui/deck", "tiles": "0x14586D8", "size": "0x280", "width": 10, "palettes": "0x1458958"},   // F_080AD6D4, BG bank 9
-  "count_digits": {"dir": "ui/deck", "tiles": "0x1458458", "size": "0x280", "width": 10, "palettes": "0x14592F8"},
-  "info_frame": {"dir": "ui/deck", "tiles": "0x1458978", "size": "0x980", "width": 19, "palettes_from": "count_digits"},
-  "slots": {"dir": "ui/deck", "tiles": "0x145C958", "size": "0x780", "width": 12, "palettes": "0x145D0D8", "names": ["slifer", "ra", "obelisk"]},   // palette by dorm (LoadDuelUiGraphics080ad728)
-  "meter_bar": {"dir": "ui/deck", "tiles": "0x145D138", "size": "0x140", "width": 10, "palettes_from": "count_digits"},
-  "blue_bar": {"dir": "ui/deck", "tiles": "0x145D278", "size": "0x140", "width": 5, "palettes_from": "count_digits"},
-  "hand_cursor": {"dir": "ui", "tiles": "0x145D3B8", "size": "0x400", "width": 4, "palettes_from": "number_glyphs/normal"},
-  "hex_tiles": {"dir": "ui/pda", "tiles": "0x14F38C4", "size": "0x400", "width": 8, "palettes": "0x14F3CC4"},
-  "menu_icons": {"dir": "ui/pda", "tiles": "0x14F3CE4", "size": "0x900", "width": 12, "palettes": "0x14F45E4", "names": ["0", "1", "2", "3"]},
-  "icon_2": {"dir": "ui/pda", "tiles": "0x14F47E4", "size": "0x200", "width": 4, "palettes": "0x14F49E4"},
-  "vs_icons": {"dir": "ui/pda", "tiles": "0x14F4A04", "size": "0x240", "width": 6, "palettes": "0x14F4C44"},
-  "hexagon": {"dir": "ui/pda", "tiles": "0x14F4C64", "size": "0x200", "width": 4, "palettes": "0x14F4E64"},
-  "record_labels": {"dir": "ui/pda", "tiles": "0x14F4E84", "size": "0x240", "width": 9, "palettes": "0x14F50C4"},
-  "record_digits": {"dir": "ui/pda", "tiles": "0x14F50E4", "size": "0x2c0", "width": 11, "palettes": "0x14F53A4"},
-  "progress_bar": {"dir": "ui/pda", "tiles": "0x1504378", "size": "0x100", "width": 8, "palettes": "0x1504478"},
-  "mail_icon": {"dir": "ui/pda", "tiles": "0x1504498", "size": "0x100", "width": 4, "palettes": "0x1504598"},
-  "schedule_panels": {"dir": "ui/pda", "tiles": "0x1507FB8", "size": "0x2100", "width": 22, "palettes": "0x150A0B8"},
-  "grid": {"dir": "ui/calendar", "tiles": "0x150C144", "size": "0x1860", "width": 13, "palettes": "0x150D9A4"},
-  "days": {"dir": "ui/calendar", "tiles": "0x150D9C4", "size": "0x640", "width": 10, "palettes": "0x150E004", "names": ["0", "1", "2", "3", "4", "5"]},
-  "icons": {"dir": "ui/calendar", "tiles": "0x150E0C4", "size": "0x500", "width": 8, "palettes": "0x150E5C4"},
-  "green_panel": {"dir": "ui/pda", "tiles": "0x150EC74", "size": "0xc00", "width": 12, "palettes": "0x150F874"},
-  "red_arrows": {"dir": "ui/pda", "tiles": "0x150F894", "size": "0x140", "width": 5, "palettes": "0x150F9D4"},
-  "status_icons": {"dir": "ui/deck", "tiles": "0x1515540", "size": "0x300", "width": 12, "palettes": "0x1515840"},
-  "warning_box": {"dir": "ui/deck", "tiles": "0x1516180", "size": "0x1800", "width": 24, "palettes": "0x1517980"},
-  "ui_pack_digits": {"dir": "ui/pack", "tiles": "0x1529BC8", "size": "0x280", "width": 10, "palettes": "0x1529E48"},
-  "ui_pack_icons": {"dir": "ui/pack", "tiles": "0x1529E68", "size": "0x300", "width": 12, "palettes": "0x152A168"},
-  "buttons": {"dir": "ui/pack", "tiles": "0x152A188", "size": "0x900", "width": 18, "palettes": "0x152AA88"},
-  "opening_bits": {"dir": "ui/pack", "tiles": "0x152EC64", "size": "0x60", "width": 3, "palettes_from": "card_backs"},
-  "complete_new": {"dir": "ui/pack", "tiles": "0x15350CC", "size": "0x1e0", "width": 5, "palettes": "0x15352AC"},
+  "blue_box": {"run": "blue_box", "dir": "ui/duel", "tiles": "0x10BDCE0", "size": "0x120", "width": 3, "palettes": "0x10BDE00"},   // blue_box_set (_F_08003CFC, _F_08004548)
+  "timer": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x11134C8", "size": "0x400", "width": 4, "palettes_from": "number_glyphs/token"},   // TIME m:ss (_F_08002468 as BG, _F_0808C658 as OBJ)
+  "cursor": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1114E88", "size": "0x800", "width": 4, "palettes": "0x1112FA8"},
+  "zone_parts": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1115688", "size": "0x700", "width": 4, "palettes_from": "number_glyphs/normal"},
+  "special_win_a": {"run": "number_glyphs_2", "dir": "fx", "tiles": "0x1119DAC", "size": "0x100", "width": 4, "palettes": "0x1119FAC"},
+  "special_win_b": {"run": "number_glyphs_2", "dir": "fx", "tiles": "0x1119EAC", "size": "0x100", "width": 4, "palettes_from": "special_win_a"},
+  "checkbox": {"run": "checkbox", "dir": "ui/duel", "tiles": "0x1142D64", "size": "0x80", "width": 2, "palettes": "0x1142DE4"},   // palette: OBJ bank 10 (_F_0808C658)
+  "frame": {"run": "big_digits", "dir": "ui/card_info", "tiles": "0x12706F0", "size": "0x980", "width": 19, "palettes": "0x1271070"},
+  "digits": {"run": "big_digits", "dir": "ui/card_info", "tiles": "0x1271090", "size": "0x160", "width": 11, "palettes_from": "frame"},
+  "lr_buttons": {"run": {"tiles": "big_digits", "palettes": "lr_buttons"}, "dir": "ui/card_info", "tiles": "0x1271810", "size": "0x180", "width": 6, "palettes": "0x1514D40"},
+  "hands_a": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x12729B0", "size": "0x3C00", "width": 16, "palettes_from": "number_glyphs/normal"},   // F_0807BA34, F_0807C3E0 (F_080E3DA8, 16-tile rows)
+  "hands_c": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x129BEA0", "size": "0x4400", "width": 16, "palettes_from": "number_glyphs/normal"},   // F_08080868, F_08081580
+  "zones_a": {"run": "big_digits", "dir": "ui/duel_field", "tiles": "0x1271D90", "size": "0xA20", "width": 9, "palettes_from": "number_glyphs"},   // BG tiles 0xD0+ drawn by the field stamps (_F_0807AACC); BG banks 0-6 = number_glyphs
+  "zones_b": {"run": "big_digits", "dir": "ui/duel_field", "tiles": "0x1279440", "size": "0x3D60", "width": 16, "palettes_from": "number_glyphs"},   // _F_0807CA38
+  "zones_c": {"run": "big_digits", "dir": "ui/duel_field", "tiles": "0x129A9E0", "size": "0x10C0", "width": 16, "palettes_from": "number_glyphs"},   // _F_0807F1C8
+  "card_back_a": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x12727B0", "size": "0x100", "width": 2, "palettes_from": "number_glyphs"},   // _F_0807AACC, 2x4 OBJ
+  "card_back_b": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x127D1A0", "size": "0x80", "width": 2, "palettes_from": "number_glyphs"},   // _F_0807CA38, 2x2 OBJ
+  "card_back_c": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x129BAA0", "size": "0x200", "width": 4, "palettes_from": "number_glyphs"},   // _F_0807F1C8, 4x4 OBJ
+  "command_arrows": {"run": "big_digits", "dir": "ui/deck", "tiles": "0x1271990", "size": "0x400", "width": 2, "palettes_from": "number_glyphs"},   // _F_080878CC (F_080B0998)
+  "card_slot": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x12728B0", "size": "0x100", "width": 2, "palettes_from": "number_glyphs/normal"},
+  "marker": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x127D220", "size": "0x80", "width": 2, "palettes_from": "number_glyphs/normal"},
+  "card_dark": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x127D2A0", "size": "0x180", "width": 3, "palettes_from": "number_glyphs/normal"},
+  "card_light": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x127D420", "size": "0x180", "width": 3, "palettes_from": "number_glyphs/normal"},
+  "shadow": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x1283DA0", "size": "0x800", "width": 8, "palettes_from": "number_glyphs/normal"},
+  "card_icon": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x129BCA0", "size": "0x200", "width": 4, "palettes_from": "number_glyphs/normal"},
+  "card_type_frames": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x1458138", "size": "0x300", "width": 8, "palettes": "0x1458438"},   // F_080AD6D4, BG bank 10
+  "stat_glyphs": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x14586D8", "size": "0x280", "width": 10, "palettes": "0x1458958"},   // F_080AD6D4, BG bank 9
+  "count_digits": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x1458458", "size": "0x280", "width": 10, "palettes": "0x14592F8"},
+  "info_frame": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x1458978", "size": "0x980", "width": 19, "palettes_from": "count_digits"},
+  "slots": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x145C958", "size": "0x780", "width": 12, "palettes": "0x145D0D8", "names": ["slifer", "ra", "obelisk"]},   // palette by dorm (LoadDuelUiGraphics080ad728)
+  "meter_bar": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x145D138", "size": "0x140", "width": 10, "palettes_from": "count_digits"},
+  "blue_bar": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x145D278", "size": "0x140", "width": 5, "palettes_from": "count_digits"},
+  "hand_cursor": {"run": "card_type_frames", "dir": "ui", "tiles": "0x145D3B8", "size": "0x400", "width": 4, "palettes_from": "number_glyphs/normal"},
+  "hex_tiles": {"run": "dp_digits", "dir": "ui/pda", "tiles": "0x14F38C4", "size": "0x400", "width": 8, "palettes": "0x14F3CC4"},
+  "menu_icons": {"run": "dp_digits", "dir": "ui/pda", "tiles": "0x14F3CE4", "size": "0x900", "width": 12, "palettes": "0x14F45E4", "names": ["0", "1", "2", "3"]},
+  "icon_2": {"run": "icon_2", "dir": "ui/pda", "tiles": "0x14F47E4", "size": "0x200", "width": 4, "palettes": "0x14F49E4"},
+  "vs_icons": {"run": "icon_2", "dir": "ui/pda", "tiles": "0x14F4A04", "size": "0x240", "width": 6, "palettes": "0x14F4C44"},
+  "hexagon": {"run": "icon_2", "dir": "ui/pda", "tiles": "0x14F4C64", "size": "0x200", "width": 4, "palettes": "0x14F4E64"},
+  "record_labels": {"run": "icon_2", "dir": "ui/pda", "tiles": "0x14F4E84", "size": "0x240", "width": 9, "palettes": "0x14F50C4"},
+  "record_digits": {"run": "icon_2", "dir": "ui/pda", "tiles": "0x14F50E4", "size": "0x2c0", "width": 11, "palettes": "0x14F53A4"},
+  "progress_bar": {"run": "progress_bar", "dir": "ui/pda", "tiles": "0x1504378", "size": "0x100", "width": 8, "palettes": "0x1504478"},
+  "mail_icon": {"run": "progress_bar", "dir": "ui/pda", "tiles": "0x1504498", "size": "0x100", "width": 4, "palettes": "0x1504598"},
+  "schedule_panels": {"run": "schedule_panels", "dir": "ui/pda", "tiles": "0x1507FB8", "size": "0x2100", "width": 22, "palettes": "0x150A0B8"},
+  "grid": {"run": "grid", "dir": "ui/calendar", "tiles": "0x150C144", "size": "0x1860", "width": 13, "palettes": "0x150D9A4"},
+  "days": {"run": "grid", "dir": "ui/calendar", "tiles": "0x150D9C4", "size": "0x640", "width": 10, "palettes": "0x150E004", "names": ["0", "1", "2", "3", "4", "5"]},
+  "icons": {"run": "grid", "dir": "ui/calendar", "tiles": "0x150E0C4", "size": "0x500", "width": 8, "palettes": "0x150E5C4"},
+  "green_panel": {"run": "green_panel", "dir": "ui/pda", "tiles": "0x150EC74", "size": "0xc00", "width": 12, "palettes": "0x150F874"},
+  "red_arrows": {"run": "green_panel", "dir": "ui/pda", "tiles": "0x150F894", "size": "0x140", "width": 5, "palettes": "0x150F9D4"},
+  "status_icons": {"run": "deck_menu_icons", "dir": "ui/deck", "tiles": "0x1515540", "size": "0x300", "width": 12, "palettes": "0x1515840"},
+  "warning_box": {"run": "deck_menu_icons", "dir": "ui/deck", "tiles": "0x1516180", "size": "0x1800", "width": 24, "palettes": "0x1517980"},
+  "ui_pack_digits": {"run": "yellow_grid", "dir": "ui/pack", "tiles": "0x1529BC8", "size": "0x280", "width": 10, "palettes": "0x1529E48"},
+  "ui_pack_icons": {"run": "yellow_grid", "dir": "ui/pack", "tiles": "0x1529E68", "size": "0x300", "width": 12, "palettes": "0x152A168"},
+  "buttons": {"run": "yellow_grid", "dir": "ui/pack", "tiles": "0x152A188", "size": "0x900", "width": 18, "palettes": "0x152AA88"},
+  "opening_bits": {"run": "opening_bits", "dir": "ui/pack", "tiles": "0x152EC64", "size": "0x60", "width": 3, "palettes_from": "card_backs"},
+  "complete_new": {"run": "slot_blink", "dir": "ui/pack", "tiles": "0x15350CC", "size": "0x1e0", "width": 5, "palettes": "0x15352AC"},
   // Password screen OBJ palettes (0x1539754, _F_080D6404 / _F_080D62A0), all
   // drawn on this sheet: glow_0-7 cycle in bank 4 (cursor tiles 70-71, the
   // label from D_097F3838, tile 64, the bank-4 swirl copy; glow_0 also stays
@@ -228,7 +231,7 @@
   // entered = banks 6-7 (entered characters; bank 7 = the one at the cursor,
   // _F_080D6ACC / _F_080D6B68), empty_slot = bank 5 (tile 0 of empty slots);
   // unread_* are never loaded
-  "ui_password_digits": {"dir": "ui/password", "tiles": "0x1538B54", "size": "0xc00", "width": 24,
+  "ui_password_digits": {"run": {"palettes": "yellow_grid", "tiles": "ui_password_digits", "palettes_1": "ui_password_digits"}, "dir": "ui/password", "tiles": "0x1538B54", "size": "0xc00", "width": 24,
     "palettes": ["0x1529BA8", "0x1539754", "0x1539774", "0x1539794", "0x15397B4", "0x15397D4", "0x15397F4", "0x1539814", "0x1539834", "0x1539854", "0x1539874", "0x1539894", "0x15398B4", "0x15398D4", "0x15398F4"],
     "names": ["main", "glow_0", "glow_1", "glow_2", "glow_3", "glow_4", "glow_5", "glow_6", "glow_7", "entered", "unread_9", "unread_10", "empty_slot", "unread_12", "unread_13"],
     // tiles drawn with each palette (OBJ VRAM 2D, the sheet at tile 128):
@@ -238,32 +241,32 @@
     // empty_slot: the 0 glyph (_F_080D6ACC)
     "palette_tiles": {"glow_*": [[6, 2, 2, 1], [0, 0, 2, 2], [0, 2, 6, 2], [20, 0, 4, 4]],
                       "entered": [[0, 0, 20, 2]], "empty_slot": [[0, 0, 2, 2]]}},
-  "swirl": {"dir": "ui/password", "tiles": "0x1539914", "size": "0x300", "width": 8, "palettes": "0x1539D14"},
+  "swirl": {"run": "ui_password_digits", "dir": "ui/password", "tiles": "0x1539914", "size": "0x300", "width": 8, "palettes": "0x1539D14"},
   // BG tile sets whose screen maps are built by code (loaders named per entry),
   // >>> arrows drawn by _F_08000230 as a 2x2 sprite or BG tiles (the pointer
   // pair before them, file 0x5EF650, names tiles + palette)
-  "skip_arrows": {"dir": "ui/system", "tiles": "0x5EF658", "size": "0x80", "width": 2, "palettes": "0x5EF6D8"},
+  "skip_arrows": {"run": "skip_arrows", "dir": "ui/system", "tiles": "0x5EF658", "size": "0x80", "width": 2, "palettes": "0x5EF6D8"},
   // Deck edit menu buttons (96x16 each, one per row; _F_080AE458 copies
   // button n as 12x2 tiles from set + n * 768); shown with the deck UI palette
-  "sort_order": {"dir": "ui/deck/buttons", "tiles": "0x1271210", "size": "0x600", "width": 12, "palettes": "0x12711F0"},   // FORWARD / BACKWARD (_F_080AE458); its palette, before it, is unreferenced
-  "menu": {"dir": "ui/deck/buttons", "tiles": "0x145DA38", "size": "0x3F00", "width": 12, "palettes_from": "ui_elements"},
-  "deck_parts": {"dir": "ui/deck/buttons", "tiles": "0x1461938", "size": "0xC00", "width": 12, "palettes_from": "ui_elements"},
-  "filters": {"dir": "ui/deck/buttons", "tiles": "0x1462538", "size": "0x2700", "width": 12, "palettes_from": "ui_elements"},
-  "sort_keys": {"dir": "ui/deck/buttons", "tiles": "0x1464C38", "size": "0x2D00", "width": 12, "palettes_from": "ui_elements"},
+  "sort_order": {"run": "big_digits", "dir": "ui/deck/buttons", "tiles": "0x1271210", "size": "0x600", "width": 12, "palettes": "0x12711F0"},   // FORWARD / BACKWARD (_F_080AE458); its palette, before it, is unreferenced
+  "menu": {"run": "menu", "dir": "ui/deck/buttons", "tiles": "0x145DA38", "size": "0x3F00", "width": 12, "palettes_from": "ui_elements"},
+  "deck_parts": {"run": "menu", "dir": "ui/deck/buttons", "tiles": "0x1461938", "size": "0xC00", "width": 12, "palettes_from": "ui_elements"},
+  "filters": {"run": "menu", "dir": "ui/deck/buttons", "tiles": "0x1462538", "size": "0x2700", "width": 12, "palettes_from": "ui_elements"},
+  "sort_keys": {"run": "menu", "dir": "ui/deck/buttons", "tiles": "0x1464C38", "size": "0x2D00", "width": 12, "palettes_from": "ui_elements"},
   // Duel-field pointer sprites (hands, "no" signs, arrows): a 16-tile-wide
   // OBJ sheet the field code copies 4x4 / 8x4 tile frames from
   // (F_080E3DA8, row stride 16 tiles; _F_0807CA38, _F_0807E7C4, ...)
-  "hands": {"dir": "sprites/field", "tiles": "0x127D5A0", "size": "0x6800", "width": 16, "palettes_from": "number_glyphs/normal"},
+  "hands": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x127D5A0", "size": "0x6800", "width": 16, "palettes_from": "number_glyphs/normal"},
   // Debug font as OBJ tiles (_F_080E76E8), with the system palette that many
   // screens also load as BG palette 0
-  "debug_font": {"dir": "ui/system", "tiles": "0x144D1EC", "size": "0x1000", "width": 16, "palettes": "0x144D1CC"},
+  "debug_font": {"run": "debug_font", "dir": "ui/system", "tiles": "0x144D1EC", "size": "0x1000", "width": 16, "palettes": "0x144D1CC"},
   // FAILED / SUCCEEDED banners (_F_0808DAA0): per result a 96-color OBJ
   // palette (loaded to banks 10-15) and two 128x64 images, JP above EN
-  "failed": {"dir": "fx/result", "tiles": "0x11272B0", "size": "0x2000", "width": 16, "palettes": "0x1127118", "names": ["0", "1", "2", "3", "4", "5"]},
-  "succeeded": {"dir": "fx/result", "tiles": "0x11292B0", "size": "0x2000", "width": 16, "palettes": "0x11271D8", "names": ["0", "1", "2", "3", "4", "5"]},
+  "failed": {"run": {"palettes": "failed", "tiles": "failed_2"}, "dir": "fx/result", "tiles": "0x11272B0", "size": "0x2000", "width": 16, "palettes": "0x1127118", "names": ["0", "1", "2", "3", "4", "5"]},
+  "succeeded": {"run": {"palettes": "failed", "tiles": "failed_2"}, "dir": "fx/result", "tiles": "0x11292B0", "size": "0x2000", "width": 16, "palettes": "0x11271D8", "names": ["0", "1", "2", "3", "4", "5"]},
   // Deck edit command icons (24x24, 8 per row at 4-tile spacing in a 32-tile
   // wide sheet; F_080B0998 copies icon n), shown with the deck UI palette
-  "edit_commands": {"dir": "ui/deck", "tiles": "0x1459318", "size": "0x3000", "width": 32, "palettes_from": "ui_elements"},
+  "edit_commands": {"run": "card_type_frames", "dir": "ui/deck", "tiles": "0x1459318", "size": "0x3000", "width": 32, "palettes_from": "ui_elements"},
   // Duel puzzle BG digits / "No." (_F_080C9B68, BG banks 3 and 4)
-  "numbers": {"dir": "ui/puzzle", "tiles": "0x1519F40", "size": "0x180", "width": 12, "palettes": "0x151A0C0", "names": ["0", "1"]}
+  "numbers": {"run": "numbers", "dir": "ui/puzzle", "tiles": "0x1519F40", "size": "0x180", "width": 12, "palettes": "0x151A0C0", "names": ["0", "1"]}
 }

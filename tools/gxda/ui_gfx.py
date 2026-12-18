@@ -64,7 +64,38 @@ def load() -> dict:
                          image=f'{base}/sheet' if group else base,
                          layout=int(d['layout'], 16) if 'layout' in d else None, group=group,
                          trim=bool(d.get('trim')), draw_by_layout=bool(d.get('draw_by_layout')),
-                         palette_tiles=d.get('palette_tiles', {}))
+                         palette_tiles=d.get('palette_tiles', {}), run=d.get('run'))
+    return out
+
+
+def palette_runs(d: dict) -> list:
+    """Indices of each run of adjacent palettes (one <asset>_palettes[_<k>].S each)."""
+    runs = []
+    for i, a in enumerate(d['pal_at']):
+        if runs and a == d['pal_at'][runs[-1][-1]] + 32:
+            runs[-1].append(i)
+        else:
+            runs.append([i])
+    return runs
+
+
+def ld_objects() -> list:
+    """[(file offset, object, part, run spec)] of every generated object (gxda.ldruns):
+    parts "tiles" (<asset>_tiles, or <asset> for a table group), "palettes",
+    "palettes_<k>" and "layout"."""
+    out = []
+    for asset, d in load().items():
+        base = f'{d["dir"]}/{asset}'
+        if d['group']:
+            out.append((d['group']['layouts_table'], base, 'tiles', d['run']))
+        else:
+            out.append((d['tiles'][0], f'{base}_tiles', 'tiles', d['run']))
+        if d['own_palettes']:
+            for k, run in enumerate(palette_runs(d)):
+                sfx = f'_{k}' if k else ''
+                out.append((d['pal_at'][run[0]], f'{base}_palettes{sfx}', f'palettes{sfx}', d['run']))
+        if d['layout'] is not None:
+            out.append((d['layout'], f'{base}_layout', 'layout', d['run']))
     return out
 
 

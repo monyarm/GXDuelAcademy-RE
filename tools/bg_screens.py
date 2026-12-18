@@ -47,7 +47,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, jsonc, paths, pngio, rom  # noqa: E402
+from gxda import asmout, jsonc, ldruns, paths, pngio, rom  # noqa: E402
 from gxda.scenes import bgr, rgb  # noqa: E402
 
 REGISTRY = os.path.join(paths.DATA_DIR, 'bg_screens.jsonc')
@@ -281,6 +281,13 @@ def objects(name: str, s: dict) -> list[tuple[int, str]]:
     return objs
 
 
+def ld_objects() -> list:
+    """[(file offset, object, part, run spec)] for gxda.ldruns; parts "tiles", "map_<k>",
+    "pal_<i>", "palettes" (palette sets) and "maps" (map table)."""
+    return [(at, f'bg/{label}', label[len(f'bg_{name}_'):] or 'tiles', s.get('run'))
+            for name, s in screens().items() for at, label in objects(name, s)]
+
+
 def fmt() -> None:
     export(False)
     for name, s in screens().items():
@@ -300,6 +307,7 @@ def fmt() -> None:
             if sized:
                 w.balign(16)
             asmout.write_file(paths.generated(f'bg/{label}.S'), w.text())
+    ldruns.write('bg_screens')
 
 
 if __name__ == '__main__':

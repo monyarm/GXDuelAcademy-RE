@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import paths, sprites, ui_gfx  # noqa: E402
+from gxda import ldruns, paths, sprites, ui_gfx  # noqa: E402
 
 GFX = os.path.join(paths.ROOT, 'tmp', 'gfx')
 OUT = paths.GENERATED_DIR
@@ -51,13 +51,7 @@ def main() -> int:
         with open(os.path.join(out, name), 'w') as f:
             f.write('\n'.join([HEAD] + lines) + '\n')
         if d['own_palettes']:   # one file per run of adjacent palettes: <asset>_palettes[_<k>].S
-            runs = []
-            for i, a in enumerate(d['pal_at']):
-                if runs and a == d['pal_at'][runs[-1][-1]] + 32:
-                    runs[-1].append(i)
-                else:
-                    runs.append([i])
-            for k, run in enumerate(runs):
+            for k, run in enumerate(ui_gfx.palette_runs(d)):
                 with open(os.path.join(out, f'{asset}_palettes{f"_{k}" if k else ""}.S'), 'w') as f:
                     f.write('\n'.join([HEAD] + [f'{d["pal_labels"][i]}:\n    .incbin "{img}.gbapal", {32 * i}, 32'
                                                 for i in run]) + '\n')
@@ -65,6 +59,7 @@ def main() -> int:
             with open(os.path.join(out, f'{asset}_layout.S'), 'w') as f:
                 f.write('\n'.join([HEAD] + sprites.asm(d['label'] + '_layout',
                                                        layout(os.path.join(paths.PNG_DIR, d['dir'], asset)))) + '\n')
+    ldruns.write('ui_gfx')
     print(f'Generated ui sources -> {OUT}')
     return 0
 

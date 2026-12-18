@@ -1,7 +1,8 @@
 @ GBA cartridge header (0x00..0xBF).  Only the entry branch is assembled; the rest is
 @ zero space that tools/gba-tools/gbafix fills after linking (Makefile GBAFIX_FLAGS):
 @ the Nintendo logo, title YUGIOHGXDA, game code BYGE, maker A4, the fixed 0x96 byte,
-@ version 0 and the complement checksum.
+@ device type 0, version 0 and the complement checksum.  gbafix does not write the main
+@ unit code or the reserved bytes; they stay the zeros assembled here.
 rom_header_start:
     b rom_header_end
     .space 0x9C          @ Nintendo logo

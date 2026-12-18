@@ -494,7 +494,7 @@ $(GFX_DIR)/fx/%.8bpp $(GFX_DIR)/fx/%.gbapal &: $(PNG_DIR)/fx/%.png $$(wildcard $
 	python3 tools/pngpad.py $< $(GFX_DIR)/fx/$*.png --ui-gfx fx/$*
 	tools/pngtobin $(GFX_DIR)/fx/$*.png 8 0 $(GFX_DIR)/fx/$*
 
-$(STAMP_DIR)/format_ui_gfx.stamp: tools/format_ui_gfx.py tools/gxda/ui_gfx.py tools/gxda/sprites.py $(DATA_DIR)/ui_gfx.jsonc $(UI_BINS) $(UI_LAYOUTS)
+$(STAMP_DIR)/format_ui_gfx.stamp: tools/format_ui_gfx.py tools/gxda/ui_gfx.py tools/gxda/ldruns.py tools/gxda/sprites.py $(DATA_DIR)/ui_gfx.jsonc $(UI_BINS) $(UI_LAYOUTS)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/format_ui_gfx.py
 	@touch $@
@@ -637,7 +637,7 @@ $(STAMP_DIR)/exam_ui.stamp: tools/exam_ui.py $(DATA_DIR)/exam_ui.jsonc $(if $(sh
 
 # Plain tile pictures (src/data/tile_images.jsonc, tools/tile_images.py).
 TILE_IMAGES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); import tile_images; print(" ".join(tile_images.images()))' 2>/dev/null)
-$(STAMP_DIR)/tile_images.stamp: tools/tile_images.py $(DATA_DIR)/tile_images.jsonc $(wildcard $(TILE_IMAGES:%=$(PNG_DIR)/%.png) $(TILE_IMAGES:%=$(PNG_DIR)/%.bitcorr))
+$(STAMP_DIR)/tile_images.stamp: tools/tile_images.py tools/gxda/ldruns.py $(DATA_DIR)/tile_images.jsonc $(wildcard $(TILE_IMAGES:%=$(PNG_DIR)/%.png) $(TILE_IMAGES:%=$(PNG_DIR)/%.bitcorr))
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/tile_images.py format
 	@touch $@
@@ -665,7 +665,7 @@ $(STAMP_DIR)/format_music.stamp: tools/format_music.py tools/gxda/songs.py tools
 
 # Background screens (src/data/bg_screens.jsonc, tools/bg_screens.py).
 BG_SCREEN_DIRS := $(PNG_DIR)/ui/title $(PNG_DIR)/ui/bg $(PNG_DIR)/fx/final_countdown $(PNG_DIR)/ui/duel/duel_hud.json
-$(STAMP_DIR)/bg_screens.stamp: tools/bg_screens.py $(DATA_DIR)/bg_screens.jsonc $(if $(shell find $(BG_SCREEN_DIRS) -newer $(STAMP_DIR)/bg_screens.stamp 2>/dev/null | head -1),FORCE)
+$(STAMP_DIR)/bg_screens.stamp: tools/bg_screens.py tools/gxda/ldruns.py $(DATA_DIR)/bg_screens.jsonc $(if $(shell find $(BG_SCREEN_DIRS) -newer $(STAMP_DIR)/bg_screens.stamp 2>/dev/null | head -1),FORCE)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/bg_screens.py format
 	@touch $@
@@ -720,7 +720,8 @@ ROM_PREREQS = $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(B
 # tmp/generated/c/<path>.s, through a wrapper that adds const.inc, the .rom section and
 # Thumb state (a source changes state itself where it needs to).  Every label an object
 # defines is made global so the others can refer to it.
-ROM_LD := $(LINKER_SCRIPT) $(wildcard src/ld/*.ld)
+# The generated run fragments (gxda.ldruns) are written by their generators' stamps.
+ROM_LD := $(LINKER_SCRIPT) $(wildcard src/ld/*.ld) $(wildcard tmp/generated/ld/*.ld tmp/generated/ld/*/*.ld)
 ROM_OBJS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import paths; print(" ".join(paths.rom_object_paths()))')
 ROM_AS_FLAGS := --no-pad-sections -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(GFX_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)
 

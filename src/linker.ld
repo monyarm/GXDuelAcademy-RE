@@ -26,6 +26,7 @@ SECTIONS {
         INCLUDE src/ld/data_09400000.ld
         INCLUDE src/ld/data_09600000.ld
     } >ROM =0
+    ASSERT(SIZEOF(.text) <= 0x2000000, "ROM over 32 MiB: shorten the tail filler (tools/gen_filler.py) to make room for added data")
 
     /* Data that will be copied to IWRAM */
     .data : {

@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import jsonc, levers, locations, pngio, slug, sprites, textcodec  # noqa: E402
+from gxda import jsonc, ldruns, levers, locations, pngio, slug, sprites, textcodec  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
 
@@ -294,6 +294,25 @@ class TestLevers(unittest.TestCase):
         self.assertTrue(any('int i;\n    int b;' in x for x in v))   # declaration swap
         self.assertTrue(any('return a + 1;' in x for x in v))        # temporary dropped
         self.assertTrue(any('(u16)(a + 1)' in x for x in v))         # cast
+
+
+class TestLdRuns(unittest.TestCase):
+    def test_parse_include(self):
+        self.assertEqual(ldruns.parse_include('tmp/generated/ld/ui_gfx/grass.ld'), ('ui_gfx', 'grass'))
+        self.assertEqual(ldruns.parse_include(ldruns.UNPLACED_PATH), (None, ldruns.UNPLACED))
+        self.assertIsNone(ldruns.parse_include('src/ld/boot.ld'))
+
+    def test_run_of(self):
+        self.assertIsNone(ldruns.run_of(None, 'tiles', 'x'))
+        self.assertEqual(ldruns.run_of('a', 'layout', 'x'), 'a')
+        self.assertEqual(ldruns.run_of({'tiles': 'a', 'palettes': 'b'}, 'palettes', 'x'), 'b')
+        with self.assertRaises(AssertionError):
+            ldruns.run_of({'tiles': 'a'}, 'layout', 'x')
+
+    def test_rom_objects_placed_once(self):
+        from gxda import paths
+        objs = paths.rom_object_paths()     # also checks every run is INCLUDEd once
+        self.assertEqual(len(objs), len(set(objs)))
 
 
 if __name__ == '__main__':

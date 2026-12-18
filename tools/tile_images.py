@@ -17,7 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, bitcorr, jsonc, paths, pngio, rom  # noqa: E402
+from gxda import asmout, bitcorr, jsonc, ldruns, paths, pngio, rom  # noqa: E402
 from gxda.scenes import bgr, rgb  # noqa: E402
 
 REGISTRY = os.path.join(paths.DATA_DIR, 'tile_images.jsonc')
@@ -34,6 +34,20 @@ def images() -> dict:
             tile_end = e['tiles'] + 8 * e['bpp'] * e['count'] + (4 if e.get('sized') else 0)
             e['palette_apart'] = not (e['palette'] + 2 * e['colors'] == e['tiles'] or e['palette'] == tile_end)
         out[key] = e
+    return out
+
+
+def ld_objects() -> list:
+    """[(file offset, object, part, run spec)] for gxda.ldruns: "tiles" (<key>, with a palette
+    stored next to it) and "palette" (<key>_palette, a palette stored apart)."""
+    out = []
+    for key, e in images().items():
+        start = e['tiles']
+        if 'palette' in e and not e['palette_apart']:
+            start = min(start, e['palette'])
+        out.append((start, key, 'tiles', e.get('run')))
+        if 'palette' in e and e['palette_apart']:
+            out.append((e['palette'], f'{key}_palette', 'palette', e.get('run')))
     return out
 
 
@@ -99,6 +113,7 @@ def fmt() -> None:
         if 'palette' in e and not pal_first and not e['palette_apart']:
             w.raw(pw.text())
         asmout.write_file(paths.generated(key + '.S'), w.text())
+    ldruns.write('tile_images')
 
 
 if __name__ == '__main__':

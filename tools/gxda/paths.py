@@ -63,19 +63,27 @@ OBJECT_RE = __import__('re').compile(
     r'^\s*(?:SORT_BY_NAME\((tmp/obj/\S+?)\)|(tmp/obj/\S+?))\(\.rom\)|^\s*INCLUDE\s+(\S+)', __import__('re').M)
 
 
-def rom_object_paths(script: str = None) -> list:
+def rom_object_paths(script: str = None, _included: list = None) -> list:
     """Object paths (tmp/obj/<path>.o) the linker script places, in ROM order: follows
-    INCLUDE and expands SORT_BY_NAME(tmp/obj/<prefix>*.o) against the function sources."""
+    INCLUDE (a generator's tmp/generated/ld/<tool>/<run>.ld is computed from its config,
+    gxda.ldruns) and expands SORT_BY_NAME(tmp/obj/<prefix>*.o) against the function sources."""
     import glob
+    from gxda import ldruns
+    top, included = _included is None, [] if _included is None else _included
     out = []
     for pat, obj, inc in OBJECT_RE.findall(open(script or LINKER_SCRIPT).read()):
-        if inc:
-            out += rom_object_paths(os.path.join(ROOT, inc))
+        if inc and ldruns.parse_include(inc):
+            included.append(ldruns.parse_include(inc))
+            out += ldruns.objects(*ldruns.parse_include(inc))
+        elif inc:
+            out += rom_object_paths(os.path.join(ROOT, inc), included)
         elif obj:
             out.append(obj)
         else:
             src = os.path.join(ASM_DIR, pat[len('tmp/obj/'):-len('.o')] + '.S')
             out += sorted('tmp/obj/' + os.path.relpath(f, ASM_DIR)[:-2] + '.o' for f in glob.glob(src))
+    if top and script is None:
+        ldruns.check(included)
     return out
 
 
