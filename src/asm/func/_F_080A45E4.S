@@ -38,7 +38,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_2:
-    ldr	r1, =L_08017D7100 + 0x24
+    ldr	r1, =table_17D7124
     lsl	r0, r7, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

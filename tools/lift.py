@@ -90,7 +90,7 @@ def convert(text: str, name: str) -> str:
     def flush():
         if pending:   # the sources already pad to the pool's alignment
             for expr, lab in pending.items():
-                out.append(f'{lab}:\n\t.word {expr}')
+                out.append(f'{lab}:\n\t.word {numeric(expr)}')
             pending.clear()
 
     for l in lines:
@@ -108,12 +108,30 @@ def convert(text: str, name: str) -> str:
         if l.strip() == '.ltorg':
             flush()
             continue
+        # symbolic immediates (#CARD_X - CARD_Y, #TYPE_DRAGON): numbers for asmlift
+        l = re.sub(r'#([^,#\]]*[A-Za-z_][^,#\]]*)', lambda m: '#' + str(int(numeric(m[1].strip()), 0))
+                   if numeric(m[1].strip()) != m[1].strip() else m[0], l)
         out.append(l)
     flush()
     return '\n'.join(out) + '\n'
 
 
 CONSTS = os.path.join(OUT, 'consts.inc')
+_NUMS = None
+
+
+def numeric(expr: str) -> str:
+    """EXPR with the plain-number const.inc names (sizes, CARD_<slug>, ...) folded to its
+    value, so asmlift sees a constant instead of an extern symbol; addresses stay names."""
+    global _NUMS
+    if _NUMS is None:
+        _NUMS = dict(re.findall(r'^\.equ (\w+), (0x[0-9a-f]+)$', open(CONSTS).read(), re.M)) \
+            if os.path.exists(CONSTS) else {}
+    names = re.findall(r'[A-Za-z_]\w*', expr)
+    if not names or any(n not in _NUMS for n in names):
+        return expr
+    v = eval(re.sub(r'[A-Za-z_]\w*', lambda m: _NUMS[m[0]], expr), {'__builtins__': {}})
+    return f'0x{v & 0xFFFFFFFF:08X}'
 
 
 def write_consts() -> None:

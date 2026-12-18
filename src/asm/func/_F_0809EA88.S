@@ -48,7 +48,7 @@
     bl	F_080A80D4
     ldr	r3, =RoomState
     str	r0, [r3, #36]
-    ldr	r1, =L_08017D7100 + 0x78
+    ldr	r1, =table_17D7178
     ldrh	r1, [r1, #12]
     strh	r1, [r0, #10]
     ldr	r2, [r3, #36]

@@ -346,7 +346,7 @@ EffectFusionFromGraveyard:
     beq	.L_step124_done
     add	r7, r2, #0
     add	r5, r1, #0
-.L_step124_remove_loop:         @ SendCardToGraveyard(material, card slot, 0x102 = remove from play?)
+.L_step124_remove_loop:         @ SendCardToGraveyard(material, 0x102 = remove from play?, activating card)
     mov	r1, sp
     add	r0, r1, r4
     ldrb	r0, [r0, #0]

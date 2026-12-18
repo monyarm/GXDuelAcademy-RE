@@ -113,3 +113,20 @@
 .equ REG_IF,        0x04000202
 .equ REG_WAITCNT,   0x04000204
 .equ REG_IME,       0x04000208
+
+@ Key bits (REG_KEYINPUT / key state words)
+.equ KEY_A,         0x001
+.equ KEY_B,         0x002
+.equ KEY_SELECT,    0x004
+.equ KEY_START,     0x008
+.equ KEY_RIGHT,     0x010
+.equ KEY_LEFT,      0x020
+.equ KEY_UP,        0x040
+.equ KEY_DOWN,      0x080
+.equ KEY_R,         0x100
+.equ KEY_L,         0x200
+
+@ One BGR555 color from 5-bit components
+.macro rgb r, g, b
+    .hword (\r) | ((\g) << 5) | ((\b) << 10)
+.endm

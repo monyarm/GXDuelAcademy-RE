@@ -43,7 +43,7 @@
     movs	r2, #32
     bl	F_080E1CBC
     movs	r3, #0
-    ldr	r0, =L_08017D7100 + 0x78
+    ldr	r0, =table_17D7178
     ldrh	r4, [r0, #4]
     add	r2, r7, #0
     movs	r6, #31

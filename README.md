@@ -13,7 +13,7 @@ the hook once with `make hooks`).
 ROM size : 33554432 bytes (32.00 MiB)
 Decoded  : 33554432 bytes (100.000% of ROM)
 Incbin'd : 0 bytes (0.000% of ROM) across 0 contiguous region(s)
-Raw data : 1844 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: L_08017D7400 256, box_map_unused 240, L_08017D7100 152, L_08017D7000 80, unknown_17EDE10 64)
+Raw data : 1652 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: L_08017D7400 256, box_map_unused 240, L_08017D7000 80, unknown_17EDE10 64, table_17EF8DC 60)
 Literals : 23735/34832 named (68.141%) in function pools/tables
   address-like: 19074/19074 named (100.000%)
 Code in C: 735/3780 functions (19.444%), 34592/991680 bytes (3.488%) of the Thumb code

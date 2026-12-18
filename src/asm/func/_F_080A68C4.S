@@ -17,10 +17,10 @@
     beq	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r1, =L_08017D7100 + 0x3C
+    ldr	r1, =str_open_bracket
     add	r0, r4, #0
     bl	F_080E1E08
-    ldr	r1, =L_08017D7100 + 0x34
+    ldr	r1, =str_text_color_2
     add	r0, r4, #0
     bl	F_080E1E20
     movs	r6, #0
@@ -82,10 +82,10 @@
     add	r4, r5, #0
     add	r4, #88
     add	r0, r4, #0
-    ldr	r1, =L_08017D7100 + 0x38
+    ldr	r1, =str_text_color_7
     bl	F_080E1E20
     add	r0, r4, #0
-    ldr	r1, =L_08017D7100 + 0x40
+    ldr	r1, =str_close_bracket
     bl	F_080E1E20
     movs	r1, #150
     lsl	r1, r1, #2
@@ -95,17 +95,17 @@
     cmp	r6, r0
     bne	.L_skip_6
     add	r0, r4, #0
-    ldr	r1, =L_08017D7100 + 0x44
+    ldr	r1, =str_equals_unknown
     bl	F_080E1E20
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     add	r0, r4, #0
-    ldr	r1, =L_08017D7100 + 0x54
+    ldr	r1, =str_plus_open_bracket
     bl	F_080E1E20
     add	r0, r4, #0
-    ldr	r1, =L_08017D7100 + 0x34
+    ldr	r1, =str_text_color_2
     bl	F_080E1E20
 .L_skip_7:
     add	r7, #2
@@ -120,10 +120,10 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r1, =L_08017D7100 + 0x5C
+    ldr	r1, =str_quote
     add	r0, r4, #0
     bl	F_080E1E08
-    ldr	r1, =L_08017D7100 + 0x34
+    ldr	r1, =str_text_color_2
     add	r0, r4, #0
     bl	F_080E1E20
     movs	r6, #0
@@ -150,10 +150,10 @@
     add	r0, r4, #0
     bl	F_080E1E20
     add	r0, r4, #0
-    ldr	r1, =L_08017D7100 + 0x38
+    ldr	r1, =str_text_color_7
     bl	F_080E1E20
     add	r0, r4, #0
-    ldr	r1, =L_08017D7100 + 0x5C
+    ldr	r1, =str_quote
     bl	F_080E1E20
     movs	r1, #150
     lsl	r1, r1, #2
@@ -163,16 +163,16 @@
     cmp	r6, r0
     bne	.L_skip_8
     add	r0, r4, #0
-    ldr	r1, =L_08017D7100 + 0x60
+    ldr	r1, =str_equals_unknown_ascii
     bl	F_080E1E20
     b	.L_skip_9
     .ltorg
 .L_skip_8:
     add	r0, r4, #0
-    ldr	r1, =L_08017D7100 + 0x70
+    ldr	r1, =str_plus_quote
     bl	F_080E1E20
     add	r0, r4, #0
-    ldr	r1, =L_08017D7100 + 0x34
+    ldr	r1, =str_text_color_2
     bl	F_080E1E20
 .L_skip_9:
     add	r6, #1

@@ -22,7 +22,7 @@ ExamDuelDisplayCardIcons:
     ldrh	r0, [r0, #0]
     cmp	r7, r0
     bcs	.L_skip
-    ldr	r0, =L_08017D7100 + 0x24
+    ldr	r0, =table_17D7124
     mov	sl, r0
     ldr	r1, =OBJ_VRAM
     mov	r8, r1
@@ -44,7 +44,7 @@ ExamDuelDisplayCardIcons:
     bl	F_080A60A0
     movs	r1, #0
     ldrsh	r0, [r4, r1]
-    ldr	r2, =L_08017D7100 + 0x2C
+    ldr	r2, =table_17D7124 + 0x8
     add	r5, r5, r2
     ldrh	r4, [r5, #0]
     lsl	r1, r4, #5

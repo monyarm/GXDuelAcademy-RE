@@ -47,7 +47,7 @@
     orr	r0, r2
     strh	r0, [r1, #12]
     movs	r5, #0
-    ldr	r0, =L_08017D7100 + 0x78
+    ldr	r0, =table_17D7178
     ldrh	r7, [r0, #10]
     movs	r6, #8
     add	r3, r4, #0

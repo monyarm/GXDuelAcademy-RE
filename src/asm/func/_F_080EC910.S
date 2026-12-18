@@ -113,7 +113,7 @@
     movs	r1, #0
     bl	F_080E0FC8
     movs	r7, #0
-    ldr	r0, =L_08017D7100 + 0x78
+    ldr	r0, =table_17D7178
     ldrh	r3, [r0, #12]
     movs	r4, #31
     mov	r2, sl

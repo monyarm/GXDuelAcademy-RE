@@ -54,7 +54,7 @@
     orr	r1, r2
     strb	r1, [r0, #9]
     ldr	r1, [r4, #0]
-    ldr	r0, =L_08017D7100 + 0x78
+    ldr	r0, =table_17D7178
     ldrh	r0, [r0, #12]
     strh	r0, [r1, #10]
     ldr	r1, [r4, #0]

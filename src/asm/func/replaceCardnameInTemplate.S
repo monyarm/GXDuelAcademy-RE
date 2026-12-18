@@ -56,7 +56,7 @@ ReplaceCardnameInTemplate:
     movs	r0, #0
     strb	r0, [r6, #0]
     add	r0, r6, #0
-    ldr	r1, =L_08017D7100 + 0x34
+    ldr	r1, =str_text_color_2
     bl	F_080E1E20
     add	r6, #2
     movs	r1, #2
@@ -164,7 +164,7 @@ ReplaceCardnameInTemplate:
     movs	r0, #0
     strb	r0, [r6, #0]
     add	r0, r6, #0
-    ldr	r1, =L_08017D7100 + 0x34
+    ldr	r1, =str_text_color_2
     bl	F_080E1E20
     add	r6, #2
     movs	r1, #2
@@ -225,7 +225,7 @@ ReplaceCardnameInTemplate:
     movs	r0, #0
     strb	r0, [r6, #0]
     add	r0, r6, #0
-    ldr	r1, =L_08017D7100 + 0x38
+    ldr	r1, =str_text_color_7
     bl	F_080E1E20
     add	r6, #2
     movs	r1, #2

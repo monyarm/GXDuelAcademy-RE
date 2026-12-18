@@ -112,7 +112,7 @@
     orr	r0, r3
     strh	r0, [r1, #12]
     ldr	r1, [r2, #0]
-    ldr	r0, =L_08017D7100 + 0x78
+    ldr	r0, =table_17D7178
     ldrh	r0, [r0, #8]
     strh	r0, [r1, #10]
     ldr	r1, [r2, #0]

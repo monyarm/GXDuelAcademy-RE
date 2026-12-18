@@ -31,7 +31,7 @@
     ldr	r1, =0x00000484
     add	r0, r0, r1
     add	r0, r5, r0
-    ldr	r1, =L_08017D7100 + 0x24
+    ldr	r1, =table_17D7124
     lsl	r2, r4, #1
     add	r1, #8
     add	r2, r2, r1
