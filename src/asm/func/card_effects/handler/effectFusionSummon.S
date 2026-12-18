@@ -17,7 +17,7 @@ EffectFusionSummon:
 .L_skip:
     add	r0, r7, #0
     add	r1, r4, #0
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     cmp	r0, #0
     bne	.L_skip_2
     b	.L_case_3
@@ -150,7 +150,7 @@ effect_dispatch_table_execute:
     add	r4, r5, r1
     strb	r0, [r4, #0]
     ldrb	r0, [r4, #0]
-    bl	CardTypeClassifier
+    bl	FusionRecordIndex
     cmp	r0, #0
     bge	.L_skip_7
     b	.L_case_3

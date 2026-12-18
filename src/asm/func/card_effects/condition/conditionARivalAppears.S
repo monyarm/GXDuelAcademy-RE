@@ -21,7 +21,7 @@
     beq	.L_skip
     add	r0, r3, #0
     add	r1, r4, #0
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return

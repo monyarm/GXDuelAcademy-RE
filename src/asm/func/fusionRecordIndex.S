@@ -1,6 +1,6 @@
-.file "cardTypeClassifier.S"
+.file "fusionRecordIndex.S"
 .thumb
-CardTypeClassifier:
+FusionRecordIndex:
     push	{r4, r5, r6, r7, lr}
     ldr	r4, =card_number_to_id
     ldr	r3, =PlayerDuelData

@@ -139,7 +139,7 @@ Single-card functions are named `<prefix><CardName>`; shared ones by what their 
 | can_target | `F_0802C920` | `CanTargetOpponentCardToDeck ?` | Phoenix Wing Wind Blast; Spiritual Wind Art - Miyabi |
 | can_target | `F_080619A8` | `CanTargetUnionHost` | #5583; #5587; #5590; #5591; Des Dendle; Doitsu (+6) |
 | condition | `CardSpecificConditionCheck` | `ConditionRitual` | Beastly Mirror Ritual; Black Illusion Ritual; Black Luster Ritual; Commencement Dance; Contract with the Abyss; Contract with the Dark Master (+18) |
-| condition | `EffectActivationGatekeeper` | `ConditionTokenSummon ?` | Multiply; Ninjitsu Art of Transformation |
+| condition | `EffectActivationGatekeeper` | `ConditionCanActivate ?` | Multiply; Ninjitsu Art of Transformation |
 | condition | `EffectConditionDispatch` | `ConditionFusionFromGraveyard` | Dragon's Mirror; Miracle Fusion |
 | condition | `EffectTargetingDispatch` | `ConditionFusion` | #4867; Polymerization; Power Bond |
 | condition | `F_08030304` | `ConditionSendToGraveyard ?` | Emergency Provisions; Woodland Sprite |

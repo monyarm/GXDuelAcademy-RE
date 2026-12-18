@@ -155,7 +155,7 @@ EffectFusionFromGraveyard:
     add	r4, r5, r1
     strb	r0, [r4, #0]
     ldrb	r0, [r4, #0]
-    bl	CardTypeClassifier     @ its fusion record index (-1: none)
+    bl	FusionRecordIndex     @ its fusion record index (-1: none)
     cmp	r0, #0
     bge	.L_step126_have_record
     b	.L_fail

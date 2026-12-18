@@ -3,7 +3,7 @@
 @ name: low confidence, shared by Dedication through Light and Darkness; Knight's Title; Ultra Evolution Pill
     push	{r4, r5, r6, lr}
     add	r6, r0, #0
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     cmp	r0, #0
     beq	.L_skip
     ldrb	r1, [r6, #0]

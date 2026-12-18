@@ -4,7 +4,7 @@
     mov	r7, r8
     push	{r7}
     add	r4, r0, #0
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     cmp	r0, #0
     beq	.L_skip
     ldrb	r1, [r4, #0]

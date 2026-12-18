@@ -10,7 +10,7 @@ TargetingModeFilter:
     add	r5, r1, #0
     mov	r8, r2
     add	r0, r5, #0
-    bl	CardTypeClassifier
+    bl	FusionRecordIndex
     mov	r9, r0
     movs	r7, #127
     add	r1, r5, #0

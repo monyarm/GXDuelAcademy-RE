@@ -11,7 +11,7 @@ ConditionFusion:
     movs	r0, #0
     str	r0, [sp, #164]
     ldr	r0, [sp, #160]
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     cmp	r0, #0
     bne	.L_skip
     b	.L_skip_2

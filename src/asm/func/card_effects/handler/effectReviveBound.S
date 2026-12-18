@@ -26,7 +26,7 @@
     b	.L_skip_6
 .L_skip_5:
     add	r0, r6, #0
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     cmp	r0, #0
     bne	.L_skip_7
     b	.L_skip_8

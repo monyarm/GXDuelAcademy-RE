@@ -23,7 +23,7 @@ ConditionFusionFromGraveyard:
     movs	r0, #0
     str	r0, [sp, #164]
     ldr	r0, [sp, #160]
-    bl	ConditionTokenSummon   @ general activation gate (also used by Polymerization)
+    bl	ConditionCanActivate   @ general activation gate (also used by Polymerization)
     cmp	r0, #0
     bne	.L_gate_ok
     b	.L_return_false

@@ -53,7 +53,7 @@
     bge	.L_skip
     add	r0, r4, #0
     mov	r1, r8
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     cmp	r0, #0
     beq	.L_skip
     add	r0, r4, #0

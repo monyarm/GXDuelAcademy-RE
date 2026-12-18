@@ -65,7 +65,7 @@
     bne	.L_skip_8
     add	r0, r7, #0
     mov	r1, r8
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     cmp	r0, #0
     beq	.L_skip_2
 .L_skip_8:

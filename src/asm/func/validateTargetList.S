@@ -20,7 +20,7 @@ ValidateTargetList:
     movs	r0, #0
     mov	r9, r0
     mov	r0, r8
-    bl	CardTypeClassifier
+    bl	FusionRecordIndex
     add	r4, r0, #0
     ldr	r0, [sp, #0]
     bl	CountEmptyFieldSlots

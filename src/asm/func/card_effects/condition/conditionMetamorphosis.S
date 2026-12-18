@@ -3,7 +3,7 @@
     push	{r4, r5, lr}
     sub	sp, #12
     add	r4, r0, #0
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     cmp	r0, #0
     beq	.L_skip
     bl	F_0802D130

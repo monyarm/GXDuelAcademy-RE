@@ -8,7 +8,7 @@
     cmp	r0, #0
     bne	.L_skip
     add	r0, r4, #0
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     cmp	r0, #0
     beq	.L_skip
     ldr	r6, =EffectContext

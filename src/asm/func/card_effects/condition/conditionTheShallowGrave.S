@@ -1,7 +1,7 @@
 .file "conditionTheShallowGrave.S"
 .thumb
     push	{r4, lr}
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_4

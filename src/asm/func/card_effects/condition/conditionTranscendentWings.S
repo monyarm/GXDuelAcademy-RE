@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     add	r7, r0, #0
     add	r4, r1, #0
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     cmp	r0, #0
     bne	.L_skip
     b	.L_skip_2

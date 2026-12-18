@@ -319,7 +319,7 @@
 .L_skip_15:
     add	r0, r6, #0
     mov	r1, r9
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     cmp	r0, #0
     beq	.L_skip_17
     ldrb	r2, [r6, #0]

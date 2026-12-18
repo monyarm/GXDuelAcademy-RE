@@ -3,7 +3,7 @@
 struct Struct0 { union { u16 half; u8 byte; } field_0; };
 s32 ConditionRitual(struct Struct0 *a0, u32 a1) {
     u8 sp0[16];
-    if (ConditionTokenSummon(a0, a1) == 0) {
+    if (ConditionCanActivate(a0, a1) == 0) {
         return 0;
     } else {
         if (F_0802D130() == 0) {

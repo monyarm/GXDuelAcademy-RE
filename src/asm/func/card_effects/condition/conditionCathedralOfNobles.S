@@ -75,7 +75,7 @@
     beq	.L_skip_4
     add	r0, r5, #0
     mov	r1, r8
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     cmp	r0, #0
     beq	.L_skip_4
     movs	r6, #0

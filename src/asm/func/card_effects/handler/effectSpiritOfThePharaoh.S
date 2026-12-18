@@ -47,7 +47,7 @@
 .L_case_5:
     add	r0, r6, #0
     add	r1, r3, #0
-    bl	ConditionTokenSummon
+    bl	ConditionCanActivate
     cmp	r0, #0
     bne	.L_skip_4
     b	.L_skip_2

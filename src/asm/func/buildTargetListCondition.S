@@ -16,7 +16,7 @@ BuildTargetListCondition:
     mov	r8, r0
     movs	r7, #0
     mov	r0, r9
-    bl	CardTypeClassifier
+    bl	FusionRecordIndex
     ldr	r0, [sp, #4]
     bl	CountEmptyFieldSlots
     ldr	r0, =PlayerDuelData
