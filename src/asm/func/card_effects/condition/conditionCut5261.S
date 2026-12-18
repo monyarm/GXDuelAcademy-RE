@@ -1,5 +1,6 @@
 .file "conditionCut5261.S"
 .thumb
+ConditionCut5261:
 @ used only by cut card 5261 (Collected Power); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl

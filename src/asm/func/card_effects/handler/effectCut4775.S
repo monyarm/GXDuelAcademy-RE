@@ -1,5 +1,6 @@
 .file "effectCut4775.S"
 .thumb
+EffectCut4775:
 @ used only by cut card 4775 (Drill Bug); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     sub	sp, #128

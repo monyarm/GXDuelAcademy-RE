@@ -1,5 +1,6 @@
 .file "_F_0807A098.S"
 .thumb
+F_0807A098:
     ldr	r2, =deck_pool_table
     lsl	r1, r0, #2
     add	r1, r1, r0

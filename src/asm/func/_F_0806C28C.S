@@ -1,5 +1,6 @@
 .file "_F_0806C28C.S"
 .thumb
+F_0806C28C:
     push	{r4, lr}
     ldr	r0, =MonsterRecord
     mov	ip, r0

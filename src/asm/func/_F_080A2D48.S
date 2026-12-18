@@ -1,5 +1,6 @@
 .file "_F_080A2D48.S"
 .thumb
+F_080A2D48:
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     cmp	r1, #0

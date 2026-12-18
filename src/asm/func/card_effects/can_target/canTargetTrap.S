@@ -1,5 +1,6 @@
 .file "canTargetTrap.S"
 .thumb
+CanTargetTrap:
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0
     lsl	r1, r1, #16

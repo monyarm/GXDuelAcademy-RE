@@ -1,5 +1,6 @@
 .file "_F_080AA280.S"
 .thumb
+F_080AA280:
     push	{r4, r5, r6, r7, lr}
     ldr	r0, =VRAM + 0x4000
     ldr	r1, =bg_name_entry

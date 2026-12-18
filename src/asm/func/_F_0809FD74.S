@@ -1,5 +1,6 @@
 .file "_F_0809FD74.S"
 .thumb
+F_0809FD74:
     push	{r4, r5, lr}
     ldr	r1, =D_097EDA58
     ldr	r0, =SysState

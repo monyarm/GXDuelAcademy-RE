@@ -1,5 +1,6 @@
 .file "effectCut4691.S"
 .thumb
+EffectCut4691:
 @ used only by cut card 4691 (Acid Trap Hole); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     add	r4, r0, #0

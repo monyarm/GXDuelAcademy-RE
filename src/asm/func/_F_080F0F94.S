@@ -1,5 +1,6 @@
 .file "_F_080F0F94.S"
 .thumb
+F_080F0F94:
     push	{r4, r5, lr}
     add	r4, r0, #0
     ldr	r0, =SoundDriver

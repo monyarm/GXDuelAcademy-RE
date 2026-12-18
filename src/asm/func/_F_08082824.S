@@ -1,5 +1,6 @@
 .file "_F_08082824.S"
 .thumb
+F_08082824:
     push	{r4, r5, r6, lr}
     sub	sp, #4
     ldr	r4, =VRAM + 0xB000

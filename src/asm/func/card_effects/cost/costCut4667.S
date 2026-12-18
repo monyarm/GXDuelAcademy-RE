@@ -1,5 +1,6 @@
 .file "costCut4667.S"
 .thumb
+CostCut4667:
 @ used only by cut card 4667 (Crush Card Virus); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, lr}
     ldr	r4, =0xFFFFFE00

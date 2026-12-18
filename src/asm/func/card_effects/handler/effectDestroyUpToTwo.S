@@ -1,5 +1,6 @@
 .file "effectDestroyUpToTwo.S"
 .thumb
+EffectDestroyUpToTwo:
 @ name: low confidence, shared by Blast Juggler; Mobius the Frost Monarch
     push	{r4, r5, r6, lr}
     add	r5, r0, #0

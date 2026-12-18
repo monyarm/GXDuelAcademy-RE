@@ -1,5 +1,6 @@
 .file "conditionCut5153.S"
 .thumb
+ConditionCut5153:
 @ used only by cut card 5153 (Type Zero Magic Crusher); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8

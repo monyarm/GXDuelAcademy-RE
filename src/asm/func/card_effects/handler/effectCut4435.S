@@ -1,5 +1,6 @@
 .file "effectCut4435.S"
 .thumb
+EffectCut4435:
 @ used only by cut card 4435 (Goddess of Whim); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, lr}
     add	r4, r0, #0

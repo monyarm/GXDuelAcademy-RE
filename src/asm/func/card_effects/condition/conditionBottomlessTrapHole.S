@@ -1,5 +1,6 @@
 .file "conditionBottomlessTrapHole.S"
 .thumb
+ConditionBottomlessTrapHole:
     push	{r4, r5, r6, r7, lr}
     add	r7, r0, #0
     ldrh	r6, [r7, #4]

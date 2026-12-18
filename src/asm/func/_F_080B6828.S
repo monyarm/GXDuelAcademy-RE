@@ -1,5 +1,6 @@
 .file "_F_080B6828.S"
 .thumb
+F_080B6828:
     lsl	r0, r0, #18
     lsr	r0, r0, #16
     ldr	r2, =REG_BLDCNT

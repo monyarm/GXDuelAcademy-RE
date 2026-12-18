@@ -1,5 +1,6 @@
 .file "effectShallowGrave.S"
 .thumb
+EffectShallowGrave:
 @ name: low confidence, shared by #4923; The Shallow Grave
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl

@@ -1,5 +1,6 @@
 .file "canTargetOpponentCardToDeck.S"
 .thumb
+CanTargetOpponentCardToDeck:
 @ name: low confidence, shared by Phoenix Wing Wind Blast; Spiritual Wind Art - Miyabi
     push	{r4, r5, r6, r7, lr}
     add	r7, r0, #0

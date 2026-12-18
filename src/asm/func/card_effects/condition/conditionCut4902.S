@@ -1,5 +1,6 @@
 .file "conditionCut4902.S"
 .thumb
+ConditionCut4902:
 @ used only by cut card 4902 (Darkness Approaches); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9

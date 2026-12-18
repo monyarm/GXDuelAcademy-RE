@@ -1,5 +1,6 @@
 .file "_F_080A2784.S"
 .thumb
+F_080A2784:
     ldr	r0, =str_save_game_data_ok
     movs	r1, #12
     bl	F_0809DB58

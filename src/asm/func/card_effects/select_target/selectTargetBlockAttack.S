@@ -1,5 +1,6 @@
 .file "selectTargetBlockAttack.S"
 .thumb
+SelectTargetBlockAttack:
     push	{r4, r5, lr}
     add	r4, r0, #0
     ldr	r0, =EffectContext

@@ -1,5 +1,6 @@
 .file "conditionFaceUpMonster.S"
 .thumb
+ConditionFaceUpMonster:
 @ name: low confidence, shared by Book of Moon; Inferno Hammer; Tsukuyomi
     push	{lr}
     sub	sp, #8

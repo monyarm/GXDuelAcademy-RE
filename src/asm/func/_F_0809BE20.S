@@ -1,5 +1,6 @@
 .file "_F_0809BE20.S"
 .thumb
+F_0809BE20:
     push	{lr}
     ldrh	r0, [r0, #0]
     lsr	r2, r0, #8

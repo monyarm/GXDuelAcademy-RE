@@ -1,5 +1,6 @@
 .file "effectTheBigMarchOfAnimals.S"
 .thumb
+EffectTheBigMarchOfAnimals:
     push	{r4, r5, r6, r7, lr}
     add	r5, r0, #0
     movs	r0, #8

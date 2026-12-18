@@ -1,5 +1,6 @@
 .file "effectDiscardOnBattleDamage.S"
 .thumb
+EffectDiscardOnBattleDamage:
     push	{lr}
     add	r1, r0, #0
     ldr	r0, =EffectContext

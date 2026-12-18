@@ -1,5 +1,6 @@
 .file "conditionOrderToCharge.S"
 .thumb
+ConditionOrderToCharge:
     push	{r4, r5, lr}
     movs	r1, #0
     ldrb	r0, [r0, #0]

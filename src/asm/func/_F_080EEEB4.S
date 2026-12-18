@@ -1,5 +1,6 @@
 .file "_F_080EEEB4.S"
 .thumb
+F_080EEEB4:
     push	{r4, lr}
     ldr	r4, =SoundDriver
     movs	r1, #217

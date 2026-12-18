@@ -1,5 +1,6 @@
 .file "_F_080EBDC4.S"
 .thumb
+F_080EBDC4:
     push	{r4, r5, r6, r7, lr}
     ldr	r0, =OBJ_VRAM + 0x7280
     ldr	r1, =island_map_sprites_b

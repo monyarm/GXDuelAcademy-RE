@@ -1,5 +1,6 @@
 .file "effectCut4902.S"
 .thumb
+EffectCut4902:
 @ used only by cut card 4902 (Darkness Approaches); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     add	r4, r0, #0

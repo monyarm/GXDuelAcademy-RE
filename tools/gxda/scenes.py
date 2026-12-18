@@ -12,9 +12,10 @@ palette bank (12-15).  See RE/research/card_pile_backgrounds.md.
 Editable form: the composed screen as an 8-bit palette PNG (index =
 bank * 16 + pixel; every bank's color 0 transparent) plus JSON with the
 exact map pairs, tiles not visible on screen, and palette high bits.
-Scenes are declared by their includes in the ROM layout itself:
-`.include "<dir>/<name>.S"   @ 0xOFFSET` lines in src/asm/main.S (any
-folder, subfolders allowed), where the comment gives the scene's file
+Scenes are declared in the ROM layout itself: src/linker.ld entries
+`tmp/obj/<dir>/<name>.o(.rom)   /* @ 0xOFFSET */` or `.include "<dir>/<name>.S"
+@ 0xOFFSET` lines in a data source (any folder, subfolders allowed), where the
+comment gives the scene's file
 offset for extraction.  Entry stems keep the folder ("ui/pda/ui_1");
 labels are scene_ + the path, minus a leading ui/fx/sprites/scenes folder
 ("scene_pda_ui_1", "scene_card_rotation_back").  An offset holding a
@@ -28,10 +29,11 @@ import struct
 
 from gxda import jsonc, paths, pngio, rom
 
-LAYOUT = os.path.join(paths.ASM_DIR, 'main.S')
-LAYOUT_PARTS = [LAYOUT, os.path.join(paths.ASM_DIR, 'data', 'text', 'exam.S')]   # main.S and its data parts
+LAYOUT = paths.LINKER_SCRIPT
+LAYOUT_PARTS = paths.layout_files()   # the linker script and the data sources
 TABLES_JSON = os.path.join(paths.DATA_DIR, 'scene_tables.jsonc')
-SCENE_LINE = re.compile(r'^\s*\.include\s+"(\w+/[^"]+)\.S"\s*@\s*(0x[0-9A-Fa-f]+)(\s+8bpp)?', re.M)
+SCENE_LINE = re.compile(r'^\s*(?:\.include\s+"(\w+/[^"]+)\.S"\s*@|tmp/obj/(\w+/[^ (]+)\.o\(\.rom\)\s*/\*\s*@)'
+                        r'\s*(0x[0-9A-Fa-f]+)(\s+8bpp)?', re.M)
 CATEGORIES = ('ui', 'fx', 'sprites', 'scenes')   # top folders left out of labels
 SCREEN_W = 32          # cells per screen row
 MAGENTA = (255, 0, 255)
@@ -41,7 +43,7 @@ def declared() -> list[tuple[str, int, int]]:
     """(name, file offset, bpp) for every scene include of the layout; an
     "8bpp" after the offset marks a 256-color scene (64-byte tiles, no
     palette banks)."""
-    return [(m.group(1), int(m.group(2), 16), 8 if m.group(3) else 4)
+    return [(m.group(1) or m.group(2), int(m.group(3), 16), 8 if m.group(4) else 4)
             for part in LAYOUT_PARTS for m in SCENE_LINE.finditer(open(part).read())]
 
 

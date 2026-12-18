@@ -1,5 +1,6 @@
 .file "conditionSnatchSteal.S"
 .thumb
+ConditionSnatchSteal:
     push	{lr}
     add	r2, r0, #0
     ldr	r0, [r2, #0]

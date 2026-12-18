@@ -1,5 +1,6 @@
 .file "effectCut5097.S"
 .thumb
+EffectCut5097:
 @ used only by cut card 5097 (Masked Beast Des Gardius); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, lr}
     sub	sp, #128

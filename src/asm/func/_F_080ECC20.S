@@ -1,5 +1,6 @@
 .file "_F_080ECC20.S"
 .thumb
+F_080ECC20:
     add	r1, r0, #0
     ldr	r2, =UnkRam_03001860
     cmp	r1, #6

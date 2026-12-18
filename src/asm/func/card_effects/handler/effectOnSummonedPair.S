@@ -1,5 +1,6 @@
 .file "effectOnSummonedPair.S"
 .thumb
+EffectOnSummonedPair:
 @ name: low confidence, shared by Decayed Commander; Vampire Orchis
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl

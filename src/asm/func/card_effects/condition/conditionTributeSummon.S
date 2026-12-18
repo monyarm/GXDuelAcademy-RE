@@ -1,5 +1,6 @@
 .file "conditionTributeSummon.S"
 .thumb
+ConditionTributeSummon:
 @ name: low confidence, shared by Dedication through Light and Darkness; Knight's Title; Ultra Evolution Pill
     push	{r4, r5, r6, lr}
     add	r6, r0, #0

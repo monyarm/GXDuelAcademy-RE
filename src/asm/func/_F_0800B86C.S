@@ -1,5 +1,6 @@
 .file "_F_0800B86C.S"
 .thumb
+F_0800B86C:
     add	r1, r0, #0
     ldr	r2, =CardListData
     ldr	r3, =0x000070BE

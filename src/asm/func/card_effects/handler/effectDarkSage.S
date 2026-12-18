@@ -1,5 +1,6 @@
 .file "effectDarkSage.S"
 .thumb
+EffectDarkSage:
     push	{r4, r5, r6, lr}
     add	r6, r0, #0
     ldr	r0, =EffectContext

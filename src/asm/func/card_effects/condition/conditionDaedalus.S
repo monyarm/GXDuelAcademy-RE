@@ -1,5 +1,6 @@
 .file "conditionDaedalus.S"
 .thumb
+ConditionDaedalus:
     push	{r4, r5, lr}
     ldr	r5, =PlayerDuelData
     ldrb	r3, [r0, #0]

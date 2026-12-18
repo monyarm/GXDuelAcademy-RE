@@ -1,5 +1,6 @@
 .file "selectTargetCut4657.S"
 .thumb
+SelectTargetCut4657:
 @ used only by cut card 4657 (Kunai with Chain); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, lr}
     add	r4, r0, #0

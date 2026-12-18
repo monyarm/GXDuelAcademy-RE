@@ -1,5 +1,6 @@
 .file "effectDelinquentDuo.S"
 .thumb
+EffectDelinquentDuo:
     push	{r4, lr}
     add	r1, r0, #0
     movs	r0, #8

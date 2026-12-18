@@ -1,5 +1,6 @@
 .file "effectSasukeSamurai3.S"
 .thumb
+EffectSasukeSamurai3:
     push	{r4, lr}
     ldr	r2, =PlayerDuelData
     ldrb	r0, [r0, #0]

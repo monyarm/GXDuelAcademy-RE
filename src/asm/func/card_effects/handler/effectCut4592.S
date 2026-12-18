@@ -1,5 +1,6 @@
 .file "effectCut4592.S"
 .thumb
+EffectCut4592:
 @ used only by cut card 4592 (Greenkappa); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, lr}
     add	r5, r0, #0

@@ -1,5 +1,6 @@
 .file "_F_0801DDB4.S"
 .thumb
+F_0801DDB4:
     ldr	r2, =PlayerDuelData
     ldr	r3, =UnkRam_020214E0
     movs	r0, #128

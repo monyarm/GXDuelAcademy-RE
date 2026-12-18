@@ -1,5 +1,6 @@
 .file "_F_0806EED4.S"
 .thumb
+F_0806EED4:
     push	{r4, r5, lr}
     add	r5, r0, #0
     ldr	r4, =card_number_to_id

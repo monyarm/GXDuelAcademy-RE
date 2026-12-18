@@ -1,5 +1,6 @@
 .file "conditionChaosEnd.S"
 .thumb
+ConditionChaosEnd:
     ldr	r2, =PlayerDuelData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31

@@ -1,5 +1,6 @@
 .file "conditionSevenToolsOfTheBandit.S"
 .thumb
+ConditionSevenToolsOfTheBandit:
     push	{r4, r5, lr}
     add	r5, r0, #0
     cmp	r1, #0

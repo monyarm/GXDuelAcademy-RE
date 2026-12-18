@@ -1,5 +1,6 @@
 .file "_F_080DDA84.S"
 .thumb
+F_080DDA84:
     push	{r4, r5, r6, r7, lr}
     ldr	r2, =UnkRam_03000674
     ldr	r0, =REG_SIODATA32

@@ -1,5 +1,6 @@
 .file "conditionCut4667.S"
 .thumb
+ConditionCut4667:
 @ used only by cut card 4667 (Crush Card Virus); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0

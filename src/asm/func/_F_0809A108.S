@@ -1,5 +1,6 @@
 .file "_F_0809A108.S"
 .thumb
+F_0809A108:
     movs	r2, #0
     ldr	r1, =SysState
     movs	r0, #130

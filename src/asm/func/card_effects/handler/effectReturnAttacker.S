@@ -1,5 +1,6 @@
 .file "effectReturnAttacker.S"
 .thumb
+EffectReturnAttacker:
     push	{r4, r5, lr}
     add	r5, r0, #0
     bl	CleanupCardActions

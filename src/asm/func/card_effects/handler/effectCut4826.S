@@ -1,5 +1,6 @@
 .file "effectCut4826.S"
 .thumb
+EffectCut4826:
 @ used only by cut card 4826 (Mystical Refpanel); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8

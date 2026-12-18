@@ -1,5 +1,6 @@
 .file "_F_08068C8C.S"
 .thumb
+F_08068C8C:
     bl	CleanupCardActions
     ldr	r3, =card_number_to_id
     ldr	r4, =PlayerDuelData

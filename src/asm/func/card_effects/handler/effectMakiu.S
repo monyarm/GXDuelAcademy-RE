@@ -1,5 +1,6 @@
 .file "effectMakiu.S"
 .thumb
+EffectMakiu:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

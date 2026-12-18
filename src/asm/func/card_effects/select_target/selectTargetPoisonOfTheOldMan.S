@@ -1,5 +1,6 @@
 .file "selectTargetPoisonOfTheOldMan.S"
 .thumb
+SelectTargetPoisonOfTheOldMan:
     push	{r4, lr}
     add	r3, r0, #0
     ldr	r0, =EffectContext

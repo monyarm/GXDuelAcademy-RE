@@ -1,5 +1,6 @@
 .file "_F_080CB6DC.S"
 .thumb
+F_080CB6DC:
     movs	r2, #0
     ldr	r0, =BaseMemoryAddr
     ldr	r3, =0x00004CE8

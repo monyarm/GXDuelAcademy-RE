@@ -1,5 +1,6 @@
 .file "effectToTopOfDeck.S"
 .thumb
+EffectToTopOfDeck:
     push	{r4, r5, r6, lr}
     add	r5, r0, #0
     movs	r0, #8

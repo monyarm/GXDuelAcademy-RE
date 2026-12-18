@@ -1,5 +1,6 @@
 .file "conditionTokenFeastevil.S"
 .thumb
+ConditionTokenFeastevil:
     push	{r4, r5, r6, r7, lr}
     add	r2, r0, #0
     ldr	r0, [r2, #0]

@@ -2,14 +2,14 @@
 """Generates type artifacts from the src/data/*.csv registries into
 tmp/generated/:
 
-  types_icons.S             icon_sprites/icon_palettes blocks (main.S)
+  types_icons.S             icon_sprites/icon_palettes blocks (placed by src/linker.ld)
   types_race_names.S        race-name string run, labeled (system_string.S)
   types_attr_names.S        attribute-name run, labeled (system_string.S)
   types_attr_names_2.S      post-bios attribute copy, labeled
   types_subtype_names.S     ST-subtype run, labeled (system_string.S)
   types_race_names_2.S      post-bios type list, labeled (system_string.S)
-  types_ptr_table_main.S    39-entry type/attr/subtype pointer table (main.S)
-  types_ptr_table_ui.S      120-entry UI label pointer table (main.S)
+  types_ptr_table_main.S    39-entry type/attr/subtype pointer table (placed by src/linker.ld)
+  types_ptr_table_ui.S      120-entry UI label pointer table (placed by src/linker.ld)
   types.inc                 TYPE_*/ATTR_*/CATEGORY_*/SUBTYPE_* equates
 
 The CSVs are the single place to add/remove/rename monster types once

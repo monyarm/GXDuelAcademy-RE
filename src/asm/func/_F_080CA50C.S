@@ -1,5 +1,6 @@
 .file "_F_080CA50C.S"
 .thumb
+F_080CA50C:
     push	{lr}
     lsl	r0, r0, #16
     lsr	r2, r0, #16

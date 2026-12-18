@@ -1,5 +1,6 @@
 .file "effectSearchOnSummon.S"
 .thumb
+EffectSearchOnSummon:
 @ name: low confidence, shared by Berfomet; Birdface; Senju of the Thousand Hands; Sonic Bird
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9

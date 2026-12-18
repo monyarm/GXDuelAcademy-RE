@@ -1,5 +1,6 @@
 .file "effectMultiply.S"
 .thumb
+EffectMultiply:
     push	{r4, r5, r6, lr}
     add	r4, r0, #0
     movs	r0, #8

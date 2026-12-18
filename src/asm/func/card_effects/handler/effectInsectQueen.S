@@ -1,5 +1,6 @@
 .file "effectInsectQueen.S"
 .thumb
+EffectInsectQueen:
     push	{r4, lr}
     add	r4, r0, #0
     ldr	r0, =EffectContext

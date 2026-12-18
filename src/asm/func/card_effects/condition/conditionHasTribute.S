@@ -1,5 +1,6 @@
 .file "conditionHasTribute.S"
 .thumb
+ConditionHasTribute:
 @ name: low confidence, shared by #4268; #4889; Cannon Soldier; Catapult Turtle; Man-Thro' Tro'; Monster Gate
     push	{r4, r5, r6, lr}
     add	r6, r0, #0

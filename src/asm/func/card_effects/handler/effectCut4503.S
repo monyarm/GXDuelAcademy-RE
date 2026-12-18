@@ -1,5 +1,6 @@
 .file "effectCut4503.S"
 .thumb
+EffectCut4503:
 @ used only by cut card 4503 (Yado Karu); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     sub	sp, #256

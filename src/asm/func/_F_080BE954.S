@@ -1,5 +1,6 @@
 .file "_F_080BE954.S"
 .thumb
+F_080BE954:
     ldr	r1, =PLTT + 0xC
     ldr	r2, =0x0000294A
     add	r0, r2, #0

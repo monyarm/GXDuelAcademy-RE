@@ -1,5 +1,6 @@
 .file "_F_08074AE8.S"
 .thumb
+F_08074AE8:
     push	{r4, lr}
     ldr	r1, =ai_group_handler_ptrs + 24
     ldr	r4, =UnkRam_02019EF0

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Replace part of a raw `.incbin "original.gba", OFF, LEN` slice with an
-include: finds the slice covering [offset, offset + size) in main.S or any
+include: finds the slice covering [offset, offset + size) in any
 .S file under src/asm, and splits it into raw-before / include / raw-after.
 
   python3 tools/splice_include.py OFFSET SIZE 'INCLUDE LINE' [...]
@@ -26,8 +26,7 @@ def _raw(start: int, end: int, indent: str) -> str:
 
 
 def splice(offset: int, size: int, line: str) -> str:
-    files = [os.path.join(paths.ASM_DIR, 'main.S')] + sorted(
-        glob.glob(os.path.join(paths.ASM_DIR, '**', '*.S'), recursive=True))
+    files = sorted(glob.glob(os.path.join(paths.ASM_DIR, '**', '*.S'), recursive=True))
     for path in files:
         text = open(path, encoding='utf-8').read()
         for m in INCBIN.finditer(text):

@@ -1,5 +1,6 @@
 .file "conditionMindWipe.S"
 .thumb
+ConditionMindWipe:
     push	{r4, r5, r6, r7, lr}
     ldr	r7, =PlayerDuelData
     ldrb	r0, [r0, #0]

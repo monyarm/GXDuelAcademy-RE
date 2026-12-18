@@ -1,5 +1,6 @@
 .file "_F_080C388C.S"
 .thumb
+F_080C388C:
     push	{r4, r5, lr}
     ldr	r4, =UnkRam_02019D50
     ldr	r5, =BaseMemoryAddr

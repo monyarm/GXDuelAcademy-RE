@@ -1,5 +1,6 @@
 .file "canTargetChaosEnd.S"
 .thumb
+CanTargetChaosEnd:
     push	{r4, r5, lr}
     lsl	r1, r1, #16
     lsr	r4, r1, #16

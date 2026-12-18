@@ -1,5 +1,6 @@
 .file "_F_080BDC30.S"
 .thumb
+F_080BDC30:
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     cmp	r2, #47

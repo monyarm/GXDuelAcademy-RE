@@ -1,5 +1,6 @@
 .file "conditionProtectiveSoulAilin.S"
 .thumb
+ConditionProtectiveSoulAilin:
     push	{r4, r5, r6, lr}
     add	r6, r0, #0
     ldr	r4, =PlayerDuelData

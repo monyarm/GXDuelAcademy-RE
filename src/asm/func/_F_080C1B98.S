@@ -1,5 +1,6 @@
 .file "_F_080C1B98.S"
 .thumb
+F_080C1B98:
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     lsl	r1, r1, #16

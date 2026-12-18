@@ -1,5 +1,6 @@
 .file "_F_080F2574.S"
 .thumb
+F_080F2574:
 @ stays asm: libgcc lib1funcs.asm __udivsi3
     cmp	r1, #0
     beq	.L_skip

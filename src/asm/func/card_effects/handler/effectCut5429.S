@@ -1,5 +1,6 @@
 .file "effectCut5429.S"
 .thumb
+EffectCut5429:
 @ used only by cut card 5429 (Cobraman Sakuzy); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, lr}
     ldrb	r2, [r0, #0]

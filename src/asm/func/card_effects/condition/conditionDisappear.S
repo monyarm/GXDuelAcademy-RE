@@ -1,5 +1,6 @@
 .file "conditionDisappear.S"
 .thumb
+ConditionDisappear:
     push	{r4, lr}
     add	r4, r0, #0
     ldrb	r1, [r4, #0]

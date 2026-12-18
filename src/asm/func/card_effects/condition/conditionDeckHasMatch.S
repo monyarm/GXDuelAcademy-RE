@@ -1,5 +1,6 @@
 .file "conditionDeckHasMatch.S"
 .thumb
+ConditionDeckHasMatch:
 @ name: low confidence, shared by Aswan Apparition; Dark Flare Knight; Dark Magician of Chaos; Emblem of Dragon Destroyer; Fusion Sage; Iron Blacksmith Kotetsu
     push	{r4, r5, lr}
     ldrb	r1, [r0, #0]

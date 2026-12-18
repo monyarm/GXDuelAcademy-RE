@@ -1,5 +1,6 @@
 .file "costDarkMagicCurtain.S"
 .thumb
+CostDarkMagicCurtain:
     push	{r4, lr}
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31

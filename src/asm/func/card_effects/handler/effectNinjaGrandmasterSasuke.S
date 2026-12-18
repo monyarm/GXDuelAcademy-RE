@@ -1,5 +1,6 @@
 .file "effectNinjaGrandmasterSasuke.S"
 .thumb
+EffectNinjaGrandmasterSasuke:
     push	{r4, r5, r6, r7, lr}
     add	r4, r0, #0
     ldr	r0, =PlayerDuelData

@@ -1,5 +1,6 @@
 .file "_F_080D48F8.S"
 .thumb
+F_080D48F8:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
     ldr	r0, =VRAM + 0x4000

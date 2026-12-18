@@ -1,5 +1,6 @@
 .file "_F_080DB4B0.S"
 .thumb
+F_080DB4B0:
     push	{r4, r5, r6, lr}
     add	r2, r0, #0
     ldr	r1, =sine_table

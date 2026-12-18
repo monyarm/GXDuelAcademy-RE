@@ -1,5 +1,6 @@
 .file "canTargetCallOfTheDark.S"
 .thumb
+CanTargetCallOfTheDark:
     push	{r4, r5, lr}
     lsl	r1, r1, #16
     lsr	r0, r1, #16

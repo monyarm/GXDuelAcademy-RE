@@ -1,5 +1,6 @@
 .file "effectNeedleBall.S"
 .thumb
+EffectNeedleBall:
     push	{r4, r5, lr}
     sub	sp, #128
     add	r4, r0, #0

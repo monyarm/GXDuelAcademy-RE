@@ -1,5 +1,6 @@
 .file "costTrickysMagic4.S"
 .thumb
+CostTrickysMagic4:
     push	{r4, r5, lr}
     sub	sp, #256
     add	r4, r0, #0

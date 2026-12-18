@@ -1,5 +1,6 @@
 .file "_F_080A65D8.S"
 .thumb
+F_080A65D8:
     push	{lr}
     ldr	r0, =SysState
     movs	r1, #238

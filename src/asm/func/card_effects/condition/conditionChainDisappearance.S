@@ -1,5 +1,6 @@
 .file "conditionChainDisappearance.S"
 .thumb
+ConditionChainDisappearance:
     push	{r4, lr}
     ldrh	r2, [r0, #4]
     ldr	r4, =PlayerDuelData

@@ -1,5 +1,6 @@
 .file "_F_080C22B8.S"
 .thumb
+F_080C22B8:
     lsl	r0, r0, #16
     movs	r1, #192
     lsl	r1, r1, #10

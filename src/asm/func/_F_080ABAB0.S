@@ -1,5 +1,6 @@
 .file "_F_080ABAB0.S"
 .thumb
+F_080ABAB0:
     ldr	r2, =CardListData
     ldr	r0, =0x0000E189
     add	r1, r2, r0

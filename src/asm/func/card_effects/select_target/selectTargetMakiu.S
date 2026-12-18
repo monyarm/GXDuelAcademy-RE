@@ -1,5 +1,6 @@
 .file "selectTargetMakiu.S"
 .thumb
+SelectTargetMakiu:
     push	{r4, r5, r6, r7, lr}
     ldr	r4, =0xFFFFFE00
     add	sp, r4

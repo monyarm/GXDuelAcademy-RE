@@ -1,5 +1,6 @@
 .file "_F_0807A378.S"
 .thumb
+F_0807A378:
     push	{r4, r5, lr}
     ldr	r4, =UnkRam_0200A220
     ldr	r5, =BaseMemoryAddr

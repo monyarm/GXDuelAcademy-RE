@@ -1,5 +1,6 @@
 .file "selectTargetRecover.S"
 .thumb
+SelectTargetRecover:
     push	{r4, r5, r6, lr}
     ldr	r4, =0xFFFFFE00
     add	sp, r4

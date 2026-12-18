@@ -1,5 +1,6 @@
 .file "_F_080BD700.S"
 .thumb
+F_080BD700:
     push	{r4, lr}
     lsl	r0, r0, #16
     lsr	r0, r0, #16

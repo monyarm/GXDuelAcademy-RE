@@ -1,5 +1,6 @@
 .file "conditionForgivingMaiden.S"
 .thumb
+ConditionForgivingMaiden:
 @ name: low confidence, shared by #5193; #5196; The Forgiving Maiden
     push	{r4, lr}
     add	r4, r0, #0

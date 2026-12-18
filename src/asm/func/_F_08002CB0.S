@@ -1,5 +1,6 @@
 .file "_F_08002CB0.S"
 .thumb
+F_08002CB0:
     push	{r4, r5, r6, r7, lr}
     add	r7, r0, #0
     ldr	r4, =stat_font + 10 * 8

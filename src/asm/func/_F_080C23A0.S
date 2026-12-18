@@ -1,5 +1,6 @@
 .file "_F_080C23A0.S"
 .thumb
+F_080C23A0:
     push	{r4, r5, lr}
     add	r4, r1, #0
     add	r5, r2, #0

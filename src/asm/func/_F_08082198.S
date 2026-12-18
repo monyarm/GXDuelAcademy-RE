@@ -1,5 +1,6 @@
 .file "_F_08082198.S"
 .thumb
+F_08082198:
     ldr	r3, =UnkRam_0202822C
     ldrb	r2, [r3, #0]
     cmp	r2, #15

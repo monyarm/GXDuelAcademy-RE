@@ -1,5 +1,6 @@
 .file "effectRockBombardment.S"
 .thumb
+EffectRockBombardment:
     push	{r4, r5, lr}
     add	r5, r0, #0
     movs	r0, #8

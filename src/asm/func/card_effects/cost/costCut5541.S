@@ -1,5 +1,6 @@
 .file "costCut5541.S"
 .thumb
+CostCut5541:
 @ used only by cut card 5541 (Reversal Quiz); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8

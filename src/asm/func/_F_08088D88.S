@@ -1,5 +1,6 @@
 .file "_F_08088D88.S"
 .thumb
+F_08088D88:
     push	{r4, r5, lr}
     sub	sp, #132
     ldr	r1, =CardListParams

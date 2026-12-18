@@ -1,5 +1,6 @@
 .file "_F_0809E4A0.S"
 .thumb
+F_0809E4A0:
     .hword 0xB500
     bl	F_0809C92C
     lsl	r0, r0, #16

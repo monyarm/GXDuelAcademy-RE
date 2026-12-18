@@ -1,5 +1,6 @@
 .file "_F_080A2654.S"
 .thumb
+F_080A2654:
     push	{r4, r5, lr}
     sub	sp, #24
     ldr	r2, =RoomState

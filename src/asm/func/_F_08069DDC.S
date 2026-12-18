@@ -1,5 +1,6 @@
 .file "_F_08069DDC.S"
 .thumb
+F_08069DDC:
     ldr	r1, [r6, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24

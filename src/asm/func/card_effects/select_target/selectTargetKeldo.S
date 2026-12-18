@@ -1,5 +1,6 @@
 .file "selectTargetKeldo.S"
 .thumb
+SelectTargetKeldo:
 @ name: low confidence, shared by #6135; Keldo
     push	{r4, r5, r6, r7, lr}
     sub	sp, #256

@@ -1,5 +1,6 @@
 .file "_F_08058A88.S"
 .thumb
+F_08058A88:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #128
     add	r6, r0, #0

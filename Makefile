@@ -5,6 +5,7 @@ AS := arm-none-eabi-as
 CC := arm-none-eabi-gcc  # For preprocessing
 LD := arm-none-eabi-ld
 OBJCOPY := arm-none-eabi-objcopy
+NM := arm-none-eabi-nm
 FORMAT_CARDS := tools/format_cards.py
 FORMAT_SHOP  := tools/format_shop.py
 PREPROCESSOR := tools/preprocessor.py
@@ -13,7 +14,6 @@ PREPROCESSOR := tools/preprocessor.py
 STAMP_DIR := tmp/stamps
 ORIG_ROM := original.gba
 DISASM_ASM := tmp/rom.s
-ROM_ASM := tmp/preprocessed/asm/main.S
 OUT_ROM := rebuilt.gba
 LINKER_SCRIPT := src/linker.ld
 
@@ -34,10 +34,10 @@ PNG_FILES := $(shell find $(PNG_DIR) -type f -name "*.png")
 ICON_KEYS := dragon zombie fiend pyro sea-serpent rock machine fish dinosaur \
              insect beast beast-warrior plant aqua warrior winged-beast fairy \
              spellcaster thunder reptile
+GENERATED_ASM_DIR := tmp/generated
 CARD_ART_S := $(GENERATED_ASM_DIR)/card_palettes.S $(GENERATED_ASM_DIR)/card_bitmaps.S \
               $(GENERATED_ASM_DIR)/card_thumb_palettes.S $(GENERATED_ASM_DIR)/card_thumb_bitmaps.S
 CARD_JSON    := $(DATA_DIR)/card.json
-GENERATED_ASM_DIR := tmp/generated
 CARD_NAMES_S := $(GENERATED_ASM_DIR)/card_names.S
 CARD_NAMES_JP_S := $(GENERATED_ASM_DIR)/card_names_jp.S
 CARD_DESCS_S := $(GENERATED_ASM_DIR)/card_descriptions.S
@@ -75,7 +75,7 @@ SOUND_DIRECT_WAVS := $(foreach i,$(shell seq -w 0 36),src/audio/direct/direct_$(
 SOUND_SAMPLE_FILES := $(wildcard src/audio/samples/arc_*.wav)
 
 # Functions decompiled to C: src/c/<name>.c -> agbcc -> tmp/generated/c/<name>.s, included by
-# main.S in place of the function's .S (.text dropped to stay in main.S's .rom section, .L
+# src/linker.ld in place of the function's .S (.text dropped so it stays in the .rom section, .L
 # labels namespaced per file).
 C_DIR := $(SRC_DIR)/c
 C_FILES := $(shell find $(C_DIR) -type f -name "*.c" 2>/dev/null)
@@ -440,8 +440,8 @@ $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S): $(STAMP_DIR)/format_ai_groups.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 # Tiled scenes: composed PNG + JSON per `.include "<dir>/<name>.S"   @ 0xOFFSET`
-# line of main.S, dir scenes or ui (tools/export_scenes.py, tools/gxda/scenes.py).
-SCENES_LAYOUT := $(ASM_DIR)/main.S $(ASM_DIR)/data/text/exam.S
+# entry of src/linker.ld or include of a data source, dir scenes or ui (tools/export_scenes.py, tools/gxda/scenes.py).
+SCENES_LAYOUT := $(LINKER_SCRIPT) $(shell find $(ASM_DIR)/data -name '*.S')
 SCENE_FILES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import scenes as s; print(" ".join(e["stem"] for e in s.entries()))')
 SCENE_SRC := $(foreach f,$(SCENE_FILES),$(PNG_DIR)/$(f).png $(PNG_DIR)/$(f).json)
 
@@ -451,6 +451,11 @@ $(STAMP_DIR)/export_scenes.stamp: tools/export_scenes.py tools/gxda/scenes.py to
 	@touch $@
 
 $(SCENE_SRC): $(STAMP_DIR)/export_scenes.stamp
+# Scene bins are format_scenes.py outputs, not PNG-to-bin conversions: claim them so the
+# $(GFX_DIR)/ui|fx|sprites pattern rules (ui sheets) never try to build them; objects
+# list them as dependencies (as --MD).
+SCENE_BINS := $(foreach f,$(SCENE_FILES),$(GFX_DIR)/$(f).gbapal $(GFX_DIR)/$(f).4bpp $(GFX_DIR)/$(f).8bpp $(wildcard $(GFX_DIR)/$(f)_part*.4bpp))
+$(SCENE_BINS): $(STAMP_DIR)/format_scenes.stamp ;
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(STAMP_DIR)/format_scenes.stamp: tools/format_scenes.py tools/gxda/scenes.py tools/gxda/pngio.py $(SCENES_LAYOUT) $(DATA_DIR)/scene_tables.jsonc $(SCENE_SRC)
@@ -706,11 +711,40 @@ $(ROM_FILLER): tools/gen_filler.py
 	@mkdir -p $(@D)
 	python3 $< $@
 
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S $(PACK_DATA_S) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(GENERATED_ASM_DIR)/font_descriptors.S $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/scene_palette_steps.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/debug_font.S $(GENERATED_ASM_DIR)/stat_font.S $(GENERATED_ASM_DIR)/math_tables.S $(GENERATED_ASM_DIR)/toupper_table.S $(GENERATED_ASM_DIR)/mask_bit_lists.S $(GENERATED_ASM_DIR)/sound_tables.S $(C_S_FILES) $(LINKER_SCRIPT)
-	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(GFX_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
-	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/rebuilt.elf
+# Everything a ROM object may include (generated sources, derived bins, preprocessed
+# sources); each object also records what it really included (as --MD).
+ROM_PREREQS = $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S $(PACK_DATA_S) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(GENERATED_ASM_DIR)/font_descriptors.S $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/scene_palette_steps.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/debug_font.S $(GENERATED_ASM_DIR)/stat_font.S $(GENERATED_ASM_DIR)/math_tables.S $(GENERATED_ASM_DIR)/toupper_table.S $(GENERATED_ASM_DIR)/mask_bit_lists.S $(GENERATED_ASM_DIR)/sound_tables.S
+
+# The ROM is the objects src/linker.ld lists, in that order: tmp/obj/<path>.o is
+# assembled from src/asm/<path>.S (preprocessed), tmp/generated/<path>.S or, for C,
+# tmp/generated/c/<path>.s, through a wrapper that adds const.inc, the .rom section and
+# Thumb state (a source changes state itself where it needs to).  Every label an object
+# defines is made global so the others can refer to it.
+ROM_OBJS := $(shell grep -oE 'tmp/obj/[^ ]+[.]o' $(LINKER_SCRIPT))
+ROM_AS_FLAGS := --no-pad-sections -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(GFX_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)
+
+# One stamp stands for "every generated source and bin exists": 4,593 objects each listing
+# thousands of prerequisites would make the dependency graph (and make's memory) explode.
+$(STAMP_DIR)/rom_prereqs.stamp: $(ROM_PREREQS) $(C_S_FILES)
+	@mkdir -p $(@D)
+	@touch $@
+
+tmp/obj/%.o: | $(STAMP_DIR)/rom_prereqs.stamp
+	@mkdir -p $(@D)
+	@printf '.include "const.inc"\n.section .rom, "a"\n.thumb\n.include "%s"\n' $(if $(filter c/%,$*),$*.s,$*.S) > $(@:.o=.wrap.S)
+	$(AS) $(ROM_AS_FLAGS) --MD $(@:.o=.d) $(@:.o=.wrap.S) -o $@
+	@# like gcc -MP: every dependency gets an empty rule (GAS also lists the bare .file name)
+	@tr ' \\' '\n\n' < $(@:.o=.d) | grep -v ':$$' | grep . | sed 's/$$/:/' >> $(@:.o=.d) || true
+	@$(NM) $@ | awk '$$2 ~ /^[tdbr]$$/ && $$3 !~ /^\$$/ {print $$3}' > $(@:.o=.globals)
+	@if [ -s $(@:.o=.globals) ]; then $(OBJCOPY) --globalize-symbols=$(@:.o=.globals) $@; fi
+
+$(ROM_OBJS:.o=.d): ;
+-include $(ROM_OBJS:.o=.d)
+
+$(OUT_ROM): $(ROM_OBJS) $(LINKER_SCRIPT)
+	$(file >tmp/obj/objects.rsp,$(ROM_OBJS))
+	$(LD) -T $(LINKER_SCRIPT) -Map tmp/rebuilt.map @tmp/obj/objects.rsp -o tmp/rebuilt.elf   # tmp/rebuilt.elf stays for symbol lookups
 	$(OBJCOPY) -O binary tmp/rebuilt.elf $@
-	@rm tmp/temp.o   # tmp/rebuilt.elf stays for symbol lookups (arm-none-eabi-nm)
 	@# Ensure exact size match
 	truncate -r $(ORIG_ROM) $@
 

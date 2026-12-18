@@ -1,5 +1,6 @@
 .file "effectGiftOfTheMysticalElf.S"
 .thumb
+EffectGiftOfTheMysticalElf:
     push	{r4, r5, r6, r7, lr}
     add	r2, r0, #0
     movs	r4, #0

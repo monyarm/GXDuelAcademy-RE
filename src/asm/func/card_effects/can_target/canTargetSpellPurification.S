@@ -1,5 +1,6 @@
 .file "canTargetSpellPurification.S"
 .thumb
+CanTargetSpellPurification:
     push	{r4, lr}
     lsl	r1, r1, #16
     lsr	r1, r1, #16

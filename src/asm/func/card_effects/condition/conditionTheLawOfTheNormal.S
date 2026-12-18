@@ -1,5 +1,6 @@
 .file "conditionTheLawOfTheNormal.S"
 .thumb
+ConditionTheLawOfTheNormal:
     push	{r4, r5, r6, r7, lr}
     movs	r5, #0
     ldr	r6, =PlayerDuelData

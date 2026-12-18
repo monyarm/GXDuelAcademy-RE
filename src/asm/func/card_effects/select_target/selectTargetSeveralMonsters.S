@@ -1,5 +1,6 @@
 .file "selectTargetSeveralMonsters.S"
 .thumb
+SelectTargetSeveralMonsters:
     push	{r4, r5, r6, lr}
     sub	sp, #8
     add	r5, r0, #0

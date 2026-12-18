@@ -1,5 +1,6 @@
 .file "effectReturnZombie.S"
 .thumb
+EffectReturnZombie:
     push	{r4, r5, r6, lr}
     add	r2, r0, #0
     ldrb	r0, [r2, #0]

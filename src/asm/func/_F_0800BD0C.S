@@ -1,5 +1,6 @@
 .file "_F_0800BD0C.S"
 .thumb
+F_0800BD0C:
     sub	r0, #1
     cmp	r0, #20
     bls	.L_skip

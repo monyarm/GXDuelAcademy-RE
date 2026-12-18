@@ -1,5 +1,6 @@
 .file "effectStandbyCounter.S"
 .thumb
+EffectStandbyCounter:
 @ name: low confidence, shared by Balloon Lizard; Exodia Necross; Legendary Fiend
     push	{r4, r5, r6, r7, lr}
     add	r2, r0, #0

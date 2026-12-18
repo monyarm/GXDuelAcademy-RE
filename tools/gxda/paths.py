@@ -11,6 +11,7 @@ GENERATED_DIR = os.path.join(ROOT, 'tmp', 'generated')
 EXTRACT_DIR = os.path.join(ROOT, 'extract')
 ROM_PATH = os.path.join(ROOT, 'original.gba')
 
+LINKER_SCRIPT = os.path.join(SRC_DIR, 'linker.ld')   # the ROM's objects in order
 CARD_JSON = os.path.join(DATA_DIR, 'card.json')
 CHARACTERS_JSON = os.path.join(DATA_DIR, 'characters.json')
 SHOP_JSON = os.path.join(DATA_DIR, 'shop.json')
@@ -48,4 +49,27 @@ def func_sources() -> dict:
                 rel = os.path.relpath(os.path.join(root, f[:-2]), FUNC_DIR)
                 assert f[:-2] not in out, f'duplicate function stem {f[:-2]}'
                 out[f[:-2]] = rel
+    return out
+
+
+def layout_files() -> list:
+    """Files that describe the ROM layout: the linker script, then every data source
+    (src/asm/data/**, the wrapper sources that place generated data among them)."""
+    import glob
+    return [LINKER_SCRIPT] + sorted(glob.glob(os.path.join(ASM_DIR, 'data', '**', '*.S'), recursive=True))
+
+
+OBJECT_RE = __import__('re').compile(r'tmp/obj/(\S+?)\.o\(\.rom\)')
+
+
+def rom_objects() -> list:
+    """[(include name, source path)] of the objects src/linker.ld lists, in ROM order:
+    tmp/obj/<path>.o comes from src/asm/<path>.S, tmp/generated/<path>.S or, for C,
+    tmp/generated/c/<path>.s (source path None while a generated file is missing)."""
+    out = []
+    for p in OBJECT_RE.findall(open(LINKER_SCRIPT).read()):
+        name = p + ('.s' if p.startswith('c/') else '.S')
+        src = next((c for c in (os.path.join(ASM_DIR, name), os.path.join(GENERATED_DIR, name))
+                    if os.path.exists(c)), None)
+        out.append((name, src))
     return out

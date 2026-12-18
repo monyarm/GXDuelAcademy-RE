@@ -1,5 +1,6 @@
 .file "_F_0806FA18.S"
 .thumb
+F_0806FA18:
     add	r1, r0, #0
     cmp	r1, #2
     ble	.L_skip

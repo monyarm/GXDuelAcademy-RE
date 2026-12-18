@@ -1,5 +1,6 @@
 .file "_F_080CD910.S"
 .thumb
+F_080CD910:
     ldr	r0, =BaseMemoryAddr
     ldr	r1, =0x00004CE8
     add	r0, r0, r1

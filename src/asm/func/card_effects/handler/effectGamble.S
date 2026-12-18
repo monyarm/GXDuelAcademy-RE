@@ -1,5 +1,6 @@
 .file "effectGamble.S"
 .thumb
+EffectGamble:
     push	{r4, r5, r6, lr}
     add	r1, r0, #0
     movs	r0, #8

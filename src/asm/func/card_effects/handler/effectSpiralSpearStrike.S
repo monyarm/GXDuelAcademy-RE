@@ -1,5 +1,6 @@
 .file "effectSpiralSpearStrike.S"
 .thumb
+EffectSpiralSpearStrike:
     push	{r4, lr}
     add	r4, r0, #0
     add	r2, r1, #0

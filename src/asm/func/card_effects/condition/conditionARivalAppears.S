@@ -1,5 +1,6 @@
 .file "conditionARivalAppears.S"
 .thumb
+ConditionARivalAppears:
     push	{r4, lr}
     add	r3, r0, #0
     add	r4, r1, #0

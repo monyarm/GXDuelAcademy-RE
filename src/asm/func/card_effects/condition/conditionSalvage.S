@@ -1,5 +1,6 @@
 .file "conditionSalvage.S"
 .thumb
+ConditionSalvage:
     push	{r4, r5, lr}
     ldrb	r1, [r0, #0]
     lsl	r3, r1, #31

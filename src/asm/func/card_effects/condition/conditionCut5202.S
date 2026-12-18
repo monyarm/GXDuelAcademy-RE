@@ -1,5 +1,6 @@
 .file "conditionCut5202.S"
 .thumb
+ConditionCut5202:
 @ used only by cut card 5202 (Fairy Guardian); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     add	r4, r0, #0

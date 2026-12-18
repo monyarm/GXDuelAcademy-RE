@@ -1,5 +1,6 @@
 .file "conditionReversalOfGraves.S"
 .thumb
+ConditionReversalOfGraves:
     push	{r4, lr}
     add	r4, r0, #0
     ldr	r2, =PlayerDuelData

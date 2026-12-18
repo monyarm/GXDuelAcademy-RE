@@ -1,5 +1,6 @@
 .file "_F_080BA538.S"
 .thumb
+F_080BA538:
     push	{r4, lr}
     ldr	r0, =VRAM + 0x1800
     movs	r1, #128

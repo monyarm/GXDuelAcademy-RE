@@ -1,5 +1,6 @@
 .file "selectTargetSoulReversal.S"
 .thumb
+SelectTargetSoulReversal:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #256
     add	r2, r0, #0

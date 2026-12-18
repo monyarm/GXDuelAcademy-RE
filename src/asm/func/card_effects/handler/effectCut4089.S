@@ -1,5 +1,6 @@
 .file "effectCut4089.S"
 .thumb
+EffectCut4089:
 @ used only by cut card 4089 (Castle of Dark Illusions); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, lr}
     add	r1, r0, #0

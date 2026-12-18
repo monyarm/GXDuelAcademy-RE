@@ -1,5 +1,6 @@
 .file "costReleaseRestraint.S"
 .thumb
+CostReleaseRestraint:
     push	{r4, r5, lr}
     sub	sp, #256
     add	r4, r0, #0

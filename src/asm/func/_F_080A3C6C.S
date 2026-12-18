@@ -1,5 +1,6 @@
 .file "_F_080A3C6C.S"
 .thumb
+F_080A3C6C:
     push	{r4, lr}
     ldrh	r0, [r0, #0]
     cmp	r0, #0

@@ -149,7 +149,7 @@ def _code_names():
 
 
 def _labels() -> set:
-    """Labels the sources define (function sources, main.S, C function names)."""
+    """Labels the sources define (function and data sources, C function names)."""
     out = set()
     for d, pat in ((paths.ASM_DIR, r'^([A-Za-z_]\w*):'), (os.path.join(paths.SRC_DIR, 'c'), r'^\w[\w\s\*]*?\b(\w+)\s*\(')):
         for root, _, files in os.walk(d):

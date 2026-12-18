@@ -1,5 +1,6 @@
 .file "effectThunderCrash.S"
 .thumb
+EffectThunderCrash:
     push	{r4, r5, r6, r7, lr}
     add	r5, r0, #0
     movs	r6, #0

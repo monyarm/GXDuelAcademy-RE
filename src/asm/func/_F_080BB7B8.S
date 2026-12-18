@@ -1,5 +1,6 @@
 .file "_F_080BB7B8.S"
 .thumb
+F_080BB7B8:
     ldr	r1, =BaseMemoryAddr
     lsl	r0, r0, #3
     add	r0, r0, r1

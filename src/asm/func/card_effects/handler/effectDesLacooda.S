@@ -1,5 +1,6 @@
 .file "effectDesLacooda.S"
 .thumb
+EffectDesLacooda:
     push	{lr}
     add	r2, r0, #0
     add	r3, r1, #0

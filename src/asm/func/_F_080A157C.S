@@ -1,5 +1,6 @@
 .file "_F_080A157C.S"
 .thumb
+F_080A157C:
     ldr	r1, =REG_WININ
     ldr	r2, =0x00003F3F
     add	r0, r2, #0

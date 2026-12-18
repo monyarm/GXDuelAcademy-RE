@@ -1,5 +1,6 @@
 .file "selectTargetCut5315.S"
 .thumb
+SelectTargetCut5315:
 @ used only by cut card 5315 (Double Snare); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     add	r1, r0, #0

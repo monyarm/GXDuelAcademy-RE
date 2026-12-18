@@ -1,5 +1,6 @@
 .file "conditionOjamaKing.S"
 .thumb
+ConditionOjamaKing:
     push	{r4, r5, r6, lr}
     movs	r2, #0
     ldr	r5, =PlayerDuelData

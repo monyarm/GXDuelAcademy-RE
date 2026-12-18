@@ -1,5 +1,6 @@
 .file "_F_080B6F0C.S"
 .thumb
+F_080B6F0C:
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     ldr	r0, =card_total_number

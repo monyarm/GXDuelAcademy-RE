@@ -1,5 +1,6 @@
 .file "selectTargetAssaultOnGhq.S"
 .thumb
+SelectTargetAssaultOnGhq:
 @ name: low confidence, shared by #5152; Assault on GHQ
     push	{r4, r5, lr}
     add	r5, r0, #0

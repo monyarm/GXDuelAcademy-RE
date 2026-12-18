@@ -1,5 +1,6 @@
 .file "_F_080D82A4.S"
 .thumb
+F_080D82A4:
     push	{r4, r5, r6, lr}
     ldr	r3, =REG_IME
     movs	r0, #0

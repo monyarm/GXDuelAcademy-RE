@@ -1,0 +1,2 @@
+.thumb
+    .balign 16

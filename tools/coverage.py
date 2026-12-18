@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ROM coverage report.
 
-Walks the .include graph rooted at src/asm/main.S and classifies every ROM
+Walks the .include graph of every object src/linker.ld lists and classifies every ROM
 byte as either emitted verbatim by an ``.incbin`` slice of original.gba
 (undecoded) or produced by hand-written/generated assembly and derived asset
 bins (decoded).  Prints the overall decoded percentage plus a ranked list of
@@ -23,7 +23,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from gxda import paths  # noqa: E402
 
-ROOT_MAIN = os.path.join(paths.ASM_DIR, 'main.S')
 SEARCH_PATHS = (paths.ASM_DIR, paths.GENERATED_DIR, paths.SRC_DIR)
 
 INCBIN_RE = re.compile(r'\.incbin\s+"([^"]+)"\s*(.*)$')
@@ -137,11 +136,14 @@ def merge_intervals(intervals):
     return merged
 
 
-def coverage(rom_path=paths.ROM_PATH, main_asm=ROOT_MAIN):
+def coverage(rom_path=paths.ROM_PATH):
     rom_size = os.path.getsize(rom_path)
     intervals = []
     stats = {}
-    scan_file(main_asm, rom_size, intervals, stats, set())
+    seen = set()
+    for _, src in paths.rom_objects():
+        if src:
+            scan_file(src, rom_size, intervals, stats, seen)
     gaps = [(e - s, s, e) for s, e in merge_intervals(intervals)]
     undec = sum(g[0] for g in gaps)
     return {
@@ -188,11 +190,11 @@ RAW_NUMBER = re.compile(r'^(0x[0-9A-Fa-f]+|-?\d+)$')
 DATA_SIZES = {'byte': 1, 'hword': 2, 'short': 2, 'word': 4}
 
 
-def raw_data_stats(main_asm=ROOT_MAIN) -> dict:
-    """Bytes the hand-written data sources (main.S, src/asm/data) spell out as
+def raw_data_stats() -> dict:
+    """Bytes the hand-written data sources (src/asm/data) spell out as
     plain numbers in .byte/.hword/.word lines: built from source but not yet
     decoded into a format (labels/expressions do not count).  Per label."""
-    files = [main_asm] + sorted(glob.glob(os.path.join(paths.ASM_DIR, 'data', '**', '*.S'), recursive=True))
+    files = sorted(glob.glob(os.path.join(paths.ASM_DIR, 'data', '**', '*.S'), recursive=True))
     per, label = {}, None
     for path in files:
         label = os.path.relpath(path, paths.ASM_DIR)
@@ -210,13 +212,12 @@ def raw_data_stats(main_asm=ROOT_MAIN) -> dict:
     return {'bytes': sum(per.values()), 'largest': sorted(per.items(), key=lambda kv: -kv[1])[:10]}
 
 
-FUNC_INCLUDE = re.compile(r'^\s*\.include\s+"(func/[\w/]+\.S|c/[\w/]+\.s)"', re.M)
 ELF = os.path.join(paths.ROOT, 'tmp', 'rebuilt.elf')
 
 
-def code_stats(main_asm=ROOT_MAIN, elf=ELF):
-    """Functions (and bytes) built from C (src/c, included as c/*.s) vs still
-    assembly (func/*.S), in main.S order.  Assembly files marked `@ stays asm:`
+def code_stats(elf=ELF):
+    """Functions (and bytes) built from C (src/c, objects c/*) vs still
+    assembly (func/*.S), in linker-script order.  Assembly files marked `@ stays asm:`
     (libgcc, BIOS wrappers) and ARM-mode files are counted apart: they are not
     C-shaped.  Sizes come from the start addresses in tmp/rebuilt.elf (None
     when it is missing)."""
@@ -227,20 +228,18 @@ def code_stats(main_asm=ROOT_MAIN, elf=ELF):
     for line in subprocess.run(['arm-none-eabi-nm', elf], capture_output=True, text=True).stdout.splitlines():
         v, _, name = line.split()
         syms[name] = int(v, 16)
-    text = open(main_asm).read()
     entries = []   # (address, kind, name)
-    for m in FUNC_INCLUDE.finditer(text):
-        inc = m.group(1)
-        before = text[:m.start()].rstrip().rsplit('\n', 1)[-1].strip()
+    for inc, path in paths.rom_objects():
+        if not inc.startswith(('func/', 'c/')):
+            continue
         if inc.startswith('c/'):
-            src = os.path.join(paths.SRC_DIR, 'c', inc[2:-2] + '.c')
-            body = open(src).read()
+            body = open(os.path.join(paths.SRC_DIR, 'c', inc[2:-2] + '.c')).read()
             name = re.search(r'^\w[\w\s\*]*?\b(\w+)\s*\([^;]*\)\s*\{', body, re.M).group(1)
             kind = 'c'
         else:
-            body = open(os.path.join(paths.ASM_DIR, inc)).read()
+            body = open(path).read()
             lab = re.search(r'^([A-Za-z_]\w*):', body, re.M)
-            name = before[:-1] if before.endswith(':') else (lab.group(1) if lab else None)
+            name = lab.group(1) if lab else None
             kind = ('arm' if re.search(r'^\s*\.arm\b', body, re.M)
                     else 'lib' if '@ stays asm:' in body else 'asm')
         if name in syms:

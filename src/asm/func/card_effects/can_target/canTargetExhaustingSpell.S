@@ -1,5 +1,6 @@
 .file "canTargetExhaustingSpell.S"
 .thumb
+CanTargetExhaustingSpell:
     push	{r4, lr}
     lsl	r1, r1, #16
     lsr	r4, r1, #16

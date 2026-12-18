@@ -1,5 +1,6 @@
 .file "effectCut5218.S"
 .thumb
+EffectCut5218:
 @ used only by cut card 5218 (Exchange); names from the Konami card id (YGOPRODeck)
     push	{lr}
     add	r1, r0, #0

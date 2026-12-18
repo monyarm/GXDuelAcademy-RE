@@ -1,5 +1,6 @@
 .file "conditionPitchBlackPowerStone.S"
 .thumb
+ConditionPitchBlackPowerStone:
     push	{r4, lr}
     add	r4, r0, #0
     ldrh	r1, [r4, #0]

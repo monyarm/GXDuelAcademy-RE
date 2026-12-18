@@ -1,5 +1,6 @@
 .file "_F_080E9768.S"
 .thumb
+F_080E9768:
     push	{r4, r5, r6, lr}
     ldr	r4, =TimedDuelScreen
     add	r0, r4, #0

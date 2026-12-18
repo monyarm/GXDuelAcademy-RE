@@ -1,5 +1,6 @@
 .file "conditionPayLpFusionDeck.S"
 .thumb
+ConditionPayLpFusionDeck:
 @ name: low confidence, shared by Cyber-Stein; Gale Dogra; Magical Scientist; Monster Eye
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl

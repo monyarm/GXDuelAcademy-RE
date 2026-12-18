@@ -1,5 +1,6 @@
 .file "conditionBlackLusterSoldierEnvoyOfTheBeginning.S"
 .thumb
+ConditionBlackLusterSoldierEnvoyOfTheBeginning:
     push	{r4, lr}
     add	r4, r0, #0
     ldr	r0, =PlayerDuelData

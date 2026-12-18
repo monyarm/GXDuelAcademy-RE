@@ -1,5 +1,6 @@
 .file "conditionReload.S"
 .thumb
+ConditionReload:
     push	{r4, r5, r6, r7, lr}
     add	r3, r0, #0
     add	r7, r1, #0

@@ -1,5 +1,6 @@
 .file "conditionMonsterSentToGraveyard.S"
 .thumb
+ConditionMonsterSentToGraveyard:
 @ name: low confidence, shared by Attack and Receive; Michizure; Numinous Healer
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0

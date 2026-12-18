@@ -1,5 +1,6 @@
 .file "effectCut5435.S"
 .thumb
+EffectCut5435:
 @ used only by cut card 5435 (Call of the Mummy); names from the Konami card id (YGOPRODeck)
     push	{lr}
     sub	sp, #256

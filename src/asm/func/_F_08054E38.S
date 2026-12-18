@@ -1,5 +1,6 @@
 .file "_F_08054E38.S"
 .thumb
+F_08054E38:
     push	{r4, lr}
     add	r1, r0, #0
     ldr	r0, =EffectContext

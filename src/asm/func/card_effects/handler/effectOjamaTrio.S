@@ -1,5 +1,6 @@
 .file "effectOjamaTrio.S"
 .thumb
+EffectOjamaTrio:
     push	{r4, lr}
     add	r2, r0, #0
     movs	r0, #8

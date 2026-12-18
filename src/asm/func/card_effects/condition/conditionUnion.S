@@ -1,5 +1,6 @@
 .file "conditionUnion.S"
 .thumb
+ConditionUnion:
     push	{r4, r5, r6, lr}
     add	r6, r0, #0
     ldr	r4, =PlayerDuelData

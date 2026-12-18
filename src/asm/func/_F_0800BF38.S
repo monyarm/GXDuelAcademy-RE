@@ -1,5 +1,6 @@
 .file "_F_0800BF38.S"
 .thumb
+F_0800BF38:
     push	{lr}
     ldr	r0, =DuelSettings
     movs	r1, #4

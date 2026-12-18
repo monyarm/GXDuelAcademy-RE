@@ -1,5 +1,6 @@
 .file "_F_080BDE88.S"
 .thumb
+F_080BDE88:
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     ldr	r1, =BaseMemoryAddr

@@ -1,5 +1,6 @@
 .file "_F_080D17EC.S"
 .thumb
+F_080D17EC:
     push	{lr}
     bl	F_080D1F54
     cmp	r0, #0

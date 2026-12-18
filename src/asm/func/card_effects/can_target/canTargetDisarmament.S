@@ -1,5 +1,6 @@
 .file "canTargetDisarmament.S"
 .thumb
+CanTargetDisarmament:
     push	{r4, lr}
     lsl	r1, r1, #16
     lsr	r1, r1, #16

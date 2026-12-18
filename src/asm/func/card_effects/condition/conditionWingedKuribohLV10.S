@@ -1,5 +1,6 @@
 .file "conditionWingedKuribohLV10.S"
 .thumb
+ConditionWingedKuribohLV10:
     push	{r4, r5, lr}
     add	r4, r0, #0
     ldr	r5, =PlayerDuelData

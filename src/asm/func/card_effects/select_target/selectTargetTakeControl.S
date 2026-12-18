@@ -1,5 +1,6 @@
 .file "selectTargetTakeControl.S"
 .thumb
+SelectTargetTakeControl:
     push	{r4, r5, r6, r7, lr}
     add	r5, r0, #0
     ldr	r0, [r5, #0]

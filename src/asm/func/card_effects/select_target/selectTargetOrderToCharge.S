@@ -1,5 +1,6 @@
 .file "selectTargetOrderToCharge.S"
 .thumb
+SelectTargetOrderToCharge:
     push	{r4, r5, lr}
     sub	sp, #256
     add	r5, r0, #0

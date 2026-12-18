@@ -1,5 +1,6 @@
 .file "costCut6101.S"
 .thumb
+CostCut6101:
 @ used only by cut card 6101 (Dark Mimic LV1); names from the Konami card id (YGOPRODeck)
     push	{lr}
     add	r2, r0, #0

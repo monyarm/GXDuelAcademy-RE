@@ -1,5 +1,6 @@
 .file "effectCardOfSafeReturn.S"
 .thumb
+EffectCardOfSafeReturn:
     push	{lr}
     add	r1, r0, #0
     movs	r0, #8

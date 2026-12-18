@@ -1,5 +1,6 @@
 .file "effectRedEyesBChick.S"
 .thumb
+EffectRedEyesBChick:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}

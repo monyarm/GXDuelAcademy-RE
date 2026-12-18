@@ -1,5 +1,6 @@
 .file "effectGravekeepersSpy.S"
 .thumb
+EffectGravekeepersSpy:
     push	{r4, r5, r6, r7, lr}
     add	r7, r0, #0
     movs	r0, #8

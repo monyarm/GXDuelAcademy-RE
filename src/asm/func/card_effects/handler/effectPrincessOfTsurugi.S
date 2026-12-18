@@ -1,5 +1,6 @@
 .file "effectPrincessOfTsurugi.S"
 .thumb
+EffectPrincessOfTsurugi:
     push	{r4, r5, r6, r7, lr}
     add	r1, r0, #0
     movs	r3, #0

@@ -1,5 +1,6 @@
 .file "effectCut5044.S"
 .thumb
+EffectCut5044:
 @ used only by cut card 5044 (Rigorous Reaver); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     add	r3, r0, #0

@@ -1,5 +1,6 @@
 .file "effectThunderOfRuler.S"
 .thumb
+EffectThunderOfRuler:
     add	r1, r0, #0
     movs	r0, #8
     ldrb	r2, [r1, #2]

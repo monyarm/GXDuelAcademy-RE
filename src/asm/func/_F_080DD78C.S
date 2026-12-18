@@ -1,5 +1,6 @@
 .file "_F_080DD78C.S"
 .thumb
+F_080DD78C:
     lsl	r0, r0, #16
     ldr	r1, =card_stats
     lsr	r0, r0, #14

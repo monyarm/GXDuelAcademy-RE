@@ -1,5 +1,6 @@
 .file "_F_0809CCD4.S"
 .thumb
+F_0809CCD4:
     push	{r4, r5, lr}
     ldr	r4, =VRAM + 0xE036
     ldr	r0, =RoomState

@@ -1,5 +1,6 @@
 .file "_F_080E22A0.S"
 .thumb
+F_080E22A0:
     b	F_080E22AE
 .L_loop:
     cmp	r2, #0

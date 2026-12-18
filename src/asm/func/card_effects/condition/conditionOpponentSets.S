@@ -1,5 +1,6 @@
 .file "conditionOpponentSets.S"
 .thumb
+ConditionOpponentSets:
 @ name: low confidence, shared by D.D. Trap Hole; Shadow of Eyes
     push	{r4, r5, lr}
     add	r5, r0, #0

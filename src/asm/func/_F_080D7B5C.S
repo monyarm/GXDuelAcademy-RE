@@ -1,5 +1,6 @@
 .file "_F_080D7B5C.S"
 .thumb
+F_080D7B5C:
     push	{r4, r5, lr}
     ldr	r4, =ShopState
     add	r5, r4, #0

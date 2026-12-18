@@ -1,5 +1,6 @@
 .file "_F_080A2DF0.S"
 .thumb
+F_080A2DF0:
     ldr	r1, =REG_BG0CNT
     ldrh	r2, [r1, #0]
     ldr	r3, =0x0000FFFC

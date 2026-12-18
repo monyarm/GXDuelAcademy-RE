@@ -1,5 +1,6 @@
 .file "_F_0809CC60.S"
 .thumb
+F_0809CC60:
     push	{r4, r5, lr}
     ldr	r4, =VRAM + 0xE036
     ldr	r5, =0x00000109

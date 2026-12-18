@@ -1,5 +1,6 @@
 .file "effectTheCreator.S"
 .thumb
+EffectTheCreator:
     push	{r4, r5, lr}
     add	r4, r0, #0
     movs	r0, #8

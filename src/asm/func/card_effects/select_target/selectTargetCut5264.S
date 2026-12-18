@@ -1,5 +1,6 @@
 .file "selectTargetCut5264.S"
 .thumb
+SelectTargetCut5264:
 @ used only by cut card 5264 (Skull Lair); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, lr}
     sub	sp, #192

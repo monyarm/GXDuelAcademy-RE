@@ -1,5 +1,6 @@
 .file "conditionOncePerTurn.S"
 .thumb
+ConditionOncePerTurn:
 @ name: low confidence, shared by #4435; Abare Ushioni; B.E.S. Crystal Core; Barrel Dragon; Blowback Dragon; Dark Master - Zorc
     push	{lr}
     add	r2, r0, #0

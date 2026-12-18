@@ -1,5 +1,6 @@
 .file "_F_080013B0.S"
 .thumb
+F_080013B0:
     lsl	r0, r0, #24
     lsr	r1, r0, #24
     ldr	r0, =SysState

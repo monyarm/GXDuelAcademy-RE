@@ -1,5 +1,6 @@
 .file "canTargetSparkGun.S"
 .thumb
+CanTargetSparkGun:
     push	{r4, r5, r6, lr}
     add	r5, r0, #0
     lsl	r1, r1, #16

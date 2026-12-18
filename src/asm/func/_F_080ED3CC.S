@@ -1,5 +1,6 @@
 .file "_F_080ED3CC.S"
 .thumb
+F_080ED3CC:
     push	{r4, lr}
     ldr	r1, =UnkRam_03002ED0
     ldr	r2, =MapScreen

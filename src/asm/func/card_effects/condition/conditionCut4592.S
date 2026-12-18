@@ -1,5 +1,6 @@
 .file "conditionCut4592.S"
 .thumb
+ConditionCut4592:
 @ used only by cut card 4592 (Greenkappa); names from the Konami card id (YGOPRODeck)
     push	{lr}
     sub	sp, #8

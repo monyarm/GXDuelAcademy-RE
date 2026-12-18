@@ -1,5 +1,6 @@
 .file "_F_080C5B34.S"
 .thumb
+F_080C5B34:
     push	{r4, r5, lr}
     ldr	r0, =PdaScreen
     ldrb	r0, [r0, #16]

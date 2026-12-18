@@ -2,7 +2,7 @@
 """Replace raw ROM-address literals with labels.
 
 Every raw 0x08xxxxxx / 0x09xxxxxx value in pool literals (`ldr rX, =...`)
-and `.word` lists of the hand-written sources (src/asm/func, src/asm/main.S,
+and `.word` lists of the hand-written sources (src/asm/func,
 src/asm/data) is resolved against the symbols of tmp/rebuilt.elf (run
 `make` first):
   - a label at that address -> the label;
@@ -351,7 +351,7 @@ def cards(dry_run: bool) -> int:
 
 
 def files() -> list:
-    return (sorted(glob.glob(os.path.join(paths.FUNC_DIR, '**', '*.S'), recursive=True)) + [os.path.join(paths.ASM_DIR, 'main.S')]
+    return (sorted(glob.glob(os.path.join(paths.FUNC_DIR, '**', '*.S'), recursive=True))
             + sorted(glob.glob(os.path.join(paths.ASM_DIR, 'data', '**', '*.S'), recursive=True))
             + [os.path.join(paths.ASM_DIR, 'boot', 'header.S')])
 

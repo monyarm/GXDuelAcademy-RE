@@ -1,5 +1,6 @@
 .file "canTargetDefenseMonster.S"
 .thumb
+CanTargetDefenseMonster:
 @ name: low confidence, shared by Stop Defense; Tragedy
     push	{r4, r5, r6, lr}
     lsl	r1, r1, #16

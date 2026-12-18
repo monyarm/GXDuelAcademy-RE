@@ -1,5 +1,6 @@
 .file "conditionPrimalSeed.S"
 .thumb
+ConditionPrimalSeed:
     push	{r4, r5, lr}
     sub	sp, #8
     add	r5, r0, #0

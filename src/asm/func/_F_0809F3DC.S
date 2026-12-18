@@ -1,5 +1,6 @@
 .file "_F_0809F3DC.S"
 .thumb
+F_0809F3DC:
     push	{r4, r5, r6, r7, lr}
     ldr	r0, =SysState
     ldr	r1, =0x000001F3

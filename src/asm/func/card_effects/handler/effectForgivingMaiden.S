@@ -1,5 +1,6 @@
 .file "effectForgivingMaiden.S"
 .thumb
+EffectForgivingMaiden:
 @ name: low confidence, shared by #5109; #5193; #5196; The Forgiving Maiden
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0

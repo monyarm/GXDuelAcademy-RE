@@ -1,5 +1,6 @@
 .file "canTargetKingOfTheSkullServants.S"
 .thumb
+CanTargetKingOfTheSkullServants:
     push	{r4, r5, lr}
     lsl	r1, r1, #16
     lsr	r5, r1, #16

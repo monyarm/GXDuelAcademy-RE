@@ -1,5 +1,6 @@
 .file "_F_080E8B30.S"
 .thumb
+F_080E8B30:
 .L_loop:
     push	{r4, r5, lr}
     sub	sp, #4

@@ -1,5 +1,6 @@
 .file "_F_0800BF64.S"
 .thumb
+F_0800BF64:
     push	{lr}
     bl	F_0809B9AC
     ldr	r0, =DuelSettings

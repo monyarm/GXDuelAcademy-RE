@@ -1,5 +1,6 @@
 .file "effectCut5118.S"
 .thumb
+EffectCut5118:
 @ used only by cut card 5118 (De-Fusion); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8

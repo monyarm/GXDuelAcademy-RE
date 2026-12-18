@@ -1,5 +1,6 @@
 .file "effectJustDesserts.S"
 .thumb
+EffectJustDesserts:
     push	{r4, r5, lr}
     add	r4, r0, #0
     ldrb	r1, [r4, #0]

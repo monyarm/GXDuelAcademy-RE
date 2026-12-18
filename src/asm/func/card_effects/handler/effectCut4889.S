@@ -1,5 +1,6 @@
 .file "effectCut4889.S"
 .thumb
+EffectCut4889:
 @ used only by cut card 4889 (Share the Pain); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, lr}
     add	r4, r0, #0

@@ -1,5 +1,6 @@
 .file "canTargetSnatchSteal.S"
 .thumb
+CanTargetSnatchSteal:
 @ name: low confidence, shared by #5222; Snatch Steal
     push	{r4, r5, r6, lr}
     add	r6, r0, #0

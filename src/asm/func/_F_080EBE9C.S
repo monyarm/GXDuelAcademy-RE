@@ -1,5 +1,6 @@
 .file "_F_080EBE9C.S"
 .thumb
+F_080EBE9C:
     push	{r4, lr}
     ldr	r1, =MapScreen
     ldr	r0, [r1, #4]

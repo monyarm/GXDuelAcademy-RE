@@ -1,5 +1,6 @@
 .file "conditionCut5218.S"
 .thumb
+ConditionCut5218:
 @ used only by cut card 5218 (Exchange); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     add	r3, r0, #0

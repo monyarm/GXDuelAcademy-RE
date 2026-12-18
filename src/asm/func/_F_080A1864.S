@@ -1,5 +1,6 @@
 .file "_F_080A1864.S"
 .thumb
+F_080A1864:
     push	{r4, r5, r6, lr}
     ldr	r0, =RoomState
     movs	r1, #170

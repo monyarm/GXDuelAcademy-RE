@@ -1,5 +1,6 @@
 .file "_F_080E9654.S"
 .thumb
+F_080E9654:
     push	{lr}
     movs	r0, #81
     bl	GetFlag

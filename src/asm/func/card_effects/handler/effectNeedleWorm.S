@@ -1,5 +1,6 @@
 .file "effectNeedleWorm.S"
 .thumb
+EffectNeedleWorm:
     push	{lr}
     add	r1, r0, #0
     movs	r0, #8

@@ -1,5 +1,6 @@
 .file "conditionChainDestruction.S"
 .thumb
+ConditionChainDestruction:
     push	{r4, lr}
     ldr	r4, =PlayerDuelData
     ldrh	r1, [r0, #4]

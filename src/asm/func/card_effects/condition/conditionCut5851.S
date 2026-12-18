@@ -1,5 +1,6 @@
 .file "conditionCut5851.S"
 .thumb
+ConditionCut5851:
 @ used only by cut card 5851 (Big Burn); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     add	r3, r0, #0

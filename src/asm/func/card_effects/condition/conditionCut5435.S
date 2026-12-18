@@ -1,5 +1,6 @@
 .file "conditionCut5435.S"
 .thumb
+ConditionCut5435:
 @ used only by cut card 5435 (Call of the Mummy); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     add	r4, r0, #0

@@ -1,5 +1,6 @@
 .file "conditionForcefulSentry.S"
 .thumb
+ConditionForcefulSentry:
 @ name: low confidence, shared by #4848; #5546; The Forceful Sentry
     ldr	r2, =PlayerDuelData
     ldrb	r0, [r0, #0]

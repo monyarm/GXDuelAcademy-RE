@@ -1,5 +1,6 @@
 .file "_F_080AF5D8.S"
 .thumb
+F_080AF5D8:
     ldr	r0, =REG_VCOUNT
     ldrh	r0, [r0, #0]
     add	r1, r0, #0

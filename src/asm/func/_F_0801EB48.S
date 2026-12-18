@@ -1,5 +1,6 @@
 .file "_F_0801EB48.S"
 .thumb
+F_0801EB48:
     push	{lr}
     bl	F_08009EA0
     cmp	r0, #0

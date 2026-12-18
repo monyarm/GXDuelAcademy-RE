@@ -1,5 +1,6 @@
 .file "_F_08099C84.S"
 .thumb
+F_08099C84:
     push	{r4, r5, r6, r7, lr}
     add	r7, r0, #0
     ldr	r4, =DuelFieldState

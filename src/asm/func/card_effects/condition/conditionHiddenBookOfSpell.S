@@ -1,5 +1,6 @@
 .file "conditionHiddenBookOfSpell.S"
 .thumb
+ConditionHiddenBookOfSpell:
     push	{lr}
     ldr	r1, =PlayerDuelData
     ldr	r2, =0x0000562E

@@ -1,5 +1,6 @@
 .file "conditionChaosSorcerer.S"
 .thumb
+ConditionChaosSorcerer:
     push	{r4, r5, lr}
     add	r4, r0, #0
     add	r5, r1, #0

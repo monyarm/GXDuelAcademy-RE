@@ -1,5 +1,6 @@
 .file "effectDeclareType.S"
 .thumb
+EffectDeclareType:
     push	{lr}
     add	r2, r0, #0
     movs	r0, #8

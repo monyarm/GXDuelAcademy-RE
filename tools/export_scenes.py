@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the tiled scenes included by src/asm/main.S (gitignored):
+"""Extract the tiled scenes placed by src/linker.ld and the data sources (gitignored):
 
   src/png/<dir>/<name>.png + .json    single scene, or an animation as a
                                       spritesheet (frames in a grid, each

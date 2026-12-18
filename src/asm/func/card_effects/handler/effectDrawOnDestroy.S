@@ -1,5 +1,6 @@
 .file "effectDrawOnDestroy.S"
 .thumb
+EffectDrawOnDestroy:
     push	{r4, r5, lr}
     add	r5, r0, #0
     ldr	r4, =card_number_to_id

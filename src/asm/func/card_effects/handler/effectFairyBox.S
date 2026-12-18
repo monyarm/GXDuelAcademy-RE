@@ -1,5 +1,6 @@
 .file "effectFairyBox.S"
 .thumb
+EffectFairyBox:
     push	{r4, r5, r6, lr}
     add	r4, r0, #0
     ldrb	r2, [r4, #4]

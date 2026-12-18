@@ -1,5 +1,6 @@
 .file "effectSlateWarrior.S"
 .thumb
+EffectSlateWarrior:
     push	{r4, r5, r6, lr}
     add	r5, r0, #0
     ldrb	r1, [r5, #1]

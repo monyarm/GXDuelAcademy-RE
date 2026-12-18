@@ -1,5 +1,6 @@
 .file "_F_080D18EC.S"
 .thumb
+F_080D18EC:
     .hword 0xB510
     bl	F_080D3BBC
     lsl	r0, r0, #16

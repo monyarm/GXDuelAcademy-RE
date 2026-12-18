@@ -1,5 +1,6 @@
 .file "conditionHandNotEmpty.S"
 .thumb
+ConditionHandNotEmpty:
 @ name: low confidence, shared by #5152; #5729; Back to Square One; Elemental Hero Thunder Giant; Lightning Vortex; Malice Dispersion
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0

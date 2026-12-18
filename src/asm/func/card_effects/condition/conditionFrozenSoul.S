@@ -1,5 +1,6 @@
 .file "conditionFrozenSoul.S"
 .thumb
+ConditionFrozenSoul:
     push	{r4, lr}
     ldr	r4, =PlayerDuelData
     ldrb	r0, [r0, #0]

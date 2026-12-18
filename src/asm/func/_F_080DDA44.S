@@ -1,5 +1,6 @@
 .file "_F_080DDA44.S"
 .thumb
+F_080DDA44:
     ldr	r1, =UnkRam_03000270
     ldr	r2, =0x0000033F
     add	r0, r1, r2

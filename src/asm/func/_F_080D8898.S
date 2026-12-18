@@ -1,5 +1,6 @@
 .file "_F_080D8898.S"
 .thumb
+F_080D8898:
     ldr	r0, =ShopState
     add	r3, r0, #0
     add	r3, #118

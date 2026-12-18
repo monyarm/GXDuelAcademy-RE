@@ -1,5 +1,6 @@
 .file "_F_0809C8FC.S"
 .thumb
+F_0809C8FC:
     push	{r4, lr}
     ldr	r0, =BaseMemoryAddr
     ldr	r1, =0x00003844

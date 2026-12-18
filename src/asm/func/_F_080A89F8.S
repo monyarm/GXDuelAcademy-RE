@@ -1,5 +1,6 @@
 .file "_F_080A89F8.S"
 .thumb
+F_080A89F8:
     push	{lr}
     ldr	r3, =ScreenWork
     ldrh	r2, [r3, #0]

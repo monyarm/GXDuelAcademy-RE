@@ -1,5 +1,6 @@
 .file "_F_080C3800.S"
 .thumb
+F_080C3800:
     push	{r4, r5, lr}
     sub	sp, #8
     ldr	r5, =PdaScreen

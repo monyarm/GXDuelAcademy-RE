@@ -1,5 +1,6 @@
 .file "effectSecretBarrel.S"
 .thumb
+EffectSecretBarrel:
     push	{r4, r5, r6, r7, lr}
     add	r3, r0, #0
     movs	r5, #0

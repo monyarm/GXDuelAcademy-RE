@@ -1,5 +1,6 @@
 .file "canTargetCut5331.S"
 .thumb
+CanTargetCut5331:
 @ used only by cut card 5331 (Ready for Intercepting); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     lsl	r1, r1, #16

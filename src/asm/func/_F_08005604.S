@@ -1,5 +1,6 @@
 .file "_F_08005604.S"
 .thumb
+F_08005604:
     ldr	r0, =SysState
     ldr	r1, =0x0000020A
     add	r0, r0, r1

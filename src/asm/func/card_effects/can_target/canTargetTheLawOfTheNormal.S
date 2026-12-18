@@ -1,5 +1,6 @@
 .file "canTargetTheLawOfTheNormal.S"
 .thumb
+CanTargetTheLawOfTheNormal:
     push	{r4, r5, r6, lr}
     lsl	r1, r1, #16
     lsr	r6, r1, #16

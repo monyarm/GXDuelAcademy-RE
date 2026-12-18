@@ -1,5 +1,6 @@
 .file "conditionCut4894.S"
 .thumb
+ConditionCut4894:
 @ used only by cut card 4894 (Curse of Fiend); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     add	r4, r0, #0

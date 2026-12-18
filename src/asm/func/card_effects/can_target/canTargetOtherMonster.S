@@ -1,5 +1,6 @@
 .file "canTargetOtherMonster.S"
 .thumb
+CanTargetOtherMonster:
 @ name: low confidence, shared by Exiled Force; Legendary Flame Lord
     push	{r4, lr}
     lsl	r1, r1, #16

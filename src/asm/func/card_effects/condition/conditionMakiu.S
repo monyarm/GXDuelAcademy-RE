@@ -1,5 +1,6 @@
 .file "conditionMakiu.S"
 .thumb
+ConditionMakiu:
     ldr	r1, =PlayerDuelData
     ldr	r0, =0x0000562E
     add	r1, r1, r0

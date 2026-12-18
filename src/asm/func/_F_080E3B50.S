@@ -1,5 +1,6 @@
 .file "_F_080E3B50.S"
 .thumb
+F_080E3B50:
     push	{r4, lr}
     add	r2, r0, #0
     ldr	r0, =SysState

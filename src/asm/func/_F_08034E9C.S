@@ -1,5 +1,6 @@
 .file "_F_08034E9C.S"
 .thumb
+F_08034E9C:
     add	r1, r2, #0
     cmp	r1, #0
     beq	.L_skip

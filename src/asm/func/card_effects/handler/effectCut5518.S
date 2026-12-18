@@ -1,5 +1,6 @@
 .file "effectCut5518.S"
 .thumb
+EffectCut5518:
 @ used only by cut card 5518 (A Man with Wdjat); names from the Konami card id (YGOPRODeck)
     push	{lr}
     movs	r1, #8

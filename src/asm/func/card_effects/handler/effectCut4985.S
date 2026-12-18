@@ -1,5 +1,6 @@
 .file "effectCut4985.S"
 .thumb
+EffectCut4985:
 @ used only by cut card 4985 (Graverobber); names from the Konami card id (YGOPRODeck)
     add	r1, r0, #0
     movs	r0, #8

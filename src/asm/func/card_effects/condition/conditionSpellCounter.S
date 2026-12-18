@@ -1,5 +1,6 @@
 .file "conditionSpellCounter.S"
 .thumb
+ConditionSpellCounter:
 @ name: low confidence, shared by Breaker the Magical Warrior; Hannibal Necromancer
     ldr	r3, =PlayerDuelData
     ldrh	r0, [r0, #0]

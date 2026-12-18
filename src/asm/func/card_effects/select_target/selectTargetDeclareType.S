@@ -1,5 +1,6 @@
 .file "selectTargetDeclareType.S"
 .thumb
+SelectTargetDeclareType:
     push	{r4, lr}
     add	r3, r0, #0
     ldr	r0, =EffectContext

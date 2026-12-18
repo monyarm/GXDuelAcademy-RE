@@ -1,5 +1,6 @@
 .file "selectTargetCut5246.S"
 .thumb
+SelectTargetCut5246:
 @ used only by cut card 5246 (Spiritualism); names from the Konami card id (YGOPRODeck)
     .hword 0xB530
     .hword 0x1C04

@@ -1,5 +1,6 @@
 .file "_F_080002DC.S"
 .thumb
+F_080002DC:
     ldr	r0, =SysState
     movs	r1, #236
     lsl	r1, r1, #1

@@ -1,5 +1,6 @@
 .file "conditionMagicalMarionette.S"
 .thumb
+ConditionMagicalMarionette:
     ldr	r3, =PlayerDuelData
     ldrh	r0, [r0, #0]
     lsl	r2, r0, #23

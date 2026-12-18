@@ -1,5 +1,6 @@
 .file "selectTargetCut4991.S"
 .thumb
+SelectTargetCut4991:
 @ used only by cut card 4991 (Earthshaker); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     add	r3, r0, #0

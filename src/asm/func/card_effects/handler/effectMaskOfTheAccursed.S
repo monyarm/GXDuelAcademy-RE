@@ -1,5 +1,6 @@
 .file "effectMaskOfTheAccursed.S"
 .thumb
+EffectMaskOfTheAccursed:
     push	{r4, r5, r6, lr}
     add	r2, r0, #0
     add	r3, r1, #0

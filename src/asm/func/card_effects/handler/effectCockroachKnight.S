@@ -1,5 +1,6 @@
 .file "effectCockroachKnight.S"
 .thumb
+EffectCockroachKnight:
     push	{r4, r5, lr}
     add	r1, r0, #0
     movs	r0, #30

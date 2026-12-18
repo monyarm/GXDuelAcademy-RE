@@ -1,5 +1,6 @@
 .file "_F_080D3C80.S"
 .thumb
+F_080D3C80:
     push	{r4, r5, r6, lr}
     ldr	r3, =CardListData
     ldr	r1, =2 * CARD_LIST_HALF_SIZE

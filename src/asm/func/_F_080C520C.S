@@ -1,5 +1,6 @@
 .file "_F_080C520C.S"
 .thumb
+F_080C520C:
     push	{lr}
     bl	F_080C4E78
     cmp	r0, #0

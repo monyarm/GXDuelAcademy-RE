@@ -1,5 +1,6 @@
 .file "_F_0808D9F4.S"
 .thumb
+F_0808D9F4:
     push	{r4, r5, lr}
     ldr	r5, =DuelState
     ldrb	r0, [r5, #14]

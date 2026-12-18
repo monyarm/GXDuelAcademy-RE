@@ -1,5 +1,6 @@
 .file "conditionCut4657.S"
 .thumb
+ConditionCut4657:
 @ used only by cut card 4657 (Kunai with Chain); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, lr}
     add	r5, r0, #0

@@ -1,5 +1,6 @@
 .file "_F_0806652C.S"
 .thumb
+F_0806652C:
     push	{r4, lr}
     ldr	r3, =PlayerDuelData
     ldr	r0, =0x0000562E

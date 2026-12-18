@@ -1,5 +1,6 @@
 .file "conditionSendToGraveyard.S"
 .thumb
+ConditionSendToGraveyard:
 @ name: low confidence, shared by Emergency Provisions; Woodland Sprite
     push	{lr}
     sub	sp, #8

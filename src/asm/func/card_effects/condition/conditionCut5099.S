@@ -1,5 +1,6 @@
 .file "conditionCut5099.S"
 .thumb
+ConditionCut5099:
 @ used only by cut card 5099 (Soul Exchange); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0

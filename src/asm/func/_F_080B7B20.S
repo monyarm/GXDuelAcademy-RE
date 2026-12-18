@@ -1,5 +1,6 @@
 .file "_F_080B7B20.S"
 .thumb
+F_080B7B20:
     push	{r4, r5, r6, r7, lr}
     ldr	r1, =CardListData
     movs	r4, #1

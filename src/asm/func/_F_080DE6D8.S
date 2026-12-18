@@ -1,5 +1,6 @@
 .file "_F_080DE6D8.S"
 .thumb
+F_080DE6D8:
     add	r2, r0, #0
     movs	r1, #0
     ldrb	r0, [r2, #0]

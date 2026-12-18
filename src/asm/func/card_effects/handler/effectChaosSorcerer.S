@@ -1,5 +1,6 @@
 .file "effectChaosSorcerer.S"
 .thumb
+EffectChaosSorcerer:
     push	{r4, r5, r6, lr}
     add	r6, r0, #0
     movs	r0, #15

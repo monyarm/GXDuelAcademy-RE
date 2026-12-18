@@ -1,5 +1,6 @@
 .file "conditionTokenThanksgiving.S"
 .thumb
+ConditionTokenThanksgiving:
     push	{r4, r5, r6, r7, lr}
     movs	r4, #0
     ldr	r0, =PlayerDuelData

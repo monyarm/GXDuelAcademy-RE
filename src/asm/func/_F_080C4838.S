@@ -1,5 +1,6 @@
 .file "_F_080C4838.S"
 .thumb
+F_080C4838:
     .hword 0xB510   @ push<und>	{r4, lr}
     .hword 0xB082   @ sub<und>	sp, #8
     .hword 0x4C11   @ ldr<und>	r4, [pc, #68]	@ (0x80c4884)

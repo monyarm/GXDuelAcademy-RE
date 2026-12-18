@@ -1,5 +1,6 @@
 .file "effectKaminoteBlow.S"
 .thumb
+EffectKaminoteBlow:
     push	{r4, lr}
     add	r4, r0, #0
     movs	r0, #8

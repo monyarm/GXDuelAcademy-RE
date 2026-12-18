@@ -1,5 +1,6 @@
 .file "effectInfernoHammer.S"
 .thumb
+EffectInfernoHammer:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
     add	r5, r0, #0

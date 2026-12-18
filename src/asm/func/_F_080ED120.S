@@ -1,5 +1,6 @@
 .file "_F_080ED120.S"
 .thumb
+F_080ED120:
     ldr	r1, =REG_WININ
     ldr	r2, =0x00003F3F
     add	r0, r2, #0

@@ -1,5 +1,6 @@
 .file "effectDDDynamite.S"
 .thumb
+EffectDDDynamite:
     push	{lr}
     add	r1, r0, #0
     movs	r0, #8

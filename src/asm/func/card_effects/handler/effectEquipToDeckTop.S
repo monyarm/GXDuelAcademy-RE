@@ -1,5 +1,6 @@
 .file "effectEquipToDeckTop.S"
 .thumb
+EffectEquipToDeckTop:
 @ name: low confidence, shared by Horn of the Unicorn; Sword of Deep-Seated
     push	{r4, r5, lr}
     ldr	r4, =0xFFFFFE00

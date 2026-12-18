@@ -1,5 +1,6 @@
 .file "effectShuffleSelfIntoDeck.S"
 .thumb
+EffectShuffleSelfIntoDeck:
 @ name: low confidence, shared by Outstanding Dog Marron; Roc from the Valley of Haze
     push	{r4, r5, r6, r7, lr}
     ldr	r4, =0xFFFFFE00

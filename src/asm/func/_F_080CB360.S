@@ -1,5 +1,6 @@
 .file "_F_080CB360.S"
 .thumb
+F_080CB360:
     push	{r4, r5, r6, r7, lr}
     add	r7, r0, #0
     movs	r4, #0

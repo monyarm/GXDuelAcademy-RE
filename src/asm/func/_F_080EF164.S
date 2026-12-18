@@ -1,5 +1,6 @@
 .file "_F_080EF164.S"
 .thumb
+F_080EF164:
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0
     ldr	r2, =REG_SOUNDBIAS

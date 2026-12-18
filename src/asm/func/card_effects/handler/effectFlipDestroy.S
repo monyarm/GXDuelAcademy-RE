@@ -1,5 +1,6 @@
 .file "effectFlipDestroy.S"
 .thumb
+EffectFlipDestroy:
 @ name: low confidence, shared by Medusa Worm; Swarm of Locusts; Swarm of Scarabs
     push	{lr}
     add	r2, r0, #0

@@ -1,5 +1,6 @@
 .file "conditionKingsKnight.S"
 .thumb
+ConditionKingsKnight:
     push	{r4, r5, lr}
     sub	sp, #8
     add	r4, r0, #0

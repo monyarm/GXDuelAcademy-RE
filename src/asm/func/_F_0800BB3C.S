@@ -1,5 +1,6 @@
 .file "_F_0800BB3C.S"
 .thumb
+F_0800BB3C:
     lsl	r0, r0, #24
     ldr	r2, =DuelState
     lsr	r0, r0, #19

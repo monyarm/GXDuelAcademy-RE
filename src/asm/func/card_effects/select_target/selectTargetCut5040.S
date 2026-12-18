@@ -1,5 +1,6 @@
 .file "selectTargetCut5040.S"
 .thumb
+SelectTargetCut5040:
 @ used only by cut card 5040 (Electromagnetic Bagworm); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, lr}
     sub	sp, #256

@@ -1,5 +1,6 @@
 .file "canTargetMaskOfDispel.S"
 .thumb
+CanTargetMaskOfDispel:
     push	{r4, lr}
     add	r3, r0, #0
     lsl	r1, r1, #16

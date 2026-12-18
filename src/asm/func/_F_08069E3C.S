@@ -1,5 +1,6 @@
 .file "_F_08069E3C.S"
 .thumb
+F_08069E3C:
     movs	r0, #1
 F_08069E3E:
     add	sp, #24

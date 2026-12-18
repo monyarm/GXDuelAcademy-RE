@@ -1,5 +1,6 @@
 .file "_F_080086EC.S"
 .thumb
+F_080086EC:
     movs	r1, #128
     lsl	r1, r1, #9
     lsl	r1, r0

@@ -1,5 +1,6 @@
 .file "costSendUmiToGraveyard.S"
 .thumb
+CostSendUmiToGraveyard:
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0
     ldr	r7, =PlayerDuelData

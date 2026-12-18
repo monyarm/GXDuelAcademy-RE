@@ -4,12 +4,12 @@ src/png/icons/type/ (gitignored): one PNG per icon plus a .bitcorr mask
 (MSB of every palette byte, replayed by tools/pngtobin after a PNG
 round-trip).  All outputs are ROM-derived; nothing is authored.
 
-ROM layout (pinned against main.S and the former committed assets):
+ROM layout (pinned against the ROM layout and the former committed assets):
   0x10BCB38  icon tiles,   20 entries x 128 bytes (16x16 4bpp)
   0x10BD538  icon palettes, 20 entries x 32 bytes (16 colors)
 Further icon sets of the same format (attribute icons) are listed in
 src/data/icon_sets.jsonc and go to src/png/icons/<set>/<name>.png.
-Both arrays use the same order as main.S / types.json.
+Both arrays use the same order as the ROM / types.json.
 
 The PNGs are the stored artifact; assembler-ready raw bins (.4bpp +
 .gbapal) are derived at build time by tools/pngtobin into

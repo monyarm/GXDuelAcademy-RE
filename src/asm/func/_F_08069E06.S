@@ -1,5 +1,6 @@
 .file "_F_08069E06.S"
 .thumb
+F_08069E06:
     movs	r0, #1
     sub	r0, r0, r7
     ldrh	r2, [r6, #2]

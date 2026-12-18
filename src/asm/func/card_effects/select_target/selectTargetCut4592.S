@@ -1,5 +1,6 @@
 .file "selectTargetCut4592.S"
 .thumb
+SelectTargetCut4592:
 @ used only by cut card 4592 (Greenkappa); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     add	r3, r0, #0

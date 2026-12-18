@@ -1,5 +1,6 @@
 .file "_F_08080BE8.S"
 .thumb
+F_08080BE8:
     push	{r4, r5, r6, lr}
     lsl	r0, r0, #16
     ldr	r2, =field_positions_9

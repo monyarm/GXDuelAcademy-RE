@@ -1,5 +1,6 @@
 .file "costCut5153.S"
 .thumb
+CostCut5153:
 @ used only by cut card 5153 (Type Zero Magic Crusher); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     ldr	r0, =EffectContext

@@ -1,5 +1,6 @@
 .file "_F_080D4374.S"
 .thumb
+F_080D4374:
     push	{r4, r5, lr}
     ldr	r5, =CardListData
     ldr	r0, =UnkRam_0203B630

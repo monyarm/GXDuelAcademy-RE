@@ -1,5 +1,6 @@
 .file "_F_080CD768.S"
 .thumb
+F_080CD768:
     push	{r4, r5, r6, r7, lr}
     mov	ip, r0
     add	r6, r1, #0

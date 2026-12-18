@@ -1,5 +1,6 @@
 .file "conditionBattleDamage.S"
 .thumb
+ConditionBattleDamage:
 @ name: low confidence, shared by Dark Blade the Dragon Knight; Kycoo the Ghost Destroyer
     push	{lr}
     ldr	r2, =PlayerDuelData

@@ -1,5 +1,6 @@
 .file "effectGracefulCharity.S"
 .thumb
+EffectGracefulCharity:
     push	{r4, lr}
     add	r4, r0, #0
     movs	r0, #8

@@ -1,5 +1,6 @@
 .file "_F_080AA4F4.S"
 .thumb
+F_080AA4F4:
     add	r2, r1, #0
     lsl	r0, r0, #16
     lsr	r1, r0, #16

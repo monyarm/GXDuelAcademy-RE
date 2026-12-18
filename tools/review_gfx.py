@@ -133,7 +133,7 @@ def composed(pal, tiles, pairs):
 
 def raw_slices():
     out = []
-    for p in [os.path.join(paths.ASM_DIR, 'main.S')] + glob.glob(os.path.join(paths.ASM_DIR, 'data', '**', '*.S'), recursive=True):
+    for p in glob.glob(os.path.join(paths.ASM_DIR, 'data', '**', '*.S'), recursive=True):
         for m in re.finditer(r'\.incbin "original\.gba",\s*([^,@\n]+),\s*([^@\n]+)', open(p).read()):
             a = int(eval(m.group(1)))
             out.append((a, a + int(eval(m.group(2)))))

@@ -1,5 +1,6 @@
 .file "canTargetMinefieldEruption.S"
 .thumb
+CanTargetMinefieldEruption:
     push	{r4, r5, r6, lr}
     add	r6, r0, #0
     lsl	r1, r1, #16

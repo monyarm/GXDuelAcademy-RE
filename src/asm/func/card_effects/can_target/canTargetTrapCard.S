@@ -1,5 +1,6 @@
 .file "canTargetTrapCard.S"
 .thumb
+CanTargetTrapCard:
 @ name: low confidence, shared by Hannibal Necromancer; Remove Trap
     push	{r4, r5, r6, r7, lr}
     lsl	r1, r1, #16

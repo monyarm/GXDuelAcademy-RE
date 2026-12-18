@@ -1,5 +1,6 @@
 .file "selectTargetEquipMask.S"
 .thumb
+SelectTargetEquipMask:
 @ name: low confidence, shared by Mask of Brutality; Mask of the Accursed
     push	{lr}
     add	r2, r0, #0

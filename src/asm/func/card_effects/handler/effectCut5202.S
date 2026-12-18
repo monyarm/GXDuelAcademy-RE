@@ -1,5 +1,6 @@
 .file "effectCut5202.S"
 .thumb
+EffectCut5202:
 @ used only by cut card 5202 (Fairy Guardian); names from the Konami card id (YGOPRODeck)
     push	{lr}
     add	r1, r0, #0

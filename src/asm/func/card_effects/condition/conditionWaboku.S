@@ -1,5 +1,6 @@
 .file "conditionWaboku.S"
 .thumb
+ConditionWaboku:
     ldr	r1, =PlayerDuelData
     ldr	r2, =0x0000562E
     add	r1, r1, r2

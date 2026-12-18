@@ -1,5 +1,6 @@
 .file "effectCut5550.S"
 .thumb
+EffectCut5550:
 @ used only by cut card 5550 (D. Tribe); names from the Konami card id (YGOPRODeck)
     movs	r1, #8
     ldrb	r0, [r0, #2]

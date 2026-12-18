@@ -1,5 +1,6 @@
 .file "effectCut5152.S"
 .thumb
+EffectCut5152:
 @ used only by cut card 5152 (Monster Recovery); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     add	r5, r0, #0

@@ -1,5 +1,6 @@
 .file "canTargetDesFeralImp.S"
 .thumb
+CanTargetDesFeralImp:
     push	{r4, r5, lr}
     lsl	r1, r1, #16
     lsr	r1, r1, #16

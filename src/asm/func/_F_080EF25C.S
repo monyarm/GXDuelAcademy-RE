@@ -1,5 +1,6 @@
 .file "_F_080EF25C.S"
 .thumb
+F_080EF25C:
     push	{r4, r5, r6, lr}
     bl	F_080EEEB4
     ldr	r0, =REG_DMA1SAD

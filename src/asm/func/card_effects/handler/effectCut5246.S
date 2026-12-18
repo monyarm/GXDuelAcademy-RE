@@ -1,5 +1,6 @@
 .file "effectCut5246.S"
 .thumb
+EffectCut5246:
 @ used only by cut card 5246 (Spiritualism); names from the Konami card id (YGOPRODeck)
     push	{lr}
     add	r1, r0, #0

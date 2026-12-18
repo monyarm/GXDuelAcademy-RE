@@ -1,5 +1,6 @@
 .file "effectCut5530.S"
 .thumb
+EffectCut5530:
 @ used only by cut card 5530 (Reasoning); names from the Konami card id (YGOPRODeck)
     push	{lr}
     add	r1, r0, #0

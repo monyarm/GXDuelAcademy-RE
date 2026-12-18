@@ -1,5 +1,6 @@
 .file "selectTargetTrapCard.S"
 .thumb
+SelectTargetTrapCard:
 @ name: low confidence, shared by Hannibal Necromancer; Remove Trap
     push	{r4, r5, lr}
     add	r5, r0, #0

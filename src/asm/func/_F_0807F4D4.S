@@ -1,5 +1,6 @@
 .file "_F_0807F4D4.S"
 .thumb
+F_0807F4D4:
     movs	r3, #0
     ldr	r0, =UnkRam_02028240
     ldrh	r1, [r0, #2]

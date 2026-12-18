@@ -1,5 +1,6 @@
 .file "_F_080A4C98.S"
 .thumb
+F_080A4C98:
     push	{r4, r5, r6, lr}
     ldr	r1, =VRAM + 0x7040
     movs	r4, #0

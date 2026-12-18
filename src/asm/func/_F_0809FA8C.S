@@ -1,5 +1,6 @@
 .file "_F_0809FA8C.S"
 .thumb
+F_0809FA8C:
     .hword 0xB500
     bl	F_080E67A4
     ldr	r2, =RoomState

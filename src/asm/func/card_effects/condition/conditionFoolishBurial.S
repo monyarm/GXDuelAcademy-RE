@@ -1,5 +1,6 @@
 .file "conditionFoolishBurial.S"
 .thumb
+ConditionFoolishBurial:
     push	{r4, lr}
     add	r4, r0, #0
     bl	ConditionSendToGraveyard

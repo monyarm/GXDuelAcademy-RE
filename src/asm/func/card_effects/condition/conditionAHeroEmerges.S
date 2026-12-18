@@ -1,5 +1,6 @@
 .file "conditionAHeroEmerges.S"
 .thumb
+ConditionAHeroEmerges:
     push	{r4, r5, r6, lr}
     add	r4, r0, #0
     add	r3, r1, #0

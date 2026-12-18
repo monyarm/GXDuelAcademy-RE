@@ -1,5 +1,6 @@
 .file "effectDesertapir.S"
 .thumb
+EffectDesertapir:
 @ name: low confidence, shared by #5331; Desertapir
     push	{r4, lr}
     sub	sp, #8

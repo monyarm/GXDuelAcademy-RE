@@ -1,5 +1,6 @@
 .file "_F_080D9980.S"
 .thumb
+F_080D9980:
     push	{lr}
     ldr	r1, =VRAM + 0x1A10
     movs	r0, #0

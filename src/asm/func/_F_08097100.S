@@ -1,5 +1,6 @@
 .file "_F_08097100.S"
 .thumb
+F_08097100:
     push	{r4, r5, r6, lr}
     lsl	r0, r0, #24
     lsr	r6, r0, #24

@@ -1,5 +1,6 @@
 .file "conditionPayLpRevive.S"
 .thumb
+ConditionPayLpRevive:
 @ name: low confidence, shared by Autonomous Action Unit; Battery Charger; Fulfillment of the Contract; Premature Burial; Re-Fusion
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0

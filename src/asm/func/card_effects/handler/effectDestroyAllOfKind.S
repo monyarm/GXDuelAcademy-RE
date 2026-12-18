@@ -1,5 +1,6 @@
 .file "effectDestroyAllOfKind.S"
 .thumb
+EffectDestroyAllOfKind:
 @ name: low confidence, shared by Final Destiny; Legendary Flame Lord; Spell Purification
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9

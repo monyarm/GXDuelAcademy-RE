@@ -1,5 +1,6 @@
 .file "conditionTheCheerfulCoffin.S"
 .thumb
+ConditionTheCheerfulCoffin:
     push	{r4, r5, r6, r7, lr}
     movs	r4, #0
     ldr	r3, =PlayerDuelData

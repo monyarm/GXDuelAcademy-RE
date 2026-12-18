@@ -1,5 +1,6 @@
 .file "selectTargetCut5118.S"
 .thumb
+SelectTargetCut5118:
 @ used only by cut card 5118 (De-Fusion); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     add	r1, r0, #0

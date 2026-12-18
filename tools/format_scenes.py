@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate tmp/generated/<dir>/<name>.S for each scene include of
-src/asm/main.S, plus scenes/<table>.S / <table>_table.S for each scene root
+src/linker.ld or a data source, plus scenes/<table>.S / <table>_table.S for each scene root
 table in src/data/scene_tables.jsonc, rebuilt from the composed PNGs + JSON
-sidecars in src/png/<dir> (tools/gxda/scenes.py).  main.S includes each file at the
+sidecars in src/png/<dir> (tools/gxda/scenes.py).  the layout places each file at the
 scene's (or animation table's) original offset.
 """
 

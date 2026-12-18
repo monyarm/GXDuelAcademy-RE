@@ -1,5 +1,6 @@
 .file "conditionPainfulChoice.S"
 .thumb
+ConditionPainfulChoice:
     movs	r3, #0
     ldr	r2, =PlayerDuelData
     ldrb	r0, [r0, #0]

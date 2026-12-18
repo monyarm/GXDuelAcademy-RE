@@ -1,5 +1,6 @@
 .file "_F_080DD830.S"
 .thumb
+F_080DD830:
     add	r1, r0, #0
     ldr	r0, =RAND_MULTIPLIER
     mul	r0, r1

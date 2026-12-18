@@ -1,5 +1,6 @@
 .file "conditionTimeWizard.S"
 .thumb
+ConditionTimeWizard:
     push	{r4, lr}
     add	r4, r0, #0
     ldrh	r0, [r4, #0]

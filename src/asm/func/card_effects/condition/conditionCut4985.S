@@ -1,5 +1,6 @@
 .file "conditionCut4985.S"
 .thumb
+ConditionCut4985:
 @ used only by cut card 4985 (Graverobber); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8

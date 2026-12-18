@@ -1,5 +1,6 @@
 .file "_F_080EF024.S"
 .thumb
+F_080EF024:
     push	{r4, r5, r6, lr}
     ldr	r2, =REG_IE
     ldrh	r1, [r2, #0]

@@ -1,5 +1,6 @@
 .file "_F_080CB50C.S"
 .thumb
+F_080CB50C:
     push	{r4, lr}
     movs	r3, #0
     ldr	r2, =BaseMemoryAddr

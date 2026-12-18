@@ -1,5 +1,6 @@
 .file "_F_0806F6AC.S"
 .thumb
+F_0806F6AC:
     push	{r4, r5, r6, r7, lr}
     ldr	r5, =MonsterRecord
     add	r6, r5, #0

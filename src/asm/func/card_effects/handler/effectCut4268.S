@@ -1,5 +1,6 @@
 .file "effectCut4268.S"
 .thumb
+EffectCut4268:
 @ used only by cut card 4268 (The Little Swordsman of Aile); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, lr}
     ldrb	r1, [r0, #0]

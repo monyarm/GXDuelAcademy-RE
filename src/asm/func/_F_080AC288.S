@@ -1,5 +1,6 @@
 .file "_F_080AC288.S"
 .thumb
+F_080AC288:
     push	{r4, r5, lr}
     sub	sp, #16
     ldr	r1, =str_deck_list

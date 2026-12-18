@@ -1,5 +1,6 @@
 .file "_F_0800DB44.S"
 .thumb
+F_0800DB44:
     lsl	r0, r0, #16
     ldr	r1, =card_number_to_id
     lsr	r0, r0, #15

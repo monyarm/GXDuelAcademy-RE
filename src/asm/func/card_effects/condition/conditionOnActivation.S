@@ -1,5 +1,6 @@
 .file "conditionOnActivation.S"
 .thumb
+ConditionOnActivation:
 @ name: low confidence, shared by #4826; #5263; #5441; Anti Raigeki; Armor Break; Call of the Grave
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl

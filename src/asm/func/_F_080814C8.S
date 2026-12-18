@@ -1,5 +1,6 @@
 .file "_F_080814C8.S"
 .thumb
+F_080814C8:
     push	{r4, r5, lr}
     movs	r5, #0
     b	.L_skip

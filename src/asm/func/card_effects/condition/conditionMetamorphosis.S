@@ -1,5 +1,6 @@
 .file "conditionMetamorphosis.S"
 .thumb
+ConditionMetamorphosis:
     push	{r4, r5, lr}
     sub	sp, #12
     add	r4, r0, #0

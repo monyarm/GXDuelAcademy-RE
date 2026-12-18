@@ -1,5 +1,6 @@
 .file "_F_080C47B8.S"
 .thumb
+F_080C47B8:
     push	{r4, lr}
     ldr	r2, =REG_WININ
     ldrh	r3, [r2, #0]

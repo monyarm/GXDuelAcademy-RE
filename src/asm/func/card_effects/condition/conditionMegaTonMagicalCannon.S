@@ -1,5 +1,6 @@
 .file "conditionMegaTonMagicalCannon.S"
 .thumb
+ConditionMegaTonMagicalCannon:
     push	{r4, r5, r6, r7, lr}
     movs	r4, #0
     movs	r3, #0

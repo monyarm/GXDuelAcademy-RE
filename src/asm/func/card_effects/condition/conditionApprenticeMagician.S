@@ -1,5 +1,6 @@
 .file "conditionApprenticeMagician.S"
 .thumb
+ConditionApprenticeMagician:
     push	{lr}
     add	r1, r0, #0
     ldr	r0, [r1, #0]

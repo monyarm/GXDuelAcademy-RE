@@ -1,5 +1,6 @@
 .file "conditionMassDriver.S"
 .thumb
+ConditionMassDriver:
     push	{r4, r5, r6, lr}
     add	r5, r0, #0
     ldrh	r1, [r5, #0]

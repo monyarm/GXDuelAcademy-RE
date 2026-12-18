@@ -1,5 +1,6 @@
 .file "costTributeNamed.S"
 .thumb
+CostTributeNamed:
 @ name: low confidence, shared by Dedication through Light and Darkness; Knight's Title; Ultra Evolution Pill
     push	{r4, r5, lr}
     sub	sp, #128

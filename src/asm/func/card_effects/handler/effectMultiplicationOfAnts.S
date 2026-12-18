@@ -1,5 +1,6 @@
 .file "effectMultiplicationOfAnts.S"
 .thumb
+EffectMultiplicationOfAnts:
     push	{r4, r5, lr}
     add	r2, r0, #0
     movs	r0, #8

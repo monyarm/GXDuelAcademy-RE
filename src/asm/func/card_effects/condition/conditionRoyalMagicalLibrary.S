@@ -1,5 +1,6 @@
 .file "conditionRoyalMagicalLibrary.S"
 .thumb
+ConditionRoyalMagicalLibrary:
     push	{r4, lr}
     add	r4, r0, #0
     bl	ConditionCanDraw

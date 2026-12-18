@@ -1,5 +1,6 @@
 .file "_F_08002468.S"
 .thumb
+F_08002468:
     push	{r4, r5, r6, lr}
     ldr	r0, =PLTT + 0xC0
     ldr	r1, =ui_duel_number_glyphs_pal_token

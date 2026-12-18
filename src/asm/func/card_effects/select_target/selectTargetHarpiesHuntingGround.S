@@ -1,5 +1,6 @@
 .file "selectTargetHarpiesHuntingGround.S"
 .thumb
+SelectTargetHarpiesHuntingGround:
     push	{lr}
     add	r2, r0, #0
     movs	r0, #30

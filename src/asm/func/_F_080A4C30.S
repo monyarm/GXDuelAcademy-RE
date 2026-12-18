@@ -1,5 +1,6 @@
 .file "_F_080A4C30.S"
 .thumb
+F_080A4C30:
 .L_loop:
     push	{r4, lr}
     ldr	r1, =REG_BG0CNT

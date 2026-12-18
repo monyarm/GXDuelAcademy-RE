@@ -1,5 +1,6 @@
 .file "effectPotOfGreed.S"
 .thumb
+EffectPotOfGreed:
     push	{r4, r5, r6, lr}
     sub	sp, #8
     add	r4, r0, #0

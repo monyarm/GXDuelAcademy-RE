@@ -1,5 +1,6 @@
 .file "_F_080D61A0.S"
 .thumb
+F_080D61A0:
     ldr	r3, =REG_IME
     movs	r0, #0
     strh	r0, [r3, #0]

@@ -1,5 +1,6 @@
 .file "costTributeSelf.S"
 .thumb
+CostTributeSelf:
 @ name: low confidence, shared by #5193; #5196; #5202; #5304; #5305; A-Team: Trap Disposal Unit
     push	{r4, r5, lr}
     ldrb	r1, [r0, #0]

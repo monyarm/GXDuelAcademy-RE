@@ -1,5 +1,6 @@
 .file "conditionTheShallowGrave.S"
 .thumb
+ConditionTheShallowGrave:
     push	{r4, lr}
     bl	ConditionCanActivate
     lsl	r0, r0, #16

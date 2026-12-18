@@ -1,5 +1,6 @@
 .file "effectLightOfJudgment.S"
 .thumb
+EffectLightOfJudgment:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #256
     add	r7, r0, #0

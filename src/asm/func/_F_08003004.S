@@ -1,5 +1,6 @@
 .file "_F_08003004.S"
 .thumb
+F_08003004:
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     ldr	r1, =card_stats

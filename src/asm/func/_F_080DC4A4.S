@@ -1,5 +1,6 @@
 .file "_F_080DC4A4.S"
 .thumb
+F_080DC4A4:
     ldr	r0, =REG_BG2X
     movs	r1, #0
     str	r1, [r0, #0]

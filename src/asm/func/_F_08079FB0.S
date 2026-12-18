@@ -1,5 +1,6 @@
 .file "_F_08079FB0.S"
 .thumb
+F_08079FB0:
     add	r3, r0, #0
     movs	r1, #0
     ldr	r0, =deck_pool_table

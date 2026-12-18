@@ -1,5 +1,6 @@
 .file "canTargetSpellTrap.S"
 .thumb
+CanTargetSpellTrap:
     push	{r4, lr}
     lsl	r1, r1, #16
     lsr	r2, r1, #16

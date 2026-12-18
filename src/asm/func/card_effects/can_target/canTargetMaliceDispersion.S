@@ -1,5 +1,6 @@
 .file "canTargetMaliceDispersion.S"
 .thumb
+CanTargetMaliceDispersion:
     push	{r4, r5, r6, lr}
     add	r2, r0, #0
     lsl	r1, r1, #16

@@ -1,5 +1,6 @@
 .file "conditionOpponentHandNotEmpty.S"
 .thumb
+ConditionOpponentHandNotEmpty:
     push	{r4, lr}
     add	r4, r0, #0
     ldr	r2, =PlayerDuelData

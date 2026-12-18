@@ -1,5 +1,6 @@
 .file "conditionExiledForce.S"
 .thumb
+ConditionExiledForce:
     push	{lr}
     ldrh	r0, [r0, #0]
     lsl	r2, r0, #23

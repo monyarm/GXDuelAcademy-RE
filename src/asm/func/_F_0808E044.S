@@ -1,5 +1,6 @@
 .file "_F_0808E044.S"
 .thumb
+F_0808E044:
     push	{r4, r5, r6, lr}
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]

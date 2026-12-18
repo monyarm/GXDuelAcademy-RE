@@ -1,5 +1,6 @@
 .file "effectCut6101.S"
 .thumb
+EffectCut6101:
 @ used only by cut card 6101 (Dark Mimic LV1); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, lr}
     add	r6, r0, #0

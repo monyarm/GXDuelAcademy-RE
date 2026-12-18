@@ -1,5 +1,6 @@
 .file "conditionCut6101.S"
 .thumb
+ConditionCut6101:
 @ used only by cut card 6101 (Dark Mimic LV1); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8

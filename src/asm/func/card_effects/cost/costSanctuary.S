@@ -1,5 +1,6 @@
 .file "costSanctuary.S"
 .thumb
+CostSanctuary:
 @ name: low confidence, shared by Archlord Zerato; Light of Judgment
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl

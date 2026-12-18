@@ -1,5 +1,6 @@
 .file "_F_080DC944.S"
 .thumb
+F_080DC944:
     push	{lr}
     bl	F_080DC880
     movs	r1, #7

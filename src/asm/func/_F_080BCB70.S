@@ -1,5 +1,6 @@
 .file "_F_080BCB70.S"
 .thumb
+F_080BCB70:
     movs	r0, #1
     add	sp, #52
     pop	{r3, r4, r5}

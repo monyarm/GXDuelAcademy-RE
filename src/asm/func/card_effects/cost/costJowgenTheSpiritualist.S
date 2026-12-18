@@ -1,5 +1,6 @@
 .file "costJowgenTheSpiritualist.S"
 .thumb
+CostJowgenTheSpiritualist:
     push	{r4, lr}
     add	r1, r0, #0
     ldr	r0, =EffectContext

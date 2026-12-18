@@ -1,5 +1,6 @@
 .file "selectTargetCut4691.S"
 .thumb
+SelectTargetCut4691:
 @ used only by cut card 4691 (Acid Trap Hole); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, lr}
     add	r5, r0, #0

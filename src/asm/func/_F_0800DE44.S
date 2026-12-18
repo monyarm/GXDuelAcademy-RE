@@ -1,5 +1,6 @@
 .file "_F_0800DE44.S"
 .thumb
+F_0800DE44:
     add	r3, r0, #0
     add	r0, r1, #0
     sub	r0, #11

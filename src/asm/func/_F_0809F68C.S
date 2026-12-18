@@ -1,5 +1,6 @@
 .file "_F_0809F68C.S"
 .thumb
+F_0809F68C:
     .hword 0xB5F0
     movs	r7, #0
     ldr	r2, =SysState

@@ -1,5 +1,6 @@
 .file "_F_080897FC.S"
 .thumb
+F_080897FC:
 #define BASE_PTR r2
 #define END_PTR r4
 #define ROW r5

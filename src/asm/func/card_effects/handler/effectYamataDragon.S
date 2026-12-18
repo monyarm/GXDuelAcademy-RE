@@ -1,5 +1,6 @@
 .file "effectYamataDragon.S"
 .thumb
+EffectYamataDragon:
     push	{r4, r5, r6, lr}
     ldr	r6, =PlayerDuelData
     ldrb	r0, [r0, #0]

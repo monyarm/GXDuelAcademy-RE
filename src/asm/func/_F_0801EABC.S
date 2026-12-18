@@ -1,5 +1,6 @@
 .file "_F_0801EABC.S"
 .thumb
+F_0801EABC:
     push	{r4, lr}
     ldr	r4, =PlayerDuelData
     ldr	r0, =EffectContext

@@ -1,5 +1,6 @@
 .file "_F_08094378.S"
 .thumb
+F_08094378:
     ldr	r0, =REG_VCOUNT
     ldrh	r0, [r0, #0]
     sub	r0, #23

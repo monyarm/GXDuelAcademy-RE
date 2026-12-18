@@ -1,5 +1,6 @@
 .file "costMakiu.S"
 .thumb
+CostMakiu:
 @ name: low confidence, shared by #5099; Makiu
     ldr	r2, =PlayerDuelData
     ldrb	r0, [r0, #0]

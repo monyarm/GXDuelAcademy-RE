@@ -1,5 +1,6 @@
 .file "effectCut4848.S"
 .thumb
+EffectCut4848:
 @ used only by cut card 4848 (The Inexperienced Spy); names from the Konami card id (YGOPRODeck)
     push	{lr}
     add	r1, r0, #0

@@ -1,5 +1,6 @@
 .file "selectTargetCut4839.S"
 .thumb
+SelectTargetCut4839:
 @ used only by cut card 4839 (Two-Pronged Attack); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     add	r4, r0, #0

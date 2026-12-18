@@ -1,5 +1,6 @@
 .file "_F_080F0DAC.S"
 .thumb
+F_080F0DAC:
     push	{lr}
     bl	F_080F0D5C
     pop	{r0}

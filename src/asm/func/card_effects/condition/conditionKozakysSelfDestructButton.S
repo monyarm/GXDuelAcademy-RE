@@ -1,5 +1,6 @@
 .file "conditionKozakysSelfDestructButton.S"
 .thumb
+ConditionKozakysSelfDestructButton:
     add	r2, r0, #0
     ldr	r0, [r2, #0]
     movs	r1, #252

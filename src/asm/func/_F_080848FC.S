@@ -1,5 +1,6 @@
 .file "_F_080848FC.S"
 .thumb
+F_080848FC:
     push	{r4, r5, r6, r7, lr}
     ldr	r1, .L_pool
     movs	r0, #164

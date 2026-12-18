@@ -1,5 +1,6 @@
 .file "canTargetYZTankDragon.S"
 .thumb
+CanTargetYZTankDragon:
     push	{r4, r5, r6, lr}
     add	r5, r0, #0
     lsl	r1, r1, #16

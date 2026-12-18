@@ -1,5 +1,6 @@
 .file "costTributeAttribute.S"
 .thumb
+CostTributeAttribute:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #256
     add	r5, r0, #0

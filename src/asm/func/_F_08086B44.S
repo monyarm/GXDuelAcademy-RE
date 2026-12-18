@@ -1,5 +1,6 @@
 .file "_F_08086B44.S"
 .thumb
+F_08086B44:
     push	{r4, r5, lr}
     ldr	r0, =CardListScreen
     ldr	r2, =0x00001818

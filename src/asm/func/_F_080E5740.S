@@ -1,5 +1,6 @@
 .file "_F_080E5740.S"
 .thumb
+F_080E5740:
     ldr	r2, =SysState
     ldr	r1, [r2, #0]
     ldr	r0, =RAND_MULTIPLIER

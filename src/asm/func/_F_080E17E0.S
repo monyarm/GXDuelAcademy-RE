@@ -1,5 +1,6 @@
 .file "_F_080E17E0.S"
 .thumb
+F_080E17E0:
     push	{r4, r5, lr}
     ldr	r1, =SysState
     mov	ip, r1

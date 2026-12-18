@@ -1,5 +1,6 @@
 .file "conditionSpellcasterOnField.S"
 .thumb
+ConditionSpellcasterOnField:
 @ name: low confidence, shared by Fire Darts; Magical Explosion
     ldr	r2, =PlayerDuelData
     ldrb	r0, [r0, #0]

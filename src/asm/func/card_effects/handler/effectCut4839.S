@@ -1,5 +1,6 @@
 .file "effectCut4839.S"
 .thumb
+EffectCut4839:
 @ used only by cut card 4839 (Two-Pronged Attack); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, lr}
     add	r5, r0, #0

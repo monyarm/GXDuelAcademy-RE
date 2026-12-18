@@ -1,5 +1,6 @@
 .file "_F_0802775C.S"
 .thumb
+F_0802775C:
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     lsl	r0, r2, #24

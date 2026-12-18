@@ -1,5 +1,6 @@
 .file "_F_08089794.S"
 .thumb
+F_08089794:
 #define BASE_PTR r4
 #define FLAG_VAL r5
     push {r4, r5, lr}

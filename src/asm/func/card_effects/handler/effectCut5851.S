@@ -1,5 +1,6 @@
 .file "effectCut5851.S"
 .thumb
+EffectCut5851:
 @ used only by cut card 5851 (Big Burn); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl

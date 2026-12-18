@@ -1,5 +1,6 @@
 .file "_F_0809DF18.S"
 .thumb
+F_0809DF18:
     push	{lr}
     ldrh	r2, [r0, #2]
     ldr	r1, =BaseMemoryAddr

@@ -1,5 +1,6 @@
 .file "effectLimiterRemoval.S"
 .thumb
+EffectLimiterRemoval:
 @ name: low confidence, shared by #5838; Limiter Removal
     push	{r4, r5, r6, r7, lr}
     add	r5, r0, #0

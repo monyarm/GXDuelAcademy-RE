@@ -1,5 +1,6 @@
 .file "_F_080E95A4.S"
 .thumb
+F_080E95A4:
     movs	r2, #0
     ldr	r0, =BaseMemoryAddr
     ldr	r3, =0x00005FD4

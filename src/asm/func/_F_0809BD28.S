@@ -1,5 +1,6 @@
 .file "_F_0809BD28.S"
 .thumb
+F_0809BD28:
     push	{r4, r5, r6, r7, lr}
     ldr	r2, =TextState
     movs	r0, #2

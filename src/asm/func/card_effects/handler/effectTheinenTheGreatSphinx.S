@@ -1,5 +1,6 @@
 .file "effectTheinenTheGreatSphinx.S"
 .thumb
+EffectTheinenTheGreatSphinx:
     push	{r4, r5, r6, r7, lr}
     ldr	r4, =0xFFFFFC00
     add	sp, r4

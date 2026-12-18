@@ -1,5 +1,6 @@
 .file "_F_080AC5B4.S"
 .thumb
+F_080AC5B4:
     push	{r4, lr}
     movs	r4, #0
 .L_loop:

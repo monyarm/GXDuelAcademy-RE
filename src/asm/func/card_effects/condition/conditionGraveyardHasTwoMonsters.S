@@ -1,5 +1,6 @@
 .file "conditionGraveyardHasTwoMonsters.S"
 .thumb
+ConditionGraveyardHasTwoMonsters:
 @ name: low confidence, shared by #6135; Dark Factory of Mass Production; Keldo
     push	{r4, r5, lr}
     ldrb	r1, [r0, #0]

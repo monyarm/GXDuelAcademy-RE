@@ -1,5 +1,6 @@
 .file "_F_080C6B94.S"
 .thumb
+F_080C6B94:
     push	{lr}
     bl	F_080C6A18
     ldr	r1, =SysState

@@ -1,5 +1,6 @@
 .file "effectCoinTossDestroy.S"
 .thumb
+EffectCoinTossDestroy:
     push	{r4, lr}
     add	r4, r0, #0
     movs	r0, #8

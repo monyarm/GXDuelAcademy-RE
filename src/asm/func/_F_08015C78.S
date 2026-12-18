@@ -1,5 +1,6 @@
 .file "_F_08015C78.S"
 .thumb
+F_08015C78:
     push	{r4, lr}
     ldr	r4, =card_number_to_id
     ldr	r3, =PlayerDuelData

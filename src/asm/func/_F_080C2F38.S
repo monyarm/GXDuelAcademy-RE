@@ -1,5 +1,6 @@
 .file "_F_080C2F38.S"
 .thumb
+F_080C2F38:
     lsl	r0, r0, #16
     movs	r3, #42
     cmp	r0, #0

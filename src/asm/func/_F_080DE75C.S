@@ -1,5 +1,6 @@
 .file "_F_080DE75C.S"
 .thumb
+F_080DE75C:
     add	r2, r0, #0
     movs	r3, #0
     ldrb	r0, [r2, #0]

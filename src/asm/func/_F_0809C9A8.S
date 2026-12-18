@@ -1,5 +1,6 @@
 .file "_F_0809C9A8.S"
 .thumb
+F_0809C9A8:
     push	{r4, lr}
     add	r4, r0, #0
     ldr	r0, =VRAM + 0xC020

@@ -1,5 +1,6 @@
 .file "_F_080D941C.S"
 .thumb
+F_080D941C:
     push	{r4, r5, r6, lr}
     ldr	r0, =REG_VCOUNT
     ldrh	r0, [r0, #0]

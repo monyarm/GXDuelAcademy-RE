@@ -1,5 +1,6 @@
 .file "conditionSelfDestructButton.S"
 .thumb
+ConditionSelfDestructButton:
     push	{r4, lr}
     ldr	r4, =PlayerDuelData
     ldrb	r0, [r0, #0]

@@ -1,5 +1,6 @@
 .file "effectDestroyAtEndPhase.S"
 .thumb
+EffectDestroyAtEndPhase:
 @ name: low confidence, shared by Swordsman from a Foreign Land; Zone Eater
     push	{r4, r5, lr}
     add	r5, r0, #0

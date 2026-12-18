@@ -1,5 +1,6 @@
 .file "_F_080C93F0.S"
 .thumb
+F_080C93F0:
     ldr	r1, =SysState
     ldr	r0, =0x00000226
     add	r1, r1, r0

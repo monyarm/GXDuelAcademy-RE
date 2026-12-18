@@ -1,5 +1,6 @@
 .file "effectChangeAttribute.S"
 .thumb
+EffectChangeAttribute:
     push	{r4, r5, lr}
     add	r5, r0, #0
     movs	r0, #1

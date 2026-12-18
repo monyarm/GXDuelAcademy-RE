@@ -1,5 +1,6 @@
 .file "_F_080E26A4.S"
 .thumb
+F_080E26A4:
     push	{r4, r5, r6, lr}
     add	r5, r0, #0
     ldr	r1, =REG_BLDCNT

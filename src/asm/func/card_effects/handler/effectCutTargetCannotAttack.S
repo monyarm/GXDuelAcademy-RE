@@ -1,5 +1,6 @@
 .file "effectCutTargetCannotAttack.S"
 .thumb
+EffectCutTargetCannotAttack:
 @ used only by cut cards 4736 (Dark-Eyes Illusionist), 4746 (Invitation to a Dark Sleep); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, lr}
     add	r4, r0, #0

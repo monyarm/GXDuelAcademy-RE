@@ -1,5 +1,6 @@
 .file "effectCut5001.S"
 .thumb
+EffectCut5001:
 @ used only by cut card 5001 (Windstorm of Etaqua); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0

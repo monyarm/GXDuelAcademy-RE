@@ -1,5 +1,6 @@
 .file "costRedEyesBChick.S"
 .thumb
+CostRedEyesBChick:
     push	{lr}
     add	r1, r0, #0
     ldrb	r2, [r1, #0]

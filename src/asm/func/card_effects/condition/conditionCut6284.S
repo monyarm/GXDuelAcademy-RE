@@ -1,5 +1,6 @@
 .file "conditionCut6284.S"
 .thumb
+ConditionCut6284:
 @ used only by cut card 6284 (Deck Devastation Virus); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0

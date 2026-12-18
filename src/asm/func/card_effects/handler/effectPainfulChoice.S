@@ -1,5 +1,6 @@
 .file "effectPainfulChoice.S"
 .thumb
+EffectPainfulChoice:
     push	{r4, r5, r6, r7, lr}
     add	r5, r0, #0
     add	r2, r1, #0

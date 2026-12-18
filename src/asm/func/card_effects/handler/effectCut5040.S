@@ -1,5 +1,6 @@
 .file "effectCut5040.S"
 .thumb
+EffectCut5040:
 @ used only by cut card 5040 (Electromagnetic Bagworm); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0

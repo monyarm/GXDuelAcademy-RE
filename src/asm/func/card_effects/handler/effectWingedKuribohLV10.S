@@ -1,5 +1,6 @@
 .file "effectWingedKuribohLV10.S"
 .thumb
+EffectWingedKuribohLV10:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
     mov	r6, r8

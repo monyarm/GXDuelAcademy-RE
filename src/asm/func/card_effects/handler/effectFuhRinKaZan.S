@@ -1,5 +1,6 @@
 .file "effectFuhRinKaZan.S"
 .thumb
+EffectFuhRinKaZan:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
 .L_loop_24:

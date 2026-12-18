@@ -1,5 +1,6 @@
 .file "canTargetFaceUpForFaceDown.S"
 .thumb
+CanTargetFaceUpForFaceDown:
 @ name: low confidence, shared by #4902; Book of Moon; Tsukuyomi
     push	{r4, r5, lr}
     lsl	r1, r1, #16

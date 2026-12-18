@@ -1,5 +1,6 @@
 .file "_F_080ACA14.S"
 .thumb
+F_080ACA14:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
     ldr	r6, =CardListScreen

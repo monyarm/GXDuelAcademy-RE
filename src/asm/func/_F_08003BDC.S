@@ -1,5 +1,6 @@
 .file "_F_08003BDC.S"
 .thumb
+F_08003BDC:
     push	{r4, r5, lr}
     movs	r5, #0
     ldr	r0, =UnkRam_0200A240

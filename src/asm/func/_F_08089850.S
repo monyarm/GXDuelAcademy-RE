@@ -1,5 +1,6 @@
 .file "_F_08089850.S"
 .thumb
+F_08089850:
 #define PTR r2
 #define OUTER_PTR r4
 #define ROW r5

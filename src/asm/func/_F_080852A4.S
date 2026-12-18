@@ -1,5 +1,6 @@
 .file "_F_080852A4.S"
 .thumb
+F_080852A4:
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     ldr	r1, =CardListParams

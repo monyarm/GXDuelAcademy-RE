@@ -1,5 +1,6 @@
 .file "conditionDarkPiercingLight.S"
 .thumb
+ConditionDarkPiercingLight:
     push	{r4, r5, r6, lr}
     movs	r3, #0
     ldr	r4, =PlayerDuelData

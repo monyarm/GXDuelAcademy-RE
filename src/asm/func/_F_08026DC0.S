@@ -1,5 +1,6 @@
 .file "_F_08026DC0.S"
 .thumb
+F_08026DC0:
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     movs	r2, #160

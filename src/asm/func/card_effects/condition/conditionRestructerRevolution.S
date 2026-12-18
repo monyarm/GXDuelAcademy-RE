@@ -1,5 +1,6 @@
 .file "conditionRestructerRevolution.S"
 .thumb
+ConditionRestructerRevolution:
     ldr	r2, =PlayerDuelData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31

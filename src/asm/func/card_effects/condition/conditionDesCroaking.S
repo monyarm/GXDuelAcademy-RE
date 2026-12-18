@@ -1,5 +1,6 @@
 .file "conditionDesCroaking.S"
 .thumb
+ConditionDesCroaking:
     push	{r4, r5, r6, r7, lr}
     movs	r3, #0
     movs	r4, #0

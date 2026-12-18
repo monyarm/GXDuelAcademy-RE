@@ -1,5 +1,6 @@
 .file "conditionATeamTrapDisposalUnit.S"
 .thumb
+ConditionATeamTrapDisposalUnit:
     push	{r4, r5, lr}
     add	r5, r0, #0
     add	r2, r1, #0

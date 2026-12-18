@@ -1,5 +1,6 @@
 .file "_F_08000C7C.S"
 .thumb
+F_08000C7C:
     push	{r4, r5, r6, lr}
     ldr	r1, =SysState
     movs	r2, #236

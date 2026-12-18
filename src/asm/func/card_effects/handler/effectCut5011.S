@@ -1,5 +1,6 @@
 .file "effectCut5011.S"
 .thumb
+EffectCut5011:
 @ used only by cut card 5011 (Seal of the Ancients); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8

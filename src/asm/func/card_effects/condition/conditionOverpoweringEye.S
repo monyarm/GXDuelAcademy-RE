@@ -1,5 +1,6 @@
 .file "conditionOverpoweringEye.S"
 .thumb
+ConditionOverpoweringEye:
     ldr	r0, =PlayerDuelData
     ldr	r1, =0x0000562E
     add	r0, r0, r1

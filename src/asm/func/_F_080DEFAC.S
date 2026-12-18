@@ -1,5 +1,6 @@
 .file "_F_080DEFAC.S"
 .thumb
+F_080DEFAC:
     push	{r4, r5, lr}
     add	r5, r2, #0
     add	r4, r3, #0

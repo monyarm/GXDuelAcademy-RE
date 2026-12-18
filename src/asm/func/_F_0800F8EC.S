@@ -1,5 +1,6 @@
 .file "_F_0800F8EC.S"
 .thumb
+F_0800F8EC:
     ldr	r3, =PlayerDuelData
     movs	r1, #127
     and	r1, r0

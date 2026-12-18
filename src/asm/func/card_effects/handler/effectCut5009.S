@@ -1,5 +1,6 @@
 .file "effectCut5009.S"
 .thumb
+EffectCut5009:
 @ used only by cut card 5009 (Riryoku); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8

@@ -1,5 +1,6 @@
 .file "canTargetBattleDestroyer.S"
 .thumb
+CanTargetBattleDestroyer:
 @ name: low confidence, shared by Kaiser Glider; Newdoria
     push	{r4, lr}
     lsl	r1, r1, #16

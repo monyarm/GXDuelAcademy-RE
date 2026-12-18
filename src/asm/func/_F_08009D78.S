@@ -1,5 +1,6 @@
 .file "_F_08009D78.S"
 .thumb
+F_08009D78:
     add	r3, r0, #0
     add	r2, r1, #0
     cmp	r3, #8

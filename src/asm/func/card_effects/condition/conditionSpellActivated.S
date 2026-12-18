@@ -1,5 +1,6 @@
 .file "conditionSpellActivated.S"
 .thumb
+ConditionSpellActivated:
 @ name: low confidence, shared by Dark Paladin; Magic Jammer
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9

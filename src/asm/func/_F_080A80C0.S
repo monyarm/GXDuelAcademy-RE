@@ -1,5 +1,6 @@
 .file "_F_080A80C0.S"
 .thumb
+F_080A80C0:
     ldr	r0, =SysState
     movs	r1, #234
     lsl	r1, r1, #1

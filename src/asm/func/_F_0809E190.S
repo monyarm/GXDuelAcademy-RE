@@ -1,5 +1,6 @@
 .file "_F_0809E190.S"
 .thumb
+F_0809E190:
     push	{lr}
     ldr	r1, =sound_sfx_index
     lsl	r0, r0, #1

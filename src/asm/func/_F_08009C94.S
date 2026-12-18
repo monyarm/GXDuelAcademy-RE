@@ -1,5 +1,6 @@
 .file "_F_08009C94.S"
 .thumb
+F_08009C94:
     push	{lr}
     bl	F_08095FF8
     ldr	r0, =PromptState

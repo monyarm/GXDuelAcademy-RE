@@ -1,5 +1,6 @@
 .file "conditionCut4078.S"
 .thumb
+ConditionCut4078:
 @ used only by cut card 4078 (Cocoon of Evolution); names from the Konami card id (YGOPRODeck)
     ldr	r2, =PlayerDuelData
     ldrb	r0, [r0, #0]

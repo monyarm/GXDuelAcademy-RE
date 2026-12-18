@@ -1,5 +1,6 @@
 .file "effectEquipToDeckTopPaid.S"
 .thumb
+EffectEquipToDeckTopPaid:
 @ name: low confidence, shared by Horn of Light; Malevolent Nuzzler; Rod of the Mind's Eye
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8

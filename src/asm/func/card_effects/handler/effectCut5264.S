@@ -1,5 +1,6 @@
 .file "effectCut5264.S"
 .thumb
+EffectCut5264:
 @ used only by cut card 5264 (Skull Lair); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, lr}
     add	r1, r0, #0

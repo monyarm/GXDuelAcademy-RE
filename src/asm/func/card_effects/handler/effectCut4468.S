@@ -1,5 +1,6 @@
 .file "effectCut4468.S"
 .thumb
+EffectCut4468:
 @ used only by cut card 4468 (The Immortal of Thunder); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     add	r4, r0, #0

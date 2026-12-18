@@ -1,5 +1,6 @@
 .file "_F_080846FC.S"
 .thumb
+F_080846FC:
     push	{r4, r5, lr}
     ldr	r4, =UnkRam_0202B4D0
     ldrh	r3, [r4, #2]

@@ -1,5 +1,6 @@
 .file "effectHarpieLady3.S"
 .thumb
+EffectHarpieLady3:
     push	{r4, r5, lr}
     add	r4, r0, #0
     ldrh	r1, [r4, #0]
