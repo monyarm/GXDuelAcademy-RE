@@ -9,7 +9,7 @@ s32 DrawDialogueNumber(s32, u16, s32);
 s32 F_080E6D88(s32);
 void F_08051650(u8 *p, u8 v);
 
-s32 F_0804E664(u8 *a0);
+s32 EffectRockBombardment(u8 *a0);
 
 s32 F_08051088(s32 arg0);
 

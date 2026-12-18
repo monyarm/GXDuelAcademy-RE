@@ -222,7 +222,7 @@
 .L_skip_17:
     mov	r0, sp
     movs	r1, #0
-    bl	EffectTargetingDispatch
+    bl	ConditionFusion
     cmp	r0, #0
     beq	.L_skip_10
     movs	r2, #128

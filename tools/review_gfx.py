@@ -148,7 +148,7 @@ def function_palettes() -> dict:
     """function name -> ROM offsets it copies into palette RAM: the first
     ROM literal within a few lines after a palette-RAM destination."""
     out = {}
-    for p in glob.glob(os.path.join(paths.ASM_DIR, 'func', '*.S')):
+    for p in glob.glob(os.path.join(paths.FUNC_DIR, '**', '*.S'), recursive=True):
         text = open(p).read()
         pals = []
         for m in PAL_DEST.finditer(text):
@@ -164,7 +164,7 @@ def function_palettes() -> dict:
 
 def targets():
     refs = {}
-    for p in glob.glob(os.path.join(paths.ASM_DIR, 'func', '*.S')):
+    for p in glob.glob(os.path.join(paths.FUNC_DIR, '**', '*.S'), recursive=True):
         for m in re.finditer(r'(?:=|\.word\s+)0x(0[89][0-9A-F]{6})\b', open(p).read()):
             refs.setdefault(int(m.group(1), 16) - paths.ROM_BASE, set()).add(os.path.basename(p)[:-2])
     for o in range(0, 0x17FD8D0, 4):

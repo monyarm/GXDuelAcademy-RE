@@ -48,16 +48,21 @@ Other cards are named by their card_ordinal slug ("ord_<n>" for cut cards).
                    named partner/material, 6 supports; not confirmed).
   effect           0x17D9BEC (card_effect_table): 28-byte records {u32 card,
                    handler, flags, hooks[4]}, sorted by card, binary
-                   searched by _F_0806162C (901 records).  handler (+4) is
-                   called by _F_08023D6C, _F_0803D4E4, _F_0803F7BC,
-                   _F_0806629C; flags (+8, omitted when 0xFFFFFFFF) is read
-                   by _F_0800F6E0, _F_0800F898, _F_080303D8, _F_08077FA8;
-                   hooks +12 (_F_080616B8, _F_080303D8), +16, +20
-                   (_F_08066088, _F_080595CC), +24 (_F_08066194) are
-                   optional (null), meaning not confirmed.  {"handler":
-                   name, "flags": n, "hooks": [up to 4 names or null,
-                   trailing nulls dropped]}, or just the handler name when
-                   that is all; a name
+                   searched by _F_0806162C (901 records).  handler (+4)
+                   resolves the effect (_F_08023D6C, _F_0803D4E4,
+                   _F_0803F7BC, _F_0806629C); flags (+8, omitted when
+                   0xFFFFFFFF; _F_0800F6E0, _F_0800F898, _F_080303D8,
+                   _F_08077FA8); then optional callbacks, keys omitted when
+                   null: can_target (+12, whether a valid target / field
+                   state exists: Raigeki "opponent has a monster", equips
+                   "a monster to equip"; _F_080616B8, _F_080303D8),
+                   condition (+16, when it may activate: Mirror Force
+                   "attack declared", Pot of Greed "can draw"), cost (+20:
+                   discard 1, pay LP; _F_08066088, _F_080595CC),
+                   select_target (+24: equip target, Graveyard card;
+                   _F_08066194).  {"handler": name, "flags": n,
+                   <hook>: name}, or just the handler name when that is
+                   all; a name
                    is a function label, "label+0xN" inside one, or
                    F_<ADDR> (Thumb bit implied).  Names come from the last
                    build's tmp/rebuilt.elf; without one (a fresh clone)
@@ -96,6 +101,8 @@ EFFECT = struct.Struct('<7I')
 PASSWORDS, PASSWORDS_END = 0x17F3594, 0x17F37EC
 FIELD_BONUS, FIELD_FIRST, FIELD_CARDS, RACE_SLOTS = 0x17D621C, 0x10F0, 6, 24
 NO_FLAGS = 0xFFFFFFFF
+# the four optional callbacks after handler and flags, by role (see the docstring)
+HOOKS = ('can_target', 'condition', 'cost', 'select_target')
 ELF = os.path.join(paths.ROOT, 'tmp', 'rebuilt.elf')
 REL = struct.Struct('<7I')
 UPKEEP_KINDS = ['lp', 'tribute', 'counters']
@@ -211,11 +218,7 @@ def extract(cards: list) -> list:
         e = {'handler': code(handler)}
         if flags != NO_FLAGS:
             e['flags'] = flags
-        hooks = [code(h) for h in hooks]
-        while hooks and hooks[-1] is None:
-            hooks.pop()
-        if hooks:
-            e['hooks'] = hooks
+        e.update({k: code(h) for k, h in zip(HOOKS, hooks) if h})
         entry(c)['effect'] = e['handler'] if len(e) == 1 else e
     for flags, c, dp in struct.iter_unpack('<HHI', rom.read(PASSWORDS, PASSWORDS_END - PASSWORDS)):
         assert flags in (0, 1) and not (flags and dp), c
@@ -304,9 +307,8 @@ def emit(cards: list, cut: list) -> dict:
             ban.hwords([o] + c['banlist'])
         if 'effect' in c:
             e = c['effect'] if isinstance(c['effect'], dict) else {'handler': c['effect']}
-            hooks = e.get('hooks', [])
-            assert len(hooks) <= 4, o
-            hooks = hooks + [None] * (4 - len(hooks))
+            assert set(e) <= {'handler', 'flags', *HOOKS}, o
+            hooks = [e.get(k) for k in HOOKS]
             eff.raw(f'    .word {o}, {_code_word(e["handler"], labels)}, '
                     f'0x{e.get("flags", NO_FLAGS):08X}, ' + ', '.join(_code_word(h, labels) for h in hooks) + '\n')
         if 'password_cost' in c or c.get('password_blocked'):

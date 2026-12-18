@@ -128,7 +128,7 @@
 .L_skip_6:
     add	r0, r7, #0
     ldr	r1, [sp, #0]
-    bl	F_08031824
+    bl	ConditionCanDraw
     cmp	r0, #0
     beq	.L_skip_7
     ldrb	r7, [r7, #0]

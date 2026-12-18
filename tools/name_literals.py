@@ -336,7 +336,7 @@ def cards(dry_run: bool) -> int:
     ords = {c['ordinal'] for c in json.load(open(paths.CARD_JSON))} | {c['ordinal'] for c in json.load(open(CUT_JSON))}
     calls = jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'call_enums.jsonc'))
     n = 0
-    for path in glob.glob(os.path.join(paths.ASM_DIR, 'func', '*.S')):
+    for path in glob.glob(os.path.join(paths.FUNC_DIR, '**', '*.S'), recursive=True):
         lines = open(path).read().split('\n')
         changed = False
         for i, l in enumerate(lines):
@@ -351,7 +351,7 @@ def cards(dry_run: bool) -> int:
 
 
 def files() -> list:
-    return (sorted(glob.glob(os.path.join(paths.ASM_DIR, 'func', '*.S'))) + [os.path.join(paths.ASM_DIR, 'main.S')]
+    return (sorted(glob.glob(os.path.join(paths.FUNC_DIR, '**', '*.S'), recursive=True)) + [os.path.join(paths.ASM_DIR, 'main.S')]
             + sorted(glob.glob(os.path.join(paths.ASM_DIR, 'data', '**', '*.S'), recursive=True))
             + [os.path.join(paths.ASM_DIR, 'boot', 'header.S')])
 

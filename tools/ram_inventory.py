@@ -267,7 +267,7 @@ def main() -> int:
     args = ap.parse_args()
     cv = consts()
     acc, lits, bitf = [], [], []
-    for p in sorted(glob.glob(os.path.join(FUNC_DIR, '*.S'))):
+    for p in sorted(glob.glob(os.path.join(FUNC_DIR, '**', '*.S'), recursive=True)):
         scan(p, cv, acc, lits, bitf)
     bits = collections.defaultdict(lambda: collections.defaultdict(lambda: [set(), set()]))
     for a, w, start, width, sign, rw, f in bitf:

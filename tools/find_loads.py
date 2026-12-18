@@ -38,9 +38,9 @@ def scan(sy: dict) -> list:
             return int(tok, 0)
         return sy.get(tok)
     out = []
-    for name in sorted(os.listdir(os.path.join(paths.ASM_DIR, 'func'))):
+    for name, rel in sorted(paths.func_sources().items()):
         regs = {}
-        for line in open(os.path.join(paths.ASM_DIR, 'func', name), errors='ignore'):
+        for line in open(os.path.join(paths.FUNC_DIR, rel + '.S'), errors='ignore'):
             ln = line.split('@')[0].strip()
             if ln.endswith(':'):
                 regs = {}
@@ -56,7 +56,7 @@ def scan(sy: dict) -> list:
                 regs[m[1]] = v + int(m[3]) if v is not None else None
             elif m := re.match(r'bl\s+(\S+)', ln):
                 if m[1] in CALLS:
-                    out.append((name[:-2], m[1], [regs.get(f'r{i}') for i in range(4)]))
+                    out.append((name, m[1], [regs.get(f'r{i}') for i in range(4)]))
                 regs = {}
             elif m := re.match(r'\w+\s+(r\d),', ln):
                 if not ln.startswith(('cmp', 'str', 'tst')):

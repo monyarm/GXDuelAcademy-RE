@@ -159,14 +159,12 @@ NUMBER = re.compile(r'^(?:0x[0-9A-Fa-f]+|\d+)$')
 ADDRESS = re.compile(r'^0x0?(?:20[0-3][0-9A-Fa-f]{4}|300[0-7][0-9A-Fa-f]{3}|[89][0-9A-Fa-f]{6})$')   # EWRAM, IWRAM, ROM
 
 
-def literal_stats(func_dir=os.path.join(paths.ASM_DIR, 'func')):
+def literal_stats(func_dir=paths.FUNC_DIR):
     """Pool literals (`ldr rX, =...`) and `.word` entries in function
     sources: how many are symbolic (label/constant) vs raw numbers."""
     total = named = addr_total = addr_named = 0
-    for name in os.listdir(func_dir):
-        if not name.endswith('.S'):
-            continue
-        with open(os.path.join(func_dir, name)) as fh:
+    for name in glob.glob(os.path.join(func_dir, '**', '*.S'), recursive=True):
+        with open(name) as fh:
             for m in LITERAL.finditer(fh.read()):
                 for item in m.group(1).split(','):
                     item = item.strip()
@@ -212,7 +210,7 @@ def raw_data_stats(main_asm=ROOT_MAIN) -> dict:
     return {'bytes': sum(per.values()), 'largest': sorted(per.items(), key=lambda kv: -kv[1])[:10]}
 
 
-FUNC_INCLUDE = re.compile(r'^\s*\.include\s+"(func/\w+\.S|c/[\w/]+\.s)"', re.M)
+FUNC_INCLUDE = re.compile(r'^\s*\.include\s+"(func/[\w/]+\.S|c/[\w/]+\.s)"', re.M)
 ELF = os.path.join(paths.ROOT, 'tmp', 'rebuilt.elf')
 
 

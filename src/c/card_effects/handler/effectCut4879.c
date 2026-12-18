@@ -1,0 +1,53 @@
+#include "global.h"
+
+// used only by cut card 4879 (The Stern Mystic); names from the Konami card id (YGOPRODeck)
+
+s32 EffectCut4879(u8 *a0, s32 a1, s32 a2, s32 a3) {
+    s32 v0;
+    s32 v1;
+    s32 v2;
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    if ((8 & a0[2]) == 0) {
+        v1 = 0;
+        do {
+            if (v1 != 0) {
+                v3 = (u32)(*a0 << 31) >> 31;
+            } else {
+                v3 = 1 - ((u32)(*a0 << 31) >> 31);
+            }
+            v2 = 0;
+            do {
+                if (F_0800E874(v3, v2) != 0) {
+                    if (F_0800E888(v3, v2) == 0) {
+                        if ((1 & *a0) != 0) {
+                            v4 = 32769;
+                        } else {
+                            v4 = 1;
+                        }
+                        DrawDialogueNumber(v4, (u16)v3, (u32)(v2 << 24) >> 16);
+                        if (v3 != 0) {
+                            v5 = 32826;
+                        } else {
+                            v5 = 58;
+                        }
+                        DrawDialogueNumber(v5, (u16)v2, 0);
+                        v0 = *a0;
+                        F_0801AA64((u32)(v0 << 31) >> 31, F_0800E6A0(v3, 0, v2));
+                        if (v3 != 0) {
+                            v6 = 32826;
+                        } else {
+                            v6 = 58;
+                        }
+                        DrawDialogueNumber(v6, (u16)v2, 0);
+                    }
+                }
+                v2 = v2 + 1;
+            } while (v2 <= 10);
+            v1 = v1 + 1;
+        } while (v1 <= 1);
+    }
+    return 0;
+}

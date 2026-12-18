@@ -853,7 +853,7 @@
 .L_skip_42:
     movs	r0, #0
     movs	r1, #0
-    bl	F_08030304
+    bl	ConditionSendToGraveyard
     lsl	r0, r0, #16
     lsr	r6, r0, #16
 .L_skip_36:

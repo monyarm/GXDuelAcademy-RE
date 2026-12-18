@@ -26,6 +26,7 @@ not a target for this generator.)
 """
 
 import argparse
+import glob
 import os
 import re
 import sys
@@ -38,7 +39,6 @@ FUNC_DIR = os.path.join(paths.ASM_DIR, 'func')
 MAIN_S = os.path.join(paths.ASM_DIR, 'main.S')
 
 # All function-source files we scan for call targets.
-FUNC_GLOB = re.compile(r'.*\.S$')
 # 'bl <name>' or 'bl 0x......' in a func file.
 BL_RE = re.compile(r'\bbl\s+([A-Za-z_][A-Za-z0-9_]*|0x[0-9A-Fa-f]+)')
 # A global label definition in main.S: 'Name:' at column zero.
@@ -51,8 +51,9 @@ ROM_OFF_RE = re.compile(r'(0x[0-9A-Fa-f]+)')
 
 
 def is_raw(addr_name):
-    """True if there is no decoded _F_<addr>.S file for this target."""
-    return not os.path.exists(os.path.join(FUNC_DIR, f'_{addr_name}.S'))
+    """True if neither an _F_<addr>.S function source nor an F_<addr>.c exists."""
+    return f'_{addr_name}' not in paths.func_sources() and not glob.glob(
+        os.path.join(paths.C_DIR, '**', f'{addr_name}.c'), recursive=True)
 
 
 def parse_main_labels():
@@ -84,10 +85,9 @@ def collect_targets():
     Returns {target_name: {'addr': int|None, 'callers': set}}.
     """
     targets = {}
-    for fn in sorted(os.listdir(FUNC_DIR)):
-        if not FUNC_GLOB.match(fn):
-            continue
-        path = os.path.join(FUNC_DIR, fn)
+    for stem, rel in sorted(paths.func_sources().items()):
+        fn = stem + '.S'
+        path = os.path.join(FUNC_DIR, rel + '.S')
         with open(path, encoding='utf-8') as fh:
             for line in fh:
                 for m in BL_RE.finditer(line):

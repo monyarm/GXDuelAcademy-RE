@@ -12,7 +12,7 @@
     beq	.L_skip
     add	r0, r2, #0
     add	r1, r3, #0
-    bl	F_08051F10
+    bl	SelectTargetEquip
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return

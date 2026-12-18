@@ -64,7 +64,7 @@
 .L_skip:
     add	r0, r6, #0
     add	r1, r5, #0
-    bl	F_080296D0
+    bl	CanTargetEquip
 .L_skip_3:
     lsl	r0, r0, #16
     lsr	r0, r0, #16

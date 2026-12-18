@@ -31,3 +31,21 @@ def off(bus_addr: int) -> int:
 
 def generated(name: str) -> str:
     return os.path.join(GENERATED_DIR, name)
+
+
+FUNC_DIR = os.path.join(ASM_DIR, 'func')
+C_DIR = os.path.join(SRC_DIR, 'c')
+
+
+def func_sources() -> dict:
+    """{stem: path relative to src/asm/func without .S} for every function source,
+    subfolders included (stems are unique: the preprocessor namespaces .L labels by
+    file stem)."""
+    out = {}
+    for root, _, files in os.walk(FUNC_DIR):
+        for f in files:
+            if f.endswith('.S'):
+                rel = os.path.relpath(os.path.join(root, f[:-2]), FUNC_DIR)
+                assert f[:-2] not in out, f'duplicate function stem {f[:-2]}'
+                out[f[:-2]] = rel
+    return out

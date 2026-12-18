@@ -1,0 +1,65 @@
+.file "effectBlockAttack.S"
+.thumb
+    push	{r4, r5, r6, lr}
+    add	r5, r0, #0
+    movs	r0, #8
+    ldrb	r1, [r5, #2]
+    and	r0, r1
+    cmp	r0, #0
+    bne	.L_skip
+    movs	r6, #15
+    ldrb	r0, [r5, #8]
+    and	r6, r0
+    cmp	r6, #1
+    bne	.L_skip
+    ldrb	r4, [r5, #9]
+    add	r0, r4, #0
+    bl	F_0806149C
+    cmp	r0, #0
+    bne	.L_skip
+    add	r0, r5, #0
+    add	r1, r4, #0
+    bl	CanTargetBlockAttack
+    cmp	r0, #0
+    beq	.L_skip
+    ldr	r3, =PlayerDuelData
+    movs	r0, #127
+    and	r0, r4
+    lsl	r1, r0, #2
+    add	r1, r1, r0
+    lsl	r1, r1, #4
+    movs	r0, #128
+    and	r0, r4
+    lsl	r0, r0, #16
+    lsr	r0, r0, #23
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    mul	r0, r2
+    add	r1, r1, r0
+    add	r1, r1, r3
+    add	r1, #51
+    ldrb	r1, [r1, #0]
+    lsl	r0, r1, #26
+    cmp	r0, #0
+    blt	.L_skip
+    ldrb	r1, [r5, #0]
+    and	r6, r1
+    movs	r0, #3
+    cmp	r6, #0
+    beq	.L_skip_2
+    ldr	r0, =0x00008003
+.L_skip_2:
+    add	r1, r4, #0
+    bl	F_08022084
+    ldrb	r5, [r5, #0]
+    lsl	r0, r5, #31
+    lsr	r0, r0, #31
+    add	r1, r4, #0
+    movs	r2, #0
+    movs	r3, #0
+    bl	F_0801A36C
+.L_skip:
+    movs	r0, #0
+    pop	{r4, r5, r6}
+    pop	{r1}
+    bx	r1
+    .ltorg

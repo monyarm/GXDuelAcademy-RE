@@ -1,0 +1,23 @@
+.file "conditionInfernoFireBlast.S"
+.thumb
+    ldr	r2, =PlayerDuelData
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #31
+    lsr	r0, r0, #31
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    mul	r0, r1
+    add	r0, r0, r2
+    sub	r1, #24
+    add	r0, r0, r1
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #27
+    cmp	r0, #0
+    blt	.L_skip_6
+    movs	r0, #1
+    b	.L_return_4
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_skip_6:
+    movs	r0, #0
+.L_return_4:
+    bx	lr

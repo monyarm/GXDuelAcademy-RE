@@ -7,7 +7,7 @@
     push	{r5, r6, r7}
     sub	sp, #8
     add	r6, r0, #0
-    bl	F_080317F8
+    bl	ConditionOnSummon
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip

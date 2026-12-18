@@ -18,7 +18,7 @@
     orr	r1, r3
     lsr	r1, r1, #16
     mov	r0, sp
-    bl	F_080296D0
+    bl	CanTargetEquip
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	sp, #24
