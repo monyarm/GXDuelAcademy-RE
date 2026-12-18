@@ -16,7 +16,7 @@ Incbin'd : 0 bytes (0.000% of ROM) across 0 contiguous region(s)
 Raw data : 1154 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: table_17D7466 154, unknown_17EDE10 64, table_17EF8DC 60, table_17EDD8A 42, D_097D94A0 32)
 Literals : 23731/34826 named (68.142%) in function pools/tables
   address-like: 19070/19070 named (100.000%)
-Code in C: 737/3780 functions (19.497%), 34792/991680 bytes (3.508%) of the Thumb code
+Code in C: 738/3780 functions (19.524%), 34880/991680 bytes (3.517%) of the Thumb code
   stays asm: 27 library functions (800 bytes), 1 ARM-mode (368 bytes); largest asm: F_0805AEB0 26092, F_08012460 13656, F_080CF798 8024, F_0800C090 6784, ProcessCardActions 6560
 ```
 <!-- coverage:end -->
