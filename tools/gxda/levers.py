@@ -176,6 +176,79 @@ def conditions(body: str) -> list[str]:
     return out
 
 
+def goto_loops(body: str) -> list[str]:
+    """while/do-while loops as goto loops: no loop notes, so loop.c leaves the counter alone
+    and its refs stay low; global-alloc may then give it a callee-saved register instead
+    of spilling it around calls (gba-matching-decomp matching_tips T303)."""
+    out, masked = [], _blank(body)
+    for k, m in enumerate(re.finditer(r"\bwhile\s*\(", masked)):
+        tail_of_do = masked[:m.start()].rstrip().endswith("}")
+        close = _skip_parens(masked, m.end() - 1)
+        if close < 0:
+            continue
+        cond = body[m.end():close - 1]
+        if tail_of_do:      # do { B } while (c);  ->  top: B if (c) goto top;
+            end = masked[:m.start()].rstrip()
+            open_at = _match_open(masked, len(end) - 1)
+            do_at = masked[:open_at].rstrip()
+            semi = masked.find(";", close)
+            if open_at < 0 or not do_at.endswith("do") or semi < 0 or masked[close:semi].strip():
+                continue
+            inner = body[open_at + 1:len(end) - 1]
+            if re.search(r"\b(break|continue)\b", _blank(inner)):
+                continue
+            out.append(body[:len(do_at) - 2] + f"lv_top{k}:\n{{" + inner + f"}}\nif ({cond}) goto lv_top{k};"
+                       + body[semi + 1:])
+            continue
+        brace = masked.find("{", close)
+        if brace < 0 or masked[close:brace].strip():
+            continue
+        end = _block_end(body, brace)
+        inner = body[brace + 1:end]
+        if end < 0 or re.search(r"\b(break|continue)\b", _blank(inner)):
+            continue
+        out.append(body[:m.start()] + f"lv_top{k}:\nif (!({cond})) goto lv_end{k};\n{{" + inner
+                   + f"}}\ngoto lv_top{k};\nlv_end{k}:;" + body[end + 1:])
+    return out
+
+
+def _match_open(masked: str, close_at: int) -> int:
+    """Index of the '{' that matches the '}' at CLOSE_AT, or -1."""
+    depth = 0
+    for i in range(close_at, -1, -1):
+        if masked[i] == "}":
+            depth += 1
+        elif masked[i] == "{":
+            depth -= 1
+            if depth == 0:
+                return i
+    return -1
+
+
+def const_sets(body: str) -> list[str]:
+    """`x = K;` wrapped in `do { x = K; } while (0);`: a single-set constant pseudo gets its
+    live length doubled and loses global-alloc; the loop weights its refs so the constant
+    stays in a callee-saved register across calls (gba-matching-decomp matching_tips T347)."""
+    out = []
+    for m in re.finditer(r"^([ \t]*)(\w+\s*=(?!=)\s*(?:0x[0-9A-Fa-f]+|-?\d+)\s*;)", body, re.M):
+        out.append(body[:m.start(2)] + f"do {{ {m.group(2)} }} while (0);" + body[m.end(2):])
+    return out
+
+
+def init_near_loop(body: str) -> list[str]:
+    """Move a counter's `v = K;` from earlier in the function to just before the loop that
+    tests it: the pseudo's birth point changes allocation order (matching_tips T336)."""
+    out = []
+    for m in re.finditer(r"^[ \t]*(\w+)\s*=(?!=)\s*[^;=]+;[ \t]*\n", body, re.M):
+        v = m.group(1)
+        rest = body[m.end():]
+        loop = re.search(r"^[ \t]*(?:while\s*\([^\n]*\b%s\b|do\s*\{)" % re.escape(v), rest, re.M)
+        if not loop or loop.start() == 0 or re.search(r"\b%s\b" % re.escape(v), _blank(rest[:loop.start()])):
+            continue
+        out.append(body[:m.start()] + rest[:loop.start()] + m.group(0) + rest[loop.start():])
+    return out
+
+
 def temps(body: str) -> list[str]:
     """Drop a temporary that is only returned; return a ternary as if/return and back."""
     out = []
@@ -212,6 +285,6 @@ def variants(src: str, family: str = "agbcc", cap: int = 240) -> list[str]:
     lines = body.split("\n")
     for f in (decl_order, retype, register):
         out += [head + "\n".join(v) + tail for v in f(lines)]
-    for f in (loops, conditions, temps, casts):
+    for f in (loops, goto_loops, conditions, temps, casts, const_sets, init_near_loop):
         out += [head + v + tail for v in f(body)]
     return list(dict.fromkeys(v for v in out if v != src))[:cap]

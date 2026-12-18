@@ -80,19 +80,21 @@ SOUND_SAMPLE_FILES := $(wildcard src/audio/samples/arc_*.wav)
 C_DIR := $(SRC_DIR)/c
 C_FILES := $(shell find $(C_DIR) -type f -name "*.c" 2>/dev/null)
 C_S_FILES := $(patsubst $(C_DIR)/%.c,$(GENERATED_ASM_DIR)/c/%.s,$(C_FILES))
-# The game code matches old_agbcc; a file whose first line is `// compiler: agbcc` (the
-# sound library) is built with pret's newer agbcc; a `// flags: -O1` line among the first two
-# replaces the optimisation level.
+# The game code matches old_agbcc.  A file whose first line is `// compiler: agbcc` (the sound
+# library) is built with pret's newer agbcc, `// compiler: agbcc_arm` with its ARM-mode build
+# (its output gets `.arm`: the object wrapper is Thumb).  A `// flags: ...` line among the first
+# two replaces -O2 (it may add more flags, e.g. -O2 -mno-thumb-interwork, which then wins).
 AGBCC_DIR := tools/agbcc/bin
 AGBCC_FLAGS = -mthumb-interwork $(or $(shell head -2 $(1) | sed -n 's|^// flags: ||p'),-O2)
-AGBCC_FOR = $(AGBCC_DIR)/$(if $(shell head -1 $(1) | grep -x '// compiler: agbcc'),agbcc,old_agbcc)
+AGBCC_FOR = $(AGBCC_DIR)/$(or $(shell head -1 $(1) | sed -n 's@^// compiler: \(agbcc\|agbcc_arm\)$$@\1@p'),old_agbcc)
 
 # cpp records the headers each file really includes (-MD -MP), so a header edit
 # rebuilds only the files that include it.
 $(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c
 	@mkdir -p $(@D)
 	set -o pipefail; $(CC) -E -P -x c -I include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
-	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' > $@
+	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
+	    $(if $(findstring agbcc_arm,$(call AGBCC_FOR,$<)),-e '1i .arm') > $@
 
 $(C_S_FILES:.s=.d): ;
 -include $(C_S_FILES:.s=.d)

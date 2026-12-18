@@ -197,7 +197,15 @@ def lift(stem: str, name: str, cflags: str) -> dict:
     return {'name': name, 'status': status, 'score': score[-1] if score else None, 'rc': p.returncode}
 
 
-AGBCC_MARK = '// compiler: agbcc'     # first line of a file built with agbcc, not old_agbcc
+COMPILER_MARK = '// compiler: '        # first line: agbcc or agbcc_arm instead of the default old_agbcc
+AGBCC_MARK = COMPILER_MARK + 'agbcc'
+COMPILERS = ('old_agbcc', 'agbcc', 'agbcc_arm')
+
+
+def compiler_of(first_line: str) -> str:
+    """The compiler a C file's first line names (old_agbcc without one)."""
+    name = first_line.strip()[len(COMPILER_MARK):] if first_line.startswith(COMPILER_MARK) else ''
+    return name if name in COMPILERS else 'old_agbcc'
 FLAGS_MARK = '// flags: '             # one of the first two lines: replaces -O2
 
 
@@ -206,14 +214,15 @@ def compile_c(cfile: str, decls: list, obj: str, cc: str = None, opt: list = Non
     unless the file starts with AGBCC_MARK, or CC / $AGBCC say otherwise);
     returns the compiler's error text, empty on success."""
     cc = cc or os.environ.get('AGBCC') or \
-        ('agbcc' if open(cfile).readline().strip() == AGBCC_MARK else 'old_agbcc')
+        compiler_of(open(cfile).readline())
     head = open(cfile).read().split('\n')[:2]
     opt = opt or next((l[len(FLAGS_MARK):].split() for l in head if l.startswith(FLAGS_MARK)), ['-O2'])
     # ram.h: every struct header, for asmlift's output (a file in src/c includes its own)
     src = '#include "global.h"\n#include "ram.h"\n' + ''.join(d + '\n' for d in decls) + open(cfile).read()
     pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', os.path.join(ROOT, 'include'), '-'],
                          input=src, capture_output=True, text=True)
-    asm = subprocess.run([os.path.join(ROOT, 'tools', 'agbcc', 'bin', cc), *opt, '-mthumb-interwork',
+    # -mthumb-interwork first: a sweep's -mno-thumb-interwork must come after it to win
+    asm = subprocess.run([os.path.join(ROOT, 'tools', 'agbcc', 'bin', cc), '-mthumb-interwork', *opt,
                           '-o', '-'], input=pre.stdout, capture_output=True, text=True)
     if pre.returncode or asm.returncode:
         return pre.stderr + asm.stderr
@@ -279,16 +288,21 @@ def score(stem: str, src: str, cc: str = None, opt: list = None):
 
 
 def strip_marks(src: str) -> str:
-    return re.sub(rf'^(?:{re.escape(AGBCC_MARK)}|{re.escape(FLAGS_MARK)}.*)\n', '', src, flags=re.M)
+    return re.sub(rf'^(?:{re.escape(COMPILER_MARK)}\w+|{re.escape(FLAGS_MARK)}.*)\n', '', src, flags=re.M)
 
 
 def with_marks(src: str, cc: str, opt: list) -> str:
-    return ((AGBCC_MARK + '\n' if cc == 'agbcc' else '')
+    return ((COMPILER_MARK + cc + '\n' if cc != 'old_agbcc' else '')
             + (FLAGS_MARK + ' '.join(opt) + '\n' if opt != ['-O2'] else '') + strip_marks(src))
 
 
-# outmatch's flag sets for the agbcc family (harness/rom.py FLAG_SETS), minus the ones agbcc rejects
-SWEEP_FLAGS = [['-O2'], ['-O1'], ['-O0'], ['-O3'], ['-O2', '-fno-common'], ['-O1', '-fno-common']]
+# outmatch's flag sets for the agbcc family (harness/rom.py FLAG_SETS), minus the ones agbcc rejects,
+# plus gba-matching-decomp's flavours (flavour_sweep.py): -fprologue-bugfix (agbcc only; old_agbcc
+# fails to compile and the set is skipped) and -mno-thumb-interwork.  -fhex-asm and -ffix-debug-line
+# only change the assembly text / debug info, not the code.
+SWEEP_FLAGS = [['-O2'], ['-O1'], ['-O0'], ['-O3'], ['-O2', '-fno-common'], ['-O1', '-fno-common'],
+               ['-O2', '-fprologue-bugfix'], ['-O1', '-fprologue-bugfix'],
+               ['-O2', '-mno-thumb-interwork'], ['-O1', '-mno-thumb-interwork']]
 
 
 def sweep(stem: str, src: str) -> tuple:
@@ -304,7 +318,7 @@ def sweep(stem: str, src: str) -> tuple:
     return best
 
 
-def levers(stem: str, src: str, cc: str, opt: list, rounds: int = 20, jobs: int = os.cpu_count()) -> tuple:
+def levers(stem: str, src: str, cc: str, opt: list, rounds: int = 20, jobs: int = 4) -> tuple:
     """Hill-climb gxda.levers rewrites of SRC (outmatch's climb): keep the best variant of each
     round until a match or no gain.  Returns (score, source)."""
     from gxda import levers as lv
@@ -389,7 +403,7 @@ def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
 def file_build_text(src: str) -> tuple:
     """(compiler, optimisation flags) the header lines of C text SRC ask for."""
     head = src.split('\n')[:2]
-    cc = 'agbcc' if head[0].strip() == AGBCC_MARK else 'old_agbcc'
+    cc = compiler_of(head[0])
     return cc, next((l[len(FLAGS_MARK):].split() for l in head if l.startswith(FLAGS_MARK)), ['-O2'])
 
 
@@ -491,7 +505,7 @@ def apply(stems: list, results: dict) -> int:
         cfile = os.path.join(paths.C_DIR, cname + '.c')
         os.makedirs(os.path.dirname(cfile), exist_ok=True)
         body = open(os.path.join(d, 'out.c')).read()
-        mark = (AGBCC_MARK + '\n' if r.get('compiler') == 'agbcc' else '') + \
+        mark = (COMPILER_MARK + r['compiler'] + '\n' if r.get('compiler', 'old_agbcc') != 'old_agbcc' else '') + \
             (FLAGS_MARK + ' '.join(r['flags']) + '\n' if r.get('flags') else '')
         open(cfile, 'w').write(cheaders.add_includes(mark + '#include "global.h"\n\n' + ''.join(x + '\n' for x in decls)
                                                      + ('\n' if decls else '') + body))
