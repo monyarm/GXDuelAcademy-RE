@@ -43,7 +43,7 @@ F_08090B64:
 .L_skip_3:
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #3
     ldr	r1, =stat_font
     add	r0, r0, r1
@@ -56,7 +56,7 @@ F_08090B64:
 .L_skip_4:
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     add	r5, r0, #0
     add	r6, #1
     cmp	r5, #0

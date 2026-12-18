@@ -298,7 +298,7 @@ F_080910D8:
     mov	r1, r9
     ldrh	r0, [r1, #0]
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r2, =table_17D6F60
@@ -310,7 +310,7 @@ F_080910D8:
     mov	r4, r9
     ldrh	r0, [r4, #0]
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r1, =table_17D6F6A
@@ -563,7 +563,7 @@ F_080910D8:
     ldr	r4, =DuelFieldState
     ldrh	r0, [r4, #10]
     movs	r1, #3
-    bl	F_080F240C
+    bl	__divsi3
     movs	r1, #16
     sub	r1, r1, r0
     lsl	r1, r1, #24

@@ -10,7 +10,7 @@ F_080D2514:
 .L_loop:
     add	r0, r4, #0
     movs	r1, #48
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     lsl	r0, r2, #1

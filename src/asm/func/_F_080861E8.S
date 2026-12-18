@@ -52,7 +52,7 @@ F_080861E8:
     movs	r1, #225
     lsl	r1, r1, #4
     add	r0, r7, #0
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     lsl	r1, r0, #3
@@ -77,7 +77,7 @@ F_080861E8:
     add	r1, r2, #0
     orr	r6, r1
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r2, r0, #0
     movs	r0, #163
     lsl	r0, r0, #2
@@ -91,7 +91,7 @@ F_080861E8:
     bl	F_080E2DF4
     add	r0, r7, #0
     movs	r1, #60
-    bl	F_080F2574
+    bl	__udivsi3
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #16
@@ -107,11 +107,11 @@ F_080861E8:
     orr	r5, r1
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r2, r0, #0
     add	r2, r9
     orr	r2, r6
@@ -126,7 +126,7 @@ F_080861E8:
     orr	r5, r2
     add	r0, r4, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r2, r0, #0
     add	r2, r9
     orr	r2, r6
@@ -141,12 +141,12 @@ F_080861E8:
     orr	r4, r0
     add	r0, r7, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
 .L_loop_2:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r2, r0, #0
     add	r2, r9
     orr	r2, r6
@@ -162,7 +162,7 @@ F_080861E8:
     mov	r8, r2
     add	r0, r7, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, r9
     orr	r6, r0
     lsl	r6, r6, #16

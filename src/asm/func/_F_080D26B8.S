@@ -73,7 +73,7 @@ F_080D26B8:
     movs	r0, #100
     mul	r0, r3
     add	r1, r6, #0
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
 .L_return:

@@ -24,7 +24,7 @@ F_080A962C:
     bcc	.L_loop
     sub	r4, r5, r2
     movs	r1, #3
-    bl	F_080F24A4
+    bl	__modsi3
     cmp	r0, #0
     bne	.L_skip_4
     cmp	r4, #3

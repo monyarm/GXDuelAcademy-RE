@@ -72,7 +72,7 @@ F_0808B51C:
     lsl	r6, r0, #3
     add	r0, r6, #0
     add	r1, r7, #0
-    bl	F_080F240C
+    bl	__divsi3
     add	r6, r0, #0
     cmp	r6, #100
     ble	.L_skip_5

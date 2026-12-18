@@ -28,7 +28,7 @@ F_080D1C48:
     add	r0, r0, r1
     lsl	r0, r0, #2
     add	r1, r5, #0
-    bl	F_080F240C
+    bl	__divsi3
     sub	r7, r4, r0
     mov	r0, r9
     lsl	r2, r0, #23

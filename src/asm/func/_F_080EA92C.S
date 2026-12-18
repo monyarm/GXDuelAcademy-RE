@@ -53,7 +53,7 @@ F_080EA92C:
     add	r5, r5, r0
     add	r0, r6, #0
     movs	r1, #3
-    bl	F_080F24A4
+    bl	__modsi3
     cmp	r0, #2
     bne	.L_skip_3
     add	r0, r5, #0

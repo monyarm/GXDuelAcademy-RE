@@ -16,7 +16,7 @@ F_080C6950:
     beq	.L_skip
     add	r0, r7, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     add	r0, r6, #0
@@ -49,7 +49,7 @@ F_080C6950:
     bl	F_080E2DF4
     add	r0, r7, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
 .L_skip:
@@ -58,7 +58,7 @@ F_080C6950:
 .L_loop:
     add	r0, r7, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     add	r0, r6, #0
@@ -79,7 +79,7 @@ F_080C6950:
     bl	F_080E2DF4
     add	r0, r7, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     cmp	r7, #0

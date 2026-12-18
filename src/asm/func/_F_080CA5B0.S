@@ -27,7 +27,7 @@ F_080CA5B0:
 .L_loop:
     bl	F_080E5740
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     add	r0, r0, r5
     strh	r0, [r6, #0]
     add	r6, #2
@@ -74,7 +74,7 @@ F_080CA5B0:
     ldrh	r2, [r2, #0]
     sub	r1, r2, r4
     add	r1, #1
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r4, r0
     strh	r4, [r5, #10]
     strh	r4, [r6, #0]

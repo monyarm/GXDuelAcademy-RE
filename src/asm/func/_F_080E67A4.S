@@ -10,7 +10,7 @@ F_080E67A4:
     add	r7, r4, r0
     ldr	r0, [r7, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     sub	r0, r1, #1
     cmp	r0, #3
@@ -33,7 +33,7 @@ F_080E67A4:
     add	r5, r0, #0
     ldr	r0, [r7, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #1
     bne	.L_skip_4
     ldr	r3, =0x0000384D
@@ -66,7 +66,7 @@ F_080E67A4:
     add	r0, r7, r2
     ldr	r0, [r0, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     sub	r0, #64
     add	r4, r4, r0
@@ -108,7 +108,7 @@ F_080E67A4:
     add	r0, r4, r2
     ldr	r0, [r0, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     movs	r1, #5
     sub	r6, r1, r0
     ldr	r3, =0x0000384D
@@ -136,7 +136,7 @@ F_080E67A4:
     add	r0, r4, r2
     ldr	r0, [r0, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     sub	r0, r1, #5
     cmp	r0, #1

@@ -19,7 +19,7 @@ F_080C3C2C:
 .L_skip:
     movs	r1, #5
 .L_skip_2:
-    bl	F_080F240C
+    bl	__divsi3
     add	r2, r0, #0
     add	r2, #22
     movs	r3, #0
@@ -79,7 +79,7 @@ F_080C3C2C:
 .L_skip_5:
     movs	r1, #5
 .L_skip_6:
-    bl	F_080F240C
+    bl	__divsi3
     add	r2, r7, r0
     mov	r3, r8
 .L_skip_3:

@@ -191,7 +191,7 @@ F_080EA084:
     add	r0, r0, r2
     lsl	r1, r1, #28
     lsr	r1, r1, #28
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r1, r4, #0
@@ -221,7 +221,7 @@ F_080EA084:
     add	r0, r0, r2
     lsl	r1, r1, #28
     lsr	r1, r1, #28
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     lsl	r4, r4, #24
@@ -249,7 +249,7 @@ F_080EA084:
     add	r0, r0, r2
     lsl	r1, r1, #28
     lsr	r1, r1, #28
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     lsl	r4, r4, #24

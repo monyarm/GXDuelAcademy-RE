@@ -251,7 +251,7 @@ ShowPdaScreen:
 .L_loop_3:
     mov	r0, r8
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     sub	r4, #2
@@ -265,7 +265,7 @@ ShowPdaScreen:
     strh	r0, [r1, #0]
     mov	r0, r8
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     mov	r8, r0
     cmp	r0, #0
     bne	.L_loop_3

@@ -78,7 +78,7 @@ F_080BDC9C:
     add	r0, r0, r7
     lsl	r0, r0, #3
     mov	r1, r9
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
 .L_skip_2:

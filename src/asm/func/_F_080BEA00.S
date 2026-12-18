@@ -28,7 +28,7 @@ F_080BEA00:
     sub	r0, #1
     add	r0, r4, r0
     movs	r1, #7
-    bl	F_080F24A4
+    bl	__modsi3
     cmp	r0, #6
     bne	.L_skip_2
     add	r2, r4, #1

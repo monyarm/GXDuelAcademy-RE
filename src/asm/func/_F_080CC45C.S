@@ -317,7 +317,7 @@ F_080CC45C:
     mov	r9, r4
     ldr	r0, [r4, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #2
     bne	.L_skip_7
     ldr	r0, =0x0000384D
@@ -539,7 +539,7 @@ F_080CC45C:
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #6
     bne	.L_skip_24
     ldr	r2, =0x0000384D
@@ -621,7 +621,7 @@ F_080CC45C:
     add	r0, r5, r1
     ldr	r0, [r0, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     movs	r1, #6
     eor	r0, r1
     neg	r4, r0

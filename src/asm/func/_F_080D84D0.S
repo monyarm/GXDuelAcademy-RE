@@ -17,7 +17,7 @@ F_080D84D0:
     add	r0, r5, #0
     movs	r1, #48
     str	r3, [sp, #0]
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     ldr	r3, [sp, #0]
@@ -50,7 +50,7 @@ F_080D84D0:
     add	r0, r5, r4
     movs	r1, #48
     str	r3, [sp, #0]
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     ldr	r3, [sp, #0]

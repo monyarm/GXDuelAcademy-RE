@@ -18,7 +18,7 @@ F_0808C2A0:
     add	r4, r4, r0
     add	r0, r6, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #11
@@ -30,7 +30,7 @@ F_0808C2A0:
     bl	F_080E3D74
     add	r0, r6, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     sub	r5, #1

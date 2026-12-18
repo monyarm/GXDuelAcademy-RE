@@ -26,12 +26,12 @@ F_08099BD0:
 .L_loop:
     add	r0, r4, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #2
     strh	r0, [r5, #0]
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     add	r4, r0, #0
     sub	r5, #2
     sub	r6, #1

@@ -25,7 +25,7 @@ F_080E1E44:
 .L_skip:
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     add	r0, #79
     lsl	r0, r0, #24
     lsr	r0, r0, #16
@@ -34,7 +34,7 @@ F_080E1E44:
     strh	r0, [r5, #0]
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_080F240C
+    bl	__divsi3
     add	r4, r0, #0
     sub	r5, #2
     sub	r6, #1

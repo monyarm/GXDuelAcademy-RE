@@ -16,7 +16,7 @@ F_080B7B84:
     lsr	r0, r6, #28
     add	r0, r0, r4
     movs	r1, #12
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     add	r0, r5, #0

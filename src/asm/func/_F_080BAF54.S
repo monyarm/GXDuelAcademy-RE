@@ -13,7 +13,7 @@ F_080BAF54:
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #2
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r5, #2

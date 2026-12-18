@@ -243,7 +243,7 @@ F_0808E964:
     bne	.L_skip_9
     movs	r0, #240
     add	r1, r6, #0
-    bl	F_080F240C
+    bl	__divsi3
     add	r4, r7, #1
     add	r1, r0, #0
     mul	r1, r4
@@ -258,7 +258,7 @@ F_0808E964:
 .L_skip_9:
     movs	r0, #240
     add	r1, r6, #0
-    bl	F_080F240C
+    bl	__divsi3
     add	r4, r7, #1
     add	r1, r0, #0
     mul	r1, r4
@@ -328,7 +328,7 @@ F_0808E964:
     bne	.L_skip_14
     movs	r0, #240
     add	r1, r5, #0
-    bl	F_080F240C
+    bl	__divsi3
     add	r4, r7, #1
     add	r1, r0, #0
     mul	r1, r4
@@ -343,7 +343,7 @@ F_0808E964:
 .L_skip_14:
     movs	r0, #240
     add	r1, r5, #0
-    bl	F_080F240C
+    bl	__divsi3
     add	r4, r7, #1
     add	r1, r0, #0
     mul	r1, r4
@@ -388,7 +388,7 @@ F_0808E964:
     mov	r1, r8
     add	r1, #1
     movs	r0, #240
-    bl	F_080F240C
+    bl	__divsi3
     str	r0, [sp, #8]
     movs	r3, #144
     lsl	r3, r3, #15
@@ -447,7 +447,7 @@ F_0808E964:
     mov	r1, r8
     add	r1, #1
     movs	r0, #240
-    bl	F_080F240C
+    bl	__divsi3
     str	r0, [sp, #12]
     movs	r3, #144
     lsl	r3, r3, #15

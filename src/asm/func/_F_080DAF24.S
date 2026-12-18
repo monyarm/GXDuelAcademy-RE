@@ -26,7 +26,7 @@ F_080DAF24:
 .L_skip_3:
     ldrh	r0, [r6, #14]
     movs	r1, #96
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_5

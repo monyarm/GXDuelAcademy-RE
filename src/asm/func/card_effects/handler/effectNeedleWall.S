@@ -79,7 +79,7 @@ EffectNeedleWall:
     bne	.L_skip_2
     bl	F_080E5740
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #1
     movs	r1, #1
     mov	r8, r1

@@ -12,11 +12,11 @@ EffectDiceJar:
 .L_loop_2:
     bl	F_080E5740
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     add	r5, r0, #1
     bl	F_080E5740
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #1
     add	r0, r7, #0
     ldrb	r1, [r6, #0]

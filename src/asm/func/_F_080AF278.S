@@ -28,7 +28,7 @@ F_080AF278:
     add	r0, r5, #0
     movs	r1, #7
 .L_skip_3:
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r2, r0, #0

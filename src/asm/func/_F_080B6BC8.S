@@ -18,7 +18,7 @@ F_080B6BC8:
     ldrh	r5, [r1, #0]
     add	r0, r5, #0
     movs	r1, #14
-    bl	FastModulo
+    bl	__umodsi3
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #7

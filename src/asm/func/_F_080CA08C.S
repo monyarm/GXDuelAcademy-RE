@@ -65,7 +65,7 @@ F_080CA08C:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r1, #5
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     lsl	r1, r6, #1

@@ -83,7 +83,7 @@ F_080C2E00:
     ldr	r6, =D_097F337C
     add	r0, r7, #0
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #14

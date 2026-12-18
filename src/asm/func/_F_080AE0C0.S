@@ -14,7 +14,7 @@ F_080AE0C0:
     lsr	r1, r1, #15
     add	r4, r4, r1
     movs	r1, #14
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     ldr	r1, =table_17EDD54
     lsr	r0, r0, #15

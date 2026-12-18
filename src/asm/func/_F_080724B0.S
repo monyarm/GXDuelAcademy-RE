@@ -24,14 +24,14 @@ F_080724B0:
     lsl	r0, r4, #1
     str	r0, [sp, #0]
     movs	r1, #60
-    bl	F_080F240C
+    bl	__divsi3
     add	r6, r0, #0
     str	r6, [sp, #0]
     lsl	r4, r4, #2
     str	r4, [sp, #4]
     add	r0, r4, #0
     movs	r1, #60
-    bl	F_080F240C
+    bl	__divsi3
     str	r0, [sp, #4]
     sub	r5, r5, r6
     sub	r5, r5, r0

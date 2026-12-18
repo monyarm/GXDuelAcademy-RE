@@ -47,11 +47,11 @@ F_080B86A8:
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     movs	r1, #6
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     movs	r2, #1

@@ -43,7 +43,7 @@ F_0808EF0C:
 .L_loop:
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     add	r5, r0, #0
     movs	r1, #1
     add	r8, r1
@@ -104,7 +104,7 @@ F_0808EF0C:
     lsr	r2, r2, #30
     movs	r1, #4
     sub	r1, r1, r2
-    bl	F_080F24A4
+    bl	__modsi3
     cmp	r0, #0
     bne	.L_skip_10
     mov	r0, r9
@@ -148,7 +148,7 @@ F_0808EF0C:
 .L_skip_15:
     add	r0, r1, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     add	r1, r0, #0
     cmp	r1, #9
     bhi	.L_skip_16

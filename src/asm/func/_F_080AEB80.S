@@ -14,12 +14,12 @@ F_080AEB80:
     bne	.L_skip
     add	r0, r4, #0
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r6, r0, #12
     add	r0, r4, #0
     movs	r1, #7
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #12
     add	r4, r0, #0
@@ -41,14 +41,14 @@ F_080AEB80:
 .L_skip:
     add	r0, r4, #0
     movs	r1, #14
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #12
     add	r6, r0, #0
     add	r6, #8
     add	r0, r4, #0
     movs	r1, #14
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #12
     add	r4, r0, #0

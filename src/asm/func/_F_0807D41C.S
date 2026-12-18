@@ -427,7 +427,7 @@ F_0807D41C:
     ldrsh	r1, [r5, r0]
     movs	r0, #128
     lsl	r0, r0, #1
-    bl	F_080F240C
+    bl	__divsi3
     add	r2, r0, #0
     cmp	r2, #0
     bge	.L_skip_42
@@ -444,7 +444,7 @@ F_0807D41C:
     asr	r0, r0, #16
     lsl	r1, r2, #16
     asr	r1, r1, #16
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, r6, r0
     lsl	r0, r0, #16
     lsr	r6, r0, #16
@@ -452,7 +452,7 @@ F_0807D41C:
     ldrsh	r0, [r5, r1]
     mul	r0, r7
     movs	r1, #12
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, r8
     lsl	r0, r0, #16
     lsr	r0, r0, #16

@@ -18,12 +18,12 @@ F_0800250C:
     movs	r1, #225
     lsl	r1, r1, #4
     add	r0, r5, #0
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     add	r0, r5, #0
     movs	r1, #60
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r1, r7, #4
     sub	r1, r1, r7
     lsl	r1, r1, #2
@@ -33,7 +33,7 @@ F_0800250C:
     mov	r9, r0
     add	r0, r5, #0
     movs	r1, #60
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r8, r0
@@ -57,7 +57,7 @@ F_0800250C:
     lsl	r5, r1, #12
     add	r0, r7, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r2, r0, #0
     ldr	r0, =0x000003E7
     add	r4, r0, #0
@@ -79,7 +79,7 @@ F_0800250C:
     orr	r4, r1
     mov	r0, r9
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r2, r0, #0
     add	r2, sl
     orr	r2, r5
@@ -90,7 +90,7 @@ F_0800250C:
     bl	F_080E2DF4
     mov	r0, r9
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r9, r0
@@ -101,7 +101,7 @@ F_0800250C:
     orr	r4, r0
     mov	r0, r8
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r2, r0, #0
     add	r2, sl
     orr	r2, r5
@@ -112,7 +112,7 @@ F_0800250C:
     bl	F_080E2DF4
     mov	r0, r8
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r8, r0

@@ -15,7 +15,7 @@ F_080BEBA0:
     movs	r4, #11
 .L_loop:
     movs	r1, #216
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r1, r0, #0

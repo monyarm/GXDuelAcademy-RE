@@ -204,7 +204,7 @@ CardMenuStateMachine:
     add	r0, r5, #0
     movs	r1, #7
 .L_skip_15:
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r8, r0
@@ -229,7 +229,7 @@ CardMenuStateMachine:
     add	r0, r4, #0
     movs	r1, #7
 .L_skip_19:
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r6, r0, #0
@@ -254,7 +254,7 @@ CardMenuStateMachine:
     add	r0, r5, #0
     movs	r1, #7
 .L_skip_22:
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r5, r0, #0
@@ -279,7 +279,7 @@ CardMenuStateMachine:
     add	r0, r4, #0
     movs	r1, #7
 .L_skip_25:
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     cmp	r8, r6

@@ -78,7 +78,7 @@ F_0807B8E0:
     movs	r1, #4
     sub	r1, r1, r0
     add	r0, r4, #0
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #22
     add	r0, #4
@@ -119,7 +119,7 @@ F_0807B8E0:
     lsr	r1, r1, #30
     add	r1, #1
     movs	r0, #16
-    bl	F_080F240C
+    bl	__divsi3
     cmp	r4, r0
     blt	.L_loop
     movs	r0, #0

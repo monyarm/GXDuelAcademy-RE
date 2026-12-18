@@ -14,8 +14,8 @@ struct Pk
 };
 extern struct Pk shop_string_offsets[];
 extern u8 shop_pack_basic_1_a_name[];
-s32 FastModulo(u16, s32);
-s32 F_080F24A4(s32, s32);
+s32 __umodsi3(u16, s32);
+s32 __modsi3(s32, s32);
 s32 F_080B64E8(s32, s32, s32);
 void F_080BEBA0(void);
 void F_080BE9C0(void)

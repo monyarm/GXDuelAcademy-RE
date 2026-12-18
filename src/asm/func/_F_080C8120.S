@@ -189,7 +189,7 @@ F_080C8120:
     add	r0, r7, r3
     ldrh	r0, [r0, #0]
     movs	r1, #120
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     cmp	r4, #0

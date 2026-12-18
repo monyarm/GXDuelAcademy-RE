@@ -12,7 +12,7 @@ F_080D7284:
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #3
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     add	r2, r0, #0
     lsl	r2, r2, #16
     lsl	r4, r4, #20

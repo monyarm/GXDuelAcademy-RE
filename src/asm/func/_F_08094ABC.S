@@ -71,7 +71,7 @@ F_08094ABC:
     ldr	r4, =table_17D6F74
     ldrh	r0, [r6, #6]
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r1, r0, r4

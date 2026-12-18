@@ -106,7 +106,7 @@ F_080B50B4:
     lsl	r4, r4, #2
     add	r4, r4, r6
     add	r0, r7, #0
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, r5, r0
     sub	r0, r7, r0
     ldr	r3, .L_pool_12
@@ -240,7 +240,7 @@ F_080B50B4:
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     movs	r1, #5
-    bl	FastModulo
+    bl	__umodsi3
     add	r4, r4, r5
     movs	r1, #255
     and	r0, r1

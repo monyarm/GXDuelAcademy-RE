@@ -169,7 +169,7 @@ F_080867D0:
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
     movs	r1, #36
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #0

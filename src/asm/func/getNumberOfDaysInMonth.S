@@ -24,7 +24,7 @@ GetNumberOfDaysInMonth:
     add	r0, r5, #0
     add	r0, #11
     movs	r1, #12
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #1
     add	r0, r0, r4
     ldrh	r0, [r0, #0]

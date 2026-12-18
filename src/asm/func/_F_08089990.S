@@ -23,7 +23,7 @@ F_08089990:
     add r1, TABLE_BASE
     ldr r1, [r1, #0]
     add r0, r2, #0
-    bl F_080F2574
+    bl __udivsi3
     add r2, r0, #0
     add r0, r5, r7
     lsl r0, r0, #24

@@ -12,7 +12,7 @@ F_080DB78C:
 .L_loop:
     bl	F_080E5740
     movs	r1, #40
-    bl	F_080F24A4
+    bl	__modsi3
     add	r3, r0, #0
     cmp	r3, #0
     bge	.L_skip
@@ -47,7 +47,7 @@ F_080DB78C:
 .L_loop_2:
     bl	F_080E5740
     movs	r1, #40
-    bl	F_080F24A4
+    bl	__modsi3
     add	r3, r0, #0
     cmp	r3, #0
     bge	.L_skip_2

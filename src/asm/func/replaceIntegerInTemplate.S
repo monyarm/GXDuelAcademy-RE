@@ -40,7 +40,7 @@ ReplaceIntegerInTemplate:
     movs	r1, #10
     str	r2, [sp, #0]
     str	r3, [sp, #4]
-    bl	F_080F240C
+    bl	__divsi3
     add	r6, #1
     ldr	r2, [sp, #0]
     ldr	r3, [sp, #4]
@@ -90,7 +90,7 @@ ReplaceIntegerInTemplate:
     movs	r1, #10
     str	r2, [sp, #0]
     str	r3, [sp, #4]
-    bl	F_080F240C
+    bl	__divsi3
     add	r6, #1
     ldr	r2, [sp, #0]
     ldr	r3, [sp, #4]

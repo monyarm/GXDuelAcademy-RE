@@ -486,7 +486,7 @@ F_0800C090:
     lsr	r1, r1, #30
     movs	r4, #4
     sub	r1, r4, r1
-    bl	F_080F24A4
+    bl	__modsi3
     cmp	r0, #0
     bne	.L_skip_31
     bl	F_080E5740

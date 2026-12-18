@@ -9,18 +9,18 @@ F_08082288:
     neg	r4, r2
     add	r0, r4, #0
     movs	r1, #20
-    bl	F_080F24A4
+    bl	__modsi3
     cmp	r0, #4
     ble	.L_skip
     add	r0, r4, #0
     movs	r1, #20
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, #1
     b	.L_skip_2
 .L_skip:
     add	r0, r4, #0
     movs	r1, #20
-    bl	F_080F240C
+    bl	__divsi3
 .L_skip_2:
     lsl	r0, r0, #24
     lsr	r0, r0, #24

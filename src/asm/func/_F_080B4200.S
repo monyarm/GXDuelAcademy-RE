@@ -118,7 +118,7 @@ F_080B4200:
     add	r0, r2, #0
     movs	r1, #7
 .L_skip_8:
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     ldr	r1, =0x0000E188

@@ -25,7 +25,7 @@ F_080EA9E0:
     add	r4, #56
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     add	r1, r0, #0
     add	r1, #3
     lsl	r1, r1, #16
@@ -45,7 +45,7 @@ F_080EA9E0:
     add	r4, #56
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     add	r1, #3
     lsl	r1, r1, #16
@@ -81,7 +81,7 @@ F_080EA9E0:
     bls	.L_skip_2
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     add	r1, r0, #0
     add	r1, #3
     lsl	r1, r1, #16
@@ -99,7 +99,7 @@ F_080EA9E0:
 .L_skip_2:
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     add	r1, #3
     lsl	r1, r1, #16

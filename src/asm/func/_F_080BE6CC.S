@@ -14,12 +14,12 @@ F_080BE6CC:
 .L_loop:
     mov	r0, r9
     movs	r1, #7
-    bl	F_080F24A4
+    bl	__modsi3
     add	r6, r0, #0
     str	r6, [sp, #0]
     mov	r0, r9
     movs	r1, #7
-    bl	F_080F240C
+    bl	__divsi3
     add	r4, r0, #0
     mov	sl, r4
     add	r1, r5, #0

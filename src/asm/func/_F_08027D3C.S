@@ -116,7 +116,7 @@ F_08027D3C:
     lsl	r0, r0, #12
     lsr	r0, r0, #20
     movs	r1, #5
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     lsl	r1, r0, #4

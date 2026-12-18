@@ -12,7 +12,7 @@ F_080D7584:
     lsl	r0, r0, #17
     lsr	r0, r0, #22
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r1, r0, #0

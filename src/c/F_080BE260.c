@@ -20,7 +20,7 @@ s32 F_080BE260(u16 a0) {
             return v1;
         case 4:
             v0 = GetCardCollectionCount(0);
-            if ((u32)(F_080F240C(v0 * 124 + v0 << 3, card_total_number) << 16) > 58916864) return 1;
+            if ((u32)(__divsi3(v0 * 124 + v0 << 3, card_total_number) << 16) > 58916864) return 1;
         default:
             return 0;
     }

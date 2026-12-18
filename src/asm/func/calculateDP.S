@@ -239,7 +239,7 @@ CalculateDP:
     cmp r0, #0
     beq .L_StatLoopNext
     movs r1, #100
-    bl F_080F2574
+    bl __udivsi3
     add r4, r0, #0
     add r7, r7, r4
     ldr r5, [pc, #496]
@@ -298,7 +298,7 @@ CalculateDP:
     cmp r0, #0
     beq .L_EventNext
     movs r1, #100
-    bl F_080F2574
+    bl __udivsi3
     add r4, r0, #0
     add r7, r7, r4
     ldr r5, [pc, #372]

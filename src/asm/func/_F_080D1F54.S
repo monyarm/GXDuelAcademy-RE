@@ -562,7 +562,7 @@ F_080D1F54:
     ldrh	r5, [r5, #0]
     lsl	r0, r5, #6
     movs	r1, #24
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     cmp	r2, #64

@@ -7,7 +7,7 @@ F_080DA6AC:
     ldrh	r5, [r4, #8]
     add	r0, r5, #0
     movs	r1, #12
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     movs	r0, #1
@@ -21,7 +21,7 @@ F_080DA6AC:
     bne	.L_skip_2
     add	r0, r5, #0
     movs	r1, #12
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #11
@@ -41,7 +41,7 @@ F_080DA6AC:
     ldr	r7, =scene_card_rotation_winged_kuriboh
     add	r0, r5, #0
     movs	r1, #12
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #11
@@ -55,7 +55,7 @@ F_080DA6AC:
     ldr	r4, =card_rotation_table
     lsr	r0, r1, #1
     movs	r1, #70
-    bl	F_080F24A4
+    bl	__modsi3
     add	r1, r6, #0
     add	r1, #17
     add	r0, r0, r1
@@ -66,7 +66,7 @@ F_080DA6AC:
 .L_skip_2:
     ldrh	r0, [r6, #8]
     movs	r1, #12
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r7

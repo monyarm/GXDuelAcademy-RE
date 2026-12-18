@@ -9,7 +9,7 @@ F_080DA768:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r1, #6
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip

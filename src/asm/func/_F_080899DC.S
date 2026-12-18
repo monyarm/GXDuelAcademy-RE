@@ -55,7 +55,7 @@ F_080899DC:
     movs	r1, #250
     lsl	r1, r1, #5
     add	r0, r5, #0
-    bl	F_080F240C
+    bl	__divsi3
     add	r5, r0, #0
     cmp	r5, #200
     ble	.L_skip_2
@@ -556,7 +556,7 @@ F_080899DC:
     movs	r1, #250
     lsl	r1, r1, #5
     add	r0, r5, #0
-    bl	F_080F240C
+    bl	__divsi3
     add	r5, r0, #0
     movs	r2, #150
     lsl	r2, r2, #1

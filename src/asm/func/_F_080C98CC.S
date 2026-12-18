@@ -24,7 +24,7 @@ F_080C98CC:
     add	r1, r1, r5
     mov	r8, r1
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     add	r1, r0, #0
     add	r1, #3
     lsl	r1, r1, #16
@@ -41,7 +41,7 @@ F_080C98CC:
 .L_skip:
     mov	r0, r9
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     add	r1, #3
     lsl	r1, r1, #16

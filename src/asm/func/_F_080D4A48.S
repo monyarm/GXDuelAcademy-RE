@@ -30,7 +30,7 @@ F_080D4A48:
 .L_loop_2:
     add	r0, r4, #0
     movs	r1, #3
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     add	r7, r4, #1

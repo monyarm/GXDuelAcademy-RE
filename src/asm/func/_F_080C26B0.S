@@ -20,7 +20,7 @@ F_080C26B0:
 .L_skip:
     ldrh	r0, [r5, #18]
     movs	r1, #48
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     ldr	r6, =UnkRam_0203B710
@@ -70,7 +70,7 @@ F_080C26B0:
 .L_skip_4:
     ldrh	r0, [r5, #18]
     movs	r1, #6
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldrh	r6, [r6, #6]
@@ -84,7 +84,7 @@ F_080C26B0:
 .L_skip_5:
     ldrh	r0, [r5, #18]
     movs	r1, #6
-    bl	F_080F2574
+    bl	__udivsi3
     movs	r1, #7
     and	r0, r1
     add	r1, r4, #0

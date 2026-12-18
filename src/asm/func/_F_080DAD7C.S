@@ -26,7 +26,7 @@ F_080DAD7C:
 .L_skip_3:
     ldrh	r0, [r4, #14]
     movs	r1, #96
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_5

@@ -243,7 +243,7 @@ F_080BFB2C:
     lsr	r0, r0, #24
     add	r0, #2
     movs	r1, #3
-    bl	F_080F24A4
+    bl	__modsi3
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -293,7 +293,7 @@ F_080BFB2C:
     lsr	r0, r0, #24
     add	r0, #1
     movs	r1, #3
-    bl	F_080F24A4
+    bl	__modsi3
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16

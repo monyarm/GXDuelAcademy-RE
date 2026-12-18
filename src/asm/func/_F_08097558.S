@@ -159,7 +159,7 @@ F_08097558:
     add	r4, r4, r0
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #24
     lsr	r5, r0, #24
     cmp	r5, #0

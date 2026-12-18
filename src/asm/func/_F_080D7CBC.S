@@ -15,7 +15,7 @@ F_080D7CBC:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #6
     bne	.L_skip
     movs	r4, #1

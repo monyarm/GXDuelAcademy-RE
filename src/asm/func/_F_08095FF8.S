@@ -317,7 +317,7 @@ F_08095FF8:
 .L_skip_13:
     add	r0, r6, #0
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     add	r5, r0, #0
     lsl	r4, r5, #2
     add	r4, r4, r5
@@ -326,7 +326,7 @@ F_08095FF8:
     add	r4, #24
     add	r0, r6, #0
     movs	r1, #10
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r1, r0, #3
     add	r1, r1, r0
     lsl	r1, r1, #17
@@ -397,7 +397,7 @@ F_08095FF8:
     orr	r6, r3
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #0
     lsl	r4, r4, #1
     movs	r0, #224
@@ -405,7 +405,7 @@ F_08095FF8:
     add	r4, r4, r0
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #6
     add	r4, r4, r0
     mov	r1, r8

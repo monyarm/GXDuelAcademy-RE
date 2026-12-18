@@ -62,7 +62,7 @@ F_080DBD58:
 .L_skip:
     add	r0, r6, #0
     movs	r1, #6
-    bl	F_080F2574
+    bl	__udivsi3
     add	r0, #3
     cmp	r4, r0
     bcc	.L_loop

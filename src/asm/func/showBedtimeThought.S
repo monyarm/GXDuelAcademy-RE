@@ -20,7 +20,7 @@ ShowBedtimeThought:
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #5
     beq	.L_skip_2
     cmp	r0, #6

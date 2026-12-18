@@ -52,7 +52,7 @@ F_0807DE38:
 .L_skip_5:
     sub	r1, r0, #1
     movs	r0, #104
-    bl	F_080F240C
+    bl	__divsi3
     ldr	r1, =DuelFieldState
     add	r1, #42
     ldrb	r1, [r1, #0]
@@ -93,7 +93,7 @@ F_0807DE38:
 .L_skip_8:
     sub	r1, r0, #1
     movs	r0, #64
-    bl	F_080F240C
+    bl	__divsi3
     ldr	r1, =DuelFieldState
     add	r1, #42
     ldrb	r1, [r1, #0]

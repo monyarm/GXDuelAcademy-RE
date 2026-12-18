@@ -30,7 +30,7 @@ F_080D5940:
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     strb	r0, [r4, #0]
     movs	r0, #0
     bl	F_080E6D88
@@ -58,7 +58,7 @@ F_080D5940:
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     strb	r0, [r4, #0]
     movs	r0, #0
     bl	F_080E6D88

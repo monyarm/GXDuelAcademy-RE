@@ -29,7 +29,7 @@ F_0808EE60:
     orr	r4, r7
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #1
     movs	r2, #224
     lsl	r2, r2, #1
@@ -54,7 +54,7 @@ F_0808EE60:
     sub	r6, #12
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     add	r5, r0, #0
     cmp	r5, #0
     bne	.L_loop

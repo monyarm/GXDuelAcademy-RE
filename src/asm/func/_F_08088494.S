@@ -258,7 +258,7 @@ F_08088494:
 .L_skip_15:
     mov	r0, r9
     movs	r1, #6
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r4, #58
@@ -271,7 +271,7 @@ F_08088494:
     add	r7, r0, r5
     mov	r0, r8
     movs	r1, #6
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mul	r4, r0

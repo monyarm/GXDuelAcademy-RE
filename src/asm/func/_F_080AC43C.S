@@ -11,7 +11,7 @@ F_080AC43C:
     lsr	r7, r3, #16
     movs	r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #48
     strb	r0, [r6, #0]
     movs	r3, #2

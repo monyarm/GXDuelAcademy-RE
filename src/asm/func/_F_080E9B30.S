@@ -132,7 +132,7 @@ F_080E9B30:
     add	r0, r0, r2
     lsl	r1, r1, #28
     lsr	r1, r1, #28
-    bl	F_080F24A4
+    bl	__modsi3
     add	r1, r0, #0
     movs	r0, #20
     bl	F_080EACBC
@@ -144,7 +144,7 @@ F_080E9B30:
     add	r0, r0, r2
     lsl	r1, r1, #28
     lsr	r1, r1, #28
-    bl	F_080F24A4
+    bl	__modsi3
     add	r2, r0, #0
     movs	r0, #0
     movs	r1, #20
@@ -207,7 +207,7 @@ F_080E9B30:
     add	r0, r0, r2
     lsl	r1, r1, #28
     lsr	r1, r1, #28
-    bl	F_080F24A4
+    bl	__modsi3
     add	r1, r0, #0
     add	r0, r7, #0
     bl	F_080EACBC
@@ -219,7 +219,7 @@ F_080E9B30:
     add	r0, r0, r2
     lsl	r1, r1, #28
     lsr	r1, r1, #28
-    bl	F_080F24A4
+    bl	__modsi3
     add	r2, r0, #0
     movs	r0, #0
     add	r1, r7, #0
@@ -236,7 +236,7 @@ F_080E9B30:
     add	r0, r0, r2
     lsl	r1, r1, #28
     lsr	r1, r1, #28
-    bl	F_080F24A4
+    bl	__modsi3
     add	r1, r0, #0
     add	r0, r4, #0
     bl	F_080EACBC
@@ -251,7 +251,7 @@ F_080E9B30:
     add	r0, r0, r2
     lsl	r1, r1, #28
     lsr	r1, r1, #28
-    bl	F_080F24A4
+    bl	__modsi3
     add	r2, r0, #0
     movs	r0, #0
     add	r1, r4, #0

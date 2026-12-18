@@ -121,7 +121,7 @@ F_080B2D54:
     lsr	r0, r0, #20
     add	r0, r5, r0
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     movs	r1, #58
     mul	r0, r1
     ldr	r2, =0x0000029E

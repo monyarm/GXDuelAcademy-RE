@@ -32,7 +32,7 @@ F_080D6CC0:
     lsl	r0, r2, #1
     add	r0, r0, r2
     lsl	r0, r0, #3
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r6, r0, #16
 .L_skip_2:

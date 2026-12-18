@@ -16,7 +16,7 @@ F_080C7214:
 .L_loop:
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #170
     movs	r2, #192
     lsl	r2, r2, #6
@@ -25,7 +25,7 @@ F_080C7214:
     strh	r0, [r6, #0]
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     sub	r6, #2
@@ -48,7 +48,7 @@ F_080C7214:
 .L_skip_2:
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #170
     movs	r2, #192
     lsl	r2, r2, #6
@@ -58,7 +58,7 @@ F_080C7214:
     sub	r6, #2
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     cmp	r5, #0

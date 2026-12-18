@@ -18,7 +18,7 @@ F_080A99A8:
     lsr	r0, r0, #26
     add	r0, #25
     movs	r1, #26
-    bl	F_080F24A4
+    bl	__modsi3
     movs	r1, #63
     and	r0, r1
     movs	r1, #64
@@ -41,7 +41,7 @@ F_080A99A8:
     lsr	r0, r0, #26
     add	r0, #1
     movs	r1, #26
-    bl	F_080F24A4
+    bl	__modsi3
     movs	r1, #63
     and	r0, r1
     movs	r1, #64

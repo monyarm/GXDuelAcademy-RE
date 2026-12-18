@@ -18,7 +18,7 @@ F_080B30C0:
 .L_skip:
     add	r0, r4, #0
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #0
     ldr	r1, =TextState
     movs	r0, #2

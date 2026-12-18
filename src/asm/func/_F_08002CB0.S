@@ -48,7 +48,7 @@ F_08002CB0:
     beq	.L_skip_3
     sub	r0, #48
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     b	.L_skip_4
     .ltorg
 .L_skip_2:
@@ -93,7 +93,7 @@ F_08002CB0:
     beq	.L_skip_6
     sub	r0, #48
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     b	.L_skip_7
     .ltorg
 .L_skip_5:

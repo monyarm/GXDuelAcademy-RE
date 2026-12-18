@@ -193,7 +193,7 @@ F_080B986C:
     add	r0, r3, #0
     movs	r1, #7
 .L_skip_13:
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r4, r0, #0
@@ -232,7 +232,7 @@ F_080B986C:
     add	r0, r3, #0
     movs	r1, #7
 .L_skip_16:
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     lsl	r0, r0, #17

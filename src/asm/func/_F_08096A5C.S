@@ -63,7 +63,7 @@ F_08096A5C:
     bls	.L_skip_2
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #23
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -98,7 +98,7 @@ F_08096A5C:
     bls	.L_skip_5
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #36
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -135,7 +135,7 @@ F_08096A5C:
     bls	.L_skip_8
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #49
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -188,14 +188,14 @@ F_08096A5C:
 .L_skip_10:
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r0, r0, #16
     cmp	r0, #9
     bls	.L_skip_12
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #23
     b	.L_skip_13
 .L_skip_12:
@@ -221,14 +221,14 @@ F_08096A5C:
     bls	.L_skip_14
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r0, r0, #16
     cmp	r0, #9
     bls	.L_skip_15
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #36
     b	.L_skip_16
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -256,14 +256,14 @@ F_08096A5C:
     bcs	.L_skip_17
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r0, r0, #16
     cmp	r0, #9
     bls	.L_skip_18
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #49
     b	.L_skip_19
     .ltorg
@@ -279,7 +279,7 @@ F_08096A5C:
     strh	r4, [r2, #0]
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r5, r0, #16
 .L_skip_11:
@@ -332,14 +332,14 @@ F_08096A5C:
 .L_skip_21:
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r0, r0, #16
     cmp	r0, #9
     bls	.L_skip_23
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #23
     b	.L_skip_24
 .L_skip_23:
@@ -365,14 +365,14 @@ F_08096A5C:
     bls	.L_skip_25
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r0, r0, #16
     cmp	r0, #9
     bls	.L_skip_26
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #36
     b	.L_skip_27
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -400,14 +400,14 @@ F_08096A5C:
     bcs	.L_skip_28
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r0, r0, #16
     cmp	r0, #9
     bls	.L_skip_29
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #49
     b	.L_skip_30
     .ltorg
@@ -423,7 +423,7 @@ F_08096A5C:
     strh	r4, [r2, #0]
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r5, r0, #16
 .L_skip_22:

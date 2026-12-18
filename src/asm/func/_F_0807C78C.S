@@ -65,7 +65,7 @@ F_0807C78C:
 .L_skip_3:
     sub	r1, r5, #1
     movs	r0, #95
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #24
     lsr	r6, r0, #24
     b	.L_skip_5

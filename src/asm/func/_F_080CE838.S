@@ -834,7 +834,7 @@ F_080CE838:
     ldr	r4, [r6, #0]
     add	r0, r4, r5
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #6
     bne	.L_skip_19
     add	r5, #2
@@ -904,7 +904,7 @@ F_080CE838:
     ldr	r4, [r6, #0]
     add	r0, r4, r5
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #6
     bne	.L_skip_21
     add	r5, #2
@@ -918,7 +918,7 @@ F_080CE838:
     ldr	r0, [r6, #0]
     add	r0, r0, r5
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #6
     bne	.L_loop_4
     add	r5, #2
@@ -991,7 +991,7 @@ F_080CE838:
     ldr	r0, [r7, #0]
     add	r0, r0, r5
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #6
     bne	.L_skip_23
     add	r5, #2

@@ -15,7 +15,7 @@ F_08090960:
 .L_loop:
     add	r4, #1
     movs	r1, #10
-    bl	F_080F240C
+    bl	__divsi3
     cmp	r0, #0
     bne	.L_loop
     movs	r0, #64

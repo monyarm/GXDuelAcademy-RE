@@ -72,7 +72,7 @@ F_080B6710:
     ldrh	r2, [r2, #0]
     add	r0, r2, r4
     movs	r1, #14
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     str	r0, [sp, #4]

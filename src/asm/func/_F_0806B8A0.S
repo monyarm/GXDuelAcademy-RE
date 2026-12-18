@@ -89,7 +89,7 @@ F_0806B8A0:
     and	r1, r2
     lsl	r1, r1, #1
     orr	r1, r3
-    bl	F_080F24A4
+    bl	__modsi3
     add	r0, r0, r4
     ldr	r2, =0x00002824
     add	r1, r5, r2

@@ -71,7 +71,7 @@ F_0806BB08:
     and	r1, r4
     lsl	r1, r1, #1
     orr	r1, r2
-    bl	F_080F24A4
+    bl	__modsi3
     movs	r2, #1
     cmp	r5, #0
     beq	.L_skip_4

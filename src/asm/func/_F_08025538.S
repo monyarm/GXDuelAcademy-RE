@@ -22,7 +22,7 @@ F_08025538:
     lsr	r5, r0, #31
     lsr	r0, r1, #17
     movs	r1, #60
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     movs	r7, #0

@@ -70,7 +70,7 @@ F_0807EEC4:
     sub	r1, r7, #1
     movs	r0, #64
 .L_skip_4:
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     mov	r9, r0

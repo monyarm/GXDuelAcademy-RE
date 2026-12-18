@@ -167,7 +167,7 @@ F_08094708:
     ldr	r4, =PLTT + 0x140
     bl	F_080E5740
     movs	r1, #5
-    bl	F_080F24A4
+    bl	__modsi3
     add	r1, r0, #0
     lsl	r1, r1, #5
     ldr	r0, =fx_cutin_backdrop_pal_blue

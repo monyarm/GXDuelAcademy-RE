@@ -5,7 +5,7 @@ F_080DA870:
     ldr	r5, =UnkRam_02019E60
     ldrh	r0, [r5, #14]
     movs	r1, #96
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_return

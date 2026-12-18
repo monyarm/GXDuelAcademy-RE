@@ -22,7 +22,7 @@ F_080D1D14:
     movs	r0, #43
     mul	r0, r7
     mov	r1, r8
-    bl	F_080F240C
+    bl	__divsi3
     str	r0, [sp, #0]
 .L_skip:
     neg	r0, r7
@@ -45,7 +45,7 @@ F_080D1D14:
     lsl	r0, r7, #4
     mov	r1, r8
     str	r2, [sp, #4]
-    bl	F_080F240C
+    bl	__divsi3
     add	r4, r4, r0
     lsl	r4, r4, #1
     ldr	r3, =sine_table
@@ -86,7 +86,7 @@ F_080D1D14:
     ldr	r4, =sine_table
     lsl	r0, r7, #4
     mov	r1, r8
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, #64
     lsl	r0, r0, #1
     add	r0, r0, r4
@@ -115,7 +115,7 @@ F_080D1D14:
     mul	r0, r7
     lsl	r0, r0, #17
     lsr	r0, r0, #7
-    bl	F_080F240C
+    bl	__divsi3
     movs	r2, #128
     lsl	r2, r2, #1
     add	r0, r0, r2
@@ -145,7 +145,7 @@ F_080D1D14:
     lsl	r0, r0, #17
     lsr	r0, r0, #8
     mov	r1, r8
-    bl	F_080F240C
+    bl	__divsi3
     movs	r1, #128
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -157,7 +157,7 @@ F_080D1D14:
     add	r0, r0, r1
     lsl	r0, r0, #2
     add	r1, r4, #0
-    bl	F_080F240C
+    bl	__divsi3
     sub	r0, r5, r0
     mov	r3, r9
     lsl	r1, r3, #16
@@ -177,7 +177,7 @@ F_080D1D14:
     lsl	r0, r0, #18
     lsr	r0, r0, #7
     mov	r1, r8
-    bl	F_080F240C
+    bl	__divsi3
     movs	r1, #128
     lsl	r1, r1, #1
     add	r0, r0, r1
@@ -189,7 +189,7 @@ F_080D1D14:
     add	r0, r0, r1
     lsl	r0, r0, #2
     add	r1, r4, #0
-    bl	F_080F240C
+    bl	__divsi3
     sub	r5, r5, r0
     mov	r3, r9
     lsl	r0, r3, #16

@@ -82,7 +82,7 @@ F_080C6604:
     add	r0, r0, r1
     lsl	r0, r0, #5
     movs	r1, #11
-    bl	F_080F240C
+    bl	__divsi3
     add	r5, r0, #0
     add	r5, #64
 .L_skip_6:

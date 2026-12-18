@@ -44,11 +44,11 @@ F_08071AF8:
     ldr	r4, [r5, #0]
     bl	F_080E5740
     movs	r1, #120
-    bl	F_080F24A4
+    bl	__modsi3
     mul	r4, r0
     add	r0, r4, #0
     movs	r1, #100
-    bl	F_080F240C
+    bl	__divsi3
     str	r0, [r5, #0]
 .L_skip:
     add	r6, #1

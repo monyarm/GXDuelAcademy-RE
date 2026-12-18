@@ -55,7 +55,7 @@ F_080A8A88:
     beq	.L_skip_7
     add	r0, r1, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     movs	r1, #63
     and	r0, r1
     movs	r1, #64

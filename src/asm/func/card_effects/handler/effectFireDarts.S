@@ -40,7 +40,7 @@ EffectFireDarts:
     add	r6, #9
     add	r4, r6, r4
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     add	r0, #1
     strb	r0, [r4, #0]
     movs	r0, #1

@@ -516,7 +516,7 @@ F_08082A04:
     lsr	r0, r1, #24
     lsl	r0, r0, #1
     movs	r1, #3
-    bl	F_080F240C
+    bl	__divsi3
     add	r4, r6, #0
     add	r4, #28
     movs	r1, #152

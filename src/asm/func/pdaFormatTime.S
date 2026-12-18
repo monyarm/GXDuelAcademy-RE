@@ -10,7 +10,7 @@ PdaFormatTime:
     lsr	r6, r2, #16
     add	r0, r5, #0
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     add	r2, sp, #4

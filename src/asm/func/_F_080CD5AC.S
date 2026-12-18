@@ -18,7 +18,7 @@ F_080CD5AC:
     ldr	r0, [r0, #0]
     add	r0, r0, r3
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     str	r0, [sp, #108]
     ldr	r5, =0x00004CE8
     add	r4, r4, r5

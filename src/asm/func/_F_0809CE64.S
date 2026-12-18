@@ -669,7 +669,7 @@ F_0809CE64:
 .L_skip_31:
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #3
 .L_loop_9:
     ldr	r1, =stat_font
@@ -683,7 +683,7 @@ F_0809CE64:
 .L_skip_32:
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     add	r5, r0, #0
     add	r4, #1
     cmp	r4, #3
@@ -697,7 +697,7 @@ F_0809CE64:
 .L_skip_33:
     add	r0, r6, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #3
     ldr	r1, =stat_font
     add	r0, r0, r1
@@ -710,7 +710,7 @@ F_0809CE64:
 .L_skip_34:
     add	r0, r6, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     add	r6, r0, #0
     add	r4, #1
     cmp	r4, #3
@@ -740,7 +740,7 @@ F_0809CE64:
     beq	.L_skip_39
     sub	r0, #48
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     b	.L_skip_40
     .ltorg
 .L_skip_38:
@@ -784,7 +784,7 @@ F_0809CE64:
     beq	.L_skip_42
     sub	r0, #48
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     b	.L_skip_43
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

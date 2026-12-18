@@ -9,7 +9,7 @@ s32 F_080C6B00(void) {
     u16 *p0;
     v0 = GetCardCollectionCount(0);
     p0 = (u16 *)&PdaScreen;
-    p0[6] = F_080F240C(v0 * 124 + v0 << 3, card_total_number);
+    p0[6] = __divsi3(v0 * 124 + v0 << 3, card_total_number);
     p0[7] = GetTimedDuelClearCount() * 5;
     p0[3] = GetDuelStatByType(0, 1);
     p0[4] = GetDuelStatByType(0, 2);

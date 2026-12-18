@@ -88,7 +88,7 @@ F_0809E95C:
     add	r0, r0, r4
     ldr	r0, [r0, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #5
     bne	.L_skip_4
     bl	F_080E6E10

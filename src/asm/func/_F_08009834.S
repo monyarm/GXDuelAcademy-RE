@@ -314,7 +314,7 @@ F_08009834:
     ldrh	r4, [r6, #0]
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     lsl	r0, r1, #2
@@ -346,7 +346,7 @@ F_08009834:
     ldrh	r4, [r5, #0]
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     lsl	r0, r1, #2

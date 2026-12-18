@@ -1,6 +1,6 @@
-.file "_F_080F240C.S"
+.file "divsi3.S"
 .thumb
-F_080F240C:
+__divsi3:
 @ stays asm: libgcc lib1funcs.asm __divsi3
     cmp	r1, #0
     beq	.L_skip
@@ -92,7 +92,7 @@ F_080F2492:
 .L_skip:
     push	{lr}
 F_080F2496:
-    bl	MovPcLr
+    bl	__div0
     movs	r0, #0
     pop	{pc}
     .hword 0x0000   @ pad to 4-byte boundary

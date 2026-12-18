@@ -48,7 +48,7 @@ F_08088760:
     add	r4, r0, r7
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     ldr	r2, =0x000002E6
     add	r1, r0, r2
     orr	r1, r5
@@ -63,7 +63,7 @@ F_08088760:
     ble	.L_skip_2
     add	r0, r4, #1
     movs	r1, #10
-    bl	F_080F240C
+    bl	__divsi3
     ldr	r2, =0x000002E5
     add	r1, r0, r2
     orr	r1, r5

@@ -426,7 +426,7 @@ F_0807FEB4:
 .L_skip_34:
     ldrh	r0, [r4, #8]
     ldr	r1, [sp, #28]
-    bl	F_080F240C
+    bl	__divsi3
 .L_skip_35:
     strh	r0, [r4, #4]
     movs	r0, #2
@@ -576,7 +576,7 @@ F_0807FEB4:
 .L_skip_50:
     ldrh	r0, [r4, #8]
     add	r1, r5, #0
-    bl	F_080F240C
+    bl	__divsi3
 .L_skip_51:
     strh	r0, [r4, #4]
     movs	r0, #2
@@ -640,13 +640,13 @@ F_0807FEB4:
     ldrh	r5, [r4, #6]
     mul	r0, r5
     movs	r1, #12
-    bl	F_080F240C
+    bl	__divsi3
     str	r0, [sp, #36]
     movs	r3, #14
     ldrsh	r0, [r4, r3]
     mul	r0, r5
     movs	r1, #12
-    bl	F_080F240C
+    bl	__divsi3
     add	r6, r0, #0
     cmp	r5, #5
     bls	.L_skip_55
@@ -658,7 +658,7 @@ F_0807FEB4:
     movs	r0, #170
     mul	r0, r5
     movs	r1, #6
-    bl	F_080F240C
+    bl	__divsi3
     add	r2, r0, #0
     movs	r0, #128
     lsl	r0, r0, #1
@@ -728,7 +728,7 @@ F_0807FEB4:
     ldrh	r0, [r0, #6]
     lsl	r0, r0, #5
     movs	r1, #12
-    bl	F_080F240C
+    bl	__divsi3
     add	r3, r5, r0
     orr	r3, r4
     b	.L_skip_63

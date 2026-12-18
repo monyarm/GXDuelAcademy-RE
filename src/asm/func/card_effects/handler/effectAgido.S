@@ -42,7 +42,7 @@ EffectAgido:
 .L_skip_4:
     bl	F_080E5740
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     add	r0, #1
     strb	r0, [r6, #9]
     movs	r0, #1

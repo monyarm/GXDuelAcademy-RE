@@ -10,11 +10,11 @@ F_080D62F0:
     lsl	r2, r2, #1
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r1, #14
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     cmp	r3, #7

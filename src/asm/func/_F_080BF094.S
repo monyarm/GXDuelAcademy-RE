@@ -9,7 +9,7 @@ F_080BF094:
     ldrh	r5, [r0, #44]
     add	r0, r5, #0
     movs	r1, #18
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     lsl	r4, r0, #1

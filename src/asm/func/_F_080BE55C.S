@@ -34,23 +34,23 @@ F_080BE55C:
     bgt	.L_skip_2
     add	r0, r6, #0
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #0
     add	r0, r6, #0
     movs	r1, #10
-    bl	F_080F240C
+    bl	__divsi3
     b	.L_skip_3
 .L_skip_2:
     add	r5, r6, #0
     sub	r5, #20
     add	r0, r5, #0
     movs	r1, #5
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #0
     lsl	r4, r4, #1
     add	r0, r5, #0
     movs	r1, #5
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, #2
 .L_skip_3:
     lsl	r0, r0, #5

@@ -40,7 +40,7 @@ F_08072250:
     bl	F_080E5740
     ldr	r1, =card_total_number
     ldrh	r1, [r1, #0]
-    bl	F_080F24A4
+    bl	__modsi3
     add	r0, #1
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -78,26 +78,26 @@ F_08072250:
     add	r0, r1, r2
     lsl	r0, r0, #1
     movs	r1, #9
-    bl	F_080F240C
+    bl	__divsi3
     mov	r9, r0
     ldr	r1, [sp, #24]
     ldr	r2, [sp, #8]
     add	r0, r1, r2
     lsl	r0, r0, #1
     movs	r1, #9
-    bl	F_080F240C
+    bl	__divsi3
     add	r7, r0, #0
     ldr	r1, [sp, #12]
     ldr	r2, [sp, #4]
     add	r0, r1, r2
     movs	r1, #5
-    bl	F_080F240C
+    bl	__divsi3
     add	r6, r0, #0
     ldr	r1, [sp, #20]
     ldr	r2, [sp, #8]
     add	r0, r1, r2
     movs	r1, #5
-    bl	F_080F240C
+    bl	__divsi3
     add	r5, r0, #0
     cmp	r6, r4
     bgt	.L_skip_3

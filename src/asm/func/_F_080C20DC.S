@@ -13,7 +13,7 @@ F_080C20DC:
     add	r0, r0, r2
     lsl	r0, r0, #2
     movs	r1, #192
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     movs	r7, #24
@@ -28,7 +28,7 @@ F_080C20DC:
 .L_loop:
     add	r0, r6, #0
     movs	r1, #3
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #0
     lsl	r0, r4, #5
     add	r0, #134
@@ -46,7 +46,7 @@ F_080C20DC:
     lsr	r5, r0, #16
     add	r0, r5, #0
     movs	r1, #192
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     cmp	r4, #2

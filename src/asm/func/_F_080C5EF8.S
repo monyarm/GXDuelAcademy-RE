@@ -107,7 +107,7 @@ F_080C5EF8:
     beq	.L_skip_9
     add	r0, r3, #0
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -139,7 +139,7 @@ F_080C5EF8:
     lsl	r4, r5, #22
     lsr	r0, r4, #24
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_10
@@ -173,7 +173,7 @@ F_080C5EF8:
     cmp	r0, #1
     bls	.L_skip_11
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #2
@@ -226,7 +226,7 @@ F_080C5EF8:
     sub	r4, #1
     lsr	r0, r5, #24
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     sub	r4, r4, r0
     movs	r0, #255
     and	r4, r0
@@ -253,7 +253,7 @@ F_080C5EF8:
     cmp	r0, #5
     bhi	.L_skip_16
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #2
@@ -304,7 +304,7 @@ F_080C5EF8:
     add	r4, #2
     lsr	r0, r5, #24
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     sub	r4, r4, r0
     movs	r0, #255
     and	r4, r0

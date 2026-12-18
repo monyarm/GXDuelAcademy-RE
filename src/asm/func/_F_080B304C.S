@@ -5,7 +5,7 @@ F_080B304C:
     add	r4, r0, #0
     add	r5, r1, #0
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #0
     ldr	r1, =TextState
     movs	r0, #2

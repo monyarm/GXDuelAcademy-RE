@@ -57,7 +57,7 @@ F_080B440C:
     add	r0, r4, #0
     movs	r1, #10
 .L_skip_3:
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     add	r3, r1, #0
@@ -119,7 +119,7 @@ F_080B440C:
     add	r0, r2, #0
     movs	r1, #7
 .L_skip_8:
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     ldr	r7, =0x0000E188

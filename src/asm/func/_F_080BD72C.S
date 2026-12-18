@@ -26,7 +26,7 @@ F_080BD72C:
     movs	r7, #0
     mov	r0, r8
     movs	r1, #3
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     str	r0, [sp, #0]
@@ -37,7 +37,7 @@ F_080BD72C:
 .L_loop_2:
     bl	F_080E5740
     mov	r1, sl
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     movs	r2, #0
@@ -105,7 +105,7 @@ F_080BD72C:
     bl	F_080E5740
     ldr	r1, =card_total_number
     ldrh	r1, [r1, #0]
-    bl	F_080F24A4
+    bl	__modsi3
     add	r0, #1
     lsl	r0, r0, #16
     lsr	r4, r0, #16
@@ -135,13 +135,13 @@ F_080BD72C:
 .L_loop_4:
     bl	F_080E5740
     mov	r1, r8
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     bl	F_080E5740
     mov	r1, r8
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     lsl	r0, r4, #1
@@ -152,7 +152,7 @@ F_080BD72C:
     bne	.L_skip_8
     add	r0, r1, #1
     mov	r1, r8
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r1, r0, #16
 .L_skip_8:

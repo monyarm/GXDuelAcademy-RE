@@ -39,7 +39,7 @@ F_080DED44:
 .L_loop:
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     add	r3, r0, #0
     lsl	r1, r5, #24
     lsr	r1, r1, #24
@@ -52,7 +52,7 @@ F_080DED44:
     sub	r5, r5, r0
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_080F240C
+    bl	__divsi3
     add	r4, r0, #0
     cmp	r4, #0
     bne	.L_loop

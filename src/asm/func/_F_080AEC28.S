@@ -44,7 +44,7 @@ F_080AEC28:
     add	r0, r4, #0
     movs	r1, #7
 .L_skip_3:
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     ldr	r2, =0x0000E188

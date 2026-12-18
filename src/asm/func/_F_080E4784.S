@@ -105,7 +105,7 @@ F_080E4784:
     beq	.L_skip_11
     ldrb	r0, [r5, #2]
     ldrb	r1, [r4, #14]
-    bl	F_080F2574
+    bl	__udivsi3
     b	.L_skip_10
 .L_skip_11:
     movs	r0, #1

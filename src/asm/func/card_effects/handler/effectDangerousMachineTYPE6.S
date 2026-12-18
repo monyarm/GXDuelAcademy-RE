@@ -76,7 +76,7 @@ EffectDangerousMachineTYPE6:
 .L_skip_30:
     bl	F_080E5740
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     add	r0, #1
     strb	r0, [r4, #10]
     movs	r0, #1

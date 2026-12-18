@@ -27,7 +27,7 @@ F_080CB360:
     cmp	r0, #91
     bls	.L_skip_3
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #6
     bne	.L_skip_3
     ldr	r0, =0x0000384D

@@ -28,7 +28,7 @@ F_080D72D0:
 .L_loop:
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     sub	r1, r6, #7
@@ -48,7 +48,7 @@ F_080D72D0:
     bl	F_080E2DF4
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     add	r5, r0, #0
     cmp	r5, #0
     bne	.L_skip

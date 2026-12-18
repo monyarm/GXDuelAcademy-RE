@@ -235,12 +235,12 @@ F_08095080:
     sub	r5, r6, #1
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #0
     lsl	r4, r4, #1
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #6
     movs	r1, #224
     lsl	r1, r1, #2
@@ -307,12 +307,12 @@ F_08095080:
     sub	r5, r6, #1
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #0
     lsl	r4, r4, #1
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #6
     movs	r1, #224
     lsl	r1, r1, #2

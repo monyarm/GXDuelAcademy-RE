@@ -949,7 +949,7 @@ F_080CDB68:
     add	r4, r0, r1
     ldr	r0, [r4, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #6
     bne	.L_skip_57
     movs	r0, #153
@@ -995,7 +995,7 @@ F_080CDB68:
     add	r4, r0, r1
     ldr	r0, [r4, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     add	r5, r0, #0
     cmp	r5, #6
     bne	.L_skip_3

@@ -1,71 +1,62 @@
-.file "_F_080F24A4.S"
+.file "umodsi3.S"
 .thumb
-F_080F24A4:
-@ stays asm: libgcc lib1funcs.asm __modsi3
-    movs	r3, #1
+@ stays asm: libgcc lib1funcs.asm __umodsi3
+__umodsi3:
     cmp	r1, #0
     beq	.L_skip
-    bpl	F_080F24AE
-    neg	r1, r1
-F_080F24AE:
-    push	{r4}
-    push	{r0}
-    cmp	r0, #0
-    bpl	.L_skip_2
-    neg	r0, r0
-.L_skip_2:
+    movs	r3, #1
     cmp	r0, r1
-    bcc	.L_return
+    bcs	.L_skip_2
+    mov	pc, lr
+.L_skip_2:
+    push	{r4}
     movs	r4, #1
     lsl	r4, r4, #28
 .L_loop:
     cmp	r1, r4
     bcs	.L_skip_3
     cmp	r1, r0
-F_080F24C6:
     bcs	.L_skip_3
     lsl	r1, r1, #4
-F_080F24CA:
     lsl	r3, r3, #4
     b	.L_loop
 .L_skip_3:
     lsl	r4, r4, #3
 .L_loop_2:
     cmp	r1, r4
-F_080F24D2:
-    bcs	F_080F24DE
+    bcs	.L_skip_4
     cmp	r1, r0
-    bcs	F_080F24DE
+    bcs	.L_skip_4
     lsl	r1, r1, #1
     lsl	r3, r3, #1
-F_080F24DC:
+F_080F261A:
     b	.L_loop_2
-F_080F24DE:
+.L_skip_4:
     movs	r2, #0
     cmp	r0, r1
-    bcc	.L_skip_4
+F_080F2620:
+    bcc	.L_skip_5
     sub	r0, r0, r1
-.L_skip_4:
+.L_skip_5:
     lsr	r4, r1, #1
     cmp	r0, r4
-F_080F24EA:
-    bcc	.L_skip_5
+    bcc	F_080F2636
     sub	r0, r0, r4
     mov	ip, r3
     movs	r4, #1
     ror	r3, r4
+F_080F2632:
     orr	r2, r3
-F_080F24F6:
     mov	r3, ip
-.L_skip_5:
+F_080F2636:
     lsr	r4, r1, #2
     cmp	r0, r4
     bcc	.L_skip_6
     sub	r0, r0, r4
+F_080F263E:
     mov	ip, r3
     movs	r4, #2
     ror	r3, r4
-F_080F2506:
     orr	r2, r3
     mov	r3, ip
 .L_skip_6:
@@ -75,9 +66,10 @@ F_080F2506:
     sub	r0, r0, r4
     mov	ip, r3
     movs	r4, #3
+F_080F2654:
     ror	r3, r4
     orr	r2, r3
-F_080F251A:
+F_080F2658:
     mov	r3, ip
 .L_skip_7:
     mov	ip, r3
@@ -86,30 +78,31 @@ F_080F251A:
     lsr	r3, r3, #4
     beq	.L_skip_8
     lsr	r1, r1, #4
-    b	F_080F24DE
+    b	.L_skip_4
 .L_skip_8:
     movs	r4, #14
     lsl	r4, r4, #28
     and	r2, r4
-    beq	.L_return
-F_080F2532:
+    bne	.L_skip_9
+    pop	{r4}
+    mov	pc, lr
+.L_skip_9:
     mov	r3, ip
     movs	r4, #3
     ror	r3, r4
     tst	r2, r3
-F_080F253A:
-    beq	.L_skip_9
+    beq	.L_skip_10
     lsr	r4, r1, #3
     add	r0, r0, r4
-.L_skip_9:
+.L_skip_10:
     mov	r3, ip
     movs	r4, #2
     ror	r3, r4
     tst	r2, r3
-    beq	.L_skip_10
+    beq	.L_skip_11
     lsr	r4, r1, #2
     add	r0, r0, r4
-.L_skip_10:
+.L_skip_11:
     mov	r3, ip
     movs	r4, #1
     ror	r3, r4
@@ -119,16 +112,10 @@ F_080F253A:
     add	r0, r0, r4
 .L_return:
     pop	{r4}
-    cmp	r4, #0
-    bpl	.L_return_2
-    neg	r0, r0
-.L_return_2:
-    pop	{r4}
     mov	pc, lr
 .L_skip:
     push	{lr}
-    bl	MovPcLr
+    bl	__div0
     movs	r0, #0
+F_080F26AA:
     pop	{pc}
-F_080F2572:
-    .hword 0x0000   @ pad to 4-byte boundary

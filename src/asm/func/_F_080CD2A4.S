@@ -37,7 +37,7 @@ F_080CD2A4:
     add	r5, r4, r1
     ldr	r0, [r5, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #1
     bls	.L_skip_3
     b	.L_skip_4
@@ -153,7 +153,7 @@ F_080CD2A4:
     add	r0, r4, r3
     ldr	r0, [r0, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #6
     bne	.L_skip_7
     ldr	r0, =0x0000384D
@@ -170,7 +170,7 @@ F_080CD2A4:
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #1
     bne	.L_skip_8
     ldr	r3, =0x0000384D

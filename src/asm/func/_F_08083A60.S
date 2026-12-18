@@ -58,7 +58,7 @@ F_08083A60:
     lsr	r0, r6, #24
     lsl	r0, r0, #4
     movs	r1, #56
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #1
     add	r0, r0, r4
     ldrh	r2, [r0, #0]
@@ -68,7 +68,7 @@ F_08083A60:
     asr	r4, r1, #8
     lsr	r0, r6, #24
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_9

@@ -66,7 +66,7 @@ F_080C23E4:
     movs	r1, #3
     and	r0, r1
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #6
     and	r4, r6
     orr	r4, r0

@@ -40,7 +40,7 @@ F_080993B4:
     orr	r4, r5
     add	r0, r6, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r2, r0, #0
     add	r2, #18
     mov	r1, r8
@@ -52,7 +52,7 @@ F_080993B4:
     bl	F_080E2DF4
     add	r0, r6, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     sub	r5, #5
@@ -73,7 +73,7 @@ F_080993B4:
     orr	r4, r1
     add	r0, r6, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r2, r0, #0
     add	r2, #18
     orr	r2, r5
@@ -87,7 +87,7 @@ F_080993B4:
     lsr	r7, r0, #16
     add	r0, r6, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     cmp	r6, #0

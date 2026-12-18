@@ -40,7 +40,7 @@ F_080AF0E8:
     add	r0, r4, #0
     movs	r1, #7
 .L_skip_3:
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #0

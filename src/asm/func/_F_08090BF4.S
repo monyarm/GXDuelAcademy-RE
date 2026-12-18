@@ -270,7 +270,7 @@ F_08090BF4:
 .L_skip_7:
     lsr	r1, r1, #28
     add	r0, r4, #0
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, #20
     movs	r1, #176
     lsl	r1, r1, #13

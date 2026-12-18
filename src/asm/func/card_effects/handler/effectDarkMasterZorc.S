@@ -56,7 +56,7 @@ EffectDarkMasterZorc:
     bl	F_08018850
     bl	F_080E5740
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #0
     add	r1, r4, #1
     movs	r0, #1

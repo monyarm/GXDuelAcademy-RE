@@ -152,7 +152,7 @@ F_0807303C:
     and	r1, r2
     lsl	r1, r1, #1
     orr	r1, r3
-    bl	F_080F24A4
+    bl	__modsi3
     ldr	r2, =0x0000532C
     add	r4, r4, r2
     add	r0, r0, r4

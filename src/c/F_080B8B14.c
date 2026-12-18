@@ -6,7 +6,7 @@ extern u8 CardListData_[] asm("CardListData");
 extern u8 ui_system_debug_font_pal[];
 
 void F_080E2DF4(u32 a, u32 b, u32 c);
-s32 F_080F24A4(s32 a, s32 b);
+s32 __modsi3(s32 a, s32 b);
 void LoadDataInWordChuncks(void *dst, void *src, s32 size);
 
 s32 F_080B811C(void);

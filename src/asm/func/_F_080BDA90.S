@@ -39,7 +39,7 @@ F_080BDA90:
     mov	r1, r8
     ldr	r0, [r1, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #1
     bne	.L_skip
     b	.L_skip_5
@@ -47,7 +47,7 @@ F_080BDA90:
     mov	r2, r8
     ldr	r0, [r2, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #6
     bne	.L_skip
 .L_skip_5:
@@ -82,7 +82,7 @@ F_080BDA90:
     add	r4, r5, r2
     ldr	r0, [r4, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #1
     bne	.L_return
     movs	r6, #0
@@ -95,12 +95,12 @@ F_080BDA90:
     mov	r1, r9
     ldr	r0, [r1, #0]
     movs	r1, #7
-    bl	F_080F2574
+    bl	__udivsi3
     add	r0, #1
     ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
     add	r1, r7, r1
     ldrh	r1, [r1, #10]
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     cmp	r6, #25

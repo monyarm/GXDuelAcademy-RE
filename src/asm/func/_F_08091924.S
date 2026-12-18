@@ -79,7 +79,7 @@ F_08091924:
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r1, r0, r4

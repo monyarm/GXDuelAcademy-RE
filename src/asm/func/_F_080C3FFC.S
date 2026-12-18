@@ -9,7 +9,7 @@ F_080C3FFC:
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #3
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     ldr	r0, =rom_game_code + 0x2
@@ -28,7 +28,7 @@ F_080C3FFC:
 .L_skip:
     movs	r1, #5
 .L_skip_2:
-    bl	F_080F240C
+    bl	__divsi3
     add	r4, r0, #0
     add	r4, #22
     cmp	r6, #3
@@ -59,7 +59,7 @@ F_080C3FFC:
     add	r0, r1, #0
     movs	r1, #5
 .L_skip_6:
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, #16
     mul	r0, r5
     add	r4, r4, r0

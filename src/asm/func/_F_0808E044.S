@@ -16,11 +16,11 @@ F_0808E044:
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     movs	r1, #23
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #18
     movs	r1, #6
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     ldr	r6, =DuelState

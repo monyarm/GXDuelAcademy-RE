@@ -52,7 +52,7 @@ F_080D4D78:
 .L_loop_2:
     ldr	r0, [sp, #300]
     movs	r1, #100
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, sl
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -64,7 +64,7 @@ F_080D4D78:
 .L_loop:
     add	r0, r4, #0
     movs	r1, #100
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, r9
     lsl	r0, r0, #16
     lsr	r1, r0, #16

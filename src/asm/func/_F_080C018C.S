@@ -21,7 +21,7 @@ F_080C018C:
     ldrh	r6, [r0, #0]
     add	r0, r6, #0
     movs	r1, #36
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     cmp	r4, #0

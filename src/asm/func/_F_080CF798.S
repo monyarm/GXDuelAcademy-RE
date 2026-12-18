@@ -30,7 +30,7 @@ F_080CF798:
     ldr	r0, [r5, #0]
     sub	r4, r0, #2
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     add	r4, r4, r0
     add	r0, r4, #0
     movs	r1, #0
@@ -39,7 +39,7 @@ F_080CF798:
     bne	.L_skip
     ldr	r0, [r5, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #62
     lsl	r0, r0, #16
     lsr	r0, r0, #16

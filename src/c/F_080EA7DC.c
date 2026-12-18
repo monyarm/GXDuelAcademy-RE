@@ -10,7 +10,7 @@ void F_080EA7DC(void) {
     v1 = 0;
     do {
         v0 = ((struct Off0 *)&TimedDuelScreen)->m22;
-        F_080EA7B8(v2, (u16)F_080F24A4(((u32)v0 >> 4) + v1, (u32)(v0 << 28) >> 28));
+        F_080EA7B8(v2, (u16)__modsi3(((u32)v0 >> 4) + v1, (u32)(v0 << 28) >> 28));
         v2 = v2 + 192;
         v1 = v1 + 1;
     } while (v1 <= 4);

@@ -12,7 +12,7 @@ F_080ADFD8:
     movs	r1, #76
     mul	r0, r1
     add	r1, r4, #0
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     movs	r1, #232
     lsl	r1, r1, #13
@@ -21,7 +21,7 @@ F_080ADFD8:
     lsl	r4, r4, #1
     movs	r0, #76
     add	r1, r4, #0
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, r7, r0
     lsl	r0, r0, #16
     lsr	r7, r0, #16

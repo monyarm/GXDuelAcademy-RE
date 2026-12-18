@@ -7,7 +7,7 @@ F_080CCC80:
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     cmp	r0, #6
     beq	.L_skip_37
     cmp	r0, #0

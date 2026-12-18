@@ -40,7 +40,7 @@ F_08002B88:
 .L_skip:
     add	r0, r5, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #13
     ldr	r1, =stat_font
@@ -54,7 +54,7 @@ F_08002B88:
 .L_skip_2:
     add	r0, r5, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     add	r4, #1
@@ -69,7 +69,7 @@ F_08002B88:
 .L_skip_3:
     add	r0, r6, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #13
     ldr	r1, =stat_font
@@ -83,7 +83,7 @@ F_08002B88:
 .L_skip_4:
     add	r0, r6, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     add	r4, #1

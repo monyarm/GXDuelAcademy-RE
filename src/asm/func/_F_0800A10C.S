@@ -195,7 +195,7 @@ F_0800A10C:
     ldrb	r1, [r1, #27]
     lsl	r1, r1, #25
     lsr	r1, r1, #25
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_skip_12

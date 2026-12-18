@@ -72,7 +72,7 @@ F_080819E0:
     ble	.L_skip_5
     sub	r1, r7, #1
     movs	r0, #128
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     b	.L_skip_6
@@ -89,7 +89,7 @@ F_080819E0:
     ble	.L_skip_8
     sub	r1, r7, #1
     movs	r0, #128
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     b	.L_skip_6
@@ -189,7 +189,7 @@ F_080819E0:
     bhi	.L_skip_17
     movs	r0, #48
     add	r1, r6, #0
-    bl	F_080F240C
+    bl	__divsi3
     ldrh	r1, [r4, #4]
     sub	r0, r1, r0
     lsl	r0, r0, #16

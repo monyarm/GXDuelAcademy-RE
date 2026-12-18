@@ -22,7 +22,7 @@ F_080A95EC:
     cmp	r0, #15
     bgt	.L_skip_3
     movs	r1, #3
-    bl	F_080F24A4
+    bl	__modsi3
     cmp	r0, #0
     bne	.L_skip_3
     add	r0, r4, #2

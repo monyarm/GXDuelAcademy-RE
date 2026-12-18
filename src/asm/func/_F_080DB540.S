@@ -95,13 +95,13 @@ F_080DB540:
     sub	r0, r0, r1
     lsl	r0, r0, #1
     movs	r1, #96
-    bl	F_080F240C
+    bl	__divsi3
     add	r6, r0, #0
     add	r6, #70
     ldr	r4, =sine_table
     ldrb	r0, [r5, #4]
     movs	r1, #3
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #23
     add	r0, #64

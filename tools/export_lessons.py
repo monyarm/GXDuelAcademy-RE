@@ -4,7 +4,7 @@ ROM-derived): [chapter, ...], each chapter a list of its topics' values.
 
 ROM: file 0x17FD6AC (lesson_chapter_start), u16 first topic of each of the
 11 chapters then the topic count (_F_080E96FC, _F_080E971C), followed by
-lesson_topic_values, one u16 per topic read through F_080F24A4 (_F_080E97B4,
+lesson_topic_values, one u16 per topic read through __modsi3 (_F_080E97B4,
 _F_080EA084; meaning not traced).  The start table is derived from the
 chapter lengths.  Never overwrites unless --force."""
 

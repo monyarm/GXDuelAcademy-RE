@@ -55,11 +55,11 @@ F_080AD3F4:
 .L_loop_3:
     mov	r0, r9
     add	r1, r7, #0
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     cmp	r1, #0
@@ -90,7 +90,7 @@ F_080AD3F4:
     add	r5, #2
     add	r0, r7, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     add	r4, #1

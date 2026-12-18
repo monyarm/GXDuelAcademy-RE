@@ -34,13 +34,13 @@ F_08010060:
     ldrh	r2, [r6, #28]
     lsl	r1, r2, #19
     lsr	r1, r1, #25
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #0
     bl	F_080E5740
     ldrh	r2, [r6, #28]
     lsl	r1, r2, #19
     lsr	r1, r1, #25
-    bl	F_080F24A4
+    bl	__modsi3
     cmp	r4, r0
     beq	.L_skip_4
     add	r2, r4, r7

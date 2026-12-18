@@ -93,7 +93,7 @@ F_080B3480:
     add	r5, r7, r6
     add	r0, r5, #0
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     add	r1, r0, #0
     lsl	r0, r1, #3
     sub	r0, r0, r1
@@ -106,7 +106,7 @@ F_080B3480:
     bge	.L_skip_6
     add	r0, r5, #1
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     mov	r3, r8
     mul	r3, r0
     add	r0, r3, #0
@@ -184,7 +184,7 @@ F_080B3480:
     add	r5, r2, r0
     add	r0, r7, #0
     movs	r1, #6
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     lsl	r1, r0, #3
@@ -209,7 +209,7 @@ F_080B3480:
     add	r5, r7, r6
     add	r0, r5, #0
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     add	r1, r0, #0
     lsl	r0, r1, #3
     sub	r0, r0, r1
@@ -222,7 +222,7 @@ F_080B3480:
     bge	.L_skip_11
     add	r0, r5, #1
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     mov	r3, r8
     mul	r3, r0
     add	r0, r3, #0
@@ -301,7 +301,7 @@ F_080B3480:
     add	r5, r2, r0
     add	r0, r7, #0
     movs	r1, #6
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     lsl	r1, r0, #3

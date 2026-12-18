@@ -96,7 +96,7 @@ EffectCut5101:
 .L_loop_4:
     bl	F_080E5740
     movs	r1, #3
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #0
     ldrb	r0, [r6, #0]
     cmp	r4, r0

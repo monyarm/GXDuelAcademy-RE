@@ -59,7 +59,7 @@ F_08003004:
 .L_skip_2:
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, #20
     orr	r0, r7
     movs	r1, #0

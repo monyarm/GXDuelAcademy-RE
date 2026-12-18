@@ -84,7 +84,7 @@ F_0807F350:
 .L_skip_12:
     ldrh	r0, [r4, #8]
     add	r1, r5, #0
-    bl	F_080F240C
+    bl	__divsi3
 .L_skip_13:
     strh	r0, [r4, #4]
     ldrh	r0, [r4, #0]

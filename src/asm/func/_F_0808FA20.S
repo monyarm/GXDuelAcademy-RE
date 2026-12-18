@@ -154,7 +154,7 @@ F_0808FA20:
     lsl	r1, r1, #3
     movs	r2, #32
     sub	r1, r2, r1
-    bl	F_080F240C
+    bl	__divsi3
     movs	r3, #8
     sub	r0, r3, r0
     mov	r1, r8
@@ -166,7 +166,7 @@ F_0808FA20:
     sub	r4, r2, r4
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_080F240C
+    bl	__divsi3
     movs	r1, #127
     and	r1, r0
     lsl	r1, r1, #1
@@ -275,7 +275,7 @@ F_0808FA20:
     lsr	r1, r1, #30
     movs	r4, #4
     sub	r1, r4, r1
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     ldr	r3, =REG_BLDALPHA
@@ -315,7 +315,7 @@ F_0808FA20:
     lsr	r1, r1, #30
     movs	r4, #4
     sub	r1, r4, r1
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     ldr	r3, =REG_BLDALPHA
@@ -537,7 +537,7 @@ F_0808FA20:
     sub	r1, r3, r1
     add	r0, r2, #0
     str	r2, [sp, #16]
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, #26
     movs	r1, #127
     and	r0, r1
@@ -565,7 +565,7 @@ F_0808FA20:
 .L_skip_18:
     add	r0, r4, #0
     str	r2, [sp, #16]
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #3
     add	r0, r5, r0
     lsl	r0, r0, #16
@@ -579,7 +579,7 @@ F_0808FA20:
     sub	r1, r3, r1
     ldr	r2, [sp, #16]
     add	r0, r2, #0
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, #26
     movs	r1, #127
     and	r0, r1
@@ -611,7 +611,7 @@ F_0808FA20:
     neg	r1, r1
 .L_skip_20:
     add	r0, r7, #0
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #3
     sub	r0, r4, r0
     lsl	r0, r0, #16
@@ -729,7 +729,7 @@ F_0808FA20:
     lsr	r1, r5, #30
     movs	r4, #4
     sub	r1, r4, r1
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     ldr	r2, =REG_BLDALPHA

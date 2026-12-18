@@ -189,7 +189,7 @@ F_0807D24C:
     lsr	r2, r2, #30
     movs	r1, #4
     sub	r1, r1, r2
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     mov	r1, r8

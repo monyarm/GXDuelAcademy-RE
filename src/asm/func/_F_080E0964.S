@@ -10,7 +10,7 @@ F_080E0964:
 .L_loop:
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     add	r0, #48
     lsl	r0, r0, #24
     lsr	r0, r0, #24
@@ -21,7 +21,7 @@ F_080E0964:
     sub	r5, #8
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_080F240C
+    bl	__divsi3
     add	r4, r0, #0
     cmp	r4, #0
     bne	.L_loop

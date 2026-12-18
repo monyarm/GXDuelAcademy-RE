@@ -155,7 +155,7 @@ F_08093678:
     ldr	r1, [sp, #4]
     mul	r0, r1
     movs	r1, #5
-    bl	F_080F240C
+    bl	__divsi3
     ldr	r2, [sp, #4]
     sub	r0, r2, r0
     b	.L_skip_21
@@ -195,7 +195,7 @@ F_08093678:
     ldr	r3, [sp, #0]
     mul	r0, r3
     movs	r1, #5
-    bl	F_080F240C
+    bl	__divsi3
 .L_skip_21:
     add	r1, r6, #0
     add	r1, #42
@@ -322,7 +322,7 @@ F_08093678:
     add	r4, #1
     add	r0, r5, #0
     mov	r1, r8
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     str	r0, [sp, #8]
@@ -367,7 +367,7 @@ F_08093678:
     add	r0, r0, r1
     ldr	r1, [sp, #0]
     add	r0, r0, r1
-    bl	F_080F240C
+    bl	__divsi3
     add	r1, r0, #0
     add	r2, r6, #0
     add	r2, #40
@@ -442,7 +442,7 @@ F_08093678:
     ldr	r1, [sp, #0]
     mul	r0, r1
     movs	r1, #5
-    bl	F_080F240C
+    bl	__divsi3
     b	.L_skip_49
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -481,7 +481,7 @@ F_08093678:
     ldr	r1, [sp, #4]
     mul	r0, r1
     movs	r1, #5
-    bl	F_080F240C
+    bl	__divsi3
     ldr	r2, [sp, #4]
     sub	r0, r2, r0
 .L_skip_49:
@@ -613,7 +613,7 @@ F_08093678:
     add	r4, #1
     add	r0, r5, #0
     mov	r1, r8
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     str	r0, [sp, #8]
@@ -661,7 +661,7 @@ F_08093678:
     add	r1, r1, r3
     sub	r0, r0, r1
     add	r1, r7, #0
-    bl	F_080F240C
+    bl	__divsi3
     add	r1, r0, #0
     add	r2, r6, #0
     add	r2, #40

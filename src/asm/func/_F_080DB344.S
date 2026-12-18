@@ -36,14 +36,14 @@ F_080DB344:
     ldrb	r4, [r5, #4]
     add	r0, r4, #0
     movs	r1, #6
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #24
     lsr	r6, r0, #24
     cmp	r6, #0
     bne	.L_skip_5
     add	r0, r4, #0
     movs	r1, #6
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     cmp	r0, #11

@@ -9,7 +9,7 @@ F_080D1EF0:
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #4
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     ldr	r0, =ShopState

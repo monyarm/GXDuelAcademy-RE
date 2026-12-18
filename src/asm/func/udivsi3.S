@@ -1,6 +1,6 @@
-.file "_F_080F2574.S"
+.file "udivsi3.S"
 .thumb
-F_080F2574:
+__udivsi3:
 @ stays asm: libgcc lib1funcs.asm __udivsi3
     cmp	r1, #0
     beq	.L_skip
@@ -75,6 +75,6 @@ F_080F25DE:
     mov	pc, lr
 .L_skip:
     push	{lr}
-    bl	MovPcLr
+    bl	__div0
     movs	r0, #0
     pop	{pc}

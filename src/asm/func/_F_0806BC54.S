@@ -44,7 +44,7 @@ F_0806BC54:
     beq	.L_skip_6
     bl	F_080E5740
     movs	r1, #5
-    bl	F_080F24A4
+    bl	__modsi3
     add	r1, r0, #0
     movs	r0, #1
     and	r0, r1

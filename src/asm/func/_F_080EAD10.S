@@ -186,7 +186,7 @@ F_080EAD10:
 .L_loop_3:
     add	r0, r7, #0
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r0, #2
     movs	r2, #192
     lsl	r2, r2, #6
@@ -195,7 +195,7 @@ F_080EAD10:
     strh	r0, [r5, #0]
     add	r0, r7, #0
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     sub	r5, #2

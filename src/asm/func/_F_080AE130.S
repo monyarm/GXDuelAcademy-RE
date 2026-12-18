@@ -36,7 +36,7 @@ F_080AE130:
     movs	r3, #0
     ldrsh	r1, [r1, r3]
     str	r2, [sp, #0]
-    bl	F_080F240C
+    bl	__divsi3
     ldr	r2, [sp, #0]
     cmp	r7, r0
     blt	.L_skip_5
@@ -66,7 +66,7 @@ F_080AE130:
     movs	r3, #0
     ldrsh	r1, [r1, r3]
     str	r2, [sp, #0]
-    bl	F_080F240C
+    bl	__divsi3
     ldr	r2, [sp, #0]
     cmp	r7, r0
     bgt	.L_skip_5

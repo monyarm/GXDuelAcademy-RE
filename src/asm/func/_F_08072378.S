@@ -143,11 +143,11 @@ F_08072378:
     ble	.L_return
     ldr	r0, [r4, #40]
     add	r1, r5, #0
-    bl	F_080F240C
+    bl	__divsi3
     str	r0, [r4, #40]
     ldr	r0, [r4, #44]
     add	r1, r5, #0
-    bl	F_080F240C
+    bl	__divsi3
     str	r0, [r4, #44]
 .L_return:
     pop	{r3, r4}

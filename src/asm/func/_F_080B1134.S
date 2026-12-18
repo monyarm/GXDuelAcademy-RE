@@ -164,7 +164,7 @@ F_080B1134:
     add	r0, r2, #0
     movs	r1, #7
 .L_skip_14:
-    bl	F_080F24A4
+    bl	__modsi3
     add	r0, r4, r0
     sub	r2, r5, r0
     ldr	r4, =0x00001804
@@ -294,7 +294,7 @@ F_080B1134:
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     movs	r1, #5
-    bl	FastModulo
+    bl	__umodsi3
     add	r4, r4, r7
     movs	r1, #255
     and	r0, r1

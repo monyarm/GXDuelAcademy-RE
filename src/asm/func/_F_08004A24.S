@@ -452,7 +452,7 @@ F_08004A24:
     add	r0, r0, r4
     ldrh	r0, [r0, #0]
     movs	r1, #30
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_case_6

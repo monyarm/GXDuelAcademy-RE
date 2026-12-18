@@ -28,13 +28,13 @@ F_080D7978:
     lsl	r0, r4, #2
     neg	r0, r0
     movs	r1, #200
-    bl	F_080F240C
+    bl	__divsi3
     mov	r3, r9
     add	r6, r3, r0
     lsl	r4, r4, #3
     add	r0, r4, #0
     movs	r1, #200
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, r8
     lsl	r0, r0, #16
     orr	r6, r0
@@ -58,7 +58,7 @@ F_080D7978:
     movs	r0, #200
     lsl	r0, r0, #7
     add	r1, r7, #0
-    bl	F_080F240C
+    bl	__divsi3
     add	r3, r0, #0
     lsl	r3, r3, #16
     add	r0, r6, #0
@@ -96,7 +96,7 @@ F_080D7978:
 .L_skip_2:
     lsl	r0, r7, #6
     movs	r1, #100
-    bl	F_080F240C
+    bl	__divsi3
     add	r8, r0
     cmp	r7, #100
     beq	.L_skip_3
@@ -107,14 +107,14 @@ F_080D7978:
     lsl	r0, r0, #2
     neg	r0, r0
     movs	r1, #200
-    bl	F_080F240C
+    bl	__divsi3
     mov	r1, r9
     add	r6, r1, r0
     lsl	r0, r4, #3
     sub	r0, r0, r4
     lsl	r0, r0, #3
     movs	r1, #200
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, r8
     lsl	r0, r0, #16
     orr	r6, r0
@@ -139,7 +139,7 @@ F_080D7978:
     movs	r0, #200
     lsl	r0, r0, #7
     add	r1, r7, #0
-    bl	F_080F240C
+    bl	__divsi3
     add	r3, r0, #0
     lsl	r3, r3, #16
     add	r0, r6, #0

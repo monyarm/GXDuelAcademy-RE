@@ -11,13 +11,13 @@ F_080D62A0:
     ldrh	r4, [r0, #0]
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_return
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     movs	r2, #224
     lsl	r2, r2, #11

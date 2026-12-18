@@ -9,7 +9,7 @@ EffectDiceStatChange:
     add	r5, r0, #0
     bl	F_080E5740
     movs	r1, #6
-    bl	F_080F24A4
+    bl	__modsi3
     add	r0, #1
     mov	r9, r0
     movs	r0, #8

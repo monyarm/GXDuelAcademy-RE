@@ -97,7 +97,7 @@ SelectTargetBlastMagician:
     ldr	r1, =0x000002BB
     add	r0, r0, r1
     add	r1, #1
-    bl	F_080F2574
+    bl	__udivsi3
     add	r2, r0, #0
     ldr	r1, =str_you_must_remove_6_d_7_spell_counters_to
     mov	r0, sp
@@ -145,7 +145,7 @@ SelectTargetBlastMagician:
     ldr	r1, =0x000002BB
     add	r0, r0, r1
     add	r1, #1
-    bl	F_080F2574
+    bl	__udivsi3
     add	r4, r0, #0
     ldrh	r1, [r5, #0]
     lsl	r0, r1, #23

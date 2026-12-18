@@ -266,7 +266,7 @@ F_080B1574:
     add	r0, r7, #0
     movs	r1, #7
 .L_skip_22:
-    bl	F_080F24A4
+    bl	__modsi3
     add	r0, r5, r0
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -358,7 +358,7 @@ F_080B1574:
     add	r0, r5, #0
     movs	r1, #7
 .L_skip_32:
-    bl	F_080F24A4
+    bl	__modsi3
     sub	r5, r5, r0
     cmp	r5, r8
     bne	.L_skip_33

@@ -132,7 +132,7 @@ F_080E99C0:
     add	r0, r0, r2
     lsl	r1, r1, #28
     lsr	r1, r1, #28
-    bl	F_080F24A4
+    bl	__modsi3
     bl	F_080C8A08
     movs	r0, #1
     bl	F_080E6D88

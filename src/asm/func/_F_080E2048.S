@@ -82,7 +82,7 @@ F_080E2048:
     ble	.L_skip_10
 .L_loop:
     movs	r1, #10
-    bl	F_080F240C
+    bl	__divsi3
     add	r5, #1
     cmp	r0, #0
     bgt	.L_loop

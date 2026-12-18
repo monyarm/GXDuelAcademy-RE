@@ -150,7 +150,7 @@ F_080B002C:
     add	r1, r2, #0
     orr	r4, r1
     ldrb	r1, [r7, #0]
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     lsl	r0, r4, #1

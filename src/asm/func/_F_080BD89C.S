@@ -17,7 +17,7 @@ F_080BD89C:
     str	r1, [sp, #4]
     bl	F_080E5740
     ldr	r1, =0x00004650
-    bl	F_080F24A4
+    bl	__modsi3
     str	r0, [sp, #8]
     ldr	r0, [sp, #4]
     ldrh	r0, [r0, #4]
@@ -92,7 +92,7 @@ F_080BD89C:
     beq	.L_skip_5
     bl	F_080E5740
     add	r1, r5, #0
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #1
     add	r0, r0, r6
     ldrh	r4, [r0, #0]
@@ -124,7 +124,7 @@ F_080BD89C:
 .L_loop_3:
     bl	F_080E5740
     add	r1, r5, #0
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #1
     add	r0, r0, r6
     ldrh	r4, [r0, #0]
@@ -193,13 +193,13 @@ F_080BD89C:
 .L_loop_5:
     bl	F_080E5740
     mov	r1, r9
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     bl	F_080E5740
     mov	r1, r9
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     lsl	r0, r4, #1
@@ -210,7 +210,7 @@ F_080BD89C:
     bne	.L_skip_9
     add	r0, r1, #1
     mov	r1, r9
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r1, r0, #16
 .L_skip_9:

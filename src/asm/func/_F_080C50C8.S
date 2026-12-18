@@ -9,7 +9,7 @@ F_080C50C8:
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #2
     movs	r1, #14
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     cmp	r3, #7

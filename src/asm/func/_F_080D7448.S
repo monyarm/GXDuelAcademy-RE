@@ -88,7 +88,7 @@ F_080D7448:
     mov	r8, r0
     mov	r0, r9
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     add	r2, r0, #0
     add	r2, #1
     movs	r0, #128
@@ -104,7 +104,7 @@ F_080D7448:
     orr	r7, r5
     mov	r0, r9
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     add	r2, r0, #0
     add	r2, #1
     orr	r2, r6

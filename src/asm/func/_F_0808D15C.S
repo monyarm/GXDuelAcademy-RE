@@ -57,7 +57,7 @@ F_0808D15C:
     mov	r1, sl
     ldrb	r0, [r1, #15]
     movs	r1, #3
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     cmp	r0, #4
@@ -66,7 +66,7 @@ F_0808D15C:
     ldrh	r4, [r5, #10]
     lsl	r0, r4, #7
     movs	r1, #18
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     ldr	r6, =0x00220070
@@ -74,7 +74,7 @@ F_0808D15C:
     mov	r8, r2
     add	r0, r4, #0
     movs	r1, #3
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r2, #15
@@ -100,13 +100,13 @@ F_0808D15C:
     ldrb	r4, [r3, #15]
     lsl	r0, r4, #7
     movs	r1, #18
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     ldr	r5, =0x00220038
     add	r0, r4, #0
     movs	r1, #3
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     movs	r2, #15
@@ -147,7 +147,7 @@ F_0808D15C:
     mov	r1, sl
     ldrb	r0, [r1, #15]
     movs	r1, #3
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     cmp	r0, #4
@@ -156,13 +156,13 @@ F_0808D15C:
     ldrh	r4, [r5, #10]
     lsl	r0, r4, #7
     movs	r1, #18
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     ldr	r6, =0x00220080
     add	r0, r4, #0
     movs	r1, #3
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r2, #15
@@ -187,14 +187,14 @@ F_0808D15C:
     ldrb	r4, [r2, #15]
     lsl	r0, r4, #7
     movs	r1, #18
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     ldr	r5, =0x00220070
     ldr	r6, =0x000080C0
     add	r0, r4, #0
     movs	r1, #3
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     movs	r2, #15
@@ -242,13 +242,13 @@ F_0808D15C:
     ldrb	r4, [r0, #15]
     lsl	r0, r4, #7
     movs	r1, #18
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     ldr	r5, =0x00220080
     add	r0, r4, #0
     movs	r1, #3
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     movs	r2, #15
@@ -339,7 +339,7 @@ F_0808D15C:
     ldrb	r1, [r1, #15]
     lsl	r0, r1, #4
     movs	r1, #24
-    bl	F_080F240C
+    bl	__divsi3
     movs	r1, #16
     sub	r1, r1, r0
     lsl	r1, r1, #24
@@ -353,7 +353,7 @@ F_0808D15C:
     lsl	r7, r4, #2
     lsl	r0, r4, #5
     movs	r1, #24
-    bl	F_080F240C
+    bl	__divsi3
     add	r5, r0, #0
     lsl	r5, r5, #16
     lsr	r5, r5, #16

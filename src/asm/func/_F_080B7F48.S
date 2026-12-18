@@ -36,7 +36,7 @@ F_080B7F48:
     mov	r4, sp
     ldrb	r0, [r7, #2]
     movs	r1, #10
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     movs	r2, #179
@@ -58,7 +58,7 @@ F_080B7F48:
     mov	r4, sp
     ldrb	r0, [r7, #2]
     movs	r1, #10
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     add	r0, r0, r6

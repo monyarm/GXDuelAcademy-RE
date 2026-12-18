@@ -117,7 +117,7 @@ F_080AE1D0:
     lsl	r0, r3, #7
     ldr	r1, [r7, #8]
     str	r3, [r7, #48]
-    bl	F_080F240C
+    bl	__divsi3
     ldr	r3, [r7, #48]
     cmp	r6, r0
     bge	.L_skip_5

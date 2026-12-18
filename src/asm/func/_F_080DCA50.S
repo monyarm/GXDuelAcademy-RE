@@ -11,7 +11,7 @@ F_080DCA50:
     lsr	r6, r2, #16
     add	r0, r4, #0
     movs	r1, #7
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     add	r2, sp, #4
@@ -44,13 +44,13 @@ F_080DCA50:
     .ltorg
 .L_skip_2:
     movs	r1, #10
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, #48
 .L_skip_3:
     strb	r0, [r5, #4]
     ldr	r0, [sp, #8]
     movs	r1, #10
-    bl	F_080F24A4
+    bl	__modsi3
     add	r0, #48
     strb	r0, [r5, #5]
     cmp	r6, #0

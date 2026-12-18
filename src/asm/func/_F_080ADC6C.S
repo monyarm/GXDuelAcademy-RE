@@ -81,14 +81,14 @@ F_080ADC6C:
     add	r0, r5, #0
     movs	r1, #14
 .L_skip_6:
-    bl	F_080F24A4
+    bl	__modsi3
     cmp	r0, #0
     bne	.L_skip_7
     b	.L_skip_8
 .L_skip_4:
     add	r0, r5, #0
     movs	r1, #7
-    bl	F_080F24A4
+    bl	__modsi3
     cmp	r0, #0
     beq	.L_skip_8
 .L_skip_7:
@@ -131,7 +131,7 @@ F_080ADC6C:
     add	r0, r2, #0
     movs	r1, #7
 .L_skip_13:
-    bl	F_080F24A4
+    bl	__modsi3
     sub	r0, r4, r0
     add	r0, r5, r0
     lsl	r0, r0, #16
@@ -166,7 +166,7 @@ F_080ADC6C:
     add	r0, r4, #0
     mul	r0, r6
     add	r1, r5, #0
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     cmp	r7, #7
@@ -188,7 +188,7 @@ F_080ADC6C:
     lsr	r0, r0, #20
     mul	r0, r1
     sub	r1, r5, r4
-    bl	F_080F240C
+    bl	__divsi3
     add	r6, r0, #0
 .L_skip_17:
     sub	r4, r7, #6

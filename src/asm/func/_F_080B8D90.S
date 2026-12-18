@@ -207,12 +207,12 @@ F_080B8D90:
 .L_skip_15:
     add	r0, r6, #0
     add	r1, r7, #0
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     add	r0, r5, #0
     add	r1, r7, #0
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r3, #1
@@ -232,12 +232,12 @@ F_080B8D90:
     strh	r0, [r2, #0]
     add	r0, r6, #0
     add	r1, r7, #0
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     add	r0, r5, #0
     add	r1, r7, #0
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, r4
@@ -272,7 +272,7 @@ F_080B8D90:
 .L_skip_19:
     add	r0, r6, #0
     add	r1, r7, #0
-    bl	F_080F24A4
+    bl	__modsi3
     lsl	r0, r0, #1
     add	r0, r9
     lsl	r0, r0, #16
@@ -280,7 +280,7 @@ F_080B8D90:
     mov	r9, r0
     add	r0, r6, #0
     add	r1, r7, #0
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #7
     ldr	r3, =VRAM + 0x1900
     add	r4, r0, r3

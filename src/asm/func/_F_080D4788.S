@@ -9,7 +9,7 @@ F_080D4788:
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #3
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     ldr	r1, =ui_deck_slot_blink_pal_0
     lsr	r0, r0, #11

@@ -1,6 +1,6 @@
 #include "global.h"
 
-s32 F_080F240C(s32 a0, s32 a1);
+s32 __divsi3(s32 a0, s32 a1);
 void F_080E1E20(u8 *a0, u8 *a1);
 
 s32 F_080E22EC(s32 a0);

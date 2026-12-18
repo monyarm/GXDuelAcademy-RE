@@ -190,7 +190,7 @@ F_0800AA3C:
     lsr	r2, r2, #30
     movs	r1, #8
     sub	r1, r1, r2
-    bl	F_080F240C
+    bl	__divsi3
     cmp	r0, #4
     ble	.L_skip_3
     movs	r0, #17

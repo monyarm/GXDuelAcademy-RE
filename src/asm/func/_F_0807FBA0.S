@@ -37,7 +37,7 @@ F_0807FBA0:
     ble	.L_skip_6
     sub	r1, r0, #1
     movs	r0, #128
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #24
     lsr	r1, r0, #24
 .L_skip_6:
@@ -53,7 +53,7 @@ F_0807FBA0:
     ble	.L_skip_8
     sub	r1, r0, #1
     movs	r0, #128
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #24
     lsr	r1, r0, #24
 .L_skip_8:

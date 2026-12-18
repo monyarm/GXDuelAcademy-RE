@@ -19,7 +19,7 @@ F_080B6C14:
 .L_skip:
     add	r0, r5, #0
     movs	r1, #14
-    bl	F_080F24A4
+    bl	__modsi3
     add	r4, r0, #0
     lsl	r4, r4, #9
     ldr	r0, =OBJ_VRAM + 0x2C00

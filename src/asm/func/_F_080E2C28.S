@@ -41,19 +41,19 @@ F_080E2C28:
     asr	r0, r0, #16
     add	r4, r1, #1
     add	r1, r4, #0
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     lsl	r0, r5, #16
     asr	r0, r0, #16
     add	r1, r4, #0
-    bl	F_080F240C
+    bl	__divsi3
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     lsl	r0, r6, #16
     asr	r0, r0, #16
     add	r1, r4, #0
-    bl	F_080F240C
+    bl	__divsi3
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

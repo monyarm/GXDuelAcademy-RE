@@ -4,7 +4,7 @@ F_080DC944:
     push	{lr}
     bl	F_080DC880
     movs	r1, #7
-    bl	F_080F240C
+    bl	__divsi3
     add	r0, #1
     pop	{r1}
     bx	r1

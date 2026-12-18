@@ -20,7 +20,7 @@ F_08095730:
 .L_loop_4:
     ldr	r0, [sp, #8]
     add	r1, r7, #0
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     mov	sl, r0

@@ -506,14 +506,14 @@ F_080C3140:
     lsl	r4, r4, #13
     lsr	r0, r4, #24
     movs	r1, #3
-    bl	F_080F2574
+    bl	__udivsi3
     add	r5, r0, #0
     lsl	r5, r5, #16
     lsr	r5, r5, #16
     lsr	r4, r4, #24
     add	r0, r4, #0
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -571,14 +571,14 @@ F_080C3140:
     lsl	r4, r4, #13
     lsr	r0, r4, #24
     movs	r1, #3
-    bl	F_080F2574
+    bl	__udivsi3
     add	r5, r0, #0
     lsl	r5, r5, #16
     lsr	r5, r5, #16
     lsr	r4, r4, #24
     add	r0, r4, #0
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -646,7 +646,7 @@ F_080C3140:
     lsl	r4, r4, #13
     lsr	r0, r4, #24
     movs	r1, #3
-    bl	F_080F2574
+    bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r0, #1
@@ -654,7 +654,7 @@ F_080C3140:
     lsr	r4, r4, #24
     add	r0, r4, #0
     movs	r1, #3
-    bl	FastModulo
+    bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     ldr	r1, =table_17F322C
