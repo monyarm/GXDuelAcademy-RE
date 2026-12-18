@@ -56,18 +56,36 @@ def layout_files() -> list:
     """Files that describe the ROM layout: the linker script, then every data source
     (src/asm/data/**, the wrapper sources that place generated data among them)."""
     import glob
-    return [LINKER_SCRIPT] + sorted(glob.glob(os.path.join(ASM_DIR, 'data', '**', '*.S'), recursive=True))
+    return [LINKER_SCRIPT] + sorted(glob.glob(os.path.join(SRC_DIR, 'ld', '*.ld'))) + sorted(glob.glob(os.path.join(ASM_DIR, 'data', '**', '*.S'), recursive=True))
 
 
-OBJECT_RE = __import__('re').compile(r'tmp/obj/(\S+?)\.o\(\.rom\)')
+OBJECT_RE = __import__('re').compile(
+    r'^\s*(?:SORT_BY_NAME\((tmp/obj/\S+?)\)|(tmp/obj/\S+?))\(\.rom\)|^\s*INCLUDE\s+(\S+)', __import__('re').M)
+
+
+def rom_object_paths(script: str = None) -> list:
+    """Object paths (tmp/obj/<path>.o) the linker script places, in ROM order: follows
+    INCLUDE and expands SORT_BY_NAME(tmp/obj/<prefix>*.o) against the function sources."""
+    import glob
+    out = []
+    for pat, obj, inc in OBJECT_RE.findall(open(script or LINKER_SCRIPT).read()):
+        if inc:
+            out += rom_object_paths(os.path.join(ROOT, inc))
+        elif obj:
+            out.append(obj)
+        else:
+            src = os.path.join(ASM_DIR, pat[len('tmp/obj/'):-len('.o')] + '.S')
+            out += sorted('tmp/obj/' + os.path.relpath(f, ASM_DIR)[:-2] + '.o' for f in glob.glob(src))
+    return out
 
 
 def rom_objects() -> list:
-    """[(include name, source path)] of the objects src/linker.ld lists, in ROM order:
+    """[(include name, source path)] of the objects the linker script places, in ROM order:
     tmp/obj/<path>.o comes from src/asm/<path>.S, tmp/generated/<path>.S or, for C,
     tmp/generated/c/<path>.s (source path None while a generated file is missing)."""
     out = []
-    for p in OBJECT_RE.findall(open(LINKER_SCRIPT).read()):
+    for o in rom_object_paths():
+        p = o[len('tmp/obj/'):-len('.o')]
         name = p + ('.s' if p.startswith('c/') else '.S')
         src = next((c for c in (os.path.join(ASM_DIR, name), os.path.join(GENERATED_DIR, name))
                     if os.path.exists(c)), None)

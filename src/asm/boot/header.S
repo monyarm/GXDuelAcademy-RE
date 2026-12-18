@@ -1,16 +1,19 @@
+@ GBA cartridge header (0x00..0xBF).  Only the entry branch is assembled; the rest is
+@ zero space that tools/gba-tools/gbafix fills after linking (Makefile GBAFIX_FLAGS):
+@ the Nintendo logo, title YUGIOHGXDA, game code BYGE, maker A4, the fixed 0x96 byte,
+@ version 0 and the complement checksum.
 rom_header_start:
     b rom_header_end
-    .incbin "nintendo_logo.bin"
-    .ascii "YUGIOHGXDA" @ Game Title
-    .byte 0x00, 0x00 @ null
+    .space 0x9C          @ Nintendo logo
+    .space 0x0C          @ game title
 rom_game_code:   @ the code reads the halfword at +2 and takes its high byte (the region letter)
-    .ascii "BYGE" @ Game Code
-    .ascii "A4" @ Maker Code
-    .byte 0x96 @ Fixed Value (must be 0x96)
-    .byte 0x00 @ Main Unit Value
-    .byte 0x00 @ Device Type
-    .space 7 @ Reserved Area (null bytes)
-    .byte 0x00 @ Software Version
-    .byte 0xbc @ Complement Checksum
-    .space 2  @ Reserved Area (null bytes)
+    .space 0x04          @ game code
+    .space 0x02          @ maker code
+    .space 0x01          @ fixed value 0x96
+    .space 0x01          @ main unit code
+    .space 0x01          @ device type
+    .space 0x07          @ reserved
+    .space 0x01          @ software version
+    .space 0x01          @ complement checksum
+    .space 0x02          @ reserved
 rom_header_end:

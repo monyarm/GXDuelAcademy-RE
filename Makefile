@@ -720,7 +720,8 @@ ROM_PREREQS = $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(B
 # tmp/generated/c/<path>.s, through a wrapper that adds const.inc, the .rom section and
 # Thumb state (a source changes state itself where it needs to).  Every label an object
 # defines is made global so the others can refer to it.
-ROM_OBJS := $(shell grep -oE 'tmp/obj/[^ ]+[.]o' $(LINKER_SCRIPT))
+ROM_LD := $(LINKER_SCRIPT) $(wildcard src/ld/*.ld)
+ROM_OBJS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import paths; print(" ".join(paths.rom_object_paths()))')
 ROM_AS_FLAGS := --no-pad-sections -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(GFX_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)
 
 # One stamp stands for "every generated source and bin exists": 4,593 objects each listing
@@ -741,10 +742,21 @@ tmp/obj/%.o: | $(STAMP_DIR)/rom_prereqs.stamp
 $(ROM_OBJS:.o=.d): ;
 -include $(ROM_OBJS:.o=.d)
 
-$(OUT_ROM): $(ROM_OBJS) $(LINKER_SCRIPT)
+# The cartridge header (src/asm/boot/header.S) is zero space until gbafix writes the
+# logo, title, codes and checksum.  gbafix is devkitPro's gba-tools, vendored into
+# gitignored tools/gba-tools (git clone https://github.com/devkitPro/gba-tools).
+GBAFIX := tools/gba-tools/gbafix
+GBAFIX_FLAGS := -tYUGIOHGXDA -cBYGE -mA4 -r0
+$(GBAFIX): tools/gba-tools/src/gbafix.c
+	cc -O2 -o $@ $<
+tools/gba-tools/src/gbafix.c:
+	@echo 'gbafix missing: git clone https://github.com/devkitPro/gba-tools tools/gba-tools' && false
+
+$(OUT_ROM): $(ROM_OBJS) $(ROM_LD) $(GBAFIX)
 	$(file >tmp/obj/objects.rsp,$(ROM_OBJS))
 	$(LD) -T $(LINKER_SCRIPT) -Map tmp/rebuilt.map @tmp/obj/objects.rsp -o tmp/rebuilt.elf   # tmp/rebuilt.elf stays for symbol lookups
 	$(OBJCOPY) -O binary tmp/rebuilt.elf $@
+	$(GBAFIX) $@ $(GBAFIX_FLAGS)
 	@# Ensure exact size match
 	truncate -r $(ORIG_ROM) $@
 
