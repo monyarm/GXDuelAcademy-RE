@@ -1,7 +1,7 @@
-.file "biosChecksumUnsigned.S"
+.file "isRunningOnDs.S"
 .thumb
 @ stays asm: SDK BIOS call wrapper (swi; bx lr)
-BiosChecksumUnsigned:
+IsRunningOnDs:
     swi	13
     ldr	r1, F_080F2218
 F_080F2210:

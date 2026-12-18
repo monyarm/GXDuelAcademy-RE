@@ -26,7 +26,7 @@ F_080EC850:
     mul	r0, r1
     movs	r2, #26
     ldrsh	r1, [r4, r2]
-    bl	BiosDiv
+    bl	Div
     movs	r2, #20
     ldrsh	r1, [r4, r2]
     movs	r2, #0

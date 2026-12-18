@@ -36,6 +36,7 @@ def generated(name: str) -> str:
 
 FUNC_DIR = os.path.join(ASM_DIR, 'func')
 C_DIR = os.path.join(SRC_DIR, 'c')
+INCLUDE_DIR = os.path.join(SRC_DIR, 'include')
 
 
 def func_sources() -> dict:

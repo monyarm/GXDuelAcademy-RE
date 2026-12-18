@@ -147,7 +147,7 @@ F_080DE098:
     add	r2, r2, r3
     add	r1, r1, r2
     movs	r2, #7
-    bl	F_080F21FC
+    bl	CpuSet
     ldrh	r2, [r4, #0]
     add	r2, #1
     movs	r3, #0
@@ -206,7 +206,7 @@ F_080DE098:
     mov	r1, sp
     add	r1, #34
     movs	r2, #7
-    bl	F_080F21FC
+    bl	CpuSet
     add	r0, r4, #0
     bl	F_080DDD58
 .L_skip_15:
@@ -269,7 +269,7 @@ F_080DE098:
     add	r2, r2, r3
     add	r1, r1, r2
     movs	r2, #7
-    bl	F_080F21FC
+    bl	CpuSet
     ldrh	r0, [r4, #0]
     add	r0, #1
     strh	r0, [r4, #0]
@@ -334,7 +334,7 @@ F_080DE098:
     mov	r1, sp
     add	r1, #34
     movs	r2, #7
-    bl	F_080F21FC
+    bl	CpuSet
     add	r0, r4, #0
     bl	F_080DDD58
 .L_skip_10:
@@ -366,7 +366,7 @@ F_080DE098:
     ldr	r3, [sp, #68]
     lsr	r2, r3, #1
     ldr	r1, [sp, #52]
-    bl	F_080F21FC
+    bl	CpuSet
 .L_skip_24:
     movs	r0, #0
     strh	r0, [r5, #0]
@@ -449,7 +449,7 @@ F_080DE098:
     add	r4, r4, r1
     add	r1, r4, #0
     movs	r2, #7
-    bl	F_080F21FC
+    bl	CpuSet
     ldr	r2, =0x000001FF
     ldrh	r0, [r4, #0]
     and	r2, r0
@@ -458,7 +458,7 @@ F_080DE098:
     lsr	r2, r2, #17
     add	r0, r4, #0
     add	r1, r6, #0
-    bl	F_080F21FC
+    bl	CpuSet
 .L_skip_28:
     ldr	r1, =UnkRam_03000270
     lsl	r2, r5, #1

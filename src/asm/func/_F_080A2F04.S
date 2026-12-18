@@ -40,7 +40,7 @@ F_080A2F04:
     ldrsh	r0, [r2, r4]
     lsl	r0, r0, #4
     add	r1, r3, #0
-    bl	BiosDiv
+    bl	Div
     ldr	r3, =REG_BLDALPHA
     lsl	r2, r0, #24
     lsr	r2, r2, #24

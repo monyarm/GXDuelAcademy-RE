@@ -168,11 +168,11 @@ F_080EB7C4:
     beq	.L_skip_11
     mov	r0, r9
     add	r1, r4, #0
-    bl	BiosDiv
+    bl	Div
     mov	r9, r0
     add	r0, r7, #0
     add	r1, r4, #0
-    bl	BiosDiv
+    bl	Div
     add	r7, r0, #0
     b	.L_skip_12
     .hword 0x0000   @ pad to 4-byte boundary before the pool

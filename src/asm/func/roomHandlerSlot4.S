@@ -41,7 +41,7 @@ RoomHandlerSlot4:
     cmp	r1, r7
     bcc	.L_skip_2
     lsl	r0, r7, #15
-    bl	BiosDiv
+    bl	Div
     mov	r9, r0
     movs	r5, #1
     movs	r6, #0
@@ -159,7 +159,7 @@ RoomHandlerSlot4:
     bcc	.L_skip_12
     lsl	r0, r3, #15
     mov	r1, sl
-    bl	BiosDiv
+    bl	Div
     mov	r9, r0
     movs	r5, #1
     movs	r6, #0
@@ -280,7 +280,7 @@ RoomHandlerSlot4:
     beq	.L_skip_20
     mov	r2, ip
     lsl	r0, r2, #15
-    bl	BiosDiv
+    bl	Div
     add	r5, r0, #0
     b	.L_skip_21
     .ltorg
@@ -387,11 +387,11 @@ RoomHandlerSlot4:
 .L_loop_9:
     bl	F_080E5740
     add	r1, r7, #0
-    bl	BiosMod
+    bl	Mod
     add	r4, r0, #0
     bl	F_080E5740
     add	r1, r7, #0
-    bl	BiosMod
+    bl	Mod
     lsl	r4, r4, #1
     add	r4, r6, r4
     ldrh	r2, [r4, #0]

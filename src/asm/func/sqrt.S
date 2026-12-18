@@ -1,6 +1,6 @@
-.file "biosDiv.S"
+.file "sqrt.S"
 .thumb
 @ stays asm: SDK BIOS call wrapper (swi; bx lr)
-BiosDiv:
-    swi	6
+Sqrt:
+    swi	8
     bx	lr

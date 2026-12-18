@@ -3289,7 +3289,7 @@ F_080CF798:
     movs	r4, #0
     bl	F_080E5740
     movs	r1, #36
-    bl	BiosMod
+    bl	Mod
     add	r3, r0, #0
     add	r6, #1
     sub	r0, r3, #1

@@ -82,7 +82,7 @@ F_080ED61C:
     mul	r7, r1
     add	r1, r7, #0
     add	r0, r0, r1
-    bl	BiosSqrt
+    bl	Sqrt
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -90,7 +90,7 @@ F_080ED61C:
     sub	r0, r0, r1
     lsl	r0, r0, #1
     movs	r1, #60
-    bl	BiosDiv
+    bl	Div
     strh	r0, [r4, #48]
     lsl	r0, r0, #16
     cmp	r0, #0
@@ -106,7 +106,7 @@ F_080ED61C:
     movs	r0, #48
     ldrsh	r1, [r4, r0]
     add	r0, r5, #0
-    bl	BiosDiv
+    bl	Div
     ldr	r1, =BaseMemoryAddr
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #27

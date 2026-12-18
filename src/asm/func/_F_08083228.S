@@ -150,7 +150,7 @@ F_08083228:
     ldr	r4, =0x001FFFFF
     and	r2, r4
     add	r0, r3, #0
-    bl	BiosChecksum
+    bl	CpuFastSet
     movs	r1, #160
     lsl	r1, r1, #19
     movs	r0, #0
@@ -162,14 +162,14 @@ F_08083228:
     lsl	r3, r3, #4
     add	r3, sp
     ldr	r1, [r3, #0]
-    bl	BiosChecksum
+    bl	CpuFastSet
     movs	r2, #128
     lsl	r2, r2, #2
     mov	r0, sp
     ldr	r3, =0x00000808
     add	r3, sp
     ldr	r1, [r3, #0]
-    bl	BiosChecksum
+    bl	CpuFastSet
     ldr	r0, =0x0000080C
     add	r0, sp
     ldr	r0, [r0, #0]
@@ -181,7 +181,7 @@ F_08083228:
     lsl	r3, r3, #4
     add	r3, sp
     ldr	r1, [r3, #0]
-    bl	BiosChecksum
+    bl	CpuFastSet
     ldr	r4, =VRAM + 0xF000
     ldr	r0, =0x00000808
     add	r0, sp

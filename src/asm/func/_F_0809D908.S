@@ -79,7 +79,7 @@ F_0809D908:
     add	r0, r0, r1
     lsl	r0, r0, #5
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     add	r5, r0, #0
     movs	r7, #38
     ldrsh	r1, [r6, r7]
@@ -87,7 +87,7 @@ F_0809D908:
     sub	r0, r0, r1
     lsl	r0, r0, #3
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     add	r3, r0, #0
     ldr	r2, =REG_WIN0H
     movs	r1, #216
@@ -145,13 +145,13 @@ F_0809D908:
     add	r0, r0, r4
     lsl	r0, r0, #5
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     add	r5, r0, #0
     lsl	r0, r4, #3
     sub	r0, r0, r4
     lsl	r0, r0, #3
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     add	r3, r0, #0
     ldr	r2, =REG_WIN0H
     movs	r1, #216

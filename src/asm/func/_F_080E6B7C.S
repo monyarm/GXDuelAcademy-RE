@@ -44,7 +44,7 @@ F_080E6B7C:
     mul	r0, r7
     add	r1, r6, #0
     str	r2, [sp, #0]
-    bl	BiosDiv
+    bl	Div
     ldr	r2, [sp, #0]
     cmp	r0, #69
     bgt	.L_loop_2

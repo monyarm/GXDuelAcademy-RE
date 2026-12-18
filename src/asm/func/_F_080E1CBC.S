@@ -31,7 +31,7 @@ F_080E1CBC:
     lsr	r2, r2, #11
     add	r0, r1, #0
     add	r1, r5, #0
-    bl	F_080F21FC
+    bl	CpuSet
     b	.L_return
 .L_skip_2:
     ldr	r0, =0x000003FF

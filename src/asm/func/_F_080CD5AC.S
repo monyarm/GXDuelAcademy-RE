@@ -183,7 +183,7 @@ F_080CD5AC:
     bls	.L_loop_2
     bl	F_080E5740
     add	r1, r4, #0
-    bl	BiosMod
+    bl	Mod
     lsl	r0, r0, #2
     add	r0, sp
     ldr	r0, [r0, #0]

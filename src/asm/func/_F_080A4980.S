@@ -51,7 +51,7 @@ F_080A4980:
     mul	r0, r4
     mov	r2, r8
     ldrh	r1, [r2, #0]
-    bl	BiosDiv
+    bl	Div
     ldrh	r5, [r5, #0]
     add	r0, r5, r0
     ldr	r2, =0x000004C4
@@ -69,7 +69,7 @@ F_080A4980:
     mul	r0, r4
     mov	r2, r8
     ldrh	r1, [r2, #0]
-    bl	BiosDiv
+    bl	Div
     ldrh	r5, [r5, #0]
     add	r0, r5, r0
     ldr	r2, =0x000004C6

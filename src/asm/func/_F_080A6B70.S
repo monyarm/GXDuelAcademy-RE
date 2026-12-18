@@ -27,7 +27,7 @@ F_080A6B70:
     movs	r4, #20
     ldrsh	r1, [r2, r4]
     mul	r1, r3
-    bl	BiosDiv
+    bl	Div
     add	r1, r0, #0
     ldr	r0, =0x000062FF
     cmp	r1, r0

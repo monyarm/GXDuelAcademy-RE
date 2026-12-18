@@ -39,7 +39,7 @@ F_080A406C:
     movs	r0, #240
     sub	r0, r0, r2
     add	r1, #1
-    bl	BiosDiv
+    bl	Div
     add	r1, r0, #0
     add	r1, #40
     mul	r1, r6
@@ -49,7 +49,7 @@ F_080A406C:
     ldrsh	r1, [r4, r2]
     mul	r0, r1
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     add	r0, #100
     mov	ip, r0
     movs	r1, #8

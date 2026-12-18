@@ -44,7 +44,7 @@ F_080E8FD4:
     ldrh	r0, [r4, #2]
     add	r0, #1
     movs	r1, #2
-    bl	BiosMod
+    bl	Mod
     strh	r0, [r4, #2]
     add	r2, r4, #0
     add	r2, #28
@@ -91,7 +91,7 @@ F_080E8FD4:
     ldrh	r0, [r4, #2]
     add	r0, #1
     movs	r1, #2
-    bl	BiosMod
+    bl	Mod
     strh	r0, [r4, #2]
     add	r2, r4, #0
     add	r2, #28
@@ -170,7 +170,7 @@ F_080E8FD4:
     ldrh	r0, [r4, #2]
     add	r0, #1
     movs	r1, #2
-    bl	BiosMod
+    bl	Mod
     strh	r0, [r4, #2]
     add	r2, r4, #0
     add	r2, #28

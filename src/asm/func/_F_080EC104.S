@@ -20,7 +20,7 @@ F_080EC104:
     asr	r4, r0, #3
     movs	r1, #128
     lsl	r1, r1, #1
-    bl	BiosMod
+    bl	Mod
     add	r2, r0, #0
     asr	r2, r2, #3
     ldrb	r3, [r6, #0]
@@ -60,7 +60,7 @@ F_080EC104:
     add	r0, #248
     movs	r1, #128
     lsl	r1, r1, #1
-    bl	BiosMod
+    bl	Mod
     add	r2, r0, #0
     asr	r2, r2, #3
     ldrb	r3, [r6, #0]

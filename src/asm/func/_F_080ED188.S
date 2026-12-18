@@ -25,14 +25,14 @@ F_080ED188:
     sub	r0, r0, r1
     lsl	r0, r0, #4
     movs	r1, #30
-    bl	BiosDiv
+    bl	Div
     movs	r4, #240
     sub	r4, r4, r0
     movs	r1, #32
     ldrsh	r0, [r5, r1]
     lsl	r0, r0, #3
     movs	r1, #30
-    bl	BiosDiv
+    bl	Div
     movs	r2, #8
     sub	r2, r2, r0
     ldr	r0, =REG_WIN0H

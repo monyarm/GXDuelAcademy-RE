@@ -30,7 +30,7 @@ F_080A53C0:
     str	r0, [r2, #4]
     add	r0, r6, #0
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     add	r7, r0, #0
     cmp	r7, #99
     bls	.L_skip
@@ -65,7 +65,7 @@ F_080A53C0:
     mov	r9, r3
     add	r0, r6, #0
     movs	r1, #10
-    bl	BiosMod
+    bl	Mod
     add	r7, r0, #0
     movs	r0, #2
     movs	r1, #2

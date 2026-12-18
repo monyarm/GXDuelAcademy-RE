@@ -11,11 +11,11 @@ F_080EC2D4:
 .L_loop_2:
     add	r0, r6, #0
     movs	r1, #4
-    bl	BiosMod
+    bl	Mod
     add	r4, r0, #0
     add	r0, r6, #0
     movs	r1, #4
-    bl	BiosDiv
+    bl	Div
     lsl	r4, r4, #1
     lsl	r0, r0, #6
     add	r7, r4, r0
@@ -59,13 +59,13 @@ F_080EC2D4:
 .L_skip:
     ldrh	r0, [r5, #4]
     movs	r1, #6
-    bl	BiosDiv
+    bl	Div
     ldrh	r1, [r5, #6]
     cmp	r0, r1
     beq	.L_skip_2
     ldrh	r0, [r5, #4]
     movs	r1, #6
-    bl	BiosDiv
+    bl	Div
     strh	r0, [r5, #6]
     lsl	r0, r7, #5
     ldr	r3, =OBJ_VRAM + 0x3300

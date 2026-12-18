@@ -92,7 +92,7 @@ F_080A4398:
     ldr	r2, =0x000004D2
     add	r1, r4, r2
     ldrh	r1, [r1, #0]
-    bl	BiosDiv
+    bl	Div
     add	r2, r0, #0
     cmp	r5, #0
     bne	.L_skip_7

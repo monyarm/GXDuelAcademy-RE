@@ -60,7 +60,7 @@ F_08004768:
     ldrh	r2, [r4, #30]
     mul	r0, r2
     movs	r1, #15
-    bl	BiosDiv
+    bl	Div
     add	r0, #80
     strh	r0, [r4, #34]
     b	.L_skip_4
@@ -117,7 +117,7 @@ F_08004768:
     ldrh	r2, [r4, #30]
     mul	r0, r2
     movs	r1, #15
-    bl	BiosDiv
+    bl	Div
     ldrh	r2, [r4, #16]
     lsl	r1, r2, #2
     sub	r0, #160

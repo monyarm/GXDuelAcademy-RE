@@ -77,7 +77,7 @@ F_080BBDD8:
     ldrsh	r0, [r7, r1]
     mul	r0, r4
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     sub	r4, r4, r0
     ldrb	r1, [r7, #18]
     sub	r0, r1, r4

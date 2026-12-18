@@ -157,7 +157,7 @@ F_08083080:
     ldr	r4, =0x001FFFFF
     and	r2, r4
     add	r0, r3, #0
-    bl	F_080F21FC
+    bl	CpuSet
     mov	r7, r8
     ldrh	r7, [r7, #0]
     lsl	r2, r7, #4
@@ -168,14 +168,14 @@ F_08083080:
     ldr	r3, =0x0000080C
     add	r3, sp
     ldr	r1, [r3, #0]
-    bl	BiosChecksum
+    bl	CpuFastSet
     movs	r2, #128
     lsl	r2, r2, #2
     mov	r0, sp
     ldr	r4, =0x00000804
     add	r4, sp
     ldr	r1, [r4, #0]
-    bl	BiosChecksum
+    bl	CpuFastSet
     mov	r7, r8
     ldrh	r0, [r7, #0]
     ldr	r3, =0x00000818

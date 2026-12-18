@@ -25,7 +25,7 @@ F_080ED2DC:
     add	r0, r0, r1
     lsl	r0, r0, #2
     movs	r1, #30
-    bl	BiosDiv
+    bl	Div
     movs	r4, #8
     ldr	r2, =REG_WIN0H
     movs	r1, #240

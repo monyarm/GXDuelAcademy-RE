@@ -92,7 +92,7 @@ AGBCC_FOR = $(AGBCC_DIR)/$(or $(shell head -1 $(1) | sed -n 's@^// compiler: \(a
 # rebuilds only the files that include it.
 $(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c
 	@mkdir -p $(@D)
-	set -o pipefail; $(CC) -E -P -x c -I include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
+	set -o pipefail; $(CC) -E -P -x c -I src/include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
 	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
 	    $(if $(findstring agbcc_arm,$(call AGBCC_FOR,$<)),-e '1i .arm') > $@
 
@@ -116,7 +116,7 @@ print-%:
 	@echo '$* = $($*)'
 	@echo 'origin = $(origin $*)'
 
-$(PREPROCESSED_ASM_DIR)/%.S: $(ASM_DIR)/%.S $(ASM_DIR)/main.h $(PREPROCESSOR)
+$(PREPROCESSED_ASM_DIR)/%.S: $(ASM_DIR)/%.S $(PREPROCESSOR)
 	@mkdir -p $(dir $@)
 	cat $< | $(PREPROCESSOR) $< | $(CC) -E -P -x assembler-with-cpp -I $(ASM_DIR) -I $(GENERATED_ASM_DIR) -I src -MT $@ -MD -MF $(PREPROCESSED_ASM_DIR)/$*.d - > $@
 

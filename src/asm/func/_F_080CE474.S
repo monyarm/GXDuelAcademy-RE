@@ -55,7 +55,7 @@ F_080CE474:
     and	r1, r0
     add	r0, r1, #0
     movs	r1, #100
-    bl	BiosMod
+    bl	Mod
     cmp	r0, #9
     bhi	.L_skip_5
     ldr	r2, =SysState

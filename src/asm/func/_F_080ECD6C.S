@@ -93,7 +93,7 @@ F_080ECD6C:
     movs	r0, #104
     mul	r0, r1
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     add	r0, #136
     strh	r0, [r5, #8]
     movs	r1, #12

@@ -23,7 +23,7 @@ F_080EB4F8:
 .L_loop:
     add	r0, r4, #0
     movs	r1, #8
-    bl	BiosMod
+    bl	Mod
     lsl	r0, r0, #4
     add	r0, #4
     add	r1, r5, r0

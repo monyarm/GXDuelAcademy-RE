@@ -4,10 +4,10 @@ report (run that first): one member per accessed offset (u8/u16/u32 by the
 widest access, unk_<OFF>), bitfields where the code shifts/masks a unit
 (unk_<OFF>_<BIT>), u8 filler arrays between them.  The block size is
 <NAME>_SIZE from const.inc (SCREAMING_CASE of the name), else it ends after the
-last accessed byte.  The output is a starting point for include/structs/: once
+last accessed byte.  The output is a starting point for src/include/structs/: once
 committed, the header is the source and is edited by hand.
 
-  python3 tools/struct_skeleton.py CardListParams [> include/structs/CardListParams.h]"""
+  python3 tools/struct_skeleton.py CardListParams [> src/include/structs/CardListParams.h]"""
 
 import json
 import os

@@ -42,7 +42,7 @@ F_080A4828:
     movs	r0, #240
     sub	r0, r0, r2
     add	r1, #1
-    bl	BiosDiv
+    bl	Div
     add	r4, r0, #0
     add	r0, #40
     mul	r0, r7
@@ -53,7 +53,7 @@ F_080A4828:
     ldrsh	r0, [r6, r2]
     mul	r0, r1
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     sub	r4, r4, r0
     lsl	r4, r4, #16
     lsr	r4, r4, #16

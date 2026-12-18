@@ -64,7 +64,7 @@ F_080A56B4:
     ldr	r4, =OBJ_VRAM + 0x2F00
     add	r0, r6, #0
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     add	r0, #14
     lsl	r0, r0, #2
     add	r0, r0, r5
@@ -76,7 +76,7 @@ F_080A56B4:
     add	r4, #64
     add	r0, r6, #0
     movs	r1, #10
-    bl	BiosMod
+    bl	Mod
     add	r0, #14
     lsl	r0, r0, #2
     add	r0, r0, r5

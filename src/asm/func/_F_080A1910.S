@@ -40,14 +40,14 @@ F_080A1910:
     sub	r0, r0, r1
     lsl	r0, r0, #1
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     add	r4, r0, #0
     movs	r2, #4
     ldrsh	r1, [r5, r2]
     lsl	r0, r1, #3
     add	r0, r0, r1
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     add	r5, r0, #0
     ldr	r0, =0x0009001E
     movs	r1, #1

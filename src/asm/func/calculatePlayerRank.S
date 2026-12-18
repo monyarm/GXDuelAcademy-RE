@@ -23,14 +23,14 @@ CalculatePlayerRank:
     bl	GetDuelStatByType
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	BiosDiv
+    bl	Div
     lsl	r0, r7, #5
     sub	r0, r0, r7
     lsl	r0, r0, #2
     add	r0, r0, r7
     lsl	r0, r0, #3
     movs	r1, #200
-    bl	BiosDiv
+    bl	Div
     movs	r0, #0
     bl	GetCardCollectionCount
     movs	r2, #0

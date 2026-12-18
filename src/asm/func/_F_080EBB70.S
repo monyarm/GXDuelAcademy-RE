@@ -44,7 +44,7 @@ F_080EBB70:
     mul	r0, r1
     movs	r3, #48
     ldrsh	r1, [r4, r3]
-    bl	BiosDiv
+    bl	Div
     add	r0, r5, r0
     lsl	r0, r0, #4
     str	r0, [r4, #4]
@@ -54,7 +54,7 @@ F_080EBB70:
     mul	r0, r1
     movs	r2, #48
     ldrsh	r1, [r4, r2]
-    bl	BiosDiv
+    bl	Div
     add	r0, r6, r0
     lsl	r0, r0, #4
     str	r0, [r4, #8]
@@ -107,7 +107,7 @@ F_080EBB70:
     ldrsh	r0, [r6, r1]
     lsl	r0, r0, #1
     movs	r1, #30
-    bl	BiosDiv
+    bl	Div
     mov	r9, r0
     movs	r2, #28
     ldrsh	r1, [r6, r2]
@@ -115,7 +115,7 @@ F_080EBB70:
     add	r0, r0, r1
     lsl	r0, r0, #1
     movs	r1, #30
-    bl	BiosDiv
+    bl	Div
     lsl	r0, r0, #5
     ldr	r3, [r6, #0]
     ldr	r5, =0xFFFFF000

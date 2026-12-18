@@ -25,7 +25,7 @@ F_080DDBAC:
     ldr	r2, =PLTT + 0x116
     mov	r0, sp
     add	r1, r4, #0
-    bl	F_080F21FC
+    bl	CpuSet
     movs	r0, #212
     lsl	r0, r0, #2
     add	r1, r4, r0

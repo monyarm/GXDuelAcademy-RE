@@ -4,7 +4,6 @@
 
 extern u8 SoundDriver_[] asm("SoundDriver");
 extern u8 UnkRam_03000D6C[];
-extern s32 BiosDiv(s32, s32);
 
 void F_080F11B4(s32 a0, u32 a1);
 

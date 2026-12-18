@@ -31,7 +31,7 @@ F_080F1D38:
     .hword 0x0000
     ldrsh	r0, [r6, r7]
     .hword 0xE92D, 0xD0D0   @ stmdb	sp!, {r4, r6, r7, ip, lr, pc}
-    b	BiosRamReset
+    b	ResetAndRestart
     .hword 0x0000
     b	F_080F24C6
     asr	r0, r6, #32
@@ -481,7 +481,7 @@ F_080F1D38:
     .hword 0x0000
     b	F_080F1C2A
     ldr	r0, [sp, #256]
-    b	BiosMod
+    b	Mod
     str	r0, [sp, #712]
     b	F_080F2492
     lsr	r0, r0, #32
@@ -491,7 +491,7 @@ F_080F1D38:
     str	r0, [sp, #720]
     b	F_080F229E
     add	r0, #2
-    b	BiosRamReset
+    b	ResetAndRestart
     lsl	r3, r4, #24
     b	F_080F247A
     .hword 0xFFF4, 0x0AFF   @ @	<UNDEFINED> instruction: 0xfff40aff

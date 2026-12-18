@@ -29,7 +29,7 @@ F_0809D650:
     ldr	r4, =exam_ui_tiles_table
     add	r0, r6, #0
     movs	r1, #100
-    bl	BiosDiv
+    bl	Div
     add	r0, #14
     lsl	r0, r0, #2
     add	r0, r0, r4
@@ -56,9 +56,9 @@ F_0809D650:
     ldr	r4, =exam_ui_tiles_table
     add	r0, r6, #0
     movs	r1, #100
-    bl	BiosMod
+    bl	Mod
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     add	r0, #14
     lsl	r0, r0, #2
     add	r0, r0, r4
@@ -83,7 +83,7 @@ F_0809D650:
     ldr	r4, =exam_ui_tiles_table
     add	r0, r6, #0
     movs	r1, #10
-    bl	BiosMod
+    bl	Mod
     add	r0, #14
     lsl	r0, r0, #2
     add	r0, r0, r4
@@ -161,14 +161,14 @@ F_0809D650:
     ldr	r4, =text_66
     mov	r0, r9
     movs	r1, #60
-    bl	BiosDiv
+    bl	Div
     add	r2, r0, #0
     mov	r0, r8
     add	r1, r4, #0
     bl	ReplaceIntegerInTemplate
     mov	r0, r9
     movs	r1, #60
-    bl	BiosMod
+    bl	Mod
     add	r2, r0, #0
     add	r0, sp, #4
     mov	r1, r8

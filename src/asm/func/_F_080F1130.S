@@ -10,7 +10,7 @@ F_080F1130:
     sub	r1, r1, r0
     add	r0, r1, #0
     add	r1, r2, #0
-    bl	BiosDiv
+    bl	Div
     ldr	r1, =0x00000372
     add	r4, r4, r1
     strh	r0, [r4, #0]

@@ -41,7 +41,7 @@ F_080A44FC:
     sub	r2, r1, r2
     lsl	r0, r2, #4
     sub	r0, r0, r2
-    bl	BiosDiv
+    bl	Div
     add	r1, r0, #0
     lsl	r0, r1, #4
     movs	r1, #240
@@ -75,7 +75,7 @@ F_080A44FC:
     sub	r0, r0, r1
     movs	r2, #0
     ldrsh	r1, [r6, r2]
-    bl	BiosDiv
+    bl	Div
     add	r1, r0, #0
     movs	r0, #15
     and	r1, r0

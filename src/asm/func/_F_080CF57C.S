@@ -42,7 +42,7 @@ F_080CF57C:
     ldr	r0, =0x0000FFFF
     and	r0, r1
     add	r1, r4, #0
-    bl	BiosMod
+    bl	Mod
     lsl	r0, r0, #1
     mov	r1, sp
     add	r4, r1, r0

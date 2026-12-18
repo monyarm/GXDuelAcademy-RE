@@ -40,7 +40,7 @@ F_080EB39C:
     movs	r3, #128
     lsl	r3, r3, #19
     orr	r2, r3
-    bl	F_080F21FC
+    bl	CpuSet
     b	.L_skip_8
 .L_skip_7:
     ldr	r0, [r4, #0]
@@ -48,7 +48,7 @@ F_080EB39C:
     ldr	r2, [r4, #8]
     lsl	r2, r2, #10
     lsr	r2, r2, #11
-    bl	F_080F21FC
+    bl	CpuSet
     b	.L_skip_8
 .L_skip_3:
     ldr	r0, [r4, #0]
@@ -56,7 +56,7 @@ F_080EB39C:
     ldr	r2, [r4, #8]
     lsl	r2, r2, #9
     lsr	r2, r2, #11
-    bl	BiosChecksum
+    bl	CpuFastSet
     b	.L_skip_8
 .L_skip_5:
     movs	r0, #64

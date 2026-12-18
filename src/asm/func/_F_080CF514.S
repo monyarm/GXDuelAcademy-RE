@@ -15,7 +15,7 @@ F_080CF514:
     ldr	r0, =0x0000FFFF
     and	r0, r1
     add	r1, r5, #0
-    bl	BiosMod
+    bl	Mod
     add	r6, r0, #0
     lsl	r0, r6, #1
     add	r0, r0, r7

@@ -10,7 +10,7 @@ F_080DDD58:
     add	r2, #2
     add	r1, r4, r2
     movs	r2, #12
-    bl	F_080F21FC
+    bl	CpuSet
     movs	r1, #0
     movs	r0, #215
     lsl	r0, r0, #2

@@ -26,7 +26,7 @@ F_080A14D0:
     add	r0, r0, r1
     lsl	r0, r0, #3
     movs	r1, #20
-    bl	BiosDiv
+    bl	Div
     ldr	r1, =RoomState
     strh	r0, [r1, #6]
     movs	r1, #38

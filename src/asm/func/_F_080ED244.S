@@ -19,7 +19,7 @@ F_080ED244:
     ldrsh	r0, [r4, r2]
     mul	r0, r1
     movs	r1, #30
-    bl	BiosDiv
+    bl	Div
     add	r2, r0, #0
     add	r2, #32
     add	r0, r4, #4

@@ -30,7 +30,7 @@ F_080F0884:
     cmp	r1, #0
     beq	.L_skip
     add	r0, r6, #0
-    bl	BiosDiv
+    bl	Div
     add	r2, r0, #0
 .L_skip:
     strh	r5, [r7, #0]

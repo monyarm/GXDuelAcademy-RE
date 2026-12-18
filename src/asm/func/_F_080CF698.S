@@ -75,7 +75,7 @@ F_080CF698:
     ldr	r0, =0x0000FFFF
     and	r0, r1
     mov	r1, r8
-    bl	BiosMod
+    bl	Mod
     add	r4, r0, #0
     lsl	r0, r4, #1
     add	r0, sp

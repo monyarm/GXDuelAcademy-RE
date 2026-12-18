@@ -68,7 +68,7 @@ F_080A521C:
     ldrsh	r0, [r3, r5]
     lsl	r0, r0, #4
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     ldr	r3, =REG_BLDALPHA
     lsl	r2, r0, #24
     lsr	r2, r2, #24

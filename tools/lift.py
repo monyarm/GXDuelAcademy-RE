@@ -12,6 +12,7 @@ tmp/preprocessed/asm/func; run `make` first):
   3. run asmlift --score-against the target; record match / mismatch / error.
 
   python3 tools/lift.py [--only NAME,...] [--min-insns N] [--max-insns N] [--jobs N] [--cflags FLAGS]
+  python3 tools/lift.py --remote HOST [--remote-jobs 8] [...]   (part of the run on HOST, over ssh)
   python3 tools/lift.py --apply [--only ...]
   python3 tools/lift.py --diff STEM [C_FILE]   (default C_FILE: tmp/lift/STEM/out.c)
 
@@ -27,6 +28,7 @@ import glob
 import json
 import os
 import re
+import shlex
 import shutil
 import signal
 import subprocess
@@ -34,7 +36,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import cheaders, ldlayout, paths  # noqa: E402
+from gxda import cheaders, hwnames, ldlayout, paths  # noqa: E402
 
 ROOT = paths.ROOT
 PRE = os.path.join(ROOT, 'tmp', 'preprocessed', 'asm', 'func')
@@ -139,7 +141,7 @@ def write_consts() -> None:
     obj = os.path.join(OUT, 'consts.o')
     subprocess.run(AS + ['-o', obj, '-'], input='.include "const.inc"\n', text=True, check=True)
     lines = []
-    # hardware names are plain numbers too: include/gba.h spells them as constant addresses
+    # hardware names are plain numbers too: src/include/gba.h spells them as constant addresses
     hw = set(re.findall(r'^\.equ (\w+),', open(os.path.join(paths.ASM_DIR, 'gba.inc')).read(), re.M))
     for l in subprocess.run(['arm-none-eabi-nm', obj], capture_output=True, text=True).stdout.splitlines():
         v, t, name = l.split()
@@ -181,7 +183,7 @@ def lift(stem: str, name: str, cflags: str) -> dict:
                         os.path.join(ROOT, 'decomp.yaml'), '--cflags', cflags,
                         '--proto', os.path.join(OUT, 'proto.json'),
                         '--score-against', tgt], capture_output=True, text=True, timeout=300)
-    open(os.path.join(d, 'out.c'), 'w').write(p.stdout)
+    open(os.path.join(d, 'out.c'), 'w').write(hwnames.exact(p.stdout))   # gba.h names, same codegen
     open(os.path.join(d, 'log.txt'), 'w').write(p.stderr)
     score = re.findall(r'\[score\].*', p.stderr)
     status = 'match' if p.returncode == 0 else ('error' if 'ASMLIFT_ERROR' in p.stdout else 'mismatch')
@@ -219,7 +221,7 @@ def compile_c(cfile: str, decls: list, obj: str, cc: str = None, opt: list = Non
     opt = opt or next((l[len(FLAGS_MARK):].split() for l in head if l.startswith(FLAGS_MARK)), ['-O2'])
     # ram.h: every struct header, for asmlift's output (a file in src/c includes its own)
     src = '#include "global.h"\n#include "ram.h"\n' + ''.join(d + '\n' for d in decls) + open(cfile).read()
-    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', os.path.join(ROOT, 'include'), '-'],
+    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', paths.INCLUDE_DIR, '-'],
                          input=src, capture_output=True, text=True)
     # -mthumb-interwork first: a sweep's -mno-thumb-interwork must come after it to win
     asm = subprocess.run([os.path.join(ROOT, 'tools', 'agbcc', 'bin', cc), '-mthumb-interwork', *opt,
@@ -232,6 +234,11 @@ def compile_c(cfile: str, decls: list, obj: str, cc: str = None, opt: list = Non
     return p.stderr if p.returncode else ''
 
 
+# the call-through-register stubs: our names in the targets, libgcc's in agbcc output
+CALL_VIA = re.compile(r'^CallFunctionBx(R\d+|Lr|Sp)$')
+HIGH = {'R10': 'sl', 'R11': 'fp', 'R12': 'ip'}
+
+
 def disasm(obj: str) -> list:
     """Instruction lines (mnemonic + operands, relocations folded in), function body only."""
     out = []
@@ -240,7 +247,7 @@ def disasm(obj: str) -> list:
         if m:
             out.append(re.sub(r'\s*<[^>]*>|\s*@.*$', '', m[1]).replace('\t', ' ').strip())
         elif re.match(r'^\s+[0-9a-f]+: R_ARM', l) and out:
-            out[-1] += '  ; ' + l.split()[-1]
+            out[-1] += '  ; ' + CALL_VIA.sub(lambda m: '_call_via_' + HIGH.get(m[1], m[1].lower()), l.split()[-1])
     while out and out[-1] in ('nop', 'movs r0, r0', '.short 0x0000', 'lsls r0, r0, #0'):
         out.pop()
     return out
@@ -443,7 +450,7 @@ def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> 
     shutil.rmtree(pd, ignore_errors=True)
     os.makedirs(pd)
     src = '#include "global.h"\n#include "ram.h"\n' + ''.join(x + '\n' for x in fitted_decls(stem, cfile)) + open(cfile).read()
-    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', os.path.join(ROOT, 'include'), '-'],
+    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', paths.INCLUDE_DIR, '-'],
                          input=src, capture_output=True, text=True, check=True).stdout
     open(os.path.join(pd, 'base.c'), 'w').write(pre)
     # the target without the trailing pad to the next function (agbcc's output ends at the
@@ -487,11 +494,15 @@ def apply(stems: list, results: dict) -> int:
         v, _, n = l.split()
         addrs[n] = int(v, 16)
     done = 0
+    live = paths.func_sources()
     for stem in stems:
         r = results.get(stem)
-        if not r or r['status'] != 'match':
+        best = os.path.join(OUT, 'best', stem + '.c')    # a --levers/--loop result
+        if not r or (r['status'] != 'match' and not os.path.exists(best)):
             continue
-        name = r['name']
+        name = r.get('name')
+        if not name or stem not in live:
+            continue    # no lifted output, or already applied
         src = src_path(stem)
         asm = open(src).read()
         labels = re.findall(r'^([A-Za-z_]\w*):', asm, re.M)
@@ -504,14 +515,24 @@ def apply(stems: list, results: dict) -> int:
         cname = os.path.join(os.path.dirname(rel(stem)), stem.lstrip('_'))   # same subfolder
         cfile = os.path.join(paths.C_DIR, cname + '.c')
         os.makedirs(os.path.dirname(cfile), exist_ok=True)
-        body = open(os.path.join(d, 'out.c')).read()
+        texts = []
         mark = (COMPILER_MARK + r['compiler'] + '\n' if r.get('compiler', 'old_agbcc') != 'old_agbcc' else '') + \
             (FLAGS_MARK + ' '.join(r['flags']) + '\n' if r.get('flags') else '')
-        open(cfile, 'w').write(cheaders.add_includes(mark + '#include "global.h"\n\n' + ''.join(x + '\n' for x in decls)
-                                                     + ('\n' if decls else '') + body))
+        head = mark + '#include "global.h"\n\n' + ''.join(x + '\n' for x in decls) + ('\n' if decls else '')
+        if r['status'] == 'match':    # asmlift's own C with its fitted declarations
+            texts.append(head + open(os.path.join(d, 'out.c')).read())
+        if os.path.exists(best):      # from --levers/--loop: complete C, or a bare function body
+            b = open(best).read()
+            texts.append(b if re.search(r'^#include "global\.h"', b, re.M) else head + b)
+        # the plain register names first (they add `volatile` where asmlift had none)
+        texts = [t for x in texts for t in dict.fromkeys((hwnames.plain(x), hwnames.exact(x)))]
         cand = os.path.join(d, 'cand.o')
-        if compile_c(cfile, [], cand) or disasm(cand) != disasm(os.path.join(d, 'target.o')):
-            os.remove(cfile)              # must compile to the target as written into src/c
+        for text in texts:            # must compile to the target as written into src/c
+            open(cfile, 'w').write(cheaders.add_includes(text))
+            if not compile_c(cfile, [], cand) and disasm(cand) == disasm(os.path.join(d, 'target.o')):
+                break
+        else:
+            os.remove(cfile)
             r['status'] = 'mismatch'
             continue
         if not ldlayout.replace_object(f'func/{rel(stem)}', [
@@ -535,11 +556,12 @@ def fitted_decls(stem: str, cfile: str) -> list:
 
 
 def header_names() -> set:
-    """Names include/gba.h and include/ram.h (via its includes) declare."""
-    hdrs = [os.path.join(ROOT, 'include', 'gba.h')]
-    hdrs += [os.path.join(ROOT, 'include', i) for i in
-             re.findall(r'#include "([^"]+)"', open(os.path.join(ROOT, 'include', 'ram.h')).read())]
-    return {n for h in hdrs for n in re.findall(r'^(?:extern (?:struct )?\w+|#define) (\w+)', open(h).read(), re.M)}
+    """Names src/include/gba.h, syscall.h and ram.h (via its includes) declare."""
+    hdrs = [os.path.join(paths.INCLUDE_DIR, h) for h in ('gba.h', 'syscall.h')]
+    hdrs += [os.path.join(paths.INCLUDE_DIR, i) for i in
+             re.findall(r'#include "([^"]+)"', open(os.path.join(paths.INCLUDE_DIR, 'ram.h')).read())]
+    return {n for h in hdrs for n in re.findall(r'^(?:extern (?:struct )?\w+|#define|\w+[ *]+(?=\w+\())[ *]*(\w+)',
+                                                 open(h).read(), re.M)}
 
 
 def drop_declared(decls: list) -> list:
@@ -640,21 +662,21 @@ def write_protos() -> str:
 
 
 def build_symbol_elf() -> None:
-    """tmp/rebuilt.elf (symbols made global) plus the DWARF of include/gba.h and
-    include/ram.h: each `extern T Name;` there is defined in a sidecar compiled by modern gcc
+    """tmp/rebuilt.elf (symbols made global) plus the DWARF of src/include/gba.h and
+    src/include/ram.h: each `extern T Name;` there is defined in a sidecar compiled by modern gcc
     with -g, so asmlift sees the RAM blocks' struct layouts (field names,
     bitfields) at the addresses the symbol table gives them."""
     side = os.path.join(OUT, 'types.c')
-    hdrs = [os.path.join(ROOT, 'include', 'gba.h')]
-    hdrs += [os.path.join(ROOT, 'include', i) for i in
-             re.findall(r'#include "([^"]+)"', open(os.path.join(ROOT, 'include', 'ram.h')).read())]
+    hdrs = [os.path.join(paths.INCLUDE_DIR, h) for h in ('gba.h', 'syscall.h')]
+    hdrs += [os.path.join(paths.INCLUDE_DIR, i) for i in
+             re.findall(r'#include "([^"]+)"', open(os.path.join(paths.INCLUDE_DIR, 'ram.h')).read())]
     defs = []
     for h in hdrs:
         for t, n, arr in re.findall(r'^extern ((?:struct )?\w+) (\w+)(\[\])?;', open(h).read(), re.M):
             defs.append(f'{t} {n}{"[1]" if arr else ""};\n')
-    open(side, 'w').write('#include "global.h"\n' + ''.join(defs))
+    open(side, 'w').write('#include "global.h"\n#include "ram.h"\n' + ''.join(defs))
     obj = os.path.join(OUT, 'types.o')
-    subprocess.run(['arm-none-eabi-gcc', '-g', '-gdwarf-4', '-c', '-mthumb', '-I', os.path.join(ROOT, 'include'),
+    subprocess.run(['arm-none-eabi-gcc', '-g', '-gdwarf-4', '-c', '-mthumb', '-I', paths.INCLUDE_DIR,
                     '-o', obj, side], check=True)
     add = []
     for sec in ('.debug_abbrev', '.debug_info', '.debug_str'):
@@ -674,10 +696,54 @@ def build_symbol_elf() -> None:
     os.replace(SYM_ELF + '.new', SYM_ELF)   # atomic: a running lift may be reading it
 
 
+REMOTE_DIR = '.cache/gxda-lift'     # on the remote host, relative to its home
+# what a lift run reads (tools/agbcc: the prebuilt compilers, whose ELF interpreter must exist
+# on the host, e.g. the same glibc copied with `nix copy --to ssh-ng://HOST <glibc path>`)
+REMOTE_INPUTS = ['tools/lift.py', 'tools/gxda', 'tools/agbcc', 'tools/asmlift', 'src/include', 'src/asm', 'src/c',
+                 'src/ld', 'src/linker.ld', 'src/data', 'decomp.yaml', 'tmp/rebuilt.elf', 'tmp/generated']
+
+
+def remote_start(host: str, stems: list, jobs: int, cflags: str):
+    """Copy the inputs to HOST and start `lift.py --only STEMS` there in the background;
+    returns (process, stems, log path)."""
+    subprocess.run(['ssh', host, f'mkdir -p {REMOTE_DIR}/tmp/preprocessed/asm {REMOTE_DIR}/tmp/lift'], check=True)
+    subprocess.run(['rsync', '-a', '--relative', '--delete', '--exclude', '__pycache__', *REMOTE_INPUTS,
+                    f'{host}:{REMOTE_DIR}/'], cwd=ROOT, check=True)
+    # the preprocessed tree links to src/asm by absolute paths: copy the files instead
+    subprocess.run(['rsync', '-aL', '--delete', 'tmp/preprocessed/asm/', f'{host}:{REMOTE_DIR}/tmp/preprocessed/asm/'],
+                   cwd=ROOT, check=True)
+    log = os.path.join(OUT, 'remote.log')
+    cmd = (f'cat > {REMOTE_DIR}/tmp/lift/remote_only.txt && cd {REMOTE_DIR} && rm -f tmp/lift/results.json && '
+           f'python3 tools/lift.py --only @tmp/lift/remote_only.txt --jobs {jobs} --cflags {shlex.quote(cflags)}')
+    proc = subprocess.Popen(['ssh', host, cmd], stdin=subprocess.PIPE, stdout=open(log, 'w'),
+                            stderr=subprocess.STDOUT, text=True)
+    proc.stdin.write('\n'.join(stems) + '\n')
+    proc.stdin.close()
+    print(f'{len(stems)} functions on {host} (log: {log})', file=sys.stderr, flush=True)
+    return proc, stems, log
+
+
+def remote_finish(host: str, proc, stems: list, log: str) -> dict:
+    """Wait for the remote run, copy its tmp/lift/<stem>/ folders back and return its
+    results for STEMS (a stem it did not finish is a crash)."""
+    if proc.wait():
+        print(f'remote run failed ({proc.returncode}), see {log}', file=sys.stderr)
+    lst = os.path.join(OUT, 'remote_dirs.txt')
+    open(lst, 'w').write(''.join(s + '/\n' for s in stems))
+    subprocess.run(['rsync', '-ar', f'--files-from={lst}', f'{host}:{REMOTE_DIR}/tmp/lift/', OUT + '/'])
+    got = os.path.join(OUT, 'remote_results.json')
+    subprocess.run(['rsync', '-a', f'{host}:{REMOTE_DIR}/tmp/lift/results.json', got])
+    theirs = json.load(open(got)) if os.path.exists(got) else {}
+    return {s: theirs.get(s, {'status': 'crash', 'error': f'no remote result (see {log})'}) for s in stems}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument('--only')
-    ap.add_argument('--jobs', type=int, default=os.cpu_count())
+    ap.add_argument('--only', help='NAME,... or @FILE with one name per line')
+    ap.add_argument('--remote', metavar='HOST',
+                    help='run a share of the functions on HOST over ssh (copies the inputs to ~/' + REMOTE_DIR + ')')
+    ap.add_argument('--remote-jobs', type=int, default=8)
+    ap.add_argument('--jobs', type=int, default=4)   # at most 4: more has crashed the machine
     ap.add_argument('--cflags', default='-mthumb-interwork -O2')
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--diff', nargs='+', metavar=('STEM', 'C_FILE'))
@@ -729,6 +795,8 @@ def main() -> int:
     names = names_from_main()
     # the current sources (tmp/preprocessed keeps files of functions merged away since)
     stems = sorted(paths.func_sources())
+    if args.only and args.only.startswith('@'):
+        args.only = ','.join(open(args.only[1:]).read().split())
     todo = []
     for s in stems:
         name = names.get(s)
@@ -759,6 +827,13 @@ def main() -> int:
         for k in sorted(counts):
             print(f'{counts[k]:5} {k[0]} ({k[1]})')
         return 0
+    remote = None
+    if args.remote:
+        # interleaved over the size order, so both sides get small and large functions
+        k = args.remote_jobs + args.jobs
+        far = [s for i, (s, _) in enumerate(todo) if i % k < args.remote_jobs]
+        todo = [t for i, t in enumerate(todo) if i % k >= args.remote_jobs]
+        remote = remote_start(args.remote, far, args.remote_jobs, args.cflags)
     with cf.ThreadPoolExecutor(args.jobs) as ex:
         futs = {ex.submit(lift, s, n, args.cflags): s for s, n in todo}
         for i, f in enumerate(cf.as_completed(futs), 1):
@@ -769,6 +844,8 @@ def main() -> int:
                 results[s] = {'status': 'crash', 'error': str(e)}
             if i % 50 == 0:
                 print(f'{i}/{len(todo)}', file=sys.stderr, flush=True)
+    if remote:
+        results.update(remote_finish(args.remote, *remote))
     json.dump(results, open(res_path, 'w'), indent=1, sort_keys=True)
     counts = {}
     for r in results.values():

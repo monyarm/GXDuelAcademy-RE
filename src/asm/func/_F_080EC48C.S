@@ -212,7 +212,7 @@ F_080EC48C:
     add	r0, r0, r1
     lsl	r0, r0, #6
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     movs	r1, #0
     mov	r8, r1
     movs	r4, #0
@@ -309,7 +309,7 @@ F_080EC48C:
     add	r0, r0, r1
     lsl	r0, r0, #6
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     movs	r7, #0
     mov	r8, r7
     movs	r3, #0

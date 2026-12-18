@@ -24,7 +24,7 @@ F_080A55B0:
     lsl	r0, r0, #1
     movs	r2, #20
     ldrsh	r1, [r1, r2]
-    bl	BiosDiv
+    bl	Div
     movs	r2, #241
     lsl	r2, r2, #8
     movs	r1, #0

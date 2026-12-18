@@ -107,7 +107,7 @@ F_080EBE9C:
     add	r0, r0, r1
     lsl	r0, r0, #2
     movs	r1, #30
-    bl	BiosDiv
+    bl	Div
     ldr	r1, [r4, #0]
     movs	r3, #120
     strh	r3, [r1, #0]

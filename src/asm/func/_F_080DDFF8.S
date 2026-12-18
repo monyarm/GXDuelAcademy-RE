@@ -68,7 +68,7 @@ F_080DDFF8:
     lsr	r2, r2, #11
     mov	r0, ip
     add	r1, r4, #0
-    bl	F_080F21FC
+    bl	CpuSet
     sub	r4, #2
     add	r0, r4, #0
     bl	F_080DDD58

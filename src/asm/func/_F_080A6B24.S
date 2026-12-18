@@ -19,7 +19,7 @@ F_080A6B24:
     ldrb	r2, [r2, #22]
     mul	r0, r2
     lsl	r0, r0, #8
-    bl	BiosDiv
+    bl	Div
     add	r1, r0, #0
     ldr	r0, =0x000062FF
     cmp	r1, r0

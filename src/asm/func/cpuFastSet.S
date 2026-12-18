@@ -1,6 +1,7 @@
-.file "biosSqrt.S"
+.file "cpuFastSet.S"
 .thumb
 @ stays asm: SDK BIOS call wrapper (swi; bx lr)
-BiosSqrt:
-    swi	8
+CpuFastSet:
+    swi	12
+F_080F21FA:
     bx	lr

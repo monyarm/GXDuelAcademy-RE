@@ -394,7 +394,7 @@ F_080E4C20:
     add	r0, r0, r3
     lsl	r0, r0, #8
     ldr	r1, [sp, #44]
-    bl	BiosDiv
+    bl	Div
     add	r5, r0, #0
     mov	r4, r8
     movs	r1, #4
@@ -402,7 +402,7 @@ F_080E4C20:
     add	r0, sl
     lsl	r0, r0, #8
     ldr	r1, [sp, #44]
-    bl	BiosDiv
+    bl	Div
     add	r4, r0, #0
     ldr	r2, [sp, #48]
     cmp	r2, #0
@@ -696,7 +696,7 @@ F_080E4C20:
     add	r0, r0, r5
     lsl	r0, r0, #8
     ldr	r1, [sp, #44]
-    bl	BiosDiv
+    bl	Div
     add	r7, r0, #0
     mov	r2, r8
     movs	r3, #4
@@ -706,7 +706,7 @@ F_080E4C20:
     add	r0, r0, r4
     lsl	r0, r0, #8
     ldr	r1, [sp, #44]
-    bl	BiosDiv
+    bl	Div
     add	r6, r0, #0
     mov	sl, r4
     ldr	r2, [sp, #48]

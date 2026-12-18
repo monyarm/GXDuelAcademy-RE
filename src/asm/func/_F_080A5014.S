@@ -33,13 +33,13 @@ F_080A5014:
     ldrh	r0, [r4, #0]
     add	r0, #1
     ldrh	r1, [r1, #0]
-    bl	BiosMod
+    bl	Mod
     strh	r0, [r4, #0]
 .L_skip:
     ldrh	r0, [r5, #0]
     add	r0, #1
     movs	r1, #32
-    bl	BiosMod
+    bl	Mod
     strh	r0, [r5, #0]
     pop	{r4, r5}
     pop	{r0}

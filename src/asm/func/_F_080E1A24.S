@@ -112,7 +112,7 @@ F_080E1A24:
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    bl	BiosChecksumUnsigned
+    bl	IsRunningOnDs
     movs	r1, #255
     lsl	r1, r1, #1
     add	r2, r4, r1

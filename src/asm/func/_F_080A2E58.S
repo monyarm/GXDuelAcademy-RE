@@ -27,7 +27,7 @@ F_080A2E58:
     movs	r3, #18
     ldrsh	r0, [r4, r3]
     lsl	r0, r0, #4
-    bl	BiosDiv
+    bl	Div
     ldr	r2, =REG_BLDALPHA
     movs	r1, #16
     sub	r1, r1, r0

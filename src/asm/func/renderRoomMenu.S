@@ -150,7 +150,7 @@ RenderRoomMenu:
     ldrsh	r0, [r6, r1]
     lsl	r0, r0, #3
     movs	r1, #20
-    bl	BiosDiv
+    bl	Div
     add	r4, r0, #0
     movs	r5, #8
     sub	r4, r5, r4
@@ -158,7 +158,7 @@ RenderRoomMenu:
     ldrsh	r0, [r6, r2]
     lsl	r0, r0, #3
     movs	r1, #20
-    bl	BiosDiv
+    bl	Div
     sub	r5, r5, r0
     ldr	r1, =REG_WIN0H
     movs	r0, #240

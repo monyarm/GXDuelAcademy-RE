@@ -140,7 +140,7 @@ F_080A2458:
     ldr	r0, =0x0000FFFF
     and	r0, r1
     add	r1, r5, #0
-    bl	BiosMod
+    bl	Mod
     ldr	r1, =UnkRam_03001800
     add	r0, r8
     ldrb	r0, [r0, #0]

@@ -106,7 +106,7 @@ F_080DE47C:
     lsl	r2, r2, #2
     add	r1, r1, r2
     movs	r2, #7
-    bl	F_080F21FC
+    bl	CpuSet
     ldrh	r1, [r5, #0]
     lsl	r0, r1, #1
     ldr	r2, =UnkRam_03000684
@@ -147,7 +147,7 @@ F_080DE47C:
     ldrh	r4, [r7, #0]
     lsr	r2, r4, #1
     ldr	r1, [sp, #4]
-    bl	F_080F21FC
+    bl	CpuSet
 .L_skip_5:
     ldrh	r2, [r5, #0]
     add	r2, r9

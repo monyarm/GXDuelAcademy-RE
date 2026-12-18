@@ -66,7 +66,7 @@ F_080A71EC:
     ldrsh	r1, [r4, r2]
     mul	r0, r1
     movs	r1, #30
-    bl	BiosDiv
+    bl	Div
     cmp	r6, r0
     ble	.L_skip_21
     ldrh	r0, [r4, #18]
@@ -79,7 +79,7 @@ F_080A71EC:
     ldrsh	r1, [r4, r2]
     mul	r0, r1
     movs	r1, #30
-    bl	BiosDiv
+    bl	Div
 .L_skip_22:
     strh	r0, [r4, #18]
     bl	F_080A55B0

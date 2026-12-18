@@ -508,7 +508,7 @@ F_080A300C:
     ldrsh	r0, [r2, r3]
     lsl	r0, r0, #4
     movs	r1, #40
-    bl	BiosDiv
+    bl	Div
     ldr	r2, =REG_BLDALPHA
     movs	r1, #16
     sub	r1, r1, r0
@@ -666,7 +666,7 @@ F_080A300C:
     add	r0, r0, r1
     lsl	r0, r0, #4
     movs	r1, #90
-    bl	BiosDiv
+    bl	Div
     movs	r1, #224
     sub	r1, r1, r0
     movs	r3, #0

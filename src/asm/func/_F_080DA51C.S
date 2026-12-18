@@ -145,7 +145,7 @@ F_080DA51C:
     add	r1, r1, r2
     ldrh	r6, [r6, #0]
     lsr	r2, r6, #1
-    bl	BiosChecksum
+    bl	CpuFastSet
     mov	r3, r8
     ldrh	r3, [r3, #0]
     lsl	r2, r3, #4
@@ -156,7 +156,7 @@ F_080DA51C:
     lsl	r7, r7, #4
     add	r7, sp
     ldr	r1, [r7, #0]
-    bl	BiosChecksum
+    bl	CpuFastSet
     ldr	r0, =0x00000808
     add	r0, sp
     ldr	r0, [r0, #0]
@@ -168,7 +168,7 @@ F_080DA51C:
     movs	r2, #128
     lsl	r2, r2, #2
     mov	r0, sp
-    bl	BiosChecksum
+    bl	CpuFastSet
     mov	r1, r8
     ldrh	r0, [r1, #0]
     ldr	r3, =0x0000081C

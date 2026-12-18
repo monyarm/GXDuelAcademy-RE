@@ -19,11 +19,11 @@ F_080EC1B4:
 .L_loop:
     add	r0, r6, #0
     movs	r1, #4
-    bl	BiosMod
+    bl	Mod
     add	r4, r0, #0
     add	r0, r6, #0
     movs	r1, #4
-    bl	BiosDiv
+    bl	Div
     lsl	r4, r4, #1
     lsl	r0, r0, #6
     add	r4, r4, r0

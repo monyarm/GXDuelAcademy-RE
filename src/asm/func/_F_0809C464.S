@@ -78,7 +78,7 @@ F_0809C464:
     ldrsh	r0, [r1, r2]
     lsl	r0, r0, #4
     movs	r1, #20
-    bl	BiosDiv
+    bl	Div
     add	r4, r0, #0
     ldr	r2, =REG_BLDALPHA
     movs	r0, #16

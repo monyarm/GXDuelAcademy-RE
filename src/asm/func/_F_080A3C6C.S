@@ -30,7 +30,7 @@ F_080A3C6C:
     ldr	r0, =0x0000FFFF
     and	r0, r1
     movs	r1, #7
-    bl	BiosMod
+    bl	Mod
     add	r4, r0, #0
 .L_skip_11:
     ldr	r0, =UnkRam_03002EC0

@@ -24,13 +24,13 @@ F_080A16D4:
     sub	r0, r0, r1
     lsl	r0, r0, #3
     movs	r1, #20
-    bl	BiosDiv
+    bl	Div
     add	r4, r0, #0
     movs	r1, #38
     ldrsh	r0, [r5, r1]
     lsl	r0, r0, #3
     movs	r1, #20
-    bl	BiosDiv
+    bl	Div
     ldr	r3, =REG_WIN0H
     add	r2, r4, #0
     add	r2, #120

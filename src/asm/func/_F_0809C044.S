@@ -4,11 +4,11 @@ F_0809C044:
     push	{r4, r5, lr}
     add	r4, r0, #0
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     add	r5, r0, #0
     add	r0, r4, #0
     movs	r1, #10
-    bl	BiosMod
+    bl	Mod
     add	r1, r0, #0
     ldr	r0, =RoomState
     movs	r2, #170

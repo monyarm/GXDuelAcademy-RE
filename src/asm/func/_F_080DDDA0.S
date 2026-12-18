@@ -92,7 +92,7 @@ F_080DDDA0:
     lsl	r1, r1, #4
     add	r1, sl
     movs	r2, #8
-    bl	F_080F21FC
+    bl	CpuSet
     ldr	r1, [r4, #0]
     movs	r0, #1
     lsl	r0, r1
@@ -117,7 +117,7 @@ F_080DDDA0:
     add	r1, #4
     mov	r0, sp
     ldr	r2, =PLTT + 0x4
-    bl	F_080F21FC
+    bl	CpuSet
     ldr	r0, [r4, #0]
     add	r0, #1
     str	r0, [r4, #0]

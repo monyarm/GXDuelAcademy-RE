@@ -55,7 +55,7 @@ F_080CB614:
     and	r1, r0
     add	r0, r1, #0
     movs	r1, #3
-    bl	BiosMod
+    bl	Mod
     cmp	r0, #0
     bne	.L_skip_3
     ldr	r4, =0x0000024D

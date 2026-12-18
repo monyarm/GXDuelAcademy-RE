@@ -632,7 +632,7 @@ F_080CC45C:
     ldr	r0, =0x0000FFFF
     and	r0, r1
     movs	r1, #4
-    bl	BiosMod
+    bl	Mod
     add	r6, r0, #0
     ldr	r2, =npc_schedule_selector
     ldr	r3, =0x0000384D

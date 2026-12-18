@@ -3,11 +3,18 @@
 
 /* The hardware names of src/asm/gba.inc (GBATEK, same addresses) as constant-address
    macros, the way GBA C code spells them: the compiler then folds neighbouring
-   registers into one base (`base + 2`), as the original code does. */
+   registers into one base (`base + 2`), as the original code does.  Register addresses
+   are hardware facts (GBATEK "GBA I/O Map").  The bit and field names of the registers
+   are in gba_bits.h (libtonc's, renamed to these register names); DMA helpers in dma.h. */
 
 typedef volatile unsigned char vu8;
 typedef volatile unsigned short vu16;
 typedef volatile unsigned int vu32;
+
+#include "gba_bits.h"
+
+#define EWRAM (*(u8 (*)[])0x02000000)
+#define IWRAM (*(u8 (*)[])0x03000000)
 
 #define PLTT (*(u8 (*)[])0x05000000)
 #define OBJ_PLTT (*(u8 (*)[])0x05000200)
@@ -66,43 +73,34 @@ typedef volatile unsigned int vu32;
 #define REG_SOUNDCNT_H (*(vu16 *)0x04000082)
 #define REG_SOUNDCNT_X (*(vu16 *)0x04000084)
 #define REG_SOUNDBIAS (*(vu16 *)0x04000088)
-#define REG_WAVE_RAM (*(vu16 *)0x04000090)
+#define REG_WAVE_RAM (*(vu16 *)0x04000090)    /* 16 bytes, 0x04000090..0x0400009F */
+#define REG_WAVE_RAM0 (*(vu32 *)0x04000090)
+#define REG_WAVE_RAM1 (*(vu32 *)0x04000094)
+#define REG_WAVE_RAM2 (*(vu32 *)0x04000098)
+#define REG_WAVE_RAM3 (*(vu32 *)0x0400009C)
 #define REG_FIFO_A (*(vu32 *)0x040000A0)
 #define REG_FIFO_B (*(vu32 *)0x040000A4)
 #define REG_DMA0SAD (*(vu32 *)0x040000B0)
 #define REG_DMA0DAD (*(vu32 *)0x040000B4)
+#define REG_DMA0CNT (*(vu32 *)0x040000B8)   /* CNT_L | CNT_H << 16 */
 #define REG_DMA0CNT_L (*(vu16 *)0x040000B8)
 #define REG_DMA0CNT_H (*(vu16 *)0x040000BA)
 #define REG_DMA1SAD (*(vu32 *)0x040000BC)
 #define REG_DMA1DAD (*(vu32 *)0x040000C0)
+#define REG_DMA1CNT (*(vu32 *)0x040000C4)   /* CNT_L | CNT_H << 16 */
 #define REG_DMA1CNT_L (*(vu16 *)0x040000C4)
 #define REG_DMA1CNT_H (*(vu16 *)0x040000C6)
 #define REG_DMA2SAD (*(vu32 *)0x040000C8)
 #define REG_DMA2DAD (*(vu32 *)0x040000CC)
+#define REG_DMA2CNT (*(vu32 *)0x040000D0)   /* CNT_L | CNT_H << 16 */
 #define REG_DMA2CNT_L (*(vu16 *)0x040000D0)
 #define REG_DMA2CNT_H (*(vu16 *)0x040000D2)
 #define REG_DMA3SAD (*(vu32 *)0x040000D4)
 #define REG_DMA3DAD (*(vu32 *)0x040000D8)
+#define REG_DMA3CNT (*(vu32 *)0x040000DC)   /* CNT_L | CNT_H << 16 */
 #define REG_DMA3CNT_L (*(vu16 *)0x040000DC)
 #define REG_DMA3CNT_H (*(vu16 *)0x040000DE)
 
-/* DMA control word (CNT_L count | CNT_H << 16, written as one 32-bit store), GBATEK bits */
-#define DMA_DEST_INC    (0u << 21)
-#define DMA_DEST_DEC    (1u << 21)
-#define DMA_DEST_FIXED  (2u << 21)
-#define DMA_DEST_RELOAD (3u << 21)
-#define DMA_SRC_INC     (0u << 23)
-#define DMA_SRC_DEC     (1u << 23)
-#define DMA_SRC_FIXED   (2u << 23)
-#define DMA_REPEAT      (1u << 25)
-#define DMA_16BIT       (0u << 26)
-#define DMA_32BIT       (1u << 26)
-#define DMA_START_NOW   (0u << 28)
-#define DMA_START_VBLANK (1u << 28)
-#define DMA_START_HBLANK (2u << 28)
-#define DMA_START_SPECIAL (3u << 28)
-#define DMA_IRQ         (1u << 30)
-#define DMA_ENABLE      (1u << 31)
 #define REG_TM0CNT_L (*(vu16 *)0x04000100)
 #define REG_TM0CNT_H (*(vu16 *)0x04000102)
 #define REG_TM1CNT_L (*(vu16 *)0x04000104)
@@ -122,5 +120,7 @@ typedef volatile unsigned int vu32;
 #define REG_IF (*(vu16 *)0x04000202)
 #define REG_WAITCNT (*(vu16 *)0x04000204)
 #define REG_IME (*(vu16 *)0x04000208)
+
+#include "dma.h"
 
 #endif

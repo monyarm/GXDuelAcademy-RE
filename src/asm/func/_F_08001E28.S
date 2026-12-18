@@ -24,11 +24,11 @@ F_08001E28:
     add	r4, r4, r0
     add	r0, r4, #0
     movs	r1, #16
-    bl	BiosDiv
+    bl	Div
     mov	sl, r0
     add	r0, r4, #0
     movs	r1, #16
-    bl	BiosMod
+    bl	Mod
     lsl	r0, r0, #24
     lsr	r0, r0, #16
     ldrb	r2, [r7, #10]

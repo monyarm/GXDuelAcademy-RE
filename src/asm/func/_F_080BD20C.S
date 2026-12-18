@@ -87,7 +87,7 @@ F_080BD20C:
     mul	r3, r0
     add	r0, r3, #0
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     add	r7, r0, #0
     mov	r1, r9
     sub	r0, r1, r7

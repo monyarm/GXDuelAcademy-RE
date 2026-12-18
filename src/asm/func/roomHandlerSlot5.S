@@ -140,11 +140,11 @@ RoomHandlerSlot5:
 .L_loop_3:
     bl	F_080E5740
     add	r1, r6, #0
-    bl	BiosMod
+    bl	Mod
     add	r4, r0, #0
     bl	F_080E5740
     add	r1, r6, #0
-    bl	BiosMod
+    bl	Mod
     lsl	r4, r4, #1
     add	r4, r8
     ldrh	r2, [r4, #0]

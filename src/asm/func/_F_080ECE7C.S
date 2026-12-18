@@ -29,7 +29,7 @@ F_080ECE7C:
     movs	r0, #104
     mul	r0, r1
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     movs	r1, #240
     sub	r1, r1, r0
     strh	r1, [r4, #8]

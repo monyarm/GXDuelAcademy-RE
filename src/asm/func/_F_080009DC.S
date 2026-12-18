@@ -83,7 +83,7 @@ F_080009DC:
     lsl	r0, r1, #4
     sub	r0, r0, r1
     movs	r1, #6
-    bl	BiosDiv
+    bl	Div
     add	r4, r0, #0
     cmp	r4, #15
     bls	.L_skip_9

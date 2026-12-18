@@ -29,7 +29,7 @@ F_080BCE78:
     add	r4, r5, r0
     ldrh	r0, [r4, #0]
     add	r0, #1
-    bl	BiosMod
+    bl	Mod
     strh	r0, [r4, #0]
     movs	r1, #165
     lsl	r1, r1, #1

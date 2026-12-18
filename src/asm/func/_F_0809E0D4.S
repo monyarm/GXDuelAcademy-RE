@@ -4,11 +4,11 @@ F_0809E0D4:
     push	{r4, r5, r6, lr}
     add	r4, r0, #0
     movs	r1, #100
-    bl	BiosDiv
+    bl	Div
     add	r5, r0, #0
     add	r0, r4, #0
     movs	r1, #100
-    bl	BiosMod
+    bl	Mod
     add	r1, r0, #0
     cmp	r5, #0
     bgt	.L_skip
@@ -43,12 +43,12 @@ F_0809E0D4:
     ldrsh	r0, [r4, r2]
     mul	r0, r1
     add	r1, r5, #0
-    bl	BiosDiv
+    bl	Div
     add	r5, r0, #0
     movs	r1, #6
     ldrsh	r0, [r4, r1]
     movs	r1, #4
-    bl	BiosMod
+    bl	Mod
     cmp	r0, #1
     beq	.L_skip_5
     cmp	r0, #1

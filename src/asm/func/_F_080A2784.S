@@ -328,7 +328,7 @@ F_080A294A:
     bne	.L_loop_9
 .L_skip_14:
     movs	r0, #255
-    bl	BiosRamReset
+    bl	ResetAndRestart
 F_080A2A4A:
     movs	r0, #0
     add	sp, #24

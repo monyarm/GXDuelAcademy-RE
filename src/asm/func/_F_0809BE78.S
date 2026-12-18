@@ -78,7 +78,7 @@ F_0809BE78:
     mul	r1, r0
     add	r0, r1, #0
     add	r1, r7, #0
-    bl	BiosDiv
+    bl	Div
     ldrh	r4, [r4, #0]
     sub	r0, r4, r0
     movs	r2, #220
@@ -99,7 +99,7 @@ F_0809BE78:
     mul	r1, r0
     add	r0, r1, #0
     add	r1, r7, #0
-    bl	BiosDiv
+    bl	Div
     ldrh	r4, [r4, #0]
     sub	r0, r4, r0
     movs	r2, #221

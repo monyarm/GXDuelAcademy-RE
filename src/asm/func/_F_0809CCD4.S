@@ -6,9 +6,9 @@ F_0809CCD4:
     ldr	r0, =RoomState
     ldrh	r0, [r0, #8]
     movs	r1, #20
-    bl	BiosDiv
+    bl	Div
     movs	r1, #6
-    bl	BiosMod
+    bl	Mod
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #0

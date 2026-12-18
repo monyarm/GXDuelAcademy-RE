@@ -235,14 +235,14 @@ F_0809EA88:
     sub	r0, r0, r1
     lsl	r0, r0, #4
     movs	r1, #30
-    bl	BiosDiv
+    bl	Div
     movs	r4, #240
     sub	r4, r4, r0
     movs	r1, #18
     ldrsh	r0, [r5, r1]
     lsl	r0, r0, #3
     movs	r1, #30
-    bl	BiosDiv
+    bl	Div
     movs	r2, #8
     sub	r2, r2, r0
     ldr	r0, =REG_WIN0H
@@ -284,7 +284,7 @@ F_0809EA88:
     ldrsh	r0, [r4, r2]
     mul	r0, r1
     movs	r1, #30
-    bl	BiosDiv
+    bl	Div
     add	r2, r0, #0
     add	r2, #32
     add	r0, r4, #0
@@ -395,7 +395,7 @@ F_0809EA88:
     add	r0, r0, r1
     lsl	r0, r0, #2
     movs	r1, #30
-    bl	BiosDiv
+    bl	Div
     movs	r4, #8
     ldr	r2, =REG_WIN0H
     movs	r1, #240

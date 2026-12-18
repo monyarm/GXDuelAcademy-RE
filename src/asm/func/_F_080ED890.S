@@ -271,13 +271,13 @@ F_080ED890:
     ldr	r4, =MapScreen
     ldr	r0, [r4, #12]
     movs	r1, #4
-    bl	BiosMod
+    bl	Mod
     add	r5, r0, #0
     cmp	r5, #0
     bne	.L_skip_13
     ldr	r0, [r4, #12]
     movs	r1, #4
-    bl	BiosDiv
+    bl	Div
     ldrh	r3, [r4, #32]
     cmp	r0, r3
     bcc	.L_skip_12

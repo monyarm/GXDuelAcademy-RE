@@ -337,7 +337,7 @@ F_080EF2FC:
     ldrsh	r1, [r5, r3]
     sub	r0, r0, r1
     add	r1, r2, #0
-    bl	BiosDiv
+    bl	Div
     strh	r0, [r5, #22]
     add	r6, #3
     b	.L_skip_29
@@ -565,7 +565,7 @@ F_080EF2FC:
     lsl	r2, r0, #8
     ldrb	r1, [r6, #1]
     add	r0, r2, #0
-    bl	BiosDiv
+    bl	Div
     strh	r0, [r5, #16]
     strh	r4, [r5, #18]
     b	.L_skip_51

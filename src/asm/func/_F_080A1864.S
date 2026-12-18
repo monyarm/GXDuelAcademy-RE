@@ -54,7 +54,7 @@ F_080A1864:
     sub	r0, r0, r1
     lsl	r0, r0, #1
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     add	r4, r0, #0
     movs	r1, #4
     ldrsh	r0, [r6, r1]
@@ -62,7 +62,7 @@ F_080A1864:
     lsl	r0, r5, #3
     add	r0, r0, r5
     movs	r1, #10
-    bl	BiosDiv
+    bl	Div
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     lsl	r0, r0, #16
