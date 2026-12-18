@@ -53,7 +53,7 @@
 .L_skip_3:
     bl	F_080AC288
     ldr	r0, =CardListData
-    ldr	r1, =0x0000E188
+    ldr	r1, =2 * CARD_LIST_HALF_SIZE
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     and	r4, r0

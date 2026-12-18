@@ -162,21 +162,26 @@ def lift(stem: str, name: str, cflags: str) -> dict:
 
 
 AGBCC_MARK = '// compiler: agbcc'     # first line of a file built with agbcc, not old_agbcc
+FLAGS_MARK = '// flags: '             # one of the first two lines: replaces -O2
 
 
-def compile_c(cfile: str, decls: list, obj: str, cc: str = None) -> str:
+def compile_c(cfile: str, decls: list, obj: str, cc: str = None, opt: list = None) -> str:
     """Compile like the Makefile does (global.h + asmlift's fitted declarations; old_agbcc
     unless the file starts with AGBCC_MARK, or CC / $AGBCC say otherwise);
     returns the compiler's error text, empty on success."""
     cc = cc or os.environ.get('AGBCC') or \
         ('agbcc' if open(cfile).readline().strip() == AGBCC_MARK else 'old_agbcc')
+    head = open(cfile).read().split('\n')[:2]
+    opt = opt or next((l[len(FLAGS_MARK):].split() for l in head if l.startswith(FLAGS_MARK)), ['-O2'])
     src = '#include "global.h"\n' + ''.join(d + '\n' for d in decls) + open(cfile).read()
     pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', os.path.join(ROOT, 'include'), '-'],
                          input=src, capture_output=True, text=True)
-    asm = subprocess.run([os.path.join(ROOT, 'tools', 'agbcc', 'bin', cc), '-O2', '-mthumb-interwork',
+    asm = subprocess.run([os.path.join(ROOT, 'tools', 'agbcc', 'bin', cc), *opt, '-mthumb-interwork',
                           '-o', '-'], input=pre.stdout, capture_output=True, text=True)
     if pre.returncode or asm.returncode:
         return pre.stderr + asm.stderr
+    if '.section\t.rodata' in asm.stdout:
+        return 'emits .rodata (main.S has no separate section for it; the data would land inline)'
     p = subprocess.run(AS + ['-o', obj, '-'], input=asm.stdout, capture_output=True, text=True)
     return p.stderr if p.returncode else ''
 
@@ -211,6 +216,144 @@ def diff(stem: str, cfile: str = None) -> int:
         print(l)
     print(f'{"match" if a == b else f"{n} differing hunk(s)"} ({len(a)} vs {len(b)} instructions)')
     return 0 if a == b else 1
+
+
+def file_build(cfile: str) -> tuple:
+    """(compiler, optimisation flags) CFILE's header lines ask for."""
+    return file_build_text(open(cfile).read())
+
+
+def score(stem: str, src: str, cc: str = None, opt: list = None):
+    """Differing instruction lines between C text SRC and STEM's target (0 = match), None if it
+    does not compile."""
+    import difflib
+    import tempfile
+    d = os.path.join(OUT, stem)
+    with tempfile.TemporaryDirectory(dir=d) as t:
+        cfile, obj = os.path.join(t, 'try.c'), os.path.join(t, 'try.o')
+        open(cfile, 'w').write(src)
+        decls = fitted_decls(stem, cfile) if os.path.exists(os.path.join(d, 'log.txt')) else []
+        if compile_c(cfile, decls, obj, cc, opt):
+            return None
+        a = disasm(obj)
+    b = disasm(os.path.join(d, 'target.o'))
+    return sum(max(i2 - i1, j2 - j1) for op, i1, i2, j1, j2
+               in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if op != 'equal')
+
+
+def strip_marks(src: str) -> str:
+    return re.sub(rf'^(?:{re.escape(AGBCC_MARK)}|{re.escape(FLAGS_MARK)}.*)\n', '', src, flags=re.M)
+
+
+def with_marks(src: str, cc: str, opt: list) -> str:
+    return ((AGBCC_MARK + '\n' if cc == 'agbcc' else '')
+            + (FLAGS_MARK + ' '.join(opt) + '\n' if opt != ['-O2'] else '') + strip_marks(src))
+
+
+# outmatch's flag sets for the agbcc family (harness/rom.py FLAG_SETS), minus the ones agbcc rejects
+SWEEP_FLAGS = [['-O2'], ['-O1'], ['-O0'], ['-O3'], ['-O2', '-fno-common'], ['-O1', '-fno-common']]
+
+
+def sweep(stem: str, src: str) -> tuple:
+    """Best (score, compiler, flags) of SRC over both compilers and SWEEP_FLAGS."""
+    best = (None, None, None)
+    for cc in ('old_agbcc', 'agbcc'):
+        for opt in SWEEP_FLAGS:
+            sc = score(stem, strip_marks(src), cc, opt)
+            if sc is not None and (best[0] is None or sc < best[0]):
+                best = (sc, cc, opt)
+            if sc == 0:
+                return best
+    return best
+
+
+def levers(stem: str, src: str, cc: str, opt: list, rounds: int = 20, jobs: int = os.cpu_count()) -> tuple:
+    """Hill-climb gxda.levers rewrites of SRC (outmatch's climb): keep the best variant of each
+    round until a match or no gain.  Returns (score, source)."""
+    from gxda import levers as lv
+    body = strip_marks(src)
+    best = score(stem, body, cc, opt)
+    if best is None:
+        return None, src
+    for _ in range(rounds):
+        if best == 0:
+            break
+        vs = lv.variants(body)
+        with cf.ThreadPoolExecutor(jobs) as ex:
+            scored = list(zip(ex.map(lambda v: score(stem, v, cc, opt), vs), vs))
+        scored = [x for x in scored if x[0] is not None]
+        if not scored or min(scored)[0] >= best:
+            break
+        best, body = min(scored, key=lambda x: x[0])
+    return best, with_marks(body, cc, opt)
+
+
+def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
+         phases: tuple = ('sweep', 'levers', 'permuter')) -> int:
+    """sweep -> levers -> permuter over STEMS (best first), from tmp/lift/best/STEM.c, a SEEDS/STEM.c
+    or asmlift's out.c.  tmp/lift/ledger.jsonl records each phase run on a given source, so a run
+    skips what an earlier one already tried; improvements land in tmp/lift/best/, a match is
+    marked in results.json for --apply."""
+    import hashlib
+    ledger_path, best_dir = os.path.join(OUT, 'ledger.jsonl'), os.path.join(OUT, 'best')
+    os.makedirs(best_dir, exist_ok=True)
+    done = set()
+    if os.path.exists(ledger_path):
+        for l in open(ledger_path):
+            e = json.loads(l)
+            done.add((e['stem'], e['phase'], e['sha']))
+    res_path = os.path.join(OUT, 'results.json')
+    results = json.load(open(res_path))
+    matched = 0
+    for stem in stems:
+        if not os.path.exists(os.path.join(OUT, stem, 'target.o')):
+            continue
+        for cand in (os.path.join(best_dir, stem + '.c'), seeds and os.path.join(seeds, stem + '.c'),
+                     os.path.join(OUT, stem, 'out.c')):
+            if cand and os.path.exists(cand):
+                src = open(cand).read()
+                break
+        else:
+            continue
+        cc, opt = 'old_agbcc', ['-O2']
+        for phase in phases:
+            sha = hashlib.sha1(src.encode()).hexdigest()[:16]
+            if (stem, phase, sha) in done:
+                continue
+            if phase == 'sweep':
+                sc, cc2, opt2 = sweep(stem, src)
+                if sc is not None:
+                    cc, opt, src = cc2, opt2, with_marks(src, cc2, opt2)
+            elif phase == 'levers':
+                cc, opt = file_build_text(src)
+                sc, src = levers(stem, src, cc, opt)
+            else:
+                tmp = os.path.join(OUT, stem, 'seed.c')
+                open(tmp, 'w').write(src)
+                permute(stem, tmp, seconds=seconds, jobs=jobs)
+                sc = None
+            with open(ledger_path, 'a') as fh:
+                fh.write(json.dumps({'stem': stem, 'phase': phase, 'sha': sha, 'score': sc}) + '\n')
+            print(json.dumps({'stem': stem, 'phase': phase, 'score': sc}), flush=True)
+            if sc is not None:
+                open(os.path.join(best_dir, stem + '.c'), 'w').write(src)
+            if sc == 0:
+                cc, opt = file_build_text(src)
+                open(os.path.join(OUT, stem, 'out.c'), 'w').write(strip_marks(src))
+                results[stem] = dict(results.get(stem, {}), status='match', compiler=cc,
+                                     flags=opt if opt != ['-O2'] else None)
+                json.dump(results, open(res_path, 'w'), indent=1, sort_keys=True)
+                matched += 1
+                break
+    print(f'{matched} matched; run --apply to move them into src/c')
+    return 0
+
+
+def file_build_text(src: str) -> tuple:
+    """(compiler, optimisation flags) the header lines of C text SRC ask for."""
+    head = src.split('\n')[:2]
+    cc = 'agbcc' if head[0].strip() == AGBCC_MARK else 'old_agbcc'
+    return cc, next((l[len(FLAGS_MARK):].split() for l in head if l.startswith(FLAGS_MARK)), ['-O2'])
 
 
 def classify(stem: str) -> dict:
@@ -258,9 +401,9 @@ def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> 
     text = re.sub(r'\n\s*\.hword 0x0000[^\n]*\s*$', '\n', text)
     if not assemble(text, os.path.join(pd, 'target.o')):
         shutil.copy(os.path.join(d, 'target.o'), os.path.join(pd, 'target.o'))
-    cc = 'agbcc' if open(cfile).readline().strip() == AGBCC_MARK else 'old_agbcc'
+    cc, opt = file_build(cfile)
     sh = os.path.join(pd, 'compile.sh')
-    open(sh, 'w').write(f'#!/bin/sh\nset -e\n"{os.path.join(ROOT, "tools", "agbcc", "bin", cc)}" -O2 -mthumb-interwork '
+    open(sh, 'w').write(f'#!/bin/sh\nset -e\n"{os.path.join(ROOT, "tools", "agbcc", "bin", cc)}" {" ".join(opt)} -mthumb-interwork '
                         f'"$1" -o "$3.s"\n{" ".join(AS)} "$3.s" -o "$3"\n')
     os.chmod(sh, 0o755)
     name = json.load(open(os.path.join(OUT, 'results.json'))).get(stem, {}).get('name', stem.lstrip('_'))
@@ -310,7 +453,8 @@ def apply(stems: list, results: dict) -> int:
         cfile = os.path.join(ROOT, 'src', 'c', cname + '.c')
         os.makedirs(os.path.dirname(cfile), exist_ok=True)
         body = open(os.path.join(d, 'out.c')).read()
-        mark = AGBCC_MARK + '\n' if r.get('compiler') == 'agbcc' else ''
+        mark = (AGBCC_MARK + '\n' if r.get('compiler') == 'agbcc' else '') + \
+            (FLAGS_MARK + ' '.join(r['flags']) + '\n' if r.get('flags') else '')
         open(cfile, 'w').write(mark + '#include "global.h"\n\n' + ''.join(x + '\n' for x in decls)
                                + ('\n' if decls else '') + body)
         cand = os.path.join(d, 'cand.o')
@@ -495,6 +639,14 @@ def main() -> int:
     ap.add_argument('--permute', nargs='+', metavar=('STEM', 'C_FILE'),
                     help='run decomp-permuter (tools/permuter) on STEM, default 600 s')
     ap.add_argument('--seconds', type=int, default=600)
+    ap.add_argument('--levers', nargs='+', metavar=('STEM', 'C_FILE'),
+                    help='hill-climb gxda.levers rewrites of STEM\'s C; best written to tmp/lift/best/STEM.c')
+    ap.add_argument('--sweep', nargs='+', metavar=('STEM', 'C_FILE'),
+                    help='score STEM\'s C under both compilers and the agbcc flag sets')
+    ap.add_argument('--loop', action='store_true',
+                    help='sweep -> levers -> permuter over the near misses (tmp/lift/near.json, closest first)')
+    ap.add_argument('--phases', default='sweep,levers,permuter', help='--loop: phases to run, in order')
+    ap.add_argument('--seeds', help='--loop: folder of STEM.c starting points (used when tmp/lift/best has none)')
     ap.add_argument('--classify', action='store_true',
                     help='sort the mismatches by kind and distance into tmp/lift/near.json')
     ap.add_argument('--max-insns', type=int, help='only functions with at most N instructions')
@@ -504,6 +656,27 @@ def main() -> int:
         return diff(*args.diff)
     if args.permute:
         return permute(*args.permute, seconds=args.seconds, jobs=min(args.jobs, 4))
+    if args.levers or args.sweep:
+        stem, *f = args.levers or args.sweep
+        src = open(f[0] if f else os.path.join(OUT, stem, 'out.c')).read()
+        if args.sweep:
+            print(json.dumps(dict(zip(('score', 'compiler', 'flags'), sweep(stem, src)))))
+            return 0
+        sc, best = levers(stem, src, *file_build_text(src))
+        os.makedirs(os.path.join(OUT, 'best'), exist_ok=True)
+        open(os.path.join(OUT, 'best', stem + '.c'), 'w').write(best)
+        print(json.dumps({'score': sc, 'file': os.path.join(OUT, 'best', stem + '.c')}))
+        return 0
+    if args.loop:
+        near = json.load(open(os.path.join(OUT, 'near.json')))
+        stems = sorted(near, key=lambda s: near[s].get('lines', 99))
+        if args.seeds:
+            stems = sorted(p[:-2] for p in os.listdir(args.seeds) if p.endswith('.c')) + \
+                [s for s in stems if not os.path.exists(os.path.join(args.seeds, s + '.c'))]
+        if args.only:
+            stems = [s for s in stems if s in args.only.split(',')]
+        return loop(stems, args.seeds, seconds=args.seconds, jobs=min(args.jobs, 4),
+                    phases=tuple(args.phases.split(',')))
     os.makedirs(OUT, exist_ok=True)
     build_symbol_elf()
     write_protos()

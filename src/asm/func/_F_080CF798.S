@@ -502,7 +502,7 @@
     ldrb	r0, [r0, #1]
     lsl	r4, r0, #26
     lsr	r4, r4, #27
-    ldr	r0, =0x00001296
+    ldr	r0, =CARD_JINZO
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
@@ -2022,7 +2022,7 @@
     ldrb	r4, [r4, #1]
     lsl	r4, r4, #26
     lsr	r4, r4, #27
-    ldr	r0, =0x00001296
+    ldr	r0, =CARD_JINZO
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16

@@ -1,0 +1,9 @@
+{
+  // Functions whose argument registers take an enum value; tools/name_literals.py --cards
+  // names card-valued pool literals loaded into these registers right before the call.
+  // Evidence: what the callee does with the register.
+  "F_080DD72C": {"r0": "card"},             // binary-searches card_number_to_id for r0 (card id -> number)
+  "F_08072A34": {"r0": "card"},             // compares r0 with the card ids of the player's cards
+  "ShowConfirmationPrompt": {"r0": "card"}, // passes r0 on to F_08010A30
+  "F_08010A30": {"r0": "card"}              // card shown in the confirmation prompt
+}

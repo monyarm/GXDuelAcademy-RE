@@ -23,7 +23,7 @@
     .ltorg
 .L_skip_2:
     ldr	r4, =str_select_5_s_7_to_offer
-    ldr	r0, =0x000013C3
+    ldr	r0, =CARD_GEARFRIED_THE_IRON_KNIGHT
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16

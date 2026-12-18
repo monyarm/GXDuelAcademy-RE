@@ -148,7 +148,7 @@
 .L_skip_11:
     ldr	r1, =CardListScreen
     ldr	r2, =CardListData
-    ldr	r3, =0x0000E188
+    ldr	r3, =2 * CARD_LIST_HALF_SIZE
     add	r0, r2, r3
     ldr	r0, [r0, #0]
     lsl	r3, r0, #13

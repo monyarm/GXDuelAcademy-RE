@@ -31,7 +31,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r0, =0x000070C4
+    ldr	r0, =CARD_LIST_HALF_SIZE
     ldr	r3, [sp, #4]
     add	r1, r3, #0
     mul	r1, r0
@@ -88,7 +88,7 @@
     mov	r0, r9
     add	r1, r6, #0
     bl	F_080B8D90
-    ldr	r0, =0x000070C4
+    ldr	r0, =CARD_LIST_HALF_SIZE
     mov	r7, r9
     mul	r7, r0
     add	r0, r7, #0
@@ -164,7 +164,7 @@ F_080B1574:
     movs	r6, #2
     movs	r4, #0
     ldr	r1, =CardListData
-    ldr	r2, =0x0000E188
+    ldr	r2, =2 * CARD_LIST_HALF_SIZE
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -181,7 +181,7 @@ F_080B1574:
     .ltorg
 .L_skip_7:
     ldr	r1, =CardListData
-    ldr	r2, =0x0000E188
+    ldr	r2, =2 * CARD_LIST_HALF_SIZE
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

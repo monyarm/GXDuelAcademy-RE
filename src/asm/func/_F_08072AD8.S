@@ -14,7 +14,7 @@
     str	r1, [sp, #12]
     mov	sl, r1
 .L_loop_2:
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	r0, sl
     mul	r0, r1
     ldr	r2, =PlayerDuelData
@@ -83,7 +83,7 @@
 .L_skip_2:
     add	r3, #80
     add	r5, #1
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	r0, sl
     mul	r0, r1
     add	r0, r8
@@ -108,7 +108,7 @@
     str	r0, [sp, #12]
     mov	sl, r0
 .L_loop_4:
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	r0, sl
     mul	r0, r1
     ldr	r2, =PlayerDuelData
@@ -174,7 +174,7 @@
     movs	r1, #80
     add	r8, r1
     add	r5, #1
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	r0, sl
     mul	r0, r1
     add	r0, r9
@@ -196,7 +196,7 @@
     movs	r2, #0
     mov	sl, r2
 .L_loop_6:
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	r0, sl
     mul	r0, r1
     ldr	r2, =PlayerDuelData
@@ -283,7 +283,7 @@
     add	r0, #80
     str	r0, [sp, #20]
     add	r5, #1
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	r0, sl
     mul	r0, r1
     ldr	r2, =PlayerDuelData

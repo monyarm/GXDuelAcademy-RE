@@ -86,7 +86,7 @@ F_08067586:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -95,31 +95,31 @@ F_08067586:
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000015D2
+    ldr	r0, =CARD_GIANT_ORC
     cmp	r1, r0
     bne	.L_skip_5
     b	.L_skip_32
 .L_skip_5:
     cmp	r1, r0
     bgt	.L_skip_9
-    ldr	r0, =0x000013A7
+    ldr	r0, =CARD_INJECTION_FAIRY_LILY
     cmp	r1, r0
     bne	.L_skip_6
     b	.L_skip_23
 .L_skip_6:
     cmp	r1, r0
     bgt	.L_skip_7
-    ldr	r0, =0x00001184
+    ldr	r0, =CARD_INSECT_SOLDIERS_OF_THE_SKY
     cmp	r1, r0
     beq	.L_skip_16
-    ldr	r0, =0x00001397
+    ldr	r0, =CARD_LUMINOUS_SOLDIER
     cmp	r1, r0
     beq	.L_skip_20
     b	.L_skip_36
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x00001419
+    ldr	r0, =CARD_GOBLIN_ATTACK_FORCE
     cmp	r1, r0
     bne	.L_skip_8
     b	.L_skip_32
@@ -128,24 +128,24 @@ F_08067586:
     b	.L_skip_14
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x00001829
+    ldr	r0, =CARD_SASUKE_SAMURAI_4
     cmp	r1, r0
     bne	.L_skip_10
     b	.L_skip_35
 .L_skip_10:
     cmp	r1, r0
     bgt	.L_skip_11
-    ldr	r0, =0x00001643
+    ldr	r0, =CARD_MIRAGE_KNIGHT
     cmp	r1, r0
     beq	.L_skip_24
-    ldr	r0, =0x000017ED
+    ldr	r0, =CARD_PENUMBRAL_SOLDIER_LADY
     cmp	r1, r0
     beq	.L_skip_26
     b	.L_skip_36
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x00001912
+    ldr	r0, =CARD_GOBLIN_ELITE_ATTACK_FORCE
     cmp	r1, r0
     bne	.L_skip_12
     b	.L_skip_32
@@ -368,7 +368,7 @@ F_08067586:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0
@@ -380,12 +380,12 @@ F_08067586:
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001643
+    ldr	r0, =CARD_MIRAGE_KNIGHT
     cmp	r1, r0
     beq	.L_skip_46
     cmp	r1, r0
     bgt	.L_skip_39
-    ldr	r0, =0x00001397
+    ldr	r0, =CARD_LUMINOUS_SOLDIER
     cmp	r1, r0
     beq	.L_skip_42
     add	r0, #16
@@ -395,7 +395,7 @@ F_08067586:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_39:
-    ldr	r0, =0x00001829
+    ldr	r0, =CARD_SASUKE_SAMURAI_4
     cmp	r1, r0
     beq	.L_skip_52
     cmp	r1, r0
@@ -407,7 +407,7 @@ F_08067586:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_40:
-    ldr	r0, =0x000018F2
+    ldr	r0, =CARD_STEAMROID
     cmp	r1, r0
     bne	.L_skip_41
     b	.L_skip_53
@@ -617,7 +617,7 @@ F_08067586:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, r9
@@ -813,7 +813,7 @@ F_08067586:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -822,7 +822,7 @@ F_08067586:
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001135
+    ldr	r0, =CARD_SWORDSMAN_FROM_A_FOREIGN_LAND
     cmp	r1, r0
     beq	.L_skip_75
     cmp	r1, r0
@@ -834,7 +834,7 @@ F_08067586:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_74:
-    ldr	r0, =0x000012AC
+    ldr	r0, =CARD_SATELLITE_CANNON
     cmp	r1, r0
     beq	.L_skip_76
     b	.L_skip_78
@@ -933,7 +933,7 @@ F_08067586:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4

@@ -24,7 +24,7 @@
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r2, r1, r4
@@ -103,7 +103,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000013A7
+    ldr	r0, =CARD_INJECTION_FAIRY_LILY
     cmp	r1, r0
     bne	.L_skip_11
     b	.L_skip_4
@@ -130,7 +130,7 @@
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r6, r1, r7
@@ -176,19 +176,19 @@
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001628
+    ldr	r0, =CARD_SENRI_EYE
     cmp	r1, r0
     beq	.L_skip_17
     cmp	r1, r0
     bgt	.L_skip_18
-    ldr	r0, =0x00001367
+    ldr	r0, =CARD_INSPECTION
     cmp	r1, r0
     beq	.L_skip_17
     b	.L_skip_16
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
-    ldr	r0, =0x000016D5
+    ldr	r0, =CARD_RECYCLE
     cmp	r1, r0
     bne	.L_skip_16
 .L_skip_17:
@@ -207,7 +207,7 @@
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

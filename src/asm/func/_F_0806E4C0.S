@@ -12,7 +12,7 @@
 .L_skip:
     movs	r5, #0
     ldr	r3, =PlayerDuelData
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     add	r2, r4, #0
     mul	r2, r6
     add	r0, r2, r3

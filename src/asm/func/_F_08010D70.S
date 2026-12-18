@@ -49,8 +49,3 @@
     bx	r1
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-    push	{lr}
-    movs	r2, #255
-    bl	F_08010D70
-    pop	{r1}
-    bx	r1

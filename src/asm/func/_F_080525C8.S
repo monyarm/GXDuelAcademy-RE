@@ -103,7 +103,7 @@
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r8
@@ -112,17 +112,17 @@
     lsr	r0, r0, #16
     add	r0, r9
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000014E9
+    ldr	r0, =CARD_KAISER_GLIDER
     cmp	r1, r0
     beq	.L_skip_10
     cmp	r1, r0
     bgt	.L_skip_11
-    ldr	r0, =0x000012F8
+    ldr	r0, =CARD_TRIBUTE_TO_THE_DOOMED
     cmp	r1, r0
     beq	.L_skip_12
     cmp	r1, r0
     bgt	.L_skip_13
-    ldr	r0, =0x0000119B
+    ldr	r0, =CARD_MAN_EATER_BUG
     cmp	r1, r0
     beq	.L_skip_12
     add	r0, #40
@@ -132,7 +132,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x0000134B
+    ldr	r0, =CARD_MICHIZURE
     cmp	r1, r0
     beq	.L_skip_12
     ldr	r0, =0x000014CB
@@ -140,19 +140,19 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x0000171A
+    ldr	r0, =CARD_COMPULSORY_EVACUATION_DEVICE
     cmp	r1, r0
     beq	.L_skip_10
     cmp	r1, r0
     bgt	.L_skip_16
-    ldr	r0, =0x0000156C
+    ldr	r0, =CARD_NEWDORIA
     cmp	r1, r0
     beq	.L_skip_12
     add	r0, #169
     b	.L_skip_15
     .ltorg
 .L_skip_16:
-    ldr	r0, =0x000018BE
+    ldr	r0, =CARD_WHITE_NINJA
     cmp	r1, r0
     beq	.L_skip_12
     cmp	r1, r0
@@ -165,7 +165,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x000018C9
+    ldr	r0, =CARD_ELEMENTAL_HERO_THUNDER_GIANT
     cmp	r1, r0
     bne	.L_skip_14
 .L_skip_12:

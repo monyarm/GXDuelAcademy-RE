@@ -12,7 +12,7 @@
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r1, =0x000070C4
+    ldr	r1, =CARD_LIST_HALF_SIZE
     add	r0, r2, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #21

@@ -67,7 +67,7 @@
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	r9, r1
     mov	r1, r9
     mul	r1, r0
@@ -120,13 +120,13 @@
     lsr	r1, r1, #16
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
-    ldr	r0, =0x00001497
+    ldr	r0, =CARD_SPIRIT_MESSAGE_I
     cmp	r1, r0
     blt	.L_skip_8
     add	r0, #3
     cmp	r1, r0
     ble	.L_skip_7
-    ldr	r0, =0x000017AE
+    ldr	r0, =CARD_THE_SECOND_SARCOPHAGUS
     cmp	r1, r0
     bgt	.L_skip_8
     sub	r0, #1
@@ -215,7 +215,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -244,7 +244,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5

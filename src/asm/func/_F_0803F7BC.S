@@ -49,7 +49,7 @@
     lsr	r2, r2, #24
     and	r5, r2
     lsr	r2, r5, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -60,7 +60,7 @@
     movs	r3, #128
     lsl	r3, r3, #4
     add	r3, r8
-    ldr	r2, =D_097D9BEC
+    ldr	r2, =card_effect_table
     lsl	r1, r0, #3
     sub	r1, r1, r0
     lsl	r1, r1, #2

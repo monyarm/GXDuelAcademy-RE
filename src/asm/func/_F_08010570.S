@@ -18,7 +18,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     ldr	r2, [sp, #0]
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     add	r0, r2, #0
     mul	r0, r5
     add	r1, r1, r0
@@ -107,7 +107,7 @@
     bge	.L_skip_5
     ldr	r3, =PlayerDuelData
     mov	ip, r3
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mov	sl, r5
     mov	r5, r9
     mov	r9, r7
@@ -159,7 +159,7 @@
     cmp	r4, r0
     blt	.L_loop
 .L_skip_5:
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     ldr	r5, [sp, #0]
     add	r3, r5, #0
     mul	r3, r0

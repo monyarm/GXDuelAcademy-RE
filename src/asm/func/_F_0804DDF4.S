@@ -48,7 +48,7 @@
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r0, r0, r3
     ldr	r0, [r0, #28]
@@ -94,7 +94,7 @@
     lsl	r0, r2, #17
     lsr	r0, r0, #16
     add	r0, r9
-    ldr	r1, =0x00001888
+    ldr	r1, =CARD_GOOD_GOBLIN_HOUSEKEEPING
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_11
@@ -184,7 +184,7 @@
     and	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r2, r4
     add	r3, r3, r2
     add	r3, r3, r5

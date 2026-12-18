@@ -18,7 +18,7 @@
     cmp	r1, #24
     bne	.L_return
 .L_skip:
-    ldr	r5, =0x0000E188
+    ldr	r5, =2 * CARD_LIST_HALF_SIZE
     add	r0, r2, r5
     ldr	r0, [r0, #0]
     movs	r1, #240

@@ -6,7 +6,7 @@
     mov	r5, r8
     push	{r5, r6, r7}
     add	r7, r0, #0
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r0
     mov	r5, r8
     mul	r5, r7
@@ -60,7 +60,7 @@
     mov	r2, r9
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData

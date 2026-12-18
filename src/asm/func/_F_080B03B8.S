@@ -35,7 +35,7 @@
     movs	r1, #32
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =0x0000E188
+    ldr	r2, =2 * CARD_LIST_HALF_SIZE
     add	r1, r5, r2
     movs	r0, #1
     and	r4, r0

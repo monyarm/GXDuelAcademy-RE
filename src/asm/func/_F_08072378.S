@@ -11,7 +11,7 @@
     bl	FastClearMemory
     ldr	r0, =PlayerDuelData
     mov	ip, r0
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     add	r0, r6, #0
     mul	r0, r1
     add	r0, ip
@@ -123,7 +123,7 @@
 .L_skip_4:
     add	r7, #80
     add	r5, #1
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     add	r0, r6, #0
     mul	r0, r1
     add	r0, ip

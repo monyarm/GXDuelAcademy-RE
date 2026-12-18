@@ -46,7 +46,7 @@ ClearZoneEffects:
 .L_case:
     movs	r4, #0
     ldr	r3, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r1, r5, #0
     mul	r1, r0
     add	r2, r1, r3
@@ -79,7 +79,7 @@ ClearZoneEffects:
 .L_case_2:
     movs	r4, #0
     ldr	r3, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r1, r5, #0
     mul	r1, r0
     add	r2, r1, r3
@@ -112,7 +112,7 @@ ClearZoneEffects:
 .L_case_3:
     movs	r4, #0
     ldr	r3, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r1, r5, #0
     mul	r1, r0
     add	r2, r1, r3
@@ -146,7 +146,7 @@ ClearZoneEffects:
 .L_case_4:
     movs	r4, #0
     ldr	r6, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r5, r0
     add	r2, r5, r6
     ldrb	r3, [r2, #31]
@@ -196,7 +196,7 @@ ClearZoneEffects:
 .L_case_5:
     movs	r4, #0
     ldr	r6, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r3, r5, #0
     mul	r3, r0
     add	r2, r3, r6

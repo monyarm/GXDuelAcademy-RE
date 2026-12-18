@@ -25,7 +25,7 @@
     cmp	r5, #0
     bge	.L_loop
     movs	r5, #0
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r3, r6, #0
     mul	r3, r0
     mov	r0, r9

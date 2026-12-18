@@ -57,7 +57,7 @@
     lsr	r2, r2, #24
     and	r6, r2
     lsr	r2, r6, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -66,7 +66,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x00001363
+    ldr	r0, =CARD_NOBLEMAN_OF_CROSSOUT
     cmp	r2, r0
     beq	.L_skip_12
     add	r0, #1
@@ -126,7 +126,7 @@
     and	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r2, r4
     add	r3, r3, r2
     add	r3, r8
@@ -156,7 +156,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001363
+    ldr	r0, =CARD_NOBLEMAN_OF_CROSSOUT
     cmp	r1, r0
     beq	.L_skip_16
     add	r0, #1
@@ -229,7 +229,7 @@
     ldr	r5, =PlayerDuelData
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r4
     add	r0, r0, r5
     ldr	r1, =0x000028A4
@@ -274,7 +274,7 @@
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     sub	r0, r6, r0
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r4
     add	r0, r0, r5
     ldr	r1, =0x000028A4
@@ -312,7 +312,7 @@
     ldrb	r1, [r7, #0]
     lsl	r2, r1, #31
     lsr	r0, r2, #31
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r4
     add	r0, r0, r6
     ldrh	r0, [r0, #28]
@@ -353,7 +353,7 @@
     lsr	r0, r2, #31
     movs	r4, #1
     sub	r0, r4, r0
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r0, r0, r6
     ldrh	r0, [r0, #28]

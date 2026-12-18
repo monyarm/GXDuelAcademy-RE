@@ -20,7 +20,7 @@
     movs	r0, #128
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r4
     add	r1, r1, r0
     add	r1, r1, r3
@@ -41,7 +41,7 @@
     b	.L_skip
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x000013F4
+    ldr	r0, =CARD_MASK_OF_BRUTALITY
     cmp	r1, r0
     beq	.L_skip_5
     add	r0, #5
@@ -51,7 +51,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     add	r0, r3, r1
     ldr	r1, [r0, #0]
     movs	r0, #250

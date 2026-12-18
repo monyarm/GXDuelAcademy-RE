@@ -33,7 +33,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r7, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -84,7 +84,7 @@
     lsl	r0, r0, #4
     add	r2, r2, r0
     lsr	r1, r7, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     ldr	r0, =PlayerDuelData
@@ -129,7 +129,7 @@
     and	r0, r6
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r3
@@ -138,12 +138,12 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000014B2
+    ldr	r0, =CARD_NIGHTMARE_WHEEL
     cmp	r1, r0
     beq	.L_skip_10
     cmp	r1, r0
     bgt	.L_skip_11
-    ldr	r0, =0x00001243
+    ldr	r0, =CARD_SHADOW_SPELL
     cmp	r1, r0
     beq	.L_skip_10
     cmp	r1, r0
@@ -159,19 +159,19 @@
     b	.L_case_3
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x000017B7
+    ldr	r0, =CARD_SOUL_RESURRECTION
     cmp	r1, r0
     beq	.L_skip_14
     cmp	r1, r0
     bgt	.L_skip_15
-    ldr	r0, =0x000014FC
+    ldr	r0, =CARD_GRADIUS_OPTION
     cmp	r1, r0
     beq	.L_skip_16
     b	.L_case_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x000017FF
+    ldr	r0, =CARD_NINJITSU_ART_OF_DECOY
     cmp	r1, r0
     bne	.L_case_3
 .L_skip_14:
@@ -226,7 +226,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r7, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3
@@ -267,7 +267,7 @@
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r5
@@ -275,7 +275,7 @@
     lsl	r0, r2, #17
     lsr	r0, r0, #16
     add	r0, r9
-    ldr	r1, =0x000013F0
+    ldr	r1, =CARD_MASK_OF_DISPEL
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_21
@@ -295,7 +295,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r7, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r2, r1, r3
@@ -314,14 +314,14 @@
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001625
+    ldr	r0, =CARD_BIG_BANG_SHOT
     cmp	r1, r0
     bne	.L_skip_23
     b	.L_skip_24
 .L_skip_23:
     cmp	r1, r0
     bgt	.L_skip_25
-    ldr	r0, =0x0000137D
+    ldr	r0, =CARD_CALL_OF_THE_HAUNTED
     cmp	r1, r0
     beq	.L_skip_26
     cmp	r1, r0
@@ -336,7 +336,7 @@
     b	.L_skip_29
     .ltorg
 .L_skip_25:
-    ldr	r0, =0x000017B7
+    ldr	r0, =CARD_SOUL_RESURRECTION
     cmp	r1, r0
     beq	.L_skip_26
     cmp	r1, r0
@@ -349,7 +349,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_30:
-    ldr	r0, =0x00001881
+    ldr	r0, =CARD_RE_FUSION
     cmp	r1, r0
     bgt	.L_skip_6
     sub	r0, #1
@@ -414,7 +414,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r4
@@ -487,7 +487,7 @@
     mov	r1, r8
     and	r5, r1
     asr	r1, r5, #7
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r6
     add	r0, r0, r1
     add	r0, r0, r2
@@ -495,7 +495,7 @@
     lsl	r0, r0, #17
     lsr	r0, r0, #16
     add	r0, r0, r3
-    ldr	r1, =0x000016F8
+    ldr	r1, =CARD_DARK_MAGICIAN_OF_CHAOS
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_34
@@ -540,7 +540,7 @@
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r3, =PlayerDuelData
@@ -572,7 +572,7 @@
     lsl	r1, r1, #4
     mov	r7, r8
     lsr	r0, r7, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -606,7 +606,7 @@
     lsl	r0, r0, #4
     mov	r2, r8
     lsr	r1, r2, #7
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r7
     add	r0, r0, r1
     ldr	r3, =PlayerDuelData
@@ -617,22 +617,22 @@
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000149A
+    ldr	r0, =CARD_SPIRIT_MESSAGE_L
     cmp	r1, r0
     bgt	.L_skip_42
     sub	r0, #3
     cmp	r1, r0
     bge	.L_skip_43
-    ldr	r0, =0x000012BE
+    ldr	r0, =CARD_TOON_WORLD
     cmp	r1, r0
     beq	.L_skip_44
-    ldr	r0, =0x00001468
+    ldr	r0, =CARD_DESTINY_BOARD
     cmp	r1, r0
     beq	.L_skip_43
     b	.L_skip_39
     .ltorg
 .L_skip_42:
-    ldr	r0, =0x000017AF
+    ldr	r0, =CARD_THE_FIRST_SARCOPHAGUS
     cmp	r1, r0
     bgt	.L_skip_45
     sub	r0, #2
@@ -648,7 +648,7 @@
     b	.L_skip_39
     .ltorg
 .L_skip_45:
-    ldr	r0, =0x000017BF
+    ldr	r0, =CARD_PYRAMID_OF_LIGHT
     cmp	r1, r0
     bne	.L_skip_50
     b	.L_skip_51
@@ -697,7 +697,7 @@
     add	r1, r1, r2
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r7
@@ -737,7 +737,7 @@
     lsl	r0, r0, #4
     mov	r4, r8
     lsr	r1, r4, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r5
     add	r0, r0, r1
     ldr	r7, =PlayerDuelData
@@ -809,7 +809,7 @@
     ldr	r2, =card_number_to_id
     add	r0, r0, r2
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x00001468
+    ldr	r0, =CARD_DESTINY_BOARD
     cmp	r2, r0
     beq	.L_skip_56
     cmp	r2, r0
@@ -903,7 +903,7 @@
     ldr	r2, =card_number_to_id
     add	r0, r0, r2
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x000017AF
+    ldr	r0, =CARD_THE_FIRST_SARCOPHAGUS
     cmp	r2, r0
     bgt	.L_skip_58
     sub	r0, #2
@@ -988,7 +988,7 @@
     ldr	r2, =card_number_to_id
     add	r0, r0, r2
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x000017C8
+    ldr	r0, =CARD_SPHINX_TELEIA
     cmp	r2, r0
     bgt	.L_skip_60
     sub	r0, #1
@@ -1046,7 +1046,7 @@
     add	r1, r1, r3
     lsl	r1, r1, #4
     lsr	r2, r2, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, ip
@@ -1061,7 +1061,7 @@
     lsr	r0, r0, #16
     ldr	r3, =card_number_to_id
     add	r0, r0, r3
-    ldr	r1, =0x00001784
+    ldr	r1, =CARD_KOZAKY
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_62
@@ -1113,7 +1113,7 @@
     lsl	r1, r1, #4
     movs	r3, #128
     lsr	r2, r4, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r2, r1, r6
@@ -1127,7 +1127,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r7
-    ldr	r1, =0x00001914
+    ldr	r1, =CARD_GIANT_KOZAKY
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_65
@@ -1160,7 +1160,7 @@
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00000FBB
+    ldr	r0, =CARD_EXODIA_THE_FORBIDDEN_ONE
     cmp	r1, r0
     ble	.L_skip_66
     b	.L_skip_39
@@ -1262,7 +1262,7 @@
     lsl	r1, r1, #4
     mov	r7, r8
     lsr	r0, r7, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r1, r9
@@ -1285,7 +1285,7 @@
     ldr	r5, =PlayerDuelData
     movs	r7, #127
     movs	r4, #128
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     ldr	r3, =card_number_to_id
 .L_loop_13:
     ldr	r0, [sp, #16]
@@ -1341,7 +1341,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r3
-    ldr	r1, =0x00001645
+    ldr	r1, =CARD_EXODIA_NECROSS
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_71
@@ -1416,7 +1416,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r1, r0, r4

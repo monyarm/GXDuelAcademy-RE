@@ -18,7 +18,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r2, r1, r3
@@ -56,10 +56,10 @@
     lsr	r1, r1, #16
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
-    ldr	r0, =0x00001147
+    ldr	r0, =CARD_BLAST_JUGGLER
     cmp	r1, r0
     beq	.L_skip_9
-    ldr	r0, =0x000017D5
+    ldr	r0, =CARD_ORD_6101
     cmp	r1, r0
     beq	.L_skip_10
     b	.L_skip_6
@@ -145,7 +145,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r8
@@ -174,7 +174,7 @@
     orr	r5, r0
     lsl	r0, r5, #16
     lsr	r5, r0, #16
-    ldr	r0, =0x000012B1
+    ldr	r0, =CARD_THE_LAST_WARRIOR_FROM_ANOTHER_PLANET
     movs	r1, #14
     str	r1, [sp, #0]
     movs	r1, #1
@@ -218,7 +218,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -288,7 +288,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -302,14 +302,14 @@
     beq	.L_skip_27
     cmp	r1, r0
     bgt	.L_skip_28
-    ldr	r0, =0x00000FF8
+    ldr	r0, =CARD_RED_EYES_B_DRAGON
     cmp	r1, r0
     beq	.L_skip_27
     b	.L_skip_23
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_28:
-    ldr	r0, =0x0000112D
+    ldr	r0, =CARD_ZOA
     cmp	r1, r0
     bne	.L_skip_23
 .L_skip_27:
@@ -333,7 +333,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -420,7 +420,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -429,10 +429,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000013A7
+    ldr	r0, =CARD_INJECTION_FAIRY_LILY
     cmp	r1, r0
     beq	.L_skip_33
-    ldr	r0, =0x00001906
+    ldr	r0, =CARD_WINGED_KURIBOH_LV10
     cmp	r1, r0
     bne	.L_skip_34
 .L_skip_33:
@@ -494,7 +494,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -503,18 +503,18 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000015FC
+    ldr	r0, =CARD_DARK_PALADIN
     cmp	r1, r0
     beq	.L_skip_36
     cmp	r1, r0
     bgt	.L_skip_37
-    ldr	r0, =0x0000148C
+    ldr	r0, =CARD_MARYOKUTAI
     cmp	r1, r0
     beq	.L_skip_36
     b	.L_skip_38
     .ltorg
 .L_skip_37:
-    ldr	r0, =0x0000183A
+    ldr	r0, =CARD_A_TEAM_TRAP_DISPOSAL_UNIT
     cmp	r1, r0
     bne	.L_skip_38
 .L_skip_36:

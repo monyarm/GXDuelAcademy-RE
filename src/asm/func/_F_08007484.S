@@ -4,7 +4,7 @@
     ldr	r2, =PlayerDuelData
     ldr	r0, =0x000009C4
     str	r0, [r2, #0]
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r1, r2, r0
     ldr	r0, =0x00000BB8
     str	r0, [r1, #0]

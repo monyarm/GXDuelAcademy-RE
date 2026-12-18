@@ -4,7 +4,7 @@ CheckPlayerCanActivateEffects:
     push	{r4, r5, lr}
     sub	sp, #8
     ldr	r2, =PlayerDuelData
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r0, r0, r2
     sub	r1, #100
@@ -16,7 +16,7 @@ CheckPlayerCanActivateEffects:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =0x0000147F
+    ldr	r0, =CARD_JOWGEN_THE_SPIRITUALIST
     movs	r5, #14
     str	r5, [sp, #0]
     movs	r4, #1
@@ -27,7 +27,7 @@ CheckPlayerCanActivateEffects:
     bl	ShowConfirmationPrompt
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =0x000012B1
+    ldr	r0, =CARD_THE_LAST_WARRIOR_FROM_ANOTHER_PLANET
     str	r5, [sp, #0]
     str	r4, [sp, #4]
     movs	r1, #255

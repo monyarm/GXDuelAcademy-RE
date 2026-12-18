@@ -23,7 +23,7 @@
     beq	.L_skip_2
     ldr	r0, =PlayerDuelData
     mov	ip, r0
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     add	r0, r2, #0
     mul	r0, r1
     mov	r3, ip
@@ -145,7 +145,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r1, r2, #0
     mul	r1, r0
     add	r1, r1, r3
@@ -237,7 +237,7 @@
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, ip

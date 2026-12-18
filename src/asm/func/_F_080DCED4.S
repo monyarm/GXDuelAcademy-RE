@@ -5,7 +5,7 @@
     lsr	r0, r0, #15
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000144F
+    ldr	r0, =CARD_FIRE_SORCERER
     cmp	r1, r0
     ble	.L_skip
     b	.L_skip_2
@@ -30,7 +30,7 @@
 .L_skip_7:
     cmp	r1, r0
     bgt	.L_skip_8
-    ldr	r0, =0x0000100C
+    ldr	r0, =CARD_MASK_OF_DARKNESS
     cmp	r1, r0
     bne	.L_skip_9
     b	.L_skip_4
@@ -56,7 +56,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x00001086
+    ldr	r0, =CARD_TRAP_MASTER
     cmp	r1, r0
     bne	.L_skip_16
     b	.L_skip_4
@@ -67,7 +67,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x000010B0
+    ldr	r0, =CARD_PRINCESS_OF_TSURUGI
     cmp	r1, r0
     bne	.L_skip_19
     b	.L_skip_4
@@ -76,7 +76,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x000011C3
+    ldr	r0, =CARD_HANE_HANE
     cmp	r1, r0
     bgt	.L_skip_20
     sub	r0, #1
@@ -100,7 +100,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_20:
-    ldr	r0, =0x000011ED
+    ldr	r0, =CARD_ORD_4589
     cmp	r1, r0
     bne	.L_skip_24
     b	.L_skip_4
@@ -111,7 +111,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_25:
-    ldr	r0, =0x000011F0
+    ldr	r0, =CARD_ORD_4592
     cmp	r1, r0
     bne	.L_skip_26
     b	.L_skip_4
@@ -120,7 +120,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x0000133B
+    ldr	r0, =CARD_ORD_4923
     cmp	r1, r0
     bne	.L_skip_27
     b	.L_skip_4
@@ -149,7 +149,7 @@
     lsl	r0, r0, #5
     b	.L_skip_18
 .L_skip_30:
-    ldr	r0, =0x000012A9
+    ldr	r0, =CARD_ORD_4777
     cmp	r1, r0
     bne	.L_skip_33
     b	.L_skip_4
@@ -161,7 +161,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
-    ldr	r0, =0x0000130F
+    ldr	r0, =CARD_ORD_4879
     cmp	r1, r0
     bne	.L_skip_35
     b	.L_skip_4
@@ -170,7 +170,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_28:
-    ldr	r0, =0x000013B0
+    ldr	r0, =CARD_ORD_5040
     cmp	r1, r0
     bne	.L_skip_36
     b	.L_skip_4
@@ -208,7 +208,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_42:
-    ldr	r0, =0x00001413
+    ldr	r0, =CARD_4_STARRED_LADYBUG_OF_DOOM
     cmp	r1, r0
     ble	.L_skip_43
     b	.L_skip_13
@@ -217,7 +217,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x0000161D
+    ldr	r0, =CARD_DES_KOALA
     cmp	r1, r0
     bne	.L_skip_44
     b	.L_skip_4
@@ -253,7 +253,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_49:
-    ldr	r0, =0x000014EF
+    ldr	r0, =CARD_DES_FERAL_IMP
     cmp	r1, r0
     bne	.L_skip_52
     b	.L_skip_4
@@ -291,7 +291,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_58:
-    ldr	r0, =0x00001587
+    ldr	r0, =CARD_GRAVEKEEPER_S_GUARD
     cmp	r1, r0
     beq	.L_skip_4
     add	r0, #9
@@ -309,7 +309,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_59:
-    ldr	r0, =0x00001613
+    ldr	r0, =CARD_OLD_VINDICTIVE_MAGICIAN
     cmp	r1, r0
     beq	.L_skip_4
     add	r0, #5
@@ -317,7 +317,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_45:
-    ldr	r0, =0x0000179A
+    ldr	r0, =CARD_ORD_6042
     cmp	r1, r0
     beq	.L_skip_4
     cmp	r1, r0
@@ -345,7 +345,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_61:
-    ldr	r0, =0x000016C2
+    ldr	r0, =CARD_WITCH_DOCTOR_OF_CHAOS
     cmp	r1, r0
     beq	.L_skip_4
     cmp	r1, r0
@@ -355,7 +355,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_63:
-    ldr	r0, =0x0000178E
+    ldr	r0, =CARD_DESERTAPIR
     cmp	r1, r0
     beq	.L_skip_4
     add	r0, #7
@@ -363,7 +363,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_60:
-    ldr	r0, =0x00001839
+    ldr	r0, =CARD_DEKOICHI_THE_BATTLECHANTED_LOCOMOTIVE
     cmp	r1, r0
     beq	.L_skip_4
     cmp	r1, r0

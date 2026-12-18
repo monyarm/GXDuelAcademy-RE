@@ -64,7 +64,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, r1, r7
@@ -247,7 +247,7 @@
     movs	r0, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r8
@@ -328,7 +328,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r7
@@ -337,7 +337,7 @@
     lsr	r4, r0, #17
     add	r0, r4, #0
     bl	F_0806162C
-    ldr	r2, =D_097D9BEC
+    ldr	r2, =card_effect_table
     lsl	r1, r0, #3
     sub	r1, r1, r0
     lsl	r1, r1, #2
@@ -372,12 +372,12 @@
     lsl	r0, r4, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001468
+    ldr	r0, =CARD_DESTINY_BOARD
     cmp	r1, r0
     beq	.L_skip_20
     cmp	r1, r0
     bgt	.L_skip_21
-    ldr	r0, =0x000012FF
+    ldr	r0, =CARD_SEVEN_TOOLS_OF_THE_BANDIT
     cmp	r1, r0
     bgt	.L_skip_22
     sub	r0, #1
@@ -394,7 +394,7 @@
     b	.L_skip_26
     .ltorg
 .L_skip_21:
-    ldr	r0, =0x00001541
+    ldr	r0, =CARD_ORD_5441
     cmp	r1, r0
     beq	.L_skip_23
     cmp	r1, r0
@@ -409,7 +409,7 @@
     b	.L_skip_23
     .ltorg
 .L_skip_27:
-    ldr	r0, =0x00001634
+    ldr	r0, =CARD_ANTI_SPELL
     cmp	r1, r0
     beq	.L_skip_23
     cmp	r1, r0
@@ -422,7 +422,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_28:
-    ldr	r0, =0x00001721
+    ldr	r0, =CARD_TRAP_JAMMER
     cmp	r1, r0
     bne	.L_skip_24
 .L_skip_23:
@@ -450,7 +450,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3
@@ -518,7 +518,7 @@
     ldrb	r0, [r0, #27]
     lsl	r0, r0, #30
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r0
     add	r1, r1, r2
     ldr	r0, =0x00002AA6

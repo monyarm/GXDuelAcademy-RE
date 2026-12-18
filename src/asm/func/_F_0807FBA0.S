@@ -3,7 +3,7 @@
     push	{r4, r5, r6, r7, lr}
     add	r4, r0, #0
     ldr	r3, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r4, #0
     mul	r2, r0
     add	r2, r2, r3

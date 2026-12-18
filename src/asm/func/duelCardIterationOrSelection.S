@@ -73,7 +73,7 @@ DuelCardIterationOrSelection:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r7, r0, #0
-    ldr	r0, =0x000070C4
+    ldr	r0, =CARD_LIST_HALF_SIZE
     add	r1, r4, #0
     mul	r1, r0
     lsl	r0, r7, #2

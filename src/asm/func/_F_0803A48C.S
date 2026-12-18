@@ -28,7 +28,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	ip, r2
     mov	r2, ip
     mul	r2, r0
@@ -40,14 +40,14 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001586
+    ldr	r0, =CARD_GRAVEKEEPER_S_CURSE
     cmp	r1, r0
     bne	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
     cmp	r1, r0
     bgt	.L_skip_5
-    ldr	r0, =0x000011BC
+    ldr	r0, =CARD_ORD_4540
     cmp	r1, r0
     bne	.L_skip_6
     b	.L_skip_7
@@ -84,7 +84,7 @@
 .L_skip_17:
     b	.L_skip_2
 .L_skip_8:
-    ldr	r0, =0x0000144F
+    ldr	r0, =CARD_FIRE_SORCERER
     cmp	r1, r0
     bgt	.L_skip_19
     sub	r0, #1
@@ -92,7 +92,7 @@
     blt	.L_skip_20
     b	.L_skip_16
 .L_skip_20:
-    ldr	r0, =0x000012E9
+    ldr	r0, =CARD_RAIMEI
     cmp	r1, r0
     beq	.L_skip_21
     add	r0, #30
@@ -114,7 +114,7 @@
     beq	.L_skip_4
     b	.L_skip_2
 .L_skip_5:
-    ldr	r0, =0x00001761
+    ldr	r0, =CARD_GOBLIN_THIEF
     cmp	r1, r0
     bne	.L_skip_24
     b	.L_skip_25
@@ -139,7 +139,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip_29:
-    ldr	r0, =0x000016FA
+    ldr	r0, =CARD_STEALTH_BIRD
     cmp	r1, r0
     beq	.L_skip_7
     add	r0, #84
@@ -149,12 +149,12 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
-    ldr	r0, =0x000018B7
+    ldr	r0, =CARD_MINE_GOLEM
     cmp	r1, r0
     beq	.L_skip_4
     cmp	r1, r0
     bgt	.L_skip_33
-    ldr	r0, =0x00001770
+    ldr	r0, =CARD_MARSHMALLON
     cmp	r1, r0
     beq	.L_skip_7
     add	r0, #148
@@ -166,7 +166,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_33:
-    ldr	r0, =0x00001914
+    ldr	r0, =CARD_GIANT_KOZAKY
     cmp	r1, r0
     bne	.L_skip_36
     b	.L_skip_37
@@ -179,7 +179,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip_38:
-    ldr	r0, =0x0000192C
+    ldr	r0, =CARD_MAGICAL_EXPLOSION
     cmp	r1, r0
     bne	.L_skip_40
     b	.L_skip_41

@@ -20,7 +20,7 @@
     ldr	r0, =ai_group_trap_priority
     add	r0, r9
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000013FA
+    ldr	r0, =CARD_TORRENTIAL_TRIBUTE
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -31,7 +31,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x0000140F
+    ldr	r0, =CARD_SHADOW_OF_EYES
     cmp	r1, r0
     beq	.L_skip_5
     b	.L_skip_4
@@ -55,7 +55,7 @@
     mov	r1, r8
     and	r2, r1
     asr	r2, r2, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5
@@ -91,7 +91,7 @@
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     ldr	r0, =PlayerDuelData
@@ -127,7 +127,7 @@
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     ldr	r1, =PlayerDuelData

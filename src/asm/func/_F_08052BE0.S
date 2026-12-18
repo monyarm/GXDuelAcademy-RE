@@ -69,7 +69,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -78,7 +78,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001322
+    ldr	r0, =CARD_SNATCH_STEAL
     cmp	r1, r0
     beq	.L_skip_7
     cmp	r1, r0
@@ -91,7 +91,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x00001466
+    ldr	r0, =CARD_ORD_5222
     cmp	r1, r0
     beq	.L_skip_7
     cmp	r1, r0
@@ -204,7 +204,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -213,7 +213,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001322
+    ldr	r0, =CARD_SNATCH_STEAL
     cmp	r1, r0
     beq	.L_skip_20
     cmp	r1, r0
@@ -233,7 +233,7 @@
     b	.L_skip_23
     .ltorg
 .L_skip_21:
-    ldr	r0, =0x00001466
+    ldr	r0, =CARD_ORD_5222
     cmp	r1, r0
     beq	.L_skip_20
     cmp	r1, r0
@@ -246,7 +246,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
-    ldr	r0, =0x000018C6
+    ldr	r0, =CARD_RESHEF_THE_DARK_BEING
     cmp	r1, r0
     bne	.L_skip_26
 .L_skip_25:

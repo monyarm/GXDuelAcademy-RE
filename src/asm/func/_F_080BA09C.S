@@ -132,12 +132,12 @@
     cmp	r0, #2
     bne	.L_skip_6
     ldr	r2, =CardListData
-    ldr	r1, =0x0000E188
+    ldr	r1, =2 * CARD_LIST_HALF_SIZE
     add	r0, r2, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #28
-    ldr	r1, =0x000070C4
+    ldr	r1, =CARD_LIST_HALF_SIZE
     mul	r0, r1
     add	r0, r0, r2
     ldr	r2, =0x000070C0
@@ -151,13 +151,13 @@
     .ltorg
 .L_skip_6:
     ldr	r5, =CardListData
-    ldr	r3, =0x0000E188
+    ldr	r3, =2 * CARD_LIST_HALF_SIZE
     add	r3, r3, r5
     mov	r9, r3
     ldr	r0, [r3, #0]
     lsl	r0, r0, #13
     lsr	r1, r0, #28
-    ldr	r4, =0x000070C4
+    ldr	r4, =CARD_LIST_HALF_SIZE
     add	r6, r1, #0
     mul	r6, r4
     add	r0, r1, #0

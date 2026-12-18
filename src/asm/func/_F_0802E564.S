@@ -21,7 +21,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r1, r0, r7
@@ -30,10 +30,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x000010F4
+    ldr	r0, =CARD_UMI
     cmp	r2, r0
     beq	.L_skip_2
-    ldr	r0, =0x0000150B
+    ldr	r0, =CARD_A_LEGENDARY_OCEAN
     cmp	r2, r0
     bne	.L_skip
 .L_skip_2:

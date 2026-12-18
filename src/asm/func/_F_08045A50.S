@@ -5,7 +5,7 @@
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #31
     lsr	r0, r3, #31
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     add	r1, r0, #0
     mul	r1, r4
     add	r1, r1, r6
@@ -38,36 +38,4 @@
     pop	{r4, r5, r6}
     pop	{r1}
     bx	r1
-    .ltorg
-    push	{lr}
-    movs	r1, #1
-    ldrb	r0, [r0, #0]
-    and	r1, r0
-    movs	r0, #47
-    cmp	r1, #0
-    bne	.L_skip_2
-    ldr	r0, =0x0000802F
-.L_skip_2:
-    movs	r1, #1
-    bl	F_08022084
-    movs	r0, #0
-    pop	{r1}
-    bx	r1
-    .ltorg
-    push	{lr}
-    movs	r1, #1
-    ldrb	r0, [r0, #0]
-    and	r1, r0
-    movs	r0, #54
-    cmp	r1, #0
-    bne	.L_skip_3
-    ldr	r0, =0x00008036
-.L_skip_3:
-    ldr	r1, =0x00001504
-    movs	r2, #1
-    bl	DrawDialogueNumber
-    movs	r0, #0
-    pop	{r1}
-    bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

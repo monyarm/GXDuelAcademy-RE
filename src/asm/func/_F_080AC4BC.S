@@ -15,7 +15,7 @@
     movs	r3, #12
     bl	F_080DF004
     ldr	r1, =CardListData
-    ldr	r0, =0x0000E188
+    ldr	r0, =2 * CARD_LIST_HALF_SIZE
     add	r1, r1, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]

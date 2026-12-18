@@ -23,7 +23,7 @@
     ldrb	r4, [r4, #0]
     lsl	r2, r4, #31
     lsr	r0, r2, #31
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r0, r0, r1
     ldr	r0, [r0, #28]
@@ -58,7 +58,7 @@
     lsl	r0, r0, #17
     lsr	r0, r0, #16
     add	r0, r0, r7
-    ldr	r1, =0x00001782
+    ldr	r1, =CARD_MOKEY_MOKEY
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     beq	.L_loop

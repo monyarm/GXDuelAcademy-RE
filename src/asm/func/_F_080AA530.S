@@ -5,7 +5,7 @@
     lsr	r0, r0, #16
     lsl	r1, r1, #16
     lsr	r5, r1, #16
-    ldr	r1, =0x000070C4
+    ldr	r1, =CARD_LIST_HALF_SIZE
     mul	r1, r0
     ldr	r0, =CardListData
     add	r1, r1, r0

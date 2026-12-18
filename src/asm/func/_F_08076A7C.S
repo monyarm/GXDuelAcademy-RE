@@ -20,7 +20,7 @@
     movs	r2, #0
     mov	sl, r2
     ldr	r4, =PlayerDuelData
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mov	r1, r9
     mul	r1, r3
     add	r1, r1, r4
@@ -129,7 +129,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r6, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -138,7 +138,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00000FBB
+    ldr	r0, =CARD_EXODIA_THE_FORBIDDEN_ONE
     cmp	r1, r0
     bgt	.L_skip_9
     sub	r0, #4
@@ -160,7 +160,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r6, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r3, #44
@@ -174,7 +174,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r6, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r3, #40
@@ -190,7 +190,7 @@
     movs	r0, #1
     add	sl, r0
     ldr	r4, =PlayerDuelData
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mov	r0, r9
     mul	r0, r3
     add	r0, r0, r4

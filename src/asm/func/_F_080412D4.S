@@ -105,7 +105,7 @@
     add	r0, r0, r4
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     ldr	r1, =PlayerDuelData
@@ -124,7 +124,7 @@
     lsl	r1, r5, #17
     lsr	r1, r1, #16
     add	r1, r1, r0
-    ldr	r0, =0x000016F8
+    ldr	r0, =CARD_DARK_MAGICIAN_OF_CHAOS
     ldrh	r1, [r1, #0]
     cmp	r1, r0
     bne	.L_skip_7
@@ -221,7 +221,7 @@
     ldr	r4, =0x000007C9
     add	r1, r3, r4
     ldr	r4, =PlayerDuelData
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r2, r5
     add	r0, r2, r4
     ldrh	r0, [r0, #28]
@@ -329,7 +329,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r5, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r4, =PlayerDuelData

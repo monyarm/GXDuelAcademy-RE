@@ -24,7 +24,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -33,13 +33,13 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000117B
+    ldr	r0, =CARD_ARMED_NINJA
     add	r4, r3, #0
     cmp	r1, r0
     beq	.L_skip_3
     cmp	r1, r0
     bgt	.L_skip_4
-    ldr	r0, =0x00000FFA
+    ldr	r0, =CARD_ORD_4090
     cmp	r1, r0
     beq	.L_skip_3
     add	r0, #140
@@ -47,7 +47,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x000012EB
+    ldr	r0, =CARD_DE_SPELL
     cmp	r1, r0
     beq	.L_skip_3
     ldr	r0, =0x000016B8
@@ -74,7 +74,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -104,7 +104,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

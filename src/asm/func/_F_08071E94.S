@@ -44,7 +44,7 @@
     add	r4, r4, r0
     lsl	r4, r4, #4
     lsr	r1, r5, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r4, r4, r0
     mov	r0, r8
@@ -75,7 +75,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r4, [r0, #0]
-    ldr	r0, =0x00001286
+    ldr	r0, =CARD_BLAST_SPHERE
     cmp	r4, r0
     beq	.L_skip_12
     cmp	r4, r0
@@ -93,7 +93,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x000011F5
+    ldr	r0, =CARD_MORPHING_JAR
     cmp	r4, r0
     beq	.L_skip_12
     add	r0, #11
@@ -101,7 +101,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x00001370
+    ldr	r0, =CARD_KISEITAI
     cmp	r4, r0
     beq	.L_skip_12
     cmp	r4, r0
@@ -116,10 +116,10 @@
     b	.L_skip_17
     .ltorg
 .L_skip_16:
-    ldr	r0, =0x00001413
+    ldr	r0, =CARD_4_STARRED_LADYBUG_OF_DOOM
     cmp	r4, r0
     beq	.L_skip_12
-    ldr	r0, =0x00001914
+    ldr	r0, =CARD_GIANT_KOZAKY
     cmp	r4, r0
     bne	.L_skip_17
 .L_skip_12:
@@ -168,7 +168,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r5, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -177,10 +177,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r6
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000128D
+    ldr	r0, =CARD_BARREL_DRAGON
     cmp	r1, r0
     beq	.L_skip_22
-    ldr	r0, =0x0000174C
+    ldr	r0, =CARD_BLOWBACK_DRAGON
     cmp	r1, r0
     bne	.L_skip_21
 .L_skip_22:

@@ -45,11 +45,40 @@ Other cards are named by their card_ordinal slug ("ord_<n>" for cut cards).
                    "cards": [...]} (cards sorted; kind 1 = fusion
                    materials, 3-6 seen on other cards: 3 needs (Toon World
                    for Manga Ryu-Ran), 4 belongs with (Exodia pieces), 5
-                   named partner/material, 6 supports; not confirmed)."""
+                   named partner/material, 6 supports; not confirmed).
+  effect           0x17D9BEC (card_effect_table): 28-byte records {u32 card,
+                   handler, flags, hooks[4]}, sorted by card, binary
+                   searched by _F_0806162C (901 records).  handler (+4) is
+                   called by _F_08023D6C, _F_0803D4E4, _F_0803F7BC,
+                   _F_0806629C; flags (+8, omitted when 0xFFFFFFFF) is read
+                   by _F_0800F6E0, _F_0800F898, _F_080303D8, _F_08077FA8;
+                   hooks +12 (_F_080616B8, _F_080303D8), +16, +20
+                   (_F_08066088, _F_080595CC), +24 (_F_08066194) are
+                   optional (null), meaning not confirmed.  {"handler":
+                   name, "flags": n, "hooks": [up to 4 names or null,
+                   trailing nulls dropped]}, or just the handler name when
+                   that is all; a name
+                   is a function label, "label+0xN" inside one, or
+                   F_<ADDR> (Thumb bit implied).  Names come from the last
+                   build's tmp/rebuilt.elf; without one (a fresh clone)
+                   they are F_<ADDR>, which the emitter writes as numbers
+                   when no such label exists.
+  password_cost    0x17F3594 (password_costs): DP the password machine
+                   charges for a card (default 1000), {u16 flags, u16 card,
+                   u32 dp}, sorted by card, binary searched by _F_080D5B0C
+                   for _F_080D5B88; flags bit 0 refuses the password
+                   ("password_blocked": true, dp 0).
+  field_bonus      0x17D621C (table_17D621C): the field spells' ATK/DEF
+                   change by race, s16[24] per card (index = race code)
+                   for the consecutive cards from 0x10F0 (Forest .. Yami),
+                   read by _F_08012460; {race key: amount}, zeros omitted."""
 
+import bisect
 import json
 import os
+import re
 import struct
+import subprocess
 
 from gxda import asmout, paths, rom
 
@@ -62,6 +91,12 @@ CONTACT, CONTACT_END = 0x17DFF1C, 0x17DFF3C   # the magnet pieces AI group follo
 BANLIST, BANLIST_END = 0x17F2D94, 0x17F2F8C
 RELATED = 0x17EDE50   # tables A, B, C, D back to back; D ends at 0x17EF8AC
 RELATED_END = 0x17EF8AC
+EFFECTS, EFFECTS_END = 0x17D9BEC, 0x17DFE78   # union_partners follows
+EFFECT = struct.Struct('<7I')
+PASSWORDS, PASSWORDS_END = 0x17F3594, 0x17F37EC
+FIELD_BONUS, FIELD_FIRST, FIELD_CARDS, RACE_SLOTS = 0x17D621C, 0x10F0, 6, 24
+NO_FLAGS = 0xFFFFFFFF
+ELF = os.path.join(paths.ROOT, 'tmp', 'rebuilt.elf')
 REL = struct.Struct('<7I')
 UPKEEP_KINDS = ['lp', 'tribute', 'counters']
 STAT = struct.Struct('<H8s8sH')
@@ -72,12 +107,58 @@ def _names() -> tuple[dict, dict]:
     return enums()['card_ordinal']
 
 
+def _races() -> list:
+    from gxda.types import Types
+    return Types().coded_races()
+
+
 def _slug(fwd: dict, v: int) -> str:
     return fwd.get(v, f'ord_{v}')
 
 
 def _ordinal(back: dict, n: str) -> int:
     return int(n[4:]) if n.startswith('ord_') else back[n]
+
+
+def _code_names():
+    """Function namer from the last build: Thumb address -> label / label+0xN / F_<ADDR>."""
+    syms = []
+    if os.path.exists(ELF):
+        for line in subprocess.run(['arm-none-eabi-nm', '-n', ELF], capture_output=True, text=True).stdout.splitlines():
+            v, t, n = line.split()
+            if t in 'tT' and not n.startswith('.'):
+                syms.append((int(v, 16), n))
+    keys = [a for a, _ in syms]
+
+    def name(w):
+        if not w:
+            return None
+        a = w & ~1
+        i = bisect.bisect_right(keys, a) - 1
+        if i < 0 or a - keys[i] >= 0x4000:
+            return f'F_{a:08X}'
+        return syms[i][1] + (f'+0x{a - keys[i]:X}' if a != keys[i] else '')
+    return name
+
+
+def _labels() -> set:
+    """Labels the sources define (function sources, main.S, C function names)."""
+    out = set()
+    for d, pat in ((paths.ASM_DIR, r'^([A-Za-z_]\w*):'), (os.path.join(paths.SRC_DIR, 'c'), r'^\w[\w\s\*]*?\b(\w+)\s*\(')):
+        for root, _, files in os.walk(d):
+            for f in files:
+                if f.endswith(('.S', '.c', '.inc')):
+                    out.update(re.findall(pat, open(os.path.join(root, f), encoding='utf-8', errors='replace').read(), re.M))
+    return out
+
+
+def _code_word(n, labels: set) -> str:
+    if n is None:
+        return '0'
+    base, _, off = n.partition('+')
+    if base not in labels and re.fullmatch(r'F_[0-9A-F]{8}', base):
+        return f'0x{int(base[2:], 16) + (int(off, 16) if off else 0) + 1:08X}'
+    return f'{n}+1'
 
 
 def extract(cards: list) -> list:
@@ -125,6 +206,25 @@ def extract(cards: list) -> list:
         assert not any(cs[n:]), hex(c)
         if kind != 2:
             entry(c)['related_cards'] = {'kind': kind, 'cards': [_slug(fwd, x) for x in cs[:n]]}
+    code = _code_names()
+    for c, handler, flags, *hooks in EFFECT.iter_unpack(rom.read(EFFECTS, EFFECTS_END - EFFECTS)):
+        e = {'handler': code(handler)}
+        if flags != NO_FLAGS:
+            e['flags'] = flags
+        hooks = [code(h) for h in hooks]
+        while hooks and hooks[-1] is None:
+            hooks.pop()
+        if hooks:
+            e['hooks'] = hooks
+        entry(c)['effect'] = e['handler'] if len(e) == 1 else e
+    for flags, c, dp in struct.iter_unpack('<HHI', rom.read(PASSWORDS, PASSWORDS_END - PASSWORDS)):
+        assert flags in (0, 1) and not (flags and dp), c
+        entry(c).update({'password_blocked': True} if flags else {'password_cost': dp})
+    race = {r['code']: r['key'] for r in _races()}
+    bonus = struct.unpack(f'<{FIELD_CARDS * RACE_SLOTS}h', rom.read(FIELD_BONUS, 2 * FIELD_CARDS * RACE_SLOTS))
+    for k in range(FIELD_CARDS):
+        row = bonus[k * RACE_SLOTS:(k + 1) * RACE_SLOTS]
+        entry(FIELD_FIRST + k)['field_bonus'] = {race[i]: v for i, v in enumerate(row) if v}
     raw = list(struct.iter_unpack('<HH', rom.read(SAME_NAME, STAT_TEXT - SAME_NAME)))
     i, k = 0, 0
     while i < len(raw):
@@ -135,6 +235,20 @@ def extract(cards: list) -> list:
             entry(o)['same_name_group'] = k
         i, k = i + n, k + 1
     return [cut[o] for o in sorted(cut)]
+
+
+def card_name(slug: str) -> str:
+    """Assembler name of a card_ordinal slug: CARD_<SLUG>."""
+    return 'CARD_' + slug.upper()
+
+
+def card_enums(every: list) -> str:
+    """`.equ CARD_<SLUG>, ordinal` for card.json and cut_cards.json, the names
+    tools/name_literals.py --cards writes for card ids in the code."""
+    fwd, _ = _names()
+    lines = [asmout.header('format_card_tables.py')]
+    lines += [f'.equ {card_name(_slug(fwd, c["ordinal"]))}, {c["ordinal"]}\n' for c in every]
+    return ''.join(lines)
 
 
 def _related(card: int, kind: int, cs: list) -> bytes:
@@ -156,6 +270,16 @@ def emit(cards: list, cut: list) -> dict:
         return asmout.Writer().raw(asmout.header('format_card_tables.py')).label(label)
     fus, rit, upk, stx = w('card_type_category_lut'), w('ritual_table'), w('upkeep_costs'), w('card_stat_text')
     uni, bank, con, ban = w('union_partners'), w('ai_special_bank'), w('ai_group_dragon_cannon_materials'), w('banlist')
+    eff, labels, pw = w('card_effect_table'), _labels(), w('password_costs')
+    field = [c for c in every if 'field_bonus' in c]
+    assert [c['ordinal'] for c in field] == list(range(FIELD_FIRST, FIELD_FIRST + len(field)))
+    code = {r['key']: r['code'] for r in _races()}
+    fb = w('table_17D621C')
+    for c in field:
+        row = [0] * RACE_SLOTS
+        for k, v in c['field_bonus'].items():
+            row[code[k]] = v
+        fb.hwords([v & 0xFFFF for v in row])
     for c in every:
         o = c['ordinal']
         if 'fusion' in c:
@@ -178,6 +302,15 @@ def emit(cards: list, cut: list) -> dict:
         if 'banlist' in c:
             assert len(c['banlist']) == 3, o
             ban.hwords([o] + c['banlist'])
+        if 'effect' in c:
+            e = c['effect'] if isinstance(c['effect'], dict) else {'handler': c['effect']}
+            hooks = e.get('hooks', [])
+            assert len(hooks) <= 4, o
+            hooks = hooks + [None] * (4 - len(hooks))
+            eff.raw(f'    .word {o}, {_code_word(e["handler"], labels)}, '
+                    f'0x{e.get("flags", NO_FLAGS):08X}, ' + ', '.join(_code_word(h, labels) for h in hooks) + '\n')
+        if 'password_cost' in c or c.get('password_blocked'):
+            pw.hwords([1 if c.get('password_blocked') else 0, o]).words([c.get('password_cost', 0)])
         if 'ai' in c:
             bank.hwords([o, c['ai']['param_a'], c['ai']['param_b'], 0])
         if 'stat_text' in c:
@@ -213,4 +346,4 @@ def emit(cards: list, cut: list) -> dict:
     return {'related_cards.S': rel.text(), 'fusions.S': fus.text(), 'rituals.S': rit.text(), 'upkeep_costs.S': upk.text(),
             'card_stat_text.S': stx.text(), 'same_name_cards.S': same.text(),
             'union_partners.S': uni.text(), 'ai_special_bank.S': bank.text(),
-            'contact_fusions.S': con.text(), 'banlist.S': ban.text()}
+            'contact_fusions.S': con.text(), 'banlist.S': ban.text(), 'card_effects.S': eff.text(), 'password_costs.S': pw.text(), 'field_bonus.S': fb.text(), 'card_enums.inc': card_enums(every)}

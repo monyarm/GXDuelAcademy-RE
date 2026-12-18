@@ -21,7 +21,7 @@
     and	r0, r6
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r7, r1, r2
@@ -63,7 +63,7 @@
     lsr	r1, r1, #16
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
-    ldr	r0, =0x00001281
+    ldr	r0, =CARD_RELINQUISHED
     cmp	r1, r0
     beq	.L_skip_3
     add	r0, #3
@@ -88,7 +88,7 @@
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     mov	r0, ip

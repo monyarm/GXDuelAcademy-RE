@@ -72,7 +72,7 @@ ValidateTargetList:
     mov	r2, sl
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -105,7 +105,7 @@ ValidateTargetList:
     mov	r1, sl
     and	r0, r1
     asr	r0, r0, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     ldr	r0, =PlayerDuelData
@@ -177,7 +177,7 @@ ValidateTargetList:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -185,7 +185,7 @@ ValidateTargetList:
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r4
-    ldr	r1, =0x0000157E
+    ldr	r1, =CARD_F_G_D
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_11

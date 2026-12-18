@@ -368,7 +368,7 @@
     and	r2, r0
     lsl	r2, r2, #24
     lsr	r2, r2, #31
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, sl
@@ -380,7 +380,7 @@
     ldrh	r1, [r0, #0]
     cmp	r1, #14
     beq	.L_skip_29
-    ldr	r0, =0x00001758
+    ldr	r0, =CARD_ARCHLORD_ZERATO
     cmp	r1, r0
     bne	.L_skip_30
 .L_skip_29:
@@ -486,7 +486,7 @@
     and	r2, r0
     lsl	r2, r2, #24
     lsr	r2, r2, #31
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -583,7 +583,7 @@
     and	r2, r0
     lsl	r2, r2, #24
     lsr	r2, r2, #31
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

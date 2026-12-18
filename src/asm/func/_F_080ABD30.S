@@ -34,7 +34,7 @@
     sub	r5, r5, r0
     mov	sp, r5
     add	r0, sp, #4
-    ldr	r4, =0x000070C4
+    ldr	r4, =CARD_LIST_HALF_SIZE
     ldr	r5, [r7, #0]
     add	r6, r5, #0
     mul	r6, r4
@@ -107,7 +107,7 @@
     ble	.L_loop
 .L_skip:
     ldr	r2, =CardListData
-    ldr	r0, =0x000070C4
+    ldr	r0, =CARD_LIST_HALF_SIZE
     ldr	r4, [r7, #0]
     add	r1, r4, #0
     mul	r1, r0

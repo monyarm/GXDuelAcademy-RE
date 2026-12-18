@@ -31,7 +31,7 @@
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #28
-    ldr	r1, =0x000070C4
+    ldr	r1, =CARD_LIST_HALF_SIZE
     mul	r1, r0
     add	r1, r1, r2
     ldr	r0, =0x000070BC

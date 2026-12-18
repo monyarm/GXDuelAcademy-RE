@@ -25,7 +25,7 @@
     mov	r5, sl
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r5, r1, r2
@@ -34,7 +34,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r3, [r0, #0]
-    ldr	r0, =0x00001472
+    ldr	r0, =CARD_EMBODIMENT_OF_APOPHIS
     mov	r8, r2
     cmp	r3, r0
     bne	.L_skip
@@ -42,16 +42,16 @@
 .L_skip:
     cmp	r3, r0
     bgt	.L_skip_3
-    ldr	r0, =0x00001322
+    ldr	r0, =CARD_SNATCH_STEAL
     cmp	r3, r0
     beq	.L_skip_4
-    ldr	r0, =0x00001432
+    ldr	r0, =CARD_GROUND_COLLAPSE
     cmp	r3, r0
     beq	.L_skip_5
     b	.L_skip_6
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x0000172F
+    ldr	r0, =CARD_ORD_5935
     cmp	r3, r0
     bne	.L_skip_7
     b	.L_skip_2
@@ -67,7 +67,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x00001809
+    ldr	r0, =CARD_RED_GADGET_STRONGHOLD
     cmp	r3, r0
     bne	.L_skip_10
     b	.L_skip_11
@@ -92,7 +92,7 @@
     mov	r2, sl
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r1, r8
@@ -226,7 +226,7 @@
     add	r0, r7, #0
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r8, r1

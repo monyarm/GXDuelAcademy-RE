@@ -20,7 +20,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, sl
@@ -29,7 +29,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000147A
+    ldr	r0, =CARD_MYSTICAL_BEAST_SERKET
     cmp	r1, r0
     bne	.L_skip
     b	.L_skip_2
@@ -41,14 +41,14 @@
     beq	.L_skip_4
     cmp	r1, r0
     bgt	.L_skip_5
-    ldr	r0, =0x000010A6
+    ldr	r0, =CARD_DIMENSIONAL_WARRIOR
     cmp	r1, r0
     beq	.L_skip_6
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x000013AD
+    ldr	r0, =CARD_SLATE_WARRIOR
     cmp	r1, r0
     beq	.L_skip_8
     add	r0, #7
@@ -58,12 +58,12 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x00001657
+    ldr	r0, =CARD_D_D_WARRIOR_LADY
     cmp	r1, r0
     beq	.L_skip_6
     cmp	r1, r0
     bgt	.L_skip_9
-    ldr	r0, =0x0000147D
+    ldr	r0, =CARD_ZOMBYRA_THE_DARK
     cmp	r1, r0
     bne	.L_skip_10
     b	.L_skip_11
@@ -75,7 +75,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x0000182C
+    ldr	r0, =CARD_HARPIE_LADY_3
     cmp	r1, r0
     beq	.L_skip_6
     add	r0, #58
@@ -175,7 +175,7 @@
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r4
     mov	r4, r8
     mul	r4, r1
@@ -354,7 +354,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	sl, r2
     mov	r2, sl
     mul	r2, r0
@@ -367,7 +367,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000013B4
+    ldr	r0, =CARD_ORD_5044
     ldr	r2, =PlayerDuelData
     mov	ip, r2
     cmp	r1, r0
@@ -383,16 +383,16 @@
 .L_skip_26:
     cmp	r1, r0
     bgt	.L_skip_28
-    ldr	r0, =0x000010A6
+    ldr	r0, =CARD_DIMENSIONAL_WARRIOR
     cmp	r1, r0
     beq	.L_skip_29
-    ldr	r0, =0x0000129A
+    ldr	r0, =CARD_REFLECT_BOUNDER
     cmp	r1, r0
     beq	.L_skip_30
     b	.L_skip_15
     .ltorg
 .L_skip_28:
-    ldr	r0, =0x000013A7
+    ldr	r0, =CARD_INJECTION_FAIRY_LILY
     cmp	r1, r0
     beq	.L_skip_31
     add	r0, #6
@@ -403,7 +403,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_25:
-    ldr	r0, =0x000014F1
+    ldr	r0, =CARD_KELBEK
     cmp	r1, r0
     bne	.L_skip_33
     b	.L_skip_27
@@ -424,19 +424,19 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
-    ldr	r0, =0x0000182C
+    ldr	r0, =CARD_HARPIE_LADY_3
     cmp	r1, r0
     beq	.L_skip_29
     cmp	r1, r0
     bgt	.L_skip_39
-    ldr	r0, =0x00001657
+    ldr	r0, =CARD_D_D_WARRIOR_LADY
     cmp	r1, r0
     beq	.L_skip_29
     b	.L_skip_15
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_39:
-    ldr	r0, =0x00001866
+    ldr	r0, =CARD_KANGAROO_CHAMP
     cmp	r1, r0
     bne	.L_skip_40
     b	.L_skip_41
@@ -617,7 +617,7 @@
     and	r1, r6
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r6
     add	r2, r2, r1
     add	r2, ip

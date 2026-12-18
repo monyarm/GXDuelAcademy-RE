@@ -44,14 +44,3 @@
     pop	{r4}
     pop	{r1}
     bx	r1
-    push	{lr}
-    ldrb	r0, [r0, #0]
-    lsl	r0, r0, #31
-    lsr	r0, r0, #31
-    movs	r1, #1
-    movs	r2, #1
-    movs	r3, #0
-    bl	F_08026AA4
-    movs	r0, #1
-    pop	{r1}
-    bx	r1

@@ -8,7 +8,7 @@
     mov	r8, r0
     add	r7, r1, #0
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r2, r8
     mul	r2, r0
     add	r0, r2, #0
@@ -48,7 +48,7 @@
     ldr	r0, =PlayerDuelData
     mov	r9, r0
 .L_loop:
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r1, r8
     mul	r1, r0
     add	r0, r1, #0

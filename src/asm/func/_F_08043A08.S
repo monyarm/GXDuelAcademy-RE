@@ -66,5 +66,3 @@
     pop	{r1}
     bx	r1
     .hword 0x0000
-    movs	r0, #0
-    bx	lr

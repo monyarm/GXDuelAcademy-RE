@@ -62,7 +62,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -91,13 +91,13 @@
     lsl	r2, r4, #1
     add	r1, r2, r0
     ldrh	r1, [r1, #0]
-    ldr	r3, =0x000012FE
+    ldr	r3, =CARD_MAGIC_JAMMER
     add	r5, r0, #0
     cmp	r1, r3
     beq	.L_skip_13
     cmp	r1, r3
     bgt	.L_skip_14
-    ldr	r0, =0x000012F7
+    ldr	r0, =CARD_ANTI_RAIGEKI
     cmp	r1, r0
     beq	.L_skip_15
     cmp	r1, r0
@@ -108,13 +108,13 @@
     b	.L_skip_18
     .ltorg
 .L_skip_16:
-    ldr	r0, =0x000012FB
+    ldr	r0, =CARD_CALL_OF_THE_DARK
     cmp	r1, r0
     beq	.L_skip_19
     b	.L_skip_18
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x00001302
+    ldr	r0, =CARD_ROYAL_DECREE
     cmp	r1, r0
     bne	.L_skip_20
     b	.L_skip_21
@@ -172,7 +172,7 @@
     add	r2, r8
     mov	sl, r2
 .L_loop_2:
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     add	r1, r4, #0
     mul	r1, r3
     mov	r5, r8
@@ -188,7 +188,7 @@
     mov	r2, sl
     add	r3, r1, r2
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r4
     add	r0, r0, r1
     ldrb	r0, [r0, #27]
@@ -270,7 +270,7 @@
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r5
@@ -301,7 +301,7 @@
     add	r3, r8
     mov	sl, r3
 .L_loop_5:
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     add	r1, r4, #0
     mul	r1, r5
     mov	r2, r8
@@ -317,7 +317,7 @@
     mov	r0, sl
     add	r3, r1, r0
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r4
     add	r0, r0, r1
     ldrb	r0, [r0, #27]
@@ -381,14 +381,14 @@
     cmp	r0, #5
     bne	.L_skip_36
     add	r1, r2, r5
-    ldr	r0, =0x000012D2
+    ldr	r0, =CARD_SHEEP_TOKEN
     ldrh	r1, [r1, #0]
     cmp	r1, r0
     bne	.L_skip_36
     movs	r7, #1
 .L_skip_36:
     add	r1, r2, r5
-    ldr	r0, =0x000010DD
+    ldr	r0, =CARD_BLACK_PENDANT
     ldrh	r1, [r1, #0]
     cmp	r1, r0
     beq	.L_skip_35

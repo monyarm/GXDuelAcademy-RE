@@ -36,7 +36,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -58,7 +58,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x0000188A
+    ldr	r0, =CARD_ASSAULT_ON_GHQ
     cmp	r1, r0
     beq	.L_skip_8
     b	.L_skip_7

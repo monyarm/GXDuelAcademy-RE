@@ -11,7 +11,7 @@
     movs	r0, #128
     and	r0, r7
     asr	r0, r0, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r4, r4, r0
     add	r6, r4, r5
@@ -47,7 +47,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    ldr	r0, =D_097D9BEC
+    ldr	r0, =card_effect_table
     lsl	r1, r2, #3
     sub	r1, r1, r2
     lsl	r1, r1, #2
@@ -74,7 +74,7 @@
     movs	r0, #128
     and	r0, r7
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -83,10 +83,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000013A7
+    ldr	r0, =CARD_INJECTION_FAIRY_LILY
     cmp	r1, r0
     beq	.L_skip_4
-    ldr	r0, =0x00001524
+    ldr	r0, =CARD_SASUKE_SAMURAI
     cmp	r1, r0
     bne	.L_skip_5
 .L_skip_4:

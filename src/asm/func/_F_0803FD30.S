@@ -64,7 +64,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r5
     add	r2, r2, r1
     add	r2, r9
@@ -163,7 +163,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -195,7 +195,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -204,21 +204,21 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000016F6
+    ldr	r0, =CARD_THE_THING_IN_THE_CRATER
     cmp	r1, r0
     beq	.L_skip_11
     cmp	r1, r0
     bgt	.L_skip_12
-    ldr	r0, =0x000012A4
+    ldr	r0, =CARD_PINCH_HOPPER
     cmp	r1, r0
     beq	.L_skip_11
-    ldr	r0, =0x0000152F
+    ldr	r0, =CARD_PYRAMID_TURTLE
     cmp	r1, r0
     beq	.L_skip_11
     b	.L_skip_13
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x000017E5
+    ldr	r0, =CARD_HOWLING_INSECT
     cmp	r1, r0
     blt	.L_skip_13
     add	r0, #1
@@ -273,7 +273,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -282,10 +282,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000012A4
+    ldr	r0, =CARD_PINCH_HOPPER
     cmp	r1, r0
     beq	.L_skip_2
-    ldr	r0, =0x000016F6
+    ldr	r0, =CARD_THE_THING_IN_THE_CRATER
     cmp	r1, r0
     beq	.L_skip_2
     movs	r0, #1

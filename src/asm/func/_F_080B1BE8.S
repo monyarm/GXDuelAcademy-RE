@@ -33,7 +33,7 @@
     ldr	r0, =0xFFF00FFF
     and	r1, r0
     str	r1, [r2, #0]
-    ldr	r0, =0x000070C4
+    ldr	r0, =CARD_LIST_HALF_SIZE
     add	r3, r7, r0
     ldr	r0, [r3, #0]
     lsl	r0, r0, #13
@@ -134,7 +134,7 @@
     orr	r0, r2
     strh	r0, [r3, #0]
     ldr	r0, =CardListData
-    ldr	r3, =0x0000E188
+    ldr	r3, =2 * CARD_LIST_HALF_SIZE
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

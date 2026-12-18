@@ -56,7 +56,7 @@
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r0
     add	r1, r1, r2
     ldrb	r0, [r1, #27]
@@ -85,7 +85,7 @@
     ldrb	r4, [r5, #0]
     lsl	r6, r4, #31
     lsr	r1, r6, #31
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     add	r2, r1, #0
     mul	r2, r7
     add	r2, r8
@@ -153,7 +153,7 @@
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r7
     ldrb	r1, [r1, #0]
     add	r0, r1, r0
@@ -217,7 +217,7 @@
     lsl	r0, r4, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001526
+    ldr	r0, =CARD_DARK_DUST_SPIRIT
     cmp	r1, r0
     beq	.L_skip_17
     cmp	r1, r0
@@ -231,7 +231,7 @@
     b	.L_skip_17
     .ltorg
 .L_skip_18:
-    ldr	r0, =0x00001694
+    ldr	r0, =CARD_TSUKUYOMI
     cmp	r1, r0
     bne	.L_skip_19
 .L_skip_17:

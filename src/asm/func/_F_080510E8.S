@@ -32,7 +32,7 @@
     b	.L_skip_5
 .L_skip_4:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r6
     add	r0, r0, r1
     ldr	r0, [r0, #0]
@@ -80,7 +80,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5

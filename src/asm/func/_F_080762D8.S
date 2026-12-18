@@ -59,7 +59,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r3, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -73,13 +73,13 @@
     beq	.L_skip_3
     cmp	r1, ip
     bgt	.L_skip_4
-    ldr	r0, =0x00001288
+    ldr	r0, =CARD_ALPHA_THE_MAGNET_WARRIOR
     cmp	r1, r0
     beq	.L_skip_5
     b	.L_skip_6
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x000012B8
+    ldr	r0, =CARD_GAMMA_THE_MAGNET_WARRIOR
     cmp	r1, r0
     beq	.L_skip_7
     b	.L_skip_6
@@ -165,7 +165,7 @@
     add	r0, r0, r5
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r9
@@ -174,7 +174,7 @@
     lsr	r0, r0, #16
     add	r0, sl
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000129B
+    ldr	r0, =CARD_BETA_THE_MAGNET_WARRIOR
     cmp	r1, r0
     beq	.L_skip_11
     cmp	r1, r0
@@ -186,7 +186,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x000012B8
+    ldr	r0, =CARD_GAMMA_THE_MAGNET_WARRIOR
     cmp	r1, r0
     beq	.L_skip_15
     b	.L_skip_14

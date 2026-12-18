@@ -6,13 +6,13 @@
     mov	r5, r8
     push	{r5, r6, r7}
     ldr	r2, =CardListData
-    ldr	r0, =0x0000E188
+    ldr	r0, =2 * CARD_LIST_HALF_SIZE
     add	r0, r0, r2
     mov	r8, r0
     ldr	r0, [r0, #0]
     lsl	r3, r0, #13
     lsr	r1, r3, #28
-    ldr	r0, =0x000070C4
+    ldr	r0, =CARD_LIST_HALF_SIZE
     mul	r1, r0
     add	r1, r1, r2
     ldr	r4, =0x000070C0
@@ -334,7 +334,7 @@
     lsl	r1, r1, #13
     lsr	r0, r1, #28
     add	r1, r0, #0
-    ldr	r2, =0x000070C4
+    ldr	r2, =CARD_LIST_HALF_SIZE
     mul	r1, r2
     add	r1, sl
     sub	r2, #4

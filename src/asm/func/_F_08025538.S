@@ -63,7 +63,7 @@
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r0, =PlayerDuelData
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r5
     add	r0, #4
     add	r1, r1, r0
@@ -81,7 +81,7 @@
     b	.L_skip_4
 .L_skip_5:
     ldr	r0, =PlayerDuelData
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r5
     add	r0, #4
     add	r1, r1, r0
@@ -115,7 +115,7 @@
     cmp	r0, #0
     bne	.L_return
     ldr	r0, =0x0000F004
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r5
     add	r2, #4
     add	r1, r1, r2

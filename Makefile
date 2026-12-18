@@ -81,14 +81,15 @@ C_DIR := $(SRC_DIR)/c
 C_FILES := $(shell find $(C_DIR) -type f -name "*.c" 2>/dev/null)
 C_S_FILES := $(patsubst $(C_DIR)/%.c,$(GENERATED_ASM_DIR)/c/%.s,$(C_FILES))
 # The game code matches old_agbcc; a file whose first line is `// compiler: agbcc` (the
-# sound library) is built with pret's newer agbcc.
+# sound library) is built with pret's newer agbcc; a `// flags: -O1` line among the first two
+# replaces the optimisation level.
 AGBCC_DIR := tools/agbcc/bin
-AGBCC_FLAGS := -mthumb-interwork -O2
+AGBCC_FLAGS = -mthumb-interwork $(or $(shell head -2 $(1) | sed -n 's|^// flags: ||p'),-O2)
 AGBCC_FOR = $(AGBCC_DIR)/$(if $(shell head -1 $(1) | grep -x '// compiler: agbcc'),agbcc,old_agbcc)
 
 $(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c $(wildcard include/*.h)
 	@mkdir -p $(@D)
-	set -o pipefail; $(CC) -E -P -x c -I include $< | $(call AGBCC_FOR,$<) $(AGBCC_FLAGS) -o - \
+	set -o pipefail; $(CC) -E -P -x c -I include $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
 	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' > $@
 
 PREPROCESSED_DIR := tmp/preprocessed
@@ -568,13 +569,14 @@ $(STAMP_DIR)/format_shopkeepers.stamp: tools/format_shopkeepers.py tools/format_
 # Image folders a dataset also reads go in DATASET_DIRS_<name>; file names
 # may contain spaces, so a change there forces the format step instead of
 # being listed as prerequisites.
-JSON_DATASETS := calendar credits debug_menu tokens keyboard demo_duels exam field_positions field_stamps pda_mails sfx_direct duel_ids deck_edit_boxes help_texts tutorial npc_schedules
+JSON_DATASETS := calendar credits debug_menu tokens keyboard demo_duels exam field_positions field_grid pda_points island_areas lessons field_stamps pda_mails sfx_direct duel_ids deck_edit_boxes help_texts tutorial npc_schedules
 DATASET_STAMPS := $(JSON_DATASETS:%=$(STAMP_DIR)/format_%.stamp)
 DATASET_DIRS_tokens := $(PNG_DIR)/cards/tokens $(PNG_DIR)/card_thumbs/tokens
 $(foreach d,$(JSON_DATASETS),$(eval $(STAMP_DIR)/format_$(d).stamp: $(wildcard tools/gxda/$(d).py) \
   $(if $(DATASET_DIRS_$(d)),$(if $(shell find $(DATASET_DIRS_$(d)) -newer $(STAMP_DIR)/format_$(d).stamp 2>/dev/null | head -1),FORCE))))
 $(STAMP_DIR)/format_demo_duels.stamp: $(CHARACTERS_JSON) $(CARD_JSON) tools/gxda/events.py
 $(STAMP_DIR)/format_exam.stamp: $(CARD_JSON) tools/gxda/events.py
+$(STAMP_DIR)/format_island_areas.stamp: $(DATA_DIR)/locations.jsonc tools/gxda/locations.py
 FORCE:
 
 # Per-card rule tables: properties in card.json + cut_cards.json
@@ -598,7 +600,7 @@ $(GENERATED_ASM_DIR)/debug_font.S $(GENERATED_ASM_DIR)/stat_font.S &: tools/font
 	@mkdir -p $(@D)
 	python3 $< format
 
-$(GENERATED_ASM_DIR)/math_tables.S $(GENERATED_ASM_DIR)/toupper_table.S &: tools/format_math_tables.py tools/gxda/asmout.py
+$(GENERATED_ASM_DIR)/math_tables.S $(GENERATED_ASM_DIR)/toupper_table.S $(GENERATED_ASM_DIR)/mask_bit_lists.S &: tools/format_math_tables.py tools/gxda/asmout.py
 	@mkdir -p $(@D)
 	python3 $<
 
@@ -704,7 +706,7 @@ $(ROM_FILLER): tools/gen_filler.py
 	@mkdir -p $(@D)
 	python3 $< $@
 
-$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S $(PACK_DATA_S) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(GENERATED_ASM_DIR)/font_descriptors.S $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/scene_palette_steps.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/debug_font.S $(GENERATED_ASM_DIR)/stat_font.S $(GENERATED_ASM_DIR)/math_tables.S $(GENERATED_ASM_DIR)/toupper_table.S $(GENERATED_ASM_DIR)/sound_tables.S $(C_S_FILES) $(LINKER_SCRIPT)
+$(OUT_ROM): $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S $(PACK_DATA_S) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(ROM_FILLER) $(FONT_S) $(GENERATED_ASM_DIR)/font_descriptors.S $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/scene_palette_steps.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/debug_font.S $(GENERATED_ASM_DIR)/stat_font.S $(GENERATED_ASM_DIR)/math_tables.S $(GENERATED_ASM_DIR)/toupper_table.S $(GENERATED_ASM_DIR)/mask_bit_lists.S $(GENERATED_ASM_DIR)/sound_tables.S $(C_S_FILES) $(LINKER_SCRIPT)
 	$(AS) -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(GFX_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)  $(ROM_ASM) -o tmp/temp.o
 	$(LD) -L $(SRC_DIR) -T $(LINKER_SCRIPT) tmp/temp.o -o tmp/rebuilt.elf
 	$(OBJCOPY) -O binary tmp/rebuilt.elf $@

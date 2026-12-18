@@ -52,7 +52,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r7
     add	r2, r2, r1
     add	r2, r8
@@ -123,7 +123,7 @@
     lsr	r0, r0, #16
     add	r0, r9
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001334
+    ldr	r0, =CARD_SENJU_OF_THE_THOUSAND_HANDS
     cmp	r1, r0
     beq	.L_skip_8
     cmp	r1, r0
@@ -134,7 +134,7 @@
     b	.L_skip_11
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x00001341
+    ldr	r0, =CARD_SONIC_BIRD
     cmp	r1, r0
     beq	.L_skip_12
     add	r0, #92
@@ -145,7 +145,7 @@
     .ltorg
 .L_skip_10:
     ldr	r4, =str_will_you_add_1_5_s_7_from_your_deck_to_y
-    ldr	r0, =0x00001291
+    ldr	r0, =CARD_GAZELLE_THE_KING_OF_MYTHICAL_BEASTS
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -171,7 +171,7 @@
     .ltorg
 .L_skip_13:
     ldr	r4, =str_will_you_add_1_5_s_7_from_your_deck_to_y
-    ldr	r0, =0x00000FE4
+    ldr	r0, =CARD_HARPIE_LADY
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -218,7 +218,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4

@@ -3,7 +3,7 @@
     push	{lr}
     sub	sp, #8
     ldr	r2, =PlayerDuelData
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r0, r0, r2
     sub	r1, #100
@@ -16,7 +16,7 @@
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =0x000012B1
+    ldr	r0, =CARD_THE_LAST_WARRIOR_FROM_ANOTHER_PLANET
     movs	r1, #14
     str	r1, [sp, #0]
     str	r2, [sp, #4]

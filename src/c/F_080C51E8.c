@@ -1,0 +1,12 @@
+#include "global.h"
+
+s32 F_080C51E8(void) {
+    s32 v0;
+    if (PdaScreen.unk_14 != 0) {
+        CallFunctionBxR0();
+        v0 = 0;
+    } else {
+        v0 = (u16)F_080C5EF8();
+    }
+    return v0;
+}

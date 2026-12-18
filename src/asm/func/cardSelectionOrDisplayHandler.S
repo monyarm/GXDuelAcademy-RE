@@ -7,12 +7,12 @@ CardSelectionOrDisplayHandler:
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     ldr	r2, =CardListData
-    ldr	r0, =0x0000E188
+    ldr	r0, =2 * CARD_LIST_HALF_SIZE
     add	r3, r2, r0
     ldr	r0, [r3, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #28
-    ldr	r1, =0x000070C4
+    ldr	r1, =CARD_LIST_HALF_SIZE
     mul	r0, r1
     add	r5, r0, r2
     ldr	r1, =0x0000E18A
@@ -155,12 +155,12 @@ CardSelectionOrDisplayHandler:
     orr	r0, r1
     strh	r0, [r5, #0]
     ldr	r3, =CardListData
-    ldr	r0, =0x0000E188
+    ldr	r0, =2 * CARD_LIST_HALF_SIZE
     add	r6, r3, r0
     ldr	r0, [r6, #0]
     lsl	r0, r0, #13
     lsr	r1, r0, #28
-    ldr	r2, =0x000070C4
+    ldr	r2, =CARD_LIST_HALF_SIZE
     add	r4, r1, #0
     mul	r4, r2
     add	r0, r1, #0
@@ -206,7 +206,7 @@ CardSelectionOrDisplayHandler:
     orr	r0, r3
     strh	r0, [r1, #0]
     ldr	r0, =CardListData
-    ldr	r6, =0x0000E188
+    ldr	r6, =2 * CARD_LIST_HALF_SIZE
     add	r0, r0, r6
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

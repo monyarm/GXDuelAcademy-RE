@@ -18,7 +18,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -27,17 +27,17 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000015B4
+    ldr	r0, =CARD_XYZ_DRAGON_CANNON
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
     bgt	.L_skip_2
-    ldr	r0, =0x00001461
+    ldr	r0, =CARD_LIGHTNING_VORTEX
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
     bgt	.L_skip_3
-    ldr	r0, =0x000012FE
+    ldr	r0, =CARD_MAGIC_JAMMER
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -46,7 +46,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x00001321
+    ldr	r0, =CARD_FINAL_DESTINY
     cmp	r1, r0
     beq	.L_skip_6
     add	r0, #5
@@ -56,7 +56,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x000015A8
+    ldr	r0, =CARD_RAIGEKI_BREAK
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -72,7 +72,7 @@
     b	.L_skip_10
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x00001661
+    ldr	r0, =CARD_ORD_5729
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -92,7 +92,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x0000161C
+    ldr	r0, =CARD_TRIBE_INFECTING_VIRUS
     cmp	r1, r0
     beq	.L_skip
     add	r0, #67
@@ -100,7 +100,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x0000187A
+    ldr	r0, =CARD_A_FEATHER_OF_THE_PHOENIX
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -116,7 +116,7 @@
     b	.L_skip_8
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x000018C9
+    ldr	r0, =CARD_ELEMENTAL_HERO_THUNDER_GIANT
     cmp	r1, r0
     beq	.L_skip
     add	r0, #100

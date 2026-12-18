@@ -12,7 +12,7 @@ CardTypeClassifier:
     movs	r1, #128
     and	r1, r0
     asr	r1, r1, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r3

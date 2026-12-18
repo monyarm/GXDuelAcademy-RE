@@ -98,12 +98,12 @@
     bne	.L_skip_11
     bl	F_08086550
 .L_skip_11:
-    ldr	r1, =0x0000E188
+    ldr	r1, =2 * CARD_LIST_HALF_SIZE
     add	r0, r4, r1
     ldr	r1, [r0, #0]
     lsl	r1, r1, #13
     lsr	r0, r1, #28
-    ldr	r2, =0x000070C4
+    ldr	r2, =CARD_LIST_HALF_SIZE
     mul	r0, r2
     lsr	r1, r1, #28
     mul	r1, r2

@@ -41,7 +41,7 @@
     strb	r0, [r2, #0]
     movs	r5, #0
     mov	r8, r4
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     movs	r2, #255
     mov	r9, r2
     movs	r3, #36

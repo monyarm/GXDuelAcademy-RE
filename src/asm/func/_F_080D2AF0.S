@@ -13,7 +13,7 @@
     orr	r0, r1
     str	r0, [r2, #0]
     ldr	r5, =CardListScreen
-    ldr	r1, =0x0000E188
+    ldr	r1, =2 * CARD_LIST_HALF_SIZE
     add	r4, r3, r1
     ldr	r0, [r4, #0]
     lsl	r0, r0, #13

@@ -1,0 +1,24 @@
+#include "global.h"
+
+extern u16 card_total_number;
+
+s32 F_080351E8(u8 *a0) {
+    s32 v0;
+    s32 v1;
+    s32 v2;
+    v1 = 0;
+    v0 = 1;
+    do {
+        if ((s32)F_0800E874(v0 - ((u32)(*a0 << 31) >> 31), v1) <= (s32)card_total_number) {
+            if (F_0800E874(v0 - ((u32)(*a0 << 31) >> 31), v1) != 0) {
+                if (F_0800E888(v0 - ((u32)(*a0 << 31) >> 31), v1) == 0) {
+                    v2 = 1;
+                    return v2;
+                }
+            }
+        }
+        v1 = v1 + 1;
+    } while (v1 <= 10);
+    v2 = 0;
+    return v2;
+}

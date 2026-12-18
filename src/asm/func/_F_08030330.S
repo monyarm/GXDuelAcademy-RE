@@ -27,7 +27,7 @@
     beq	.L_skip
     cmp	r3, #22
     beq	.L_skip_2
-    ldr	r0, =0x000015FC
+    ldr	r0, =CARD_DARK_PALADIN
     cmp	r2, r0
     beq	.L_skip_3
     cmp	r2, r0
@@ -45,14 +45,14 @@
     beq	.L_skip_3
     b	.L_skip_6
 .L_skip_5:
-    ldr	r0, =0x000013A7
+    ldr	r0, =CARD_INJECTION_FAIRY_LILY
     cmp	r2, r0
     beq	.L_skip_3
     add	r0, #229
     b	.L_skip_7
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x0000183A
+    ldr	r0, =CARD_A_TEAM_TRAP_DISPOSAL_UNIT
     cmp	r2, r0
     beq	.L_skip_3
     cmp	r2, r0

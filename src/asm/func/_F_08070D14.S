@@ -17,7 +17,7 @@
     .ltorg
 .L_skip:
     ldr	r4, =str_select_5_s_7_to_offer
-    ldr	r0, =0x00000FF8
+    ldr	r0, =CARD_RED_EYES_B_DRAGON
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -65,7 +65,7 @@
     lsl	r0, r0, #4
     movs	r4, #128
     lsr	r2, r5, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r6, r0, r6
@@ -73,7 +73,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r3
-    ldr	r1, =0x00000FF8
+    ldr	r1, =CARD_RED_EYES_B_DRAGON
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_4

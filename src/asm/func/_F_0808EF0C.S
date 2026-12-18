@@ -157,7 +157,7 @@
     mov	r1, r9
     cmp	r1, #0
     beq	.L_skip_17
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r7
     add	r0, r8
     ldr	r1, [r0, #0]
@@ -167,7 +167,7 @@
     b	.L_skip_14
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r7
     add	r0, r8
     ldr	r0, [r0, #0]

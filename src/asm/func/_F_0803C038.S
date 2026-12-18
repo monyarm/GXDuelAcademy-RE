@@ -24,7 +24,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0
@@ -92,7 +92,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001286
+    ldr	r0, =CARD_BLAST_SPHERE
     cmp	r1, r0
     beq	.L_skip_2
     add	r0, #234

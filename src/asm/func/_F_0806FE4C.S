@@ -37,7 +37,7 @@
     ldrb	r0, [r0, #4]
     cmp	r7, r0
     bge	.L_skip_4
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mov	sl, r3
     mov	r0, r8
     mul	r0, r3
@@ -90,7 +90,7 @@
 .L_skip_6:
     add	r5, r3, #0
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r0, r8
     mul	r0, r2
     add	r0, r0, r1

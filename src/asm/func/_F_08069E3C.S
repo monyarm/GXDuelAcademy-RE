@@ -38,7 +38,7 @@ F_08069E3E:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0
@@ -50,27 +50,27 @@ F_08069E3E:
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000017ED
+    ldr	r0, =CARD_PENUMBRAL_SOLDIER_LADY
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
     bgt	.L_skip_2
-    ldr	r0, =0x000014D6
+    ldr	r0, =CARD_SPEAR_DRAGON
     cmp	r1, r0
     beq	.L_skip_3
     cmp	r1, r0
     bgt	.L_skip_4
-    ldr	r0, =0x00001184
+    ldr	r0, =CARD_INSECT_SOLDIERS_OF_THE_SKY
     cmp	r1, r0
     beq	.L_skip
-    ldr	r0, =0x00001397
+    ldr	r0, =CARD_LUMINOUS_SOLDIER
     cmp	r1, r0
     beq	.L_skip
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x0000170D
+    ldr	r0, =CARD_GETSU_FUHMA
     cmp	r1, r0
     bne	.L_skip_6
     b	.L_skip_7
@@ -84,7 +84,7 @@ F_08069E3E:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x000018B9
+    ldr	r0, =CARD_MASTER_MONK
     cmp	r1, r0
     bgt	.L_skip_10
     sub	r0, #1
@@ -105,7 +105,7 @@ F_08069E3E:
     b	.L_skip_5
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x000018F2
+    ldr	r0, =CARD_STEAMROID
     cmp	r1, r0
     bne	.L_skip_16
     b	.L_skip_17
@@ -393,7 +393,7 @@ F_08069E3E:
     b	.L_skip_27
 .L_skip_36:
     ldr	r5, =PlayerDuelData
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     add	r0, r7, #0
     mul	r0, r4
     add	r0, r0, r5
@@ -451,7 +451,7 @@ F_08069E3E:
     movs	r0, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6
@@ -505,7 +505,7 @@ F_08069E3E:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, r8
@@ -613,7 +613,7 @@ F_08069E3E:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	ip, r2
     mov	r2, ip
     mul	r2, r0
@@ -625,7 +625,7 @@ F_08069E3E:
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001837
+    ldr	r0, =CARD_BIG_CORE
     add	r6, r3, #0
     cmp	r1, r0
     bne	.L_skip_46
@@ -633,7 +633,7 @@ F_08069E3E:
 .L_skip_46:
     cmp	r1, r0
     bgt	.L_skip_48
-    ldr	r0, =0x0000170D
+    ldr	r0, =CARD_GETSU_FUHMA
     cmp	r1, r0
     bne	.L_skip_49
     b	.L_skip_50
@@ -647,7 +647,7 @@ F_08069E3E:
     b	.L_skip_53
     .ltorg
 .L_skip_51:
-    ldr	r0, =0x0000170E
+    ldr	r0, =CARD_RYU_KOKKI
     cmp	r1, r0
     bne	.L_skip_54
     b	.L_skip_55
@@ -659,7 +659,7 @@ F_08069E3E:
     b	.L_skip_27
     .ltorg
 .L_skip_48:
-    ldr	r0, =0x000018B9
+    ldr	r0, =CARD_MASTER_MONK
     cmp	r1, r0
     bgt	.L_skip_57
     sub	r0, #1
@@ -675,7 +675,7 @@ F_08069E3E:
     b	.L_skip_27
     .ltorg
 .L_skip_57:
-    ldr	r0, =0x00001913
+    ldr	r0, =CARD_B_E_S_CRYSTAL_CORE
     cmp	r1, r0
     bne	.L_skip_61
     b	.L_skip_47
@@ -691,7 +691,7 @@ F_08069E3E:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_62:
-    ldr	r0, =0x00001914
+    ldr	r0, =CARD_GIANT_KOZAKY
     cmp	r1, r0
     bne	.L_skip_65
     b	.L_skip_66
@@ -945,7 +945,7 @@ F_08069E3E:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, r1, r6
@@ -1009,7 +1009,7 @@ F_08069E3E:
 .L_skip_59:
     movs	r0, #1
     sub	r0, r0, r7
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r4
     add	r0, r0, r6
     ldr	r3, =0x00002AF1
@@ -1066,7 +1066,7 @@ F_08069E3E:
     movs	r0, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6
@@ -1153,7 +1153,7 @@ F_08069E3E:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     mov	r4, r8
@@ -1168,7 +1168,7 @@ F_08069E3E:
     lsl	r0, r2, #17
     lsr	r0, r0, #16
     add	r0, r9
-    ldr	r1, =0x00001784
+    ldr	r1, =CARD_KOZAKY
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_91

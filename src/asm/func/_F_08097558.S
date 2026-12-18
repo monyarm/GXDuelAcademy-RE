@@ -80,7 +80,7 @@
     ldr	r1, =str_fusion_deck_2
     mov	r9, r1
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r2, r8
     mul	r2, r0
     add	r0, r2, #0
@@ -94,7 +94,7 @@
     ldr	r3, =str_deck
     mov	r9, r3
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r2, r8
     mul	r2, r0
     add	r0, r2, #0
@@ -108,7 +108,7 @@
     ldr	r3, =str_graveyard
     mov	r9, r3
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r2, r8
     mul	r2, r0
     add	r0, r2, #0
@@ -122,7 +122,7 @@
     ldr	r3, =str_cards_removed_from_play
     mov	r9, r3
     ldr	r2, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r1, r8
     mul	r1, r0
     add	r1, r1, r2

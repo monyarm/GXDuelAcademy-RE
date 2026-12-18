@@ -60,12 +60,12 @@
     .ltorg
 .L_skip_5:
     ldr	r2, =CardListData
-    ldr	r4, =0x0000E188
+    ldr	r4, =2 * CARD_LIST_HALF_SIZE
     add	r0, r2, r4
     ldr	r1, [r0, #0]
     lsl	r1, r1, #13
     lsr	r0, r1, #28
-    ldr	r3, =0x000070C4
+    ldr	r3, =CARD_LIST_HALF_SIZE
     mul	r0, r3
     add	r0, r0, r2
     ldr	r4, =0x000070C0

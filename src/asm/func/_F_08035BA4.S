@@ -16,7 +16,7 @@
     ldrb	r3, [r1, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r0, ip
     ldr	r0, [r0, #28]
@@ -99,7 +99,7 @@
     ldrb	r3, [r0, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r0, sl
     ldr	r0, [r0, #28]
@@ -128,7 +128,7 @@
     ldrb	r1, [r1, #0]
     lsl	r4, r1, #31
     lsr	r0, r4, #31
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     add	r1, r0, #0
     mul	r1, r5
     add	r1, r1, r3
@@ -178,7 +178,7 @@
     lsl	r0, r2, #17
     lsr	r0, r0, #16
     add	r0, r8
-    ldr	r1, =0x00001645
+    ldr	r1, =CARD_EXODIA_NECROSS
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     beq	.L_loop_2
@@ -208,38 +208,3 @@
     pop	{r1}
     bx	r1
     .ltorg
-    push	{r4, r5, r6, r7, lr}
-    movs	r4, #0
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =0x00005610
-    add	r6, r0, r1
-    movs	r5, #127
-    movs	r3, #0
-.L_loop_5:
-    movs	r2, #0
-    add	r1, r3, r6
-.L_loop_4:
-    add	r0, r5, #0
-    ldrb	r7, [r1, #0]
-    and	r0, r7
-    sub	r0, #100
-    cmp	r0, #26
-    bhi	.L_skip_7
-    movs	r0, #1
-    b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-    .ltorg
-.L_skip_7:
-    add	r1, #1
-    add	r2, #1
-    cmp	r2, #9
-    ble	.L_loop_4
-    add	r3, #11
-    add	r4, #1
-    cmp	r4, #1
-    ble	.L_loop_5
-    movs	r0, #0
-.L_return:
-    pop	{r4, r5, r6, r7}
-    pop	{r1}
-    bx	r1

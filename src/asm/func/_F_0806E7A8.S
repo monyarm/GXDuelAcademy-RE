@@ -12,7 +12,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -55,7 +55,7 @@
     lsl	r1, r4, #1
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
-    ldr	r0, =0x00001645
+    ldr	r0, =CARD_EXODIA_NECROSS
     cmp	r1, r0
     bgt	.L_skip_6
     sub	r0, #2
@@ -63,7 +63,7 @@
     blt	.L_skip_7
     b	.L_skip_2
 .L_skip_7:
-    ldr	r0, =0x00001466
+    ldr	r0, =CARD_ORD_5222
     cmp	r1, r0
     bne	.L_skip_8
     b	.L_skip_2
@@ -77,7 +77,7 @@
 .L_skip_10:
     cmp	r1, r0
     bgt	.L_skip_12
-    ldr	r0, =0x00000FE5
+    ldr	r0, =CARD_HARPIE_LADY_SISTERS
     cmp	r1, r0
     bne	.L_skip_13
     b	.L_skip_2
@@ -87,7 +87,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x0000128C
+    ldr	r0, =CARD_RED_EYES_BLACK_METAL_DRAGON
     cmp	r1, r0
     bne	.L_skip_15
     b	.L_skip_2
@@ -102,7 +102,7 @@
     b	.L_skip_14
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x00001487
+    ldr	r0, =CARD_GARUDA_THE_WIND_SPIRIT
     cmp	r1, r0
     bgt	.L_skip_17
     sub	r0, #4
@@ -115,7 +115,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x000014FC
+    ldr	r0, =CARD_GRADIUS_OPTION
     cmp	r1, r0
     bne	.L_skip_19
     b	.L_skip_2
@@ -132,7 +132,7 @@
     b	.L_skip_14
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x000017C4
+    ldr	r0, =CARD_RARE_METAL_DRAGON
     cmp	r1, r0
     bne	.L_skip_23
     b	.L_skip_2
@@ -163,7 +163,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
-    ldr	r0, =0x00001758
+    ldr	r0, =CARD_ARCHLORD_ZERATO
     cmp	r1, r0
     bne	.L_skip_28
     b	.L_skip_2
@@ -178,7 +178,7 @@
     b	.L_skip_14
     .ltorg
 .L_skip_24:
-    ldr	r0, =0x000018B4
+    ldr	r0, =CARD_MEGAROCK_DRAGON
     cmp	r1, r0
     bne	.L_skip_30
     b	.L_skip_2
@@ -199,7 +199,7 @@
     b	.L_skip_14
     .ltorg
 .L_skip_31:
-    ldr	r0, =0x000018E8
+    ldr	r0, =CARD_OCEAN_DRAGON_LORD_NEO_DAEDALUS
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0
@@ -212,7 +212,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_33:
-    ldr	r0, =0x00001906
+    ldr	r0, =CARD_WINGED_KURIBOH_LV10
     cmp	r1, r0
     bne	.L_skip_22
     b	.L_skip_2
@@ -247,7 +247,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

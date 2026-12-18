@@ -8,7 +8,7 @@
     ldrb	r3, [r5, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

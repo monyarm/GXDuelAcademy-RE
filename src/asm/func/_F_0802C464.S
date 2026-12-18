@@ -13,7 +13,7 @@
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r3, r3, r1
     add	r3, r3, r5
@@ -50,7 +50,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x000017DF
+    ldr	r0, =CARD_NINJA_GRANDMASTER_SASUKE
     cmp	r3, r0
     beq	.L_skip_3
     cmp	r3, r0
@@ -63,7 +63,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x000018BE
+    ldr	r0, =CARD_WHITE_NINJA
     cmp	r3, r0
     bne	.L_skip
 .L_skip_3:

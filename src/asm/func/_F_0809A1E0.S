@@ -243,7 +243,7 @@
     ldr	r1, [r4, #0]
     movs	r0, #0
     bl	F_08099BD0
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     add	r4, r4, r1
     ldr	r1, [r4, #0]
     movs	r0, #1

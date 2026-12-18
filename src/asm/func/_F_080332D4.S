@@ -12,7 +12,7 @@
     ldrb	r3, [r5, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     add	r1, r0, #0
     mul	r1, r6
     add	r1, r8
@@ -53,7 +53,7 @@
     ldrb	r3, [r5, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     add	r1, r0, #0
     mul	r1, r6
     add	r1, r8

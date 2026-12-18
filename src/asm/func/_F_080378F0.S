@@ -24,7 +24,7 @@
     ldrb	r4, [r4, #0]
     lsl	r4, r4, #31
     lsr	r0, r4, #31
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     add	r1, r0, #0
     mul	r1, r7
     add	r1, r1, r3
@@ -64,7 +64,7 @@
     lsl	r0, r0, #17
     lsr	r0, r0, #16
     add	r0, ip
-    ldr	r1, =0x00000FA7
+    ldr	r1, =CARD_BLUE_EYES_WHITE_DRAGON
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_2

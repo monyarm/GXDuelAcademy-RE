@@ -203,21 +203,3 @@ RoomScreenStateMachine:
     pop	{r1}
     bx	r1
     .ltorg
-    ldr	r3, =RoomState
-    movs	r0, #170
-    lsl	r0, r0, #1
-    add	r2, r3, r0
-    ldrb	r1, [r2, #0]
-    movs	r0, #2
-    and	r0, r1
-    cmp	r0, #0
-    bne	.L_skip_9
-    movs	r0, #2
-    orr	r0, r1
-    strb	r0, [r2, #0]
-.L_skip_9:
-    ldr	r0, =F_080A9534+1
-    str	r0, [r3, #0]
-    movs	r0, #1
-    bx	lr
-    .ltorg

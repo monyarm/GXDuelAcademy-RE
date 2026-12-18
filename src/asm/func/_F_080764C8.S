@@ -45,7 +45,7 @@
     add	r0, r0, r5
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, sl
@@ -55,7 +55,7 @@
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000015B0
+    ldr	r0, =CARD_Y_DRAGON_HEAD
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0
@@ -66,7 +66,7 @@
     b	.L_skip
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x000015B3
+    ldr	r0, =CARD_Z_METAL_TANK
     cmp	r1, r0
     beq	.L_skip_5
     b	.L_skip
@@ -108,7 +108,7 @@
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -117,7 +117,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x000015B4
+    ldr	r0, =CARD_XYZ_DRAGON_CANNON
     cmp	r2, r0
     beq	.L_skip_6
     cmp	r2, r0
@@ -129,7 +129,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x000015F9
+    ldr	r0, =CARD_XZ_TANK_CANNON
     cmp	r2, r0
     beq	.L_skip_10
     add	r0, #1

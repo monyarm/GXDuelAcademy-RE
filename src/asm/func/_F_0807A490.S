@@ -22,7 +22,7 @@
 .L_loop:
     ldrh	r0, [r4, #0]
     stmia	r5!, {r0}
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r6
     add	r0, r9
     ldrh	r1, [r4, #0]

@@ -31,7 +31,7 @@
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r9
@@ -39,7 +39,7 @@
     lsl	r0, r2, #17
     lsr	r0, r0, #16
     add	r0, sl
-    ldr	r1, =0x000018C7
+    ldr	r1, =CARD_ELEMENTAL_MISTRESS_DORIADO
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     beq	.L_skip_4
@@ -112,7 +112,7 @@
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r5
@@ -120,7 +120,7 @@
     lsl	r0, r2, #17
     lsr	r0, r0, #16
     add	r0, ip
-    ldr	r1, =0x000018C7
+    ldr	r1, =CARD_ELEMENTAL_MISTRESS_DORIADO
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_9

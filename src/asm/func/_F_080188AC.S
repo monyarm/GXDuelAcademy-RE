@@ -26,7 +26,7 @@
     ldr	r1, [sp, #16]
     add	r0, r0, r1
     lsl	r0, r0, #4
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	r6, r9
     mul	r6, r1
     add	r1, r6, #0
@@ -112,7 +112,7 @@
     and	r0, r5
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -121,12 +121,12 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x00001432
+    ldr	r0, =CARD_GROUND_COLLAPSE
     cmp	r2, r0
     bne	.L_skip_4
     b	.L_skip_5
 .L_skip_4:
-    ldr	r0, =0x000017EE
+    ldr	r0, =CARD_OJAMA_KING
     cmp	r2, r0
     beq	.L_skip_6
     b	.L_skip_7
@@ -156,7 +156,7 @@
     and	r0, r5
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r2, =PlayerDuelData
@@ -186,7 +186,7 @@
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     add	r7, r0, #0
     mul	r7, r1
     movs	r1, #127
@@ -258,7 +258,7 @@
     and	r0, r3
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -303,7 +303,7 @@
     and	r0, r5
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r3, =PlayerDuelData
@@ -331,7 +331,7 @@
     and	r0, r3
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     add	r7, r0, #0
     mul	r7, r1
     movs	r1, #127
@@ -403,7 +403,7 @@
     and	r0, r3
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -505,7 +505,7 @@
     and	r0, r5
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -514,10 +514,10 @@
     lsr	r0, r0, #16
     add	r0, sl
     ldrh	r4, [r0, #0]
-    ldr	r0, =0x0000146F
+    ldr	r0, =CARD_CATHEDRAL_OF_NOBLES
     cmp	r4, r0
     beq	.L_skip_29
-    ldr	r0, =0x0000183D
+    ldr	r0, =CARD_MOKEY_MOKEY_KING
     cmp	r4, r0
     beq	.L_skip_30
     b	.L_skip_25
@@ -567,7 +567,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r1, r0, r7
@@ -582,7 +582,7 @@
     lsr	r0, r0, #16
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
-    ldr	r1, =0x0000147A
+    ldr	r1, =CARD_MYSTICAL_BEAST_SERKET
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_32
@@ -626,7 +626,7 @@
     and	r1, r0
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     ldr	r1, =PlayerDuelData
@@ -681,7 +681,7 @@
     and	r0, r5
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -689,7 +689,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r4
-    ldr	r1, =0x0000183D
+    ldr	r1, =CARD_MOKEY_MOKEY_KING
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_25
@@ -718,7 +718,7 @@
     and	r1, r0
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     ldr	r3, =PlayerDuelData
@@ -832,7 +832,7 @@
     movs	r0, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r2, =PlayerDuelData
@@ -870,7 +870,7 @@
     lsl	r0, r3, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000012A4
+    ldr	r0, =CARD_PINCH_HOPPER
     cmp	r1, r0
     bne	.L_skip_47
     b	.L_skip_48
@@ -893,14 +893,14 @@
 .L_skip_53:
     cmp	r1, r0
     bgt	.L_skip_54
-    ldr	r0, =0x00000FD6
+    ldr	r0, =CARD_SANGAN
     cmp	r1, r0
     beq	.L_skip_55
     b	.L_skip_56
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_54:
-    ldr	r0, =0x000010DD
+    ldr	r0, =CARD_BLACK_PENDANT
     cmp	r1, r0
     bne	.L_skip_57
     b	.L_skip_58
@@ -909,7 +909,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_50:
-    ldr	r0, =0x00001185
+    ldr	r0, =CARD_COCKROACH_KNIGHT
     cmp	r1, r0
     bne	.L_skip_59
     b	.L_skip_60
@@ -927,7 +927,7 @@
     b	.L_skip_56
     .ltorg
 .L_skip_61:
-    ldr	r0, =0x000011E4
+    ldr	r0, =CARD_WITCH_OF_THE_BLACK_FOREST
     cmp	r1, r0
     beq	.L_skip_55
     add	r0, #190
@@ -938,21 +938,21 @@
     b	.L_skip_56
     .ltorg
 .L_skip_49:
-    ldr	r0, =0x000016F5
+    ldr	r0, =CARD_BURNING_ALGAE
     cmp	r1, r0
     bne	.L_skip_66
     b	.L_skip_65
 .L_skip_66:
     cmp	r1, r0
     bgt	.L_skip_67
-    ldr	r0, =0x00001467
+    ldr	r0, =CARD_DARK_MAGICIAN_S_TOME_OF_BLACK_MAGIC
     cmp	r1, r0
     bne	.L_skip_68
     b	.L_skip_69
 .L_skip_68:
     cmp	r1, r0
     bgt	.L_skip_70
-    ldr	r0, =0x00001309
+    ldr	r0, =CARD_SWORD_OF_DEEP_SEATED
     cmp	r1, r0
     bne	.L_skip_71
     b	.L_skip_60
@@ -966,7 +966,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_70:
-    ldr	r0, =0x00001687
+    ldr	r0, =CARD_OUTSTANDING_DOG_MARRON
     cmp	r1, r0
     bne	.L_skip_74
     b	.L_skip_60
@@ -980,7 +980,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_67:
-    ldr	r0, =0x000017C5
+    ldr	r0, =CARD_PETEN_THE_DARK_CLOWN
     cmp	r1, r0
     bne	.L_skip_77
     b	.L_skip_78
@@ -1001,7 +1001,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_79:
-    ldr	r0, =0x00001828
+    ldr	r0, =CARD_ROC_FROM_THE_VALLEY_OF_HAZE
     cmp	r1, r0
     bne	.L_skip_84
     b	.L_skip_81
@@ -1060,7 +1060,7 @@
     and	r1, r5
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -1160,7 +1160,7 @@
     and	r1, r5
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -1187,7 +1187,7 @@
     and	r1, r5
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -1236,7 +1236,7 @@
     and	r1, r5
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -1280,7 +1280,7 @@
     and	r1, r5
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -1403,7 +1403,7 @@
     and	r1, r5
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -1426,7 +1426,7 @@
     and	r0, r5
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r2, r1, r3
@@ -1476,7 +1476,7 @@
     and	r1, r5
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -1513,7 +1513,7 @@
     and	r1, r5
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -1545,7 +1545,7 @@
     and	r0, r5
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -1581,7 +1581,7 @@
     and	r0, r5
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r2, =PlayerDuelData

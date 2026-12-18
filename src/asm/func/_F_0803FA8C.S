@@ -84,7 +84,7 @@
     add	r1, r2, r4
     movs	r4, #0
     strb	r0, [r1, #0]
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     ldrb	r1, [r1, #0]
     mul	r1, r0
     add	r1, r1, r3
@@ -111,7 +111,7 @@
     ldr	r3, =PlayerDuelData
     ldr	r2, =0x000007C7
     add	r0, r5, r2
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     ldrb	r0, [r0, #0]
     mul	r0, r1
     add	r0, r0, r3
@@ -223,7 +223,7 @@
     ldr	r2, =0x000007C7
     mov	r4, r9
     add	r0, r4, r2
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     ldrb	r0, [r0, #0]
     mul	r0, r1
     add	r0, r0, r3
@@ -269,7 +269,7 @@
     sub	r0, r0, r1
     strb	r0, [r3, #0]
     ldr	r2, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     ldrb	r4, [r3, #0]
     add	r1, r4, #0
     mul	r1, r0

@@ -31,7 +31,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	ip, r2
     mov	r2, ip
     mul	r2, r0
@@ -76,12 +76,12 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000013EE
+    ldr	r0, =CARD_MASK_OF_WEAKNESS
     cmp	r1, r0
     beq	.L_skip_3
     cmp	r1, r0
     bgt	.L_skip_4
-    ldr	r0, =0x000012C4
+    ldr	r0, =CARD_NEGATE_ATTACK
     cmp	r1, r0
     beq	.L_skip_3
     cmp	r1, r0
@@ -93,7 +93,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x00001317
+    ldr	r0, =CARD_MIRROR_FORCE
     cmp	r1, r0
     beq	.L_skip_6
     add	r0, #105
@@ -101,12 +101,12 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x000016A7
+    ldr	r0, =CARD_SAKURETSU_ARMOR
     cmp	r1, r0
     beq	.L_skip_3
     cmp	r1, r0
     bgt	.L_skip_8
-    ldr	r0, =0x00001404
+    ldr	r0, =CARD_MAGIC_CYLINDER
     cmp	r1, r0
     beq	.L_skip_3
     ldr	r0, =0x00001575
@@ -116,7 +116,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x000016E2
+    ldr	r0, =CARD_DARK_MIRROR_FORCE
     cmp	r1, r0
     beq	.L_skip_9
     add	r0, #136

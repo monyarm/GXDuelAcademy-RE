@@ -20,7 +20,7 @@
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     add	r1, r0, #0
     mul	r1, r5
     add	r1, ip
@@ -104,7 +104,7 @@
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     add	r1, r0, #0
     mul	r1, r5
     add	r1, ip
@@ -138,29 +138,3 @@
     pop	{r1}
     bx	r1
     .hword 0x0000
-    push	{r4, lr}
-    add	r4, r0, #0
-    ldrb	r1, [r4, #0]
-    lsl	r0, r1, #31
-    lsr	r0, r0, #31
-    bl	F_08011A88
-    cmp	r0, #0
-    beq	.L_skip_5
-    ldrb	r4, [r4, #0]
-    lsl	r0, r4, #31
-    lsr	r0, r0, #31
-    ldr	r1, =0x000013F5
-    movs	r2, #0
-    bl	F_0805AEB0
-    cmp	r0, #0
-    bgt	.L_skip_6
-.L_skip_5:
-    movs	r0, #0
-    b	.L_return_2
-    .ltorg
-.L_skip_6:
-    movs	r0, #1
-.L_return_2:
-    pop	{r4}
-    pop	{r1}
-    bx	r1

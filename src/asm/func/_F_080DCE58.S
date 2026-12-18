@@ -5,7 +5,7 @@
     lsr	r0, r0, #15
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000015D7
+    ldr	r0, =CARD_ORD_5591
     cmp	r1, r0
     bgt	.L_skip
     sub	r0, #2
@@ -24,7 +24,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x000015D1
+    ldr	r0, =CARD_ZOMBIE_TIGER
     cmp	r1, r0
     beq	.L_skip_2
     add	r0, #2
@@ -49,7 +49,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x00001917
+    ldr	r0, =CARD_DOITSU
     cmp	r1, r0
     bgt	.L_skip_6
     sub	r0, #1

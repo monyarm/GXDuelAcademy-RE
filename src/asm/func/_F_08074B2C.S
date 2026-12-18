@@ -33,7 +33,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -64,7 +64,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -73,13 +73,13 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000016C9
+    ldr	r0, =CARD_CHAOS_SORCERER
     cmp	r1, r0
     bgt	.L_skip_7
     sub	r0, #4
     cmp	r1, r0
     bge	.L_skip_8
-    ldr	r0, =0x00001466
+    ldr	r0, =CARD_ORD_5222
     cmp	r1, r0
     beq	.L_skip_8
     cmp	r1, r0
@@ -94,7 +94,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x000016CB
+    ldr	r0, =CARD_BLACK_LUSTER_SOLDIER_ENVOY_OF_THE_BEGINNING
     cmp	r1, r0
     beq	.L_skip_8
     add	r0, #25

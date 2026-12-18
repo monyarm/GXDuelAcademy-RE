@@ -54,7 +54,7 @@
     lsr	r2, r2, #24
     and	r5, r2
     lsr	r2, r5, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -63,7 +63,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001339
+    ldr	r0, =CARD_GIANT_GERM
     cmp	r1, r0
     beq	.L_skip_11
     add	r0, #1
@@ -107,7 +107,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r3
     mov	r3, r8
     mul	r3, r1
@@ -172,7 +172,7 @@
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000133A
+    ldr	r0, =CARD_NIMBLE_MOMONGA
     cmp	r1, r0
     beq	.L_skip_18
     cmp	r1, r0
@@ -184,10 +184,10 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
-    ldr	r0, =0x0000136A
+    ldr	r0, =CARD_BUBONIC_VERMIN
     cmp	r1, r0
     beq	.L_skip_18
-    ldr	r0, =0x000014DD
+    ldr	r0, =CARD_TROOP_DRAGON
     cmp	r1, r0
     beq	.L_skip_22
     b	.L_skip_21
@@ -260,7 +260,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -269,7 +269,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000133A
+    ldr	r0, =CARD_NIMBLE_MOMONGA
     cmp	r1, r0
     beq	.L_skip_25
     cmp	r1, r0
@@ -281,10 +281,10 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
-    ldr	r0, =0x0000136A
+    ldr	r0, =CARD_BUBONIC_VERMIN
     cmp	r1, r0
     beq	.L_skip_28
-    ldr	r0, =0x000014DD
+    ldr	r0, =CARD_TROOP_DRAGON
     cmp	r1, r0
     beq	.L_skip_29
     b	.L_skip_13

@@ -20,7 +20,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -33,7 +33,7 @@
     lsl	r0, r0, #5
     cmp	r1, r0
     beq	.L_skip
-    ldr	r0, =0x000017EC
+    ldr	r0, =CARD_HADE_HANE
     cmp	r1, r0
     beq	.L_skip_2
     b	.L_skip_3
@@ -75,7 +75,7 @@
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r8

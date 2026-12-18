@@ -34,7 +34,7 @@
     movs	r0, #127
     b	.L_skip_5
 .L_skip_2:
-    ldr	r0, =0x000016BB
+    ldr	r0, =CARD_SPIRIT_OF_THE_POT_OF_GREED
     movs	r1, #6
     str	r1, [sp, #0]
     movs	r5, #1

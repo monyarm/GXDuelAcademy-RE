@@ -10,7 +10,7 @@
     strh	r0, [r2, #0]
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r4, =0x00000FFF
+    ldr	r4, =CARD_CATAPULT_TURTLE
     cmp	r0, r4
     beq	.L_skip
 .L_loop:

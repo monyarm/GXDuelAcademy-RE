@@ -56,7 +56,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -133,9 +133,3 @@
     bx	r1
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-    movs	r1, #8
-    ldrb	r0, [r0, #2]
-    and	r1, r0
-    movs	r0, #0
-    bx	lr
-    .hword 0x0000   @ pad to 4-byte boundary

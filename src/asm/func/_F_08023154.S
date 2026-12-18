@@ -173,7 +173,7 @@
     and	r0, r3
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, sl
@@ -221,7 +221,7 @@
     movs	r1, #127
     mov	sl, r1
     movs	r5, #128
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     ldr	r3, =0x00000894
     add	r3, ip
 .L_loop_5:

@@ -17,7 +17,7 @@
 .L_loop_2:
     movs	r4, #0
     ldr	r5, =PlayerDuelData
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r6
     add	r1, r2, r5
@@ -44,7 +44,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r1, r3, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5

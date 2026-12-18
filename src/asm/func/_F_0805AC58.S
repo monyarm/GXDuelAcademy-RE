@@ -14,7 +14,7 @@
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r1, r1, r2
@@ -24,7 +24,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001758
+    ldr	r0, =CARD_ARCHLORD_ZERATO
     add	r6, r2, #0
     cmp	r1, r0
     bne	.L_skip
@@ -32,7 +32,7 @@
 .L_skip:
     cmp	r1, r0
     bgt	.L_skip_3
-    ldr	r0, =0x000015B1
+    ldr	r0, =CARD_XY_DRAGON_CANNON
     cmp	r1, r0
     bne	.L_skip_4
     b	.L_skip_5
@@ -47,7 +47,7 @@
     blt	.L_skip_8
     b	.L_skip_2
 .L_skip_8:
-    ldr	r0, =0x000013E9
+    ldr	r0, =CARD_ORD_5097
     cmp	r1, r0
     bne	.L_skip_9
     b	.L_skip_2
@@ -62,7 +62,7 @@
     b	.L_skip_12
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x00001578
+    ldr	r0, =CARD_LAVA_GOLEM
     cmp	r1, r0
     bne	.L_skip_13
     b	.L_skip_14
@@ -82,7 +82,7 @@
     b	.L_skip_17
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x00001645
+    ldr	r0, =CARD_EXODIA_NECROSS
     cmp	r1, r0
     bgt	.L_skip_18
     sub	r0, #2
@@ -186,7 +186,7 @@
     add	r0, #75
     b	.L_skip_11
 .L_skip_28:
-    ldr	r0, =0x000018C9
+    ldr	r0, =CARD_ELEMENTAL_HERO_THUNDER_GIANT
     cmp	r1, r0
     bgt	.L_skip_32
     sub	r0, #1
@@ -211,7 +211,7 @@
     b	.L_skip_11
     .ltorg
 .L_skip_32:
-    ldr	r0, =0x000018E8
+    ldr	r0, =CARD_OCEAN_DRAGON_LORD_NEO_DAEDALUS
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0
@@ -224,7 +224,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
-    ldr	r0, =0x00001906
+    ldr	r0, =CARD_WINGED_KURIBOH_LV10
     cmp	r1, r0
     beq	.L_skip_2
     add	r0, #61
@@ -244,7 +244,7 @@
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6
@@ -278,7 +278,7 @@
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6

@@ -1043,7 +1043,7 @@
     lsl	r5, r0, #5
     add	r3, #1
 .L_skip_87:
-    ldr	r0, =0x00000FFF
+    ldr	r0, =CARD_CATAPULT_TURTLE
     ldr	r2, [sp, #204]
     cmp	r2, r0
     ble	.L_skip_88

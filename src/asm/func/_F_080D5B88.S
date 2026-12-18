@@ -37,7 +37,7 @@
     bl	F_080D5B0C
     cmp	r0, #0
     blt	.L_skip_3
-    ldr	r2, =table_17F3594
+    ldr	r2, =password_costs
     lsl	r1, r0, #3
     add	r0, r1, r2
     ldrb	r0, [r0, #0]

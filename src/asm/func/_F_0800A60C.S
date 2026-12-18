@@ -83,7 +83,7 @@
     .word .L_case_6
 .L_case:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r6
     add	r0, r0, r1
     ldr	r1, =0x00002AEA

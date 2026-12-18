@@ -46,7 +46,7 @@
     add	r0, r0, r5
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3
@@ -55,7 +55,7 @@
     lsr	r0, r0, #16
     add	r0, sl
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x0000129B
+    ldr	r0, =CARD_BETA_THE_MAGNET_WARRIOR
     cmp	r2, r0
     beq	.L_skip_2
     cmp	r2, r0
@@ -66,7 +66,7 @@
     b	.L_skip
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x000012B8
+    ldr	r0, =CARD_GAMMA_THE_MAGNET_WARRIOR
     cmp	r2, r0
     beq	.L_skip_5
     b	.L_skip
@@ -92,7 +92,7 @@
     beq	.L_skip_7
     movs	r7, #0
     ldr	r4, =PlayerDuelData
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mov	r0, r8
     mul	r0, r5
     add	r2, r0, r4
@@ -136,7 +136,7 @@
     lsr	r0, r0, #16
     add	r0, sl
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000129B
+    ldr	r0, =CARD_BETA_THE_MAGNET_WARRIOR
     cmp	r1, r0
     beq	.L_skip_9
     cmp	r1, r0
@@ -147,7 +147,7 @@
     b	.L_skip_12
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x000012B8
+    ldr	r0, =CARD_GAMMA_THE_MAGNET_WARRIOR
     cmp	r1, r0
     beq	.L_skip_13
     b	.L_skip_12

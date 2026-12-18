@@ -18,7 +18,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -27,7 +27,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000013A7
+    ldr	r0, =CARD_INJECTION_FAIRY_LILY
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -37,7 +37,7 @@
     beq	.L_skip_3
     cmp	r1, r0
     bgt	.L_skip_4
-    ldr	r0, =0x0000114A
+    ldr	r0, =CARD_CYBER_STEIN
     cmp	r1, r0
     beq	.L_skip_5
     cmp	r1, r0
@@ -55,7 +55,7 @@
     beq	.L_skip_9
     b	.L_skip_10
 .L_skip_4:
-    ldr	r0, =0x00001325
+    ldr	r0, =CARD_DELINQUENT_DUO
     cmp	r1, r0
     bgt	.L_skip_11
     sub	r0, #1
@@ -65,7 +65,7 @@
     b	.L_skip_7
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x00001366
+    ldr	r0, =CARD_PREMATURE_BURIAL
     cmp	r1, r0
     beq	.L_skip_9
     add	r0, #45
@@ -73,7 +73,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x000016E4
+    ldr	r0, =CARD_CHAOS_EMPEROR_DRAGON_ENVOY_OF_THE_END
     cmp	r1, r0
     beq	.L_skip_3
     cmp	r1, r0
@@ -91,7 +91,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x00001619
+    ldr	r0, =CARD_MAGICAL_SCIENTIST
     cmp	r1, r0
     beq	.L_skip_3
     add	r0, #131
@@ -101,19 +101,19 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x00001881
+    ldr	r0, =CARD_RE_FUSION
     cmp	r1, r0
     bgt	.L_skip_15
     sub	r0, #1
     cmp	r1, r0
     bge	.L_skip_9
-    ldr	r0, =0x00001775
+    ldr	r0, =CARD_RETURN_ZOMBIE
     cmp	r1, r0
     beq	.L_skip_16
     b	.L_skip_10
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x000018CC
+    ldr	r0, =CARD_BATTERY_CHARGER
     cmp	r1, r0
     beq	.L_skip_16
     add	r0, #86

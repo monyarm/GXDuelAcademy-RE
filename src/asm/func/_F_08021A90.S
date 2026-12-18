@@ -22,7 +22,7 @@
     add	r0, r6, #0
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r4, r1, r4
@@ -112,10 +112,10 @@
     lsl	r1, r4, #1
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
-    ldr	r0, =0x0000138F
+    ldr	r0, =CARD_SEBEK_S_BLESSING
     cmp	r1, r0
     beq	.L_skip_11
-    ldr	r0, =0x000017CA
+    ldr	r0, =CARD_INFERNO_TEMPEST
     cmp	r1, r0
     beq	.L_skip_11
     movs	r1, #128
@@ -274,10 +274,10 @@
     lsl	r1, r4, #1
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
-    ldr	r0, =0x0000138F
+    ldr	r0, =CARD_SEBEK_S_BLESSING
     cmp	r1, r0
     beq	.L_skip_6
-    ldr	r0, =0x000017CA
+    ldr	r0, =CARD_INFERNO_TEMPEST
     cmp	r1, r0
     beq	.L_skip_6
     movs	r1, #128

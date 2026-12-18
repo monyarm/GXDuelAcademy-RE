@@ -5,7 +5,7 @@
     lsr	r0, r0, #15
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000138E
+    ldr	r0, =CARD_AQUA_CHORUS
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -21,14 +21,14 @@
     beq	.L_skip
     cmp	r1, r0
     bgt	.L_skip_4
-    ldr	r0, =0x0000112F
+    ldr	r0, =CARD_ZONE_EATER
     cmp	r1, r0
     beq	.L_skip
     add	r0, #6
     b	.L_skip_5
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x00001238
+    ldr	r0, =CARD_METALMORPH
     cmp	r1, r0
     beq	.L_skip
     add	r0, #31
@@ -36,7 +36,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x0000132A
+    ldr	r0, =CARD_THE_RELIABLE_GUARDIAN
     cmp	r1, r0
     bgt	.L_skip_6
     sub	r0, #1
@@ -56,12 +56,12 @@
     b	.L_skip_5
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x00001752
+    ldr	r0, =CARD_DISC_FIGHTER
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
     bgt	.L_skip_8
-    ldr	r0, =0x00001492
+    ldr	r0, =CARD_DEAL_OF_PHANTOM
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -74,7 +74,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x000015A6
+    ldr	r0, =CARD_CURSE_OF_AGING
     cmp	r1, r0
     beq	.L_skip
     add	r0, #58
@@ -82,7 +82,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x00001882
+    ldr	r0, =CARD_THE_BIG_MARCH_OF_ANIMALS
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -94,7 +94,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x00001906
+    ldr	r0, =CARD_WINGED_KURIBOH_LV10
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -107,7 +107,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x0000192D
+    ldr	r0, =CARD_RISING_ENERGY
     cmp	r1, r0
     bne	.L_skip_7
 .L_skip:

@@ -18,7 +18,7 @@
     orr	r0, r4
     strh	r0, [r5, #0]
     ldr	r4, =CardListData
-    ldr	r0, =0x0000E188
+    ldr	r0, =2 * CARD_LIST_HALF_SIZE
     add	r5, r4, r0
     movs	r0, #1
     ldrb	r1, [r5, #0]

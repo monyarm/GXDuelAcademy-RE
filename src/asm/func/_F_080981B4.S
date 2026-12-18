@@ -43,7 +43,7 @@
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -52,7 +52,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x00001615
+    ldr	r0, =CARD_MAGICAL_MARIONETTE
     add	r4, r3, #0
     cmp	r2, r0
     bne	.L_skip_5
@@ -68,12 +68,12 @@
 .L_skip_8:
     cmp	r2, r0
     bgt	.L_skip_10
-    ldr	r0, =0x0000128E
+    ldr	r0, =CARD_HANNIBAL_NECROMANCER
     cmp	r2, r0
     beq	.L_skip_6
     cmp	r2, r0
     bgt	.L_skip_11
-    ldr	r0, =0x00001102
+    ldr	r0, =CARD_SWORDS_OF_REVEALING_LIGHT
     cmp	r2, r0
     bne	.L_skip_12
     b	.L_skip_13
@@ -82,7 +82,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x0000130D
+    ldr	r0, =CARD_ORD_4877
     cmp	r2, r0
     bne	.L_skip_15
     b	.L_skip_16
@@ -91,7 +91,7 @@
     b	.L_skip_17
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x000015EE
+    ldr	r0, =CARD_WAVE_MOTION_CANNON
     cmp	r2, r0
     bne	.L_skip_18
     b	.L_skip_16
@@ -107,7 +107,7 @@
     b	.L_skip_17
     .ltorg
 .L_skip_19:
-    ldr	r0, =0x00001611
+    ldr	r0, =CARD_SKILLED_DARK_MAGICIAN
     cmp	r2, r0
     ble	.L_skip_21
     b	.L_skip_14
@@ -121,7 +121,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x000016DE
+    ldr	r0, =CARD_TOWER_OF_BABEL
     cmp	r2, r0
     beq	.L_skip_6
     cmp	r2, r0
@@ -135,7 +135,7 @@
     b	.L_skip_25
     .ltorg
 .L_skip_24:
-    ldr	r0, =0x00001624
+    ldr	r0, =CARD_PITCH_BLACK_POWER_STONE
     cmp	r2, r0
     beq	.L_skip_6
     add	r0, #113
@@ -146,19 +146,19 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
-    ldr	r0, =0x0000186A
+    ldr	r0, =CARD_BLAST_MAGICIAN
     cmp	r2, r0
     beq	.L_skip_6
     cmp	r2, r0
     bgt	.L_skip_26
-    ldr	r0, =0x000016FE
+    ldr	r0, =CARD_BALLOON_LIZARD
     cmp	r2, r0
     beq	.L_skip_16
     ldr	r0, =0x00001837
     b	.L_skip_17
     .ltorg
 .L_skip_26:
-    ldr	r0, =0x00001909
+    ldr	r0, =CARD_SPARK_GUN
     cmp	r2, r0
     beq	.L_skip_13
     add	r0, #10
@@ -177,7 +177,7 @@
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -203,7 +203,7 @@
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -248,7 +248,7 @@
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -275,7 +275,7 @@
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

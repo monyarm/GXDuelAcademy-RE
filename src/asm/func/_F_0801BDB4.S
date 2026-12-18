@@ -22,7 +22,7 @@
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #4
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     mov	r1, ip
@@ -105,19 +105,19 @@
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001636
+    ldr	r0, =CARD_METAL_REFLECT_SLIME
     cmp	r1, r0
     beq	.L_skip_5
     cmp	r1, r0
     bgt	.L_skip_6
-    ldr	r0, =0x00001472
+    ldr	r0, =CARD_EMBODIMENT_OF_APOPHIS
     cmp	r1, r0
     beq	.L_skip_5
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x0000172F
+    ldr	r0, =CARD_ORD_5935
     cmp	r1, r0
     beq	.L_skip_5
     add	r0, #218
@@ -146,7 +146,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r3
@@ -186,7 +186,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r4, =PlayerDuelData
@@ -262,7 +262,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -396,7 +396,7 @@
     and	r5, r1
     lsl	r1, r5, #16
     lsr	r1, r1, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3

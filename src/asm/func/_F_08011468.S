@@ -14,7 +14,7 @@
     movs	r7, #127
     and	r7, r6
     ldr	r5, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r4, r8
     mul	r4, r0
     add	r0, r6, #0
@@ -33,7 +33,7 @@
     ldr	r0, =0x00001571
     cmp	r1, r0
     beq	.L_skip
-    ldr	r0, =0x000017D5
+    ldr	r0, =CARD_ORD_6101
     cmp	r1, r0
     beq	.L_skip
     mov	r0, r8
@@ -55,7 +55,7 @@
     and	r0, r6
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mov	ip, r3
     mov	r3, ip
     mul	r3, r0
@@ -66,7 +66,7 @@
     lsl	r3, r0, #17
     lsr	r0, r3, #16
     add	r0, r0, r2
-    ldr	r1, =0x0000183B
+    ldr	r1, =CARD_HOMUNCULUS_THE_ALCHEMIC_BEING
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_2

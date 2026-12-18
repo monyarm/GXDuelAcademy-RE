@@ -19,12 +19,12 @@
     lsl	r0, r0, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001345
+    ldr	r0, =CARD_UMIIRUKA
     cmp	r1, r0
     beq	.L_skip_4
     cmp	r1, r0
     bgt	.L_skip_5
-    ldr	r0, =0x000010F3
+    ldr	r0, =CARD_SOGEN
     cmp	r1, r0
     beq	.L_skip_6
     cmp	r1, r0
@@ -41,12 +41,12 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x000010F5
+    ldr	r0, =CARD_YAMI
     cmp	r1, r0
     beq	.L_skip_12
     cmp	r1, r0
     blt	.L_skip_13
-    ldr	r0, =0x00001323
+    ldr	r0, =CARD_CHORUS_OF_SANCTUARY
     cmp	r1, r0
     beq	.L_skip_14
     add	r0, #33
@@ -55,12 +55,12 @@
     b	.L_skip_11
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x0000149C
+    ldr	r0, =CARD_FUSION_GATE
     cmp	r1, r0
     beq	.L_skip_16
     cmp	r1, r0
     bgt	.L_skip_17
-    ldr	r0, =0x00001347
+    ldr	r0, =CARD_RISING_AIR_CURRENT
     cmp	r1, r0
     beq	.L_skip_18
     cmp	r1, r0
@@ -75,19 +75,19 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x0000175E
+    ldr	r0, =CARD_THE_SANCTUARY_IN_THE_SKY
     cmp	r1, r0
     beq	.L_skip_22
     cmp	r1, r0
     bgt	.L_skip_23
-    ldr	r0, =0x0000150B
+    ldr	r0, =CARD_A_LEGENDARY_OCEAN
     cmp	r1, r0
     beq	.L_skip_24
     b	.L_skip_11
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
-    ldr	r0, =0x0000183F
+    ldr	r0, =CARD_HARPIES_HUNTING_GROUND
     cmp	r1, r0
     beq	.L_skip_25
     add	r0, #192

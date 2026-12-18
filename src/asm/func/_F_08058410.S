@@ -56,7 +56,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -65,7 +65,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000018F7
+    ldr	r0, =CARD_WROUGHTWEILER
     cmp	r1, r0
     beq	.L_skip_5
     add	r0, #40
@@ -117,7 +117,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -151,7 +151,7 @@
 .L_case_4:
     add	r4, sp, #256
     ldr	r5, =str_select_1_5_s_7_in_the_list_to_add_to_you
-    ldr	r0, =0x000012E5
+    ldr	r0, =CARD_POLYMERIZATION
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -183,7 +183,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4

@@ -49,27 +49,3 @@ ShowDormChangeNotification:
     bx	r1
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-    push	{r4, lr}
-    ldrh	r4, [r0, #0]
-    cmp	r4, #0
-    beq	.L_skip_3
-    bl	F_080E5740
-    add	r1, r0, #0
-    ldr	r0, =0x0000FFFF
-    and	r0, r1
-    add	r1, r4, #0
-    bl	BiosMod
-    ldr	r1, =UnkRam_03002EC0
-    strh	r0, [r1, #36]
-    b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
-    .ltorg
-.L_skip_3:
-    ldr	r0, =UnkRam_03002EC0
-    strh	r4, [r0, #36]
-.L_skip_4:
-    movs	r0, #1
-    pop	{r4}
-    pop	{r1}
-    bx	r1
-    .ltorg

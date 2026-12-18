@@ -184,7 +184,7 @@
     str	r0, [sp, #0]
     lsr	r2, r2, #20
     str	r2, [sp, #4]
-    ldr	r0, =0x0000E188
+    ldr	r0, =2 * CARD_LIST_HALF_SIZE
     add	r1, r1, r0
     ldr	r0, [r1, #0]
     lsl	r0, r0, #13

@@ -10,7 +10,7 @@
     movs	r0, #0
     b	.L_return
 .L_skip:
-    ldr	r0, =D_097D9BEC
+    ldr	r0, =card_effect_table
     lsl	r1, r2, #3
     sub	r1, r1, r2
     lsl	r1, r1, #2

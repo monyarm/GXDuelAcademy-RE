@@ -5,7 +5,7 @@
     push	{r7}
     add	r4, r0, #0
     bl	F_08011228
-    ldr	r1, =0x0000175E
+    ldr	r1, =CARD_THE_SANCTUARY_IN_THE_SKY
     cmp	r0, r1
     bne	.L_return
     movs	r5, #0
@@ -25,7 +25,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, r1, r3
@@ -97,7 +97,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r2, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, ip

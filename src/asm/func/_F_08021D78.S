@@ -124,7 +124,7 @@
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r5
@@ -133,7 +133,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r7
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000015B4
+    ldr	r0, =CARD_XYZ_DRAGON_CANNON
     cmp	r1, r0
     beq	.L_skip_14
     cmp	r1, r0
@@ -144,7 +144,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x000015FA
+    ldr	r0, =CARD_YZ_TANK_DRAGON
     cmp	r1, r0
     bgt	.L_skip_16
     sub	r0, #1
@@ -160,7 +160,7 @@
     and	r3, r0
     lsl	r0, r3, #16
     lsr	r0, r0, #23
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r5
@@ -190,7 +190,7 @@
     blt	.L_loop
 .L_skip_13:
     bl	F_08011228
-    ldr	r1, =0x0000149C
+    ldr	r1, =CARD_FUSION_GATE
     cmp	r0, r1
     bne	.L_skip_10
     mov	r1, sp

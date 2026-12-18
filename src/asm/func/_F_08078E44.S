@@ -15,7 +15,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -98,7 +98,7 @@
     lsl	r0, r7, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001497
+    ldr	r0, =CARD_SPIRIT_MESSAGE_I
     cmp	r1, r0
     bge	.L_skip_12
     b	.L_skip_7
@@ -106,7 +106,7 @@
     add	r0, #3
     cmp	r1, r0
     ble	.L_skip_13
-    ldr	r0, =0x000017AE
+    ldr	r0, =CARD_THE_SECOND_SARCOPHAGUS
     cmp	r1, r0
     ble	.L_skip_14
     b	.L_skip_7
@@ -170,7 +170,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -184,7 +184,7 @@
     beq	.L_skip_18
     cmp	r2, r0
     bgt	.L_skip_19
-    ldr	r0, =0x0000147B
+    ldr	r0, =CARD_SWIFT_GAIA_THE_FIERCE_KNIGHT
     cmp	r2, r0
     beq	.L_skip_20
     b	.L_skip_21
@@ -264,19 +264,19 @@
     lsl	r0, r7, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000114F
+    ldr	r0, =CARD_THUNDER_DRAGON
     cmp	r1, r0
     beq	.L_skip_25
     cmp	r1, r0
     bgt	.L_skip_26
-    ldr	r0, =0x00000FEE
+    ldr	r0, =CARD_ORD_4078
     cmp	r1, r0
     beq	.L_skip_27
     b	.L_skip_28
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
-    ldr	r0, =0x00001299
+    ldr	r0, =CARD_THE_FIEND_MEGACYBER
     cmp	r1, r0
     beq	.L_skip_29
     b	.L_skip_28

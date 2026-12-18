@@ -57,7 +57,7 @@
     add	r1, r6, #0
     and	r1, r3
     lsr	r1, r1, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r5
     add	r2, r2, r1
     add	r2, r8
@@ -124,7 +124,7 @@
     lsr	r0, r0, #16
     add	r0, r9
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000132B
+    ldr	r0, =CARD_THE_FORCEFUL_SENTRY
     cmp	r1, r0
     beq	.L_skip_14
     cmp	r1, r0
@@ -135,7 +135,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x00001928
+    ldr	r0, =CARD_SPIRITUAL_WATER_ART_AOI
     cmp	r1, r0
     beq	.L_skip_16
     b	.L_skip_2
@@ -169,7 +169,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -211,7 +211,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -220,7 +220,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r5
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000132B
+    ldr	r0, =CARD_THE_FORCEFUL_SENTRY
     cmp	r1, r0
     beq	.L_skip_18
     cmp	r1, r0
@@ -232,7 +232,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
-    ldr	r0, =0x00001928
+    ldr	r0, =CARD_SPIRITUAL_WATER_ART_AOI
     cmp	r1, r0
     bne	.L_skip_2
 .L_skip_20:

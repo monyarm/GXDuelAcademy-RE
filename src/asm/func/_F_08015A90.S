@@ -15,7 +15,7 @@
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #4
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     add	r1, r3, #0
     mul	r1, r6
     add	r0, r0, r1
@@ -69,7 +69,7 @@
     bl	F_0801231C
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =0x00001284
+    ldr	r0, =CARD_THOUSAND_EYES_RESTRICT
     movs	r1, #14
     str	r1, [sp, #0]
     movs	r5, #1

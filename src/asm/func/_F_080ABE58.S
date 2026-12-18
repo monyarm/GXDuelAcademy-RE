@@ -21,7 +21,7 @@
     beq	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r0, =0x000070C4
+    ldr	r0, =CARD_LIST_HALF_SIZE
     add	r0, r0, r2
     mov	r8, r0
     movs	r0, #120
@@ -148,7 +148,7 @@
     ldr	r7, =0x0000E196
     add	r0, r1, r7
     strb	r3, [r0, #0]
-    ldr	r0, =0x000070C4
+    ldr	r0, =CARD_LIST_HALF_SIZE
     add	r0, r0, r1
     mov	r8, r0
     movs	r4, #0

@@ -92,25 +92,25 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r1, r0, #17
-    ldr	r0, =0x000015D9
+    ldr	r0, =CARD_D_D_CRAZY_BEAST
     cmp	r1, r0
     beq	.L_skip_3
     cmp	r1, r0
     bgt	.L_skip_4
-    ldr	r0, =0x000010A6
+    ldr	r0, =CARD_DIMENSIONAL_WARRIOR
     cmp	r1, r0
     beq	.L_skip_3
     b	.L_return
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x00001657
+    ldr	r0, =CARD_D_D_WARRIOR_LADY
     cmp	r1, r0
     bne	.L_return
 .L_skip_3:

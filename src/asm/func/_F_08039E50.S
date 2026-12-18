@@ -45,7 +45,7 @@
     add	r0, r7, #0
     and	r0, r4
     lsr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -79,7 +79,7 @@
     and	r0, r7
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5
@@ -87,7 +87,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r3
-    ldr	r1, =0x00000FE5
+    ldr	r1, =CARD_HARPIE_LADY_SISTERS
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_4

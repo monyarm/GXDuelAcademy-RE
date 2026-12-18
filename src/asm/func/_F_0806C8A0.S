@@ -25,7 +25,7 @@
     b	.L_skip_4
 .L_skip_3:
     movs	r5, #0
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     add	r0, r6, #0
     mul	r0, r3
     add	r2, r0, r4
@@ -139,7 +139,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r4

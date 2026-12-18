@@ -38,7 +38,7 @@
 .L_skip_7:
     b	.L_skip_4
 .L_skip_3:
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r1, r8
     mul	r1, r0
     add	r0, r1, #0
@@ -121,7 +121,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r5, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -143,7 +143,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001506
+    ldr	r0, =CARD_FUSHI_NO_TORI
     cmp	r1, r0
     bgt	.L_skip_15
     sub	r0, #9
@@ -151,14 +151,14 @@
     blt	.L_skip_16
     b	.L_skip_17
 .L_skip_16:
-    ldr	r0, =0x00001337
+    ldr	r0, =CARD_KARATE_MAN
     cmp	r1, r0
     bne	.L_skip_18
     b	.L_skip_19
 .L_skip_18:
     cmp	r1, r0
     bgt	.L_skip_20
-    ldr	r0, =0x00001102
+    ldr	r0, =CARD_SWORDS_OF_REVEALING_LIGHT
     cmp	r1, r0
     bne	.L_skip_21
     b	.L_skip_22
@@ -187,7 +187,7 @@
 .L_skip_28:
     b	.L_skip_14
 .L_skip_20:
-    ldr	r0, =0x00001419
+    ldr	r0, =CARD_GOBLIN_ATTACK_FORCE
     cmp	r1, r0
     bne	.L_skip_30
     b	.L_skip_31
@@ -203,7 +203,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_32:
-    ldr	r0, =0x00001468
+    ldr	r0, =CARD_DESTINY_BOARD
     cmp	r1, r0
     bne	.L_skip_35
     b	.L_skip_36
@@ -217,7 +217,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x00001643
+    ldr	r0, =CARD_MIRAGE_KNIGHT
     cmp	r1, r0
     bne	.L_skip_39
     b	.L_skip_40
@@ -248,14 +248,14 @@
     add	r0, #50
     b	.L_skip_47
 .L_skip_41:
-    ldr	r0, =0x000017B6
+    ldr	r0, =CARD_LABYRINTH_OF_NIGHTMARE
     cmp	r1, r0
     bne	.L_skip_48
     b	.L_skip_49
 .L_skip_48:
     cmp	r1, r0
     bgt	.L_skip_50
-    ldr	r0, =0x00001694
+    ldr	r0, =CARD_TSUKUYOMI
     cmp	r1, r0
     beq	.L_skip_17
     ldr	r0, =0x000017AF
@@ -268,7 +268,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_50:
-    ldr	r0, =0x00001912
+    ldr	r0, =CARD_GOBLIN_ELITE_ATTACK_FORCE
     cmp	r1, r0
     bne	.L_skip_52
     b	.L_skip_31
@@ -294,7 +294,7 @@
     lsl	r1, r1, #4
     movs	r3, #128
     lsr	r2, r5, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r2, =PlayerDuelData
@@ -665,7 +665,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     ldr	r1, =PlayerDuelData
@@ -759,7 +759,7 @@
     b	.L_skip_100
 .L_skip_6:
     lsr	r0, r2, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r0, r0, r5
     ldr	r3, =0x00002AF0
@@ -836,7 +836,7 @@
     movs	r0, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -865,7 +865,7 @@
     ldrb	r4, [r4, #0]
     lsl	r0, r4, #30
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r0
     add	r1, r1, r5
     ldr	r2, =0x00002AF0
@@ -910,7 +910,7 @@
     .ltorg
 .L_skip_4:
     movs	r6, #6
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r1, r8
     mul	r1, r0
     add	r0, r1, #0

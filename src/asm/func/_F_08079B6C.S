@@ -17,7 +17,7 @@
     lsl	r1, r6, #2
     add	r1, r1, r6
     lsl	r1, r1, #4
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r4, ip
     mul	r4, r2
     add	r2, r4, #0
@@ -107,7 +107,7 @@
     lsl	r0, r6, #2
     add	r0, r0, r6
     lsl	r0, r0, #4
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	r4, ip
     mul	r4, r1
     add	r1, r4, #0
@@ -128,7 +128,7 @@
     lsl	r0, r6, #2
     add	r0, r0, r6
     lsl	r0, r0, #4
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	r3, ip
     mul	r3, r1
     add	r1, r3, #0
@@ -157,7 +157,7 @@
     lsl	r0, r6, #2
     add	r0, r0, r6
     lsl	r0, r0, #4
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	r4, ip
     mul	r4, r1
     add	r1, r4, #0

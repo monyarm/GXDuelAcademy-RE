@@ -47,7 +47,7 @@
     lsr	r2, r2, #24
     and	r5, r2
     lsr	r2, r5, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -56,10 +56,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x000012E3
+    ldr	r0, =CARD_FISSURE
     cmp	r2, r0
     beq	.L_skip_6
-    ldr	r0, =0x00001711
+    ldr	r0, =CARD_SMASHING_GROUND
     cmp	r2, r0
     beq	.L_skip_7
     b	.L_skip_8
@@ -119,7 +119,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r9
@@ -131,10 +131,10 @@
     ldrh	r1, [r0, #0]
     ldr	r0, =card_number_to_id
     mov	ip, r0
-    ldr	r0, =0x000012E3
+    ldr	r0, =CARD_FISSURE
     cmp	r1, r0
     beq	.L_skip_12
-    ldr	r0, =0x00001711
+    ldr	r0, =CARD_SMASHING_GROUND
     cmp	r1, r0
     beq	.L_skip_13
     b	.L_skip_14
@@ -189,7 +189,7 @@
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r9
@@ -198,10 +198,10 @@
     lsr	r0, r0, #16
     add	r0, ip
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000012E3
+    ldr	r0, =CARD_FISSURE
     cmp	r1, r0
     beq	.L_skip_17
-    ldr	r0, =0x00001711
+    ldr	r0, =CARD_SMASHING_GROUND
     cmp	r1, r0
     beq	.L_skip_18
     b	.L_skip_10
@@ -255,7 +255,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -264,10 +264,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000012E3
+    ldr	r0, =CARD_FISSURE
     cmp	r1, r0
     beq	.L_skip_22
-    ldr	r0, =0x00001711
+    ldr	r0, =CARD_SMASHING_GROUND
     cmp	r1, r0
     beq	.L_skip_23
     b	.L_skip_24
@@ -354,7 +354,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r9
@@ -363,10 +363,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000012E3
+    ldr	r0, =CARD_FISSURE
     cmp	r1, r0
     beq	.L_skip_27
-    ldr	r0, =0x00001711
+    ldr	r0, =CARD_SMASHING_GROUND
     cmp	r1, r0
     beq	.L_skip_28
     b	.L_skip_29

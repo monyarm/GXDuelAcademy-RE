@@ -23,7 +23,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r7
     add	r4, r0, r4
     ldrb	r2, [r4, #27]
@@ -77,7 +77,7 @@
 .L_skip_9:
     bl	F_080E5740
     ldr	r5, =PlayerDuelData
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     add	r4, r7, #0
     mul	r4, r1
     add	r2, r4, r5

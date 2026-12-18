@@ -23,7 +23,7 @@
     movs	r0, #128
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r5, r1, r3
@@ -67,7 +67,7 @@
     movs	r0, #128
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r4, r1, r5
@@ -76,7 +76,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r2
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000131B
+    ldr	r0, =CARD_HEAVY_STORM
     cmp	r1, r0
     beq	.L_skip_5
     cmp	r1, r0
@@ -86,7 +86,7 @@
     beq	.L_skip_7
     cmp	r1, r0
     bgt	.L_skip_8
-    ldr	r0, =0x000010F6
+    ldr	r0, =CARD_DARK_HOLE
     cmp	r1, r0
     beq	.L_skip_9
     b	.L_skip_10
@@ -96,7 +96,7 @@
     b	.L_skip_11
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x0000132D
+    ldr	r0, =CARD_MYSTICAL_SPACE_TYPHOON
     cmp	r1, r0
     beq	.L_skip_5
     cmp	r1, r0
@@ -109,7 +109,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x00001366
+    ldr	r0, =CARD_PREMATURE_BURIAL
     cmp	r1, r0
     beq	.L_skip_14
     b	.L_skip_10
@@ -166,7 +166,7 @@
     cmp	r0, #0
     bne	.L_skip_2
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r6
     add	r0, r0, r1
     ldr	r1, =0x00002AA6

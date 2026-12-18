@@ -5,7 +5,7 @@
     lsr	r0, r0, #15
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001526
+    ldr	r0, =CARD_DARK_DUST_SPIRIT
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -20,7 +20,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x00001694
+    ldr	r0, =CARD_TSUKUYOMI
     cmp	r1, r0
     bne	.L_skip_3
 .L_skip:

@@ -9,7 +9,7 @@
     movs	r1, #128
     and	r1, r0
     asr	r1, r1, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r3
@@ -22,7 +22,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001617
+    ldr	r0, =CARD_BREAKER_THE_MAGICAL_WARRIOR
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -33,7 +33,7 @@
     sub	r0, #1
     cmp	r1, r0
     bge	.L_skip_4
-    ldr	r0, =0x0000128E
+    ldr	r0, =CARD_HANNIBAL_NECROMANCER
     cmp	r1, r0
     beq	.L_skip
     b	.L_skip_5
@@ -44,7 +44,7 @@
     b	.L_skip_6
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x00001695
+    ldr	r0, =CARD_LEGENDARY_FLAME_LORD
     cmp	r1, r0
     beq	.L_skip_7
     cmp	r1, r0
@@ -56,7 +56,7 @@
     b	.L_skip_6
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x000016DE
+    ldr	r0, =CARD_TOWER_OF_BABEL
     cmp	r1, r0
     beq	.L_skip_7
     ldr	r0, =0x0000186A

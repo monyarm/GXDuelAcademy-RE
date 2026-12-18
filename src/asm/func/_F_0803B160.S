@@ -14,7 +14,7 @@
     ldr	r0, =0x000003E7
     cmp	r1, r0
     bhi	.L_skip_2
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     add	r0, r3, r1
     ldr	r0, [r0, #0]
     movs	r1, #250

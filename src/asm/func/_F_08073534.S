@@ -30,7 +30,7 @@
     movs	r0, #128
     and	r0, r7
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r6, r1, r4
@@ -79,7 +79,7 @@
     movs	r0, #128
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -88,12 +88,12 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000015D9
+    ldr	r0, =CARD_D_D_CRAZY_BEAST
     cmp	r1, r0
     beq	.L_skip_6
     cmp	r1, r0
     bgt	.L_skip_7
-    ldr	r0, =0x000010A6
+    ldr	r0, =CARD_DIMENSIONAL_WARRIOR
     cmp	r1, r0
     beq	.L_skip_6
     add	r0, #237
@@ -102,7 +102,7 @@
     b	.L_skip_9
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x00001657
+    ldr	r0, =CARD_D_D_WARRIOR_LADY
     cmp	r1, r0
     beq	.L_skip_6
     add	r0, #228
@@ -141,7 +141,7 @@
     .ltorg
 .L_skip_10:
     bl	F_08011228
-    ldr	r1, =0x0000175E
+    ldr	r1, =CARD_THE_SANCTUARY_IN_THE_SKY
     cmp	r0, r1
     bne	.L_skip_9
     sub	r1, #6
@@ -171,7 +171,7 @@
     mov	r3, r9
     and	r1, r3
     asr	r1, r1, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4

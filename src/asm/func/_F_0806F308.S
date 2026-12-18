@@ -81,7 +81,7 @@
     bl	F_08031070
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =0x0000148E
+    ldr	r0, =CARD_ROYAL_COMMAND
     movs	r1, #135
     lsl	r1, r1, #1
     str	r1, [sp, #0]

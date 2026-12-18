@@ -63,7 +63,7 @@
     and	r3, r0
     mov	sl, r3
     ldr	r2, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     ldr	r7, [sp, #16]
     mul	r0, r7
     add	r0, r0, r2
@@ -113,7 +113,7 @@
     movs	r1, #128
     and	r1, r0
     asr	r1, r1, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r0
     add	r0, r4, r1
     ldr	r7, =PlayerDuelData
@@ -124,10 +124,10 @@
     ldr	r7, =card_number_to_id
     add	r0, r0, r7
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x00001432
+    ldr	r0, =CARD_GROUND_COLLAPSE
     cmp	r2, r0
     beq	.L_skip_10
-    ldr	r0, =0x000017EE
+    ldr	r0, =CARD_OJAMA_KING
     cmp	r2, r0
     bne	.L_skip_11
 .L_skip_10:
@@ -223,7 +223,7 @@
     movs	r0, #128
     and	r0, r7
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -258,7 +258,7 @@
     ldr	r0, [sp, #0]
     and	r0, r7
     asr	r0, r0, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	ip, r1
     mov	r4, ip
     mul	r4, r0
@@ -302,10 +302,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001432
+    ldr	r0, =CARD_GROUND_COLLAPSE
     cmp	r1, r0
     beq	.L_skip_17
-    ldr	r0, =0x000017EE
+    ldr	r0, =CARD_OJAMA_KING
     cmp	r1, r0
     bne	.L_skip_18
 .L_skip_17:
@@ -447,7 +447,7 @@
     ldr	r0, [sp, #0]
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r3, r1, r6
@@ -488,7 +488,7 @@
     lsl	r0, r2, #17
     lsr	r0, r0, #16
     add	r0, r0, r1
-    ldr	r1, =0x00001432
+    ldr	r1, =CARD_GROUND_COLLAPSE
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_24
@@ -562,7 +562,7 @@
     mov	r1, sl
     and	r0, r1
     asr	r0, r0, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     add	r2, r0, #0
     mul	r2, r1
     add	r0, r3, r2
@@ -573,7 +573,7 @@
     lsr	r0, r0, #16
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
-    ldr	r1, =0x00001432
+    ldr	r1, =CARD_GROUND_COLLAPSE
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_27

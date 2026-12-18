@@ -57,7 +57,7 @@
     cmp	r4, r5
     bcc	.L_skip_7
     ldr	r3, =CardListData
-    ldr	r7, =0x0000E188
+    ldr	r7, =2 * CARD_LIST_HALF_SIZE
     add	r3, r3, r7
     ldr	r0, [r3, #0]
     lsl	r0, r0, #13
@@ -90,7 +90,7 @@
     .ltorg
 .L_skip_7:
     ldr	r3, =CardListData
-    ldr	r7, =0x0000E188
+    ldr	r7, =2 * CARD_LIST_HALF_SIZE
     add	r3, r3, r7
     ldr	r1, [r3, #0]
     lsl	r1, r1, #13

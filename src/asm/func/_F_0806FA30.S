@@ -109,7 +109,7 @@
     movs	r3, #128
     mov	sl, r3
     lsr	r0, r6, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mov	r9, r3
     mov	r3, r9
     mul	r3, r0
@@ -270,7 +270,7 @@
     cmp	r7, #0
     bne	.L_skip_14
     ldr	r4, =str_you_cannot_special_summon_5_s_7_because
-    ldr	r0, =0x0000138A
+    ldr	r0, =CARD_VALKYRION_THE_MAGNA_WARRIOR
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16

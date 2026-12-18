@@ -20,7 +20,7 @@
     lsl	r2, r0, #2
     add	r2, r8
     lsl	r2, r2, #4
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     ldr	r3, [sp, #0]
     add	r0, r3, #0
     mul	r0, r6
@@ -110,7 +110,7 @@
     lsl	r1, r5, #1
     add	r0, r1, r0
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x00000FF8
+    ldr	r0, =CARD_RED_EYES_B_DRAGON
     str	r1, [sp, #32]
     cmp	r2, r0
     beq	.L_skip_3
@@ -122,10 +122,10 @@
     b	.L_skip_6
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x000012B4
+    ldr	r0, =CARD_TOTAL_DEFENSE_SHOGUN
     cmp	r2, r0
     beq	.L_skip_7
-    ldr	r0, =0x00001636
+    ldr	r0, =CARD_METAL_REFLECT_SLIME
     cmp	r2, r0
     bne	.L_skip_6
 .L_skip:
@@ -133,7 +133,7 @@
     b	.L_skip_8
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r6, r9
     mul	r6, r0
     add	r0, r6, #0
@@ -145,7 +145,7 @@
     b	.L_skip_9
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r2, r9
     mul	r2, r0
     add	r0, r2, #0
@@ -193,7 +193,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r0, r3, r0
     add	r1, r0, r2
@@ -220,7 +220,7 @@
     movs	r1, #128
     and	r0, r1
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r0, r4, r0
     ldr	r1, =PlayerDuelData
@@ -246,7 +246,7 @@
     movs	r5, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -271,7 +271,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000130E
+    ldr	r0, =CARD_ORD_4878
     cmp	r1, r0
     beq	.L_skip_13
     cmp	r1, r0
@@ -296,7 +296,7 @@
     beq	.L_skip_15
     b	.L_skip_12
 .L_skip_14:
-    ldr	r0, =0x0000149D
+    ldr	r0, =CARD_ORD_5277
     cmp	r1, r0
     beq	.L_skip_15
     cmp	r1, r0
@@ -308,10 +308,10 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
-    ldr	r0, =0x000014B2
+    ldr	r0, =CARD_NIGHTMARE_WHEEL
     cmp	r1, r0
     beq	.L_skip_15
-    ldr	r0, =0x00001619
+    ldr	r0, =CARD_MAGICAL_SCIENTIST
     cmp	r1, r0
     beq	.L_skip_20
     b	.L_skip_12
@@ -348,7 +348,7 @@
     movs	r3, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r0, r8
     ldr	r6, =PlayerDuelData
@@ -387,7 +387,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r0, r4, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     mov	r6, r8
@@ -429,7 +429,7 @@
     beq	.L_skip_27
     cmp	r1, r0
     bgt	.L_skip_28
-    ldr	r0, =0x00001102
+    ldr	r0, =CARD_SWORDS_OF_REVEALING_LIGHT
     cmp	r1, r0
     beq	.L_skip_29
     b	.L_skip_22
@@ -456,10 +456,10 @@
     beq	.L_skip_34
     b	.L_skip_22
 .L_skip_33:
-    ldr	r0, =0x0000140E
+    ldr	r0, =CARD_GRAVITY_BIND
     cmp	r1, r0
     beq	.L_skip_35
-    ldr	r0, =0x00001523
+    ldr	r0, =CARD_GORA_TURTLE
     cmp	r1, r0
     beq	.L_skip_36
     b	.L_skip_22
@@ -491,7 +491,7 @@
     str	r1, [sp, #24]
     cmp	r7, r2
     bne	.L_skip_22
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mov	r0, r9
     mul	r0, r5
     add	r0, r8
@@ -550,7 +550,7 @@
     ldr	r1, [sp, #32]
     add	r0, r1, r0
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000147D
+    ldr	r0, =CARD_ZOMBYRA_THE_DARK
     cmp	r1, r0
     beq	.L_skip_39
     add	r0, #94
@@ -584,7 +584,7 @@
     ldr	r3, [sp, #32]
     add	r0, r3, r0
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000127F
+    ldr	r0, =CARD_TOON_SUMMONED_SKULL
     cmp	r1, r0
     bgt	.L_skip_43
     sub	r0, #2
@@ -607,7 +607,7 @@
     beq	.L_skip_47
     b	.L_skip_46
 .L_skip_48:
-    ldr	r0, =0x000012A5
+    ldr	r0, =CARD_BLUE_EYES_TOON_DRAGON
     cmp	r1, r0
     bne	.L_skip_46
 .L_skip_44:
@@ -639,7 +639,7 @@
     b	.L_skip
 .L_skip_46:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r3, r9
     mul	r3, r0
     add	r0, r3, #0

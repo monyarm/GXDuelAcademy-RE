@@ -128,7 +128,7 @@ F_08065342:
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #30
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r0, r0, r4
     sub	r1, #98
@@ -208,7 +208,7 @@ F_08065342:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r1, r0, r7
@@ -223,7 +223,7 @@ F_08065342:
     lsr	r0, r0, #16
     add	r0, r9
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000013F4
+    ldr	r0, =CARD_MASK_OF_BRUTALITY
     cmp	r1, r0
     beq	.L_skip_23
     cmp	r1, r0
@@ -241,7 +241,7 @@ F_08065342:
     b	.L_skip_21
     .ltorg
 .L_skip_20:
-    ldr	r0, =0x0000144A
+    ldr	r0, =CARD_THE_UNFRIENDLY_AMAZON
     cmp	r1, r0
     beq	.L_skip_23
     cmp	r1, r0
@@ -254,10 +254,10 @@ F_08065342:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
-    ldr	r0, =0x0000151A
+    ldr	r0, =CARD_ORD_5402
     cmp	r1, r0
     beq	.L_skip_23
-    ldr	r0, =0x0000161B
+    ldr	r0, =CARD_ARMOR_EXE
     cmp	r1, r0
     bne	.L_skip_24
 .L_skip_23:
@@ -349,7 +349,7 @@ F_08065342:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     mov	r2, sl
@@ -364,7 +364,7 @@ F_08065342:
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r8
-    ldr	r1, =0x0000161B
+    ldr	r1, =CARD_ARMOR_EXE
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_27
@@ -450,7 +450,7 @@ F_08065342:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r7
@@ -483,7 +483,7 @@ F_08065342:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r0, r9
     ldr	r0, [r0, #28]
@@ -526,18 +526,18 @@ F_08065342:
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001459
+    ldr	r0, =CARD_MARIE_THE_FALLEN_ONE
     cmp	r1, r0
     beq	.L_skip_35
     cmp	r1, r0
     bgt	.L_skip_33
-    ldr	r0, =0x00001181
+    ldr	r0, =CARD_SINISTER_SERPENT
     cmp	r1, r0
     beq	.L_skip_35
     b	.L_skip_34
     .ltorg
 .L_skip_33:
-    ldr	r0, =0x00001775
+    ldr	r0, =CARD_RETURN_ZOMBIE
     cmp	r1, r0
     bne	.L_skip_34
     lsr	r0, r4, #31
@@ -585,7 +585,7 @@ F_08065342:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r0, r9
     ldr	r0, [r0, #28]
@@ -629,7 +629,7 @@ F_08065342:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r7
@@ -708,7 +708,7 @@ F_08065342:
     add	r0, r3, #0
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r8
@@ -765,7 +765,7 @@ F_08065342:
     add	r0, r3, #0
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r8

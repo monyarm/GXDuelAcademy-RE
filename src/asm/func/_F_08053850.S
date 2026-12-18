@@ -28,7 +28,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r3, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6
@@ -37,7 +37,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r7
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001406
+    ldr	r0, =CARD_BURNING_LAND
     cmp	r1, r0
     beq	.L_skip_3
     cmp	r1, r0
@@ -55,7 +55,7 @@
     lsl	r0, r0, #5
     b	.L_skip_6
 .L_skip_4:
-    ldr	r0, =0x00001494
+    ldr	r0, =CARD_BLIND_DESTRUCTION
     cmp	r1, r0
     beq	.L_skip_3
     cmp	r1, r0
@@ -67,7 +67,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x000017AF
+    ldr	r0, =CARD_THE_FIRST_SARCOPHAGUS
     cmp	r1, r0
     beq	.L_skip_3
     add	r0, #16

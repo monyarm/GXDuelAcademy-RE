@@ -4,7 +4,7 @@
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r0, r0, r2
     sub	r1, #99

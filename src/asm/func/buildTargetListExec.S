@@ -52,7 +52,7 @@ BuildTargetListExec:
     bge	.L_loop
     movs	r6, #0
     ldr	r4, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     ldr	r5, [sp, #4]
     add	r3, r5, #0
     mul	r3, r0

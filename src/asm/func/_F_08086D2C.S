@@ -31,12 +31,12 @@
     .word .L_case_6
 .L_case_2:
     ldr	r2, =CardListData
-    ldr	r3, =0x0000E188
+    ldr	r3, =2 * CARD_LIST_HALF_SIZE
     add	r0, r2, r3
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #28
-    ldr	r1, =0x000070C4
+    ldr	r1, =CARD_LIST_HALF_SIZE
     mul	r0, r1
     add	r0, r0, r2
     ldr	r7, =0x000070C0
@@ -64,7 +64,7 @@
     b	.L_skip_4
 .L_case:
     ldr	r1, =CardListData
-    ldr	r2, =0x0000E188
+    ldr	r2, =2 * CARD_LIST_HALF_SIZE
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r2, r0, #13
@@ -133,7 +133,7 @@
     lsr	r0, r0, #24
     add	r3, r1, r0
     lsr	r0, r2, #28
-    ldr	r1, =0x000070C4
+    ldr	r1, =CARD_LIST_HALF_SIZE
     mul	r0, r1
     add	r0, r0, r6
     ldr	r7, =0x000070C0

@@ -86,7 +86,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	sl, r2
     mov	r2, sl
     mul	r2, r0
@@ -98,14 +98,14 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000016CB
+    ldr	r0, =CARD_BLACK_LUSTER_SOLDIER_ENVOY_OF_THE_BEGINNING
     cmp	r1, r0
     bne	.L_skip_2
     b	.L_skip_34
 .L_skip_2:
     cmp	r1, r0
     bgt	.L_skip_16
-    ldr	r0, =0x00001487
+    ldr	r0, =CARD_GARUDA_THE_WIND_SPIRIT
     cmp	r1, r0
     bgt	.L_skip_10
     sub	r0, #4
@@ -125,7 +125,7 @@
     bne	.L_skip_5
     b	.L_skip_29
 .L_skip_5:
-    ldr	r0, =0x00001299
+    ldr	r0, =CARD_THE_FIEND_MEGACYBER
     cmp	r1, r0
     bne	.L_skip_6
     b	.L_skip_32
@@ -134,7 +134,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x00001466
+    ldr	r0, =CARD_ORD_5222
     cmp	r1, r0
     bne	.L_skip_8
     b	.L_skip_34
@@ -148,7 +148,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x00001578
+    ldr	r0, =CARD_LAVA_GOLEM
     cmp	r1, r0
     bne	.L_skip_11
     b	.L_skip_40
@@ -164,7 +164,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x000016C9
+    ldr	r0, =CARD_CHAOS_SORCERER
     cmp	r1, r0
     ble	.L_skip_14
     b	.L_skip_59
@@ -178,7 +178,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
-    ldr	r0, =0x00001894
+    ldr	r0, =CARD_RED_EYES_DARKNESS_DRAGON
     cmp	r1, r0
     bne	.L_skip_17
     b	.L_skip_49
@@ -205,7 +205,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
-    ldr	r0, =0x00001806
+    ldr	r0, =CARD_TRICKY
     cmp	r1, r0
     bne	.L_skip_21
     b	.L_skip_46
@@ -214,7 +214,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
-    ldr	r0, =0x000018E8
+    ldr	r0, =CARD_OCEAN_DRAGON_LORD_NEO_DAEDALUS
     cmp	r1, r0
     bne	.L_skip_23
     b	.L_skip_55
@@ -235,7 +235,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
-    ldr	r0, =0x000018F6
+    ldr	r0, =CARD_CYBER_DRAGON
     cmp	r1, r0
     bne	.L_skip_27
     b	.L_skip_57
@@ -649,7 +649,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, r1, r5
@@ -712,7 +712,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r3
-    ldr	r1, =0x00001488
+    ldr	r1, =CARD_GILASAURUS
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_62

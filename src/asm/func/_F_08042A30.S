@@ -19,7 +19,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0
@@ -93,10 +93,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000016CB
+    ldr	r0, =CARD_BLACK_LUSTER_SOLDIER_ENVOY_OF_THE_BEGINNING
     cmp	r1, r0
     beq	.L_skip_6
-    ldr	r0, =0x000017E3
+    ldr	r0, =CARD_ELEMENT_DRAGON
     cmp	r1, r0
     bne	.L_skip_7
 .L_skip_6:
@@ -131,7 +131,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, ip
@@ -140,10 +140,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001404
+    ldr	r0, =CARD_MAGIC_CYLINDER
     cmp	r1, r0
     beq	.L_skip_9
-    ldr	r0, =0x0000176A
+    ldr	r0, =CARD_DRAINING_SHIELD
     cmp	r1, r0
     beq	.L_skip_10
     b	.L_skip_2

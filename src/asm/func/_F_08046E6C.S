@@ -24,7 +24,7 @@
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #31
     lsr	r1, r3, #31
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r0, r0, r2
     ldrh	r0, [r0, #28]
@@ -50,7 +50,7 @@
     mov	r2, r8
     lsl	r3, r2, #31
     lsr	r0, r3, #31
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     add	r1, r0, #0
     mul	r1, r4
     add	r1, r1, r6
@@ -118,7 +118,7 @@
     lsl	r1, r1, #31
     lsr	r0, r1, #31
     add	r1, r0, #0
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r4
     add	r1, r1, r6
     ldr	r2, =0x000028A4

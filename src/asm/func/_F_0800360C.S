@@ -135,7 +135,7 @@
     lsl	r0, r6, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000015B4
+    ldr	r0, =CARD_XYZ_DRAGON_CANNON
     cmp	r1, r0
     beq	.L_skip_15
     cmp	r1, r0
@@ -145,7 +145,7 @@
     beq	.L_skip_15
     cmp	r1, r0
     bgt	.L_skip_17
-    ldr	r0, =0x000012B1
+    ldr	r0, =CARD_THE_LAST_WARRIOR_FROM_ANOTHER_PLANET
     cmp	r1, r0
     beq	.L_skip_15
     cmp	r1, r0
@@ -157,7 +157,7 @@
     b	.L_skip_19
     .ltorg
 .L_skip_18:
-    ldr	r0, =0x000014B6
+    ldr	r0, =CARD_ORD_5302
     cmp	r1, r0
     beq	.L_skip_15
     cmp	r1, r0
@@ -171,7 +171,7 @@
     b	.L_skip_19
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x0000157E
+    ldr	r0, =CARD_F_G_D
     cmp	r1, r0
     bgt	.L_skip_21
     sub	r0, #1
@@ -181,7 +181,7 @@
     b	.L_skip_22
     .ltorg
 .L_skip_21:
-    ldr	r0, =0x00001598
+    ldr	r0, =CARD_ORD_5528
     cmp	r1, r0
     beq	.L_skip_15
     add	r0, #25
@@ -189,13 +189,13 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
-    ldr	r0, =0x0000183D
+    ldr	r0, =CARD_MOKEY_MOKEY_KING
     cmp	r1, r0
     bgt	.L_skip_23
     sub	r0, #1
     cmp	r1, r0
     bge	.L_skip_15
-    ldr	r0, =0x000015FC
+    ldr	r0, =CARD_DARK_PALADIN
     cmp	r1, r0
     beq	.L_skip_15
     cmp	r1, r0
@@ -205,7 +205,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
-    ldr	r0, =0x00001642
+    ldr	r0, =CARD_DARK_FLARE_KNIGHT
     cmp	r1, r0
     beq	.L_skip_15
     ldr	r0, =0x000017EE
@@ -216,7 +216,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
-    ldr	r0, =0x000018C9
+    ldr	r0, =CARD_ELEMENTAL_HERO_THUNDER_GIANT
     cmp	r1, r0
     bgt	.L_skip_26
     sub	r0, #1
@@ -233,7 +233,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
-    ldr	r0, =0x000018FB
+    ldr	r0, =CARD_UFOROID_FIGHTER
     cmp	r1, r0
     blt	.L_skip_25
     add	r0, #2
@@ -256,7 +256,7 @@
     lsl	r1, r6, #1
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
-    ldr	r0, =0x00001696
+    ldr	r0, =CARD_DARK_MASTER_ZORC
     cmp	r1, r0
     bgt	.L_skip_27
     sub	r0, #1
@@ -279,7 +279,7 @@
     b	.L_skip_31
     .ltorg
 .L_skip_27:
-    ldr	r0, =0x000018C7
+    ldr	r0, =CARD_ELEMENTAL_MISTRESS_DORIADO
     cmp	r1, r0
     bgt	.L_skip_31
     sub	r0, #1

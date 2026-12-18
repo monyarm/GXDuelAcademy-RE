@@ -2,7 +2,7 @@
 .thumb
     push	{lr}
     sub	sp, #8
-    ldr	r0, =0x00001332
+    ldr	r0, =CARD_BANISHER_OF_THE_LIGHT
     movs	r1, #14
     str	r1, [sp, #0]
     movs	r1, #1

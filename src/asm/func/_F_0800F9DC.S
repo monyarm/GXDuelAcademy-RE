@@ -7,7 +7,7 @@
     cmp	r7, #0
     beq	.L_return
     ldr	r6, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r5, r0
     add	r4, r5, r6
     ldrb	r3, [r4, #27]

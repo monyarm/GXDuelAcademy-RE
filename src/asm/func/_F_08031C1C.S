@@ -29,7 +29,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r5
     add	r2, r2, r1
     add	r2, r9
@@ -63,7 +63,7 @@
     lsr	r0, r0, #16
     add	r0, sl
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000114A
+    ldr	r0, =CARD_CYBER_STEIN
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0
@@ -79,7 +79,7 @@
     lsl	r0, r0, #5
     cmp	r1, r0
     beq	.L_skip_5
-    ldr	r0, =0x00001619
+    ldr	r0, =CARD_MAGICAL_SCIENTIST
     cmp	r1, r0
     beq	.L_skip_6
     b	.L_skip

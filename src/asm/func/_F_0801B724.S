@@ -42,7 +42,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6
@@ -51,22 +51,22 @@
     lsr	r0, r0, #16
     add	r0, r8
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000174F
+    ldr	r0, =CARD_MERMAID_KNIGHT
     cmp	r1, r0
     beq	.L_skip_3
     cmp	r1, r0
     bgt	.L_skip_4
-    ldr	r0, =0x00001411
+    ldr	r0, =CARD_HAYABUSA_KNIGHT
     cmp	r1, r0
     beq	.L_skip_3
-    ldr	r0, =0x0000170A
+    ldr	r0, =CARD_MATAZA_THE_ZAPPER
     cmp	r1, r0
     beq	.L_skip_3
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x000018B9
+    ldr	r0, =CARD_MASTER_MONK
     cmp	r1, r0
     beq	.L_skip_3
     add	r0, #67

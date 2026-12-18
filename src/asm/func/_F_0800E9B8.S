@@ -30,7 +30,7 @@
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     add	r4, r0, #0
     mul	r4, r3
     ldr	r7, [sp, #0]
@@ -48,10 +48,10 @@
     ldr	r7, =card_number_to_id
     add	r0, r0, r7
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001432
+    ldr	r0, =CARD_GROUND_COLLAPSE
     cmp	r1, r0
     beq	.L_skip
-    ldr	r0, =0x000017EE
+    ldr	r0, =CARD_OJAMA_KING
     cmp	r1, r0
     bne	.L_skip_2
 .L_skip:

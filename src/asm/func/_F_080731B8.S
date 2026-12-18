@@ -13,7 +13,7 @@
     movs	r7, #0
     movs	r6, #0
     ldr	r3, =PlayerDuelData
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mov	r0, r8
     mul	r0, r4
     add	r2, r0, r3
@@ -109,7 +109,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, sl
@@ -142,7 +142,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r2, =PlayerDuelData
@@ -180,7 +180,7 @@
     ldr	r2, =card_number_to_id
     mov	sl, r2
     ldr	r4, =PlayerDuelData
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r5
     add	r5, r4, r5
 .L_loop_4:
@@ -207,10 +207,10 @@
     lsr	r0, r0, #16
     add	r0, sl
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001366
+    ldr	r0, =CARD_PREMATURE_BURIAL
     cmp	r1, r0
     beq	.L_skip_9
-    ldr	r0, =0x000015E6
+    ldr	r0, =CARD_AUTONOMOUS_ACTION_UNIT
     cmp	r1, r0
     beq	.L_skip_10
     b	.L_skip_11

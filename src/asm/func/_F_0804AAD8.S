@@ -32,7 +32,7 @@
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	sl, r1
     mov	r4, sl
     mul	r4, r0
@@ -126,7 +126,7 @@
     ldrb	r2, [r5, #0]
     lsl	r1, r2, #31
     lsr	r1, r1, #31
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     ldr	r4, =0x000028A4
     add	r0, r0, r4
@@ -181,7 +181,7 @@
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -190,7 +190,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001526
+    ldr	r0, =CARD_DARK_DUST_SPIRIT
     cmp	r1, r0
     beq	.L_skip_10
     cmp	r1, r0
@@ -205,7 +205,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x00001694
+    ldr	r0, =CARD_TSUKUYOMI
     cmp	r1, r0
     bne	.L_skip_12
 .L_skip_10:

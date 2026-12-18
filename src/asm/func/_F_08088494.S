@@ -20,7 +20,7 @@
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
     lsr	r7, r0, #24
-    ldr	r3, =0x0000E188
+    ldr	r3, =2 * CARD_LIST_HALF_SIZE
     add	r0, r2, r3
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -146,7 +146,7 @@
     strh	r0, [r1, #0]
     ldr	r6, =CardListScreen
     ldr	r1, =CardListData
-    ldr	r2, =0x0000E188
+    ldr	r2, =2 * CARD_LIST_HALF_SIZE
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

@@ -150,7 +150,7 @@ CardMenuStateMachine:
     b	.L_skip_7
 .L_case_7:
     ldr	r0, =CardListData
-    ldr	r1, =0x0000E188
+    ldr	r1, =2 * CARD_LIST_HALF_SIZE
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r3, r0, #13
@@ -603,7 +603,7 @@ CardMenuStateMachine:
     b	.L_skip_7
 .L_case_36:
     ldr	r2, =CardListData
-    ldr	r1, =0x0000E188
+    ldr	r1, =2 * CARD_LIST_HALF_SIZE
     add	r0, r2, r1
     ldrb	r1, [r0, #0]
     movs	r0, #1

@@ -26,7 +26,7 @@
     add	r0, r6, #0
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mov	r9, r4
     mov	r4, r9
     mul	r4, r0
@@ -147,7 +147,7 @@
     lsr	r0, r3, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001636
+    ldr	r0, =CARD_METAL_REFLECT_SLIME
     cmp	r1, r0
     beq	.L_skip_17
     cmp	r1, r0
@@ -156,7 +156,7 @@
     b	.L_skip_19
     .ltorg
 .L_skip_18:
-    ldr	r0, =0x0000172F
+    ldr	r0, =CARD_ORD_5935
     cmp	r1, r0
     beq	.L_skip_17
     add	r0, #218
@@ -184,7 +184,7 @@
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r1, sl
@@ -193,7 +193,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r2
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000179B
+    ldr	r0, =CARD_MAN_THRO_TRO
     add	r7, r2, #0
     cmp	r1, r0
     beq	.L_skip_21
@@ -243,7 +243,7 @@
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, sl
@@ -251,7 +251,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r7
-    ldr	r1, =0x000016F8
+    ldr	r1, =CARD_DARK_MAGICIAN_OF_CHAOS
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     beq	.L_skip_2

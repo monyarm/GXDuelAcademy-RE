@@ -1,0 +1,35 @@
+#include "global.h"
+
+typedef struct {
+    u16 f0;
+    u16 f1;
+    u16 f2;
+    u16 f3;
+    u16 type : 12;
+    u16 rest : 4;
+} CardListParamsT;
+
+extern CardListParamsT CardListParams_ asm("CardListParams");
+
+s32 F_08088850(void);
+s32 F_08088AB4(void);
+s32 F_08089524(void);
+
+u16 F_08087BA8(void) {
+    s32 type = CardListParams_.type;
+    s32 v;
+
+    switch (type) {
+    case 7:
+        v = F_08088850();
+        break;
+    case 8:
+    case 9:
+        v = F_08088AB4();
+        break;
+    default:
+        v = F_08089524();
+        break;
+    }
+    return (u16)v;
+}

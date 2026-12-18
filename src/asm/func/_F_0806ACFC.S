@@ -35,7 +35,7 @@
     .ltorg
 .L_skip_3:
     ldr	r4, =str_your_opponent_has_special_summoned_5_s_7
-    ldr	r0, =0x00001488
+    ldr	r0, =CARD_GILASAURUS
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16

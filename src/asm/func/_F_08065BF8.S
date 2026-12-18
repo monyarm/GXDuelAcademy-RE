@@ -76,7 +76,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     ldr	r1, =PlayerDuelData
@@ -181,7 +181,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -191,7 +191,7 @@
     lsr	r0, r0, #16
     ldr	r3, =card_number_to_id
     add	r0, r0, r3
-    ldr	r1, =0x0000170A
+    ldr	r1, =CARD_MATAZA_THE_ZAPPER
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_16
@@ -220,7 +220,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     ldr	r2, =PlayerDuelData
@@ -284,7 +284,7 @@
     movs	r0, #0
     mov	r9, r0
 .L_loop_3:
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r1, r9
     mul	r1, r0
     add	r0, r1, #0

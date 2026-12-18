@@ -108,7 +108,7 @@
     bl	F_080AAA5C
     ldr	r4, =CardListScreen
     ldr	r3, =CardListData
-    ldr	r0, =0x0000E188
+    ldr	r0, =2 * CARD_LIST_HALF_SIZE
     add	r3, r3, r0
     ldr	r0, [r3, #0]
     lsl	r0, r0, #13

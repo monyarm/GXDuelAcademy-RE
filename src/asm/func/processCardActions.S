@@ -63,7 +63,7 @@ ProcessCardActions:
     mov	r1, sp
     add	r1, r1, r4
     add	r1, #8
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r2, sl
     mul	r2, r0
     add	r2, r9
@@ -195,7 +195,7 @@ F_08016C36:
     movs	r7, #128
     and	r0, r7
     asr	r4, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     add	r0, r4, #0
     mul	r0, r2
     add	r1, r1, r0
@@ -259,7 +259,7 @@ F_08016C36:
     lsr	r0, r0, #16
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
-    ldr	r1, =0x00001645
+    ldr	r1, =CARD_EXODIA_NECROSS
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_4
@@ -341,7 +341,7 @@ F_08016C36:
     movs	r2, #128
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     ldr	r4, =PlayerDuelData
@@ -352,7 +352,7 @@ F_08016C36:
     ldr	r5, =card_number_to_id
     add	r0, r0, r5
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000015D2
+    ldr	r0, =CARD_GIANT_ORC
     cmp	r1, r0
     bne	.L_skip_9
     b	.L_skip_10
@@ -366,7 +366,7 @@ F_08016C36:
 .L_skip_12:
     cmp	r1, r0
     bgt	.L_skip_13
-    ldr	r0, =0x00001281
+    ldr	r0, =CARD_RELINQUISHED
     cmp	r1, r0
     beq	.L_skip_14
     add	r0, #3
@@ -375,7 +375,7 @@ F_08016C36:
     b	.L_skip_8
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x000015CD
+    ldr	r0, =CARD_DARK_BLADE
     cmp	r1, r0
     bne	.L_skip_15
     b	.L_skip_10
@@ -390,7 +390,7 @@ F_08016C36:
     b	.L_skip_17
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x0000160A
+    ldr	r0, =CARD_AITSU
     cmp	r1, r0
     beq	.L_skip_10
     cmp	r1, r0
@@ -410,12 +410,12 @@ F_08016C36:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
-    ldr	r0, =0x0000190B
+    ldr	r0, =CARD_SOITSU
     cmp	r1, r0
     beq	.L_skip_10
     cmp	r1, r0
     bgt	.L_skip_19
-    ldr	r0, =0x00001645
+    ldr	r0, =CARD_EXODIA_NECROSS
     cmp	r1, r0
     beq	.L_skip_20
     b	.L_skip_8
@@ -452,7 +452,7 @@ F_08016C36:
     lsl	r1, r1, #4
     movs	r2, #128
     lsr	r0, r6, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     ldr	r4, =PlayerDuelData
@@ -527,7 +527,7 @@ F_08016C36:
     movs	r7, #12
     str	r7, [sp, #100]
     add	r1, r0, #0
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     add	r0, r1, #0
     mul	r0, r2
     ldr	r3, =PlayerDuelData
@@ -610,7 +610,7 @@ F_08016C36:
     movs	r3, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -717,7 +717,7 @@ F_08016C36:
     movs	r2, #128
     and	r0, r2
     asr	r4, r0, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     add	r0, r4, #0
     mul	r0, r3
     add	r1, r1, r0
@@ -788,7 +788,7 @@ F_08016C36:
     movs	r4, #128
     and	r0, r4
     asr	r4, r0, #7
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     add	r0, r4, #0
     mul	r0, r7
     add	r1, r1, r0
@@ -846,7 +846,7 @@ F_08016C36:
     lsl	r1, r1, #4
     movs	r4, #128
     lsr	r0, r6, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r1, r1, r2
@@ -857,7 +857,7 @@ F_08016C36:
     ldr	r5, =card_number_to_id
     add	r0, r0, r5
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001432
+    ldr	r0, =CARD_GROUND_COLLAPSE
     mov	r9, r2
     cmp	r1, r0
     bne	.L_skip_45
@@ -865,13 +865,13 @@ F_08016C36:
 .L_skip_45:
     cmp	r1, r0
     bgt	.L_skip_47
-    ldr	r0, =0x00001322
+    ldr	r0, =CARD_SNATCH_STEAL
     cmp	r1, r0
     beq	.L_skip_48
     b	.L_skip_49
     .ltorg
 .L_skip_47:
-    ldr	r0, =0x000017EE
+    ldr	r0, =CARD_OJAMA_KING
     cmp	r1, r0
     beq	.L_skip_46
     b	.L_skip_49
@@ -1019,7 +1019,7 @@ F_08016C36:
     mov	r8, r1
     add	r2, r6, #0
     lsr	r1, r2, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mov	r9, r5
     mov	r7, r9
     mul	r7, r1
@@ -1066,10 +1066,10 @@ F_08016C36:
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001612
+    ldr	r0, =CARD_APPRENTICE_MAGICIAN
     cmp	r1, r0
     beq	.L_skip_56
-    ldr	r0, =0x0000172C
+    ldr	r0, =CARD_D_D_ASSAILANT
     cmp	r1, r0
     bne	.L_skip_57
 .L_skip_56:
@@ -1128,7 +1128,7 @@ F_08016C36:
     add	r0, r7, #0
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r2
     mov	r3, r8
     mul	r3, r0
@@ -1141,7 +1141,7 @@ F_08016C36:
     ldr	r3, =card_number_to_id
     add	r0, r0, r3
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x000017C8
+    ldr	r0, =CARD_SPHINX_TELEIA
     cmp	r2, r0
     bgt	.L_skip_55
     sub	r0, #1
@@ -1211,7 +1211,7 @@ F_08016C36:
     movs	r3, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r4
     add	r1, r1, r0
     ldr	r5, =PlayerDuelData
@@ -1282,7 +1282,7 @@ F_08016C36:
     lsl	r0, r0, #4
     movs	r4, #128
     lsr	r1, r6, #7
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r7
     add	r0, r0, r1
     ldr	r1, =PlayerDuelData
@@ -1298,7 +1298,7 @@ F_08016C36:
     mov	r0, r8
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r3, =PlayerDuelData
@@ -1309,10 +1309,10 @@ F_08016C36:
     ldr	r3, =card_number_to_id
     add	r0, r0, r3
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x00001641
+    ldr	r0, =CARD_SHINATO_KING_OF_A_HIGHER_PLANE
     cmp	r2, r0
     beq	.L_skip_62
-    ldr	r0, =0x000018AE
+    ldr	r0, =CARD_MILLENNIUM_SCORPION
     cmp	r2, r0
     beq	.L_skip_63
     b	.L_skip_64
@@ -1403,7 +1403,7 @@ F_08016C36:
     movs	r7, #128
     and	r0, r7
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r3, =PlayerDuelData
@@ -1424,7 +1424,7 @@ F_08016C36:
     blt	.L_skip_66
     b	.L_skip_67
 .L_skip_66:
-    ldr	r0, =0x0000133F
+    ldr	r0, =CARD_FLYING_KAMAKIRI_1
     cmp	r1, r0
     bgt	.L_skip_68
     sub	r0, #1
@@ -1449,7 +1449,7 @@ F_08016C36:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_71:
-    ldr	r0, =0x00001339
+    ldr	r0, =CARD_GIANT_GERM
     cmp	r1, r0
     bge	.L_skip_74
     b	.L_skip_59
@@ -1488,7 +1488,7 @@ F_08016C36:
     b	.L_skip_67
     .ltorg
 .L_skip_76:
-    ldr	r0, =0x000014E7
+    ldr	r0, =CARD_KELDO
     cmp	r1, r0
     beq	.L_skip_67
     cmp	r1, r0
@@ -1498,7 +1498,7 @@ F_08016C36:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_80:
-    ldr	r0, =0x000014F6
+    ldr	r0, =CARD_AGIDO
     cmp	r1, r0
     beq	.L_skip_67
     add	r0, #57
@@ -1506,13 +1506,13 @@ F_08016C36:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_65:
-    ldr	r0, =0x000017E6
+    ldr	r0, =CARD_MASKED_DRAGON
     cmp	r1, r0
     bgt	.L_skip_81
     sub	r0, #1
     cmp	r1, r0
     bge	.L_skip_67
-    ldr	r0, =0x00001642
+    ldr	r0, =CARD_DARK_FLARE_KNIGHT
     cmp	r1, r0
     beq	.L_skip_67
     cmp	r1, r0
@@ -1530,7 +1530,7 @@ F_08016C36:
     b	.L_skip_73
     .ltorg
 .L_skip_82:
-    ldr	r0, =0x000016C7
+    ldr	r0, =CARD_GIGANTES
     cmp	r1, r0
     blt	.L_skip_59
     add	r0, #1
@@ -1540,7 +1540,7 @@ F_08016C36:
     b	.L_skip_73
     .ltorg
 .L_skip_81:
-    ldr	r0, =0x000018C5
+    ldr	r0, =CARD_KING_OF_THE_SKULL_SERVANTS
     cmp	r1, r0
     beq	.L_skip_67
     cmp	r1, r0
@@ -1558,7 +1558,7 @@ F_08016C36:
     b	.L_skip_73
     .ltorg
 .L_skip_84:
-    ldr	r0, =0x000018F7
+    ldr	r0, =CARD_WROUGHTWEILER
     cmp	r1, r0
     beq	.L_skip_67
     cmp	r1, r0
@@ -1571,7 +1571,7 @@ F_08016C36:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_86:
-    ldr	r0, =0x00001919
+    ldr	r0, =CARD_T_A_D_P_O_L_E
     cmp	r1, r0
     beq	.L_skip_67
     add	r0, #32
@@ -1589,7 +1589,7 @@ F_08016C36:
     mov	r0, r8
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r4, r1, r7
@@ -1597,7 +1597,7 @@ F_08016C36:
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r9
-    ldr	r1, =0x000018AC
+    ldr	r1, =CARD_ANCIENT_GEAR_BEAST
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     beq	.L_skip_59
@@ -1670,7 +1670,7 @@ F_08016C36:
     lsl	r1, r1, #4
     movs	r4, #128
     lsr	r0, r6, #7
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r7
     add	r1, r1, r0
     mov	r0, r9
@@ -1700,7 +1700,7 @@ F_08016C36:
     b	.L_skip_97
     .ltorg
 .L_skip_93:
-    ldr	r0, =0x000016F6
+    ldr	r0, =CARD_THE_THING_IN_THE_CRATER
     cmp	r1, r0
     beq	.L_skip_98
     cmp	r1, r0
@@ -1715,7 +1715,7 @@ F_08016C36:
     b	.L_skip_100
     .ltorg
 .L_skip_99:
-    ldr	r0, =0x00001869
+    ldr	r0, =CARD_MECHA_DOG_MARRON
     cmp	r1, r0
     bne	.L_skip_101
     b	.L_skip_102
@@ -1743,7 +1743,7 @@ F_08016C36:
     movs	r4, #128
     and	r1, r4
     asr	r1, r1, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r5
     add	r2, r2, r1
     ldr	r7, =PlayerDuelData
@@ -1839,7 +1839,7 @@ F_08016C36:
     movs	r3, #128
     and	r1, r3
     asr	r1, r1, #7
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r4
     add	r2, r2, r1
     ldr	r5, =PlayerDuelData
@@ -1860,7 +1860,7 @@ F_08016C36:
     and	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r2, r5
     add	r3, r3, r2
     ldr	r7, =PlayerDuelData
@@ -1923,7 +1923,7 @@ F_08016C36:
     movs	r3, #128
     and	r1, r3
     asr	r1, r1, #7
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r4
     add	r2, r2, r1
     ldr	r5, =PlayerDuelData
@@ -1944,7 +1944,7 @@ F_08016C36:
     and	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r2, r5
     add	r3, r3, r2
     ldr	r7, =PlayerDuelData
@@ -1990,7 +1990,7 @@ F_08016C36:
     movs	r4, #128
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, r9
@@ -2005,7 +2005,7 @@ F_08016C36:
     lsr	r0, r1, #16
     ldr	r7, =card_number_to_id
     add	r0, r0, r7
-    ldr	r1, =0x000018C7
+    ldr	r1, =CARD_ELEMENTAL_MISTRESS_DORIADO
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_90
@@ -2035,7 +2035,7 @@ F_08016C36:
     movs	r4, #128
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, r9
@@ -2076,7 +2076,7 @@ F_08016C36:
     movs	r2, #128
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     ldr	r4, =PlayerDuelData
@@ -2100,7 +2100,7 @@ F_08016C36:
     lsl	r0, r0, #4
     movs	r4, #128
     lsr	r1, r6, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r5
     mov	r2, r8
     mul	r2, r1
@@ -2114,34 +2114,34 @@ F_08016C36:
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000017C7
+    ldr	r0, =CARD_ANDRO_SPHINX
     cmp	r1, r0
     beq	.L_skip_121
     cmp	r1, r0
     bgt	.L_skip_122
-    ldr	r0, =0x00001294
+    ldr	r0, =CARD_CHIMERA_THE_FLYING_MYTHICAL_BEAST
     cmp	r1, r0
     beq	.L_skip_123
-    ldr	r0, =0x000016FE
+    ldr	r0, =CARD_BALLOON_LIZARD
     cmp	r1, r0
     beq	.L_skip_124
     b	.L_skip_125
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_122:
-    ldr	r0, =0x000018D7
+    ldr	r0, =CARD_KOZAKY_S_SELF_DESTRUCT_BUTTON
     cmp	r1, r0
     beq	.L_skip_126
     cmp	r1, r0
     bgt	.L_skip_127
-    ldr	r0, =0x000017C8
+    ldr	r0, =CARD_SPHINX_TELEIA
     cmp	r1, r0
     beq	.L_skip_128
     b	.L_skip_125
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_127:
-    ldr	r0, =0x00001914
+    ldr	r0, =CARD_GIANT_KOZAKY
     cmp	r1, r0
     bne	.L_skip_129
     b	.L_skip_130
@@ -2286,7 +2286,7 @@ F_08016C36:
     movs	r2, #128
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r4
     add	r1, r1, r0
     ldr	r5, =PlayerDuelData
@@ -2307,7 +2307,7 @@ F_08016C36:
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r2, r2, r0
     ldr	r7, =PlayerDuelData
@@ -2372,7 +2372,7 @@ F_08016C36:
     cmp	r7, #0
     bne	.L_skip_119
     ldr	r1, [sp, #88]
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     add	r0, r1, #0
     mul	r0, r2
     ldr	r3, =PlayerDuelData
@@ -2391,7 +2391,7 @@ F_08016C36:
     movs	r4, #128
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     ldr	r7, =PlayerDuelData
@@ -2461,7 +2461,7 @@ F_08016C36:
     str	r0, [sp, #0]
     movs	r5, #1
     str	r5, [sp, #4]
-    ldr	r0, =0x00001782
+    ldr	r0, =CARD_MOKEY_MOKEY
     add	r1, r6, #0
     movs	r3, #1
     bl	ShowConfirmationPrompt
@@ -2517,7 +2517,7 @@ F_08017ED2:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r6, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r4, r1, r5
@@ -2558,12 +2558,12 @@ F_08017ED2:
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000014BF
+    ldr	r0, =CARD_FATAL_ABACUS
     cmp	r1, r0
     beq	.L_skip_145
     cmp	r1, r0
     bgt	.L_skip_146
-    ldr	r0, =0x00001306
+    ldr	r0, =CARD_MAGICAL_THORN
     cmp	r1, r0
     beq	.L_skip_147
     add	r0, #91
@@ -2572,19 +2572,19 @@ F_08017ED2:
     b	.L_skip_140
     .ltorg
 .L_skip_146:
-    ldr	r0, =0x000016DA
+    ldr	r0, =CARD_SOUL_ABSORPTION
     cmp	r1, r0
     beq	.L_skip_149
     cmp	r1, r0
     bgt	.L_skip_150
-    ldr	r0, =0x00001574
+    ldr	r0, =CARD_COFFIN_SELLER
     cmp	r1, r0
     beq	.L_skip_151
     b	.L_skip_140
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_150:
-    ldr	r0, =0x00001762
+    ldr	r0, =CARD_BACKFIRE
     cmp	r1, r0
     bne	.L_skip_152
     b	.L_skip_153
@@ -2744,7 +2744,7 @@ F_08017ED2:
     b	.L_skip_160
 .L_skip_159:
     movs	r6, #0
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mov	r0, sl
     mul	r0, r3
     ldr	r2, =PlayerDuelData
@@ -2801,7 +2801,7 @@ F_08017ED2:
     lsr	r0, r0, #16
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
-    ldr	r1, =0x000017C9
+    ldr	r1, =CARD_THEINEN_THE_GREAT_SPHINX
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_162
@@ -2838,7 +2838,7 @@ F_08017ED2:
     strb	r0, [r1, #0]
 .L_skip_162:
     add	r6, #1
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mov	r0, sl
     mul	r0, r3
     ldr	r4, =PlayerDuelData
@@ -2864,7 +2864,7 @@ F_08017ED2:
     cmp	r0, #3
     bhi	.L_skip_160
     movs	r6, #0
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	r0, sl
     mul	r0, r1
     ldr	r2, =PlayerDuelData
@@ -2912,7 +2912,7 @@ F_08017ED2:
     lsr	r0, r0, #16
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
-    ldr	r1, =0x000017C9
+    ldr	r1, =CARD_THEINEN_THE_GREAT_SPHINX
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_163
@@ -2952,7 +2952,7 @@ F_08017ED2:
     ldr	r3, [sp, #156]
 .L_skip_163:
     add	r6, #1
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	r0, sl
     mul	r0, r1
     ldr	r1, =PlayerDuelData
@@ -3019,7 +3019,7 @@ F_08017ED2:
     mov	r9, r3
     ldr	r4, [sp, #72]
     lsr	r1, r4, #7
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r6
     add	r2, r2, r1
     add	r2, r2, r5
@@ -3074,7 +3074,7 @@ F_08017ED2:
     mov	r9, r3
     ldr	r4, [sp, #72]
     lsr	r1, r4, #7
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r6
     add	r2, r2, r1
     add	r2, r2, r5
@@ -3129,7 +3129,7 @@ F_08017ED2:
     mov	r9, r3
     ldr	r4, [sp, #72]
     lsr	r1, r4, #7
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r6
     add	r2, r2, r1
     add	r2, r2, r5

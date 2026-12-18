@@ -22,7 +22,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0
@@ -182,7 +182,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r2
-    ldr	r1, =0x000013C3
+    ldr	r1, =CARD_GEARFRIED_THE_IRON_KNIGHT
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     beq	.L_skip_2

@@ -14,7 +14,7 @@
     lsr	r0, r0, #24
     mov	sl, r0
     ldr	r1, =CardListScreen
-    ldr	r0, =0x0000E188
+    ldr	r0, =2 * CARD_LIST_HALF_SIZE
     add	r0, r8
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

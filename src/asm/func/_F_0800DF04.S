@@ -19,7 +19,7 @@
     .word .L_case_5
 .L_case_5:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r0, r2, r0
     ldr	r2, =0x00002824
@@ -27,7 +27,7 @@
     .ltorg
 .L_case_2:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r0, r2, r0
     ldr	r2, =0x000028A4
@@ -35,7 +35,7 @@
     .ltorg
 .L_case_3:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r0, r2, r0
     ldr	r2, =0x00002924
@@ -43,7 +43,7 @@
     .ltorg
 .L_case:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r0, r2, r0
     ldr	r2, =0x000029A4
@@ -51,7 +51,7 @@
     .ltorg
 .L_case_4:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r0, r2, r0
     ldr	r2, =0x00002A24

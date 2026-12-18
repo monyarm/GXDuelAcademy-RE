@@ -5,7 +5,7 @@
     lsr	r1, r0, #16
     cmp	r1, #1
     bhi	.L_skip
-    ldr	r0, =0x000070C4
+    ldr	r0, =CARD_LIST_HALF_SIZE
     mul	r1, r0
     ldr	r0, =CardListData
     add	r1, r1, r0

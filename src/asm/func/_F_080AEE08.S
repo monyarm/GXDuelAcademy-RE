@@ -5,7 +5,7 @@
     push	{r7}
     ldr	r1, =CardListScreen
     ldr	r2, =CardListData
-    ldr	r3, =0x0000E188
+    ldr	r3, =2 * CARD_LIST_HALF_SIZE
     add	r0, r2, r3
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -63,7 +63,7 @@
     lsr	r5, r0, #20
     add	r3, r4, r5
     lsr	r0, r1, #28
-    ldr	r2, =0x000070C4
+    ldr	r2, =CARD_LIST_HALF_SIZE
     mul	r0, r2
     add	r0, r8
     ldr	r6, =0x000070C0

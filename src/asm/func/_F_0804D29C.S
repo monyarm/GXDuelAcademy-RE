@@ -39,7 +39,7 @@
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r4, =str_will_you_special_summon_5_s_7_to_the_fie
-    ldr	r0, =0x00001782
+    ldr	r0, =CARD_MOKEY_MOKEY
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -84,7 +84,7 @@
     ldrb	r5, [r5, #0]
     lsl	r2, r5, #31
     lsr	r0, r2, #31
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r0, r0, r1
     ldr	r0, [r0, #28]
@@ -118,7 +118,7 @@
     lsl	r0, r0, #17
     lsr	r0, r0, #16
     add	r0, r0, r7
-    ldr	r1, =0x00001782
+    ldr	r1, =CARD_MOKEY_MOKEY
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     beq	.L_loop

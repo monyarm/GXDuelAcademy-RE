@@ -29,7 +29,7 @@
     .ltorg
 .L_skip_2:
     ldr	r4, =str_will_you_place_5_s_7_on_top_of_your_deck
-    ldr	r0, =0x000012A1
+    ldr	r0, =CARD_ORD_4769
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16

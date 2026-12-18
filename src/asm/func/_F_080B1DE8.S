@@ -44,7 +44,7 @@
     ldrb	r0, [r0, #0]
     lsr	r5, r0, #7
     ldr	r3, =CardListData
-    ldr	r2, =0x0000E188
+    ldr	r2, =2 * CARD_LIST_HALF_SIZE
     add	r0, r3, r2
     ldr	r1, [r0, #0]
     lsl	r1, r1, #13
@@ -53,7 +53,7 @@
     and	r4, r6
     lsr	r0, r1, #28
     add	r1, r0, #0
-    ldr	r2, =0x000070C4
+    ldr	r2, =CARD_LIST_HALF_SIZE
     mul	r1, r2
     add	r1, r1, r3
     sub	r2, #4
@@ -87,7 +87,7 @@
     ldrb	r0, [r0, #0]
     lsr	r5, r0, #7
     ldr	r3, =CardListData
-    ldr	r2, =0x0000E188
+    ldr	r2, =2 * CARD_LIST_HALF_SIZE
     add	r0, r3, r2
     ldr	r1, [r0, #0]
     lsl	r1, r1, #13
@@ -97,7 +97,7 @@
     and	r4, r0
     lsr	r0, r1, #28
     add	r1, r0, #0
-    ldr	r2, =0x000070C4
+    ldr	r2, =CARD_LIST_HALF_SIZE
     mul	r1, r2
     add	r1, r1, r3
     sub	r2, #4
@@ -138,13 +138,13 @@
     b	.L_case_3
 .L_case_7:
     ldr	r3, =CardListData
-    ldr	r1, =0x0000E188
+    ldr	r1, =2 * CARD_LIST_HALF_SIZE
     add	r0, r3, r1
     ldr	r1, [r0, #0]
     lsl	r1, r1, #13
     lsr	r0, r1, #28
     add	r1, r0, #0
-    ldr	r2, =0x000070C4
+    ldr	r2, =CARD_LIST_HALF_SIZE
     mul	r1, r2
     add	r1, r1, r3
     sub	r2, #4

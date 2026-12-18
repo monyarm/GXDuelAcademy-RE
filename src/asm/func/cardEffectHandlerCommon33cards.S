@@ -22,7 +22,7 @@ CardEffectHandlerCommon33cards:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r8
@@ -106,7 +106,7 @@ CardEffectHandlerCommon33cards:
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000130D
+    ldr	r0, =CARD_ORD_4877
     cmp	r1, r0
     beq	.L_skip_3
     cmp	r1, r0
@@ -118,10 +118,10 @@ CardEffectHandlerCommon33cards:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x0000131A
+    ldr	r0, =CARD_ORD_4890
     cmp	r1, r0
     beq	.L_skip_3
-    ldr	r0, =0x0000145B
+    ldr	r0, =CARD_SCROLL_OF_BEWITCHMENT
     cmp	r1, r0
     bne	.L_skip_6
 .L_skip_5:

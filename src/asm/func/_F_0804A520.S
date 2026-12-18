@@ -31,7 +31,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -39,7 +39,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r4
-    ldr	r1, =0x0000183B
+    ldr	r1, =CARD_HOMUNCULUS_THE_ALCHEMIC_BEING
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_2

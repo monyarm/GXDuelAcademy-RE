@@ -64,7 +64,7 @@
     lsl	r0, r0, #4
     mov	r3, sl
     lsr	r2, r3, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     ldr	r1, =PlayerDuelData
@@ -110,7 +110,7 @@
     lsl	r1, r1, #4
     movs	r5, #128
     lsr	r0, r2, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	ip, r2
     mov	r3, ip
     mul	r3, r0
@@ -204,7 +204,7 @@
     lsl	r0, r0, #4
     mov	r3, sl
     lsr	r2, r3, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r4
@@ -256,7 +256,7 @@
     lsl	r1, r1, #4
     movs	r6, #128
     lsr	r0, r2, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r4, r1, r0
     ldr	r0, =PlayerDuelData
@@ -290,7 +290,7 @@
     add	r0, r6, #0
     and	r0, r2
     lsr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r4, =PlayerDuelData
@@ -343,7 +343,7 @@
     lsl	r1, r1, #4
     movs	r4, #128
     lsr	r0, r2, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r5, r1, r0
     mov	r1, ip
@@ -433,7 +433,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r0, r5, #0
@@ -515,7 +515,7 @@
     mov	r0, sl
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -541,7 +541,7 @@
     lsr	r3, r3, #24
     and	r6, r3
     lsr	r1, r6, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     ldr	r1, =PlayerDuelData

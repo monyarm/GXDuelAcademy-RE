@@ -5,7 +5,7 @@
     lsr	r0, r0, #15
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001535
+    ldr	r0, =CARD_ORD_5429
     cmp	r1, r0
     bgt	.L_skip
     sub	r0, #2
@@ -26,21 +26,21 @@
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r0, =0x000018B3
+    ldr	r0, =CARD_MOAI_INTERCEPTOR_CANNONS
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0
     bgt	.L_skip_4
-    ldr	r0, =0x000016FA
+    ldr	r0, =CARD_STEALTH_BIRD
     cmp	r1, r0
     beq	.L_skip_2
-    ldr	r0, =0x0000186E
+    ldr	r0, =CARD_GOLEM_SENTRY
     cmp	r1, r0
     beq	.L_skip_2
     b	.L_skip_3
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x000018BA
+    ldr	r0, =CARD_GUARDIAN_STATUE
     cmp	r1, r0
     blt	.L_skip_3
     add	r0, #1

@@ -66,7 +66,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -79,7 +79,7 @@
     lsl	r0, r0, #5
     cmp	r1, r0
     beq	.L_skip_8
-    ldr	r0, =0x000017E1
+    ldr	r0, =CARD_ULTIMATE_BASEBALL_KID
     cmp	r1, r0
     bne	.L_skip_9
 .L_skip_8:
@@ -150,7 +150,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	ip, r2
     mov	r2, ip
     mul	r2, r0
@@ -170,19 +170,19 @@
 .L_skip_14:
     cmp	r1, r0
     bgt	.L_skip_16
-    ldr	r0, =0x000011A6
+    ldr	r0, =CARD_CANNON_SOLDIER
     cmp	r1, r0
     beq	.L_skip_17
     cmp	r1, r0
     bgt	.L_skip_18
-    ldr	r0, =0x00000FFF
+    ldr	r0, =CARD_CATAPULT_TURTLE
     cmp	r1, r0
     beq	.L_skip_19
     b	.L_skip_20
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
-    ldr	r0, =0x00001565
+    ldr	r0, =CARD_TOON_CANNON_SOLDIER
     cmp	r1, r0
     beq	.L_skip_17
     add	r0, #39
@@ -193,7 +193,7 @@
     b	.L_skip_20
     .ltorg
 .L_skip_16:
-    ldr	r0, =0x0000179B
+    ldr	r0, =CARD_MAN_THRO_TRO
     cmp	r1, r0
     bne	.L_skip_23
     b	.L_skip_24
@@ -209,7 +209,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
-    ldr	r0, =0x000017E1
+    ldr	r0, =CARD_ULTIMATE_BASEBALL_KID
     cmp	r1, r0
     bne	.L_skip_28
     b	.L_skip_29
@@ -318,19 +318,19 @@
     lsr	r0, r0, #16
     add	r0, sl
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001636
+    ldr	r0, =CARD_METAL_REFLECT_SLIME
     cmp	r1, r0
     beq	.L_skip_35
     cmp	r1, r0
     bgt	.L_skip_36
-    ldr	r0, =0x00001472
+    ldr	r0, =CARD_EMBODIMENT_OF_APOPHIS
     cmp	r1, r0
     beq	.L_skip_35
     b	.L_skip_37
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_36:
-    ldr	r0, =0x0000172F
+    ldr	r0, =CARD_ORD_5935
     cmp	r1, r0
     beq	.L_skip_35
     add	r0, #218

@@ -36,7 +36,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, r1, r5
@@ -70,7 +70,7 @@
     lsr	r0, r0, #16
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
-    ldr	r1, =0x0000147E
+    ldr	r1, =CARD_ORD_5246
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     beq	.L_skip

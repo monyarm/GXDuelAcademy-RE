@@ -5,7 +5,7 @@
     ldr	r0, [r4, #16]
     cmp	r0, #5
     ble	.L_skip
-    ldr	r0, =0x000012FE
+    ldr	r0, =CARD_MAGIC_JAMMER
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
@@ -16,7 +16,7 @@
     ldr	r0, [r4, #16]
     cmp	r0, #7
     ble	.L_skip_2
-    ldr	r0, =0x000012FE
+    ldr	r0, =CARD_MAGIC_JAMMER
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
@@ -27,7 +27,7 @@
     ldr	r0, [r4, #20]
     cmp	r0, #3
     ble	.L_skip_3
-    ldr	r0, =0x000012FF
+    ldr	r0, =CARD_SEVEN_TOOLS_OF_THE_BANDIT
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
@@ -38,7 +38,7 @@
     ldr	r0, [r4, #20]
     cmp	r0, #5
     ble	.L_skip_4
-    ldr	r0, =0x000012FF
+    ldr	r0, =CARD_SEVEN_TOOLS_OF_THE_BANDIT
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
@@ -49,7 +49,7 @@
     ldr	r0, [r4, #20]
     cmp	r0, #7
     ble	.L_skip_5
-    ldr	r0, =0x00001296
+    ldr	r0, =CARD_JINZO
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
@@ -60,14 +60,14 @@
     ldr	r0, [r4, #4]
     cmp	r0, #5
     ble	.L_skip_6
-    ldr	r0, =0x0000119B
+    ldr	r0, =CARD_MAN_EATER_BUG
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x000011C3
+    ldr	r0, =CARD_HANE_HANE
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
@@ -82,7 +82,7 @@
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x000012E4
+    ldr	r0, =CARD_TRAP_HOLE
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
@@ -121,7 +121,7 @@
     beq	.L_skip_8
     cmp	r1, r0
     bgt	.L_skip_10
-    ldr	r0, =0x00001102
+    ldr	r0, =CARD_SWORDS_OF_REVEALING_LIGHT
     cmp	r1, r0
     beq	.L_skip_8
     ldr	r0, =0x000013F9
@@ -129,7 +129,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x00001406
+    ldr	r0, =CARD_BURNING_LAND
     cmp	r1, r0
     beq	.L_skip_8
     add	r0, #98
@@ -140,13 +140,13 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x000017AF
+    ldr	r0, =CARD_THE_FIRST_SARCOPHAGUS
     cmp	r1, r0
     bgt	.L_skip_13
     sub	r0, #2
     cmp	r1, r0
     bge	.L_skip_8
-    ldr	r0, =0x0000149A
+    ldr	r0, =CARD_SPIRIT_MESSAGE_L
     cmp	r1, r0
     bgt	.L_skip_12
     sub	r0, #3
@@ -156,7 +156,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x000017BF
+    ldr	r0, =CARD_PYRAMID_OF_LIGHT
     cmp	r1, r0
     bne	.L_skip_12
 .L_skip_8:
@@ -174,7 +174,7 @@
     ble	.L_skip_15
     movs	r4, #3
 .L_loop_2:
-    ldr	r0, =0x0000132D
+    ldr	r0, =CARD_MYSTICAL_SPACE_TYPHOON
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
@@ -186,105 +186,105 @@
     cmp	r4, #0
     bne	.L_loop_2
 .L_skip_14:
-    ldr	r0, =0x000010F6
+    ldr	r0, =CARD_DARK_HOLE
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x000010F7
+    ldr	r0, =CARD_RAIGEKI
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x00001246
+    ldr	r0, =CARD_HARPIE_S_FEATHER_DUSTER
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x000012CC
+    ldr	r0, =CARD_GRACEFUL_CHARITY
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x000012D5
+    ldr	r0, =CARD_CARD_DESTRUCTION
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x000012EA
+    ldr	r0, =CARD_MONSTER_REBORN
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x000012EC
+    ldr	r0, =CARD_POT_OF_GREED
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x000012FC
+    ldr	r0, =CARD_CHANGE_OF_HEART
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x00001317
+    ldr	r0, =CARD_MIRROR_FORCE
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x0000131B
+    ldr	r0, =CARD_HEAVY_STORM
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x00001322
+    ldr	r0, =CARD_SNATCH_STEAL
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x00001366
+    ldr	r0, =CARD_PREMATURE_BURIAL
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x0000137D
+    ldr	r0, =CARD_CALL_OF_THE_HAUNTED
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x000013FA
+    ldr	r0, =CARD_TORRENTIAL_TRIBUTE
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =0x00001404
+    ldr	r0, =CARD_MAGIC_CYLINDER
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16

@@ -22,7 +22,7 @@ EffectConditionDispatch:
     ldrb	r3, [r2, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r0, r0, r1
     ldrh	r0, [r0, #30]
@@ -68,7 +68,7 @@ EffectConditionDispatch:
     movs	r4, #0
     mov	r2, sl
     lsr	r0, r2, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     ldr	r2, =PlayerDuelData
     add	r0, r0, r2
@@ -151,7 +151,7 @@ EffectConditionDispatch:
     ldrb	r2, [r2, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r7
     add	r0, r8
     ldrh	r0, [r0, #30]
@@ -226,7 +226,7 @@ EffectConditionDispatch:
     lsr	r0, r3, #16
     add	r0, r0, r6
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000018C9
+    ldr	r0, =CARD_ELEMENTAL_HERO_THUNDER_GIANT
     cmp	r1, r0
     bgt	.L_skip_10
     sub	r0, #1
@@ -241,7 +241,7 @@ EffectConditionDispatch:
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x000018F9
+    ldr	r0, =CARD_ELEMENTAL_HERO_BUBBLEMAN
     cmp	r1, r0
     beq	.L_skip_11
     add	r0, #74
@@ -285,7 +285,7 @@ EffectConditionDispatch:
     ldrb	r1, [r2, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r7
     add	r0, r8
     ldrh	r0, [r0, #30]

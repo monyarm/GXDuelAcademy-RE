@@ -5,17 +5,17 @@
     lsr	r0, r0, #15
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000016CA
+    ldr	r0, =CARD_GREN_MAJU_DA_EIZA
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
     bgt	.L_skip_2
-    ldr	r0, =0x000014FC
+    ldr	r0, =CARD_GRADIUS_OPTION
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
     bgt	.L_skip_3
-    ldr	r0, =0x00001388
+    ldr	r0, =CARD_ORD_5000
     cmp	r1, r0
     bgt	.L_skip_4
     sub	r0, #1
@@ -28,7 +28,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x000018C5
+    ldr	r0, =CARD_KING_OF_THE_SKULL_SERVANTS
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -43,7 +43,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x000018FB
+    ldr	r0, =CARD_UFOROID_FIGHTER
     cmp	r1, r0
     beq	.L_skip
     add	r0, #32

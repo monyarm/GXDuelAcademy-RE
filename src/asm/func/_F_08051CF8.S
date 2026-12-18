@@ -75,7 +75,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -84,17 +84,17 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000152A
+    ldr	r0, =CARD_SWARM_OF_SCARABS
     cmp	r1, r0
     beq	.L_skip_8
     cmp	r1, r0
     bgt	.L_skip_9
-    ldr	r0, =0x00001284
+    ldr	r0, =CARD_THOUSAND_EYES_RESTRICT
     cmp	r1, r0
     beq	.L_skip_10
     cmp	r1, r0
     bgt	.L_skip_11
-    ldr	r0, =0x0000101E
+    ldr	r0, =CARD_DREAM_CLOWN
     cmp	r1, r0
     beq	.L_skip_8
     cmp	r1, r0
@@ -103,13 +103,13 @@
     b	.L_skip_13
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x00001281
+    ldr	r0, =CARD_RELINQUISHED
     cmp	r1, r0
     beq	.L_skip_10
     b	.L_skip_14
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x0000139E
+    ldr	r0, =CARD_KRYUEL
     cmp	r1, r0
     beq	.L_skip_8
     cmp	r1, r0
@@ -123,12 +123,12 @@
     b	.L_skip_16
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x00001868
+    ldr	r0, =CARD_BLADE_RABBIT
     cmp	r1, r0
     beq	.L_skip_8
     cmp	r1, r0
     bgt	.L_skip_17
-    ldr	r0, =0x00001613
+    ldr	r0, =CARD_OLD_VINDICTIVE_MAGICIAN
     cmp	r1, r0
     beq	.L_skip_8
     cmp	r1, r0
@@ -144,7 +144,7 @@
     b	.L_skip_14
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x0000186E
+    ldr	r0, =CARD_GOLEM_SENTRY
     cmp	r1, r0
     beq	.L_skip_19
     cmp	r1, r0
@@ -157,7 +157,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
-    ldr	r0, =0x000018BA
+    ldr	r0, =CARD_GUARDIAN_STATUE
     cmp	r1, r0
     bne	.L_skip_14
 .L_skip_19:

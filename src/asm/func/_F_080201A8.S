@@ -22,7 +22,7 @@
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r5
     add	r3, r3, r1
     add	r3, r8
@@ -83,7 +83,7 @@
 .L_skip_4:
     bl	F_08011270
     add	r1, r0, #0
-    ldr	r0, =0x000010F4
+    ldr	r0, =CARD_UMI
     cmp	r1, r0
     beq	.L_skip_3
     ldr	r0, =0x0000150B
@@ -100,7 +100,7 @@
     and	r0, r7
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

@@ -14,7 +14,7 @@
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r4, r1, r3
@@ -33,18 +33,18 @@
     lsr	r1, r1, #16
     add	r1, r1, r0
     ldrh	r2, [r1, #0]
-    ldr	r1, =0x000015FA
+    ldr	r1, =CARD_YZ_TANK_DRAGON
     add	r3, r0, #0
     cmp	r2, r1
     ble	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
-    ldr	r0, =0x000015F9
+    ldr	r0, =CARD_XZ_TANK_CANNON
     cmp	r2, r0
     blt	.L_skip_5
     b	.L_skip_2
 .L_skip_5:
-    ldr	r0, =0x000013A8
+    ldr	r0, =CARD_WOODLAND_SPRITE
     cmp	r2, r0
     bgt	.L_skip_6
     sub	r0, #1
@@ -67,7 +67,7 @@
 .L_skip_10:
     cmp	r2, r0
     bgt	.L_skip_12
-    ldr	r0, =0x00000FF8
+    ldr	r0, =CARD_RED_EYES_B_DRAGON
     cmp	r2, r0
     bne	.L_skip_13
     b	.L_skip_11
@@ -82,7 +82,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x00001138
+    ldr	r0, =CARD_MONSTER_EYE
     cmp	r2, r0
     bne	.L_skip_16
     b	.L_skip_2
@@ -98,7 +98,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x00001147
+    ldr	r0, =CARD_BLAST_JUGGLER
     cmp	r2, r0
     bne	.L_skip_20
     b	.L_skip_2
@@ -107,7 +107,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x0000128E
+    ldr	r0, =CARD_HANNIBAL_NECROMANCER
     cmp	r2, r0
     bgt	.L_skip_21
     sub	r0, #1
@@ -131,7 +131,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_21:
-    ldr	r0, =0x00001337
+    ldr	r0, =CARD_KARATE_MAN
     cmp	r2, r0
     bne	.L_skip_25
     b	.L_skip_2
@@ -146,7 +146,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x00001565
+    ldr	r0, =CARD_TOON_CANNON_SOLDIER
     cmp	r2, r0
     bne	.L_skip_27
     b	.L_skip_2
@@ -175,7 +175,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_30:
-    ldr	r0, =0x000014C5
+    ldr	r0, =CARD_THROWSTONE_UNIT
     cmp	r2, r0
     bne	.L_skip_33
     b	.L_skip_2
@@ -186,7 +186,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_34:
-    ldr	r0, =0x000014CB
+    ldr	r0, =CARD_EXILED_FORCE
     cmp	r2, r0
     bne	.L_skip_35
     b	.L_skip_2
@@ -195,7 +195,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_28:
-    ldr	r0, =0x000015B4
+    ldr	r0, =CARD_XYZ_DRAGON_CANNON
     cmp	r2, r0
     bgt	.L_skip_36
     sub	r0, #1
@@ -216,7 +216,7 @@
     b	.L_skip_40
     .ltorg
 .L_skip_36:
-    ldr	r0, =0x000015D1
+    ldr	r0, =CARD_ZOMBIE_TIGER
     cmp	r2, r0
     bne	.L_skip_41
     b	.L_skip_2
@@ -227,7 +227,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_42:
-    ldr	r0, =0x000015D5
+    ldr	r0, =CARD_WICKED_PLANT_TOKEN
     cmp	r2, r0
     bne	.L_skip_43
     b	.L_skip_2
@@ -236,7 +236,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x0000178F
+    ldr	r0, =CARD_SAND_GAMBLER
     cmp	r2, r0
     bne	.L_skip_44
     b	.L_skip_2
@@ -273,7 +273,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_49:
-    ldr	r0, =0x0000161C
+    ldr	r0, =CARD_TRIBE_INFECTING_VIRUS
     cmp	r2, r0
     bne	.L_skip_52
     b	.L_skip_2
@@ -299,7 +299,7 @@
     lsl	r0, r0, #5
     b	.L_skip_15
 .L_skip_46:
-    ldr	r0, =0x00001702
+    ldr	r0, =CARD_ANTI_AIRCRAFT_FLOWER
     cmp	r2, r0
     bne	.L_skip_56
     b	.L_skip_2
@@ -322,7 +322,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_57:
-    ldr	r0, =0x0000174C
+    ldr	r0, =CARD_BLOWBACK_DRAGON
     cmp	r2, r0
     bne	.L_skip_60
     b	.L_skip_2
@@ -333,7 +333,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_61:
-    ldr	r0, =0x00001754
+    ldr	r0, =CARD_LADY_NINJA_YAE
     cmp	r2, r0
     bne	.L_skip_62
     b	.L_skip_2
@@ -342,7 +342,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_45:
-    ldr	r0, =0x0000186F
+    ldr	r0, =CARD_ABARE_USHIONI
     cmp	r2, r0
     bne	.L_skip_63
     b	.L_skip_2
@@ -373,7 +373,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_65:
-    ldr	r0, =0x00001855
+    ldr	r0, =CARD_CASTLE_GATE
     cmp	r2, r0
     bne	.L_skip_69
     b	.L_skip_2
@@ -388,7 +388,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_64:
-    ldr	r0, =0x000018E8
+    ldr	r0, =CARD_OCEAN_DRAGON_LORD_NEO_DAEDALUS
     cmp	r2, r0
     bne	.L_skip_71
     b	.L_skip_2
@@ -406,7 +406,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_74:
-    ldr	r0, =0x000018C6
+    ldr	r0, =CARD_RESHEF_THE_DARK_BEING
     cmp	r2, r0
     bne	.L_skip_75
     b	.L_skip_2
@@ -415,7 +415,7 @@
     b	.L_skip_15
     .ltorg
 .L_skip_72:
-    ldr	r0, =0x00001906
+    ldr	r0, =CARD_WINGED_KURIBOH_LV10
     cmp	r2, r0
     bne	.L_skip_76
     b	.L_skip_2
@@ -432,7 +432,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_77:
-    ldr	r0, =0x00001913
+    ldr	r0, =CARD_B_E_S_CRYSTAL_CORE
     cmp	r2, r0
     bne	.L_skip_79
     b	.L_skip_2
@@ -456,13 +456,13 @@
     beq	.L_skip_81
     cmp	r1, r0
     bgt	.L_skip_82
-    ldr	r0, =0x00000FF8
+    ldr	r0, =CARD_RED_EYES_B_DRAGON
     cmp	r1, r0
     beq	.L_skip_83
     b	.L_skip_84
     .ltorg
 .L_skip_82:
-    ldr	r0, =0x0000112D
+    ldr	r0, =CARD_ZOA
     cmp	r1, r0
     beq	.L_skip_85
     b	.L_skip_84
@@ -502,7 +502,7 @@
     beq	.L_skip_19
     movs	r4, #0
     ldr	r3, =PlayerDuelData
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mov	r2, r8
     mul	r2, r5
     add	r0, r2, r3

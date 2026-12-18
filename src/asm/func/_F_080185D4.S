@@ -40,7 +40,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r1, r4, #7
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r6
     add	r0, r0, r1
     add	r1, r0, r2
@@ -55,7 +55,7 @@
     lsl	r1, r1, #17
     lsr	r1, r1, #16
     add	r1, r1, r0
-    ldr	r2, =0x00001645
+    ldr	r2, =CARD_EXODIA_NECROSS
     mov	sl, r0
     ldrh	r1, [r1, #0]
     cmp	r1, r2
@@ -130,7 +130,7 @@
 .L_skip_5:
     add	r5, #1
     mov	r9, ip
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     add	r0, r7, #0
     mul	r0, r6
     add	r0, ip
@@ -182,7 +182,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r4

@@ -65,7 +65,7 @@
     add	r0, r6, #0
     and	r0, r2
     lsr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r9, r2
     mov	r2, r9
     mul	r2, r0
@@ -77,7 +77,7 @@
     lsr	r0, r0, #16
     add	r0, sl
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000016D8
+    ldr	r0, =CARD_DIMENSION_DISTORTION
     mov	sl, r3
     cmp	r1, r0
     bne	.L_skip_9
@@ -85,14 +85,14 @@
 .L_skip_9:
     cmp	r1, r0
     bgt	.L_skip_11
-    ldr	r0, =0x00001572
+    ldr	r0, =CARD_HIDDEN_SOLDIER
     cmp	r1, r0
     bne	.L_skip_12
     b	.L_skip_13
 .L_skip_12:
     cmp	r1, r0
     bgt	.L_skip_14
-    ldr	r0, =0x00001294
+    ldr	r0, =CARD_CHIMERA_THE_FLYING_MYTHICAL_BEAST
     cmp	r1, r0
     bne	.L_skip_15
     b	.L_skip_16
@@ -103,7 +103,7 @@
     b	.L_skip_18
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x00001642
+    ldr	r0, =CARD_DARK_FLARE_KNIGHT
     cmp	r1, r0
     bne	.L_skip_19
     b	.L_skip_20
@@ -125,7 +125,7 @@
     b	.L_skip_20
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x000017C5
+    ldr	r0, =CARD_PETEN_THE_DARK_CLOWN
     cmp	r1, r0
     beq	.L_skip_20
     cmp	r1, r0
@@ -142,13 +142,13 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
-    ldr	r0, =0x00001795
+    ldr	r0, =CARD_SPIRIT_CALLER
     cmp	r1, r0
     beq	.L_skip_16
     b	.L_skip_18
     .ltorg
 .L_skip_24:
-    ldr	r0, =0x000018D4
+    ldr	r0, =CARD_HERO_SIGNAL
     cmp	r1, r0
     beq	.L_skip_20
     cmp	r1, r0
@@ -161,7 +161,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_28:
-    ldr	r0, =0x0000191E
+    ldr	r0, =CARD_D_D_M_DIFFERENT_DIMENSION_MASTER
     cmp	r1, r0
     beq	.L_skip_29
     b	.L_skip_18
@@ -224,7 +224,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, sl
@@ -263,7 +263,7 @@
     and	r5, r0
     lsl	r0, r5, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6
@@ -341,7 +341,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, sl

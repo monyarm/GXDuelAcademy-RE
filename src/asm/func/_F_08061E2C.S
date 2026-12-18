@@ -11,7 +11,7 @@
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r7
     add	r1, r0, r1
     ldr	r2, =0x00002AA6
@@ -42,7 +42,7 @@
     movs	r6, #0
     movs	r5, #0
     ldr	r3, =PlayerDuelData
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     add	r2, r7, #0
     mul	r2, r4
     add	r0, r2, r3

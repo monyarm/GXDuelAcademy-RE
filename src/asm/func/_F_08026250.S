@@ -322,7 +322,7 @@
     cmp	r0, #0
     beq	.L_skip_15
     ldr	r0, =PlayerDuelData
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     add	r1, r0, r7
     ldr	r0, [r1, #0]
     cmp	r0, #0

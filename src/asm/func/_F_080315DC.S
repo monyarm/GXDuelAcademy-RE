@@ -54,7 +54,7 @@
     cmp	r0, r5
     bne	.L_skip_5
     movs	r6, #0
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     add	r0, r5, #0
     mul	r0, r3
     add	r0, r9
@@ -91,7 +91,7 @@
 .L_skip_7:
     add	r6, #1
     ldr	r4, =PlayerDuelData
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     add	r0, r5, #0
     mul	r0, r3
     add	r0, r0, r4
@@ -118,7 +118,7 @@
     cmp	r0, r5
     bne	.L_skip_10
     movs	r6, #0
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	ip, r1
     mov	r0, ip
     mul	r0, r5
@@ -185,10 +185,10 @@
     lsr	r0, r0, #16
     add	r0, r9
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001181
+    ldr	r0, =CARD_SINISTER_SERPENT
     cmp	r1, r0
     beq	.L_skip_12
-    ldr	r0, =0x00001775
+    ldr	r0, =CARD_RETURN_ZOMBIE
     cmp	r1, r0
     bne	.L_skip_11
 .L_skip_12:
@@ -206,7 +206,7 @@
     add	r6, #1
     ldr	r7, =PlayerDuelData
     mov	r8, r7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	ip, r0
     mov	r0, ip
     mul	r0, r5
@@ -228,20 +228,3 @@
     pop	{r1}
     bx	r1
     .ltorg
-    push	{lr}
-    ldrh	r0, [r0, #0]
-    lsl	r2, r0, #23
-    lsr	r0, r2, #24
-    add	r2, r0, #0
-    movs	r1, #3
-    bl	F_08010814
-    lsl	r0, r0, #16
-    cmp	r0, #0
-    beq	.L_skip_14
-    movs	r0, #1
-    b	.L_return
-.L_skip_14:
-    movs	r0, #0
-.L_return:
-    pop	{r1}
-    bx	r1

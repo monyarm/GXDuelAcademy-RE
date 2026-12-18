@@ -49,12 +49,12 @@
     add	r0, r2, r5
     ldrh	r0, [r0, #0]
     ldr	r3, =CardListData
-    ldr	r2, =0x0000E188
+    ldr	r2, =2 * CARD_LIST_HALF_SIZE
     add	r1, r3, r2
     ldr	r2, [r1, #0]
     lsl	r2, r2, #13
     lsr	r1, r2, #28
-    ldr	r4, =0x000070C4
+    ldr	r4, =CARD_LIST_HALF_SIZE
     mul	r1, r4
     add	r1, r1, r3
     ldr	r5, =0x000070C0

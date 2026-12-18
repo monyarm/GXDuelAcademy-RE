@@ -18,7 +18,7 @@
     and	r6, r0
     ldr	r1, =PlayerDuelData
     mov	r8, r1
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     add	r5, r2, #0
     mul	r5, r3
     mov	r9, r5
@@ -116,7 +116,7 @@
     lsl	r2, r0, #17
     lsr	r0, r2, #16
     add	r0, r0, r1
-    ldr	r1, =0x0000183B
+    ldr	r1, =CARD_HOMUNCULUS_THE_ALCHEMIC_BEING
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_return

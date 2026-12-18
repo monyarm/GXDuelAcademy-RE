@@ -48,7 +48,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x0000161B
+    ldr	r0, =CARD_ARMOR_EXE
     cmp	r1, r0
     beq	.L_skip_11
     b	.L_skip_7
@@ -137,7 +137,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
-    ldr	r0, =0x0000161B
+    ldr	r0, =CARD_ARMOR_EXE
     cmp	r1, r0
     bne	.L_skip_14
 .L_skip_16:

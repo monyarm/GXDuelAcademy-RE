@@ -23,7 +23,7 @@
     movs	r7, #0
     ldr	r2, =PlayerDuelData
     mov	r8, r2
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     add	r3, r8
     mov	sl, r3
     ldr	r4, =card_number_to_id
@@ -34,7 +34,7 @@
     ldr	r0, =ai_group_chain_responses
     add	r0, r5, r0
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000012FF
+    ldr	r0, =CARD_SEVEN_TOOLS_OF_THE_BANDIT
     cmp	r1, r0
     beq	.L_skip_3
     add	r0, #46
@@ -67,7 +67,7 @@
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r8
@@ -76,7 +76,7 @@
     lsr	r0, r0, #16
     add	r0, r9
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001406
+    ldr	r0, =CARD_BURNING_LAND
     cmp	r1, r0
     beq	.L_skip_7
     cmp	r1, r0
@@ -95,7 +95,7 @@
     lsl	r0, r0, #5
     b	.L_skip_10
 .L_skip_8:
-    ldr	r0, =0x000017AF
+    ldr	r0, =CARD_THE_FIRST_SARCOPHAGUS
     cmp	r1, r0
     beq	.L_skip_7
     cmp	r1, r0
@@ -107,7 +107,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x000017BF
+    ldr	r0, =CARD_PYRAMID_OF_LIGHT
     cmp	r1, r0
     bne	.L_skip_5
 .L_skip_7:

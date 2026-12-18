@@ -23,7 +23,7 @@
     ldrb	r4, [r4, #0]
     lsl	r4, r4, #31
     lsr	r4, r4, #31
-    ldr	r0, =0x000013EA
+    ldr	r0, =CARD_ORD_5098
     bl	F_080DD72C
     add	r1, r0, #0
     lsl	r1, r1, #16
@@ -58,7 +58,7 @@
     .ltorg
 .L_skip_5:
     ldr	r4, =str_select_monster_to_equip_5_s_7
-    ldr	r0, =0x000013EA
+    ldr	r0, =CARD_ORD_5098
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -110,27 +110,3 @@
     pop	{r1}
     bx	r1
     .hword 0x0000
-    push	{lr}
-    add	r1, r0, #0
-    movs	r0, #8
-    ldrb	r2, [r1, #2]
-    and	r0, r2
-    cmp	r0, #0
-    bne	.L_skip_10
-    movs	r0, #1
-    ldrb	r1, [r1, #0]
-    and	r0, r1
-    movs	r1, #36
-    cmp	r0, #0
-    beq	.L_skip_11
-    ldr	r1, =0x00008024
-.L_skip_11:
-    add	r0, r1, #0
-    bl	F_080220D4
-.L_skip_10:
-    movs	r0, #0
-    pop	{r1}
-    bx	r1
-    .ltorg
-    movs	r0, #0
-    bx	lr

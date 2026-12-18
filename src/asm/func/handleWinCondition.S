@@ -49,13 +49,13 @@ HandleWinCondition:
     ldr	r3, [r6, #0]
     cmp	r3, #0
     beq	.L_skip_3
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     add	r0, r6, r2
     ldr	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_4
 .L_skip_3:
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r4, r6, r0
     ldr	r0, [r4, #0]
     cmp	r3, r0

@@ -12,7 +12,7 @@
     bl	CleanupCardActions
     movs	r5, #0
     ldr	r1, =PlayerDuelData
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r4, r3
     add	r2, r4, r1
     ldrh	r6, [r2, #28]

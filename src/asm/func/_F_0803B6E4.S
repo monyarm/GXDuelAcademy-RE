@@ -4,7 +4,7 @@
     add	r5, r0, #0
     ldr	r6, =PlayerDuelData
     movs	r4, #1
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     movs	r0, #8
     ldrb	r1, [r5, #2]
     and	r0, r1

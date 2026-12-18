@@ -110,7 +110,7 @@
     beq	.L_skip_2
     ldr	r1, =CardListScreen
     ldr	r0, =CardListData
-    ldr	r2, =0x0000E188
+    ldr	r2, =2 * CARD_LIST_HALF_SIZE
     add	r0, r0, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

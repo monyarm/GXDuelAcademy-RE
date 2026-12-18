@@ -205,7 +205,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r7
@@ -214,10 +214,10 @@
     lsr	r0, r0, #16
     add	r0, r8
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00000FC9
+    ldr	r0, =CARD_DARK_MAGICIAN
     cmp	r1, r0
     beq	.L_skip_10
-    ldr	r0, =0x0000142D
+    ldr	r0, =CARD_ORD_5165
     cmp	r1, r0
     bne	.L_skip_9
 .L_skip_10:
@@ -271,7 +271,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r9
@@ -301,7 +301,7 @@
     b	.L_case_2
 .L_skip_13:
     ldr	r4, =str_will_you_special_summon_5_s_7_to_the_fie
-    ldr	r0, =0x0000146E
+    ldr	r0, =CARD_DARK_SAGE
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -342,7 +342,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -361,7 +361,7 @@
     .ltorg
 .L_skip_15:
     ldr	r4, =str_select_5_s_7_to_offer
-    ldr	r0, =0x00000FC9
+    ldr	r0, =CARD_DARK_MAGICIAN
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -394,7 +394,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r4
@@ -403,17 +403,17 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00000FC9
+    ldr	r0, =CARD_DARK_MAGICIAN
     cmp	r1, r0
     beq	.L_skip_17
-    ldr	r0, =0x0000142D
+    ldr	r0, =CARD_ORD_5165
     cmp	r1, r0
     bne	.L_skip_16
 .L_skip_17:
     ldrb	r6, [r6, #0]
     lsl	r4, r6, #31
     lsr	r4, r4, #31
-    ldr	r0, =0x0000146E
+    ldr	r0, =CARD_DARK_SAGE
     bl	F_080DD72C
     add	r2, r0, #0
     lsl	r2, r2, #16
@@ -454,7 +454,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4

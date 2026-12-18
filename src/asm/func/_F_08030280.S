@@ -14,7 +14,7 @@
     movs	r0, #128
     and	r0, r1
     asr	r0, r0, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r2, r2, r0
     add	r2, r2, r7

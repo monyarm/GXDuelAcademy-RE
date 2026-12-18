@@ -99,35 +99,35 @@ ShowEffectActivationDialogue:
     beq	.L_skip_8
     b	.L_case
 .L_skip_7:
-    ldr	r0, =0x000010F7
+    ldr	r0, =CARD_RAIGEKI
     bl	F_08072A34
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_case
-    ldr	r0, =0x000010F6
+    ldr	r0, =CARD_DARK_HOLE
     bl	F_08072A34
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_case
-    ldr	r0, =0x00001317
+    ldr	r0, =CARD_MIRROR_FORCE
     bl	F_08072A34
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_case
-    ldr	r0, =0x000012C4
+    ldr	r0, =CARD_NEGATE_ATTACK
     bl	F_08072A34
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_case
-    ldr	r0, =0x000012E5
+    ldr	r0, =CARD_POLYMERIZATION
     bl	F_08072A34
     b	.L_case
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x000018FE
+    ldr	r0, =CARD_POWER_BOND
     bl	F_08072A34
-    ldr	r0, =0x000018F6
+    ldr	r0, =CARD_CYBER_DRAGON
     bl	F_08072A34
 .L_case:
     ldr	r2, =char_duel_quote_table

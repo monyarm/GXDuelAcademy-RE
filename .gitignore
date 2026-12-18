@@ -72,6 +72,10 @@ RE/PreviousGames/repos/
 /src/data/demo_duels.json
 /src/data/exam.json
 /src/data/field_positions.json
+/src/data/field_grid.json
+/src/data/pda_points.json
+/src/data/island_areas.json
+/src/data/lessons.json
 /src/data/field_stamps.json
 /src/data/pda_mails.json
 /src/data/help_texts.json

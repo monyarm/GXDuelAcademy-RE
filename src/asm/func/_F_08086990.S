@@ -36,7 +36,7 @@
     b	.L_return
 .L_skip_3:
     ldr	r3, =CardListData
-    ldr	r1, =0x0000E188
+    ldr	r1, =2 * CARD_LIST_HALF_SIZE
     add	r0, r3, r1
     ldr	r2, [r0, #0]
     lsl	r2, r2, #13
@@ -59,7 +59,7 @@
     lsr	r0, r0, #24
     add	r6, r1, r0
     lsr	r0, r2, #28
-    ldr	r4, =0x000070C4
+    ldr	r4, =CARD_LIST_HALF_SIZE
     mul	r0, r4
     add	r0, r0, r3
     ldr	r1, =0x000070C0
@@ -128,12 +128,12 @@
     add	r0, ip
     ldrh	r6, [r0, #0]
     ldr	r2, =CardListData
-    ldr	r1, =0x0000E188
+    ldr	r1, =2 * CARD_LIST_HALF_SIZE
     add	r0, r2, r1
     ldr	r1, [r0, #0]
     lsl	r1, r1, #13
     lsr	r0, r1, #28
-    ldr	r3, =0x000070C4
+    ldr	r3, =CARD_LIST_HALF_SIZE
     mul	r0, r3
     add	r0, r0, r2
     ldr	r4, =0x000070C0

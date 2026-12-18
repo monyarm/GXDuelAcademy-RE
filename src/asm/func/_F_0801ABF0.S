@@ -62,7 +62,7 @@
     bl	DrawDialogueNumber
     ldr	r2, =PlayerDuelData
     mov	r9, r2
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r5, #0
     mul	r2, r0
     mov	r1, r9

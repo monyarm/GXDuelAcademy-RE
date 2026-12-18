@@ -32,7 +32,7 @@
     ldr	r0, [r2, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #31
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r4
     add	r1, r1, r0
     add	r1, ip

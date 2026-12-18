@@ -11,7 +11,7 @@
     ldrh	r1, [r2, #2]
     orr	r0, r1
     str	r0, [r4, #0]
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r1, r4, r0
     ldrh	r0, [r2, #6]
     str	r0, [r1, #0]

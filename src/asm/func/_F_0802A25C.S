@@ -19,7 +19,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -64,7 +64,7 @@
     lsl	r0, r7, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000123D
+    ldr	r0, =CARD_BREATH_OF_LIGHT
     cmp	r1, r0
     beq	.L_skip_4
     cmp	r1, r0
@@ -80,7 +80,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x0000123A
+    ldr	r0, =CARD_ACID_RAIN
     cmp	r1, r0
     beq	.L_skip_9
     add	r0, #2
@@ -90,7 +90,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x00001304
+    ldr	r0, =CARD_LAST_DAY_OF_WITCH
     cmp	r1, r0
     beq	.L_skip_11
     cmp	r1, r0
@@ -102,10 +102,10 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x00001305
+    ldr	r0, =CARD_EXILE_OF_THE_WICKED
     cmp	r1, r0
     beq	.L_skip_14
-    ldr	r0, =0x0000166D
+    ldr	r0, =CARD_REALLY_ETERNAL_REST
     cmp	r1, r0
     beq	.L_skip_6
     b	.L_skip_2
@@ -123,7 +123,7 @@
     and	r0, r6
     lsl	r1, r0, #2
     add	r1, r1, r0
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     lsl	r4, r1, #4
     movs	r0, #128
     and	r0, r6

@@ -14,7 +14,7 @@
     movs	r7, #0
 .L_skip:
     ldr	r5, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	sl, r0
     mov	r1, r8
     mul	r1, r0
@@ -76,7 +76,7 @@
     bgt	.L_loop
 .L_skip_3:
     ldr	r5, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r9, r0
     mov	r2, r8
     mul	r2, r0
@@ -137,18 +137,18 @@
     lsr	r0, r2, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000183B
+    ldr	r0, =CARD_HOMUNCULUS_THE_ALCHEMIC_BEING
     cmp	r1, r0
     beq	.L_skip_4
     cmp	r1, r0
     bgt	.L_skip_5
-    ldr	r0, =0x000012BB
+    ldr	r0, =CARD_COPYCAT
     cmp	r1, r0
     beq	.L_skip_6
     b	.L_skip_7
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x000018B4
+    ldr	r0, =CARD_MEGAROCK_DRAGON
     cmp	r1, r0
     beq	.L_skip_8
     add	r0, #71
@@ -164,7 +164,7 @@
     and	r0, r6
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5

@@ -15,7 +15,7 @@
     str	r0, [sp, #0]
     movs	r1, #0
     str	r1, [sp, #4]
-    ldr	r0, =0x000070C4
+    ldr	r0, =CARD_LIST_HALF_SIZE
     mov	r2, r9
     mul	r2, r0
     add	r0, r2, #0

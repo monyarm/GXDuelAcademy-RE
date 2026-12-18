@@ -9,7 +9,7 @@
     cmp	r0, #0
     bne	.L_skip
     ldr	r4, =str_select_monster_equipped_with_5_s_7_to_re
-    ldr	r0, =0x00001318
+    ldr	r0, =CARD_ORD_4888
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16

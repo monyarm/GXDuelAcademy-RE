@@ -24,7 +24,7 @@
     and	r0, r6
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     mov	r0, r9
@@ -66,10 +66,10 @@
     lsr	r0, r0, #16
     add	r0, ip
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000012B1
+    ldr	r0, =CARD_THE_LAST_WARRIOR_FROM_ANOTHER_PLANET
     cmp	r1, r0
     beq	.L_skip_2
-    ldr	r0, =0x000016E3
+    ldr	r0, =CARD_ORD_5859
     cmp	r1, r0
     bne	.L_skip_3
     lsr	r0, r7, #24

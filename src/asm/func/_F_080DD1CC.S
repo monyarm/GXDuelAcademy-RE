@@ -27,7 +27,7 @@
     lsl	r1, r2, #1
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
-    ldr	r0, =0x000015FA
+    ldr	r0, =CARD_YZ_TANK_DRAGON
     cmp	r1, r0
     bgt	.L_skip_5
     sub	r0, #1
@@ -35,14 +35,14 @@
     blt	.L_skip_6
     b	.L_skip_4
 .L_skip_6:
-    ldr	r0, =0x000014DA
+    ldr	r0, =CARD_ORD_5338
     cmp	r1, r0
     bne	.L_skip_7
     b	.L_skip_4
 .L_skip_7:
     cmp	r1, r0
     bgt	.L_skip_8
-    ldr	r0, =0x000012B1
+    ldr	r0, =CARD_THE_LAST_WARRIOR_FROM_ANOTHER_PLANET
     cmp	r1, r0
     bne	.L_skip_9
     b	.L_skip_4
@@ -64,7 +64,7 @@
     b	.L_skip_13
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x000014B6
+    ldr	r0, =CARD_ORD_5302
     cmp	r1, r0
     beq	.L_skip_4
     cmp	r1, r0
@@ -78,7 +78,7 @@
     b	.L_skip_13
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x0000157E
+    ldr	r0, =CARD_F_G_D
     cmp	r1, r0
     bgt	.L_skip_15
     sub	r0, #1
@@ -88,7 +88,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x000015B1
+    ldr	r0, =CARD_XY_DRAGON_CANNON
     cmp	r1, r0
     beq	.L_skip_4
     cmp	r1, r0
@@ -98,7 +98,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x000015B4
+    ldr	r0, =CARD_XYZ_DRAGON_CANNON
     cmp	r1, r0
     beq	.L_skip_4
     add	r0, #44
@@ -106,13 +106,13 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x0000183D
+    ldr	r0, =CARD_MOKEY_MOKEY_KING
     cmp	r1, r0
     bgt	.L_skip_18
     sub	r0, #1
     cmp	r1, r0
     bge	.L_skip_4
-    ldr	r0, =0x00001642
+    ldr	r0, =CARD_DARK_FLARE_KNIGHT
     cmp	r1, r0
     bgt	.L_skip_19
     sub	r0, #1
@@ -122,7 +122,7 @@
     b	.L_skip_13
     .ltorg
 .L_skip_19:
-    ldr	r0, =0x00001695
+    ldr	r0, =CARD_LEGENDARY_FLAME_LORD
     cmp	r1, r0
     blt	.L_skip_2
     add	r0, #1
@@ -135,7 +135,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip_18:
-    ldr	r0, =0x000018C9
+    ldr	r0, =CARD_ELEMENTAL_HERO_THUNDER_GIANT
     cmp	r1, r0
     bgt	.L_skip_20
     sub	r0, #3
@@ -152,7 +152,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
-    ldr	r0, =0x000018FB
+    ldr	r0, =CARD_UFOROID_FIGHTER
     cmp	r1, r0
     blt	.L_skip_2
     add	r0, #2

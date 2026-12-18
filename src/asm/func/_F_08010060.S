@@ -8,7 +8,7 @@
     sub	sp, #4
     mov	r8, r0
     ldr	r5, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r3, r8
     mul	r3, r0
     add	r4, r3, r5
@@ -57,7 +57,7 @@
 .L_skip_3:
     movs	r5, #0
     ldr	r3, =PlayerDuelData
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mov	r2, r8
     mul	r2, r4
     add	r1, r2, r3
@@ -148,31 +148,31 @@
     ldr	r4, [pc, #84]
     add	r0, r4, #0
     bl	F_08072A34
-    ldr	r0, =0x000018A6
+    ldr	r0, =CARD_ELEMENTAL_HERO_AVIAN
     bl	F_08072A34
-    ldr	r0, =0x000018A7
+    ldr	r0, =CARD_ELEMENTAL_HERO_BURSTINATRIX
     bl	F_08072A34
-    ldr	r0, =0x000018FF
+    ldr	r0, =CARD_SKYSCRAPER
     bl	F_08072A34
     mov	r6, sl
     cmp	r6, #0
     bne	.L_skip_2
-    ldr	r0, =0x000010F7
+    ldr	r0, =CARD_RAIGEKI
     bl	F_08072A34
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r0, =0x000010F6
+    ldr	r0, =CARD_DARK_HOLE
     bl	F_08072A34
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r0, =0x00001317
+    ldr	r0, =CARD_MIRROR_FORCE
     bl	F_08072A34
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r0, =0x000012C4
+    ldr	r0, =CARD_NEGATE_ATTACK
     bl	F_08072A34
     lsl	r0, r0, #16
     cmp	r0, #0
@@ -189,11 +189,11 @@
     bl	F_08072A34
     add	r0, r4, #0
     bl	F_08072A34
-    ldr	r0, =0x000018FE
+    ldr	r0, =CARD_POWER_BOND
     bl	F_08072A34
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r0, =0x000012E5
+    ldr	r0, =CARD_POLYMERIZATION
     bl	F_08072A34
 .L_skip_2:
     add	sp, #4

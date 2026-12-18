@@ -27,7 +27,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r2, =PlayerDuelData
@@ -58,7 +58,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -96,7 +96,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r4
     add	r1, r1, r0
     ldr	r2, =PlayerDuelData
@@ -181,7 +181,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0
@@ -193,12 +193,12 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000013EA
+    ldr	r0, =CARD_ORD_5098
     cmp	r1, r0
     beq	.L_skip_8
     cmp	r1, r0
     bgt	.L_skip_9
-    ldr	r0, =0x00001102
+    ldr	r0, =CARD_SWORDS_OF_REVEALING_LIGHT
     cmp	r1, r0
     beq	.L_skip_8
     cmp	r1, r0
@@ -225,7 +225,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x00001809
+    ldr	r0, =CARD_RED_GADGET_STRONGHOLD
     cmp	r1, r0
     bne	.L_skip_7
     lsr	r1, r5, #24
@@ -270,7 +270,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r2, =PlayerDuelData
@@ -280,18 +280,18 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r3, [r0, #0]
-    ldr	r0, =0x000015E6
+    ldr	r0, =CARD_AUTONOMOUS_ACTION_UNIT
     cmp	r3, r0
     beq	.L_skip_13
     cmp	r3, r0
     bgt	.L_skip_14
-    ldr	r0, =0x00001366
+    ldr	r0, =CARD_PREMATURE_BURIAL
     cmp	r3, r0
     beq	.L_skip_13
     b	.L_skip_15
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x00001881
+    ldr	r0, =CARD_RE_FUSION
     cmp	r3, r0
     bgt	.L_skip_15
     sub	r0, #1

@@ -13,7 +13,7 @@
     .ltorg
 .L_skip:
     ldr	r4, =UnkRam_02024D58
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     add	r0, r4, #0
     add	r1, r5, #0
     bl	FastClearMemory
@@ -28,7 +28,7 @@
     .ltorg
 .L_skip_2:
     ldr	r4, =UnkRam_02024D58
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     add	r0, r4, #0
     add	r1, r5, #0
     bl	FastClearMemory

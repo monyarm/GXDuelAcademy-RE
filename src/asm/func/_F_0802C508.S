@@ -13,7 +13,7 @@
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r3, r3, r1
     add	r3, r3, r5
@@ -38,7 +38,7 @@
     lsl	r1, r3, #17
     lsr	r1, r1, #16
     add	r1, r1, r0
-    ldr	r0, =0x00001806
+    ldr	r0, =CARD_TRICKY
     ldrh	r1, [r1, #0]
     cmp	r1, r0
     beq	.L_skip_2
@@ -65,7 +65,7 @@
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r3, r3, r1
     add	r3, r3, r5

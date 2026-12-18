@@ -43,7 +43,7 @@
     lsl	r1, r4, #1
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
-    ldr	r0, =0x000016C9
+    ldr	r0, =CARD_CHAOS_SORCERER
     cmp	r1, r0
     bgt	.L_skip_7
     sub	r0, #4
@@ -51,7 +51,7 @@
     blt	.L_skip_8
     b	.L_skip_5
 .L_skip_8:
-    ldr	r0, =0x00001466
+    ldr	r0, =CARD_ORD_5222
     cmp	r1, r0
     bne	.L_skip_9
     b	.L_skip_5
@@ -65,7 +65,7 @@
 .L_skip_11:
     cmp	r1, r0
     bgt	.L_skip_12
-    ldr	r0, =0x00000FE5
+    ldr	r0, =CARD_HARPIE_LADY_SISTERS
     cmp	r1, r0
     bne	.L_skip_13
     b	.L_skip_5
@@ -81,7 +81,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x0000128C
+    ldr	r0, =CARD_RED_EYES_BLACK_METAL_DRAGON
     cmp	r1, r0
     bne	.L_skip_17
     b	.L_skip_5
@@ -97,7 +97,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_18:
-    ldr	r0, =0x0000138A
+    ldr	r0, =CARD_VALKYRION_THE_MAGNA_WARRIOR
     cmp	r1, r0
     bne	.L_skip_20
     b	.L_skip_5
@@ -106,7 +106,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x00001578
+    ldr	r0, =CARD_LAVA_GOLEM
     cmp	r1, r0
     bne	.L_skip_21
     b	.L_skip_5
@@ -126,7 +126,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
-    ldr	r0, =0x000014FC
+    ldr	r0, =CARD_GRADIUS_OPTION
     cmp	r1, r0
     bne	.L_skip_25
     b	.L_skip_5
@@ -135,7 +135,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_22:
-    ldr	r0, =0x00001645
+    ldr	r0, =CARD_EXODIA_NECROSS
     cmp	r1, r0
     bgt	.L_skip_26
     sub	r0, #2
@@ -145,7 +145,7 @@
     b	.L_skip_16
     .ltorg
 .L_skip_26:
-    ldr	r0, =0x0000167C
+    ldr	r0, =CARD_DARK_MAGICIAN_KNIGHT
     cmp	r1, r0
     beq	.L_skip_5
     add	r0, #21
@@ -203,7 +203,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
-    ldr	r0, =0x000018AC
+    ldr	r0, =CARD_ANCIENT_GEAR_BEAST
     cmp	r1, r0
     bgt	.L_skip_31
     sub	r0, #1
@@ -247,7 +247,7 @@
     beq	.L_skip_5
     b	.L_skip_2
 .L_skip_33:
-    ldr	r0, =0x000018E8
+    ldr	r0, =CARD_OCEAN_DRAGON_LORD_NEO_DAEDALUS
     cmp	r1, r0
     beq	.L_skip_5
     add	r0, #30

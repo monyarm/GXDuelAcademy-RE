@@ -76,7 +76,7 @@
     ldr	r3, =PlayerDuelData
     movs	r0, #1
     sub	r0, r0, r6
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r0
     add	r1, r1, r3
     mov	r2, r8

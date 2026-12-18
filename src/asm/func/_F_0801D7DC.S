@@ -19,7 +19,7 @@
     movs	r1, #24
     orr	r0, r1
     strb	r0, [r3, #0]
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r3, r4, #0
     mul	r3, r0
     add	r1, r3, r2
@@ -47,7 +47,7 @@
     cmp	r7, #0
     bge	.L_loop
     ldr	r0, =PlayerDuelData
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     add	r1, r4, #0
     mul	r1, r3
     add	r1, r1, r0
@@ -69,7 +69,7 @@
     mov	r9, r0
 .L_loop_7:
     ldr	r7, =PlayerDuelData
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mov	r0, r9
     mul	r0, r1
     add	r6, r0, r7
@@ -197,7 +197,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r1, r4, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     mov	r3, sl
@@ -227,7 +227,7 @@
     lsl	r0, r5, #17
     lsr	r0, r0, #16
     add	r0, r8
-    ldr	r1, =0x000017C9
+    ldr	r1, =CARD_THEINEN_THE_GREAT_SPHINX
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_2
@@ -265,7 +265,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r1, r4, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r0, r0, r1
     add	r2, r0, r5
@@ -303,7 +303,7 @@
     ble	.L_loop_3
     movs	r6, #0
     ldr	r3, =PlayerDuelData
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r1, r9
     mul	r1, r2
     add	r1, r1, r3
@@ -318,7 +318,7 @@
     cmp	r6, r0
     bge	.L_skip_6
     mov	r8, sl
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r7, r9
     mul	r7, r0
     add	r5, r7, r3
@@ -349,7 +349,7 @@
     blt	.L_loop_4
 .L_skip_6:
     movs	r6, #0
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mov	r0, r9
     mul	r0, r3
     add	r0, sl
@@ -389,7 +389,7 @@
     blt	.L_loop_5
 .L_skip_8:
     movs	r6, #0
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mov	r0, r9
     mul	r0, r4
     add	r0, sl

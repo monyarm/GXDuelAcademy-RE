@@ -36,7 +36,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -45,25 +45,25 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001624
+    ldr	r0, =CARD_PITCH_BLACK_POWER_STONE
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
     bgt	.L_skip_2
-    ldr	r0, =0x000012F3
+    ldr	r0, =CARD_ORD_4851
     cmp	r1, r0
     beq	.L_skip
-    ldr	r0, =0x0000146F
+    ldr	r0, =CARD_CATHEDRAL_OF_NOBLES
     cmp	r1, r0
     beq	.L_skip
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x00001627
+    ldr	r0, =CARD_MASS_DRIVER
     cmp	r1, r0
     beq	.L_skip
-    ldr	r0, =0x00001909
+    ldr	r0, =CARD_SPARK_GUN
     cmp	r1, r0
     bne	.L_skip_3
 .L_skip:
@@ -76,7 +76,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

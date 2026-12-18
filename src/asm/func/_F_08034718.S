@@ -9,7 +9,7 @@
     ldrb	r4, [r4, #0]
     lsl	r0, r4, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r0, r0, r2
     ldrh	r0, [r0, #28]
@@ -27,18 +27,3 @@
     pop	{r4}
     pop	{r1}
     bx	r1
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =0x0000562E
-    add	r1, r1, r0
-    movs	r0, #28
-    ldrb	r1, [r1, #0]
-    and	r0, r1
-    cmp	r0, #8
-    beq	.L_skip_3
-    movs	r0, #0
-    b	.L_return_2
-    .ltorg
-.L_skip_3:
-    movs	r0, #1
-.L_return_2:
-    bx	lr

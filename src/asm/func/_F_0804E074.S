@@ -15,7 +15,7 @@
     ldr	r3, =PlayerDuelData
     lsr	r1, r1, #31
     sub	r2, r2, r1
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r2, r1
     add	r2, r2, r3
     ldrb	r1, [r2, #31]

@@ -26,7 +26,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	sl, r2
     mov	r3, sl
     mul	r3, r0
@@ -248,7 +248,7 @@
     lsl	r0, r6, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000135A
+    ldr	r0, =CARD_ATTACK_AND_RECEIVE
     cmp	r1, r0
     beq	.L_skip_11
     cmp	r1, r0
@@ -258,7 +258,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x0000138F
+    ldr	r0, =CARD_SEBEK_S_BLESSING
     cmp	r1, r0
     beq	.L_skip_11
     ldr	r0, =0x000017CA
@@ -278,7 +278,7 @@
     lsl	r1, r6, #1
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
-    ldr	r0, =0x000013A7
+    ldr	r0, =CARD_INJECTION_FAIRY_LILY
     cmp	r1, r0
     beq	.L_skip_11
     ldr	r0, =0x00001524
@@ -301,7 +301,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -387,7 +387,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -396,7 +396,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000114F
+    ldr	r0, =CARD_THUNDER_DRAGON
     cmp	r1, r0
     bne	.L_skip_20
     b	.L_skip_19
@@ -437,7 +437,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r1, r9
@@ -540,7 +540,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0
@@ -643,7 +643,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	sl, r2
     mov	r2, sl
     mul	r2, r0
@@ -655,12 +655,12 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001624
+    ldr	r0, =CARD_PITCH_BLACK_POWER_STONE
     cmp	r1, r0
     beq	.L_skip_28
     cmp	r1, r0
     bgt	.L_skip_29
-    ldr	r0, =0x00001367
+    ldr	r0, =CARD_INSPECTION
     cmp	r1, r0
     bne	.L_skip_30
     b	.L_skip_31
@@ -672,10 +672,10 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_32:
-    ldr	r0, =0x0000146F
+    ldr	r0, =CARD_CATHEDRAL_OF_NOBLES
     cmp	r1, r0
     beq	.L_skip_28
-    ldr	r0, =0x000015EE
+    ldr	r0, =CARD_WAVE_MOTION_CANNON
     cmp	r1, r0
     bne	.L_skip_34
     b	.L_skip_35
@@ -683,7 +683,7 @@
     b	.L_skip_36
     .ltorg
 .L_skip_29:
-    ldr	r0, =0x00001628
+    ldr	r0, =CARD_SENRI_EYE
     cmp	r1, r0
     beq	.L_skip_31
     cmp	r1, r0
@@ -696,10 +696,10 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_37:
-    ldr	r0, =0x000016D5
+    ldr	r0, =CARD_RECYCLE
     cmp	r1, r0
     beq	.L_skip_31
-    ldr	r0, =0x00001909
+    ldr	r0, =CARD_SPARK_GUN
     cmp	r1, r0
     beq	.L_skip_28
     b	.L_skip_36
@@ -735,7 +735,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0
@@ -871,7 +871,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -902,7 +902,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -934,7 +934,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -960,7 +960,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

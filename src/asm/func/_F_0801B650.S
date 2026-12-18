@@ -29,7 +29,7 @@
     and	r5, r1
     lsl	r5, r5, #16
     lsr	r5, r5, #23
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r5
     add	r0, r0, r1
     add	r0, r0, r2
@@ -38,22 +38,22 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000015D2
+    ldr	r0, =CARD_GIANT_ORC
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
     bgt	.L_skip_2
-    ldr	r0, =0x00001419
+    ldr	r0, =CARD_GOBLIN_ATTACK_FORCE
     cmp	r1, r0
     beq	.L_skip
-    ldr	r0, =0x00001566
+    ldr	r0, =CARD_TOON_GOBLIN_ATTACK_FORCE
     cmp	r1, r0
     beq	.L_skip
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x00001912
+    ldr	r0, =CARD_GOBLIN_ELITE_ATTACK_FORCE
     cmp	r1, r0
     beq	.L_skip
     add	r0, #3

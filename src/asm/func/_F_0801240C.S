@@ -9,7 +9,7 @@
     ldrh	r4, [r2, #0]
     lsl	r1, r4, #1
     add	r1, r1, r0
-    ldr	r0, =0x000018C7
+    ldr	r0, =CARD_ELEMENTAL_MISTRESS_DORIADO
     ldrb	r2, [r2, #2]
     ldrh	r1, [r1, #0]
     cmp	r1, r0

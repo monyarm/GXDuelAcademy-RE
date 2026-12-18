@@ -35,7 +35,7 @@
     cmp	r1, #2
     bne	.L_skip
     ldr	r0, =CardListData
-    ldr	r1, =0x0000E188
+    ldr	r1, =2 * CARD_LIST_HALF_SIZE
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     movs	r1, #240

@@ -31,7 +31,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -40,12 +40,12 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000012E8
+    ldr	r0, =CARD_BLUE_MEDICINE
     cmp	r1, r0
     beq	.L_skip_3
     cmp	r1, r0
     bgt	.L_skip_4
-    ldr	r0, =0x000010FA
+    ldr	r0, =CARD_GOBLIN_S_SECRET_REMEDY
     cmp	r1, r0
     beq	.L_skip_5
     cmp	r1, r0
@@ -61,19 +61,19 @@
     b	.L_skip_2
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x000010FC
+    ldr	r0, =CARD_DIAN_KETO_THE_CURE_MASTER
     cmp	r1, r0
     beq	.L_skip_9
     cmp	r1, r0
     blt	.L_skip_10
-    ldr	r0, =0x000012A2
+    ldr	r0, =CARD_SKULL_MARK_LADYBUG
     cmp	r1, r0
     beq	.L_skip_9
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x000014F3
+    ldr	r0, =CARD_ZOLGA
     cmp	r1, r0
     beq	.L_skip_11
     cmp	r1, r0
@@ -89,13 +89,13 @@
     b	.L_skip_2
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x00001459
+    ldr	r0, =CARD_MARIE_THE_FALLEN_ONE
     cmp	r1, r0
     beq	.L_skip_7
     b	.L_skip_2
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x000016F5
+    ldr	r0, =CARD_BURNING_ALGAE
     cmp	r1, r0
     bne	.L_skip_15
     b	.L_skip_16
@@ -111,7 +111,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x0000175A
+    ldr	r0, =CARD_MYSTIK_WOK
     cmp	r1, r0
     bne	.L_skip_20
     b	.L_skip_21
@@ -207,7 +207,7 @@
     add	r0, r0, r4
     add	r0, #12
     str	r0, [sp, #8]
-    ldr	r0, =0x0000144D
+    ldr	r0, =CARD_FIRE_PRINCESS
     movs	r1, #255
     movs	r3, #1
     bl	F_08010A30

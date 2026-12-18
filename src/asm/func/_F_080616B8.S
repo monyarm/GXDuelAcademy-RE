@@ -19,7 +19,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -30,7 +30,7 @@
     add	r2, r0, #0
     cmp	r2, #0
     blt	.L_skip_2
-    ldr	r1, =D_097D9BEC
+    ldr	r1, =card_effect_table
     lsl	r0, r2, #3
     sub	r0, r0, r2
     lsl	r0, r0, #2

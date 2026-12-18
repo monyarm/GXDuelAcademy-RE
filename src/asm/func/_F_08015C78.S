@@ -11,7 +11,7 @@
     movs	r1, #128
     and	r1, r0
     asr	r1, r1, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r3
@@ -26,7 +26,7 @@
     beq	.L_skip
     cmp	r1, r0
     bgt	.L_skip_2
-    ldr	r0, =0x00001337
+    ldr	r0, =CARD_KARATE_MAN
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -40,7 +40,7 @@
     b	.L_skip_5
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x00001284
+    ldr	r0, =CARD_THOUSAND_EYES_RESTRICT
     cmp	r1, r0
     beq	.L_skip
     add	r0, #9
@@ -48,19 +48,19 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x000016C9
+    ldr	r0, =CARD_CHAOS_SORCERER
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
     bgt	.L_skip_6
-    ldr	r0, =0x00001482
+    ldr	r0, =CARD_BAZOO_THE_SOUL_EATER
     cmp	r1, r0
     beq	.L_skip
     ldr	r0, =0x00001696
     b	.L_skip_5
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x0000174C
+    ldr	r0, =CARD_BLOWBACK_DRAGON
     cmp	r1, r0
     beq	.L_skip
     add	r0, #67
@@ -68,7 +68,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x000018C9
+    ldr	r0, =CARD_ELEMENTAL_HERO_THUNDER_GIANT
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -86,7 +86,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x00001878
+    ldr	r0, =CARD_GATLING_DRAGON
     cmp	r1, r0
     beq	.L_skip
     add	r0, #78
@@ -97,7 +97,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x00001913
+    ldr	r0, =CARD_B_E_S_CRYSTAL_CORE
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -111,7 +111,7 @@
     b	.L_skip
     .ltorg
 .L_skip_10:
-    ldr	r0, =0x00001916
+    ldr	r0, =CARD_PROTECTIVE_SOUL_AILIN
     cmp	r1, r0
     beq	.L_skip
     add	r0, #8

@@ -135,7 +135,7 @@
     ldr	r2, =SysState
     str	r2, [sp, #8]
 .L_loop_3:
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     ldr	r3, =UnkRam_02022254
     add	r0, r0, r3
@@ -171,7 +171,7 @@
     beq	.L_skip_11
     b	.L_skip_10
 .L_skip_11:
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     ldr	r2, =UnkRam_02022254
     add	r0, r0, r2

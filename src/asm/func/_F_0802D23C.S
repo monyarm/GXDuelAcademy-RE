@@ -42,7 +42,7 @@
     lsl	r0, r0, #4
     movs	r4, #128
     lsr	r1, r3, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	ip, r2
     mov	r7, ip
     mul	r7, r1
@@ -61,7 +61,7 @@
     lsl	r1, r7, #17
     lsr	r1, r1, #16
     add	r1, r1, r0
-    ldr	r0, =0x00001862
+    ldr	r0, =CARD_MAJI_GIRE_PANDA
     ldrh	r1, [r1, #0]
     cmp	r1, r0
     bne	.L_skip

@@ -51,7 +51,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, ip
@@ -60,12 +60,12 @@
     lsr	r0, r0, #16
     add	r0, r8
     ldrh	r3, [r0, #0]
-    ldr	r0, =0x0000149C
+    ldr	r0, =CARD_FUSION_GATE
     cmp	r3, r0
     beq	.L_skip_3
     cmp	r3, r0
     ble	.L_skip_4
-    ldr	r0, =0x000018FE
+    ldr	r0, =CARD_POWER_BOND
     cmp	r3, r0
     beq	.L_skip_3
     cmp	r3, r0
@@ -79,7 +79,7 @@
     b	.L_skip_3
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x000012E5
+    ldr	r0, =CARD_POLYMERIZATION
     cmp	r3, r0
     beq	.L_skip_3
     add	r0, #30
@@ -117,7 +117,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3
@@ -125,7 +125,7 @@
     lsl	r0, r0, #17
     lsr	r0, r0, #16
     add	r0, r0, r4
-    ldr	r1, =0x0000188D
+    ldr	r1, =CARD_ELEMENTAL_BURST
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     beq	.L_skip_3
@@ -144,7 +144,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3
@@ -153,12 +153,12 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000188D
+    ldr	r0, =CARD_ELEMENTAL_BURST
     cmp	r1, r0
     beq	.L_skip_7
     cmp	r1, r0
     bgt	.L_skip_8
-    ldr	r0, =0x00001303
+    ldr	r0, =CARD_ORD_4867
     cmp	r1, r0
     beq	.L_skip_9
     cmp	r1, r0
@@ -174,7 +174,7 @@
     b	.L_skip_12
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x000018FE
+    ldr	r0, =CARD_POWER_BOND
     cmp	r1, r0
     beq	.L_skip_9
     cmp	r1, r0
@@ -233,7 +233,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3
@@ -242,13 +242,13 @@
     lsr	r0, r1, #16
     add	r0, r0, r4
     ldrh	r4, [r0, #0]
-    ldr	r0, =0x0000188D
+    ldr	r0, =CARD_ELEMENTAL_BURST
     mov	ip, r3
     cmp	r4, r0
     beq	.L_skip_17
     cmp	r4, r0
     bgt	.L_skip_18
-    ldr	r0, =0x00001303
+    ldr	r0, =CARD_ORD_4867
     cmp	r4, r0
     beq	.L_skip_19
     cmp	r4, r0
@@ -265,7 +265,7 @@
     b	.L_skip_22
     .ltorg
 .L_skip_18:
-    ldr	r0, =0x000018FE
+    ldr	r0, =CARD_POWER_BOND
     cmp	r4, r0
     beq	.L_skip_19
     cmp	r4, r0
@@ -291,7 +291,7 @@
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, ip

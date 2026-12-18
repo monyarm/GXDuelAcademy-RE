@@ -42,7 +42,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r7
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -53,7 +53,7 @@
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000148E
+    ldr	r0, =CARD_ROYAL_COMMAND
     ldr	r2, =PlayerDuelData
     mov	ip, r2
     cmp	r1, r0
@@ -62,7 +62,7 @@
 .L_skip_4:
     cmp	r1, r0
     bgt	.L_skip_6
-    ldr	r0, =0x000012F6
+    ldr	r0, =CARD_CALL_OF_THE_GRAVE
     cmp	r1, r0
     beq	.L_skip_7
     cmp	r1, r0
@@ -78,7 +78,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x000012F7
+    ldr	r0, =CARD_ANTI_RAIGEKI
     cmp	r1, r0
     beq	.L_skip_12
     add	r0, #37
@@ -89,14 +89,14 @@
     b	.L_skip_2
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x00001721
+    ldr	r0, =CARD_TRAP_JAMMER
     cmp	r1, r0
     bne	.L_skip_15
     b	.L_skip_16
 .L_skip_15:
     cmp	r1, r0
     bgt	.L_skip_17
-    ldr	r0, =0x0000148F
+    ldr	r0, =CARD_ORD_5263
     cmp	r1, r0
     bne	.L_skip_18
     b	.L_skip_19
@@ -110,14 +110,14 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x000018DD
+    ldr	r0, =CARD_SPELL_STOPPING_STATUTE
     cmp	r1, r0
     bne	.L_skip_22
     b	.L_skip_23
 .L_skip_22:
     cmp	r1, r0
     bgt	.L_skip_24
-    ldr	r0, =0x0000176B
+    ldr	r0, =CARD_ARMOR_BREAK
     cmp	r1, r0
     bne	.L_skip_25
     b	.L_skip_26
@@ -126,7 +126,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
-    ldr	r0, =0x000018DE
+    ldr	r0, =CARD_ROYAL_SURRENDER
     cmp	r1, r0
     bne	.L_skip_27
     b	.L_skip_28
@@ -269,7 +269,7 @@
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000012EC
+    ldr	r0, =CARD_POT_OF_GREED
     cmp	r1, r0
     bne	.L_skip_32
     b	.L_skip_33
@@ -310,7 +310,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
-    ldr	r0, =0x00001325
+    ldr	r0, =CARD_DELINQUENT_DUO
     cmp	r1, r0
     bgt	.L_skip_41
     sub	r0, #1
@@ -384,7 +384,7 @@
     ldr	r2, =card_number_to_id
     add	r0, r0, r2
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001326
+    ldr	r0, =CARD_ORD_4902
     cmp	r1, r0
     bne	.L_skip_46
     b	.L_skip_33
@@ -406,7 +406,7 @@
 .L_skip_50:
     cmp	r1, r0
     bgt	.L_skip_51
-    ldr	r0, =0x000010D3
+    ldr	r0, =CARD_LEGENDARY_SWORD
     cmp	r1, r0
     bge	.L_skip_52
     b	.L_skip_2
@@ -425,7 +425,7 @@
     b	.L_skip_38
     .ltorg
 .L_skip_51:
-    ldr	r0, =0x00001237
+    ldr	r0, =CARD_MEGAMORPH
     cmp	r1, r0
     bne	.L_skip_55
     b	.L_skip_33
@@ -445,7 +445,7 @@
     b	.L_loop
     .ltorg
 .L_skip_48:
-    ldr	r0, =0x0000130E
+    ldr	r0, =CARD_ORD_4878
     cmp	r1, r0
     bgt	.L_skip_58
     sub	r0, #1
@@ -469,7 +469,7 @@
     b	.L_loop_2
     .ltorg
 .L_skip_58:
-    ldr	r0, =0x0000131A
+    ldr	r0, =CARD_ORD_4890
     cmp	r1, r0
     bne	.L_skip_62
     b	.L_skip_33
@@ -484,7 +484,7 @@
     b	.L_loop
     .ltorg
 .L_skip_47:
-    ldr	r0, =0x000013FE
+    ldr	r0, =CARD_ORD_5118
     cmp	r1, r0
     bne	.L_skip_64
     b	.L_skip_33
@@ -513,7 +513,7 @@
     b	.L_loop
     .ltorg
 .L_skip_67:
-    ldr	r0, =0x000013F4
+    ldr	r0, =CARD_MASK_OF_BRUTALITY
     cmp	r1, r0
     bgt	.L_skip_70
     sub	r0, #1
@@ -530,7 +530,7 @@
     b	.L_loop
     .ltorg
 .L_skip_65:
-    ldr	r0, =0x00001467
+    ldr	r0, =CARD_DARK_MAGICIAN_S_TOME_OF_BLACK_MAGIC
     cmp	r1, r0
     bne	.L_skip_72
     b	.L_skip_33
@@ -548,7 +548,7 @@
     b	.L_loop
     .ltorg
 .L_skip_75:
-    ldr	r0, =0x0000145E
+    ldr	r0, =CARD_OFFERINGS_TO_THE_DOOMED
     cmp	r1, r0
     ble	.L_skip_76
     b	.L_skip_2
@@ -557,7 +557,7 @@
     b	.L_skip_38
     .ltorg
 .L_skip_73:
-    ldr	r0, =0x0000149F
+    ldr	r0, =CARD_ORD_5279
     cmp	r1, r0
     bne	.L_skip_77
     b	.L_skip_33
@@ -573,7 +573,7 @@
     b	.L_loop
     .ltorg
 .L_skip_78:
-    ldr	r0, =0x000016CC
+    ldr	r0, =CARD_FUHMA_SHURIKEN
     cmp	r1, r0
     bne	.L_skip_80
     b	.L_skip_33
@@ -604,7 +604,7 @@
     ldr	r3, =card_number_to_id
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000132D
+    ldr	r0, =CARD_MYSTICAL_SPACE_TYPHOON
     cmp	r1, r0
     bne	.L_skip_81
     b	.L_skip_33

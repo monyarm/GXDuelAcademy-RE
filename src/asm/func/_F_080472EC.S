@@ -40,7 +40,7 @@
     ldrb	r4, [r0, #0]
     lsl	r0, r4, #31
     lsr	r0, r0, #31
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     add	r1, r0, #0
     mul	r1, r5
     add	r1, r1, r3
@@ -86,7 +86,7 @@
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000015D0
+    ldr	r0, =CARD_DECAYED_COMMANDER
     cmp	r1, r0
     beq	.L_skip_9
     add	r0, #4
@@ -103,7 +103,7 @@
 .L_skip_11:
     lsl	r4, r7, #31
     lsr	r0, r4, #31
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r0, r6, r0
     ldr	r1, =0x00002824

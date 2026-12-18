@@ -46,7 +46,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r2, r0, r6
@@ -54,7 +54,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r8
-    ldr	r1, =0x0000181E
+    ldr	r1, =CARD_BOKOICHI_THE_FREIGHTENING_CAR
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_2

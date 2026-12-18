@@ -2,12 +2,12 @@
 .thumb
     push	{r4, r5, r6, lr}
     ldr	r3, =CardListData
-    ldr	r0, =0x0000E188
+    ldr	r0, =2 * CARD_LIST_HALF_SIZE
     add	r6, r3, r0
     ldr	r1, [r6, #0]
     lsl	r1, r1, #13
     lsr	r2, r1, #28
-    ldr	r0, =0x000070C4
+    ldr	r0, =CARD_LIST_HALF_SIZE
     add	r4, r2, #0
     mul	r4, r0
     add	r4, r4, r3

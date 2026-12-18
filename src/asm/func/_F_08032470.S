@@ -19,7 +19,7 @@
     mov	r8, r3
     and	r1, r3
     asr	r1, r1, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     add	r0, r1, #0
     mul	r0, r3
     add	r2, r2, r0
@@ -72,7 +72,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, ip
@@ -81,7 +81,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r3, [r0, #0]
-    ldr	r0, =0x00001250
+    ldr	r0, =CARD_EATGABOON
     cmp	r3, r0
     beq	.L_skip_2
     cmp	r3, r0
@@ -92,7 +92,7 @@
     b	.L_skip
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x000012E4
+    ldr	r0, =CARD_TRAP_HOLE
     cmp	r3, r0
     bne	.L_skip
     movs	r1, #0

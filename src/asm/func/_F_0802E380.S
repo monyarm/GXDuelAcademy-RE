@@ -18,7 +18,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -27,7 +27,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001631
+    ldr	r0, =CARD_MIRACLE_RESTORING
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
@@ -38,7 +38,7 @@
     b	.L_skip_4
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x00001634
+    ldr	r0, =CARD_ANTI_SPELL
     cmp	r1, r0
     beq	.L_skip
     b	.L_skip_4
@@ -119,7 +119,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r4
@@ -214,12 +214,3 @@
     pop	{r1}
     bx	r1
     .hword 0x0000
-    push	{lr}
-    ldrh	r0, [r0, #0]
-    lsl	r0, r0, #23
-    lsr	r0, r0, #24
-    movs	r1, #3
-    bl	F_08019718
-    movs	r0, #1
-    pop	{r1}
-    bx	r1

@@ -28,7 +28,7 @@
     and	r0, r7
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mov	ip, r3
     mov	r3, ip
     mul	r3, r0
@@ -75,10 +75,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000012FC
+    ldr	r0, =CARD_CHANGE_OF_HEART
     cmp	r1, r0
     beq	.L_skip_3
-    ldr	r0, =0x000018C6
+    ldr	r0, =CARD_RESHEF_THE_DARK_BEING
     cmp	r1, r0
     bne	.L_skip
 .L_skip_3:
@@ -86,7 +86,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r3
-    ldr	r1, =0x0000170A
+    ldr	r1, =CARD_MATAZA_THE_ZAPPER
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip

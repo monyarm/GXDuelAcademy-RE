@@ -5,7 +5,7 @@
     push	{r7}
     movs	r6, #0
     ldr	r1, =CardListData
-    ldr	r0, =0x0000E188
+    ldr	r0, =2 * CARD_LIST_HALF_SIZE
     add	r2, r1, r0
     ldr	r3, =0x0000E189
     add	r0, r1, r3

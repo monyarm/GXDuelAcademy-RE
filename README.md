@@ -13,10 +13,10 @@ the hook once with `make hooks`).
 ROM size : 33554432 bytes (32.00 MiB)
 Decoded  : 33554432 bytes (100.000% of ROM)
 Incbin'd : 0 bytes (0.000% of ROM) across 0 contiguous region(s)
-Raw data : 22108 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: card_effect_table 15164, D_097D9BEC 2128, table_17F3594 600, table_17D9524 320, table_17D621C 290)
-Literals : 19877/35195 named (56.477%) in function pools/tables
-  address-like: 15210/15210 named (100.000%)
-Code in C: 494/3538 functions (13.963%), 20764/991680 bytes (2.094%) of the Thumb code
+Raw data : 1844 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: L_08017D7400 256, box_map_unused 240, L_08017D7100 152, L_08017D7000 80, unknown_17EDE10 64)
+Literals : 23733/34830 named (68.140%) in function pools/tables
+  address-like: 19073/19073 named (100.000%)
+Code in C: 735/3780 functions (19.444%), 34592/991680 bytes (3.488%) of the Thumb code
   stays asm: 27 library functions (800 bytes), 1 ARM-mode (368 bytes); largest asm: F_0805AEB0 26092, F_08012460 13656, F_080CF798 8024, F_0800C090 6784, ProcessCardActions 6560
 ```
 <!-- coverage:end -->
@@ -71,10 +71,11 @@ graphics review gallery for still-raw data in `tmp/review/index.html`.
 - [Data Crystal](https://datacrystal.tcrf.net/) ROM maps, RAM maps, Notes, TBL, and related pages. Saved under `RE/PreviousGames/datacrystal/`.
 - [PokéCommunity: Yu-Gi-Oh! Game Boy ROM Hacking](https://www.pokecommunity.com/threads/yu-gi-oh-game-boy-rom-hacking.527990/). Saved under `RE/PreviousGames/forums/`.
 - [testyourmine/ygowct06](https://github.com/testyourmine/ygowct06), pinned commit `5d6ef0c60639fc20cdbb158c3db6da5b2364b42f`.
-- [papielguapo/ygodm8](https://github.com/papielguapo/ygodm8), pinned commit `62b6d706ea04e225e308fc098be78269633249a0`.
-- [coolstuffinc/yugiohgx-da](https://github.com/coolstuffinc/yugiohgx-da), pinned commit `4c594e5361d719b098fa842496aa2d0cfa66c23f`. Findings will be consulted and credited, not copied or redundantly re-derived.
+- [papielguapo/ygodm8](https://github.com/papielguapo/ygodm8), pinned commit `62b6d706ea04e225e308fc098be78269633249a0` (the repository is gone; checked 2026-12-18).
+- [coolstuffinc/yugiohgx-da](https://github.com/coolstuffinc/yugiohgx-da) (MIT), pinned commit `8f34b7d2584559b960ed1a571d43ae45b2d74e79`. Findings will be consulted and credited, not copied or redundantly re-derived.
 - [coolstuffinc/yugiohgx-da wiki](https://github.com/coolstuffinc/yugiohgx-da/wiki), commit `e974a0387e081f83a1e63cf38416dc0fdf58ba0a`: RAM struct names (`const.inc`), ROM table labels and two function names used in `src/asm`.
 - [ryosbsk/yugioh-card-search](https://github.com/ryosbsk/yugioh-card-search), pinned commit `b123ab42def46b723052966ea5d3dfaa53e16e29`.
+- A [decompdecomp](https://github.com/n-delic/decompdecomp) project of this ROM (the maintainer's own earlier attempt, not published): 168 of its byte-matched C functions were imported into `src/c` with their names mapped to ours.
 - [YGOPRODeck card database API](https://db.ygoprodeck.com/api-guide/), downloaded card statistics keyed by official passcode; GX `src/data/card.json` remains authoritative for order.
 
 Reference ROMs used locally for comparison are not linked or redistributed here; obtain them yourself and verify against the SHA-1 hashes in `RE/PreviousGames/SOURCES.md`.

@@ -5,7 +5,7 @@
     push	{r7}
     add	r7, r0, #0
     bl	F_08011228
-    ldr	r1, =0x0000175E
+    ldr	r1, =CARD_THE_SANCTUARY_IN_THE_SKY
     cmp	r0, r1
     beq	.L_skip
     b	.L_skip_2
@@ -38,7 +38,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r4, r0, r6
@@ -46,7 +46,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r8
-    ldr	r1, =0x0000173B
+    ldr	r1, =CARD_WARRIOR_OF_ZERA
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_3

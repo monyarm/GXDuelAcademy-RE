@@ -18,7 +18,7 @@
     lsl	r0, r0, #6
     add	r0, sp
     str	r2, [r0, #0]
-    ldr	r0, =0x000070C4
+    ldr	r0, =CARD_LIST_HALF_SIZE
     mov	r2, sl
     mul	r2, r0
     ldr	r1, =CardListData
@@ -173,7 +173,7 @@
     ldr	r4, =0x000012E8
     add	r0, r3, r4
     add	r0, r0, r2
-    ldr	r1, =0x000070C4
+    ldr	r1, =CARD_LIST_HALF_SIZE
     mov	r2, sl
     mul	r2, r1
     ldrh	r0, [r0, #0]
@@ -290,7 +290,7 @@
     ldr	r4, =0x000012E8
     add	r0, r3, r4
     add	r0, r0, r2
-    ldr	r1, =0x000070C4
+    ldr	r1, =CARD_LIST_HALF_SIZE
     mov	r2, sl
     mul	r2, r1
     ldrh	r0, [r0, #0]

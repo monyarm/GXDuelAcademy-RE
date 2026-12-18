@@ -67,7 +67,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r0, =0x0000123B
+    ldr	r0, =CARD_ORD_4667
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -99,7 +99,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r2, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5
@@ -128,7 +128,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =0x00001316
+    ldr	r0, =CARD_WABOKU
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -146,7 +146,7 @@
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =0x00001493
+    ldr	r0, =CARD_ORD_5267
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -165,7 +165,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r0, =0x000015AE
+    ldr	r0, =CARD_ORD_5550
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -184,7 +184,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r0, =0x0000175B
+    ldr	r0, =CARD_BURST_STREAM_OF_DESTRUCTION
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -201,7 +201,7 @@
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_9
-    ldr	r0, =0x00001843
+    ldr	r0, =CARD_MOKEY_MOKEY_SMACKDOWN
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -218,7 +218,7 @@
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r0, =0x00001886
+    ldr	r0, =CARD_THREATENING_ROAR
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -237,7 +237,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r0, =0x0000188C
+    ldr	r0, =CARD_ORD_6284
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -254,7 +254,7 @@
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r0, =0x000018AA
+    ldr	r0, =CARD_WINGED_KURIBOH
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -271,7 +271,7 @@
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_13
-    ldr	r0, =0x000018CD
+    ldr	r0, =CARD_KAMINOTE_BLOW
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -428,7 +428,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_20
-    ldr	r0, =0x0000169C
+    ldr	r0, =CARD_FINAL_COUNTDOWN
     bl	F_080DD72C
     b	.L_skip_21
     .ltorg
@@ -443,7 +443,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
-    ldr	r0, =0x0000169C
+    ldr	r0, =CARD_FINAL_COUNTDOWN
     bl	F_080DD72C
     ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
@@ -593,7 +593,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_27
-    ldr	r0, =0x0000169C
+    ldr	r0, =CARD_FINAL_COUNTDOWN
     bl	F_080DD72C
     ldr	r1, =card_name_offsets_jp
     lsl	r0, r0, #16
@@ -605,7 +605,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
-    ldr	r0, =0x0000169C
+    ldr	r0, =CARD_FINAL_COUNTDOWN
     bl	F_080DD72C
     ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
@@ -755,7 +755,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_33
-    ldr	r0, =0x0000123B
+    ldr	r0, =CARD_ORD_4667
     bl	F_080DD72C
     ldr	r1, =card_name_offsets_jp
     lsl	r0, r0, #16
@@ -767,7 +767,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_33:
-    ldr	r0, =0x0000123B
+    ldr	r0, =CARD_ORD_4667
     bl	F_080DD72C
     ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
@@ -898,7 +898,7 @@
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_39
-    ldr	r0, =0x0000123B
+    ldr	r0, =CARD_ORD_4667
     bl	F_080DD72C
     ldr	r1, =card_name_offsets_jp
     lsl	r0, r0, #16
@@ -909,7 +909,7 @@
     b	.L_skip_40
     .ltorg
 .L_skip_39:
-    ldr	r0, =0x0000123B
+    ldr	r0, =CARD_ORD_4667
     bl	F_080DD72C
     ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16

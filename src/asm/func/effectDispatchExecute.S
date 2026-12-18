@@ -125,7 +125,7 @@ effect_dispatch_table_execute:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -359,7 +359,7 @@ effect_dispatch_table_execute:
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r8
@@ -368,7 +368,7 @@ effect_dispatch_table_execute:
     lsr	r0, r0, #16
     add	r0, r9
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001303
+    ldr	r0, =CARD_ORD_4867
     cmp	r1, r0
     beq	.L_skip_14
     cmp	r1, r0
@@ -379,10 +379,10 @@ effect_dispatch_table_execute:
     b	.L_skip_16
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x0000149C
+    ldr	r0, =CARD_FUSION_GATE
     cmp	r1, r0
     beq	.L_skip_17
-    ldr	r0, =0x000018FE
+    ldr	r0, =CARD_POWER_BOND
     cmp	r1, r0
     bne	.L_skip_16
 .L_skip_14:
@@ -439,7 +439,7 @@ effect_dispatch_table_execute:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -447,7 +447,7 @@ effect_dispatch_table_execute:
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r4
-    ldr	r1, =0x000018FB
+    ldr	r1, =CARD_UFOROID_FIGHTER
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_18

@@ -15,7 +15,7 @@
     lsl	r0, r4, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000157E
+    ldr	r0, =CARD_F_G_D
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0
@@ -34,7 +34,7 @@
     b	.L_skip_6
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x000017EE
+    ldr	r0, =CARD_OJAMA_KING
     cmp	r1, r0
     beq	.L_skip_4
     cmp	r1, r0
@@ -44,7 +44,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x0000183D
+    ldr	r0, =CARD_MOKEY_MOKEY_KING
     cmp	r1, r0
     beq	.L_skip_4
     add	r0, #192

@@ -31,7 +31,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, ip
@@ -40,7 +40,7 @@
     lsr	r0, r0, #16
     add	r0, r9
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000174B
+    ldr	r0, =CARD_NEEDLE_BURROWER
     cmp	r1, r0
     bgt	.L_skip_3
     sub	r0, #1
@@ -53,19 +53,19 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x000018C8
+    ldr	r0, =CARD_ELEMENTAL_HERO_FLAME_WINGMAN
     cmp	r1, r0
     beq	.L_skip_6
     cmp	r1, r0
     bgt	.L_skip_7
-    ldr	r0, =0x00001792
+    ldr	r0, =CARD_ABSORBING_KID_FROM_THE_SKY
     cmp	r1, r0
     beq	.L_skip_8
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x00001943
+    ldr	r0, =CARD_ELEMENTAL_HERO_SHINING_FLARE_WINGMAN
     cmp	r1, r0
     beq	.L_skip_6
     b	.L_skip_2

@@ -134,7 +134,7 @@
     lsl	r0, r0, #4
     movs	r3, #128
     lsr	r1, r6, #7
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r7
     add	r0, r0, r1
     ldr	r1, =PlayerDuelData
@@ -183,12 +183,12 @@
     b	.L_skip_17
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x00001495
+    ldr	r0, =CARD_ORD_5269
     cmp	r1, r0
     bne	.L_skip_18
     b	.L_skip_19
 .L_skip_18:
-    ldr	r0, =0x000015DA
+    ldr	r0, =CARD_SPELL_CANCELLER
     cmp	r1, r0
     beq	.L_skip_14
     b	.L_skip_17
@@ -204,7 +204,7 @@
     mov	r2, r8
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r3, =PlayerDuelData
@@ -237,7 +237,7 @@
     mov	r3, r8
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -260,7 +260,7 @@
     lsr	r0, r3, #16
     add	r0, r0, r2
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x00001286
+    ldr	r0, =CARD_BLAST_SPHERE
     cmp	r2, r0
     beq	.L_skip_23
     add	r0, #234
@@ -312,7 +312,7 @@
     mov	r2, r8
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     ldr	r3, =PlayerDuelData
@@ -396,7 +396,7 @@
     mov	r3, r8
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r4, =0x00002B08
+    ldr	r4, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r4
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -406,7 +406,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r2
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x00001286
+    ldr	r0, =CARD_BLAST_SPHERE
     cmp	r2, r0
     beq	.L_skip_29
     add	r0, #234
@@ -458,7 +458,7 @@
     mov	r2, r8
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     ldr	r3, =PlayerDuelData

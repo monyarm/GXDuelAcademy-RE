@@ -46,7 +46,7 @@
     add	r0, r4, #0
     and	r0, r2
     lsr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0
@@ -120,12 +120,12 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x00001631
+    ldr	r0, =CARD_MIRACLE_RESTORING
     cmp	r2, r0
     beq	.L_skip_12
     cmp	r2, r0
     bgt	.L_skip_13
-    ldr	r0, =0x0000137D
+    ldr	r0, =CARD_CALL_OF_THE_HAUNTED
     cmp	r2, r0
     beq	.L_skip_14
     cmp	r2, r0
@@ -135,7 +135,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x0000146F
+    ldr	r0, =CARD_CATHEDRAL_OF_NOBLES
     cmp	r2, r0
     beq	.L_skip_12
     ldr	r0, =0x000015E6
@@ -146,7 +146,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x00001881
+    ldr	r0, =CARD_RE_FUSION
     cmp	r2, r0
     bgt	.L_skip_17
     sub	r0, #1
@@ -158,7 +158,7 @@
     b	.L_skip_8
     .ltorg
 .L_skip_17:
-    ldr	r0, =0x000018CC
+    ldr	r0, =CARD_BATTERY_CHARGER
     cmp	r2, r0
     beq	.L_skip_12
     add	r0, #91
@@ -218,7 +218,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -227,19 +227,19 @@
     lsr	r0, r0, #16
     add	r0, r0, r5
     ldrh	r4, [r0, #0]
-    ldr	r0, =0x000015E6
+    ldr	r0, =CARD_AUTONOMOUS_ACTION_UNIT
     cmp	r4, r0
     beq	.L_skip_21
     cmp	r4, r0
     bgt	.L_skip_22
-    ldr	r0, =0x00001366
+    ldr	r0, =CARD_PREMATURE_BURIAL
     cmp	r4, r0
     beq	.L_skip_21
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
-    ldr	r0, =0x00001881
+    ldr	r0, =CARD_RE_FUSION
     cmp	r4, r0
     bgt	.L_skip_2
     sub	r0, #1
@@ -272,7 +272,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -281,12 +281,12 @@
     lsr	r0, r0, #16
     add	r0, r0, r5
     ldrh	r4, [r0, #0]
-    ldr	r0, =0x000015E6
+    ldr	r0, =CARD_AUTONOMOUS_ACTION_UNIT
     cmp	r4, r0
     beq	.L_skip_23
     cmp	r4, r0
     bgt	.L_skip_24
-    ldr	r0, =0x00001366
+    ldr	r0, =CARD_PREMATURE_BURIAL
     cmp	r4, r0
     beq	.L_skip_23
     add	r0, #23
@@ -295,7 +295,7 @@
     b	.L_skip_2
     .ltorg
 .L_skip_24:
-    ldr	r0, =0x000017B7
+    ldr	r0, =CARD_SOUL_RESURRECTION
     cmp	r4, r0
     beq	.L_skip_25
     cmp	r4, r0

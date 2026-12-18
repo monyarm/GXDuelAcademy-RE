@@ -37,7 +37,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     mov	r1, r8
@@ -57,7 +57,7 @@
     lsl	r0, r0, #5
     cmp	r2, r0
     beq	.L_skip_2
-    ldr	r0, =0x000017E7
+    ldr	r0, =CARD_MIND_ON_AIR
     cmp	r2, r0
     bne	.L_skip
     cmp	r7, r6

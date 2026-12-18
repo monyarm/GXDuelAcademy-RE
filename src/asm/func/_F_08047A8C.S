@@ -35,7 +35,7 @@
     lsr	r1, r3, #31
     movs	r0, #1
     sub	r1, r0, r1
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r2, r1
     add	r2, ip
     ldrb	r1, [r2, #27]

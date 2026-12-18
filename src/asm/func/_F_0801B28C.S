@@ -74,7 +74,7 @@
     mov	ip, r1
     movs	r4, #0
     ldr	r6, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r0
     mov	r3, r8
     mul	r3, r5

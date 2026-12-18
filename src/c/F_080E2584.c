@@ -1,0 +1,13 @@
+#include "global.h"
+
+extern u8 SysState_[] asm("SysState");
+
+void F_080E2584(void) {
+    u32 v;
+    v = (SysState_[0x1F0] & ~0x3F) | 0x1F;
+    SysState_[0x1F0] = v;
+    REG_BLDCNT = 0x3FBF;
+    REG_BLDY = (v << 26) >> 26;
+}
+
+void F_080E254C(void);

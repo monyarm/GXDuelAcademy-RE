@@ -5,7 +5,7 @@ CountEmptyFieldSlots:
     movs	r4, #0
     movs	r5, #0
     ldr	r2, =PlayerDuelData
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     add	r3, r0, #0
     mul	r3, r1
     add	r3, r3, r2

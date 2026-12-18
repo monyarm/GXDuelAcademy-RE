@@ -19,7 +19,7 @@
     add	r0, r5, #0
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r3, r3, r0
     add	r3, r3, r4
@@ -36,12 +36,12 @@
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000170A
+    ldr	r0, =CARD_MATAZA_THE_ZAPPER
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
     bgt	.L_skip_2
-    ldr	r0, =0x00001411
+    ldr	r0, =CARD_HAYABUSA_KNIGHT
     cmp	r1, r0
     beq	.L_skip
     add	r0, #203
@@ -52,19 +52,19 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x000018B9
+    ldr	r0, =CARD_MASTER_MONK
     cmp	r1, r0
     beq	.L_skip
     cmp	r1, r0
     bgt	.L_skip_4
-    ldr	r0, =0x0000174F
+    ldr	r0, =CARD_MERMAID_KNIGHT
     cmp	r1, r0
     beq	.L_skip_5
     lsl	r7, r5, #16
     b	.L_skip_3
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x000018FC
+    ldr	r0, =CARD_CYBER_TWIN_DRAGON
     lsl	r7, r5, #16
     cmp	r1, r0
     bne	.L_skip_3
@@ -127,7 +127,7 @@
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	ip, r2
     mov	r3, ip
     mul	r3, r0
@@ -182,7 +182,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r2
-    ldr	r1, =0x00001661
+    ldr	r1, =CARD_ORD_5729
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_9
@@ -232,7 +232,7 @@
     movs	r2, #128
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mov	ip, r3
     mov	r1, ip
     mul	r1, r0

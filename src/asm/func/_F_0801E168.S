@@ -5,7 +5,7 @@
     ldrh	r1, [r0, #0]
     lsr	r3, r1, #15
     ldrh	r2, [r0, #2]
-    ldr	r1, =0x0000159F
+    ldr	r1, =CARD_ORD_5535
     add	r4, r0, #0
     cmp	r2, r1
     bne	.L_skip
@@ -13,7 +13,7 @@
 .L_skip:
     cmp	r2, r1
     bgt	.L_skip_3
-    ldr	r0, =0x00001493
+    ldr	r0, =CARD_ORD_5267
     cmp	r2, r0
     bne	.L_skip_4
     b	.L_skip_5
@@ -33,7 +33,7 @@
     b	.L_skip_11
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x00001466
+    ldr	r0, =CARD_ORD_5222
     cmp	r2, r0
     bne	.L_skip_12
     b	.L_skip_13
@@ -42,7 +42,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r0, =0x00001504
+    ldr	r0, =CARD_HINO_KAGU_TSUCHI
     cmp	r2, r0
     bne	.L_skip_14
     b	.L_skip_15
@@ -58,7 +58,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
-    ldr	r0, =0x0000151C
+    ldr	r0, =CARD_ORD_5404
     cmp	r2, r0
     bne	.L_skip_19
     b	.L_skip_20
@@ -72,14 +72,14 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x00001886
+    ldr	r0, =CARD_THREATENING_ROAR
     cmp	r2, r0
     bne	.L_skip_23
     b	.L_skip_24
 .L_skip_23:
     cmp	r2, r0
     bgt	.L_skip_25
-    ldr	r0, =0x0000169C
+    ldr	r0, =CARD_FINAL_COUNTDOWN
     cmp	r2, r0
     bne	.L_skip_26
     b	.L_skip_27
@@ -95,7 +95,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_28:
-    ldr	r0, =0x00001843
+    ldr	r0, =CARD_MOKEY_MOKEY_SMACKDOWN
     cmp	r2, r0
     bne	.L_skip_31
     b	.L_skip_32
@@ -104,7 +104,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
-    ldr	r0, =0x000018AA
+    ldr	r0, =CARD_WINGED_KURIBOH
     cmp	r2, r0
     bne	.L_skip_33
     b	.L_skip_34
@@ -120,7 +120,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_35:
-    ldr	r0, =0x000018CD
+    ldr	r0, =CARD_KAMINOTE_BLOW
     cmp	r2, r0
     bne	.L_skip_38
     b	.L_skip_39
@@ -135,7 +135,7 @@
     .ltorg
 .L_skip_10:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
@@ -151,7 +151,7 @@
     .ltorg
 .L_skip_8:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
@@ -167,7 +167,7 @@
     .ltorg
 .L_skip_13:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
@@ -183,7 +183,7 @@
     .ltorg
 .L_skip_5:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
@@ -199,7 +199,7 @@
     .ltorg
 .L_skip_18:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r0, r0, r1
     ldrh	r1, [r4, #4]
@@ -211,7 +211,7 @@
     .ltorg
 .L_skip_15:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
@@ -227,7 +227,7 @@
     .ltorg
 .L_skip_20:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
@@ -243,7 +243,7 @@
     .ltorg
 .L_skip_22:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
@@ -259,7 +259,7 @@
     .ltorg
 .L_skip_2:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
@@ -275,7 +275,7 @@
     .ltorg
 .L_skip_30:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
@@ -291,7 +291,7 @@
     .ltorg
 .L_skip_27:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
@@ -307,7 +307,7 @@
     .ltorg
 .L_skip_32:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
@@ -323,7 +323,7 @@
     .ltorg
 .L_skip_24:
     ldr	r2, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r1, r3, #0
     mul	r1, r0
     add	r1, r1, r2
@@ -341,7 +341,7 @@
     .ltorg
 .L_skip_37:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
@@ -357,7 +357,7 @@
     .ltorg
 .L_skip_34:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
@@ -373,7 +373,7 @@
     .ltorg
 .L_skip_39:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r3, #0
     mul	r2, r0
     add	r2, r2, r1
@@ -394,7 +394,7 @@
     .ltorg
 .L_skip_41:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r3, r0
     add	r3, r3, r1
     sub	r0, #24

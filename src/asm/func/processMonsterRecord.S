@@ -42,7 +42,7 @@ ProcessMonsterRecord:
     ldrb	r4, [r4, #3]
     lsl	r0, r4, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r0
     add	r1, r1, r2
     ldr	r2, =0x00002AA5
@@ -70,7 +70,7 @@ ProcessMonsterRecord:
     ldrb	r4, [r4, #3]
     lsl	r0, r4, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r0
     add	r1, r1, r2
     ldr	r3, =0x00002AA5
@@ -82,7 +82,7 @@ ProcessMonsterRecord:
     ldrb	r4, [r4, #3]
     lsl	r0, r4, #31
     lsr	r0, r0, #31
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r1
     add	r2, r0, r2
     ldr	r3, =0x00002AA4
@@ -151,7 +151,7 @@ ProcessMonsterRecord:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -168,7 +168,7 @@ ProcessMonsterRecord:
     orr	r1, r2
     strh	r1, [r0, #0]
 .L_skip_7:
-    ldr	r0, =0x0000135D
+    ldr	r0, =CARD_LIGHT_OF_INTERVENTION
     movs	r1, #14
     str	r1, [sp, #0]
     movs	r1, #1

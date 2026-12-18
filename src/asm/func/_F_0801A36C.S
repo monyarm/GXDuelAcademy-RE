@@ -29,7 +29,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r4, r1, r4
@@ -80,7 +80,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -111,7 +111,7 @@
     and	r0, r6
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r4, r1, r3
@@ -127,7 +127,7 @@
     lsl	r1, r2, #17
     lsr	r1, r1, #16
     add	r1, r1, r0
-    ldr	r0, =0x00001005
+    ldr	r0, =CARD_CRASS_CLOWN
     ldrh	r1, [r1, #0]
     cmp	r1, r0
     beq	.L_skip_9
@@ -167,7 +167,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001048
+    ldr	r0, =CARD_TAINTED_WISDOM
     cmp	r1, r0
     beq	.L_skip_11
     cmp	r1, r0
@@ -179,10 +179,10 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x00001197
+    ldr	r0, =CARD_ORD_4503
     cmp	r1, r0
     beq	.L_skip_11
-    ldr	r0, =0x00001868
+    ldr	r0, =CARD_BLADE_RABBIT
     cmp	r1, r0
     bne	.L_skip_10
 .L_skip_11:
@@ -202,7 +202,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, sl

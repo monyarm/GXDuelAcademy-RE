@@ -33,7 +33,7 @@
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r1, r1, r4
@@ -41,7 +41,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r2
-    ldr	r1, =0x00001589
+    ldr	r1, =CARD_GRAVEKEEPER_S_VASSAL
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_3
@@ -160,7 +160,7 @@
     bl	ExamDialogueShow
 .L_skip_12:
     ldr	r3, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r6, #0
     mul	r2, r0
     add	r1, r3, #0
@@ -323,7 +323,7 @@
     movs	r0, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, sl
@@ -373,7 +373,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -437,7 +437,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -445,7 +445,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r4
-    ldr	r1, =0x00001891
+    ldr	r1, =CARD_BLOOD_SUCKER
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_2

@@ -53,7 +53,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -62,10 +62,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000016CB
+    ldr	r0, =CARD_BLACK_LUSTER_SOLDIER_ENVOY_OF_THE_BEGINNING
     cmp	r1, r0
     beq	.L_skip_7
-    ldr	r0, =0x000017E3
+    ldr	r0, =CARD_ELEMENT_DRAGON
     cmp	r1, r0
     beq	.L_skip_7
     bl	F_08069E3C
@@ -101,7 +101,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	sl, r2
     mov	r3, sl
     mul	r3, r0
@@ -146,14 +146,14 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000015D0
+    ldr	r0, =CARD_DECAYED_COMMANDER
     cmp	r1, r0
     bne	.L_skip_11
     b	.L_skip_12
 .L_skip_11:
     cmp	r1, r0
     bgt	.L_skip_13
-    ldr	r0, =0x0000147A
+    ldr	r0, =CARD_MYSTICAL_BEAST_SERKET
     cmp	r1, r0
     beq	.L_skip_14
     cmp	r1, r0
@@ -165,7 +165,7 @@
     b	.L_skip_17
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x000014B7
+    ldr	r0, =CARD_LESSER_FIEND
     cmp	r1, r0
     beq	.L_skip_14
     add	r0, #68
@@ -175,7 +175,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x000016C6
+    ldr	r0, =CARD_FENRIR
     cmp	r1, r0
     bne	.L_skip_19
     b	.L_skip_20
@@ -186,7 +186,7 @@
     b	.L_skip_22
     .ltorg
 .L_skip_21:
-    ldr	r0, =0x000016F8
+    ldr	r0, =CARD_DARK_MAGICIAN_OF_CHAOS
     cmp	r1, r0
     beq	.L_skip_14
     ldr	r0, =0x000018E6
@@ -348,7 +348,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -357,7 +357,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001284
+    ldr	r0, =CARD_THOUSAND_EYES_RESTRICT
     cmp	r1, r0
     beq	.L_skip_26
     cmp	r1, r0
@@ -368,7 +368,7 @@
     b	.L_skip_28
     .ltorg
 .L_skip_27:
-    ldr	r0, =0x0000174E
+    ldr	r0, =CARD_ATOMIC_FIREFLY
     cmp	r1, r0
     beq	.L_skip_29
     b	.L_skip_28
@@ -421,7 +421,7 @@
     and	r2, r6
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r2, r6
     add	r3, r3, r2
     add	r3, r9
@@ -523,7 +523,7 @@
     and	r2, r6
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r2, r6
     add	r3, r3, r2
     add	r3, r9
@@ -609,10 +609,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000016CB
+    ldr	r0, =CARD_BLACK_LUSTER_SOLDIER_ENVOY_OF_THE_BEGINNING
     cmp	r1, r0
     beq	.L_skip_32
-    ldr	r0, =0x000017E3
+    ldr	r0, =CARD_ELEMENT_DRAGON
     cmp	r1, r0
     bne	.L_skip_31
 .L_skip_32:
@@ -644,7 +644,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mov	r9, r2
     mov	r3, r9
     mul	r3, r0
@@ -690,12 +690,12 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000015D0
+    ldr	r0, =CARD_DECAYED_COMMANDER
     cmp	r1, r0
     beq	.L_skip_36
     cmp	r1, r0
     bgt	.L_skip_37
-    ldr	r0, =0x0000147A
+    ldr	r0, =CARD_MYSTICAL_BEAST_SERKET
     cmp	r1, r0
     beq	.L_skip_38
     cmp	r1, r0
@@ -711,7 +711,7 @@
     b	.L_skip_42
     .ltorg
 .L_skip_37:
-    ldr	r0, =0x000016C6
+    ldr	r0, =CARD_FENRIR
     cmp	r1, r0
     beq	.L_skip_43
     cmp	r1, r0
@@ -721,7 +721,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_44:
-    ldr	r0, =0x000016F8
+    ldr	r0, =CARD_DARK_MAGICIAN_OF_CHAOS
     cmp	r1, r0
     beq	.L_skip_38
     ldr	r0, =0x000018E6
@@ -846,7 +846,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -855,7 +855,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r5
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000015D0
+    ldr	r0, =CARD_DECAYED_COMMANDER
     cmp	r1, r0
     beq	.L_skip_47
     cmp	r1, r0
@@ -865,7 +865,7 @@
     beq	.L_skip_47
     cmp	r1, r0
     bgt	.L_skip_49
-    ldr	r0, =0x00001281
+    ldr	r0, =CARD_RELINQUISHED
     cmp	r1, r0
     beq	.L_skip_50
     add	r0, #3
@@ -874,7 +874,7 @@
     b	.L_skip_51
     .ltorg
 .L_skip_49:
-    ldr	r0, =0x000015B0
+    ldr	r0, =CARD_Y_DRAGON_HEAD
     cmp	r1, r0
     beq	.L_skip_47
     add	r0, #29
@@ -882,7 +882,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_48:
-    ldr	r0, =0x000015D7
+    ldr	r0, =CARD_ORD_5591
     cmp	r1, r0
     bgt	.L_skip_53
     sub	r0, #1
@@ -899,10 +899,10 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_53:
-    ldr	r0, =0x0000160A
+    ldr	r0, =CARD_AITSU
     cmp	r1, r0
     beq	.L_skip_47
-    ldr	r0, =0x0000174E
+    ldr	r0, =CARD_ATOMIC_FIREFLY
     cmp	r1, r0
     bne	.L_skip_54
     b	.L_skip_55
@@ -991,7 +991,7 @@
     and	r2, r3
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mov	r8, r3
     mov	r3, r8
     mul	r3, r2

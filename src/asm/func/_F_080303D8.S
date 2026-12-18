@@ -25,7 +25,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =0x00002B08
+    ldr	r6, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, r1, r7
@@ -57,7 +57,7 @@
     b	.L_skip_6
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x00001296
+    ldr	r0, =CARD_JINZO
     movs	r1, #14
     str	r1, [sp, #0]
     movs	r1, #1
@@ -95,7 +95,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001832
+    ldr	r0, =CARD_CREEPING_DOOM_MANTA
     cmp	r1, r0
     bgt	.L_skip_8
     sub	r0, #3
@@ -188,7 +188,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6
@@ -197,7 +197,7 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000018AD
+    ldr	r0, =CARD_ANCIENT_GEAR_SOLDIER
     cmp	r1, r0
     bgt	.L_skip_6
     sub	r0, #2
@@ -209,7 +209,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x000015DA
+    ldr	r0, =CARD_SPELL_CANCELLER
     movs	r5, #14
     str	r5, [sp, #0]
     movs	r4, #1
@@ -288,7 +288,7 @@
     bge	.L_skip_15
     b	.L_skip_13
 .L_skip_15:
-    ldr	r2, =D_097D9BEC
+    ldr	r2, =card_effect_table
     lsl	r4, r3, #3
     sub	r1, r4, r3
     lsl	r1, r1, #2
@@ -355,7 +355,7 @@
     bne	.L_skip_17
     add	r6, r2, #0
 .L_skip_17:
-    ldr	r1, =D_097D9BEC
+    ldr	r1, =card_effect_table
     ldr	r2, [sp, #12]
     sub	r0, r4, r2
     lsl	r0, r0, #2
@@ -433,7 +433,7 @@
     ble	.L_loop_2
     movs	r4, #0
     mov	r1, sl
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     add	r0, r7, #0
     mul	r0, r2
     add	r0, sl
@@ -458,7 +458,7 @@
     add	r4, #1
     ldr	r0, =0xFFFFD6DC
     add	r1, r5, r0
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     add	r0, r7, #0
     mul	r0, r2
     add	r0, r0, r1
@@ -493,7 +493,7 @@
     ldr	r0, =0xFFFFD7DC
     add	r3, r5, r0
 .L_skip_27:
-    ldr	r5, =0x00002B08
+    ldr	r5, =PLAYER_DUEL_DATA_SIZE
     add	r0, r7, #0
     mul	r0, r5
     add	r0, r0, r3

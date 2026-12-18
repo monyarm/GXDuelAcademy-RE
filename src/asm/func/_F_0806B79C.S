@@ -13,7 +13,7 @@
     cmp	r6, r2
     bge	.L_skip
     ldr	r3, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r4, r1, #0
     mul	r4, r0
     add	r2, r4, r3

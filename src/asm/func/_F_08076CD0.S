@@ -11,7 +11,7 @@
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     mov	sl, r2
-    ldr	r0, =0x0000132A
+    ldr	r0, =CARD_THE_RELIABLE_GUARDIAN
     cmp	r7, r0
     bgt	.L_skip
     sub	r0, #1
@@ -24,7 +24,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =0x00001409
+    ldr	r0, =CARD_LIMITER_REMOVAL
     cmp	r7, r0
     beq	.L_skip_2
     cmp	r7, r0
@@ -36,7 +36,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x00001882
+    ldr	r0, =CARD_THE_BIG_MARCH_OF_ANIMALS
     cmp	r7, r0
     beq	.L_skip_2
     b	.L_skip_3
@@ -81,7 +81,7 @@
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -183,7 +183,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r5, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r8
@@ -251,7 +251,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r9
@@ -297,7 +297,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r5, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r9
@@ -345,7 +345,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r5, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r9

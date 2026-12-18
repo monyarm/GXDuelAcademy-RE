@@ -24,7 +24,7 @@
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mov	sl, r3
     mov	r3, sl
     mul	r3, r0
@@ -83,7 +83,7 @@
     lsl	r0, r1, #1
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001309
+    ldr	r0, =CARD_SWORD_OF_DEEP_SEATED
     cmp	r1, r0
     bne	.L_skip_3
     bl	F_08029F68
@@ -92,7 +92,7 @@
     ble	.L_skip_4
     b	.L_skip_5
 .L_skip_4:
-    ldr	r0, =0x000010E3
+    ldr	r0, =CARD_CYBER_SHIELD
     cmp	r1, r0
     bne	.L_skip_6
     b	.L_skip_7
@@ -130,7 +130,7 @@
     bl	F_08029F70
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x000010D8
+    ldr	r0, =CARD_INSECT_ARMOR_WITH_LASER_CANNON
     cmp	r1, r0
     ble	.L_skip_21
     b	.L_skip_22
@@ -143,7 +143,7 @@
     bl	F_08029F68
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x000010DE
+    ldr	r0, =CARD_SILVER_BOW_AND_ARROW
     cmp	r1, r0
     bne	.L_skip_25
     b	.L_skip_26
@@ -164,7 +164,7 @@
     b	.L_skip_31
     .ltorg
 .L_skip_27:
-    ldr	r0, =0x000010E1
+    ldr	r0, =CARD_DRAGON_TREASURE
     cmp	r1, r0
     bne	.L_skip_32
     b	.L_skip_33
@@ -176,7 +176,7 @@
     b	F_08029F68
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x000010EE
+    ldr	r0, =CARD_POWER_OF_KAISHIN
     cmp	r1, r0
     bne	.L_skip_36
     b	.L_skip_37
@@ -207,7 +207,7 @@
     b	F_08029F70
     .ltorg
 .L_skip_41:
-    ldr	r0, =0x000010EB
+    ldr	r0, =CARD_MACHINE_CONVERSION_FACTORY
     cmp	r1, r0
     bne	.L_skip_47
     b	.L_skip_48
@@ -229,7 +229,7 @@
     b	F_08029F70
     .ltorg
 .L_skip_38:
-    ldr	r0, =0x00001238
+    ldr	r0, =CARD_METALMORPH
     cmp	r1, r0
     bgt	.L_skip_55
     sub	r0, #1
@@ -249,7 +249,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_59:
-    ldr	r0, =0x00001234
+    ldr	r0, =CARD_SALAMANDRA
     cmp	r1, r0
     bne	.L_skip_61
     b	.L_skip_62
@@ -274,7 +274,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_64:
-    ldr	r0, =0x000012EE
+    ldr	r0, =CARD_BURNING_SPEAR
     cmp	r1, r0
     bne	.L_skip_66
     b	.L_skip_62
@@ -288,7 +288,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x0000149F
+    ldr	r0, =CARD_ORD_5279
     cmp	r1, r0
     bne	.L_skip_69
     b	.L_skip_16
@@ -329,7 +329,7 @@
     b	F_08029F70
     .ltorg
 .L_skip_74:
-    ldr	r0, =0x00001366
+    ldr	r0, =CARD_PREMATURE_BURIAL
     cmp	r1, r0
     bne	.L_skip_80
     b	F_08029F70
@@ -345,7 +345,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_81:
-    ldr	r0, =0x00001392
+    ldr	r0, =CARD_ORD_5010
     cmp	r1, r0
     bne	.L_skip_84
     b	.L_skip_16
@@ -354,7 +354,7 @@
     b	.L_skip_85
     .ltorg
 .L_skip_71:
-    ldr	r0, =0x0000145D
+    ldr	r0, =CARD_MAGE_POWER
     cmp	r1, r0
     bgt	.L_skip_86
     sub	r0, #2
@@ -374,7 +374,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_89:
-    ldr	r0, =0x00001409
+    ldr	r0, =CARD_LIMITER_REMOVAL
     cmp	r1, r0
     bne	.L_skip_91
     b	.L_skip_92
@@ -383,7 +383,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_86:
-    ldr	r0, =0x00001496
+    ldr	r0, =CARD_CYCLON_LASER
     cmp	r1, r0
     bne	.L_skip_93
     b	.L_skip_94
@@ -403,7 +403,7 @@
     b	.L_skip_85
     .ltorg
 .L_skip_70:
-    ldr	r0, =0x00001661
+    ldr	r0, =CARD_ORD_5729
     cmp	r1, r0
     bgt	.L_skip_98
     sub	r0, #5
@@ -411,7 +411,7 @@
     blt	.L_skip_99
     b	F_08029F68
 .L_skip_99:
-    ldr	r0, =0x0000150D
+    ldr	r0, =CARD_ORD_5389
     cmp	r1, r0
     bne	.L_skip_100
     b	F_08029F68
@@ -440,7 +440,7 @@
     b	F_08029F70
     .ltorg
 .L_skip_101:
-    ldr	r0, =0x000015E3
+    ldr	r0, =CARD_DEMOTION
     cmp	r1, r0
     bne	.L_skip_105
     b	.L_skip_106
@@ -456,7 +456,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_107:
-    ldr	r0, =0x000015E6
+    ldr	r0, =CARD_AUTONOMOUS_ACTION_UNIT
     cmp	r1, r0
     bne	.L_skip_110
     b	F_08029F70
@@ -465,14 +465,14 @@
     b	.L_skip_85
     .ltorg
 .L_skip_98:
-    ldr	r0, =0x000017FA
+    ldr	r0, =CARD_FUSION_WEAPON
     cmp	r1, r0
     bne	.L_skip_111
     b	.L_skip_112
 .L_skip_111:
     cmp	r1, r0
     bgt	.L_skip_113
-    ldr	r0, =0x000016CC
+    ldr	r0, =CARD_FUHMA_SHURIKEN
     cmp	r1, r0
     bne	.L_skip_114
     b	.L_skip_115
@@ -489,7 +489,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_116:
-    ldr	r0, =0x000016CE
+    ldr	r0, =CARD_ORD_5838
     cmp	r1, r0
     bne	.L_skip_118
     b	.L_skip_119
@@ -498,7 +498,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_113:
-    ldr	r0, =0x00001881
+    ldr	r0, =CARD_RE_FUSION
     cmp	r1, r0
     bgt	.L_skip_120
     sub	r0, #1
@@ -514,7 +514,7 @@
     b	F_08029F70
     .ltorg
 .L_skip_120:
-    ldr	r0, =0x000018D0
+    ldr	r0, =CARD_LEGENDARY_BLACK_BELT
     cmp	r1, r0
     bne	.L_skip_124
     b	.L_skip_125
@@ -533,7 +533,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r2, =PlayerDuelData
@@ -581,7 +581,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r4, =PlayerDuelData
@@ -620,7 +620,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -646,7 +646,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r2, =PlayerDuelData
@@ -727,7 +727,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r4, =PlayerDuelData
@@ -763,7 +763,7 @@
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -916,14 +916,14 @@
     lsl	r0, r7, #1
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001477
+    ldr	r0, =CARD_CYBER_HARPIE_LADY
     cmp	r1, r0
     bne	.L_skip_148
     b	F_08029F68
 .L_skip_148:
     cmp	r1, r0
     bgt	.L_skip_149
-    ldr	r0, =0x00000FE5
+    ldr	r0, =CARD_HARPIE_LADY_SISTERS
     cmp	r1, r0
     ble	.L_skip_150
     b	F_08029F70
@@ -932,7 +932,7 @@
     b	.L_skip_151
     .ltorg
 .L_skip_149:
-    ldr	r0, =0x0000182C
+    ldr	r0, =CARD_HARPIE_LADY_3
     cmp	r1, r0
     ble	.L_skip_152
     b	F_08029F70
@@ -979,7 +979,7 @@
     lsl	r0, r7, #1
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000129E
+    ldr	r0, =CARD_DARK_MAGICIAN_GIRL
     cmp	r1, r0
     bne	.L_skip_157
     b	F_08029F68
@@ -1033,7 +1033,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_161:
-    ldr	r0, =0x000017DF
+    ldr	r0, =CARD_NINJA_GRANDMASTER_SASUKE
     cmp	r1, r0
     bne	.L_skip_163
     b	F_08029F68
@@ -1106,7 +1106,7 @@
     lsl	r0, r7, #1
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000185A
+    ldr	r0, =CARD_CHU_SKE_THE_MOUSE_FIGHTER
     cmp	r1, r0
     beq	F_08029F68
     cmp	r1, r0
@@ -1177,7 +1177,7 @@
     .hword 0xD009   @ beq.n	0x8029f70
     lsl	r0, r7, #1
     add	r0, r0, r4
-    ldr	r1, =0x0000170A
+    ldr	r1, =CARD_MATAZA_THE_ZAPPER
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     .hword 0xD003   @ beq.n	0x8029f70

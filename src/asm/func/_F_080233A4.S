@@ -35,7 +35,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -44,12 +44,12 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001495
+    ldr	r0, =CARD_ORD_5269
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0
     bgt	.L_skip_4
-    ldr	r0, =0x00001302
+    ldr	r0, =CARD_ROYAL_DECREE
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0
@@ -84,7 +84,7 @@
     add	r0, #17
     b	.L_skip_7
 .L_skip_9:
-    ldr	r0, =0x0000148C
+    ldr	r0, =CARD_MARYOKUTAI
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0
@@ -93,7 +93,7 @@
     b	.L_skip_8
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x00001634
+    ldr	r0, =CARD_ANTI_SPELL
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0
@@ -111,7 +111,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x000015FC
+    ldr	r0, =CARD_DARK_PALADIN
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0
@@ -125,12 +125,12 @@
     b	.L_skip_7
     .ltorg
 .L_skip_11:
-    ldr	r0, =0x0000183A
+    ldr	r0, =CARD_A_TEAM_TRAP_DISPOSAL_UNIT
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0
     bgt	.L_skip_14
-    ldr	r0, =0x00001721
+    ldr	r0, =CARD_TRAP_JAMMER
     cmp	r1, r0
     beq	.L_skip_2
     add	r0, #74
@@ -140,7 +140,7 @@
     b	.L_skip_10
     .ltorg
 .L_skip_14:
-    ldr	r0, =0x00001849
+    ldr	r0, =CARD_DIVINE_WRATH
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0

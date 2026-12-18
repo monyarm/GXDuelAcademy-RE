@@ -27,6 +27,7 @@ src/asm/gba.inc instead (REG_DISPCNT, OBJ_PLTT + 0x40, VRAM + 0x4040 ...).
   python3 tools/name_literals.py --hardware [--dry-run]
   python3 tools/name_literals.py --ram [--dry-run]   (exact RAM names of const.inc)
   python3 tools/name_literals.py --placeholders      (UnkRam_<ADDR> for the rest)
+  python3 tools/name_literals.py --cards [--dry-run] (card ids -> CARD_<slug>)
 
 --placeholders gives every RAM literal still raw an `UnkRam_<ADDR>` name in
 the marked "unidentified" section of const.inc (regenerated each time), then
@@ -34,6 +35,7 @@ runs --ram.  --ram prefers a real name over an UnkRam_ one at the same
 address and rewrites UnkRam_ uses to it, so approving a name is: add its
 .equ, rerun --placeholders (drops the placeholder), done."""
 
+import json
 import argparse
 import bisect
 import glob
@@ -305,6 +307,49 @@ def placeholders(dry_run: bool) -> int:
     return ram(dry_run)
 
 
+POOL = re.compile(r'^(\s*ldr\s+(r\d+),\s*=)(0x[0-9A-Fa-f]+|\d+)(\s*(?:@.*)?)$')
+
+
+def card_use(lines: list, i: int, reg: str, calls: dict) -> bool:
+    """Whether the value loaded into REG at line I is used as a card id: the
+    next instruction reading REG is a cmp, or a call (before REG changes) to a
+    function src/data/call_enums.jsonc says takes a card in REG."""
+    for t in lines[i + 1:i + 9]:
+        t = t.split('@')[0].strip()
+        if not t or t.endswith(':'):
+            return False
+        m = re.match(r'bl\s+(\w+)', t)
+        if m:
+            return calls.get(m[1], {}).get(reg) == 'card'
+        if re.match(rf'cmp\s+(?:\w+,\s*)?{reg}\b|cmp\s+{reg},', t):
+            return True
+        if re.search(rf'\b{reg}\b', t) or t.startswith(('b', 'pop', 'bx', '.')):
+            return False
+    return False
+
+
+def cards(dry_run: bool) -> int:
+    """Card ids in pool literals -> CARD_<slug> (generated card_enums.inc)."""
+    from gxda import jsonc
+    from gxda.card_tables import card_name, _names, _slug, CUT_JSON
+    fwd, _ = _names()
+    ords = {c['ordinal'] for c in json.load(open(paths.CARD_JSON))} | {c['ordinal'] for c in json.load(open(CUT_JSON))}
+    calls = jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'call_enums.jsonc'))
+    n = 0
+    for path in glob.glob(os.path.join(paths.ASM_DIR, 'func', '*.S')):
+        lines = open(path).read().split('\n')
+        changed = False
+        for i, l in enumerate(lines):
+            m = POOL.match(l)
+            if m and int(m[3], 0) in ords and card_use(lines, i, m[2], calls):
+                lines[i] = m[1] + card_name(_slug(fwd, int(m[3], 0))) + m[4]
+                changed, n = True, n + 1
+        if changed and not dry_run:
+            open(path, 'w').write('\n'.join(lines))
+    print(f'{n} card literals named')
+    return 0
+
+
 def files() -> list:
     return (sorted(glob.glob(os.path.join(paths.ASM_DIR, 'func', '*.S'))) + [os.path.join(paths.ASM_DIR, 'main.S')]
             + sorted(glob.glob(os.path.join(paths.ASM_DIR, 'data', '**', '*.S'), recursive=True))
@@ -319,6 +364,7 @@ def main() -> int:
     ap.add_argument('--hardware', action='store_true')
     ap.add_argument('--ram', action='store_true')
     ap.add_argument('--placeholders', action='store_true')
+    ap.add_argument('--cards', action='store_true')
     args = ap.parse_args()
     if args.hardware:
         return hardware(args.dry_run)
@@ -326,6 +372,8 @@ def main() -> int:
         return ram(args.dry_run)
     if args.placeholders:
         return placeholders(args.dry_run)
+    if args.cards:
+        return cards(args.dry_run)
     addrs, names = symbols()
     if args.label_strings:
         targets = set()

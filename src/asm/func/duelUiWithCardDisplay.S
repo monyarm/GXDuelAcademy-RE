@@ -33,7 +33,7 @@ DuelUiWithCardDisplay:
     orr	r4, r0
     strh	r4, [r3, #0]
     ldr	r0, =CardListData
-    ldr	r1, =0x0000E188
+    ldr	r1, =2 * CARD_LIST_HALF_SIZE
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -172,13 +172,13 @@ DuelUiWithCardDisplay:
     .ltorg
 .L_skip_9:
     ldr	r5, =CardListData
-    ldr	r3, =0x0000E188
+    ldr	r3, =2 * CARD_LIST_HALF_SIZE
     add	r7, r5, r3
     ldr	r1, [r7, #0]
     lsl	r1, r1, #13
     lsr	r0, r1, #28
     add	r1, r0, #0
-    ldr	r6, =0x000070C4
+    ldr	r6, =CARD_LIST_HALF_SIZE
     mul	r1, r6
     add	r1, r1, r5
     ldr	r4, =0x000070C0

@@ -21,7 +21,7 @@
     lsl	r1, r6, #2
     add	r1, r1, r6
     lsl	r1, r1, #4
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, ip
@@ -141,7 +141,7 @@
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, sl
@@ -150,17 +150,17 @@
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x00001645
+    ldr	r0, =CARD_EXODIA_NECROSS
     cmp	r2, r0
     beq	.L_skip_4
     cmp	r2, r0
     bgt	.L_skip_5
-    ldr	r0, =0x000013AD
+    ldr	r0, =CARD_SLATE_WARRIOR
     cmp	r2, r0
     beq	.L_skip_6
     cmp	r2, r0
     bgt	.L_skip_7
-    ldr	r0, =0x000012AC
+    ldr	r0, =CARD_SATELLITE_CANNON
     cmp	r2, r0
     beq	.L_skip_4
     cmp	r2, r0
@@ -170,13 +170,13 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r0, =0x000012BB
+    ldr	r0, =CARD_COPYCAT
     cmp	r2, r0
     beq	.L_skip_10
     b	.L_case_2
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x0000154D
+    ldr	r0, =CARD_LEGENDARY_FIEND
     cmp	r2, r0
     beq	.L_skip_4
     cmp	r2, r0
@@ -193,12 +193,12 @@
     add	r0, #78
     b	.L_skip_9
 .L_skip_5:
-    ldr	r0, =0x00001862
+    ldr	r0, =CARD_MAJI_GIRE_PANDA
     cmp	r2, r0
     beq	.L_skip_4
     cmp	r2, r0
     bgt	.L_skip_12
-    ldr	r0, =0x0000172B
+    ldr	r0, =CARD_EMES_THE_INFINITY
     cmp	r2, r0
     beq	.L_skip_4
     cmp	r2, r0
@@ -207,7 +207,7 @@
     b	.L_skip_9
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x0000182D
+    ldr	r0, =CARD_RAGING_FLAME_SPRITE
     cmp	r2, r0
     beq	.L_skip_4
     add	r0, #10
@@ -215,7 +215,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r0, =0x000018B4
+    ldr	r0, =CARD_MEGAROCK_DRAGON
     cmp	r2, r0
     beq	.L_skip_14
     cmp	r2, r0
@@ -225,7 +225,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x000018FB
+    ldr	r0, =CARD_UFOROID_FIGHTER
     cmp	r2, r0
     beq	.L_skip_10
     add	r0, #24
@@ -252,7 +252,7 @@
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -286,7 +286,7 @@
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -306,7 +306,7 @@
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -323,7 +323,7 @@
     lsl	r0, r6, #2
     add	r0, r0, r6
     lsl	r0, r0, #4
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r5
     add	r0, r0, r1
     add	r0, r0, r2
@@ -341,7 +341,7 @@
     b	.L_skip_22
     .ltorg
 .L_skip_21:
-    ldr	r0, =0x000017D5
+    ldr	r0, =CARD_ORD_6101
     cmp	r1, r0
     beq	.L_skip_20
     ldr	r0, =0x000018FB
@@ -368,7 +368,7 @@
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -422,7 +422,7 @@
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -432,10 +432,10 @@
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r2, [r0, #0]
-    ldr	r0, =0x000012BB
+    ldr	r0, =CARD_COPYCAT
     cmp	r2, r0
     beq	.L_skip_18
-    ldr	r0, =0x000018FB
+    ldr	r0, =CARD_UFOROID_FIGHTER
     cmp	r2, r0
     bne	.L_case_2
 .L_skip_18:
@@ -454,7 +454,7 @@
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     mov	r0, sl
@@ -463,7 +463,7 @@
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r3
-    ldr	r1, =0x000012BB
+    ldr	r1, =CARD_COPYCAT
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_25

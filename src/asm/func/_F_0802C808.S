@@ -16,7 +16,7 @@
     and	r1, r0
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     add	r0, r1, #0
     mul	r0, r7
     add	r2, r2, r0

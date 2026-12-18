@@ -4,7 +4,7 @@
     bl	F_0801F400
     ldr	r1, =PlayerDuelData
     ldr	r2, [r1, #0]
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     add	r1, r1, r3
     ldr	r1, [r1, #0]
     add	r2, r2, r0

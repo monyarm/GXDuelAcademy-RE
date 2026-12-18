@@ -13,7 +13,7 @@
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x00000FE4
+    ldr	r0, =CARD_HARPIE_LADY
     movs	r5, #14
     str	r5, [sp, #0]
     str	r7, [sp, #4]
@@ -22,7 +22,7 @@
     movs	r3, #1
     bl	ShowConfirmationPrompt
     add	r4, r0, #0
-    ldr	r0, =0x00001477
+    ldr	r0, =CARD_CYBER_HARPIE_LADY
     str	r5, [sp, #0]
     str	r7, [sp, #4]
     movs	r1, #255
@@ -30,7 +30,7 @@
     movs	r3, #1
     bl	ShowConfirmationPrompt
     mov	r9, r0
-    ldr	r0, =0x0000182A
+    ldr	r0, =CARD_HARPIE_LADY_1
     str	r5, [sp, #0]
     str	r7, [sp, #4]
     movs	r1, #255
@@ -38,7 +38,7 @@
     movs	r3, #1
     bl	ShowConfirmationPrompt
     mov	r8, r0
-    ldr	r0, =0x0000182B
+    ldr	r0, =CARD_HARPIE_LADY_2
     str	r5, [sp, #0]
     str	r7, [sp, #4]
     movs	r1, #255
@@ -46,7 +46,7 @@
     movs	r3, #1
     bl	ShowConfirmationPrompt
     add	r6, r0, #0
-    ldr	r0, =0x0000182C
+    ldr	r0, =CARD_HARPIE_LADY_3
     str	r5, [sp, #0]
     str	r7, [sp, #4]
     movs	r1, #255

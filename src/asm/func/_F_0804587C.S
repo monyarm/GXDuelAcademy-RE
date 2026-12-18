@@ -76,7 +76,7 @@
     cmp	r6, #0
     bge	.L_loop
     movs	r6, #0
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r3, r8
     mul	r3, r0
     ldr	r4, =PlayerDuelData
@@ -131,7 +131,7 @@
     blt	.L_loop_2
 .L_skip_8:
     movs	r6, #0
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mov	r1, r8
     mul	r1, r0
     mov	r4, r9

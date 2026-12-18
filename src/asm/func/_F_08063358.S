@@ -68,7 +68,7 @@
     lsl	r1, r1, #4
     movs	r3, #128
     lsr	r2, r4, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r0, =PlayerDuelData
@@ -78,7 +78,7 @@
     lsr	r0, r0, #16
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
-    ldr	r1, =0x000013F9
+    ldr	r1, =CARD_FAIRY_BOX
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_5

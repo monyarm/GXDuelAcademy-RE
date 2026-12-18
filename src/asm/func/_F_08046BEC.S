@@ -37,7 +37,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -75,7 +75,7 @@
     str	r7, [sp, #4]
     mov	r0, sl
     str	r0, [sp, #8]
-    ldr	r0, =0x000018C4
+    ldr	r0, =CARD_DES_WOMBAT
     movs	r1, #255
     movs	r3, #1
     bl	F_08010A30
@@ -112,7 +112,7 @@
     lsr	r2, r3, #16
     bl	DrawDialogueNumber
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r2, r5, #0
     mul	r2, r0
     add	r1, #8

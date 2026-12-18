@@ -33,7 +33,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r2, r0, r5
@@ -50,7 +50,7 @@
     lsl	r0, r2, #17
     lsr	r0, r0, #16
     add	r0, ip
-    ldr	r1, =0x000018F9
+    ldr	r1, =CARD_ELEMENTAL_HERO_BUBBLEMAN
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip
@@ -88,7 +88,7 @@
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =0x00002B08
+    ldr	r1, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5

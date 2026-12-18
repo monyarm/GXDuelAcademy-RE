@@ -33,7 +33,7 @@
     lsr	r2, r2, #24
     and	r5, r2
     lsr	r2, r5, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -59,7 +59,7 @@
     .ltorg
 .L_skip_5:
     ldr	r4, =str_return_5_s_7_in_the_graveyard_to_the_han
-    ldr	r0, =0x00001181
+    ldr	r0, =CARD_SINISTER_SERPENT
     bl	F_080DD72C
     lsl	r0, r0, #16
     lsr	r0, r0, #16

@@ -31,7 +31,7 @@
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =0x00002B08
+    ldr	r2, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -109,7 +109,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r7, =0x00002B08
+    ldr	r7, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r7
     add	r2, r2, r1
     add	r2, r9
@@ -186,7 +186,7 @@
     lsr	r0, r0, #16
     add	r0, sl
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000167E
+    ldr	r0, =CARD_SAGE_S_STONE
     cmp	r1, r0
     bgt	.L_skip_15
     sub	r0, #1
@@ -194,21 +194,21 @@
     blt	.L_skip_16
     b	.L_skip_17
 .L_skip_16:
-    ldr	r0, =0x0000137D
+    ldr	r0, =CARD_CALL_OF_THE_HAUNTED
     cmp	r1, r0
     bne	.L_skip_18
     b	.L_skip_19
 .L_skip_18:
     cmp	r1, r0
     bgt	.L_skip_20
-    ldr	r0, =0x00001152
+    ldr	r0, =CARD_MAGICIAN_OF_FAITH
     cmp	r1, r0
     bne	.L_skip_21
     b	.L_skip_22
 .L_skip_21:
     cmp	r1, r0
     bgt	.L_skip_23
-    ldr	r0, =0x0000100C
+    ldr	r0, =CARD_MASK_OF_DARKNESS
     cmp	r1, r0
     bne	.L_skip_24
     b	.L_skip_25
@@ -217,7 +217,7 @@
     b	.L_skip_26
     .ltorg
 .L_skip_23:
-    ldr	r0, =0x000012EA
+    ldr	r0, =CARD_MONSTER_REBORN
     cmp	r1, r0
     bne	.L_skip_27
     b	.L_skip_19
@@ -232,7 +232,7 @@
     b	.L_skip_29
     .ltorg
 .L_skip_20:
-    ldr	r0, =0x00001585
+    ldr	r0, =CARD_GRAVEKEEPER_S_SPY
     cmp	r1, r0
     bne	.L_skip_30
     b	.L_skip_17
@@ -255,7 +255,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
-    ldr	r0, =0x00001572
+    ldr	r0, =CARD_HIDDEN_SOLDIER
     cmp	r1, r0
     bne	.L_skip_37
     b	.L_skip_38
@@ -264,7 +264,7 @@
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
-    ldr	r0, =0x00001631
+    ldr	r0, =CARD_MIRACLE_RESTORING
     cmp	r1, r0
     bne	.L_skip_39
     b	.L_skip_19
@@ -285,7 +285,7 @@
     beq	.L_skip_19
     cmp	r1, r0
     bgt	.L_skip_41
-    ldr	r0, =0x00001715
+    ldr	r0, =CARD_ULTRA_EVOLUTION_PILL
     cmp	r1, r0
     bne	.L_skip_42
     b	.L_skip_43
@@ -308,7 +308,7 @@
     b	.L_skip_26
     .ltorg
 .L_skip_44:
-    ldr	r0, =0x000017B7
+    ldr	r0, =CARD_SOUL_RESURRECTION
     cmp	r1, r0
     beq	.L_skip_19
     cmp	r1, r0
@@ -322,7 +322,7 @@
     b	.L_skip_26
     .ltorg
 .L_skip_41:
-    ldr	r0, =0x00001881
+    ldr	r0, =CARD_RE_FUSION
     cmp	r1, r0
     bgt	.L_skip_48
     sub	r0, #1
@@ -344,7 +344,7 @@
     b	.L_skip_26
     .ltorg
 .L_skip_48:
-    ldr	r0, =0x0000191E
+    ldr	r0, =CARD_D_D_M_DIFFERENT_DIMENSION_MASTER
     cmp	r1, r0
     beq	.L_skip_17
     cmp	r1, r0
@@ -459,7 +459,7 @@
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =0x00002B08
+    ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4

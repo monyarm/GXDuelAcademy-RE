@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import jsonc, locations, pngio, slug, sprites, textcodec  # noqa: E402
+from gxda import jsonc, levers, locations, pngio, slug, sprites, textcodec  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
 
@@ -280,6 +280,20 @@ class TestLiftArity(unittest.TestCase):
         call = "    push\t{lr}\n    movs\tr1, #0\n    bl\tG\n    pop\t{r0}\n    bx\tr0\n"
         self.assertEqual(lift.arity(call, {'G': 3}), 3)    # r0 and r2 pass through to G
         self.assertEqual(lift.arity(call, {'G': 1}), 1)
+
+
+
+class TestLevers(unittest.TestCase):
+    def test_variants(self):
+        s = ('int f(u8 *p, int n) {\n    u8 a;\n    int b;\n    int i;\n    for (i = 0; i < n; i++) {\n'
+             '        a += p[i];\n    }\n    if (a && n) {\n        b = a;\n    }\n    b = a + 1;\n    return b;\n}\n')
+        v = levers.variants(s)
+        self.assertTrue(any('while (i < n)' in x for x in v))         # for -> while
+        self.assertTrue(any('if (a) { if (n)' in x for x in v))      # && -> nested if
+        self.assertTrue(any('    int a;' in x for x in v))           # u8 -> int
+        self.assertTrue(any('int i;\n    int b;' in x for x in v))   # declaration swap
+        self.assertTrue(any('return a + 1;' in x for x in v))        # temporary dropped
+        self.assertTrue(any('(u16)(a + 1)' in x for x in v))         # cast
 
 
 if __name__ == '__main__':

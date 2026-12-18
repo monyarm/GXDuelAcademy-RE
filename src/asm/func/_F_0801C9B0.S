@@ -25,7 +25,7 @@
     b	.L_skip_4
 .L_skip_3:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r4
     add	r0, r0, r1
     ldrh	r0, [r0, #28]

@@ -22,7 +22,7 @@
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r2, #7
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6
@@ -59,33 +59,3 @@
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    push	{r4, lr}
-    bl	EffectActivationGatekeeper
-    lsl	r0, r0, #16
-    cmp	r0, #0
-    bne	.L_skip_4
-.L_loop_3:
-    movs	r0, #0
-    b	.L_return
-.L_skip_4:
-    movs	r4, #0
-.L_loop_4:
-    add	r0, r4, #0
-    bl	CountEmptyFieldSlots
-    cmp	r0, #0
-    beq	.L_loop_3
-    add	r0, r4, #0
-    ldr	r1, =0x00001365
-    movs	r2, #0
-    bl	F_0805AEB0
-    cmp	r0, #0
-    beq	.L_loop_3
-    add	r4, #1
-    cmp	r4, #1
-    ble	.L_loop_4
-    movs	r0, #1
-.L_return:
-    pop	{r4}
-    pop	{r1}
-    bx	r1
-    .ltorg

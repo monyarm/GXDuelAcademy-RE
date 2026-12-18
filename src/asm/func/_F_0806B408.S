@@ -63,7 +63,7 @@
     bne	.L_skip_11
     b	.L_skip_4
 .L_skip_11:
-    ldr	r0, =0x00002B08
+    ldr	r0, =PLAYER_DUEL_DATA_SIZE
     add	r1, r4, #0
     mul	r1, r0
     add	r1, r1, r5
