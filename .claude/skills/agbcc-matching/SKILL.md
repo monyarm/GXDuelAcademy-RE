@@ -1,0 +1,343 @@
+---
+name: agbcc-matching
+description: Use when matching a GBA function to its original bytes with agbcc/old_agbcc. C rewrites for register swaps, loop strength reduction, CSE vs recompute, struct access patterns, type widths, declaration order, and permuter iteration. AGENTS.md "C Decompilation" section covers tool mechanics; this covers patterns.
+---
+
+# AGBCC Decompilation Patterns
+
+**Also load the `gba-matching-decomp` skill** (vendored in `.claude/skills/gba-matching-decomp/`, MIT, FacundoMainere/gba-matching-decomp-skill; upstream commit in its `UPSTREAM` file) for its `reference/matching_tips.md` and `reference/STRATEGY.md`. Its pipeline, templates and tools are for a fresh project: in this repo, use `tools/lift.py`, the Makefile and AGENTS.md instead wherever the two differ.
+
+agbcc (GCC 2.95 for ARM/GBA) is sensitive to variable types, declaration order, expression form, and loop structure. These patterns help match target codegen when asmlift's initial output or hand-translation scores poorly.
+
+## 1. Type Width: 32-bit vs 8/16-bit
+
+**Rule:** Use `u32`/`s32` for local variables and loop counters. Narrow types (`u8`, `u16`) force sign/zero-extension on every use.
+
+**Pattern: Narrow type (slow)**
+```c
+void process(u8 value) {
+    u8 result = value & 31;  // ldrb (zero-extend); and; uxtb
+    result += offset;
+}
+```
+Generates 2 extra instructions per operation (zero-extend before, truncate after).
+
+**Pattern: 32-bit type (fast)**
+```c
+void process(u8 value) {
+    u32 result = value & 31;  // and only
+    result += offset;
+}
+```
+Reference: an1n-dya/kururin/docs/calibration.md shows palette function: 90 Thumb insns (u8/u16) → 45 insns (u32) = 50% fewer instructions. Exception: store narrow types in memory structures, cast locally on use.
+
+## 2. Loop Shape: for vs while vs do-while
+
+agbcc's loop optimization reorders blocks differently per form. Try variants:
+
+**Pattern: for-loop**
+```c
+for (u32 i = 0; i < count; i++) {
+    dst[i] = src[i];
+}
+```
+
+**Pattern: while-loop**
+```c
+u32 i = 0;
+while (i < count) {
+    dst[i] = src[i];
+    i++;
+}
+```
+
+**Pattern: pointer walk (strength reduction)**
+```c
+u32 *d = dst, *s = src, *end = src + count;
+while (s < end) {
+    *d++ = *s++;
+}
+```
+Register allocation and induction-variable form differ. Empirically 83–100% variance per form; try all three if distance > 10.
+
+## 3. Declaration Order
+
+agbcc assigns registers in declaration order. Reordering nearby declarations changes register allocation without changing semantics.
+
+**Pattern: Original**
+```c
+u32 n = value;
+u32 divisor = 10000;
+s32 started = 0;
+// allocates: n→r9, started→r8
+```
+
+**Pattern: Reordered**
+```c
+s32 started = 0;
+u32 divisor = 10000;
+u32 n = value;
+// allocates: started→r3, different ordering
+```
+
+lift.py's `--levers` automatically swaps adjacent declaration pairs and scores them. See tools/gxda/levers.py::decl_order.
+
+## 4. Variable Scope Splitting
+
+A variable live across multiple call sites may steal a register needed elsewhere. Declare separate instances per scope block.
+
+**Pattern: Shared variable (conflict)**
+```c
+struct Obj *ptr = ...; 
+func1(ptr);  // allocates r2
+// later block
+func2(ptr);  // tries r3, register conflict
+```
+Scores 99.43% when target uses same register in both blocks.
+
+**Pattern: Split variables (consistent)**
+```c
+{
+    struct Obj *ptr = ...;
+    func1(ptr);  // r2
+}
+{
+    struct Obj *ptr = ...;
+    func2(ptr);  // r2 again, consistent
+}
+```
+
+## 5. CSE vs Recompute: The Write-Back Idiom
+
+agbcc reuses computed values via CSE across blocks if the value stays live. Write a constant redundantly to keep it in a register.
+
+**Pattern: Constant loses register**
+```c
+if (mplayInfo->ident == ID_NUMBER) {
+    mplayInfo->status &= ~PAUSE;
+    // ident loaded to r1 locally, not reused later
+}
+```
+Scores 99.17%.
+
+**Pattern: Write-back keeps register (SDK idiom)**
+```c
+if (mplayInfo->ident == ID_NUMBER) {
+    mplayInfo->status &= ~PAUSE;
+    mplayInfo->ident = ID_NUMBER;  // Redundant write keeps value live
+    // CSE folds later uses to already-loaded register
+}
+```
+Scores 100%. Reference: an1n-dya/kururin/docs/calibration.md.
+
+## 6. Base + Offset Struct Access
+
+For large struct offsets, agbcc splits `base + offset` into separate loads, then `add`.
+
+**Pattern: Direct large offset**
+```c
+int val = block->field_at_0x5610;
+// ldr r1, =Block
+// ldr r2, =0x5610
+// add r1, r2
+// ldr r0, [r1]
+```
+
+**Pattern: Computed offset (may match better)**
+```c
+int *ptr = (int *)((u8 *)block + 0x5610);
+int val = *ptr;
+```
+Or rewrite the struct to group fields. See AGENTS.md "Assembly Functions" on struct layout preservation.
+
+## 7. Function Pointer Calls
+
+agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
+
+**Pattern: Undeclared pointer call (relocation mismatch)**
+```c
+int (*callback)(struct Obj*, int) = func;
+callback(obj, x);  // becomes "bl sub_undeclared"
+```
+
+**Pattern: Pre-declare the stub**
+```c
+extern int _call_via_r2(void);  // libgcc stub at 0x0801C72C + offset
+int (*callback)(struct Obj*, int);
+ret = callback(obj, x);  // becomes "bl _call_via_r2" (matches)
+```
+See pret/pokeemerald decompilation for _call_via_r0..r14 at ~0x0801C72C.
+
+## 8. Retyping: Signed vs Unsigned
+
+Type choice affects conditional flags: signed comparisons (ble, bge, blt, bgt) vs unsigned (bcc, bcs, bls, bhi).
+
+**Pattern: Signed**
+```c
+s32 x = ...;
+if (x >= 0) { }  // >=: bge
+```
+
+**Pattern: Unsigned**
+```c
+u32 width = 240;
+if (x >= width) { }  // >=: bhs (unsigned carry/half-carry)
+```
+lift.py's `--levers` retype() tries both. See tools/gxda/levers.py::retype.
+
+## 9. Using lift.py's Tools
+
+**What lift.py already covers:**
+- `--sweep` tries both `old_agbcc` and `agbcc` with `-O2`, `-O1`, `-O0`, `-O3`, `-O2 -fno-common`, `-O1 -fno-common` (line ~290 tools/lift.py).
+- `// compiler: agbcc` and `// flags: -O1` file headers parsed automatically (AGENTS.md "C Decompilation").
+- `--diff`, `--levers`, `--permute`, `--loop`, `--apply` as documented below.
+
+**Initial lift and diff:**
+```sh
+python3 tools/lift.py --diff STEM [FILE.c]
+# Compares FILE.c (or tmp/lift/STEM/out.c) against target
+# Prints unified diff + instruction count
+```
+
+**Compiler + flags sweep (already integrated):**
+```sh
+python3 tools/lift.py --sweep STEM
+# Tries both old_agbcc and agbcc, with -O0 / -O1 / -O2 / -O3 / -fno-common variants
+# Returns best (score, compiler, flags) tuple
+```
+
+**Hill-climbing rewrites (declaration order, type retype, temps, casts):**
+```sh
+python3 tools/lift.py --levers STEM
+# 20 rounds of gxda.levers variants: decl_order, retype, register, temp_for_expr, ...
+# Scores each, keeps improvements, stops at match or no gain
+```
+
+**Permutation (auto-randomization of statement order, variable introduction, loop forms):**
+```sh
+python3 tools/lift.py --permute STEM [--seconds 300]
+# Runs decomp-permuter over tmp/permute/STEM/
+# Improved candidates land in output-*/out.c (score 0 = match)
+# Cap seconds to 300–600; one heavy job at a time (see memory)
+```
+
+**Chain: sweep → levers → permute:**
+```sh
+python3 tools/lift.py --loop [--seeds DIR] [--seconds N]
+# Runs all three phases over stems in tmp/lift/results.json
+# Skips already-tried (ledger); improves saved in tmp/lift/best/
+# Mark matches in results.json for --apply
+```
+
+**Apply matches to src/c/ (after verify confirms no byte loss):**
+```sh
+python3 tools/lift.py --apply
+# Moves matching functions to src/c/<name>.c, deletes .S
+# Must have no inner entry labels (asmlift limitation)
+```
+
+**File-specific compiler and flags:**
+```c
+// compiler: agbcc
+// flags: -O1
+#include "global.h"
+// ...
+```
+First or second line. lift.py parses these; flags omitted defaults to -O2. AGENTS.md specifies this for sound library and mixed-agbcc functions.
+
+## 10. Other Projects' Tools & Flags
+
+**pret/pokeemerald, pret/pokeruby, pret/fireemblem8u:**
+- Compiler selection: `agbcc` for newer code, `old_agbcc` for legacy (libc, m4a audio library) [Makefile].
+- Flags: `-O2` default, `-O1` for functions needing fewer optimizations; `-fhex-asm` for deterministic output.
+- Helper: `asm-differ` for real-time iterative feedback (simonlindholm/asm-differ on GitHub).
+
+**testyourmine/ygowct06 (Yu-Gi-Oh WCT06):**
+- Flags: `-O2 -fhex-asm -ffix-debug-line` [Makefile].
+- Helper: `asmdiff.sh` (simple `objdump` diff by address/size) [src/asmdiff.sh].
+- Workflow: compile, then `asmdiff.sh 0xADDR SIZE` to compare original vs rebuilt.
+
+**zeldaret/tmc (Minish Cap, Zelda):**
+- Selective `-mthumb-interwork` on files mixing ARM/Thumb [GBA.mk].
+- File-specific `-O1` for some modules.
+
+**Compiler variants available:**
+- `old_agbcc`: Bare `bx lr` in leaf functions; folds single-use loads.
+- `agbcc`: Saves `lr` when branches exist in leaves; different CSE patterns.
+- `agbcc_arm`: ARM-mode variant (pret/pokeemerald).
+
+**Flags supported by both old_agbcc and agbcc (verified --help):**
+- `-fhex-asm`: Hex assembly output (aids determinism).
+- `-ffix-debug-line`: Fixed DWARF line info.
+- `-fno-common`: Don't put uninitialized globals in common section (pret uses).
+- `-O1`, `-O2`, `-O3`, `-O0`: Optimization levels.
+
+**Flags only in agbcc (not old_agbcc):**
+- `-fprologue-bugfix`: Prevent unnecessary lr saves to stack (affects leaf-function prologue).
+
+**Helper tools from other projects:**
+- **asm-differ** (simonlindholm/asm-differ): Real-time diff viewer; watch for rebuilds; Levenshtein diff option.
+- **objdiff** (encounter/objdiff): Object-file differ; VSCode extension; click-to-highlight registers.
+- **decomp.me**: Web platform with scratch C→object matching; has agbcc preset; import this repo's target.o to try it.
+- **m2c** (matt-kempster/m2c): Decompiler for MIPS, ARM, PowerPC and SuperH; `-t gba` = ARM with APCS (README); struct field inference, C hints.
+- **calcrom** / **asmdiff.sh** (simple scripts): Address-based diff; `asmdiff.sh 0x<ADDR> <SIZE>` compares ROM slices.
+
+## 11. Flags Not Yet in lift.py
+
+Consider adding to lift.py's `SWEEP_FLAGS` if distance stays high:
+- `-fhex-asm`: Pret uses; ensures deterministic assembly. Both compilers support.
+- `-fprologue-bugfix`: agbcc only; affects leaf-function prologue (saves/restores lr). Test on functions with branches.
+- `-frerun-cse-after-loop`: agbcc/old_agbcc support; may help CSE mismatches.
+- `-fno-common`: Already in some sweep attempts.
+
+**How to test a new flag:**
+1. `python3 tools/lift.py --diff STEM FILE.c` to establish baseline.
+2. Add flag to FILE.c header: `// flags: -O2 -fhex-asm`.
+3. Run `--diff` again to score change.
+4. If lower (better), propose adding to `SWEEP_FLAGS` in lift.py line ~290.
+
+## 12. Permuter Cautions
+
+**Fake improvements to audit before trusting:**
+
+1. **Unreachable assignment** (confirmed bug here): Variable assigned before an unreachable `case:` label, leaving it uninitialized on the real path.
+   ```c
+   switch (x) {
+       int var = 0;  // unreachable, var stays uninitialized
+   case 0:
+       use(var);     // uninitialized read
+   }
+   ```
+   Real match: 335 score. After fix: 1030 score. Always review permuter output for reachability.
+
+2. **Volatile keyword** in output: If permuter adds `volatile`, verify it doesn't change semantics (e.g., barrier for a DMA register, not arbitrary memory).
+
+3. **Out-of-bounds indexing** or type casts that change meaning.
+
+Re-score any improved candidate:
+```sh
+python3 tools/lift.py --diff STEM /path/to/permuter/output-NN/out.c
+```
+If it still matches after audit, it's safe.
+
+## References & Sources
+
+**This project:**
+- AGENTS.md "C Decompilation" section: tool mechanics, compiler detection, struct handling.
+- tools/lift.py: source for `--diff`, `--levers`, `--sweep`, `--permute`, `--loop`, `--apply`; SWEEP_FLAGS at line ~290.
+- tools/gxda/levers.py: decl_order, retype, register, temp_for_expr variants.
+
+**Other GBA decomps:**
+- pret/pokeemerald Makefile: dual-build (agbcc/old_agbcc), per-file `-O1`/`-O2`, file-specific compiler selection.
+- testyourmine/ygowct06 Makefile: `-fhex-asm`, `-ffix-debug-line` patterns; asmdiff.sh helper.
+- zeldaret/tmc GBA.mk: selective `-mthumb-interwork`, file-level `-O1` overrides.
+
+**Community tools:**
+- simonlindholm/asm-differ: Real-time iterative diffs; Levenshtein diff option.
+- encounter/objdiff: Object-file differ with VSCode integration.
+- decomp.me: Web scratch environment; agbcc preset; can import this repo's target.
+- matt-kempster/m2c: Decompiler; `-t gba` target (ARM with APCS) per its README.
+
+**Documented patterns:**
+- an1n-dya/kururin/docs/calibration.md: empirical 32-bit rule, write-back idiom, loop strength examples.
+- pret documentation: 32-bit variable rule, register allocation order.
