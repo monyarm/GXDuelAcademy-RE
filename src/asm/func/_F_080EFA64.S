@@ -128,7 +128,7 @@ F_080EFA64:
     mov	r7, sl
     cmp	r7, #0
     bge	.L_loop
-    bl	SoundMixerWriteRegisters
+    bl	.L_SoundMixerWriteRegisters
     .ltorg
 .L_skip_7:
     ldr	r3, =UnkRam_03001054
@@ -275,7 +275,7 @@ F_080EFA64:
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_19
-    bl	F_080F086C
+    bl	.L_F_080F086C
 .L_skip_19:
     movs	r0, #1
     and	r0, r4
@@ -321,14 +321,14 @@ F_080EFA64:
     lsl	r0, r0, #2
     add	r0, r9
     strh	r4, [r0, #0]
-    bl	SoundMixerWriteRegisters
+    bl	.L_SoundMixerWriteRegisters
     .ltorg
 .L_skip_20:
     movs	r0, #192
     .hword 0x4020   @ andvc	r0, r4
     .hword 0x2800   @ cmpvc	r0, #0
     bne	.L_skip_21
-    bl	F_080F086C
+    bl	.L_F_080F086C
 .L_skip_21:
     movs	r1, #128
     lsl	r1, r1, #7
@@ -1398,9 +1398,9 @@ F_080EFA64:
     add	r8, r1
     mov	r2, sl
     cmp	r2, #0
-    blt	SoundMixerWriteRegisters
+    blt	.L_SoundMixerWriteRegisters
     b	.L_loop_10
-SoundMixerWriteRegisters:
+.L_SoundMixerWriteRegisters:
     movs	r1, #225
     lsl	r1, r1, #2
     add	r1, r9
@@ -1804,7 +1804,7 @@ SoundMixerWriteRegisters:
     mov	r7, sl
     cmp	r7, #0
     bge	.L_loop_14
-F_080F086C:
+.L_F_080F086C:
     add	sp, #224
     pop	{r3, r4, r5}
     mov	r8, r3

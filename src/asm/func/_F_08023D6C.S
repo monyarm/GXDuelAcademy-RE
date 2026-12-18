@@ -28,7 +28,7 @@ F_08023D6C:
     bgt	.L_skip_3
     cmp	r1, #1
     beq	.L_skip_11
-    bl	F_08024F4C
+    bl	.L_F_08024F4C
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
@@ -40,11 +40,11 @@ F_08023D6C:
     bne	.L_skip_5
     b	.L_skip_17
 .L_skip_5:
-    bl	F_08024F4C
+    bl	.L_F_08024F4C
 .L_skip_6:
     cmp	r1, #7
     bne	.L_skip_7
-    bl	F_08024628
+    bl	.L_F_08024628
 .L_skip_7:
     cmp	r1, #7
     bge	.L_skip_8
@@ -52,13 +52,13 @@ F_08023D6C:
 .L_skip_8:
     cmp	r1, #10
     bne	.L_skip_9
-    bl	F_080246B0
+    bl	.L_F_080246B0
 .L_skip_9:
     cmp	r1, #100
     bne	.L_skip_10
-    bl	F_08024F14
+    bl	.L_F_08024F14
 .L_skip_10:
-    bl	F_08024F4C
+    bl	.L_F_08024F4C
 .L_skip_11:
     ldr	r5, =0x00000545
     add	r0, r6, r5
@@ -157,11 +157,11 @@ F_08023D6C:
     lsl	r1, r1, #1
     movs	r0, #1
     and	r0, r2
-    bl	F_08024F40
+    bl	.L_F_08024F40
 .L_skip_16:
     bl	F_080084A4
     cmp	r0, #0
-    bne	F_08023F06
+    bne	.L_F_08023F06
     ldrb	r2, [r4, #0]
     lsr	r1, r2, #1
     add	r1, #1
@@ -170,7 +170,7 @@ F_08023D6C:
     and	r0, r2
     orr	r0, r1
     strb	r0, [r4, #0]
-    b	F_08023F06
+    b	.L_F_08023F06
 .L_skip_17:
     ldr	r1, =SysState
     movs	r2, #130
@@ -190,9 +190,9 @@ F_08023D6C:
     bne	.L_skip_19
 .L_skip_18:
     bl	F_0802F9C4
-F_08023F06:
+.L_F_08023F06:
     movs	r0, #1
-    bl	F_08025022
+    bl	.L_F_08025022
     .ltorg
 .L_skip_19:
     ldr	r4, =0x000007CC
@@ -205,7 +205,7 @@ F_08023F06:
     and	r0, r2
     orr	r0, r1
     strb	r0, [r3, #0]
-    b	F_08023F06
+    b	.L_F_08023F06
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
@@ -215,7 +215,7 @@ F_08023F06:
     movs	r5, #241
     lsl	r5, r5, #3
     add	r2, r6, r5
-    bl	F_08024716
+    bl	.L_F_08024716
 .L_skip_21:
     ldr	r2, =0x00000544
     add	r2, r2, r6
@@ -277,7 +277,7 @@ F_08023F06:
     ldrb	r3, [r4, #0]
     and	r0, r3
     movs	r1, #200
-    bl	F_08024F40
+    bl	.L_F_08024F40
     .ltorg
 .L_skip_22:
     ldr	r0, =0x000007D4
@@ -298,7 +298,7 @@ F_08023F06:
     ldrb	r1, [r4, #0]
     and	r0, r1
     movs	r1, #200
-    bl	F_08024F40
+    bl	.L_F_08024F40
     .ltorg
 .L_skip_23:
     mov	r2, r8
@@ -646,7 +646,7 @@ F_08023F06:
     ldrb	r1, [r4, #0]
     and	r0, r1
     movs	r1, #200
-    bl	F_08024F40
+    bl	.L_F_08024F40
     .ltorg
 .L_skip_30:
     ldr	r2, =EffectContext
@@ -764,7 +764,7 @@ F_08023F06:
     movs	r2, #200
     orr	r1, r2
     strb	r1, [r0, #0]
-    bl	F_08025020
+    bl	.L_F_08025020
     .ltorg
 .L_skip_34:
     ldr	r3, =0x000007C6
@@ -835,13 +835,13 @@ F_08023F06:
     bgt	.L_skip_35
     cmp	r5, #0
     beq	.L_skip_36
-    b	F_08023F06
+    b	.L_F_08023F06
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_35:
     cmp	r5, #10
     beq	.L_skip_36
-    b	F_08023F06
+    b	.L_F_08023F06
 .L_skip_36:
     ldr	r2, =0x00000544
     add	r0, r7, r2
@@ -860,7 +860,7 @@ F_08023F06:
     lsr	r1, r1, #24
     movs	r0, #1
     bl	F_08022084
-    b	F_08023F06
+    b	.L_F_08023F06
     .ltorg
 .L_skip_37:
     bl	HandleWinCondition
@@ -870,7 +870,7 @@ F_08023F06:
     movs	r5, #241
     lsl	r5, r5, #3
     add	r2, r6, r5
-    b	F_08024716
+    b	.L_F_08024716
 .L_skip_38:
     ldr	r2, =0x00000544
     add	r7, r6, r2
@@ -1006,7 +1006,7 @@ F_08023F06:
     ldrb	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_44
-    b	F_08023F06
+    b	.L_F_08023F06
 .L_skip_44:
     ldr	r1, =UnkRam_02020630
     ldr	r4, =0x00000351
@@ -1024,10 +1024,10 @@ F_08023F06:
 .L_skip_45:
     orr	r0, r1
     strb	r0, [r2, #0]
-    b	F_08023F06
+    b	.L_F_08023F06
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-F_08024628:
+.L_F_08024628:
     bl	HandleWinCondition
     cmp	r0, #0
     beq	.L_skip_46
@@ -1072,7 +1072,7 @@ F_08024628:
     lsl	r0, r0, #25
     cmp	r0, #0
     blt	.L_skip_47
-    b	F_08023F06
+    b	.L_F_08023F06
 .L_skip_47:
     movs	r0, #1
     ldrb	r3, [r4, #0]
@@ -1080,10 +1080,10 @@ F_08024628:
     movs	r1, #20
     orr	r0, r1
     strb	r0, [r4, #0]
-    b	F_08023F06
+    b	.L_F_08023F06
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-F_080246B0:
+.L_F_080246B0:
     movs	r5, #251
     lsl	r5, r5, #3
     add	r5, r5, r6
@@ -1132,7 +1132,7 @@ F_080246B0:
     movs	r0, #241
     lsl	r0, r0, #3
     add	r2, r6, r0
-F_08024716:
+.L_F_08024716:
     movs	r1, #1
     add	r0, r1, #0
     ldrb	r3, [r2, #0]
@@ -1178,7 +1178,7 @@ F_08024716:
     ldrh	r1, [r2, #0]
     and	r0, r1
     strh	r0, [r2, #0]
-    bl	F_08023F06
+    bl	.L_F_08023F06
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_51:
@@ -2084,9 +2084,9 @@ F_08024716:
     movs	r2, #200
     orr	r1, r2
     strb	r1, [r0, #0]
-    bl	F_08023F06
+    bl	.L_F_08023F06
     .ltorg
-F_08024F14:
+.L_F_08024F14:
     movs	r0, #32
     bl	F_080220D4
     ldr	r5, =0x00000544
@@ -2103,17 +2103,17 @@ F_08024F14:
     movs	r1, #254
     and	r0, r1
     cmp	r0, #0
-    beq	F_08024F4C
+    beq	.L_F_08024F4C
     add	r0, r5, #0
     ldrb	r1, [r4, #0]
     and	r0, r1
     movs	r1, #2
-F_08024F40:
+.L_F_08024F40:
     orr	r0, r1
     strb	r0, [r4, #0]
-    bl	F_08023F06
+    bl	.L_F_08023F06
     .ltorg
-F_08024F4C:
+.L_F_08024F4C:
     ldr	r4, =EffectContext
     ldr	r2, =0x000007CC
     add	r1, r4, r2
@@ -2209,9 +2209,9 @@ F_08024F4C:
     blt	.L_loop_4
 .L_skip_88:
     bl	ProcessCardActions
-F_08025020:
+.L_F_08025020:
     movs	r0, #0
-F_08025022:
+.L_F_08025022:
     add	sp, #308
     pop	{r3, r4, r5}
     mov	r8, r3

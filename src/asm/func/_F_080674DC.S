@@ -13,7 +13,7 @@ F_080674DC:
     add	r5, r1, #0
     cmp	r0, #13
     bls	.L_skip
-    bl	F_08067DAC
+    bl	.L_F_08067DAC
 .L_skip:
     lsl	r0, r0, #2
     ldr	r1, =.L_jumptable
@@ -28,11 +28,11 @@ F_080674DC:
     .word .L_case_3
     .word .L_case_4
     .word .L_case_5
-    .word F_08067DAC
-    .word F_08067DAC
-    .word F_08067DAC
-    .word F_08067DAC
-    .word F_08067DAC
+    .word .L_F_08067DAC
+    .word .L_F_08067DAC
+    .word .L_F_08067DAC
+    .word .L_F_08067DAC
+    .word .L_F_08067DAC
     .word .L_case_6
     .word .L_case_7
     .word .L_case_8
@@ -59,7 +59,7 @@ F_080674DC:
     lsr	r1, r1, #24
     movs	r2, #8
     bl	DrawDialogueNumber
-    bl	F_08067E18
+    bl	.L_F_08067E18
     .ltorg
 .L_skip_3:
     bl	F_08066668
@@ -68,9 +68,9 @@ F_080674DC:
     beq	.L_skip_4
     strb	r4, [r5, #10]
     strb	r4, [r5, #11]
-F_08067586:
+.L_F_08067586:
     movs	r0, #0
-    bl	F_08067E1A
+    bl	.L_F_08067E1A
 .L_skip_4:
     ldr	r4, =card_number_to_id
     ldr	r3, =PlayerDuelData
@@ -587,7 +587,7 @@ F_08067586:
     movs	r0, #0
     strb	r0, [r1, #10]
     strb	r0, [r1, #11]
-    b	F_08067E1A
+    b	.L_F_08067E1A
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_58:
@@ -662,7 +662,7 @@ F_08067586:
     mov	r4, r8
 .L_skip_59:
     strb	r0, [r4, #11]
-    b	F_08067586
+    b	.L_F_08067586
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_60:
@@ -966,7 +966,7 @@ F_08067586:
     lsl	r0, r0, #30
     cmp	r0, #0
     blt	.L_skip_82
-    b	F_08067586
+    b	.L_F_08067586
 .L_skip_82:
     ldr	r0, =PromptState
     ldr	r4, =0x000005A2
@@ -1017,7 +1017,7 @@ F_08067586:
     movs	r0, #2
 .L_skip_86:
     strb	r0, [r5, #11]
-    bl	F_08067586
+    bl	.L_F_08067586
 .L_case_9:
     add	r0, r7, #0
     movs	r1, #1
@@ -1026,13 +1026,13 @@ F_08067586:
     movs	r0, #2
 .L_skip_87:
     strb	r0, [r1, #11]
-    bl	F_08067586
+    bl	.L_F_08067586
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-F_08067DAC:
+.L_F_08067DAC:
     bl	HandleWinCondition
     cmp	r0, #0
-    beq	F_08067E18
+    beq	.L_F_08067E18
     ldr	r2, =EffectContext
     movs	r4, #241
     lsl	r4, r4, #3
@@ -1083,9 +1083,9 @@ F_08067DAC:
     ldrh	r1, [r2, #0]
     and	r0, r1
     strh	r0, [r2, #0]
-F_08067E18:
+.L_F_08067E18:
     movs	r0, #1
-F_08067E1A:
+.L_F_08067E1A:
     add	sp, #256
     pop	{r3, r4, r5}
     mov	r8, r3

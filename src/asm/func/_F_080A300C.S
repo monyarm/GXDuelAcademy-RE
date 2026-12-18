@@ -44,7 +44,7 @@ F_080A300C:
     mov	r9, r0
     cmp	r1, #12
     bls	.L_skip_4
-    bl	F_080A3882
+    bl	.L_F_080A3882
 .L_skip_4:
     lsl	r0, r1, #2
     ldr	r1, =.L_jumptable
@@ -79,7 +79,7 @@ F_080A300C:
     lsr	r0, r0, #16
     cmp	r0, #1
     beq	.L_skip_6
-    b	F_080A3882
+    b	.L_F_080A3882
 .L_skip_6:
     ldr	r0, =OBJ_VRAM
     movs	r1, #128
@@ -482,7 +482,7 @@ F_080A300C:
     ldrh	r0, [r7, #16]
     add	r0, #1
     strh	r0, [r7, #16]
-    b	F_080A3882
+    b	.L_F_080A3882
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
@@ -523,7 +523,7 @@ F_080A300C:
     ldrsh	r0, [r5, r6]
     cmp	r0, #0
     beq	.L_skip_10
-    b	F_080A3882
+    b	.L_F_080A3882
 .L_skip_10:
     movs	r0, #16
     strh	r0, [r2, #0]
@@ -534,7 +534,7 @@ F_080A300C:
     ldrh	r0, [r5, #16]
     add	r0, #1
     strh	r0, [r5, #16]
-    b	F_080A3882
+    b	.L_F_080A3882
     .ltorg
 .L_case_7:
     ldr	r0, =rom_game_code + 0x2
@@ -600,7 +600,7 @@ F_080A300C:
     lsl	r0, r1, #16
     cmp	r0, #0
     beq	.L_skip_15
-    b	F_080A3882
+    b	.L_F_080A3882
 .L_skip_15:
     movs	r2, #128
     lsl	r2, r2, #19
@@ -613,7 +613,7 @@ F_080A300C:
     ldrh	r0, [r6, #16]
     add	r0, #1
     strh	r0, [r6, #16]
-    b	F_080A3882
+    b	.L_F_080A3882
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_9:
@@ -622,7 +622,7 @@ F_080A300C:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_16
-    b	F_080A3882
+    b	.L_F_080A3882
 .L_skip_16:
     movs	r2, #128
     lsl	r2, r2, #19
@@ -831,7 +831,7 @@ F_080A300C:
     movs	r4, #0
     cmp	r4, sl
     bcc	.L_skip_22
-    b	F_080A3882
+    b	.L_F_080A3882
 .L_skip_22:
     movs	r0, #128
     lsl	r0, r0, #2
@@ -851,7 +851,7 @@ F_080A300C:
     add	r4, #1
     cmp	r4, sl
     bcc	.L_loop_9
-    b	F_080A3882
+    b	.L_F_080A3882
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
@@ -936,7 +936,7 @@ F_080A300C:
     ldrh	r1, [r0, #16]
     add	r1, #1
     strh	r1, [r0, #16]
-    b	F_080A3882
+    b	.L_F_080A3882
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_11:
@@ -967,14 +967,14 @@ F_080A300C:
     ldr	r4, =RoomState
     ldrh	r0, [r4, #18]
     cmp	r0, #2
-    bne	F_080A3882
+    bne	.L_F_080A3882
     movs	r0, #0
     movs	r1, #40
     bl	F_080A2D48
     ldrh	r0, [r4, #16]
     add	r0, #1
     strh	r0, [r4, #16]
-    b	F_080A3882
+    b	.L_F_080A3882
     .ltorg
 .L_case_12:
     movs	r0, #40
@@ -982,13 +982,13 @@ F_080A300C:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
-    bne	F_080A3882
+    bne	.L_F_080A3882
 .L_skip_5:
     ldr	r1, =RoomState
     ldrh	r0, [r1, #16]
     add	r0, #1
     strh	r0, [r1, #16]
-    b	F_080A3882
+    b	.L_F_080A3882
     .ltorg
 .L_case_13:
     ldr	r1, =REG_BG0CNT
@@ -1039,7 +1039,7 @@ F_080A300C:
     strh	r0, [r1, #16]
     movs	r3, #1
     str	r3, [sp, #0]
-F_080A3882:
+.L_F_080A3882:
     ldr	r0, [sp, #0]
     add	sp, #32
     pop	{r3, r4, r5}

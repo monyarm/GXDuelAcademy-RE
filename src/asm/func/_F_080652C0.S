@@ -65,9 +65,9 @@ F_080652C0:
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
-F_08065342:
+.L_F_08065342:
     movs	r0, #0
-    bl	F_08065BE4
+    bl	.L_F_08065BE4
     .ltorg
 .L_skip:
     ldr	r3, =0x00005634
@@ -87,7 +87,7 @@ F_08065342:
     bgt	.L_skip_3
     cmp	r1, #0
     beq	.L_skip_13
-    bl	F_08065BE2
+    bl	.L_F_08065BE2
     .ltorg
 .L_skip_3:
     cmp	r1, #2
@@ -98,7 +98,7 @@ F_08065342:
     bne	.L_skip_5
     b	.L_skip_31
 .L_skip_5:
-    bl	F_08065BE2
+    bl	.L_F_08065BE2
 .L_skip_6:
     cmp	r1, #110
     bne	.L_skip_7
@@ -114,7 +114,7 @@ F_08065342:
     bne	.L_skip_9
     b	.L_skip_49
 .L_skip_9:
-    bl	F_08065BE2
+    bl	.L_F_08065BE2
 .L_skip_10:
     cmp	r1, #111
     bne	.L_skip_11
@@ -122,9 +122,9 @@ F_08065342:
 .L_skip_11:
     cmp	r1, #200
     bne	.L_skip_12
-    bl	F_08065BDC
+    bl	.L_F_08065BDC
 .L_skip_12:
-    bl	F_08065BE2
+    bl	.L_F_08065BE2
 .L_skip_13:
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #30
@@ -172,7 +172,7 @@ F_08065342:
 .L_skip_17:
     orr	r0, r1
     str	r0, [r5, #0]
-    b	F_08065342
+    b	.L_F_08065342
     .ltorg
 .L_skip_18:
     ldr	r0, =EffectContext
@@ -400,7 +400,7 @@ F_08065342:
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #0]
-    b	F_08065342
+    b	.L_F_08065342
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_30:
@@ -681,7 +681,7 @@ F_08065342:
     lsl	r1, r1, #11
     orr	r0, r1
     str	r0, [r4, #0]
-    b	F_08065342
+    b	.L_F_08065342
     .ltorg
 .L_skip_39:
     movs	r5, #0
@@ -813,7 +813,7 @@ F_08065342:
     and	r1, r3
     orr	r1, r0
     str	r1, [r5, #0]
-    b	F_08065342
+    b	.L_F_08065342
     .ltorg
 .L_skip_47:
     movs	r0, #6
@@ -965,7 +965,7 @@ F_08065342:
     bl	F_08051298
     cmp	r0, #0
     bne	.L_skip_53
-    bl	F_08065342
+    bl	.L_F_08065342
 .L_skip_53:
     ldr	r3, =0x00005637
     add	r1, r4, r3
@@ -991,7 +991,7 @@ F_08065342:
     and	r0, r2
     orr	r0, r1
     strh	r0, [r6, #0]
-    bl	F_08065342
+    bl	.L_F_08065342
     .ltorg
 .L_skip_54:
     ldr	r0, =0xFFFF807F
@@ -1007,14 +1007,14 @@ F_08065342:
 .L_skip_55:
     orr	r0, r1
     str	r0, [r2, #0]
-    bl	F_08065342
+    bl	.L_F_08065342
     .ltorg
-F_08065BDC:
+.L_F_08065BDC:
     ldr	r0, =str_skip_the_standby_phase
     bl	AskQuestion
-F_08065BE2:
+.L_F_08065BE2:
     movs	r0, #1
-F_08065BE4:
+.L_F_08065BE4:
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4

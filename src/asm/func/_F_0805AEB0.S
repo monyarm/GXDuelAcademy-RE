@@ -21,7 +21,7 @@ F_0805AEB0:
     ldr	r0, =CARD_KING_S_KNIGHT
     cmp	r4, r0
     bne	.L_skip
-    bl	F_0805E17C
+    bl	.L_F_0805E17C
 .L_skip:
     cmp	r4, r0
     ble	.L_skip_2
@@ -30,7 +30,7 @@ F_0805AEB0:
     ldr	r0, =CARD_ORD_4985
     cmp	r4, r0
     bne	.L_skip_4
-    bl	F_0805C4D8
+    bl	.L_F_0805C4D8
 .L_skip_4:
     cmp	r4, r0
     ble	.L_skip_5
@@ -39,7 +39,7 @@ F_0805AEB0:
     sub	r0, #118
     cmp	r4, r0
     bne	.L_skip_7
-    bl	F_0805C178
+    bl	.L_F_0805C178
 .L_skip_7:
     cmp	r4, r0
     ble	.L_skip_8
@@ -48,200 +48,200 @@ F_0805AEB0:
     ldr	r0, =CARD_WITCH_OF_THE_BLACK_FOREST
     cmp	r4, r0
     bne	.L_skip_10
-    bl	F_0805BF28
+    bl	.L_F_0805BF28
 .L_skip_10:
     cmp	r4, r0
     bgt	.L_skip_11
     sub	r0, #172
     cmp	r4, r0
     bne	.L_skip_12
-    bl	F_0805BBA8
+    bl	.L_F_0805BBA8
 .L_skip_12:
     cmp	r4, r0
     bgt	.L_skip_13
     ldr	r0, =CARD_SANGAN
     cmp	r4, r0
     bne	.L_skip_14
-    bl	F_0805B7D8
+    bl	.L_F_0805B7D8
 .L_skip_14:
     cmp	r4, r0
     bgt	.L_skip_15
     sub	r0, #32
     cmp	r4, r0
     bne	.L_skip_16
-    bl	F_0805BAA8
+    bl	.L_F_0805BAA8
 .L_skip_16:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_15:
     ldr	r0, =CARD_MASK_OF_DARKNESS
     cmp	r4, r0
     bne	.L_skip_17
-    bl	F_0805B8CC
+    bl	.L_F_0805B8CC
 .L_skip_17:
     add	r0, #216
     cmp	r4, r0
     bne	.L_skip_18
-    bl	F_0805B954
+    bl	.L_F_0805B954
 .L_skip_18:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_13:
     ldr	r0, =CARD_THUNDER_DRAGON
     cmp	r4, r0
     bne	.L_skip_19
-    bl	F_0805BD84
+    bl	.L_F_0805BD84
 .L_skip_19:
     cmp	r4, r0
     bgt	.L_skip_20
     sub	r0, #5
     cmp	r4, r0
     bne	.L_skip_21
-    bl	F_0805BCAC
+    bl	.L_F_0805BCAC
 .L_skip_21:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_20:
     ldr	r0, =CARD_MAGICIAN_OF_FAITH
     cmp	r4, r0
     bne	.L_skip_22
-    bl	F_0805BE08
+    bl	.L_F_0805BE08
 .L_skip_22:
     add	r0, #78
     cmp	r4, r0
     bne	.L_skip_23
-    bl	F_0805BC34
+    bl	.L_F_0805BC34
 .L_skip_23:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_11:
     ldr	r0, =CARD_DARK_MAGIC_CURTAIN
     cmp	r4, r0
     bne	.L_skip_24
-    bl	F_0805CE10
+    bl	.L_F_0805CE10
 .L_skip_24:
     cmp	r4, r0
     bgt	.L_skip_25
     sub	r0, #74
     cmp	r4, r0
     bne	.L_skip_26
-    bl	F_0805CF24
+    bl	.L_F_0805CF24
 .L_skip_26:
     cmp	r4, r0
     bgt	.L_skip_27
     sub	r0, #1
     cmp	r4, r0
     bne	.L_skip_28
-    bl	F_0805CEA0
+    bl	.L_F_0805CEA0
 .L_skip_28:
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
     ldr	r0, =CARD_PINCH_HOPPER
     cmp	r4, r0
     bne	.L_skip_29
-    bl	F_0805C008
+    bl	.L_F_0805C008
 .L_skip_29:
     add	r0, #38
     cmp	r4, r0
     bne	.L_skip_30
-    bl	F_0805C0E0
+    bl	.L_F_0805C0E0
 .L_skip_30:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_25:
     ldr	r0, =CARD_MONSTER_REBORN
     cmp	r4, r0
     bne	.L_skip_31
-    bl	F_0805C204
+    bl	.L_F_0805C204
 .L_skip_31:
     cmp	r4, r0
     bgt	.L_skip_32
     sub	r0, #5
     cmp	r4, r0
     bne	.L_skip_33
-    bl	F_0805C178
+    bl	.L_F_0805C178
 .L_skip_33:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_32:
     ldr	r0, =CARD_GRAVEDIGGER_GHOUL
     cmp	r4, r0
     bne	.L_skip_34
-    bl	F_0805C2A4
+    bl	.L_F_0805C2A4
 .L_skip_34:
     add	r0, #12
     cmp	r4, r0
     bne	.L_skip_35
-    bl	F_0805C334
+    bl	.L_F_0805C334
 .L_skip_35:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_9:
     ldr	r0, =CARD_ORD_4923
     cmp	r4, r0
     bne	.L_skip_36
-    bl	F_0805CA7C
+    bl	.L_F_0805CA7C
 .L_skip_36:
     cmp	r4, r0
     bgt	.L_skip_37
     sub	r0, #8
     cmp	r4, r0
     bne	.L_skip_38
-    bl	F_0805C564
+    bl	.L_F_0805C564
 .L_skip_38:
     cmp	r4, r0
     bgt	.L_skip_39
     sub	r0, #15
     cmp	r4, r0
     bne	.L_skip_40
-    bl	F_0805CFB0
+    bl	.L_F_0805CFB0
 .L_skip_40:
     cmp	r4, r0
     bgt	.L_skip_41
     sub	r0, #28
     cmp	r4, r0
     bne	.L_skip_42
-    bl	F_0805C3BC
+    bl	.L_F_0805C3BC
 .L_skip_42:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_41:
     ldr	r0, =CARD_THE_FORCEFUL_SENTRY
     cmp	r4, r0
     bne	.L_skip_43
-    bl	F_0805CFB0
+    bl	.L_F_0805CFB0
 .L_skip_43:
     add	r0, #4
     cmp	r4, r0
     bne	.L_skip_44
-    bl	F_0805C448
+    bl	.L_F_0805C448
 .L_skip_44:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_39:
     ldr	r0, =CARD_UFO_TURTLE
     cmp	r4, r0
     bne	.L_skip_45
-    bl	F_0805C564
+    bl	.L_F_0805C564
 .L_skip_45:
     cmp	r4, r0
     bge	.L_skip_46
-    bl	F_0805C844
+    bl	.L_F_0805C844
 .L_skip_46:
     add	r0, #4
     cmp	r4, r0
     bge	.L_skip_47
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_skip_47:
-    bl	F_0805C8D4
+    bl	.L_F_0805C8D4
     .ltorg
 .L_skip_37:
     ldr	r0, =CARD_MYSTIC_TOMATO
     cmp	r4, r0
     bne	.L_skip_48
-    bl	F_0805C564
+    bl	.L_F_0805C564
 .L_skip_48:
     cmp	r4, r0
     bgt	.L_skip_49
@@ -251,22 +251,22 @@ F_0805AEB0:
     sub	r0, #1
     cmp	r4, r0
     blt	.L_skip_51
-    bl	F_0805C564
+    bl	.L_F_0805C564
 .L_skip_51:
     sub	r0, #2
     cmp	r4, r0
     bne	.L_skip_52
-    bl	F_0805C564
+    bl	.L_F_0805C564
 .L_skip_52:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_50:
     ldr	r0, =CARD_SONIC_BIRD
     cmp	r4, r0
     bne	.L_skip_53
-    bl	F_0805C954
+    bl	.L_F_0805C954
 .L_skip_53:
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_49:
@@ -276,30 +276,30 @@ F_0805AEB0:
     sub	r0, #1
     cmp	r4, r0
     blt	.L_skip_55
-    bl	F_0805C9E4
+    bl	.L_F_0805C9E4
 .L_skip_55:
     sub	r0, #12
     cmp	r4, r0
     bne	.L_skip_56
-    bl	F_0805CB14
+    bl	.L_F_0805CB14
 .L_skip_56:
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_54:
     ldr	r0, =CARD_BUBONIC_VERMIN
     cmp	r4, r0
     bne	.L_skip_57
-    bl	F_0805C8D4
+    bl	.L_F_0805C8D4
 .L_skip_57:
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r0, =CARD_FUSION_GATE
     cmp	r4, r0
     bne	.L_skip_58
-    bl	F_0805C178
+    bl	.L_F_0805C178
 .L_skip_58:
     cmp	r4, r0
     ble	.L_skip_59
@@ -308,71 +308,71 @@ F_0805AEB0:
     sub	r0, #45
     cmp	r4, r0
     bne	.L_skip_61
-    bl	F_0805D6E8
+    bl	.L_F_0805D6E8
 .L_skip_61:
     cmp	r4, r0
     bgt	.L_skip_62
     sub	r0, #100
     cmp	r4, r0
     bne	.L_skip_63
-    bl	F_0805D0F0
+    bl	.L_F_0805D0F0
 .L_skip_63:
     cmp	r4, r0
     bgt	.L_skip_64
     sub	r0, #142
     cmp	r4, r0
     bne	.L_skip_65
-    bl	F_0805C9E4
+    bl	.L_F_0805C9E4
 .L_skip_65:
     cmp	r4, r0
     bgt	.L_skip_66
     sub	r0, #1
     cmp	r4, r0
     bne	.L_skip_67
-    bl	F_0805D014
+    bl	.L_F_0805D014
 .L_skip_67:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_66:
     ldr	r0, =CARD_BIRDFACE
     cmp	r4, r0
     bne	.L_skip_68
-    bl	F_0805CBBC
+    bl	.L_F_0805CBBC
 .L_skip_68:
     add	r0, #88
     cmp	r4, r0
     bne	.L_skip_69
-    bl	F_0805D190
+    bl	.L_F_0805D190
 .L_skip_69:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_64:
     ldr	r0, =CARD_ORD_5222
     cmp	r4, r0
     bne	.L_skip_70
-    bl	F_0805D3F0
+    bl	.L_F_0805D3F0
 .L_skip_70:
     cmp	r4, r0
     bgt	.L_skip_71
     sub	r0, #20
     cmp	r4, r0
     bne	.L_skip_72
-    bl	F_0805D240
+    bl	.L_F_0805D240
 .L_skip_72:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_71:
     ldr	r0, =CARD_DESTINY_BOARD
     cmp	r4, r0
     bne	.L_skip_73
-    bl	F_0805D5F0
+    bl	.L_F_0805D5F0
 .L_skip_73:
     add	r0, #6
     cmp	r4, r0
     bne	.L_skip_74
-    bl	F_0805CC60
+    bl	.L_F_0805CC60
 .L_skip_74:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_62:
     ldr	r0, =CARD_GARUDA_THE_WIND_SPIRIT
@@ -381,198 +381,198 @@ F_0805AEB0:
     sub	r0, #4
     cmp	r4, r0
     blt	.L_skip_76
-    bl	F_0805D478
+    bl	.L_F_0805D478
 .L_skip_76:
     sub	r0, #3
     cmp	r4, r0
     bne	.L_skip_77
-    bl	F_0805D2D8
+    bl	.L_F_0805D2D8
 .L_skip_77:
     cmp	r4, r0
     bgt	.L_skip_78
     sub	r0, #12
     cmp	r4, r0
     bne	.L_skip_79
-    bl	F_0805D950
+    bl	.L_F_0805D950
 .L_skip_79:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_78:
     ldr	r0, =CARD_SUMMONER_OF_ILLUSIONS
     cmp	r4, r0
     bne	.L_skip_80
-    bl	F_0805BCAC
+    bl	.L_F_0805BCAC
 .L_skip_80:
     add	r0, #1
     cmp	r4, r0
     bne	.L_skip_81
-    bl	F_0805D364
+    bl	.L_F_0805D364
 .L_skip_81:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_75:
     ldr	r0, =CARD_SUPPLY
     cmp	r4, r0
     bne	.L_skip_82
-    bl	F_0805D50C
+    bl	.L_F_0805D50C
 .L_skip_82:
     cmp	r4, r0
     bgt	.L_skip_83
     sub	r0, #3
     cmp	r4, r0
     bne	.L_skip_84
-    bl	F_0805C9E4
+    bl	.L_F_0805C9E4
 .L_skip_84:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_83:
     ldr	r0, =CARD_ORD_5264
     cmp	r4, r0
     bne	.L_skip_85
-    bl	F_0805D568
+    bl	.L_F_0805D568
 .L_skip_85:
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_60:
     ldr	r0, =CARD_DISAPPEAR
     cmp	r4, r0
     bne	.L_skip_86
-    bl	F_0805DC62
+    bl	.L_F_0805DC62
 .L_skip_86:
     cmp	r4, r0
     bgt	.L_skip_87
     sub	r0, #56
     cmp	r4, r0
     bne	.L_skip_88
-    bl	F_0805C8D4
+    bl	.L_F_0805C8D4
 .L_skip_88:
     cmp	r4, r0
     bgt	.L_skip_89
     sub	r0, #35
     cmp	r4, r0
     bne	.L_skip_90
-    bl	F_0805DA78
+    bl	.L_F_0805DA78
 .L_skip_90:
     cmp	r4, r0
     bgt	.L_skip_91
     sub	r0, #28
     cmp	r4, r0
     bne	.L_skip_92
-    bl	F_0805D9D8
+    bl	.L_F_0805D9D8
 .L_skip_92:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_91:
     ldr	r0, =CARD_REINFORCEMENT_OF_THE_ARMY
     cmp	r4, r0
     bne	.L_skip_93
-    bl	F_0805CCE8
+    bl	.L_F_0805CCE8
 .L_skip_93:
     add	r0, #2
     cmp	r4, r0
     bne	.L_skip_94
-    bl	F_0805CD7C
+    bl	.L_F_0805CD7C
 .L_skip_94:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_89:
     ldr	r0, =CARD_SPELL_REPRODUCTION
     cmp	r4, r0
     bne	.L_skip_95
-    bl	F_0805BE08
+    bl	.L_F_0805BE08
 .L_skip_95:
     cmp	r4, r0
     bgt	.L_skip_96
     sub	r0, #3
     cmp	r4, r0
     bne	.L_skip_97
-    bl	F_0805DAF8
+    bl	.L_F_0805DAF8
 .L_skip_97:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_96:
     ldr	r0, =CARD_DES_FERAL_IMP
     cmp	r4, r0
     bne	.L_skip_98
-    bl	F_0805DB4C
+    bl	.L_F_0805DB4C
 .L_skip_98:
     add	r0, #7
     cmp	r4, r0
     bne	.L_skip_99
-    bl	F_0805DB9C
+    bl	.L_F_0805DB9C
 .L_skip_99:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_87:
     ldr	r0, =CARD_GRAVEKEEPER_S_SPY
     cmp	r4, r0
     bne	.L_skip_100
-    bl	F_0805DEC8
+    bl	.L_F_0805DEC8
 .L_skip_100:
     cmp	r4, r0
     bgt	.L_skip_101
     sub	r0, #84
     cmp	r4, r0
     bne	.L_skip_102
-    bl	F_0805DCB4
+    bl	.L_F_0805DCB4
 .L_skip_102:
     cmp	r4, r0
     bgt	.L_skip_103
     sub	r0, #2
     cmp	r4, r0
     bne	.L_skip_104
-    bl	F_0805C758
+    bl	.L_F_0805C758
 .L_skip_104:
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_103:
     ldr	r0, =CARD_TOON_TABLE_OF_CONTENTS
     cmp	r4, r0
     bne	.L_skip_105
-    bl	F_0805DD3C
+    bl	.L_F_0805DD3C
 .L_skip_105:
     add	r0, #16
     cmp	r4, r0
     bne	.L_skip_106
-    bl	F_0805DE10
+    bl	.L_F_0805DE10
 .L_skip_106:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_101:
     ldr	r0, =CARD_METAMORPHOSIS
     cmp	r4, r0
     bne	.L_skip_107
-    bl	F_0805E000
+    bl	.L_F_0805E000
 .L_skip_107:
     cmp	r4, r0
     bgt	.L_skip_108
     sub	r0, #2
     cmp	r4, r0
     bne	.L_skip_109
-    bl	F_0805DF70
+    bl	.L_F_0805DF70
 .L_skip_109:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_108:
     ldr	r0, =CARD_XY_DRAGON_CANNON
     cmp	r4, r0
     bne	.L_skip_110
-    bl	F_0805E0FC
+    bl	.L_F_0805E0FC
 .L_skip_110:
     add	r0, #3
     cmp	r4, r0
     bne	.L_skip_111
-    bl	F_0805E0FC
+    bl	.L_F_0805E0FC
 .L_skip_111:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_3:
     ldr	r0, =CARD_SOUL_REVERSAL
     cmp	r4, r0
     bne	.L_skip_112
-    bl	F_0805FA04
+    bl	.L_F_0805FA04
 .L_skip_112:
     cmp	r4, r0
     ble	.L_skip_113
@@ -586,12 +586,12 @@ F_0805AEB0:
     sub	r0, #4
     cmp	r4, r0
     blt	.L_skip_117
-    bl	F_0805D478
+    bl	.L_F_0805D478
 .L_skip_117:
     sub	r0, #172
     cmp	r4, r0
     bne	.L_skip_118
-    bl	F_0805E794
+    bl	.L_F_0805E794
 .L_skip_118:
     cmp	r4, r0
     bgt	.L_skip_119
@@ -601,136 +601,136 @@ F_0805AEB0:
     sub	r0, #1
     cmp	r4, r0
     blt	.L_skip_121
-    bl	F_0805E0FC
+    bl	.L_F_0805E0FC
 .L_skip_121:
     sub	r0, #37
     cmp	r4, r0
     bne	.L_skip_122
-    bl	F_0805E28C
+    bl	.L_F_0805E28C
 .L_skip_122:
     cmp	r4, r0
     bgt	.L_skip_123
     sub	r0, #4
     cmp	r4, r0
     bne	.L_skip_124
-    bl	F_0805E1FC
+    bl	.L_F_0805E1FC
 .L_skip_124:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_123:
     movs	r0, #175
     lsl	r0, r0, #5
     cmp	r4, r0
     bne	.L_skip_125
-    bl	F_0805E31C
+    bl	.L_F_0805E31C
 .L_skip_125:
     add	r0, #6
     cmp	r4, r0
     bne	.L_skip_126
-    bl	F_0805E414
+    bl	.L_F_0805E414
 .L_skip_126:
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_skip_120:
     ldr	r0, =CARD_SKILLED_WHITE_MAGICIAN
     cmp	r4, r0
     bge	.L_skip_127
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_skip_127:
     add	r0, #1
     cmp	r4, r0
     bgt	.L_skip_128
-    bl	F_0805E4B0
+    bl	.L_F_0805E4B0
 .L_skip_128:
     add	r0, #1
     cmp	r4, r0
     bne	.L_skip_129
-    bl	F_0805E700
+    bl	.L_F_0805E700
 .L_skip_129:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_119:
     ldr	r0, =CARD_KNIGHT_S_TITLE
     cmp	r4, r0
     bne	.L_skip_130
-    bl	F_0805EB0C
+    bl	.L_F_0805EB0C
 .L_skip_130:
     cmp	r4, r0
     bgt	.L_skip_131
     sub	r0, #77
     cmp	r4, r0
     bne	.L_skip_132
-    bl	F_0805BE90
+    bl	.L_F_0805BE90
 .L_skip_132:
     cmp	r4, r0
     bgt	.L_skip_133
     sub	r0, #7
     cmp	r4, r0
     bne	.L_skip_134
-    bl	F_0805E878
+    bl	.L_F_0805E878
 .L_skip_134:
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_133:
     ldr	r0, =CARD_MIRACLE_RESTORING
     cmp	r4, r0
     bne	.L_skip_135
-    bl	F_0805E968
+    bl	.L_F_0805E968
 .L_skip_135:
     add	r0, #17
     cmp	r4, r0
     bne	.L_skip_136
-    bl	F_0805EA08
+    bl	.L_F_0805EA08
 .L_skip_136:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_131:
     ldr	r0, =CARD_IRON_BLACKSMITH_KOTETSU
     cmp	r4, r0
     bne	.L_skip_137
-    bl	F_0805ED90
+    bl	.L_F_0805ED90
 .L_skip_137:
     cmp	r4, r0
     bgt	.L_skip_138
     sub	r0, #11
     cmp	r4, r0
     bne	.L_skip_139
-    bl	F_0805EC7C
+    bl	.L_F_0805EC7C
 .L_skip_139:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_138:
     ldr	r0, =CARD_RAY_OF_HOPE
     cmp	r4, r0
     bne	.L_skip_140
-    bl	F_0805EE1C
+    bl	.L_F_0805EE1C
 .L_skip_140:
     add	r0, #26
     cmp	r4, r0
     bne	.L_skip_141
-    bl	F_0805EEB8
+    bl	.L_F_0805EEB8
 .L_skip_141:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_116:
     ldr	r0, =CARD_DEDICATION_THROUGH_LIGHT_AND_DARKNESS
     cmp	r4, r0
     bne	.L_skip_142
-    bl	F_0805F270
+    bl	.L_F_0805F270
 .L_skip_142:
     cmp	r4, r0
     bgt	.L_skip_143
     sub	r0, #59
     cmp	r4, r0
     bne	.L_skip_144
-    bl	F_0805F034
+    bl	.L_F_0805F034
 .L_skip_144:
     cmp	r4, r0
     bgt	.L_skip_145
     sub	r0, #3
     cmp	r4, r0
     bne	.L_skip_146
-    bl	F_0805EF48
+    bl	.L_F_0805EF48
 .L_skip_146:
     cmp	r4, r0
     bgt	.L_skip_147
@@ -742,16 +742,16 @@ F_0805AEB0:
     ldr	r0, =CARD_PRIMAL_SEED
     cmp	r4, r0
     bne	.L_skip_149
-    bl	F_0805EFC0
+    bl	.L_F_0805EFC0
 .L_skip_149:
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_145:
     ldr	r0, =CARD_THE_THING_IN_THE_CRATER
     cmp	r4, r0
     bne	.L_skip_150
-    bl	F_0805F0E4
+    bl	.L_F_0805F0E4
 .L_skip_150:
     cmp	r4, r0
     bgt	.L_skip_151
@@ -759,85 +759,85 @@ F_0805AEB0:
 .L_skip_148:
     cmp	r4, r0
     bne	.L_skip_152
-    bl	F_0805D478
+    bl	.L_F_0805D478
 .L_skip_152:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_151:
     ldr	r0, =CARD_DARK_MAGICIAN_OF_CHAOS
     cmp	r4, r0
     bne	.L_skip_153
-    bl	F_0805BE08
+    bl	.L_F_0805BE08
 .L_skip_153:
     add	r0, #20
     cmp	r4, r0
     bne	.L_skip_154
-    bl	F_0805F1B0
+    bl	.L_F_0805F1B0
 .L_skip_154:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_143:
     ldr	r0, =CARD_BECKONING_LIGHT
     cmp	r4, r0
     bne	.L_skip_155
-    bl	F_0805F6F8
+    bl	.L_F_0805F6F8
 .L_skip_155:
     cmp	r4, r0
     bgt	.L_skip_156
     sub	r0, #84
     cmp	r4, r0
     bne	.L_skip_157
-    bl	F_0805F480
+    bl	.L_F_0805F480
 .L_skip_157:
     cmp	r4, r0
     bge	.L_skip_158
-    bl	F_0805F3E0
+    bl	.L_F_0805F3E0
 .L_skip_158:
     add	r0, #79
     cmp	r4, r0
     bne	.L_skip_159
-    bl	F_0805F518
+    bl	.L_F_0805F518
 .L_skip_159:
     add	r0, #4
     cmp	r4, r0
     bne	.L_skip_160
-    bl	F_0805F5A0
+    bl	.L_F_0805F5A0
 .L_skip_160:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_156:
     ldr	r0, =CARD_ASWAN_APPARITION
     cmp	r4, r0
     bne	.L_skip_161
-    bl	F_0805F83C
+    bl	.L_F_0805F83C
 .L_skip_161:
     cmp	r4, r0
     bgt	.L_skip_162
     sub	r0, #2
     cmp	r4, r0
     bne	.L_skip_163
-    bl	F_0805F7A0
+    bl	.L_F_0805F7A0
 .L_skip_163:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_162:
     ldr	r0, =CARD_NUBIAN_GUARD
     cmp	r4, r0
     bne	.L_skip_164
-    bl	F_0805F8C0
+    bl	.L_F_0805F8C0
 .L_skip_164:
     add	r0, #9
     cmp	r4, r0
     bne	.L_skip_165
-    bl	F_0805F954
+    bl	.L_F_0805F954
 .L_skip_165:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_114:
     ldr	r0, =CARD_RE_FUSION
     cmp	r4, r0
     bne	.L_skip_166
-    bl	F_08060554
+    bl	.L_F_08060554
 .L_skip_166:
     cmp	r4, r0
     ble	.L_skip_167
@@ -846,277 +846,277 @@ F_0805AEB0:
     sub	r0, #122
     cmp	r4, r0
     bne	.L_skip_169
-    bl	F_080601E8
+    bl	.L_F_080601E8
 .L_skip_169:
     cmp	r4, r0
     bgt	.L_skip_170
     sub	r0, #50
     cmp	r4, r0
     bne	.L_skip_171
-    bl	F_0805FE04
+    bl	.L_F_0805FE04
 .L_skip_171:
     cmp	r4, r0
     bgt	.L_skip_172
     sub	r0, #30
     cmp	r4, r0
     bne	.L_skip_173
-    bl	F_0805FB70
+    bl	.L_F_0805FB70
 .L_skip_173:
     cmp	r4, r0
     bgt	.L_skip_174
     sub	r0, #8
     cmp	r4, r0
     bne	.L_skip_175
-    bl	F_0805FA78
+    bl	.L_F_0805FA78
 .L_skip_175:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_174:
     ldr	r0, =CARD_PETEN_THE_DARK_CLOWN
     cmp	r4, r0
     bne	.L_skip_176
-    bl	F_0805FC00
+    bl	.L_F_0805FC00
 .L_skip_176:
     add	r0, #4
     cmp	r4, r0
     bne	.L_skip_177
-    bl	F_0805FD00
+    bl	.L_F_0805FD00
 .L_skip_177:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_172:
     ldr	r0, =CARD_MASKED_DRAGON
     cmp	r4, r0
     bne	.L_skip_178
-    bl	F_0806000C
+    bl	.L_F_0806000C
 .L_skip_178:
     cmp	r4, r0
     bgt	.L_skip_179
     sub	r0, #1
     cmp	r4, r0
     bne	.L_skip_180
-    bl	F_0805FF08
+    bl	.L_F_0805FF08
 .L_skip_180:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_179:
     ldr	r0, =CARD_DARK_FACTORY_OF_MASS_PRODUCTION
     cmp	r4, r0
     bne	.L_skip_181
-    bl	F_0805FB70
+    bl	.L_F_0805FB70
 .L_skip_181:
     add	r0, #6
     cmp	r4, r0
     bne	.L_skip_182
-    bl	F_08060110
+    bl	.L_F_08060110
 .L_skip_182:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_170:
     ldr	r0, =CARD_MONSTER_REINCARNATION
     cmp	r4, r0
     bne	.L_skip_183
-    bl	F_08060260
+    bl	.L_F_08060260
 .L_skip_183:
     cmp	r4, r0
     bgt	.L_skip_184
     sub	r0, #37
     cmp	r4, r0
     bne	.L_skip_185
-    bl	F_0805C9E4
+    bl	.L_F_0805C9E4
 .L_skip_185:
     cmp	r4, r0
     bgt	.L_skip_186
     sub	r0, #20
     cmp	r4, r0
     ble	.L_skip_187
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_skip_187:
     sub	r0, #1
     cmp	r4, r0
     bge	.L_skip_188
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_skip_188:
-    bl	F_080601E8
+    bl	.L_F_080601E8
     .ltorg
 .L_skip_186:
     ldr	r0, =CARD_DARK_BLADE_THE_DRAGON_KNIGHT
     cmp	r4, r0
     bne	.L_skip_189
-    bl	F_0805D2D8
+    bl	.L_F_0805D2D8
 .L_skip_189:
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_184:
     ldr	r0, =CARD_A_FEATHER_OF_THE_PHOENIX
     cmp	r4, r0
     bne	.L_skip_190
-    bl	F_08060388
+    bl	.L_F_08060388
 .L_skip_190:
     cmp	r4, r0
     bgt	.L_skip_191
     sub	r0, #19
     cmp	r4, r0
     bne	.L_skip_192
-    bl	F_08060300
+    bl	.L_F_08060300
 .L_skip_192:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_191:
     ldr	r0, =CARD_RELEASE_RESTRAINT
     cmp	r4, r0
     bne	.L_skip_193
-    bl	F_080603D4
+    bl	.L_F_080603D4
 .L_skip_193:
     add	r0, #2
     cmp	r4, r0
     bne	.L_skip_194
-    bl	F_080604CC
+    bl	.L_F_080604CC
 .L_skip_194:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_168:
     ldr	r0, =CARD_BUBBLE_SHUFFLE
     cmp	r4, r0
     bne	.L_skip_195
-    bl	F_08060D04
+    bl	.L_F_08060D04
 .L_skip_195:
     cmp	r4, r0
     bgt	.L_skip_196
     sub	r0, #46
     cmp	r4, r0
     bne	.L_skip_197
-    bl	F_08060914
+    bl	.L_F_08060914
 .L_skip_197:
     cmp	r4, r0
     bgt	.L_skip_198
     sub	r0, #21
     cmp	r4, r0
     bne	.L_skip_199
-    bl	F_0806064C
+    bl	.L_F_0806064C
 .L_skip_199:
     cmp	r4, r0
     bgt	.L_skip_200
     sub	r0, #17
     cmp	r4, r0
     bne	.L_skip_201
-    bl	F_080605DC
+    bl	.L_F_080605DC
 .L_skip_201:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_200:
     ldr	r0, =CARD_BATTERY_CHARGER
     cmp	r4, r0
     bne	.L_skip_202
-    bl	F_080606E4
+    bl	.L_F_080606E4
 .L_skip_202:
     add	r0, #8
     cmp	r4, r0
     bne	.L_skip_203
-    bl	F_08060770
+    bl	.L_F_08060770
 .L_skip_203:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_198:
     ldr	r0, =CARD_WROUGHTWEILER
     cmp	r4, r0
     bne	.L_skip_204
-    bl	F_08060AA0
+    bl	.L_F_08060AA0
 .L_skip_204:
     cmp	r4, r0
     bgt	.L_skip_205
     sub	r0, #3
     cmp	r4, r0
     bne	.L_skip_206
-    bl	F_0806099C
+    bl	.L_F_0806099C
 .L_skip_206:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_205:
     ldr	r0, =CARD_POWER_BOND
     cmp	r4, r0
     bne	.L_skip_207
-    bl	F_08060B80
+    bl	.L_F_08060B80
 .L_skip_207:
     add	r0, #9
     cmp	r4, r0
     bne	.L_skip_208
-    bl	F_08060C04
+    bl	.L_F_08060C04
 .L_skip_208:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_196:
     movs	r0, #201
     lsl	r0, r0, #5
     cmp	r4, r0
     bne	.L_skip_209
-    bl	F_08060FF0
+    bl	.L_F_08060FF0
 .L_skip_209:
     cmp	r4, r0
     bgt	.L_skip_210
     sub	r0, #7
     cmp	r4, r0
     bne	.L_skip_211
-    bl	F_08060EB8
+    bl	.L_F_08060EB8
 .L_skip_211:
     cmp	r4, r0
     bgt	.L_skip_212
     sub	r0, #1
     cmp	r4, r0
     bne	.L_skip_213
-    bl	F_08060DB8
+    bl	.L_F_08060DB8
 .L_skip_213:
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_skip_212:
     ldr	r0, =CARD_D_D_M_DIFFERENT_DIMENSION_MASTER
     cmp	r4, r0
     bne	.L_skip_214
-    bl	F_0805F034
+    bl	.L_F_0805F034
 .L_skip_214:
     add	r0, #1
     cmp	r4, r0
     bne	.L_skip_215
-    bl	F_08060F3C
+    bl	.L_F_08060F3C
 .L_skip_215:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 .L_skip_210:
     ldr	r0, =CARD_SPIRITUAL_WATER_ART_AOI
     cmp	r4, r0
     bne	.L_skip_216
-    bl	F_0805CFB0
+    bl	.L_F_0805CFB0
 .L_skip_216:
     cmp	r4, r0
     bgt	.L_skip_217
     sub	r0, #7
     cmp	r4, r0
     bne	.L_skip_218
-    bl	F_080610A4
+    bl	.L_F_080610A4
 .L_skip_218:
     add	r0, #6
     cmp	r4, r0
     bne	.L_skip_219
-    bl	F_08061124
+    bl	.L_F_08061124
 .L_skip_219:
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_217:
     ldr	r0, =CARD_A_RIVAL_APPEARS
     cmp	r4, r0
     bne	.L_skip_220
-    bl	F_080611D0
+    bl	.L_F_080611D0
 .L_skip_220:
     add	r0, #14
     cmp	r4, r0
     bne	.L_skip_221
-    bl	F_08061288
+    bl	.L_F_08061288
 .L_skip_221:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805B7D8:
+.L_F_0805B7D8:
     movs	r2, #0
     str	r2, [sp, #132]
     movs	r6, #0
@@ -1130,7 +1130,7 @@ F_0805B7D8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805B7D8_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805B7D8_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -1220,11 +1220,11 @@ F_0805B7D8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805B7D8_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805B8CC:
+.L_F_0805B8CC:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -1236,7 +1236,7 @@ F_0805B8CC:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805B8CC_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805B8CC_skip:
     add	r5, r1, #0
     mov	r9, r4
@@ -1283,11 +1283,11 @@ F_0805B8CC:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805B8CC_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805B954:
+.L_F_0805B954:
     movs	r6, #0
     ldr	r2, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -1378,7 +1378,7 @@ F_0805B954:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805B954_skip_6
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805B954_skip_6:
     add	r5, r3, #0
     add	r4, r2, #0
@@ -1438,11 +1438,11 @@ F_0805B954:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805B954_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805BAA8:
+.L_F_0805BAA8:
     movs	r6, #0
     ldr	r2, =PlayerDuelData
     ldr	r7, =PLAYER_DUEL_DATA_SIZE
@@ -1516,7 +1516,7 @@ F_0805BAA8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BAA8_skip_3
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805BAA8_skip_3:
     mov	r9, r3
     add	r7, r1, #0
@@ -1559,11 +1559,11 @@ F_0805BAA8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BAA8_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805BBA8:
+.L_F_0805BBA8:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -1575,7 +1575,7 @@ F_0805BBA8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BBA8_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805BBA8_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -1623,11 +1623,11 @@ F_0805BBA8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BBA8_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805BC34:
+.L_F_0805BC34:
     movs	r3, #0
     mov	sl, r3
     movs	r6, #0
@@ -1641,7 +1641,7 @@ F_0805BC34:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BC34_skip
-    bl	F_08061486
+    bl	.L_F_08061486
 .L_F_0805BC34_skip:
     add	r5, r1, #0
     mov	r8, r4
@@ -1681,10 +1681,10 @@ F_0805BC34:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BC34_loop
-    bl	F_08061486
+    bl	.L_F_08061486
     .ltorg
 
-F_0805BCAC:
+.L_F_0805BCAC:
     movs	r2, #0
     mov	sl, r2
     movs	r6, #0
@@ -1698,7 +1698,7 @@ F_0805BCAC:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BCAC_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805BCAC_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -1782,10 +1782,10 @@ F_0805BCAC:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BCAC_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805BD84:
+.L_F_0805BD84:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -1797,7 +1797,7 @@ F_0805BD84:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BD84_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805BD84_skip:
     add	r5, r1, #0
     mov	r9, r4
@@ -1841,10 +1841,10 @@ F_0805BD84:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BD84_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805BE08:
+.L_F_0805BE08:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -1856,7 +1856,7 @@ F_0805BE08:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BE08_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805BE08_skip:
     add	r5, r1, #0
     mov	r9, r4
@@ -1903,11 +1903,11 @@ F_0805BE08:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BE08_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805BE90:
+.L_F_0805BE90:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -1919,7 +1919,7 @@ F_0805BE90:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BE90_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805BE90_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -1975,11 +1975,11 @@ F_0805BE90:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BE90_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805BF28:
+.L_F_0805BF28:
     movs	r2, #0
     str	r2, [sp, #132]
     movs	r6, #0
@@ -1993,7 +1993,7 @@ F_0805BF28:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BF28_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805BF28_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -2072,10 +2072,10 @@ F_0805BF28:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805BF28_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805C008:
+.L_F_0805C008:
     movs	r6, #0
     ldr	r3, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -2091,7 +2091,7 @@ F_0805C008:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805C008_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805C008_skip:
     mov	sl, r3
     mov	r9, r4
@@ -2171,10 +2171,10 @@ F_0805C008:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805C008_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805C0E0:
+.L_F_0805C0E0:
     movs	r6, #0
     ldr	r4, =PlayerDuelData
     ldr	r7, =PLAYER_DUEL_DATA_SIZE
@@ -2190,7 +2190,7 @@ F_0805C0E0:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805C0E0_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805C0E0_skip:
     add	r5, r4, #0
     mov	r9, r7
@@ -2241,11 +2241,11 @@ F_0805C0E0:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805C0E0_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805C178:
+.L_F_0805C178:
     movs	r3, #0
     mov	sl, r3
     movs	r6, #0
@@ -2259,7 +2259,7 @@ F_0805C178:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C178_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805C178_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -2307,11 +2307,11 @@ F_0805C178:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C178_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805C204:
+.L_F_0805C204:
     movs	r6, #0
 .L_F_0805C204_loop_2:
     movs	r5, #0
@@ -2384,10 +2384,10 @@ F_0805C204:
     add	r6, r7, #0
     cmp	r6, #1
     ble	.L_F_0805C204_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805C2A4:
+.L_F_0805C2A4:
     movs	r4, #1
     str	r4, [sp, #128]
     movs	r6, #0
@@ -2403,7 +2403,7 @@ F_0805C2A4:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C2A4_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805C2A4_skip:
     add	r5, r1, #0
     mov	r9, r4
@@ -2450,11 +2450,11 @@ F_0805C2A4:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C2A4_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805C334:
+.L_F_0805C334:
     movs	r4, #1
     str	r4, [sp, #128]
     movs	r6, #0
@@ -2498,7 +2498,7 @@ F_0805C334:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C334_skip_2
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805C334_skip_2:
     add	r7, r3, #0
     add	r5, r1, #0
@@ -2516,10 +2516,10 @@ F_0805C334:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C334_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805C3BC:
+.L_F_0805C3BC:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -2531,7 +2531,7 @@ F_0805C3BC:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C3BC_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805C3BC_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -2579,11 +2579,11 @@ F_0805C3BC:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C3BC_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805C448:
+.L_F_0805C448:
     movs	r4, #1
     str	r4, [sp, #128]
     movs	r6, #0
@@ -2597,7 +2597,7 @@ F_0805C448:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C448_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805C448_skip:
     ldr	r5, =UnkRam_02020620
     mov	r9, r5
@@ -2648,10 +2648,10 @@ F_0805C448:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C448_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805C4D8:
+.L_F_0805C4D8:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r2, [sp, #132]
@@ -2666,7 +2666,7 @@ F_0805C4D8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C4D8_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805C4D8_skip:
     add	r5, r1, #0
     mov	r9, r4
@@ -2713,10 +2713,10 @@ F_0805C4D8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C4D8_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805C564:
+.L_F_0805C564:
     movs	r6, #0
     ldr	r3, =PlayerDuelData
     ldr	r2, =PLAYER_DUEL_DATA_SIZE
@@ -2728,7 +2728,7 @@ F_0805C564:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C564_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805C564_skip:
     mov	r0, r8
     mul	r0, r2
@@ -2938,10 +2938,10 @@ F_0805C564:
     bge	.L_F_0805C564_skip_14
     b	.L_F_0805C564_skip
 .L_F_0805C564_skip_14:
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805C758:
+.L_F_0805C758:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -2953,7 +2953,7 @@ F_0805C758:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C758_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805C758_skip:
     mov	r9, r1
     add	r7, r3, #0
@@ -3041,10 +3041,10 @@ F_0805C758:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C758_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805C844:
+.L_F_0805C844:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -3056,7 +3056,7 @@ F_0805C844:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C844_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805C844_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -3108,10 +3108,10 @@ F_0805C844:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C844_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805C8D4:
+.L_F_0805C8D4:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r5, =PLAYER_DUEL_DATA_SIZE
@@ -3123,7 +3123,7 @@ F_0805C8D4:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C8D4_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805C8D4_skip:
     add	r7, r1, #0
     mov	sl, r5
@@ -3167,10 +3167,10 @@ F_0805C8D4:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C8D4_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805C954:
+.L_F_0805C954:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -3182,7 +3182,7 @@ F_0805C954:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C954_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805C954_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -3234,10 +3234,10 @@ F_0805C954:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C954_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805C9E4:
+.L_F_0805C9E4:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -3249,7 +3249,7 @@ F_0805C9E4:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C9E4_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805C9E4_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -3303,11 +3303,11 @@ F_0805C9E4:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805C9E4_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805CA7C:
+.L_F_0805CA7C:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -3319,7 +3319,7 @@ F_0805CA7C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CA7C_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805CA7C_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -3374,10 +3374,10 @@ F_0805CA7C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CA7C_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805CB14:
+.L_F_0805CB14:
     movs	r2, #0
     str	r2, [sp, #132]
     movs	r6, #0
@@ -3391,7 +3391,7 @@ F_0805CB14:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CB14_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805CB14_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -3450,10 +3450,10 @@ F_0805CB14:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CB14_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805CBBC:
+.L_F_0805CBBC:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -3465,7 +3465,7 @@ F_0805CBBC:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CBBC_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805CBBC_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -3523,11 +3523,11 @@ F_0805CBBC:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CBBC_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805CC60:
+.L_F_0805CC60:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -3539,7 +3539,7 @@ F_0805CC60:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CC60_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805CC60_skip:
     add	r5, r1, #0
     mov	r9, r4
@@ -3586,11 +3586,11 @@ F_0805CC60:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CC60_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805CCE8:
+.L_F_0805CCE8:
     movs	r2, #0
     str	r2, [sp, #132]
     movs	r6, #0
@@ -3604,7 +3604,7 @@ F_0805CCE8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CCE8_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805CCE8_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -3656,10 +3656,10 @@ F_0805CCE8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CCE8_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805CD7C:
+.L_F_0805CD7C:
     movs	r4, #0
     str	r4, [sp, #132]
     movs	r6, #0
@@ -3673,7 +3673,7 @@ F_0805CD7C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CD7C_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805CD7C_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -3725,10 +3725,10 @@ F_0805CD7C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CD7C_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805CE10:
+.L_F_0805CE10:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -3740,7 +3740,7 @@ F_0805CE10:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CE10_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805CE10_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -3788,11 +3788,11 @@ F_0805CE10:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CE10_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805CEA0:
+.L_F_0805CEA0:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -3804,7 +3804,7 @@ F_0805CEA0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CEA0_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805CEA0_skip:
     add	r5, r1, #0
     mov	r9, r4
@@ -3848,10 +3848,10 @@ F_0805CEA0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CEA0_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805CF24:
+.L_F_0805CF24:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -3863,7 +3863,7 @@ F_0805CF24:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CF24_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805CF24_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -3911,11 +3911,11 @@ F_0805CF24:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805CF24_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805CFB0:
+.L_F_0805CFB0:
     movs	r3, #0
     str	r3, [sp, #132]
     movs	r6, #0
@@ -3936,7 +3936,7 @@ F_0805CFB0:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805CFB0_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805CFB0_skip:
     add	r7, r4, #0
     add	r5, r3, #0
@@ -3958,10 +3958,10 @@ F_0805CFB0:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805CFB0_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805D014:
+.L_F_0805D014:
     movs	r6, #0
     ldr	r3, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -3977,7 +3977,7 @@ F_0805D014:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805D014_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805D014_skip:
     mov	r9, r3
     add	r7, r4, #0
@@ -4058,11 +4058,11 @@ F_0805D014:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805D014_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805D0F0:
+.L_F_0805D0F0:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -4074,7 +4074,7 @@ F_0805D0F0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D0F0_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805D0F0_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -4132,11 +4132,11 @@ F_0805D0F0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D0F0_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805D190:
+.L_F_0805D190:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -4148,7 +4148,7 @@ F_0805D190:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D190_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805D190_skip:
     mov	r9, r1
     add	r7, r3, #0
@@ -4211,10 +4211,10 @@ F_0805D190:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D190_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805D240:
+.L_F_0805D240:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -4226,7 +4226,7 @@ F_0805D240:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D240_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805D240_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -4281,10 +4281,10 @@ F_0805D240:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D240_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805D2D8:
+.L_F_0805D2D8:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     movs	r0, #1
@@ -4299,7 +4299,7 @@ F_0805D2D8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D2D8_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805D2D8_skip:
     add	r5, r1, #0
     mov	r9, r4
@@ -4346,10 +4346,10 @@ F_0805D2D8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D2D8_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805D364:
+.L_F_0805D364:
     movs	r4, #1
     str	r4, [sp, #128]
     movs	r6, #0
@@ -4363,7 +4363,7 @@ F_0805D364:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D364_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805D364_skip:
     add	r5, r1, #0
     mov	r9, r4
@@ -4410,11 +4410,11 @@ F_0805D364:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D364_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805D3F0:
+.L_F_0805D3F0:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -4426,7 +4426,7 @@ F_0805D3F0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D3F0_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805D3F0_skip:
     add	r5, r1, #0
     mov	r9, r4
@@ -4473,11 +4473,11 @@ F_0805D3F0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D3F0_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805D478:
+.L_F_0805D478:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -4489,7 +4489,7 @@ F_0805D478:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D478_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805D478_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -4542,10 +4542,10 @@ F_0805D478:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D478_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805D50C:
+.L_F_0805D50C:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r0, =PLAYER_DUEL_DATA_SIZE
@@ -4557,7 +4557,7 @@ F_0805D50C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D50C_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805D50C_skip:
     mov	r9, r1
     add	r7, r2, #0
@@ -4583,11 +4583,11 @@ F_0805D50C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D50C_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805D568:
+.L_F_0805D568:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -4599,7 +4599,7 @@ F_0805D568:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D568_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805D568_skip:
     add	r5, r1, #0
     mov	r9, r4
@@ -4646,11 +4646,11 @@ F_0805D568:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D568_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805D5F0:
+.L_F_0805D5F0:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r2, =PLAYER_DUEL_DATA_SIZE
@@ -4718,7 +4718,7 @@ F_0805D5F0:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805D5F0_skip_3
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805D5F0_skip_3:
     ldr	r5, =PlayerDuelData
     mov	r9, r4
@@ -4765,11 +4765,11 @@ F_0805D5F0:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805D5F0_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805D6E8:
+.L_F_0805D6E8:
     movs	r6, #0
     ldr	r2, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -4966,7 +4966,7 @@ F_0805D6E8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D6E8_skip_9
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805D6E8_skip_9:
     add	r5, r7, #0
     add	r4, r2, #0
@@ -5047,10 +5047,10 @@ F_0805D6E8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D6E8_loop_3
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805D950:
+.L_F_0805D950:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -5062,7 +5062,7 @@ F_0805D950:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D950_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805D950_skip:
     add	r5, r1, #0
     mov	sl, r4
@@ -5110,10 +5110,10 @@ F_0805D950:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805D950_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805D9D8:
+.L_F_0805D9D8:
     movs	r6, #0
     ldr	r5, =PlayerDuelData
     ldr	r2, =PLAYER_DUEL_DATA_SIZE
@@ -5132,7 +5132,7 @@ F_0805D9D8:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805D9D8_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805D9D8_skip:
     mov	sl, r9
     mov	r9, r4
@@ -5184,11 +5184,11 @@ F_0805D9D8:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805D9D8_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805DA78:
+.L_F_0805DA78:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r5, =PLAYER_DUEL_DATA_SIZE
@@ -5200,7 +5200,7 @@ F_0805DA78:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DA78_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805DA78_skip:
     add	r7, r1, #0
     mov	sl, r5
@@ -5244,10 +5244,10 @@ F_0805DA78:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DA78_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805DAF8:
+.L_F_0805DAF8:
     movs	r2, #0
     str	r2, [sp, #132]
     movs	r6, #0
@@ -5263,7 +5263,7 @@ F_0805DAF8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DAF8_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805DAF8_skip:
     add	r7, r3, #0
     add	r5, r1, #0
@@ -5281,11 +5281,11 @@ F_0805DAF8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DAF8_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805DB4C:
+.L_F_0805DB4C:
     movs	r3, #0
     str	r3, [sp, #132]
     movs	r6, #0
@@ -5299,7 +5299,7 @@ F_0805DB4C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DB4C_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805DB4C_skip:
     add	r7, r1, #0
     add	r5, r2, #0
@@ -5317,11 +5317,11 @@ F_0805DB4C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DB4C_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805DB9C:
+.L_F_0805DB9C:
     movs	r6, #0
     ldr	r1, .L_F_0805DB9C_pool
     ldr	r3, .L_F_0805DB9C_pool_2
@@ -5333,7 +5333,7 @@ F_0805DB9C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DB9C_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805DB9C_skip:
     mov	r9, r3
     str	r2, [sp, #140]
@@ -5419,9 +5419,9 @@ F_0805DB9C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DB9C_loop
-    bl	F_08061382
+    bl	.L_F_08061382
 
-F_0805DC62:
+.L_F_0805DC62:
     movs	r5, #1
     str	r5, [sp, #128]
     movs	r6, #0
@@ -5437,7 +5437,7 @@ F_0805DC62:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DC62_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805DC62_skip:
     add	r7, r3, #0
     add	r5, r1, #0
@@ -5455,10 +5455,10 @@ F_0805DC62:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DC62_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805DCB4:
+.L_F_0805DCB4:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -5470,7 +5470,7 @@ F_0805DCB4:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DCB4_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805DCB4_skip:
     add	r5, r1, #0
     mov	r9, r4
@@ -5517,11 +5517,11 @@ F_0805DCB4:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DCB4_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805DD3C:
+.L_F_0805DD3C:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -5533,7 +5533,7 @@ F_0805DD3C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DD3C_skip
-    bl	F_08061486
+    bl	.L_F_08061486
 .L_F_0805DD3C_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -5612,11 +5612,11 @@ F_0805DD3C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DD3C_loop
-    bl	F_08061486
+    bl	.L_F_08061486
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805DE10:
+.L_F_0805DE10:
     movs	r6, #0
     ldr	r3, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -5632,7 +5632,7 @@ F_0805DE10:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805DE10_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805DE10_skip:
     mov	sl, r3
     mov	r9, r4
@@ -5700,10 +5700,10 @@ F_0805DE10:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805DE10_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805DEC8:
+.L_F_0805DEC8:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -5715,7 +5715,7 @@ F_0805DEC8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DEC8_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805DEC8_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -5773,10 +5773,10 @@ F_0805DEC8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DEC8_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805DF70:
+.L_F_0805DF70:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -5788,7 +5788,7 @@ F_0805DF70:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DF70_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805DF70_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -5840,10 +5840,10 @@ F_0805DF70:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805DF70_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805E000:
+.L_F_0805E000:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -5855,7 +5855,7 @@ F_0805E000:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E000_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805E000_skip:
     mov	r9, r1
     add	r7, r3, #0
@@ -5956,11 +5956,11 @@ F_0805E000:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E000_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805E0FC:
+.L_F_0805E0FC:
     movs	r3, #0
     str	r3, [sp, #132]
     movs	r6, #0
@@ -5974,7 +5974,7 @@ F_0805E0FC:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E0FC_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805E0FC_skip:
     add	r5, r1, #0
     mov	sl, r4
@@ -6017,10 +6017,10 @@ F_0805E0FC:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E0FC_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805E17C:
+.L_F_0805E17C:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -6032,7 +6032,7 @@ F_0805E17C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E17C_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805E17C_skip:
     add	r5, r1, #0
     mov	sl, r4
@@ -6074,10 +6074,10 @@ F_0805E17C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E17C_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805E1FC:
+.L_F_0805E1FC:
     movs	r6, #0
     ldr	r4, =PlayerDuelData
     ldr	r7, =PLAYER_DUEL_DATA_SIZE
@@ -6093,7 +6093,7 @@ F_0805E1FC:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805E1FC_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805E1FC_skip:
     add	r5, r4, #0
     mov	sl, r7
@@ -6139,10 +6139,10 @@ F_0805E1FC:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805E1FC_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805E28C:
+.L_F_0805E28C:
     movs	r6, #0
     ldr	r4, =PlayerDuelData
     ldr	r7, =PLAYER_DUEL_DATA_SIZE
@@ -6158,7 +6158,7 @@ F_0805E28C:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805E28C_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805E28C_skip:
     add	r5, r4, #0
     mov	sl, r7
@@ -6204,10 +6204,10 @@ F_0805E28C:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805E28C_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805E31C:
+.L_F_0805E31C:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r2, =PLAYER_DUEL_DATA_SIZE
@@ -6274,7 +6274,7 @@ F_0805E31C:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805E31C_skip_3
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805E31C_skip_3:
     ldr	r5, =PlayerDuelData
     mov	sl, r4
@@ -6320,11 +6320,11 @@ F_0805E31C:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805E31C_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805E414:
+.L_F_0805E414:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     movs	r0, #1
@@ -6339,7 +6339,7 @@ F_0805E414:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E414_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805E414_skip:
     add	r5, r1, #0
     mov	sl, r4
@@ -6393,10 +6393,10 @@ F_0805E414:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E414_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805E4B0:
+.L_F_0805E4B0:
     movs	r6, #0
     ldr	r2, =PlayerDuelData
     ldr	r5, =PLAYER_DUEL_DATA_SIZE
@@ -6585,7 +6585,7 @@ F_0805E4B0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E4B0_skip_13
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805E4B0_skip_13:
     add	r7, r3, #0
     add	r5, r2, #0
@@ -6659,11 +6659,11 @@ F_0805E4B0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E4B0_loop_3
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805E700:
+.L_F_0805E700:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -6675,7 +6675,7 @@ F_0805E700:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E700_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805E700_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -6730,10 +6730,10 @@ F_0805E700:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E700_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805E794:
+.L_F_0805E794:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -6745,7 +6745,7 @@ F_0805E794:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E794_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805E794_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -6835,10 +6835,10 @@ F_0805E794:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E794_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805E878:
+.L_F_0805E878:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r2, =PLAYER_DUEL_DATA_SIZE
@@ -6904,7 +6904,7 @@ F_0805E878:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E878_skip_3
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805E878_skip_3:
     mov	sl, r3
     add	r7, r1, #0
@@ -6948,10 +6948,10 @@ F_0805E878:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E878_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805E968:
+.L_F_0805E968:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -6963,7 +6963,7 @@ F_0805E968:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E968_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805E968_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -7020,10 +7020,10 @@ F_0805E968:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805E968_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805EA08:
+.L_F_0805EA08:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r2, =PLAYER_DUEL_DATA_SIZE
@@ -7093,7 +7093,7 @@ F_0805EA08:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805EA08_skip_3
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805EA08_skip_3:
     ldr	r5, =PlayerDuelData
     mov	sl, r4
@@ -7142,11 +7142,11 @@ F_0805EA08:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805EA08_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805EB0C:
+.L_F_0805EB0C:
     movs	r6, #0
     ldr	r2, =PlayerDuelData
     ldr	r7, =PLAYER_DUEL_DATA_SIZE
@@ -7275,7 +7275,7 @@ F_0805EB0C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805EB0C_skip_5
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805EB0C_skip_5:
     mov	sl, r3
     add	r7, r1, #0
@@ -7319,11 +7319,11 @@ F_0805EB0C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805EB0C_loop_3
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805EC7C:
+.L_F_0805EC7C:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r2, =PLAYER_DUEL_DATA_SIZE
@@ -7398,7 +7398,7 @@ F_0805EC7C:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805EC7C_skip_4
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805EC7C_skip_4:
     add	r7, r4, #0
     add	r5, r3, #0
@@ -7451,10 +7451,10 @@ F_0805EC7C:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805EC7C_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805ED90:
+.L_F_0805ED90:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -7466,7 +7466,7 @@ F_0805ED90:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805ED90_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805ED90_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -7515,11 +7515,11 @@ F_0805ED90:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805ED90_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805EE1C:
+.L_F_0805EE1C:
     movs	r4, #0
     str	r4, [sp, #132]
     movs	r6, #0
@@ -7533,7 +7533,7 @@ F_0805EE1C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805EE1C_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805EE1C_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -7587,11 +7587,11 @@ F_0805EE1C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805EE1C_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805EEB8:
+.L_F_0805EEB8:
     movs	r6, #0
 .L_F_0805EEB8_loop_2:
     movs	r5, #0
@@ -7656,11 +7656,11 @@ F_0805EEB8:
     add	r6, r7, #0
     cmp	r6, #1
     ble	.L_F_0805EEB8_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805EF48:
+.L_F_0805EF48:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -7672,7 +7672,7 @@ F_0805EF48:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805EF48_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805EF48_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -7714,10 +7714,10 @@ F_0805EF48:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805EF48_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805EFC0:
+.L_F_0805EFC0:
     movs	r3, #0
     str	r3, [sp, #132]
     movs	r6, #0
@@ -7737,7 +7737,7 @@ F_0805EFC0:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805EFC0_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805EFC0_skip:
     mov	sl, r5
     add	r7, r4, #0
@@ -7767,10 +7767,10 @@ F_0805EFC0:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805EFC0_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805F034:
+.L_F_0805F034:
     movs	r4, #0
     str	r4, [sp, #132]
     movs	r6, #0
@@ -7790,7 +7790,7 @@ F_0805F034:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805F034_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805F034_skip:
     add	r7, r4, #0
     mov	sl, r2
@@ -7848,11 +7848,11 @@ F_0805F034:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805F034_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805F0E4:
+.L_F_0805F0E4:
     movs	r6, #0
     ldr	r3, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -7868,7 +7868,7 @@ F_0805F0E4:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805F0E4_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805F0E4_skip:
     mov	sl, r3
     mov	r9, r4
@@ -7944,10 +7944,10 @@ F_0805F0E4:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805F0E4_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805F1B0:
+.L_F_0805F1B0:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -7959,7 +7959,7 @@ F_0805F1B0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F1B0_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805F1B0_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -8037,10 +8037,10 @@ F_0805F1B0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F1B0_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805F270:
+.L_F_0805F270:
     movs	r6, #0
     ldr	r2, =PlayerDuelData
     ldr	r7, =PLAYER_DUEL_DATA_SIZE
@@ -8169,7 +8169,7 @@ F_0805F270:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F270_skip_5
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805F270_skip_5:
     mov	sl, r3
     add	r7, r1, #0
@@ -8213,11 +8213,11 @@ F_0805F270:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F270_loop_3
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805F3E0:
+.L_F_0805F3E0:
     movs	r2, #0
     str	r2, [sp, #132]
     movs	r6, #0
@@ -8231,7 +8231,7 @@ F_0805F3E0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F3E0_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805F3E0_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -8287,10 +8287,10 @@ F_0805F3E0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F3E0_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805F480:
+.L_F_0805F480:
     movs	r6, #0
     ldr	r4, =PlayerDuelData
     ldr	r7, =PLAYER_DUEL_DATA_SIZE
@@ -8306,7 +8306,7 @@ F_0805F480:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805F480_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805F480_skip:
     add	r5, r4, #0
     mov	r9, r7
@@ -8357,11 +8357,11 @@ F_0805F480:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805F480_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805F518:
+.L_F_0805F518:
     movs	r6, #0
     movs	r0, #1
     mov	r3, r8
@@ -8398,7 +8398,7 @@ F_0805F518:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805F518_skip_2
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805F518_skip_2:
     add	r7, r4, #0
     add	r5, r3, #0
@@ -8420,11 +8420,11 @@ F_0805F518:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805F518_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805F5A0:
+.L_F_0805F5A0:
     movs	r6, #0
     ldr	r2, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -8520,7 +8520,7 @@ F_0805F5A0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F5A0_skip_4
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805F5A0_skip_4:
     mov	r9, r2
     str	r1, [sp, #148]
@@ -8588,10 +8588,10 @@ F_0805F5A0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F5A0_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805F6F8:
+.L_F_0805F6F8:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -8603,7 +8603,7 @@ F_0805F6F8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F6F8_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805F6F8_skip:
     mov	r9, r1
     add	r7, r3, #0
@@ -8665,11 +8665,11 @@ F_0805F6F8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F6F8_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805F7A0:
+.L_F_0805F7A0:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -8681,7 +8681,7 @@ F_0805F7A0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F7A0_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805F7A0_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -8738,11 +8738,11 @@ F_0805F7A0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F7A0_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805F83C:
+.L_F_0805F83C:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -8754,7 +8754,7 @@ F_0805F83C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F83C_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805F83C_skip:
     add	r5, r1, #0
     mov	sl, r4
@@ -8799,11 +8799,11 @@ F_0805F83C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F83C_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805F8C0:
+.L_F_0805F8C0:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -8815,7 +8815,7 @@ F_0805F8C0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F8C0_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805F8C0_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -8868,11 +8868,11 @@ F_0805F8C0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F8C0_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805F954:
+.L_F_0805F954:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -8884,7 +8884,7 @@ F_0805F954:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F954_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805F954_skip:
     mov	r9, r1
     add	r7, r3, #0
@@ -8951,10 +8951,10 @@ F_0805F954:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805F954_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805FA04:
+.L_F_0805FA04:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -8966,7 +8966,7 @@ F_0805FA04:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805FA04_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805FA04_skip:
     add	r5, r1, #0
     mov	sl, r4
@@ -9005,10 +9005,10 @@ F_0805FA04:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805FA04_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805FA78:
+.L_F_0805FA78:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r2, =PLAYER_DUEL_DATA_SIZE
@@ -9076,7 +9076,7 @@ F_0805FA78:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805FA78_skip_3
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805FA78_skip_3:
     ldr	r5, =PlayerDuelData
     mov	r9, r4
@@ -9123,11 +9123,11 @@ F_0805FA78:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_0805FA78_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805FB70:
+.L_F_0805FB70:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -9139,7 +9139,7 @@ F_0805FB70:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805FB70_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805FB70_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -9190,11 +9190,11 @@ F_0805FB70:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805FB70_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805FC00:
+.L_F_0805FC00:
     movs	r6, #0
     ldr	r4, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -9264,7 +9264,7 @@ F_0805FC00:
     orr	r1, r2
     cmp	r6, r1
     blt	.L_F_0805FC00_skip_3
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805FC00_skip_3:
     ldr	r5, =card_number_to_id
 .L_F_0805FC00_loop_2:
@@ -9312,10 +9312,10 @@ F_0805FC00:
     orr	r1, r2
     cmp	r6, r1
     blt	.L_F_0805FC00_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0805FD00:
+.L_F_0805FD00:
     movs	r6, #0
     ldr	r2, =PlayerDuelData
     ldr	r7, =PLAYER_DUEL_DATA_SIZE
@@ -9390,7 +9390,7 @@ F_0805FD00:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805FD00_skip_3
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805FD00_skip_3:
     mov	sl, r3
     add	r7, r1, #0
@@ -9434,11 +9434,11 @@ F_0805FD00:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805FD00_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805FE04:
+.L_F_0805FE04:
     movs	r6, #0
     ldr	r2, =PlayerDuelData
     ldr	r7, =PLAYER_DUEL_DATA_SIZE
@@ -9513,7 +9513,7 @@ F_0805FE04:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805FE04_skip_3
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805FE04_skip_3:
     mov	sl, r3
     add	r7, r1, #0
@@ -9557,11 +9557,11 @@ F_0805FE04:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805FE04_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0805FF08:
+.L_F_0805FF08:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -9573,7 +9573,7 @@ F_0805FF08:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805FF08_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0805FF08_skip:
     mov	r9, r1
     add	r7, r3, #0
@@ -9672,11 +9672,11 @@ F_0805FF08:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0805FF08_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_0806000C:
+.L_F_0806000C:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -9688,7 +9688,7 @@ F_0806000C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0806000C_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0806000C_skip:
     mov	r9, r1
     add	r7, r3, #0
@@ -9787,11 +9787,11 @@ F_0806000C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0806000C_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_08060110:
+.L_F_08060110:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -9803,7 +9803,7 @@ F_08060110:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060110_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_08060110_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -9890,11 +9890,11 @@ F_08060110:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060110_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_080601E8:
+.L_F_080601E8:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -9906,7 +9906,7 @@ F_080601E8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_080601E8_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_080601E8_skip:
     add	r5, r1, #0
     add	r7, r2, #0
@@ -9945,11 +9945,11 @@ F_080601E8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_080601E8_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_08060260:
+.L_F_08060260:
     movs	r2, #0
     str	r2, [sp, #132]
     movs	r3, #1
@@ -9965,7 +9965,7 @@ F_08060260:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060260_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_08060260_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -10021,10 +10021,10 @@ F_08060260:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060260_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_08060300:
+.L_F_08060300:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -10036,7 +10036,7 @@ F_08060300:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060300_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_08060300_skip:
     add	r5, r1, #0
     mov	sl, r4
@@ -10081,11 +10081,11 @@ F_08060300:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060300_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_08060388:
+.L_F_08060388:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r0, =PLAYER_DUEL_DATA_SIZE
@@ -10097,7 +10097,7 @@ F_08060388:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060388_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_08060388_skip:
     add	r7, r1, #0
     add	r5, r2, #0
@@ -10115,11 +10115,11 @@ F_08060388:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060388_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_080603D4:
+.L_F_080603D4:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r2, =PLAYER_DUEL_DATA_SIZE
@@ -10186,7 +10186,7 @@ F_080603D4:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_080603D4_skip_3
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_080603D4_skip_3:
     ldr	r5, =PlayerDuelData
     mov	sl, r4
@@ -10232,11 +10232,11 @@ F_080603D4:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_080603D4_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_080604CC:
+.L_F_080604CC:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -10248,7 +10248,7 @@ F_080604CC:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_080604CC_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_080604CC_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -10295,11 +10295,11 @@ F_080604CC:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_080604CC_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_08060554:
+.L_F_08060554:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -10311,7 +10311,7 @@ F_08060554:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060554_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_08060554_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -10358,11 +10358,11 @@ F_08060554:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060554_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_080605DC:
+.L_F_080605DC:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r5, =PLAYER_DUEL_DATA_SIZE
@@ -10374,7 +10374,7 @@ F_080605DC:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_080605DC_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_080605DC_skip:
     add	r4, r1, #0
     mov	r9, r5
@@ -10412,10 +10412,10 @@ F_080605DC:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_080605DC_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0806064C:
+.L_F_0806064C:
     movs	r6, #0
     ldr	r5, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -10427,7 +10427,7 @@ F_0806064C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0806064C_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0806064C_skip:
     ldr	r7, =card_number_to_id
 .L_F_0806064C_loop:
@@ -10479,11 +10479,11 @@ F_0806064C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0806064C_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_080606E4:
+.L_F_080606E4:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -10495,7 +10495,7 @@ F_080606E4:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_080606E4_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_080606E4_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -10544,10 +10544,10 @@ F_080606E4:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_080606E4_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_08060770:
+.L_F_08060770:
     movs	r6, #0
     ldr	r2, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -10659,7 +10659,7 @@ F_08060770:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060770_skip_5
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_08060770_skip_5:
     add	r5, r3, #0
     add	r4, r2, #0
@@ -10740,11 +10740,11 @@ F_08060770:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060770_loop_2
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_08060914:
+.L_F_08060914:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -10756,7 +10756,7 @@ F_08060914:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060914_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_08060914_skip:
     add	r5, r1, #0
     mov	sl, r4
@@ -10804,10 +10804,10 @@ F_08060914:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060914_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .ltorg
 
-F_0806099C:
+.L_F_0806099C:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -10819,7 +10819,7 @@ F_0806099C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0806099C_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_0806099C_skip:
     mov	r9, r1
     add	r7, r3, #0
@@ -10918,11 +10918,11 @@ F_0806099C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_0806099C_loop
-    bl	F_08061382
+    bl	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_08060AA0:
+.L_F_08060AA0:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -10934,7 +10934,7 @@ F_08060AA0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060AA0_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_08060AA0_skip:
     add	r5, r1, #0
     add	r4, r3, #0
@@ -11024,9 +11024,9 @@ F_08060AA0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060AA0_loop
-    bl	F_08061382
+    bl	.L_F_08061382
 
-F_08060B80:
+.L_F_08060B80:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -11038,7 +11038,7 @@ F_08060B80:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060B80_skip
-    bl	F_08061382
+    bl	.L_F_08061382
 .L_F_08060B80_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -11085,11 +11085,11 @@ F_08060B80:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060B80_loop
-    b	F_08061382
+    b	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_08060C04:
+.L_F_08060C04:
     movs	r6, #0
     ldr	r2, =PlayerDuelData
     ldr	r7, =PLAYER_DUEL_DATA_SIZE
@@ -11164,7 +11164,7 @@ F_08060C04:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060C04_skip_3
-    b	F_08061382
+    b	.L_F_08061382
 .L_F_08060C04_skip_3:
     mov	sl, r3
     add	r7, r1, #0
@@ -11208,11 +11208,11 @@ F_08060C04:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060C04_loop_2
-    b	F_08061382
+    b	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_08060D04:
+.L_F_08060D04:
     movs	r6, #0
     ldr	r3, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -11228,7 +11228,7 @@ F_08060D04:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_08060D04_skip
-    b	F_08061382
+    b	.L_F_08061382
 .L_F_08060D04_skip:
     add	r7, r3, #0
     add	r5, r4, #0
@@ -11295,10 +11295,10 @@ F_08060D04:
     orr	r0, r1
     cmp	r6, r0
     blt	.L_F_08060D04_loop
-    b	F_08061382
+    b	.L_F_08061382
     .ltorg
 
-F_08060DB8:
+.L_F_08060DB8:
     movs	r6, #0
     ldr	r2, =PlayerDuelData
     ldr	r7, =PLAYER_DUEL_DATA_SIZE
@@ -11373,7 +11373,7 @@ F_08060DB8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060DB8_skip_3
-    b	F_08061382
+    b	.L_F_08061382
 .L_F_08060DB8_skip_3:
     mov	sl, r3
     add	r7, r1, #0
@@ -11417,11 +11417,11 @@ F_08060DB8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060DB8_loop_2
-    b	F_08061382
+    b	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_08060EB8:
+.L_F_08060EB8:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r4, =PLAYER_DUEL_DATA_SIZE
@@ -11433,7 +11433,7 @@ F_08060EB8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060EB8_skip
-    b	F_08061382
+    b	.L_F_08061382
 .L_F_08060EB8_skip:
     add	r5, r1, #0
     mov	sl, r4
@@ -11478,11 +11478,11 @@ F_08060EB8:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060EB8_loop
-    b	F_08061382
+    b	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_08060F3C:
+.L_F_08060F3C:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r2, =PLAYER_DUEL_DATA_SIZE
@@ -11494,7 +11494,7 @@ F_08060F3C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060F3C_skip
-    b	F_08061382
+    b	.L_F_08061382
 .L_F_08060F3C_skip:
     ldr	r7, =card_number_to_id
     add	r5, r1, #0
@@ -11564,10 +11564,10 @@ F_08060F3C:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060F3C_loop
-    b	F_08061382
+    b	.L_F_08061382
     .ltorg
 
-F_08060FF0:
+.L_F_08060FF0:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -11579,7 +11579,7 @@ F_08060FF0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060FF0_skip
-    b	F_08061382
+    b	.L_F_08061382
 .L_F_08060FF0_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -11649,10 +11649,10 @@ F_08060FF0:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08060FF0_loop
-    b	F_08061382
+    b	.L_F_08061382
     .ltorg
 
-F_080610A4:
+.L_F_080610A4:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -11664,7 +11664,7 @@ F_080610A4:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_080610A4_skip
-    b	F_08061382
+    b	.L_F_08061382
 .L_F_080610A4_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -11711,10 +11711,10 @@ F_080610A4:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_080610A4_loop
-    b	F_08061382
+    b	.L_F_08061382
     .ltorg
 
-F_08061124:
+.L_F_08061124:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -11726,7 +11726,7 @@ F_08061124:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08061124_skip
-    b	F_08061382
+    b	.L_F_08061382
 .L_F_08061124_skip:
     add	r7, r1, #0
     add	r5, r3, #0
@@ -11791,11 +11791,11 @@ F_08061124:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08061124_loop
-    b	F_08061382
+    b	.L_F_08061382
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 
-F_080611D0:
+.L_F_080611D0:
     movs	r6, #0
     ldr	r3, =PlayerDuelData
     ldr	r7, =PLAYER_DUEL_DATA_SIZE
@@ -11811,7 +11811,7 @@ F_080611D0:
     orr	r1, r2
     cmp	r6, r1
     blt	.L_F_080611D0_skip
-    b	F_08061382
+    b	.L_F_08061382
 .L_F_080611D0_skip:
     movs	r0, #128
     mov	r9, r0
@@ -11882,10 +11882,10 @@ F_080611D0:
     orr	r1, r2
     cmp	r6, r1
     blt	.L_F_080611D0_loop
-    b	F_08061382
+    b	.L_F_08061382
     .ltorg
 
-F_08061288:
+.L_F_08061288:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
@@ -11896,7 +11896,7 @@ F_08061288:
     lsl	r0, r5, #19
     lsr	r0, r0, #25
     cmp	r6, r0
-    bge	F_08061382
+    bge	.L_F_08061382
     mov	r9, r1
     add	r7, r3, #0
     mov	sl, r2
@@ -11996,12 +11996,12 @@ F_08061288:
     lsr	r0, r0, #25
     cmp	r6, r0
     blt	.L_F_08061288_loop
-F_08061382:
+.L_F_08061382:
     bl	F_0800B858
     cmp	r0, #0
     bne	.L_F_08061288_skip_6
     movs	r0, #0
-    b	F_0806148A
+    b	.L_F_0806148A
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08061288_skip_6:
@@ -12062,7 +12062,7 @@ F_08061382:
 .L_F_08061288_skip_8:
     ldr	r4, [sp, #132]
     cmp	r4, #0
-    beq	F_08061486
+    beq	.L_F_08061486
     movs	r6, #0
     ldr	r5, =card_number_to_id
     ldr	r4, =PlayerDuelData
@@ -12117,9 +12117,9 @@ F_08061382:
     bl	F_0800B858
     cmp	r6, r0
     blt	.L_F_08061288_loop_3
-F_08061486:
+.L_F_08061486:
     bl	F_0800B858
-F_0806148A:
+.L_F_0806148A:
     add	sp, #156
     pop	{r3, r4, r5}
     mov	r8, r3

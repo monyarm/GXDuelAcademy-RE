@@ -325,5 +325,13 @@ class TestLdRuns(unittest.TestCase):
         self.assertEqual(len(objs), len(set(objs)))
 
 
+class TestDemoteLabels(unittest.TestCase):
+    def test_demote_renames_definition_and_uses_only(self):
+        import demote_labels
+        src = 'F_1:\n    b F_2\nF_2:\n    bl F_20\n    .word F_2+1\n    b .L_F_2x\n'
+        self.assertEqual(demote_labels.demote(src, ['F_2']),
+                         'F_1:\n    b .L_F_2\n.L_F_2:\n    bl F_20\n    .word .L_F_2+1\n    b .L_F_2x\n')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

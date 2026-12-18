@@ -390,7 +390,7 @@ F_080205E0:
     lsl	r0, r0, #28
     cmp	r0, #0
     blt	.L_skip_18
-    bl	F_08021A2E
+    bl	.L_F_08021A2E
 .L_skip_18:
     lsl	r0, r2, #1
     add	r0, r0, r2
@@ -399,7 +399,7 @@ F_080205E0:
     add	r0, r2, r0
     movs	r1, #0
     str	r1, [r0, #0]
-    bl	F_08021A2E
+    bl	.L_F_08021A2E
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
@@ -2544,7 +2544,7 @@ F_080205E0:
     mov	r3, r9
     cmp	r3, #1
     ble	.L_loop_3
-F_08021A2E:
+.L_F_08021A2E:
     add	sp, #40
     pop	{r3, r4, r5}
     mov	r8, r3

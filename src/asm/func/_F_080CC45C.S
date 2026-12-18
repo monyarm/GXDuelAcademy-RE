@@ -16,7 +16,7 @@ F_080CC45C:
     ldr	r1, =UnkRam_03001800
     ldr	r0, =F_0809FCA0+1
     str	r0, [r1, #0]
-    bl	F_080CCC62
+    bl	.L_F_080CCC62
     .ltorg
 .L_skip:
     bl	F_080E6564
@@ -469,7 +469,7 @@ F_080CC45C:
 .L_skip_16:
     cmp	r7, #0
     beq	.L_skip_18
-    b	F_080CCC62
+    b	.L_F_080CCC62
 .L_skip_18:
     ldr	r0, =BaseMemoryAddr
     ldr	r5, =0x0000384C
@@ -480,7 +480,7 @@ F_080CC45C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_19
-    b	F_080CCC62
+    b	.L_F_080CCC62
 .L_skip_19:
     ldr	r1, =SysState
     ldr	r2, =0x00000222
@@ -773,7 +773,7 @@ F_080CC45C:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
-    bne	F_080CCC62
+    bne	.L_F_080CCC62
     ldr	r3, =0x00004EB8
     add	r1, r4, r3
     ldrb	r0, [r1, #0]
@@ -802,7 +802,7 @@ F_080CC45C:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
-    bne	F_080CCC62
+    bne	.L_F_080CCC62
     ldr	r3, =0x00004EB8
     add	r1, r4, r3
     movs	r0, #2
@@ -830,7 +830,7 @@ F_080CC45C:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
-    bne	F_080CCC62
+    bne	.L_F_080CCC62
     ldr	r3, =0x00004EB8
     add	r1, r4, r3
     add	r0, r5, #0
@@ -838,7 +838,7 @@ F_080CC45C:
     and	r0, r4
 .L_skip_35:
     strb	r0, [r1, #0]
-F_080CCC62:
+.L_F_080CCC62:
     movs	r0, #1
 .L_skip_17:
     add	sp, #20

@@ -59,7 +59,7 @@ F_080929EC:
     bne	.L_skip_2
     ldr	r0, [sp, #0]
     bl	F_0809269C
-    bl	F_0809364E
+    bl	.L_F_0809364E
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop:
@@ -114,18 +114,18 @@ F_080929EC:
     ldr	r6, =DuelFieldState
     b	.L_skip_5
     .ltorg
-F_08092AD4:
+.L_F_08092AD4:
     movs	r7, #1
     str	r7, [sp, #32]
     ldr	r6, =DuelFieldState
-    bl	F_08093548
+    bl	.L_F_08093548
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-F_08092AE4:
+.L_F_08092AE4:
     movs	r0, #1
     str	r0, [sp, #32]
     ldr	r6, =DuelFieldState
-    bl	F_08093548
+    bl	.L_F_08093548
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
@@ -1061,7 +1061,7 @@ F_08092AE4:
     and	r7, r0
     cmp	r7, #0
     bne	.L_skip_75
-    b	F_08093548
+    b	.L_F_08093548
 .L_skip_75:
     movs	r0, #0
     str	r0, [sp, #28]
@@ -1189,7 +1189,7 @@ F_08092AE4:
     bl	F_08079B6C
     cmp	r0, #0
     beq	.L_skip_88
-    bl	F_08092AD4
+    bl	.L_F_08092AD4
 .L_skip_88:
     movs	r4, #1
     add	r8, r4
@@ -1207,7 +1207,7 @@ F_08092AE4:
     ldr	r0, [sp, #32]
     cmp	r0, #0
     beq	.L_skip_89
-    b	F_08093548
+    b	.L_F_08093548
 .L_skip_89:
     mov	r0, r9
     add	r0, #42
@@ -1317,7 +1317,7 @@ F_08092AE4:
     bl	F_08079B6C
     cmp	r0, #0
     beq	.L_skip_95
-    bl	F_08092AE4
+    bl	.L_F_08092AE4
 .L_skip_95:
     movs	r3, #1
     add	r8, r3
@@ -1335,7 +1335,7 @@ F_08092AE4:
     ldr	r7, [sp, #32]
     cmp	r7, #0
     beq	.L_skip_96
-    b	F_08093548
+    b	.L_F_08093548
 .L_skip_96:
     mov	r0, r9
     add	r0, #42
@@ -1463,7 +1463,7 @@ F_08092AE4:
 .L_skip_97:
     ldr	r3, [sp, #32]
     cmp	r3, #0
-    bne	F_08093548
+    bne	.L_F_08093548
     add	r1, r6, #0
     add	r1, #41
     ldrb	r0, [r1, #0]
@@ -1479,9 +1479,9 @@ F_08092AE4:
     add	r7, #1
     str	r7, [sp, #28]
     cmp	r7, #5
-    bgt	F_08093548
+    bgt	.L_F_08093548
     b	.L_loop_24
-F_08093548:
+.L_F_08093548:
     add	r0, r6, #0
     add	r0, #41
     ldrb	r0, [r0, #0]
@@ -1602,7 +1602,7 @@ F_08093548:
     ldrb	r3, [r6, #3]
     and	r0, r3
     cmp	r0, #4
-    bne	F_0809364E
+    bne	.L_F_0809364E
     add	r0, r6, #0
     add	r0, #41
     ldrb	r0, [r0, #0]
@@ -1610,10 +1610,10 @@ F_08093548:
     lsl	r0, r0, #24
     lsr	r1, r0, #24
     cmp	r1, #0
-    beq	F_0809364E
+    beq	.L_F_0809364E
     ldr	r0, =UnkRam_02028240
     strb	r1, [r0, #6]
-F_0809364E:
+.L_F_0809364E:
     add	sp, #52
     pop	{r3, r4, r5}
     mov	r8, r3

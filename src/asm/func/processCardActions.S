@@ -160,15 +160,15 @@ ProcessCardActions:
     ldrb	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_skip_2
-    bl	F_0801846E
+    bl	.L_F_0801846E
 .L_skip_2:
     movs	r4, #0
     mov	sl, r4
     ldrb	r1, [r1, #0]
     cmp	sl, r1
-    blt	F_08016C36
-    bl	F_08017ED2
-F_08016C36:
+    blt	.L_F_08016C36
+    bl	.L_F_08017ED2
+.L_F_08016C36:
     ldr	r5, =0x00000964
     add	r0, r2, r5
     add	r0, sl
@@ -2486,9 +2486,9 @@ F_08016C36:
     add	r0, r2, r1
     ldrb	r0, [r0, #0]
     cmp	sl, r0
-    bge	F_08017ED2
-    bl	F_08016C36
-F_08017ED2:
+    bge	.L_F_08017ED2
+    bl	.L_F_08016C36
+.L_F_08017ED2:
     movs	r2, #0
     mov	sl, r2
 .L_loop_9:
@@ -2997,7 +2997,7 @@ F_08017ED2:
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_166
-    b	F_0801846E
+    b	.L_F_0801846E
 .L_skip_166:
     ldr	r0, [sp, #64]
     cmp	r0, #0
@@ -3051,7 +3051,7 @@ F_08017ED2:
     orr	r2, r4
     movs	r1, #13
     bl	F_08059478
-    b	F_0801846E
+    b	.L_F_0801846E
     .ltorg
 .L_skip_167:
     ldr	r0, [sp, #60]
@@ -3106,12 +3106,12 @@ F_08017ED2:
     orr	r2, r4
     movs	r1, #12
     bl	F_08059478
-    b	F_0801846E
+    b	.L_F_0801846E
     .ltorg
 .L_skip_168:
     ldr	r0, [sp, #68]
     cmp	r0, #0
-    beq	F_0801846E
+    beq	.L_F_0801846E
     ldr	r5, =PlayerDuelData
     ldr	r1, =0x0000562E
     add	r0, r5, r1
@@ -3161,7 +3161,7 @@ F_08017ED2:
     orr	r2, r4
     movs	r1, #14
     bl	F_08059478
-F_0801846E:
+.L_F_0801846E:
     add	sp, #160
     pop	{r3, r4, r5}
     mov	r8, r3

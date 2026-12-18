@@ -16,7 +16,7 @@ F_080899DC:
     ldrh	r0, [r0, #0]
     cmp	r0, #6
     bls	.L_skip
-    bl	F_0808A40A
+    bl	.L_F_0808A40A
 .L_skip:
     lsl	r0, r0, #2
     ldr	r1, =.L_jumptable
@@ -285,7 +285,7 @@ F_080899DC:
     ldr	r2, [sp, #0]
     add	r2, r2, r5
     str	r2, [sp, #0]
-    b	F_0808A40A
+    b	.L_F_0808A40A
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
@@ -793,7 +793,7 @@ F_080899DC:
     ldr	r3, [sp, #0]
     add	r3, r3, r5
     str	r3, [sp, #0]
-    b	F_0808A40A
+    b	.L_F_0808A40A
     .ltorg
 .L_case_6:
     ldr	r4, =0x00002007
@@ -1068,7 +1068,7 @@ F_080899DC:
     ldr	r0, [sp, #0]
     add	r0, r0, r5
     str	r0, [sp, #0]
-F_0808A40A:
+.L_F_0808A40A:
     ldr	r0, [sp, #0]
     add	sp, #4
     pop	{r3, r4, r5}

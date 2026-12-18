@@ -28,7 +28,7 @@ F_080ED890:
     mov	r8, r3
     cmp	r0, #11
     bls	.L_skip
-    bl	F_080EE230
+    bl	.L_F_080EE230
 .L_skip:
     lsl	r0, r0, #2
     ldr	r1, =.L_jumptable
@@ -71,7 +71,7 @@ F_080ED890:
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
-    bl	F_080EE22E
+    bl	.L_F_080EE22E
     .ltorg
 .L_case_2:
     ldr	r6, =UnkRam_03001860
@@ -188,7 +188,7 @@ F_080ED890:
     neg	r0, r0
     ldrb	r7, [r1, #0]
     and	r0, r7
-    bl	F_080EE22E
+    bl	.L_F_080EE22E
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
@@ -264,7 +264,7 @@ F_080ED890:
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
-    b	F_080EE22E
+    b	.L_F_080EE22E
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
@@ -308,7 +308,7 @@ F_080ED890:
     ldr	r0, [r1, #12]
     add	r0, #1
     str	r0, [r1, #12]
-    b	F_080EE230
+    b	.L_F_080EE230
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
@@ -324,7 +324,7 @@ F_080ED890:
     ldrsh	r0, [r1, r4]
     cmp	r0, #0
     ble	.L_skip_14
-    b	F_080EE230
+    b	.L_F_080EE230
 .L_skip_14:
     ldrh	r6, [r3, #36]
     lsl	r0, r6, #3
@@ -380,7 +380,7 @@ F_080ED890:
     ldrb	r3, [r1, #0]
     and	r0, r3
     orr	r0, r2
-    b	F_080EE22E
+    b	.L_F_080EE22E
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
@@ -431,7 +431,7 @@ F_080ED890:
 .L_skip_20:
     cmp	r5, #1
     beq	.L_skip_21
-    b	F_080EE230
+    b	.L_F_080EE230
 .L_skip_21:
     ldr	r1, =MapScreen
     add	r1, #44
@@ -655,19 +655,19 @@ F_080ED890:
     and	r0, r7
     cmp	r0, #0
     bne	.L_skip_30
-    b	F_080EE230
+    b	.L_F_080EE230
 .L_skip_30:
     bl	F_080ECD6C
     cmp	r0, #1
     beq	.L_skip_31
-    b	F_080EE230
+    b	.L_F_080EE230
 .L_skip_31:
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r4, #0]
     and	r0, r1
     strb	r0, [r4, #0]
-    b	F_080EE230
+    b	.L_F_080EE230
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
@@ -789,7 +789,7 @@ F_080ED890:
 .L_skip_38:
     cmp	r5, #1
     beq	.L_skip_39
-    b	F_080EE230
+    b	.L_F_080EE230
 .L_skip_39:
     ldr	r2, =SysState
     ldr	r0, =0x000001F3
@@ -834,7 +834,7 @@ F_080ED890:
     ldrsh	r0, [r1, r4]
     cmp	r0, #0
     ble	.L_skip_41
-    b	F_080EE230
+    b	.L_F_080EE230
 .L_skip_41:
     movs	r4, #0
     ldrh	r6, [r2, #32]
@@ -875,7 +875,7 @@ F_080ED890:
 .L_skip_43:
     orr	r0, r1
     strb	r0, [r2, #0]
-    b	F_080EE230
+    b	.L_F_080EE230
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_8:
@@ -1060,17 +1060,17 @@ F_080ED890:
     ldrb	r6, [r4, #0]
     and	r0, r6
     cmp	r0, #0
-    beq	F_080EE230
+    beq	.L_F_080EE230
     bl	F_080ECE7C
 .L_skip_54:
     cmp	r0, #1
-    bne	F_080EE230
+    bne	.L_F_080EE230
     movs	r0, #2
     neg	r0, r0
     ldrb	r7, [r4, #0]
     and	r0, r7
     strb	r0, [r4, #0]
-    b	F_080EE230
+    b	.L_F_080EE230
     .ltorg
 .L_case_12:
     ldr	r0, =MapScreen
@@ -1083,7 +1083,7 @@ F_080ED890:
     beq	.L_skip_55
     bl	F_080ECE7C
     cmp	r0, #1
-    bne	F_080EE230
+    bne	.L_F_080EE230
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r4, #0]
@@ -1105,7 +1105,7 @@ F_080ED890:
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
-    b	F_080EE22E
+    b	.L_F_080EE22E
     .ltorg
 .L_skip_55:
     movs	r0, #2
@@ -1127,9 +1127,9 @@ F_080ED890:
     neg	r0, r0
     ldrb	r4, [r1, #0]
     and	r0, r4
-F_080EE22E:
+.L_F_080EE22E:
     strb	r0, [r1, #0]
-F_080EE230:
+.L_F_080EE230:
     bl	F_080EC48C
     bl	F_080EC850
     bl	F_080ED030

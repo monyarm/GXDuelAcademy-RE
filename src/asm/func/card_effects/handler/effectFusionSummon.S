@@ -33,12 +33,12 @@ EffectFusionSummon:
     b	.L_case_3
 .L_skip_3:
     lsl	r0, r0, #2
-    ldr	r1, =effect_dispatch_table_execute
+    ldr	r1, =.L_effect_dispatch_table_execute
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
     .ltorg
-effect_dispatch_table_execute:
+.L_effect_dispatch_table_execute:
     .word .L_case
     .word .L_case_2
     .word .L_case_3

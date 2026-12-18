@@ -19,7 +19,7 @@ F_0800624C:
     add	r5, r1, #0
     cmp	r0, #9
     bls	.L_skip_2
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_2:
     lsl	r0, r0, #2
     ldr	r1, =.L_jumptable
@@ -41,7 +41,7 @@ F_0800624C:
     .word .L_case_10
 .L_case:
     bl	F_08006210
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_case_2:
     ldrb	r1, [r5, #30]
     lsl	r0, r1, #27
@@ -62,7 +62,7 @@ F_0800624C:
     bl	F_08009EA0
     cmp	r0, #0
     bne	.L_skip_8
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_8:
     ldr	r3, =PlayerDuelData
     ldrh	r0, [r5, #30]
@@ -117,7 +117,7 @@ F_0800624C:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_11
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_11:
     bl	BgResetOffsets
     b	.L_skip_10
@@ -125,7 +125,7 @@ F_0800624C:
     bl	F_08009E7C
     cmp	r0, #0
     bne	.L_skip_10
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_10:
     ldrb	r2, [r5, #30]
     lsl	r1, r2, #27
@@ -139,13 +139,13 @@ F_0800624C:
     and	r0, r2
     orr	r0, r1
     strb	r0, [r5, #30]
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_6:
     bl	F_08006210
     bl	F_08009E90
     cmp	r0, #0
     bne	.L_skip_12
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_12:
     b	.L_skip_13
 .L_case_3:
@@ -160,7 +160,7 @@ F_0800624C:
     orr	r0, r2
     cmp	r0, #6
     bls	.L_skip_14
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_14:
     lsl	r0, r0, #2
     ldr	r1, =.L_jumptable_2
@@ -182,7 +182,7 @@ F_0800624C:
     bl	F_08009EA0
     cmp	r0, #0
     bne	.L_skip_15
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_15:
     bl	F_080865B8
     ldr	r4, =DuelState
@@ -211,13 +211,13 @@ F_0800624C:
     ldrb	r2, [r5, #0]
     and	r0, r2
     orr	r0, r1
-    bl	F_08006DD0
+    bl	.L_F_08006DD0
     .ltorg
 .L_case_12:
     bl	F_0800BB04
     cmp	r0, #0
     bne	.L_skip_16
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_16:
     ldr	r4, =DuelState
     ldrb	r6, [r4, #31]
@@ -245,7 +245,7 @@ F_0800624C:
     ldrb	r2, [r5, #0]
     and	r0, r2
     orr	r0, r1
-    bl	F_08006DD0
+    bl	.L_F_08006DD0
     .ltorg
 .L_case_13:
     bl	F_0800BB14
@@ -253,7 +253,7 @@ F_0800624C:
     bne	.L_skip_17
     cmp	r4, #0
     bne	.L_skip_17
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_17:
     ldr	r4, =DuelState
     ldrb	r6, [r4, #31]
@@ -281,13 +281,13 @@ F_0800624C:
     ldrb	r2, [r5, #0]
     and	r0, r2
     orr	r0, r1
-    bl	F_08006DD0
+    bl	.L_F_08006DD0
     .ltorg
 .L_case_14:
     bl	F_0800BB24
     cmp	r0, #0
     bne	.L_skip_18
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_18:
     bl	BgResetOffsets
     ldr	r4, =DuelState
@@ -316,13 +316,13 @@ F_0800624C:
     ldrb	r2, [r5, #0]
     and	r0, r2
     orr	r0, r1
-    bl	F_08006DD0
+    bl	.L_F_08006DD0
     .ltorg
 .L_case_15:
     bl	F_08009E7C
     cmp	r0, #0
     bne	.L_skip_19
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_19:
     ldr	r4, =DuelState
     ldrb	r6, [r4, #31]
@@ -350,14 +350,14 @@ F_0800624C:
     ldrb	r2, [r5, #0]
     and	r0, r2
     orr	r0, r1
-    bl	F_08006DD0
+    bl	.L_F_08006DD0
     .ltorg
 .L_case_16:
     bl	F_08006210
     bl	F_08009E90
     cmp	r0, #0
     bne	.L_skip_20
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_20:
     ldr	r6, =DuelState
     ldrb	r5, [r6, #31]
@@ -372,7 +372,7 @@ F_0800624C:
     ldrb	r1, [r6, #0]
     and	r0, r1
     strb	r0, [r6, #0]
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
     .ltorg
 .L_case_17:
     bl	F_0809A0C8
@@ -380,7 +380,7 @@ F_0800624C:
     bne	.L_skip_23
     cmp	r4, #0
     bne	.L_skip_23
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_23:
     ldr	r4, =DuelState
     movs	r0, #33
@@ -403,7 +403,7 @@ F_0800624C:
     ldrb	r2, [r4, #0]
     and	r0, r2
     strb	r0, [r4, #0]
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
     .ltorg
 .L_case_4:
     movs	r1, #133
@@ -414,7 +414,7 @@ F_0800624C:
     lsr	r0, r0, #28
     cmp	r0, #4
     bls	.L_skip_24
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_24:
     lsl	r0, r0, #2
     ldr	r1, =.L_jumptable_3
@@ -440,7 +440,7 @@ F_0800624C:
     lsr	r0, r0, #16
     cmp	r0, #8
     bhi	.L_skip_25
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_25:
     movs	r0, #0
     strh	r0, [r3, #6]
@@ -453,7 +453,7 @@ F_0800624C:
     bl	F_0800847C
     cmp	r0, #0
     bne	.L_skip_27
-    bl	F_08006DD2
+    bl	.L_F_08006DD2
 .L_skip_27:
     ldr	r2, =DuelState
     movs	r0, #133
@@ -474,7 +474,7 @@ F_0800624C:
     bl	F_08008490
     cmp	r0, #0
     bne	.L_skip_29
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_29:
     ldr	r2, =DuelState
     movs	r1, #133
@@ -494,7 +494,7 @@ F_0800624C:
     bl	F_080084BC
     cmp	r0, #0
     bne	.L_skip_30
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_30:
     ldr	r2, =DuelState
     movs	r0, #133
@@ -523,7 +523,7 @@ F_0800624C:
     lsr	r1, r1, #16
     cmp	r1, #8
     bhi	.L_skip_31
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_31:
     movs	r0, #0
     strh	r0, [r4, #6]
@@ -557,7 +557,7 @@ F_0800624C:
     bl	F_08009EA0
     cmp	r0, #0
     bne	.L_skip_35
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_35:
     ldr	r4, =DuelState
     ldr	r2, =0x0000042C
@@ -586,7 +586,7 @@ F_0800624C:
     bl	F_0800BEEC
     cmp	r0, #0
     bne	.L_skip_37
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_37:
     ldr	r2, =DuelState
     ldr	r1, =0x00000434
@@ -608,7 +608,7 @@ F_0800624C:
     bne	.L_skip_38
     cmp	r4, #0
     bne	.L_skip_38
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_38:
     ldr	r2, =DuelState
     ldr	r0, =0x00000434
@@ -629,7 +629,7 @@ F_0800624C:
     bl	F_0800BF0C
     cmp	r0, #0
     bne	.L_skip_39
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_39:
     bl	BgResetOffsets
     ldr	r2, =DuelState
@@ -649,7 +649,7 @@ F_0800624C:
     bl	F_08009E7C
     cmp	r0, #0
     bne	.L_skip_40
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_40:
     ldr	r2, =DuelState
     ldr	r0, =0x00000434
@@ -691,7 +691,7 @@ F_0800624C:
     bl	F_08009EA0
     cmp	r0, #0
     bne	.L_skip_42
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_42:
     bl	F_0800BBD8
     ldr	r2, =DuelState
@@ -708,7 +708,7 @@ F_0800624C:
     bl	F_0800BBE8
     cmp	r0, #0
     bne	.L_skip_43
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_43:
     ldr	r2, =DuelState
     ldr	r1, =0x00000436
@@ -726,7 +726,7 @@ F_0800624C:
     bne	.L_skip_44
     cmp	r4, #0
     bne	.L_skip_44
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_44:
     ldr	r2, =DuelState
     ldr	r0, =0x00000436
@@ -742,7 +742,7 @@ F_0800624C:
     bl	F_0800BC08
     cmp	r0, #0
     bne	.L_skip_45
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_45:
     ldr	r2, =DuelState
     ldr	r1, =0x00000436
@@ -758,7 +758,7 @@ F_0800624C:
     bl	F_08009E7C
     cmp	r0, #0
     bne	.L_skip_46
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_46:
     ldr	r2, =DuelState
     ldr	r0, =0x00000436
@@ -812,7 +812,7 @@ F_0800624C:
     bl	F_0800BF64
     cmp	r0, #0
     bne	.L_skip_48
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_48:
     ldr	r2, =DuelState
     ldr	r1, =0x00000437
@@ -832,7 +832,7 @@ F_0800624C:
     bl	F_0800C090
     cmp	r0, #0
     bne	.L_skip_49
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_49:
     ldr	r0, =DuelState
     ldr	r2, =0x00000437
@@ -864,14 +864,14 @@ F_0800624C:
     and	r0, r2
     orr	r0, r1
     strb	r0, [r3, #0]
-    b	F_08006DD2
+    b	.L_F_08006DD2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_36:
     bl	F_0800DB10
     cmp	r0, #0
     bne	.L_skip_32
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_32:
     bl	F_08006210
 .L_skip_13:
@@ -881,13 +881,13 @@ F_0800624C:
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    b	F_08006DD2
+    b	.L_F_08006DD2
     .ltorg
 .L_case_37:
     bl	F_0800DB20
     cmp	r0, #0
     bne	.L_skip_50
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_50:
     ldr	r1, =PlayerDuelData
     ldr	r0, =0x00005630
@@ -896,7 +896,7 @@ F_0800624C:
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    b	F_08006DD2
+    b	.L_F_08006DD2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
@@ -927,7 +927,7 @@ F_0800624C:
     bl	F_08009EA0
     cmp	r0, #0
     bne	.L_skip_52
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_52:
     bl	F_0800BCC8
     b	.L_skip_53
@@ -935,7 +935,7 @@ F_0800624C:
     bl	F_0800BCD8
     cmp	r0, #0
     bne	.L_skip_54
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_54:
     ldr	r2, =DuelState
     movs	r1, #135
@@ -949,14 +949,14 @@ F_0800624C:
     bne	.L_skip_53
     cmp	r4, #0
     bne	.L_skip_56
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_56:
     b	.L_skip_53
 .L_case_41:
     bl	F_0800BCF8
     cmp	r0, #0
     bne	.L_skip_57
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_57:
     ldr	r2, =DuelState
     movs	r1, #135
@@ -968,7 +968,7 @@ F_0800624C:
     bl	F_08009E7C
     cmp	r0, #0
     bne	.L_skip_53
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_53:
     ldr	r2, =DuelState
     movs	r0, #135
@@ -988,7 +988,7 @@ F_0800624C:
     and	r0, r3
     orr	r0, r1
     strb	r0, [r2, #0]
-    b	F_08006DD2
+    b	.L_F_08006DD2
     .ltorg
 .L_case_9:
     movs	r2, #135
@@ -999,7 +999,7 @@ F_0800624C:
     lsr	r0, r0, #28
     cmp	r0, #4
     bls	.L_skip_58
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_58:
     lsl	r0, r0, #2
     ldr	r1, =.L_jumptable_8
@@ -1017,7 +1017,7 @@ F_0800624C:
     bl	F_08009EA0
     cmp	r0, #0
     bne	.L_skip_59
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_59:
     ldr	r0, =SysState
     movs	r1, #242
@@ -1051,7 +1051,7 @@ F_0800624C:
     bl	F_08009D20
     cmp	r0, #0
     bne	.L_skip_61
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_61:
     ldr	r2, =DuelState
     movs	r1, #135
@@ -1066,7 +1066,7 @@ F_0800624C:
     bl	F_08009D4C
     cmp	r0, #0
     bne	.L_skip_64
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_64:
     ldr	r2, =DuelState
     movs	r1, #135
@@ -1080,7 +1080,7 @@ F_0800624C:
 .L_skip_63:
     cmp	r0, #0
     bne	.L_skip_60
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_60:
     ldr	r2, =DuelState
     movs	r0, #135
@@ -1098,7 +1098,7 @@ F_0800624C:
     and	r0, r3
     orr	r0, r1
     strh	r0, [r2, #0]
-    b	F_08006DD2
+    b	.L_F_08006DD2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_10:
@@ -1160,7 +1160,7 @@ F_0800624C:
     ldrb	r2, [r5, #0]
     and	r0, r2
     orr	r0, r1
-    b	F_08006DD0
+    b	.L_F_08006DD0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_49:
@@ -1181,7 +1181,7 @@ F_0800624C:
     lsr	r0, r0, #24
     cmp	r0, #29
     bhi	.L_skip_66
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_66:
     ldrb	r5, [r6, #31]
 .L_skip_22:
@@ -1211,7 +1211,7 @@ F_0800624C:
     and	r0, r2
     orr	r0, r1
     strb	r0, [r4, #0]
-    b	F_08006DD2
+    b	.L_F_08006DD2
     ldr	r7, [sp, #0]
     lsl	r1, r0, #8
     .ltorg
@@ -1221,7 +1221,7 @@ F_0800624C:
     bl	F_080E25BC
     cmp	r0, #0
     bne	.L_skip_67
-    b	F_08006DD2
+    b	.L_F_08006DD2
 .L_skip_67:
     ldr	r1, =DuelFieldState
     movs	r0, #2
@@ -1262,13 +1262,13 @@ F_0800624C:
     ldrb	r2, [r5, #0]
     and	r0, r2
     orr	r0, r1
-    b	F_08006DD0
+    b	.L_F_08006DD0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_51:
     bl	F_0800826C
     cmp	r0, #0
-    beq	F_08006DD2
+    beq	.L_F_08006DD2
     ldr	r4, =DuelState
     ldrb	r6, [r4, #31]
     lsr	r0, r6, #6
@@ -1295,13 +1295,13 @@ F_0800624C:
     ldrb	r2, [r5, #0]
     and	r0, r2
     orr	r0, r1
-    b	F_08006DD0
+    b	.L_F_08006DD0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_52:
     bl	F_08009E7C
     cmp	r0, #0
-    beq	F_08006DD2
+    beq	.L_F_08006DD2
     ldr	r4, =DuelState
     ldrb	r6, [r4, #31]
     lsr	r0, r6, #6
@@ -1328,21 +1328,21 @@ F_0800624C:
     ldrb	r2, [r5, #0]
     and	r0, r2
     orr	r0, r1
-    b	F_08006DD0
+    b	.L_F_08006DD0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
     bl	F_08006210
     bl	F_08009E90
     cmp	r0, #0
-    beq	F_08006DD2
+    beq	.L_F_08006DD2
     movs	r0, #16
     neg	r0, r0
     ldrb	r1, [r5, #0]
     and	r0, r1
-F_08006DD0:
+.L_F_08006DD0:
     strb	r0, [r5, #0]
-F_08006DD2:
+.L_F_08006DD2:
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

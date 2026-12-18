@@ -22,7 +22,7 @@ F_08077544:
     add	r5, r1, #0
     cmp	r0, #12
     bls	.L_skip
-    bl	F_08077F44
+    bl	.L_F_08077F44
 .L_skip:
     lsl	r0, r0, #2
     ldr	r1, =.L_jumptable
@@ -40,7 +40,7 @@ F_08077544:
     .word .L_case_7
     .word .L_case_8
     .word .L_case_9
-    .word F_08077F44
+    .word .L_F_08077F44
     .word .L_case_10
     .word .L_case_11
     .word .L_case_12
@@ -254,11 +254,11 @@ F_08077544:
 .L_loop:
     cmp	r0, #0
     bne	.L_skip_30
-    bl	F_08077F52
+    bl	.L_F_08077F52
 .L_skip_30:
     movs	r0, #0
     bl	F_08061574
-    bl	F_08077F44
+    bl	.L_F_08077F44
 .L_skip_31:
     bl	F_0806FA30
     b	.L_loop
@@ -277,7 +277,7 @@ F_08077544:
     bl	F_08061574
     ldr	r2, =0x00005669
     add	r1, r5, r2
-    bl	F_08077F48
+    bl	.L_F_08077F48
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
@@ -289,7 +289,7 @@ F_08077544:
     bl	F_0806FF54
     cmp	r0, #0
     bne	.L_skip_35
-    b	F_08077F52
+    b	.L_F_08077F52
 .L_skip_35:
     ldr	r2, =DuelState
     ldr	r1, [r2, #28]
@@ -304,7 +304,7 @@ F_08077544:
     ldr	r1, =PlayerDuelData
     ldr	r0, =0x00005669
     add	r1, r1, r0
-    b	F_08077F48
+    b	.L_F_08077F48
     .ltorg
 .L_skip_36:
     lsr	r1, r4, #24
@@ -330,7 +330,7 @@ F_08077544:
     bl	F_08070450
     cmp	r0, #0
     bne	.L_skip_37
-    b	F_08077F52
+    b	.L_F_08077F52
 .L_skip_37:
     ldr	r1, [r6, #28]
     lsl	r1, r1, #15
@@ -346,7 +346,7 @@ F_08077544:
     bl	F_080705A0
     cmp	r0, #0
     bne	.L_skip_39
-    b	F_08077F52
+    b	.L_F_08077F52
 .L_skip_39:
     ldr	r1, [r6, #28]
     lsl	r1, r1, #15
@@ -361,7 +361,7 @@ F_08077544:
     bl	F_080706E4
     cmp	r0, #0
     bne	.L_skip_41
-    b	F_08077F52
+    b	.L_F_08077F52
 .L_skip_41:
     ldr	r1, [r6, #28]
     lsl	r1, r1, #15
@@ -375,7 +375,7 @@ F_08077544:
     bl	F_08070BCC
     cmp	r0, #0
     bne	.L_skip_43
-    b	F_08077F52
+    b	.L_F_08077F52
 .L_skip_43:
     ldr	r1, [r6, #28]
     lsl	r1, r1, #15
@@ -406,7 +406,7 @@ F_08077544:
     bl	F_08061574
     ldr	r2, =0x00005669
     add	r1, r5, r2
-    b	F_08077F48
+    b	.L_F_08077F48
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_46:
@@ -420,7 +420,7 @@ F_08077544:
     bl	F_08070CC4
     cmp	r0, #0
     bne	.L_skip_48
-    b	F_08077F52
+    b	.L_F_08077F52
 .L_skip_48:
     ldr	r1, [r6, #28]
     lsl	r1, r1, #15
@@ -433,14 +433,14 @@ F_08077544:
     bl	F_08061574
     ldr	r2, =0x00005669
     add	r1, r5, r2
-    b	F_08077F48
+    b	.L_F_08077F48
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_49:
     bl	F_08070D14
     cmp	r0, #0
     bne	.L_skip_50
-    b	F_08077F52
+    b	.L_F_08077F52
 .L_skip_50:
     ldr	r1, [r6, #28]
     lsl	r1, r1, #15
@@ -455,7 +455,7 @@ F_08077544:
     bl	F_08070E0C
     cmp	r0, #0
     bne	.L_skip_52
-    b	F_08077F52
+    b	.L_F_08077F52
 .L_skip_52:
     ldr	r1, [r6, #28]
     lsl	r1, r1, #15
@@ -469,7 +469,7 @@ F_08077544:
     bl	F_08070F90
     cmp	r0, #0
     bne	.L_skip_54
-    b	F_08077F52
+    b	.L_F_08077F52
 .L_skip_54:
     ldr	r1, [r6, #28]
     lsl	r1, r1, #15
@@ -483,7 +483,7 @@ F_08077544:
     bl	F_08071088
     cmp	r0, #0
     bne	.L_skip_56
-    b	F_08077F52
+    b	.L_F_08077F52
 .L_skip_56:
     ldr	r1, [r6, #28]
     lsl	r1, r1, #15
@@ -629,7 +629,7 @@ F_08077544:
     bl	F_08061574
     ldr	r2, =0x00005669
     add	r1, r5, r2
-    b	F_08077F48
+    b	.L_F_08077F48
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_59:
@@ -736,7 +736,7 @@ F_08077544:
     ldr	r1, =PlayerDuelData
     ldr	r2, =0x00005669
     add	r1, r1, r2
-    b	F_08077F48
+    b	.L_F_08077F48
     .ltorg
 .L_skip_63:
     ldr	r0, =tribute_prompts
@@ -758,7 +758,7 @@ F_08077544:
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_64
-    b	F_08077F44
+    b	.L_F_08077F44
 .L_skip_64:
     ldr	r0, =0x00005668
     add	r3, r5, r0
@@ -798,7 +798,7 @@ F_08077544:
     bl	F_08009094
     cmp	r0, #0
     bne	.L_skip_66
-    b	F_08077F52
+    b	.L_F_08077F52
 .L_skip_66:
     ldr	r6, =PlayerDuelData
     ldr	r2, =0x00005668
@@ -846,7 +846,7 @@ F_08077544:
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #0]
-    b	F_08077F52
+    b	.L_F_08077F52
     .ltorg
 .L_case_7:
     ldr	r0, =tribute_prompts
@@ -870,7 +870,7 @@ F_08077544:
     bl	F_08009094
     cmp	r0, #0
     bne	.L_skip_70
-    b	F_08077F52
+    b	.L_F_08077F52
 .L_skip_70:
     ldr	r0, =PlayerDuelData
     ldr	r2, =0x00005668
@@ -921,7 +921,7 @@ F_08077544:
     and	r0, r2
     orr	r0, r1
     str	r0, [r6, #0]
-    b	F_08077F52
+    b	.L_F_08077F52
     .ltorg
 .L_case_9:
     mov	r2, r9
@@ -971,7 +971,7 @@ F_08077544:
     ldr	r1, =PlayerDuelData
     ldr	r0, =0x00005669
     add	r1, r1, r0
-    b	F_08077F48
+    b	.L_F_08077F48
     .ltorg
 .L_case_10:
     ldr	r0, =PromptState
@@ -982,7 +982,7 @@ F_08077544:
     bne	.L_skip_76
     ldr	r2, =0x00005669
     add	r1, r5, r2
-    b	F_08077F48
+    b	.L_F_08077F48
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_76:
@@ -1006,7 +1006,7 @@ F_08077544:
 .L_skip_79:
     orr	r0, r1
     str	r0, [r2, #0]
-    b	F_08077F52
+    b	.L_F_08077F52
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_11:
@@ -1030,14 +1030,14 @@ F_08077544:
     ldr	r1, =0xFFFE01FF
     and	r0, r1
     str	r0, [r2, #0]
-    b	F_08077F52
+    b	.L_F_08077F52
     .ltorg
 .L_skip_81:
     movs	r0, #240
     bl	F_08009094
     cmp	r0, #0
     bne	.L_skip_82
-    b	F_08077F52
+    b	.L_F_08077F52
 .L_skip_82:
     ldr	r6, =PlayerDuelData
     ldr	r2, =0x00005668
@@ -1083,12 +1083,12 @@ F_08077544:
     and	r0, r2
     orr	r0, r1
     str	r0, [r5, #0]
-    b	F_08077F52
+    b	.L_F_08077F52
     .ltorg
 .L_skip_85:
     movs	r0, #3
     bl	F_080E6D88
-    b	F_08077F52
+    b	.L_F_08077F52
 .L_case_12:
     mov	r0, r9
     cmp	r0, #0
@@ -1133,19 +1133,19 @@ F_08077544:
     ldr	r1, =PlayerDuelData
     ldr	r0, =0x00005669
     add	r1, r1, r0
-    b	F_08077F48
+    b	.L_F_08077F48
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-F_08077F44:
+.L_F_08077F44:
     ldr	r0, =0x00005669
     add	r1, r5, r0
-F_08077F48:
+.L_F_08077F48:
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-F_08077F52:
+.L_F_08077F52:
     add	sp, #260
     pop	{r3, r4, r5}
     mov	r8, r3

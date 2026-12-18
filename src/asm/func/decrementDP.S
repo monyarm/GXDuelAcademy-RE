@@ -13,12 +13,12 @@ DecrementDP:
     add DP_PTR, BASE_PTR, OFFSET
     ldr DP, [DP_PTR]
     cmp DP, DP_COST
-    bls L_else
+    bls .L_L_else
     sub DP, DP_COST
     b L_exit
     .ltorg
 
-L_else:
+.L_L_else:
     mov DP, #0x0
 
 L_exit:

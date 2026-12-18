@@ -27,12 +27,12 @@ EffectRitualSummon:
     b	.L_case_3
 .L_skip_2:
     lsl	r0, r0, #2
-    ldr	r1, =card_specific_effect_table
+    ldr	r1, =.L_card_specific_effect_table
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
     .ltorg
-card_specific_effect_table:
+.L_card_specific_effect_table:
     .word .L_case
     .word .L_case_2
     .word .L_case_3

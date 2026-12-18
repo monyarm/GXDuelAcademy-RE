@@ -87,7 +87,7 @@ CanTargetEquip:
     ldr	r0, =CARD_SWORD_OF_DEEP_SEATED
     cmp	r1, r0
     bne	.L_skip_3
-    bl	F_08029F68
+    bl	.L_F_08029F68
 .L_skip_3:
     cmp	r1, r0
     ble	.L_skip_4
@@ -141,7 +141,7 @@ CanTargetEquip:
     blt	.L_skip_23
     b	.L_skip_24
 .L_skip_23:
-    bl	F_08029F68
+    bl	.L_F_08029F68
     .ltorg
 .L_skip_11:
     ldr	r0, =CARD_SILVER_BOW_AND_ARROW
@@ -158,7 +158,7 @@ CanTargetEquip:
 .L_skip_28:
     cmp	r1, r0
     ble	.L_skip_30
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_30:
     add	r0, r5, #0
     movs	r1, #3
@@ -174,7 +174,7 @@ CanTargetEquip:
     ble	.L_skip_34
     b	.L_skip_35
 .L_skip_34:
-    b	F_08029F68
+    b	.L_F_08029F68
     .ltorg
 .L_skip_8:
     ldr	r0, =CARD_POWER_OF_KAISHIN
@@ -194,7 +194,7 @@ CanTargetEquip:
     sub	r0, #2
     cmp	r1, r0
     bne	.L_skip_42
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_42:
     cmp	r1, r0
     ble	.L_skip_43
@@ -236,7 +236,7 @@ CanTargetEquip:
     sub	r0, #1
     cmp	r1, r0
     blt	.L_skip_56
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_56:
     sub	r0, #5
     cmp	r1, r0
@@ -302,12 +302,12 @@ CanTargetEquip:
     sub	r0, #1
     cmp	r1, r0
     blt	.L_skip_72
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_72:
     sub	r0, #217
     cmp	r1, r0
     bne	.L_skip_73
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_73:
     cmp	r1, r0
     bgt	.L_skip_74
@@ -361,12 +361,12 @@ CanTargetEquip:
     sub	r0, #2
     cmp	r1, r0
     blt	.L_skip_87
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_87:
     sub	r0, #83
     cmp	r1, r0
     bne	.L_skip_88
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_88:
     cmp	r1, r0
     bgt	.L_skip_89
@@ -410,19 +410,19 @@ CanTargetEquip:
     sub	r0, #5
     cmp	r1, r0
     blt	.L_skip_99
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_99:
     ldr	r0, =CARD_ORD_5389
     cmp	r1, r0
     bne	.L_skip_100
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_100:
     cmp	r1, r0
     bgt	.L_skip_101
     sub	r0, #3
     cmp	r1, r0
     bne	.L_skip_102
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_102:
     cmp	r1, r0
     bgt	.L_skip_103
@@ -484,7 +484,7 @@ CanTargetEquip:
 .L_skip_85:
     cmp	r1, r0
     bne	.L_skip_117
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_117:
     b	F_08029F70
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -845,7 +845,7 @@ CanTargetEquip:
 .L_skip_142:
     cmp	r0, #11
     blt	.L_skip_143
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_143:
     b	F_08029F70
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -902,7 +902,7 @@ CanTargetEquip:
     beq	.L_skip_146
     b	F_08029F70
 .L_skip_146:
-    b	F_08029F68
+    b	.L_F_08029F68
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
@@ -920,7 +920,7 @@ CanTargetEquip:
     ldr	r0, =CARD_CYBER_HARPIE_LADY
     cmp	r1, r0
     bne	.L_skip_148
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_148:
     cmp	r1, r0
     bgt	.L_skip_149
@@ -942,7 +942,7 @@ CanTargetEquip:
 .L_skip_151:
     cmp	r1, r0
     blt	.L_skip_153
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_153:
     b	F_08029F70
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -963,7 +963,7 @@ CanTargetEquip:
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_155
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_155:
     b	F_08029F70
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -983,7 +983,7 @@ CanTargetEquip:
     ldr	r0, =CARD_DARK_MAGICIAN_GIRL
     cmp	r1, r0
     bne	.L_skip_157
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_157:
     cmp	r1, r0
     bgt	.L_skip_158
@@ -1027,7 +1027,7 @@ CanTargetEquip:
     sub	r0, #1
     cmp	r1, r0
     blt	.L_skip_162
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_162:
     ldr	r0, =0x0000117B
     b	.L_skip_85
@@ -1037,7 +1037,7 @@ CanTargetEquip:
     ldr	r0, =CARD_NINJA_GRANDMASTER_SASUKE
     cmp	r1, r0
     bne	.L_skip_163
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_163:
     cmp	r1, r0
     bgt	.L_skip_164
@@ -1068,7 +1068,7 @@ CanTargetEquip:
     lsl	r0, r0, #28
     lsr	r0, r0, #28
     cmp	r0, #6
-    bls	F_08029F68
+    bls	.L_F_08029F68
     b	F_08029F70
 .L_skip_123:
     add	r0, r3, #0
@@ -1109,7 +1109,7 @@ CanTargetEquip:
     ldrh	r1, [r0, #0]
     ldr	r0, =CARD_CHU_SKE_THE_MOUSE_FIGHTER
     cmp	r1, r0
-    beq	F_08029F68
+    beq	.L_F_08029F68
     cmp	r1, r0
     .hword 0xDB43   @ blt.n	0x8029f70
     add	r0, #95
@@ -1152,7 +1152,7 @@ CanTargetEquip:
     lsr	r0, r0, #28
     cmp	r0, #1
     .hword 0xD91F   @ bls.n	0x8029f70
-    b	F_08029F68
+    b	.L_F_08029F68
 .L_skip_109:
     movs	r2, #0
     ldr	r0, =PlayerDuelData
@@ -1182,7 +1182,7 @@ CanTargetEquip:
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     .hword 0xD003   @ beq.n	0x8029f70
-F_08029F68:
+.L_F_08029F68:
     movs	r0, #1
     .hword 0xE002   @ b.n	0x8029f72
     .ltorg

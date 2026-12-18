@@ -51,7 +51,7 @@ F_08066B24:
     movs	r1, #17
     bl	F_08059478
     movs	r0, #4
-    bl	F_0806744A
+    bl	.L_F_0806744A
 .L_skip_2:
     ldr	r4, .L_pool_3
     ldr	r3, .L_pool_4
@@ -1188,7 +1188,7 @@ F_08066B24:
     movs	r2, #8
     bl	DrawDialogueNumber
     movs	r0, #5
-F_0806744A:
+.L_F_0806744A:
     mov	r1, sl
 .L_skip_25:
     strb	r0, [r1, #11]
