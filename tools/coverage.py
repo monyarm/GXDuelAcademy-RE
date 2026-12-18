@@ -81,49 +81,36 @@ def find_include(name, from_dir):
     return None
 
 
-def scan_file(path, rom_size, intervals, stats, seen):
-    """Collect undecoded intervals and per-file stats recursively."""
+def scan_file(path, rom_size, intervals, seen):
+    """Collect the original.gba .incbin intervals of a source and its includes."""
     path = os.path.normpath(path)
     real = os.path.realpath(path)
     if real in seen:
         return
     seen.add(real)
-    stats.setdefault('per_file', {})
-    undec = dec = 0
     with open(path, encoding='utf-8', errors='replace') as fh:
-        for line in fh:
-            line = strip_comments(line)
-            m = INCBIN_RE.search(line)
-            if m:
-                fname, rest = m.group(1), m.group(2)
-                if fname == 'original.gba':
-                    args = [a.strip() for a in rest.split(',') if a.strip()]
-                    off = eval_expr(args[0])
-                    assert off is not None, line
-                    if len(args) > 1:
-                        size = eval_expr(args[1])
-                        assert size is not None, line
-                    else:
-                        size = rom_size - off
-                    intervals.append((off, off + size))
-                    undec += size
-                    continue
-                bin_path = os.path.normpath(
-                    os.path.join(os.path.dirname(path), fname))
-                dec += os.path.getsize(bin_path) if os.path.isfile(bin_path) else 0
-                continue
-            m = INCLUDE_RE.search(line)
-            if m:
-                inc = find_include(m.group(1), os.path.dirname(path))
-                if inc:
-                    scan_file(inc, rom_size, intervals, stats, seen)
-                continue
-            if re.search(r'\.(byte|asciz|ascii|short|hword|word|long|sjis)'
-                         r'\b|\.(irp|rept)\b', line):
-                dec += 4  # rough credit; exact size irrelevant to totals
-    entry = stats['per_file'].setdefault(
-        os.path.relpath(path, paths.ROOT), {'undecoded': 0})
-    entry['undecoded'] += undec
+        text = fh.read()
+    if '.incbin' not in text and '.include' not in text:
+        return
+    for line in text.splitlines():
+        if '.incbin' not in line and '.include' not in line:
+            continue
+        line = strip_comments(line)
+        m = INCBIN_RE.search(line)
+        if m:
+            if m.group(1) == 'original.gba':
+                args = [a.strip() for a in m.group(2).split(',') if a.strip()]
+                off = eval_expr(args[0])
+                assert off is not None, line
+                size = eval_expr(args[1]) if len(args) > 1 else rom_size - off
+                assert size is not None, line
+                intervals.append((off, off + size))
+            continue
+        m = INCLUDE_RE.search(line)
+        if m:
+            inc = find_include(m.group(1), os.path.dirname(path))
+            if inc:
+                scan_file(inc, rom_size, intervals, seen)
 
 
 def merge_intervals(intervals):
@@ -136,14 +123,13 @@ def merge_intervals(intervals):
     return merged
 
 
-def coverage(rom_path=paths.ROM_PATH):
+def coverage(objects, rom_path=paths.ROM_PATH):
     rom_size = os.path.getsize(rom_path)
     intervals = []
-    stats = {}
     seen = set()
-    for _, src in paths.rom_objects():
+    for _, src in objects:
         if src:
-            scan_file(src, rom_size, intervals, stats, seen)
+            scan_file(src, rom_size, intervals, seen)
     gaps = [(e - s, s, e) for s, e in merge_intervals(intervals)]
     undec = sum(g[0] for g in gaps)
     return {
@@ -152,7 +138,6 @@ def coverage(rom_path=paths.ROM_PATH):
         'decoded': rom_size - undec,
         'percent_decoded': (rom_size - undec) / rom_size * 100,
         'regions': sorted(gaps, reverse=True),
-        'stats': stats,
     }
 
 
@@ -215,7 +200,7 @@ def raw_data_stats() -> dict:
 ELF = os.path.join(paths.ROOT, 'tmp', 'rebuilt.elf')
 
 
-def code_stats(elf=ELF):
+def code_stats(objects, elf=ELF):
     """Functions (and bytes) built from C (src/c, objects c/*) vs still
     assembly (func/*.S), in linker-script order.  Assembly files marked `@ stays asm:`
     (libgcc, BIOS wrappers) and ARM-mode files are counted apart: they are not
@@ -225,11 +210,12 @@ def code_stats(elf=ELF):
         return None
     import subprocess
     syms = {}
-    for line in subprocess.run(['arm-none-eabi-nm', elf], capture_output=True, text=True).stdout.splitlines():
+    for line in subprocess.run(['arm-none-eabi-nm', '-p', '--defined-only', elf],
+                               capture_output=True, text=True).stdout.splitlines():
         v, _, name = line.split()
         syms[name] = int(v, 16)
     entries = []   # (address, kind, name)
-    for inc, path in paths.rom_objects():
+    for inc, path in objects:
         if not inc.startswith(('func/', 'c/')):
             continue
         if inc.startswith('c/'):
@@ -312,11 +298,12 @@ def main(argv=None):
                          '(README.md; run by the tools/hooks/pre-commit hook)')
     args = ap.parse_args(argv)
 
-    rep = coverage()
+    objects = paths.rom_objects()
+    rep = coverage(objects)
     rep['raw_data'] = raw_data_stats()
     lit = literal_stats()
     rep['literal_stats'] = lit
-    rep['code'] = code_stats()
+    rep['code'] = code_stats(objects)
     limit = len(rep['regions']) if args.all else min(args.top, len(rep['regions']))
     text = report(rep, lit, limit)
     print(text, end='')

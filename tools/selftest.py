@@ -233,8 +233,7 @@ class TestCoverage(unittest.TestCase):
             with open(os.path.join(td, 'sub.S'), 'w') as f:
                 f.write('.incbin "original.gba", 0x200\n')
             intervals = []
-            stats = {}
-            cov.scan_file(inc, 0x400, intervals, stats, set())
+            cov.scan_file(inc, 0x400, intervals, set())
             merged = cov.merge_intervals(intervals)
             self.assertEqual(merged, [[0x100, 0x150], [0x200, 0x400]])
 

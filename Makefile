@@ -737,8 +737,14 @@ tmp/obj/%.o: | $(STAMP_DIR)/rom_prereqs.stamp
 	$(AS) $(ROM_AS_FLAGS) --MD $(@:.o=.d) $(@:.o=.wrap.S) -o $@
 	@# like gcc -MP: every dependency gets an empty rule (GAS also lists the bare .file name)
 	@tr ' \\' '\n\n' < $(@:.o=.d) | grep -v ':$$' | grep . | sed 's/$$/:/' >> $(@:.o=.d) || true
-	@$(NM) $@ | awk '$$2 ~ /^[tdbr]$$/ && $$3 !~ /^\$$/ {print $$3}' > $(@:.o=.globals)
-	@if [ -s $(@:.o=.globals) ]; then $(OBJCOPY) --globalize-symbols=$(@:.o=.globals) $@; fi
+	@# defined labels become global; the const.inc equates every object carries are dropped
+	@# (4,400 copies of them made rebuilt.elf 160 MB), except from const_symbols.o
+	@: > $(@:.o=.globals); : > $(@:.o=.strip)
+	@$(NM) $@ | awk '$$2 ~ /^[tdbr]$$/ && $$3 !~ /^\$$/ {print $$3 > "$(@:.o=.globals)"} \
+		$$2 == "a" {print $$3 > "$(@:.o=.strip)"}'
+	@set --; [ -s $(@:.o=.globals) ] && set -- --globalize-symbols=$(@:.o=.globals); \
+	if [ -s $(@:.o=.strip) ] && [ "$*" != const_symbols ]; then set -- "$$@" --strip-symbols=$(@:.o=.strip); fi; \
+	if [ $$# -gt 0 ]; then $(OBJCOPY) "$$@" $@; fi
 
 $(ROM_OBJS:.o=.d): ;
 -include $(ROM_OBJS:.o=.d)
