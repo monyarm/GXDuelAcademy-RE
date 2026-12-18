@@ -352,8 +352,7 @@ def cards(dry_run: bool) -> int:
 
 def files() -> list:
     return (sorted(glob.glob(os.path.join(paths.FUNC_DIR, '**', '*.S'), recursive=True))
-            + sorted(glob.glob(os.path.join(paths.ASM_DIR, 'data', '**', '*.S'), recursive=True))
-            + [os.path.join(paths.ASM_DIR, 'boot', 'header.S')])
+            + sorted(glob.glob(os.path.join(paths.ASM_DIR, 'data', '**', '*.S'), recursive=True)))
 
 
 def main() -> int:

@@ -743,7 +743,7 @@ tmp/obj/%.o: | $(STAMP_DIR)/rom_prereqs.stamp
 $(ROM_OBJS:.o=.d): ;
 -include $(ROM_OBJS:.o=.d)
 
-# The cartridge header (src/asm/boot/header.S) is zero space until gbafix writes the
+# The cartridge header (src/ld/boot.ld: entry branch + zeros) is zero space until gbafix writes the
 # logo, title, codes and checksum.  gbafix is devkitPro's gba-tools, vendored into
 # gitignored tools/gba-tools (git clone https://github.com/devkitPro/gba-tools).
 GBAFIX := tools/gba-tools/gbafix
