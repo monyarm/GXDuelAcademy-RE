@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import jsonc, ldruns, levers, locations, pngio, slug, sprites, textcodec  # noqa: E402
+from gxda import jsonc, ldlayout, ldruns, levers, locations, pngio, slug, sprites, textcodec  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
 
@@ -293,6 +293,17 @@ class TestLevers(unittest.TestCase):
         self.assertTrue(any('int i;\n    int b;' in x for x in v))   # declaration swap
         self.assertTrue(any('return a + 1;' in x for x in v))        # temporary dropped
         self.assertTrue(any('(u16)(a + 1)' in x for x in v))         # cast
+
+
+class TestLdLayout(unittest.TestCase):
+    def test_compress_prefix_patterns(self):
+        uni = ['func/_F_08001000', 'func/_F_08001100', 'func/_F_08001200', 'func/_F_08002000']
+        self.assertEqual(ldlayout.compress(uni[:3], uni), ['SORT_BY_NAME(tmp/obj/func/_F_08001*.o)(.rom)'])
+        self.assertEqual(ldlayout.compress(uni[:2], uni), ['tmp/obj/func/_F_08001000.o(.rom)',
+                                                           'tmp/obj/func/_F_08001100.o(.rom)'])
+        uni2 = uni + ['func/_F_08001010']
+        self.assertEqual(ldlayout.compress(['func/_F_08001000', 'func/_F_08001010'], sorted(uni2)),
+                         ['SORT_BY_NAME(tmp/obj/func/_F_080010*.o)(.rom)'])
 
 
 class TestLdRuns(unittest.TestCase):
