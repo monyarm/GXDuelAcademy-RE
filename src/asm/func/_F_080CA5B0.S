@@ -13,7 +13,7 @@ F_080CA5B0:
     movs	r7, #0
     lsl	r0, r1, #16
     str	r0, [sp, #12]
-    ldr	r1, =table_17D738C + 0x6C
+    ldr	r1, =student_ranking_histogram
     mov	r9, r1
     movs	r2, #0
     mov	r8, r2
@@ -43,7 +43,7 @@ F_080CA5B0:
     cmp	r7, #49
     ble	.L_loop_2
     movs	r7, #1
-    ldr	r2, =L_08017D7400 + 0x2A
+    ldr	r2, =student_ranking_scores
     mov	sl, r2
     movs	r3, #4
     add	r3, sl

@@ -30,6 +30,16 @@ def replace_sjis(match):
     hex_list = [f"0x{b:02x}" for b in sjis_bytes] + ["0x00"]
     return f".byte {', '.join(hex_list)}\n    .balign 2"
 
+def replace_sjis_codes(match):
+    """.sjis_codes "ハは": one u16 per character, its two-byte Shift-JIS code as a number
+    (lead byte high), for tables of character codes; no terminator or padding."""
+    codes = []
+    for ch in match.group(1):
+        b = ch.encode('shift_jis')
+        assert len(b) == 2, f'.sjis_codes: {ch!r} is not a two-byte character'
+        codes.append(f'0x{b[0]:02X}{b[1]:02X}')
+    return f".hword {', '.join(codes)}"
+
 def fix_cmd(match):
     cmd = match.group(1)
     args = match.group(2).replace(' ', ',')  # Escape quotes in the argument
@@ -47,6 +57,7 @@ def process(content, source_path=None):
         stem = re.sub(r'[^A-Za-z0-9_]', '_', stem)
         content = re.sub(r'\.L_([A-Za-z0-9_]+)',
                          lambda m: f'.L_{stem}_{m.group(1)}', content)
+    content = re.sub(r'\.sjis_codes\s+"([^"]*)"', replace_sjis_codes, content)
     updated_content = re.sub(r'.sjis\s+"((?:[^"\\]|\\.)*)"', replace_sjis, content)
     for cmd in header_commands:
         updated_content = re.sub(rf'\.({cmd})\s+"(.*)"', fix_cmd, updated_content)

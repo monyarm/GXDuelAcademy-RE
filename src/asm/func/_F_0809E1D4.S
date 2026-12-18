@@ -33,7 +33,7 @@ F_0809E1D4:
     bl	F_080A7D64
     bl	F_080A17A8
     movs	r5, #0
-    ldr	r4, =L_08017D7000 + 0xA4
+    ldr	r4, =table_17D70A4
 .L_loop:
     ldrh	r1, [r4, #4]
     ldr	r2, [r4, #0]

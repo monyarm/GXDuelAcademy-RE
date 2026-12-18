@@ -3,7 +3,7 @@
 RoomMenuInputHandler:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #4
-    ldr	r3, =L_08017D7000 + 0xBF
+    ldr	r3, =room_menu_options
     ldr	r0, =UnkRam_03002EC0
     movs	r1, #36
     ldrsh	r2, [r0, r1]

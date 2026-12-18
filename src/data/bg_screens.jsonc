@@ -108,6 +108,12 @@
     "maps": [{"at": "0x1513F30", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false},
              {"at": "0x15143E0", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false},
              {"at": "0x1514890", "width": 30, "rows": 20, "bank_offset": 1, "zero_is_blank": false}]},
+  // Unreferenced 30x4 map after the duel field maps: a row of segmented boxes drawn
+  // with blue_box's tiles at VRAM tile 1 (tile 0 blank) in its palette, bank 8
+  "box_unused": {"run": "box_unused", "dir": "ui/duel",
+    "tiles_from": [{"at": "0x10BDCE0", "size": "0x120", "vram_tile": 1}],
+    "maps": [{"at": "0x1105A98", "width": 30, "rows": 4}],
+    "view_palettes": [{"at": "0x10BDE00", "colors": 16, "bank": 8}]},
   // Duel screen HUD maps (_F_0809A1E0), BG char base 3: number_glyphs at VRAM
   // tile 2, the room's frame tiles at 64 (shown with the default room);
   // the first map is copied with +1 per entry, the second as it is

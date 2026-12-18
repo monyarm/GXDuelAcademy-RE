@@ -1,11 +1,23 @@
 .thumb
-table_17EDD44:   @ 2 u16 (_F_080A95EC); meaning not traced
-    .hword 0x836E, 0x82CD
-table_17EDD48:   @ 6 u16 (_F_080A962C); meaning not traced
-    .hword 0x835E, 0x8354, 0x834A, 0x82BD, 0x82B3, 0x82A9
-table_17EDD54:   @ 14 u16 (_F_080AE0C0, a BGR555 color pulse); meaning not traced
-    .hword 0x00F1, 0x01B4, 0x0678, 0x073C, 0x0BFF, 0x23FF, 0x3BFF, 0x53FF
-    .hword 0x3BFF, 0x23FF, 0x0BFF, 0x073C, 0x0678, 0x01B4
+table_17EDD44:   @ 2 Shift-JIS codes (_F_080A95EC); meaning not traced
+    .sjis_codes "ハは"
+table_17EDD48:   @ 6 Shift-JIS codes (_F_080A962C); meaning not traced
+    .sjis_codes "タサカたさか"
+table_17EDD54:   @ 14 BGR555 colours, a pulse (_F_080AE0C0)
+    rgb 17, 7, 0
+    rgb 20, 13, 0
+    rgb 24, 19, 1
+    rgb 28, 25, 1
+    rgb 31, 31, 2
+    rgb 31, 31, 8
+    rgb 31, 31, 14
+    rgb 31, 31, 20
+    rgb 31, 31, 14
+    rgb 31, 31, 8
+    rgb 31, 31, 2
+    rgb 28, 25, 1
+    rgb 24, 19, 1
+    rgb 20, 13, 0
 table_17EDD70:   @ 13 u16 (_F_080AE5A8); meaning not traced
     .hword 0x0020, 0x0048, 0x0058, 0x0048, 0x0030, 0x0028, 0x0038, 0x0030
     .hword 0x0030, 0x0030, 0x0048, 0x0048, 0x0050

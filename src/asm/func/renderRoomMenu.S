@@ -67,7 +67,7 @@ RenderRoomMenu:
     add	r0, r4, #0
     movs	r3, #15
     bl	F_08000B14
-    ldr	r1, =L_08017D7000 + 0xBC
+    ldr	r1, =room_menu_lengths
     ldr	r5, =RoomState
     movs	r2, #164
     lsl	r2, r2, #1

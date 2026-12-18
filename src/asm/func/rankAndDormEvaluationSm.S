@@ -176,14 +176,14 @@ RankAndDormEvaluationSm:
     cmp	r5, r4
     bls	.L_skip_15
     mov	r2, sp
-    ldr	r1, =L_08017D7000 + 0xD0
+    ldr	r1, =rank_texts_up
     b	.L_skip_16
     .ltorg
 .L_skip_15:
     cmp	r5, r4
     bcs	.L_skip_17
     mov	r2, sp
-    ldr	r1, =L_08017D7100 + 0x8
+    ldr	r1, =rank_texts_down
 .L_skip_16:
     lsl	r0, r4, #1
     add	r0, r0, r1
@@ -194,7 +194,7 @@ RankAndDormEvaluationSm:
     .ltorg
 .L_skip_17:
     mov	r2, sp
-    ldr	r1, =L_08017D7000 + 0xEC
+    ldr	r1, =rank_texts_same
     lsl	r0, r4, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

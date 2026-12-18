@@ -76,6 +76,9 @@ RE/PreviousGames/repos/
 /src/data/pda_points.json
 /src/data/island_areas.json
 /src/data/lessons.json
+/src/data/student_ranking.json
+/src/data/room_menus.json
+/src/data/rank_texts.json
 /src/data/field_stamps.json
 /src/data/pda_mails.json
 /src/data/help_texts.json

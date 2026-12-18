@@ -14,7 +14,7 @@ F_080C201C:
     add	r4, r0, #0
     cmp	r4, #0
     bne	.L_skip
-    ldr	r4, =table_17D738C + 0x68
+    ldr	r4, =empty_text_17D73F4
 .L_skip:
     movs	r6, #128
     lsl	r6, r6, #4
