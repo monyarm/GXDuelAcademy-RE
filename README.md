@@ -14,9 +14,9 @@ ROM size : 33554432 bytes (32.00 MiB)
 Decoded  : 33554432 bytes (100.000% of ROM)
 Incbin'd : 0 bytes (0.000% of ROM) across 0 contiguous region(s)
 Raw data : 1154 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: table_17D7466 154, unknown_17EDE10 64, table_17EF8DC 60, table_17EDD8A 42, D_097D94A0 32)
-Literals : 23731/34826 named (68.142%) in function pools/tables
-  address-like: 19070/19070 named (100.000%)
-Code in C: 738/3780 functions (19.524%), 34880/991680 bytes (3.517%) of the Thumb code
+Literals : 23714/34800 named (68.144%) in function pools/tables
+  address-like: 19053/19053 named (100.000%)
+Code in C: 745/3780 functions (19.709%), 35472/991680 bytes (3.577%) of the Thumb code
   stays asm: 27 library functions (800 bytes), 1 ARM-mode (368 bytes); largest asm: F_0805AEB0 26092, F_08012460 13656, F_080CF798 8024, F_0800C090 6784, ProcessCardActions 6560
 ```
 <!-- coverage:end -->
@@ -76,6 +76,8 @@ graphics review gallery for still-raw data in `tmp/review/index.html`.
 - [coolstuffinc/yugiohgx-da wiki](https://github.com/coolstuffinc/yugiohgx-da/wiki), commit `e974a0387e081f83a1e63cf38416dc0fdf58ba0a`: RAM struct names (`const.inc`), ROM table labels and two function names used in `src/asm`.
 - [ryosbsk/yugioh-card-search](https://github.com/ryosbsk/yugioh-card-search), pinned commit `b123ab42def46b723052966ea5d3dfaa53e16e29`.
 - A [decompdecomp](https://github.com/n-delic/decompdecomp) project of this ROM (the maintainer's own earlier attempt, not published): 168 of its byte-matched C functions were imported into `src/c` with their names mapped to ours.
+- [gbadev-org/libtonc](https://github.com/gbadev-org/libtonc) (MIT), pinned commit `a1db8cc580c7cab15b5b264c0ac67f733cc5edd7`: `src/include/gba_bits.h` is its `tonc_memdef.h` with the macros renamed to GBATEK register names (`tools/gen_gba_bits.py`). Its license is in `COPYING/libtonc.txt`; files taken from other projects keep their own license.
+- [GBATEK](https://problemkaputt.de/gbatek.htm): hardware register names, BIOS function names and their behaviour (facts only, no text copied).
 - [YGOPRODeck card database API](https://db.ygoprodeck.com/api-guide/), downloaded card statistics keyed by official passcode; GX `src/data/card.json` remains authoritative for order.
 
 Reference ROMs used locally for comparison are not linked or redistributed here; obtain them yourself and verify against the SHA-1 hashes in `RE/PreviousGames/SOURCES.md`.
