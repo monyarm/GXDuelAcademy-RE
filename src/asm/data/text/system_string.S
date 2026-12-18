@@ -170,6 +170,7 @@ str_select_removed_card_in_the_list_to_retur:
     .asciz "Select removed card in the list to return to the Graveyard."
 str_select_fusion_monster_in_the_list_to_spe:
     .asciz "Select Fusion Monster in the list to Special Summon."
+str_select_6_d_7_monsters_in_the_list_to_use:
     .asciz "Select @6%d@7 monsters in the list to use as Fusion-Material."
 str_incorrect_fusion_material_for_5_s_7_sele:
     .asciz "Incorrect Fusion-Material for @5%s@7.  Select correct Fusion-Material Monsters."

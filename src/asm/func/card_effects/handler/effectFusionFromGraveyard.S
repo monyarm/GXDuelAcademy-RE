@@ -1,5 +1,20 @@
 .file "effectFusionFromGraveyard.S"
 .thumb
+@ Effect (card_effect_table +4) of Miracle Fusion and Dragon's Mirror: Fusion Summon by
+@ removing materials from play.  Called once per step with r0 = the activating card
+@ ref (bit 0 player: set = CPU) and the step in EffectContext+0x7C6; returns the next
+@ step (0 = fail / done):
+@   128  check (ConditionFusionFromGraveyard); CPU: take the AI's pick -> 126, human: ask -> 127
+@   127  Fusion Monster selection dialogue                            -> 126
+@   126  record the pick (+0x808), its fusion record (+0x809) and the
+@        materials on hand (BuildTargetListCondition -> +0x812, count +0x80A);
+@        CPU: copy the AI's materials -> 124, human: ask -> 125
+@   125  material selection dialogue                                  -> 124
+@   124  remove the chosen materials (SendCardToGraveyard mode 0x102)  -> 99
+@    99  Special Summon the pick (UFOroid Fighter: show its ATK text)  -> 98
+@    98  count the Fusion Summon, tutorial message                    -> 97
+@ Which card may be picked (Elemental Hero / Dragon) is decided in the condition.
+@ DuelState+0x24.. holds the chosen card(s), one per word, card ref in bits 11-18.
 EffectFusionFromGraveyard:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
@@ -7,77 +22,77 @@ EffectFusionFromGraveyard:
     sub	sp, #256
     add	r6, r0, #0
     add	r2, r1, #0
-    movs	r0, #8
+    movs	r0, #8               @ card ref flag (byte 2 bit 3): nothing to do
     ldrb	r1, [r6, #2]
     and	r0, r1
     cmp	r0, #0
-    beq	.L_skip
-    b	.L_case_3
-.L_skip:
+    beq	.L_not_flagged
+    b	.L_fail
+.L_not_flagged:
     ldr	r1, =EffectContext
-    ldr	r3, =0x000007C6
+    ldr	r3, =0x000007C6       @ current step
     add	r0, r1, r3
     ldrb	r0, [r0, #0]
-    sub	r0, #98
+    sub	r0, #98               @ steps 98..128
     add	r5, r1, #0
     cmp	r0, #30
-    bls	.L_skip_2
-    b	.L_case_3
-.L_skip_2:
+    bls	.L_dispatch
+    b	.L_fail
+.L_dispatch:
     lsl	r0, r0, #2
-    ldr	r1, =effect_dispatch_table_condition
+    ldr	r1, =.L_steps
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
     .ltorg
-effect_dispatch_table_condition:
-    .word .L_case
-    .word .L_case_2
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_3
-    .word .L_case_4
-    .word .L_case_5
-    .word .L_case_6
-    .word .L_case_7
-    .word .L_case_8
-.L_case_8:
+.L_steps:
+    .word .L_step98_bookkeeping
+    .word .L_step99_summon
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_fail
+    .word .L_step124_remove_materials
+    .word .L_step125_pick_materials
+    .word .L_step126_find_materials
+    .word .L_step127_pick_fusion_monster
+    .word .L_step128_check
+.L_step128_check:
     add	r0, r6, #0
     add	r1, r2, #0
     bl	ConditionFusionFromGraveyard
     lsl	r0, r0, #16
     cmp	r0, #0
-    bne	.L_skip_3
-    b	.L_case_3
-.L_skip_3:
-    movs	r0, #1
+    bne	.L_step128_ok
+    b	.L_fail
+.L_step128_ok:
+    movs	r0, #1               @ CPU?
     ldrb	r6, [r6, #0]
     and	r0, r6
     cmp	r0, #0
-    beq	.L_skip_4
+    beq	.L_step128_human
     ldr	r3, =DuelState
-    ldr	r0, =UnkRam_0201A550
+    ldr	r0, =UnkRam_0201A550  @ AI: chosen Fusion Monster at +0xE5
     add	r0, #229
     ldrb	r0, [r0, #0]
     lsl	r2, r0, #11
@@ -87,18 +102,18 @@ effect_dispatch_table_condition:
     orr	r0, r2
     str	r0, [r3, #36]
     movs	r0, #126
-    b	.L_skip_5
+    b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_skip_4:
-    ldr	r0, [pc, #8]
+.L_step128_human:
+    ldr	r0, .L_str_select_fusion
     bl	AskQuestion
     movs	r0, #127
-    b	.L_skip_5
+    b	.L_return
     .hword 0x0000
-    ldrh	r4, [r7, #44]
-    lsr	r6, r0, #5
-.L_case_7:
+.L_str_select_fusion:
+    .word str_select_fusion_monster_in_the_list_to_spe
+.L_step127_pick_fusion_monster:
     ldrb	r7, [r6, #0]
     lsl	r0, r7, #31
     lsr	r0, r0, #31
@@ -126,58 +141,58 @@ effect_dispatch_table_condition:
     lsr	r1, r1, #16
     add	r1, r1, r5
     ldrh	r2, [r1, #0]
-    movs	r1, #18
+    movs	r1, #18              @ FusionSummonDialogue(player, 18, activating card ordinal)
     bl	FusionSummonDialogue
     movs	r0, #126
-    b	.L_skip_5
+    b	.L_return
     .ltorg
-.L_case_6:
+.L_step126_find_materials:
     ldr	r0, =DuelState
     mov	r8, r0
     ldr	r0, [r0, #36]
     lsr	r0, r0, #11
-    ldr	r1, =0x00000808
+    ldr	r1, =0x00000808       @ EffectContext+0x808: the picked Fusion Monster
     add	r4, r5, r1
     strb	r0, [r4, #0]
     ldrb	r0, [r4, #0]
-    bl	CardTypeClassifier
+    bl	CardTypeClassifier     @ its fusion record index (-1: none)
     cmp	r0, #0
-    bge	.L_skip_6
-    b	.L_case_3
-.L_skip_6:
-    ldr	r2, =0x00000809
+    bge	.L_step126_have_record
+    b	.L_fail
+.L_step126_have_record:
+    ldr	r2, =0x00000809       @ +0x809: fusion record index
     add	r7, r5, r2
     strb	r0, [r7, #0]
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
     ldrb	r1, [r4, #0]
-    ldr	r3, =0x00000812
+    ldr	r3, =0x00000812       @ +0x812: material candidates
     add	r2, r5, r3
     bl	BuildTargetListCondition
-    ldr	r2, =0x0000080A
+    ldr	r2, =0x0000080A       @ +0x80A: candidate count
     add	r1, r5, r2
     strb	r0, [r1, #0]
     lsl	r0, r0, #24
     cmp	r0, #0
-    bne	.L_skip_7
-    b	.L_case_3
-.L_skip_7:
-    movs	r0, #1
+    bne	.L_step126_have_materials
+    b	.L_fail
+.L_step126_have_materials:
+    movs	r0, #1               @ CPU?
     ldrb	r6, [r6, #0]
     and	r0, r6
     cmp	r0, #0
-    beq	.L_skip_8
+    beq	.L_step126_human
     ldr	r5, =card_type_category_lut
     ldrb	r3, [r7, #0]
     lsl	r0, r3, #4
     add	r0, r0, r5
-    ldrb	r0, [r0, #2]
+    ldrb	r0, [r0, #2]         @ fusion record material count (bits 0-2)
     lsl	r0, r0, #29
     movs	r4, #0
     cmp	r0, #0
-    beq	.L_skip_9
-    ldr	r0, =UnkRam_0201A550
+    beq	.L_next_step124
+    ldr	r0, =UnkRam_0201A550  @ AI: chosen materials, u16 each at +0xE8
     mov	ip, r7
     mov	r3, r8
     add	r3, #36
@@ -186,7 +201,7 @@ effect_dispatch_table_condition:
     movs	r7, #255
     mov	r8, r7
     ldr	r6, =0xFFF807FF
-.L_loop:
+.L_step126_ai_material_loop:
     mov	r1, r8
     ldrh	r0, [r2, #0]
     and	r1, r0
@@ -205,11 +220,11 @@ effect_dispatch_table_condition:
     lsl	r0, r0, #29
     lsr	r0, r0, #29
     cmp	r4, r0
-    blt	.L_loop
-    b	.L_skip_9
+    blt	.L_step126_ai_material_loop
+    b	.L_next_step124
     .ltorg
-.L_skip_8:
-    ldr	r1, [pc, #28]
+.L_step126_human:              @ "Select %d monsters in the list to use ..."
+    ldr	r1, .L_str_select_materials
     ldr	r2, =card_type_category_lut
     ldrb	r7, [r7, #0]
     lsl	r0, r7, #4
@@ -222,11 +237,11 @@ effect_dispatch_table_condition:
     mov	r0, sp
     bl	AskQuestion
     movs	r0, #125
-    b	.L_skip_5
-    ldrh	r2, [r6, #46]
-    lsr	r6, r0, #5
+    b	.L_return
+.L_str_select_materials:
+    .word str_select_6_d_7_monsters_in_the_list_to_use
     .ltorg
-.L_case_5:
+.L_step125_pick_materials:
     movs	r0, #6
     movs	r1, #0
     bl	ClearZoneEffects
@@ -236,19 +251,19 @@ effect_dispatch_table_condition:
     add	r0, r1, r2
     ldrb	r3, [r0, #0]
     cmp	r4, r3
-    bge	.L_skip_10
+    bge	.L_step125_dialogue
     add	r6, r0, #0
     ldr	r7, =0x00000812
     add	r5, r1, r7
-.L_loop_2:
+.L_step125_release_loop:
     add	r0, r4, r5
     ldrb	r0, [r0, #0]
     bl	RemoveCardFromEffectRegister
     add	r4, #1
     ldrb	r0, [r6, #0]
     cmp	r4, r0
-    blt	.L_loop_2
-.L_skip_10:
+    blt	.L_step125_release_loop
+.L_step125_dialogue:
     ldr	r1, =card_type_category_lut
     ldr	r0, =EffectContext
     ldr	r2, =0x00000809
@@ -283,12 +298,12 @@ effect_dispatch_table_condition:
     movs	r1, #2
     orr	r0, r1
     strb	r0, [r2, #0]
-.L_skip_9:
+.L_next_step124:
     movs	r0, #124
-    b	.L_skip_5
+    b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_case_4:
+.L_step124_remove_materials:
     ldr	r1, =card_type_category_lut
     ldr	r2, =0x00000809
     add	r0, r5, r2
@@ -299,10 +314,10 @@ effect_dispatch_table_condition:
     lsl	r0, r3, #29
     movs	r4, #0
     cmp	r0, #0
-    beq	.L_skip_11
+    beq	.L_step124_copied
     add	r2, r1, #0
     ldr	r3, =DuelState
-.L_loop_3:
+.L_step124_copy_loop:
     mov	r7, sp
     add	r0, r7, r4
     ldr	r1, [r3, #36]
@@ -314,8 +329,8 @@ effect_dispatch_table_condition:
     lsl	r0, r1, #29
     lsr	r0, r0, #29
     cmp	r4, r0
-    blt	.L_loop_3
-.L_skip_11:
+    blt	.L_step124_copy_loop
+.L_step124_copied:
     bl	CleanupCardActions
     ldr	r2, =card_type_category_lut
     ldr	r0, =EffectContext
@@ -328,10 +343,10 @@ effect_dispatch_table_condition:
     lsl	r0, r0, #29
     movs	r4, #0
     cmp	r0, #0
-    beq	.L_skip_12
+    beq	.L_step124_done
     add	r7, r2, #0
     add	r5, r1, #0
-.L_loop_4:
+.L_step124_remove_loop:         @ SendCardToGraveyard(material, card slot, 0x102 = remove from play?)
     mov	r1, sp
     add	r0, r1, r4
     ldrb	r0, [r0, #0]
@@ -349,13 +364,13 @@ effect_dispatch_table_condition:
     lsl	r0, r0, #29
     lsr	r0, r0, #29
     cmp	r4, r0
-    blt	.L_loop_4
-.L_skip_12:
+    blt	.L_step124_remove_loop
+.L_step124_done:
     bl	ProcessCardActions
     movs	r0, #99
-    b	.L_skip_5
+    b	.L_return
     .ltorg
-.L_case_2:
+.L_step99_summon:
     ldrb	r2, [r6, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
@@ -385,18 +400,18 @@ effect_dispatch_table_condition:
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r4
-    ldr	r1, =CARD_UFOROID_FIGHTER
+    ldr	r1, =CARD_UFOROID_FIGHTER   @ its ATK is the materials' total: show it
     ldrh	r0, [r0, #0]
     cmp	r0, r1
-    bne	.L_skip_13
+    bne	.L_step99_not_uforoid
     movs	r0, #1
     ldrb	r1, [r6, #0]
     and	r0, r1
     movs	r4, #62
     cmp	r0, #0
-    beq	.L_skip_14
+    beq	.L_step99_have_text_id
     ldr	r4, =0x0000803E
-.L_skip_14:
+.L_step99_have_text_id:
     ldrb	r1, [r7, #0]
     ldr	r2, =0x00000812
     add	r0, r5, r2
@@ -406,12 +421,12 @@ effect_dispatch_table_condition:
     ldrb	r3, [r0, #0]
     add	r0, r4, #0
     bl	DrawDialogueText
-.L_skip_13:
+.L_step99_not_uforoid:
     movs	r0, #1
     ldrb	r6, [r6, #0]
     and	r0, r6
     cmp	r0, #0
-    beq	.L_skip_15
+    beq	.L_next_step98
     ldr	r0, =SysState
     movs	r7, #130
     lsl	r7, r7, #2
@@ -429,18 +444,18 @@ effect_dispatch_table_condition:
     movs	r1, #4
     movs	r3, #0
     bl	ShowEffectActivationDialogue
-.L_skip_15:
+.L_next_step98:
     movs	r0, #98
-    b	.L_skip_5
+    b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_case:
-    ldr	r3, =PlayerDuelData
+.L_step98_bookkeeping:
+    ldr	r3, =PlayerDuelData   @ Fusion Summon counter? bits 5-11 of +0x16, capped at 127
     ldrh	r2, [r3, #22]
     lsl	r1, r2, #20
     lsr	r0, r1, #25
     cmp	r0, #126
-    bhi	.L_skip_16
+    bhi	.L_step98_counter_full
     add	r0, #1
     movs	r1, #127
     and	r0, r1
@@ -449,7 +464,7 @@ effect_dispatch_table_condition:
     and	r1, r2
     orr	r1, r0
     strh	r1, [r3, #22]
-.L_skip_16:
+.L_step98_counter_full:
     ldr	r2, =SysState
     movs	r7, #130
     lsl	r7, r7, #2
@@ -458,34 +473,34 @@ effect_dispatch_table_condition:
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #5
-    bne	.L_skip_17
+    bne	.L_next_step97
     ldr	r1, =0x0000020A
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #4
-    bne	.L_skip_17
-    ldr	r2, =0x0000562E
+    bne	.L_next_step97
+    ldr	r2, =0x0000562E       @ tutorial message already shown (bit 1)
     add	r1, r3, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
-    bne	.L_skip_17
+    bne	.L_next_step97
     movs	r0, #1
     ldrb	r6, [r6, #0]
     and	r0, r6
     cmp	r0, #0
-    bne	.L_skip_17
+    bne	.L_next_step97
     ldr	r0, =str_special_summon_a_monster_via_fusion_good
     bl	ExamDialogueShow
-.L_skip_17:
+.L_next_step97:
     movs	r0, #97
-    b	.L_skip_5
+    b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
-.L_case_3:
+.L_fail:
     movs	r0, #0
-.L_skip_5:
+.L_return:
     add	sp, #256
     pop	{r3}
     mov	r8, r3
