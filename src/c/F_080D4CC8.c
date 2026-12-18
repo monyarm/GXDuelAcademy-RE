@@ -1,4 +1,6 @@
 #include "global.h"
+#include "structs/CardListScreen.h"
+#include "structs/TextState.h"
 
 extern u32 str_all_packs;
 extern u32 str_comp;

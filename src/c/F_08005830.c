@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/DuelState.h"
 
 
 s32 F_08005830(void) {

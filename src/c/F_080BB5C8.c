@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SysState.h"
 
 struct SST {
     u8 pad[0x1F4];

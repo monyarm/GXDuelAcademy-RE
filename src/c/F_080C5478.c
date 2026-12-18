@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/PdaScreen.h"
 
 struct PdaScreen_ {
     union {

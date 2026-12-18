@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SoundDriver.h"
 
 
 struct Off0 { u8 _pad0[24]; s32 m24; };

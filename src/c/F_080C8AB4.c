@@ -1,4 +1,6 @@
 #include "global.h"
+#include "structs/SysState.h"
+#include "structs/TimedDuelScreen.h"
 
 s32 F_080C8AB4(void) {
     u8 *p0;

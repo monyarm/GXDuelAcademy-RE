@@ -1,4 +1,6 @@
 #include "global.h"
+#include "structs/CardListData.h"
+#include "structs/SysState.h"
 
 /* identical to F_080B0864 (matched), with its names changed by decompdecomp */
 typedef struct {

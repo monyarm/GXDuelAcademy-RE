@@ -1,4 +1,6 @@
 #include "global.h"
+#include "structs/CardListData.h"
+#include "structs/CardListScreen.h"
 
 extern u32 __bss_end[];
 extern u8 CardListScreen_[] asm("CardListScreen");

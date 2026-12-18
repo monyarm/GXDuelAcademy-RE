@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/ScreenWork.h"
 
 void LoadDataInWordChuncks(s32, s32, s32);
 s32 CallFunctionBxR0(s32);

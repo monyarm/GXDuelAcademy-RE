@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/CardListData.h"
 
 typedef struct {
     u8 pad[0xE188];

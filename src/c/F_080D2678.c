@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/ShopState.h"
 
 extern u8 UnkRam_0203B630[];
 extern u16 __modsi3(s32, s32);

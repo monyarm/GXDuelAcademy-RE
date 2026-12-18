@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/DuelState.h"
 
 
 struct Struct0 { s32 field_0; u16 field_4; s32 field_8; };

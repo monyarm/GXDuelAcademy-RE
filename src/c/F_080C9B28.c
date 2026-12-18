@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/TimedDuelScreen.h"
 
 
 struct Off0 { u8 _pad0[12]; u8 m12; };

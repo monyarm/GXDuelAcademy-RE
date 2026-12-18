@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SysState.h"
 
 extern u8 SysState_[] asm("SysState");
 void F_080E2B98(s32 start, s32 end);

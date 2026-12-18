@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/DuelState.h"
 
 struct PDD {
     u8 pad0[0x2B23];

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/TimedDuelScreen.h"
 
 typedef struct {
     u8 unk[0xD];

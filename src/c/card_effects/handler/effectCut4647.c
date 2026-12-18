@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
 // used only by cut card 4647 (Invader of the Throne); names from the Konami card id (YGOPRODeck)
 

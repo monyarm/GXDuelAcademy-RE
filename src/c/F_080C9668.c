@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/TimedDuelScreen.h"
 
 extern u8 UnkRam_0202B024;
 void F_080C956C(u16 *dst, u32 v);

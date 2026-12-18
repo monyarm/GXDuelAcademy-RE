@@ -1,5 +1,6 @@
 // compiler: agbcc
 #include "global.h"
+#include "structs/SoundDriver.h"
 
 extern u8 SoundDriver_[] asm("SoundDriver");
 extern u8 UnkRam_03000D6C[];

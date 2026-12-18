@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/PlayerDuelData.h"
 
 // used only by cut card 5530 (Reasoning); names from the Konami card id (YGOPRODeck)
 

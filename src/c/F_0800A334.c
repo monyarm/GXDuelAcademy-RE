@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/DuelState.h"
 
 
 void F_0800A334(u32 a0, u32 a1) {

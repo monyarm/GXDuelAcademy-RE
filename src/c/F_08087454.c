@@ -1,4 +1,6 @@
 #include "global.h"
+#include "structs/CardListScreen.h"
+#include "structs/SysState.h"
 
 extern u8 UnkRam_0203B520;
 extern u8 CardListScreen_[] asm("CardListScreen");

@@ -87,10 +87,15 @@ AGBCC_DIR := tools/agbcc/bin
 AGBCC_FLAGS = -mthumb-interwork $(or $(shell head -2 $(1) | sed -n 's|^// flags: ||p'),-O2)
 AGBCC_FOR = $(AGBCC_DIR)/$(if $(shell head -1 $(1) | grep -x '// compiler: agbcc'),agbcc,old_agbcc)
 
-$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c $(wildcard include/*.h)
+# cpp records the headers each file really includes (-MD -MP), so a header edit
+# rebuilds only the files that include it.
+$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c
 	@mkdir -p $(@D)
-	set -o pipefail; $(CC) -E -P -x c -I include $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
+	set -o pipefail; $(CC) -E -P -x c -I include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
 	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' > $@
+
+$(C_S_FILES:.s=.d): ;
+-include $(C_S_FILES:.s=.d)
 
 PREPROCESSED_DIR := tmp/preprocessed
 PREPROCESSED_ASM_DIR := $(PREPROCESSED_DIR)/asm

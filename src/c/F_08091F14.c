@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/DuelFieldState.h"
 
 extern u32 UnkRam_02028240;
 

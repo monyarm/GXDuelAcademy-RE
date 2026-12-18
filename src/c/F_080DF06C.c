@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/TextState.h"
 
 struct Off0 { u8 _pad0[15]; u8 m15; };
 void F_080DF06C(u32 a0, u32 a1) {

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/DuelFieldState.h"
 
 void F_0809A98C(u32 a0) {
     s32 v0;

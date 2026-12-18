@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/PromptState.h"
 
 void F_0801AAD4(u32 a0, u32 a1) {
     s32 v0;

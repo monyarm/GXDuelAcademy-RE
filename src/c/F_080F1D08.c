@@ -1,5 +1,6 @@
 // compiler: agbcc
 #include "global.h"
+#include "structs/SoundDriver.h"
 
 typedef struct {
     u8 pad0[0x364];

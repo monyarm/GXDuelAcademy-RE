@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/PdaScreen.h"
 
 /* identical to F_080C5478 (matched), with its names changed by decompdecomp */
 struct PdaScreen_ {

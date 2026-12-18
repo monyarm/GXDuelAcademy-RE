@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/TextState.h"
 
 extern s32 debug_categories_table[];
 extern s32 font_desc_glyphs[];

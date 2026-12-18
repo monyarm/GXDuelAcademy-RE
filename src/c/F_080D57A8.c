@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/ScreenWork.h"
 
 
 s32 F_080D57A8(void) {

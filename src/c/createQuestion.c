@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/PromptState.h"
 
 extern u32 UnkRam_020278D1;
 

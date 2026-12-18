@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/ScreenWork.h"
 
 extern u8 BaseMemoryAddr;
 

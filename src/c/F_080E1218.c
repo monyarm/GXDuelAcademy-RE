@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/TextState.h"
 
 typedef struct {
     u8 pad0[0x10];

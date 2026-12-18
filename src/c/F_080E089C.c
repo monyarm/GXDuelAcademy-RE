@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/TextState.h"
 
 s32 F_080DFB34(u16 a0, s32 a1, s32 a2, u16 a3);
 s32 F_080DFB58(u8 a0, s32 a1, s32 a2, u16 a3);

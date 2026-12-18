@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/PlayerDuelData.h"
 
 
 void F_08005F40(void) {

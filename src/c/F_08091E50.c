@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/DuelFieldState.h"
 
 /* identical to F_08091E10 (matched), with its names changed by decompdecomp */
 struct DFS {

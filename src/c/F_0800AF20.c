@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/DuelState.h"
 
 typedef struct {
     u8 unk0;

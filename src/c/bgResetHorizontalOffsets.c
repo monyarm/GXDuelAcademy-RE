@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SysState.h"
 
 void BgResetHorizontalOffsets(void) {
     REG_BG0HOFS = 0;

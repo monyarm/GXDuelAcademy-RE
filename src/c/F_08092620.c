@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/DuelFieldState.h"
 
 extern u8 BaseMemoryAddr;
 extern u32 UnkRam_020281F8;

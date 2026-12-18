@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SysState.h"
 
 void F_080A4B1C(void) {
     u32 i;

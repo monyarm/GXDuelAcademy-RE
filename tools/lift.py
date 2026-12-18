@@ -34,7 +34,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import ldlayout, paths  # noqa: E402
+from gxda import cheaders, ldlayout, paths  # noqa: E402
 
 ROOT = paths.ROOT
 PRE = os.path.join(ROOT, 'tmp', 'preprocessed', 'asm', 'func')
@@ -186,7 +186,7 @@ def lift(stem: str, name: str, cflags: str) -> dict:
     score = re.findall(r'\[score\].*', p.stderr)
     status = 'match' if p.returncode == 0 else ('error' if 'ASMLIFT_ERROR' in p.stdout else 'mismatch')
     if status == 'mismatch':
-        # asmlift compiles without our headers; with them (global.h: structs, gba.h) the
+        # asmlift compiles without our headers; with them (global.h, gba.h, ram.h: every struct) the
         # printed C can match where its own candidates did not
         decls = drop_declared(re.findall(r'^asmlift:   (extern .*)$', p.stderr, re.M))
         cand = os.path.join(d, 'cand.o')
@@ -209,7 +209,8 @@ def compile_c(cfile: str, decls: list, obj: str, cc: str = None, opt: list = Non
         ('agbcc' if open(cfile).readline().strip() == AGBCC_MARK else 'old_agbcc')
     head = open(cfile).read().split('\n')[:2]
     opt = opt or next((l[len(FLAGS_MARK):].split() for l in head if l.startswith(FLAGS_MARK)), ['-O2'])
-    src = '#include "global.h"\n' + ''.join(d + '\n' for d in decls) + open(cfile).read()
+    # ram.h: every struct header, for asmlift's output (a file in src/c includes its own)
+    src = '#include "global.h"\n#include "ram.h"\n' + ''.join(d + '\n' for d in decls) + open(cfile).read()
     pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', os.path.join(ROOT, 'include'), '-'],
                          input=src, capture_output=True, text=True)
     asm = subprocess.run([os.path.join(ROOT, 'tools', 'agbcc', 'bin', cc), *opt, '-mthumb-interwork',
@@ -427,7 +428,7 @@ def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> 
     pd = os.path.join(ROOT, 'tmp', 'permute', stem)
     shutil.rmtree(pd, ignore_errors=True)
     os.makedirs(pd)
-    src = '#include "global.h"\n' + ''.join(x + '\n' for x in fitted_decls(stem, cfile)) + open(cfile).read()
+    src = '#include "global.h"\n#include "ram.h"\n' + ''.join(x + '\n' for x in fitted_decls(stem, cfile)) + open(cfile).read()
     pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', os.path.join(ROOT, 'include'), '-'],
                          input=src, capture_output=True, text=True, check=True).stdout
     open(os.path.join(pd, 'base.c'), 'w').write(pre)
@@ -492,8 +493,8 @@ def apply(stems: list, results: dict) -> int:
         body = open(os.path.join(d, 'out.c')).read()
         mark = (AGBCC_MARK + '\n' if r.get('compiler') == 'agbcc' else '') + \
             (FLAGS_MARK + ' '.join(r['flags']) + '\n' if r.get('flags') else '')
-        open(cfile, 'w').write(mark + '#include "global.h"\n\n' + ''.join(x + '\n' for x in decls)
-                               + ('\n' if decls else '') + body)
+        open(cfile, 'w').write(cheaders.add_includes(mark + '#include "global.h"\n\n' + ''.join(x + '\n' for x in decls)
+                                                     + ('\n' if decls else '') + body))
         cand = os.path.join(d, 'cand.o')
         if compile_c(cfile, [], cand) or disasm(cand) != disasm(os.path.join(d, 'target.o')):
             os.remove(cfile)              # must compile to the target as written into src/c

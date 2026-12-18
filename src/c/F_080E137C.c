@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/TextState.h"
 
 
 u32 F_080E137C(u32 a0) {

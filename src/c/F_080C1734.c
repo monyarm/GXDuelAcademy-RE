@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/CardListData.h"
 
 extern u8 CardListData_[] asm("CardListData");
 

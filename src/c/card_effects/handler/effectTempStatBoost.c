@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
 s32 EffectTempStatBoost(struct CardEffectArgs *a0) {
     u8 n, idx;

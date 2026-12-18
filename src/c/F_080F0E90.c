@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SoundDriver.h"
 
 
 s32 F_080F0E90(u32 a0) {

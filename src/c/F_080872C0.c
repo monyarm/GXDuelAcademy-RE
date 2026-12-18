@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/CardListScreen.h"
 
 s32 F_080872C0(void) {
     s32 v0;

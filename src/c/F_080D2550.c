@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/ShopState.h"
 
 extern u8 ShopState_[] asm("ShopState");
 extern u8 UnkRam_0203B630[];

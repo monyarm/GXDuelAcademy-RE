@@ -1,4 +1,6 @@
 #include "global.h"
+#include "structs/CardListScreen.h"
+#include "structs/TextState.h"
 
 extern u16 card_total_number;
 

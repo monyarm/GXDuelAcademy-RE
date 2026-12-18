@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/DuelState.h"
 
 /* identical to F_0800AF94 (matched), with its names changed by decompdecomp */
 typedef struct {

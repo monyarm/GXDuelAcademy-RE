@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/PlayerDuelData.h"
 
 void F_08009EC0(void) {
     s32 *p0;

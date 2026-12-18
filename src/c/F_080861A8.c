@@ -1,4 +1,7 @@
 #include "global.h"
+#include "structs/CardListParams.h"
+#include "structs/CardListScreen.h"
+#include "structs/SysState.h"
 
 extern u8 CardListScreen_[] asm("CardListScreen");
 extern u16 CardListParams_[] asm("CardListParams");

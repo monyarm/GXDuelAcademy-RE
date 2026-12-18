@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/PlayerDuelData.h"
 
 struct Elem0 { s32 field_0; u8 _pad0[11012]; };
 s32 ConditionMeteorOfDestruction(u8 *a0) {

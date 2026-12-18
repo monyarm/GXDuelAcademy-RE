@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/TextState.h"
 
 extern u32 str_there_are_no_cards;
 

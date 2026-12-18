@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/ScreenWork.h"
 
 
 struct Off0 { u8 _pad0[4]; u16 m4; };

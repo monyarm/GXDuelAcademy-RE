@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
 // used only by cut card 4695 (Reverse Trap); names from the Konami card id (YGOPRODeck)
 

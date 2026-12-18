@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/ScreenWork.h"
 
 struct Struct0 { u16 field_0; u8 field_2; };
 void F_080AA048(void) {

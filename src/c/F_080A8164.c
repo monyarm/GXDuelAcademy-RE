@@ -1,4 +1,6 @@
 #include "global.h"
+#include "structs/ScreenWork.h"
+#include "structs/SysState.h"
 
 extern u8 UnkRam_0202B530;
 extern u8 UnkRam_0202B560;

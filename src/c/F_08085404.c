@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/CardListParams.h"
 
 s32 F_08085404(u16 a0) {
     s32 *p0;

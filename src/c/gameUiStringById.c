@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SysState.h"
 
 extern u8 UnkRam_02004CC8;
 typedef struct {

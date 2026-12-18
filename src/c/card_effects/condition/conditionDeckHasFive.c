@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/PlayerDuelData.h"
 
 // name: low confidence, shared by Big Eye; Fruits of Kozaky's Studies
 

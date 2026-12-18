@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SysState.h"
 
 /* Whether the last `count` entries of the key-state ring (SysState+0x154, write
    index in unk_152_10) equal `keys`, oldest first; at most 15. */

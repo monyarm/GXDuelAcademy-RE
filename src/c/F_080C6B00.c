@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/PdaScreen.h"
 
 extern u16 card_total_number;
 extern u32 ui_pda_record_digits;

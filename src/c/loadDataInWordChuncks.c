@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SysState.h"
 
 extern u16 SysState_[] asm("SysState");
 

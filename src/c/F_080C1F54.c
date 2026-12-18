@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SysState.h"
 
 
 void F_080C1F54(void) {

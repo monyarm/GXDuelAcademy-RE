@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/ShopState.h"
 
 s32 F_080D7DD0(void) {
     F_080D7CBC();

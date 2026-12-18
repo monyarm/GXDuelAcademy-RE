@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/ScreenWork.h"
 
 void F_080E841C(u32 a0) {
     F_080E487C((u32)&ScreenWork + 28, a0, 0, 0);

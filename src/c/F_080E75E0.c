@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/TextState.h"
 
 extern u32 UnkRam_0200A200;
 extern s32 debug_duelists_table[];

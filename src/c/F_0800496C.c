@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SysState.h"
 
 s32 F_0800496C(void) {
     u16 v0;

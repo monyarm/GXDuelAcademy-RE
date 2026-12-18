@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/CardListParams.h"
 
 struct Off0 { u8 _pad0[8]; u16 m8; };
 s32 F_08085F1C(void) {

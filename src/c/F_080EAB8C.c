@@ -1,4 +1,6 @@
 #include "global.h"
+#include "structs/ScreenWork.h"
+#include "structs/TimedDuelScreen.h"
 
 s32 CallFunctionBxR0(void *);
 void F_080E46C0(s32, s32, s32);

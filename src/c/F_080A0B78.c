@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/RoomState.h"
 
 extern u32 F_080A9534;
 

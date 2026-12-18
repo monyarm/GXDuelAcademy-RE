@@ -1,5 +1,6 @@
 // compiler: agbcc
 #include "global.h"
+#include "structs/SoundDriver.h"
 
 s32 F_080F0F6C(void) {
     s32 v0;

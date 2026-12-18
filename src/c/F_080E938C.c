@@ -1,4 +1,6 @@
 #include "global.h"
+#include "structs/ScreenWork.h"
+#include "structs/SysState.h"
 
 extern u8 duel_id_pair_index[];
 extern u8 duel_id_pairs[];

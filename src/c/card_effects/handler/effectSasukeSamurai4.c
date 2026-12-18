@@ -1,4 +1,7 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
+#include "structs/PlayerDuelData.h"
 
 struct E { u8 pad[0x7C6]; u8 f; };
 struct P { u8 pad[0x5656]; u16 f; };

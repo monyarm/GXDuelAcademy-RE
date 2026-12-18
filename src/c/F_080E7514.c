@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SysState.h"
 
 union U {
     struct {

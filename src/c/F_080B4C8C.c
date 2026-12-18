@@ -1,4 +1,6 @@
 #include "global.h"
+#include "structs/CardListScreen.h"
+#include "structs/SysState.h"
 
 /* identical to F_08087454 (matched), with its names changed by decompdecomp */
 extern u8 UnkRam_0203B520;

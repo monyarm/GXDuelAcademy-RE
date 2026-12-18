@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/DuelFieldState.h"
 
 
 struct Off0 { u8 _pad0[3]; u8 m3; };

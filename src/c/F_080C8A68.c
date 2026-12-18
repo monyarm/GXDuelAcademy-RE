@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/TimedDuelScreen.h"
 
 void F_080C98CC(u16, u16, u16);
 void F_080E2DF4(u32, u16, u16, u32);

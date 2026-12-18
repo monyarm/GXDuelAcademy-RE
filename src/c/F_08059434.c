@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/EffectContext.h"
 
 struct Elem0 { u16 field_0; u8 _pad0[2]; };
 s32 F_08059434(u16 a0) {

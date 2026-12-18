@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/PlayerDuelData.h"
 
 void F_08026ADC(u32 a0, u16 a1, u32 a2) {
     u16 *p0;

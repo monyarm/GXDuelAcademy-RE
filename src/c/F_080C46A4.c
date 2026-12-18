@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/PdaScreen.h"
 
 extern u32 ui_pda_dp_digits;
 extern u32 ui_pda_dp_digits_pal_normal;

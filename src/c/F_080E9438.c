@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SysState.h"
 
 s32 F_080E9438(void) {
     F_080E14CC();

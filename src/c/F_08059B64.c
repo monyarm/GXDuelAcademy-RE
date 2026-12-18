@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/EffectContext.h"
 
 
 s32 F_08059B64(u16 a0) {

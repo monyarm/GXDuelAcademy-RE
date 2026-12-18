@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/MapScreen.h"
 
 s32 F_080ED3A0(void) {
     REG_BG0HOFS = *(s32 *)&MapScreen >> 4;

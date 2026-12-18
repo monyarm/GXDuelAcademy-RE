@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/TextState.h"
 
 extern s32 calendar_month_table[];
 

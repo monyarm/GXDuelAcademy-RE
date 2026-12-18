@@ -1,5 +1,6 @@
 // compiler: agbcc
 #include "global.h"
+#include "structs/SoundDriver.h"
 
 void F_080F0F38(u32 a0) {
     u8 *p0;

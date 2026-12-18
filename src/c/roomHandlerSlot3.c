@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/SysState.h"
 
 s32 RoomHandlerSlot3(void) {
     s32 v0;

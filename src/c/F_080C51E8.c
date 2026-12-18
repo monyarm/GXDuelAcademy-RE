@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/PdaScreen.h"
 
 s32 F_080C51E8(void) {
     s32 v0;
