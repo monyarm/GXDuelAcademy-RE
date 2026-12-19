@@ -187,7 +187,7 @@ F_0808919C:
     cmp	r1, r0
     blt	.L_skip_12
     ldr	r0, =EffectContext
-    ldr	r1, =UnkRam_02020508 - EffectContext
+    ldr	r1, =EffectContext_unk_808
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     add	r1, sp, #4
@@ -197,7 +197,7 @@ F_0808919C:
     .ltorg
 .L_skip_9:
     ldr	r0, =EffectContext
-    ldr	r2, =UnkRam_02020508 - EffectContext
+    ldr	r2, =EffectContext_unk_808
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     add	r1, sp, #4
@@ -280,7 +280,7 @@ F_0808919C:
 .L_skip_19:
     ldr	r4, =str_incorrect_fusion_material_for_5_s_7_sele
     ldr	r0, =EffectContext
-    ldr	r1, =UnkRam_02020508 - EffectContext
+    ldr	r1, =EffectContext_unk_808
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
     movs	r0, #127

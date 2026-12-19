@@ -40,10 +40,10 @@ F_0806B5D0:
     b	.L_skip_4
 .L_skip_8:
     ldr	r0, =EffectContext
-    ldr	r4, =0x00000804
+    ldr	r4, =EffectContext_unk_804
     add	r1, r0, r4
     strb	r2, [r1, #0]
-    ldr	r1, =0x00000805
+    ldr	r1, =EffectContext_unk_805
     add	r0, r0, r1
     strb	r6, [r0, #0]
     ldrb	r0, [r3, #0]
@@ -57,7 +57,7 @@ F_0806B5D0:
     cmp	r4, #0
     beq	.L_skip_10
     ldr	r0, =EffectContext
-    ldr	r2, =0x00000805
+    ldr	r2, =EffectContext_unk_805
     add	r6, r0, r2
     ldrb	r0, [r6, #0]
     cmp	r0, #0

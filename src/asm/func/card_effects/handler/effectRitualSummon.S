@@ -293,7 +293,7 @@ EffectRitualSummon:
     ble	.L_loop_3
     ldr	r1, =ritual_table
     ldr	r5, =EffectContext
-    ldr	r2, =0x00000809
+    ldr	r2, =EffectContext_unk_809
     add	r0, r5, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #2
@@ -305,7 +305,7 @@ EffectRitualSummon:
     add	r2, r4, #0
     movs	r3, #5
     bl	InitEffectDialogue
-    ldr	r0, =0x0000080A
+    ldr	r0, =EffectContext_unk_80A
     add	r5, r5, r0
     strb	r7, [r5, #0]
     add	r2, r4, #0

@@ -84,7 +84,7 @@ F_080595CC:
     neg	r0, r0
     cmp	r4, r0
     bne	.L_skip_15
-    ldr	r1, =0x000007DC
+    ldr	r1, =EffectContext_unk_7DC
     add	r0, r5, r1
     movs	r1, #0
     str	r1, [r0, #0]
@@ -95,7 +95,7 @@ F_080595CC:
     b	.L_skip_16
     .ltorg
 .L_skip_15:
-    ldr	r7, =0x000007DC
+    ldr	r7, =EffectContext_unk_7DC
     add	r3, r5, r7
     ldr	r2, =card_effect_table
     lsl	r1, r4, #3
@@ -144,7 +144,7 @@ F_080595CC:
     ldrb	r7, [r3, #0]
     and	r2, r7
     strb	r2, [r3, #0]
-    ldr	r0, =0x000007DC
+    ldr	r0, =EffectContext_unk_7DC
     add	r0, r9
     ldr	r7, [r0, #0]
     mov	r8, r7

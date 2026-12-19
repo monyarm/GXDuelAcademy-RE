@@ -42,7 +42,7 @@ F_08089024:
     ldrb	r3, [r6, #0]
     and	r0, r3
     strb	r0, [r6, #0]
-    ldr	r0, =UnkRam_02020508 - EffectContext
+    ldr	r0, =EffectContext_unk_808
     add	r5, r7, r0
     ldrb	r0, [r5, #0]
     add	r1, sp, #4

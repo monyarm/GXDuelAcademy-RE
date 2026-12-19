@@ -126,11 +126,11 @@ F_08023154:
     cmp	r8, r0
     blt	.L_loop_3
 .L_skip:
-    ldr	r0, =0x00000916
+    ldr	r0, =EffectContext_unk_916
     add	r2, r6, r0
     movs	r1, #0
     strh	r1, [r2, #0]
-    ldr	r3, =0x00000918
+    ldr	r3, =EffectContext_unk_918
     add	r0, r6, r3
     strh	r1, [r0, #0]
     movs	r5, #241
@@ -145,7 +145,7 @@ F_08023154:
     mov	r8, r5
     cmp	r8, r0
     bge	.L_skip_6
-    ldr	r0, =UnkRam_02020594 - EffectContext
+    ldr	r0, =EffectContext_unk_894
     add	r0, r0, r6
     mov	ip, r0
     ldr	r3, =Duelist
@@ -223,7 +223,7 @@ F_08023154:
     mov	sl, r1
     movs	r5, #128
     ldr	r7, =DUELIST_SIZE
-    ldr	r3, =UnkRam_02020594 - EffectContext
+    ldr	r3, =EffectContext_unk_894
     add	r3, ip
 .L_loop_5:
     ldrb	r2, [r3, #0]
@@ -268,7 +268,7 @@ F_08023154:
     strb	r4, [r3, #0]
     strb	r0, [r3, #1]
     movs	r6, #1
-    ldr	r3, =UnkRam_02020594 - EffectContext
+    ldr	r3, =EffectContext_unk_894
     add	r3, ip
     movs	r2, #0
     mov	r8, r2

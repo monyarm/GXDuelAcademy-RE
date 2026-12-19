@@ -105,12 +105,12 @@ F_080B002C:
     bgt	.L_loop_3
     movs	r2, #0
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_140C
+    ldr	r1, =CardListScreen_unk_0 + 0x140C
     add	r3, r0, r1
     movs	r5, #129
     lsl	r5, r5, #1
     add	r4, r5, #0
-    ldr	r5, =CardListScreen_unk_144C
+    ldr	r5, =CardListScreen_unk_0 + 0x144C
     add	r1, r0, r5
 .L_loop_4:
     add	r0, r2, #0

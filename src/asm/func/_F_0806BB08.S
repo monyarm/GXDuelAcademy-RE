@@ -32,10 +32,10 @@ F_0806BB08:
     cmp	r3, #0
     bne	.L_skip_2
     ldr	r0, =EffectContext
-    ldr	r4, =0x00000804
+    ldr	r4, =EffectContext_unk_804
     add	r1, r0, r4
     strb	r3, [r1, #0]
-    ldr	r1, =0x00000805
+    ldr	r1, =EffectContext_unk_805
     add	r0, r0, r1
     strb	r6, [r0, #0]
     ldrb	r0, [r2, #0]
@@ -46,12 +46,12 @@ F_0806BB08:
     .ltorg
 .L_skip_2:
     ldr	r1, =EffectContext
-    ldr	r2, =0x00000805
+    ldr	r2, =EffectContext_unk_805
     add	r7, r1, r2
     ldrb	r0, [r7, #0]
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x00000804
+    ldr	r0, =EffectContext_unk_804
     add	r6, r1, r0
     ldrb	r0, [r6, #0]
     cmp	r0, #9

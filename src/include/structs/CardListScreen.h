@@ -4,55 +4,7 @@
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct CardListScreen
 {
-    u16 unk_0;
-    u8 unk_2[0x7FE];
-    u16 unk_800;
-    u8 unk_802[0x6];
-    u16 unk_808;
-    u8 unk_80A[0x24];
-    u16 unk_82E;
-    u8 unk_830[0x30];
-    u16 unk_860;
-    u16 unk_862;
-    u8 unk_864[0x1C];
-    u16 unk_880;
-    u8 unk_882[0x92];
-    u16 unk_914;
-    u8 unk_916[0xEA];
-    u16 unk_A00;
-    u8 unk_A02[0x20A];
-    u16 unk_C0C;
-    u8 unk_C0E[0x3E];
-    u16 unk_C4C;
-    u8 unk_C4E[0x3E];
-    u16 unk_C8C;
-    u8 unk_C8E[0x4];
-    u16 unk_C92;
-    u8 unk_C94[0xA];
-    u16 unk_C9E;
-    u8 unk_CA0[0x2C];
-    u16 unk_CCC;
-    u8 unk_CCE[0x10];
-    u16 unk_CDE;
-    u8 unk_CE0[0x320];
-    u16 unk_1000;
-    u8 unk_1002[0xFE];
-    u16 unk_1100;
-    u8 unk_1102[0x4];
-    u16 unk_1106;
-    u8 unk_1108[0x8];
-    u16 unk_1110;
-    u16 unk_1112;
-    u16 unk_1114;
-    u8 unk_1116[0x2EA];
-    u16 unk_1400;
-    u8 unk_1402[0xA];
-    u16 unk_140C;
-    u8 unk_140E[0x32];
-    u16 unk_1440;
-    u8 unk_1442[0xA];
-    u16 unk_144C;
-    u8 unk_144E[0x3B2];
+    u16 unk_0[3][32][32]; /* three 32x32 BG screen maps (u16 cells); the code writes single cells */
     u32 unk_1800;
     u32 unk_1804_0:2;
     u32 unk_1804_2:16;

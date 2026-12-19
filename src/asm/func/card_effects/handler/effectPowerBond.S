@@ -62,7 +62,7 @@ EffectPowerBond:
     lsr	r1, r1, #24
     ldr	r3, =EffectContext
     mov	r8, r3
-    ldr	r2, =UnkRam_02020508 - EffectContext
+    ldr	r2, =EffectContext_unk_808
     add	r8, r2
     mov	r3, r8
     ldrb	r2, [r3, #0]

@@ -176,7 +176,7 @@ F_080652C0:
     .ltorg
 .L_skip_18:
     ldr	r0, =EffectContext
-    ldr	r3, =UnkRam_02020614 - EffectContext
+    ldr	r3, =EffectContext_unk_914
     add	r1, r0, r3
     strb	r2, [r1, #0]
     movs	r5, #0
@@ -262,7 +262,7 @@ F_080652C0:
     cmp	r1, r0
     bne	.L_skip_24
 .L_skip_23:
-    ldr	r0, =UnkRam_02020594 - EffectContext
+    ldr	r0, =EffectContext_unk_894
     add	r0, r8
     ldrb	r1, [r4, #0]
     add	r0, r1, r0
@@ -274,7 +274,7 @@ F_080652C0:
     add	r5, #1
     cmp	r5, #10
     ble	.L_loop
-    ldr	r0, =UnkRam_02020614 - EffectContext
+    ldr	r0, =EffectContext_unk_914
     add	r0, ip
     ldrb	r0, [r0, #0]
     cmp	r0, #0
@@ -309,10 +309,10 @@ F_080652C0:
     .ltorg
 .L_skip_26:
     ldr	r1, =EffectContext
-    ldr	r2, =UnkRam_02020614 - EffectContext
+    ldr	r2, =EffectContext_unk_914
     add	r3, r1, r2
     ldrb	r2, [r3, #0]
-    ldr	r5, =0x00000915
+    ldr	r5, =EffectContext_unk_915
     add	r0, r1, r5
     strb	r2, [r0, #0]
     movs	r5, #0
@@ -324,7 +324,7 @@ F_080652C0:
     mov	r8, r1
     ldr	r2, =TargetSelect - Duelist
     add	r7, r0, r2
-    ldr	r6, =UnkRam_02020594 - EffectContext
+    ldr	r6, =EffectContext_unk_894
     add	r6, ip
 .L_loop_2:
     mov	r1, r9
@@ -379,7 +379,7 @@ F_080652C0:
     add	r5, #1
     cmp	r5, #10
     ble	.L_loop_2
-    ldr	r0, =UnkRam_02020614 - EffectContext
+    ldr	r0, =EffectContext_unk_914
     add	r0, ip
     ldrb	r0, [r0, #0]
     cmp	r0, #0
@@ -417,13 +417,13 @@ F_080652C0:
     .ltorg
 .L_skip_31:
     ldr	r1, =EffectContext
-    ldr	r3, =UnkRam_02020614 - EffectContext
+    ldr	r3, =EffectContext_unk_914
     add	r0, r1, r3
     strb	r2, [r0, #0]
     movs	r5, #0
     add	r7, r4, #0
     add	r6, r0, #0
-    ldr	r0, =UnkRam_02020594 - EffectContext
+    ldr	r0, =EffectContext_unk_894
     add	r0, r0, r1
     mov	r8, r0
 .L_loop_3:
@@ -496,7 +496,7 @@ F_080652C0:
     add	r7, r2, #0
     ldr	r3, =EffectContext
     mov	sl, r3
-    ldr	r0, =UnkRam_02020614 - EffectContext
+    ldr	r0, =EffectContext_unk_914
     add	r0, sl
     mov	r8, r0
 .L_loop_4:
@@ -568,7 +568,7 @@ F_080652C0:
     cmp	r2, #0
     beq	.L_skip_36
 .L_skip_35:
-    ldr	r0, =UnkRam_02020594 - EffectContext
+    ldr	r0, =EffectContext_unk_894
     add	r0, sl
     mov	r1, r8
     ldrb	r1, [r1, #0]
@@ -658,7 +658,7 @@ F_080652C0:
     cmp	r5, #10
     ble	.L_loop_5
     ldr	r2, =EffectContext
-    ldr	r5, =UnkRam_02020614 - EffectContext
+    ldr	r5, =EffectContext_unk_914
     add	r1, r2, r5
     ldrb	r0, [r1, #0]
     cmp	r0, #0
@@ -821,13 +821,13 @@ F_080652C0:
     bl	ClearZoneEffects
     movs	r5, #0
     ldr	r1, =EffectContext
-    ldr	r2, =UnkRam_02020614 - EffectContext
+    ldr	r2, =EffectContext_unk_914
     add	r0, r1, r2
     ldrb	r3, [r0, #0]
     cmp	r5, r3
     bge	.L_skip_48
     add	r6, r0, #0
-    ldr	r0, =UnkRam_02020594 - EffectContext
+    ldr	r0, =EffectContext_unk_894
     add	r4, r1, r0
 .L_loop_7:
     add	r0, r5, r4
@@ -839,7 +839,7 @@ F_080652C0:
     blt	.L_loop_7
 .L_skip_48:
     ldr	r0, =EffectContext
-    ldr	r2, =UnkRam_02020614 - EffectContext
+    ldr	r2, =EffectContext_unk_914
     add	r0, r0, r2
     ldrb	r1, [r0, #0]
     ldr	r4, =DuelState + 0x24
@@ -883,7 +883,7 @@ F_080652C0:
 .L_skip_49:
     movs	r5, #0
     ldr	r0, =EffectContext
-    ldr	r2, =UnkRam_02020614 - EffectContext
+    ldr	r2, =EffectContext_unk_914
     add	r1, r0, r2
     ldrb	r3, [r1, #0]
     cmp	r5, r3
@@ -952,13 +952,13 @@ F_080652C0:
     ldrh	r3, [r6, #0]
     lsl	r2, r3, #17
     ldr	r5, =EffectContext
-    ldr	r0, =UnkRam_02020614 - EffectContext
+    ldr	r0, =EffectContext_unk_914
     add	r1, r5, r0
     lsr	r0, r2, #24
     ldrb	r1, [r1, #0]
     cmp	r0, r1
     bcs	.L_skip_54
-    ldr	r2, =UnkRam_02020594 - EffectContext
+    ldr	r2, =EffectContext_unk_894
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

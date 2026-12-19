@@ -247,13 +247,13 @@ EffectFusionFromGraveyard:
     bl	ClearZoneEffects
     movs	r4, #0
     ldr	r1, =EffectContext
-    ldr	r2, =0x0000080A
+    ldr	r2, =EffectContext_unk_80A
     add	r0, r1, r2
     ldrb	r3, [r0, #0]
     cmp	r4, r3
     bge	.L_step125_dialogue
     add	r6, r0, #0
-    ldr	r7, =0x00000812
+    ldr	r7, =EffectContext_unk_812
     add	r5, r1, r7
 .L_step125_release_loop:
     add	r0, r4, r5
@@ -266,7 +266,7 @@ EffectFusionFromGraveyard:
 .L_step125_dialogue:
     ldr	r1, =card_type_category_lut
     ldr	r0, =EffectContext
-    ldr	r2, =0x00000809
+    ldr	r2, =EffectContext_unk_809
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #4

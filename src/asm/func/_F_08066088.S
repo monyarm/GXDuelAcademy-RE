@@ -48,7 +48,7 @@ F_08066088:
     lsl	r0, r0, #16
     cmp	r0, #0
     blt	.L_loop
-    ldr	r0, =0x000007DC
+    ldr	r0, =EffectContext_unk_7DC
     add	r3, r4, r0
     ldr	r2, =card_effect_table
     movs	r0, #0
@@ -81,9 +81,9 @@ F_08066088:
     cmp	r1, #0
     beq	.L_skip_4
     ldr	r2, =EffectContext
-    ldr	r0, =0x000007DC
+    ldr	r0, =EffectContext_unk_7DC
     add	r2, r2, r0
-    ldr	r1, =0x000005A4
+    ldr	r1, =EffectContext_unk_5A4
     add	r0, r4, r1
     sub	r3, #36
     add	r1, r4, r3
@@ -92,9 +92,9 @@ F_08066088:
     .ltorg
 .L_skip_4:
     ldr	r1, =EffectContext
-    ldr	r0, =0x000007DC
+    ldr	r0, =EffectContext_unk_7DC
     add	r1, r1, r0
-    ldr	r2, =0x000005A4
+    ldr	r2, =EffectContext_unk_5A4
     add	r0, r4, r2
     ldr	r2, [r1, #0]
     movs	r1, #0

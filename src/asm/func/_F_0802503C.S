@@ -101,12 +101,12 @@ F_0802503C:
 .L_case:
     bl	F_08023154
     ldr	r3, =EffectContext
-    ldr	r1, =0x00000916
+    ldr	r1, =EffectContext_unk_916
     add	r0, r3, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1
     bhi	.L_skip_14
-    ldr	r2, =0x00000918
+    ldr	r2, =EffectContext_unk_918
     add	r0, r3, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -189,12 +189,12 @@ F_0802503C:
     strh	r0, [r4, #0]
 .L_case_4:
     ldr	r4, =EffectContext
-    ldr	r0, =0x00000918
+    ldr	r0, =EffectContext_unk_918
     add	r2, r4, r0
     ldrh	r1, [r2, #0]
     cmp	r1, #1
     bls	.L_skip_19
-    ldr	r3, =0x00000916
+    ldr	r3, =EffectContext_unk_916
     add	r0, r4, r3
     sub	r3, #130
     add	r1, r4, r3
@@ -226,13 +226,13 @@ F_0802503C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r0, =0x00000916
+    ldr	r0, =EffectContext_unk_916
     add	r1, r4, r0
-    ldr	r2, =UnkRam_02020594 - EffectContext
+    ldr	r2, =EffectContext_unk_894
     add	r0, r4, r2
     ldrh	r1, [r1, #0]
     add	r0, r1, r0
-    ldr	r3, =0x00000918
+    ldr	r3, =EffectContext_unk_918
     add	r1, r4, r3
     ldrh	r1, [r1, #0]
     bl	F_08026C34
