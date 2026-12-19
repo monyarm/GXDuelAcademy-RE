@@ -24,7 +24,7 @@ F_080B0D7C:
     lsl	r0, r2, #2
     add	r0, r0, r2
     lsl	r0, r0, #2
-    ldr	r1, =unknown_17EDE10 + 4
+    ldr	r1, =unknown_17EDE10
     add	r6, r0, r1
     ldrb	r7, [r6, #0]
     lsl	r0, r7, #28

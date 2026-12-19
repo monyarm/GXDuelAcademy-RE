@@ -1,4 +1,5 @@
 .include "gba.inc"
+.equ NULL, 0                     @ null pointer: the end of a pointer table, an empty slot
 @ RAM blocks (names reviewed in batches; evidence in RE/research/ram_map.md)
 .equ BaseMemoryAddr, 0x02000000  @ start of EWRAM
 .equ SAVE_DATA_SIZE, 0x6188      @ the save routine _F_080E6F38 copies BaseMemoryAddr..+SAVE_DATA_SIZE to SRAM

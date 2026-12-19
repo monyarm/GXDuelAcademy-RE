@@ -18,26 +18,43 @@ table_17EDD54:   @ 14 BGR555 colours, a pulse (_F_080AE0C0)
     rgb 28, 25, 1
     rgb 24, 19, 1
     rgb 20, 13, 0
-table_17EDD70:   @ 13 u16 (_F_080AE5A8); meaning not traced
+table_17EDD70:   @ x of the item pointer sprite per item, mode 0 of _F_080AE5A8 (13 items)
     .hword 0x0020, 0x0048, 0x0058, 0x0048, 0x0030, 0x0028, 0x0038, 0x0030
     .hword 0x0030, 0x0030, 0x0048, 0x0048, 0x0050
-table_17EDD8A:   @ 21 u16 (_F_080AE5A8); meaning not traced
+table_17EDD8A:   @ the same, mode 1 (21 items)
     .hword 0x0058, 0x0028, 0x0030, 0x0030, 0x0028, 0x0050, 0x0030, 0x0050
     .hword 0x0048, 0x0028, 0x0030, 0x0048, 0x0048, 0x0028, 0x0040, 0x0028
     .hword 0x0050, 0x0040, 0x0058, 0x0060, 0x0038
-D_097EDDB4:
-    .word 0x00480020, 0x00500040
-D_097EDDBC:
-    .word 0x00300038, 0x00380038, 0x00280040, 0x00280040
-    .word 0x00280030, 0x00480048, 0x00480040
+D_097EDDB4:   @ the same, mode 2 (4 items)
+    .hword 0x0020, 0x0048, 0x0040, 0x0050
+D_097EDDBC:   @ the same, mode 3 (14 items)
+    .hword 0x0038, 0x0030, 0x0038, 0x0038, 0x0040, 0x0028, 0x0040, 0x0028
+    .hword 0x0030, 0x0028, 0x0048, 0x0048, 0x0040, 0x0048
 D_097EDDD8:
     .word F_080B056C+1, CardSelectionScreenMainLoop+1, F_080B06CC+1, F_080B06F4+1
-    .word 0x00000000
+    .word NULL
 D_097EDDEC:
     .word F_080B056C+1, CardSelectionScreenMainLoop+1, F_080B06CC+1, F_080B06F4+1
-    .word 0x00000000
+    .word NULL
 D_097EDE00:
     .word F_080B056C+1, CardSelectionScreenMainLoop+1, F_080B06CC+1, F_080B06F4+1
-unknown_17EDE10:   @ _F_080B0D7C reads from +4
-    .word 0x00000000, 0x00000004, 0x00400000, 0x00400901, 0x0040A020, 0x0040A921, 0x00000004, 0x00001100
-    .word 0x40001801, 0x80009120, 0x00409821, 0x00000004, 0x00002200, 0x40002701, 0x80008220, 0x00408721
+    .word NULL
+
+@ _F_080B0D7C's 3-frame sprite animation (frame = u16 at SysState + 0x1FA / 5 % 3), one
+@ frame of 4 OBJ pieces each (obj_frame/obj_piece, gba.inc), tiles from 0x3A0 + 3 * frame
+unknown_17EDE10:
+    obj_frame 4
+    obj_piece 0x00, 0, 0, 0, 1
+    obj_piece 0x01, 9, 0, 0, 1
+    obj_piece 0x20, 0, 10, 0, 1
+    obj_piece 0x21, 9, 10, 0, 1
+    obj_frame 4
+    obj_piece 0x00, 1, 1, 0, 0
+    obj_piece 0x01, 8, 1, 1, 0
+    obj_piece 0x20, 1, 9, 2, 0
+    obj_piece 0x21, 8, 9, 0, 1
+    obj_frame 4
+    obj_piece 0x00, 2, 2, 0, 0
+    obj_piece 0x01, 7, 2, 1, 0
+    obj_piece 0x20, 2, 8, 2, 0
+    obj_piece 0x21, 7, 8, 0, 1

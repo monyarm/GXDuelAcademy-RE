@@ -2,7 +2,7 @@
 D_097FD74C:
     .word F_080E96D4+1, F_080EA36C+1, F_080EA41C+1, F_080EA444+1
 lesson_titles:   @ 0, the 11 chapter titles, then the 68 topic titles (strings in system_string.S)
-    .word 0
+    .word NULL
     .word str_1_card_types
     .word str_2_how_to_construct_a_deck
     .word str_3_field_description

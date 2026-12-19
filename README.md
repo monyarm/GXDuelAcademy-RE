@@ -13,7 +13,7 @@ the hook once with `make hooks`).
 ROM size : 33554432 bytes (32.00 MiB)
 Decoded  : 33554432 bytes (100.000% of ROM)
 Incbin'd : 0 bytes (0.000% of ROM) across 0 contiguous region(s)
-Raw data : 1154 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: table_17D7466 154, unknown_17EDE10 64, table_17EF8DC 60, table_17EDD8A 42, D_097D94A0 32)
+Raw data : 838 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: table_17D7466 154, table_17EDD8A 42, D_097D94A0 32, table_17D5F40 32, table_17D7178 32)
 Literals : 25925/34788 named (74.523%) in function pools/tables
   placeholders: 3566 of the named are UnkRam_/unk_ field names awaiting review
   address-like: 21253/21253 named (100.000%)

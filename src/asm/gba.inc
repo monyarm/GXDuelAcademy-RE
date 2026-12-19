@@ -130,3 +130,15 @@
 .macro rgb r, g, b
     .hword (\r) | ((\g) << 5) | ((\b) << 10)
 .endm
+
+@ A frame of OBJ pieces drawn relative to an origin (_F_080B0D7C, _F_080B7790):
+@ the piece count (low nibble), then per piece the tile (added to the caller's base),
+@ x and y (0..15), shape (0 square, 1 wide, 2 tall) and size, packed as the
+@ attribute 0 / attribute 1 high bytes F_080E2DF4 takes
+.macro obj_frame count
+    .word \count
+.endm
+.macro obj_piece tile, x, y, shape, size
+    .byte \tile, ((\y) << 4) | (\x)
+    .hword ((\shape) << 14) | ((\size) << 6)
+.endm

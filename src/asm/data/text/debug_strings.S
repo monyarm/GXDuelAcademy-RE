@@ -52,7 +52,7 @@ table_17D6F98:
     .word ReturnsOne+1, F_0809C0BC+1, DialogShowReserve+1, F_0809BE20+1
     .word F_080A2C74+1
 table_17D6FAC:
-    .word F_080A2F80+1, F_080A2FD0+1, 0x00000000, F_080A1864+1
+    .word F_080A2F80+1, F_080A2FD0+1, NULL, F_080A1864+1
     .word F_080A1910+1, DialogShowWithDuelistPortrait+1, F_0809C16C+1, F_0809C298+1
     .word F_0809C2D4+1, F_0809C398+1, F_0809C3FC+1, F_080A0708+1
     .word DialogInteractSelectorSm+1, F_080A300C+1, F_080A38AC+1, F_080A38D0+1
