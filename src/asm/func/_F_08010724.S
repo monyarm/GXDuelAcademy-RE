@@ -48,13 +48,13 @@ F_08010724:
     beq	.L_skip_2
     add	r0, r5, #0
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip
     add	r0, r5, #0
     movs	r1, #32
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip

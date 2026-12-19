@@ -379,7 +379,7 @@ F_08023D6C:
     lsl	r0, r0, #23
     lsr	r0, r0, #24
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     neg	r1, r0
@@ -1090,7 +1090,7 @@ F_08023D6C:
     mov	sl, r5
     ldrb	r0, [r5, #0]
     movs	r1, #33
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_48
@@ -1116,7 +1116,7 @@ F_08023D6C:
     mov	r3, sl
     ldrb	r0, [r3, #0]
     movs	r1, #32
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_49
@@ -1342,7 +1342,7 @@ F_08023D6C:
 .L_skip_61:
     add	r0, r4, #0
     movs	r1, #33
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_62

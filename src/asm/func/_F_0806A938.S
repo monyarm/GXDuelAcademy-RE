@@ -20,7 +20,7 @@ F_0806A938:
     .ltorg
 .L_skip:
     movs	r0, #0
-    bl	F_08009788
+    bl	AskSelectType
     ldrb	r0, [r4, #0]
     add	r0, #1
     strb	r0, [r4, #0]

@@ -76,13 +76,13 @@ F_0801D4F4:
     beq	.L_skip_2
     add	r0, r4, #0
     movs	r1, #8
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r4, #0
     movs	r1, #12
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r4, #0
     bl	F_0801D32C
 .L_skip_2:
@@ -121,7 +121,7 @@ F_0801D4F4:
     blt	.L_skip_4
     add	r0, r4, #0
     movs	r1, #30
-    bl	F_0800E178
+    bl	SetCardFlagAt
 .L_skip_4:
     add	r0, r4, #0
     bl	F_0801D32C

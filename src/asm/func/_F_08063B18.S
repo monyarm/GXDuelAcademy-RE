@@ -184,7 +184,7 @@ F_08063B18:
     blt	.L_skip_4
     add	r0, r4, #0
     movs	r1, #14
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4

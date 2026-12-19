@@ -22,7 +22,7 @@ F_0806A980:
     ldr	r1, =0x00005646
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
-    bl	F_080097C0
+    bl	AskSelectAttribute
     ldrb	r0, [r4, #0]
     add	r0, #1
     strb	r0, [r4, #0]

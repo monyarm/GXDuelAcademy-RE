@@ -125,7 +125,7 @@ F_08069E3E:
     lsl	r0, r0, #11
     lsr	r0, r0, #24
     movs	r1, #14
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_19
@@ -706,7 +706,7 @@ F_08069E3E:
     lsl	r0, r3, #19
     lsr	r0, r0, #24
     movs	r1, #14
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_67

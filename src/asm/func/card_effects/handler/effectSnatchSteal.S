@@ -66,7 +66,7 @@ EffectSnatchSteal:
     ldrb	r4, [r1, #0]
     lsr	r0, r3, #24
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4
@@ -196,7 +196,7 @@ EffectSnatchSteal:
     lsl	r0, r5, #23
     lsr	r0, r0, #24
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2

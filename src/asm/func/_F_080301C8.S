@@ -45,7 +45,7 @@ F_080301C8:
     add	r0, r4, #0
     movs	r1, #10
     str	r2, [sp, #4]
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     ldr	r2, [sp, #4]

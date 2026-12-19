@@ -1262,7 +1262,7 @@ ProcessCardActions:
 .L_skip_58:
     add	r0, r6, #0
     movs	r1, #5
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_60
@@ -1901,7 +1901,7 @@ ProcessCardActions:
     bne	.L_skip_100
     add	r0, r6, #0
     movs	r1, #5
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_100
@@ -2531,7 +2531,7 @@ ProcessCardActions:
 .L_skip_141:
     add	r0, r6, #0
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_142
@@ -2539,7 +2539,7 @@ ProcessCardActions:
 .L_skip_142:
     add	r0, r6, #0
     movs	r1, #32
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_143

@@ -32,7 +32,7 @@ F_0800FBDC:
     bl	ResetCardStats
     add	r0, r6, #0
     movs	r1, #1
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     ldrh	r4, [r4, #28]
     lsl	r0, r4, #19
     lsr	r4, r0, #25

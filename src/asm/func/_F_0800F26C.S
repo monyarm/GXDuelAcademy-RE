@@ -378,19 +378,19 @@ F_0800F26C:
 .L_skip_24:
     add	r0, r7, #0
     movs	r1, #2
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r7, #0
     movs	r1, #3
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r7, #0
     movs	r1, #5
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r7, #0
     movs	r1, #15
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r7, #0
     movs	r1, #16
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     b	.L_case_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -399,19 +399,19 @@ F_0800F26C:
     bl	F_08010570
     add	r0, r7, #0
     movs	r1, #2
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r7, #0
     movs	r1, #3
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r7, #0
     movs	r1, #5
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r7, #0
     movs	r1, #15
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r7, #0
     movs	r1, #16
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
     movs	r0, #127

@@ -20,7 +20,7 @@ EffectMinorGoblinOfficial:
     lsl	r0, r1, #23
     lsr	r0, r0, #24
     movs	r1, #11
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_16

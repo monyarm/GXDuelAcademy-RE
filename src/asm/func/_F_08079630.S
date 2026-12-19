@@ -350,7 +350,7 @@ F_08079630:
 .L_skip_30:
     add	r0, r6, #0
     movs	r1, #19
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_31
@@ -378,7 +378,7 @@ F_08079630:
 .L_skip_8:
     add	r0, r6, #0
     movs	r1, #10
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_32

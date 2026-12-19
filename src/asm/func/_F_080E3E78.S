@@ -36,7 +36,7 @@ F_080E3E78:
     add	r1, r8
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    bl	F_080E3E40
+    bl	CopyObjTile
     add	r4, #1
     cmp	r4, r6
     blt	.L_loop

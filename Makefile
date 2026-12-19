@@ -93,7 +93,7 @@ AGBCC_FOR = $(AGBCC_DIR)/$(or $(shell head -1 $(1) | sed -n 's@^// compiler: \(a
 $(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c
 	@mkdir -p $(@D)
 	set -o pipefail; $(CC) -E -P -x c -I src/include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
-	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
+	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
 	    $(if $(findstring agbcc_arm,$(call AGBCC_FOR,$<)),-e '1i .arm') > $@
 
 $(C_S_FILES:.s=.d): ;

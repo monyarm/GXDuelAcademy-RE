@@ -189,7 +189,7 @@ F_08015E78:
 .L_skip_10:
     add	r0, r6, #0
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_case_3
@@ -363,7 +363,7 @@ F_08015E78:
     beq	.L_skip_6
     add	r0, r7, #0
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_6
@@ -381,7 +381,7 @@ F_08015E78:
     beq	.L_skip_6
     add	r0, r7, #0
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_6
@@ -398,7 +398,7 @@ F_08015E78:
     beq	.L_skip_6
     add	r0, r7, #0
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_6
@@ -441,7 +441,7 @@ F_08015E78:
     beq	.L_skip_6
     add	r0, r7, #0
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_6
@@ -660,13 +660,13 @@ F_08015E78:
 .L_skip_44:
     mov	r0, r8
     movs	r1, #33
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_52
     mov	r0, r8
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_52

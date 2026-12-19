@@ -155,7 +155,7 @@ F_0801F980:
 .L_skip_16:
     add	r0, r6, #0
     movs	r1, #14
-    bl	F_0800E158
+    bl	TestCardFlagAt
     b	.L_skip_24
 .L_skip_17:
     add	r0, r5, #0

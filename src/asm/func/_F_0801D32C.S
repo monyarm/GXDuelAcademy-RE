@@ -11,7 +11,7 @@ F_0801D32C:
     bhi	.L_skip
     add	r0, r5, #0
     movs	r1, #14
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     b	.L_return
 .L_skip:
     ldr	r3, =Duelist
@@ -33,7 +33,7 @@ F_0801D32C:
     beq	.L_skip_2
     add	r0, r5, #0
     movs	r1, #19
-    bl	F_0800E178
+    bl	SetCardFlagAt
 .L_skip_2:
     ldr	r1, =card_number_to_id
     ldrh	r4, [r4, #36]
@@ -129,12 +129,12 @@ F_0801D32C:
 .L_skip_11:
     add	r0, r5, #0
     movs	r1, #14
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     b	.L_skip_9
 .L_skip_5:
     add	r0, r5, #0
     movs	r1, #14
-    bl	F_0800E194
+    bl	ClearCardFlagAt
 .L_skip_9:
     add	r0, r5, #0
     bl	F_08015C40
@@ -142,7 +142,7 @@ F_0801D32C:
     beq	.L_skip_12
     add	r0, r5, #0
     movs	r1, #19
-    bl	F_0800E178
+    bl	SetCardFlagAt
 .L_skip_12:
     add	r0, r5, #0
     bl	F_08015C78
@@ -150,7 +150,7 @@ F_0801D32C:
     beq	.L_skip_13
     add	r0, r5, #0
     movs	r1, #14
-    bl	F_0800E178
+    bl	SetCardFlagAt
 .L_skip_13:
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
@@ -191,20 +191,20 @@ F_0801D32C:
 .L_skip_14:
     add	r0, r5, #0
     movs	r1, #19
-    bl	F_0800E178
+    bl	SetCardFlagAt
     add	r0, r5, #0
     movs	r1, #14
-    bl	F_0800E178
+    bl	SetCardFlagAt
     b	.L_return
 .L_skip_17:
     add	r0, r5, #0
     movs	r1, #19
-    bl	F_0800E178
+    bl	SetCardFlagAt
     b	.L_return
 .L_skip_16:
     add	r0, r5, #0
     movs	r1, #14
-    bl	F_0800E178
+    bl	SetCardFlagAt
 .L_return:
     pop	{r4, r5}
     pop	{r0}

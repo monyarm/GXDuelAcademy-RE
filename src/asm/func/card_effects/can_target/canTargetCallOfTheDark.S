@@ -37,7 +37,7 @@ CanTargetCallOfTheDark:
     bne	.L_skip
     add	r0, r4, #0
     movs	r1, #15
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip

@@ -157,12 +157,12 @@ F_0807A0AC:
     beq	.L_skip_7
     add	r0, r7, #0
     movs	r1, #32
-    bl	F_0800E178
+    bl	SetCardFlagAt
     b	.L_case
 .L_skip_7:
     add	r0, r7, #0
     movs	r1, #30
-    bl	F_0800E178
+    bl	SetCardFlagAt
 .L_case:
     add	r0, r7, #0
     bl	F_0800FFA8

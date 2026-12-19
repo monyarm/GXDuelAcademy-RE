@@ -52,7 +52,7 @@ F_08072D44:
     beq	.L_skip_3
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     ldr	r3, [sp, #4]
     cmp	r0, #0

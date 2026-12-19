@@ -61,7 +61,7 @@ F_0801231C:
     beq	.L_skip_2
     add	r0, r4, #0
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
 .L_skip_2:
     ldr	r6, =Duelist
     movs	r3, #127

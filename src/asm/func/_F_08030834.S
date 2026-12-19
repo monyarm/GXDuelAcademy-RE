@@ -43,7 +43,7 @@ F_08030834:
     lsl	r0, r1, #23
     lsr	r0, r0, #24
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip
@@ -517,7 +517,7 @@ F_08030834:
     lsl	r0, r1, #23
     lsr	r0, r0, #24
     movs	r1, #30
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_26

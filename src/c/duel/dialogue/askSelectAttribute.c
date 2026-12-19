@@ -1,11 +1,11 @@
 #include "global.h"
 #include "structs/PromptState.h"
 
-extern u32 str_select_type;
+extern u32 str_select_attribute;
 
-void F_08009788(u8 a0) {
-    CreateQuestion(&str_select_type);
-    PromptState.unk_801 = 5;
+void AskSelectAttribute(u8 a0) {
+    CreateQuestion(&str_select_attribute);
+    PromptState.unk_801 = 6;
     PromptState.unk_812 = a0;
     F_08095080((u32)&PromptState + 2066, 2066, (u32)&PromptState + 2049);
 }

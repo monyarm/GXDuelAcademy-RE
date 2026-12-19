@@ -110,7 +110,7 @@ F_080617EC:
     beq	.L_skip
     mov	r0, r8
     movs	r1, #19
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip

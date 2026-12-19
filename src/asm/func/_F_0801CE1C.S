@@ -124,17 +124,17 @@ F_0801CE1C:
     strb	r0, [r3, #0]
     add	r0, r7, #0
     movs	r1, #12
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     mov	r4, r8
     cmp	r4, #13
     bne	.L_skip_6
     add	r0, r7, #0
     movs	r1, #12
-    bl	F_0800E178
+    bl	SetCardFlagAt
 .L_skip_6:
     ldr	r0, [sp, #4]
     movs	r1, #8
-    bl	F_0800E178
+    bl	SetCardFlagAt
     ldr	r0, [sp, #4]
     bl	RefreshCardStats
     movs	r1, #2

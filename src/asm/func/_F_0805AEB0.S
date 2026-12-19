@@ -4570,7 +4570,7 @@ F_0805AEB0:
     ldrb	r4, [r0, #0]
     add	r0, r4, #0
     movs	r1, #4
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_0805D50C_skip_2
@@ -11508,7 +11508,7 @@ F_0805AEB0:
     ldrb	r4, [r0, #0]
     add	r0, r4, #0
     movs	r1, #4
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_08060F3C_skip_2

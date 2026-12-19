@@ -200,7 +200,7 @@ F_0806948C:
 .L_skip_16:
     lsr	r0, r4, #24
     movs	r1, #14
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_23
@@ -735,7 +735,7 @@ F_0806948C:
 .L_skip_40:
     lsr	r0, r4, #24
     movs	r1, #14
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_41

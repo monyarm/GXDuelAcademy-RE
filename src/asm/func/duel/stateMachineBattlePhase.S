@@ -716,7 +716,7 @@ F_08064FA8:
 .L_skip_58:
     add	r0, r7, #0
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
 .L_loop_2:
     cmp	r0, #0
@@ -873,7 +873,7 @@ F_08064FA8:
     beq	.L_skip_28
     add	r0, r7, #0
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_28

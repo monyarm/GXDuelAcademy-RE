@@ -1,5 +1,5 @@
 #include "global.h"
 
-void F_080E3E60(u16 a0) {
+void ClearObjTile(u16 a0) {
     FastClearMemory((a0 << 5) + (u32)&OBJ_VRAM, 32);
 }

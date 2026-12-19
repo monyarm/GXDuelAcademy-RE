@@ -501,7 +501,7 @@ F_0807BDE0:
     str	r0, [sp, #20]
     ldr	r0, [sp, #0]
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_24

@@ -1,6 +1,6 @@
 #include "global.h"
 
-void F_080E6E28(void) {
+void StopAllSound(void) {
     StopSong();
     StopSfx();
 }

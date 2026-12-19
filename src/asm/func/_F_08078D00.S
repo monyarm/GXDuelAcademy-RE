@@ -66,7 +66,7 @@ F_08078D00:
 .L_skip_8:
     lsr	r0, r4, #24
     movs	r1, #32
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     movs	r4, #2
     cmp	r0, #0

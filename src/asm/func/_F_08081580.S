@@ -55,7 +55,7 @@ F_08081580:
     cmp	r0, #255
     beq	.L_skip_2
     movs	r1, #10
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_2

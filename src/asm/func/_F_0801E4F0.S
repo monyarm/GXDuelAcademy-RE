@@ -81,7 +81,7 @@ F_0801E4F0:
     add	r0, r4, #0
     bl	F_08008C6C
     movs	r1, #10
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_loop

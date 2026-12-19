@@ -19,7 +19,7 @@ ConditionOncePerTurn:
     lsl	r0, r2, #23
     lsr	r0, r0, #24
     movs	r1, #14
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return

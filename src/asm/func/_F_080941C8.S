@@ -101,7 +101,7 @@ F_080941C8:
     lsr	r0, r4, #16
     bl	F_08008C6C
     movs	r1, #10
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_5
@@ -120,7 +120,7 @@ F_080941C8:
     add	r0, r6, #0
     bl	F_08008C6C
     movs	r1, #10
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_7
@@ -149,7 +149,7 @@ F_080941C8:
     add	r0, r4, #0
     bl	F_08008C6C
     movs	r1, #10
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_loop_4

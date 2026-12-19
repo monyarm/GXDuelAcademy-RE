@@ -118,7 +118,7 @@ F_08061D10:
     lsl	r0, r0, #11
     lsr	r0, r0, #24
     movs	r1, #13
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip

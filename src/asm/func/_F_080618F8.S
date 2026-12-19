@@ -71,7 +71,7 @@ F_080618F8:
     beq	.L_skip
     add	r0, r4, #0
     movs	r1, #19
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return

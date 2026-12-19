@@ -23,20 +23,20 @@ F_0801B724:
     beq	.L_skip
     add	r0, r4, #0
     movs	r1, #11
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_2
     add	r0, r4, #0
     movs	r1, #11
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r4, #0
     movs	r1, #11
-    bl	F_0800E178
+    bl	SetCardFlagAt
 .L_skip_2:
     add	r0, r4, #0
     movs	r1, #22
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     movs	r0, #127
     and	r0, r4
     lsl	r1, r0, #2
@@ -76,7 +76,7 @@ F_0801B724:
 .L_skip_3:
     add	r0, r4, #0
     movs	r1, #14
-    bl	F_0800E178
+    bl	SetCardFlagAt
 .L_skip:
     add	r5, #1
     cmp	r5, #4

@@ -46,7 +46,7 @@ F_0802D130:
     bge	.L_skip
     add	r0, r3, #0
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip

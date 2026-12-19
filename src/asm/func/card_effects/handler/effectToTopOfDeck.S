@@ -75,7 +75,7 @@ EffectToTopOfDeck:
     ldrb	r0, [r5, #9]
     movs	r1, #33
 .L_loop:
-    bl	F_0800E158
+    bl	TestCardFlagAt
 .L_loop_2:
     lsl	r0, r0, #16
     cmp	r0, #0
@@ -106,7 +106,7 @@ EffectToTopOfDeck:
     ldrb	r0, [r5, #9]
 .L_loop_11:
     movs	r1, #33
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
 .L_loop_13:
     cmp	r0, #0

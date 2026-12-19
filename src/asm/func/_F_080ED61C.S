@@ -194,7 +194,7 @@ F_080ED61C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_10
-    bl	F_080E17AC
+    bl	IsKonamiCodeEntered
     cmp	r0, #0
     beq	.L_skip_11
     movs	r0, #14

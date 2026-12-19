@@ -17,7 +17,7 @@ F_0801B808:
     cmp	r0, #255
     beq	.L_skip
     movs	r1, #10
-    bl	F_0800E194
+    bl	ClearCardFlagAt
 .L_skip:
     add	r4, #1
     sub	r5, #1

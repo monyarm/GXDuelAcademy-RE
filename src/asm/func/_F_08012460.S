@@ -864,7 +864,7 @@ F_08012460:
     bge	.L_skip_59
     add	r0, r3, #0
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_59
@@ -1024,7 +1024,7 @@ F_08012460:
 .L_case:
     add	r0, r3, #0
     movs	r1, #31
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     add	r3, r5, #1
     mov	r9, r3
@@ -4241,7 +4241,7 @@ F_08012460:
 .L_skip_450:
     ldr	r0, [sp, #44]
     movs	r1, #14
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_451
@@ -4830,7 +4830,7 @@ F_08012460:
 .L_skip_484:
     ldr	r0, [sp, #44]
     movs	r1, #14
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_485
@@ -4851,7 +4851,7 @@ F_08012460:
 .L_skip_486:
     ldr	r0, [sp, #44]
     movs	r1, #14
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_487
@@ -4871,7 +4871,7 @@ F_08012460:
 .L_skip_488:
     ldr	r0, [sp, #44]
     movs	r1, #14
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_489
@@ -5422,7 +5422,7 @@ F_08012460:
 .L_skip_522:
     ldr	r0, [sp, #44]
     movs	r1, #19
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_523
@@ -5638,7 +5638,7 @@ F_08012460:
 .L_skip_533:
     ldr	r0, [sp, #44]
     movs	r1, #14
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_534
@@ -5824,7 +5824,7 @@ F_08012460:
 .L_skip_543:
     ldr	r0, [sp, #44]
     movs	r1, #27
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_544
@@ -5836,7 +5836,7 @@ F_08012460:
 .L_skip_544:
     ldr	r0, [sp, #44]
     movs	r1, #28
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_545
@@ -6783,7 +6783,7 @@ F_08012460:
     beq	.L_skip_593
     add	r0, r5, #0
     movs	r1, #14
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_593

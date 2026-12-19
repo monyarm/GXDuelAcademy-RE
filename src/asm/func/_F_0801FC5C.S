@@ -261,7 +261,7 @@ F_0801FC5C:
     add	r0, r2, #0
     movs	r1, #31
     str	r3, [sp, #40]
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     ldr	r3, [sp, #40]
     cmp	r0, #0
@@ -405,7 +405,7 @@ F_0801FC5C:
     movs	r1, #31
     str	r2, [sp, #36]
     str	r3, [sp, #40]
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     ldr	r2, [sp, #36]
     ldr	r3, [sp, #40]
@@ -577,7 +577,7 @@ F_0801FC5C:
 .L_skip_41:
     mov	r0, sl
     movs	r1, #13
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_42

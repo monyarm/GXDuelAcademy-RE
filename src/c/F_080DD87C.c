@@ -7,7 +7,7 @@ s32 F_080DD87C(u32 a0) {
     s32 v1;
     v0 = 1;
     while (v0 <= (s32)card_total_number) {
-        if (F_080DD860((u16)v0) == a0) {
+        if (GetCardPassword((u16)v0) == a0) {
             v1 = (u16)v0;
             return v1;
         } else {

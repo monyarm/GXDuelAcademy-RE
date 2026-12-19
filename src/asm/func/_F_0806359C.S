@@ -159,7 +159,7 @@ F_0806359C:
 .L_skip_15:
     lsr	r0, r4, #24
     movs	r1, #19
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_16
@@ -247,7 +247,7 @@ F_0806359C:
     bge	.L_skip_12
     lsr	r0, r4, #24
     movs	r1, #19
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_12

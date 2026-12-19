@@ -55,14 +55,14 @@ F_08071BA0:
 .L_skip_2:
     add	r0, r4, #0
     movs	r1, #12
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r4, #0
     bl	F_0801FC5C
     cmp	r0, #0
     beq	.L_skip
     add	r0, r4, #0
     movs	r1, #10
-    bl	F_0800E178
+    bl	SetCardFlagAt
 .L_skip:
     add	r6, #1
     cmp	r6, #4
@@ -92,11 +92,11 @@ F_08071BA0:
     mov	r3, r8
     ldrb	r0, [r3, #0]
     movs	r1, #10
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     mov	r1, r8
     ldrb	r0, [r1, #0]
     movs	r1, #12
-    bl	F_0800E178
+    bl	SetCardFlagAt
     ldrb	r2, [r7, #3]
     lsr	r1, r2, #5
     add	r0, r7, #4

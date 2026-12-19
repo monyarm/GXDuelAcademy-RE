@@ -172,25 +172,25 @@ F_0801D7DC:
     beq	.L_skip_2
     add	r0, r4, #0
     movs	r1, #5
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r4, #0
     movs	r1, #6
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r4, #0
     movs	r1, #25
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r4, #0
     movs	r1, #24
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3
     add	r0, r4, #0
     movs	r1, #24
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r4, #0
     movs	r1, #25
-    bl	F_0800E178
+    bl	SetCardFlagAt
 .L_skip_3:
     movs	r1, #127
     and	r1, r4
@@ -234,7 +234,7 @@ F_0801D7DC:
     bne	.L_skip_2
     add	r0, r4, #0
     movs	r1, #19
-    bl	F_0800E194
+    bl	ClearCardFlagAt
 .L_skip_2:
     add	r6, #1
     cmp	r6, #4
@@ -256,10 +256,10 @@ F_0801D7DC:
     beq	.L_skip_5
     add	r0, r4, #0
     movs	r1, #5
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r4, #0
     movs	r1, #6
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     movs	r1, #127
     and	r1, r4
     lsl	r0, r1, #2
@@ -291,13 +291,13 @@ F_0801D7DC:
     blt	.L_skip_5
     add	r0, r4, #0
     movs	r1, #30
-    bl	F_0800E158
+    bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_5
     add	r0, r4, #0
     movs	r1, #30
-    bl	F_0800E178
+    bl	SetCardFlagAt
 .L_skip_5:
     add	r6, #1
     cmp	r6, #10
@@ -333,10 +333,10 @@ F_0801D7DC:
     beq	.L_skip_7
     add	r0, r4, #0
     movs	r1, #5
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r4, #0
     movs	r1, #6
-    bl	F_0800E194
+    bl	ClearCardFlagAt
 .L_skip_7:
     add	r6, #1
     ldrb	r0, [r5, #27]
@@ -376,10 +376,10 @@ F_0801D7DC:
     beq	.L_skip_9
     add	r0, r4, #0
     movs	r1, #5
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r4, #0
     movs	r1, #6
-    bl	F_0800E194
+    bl	ClearCardFlagAt
 .L_skip_9:
     add	r6, #1
     mov	r3, r8
@@ -416,10 +416,10 @@ F_0801D7DC:
     beq	.L_skip_11
     add	r0, r4, #0
     movs	r1, #5
-    bl	F_0800E194
+    bl	ClearCardFlagAt
     add	r0, r4, #0
     movs	r1, #6
-    bl	F_0800E194
+    bl	ClearCardFlagAt
 .L_skip_11:
     add	r6, #1
     ldr	r0, [r7, #28]
