@@ -2,7 +2,7 @@
 
 s32 EffectSolomonsLawbook(u8 *a0) {
     s32 v0;
-    if ((8 & a0[2]) == 0) {
+    if (BIT(a0[2], 3) == 0) {
         if ((1 & *a0) != 0) {
             v0 = 32814;
         } else {

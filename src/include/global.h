@@ -14,6 +14,13 @@ typedef signed int s32;
 
 #define NULL ((void *)0)
 
+/* MASK_BIT(n): bit n as a mask.  BIT(x, n): bit n of x (nonzero when set).  LOW_BITS(x, n): the
+   low n bits of x.  The mask comes first, as the matched code has it (`32 & x`): the operand
+   order can change agbcc's registers; agbcc folds the constant masks. */
+#define MASK_BIT(n)    (1 << (n))
+#define BIT(x, n)      (MASK_BIT(n) & (x))
+#define LOW_BITS(x, n) ((MASK_BIT(n) - 1) & (x))
+
 #include "gba/gba.h"
 #include "gba/syscall.h"
 

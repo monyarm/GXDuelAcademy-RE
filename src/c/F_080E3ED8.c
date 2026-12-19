@@ -5,7 +5,7 @@ void F_080E3ED8(u32 a0) {
     s32 v0;
     v0 = *((u16 *)(128 << 19));
     CallsFastClearMemory(&(*((u8(*)[])0x05000200)), 128 << 2);
-    switch (7 & v0) {
+    switch (LOW_BITS(v0, 3)) {
         case 0:
 
         case 1:

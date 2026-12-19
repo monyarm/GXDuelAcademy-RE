@@ -12,6 +12,6 @@ void F_0800B344(void) {
     new_var2 = 0x11;
     new_var = 8;
     temp_r2 = *((u32 *)(((s8 *)((void *)DuelState__u8)) + new_var));
-    F_08009FA8(((u32)((0x80 & temp_r2) << 0x10)) >> 0x17, 0x7F & temp_r2, (temp_r2 >> 0x10) & 1);
+    F_08009FA8(((u32)(BIT(temp_r2, 7) << 0x10)) >> 0x17, 0x7F & temp_r2, (temp_r2 >> 0x10) & 1);
     DuelState__u8[1] = (u8)((-new_var2) & DuelState__u8[1]);
 }

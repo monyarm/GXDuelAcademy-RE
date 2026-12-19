@@ -11,7 +11,7 @@ s32 F_08085404(u16 a0) {
             return 14;
         }
     } else {
-        if ((128 & a0) != 0) {
+        if (BIT(a0, 7) != 0) {
             return 15;
         } else {
             return 14;
