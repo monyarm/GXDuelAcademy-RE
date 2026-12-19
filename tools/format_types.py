@@ -213,6 +213,12 @@ def emit_c_header(t) -> str:
         out.append('{')
         out.extend(f'    {name} = {value},' for name, value in items)
         out.extend(['};', ''])
+        # mixed-case spellings (CATEGORY_Fusion) for template macros that paste one argument into
+        # both a function name and the constant: the C preprocessor cannot change case
+        for name, _ in items:
+            prefix, rest = name.split('_', 1)
+            out.append(f'#define {prefix}_{"".join(w.capitalize() for w in rest.split("_"))} {name}')
+        out.append('')
 
     enum('Type', [(f'TYPE_{r["key"].upper().replace("-", "_")}', r['code']) for r in t.races if r['code'] is not None])
     enum('Attribute', [(f'ATTR_{a["key"].upper()}', a['code']) for a in t.attributes])

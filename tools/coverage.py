@@ -223,9 +223,14 @@ def code_stats(objects, elf=ELF):
             continue
         if inc.startswith('c/'):
             body = open(os.path.join(paths.SRC_DIR, 'c', inc[2:-2] + '.c')).read()
-            m = (re.search(r'^\w[\w\s\*]*?\b(\w+)\s*\([^;]*\)\s*\{', body, re.M)
-                 # a function instantiated from a template macro of src/include/game: DEFINE_X(Name, ...)
-                 or re.search(r'^DEFINE_\w+\((\w+)', body, re.M))
+            fdef = r'^\w[\w\s\*]*?\b(\w+)\s*\([^;]*\)\s*\{'
+            m = re.search(fdef, body, re.M)
+            if not m and re.search(r'^DEFINE_\w+\(', body, re.M):
+                # a function from a template macro (src/include/game): its name after preprocessing,
+                # without the headers' own functions (static inline helpers)
+                pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', *paths.c_include_args(), '-'],
+                                     input=body, capture_output=True, text=True).stdout
+                m = next((x for x in re.finditer(fdef, pre, re.M) if 'static' not in x.group(0)), None)
             if not m:
                 continue   # const data in C (src/c/data), no function
             name = m.group(1)
