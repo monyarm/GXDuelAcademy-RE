@@ -5,7 +5,7 @@
 extern u16 SysState__u16[] asm("SysState");
 s32 F_080E94AC(void) {
     s32 v0;
-    if (F_080E25BC(SaveData.unk_0_3 + 1) == 0) {
+    if (F_080E25BC(SAVE_OPTION_0_3 + 1) == 0) {
         v0 = 0;
     } else {
         SysState__u16[249] = 255 << 6 | SysState__u16[249];

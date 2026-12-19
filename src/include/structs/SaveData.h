@@ -11,6 +11,22 @@ struct SaveCharacter
     u8 unk_1[0xB];
 };
 
+/* A card's record (card number - 1). Card 1's first two bytes double as the game options
+   (SAVE_OPTIONS below): unk_0 there holds the option bits. */
+struct SaveCard
+{
+    u8 unk_0_0:3;
+    u8 unk_0_3:2;
+    u8 unk_0_5:1;
+    u8 unk_0_6:1;
+    u8 unk_0_7:1;
+    u8 unk_1;
+    u8 unk_2[0x2];
+    u16 unk_4_0:3;
+    u16 count:13; /* copies owned (GetCardCollectionCount) */
+    u8 unk_6[0x6];
+};
+
 /* A counter of the table the give_card / card_mark? events and F_080E6C4C / F_080E6CAC use
    (ids clamped to 40). */
 struct SaveCardCount
@@ -26,16 +42,8 @@ struct SaveCardCount
    Fields unk_<offset>[_<bit>] until named. */
 struct SaveData
 {
-    u8 unk_0_0:3;
-    u8 unk_0_3:2;            /* an option, 0..3, passed + 1 to the fade functions (animation speed?) */
-    u8 confirm_activation:1; /* ask before activating Quick-Play Spells and Traps (F_080B0948) */
-    u8 unk_0_6:1;            /* an option (F_080908CC, F_08091D8C) */
-    u8 unk_0_7:1;
-    u8 unk_1;
-    u8 unk_2[0x2];
-    u16 unk_4_0:3;
-    u16 unk_4_3:13;
-    u8 unk_6[0x383E];
+    struct SaveCard cards[1200]; /* by card number - 1 */
+    u8 unk_3840[0x4];
     u32 week_day;
     u32 duel_points;
     u16 room:12;  /* enum Room */
@@ -62,5 +70,12 @@ struct SaveData
 };
 
 extern struct SaveData SaveData;
+
+/* The options live in card 1's record (bytes +0 and +1 of the save data); old_agbcc has no
+   anonymous unions, so they are reached through these. */
+#define SAVE_OPTIONS            (SaveData.cards[0])
+#define SAVE_OPTION_0_3         (SAVE_OPTIONS.unk_0_3) /* 0..3, passed + 1 to the fade functions (animation speed?) */
+#define SAVE_CONFIRM_ACTIVATION (SAVE_OPTIONS.unk_0_5) /* ask before activating Quick-Play Spells and Traps */
+#define SAVE_OPTION_0_6         (SAVE_OPTIONS.unk_0_6)
 
 #endif

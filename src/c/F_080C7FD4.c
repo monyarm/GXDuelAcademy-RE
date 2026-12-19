@@ -12,7 +12,7 @@ s32 F_080C7FD4(void) {
     s32 v0;
     if (((struct Off0 *)&UnkRam_02019D70)->m1 != 0) {
         F_080C6EF8(((struct Off0 *)&UnkRam_02019D70)->m1);
-        v0 = (u16)F_080E2634(SaveData.unk_0_3 + 1);
+        v0 = (u16)F_080E2634(SAVE_OPTION_0_3 + 1);
     } else {
         F_080C7AA4(0);
         ((struct Off0 *)&UnkRam_02019D70)->m1 = ((struct Off0 *)&UnkRam_02019D70)->m1 + 1;

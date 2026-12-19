@@ -3,7 +3,7 @@
 
 s32 F_080E74E8(void) {
     s32 v0;
-    if (F_080E25BC(SaveData.unk_0_3 + 1) == 0) {
+    if (F_080E25BC(SAVE_OPTION_0_3 + 1) == 0) {
         v0 = 0;
     } else {
         *(u16 *)(128 << 19) = 0;
