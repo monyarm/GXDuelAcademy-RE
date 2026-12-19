@@ -30,7 +30,7 @@ F_080E1A24:
     bl	FastClearMemory
     bl	JustReturns_080E83F4
     ldr	r0, =str_start_initialize_n
-    bl	Adds4RegistersInStackAndReturns
+    bl	DebugPrintf
     bl	JustReturnsToo
     ldr	r0, =IrqHandlerTable
     str	r4, [r0, #0]

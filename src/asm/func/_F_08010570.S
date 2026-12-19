@@ -62,7 +62,7 @@ F_08010570:
     ldr	r2, =field_cell_zones + 0x144
     movs	r1, #63
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip:
     cmp	r6, #14
     beq	.L_skip_2
@@ -70,7 +70,7 @@ F_08010570:
     ldr	r2, =field_cell_zones + 0x158
     movs	r1, #64
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_2:
     cmp	r4, r5
     blt	.L_skip_3
@@ -78,7 +78,7 @@ F_08010570:
     ldr	r2, =field_cell_zones + 0x170
     movs	r1, #65
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_3:
     mov	r1, r9
     add	r0, r4, r1
@@ -93,7 +93,7 @@ F_08010570:
     ldr	r2, =field_cell_zones + 0x180
     movs	r1, #66
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_4:
     ldrb	r5, [r7, #31]
     lsr	r1, r5, #3

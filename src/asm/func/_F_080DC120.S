@@ -206,7 +206,7 @@ F_080DC120:
     lsl	r5, r5, #2
     add	r3, r3, r5
     ldrh	r3, [r3, #0]
-    bl	Adds4RegistersInStackAndReturns
+    bl	DebugPrintf
     bl	JustReturnsToo
     ldr	r0, [r6, #0]
     add	r4, r0, r4

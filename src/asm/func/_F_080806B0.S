@@ -90,7 +90,7 @@ F_080806B0:
     ldr	r2, =0x02800001
     add	r0, r5, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r0, #1
     ldrb	r1, [r5, #19]
     orr	r0, r1
@@ -98,7 +98,7 @@ F_080806B0:
     add	r0, r5, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     sub	r5, #76
     movs	r0, #0
     strh	r0, [r5, #6]
@@ -131,7 +131,7 @@ F_080806B0:
     add	r4, #76
     ldrh	r1, [r6, #0]
     add	r0, r4, #0
-    bl	F_080E4684
+    bl	ObjAnimeGetPattern
     movs	r0, #152
     mul	r0, r5
     movs	r1, #192
@@ -144,7 +144,7 @@ F_080806B0:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     ldrh	r4, [r7, #6]
     add	r4, #1
     strh	r4, [r7, #6]

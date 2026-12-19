@@ -38,9 +38,9 @@ F_080D1B98:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
 .L_skip:
     add	r0, r6, #4
     mov	r1, r8

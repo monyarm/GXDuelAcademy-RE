@@ -69,7 +69,7 @@ F_0800169C:
     add	r0, r6, #0
     mov	r1, r9
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     add	r1, r7, #0
     add	r1, #34
     movs	r4, #128
@@ -84,14 +84,14 @@ F_0800169C:
     add	r0, r6, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r6, #40
     ldrh	r3, [r5, #0]
     lsl	r2, r3, #16
     add	r0, r6, #0
     mov	r1, r9
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     add	r0, r7, #0
     add	r0, #74
     ldrb	r1, [r0, #0]
@@ -116,7 +116,7 @@ F_0800169C:
     ldrh	r1, [r7, #14]
     add	r0, r6, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -124,7 +124,7 @@ F_0800169C:
     ldrh	r1, [r7, #14]
     add	r0, r6, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_6:
     add	r4, r7, #0
     add	r4, #36
@@ -133,7 +133,7 @@ F_0800169C:
     add	r0, r4, #0
     mov	r1, r9
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     add	r1, r7, #0
     add	r1, #54
     movs	r0, #128
@@ -148,7 +148,7 @@ F_0800169C:
     ldrh	r1, [r7, #12]
     add	r0, r4, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     bl	F_08001D7C
     strh	r0, [r7, #10]
 .L_skip_2:

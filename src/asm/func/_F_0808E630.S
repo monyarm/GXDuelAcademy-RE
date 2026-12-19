@@ -72,7 +72,7 @@ F_0808E630:
     ldr	r2, =UnkRam_02000007
     add	r0, r4, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r5, #1
     ldrb	r0, [r4, #19]
     orr	r0, r5
@@ -80,7 +80,7 @@ F_0808E630:
     add	r0, r4, #0
     movs	r1, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r0, #8
     movs	r1, #2
     bl	F_080DEE70
@@ -193,7 +193,7 @@ F_0808E630:
     add	r7, r6, #0
     add	r7, #76
     add	r0, r7, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     movs	r1, #150
     lsl	r1, r1, #2
     sub	r1, r1, r4
@@ -203,7 +203,7 @@ F_0808E630:
     add	r0, r7, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     ldrh	r0, [r6, #10]
     add	r0, #3
     strh	r0, [r6, #10]
@@ -231,7 +231,7 @@ F_0808E630:
     lsr	r1, r1, #16
     add	r0, r7, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     ldrb	r0, [r5, #14]
     add	r0, #1
     strb	r0, [r5, #14]
@@ -244,9 +244,9 @@ F_0808E630:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     add	r0, r4, #0
@@ -295,7 +295,7 @@ F_0808E630:
     ldr	r1, =0x00580068
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     ldr	r1, =DuelState
     ldrb	r0, [r1, #15]
     add	r0, #1

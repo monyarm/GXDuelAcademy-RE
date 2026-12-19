@@ -223,9 +223,9 @@ F_080848FC:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_11
@@ -248,9 +248,9 @@ F_080848FC:
 .L_pool_25:
     .word 0x22001C20
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_14
@@ -259,7 +259,7 @@ F_080848FC:
     add	r0, r4, #0
     movs	r1, #1
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r2, r4, #0
     b	.L_skip_15
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -273,9 +273,9 @@ F_080848FC:
 .L_pool_27:
     .word 0x22001C20
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     sub	r4, #48
     b	.L_skip_13
 .L_pool_28:
@@ -288,16 +288,16 @@ F_080848FC:
     add	r0, r5, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r5, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, r5, #0
     add	r4, #20
     ldr	r1, .L_pool_32
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
     .hword 0xF05F
 .L_pool_29:
@@ -321,16 +321,16 @@ F_080848FC:
 .L_pool_33:
     .word 0x22001C20
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r5, r4, #0
     add	r5, #20
     ldr	r1, .L_pool_36
     add	r0, r5, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r5, #0
     .hword 0xF05F
 .L_pool_34:
@@ -349,26 +349,26 @@ F_080848FC:
     add	r0, r5, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r5, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, r5, #0
     add	r4, #20
     ldr	r1, .L_pool_39
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #20
     ldr	r1, .L_pool_40
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #2
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_18
@@ -390,26 +390,26 @@ F_080848FC:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r5, r4, #0
     add	r5, #20
 .L_pool_41:
     .word 0x1C28490C
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r5, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r5, #20
     ldr	r1, .L_pool_45
     add	r0, r5, #0
     movs	r2, #0
     movs	r3, #2
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r5, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     sub	r4, #48
 .L_pool_42:
     .word 0x0000E12A
@@ -426,34 +426,34 @@ F_080848FC:
     add	r0, r5, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r5, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, r5, #0
     add	r4, #20
     ldr	r1, .L_pool_48
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #20
     ldr	r1, .L_pool_49
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #2
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #20
     ldr	r1, .L_pool_50
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_19
@@ -477,34 +477,34 @@ F_080848FC:
     add	r0, r5, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r5, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
 .L_pool_51:
     .word 0x34141C2C
 .L_pool_52:
     .word 0x1C20491F
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #20
     ldr	r1, .L_pool_55
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #2
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #20
     ldr	r1, .L_pool_56
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     sub	r5, #48
     ldr	r3, [r5, #0]
     lsl	r2, r3, #12
@@ -558,42 +558,42 @@ F_080848FC:
     add	r0, r5, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r5, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, r5, #0
     add	r4, #20
     ldr	r1, .L_pool_60
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #20
     ldr	r1, .L_pool_61
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #2
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #20
     ldr	r1, .L_pool_62
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #20
     ldr	r1, .L_pool_63
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_21
@@ -603,7 +603,7 @@ F_080848FC:
     movs	r1, #5
 .L_skip_17:
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r2, r5, #0
 .L_skip_15:
     sub	r2, #48
@@ -645,42 +645,42 @@ F_080848FC:
     add	r0, r5, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r5, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, r5, #0
     add	r4, #20
     ldr	r1, .L_pool_67
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #20
     ldr	r1, .L_pool_68
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #2
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #20
     ldr	r1, .L_pool_69
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #20
     ldr	r1, .L_pool_70
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     sub	r4, #128
 .L_skip_13:
     ldr	r3, [r4, #0]
@@ -734,42 +734,42 @@ F_080848FC:
     add	r0, r5, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r5, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, r5, #0
     add	r4, #20
     ldr	r1, .L_pool_74
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #20
     ldr	r1, .L_pool_75
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #2
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #20
     ldr	r1, .L_pool_76
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #20
     ldr	r1, .L_pool_77
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     movs	r0, #1
     bl	F_080E26A4
     cmp	r0, #0

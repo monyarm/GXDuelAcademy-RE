@@ -141,7 +141,7 @@ F_080C7AA4:
     add	r1, r6, #0
     mov	r2, r8
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r5, #1
     ldrb	r0, [r4, #19]
     orr	r0, r5
@@ -151,7 +151,7 @@ F_080C7AA4:
     add	r1, r6, #0
     mov	r2, r8
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     ldrb	r0, [r4, #19]
     orr	r5, r0
     strb	r5, [r4, #19]

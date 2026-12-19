@@ -81,7 +81,7 @@ F_080DB9BC:
     ldr	r1, =0x00080054
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
 .L_skip_9:
     bl	F_080DB748
     cmp	r0, #0
@@ -95,7 +95,7 @@ F_080DB9BC:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     sub	r4, #88
     ldrb	r0, [r4, #3]
     add	r0, #1
@@ -127,7 +127,7 @@ F_080DB9BC:
     add	r0, r5, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     movs	r0, #1
     bl	F_080E25BC
     cmp	r0, #0

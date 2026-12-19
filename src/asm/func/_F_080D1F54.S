@@ -437,7 +437,7 @@ F_080D1F54:
     ldr	r0, =UnkRam_0203CDE0
     add	r0, r8
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_23:
     ldr	r0, =UnkRam_0203CD66 - UnkRam_0203B630
     add	r0, r9

@@ -100,7 +100,7 @@ F_0808897C:
     bge	.L_skip_10
     ldr	r0, =str_scc_num_is_zero_n
 .L_skip_8:
-    bl	Adds4RegistersInStackAndReturns
+    bl	DebugPrintf
     bl	JustReturnsToo
     movs	r0, #3
     bl	PlaySfx

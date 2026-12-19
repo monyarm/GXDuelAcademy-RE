@@ -12,9 +12,9 @@ typedef s16 M2C_UNK16;
 
 typedef s32 M2C_UNK32;
 
-M2C_UNK F_080E46C0(s32, s32, s32);
+M2C_UNK ObjAnimeSetAnim(s32, s32, s32);
 
-M2C_UNK F_080E487C(s32, s32, s32, s32);
+M2C_UNK ObjAnimeDraw(s32, s32, s32, s32);
 
 void F_0808973C(void) {
     int temp_r2;
@@ -31,9 +31,9 @@ void F_0808973C(void) {
     }
     if (((s32)temp_r2) > 0x80) {
     block_4:
-        F_080E487C((u32)(&UnkRam_02028218), 0x900001, 0, 0);
+        ObjAnimeDraw((u32)(&UnkRam_02028218), 0x900001, 0, 0);
 
-        F_080E487C((u32)(&UnkRam_02028218), 0x9000DF, 0, 0);
-        F_080E46C0((u32)(&UnkRam_02028218), 0, 1);
+        ObjAnimeDraw((u32)(&UnkRam_02028218), 0x9000DF, 0, 0);
+        ObjAnimeSetAnim((u32)(&UnkRam_02028218), 0, 1);
     }
 }

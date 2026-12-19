@@ -23,9 +23,9 @@ F_080DB540:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_6
@@ -34,7 +34,7 @@ F_080DB540:
     add	r0, r4, #0
     movs	r1, #1
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     b	.L_skip_8
     .ltorg
 .L_skip:
@@ -73,9 +73,9 @@ F_080DB540:
     add	r1, r6, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r7, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     ldrb	r0, [r5, #4]
     cmp	r0, #31
     bls	.L_skip_7
@@ -125,9 +125,9 @@ F_080DB540:
     add	r1, r6, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r7, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     ldrb	r0, [r5, #4]
     cmp	r0, #95
     bls	.L_skip_7
@@ -154,7 +154,7 @@ F_080DB540:
     movs	r1, #3
     movs	r2, #0
 .L_skip_10:
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r0, #0
     strb	r0, [r5, #4]
 .L_skip_8:
@@ -171,7 +171,7 @@ F_080DB540:
     ldr	r1, =0x00080054
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     movs	r0, #1
 .L_return:
     pop	{r4, r5, r6, r7}

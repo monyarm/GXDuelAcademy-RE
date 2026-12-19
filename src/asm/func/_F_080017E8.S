@@ -87,7 +87,7 @@ F_080017E8:
     add	r0, r6, #0
     mov	r1, r9
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     add	r1, r7, #0
     add	r1, #34
     movs	r2, #128
@@ -104,7 +104,7 @@ F_080017E8:
     add	r0, r6, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r6, #40
     mov	r0, r8
     ldrh	r0, [r0, #0]
@@ -112,7 +112,7 @@ F_080017E8:
     add	r0, r6, #0
     mov	r1, r9
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     add	r1, r7, #0
     add	r1, #74
     mov	r0, sl
@@ -126,7 +126,7 @@ F_080017E8:
     add	r0, r6, #0
     movs	r1, #7
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r0, #7
     strh	r0, [r7, #14]
     sub	r6, #20
@@ -136,7 +136,7 @@ F_080017E8:
     add	r0, r6, #0
     mov	r1, r9
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     add	r0, r7, #0
     add	r0, #54
     mov	r1, sl
@@ -151,7 +151,7 @@ F_080017E8:
     add	r0, r6, #0
     movs	r1, #1
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r0, #1
     strh	r0, [r7, #12]
     bl	F_08001D7C

@@ -15,7 +15,7 @@ F_08090860:
     ldr	r2, =BaseMemoryAddr+1
     add	r0, r5, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r0, #1
     ldrb	r1, [r5, #19]
     orr	r0, r1
@@ -36,7 +36,7 @@ F_08090860:
 .L_skip:
     add	r0, r5, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     pop	{r4, r5}
     pop	{r0}
     bx	r0

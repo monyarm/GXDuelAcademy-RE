@@ -99,7 +99,7 @@ F_080A8A88:
     movs	r1, #1
 .L_skip_8:
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     b	.L_skip_10
 .L_skip_9:
     movs	r0, #63
@@ -119,7 +119,7 @@ F_080A8A88:
     add	r0, #44
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_10:
     movs	r0, #1
     b	.L_return

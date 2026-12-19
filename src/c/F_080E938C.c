@@ -11,7 +11,7 @@ extern u16 SysState_[] asm("SysState");
 void AddOamEntry(s32, s32, u8);
 void PlaySfx(s32);
 
-void Adds4RegistersInStackAndReturns(s32 a, s32 b, s32 c, s32 d);
+void DebugPrintf(s32 a, s32 b, s32 c, s32 d);
 
 void F_080E7998(s32 arg0, s32 arg1, u8 *arg2);
 

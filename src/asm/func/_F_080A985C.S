@@ -56,7 +56,7 @@ F_080A985C:
     add	r0, #44
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r0, #0
     bl	PlaySfx
 .L_skip_3:
@@ -83,7 +83,7 @@ F_080A985C:
     add	r0, #44
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r0, #0
     bl	PlaySfx
 .L_skip_2:

@@ -112,7 +112,7 @@ F_080EB160:
     lsl	r2, r2, #18
     add	r0, r5, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r0, #1
     mov	r8, r0
     mov	r1, r8
@@ -132,7 +132,7 @@ F_080EB160:
     ldr	r2, =0x02100005
     add	r0, r4, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     mov	r0, r8
     ldrb	r1, [r4, #19]
     orr	r0, r1
@@ -149,7 +149,7 @@ F_080EB160:
     add	r0, r6, #0
     movs	r1, #13
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r5, #60
     add	r0, r5, #0
     add	r1, r4, #0
@@ -158,7 +158,7 @@ F_080EB160:
     add	r0, r5, #0
     movs	r1, #14
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     ldr	r0, =PLTT + 0x2
     mov	r1, r9
     strh	r1, [r0, #0]

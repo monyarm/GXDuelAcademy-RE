@@ -29,7 +29,7 @@ F_080C8120:
     add	r0, r4, #0
     movs	r1, #3
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     sub	r4, #36
     b	.L_skip_17
     .ltorg

@@ -145,7 +145,7 @@ F_0809B6B4:
     add	r0, r2, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
 .L_return:
     pop	{r4, r5, r6, r7}
     pop	{r0}

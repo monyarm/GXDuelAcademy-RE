@@ -16,12 +16,12 @@ F_080AA198:
     add	r1, #6
     add	r0, r4, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     ldr	r1, =0x00480008
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #3
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     movs	r6, #1
     add	r7, r5, #0
 .L_loop:
@@ -56,7 +56,7 @@ F_080AA198:
     lsr	r1, r1, #16
     add	r0, r4, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r1, #4
     sub	r1, r1, r6
     lsl	r1, r1, #20
@@ -65,7 +65,7 @@ F_080AA198:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #3
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     ldrh	r1, [r7, #0]
     lsl	r0, r1, #21
     lsr	r0, r0, #28
@@ -85,14 +85,14 @@ F_080AA198:
     lsr	r1, r1, #16
     add	r0, r4, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r1, r6, #5
     lsl	r1, r1, #20
     orr	r1, r5
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #3
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r6, #1
     cmp	r6, #4
     ble	.L_loop

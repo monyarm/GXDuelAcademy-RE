@@ -18,7 +18,7 @@ F_080A9750:
     orr	r1, r2
     movs	r2, #0
     movs	r3, #2
-    bl	F_080E487C
+    bl	ObjAnimeDraw
 .L_return:
     pop	{r0}
     bx	r0

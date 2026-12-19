@@ -1,6 +1,6 @@
-.file "_F_080E4618.S"
+.file "objAnimeInit.S"
 .thumb
-F_080E4618:
+ObjAnimeInit:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
@@ -48,7 +48,7 @@ F_080E4618:
     strb	r0, [r7, #14]
     add	r0, r7, #0
     movs	r1, #0
-    bl	F_080E4684
+    bl	ObjAnimeGetPattern
     pop	{r3}
     mov	r8, r3
     pop	{r4, r5, r6, r7}

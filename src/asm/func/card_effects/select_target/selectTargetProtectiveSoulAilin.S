@@ -58,7 +58,7 @@ SelectTargetProtectiveSoulAilin:
     ldr	r1, =0x0000080D
     ldr	r2, =table_17D621C + 0x188
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
     movs	r0, #1
     b	.L_return_2
     .ltorg

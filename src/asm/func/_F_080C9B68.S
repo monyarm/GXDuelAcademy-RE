@@ -106,7 +106,7 @@ F_080C9B68:
     lsl	r2, r2, #18
     add	r0, r4, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r6, #1
     ldrb	r1, [r4, #19]
     orr	r1, r6
@@ -123,7 +123,7 @@ F_080C9B68:
     ldr	r2, =0x02100005
     add	r0, r4, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     ldrb	r0, [r4, #19]
     orr	r6, r0
     strb	r6, [r4, #19]

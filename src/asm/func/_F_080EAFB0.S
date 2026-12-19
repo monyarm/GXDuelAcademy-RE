@@ -34,9 +34,9 @@ F_080EAFB0:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #2
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
 .L_skip_3:
     ldrb	r0, [r5, #22]
     lsr	r1, r0, #4
@@ -51,9 +51,9 @@ F_080EAFB0:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #2
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
 .L_skip_4:
     ldr	r0, =SysState
     movs	r1, #254

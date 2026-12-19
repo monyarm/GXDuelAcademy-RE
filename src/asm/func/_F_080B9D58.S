@@ -64,12 +64,12 @@ F_080B9D58:
     ldr	r0, =str_dbgprint_d_n
     lsr	r5, r4, #16
     add	r1, r5, #0
-    bl	Adds4RegistersInStackAndReturns
+    bl	DebugPrintf
     ldr	r0, =str_dbgprint2_d_n
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     add	r1, r4, #0
-    bl	Adds4RegistersInStackAndReturns
+    bl	DebugPrintf
     bl	JustReturnsToo
     cmp	r5, #9
     bls	.L_skip_4

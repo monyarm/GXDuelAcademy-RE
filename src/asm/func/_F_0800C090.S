@@ -407,7 +407,7 @@ F_0800C090:
     ldr	r0, =DuelFieldState + 0x4C
     movs	r1, #5
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
@@ -2161,7 +2161,7 @@ F_0800C090:
     ldr	r0, =DuelFieldState + 0x4C
     movs	r1, #5
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     ldr	r1, =DuelSettings
     ldrb	r0, [r1, #0]
     add	r0, #1
@@ -2415,7 +2415,7 @@ F_0800C090:
     ldr	r0, =DuelFieldState + 0x4C
     movs	r1, #5
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     ldrb	r0, [r4, #0]
     add	r0, #1
     strb	r0, [r4, #0]

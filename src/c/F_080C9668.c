@@ -8,8 +8,8 @@ void F_080C95B4(s32, s32, s32);
 
 void F_080C95EC(u16 arg0, s32 arg1);
 
-void F_080E46C0(s32, s32, s32);
-void F_080E487C(s32, s32, s32, s32);
+void ObjAnimeSetAnim(s32, s32, s32);
+void ObjAnimeDraw(s32, s32, s32, s32);
 
 void F_080C9668(s32 arg0) {
     u32 x;
@@ -18,8 +18,8 @@ void F_080C9668(s32 arg0) {
     x = arg0 << 16;
     a = (x & 0x30000) >> 16;
     b = x >> 18;
-    F_080E46C0(((u32)&UnkRam_0202B024), 1, 0);
-    F_080E487C(((u32)&UnkRam_0202B024), ((a * 7 + 1) << 3) | ((b * 3 + 5) << 19), 0, 2);
+    ObjAnimeSetAnim(((u32)&UnkRam_0202B024), 1, 0);
+    ObjAnimeDraw(((u32)&UnkRam_0202B024), ((a * 7 + 1) << 3) | ((b * 3 + 5) << 19), 0, 2);
 }
 
 extern u8 TimedDuelScreen_[] asm("TimedDuelScreen");

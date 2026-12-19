@@ -70,7 +70,7 @@ F_08023078:
     movs	r1, #42
     ldr	r2, =table_17D621C + 0x13C
     movs	r3, #0
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_5:
     add	r5, r9
     lsl	r5, r5, #3

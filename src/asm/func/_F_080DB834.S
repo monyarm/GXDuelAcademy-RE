@@ -98,7 +98,7 @@ F_080DB834:
     add	r0, r4, #0
     mov	r1, r8
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r5, #1
     ldrb	r0, [r4, #19]
 .L_loop:
@@ -107,20 +107,20 @@ F_080DB834:
     add	r0, r4, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r6, #91
     ldr	r2, =0x00200001
     add	r0, r6, #0
     mov	r1, r8
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     ldrb	r1, [r6, #19]
     orr	r5, r1
     strb	r5, [r6, #19]
     add	r0, r6, #0
     movs	r1, #4
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r0, #19
     bl	PlayMusic
     movs	r0, #1

@@ -32,7 +32,7 @@ F_0808BA5C:
     add	r0, r4, #0
     movs	r1, #2
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     sub	r4, #8
     ldrh	r0, [r4, #4]
     add	r0, #4
@@ -88,7 +88,7 @@ F_0808BA5C:
     add	r0, r4, #0
     movs	r1, #1
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     sub	r4, #8
     ldrh	r0, [r4, #4]
     sub	r0, #4

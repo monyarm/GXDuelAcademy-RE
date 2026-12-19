@@ -52,7 +52,7 @@ F_0808233C:
     ldr	r1, =fx_fire_layout
     ldr	r2, =UnkRam_0200000A
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r0, #1
     ldrb	r3, [r4, #19]
     orr	r0, r3
@@ -61,7 +61,7 @@ F_0808233C:
     lsr	r2, r2, #16
     add	r0, r4, #0
     add	r1, r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r6, #20
     add	r5, #1
     cmp	r5, #1
@@ -159,9 +159,9 @@ F_0808233C:
     add	r1, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     mov	r0, r8
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_6
@@ -187,7 +187,7 @@ F_0808233C:
     add	r1, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
 .L_skip_7:
     add	r0, r5, #0
     bl	F_08082308
@@ -198,7 +198,7 @@ F_0808233C:
 .L_skip_3:
     ldr	r4, =UnkRam_0202B4EC
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     mov	r0, r9
     cmp	r0, #0
     bne	.L_skip_8
@@ -233,7 +233,7 @@ F_0808233C:
     add	r1, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r5, #0
     bl	F_08082308
     add	r4, r0, #0
@@ -243,7 +243,7 @@ F_0808233C:
 .L_skip_9:
     ldr	r4, =UnkRam_0202B4EC
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     sub	r4, #28
     ldr	r3, [r4, #0]
     lsl	r2, r3, #12
@@ -343,14 +343,14 @@ F_0808233C:
     add	r1, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r5, #1
     cmp	r5, r7
     blt	.L_loop_5
 .L_skip_13:
     ldr	r4, =UnkRam_0202B4EC
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     ldr	r5, =REG_BLDY
     add	r6, r4, #0
     sub	r6, #28
@@ -428,14 +428,14 @@ F_0808233C:
     add	r1, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r5, #1
     cmp	r5, r7
     blt	.L_loop_6
 .L_skip_15:
     ldr	r4, =UnkRam_0202B4EC
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     mov	r3, r8
     cmp	r3, #31
     ble	.L_skip_16

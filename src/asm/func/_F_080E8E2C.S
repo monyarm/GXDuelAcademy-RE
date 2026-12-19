@@ -156,7 +156,7 @@ F_080E8E2C:
 .L_skip_9:
     add	r0, r2, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r2, r4, #0
     add	r2, #48
     ldrh	r5, [r5, #0]
@@ -168,7 +168,7 @@ F_080E8E2C:
 .L_skip_10:
     add	r0, r2, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     b	.L_skip_11
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -185,7 +185,7 @@ F_080E8E2C:
 .L_skip_12:
     add	r0, r2, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_11:
     ldr	r1, =ScreenWork
     movs	r0, #0

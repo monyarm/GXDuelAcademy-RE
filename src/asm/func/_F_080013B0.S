@@ -54,7 +54,7 @@ F_080013B0:
     add	r0, #36
     add	r1, r5, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     strh	r5, [r4, #12]
     cmp	r5, #2
     bne	.L_skip_2

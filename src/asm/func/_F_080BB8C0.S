@@ -49,7 +49,7 @@ F_080BB8C0:
     ldr	r2, =table_17D738C + 0x20
     movs	r1, #218
     movs	r3, #0
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_3:
     mov	r3, sl
     cmp	r3, #28
@@ -58,7 +58,7 @@ F_080BB8C0:
     ldr	r2, =table_17D738C + 0x28
     movs	r1, #223
     movs	r3, #0
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_4:
     cmp	r4, #18
     bls	.L_skip_5
@@ -66,7 +66,7 @@ F_080BB8C0:
     ldr	r2, =table_17D738C + 0x30
     movs	r1, #224
     movs	r3, #0
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_5:
     mov	r1, sl
     add	r0, r1, r7
@@ -76,7 +76,7 @@ F_080BB8C0:
     ldr	r2, =table_17D738C + 0x38
     movs	r1, #225
     movs	r3, #0
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_6:
     mov	r2, r8
     cmp	r2, #1
@@ -92,7 +92,7 @@ F_080BB8C0:
     ldr	r2, =table_17D738C + 0x48
     movs	r1, #227
     movs	r3, #0
-    bl	DebugPrint
+    bl	AgbAssert
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -105,7 +105,7 @@ F_080BB8C0:
     ldr	r2, =table_17D738C + 0x58
     movs	r1, #230
     movs	r3, #0
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_8:
     bl	F_080BB890
     lsl	r1, r4, #6

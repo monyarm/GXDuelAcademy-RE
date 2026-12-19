@@ -1,6 +1,6 @@
-.file "_F_080E3F6C.S"
+.file "objAnimeLoadAno.S"
 .thumb
-F_080E3F6C:
+ObjAnimeLoadAno:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
@@ -72,7 +72,7 @@ F_080E3F6C:
     ldr	r0, =str_objanime_loadano_use_d_d_n
     ldrh	r1, [r6, #8]
     mov	r2, r8
-    bl	Adds4RegistersInStackAndReturns
+    bl	DebugPrintf
     bl	JustReturnsToo
     add	sp, #4
     pop	{r3}

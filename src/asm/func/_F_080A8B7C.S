@@ -111,7 +111,7 @@ F_080A8B7C:
     movs	r1, #1
 .L_skip_8:
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     b	.L_skip_10
 .L_skip_9:
     movs	r0, #16
@@ -123,7 +123,7 @@ F_080A8B7C:
     add	r0, #44
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_10:
     movs	r2, #0
     ldr	r0, =ScreenWork
@@ -196,7 +196,7 @@ F_080A8B7C:
     movs	r1, #1
 .L_skip_14:
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     b	.L_skip_16
 .L_skip_15:
     movs	r0, #16
@@ -208,7 +208,7 @@ F_080A8B7C:
     add	r0, #44
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_16:
     movs	r2, #0
     ldr	r0, =ScreenWork

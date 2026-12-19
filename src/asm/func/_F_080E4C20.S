@@ -262,7 +262,7 @@ F_080E4C20:
     ldr	r1, =0x000001EB
     ldr	r2, =str_0
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_33:
     movs	r0, #128
     ldr	r3, [sp, #8]
@@ -686,7 +686,7 @@ F_080E4C20:
     ldr	r1, =0x0000025F
     ldr	r2, =str_0
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_68:
     mov	r3, r8
     movs	r4, #2

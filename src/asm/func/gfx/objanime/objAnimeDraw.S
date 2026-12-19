@@ -1,6 +1,6 @@
-.file "_F_080E487C.S"
+.file "objAnimeDraw.S"
 .thumb
-F_080E487C:
+ObjAnimeDraw:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -197,7 +197,7 @@ F_080E487C:
     ldr	r1, =0x0000014D
     ldr	r2, =str_0
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_24:
     movs	r0, #128
     ldr	r2, [sp, #8]

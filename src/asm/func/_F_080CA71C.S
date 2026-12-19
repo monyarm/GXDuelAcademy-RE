@@ -107,14 +107,14 @@ F_080CA71C:
     add	r1, r4, #0
     mov	r2, r8
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     mov	r5, r9
     add	r5, #152
     add	r0, r5, #0
     add	r1, r4, #0
     mov	r2, r8
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r4, #1
     ldrb	r0, [r5, #19]
     orr	r0, r4
@@ -122,14 +122,14 @@ F_080CA71C:
     add	r0, r5, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     ldrb	r1, [r6, #19]
     orr	r4, r1
     strb	r4, [r6, #19]
     add	r0, r6, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     mov	r3, sl
     mov	r2, r9
     strh	r3, [r2, #4]

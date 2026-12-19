@@ -73,7 +73,7 @@ F_0807A93C:
     lsl	r1, r1, #1
     ldr	r2, =table_17D621C + 0x210
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_14:
     add	r0, r5, #0
     add	r1, r4, #0

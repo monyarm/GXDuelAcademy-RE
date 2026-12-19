@@ -1,7 +1,7 @@
 # OBJ sprite layouts
 
-Frame/animation data for OBJ sprites, passed to `F_080E4618(sprite, layout,
-(tile_base << 16) | palette, preloaded)` and drawn by `F_080E487C`
+Frame/animation data for OBJ sprites, passed to `ObjAnimeInit(sprite, layout,
+(tile_base << 16) | palette, preloaded)` and drawn by `ObjAnimeDraw`
 (parser: `tools/gxda/sprites.py`).
 
 ## Format
@@ -20,8 +20,8 @@ All offsets are relative to the structure that holds them.
 `attr`: bits 0-1 flip (h, v), bits 4-7 shape/size (`0`=8x8, `1`=16x8, `2`=8x16, `4`=16x16,
 `5`=32x8, `6`=8x32, `8`=32x32, `9`=32x16, `A`=16x32, `C`=64x64, `D`=64x32, `E`=32x64),
 bits 8-11 per-object palette (used only when the sprite's flag byte 19 bit 5 is set;
-otherwise the palette comes from the `F_080E4618` argument). Objects are emitted
-last to first. Without the "preloaded" argument `F_080E487C` instead copies each
+otherwise the palette comes from the `ObjAnimeInit` argument). Objects are emitted
+last to first. Without the "preloaded" argument `ObjAnimeDraw` instead copies each
 object's tiles from the layout's own tile block (`u16` tile index in the column/row
 bytes) into VRAM.
 

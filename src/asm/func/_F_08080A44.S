@@ -118,7 +118,7 @@ F_08080A44:
 .L_skip_13:
     add	r0, r3, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     ldr	r4, =DuelFieldState + 0x4C
     movs	r0, #1
     ldrb	r1, [r4, #19]
@@ -139,7 +139,7 @@ F_08080A44:
     add	r0, r4, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     sub	r4, #76
     strh	r5, [r4, #6]
     ldr	r1, =UnkRam_02028240
@@ -178,9 +178,9 @@ F_08080A44:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_9

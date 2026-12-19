@@ -103,7 +103,7 @@ F_080A99A8:
     add	r0, #44
     movs	r1, #3
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     b	.L_skip_9
 .L_skip_6:
     lsl	r0, r2, #22
@@ -179,7 +179,7 @@ F_080A99A8:
     add	r0, #44
     movs	r1, #3
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_11:
     movs	r0, #0
     bl	PlaySfx
@@ -216,7 +216,7 @@ F_080A99A8:
     add	r0, #44
     movs	r1, #3
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_14:
     movs	r0, #0
     pop	{r4, r5, r6}

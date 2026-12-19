@@ -209,7 +209,7 @@ F_080A7E04:
     movs	r0, #3
     and	r3, r0
     add	r0, r5, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     b	.L_skip_18
 .L_skip_17:
     ldrh	r0, [r4, #2]

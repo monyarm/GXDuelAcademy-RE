@@ -138,9 +138,9 @@ F_08082A04:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_7
@@ -149,7 +149,7 @@ F_08082A04:
     add	r0, r4, #0
     movs	r1, #1
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r2, r4, #0
     sub	r2, #8
     ldr	r0, [r2, #0]
@@ -176,9 +176,9 @@ F_08082A04:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     sub	r4, #8
     ldr	r0, [r4, #0]
     lsl	r2, r0, #12
@@ -243,9 +243,9 @@ F_08082A04:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     sub	r4, #8
     ldr	r0, [r4, #0]
     lsr	r0, r0, #12
@@ -317,9 +317,9 @@ F_08082A04:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     sub	r4, #8
     ldr	r3, [r4, #0]
     lsl	r2, r3, #12
@@ -382,9 +382,9 @@ F_08082A04:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r6, r5, #0
     add	r3, r6, #0
     ldr	r2, =REG_BG1VOFS
@@ -529,9 +529,9 @@ F_08082A04:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     movs	r0, #132
     lsl	r0, r0, #1
     movs	r1, #136
@@ -598,9 +598,9 @@ F_08082A04:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     movs	r0, #132
     lsl	r0, r0, #1
     movs	r1, #136
@@ -654,9 +654,9 @@ F_08082A04:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     movs	r0, #132
     lsl	r0, r0, #1
     ldr	r2, [r6, #0]

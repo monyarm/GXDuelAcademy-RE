@@ -76,7 +76,7 @@ F_080E88F8:
     movs	r2, #128
     lsl	r2, r2, #18
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -85,12 +85,12 @@ F_080E88F8:
     ldr	r1, =ui_title_backdrop_layout
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     lsl	r1, r5, #16
     lsr	r1, r1, #16
     add	r0, r4, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_4:
     movs	r0, #1
     ldrb	r1, [r4, #19]

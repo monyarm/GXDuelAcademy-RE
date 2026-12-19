@@ -41,7 +41,7 @@ F_0806AD8C:
     cmp	r3, #0
     beq	.L_skip_7
     ldr	r0, =table_17D621C + 0x190
-    bl	Adds4RegistersInStackAndReturns
+    bl	DebugPrintf
     bl	JustReturnsToo
     add	r0, r4, #0
     movs	r1, #0

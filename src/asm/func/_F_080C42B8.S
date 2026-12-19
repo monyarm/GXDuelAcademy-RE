@@ -70,11 +70,11 @@ F_080C42B8:
     ldr	r2, =0x00400003
     add	r0, r5, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     add	r0, r5, #0
     movs	r1, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     ldrh	r0, [r6, #0]
     add	r0, #1
     strh	r0, [r6, #0]

@@ -14,16 +14,16 @@ void F_080AA048(void) {
     if ((240 & p0[2]) == 112) {
         v0 = (struct Struct0 *)((u32)&ScreenWork + 24);
         v1 = 0;
-        F_080E46C0(v0, v1, 0);
+        ObjAnimeSetAnim(v0, v1, 0);
         return;
     } else {
         if ((65527 >> ((u32)(*(u16 *)&ScreenWork << 21) >> 28) & 1) != 0) {
             v0 = (struct Struct0 *)((u32)&ScreenWork + 24);
             v1 = 1;
-            F_080E46C0(v0, v1, 0);
+            ObjAnimeSetAnim(v0, v1, 0);
             return;
         } else {
-            F_080E46C0((u32)&ScreenWork + 24, 0, 0);
+            ObjAnimeSetAnim((u32)&ScreenWork + 24, 0, 0);
         }
     }
 }

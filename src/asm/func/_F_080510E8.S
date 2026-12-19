@@ -95,7 +95,7 @@ F_080510E8:
     bge	.L_loop
     mov	r0, ip
     add	r1, r7, #0
-    bl	Adds4RegistersInStackAndReturns
+    bl	DebugPrintf
     bl	JustReturnsToo
     ldr	r0, =upkeep_costs
     add	r0, r8

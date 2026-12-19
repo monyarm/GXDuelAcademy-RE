@@ -121,13 +121,13 @@ F_08082824:
     lsl	r2, r2, #14
     add	r0, r4, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     add	r4, #20
     ldr	r1, =fx_wipe_mask_layout
     ldr	r2, =0x00300001
     add	r0, r4, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r4, #0
     movs	r5, #0
 .L_loop_3:
@@ -140,7 +140,7 @@ F_08082824:
     lsl	r2, r4, #16
     lsr	r2, r2, #16
     movs	r1, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r5, #20
     add	r4, #1
     cmp	r4, #1

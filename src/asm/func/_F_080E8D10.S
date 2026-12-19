@@ -36,12 +36,12 @@ F_080E8D10:
     movs	r2, #128
     lsl	r2, r2, #18
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     lsl	r1, r5, #16
     lsr	r1, r1, #16
     add	r0, r4, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r0, #1
     ldrb	r3, [r4, #19]
     orr	r0, r3
@@ -67,7 +67,7 @@ F_080E8D10:
 .L_skip_3:
     add	r0, r7, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r2, r7, #0
     add	r2, #20
     ldrh	r4, [r4, #0]
@@ -79,7 +79,7 @@ F_080E8D10:
 .L_skip_4:
     add	r0, r2, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     b	.L_skip
     .ltorg
 .L_skip_2:
@@ -93,7 +93,7 @@ F_080E8D10:
 .L_skip_5:
     add	r0, r7, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip:
     movs	r0, #1
     pop	{r4, r5, r6, r7}

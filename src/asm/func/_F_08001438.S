@@ -47,7 +47,7 @@ F_08001438:
     add	r0, #56
     add	r1, r5, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -56,7 +56,7 @@ F_08001438:
     add	r0, #56
     movs	r1, #6
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_4:
     strh	r5, [r4, #14]
 .L_return:

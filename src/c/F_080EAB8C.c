@@ -3,8 +3,8 @@
 #include "structs/TimedDuelScreen.h"
 
 s32 CallFunctionBxR0(void *);
-void F_080E46C0(s32, s32, s32);
-void F_080E487C(s32, s32, s32, s32);
+void ObjAnimeSetAnim(s32, s32, s32);
+void ObjAnimeDraw(s32, s32, s32, s32);
 void FastClearMemory(void *, s32);
 
 extern u8 ScreenWork_[] asm("ScreenWork");
@@ -33,8 +33,8 @@ void F_080EAB8C(u32 arg0) {
     x = arg0 << 16;
     a = (x & 0x30000) >> 16;
     b = x >> 18;
-    F_080E46C0(((u32)&UnkRam_0202B038), 1, 0);
-    F_080E487C(((u32)&UnkRam_0202B038), ((a * 7 + 1) << 3) | ((b * 3 + 6) << 19), 0, 2);
+    ObjAnimeSetAnim(((u32)&UnkRam_0202B038), 1, 0);
+    ObjAnimeDraw(((u32)&UnkRam_0202B038), ((a * 7 + 1) << 3) | ((b * 3 + 6) << 19), 0, 2);
 }
 
 void F_080EAF8C(void);

@@ -262,7 +262,7 @@ F_0809AFB0:
     orr	r1, r2
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
 .L_skip_18:
     add	sp, #8
     pop	{r3, r4, r5}

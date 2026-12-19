@@ -24,7 +24,7 @@ F_08094ABC:
     ldr	r1, =0x00600078
     movs	r2, #0
     movs	r3, #3
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     ldrh	r2, [r6, #6]
     add	r2, #1
     strh	r2, [r6, #6]
@@ -90,7 +90,7 @@ F_08094ABC:
     add	r0, r5, #0
     movs	r2, #0
     movs	r3, #3
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     ldrh	r0, [r6, #6]
     add	r0, #1
     strh	r0, [r6, #6]
@@ -102,7 +102,7 @@ F_08094ABC:
     ldr	r1, =0x00600078
     movs	r2, #0
     movs	r3, #3
-    bl	F_080E487C
+    bl	ObjAnimeDraw
 .L_skip_9:
     bl	F_080945B8
     lsl	r0, r0, #16
@@ -131,7 +131,7 @@ F_08094ABC:
     ldr	r1, =0x00600078
     movs	r2, #0
     movs	r3, #3
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     ldrh	r2, [r6, #6]
     add	r2, #1
     strh	r2, [r6, #6]

@@ -71,7 +71,7 @@ F_080E8FD4:
 .L_skip_6:
     add	r0, r2, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     ldr	r2, =ScreenWork + 0x30
     add	r0, r2, #0
     sub	r0, #48
@@ -118,7 +118,7 @@ F_080E8FD4:
 .L_skip_11:
     add	r0, r2, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     ldr	r2, =ScreenWork + 0x30
     add	r0, r2, #0
     sub	r0, #48
@@ -147,7 +147,7 @@ F_080E8FD4:
 .L_skip_12:
     add	r0, r2, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r0, #0
     bl	PlaySfx
     b	.L_skip_3
@@ -197,7 +197,7 @@ F_080E8FD4:
 .L_skip_14:
     add	r0, r2, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     ldr	r2, =ScreenWork + 0x30
     add	r0, r2, #0
     sub	r0, #48
@@ -225,7 +225,7 @@ F_080E8FD4:
 .L_skip_16:
     add	r0, r2, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r0, #0
     bl	PlaySfx
 .L_skip_3:

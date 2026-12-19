@@ -199,7 +199,7 @@ F_080E527C:
     ldr	r1, =0x000002CE
     ldr	r2, =str_0
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_24:
     movs	r0, #128
     ldr	r1, [sp, #8]
@@ -533,7 +533,7 @@ F_080E527C:
     ldr	r1, =0x0000032A
     ldr	r2, =str_0
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_54:
     movs	r0, #1
     ldr	r2, [sp, #12]

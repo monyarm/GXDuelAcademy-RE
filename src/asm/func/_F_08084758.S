@@ -80,7 +80,7 @@ F_08084758:
     ldr	r1, =sprites_destiny_board_letters_layout
     movs	r2, #10
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r1, #1
     mov	r8, r1
     mov	r0, r8
@@ -90,7 +90,7 @@ F_08084758:
     lsr	r1, r6, #16
     add	r0, r4, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r0, #128
     lsl	r0, r0, #9
     add	r6, r6, r0
@@ -105,7 +105,7 @@ F_08084758:
     ldr	r2, =UnkRam_0200000A
     add	r0, r4, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     mov	r0, r8
     ldrb	r1, [r4, #19]
     orr	r0, r1
@@ -113,7 +113,7 @@ F_08084758:
     add	r0, r4, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     ldr	r1, =REG_BG0VOFS
     ldr	r2, =0x0000FFC0
     add	r0, r2, #0

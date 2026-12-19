@@ -1,8 +1,8 @@
 #ifndef SPRITE_OBJECT_H
 #define SPRITE_OBJECT_H
 
-/* A sprite object of the F_080E4618 family (F_080E4618 sets it up: +0 layout, +0xE, +0x10,
-   flags at +0x12/+0x13; F_080E46C0, F_080E4784 and F_080E487C run it), embedded in
+/* A sprite object of the ObjAnimeInit family (ObjAnimeInit sets it up: +0 layout, +0xE, +0x10,
+   flags at +0x12/+0x13; ObjAnimeSetAnim, ObjAnimeUpdate and ObjAnimeDraw run it), embedded in
    ScreenWork and TimedDuelScreen. Fields unk_<offset>[_<bit>] until named. */
 struct SpriteObject
 {

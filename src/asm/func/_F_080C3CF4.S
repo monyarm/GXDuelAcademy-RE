@@ -157,7 +157,7 @@ F_080C3CF4:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     movs	r6, #0
     sub	r1, r4, #4
     ldrb	r2, [r1, #0]
@@ -171,7 +171,7 @@ F_080C3CF4:
     add	r4, r1, #0
 .L_loop_3:
     add	r0, r5, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r6, #1
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #27

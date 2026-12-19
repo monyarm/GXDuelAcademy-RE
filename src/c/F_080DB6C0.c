@@ -10,7 +10,7 @@ s32 F_080DB6C0(void) {
     v0 = p0[3];
     switch (v0) {
         case 0:
-            F_080E4784((u32)&UnkRam_02019E60 + 88);
+            ObjAnimeUpdate((u32)&UnkRam_02019E60 + 88);
             if (p0[100] > 63) {
                 *(u16 *)67108944 = 255;
                 *(u16 *)67108948 = v0;
@@ -19,7 +19,7 @@ s32 F_080DB6C0(void) {
             }
             return 0;
         case 1:
-            F_080E4784((u32)&UnkRam_02019E60 + 88);
+            ObjAnimeUpdate((u32)&UnkRam_02019E60 + 88);
             v1 = p0[4];
             p0[4] = v1 + 1;
             F_080DB4B0((u32)(v1 + 1 << 24) >> 25);

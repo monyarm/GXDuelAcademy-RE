@@ -3,8 +3,8 @@
 #include "structs/TimedDuelScreen.h"
 
 s32 CallFunctionBxR0(void *);
-void F_080E46C0(s32, s32, s32);
-void F_080E487C(s32, s32, s32, s32);
+void ObjAnimeSetAnim(s32, s32, s32);
+void ObjAnimeDraw(s32, s32, s32, s32);
 void FastClearMemory(void *, s32);
 
 extern u8 ScreenWork_[] asm("ScreenWork");

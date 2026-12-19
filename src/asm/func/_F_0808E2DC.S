@@ -38,7 +38,7 @@ F_0808E2DC:
     ldr	r2, =UnkRam_0200000A
     add	r0, r4, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r0, #1
     ldrb	r1, [r4, #19]
     orr	r0, r1
@@ -51,7 +51,7 @@ F_0808E2DC:
     lsr	r1, r1, #16
     add	r0, r4, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     sub	r4, #76
     strh	r5, [r4, #10]
     ldr	r1, =REG_BLDCNT
@@ -86,9 +86,9 @@ F_0808E2DC:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_9

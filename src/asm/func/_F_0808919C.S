@@ -135,7 +135,7 @@ F_0808919C:
     lsl	r1, r1, #1
     ldr	r2, =str_item_15 - 0x4
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_3:
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
@@ -220,7 +220,7 @@ F_0808919C:
     lsl	r1, r1, #1
     ldr	r2, =str_item_15 - 0x4
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_14:
     cmp	r7, #0
     beq	.L_skip_15

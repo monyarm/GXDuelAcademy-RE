@@ -1,6 +1,6 @@
-.file "_F_080E46C0.S"
+.file "objAnimeSetAnim.S"
 .thumb
-F_080E46C0:
+ObjAnimeSetAnim:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
     mov	r6, r8
@@ -25,7 +25,7 @@ F_080E46C0:
     ldr	r2, =str_anmno_aob_anmsect_header_p_anmsect_anmnu
     movs	r1, #209
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip:
     lsl	r0, r6, #2
     add	r0, r0, r7
@@ -94,7 +94,7 @@ F_080E46C0:
     strb	r0, [r4, #18]
     ldrh	r1, [r5, #0]
     add	r0, r4, #0
-    bl	F_080E4684
+    bl	ObjAnimeGetPattern
     pop	{r3, r4}
     mov	r8, r3
     mov	r9, r4

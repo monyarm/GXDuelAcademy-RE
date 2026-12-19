@@ -127,7 +127,7 @@ F_08094708:
     add	r0, r4, #0
     mov	r2, sl
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r1, #1
     mov	r9, r1
     mov	r0, r9
@@ -141,7 +141,7 @@ F_08094708:
     add	r0, r4, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     mov	r0, r8
     cmp	r0, #0
     bne	.L_skip_6
@@ -151,7 +151,7 @@ F_08094708:
     add	r0, r4, #0
     mov	r2, sl
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     mov	r0, r9
     ldrb	r1, [r4, #19]
     orr	r0, r1
@@ -162,7 +162,7 @@ F_08094708:
     add	r0, r4, #0
     movs	r1, #3
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_6:
     ldr	r4, =PLTT + 0x140
     bl	Random

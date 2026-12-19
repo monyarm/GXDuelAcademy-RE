@@ -53,7 +53,7 @@ F_0807A0AC:
     bne	.L_skip_2
     ldrh	r1, [r5, #0]
     ldr	r0, =table_17D621C + 0x1CC
-    bl	Adds4RegistersInStackAndReturns
+    bl	DebugPrintf
     b	.L_skip_3
     .ltorg
 .L_skip_2:

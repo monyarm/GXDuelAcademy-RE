@@ -332,7 +332,7 @@ F_080910D8:
     bne	.L_skip_24
     ldr	r4, =DuelFieldState + 0x4C
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_21
@@ -340,13 +340,13 @@ F_080910D8:
     ldr	r1, =0x000C0004
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     b	.L_skip_21
     .ltorg
 .L_skip_24:
     ldr	r4, =DuelFieldState + 0x38
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_21
@@ -354,7 +354,7 @@ F_080910D8:
     ldr	r1, =0x000C007C
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
 .L_skip_21:
     add	r6, #4
     movs	r2, #4
@@ -422,13 +422,13 @@ F_080910D8:
     add	r1, r6, #0
     mov	r2, r8
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     add	r4, #56
     add	r0, r4, #0
     add	r1, r6, #0
     mov	r2, r8
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r0, #1
     ldrb	r1, [r5, #19]
     orr	r1, r0
@@ -455,11 +455,11 @@ F_080910D8:
     add	r0, r5, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r0, r4, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r5, #0
 .L_loop_4:
     lsl	r1, r5, #3
@@ -482,7 +482,7 @@ F_080910D8:
 .L_skip_28:
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     b	.L_skip_29
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -577,7 +577,7 @@ F_080910D8:
     bne	.L_skip_33
     add	r4, #76
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_32
@@ -585,14 +585,14 @@ F_080910D8:
     ldr	r1, =0x000A0004
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     b	.L_skip_32
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_33:
     add	r4, #56
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_32
@@ -600,7 +600,7 @@ F_080910D8:
     ldr	r1, =0x000A007C
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
 .L_skip_32:
     add	r6, #4
     add	r5, #1

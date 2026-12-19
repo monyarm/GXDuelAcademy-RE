@@ -29,21 +29,21 @@ F_080C6EF8:
     add	r0, #36
     movs	r1, #2
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     add	r0, r1, #0
     add	r0, #36
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
 .L_skip_4:
     ldr	r0, =UnkRam_02019D94
     movs	r1, #128
     lsl	r1, r1, #14
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
 .L_skip_2:
     ldr	r5, =UnkRam_02019D70
     ldrb	r0, [r5, #0]
@@ -66,7 +66,7 @@ F_080C6EF8:
     add	r0, r4, #0
     movs	r1, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r6, #1
     add	r0, r6, #0
     ldrb	r2, [r5, #8]
@@ -79,11 +79,11 @@ F_080C6EF8:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r4, #0
     movs	r1, #1
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     ldrb	r5, [r5, #8]
     lsl	r0, r5, #31
     lsr	r0, r0, #31
@@ -97,7 +97,7 @@ F_080C6EF8:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
 .L_skip_5:
     ldr	r1, =UnkRam_02019D70
     ldrb	r3, [r1, #0]

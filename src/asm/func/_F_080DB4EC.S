@@ -8,7 +8,7 @@ F_080DB4EC:
     add	r0, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     sub	r4, #88
     ldrb	r0, [r4, #3]
     add	r1, r0, #0

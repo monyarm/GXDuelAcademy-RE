@@ -53,7 +53,7 @@ F_080DB43C:
     add	r1, r3, #0
     movs	r2, #0
     movs	r3, #1
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     pop	{r4, r5}
     pop	{r0}
     bx	r0

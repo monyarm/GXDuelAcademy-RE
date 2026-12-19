@@ -1,6 +1,6 @@
-.file "_F_080E4784.S"
+.file "objAnimeUpdate.S"
 .thumb
-F_080E4784:
+ObjAnimeUpdate:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
@@ -25,7 +25,7 @@ F_080E4784:
     ldr	r2, =str_pwork_canmwait_0
     movs	r1, #243
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_2:
     ldrb	r0, [r4, #12]
     sub	r0, #1
@@ -41,7 +41,7 @@ F_080E4784:
     ldr	r2, =str_pwork_canmcrntfrm_frmnum
     movs	r1, #247
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip_4:
     ldrb	r1, [r4, #19]
     movs	r0, #8
@@ -119,7 +119,7 @@ F_080E4784:
 .L_skip_12:
     ldrh	r1, [r5, #0]
     add	r0, r4, #0
-    bl	F_080E4684
+    bl	ObjAnimeGetPattern
 .L_skip_3:
     movs	r0, #1
 .L_return:

@@ -125,7 +125,7 @@ F_080A9048:
     add	r0, #44
     movs	r1, #3
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     b	.L_skip_12
 .L_skip_9:
     lsl	r0, r2, #22
@@ -216,7 +216,7 @@ F_080A9048:
     add	r0, #44
     movs	r1, #3
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_15:
     movs	r0, #0
     bl	PlaySfx
@@ -259,7 +259,7 @@ F_080A9048:
     strb	r1, [r0, #19]
     movs	r1, #22
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     b	.L_skip_20
     .ltorg
 .L_skip_19:
@@ -329,7 +329,7 @@ F_080A9048:
     strb	r1, [r0, #19]
     movs	r1, #22
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_23:
     movs	r0, #0
     bl	PlaySfx
@@ -376,7 +376,7 @@ F_080A9048:
     add	r0, #44
     movs	r1, #3
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_24:
     movs	r0, #1
     bl	PlaySfx

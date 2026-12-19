@@ -198,7 +198,7 @@ F_080CAAF0:
     add	r0, #132
     movs	r1, #1
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r0, #3
     strb	r0, [r4, #1]
     movs	r0, #0
@@ -233,7 +233,7 @@ F_080CAAF0:
     add	r0, #132
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r0, #4
     strb	r0, [r4, #1]
     movs	r0, #0

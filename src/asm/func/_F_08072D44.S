@@ -18,7 +18,7 @@ F_08072D44:
     str	r2, [sp, #0]
 .L_skip:
     ldr	r0, =table_17D621C + 0x1B0
-    bl	Adds4RegistersInStackAndReturns
+    bl	DebugPrintf
     movs	r4, #255
     mov	sl, r4
     movs	r3, #1

@@ -116,14 +116,14 @@ F_08090EC4:
     add	r1, r6, #0
     mov	r2, r8
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     add	r5, r4, #0
     sub	r5, #20
     add	r0, r5, #0
     add	r1, r6, #0
     mov	r2, r8
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r0, #1
     ldrb	r1, [r4, #19]
     orr	r1, r0
@@ -143,11 +143,11 @@ F_08090EC4:
     add	r0, r4, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r0, r5, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_loop:
     ldr	r1, =REG_BG0VOFS
     ldr	r2, =0x0000FF40

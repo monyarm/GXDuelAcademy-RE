@@ -163,7 +163,7 @@ F_0808B7DC:
     ldr	r2, =0x00020001
     add	r0, r4, #0
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r0, #1
     ldrb	r3, [r4, #19]
     orr	r0, r3

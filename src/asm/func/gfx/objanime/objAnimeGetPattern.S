@@ -1,6 +1,6 @@
-.file "_F_080E4684.S"
+.file "objAnimeGetPattern.S"
 .thumb
-F_080E4684:
+ObjAnimeGetPattern:
     push	{r4, r5, r6, r7, lr}
     add	r7, r0, #0
     lsl	r1, r1, #16
@@ -17,7 +17,7 @@ F_080E4684:
     ldr	r2, =str_ptnno_aob_ptnsect_header_p_ptnsect_ptnnu
     movs	r1, #189
     movs	r3, #1
-    bl	DebugPrint
+    bl	AgbAssert
 .L_skip:
     lsl	r0, r5, #2
     add	r0, r0, r6

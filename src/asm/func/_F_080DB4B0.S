@@ -22,7 +22,7 @@ F_080DB4B0:
     cmp	r4, #7
     ble	.L_loop
     ldr	r0, =UnkRam_02019ECC
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

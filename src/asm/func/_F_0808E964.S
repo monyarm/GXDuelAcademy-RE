@@ -68,14 +68,14 @@ F_0808E964:
     add	r1, r6, #0
     mov	r2, r8
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     add	r4, r7, #0
     add	r4, #56
     add	r0, r4, #0
     add	r1, r6, #0
     mov	r2, r8
     movs	r3, #1
-    bl	F_080E4618
+    bl	ObjAnimeInit
     movs	r6, #1
     ldrb	r0, [r5, #19]
     orr	r0, r6
@@ -86,11 +86,11 @@ F_0808E964:
     add	r0, r5, #0
     movs	r1, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r0, r4, #0
     movs	r1, #0
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     movs	r0, #8
     movs	r1, #4
     bl	F_080DEE70
@@ -221,10 +221,10 @@ F_0808E964:
     lsr	r5, r0, #16
     add	r0, r4, #0
     add	r0, #76
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r0, r4, #0
     add	r0, #56
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     movs	r7, #0
     cmp	r7, r8
     bge	.L_skip_8
@@ -252,7 +252,7 @@ F_0808E964:
     ldr	r0, =DuelFieldState + 0x4C
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     b	.L_skip_10
     .ltorg
 .L_skip_9:
@@ -267,7 +267,7 @@ F_0808E964:
     ldr	r0, =DuelFieldState + 0x38
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
 .L_skip_10:
     add	r7, r4, #0
     cmp	r7, r8
@@ -299,12 +299,12 @@ F_0808E964:
     add	r0, #76
     movs	r1, #1
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r0, r4, #0
     add	r0, #56
     movs	r1, #2
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     ldrb	r0, [r5, #14]
     add	r0, #1
     strb	r0, [r5, #14]
@@ -337,7 +337,7 @@ F_0808E964:
     ldr	r0, =DuelFieldState + 0x4C
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     b	.L_skip_15
     .ltorg
 .L_skip_14:
@@ -352,7 +352,7 @@ F_0808E964:
     ldr	r0, =DuelFieldState + 0x38
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
 .L_skip_15:
     add	r7, r4, #0
     cmp	r7, r8
@@ -360,7 +360,7 @@ F_0808E964:
 .L_skip_13:
     ldr	r4, =DuelFieldState + 0x4C
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     str	r0, [sp, #4]
@@ -374,7 +374,7 @@ F_0808E964:
     bcs	.L_skip_16
     add	r0, r4, #0
     sub	r0, #20
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
 .L_skip_16:
     ldrb	r4, [r4, #13]
     ldrb	r5, [r5, #12]
@@ -500,7 +500,7 @@ F_0808E964:
     ldr	r0, =DuelFieldState + 0x4C
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     b	.L_skip_22
     .ltorg
 .L_skip_21:
@@ -512,7 +512,7 @@ F_0808E964:
     ldr	r0, =DuelFieldState + 0x38
     movs	r2, #0
     movs	r3, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
 .L_skip_22:
     add	r7, r4, #0
     cmp	r7, r8

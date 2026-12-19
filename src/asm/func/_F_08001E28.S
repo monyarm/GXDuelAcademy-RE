@@ -68,7 +68,7 @@ F_08001E28:
     add	r0, #36
     movs	r1, #1
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     bl	F_08001D7C
     strh	r0, [r5, #10]
     b	.L_skip_4
@@ -85,7 +85,7 @@ F_08001E28:
     add	r0, #36
     movs	r1, #2
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_4:
     movs	r4, #0
     movs	r2, #172
@@ -98,10 +98,10 @@ F_08001E28:
 .L_loop:
     add	r0, r5, #0
     add	r0, #36
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r0, r5, #0
     add	r0, #56
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     add	r4, #1
     cmp	r4, sl
     bcc	.L_loop
@@ -121,7 +121,7 @@ F_08001E28:
     add	r4, #168
     ldrb	r3, [r4, #0]
     movs	r2, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r5, #0
     add	r0, #36
     ldrh	r2, [r5, #8]
@@ -130,7 +130,7 @@ F_08001E28:
     orr	r1, r2
     ldrb	r3, [r4, #0]
     movs	r2, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     add	r0, r5, #0
     add	r0, #16
     ldrh	r2, [r5, #8]
@@ -139,7 +139,7 @@ F_08001E28:
     orr	r1, r5
     ldrb	r3, [r4, #0]
     movs	r2, #0
-    bl	F_080E487C
+    bl	ObjAnimeDraw
 .L_skip_3:
     mov	r5, r9
     mov	r6, r8

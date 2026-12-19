@@ -10,7 +10,7 @@ F_0809AB18:
     add	r0, r6, #0
     movs	r1, #4
     movs	r2, #1
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r1, r7, #0
     add	r1, #48
     lsl	r0, r4, #16
@@ -18,7 +18,7 @@ F_0809AB18:
     add	r0, r6, #0
     movs	r2, #0
     movs	r3, #2
-    bl	F_080E487C
+    bl	ObjAnimeDraw
     movs	r6, #0
     add	r4, #8
     lsl	r4, r4, #16

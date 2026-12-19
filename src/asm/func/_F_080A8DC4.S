@@ -36,7 +36,7 @@ F_080A8DC4:
     add	r5, r4, #0
     add	r5, #44
     add	r0, r5, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3
@@ -57,7 +57,7 @@ F_080A8DC4:
     add	r0, r5, #0
     movs	r1, #22
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_2:
     ldr	r1, =SysState
     movs	r0, #164
@@ -92,7 +92,7 @@ F_080A8DC4:
     add	r0, #44
     movs	r1, #4
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_6:
     movs	r6, #1
 .L_skip_5:
@@ -130,9 +130,9 @@ F_080A8DC4:
     add	r0, r4, #0
     movs	r1, #5
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     add	r0, r4, #0
-    bl	F_080E4784
+    bl	ObjAnimeUpdate
 .L_skip_8:
     movs	r6, #1
 .L_skip_7:
@@ -287,7 +287,7 @@ F_080A8DC4:
     movs	r1, #1
 .L_skip_18:
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
     b	.L_skip_20
 .L_skip_19:
     movs	r0, #16
@@ -299,7 +299,7 @@ F_080A8DC4:
     add	r0, #44
     movs	r1, #0
     movs	r2, #0
-    bl	F_080E46C0
+    bl	ObjAnimeSetAnim
 .L_skip_20:
     ldr	r0, =ScreenWork + 0x2C
     movs	r1, #7
