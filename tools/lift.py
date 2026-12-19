@@ -541,25 +541,41 @@ def sweep(stem: str, src: str) -> tuple:
     return best
 
 
-def levers(stem: str, src: str, cc: str, opt: list, rounds: int = 20, jobs: int = 4) -> tuple:
-    """Hill-climb gxda.levers rewrites of SRC (outmatch's climb): keep the best variant of each
-    round until a match or no gain.  Returns (score, source)."""
+def levers(stem: str, src: str, cc: str, opt: list, rounds: int = 20, jobs: int = 4,
+           beam: int = 3, patience: int = 2) -> tuple:
+    """Beam search over gxda.levers rewrites of SRC (outmatch's climb, widened): each round
+    expands the BEAM best sources found so far that were not expanded yet and keeps going
+    while the best score improves, or for PATIENCE rounds of ties (most levers leave the
+    score alone, and a tie can be one step from a better variant; the score cache makes
+    revisits free).  Returns (score, source)."""
     from gxda import levers as lv
     body = strip_marks(src)
     best = score(stem, body, cc, opt)
     if best is None:
         return None, src
+    seen = {body: best}
+    frontier, best_body, stale = [body], body, 0
     for _ in range(rounds):
-        if best == 0:
+        if best == 0 or not frontier:
             break
-        vs = lv.variants(body)
+        vs = [v for b in frontier for v in lv.variants(b) if v not in seen]
+        vs = list(dict.fromkeys(vs))
         with cf.ThreadPoolExecutor(jobs) as ex:
-            scored = list(zip(ex.map(lambda v: score(stem, v, cc, opt), vs), vs))
-        scored = [x for x in scored if x[0] is not None]
-        if not scored or min(scored)[0] >= best:
+            for v, sc in zip(vs, ex.map(lambda v: score(stem, v, cc, opt), vs)):
+                seen[v] = sc
+        ranked = sorted((sc, v) for v, sc in seen.items() if sc is not None and v in vs)
+        if not ranked:
             break
-        best, body = min(scored, key=lambda x: x[0])
-    return best, with_marks(body, cc, opt)
+        if ranked[0][0] < best:
+            best, best_body, stale = ranked[0][0], ranked[0][1], 0
+        elif ranked[0][0] == best:
+            stale += 1
+        else:
+            stale = patience + 1
+        if stale > patience:
+            break
+        frontier = [v for sc, v in ranked[:beam] if sc <= best]
+    return best, with_marks(best_body, cc, opt)
 
 
 def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
