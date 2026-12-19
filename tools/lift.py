@@ -320,21 +320,64 @@ def with_marks(src: str, cc: str, opt: list) -> str:
 # plus gba-matching-decomp's flavours (flavour_sweep.py): -fprologue-bugfix (agbcc only; old_agbcc
 # fails to compile and the set is skipped) and -mno-thumb-interwork.  -fhex-asm and -ffix-debug-line
 # only change the assembly text / debug info, not the code.
-SWEEP_FLAGS = [['-O2'], ['-O1'], ['-O0'], ['-O3'], ['-O2', '-fno-common'], ['-O1', '-fno-common'],
-               ['-O2', '-fprologue-bugfix'], ['-O1', '-fprologue-bugfix'],
-               ['-O2', '-mno-thumb-interwork'], ['-O1', '-mno-thumb-interwork']]
+# the flags sweep() combines: one choice per group (the first group must be set, the others
+# may be left out).  Besides the optimisation level, each changes old_agbcc's or agbcc's
+# instructions for some functions (checked on src/c's larger ones); a compiler that rejects
+# a flag just scores None for that set.
+FLAG_GROUPS = [('-O2', '-O1', '-O0', '-O3'),
+               ('-fno-common',), ('-fprologue-bugfix',), ('-mno-thumb-interwork',),
+               ('-fno-expensive-optimizations',), ('-g',), ('-fforce-addr',),
+               ('-fno-cse-follow-jumps',), ('-fno-gcse',), ('-fno-inline',)]
+
+
+def flag_climb(evaluate, groups: list = FLAG_GROUPS) -> tuple:
+    """Hill-climb over flag sets: from the first option of each required group (the first
+    group) and nothing else, move to the best set that differs in one group's choice while
+    that lowers EVALUATE(flags) (None = does not compile).  (score, flags) of the best set."""
+    def flags(choice):
+        return [c for c in choice if c]
+    import itertools
+    choice = tuple(g[0] if i == 0 else None for i, g in enumerate(groups))
+    seen = {choice: evaluate(flags(choice))}
+
+    def moves(cur, depth):
+        for idx in itertools.combinations(range(len(groups)), depth):
+            for opts in itertools.product(*(groups[i] + ((None,) if i else ()) for i in idx)):
+                if all(o != cur[i] for i, o in zip(idx, opts)):
+                    nxt = list(cur)
+                    for i, o in zip(idx, opts):
+                        nxt[i] = o
+                    yield tuple(nxt)
+
+    cur = choice
+    while seen[cur] != 0:
+        best = None
+        for depth in (1, 2):    # pairs only when no single change helps (flags often tie)
+            for nxt in moves(cur, depth):
+                if nxt not in seen:
+                    seen[nxt] = evaluate(flags(nxt))
+                sc = seen[nxt]
+                if sc == 0:
+                    return 0, flags(nxt)
+                if sc is not None and (best is None or sc < seen[best]):
+                    best = nxt
+            if best is not None and (seen[cur] is None or seen[best] < seen[cur]):
+                break
+        if best is None or seen[cur] is not None and seen[best] >= seen[cur]:
+            break
+        cur = best
+    return seen[cur], flags(cur)
 
 
 def sweep(stem: str, src: str) -> tuple:
-    """Best (score, compiler, flags) of SRC over both compilers and SWEEP_FLAGS."""
+    """Best (score, compiler, flags) of SRC over both compilers, climbing FLAG_GROUPS."""
     best = (None, None, None)
     for cc in ('old_agbcc', 'agbcc'):
-        for opt in SWEEP_FLAGS:
-            sc = score(stem, strip_marks(src), cc, opt)
-            if sc is not None and (best[0] is None or sc < best[0]):
-                best = (sc, cc, opt)
-            if sc == 0:
-                return best
+        sc, opt = flag_climb(lambda f: score(stem, strip_marks(src), cc, f))
+        if sc is not None and (best[0] is None or sc < best[0]):
+            best = (sc, cc, opt)
+        if sc == 0:
+            break
     return best
 
 

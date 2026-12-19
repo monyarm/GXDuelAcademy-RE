@@ -373,5 +373,18 @@ class TestPermutedSource(unittest.TestCase):
         self.assertEqual(len(items), 4)
         self.assertEqual([lift.item_name(x) for x in items], ['u8', 'struct A', 'B', 'F'])
 
+
+class TestFlagClimb(unittest.TestCase):
+    def test_combines_groups(self):
+        import lift
+        want = {'-O1', '-g', '-fno-gcse'}
+        self.assertEqual(lift.flag_climb(lambda f: len(want ^ set(f))), (0, ['-O1', '-g', '-fno-gcse']))
+
+    def test_pair_across_a_plateau(self):
+        import lift
+        # neither flag alone changes anything; together they match
+        ev = lambda f: 0 if {'-g', '-fforce-addr'} <= set(f) and '-O2' in f else 5
+        self.assertEqual(lift.flag_climb(ev), (0, ['-O2', '-g', '-fforce-addr']))
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
