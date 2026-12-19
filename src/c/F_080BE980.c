@@ -6,7 +6,7 @@ void F_080BE980(void) {
     s32 j;
     s16 *p;
     s16 v;
-    p = (s16 *)0x06001800;
+    p = (s16 *)&VRAM[0x1800];
     v = 0;
     for (i = 0x13; i >= 0; i--) {
         j = 0xE;
@@ -17,7 +17,7 @@ void F_080BE980(void) {
         } while (j >= 0);
         p += 0x11;
     }
-    p = (s16 *)0x0600181E;
+    p = (s16 *)&VRAM[0x181E];
     i = 0;
     v = 2;
 outer2:

@@ -18,7 +18,7 @@ void F_080B8548(void);
 u16 F_080B7B84(void);
 
 void F_080B8B14(void) {
-    u16 *pal = (u16 *)0x05000000;
+    u16 *pal = (u16 *)&PLTT;
 
     LoadDataInWordChuncks(pal, ui_system_debug_font_pal, 0x20);
     pal[10] = 0x7FFF;

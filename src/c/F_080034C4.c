@@ -19,6 +19,6 @@ void F_080034C4(void) {
         }
         temp_r0 = temp_r1 - ((var_r0 >> 9) << 9);
         *((s32 *)(((s8 *)((void *)((u32)new_var))) + 0x18)) = temp_r0;
-        *((s16 *)0x04000014) = (s16)temp_r0;
+        *((s16 *)&REG_BG1HOFS) = (s16)temp_r0;
     }
 }

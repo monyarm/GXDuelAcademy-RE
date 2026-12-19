@@ -13,6 +13,6 @@ void ClearScreenFade(void) {
     do {
         SysState_[0x1F0] = v;
     } while (0);
-    *((vu16 *)0x04000050) = 0;
-    *((vu16 *)0x04000054) = 0;
+    *((vu16 *)&REG_BLDCNT) = 0;
+    *((vu16 *)&REG_BLDY) = 0;
 }

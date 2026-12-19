@@ -7,6 +7,7 @@
 .equ VRAM,          0x06000000
 .equ OBJ_VRAM,      0x06010000   @ OBJ tiles (BG modes 0-2)
 .equ OAM,           0x07000000
+.equ SRAM,          0x0E000000   @ cartridge SRAM (the save)
 
 @ BIOS / startup (IWRAM)
 .equ INTR_VECTOR,   0x03007FFC   @ the BIOS jumps through this word on interrupts

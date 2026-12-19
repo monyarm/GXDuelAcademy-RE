@@ -7,7 +7,7 @@ AskCardPositionDialogue:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     bl	CreateCardPositionDialogue
-    bl	F_08095080
+    bl	DrawQuestion
     pop	{r0}
     bx	r0
     .hword 0x0000

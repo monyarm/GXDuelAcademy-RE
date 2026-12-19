@@ -221,6 +221,8 @@ class TestCoverage(unittest.TestCase):
                'static void H(void (*cb)(int), s16 param_2) {\n}\nextern int D(int z);\n')
         self.assertEqual(cov.c_params(src), ['a0', 'card', 'arg1', 'cb', 'param_2'])
         self.assertTrue(cov.PLACEHOLDER_ARG.match('a3') and not cov.PLACEHOLDER_ARG.match('card'))
+        hits = [m[0] for m in cov.C_ADDRESS.finditer('f((void *)0x06000140, 224 << 20, 0x800, x1 << 3)')]
+        self.assertEqual(hits, ['0x06000140', '224 << 20'])
 
     def test_eval_expr(self):
         cov = self._load()

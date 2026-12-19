@@ -12,8 +12,8 @@ s32 F_080DB6C0(void) {
         case 0:
             ObjAnimeUpdate((u32)&UnkRam_02019E60 + 88);
             if (p0[100] > 63) {
-                *(u16 *)67108944 = 255;
-                *(u16 *)67108948 = v0;
+                REG_BLDCNT = 255;
+                REG_BLDY = v0;
                 p0[3] = p0[3] + 1;
                 PlaySfx(26);
             }
@@ -23,7 +23,7 @@ s32 F_080DB6C0(void) {
             v1 = p0[4];
             p0[4] = v1 + 1;
             F_080DB4B0((u32)(v1 + 1 << 24) >> 25);
-            if (p0[4] > 47) *(u16 *)67108948 = p0[4] - 48;
+            if (p0[4] > 47) REG_BLDY = p0[4] - 48;
             if (p0[4] > 63) p0[3] = p0[3] + 1;
             return 0;
         default:

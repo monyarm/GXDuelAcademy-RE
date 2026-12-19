@@ -19,8 +19,8 @@ void F_080C89AC(u16 arg0);
 void F_080C8A08(s32 arg0) {
     s32 dst;
 
-    dst = ((u32)(arg0 << 0x10) >> 5) + 0x06004B40;
-    LoadDataInWordChuncks(0x06012000, dst, 0x800);
+    dst = ((u32)(arg0 << 0x10) >> 5) + (u32)&VRAM[0x4B40];
+    LoadDataInWordChuncks((u32)&OBJ_VRAM[0x2000], dst, 0x800);
 }
 
 s32 F_080C86E0(void);

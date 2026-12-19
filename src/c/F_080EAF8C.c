@@ -12,7 +12,7 @@ void F_080EA6E4(u16 arg0);
 void F_080EAF8C(void) {
     void *dst;
 
-    dst = (void *)0x06000C00;
+    dst = (void *)&VRAM[0xC00];
     REG_DISPCNT &= 0xF7FF;
     FastClearMemory(dst, 0x80);
 }

@@ -21,6 +21,7 @@ typedef volatile unsigned int vu32;
 #define VRAM            (*(u8(*)[])0x06000000)
 #define OBJ_VRAM        (*(u8(*)[])0x06010000)
 #define OAM             (*(u8(*)[])0x07000000)
+#define SRAM            (*(u8(*)[])0x0E000000)
 #define INTR_VECTOR     (*(vu32 *)0x03007FFC)
 #define REG_DISPCNT     (*(vu16 *)0x04000000)
 #define REG_DISPSTAT    (*(vu16 *)0x04000004)

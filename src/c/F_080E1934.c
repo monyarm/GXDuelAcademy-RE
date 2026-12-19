@@ -22,7 +22,7 @@ void FastClearMemory(u16 *dst, s32 len);
 
 void F_080E1934(void) {
     if (SysState_.f174 & 1) {
-        F_080E1D84(0x07000000, SysState_.f1BC, 0x400);
+        F_080E1D84((u32)&OAM, SysState_.f1BC, 0x400);
         F_080E2B98(0, 0x80);
         SysState_.f1BC[0x401] = 0;
         SysState_.f1BC[0x400] = 0;

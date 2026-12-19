@@ -8,7 +8,7 @@ s32 F_0808BB60(void) {
         v0 = 0;
     } else {
         BgResetOffsets();
-        *(u16 *)(128 << 19) = 0;
+        REG_DISPCNT = 0;
         v0 = 1;
     }
     return v0;

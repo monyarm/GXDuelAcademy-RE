@@ -27,7 +27,7 @@ void F_080BE9C0(void) {
     s32 *new_var;
     goto dummy_label_227653;
 dummy_label_227653:;
-    p = (s16 *)0x0600181E;
+    p = (s16 *)&VRAM[0x181E];
     v = 0;
     for (i = 0x13; i >= 0; i--) {
         j = 0xE;
@@ -39,7 +39,7 @@ dummy_label_227653:;
         p += 0x11;
     }
 
-    p = (s16 *)0x06001800;
+    p = (s16 *)&VRAM[0x1800];
     i = 0;
     v = 2 ^ 0;
 outer2:

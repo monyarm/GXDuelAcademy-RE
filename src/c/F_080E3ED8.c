@@ -3,25 +3,25 @@
 
 void F_080E3ED8(u32 a0) {
     s32 v0;
-    v0 = *((u16 *)(128 << 19));
-    CallsFastClearMemory(&(*((u8(*)[])0x05000200)), 128 << 2);
+    v0 = *((u16 *)&REG_DISPCNT);
+    CallsFastClearMemory(&(*((u8(*)[])(u32)&OBJ_PLTT)), 128 << 2);
     switch (FIELD(v0, 0, 3)) {
         case 0:
 
         case 1:
 
         case 2:
-            CallsFastClearMemory(&(*((u8(*)[])0x06010000)), 128 << 8);
+            CallsFastClearMemory(&(*((u8(*)[])(u32)&OBJ_VRAM)), 128 << 8);
             break;
 
         case 3:
 
         case 4:
-            CallsFastClearMemory(((u32)(&(*((u8(*)[])0x06010000)))) + 16384, 128 << 7);
+            CallsFastClearMemory(((u32)(&(*((u8(*)[])(u32)&OBJ_VRAM)))) + 16384, 128 << 7);
             break;
 
         case 5:
-            CallsFastClearMemory(((u32)(&(*((u8(*)[])0x06010000)))) + 16384, 128 << 7);
+            CallsFastClearMemory(((u32)(&(*((u8(*)[])(u32)&OBJ_VRAM)))) + 16384, 128 << 7);
             break;
     }
 

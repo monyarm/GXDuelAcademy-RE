@@ -4,5 +4,5 @@
 void WriteSaveData(void) {
     IsHeadChecksumValid();
     UpdateSaveChecksum();
-    WriteSramEx(&SaveData, 224 << 20, sizeof(SaveData));
+    WriteSramEx(&SaveData, (u32)&SRAM, sizeof(SaveData));
 }

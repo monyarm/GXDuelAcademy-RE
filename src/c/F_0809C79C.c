@@ -43,7 +43,7 @@ void F_0809C79C(u32 a0, u32 a1) {
     TextState.unk_4 = font_desc_glyphs[((u32)(v0 << 31)) >> 31][((u32)(v0 << 30)) >> 31];
     F_080E03B8(1, 2, 8449, &text_60);
     F_080E03B8(1, 2, 263, &text_60);
-    F_080E0EA4((a0 << 5) + ((u32)(&(*((u8(*)[])0x06010000)))), 0);
-    F_080E1CBC((a1 << 5) + ((u32)(&(*((u8(*)[])0x05000200)))), &ui_system_debug_font_pal, 32);
+    F_080E0EA4((a0 << 5) + ((u32)(&(*((u8(*)[])(u32)&OBJ_VRAM)))), 0);
+    F_080E1CBC((a1 << 5) + ((u32)(&(*((u8(*)[])(u32)&OBJ_PLTT)))), &ui_system_debug_font_pal, 32);
     return;
 }

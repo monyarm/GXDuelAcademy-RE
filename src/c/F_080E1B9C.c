@@ -16,7 +16,7 @@ void F_080E1B9C(void) {
     }
     F_080E1A24();
     UnkRam_0200A1C0 = 65535;
-    ReadSram(224 << 20, &SaveData, sizeof(SaveData));
+    ReadSram((u32)&SRAM, &SaveData, sizeof(SaveData));
     if (IsSaveChecksumValid() == 0) {
         v0 = SaveData.signature;
         new_var = 0;

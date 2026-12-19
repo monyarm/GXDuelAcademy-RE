@@ -287,6 +287,31 @@ def c_params(text: str) -> list:
     return out
 
 
+# an address-valued integer constant in C: hex, or a shift (`224 << 20`) of one
+C_ADDRESS = re.compile(r'(?<![\w.])(?:0x0?([2-9A-Ea-e][0-9A-Fa-f]{6})|(\d+) << (\d+)|(\d{8,9}))(?![\w.])')
+
+
+# EWRAM, IWRAM, I/O, palette, VRAM, OAM, ROM, SRAM
+MEMORY_RANGES = [(0x02000000, 0x02040000), (0x03000000, 0x03008000), (0x04000000, 0x04000400),
+                 (0x05000000, 0x05000400), (0x06000000, 0x06018000), (0x07000000, 0x07000400),
+                 (0x08000000, 0x0A000000), (0x0E000000, 0x0E010000)]
+
+
+def c_address_literals() -> tuple:
+    """(raw address constants in src/c, files with any): numbers that should be a gba.h
+    hardware name or a RAM/ROM symbol."""
+    n = files = 0
+    for c in glob.glob(os.path.join(paths.SRC_DIR, 'c', '**', '*.c'), recursive=True):
+        k = 0
+        for m in C_ADDRESS.finditer(open(c).read()):
+            v = int(m[1], 16) if m[1] else int(m[4]) if m[4] else int(m[2]) << int(m[3])
+            if any(lo <= v < hi for lo, hi in MEMORY_RANGES):
+                k += 1
+        n += k
+        files += bool(k)
+    return n, files
+
+
 def name_stats() -> dict:
     """Named vs placeholder: RAM addresses in const.inc (UnkRam_<ADDR> vs a real name), the
     fields of the src/include/structs headers (unk_<off> vs a real name) and the parameters of
@@ -328,6 +353,9 @@ def report(rep: dict, lit: dict, limit: int) -> str:
         if code.get('missing'):
             out.append(f'  WARNING: {len(code["missing"])} functions are not in tmp/rebuilt.elf (renamed or new '
                        f'since the last build; run make): ' + ', '.join(code['missing'][:8]))
+    if 'c_addresses' in rep:
+        n, files = rep['c_addresses']
+        out.append(f'C literals: {n} raw address constants in {files} src/c files (want a gba.h name or a symbol)')
     names = rep.get('names')
     if names:
         def share(k):
@@ -376,6 +404,7 @@ def main(argv=None):
     rep['literal_stats'] = lit
     rep['code'] = code_stats(objects)
     rep['names'] = name_stats()
+    rep['c_addresses'] = c_address_literals()
     if rep['code']:
         rep['names']['functions'] = rep['code']['names']
     limit = len(rep['regions']) if args.all else min(args.top, len(rep['regions']))

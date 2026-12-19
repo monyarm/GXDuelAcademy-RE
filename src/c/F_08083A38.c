@@ -5,8 +5,8 @@ s32 F_08083A38(void) {
     if (F_080E26A4(1) == 0) {
         v0 = 0;
     } else {
-        *(u16 *)(128 << 19) = 132 << 6;
-        PlayMusic(15, 128 << 19, 132 << 6);
+        REG_DISPCNT = 132 << 6;
+        PlayMusic(15, (u32)&REG_DISPCNT, 132 << 6);
         v0 = 1;
     }
     return v0;

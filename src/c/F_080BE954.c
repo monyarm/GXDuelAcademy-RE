@@ -17,8 +17,8 @@ void F_080BE954(void) {
     s32 i;
     vu16 *p;
     int new_var;
-    *((vu16 *)0x0500000C) = 0x294A;
-    p = (vu16 *)0x06008040;
+    *((vu16 *)&PLTT[0xC]) = 0x294A;
+    p = (vu16 *)&VRAM[0x8040];
     i = 0xF;
     new_var = 1;
     do {
