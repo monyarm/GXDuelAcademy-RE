@@ -515,7 +515,7 @@ def _macro_names() -> frozenset:
     from gxda import paths
     import os
     try:
-        with open(os.path.join(paths.INCLUDE_DIR, "gba.h")) as f:
+        with open(os.path.join(paths.INCLUDE_DIR, "gba", "gba.h")) as f:
             return frozenset(re.findall(r"^#define\s+(\w+)", f.read(), re.M))
     except OSError:
         return frozenset()

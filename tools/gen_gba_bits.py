@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Regenerate src/include/gba_bits.h from libtonc's include/tonc_memdef.h
+"""Regenerate src/include/gba/gba_bits.h from libtonc's include/tonc_memdef.h
 (MIT, gbadev-org/libtonc): the same macros renamed from tonc's prefixes to the GBATEK
 register names, values and comments unchanged.
 
-  python3 tools/gen_gba_bits.py path/to/tonc_memdef.h > src/include/gba_bits.h
+  python3 tools/gen_gba_bits.py path/to/tonc_memdef.h > src/include/gba/gba_bits.h
 """
 
 import re

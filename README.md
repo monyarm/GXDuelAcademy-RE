@@ -79,7 +79,7 @@ graphics review gallery for still-raw data in `tmp/review/index.html`.
 - [ryosbsk/yugioh-card-search](https://github.com/ryosbsk/yugioh-card-search), pinned commit `b123ab42def46b723052966ea5d3dfaa53e16e29`.
 - A [decompdecomp](https://github.com/n-delic/decompdecomp) project of this ROM (the maintainer's own earlier attempt, not published): 168 of its byte-matched C functions were imported into `src/c` with their names mapped to ours.
 - [CosmicScribe64/eds-decomp](https://github.com/CosmicScribe64/eds-decomp) (MIT), pinned commit `857002acd7a2e3ce98afb2992fe9761144308c9a`: names of functions whose code nearly matches ours (masked comparison), converted to our naming style.
-- [gbadev-org/libtonc](https://github.com/gbadev-org/libtonc) (MIT), pinned commit `a1db8cc580c7cab15b5b264c0ac67f733cc5edd7`: `src/include/gba_bits.h` is its `tonc_memdef.h` with the macros renamed to GBATEK register names (`tools/gen_gba_bits.py`). Its license is in `COPYING/libtonc.txt`; files taken from other projects keep their own license.
+- [gbadev-org/libtonc](https://github.com/gbadev-org/libtonc) (MIT), pinned commit `a1db8cc580c7cab15b5b264c0ac67f733cc5edd7`: `src/include/gba/gba_bits.h` is its `tonc_memdef.h` with the macros renamed to GBATEK register names (`tools/gen_gba_bits.py`). Its license is in `COPYING/libtonc.txt`; files taken from other projects keep their own license.
 - [GBATEK](https://problemkaputt.de/gbatek.htm): hardware register names, BIOS function names and their behaviour (facts only, no text copied).
 - [YGOPRODeck card database API](https://db.ygoprodeck.com/api-guide/), downloaded card statistics keyed by official passcode; GX `src/data/card.json` remains authoritative for order.
 

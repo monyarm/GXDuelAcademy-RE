@@ -153,7 +153,7 @@ def write_consts() -> None:
     subprocess.run(AS + ['-o', obj, '-'], input='.include "const.inc"\n.include "struct_offsets.inc"\n',
                    text=True, check=True)
     lines, every = [], []
-    # hardware names are plain numbers too: src/include/gba.h spells them as constant addresses
+    # hardware names are plain numbers too: src/include/gba/gba.h spells them as constant addresses
     hw = set(re.findall(r'^\.equ (\w+),', open(os.path.join(paths.ASM_DIR, 'gba.inc')).read(), re.M))
     for l in subprocess.run(['arm-none-eabi-nm', obj], capture_output=True, text=True).stdout.splitlines():
         v, t, name = l.split()
@@ -347,7 +347,7 @@ def m2c_draft(stem: str):
 @functools.lru_cache(maxsize=None)
 def gba_macros() -> frozenset:
     """The names gba.h #defines (an `extern u8 VRAM[];` would clash with its macro)."""
-    return frozenset(re.findall(r'#define\s+(\w+)', open(os.path.join(paths.INCLUDE_DIR, 'gba.h')).read()))
+    return frozenset(re.findall(r'#define\s+(\w+)', open(os.path.join(paths.INCLUDE_DIR, 'gba', 'gba.h')).read()))
 
 
 def m2c_fixups(text: str, frame) -> str:
@@ -1140,8 +1140,8 @@ def fitted_decls(stem: str, cfile: str) -> list:
 
 
 def header_names() -> set:
-    """Names src/include/gba.h, syscall.h and ram.h (via its includes) declare."""
-    hdrs = [os.path.join(paths.INCLUDE_DIR, h) for h in ('gba.h', 'syscall.h')]
+    """Names src/include/gba/gba.h, syscall.h and ram.h (via its includes) declare."""
+    hdrs = [os.path.join(paths.INCLUDE_DIR, h) for h in ('gba/gba.h', 'gba/syscall.h')]
     hdrs += [os.path.join(paths.INCLUDE_DIR, i) for i in
              re.findall(r'#include "([^"]+)"', open(os.path.join(paths.INCLUDE_DIR, 'ram.h')).read())]
     return {n for h in hdrs for n in re.findall(r'^(?:extern (?:struct )?\w+|#define|\w+[ *]+(?=\w+\())[ *]*(\w+)',
@@ -1287,12 +1287,12 @@ def write_protos() -> str:
 
 
 def build_symbol_elf() -> None:
-    """tmp/rebuilt.elf (symbols made global) plus the DWARF of src/include/gba.h and
+    """tmp/rebuilt.elf (symbols made global) plus the DWARF of src/include/gba/gba.h and
     src/include/ram.h: each `extern T Name;` there is defined in a sidecar compiled by modern gcc
     with -g, so asmlift sees the RAM blocks' struct layouts (field names,
     bitfields) at the addresses the symbol table gives them."""
     side = os.path.join(OUT, 'types.c')
-    hdrs = [os.path.join(paths.INCLUDE_DIR, h) for h in ('gba.h', 'syscall.h')]
+    hdrs = [os.path.join(paths.INCLUDE_DIR, h) for h in ('gba/gba.h', 'gba/syscall.h')]
     hdrs += [os.path.join(paths.INCLUDE_DIR, i) for i in
              re.findall(r'#include "([^"]+)"', open(os.path.join(paths.INCLUDE_DIR, 'ram.h')).read())]
     defs = []

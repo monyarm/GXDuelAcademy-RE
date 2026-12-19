@@ -1,6 +1,6 @@
 """Which RAM struct headers (src/include/structs/*.h) a C source needs.
 
-global.h holds only the types and the hardware names (gba.h); a C file includes the
+global.h holds only the types and the hardware names (gba/gba.h); a C file includes the
 struct headers whose names it uses, so editing one header rebuilds only its users
 (the Makefile tracks real includes with cpp -MD).  src/include/ram.h still includes all
 of them, for tools that want everything (lift.py's candidates).

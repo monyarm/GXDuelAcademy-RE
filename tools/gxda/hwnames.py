@@ -1,4 +1,4 @@
-"""Give asmlift's C the src/include/gba.h hardware names.
+"""Give asmlift's C the src/include/gba/gba.h hardware names.
 
 asmlift prints a hardware access as `*(u16 *)67108884`.  Two rewrites:
   exact(text)  -> `*(u16 *)&REG_BG1HOFS`: same type and (non-)volatility, so the compiler
@@ -16,7 +16,7 @@ import re
 
 from gxda import paths
 
-GBA_H = os.path.join(paths.INCLUDE_DIR, 'gba.h')
+GBA_H = os.path.join(paths.INCLUDE_DIR, 'gba', 'gba.h')
 REG = re.compile(r'^#define (REG_\w+) \(\*\((vu8|vu16|vu32) \*\)(0x[0-9A-Fa-f]+)\)', re.M)
 REGION = re.compile(r'^#define (\w+) \(\*\(u8 \(\*\)\[\]\)(0x[0-9A-Fa-f]+)\)', re.M)
 ACCESS = re.compile(r'\*\((?P<cv>(?:const |volatile )*)(?P<t>[us](?:8|16|32)) \*\)\s*(?P<n>0x[0-9A-Fa-f]+|\d+)\b')

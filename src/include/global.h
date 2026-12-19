@@ -14,7 +14,7 @@ typedef signed int s32;
 
 #define NULL ((void *)0)
 
-#include "gba.h"
-#include "syscall.h"
+#include "gba/gba.h"
+#include "gba/syscall.h"
 
 #endif
