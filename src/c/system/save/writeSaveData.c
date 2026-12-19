@@ -1,9 +1,8 @@
 #include "global.h"
-
-extern u32 SaveData;
+#include "structs/SaveData.h"
 
 void WriteSaveData(void) {
     IsHeadChecksumValid();
     UpdateSaveChecksum();
-    WriteSramEx(&SaveData, 224 << 20, 24968);
+    WriteSramEx(&SaveData, 224 << 20, sizeof(SaveData));
 }

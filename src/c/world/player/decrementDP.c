@@ -1,14 +1,11 @@
 #include "global.h"
-
-extern u32 SaveData;
+#include "structs/SaveData.h"
 
 void DecrementDP(u32 a0) {
-    s32 *p0;
-    p0 = (s32 *)&SaveData;
-    if (p0[3602] > a0) {
-        p0[3602] = p0[3602] - a0;
+    if (SaveData.duel_points > a0) {
+        SaveData.duel_points = SaveData.duel_points - a0;
     } else {
-        p0[3602] = 0;
+        SaveData.duel_points = 0;
     }
     UpdateHeadChecksum();
     return;

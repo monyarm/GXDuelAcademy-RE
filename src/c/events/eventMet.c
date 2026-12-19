@@ -1,13 +1,11 @@
 #include "global.h"
+#include "structs/SaveData.h"
 
 void UpdateHeadChecksum(void);
 
-extern u8 SaveData[];
-
 s32 EventMet(u16 *p) {
-    u8 *b = SaveData;
-    b[p[0] * 12 + 0x4CEC] |= 1;
-    b[p[0] * 12 + 0x4CEC] |= 4;
+    SaveData.characters[p[0]].unk_0_0 = 1;
+    SaveData.characters[p[0]].met = 1;
     UpdateHeadChecksum();
     return 1;
 }

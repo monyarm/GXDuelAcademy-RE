@@ -1,6 +1,5 @@
 #include "global.h"
-
-extern u32 SaveData;
+#include "structs/SaveData.h"
 
 extern u16 UnkRam_0200A1C0;
 
@@ -17,9 +16,9 @@ void F_080E1B9C(void) {
     }
     F_080E1A24();
     UnkRam_0200A1C0 = 65535;
-    ReadSram(224 << 20, &SaveData, 24968);
+    ReadSram(224 << 20, &SaveData, sizeof(SaveData));
     if (IsSaveChecksumValid() == 0) {
-        v0 = (u8 *)(((u32)(&SaveData)) + 14414);
+        v0 = SaveData.signature;
         new_var = 0;
         v1 = 7;
         do {
