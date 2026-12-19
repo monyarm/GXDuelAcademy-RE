@@ -223,7 +223,9 @@ def code_stats(objects, elf=ELF):
             continue
         if inc.startswith('c/'):
             body = open(os.path.join(paths.SRC_DIR, 'c', inc[2:-2] + '.c')).read()
-            m = re.search(r'^\w[\w\s\*]*?\b(\w+)\s*\([^;]*\)\s*\{', body, re.M)
+            m = (re.search(r'^\w[\w\s\*]*?\b(\w+)\s*\([^;]*\)\s*\{', body, re.M)
+                 # a function instantiated from a template macro of src/include/game: DEFINE_X(Name, ...)
+                 or re.search(r'^DEFINE_\w+\((\w+)', body, re.M))
             if not m:
                 continue   # const data in C (src/c/data), no function
             name = m.group(1)
