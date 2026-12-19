@@ -90,9 +90,9 @@ AGBCC_FOR = $(AGBCC_DIR)/$(or $(shell head -1 $(1) | sed -n 's@^// compiler: \(a
 
 # cpp records the headers each file really includes (-MD -MP), so a header edit
 # rebuilds only the files that include it.
-$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c
+$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H)
 	@mkdir -p $(@D)
-	set -o pipefail; $(CC) -E -P -x c -I src/include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
+	set -o pipefail; $(CC) -E -P -x c -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
 	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
 	    $(if $(findstring agbcc_arm,$(call AGBCC_FOR,$<)),-e '1i .arm') > $@
 
@@ -348,6 +348,8 @@ TYPES_S := $(GENERATED_ASM_DIR)/types_icons.S $(GENERATED_ASM_DIR)/types_race_na
            $(GENERATED_ASM_DIR)/types_subtype_names.S $(GENERATED_ASM_DIR)/types_race_names_2.S \
            $(GENERATED_ASM_DIR)/types_ptr_table_main.S $(GENERATED_ASM_DIR)/types_ptr_table_ui.S
 TYPES_INC := $(GENERATED_ASM_DIR)/types.inc
+# the same names as C enums, on the C include path (tmp/generated/include)
+TYPES_H := $(GENERATED_ASM_DIR)/include/card_types.h
 
 # Field offsets of the RAM block structs (`.equ <Struct>_<field>, off`, included by const.inc),
 # read from the DWARF of src/include/structs/*.h; rewritten only when they change.
@@ -363,7 +365,7 @@ $(STRUCT_OFFSETS_INC): $(STAMP_DIR)/struct_offsets.stamp
 $(GENERATED_ASM_DIR)/struct_offsets/%.inc: $(STAMP_DIR)/struct_offsets.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(TYPES_S) $(TYPES_INC): $(STAMP_DIR)/format_types.stamp
+$(TYPES_S) $(TYPES_INC) $(TYPES_H): $(STAMP_DIR)/format_types.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS) $(TYPES_CSVS)

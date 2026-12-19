@@ -34,7 +34,7 @@ def layout() -> dict:
             for h in re.findall(r'#include "([^"]+)"', open(RAM_H).read())), re.M)
         open(src, 'w').write('#include "global.h"\n#include "ram.h"\n'
                              + ''.join(f'struct {s} *use_{s};\n' for s in decl))
-        subprocess.run(['arm-none-eabi-gcc', '-g', '-gdwarf-4', '-c', '-mthumb', '-I', paths.INCLUDE_DIR,
+        subprocess.run(['arm-none-eabi-gcc', '-g', '-gdwarf-4', '-c', '-mthumb', *paths.c_include_args(),
                         '-o', obj, src], check=True)
         dump = subprocess.run(['arm-none-eabi-readelf', '--debug-dump=info', obj],
                               capture_output=True, text=True, check=True).stdout

@@ -15,8 +15,9 @@ struct DuelCard
     u32 race:5;      /* races.csv code (21 trap, 22 spell) */
     u32 attribute:3; /* attributes.csv code */
     u32 level:4;
-    u32 zone
-        :8; /* bit 7 owner, bits 0..6 zone (0 monster, 5 spell/trap, 10 field, 11 fusion deck, 12 deck, 13 graveyard, 14 removed, 15 hand) */
+    /* bit 7 owner, bits 0..6 zone (0 monster, 5 spell/trap, 10 field, 11 fusion deck, 12 deck,
+       13 graveyard, 14 removed, 15 hand) */
+    u32 zone:8;
     u32 zone_index:8; /* index within the zone */
     u32 face_up:1;
     u32 defense_position:1;

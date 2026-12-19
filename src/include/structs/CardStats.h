@@ -1,6 +1,8 @@
 #ifndef CARD_STATS_H
 #define CARD_STATS_H
 
+#include "card_types.h" /* enum Type, Attribute, CardCategory, SpellTrapSubtype (tools/format_types.py) */
+
 /* table: card_stats (tools/name_literals.py --masks names the masks of code that loads it) */
 
 /* The packed stat word of a card (card_stats[card number], one u32 each; tools/export_cards.py
@@ -34,5 +36,7 @@ struct SpellTrapStats
 #define CARD_STATS_RACE(w)      ((u32)((w) & 248 << 17) >> 20)
 #define CARD_STATS_LEVEL(w)     ((u32)((w) & 240 << 21) >> 25)
 #define CARD_STATS_ATTRIBUTE(w) ((u32)(w) >> 29)
+/* monster races run 1..TYPE_REPTILE; TYPE_TRAP and TYPE_SPELL follow */
+#define CARD_STATS_IS_MONSTER(w) (CARD_STATS_RACE(w) <= TYPE_REPTILE)
 
 #endif

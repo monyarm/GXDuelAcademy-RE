@@ -9,9 +9,9 @@ s32 F_080B6F58(u16 a0) {
         return -3;
     } else {
         switch (CARD_STATS_RACE(card_stats[a0])) {
-            case 22:
+            case TYPE_SPELL:
                 return -1;
-            case 21:
+            case TYPE_TRAP:
                 return -2;
             default:
                 return CARD_STATS_LEVEL(card_stats[a0]);

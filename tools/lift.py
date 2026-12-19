@@ -259,7 +259,7 @@ M2C = os.path.join(ROOT, 'tools', 'm2c', 'm2c.py')
 def m2c_context() -> str:
     """m2c's --context base: the headers (preprocessed) and a prototype per function in
     proto.json the headers do not declare (s32, its argument count)."""
-    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', paths.INCLUDE_DIR, '-'],
+    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', *paths.c_include_args(), '-'],
                          input='#include "global.h"\n#include "ram.h"\n', capture_output=True, text=True,
                          check=True).stdout
     protos = json.load(open(os.path.join(OUT, 'proto.json')))
@@ -403,7 +403,7 @@ def m2c_repair(c: str, rounds: int = 12):
 def compile_errors(c: str) -> list:
     """old_agbcc's errors for the C text C as (0-based line in C, message); [] if it compiles."""
     head = '#include "global.h"\n#include "ram.h"\n'
-    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-x', 'c', '-I', paths.INCLUDE_DIR, '-'],
+    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-x', 'c', *paths.c_include_args(), '-'],
                          input=head + c, capture_output=True, text=True)
     if pre.returncode:
         return [(-1, pre.stderr)]
@@ -583,7 +583,7 @@ def compile_c(cfile: str, decls: list, obj: str, cc: str = None, opt: list = Non
     opt = opt or next((l[len(FLAGS_MARK):].split() for l in head if l.startswith(FLAGS_MARK)), ['-O2'])
     # ram.h: every struct header, for asmlift's output (a file in src/c includes its own)
     src = '#include "global.h"\n#include "ram.h"\n' + ''.join(d + '\n' for d in decls) + open(cfile).read()
-    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', paths.INCLUDE_DIR, '-'],
+    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', *paths.c_include_args(), '-'],
                          input=src, capture_output=True, text=True)
     # -mthumb-interwork first: a sweep's -mno-thumb-interwork must come after it to win
     asm = subprocess.run([os.path.join(ROOT, 'tools', 'agbcc', 'bin', cc), '-mthumb-interwork', *opt,
@@ -962,7 +962,7 @@ def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> 
     shutil.rmtree(pd, ignore_errors=True)
     os.makedirs(pd)
     src = '#include "global.h"\n#include "ram.h"\n' + ''.join(x + '\n' for x in fitted_decls(stem, cfile)) + open(cfile).read()
-    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', paths.INCLUDE_DIR, '-'],
+    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', *paths.c_include_args(), '-'],
                          input=src, capture_output=True, text=True, check=True).stdout
     open(os.path.join(pd, 'base.c'), 'w').write(pre)
     # the target without the trailing pad to the next function (agbcc's output ends at the
@@ -1044,7 +1044,7 @@ def item_name(item: str) -> str:
 
 @functools.lru_cache(maxsize=None)
 def header_items() -> frozenset:
-    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', paths.INCLUDE_DIR, '-'],
+    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', *paths.c_include_args(), '-'],
                          input='#include "global.h"\n#include "ram.h"\n', capture_output=True, text=True,
                          check=True).stdout
     return frozenset(item_name(x) for x in top_items(pre))
@@ -1301,7 +1301,7 @@ def build_symbol_elf() -> None:
             defs.append(f'{t} {n}{f"[{k or 1}]" if arr else ""};\n')
     open(side, 'w').write('#include "global.h"\n#include "ram.h"\n' + ''.join(defs))
     obj = os.path.join(OUT, 'types.o')
-    subprocess.run(['arm-none-eabi-gcc', '-g', '-gdwarf-4', '-c', '-mthumb', '-I', paths.INCLUDE_DIR,
+    subprocess.run(['arm-none-eabi-gcc', '-g', '-gdwarf-4', '-c', '-mthumb', *paths.c_include_args(),
                     '-o', obj, side], check=True)
     add = []
     for sec in ('.debug_abbrev', '.debug_info', '.debug_str'):

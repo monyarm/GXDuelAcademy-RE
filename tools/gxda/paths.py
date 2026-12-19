@@ -8,6 +8,8 @@ DATA_DIR = os.path.join(SRC_DIR, 'data')
 ASM_DIR = os.path.join(SRC_DIR, 'asm')
 PNG_DIR = os.path.join(SRC_DIR, 'png')
 GENERATED_DIR = os.path.join(ROOT, 'tmp', 'generated')
+# C headers generated from ROM-derived data (card_types.h): not committed, on the C include path
+GENERATED_INCLUDE_DIR = os.path.join(GENERATED_DIR, 'include')
 EXTRACT_DIR = os.path.join(ROOT, 'extract')
 ROM_PATH = os.path.join(ROOT, 'original.gba')
 
@@ -105,3 +107,8 @@ def rom_objects() -> list:
                     if os.path.exists(c)), None)
         out.append((name, src))
     return out
+
+
+def c_include_args() -> list:
+    """The -I options every C compile of the game code uses (the Makefile's C rule too)."""
+    return ['-I', INCLUDE_DIR, '-I', GENERATED_INCLUDE_DIR]

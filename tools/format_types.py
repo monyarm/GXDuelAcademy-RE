@@ -11,6 +11,7 @@ tmp/generated/:
   types_ptr_table_main.S    39-entry type/attr/subtype pointer table (placed by src/linker.ld)
   types_ptr_table_ui.S      120-entry UI label pointer table (placed by src/linker.ld)
   types.inc                 TYPE_*/ATTR_*/CATEGORY_*/SUBTYPE_* equates
+  include/card_types.h      the same names as C enums (enum Type, Attribute, CardCategory, SpellTrapSubtype)
 
 The CSVs are the single place to add/remove/rename monster types once
 the disassembly is far enough along to renumber tables; today the
@@ -203,6 +204,24 @@ def emit_equates(t) -> str:
     return w.text()
 
 
+def emit_c_header(t) -> str:
+    """The same names for C: one enum per registry (types.inc has them for the assembler)."""
+    out = ['/* ' + BANNER + ' */', '#ifndef CARD_TYPES_H', '#define CARD_TYPES_H', '']
+
+    def enum(tag: str, items: list) -> None:
+        out.append(f'enum {tag}')
+        out.append('{')
+        out.extend(f'    {name} = {value},' for name, value in items)
+        out.extend(['};', ''])
+
+    enum('Type', [(f'TYPE_{r["key"].upper().replace("-", "_")}', r['code']) for r in t.races if r['code'] is not None])
+    enum('Attribute', [(f'ATTR_{a["key"].upper()}', a['code']) for a in t.attributes])
+    enum('CardCategory', [(f'CATEGORY_{c["key"].upper()}', c['code']) for c in t.categories])
+    enum('SpellTrapSubtype', [(f'SUBTYPE_{s["key"].upper().replace("-", "_")}', s['code']) for s in t.subtypes])
+    out.append('#endif')
+    return '\n'.join(out) + '\n'
+
+
 def main() -> None:
     t = _types.Types()
     outputs = {
@@ -215,6 +234,7 @@ def main() -> None:
         paths.generated('types_ptr_table_main.S'): emit_ptr_table_main(t),
         paths.generated('types_ptr_table_ui.S'): emit_ptr_table_ui(t),
         paths.generated('types.inc'): emit_equates(t),
+        os.path.join(paths.GENERATED_INCLUDE_DIR, 'card_types.h'): emit_c_header(t),
     }
     for path, content in outputs.items():
         os.makedirs(os.path.dirname(path), exist_ok=True)
