@@ -19,7 +19,7 @@ F_080D2A2C:
     movs	r0, #1
 .L_skip:
     mov	r9, r0
-    ldr	r2, =0x000070BC
+    ldr	r2, =CardListData_unk_70BC_0
     add	r2, r8
     movs	r0, #16
     neg	r0, r0
@@ -28,7 +28,7 @@ F_080D2A2C:
     movs	r1, #5
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r1, =0x000070BE
+    ldr	r1, =CardListData_unk_70BE_0
     add	r1, r8
     movs	r0, #0
     strh	r0, [r1, #0]
@@ -38,7 +38,7 @@ F_080D2A2C:
     movs	r1, #20
     bl	FastClearMemory
     movs	r5, #0
-    ldr	r1, =0x00001734
+    ldr	r1, =UnkRam_0203CD64 - UnkRam_0203B630
     add	r0, r4, r1
     ldrh	r1, [r0, #0]
     cmp	r5, r1
@@ -75,7 +75,7 @@ F_080D2A2C:
 .L_skip_2:
     movs	r1, #9
     movs	r5, #9
-    ldr	r0, =0x000070BA
+    ldr	r0, =CardListData_unk_70BA
     add	r0, r8
 .L_loop_2:
     strh	r1, [r0, #0]

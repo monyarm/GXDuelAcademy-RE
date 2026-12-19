@@ -24,7 +24,7 @@ SelectTargetDestroyAndDamage:
     movs	r5, #0
     ldr	r0, =PlayerDuelData
     mov	r8, r0
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, r8
     mov	ip, r1
     ldr	r0, =PLAYER_DUEL_DATA_SIZE
@@ -80,7 +80,7 @@ SelectTargetDestroyAndDamage:
     movs	r5, #0
     ldr	r0, =PlayerDuelData
     mov	r8, r0
-    ldr	r1, =0x0000561B
+    ldr	r1, =UnkRam_0202786B - PlayerDuelData
     add	r1, r8
     mov	ip, r1
     ldr	r0, =PLAYER_DUEL_DATA_SIZE
@@ -140,7 +140,7 @@ SelectTargetDestroyAndDamage:
     mov	r6, r9
 .L_loop_3:
     add	r0, r4, r6
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r3, [r0, #0]

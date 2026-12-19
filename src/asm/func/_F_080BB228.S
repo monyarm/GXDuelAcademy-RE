@@ -110,14 +110,14 @@ F_080BB228:
     b	.L_case_7
 .L_case_5:
     ldr	r2, =CardListScreen
-    ldr	r1, =0x000018DE
+    ldr	r1, =CardListScreen_unk_18DE_0
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1
     bls	.L_skip_6
     b	.L_skip_4
 .L_skip_6:
-    ldr	r0, =0x00001804
+    ldr	r0, =CardListScreen_unk_1804_0
     add	r1, r2, r0
     movs	r3, #1
     add	r0, r3, #0
@@ -127,7 +127,7 @@ F_080BB228:
     beq	.L_skip_7
     b	.L_skip_4
 .L_skip_7:
-    ldr	r0, =0x00001808
+    ldr	r0, =CardListScreen_unk_1808_0
     add	r1, r2, r0
     add	r0, r3, #0
     ldrb	r1, [r1, #0]

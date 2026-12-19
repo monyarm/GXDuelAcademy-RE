@@ -6,7 +6,7 @@ F_080BB070:
     lsr	r7, r0, #16
     ldr	r6, =CardListData
     movs	r4, #0
-    ldr	r1, =0x000070BE
+    ldr	r1, =CardListData_unk_70BE_0
     add	r0, r6, r1
     ldrh	r0, [r0, #0]
     cmp	r4, r0
@@ -35,13 +35,13 @@ F_080BB070:
 .L_skip_2:
     add	r5, #4
     add	r4, #1
-    ldr	r2, =0x000070BE
+    ldr	r2, =CardListData_unk_70BE_0
     add	r0, r6, r2
     ldrh	r0, [r0, #0]
     cmp	r4, r0
     blt	.L_loop
 .L_skip:
-    ldr	r4, =0x000070BE
+    ldr	r4, =CardListData_unk_70BE_0
     add	r3, r6, r4
     ldrh	r1, [r3, #0]
     add	r0, r1, #1

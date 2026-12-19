@@ -5,7 +5,7 @@ F_080083F8:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     ldr	r5, =DuelState
-    ldr	r3, =0x00000424
+    ldr	r3, =DuelState_unk_424
     add	r2, r5, r3
     str	r0, [r2, #0]
     movs	r0, #133

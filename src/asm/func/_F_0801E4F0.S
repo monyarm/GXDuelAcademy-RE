@@ -3,7 +3,7 @@
 F_0801E4F0:
     push	{r4, r5, lr}
     ldr	r3, =UnkRam_020214E0
-    ldr	r0, =0x0000090D
+    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
     add	r4, r3, r0
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #25
@@ -24,7 +24,7 @@ F_0801E4F0:
     .ltorg
 .L_skip:
     ldr	r2, =PlayerDuelData
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r2, r2, r0
     movs	r0, #29
     neg	r0, r0
@@ -61,7 +61,7 @@ F_0801E4F0:
 .L_skip_2:
     bl	F_0801C80C
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -90,7 +90,7 @@ F_0801E4F0:
     bl	F_0800A37C
 .L_skip_4:
     ldr	r2, =UnkRam_020214E0
-    ldr	r0, =0x0000090D
+    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
     add	r2, r2, r0
     ldrb	r3, [r2, #0]
     lsl	r1, r3, #25

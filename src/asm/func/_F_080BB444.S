@@ -49,7 +49,7 @@ F_080BB444:
     and	r0, r1
     str	r0, [r5, #0]
     ldr	r2, =CardListScreen
-    ldr	r1, =0x0000180C
+    ldr	r1, =CardListScreen_unk_180C_0
     add	r2, r2, r1
     movs	r0, #31
     neg	r0, r0

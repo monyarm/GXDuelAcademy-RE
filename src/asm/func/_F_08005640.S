@@ -25,7 +25,7 @@ F_08005640:
     lsl	r3, r3, #2
     add	r0, r4, r3
     strh	r1, [r0, #0]
-    ldr	r1, =0x0000020A
+    ldr	r1, =SysState_unk_20A
     add	r0, r4, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #77
@@ -81,7 +81,7 @@ F_08005640:
     movs	r1, #8
     bl	FastClearMemory
     ldr	r0, =SysState
-    ldr	r2, =0x0000020A
+    ldr	r2, =SysState_unk_20A
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #80
@@ -131,7 +131,7 @@ F_08005640:
     movs	r0, #1
     movs	r1, #8
     bl	F_08010060
-    ldr	r0, =0x0000020A
+    ldr	r0, =SysState_unk_20A
     add	r4, r4, r0
     ldrh	r0, [r4, #0]
     cmp	r0, #79

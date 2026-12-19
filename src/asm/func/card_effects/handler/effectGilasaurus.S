@@ -60,7 +60,7 @@ EffectGilasaurus:
     .ltorg
 .L_skip_2:
     ldr	r5, =PlayerDuelData
-    ldr	r1, =0x00005656
+    ldr	r1, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r5, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -102,7 +102,7 @@ EffectGilasaurus:
     movs	r0, #1
     sub	r0, r0, r1
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x00005656
+    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
     add	r1, r1, r2
     ldrh	r1, [r1, #0]
     movs	r2, #1

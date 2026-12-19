@@ -17,7 +17,7 @@ F_08005F5C:
     .ltorg
 .L_skip:
     bl	F_08022B6C
-    ldr	r2, =0x0000020A
+    ldr	r2, =SysState_unk_20A
     add	r0, r4, r2
     ldrh	r0, [r0, #0]
     bl	F_0807A0AC

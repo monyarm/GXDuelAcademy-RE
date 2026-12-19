@@ -7,7 +7,7 @@ F_080BA09C:
     push	{r5, r6}
     bl	F_080E254C
     ldr	r4, =CardListScreen
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r1, r4, r0
     movs	r0, #2
     neg	r0, r0
@@ -69,7 +69,7 @@ F_080BA09C:
     lsl	r2, r2, #6
     bl	LoadDataInWordChuncks
     ldr	r0, =PLTT + 0x20
-    ldr	r2, =0x00001903
+    ldr	r2, =CardListScreen_unk_1903_0
     add	r1, r4, r2
     ldrb	r1, [r1, #0]
     lsl	r2, r1, #30
@@ -83,7 +83,7 @@ F_080BA09C:
     bl	LoadDataInWordChuncks
     bl	F_080B97B4
     bl	F_080B8244
-    ldr	r3, =0x00001804
+    ldr	r3, =CardListScreen_unk_1804_0
     add	r4, r4, r3
     movs	r0, #32
     ldrb	r4, [r4, #0]
@@ -109,7 +109,7 @@ F_080BA09C:
     bne	.L_skip_4
 .L_skip_3:
     ldr	r1, =CardListScreen
-    ldr	r2, =0x00001808
+    ldr	r2, =CardListScreen_unk_1808_0
     add	r1, r1, r2
     movs	r0, #32
     ldrb	r1, [r1, #0]
@@ -125,7 +125,7 @@ F_080BA09C:
 .L_skip_4:
     bl	F_080B84CC
     ldr	r1, =CardListScreen
-    ldr	r3, =0x00001818
+    ldr	r3, =CardListScreen_unk_1818_0
     add	r1, r1, r3
     movs	r0, #62
     ldrb	r1, [r1, #0]

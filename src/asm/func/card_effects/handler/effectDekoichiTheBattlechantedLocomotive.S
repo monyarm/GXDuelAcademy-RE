@@ -18,7 +18,7 @@ EffectDekoichiTheBattlechantedLocomotive:
     ldr	r6, =PlayerDuelData
     mov	r1, ip
     lsl	r7, r1, #31
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, r0, r6
     mov	r9, r0
     ldr	r1, =card_number_to_id

@@ -6,7 +6,7 @@ EffectReturnZombie:
     ldrb	r0, [r2, #0]
     lsl	r5, r0, #31
     ldr	r6, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r6, r1
     ldrb	r3, [r0, #0]
     lsl	r0, r3, #30

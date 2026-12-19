@@ -21,7 +21,7 @@ EffectArchlordZerato:
     lsr	r0, r4, #31
     movs	r6, #11
     mul	r0, r6
-    ldr	r5, =0x0000561A
+    ldr	r5, =UnkRam_0202786A - PlayerDuelData
     add	r5, ip
     add	r0, r0, r5
     ldrb	r0, [r0, #0]

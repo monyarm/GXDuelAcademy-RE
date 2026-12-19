@@ -51,7 +51,7 @@ SelectTargetThrowstoneUnit:
     ldr	r2, [sp, #260]
     add	r0, r2, r0
     ldr	r3, =PlayerDuelData
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r4, r3, r1
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
@@ -232,7 +232,7 @@ SelectTargetThrowstoneUnit:
     movs	r1, #0
     str	r1, [sp, #256]
     ldr	r2, =PlayerDuelData
-    ldr	r3, =0x00005610
+    ldr	r3, =TargetSelect - PlayerDuelData
     add	r2, r2, r3
     mov	ip, r2
 .L_loop_5:
@@ -328,7 +328,7 @@ SelectTargetThrowstoneUnit:
 .L_loop_7:
     movs	r1, #0
     mov	r8, r1
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, sl
     ldr	r2, [sp, #264]
     add	r7, r2, r0

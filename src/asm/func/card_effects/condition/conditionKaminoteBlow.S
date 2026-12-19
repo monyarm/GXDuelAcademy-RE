@@ -6,7 +6,7 @@ ConditionKaminoteBlow:
     ldr	r4, =PlayerDuelData
     ldrb	r0, [r0, #0]
     lsl	r5, r0, #31
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r7, r4, r0
     ldr	r6, =card_number_to_id
 .L_loop:

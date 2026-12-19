@@ -560,7 +560,7 @@ F_0800624C:
     b	.L_F_08006DD2
 .L_skip_35:
     ldr	r4, =DuelState
-    ldr	r2, =0x0000042C
+    ldr	r2, =DuelState_unk_42C_0
     add	r0, r4, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #15
@@ -570,7 +570,7 @@ F_0800624C:
     ldr	r1, [r1, #0]
     movs	r2, #1
     bl	F_0808C658
-    ldr	r0, =0x00000434
+    ldr	r0, =DuelState_unk_434_0
     add	r4, r4, r0
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #28
@@ -589,7 +589,7 @@ F_0800624C:
     b	.L_F_08006DD2
 .L_skip_37:
     ldr	r2, =DuelState
-    ldr	r1, =0x00000434
+    ldr	r1, =DuelState_unk_434_0
     add	r2, r2, r1
     ldrb	r3, [r2, #0]
     lsl	r1, r3, #28
@@ -611,7 +611,7 @@ F_0800624C:
     b	.L_F_08006DD2
 .L_skip_38:
     ldr	r2, =DuelState
-    ldr	r0, =0x00000434
+    ldr	r0, =DuelState_unk_434_0
     add	r2, r2, r0
     ldrb	r3, [r2, #0]
     lsl	r1, r3, #28
@@ -633,7 +633,7 @@ F_0800624C:
 .L_skip_39:
     bl	BgResetOffsets
     ldr	r2, =DuelState
-    ldr	r1, =0x00000434
+    ldr	r1, =DuelState_unk_434_0
     add	r2, r2, r1
     ldrb	r3, [r2, #0]
     lsl	r1, r3, #28
@@ -652,7 +652,7 @@ F_0800624C:
     b	.L_F_08006DD2
 .L_skip_40:
     ldr	r2, =DuelState
-    ldr	r0, =0x00000434
+    ldr	r0, =DuelState_unk_434_0
     add	r2, r2, r0
     ldrb	r3, [r2, #0]
     lsl	r1, r3, #28

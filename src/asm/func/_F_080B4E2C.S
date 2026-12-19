@@ -13,7 +13,7 @@ F_080B4E2C:
     mul	r4, r0
     add	r4, r4, r3
     ldr	r5, =CardListScreen
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r3, r5, r2
     movs	r0, #63
     neg	r0, r0

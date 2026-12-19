@@ -10,7 +10,7 @@ F_080AF5D8:
     cmp	r0, #10
     bhi	.L_skip
     ldr	r3, =CardListScreen
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r1, r3, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -31,7 +31,7 @@ F_080AF5D8:
     orr	r0, r1
     strh	r0, [r2, #0]
     ldr	r1, =REG_BG0HOFS
-    ldr	r2, =0x000018D8
+    ldr	r2, =CardListScreen_unk_18D8_0
     add	r0, r3, r2
     ldrh	r2, [r0, #0]
     lsr	r0, r2, #7
@@ -45,7 +45,7 @@ F_080AF5D8:
     cmp	r0, #10
     bhi	.L_return
     ldr	r1, =CardListScreen
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r1, r1, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]

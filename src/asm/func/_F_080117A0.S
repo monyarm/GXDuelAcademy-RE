@@ -76,7 +76,7 @@ F_080117A0:
     lsl	r0, r0, #1
     orr	r0, r1
     add	r0, r9
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     strb	r7, [r0, #0]

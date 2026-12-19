@@ -126,7 +126,7 @@ F_0807414C:
     bne	.L_skip_9
     movs	r3, #0
     movs	r1, #5
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r2, r5, r0
 .L_loop_2:
     add	r0, r1, r2

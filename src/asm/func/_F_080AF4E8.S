@@ -41,7 +41,7 @@ F_080AF4E8:
     movs	r4, #1
     strh	r4, [r3, #0]
     ldr	r2, =CardListScreen
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r1, r2, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]

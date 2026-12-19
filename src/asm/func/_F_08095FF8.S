@@ -16,7 +16,7 @@ F_08095FF8:
     cmp	r0, #0
     beq	.L_skip
     ldr	r4, =PromptState
-    ldr	r0, =0x00000805
+    ldr	r0, =PromptState_unk_805
     add	r4, r4, r0
     ldrb	r1, [r4, #0]
     sub	r0, r7, r1
@@ -46,7 +46,7 @@ F_08095FF8:
     bl	F_080E30D8
 .L_skip:
     ldr	r0, =PromptState
-    ldr	r2, =0x00000801
+    ldr	r2, =PromptState_unk_801
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #7
@@ -81,7 +81,7 @@ F_08095FF8:
     ldrb	r0, [r1, #27]
     add	r0, #18
     ldr	r3, =PromptState
-    ldr	r4, =0x00000805
+    ldr	r4, =PromptState_unk_805
     add	r2, r3, r4
     movs	r1, #128
     ldrb	r2, [r2, #0]
@@ -89,7 +89,7 @@ F_08095FF8:
     lsr	r2, r1, #31
     add	r1, r1, r2
     asr	r1, r1, #1
-    ldr	r2, =0x00000808
+    ldr	r2, =PromptState_unk_808
     add	r3, r3, r2
     ldrh	r2, [r3, #0]
     add	r2, #8
@@ -120,7 +120,7 @@ F_08095FF8:
     b	.L_case_6
 .L_skip_4:
     ldr	r2, =PromptState
-    ldr	r4, =0x00000805
+    ldr	r4, =PromptState_unk_805
     add	r1, r2, r4
     movs	r0, #128
     ldrb	r1, [r1, #0]
@@ -128,7 +128,7 @@ F_08095FF8:
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r0, r0, #1
-    ldr	r3, =0x00000814
+    ldr	r3, =UnkRam_020280E4 - PromptState
     add	r1, r2, r3
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #1
@@ -149,7 +149,7 @@ F_08095FF8:
     .ltorg
 .L_case_3:
     ldr	r2, =PromptState
-    ldr	r0, =0x00000805
+    ldr	r0, =PromptState_unk_805
     add	r1, r2, r0
     movs	r0, #128
     ldrb	r1, [r1, #0]
@@ -157,7 +157,7 @@ F_08095FF8:
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r0, r0, #1
-    ldr	r3, =0x00000808
+    ldr	r3, =PromptState_unk_808
     add	r1, r2, r3
     ldrh	r1, [r1, #0]
     add	r1, #8
@@ -165,7 +165,7 @@ F_08095FF8:
     lsl	r4, r0, #16
     movs	r0, #80
     orr	r4, r0
-    ldr	r1, =0x00000814
+    ldr	r1, =UnkRam_020280E4 - PromptState
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -200,7 +200,7 @@ F_08095FF8:
     movs	r1, #64
     bl	F_080E2DF4
     ldr	r2, =PromptState
-    ldr	r3, =0x00000805
+    ldr	r3, =PromptState_unk_805
     add	r0, r2, r3
     movs	r3, #128
     ldrb	r0, [r0, #0]
@@ -208,7 +208,7 @@ F_08095FF8:
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r0, r0, #1
-    ldr	r4, =0x00000808
+    ldr	r4, =PromptState_unk_808
     add	r1, r2, r4
     ldrh	r1, [r1, #0]
     add	r1, #8
@@ -216,7 +216,7 @@ F_08095FF8:
     lsl	r4, r0, #16
     movs	r0, #136
     orr	r4, r0
-    ldr	r1, =0x00000814
+    ldr	r1, =UnkRam_020280E4 - PromptState
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -271,7 +271,7 @@ F_08095FF8:
     b	.L_case_6
 .L_skip_10:
     ldr	r2, =PromptState
-    ldr	r3, =0x00000805
+    ldr	r3, =PromptState_unk_805
     add	r0, r2, r3
     movs	r3, #128
     ldrb	r0, [r0, #0]
@@ -279,12 +279,12 @@ F_08095FF8:
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r0, r0, #1
-    ldr	r4, =0x00000808
+    ldr	r4, =PromptState_unk_808
     add	r1, r2, r4
     ldrh	r1, [r1, #0]
     add	r0, r1, r0
     lsl	r1, r0, #16
-    ldr	r0, =0x00000814
+    ldr	r0, =UnkRam_020280E4 - PromptState
     add	r2, r2, r0
     ldrh	r0, [r2, #0]
     cmp	r0, #0
@@ -362,7 +362,7 @@ F_08095FF8:
     ble	.L_loop
     ldr	r1, =type_ptr_table_main
     ldr	r0, =PromptState
-    ldr	r2, =0x00000814
+    ldr	r2, =UnkRam_020280E4 - PromptState
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
     add	r0, #1
@@ -433,7 +433,7 @@ F_08095FF8:
     ble	.L_loop_2
     ldr	r1, =type_ptr_table_main + 0x64
     ldr	r0, =PromptState
-    ldr	r3, =0x00000814
+    ldr	r3, =UnkRam_020280E4 - PromptState
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     add	r0, #1
@@ -445,7 +445,7 @@ F_08095FF8:
     bl	F_08095688
 .L_case_6:
     ldr	r0, =PromptState
-    ldr	r4, =0x00000805
+    ldr	r4, =PromptState_unk_805
     add	r0, r0, r4
     ldrb	r2, [r0, #0]
     movs	r1, #128

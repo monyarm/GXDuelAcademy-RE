@@ -143,13 +143,14 @@ def coverage(objects, rom_path=paths.ROM_PATH):
 
 LITERAL = re.compile(r'(?:\bldr\s+\w+,\s*=|^\s*\.word\s+)([^@\n]+)', re.M)
 NUMBER = re.compile(r'^(?:0x[0-9A-Fa-f]+|\d+)$')
+PLACEHOLDER = re.compile(r'\bUnkRam_[0-9A-F]{8}\b|\b\w+_unk_[0-9A-Fa-f]')   # names still to be reviewed
 ADDRESS = re.compile(r'^0x0?(?:20[0-3][0-9A-Fa-f]{4}|300[0-7][0-9A-Fa-f]{3}|[89][0-9A-Fa-f]{6})$')   # EWRAM, IWRAM, ROM
 
 
 def literal_stats(func_dir=paths.FUNC_DIR):
     """Pool literals (`ldr rX, =...`) and `.word` entries in function
     sources: how many are symbolic (label/constant) vs raw numbers."""
-    total = named = addr_total = addr_named = 0
+    total = named = placeholder = addr_total = addr_named = 0
     for name in glob.glob(os.path.join(func_dir, '**', '*.S'), recursive=True):
         with open(name) as fh:
             for m in LITERAL.finditer(fh.read()):
@@ -158,12 +159,13 @@ def literal_stats(func_dir=paths.FUNC_DIR):
                     raw = bool(NUMBER.match(item))
                     total += 1
                     named += not raw
+                    placeholder += not raw and bool(PLACEHOLDER.search(item))
                     if raw and ADDRESS.match(item):
                         addr_total += 1
                     elif not raw and not item.startswith('.L'):
                         addr_total += 1
                         addr_named += 1
-    return {'literals': total, 'named': named,
+    return {'literals': total, 'named': named, 'placeholder': placeholder,
             'address_literals': addr_total, 'address_named': addr_named}
 
 
@@ -254,6 +256,7 @@ def report(rep: dict, lit: dict, limit: int) -> str:
            + ', '.join(f'{k} {v}' for k, v in rep['raw_data']['largest'][:5]) + ')',
            f'Literals : {lit["named"]}/{lit["literals"]} named '
            f'({lit["named"] / max(1, lit["literals"]) * 100:.3f}%) in function pools/tables',
+           f'  placeholders: {lit.get("placeholder", 0)} of the named are UnkRam_/unk_ field names awaiting review',
            f'  address-like: {lit["address_named"]}/{lit["address_literals"]} named '
            f'({lit["address_named"] / max(1, lit["address_literals"]) * 100:.3f}%)']
     code = rep.get('code')

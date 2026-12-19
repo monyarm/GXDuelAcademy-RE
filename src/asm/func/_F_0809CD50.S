@@ -11,7 +11,7 @@ F_0809CD50:
     bl	LoadPlaceName
     add	r5, r0, #0
     ldr	r0, =SysState
-    ldr	r1, =0x00000212
+    ldr	r1, =SysState_unk_212
     add	r0, r0, r1
     add	r1, #129
     ldrh	r0, [r0, #0]

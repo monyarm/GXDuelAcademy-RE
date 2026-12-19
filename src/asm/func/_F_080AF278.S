@@ -5,7 +5,7 @@ F_080AF278:
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     ldr	r1, =CardListScreen
-    ldr	r2, =0x0000180C
+    ldr	r2, =CardListScreen_unk_180C_0
     add	r0, r1, r2
     movs	r2, #30
     ldrb	r0, [r0, #0]

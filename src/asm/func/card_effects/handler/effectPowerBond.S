@@ -34,12 +34,12 @@ EffectPowerBond:
     and	r0, r1
     cmp	r0, #5
     bne	.L_skip_4
-    ldr	r1, =0x0000020A
+    ldr	r1, =SysState_unk_20A
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #4
     bne	.L_skip_4
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r3, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -62,7 +62,7 @@ EffectPowerBond:
     lsr	r1, r1, #24
     ldr	r3, =EffectContext
     mov	r8, r3
-    ldr	r2, =0x00000808
+    ldr	r2, =UnkRam_02020508 - EffectContext
     add	r8, r2
     mov	r3, r8
     ldrb	r2, [r3, #0]

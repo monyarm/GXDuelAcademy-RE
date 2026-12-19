@@ -3,7 +3,7 @@
 F_080B47AC:
     push	{lr}
     ldr	r0, =CardListScreen
-    ldr	r1, =0x00001818
+    ldr	r1, =CardListScreen_unk_1818_0
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -46,7 +46,7 @@ F_080B47AC:
     movs	r3, #0
     bl	F_080B2508
     ldr	r1, =CardListScreen
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r1, r1, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]

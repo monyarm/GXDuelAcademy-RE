@@ -81,7 +81,7 @@ F_08081E50:
     bl	F_080E0EA4
     movs	r2, #0
     ldr	r0, =DuelState
-    ldr	r3, =0x00000424
+    ldr	r3, =DuelState_unk_424
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     movs	r1, #144
@@ -112,7 +112,7 @@ F_08081E50:
     mov	sl, r0
 .L_loop_2:
     ldr	r0, =DuelState
-    ldr	r1, =0x00000424
+    ldr	r1, =DuelState_unk_424
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	r2, sl

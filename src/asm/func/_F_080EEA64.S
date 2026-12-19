@@ -71,7 +71,7 @@ F_080EEA64:
     ldr	r0, =MapScreen
     mov	r1, r8
     str	r1, [r0, #12]
-    ldr	r2, =0x00001538
+    ldr	r2, =MapScreen_unk_1538
     add	r0, r0, r2
     ldr	r1, =F_0809FE48+1
     str	r1, [r0, #0]

@@ -26,7 +26,7 @@ F_08021D78:
     cmp	r3, #0
     bne	.L_skip_4
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r0
     movs	r5, #2
     add	r0, r5, #0
@@ -88,7 +88,7 @@ F_08021D78:
     beq	.L_skip_9
     b	.L_skip_10
 .L_skip_9:
-    ldr	r3, =0x0000562E
+    ldr	r3, =UnkRam_0202787E - PlayerDuelData
     add	r0, r2, r3
     ldrb	r0, [r0, #0]
     and	r1, r0
@@ -211,7 +211,7 @@ F_08021D78:
     orr	r1, r0
     strh	r1, [r2, #0]
     ldr	r0, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27

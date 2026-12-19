@@ -445,7 +445,7 @@ EffectBurn:
     mov	r0, r9
     lsl	r3, r0, #31
     mov	r4, ip
-    ldr	r1, =0x00002924
+    ldr	r1, =UnkRam_02024B74 - PlayerDuelData
     add	r1, r1, r5
     mov	ip, r1
 .L_loop:

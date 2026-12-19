@@ -14,7 +14,7 @@ F_0801C80C:
     movs	r0, #11
     add	r1, r6, #0
     mul	r1, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, r9
     add	r4, r1, r0
     movs	r5, #10
@@ -45,7 +45,7 @@ F_0801C80C:
     add	r4, r6, r7
 .L_loop_2:
     add	r0, r5, r6
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

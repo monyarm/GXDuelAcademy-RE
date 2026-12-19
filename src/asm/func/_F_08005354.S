@@ -116,7 +116,7 @@ F_08005354:
     bl	F_08029430
     bl	F_080E6DF4
     ldr	r2, =SysState
-    ldr	r3, =0x00000202
+    ldr	r3, =SysState_unk_202_0
     add	r1, r2, r3
     movs	r0, #2
     ldrb	r3, [r1, #0]

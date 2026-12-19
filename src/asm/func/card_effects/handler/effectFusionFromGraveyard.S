@@ -474,12 +474,12 @@ EffectFusionFromGraveyard:
     and	r0, r1
     cmp	r0, #5
     bne	.L_next_step97
-    ldr	r1, =0x0000020A
+    ldr	r1, =SysState_unk_20A
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #4
     bne	.L_next_step97
-    ldr	r2, =0x0000562E       @ tutorial message already shown (bit 1)
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData       @ tutorial message already shown (bit 1)
     add	r1, r3, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

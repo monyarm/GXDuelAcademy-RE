@@ -3,7 +3,7 @@
 F_0801EC6C:
     push	{r4, lr}
     ldr	r2, =UnkRam_020214E0
-    ldr	r0, =0x0000090D
+    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
     add	r4, r2, r0
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #25

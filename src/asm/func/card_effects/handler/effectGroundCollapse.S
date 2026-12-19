@@ -15,7 +15,7 @@ EffectGroundCollapse:
     add	r0, r0, r6
     mov	r8, r0
     ldr	r5, =PlayerDuelData
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r7, r5, r1
 .L_loop:
     mov	r1, r8

@@ -121,7 +121,7 @@ F_080A12F0:
     cmp	r0, #1
     bne	.L_skip_7
     ldr	r0, =RoomState
-    ldr	r2, =0x00000155
+    ldr	r2, =RoomState_unk_155
     add	r1, r0, r2
     movs	r0, #64
     ldrb	r2, [r1, #0]
@@ -131,7 +131,7 @@ F_080A12F0:
     .ltorg
 .L_skip_7:
     ldr	r0, =RoomState
-    ldr	r2, =0x00000155
+    ldr	r2, =RoomState_unk_155
     add	r1, r0, r2
     movs	r0, #65
     neg	r0, r0

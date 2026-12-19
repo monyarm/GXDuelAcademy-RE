@@ -41,7 +41,7 @@ F_080DDFF8:
     strh	r0, [r2, #0]
     add	r0, r3, #1
     strh	r0, [r5, #0]
-    ldr	r2, =0x00000414
+    ldr	r2, =UnkRam_03000684 - UnkRam_03000270
     add	r0, r4, r2
     add	r0, r1, r0
     strh	r6, [r0, #0]

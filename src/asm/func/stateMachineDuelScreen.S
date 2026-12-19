@@ -194,7 +194,7 @@ StateMachineDuelScreen:
     ldr	r0, =0x00008017
     bl	F_080220D4
     ldr	r4, =PlayerDuelData
-    ldr	r0, =0x00002AA6
+    ldr	r0, =PlayerDuelData_unk_2AA6_0
     add	r6, r4, r0
     movs	r3, #65
     neg	r3, r3
@@ -202,7 +202,7 @@ StateMachineDuelScreen:
     and	r3, r1
     movs	r0, #127
     and	r3, r0
-    ldr	r2, =0x00002AA5
+    ldr	r2, =PlayerDuelData_unk_2AA5_0
     add	r5, r4, r2
     sub	r0, #132
     ldrb	r1, [r5, #0]
@@ -214,12 +214,12 @@ StateMachineDuelScreen:
     neg	r1, r1
     and	r0, r1
     strb	r0, [r5, #0]
-    ldr	r1, =0x00002AEF
+    ldr	r1, =PlayerDuelData_unk_2AEF_0
     add	r0, r4, r1
     ldrb	r1, [r0, #0]
     and	r2, r1
     strb	r2, [r0, #0]
-    ldr	r2, =0x00002AA4
+    ldr	r2, =PlayerDuelData_unk_2AA4_0
     add	r5, r4, r2
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #25

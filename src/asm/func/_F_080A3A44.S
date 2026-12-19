@@ -11,7 +11,7 @@ F_080A3A44:
     movs	r7, #0
     ldr	r6, =UnkRam_0203B610
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x00003848
+    ldr	r1, =DuelPoints - BaseMemoryAddr
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     cmp	r4, r0

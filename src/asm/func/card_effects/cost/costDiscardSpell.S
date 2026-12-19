@@ -76,7 +76,7 @@ CostDiscardSpell:
     lsr	r0, r0, #31
     mul	r0, r6
     add	r0, r5, r0
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]

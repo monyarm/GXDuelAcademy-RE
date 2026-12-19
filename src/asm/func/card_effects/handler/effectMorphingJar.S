@@ -48,7 +48,7 @@ EffectMorphingJar:
     add	r4, r6, r1
 .L_loop:
     add	r0, r5, r6
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

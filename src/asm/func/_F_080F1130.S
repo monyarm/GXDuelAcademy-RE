@@ -11,7 +11,7 @@ F_080F1130:
     add	r0, r1, #0
     add	r1, r2, #0
     bl	Div
-    ldr	r1, =0x00000372
+    ldr	r1, =SoundDriver_unk_372
     add	r4, r4, r1
     strh	r0, [r4, #0]
     pop	{r4, r5}

@@ -34,7 +34,7 @@ ConditionContractWithExodia:
     add	r1, r0, #0
     mul	r1, r5
     add	r1, r7, r1
-    ldr	r4, =0x00002924
+    ldr	r4, =UnkRam_02024B74 - PlayerDuelData
     add	r4, ip
     add	r1, r1, r4
     movs	r0, #127
@@ -148,7 +148,7 @@ ConditionContractWithExodia:
     mov	r6, sl
     add	r3, r4, #0
     add	r4, r5, #0
-    ldr	r5, =0x00002824
+    ldr	r5, =UnkRam_02024A74 - PlayerDuelData
     add	r5, sl
 .L_loop_3:
     lsr	r0, r3, #31

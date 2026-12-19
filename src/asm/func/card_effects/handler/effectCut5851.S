@@ -36,7 +36,7 @@ EffectCut5851:
     add	r6, r1, #0
 .L_loop:
     add	r0, r4, r7
-    ldr	r2, =0x00002924
+    ldr	r2, =UnkRam_02024B74 - PlayerDuelData
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]

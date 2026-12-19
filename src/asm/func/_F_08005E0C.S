@@ -73,13 +73,13 @@ F_08005E0C:
     and	r2, r3
     strh	r2, [r0, #0]
     bl	F_08022B6C
-    ldr	r6, =0x0000562E
+    ldr	r6, =UnkRam_0202787E - PlayerDuelData
     add	r1, r4, r6
     movs	r0, #1
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =0x0000020A
+    ldr	r3, =SysState_unk_20A
     add	r0, r5, r3
     ldrh	r0, [r0, #0]
     bl	F_0807A0AC

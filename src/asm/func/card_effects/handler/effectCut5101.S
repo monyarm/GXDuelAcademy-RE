@@ -106,7 +106,7 @@ EffectCut5101:
     lsl	r1, r1, #3
     add	r2, r0, r1
     strb	r4, [r2, #0]
-    ldr	r3, =0x000007C7
+    ldr	r3, =UnkRam_020204C7 - EffectContext
     add	r1, r0, r3
     ldrb	r0, [r1, #0]
     cmp	r0, #0

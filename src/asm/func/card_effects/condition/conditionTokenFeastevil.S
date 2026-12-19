@@ -26,7 +26,7 @@ ConditionTokenFeastevil:
 .L_skip_2:
     movs	r4, #0
     ldr	r0, =PlayerDuelData
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r6, r0, r1
     movs	r5, #127
     movs	r3, #0

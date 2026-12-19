@@ -55,7 +55,7 @@ F_08027694:
     movs	r0, #198
     add	r1, r5, #0
     mul	r1, r0
-    ldr	r0, =0x000044B8
+    ldr	r0, =UnkRam_020044B8 - BaseMemoryAddr
     add	r0, ip
     add	r1, r1, r0
     mov	r0, r9

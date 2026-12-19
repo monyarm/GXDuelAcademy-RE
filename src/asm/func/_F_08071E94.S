@@ -28,7 +28,7 @@ F_08071E94:
     ldr	r0, =PlayerDuelData
     mov	r8, r0
 .L_loop:
-    ldr	r0, =0x0000561B
+    ldr	r0, =UnkRam_0202786B - PlayerDuelData
     add	r0, r8
     add	r0, r7, r0
     ldrb	r5, [r0, #0]
@@ -152,7 +152,7 @@ F_08071E94:
     ldr	r4, =PlayerDuelData
     ldr	r6, =card_number_to_id
 .L_loop_2:
-    ldr	r1, =0x0000561B
+    ldr	r1, =UnkRam_0202786B - PlayerDuelData
     add	r0, r4, r1
     add	r0, r7, r0
     ldrb	r5, [r0, #0]

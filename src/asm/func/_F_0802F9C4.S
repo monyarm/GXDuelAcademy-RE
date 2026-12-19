@@ -30,7 +30,7 @@ F_0802F9C4:
     cmp	r0, #0
     beq	.L_skip
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -72,7 +72,7 @@ F_0802F9C4:
     add	r0, r2, #0
     add	r0, r9
     ldr	r3, =PlayerDuelData
-    ldr	r6, =0x00005610
+    ldr	r6, =TargetSelect - PlayerDuelData
     add	r1, r3, r6
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -538,7 +538,7 @@ F_0802F9C4:
     add	r0, r3, #0
     add	r0, r9
     ldr	r6, =PlayerDuelData
-    ldr	r7, =0x00005610
+    ldr	r7, =TargetSelect - PlayerDuelData
     add	r1, r6, r7
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -784,7 +784,7 @@ F_0802F9C4:
     mov	sl, r3
     ldr	r4, [sp, #108]
     ldr	r0, =PlayerDuelData
-    ldr	r6, =0x00005610
+    ldr	r6, =TargetSelect - PlayerDuelData
     add	r5, r0, r6
     movs	r3, #1
 .L_loop_14:
@@ -898,7 +898,7 @@ F_0802F9C4:
     movs	r0, #11
     mul	r0, r4
     add	r0, r3, r0
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r1, [r0, #0]

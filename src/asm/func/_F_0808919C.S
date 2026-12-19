@@ -10,7 +10,7 @@ F_0808919C:
     ldr	r1, =CardListData
     movs	r6, #0
     movs	r5, #0
-    ldr	r2, =0x000070BE
+    ldr	r2, =CardListData_unk_70BE_0
     add	r0, r1, r2
     ldr	r2, =EffectContext
     mov	r9, r2
@@ -87,7 +87,7 @@ F_0808919C:
     cmp	r3, r0
     beq	.L_skip_3
 .L_skip_5:
-    ldr	r0, =0x0000078C
+    ldr	r0, =UnkRam_0202048C - EffectContext
     add	r0, r9
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23
@@ -187,7 +187,7 @@ F_0808919C:
     cmp	r1, r0
     blt	.L_skip_12
     ldr	r0, =EffectContext
-    ldr	r1, =0x00000808
+    ldr	r1, =UnkRam_02020508 - EffectContext
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     add	r1, sp, #4
@@ -197,7 +197,7 @@ F_0808919C:
     .ltorg
 .L_skip_9:
     ldr	r0, =EffectContext
-    ldr	r2, =0x00000808
+    ldr	r2, =UnkRam_02020508 - EffectContext
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     add	r1, sp, #4
@@ -280,7 +280,7 @@ F_0808919C:
 .L_skip_19:
     ldr	r4, =str_incorrect_fusion_material_for_5_s_7_sele
     ldr	r0, =EffectContext
-    ldr	r1, =0x00000808
+    ldr	r1, =UnkRam_02020508 - EffectContext
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
     movs	r0, #127
@@ -351,7 +351,7 @@ F_0808919C:
     add	r2, sp, #4
     bl	F_080046C4
     ldr	r1, =CardListScreen
-    ldr	r2, =0x000018EE
+    ldr	r2, =CardListScreen_unk_18EE_0
     add	r1, r1, r2
     movs	r0, #1
     ldrb	r2, [r1, #0]

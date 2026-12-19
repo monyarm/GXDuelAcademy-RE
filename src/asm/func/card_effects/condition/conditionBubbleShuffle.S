@@ -9,7 +9,7 @@ ConditionBubbleShuffle:
     ldr	r5, =PlayerDuelData
     ldrb	r0, [r0, #0]
     lsl	r6, r0, #31
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, r1, r5
     mov	r8, r1
     add	r7, r0, #0
@@ -66,7 +66,7 @@ ConditionBubbleShuffle:
     movs	r4, #0
     ldr	r5, =PlayerDuelData
     lsl	r6, r7, #31
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r7, r5, r1
 .L_loop_2:
     lsr	r1, r6, #31

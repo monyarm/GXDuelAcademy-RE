@@ -26,7 +26,7 @@ EffectReload:
     movs	r4, #0
     cmp	r4, r6
     bge	.L_skip_2
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r7, r7, r1
 .L_loop:
     ldrb	r1, [r5, #0]

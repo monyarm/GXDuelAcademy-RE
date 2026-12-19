@@ -6,7 +6,7 @@ F_080E67A4:
     push	{r7}
     movs	r6, #0
     ldr	r4, =BaseMemoryAddr
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r7, r4, r0
     ldr	r0, [r7, #0]
     movs	r1, #7
@@ -19,7 +19,7 @@ F_080E67A4:
     beq	.L_skip_2
     b	.L_skip_3
 .L_skip_2:
-    ldr	r1, =0x0000384D
+    ldr	r1, =UnkRam_0200384D - BaseMemoryAddr
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -36,7 +36,7 @@ F_080E67A4:
     bl	__umodsi3
     cmp	r0, #1
     bne	.L_skip_4
-    ldr	r3, =0x0000384D
+    ldr	r3, =UnkRam_0200384D - BaseMemoryAddr
     add	r1, r4, r3
     movs	r0, #48
     ldrb	r1, [r1, #0]
@@ -62,7 +62,7 @@ F_080E67A4:
     ldr	r1, =0x00004F04
     add	r0, r5, r1
     ldrh	r4, [r0, #0]
-    ldr	r2, =0x00003844
+    ldr	r2, =WeekDay - BaseMemoryAddr
     add	r0, r7, r2
     ldr	r0, [r0, #0]
     movs	r1, #7
@@ -88,7 +88,7 @@ F_080E67A4:
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30
-    ldr	r3, =0x0000384D
+    ldr	r3, =UnkRam_0200384D - BaseMemoryAddr
     add	r2, r7, r3
     lsr	r1, r1, #26
     movs	r0, #49
@@ -104,14 +104,14 @@ F_080E67A4:
     cmp	r1, #0
     bne	.L_skip_7
     ldr	r4, =BaseMemoryAddr
-    ldr	r2, =0x00003844
+    ldr	r2, =WeekDay - BaseMemoryAddr
     add	r0, r4, r2
     ldr	r0, [r0, #0]
     movs	r1, #7
     bl	__umodsi3
     movs	r1, #5
     sub	r6, r1, r0
-    ldr	r3, =0x0000384D
+    ldr	r3, =UnkRam_0200384D - BaseMemoryAddr
     add	r2, r4, r3
     movs	r0, #49
     neg	r0, r0
@@ -163,7 +163,7 @@ F_080E67A4:
     .ltorg
 .L_skip_9:
     ldr	r0, =BaseMemoryAddr
-    ldr	r7, =0x0000384D
+    ldr	r7, =UnkRam_0200384D - BaseMemoryAddr
     add	r3, r0, r7
     ldrb	r2, [r3, #0]
     lsl	r0, r2, #26
@@ -276,13 +276,13 @@ F_080E67A4:
 .L_skip_14:
     movs	r0, #84
     bl	F_080E6A78
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r1, r4, r0
     ldr	r0, [r1, #0]
     add	r0, r0, r6
     str	r0, [r1, #0]
     ldr	r1, =SysState
-    ldr	r2, =0x00000222
+    ldr	r2, =SysState_unk_222_0
     add	r1, r1, r2
     movs	r0, #2
     neg	r0, r0

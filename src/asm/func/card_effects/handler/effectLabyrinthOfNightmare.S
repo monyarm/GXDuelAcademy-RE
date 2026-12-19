@@ -14,7 +14,7 @@ EffectLabyrinthOfNightmare:
     cmp	r0, #12
     bne	.L_skip
     ldr	r2, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r2, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30

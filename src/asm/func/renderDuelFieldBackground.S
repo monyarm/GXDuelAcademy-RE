@@ -112,7 +112,7 @@ RenderDuelFieldBackground:
     bne	.L_skip_6
     ldr	r2, =scene_card_list_filters
 .L_skip_6:
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r1, r4, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]

@@ -3,14 +3,14 @@
 F_080B5014:
     push	{r4, r5, lr}
     ldr	r4, =CardListScreen
-    ldr	r0, =0x00001822
+    ldr	r0, =CardListScreen_unk_1822_0
     add	r1, r4, r0
     movs	r0, #64
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =0x00001818
+    ldr	r1, =CardListScreen_unk_1818_0
     add	r0, r4, r1
     movs	r1, #63
     neg	r1, r1
@@ -52,7 +52,7 @@ F_080B5014:
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r1, r4, r2
     movs	r0, #63
     neg	r0, r0

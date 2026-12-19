@@ -6,7 +6,7 @@ F_0801C9B0:
     ldrh	r0, [r1, #0]
     lsr	r4, r0, #15
     add	r2, r4, #0
-    ldr	r3, =0x0000090D
+    ldr	r3, =UnkRam_02021DED - UnkRam_020214E0
     add	r5, r1, r3
     ldrb	r3, [r5, #0]
     lsl	r0, r3, #25
@@ -90,7 +90,7 @@ F_0801C9B0:
     cmp	r0, #0
     beq	.L_skip_6
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r1, [r1, #0]

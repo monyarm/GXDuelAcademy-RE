@@ -6,7 +6,7 @@ F_080086EC:
     lsl	r1, r0
     lsr	r1, r1, #16
     ldr	r0, =DuelState
-    ldr	r2, =0x0000063C
+    ldr	r2, =DuelState_unk_63C_0
     add	r0, r0, r2
     ldrh	r2, [r0, #0]
     bic	r2, r1

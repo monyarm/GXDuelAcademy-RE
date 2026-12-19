@@ -24,7 +24,7 @@ ConditionFinalDestiny:
     orr	r0, r2
     cmp	r6, r0
     bge	.L_skip
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r1, r7
     mov	r8, r1
     mov	r2, ip

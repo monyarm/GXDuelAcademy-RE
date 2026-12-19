@@ -25,7 +25,7 @@ F_0802D23C:
     mul	r7, r0
     add	r0, r7, #0
     add	r0, r8
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, r9
     add	r0, r0, r1
     ldrb	r3, [r0, #0]

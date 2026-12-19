@@ -28,6 +28,7 @@ src/asm/gba.inc instead (REG_DISPCNT, OBJ_PLTT + 0x40, VRAM + 0x4040 ...).
   python3 tools/name_literals.py --ram [--dry-run]   (exact RAM names of const.inc)
   python3 tools/name_literals.py --placeholders      (UnkRam_<ADDR> for the rest)
   python3 tools/name_literals.py --cards [--dry-run] (card ids -> CARD_<slug>)
+  python3 tools/name_literals.py --fields [--dry-run] (offsets into RAM blocks)
 
 --placeholders gives every RAM literal still raw an `UnkRam_<ADDR>` name in
 the marked "unidentified" section of const.inc (regenerated each time), then
@@ -350,6 +351,136 @@ def cards(dry_run: bool) -> int:
     return 0
 
 
+ADD_OPS = re.compile(r'^adds?\s+(\w+),\s*(\w+)(?:,\s*(\w+))?$')
+
+
+def _writes(line: str) -> str | None:
+    """The register an instruction line writes, if any."""
+    m = re.match(r'([a-z]+)\w*\s+(\w+),', line)
+    if m and not line.startswith(('str', 'cmp', 'cmn', 'tst')):
+        return m[2]
+    return None
+
+
+def field_offsets(lines: list, ram_names: dict, ram_values: dict, offsets: dict) -> list:
+    """[(line index, new literal)] for `ldr rO, =N` whose N is added to a register holding
+    a RAM block's address (`ldr rB, =Block`, a few lines before, not changed since):
+    `Name - Block` when Block + N is a named RAM address, else `Block_<field>` when a
+    field of Block's struct starts at N."""
+    # like tools/ram_inventory.py: no control flow (a register keeps its block across
+    # labels inside the function), r0-r3/r12 die at calls, `mov` copies
+    base, out = {}, []
+    for i, raw in enumerate(lines):
+        s = raw.split('@')[0].strip()
+        if not s:
+            continue
+        if re.match(r'[A-Za-z_]\w*:', s):      # a global label: another function's entry
+            base = {}
+            continue
+        if s.startswith(('bl ', 'bx ')):
+            for r in ('r0', 'r1', 'r2', 'r3', 'r12', 'ip'):
+                base.pop(r, None)
+            continue
+        m = re.match(r'movs?\s+(\w+),\s*(\w+)$', s)
+        if m and not m[2].startswith('#'):
+            base[m[1]] = base.get(m[2])
+            continue
+        m = re.match(r'ldr\s+(\w+),\s*=\s*([A-Za-z_]\w*)$', s)
+        if m:
+            base[m[1]] = m[2] if m[2] in ram_values else None
+            continue
+        m = POOL.match(raw)
+        if m and not raw.lstrip().startswith('@'):
+            reg, n = m[2], int(m[3], 0)
+            changed = set()
+            for t in lines[i + 1:i + 7]:
+                t = t.split('@')[0].strip()
+                if not t or t.endswith(':') or t.startswith(('b', 'pop')) and not t.startswith('bic'):
+                    break   # the add follows the load directly in agbcc's output
+                a = ADD_OPS.match(t)
+                srcs = ([a[2], a[3]] if a and a[3] else [a[1], a[2]]) if a else []
+                if reg in srcs:
+                    other = [x for x in srcs if x != reg]
+                    blk = base.get(other[0]) if other and other[0] not in changed else None
+                    if blk:
+                        target = ram_values[blk] + n
+                        name = ram_names.get(target)
+                        if name and name != blk:
+                            out.append((i, f'{name} - {blk}'))
+                        elif n in offsets.get(blk, {}):
+                            out.append((i, offsets[blk][n]))
+                    break
+                if re.search(rf'\b{reg}\b', t):
+                    break
+                w = _writes(t)
+                if w:
+                    changed.add(w)
+            base[reg] = None
+            continue
+        w = _writes(s)
+        if w:
+            base[w] = None
+    return out
+
+
+def same_pool_spelling(lines: list, hits: list, values: dict) -> list:
+    """The hits whose value every `ldr =` of that value in the same pool (up to the next
+    `.ltorg`/`.pool`) spells alike after the rewrite: GAS shares a pool entry only between
+    identical expressions, so two spellings of one value would add a word."""
+    new = dict(hits)
+    spell, pool, seg = {}, [], 0
+    for i, raw in enumerate(lines):
+        s = raw.split('@')[0].strip()
+        if s in ('.ltorg', '.pool'):
+            seg += 1
+            continue
+        m = re.match(r'ldr\s+\w+,\s*=\s*(.+?)\s*$', s)
+        if not m:
+            continue
+        text = new.get(i, m[1])
+        if i in new:
+            v = int(POOL.match(raw)[3], 0)
+        else:
+            try:
+                v = int(text, 0)
+            except ValueError:
+                v = values.get(text)
+        if v is not None:
+            spell.setdefault((seg, v), set()).add(text)
+            pool.append((i, seg, v))
+    keep = {i for i, seg, v in pool if i in new and len(spell[(seg, v)]) == 1}
+    return [(i, lit) for i, lit in hits if i in keep]
+
+
+def fields(dry_run: bool) -> int:
+    """Literal offsets added to a RAM block's address -> RAM names / struct field names."""
+    from gxda import structs
+    import ram_inventory
+    cv = ram_inventory.consts()
+    ram_values = {n: v for n, v in cv.items() if _is_ram(v)}
+    ram_names = {}
+    for n, v in sorted(ram_values.items()):     # a real name beats an UnkRam_ placeholder
+        if v not in ram_names or ram_names[v].startswith('UnkRam_') and not n.startswith('UnkRam_'):
+            ram_names[v] = n
+    offsets = structs.offsets()
+    structs.write()
+    values = dict(cv)
+    for names in offsets.values():
+        values.update({n: off for off, n in names.items()})
+    done = 0
+    for path in sorted(glob.glob(os.path.join(paths.FUNC_DIR, '**', '*.S'), recursive=True)):
+        lines = open(path).read().split('\n')
+        hits = same_pool_spelling(lines, field_offsets(lines, ram_names, ram_values, offsets), values)
+        for i, lit in hits:
+            m = POOL.match(lines[i])
+            lines[i] = m[1] + lit + m[4]
+        done += len(hits)
+        if hits and not dry_run:
+            open(path, 'w').write('\n'.join(lines))
+    print(f'{done} block offsets named')
+    return 0
+
+
 def files() -> list:
     return (sorted(glob.glob(os.path.join(paths.FUNC_DIR, '**', '*.S'), recursive=True))
             + sorted(glob.glob(os.path.join(paths.ASM_DIR, 'data', '**', '*.S'), recursive=True)))
@@ -364,7 +495,10 @@ def main() -> int:
     ap.add_argument('--ram', action='store_true')
     ap.add_argument('--placeholders', action='store_true')
     ap.add_argument('--cards', action='store_true')
+    ap.add_argument('--fields', action='store_true')
     args = ap.parse_args()
+    if args.fields:
+        return fields(args.dry_run)
     if args.hardware:
         return hardware(args.dry_run)
     if args.ram:

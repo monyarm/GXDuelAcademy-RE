@@ -8,7 +8,7 @@ ConditionDaedalus:
     lsr	r2, r2, #31
     movs	r3, #11
     mul	r2, r3
-    ldr	r4, =0x0000561A
+    ldr	r4, =UnkRam_0202786A - PlayerDuelData
     add	r3, r5, r4
     add	r2, r2, r3
     ldrb	r4, [r2, #0]

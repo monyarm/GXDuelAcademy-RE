@@ -36,7 +36,7 @@ EffectInfernoTempest:
 .L_loop:
     mov	r1, r9
     add	r0, r4, r1
-    ldr	r1, =0x000028A4
+    ldr	r1, =UnkRam_02024AF4 - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -101,7 +101,7 @@ EffectInfernoTempest:
 .L_loop_2:
     mov	r2, r8
     add	r0, r4, r2
-    ldr	r3, =0x00002924
+    ldr	r3, =UnkRam_02024B74 - PlayerDuelData
     add	r1, r5, r3
     add	r0, r0, r1
     ldrb	r3, [r0, #0]

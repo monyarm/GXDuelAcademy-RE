@@ -9,7 +9,7 @@ ConditionOjamaDeltaHurricane:
     lsl	r6, r0, #31
     ldr	r0, =card_number_to_id
     mov	ip, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r7, r5, r0
 .L_loop:
     lsr	r1, r6, #31

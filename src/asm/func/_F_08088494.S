@@ -36,7 +36,7 @@ F_08088494:
     mov	sl, r1
     cmp	r0, #0
     bge	.L_skip
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r0, sl
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -57,7 +57,7 @@ F_08088494:
     movs	r0, #5
 .L_skip_3:
     add	r6, r0, #0
-    ldr	r0, =0x00001804
+    ldr	r0, =CardListScreen_unk_1804_0
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14
@@ -161,7 +161,7 @@ F_08088494:
     mov	sl, r6
     cmp	r0, #0
     bge	.L_skip_10
-    ldr	r1, =0x0000180C
+    ldr	r1, =CardListScreen_unk_180C_0
     add	r0, r6, r1
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -188,7 +188,7 @@ F_08088494:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r4, r0, #0
-    ldr	r3, =0x00001804
+    ldr	r3, =CardListScreen_unk_1804_0
     add	r3, sl
     ldr	r1, =0x00000FFF
     and	r1, r4
@@ -218,7 +218,7 @@ F_08088494:
     add	r0, r4, r5
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r0, =0x00001804
+    ldr	r0, =CardListScreen_unk_1804_0
     add	r3, r6, r0
     ldr	r1, =0x00000FFF
     and	r1, r4

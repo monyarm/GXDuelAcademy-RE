@@ -87,7 +87,7 @@ CanTargetARivalAppears:
     lsr	r1, r0, #31
     mul	r1, r5
     add	r1, r7, r1
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r2, r9
     mov	r8, r2
     add	r1, r8

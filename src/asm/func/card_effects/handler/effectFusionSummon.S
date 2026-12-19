@@ -427,7 +427,7 @@ EffectFusionSummon:
     ldr	r4, =card_number_to_id
     ldr	r3, =PlayerDuelData
     ldr	r0, =EffectContext
-    ldr	r1, =0x00000808
+    ldr	r1, =UnkRam_02020508 - EffectContext
     add	r5, r0, r1
     ldrb	r2, [r5, #0]
     movs	r0, #127
@@ -553,12 +553,12 @@ EffectFusionSummon:
     and	r0, r1
     cmp	r0, #5
     bne	.L_skip_24
-    ldr	r1, =0x0000020A
+    ldr	r1, =SysState_unk_20A
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #4
     bne	.L_skip_24
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r3, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

@@ -7,7 +7,7 @@ F_080AF698:
     lsl	r0, r0, #21
     lsr	r4, r0, #21
     ldr	r2, =CardListScreen
-    ldr	r0, =0x000018D8
+    ldr	r0, =CardListScreen_unk_18D8_0
     add	r1, r2, r0
     movs	r6, #1
     add	r0, r6, #0
@@ -64,7 +64,7 @@ F_080AF698:
 .L_skip_4:
     add	r4, r1, r0
     ldr	r0, =CardListScreen
-    ldr	r1, =0x00001810
+    ldr	r1, =CardListScreen_unk_1810
     add	r0, r0, r1
     ldr	r3, [r0, #0]
     movs	r0, #1

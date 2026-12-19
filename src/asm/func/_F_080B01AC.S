@@ -23,7 +23,7 @@ F_080B01AC:
     str	r1, [r2, #0]
     movs	r1, #0
     str	r1, [r0, #0]
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r2, r4, r0
     movs	r0, #63
     neg	r0, r0
@@ -32,12 +32,12 @@ F_080B01AC:
     movs	r1, #2
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x00001810
+    ldr	r0, =CardListScreen_unk_1810
     add	r1, r4, r0
     ldr	r0, =F_080AD53C + 0xA9
 .L_loop:
     str	r0, [r1, #0]
-    ldr	r1, =0x00001814
+    ldr	r1, =CardListScreen_unk_1814
     add	r4, r4, r1
     ldr	r0, =F_080B2F24+1
     str	r0, [r4, #0]

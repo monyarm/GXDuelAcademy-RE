@@ -75,7 +75,7 @@ EffectTrickysMagic4:
     movs	r0, #126
     b	.L_return
 .L_skip_4:
-    ldr	r1, =0x000007C7
+    ldr	r1, =UnkRam_020204C7 - EffectContext
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #0

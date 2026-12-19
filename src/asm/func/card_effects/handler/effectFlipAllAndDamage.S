@@ -38,7 +38,7 @@ EffectFlipAllAndDamage:
     mul	r4, r6
 .L_loop:
     add	r0, r5, r4
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -94,7 +94,7 @@ EffectFlipAllAndDamage:
     movs	r0, #11
     mul	r0, r6
     add	r0, r5, r0
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r3, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]

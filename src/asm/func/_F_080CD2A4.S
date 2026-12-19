@@ -7,13 +7,13 @@ F_080CD2A4:
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	r1, sp
     bl	F_080DCA00
     ldr	r1, =SysState
-    ldr	r3, =0x00000222
+    ldr	r3, =SysState_unk_222_0
     add	r2, r1, r3
     movs	r0, #33
     neg	r0, r0
@@ -33,7 +33,7 @@ F_080CD2A4:
     cmp	r0, #1
     beq	.L_skip
     ldr	r4, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r5, r4, r1
     ldr	r0, [r5, #0]
     movs	r1, #7
@@ -126,7 +126,7 @@ F_080CD2A4:
     beq	.L_skip_6
 .L_skip_5:
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     ldr	r1, [sp, #4]
@@ -149,14 +149,14 @@ F_080CD2A4:
     bl	F_080E6A78
 .L_skip_2:
     ldr	r4, =BaseMemoryAddr
-    ldr	r3, =0x00003844
+    ldr	r3, =WeekDay - BaseMemoryAddr
     add	r0, r4, r3
     ldr	r0, [r0, #0]
     movs	r1, #7
     bl	__umodsi3
     cmp	r0, #6
     bne	.L_skip_7
-    ldr	r0, =0x0000384D
+    ldr	r0, =UnkRam_0200384D - BaseMemoryAddr
     add	r1, r4, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]
@@ -166,14 +166,14 @@ F_080CD2A4:
     bl	F_080BDA90
 .L_skip_7:
     ldr	r4, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     movs	r1, #7
     bl	__umodsi3
     cmp	r0, #1
     bne	.L_skip_8
-    ldr	r3, =0x0000384D
+    ldr	r3, =UnkRam_0200384D - BaseMemoryAddr
     add	r1, r4, r3
     movs	r0, #48
     ldrb	r1, [r1, #0]

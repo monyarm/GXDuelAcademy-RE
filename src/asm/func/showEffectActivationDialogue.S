@@ -51,7 +51,7 @@ ShowEffectActivationDialogue:
     b	.L_skip_2
 .L_skip_5:
     ldr	r1, =DuelState
-    ldr	r0, =0x0000063C
+    ldr	r0, =DuelState_unk_63C_0
     add	r1, r1, r0
     add	r0, r3, #0
     ldrh	r1, [r1, #0]
@@ -61,7 +61,7 @@ ShowEffectActivationDialogue:
     b	.L_skip_2
 .L_skip_4:
     ldr	r0, =DuelState
-    ldr	r1, =0x0000063C
+    ldr	r1, =DuelState_unk_63C_0
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
     orr	r2, r3
@@ -163,7 +163,7 @@ ShowEffectActivationDialogue:
     and	r0, r5
     cmp	r0, #2
     bne	.L_skip_9
-    ldr	r1, =0x0000020A
+    ldr	r1, =SysState_unk_20A
     add	r0, r6, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #80

@@ -32,7 +32,7 @@ EffectSandGambler:
     .ltorg
 .L_skip_2:
     ldr	r6, =PlayerDuelData
-    ldr	r1, =0x00005656
+    ldr	r1, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r6, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -42,7 +42,7 @@ EffectSandGambler:
     bl	CleanupCardActions
     movs	r4, #0
     movs	r7, #1
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r6, r6, r0
 .L_loop:
     ldrb	r1, [r5, #0]

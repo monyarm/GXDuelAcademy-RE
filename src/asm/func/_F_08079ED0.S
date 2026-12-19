@@ -8,7 +8,7 @@ F_08079ED0:
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x00000818
+    ldr	r0, =PromptState_unk_818
     add	r4, r1, r0
     ldrb	r0, [r4, #0]
     cmp	r0, #1
@@ -58,7 +58,7 @@ F_08079ED0:
     cmp	r0, #0
     beq	.L_skip_7
     ldr	r0, =PromptState
-    ldr	r1, =0x00000818
+    ldr	r1, =PromptState_unk_818
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r1, #1

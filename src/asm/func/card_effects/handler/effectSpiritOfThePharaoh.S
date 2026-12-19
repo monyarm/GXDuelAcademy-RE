@@ -106,7 +106,7 @@ EffectSpiritOfThePharaoh:
     .ltorg
 .L_case_4:
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -179,7 +179,7 @@ EffectSpiritOfThePharaoh:
     add	r0, r1, #0
     bl	F_080220D4
     ldr	r1, =EffectContext
-    ldr	r0, =0x000007C7
+    ldr	r0, =UnkRam_020204C7 - EffectContext
     add	r1, r1, r0
     ldrb	r0, [r1, #0]
     add	r0, #1

@@ -14,7 +14,7 @@ EffectSecretBarrel:
     mov	ip, r0
     ldrb	r3, [r3, #0]
     lsl	r2, r3, #31
-    ldr	r7, =0x00005610
+    ldr	r7, =TargetSelect - PlayerDuelData
     add	r7, ip
     movs	r6, #1
     movs	r4, #11

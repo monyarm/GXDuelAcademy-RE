@@ -56,11 +56,11 @@ F_080D5458:
     .ltorg
 .L_case_6:
     ldr	r0, =CardListScreen
-    ldr	r1, =0x000018EC
+    ldr	r1, =CardListScreen_unk_18EC
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     ldr	r2, =CardListData
-    ldr	r3, =0x000070C0
+    ldr	r3, =CardListData_unk_70C0_0
     add	r1, r2, r3
     ldr	r1, [r1, #0]
     lsl	r1, r1, #12
@@ -77,7 +77,7 @@ F_080D5458:
     .ltorg
 .L_case_5:
     ldr	r1, =CardListScreen
-    ldr	r0, =0x000018E4
+    ldr	r0, =CardListScreen_unk_18E4_0
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r1, [r1, #0]

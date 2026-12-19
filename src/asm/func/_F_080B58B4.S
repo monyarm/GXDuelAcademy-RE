@@ -12,7 +12,7 @@ F_080B58B4:
     mul	r0, r1
     add	r6, r0, r2
     ldr	r1, =CardListScreen
-    ldr	r2, =0x00001901
+    ldr	r2, =CardListScreen_unk_1901
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     add	r5, r1, #0
@@ -102,7 +102,7 @@ F_080B58B4:
     cmp	r0, #0
     beq	.L_return
     ldr	r0, =CardListScreen
-    ldr	r2, =0x00001901
+    ldr	r2, =CardListScreen_unk_1901
     add	r0, r0, r2
     movs	r1, #2
     strb	r1, [r0, #0]
@@ -113,7 +113,7 @@ F_080B58B4:
     cmp	r0, #0
     beq	.L_return
     ldr	r0, =CardListScreen
-    ldr	r1, =0x00001901
+    ldr	r1, =CardListScreen_unk_1901
     add	r0, r0, r1
     movs	r1, #3
     strb	r1, [r0, #0]
@@ -125,14 +125,14 @@ F_080B58B4:
     cmp	r0, #0
     beq	.L_return
     ldr	r4, =CardListScreen
-    ldr	r2, =0x000018D8
+    ldr	r2, =CardListScreen_unk_18D8_0
     add	r1, r4, r2
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r1, =0x000018DA
+    ldr	r1, =CardListScreen_unk_18DA
     add	r0, r4, r1
     ldrb	r1, [r0, #0]
     movs	r0, #1
@@ -141,7 +141,7 @@ F_080B58B4:
     bl	F_080BA09C
     movs	r0, #0
     bl	F_080B8B58
-    ldr	r2, =0x00001901
+    ldr	r2, =CardListScreen_unk_1901
     add	r1, r4, r2
     movs	r0, #4
     strb	r0, [r1, #0]
@@ -153,11 +153,11 @@ F_080B58B4:
     cmp	r0, #0
     beq	.L_return
     ldr	r1, =CardListScreen
-    ldr	r0, =0x00001901
+    ldr	r0, =CardListScreen_unk_1901
     add	r2, r1, r0
     movs	r0, #0
     strb	r0, [r2, #0]
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r1, r1, r2
     sub	r0, #63
     ldrb	r2, [r1, #0]

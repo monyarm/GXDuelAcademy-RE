@@ -224,7 +224,7 @@ F_080EE254:
     movs	r0, #79
     bl	F_080E6A4C
     ldr	r0, =MapScreen
-    ldr	r4, =0x00001538
+    ldr	r4, =MapScreen_unk_1538
     add	r0, r0, r4
     ldr	r1, =F_0809FD74+1
     str	r1, [r0, #0]
@@ -233,7 +233,7 @@ F_080EE254:
     .ltorg
 .L_skip_17:
     ldr	r0, =SysState
-    ldr	r2, =0x00000212
+    ldr	r2, =SysState_unk_212
     add	r1, r0, r2
     movs	r7, #0
     strh	r5, [r1, #0]
@@ -249,7 +249,7 @@ F_080EE254:
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_19
-    ldr	r4, =0x00001538
+    ldr	r4, =MapScreen_unk_1538
     add	r1, r6, r4
     ldr	r0, =F_0809FD74+1
     str	r0, [r1, #0]
@@ -258,10 +258,10 @@ F_080EE254:
     .ltorg
 .L_skip_19:
     ldr	r4, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r4, r1
     ldr	r0, [r0, #0]
-    ldr	r2, =0x0000384D
+    ldr	r2, =UnkRam_0200384D - BaseMemoryAddr
     add	r1, r4, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26
@@ -283,14 +283,14 @@ F_080EE254:
     strb	r0, [r1, #0]
     bl	F_080E6EF8
 .L_skip_20:
-    ldr	r3, =0x00001538
+    ldr	r3, =MapScreen_unk_1538
     add	r0, r6, r3
     str	r7, [r0, #0]
 .L_skip_18:
     movs	r5, #0
     ldr	r7, =SysState
     movs	r1, #0
-    ldr	r4, =0x00000216
+    ldr	r4, =SysState_unk_216
     add	r0, r7, r4
 .L_loop_2:
     strh	r1, [r0, #0]

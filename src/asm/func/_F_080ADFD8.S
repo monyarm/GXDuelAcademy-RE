@@ -26,7 +26,7 @@ F_080ADFD8:
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     ldr	r0, =CardListScreen
-    ldr	r1, =0x0000180C
+    ldr	r1, =CardListScreen_unk_180C_0
     add	r0, r0, r1
     movs	r1, #30
     ldrb	r0, [r0, #0]

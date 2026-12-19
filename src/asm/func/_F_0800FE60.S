@@ -21,7 +21,7 @@ F_0800FE60:
     cmp	r3, r0
     bge	.L_skip
     add	r0, r3, r2
-    ldr	r1, =0x000029A4
+    ldr	r1, =PlayerDuelData_unk_29A4_0
     add	r1, ip
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

@@ -2,7 +2,7 @@
 .thumb
 F_08005604:
     ldr	r0, =SysState
-    ldr	r1, =0x0000020A
+    ldr	r1, =SysState_unk_20A
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0

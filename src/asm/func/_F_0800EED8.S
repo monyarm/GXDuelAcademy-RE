@@ -60,7 +60,7 @@ F_0800EED8:
     and	r2, r0
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r0, r8
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30

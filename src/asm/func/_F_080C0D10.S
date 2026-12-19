@@ -26,7 +26,7 @@ F_080C0D10:
     b	.L_return
 .L_skip_3:
     ldr	r4, =CardListScreen
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r0, r4, r2
     movs	r1, #2
     neg	r1, r1
@@ -51,7 +51,7 @@ F_080C0D10:
     orr	r0, r1
     strb	r0, [r7, #0]
     ldr	r2, =CardListData
-    ldr	r3, =0x000070C0
+    ldr	r3, =CardListData_unk_70C0_0
     add	r0, r2, r3
     ldr	r1, [r0, #0]
     movs	r0, #3
@@ -131,7 +131,7 @@ F_080C0D10:
     add	r0, r6, #0
     bl	FastClearMemory
     bl	F_080BF8FC
-    ldr	r3, =0x00001810
+    ldr	r3, =CardListScreen_unk_1810
     add	r1, r6, r3
     ldr	r0, =F_080C10B0 + 0x255
     str	r0, [r1, #0]
@@ -148,7 +148,7 @@ F_080C0D10:
     ldrb	r0, [r7, #1]
     lsl	r2, r0, #28
     ldr	r1, =CardListData
-    ldr	r3, =0x000070C0
+    ldr	r3, =CardListData_unk_70C0_0
     add	r1, r1, r3
     mov	r8, r1
     lsr	r2, r2, #30
@@ -227,7 +227,7 @@ F_080C0D10:
     lsl	r0, r0, #5
     add	r2, r2, r0
     ldr	r1, =CardListData
-    ldr	r3, =0x000012E8
+    ldr	r3, =CardListData_unk_12E8
     add	r0, r1, r3
     add	r2, r2, r0
     ldrh	r2, [r2, #0]

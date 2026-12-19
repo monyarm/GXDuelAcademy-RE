@@ -62,14 +62,14 @@ F_080C1A1C:
     movs	r2, #128
     bl	LoadDataInWordChuncks
     ldr	r0, =CardListData
-    ldr	r1, =0x000070C0
+    ldr	r1, =CardListData_unk_70C0_0
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
     lsr	r0, r0, #24
     bl	F_080C13CC
     ldr	r1, =CardListScreen
-    ldr	r2, =0x00001804
+    ldr	r2, =CardListScreen_unk_1804_0
     add	r1, r1, r2
     movs	r0, #32
     ldrb	r1, [r1, #0]
@@ -85,7 +85,7 @@ F_080C1A1C:
     movs	r0, #1
     bl	F_080C1508
     ldr	r2, =CardListData
-    ldr	r3, =0x000070C0
+    ldr	r3, =CardListData_unk_70C0_0
     add	r5, r2, r3
     ldr	r0, [r5, #0]
     lsl	r0, r0, #12

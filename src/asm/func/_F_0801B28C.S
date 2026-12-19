@@ -8,7 +8,7 @@ F_0801B28C:
     cmp	r6, #0
     ble	.L_skip
     ldr	r0, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     lsl	r0, r1, #30
@@ -94,7 +94,7 @@ F_0801B28C:
 .L_loop:
     mov	r1, r9
     add	r0, r4, r1
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]

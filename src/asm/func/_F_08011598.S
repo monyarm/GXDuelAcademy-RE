@@ -37,7 +37,7 @@ F_08011598:
     bge	.L_skip
     mov	sl, r5
     add	r5, r1, #0
-    ldr	r6, =0x00002924
+    ldr	r6, =UnkRam_02024B74 - PlayerDuelData
     add	r6, ip
     mov	r8, r3
     ldr	r0, =0xFFFFF00F

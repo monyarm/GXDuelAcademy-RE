@@ -38,7 +38,7 @@ EffectValkyrionTheMagnaWarrior:
     bl	F_08033BE0
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =0x000007C7
+    ldr	r0, =UnkRam_020204C7 - EffectContext
     add	r0, r8
     strb	r5, [r0, #0]
     ldrb	r0, [r4, #0]
@@ -68,7 +68,7 @@ EffectValkyrionTheMagnaWarrior:
     lsr	r0, r0, #31
     mul	r0, r3
     add	r0, r7, r0
-    ldr	r1, =0x00002924
+    ldr	r1, =UnkRam_02024B74 - PlayerDuelData
     add	r1, r9
     add	r0, r0, r1
     ldrb	r5, [r0, #0]

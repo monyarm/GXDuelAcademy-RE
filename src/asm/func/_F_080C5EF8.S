@@ -7,7 +7,7 @@ F_080C5EF8:
     push	{r6, r7}
     sub	sp, #4
     ldr	r1, =SysState
-    ldr	r0, =0x00000222
+    ldr	r0, =SysState_unk_222_0
     add	r1, r1, r0
     movs	r0, #64
     ldrb	r1, [r1, #0]

@@ -61,7 +61,7 @@ EffectFieldSpell:
     mov	r2, r9
     mul	r2, r0
     add	r0, r2, #0
-    ldr	r1, =0x0000561A
+    ldr	r1, =UnkRam_0202786A - PlayerDuelData
     add	r1, sl
     add	r0, r0, r1
     ldrb	r5, [r0, #0]

@@ -6,7 +6,7 @@ F_080878CC:
     movs	r5, #0
     ldr	r2, =CardListScreen
 .L_loop:
-    ldr	r1, =0x0000181C
+    ldr	r1, =CardListScreen_unk_181C_0
     add	r0, r2, r1
     ldr	r0, [r0, #0]
     lsr	r0, r5

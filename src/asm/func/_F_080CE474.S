@@ -59,7 +59,7 @@ F_080CE474:
     cmp	r0, #9
     bhi	.L_skip_5
     ldr	r2, =SysState
-    ldr	r0, =0x00000212
+    ldr	r0, =SysState_unk_212
     add	r1, r2, r0
     ldr	r0, =0x000003F1
     strh	r0, [r1, #0]
@@ -71,7 +71,7 @@ F_080CE474:
     movs	r1, #1
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r0, =0x0000020E
+    ldr	r0, =SysState_unk_20E_0
     add	r2, r2, r0
     movs	r0, #16
     neg	r0, r0

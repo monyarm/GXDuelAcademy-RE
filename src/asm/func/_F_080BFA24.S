@@ -3,7 +3,7 @@
 F_080BFA24:
     push	{r4, r5, r6, lr}
     ldr	r3, =CardListData
-    ldr	r0, =0x000070C0
+    ldr	r0, =CardListData_unk_70C0_0
     add	r6, r3, r0
     ldr	r0, [r6, #0]
     lsl	r4, r0, #12
@@ -17,7 +17,7 @@ F_080BFA24:
     cmp	r0, #4
     bhi	.L_skip
     ldr	r4, =CardListScreen
-    ldr	r0, =0x0000E188
+    ldr	r0, =CardListData_unk_E188_0
     add	r3, r3, r0
     ldr	r0, [r3, #0]
     lsl	r0, r0, #13

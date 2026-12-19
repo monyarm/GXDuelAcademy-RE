@@ -82,7 +82,7 @@ F_080B5DF8:
     bne	.L_skip_5
     ldr	r2, =CardListScreen
     mov	r0, sp
-    ldr	r3, =0x000018F8
+    ldr	r3, =CardListScreen_unk_18F8_0
     add	r2, r2, r3
     movs	r1, #15
     ldrb	r0, [r0, #0]
@@ -103,7 +103,7 @@ F_080B5DF8:
     ldr	r7, =UnkRam_0203B520
     cmp	r4, r6
     bge	.L_skip_7
-    ldr	r1, =0x000018F9
+    ldr	r1, =CardListScreen_unk_18F9
     add	r3, r5, r1
     mov	r2, sp
 .L_loop_2:
@@ -115,7 +115,7 @@ F_080B5DF8:
     cmp	r4, r6
     blt	.L_loop_2
 .L_skip_7:
-    ldr	r2, =0x000018F8
+    ldr	r2, =CardListScreen_unk_18F8_0
     add	r1, r5, r2
     movs	r0, #15
     ldrb	r3, [r1, #0]
@@ -123,7 +123,7 @@ F_080B5DF8:
     mov	r2, ip
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =0x00001818
+    ldr	r3, =CardListScreen_unk_1818_0
     add	r2, r5, r3
     movs	r0, #63
     neg	r0, r0
@@ -132,7 +132,7 @@ F_080B5DF8:
     movs	r1, #32
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =0x00001901
+    ldr	r2, =CardListScreen_unk_1901
     add	r1, r5, r2
     movs	r0, #0
     strb	r0, [r1, #0]

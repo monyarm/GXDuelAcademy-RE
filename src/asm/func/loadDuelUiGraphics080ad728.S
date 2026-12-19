@@ -9,7 +9,7 @@ LoadDuelUiGraphics080ad728:
     bl	F_080E3D74
     ldr	r0, =OBJ_PLTT + 0x20
     ldr	r1, =CardListScreen
-    ldr	r2, =0x00001903
+    ldr	r2, =CardListScreen_unk_1903_0
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30

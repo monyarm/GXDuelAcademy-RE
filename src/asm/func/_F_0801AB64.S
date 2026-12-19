@@ -25,7 +25,7 @@ F_0801AB64:
     add	r5, r3, #0
 .L_loop:
     add	r0, r4, r7
-    ldr	r1, =0x000028A4
+    ldr	r1, =UnkRam_02024AF4 - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

@@ -23,7 +23,7 @@ EffectCut4775:
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     strh	r2, [r0, #0]
     movs	r0, #127

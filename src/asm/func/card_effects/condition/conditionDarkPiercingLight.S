@@ -6,7 +6,7 @@ ConditionDarkPiercingLight:
     ldr	r4, =PlayerDuelData
     ldrb	r0, [r0, #0]
     lsl	r5, r0, #31
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r6, r4, r0
 .L_loop:
     lsr	r1, r5, #31

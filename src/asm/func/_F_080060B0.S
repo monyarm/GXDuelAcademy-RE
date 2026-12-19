@@ -20,7 +20,7 @@ F_080060B0:
 .L_skip:
     bl	F_08022B6C
     bl	F_080061E8
-    ldr	r2, =0x0000020A
+    ldr	r2, =SysState_unk_20A
     add	r4, r4, r2
     ldrh	r0, [r4, #0]
     bl	F_0807A490
@@ -28,7 +28,7 @@ F_080060B0:
     bl	F_0807A564
     bl	F_0807A378
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r0
     movs	r0, #1
     ldrb	r2, [r1, #0]

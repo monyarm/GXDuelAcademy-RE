@@ -8,7 +8,7 @@ F_080E6670:
     push	{r5, r6, r7}
     add	r7, r1, #0
     ldr	r2, =BaseMemoryAddr
-    ldr	r3, =0x00003844
+    ldr	r3, =WeekDay - BaseMemoryAddr
     add	r1, r2, r3
     ldr	r1, [r1, #0]
     sub	r0, r0, r1

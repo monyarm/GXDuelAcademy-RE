@@ -145,7 +145,7 @@ F_08023154:
     mov	r8, r5
     cmp	r8, r0
     bge	.L_skip_6
-    ldr	r0, =0x00000894
+    ldr	r0, =UnkRam_02020594 - EffectContext
     add	r0, r0, r6
     mov	ip, r0
     ldr	r3, =PlayerDuelData
@@ -223,7 +223,7 @@ F_08023154:
     mov	sl, r1
     movs	r5, #128
     ldr	r7, =PLAYER_DUEL_DATA_SIZE
-    ldr	r3, =0x00000894
+    ldr	r3, =UnkRam_02020594 - EffectContext
     add	r3, ip
 .L_loop_5:
     ldrb	r2, [r3, #0]
@@ -268,7 +268,7 @@ F_08023154:
     strb	r4, [r3, #0]
     strb	r0, [r3, #1]
     movs	r6, #1
-    ldr	r3, =0x00000894
+    ldr	r3, =UnkRam_02020594 - EffectContext
     add	r3, ip
     movs	r2, #0
     mov	r8, r2

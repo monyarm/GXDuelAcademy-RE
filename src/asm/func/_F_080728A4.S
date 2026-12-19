@@ -5,7 +5,7 @@ F_080728A4:
     mov	r7, r8
     push	{r7}
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x00002B23
+    ldr	r2, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -65,7 +65,7 @@ F_080728A4:
     add	r7, #1
 .L_skip_7:
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x00002B23
+    ldr	r2, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25

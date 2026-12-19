@@ -46,7 +46,7 @@ F_080AB528:
     ldr	r0, =0x00004B08
     add	r7, r1, r0
 .L_loop:
-    ldr	r0, =0x00003E88
+    ldr	r0, =UnkRam_02003E88 - BaseMemoryAddr
     add	r0, r8
     add	r0, r4, r0
     ldrh	r0, [r0, #0]

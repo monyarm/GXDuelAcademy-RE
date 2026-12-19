@@ -61,7 +61,7 @@ EffectApprenticeMagician:
     movs	r0, #11
     add	r1, r6, #0
     mul	r1, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, r8
     add	r4, r1, r0
 .L_loop:
@@ -85,7 +85,7 @@ EffectApprenticeMagician:
     .ltorg
 .L_skip_20:
     ldr	r0, =PromptState
-    ldr	r3, =0x00000816
+    ldr	r3, =PromptState_unk_816_0
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -169,7 +169,7 @@ EffectApprenticeMagician:
     .ltorg
 .L_skip_36:
     ldr	r0, =PromptState
-    ldr	r3, =0x00000816
+    ldr	r3, =PromptState_unk_816_0
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     cmp	r0, #0

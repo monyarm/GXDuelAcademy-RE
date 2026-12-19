@@ -41,7 +41,7 @@ EffectTheLawOfTheNormal:
 .L_loop:
     mov	r3, sl
     add	r0, r7, r3
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r9
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -78,7 +78,7 @@ EffectTheLawOfTheNormal:
     movs	r0, #11
     add	r1, r5, #0
     mul	r1, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, r9
     add	r5, r1, r0
     movs	r7, #10

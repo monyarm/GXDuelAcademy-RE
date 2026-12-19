@@ -72,7 +72,7 @@ EffectChainDestruction:
 .L_loop:
     mov	r1, sl
     add	r0, r5, r1
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r9
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -199,7 +199,7 @@ EffectChainDestruction:
 .L_loop_3:
     mov	r1, sl
     add	r0, r5, r1
-    ldr	r2, =0x000028A4
+    ldr	r2, =UnkRam_02024AF4 - PlayerDuelData
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

@@ -40,7 +40,7 @@ EffectStandbyCounter:
     add	r0, r4, #0
     and	r0, r1
     lsl	r0, r0, #16
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r5, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30

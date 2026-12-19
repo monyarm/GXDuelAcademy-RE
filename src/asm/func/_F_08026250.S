@@ -164,7 +164,7 @@ F_08026250:
     ldrb	r7, [r3, #0]
     and	r0, r7
     strb	r0, [r3, #0]
-    ldr	r3, =0x00000545
+    ldr	r3, =UnkRam_02020245 - EffectContext
     add	r0, r2, r3
     strb	r6, [r0, #0]
     ldr	r6, =0x00000544
@@ -243,7 +243,7 @@ F_08026250:
     ldrb	r7, [r3, #0]
     and	r0, r7
     strb	r0, [r3, #0]
-    ldr	r3, =0x00000545
+    ldr	r3, =UnkRam_02020245 - EffectContext
     add	r0, r2, r3
     strb	r4, [r0, #0]
     ldr	r4, =0x00000544
@@ -302,7 +302,7 @@ F_08026250:
     cmp	r0, #0
     beq	.L_skip_14
     ldr	r1, =PlayerDuelData
-    ldr	r4, =0x0000562E
+    ldr	r4, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r4
     movs	r0, #32
     ldrb	r1, [r1, #0]

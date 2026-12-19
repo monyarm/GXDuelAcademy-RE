@@ -3,7 +3,7 @@
 F_080B002C:
     push	{r4, r5, r6, r7, lr}
     ldr	r5, =CardListScreen
-    ldr	r0, =0x00001804
+    ldr	r0, =CardListScreen_unk_1804_0
     add	r1, r5, r0
     movs	r2, #1
     add	r0, r2, #0
@@ -14,7 +14,7 @@ F_080B002C:
     beq	.L_skip
     b	.L_return
 .L_skip:
-    ldr	r3, =0x00001808
+    ldr	r3, =CardListScreen_unk_1808_0
     add	r1, r5, r3
     add	r0, r2, #0
     ldrb	r1, [r1, #0]
@@ -105,12 +105,12 @@ F_080B002C:
     bgt	.L_loop_3
     movs	r2, #0
     ldr	r0, =CardListScreen
-    ldr	r1, =0x0000140C
+    ldr	r1, =CardListScreen_unk_140C
     add	r3, r0, r1
     movs	r5, #129
     lsl	r5, r5, #1
     add	r4, r5, #0
-    ldr	r5, =0x0000144C
+    ldr	r5, =CardListScreen_unk_144C
     add	r1, r0, r5
 .L_loop_4:
     add	r0, r2, #0

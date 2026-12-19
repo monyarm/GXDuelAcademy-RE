@@ -12,7 +12,7 @@ F_080113E4:
     movs	r1, #0
     ldr	r0, =PlayerDuelData
     mov	r9, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, r9
     mov	sl, r0
 .L_loop_2:

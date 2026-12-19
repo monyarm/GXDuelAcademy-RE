@@ -14,7 +14,7 @@ F_08085D34:
     bne	.L_skip
     ldr	r0, =PlayerDuelData
     mov	ip, r0
-    ldr	r1, =0x000070C0
+    ldr	r1, =CardListData_unk_70C0_0
     add	r0, r7, r1
     ldrh	r0, [r0, #0]
     lsl	r2, r0, #20

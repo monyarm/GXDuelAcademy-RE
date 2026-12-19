@@ -50,7 +50,7 @@ F_08027140:
     movs	r5, #130
     lsl	r5, r5, #2
     add	r5, r8
-    ldr	r0, =0x000028A4
+    ldr	r0, =UnkRam_02024AF4 - PlayerDuelData
     add	r0, r9
     movs	r2, #128
     mov	r8, r2

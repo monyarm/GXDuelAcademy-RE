@@ -64,7 +64,7 @@ ConditionInspection:
     lsl	r0, r1, #27
     cmp	r0, #0
     bge	.L_skip_6
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r7, r1
     ldrb	r2, [r0, #0]
     lsl	r0, r2, #30

@@ -66,7 +66,7 @@ F_0806629C:
     ldr	r1, =0x000007C6
     add	r0, r4, r1
     strb	r7, [r0, #0]
-    ldr	r2, =0x000007C7
+    ldr	r2, =UnkRam_020204C7 - EffectContext
     add	r1, r4, r2
     movs	r0, #0
     strb	r0, [r1, #0]

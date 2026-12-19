@@ -59,7 +59,7 @@ RoomCleanupForMenu:
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r0, =0x00000155
+    ldr	r0, =RoomState_unk_155
     add	r2, r4, r0
     movs	r0, #8
     neg	r0, r0

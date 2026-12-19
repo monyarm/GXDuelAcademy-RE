@@ -162,7 +162,7 @@ F_080AB6EC:
     blt	.L_loop_4
 .L_skip_8:
     ldr	r2, =CardListData
-    ldr	r3, =0x0000E194
+    ldr	r3, =CardListData_unk_E194
     add	r1, r2, r3
     add	r3, #2
     add	r0, r2, r3
@@ -176,7 +176,7 @@ F_080AB6EC:
     ldr	r3, [sp, #4]
     cmp	r3, #0
     beq	.L_skip_7
-    ldr	r1, =0x0000E195
+    ldr	r1, =CardListData_unk_E195
     add	r0, r2, r1
     ldrb	r0, [r0, #0]
     ldr	r3, [sp, #8]

@@ -11,7 +11,7 @@ F_080D9C14:
     cmp	r0, #0
     beq	.L_skip
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x00003848
+    ldr	r1, =DuelPoints - BaseMemoryAddr
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     bl	F_080D7354

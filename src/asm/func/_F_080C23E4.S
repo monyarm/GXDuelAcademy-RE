@@ -52,7 +52,7 @@ F_080C23E4:
     cmp	r7, #3
     bne	.L_skip_8
     ldr	r5, =BaseMemoryAddr
-    ldr	r1, =0x0000384D
+    ldr	r1, =UnkRam_0200384D - BaseMemoryAddr
     add	r5, r5, r1
     ldrb	r1, [r5, #0]
     lsr	r0, r1, #6

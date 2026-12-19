@@ -17,7 +17,7 @@ HandleWinCondition:
     ldr	r7, =PlayerDuelData
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r7, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -94,7 +94,7 @@ HandleWinCondition:
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r2, =0x00000209
+    ldr	r2, =UnkRam_03000249 - SysState
     add	r2, sl
     movs	r0, #29
     neg	r0, r0
@@ -376,7 +376,7 @@ HandleWinCondition:
     orr	r0, r2
     strb	r0, [r1, #0]
     ldr	r2, =SysState
-    ldr	r3, =0x00000209
+    ldr	r3, =UnkRam_03000249 - SysState
     add	r2, r2, r3
     movs	r0, #29
     neg	r0, r0
@@ -438,7 +438,7 @@ HandleWinCondition:
     orr	r0, r3
     strb	r0, [r1, #0]
     ldr	r2, =SysState
-    ldr	r0, =0x00000209
+    ldr	r0, =UnkRam_03000249 - SysState
     add	r2, r2, r0
     movs	r0, #29
     neg	r0, r0

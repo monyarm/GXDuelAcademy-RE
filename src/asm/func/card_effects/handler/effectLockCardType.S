@@ -20,7 +20,7 @@ EffectLockCardType:
     str	r2, [sp, #8]
     ldr	r5, =EffectContext
     ldr	r3, =PlayerDuelData
-    ldr	r6, =0x00005610
+    ldr	r6, =TargetSelect - PlayerDuelData
     add	r4, r3, r6
     movs	r3, #1
 .L_loop_2:
@@ -104,7 +104,7 @@ EffectLockCardType:
     mul	r0, r3
     add	r0, r9
     ldr	r6, =PlayerDuelData
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r6, [r0, #0]

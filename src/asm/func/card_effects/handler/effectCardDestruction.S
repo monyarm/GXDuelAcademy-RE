@@ -82,7 +82,7 @@ EffectCardDestruction:
 .L_loop:
     add	r0, r5, r7
     ldr	r3, =PlayerDuelData
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r3, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

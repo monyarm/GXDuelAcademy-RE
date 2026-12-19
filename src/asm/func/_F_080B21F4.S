@@ -9,7 +9,7 @@ F_080B21F4:
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r5, r0, #27
-    ldr	r0, =0x0000181C
+    ldr	r0, =CardListScreen_unk_181C_0
     add	r7, r4, r0
     movs	r6, #1
 .L_loop:

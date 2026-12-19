@@ -37,11 +37,11 @@ F_08061D10:
     movs	r3, #0
     mov	ip, r5
     add	r2, r6, #0
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r0, ip
     ldrb	r0, [r0, #0]
     lsl	r4, r0, #30
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, ip
     mov	r8, r0
     movs	r7, #1
@@ -101,7 +101,7 @@ F_08061D10:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r0, ip
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

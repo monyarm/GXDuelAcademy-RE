@@ -94,7 +94,7 @@ F_0800FA38:
     orr	r0, r1
     strh	r0, [r4, #30]
     add	r2, r7, r2
-    ldr	r1, =0x000029A4
+    ldr	r1, =PlayerDuelData_unk_29A4_0
     add	r0, r5, r1
     add	r2, r2, r0
     strb	r6, [r2, #0]

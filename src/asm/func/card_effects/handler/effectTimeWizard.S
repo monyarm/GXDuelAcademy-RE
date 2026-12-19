@@ -126,7 +126,7 @@ EffectTimeWizard:
     b	.L_skip_3
 .L_case_9:
     ldr	r4, =PlayerDuelData
-    ldr	r2, =0x00005656
+    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r4, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -134,7 +134,7 @@ EffectTimeWizard:
     bl	CleanupCardActions
     movs	r5, #0
     movs	r7, #1
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r4, r4, r0
 .L_loop:
     ldrb	r1, [r6, #0]
@@ -190,7 +190,7 @@ EffectTimeWizard:
     movs	r0, #11
     mul	r0, r1
     add	r0, r5, r0
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -318,7 +318,7 @@ EffectTimeWizard:
     .ltorg
 .L_case_7:
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0

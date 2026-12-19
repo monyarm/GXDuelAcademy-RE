@@ -11,7 +11,7 @@ EffectDangerousMachineTYPE6:
     b	.L_skip_16
 .L_skip_15:
     ldr	r5, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r0, r5, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

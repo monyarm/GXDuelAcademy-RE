@@ -5,7 +5,7 @@ F_08011270:
     sub	sp, #8
     movs	r3, #0
     ldr	r4, =PlayerDuelData
-    ldr	r0, =0x0000561A
+    ldr	r0, =UnkRam_0202786A - PlayerDuelData
     add	r5, r4, r0
 .L_loop:
     movs	r0, #11

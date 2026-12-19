@@ -4,14 +4,14 @@ F_0801E5E0:
     push	{r4, r5, r6, lr}
     add	r3, r0, #0
     ldr	r4, =UnkRam_020214E0
-    ldr	r0, =0x0000090D
+    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
     add	r5, r4, r0
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #25
     cmp	r0, #0
     bne	.L_skip
     ldr	r2, =PlayerDuelData
-    ldr	r6, =0x0000562E
+    ldr	r6, =UnkRam_0202787E - PlayerDuelData
     add	r2, r2, r6
     movs	r0, #7
     add	r1, r3, #0

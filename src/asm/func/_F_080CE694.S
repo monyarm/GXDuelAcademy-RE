@@ -19,7 +19,7 @@ F_080CE694:
     b	.L_return
 .L_skip_2:
     ldr	r3, =SysState
-    ldr	r0, =0x00000222
+    ldr	r0, =SysState_unk_222_0
     add	r2, r3, r0
     movs	r0, #64
     ldrb	r1, [r2, #0]

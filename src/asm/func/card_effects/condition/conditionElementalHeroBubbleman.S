@@ -12,7 +12,7 @@ ConditionElementalHeroBubbleman:
     mov	ip, r0
     ldrb	r0, [r3, #0]
     lsl	r4, r0, #31
-    ldr	r7, =0x00005610
+    ldr	r7, =TargetSelect - PlayerDuelData
     add	r7, ip
     mov	r9, r0
     movs	r6, #11

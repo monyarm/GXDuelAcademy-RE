@@ -13,7 +13,7 @@ F_08081580:
     bne	.L_skip
     ldr	r0, =OBJ_VRAM + 0x1180
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30

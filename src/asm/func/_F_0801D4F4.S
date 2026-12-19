@@ -66,7 +66,7 @@ F_0801D4F4:
     mov	r1, r8
     mul	r1, r0
     ldr	r4, =PlayerDuelData
-    ldr	r5, =0x00005610
+    ldr	r5, =TargetSelect - PlayerDuelData
     add	r0, r4, r5
     add	r5, r1, r0
     movs	r6, #4
@@ -194,7 +194,7 @@ F_0801D4F4:
     ldr	r1, [sp, #8]
     add	r0, r6, r1
     ldr	r5, =PlayerDuelData
-    ldr	r7, =0x00002A24
+    ldr	r7, =UnkRam_02024C74 - PlayerDuelData
     add	r1, r5, r7
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -239,7 +239,7 @@ F_0801D4F4:
     add	r3, r7, #0
 .L_loop_5:
     add	r0, r6, r5
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -278,7 +278,7 @@ F_0801D4F4:
     add	r3, r5, #0
 .L_loop_6:
     add	r0, r6, r4
-    ldr	r2, =0x000028A4
+    ldr	r2, =UnkRam_02024AF4 - PlayerDuelData
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

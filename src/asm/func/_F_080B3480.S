@@ -42,7 +42,7 @@ F_080B3480:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =CardListScreen
-    ldr	r3, =0x00001814
+    ldr	r3, =CardListScreen_unk_1814
     add	r0, r0, r3
     ldr	r1, [r0, #0]
     mov	r0, sl

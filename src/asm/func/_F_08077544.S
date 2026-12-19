@@ -753,7 +753,7 @@ F_08077544:
     .ltorg
 .L_case_3:
     ldr	r0, =PromptState
-    ldr	r2, =0x00000816
+    ldr	r2, =PromptState_unk_816_0
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -975,7 +975,7 @@ F_08077544:
     .ltorg
 .L_case_10:
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0

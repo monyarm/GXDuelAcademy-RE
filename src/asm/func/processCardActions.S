@@ -52,7 +52,7 @@ ProcessCardActions:
     sub	r3, #4
     str	r3, [sp, #120]
     movs	r6, #0
-    ldr	r4, =0x00005610
+    ldr	r4, =TargetSelect - PlayerDuelData
     add	r4, r9
     mov	ip, r4
     movs	r5, #1
@@ -155,7 +155,7 @@ ProcessCardActions:
     cmp	r1, r4
     bne	.L_loop_3
     ldr	r2, =UnkRam_020214E0
-    ldr	r3, =0x00000D64
+    ldr	r3, =UnkRam_02022244 - UnkRam_020214E0
     add	r1, r2, r3
     ldrb	r0, [r1, #0]
     cmp	r0, #0
@@ -1230,7 +1230,7 @@ ProcessCardActions:
     cmp	r0, r6
     bne	.L_skip_52
     movs	r0, #192
-    ldr	r2, =0x0000063C
+    ldr	r2, =DuelState_unk_63C_0
     add	r1, r1, r2
     ldrh	r1, [r1, #0]
     and	r0, r1
@@ -2482,7 +2482,7 @@ ProcessCardActions:
     movs	r7, #1
     add	sl, r7
     ldr	r2, =UnkRam_020214E0
-    ldr	r1, =0x00000D64
+    ldr	r1, =UnkRam_02022244 - UnkRam_020214E0
     add	r0, r2, r1
     ldrb	r0, [r0, #0]
     cmp	sl, r0
@@ -2503,7 +2503,7 @@ ProcessCardActions:
     add	r0, r4, #0
     add	r0, r7, r0
     ldr	r5, =PlayerDuelData
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r6, [r0, #0]
@@ -2777,7 +2777,7 @@ ProcessCardActions:
     mov	r0, sl
     mul	r0, r4
     add	r0, r6, r0
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -2981,7 +2981,7 @@ ProcessCardActions:
     bl	F_0802D23C
 .L_skip_165:
     ldr	r0, =UnkRam_020214E0
-    ldr	r4, =0x00000D64
+    ldr	r4, =UnkRam_02022244 - UnkRam_020214E0
     add	r2, r0, r4
     movs	r1, #0
     strb	r1, [r2, #0]
@@ -3003,7 +3003,7 @@ ProcessCardActions:
     cmp	r0, #0
     beq	.L_skip_167
     ldr	r5, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -3058,7 +3058,7 @@ ProcessCardActions:
     cmp	r0, #0
     beq	.L_skip_168
     ldr	r5, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -3113,7 +3113,7 @@ ProcessCardActions:
     cmp	r0, #0
     beq	.L_F_0801846E
     ldr	r5, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

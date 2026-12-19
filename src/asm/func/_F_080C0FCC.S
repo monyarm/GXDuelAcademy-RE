@@ -4,7 +4,7 @@ F_080C0FCC:
     push	{r4, r5, r6, r7, lr}
     ldr	r7, =CardListData
     movs	r3, #0
-    ldr	r1, =0x000070BE
+    ldr	r1, =CardListData_unk_70BE_0
     add	r0, r7, r1
     b	.L_skip
     .ltorg
@@ -66,14 +66,14 @@ F_080C0FCC:
     str	r0, [r5, #0]
 .L_skip_2:
     add	r3, r6, #0
-    ldr	r2, =0x000070BE
+    ldr	r2, =CardListData_unk_70BE_0
     add	r0, r7, r2
 .L_skip:
     ldrh	r0, [r0, #0]
     cmp	r3, r0
     blt	.L_loop_3
     ldr	r0, =CardListData
-    ldr	r1, =0x000070C0
+    ldr	r1, =CardListData_unk_70C0_0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20

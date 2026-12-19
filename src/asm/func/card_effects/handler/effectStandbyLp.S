@@ -528,7 +528,7 @@ EffectStandbyLp:
     movs	r2, #0
     ldrb	r1, [r5, #0]
     lsl	r4, r1, #31
-    ldr	r6, =0x00005610
+    ldr	r6, =TargetSelect - PlayerDuelData
     add	r6, r8
     movs	r5, #11
 .L_loop_4:
@@ -611,7 +611,7 @@ EffectStandbyLp:
     movs	r2, #0
     ldrb	r1, [r5, #0]
     lsl	r4, r1, #31
-    ldr	r7, =0x00005610
+    ldr	r7, =TargetSelect - PlayerDuelData
     add	r7, r8
     movs	r6, #1
     movs	r5, #11

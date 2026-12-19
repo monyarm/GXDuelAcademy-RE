@@ -560,7 +560,7 @@ F_08012460:
     ldr	r2, [sp, #56]
     add	r1, r2, #0
     mul	r1, r0
-    ldr	r3, =0x00005610
+    ldr	r3, =TargetSelect - PlayerDuelData
     add	r0, r6, r3
     add	r3, r1, r0
 .L_loop:
@@ -631,7 +631,7 @@ F_08012460:
 .L_skip_42:
     mov	r8, r6
     add	r6, r1, #0
-    ldr	r1, =0x00002924
+    ldr	r1, =UnkRam_02024B74 - PlayerDuelData
     add	r0, r4, r1
     add	r3, r2, r0
 .L_loop_2:
@@ -751,7 +751,7 @@ F_08012460:
     ldr	r2, [sp, #56]
     add	r1, r2, #0
     mul	r1, r0
-    ldr	r4, =0x00005610
+    ldr	r4, =TargetSelect - PlayerDuelData
     add	r0, r6, r4
     add	r4, r1, r0
     movs	r5, #4
@@ -839,7 +839,7 @@ F_08012460:
     movs	r0, #11
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -2420,7 +2420,7 @@ F_08012460:
     add	r1, r2, #0
     mul	r1, r0
     ldr	r3, =PlayerDuelData
-    ldr	r6, =0x00005610
+    ldr	r6, =TargetSelect - PlayerDuelData
     add	r0, r3, r6
     add	r3, r1, r0
     movs	r6, #4
@@ -3333,7 +3333,7 @@ F_08012460:
     mov	sl, r0
     mov	r8, r2
     add	r4, r3, #0
-    ldr	r2, =0x00002924
+    ldr	r2, =UnkRam_02024B74 - PlayerDuelData
     add	r0, r5, r2
     add	r3, r1, r0
 .L_loop_8:
@@ -4084,7 +4084,7 @@ F_08012460:
     mov	r9, r5
     mov	r8, r3
     add	r5, r1, #0
-    ldr	r1, =0x00002924
+    ldr	r1, =UnkRam_02024B74 - PlayerDuelData
     add	r0, r4, r1
     add	r3, r2, r0
 .L_loop_9:
@@ -4392,7 +4392,7 @@ F_08012460:
     cmp	r6, r0
     bge	.L_skip_466
     mov	r8, r2
-    ldr	r0, =0x00002924
+    ldr	r0, =UnkRam_02024B74 - PlayerDuelData
     add	r0, r0, r3
     mov	ip, r0
     ldr	r4, =0x00001278
@@ -4565,7 +4565,7 @@ F_08012460:
     add	r1, r5, #0
     mul	r1, r0
     ldr	r3, =PlayerDuelData
-    ldr	r4, =0x00005610
+    ldr	r4, =TargetSelect - PlayerDuelData
     add	r0, r3, r4
     add	r3, r1, r0
     movs	r6, #4
@@ -4637,7 +4637,7 @@ F_08012460:
     mov	r8, r2
     ldr	r2, =card_stats
     mov	r9, r2
-    ldr	r3, =0x00002924
+    ldr	r3, =UnkRam_02024B74 - PlayerDuelData
     add	r0, r6, r3
     add	r3, r1, r0
 .L_loop_15:
@@ -4690,7 +4690,7 @@ F_08012460:
     sub	r0, r0, r6
     movs	r1, #11
     mul	r0, r1
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r2, r2, r1
     add	r3, r0, r2
 .L_loop_16:
@@ -4795,7 +4795,7 @@ F_08012460:
     sub	r2, r2, r6
     movs	r0, #11
     mul	r0, r2
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r1, r2
     add	r2, r0, r1
 .L_loop_17:
@@ -4907,7 +4907,7 @@ F_08012460:
     bl	.L_F_080152B0
 .L_skip_491:
     ldr	r0, =PlayerDuelData
-    ldr	r6, =0x0000562E
+    ldr	r6, =UnkRam_0202787E - PlayerDuelData
     add	r0, r0, r6
     ldrb	r1, [r0, #0]
     lsl	r0, r1, #30
@@ -4939,7 +4939,7 @@ F_08012460:
     bl	.L_F_080152B0
 .L_skip_494:
     ldr	r0, =PlayerDuelData
-    ldr	r5, =0x0000562E
+    ldr	r5, =UnkRam_0202787E - PlayerDuelData
     add	r0, r0, r5
     ldrb	r1, [r0, #0]
     lsl	r0, r1, #30
@@ -5160,7 +5160,7 @@ F_08012460:
     movs	r1, #11
     ldr	r6, [sp, #56]
     mul	r1, r6
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r0, r0, r2
     add	r3, r1, r0
     movs	r5, #4
@@ -5454,7 +5454,7 @@ F_08012460:
     mul	r4, r5
 .L_loop_22:
     add	r0, r6, r4
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -5520,7 +5520,7 @@ F_08012460:
     mul	r5, r0
 .L_loop_24:
     add	r0, r6, r5
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -5896,7 +5896,7 @@ F_08012460:
     cmp	r3, r0
     bge	.L_skip_549
     mov	sl, r1
-    ldr	r0, =0x00002924
+    ldr	r0, =UnkRam_02024B74 - PlayerDuelData
     add	r0, r0, r6
     mov	r9, r0
     mov	r8, r2
@@ -6658,7 +6658,7 @@ F_08012460:
     cmp	r0, #0
     beq	.L_skip_590
     ldr	r0, =PlayerDuelData
-    ldr	r5, =0x0000562E
+    ldr	r5, =UnkRam_0202787E - PlayerDuelData
     add	r0, r0, r5
     ldrb	r1, [r0, #0]
     lsl	r0, r1, #30

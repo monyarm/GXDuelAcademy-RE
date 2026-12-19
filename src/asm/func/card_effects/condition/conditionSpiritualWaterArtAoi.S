@@ -29,7 +29,7 @@ ConditionSpiritualWaterArtAoi:
     b	.L_return
 .L_skip:
     movs	r5, #0
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r7, r3, r1
 .L_loop_2:
     ldrb	r1, [r6, #0]

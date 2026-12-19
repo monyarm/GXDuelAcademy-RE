@@ -19,7 +19,7 @@ F_0806CE2C:
     str	r1, [sp, #24]
     movs	r7, #0
     ldr	r2, =PlayerDuelData
-    ldr	r3, =0x00005610
+    ldr	r3, =TargetSelect - PlayerDuelData
     add	r4, r2, r3
     movs	r3, #1
 .L_loop:
@@ -167,7 +167,7 @@ F_0806CE2C:
     and	r0, r1
     cmp	r0, #5
     bne	.L_skip_11
-    ldr	r4, =0x0000020A
+    ldr	r4, =SysState_unk_20A
     add	r0, r2, r4
     ldrh	r0, [r0, #0]
     cmp	r0, #6
@@ -467,7 +467,7 @@ F_0806CE2C:
     movs	r0, #11
     mul	r0, r7
     add	r0, r6, r0
-    ldr	r3, =0x00005610
+    ldr	r3, =TargetSelect - PlayerDuelData
     add	r1, r4, r3
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -1245,7 +1245,7 @@ F_0806CE2C:
     movs	r0, #11
     add	r1, r7, #0
     mul	r1, r0
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r0, r5, r2
     add	r3, r1, r0
 .L_loop_10:
@@ -1540,7 +1540,7 @@ F_0806CE2C:
     mul	r0, r7
     add	r0, r6, r0
     ldr	r4, =PlayerDuelData
-    ldr	r5, =0x00005610
+    ldr	r5, =TargetSelect - PlayerDuelData
     add	r1, r4, r5
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -1647,7 +1647,7 @@ F_0806CE2C:
     mul	r0, r7
     add	r0, r6, r0
     ldr	r2, =PlayerDuelData
-    ldr	r3, =0x00005610
+    ldr	r3, =TargetSelect - PlayerDuelData
     add	r1, r2, r3
     add	r0, r0, r1
     ldrb	r5, [r0, #0]

@@ -52,7 +52,7 @@ EffectPotOfGreed:
     cmp	r0, #0
     beq	.L_skip_6
     ldr	r0, =PlayerDuelData
-    ldr	r1, =0x00002B24
+    ldr	r1, =UnkRam_02024D74 - PlayerDuelData
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #19
@@ -60,14 +60,14 @@ EffectPotOfGreed:
     cmp	r0, #3
     bls	.L_skip_7
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     strh	r5, [r0, #0]
     b	.L_skip_8
     .ltorg
 .L_skip_7:
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     strh	r6, [r0, #0]
     b	.L_skip_8
@@ -83,7 +83,7 @@ EffectPotOfGreed:
     .ltorg
 .L_skip_4:
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0

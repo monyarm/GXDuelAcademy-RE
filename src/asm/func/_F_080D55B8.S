@@ -63,7 +63,7 @@ F_080D55B8:
     bl	F_080AD53C
     bl	F_080D48F8
     ldr	r1, =CardListScreen
-    ldr	r0, =0x00001804
+    ldr	r0, =CardListScreen_unk_1804_0
     add	r1, r1, r0
     movs	r0, #32
     ldrb	r1, [r1, #0]

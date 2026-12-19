@@ -79,7 +79,7 @@ F_080C63C0:
 .L_case_5:
     bl	F_080C6CF0
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     movs	r1, #7

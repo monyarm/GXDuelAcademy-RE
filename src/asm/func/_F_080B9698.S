@@ -3,7 +3,7 @@
 F_080B9698:
     push	{r4, r5, lr}
     ldr	r0, =CardListScreen
-    ldr	r2, =0x00001804
+    ldr	r2, =CardListScreen_unk_1804_0
     add	r1, r0, r2
     ldrb	r1, [r1, #0]
     lsl	r4, r1, #26

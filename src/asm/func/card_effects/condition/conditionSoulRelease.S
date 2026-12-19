@@ -15,7 +15,7 @@ ConditionSoulRelease:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r3, =0x00002B24
+    ldr	r3, =UnkRam_02024D74 - PlayerDuelData
     add	r0, r1, r3
     ldr	r0, [r0, #0]
     and	r0, r2

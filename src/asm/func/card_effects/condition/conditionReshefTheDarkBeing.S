@@ -54,7 +54,7 @@ ConditionReshefTheDarkBeing:
     bge	.L_skip
     mov	sl, r7
     mov	r6, r8
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r1, r7
     mov	r9, r1
 .L_loop_2:

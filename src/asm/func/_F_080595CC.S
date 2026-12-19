@@ -56,7 +56,7 @@ F_080595CC:
     b	.L_skip_7
 .L_skip_4:
     ldr	r3, =PlayerDuelData
-    ldr	r7, =0x0000078C
+    ldr	r7, =UnkRam_0202048C - EffectContext
     add	r0, r5, r7
     ldrh	r0, [r0, #0]
     lsl	r2, r0, #23

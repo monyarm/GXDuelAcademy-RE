@@ -957,11 +957,11 @@ F_0807FEB4:
     b	.L_skip_80
 .L_skip_77:
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x00002B23
+    ldr	r2, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r3, =0x00002B24
+    ldr	r3, =UnkRam_02024D74 - PlayerDuelData
     add	r1, r1, r3
     movs	r0, #63
     ldrb	r1, [r1, #0]

@@ -27,7 +27,7 @@ F_080ADC6C:
     add	r1, r1, r0
     ldrh	r5, [r1, #0]
     ldr	r2, =CardListScreen
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r1, r2, r0
     movs	r0, #30
     ldrb	r1, [r1, #0]
@@ -46,7 +46,7 @@ F_080ADC6C:
     movs	r2, #112
     mov	r8, r2
 .L_skip:
-    ldr	r0, =0x0000E188
+    ldr	r0, =CardListData_unk_E188_0
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -64,7 +64,7 @@ F_080ADC6C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r0, r9
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -93,7 +93,7 @@ F_080ADC6C:
     beq	.L_skip_8
 .L_skip_7:
     add	r2, r5, #0
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r0, r9
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -109,7 +109,7 @@ F_080ADC6C:
 .L_skip_9:
     movs	r4, #7
 .L_skip_10:
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r0, r9
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -138,7 +138,7 @@ F_080ADC6C:
     lsr	r0, r0, #16
     add	r5, r0, #0
 .L_skip_8:
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r0, r9
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -174,7 +174,7 @@ F_080ADC6C:
     movs	r7, #8
 .L_skip_18:
     sub	r1, r6, r7
-    ldr	r0, =0x0000E188
+    ldr	r0, =CardListData_unk_E188_0
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

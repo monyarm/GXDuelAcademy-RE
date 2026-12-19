@@ -55,7 +55,7 @@ F_080B6710:
     movs	r1, #64
     bl	F_080E3200
     ldr	r2, =CardListScreen
-    ldr	r7, =0x000018E4
+    ldr	r7, =CardListScreen_unk_18E4_0
     add	r1, r2, r7
     movs	r0, #1
     ldrb	r1, [r1, #0]

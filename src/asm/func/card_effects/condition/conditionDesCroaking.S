@@ -7,7 +7,7 @@ ConditionDesCroaking:
     ldr	r5, =PlayerDuelData
     ldrb	r0, [r0, #0]
     lsl	r6, r0, #31
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, r0, r5
     mov	ip, r0
     ldr	r7, =card_number_to_id

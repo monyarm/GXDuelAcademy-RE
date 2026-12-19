@@ -86,7 +86,7 @@ EffectShallowGrave:
     .word .L_case_4
     .word .L_case_5
 .L_case_5:
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

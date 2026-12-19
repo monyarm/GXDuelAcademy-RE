@@ -5,7 +5,7 @@ F_080B6854:
     lsl	r0, r0, #18
     lsr	r0, r0, #16
     ldr	r3, =CardListScreen
-    ldr	r1, =0x000018EA
+    ldr	r1, =CardListScreen_unk_18EA_0
     add	r3, r3, r1
     movs	r1, #15
     add	r2, r0, #0

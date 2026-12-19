@@ -3,7 +3,7 @@
 F_080B3D88:
     push	{r4, r5, lr}
     ldr	r0, =CardListScreen
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r1, r0, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26
@@ -121,7 +121,7 @@ F_080B3D88:
     movs	r3, #0
     bl	F_080B2508
     ldr	r1, =CardListScreen
-    ldr	r2, =0x0000180C
+    ldr	r2, =CardListScreen_unk_180C_0
     add	r1, r1, r2
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -142,7 +142,7 @@ F_080B3D88:
     movs	r3, #0
     bl	F_080B2508
     ldr	r1, =CardListScreen
-    ldr	r4, =0x0000180C
+    ldr	r4, =CardListScreen_unk_180C_0
     add	r1, r1, r4
     movs	r0, #1
     ldrb	r1, [r1, #0]

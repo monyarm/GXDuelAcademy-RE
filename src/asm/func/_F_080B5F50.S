@@ -38,7 +38,7 @@ F_080B5F50:
     orr	r2, r0
     add	r1, r2, #0
     and	r1, r4
-    ldr	r7, =0x000018EE
+    ldr	r7, =CardListScreen_unk_18EE_0
     add	r4, r3, r7
     lsl	r1, r1, #4
     movs	r0, #15
@@ -46,7 +46,7 @@ F_080B5F50:
     and	r0, r7
     orr	r0, r1
     strh	r0, [r4, #0]
-    ldr	r0, =0x000018F0
+    ldr	r0, =CardListScreen_unk_18F0_0
     add	r1, r3, r0
     lsr	r2, r2, #12
     movs	r0, #4
@@ -55,10 +55,10 @@ F_080B5F50:
     and	r0, r4
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r7, =0x000018F4
+    ldr	r7, =CardListScreen_unk_18F4
     add	r0, r3, r7
     str	r5, [r0, #0]
-    ldr	r0, =0x000018F8
+    ldr	r0, =CardListScreen_unk_18F8_0
     add	r3, r3, r0
     movs	r0, #16
     neg	r0, r0
@@ -94,7 +94,7 @@ F_080B5F50:
     b	.L_skip_5
 .L_skip_2:
     ldr	r1, =CardListScreen
-    ldr	r4, =0x000018EE
+    ldr	r4, =CardListScreen_unk_18EE_0
     add	r1, r1, r4
     movs	r0, #8
     ldrb	r7, [r1, #0]

@@ -97,7 +97,7 @@ F_080AC14C:
     lsr	r0, r1, #31
     add	r1, r1, r0
     asr	r1, r1, #1
-    ldr	r2, =0x00001822
+    ldr	r2, =CardListScreen_unk_1822_0
     add	r0, r7, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26

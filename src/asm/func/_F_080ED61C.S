@@ -132,7 +132,7 @@ F_080ED61C:
     cmp	r5, #0
     beq	.L_skip_8
     ldr	r5, =SysState
-    ldr	r1, =0x00000222
+    ldr	r1, =SysState_unk_222_0
     add	r4, r5, r1
     movs	r0, #64
     ldrb	r2, [r4, #0]

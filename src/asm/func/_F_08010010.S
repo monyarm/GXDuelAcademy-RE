@@ -18,7 +18,7 @@ F_08010010:
     cmp	r3, r0
     bge	.L_skip
     add	r0, r3, r1
-    ldr	r6, =0x000028A4
+    ldr	r6, =UnkRam_02024AF4 - PlayerDuelData
     add	r1, r2, r6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

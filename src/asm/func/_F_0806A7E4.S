@@ -35,7 +35,7 @@ F_0806A7E4:
     ldrb	r4, [r3, #0]
     and	r0, r4
     strb	r0, [r3, #0]
-    ldr	r3, =0x00000545
+    ldr	r3, =UnkRam_02020245 - EffectContext
     add	r0, r2, r3
     strb	r5, [r0, #0]
     ldr	r4, =0x00000544

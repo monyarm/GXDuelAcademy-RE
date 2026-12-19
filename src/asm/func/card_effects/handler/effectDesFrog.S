@@ -32,7 +32,7 @@ EffectDesFrog:
     .word .L_case_4
     .word .L_case_5
 .L_case_5:
-    ldr	r0, =0x000007C7
+    ldr	r0, =UnkRam_020204C7 - EffectContext
     add	r0, sl
     mov	ip, r0
     movs	r0, #0
@@ -109,7 +109,7 @@ EffectDesFrog:
     cmp	r4, r0
     blt	.L_loop
 .L_skip_3:
-    ldr	r0, =0x000007C7
+    ldr	r0, =UnkRam_020204C7 - EffectContext
     add	r0, sl
     ldrb	r0, [r0, #0]
     cmp	r0, #0
@@ -148,7 +148,7 @@ EffectDesFrog:
     .ltorg
 .L_case_3:
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -206,7 +206,7 @@ EffectDesFrog:
     movs	r3, #0
     bl	RecordMonsterSet
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C7
+    ldr	r1, =UnkRam_020204C7 - EffectContext
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     sub	r1, #1

@@ -17,7 +17,7 @@ F_0800BE20:
     orr	r1, r2
     strb	r1, [r3, #0]
     lsr	r0, r0, #19
-    ldr	r1, =0x0000042C
+    ldr	r1, =DuelState_unk_42C_0
     add	r6, r7, r1
     and	r0, r4
     movs	r1, #32
@@ -56,7 +56,7 @@ F_0800BE20:
     lsl	r3, r3, #3
     add	r1, r7, r3
     str	r0, [r1, #0]
-    ldr	r6, =0x00000434
+    ldr	r6, =DuelState_unk_434_0
     add	r2, r7, r6
     movs	r0, #16
     ldrb	r1, [r2, #0]

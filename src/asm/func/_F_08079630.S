@@ -31,7 +31,7 @@ F_08079630:
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r4, =0x0000562E
+    ldr	r4, =UnkRam_0202787E - PlayerDuelData
     add	r0, r3, r4
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -82,7 +82,7 @@ F_08079630:
     b	.L_skip_12
 .L_skip_10:
     ldr	r2, =EffectContext
-    ldr	r0, =0x0000078C
+    ldr	r0, =UnkRam_0202048C - EffectContext
     add	r3, r2, r0
     ldr	r0, [r3, #0]
     lsl	r0, r0, #13
@@ -101,7 +101,7 @@ F_08079630:
     bne	.L_skip_14
     b	.L_skip_6
 .L_skip_14:
-    ldr	r4, =0x000007A4
+    ldr	r4, =UnkRam_020204A4 - EffectContext
     add	r1, r2, r4
     add	r0, r3, #0
     movs	r2, #0
@@ -119,7 +119,7 @@ F_08079630:
 .L_skip_3:
     ldr	r0, =PlayerDuelData
     mov	r8, r0
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r1, r8
     movs	r4, #2
     mov	r9, r4
@@ -198,7 +198,7 @@ F_08079630:
     lsl	r0, r5, #16
     lsr	r5, r0, #16
 .L_skip_21:
-    ldr	r0, =0x00002AA4
+    ldr	r0, =PlayerDuelData_unk_2AA4_0
     add	r0, r8
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #25
@@ -475,7 +475,7 @@ F_08079630:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r4, =0x0000078C
+    ldr	r4, =UnkRam_0202048C - EffectContext
     add	r0, r2, r4
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

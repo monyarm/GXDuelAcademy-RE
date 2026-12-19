@@ -3,7 +3,7 @@
 F_0801EF6C:
     push	{r4, r5, lr}
     ldr	r5, =UnkRam_020214E0
-    ldr	r0, =0x0000090D
+    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
     add	r4, r5, r0
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #25
@@ -27,7 +27,7 @@ F_0801EF6C:
     .ltorg
 .L_skip:
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r2
     movs	r0, #1
     ldrb	r2, [r1, #0]

@@ -117,21 +117,30 @@ def convert(text: str, name: str) -> str:
 
 
 CONSTS = os.path.join(OUT, 'consts.inc')
-_NUMS = None
+ALL_CONSTS = os.path.join(OUT, 'all_consts.inc')   # the address names too, for differences
+_NUMS = _ALL = None
 
 
 def numeric(expr: str) -> str:
     """EXPR with the plain-number const.inc names (sizes, CARD_<slug>, ...) folded to its
     value, so asmlift sees a constant instead of an extern symbol; addresses stay names."""
-    global _NUMS
+    global _NUMS, _ALL
     if _NUMS is None:
         _NUMS = dict(re.findall(r'^\.equ (\w+), (0x[0-9a-f]+)$', open(CONSTS).read(), re.M)) \
             if os.path.exists(CONSTS) else {}
+        _ALL = dict(re.findall(r'^\.equ (\w+), (0x[0-9a-f]+)$', open(ALL_CONSTS).read(), re.M)) \
+            if os.path.exists(ALL_CONSTS) else {}
     names = re.findall(r'[A-Za-z_]\w*', expr)
-    if not names or any(n not in _NUMS for n in names):
+    if not names:
         return expr
-    v = eval(re.sub(r'[A-Za-z_]\w*', lambda m: _NUMS[m[0]], expr), {'__builtins__': {}})
-    return f'0x{v & 0xFFFFFFFF:08X}'
+    if all(n in _NUMS for n in names):
+        v = eval(re.sub(r'[A-Za-z_]\w*', lambda m: _NUMS[m[0]], expr), {'__builtins__': {}})
+        return f'0x{v & 0xFFFFFFFF:08X}'
+    if all(n in _ALL for n in names):    # an offset between two addresses (`WeekDay - BaseMemoryAddr`)
+        v = eval(re.sub(r'[A-Za-z_]\w*', lambda m: _ALL[m[0]], expr), {'__builtins__': {}}) & 0xFFFFFFFF
+        if v < 0x02000000:
+            return f'0x{v:08X}'
+    return expr
 
 
 def write_consts() -> None:
@@ -140,14 +149,17 @@ def write_consts() -> None:
     declarations in asmlift's C compile to."""
     obj = os.path.join(OUT, 'consts.o')
     subprocess.run(AS + ['-o', obj, '-'], input='.include "const.inc"\n', text=True, check=True)
-    lines = []
+    lines, every = [], []
     # hardware names are plain numbers too: src/include/gba.h spells them as constant addresses
     hw = set(re.findall(r'^\.equ (\w+),', open(os.path.join(paths.ASM_DIR, 'gba.inc')).read(), re.M))
     for l in subprocess.run(['arm-none-eabi-nm', obj], capture_output=True, text=True).stdout.splitlines():
         v, t, name = l.split()
         if t in 'aA' and (int(v, 16) < 0x02000000 or name in hw):
             lines.append(f'.equ {name}, 0x{v}')
+        if t in 'aA':
+            every.append(f'.equ {name}, 0x{v}')
     open(CONSTS, 'w').write('\n'.join(lines) + '\n')
+    open(ALL_CONSTS, 'w').write('\n'.join(every) + '\n')
 
 
 def assemble(src_text: str, obj: str) -> bool:
@@ -705,24 +717,74 @@ REMOTE_INPUTS = ['tools/lift.py', 'tools/gxda', 'tools/agbcc', 'tools/asmlift', 
                  'src/ld', 'src/linker.ld', 'src/data', 'decomp.yaml', 'tmp/rebuilt.elf', 'tmp/generated']
 
 
-def remote_start(host: str, stems: list, jobs: int, cflags: str):
-    """Copy the inputs to HOST and start `lift.py --only STEMS` there in the background;
-    returns (process, stems, log path)."""
+def remote_sync(host: str, extra: list = ()) -> None:
+    """Copy the inputs (and EXTRA paths, relative to the repo) to HOST."""
     subprocess.run(['ssh', host, f'mkdir -p {REMOTE_DIR}/tmp/preprocessed/asm {REMOTE_DIR}/tmp/lift'], check=True)
-    subprocess.run(['rsync', '-a', '--relative', '--delete', '--exclude', '__pycache__', *REMOTE_INPUTS,
+    subprocess.run(['rsync', '-a', '--relative', '--delete', '--exclude', '__pycache__', *REMOTE_INPUTS, *extra,
                     f'{host}:{REMOTE_DIR}/'], cwd=ROOT, check=True)
     # the preprocessed tree links to src/asm by absolute paths: copy the files instead
     subprocess.run(['rsync', '-aL', '--delete', 'tmp/preprocessed/asm/', f'{host}:{REMOTE_DIR}/tmp/preprocessed/asm/'],
                    cwd=ROOT, check=True)
+
+
+def remote_run(host: str, stems: list, cmd: str, what: str):
+    """Start `lift.py ... --only @list` (CMD, run in the remote copy) for STEMS on HOST in the
+    background; returns (process, stems, log path)."""
     log = os.path.join(OUT, 'remote.log')
-    cmd = (f'cat > {REMOTE_DIR}/tmp/lift/remote_only.txt && cd {REMOTE_DIR} && rm -f tmp/lift/results.json && '
-           f'python3 tools/lift.py --only @tmp/lift/remote_only.txt --jobs {jobs} --cflags {shlex.quote(cflags)}')
-    proc = subprocess.Popen(['ssh', host, cmd], stdin=subprocess.PIPE, stdout=open(log, 'w'),
-                            stderr=subprocess.STDOUT, text=True)
+    proc = subprocess.Popen(['ssh', host, f'cat > {REMOTE_DIR}/tmp/lift/remote_only.txt && cd {REMOTE_DIR} && {cmd}'],
+                            stdin=subprocess.PIPE, stdout=open(log, 'w'), stderr=subprocess.STDOUT, text=True)
     proc.stdin.write('\n'.join(stems) + '\n')
     proc.stdin.close()
-    print(f'{len(stems)} functions on {host} (log: {log})', file=sys.stderr, flush=True)
+    print(f'{len(stems)} {what} on {host} (log: {log})', file=sys.stderr, flush=True)
     return proc, stems, log
+
+
+def remote_start(host: str, stems: list, jobs: int, cflags: str):
+    """Copy the inputs to HOST and start `lift.py --only STEMS` there."""
+    remote_sync(host)
+    return remote_run(host, stems, f'rm -f tmp/lift/results.json && python3 tools/lift.py --only @tmp/lift/remote_only.txt '
+                      f'--jobs {jobs} --cflags {shlex.quote(cflags)}', 'functions')
+
+
+def remote_loop_start(host: str, stems: list, jobs: int, seconds: int, phases: str):
+    """Copy the inputs and the lift state STEMS need (targets, asmlift's C, best/, the ledger)
+    plus the permuter to HOST and start `lift.py --loop` on STEMS there."""
+    lst = os.path.join(OUT, 'remote_files.txt')
+    names = ['results.json', 'ledger.jsonl', 'near.json', 'symbols.elf', 'consts.inc', 'all_consts.inc', 'proto.json']
+    names += [f'{s}/' for s in stems] + [f'best/{s}.c' for s in stems if os.path.exists(os.path.join(OUT, 'best', s + '.c'))]
+    open(lst, 'w').write(''.join(n + '\n' for n in names if os.path.exists(os.path.join(OUT, n))))
+    remote_sync(host, ['tools/permuter'])
+    subprocess.run(['rsync', '-ar', f'--files-from={lst}', OUT + '/', f'{host}:{REMOTE_DIR}/tmp/lift/'], check=True)
+    return remote_run(host, stems, f'GXDA_LIFT_REMOTE=1 python3 tools/lift.py --loop --only @tmp/lift/remote_only.txt --jobs {jobs} '
+                      f'--seconds {seconds} --phases {shlex.quote(phases)}', 'functions to loop')
+
+
+def remote_loop_finish(host: str, proc, stems: list, log: str) -> int:
+    """Wait for the remote --loop, then bring back its best/ files, the matches' C (out.c),
+    its ledger lines and its matches."""
+    if proc.wait():
+        print(f'remote run failed ({proc.returncode}), see {log}', file=sys.stderr)
+    lst = os.path.join(OUT, 'remote_files.txt')
+    open(lst, 'w').write(''.join(f'best/{s}.c\n{s}/out.c\n' for s in stems))
+    subprocess.run(['rsync', '-a', f'--files-from={lst}', f'{host}:{REMOTE_DIR}/tmp/lift/', OUT + '/'])
+    for name in ('ledger.jsonl', 'results.json'):
+        subprocess.run(['rsync', '-a', f'{host}:{REMOTE_DIR}/tmp/lift/{name}', os.path.join(OUT, 'remote_' + name)])
+    ledger = os.path.join(OUT, 'ledger.jsonl')
+    have = set(open(ledger).read().splitlines()) if os.path.exists(ledger) else set()
+    theirs = os.path.join(OUT, 'remote_ledger.jsonl')
+    new = [l for l in (open(theirs).read().splitlines() if os.path.exists(theirs) else [])
+           if l not in have and json.loads(l)['stem'] in set(stems)]
+    with open(ledger, 'a') as fh:
+        fh.write(''.join(l + '\n' for l in new))
+    res_path = os.path.join(OUT, 'results.json')
+    results = json.load(open(res_path))
+    got = json.load(open(os.path.join(OUT, 'remote_results.json')))
+    matched = [s for s in stems if got.get(s, {}).get('status') == 'match']
+    for s in matched:
+        results[s] = got[s]
+    json.dump(results, open(res_path, 'w'), indent=1, sort_keys=True)
+    print(f'{len(matched)} matched on {host}')
+    return len(matched)
 
 
 def remote_finish(host: str, proc, stems: list, log: str) -> dict:
@@ -780,6 +842,8 @@ def main() -> int:
         open(os.path.join(OUT, 'best', stem + '.c'), 'w').write(best)
         print(json.dumps({'score': sc, 'file': os.path.join(OUT, 'best', stem + '.c')}))
         return 0
+    if args.only and args.only.startswith('@'):
+        args.only = ','.join(open(args.only[1:]).read().split())
     if args.loop:
         near = json.load(open(os.path.join(OUT, 'near.json')))
         stems = sorted(near, key=lambda s: near[s].get('lines', 99))
@@ -788,8 +852,19 @@ def main() -> int:
                 [s for s in stems if not os.path.exists(os.path.join(args.seeds, s + '.c'))]
         if args.only:
             stems = [s for s in stems if s in args.only.split(',')]
-        return loop(stems, args.seeds, seconds=args.seconds, jobs=min(args.jobs, 4),
-                    phases=tuple(args.phases.split(',')))
+        remote = None
+        if args.remote:      # interleaved, as for the bulk run (the near ones first on both)
+            k = args.remote_jobs + args.jobs
+            far = [s for i, s in enumerate(stems) if i % k < args.remote_jobs]
+            stems = [s for i, s in enumerate(stems) if i % k >= args.remote_jobs]
+            remote = remote_loop_start(args.remote, far, args.remote_jobs, args.seconds, args.phases)
+        # 4 at most here (more has crashed this machine); a remote run sets GXDA_LIFT_REMOTE
+        cap = args.jobs if os.environ.get('GXDA_LIFT_REMOTE') else min(args.jobs, 4)
+        rc = loop(stems, args.seeds, seconds=args.seconds, jobs=cap,
+                  phases=tuple(args.phases.split(',')))
+        if remote:
+            remote_loop_finish(args.remote, *remote)
+        return rc
     os.makedirs(OUT, exist_ok=True)
     build_symbol_elf()
     write_protos()
@@ -797,8 +872,6 @@ def main() -> int:
     names = names_from_main()
     # the current sources (tmp/preprocessed keeps files of functions merged away since)
     stems = sorted(paths.func_sources())
-    if args.only and args.only.startswith('@'):
-        args.only = ','.join(open(args.only[1:]).read().split())
     todo = []
     for s in stems:
         name = names.get(s)

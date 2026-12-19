@@ -52,7 +52,7 @@ EffectGatlingDragon:
     b	.L_skip_15
 .L_skip_13:
     ldr	r0, =PlayerDuelData
-    ldr	r4, =0x00005656
+    ldr	r4, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
     cmp	r1, #0
@@ -143,7 +143,7 @@ EffectGatlingDragon:
     add	r1, r5, #0
     bl	F_080184C0
     ldr	r0, =EffectContext
-    ldr	r4, =0x000007C7
+    ldr	r4, =UnkRam_020204C7 - EffectContext
     add	r0, r0, r4
     ldrb	r1, [r0, #0]
     sub	r1, #1

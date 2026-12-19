@@ -17,7 +17,7 @@ SelectTargetSpellTrap:
     ldr	r6, =PlayerDuelData
     ldr	r7, =card_number_to_id
 .L_loop:
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r0, r6, r1
     add	r0, r4, r0
     ldrb	r3, [r0, #0]

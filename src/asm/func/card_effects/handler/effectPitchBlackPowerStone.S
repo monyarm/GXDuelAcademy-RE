@@ -96,7 +96,7 @@ EffectPitchBlackPowerStone:
     b	.L_return
 .L_case_5:
     ldr	r4, =PlayerDuelData
-    ldr	r3, =0x0000562E
+    ldr	r3, =UnkRam_0202787E - PlayerDuelData
     add	r0, r4, r3
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30
@@ -122,7 +122,7 @@ EffectPitchBlackPowerStone:
     movs	r0, #11
     add	r1, r6, #0
     mul	r1, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, r8
     add	r4, r1, r0
 .L_loop:
@@ -145,7 +145,7 @@ EffectPitchBlackPowerStone:
     .ltorg
 .L_case_4:
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -167,7 +167,7 @@ EffectPitchBlackPowerStone:
     movs	r0, #11
     add	r1, r6, #0
     mul	r1, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, r8
     add	r4, r1, r0
 .L_loop_3:

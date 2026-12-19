@@ -45,7 +45,7 @@ F_0801E838:
     lsl	r0, r0, #15
     orr	r2, r0
 .L_skip:
-    ldr	r0, =0x0000090D
+    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
     add	r4, r6, r0
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #25

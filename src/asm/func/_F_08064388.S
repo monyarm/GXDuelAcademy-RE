@@ -8,7 +8,7 @@ F_08064388:
     push	{r5, r6, r7}
     sub	sp, #16
     ldr	r0, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r7, r0, r1
     ldrb	r3, [r7, #0]
     lsl	r2, r3, #30
@@ -106,7 +106,7 @@ F_08064388:
     ldr	r2, [sp, #8]
     add	r0, r2, r0
     ldr	r3, =PlayerDuelData
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r3, r2
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -740,7 +740,7 @@ F_08064388:
     b	.L_skip_99
 .L_skip_98:
     ldr	r0, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -815,7 +815,7 @@ F_08064388:
     movs	r3, #0
     mov	sl, r3
     ldr	r4, =PlayerDuelData
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r5, r4, r0
     ldr	r7, =card_number_to_id
     ldr	r6, =0x000018FE
@@ -856,7 +856,7 @@ F_08064388:
     ble	.L_loop_5
 .L_skip_100:
     ldr	r5, =PlayerDuelData
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r4, r5, r0
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #30

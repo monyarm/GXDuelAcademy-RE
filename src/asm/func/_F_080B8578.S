@@ -20,7 +20,7 @@ F_080B8578:
     mov	r8, r1
     movs	r7, #10
     ldr	r1, =CardListScreen
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r1, r1, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]

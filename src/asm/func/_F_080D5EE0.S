@@ -95,7 +95,7 @@ F_080D5EE0:
     ldrh	r0, [r5, #10]
     movs	r1, #1
     bl	F_080E58B8
-    ldr	r0, =0x00003848
+    ldr	r0, =DuelPoints - BaseMemoryAddr
     add	r4, r4, r0
     ldr	r0, [r4, #0]
     ldr	r1, [r5, #12]

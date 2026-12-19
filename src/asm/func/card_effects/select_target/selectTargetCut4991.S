@@ -56,7 +56,7 @@ SelectTargetCut4991:
     movs	r0, #1
     sub	r0, r0, r1
     ldr	r1, =PlayerDuelData
-    ldr	r3, =0x00005656
+    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
     add	r2, r1, r3
     ldrh	r2, [r2, #0]
     add	r3, #2

@@ -30,7 +30,7 @@ F_080D1B98:
     lsl	r0, r0, #26
     cmp	r0, #0
     blt	.L_skip
-    ldr	r0, =0x000017B0
+    ldr	r0, =UnkRam_0203CDE0 - UnkRam_0203B630
     add	r4, r4, r0
     add	r4, r2, r4
     lsl	r1, r1, #16

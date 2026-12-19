@@ -75,7 +75,7 @@ F_080B1134:
     ldrb	r2, [r0, #0]
     orr	r1, r2
     strb	r1, [r0, #0]
-    ldr	r3, =0x0000180C
+    ldr	r3, =CardListScreen_unk_180C_0
     add	r0, r6, r3
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -97,7 +97,7 @@ F_080B1134:
     cmp	r5, #34
     bgt	.L_skip_8
 .L_skip_7:
-    ldr	r0, =0x0000E188
+    ldr	r0, =CardListData_unk_E188_0
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -123,7 +123,7 @@ F_080B1134:
     mov	r1, ip
     add	r6, r0, r1
     add	r2, r5, #0
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r0, ip
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -142,7 +142,7 @@ F_080B1134:
 .L_skip_10:
     movs	r4, #28
 .L_skip_11:
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r0, ip
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -178,7 +178,7 @@ F_080B1134:
     str	r0, [r3, #0]
 .L_skip_9:
     ldr	r1, =CardListScreen
-    ldr	r0, =0x0000E188
+    ldr	r0, =CardListData_unk_E188_0
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -329,7 +329,7 @@ F_080B1134:
     orr	r1, r0
     str	r1, [r3, #0]
 .L_skip_4:
-    ldr	r4, =0x0000E188
+    ldr	r4, =CardListData_unk_E188_0
     add	r4, sl
     ldr	r1, [r4, #0]
     lsl	r1, r1, #13
@@ -353,7 +353,7 @@ F_080B1134:
     cmp	r0, r1
     bne	.L_skip_18
     ldr	r1, =CardListScreen
-    ldr	r3, =0x00001808
+    ldr	r3, =CardListScreen_unk_1808_0
     add	r1, r1, r3
     movs	r0, #32
     ldrb	r1, [r1, #0]
@@ -368,7 +368,7 @@ F_080B1134:
     b	.L_skip_20
 .L_skip_18:
     ldr	r1, =CardListScreen
-    ldr	r4, =0x00001804
+    ldr	r4, =CardListScreen_unk_1804_0
     add	r1, r1, r4
     movs	r0, #32
     ldrb	r1, [r1, #0]

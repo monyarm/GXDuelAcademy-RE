@@ -52,7 +52,7 @@ RoomUiInit:
     strh	r4, [r7, #4]
     strh	r4, [r7, #6]
     strh	r4, [r7, #16]
-    ldr	r2, =0x00000212
+    ldr	r2, =SysState_unk_212
     add	r6, r6, r2
     ldrh	r0, [r6, #0]
     bl	F_0809FEE8

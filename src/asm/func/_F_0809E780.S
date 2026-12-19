@@ -8,7 +8,7 @@ F_0809E780:
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20
     lsr	r0, r0, #20
-    ldr	r3, =0x0000384D
+    ldr	r3, =UnkRam_0200384D - BaseMemoryAddr
     add	r1, r1, r3
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26
@@ -44,7 +44,7 @@ F_0809E780:
     movs	r0, #30
     strh	r0, [r4, #18]
     ldr	r1, =SysState
-    ldr	r2, =0x00000222
+    ldr	r2, =SysState_unk_222_0
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #29
@@ -109,7 +109,7 @@ F_0809E780:
     ldr	r0, =0x0000FFFF
     strh	r0, [r1, #0]
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     add	r4, r2, #0
@@ -141,7 +141,7 @@ F_0809E780:
 .L_skip_7:
     strh	r0, [r1, #0]
     ldr	r0, =SysState
-    ldr	r1, =0x00000222
+    ldr	r1, =SysState_unk_222_0
     add	r0, r0, r1
     movs	r1, #7
     neg	r1, r1

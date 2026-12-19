@@ -48,7 +48,7 @@ F_08074C20:
     mov	r0, r8
     mul	r0, r6
     add	r0, r7, r0
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, sl
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -253,7 +253,7 @@ F_08074C20:
     mul	r0, r1
     add	r0, r7, r0
     ldr	r2, =PlayerDuelData
-    ldr	r3, =0x00002824
+    ldr	r3, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r2, r3
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -336,7 +336,7 @@ F_08074C20:
     mov	sl, r1
     movs	r7, #0
     ldr	r2, =PlayerDuelData
-    ldr	r3, =0x00002B26
+    ldr	r3, =UnkRam_02024D76 - PlayerDuelData
     add	r1, r2, r3
     ldrh	r5, [r1, #0]
     lsl	r0, r5, #21

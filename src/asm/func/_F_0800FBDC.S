@@ -94,7 +94,7 @@ F_0800FBDC:
     orr	r0, r1
     strh	r0, [r4, #28]
     add	r2, r7, r2
-    ldr	r1, =0x000028A4
+    ldr	r1, =UnkRam_02024AF4 - PlayerDuelData
     add	r0, r5, r1
     add	r2, r2, r0
     strb	r6, [r2, #0]

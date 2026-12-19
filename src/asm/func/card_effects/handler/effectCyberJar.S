@@ -44,7 +44,7 @@ EffectCyberJar:
     movs	r0, #11
     add	r1, r6, #0
     mul	r1, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, r9
     add	r4, r1, r0
     movs	r5, #4
@@ -76,12 +76,12 @@ EffectCyberJar:
     bl	ProcessCardActions
     ldr	r2, =EffectContext
     ldr	r3, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
     lsr	r0, r0, #31
-    ldr	r4, =0x000007C7
+    ldr	r4, =UnkRam_020204C7 - EffectContext
     add	r1, r2, r4
     movs	r4, #0
     strb	r0, [r1, #0]
@@ -133,7 +133,7 @@ EffectCyberJar:
     mul	r1, r0
     add	r1, r6, r1
     ldr	r3, =PlayerDuelData
-    ldr	r4, =0x000028A4
+    ldr	r4, =UnkRam_02024AF4 - PlayerDuelData
     add	r2, r3, r4
     add	r1, r1, r2
     ldrb	r5, [r1, #0]
@@ -287,7 +287,7 @@ EffectCyberJar:
     add	r1, r5, r4
     strb	r0, [r1, #0]
     strh	r7, [r6, #0]
-    ldr	r6, =0x0000562E
+    ldr	r6, =UnkRam_0202787E - PlayerDuelData
     add	r2, r2, r6
     ldrb	r2, [r2, #0]
     lsl	r0, r2, #30

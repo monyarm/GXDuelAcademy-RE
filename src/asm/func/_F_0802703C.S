@@ -58,7 +58,7 @@ F_0802703C:
     movs	r5, #130
     lsl	r5, r5, #2
     add	r5, ip
-    ldr	r0, =0x00002824
+    ldr	r0, =UnkRam_02024A74 - PlayerDuelData
     add	r0, r9
     movs	r2, #128
     mov	ip, r2

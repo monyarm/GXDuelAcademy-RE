@@ -29,7 +29,7 @@ F_080762D8:
     strb	r0, [r7, #3]
     mov	r8, r6
     ldr	r5, =PlayerDuelData
-    ldr	r0, =0x00002B23
+    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
     add	r3, r5, r0
     ldrb	r1, [r3, #0]
     lsr	r2, r1, #7
@@ -108,7 +108,7 @@ F_080762D8:
     mov	r0, r9
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r0, =0x00002B24
+    ldr	r0, =UnkRam_02024D74 - PlayerDuelData
     add	r1, r5, r0
     movs	r0, #63
     ldrb	r1, [r1, #0]
@@ -139,7 +139,7 @@ F_080762D8:
     lsl	r1, r1, #4
     add	r3, r1, #0
 .L_loop_3:
-    ldr	r0, =0x0000561B
+    ldr	r0, =UnkRam_0202786B - PlayerDuelData
     add	r0, r9
     add	r0, r8
     ldrb	r4, [r0, #0]

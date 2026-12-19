@@ -18,7 +18,7 @@ EffectDestroyAllMonsters:
     add	r7, r1, #1
     movs	r0, #11
     mul	r1, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, r8
     add	r4, r1, r0
     movs	r5, #4

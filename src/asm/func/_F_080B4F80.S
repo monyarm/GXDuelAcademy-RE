@@ -27,7 +27,7 @@ F_080B4F80:
     cmp	r3, r1
     bcs	.L_return
     ldr	r0, =CardListScreen
-    ldr	r6, =0x000018EC
+    ldr	r6, =CardListScreen_unk_18EC
     add	r1, r0, r6
     ldrh	r0, [r1, #0]
     cmp	r0, r3

@@ -95,7 +95,7 @@ F_08025D58:
     and	r0, r2
     strb	r0, [r1, #0]
     ldr	r0, =SysState
-    ldr	r3, =0x00000209
+    ldr	r3, =UnkRam_03000249 - SysState
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -162,7 +162,7 @@ F_08025D58:
     orr	r0, r1
     strb	r0, [r2, #0]
     ldr	r2, =BaseMemoryAddr
-    ldr	r1, =0x0000020A
+    ldr	r1, =SysState_unk_20A
     add	r0, r3, r1
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #2

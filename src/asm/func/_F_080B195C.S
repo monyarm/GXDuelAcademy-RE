@@ -25,7 +25,7 @@ F_080B195C:
     cmp	r6, #3
     ble	.L_loop
     ldr	r4, =CardListScreen
-    ldr	r2, =0x0000180C
+    ldr	r2, =CardListScreen_unk_180C_0
     add	r5, r4, r2
     ldrh	r0, [r5, #0]
     lsl	r1, r0, #23

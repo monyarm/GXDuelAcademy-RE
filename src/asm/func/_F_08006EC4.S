@@ -44,7 +44,7 @@ F_08006EC4:
     movs	r1, #15
     bl	F_08007F58
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r2, [r1, #0]

@@ -6,7 +6,7 @@ RemoveCardFromEffectRegister:
     lsr	r6, r0, #24
     ldr	r7, =CardListData
     movs	r1, #0
-    ldr	r2, =0x000070BE
+    ldr	r2, =CardListData_unk_70BE_0
     add	r0, r7, r2
     ldrh	r0, [r0, #0]
     cmp	r1, r0
@@ -24,7 +24,7 @@ RemoveCardFromEffectRegister:
     cmp	r1, r3
     blt	.L_loop
 .L_skip:
-    ldr	r0, =0x000070BE
+    ldr	r0, =CardListData_unk_70BE_0
     add	r4, r7, r0
     ldrh	r2, [r4, #0]
     lsl	r3, r2, #2

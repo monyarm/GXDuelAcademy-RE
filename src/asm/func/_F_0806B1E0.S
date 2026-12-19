@@ -40,7 +40,7 @@ F_0806B1E0:
     mul	r6, r0
 .L_loop:
     add	r0, r5, r6
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r4, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -196,7 +196,7 @@ F_0806B1E0:
     bge	.L_skip_11
     ldr	r0, =card_stats
     mov	r8, r0
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r0, r4, r1
     add	r3, r3, r0
 .L_loop_3:

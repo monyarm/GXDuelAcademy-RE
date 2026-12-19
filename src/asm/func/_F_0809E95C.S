@@ -28,7 +28,7 @@ F_0809E95C:
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r5, =SysState
-    ldr	r7, =0x00000222
+    ldr	r7, =SysState_unk_222_0
     add	r4, r5, r7
     movs	r0, #64
     ldrb	r1, [r4, #0]

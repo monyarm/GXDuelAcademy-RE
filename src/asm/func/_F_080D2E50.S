@@ -185,7 +185,7 @@ F_080D2E50:
     bl	F_080D2A2C
     bl	F_080B84CC
     ldr	r1, =CardListScreen
-    ldr	r0, =0x00001804
+    ldr	r0, =CardListScreen_unk_1804_0
     add	r1, r1, r0
     movs	r0, #32
     ldrb	r1, [r1, #0]
@@ -205,7 +205,7 @@ F_080D2E50:
     ldrb	r0, [r0, #0]
     bl	F_080D4CC8
     ldr	r5, =CardListData
-    ldr	r2, =0x000070C0
+    ldr	r2, =CardListData_unk_70C0_0
     add	r0, r5, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -226,7 +226,7 @@ F_080D2E50:
     .ltorg
 .L_skip_11:
     ldr	r6, =CardListScreen
-    ldr	r0, =0x0000E188
+    ldr	r0, =CardListData_unk_E188_0
     add	r5, r5, r0
     ldr	r0, [r5, #0]
     lsl	r1, r0, #13

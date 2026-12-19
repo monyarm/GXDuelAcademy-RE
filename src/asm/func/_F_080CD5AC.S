@@ -13,7 +13,7 @@ F_080CD5AC:
     movs	r0, #0
     mov	r8, r0
     ldr	r4, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     add	r0, r0, r3

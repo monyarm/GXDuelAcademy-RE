@@ -73,7 +73,7 @@ RoomMenuInputHandler:
     cmp	r0, #1
     bne	.L_skip_4
     ldr	r1, =BaseMemoryAddr
-    ldr	r2, =0x0000384D
+    ldr	r2, =UnkRam_0200384D - BaseMemoryAddr
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26

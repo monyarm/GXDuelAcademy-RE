@@ -176,11 +176,11 @@ F_080750A0:
     movs	r6, #0
     ldr	r0, =PlayerDuelData
     mov	sl, r0
-    ldr	r0, =0x00002B23
+    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
     add	r0, sl
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
-    ldr	r2, =0x00002B24
+    ldr	r2, =UnkRam_02024D74 - PlayerDuelData
     add	r2, sl
     movs	r0, #63
     ldrb	r3, [r2, #0]
@@ -193,7 +193,7 @@ F_080750A0:
     ldr	r0, =card_stats
     mov	r8, r0
 .L_loop:
-    ldr	r0, =0x0000532C
+    ldr	r0, =UnkRam_0202757C - PlayerDuelData
     add	r0, r9
     add	r0, r6, r0
     ldrb	r4, [r0, #0]
@@ -241,7 +241,7 @@ F_080750A0:
     b	.L_skip_12
 .L_skip_11:
     add	r6, #1
-    ldr	r0, =0x00002B23
+    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
     add	r0, sl
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
@@ -258,7 +258,7 @@ F_080750A0:
     ldr	r3, =PlayerDuelData
     mov	r8, r3
 .L_loop_2:
-    ldr	r0, =0x0000561B
+    ldr	r0, =UnkRam_0202786B - PlayerDuelData
     add	r0, r8
     add	r0, r6, r0
     ldrb	r4, [r0, #0]
@@ -328,11 +328,11 @@ F_080750A0:
     movs	r6, #0
     ldr	r3, =PlayerDuelData
     mov	r9, r3
-    ldr	r0, =0x00002B23
+    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r9
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
-    ldr	r2, =0x00002B24
+    ldr	r2, =UnkRam_02024D74 - PlayerDuelData
     add	r2, r9
     movs	r0, #63
     ldrb	r3, [r2, #0]
@@ -344,7 +344,7 @@ F_080750A0:
     mov	r8, r9
     mov	sl, r2
 .L_loop_3:
-    ldr	r0, =0x0000532C
+    ldr	r0, =UnkRam_0202757C - PlayerDuelData
     add	r0, r8
     add	r0, r6, r0
     ldrb	r4, [r0, #0]
@@ -394,7 +394,7 @@ F_080750A0:
     b	.L_skip_12
 .L_skip_17:
     add	r6, #1
-    ldr	r0, =0x00002B23
+    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r9
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
@@ -428,7 +428,7 @@ F_080750A0:
     orr	r1, r0
     strh	r1, [r4, #0]
     ldr	r0, =PlayerDuelData
-    ldr	r3, =0x0000562E
+    ldr	r3, =UnkRam_0202787E - PlayerDuelData
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -464,11 +464,11 @@ F_080750A0:
     movs	r6, #0
     ldr	r1, =PlayerDuelData
     mov	r9, r1
-    ldr	r0, =0x00002B23
+    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r9
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
-    ldr	r2, =0x00002B24
+    ldr	r2, =UnkRam_02024D74 - PlayerDuelData
     add	r2, r9
     movs	r0, #63
     ldrb	r3, [r2, #0]
@@ -482,7 +482,7 @@ F_080750A0:
     mov	r8, r9
     mov	sl, r2
 .L_loop_4:
-    ldr	r0, =0x0000532C
+    ldr	r0, =UnkRam_0202757C - PlayerDuelData
     add	r0, r8
     add	r0, r6, r0
     ldrb	r4, [r0, #0]
@@ -522,7 +522,7 @@ F_080750A0:
     b	.L_skip_12
 .L_skip_24:
     add	r6, #1
-    ldr	r0, =0x00002B23
+    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r9
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
@@ -621,7 +621,7 @@ F_080750A0:
     movs	r6, #0
     mov	r8, r4
 .L_loop_5:
-    ldr	r1, =0x0000561B
+    ldr	r1, =UnkRam_0202786B - PlayerDuelData
     add	r0, r3, r1
     add	r0, r6, r0
     ldrb	r4, [r0, #0]

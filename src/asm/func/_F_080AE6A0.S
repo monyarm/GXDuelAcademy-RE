@@ -9,7 +9,7 @@ F_080AE6A0:
     sub	sp, #12
     ldr	r0, =CardListData
     mov	sl, r0
-    ldr	r0, =0x000070C0
+    ldr	r0, =CardListData_unk_70C0_0
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -19,7 +19,7 @@ F_080AE6A0:
     movs	r2, #1
     mov	r8, r2
     ldr	r0, =CardListScreen
-    ldr	r1, =0x0000180C
+    ldr	r1, =CardListScreen_unk_180C_0
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -54,7 +54,7 @@ F_080AE6A0:
     bge	.L_loop
 .L_skip_4:
     ldr	r1, =CardListData
-    ldr	r2, =0x000070C0
+    ldr	r2, =CardListData_unk_70C0_0
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -77,7 +77,7 @@ F_080AE6A0:
     add	r0, #128
     str	r0, [sp, #4]
     ldr	r1, =CardListScreen
-    ldr	r2, =0x0000180C
+    ldr	r2, =CardListScreen_unk_180C_0
     add	r3, r1, r2
     movs	r0, #30
     mov	r8, r0
@@ -150,7 +150,7 @@ F_080AE6A0:
     bgt	.L_skip_11
 .L_skip_13:
     ldr	r1, =CardListScreen
-    ldr	r2, =0x00001804
+    ldr	r2, =CardListScreen_unk_1804_0
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14
@@ -206,7 +206,7 @@ F_080AE6A0:
     sub	r0, r0, r1
     lsl	r0, r0, #5
     add	r2, r2, r0
-    ldr	r0, =0x000012E8
+    ldr	r0, =CardListData_unk_12E8
     add	r0, sl
     add	r0, r0, r2
     ldrh	r1, [r0, #0]

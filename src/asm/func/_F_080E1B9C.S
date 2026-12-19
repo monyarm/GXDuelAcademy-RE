@@ -29,7 +29,7 @@ F_080E1B9C:
     bl	CheckConsistencyWRAMB
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r0, =0x0000384E
+    ldr	r0, =UnkRam_0200384E - BaseMemoryAddr
     add	r1, r4, r0
     movs	r2, #0
     movs	r0, #7

@@ -79,7 +79,7 @@ F_0806BB08:
 .L_skip_4:
     mov	r1, r9
     add	r4, r0, r1
-    ldr	r0, =0x00002824
+    ldr	r0, =UnkRam_02024A74 - PlayerDuelData
     add	r0, r8
     add	r4, r4, r0
     ldrb	r1, [r4, #0]

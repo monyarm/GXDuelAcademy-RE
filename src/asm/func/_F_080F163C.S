@@ -11,7 +11,7 @@ F_080F163C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =0x0000036A
+    ldr	r1, =SoundDriver_unk_36A
     add	r0, r2, r1
     movs	r1, #0
     ldrsh	r0, [r0, r1]

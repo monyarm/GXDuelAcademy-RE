@@ -31,7 +31,7 @@ F_080103A8:
     mul	r4, r0
     add	r7, r1, r3
 .L_loop:
-    ldr	r0, =0x00003858
+    ldr	r0, =UnkRam_02003858 - BaseMemoryAddr
     add	r0, r8
     add	r0, r4, r0
     ldrh	r1, [r0, #0]

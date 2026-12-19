@@ -23,7 +23,7 @@ F_080B7568:
     add	r0, r2, #0
     movs	r1, #0
     bl	F_080B72D4
-    ldr	r2, =0x0000E190
+    ldr	r2, =CardListData_unk_E190
     add	r4, r4, r2
     str	r0, [r4, #0]
     cmp	r0, #0

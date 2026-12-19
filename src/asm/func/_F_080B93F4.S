@@ -15,7 +15,7 @@ F_080B93F4:
     movs	r1, #10
     bl	F_080AE0C0
     ldr	r3, =CardListScreen
-    ldr	r2, =0x0000180C
+    ldr	r2, =CardListScreen_unk_180C_0
     add	r1, r3, r2
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -23,7 +23,7 @@ F_080B93F4:
     cmp	r0, #0
     bne	.L_skip
     movs	r2, #0
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r1, r3, r0
     movs	r0, #62
     ldrb	r1, [r1, #0]
@@ -41,7 +41,7 @@ F_080B93F4:
     bl	F_080B8BA8
     bl	F_080ADC6C
     ldr	r0, =CardListScreen
-    ldr	r1, =0x00001818
+    ldr	r1, =CardListScreen_unk_1818_0
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -67,7 +67,7 @@ F_080B93F4:
     .word .L_case_3
 .L_case:
     ldr	r4, =CardListScreen
-    ldr	r2, =0x00001822
+    ldr	r2, =CardListScreen_unk_1822_0
     add	r0, r4, r2
     ldrb	r1, [r0, #0]
     movs	r0, #64
@@ -105,7 +105,7 @@ F_080B93F4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r3, =0x000018EE
+    ldr	r3, =CardListScreen_unk_18EE_0
     add	r1, r4, r3
     movs	r0, #1
     ldrb	r1, [r1, #0]

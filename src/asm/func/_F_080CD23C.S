@@ -3,7 +3,7 @@
 F_080CD23C:
     push	{r4, lr}
     ldr	r1, =SysState
-    ldr	r2, =0x00000212
+    ldr	r2, =SysState_unk_212
     add	r0, r1, r2
     movs	r2, #0
     strh	r2, [r0, #0]

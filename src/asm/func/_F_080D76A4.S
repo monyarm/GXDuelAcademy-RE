@@ -102,7 +102,7 @@ F_080D76A4:
     ldr	r1, [r6, #0]
     ldrh	r0, [r0, #6]
     add	r1, r0, r1
-    ldr	r2, =0x00003848
+    ldr	r2, =DuelPoints - BaseMemoryAddr
     add	r0, r3, r2
     ldr	r0, [r0, #0]
     cmp	r1, r0

@@ -120,7 +120,7 @@ F_0806B408:
     movs	r4, #0
     b	.L_skip_16
 .L_loop:
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r0, r5, r1
     add	r0, r4, r0
     ldrb	r0, [r0, #0]

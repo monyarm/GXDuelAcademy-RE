@@ -42,7 +42,7 @@ F_0806AB10:
     lsr	r1, r1, #16
     bl	F_08022084
     ldr	r0, =PlayerDuelData
-    ldr	r2, =0x00005656
+    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
     add	r1, r0, r2
     strh	r7, [r1, #0]
     add	r2, #2

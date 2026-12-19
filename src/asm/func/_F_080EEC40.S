@@ -13,7 +13,7 @@ F_080EEC40:
     lsl	r0, r0, #19
     strh	r1, [r0, #0]
     ldr	r0, =MapScreen
-    ldr	r2, =0x00001538
+    ldr	r2, =MapScreen_unk_1538
     add	r0, r0, r2
     ldr	r0, [r0, #0]
     cmp	r0, #0

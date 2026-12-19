@@ -152,7 +152,7 @@ F_08073C64:
     mov	r8, r2
     add	r4, r6, #0
 .L_loop_4:
-    ldr	r3, =0x0000561B
+    ldr	r3, =UnkRam_0202786B - PlayerDuelData
     add	r0, r7, r3
     add	r0, r8
     ldrb	r5, [r0, #0]
@@ -218,11 +218,11 @@ F_08073C64:
     movs	r0, #0
     mov	r8, r0
     add	r4, r3, #0
-    ldr	r1, =0x00002B23
+    ldr	r1, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r7, =0x00002B24
+    ldr	r7, =UnkRam_02024D74 - PlayerDuelData
     add	r1, r3, r7
     movs	r0, #63
     ldrb	r1, [r1, #0]
@@ -380,11 +380,11 @@ F_08073C64:
     movs	r0, #1
     add	r8, r0
     ldr	r4, =PlayerDuelData
-    ldr	r1, =0x00002B23
+    ldr	r1, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r3, =0x00002B24
+    ldr	r3, =UnkRam_02024D74 - PlayerDuelData
     add	r1, r4, r3
     movs	r0, #63
     ldrb	r1, [r1, #0]

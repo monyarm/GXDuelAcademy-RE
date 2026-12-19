@@ -62,7 +62,7 @@ EffectMorphingJar2:
     mul	r0, r6
     add	r0, r3, r0
     ldr	r2, =PlayerDuelData
-    ldr	r4, =0x00005610
+    ldr	r4, =TargetSelect - PlayerDuelData
     add	r1, r2, r4
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -175,12 +175,12 @@ EffectMorphingJar2:
     ble	.L_loop_3
     ldr	r0, =EffectContext
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30
     lsr	r1, r1, #31
-    ldr	r3, =0x000007C7
+    ldr	r3, =UnkRam_020204C7 - EffectContext
     add	r0, r0, r3
     strb	r1, [r0, #0]
     movs	r0, #126
@@ -207,7 +207,7 @@ EffectMorphingJar2:
     movs	r1, #249
     lsl	r1, r1, #3
     add	r6, r0, r1
-    ldr	r2, =0x000007C7
+    ldr	r2, =UnkRam_020204C7 - EffectContext
     add	r1, r0, r2
     ldrb	r2, [r1, #0]
     mov	r7, r9
@@ -232,7 +232,7 @@ EffectMorphingJar2:
     cmp	r1, r0
     bcs	.L_skip_11
     add	r0, r1, r2
-    ldr	r2, =0x000028A4
+    ldr	r2, =UnkRam_02024AF4 - PlayerDuelData
     add	r1, r4, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -393,7 +393,7 @@ EffectMorphingJar2:
     ldr	r0, =0x000007C7
     add	r2, r3, r0
     ldr	r0, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30

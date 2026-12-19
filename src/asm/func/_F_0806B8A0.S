@@ -91,7 +91,7 @@ F_0806B8A0:
     orr	r1, r3
     bl	__modsi3
     add	r0, r0, r4
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -102,7 +102,7 @@ F_0806B8A0:
 .L_skip_12:
     add	r1, r4, #0
     bl	F_08022084
-    ldr	r3, =0x00005656
+    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r5, r3
     strh	r4, [r0, #0]
     ldr	r0, =0x00005654
@@ -244,7 +244,7 @@ F_0806B8A0:
     add	r1, r4, r2
     strh	r0, [r1, #0]
     bl	CleanupCardActions
-    ldr	r3, =0x00005656
+    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
     add	r4, r4, r3
     movs	r5, #1
 .L_loop_2:

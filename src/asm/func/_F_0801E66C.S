@@ -32,7 +32,7 @@ F_0801E66C:
     lsr	r0, r2, #4
     lsl	r0, r0, #24
     lsr	r6, r0, #24
-    ldr	r1, =0x0000090D
+    ldr	r1, =UnkRam_02021DED - UnkRam_020214E0
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -72,7 +72,7 @@ F_0801E66C:
     orr	r1, r0
     movs	r0, #1
     bl	F_0800A37C
-    ldr	r0, =0x0000090D
+    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
     add	r4, r4, r0
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #25

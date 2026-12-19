@@ -165,7 +165,7 @@ F_080CBC28:
     bcc	.L_loop
 .L_skip_10:
     ldr	r1, =SysState
-    ldr	r2, =0x00000222
+    ldr	r2, =SysState_unk_222_0
     add	r1, r1, r2
     movs	r0, #1
     ldrb	r2, [r1, #0]

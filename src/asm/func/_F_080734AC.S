@@ -6,7 +6,7 @@ F_080734AC:
     ldr	r1, =PlayerDuelData
     movs	r2, #11
     mul	r0, r2
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r1, r2
     add	r5, r0, r1
 .L_loop:

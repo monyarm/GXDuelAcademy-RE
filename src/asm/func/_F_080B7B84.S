@@ -9,7 +9,7 @@ F_080B7B84:
     add	r0, r7, r2
     ldrb	r0, [r0, #0]
     lsl	r6, r0, #26
-    ldr	r0, =0x0000E18C
+    ldr	r0, =CardListData_unk_E18C
     add	r1, r1, r0
     ldrh	r5, [r1, #0]
 .L_loop:

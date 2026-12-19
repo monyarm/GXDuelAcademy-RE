@@ -34,7 +34,7 @@ F_080731B8:
     mov	r0, r8
     mul	r0, r3
     add	r0, r6, r0
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, sl
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -93,7 +93,7 @@ F_080731B8:
     mul	r1, r0
     add	r0, r1, #0
     add	r0, r6, r0
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, sl
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

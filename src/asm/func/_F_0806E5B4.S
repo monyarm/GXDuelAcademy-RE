@@ -10,7 +10,7 @@ F_0806E5B4:
     mul	r6, r1
 .L_loop:
     add	r0, r4, r6
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]

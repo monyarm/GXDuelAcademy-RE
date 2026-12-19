@@ -284,7 +284,7 @@ F_0801A600:
     cmp	r0, #0
     bne	.L_skip_11
     ldr	r0, =PlayerDuelData
-    ldr	r3, =0x0000562E
+    ldr	r3, =UnkRam_0202787E - PlayerDuelData
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

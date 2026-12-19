@@ -23,7 +23,7 @@ F_0806E39C:
     movs	r0, #11
     mul	r0, r7
     add	r0, r5, r0
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]

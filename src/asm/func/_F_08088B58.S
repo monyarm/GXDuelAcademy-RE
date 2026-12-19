@@ -8,7 +8,7 @@ F_08088B58:
     push	{r5, r6, r7}
     ldr	r0, =CardListData
     mov	r8, r0
-    ldr	r0, =0x000070C0
+    ldr	r0, =CardListData_unk_70C0_0
     add	r0, r8
     ldr	r2, [r0, #0]
     lsl	r2, r2, #12
@@ -36,7 +36,7 @@ F_08088B58:
     add	r0, r4, #0
     bl	FastClearMemory
     ldr	r1, =CardListScreen
-    ldr	r2, =0x0000E188
+    ldr	r2, =CardListData_unk_E188_0
     add	r2, r8
     ldr	r0, [r2, #0]
     lsl	r0, r0, #13

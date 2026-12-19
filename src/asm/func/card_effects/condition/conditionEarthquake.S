@@ -4,7 +4,7 @@ ConditionEarthquake:
     push	{r4, r5, r6, r7, lr}
     movs	r5, #0
     ldr	r6, =PlayerDuelData
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r7, r6, r0
 .L_loop_4:
     movs	r4, #0

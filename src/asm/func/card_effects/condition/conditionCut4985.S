@@ -24,7 +24,7 @@ ConditionCut4985:
     mov	r8, ip
     movs	r6, #1
     add	r4, r1, #0
-    ldr	r7, =0x00002924
+    ldr	r7, =UnkRam_02024B74 - PlayerDuelData
     add	r7, ip
 .L_loop:
     lsr	r0, r3, #31

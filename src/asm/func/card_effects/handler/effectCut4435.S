@@ -67,7 +67,7 @@ EffectCut4435:
     lsl	r1, r3, #17
     lsr	r1, r1, #17
     lsr	r2, r2, #24
-    ldr	r3, =0x00005656
+    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
     add	r5, r5, r3
     ldrb	r5, [r5, #0]
     lsl	r3, r5, #8

@@ -3,7 +3,7 @@
 F_080CCC80:
     push	{r4, r5, lr}
     ldr	r4, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     movs	r1, #7

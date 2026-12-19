@@ -14,7 +14,7 @@ F_080C07CC:
     movs	r6, #0
     movs	r5, #62
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x0000384D
+    ldr	r1, =UnkRam_0200384D - BaseMemoryAddr
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #6

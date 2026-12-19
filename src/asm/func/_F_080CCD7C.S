@@ -56,12 +56,12 @@ F_080CCD7C:
     cmp	r6, #1
     bne	.L_skip
     bl	F_080A80C0
-    ldr	r0, =0x0000021E
+    ldr	r0, =SysState_unk_21E
     add	r0, r8
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =0x00000222
+    ldr	r1, =SysState_unk_222_0
     add	r1, r8
     movs	r0, #2
     neg	r0, r0

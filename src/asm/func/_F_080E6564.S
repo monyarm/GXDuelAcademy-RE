@@ -18,7 +18,7 @@ F_080E6564:
     and	r3, r5
     cmp	r3, #0
     beq	.L_skip_2
-    ldr	r0, =0x0000384D
+    ldr	r0, =UnkRam_0200384D - BaseMemoryAddr
     add	r5, r4, r0
     lsl	r0, r3, #3
     add	r2, r0, r4

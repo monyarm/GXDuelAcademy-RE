@@ -3,7 +3,7 @@
 F_080B6898:
     push	{r4, r5, r6, lr}
     ldr	r2, =CardListScreen
-    ldr	r0, =0x00001901
+    ldr	r0, =CardListScreen_unk_1901
     add	r5, r2, r0
     ldrb	r1, [r5, #0]
     cmp	r1, #2
@@ -24,7 +24,7 @@ F_080B6898:
 .L_skip_5:
     b	.L_return
 .L_skip_4:
-    ldr	r4, =0x00001902
+    ldr	r4, =CardListScreen_unk_1902_0
     add	r1, r2, r4
     ldrb	r0, [r1, #0]
     add	r4, r0, #0
@@ -93,7 +93,7 @@ F_080B6898:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r4, =0x0000E188
+    ldr	r4, =CardListData_unk_E188_0
     add	r0, r3, r4
     ldr	r1, [r0, #0]
     lsl	r1, r1, #13
@@ -116,23 +116,23 @@ F_080B6898:
     movs	r2, #128
     bl	LoadDataInWordChuncks
     ldr	r2, =CardListScreen
-    ldr	r4, =0x000018E8
+    ldr	r4, =CardListScreen_unk_18E8_0
     add	r1, r2, r4
     movs	r3, #0
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r0, =0x000018E4
+    ldr	r0, =CardListScreen_unk_18E4_0
     add	r1, r2, r0
     movs	r0, #2
     ldrb	r4, [r1, #0]
     orr	r0, r4
     strb	r0, [r1, #0]
-    ldr	r0, =0x00001901
+    ldr	r0, =CardListScreen_unk_1901
     add	r1, r2, r0
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
-    ldr	r1, =0x00001902
+    ldr	r1, =CardListScreen_unk_1902_0
     add	r2, r2, r1
     strb	r3, [r2, #0]
     b	.L_return

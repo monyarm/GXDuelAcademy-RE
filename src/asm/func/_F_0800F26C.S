@@ -76,7 +76,7 @@ F_0800F26C:
     movs	r0, #11
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, sl
     add	r1, r1, r0
     movs	r0, #255

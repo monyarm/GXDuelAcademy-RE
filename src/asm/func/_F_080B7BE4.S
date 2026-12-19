@@ -5,7 +5,7 @@ F_080B7BE4:
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     ldr	r0, =CardListData
-    ldr	r1, =0x0000E18C
+    ldr	r1, =CardListData_unk_E18C
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     asr	r0, r2

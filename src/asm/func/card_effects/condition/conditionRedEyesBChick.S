@@ -87,7 +87,7 @@ ConditionRedEyesBChick:
     ldr	r0, =card_number_to_id
     mov	r8, r0
     add	r4, r7, #0
-    ldr	r0, =0x00002824
+    ldr	r0, =UnkRam_02024A74 - PlayerDuelData
     add	r7, r6, r0
 .L_loop_2:
     lsr	r0, r3, #31

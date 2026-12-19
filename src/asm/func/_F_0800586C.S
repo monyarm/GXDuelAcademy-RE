@@ -16,7 +16,7 @@ F_0800586C:
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r2, =0x0000020A
+    ldr	r2, =SysState_unk_20A
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #77

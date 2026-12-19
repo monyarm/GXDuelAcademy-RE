@@ -48,7 +48,7 @@ F_080D2574:
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r1, =UnkRam_0203B630
-    ldr	r2, =0x00001734
+    ldr	r2, =UnkRam_0203CD64 - UnkRam_0203B630
     add	r6, r1, r2
     movs	r0, #63
     mov	r5, r9

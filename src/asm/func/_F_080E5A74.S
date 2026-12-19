@@ -24,7 +24,7 @@ F_080E5A74:
     movs	r0, #198
     add	r1, r2, #0
     mul	r1, r0
-    ldr	r2, =0x000044B8
+    ldr	r2, =UnkRam_020044B8 - BaseMemoryAddr
     add	r0, r6, r2
     add	r1, r1, r0
     add	r2, r3, #0

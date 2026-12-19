@@ -30,7 +30,7 @@ EffectCut6284:
     mul	r0, r7
     add	r0, r9
     ldr	r5, =PlayerDuelData
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r6, [r0, #0]
@@ -180,7 +180,7 @@ EffectCut6284:
     mul	r0, r1
     add	r0, r9
     ldr	r2, =PlayerDuelData
-    ldr	r3, =0x00002824
+    ldr	r3, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r2, r3
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

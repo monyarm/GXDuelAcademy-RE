@@ -13,7 +13,7 @@ F_080B2BC0:
     mov	r9, r1
     movs	r6, #29
     ldr	r0, =CardListScreen
-    ldr	r2, =0x0000180C
+    ldr	r2, =CardListScreen_unk_180C_0
     add	r1, r0, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #27
@@ -42,7 +42,7 @@ F_080B2BC0:
     lsr	r0, r0, #28
     mov	r9, r0
 .L_skip_4:
-    ldr	r0, =0x000070C0
+    ldr	r0, =CardListData_unk_70C0_0
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r2, r0, #12
@@ -131,7 +131,7 @@ F_080B2BC0:
     add	r5, r2, #0
     cmp	r5, #4
     ble	.L_loop_3
-    ldr	r0, =0x000070C0
+    ldr	r0, =CardListData_unk_70C0_0
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12

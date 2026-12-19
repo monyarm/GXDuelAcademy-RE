@@ -61,7 +61,7 @@ SelectTargetMaraudingCaptain:
     lsr	r0, r0, #31
     mul	r0, r7
     add	r0, r6, r0
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -121,7 +121,7 @@ SelectTargetMaraudingCaptain:
     .ltorg
 .L_skip:
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0

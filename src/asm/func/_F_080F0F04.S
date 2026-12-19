@@ -13,7 +13,7 @@ F_080F0F04:
     movs	r5, #0
     orr	r1, r3
     strh	r1, [r4, #0]
-    ldr	r3, =0x00000381
+    ldr	r3, =SoundDriver_unk_381
     add	r1, r2, r3
     strb	r5, [r1, #0]
     movs	r5, #224

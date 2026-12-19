@@ -112,7 +112,7 @@ F_08022868:
     add	r0, r7, r2
     strh	r1, [r0, #0]
 .L_skip_9:
-    ldr	r0, =0x0000090D
+    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
     add	r1, r5, r0
     movs	r0, #128
     neg	r0, r0

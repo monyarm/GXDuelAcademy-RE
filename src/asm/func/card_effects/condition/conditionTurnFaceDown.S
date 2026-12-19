@@ -5,7 +5,7 @@ ConditionTurnFaceDown:
     add	r4, r0, #0
     add	r6, r1, #0
     ldr	r2, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r2, r1
     ldrb	r3, [r0, #0]
     lsl	r1, r3, #30

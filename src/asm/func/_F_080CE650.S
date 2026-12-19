@@ -4,7 +4,7 @@ F_080CE650:
     push	{r4, r5, lr}
     movs	r5, #0
     ldr	r4, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     add	r0, #1

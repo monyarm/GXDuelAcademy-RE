@@ -64,7 +64,7 @@ EffectFiendComedian:
     lsl	r0, r0, #12
     lsr	r6, r0, #25
     bl	CleanupCardActions
-    ldr	r1, =0x00005656
+    ldr	r1, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r7, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -72,7 +72,7 @@ EffectFiendComedian:
     movs	r4, #0
     cmp	r4, r6
     bge	.L_skip_8
-    ldr	r2, =0x00002924
+    ldr	r2, =UnkRam_02024B74 - PlayerDuelData
     add	r7, r7, r2
 .L_loop:
     ldrb	r1, [r5, #0]

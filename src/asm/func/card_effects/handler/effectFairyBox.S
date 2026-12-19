@@ -68,7 +68,7 @@ EffectFairyBox:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r1, =0x00005656
+    ldr	r1, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r6, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0

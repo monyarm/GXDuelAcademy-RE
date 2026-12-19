@@ -3,7 +3,7 @@
 F_08086D2C:
     push	{r4, r5, r6, r7, lr}
     ldr	r0, =CardListScreen
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r1, r0, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26
@@ -206,7 +206,7 @@ F_08086D2C:
     movs	r1, #0
     b	.L_skip_4
 .L_skip_13:
-    ldr	r7, =0x0000E188
+    ldr	r7, =CardListData_unk_E188_0
     add	r0, r2, r7
     ldr	r0, [r0, #0]
     movs	r1, #240

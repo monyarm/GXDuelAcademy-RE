@@ -12,7 +12,7 @@ ConditionGrayWing:
     cmp	r0, #0
     bne	.L_skip_2
     ldr	r7, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r7, r1
     ldrb	r2, [r0, #0]
     lsl	r0, r2, #30

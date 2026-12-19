@@ -17,7 +17,7 @@ CardMenuStateMachine:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =CardListScreen
-    ldr	r2, =0x000018DE
+    ldr	r2, =CardListScreen_unk_18DE_0
     add	r1, r0, r2
     add	r7, r0, #0
     ldrh	r1, [r1, #0]
@@ -633,7 +633,7 @@ CardMenuStateMachine:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_53:
-    ldr	r5, =0x0000E194
+    ldr	r5, =CardListData_unk_E194
     add	r0, r2, r5
     ldrb	r0, [r0, #0]
     cmp	r0, #39
@@ -653,9 +653,9 @@ CardMenuStateMachine:
     movs	r0, #5
     b	.L_skip_56
 .L_skip_54:
-    ldr	r0, =0x0000E198
+    ldr	r0, =CardListData_unk_E198
     add	r1, r2, r0
-    ldr	r3, =0x0000E194
+    ldr	r3, =CardListData_unk_E194
     add	r0, r2, r3
     ldrh	r1, [r1, #0]
     ldrb	r0, [r0, #0]

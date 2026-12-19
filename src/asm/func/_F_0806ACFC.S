@@ -11,7 +11,7 @@ F_0806ACFC:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r3, =0x00005656
+    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
     add	r1, r2, r3
     movs	r0, #1
     strh	r0, [r1, #0]
@@ -25,10 +25,10 @@ F_0806ACFC:
     cmp	r0, #0
     beq	.L_skip_3
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r3, =0x00005656
+    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r2, r3
     strh	r1, [r0, #0]
     movs	r0, #1

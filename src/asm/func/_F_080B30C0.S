@@ -40,7 +40,7 @@ F_080B30C0:
     cmp	r1, #0
     beq	.L_skip_2
     ldr	r0, =CardListScreen
-    ldr	r1, =0x00001810
+    ldr	r1, =CardListScreen_unk_1810
     add	r0, r0, r1
     ldr	r3, [r0, #0]
     movs	r0, #4

@@ -13,7 +13,7 @@ SelectTargetPoisonOfTheOldMan:
     cmp	r0, #0
     beq	.L_skip
     ldr	r0, =PromptState
-    ldr	r2, =0x00000816
+    ldr	r2, =PromptState_unk_816_0
     add	r0, r0, r2
     ldrh	r1, [r0, #0]
     add	r0, r3, #0

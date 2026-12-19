@@ -147,7 +147,7 @@ EffectFiberJar:
     add	r2, r5, r3
 .L_loop_3:
     add	r0, r6, r5
-    ldr	r4, =0x00002924
+    ldr	r4, =UnkRam_02024B74 - PlayerDuelData
     add	r1, r3, r4
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

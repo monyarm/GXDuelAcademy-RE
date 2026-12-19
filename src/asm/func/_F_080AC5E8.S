@@ -8,7 +8,7 @@ F_080AC5E8:
     movs	r5, #0
     movs	r6, #0
     ldr	r4, =CardListScreen
-    ldr	r0, =0x00001901
+    ldr	r0, =CardListScreen_unk_1901
     add	r7, r4, r0
     ldrb	r3, [r7, #0]
     cmp	r3, #1
@@ -153,7 +153,7 @@ F_080AC5E8:
     ldr	r2, =CardListScreen
     mov	r8, r2
     sub	r0, r4, #1
-    ldr	r4, =0x00001822
+    ldr	r4, =CardListScreen_unk_1822_0
     add	r4, r8
     movs	r7, #15
     and	r0, r7
@@ -185,11 +185,11 @@ F_080AC5E8:
     cmp	r0, #6
     bls	.L_skip_15
     bl	F_080C4800
-    ldr	r1, =0x00001901
+    ldr	r1, =CardListScreen_unk_1901
     add	r1, r8
     movs	r0, #0
     strb	r0, [r1, #0]
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r2, r8
     sub	r0, #63
     b	.L_skip_16
@@ -253,7 +253,7 @@ F_080AC5E8:
     movs	r1, #120
     movs	r2, #128
     bl	F_08000C4C
-    ldr	r0, =0x00001901
+    ldr	r0, =CardListScreen_unk_1901
     add	r0, r8
     strb	r4, [r0, #0]
     b	.L_skip_13
@@ -261,7 +261,7 @@ F_080AC5E8:
     .ltorg
 .L_skip_17:
     bl	F_080C4800
-    ldr	r1, =0x00001901
+    ldr	r1, =CardListScreen_unk_1901
     add	r1, r8
     movs	r0, #4
     strb	r0, [r1, #0]
@@ -319,7 +319,7 @@ F_080AC5E8:
     cmp	r4, #1
     bne	.L_skip_25
     ldr	r0, =CardListScreen
-    ldr	r1, =0x00001901
+    ldr	r1, =CardListScreen_unk_1901
     add	r0, r0, r1
     movs	r1, #4
     strb	r1, [r0, #0]
@@ -328,11 +328,11 @@ F_080AC5E8:
     .ltorg
 .L_skip_25:
     ldr	r2, =CardListScreen
-    ldr	r0, =0x00001901
+    ldr	r0, =CardListScreen_unk_1901
     add	r1, r2, r0
     movs	r0, #0
     strb	r0, [r1, #0]
-    ldr	r1, =0x00001818
+    ldr	r1, =CardListScreen_unk_1818_0
     add	r2, r2, r1
     sub	r0, #63
     ldrb	r1, [r2, #0]
@@ -372,7 +372,7 @@ F_080AC5E8:
 .L_skip_19:
     bl	F_080C47B8
     ldr	r1, =CardListScreen
-    ldr	r0, =0x000018EE
+    ldr	r0, =CardListScreen_unk_18EE_0
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r2, [r1, #0]
@@ -383,7 +383,7 @@ F_080AC5E8:
 .L_skip_21:
     bl	F_080C4800
     ldr	r1, =CardListScreen
-    ldr	r0, =0x000018EE
+    ldr	r0, =CardListScreen_unk_18EE_0
     add	r1, r1, r0
     movs	r0, #3
     neg	r0, r0

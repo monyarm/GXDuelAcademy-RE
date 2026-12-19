@@ -4,7 +4,7 @@ F_080ACA14:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
     ldr	r6, =CardListScreen
-    ldr	r0, =0x00001901
+    ldr	r0, =CardListScreen_unk_1901
     add	r7, r6, r0
     ldrb	r2, [r7, #0]
     cmp	r2, #0
@@ -42,7 +42,7 @@ F_080ACA14:
     movs	r1, #120
     movs	r2, #128
     bl	F_08000C4C
-    ldr	r2, =0x000018EE
+    ldr	r2, =CardListScreen_unk_18EE_0
     add	r1, r6, r2
     movs	r0, #3
     neg	r0, r0
@@ -53,7 +53,7 @@ F_080ACA14:
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    ldr	r1, =0x000018EE
+    ldr	r1, =CardListScreen_unk_18EE_0
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     and	r2, r0
@@ -85,7 +85,7 @@ F_080ACA14:
     cmp	r4, #1
     bne	.L_skip_7
     ldr	r5, =CardListScreen
-    ldr	r0, =0x00001822
+    ldr	r0, =CardListScreen_unk_1822_0
     add	r4, r5, r0
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #26
@@ -101,7 +101,7 @@ F_080ACA14:
     movs	r0, #1
     bl	F_080AB268
     bl	F_080ABE58
-    ldr	r0, =0x00001808
+    ldr	r0, =CardListScreen_unk_1808_0
     add	r5, r5, r0
     movs	r0, #32
     ldrb	r5, [r5, #0]
@@ -116,11 +116,11 @@ F_080ACA14:
     bl	F_080B31B4
 .L_skip_7:
     ldr	r2, =CardListScreen
-    ldr	r0, =0x00001901
+    ldr	r0, =CardListScreen_unk_1901
     add	r1, r2, r0
     movs	r0, #0
     strb	r0, [r1, #0]
-    ldr	r1, =0x00001818
+    ldr	r1, =CardListScreen_unk_1818_0
     add	r2, r2, r1
     sub	r0, #63
     ldrb	r1, [r2, #0]
@@ -160,7 +160,7 @@ F_080ACA14:
 .L_skip_9:
     bl	F_080C47B8
     ldr	r1, =CardListScreen
-    ldr	r0, =0x000018EE
+    ldr	r0, =CardListScreen_unk_18EE_0
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r2, [r1, #0]
@@ -171,7 +171,7 @@ F_080ACA14:
 .L_skip_10:
     bl	F_080C4800
     ldr	r1, =CardListScreen
-    ldr	r0, =0x000018EE
+    ldr	r0, =CardListScreen_unk_18EE_0
     add	r1, r1, r0
     movs	r0, #3
     neg	r0, r0

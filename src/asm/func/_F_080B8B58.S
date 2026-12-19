@@ -6,7 +6,7 @@ F_080B8B58:
     lsr	r2, r0, #16
     add	r1, r2, #0
     ldr	r0, =CardListScreen
-    ldr	r3, =0x000018DE
+    ldr	r3, =CardListScreen_unk_18DE_0
     add	r4, r0, r3
     ldrh	r3, [r4, #0]
     movs	r5, #15

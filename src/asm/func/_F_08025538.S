@@ -15,7 +15,7 @@ F_08025538:
     cmp	r0, #59
     bls	.L_return
     ldr	r0, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -108,7 +108,7 @@ F_08025538:
     cmp	r0, #0
     beq	.L_return
     ldr	r2, =PlayerDuelData
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r1, r2, r0
     movs	r0, #2
     ldrb	r1, [r1, #0]

@@ -12,7 +12,7 @@ F_080B56F4:
     ldr	r1, =CARD_LIST_HALF_SIZE
     mov	r8, r1
     ldr	r5, =CardListScreen
-    ldr	r2, =0x00001901
+    ldr	r2, =CardListScreen_unk_1901
     add	r7, r5, r2
     ldrb	r4, [r7, #0]
     cmp	r4, #2
@@ -31,7 +31,7 @@ F_080B56F4:
 .L_skip_4:
     b	.L_return
 .L_skip_3:
-    ldr	r1, =0x000018DE
+    ldr	r1, =CardListScreen_unk_18DE_0
     add	r0, r5, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -40,7 +40,7 @@ F_080B56F4:
     b	.L_return
     .ltorg
 .L_skip_6:
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r0, r5, r2
     movs	r1, #2
     neg	r1, r1
@@ -139,7 +139,7 @@ F_080B56F4:
     movs	r0, #0
     bl	F_080B8B58
     ldr	r0, =CardListScreen
-    ldr	r1, =0x00001901
+    ldr	r1, =CardListScreen_unk_1901
     add	r0, r0, r1
     movs	r1, #3
     strb	r1, [r0, #0]

@@ -18,7 +18,7 @@ F_080CE5F8:
     orr	r0, r1
     strh	r0, [r2, #0]
     ldr	r0, =SysState
-    ldr	r1, =0x00000212
+    ldr	r1, =SysState_unk_212
     add	r0, r0, r1
     movs	r1, #253
     lsl	r1, r1, #2

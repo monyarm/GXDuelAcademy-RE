@@ -9,7 +9,7 @@ F_080EEEB4:
     movs	r3, #0
     movs	r2, #0
     strh	r2, [r0, #0]
-    ldr	r0, =0x00000366
+    ldr	r0, =SoundDriver_unk_366
     add	r1, r4, r0
     ldr	r0, =0x0000FFFF
     strh	r0, [r1, #0]
@@ -19,7 +19,7 @@ F_080EEEB4:
     movs	r0, #1
     neg	r0, r0
     strh	r0, [r1, #0]
-    ldr	r1, =0x0000037E
+    ldr	r1, =SoundDriver_unk_37E
     add	r0, r4, r1
     strb	r3, [r0, #0]
     ldr	r3, =0x0000037F

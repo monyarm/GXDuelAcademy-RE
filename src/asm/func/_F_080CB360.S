@@ -10,7 +10,7 @@ F_080CB360:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
     lsr	r6, r0, #28
-    ldr	r0, =0x00004D28
+    ldr	r0, =UnkRam_02004D28 - BaseMemoryAddr
     add	r1, r5, r0
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -21,7 +21,7 @@ F_080CB360:
 .L_skip:
     cmp	r4, #0
     bne	.L_skip_2
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r5, r1
     ldr	r0, [r0, #0]
     cmp	r0, #91
@@ -30,7 +30,7 @@ F_080CB360:
     bl	__umodsi3
     cmp	r0, #6
     bne	.L_skip_3
-    ldr	r0, =0x0000384D
+    ldr	r0, =UnkRam_0200384D - BaseMemoryAddr
     add	r1, r5, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]

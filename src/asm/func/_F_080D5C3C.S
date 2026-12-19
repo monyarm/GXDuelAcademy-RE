@@ -40,7 +40,7 @@ F_080D5C3C:
     cmp	r0, #24
     bls	.L_skip_8
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x00003848
+    ldr	r1, =DuelPoints - BaseMemoryAddr
     add	r0, r0, r1
     ldr	r2, [r4, #12]
     ldr	r0, [r0, #0]

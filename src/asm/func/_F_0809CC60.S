@@ -7,7 +7,7 @@ F_0809CC60:
     ldr	r0, =VRAM + 0xA120
     ldr	r3, =clock_period_icons
     ldr	r1, =BaseMemoryAddr
-    ldr	r2, =0x0000384D
+    ldr	r2, =UnkRam_0200384D - BaseMemoryAddr
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r2, r1, #26

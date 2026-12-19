@@ -13,20 +13,20 @@ F_080B31B4:
     cmp	r2, #24
     bne	.L_return
 .L_skip:
-    ldr	r2, =0x0000E184
+    ldr	r2, =CardListData_unk_E184_0
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
     lsr	r0, r0, #24
     lsl	r0, r0, #1
-    ldr	r2, =0x00008384
+    ldr	r2, =CardListData_unk_8384
     add	r1, r1, r2
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_2
     ldr	r0, =CardListScreen
-    ldr	r1, =0x00001814
+    ldr	r1, =CardListScreen_unk_1814
     add	r0, r0, r1
     ldr	r1, [r0, #0]
     movs	r0, #1
@@ -36,7 +36,7 @@ F_080B31B4:
     .ltorg
 .L_skip_2:
     ldr	r0, =CardListScreen
-    ldr	r2, =0x00001808
+    ldr	r2, =CardListScreen_unk_1808_0
     add	r0, r0, r2
     movs	r1, #1
     ldrb	r2, [r0, #0]

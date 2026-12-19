@@ -19,7 +19,7 @@ F_080B8454:
     .ltorg
 .L_skip:
     ldr	r1, =CardListScreen
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r1, r1, r0
     movs	r0, #240
     lsl	r0, r0, #1
@@ -27,7 +27,7 @@ F_080B8454:
     and	r0, r1
     cmp	r0, #96
     bne	.L_loop
-    ldr	r1, =0x0000E188
+    ldr	r1, =CardListData_unk_E188_0
     add	r0, r2, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

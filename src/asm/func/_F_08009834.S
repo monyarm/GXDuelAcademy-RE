@@ -5,7 +5,7 @@ F_08009834:
     mov	r7, r8
     push	{r7}
     ldr	r1, =PromptState
-    ldr	r2, =0x00000801
+    ldr	r2, =PromptState_unk_801
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     add	r4, r1, #0
@@ -106,7 +106,7 @@ F_08009834:
     b	.L_skip_2
 .L_skip_9:
     ldr	r1, =PromptState
-    ldr	r0, =0x00000814
+    ldr	r0, =UnkRam_020280E4 - PromptState
     add	r1, r1, r0
     b	.L_skip_10
     .ltorg

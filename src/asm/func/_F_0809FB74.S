@@ -23,7 +23,7 @@ F_0809FB74:
     movs	r0, #0
     str	r0, [r1, #0]
     ldr	r5, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r5, r1
     ldr	r0, [r0, #0]
     movs	r1, #7
@@ -32,7 +32,7 @@ F_0809FB74:
     bne	.L_skip_11
     bl	F_080BDA90
     bl	F_080E67A4
-    ldr	r2, =0x0000021E
+    ldr	r2, =SysState_unk_21E
     add	r1, r4, r2
     strh	r0, [r1, #0]
 .L_skip_11:
@@ -58,7 +58,7 @@ F_0809FB74:
     cmp	r4, #25
     bls	.L_loop_2
     ldr	r1, =SysState
-    ldr	r0, =0x00000222
+    ldr	r0, =SysState_unk_222_0
     add	r1, r1, r0
     movs	r0, #7
     neg	r0, r0

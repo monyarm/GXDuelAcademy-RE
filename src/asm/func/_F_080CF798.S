@@ -25,7 +25,7 @@ F_080CF798:
     str	r3, [sp, #68]
     add	r0, sp, #4
     bl	F_080CF4C0
-    ldr	r4, =0x00003844
+    ldr	r4, =WeekDay - BaseMemoryAddr
     add	r5, r6, r4
     ldr	r0, [r5, #0]
     sub	r4, r0, #2
@@ -109,7 +109,7 @@ F_080CF798:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r3, =0x00003844
+    ldr	r3, =WeekDay - BaseMemoryAddr
     add	r0, r1, r3
     ldr	r0, [r0, #0]
     cmp	r0, #14
@@ -133,7 +133,7 @@ F_080CF798:
     mov	r8, r1
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r0, r8
     ldr	r0, [r0, #0]
     cmp	r0, #31
@@ -149,7 +149,7 @@ F_080CF798:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_5
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r0, r8
     ldr	r0, [r0, #0]
     cmp	r0, #61
@@ -716,7 +716,7 @@ F_080CF798:
     lsr	r7, r0, #16
 .L_skip_17:
     ldr	r4, =BaseMemoryAddr
-    ldr	r3, =0x00004CF8
+    ldr	r3, =UnkRam_02004CF8 - BaseMemoryAddr
     add	r1, r4, r3
     movs	r2, #1
     add	r0, r2, #0
@@ -726,7 +726,7 @@ F_080CF798:
     bne	.L_skip_31
     b	.L_skip_32
 .L_skip_31:
-    ldr	r0, =0x00004D04
+    ldr	r0, =UnkRam_02004D04 - BaseMemoryAddr
     add	r1, r4, r0
     add	r0, r2, #0
     ldrb	r1, [r1, #0]
@@ -1561,7 +1561,7 @@ F_080CF798:
     bl	F_080CF774
     add	r6, r0, #0
     ldr	r2, =BaseMemoryAddr
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r4, r2, r0
     ldr	r1, [r4, #0]
     cmp	r1, r6
@@ -1570,7 +1570,7 @@ F_080CF798:
     add	r0, #30
     cmp	r1, r0
     bhi	.L_skip_71
-    ldr	r1, =0x00003848
+    ldr	r1, =DuelPoints - BaseMemoryAddr
     add	r0, r2, r1
     ldr	r1, [r0, #0]
     ldr	r0, =0x000003E7
@@ -1651,7 +1651,7 @@ F_080CF798:
     bl	F_080CF774
     add	r6, r0, #0
     ldr	r1, =BaseMemoryAddr
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r4, r1, r0
     sub	r0, r6, #7
     ldr	r2, [r4, #0]
@@ -2201,7 +2201,7 @@ F_080CF798:
     str	r3, [sp, #56]
 .L_skip_83:
     ldr	r0, =BaseMemoryAddr
-    ldr	r4, =0x00003844
+    ldr	r4, =WeekDay - BaseMemoryAddr
     add	r0, r0, r4
     ldr	r0, [r0, #0]
     cmp	r0, #49
@@ -2688,7 +2688,7 @@ F_080CF798:
     str	r3, [sp, #56]
 .L_skip_95:
     ldr	r4, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     ldr	r1, [sp, #76]
@@ -2870,7 +2870,7 @@ F_080CF798:
     str	r2, [sp, #56]
 .L_skip_98:
     ldr	r4, =BaseMemoryAddr
-    ldr	r3, =0x00003844
+    ldr	r3, =WeekDay - BaseMemoryAddr
     add	r0, r4, r3
     ldr	r0, [r0, #0]
     ldr	r1, [sp, #80]
@@ -3031,7 +3031,7 @@ F_080CF798:
     str	r4, [sp, #56]
 .L_skip_110:
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     ldr	r1, [sp, #84]
@@ -3271,7 +3271,7 @@ F_080CF798:
     beq	.L_skip_128
     b	.L_skip_127
 .L_skip_128:
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r0, r8
     ldr	r0, [r0, #0]
     cmp	r0, #6
@@ -3344,7 +3344,7 @@ F_080CF798:
     b	.L_skip_132
 .L_case_2:
     ldr	r1, =BaseMemoryAddr
-    ldr	r2, =0x00004D04
+    ldr	r2, =UnkRam_02004D04 - BaseMemoryAddr
     add	r1, r1, r2
     movs	r0, #5
     ldrb	r1, [r1, #0]

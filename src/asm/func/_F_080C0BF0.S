@@ -4,12 +4,12 @@ F_080C0BF0:
     push	{r4, r5, r6, r7, lr}
     ldr	r6, =CardListData
     ldr	r1, =CardListScreen
-    ldr	r0, =0x0000181C
+    ldr	r0, =CardListScreen_unk_181C_0
     add	r3, r1, r0
     movs	r0, #5
     str	r0, [r3, #0]
     movs	r2, #0
-    ldr	r4, =0x000070BE
+    ldr	r4, =CardListData_unk_70BE_0
     add	r0, r6, r4
     add	r7, r1, #0
     ldrh	r1, [r0, #0]

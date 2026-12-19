@@ -48,7 +48,7 @@ F_0800E6A0:
     movs	r1, #11
     mul	r1, r3
     add	r0, r0, r1
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r2, r2, r1
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
@@ -67,7 +67,7 @@ F_0800E6A0:
     ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r0, r5, r0
-    ldr	r7, =0x000028A4
+    ldr	r7, =UnkRam_02024AF4 - PlayerDuelData
     add	r1, r1, r7
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -85,7 +85,7 @@ F_0800E6A0:
     ldr	r0, =PLAYER_DUEL_DATA_SIZE
     mul	r0, r3
     add	r0, r5, r0
-    ldr	r7, =0x000029A4
+    ldr	r7, =PlayerDuelData_unk_29A4_0
     add	r1, r1, r7
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool

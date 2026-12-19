@@ -167,7 +167,7 @@ F_0807A93C:
     ldr	r1, =PlayerDuelData
     movs	r0, #1
     and	r5, r0
-    ldr	r3, =0x0000562E
+    ldr	r3, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r3
     lsl	r2, r5, #1
     movs	r0, #3

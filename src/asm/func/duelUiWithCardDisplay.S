@@ -9,7 +9,7 @@ DuelUiWithCardDisplay:
     movs	r5, #0
     movs	r6, #0
     ldr	r2, =CardListScreen
-    ldr	r0, =0x000018DE
+    ldr	r0, =CardListScreen_unk_18DE_0
     add	r1, r2, r0
     movs	r0, #240
     ldrh	r1, [r1, #0]
@@ -19,7 +19,7 @@ DuelUiWithCardDisplay:
     bne	.L_skip
     b	.L_return
 .L_skip:
-    ldr	r3, =0x000018DC
+    ldr	r3, =CardListScreen_unk_18DC_0
     add	r3, r8
     ldrh	r2, [r3, #0]
     lsl	r0, r2, #20
@@ -78,12 +78,12 @@ DuelUiWithCardDisplay:
     add	r2, r3, #0
     and	r1, r2
     strh	r1, [r0, #0]
-    ldr	r0, =0x000018E2
+    ldr	r0, =CardListScreen_unk_18E2_0
     add	r0, r8
     ldrh	r2, [r0, #0]
     ldr	r1, =0x00007FFF
     and	r1, r2
-    ldr	r0, =0x000018DC
+    ldr	r0, =CardListScreen_unk_18DC_0
     add	r0, r8
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20
@@ -109,7 +109,7 @@ DuelUiWithCardDisplay:
     and	r1, r2
     strh	r1, [r0, #0]
     mov	r5, r8
-    ldr	r0, =0x000018DC
+    ldr	r0, =CardListScreen_unk_18DC_0
     add	r0, r0, r5
     mov	r9, r0
     ldrh	r2, [r0, #0]
@@ -119,7 +119,7 @@ DuelUiWithCardDisplay:
     bhi	.L_skip_7
     b	.L_return
 .L_skip_7:
-    ldr	r3, =0x000018DE
+    ldr	r3, =CardListScreen_unk_18DE_0
     add	r1, r5, r3
     ldr	r0, =0x0000FF0F
     ldrh	r4, [r1, #0]
@@ -139,7 +139,7 @@ DuelUiWithCardDisplay:
     ldr	r0, =0x0000FDFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r2, =0x000018EE
+    ldr	r2, =CardListScreen_unk_18EE_0
     add	r4, r5, r2
     movs	r0, #8
     ldrb	r3, [r4, #0]
@@ -155,7 +155,7 @@ DuelUiWithCardDisplay:
     and	r0, r1
     strb	r0, [r4, #0]
 .L_skip_8:
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r1, r5, r2
     movs	r0, #62
     ldrb	r1, [r1, #0]
@@ -190,7 +190,7 @@ DuelUiWithCardDisplay:
     bl	F_080AA4F4
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r2, =0x000018DB
+    ldr	r2, =CardListScreen_unk_18DB
     add	r2, r8
     movs	r1, #15
     mov	r3, r9

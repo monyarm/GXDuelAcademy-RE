@@ -7,13 +7,13 @@ F_08008624:
     mov	r5, r8
     push	{r5, r6, r7}
     ldr	r2, =DuelState
-    ldr	r0, =0x0000063C
+    ldr	r0, =DuelState_unk_63C_0
     add	r1, r2, r0
     movs	r0, #0
     strh	r0, [r1, #0]
     movs	r4, #0
     mov	ip, r2
-    ldr	r2, =0x0000063E
+    ldr	r2, =DuelState_unk_63E
     add	r2, ip
     movs	r3, #255
 .L_loop:
@@ -29,7 +29,7 @@ F_08008624:
     mov	sl, r1
     movs	r4, #0
     ldr	r5, =PlayerDuelData
-    ldr	r7, =0x0000561B
+    ldr	r7, =UnkRam_0202786B - PlayerDuelData
     add	r7, r7, r5
     mov	r9, r7
     movs	r0, #40

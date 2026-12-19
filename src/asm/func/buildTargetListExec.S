@@ -23,7 +23,7 @@ BuildTargetListExec:
     movs	r1, #11
     ldr	r2, [sp, #4]
     mul	r1, r2
-    ldr	r3, =0x00005610
+    ldr	r3, =TargetSelect - PlayerDuelData
     add	r0, r0, r3
     add	r5, r1, r0
     movs	r6, #4
@@ -72,7 +72,7 @@ BuildTargetListExec:
     ldr	r1, [sp, #8]
     add	r0, r6, r1
     ldr	r2, =PlayerDuelData
-    ldr	r3, =0x00002824
+    ldr	r3, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r2, r3
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

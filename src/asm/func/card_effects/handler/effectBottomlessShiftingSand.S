@@ -54,7 +54,7 @@ EffectBottomlessShiftingSand:
     mov	r1, r8
     and	r1, r0
     lsl	r1, r1, #16
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r0, r7, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -134,7 +134,7 @@ EffectBottomlessShiftingSand:
     add	r1, r4, #0
     mul	r1, r2
     ldr	r3, =PlayerDuelData
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r0, r3, r2
     add	r6, r1, r0
 .L_loop:
@@ -416,7 +416,7 @@ EffectBottomlessShiftingSand:
     add	r0, r4, #0
     and	r0, r1
     lsl	r0, r0, #16
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r7, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30

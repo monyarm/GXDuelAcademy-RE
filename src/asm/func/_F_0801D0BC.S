@@ -11,7 +11,7 @@ F_0801D0BC:
     lsl	r3, r1, #16
     ldrh	r1, [r0, #2]
     orr	r3, r1
-    ldr	r1, =0x0000090D
+    ldr	r1, =UnkRam_02021DED - UnkRam_020214E0
     add	r5, r0, r1
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #25

@@ -7,7 +7,7 @@ ConditionBlastJuggler:
     push	{r6, r7}
     mov	r8, r0
     ldr	r4, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r4, r1
     ldrb	r2, [r0, #0]
     lsl	r1, r2, #30
@@ -47,7 +47,7 @@ ConditionBlastJuggler:
     movs	r0, #11
     add	r1, r7, #0
     mul	r1, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, r9
     add	r4, r1, r0
 .L_loop_2:

@@ -28,7 +28,7 @@ F_08059EDC:
     mov	r9, r1
     mov	r8, r2
     str	r3, [sp, #0]
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r0, r6, r2
     add	r3, r5, r0
     ldr	r1, =ritual_table

@@ -55,7 +55,7 @@ F_080B96E8:
     ldr	r3, =scene_card_list_filters
 .L_skip:
     ldr	r2, =CardListScreen
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r1, r2, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]

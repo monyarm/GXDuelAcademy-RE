@@ -87,7 +87,7 @@ F_080B9D58:
     add	r2, r6, #0
     bl	F_080046C4
     ldr	r1, =CardListScreen
-    ldr	r0, =0x000018EE
+    ldr	r0, =CardListScreen_unk_18EE_0
     add	r1, r1, r0
     movs	r0, #1
     ldrb	r2, [r1, #0]

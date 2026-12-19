@@ -180,7 +180,7 @@ F_0807A564:
     movs	r0, #11
     mul	r0, r1
     add	r4, r4, r0
-    ldr	r6, =0x00005610
+    ldr	r6, =TargetSelect - PlayerDuelData
     add	r6, r9
     add	r4, r4, r6
     strb	r7, [r4, #0]
@@ -296,7 +296,7 @@ F_0807A564:
     mul	r5, r0
     add	r0, r5, #0
     add	r1, r1, r0
-    ldr	r0, =0x00002824
+    ldr	r0, =UnkRam_02024A74 - PlayerDuelData
     add	r0, sl
     add	r1, r1, r0
     strb	r7, [r1, #0]

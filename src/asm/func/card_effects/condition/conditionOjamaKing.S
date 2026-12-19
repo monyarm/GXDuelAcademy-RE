@@ -7,7 +7,7 @@ ConditionOjamaKing:
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #31
     movs	r4, #1
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r6, r5, r0
 .L_loop_3:
     lsr	r0, r3, #31

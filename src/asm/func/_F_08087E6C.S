@@ -22,7 +22,7 @@ F_08087E6C:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =CardListScreen
-    ldr	r2, =0x000018DE
+    ldr	r2, =CardListScreen_unk_18DE_0
     add	r1, r0, r2
     mov	r8, r0
     ldrh	r1, [r1, #0]
@@ -30,7 +30,7 @@ F_08087E6C:
     bls	.L_skip_3
     b	.L_skip_2
 .L_skip_3:
-    ldr	r1, =0x000018EE
+    ldr	r1, =CardListScreen_unk_18EE_0
     add	r1, r8
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -177,7 +177,7 @@ F_08087E6C:
     lsr	r0, r0, #24
     add	r4, r1, r0
     ldr	r1, =CardListData
-    ldr	r7, =0x000070C0
+    ldr	r7, =CardListData_unk_70C0_0
     add	r0, r1, r7
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20
@@ -199,7 +199,7 @@ F_08087E6C:
     blt	.L_skip_11
     b	.L_skip_12
 .L_skip_11:
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r0, r8
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -224,7 +224,7 @@ F_08087E6C:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r9, r0
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r0, r8
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -249,7 +249,7 @@ F_08087E6C:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r7, r0, #0
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r0, r8
     movs	r3, #30
     ldrb	r0, [r0, #0]
@@ -275,7 +275,7 @@ F_08087E6C:
     lsr	r0, r0, #16
     add	r6, r0, #0
     ldr	r0, =CardListScreen
-    ldr	r1, =0x0000180C
+    ldr	r1, =CardListScreen_unk_180C_0
     add	r0, r0, r1
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -386,7 +386,7 @@ F_08087E6C:
     mov	sl, r7
 .L_skip_27:
     ldr	r0, =CardListScreen
-    ldr	r1, =0x00001804
+    ldr	r1, =CardListScreen_unk_1804_0
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14
@@ -448,7 +448,7 @@ F_08087E6C:
     bl	F_080B23E0
     b	.L_skip_10
 .L_case_8:
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r2, r8
     movs	r0, #63
     neg	r0, r0
@@ -478,7 +478,7 @@ F_08087E6C:
     .hword 0xF02E
     .hword 0xFBDA, 0xE0D1   @ smlsldx	lr, r0, sl, r1
 .L_case_10:
-    ldr	r0, =0x000018E8
+    ldr	r0, =CardListScreen_unk_18E8_0
     add	r0, r8
     ldrh	r4, [r0, #0]
     cmp	r5, r4
@@ -506,7 +506,7 @@ F_08087E6C:
     b	.L_case_5
 .L_case_14:
     ldr	r0, =CardListData
-    ldr	r7, =0x000070C0
+    ldr	r7, =CardListData_unk_70C0_0
     add	r0, r0, r7
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20
@@ -555,7 +555,7 @@ F_08087E6C:
     ldrb	r7, [r1, #0]
     orr	r0, r7
     strb	r0, [r1, #0]
-    ldr	r0, =0x00001804
+    ldr	r0, =CardListScreen_unk_1804_0
     add	r0, r8
     ldr	r1, [r0, #0]
     lsl	r1, r1, #14

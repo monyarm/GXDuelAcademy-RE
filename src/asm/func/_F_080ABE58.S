@@ -30,7 +30,7 @@ F_080ABE58:
     cmp	r0, #24
     bne	.L_skip_3
     movs	r4, #0
-    ldr	r1, =0x0000E182
+    ldr	r1, =CardListData_unk_E182
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     cmp	r4, r0
@@ -133,30 +133,30 @@ F_080ABE58:
 .L_skip_9:
     add	r5, #4
     add	r4, #1
-    ldr	r0, =0x000070BE
+    ldr	r0, =CardListData_unk_70BE_0
     add	r0, r8
     ldrh	r0, [r0, #0]
     cmp	r4, r0
     blt	.L_loop_2
 .L_skip_7:
     ldr	r1, =CardListData
-    ldr	r2, =0x0000E194
+    ldr	r2, =CardListData_unk_E194
     add	r0, r1, r2
     strb	r6, [r0, #0]
     add	r2, #1
     add	r0, r1, r2
     strb	r7, [r0, #0]
-    ldr	r7, =0x0000E196
+    ldr	r7, =CardListData_unk_E196
     add	r0, r1, r7
     strb	r3, [r0, #0]
     ldr	r0, =CARD_LIST_HALF_SIZE
     add	r0, r0, r1
     mov	r8, r0
     movs	r4, #0
-    ldr	r2, =0x00008398
+    ldr	r2, =CardListData_unk_8398
     add	r2, r1, r2
     str	r2, [sp, #0]
-    ldr	r7, =0x00008384
+    ldr	r7, =CardListData_unk_8384
     add	r1, r1, r7
     mov	sl, r1
 .L_loop_4:
@@ -254,13 +254,13 @@ F_080ABE58:
     bne	.L_skip_2
     mov	r8, r7
     movs	r4, #0
-    ldr	r1, =0x000012D4
+    ldr	r1, =CardListData_unk_12D4
     add	r1, r8
     mov	r9, r1
     movs	r5, #150
     lsl	r5, r5, #5
     add	r5, r8
-    ldr	r2, =0x000012E8
+    ldr	r2, =CardListData_unk_12E8
     add	r2, r8
     mov	sl, r2
 .L_loop_6:

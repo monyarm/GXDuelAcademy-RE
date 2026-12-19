@@ -43,11 +43,11 @@ F_08093678:
     str	r0, [sp, #0]
 .L_skip_2:
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x00002B23
+    ldr	r2, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r3, =0x00002B24
+    ldr	r3, =UnkRam_02024D74 - PlayerDuelData
     add	r1, r1, r3
     movs	r0, #63
     ldrb	r1, [r1, #0]
@@ -128,12 +128,12 @@ F_08093678:
     b	.L_skip_16
 .L_skip_17:
     ldr	r2, =PlayerDuelData
-    ldr	r4, =0x00002B23
+    ldr	r4, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r2, r4
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
     ldr	r7, =PlayerDuelData
-    ldr	r0, =0x00002B24
+    ldr	r0, =UnkRam_02024D74 - PlayerDuelData
     add	r1, r7, r0
     movs	r7, #63
     add	r0, r7, #0
@@ -455,11 +455,11 @@ F_08093678:
     b	.L_skip_37
 .L_skip_46:
     ldr	r7, =PlayerDuelData
-    ldr	r1, =0x00002B23
+    ldr	r1, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r7, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r0, =0x00002B24
+    ldr	r0, =UnkRam_02024D74 - PlayerDuelData
     add	r1, r7, r0
     add	r0, r5, #0
     ldrb	r1, [r1, #0]
@@ -573,12 +573,12 @@ F_08093678:
     b	.L_skip_37
 .L_skip_39:
     ldr	r2, =PlayerDuelData
-    ldr	r5, =0x00002B23
+    ldr	r5, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r2, r5
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
     ldr	r7, =PlayerDuelData
-    ldr	r0, =0x00002B24
+    ldr	r0, =UnkRam_02024D74 - PlayerDuelData
     add	r1, r7, r0
     movs	r0, #63
     ldrb	r1, [r1, #0]
@@ -859,12 +859,12 @@ F_08093678:
     .ltorg
 .L_skip_76:
     ldr	r4, =PlayerDuelData
-    ldr	r5, =0x00002B23
+    ldr	r5, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r4, r5
     ldrb	r0, [r0, #0]
     lsr	r4, r0, #7
     ldr	r7, =PlayerDuelData
-    ldr	r0, =0x00002B24
+    ldr	r0, =UnkRam_02024D74 - PlayerDuelData
     add	r7, r7, r0
     mov	r8, r7
     movs	r1, #63
@@ -1093,12 +1093,12 @@ F_08093678:
     .ltorg
 .L_skip_95:
     ldr	r7, =PlayerDuelData
-    ldr	r1, =0x00002B23
+    ldr	r1, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r7, r1
     ldrb	r0, [r0, #0]
     lsr	r7, r0, #7
     ldr	r2, =PlayerDuelData
-    ldr	r3, =0x00002B24
+    ldr	r3, =UnkRam_02024D74 - PlayerDuelData
     add	r1, r2, r3
     movs	r4, #63
     mov	r8, r4

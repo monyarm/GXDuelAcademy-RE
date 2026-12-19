@@ -27,7 +27,7 @@ CheckExodiaPieces:
     mov	r0, ip
     mul	r0, r7
     add	r0, r5, r0
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]

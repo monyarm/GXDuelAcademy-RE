@@ -101,7 +101,7 @@ F_080CAE2C:
     movs	r1, #19
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r5, =0x0000384D
+    ldr	r5, =UnkRam_0200384D - BaseMemoryAddr
     add	r3, r2, r5
     movs	r0, #49
     neg	r0, r0
@@ -361,7 +361,7 @@ F_080CAE2C:
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r0, =SysState
-    ldr	r1, =0x00000212
+    ldr	r1, =SysState_unk_212
     add	r0, r0, r1
     mov	r2, sp
     ldrh	r2, [r2, #8]

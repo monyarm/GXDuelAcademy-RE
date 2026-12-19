@@ -16,7 +16,7 @@ F_080767A8:
     movs	r6, #0
     ldr	r7, =PlayerDuelData
 .L_loop:
-    ldr	r1, =0x0000561B
+    ldr	r1, =UnkRam_0202786B - PlayerDuelData
     add	r0, r7, r1
     add	r0, r6, r0
     ldrb	r4, [r0, #0]

@@ -16,7 +16,7 @@ F_0801EABC:
     add	r1, r4, r0
     ldrh	r0, [r2, #6]
     str	r0, [r1, #0]
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r4, r4, r1
     movs	r0, #29
     neg	r0, r0

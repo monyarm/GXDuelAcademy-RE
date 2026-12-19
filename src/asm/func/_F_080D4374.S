@@ -25,14 +25,14 @@ F_080D4374:
     .word .L_case_5
 .L_case:
     ldr	r1, =CardListScreen
-    ldr	r2, =0x000018DE
+    ldr	r2, =CardListScreen_unk_18DE_0
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #1
     bls	.L_skip_3
     .hword 0xE0C6   @ b.n	0x80d4550
 .L_skip_3:
-    ldr	r3, =0x00001818
+    ldr	r3, =CardListScreen_unk_1818_0
     add	r0, r1, r3
     movs	r1, #2
     neg	r1, r1
@@ -54,7 +54,7 @@ F_080D4374:
     strh	r0, [r2, #0]
     movs	r4, #1
     strh	r4, [r3, #0]
-    ldr	r3, =0x000070C0
+    ldr	r3, =CardListData_unk_70C0_0
     add	r0, r5, r3
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #20
@@ -115,14 +115,14 @@ F_080D4374:
     cmp	r0, #0
     .hword 0xD056   @ beq.n	0x80d4550
     ldr	r2, =CardListScreen
-    ldr	r3, =0x000018D8
+    ldr	r3, =CardListScreen_unk_18D8_0
     add	r1, r2, r3
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r1, =0x000018DA
+    ldr	r1, =CardListScreen_unk_18DA
     add	r0, r2, r1
     ldrb	r1, [r0, #0]
     movs	r0, #1
@@ -144,7 +144,7 @@ F_080D4374:
     beq	.L_skip_6
     bl	F_080D4984
     ldr	r1, =CardListScreen
-    ldr	r3, =0x00001818
+    ldr	r3, =CardListScreen_unk_1818_0
     add	r1, r1, r3
     movs	r0, #1
     ldrb	r2, [r1, #0]

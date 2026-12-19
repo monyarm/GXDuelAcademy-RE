@@ -50,7 +50,7 @@ F_080320EC:
     bge	.L_skip_2
     mov	sl, r8
     mov	r5, r9
-    ldr	r7, =0x00002824
+    ldr	r7, =UnkRam_02024A74 - PlayerDuelData
     add	r7, r8
 .L_loop_2:
     lsl	r3, r3, #31

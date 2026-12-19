@@ -19,7 +19,7 @@ F_080B97B4:
     cmp	r0, #5
     beq	.L_skip_2
     ldr	r0, =CardListScreen
-    ldr	r2, =0x0000180C
+    ldr	r2, =CardListScreen_unk_180C_0
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -44,7 +44,7 @@ F_080B97B4:
     bl	F_080B96E8
     b	.L_skip_6
 .L_skip_3:
-    ldr	r2, =0x0000E188
+    ldr	r2, =CardListData_unk_E188_0
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     movs	r1, #240

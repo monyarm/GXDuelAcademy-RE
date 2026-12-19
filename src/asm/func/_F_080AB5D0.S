@@ -79,9 +79,9 @@ F_080AB5D0:
     cmp	r0, #0
     beq	.L_skip_6
     ldr	r0, =CardListData
-    ldr	r2, =0x0000E194
+    ldr	r2, =CardListData_unk_E194
     add	r1, r0, r2
-    ldr	r3, =0x0000E196
+    ldr	r3, =CardListData_unk_E196
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     ldrb	r1, [r1, #0]
@@ -93,9 +93,9 @@ F_080AB5D0:
     .ltorg
 .L_skip_6:
     ldr	r2, =CardListData
-    ldr	r1, =0x0000E194
+    ldr	r1, =CardListData_unk_E194
     add	r0, r2, r1
-    ldr	r3, =0x0000E196
+    ldr	r3, =CardListData_unk_E196
     add	r1, r2, r3
     ldrb	r1, [r1, #0]
     ldrb	r0, [r0, #0]
@@ -105,7 +105,7 @@ F_080AB5D0:
     mov	r0, r8
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r1, =0x0000E195
+    ldr	r1, =CardListData_unk_E195
     add	r0, r2, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #14

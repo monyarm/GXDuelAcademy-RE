@@ -2,7 +2,7 @@
 .thumb
 F_0800B858:
     ldr	r0, =CardListData
-    ldr	r1, =0x000070BE
+    ldr	r1, =CardListData_unk_70BE_0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     bx	lr

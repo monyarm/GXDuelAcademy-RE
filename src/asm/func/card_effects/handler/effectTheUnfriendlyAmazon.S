@@ -32,7 +32,7 @@ EffectTheUnfriendlyAmazon:
     movs	r1, #11
     mul	r0, r1
     add	r0, r5, r0
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
@@ -103,7 +103,7 @@ EffectTheUnfriendlyAmazon:
     b	.L_skip_2
 .L_skip_3:
     ldr	r0, =PromptState
-    ldr	r2, =0x00000816
+    ldr	r2, =PromptState_unk_816_0
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -123,7 +123,7 @@ EffectTheUnfriendlyAmazon:
     .ltorg
 .L_skip_6:
     ldr	r0, =PromptState
-    ldr	r2, =0x00000816
+    ldr	r2, =PromptState_unk_816_0
     add	r0, r0, r2
     strh	r1, [r0, #0]
     movs	r0, #126

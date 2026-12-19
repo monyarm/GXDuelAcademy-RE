@@ -29,7 +29,7 @@ EffectMiracleDig:
     bl	ConditionMiracleDig
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =0x000007C7
+    ldr	r1, =UnkRam_020204C7 - EffectContext
     add	r0, r5, r1
     movs	r1, #3
     strb	r1, [r0, #0]

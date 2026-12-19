@@ -125,7 +125,7 @@ EffectGadgetSearch:
     cmp	r0, #0
     beq	.L_skip_14
     ldr	r0, =PromptState
-    ldr	r2, =0x00000816
+    ldr	r2, =PromptState_unk_816_0
     add	r0, r0, r2
     strh	r1, [r0, #0]
     movs	r0, #127
@@ -158,7 +158,7 @@ EffectGadgetSearch:
     .ltorg
 .L_skip_8:
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -177,7 +177,7 @@ EffectGadgetSearch:
     bge	.L_loop
     mov	r9, ip
     add	r4, r1, #0
-    ldr	r0, =0x000028A4
+    ldr	r0, =UnkRam_02024AF4 - PlayerDuelData
     add	r0, ip
     mov	r8, r0
     ldr	r6, =card_number_to_id

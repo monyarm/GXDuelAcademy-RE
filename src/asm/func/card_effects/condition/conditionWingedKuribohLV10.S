@@ -30,7 +30,7 @@ ConditionWingedKuribohLV10:
     bne	.L_skip_3
     ldrb	r4, [r4, #0]
     lsl	r1, r4, #31
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r0, r5, r2
     ldrb	r2, [r0, #0]
     lsl	r0, r2, #30

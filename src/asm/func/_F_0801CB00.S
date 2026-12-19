@@ -11,7 +11,7 @@ F_0801CB00:
     mov	r9, r0
     ldrh	r1, [r0, #0]
     lsr	r2, r1, #15
-    ldr	r3, =0x0000090D
+    ldr	r3, =UnkRam_02021DED - UnkRam_020214E0
     add	r3, r9
     mov	sl, r3
     ldrb	r3, [r3, #0]
@@ -109,7 +109,7 @@ F_0801CB00:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r0, =0x0000090D
+    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
     add	r1, r4, r0
     movs	r0, #128
     neg	r0, r0

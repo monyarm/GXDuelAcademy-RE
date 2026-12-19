@@ -35,7 +35,7 @@ F_080BF110:
     movs	r1, #48
     bl	FastClearMemory
     ldr	r4, =BaseMemoryAddr
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r4, r4, r0
     ldr	r0, [r4, #0]
     add	r1, r5, #0

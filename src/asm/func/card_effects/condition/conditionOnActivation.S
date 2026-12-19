@@ -677,7 +677,7 @@ ConditionOnActivation:
     beq	.L_skip_87
     b	.L_skip_2
 .L_skip_87:
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r1, ip
     movs	r0, #28
     ldrb	r1, [r1, #0]

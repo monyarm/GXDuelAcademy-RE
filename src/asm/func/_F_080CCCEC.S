@@ -3,14 +3,14 @@
 F_080CCCEC:
     push	{r4, lr}
     ldr	r2, =SysState
-    ldr	r1, =0x00000222
+    ldr	r1, =SysState_unk_222_0
     add	r0, r2, r1
     movs	r1, #1
     ldrb	r0, [r0, #0]
     and	r1, r0
     cmp	r1, #0
     bne	.L_skip
-    ldr	r3, =0x0000021E
+    ldr	r3, =SysState_unk_21E
     add	r4, r2, r3
     ldrh	r0, [r4, #0]
     cmp	r0, #0
@@ -25,7 +25,7 @@ F_080CCCEC:
     bl	F_080A7D64
     bl	F_080E254C
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     ldrh	r4, [r4, #0]

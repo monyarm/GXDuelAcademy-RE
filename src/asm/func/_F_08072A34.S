@@ -8,7 +8,7 @@ F_08072A34:
     add	r7, r0, #0
     movs	r4, #0
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x00002B24
+    ldr	r0, =UnkRam_02024D74 - PlayerDuelData
     add	r2, r1, r0
     ldrh	r3, [r2, #0]
     lsl	r0, r3, #19

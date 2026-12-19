@@ -5,7 +5,7 @@ ConditionEmbodimentOfApophis:
     add	r4, r0, #0
     add	r5, r1, #0
     ldr	r0, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r0, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #27

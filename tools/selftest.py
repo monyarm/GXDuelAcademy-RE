@@ -333,5 +333,26 @@ class TestDemoteLabels(unittest.TestCase):
                          'F_1:\n    b .L_F_2\n.L_F_2:\n    bl F_20\n    .word .L_F_2+1\n    b .L_F_2x\n')
 
 
+class TestFieldOffsets(unittest.TestCase):
+    def test_named_address_field_and_untracked(self):
+        import name_literals as nl
+        vals = {'Blk': 0x02000000, 'Day': 0x02000100}
+        names = {0x02000000: 'Blk', 0x02000100: 'Day'}
+        offs = {'Blk': {0x40: 'Blk_unk_40'}}
+        lines = ['    ldr r1, =Blk', '    ldr r0, =0x100', '    add r0, r1, r0',    # -> Day - Blk
+                 '    ldr r2, =0x40', '    add r2, r1',                               # -> Blk_unk_40
+                 '    ldr r3, =0x44', '    add r3, r1',                               # no field: raw
+                 'F_1:', '    ldr r0, =0x40', '    add r0, r1']                      # base lost at a label
+        self.assertEqual(nl.field_offsets(lines, names, vals, offs), [(1, 'Day - Blk'), (3, 'Blk_unk_40')])
+
+    def test_one_spelling_per_pool(self):
+        import name_literals as nl
+        lines = ['    ldr r0, =0x40', '    ldr r1, =0x40',     # both renamed: one entry stays
+                 '    ldr r2, =0x44', '    ldr r3, =0x44',     # one stays raw: would add a word
+                 '    .ltorg', '    ldr r0, =0x48', '    ldr r1, =SIZE']   # SIZE = 0x48 by name
+        hits = [(0, 'Blk_a'), (1, 'Blk_a'), (2, 'Blk_b'), (5, 'Blk_c')]
+        self.assertEqual(nl.same_pool_spelling(lines, hits, {'SIZE': 0x48}), [(0, 'Blk_a'), (1, 'Blk_a')])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

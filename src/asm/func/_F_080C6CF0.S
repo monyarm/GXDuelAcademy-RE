@@ -72,7 +72,7 @@ F_080C6CF0:
     add	r1, r2, #0
     orr	r0, r1
     strh	r0, [r7, #0]
-    ldr	r0, =0x00000222
+    ldr	r0, =SysState_unk_222_0
     add	r5, r5, r0
     movs	r0, #64
     ldrb	r5, [r5, #0]

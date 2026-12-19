@@ -16,7 +16,7 @@ F_080315DC:
     ldr	r0, =PlayerDuelData
     movs	r1, #11
     mul	r1, r5
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r0, r0, r2
     add	r4, r1, r0
 .L_loop:
@@ -46,7 +46,7 @@ F_080315DC:
     cmp	r6, #9
     ble	.L_loop
     ldr	r4, =PlayerDuelData
-    ldr	r7, =0x0000562E
+    ldr	r7, =UnkRam_0202787E - PlayerDuelData
     add	r0, r4, r7
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -67,7 +67,7 @@ F_080315DC:
     add	r0, r5, #0
     mul	r0, r3
     add	r0, r6, r0
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r4, r2
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
@@ -111,7 +111,7 @@ F_080315DC:
     cmp	r0, #0
     bne	.L_skip_10
     mov	r8, r9
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r0, r8
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -141,7 +141,7 @@ F_080315DC:
     mov	r0, ip
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r1, =0x00002924
+    ldr	r1, =UnkRam_02024B74 - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r2, [r0, #0]

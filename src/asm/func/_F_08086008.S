@@ -15,7 +15,7 @@ F_08086008:
     movs	r1, #20
     bl	FastClearMemory
     movs	r4, #0
-    ldr	r1, =0x000070BE
+    ldr	r1, =CardListData_unk_70BE_0
     add	r0, r5, r1
     ldrh	r0, [r0, #0]
     cmp	r4, r0
@@ -46,7 +46,7 @@ F_08086008:
     bl	F_080AA648
 .L_skip_3:
     add	r4, #1
-    ldr	r1, =0x000070BE
+    ldr	r1, =CardListData_unk_70BE_0
     add	r0, r5, r1
     ldrh	r0, [r0, #0]
     cmp	r4, r0
@@ -74,7 +74,7 @@ F_08086008:
     bl	F_080AA7C8
     add	r4, #1
 .L_skip_4:
-    ldr	r1, =0x000070BE
+    ldr	r1, =CardListData_unk_70BE_0
     add	r0, r5, r1
     ldrh	r0, [r0, #0]
     cmp	r4, r0

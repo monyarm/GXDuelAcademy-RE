@@ -46,7 +46,7 @@ F_0801C6B0:
     lsl	r0, r0, #26
     lsr	r0, r0, #31
     mov	r9, r0
-    ldr	r0, =0x0000090D
+    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
     add	r0, r0, r7
     mov	r8, r0
     ldrb	r1, [r0, #0]

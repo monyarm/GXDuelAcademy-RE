@@ -22,7 +22,7 @@ F_0808CEF8:
     add	r7, r0, r2
     ldrb	r2, [r7, #0]
     lsr	r1, r2, #5
-    ldr	r2, =0x0000042C
+    ldr	r2, =DuelState_unk_42C_0
     add	r5, r0, r2
     movs	r6, #31
     add	r0, r6, #0

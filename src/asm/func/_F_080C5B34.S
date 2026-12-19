@@ -42,7 +42,7 @@ F_080C5B34:
     .ltorg
 .L_case_2:
     ldr	r2, =SysState
-    ldr	r4, =0x00000222
+    ldr	r4, =SysState_unk_222_0
     add	r0, r2, r4
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #17
@@ -124,7 +124,7 @@ F_080C5B34:
     cmp	r0, #0
     beq	.L_return
     ldr	r1, =SysState
-    ldr	r2, =0x00000222
+    ldr	r2, =SysState_unk_222_0
     add	r1, r1, r2
     movs	r0, #65
     neg	r0, r0

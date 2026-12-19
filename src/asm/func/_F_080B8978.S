@@ -74,7 +74,7 @@ F_080B8978:
     lsl	r1, r1, #8
     cmp	r0, r1
     bne	.L_skip_2
-    ldr	r0, =0x00001808
+    ldr	r0, =CardListScreen_unk_1808_0
     add	r1, r6, r0
     movs	r0, #32
     ldrb	r1, [r1, #0]
@@ -89,7 +89,7 @@ F_080B8978:
     bl	F_080B31B4
     b	.L_skip_4
 .L_skip_2:
-    ldr	r2, =0x00001804
+    ldr	r2, =CardListScreen_unk_1804_0
     add	r1, r6, r2
     movs	r0, #32
     ldrb	r1, [r1, #0]
@@ -104,7 +104,7 @@ F_080B8978:
     bl	F_080B3150
 .L_skip_4:
     ldr	r1, =CardListScreen
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r1, r1, r0
     movs	r0, #62
     ldrb	r1, [r1, #0]

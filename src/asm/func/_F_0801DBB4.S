@@ -48,7 +48,7 @@ F_0801DBB4:
     .ltorg
 .L_skip:
     ldr	r3, =PlayerDuelData
-    ldr	r7, =0x0000562E
+    ldr	r7, =UnkRam_0202787E - PlayerDuelData
     add	r5, r3, r7
     ldrb	r0, [r5, #0]
     lsl	r1, r0, #30

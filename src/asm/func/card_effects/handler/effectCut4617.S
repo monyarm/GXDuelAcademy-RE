@@ -20,7 +20,7 @@ EffectCut4617:
     beq	.L_skip_2
     cmp	r1, #128
     bne	.L_skip
-    ldr	r1, =0x000007C7
+    ldr	r1, =UnkRam_020204C7 - EffectContext
     add	r0, r0, r1
     movs	r1, #3
     strb	r1, [r0, #0]
@@ -43,7 +43,7 @@ EffectCut4617:
     sub	r0, r4, r0
     mul	r0, r3
     add	r0, r7, r0
-    ldr	r4, =0x000028A4
+    ldr	r4, =UnkRam_02024AF4 - PlayerDuelData
     add	r1, r6, r4
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

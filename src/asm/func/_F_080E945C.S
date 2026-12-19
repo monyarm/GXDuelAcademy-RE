@@ -19,7 +19,7 @@ F_080E945C:
     add	r1, r4, #0
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r0, =0x00000202
+    ldr	r0, =SysState_unk_202_0
     add	r2, r2, r0
     movs	r0, #2
     ldrb	r1, [r2, #0]

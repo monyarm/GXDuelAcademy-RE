@@ -29,7 +29,7 @@ EffectGamble:
     .ltorg
 .L_skip_18:
     ldr	r4, =PlayerDuelData
-    ldr	r2, =0x00005656
+    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r4, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0

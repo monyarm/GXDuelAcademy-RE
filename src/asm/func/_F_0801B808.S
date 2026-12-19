@@ -8,7 +8,7 @@ F_0801B808:
     add	r6, r1, #1
     movs	r0, #11
     mul	r1, r0
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r0, r7, r2
     add	r4, r1, r0
     movs	r5, #4

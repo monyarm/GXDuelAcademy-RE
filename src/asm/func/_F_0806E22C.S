@@ -52,7 +52,7 @@ F_0806E22C:
     movs	r0, #11
     mov	r1, sl
     mul	r1, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, ip
     add	r5, r1, r0
 .L_loop_2:

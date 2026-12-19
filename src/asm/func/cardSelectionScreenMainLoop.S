@@ -15,7 +15,7 @@ CardSelectionScreenMainLoop:
     .ltorg
 .L_skip:
     ldr	r5, =CardListScreen
-    ldr	r0, =0x000018EE
+    ldr	r0, =CardListScreen_unk_18EE_0
     add	r1, r5, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -34,7 +34,7 @@ CardSelectionScreenMainLoop:
     bl	F_080B9598
     cmp	r4, #0
     beq	.L_skip_3
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r1, r5, r2
     movs	r0, #2
     neg	r0, r0

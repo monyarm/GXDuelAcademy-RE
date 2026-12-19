@@ -9,7 +9,7 @@ F_0800BF0C:
     bx	r1
     .hword 0x0000
     ldr	r1, =DuelState
-    ldr	r0, =0x00000434
+    ldr	r0, =DuelState_unk_434_0
     add	r1, r1, r0
     movs	r0, #17
     neg	r0, r0

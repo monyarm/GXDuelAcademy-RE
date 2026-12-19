@@ -142,13 +142,13 @@ F_0801AE7C:
     and	r0, r1
     cmp	r0, #5
     bne	.L_skip_12
-    ldr	r1, =0x0000020A
+    ldr	r1, =SysState_unk_20A
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_12
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

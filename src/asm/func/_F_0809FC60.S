@@ -4,7 +4,7 @@ F_0809FC60:
     push	{lr}
     bl	F_080E67A4
     ldr	r1, =SysState
-    ldr	r2, =0x0000021E
+    ldr	r2, =SysState_unk_21E
     add	r1, r1, r2
     strh	r0, [r1, #0]
     ldr	r1, =BaseMemoryAddr

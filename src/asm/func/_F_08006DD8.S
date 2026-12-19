@@ -16,7 +16,7 @@ F_08006DD8:
     ldr	r2, =D_097D8098
     mov	r8, r2
     ldr	r3, =SysState
-    ldr	r4, =0x0000020A
+    ldr	r4, =SysState_unk_20A
     add	r4, r4, r3
     mov	r9, r4
     movs	r6, #130

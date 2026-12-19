@@ -5,7 +5,7 @@ F_080B6190:
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     ldr	r0, =CardListScreen
-    ldr	r1, =0x00001822
+    ldr	r1, =CardListScreen_unk_1822_0
     add	r5, r0, r1
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
@@ -61,7 +61,7 @@ F_080B6190:
     strb	r0, [r5, #0]
 .L_skip_3:
     ldr	r1, =CardListScreen
-    ldr	r2, =0x00001822
+    ldr	r2, =CardListScreen_unk_1822_0
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31

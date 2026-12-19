@@ -45,7 +45,7 @@ EffectThestalosTheFirestormMonarch:
     .ltorg
 .L_skip_2:
     ldr	r3, =PlayerDuelData
-    ldr	r1, =0x00005656
+    ldr	r1, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r3, r1
     ldrh	r2, [r0, #0]
     movs	r0, #127

@@ -63,7 +63,7 @@ EffectBeckoningLight:
     lsr	r0, r1, #31
     mul	r0, r5
     add	r0, r4, r0
-    ldr	r3, =0x00002824
+    ldr	r3, =UnkRam_02024A74 - PlayerDuelData
     add	r2, r7, r3
     add	r0, r0, r2
     ldrb	r0, [r0, #0]

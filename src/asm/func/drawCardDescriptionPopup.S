@@ -62,7 +62,7 @@ DrawCardDescriptionPopup:
     lsr	r0, r0, #22
     add	r1, r0, #7
     asr	r1, r1, #3
-    ldr	r2, =0x000018E6
+    ldr	r2, =CardListScreen_unk_18E6
     add	r0, r5, r2
     strh	r1, [r0, #0]
     ldr	r0, =OBJ_VRAM + 0x2C00
@@ -76,7 +76,7 @@ DrawCardDescriptionPopup:
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    ldr	r0, =0x000018E4
+    ldr	r0, =CardListScreen_unk_18E4_0
     add	r1, r5, r0
     movs	r0, #1
     ldrb	r2, [r1, #0]

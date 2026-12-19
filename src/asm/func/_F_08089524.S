@@ -24,7 +24,7 @@ F_08089524:
     cmp	r0, #0
     bne	.L_skip_4
     ldr	r1, =CardListScreen
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r1, r1, r2
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -35,7 +35,7 @@ F_08089524:
     cmp	r0, #0
     bne	.L_skip_3
     ldr	r1, =CardListScreen
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r1, r1, r0
 .L_skip_5:
     movs	r0, #63
@@ -61,7 +61,7 @@ F_08089524:
 .L_skip_4:
     cmp	r4, #0
     beq	.L_skip_6
-    ldr	r0, =0x000070C0
+    ldr	r0, =CardListData_unk_70C0_0
     add	r0, r9
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #20
@@ -121,7 +121,7 @@ F_08089524:
     beq	.L_loop
 .L_case_3:
     movs	r5, #0
-    ldr	r0, =0x000070BE
+    ldr	r0, =CardListData_unk_70BE_0
     add	r0, r9
     ldrh	r0, [r0, #0]
     cmp	r5, r0
@@ -146,7 +146,7 @@ F_08089524:
 .L_skip_9:
     add	r4, #4
     add	r5, #1
-    ldr	r0, =0x000070BE
+    ldr	r0, =CardListData_unk_70BE_0
     add	r0, r9
     ldrh	r0, [r0, #0]
     cmp	r5, r0

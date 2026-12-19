@@ -16,7 +16,7 @@ F_080373A8:
     ldrb	r0, [r7, #0]
     lsl	r2, r0, #31
     movs	r1, #1
-    ldr	r6, =0x00005610
+    ldr	r6, =TargetSelect - PlayerDuelData
     add	r6, r9
     mov	r8, r0
     movs	r5, #11

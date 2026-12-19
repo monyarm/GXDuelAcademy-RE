@@ -183,7 +183,7 @@ SelectTargetOjamaKing:
     mul	r4, r0
     add	r0, r4, #0
     add	r0, r5, r0
-    ldr	r6, =0x00005610
+    ldr	r6, =TargetSelect - PlayerDuelData
     add	r1, r3, r6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

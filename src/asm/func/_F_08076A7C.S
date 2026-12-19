@@ -39,7 +39,7 @@ F_08076A7C:
     mov	r0, r9
     mul	r0, r3
     add	r0, sl
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r4, r2
     add	r0, r0, r1
     ldrb	r6, [r0, #0]

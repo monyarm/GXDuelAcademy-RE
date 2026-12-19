@@ -13,7 +13,7 @@ F_080B7914:
     mul	r4, r1
     add	r4, r4, r5
     bl	F_080B72F4
-    ldr	r2, =0x0000E18C
+    ldr	r2, =CardListData_unk_E18C
     add	r5, r5, r2
     strh	r0, [r5, #0]
     ldr	r5, =CardListScreen

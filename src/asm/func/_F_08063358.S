@@ -31,7 +31,7 @@ F_08063358:
     sub	r0, r0, r2
     movs	r1, #11
     mul	r1, r0
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r0, r4, r2
     add	r2, r1, r0
 .L_loop:
@@ -55,7 +55,7 @@ F_08063358:
     mul	r0, r6
     add	r0, r8
     ldr	r2, =PlayerDuelData
-    ldr	r3, =0x00005610
+    ldr	r3, =TargetSelect - PlayerDuelData
     add	r1, r2, r3
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

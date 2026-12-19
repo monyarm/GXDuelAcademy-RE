@@ -17,7 +17,7 @@ F_080D177C:
     cmp	r0, #4
     bne	.L_skip_2
     ldr	r4, =CardListScreen
-    ldr	r3, =0x00001818
+    ldr	r3, =CardListScreen_unk_1818_0
     add	r4, r4, r3
     movs	r0, #63
     neg	r0, r0

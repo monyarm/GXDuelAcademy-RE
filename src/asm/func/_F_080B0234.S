@@ -40,7 +40,7 @@ F_080B0234:
     lsr	r1, r1, #28
     movs	r0, #1
     bl	F_080AB268
-    ldr	r0, =0x0000E188
+    ldr	r0, =CardListData_unk_E188_0
     add	r5, r5, r0
     movs	r0, #1
     and	r4, r0
@@ -57,7 +57,7 @@ F_080B0234:
     mov	r4, r8
     ldrb	r4, [r4, #0]
     lsl	r1, r4, #30
-    ldr	r0, =0x00001903
+    ldr	r0, =CardListScreen_unk_1903_0
     add	r3, r2, r0
     lsr	r1, r1, #30
     movs	r0, #4
@@ -70,7 +70,7 @@ F_080B0234:
     ldr	r1, =0xFFF87FFF
     and	r0, r1
     str	r0, [r5, #0]
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r2, r2, r0
     movs	r0, #31
     neg	r0, r0

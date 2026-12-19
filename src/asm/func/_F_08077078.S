@@ -32,11 +32,11 @@ F_08077078:
     movs	r4, #0
     ldr	r0, =PlayerDuelData
     mov	r9, r0
-    ldr	r0, =0x00002B23
+    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r9
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
-    ldr	r2, =0x00002B24
+    ldr	r2, =UnkRam_02024D74 - PlayerDuelData
     add	r2, r9
     movs	r0, #63
     ldrb	r3, [r2, #0]
@@ -49,7 +49,7 @@ F_08077078:
     movs	r0, #63
     mov	sl, r0
 .L_loop:
-    ldr	r1, =0x0000532C
+    ldr	r1, =UnkRam_0202757C - PlayerDuelData
     add	r0, r7, r1
     add	r0, r4, r0
     ldrb	r5, [r0, #0]
@@ -130,7 +130,7 @@ F_08077078:
     .ltorg
 .L_skip_4:
     add	r4, #1
-    ldr	r0, =0x00002B23
+    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r9
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
@@ -148,7 +148,7 @@ F_08077078:
     ldr	r0, =card_number_to_id
     mov	r9, r0
 .L_loop_2:
-    ldr	r1, =0x0000561B
+    ldr	r1, =UnkRam_0202786B - PlayerDuelData
     add	r0, r7, r1
     add	r0, r4, r0
     ldrb	r5, [r0, #0]

@@ -8,7 +8,7 @@ ConditionGroundCollapse:
     movs	r5, #0
     movs	r6, #0
     ldr	r7, =PlayerDuelData
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, r0, r7
     mov	r9, r0
     ldr	r1, =0x00002AEA

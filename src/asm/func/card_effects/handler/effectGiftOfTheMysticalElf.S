@@ -13,7 +13,7 @@ EffectGiftOfTheMysticalElf:
     ldrb	r5, [r2, #0]
     ldr	r0, =PlayerDuelData
     movs	r7, #11
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r6, r0, r2
 .L_loop_2:
     add	r3, r1, #1

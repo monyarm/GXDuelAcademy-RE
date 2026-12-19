@@ -10,7 +10,7 @@ F_0808B51C:
     movs	r0, #12
     str	r0, [sp, #8]
     ldr	r0, =SysState
-    ldr	r1, =0x0000020A
+    ldr	r1, =SysState_unk_20A
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     bl	F_0807A098
@@ -138,7 +138,7 @@ F_0808B51C:
     mov	r3, sp
     bl	F_080E03B8
     ldr	r3, =PlayerDuelData
-    ldr	r5, =0x00005631
+    ldr	r5, =UnkRam_02027881 - PlayerDuelData
     add	r7, r3, r5
     mov	r0, r9
     ldrb	r1, [r7, #0]
@@ -276,7 +276,7 @@ F_0808B51C:
     bl	F_080E089C
     bl	F_080898CC
     ldr	r1, =SysState
-    ldr	r5, =0x0000020E
+    ldr	r5, =SysState_unk_20E_0
     add	r1, r1, r5
     movs	r0, #127
     and	r6, r0

@@ -49,7 +49,7 @@ F_0801C320:
     str	r0, [sp, #12]
     lsl	r0, r2, #26
     lsr	r4, r0, #31
-    ldr	r0, =0x0000090D
+    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
     add	r0, r9
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -171,7 +171,7 @@ F_0801C320:
     mov	r1, sp
     bl	F_0800A3B4
     ldr	r2, =UnkRam_020214E0
-    ldr	r0, =0x0000090D
+    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
     add	r2, r2, r0
     ldrb	r3, [r2, #0]
     lsl	r1, r3, #25

@@ -3,7 +3,7 @@
 F_08025CA8:
     push	{r4, lr}
     ldr	r0, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r4, r0, r1
     movs	r0, #1
     ldrb	r2, [r4, #0]
@@ -56,7 +56,7 @@ F_08025CA8:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r3, =0x0000562E
+    ldr	r3, =UnkRam_0202787E - PlayerDuelData
     add	r1, r2, r3
     movs	r0, #2
     ldrb	r1, [r1, #0]

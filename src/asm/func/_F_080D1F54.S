@@ -99,7 +99,7 @@ F_080D1F54:
     add	r2, r4, r1
     movs	r1, #0
     strb	r0, [r2, #0]
-    ldr	r3, =0x000017A2
+    ldr	r3, =UnkRam_0203CDD2 - UnkRam_0203B630
     add	r0, r4, r3
     strh	r1, [r0, #0]
     ldrb	r2, [r2, #0]
@@ -354,7 +354,7 @@ F_080D1F54:
     ldrh	r5, [r0, #0]
     cmp	r5, #5
     bne	.L_skip_18
-    ldr	r1, =0x00001736
+    ldr	r1, =UnkRam_0203CD66 - UnkRam_0203B630
     add	r0, r4, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #5
@@ -382,10 +382,10 @@ F_080D1F54:
     add	r0, r4, r3
     movs	r1, #0
     strh	r1, [r0, #0]
-    ldr	r0, =0x000017A2
+    ldr	r0, =UnkRam_0203CDD2 - UnkRam_0203B630
     add	r1, r4, r0
     ldrh	r6, [r1, #0]
-    ldr	r2, =0x00001734
+    ldr	r2, =UnkRam_0203CD64 - UnkRam_0203B630
     add	r0, r4, r2
     ldrh	r0, [r0, #0]
     cmp	r6, r0
@@ -439,7 +439,7 @@ F_080D1F54:
     movs	r2, #1
     bl	F_080E46C0
 .L_skip_23:
-    ldr	r0, =0x00001736
+    ldr	r0, =UnkRam_0203CD66 - UnkRam_0203B630
     add	r0, r9
     strh	r5, [r0, #0]
     movs	r0, #1
@@ -480,10 +480,10 @@ F_080D1F54:
     ldr	r2, =0x00001734
     add	r0, r4, r2
     ldrh	r1, [r0, #0]
-    ldr	r3, =0x000017A2
+    ldr	r3, =UnkRam_0203CDD2 - UnkRam_0203B630
     add	r0, r4, r3
     strh	r1, [r0, #0]
-    ldr	r0, =0x00001736
+    ldr	r0, =UnkRam_0203CD66 - UnkRam_0203B630
     add	r5, r4, r0
     movs	r0, #5
     strh	r0, [r5, #0]
@@ -525,7 +525,7 @@ F_080D1F54:
     bls	.L_skip_25
     movs	r0, #0
     strh	r0, [r5, #0]
-    ldr	r2, =0x000017A2
+    ldr	r2, =UnkRam_0203CDD2 - UnkRam_0203B630
     add	r1, r4, r2
     ldrh	r0, [r1, #0]
     add	r0, #1
@@ -585,7 +585,7 @@ F_080D1F54:
     sub	r1, r1, r0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r2, =0x00001736
+    ldr	r2, =UnkRam_0203CD66 - UnkRam_0203B630
     add	r0, r4, r2
     ldrh	r2, [r0, #0]
     movs	r0, #14

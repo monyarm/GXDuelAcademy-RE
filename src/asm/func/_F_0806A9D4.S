@@ -33,7 +33,7 @@ F_0806A9D4:
     ldr	r1, =PromptState
     movs	r2, #1
     and	r0, r2
-    ldr	r2, =0x00000816
+    ldr	r2, =PromptState_unk_816_0
     add	r1, r1, r2
     strh	r0, [r1, #0]
     b	.L_skip_8
@@ -55,7 +55,7 @@ F_0806A9D4:
     movs	r1, #1
     and	r4, r1
     ldr	r0, =PromptState
-    ldr	r2, =0x00000816
+    ldr	r2, =PromptState_unk_816_0
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
     sub	r1, r1, r0
@@ -71,13 +71,13 @@ F_0806A9D4:
     bl	DrawDialogueNumber
     cmp	r4, r6
     bne	.L_skip_10
-    ldr	r0, =0x00005656
+    ldr	r0, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r8
     strh	r5, [r0, #0]
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    ldr	r1, =0x00005656
+    ldr	r1, =UnkRam_020278A6 - PlayerDuelData
     add	r1, r8
     movs	r0, #0
     strh	r0, [r1, #0]
@@ -94,7 +94,7 @@ F_0806A9D4:
     ble	.L_skip_4
     cmp	r7, #0
     beq	.L_skip_13
-    ldr	r0, =0x00005656
+    ldr	r0, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r8
     ldrh	r0, [r0, #0]
     b	.L_skip_8
@@ -117,7 +117,7 @@ F_0806A9D4:
     .ltorg
 .L_skip_6:
     ldr	r0, =PromptState
-    ldr	r2, =0x00000816
+    ldr	r2, =PromptState_unk_816_0
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0

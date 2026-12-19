@@ -11,7 +11,7 @@ CountEmptyFieldSlots:
     add	r3, r3, r2
     movs	r1, #11
     mul	r0, r1
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r2, r2, r1
     add	r2, r0, r2
     movs	r6, #1

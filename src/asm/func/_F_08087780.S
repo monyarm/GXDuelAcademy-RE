@@ -15,7 +15,7 @@ F_08087780:
     .ltorg
 .L_skip:
     ldr	r0, =CardListScreen
-    ldr	r1, =0x000018EE
+    ldr	r1, =CardListScreen_unk_18EE_0
     add	r4, r0, r1
     movs	r0, #1
     ldrb	r2, [r4, #0]
@@ -42,7 +42,7 @@ F_08087780:
     cmp	r4, #0
     beq	.L_skip_3
     ldr	r1, =CardListScreen
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r1, r1, r2
     movs	r0, #2
     neg	r0, r0

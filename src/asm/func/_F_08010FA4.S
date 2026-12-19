@@ -20,7 +20,7 @@ F_08010FA4:
     ldr	r0, =PlayerDuelData
     movs	r1, #11
     mul	r1, r4
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r0, r0, r2
     add	r4, r1, r0
     movs	r5, #4

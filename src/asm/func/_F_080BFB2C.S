@@ -36,7 +36,7 @@ F_080BFB2C:
     ldrh	r7, [r1, #0]
     and	r0, r7
     strh	r0, [r1, #0]
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r2, r6, r0
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFFC07FF
@@ -69,7 +69,7 @@ F_080BFB2C:
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
-    ldr	r7, =0x0000180C
+    ldr	r7, =CardListScreen_unk_180C_0
     add	r2, r6, r7
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFFC07FF
@@ -95,7 +95,7 @@ F_080BFB2C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r7, =0x0000180C
+    ldr	r7, =CardListScreen_unk_180C_0
     add	r4, r6, r7
     ldr	r3, [r4, #0]
     lsl	r2, r3, #14
@@ -194,7 +194,7 @@ F_080BFB2C:
     strb	r0, [r2, #0]
     and	r4, r7
     strh	r4, [r5, #0]
-    ldr	r3, =0x0000180C
+    ldr	r3, =CardListScreen_unk_180C_0
     add	r2, r6, r3
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFFC07FF
@@ -209,14 +209,14 @@ F_080BFB2C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r1, =0x000018DE
+    ldr	r1, =CardListScreen_unk_18DE_0
     add	r0, r6, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1
     bls	.L_skip_6
     b	.L_skip_4
 .L_skip_6:
-    ldr	r2, =0x00001804
+    ldr	r2, =CardListScreen_unk_1804_0
     add	r7, r6, r2
     movs	r0, #1
     ldrb	r3, [r7, #0]
@@ -236,7 +236,7 @@ F_080BFB2C:
     cmp	r0, #0
     beq	.L_skip_8
     ldr	r0, =CardListData
-    ldr	r1, =0x000070C0
+    ldr	r1, =CardListData_unk_70C0_0
     add	r5, r0, r1
     ldr	r4, [r5, #0]
     lsl	r0, r4, #12
@@ -286,7 +286,7 @@ F_080BFB2C:
     cmp	r0, #0
     beq	.L_skip_11
     ldr	r4, =CardListData
-    ldr	r7, =0x000070C0
+    ldr	r7, =CardListData_unk_70C0_0
     add	r5, r4, r7
     ldr	r4, [r5, #0]
     lsl	r0, r4, #12
@@ -310,7 +310,7 @@ F_080BFB2C:
     movs	r0, #3
     bl	F_080B8B58
     ldr	r1, =CardListScreen
-    ldr	r0, =0x00001804
+    ldr	r0, =CardListScreen_unk_1804_0
     add	r1, r1, r0
     movs	r0, #32
     ldrb	r1, [r1, #0]
@@ -453,7 +453,7 @@ F_080BFB2C:
     lsl	r0, r0, #22
     lsr	r0, r0, #24
     add	r1, r1, r0
-    ldr	r7, =0x000070C0
+    ldr	r7, =CardListData_unk_70C0_0
     add	r0, r2, r7
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -676,7 +676,7 @@ F_080BFB2C:
     ldrh	r4, [r1, #0]
     and	r0, r4
     strh	r0, [r1, #0]
-    ldr	r7, =0x0000180C
+    ldr	r7, =CardListScreen_unk_180C_0
     add	r2, r2, r7
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFFC07FF

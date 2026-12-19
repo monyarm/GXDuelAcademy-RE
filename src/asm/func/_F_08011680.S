@@ -22,7 +22,7 @@ F_08011680:
     bge	.L_skip
     ldr	r2, =card_stats
     mov	r8, r2
-    ldr	r2, =0x00002924
+    ldr	r2, =UnkRam_02024B74 - PlayerDuelData
     add	r0, r4, r2
     add	r3, r1, r0
 .L_loop:

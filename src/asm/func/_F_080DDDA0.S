@@ -42,12 +42,12 @@ F_080DDDA0:
     strh	r7, [r1, #0]
     cmp	r2, #0
     beq	.L_skip
-    ldr	r2, =0x0000041C
+    ldr	r2, =UnkRam_0300068C - UnkRam_03000270
     add	r0, r5, r2
     str	r7, [r0, #0]
     mov	r9, r8
     add	r4, r0, #0
-    ldr	r3, =0x00000432
+    ldr	r3, =UnkRam_030006A2 - UnkRam_03000270
     add	r7, r5, r3
     movs	r0, #0
     mov	r8, r0

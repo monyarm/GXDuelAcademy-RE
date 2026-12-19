@@ -119,7 +119,7 @@ F_0809269C:
     .ltorg
 .L_skip_3:
     movs	r6, #0
-    ldr	r0, =0x00002B23
+    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
     add	r0, sl
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
@@ -133,7 +133,7 @@ F_0809269C:
     bge	.L_skip_6
     add	r4, r3, #1
     mov	r7, sl
-    ldr	r5, =0x00002B24
+    ldr	r5, =UnkRam_02024D74 - PlayerDuelData
     add	r5, r5, r7
     mov	r8, r5
     add	r5, r3, #3
@@ -164,7 +164,7 @@ F_0809269C:
     ldrb	r1, [r1, #16]
     strb	r1, [r5, #0]
     add	r6, #1
-    ldr	r2, =0x00002B23
+    ldr	r2, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r7, r2
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7

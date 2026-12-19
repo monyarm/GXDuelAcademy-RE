@@ -9,7 +9,7 @@ F_08072994:
     lsr	r1, r1, #16
     mov	r8, r1
     ldr	r2, =PlayerDuelData
-    ldr	r1, =0x00002B23
+    ldr	r1, =UnkRam_02024D73 - PlayerDuelData
     add	r0, r2, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -37,7 +37,7 @@ F_08072994:
     bgt	.L_loop
 .L_skip:
     ldr	r4, =PlayerDuelData
-    ldr	r0, =0x00002B23
+    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
     add	r3, r4, r0
     ldrb	r2, [r3, #0]
     lsl	r1, r2, #25

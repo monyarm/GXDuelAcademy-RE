@@ -3,7 +3,7 @@
 F_0801D20C:
     push	{r4, lr}
     ldr	r4, =UnkRam_020214E0
-    ldr	r1, =0x0000090D
+    ldr	r1, =UnkRam_02021DED - UnkRam_020214E0
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -48,7 +48,7 @@ F_0801D20C:
     bl	F_0800A37C
 .L_skip_2:
     ldr	r2, =UnkRam_020214E0
-    ldr	r3, =0x0000090D
+    ldr	r3, =UnkRam_02021DED - UnkRam_020214E0
     add	r2, r2, r3
     ldrb	r3, [r2, #0]
     lsl	r1, r3, #25

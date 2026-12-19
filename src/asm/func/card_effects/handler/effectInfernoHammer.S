@@ -85,7 +85,7 @@ EffectInfernoHammer:
     .ltorg
 .L_skip_3:
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0

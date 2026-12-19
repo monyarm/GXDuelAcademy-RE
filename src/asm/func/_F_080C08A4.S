@@ -11,7 +11,7 @@ F_080C08A4:
     add	r0, r4, #0
     bl	FastClearMemory
     bl	F_080BF8FC
-    ldr	r0, =0x00001810
+    ldr	r0, =CardListScreen_unk_1810
     add	r1, r4, r0
     ldr	r0, =F_080C10B0 + 0x255
     str	r0, [r1, #0]
@@ -48,7 +48,7 @@ F_080C08A4:
     ldrb	r1, [r4, #4]
     and	r0, r1
     strb	r0, [r4, #4]
-    ldr	r3, =0x000070C0
+    ldr	r3, =CardListData_unk_70C0_0
     add	r2, r5, r3
     ldr	r0, [r2, #0]
     lsl	r0, r0, #12
@@ -58,7 +58,7 @@ F_080C08A4:
     lsl	r0, r1, #4
     sub	r0, r0, r1
     lsl	r0, r0, #5
-    ldr	r1, =0x000012E8
+    ldr	r1, =CardListData_unk_12E8
     add	r5, r5, r1
     add	r0, r0, r5
     ldr	r1, =0x00000FFF

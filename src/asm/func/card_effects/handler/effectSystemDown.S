@@ -70,7 +70,7 @@ EffectSystemDown:
     mul	r1, r0
     add	r0, r1, #0
     add	r0, r6, r0
-    ldr	r1, =0x00002924
+    ldr	r1, =UnkRam_02024B74 - PlayerDuelData
     add	r1, r9
     add	r0, r0, r1
     ldrb	r5, [r0, #0]

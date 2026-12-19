@@ -21,7 +21,7 @@ CostCut5541:
     lsr	r0, r0, #31
     mul	r0, r5
     add	r0, r4, r0
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -55,7 +55,7 @@ CostCut5541:
     movs	r0, #11
     add	r1, r4, #0
     mul	r1, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, r8
     add	r4, r1, r0
     movs	r5, #10

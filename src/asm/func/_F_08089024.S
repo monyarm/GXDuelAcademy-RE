@@ -7,7 +7,7 @@ F_08089024:
     ldr	r1, =CardListData
     movs	r2, #0
     movs	r5, #0
-    ldr	r3, =0x000070BE
+    ldr	r3, =CardListData_unk_70BE_0
     add	r0, r1, r3
     ldr	r7, =EffectContext
     ldrh	r3, [r0, #0]
@@ -35,14 +35,14 @@ F_08089024:
     blt	.L_loop
 .L_skip:
     ldr	r0, =CardListScreen
-    ldr	r1, =0x000018EE
+    ldr	r1, =CardListScreen_unk_18EE_0
     add	r6, r0, r1
     movs	r0, #2
     neg	r0, r0
     ldrb	r3, [r6, #0]
     and	r0, r3
     strb	r0, [r6, #0]
-    ldr	r0, =0x00000808
+    ldr	r0, =UnkRam_02020508 - EffectContext
     add	r5, r7, r0
     ldrb	r0, [r5, #0]
     add	r1, sp, #4
@@ -128,7 +128,7 @@ F_08089024:
     strb	r0, [r6, #0]
 .L_skip_6:
     ldr	r1, =CardListScreen
-    ldr	r3, =0x000018EE
+    ldr	r3, =CardListScreen_unk_18EE_0
     add	r1, r1, r3
     movs	r0, #1
     ldrb	r1, [r1, #0]

@@ -90,7 +90,7 @@ F_0801FC5C:
 .L_skip_2:
     cmp	r5, #0
     bne	.L_skip
-    ldr	r3, =0x0000562E
+    ldr	r3, =UnkRam_0202787E - PlayerDuelData
     add	r0, r4, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -374,7 +374,7 @@ F_0801FC5C:
     movs	r0, #11
     mul	r0, r7
     add	r0, r3, r0
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

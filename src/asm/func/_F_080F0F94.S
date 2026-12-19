@@ -37,18 +37,18 @@ F_080F0F94:
     movs	r3, #0
     movs	r2, #0
     strh	r4, [r0, #0]
-    ldr	r1, =0x00000387
+    ldr	r1, =SoundDriver_unk_387
     add	r1, ip
     movs	r0, #16
     strb	r0, [r1, #0]
-    ldr	r0, =0x0000036E
+    ldr	r0, =SoundDriver_unk_36E
     add	r0, ip
     strh	r2, [r0, #0]
     movs	r0, #220
     lsl	r0, r0, #2
     add	r0, ip
     strh	r2, [r0, #0]
-    ldr	r0, =0x00000372
+    ldr	r0, =SoundDriver_unk_372
     add	r0, ip
     strh	r2, [r0, #0]
     movs	r0, #226
@@ -57,7 +57,7 @@ F_080F0F94:
     strb	r3, [r0, #0]
     mov	r0, ip
     str	r2, [r0, #0]
-    ldr	r1, =0x0000037A
+    ldr	r1, =SoundDriver_unk_37A
     add	r1, ip
     ldr	r0, =0x0000FFFF
     strh	r0, [r1, #0]

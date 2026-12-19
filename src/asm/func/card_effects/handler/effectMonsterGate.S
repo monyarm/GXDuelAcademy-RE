@@ -56,7 +56,7 @@ EffectMonsterGate:
     mul	r1, r0
     add	r0, r1, #0
     add	r0, r7, r0
-    ldr	r1, =0x000028A4
+    ldr	r1, =UnkRam_02024AF4 - PlayerDuelData
     add	r1, r9
     add	r0, r0, r1
     ldrb	r6, [r0, #0]
@@ -129,7 +129,7 @@ EffectMonsterGate:
     lsr	r1, r1, #31
     ldr	r3, =PLAYER_DUEL_DATA_SIZE
     mul	r1, r3
-    ldr	r4, =0x000028A4
+    ldr	r4, =UnkRam_02024AF4 - PlayerDuelData
     add	r0, r0, r4
     add	r1, r1, r0
     ldrb	r1, [r1, #0]

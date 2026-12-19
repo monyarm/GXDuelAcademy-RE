@@ -3,7 +3,7 @@
 F_080B3FC8:
     push	{r4, r5, r6, r7, lr}
     ldr	r0, =CardListScreen
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r1, r0, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26
@@ -105,7 +105,7 @@ F_080B3FC8:
     lsl	r0, r2, #26
     cmp	r0, #0
     bge	.L_skip_3
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r0, ip
     movs	r2, #30
     ldrb	r0, [r0, #0]
@@ -160,7 +160,7 @@ F_080B3FC8:
     b	.L_skip_7
     .ltorg
 .L_case_6:
-    ldr	r0, =0x000018EC
+    ldr	r0, =CardListScreen_unk_18EC
     add	r0, ip
     ldrh	r6, [r0, #0]
     ldr	r2, =CardListData
@@ -210,7 +210,7 @@ F_080B3FC8:
     movs	r0, #17
     b	.L_skip_7
 .L_case_7:
-    ldr	r0, =0x00001822
+    ldr	r0, =CardListScreen_unk_1822_0
     add	r0, ip
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -227,12 +227,12 @@ F_080B3FC8:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r0, =0x000018E8
+    ldr	r0, =CardListScreen_unk_18E8_0
     add	r0, ip
     ldrh	r6, [r0, #0]
     add	r1, r6, #0
     add	r1, #12
-    ldr	r0, =0x000018E6
+    ldr	r0, =CardListScreen_unk_18E6
     add	r0, ip
     ldrh	r0, [r0, #0]
     cmp	r1, r0

@@ -18,7 +18,7 @@ F_0809BE20:
     cmp	r1, #3
     bne	.L_skip_3
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x0000384D
+    ldr	r1, =UnkRam_0200384D - BaseMemoryAddr
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26

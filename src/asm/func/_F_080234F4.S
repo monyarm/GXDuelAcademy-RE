@@ -68,7 +68,7 @@ F_080234F4:
     cmp	r0, #0
     beq	.L_skip
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -183,7 +183,7 @@ F_080234F4:
     lsr	r0, r0, #24
     cmp	r0, #5
     bhi	.L_skip_5
-    ldr	r2, =0x0000078C
+    ldr	r2, =UnkRam_0202048C - EffectContext
     add	r0, r5, r2
     mov	r1, sp
     movs	r2, #24

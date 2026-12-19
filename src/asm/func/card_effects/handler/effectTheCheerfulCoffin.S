@@ -30,7 +30,7 @@ EffectTheCheerfulCoffin:
     beq	.L_skip_7
     b	.L_skip_2
 .L_skip_7:
-    ldr	r1, =0x000007C7
+    ldr	r1, =UnkRam_020204C7 - EffectContext
     add	r0, r6, r1
     movs	r1, #3
     strb	r1, [r0, #0]
@@ -38,7 +38,7 @@ EffectTheCheerfulCoffin:
     sub	r0, #1
     strb	r0, [r2, #0]
 .L_skip_6:
-    ldr	r0, =0x000007C7
+    ldr	r0, =UnkRam_020204C7 - EffectContext
     add	r4, r6, r0
     ldrb	r0, [r4, #0]
     cmp	r0, #0
@@ -52,7 +52,7 @@ EffectTheCheerfulCoffin:
     cmp	r4, #3
     bne	.L_skip_8
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     movs	r1, #1
     strh	r1, [r0, #0]
@@ -69,7 +69,7 @@ EffectTheCheerfulCoffin:
     .ltorg
 .L_skip_3:
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -120,7 +120,7 @@ EffectTheCheerfulCoffin:
     add	r1, r4, #0
     movs	r2, #0
     bl	F_08019598
-    ldr	r0, =0x000007C7
+    ldr	r0, =UnkRam_020204C7 - EffectContext
     add	r1, r6, r0
     ldrb	r0, [r1, #0]
     sub	r0, #1

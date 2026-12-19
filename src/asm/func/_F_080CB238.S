@@ -11,7 +11,7 @@ F_080CB238:
     lsr	r0, r0, #28
     cmp	r0, #10
     bhi	.L_skip
-    ldr	r0, =0x0000384D
+    ldr	r0, =UnkRam_0200384D - BaseMemoryAddr
     add	r1, r4, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]
@@ -28,7 +28,7 @@ F_080CB238:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r4, r4, r1
     ldr	r0, [r4, #0]
     movs	r1, #2

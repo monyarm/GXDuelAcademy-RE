@@ -152,7 +152,7 @@ F_080F091C:
     mov	r9, r7
     movs	r3, #16
     movs	r2, #8
-    ldr	r7, =0x0000035B
+    ldr	r7, =SoundDriver_unk_35B_0
     add	r1, r6, r7
 .L_loop_2:
     add	r0, r5, #0
@@ -182,7 +182,7 @@ F_080F091C:
     movs	r7, #1
     movs	r5, #16
     movs	r2, #8
-    ldr	r0, =0x0000035B
+    ldr	r0, =SoundDriver_unk_35B_0
     add	r1, r6, r0
 .L_loop_3:
     add	r0, r3, #0
@@ -203,7 +203,7 @@ F_080F091C:
     add	r3, r0, #0
     movs	r0, #31
     and	r4, r0
-    ldr	r1, =0x00000387
+    ldr	r1, =SoundDriver_unk_387
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     mul	r0, r4
@@ -217,7 +217,7 @@ F_080F091C:
 .L_skip_12:
     movs	r2, #16
     sub	r1, r2, r4
-    ldr	r3, =0x00000387
+    ldr	r3, =SoundDriver_unk_387
     add	r0, r6, r3
     ldrb	r0, [r0, #0]
     mul	r0, r1
@@ -241,16 +241,16 @@ F_080F091C:
     movs	r0, #207
     lsl	r0, r0, #2
     add	r2, r6, r0
-    ldr	r1, =0x0000036E
+    ldr	r1, =SoundDriver_unk_36E
     add	r1, r6, r1
     str	r1, [sp, #12]
-    ldr	r7, =0x00000387
+    ldr	r7, =SoundDriver_unk_387
     add	r7, r6, r7
     str	r7, [sp, #16]
     add	r0, #64
     add	r0, r6, r0
     str	r0, [sp, #20]
-    ldr	r1, =0x00000372
+    ldr	r1, =SoundDriver_unk_372
     add	r1, r6, r1
     str	r1, [sp, #24]
     movs	r7, #220

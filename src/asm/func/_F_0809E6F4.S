@@ -26,7 +26,7 @@ F_0809E6F4:
     ldr	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_14
-    ldr	r2, =0x00000222
+    ldr	r2, =SysState_unk_222_0
     add	r1, r4, r2
     movs	r0, #6
     ldrb	r1, [r1, #0]
@@ -34,7 +34,7 @@ F_0809E6F4:
     cmp	r0, #0
     bne	.L_skip_15
     bl	F_080E67A4
-    ldr	r2, =0x0000021E
+    ldr	r2, =SysState_unk_21E
     add	r1, r4, r2
     strh	r0, [r1, #0]
 .L_skip_15:

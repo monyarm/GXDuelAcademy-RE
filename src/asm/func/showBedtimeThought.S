@@ -16,7 +16,7 @@ ShowBedtimeThought:
     bgt	.L_skip
     movs	r0, #0
     strh	r0, [r4, #18]
-    ldr	r2, =0x00003844
+    ldr	r2, =WeekDay - BaseMemoryAddr
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     movs	r1, #7

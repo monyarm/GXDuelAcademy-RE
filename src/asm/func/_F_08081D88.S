@@ -8,7 +8,7 @@ F_08081D88:
     mov	r8, r1
     movs	r1, #0
     ldr	r0, =DuelState
-    ldr	r2, =0x00000424
+    ldr	r2, =DuelState_unk_424
     add	r0, r0, r2
     ldr	r3, [r0, #0]
     movs	r2, #144

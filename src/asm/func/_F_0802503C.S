@@ -228,7 +228,7 @@ F_0802503C:
 .L_case_5:
     ldr	r0, =0x00000916
     add	r1, r4, r0
-    ldr	r2, =0x00000894
+    ldr	r2, =UnkRam_02020594 - EffectContext
     add	r0, r4, r2
     ldrh	r1, [r1, #0]
     add	r0, r1, r0

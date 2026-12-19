@@ -47,7 +47,7 @@ F_080C2E00:
     cmp	r0, #74
     bne	.L_skip
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     add	r0, r0, r5
@@ -60,7 +60,7 @@ F_080C2E00:
     .ltorg
 .L_skip:
     ldr	r0, =BaseMemoryAddr
-    ldr	r2, =0x00003844
+    ldr	r2, =WeekDay - BaseMemoryAddr
     add	r0, r0, r2
     ldr	r0, [r0, #0]
     add	r0, r0, r5

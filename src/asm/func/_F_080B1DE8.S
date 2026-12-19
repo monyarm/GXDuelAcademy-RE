@@ -32,7 +32,7 @@ F_080B1DE8:
     .word .L_case_14
 .L_case:
     ldr	r2, =CardListScreen
-    ldr	r0, =0x00001822
+    ldr	r0, =CardListScreen_unk_1822_0
     add	r1, r2, r0
     movs	r6, #1
     add	r0, r6, #0
@@ -74,7 +74,7 @@ F_080B1DE8:
     .ltorg
 .L_skip_2:
     ldr	r6, =CardListScreen
-    ldr	r4, =0x00001818
+    ldr	r4, =CardListScreen_unk_1818_0
     add	r1, r6, r4
     movs	r0, #62
     ldrb	r1, [r1, #0]
@@ -116,7 +116,7 @@ F_080B1DE8:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r4, =0x000018EE
+    ldr	r4, =CardListScreen_unk_18EE_0
     add	r1, r6, r4
     movs	r0, #9
     neg	r0, r0
@@ -161,7 +161,7 @@ F_080B1DE8:
     movs	r1, #1
     bl	F_080B148C
     ldr	r0, =CardListScreen
-    ldr	r1, =0x000018DE
+    ldr	r1, =CardListScreen_unk_18DE_0
     add	r0, r0, r1
     movs	r1, #0
     strh	r1, [r0, #0]
@@ -202,7 +202,7 @@ F_080B1DE8:
     orr	r0, r1
     strb	r0, [r3, #0]
     ldr	r0, =CardListScreen
-    ldr	r2, =0x00001822
+    ldr	r2, =CardListScreen_unk_1822_0
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #26
@@ -252,7 +252,7 @@ F_080B1DE8:
     .ltorg
 .L_case_10:
     ldr	r2, =CardListScreen
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r2, r2, r0
     movs	r0, #63
     neg	r0, r0
@@ -266,7 +266,7 @@ F_080B1DE8:
     .ltorg
 .L_case_11:
     ldr	r2, =CardListScreen
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r2, r2, r0
     movs	r0, #63
     neg	r0, r0
@@ -280,7 +280,7 @@ F_080B1DE8:
     .ltorg
 .L_case_12:
     ldr	r2, =CardListScreen
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r2, r2, r0
     movs	r0, #63
     neg	r0, r0
@@ -294,7 +294,7 @@ F_080B1DE8:
     .ltorg
 .L_case_13:
     ldr	r2, =CardListScreen
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r2, r2, r0
     movs	r0, #63
     neg	r0, r0

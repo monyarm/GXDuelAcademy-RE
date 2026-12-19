@@ -21,7 +21,7 @@ F_080C5108:
     orr	r0, r1
     strb	r0, [r2, #0]
     ldr	r4, =SysState
-    ldr	r0, =0x00000202
+    ldr	r0, =SysState_unk_202_0
     add	r4, r4, r0
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #29
@@ -44,7 +44,7 @@ F_080C5108:
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =0x00003844
+    ldr	r2, =WeekDay - BaseMemoryAddr
     add	r0, r6, r2
     ldr	r0, [r0, #0]
     movs	r1, #7
@@ -64,7 +64,7 @@ F_080C5108:
     bl	F_080E6DAC
 .L_skip_4:
     ldr	r1, =SysState
-    ldr	r3, =0x00000202
+    ldr	r3, =SysState_unk_202_0
     add	r1, r1, r3
     movs	r0, #3
     neg	r0, r0

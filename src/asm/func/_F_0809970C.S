@@ -43,7 +43,7 @@ F_0809970C:
     lsr	r0, r0, #24
     cmp	r0, #1
     bls	.L_skip_4
-    ldr	r3, =0x0000562E
+    ldr	r3, =UnkRam_0202787E - PlayerDuelData
     add	r0, r4, r3
     ldrb	r2, [r0, #0]
     lsl	r1, r2, #27
@@ -107,7 +107,7 @@ F_0809970C:
     add	r1, r4, #0
     bl	F_080E2DF4
     ldr	r7, =PlayerDuelData
-    ldr	r3, =0x0000562E
+    ldr	r3, =UnkRam_0202787E - PlayerDuelData
     add	r6, r7, r3
     add	r0, r5, #0
     ldrb	r1, [r6, #0]

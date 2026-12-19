@@ -69,7 +69,7 @@ ConditionCut5435:
     cmp	r5, r0
     bge	.L_skip_2
     add	r4, r7, #0
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r7, r6, r1
 .L_loop_2:
     lsr	r0, r3, #31

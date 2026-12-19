@@ -357,7 +357,7 @@ F_08078688:
     cmp	r0, #0
     bge	.L_skip_23
     ldr	r3, =EffectContext
-    ldr	r1, =0x0000078C
+    ldr	r1, =UnkRam_0202048C - EffectContext
     add	r0, r3, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -383,7 +383,7 @@ F_08078688:
     .ltorg
 .L_skip_23:
     ldr	r3, =EffectContext
-    ldr	r2, =0x0000078C
+    ldr	r2, =UnkRam_0202048C - EffectContext
     add	r0, r3, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -406,7 +406,7 @@ F_08078688:
     bl	F_080234F4
 .L_skip_24:
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -415,7 +415,7 @@ F_08078688:
     bhi	.L_skip_25
     b	.L_skip_2
 .L_skip_25:
-    ldr	r3, =0x00002AA6
+    ldr	r3, =PlayerDuelData_unk_2AA6_0
     add	r1, r1, r3
     movs	r0, #128
     ldrb	r2, [r1, #0]
@@ -599,7 +599,7 @@ F_08078688:
     .ltorg
 .L_skip_28:
     ldr	r0, =EffectContext
-    ldr	r1, =0x0000078C
+    ldr	r1, =UnkRam_0202048C - EffectContext
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

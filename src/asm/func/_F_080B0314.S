@@ -30,7 +30,7 @@ F_080B0314:
     strb	r0, [r2, #0]
     movs	r0, #0
     bl	F_080AB14C
-    ldr	r0, =0x0000E180
+    ldr	r0, =CardListData_unk_E180_0
     add	r4, r4, r0
     movs	r0, #16
     neg	r0, r0
@@ -45,7 +45,7 @@ F_080B0314:
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30
-    ldr	r0, =0x00001903
+    ldr	r0, =CardListScreen_unk_1903_0
     add	r2, r2, r0
     lsr	r1, r1, #30
     movs	r0, #4

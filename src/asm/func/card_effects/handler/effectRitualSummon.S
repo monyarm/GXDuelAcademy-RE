@@ -232,7 +232,7 @@ EffectRitualSummon:
     lsr	r0, r0, #31
     mul	r0, r4
     add	r0, r5, r0
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, ip
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -413,12 +413,12 @@ EffectRitualSummon:
     and	r0, r1
     cmp	r0, #5
     bne	.L_skip_14
-    ldr	r1, =0x0000020A
+    ldr	r1, =SysState_unk_20A
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #5
     bne	.L_skip_14
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r4, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

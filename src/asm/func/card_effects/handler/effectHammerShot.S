@@ -43,7 +43,7 @@ EffectHammerShot:
     mul	r3, r1
 .L_loop_2:
     add	r0, r5, r3
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, sl
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

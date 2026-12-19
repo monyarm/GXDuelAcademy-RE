@@ -16,7 +16,7 @@ F_080C0974:
 .L_skip:
     bl	F_080C195C
     ldr	r1, =CardListScreen
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r1, r1, r0
     movs	r0, #1
     ldrb	r2, [r1, #0]

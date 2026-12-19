@@ -906,7 +906,7 @@ F_080674DC:
     cmp	r0, #0
     bne	.L_skip_80
     ldr	r0, =PromptState
-    ldr	r3, =0x00000816
+    ldr	r3, =PromptState_unk_816_0
     add	r0, r0, r3
     movs	r1, #1
     strh	r1, [r0, #0]
@@ -972,7 +972,7 @@ F_080674DC:
     ldr	r4, =0x000005A2
     add	r1, r1, r4
     ldrh	r1, [r1, #0]
-    ldr	r2, =0x00000816
+    ldr	r2, =PromptState_unk_816_0
     add	r0, r0, r2
     strh	r1, [r0, #0]
     ldrb	r0, [r5, #11]
@@ -982,7 +982,7 @@ F_080674DC:
     .ltorg
 .L_case_8:
     ldr	r0, =PromptState
-    ldr	r3, =0x00000816
+    ldr	r3, =PromptState_unk_816_0
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -1042,7 +1042,7 @@ F_080674DC:
     ldrb	r4, [r3, #0]
     and	r0, r4
     strb	r0, [r3, #0]
-    ldr	r0, =0x00000545
+    ldr	r0, =UnkRam_02020245 - EffectContext
     add	r3, r2, r0
     movs	r0, #0
     strb	r0, [r3, #0]

@@ -44,11 +44,11 @@ F_080E5974:
     movs	r2, #0
     mov	ip, r2
     movs	r2, #198
-    ldr	r3, =0x00003858
+    ldr	r3, =UnkRam_02003858 - BaseMemoryAddr
     add	r4, r7, r3
-    ldr	r5, =0x00003E88
+    ldr	r5, =UnkRam_02003E88 - BaseMemoryAddr
     add	r3, r7, r5
-    ldr	r6, =0x000044B8
+    ldr	r6, =UnkRam_020044B8 - BaseMemoryAddr
     add	r5, r7, r6
     mul	r1, r2
     add	r6, r1, r5

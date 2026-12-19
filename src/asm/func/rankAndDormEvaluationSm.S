@@ -68,7 +68,7 @@ RankAndDormEvaluationSm:
     movs	r0, #35
     strh	r0, [r1, #2]
     ldr	r2, =SysState
-    ldr	r0, =0x0000020E
+    ldr	r0, =SysState_unk_20E_0
     add	r3, r2, r0
     ldrb	r1, [r3, #0]
     lsl	r0, r1, #28
@@ -126,7 +126,7 @@ RankAndDormEvaluationSm:
     lsl	r0, r0, #26
     lsr	r5, r0, #28
     ldr	r2, =SysState
-    ldr	r0, =0x0000020E
+    ldr	r0, =SysState_unk_20E_0
     add	r3, r2, r0
     ldrb	r1, [r3, #0]
     lsl	r0, r1, #28
@@ -579,7 +579,7 @@ RankAndDormEvaluationSm:
     bl	F_080E6A4C
 .L_skip_53:
     ldr	r0, =BaseMemoryAddr
-    ldr	r2, =0x00003844
+    ldr	r2, =WeekDay - BaseMemoryAddr
     add	r0, r0, r2
     ldr	r0, [r0, #0]
     sub	r0, #92

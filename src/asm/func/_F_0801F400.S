@@ -10,7 +10,7 @@ F_0801F400:
     ldr	r0, =PlayerDuelData
     mov	ip, r0
     mov	r8, sp
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, ip
     mov	r9, r1
     movs	r7, #127

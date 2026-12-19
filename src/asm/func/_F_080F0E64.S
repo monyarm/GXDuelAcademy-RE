@@ -10,7 +10,7 @@ F_080F0E64:
     cmp	r4, #3
     ble	.L_skip
     add	r1, r4, #1
-    ldr	r3, =0x0000038B
+    ldr	r3, =SoundDriver_unk_38B
     add	r0, r2, r3
     strb	r1, [r0, #0]
     str	r6, [r2, #8]

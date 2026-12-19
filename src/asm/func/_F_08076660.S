@@ -41,7 +41,7 @@ F_08076660:
     ldr	r1, [sp, #0]
     add	r0, r1, r0
     ldr	r2, =PlayerDuelData
-    ldr	r3, =0x00005610
+    ldr	r3, =TargetSelect - PlayerDuelData
     add	r1, r2, r3
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

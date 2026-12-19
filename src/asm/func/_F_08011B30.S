@@ -15,7 +15,7 @@ F_08011B30:
     mov	ip, r1
     movs	r1, #11
     mul	r1, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, ip
     movs	r2, #127
     mov	r9, r2

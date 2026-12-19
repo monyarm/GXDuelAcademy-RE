@@ -28,7 +28,7 @@ F_080CB614:
     ble	.L_skip_3
     cmp	r5, #2
     bne	.L_skip_3
-    ldr	r0, =0x0000384D
+    ldr	r0, =UnkRam_0200384D - BaseMemoryAddr
     add	r1, r6, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]

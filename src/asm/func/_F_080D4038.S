@@ -4,7 +4,7 @@ F_080D4038:
     push	{r4, r5, lr}
     ldr	r4, =CardListData
     bl	F_080B72F4
-    ldr	r1, =0x0000E18C
+    ldr	r1, =CardListData_unk_E18C
     add	r2, r4, r1
     movs	r3, #160
     lsl	r3, r3, #4
@@ -12,13 +12,13 @@ F_080D4038:
     orr	r0, r1
     strh	r0, [r2, #0]
     ldr	r5, =CardListScreen
-    ldr	r1, =0x000070C0
+    ldr	r1, =CardListData_unk_70C0_0
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
     lsr	r0, r0, #24
     lsl	r0, r0, #1
-    ldr	r2, =0x000070A8
+    ldr	r2, =CardListData_unk_70A8
     add	r4, r4, r2
     add	r0, r0, r4
     ldr	r3, =0x00001821

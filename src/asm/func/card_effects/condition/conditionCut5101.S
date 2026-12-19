@@ -35,7 +35,7 @@ ConditionCut5101:
     orr	r0, r2
     cmp	r8, r0
     bge	.L_skip_2
-    ldr	r7, =0x00002824
+    ldr	r7, =UnkRam_02024A74 - PlayerDuelData
     add	r7, ip
 .L_loop:
     lsl	r3, r3, #31

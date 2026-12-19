@@ -3,7 +3,7 @@
 F_080AD104:
     push	{r4, r5, r6, lr}
     ldr	r0, =CardListScreen
-    ldr	r1, =0x00001901
+    ldr	r1, =CardListScreen_unk_1901
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #4
@@ -47,7 +47,7 @@ F_080AD104:
     bl	F_080A88AC
     bl	F_080A8810
     ldr	r4, =CardListScreen
-    ldr	r3, =0x00001822
+    ldr	r3, =CardListScreen_unk_1822_0
     add	r0, r4, r3
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #26
@@ -60,7 +60,7 @@ F_080AD104:
     add	r1, r6, r2
     add	r0, r0, r1
     bl	F_080A8820
-    ldr	r3, =0x00001901
+    ldr	r3, =CardListScreen_unk_1901
     add	r4, r4, r3
     strb	r5, [r4, #0]
     b	.L_skip_2
@@ -70,7 +70,7 @@ F_080AD104:
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r0, =CardListScreen
-    ldr	r1, =0x00001901
+    ldr	r1, =CardListScreen_unk_1901
     add	r0, r0, r1
     movs	r1, #2
     strb	r1, [r0, #0]
@@ -81,7 +81,7 @@ F_080AD104:
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r0, =CardListScreen
-    ldr	r2, =0x00001901
+    ldr	r2, =CardListScreen_unk_1901
     add	r0, r0, r2
     movs	r1, #3
     strb	r1, [r0, #0]
@@ -93,7 +93,7 @@ F_080AD104:
     beq	.L_skip_5
     bl	F_080A94DC
     ldr	r4, =CardListScreen
-    ldr	r3, =0x00001822
+    ldr	r3, =CardListScreen_unk_1822_0
     add	r4, r4, r3
     ldrb	r0, [r4, #0]
     lsl	r1, r0, #26
@@ -114,7 +114,7 @@ F_080AD104:
     cmp	r0, #0
     beq	.L_loop
     ldr	r0, =CardListScreen
-    ldr	r2, =0x00001901
+    ldr	r2, =CardListScreen_unk_1901
     add	r0, r0, r2
     movs	r1, #4
     strb	r1, [r0, #0]
@@ -127,14 +127,14 @@ F_080AD104:
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r2, =CardListScreen
-    ldr	r3, =0x00001901
+    ldr	r3, =CardListScreen_unk_1901
     add	r0, r2, r3
     movs	r1, #0
     strb	r1, [r0, #0]
     add	r3, #1
     add	r0, r2, r3
     strb	r1, [r0, #0]
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r2, r2, r0
     movs	r0, #63
     neg	r0, r0

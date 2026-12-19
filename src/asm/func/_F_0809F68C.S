@@ -119,7 +119,7 @@ F_0809F68C:
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20
     lsr	r0, r0, #20
-    ldr	r2, =0x0000384D
+    ldr	r2, =UnkRam_0200384D - BaseMemoryAddr
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26
@@ -140,7 +140,7 @@ F_0809F68C:
     cmp	r4, r5
     beq	.L_skip_17
     ldr	r0, =SysState
-    ldr	r3, =0x00000212
+    ldr	r3, =SysState_unk_212
     add	r0, r0, r3
     strh	r4, [r0, #0]
 .L_skip_17:
@@ -153,7 +153,7 @@ F_0809F68C:
     movs	r0, #178
     bl	F_080E6A4C
     ldr	r1, =SysState
-    ldr	r6, =0x00000222
+    ldr	r6, =SysState_unk_222_0
     add	r1, r1, r6
     movs	r0, #6
     ldrb	r2, [r1, #0]
@@ -163,7 +163,7 @@ F_0809F68C:
     .ltorg
 .L_skip_19:
     ldr	r0, =SysState
-    ldr	r3, =0x00000222
+    ldr	r3, =SysState_unk_222_0
     add	r0, r0, r3
     movs	r1, #7
     neg	r1, r1

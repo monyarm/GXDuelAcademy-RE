@@ -76,7 +76,7 @@ TimedDuelPackChoiceSm:
     cmp	r0, #0
     beq	.L_return
     ldr	r0, =BaseMemoryAddr
-    ldr	r2, =0x00003844
+    ldr	r2, =WeekDay - BaseMemoryAddr
     add	r0, r0, r2
     ldr	r0, [r0, #0]
     movs	r1, #7

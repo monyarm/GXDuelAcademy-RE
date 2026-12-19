@@ -50,7 +50,7 @@ F_080AB268:
     add	r0, r0, r1
     mov	r8, r0
 .L_loop:
-    ldr	r0, =0x00003858
+    ldr	r0, =UnkRam_02003858 - BaseMemoryAddr
     add	r0, r9
     add	r0, r5, r0
     ldrh	r0, [r0, #0]
@@ -91,7 +91,7 @@ F_080AB268:
     add	r0, r0, r2
     mov	r8, r0
 .L_loop_2:
-    ldr	r0, =0x00003E88
+    ldr	r0, =UnkRam_02003E88 - BaseMemoryAddr
     add	r0, sl
     add	r0, r5, r0
     ldrh	r0, [r0, #0]
@@ -130,7 +130,7 @@ F_080AB268:
     ldr	r0, =0x00004B08
     add	r6, r1, r0
 .L_loop_3:
-    ldr	r0, =0x000044B8
+    ldr	r0, =UnkRam_020044B8 - BaseMemoryAddr
     add	r0, r8
     add	r0, r5, r0
     ldrh	r0, [r0, #0]
@@ -149,7 +149,7 @@ F_080AB268:
     blt	.L_loop_3
 .L_skip_3:
     ldr	r0, =CardListScreen
-    ldr	r1, =0x0000180C
+    ldr	r1, =CardListScreen_unk_180C_0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #23

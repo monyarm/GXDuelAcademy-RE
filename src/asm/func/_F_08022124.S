@@ -646,7 +646,7 @@ F_08022124:
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

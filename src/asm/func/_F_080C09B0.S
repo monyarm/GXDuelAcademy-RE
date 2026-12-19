@@ -26,7 +26,7 @@ F_080C09B0:
     cmp	r5, #0
     beq	.L_skip_2
     ldr	r1, =CardListScreen
-    ldr	r0, =0x00001818
+    ldr	r0, =CardListScreen_unk_1818_0
     add	r1, r1, r0
     movs	r0, #2
     neg	r0, r0

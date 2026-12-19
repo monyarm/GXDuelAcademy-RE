@@ -124,7 +124,7 @@ SetPlayerDormFlags:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_9
-    ldr	r6, =0x00003844
+    ldr	r6, =WeekDay - BaseMemoryAddr
     add	r0, r4, r6
     ldr	r0, [r0, #0]
     cmp	r0, #61

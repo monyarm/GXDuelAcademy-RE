@@ -277,7 +277,7 @@ F_08006F44:
     ldr	r0, =0x00008017
     bl	F_080220D4
     ldr	r4, =PlayerDuelData
-    ldr	r0, =0x00002AA6
+    ldr	r0, =PlayerDuelData_unk_2AA6_0
     add	r6, r4, r0
     movs	r3, #65
     neg	r3, r3
@@ -285,7 +285,7 @@ F_08006F44:
     and	r3, r1
     movs	r0, #127
     and	r3, r0
-    ldr	r2, =0x00002AA5
+    ldr	r2, =PlayerDuelData_unk_2AA5_0
     add	r5, r4, r2
     sub	r0, #132
     ldrb	r7, [r5, #0]
@@ -296,7 +296,7 @@ F_08006F44:
     movs	r2, #17
     neg	r2, r2
     and	r0, r2
-    ldr	r7, =0x00002AEF
+    ldr	r7, =PlayerDuelData_unk_2AEF_0
     add	r2, r4, r7
     ldrb	r7, [r2, #0]
     and	r1, r7
@@ -304,7 +304,7 @@ F_08006F44:
     movs	r1, #4
     orr	r0, r1
     strb	r0, [r5, #0]
-    ldr	r0, =0x00002AA4
+    ldr	r0, =PlayerDuelData_unk_2AA4_0
     add	r5, r4, r0
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #25

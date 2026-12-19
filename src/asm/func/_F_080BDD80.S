@@ -5,7 +5,7 @@ F_080BDD80:
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     ldr	r4, =BaseMemoryAddr
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r4, r4, r0
     movs	r0, #1
     movs	r1, #6
@@ -38,7 +38,7 @@ F_080BDD80:
     .word .L_case_8
 .L_case_2:
     ldr	r4, =BaseMemoryAddr
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r4, r4, r0
     movs	r0, #0
     movs	r1, #10
@@ -46,7 +46,7 @@ F_080BDD80:
     .ltorg
 .L_case_3:
     ldr	r4, =BaseMemoryAddr
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r4, r4, r0
     movs	r0, #0
     movs	r1, #11
@@ -54,7 +54,7 @@ F_080BDD80:
     .ltorg
 .L_case_4:
     ldr	r4, =BaseMemoryAddr
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r4, r4, r0
     movs	r0, #1
     movs	r1, #1
@@ -62,7 +62,7 @@ F_080BDD80:
     .ltorg
 .L_case_5:
     ldr	r4, =BaseMemoryAddr
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r4, r4, r0
     movs	r0, #1
     movs	r1, #2
@@ -70,7 +70,7 @@ F_080BDD80:
     .ltorg
 .L_case_6:
     ldr	r4, =BaseMemoryAddr
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r4, r4, r0
     movs	r0, #1
     movs	r1, #3
@@ -78,7 +78,7 @@ F_080BDD80:
     .ltorg
 .L_case_7:
     ldr	r4, =BaseMemoryAddr
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r4, r4, r0
     movs	r0, #1
     movs	r1, #4
@@ -86,7 +86,7 @@ F_080BDD80:
     .ltorg
 .L_case_8:
     ldr	r4, =BaseMemoryAddr
-    ldr	r0, =0x00003844
+    ldr	r0, =WeekDay - BaseMemoryAddr
     add	r4, r4, r0
     movs	r0, #1
     movs	r1, #5

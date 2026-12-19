@@ -16,7 +16,7 @@ Effect7:
     ldr	r5, =PlayerDuelData
     ldrb	r2, [r6, #0]
     lsl	r7, r2, #31
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, r0, r5
     mov	r9, r0
     ldr	r1, =card_number_to_id
@@ -85,7 +85,7 @@ Effect7:
     movs	r0, #11
     mul	r0, r1
     add	r0, r4, r0
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]

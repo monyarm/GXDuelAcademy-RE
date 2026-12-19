@@ -24,7 +24,7 @@ EffectByserShock:
     mul	r5, r0
 .L_loop:
     add	r0, r4, r5
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r3, [r0, #0]

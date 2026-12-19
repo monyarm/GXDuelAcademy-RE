@@ -162,7 +162,7 @@ F_08007A08:
     ldr	r0, =0x00008017
     bl	F_080220D4
     ldr	r2, =PlayerDuelData
-    ldr	r3, =0x00002AA6
+    ldr	r3, =PlayerDuelData_unk_2AA6_0
     add	r1, r2, r3
     movs	r0, #128
     ldrb	r4, [r1, #0]

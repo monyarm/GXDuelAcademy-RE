@@ -9,7 +9,7 @@ F_080F1D38:
     movs	r2, #10
     .hword 0xF000, 0xFCB2   @ bl	0x80f26ac
     ldr	r0, =SoundDriver
-    ldr	r1, =0x0000038A
+    ldr	r1, =SoundDriver_unk_38A
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #0

@@ -120,7 +120,7 @@ CostTranscendentWings:
     bge	.L_skip_10
     add	r3, r1, #0
     add	r4, r2, #0
-    ldr	r1, =0x000028A4
+    ldr	r1, =UnkRam_02024AF4 - PlayerDuelData
     add	r1, r1, r7
     mov	r9, r1
     ldr	r0, =card_number_to_id
@@ -194,7 +194,7 @@ CostTranscendentWings:
     beq	.L_skip_12
     movs	r4, #0
     ldr	r5, =PlayerDuelData
-    ldr	r1, =0x0000561B
+    ldr	r1, =UnkRam_0202786B - PlayerDuelData
     add	r1, r1, r5
     mov	r8, r1
     ldr	r0, =card_number_to_id

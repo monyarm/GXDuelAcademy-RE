@@ -41,7 +41,7 @@ F_080772A4:
     movs	r4, #0
     movs	r3, #0
     ldr	r5, =PlayerDuelData
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r7, r5, r0
 .L_loop:
     add	r0, r3, r7

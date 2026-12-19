@@ -179,7 +179,7 @@ F_08019BDC:
     movs	r0, #11
     add	r1, r5, #0
     mul	r1, r0
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r0, r4, r2
     add	r3, r1, r0
 .L_loop_2:
@@ -254,7 +254,7 @@ F_08019BDC:
     movs	r0, #11
     mul	r0, r5
     add	r0, r8
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, sl
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -544,7 +544,7 @@ F_08019BDC:
     lsr	r0, r0, #23
     mul	r0, r5
     add	r0, r9
-    ldr	r1, =0x00002924
+    ldr	r1, =UnkRam_02024B74 - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -684,7 +684,7 @@ F_08019BDC:
     movs	r0, #11
     mov	r1, r8
     mul	r1, r0
-    ldr	r3, =0x00005610
+    ldr	r3, =TargetSelect - PlayerDuelData
     add	r0, r4, r3
     add	r3, r1, r0
 .L_loop_7:
@@ -763,7 +763,7 @@ F_08019BDC:
     add	r0, r1, #0
     add	r0, r9
     ldr	r2, =PlayerDuelData
-    ldr	r3, =0x00005610
+    ldr	r3, =TargetSelect - PlayerDuelData
     add	r1, r2, r3
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

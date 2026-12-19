@@ -580,7 +580,7 @@ F_08067E60:
     add	r0, r4, #0
     mul	r0, r7
     add	r0, r6, r0
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -1193,7 +1193,7 @@ F_08067E60:
     movs	r0, #11
     mul	r0, r7
     add	r0, r6, r0
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, r9
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -1516,7 +1516,7 @@ F_08067E60:
     cmp	r0, #0
     bne	.L_skip_82
     ldr	r0, =PromptState
-    ldr	r3, =0x00000816
+    ldr	r3, =PromptState_unk_816_0
     add	r0, r0, r3
     movs	r1, #1
     strh	r1, [r0, #0]
@@ -1567,7 +1567,7 @@ F_08067E60:
     ldr	r2, =0x000005A2
     add	r1, r1, r2
     ldrh	r1, [r1, #0]
-    ldr	r3, =0x00000816
+    ldr	r3, =PromptState_unk_816_0
     add	r0, r0, r3
     strh	r1, [r0, #0]
     ldrb	r0, [r6, #11]
@@ -1576,7 +1576,7 @@ F_08067E60:
     .hword 0xE366   @ b.n	0x806928e
     .ltorg
     ldr	r0, =PromptState
-    ldr	r4, =0x00000816
+    ldr	r4, =PromptState_unk_816_0
     add	r0, r0, r4
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -1609,7 +1609,7 @@ F_08067E60:
     mov	r0, r8
     mul	r0, r5
     add	r0, r6, r0
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r9
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

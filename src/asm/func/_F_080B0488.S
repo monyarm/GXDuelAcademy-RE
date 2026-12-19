@@ -41,7 +41,7 @@ F_080B0488:
     add	r6, r6, r4
     ldrb	r6, [r6, #0]
     lsl	r1, r6, #30
-    ldr	r0, =0x00001903
+    ldr	r0, =CardListScreen_unk_1903_0
     add	r2, r3, r0
     lsr	r1, r1, #30
     movs	r0, #4
@@ -50,13 +50,13 @@ F_080B0488:
     and	r0, r4
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x0000E188
+    ldr	r0, =CardListData_unk_E188_0
     add	r2, r5, r0
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFF87FFF
     and	r0, r1
     str	r0, [r2, #0]
-    ldr	r1, =0x0000180C
+    ldr	r1, =CardListScreen_unk_180C_0
     add	r3, r3, r1
     movs	r0, #31
     neg	r0, r0
@@ -66,16 +66,16 @@ F_080B0488:
     orr	r0, r1
     strb	r0, [r3, #0]
     bl	F_080ABE58
-    ldr	r4, =0x0000E194
+    ldr	r4, =CardListData_unk_E194
     add	r0, r5, r4
     ldrb	r1, [r0, #0]
-    ldr	r2, =0x0000E198
+    ldr	r2, =CardListData_unk_E198
     add	r0, r5, r2
     strh	r1, [r0, #0]
     add	r4, #1
     add	r0, r5, r4
     ldrb	r0, [r0, #0]
-    ldr	r1, =0x0000E19A
+    ldr	r1, =CardListData_unk_E19A
     add	r5, r5, r1
     strh	r0, [r5, #0]
     bl	F_080BA09C

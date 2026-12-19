@@ -83,7 +83,7 @@ EffectChainDisappearance:
 .L_loop:
     mov	r1, sl
     add	r0, r6, r1
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r9
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -210,7 +210,7 @@ EffectChainDisappearance:
 .L_loop_3:
     mov	r1, sl
     add	r0, r6, r1
-    ldr	r2, =0x000029A4
+    ldr	r2, =PlayerDuelData_unk_29A4_0
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

@@ -125,7 +125,7 @@ F_08021A90:
     orr	r7, r0
 .L_skip_11:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r1, [r1, #0]

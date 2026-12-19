@@ -68,7 +68,7 @@ F_0801CE1C:
     mul	r1, r0
     add	r0, r1, #0
     add	r0, r5, r0
-    ldr	r4, =0x00005610
+    ldr	r4, =TargetSelect - PlayerDuelData
     add	r1, r6, r4
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

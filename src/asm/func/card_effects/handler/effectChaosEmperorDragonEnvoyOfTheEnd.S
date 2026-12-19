@@ -32,7 +32,7 @@ EffectChaosEmperorDragonEnvoyOfTheEnd:
     add	r1, r7, #0
     mul	r1, r0
     ldr	r2, =PlayerDuelData
-    ldr	r3, =0x00005610
+    ldr	r3, =TargetSelect - PlayerDuelData
     add	r0, r2, r3
     add	r5, r1, r0
     movs	r6, #10
@@ -82,7 +82,7 @@ EffectChaosEmperorDragonEnvoyOfTheEnd:
     add	r5, r4, r7
 .L_loop_2:
     add	r0, r6, r4
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

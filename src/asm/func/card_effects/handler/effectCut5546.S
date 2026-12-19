@@ -32,7 +32,7 @@ EffectCut5546:
     bl	CleanupCardActions
     cmp	r6, #0
     beq	.L_skip_2
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r0, r5, r1
     add	r4, r4, r0
     add	r5, r6, #0

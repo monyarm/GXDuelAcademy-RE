@@ -8,7 +8,7 @@ F_08065BF8:
     push	{r5, r6, r7}
     sub	sp, #8
     ldr	r4, =PlayerDuelData
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r6, r4, r0
     ldrb	r3, [r6, #0]
     ldr	r1, =0x00005634
@@ -63,7 +63,7 @@ F_08065BF8:
     add	r0, r1, #0
     add	r0, sl
     ldr	r2, =PlayerDuelData
-    ldr	r3, =0x00005610
+    ldr	r3, =TargetSelect - PlayerDuelData
     add	r1, r2, r3
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

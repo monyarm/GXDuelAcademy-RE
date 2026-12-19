@@ -3,7 +3,7 @@
 F_080863F4:
     push	{r4, r5, lr}
     ldr	r1, =CardListScreen
-    ldr	r2, =0x00001818
+    ldr	r2, =CardListScreen_unk_1818_0
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -83,7 +83,7 @@ F_080863F4:
     cmp	r0, #7
     bne	.L_skip
     ldr	r0, =CardListScreen
-    ldr	r5, =0x00001818
+    ldr	r5, =CardListScreen_unk_1818_0
     add	r1, r0, r5
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26
@@ -122,7 +122,7 @@ F_080863F4:
     lsl	r1, r1, #22
     lsr	r1, r1, #24
     ldr	r2, =CardListData
-    ldr	r5, =0x000070BE
+    ldr	r5, =CardListData_unk_70BE_0
     add	r2, r2, r5
     ldrh	r2, [r2, #0]
     bl	F_08086374

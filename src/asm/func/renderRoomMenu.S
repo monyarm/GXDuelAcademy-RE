@@ -25,7 +25,7 @@ RenderRoomMenu:
     movs	r5, #2
 .L_skip_3:
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x00003844
+    ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r0, r1
     ldr	r2, [r0, #0]
     cmp	r2, #0

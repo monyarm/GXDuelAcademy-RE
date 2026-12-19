@@ -104,7 +104,7 @@ F_080303D8:
     bge	.L_skip_2
 .L_skip_8:
     ldr	r6, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r7, r6, r2
     ldrb	r3, [r7, #0]
     lsl	r0, r3, #27
@@ -417,7 +417,7 @@ F_080303D8:
 .L_loop_2:
     add	r0, r4, r6
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r5, r1, r2
     add	r0, r0, r5
     ldrb	r1, [r0, #0]
@@ -444,7 +444,7 @@ F_080303D8:
     add	r0, r7, #0
     mul	r0, r2
     add	r0, r4, r0
-    ldr	r3, =0x00002924
+    ldr	r3, =UnkRam_02024B74 - PlayerDuelData
     add	r5, r1, r3
     add	r0, r0, r5
     ldrb	r1, [r0, #0]
@@ -477,7 +477,7 @@ F_080303D8:
     add	r0, r7, #0
     mul	r0, r5
     add	r0, r4, r0
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r5, r3, r2
     add	r0, r0, r5
 .L_loop_6:

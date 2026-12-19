@@ -844,7 +844,7 @@ F_08027D3C:
     .ltorg
 .L_skip_112:
     ldr	r1, =PlayerDuelData
-    ldr	r3, =0x0000562E
+    ldr	r3, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r3
     movs	r0, #32
     ldrb	r4, [r1, #0]
@@ -861,7 +861,7 @@ F_08027D3C:
     .ltorg
 .L_skip_113:
     ldr	r1, =PlayerDuelData
-    ldr	r3, =0x0000562E
+    ldr	r3, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r3
     movs	r0, #33
     neg	r0, r0
@@ -1370,7 +1370,7 @@ F_08027D3C:
     .ltorg
 .L_F_080288C0:
     ldr	r1, =EffectContext
-    ldr	r2, =0x0000078C
+    ldr	r2, =UnkRam_0202048C - EffectContext
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -1997,7 +1997,7 @@ F_08027D3C:
     mov	ip, r6
     add	r6, r0, #4
     ldr	r0, =PlayerDuelData
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r0, r0, r1
     mov	sl, r0
     movs	r1, #1
@@ -2111,7 +2111,7 @@ F_08027D3C:
     mov	ip, r0
     add	r6, r3, #4
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x000028A4
+    ldr	r2, =UnkRam_02024AF4 - PlayerDuelData
     add	r1, r1, r2
     mov	sl, r1
     movs	r1, #1
@@ -2212,7 +2212,7 @@ F_08027D3C:
     mov	ip, r2
     add	r6, #4
     ldr	r3, =PlayerDuelData
-    ldr	r0, =0x00002924
+    ldr	r0, =UnkRam_02024B74 - PlayerDuelData
     add	r3, r3, r0
     mov	sl, r3
     movs	r1, #1
@@ -2315,7 +2315,7 @@ F_08027D3C:
     mov	ip, r0
     add	r6, r3, #4
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x000029A4
+    ldr	r2, =PlayerDuelData_unk_29A4_0
     add	r1, r1, r2
     mov	sl, r1
     movs	r1, #1
@@ -2417,7 +2417,7 @@ F_08027D3C:
     mov	ip, r2
     add	r6, r0, #4
     ldr	r3, =PlayerDuelData
-    ldr	r0, =0x00002A24
+    ldr	r0, =UnkRam_02024C74 - PlayerDuelData
     add	r3, r3, r0
     mov	sl, r3
     movs	r1, #1

@@ -3,15 +3,15 @@
 F_080F0D5C:
     push	{r4, r5, lr}
     ldr	r2, =SoundDriver
-    ldr	r4, =0x00000366
+    ldr	r4, =SoundDriver_unk_366
     add	r3, r2, r4
     movs	r4, #0
     movs	r5, #0
     strh	r0, [r3, #0]
-    ldr	r3, =0x00000386
+    ldr	r3, =SoundDriver_unk_386
     add	r0, r2, r3
     strb	r1, [r0, #0]
-    ldr	r1, =0x0000038B
+    ldr	r1, =SoundDriver_unk_38B
     add	r0, r2, r1
     strb	r4, [r0, #0]
     str	r5, [r2, #16]

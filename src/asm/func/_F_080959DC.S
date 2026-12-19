@@ -116,7 +116,7 @@ F_080959DC:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r1, =0x00000805
+    ldr	r1, =PromptState_unk_805
     add	r5, r5, r1
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -191,7 +191,7 @@ F_080959DC:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r1, =0x00000805
+    ldr	r1, =PromptState_unk_805
     add	r5, r5, r1
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -242,7 +242,7 @@ F_080959DC:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r1, =0x00000805
+    ldr	r1, =PromptState_unk_805
     add	r5, r5, r1
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -295,7 +295,7 @@ F_080959DC:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r2, =0x00000805
+    ldr	r2, =PromptState_unk_805
     add	r5, r5, r2
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -353,7 +353,7 @@ F_080959DC:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r2, =0x00000805
+    ldr	r2, =PromptState_unk_805
     add	r5, r5, r2
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -430,7 +430,7 @@ F_080959DC:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r2, =0x00000805
+    ldr	r2, =PromptState_unk_805
     add	r5, r5, r2
     ldrb	r3, [r5, #0]
     movs	r4, #128
@@ -556,7 +556,7 @@ F_080959DC:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r5, =PromptState
-    ldr	r2, =0x00000805
+    ldr	r2, =PromptState_unk_805
     add	r5, r5, r2
     ldrb	r3, [r5, #0]
     movs	r4, #128

@@ -26,7 +26,7 @@ F_08033BE0:
     cmp	r4, r0
     bge	.L_skip
     mov	r6, sl
-    ldr	r0, =0x00002924
+    ldr	r0, =UnkRam_02024B74 - PlayerDuelData
     add	r0, r9
     mov	r8, r0
     ldr	r1, =0x0000129B

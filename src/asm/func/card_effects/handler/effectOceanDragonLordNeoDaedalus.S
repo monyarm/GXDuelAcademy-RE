@@ -35,7 +35,7 @@ EffectOceanDragonLordNeoDaedalus:
     add	r0, r4, #0
     mul	r0, r7
     add	r0, r5, r0
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r3, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]

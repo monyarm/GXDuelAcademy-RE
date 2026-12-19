@@ -66,7 +66,7 @@ EffectCut5133:
     b	.L_return
 .L_skip_4:
     ldr	r0, =PlayerDuelData
-    ldr	r3, =0x00005656
+    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     cmp	r0, #0

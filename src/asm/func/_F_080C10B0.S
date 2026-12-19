@@ -3,7 +3,7 @@
 F_080C10B0:
     push	{r4, lr}
     ldr	r1, =CardListScreen
-    ldr	r2, =0x00001901
+    ldr	r2, =CardListScreen_unk_1901
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     add	r2, r1, #0
@@ -26,11 +26,11 @@ F_080C10B0:
 .L_case:
     bl	F_080C0BF0
     ldr	r1, =CardListScreen
-    ldr	r3, =0x00001902
+    ldr	r3, =CardListScreen_unk_1902_0
     add	r2, r1, r3
     movs	r0, #0
     strb	r0, [r2, #0]
-    ldr	r4, =0x00001901
+    ldr	r4, =CardListScreen_unk_1901
     add	r1, r1, r4
     movs	r0, #1
     strb	r0, [r1, #0]
@@ -133,11 +133,11 @@ F_080C10B0:
     and	r0, r4
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r0, =0x00001902
+    ldr	r0, =CardListScreen_unk_1902_0
     add	r1, r2, r0
     movs	r0, #0
     strb	r0, [r1, #0]
-    ldr	r1, =0x00001901
+    ldr	r1, =CardListScreen_unk_1901
     add	r2, r2, r1
     movs	r0, #3
     strb	r0, [r2, #0]
@@ -157,10 +157,10 @@ F_080C10B0:
     orr	r0, r1
     strh	r0, [r2, #0]
     ldr	r0, =CardListScreen
-    ldr	r2, =0x00001902
+    ldr	r2, =CardListScreen_unk_1902_0
     add	r1, r0, r2
     strb	r3, [r1, #0]
-    ldr	r3, =0x00001901
+    ldr	r3, =CardListScreen_unk_1901
     add	r0, r0, r3
     movs	r1, #3
     strb	r1, [r0, #0]

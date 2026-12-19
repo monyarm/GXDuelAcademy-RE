@@ -20,7 +20,7 @@ F_0806E094:
     mul	r1, r0
     add	r0, r1, #0
     add	r0, r7, r0
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r3, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -110,7 +110,7 @@ F_0806E094:
     mov	sl, r1
     mov	ip, r4
     add	r4, r5, #0
-    ldr	r0, =0x00002824
+    ldr	r0, =UnkRam_02024A74 - PlayerDuelData
     add	r0, ip
     mov	r9, r0
     add	r5, r2, #0

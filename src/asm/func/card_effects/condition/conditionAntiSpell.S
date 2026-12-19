@@ -46,7 +46,7 @@ ConditionAntiSpell:
     movs	r3, #0
     ldrb	r6, [r6, #0]
     lsl	r6, r6, #31
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r7, r5, r0
 .L_loop_4:
     lsr	r1, r6, #31

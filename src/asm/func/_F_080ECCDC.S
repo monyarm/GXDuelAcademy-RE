@@ -11,7 +11,7 @@ F_080ECCDC:
     ldr	r5, =ScreenWork
     ldr	r4, =location_thumb_root
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x0000384D
+    ldr	r1, =UnkRam_0200384D - BaseMemoryAddr
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r2, r0, #26

@@ -215,7 +215,7 @@ F_0800E38C:
     mul	r6, r1
     add	r1, r6, #0
     add	r0, r0, r1
-    ldr	r1, =0x00005610
+    ldr	r1, =TargetSelect - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     strb	r4, [r0, #0]

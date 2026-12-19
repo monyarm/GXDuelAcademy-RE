@@ -55,7 +55,7 @@ F_08010A30:
     ldr	r5, =TargetSelect
     add	r5, r3, r5
     str	r5, [sp, #28]
-    ldr	r0, =0x0000561A
+    ldr	r0, =UnkRam_0202786A - PlayerDuelData
     add	r1, r1, r0
     add	r1, r3, r1
     str	r1, [sp, #24]

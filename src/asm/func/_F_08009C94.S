@@ -4,7 +4,7 @@ F_08009C94:
     push	{lr}
     bl	F_08095FF8
     ldr	r0, =PromptState
-    ldr	r1, =0x00000801
+    ldr	r1, =PromptState_unk_801
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #6

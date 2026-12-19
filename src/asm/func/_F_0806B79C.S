@@ -64,7 +64,7 @@ F_0806B79C:
     add	r0, r3, r0
     ldrh	r3, [r0, #0]
     ldr	r5, =PlayerDuelData
-    ldr	r7, =0x00005656
+    ldr	r7, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r5, r7
 .L_loop:
     ldrh	r5, [r0, #0]
@@ -100,7 +100,7 @@ F_0806B79C:
     cmp	r6, #0
     ble	.L_skip_4
     ldr	r0, =PlayerDuelData
-    ldr	r3, =0x00005656
+    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
     add	r4, r0, r3
     add	r5, r6, #0
 .L_loop_4:

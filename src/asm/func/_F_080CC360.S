@@ -12,7 +12,7 @@ F_080CC360:
     add	r0, r6, #0
     movs	r1, #112
     bl	CallsFastClearMemory
-    ldr	r1, =0x00000222
+    ldr	r1, =SysState_unk_222_0
     add	r3, r5, r1
     ldrb	r2, [r3, #0]
     movs	r0, #16
@@ -21,7 +21,7 @@ F_080CC360:
     lsr	r4, r0, #24
     cmp	r4, #0
     bne	.L_skip
-    ldr	r0, =0x00000202
+    ldr	r0, =SysState_unk_202_0
     add	r1, r5, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -67,7 +67,7 @@ F_080CC360:
     cmp	r0, #1
     bne	.L_skip_5
     ldr	r1, =SysState
-    ldr	r0, =0x00000222
+    ldr	r0, =SysState_unk_222_0
     add	r1, r1, r0
     movs	r0, #6
     ldrb	r1, [r1, #0]
@@ -82,7 +82,7 @@ F_080CC360:
     .ltorg
 .L_skip_5:
     ldr	r5, =SysState
-    ldr	r1, =0x00000222
+    ldr	r1, =SysState_unk_222_0
     add	r4, r5, r1
     movs	r0, #8
     ldrb	r2, [r4, #0]
@@ -90,7 +90,7 @@ F_080CC360:
     cmp	r0, #0
     beq	.L_skip_3
     bl	F_080E67A4
-    ldr	r3, =0x0000021E
+    ldr	r3, =SysState_unk_21E
     add	r1, r5, r3
     strh	r0, [r1, #0]
     movs	r0, #9

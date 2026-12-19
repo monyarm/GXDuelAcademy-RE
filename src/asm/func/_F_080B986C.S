@@ -76,7 +76,7 @@ F_080B986C:
     .ltorg
 .L_case:
     ldr	r0, =CardListScreen
-    ldr	r1, =0x0000180C
+    ldr	r1, =CardListScreen_unk_180C_0
     add	r0, r0, r1
     movs	r1, #30
     ldrb	r0, [r0, #0]
@@ -97,7 +97,7 @@ F_080B986C:
     movs	r4, #14
     mov	sl, r4
 .L_skip_2:
-    ldr	r0, =0x0000E188
+    ldr	r0, =CardListData_unk_E188_0
     add	r4, r6, r0
     ldr	r1, [r4, #0]
     lsl	r1, r1, #13
@@ -128,7 +128,7 @@ F_080B986C:
     lsl	r7, r0, #1
     add	r0, r7, #1
     mov	ip, r0
-    ldr	r4, =0x0000180C
+    ldr	r4, =CardListScreen_unk_180C_0
     add	r1, r1, r4
     movs	r0, #30
     ldrb	r1, [r1, #0]
@@ -172,7 +172,7 @@ F_080B986C:
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
     lsr	r3, r0, #24
-    ldr	r4, =0x0000180C
+    ldr	r4, =CardListScreen_unk_180C_0
     add	r0, r1, r4
     movs	r2, #30
     ldrb	r0, [r0, #0]
@@ -210,7 +210,7 @@ F_080B986C:
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
     lsr	r3, r0, #24
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r0, r8
     movs	r2, #30
     ldrb	r0, [r0, #0]
@@ -242,7 +242,7 @@ F_080B986C:
     mov	r0, ip
     orr	r0, r7
     mov	ip, r0
-    ldr	r1, =0x0000180C
+    ldr	r1, =CardListScreen_unk_180C_0
     add	r1, r8
     movs	r0, #30
     ldrb	r1, [r1, #0]

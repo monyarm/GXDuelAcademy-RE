@@ -49,7 +49,7 @@ EffectNeedleWall:
     add	r0, r4, #0
     and	r0, r1
     lsl	r0, r0, #16
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r1, r9
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30
@@ -114,7 +114,7 @@ EffectNeedleWall:
     mul	r0, r7
     sub	r0, #1
     add	r0, r4, r0
-    ldr	r6, =0x00005610
+    ldr	r6, =TargetSelect - PlayerDuelData
     add	r6, r9
     add	r0, r0, r6
     ldrb	r0, [r0, #0]

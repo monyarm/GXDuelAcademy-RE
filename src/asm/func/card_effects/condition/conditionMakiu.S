@@ -2,7 +2,7 @@
 .thumb
 ConditionMakiu:
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r0
     movs	r0, #28
     ldrb	r1, [r1, #0]

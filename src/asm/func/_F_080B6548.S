@@ -10,7 +10,7 @@ F_080B6548:
     cmp	r0, #48
     bhi	.L_skip
     ldr	r2, =CardListScreen
-    ldr	r0, =0x000018EA
+    ldr	r0, =CardListScreen_unk_18EA_0
     add	r1, r2, r0
     movs	r0, #15
     ldrb	r1, [r1, #0]
@@ -21,7 +21,7 @@ F_080B6548:
     movs	r0, #0
     strh	r0, [r1, #0]
 .L_skip_2:
-    ldr	r0, =0x000018D8
+    ldr	r0, =CardListScreen_unk_18D8_0
     add	r1, r2, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -34,7 +34,7 @@ F_080B6548:
     .ltorg
 .L_skip:
     ldr	r0, =CardListScreen
-    ldr	r1, =0x000018EA
+    ldr	r1, =CardListScreen_unk_18EA_0
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
     movs	r0, #15

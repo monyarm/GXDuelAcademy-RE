@@ -4,7 +4,7 @@ F_080B8634:
     push	{r4, lr}
     ldr	r4, =CardListData
     ldr	r1, =CardListScreen
-    ldr	r0, =0x0000180C
+    ldr	r0, =CardListScreen_unk_180C_0
     add	r1, r1, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -21,19 +21,19 @@ F_080B8634:
     cmp	r0, #3
     bne	.L_return
 .L_skip:
-    ldr	r1, =0x0000E194
+    ldr	r1, =CardListData_unk_E194
     add	r0, r4, r1
     ldrb	r2, [r0, #0]
     movs	r0, #108
     movs	r1, #3
     bl	F_080AD4B8
-    ldr	r1, =0x0000E196
+    ldr	r1, =CardListData_unk_E196
     add	r0, r4, r1
     ldrb	r2, [r0, #0]
     movs	r0, #132
     movs	r1, #3
     bl	F_080AD4B8
-    ldr	r1, =0x0000E195
+    ldr	r1, =CardListData_unk_E195
     add	r0, r4, r1
     ldrb	r2, [r0, #0]
     movs	r0, #156

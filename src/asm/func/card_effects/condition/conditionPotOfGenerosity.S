@@ -26,7 +26,7 @@ ConditionPotOfGenerosity:
     orr	r0, r2
     cmp	r4, r0
     bge	.L_skip
-    ldr	r2, =0x00002824
+    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
     add	r2, r8
     mov	r9, r2
     ldrh	r0, [r5, #0]

@@ -5,7 +5,7 @@ F_08064B20:
     mov	r7, r8
     push	{r7}
     ldr	r1, =PlayerDuelData
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r7, r1, r0
     ldrb	r4, [r7, #0]
     lsl	r0, r4, #30

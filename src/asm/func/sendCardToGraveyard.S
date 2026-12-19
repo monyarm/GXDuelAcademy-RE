@@ -52,7 +52,7 @@ SendCardToGraveyard:
     cmp	r0, #0
     bne	.L_return
     ldr	r1, =UnkRam_020214E0
-    ldr	r0, =0x00000D64
+    ldr	r0, =UnkRam_02022244 - UnkRam_020214E0
     add	r3, r1, r0
     ldr	r2, =0x00000964
     add	r0, r1, r2

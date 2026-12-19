@@ -32,7 +32,7 @@ F_080B86A8:
     lsr	r0, r0, #16
     mov	r8, r0
     ldr	r1, =CardListScreen
-    ldr	r0, =0x00001822
+    ldr	r0, =CardListScreen_unk_1822_0
     add	r1, r1, r0
     movs	r0, #64
     ldrb	r1, [r1, #0]

@@ -35,7 +35,7 @@ F_08072D44:
 .L_loop:
     add	r0, r7, r6
     ldr	r4, =PlayerDuelData
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r4, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -99,7 +99,7 @@ F_08072D44:
 .L_loop_3:
     add	r0, r7, r6
     ldr	r4, =PlayerDuelData
-    ldr	r2, =0x00005610
+    ldr	r2, =TargetSelect - PlayerDuelData
     add	r1, r4, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -161,7 +161,7 @@ F_08072D44:
     movs	r0, #11
     add	r1, r6, #0
     mul	r1, r0
-    ldr	r0, =0x00005610
+    ldr	r0, =TargetSelect - PlayerDuelData
     add	r0, sl
     add	r5, r1, r0
 .L_loop_6:

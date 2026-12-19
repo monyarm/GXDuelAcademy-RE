@@ -4,11 +4,11 @@ F_080C018C:
     push	{r4, r5, r6, r7, lr}
     movs	r7, #0
     ldr	r0, =CardListScreen
-    ldr	r1, =0x000018EC
+    ldr	r1, =CardListScreen_unk_18EC
     add	r0, r0, r1
     ldrh	r5, [r0, #0]
     ldr	r1, =CardListData
-    ldr	r2, =0x000070C0
+    ldr	r2, =CardListData_unk_70C0_0
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -89,7 +89,7 @@ F_080C018C:
     cmp	r0, #0
     bne	.L_return
     ldr	r0, =CardListScreen
-    ldr	r1, =0x000018EC
+    ldr	r1, =CardListScreen_unk_18EC
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     bl	F_080B50B4

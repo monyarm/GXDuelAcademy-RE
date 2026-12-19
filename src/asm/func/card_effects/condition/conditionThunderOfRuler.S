@@ -2,7 +2,7 @@
 .thumb
 ConditionThunderOfRuler:
     ldr	r1, =PlayerDuelData
-    ldr	r2, =0x0000562E
+    ldr	r2, =UnkRam_0202787E - PlayerDuelData
     add	r1, r1, r2
     ldrb	r2, [r1, #0]
     lsl	r1, r2, #30

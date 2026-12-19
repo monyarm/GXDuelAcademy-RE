@@ -3,7 +3,7 @@
 F_0806652C:
     push	{r4, lr}
     ldr	r3, =PlayerDuelData
-    ldr	r0, =0x0000562E
+    ldr	r0, =UnkRam_0202787E - PlayerDuelData
     add	r1, r3, r0
     movs	r0, #2
     ldrb	r2, [r1, #0]

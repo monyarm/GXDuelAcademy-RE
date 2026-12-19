@@ -39,7 +39,7 @@ F_080D82A4:
     .ltorg
 .L_skip:
     ldr	r0, =BaseMemoryAddr
-    ldr	r1, =0x00003848
+    ldr	r1, =DuelPoints - BaseMemoryAddr
     add	r2, r0, r1
     ldr	r1, [r2, #0]
     ldr	r0, [r5, #0]

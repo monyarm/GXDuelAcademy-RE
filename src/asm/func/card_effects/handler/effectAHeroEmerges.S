@@ -46,7 +46,7 @@ EffectAHeroEmerges:
     bne	.L_skip_10
     b	.L_skip_2
 .L_skip_10:
-    ldr	r1, =0x000007C7
+    ldr	r1, =UnkRam_020204C7 - EffectContext
     add	r0, r6, r1
     strb	r4, [r0, #0]
     movs	r2, #249
@@ -99,7 +99,7 @@ EffectAHeroEmerges:
     lsl	r1, r1, #1
     orr	r1, r3
     bl	__modsi3
-    ldr	r1, =0x000007C7
+    ldr	r1, =UnkRam_020204C7 - EffectContext
     add	r1, r9
     strb	r0, [r1, #0]
     movs	r0, #1
@@ -113,7 +113,7 @@ EffectAHeroEmerges:
     mul	r0, r7
     ldrb	r1, [r1, #0]
     add	r0, r1, r0
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
@@ -158,7 +158,7 @@ EffectAHeroEmerges:
     mul	r0, r7
     ldrb	r1, [r1, #0]
     add	r0, r1, r0
-    ldr	r1, =0x00002824
+    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
     add	r1, r8
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

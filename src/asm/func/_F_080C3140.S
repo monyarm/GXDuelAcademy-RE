@@ -749,7 +749,7 @@ F_080C3140:
     mov	r0, r9
     cmp	r0, #0
     beq	.L_skip_39
-    ldr	r1, =0x00000222
+    ldr	r1, =SysState_unk_222_0
     add	r2, r5, r1
     movs	r0, #64
     ldrb	r3, [r2, #0]

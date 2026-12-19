@@ -9,7 +9,7 @@ F_080AD9E0:
     lsl	r2, r2, #16
     lsr	r4, r2, #16
     ldr	r3, =CardListScreen
-    ldr	r0, =0x000018DB
+    ldr	r0, =CardListScreen_unk_18DB
     add	r2, r3, r0
     add	r0, #1
     add	r1, r3, r0

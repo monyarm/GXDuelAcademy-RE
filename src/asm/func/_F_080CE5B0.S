@@ -15,7 +15,7 @@ F_080CE5B0:
     bhi	.L_skip_2
 .L_skip:
     ldr	r0, =SysState
-    ldr	r1, =0x00000212
+    ldr	r1, =SysState_unk_212
     add	r0, r0, r1
     ldr	r1, =0x000004C6
     strh	r1, [r0, #0]

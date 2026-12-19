@@ -42,11 +42,11 @@ F_080D1818:
     add	r1, r4, r2
     strb	r0, [r1, #0]
     bl	F_080D2A2C
-    ldr	r0, =0x00001810
+    ldr	r0, =CardListScreen_unk_1810
     add	r1, r5, r0
     ldr	r0, =F_080D4A48 + 0xE5
     str	r0, [r1, #0]
-    ldr	r2, =0x00001814
+    ldr	r2, =CardListScreen_unk_1814
     add	r1, r5, r2
     ldr	r0, =F_080D4C44+1
     str	r0, [r1, #0]

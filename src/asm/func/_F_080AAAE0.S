@@ -94,7 +94,7 @@ F_080AAAE0:
     cmp	r0, #1
     bne	.L_skip
     ldr	r0, =CardListScreen
-    ldr	r1, =0x0000180C
+    ldr	r1, =CardListScreen_unk_180C_0
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23

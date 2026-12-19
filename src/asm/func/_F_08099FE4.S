@@ -18,7 +18,7 @@ F_08099FE4:
     b	.L_skip_4
 .L_skip_3:
     ldr	r0, =PlayerDuelData
-    ldr	r1, =0x00005631
+    ldr	r1, =UnkRam_02027881 - PlayerDuelData
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -60,11 +60,11 @@ F_08099FE4:
     .ltorg
 .L_skip_5:
     ldr	r0, =PromptState
-    ldr	r1, =0x00000816
+    ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     ldr	r0, =PlayerDuelData
-    ldr	r2, =0x00005631
+    ldr	r2, =UnkRam_02027881 - PlayerDuelData
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25

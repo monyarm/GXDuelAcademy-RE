@@ -73,7 +73,7 @@ F_0806BC54:
     ldrb	r1, [r0, #0]
 .L_skip_8:
     ldr	r0, =PlayerDuelData
-    ldr	r2, =0x00005656
+    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
     add	r0, r0, r2
     strh	r1, [r0, #0]
     movs	r0, #2

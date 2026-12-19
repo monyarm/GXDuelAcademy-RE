@@ -213,7 +213,7 @@ F_0806FF54:
 .L_loop:
     mov	r1, sl
     add	r0, r7, r1
-    ldr	r1, =0x00002924
+    ldr	r1, =UnkRam_02024B74 - PlayerDuelData
     add	r1, r9
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

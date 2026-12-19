@@ -226,7 +226,7 @@ F_080B1574:
     ble	.L_skip_16
 .L_skip_17:
     ldr	r1, =CardListScreen
-    ldr	r3, =0x0000180C
+    ldr	r3, =CardListScreen_unk_180C_0
     add	r0, r1, r3
     movs	r2, #30
     ldrb	r0, [r0, #0]
@@ -305,7 +305,7 @@ F_080B1574:
     b	.L_skip_9
 .L_skip_26:
     ldr	r1, =CardListScreen
-    ldr	r3, =0x0000180C
+    ldr	r3, =CardListScreen_unk_180C_0
     add	r0, r1, r3
     movs	r2, #30
     ldrb	r0, [r0, #0]
@@ -530,7 +530,7 @@ F_080B1574:
     strh	r0, [r3, #0]
 .L_skip_6:
     ldr	r7, =CardListScreen
-    ldr	r3, =0x00001804
+    ldr	r3, =CardListScreen_unk_1804_0
     add	r1, r7, r3
     movs	r6, #32
     add	r0, r6, #0
@@ -540,7 +540,7 @@ F_080B1574:
     beq	.L_skip_44
     bl	F_080AE6A0
 .L_skip_44:
-    ldr	r4, =0x00001808
+    ldr	r4, =CardListScreen_unk_1808_0
     add	r1, r7, r4
     add	r0, r6, #0
     ldrb	r1, [r1, #0]
@@ -567,7 +567,7 @@ F_080B1574:
 .L_skip_47:
     bl	F_080B986C
     bl	F_080ABE58
-    ldr	r3, =0x00001818
+    ldr	r3, =CardListScreen_unk_1818_0
     add	r2, r7, r3
     ldr	r4, [sp, #8]
     lsl	r1, r4, #1

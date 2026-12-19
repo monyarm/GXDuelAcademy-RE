@@ -3,7 +3,7 @@
 F_0800ABEC:
     push	{lr}
     ldr	r0, =PlayerDuelData
-    ldr	r1, =0x0000562E
+    ldr	r1, =UnkRam_0202787E - PlayerDuelData
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
