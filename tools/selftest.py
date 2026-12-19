@@ -295,6 +295,205 @@ class TestLevers(unittest.TestCase):
         self.assertTrue(any('(u16)(a + 1)' in x for x in v))         # cast
 
 
+class TestLeverFamilies(unittest.TestCase):
+    """One small C function per lever family; each rewrite must keep the meaning."""
+    SYMS = ((0x02000000, 'BaseMemoryAddr'), (0x02019F00, 'EffectContext'), (0x02020000, 'PlayerDuelData'),
+            (0x0202B000, 'TimedDuelScreen'))
+
+    def setUp(self):
+        from unittest import mock
+        names = frozenset(n for _, n in self.SYMS)
+        for name, value in (('_symbols', lambda: self.SYMS), ('_symbol_names', lambda: names)):
+            p = mock.patch.object(levers, name, value)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def run_family(self, family, src):
+        return family(*levers._body(src))
+
+    def test_split_base(self):
+        # effectDiscardOnBattleDamage: matches with the access on an alias of EffectContext
+        src = ('s32 EffectDiscardOnBattleDamage(u8 *a0) {\n    s32 v0;\n'
+               '    if (((u8 *)&EffectContext)[1990] != 128) {\n        v0 = 0;\n    } else {\n'
+               '        F_08026ADC(1 - ((u32)(*a0 << 31) >> 31), 1, 1);\n        v0 = 10;\n    }\n    return v0;\n}\n')
+        v = self.run_family(levers.split_base, src)
+        self.assertTrue(any('extern u8 EffectContext__u8[] asm("EffectContext");' in x
+                            and 'if (EffectContext__u8[1990] != 128)' in x for x in v))
+        # getWrittenExamHighScore: a scaled index term stays in its place
+        src = ('s32 G(void) {\n    u32 v2;\n    s32 v1;\n    v1 = 0;\n    v2 = 0;\n    do {\n'
+               '        if (*(u8 *)((u32)&BaseMemoryAddr + 24132 + (v2 << 2)) << 30 < 0) v1 = v1 + 1;\n'
+               '        v2 = v2 + 1;\n    } while (v2 <= 99);\n    return v1;\n}\n')
+        v = self.run_family(levers.split_base, src)
+        self.assertTrue(any('BaseMemoryAddr__u8[24132 + (v2 << 2)] << 30' in x for x in v))
+        # wider element: the index is divided by the element size
+        src = 'void G(u32 i) {\n    *(u16 *)((u32)&BaseMemoryAddr + 8 + i * 4) = 1;\n}\n'
+        self.assertTrue(any('BaseMemoryAddr__u16[4 + (i * 2)] = 1' in x
+                            for x in self.run_family(levers.split_base, src)))
+        # conditionCut4078: a per-player stride becomes an array of padded structs
+        src = ('s32 C(u8 *a0) {\n    if (*(u8 *)(((u32)(*a0 << 31) >> 31) * 11016 + (u32)&PlayerDuelData'
+               ' + (11016 - 99)) << 29 < 0) {\n        return 0;\n    }\n    return 1;\n}\n')
+        v = self.run_family(levers.split_base, src)
+        self.assertTrue(any('struct PlayerDuelData__s10917_11016 { u8 pad[10917]; u8 f; u8 pad2[98]; };' in x
+                            and 'PlayerDuelData__s10917_11016[((u32)(*a0 << 31) >> 31)].f << 29' in x for x in v))
+        # _F_080E6AF4: a pointer walk in step with a counter from 0 becomes an index
+        src = ('void F(void) {\n    u16 *v0;\n    u32 v1;\n    v1 = 0;\n'
+               '    v0 = (u16 *)((u32)&BaseMemoryAddr + 23304);\n    do {\n        *v0 = 0;\n'
+               '        v0 = v0 + 1;\n        v1 = v1 + 1;\n    } while (v1 <= 11);\n    G();\n}\n')
+        v = self.run_family(levers.split_base, src)
+        self.assertTrue(any('BaseMemoryAddr__u16[11652 + v1] = 0;' in x and 'v0 = v0 + 1' not in x for x in v))
+        # the walk is left alone when the counter steps before the use
+        bad = src.replace('        *v0 = 0;\n        v0 = v0 + 1;\n        v1 = v1 + 1;\n',
+                          '        v1 = v1 + 1;\n        *v0 = 0;\n        v0 = v0 + 1;\n')
+        self.assertFalse(any('+ v1]' in x for x in self.run_family(levers.split_base, bad)))
+        # a symbol the build does not know (a gba.h macro, say) is not aliased
+        self.assertEqual(self.run_family(levers.split_base, 'void F(void) {\n    ((u16 *)&VRAM)[3] = 0;\n}\n'), [])
+
+    def test_int_to_sym(self):
+        src = ('void F(void) {\n    *(s16 *)0x0202B01E = 0;\n'
+               '    G(M2C_FIELD((void *)0x0202B000, u8 *, 0x17));\n    *(void **)0x02000004 = 0;\n}\n')
+        v = self.run_family(levers.int_to_sym, src)
+        self.assertTrue(any('TimedDuelScreen__s16[15] = 0;' in x for x in v))
+        self.assertTrue(any('*(s16 *)(TimedDuelScreen__u8 + 30) = 0;' in x
+                            and 'extern u8 TimedDuelScreen__u8[] asm("TimedDuelScreen");' in x for x in v))
+        self.assertTrue(any('G(TimedDuelScreen__u8[23])' in x for x in v))
+        self.assertTrue(any('BaseMemoryAddr__vp[1] = 0;' in x for x in v))
+
+    def test_unsink_join(self):
+        src = ('s32 F(s32 c) {\n    s32 v0;\n    if (c) {\n        g();\n        v0 = DuelFieldState.unk_E;\n'
+               '    } else {\n        v0 = 0;\n    }\n    REG_BG0HOFS = v0;\n    return 1;\n}\n')
+        v = self.run_family(levers.unsink_join, src)
+        self.assertIn('        v0 = DuelFieldState.unk_E;\n        REG_BG0HOFS = v0;\n    } else {\n'
+                      '        v0 = 0;\n        REG_BG0HOFS = v0;\n    }\n    return 1;', v[0])
+        self.assertTrue(any('REG_BG0HOFS = DuelFieldState.unk_E;\n    } else {\n        REG_BG0HOFS = 0;' in x for x in v))
+        # a narrow v converts the value: the conversion stays
+        self.assertTrue(any('x = (u8)(y + 1)' in x for x in self.run_family(levers.unsink_join, src.replace(
+            's32 v0;', 'u8 v0;').replace('DuelFieldState.unk_E', 'y + 1').replace('REG_BG0HOFS = v0', 'x = v0'))))
+        # v still read later: only the plain move
+        later = src.replace('return 1;', 'return v0;')
+        self.assertEqual(len(self.run_family(levers.unsink_join, later)), 1)
+
+    def test_void_ret(self):
+        from unittest import mock
+        src = 's32 F(u8 a) {\n    G(a);\n    if (a) return a + 1;\n    return H();\n}\n'
+        with mock.patch.object(levers, '_return_unused', lambda name: True):
+            v = self.run_family(levers.void_ret, src)
+        self.assertEqual(v, ['void F(u8 a) {\n    G(a);\n    if (a) return;\n    { H(); return; }\n}\n'])
+        with mock.patch.object(levers, '_return_unused', lambda name: False):
+            self.assertEqual(self.run_family(levers.void_ret, src), [])
+        # a caller that reads r0 after the call keeps the value
+        self.assertFalse(levers._r0_dead_after(['\tmov\tr8, r0'], 0))
+        self.assertFalse(levers._r0_dead_after(['    adds r0, #1'], 0))
+        self.assertFalse(levers._r0_dead_after(['    pop {r4, pc}'], 0))
+        self.assertTrue(levers._r0_dead_after(['.L_x:', '    ldrh r3, [r4, #24]', '    lsl\tr0, r3, #22'], 0))
+        self.assertTrue(levers._r0_dead_after(['    movs r0, #1'], 0))
+
+    def test_switch_chain(self):
+        src = ('s32 F(s32 v) {\n    if (v == 0) {\n        A();\n    } else {\n        if (v == 1) {\n'
+               '            B();\n        }\n    }\n    return 0;\n}\n')
+        v = self.run_family(levers.switch_chain, src)
+        self.assertTrue(any('switch (v) {\ncase 0: {\n        A();\n    } break;\ncase 1: {' in x for x in v))
+        back = ('s32 F(s32 v) {\n    switch (v) {\n    case 2:\n    case 3:\n        h();\n        return 4;\n'
+                '    case 5:\n        k();\n        break;\n    default:\n        j();\n    }\n    return 0;\n}\n')
+        v = self.run_family(levers.switch_chain, back)
+        self.assertTrue(any('if (v == 2 || v == 3) {' in x and '} else if (v == 5) {' in x and 'break' not in x
+                            for x in v))
+        # a fallthrough or an inner break is never rewritten
+        fall = back.replace('        return 4;\n', '        if (x) return 4;\n')
+        self.assertEqual(self.run_family(levers.switch_chain, fall), [])
+        self.assertEqual(self.run_family(levers.switch_chain, src.replace('A();', 'break;')), [])
+
+    def test_cross_jump_block(self):
+        src = 's32 F(s32 v) {\n    if (v) {\n        A();\n        g(1);\n    } else {\n        g(1);\n    }\n}\n'
+        v = self.run_family(levers.cross_jump_block, src)
+        self.assertIn('        g(1); asm("");\n    } else {', v[0])
+        self.assertIn('    } else {\n        g(1); asm("");\n', v[1])
+        ret = src.replace('g(1);', 'return 1;')
+        self.assertIn('asm(""); return 1;', self.run_family(levers.cross_jump_block, ret)[0])
+
+    def test_match_trick(self):
+        src = 's32 F(s32 a) {\n    u16 v;\n    u8 *p;\n    v = a + 1;\n    p = 0;\n    return v;\n}\n'
+        self.assertEqual(self.run_family(levers.match_trick, src),
+                         ['s32 F(s32 a) {\n    u16 v;\n    u8 *p;\n    v = a + 1;\n    { v++; v--; }\n    p = 0;\n'
+                          '    return v;\n}\n'])
+
+    def test_narrow_args(self):
+        src = 's32 F(s16 a, s8 b) {\n    G(a, 1);\n    if (b != -1) return 1;\n    return 0;\n}\n'
+        v = self.run_family(levers.narrow_args, src)
+        self.assertTrue(any('G(Self_s16(a), 1);' in x and levers.SELF_S16 in x for x in v))
+        self.assertTrue(any('if ((b << 24) != ((s8)(-1) << 24)) return 1;' in x for x in v))
+        # not where precedence would change: a + b == 3
+        self.assertFalse(any('<<' in x for x in self.run_family(levers.narrow_args,
+                                                                 src.replace('b != -1', 'a + b != -1'))))
+        # the helper prepended stays out of the way of _body
+        self.assertEqual(levers._body(v[0])[0].strip().splitlines()[-1], 's32 F(s16 a, s8 b) {')
+
+    def test_commute(self):
+        src = 's32 F(s32 i, s32 s) {\n    return T[i * 2 + s * 4] + x * y / z;\n}\n'
+        v = self.run_family(levers.commute, src)
+        self.assertTrue(any('T[s * 4 + i * 2]' in x for x in v))
+        self.assertTrue(any('T[2 * i + s * 4]' in x for x in v))
+        self.assertTrue(any('y * x / z' in x for x in v))
+        # never across a tighter neighbour or a cast, a member or a call
+        for bad in ('a / b * c', '(u8)a * b', 's.a * b', 'f(a) * b', 'a * b[1]', '~a * b', '*a * b', 'a - b * c'):
+            vs = self.run_family(levers.commute, 's32 F(void) {\n    return %s;\n}\n' % bad)
+            self.assertFalse(any(x.split('return ')[1].startswith(('b / a', '(u8)b', 's.b', 'b * a[', '~b', '*b'))
+                                 for x in vs), bad)
+        self.assertEqual(self.run_family(levers.commute, 's32 F(void) {\n    return a - b * c + d;\n}\n'),
+                         ['s32 F(void) {\n    return a - c * b + d;\n}\n'])     # never `a - d + b * c`
+
+    def test_negate_else(self):
+        src = 's32 F(s32 a, s32 b) {\n    if (a < b) {\n        A();\n    } else {\n        B();\n    }\n}\n'
+        self.assertEqual(self.run_family(levers.negate_else, src)[0],
+                         's32 F(s32 a, s32 b) {\n    if (a >= b) {\n        B();\n    } else {\n        A();\n    }\n}\n')
+        self.assertEqual(levers._negate('a == b && c'), '!(a == b && c)')
+        self.assertEqual(levers._negate('x & 4'), '!(x & 4)')
+        self.assertEqual(levers._negate('a + 1 != b << 2'), 'a + 1 == b << 2')
+        self.assertEqual(levers._negate('a < b == c'), '!(a < b == c)')
+        self.assertEqual(levers._negate('!(f(x))'), '(f(x))')
+
+    def test_stmt_order(self):
+        src = ('void F(s32 a, u8 *p) {\n    s32 x;\n    s32 y;\n    x = a + 1;\n    y = 2;\n    *p = 1;\n'
+               '    p[1] = 2;\n    G(x);\n    y = x;\n}\n')
+        v = self.run_family(levers.stmt_order, src)
+        self.assertEqual(len(v), 2)
+        self.assertIn('    y = 2;\n    x = a + 1;\n', v[0])      # independent locals
+        self.assertIn('    *p = 1;\n    y = 2;\n', v[1])          # one memory access and a local
+        # never two memory accesses, a call, or a shared variable
+        for x in v:
+            self.assertIn('*p = 1;\n    p[1] = 2;\n    G(x);\n    y = x;', x.replace('    y = 2;\n', '', 1)
+                          if x is v[1] else x)
+
+    def test_cmp_swap(self):
+        src = 's32 F(s32 a, s32 b) {\n    if (a + 1 < b && c == (d & 2)) return 1;\n    while (x & 1 == y) {}\n}\n'
+        v = self.run_family(levers.cmp_swap, src)
+        self.assertTrue(any('if (b > a + 1 && c == (d & 2))' in x for x in v))
+        self.assertTrue(any('if (a + 1 < b && (d & 2) == c)' in x for x in v))
+        self.assertFalse(any('while (x & y == 1)' in x or 'y ==' in x for x in v))
+
+    def test_ternary(self):
+        src = 's32 F(s32 c) {\n    s32 x;\n    x = c > 1 ? f(c) : 2;\n    return x;\n}\n'
+        v = self.run_family(levers.ternary, src)
+        self.assertEqual(v, ['s32 F(s32 c) {\n    s32 x;\n    if (c > 1) {\n        x = f(c);\n    } else {\n'
+                             '        x = 2;\n    }\n    return x;\n}\n'])
+        self.assertIn('x = (c > 1) ? (f(c)) : (2);', self.run_family(levers.ternary, v[0])[0])
+        self.assertEqual(self.run_family(levers.ternary, src.replace('x = c', 'x = a ? b : c')), [])
+
+    def test_logic_order(self):
+        src = 's32 F(s32 a, u8 *p) {\n    if (a != 255 && b > 26) return 1;\n    if (p && p[1]) return 2;\n' \
+              '    if (f() || a) return 3;\n    if (REG_VCOUNT && a) return 4;\n}\n'
+        v = self.run_family(levers.logic_order, src)
+        self.assertEqual(len(v), 1)
+        self.assertIn('if (b > 26 && a != 255)', v[0])
+
+    def test_fair_cap(self):
+        src = ('s32 F(s32 a, s32 b, s32 c, s32 d) {\n    s32 v;\n    v = a + b + c + d + a * b + c * d;\n'
+               '    if (a < b) {\n        G();\n    } else {\n        H();\n    }\n    return v;\n}\n')
+        lab = levers.labelled_variants(src, cap=6)
+        self.assertEqual(len(lab), 6)
+        self.assertEqual(len({f for f, _ in lab}), 6)       # six families, one variant each
+        self.assertEqual(levers.variants(src, cap=6), [x for _, x in lab])
+
+
 class TestLdLayout(unittest.TestCase):
     def test_compress_prefix_patterns(self):
         uni = ['func/_F_08001000', 'func/_F_08001100', 'func/_F_08001200', 'func/_F_08002000']
@@ -375,16 +574,19 @@ class TestPermutedSource(unittest.TestCase):
 
 
 class TestFlagClimb(unittest.TestCase):
+    # fixed groups, so the tests do not follow edits to lift.FLAG_GROUPS
+    GROUPS = [('-O2', '-O1', '-O0', '-O3'), ('-fno-common',), ('-g',), ('-fforce-addr',), ('-fno-gcse',)]
+
     def test_combines_groups(self):
         import lift
         want = {'-O1', '-g', '-fno-gcse'}
-        self.assertEqual(lift.flag_climb(lambda f: len(want ^ set(f))), (0, ['-O1', '-g', '-fno-gcse']))
+        self.assertEqual(lift.flag_climb(lambda f: len(want ^ set(f)), self.GROUPS), (0, ['-O1', '-g', '-fno-gcse']))
 
     def test_pair_across_a_plateau(self):
         import lift
         # neither flag alone changes anything; together they match
         ev = lambda f: 0 if {'-g', '-fforce-addr'} <= set(f) and '-O2' in f else 5
-        self.assertEqual(lift.flag_climb(ev), (0, ['-O2', '-g', '-fforce-addr']))
+        self.assertEqual(lift.flag_climb(ev, self.GROUPS), (0, ['-O2', '-g', '-fforce-addr']))
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

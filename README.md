@@ -14,10 +14,10 @@ ROM size : 33554432 bytes (32.00 MiB)
 Decoded  : 33554432 bytes (100.000% of ROM)
 Incbin'd : 0 bytes (0.000% of ROM) across 0 contiguous region(s)
 Raw data : 838 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: table_17D7466 154, table_17EDD8A 42, D_097D94A0 32, table_17D5F40 32, table_17D7178 32)
-Literals : 25833/34686 named (74.477%) in function pools/tables
+Literals : 25832/34685 named (74.476%) in function pools/tables
   placeholders: 3561 of the named are UnkRam_/unk_ field names awaiting review
-  address-like: 21196/21196 named (100.000%)
-Code in C: 772/3780 functions (20.423%), 37392/991680 bytes (3.771%) of the Thumb code
+  address-like: 21195/21195 named (100.000%)
+Code in C: 773/3780 functions (20.450%), 37412/991680 bytes (3.773%) of the Thumb code
   stays asm: 27 library functions (800 bytes), 1 ARM-mode (368 bytes); largest asm: F_0805AEB0 26092, F_08012460 13656, F_080CF798 8024, F_0800C090 6784, ProcessCardActions 6560
 ```
 <!-- coverage:end -->

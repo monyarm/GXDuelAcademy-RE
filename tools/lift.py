@@ -482,12 +482,17 @@ def with_marks(src: str, cc: str, opt: list) -> str:
 # only change the assembly text / debug info, not the code.
 # the flags sweep() combines: one choice per group (the first group must be set, the others
 # may be left out).  Besides the optimisation level, each changes old_agbcc's or agbcc's
-# instructions for some functions (checked on src/c's larger ones); a compiler that rejects
-# a flag just scores None for that set.
-FLAG_GROUPS = [('-O2', '-O1', '-O0', '-O3'),
-               ('-fno-common',), ('-fprologue-bugfix',), ('-mno-thumb-interwork',),
-               ('-fno-expensive-optimizations',), ('-g',), ('-fforce-addr',),
-               ('-fno-cse-follow-jumps',), ('-fno-gcse',), ('-fno-inline',)]
+# instructions for some of src/c's functions (measured over all of them; -O3 = -O2, -g and
+# -fno-common change nothing; layout/ABI flags like -fpack-struct are left out); the positive
+# forms only matter below -O2.  A compiler that rejects a flag scores None for that set.
+FLAG_GROUPS = [('-O2', '-O1', '-O0'), ('-fprologue-bugfix',), ('-mno-thumb-interwork',), ('-freduce-all-givs',),
+               ('-fvolatile', '-fvolatile-global'), ('-fno-force-mem', '-fforce-mem'), ('-fforce-addr',),
+               ('-fno-expensive-optimizations', '-fexpensive-optimizations'), ('-fno-regmove', '-fregmove'),
+               ('-fno-cse-skip-blocks', '-fcse-skip-blocks'), ('-fno-cse-follow-jumps', '-fcse-follow-jumps'),
+               ('-fno-gcse', '-fgcse'), ('-fno-rerun-cse-after-loop', '-frerun-cse-after-loop'),
+               ('-fno-strength-reduce', '-fstrength-reduce'), ('-fno-rerun-loop-opt', '-frerun-loop-opt'),
+               ('-fmove-all-movables',), ('-funroll-loops', '-funroll-all-loops'), ('-fno-inline',),
+               ('-fno-strict-aliasing',), ('-foptimize-comparisons',)]
 
 
 def flag_climb(evaluate, groups: list = FLAG_GROUPS) -> tuple:
@@ -578,6 +583,24 @@ def levers(stem: str, src: str, cc: str, opt: list, rounds: int = 20, jobs: int 
     return best, with_marks(best_body, cc, opt)
 
 
+@functools.lru_cache(maxsize=None)
+def phase_version(phase: str) -> str:
+    """What a --loop phase's result depends on besides the source: the lever code, the flag
+    groups, the permuter settings, and the scoring.  A ledger row from another version (or
+    an old row without one, for levers/sweeps) no longer counts as tried."""
+    import hashlib
+    from gxda import levers as lv
+    dep = {'levers': open(lv.__file__).read() + inspect_source(levers),
+           'sweep': repr(FLAG_GROUPS), 'flags': repr(FLAG_GROUPS),
+           'permuter': repr(PERMUTER_WEIGHTS)}.get(phase, '')
+    return hashlib.sha1(f'{SCORE_VERSION}{dep}'.encode()).hexdigest()[:8]
+
+
+def inspect_source(fn) -> str:
+    import inspect
+    return inspect.getsource(fn)
+
+
 def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
          phases: tuple = ('sweep', 'levers', 'flags', 'permuter')) -> int:
     """sweep -> levers -> flags -> permuter over STEMS (best first), from tmp/lift/best/STEM.c, a SEEDS/STEM.c
@@ -594,6 +617,8 @@ def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
     if os.path.exists(ledger_path):
         for l in open(ledger_path):
             e = json.loads(l)
+            if e.get('v') != phase_version(e['phase']):
+                continue        # that phase's code changed since: worth another run
             done.add((e['stem'], e['phase'], e['sha']))
             if e.get('after'):      # rerunning a phase on its own output finds nothing new
                 done.add((e['stem'], e['phase'], e['after']))
@@ -637,7 +662,7 @@ def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
                     if cand_sc is not None and (last is None or cand_sc <= last):
                         sc, src = cand_sc, got[1]
             with open(ledger_path, 'a') as fh:
-                fh.write(json.dumps({'stem': stem, 'phase': phase, 'sha': sha, 'score': sc,
+                fh.write(json.dumps({'stem': stem, 'phase': phase, 'sha': sha, 'score': sc, 'v': phase_version(phase),
                                      'after': hashlib.sha1(src.encode()).hexdigest()[:16],
                                      'cc': cc, 'flags': opt}) + '\n')
             print(json.dumps({'stem': stem, 'phase': phase, 'score': sc}), flush=True)
@@ -646,7 +671,7 @@ def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
                 open(os.path.join(best_dir, stem + '.c'), 'w').write(src)
             if sc == 0:
                 cc, opt = file_build_text(src)
-                open(os.path.join(OUT, stem, 'out.c'), 'w').write(strip_marks(src))
+                open(os.path.join(OUT, stem, 'out.c'), 'w').write(prettify(stem, strip_marks(src), cc, opt))
                 results[stem] = dict(results.get(stem, {}), status='match', compiler=cc,
                                      flags=opt if opt != ['-O2'] else None)
                 json.dump(results, open(res_path, 'w'), indent=1, sort_keys=True)
@@ -1103,6 +1128,31 @@ def remote_loop_finish(host: str, proc, stems: list, log: str) -> int:
     return len(matched)
 
 
+ALIAS_SIZES = {'u8': 1, 's8': 1, 'u16': 2, 's16': 2, 'u32': 4, 's32': 4}
+
+
+def prettify(stem: str, src: str, cc: str = 'old_agbcc', opt: list = None) -> str:
+    """A matching SRC with each constant-index access through a split_base alias
+    (`extern T X__T[] asm("X");` ... `X__T[K]`) written as the field of X's struct at that
+    offset, where that still matches; aliases left unused are dropped."""
+    from gxda import structs
+    opt = opt or ['-O2']
+    offs = structs.offsets()
+    bits = {n for s in structs.bitfields().values() for fs in s.values() for _, _, _, n in fs}
+    for m in reversed(list(re.finditer(r'\b(\w+)__([us](?:8|16|32))\[(\d+)\]', src))):
+        blk, typ, k = m[1], m[2], int(m[3])
+        field = offs.get(blk, {}).get(k * ALIAS_SIZES[typ])
+        if not field or field in bits:
+            continue
+        cand = src[:m.start()] + f'{blk}.{field[len(blk) + 1:]}' + src[m.end():]
+        if score(stem, cand, cc, opt) == 0:
+            src = cand
+    for m in re.finditer(r'^extern \w+ (\w+)\[\] asm\("\w+"\);\n', src, re.M):
+        if not re.search(rf'\b{m[1]}\b', src[:m.start()] + src[m.end():]):
+            src = src.replace(m[0], '', 1)
+    return src
+
+
 def harvest_permuted(stems: list) -> list:
     """Mark the STEMS whose permuter output (tmp/permute/STEM/output-0-*) matches as
     matches (out.c, results.json), for --apply."""
@@ -1118,7 +1168,7 @@ def harvest_permuted(stems: list) -> list:
         if score(s, got[1], cc, opt) != 0:
             continue
         open(best, 'w').write(got[1])
-        open(os.path.join(OUT, s, 'out.c'), 'w').write(strip_marks(got[1]))
+        open(os.path.join(OUT, s, 'out.c'), 'w').write(prettify(s, strip_marks(got[1]), cc, opt))
         results[s] = dict(results.get(s, {}), status='match', compiler=cc, flags=opt if opt != ['-O2'] else None)
         found.append(s)
     json.dump(results, open(res_path, 'w'), indent=1, sort_keys=True)
