@@ -1,7 +1,7 @@
 #include "global.h"
+#include "structs/SaveData.h"
 #include "structs/DuelFieldState.h"
 
-extern u8 SaveData;
 extern u32 UnkRam_020281F8;
 
 struct Off0
@@ -17,7 +17,7 @@ s32 F_08092620(void) {
             F_08092210();
             v0 = ((u8 *)&UnkRam_020281F8)[2];
             ((u8 *)&UnkRam_020281F8)[2] = v0 + 1;
-            if ((u8)(v0 + 1) > (s32)__divsi3(32, ((u32)(SaveData << 27) >> 30) + 1))
+            if ((u8)(v0 + 1) > (s32)__divsi3(32, SaveData.unk_0_3 + 1))
                 *(u8 *)&UnkRam_020281F8 = *(u8 *)&UnkRam_020281F8 + 1;
             return 0;
         case 1:

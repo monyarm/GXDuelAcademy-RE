@@ -1,14 +1,5 @@
 #include "global.h"
-
-typedef struct
-{
-    u8 pad0[0x3856];
-    u16 field_3856;
-    u8 pad1[0x6184 - 0x3856 - 2];
-    u16 field_6184;
-} SaveDataT;
-
-extern SaveDataT SaveData;
+#include "structs/SaveData.h"
 
 void FastClearMemory(void *dst, s32 size);
 void WriteSaveSignature(void);
@@ -19,7 +10,7 @@ void F_080E70B8(void);
 
 void UpdateSaveChecksum(void) {
     WriteSaveSignature();
-    SaveData.field_6184 = ComputeSaveChecksum();
+    SaveData.checksum = ComputeSaveChecksum();
 }
 
 void UpdateHeadChecksum(void);

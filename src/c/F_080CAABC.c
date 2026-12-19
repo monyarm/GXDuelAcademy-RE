@@ -1,6 +1,6 @@
 #include "global.h"
+#include "structs/SaveData.h"
 
-extern u8 SaveData;
 extern u32 UnkRam_02019DB0;
 
 struct Off0
@@ -11,7 +11,7 @@ struct Off0
 s32 F_080CAABC(void) {
     s32 v0;
     F_080CA2F8();
-    if (F_080E2634(((u32)(SaveData << 27) >> 30) + 1) == 0) {
+    if (F_080E2634(SaveData.unk_0_3 + 1) == 0) {
         v0 = 0;
     } else {
         ((struct Off0 *)&UnkRam_02019DB0)->m1 = ((struct Off0 *)&UnkRam_02019DB0)->m1 + 1;

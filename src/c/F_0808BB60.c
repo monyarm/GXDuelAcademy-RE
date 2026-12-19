@@ -1,11 +1,10 @@
 #include "global.h"
-
-extern u8 SaveData;
+#include "structs/SaveData.h"
 
 s32 F_0808BB60(void) {
     s32 v0;
     F_0808973C();
-    if (F_080E25BC(((u32)(SaveData << 27) >> 30) + 1) == 0) {
+    if (F_080E25BC(SaveData.unk_0_3 + 1) == 0) {
         v0 = 0;
     } else {
         BgResetOffsets();
