@@ -12,4 +12,4 @@ LONG(0xEA000000 | ((rom_header_end - rom_header_start - 8) >> 2))   /* b rom_hea
 rom_game_code = rom_header_start + 0xAC;   /* the code reads the halfword at +2 (high byte: region letter) */
 . = rom_header_start + 0xC0;
 rom_header_end = .;
-tmp/obj/func/crt0.o(.rom)
+tmp/obj/func/system/crt0.o(.rom)
