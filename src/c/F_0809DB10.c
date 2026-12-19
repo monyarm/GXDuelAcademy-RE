@@ -13,8 +13,8 @@ void F_0809DB10(void) {
     REG_DISPCNT &= 0xDFFF;
 }
 
-s32 F_0809DD34(u16 *p);
+s32 EventMet(u16 *p);
 
-s32 F_0809DD78(u16 *p);
+s32 EventUnmet(u16 *p);
 
 s32 F_0809DDC0(u16 *p);

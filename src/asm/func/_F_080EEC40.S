@@ -69,7 +69,7 @@ F_080EEC40:
     and	r1, r2
     strb	r1, [r0, #0]
     movs	r0, #147
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_2:
     movs	r0, #0
     pop	{r4}

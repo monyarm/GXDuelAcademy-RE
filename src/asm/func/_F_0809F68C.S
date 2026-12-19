@@ -79,7 +79,7 @@ F_0809F68C:
     bne	.L_skip_14
     b	.L_skip_12
 .L_skip_14:
-    bl	F_080E6DF4
+    bl	StopMusic
     ldr	r1, =SysState
     ldr	r6, =0x000001F3
     add	r6, r6, r1
@@ -151,7 +151,7 @@ F_0809F68C:
     cmp	r4, r5
     bne	.L_skip_19
     movs	r0, #178
-    bl	F_080E6A4C
+    bl	SetFlag
     ldr	r1, =SysState
     ldr	r6, =SysState_unk_222_0
     add	r1, r1, r6
@@ -204,7 +204,7 @@ F_0809F68C:
     .ltorg
 .L_skip_18:
     add	r0, r4, #0
-    bl	F_0809FEE8
+    bl	GetEventScript
     str	r0, [r6, #12]
     ldr	r0, =SysState
     movs	r6, #249

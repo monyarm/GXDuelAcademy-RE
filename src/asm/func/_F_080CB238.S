@@ -40,7 +40,7 @@ F_080CB238:
     bl	F_080E6670
     cmp	r0, #0
     bne	.L_skip
-    bl	F_080E5740
+    bl	Random
     ldr	r1, =0x0000FFFF
     and	r1, r0
     add	r0, r1, #0

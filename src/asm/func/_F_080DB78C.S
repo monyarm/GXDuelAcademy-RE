@@ -10,7 +10,7 @@ F_080DB78C:
     str	r1, [sp, #4]
     movs	r6, #39
 .L_loop:
-    bl	F_080E5740
+    bl	Random
     movs	r1, #40
     bl	__modsi3
     add	r3, r0, #0
@@ -45,7 +45,7 @@ F_080DB78C:
     add	r7, r5, #1
     add	r6, #1
 .L_loop_2:
-    bl	F_080E5740
+    bl	Random
     movs	r1, #40
     bl	__modsi3
     add	r3, r0, #0

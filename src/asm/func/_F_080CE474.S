@@ -50,7 +50,7 @@ F_080CE474:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_5
-    bl	F_080E5740
+    bl	Random
     ldr	r1, =0x0000FFFF
     and	r1, r0
     add	r0, r1, #0
@@ -115,7 +115,7 @@ F_080CE474:
     bne	.L_skip_5
 .L_skip_9:
     movs	r0, #54
-    bl	F_080E6A78
+    bl	ClearFlag
     b	.L_skip_10
     .ltorg
 .L_skip_2:

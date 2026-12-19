@@ -35,7 +35,7 @@ F_080BD72C:
     cmp	r7, r0
     bge	.L_skip
 .L_loop_2:
-    bl	F_080E5740
+    bl	Random
     mov	r1, sl
     bl	__modsi3
     lsl	r0, r0, #16
@@ -102,7 +102,7 @@ F_080BD72C:
     mov	r7, r9
     add	r5, r0, r7
 .L_loop_3:
-    bl	F_080E5740
+    bl	Random
     ldr	r1, =card_total_number
     ldrh	r1, [r1, #0]
     bl	__modsi3
@@ -133,13 +133,13 @@ F_080BD72C:
     beq	.L_skip_7
     mov	r7, r8
 .L_loop_4:
-    bl	F_080E5740
+    bl	Random
     mov	r1, r8
     bl	__modsi3
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #16
-    bl	F_080E5740
+    bl	Random
     mov	r1, r8
     bl	__modsi3
     lsl	r0, r0, #16

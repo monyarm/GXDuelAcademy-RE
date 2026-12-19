@@ -278,7 +278,7 @@ F_0800C090:
     bne	.L_skip_16
     bl	.L_F_0800D766
 .L_skip_16:
-    bl	F_080E5740
+    bl	Random
     ldr	r3, =DuelSettings
     movs	r1, #1
     and	r0, r1
@@ -489,7 +489,7 @@ F_0800C090:
     bl	__modsi3
     cmp	r0, #0
     bne	.L_skip_31
-    bl	F_080E5740
+    bl	Random
     movs	r1, #1
     and	r0, r1
     movs	r1, #2
@@ -1997,7 +1997,7 @@ F_0800C090:
     bne	.L_skip_118
     b	.L_F_0800D766
 .L_skip_118:
-    bl	F_080E5740
+    bl	Random
     ldr	r5, =DuelSettings
     movs	r1, #1
     and	r0, r1

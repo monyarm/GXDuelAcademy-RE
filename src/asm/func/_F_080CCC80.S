@@ -39,7 +39,7 @@ F_080CCC80:
     bne	.L_skip_41
 .L_skip_40:
     add	r0, r5, #0
-    bl	F_080E6DAC
+    bl	PlayMusic
 .L_skip_41:
     movs	r0, #1
     pop	{r4, r5}

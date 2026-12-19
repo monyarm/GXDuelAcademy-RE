@@ -21,7 +21,7 @@ EffectBlindDestruction:
     lsl	r1, r1, #7
     cmp	r0, r1
     bne	.L_skip_3
-    bl	F_080E5740
+    bl	Random
     movs	r1, #6
     bl	__modsi3
     add	r5, r0, #1

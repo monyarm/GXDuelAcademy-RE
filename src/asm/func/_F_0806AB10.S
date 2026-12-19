@@ -16,7 +16,7 @@ F_0806AB10:
     movs	r4, #0
     movs	r5, #1
 .L_loop:
-    bl	F_080E5740
+    bl	Random
     and	r0, r5
     cmp	r0, #0
     bne	.L_skip_2

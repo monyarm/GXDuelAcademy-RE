@@ -220,9 +220,9 @@ F_080EE254:
     cmp	r4, r0
     bne	.L_skip_17
     movs	r0, #2
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r0, #79
-    bl	F_080E6A4C
+    bl	SetFlag
     ldr	r0, =MapScreen
     ldr	r4, =MapScreen_unk_1538
     add	r0, r0, r4

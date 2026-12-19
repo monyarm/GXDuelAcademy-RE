@@ -72,7 +72,7 @@ F_080CDB68:
     strb	r0, [r7, #2]
     strb	r1, [r7, #3]
     movs	r0, #158
-    bl	F_080E6A4C
+    bl	SetFlag
     ldr	r1, =0xFFFF0000
     ldr	r0, [sp, #0]
     and	r0, r1
@@ -146,7 +146,7 @@ F_080CDB68:
     strb	r0, [r7, #3]
 .L_skip_5:
     movs	r0, #114
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_4:
     ldr	r0, [sp, #20]
     cmp	r0, #0
@@ -193,7 +193,7 @@ F_080CDB68:
     strb	r0, [r7, #3]
 .L_skip_8:
     movs	r0, #116
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_7:
     ldr	r1, [sp, #20]
     cmp	r1, #0
@@ -233,7 +233,7 @@ F_080CDB68:
     strb	r0, [r7, #3]
 .L_skip_11:
     movs	r0, #118
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_10:
     ldr	r1, [sp, #20]
     cmp	r1, #0
@@ -280,7 +280,7 @@ F_080CDB68:
     strb	r0, [r7, #3]
 .L_skip_14:
     movs	r0, #119
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_13:
     ldr	r2, [sp, #20]
     cmp	r2, #0
@@ -320,7 +320,7 @@ F_080CDB68:
     strb	r2, [r7, #3]
 .L_skip_17:
     movs	r0, #120
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_16:
     ldr	r1, [sp, #20]
     cmp	r1, #0
@@ -342,7 +342,7 @@ F_080CDB68:
     movs	r0, #19
     strb	r0, [r7, #3]
     movs	r0, #122
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_19:
     ldr	r0, [sp, #20]
     cmp	r0, #0
@@ -374,7 +374,7 @@ F_080CDB68:
     movs	r0, #22
     strb	r0, [r7, #3]
     movs	r0, #123
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_21:
     ldr	r0, [sp, #20]
     cmp	r0, #0
@@ -411,7 +411,7 @@ F_080CDB68:
     movs	r0, #15
     strb	r0, [r7, #3]
     movs	r0, #126
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_23:
     ldr	r2, [sp, #20]
     cmp	r2, #0
@@ -463,7 +463,7 @@ F_080CDB68:
     movs	r0, #16
     strb	r0, [r7, #3]
     movs	r0, #127
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_26:
     ldr	r2, [sp, #20]
     cmp	r2, #0
@@ -503,7 +503,7 @@ F_080CDB68:
     movs	r0, #18
     strb	r0, [r7, #3]
     movs	r0, #128
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_28:
     ldr	r0, [sp, #20]
     cmp	r0, #0
@@ -538,7 +538,7 @@ F_080CDB68:
     movs	r0, #19
     strb	r0, [r7, #3]
     movs	r0, #130
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_30:
     ldr	r1, [sp, #20]
     cmp	r1, #0
@@ -564,7 +564,7 @@ F_080CDB68:
     movs	r0, #5
     strb	r0, [r7, #3]
     movs	r0, #131
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_32:
     ldr	r0, [sp, #20]
     cmp	r0, #0
@@ -591,7 +591,7 @@ F_080CDB68:
     movs	r0, #22
     strb	r0, [r7, #3]
     movs	r0, #132
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_34:
     ldr	r2, [sp, #20]
     cmp	r2, #0
@@ -631,7 +631,7 @@ F_080CDB68:
     strb	r0, [r7, #3]
 .L_skip_37:
     movs	r0, #138
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_36:
     ldr	r1, [sp, #20]
     cmp	r1, #0
@@ -697,7 +697,7 @@ F_080CDB68:
     movs	r0, #1
     strb	r0, [r7, #3]
     movs	r0, #140
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_39:
     ldr	r1, [sp, #20]
     cmp	r1, #0
@@ -728,7 +728,7 @@ F_080CDB68:
     movs	r0, #18
     strb	r0, [r7, #3]
     movs	r0, #141
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_41:
     ldr	r0, [sp, #20]
     cmp	r0, #0
@@ -757,7 +757,7 @@ F_080CDB68:
     movs	r0, #4
     strb	r0, [r7, #3]
     movs	r0, #142
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_43:
     ldr	r0, [sp, #20]
     cmp	r0, #0
@@ -836,7 +836,7 @@ F_080CDB68:
     strb	r0, [r7, #2]
 .L_skip_49:
     movs	r0, #143
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_45:
     ldr	r2, [sp, #20]
     cmp	r2, #0
@@ -874,7 +874,7 @@ F_080CDB68:
     movs	r0, #19
     strb	r0, [r7, #3]
     movs	r0, #150
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_53:
     ldr	r0, [sp, #20]
     cmp	r0, #0
@@ -939,7 +939,7 @@ F_080CDB68:
     movs	r0, #21
     strb	r0, [r7, #3]
     movs	r0, #151
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_56:
     ldr	r2, [sp, #20]
     cmp	r2, #0
@@ -985,7 +985,7 @@ F_080CDB68:
     movs	r0, #22
     strb	r0, [r7, #3]
     movs	r0, #153
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_57:
     ldr	r0, [sp, #20]
     cmp	r0, #0
@@ -1029,7 +1029,7 @@ F_080CDB68:
     strb	r0, [r7, #2]
     strb	r5, [r7, #3]
     movs	r0, #157
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_3:
     bl	F_080E6EF8
     ldr	r0, [sp, #20]

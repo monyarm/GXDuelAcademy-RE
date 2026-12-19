@@ -173,7 +173,7 @@ F_080CE838:
     mov	r0, sp
     bl	F_080E63BC
     movs	r0, #71
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_2:
     movs	r0, #72
     bl	GetFlag
@@ -197,7 +197,7 @@ F_080CE838:
     mov	r0, sp
     bl	F_080E63BC
     movs	r0, #72
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_3:
     movs	r0, #73
     bl	GetFlag
@@ -221,7 +221,7 @@ F_080CE838:
     mov	r0, sp
     bl	F_080E63BC
     movs	r0, #73
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_4:
     movs	r0, #74
     bl	GetFlag
@@ -245,7 +245,7 @@ F_080CE838:
     mov	r0, sp
     bl	F_080E63BC
     movs	r0, #74
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_5:
     movs	r0, #75
     bl	GetFlag
@@ -269,7 +269,7 @@ F_080CE838:
     mov	r0, sp
     bl	F_080E63BC
     movs	r0, #75
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_6:
     movs	r0, #76
     bl	GetFlag
@@ -294,7 +294,7 @@ F_080CE838:
     mov	r0, sp
     bl	F_080E63BC
     movs	r0, #76
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_7:
     movs	r0, #77
     bl	GetFlag
@@ -319,7 +319,7 @@ F_080CE838:
     mov	r0, sp
     bl	F_080E63BC
     movs	r0, #77
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_8:
     movs	r0, #78
     bl	GetFlag
@@ -344,7 +344,7 @@ F_080CE838:
     mov	r0, sp
     bl	F_080E63BC
     movs	r0, #78
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_9:
     mov	r1, sp
     ldrb	r0, [r1, #2]
@@ -509,7 +509,7 @@ F_080CE838:
     mov	r0, sp
     bl	F_080E63BC
     movs	r0, #50
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r4, #1
     str	r4, [sp, #12]
 .L_skip_11:
@@ -580,7 +580,7 @@ F_080CE838:
     mov	r0, sp
     bl	F_080E63BC
     movs	r0, #51
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r7, #1
     str	r7, [sp, #12]
 .L_skip_12:
@@ -651,7 +651,7 @@ F_080CE838:
     mov	r0, sp
     bl	F_080E63BC
     movs	r0, #52
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r3, #1
     str	r3, [sp, #12]
 .L_skip_13:
@@ -732,7 +732,7 @@ F_080CE838:
     mov	r0, sp
     bl	F_080E63BC
     movs	r0, #54
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r0, #1
     str	r0, [sp, #12]
 .L_skip_14:
@@ -808,7 +808,7 @@ F_080CE838:
     mov	r0, sp
     bl	F_080E63BC
     movs	r0, #55
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r0, #1
     str	r0, [sp, #12]
 .L_skip_15:
@@ -1076,7 +1076,7 @@ F_080CE838:
     .ltorg
 .L_skip_25:
     movs	r0, #27
-    bl	F_080E6A78
+    bl	ClearFlag
     movs	r3, #1
     str	r3, [sp, #12]
 .L_skip_17:

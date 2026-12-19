@@ -627,7 +627,7 @@ F_080CC45C:
     neg	r4, r0
     orr	r4, r0
     lsr	r4, r4, #31
-    bl	F_080E5740
+    bl	Random
     add	r1, r0, #0
     ldr	r0, =0x0000FFFF
     and	r0, r1

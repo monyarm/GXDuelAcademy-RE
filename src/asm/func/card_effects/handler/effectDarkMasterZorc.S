@@ -54,7 +54,7 @@ EffectDarkMasterZorc:
     lsl	r0, r1, #23
     lsr	r0, r0, #24
     bl	F_08018850
-    bl	F_080E5740
+    bl	Random
     movs	r1, #6
     bl	__modsi3
     add	r4, r0, #0

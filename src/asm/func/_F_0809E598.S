@@ -25,7 +25,7 @@ F_0809E598:
     cmp	r2, r0
     beq	.L_skip_4
     ldrh	r0, [r1, #0]
-    bl	F_080E6DAC
+    bl	PlayMusic
 .L_skip_4:
     movs	r0, #1
     b	.L_return

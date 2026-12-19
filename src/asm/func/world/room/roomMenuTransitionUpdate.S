@@ -61,7 +61,7 @@ RoomMenuTransitionUpdate:
     ldr	r5, [r4, #12]
     cmp	r0, #0
     beq	.L_skip_9
-    bl	F_0809FEE8
+    bl	GetEventScript
     b	.L_skip_10
 .L_skip_9:
     ldrb	r1, [r5, #1]
@@ -187,7 +187,7 @@ RoomMenuTransitionUpdate:
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
-    bl	F_080E6DAC
+    bl	PlayMusic
 .L_skip_14:
     ldr	r0, =RoomState
     ldr	r2, =RoomState_unk_155

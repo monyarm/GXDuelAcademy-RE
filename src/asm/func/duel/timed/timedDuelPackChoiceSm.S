@@ -87,13 +87,13 @@ TimedDuelPackChoiceSm:
     bne	.L_skip_8
 .L_skip_7:
     movs	r0, #0
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_skip_9
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     movs	r0, #1
-    bl	F_080E6DAC
+    bl	PlayMusic
 .L_skip_9:
     bl	F_080C8A2C
     bl	F_080C8A68

@@ -37,7 +37,7 @@ F_08072250:
     lsl	r1, r1, #1
     str	r1, [sp, #20]
 .L_loop:
-    bl	F_080E5740
+    bl	Random
     ldr	r1, =card_total_number
     ldrh	r1, [r1, #0]
     bl	__modsi3
@@ -108,7 +108,7 @@ F_08072250:
     cmp	r4, r7
     ble	.L_skip_4
 .L_skip_3:
-    bl	F_080E5740
+    bl	Random
     movs	r1, #1
     and	r1, r0
     cmp	r1, #0

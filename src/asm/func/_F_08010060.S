@@ -30,13 +30,13 @@ F_08010060:
     mov	r9, r2
     add	r5, r1, #0
 .L_loop:
-    bl	F_080E5740
+    bl	Random
     ldrh	r2, [r6, #28]
     lsl	r1, r2, #19
     lsr	r1, r1, #25
     bl	__modsi3
     add	r4, r0, #0
-    bl	F_080E5740
+    bl	Random
     ldrh	r2, [r6, #28]
     lsl	r1, r2, #19
     lsr	r1, r1, #25
@@ -130,7 +130,7 @@ F_08010060:
     and	r0, r2
     cmp	r0, #2
     bne	.L_skip_2
-    bl	F_080E5740
+    bl	Random
     movs	r1, #1
     and	r1, r0
     cmp	r1, #0

@@ -7,7 +7,7 @@ EffectDiceStatChange:
     mov	r5, r8
     push	{r5, r6, r7}
     add	r5, r0, #0
-    bl	F_080E5740
+    bl	Random
     movs	r1, #6
     bl	__modsi3
     add	r0, #1

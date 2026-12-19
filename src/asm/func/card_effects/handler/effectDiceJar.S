@@ -10,11 +10,11 @@ EffectDiceJar:
     bne	.L_skip_8
     movs	r7, #1
 .L_loop_2:
-    bl	F_080E5740
+    bl	Random
     movs	r1, #6
     bl	__modsi3
     add	r5, r0, #1
-    bl	F_080E5740
+    bl	Random
     movs	r1, #6
     bl	__modsi3
     add	r4, r0, #1

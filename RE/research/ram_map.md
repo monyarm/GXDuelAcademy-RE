@@ -19,7 +19,7 @@ with that name.
 | BaseMemoryAddr (kept: the start of EWRAM; a proposed rename to SaveData was rejected), SAVE_DATA_SIZE 0x6188 | 0x02000000 | `_F_080E6F38` copies 0x02000000..0x02006188 to SRAM 0x0E000000 |
 | TextState | 0x02006190 | the glyph renderers `_F_080DEAA4`, `_F_080DFDC8` pick the font descriptor (10/12 px) from bit 1 of +8; formatTextProcessor, drawCardDescriptionPopup, examDuelDisplayCardTextbox, showPdaScreen set the flags at +8 / +0x10; +4 is a word set by 73 functions before printing |
 | SysState | 0x03000040 | KeyHandling: REG_KEYINPUT held keys -> +0x146, newly pressed -> +0x148 (read by 103 functions), released -> +0x14A; frame-callback words at +0x1BC..+0x1E8 (e.g. `_F_080B96E8` stores F_080AD820+1 at +0x1E4); shared flag bytes at +0x1F0..+0x22A |
-| RoomState | 0x03001820 | used almost only by the room screen: roomScreenStateMachine, roomUiInit/Update, roomScriptExecutor, roomMenu*, showBedtimeThought, showDormChangeNotification |
+| RoomState | 0x03001820 | used almost only by the room screen: eventWrittenExam, roomUiInit/Update, roomScriptExecutor, roomMenu*, showBedtimeThought, eventDormNotify |
 
 ## Batch 2 (2026-10-15)
 

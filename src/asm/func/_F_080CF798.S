@@ -1331,7 +1331,7 @@ F_080CF798:
     cmp	r7, #0
     beq	.L_skip_68
     movs	r0, #24
-    bl	F_080E6A4C
+    bl	SetFlag
     add	r2, sp, #36
     ldrb	r1, [r2, #2]
     movs	r0, #125
@@ -1643,7 +1643,7 @@ F_080CF798:
     movs	r3, #1
     str	r3, [sp, #56]
     movs	r0, #159
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_71:
     movs	r0, #0
     movs	r1, #11
@@ -1732,7 +1732,7 @@ F_080CF798:
     lsl	r0, r2, #16
     lsr	r7, r0, #16
     movs	r0, #161
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_73:
@@ -1811,7 +1811,7 @@ F_080CF798:
     lsl	r0, r2, #16
     lsr	r7, r0, #16
     movs	r0, #162
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_74:
@@ -1906,7 +1906,7 @@ F_080CF798:
     lsl	r0, r2, #16
     lsr	r7, r0, #16
     movs	r0, #163
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r4, #1
     str	r4, [sp, #56]
 .L_skip_76:
@@ -1987,7 +1987,7 @@ F_080CF798:
     lsl	r0, r2, #16
     lsr	r7, r0, #16
     movs	r0, #164
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_78:
@@ -2095,7 +2095,7 @@ F_080CF798:
     lsl	r0, r2, #16
     lsr	r7, r0, #16
     movs	r0, #165
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_80:
@@ -2196,7 +2196,7 @@ F_080CF798:
     lsl	r0, r2, #16
     lsr	r7, r0, #16
     movs	r0, #166
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_83:
@@ -2294,7 +2294,7 @@ F_080CF798:
     lsl	r0, r2, #16
     lsr	r7, r0, #16
     movs	r0, #167
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r4, #1
     str	r4, [sp, #56]
 .L_skip_85:
@@ -2387,7 +2387,7 @@ F_080CF798:
     lsl	r0, r2, #16
     lsr	r7, r0, #16
     movs	r0, #168
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_88:
@@ -2487,16 +2487,16 @@ F_080CF798:
     lsl	r0, r2, #16
     lsr	r7, r0, #16
     movs	r0, #169
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r3, #1
     str	r3, [sp, #56]
     b	.L_skip_90
     .ltorg
 .L_skip_91:
     movs	r0, #136
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r0, #169
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_90:
     ldr	r0, =BaseMemoryAddr
     ldr	r4, =0x00006140
@@ -2592,7 +2592,7 @@ F_080CF798:
     lsl	r0, r2, #16
     lsr	r7, r0, #16
     movs	r0, #170
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r4, #1
     str	r4, [sp, #56]
 .L_skip_93:
@@ -2683,7 +2683,7 @@ F_080CF798:
     lsl	r0, r2, #16
     lsr	r7, r0, #16
     movs	r0, #171
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_95:
@@ -2865,7 +2865,7 @@ F_080CF798:
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     movs	r0, #174
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r2, #1
     str	r2, [sp, #56]
 .L_skip_98:
@@ -3026,7 +3026,7 @@ F_080CF798:
     lsl	r0, r2, #16
     lsr	r7, r0, #16
     movs	r0, #175
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r4, #1
     str	r4, [sp, #56]
 .L_skip_110:
@@ -3140,7 +3140,7 @@ F_080CF798:
     lsl	r0, r2, #16
     lsr	r7, r0, #16
     movs	r0, #176
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_121:
@@ -3152,7 +3152,7 @@ F_080CF798:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_124
-    bl	F_080E5740
+    bl	Random
     movs	r3, #1
     and	r0, r3
     cmp	r0, #0
@@ -3287,7 +3287,7 @@ F_080CF798:
     b	.L_skip_127
 .L_skip_130:
     movs	r4, #0
-    bl	F_080E5740
+    bl	Random
     movs	r1, #36
     bl	Mod
     add	r3, r0, #0

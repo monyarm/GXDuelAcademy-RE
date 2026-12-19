@@ -4,9 +4,9 @@ F_0808277C:
     push	{r4, r5, r6, lr}
     add	r5, r0, #0
     add	r6, r1, #0
-    bl	F_080E5740
+    bl	Random
     add	r4, r0, #0
-    bl	F_080E5740
+    bl	Random
     lsr	r1, r4, #31
     add	r1, r4, r1
     asr	r1, r1, #1
@@ -33,7 +33,7 @@ F_0808277C:
     beq	.L_skip
     b	.L_skip_4
 .L_skip_3:
-    bl	F_080E5740
+    bl	Random
     add	r1, r0, #0
     cmp	r1, #0
     bge	.L_skip_6
@@ -45,7 +45,7 @@ F_0808277C:
     add	r5, r5, r0
     b	.L_skip_7
 .L_skip_5:
-    bl	F_080E5740
+    bl	Random
     add	r1, r0, #0
     cmp	r1, #0
     bge	.L_skip_8
@@ -57,7 +57,7 @@ F_0808277C:
     add	r5, r5, r0
     b	.L_skip_7
 .L_skip:
-    bl	F_080E5740
+    bl	Random
     add	r1, r0, #0
     cmp	r1, #0
     bge	.L_skip_9
@@ -68,7 +68,7 @@ F_0808277C:
     sub	r0, r1, r0
     sub	r5, r5, r0
 .L_skip_7:
-    bl	F_080E5740
+    bl	Random
     add	r1, r0, #0
     cmp	r1, #0
     bge	.L_skip_10

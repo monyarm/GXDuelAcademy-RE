@@ -63,7 +63,7 @@ F_0806BB08:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    bl	F_080E5740
+    bl	Random
     ldrb	r1, [r4, #27]
     lsr	r2, r1, #7
     mov	r1, sl

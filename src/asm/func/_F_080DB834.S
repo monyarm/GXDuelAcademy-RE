@@ -122,7 +122,7 @@ F_080DB834:
     movs	r2, #1
     bl	F_080E46C0
     movs	r0, #19
-    bl	F_080E6DAC
+    bl	PlayMusic
     movs	r0, #1
     add	sp, #4
     pop	{r3}

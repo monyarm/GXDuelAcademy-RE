@@ -94,7 +94,7 @@ EffectCut5101:
     add	r7, #9
     ldr	r6, =UnkRam_020204C8
 .L_loop_4:
-    bl	F_080E5740
+    bl	Random
     movs	r1, #3
     bl	__modsi3
     add	r4, r0, #0

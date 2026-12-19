@@ -127,7 +127,7 @@ F_080E67A4:
     and	r0, r1
     strh	r0, [r4, #0]
     movs	r0, #2
-    bl	F_080E6A4C
+    bl	SetFlag
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -157,7 +157,7 @@ F_080E67A4:
     cmp	r0, #0
     bne	.L_skip_9
     movs	r0, #2
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r6, #0
     b	.L_skip_10
     .ltorg
@@ -275,7 +275,7 @@ F_080E67A4:
     bl	F_080E6CAC
 .L_skip_14:
     movs	r0, #84
-    bl	F_080E6A78
+    bl	ClearFlag
     ldr	r0, =WeekDay - BaseMemoryAddr
     add	r1, r4, r0
     ldr	r0, [r1, #0]

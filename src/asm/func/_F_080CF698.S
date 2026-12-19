@@ -70,7 +70,7 @@ F_080CF698:
 .L_skip_7:
     mov	r8, r7
 .L_skip_6:
-    bl	F_080E5740
+    bl	Random
     add	r1, r0, #0
     ldr	r0, =0x0000FFFF
     and	r0, r1

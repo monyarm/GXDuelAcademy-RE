@@ -55,13 +55,13 @@ F_080C5108:
     bne	.L_skip_3
 .L_skip_2:
     movs	r0, #0
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     movs	r0, #1
-    bl	F_080E6DAC
+    bl	PlayMusic
 .L_skip_4:
     ldr	r1, =SysState
     ldr	r3, =SysState_unk_202_0

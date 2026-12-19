@@ -459,7 +459,7 @@ F_0807465C:
     movs	r0, #0
     b	.L_skip_37
 .L_skip_4:
-    bl	F_080E5740
+    bl	Random
     add	r1, r0, #0
     cmp	r1, #0
     bge	.L_skip_39

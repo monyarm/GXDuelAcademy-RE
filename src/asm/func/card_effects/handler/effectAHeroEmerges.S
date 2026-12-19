@@ -78,7 +78,7 @@ EffectAHeroEmerges:
     sub	r0, #1
     strb	r0, [r7, #0]
 .L_skip_8:
-    bl	F_080E5740
+    bl	Random
     ldr	r1, =EffectContext
     mov	r9, r1
     ldr	r2, =Duelist

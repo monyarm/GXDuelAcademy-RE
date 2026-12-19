@@ -40,7 +40,7 @@ EffectAgido:
     bne	.L_skip_4
     b	.L_skip_2
 .L_skip_4:
-    bl	F_080E5740
+    bl	Random
     movs	r1, #6
     bl	__modsi3
     add	r0, #1

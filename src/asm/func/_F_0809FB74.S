@@ -37,11 +37,11 @@ F_0809FB74:
     strh	r0, [r1, #0]
 .L_skip_11:
     movs	r0, #2
-    bl	F_080E6A78
+    bl	ClearFlag
     movs	r0, #79
-    bl	F_080E6A78
+    bl	ClearFlag
     movs	r0, #21
-    bl	F_080E6A78
+    bl	ClearFlag
     movs	r4, #0
     movs	r2, #3
     neg	r2, r2

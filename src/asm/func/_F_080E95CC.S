@@ -53,7 +53,7 @@ F_080E95CC:
     beq	.L_skip
     movs	r0, #80
 .L_skip_3:
-    bl	F_080E6A4C
+    bl	SetFlag
     movs	r0, #1
     b	.L_return
 .L_skip:

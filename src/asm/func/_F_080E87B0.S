@@ -145,7 +145,7 @@ F_080E87B0:
     cmp	r0, #0
     beq	.L_skip_7
     movs	r0, #18
-    bl	F_080E6DAC
+    bl	PlayMusic
     ldrb	r0, [r4, #24]
     add	r0, #1
     strb	r0, [r4, #24]

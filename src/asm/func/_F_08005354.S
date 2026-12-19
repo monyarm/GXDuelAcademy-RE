@@ -114,7 +114,7 @@ F_08005354:
     cmp	r0, #0
     beq	.L_skip_4
     bl	F_08029430
-    bl	F_080E6DF4
+    bl	StopMusic
     ldr	r2, =SysState
     ldr	r3, =SysState_unk_202_0
     add	r1, r2, r3

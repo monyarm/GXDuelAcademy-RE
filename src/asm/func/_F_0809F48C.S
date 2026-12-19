@@ -117,7 +117,7 @@ F_0809F48C:
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
-    bl	F_080E6DAC
+    bl	PlayMusic
 .L_skip_4:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

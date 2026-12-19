@@ -181,7 +181,7 @@ F_080CD5AC:
     add	r2, #1
     cmp	r2, #25
     bls	.L_loop_2
-    bl	F_080E5740
+    bl	Random
     add	r1, r4, #0
     bl	Mod
     lsl	r0, r0, #2

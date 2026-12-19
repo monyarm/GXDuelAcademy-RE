@@ -346,13 +346,13 @@ F_080CA71C:
     cmp	r1, r0
     ble	.L_skip_5
     movs	r0, #9
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     movs	r0, #10
-    bl	F_080E6DAC
+    bl	PlayMusic
 .L_skip_6:
     movs	r0, #1
     add	sp, #304

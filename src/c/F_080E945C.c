@@ -14,7 +14,7 @@ s32 F_080E945C(void) {
     p0[249] = (new_var = 4294950975 & ((long long)p0[249])) | (224 << 2);
     p1 = p0;
     p1[514] = p1[514] | 2;
-    F_080E6DF4();
+    StopMusic();
     F_080CD23C();
     return 1;
 }

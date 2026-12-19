@@ -153,7 +153,7 @@ F_0808233C:
     cmp	r7, #20
     bne	.L_skip_5
     movs	r0, #17
-    bl	F_080E6DAC
+    bl	PlayMusic
 .L_skip_5:
     mov	r0, r8
     add	r1, r4, #0

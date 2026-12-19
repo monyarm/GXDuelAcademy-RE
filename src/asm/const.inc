@@ -263,6 +263,6 @@
 .equ UnkRam_03007FFA, 0x03007FFA
 @ ---- end of unidentified RAM ----
 
-@ MSVC rand(): seed = seed * RAND_MULTIPLIER + RAND_INCREMENT (_F_080DD830, _F_080E5740)
+@ MSVC rand(): seed = seed * RAND_MULTIPLIER + RAND_INCREMENT (_F_080DD830, Random)
 .equ RAND_MULTIPLIER, 0x343FD
 .equ RAND_INCREMENT, 0x269EC3

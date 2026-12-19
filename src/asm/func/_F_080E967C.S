@@ -19,7 +19,7 @@ F_080E967C:
     strb	r0, [r5, #22]
     bl	F_080E9768
     movs	r0, #4
-    bl	F_080E6DAC
+    bl	PlayMusic
     bl	F_080EB160
     bl	F_080EA7DC
     movs	r0, #136

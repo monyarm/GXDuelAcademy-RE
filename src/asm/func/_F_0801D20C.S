@@ -9,7 +9,7 @@ F_0801D20C:
     lsl	r0, r0, #25
     cmp	r0, #0
     bne	.L_skip
-    bl	F_080E6DF4
+    bl	StopMusic
     ldrh	r0, [r4, #2]
     sub	r0, #1
     cmp	r0, #4

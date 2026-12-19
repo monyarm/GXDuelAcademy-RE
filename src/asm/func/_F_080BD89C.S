@@ -15,7 +15,7 @@ F_080BD89C:
     ldr	r0, =shop_pack_dorothy_s_gift_dir + 0x28
     add	r1, r1, r0
     str	r1, [sp, #4]
-    bl	F_080E5740
+    bl	Random
     ldr	r1, =0x00004650
     bl	__modsi3
     str	r0, [sp, #8]
@@ -90,7 +90,7 @@ F_080BD89C:
     beq	.L_skip_5
     cmp	r5, #0
     beq	.L_skip_5
-    bl	F_080E5740
+    bl	Random
     add	r1, r5, #0
     bl	__modsi3
     lsl	r0, r0, #1
@@ -122,7 +122,7 @@ F_080BD89C:
     ldr	r2, [sp, #0]
     add	r7, r0, r2
 .L_loop_3:
-    bl	F_080E5740
+    bl	Random
     add	r1, r5, #0
     bl	__modsi3
     lsl	r0, r0, #1
@@ -191,13 +191,13 @@ F_080BD89C:
     beq	.L_skip_3
     mov	r7, r9
 .L_loop_5:
-    bl	F_080E5740
+    bl	Random
     mov	r1, r9
     bl	__modsi3
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #16
-    bl	F_080E5740
+    bl	Random
     mov	r1, r9
     bl	__modsi3
     lsl	r0, r0, #16

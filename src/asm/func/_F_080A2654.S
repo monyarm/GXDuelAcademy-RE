@@ -87,9 +87,9 @@ F_080A2654:
     b	F_080A294A
 .L_case_3:
     movs	r0, #177
-    bl	F_080E6A78
+    bl	ClearFlag
     movs	r0, #14
-    bl	F_080E6A4C
+    bl	SetFlag
     ldr	r4, =BaseMemoryAddr
     ldr	r3, =0x00004EB8
     add	r2, r4, r3
@@ -105,7 +105,7 @@ F_080A2654:
     orr	r0, r1
     strb	r0, [r2, #0]
     movs	r0, #2
-    bl	F_080E6A4C
+    bl	SetFlag
     bl	F_080E67A4
     ldr	r0, =0x0000384C
     add	r1, r4, r0
@@ -114,9 +114,9 @@ F_080A2654:
     and	r0, r2
     strh	r0, [r1, #0]
     movs	r0, #2
-    bl	F_080E6A78
+    bl	ClearFlag
     movs	r0, #79
-    bl	F_080E6A78
+    bl	ClearFlag
     movs	r3, #0
     movs	r1, #3
     neg	r1, r1

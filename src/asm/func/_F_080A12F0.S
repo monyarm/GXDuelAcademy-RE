@@ -194,7 +194,7 @@ F_080A12F0:
     cmp	r0, #0
     bne	.L_skip_10
     add	r0, r6, #0
-    bl	F_0809FEE8
+    bl	GetEventScript
     str	r0, [r4, #12]
     movs	r0, #170
     lsl	r0, r0, #1

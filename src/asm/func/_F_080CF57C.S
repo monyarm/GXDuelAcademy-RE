@@ -37,7 +37,7 @@ F_080CF57C:
 .L_skip_3:
     cmp	r4, #0
     beq	.L_skip_5
-    bl	F_080E5740
+    bl	Random
     add	r1, r0, #0
     ldr	r0, =0x0000FFFF
     and	r0, r1

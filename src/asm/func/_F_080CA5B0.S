@@ -25,7 +25,7 @@ F_080CA5B0:
     mov	r5, r8
     add	r4, r0, #0
 .L_loop:
-    bl	F_080E5740
+    bl	Random
     movs	r1, #10
     bl	__modsi3
     add	r0, r0, r5
@@ -64,7 +64,7 @@ F_080CA5B0:
     strh	r3, [r5, #10]
     cmp	r7, #0
     beq	.L_skip_2
-    bl	F_080E5740
+    bl	Random
     lsl	r2, r7, #2
     mov	r1, sl
     add	r1, #2

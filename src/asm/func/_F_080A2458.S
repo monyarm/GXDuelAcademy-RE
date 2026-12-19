@@ -135,7 +135,7 @@ F_080A2458:
     cmp	r4, #99
     bls	.L_loop_5
 .L_skip_6:
-    bl	F_080E5740
+    bl	Random
     add	r1, r0, #0
     ldr	r0, =0x0000FFFF
     and	r0, r1

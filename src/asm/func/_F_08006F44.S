@@ -84,7 +84,7 @@ F_08006F44:
     and	r0, r3
     strb	r0, [r1, #0]
     movs	r0, #29
-    bl	F_080E6DAC
+    bl	PlayMusic
 .L_skip_5:
     ldrh	r2, [r5, #0]
     lsl	r1, r2, #17

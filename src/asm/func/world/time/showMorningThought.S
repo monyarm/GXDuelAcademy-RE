@@ -24,12 +24,12 @@ ShowMorningThought:
     bne	.L_skip_3
 .L_skip_2:
     movs	r0, #0
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_skip_4
     .ltorg
 .L_skip_3:
     movs	r0, #1
-    bl	F_080E6DAC
+    bl	PlayMusic
 .L_skip_4:
     bl	F_0809E2D8
     ldr	r1, =RoomState
@@ -72,7 +72,7 @@ ShowMorningThought:
     movs	r0, #0
     strh	r0, [r1, #2]
     mov	r0, sp
-    bl	DialogShowWithDuelistPortrait
+    bl	EventSay
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

@@ -138,11 +138,11 @@ RoomHandlerSlot5:
     add	r3, r3, r7
     mov	r8, r3
 .L_loop_3:
-    bl	F_080E5740
+    bl	Random
     add	r1, r6, #0
     bl	Mod
     add	r4, r0, #0
-    bl	F_080E5740
+    bl	Random
     add	r1, r6, #0
     bl	Mod
     lsl	r4, r4, #1

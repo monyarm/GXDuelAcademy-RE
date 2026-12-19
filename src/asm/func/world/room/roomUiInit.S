@@ -55,7 +55,7 @@ RoomUiInit:
     ldr	r2, =SysState_unk_212
     add	r6, r6, r2
     ldrh	r0, [r6, #0]
-    bl	F_0809FEE8
+    bl	GetEventScript
     str	r0, [r7, #12]
     movs	r0, #170
     lsl	r0, r0, #1

@@ -29,7 +29,7 @@ F_0806A9D4:
 .L_skip_3:
     cmp	r7, #0
     beq	.L_skip_7
-    bl	F_080E5740
+    bl	Random
     ldr	r1, =PromptState
     movs	r2, #1
     and	r0, r2
@@ -50,7 +50,7 @@ F_0806A9D4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    bl	F_080E5740
+    bl	Random
     add	r4, r0, #0
     movs	r1, #1
     and	r4, r1

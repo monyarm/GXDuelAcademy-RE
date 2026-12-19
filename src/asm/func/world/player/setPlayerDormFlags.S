@@ -33,7 +33,7 @@ SetPlayerDormFlags:
     orr	r0, r3
     strb	r0, [r2, #0]
     movs	r0, #63
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_6:
     ldr	r3, =BaseMemoryAddr
     ldr	r4, =0x00004EC0
@@ -134,7 +134,7 @@ SetPlayerDormFlags:
     strb	r0, [r2, #0]
 .L_skip_9:
     movs	r0, #64
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_8:
     ldr	r4, =BaseMemoryAddr
     ldr	r0, =0x00004ED8
@@ -228,7 +228,7 @@ SetPlayerDormFlags:
     cmp	r0, #0
     bne	.L_skip_10
     movs	r0, #65
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_10:
     ldr	r3, =BaseMemoryAddr
     ldr	r4, =0x00004EE4

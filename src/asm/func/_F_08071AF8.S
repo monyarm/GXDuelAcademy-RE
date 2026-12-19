@@ -42,7 +42,7 @@ F_08071AF8:
     mov	r0, r8
     add	r5, r1, r0
     ldr	r4, [r5, #0]
-    bl	F_080E5740
+    bl	Random
     movs	r1, #120
     bl	__modsi3
     mul	r4, r0

@@ -15,7 +15,7 @@ struct R
     struct B b;
 };
 s32 F_080A38D0(u16 *a0) {
-    ((struct R *)&RoomState)->c = F_0809FEE8(*a0);
+    ((struct R *)&RoomState)->c = GetEventScript(*a0);
     ((struct R *)&RoomState)->b.b = 1;
     return 1;
 }

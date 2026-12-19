@@ -126,7 +126,7 @@ EffectInspection:
     ldrb	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_skip_11
-    bl	F_080E5740
+    bl	Random
     ldrb	r5, [r6, #0]
     lsl	r4, r5, #31
     lsr	r1, r4, #31
@@ -180,7 +180,7 @@ EffectInspection:
     beq	.L_skip_13
     ldr	r5, =0x00008003
 .L_skip_13:
-    bl	F_080E5740
+    bl	Random
     ldrb	r6, [r6, #0]
     lsl	r4, r6, #31
     lsr	r1, r4, #31

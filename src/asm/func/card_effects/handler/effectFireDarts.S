@@ -32,7 +32,7 @@ EffectFireDarts:
     sub	r0, #1
     strb	r0, [r1, #0]
 .L_skip_2:
-    bl	F_080E5740
+    bl	Random
     ldrb	r1, [r5, #8]
     lsl	r4, r1, #28
     lsr	r4, r4, #28

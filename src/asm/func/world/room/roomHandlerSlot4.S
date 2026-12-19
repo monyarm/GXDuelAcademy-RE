@@ -49,7 +49,7 @@ RoomHandlerSlot4:
     bcc	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
-    bl	F_080E5740
+    bl	Random
     add	r2, r0, #0
     ldr	r0, =0x00007FFF
     and	r2, r0
@@ -167,7 +167,7 @@ RoomHandlerSlot4:
     bcc	.L_skip_13
     b	.L_skip_4
 .L_skip_13:
-    bl	F_080E5740
+    bl	Random
     add	r2, r0, #0
     ldr	r0, =0x00007FFF
     and	r2, r0
@@ -289,7 +289,7 @@ RoomHandlerSlot4:
     lsl	r5, r5, #8
     b	.L_skip_21
 .L_loop_6:
-    bl	F_080E5740
+    bl	Random
     add	r2, r0, #0
     ldr	r0, =0x00007FFF
     and	r2, r0
@@ -385,11 +385,11 @@ RoomHandlerSlot4:
     add	r6, #36
     mov	r9, r0
 .L_loop_9:
-    bl	F_080E5740
+    bl	Random
     add	r1, r7, #0
     bl	Mod
     add	r4, r0, #0
-    bl	F_080E5740
+    bl	Random
     add	r1, r7, #0
     bl	Mod
     lsl	r4, r4, #1
@@ -418,7 +418,7 @@ RoomHandlerSlot4:
     str	r1, [r3, #24]
     bl	F_080A54D8
     movs	r0, #7
-    bl	F_080E6DAC
+    bl	PlayMusic
     movs	r0, #1
     add	sp, #12
     pop	{r3, r4, r5}

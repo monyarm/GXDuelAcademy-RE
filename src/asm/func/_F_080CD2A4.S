@@ -146,7 +146,7 @@ F_080CD2A4:
     bl	F_080E63BC
 .L_skip_4:
     movs	r0, #147
-    bl	F_080E6A78
+    bl	ClearFlag
 .L_skip_2:
     ldr	r4, =BaseMemoryAddr
     ldr	r3, =WeekDay - BaseMemoryAddr
@@ -187,7 +187,7 @@ F_080CD2A4:
     bne	.L_skip_8
     bl	F_080CF798
     movs	r0, #21
-    bl	F_080E6A4C
+    bl	SetFlag
 .L_skip_8:
     add	sp, #12
     pop	{r4, r5}

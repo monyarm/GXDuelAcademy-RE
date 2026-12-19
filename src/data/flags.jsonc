@@ -2,7 +2,7 @@
 // if_flag, if_not_flag).  Flag number -> name; unnamed flags are written as
 // plain numbers in the .evt files.  Add names as their meaning is found.
 // Known uses: flag 84 is set the first time character 11 speaks
-// (DialogShowWithDuelistPortrait); flags 6 and 61 are touched by the end
+// (EventSay); flags 6 and 61 are touched by the end
 // handler's daily roll.
 {
 }

@@ -35,7 +35,7 @@ F_080D7CBC:
     cmp	r0, #1
     bne	.L_skip_2
     movs	r0, #3
-    bl	F_080E6DAC
+    bl	PlayMusic
 .L_skip_2:
     movs	r4, #0
     ldr	r5, =ShopState

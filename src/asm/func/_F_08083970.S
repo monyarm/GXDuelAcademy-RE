@@ -66,7 +66,7 @@ F_08083970:
     ldr	r0, =REG_WINOUT
     strh	r4, [r0, #0]
     movs	r0, #15
-    bl	F_080E6DAC
+    bl	PlayMusic
     add	sp, #8
     pop	{r4}
     pop	{r0}

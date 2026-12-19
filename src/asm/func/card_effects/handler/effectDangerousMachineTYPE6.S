@@ -74,7 +74,7 @@ EffectDangerousMachineTYPE6:
     beq	.L_skip_30
     b	.L_skip_16
 .L_skip_30:
-    bl	F_080E5740
+    bl	Random
     movs	r1, #6
     bl	__modsi3
     add	r0, #1

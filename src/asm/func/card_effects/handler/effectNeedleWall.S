@@ -77,7 +77,7 @@ EffectNeedleWall:
     and	r0, r1
     cmp	r0, #5
     bne	.L_skip_2
-    bl	F_080E5740
+    bl	Random
     movs	r1, #6
     bl	__modsi3
     add	r4, r0, #1

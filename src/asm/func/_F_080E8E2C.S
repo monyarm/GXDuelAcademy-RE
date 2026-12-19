@@ -191,7 +191,7 @@ F_080E8E2C:
     movs	r0, #0
     strh	r0, [r1, #12]
     movs	r0, #18
-    bl	F_080E6DAC
+    bl	PlayMusic
 .L_skip_4:
     movs	r0, #1
 .L_return:

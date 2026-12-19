@@ -88,7 +88,7 @@ F_0809E780:
     cmp	r0, #1
     bne	.L_skip_5
     movs	r0, #178
-    bl	F_080E6A78
+    bl	ClearFlag
     ldr	r0, =SysState
     movs	r1, #249
     lsl	r1, r1, #1

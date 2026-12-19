@@ -64,7 +64,7 @@ F_08084460:
     cmp	r7, #5
     bne	.L_skip_3
     movs	r0, #16
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

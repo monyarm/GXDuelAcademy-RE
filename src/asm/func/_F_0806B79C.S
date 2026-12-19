@@ -40,7 +40,7 @@ F_0806B79C:
     add	r2, r0, r2
     str	r2, [sp, #4]
 .L_loop_2:
-    bl	F_080E5740
+    bl	Random
     ldrb	r3, [r4, #27]
     lsr	r2, r3, #7
     movs	r1, #63

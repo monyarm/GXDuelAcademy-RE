@@ -50,7 +50,7 @@ F_080CB614:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    bl	F_080E5740
+    bl	Random
     ldr	r1, =0x0000FFFF
     and	r1, r0
     add	r0, r1, #0

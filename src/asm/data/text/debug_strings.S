@@ -49,26 +49,26 @@ table_17D6F8C:
     .byte 0x80
     .byte 0xff, 0x80, 0xff, 0x3c, 0x00, 0x78, 0x00, 0xb4, 0x00, 0x70, 0x01
 table_17D6F98:
-    .word ReturnsOne+1, F_0809C0BC+1, DialogShowReserve+1, F_0809BE20+1
-    .word F_080A2C74+1
+    .word ReturnsOne+1, EventNpcImmediate+1, EventDialogReserve+1, EventBackground+1
+    .word EventPlayMusic+1
 table_17D6FAC:
-    .word F_080A2F80+1, F_080A2FD0+1, NULL, F_080A1864+1
-    .word F_080A1910+1, DialogShowWithDuelistPortrait+1, F_0809C16C+1, F_0809C298+1
-    .word F_0809C2D4+1, F_0809C398+1, F_0809C3FC+1, F_080A0708+1
-    .word DialogInteractSelectorSm+1, F_080A300C+1, F_080A38AC+1, F_080A38D0+1
-    .word F_080A38F4+1, F_080A38D0+1, F_080A39D8+1, F_080A3A44+1
+    .word EventEnd+1, EventWait+1, NULL, EventWindowOpen+1
+    .word EventWindowClose+1, EventSay+1, EventNpcMove+1, F_0809C298+1
+    .word EventNpc+1, EventNpcExpression+1, EventNpcPart+1, EventDuel+1
+    .word EventAsk+1, EventShowCard+1, EventGoto+1, F_080A38D0+1
+    .word EventGotoRoom+1, F_080A38D0+1, EventGiveDp+1, F_080A3A44+1
     .word F_080A3AD4+1
 L_08017D7000:
-    .word DialogBatchLoaderSm+1, F_080A3AF8+1, F_0809DC9C+1, F_0809DCB0+1
-    .word F_0809DCC4+1, F_0809DCFC+1, F_0809DD34+1, F_0809DDC0+1
-    .word F_0809DE14+1, F_080A3B3C+1, RoomScreenStateMachine+1, F_080A0B78+1
-    .word F_0809DD78+1, F_0809DDE8+1, F_0809DEA8+1, F_080A0BA0+1
-    .word RankAndDormEvaluationSm+1, F_080A0D80+1, F_080A2458+1, F_080A3C0C+1
-    .word F_080A3C6C+1, F_080A0E9C+1, F_080A2D08+1, F_080A2D18+1
-    .word F_080A0FA4+1, ShowRankChangeNotification+1, F_0809C464+1, F_0809C5E0+1
-    .word F_080A3DD8+1, F_0809DED0+1, ShowDormChangeNotification+1, F_080A10A0+1
-    .word F_0809DF18+1, F_080A2D24+1, F_080A10CC + 0x131, F_080A2654+1
-    .word F_080A12F0+1, F_0809DF58+1, F_080A2A6C+1, F_0809DF9C+1
+    .word EventMenu+1, EventSwitch+1, EventSetFlag+1, EventClearFlag+1
+    .word EventIfFlag+1, EventIfNotFlag+1, EventMet+1, F_0809DDC0+1
+    .word EventUnlockMail+1, F_080A3B3C+1, EventWrittenExam+1, F_080A0B78+1
+    .word EventUnmet+1, F_0809DDE8+1, F_0809DEA8+1, F_080A0BA0+1
+    .word EventRankDormCheck+1, F_080A0D80+1, F_080A2458+1, EventSwitchDorm+1
+    .word EventRoll7+1, F_080A0E9C+1, EventMusic+1, EventStopMusic+1
+    .word F_080A0FA4+1, EventRankNotify+1, EventNpcFadeOut+1, F_0809C5E0+1
+    .word EventRandom+1, EventIfNotMet+1, EventDormNotify+1, EventGivePack+1
+    .word EventIfRankAbove+1, EventSound+1, F_080A10CC + 0x131, F_080A2654+1
+    .word F_080A12F0+1, F_0809DF58+1, F_080A2A6C+1, EventCard+1
     .word F_0809DFC4+1
 table_17D70A4:   @ 3 x {function, u16 count, pad}, each passed to F_080BD690 with its index (_F_0809E1D4)
     .word F_0809C044+1, 0x00000003

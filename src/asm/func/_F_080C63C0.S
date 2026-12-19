@@ -90,13 +90,13 @@ F_080C63C0:
     bne	.L_skip_6
 .L_skip_5:
     movs	r0, #0
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     movs	r0, #1
-    bl	F_080E6DAC
+    bl	PlayMusic
 .L_skip_7:
     ldr	r0, =PdaScreen
     movs	r1, #15

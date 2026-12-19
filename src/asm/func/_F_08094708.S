@@ -165,7 +165,7 @@ F_08094708:
     bl	F_080E46C0
 .L_skip_6:
     ldr	r4, =PLTT + 0x140
-    bl	F_080E5740
+    bl	Random
     movs	r1, #5
     bl	__modsi3
     add	r1, r0, #0

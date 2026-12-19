@@ -16,7 +16,7 @@ F_0809DF58:
     cmp	r4, #0
     beq	.L_skip
     add	r0, r4, #0
-    bl	F_0809FEE8
+    bl	GetEventScript
     ldr	r1, =RoomState
     str	r0, [r1, #12]
     movs	r0, #170

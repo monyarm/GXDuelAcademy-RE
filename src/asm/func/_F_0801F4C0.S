@@ -53,15 +53,15 @@ F_0801F4C0:
     b	.L_return
 .L_skip_5:
     movs	r0, #12
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_skip_3:
     movs	r0, #13
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_skip_6:
     movs	r0, #14
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_case_2:
     ldr	r1, =0x0000020A
@@ -171,31 +171,31 @@ F_0801F4C0:
     .word .L_case_12
 .L_case_10:
     movs	r0, #26
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_case_7:
     movs	r0, #25
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_case_13:
     movs	r0, #29
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_case_11:
     movs	r0, #27
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_case_9:
     movs	r0, #23
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_case_6:
     movs	r0, #24
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_case_12:
     movs	r0, #28
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_case_8:
     bl	F_0801F484
@@ -212,19 +212,19 @@ F_0801F4C0:
     b	.L_return
 .L_skip_10:
     movs	r0, #20
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_skip_8:
     movs	r0, #21
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_skip_11:
     movs	r0, #22
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_case_3:
     movs	r0, #6
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_case_4:
     ldr	r1, =0x0000020A
@@ -233,17 +233,17 @@ F_0801F4C0:
     cmp	r0, #48
     bhi	.L_skip_12
     movs	r0, #4
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     movs	r0, #5
-    bl	F_080E6DAC
+    bl	PlayMusic
     b	.L_return
 .L_case_5:
     movs	r0, #8
-    bl	F_080E6DAC
+    bl	PlayMusic
 .L_return:
     pop	{r0}
     bx	r0

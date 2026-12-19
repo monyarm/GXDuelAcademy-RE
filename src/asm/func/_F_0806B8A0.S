@@ -76,7 +76,7 @@ F_0806B8A0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    bl	F_080E5740
+    bl	Random
     ldr	r5, =Duelist
     ldr	r1, =DUELIST_SIZE
     add	r4, r7, #0

@@ -10,7 +10,7 @@ F_080CF514:
     movs	r0, #0
     b	.L_return
 .L_skip:
-    bl	F_080E5740
+    bl	Random
     add	r1, r0, #0
     ldr	r0, =0x0000FFFF
     and	r0, r1

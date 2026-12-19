@@ -143,7 +143,7 @@ F_08084758:
     add	r0, r2, #0
     strh	r0, [r1, #0]
     movs	r0, #16
-    bl	F_080E6DAC
+    bl	PlayMusic
     pop	{r3, r4}
     mov	r8, r3
     mov	r9, r4
