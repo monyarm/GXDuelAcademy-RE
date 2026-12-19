@@ -1,4 +1,5 @@
 #include "global.h"
+#include "card_ids.h"
 
 s32 EffectFinalCountdown(u8 *a0) {
     s32 v0;
@@ -8,7 +9,7 @@ s32 EffectFinalCountdown(u8 *a0) {
         } else {
             v0 = 54;
         }
-        DrawDialogueNumber(v0, 5788, 1);
+        DrawDialogueNumber(v0, CARD_FINAL_COUNTDOWN, 1);
     }
     return 0;
 }

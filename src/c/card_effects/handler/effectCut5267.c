@@ -1,4 +1,5 @@
 #include "global.h"
+#include "card_ids.h"
 
 // used only by cut card 5267 (Destruction Punch); names from the Konami card id (YGOPRODeck)
 
@@ -10,7 +11,7 @@ s32 EffectCut5267(u8 *a0) {
         } else {
             v0 = 54;
         }
-        DrawDialogueNumber(v0, 5267, 1);
+        DrawDialogueNumber(v0, CARD_ORD_5267, 1);
     }
     return 0;
 }
