@@ -674,6 +674,10 @@ def classify(stem: str) -> dict:
     return {'kind': kind, 'lines': n, 'len': len(b)}
 
 
+PERMUTER_WEIGHTS = {'perm_add_self_assignment': 5, 'perm_duplicate_assignment': 5, 'perm_condition': 10,
+                    'perm_add_mask': 10, 'perm_empty_stmt': 5}
+
+
 def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> int:
     """Run decomp-permuter (tools/permuter, gitignored) on STEM's C (default asmlift's out.c):
     tmp/permute/STEM/ gets base.c (preprocessed with the headers and fitted declarations),
@@ -700,7 +704,11 @@ def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> 
                         f'"$1" -o "$3.s"\n{" ".join(AS)} "$3.s" -o "$3"\n')
     os.chmod(sh, 0o755)
     name = json.load(open(os.path.join(OUT, 'results.json'))).get(stem, {}).get('name', stem.lstrip('_'))
-    open(os.path.join(pd, 'settings.toml'), 'w').write(f'func_name = "{name}"\ncompiler_type = "gcc"\n')
+    # the gcc profile damps passes written for IDO; agbcc's register allocation does react to
+    # self/duplicate assignments, condition rewrites and masks (pret's matching tricks)
+    open(os.path.join(pd, 'settings.toml'), 'w').write(
+        f'func_name = "{name}"\ncompiler_type = "gcc"\n\n[weight_overrides]\n'
+        + ''.join(f'{k} = {v}\n' for k, v in PERMUTER_WEIGHTS.items()))
     # the permuter imports `toml`; Python's tomllib reads the same files
     shim = os.path.join(ROOT, 'tmp', 'permute', 'shim')
     os.makedirs(shim, exist_ok=True)
@@ -709,8 +717,11 @@ def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> 
     env = dict(os.environ, PYTHONPATH=shim)
     try:
         # own process group: on timeout the permuter's forkserver workers go too
-        proc = subprocess.Popen([sys.executable, os.path.join(ROOT, 'tools', 'permuter', 'permuter.py'), pd,
-                                 '-j', str(jobs), '--stop-on-zero'], env=env, start_new_session=True,
+        # tools/pyenv: a Python with Levenshtein (nix, gitignored) for the edit-distance scorer
+        py = os.path.join(ROOT, 'tools', 'pyenv', 'bin', 'python3')
+        algo = ['--algorithm', 'levenshtein'] if os.path.exists(py) else []
+        proc = subprocess.Popen([py if algo else sys.executable, os.path.join(ROOT, 'tools', 'permuter', 'permuter.py'),
+                                 pd, '-j', str(jobs), '--stop-on-zero', *algo], env=env, start_new_session=True,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         log = proc.communicate(timeout=seconds)[0]
     except subprocess.TimeoutExpired:
@@ -942,8 +953,9 @@ def write_protos() -> str:
             if d and not s.startswith(('str', 'cmp', 'cmn', 'tst')):
                 setr.add(d[1])
     for n, counts in sites.items():
-        if n in texts and len(re.findall(r'^\s+[a-z]', texts[n], re.M)) > 2:
-            continue      # a real body: its own count stands (callers leave values in r0-r3)
+        # the count most callers set: a body that never reads its last argument (or reads it
+        # only on paths arity() cannot follow) still takes it, and a prototype with too few
+        # parameters drops that register from every call (effectNeedleWorm)
         mode = max(set(counts), key=counts.count)
         callee[n] = max(callee.get(n, 0), mode)
     path = os.path.join(OUT, 'proto.json')
@@ -989,7 +1001,7 @@ def build_symbol_elf() -> None:
 REMOTE_DIR = '.cache/gxda-lift'     # on the remote host, relative to its home
 # what a lift run reads (tools/agbcc: the prebuilt compilers, whose ELF interpreter must exist
 # on the host, e.g. the same glibc copied with `nix copy --to ssh-ng://HOST <glibc path>`)
-REMOTE_INPUTS = ['tools/lift.py', 'tools/gxda', 'tools/agbcc', 'tools/asmlift', 'tools/m2c', 'src/include', 'src/asm', 'src/c',
+REMOTE_INPUTS = ['tools/lift.py', 'tools/gxda', 'tools/agbcc', 'tools/asmlift', 'tools/m2c', 'tools/pyenv', 'src/include', 'src/asm', 'src/c',
                  'src/ld', 'src/linker.ld', 'src/data', 'decomp.yaml', 'tmp/rebuilt.elf', 'tmp/generated']
 
 
