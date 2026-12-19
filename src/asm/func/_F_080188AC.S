@@ -88,7 +88,7 @@ F_080188AC:
     bne	.L_skip_3
 .L_skip_2:
     ldr	r0, [sp, #20]
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     beq	.L_skip_3
     movs	r3, #11

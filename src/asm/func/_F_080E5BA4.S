@@ -9,7 +9,7 @@ F_080E5BA4:
     cmp	r4, #0
     beq	.L_skip
     add	r0, r4, #0
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r6, =SaveData

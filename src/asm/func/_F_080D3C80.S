@@ -27,7 +27,7 @@ F_080D3C80:
     ldr	r0, =0x00002018
     str	r0, [r4, #0]
     add	r0, r5, #0
-    bl	F_080B0948
+    bl	ShouldConfirmActivation
     cmp	r0, #0
     beq	.L_skip
     ldr	r0, [r4, #0]

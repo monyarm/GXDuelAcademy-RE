@@ -245,7 +245,7 @@ EffectChainDestruction:
 .L_skip_8:
     bl	ProcessCardActions
     mov	r0, r8
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     bne	.L_skip_2
     movs	r0, #36

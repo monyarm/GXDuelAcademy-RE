@@ -10,7 +10,7 @@ F_08096FB0:
     lsl	r1, r1, #16
     lsr	r4, r1, #16
     add	r0, r4, #0
-    bl	F_080DD954
+    bl	GetTokenName
     add	r5, r0, #0
     bl	StringLength
     add	r6, r0, #0
@@ -26,7 +26,7 @@ F_08096FB0:
     cmp	r0, #0
     beq	.L_skip
     add	r0, r4, #0
-    bl	F_080DD97C
+    bl	GetTokenNameKana
     add	r5, r0, #0
 .L_skip:
     movs	r0, #28

@@ -26,7 +26,7 @@ F_080030A8:
     ldr	r0, [r2, #0]
     lsl	r0, r0, #15
     lsr	r0, r0, #18
-    bl	F_080DD97C
+    bl	GetTokenNameKana
     add	r5, r0, #0
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -35,7 +35,7 @@ F_080030A8:
     ldr	r0, [r2, #0]
     lsl	r0, r0, #15
     lsr	r0, r0, #18
-    bl	F_080DD954
+    bl	GetTokenName
     add	r5, r0, #0
     b	.L_skip_3
 .L_skip:

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/SaveData.h"
 
-void F_080E6AF4(void) {
+void ClearAllFlags(void) {
     u16 *v0;
     u32 v1;
     v1 = 0;

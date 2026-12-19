@@ -39,7 +39,7 @@ GetCardName:
     ldrh	r0, [r0, #36]
     lsl	r0, r0, #17
     lsr	r0, r0, #17
-    bl	F_080DD97C
+    bl	GetTokenNameKana
     b	.L_return
     .ltorg
 .L_skip_3:
@@ -59,7 +59,7 @@ GetCardName:
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DD954
+    bl	GetTokenName
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

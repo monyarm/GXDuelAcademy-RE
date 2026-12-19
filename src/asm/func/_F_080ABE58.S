@@ -41,7 +41,7 @@ F_080ABE58:
     lsl	r0, r0, #21
     lsr	r0, r0, #21
     str	r3, [sp, #8]
-    bl	F_080DD52C
+    bl	IsFusionMonster
     ldr	r3, [sp, #8]
     cmp	r0, #0
     beq	.L_skip_5
@@ -89,7 +89,7 @@ F_080ABE58:
     lsl	r0, r0, #21
     lsr	r0, r0, #21
     str	r3, [sp, #8]
-    bl	F_080DD52C
+    bl	IsFusionMonster
     ldr	r3, [sp, #8]
     cmp	r0, #0
     beq	.L_skip_8

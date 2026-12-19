@@ -64,7 +64,7 @@ F_080AA968:
     b	.L_skip_5
 .L_skip_4:
     add	r0, r6, #0
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     bne	.L_skip_7
     cmp	r5, r7
@@ -72,7 +72,7 @@ F_080AA968:
     b	.L_skip_5
 .L_skip_2:
     add	r0, r6, #0
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     bne	.L_skip_7
     cmp	r4, #0
@@ -80,7 +80,7 @@ F_080AA968:
     b	.L_skip_5
 .L_skip_6:
     add	r0, r6, #0
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     beq	.L_skip_7
     ldr	r1, [sp, #4]

@@ -30,7 +30,7 @@ F_080AACC4:
     beq	.L_skip_2
     lsl	r0, r1, #21
     lsr	r0, r0, #21
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     bne	.L_skip_2
     ldr	r0, [r4, #0]

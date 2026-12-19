@@ -36,7 +36,7 @@ F_080028F0:
     cmp	r0, #74
     bne	.L_skip
     mov	r0, sl
-    bl	F_080DD954
+    bl	GetTokenName
     add	r6, r0, #0
     movs	r7, #1
     ldrh	r5, [r5, #0]
@@ -50,7 +50,7 @@ F_080028F0:
     cmp	r0, #0
     beq	.L_skip_2
     mov	r0, sl
-    bl	F_080DD97C
+    bl	GetTokenNameKana
     add	r6, r0, #0
 .L_skip_2:
     ldrb	r0, [r6, #0]
@@ -109,7 +109,7 @@ F_080028F0:
     b	.L_skip_4
 .L_skip:
     mov	r0, sl
-    bl	F_080DD954
+    bl	GetTokenName
     add	r6, r0, #0
     movs	r0, #1
     str	r0, [sp, #0]

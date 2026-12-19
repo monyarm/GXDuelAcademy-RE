@@ -36,7 +36,7 @@ F_080AA8DC:
     b	.L_skip_4
 .L_skip_3:
     add	r0, r4, #0
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     bne	.L_return
     cmp	r6, r9
@@ -44,7 +44,7 @@ F_080AA8DC:
     b	.L_skip_4
 .L_skip:
     add	r0, r4, #0
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     bne	.L_return
     cmp	r5, #0
@@ -52,7 +52,7 @@ F_080AA8DC:
     b	.L_skip_4
 .L_skip_5:
     add	r0, r4, #0
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     beq	.L_return
     mov	r0, r8

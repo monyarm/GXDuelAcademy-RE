@@ -5,7 +5,7 @@ F_080DD58C:
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     add	r0, r4, #0
-    bl	F_080DD52C
+    bl	IsFusionMonster
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip

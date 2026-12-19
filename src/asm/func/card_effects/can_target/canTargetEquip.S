@@ -1058,7 +1058,7 @@ CanTargetEquip:
     b	F_08029F70
 .L_skip_165:
     add	r0, r7, #0
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     .hword 0xD075   @ beq.n	0x8029f70
     add	r0, r6, #0
@@ -1078,7 +1078,7 @@ CanTargetEquip:
     cmp	r0, #26
     .hword 0xD967   @ bls.n	0x8029f70
     add	r0, r7, #0
-    bl	F_080DD55C
+    bl	IsRitualMonster
     cmp	r0, #0
     .hword 0xD062   @ beq.n	0x8029f70
     mov	r2, r9

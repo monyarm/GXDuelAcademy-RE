@@ -81,7 +81,7 @@ F_08085444:
     ldrh	r1, [r6, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DD954
+    bl	GetTokenName
     add	r4, r0, #0
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
@@ -97,7 +97,7 @@ F_08085444:
     ldrh	r6, [r6, #36]
     lsl	r0, r6, #17
     lsr	r0, r0, #17
-    bl	F_080DD97C
+    bl	GetTokenNameKana
     add	r4, r0, #0
     b	.L_skip_3
     .ltorg

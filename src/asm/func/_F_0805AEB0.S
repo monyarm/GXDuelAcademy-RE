@@ -10276,7 +10276,7 @@ F_0805AEB0:
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DD55C
+    bl	IsRitualMonster
     cmp	r0, #0
     beq	.L_F_080604CC_skip_2
     mov	r0, r8
@@ -10339,7 +10339,7 @@ F_0805AEB0:
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     beq	.L_F_08060554_skip_2
     mov	r0, r8

@@ -124,7 +124,7 @@ F_080B0AB8:
     str	r2, [r5, #0]
 .L_skip_10:
     mov	r0, r8
-    bl	F_080B0948
+    bl	ShouldConfirmActivation
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_11
@@ -149,7 +149,7 @@ F_080B0AB8:
     cmp	r0, #0
     bne	.L_skip_12
     mov	r0, r8
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     bne	.L_skip_12
     movs	r0, #64
@@ -208,7 +208,7 @@ F_080B0AB8:
     b	.L_skip_14
 .L_skip_5:
     mov	r0, r8
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     bne	.L_skip_15
     ldr	r0, [r5, #0]

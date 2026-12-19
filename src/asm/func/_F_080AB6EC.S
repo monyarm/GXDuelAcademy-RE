@@ -30,7 +30,7 @@ F_080AB6EC:
     lsl	r0, r0, #21
     lsr	r6, r0, #21
     add	r0, r6, #0
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r0, [r4, #0]

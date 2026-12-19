@@ -75,7 +75,7 @@ F_080AB5D0:
     cmp	r5, #2
     bhi	.L_skip
     add	r0, r6, #0
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     beq	.L_skip_6
     ldr	r0, =CardListData
@@ -116,7 +116,7 @@ F_080AB5D0:
     .ltorg
 .L_skip_3:
     add	r0, r6, #0
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     bne	.L_skip
 .L_skip_4:

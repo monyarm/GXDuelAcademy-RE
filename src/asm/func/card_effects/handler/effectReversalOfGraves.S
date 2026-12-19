@@ -62,7 +62,7 @@ EffectReversalOfGraves:
     ldrh	r0, [r0, #36]
     lsl	r0, r0, #17
     lsr	r0, r0, #17
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     beq	.L_skip_4
     movs	r6, #11

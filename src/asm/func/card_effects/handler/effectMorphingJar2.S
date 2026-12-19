@@ -114,7 +114,7 @@ EffectMorphingJar2:
     ldrh	r2, [r4, #36]
     lsl	r0, r2, #17
     lsr	r0, r0, #17
-    bl	F_080DD52C
+    bl	IsFusionMonster
     ldr	r3, [sp, #8]
     cmp	r0, #0
     beq	.L_skip_6

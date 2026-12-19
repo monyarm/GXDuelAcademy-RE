@@ -2856,7 +2856,7 @@ F_08012460:
     b	.L_F_08013B40
 .L_skip_300:
     ldrh	r0, [r7, #0]
-    bl	F_080DD52C
+    bl	IsFusionMonster
     cmp	r0, #0
     bne	.L_skip_301
     b	.L_F_08013B40
@@ -2885,7 +2885,7 @@ F_08012460:
     cmp	r0, #0
     beq	.L_F_08013B40
     ldrh	r0, [r7, #0]
-    bl	F_080DD55C
+    bl	IsRitualMonster
     cmp	r0, #0
     beq	.L_F_08013B40
     ldrb	r3, [r7, #3]

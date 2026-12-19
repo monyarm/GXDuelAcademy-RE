@@ -110,7 +110,7 @@ F_080ABBF8:
     lsl	r0, r5, #16
     lsr	r0, r0, #16
     ldr	r1, [r7, #0]
-    bl	F_080ABADC
+    bl	GetCardStat
     cmp	r0, #0
     blt	.L_skip_8
     lsl	r1, r0, #16
