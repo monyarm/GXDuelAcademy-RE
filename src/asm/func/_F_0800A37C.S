@@ -9,7 +9,7 @@ F_0800A37C:
     and	r0, r2
     lsl	r0, r0, #13
     ldr	r2, [r4, #0]
-    ldr	r3, =0xFFF01FFF
+    ldr	r3, =~DuelState_unk_0_13_MASK
     and	r2, r3
     orr	r2, r0
     str	r2, [r4, #0]

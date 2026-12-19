@@ -112,7 +112,7 @@ F_080A99A8:
     movs	r1, #15
     and	r0, r1
     lsl	r0, r0, #6
-    ldr	r1, =0xFFFFFC3F
+    ldr	r1, =~ScreenWork_unk_14_6_MASK
     and	r1, r2
     orr	r1, r0
     strh	r1, [r3, #20]
@@ -140,7 +140,7 @@ F_080A99A8:
     movs	r1, #15
     and	r0, r1
     lsl	r0, r0, #6
-    ldr	r1, =0xFFFFFC3F
+    ldr	r1, =~ScreenWork_unk_14_6_MASK
     and	r1, r4
     orr	r1, r0
     strh	r1, [r3, #20]

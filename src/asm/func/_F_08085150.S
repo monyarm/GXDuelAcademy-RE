@@ -33,7 +33,7 @@ F_08085150:
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #9
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~DuelFieldState_unk_0_9_MASK
     and	r1, r3
     orr	r1, r0
     str	r1, [r6, #0]
@@ -90,7 +90,7 @@ F_08085150:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #9
-    ldr	r0, =0xFFFE01FF
+    ldr	r0, =~DuelFieldState_unk_0_9_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r6, #0]

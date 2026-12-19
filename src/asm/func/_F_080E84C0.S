@@ -11,7 +11,7 @@ F_080E84C0:
     ldr	r6, =0x000001FF
     add	r0, r6, #0
     and	r1, r0
-    ldr	r0, =0xFFFFFE00
+    ldr	r0, =~ScreenWork_unk_6_0_MASK
     and	r0, r3
     orr	r0, r1
     strh	r0, [r5, #6]

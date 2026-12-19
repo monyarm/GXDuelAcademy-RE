@@ -239,7 +239,7 @@ F_080A8DC4:
     ldrb	r2, [r0, #20]
     and	r1, r2
     strb	r1, [r0, #20]
-    ldr	r1, =0xFFFFFC3F
+    ldr	r1, =~ScreenWork_unk_14_6_MASK
     ldrh	r3, [r0, #20]
     and	r1, r3
     strh	r1, [r0, #20]

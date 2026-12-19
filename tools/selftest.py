@@ -354,5 +354,15 @@ class TestFieldOffsets(unittest.TestCase):
         self.assertEqual(nl.same_pool_spelling(lines, hits, {'SIZE': 0x48}), [(0, 'Blk_a'), (1, 'Blk_a')])
 
 
+    def test_bitfield_masks(self):
+        import name_literals as nl
+        bits = {'Blk': {0x14: [(4, 14, 0x1FC000, 'Blk_f')]}}
+        lines = ['    ldr r3, =Blk', '    ldr r1, [r3, #20]', '    ldr r2, =0xFFE03FFF',   # read side: load
+                 '    and r1, r2', '    str r1, [r3, #20]',
+                 '    ldr r0, =0x1FC000', '    and r0, r1',                               # r1 still the unit
+                 '    ldr r4, [r3, #16]', '    ldr r2, =0xFFE03FFF', '    and r4, r2']   # other unit: raw
+        self.assertEqual(nl.field_masks(lines, {'Blk': 0x02000000}, {}, bits),
+                         [(2, '~Blk_f_MASK'), (5, 'Blk_f_MASK')])
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

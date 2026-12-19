@@ -281,7 +281,7 @@ F_0808B51C:
     movs	r0, #127
     and	r6, r0
     lsl	r2, r6, #4
-    ldr	r0, =0xFFFFF80F
+    ldr	r0, =~SysState_unk_20E_4_MASK
     ldrh	r3, [r1, #0]
     and	r0, r3
     orr	r0, r2

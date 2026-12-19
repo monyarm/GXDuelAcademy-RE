@@ -329,7 +329,7 @@ F_080EA084:
     ldr	r0, =0x000001FF
     and	r1, r0
     lsl	r1, r1, #14
-    ldr	r0, =0xFF803FFF
+    ldr	r0, =~TimedDuelScreen_unk_18_14_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #24]

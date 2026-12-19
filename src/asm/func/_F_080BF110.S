@@ -58,7 +58,7 @@ F_080BF110:
     lsl	r1, r1, #2
     ldrh	r3, [r5, #4]
     and	r1, r3
-    ldr	r0, =0xFFFFFC3F
+    ldr	r0, =~ScreenWork_unk_14_6_MASK
     mov	sl, r0
     ldrh	r2, [r5, #20]
     and	r0, r2

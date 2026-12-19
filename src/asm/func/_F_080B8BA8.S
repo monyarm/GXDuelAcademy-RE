@@ -149,7 +149,7 @@ F_080B8BA8:
     bls	.L_skip_2
     ldr	r1, =0x000018DE
     add	r0, r5, r1
-    ldr	r1, =0x0000FFF0
+    ldr	r1, =0xFFFF & ~CardListScreen_unk_18DE_0_MASK
     ldrh	r3, [r0, #0]
     and	r1, r3
     strh	r1, [r0, #0]
@@ -190,7 +190,7 @@ F_080B8BA8:
     ldr	r1, =0x000018DE
     add	r2, r5, r1
 .L_skip_4:
-    ldr	r0, =0x0000FFF0
+    ldr	r0, =0xFFFF & ~CardListScreen_unk_18DE_0_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     movs	r1, #1

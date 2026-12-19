@@ -56,7 +56,7 @@ F_080B4678:
     ldr	r0, =0x0000180C
     add	r2, r3, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC07FF
+    ldr	r1, =~CardListScreen_unk_180C_11_MASK
     and	r0, r1
     str	r0, [r2, #0]
     movs	r0, #19

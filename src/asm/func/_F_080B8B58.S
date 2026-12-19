@@ -18,7 +18,7 @@ F_080B8B58:
     beq	.L_return
     cmp	r2, #4
     beq	.L_return
-    ldr	r0, =0x0000FFF0
+    ldr	r0, =0xFFFF & ~CardListScreen_unk_18DE_0_MASK
     and	r0, r3
     movs	r1, #5
     b	.L_skip_2
@@ -27,7 +27,7 @@ F_080B8B58:
 .L_skip:
     cmp	r1, #5
     beq	.L_return
-    ldr	r0, =0x0000FFF0
+    ldr	r0, =0xFFFF & ~CardListScreen_unk_18DE_0_MASK
     and	r0, r3
     and	r1, r5
 .L_skip_2:

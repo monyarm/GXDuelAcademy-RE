@@ -78,7 +78,7 @@ F_080CE474:
     ldrb	r1, [r2, #0]
     and	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0xFFFFF80F
+    ldr	r0, =~SysState_unk_20E_4_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     strh	r0, [r2, #0]

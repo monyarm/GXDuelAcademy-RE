@@ -59,7 +59,7 @@ F_080C6CF0:
     and	r0, r1
     strb	r0, [r4, #1]
     ldr	r0, [r4, #0]
-    ldr	r1, =0xFFE07FFF
+    ldr	r1, =~PdaScreen_unk_0_15_MASK
     and	r0, r1
     movs	r1, #240
     lsl	r1, r1, #11

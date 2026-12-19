@@ -20,7 +20,7 @@ F_080DEE70:
     and	r0, r1
     lsl	r0, r0, #10
     ldr	r1, [r3, #8]
-    ldr	r2, =0xFFFC03FF
+    ldr	r2, =~TextState_unk_8_10_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #8]

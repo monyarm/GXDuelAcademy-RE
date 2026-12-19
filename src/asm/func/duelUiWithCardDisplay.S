@@ -28,7 +28,7 @@ DuelUiWithCardDisplay:
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #4
-    ldr	r4, =0xFFFFF00F
+    ldr	r4, =~CardListScreen_unk_18DC_4_MASK
     and	r4, r2
     orr	r4, r0
     strh	r4, [r3, #0]
@@ -81,7 +81,7 @@ DuelUiWithCardDisplay:
     ldr	r0, =CardListScreen_unk_18E2_0
     add	r0, r8
     ldrh	r2, [r0, #0]
-    ldr	r1, =0x00007FFF
+    ldr	r1, =CardListScreen_unk_18E2_0_MASK
     and	r1, r2
     ldr	r0, =CardListScreen_unk_18DC_0
     add	r0, r8
@@ -125,7 +125,7 @@ DuelUiWithCardDisplay:
     ldrh	r4, [r1, #0]
     and	r0, r4
     strh	r0, [r1, #0]
-    ldr	r0, =0xFFFFF00F
+    ldr	r0, =~CardListScreen_unk_18DC_4_MASK
     and	r0, r2
     mov	r1, r9
     strh	r0, [r1, #0]

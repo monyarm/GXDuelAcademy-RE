@@ -423,6 +423,153 @@ def field_offsets(lines: list, ram_names: dict, ram_values: dict, offsets: dict)
     return out
 
 
+MEM = re.compile(r'(ldr|str)(b|h|sb|sh)?\s+(\w+),\s*\[(\w+)(?:,\s*#(\d+|0x[0-9A-Fa-f]+))?\]$')
+
+
+def _const(text: str, values: dict):
+    """The value of a literal spelled as a number, a name or `A - B` (else None)."""
+    try:
+        return int(text, 0)
+    except ValueError:
+        pass
+    m = re.fullmatch(r'(\w+)\s*-\s*(\w+)', text)
+    if m and m[1] in values and m[2] in values:
+        return values[m[1]] - values[m[2]]
+    return values.get(text)
+
+
+def field_masks(lines: list, ram_values: dict, values: dict, bits: dict) -> list:
+    """[(line index, new literal)] for `ldr rM, =N` ANDed with a value loaded from (or stored
+    back to) a bitfield's storage unit of a RAM block (`Block + k`, tracked as in
+    field_offsets), N being one bitfield's mask (`<Struct>_<field>_MASK`) or its complement
+    (`~...`, the write side)."""
+    base, const, src, out = {}, {}, {}, []
+
+    def unit(blk_k, imm, size):
+        if not blk_k:
+            return None
+        blk, k = blk_k
+        for usize, lsb, mask, name in bits.get(blk, {}).get(k + imm, ()):
+            yield usize, mask, name
+
+    def name_for(v, cands):
+        for usize, mask, name in cands:
+            full = (1 << usize * 8) - 1
+            if v == mask:
+                return f'{name}_MASK'
+            if v == ~mask & 0xFFFFFFFF:
+                return f'~{name}_MASK'
+            if usize < 4 and v == ~mask & full:
+                return f'0x{full:X} & ~{name}_MASK'
+        return None
+
+    def kill(r):
+        base.pop(r, None), const.pop(r, None), src.pop(r, None)
+
+    for i, raw in enumerate(lines):
+        s = raw.split('@')[0].strip()
+        if not s:
+            continue
+        if re.match(r'[A-Za-z_]\w*:', s):
+            base, const, src = {}, {}, {}
+            continue
+        if s.startswith(('bl ', 'bx ')):
+            for r in ('r0', 'r1', 'r2', 'r3', 'r12', 'ip'):
+                kill(r)
+            continue
+        m = re.match(r'movs?\s+(\w+),\s*(\w+)$', s)
+        if m and not m[2].startswith('#'):
+            base[m[1]], const[m[1]], src[m[1]] = base.get(m[2]), const.get(m[2]), src.get(m[2])
+            continue
+        m = re.match(r'ldr\s+(\w+),\s*=\s*(.+?)$', s)
+        if m:
+            reg, text = m[1], m[2]
+            kill(reg)
+            if text in ram_values:
+                base[reg] = (text, 0)
+                continue
+            v = _const(text, values)
+            if v is None:
+                continue
+            const[reg] = v
+            if POOL.match(raw):
+                for t in lines[i + 1:i + 9]:
+                    t = t.split('@')[0].strip()
+                    if not t or t.endswith(':') or t.startswith(('b', 'pop')) and not t.startswith('bic'):
+                        break
+                    a = re.match(r'ands?\s+(\w+),\s*(\w+)$', t)
+                    if a and reg in (a[1], a[2]):
+                        other = a[2] if a[1] == reg else a[1]
+                        lit = name_for(v, list(unit(*src[other], 0))) if src.get(other) else None
+                        if lit is None:     # the AND result stored back
+                            for u in lines[i + 1:i + 14]:
+                                u = u.split('@')[0].strip()
+                                st = MEM.match(u)
+                                if st and st[1] == 'str' and st[3] == a[1]:
+                                    lit = name_for(v, list(unit(base.get(st[4]), int(st[5] or '0', 0), 0)))
+                                    break
+                                if u.endswith(':') or u.startswith(('b', 'pop')) and not u.startswith('bic'):
+                                    break
+                        if lit:
+                            out.append((i, lit))
+                        break
+            continue
+        m = MEM.match(s)
+        if m:
+            if m[1] == 'ldr':
+                kill(m[3])
+                if base.get(m[4]):
+                    src[m[3]] = (base[m[4]], int(m[5] or '0', 0))
+            continue
+        m = re.match(r'adds?\s+(\w+),\s*(\w+)(?:,\s*(\w+|#\w+))?$', s)
+        if m:
+            d, x, y = (m[1], m[2], m[3]) if m[3] else (m[1], m[1], m[2])
+            bx, by = base.get(x), base.get(y)
+            cx = const.get(x)
+            cy = int(y[1:], 0) if y.startswith('#') else const.get(y)
+            nb = (bx[0], bx[1] + cy) if bx and cy is not None else (by[0], by[1] + cx) if by and cx is not None else None
+            kill(d)
+            if nb:
+                base[d] = nb
+            continue
+        m = re.match(r'(ands?|orrs?|bics?)\s+(\w+),', s)
+        if m:       # the field unit's value is still being worked on
+            keep = src.get(m[2])
+            kill(m[2])
+            if keep:
+                src[m[2]] = keep
+            continue
+        w = _writes(s)
+        if w:
+            kill(w)
+    return out
+
+
+def masks(dry_run: bool) -> int:
+    """Bitfield masks ANDed with a tracked RAM block's field -> <Struct>_<field>_MASK names."""
+    from gxda import structs
+    import ram_inventory
+    cv = ram_inventory.consts()
+    ram_values = {n: v for n, v in cv.items() if _is_ram(v)}
+    structs.write()
+    values = dict(cv)
+    for names in structs.offsets().values():
+        values.update({n: off for off, n in names.items()})
+    bits = structs.bitfields()
+    done = 0
+    for path in sorted(glob.glob(os.path.join(paths.FUNC_DIR, '**', '*.S'), recursive=True)):
+        lines = open(path).read().split('\n')
+        hits = same_pool_spelling(lines, field_masks(lines, ram_values, values, bits), values)
+        for i, lit in hits:
+            m = POOL.match(lines[i])
+            lines[i] = m[1] + lit + m[4]
+        done += len(hits)
+        if hits and not dry_run:
+            open(path, 'w').write('\n'.join(lines))
+    print(f'{done} bitfield masks named')
+    return 0
+
+
 def same_pool_spelling(lines: list, hits: list, values: dict) -> list:
     """The hits whose value every `ldr =` of that value in the same pool (up to the next
     `.ltorg`/`.pool`) spells alike after the rewrite: GAS shares a pool entry only between
@@ -496,9 +643,12 @@ def main() -> int:
     ap.add_argument('--placeholders', action='store_true')
     ap.add_argument('--cards', action='store_true')
     ap.add_argument('--fields', action='store_true')
+    ap.add_argument('--masks', action='store_true')
     args = ap.parse_args()
     if args.fields:
         return fields(args.dry_run)
+    if args.masks:
+        return masks(args.dry_run)
     if args.hardware:
         return hardware(args.dry_run)
     if args.ram:

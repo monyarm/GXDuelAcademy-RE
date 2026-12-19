@@ -225,7 +225,7 @@ F_080B0AB8:
     cmp	r1, r0
     beq	.L_skip_8
     ldr	r0, [r5, #0]
-    ldr	r1, =0xFFFFDFFF
+    ldr	r1, =~CardListScreen_unk_181C_13_MASK
     and	r0, r1
 .L_skip_13:
     str	r0, [r5, #0]
@@ -257,7 +257,7 @@ F_080B0AB8:
     ldr	r1, =CardListScreen_unk_181C_0
     add	r0, r6, r1
     ldr	r1, [r0, #0]
-    ldr	r2, =0xFFFFDFFF
+    ldr	r2, =~CardListScreen_unk_181C_13_MASK
     and	r1, r2
     str	r1, [r0, #0]
 .L_skip_17:

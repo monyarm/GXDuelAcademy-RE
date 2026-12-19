@@ -258,7 +258,7 @@ F_0806F758:
     orr	r2, r0
     lsl	r4, r2, #11
     ldr	r0, [r3, #4]
-    ldr	r1, =0x000007FF
+    ldr	r1, =MonsterRecord_unk_4_0_MASK
     and	r0, r1
     orr	r0, r4
     str	r0, [r3, #4]

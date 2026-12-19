@@ -116,7 +116,7 @@ F_080C6748:
     orr	r0, r1
     strb	r0, [r2, #1]
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFE07FFF
+    ldr	r1, =~PdaScreen_unk_0_15_MASK
     and	r0, r1
     str	r0, [r2, #0]
     movs	r0, #0

@@ -17,7 +17,7 @@ F_08098A48:
     lsr	r0, r0, #20
     ldr	r1, =0x00000F7F
     and	r1, r0
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~DuelFieldState_unk_1C_0_MASK
     and	r0, r3
     orr	r0, r1
     strh	r0, [r2, #28]

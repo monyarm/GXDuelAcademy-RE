@@ -172,7 +172,7 @@ F_08090644:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #9
-    ldr	r0, =0xFFFE01FF
+    ldr	r0, =~DuelFieldState_unk_0_9_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #0]

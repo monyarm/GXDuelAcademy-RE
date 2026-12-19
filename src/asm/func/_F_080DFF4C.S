@@ -26,7 +26,7 @@ F_080DFF4C:
     ldrh	r1, [r4, #12]
     and	r0, r1
     strh	r0, [r4, #12]
-    ldr	r0, =0xFFFFFC00
+    ldr	r0, =~TextState_unk_E_0_MASK
     ldrh	r2, [r4, #14]
     and	r0, r2
     strh	r0, [r4, #14]

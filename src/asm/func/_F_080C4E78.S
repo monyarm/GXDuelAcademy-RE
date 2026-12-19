@@ -32,7 +32,7 @@ F_080C4E78:
     movs	r0, #1
     mov	r9, r0
     ldr	r0, [r4, #0]
-    ldr	r1, =0xFFE07FFF
+    ldr	r1, =~PdaScreen_unk_0_15_MASK
     and	r0, r1
     str	r0, [r4, #0]
 .L_skip_3:

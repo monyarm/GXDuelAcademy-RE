@@ -59,7 +59,7 @@ RecordMonsterSet:
     orr	r0, r1
     strh	r0, [r2, #4]
     ldr	r0, [r2, #4]
-    ldr	r1, =0xFFFFF800
+    ldr	r1, =~MonsterRecord_unk_4_0_MASK
     orr	r0, r1
     str	r0, [r2, #4]
     movs	r0, #16

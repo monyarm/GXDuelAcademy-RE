@@ -146,11 +146,11 @@ F_080BEC70:
     bl	F_080BEBF0
     add	r6, #6
     ldr	r2, =TextState
-    ldr	r3, =0x000003FF
+    ldr	r3, =TextState_unk_E_0_MASK
     add	r0, r3, #0
     add	r1, r6, #0
     and	r1, r0
-    ldr	r0, =0xFFFFFC00
+    ldr	r0, =~TextState_unk_E_0_MASK
     ldrh	r3, [r2, #14]
     and	r0, r3
     orr	r0, r1
@@ -230,11 +230,11 @@ F_080BEC70:
     bl	F_080BEBF0
     add	r6, #6
     ldr	r2, =TextState
-    ldr	r3, =0x000003FF
+    ldr	r3, =TextState_unk_E_0_MASK
     add	r0, r3, #0
     add	r1, r6, #0
     and	r1, r0
-    ldr	r0, =0xFFFFFC00
+    ldr	r0, =~TextState_unk_E_0_MASK
     ldrh	r3, [r2, #14]
     and	r0, r3
     orr	r0, r1
@@ -313,11 +313,11 @@ F_080BEC70:
     bl	F_080BEBF0
     add	r6, #6
     ldr	r2, =TextState
-    ldr	r3, =0x000003FF
+    ldr	r3, =TextState_unk_E_0_MASK
     add	r0, r3, #0
     add	r1, r6, #0
     and	r1, r0
-    ldr	r0, =0xFFFFFC00
+    ldr	r0, =~TextState_unk_E_0_MASK
     ldrh	r3, [r2, #14]
     and	r0, r3
     orr	r0, r1
@@ -405,7 +405,7 @@ F_080BEC70:
     add	r0, r1, #0
     add	r1, r6, #0
     and	r1, r0
-    ldr	r0, =0xFFFFFC00
+    ldr	r0, =~TextState_unk_E_0_MASK
     ldrh	r3, [r2, #14]
     and	r0, r3
     orr	r0, r1

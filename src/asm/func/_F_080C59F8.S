@@ -48,7 +48,7 @@ F_080C59F8:
     and	r0, r1
     strb	r0, [r2, #1]
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFE07FFF
+    ldr	r1, =~PdaScreen_unk_0_15_MASK
     and	r0, r1
     movs	r1, #160
     lsl	r1, r1, #12
@@ -88,7 +88,7 @@ F_080C59F8:
     orr	r0, r1
     strb	r0, [r2, #1]
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFE07FFF
+    ldr	r1, =~PdaScreen_unk_0_15_MASK
     and	r0, r1
     str	r0, [r2, #0]
     movs	r0, #0
@@ -130,7 +130,7 @@ F_080C59F8:
     and	r0, r1
     strb	r0, [r2, #1]
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFE07FFF
+    ldr	r1, =~PdaScreen_unk_0_15_MASK
     and	r0, r1
     movs	r1, #240
     lsl	r1, r1, #11

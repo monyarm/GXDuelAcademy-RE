@@ -1055,7 +1055,7 @@ F_08023D6C:
     ldr	r1, =PlayerDuelData_unk_7BC_0
     add	r2, r6, r1
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC03FF
+    ldr	r1, =~PlayerDuelData_unk_7BC_10_MASK
     and	r0, r1
     str	r0, [r2, #0]
     ldr	r2, =UnkRam_02019EE0
@@ -1154,7 +1154,7 @@ F_08023D6C:
     ldr	r0, =PlayerDuelData_unk_7BC_0
     add	r2, r6, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC03FF
+    ldr	r1, =~PlayerDuelData_unk_7BC_10_MASK
     and	r0, r1
     str	r0, [r2, #0]
     ldr	r2, =UnkRam_02019EE0

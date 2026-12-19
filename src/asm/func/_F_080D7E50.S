@@ -194,7 +194,7 @@ F_080D7E50:
 .L_skip_11:
     ldr	r4, =ShopState
     ldr	r0, [r4, #112]
-    ldr	r1, =0xFFFE1FFF
+    ldr	r1, =~ShopState_unk_70_13_MASK
     and	r0, r1
     str	r0, [r4, #112]
     add	r5, r4, #0
@@ -325,7 +325,7 @@ F_080D7E50:
 .L_skip_18:
     ldr	r2, =ShopState
     ldr	r0, [r2, #112]
-    ldr	r1, =0xFFFE1FFF
+    ldr	r1, =~ShopState_unk_70_13_MASK
     and	r0, r1
     str	r0, [r2, #112]
     add	r1, r2, #0

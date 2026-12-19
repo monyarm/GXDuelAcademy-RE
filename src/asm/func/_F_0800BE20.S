@@ -46,7 +46,7 @@ F_0800BE20:
     lsl	r2, r1, #20
     lsr	r2, r2, #15
     ldr	r0, [r6, #0]
-    ldr	r1, =0xFFFE001F
+    ldr	r1, =~DuelState_unk_42C_5_MASK
     and	r0, r1
     orr	r0, r2
     str	r0, [r6, #0]
@@ -67,7 +67,7 @@ F_0800BE20:
     and	r0, r3
     strh	r0, [r2, #0]
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFF00FFF
+    ldr	r1, =~DuelState_unk_434_12_MASK
     and	r0, r1
     str	r0, [r2, #0]
     movs	r1, #16

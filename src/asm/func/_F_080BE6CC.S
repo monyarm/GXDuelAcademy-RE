@@ -84,7 +84,7 @@ F_080BE6CC:
     bl	GetNumberOfDaysInMonth
     cmp	r4, r0
     bne	.L_skip_5
-    ldr	r0, =0xFFFF03FF
+    ldr	r0, =~ScreenWork_unk_24_10_MASK
     and	r5, r0
     movs	r0, #128
     lsl	r0, r0, #3
@@ -95,7 +95,7 @@ F_080BE6CC:
     movs	r1, #15
     and	r0, r1
     lsl	r0, r0, #6
-    ldr	r1, =0xFFFFFC3F
+    ldr	r1, =~ScreenWork_unk_24_6_MASK
     and	r5, r1
     orr	r5, r0
     lsr	r0, r0, #6

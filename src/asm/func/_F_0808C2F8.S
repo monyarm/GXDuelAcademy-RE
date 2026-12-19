@@ -35,7 +35,7 @@ F_0808C2F8:
     bls	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r0, =0x00000FFF
+    ldr	r0, =ScreenWork_unk_8_0_MASK
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_3

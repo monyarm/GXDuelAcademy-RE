@@ -197,7 +197,7 @@ F_080BFB2C:
     ldr	r3, =CardListScreen_unk_180C_0
     add	r2, r6, r3
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC07FF
+    ldr	r1, =~CardListScreen_unk_180C_11_MASK
     and	r0, r1
     str	r0, [r2, #0]
     ldr	r2, =UnkRam_02019DA8
@@ -572,7 +572,7 @@ F_080BFB2C:
     ldr	r1, =0x00000FFF
     ldrh	r0, [r0, #0]
     and	r1, r0
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~CardListData_unk_70C0_0_MASK
     ldrh	r2, [r3, #0]
     and	r0, r2
     orr	r0, r1
@@ -679,7 +679,7 @@ F_080BFB2C:
     ldr	r7, =CardListScreen_unk_180C_0
     add	r2, r2, r7
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC07FF
+    ldr	r1, =~CardListScreen_unk_180C_11_MASK
     and	r0, r1
     str	r0, [r2, #0]
     movs	r0, #2

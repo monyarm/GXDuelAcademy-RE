@@ -242,17 +242,17 @@ F_0800912C:
     lsl	r0, r0, #16
     lsr	r0, r0, #7
     ldr	r1, [r7, #24]
-    ldr	r2, =0xFE0001FF
+    ldr	r2, =~DuelState_unk_18_9_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r7, #24]
-    ldr	r0, =0x01FFFE00
+    ldr	r0, =DuelState_unk_18_9_MASK
     and	r1, r0
     cmp	r1, #0
     beq	.L_skip_16
     lsl	r2, r6, #9
     ldr	r0, [r7, #28]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~DuelState_unk_1C_9_MASK
     and	r0, r1
     orr	r0, r2
     str	r0, [r7, #28]

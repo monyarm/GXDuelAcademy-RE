@@ -186,7 +186,7 @@ F_08087960:
     cmp	r0, #5
     beq	.L_skip_6
     ldr	r0, [r1, #0]
-    ldr	r1, =0x001FF800
+    ldr	r1, =CardListParams_unk_0_11_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #4

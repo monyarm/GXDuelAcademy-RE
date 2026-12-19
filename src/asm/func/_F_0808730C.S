@@ -52,7 +52,7 @@ F_0808730C:
     ldr	r1, =CardListScreen_unk_180C_0
     add	r2, r7, r1
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC07FF
+    ldr	r1, =~CardListScreen_unk_180C_11_MASK
     and	r0, r1
     str	r0, [r2, #0]
     movs	r0, #13

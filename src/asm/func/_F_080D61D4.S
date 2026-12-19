@@ -27,7 +27,7 @@ F_080D61D4:
     beq	.L_skip
     ldr	r2, =ScreenWork
     ldr	r0, [r2, #16]
-    ldr	r1, =0xFFF00FFF
+    ldr	r1, =~ScreenWork_unk_10_12_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #5
@@ -40,7 +40,7 @@ F_080D61D4:
     beq	.L_skip
     ldr	r2, =ScreenWork
     ldr	r0, [r2, #16]
-    ldr	r1, =0xFFF00FFF
+    ldr	r1, =~ScreenWork_unk_10_12_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #6
@@ -53,7 +53,7 @@ F_080D61D4:
     beq	.L_skip
     ldr	r2, =ScreenWork
     ldr	r0, [r2, #16]
-    ldr	r1, =0xFFF00FFF
+    ldr	r1, =~ScreenWork_unk_10_12_MASK
     and	r0, r1
     movs	r1, #192
     lsl	r1, r1, #6
@@ -66,7 +66,7 @@ F_080D61D4:
     beq	.L_skip
     ldr	r2, =ScreenWork
     ldr	r0, [r2, #16]
-    ldr	r1, =0xFFF00FFF
+    ldr	r1, =~ScreenWork_unk_10_12_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #7

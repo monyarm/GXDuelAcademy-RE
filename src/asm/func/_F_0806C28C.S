@@ -55,7 +55,7 @@ F_0806C28C:
     and	r0, r4
     strh	r0, [r1, #0]
     ldr	r0, [r3, #96]
-    ldr	r1, =0xFFF00FFF
+    ldr	r1, =~MonsterRecord_unk_60_12_MASK
     and	r0, r1
     str	r0, [r3, #96]
     movs	r0, #1

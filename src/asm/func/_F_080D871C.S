@@ -22,7 +22,7 @@ F_080D871C:
     bl	F_080E6D88
 .L_skip_2:
     ldr	r0, [r4, #112]
-    ldr	r1, =0xFFFE1FFF
+    ldr	r1, =~ShopState_unk_70_13_MASK
     and	r0, r1
     str	r0, [r4, #112]
     movs	r0, #0
@@ -50,7 +50,7 @@ F_080D871C:
     bl	F_080E6D88
 .L_skip_4:
     ldr	r0, [r4, #112]
-    ldr	r1, =0xFFFE1FFF
+    ldr	r1, =~ShopState_unk_70_13_MASK
     and	r0, r1
     orr	r0, r5
     str	r0, [r4, #112]

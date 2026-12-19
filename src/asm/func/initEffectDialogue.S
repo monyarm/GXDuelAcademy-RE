@@ -24,7 +24,7 @@ InitEffectDialogue:
     and	r0, r6
     lsl	r0, r0, #11
     ldr	r1, [r4, #0]
-    ldr	r2, =0xFFE007FF
+    ldr	r2, =~CardListParams_unk_0_11_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r4, #0]
@@ -37,7 +37,7 @@ InitEffectDialogue:
     bl	F_08085234
     ldr	r0, =0x000007FF
     and	r5, r0
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~CardListParams_unk_8_0_MASK
     ldrh	r1, [r4, #8]
     and	r0, r1
     orr	r0, r5
@@ -46,7 +46,7 @@ InitEffectDialogue:
     lsr	r2, r0, #27
     lsl	r2, r2, #12
     ldr	r0, [r4, #8]
-    ldr	r1, =0xFFFE0FFF
+    ldr	r1, =~CardListParams_unk_8_12_MASK
     and	r0, r1
     orr	r0, r2
     str	r0, [r4, #8]

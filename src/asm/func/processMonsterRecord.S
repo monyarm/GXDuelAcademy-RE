@@ -129,7 +129,7 @@ ProcessMonsterRecord:
     and	r0, r2
     strh	r0, [r1, #0]
     ldr	r0, [r5, #96]
-    ldr	r1, =0xFFF00FFF
+    ldr	r1, =~MonsterRecord_unk_60_12_MASK
     and	r0, r1
     str	r0, [r5, #96]
     movs	r0, #1

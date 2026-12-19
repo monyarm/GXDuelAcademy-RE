@@ -1131,7 +1131,7 @@ F_0800624C:
 .L_case_48:
     bl	F_08006210
     ldr	r3, =DuelState
-    ldr	r0, =0xFFFFC03F
+    ldr	r0, =~DuelState_unk_20_6_MASK
     ldrh	r2, [r3, #32]
     and	r0, r2
     strh	r0, [r3, #32]

@@ -250,7 +250,7 @@ F_0809A1E0:
     movs	r0, #1
     bl	F_08099BD0
     ldr	r0, [r5, #0]
-    ldr	r1, =0xFFFE01FF
+    ldr	r1, =~DuelFieldState_unk_0_9_MASK
     and	r0, r1
     str	r0, [r5, #0]
     movs	r0, #1

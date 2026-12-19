@@ -63,7 +63,7 @@ F_0808596C:
 .L_skip_4:
     ldr	r0, =CardListParams
     ldrh	r7, [r0, #8]
-    ldr	r2, =0x00000FFF
+    ldr	r2, =CardListParams_unk_8_0_MASK
     and	r2, r7
     add	r3, r0, #0
     cmp	r2, #0

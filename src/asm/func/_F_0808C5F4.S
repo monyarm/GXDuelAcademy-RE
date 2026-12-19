@@ -12,7 +12,7 @@ F_0808C5F4:
     bl	FastClearMemory
     ldr	r1, =0x00000FFF
     and	r1, r4
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~ScreenWork_unk_8_0_MASK
     ldrh	r2, [r6, #8]
     and	r0, r2
     orr	r0, r1
@@ -26,7 +26,7 @@ F_0808C5F4:
     cmp	r0, #0
     bne	.L_return
     ldr	r1, [r6, #12]
-    ldr	r2, =0xFFFDFFFF
+    ldr	r2, =~ScreenWork_unk_C_17_MASK
     and	r1, r2
     ldr	r0, [r6, #16]
     and	r0, r2
