@@ -69,7 +69,7 @@ EffectApprenticeMagician:
     cmp	r1, #255
     beq	.L_skip_25
     add	r0, r7, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_25
     b	.L_skip_26
@@ -107,7 +107,7 @@ EffectApprenticeMagician:
     ldrb	r4, [r0, #0]
     add	r0, r7, #0
     add	r1, r4, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_30
     movs	r0, #1

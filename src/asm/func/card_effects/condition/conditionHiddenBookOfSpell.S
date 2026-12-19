@@ -16,7 +16,7 @@ ConditionHiddenBookOfSpell:
     lsr	r0, r2, #31
     ldr	r1, =0x00001630
     ldr	r2, =0x0000FFFF
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #1
     ble	.L_skip_3
     movs	r0, #1

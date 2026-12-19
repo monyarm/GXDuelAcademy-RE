@@ -32,7 +32,7 @@ ConditionGraveyardHasTwoMonsters:
     ldrh	r1, [r0, #0]
     add	r0, r3, #0
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     movs	r1, #0
     cmp	r0, #1
     ble	.L_skip

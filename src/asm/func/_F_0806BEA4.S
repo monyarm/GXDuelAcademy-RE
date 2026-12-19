@@ -37,7 +37,7 @@ F_0806BEA4:
     ldr	r1, =0x00001531
     add	r0, r5, #0
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     beq	.L_loop
     ldr	r0, =str_select_spell_card_in_your_deck_to_discar

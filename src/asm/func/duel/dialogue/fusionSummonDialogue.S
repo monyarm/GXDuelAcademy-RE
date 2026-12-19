@@ -9,7 +9,7 @@ FusionSummonDialogue:
     movs	r0, #0
     add	r1, r2, #0
     add	r2, r3, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #1

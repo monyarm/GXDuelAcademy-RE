@@ -46,7 +46,7 @@ F_08072D44:
     mov	r0, r9
     add	r1, r4, #0
     str	r3, [sp, #4]
-    bl	F_080616B8
+    bl	CallCanTarget
     ldr	r3, [sp, #4]
     cmp	r0, #0
     beq	.L_skip_3
@@ -110,7 +110,7 @@ F_08072D44:
     mov	r0, r9
     add	r1, r4, #0
     str	r3, [sp, #4]
-    bl	F_080616B8
+    bl	CallCanTarget
     ldr	r3, [sp, #4]
     cmp	r0, #0
     beq	.L_skip_6
@@ -172,7 +172,7 @@ F_08072D44:
     beq	.L_skip_10
     mov	r0, r9
     add	r1, r4, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     bne	.L_loop_5
 .L_skip_10:

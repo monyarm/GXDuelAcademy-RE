@@ -61,7 +61,7 @@ EffectBazooTheSoulEater:
     add	r1, r1, r5
     ldrh	r1, [r1, #0]
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     bgt	.L_skip_9
     b	.L_skip_2
@@ -104,7 +104,7 @@ EffectBazooTheSoulEater:
     add	r1, r1, r5
     ldrh	r1, [r1, #0]
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #3

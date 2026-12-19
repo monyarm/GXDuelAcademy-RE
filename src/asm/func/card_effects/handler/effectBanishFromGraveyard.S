@@ -118,7 +118,7 @@ EffectBanishFromGraveyard:
     add	r1, ip
     ldrh	r1, [r1, #0]
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     bgt	.L_skip_15
     b	.L_skip_4
@@ -222,7 +222,7 @@ EffectBanishFromGraveyard:
     add	r1, ip
     ldrh	r1, [r1, #0]
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r1, r6, #0

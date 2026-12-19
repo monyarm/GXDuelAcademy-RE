@@ -48,7 +48,7 @@ ConditionMetamorphosis:
     lsl	r2, r2, #28
     lsr	r2, r2, #28
     ldr	r1, =0x000015A3
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     bgt	.L_loop
 .L_skip_4:

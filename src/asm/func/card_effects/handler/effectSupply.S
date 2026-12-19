@@ -31,7 +31,7 @@ EffectSupply:
     lsr	r0, r0, #31
     ldr	r1, =0x0000148B
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #1
     ble	.L_skip_2
     ldr	r0, =str_select_2_fusion_material_monsters_in_the
@@ -67,7 +67,7 @@ EffectSupply:
     add	r1, r1, r5
     ldrh	r1, [r1, #0]
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #2

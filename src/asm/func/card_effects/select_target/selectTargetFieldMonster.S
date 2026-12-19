@@ -45,7 +45,7 @@ SelectTargetFieldMonster:
 .L_skip_3:
     add	r0, r4, #0
     add	r1, r6, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     bne	.L_skip_5
     b	.L_skip_4
@@ -238,7 +238,7 @@ SelectTargetFieldMonster:
     ldrb	r5, [r0, #0]
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_23
     add	r0, r4, #0

@@ -110,7 +110,7 @@ SelectTargetMetamorphosis:
     add	r1, ip
     ldrh	r1, [r1, #0]
     add	r2, r4, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     ble	.L_skip_9
     ldr	r0, =EffectContext

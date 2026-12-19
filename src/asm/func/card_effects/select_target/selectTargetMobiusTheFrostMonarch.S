@@ -59,7 +59,7 @@ SelectTargetMobiusTheFrostMonarch:
     add	r0, r7, #0
     add	r1, r4, #0
     str	r2, [sp, #0]
-    bl	F_080616B8
+    bl	CallCanTarget
     ldr	r2, [sp, #0]
     cmp	r0, #0
     beq	.L_skip_4
@@ -139,7 +139,7 @@ SelectTargetMobiusTheFrostMonarch:
     mov	r8, r0
     add	r0, r7, #0
     mov	r1, r8
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_9
     add	r0, r7, #0
@@ -163,7 +163,7 @@ SelectTargetMobiusTheFrostMonarch:
     cmp	r1, r8
     beq	.L_skip_10
     add	r0, r7, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     bne	.L_skip_11
 .L_skip_10:
@@ -202,7 +202,7 @@ SelectTargetMobiusTheFrostMonarch:
     ldrb	r4, [r0, #0]
     add	r0, r7, #0
     add	r1, r4, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_9
     ldrb	r0, [r7, #9]

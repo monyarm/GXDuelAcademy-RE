@@ -53,7 +53,7 @@ ConditionPaladinOfWhiteDragon:
     movs	r1, #175
     lsl	r1, r1, #5
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     bne	.L_loop
 .L_skip_2:

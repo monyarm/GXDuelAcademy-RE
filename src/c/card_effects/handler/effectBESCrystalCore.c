@@ -13,7 +13,7 @@ struct Struct0
 };
 s32 EffectBESCrystalCore(struct Struct0 *a0) {
     if ((15 & a0->field_8) == 1) {
-        if (F_080616B8(a0, a0->field_9) != 0) {
+        if (CallCanTarget(a0, a0->field_9) != 0) {
             F_0801A36C((u32)(a0->field_0.byte << 31) >> 31, a0->field_9, 0, 0);
             F_08018850((u32)(a0->field_0.half << 23) >> 24);
         }

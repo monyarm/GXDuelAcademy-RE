@@ -115,7 +115,7 @@ EffectGadgetSearch:
     add	r1, r8
     ldrh	r1, [r1, #0]
     add	r2, r7, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     beq	.L_skip_13
     movs	r1, #1

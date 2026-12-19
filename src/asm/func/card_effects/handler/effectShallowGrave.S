@@ -140,7 +140,7 @@ EffectShallowGrave:
     add	r1, r1, r5
     ldrh	r1, [r1, #0]
     lsr	r2, r2, #24
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     ble	.L_skip_7
     ldrb	r0, [r6, #0]

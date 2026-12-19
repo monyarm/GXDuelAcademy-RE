@@ -65,7 +65,7 @@ EffectCut5118:
     lsr	r0, r0, #31
     ldr	r1, =0x000013FE
     ldrh	r2, [r4, #0]
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     beq	.L_skip_7
     cmp	r7, r0
@@ -100,7 +100,7 @@ EffectCut5118:
     lsl	r3, r3, #4
     add	r2, r4, r3
     ldrh	r2, [r2, #0]
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     ldr	r2, =0x000007C7
     add	r1, r4, r2
     strb	r0, [r1, #0]

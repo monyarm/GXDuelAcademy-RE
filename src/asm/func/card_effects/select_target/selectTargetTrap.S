@@ -43,7 +43,7 @@ SelectTargetTrap:
     beq	.L_skip_3
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     bne	.L_skip_4
 .L_skip_3:
@@ -73,7 +73,7 @@ SelectTargetTrap:
     cmp	r1, #255
     beq	.L_skip_5
     mov	r0, r8
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     bne	.L_skip_6
 .L_skip_5:
@@ -115,7 +115,7 @@ SelectTargetTrap:
     ldrb	r4, [r0, #0]
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_9
     mov	r0, r8

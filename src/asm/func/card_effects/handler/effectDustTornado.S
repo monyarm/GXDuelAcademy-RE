@@ -46,7 +46,7 @@ EffectDustTornado:
 .L_skip_4:
     ldrb	r1, [r6, #9]
     add	r0, r6, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     bne	.L_skip_5
     b	.L_skip_2

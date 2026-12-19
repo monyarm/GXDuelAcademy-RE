@@ -30,7 +30,7 @@ EffectGilasaurus:
     sub	r0, r5, r0
     ldr	r1, =0x0000137D
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     beq	.L_skip
     ldrb	r2, [r4, #0]

@@ -30,7 +30,7 @@ EffectDestroyAllMatching:
     beq	.L_skip_2
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_2
     ldrb	r0, [r6, #0]

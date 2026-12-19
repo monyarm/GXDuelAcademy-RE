@@ -42,7 +42,7 @@ EffectMiracleDig:
     lsr	r0, r0, #31
     ldr	r1, =0x0000149E
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     beq	.L_skip
     ldr	r0, =str_select_removed_card_in_the_list_to_retur

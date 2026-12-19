@@ -353,7 +353,7 @@ EffectTimeWizard:
     add	r1, r1, r5
     ldrh	r1, [r1, #0]
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     bne	.L_skip_15
     movs	r0, #50

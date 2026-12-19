@@ -57,7 +57,7 @@ ConditionBeckoningLight:
     add	r1, r1, r5
     ldrh	r1, [r1, #0]
     add	r2, r4, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     ldrb	r6, [r6, #0]
     lsl	r1, r6, #31
     lsr	r1, r1, #31

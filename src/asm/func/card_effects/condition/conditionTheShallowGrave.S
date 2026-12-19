@@ -19,7 +19,7 @@ ConditionTheShallowGrave:
     add	r0, r4, #0
     ldr	r1, =0x00001365
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     beq	.L_loop_3
     add	r4, #1

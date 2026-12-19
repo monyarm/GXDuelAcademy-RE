@@ -64,7 +64,7 @@ EffectTADPOLE:
     add	r1, r1, r4
     ldrh	r1, [r1, #0]
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     beq	.L_skip_16
     ldr	r4, =str_will_you_add_5_s_7_to_your_hand_from_the

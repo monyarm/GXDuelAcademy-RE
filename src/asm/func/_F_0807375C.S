@@ -68,7 +68,7 @@ F_0807375C:
     cmp	r1, #255
     beq	.L_skip_5
     mov	r0, sp
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     bne	.L_skip
 .L_skip_5:

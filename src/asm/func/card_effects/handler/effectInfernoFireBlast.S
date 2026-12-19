@@ -15,7 +15,7 @@ EffectInfernoFireBlast:
     bne	.L_skip
     ldrb	r1, [r5, #9]
     add	r0, r5, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip
     ldrb	r0, [r5, #0]

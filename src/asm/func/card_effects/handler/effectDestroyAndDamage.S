@@ -30,7 +30,7 @@ EffectDestroyAndDamage:
     ldrb	r4, [r5, #9]
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     bne	.L_skip_13
     b	.L_skip_9

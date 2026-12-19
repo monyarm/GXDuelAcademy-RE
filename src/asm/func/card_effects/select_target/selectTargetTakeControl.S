@@ -291,7 +291,7 @@ SelectTargetTakeControl:
 .L_skip_27:
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_28
     add	r0, r5, #0

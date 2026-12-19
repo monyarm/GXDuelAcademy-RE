@@ -61,7 +61,7 @@ EffectAgido:
     lsr	r0, r0, #31
     ldr	r1, =0x000014F6
     ldrb	r2, [r6, #9]
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     ble	.L_skip_6
     movs	r0, #127

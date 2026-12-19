@@ -18,7 +18,7 @@ ConditionForgivingMaiden:
     lsr	r0, r0, #31
     ldr	r1, =0x000013F5
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     bgt	.L_skip_7
 .L_skip_6:

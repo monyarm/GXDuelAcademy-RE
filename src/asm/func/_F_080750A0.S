@@ -778,7 +778,7 @@ F_080750A0:
     ldrh	r1, [r0, #0]
     movs	r0, #1
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     add	r3, r0, #0
     movs	r2, #0
     cmp	r2, r3

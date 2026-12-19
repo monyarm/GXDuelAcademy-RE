@@ -16,7 +16,7 @@ EffectCut5306:
     lsr	r0, r0, #31
     ldr	r1, =0x000014BA
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     ble	.L_skip
     add	r0, r4, #0

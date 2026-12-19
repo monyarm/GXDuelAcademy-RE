@@ -59,7 +59,7 @@ F_08072AD8:
     ldr	r0, [sp, #0]
     add	r1, r4, #0
     str	r3, [sp, #28]
-    bl	F_080616B8
+    bl	CallCanTarget
     ldr	r3, [sp, #28]
     cmp	r0, #0
     beq	.L_skip_2
@@ -155,7 +155,7 @@ F_08072AD8:
     ldr	r0, [sp, #0]
     add	r1, r4, #0
     str	r3, [sp, #28]
-    bl	F_080616B8
+    bl	CallCanTarget
     ldr	r3, [sp, #28]
     cmp	r0, #0
     beq	.L_skip_6
@@ -249,7 +249,7 @@ F_08072AD8:
     add	r1, r4, #0
     str	r2, [sp, #24]
     str	r3, [sp, #28]
-    bl	F_080616B8
+    bl	CallCanTarget
     ldr	r2, [sp, #24]
     ldr	r3, [sp, #28]
     cmp	r0, #0

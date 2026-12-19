@@ -28,7 +28,7 @@ EffectForgivingMaiden:
     ldr	r7, =0x000013F5
     add	r1, r7, #0
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     bne	.L_skip_6
     b	.L_skip_4

@@ -16,7 +16,7 @@ EffectSetFaceDown:
     ldrb	r5, [r4, #9]
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_30
     ldr	r3, =Duelist

@@ -14,7 +14,7 @@ F_08072ECC:
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     movs	r0, #1
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     mov	r9, r0
     cmp	r0, #0
     bne	.L_skip

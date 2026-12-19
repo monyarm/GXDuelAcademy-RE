@@ -7,7 +7,7 @@ s32 EffectTempStatBoost(struct CardEffectArgs *a0) {
     n = a0->unk_8 & 15;
     if (n != 1) return 0;
     idx = a0->unk_9;
-    if (F_080616B8(a0, idx)) {
+    if (CallCanTarget(a0, idx)) {
         F_0801A5BC(a0->player, a0->location, idx, 4);
         F_08022084(a0->player ? 0x8003 : 3, idx);
     }

@@ -19,7 +19,7 @@ EffectOrderToCharge:
     bne	.L_skip
     ldrb	r1, [r5, #9]
     add	r0, r5, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     bne	.L_skip_3
     ldr	r0, =str_target_is_incorrect

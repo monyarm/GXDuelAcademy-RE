@@ -38,7 +38,7 @@ ConditionFusionRecovery:
     add	r1, r9
     ldrh	r1, [r1, #0]
     movs	r2, #1
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     beq	.L_skip
     ldrb	r1, [r4, #0]
@@ -66,7 +66,7 @@ ConditionFusionRecovery:
     add	r1, r9
     ldrh	r1, [r1, #0]
     movs	r2, #2
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     beq	.L_skip
     movs	r0, #1

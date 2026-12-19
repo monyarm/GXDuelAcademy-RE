@@ -112,7 +112,7 @@ SelectTargetEquip:
     beq	.L_skip_3
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_3
     ldr	r0, =CARD_MAHA_VAILO
@@ -137,7 +137,7 @@ SelectTargetEquip:
     beq	.L_skip_4
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_4
     add	r0, r6, #0
@@ -158,7 +158,7 @@ SelectTargetEquip:
     beq	.L_skip_5
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_5
     add	r0, r6, #0
@@ -232,7 +232,7 @@ SelectTargetEquip:
     ldrb	r4, [r0, #0]
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_9

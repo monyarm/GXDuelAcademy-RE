@@ -52,7 +52,7 @@ EffectLightOfJudgment:
     add	r1, r1, r5
     ldrh	r1, [r1, #0]
     ldrb	r2, [r7, #9]
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     bne	.L_skip_6
     ldr	r0, =str_there_is_no_card_that_can_be_the_target

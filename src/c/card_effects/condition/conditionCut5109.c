@@ -8,7 +8,7 @@ s32 ConditionCut5109(struct CardEffectArgs *args) {
     if (F_08011A88(args->player) == 0) {
         return 0;
     } else {
-        if ((s32)F_0805AEB0(args->player, CARD_ORD_5109, 0) > 0) {
+        if ((s32)CountEffectCandidates(args->player, CARD_ORD_5109, 0) > 0) {
             return 1;
         } else {
             return 0;

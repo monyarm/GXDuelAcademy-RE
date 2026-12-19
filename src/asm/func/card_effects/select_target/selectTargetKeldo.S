@@ -63,7 +63,7 @@ SelectTargetKeldo:
     add	r1, r1, r5
     ldrh	r1, [r1, #0]
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     movs	r4, #0
 .L_loop:
     add	r0, r4, #0
@@ -116,7 +116,7 @@ SelectTargetKeldo:
     add	r1, r1, r5
     ldrh	r1, [r1, #0]
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     ldr	r4, =DuelState + 0x24
     movs	r0, #0
     movs	r1, #2

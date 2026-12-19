@@ -39,7 +39,7 @@ EffectExhaustingSpell:
     bls	.L_skip_2
     mov	r0, r9
     add	r1, r5, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_2
     lsl	r0, r4, #2

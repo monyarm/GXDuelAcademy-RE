@@ -39,7 +39,7 @@ SelectTargetSetFaceDown:
     beq	.L_skip_2
     mov	r0, r8
     add	r1, r5, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_2
     movs	r0, #1
@@ -85,7 +85,7 @@ SelectTargetSetFaceDown:
     ldrb	r4, [r0, #0]
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_080616B8
+    bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_4
     mov	r0, r8

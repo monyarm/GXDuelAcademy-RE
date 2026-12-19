@@ -86,7 +86,7 @@ F_08070E0C:
     ldr	r1, =0x000018B4
     movs	r0, #0
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     add	r1, r0, #0
     ldr	r4, =DuelState + 0x24
     movs	r0, #0

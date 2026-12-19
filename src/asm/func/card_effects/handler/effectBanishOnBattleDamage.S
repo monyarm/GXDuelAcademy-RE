@@ -100,7 +100,7 @@ EffectBanishOnBattleDamage:
     add	r1, r8
     ldrh	r1, [r1, #0]
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     bgt	.L_skip_12
     b	.L_skip_2
@@ -176,7 +176,7 @@ EffectBanishOnBattleDamage:
     add	r1, r8
     ldrh	r1, [r1, #0]
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     ldr	r4, =DuelState + 0x24
     movs	r0, #0
     add	r1, r7, #0

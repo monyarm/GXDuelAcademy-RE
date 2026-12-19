@@ -49,7 +49,7 @@ ConditionPetenTheDarkClown:
     add	r1, r1, r6
     ldrh	r1, [r1, #0]
     lsr	r2, r2, #24
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     beq	.L_skip
     movs	r0, #1

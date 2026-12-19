@@ -18,7 +18,7 @@ ConditionCut5202:
     lsr	r0, r0, #31
     ldr	r1, =0x00001452
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     bgt	.L_skip_2
 .L_skip:

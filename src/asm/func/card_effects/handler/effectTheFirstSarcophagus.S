@@ -149,7 +149,7 @@ EffectTheFirstSarcophagus:
     add	r1, r1, r4
     ldrh	r1, [r1, #0]
     add	r2, r7, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     bne	.L_skip_8
     b	.L_case_4
@@ -310,7 +310,7 @@ EffectTheFirstSarcophagus:
     add	r1, r1, r5
     ldrh	r1, [r1, #0]
     ldr	r2, =0x00001788
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     bne	.L_skip_15
     ldrb	r3, [r6, #0]
@@ -381,7 +381,7 @@ EffectTheFirstSarcophagus:
     add	r1, r1, r4
     ldrh	r1, [r1, #0]
     ldr	r2, =0x00001788
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     movs	r0, #1
     ldrb	r6, [r6, #0]
     and	r0, r6

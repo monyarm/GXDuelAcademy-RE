@@ -5,7 +5,7 @@
 
 s32 EffectChangePosition(struct CardEffectArgs *args) {
     if (FIELD(args->unk_8, 0, 4) == 1) {
-        if (F_080616B8(args, args->unk_9) != 0) F_0801A36C(args->player, args->unk_9, 0, 0);
+        if (CallCanTarget(args, args->unk_9) != 0) F_0801A36C(args->player, args->unk_9, 0, 0);
     }
     return 0;
 }

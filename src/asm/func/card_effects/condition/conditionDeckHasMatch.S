@@ -32,7 +32,7 @@ ConditionDeckHasMatch:
     ldrh	r1, [r0, #0]
     add	r0, r3, #0
     movs	r2, #0
-    bl	F_0805AEB0
+    bl	CountEffectCandidates
     cmp	r0, #0
     beq	.L_skip
     movs	r0, #1
