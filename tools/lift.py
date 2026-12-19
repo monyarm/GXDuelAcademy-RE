@@ -24,6 +24,7 @@ in place of func/<stem>.S, and the .S is deleted.  A second global label inside
 
 import argparse
 import concurrent.futures as cf
+import functools
 import glob
 import json
 import os
@@ -386,6 +387,7 @@ def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
         else:
             continue
         cc, opt = 'old_agbcc', ['-O2']
+        last = None     # the latest phase's score
         for phase in phases:
             sha = hashlib.sha1(src.encode()).hexdigest()[:16]
             if (stem, phase, sha) in done:
@@ -401,11 +403,17 @@ def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
                 tmp = os.path.join(OUT, stem, 'seed.c')
                 open(tmp, 'w').write(src)
                 permute(stem, tmp, seconds=seconds, jobs=jobs)
+                got = permuted_source(stem, src)
                 sc = None
+                if got:     # the permuter's own score; re-scored here like the other phases
+                    cand_sc = score(stem, got[1], cc, opt)
+                    if cand_sc is not None and (last is None or cand_sc <= last):
+                        sc, src = cand_sc, got[1]
             with open(ledger_path, 'a') as fh:
                 fh.write(json.dumps({'stem': stem, 'phase': phase, 'sha': sha, 'score': sc}) + '\n')
             print(json.dumps({'stem': stem, 'phase': phase, 'score': sc}), flush=True)
             if sc is not None:
+                last = sc
                 open(os.path.join(best_dir, stem + '.c'), 'w').write(src)
             if sc == 0:
                 cc, opt = file_build_text(src)
@@ -498,6 +506,59 @@ def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> 
     print(f'base score: {base[1] if base else "?"}; '
           + (f'best: {outs[0][0]} in {os.path.join(pd, outs[0][1])}' if outs else 'no improvement'))
     return 0 if (outs and outs[0][0] == 0) or (base and base[1] == '0') else 1
+
+
+def top_items(text: str) -> list:
+    """The top-level declarations/definitions of C TEXT, each as its text."""
+    items, depth, start, i = [], 0, 0, 0
+    while i < len(text):
+        c = text[i]
+        if c == '{':
+            depth += 1
+        elif c == '}':
+            depth -= 1
+            if depth == 0 and not re.match(r'\s*[;\w*]', text[i + 1:]):     # end of a function body
+                items.append(text[start:i + 1].strip())
+                start = i + 1
+        elif c == ';' and depth == 0:
+            items.append(text[start:i + 1].strip())
+            start = i + 1
+        i += 1
+    return [x for x in items if x]
+
+
+def item_name(item: str) -> str:
+    """What a top-level item declares: `struct X` for a tag, else the declared identifier."""
+    m = re.match(r'(?:typedef\s+)?(struct|union|enum)\s+(\w+)\s*\{', item)
+    if m and not item.startswith('typedef'):
+        return f'{m[1]} {m[2]}'
+    head = item.split('{')[0] if '(' in item.split('{')[0] or not item.startswith('typedef') else item
+    m = re.search(r'(\w+)\s*(?:\(|\[|;|=|$)', re.sub(r'\{.*\}', '', head, flags=re.S).strip())
+    return m[1] if m else item
+
+
+@functools.lru_cache(maxsize=None)
+def header_items() -> frozenset:
+    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', paths.INCLUDE_DIR, '-'],
+                         input='#include "global.h"\n#include "ram.h"\n', capture_output=True, text=True,
+                         check=True).stdout
+    return frozenset(item_name(x) for x in top_items(pre))
+
+
+def permuted_source(stem: str, src: str):
+    """The best permuter output for STEM (tmp/permute/STEM/output-*/source.c, preprocessed
+    and reformatted) as a C file again: its items the headers do not declare, under SRC's
+    compiler/flags lines.  (score, text), or None without output."""
+    pd = os.path.join(ROOT, 'tmp', 'permute', stem)
+    outs = sorted((int(m[1]), o) for o in (os.listdir(pd) if os.path.isdir(pd) else ())
+                  if (m := re.match(r'output-(\d+)-', o)))
+    if not outs:
+        return None
+    body = open(os.path.join(pd, outs[0][1], 'source.c')).read()
+    keep = [x for x in top_items(body) if item_name(x) not in header_items()]
+    marks = ''.join(l + '\n' for l in src.split('\n')[:2]
+                    if l.startswith((COMPILER_MARK, FLAGS_MARK)))
+    return outs[0][0], marks + '#include "global.h"\n\n' + '\n\n'.join(keep) + '\n'
 
 
 def apply(stems: list, results: dict) -> int:
@@ -783,8 +844,34 @@ def remote_loop_finish(host: str, proc, stems: list, log: str) -> int:
     for s in matched:
         results[s] = got[s]
     json.dump(results, open(res_path, 'w'), indent=1, sort_keys=True)
+    # the permuter's outputs (a remote that predates permuted_source left its matches there)
+    subprocess.run(['rsync', '-a', '--include=*/', '--include=output-*/**', '--exclude=*',
+                    f'{host}:{REMOTE_DIR}/tmp/permute/', os.path.join(ROOT, 'tmp', 'permute') + '/'])
+    matched += harvest_permuted([s for s in stems if s not in matched])
     print(f'{len(matched)} matched on {host}')
     return len(matched)
+
+
+def harvest_permuted(stems: list) -> list:
+    """Mark the STEMS whose permuter output (tmp/permute/STEM/output-0-*) matches as
+    matches (out.c, results.json), for --apply."""
+    res_path = os.path.join(OUT, 'results.json')
+    results, found = json.load(open(res_path)), []
+    for s in stems:
+        best = os.path.join(OUT, 'best', s + '.c')
+        src = open(best).read() if os.path.exists(best) else ''
+        got = permuted_source(s, src)
+        if not got or got[0] != 0 or not os.path.exists(os.path.join(OUT, s, 'target.o')):
+            continue
+        cc, opt = file_build_text(got[1])
+        if score(s, got[1], cc, opt) != 0:
+            continue
+        open(best, 'w').write(got[1])
+        open(os.path.join(OUT, s, 'out.c'), 'w').write(strip_marks(got[1]))
+        results[s] = dict(results.get(s, {}), status='match', compiler=cc, flags=opt if opt != ['-O2'] else None)
+        found.append(s)
+    json.dump(results, open(res_path, 'w'), indent=1, sort_keys=True)
+    return found
 
 
 def remote_finish(host: str, proc, stems: list, log: str) -> dict:

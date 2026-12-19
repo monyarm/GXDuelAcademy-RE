@@ -364,5 +364,14 @@ class TestFieldOffsets(unittest.TestCase):
         self.assertEqual(nl.field_masks(lines, {'Blk': 0x02000000}, {}, bits),
                          [(2, '~Blk_f_MASK'), (5, 'Blk_f_MASK')])
 
+
+class TestPermutedSource(unittest.TestCase):
+    def test_top_items(self):
+        import lift
+        c = 'typedef unsigned char u8;\nstruct A\n{\n  u8 x;\n};\nextern u8 B[];\nint F(int a)\n{\n  if (a) { return 1; }\n  return 0;\n}\n'
+        items = lift.top_items(c)
+        self.assertEqual(len(items), 4)
+        self.assertEqual([lift.item_name(x) for x in items], ['u8', 'struct A', 'B', 'F'])
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
