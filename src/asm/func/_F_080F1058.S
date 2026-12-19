@@ -23,7 +23,7 @@ F_080F1058:
 .L_pool_2:
     .word 0x0000037A
     push	{lr}
-    bl	F_080F0F94
+    bl	StartSfx
     bl	F_080F091C
     pop	{r0}
     bx	r0

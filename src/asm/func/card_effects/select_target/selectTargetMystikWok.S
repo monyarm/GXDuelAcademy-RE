@@ -138,7 +138,7 @@ SelectTargetMystikWok:
     .ltorg
 .L_skip_7:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_6
 .L_skip_3:
     ldr	r4, =card_stats

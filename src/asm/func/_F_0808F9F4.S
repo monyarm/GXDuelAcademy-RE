@@ -10,7 +10,7 @@ F_0808F9F4:
     cmp	r0, #4
     bgt	.L_skip
     movs	r0, #13
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_return
 .L_skip:
     cmp	r1, #8
@@ -18,7 +18,7 @@ F_0808F9F4:
     cmp	r1, #7
     blt	.L_return
     movs	r0, #12
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_return:
     pop	{r0}
     bx	r0

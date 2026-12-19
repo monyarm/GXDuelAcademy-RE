@@ -127,7 +127,7 @@ EffectBubbleShuffle:
     .ltorg
 .L_skip_18:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop
 .L_case_7:
     ldr	r0, =str_select_opponent_s_monster_to_switch_to_d

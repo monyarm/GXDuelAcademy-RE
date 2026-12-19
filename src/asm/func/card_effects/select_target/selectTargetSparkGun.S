@@ -85,7 +85,7 @@ SelectTargetSparkGun:
     .ltorg
 .L_skip_4:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop
 .L_skip:
     add	r0, r5, #0

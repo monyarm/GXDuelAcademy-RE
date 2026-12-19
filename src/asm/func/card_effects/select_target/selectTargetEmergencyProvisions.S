@@ -105,7 +105,7 @@ SelectTargetEmergencyProvisions:
     .ltorg
 .L_skip_5:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_4
 .L_case_4:
     movs	r4, #5

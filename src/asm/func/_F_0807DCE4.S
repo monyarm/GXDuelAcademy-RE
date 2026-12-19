@@ -98,7 +98,7 @@ F_0807DCE4:
     add	r0, #1
     strb	r0, [r1, #15]
     movs	r0, #13
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_3
     .ltorg
 .L_skip_2:

@@ -27,7 +27,7 @@ F_080A99A8:
     orr	r1, r0
     strb	r1, [r5, #20]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r1, #1
 .L_skip:
     movs	r0, #16
@@ -50,7 +50,7 @@ F_080A99A8:
     orr	r1, r0
     strb	r1, [r5, #20]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r1, #1
 .L_skip_2:
     cmp	r1, #0
@@ -118,7 +118,7 @@ F_080A99A8:
     strh	r1, [r3, #20]
 .L_skip_9:
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_5:
     ldr	r1, =SysState
     movs	r0, #164
@@ -182,7 +182,7 @@ F_080A99A8:
     bl	F_080E46C0
 .L_skip_11:
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_4:
     ldr	r1, =SysState
     movs	r0, #164

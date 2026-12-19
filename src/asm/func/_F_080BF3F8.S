@@ -59,7 +59,7 @@ F_080BF3F8:
     and	r0, r2
     strb	r0, [r1, #0]
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_4:
     bl	F_080BE888
     b	.L_skip_5
@@ -160,7 +160,7 @@ F_080BF3F8:
     lsr	r0, r0, #28
     bl	F_080BEAC8
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_6:
     ldr	r0, =SysState
     movs	r2, #165
@@ -257,7 +257,7 @@ F_080BF3F8:
     lsr	r0, r0, #28
     bl	F_080BEAC8
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_9:
     ldr	r1, =SysState
     movs	r0, #164
@@ -300,13 +300,13 @@ F_080BF3F8:
     and	r0, r3
     strb	r0, [r1, #0]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_12
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_12:
     ldr	r1, =SysState
     movs	r0, #164
@@ -349,12 +349,12 @@ F_080BF3F8:
     and	r0, r3
     strb	r0, [r1, #0]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_15
     .ltorg
 .L_skip_16:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_15:
     ldr	r1, =SysState
     movs	r0, #164
@@ -397,12 +397,12 @@ F_080BF3F8:
     and	r0, r3
     strb	r0, [r1, #0]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_18
     .ltorg
 .L_skip_19:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_18:
     ldr	r1, =SysState
     movs	r0, #164
@@ -445,12 +445,12 @@ F_080BF3F8:
     and	r0, r3
     strb	r0, [r1, #0]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_21
     .ltorg
 .L_skip_22:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_21:
     ldr	r1, =ScreenWork
     add	r4, r1, #0
@@ -478,7 +478,7 @@ F_080BF3F8:
     cmp	r0, #0
     beq	.L_skip_5
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
     b	.L_return
     .ltorg
@@ -494,7 +494,7 @@ F_080BF3F8:
     orr	r0, r2
     strb	r0, [r4, #0]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_5:
     movs	r0, #0
 .L_return:

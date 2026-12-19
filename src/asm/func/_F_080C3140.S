@@ -398,7 +398,7 @@ F_080C3140:
     beq	.L_skip_24
     bl	F_080C2D40
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_24:
     ldr	r0, =SysState
     movs	r1, #164
@@ -438,12 +438,12 @@ F_080C3140:
     add	r0, #1
     strh	r0, [r1, #18]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_5
     .ltorg
 .L_skip_26:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_5
 .L_skip_25:
     movs	r0, #2
@@ -453,7 +453,7 @@ F_080C3140:
     b	.L_skip_5
 .L_skip_27:
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r7, #1
     mov	r8, r7
     b	.L_skip_5
@@ -520,7 +520,7 @@ F_080C3140:
     add	r0, r5, #0
     bl	F_080C2E00
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_28:
     ldr	r1, =SysState
     movs	r2, #164
@@ -585,7 +585,7 @@ F_080C3140:
     add	r0, r5, #0
     bl	F_080C2E00
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_31:
     ldr	r0, =SysState
     movs	r3, #164
@@ -603,7 +603,7 @@ F_080C3140:
     and	r0, r1
     strh	r0, [r4, #0]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     ldr	r1, =PdaScreen
     ldrh	r0, [r1, #18]
     add	r0, #1
@@ -636,7 +636,7 @@ F_080C3140:
     sub	r0, #1
     strh	r0, [r1, #18]
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_35:
     bl	F_080C2F80
     b	.L_skip_5

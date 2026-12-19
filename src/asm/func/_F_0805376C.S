@@ -52,7 +52,7 @@ F_0805376C:
     cmp	r0, #0
     beq	.L_skip_9
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     add	r0, r5, #0
     add	r1, r4, #0
     bl	F_08051650
@@ -60,7 +60,7 @@ F_0805376C:
     .ltorg
 .L_skip_9:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_8
 .L_skip_5:
     ldr	r4, =str_select_monster_to_switch_5_s_7_to

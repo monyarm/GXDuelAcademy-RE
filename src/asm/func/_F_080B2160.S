@@ -58,13 +58,13 @@ F_080B2160:
     movs	r0, #1
     bl	F_080AE458
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
     b	.L_return
     .ltorg
 .L_skip:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #0
 .L_return:
     pop	{r4, r5, r6}

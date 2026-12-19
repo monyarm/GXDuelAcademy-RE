@@ -75,7 +75,7 @@ F_08088F00:
     strh	r0, [r3, #0]
 .L_skip_5:
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -89,7 +89,7 @@ F_08088F00:
     cmp	r1, r0
     bcc	.L_skip_7
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_return
 .L_skip_7:
     movs	r0, #25
@@ -110,7 +110,7 @@ F_08088F00:
     orr	r0, r1
     strh	r0, [r6, #0]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_6:
     ldr	r1, =CardListParams
     ldr	r0, =0x000007FE

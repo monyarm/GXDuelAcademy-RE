@@ -26,7 +26,7 @@ F_080A8A44:
     bl	F_080AA048
     bl	F_080A9D9C
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     pop	{r0}
     bx	r0
     .ltorg

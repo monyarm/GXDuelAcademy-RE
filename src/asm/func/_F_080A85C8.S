@@ -245,7 +245,7 @@ F_080A85C8:
     bls	.L_skip_14
 .L_case_4:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #0
     b	.L_skip_15
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -276,7 +276,7 @@ F_080A85C8:
     bl	F_080AA048
     bl	F_080A9CCC
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
 .L_skip_15:
     add	sp, #4

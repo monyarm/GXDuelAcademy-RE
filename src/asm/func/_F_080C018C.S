@@ -77,7 +77,7 @@ F_080C018C:
     beq	.L_skip_8
 .L_skip_7:
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_8:
     ldr	r0, =SysState
     movs	r2, #163
@@ -104,7 +104,7 @@ F_080C018C:
     and	r0, r2
     strb	r0, [r1, #4]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_return:
     pop	{r4, r5, r6, r7}
     pop	{r0}

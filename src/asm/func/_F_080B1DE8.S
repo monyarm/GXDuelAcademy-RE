@@ -364,7 +364,7 @@ F_080B1DE8:
     .ltorg
 .L_case_3:
     add	r0, r4, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_return:
     pop	{r4, r5, r6}
     pop	{r0}

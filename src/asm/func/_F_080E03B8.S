@@ -201,7 +201,7 @@ F_080E03B8:
     cmp	r1, #128	@ 0x80
     bls	.L_120
     add	r0, r1, #0
-    bl	F_080DE9F8
+    bl	IsLineEndForbidden
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_120
@@ -292,7 +292,7 @@ F_080E03B8:
     cmp	r1, r0
     ble	.L_150
     add	r0, r3, #0
-    bl	F_080DE8A8
+    bl	IsLineStartForbidden
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_150

@@ -26,7 +26,7 @@ F_080B1A1C:
     movs	r0, #2
     bl	F_080AE458
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_return:
     pop	{r4}
     pop	{r0}

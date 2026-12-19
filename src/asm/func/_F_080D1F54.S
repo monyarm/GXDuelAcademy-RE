@@ -334,7 +334,7 @@ F_080D1F54:
     strb	r0, [r1, #0]
 .L_loop_6:
     movs	r0, #5
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_9
     .ltorg
 .L_case_4:

@@ -197,11 +197,11 @@ F_0807FC98:
     .ltorg
 .L_skip_21:
     movs	r0, #7
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_20
 .L_skip_22:
     movs	r0, #6
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_20
 .L_skip_8:
     ldrb	r3, [r3, #10]
@@ -215,11 +215,11 @@ F_0807FC98:
     b	.L_skip_25
 .L_skip_23:
     movs	r0, #7
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_25
 .L_skip_24:
     movs	r0, #6
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_25:
     ldr	r3, =DuelFieldState
     ldr	r2, [r3, #0]

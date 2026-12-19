@@ -78,7 +78,7 @@ CostCut6284:
     bne	.L_skip_6
 .L_skip_5:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

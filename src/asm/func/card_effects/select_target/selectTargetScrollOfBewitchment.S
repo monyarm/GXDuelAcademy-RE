@@ -86,7 +86,7 @@ SelectTargetScrollOfBewitchment:
     .ltorg
 .L_skip_31:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop_4
 .L_skip_28:
     ldrb	r1, [r4, #0]

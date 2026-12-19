@@ -69,12 +69,12 @@ F_08091B90:
     cmp	r0, r1
     beq	.L_skip_6
     movs	r0, #9
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_5
     .ltorg
 .L_skip_6:
     movs	r0, #8
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_5:
     ldr	r4, =DuelFieldState
     ldrh	r1, [r4, #2]

@@ -112,7 +112,7 @@ F_0809EA88:
     orr	r0, r1
     strb	r0, [r4, #0]
     movs	r0, #19
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

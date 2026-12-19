@@ -214,7 +214,7 @@ F_08009444:
     .ltorg
 .L_skip_15:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_case_2
 .L_skip_13:
     ldr	r1, =0x00005668
@@ -295,13 +295,13 @@ F_08009444:
     orr	r0, r5
     strh	r0, [r7, #28]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     bl	F_08008B94
     b	.L_case_2
     .ltorg
 .L_skip_16:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_case_2
 .L_skip_9:
     ldr	r0, =SysState

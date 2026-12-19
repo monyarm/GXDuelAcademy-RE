@@ -19,7 +19,7 @@ F_080D8F48:
     cmp	r0, #0
     beq	.L_skip_2
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_2:
     ldr	r0, [r4, #112]
     ldr	r1, =~ShopState_unk_70_13_MASK
@@ -47,7 +47,7 @@ F_080D8F48:
     cmp	r0, r5
     beq	.L_skip_4
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_4:
     ldr	r0, [r4, #112]
     ldr	r1, =~ShopState_unk_70_13_MASK
@@ -113,7 +113,7 @@ F_080D8F48:
     strb	r0, [r5, #0]
 .L_skip_7:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     add	r1, r4, #0
     add	r1, #225
     movs	r0, #6
@@ -124,7 +124,7 @@ F_080D8F48:
     .ltorg
 .L_skip_6:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     add	r1, r4, #0
     add	r1, #117
     movs	r0, #127
@@ -145,7 +145,7 @@ F_080D8F48:
     cmp	r0, #0
     beq	.L_skip_9
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     ldr	r0, =ShopState
     add	r2, r0, #0
     add	r2, #117

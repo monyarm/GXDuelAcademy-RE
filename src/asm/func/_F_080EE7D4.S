@@ -42,7 +42,7 @@ F_080EE7D4:
     movs	r0, #60
     strh	r0, [r1, #32]
     movs	r0, #19
-    bl	F_080E6D88
+    bl	PlaySfx
     ldr	r1, =SysState
     ldr	r2, =0x000001F3
     add	r2, r2, r1

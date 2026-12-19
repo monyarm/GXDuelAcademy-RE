@@ -434,7 +434,7 @@ EffectDestroyOpponentMonsterByStat:
     b	.L_skip_2
 .L_skip_26:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop_2
 .L_skip_2:
     movs	r0, #0

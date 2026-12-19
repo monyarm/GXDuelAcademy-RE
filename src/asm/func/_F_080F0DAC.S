@@ -2,7 +2,7 @@
 .thumb
 F_080F0DAC:
     push	{lr}
-    bl	F_080F0D5C
+    bl	RequestSong
     pop	{r0}
     bx	r0
     .hword 0x0000

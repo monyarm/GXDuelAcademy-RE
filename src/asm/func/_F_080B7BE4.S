@@ -35,7 +35,7 @@ F_080B7BE4:
     movs	r0, #3
     bl	F_080AE458
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_2:
     movs	r0, #1
     b	.L_return

@@ -59,7 +59,7 @@ F_0808CC3C:
     strh	r0, [r6, #2]
 .L_skip_6:
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_3:
     movs	r0, #128
     and	r0, r5
@@ -91,7 +91,7 @@ F_0808CC3C:
     strh	r0, [r6, #2]
 .L_skip_10:
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_7:
     movs	r3, #1
     add	r0, r5, #0
@@ -167,7 +167,7 @@ F_0808CC3C:
     add	r0, r3, #0
     strh	r0, [r1, #0]
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

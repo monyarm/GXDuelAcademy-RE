@@ -317,7 +317,7 @@ F_08025D58:
     and	r0, r2
     orr	r0, r1
     strb	r0, [r3, #6]
-    bl	F_080F1D08
+    bl	StopSong
     ldr	r1, =0x00005634
     add	r3, r4, r1
 .L_skip_8:

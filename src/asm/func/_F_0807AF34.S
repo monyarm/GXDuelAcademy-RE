@@ -279,7 +279,7 @@ F_0807AF34:
     cmp	sl, r9
     beq	.L_skip_33
     movs	r0, #4
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_33:
     ldr	r1, =DuelState
     b	.L_skip_34

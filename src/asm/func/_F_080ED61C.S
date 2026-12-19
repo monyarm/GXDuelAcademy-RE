@@ -120,7 +120,7 @@ F_080ED61C:
     ldrh	r0, [r1, #48]
     strh	r0, [r1, #46]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip:
     bl	F_080ED3CC
     bl	F_080EBB70
@@ -204,7 +204,7 @@ F_080ED61C:
     cmp	r0, #1
     bne	.L_skip_11
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     str	r5, [r6, #12]
     movs	r0, #249
     lsl	r0, r0, #1
@@ -232,7 +232,7 @@ F_080ED61C:
     movs	r0, #0
     bl	F_080EC398
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     ldr	r1, =MapScreen
     movs	r0, #0
     str	r0, [r1, #12]
@@ -265,7 +265,7 @@ F_080ED61C:
     lsl	r0, r0, #12
 .L_skip_12:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r3, #249
     lsl	r3, r3, #1
     add	r2, r4, r3

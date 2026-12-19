@@ -75,7 +75,7 @@ F_08009834:
     cmp	r0, #1
     beq	.L_skip_8
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -459,13 +459,13 @@ F_08009834:
     strh	r2, [r0, #0]
 .L_skip_12:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_2
 .L_skip_44:
     movs	r0, #32

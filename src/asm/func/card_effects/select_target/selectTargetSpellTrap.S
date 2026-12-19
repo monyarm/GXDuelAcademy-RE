@@ -189,7 +189,7 @@ SelectTargetSpellTrap:
     bne	.L_skip_8
 .L_skip_14:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_12:
     movs	r0, #0
 .L_return:

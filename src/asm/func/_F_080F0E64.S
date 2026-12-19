@@ -5,7 +5,7 @@ F_080F0E64:
     add	r6, r1, #0
     add	r4, r2, #0
     add	r5, r3, #0
-    bl	F_080F0DA0
+    bl	PlaySong
     ldr	r2, =SoundDriver
     cmp	r4, #3
     ble	.L_skip

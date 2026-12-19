@@ -41,7 +41,7 @@ F_080D36AC:
     orr	r0, r1
     str	r0, [r2, #0]
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -60,7 +60,7 @@ F_080D36AC:
     orr	r0, r1
     str	r0, [r2, #0]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_return:
     pop	{r4, r5}
     pop	{r0}

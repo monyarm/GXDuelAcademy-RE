@@ -204,7 +204,7 @@ F_080A8DC4:
     orr	r1, r2
     strb	r1, [r0, #20]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r3, #1
     mov	r9, r3
 .L_skip_11:
@@ -226,7 +226,7 @@ F_080A8DC4:
     movs	r0, #1
     mov	r9, r0
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_15:
     movs	r0, #1
     ldrh	r4, [r4, #0]
@@ -246,7 +246,7 @@ F_080A8DC4:
     movs	r0, #1
     mov	r9, r0
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_16:
     mov	r1, r9
     cmp	r1, #0

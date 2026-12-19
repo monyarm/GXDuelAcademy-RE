@@ -34,13 +34,13 @@ F_080A97F8:
     strb	r1, [r0, #0]
     bl	F_080A9CCC
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
     b	.L_return
     .ltorg
 .L_skip:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #0
 .L_return:
     pop	{r4, r5}

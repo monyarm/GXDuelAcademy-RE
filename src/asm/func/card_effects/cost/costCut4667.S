@@ -79,7 +79,7 @@ CostCut4667:
     bne	.L_skip_6
 .L_skip_5:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_4
     .ltorg
 .L_skip_6:

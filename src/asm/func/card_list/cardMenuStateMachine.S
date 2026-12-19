@@ -467,7 +467,7 @@ CardMenuStateMachine:
     strb	r0, [r1, #0]
 .L_skip_40:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_7
     .ltorg
 .L_case_26:
@@ -517,7 +517,7 @@ CardMenuStateMachine:
     b	.L_skip_51
 .L_skip_50:
     movs	r0, #5
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_7
     .ltorg
 .L_case_8:
@@ -666,13 +666,13 @@ CardMenuStateMachine:
     bl	F_080B9D58
 .L_skip_51:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_55:
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_case_37
 .L_case_38:
     add	r0, r6, #0

@@ -42,7 +42,7 @@ F_0806AC18:
     cmp	r0, #0
     beq	.L_skip_2
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     ldr	r3, =0x00005641
     add	r5, r6, r3
     movs	r0, #4

@@ -255,13 +255,13 @@ F_080910D8:
     cmp	r0, r1
     beq	.L_skip_19
     movs	r0, #9
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_18
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
     movs	r0, #8
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_18:
     movs	r5, #0
     ldr	r4, =UnkRam_02020C64

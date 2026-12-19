@@ -86,7 +86,7 @@ F_08088494:
     blt	.L_skip_5
 .L_skip_6:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #0
     b	.L_skip_7
 .L_skip_5:
@@ -94,7 +94,7 @@ F_08088494:
     ldr	r1, =0x00000744
     add	r1, sp
     str	r2, [r1, #0]
-    bl	F_080E6D88
+    bl	PlaySfx
     ldr	r3, =0x00000744
     add	r3, sp
     ldr	r2, [r3, #0]

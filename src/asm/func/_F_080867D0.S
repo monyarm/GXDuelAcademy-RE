@@ -134,12 +134,12 @@ F_080867D0:
     beq	.L_skip_15
 .L_skip_14:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_return
     .ltorg
 .L_skip_15:
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_return
 .L_skip_6:
     ldr	r1, =0x000018EC

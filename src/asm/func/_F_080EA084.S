@@ -42,7 +42,7 @@ F_080EA084:
     strb	r0, [r4, #24]
     movs	r6, #1
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip:
     ldr	r1, =SysState
     movs	r0, #164
@@ -86,7 +86,7 @@ F_080EA084:
     strb	r0, [r3, #24]
     movs	r6, #1
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_2:
     ldr	r1, =SysState
     movs	r2, #164
@@ -127,7 +127,7 @@ F_080EA084:
     strb	r0, [r4, #24]
     movs	r6, #1
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_3:
     ldr	r1, =SysState
     movs	r0, #164
@@ -171,7 +171,7 @@ F_080EA084:
     strb	r0, [r4, #24]
     movs	r6, #1
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_4:
     cmp	r6, #0
     beq	.L_skip_5
@@ -282,7 +282,7 @@ F_080EA084:
     strb	r0, [r6, #22]
     bl	F_080E9768
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_8
     .ltorg
 .L_skip_7:
@@ -295,7 +295,7 @@ F_080EA084:
     and	r0, r2
     strh	r0, [r6, #26]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_8
     .ltorg
 .L_skip_6:
@@ -314,7 +314,7 @@ F_080EA084:
     strh	r3, [r0, #30]
     bl	F_080EAF8C
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_8:
     ldr	r3, =TimedDuelScreen
     movs	r0, #32

@@ -5,7 +5,7 @@ extern u8 SoundDriver_[] asm("SoundDriver");
 extern u8 UnkRam_03000D6C[];
 
 void F_080F11B4(s32 a0, u32 a1) {
-    F_080F0F94(a0);
+    StartSfx(a0);
     SoundDriver_[0x388] = a1 & 3;
 }
 

@@ -111,12 +111,12 @@ F_0808EF0C:
     cmp	r0, #0
     beq	.L_skip_11
     movs	r0, #15
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_12
     .ltorg
 .L_skip_11:
     movs	r0, #14
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_12:
     movs	r1, #1
     mov	sl, r1

@@ -163,7 +163,7 @@ EffectInfernoHammer:
     b	.L_skip_2
 .L_skip_12:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop_2
 .L_skip_10:
     ldr	r0, =str_will_you_switch_your_opponent_s_face_up

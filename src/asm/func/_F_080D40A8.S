@@ -104,7 +104,7 @@ F_080D40A8:
     movs	r0, #3
     bl	F_080AE458
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_3:
     movs	r0, #16
     ldrh	r5, [r4, #0]
@@ -129,7 +129,7 @@ F_080D40A8:
     movs	r0, #3
     bl	F_080AE458
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_4:
     ldrh	r1, [r4, #0]
     ldr	r4, .L_pool_12
@@ -302,7 +302,7 @@ F_080D40A8:
     orr	r0, r1
     str	r0, [r4, #0]
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_11
 .L_pool_30:
     .word UnkRam_0203B630
@@ -333,7 +333,7 @@ F_080D40A8:
     and	r0, r1
     str	r0, [r4, #0]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_11:
     ldr	r0, .L_pool_33
     ldr	r4, .L_pool_38

@@ -299,7 +299,7 @@ CostTranscendentWings:
     .ltorg
 .L_skip_16:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_5
 .L_skip_14:
     lsl	r0, r6, #31

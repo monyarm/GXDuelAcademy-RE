@@ -543,7 +543,7 @@ F_080626DC:
     cmp	r0, #0
     beq	.L_skip_28
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r4, #255
     lsl	r1, r5, #5
     ldr	r0, .L_pool_46
@@ -580,7 +580,7 @@ F_080626DC:
     .word 0xFFFF807F
 .L_skip_28:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_27:
     ldr	r1, .L_pool_49
     movs	r3, #164
@@ -598,7 +598,7 @@ F_080626DC:
     cmp	r0, #0
     beq	.L_skip_30
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     ldr	r2, .L_pool_51
     ldr	r0, .L_pool_52
     add	r3, r2, r0
@@ -644,7 +644,7 @@ F_080626DC:
     lsr	r1, r1, #24
     bl	F_08022084
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     ldr	r2, .L_pool_57
     ldr	r3, .L_pool_58
     add	r1, r2, r3

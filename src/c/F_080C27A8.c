@@ -14,7 +14,7 @@ s32 F_080C27A8(void) {
         F_08001E28();
         v1 = 0;
     } else {
-        F_080E6D88(2);
+        PlaySfx(2);
         v1 = 1;
     }
     return v1;

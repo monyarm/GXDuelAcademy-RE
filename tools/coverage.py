@@ -217,6 +217,7 @@ def code_stats(objects, elf=ELF):
         v, _, name = line.split()
         syms[name] = int(v, 16)
     entries = []   # (address, kind, name)
+    missing = []   # sources whose function the ELF does not have: it predates a rename or a new file
     for inc, path in objects:
         if not inc.startswith(('func/', 'c/')):
             continue
@@ -232,6 +233,8 @@ def code_stats(objects, elf=ELF):
                     else 'lib' if '@ stays asm:' in body else 'asm')
         if name in syms:
             entries.append((syms[name], kind, name))
+        elif name:
+            missing.append(name)
     entries.sort()
     out = {k: [0, 0] for k in ('c', 'asm', 'lib', 'arm')}
     largest = []
@@ -243,7 +246,8 @@ def code_stats(objects, elf=ELF):
         if kind == 'asm':
             largest.append((nxt - addr, name))
     named = sum(not ANON_FUNC.match(n) for _, _, n in entries)
-    return {'kinds': out, 'largest_asm': sorted(largest, reverse=True)[:5], 'names': [named, len(entries)]}
+    return {'kinds': out, 'largest_asm': sorted(largest, reverse=True)[:5], 'names': [named, len(entries)],
+            'missing': missing}
 
 
 ANON_FUNC = re.compile(r'_?F_[0-9A-Fa-f]{8}$')
@@ -311,6 +315,9 @@ def report(rep: dict, lit: dict, limit: int) -> str:
                 f'  stays asm: {k["lib"][0]} library functions ({k["lib"][1]} bytes), '
                 f'{k["arm"][0]} ARM-mode ({k["arm"][1]} bytes); largest asm: '
                 + ', '.join(f'{n} {b}' for b, n in code['largest_asm'])]
+        if code.get('missing'):
+            out.append(f'  WARNING: {len(code["missing"])} functions are not in tmp/rebuilt.elf (renamed or new '
+                       f'since the last build; run make): ' + ', '.join(code['missing'][:8]))
     names = rep.get('names')
     if names:
         def share(k):
@@ -365,6 +372,10 @@ def main(argv=None):
     text = report(rep, lit, limit)
     print(text, end='')
     if args.readme:
+        if rep['code'] and rep['code']['missing']:
+            # the counts would be short by those functions: keep the README as it is
+            print(f'coverage: tmp/rebuilt.elf is out of date; not updating {args.readme} (run make)', file=sys.stderr)
+            return 1
         update_readme(args.readme, report(rep, lit, min(10, len(rep['regions']))))
     if args.json:
         with open(args.json, 'w') as fh:
@@ -375,4 +386,4 @@ def main(argv=None):
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

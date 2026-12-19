@@ -17,7 +17,7 @@ F_080F0884:
     cmp	r5, #0
     bne	.L_return
     add	r0, r2, #0
-    bl	F_080EFA64
+    bl	UpdateTracks
     ldr	r4, =UnkRam_0300100C
     movs	r0, #66
     add	r0, r0, r4

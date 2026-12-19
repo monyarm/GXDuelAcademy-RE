@@ -53,7 +53,7 @@ F_080B4F80:
     lsr	r0, r0, #16
     bl	F_080ADF30
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_return:
     pop	{r4, r5, r6}
     pop	{r0}

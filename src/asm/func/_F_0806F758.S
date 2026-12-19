@@ -230,7 +230,7 @@ F_0806F758:
     cmp	r6, #0
     bne	.L_skip_14
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #31
     neg	r0, r0
     mov	r2, r9
@@ -313,7 +313,7 @@ F_0806F758:
     .ltorg
 .L_skip_8:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_4:
     movs	r0, #0
 .L_skip_18:

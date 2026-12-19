@@ -161,7 +161,7 @@ EffectHammerShot:
     .ltorg
 .L_skip_11:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop_4
 .L_skip_4:
     movs	r0, #0

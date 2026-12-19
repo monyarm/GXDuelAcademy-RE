@@ -507,11 +507,11 @@ F_08098AAC:
     orr	r0, r1
     cmp	r2, #143
     ble	.L_skip_37
-    bl	F_080DE8A8
+    bl	IsLineStartForbidden
     cmp	r0, #0
     bne	.L_skip_38
     add	r0, r4, #0
-    bl	F_080DE9F8
+    bl	IsLineEndForbidden
     cmp	r0, #0
     beq	.L_skip_37
 .L_skip_38:

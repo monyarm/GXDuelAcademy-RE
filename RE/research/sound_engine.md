@@ -33,15 +33,15 @@ round sample rates (`0x800` = 10512 Hz for the direct bank; `0xC2D` 16000,
 
 ## Songs
 
-`_F_080F0BEC` starts song n from the table at `0x191970`: 46 records of 36
+`StartSong` starts song n from the table at `0x191970`: 46 records of 36
 bytes = u32 data base (two u16 halves), then 16 u16 track offsets from the
-base (unused tracks share one offset). `F_080F0D5C` requests a song and sets
+base (unused tracks share one offset). `RequestSong` requests a song and sets
 the tempo to 256 (1 delay unit = 1 frame).
 
-`_F_080EFA64` runs the 16 tracks once a frame. Tracks 0-3 drive the GB
+`UpdateTracks` runs the 16 tracks once a frame. Tracks 0-3 drive the GB
 PSG (square 1, square 2, wave, noise; output structs at sp+8 + 12t, written
 to `0x04000062`...`0x0400007C`), tracks 4-15 play PCM through
-`F_080F15E4` -> `SoundNoteInit`. Eight SFX slots (F_080EF2FC) take over
+`PcmNoteOn` -> `SoundNoteInit`. Eight SFX slots (UpdateSfxSlot) take over
 tracks 0-3 and 15-12 while they play.
 
 A track starts with a **delay**, then repeats `command [params] delay`.

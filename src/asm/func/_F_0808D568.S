@@ -54,7 +54,7 @@ F_0808D568:
     add	r0, #1
     strb	r0, [r5, #14]
     movs	r0, #20
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_3
     .ltorg
 .L_skip_2:

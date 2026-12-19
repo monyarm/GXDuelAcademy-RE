@@ -102,7 +102,7 @@ EffectSummonerOfIllusions:
     .ltorg
 .L_skip_6:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop
 .L_case_4:
     ldrb	r6, [r6, #0]

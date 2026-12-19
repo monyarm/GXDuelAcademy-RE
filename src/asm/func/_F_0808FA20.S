@@ -498,7 +498,7 @@ F_0808FA20:
     cmp	r0, #0
     bne	.L_skip_16
     movs	r0, #7
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_16:
     movs	r0, #0
     mov	r8, r0

@@ -80,7 +80,7 @@ F_0806BDE8:
     .ltorg
 .L_skip_6:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_5:
     movs	r0, #0
 .L_return:

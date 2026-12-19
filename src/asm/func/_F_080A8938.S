@@ -11,7 +11,7 @@ F_080A8938:
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #0
     b	.L_return
     .ltorg
@@ -90,7 +90,7 @@ F_080A8938:
     bl	F_080AA048
     bl	F_080A9CCC
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
 .L_return:
     pop	{r3}

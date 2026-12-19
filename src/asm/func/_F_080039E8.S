@@ -13,7 +13,7 @@ F_080039E8:
     cmp	r0, #0
     beq	.L_skip
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
     b	.L_return
     .ltorg

@@ -110,7 +110,7 @@ SelectTargetGroundCollapse:
     b	.L_skip_11
 .L_skip_13:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     and	r5, r4
     lsl	r5, r5, #7
     add	r1, r6, #0
@@ -205,7 +205,7 @@ SelectTargetGroundCollapse:
     cmp	r2, r4
     beq	.L_skip_11
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     add	r0, r7, #0
     add	r1, r4, #0
     bl	F_08051650
@@ -229,7 +229,7 @@ SelectTargetGroundCollapse:
     .ltorg
 .L_skip_11:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_4:
     movs	r0, #0
 .L_return:

@@ -217,7 +217,7 @@ F_080D2E50:
     add	r0, r0, r1
     ldrh	r4, [r0, #0]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     cmp	r4, #0
     bne	.L_skip_11
     bl	F_080D2AF0

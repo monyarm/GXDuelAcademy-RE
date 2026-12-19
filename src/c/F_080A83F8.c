@@ -10,8 +10,8 @@ s32 F_080A83F8(s8 *a0, u8 *a1) {
     v2 = a1;
     while (1) {
         if (*v2 == 0) break;
-        v0 = F_080A83B8(v3);
-        v1 = F_080A83B8(v2);
+        v0 = ReadTextChar(v3);
+        v1 = ReadTextChar(v2);
         if (v0 != v1) {
             v4 = v0 - v1;
             return v4;

@@ -52,13 +52,13 @@ F_080871A8:
     cmp	r0, #0
     beq	.L_skip_4
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_5
 .L_skip_2:
     ldr	r1, =0x000018EC

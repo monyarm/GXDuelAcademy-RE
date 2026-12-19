@@ -178,7 +178,7 @@ F_080E00C4:
     cmp	r3, #128
     bls	.L_skip_23
     add	r0, r3, #0
-    bl	F_080DE9F8
+    bl	IsLineEndForbidden
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_23
@@ -269,7 +269,7 @@ F_080E00C4:
     cmp	r1, r0
     ble	.L_skip_34
     add	r0, r3, #0
-    bl	F_080DE8A8
+    bl	IsLineStartForbidden
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_34

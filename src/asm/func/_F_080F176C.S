@@ -32,7 +32,7 @@ F_080F1798:
 .L_loop:
     add	r0, r5, #0
 F_080F17A4:
-    bl	F_080EFA64
+    bl	UpdateTracks
     ldrh	r1, [r6, #0]
     add	r0, r7, #0
     and	r0, r1
@@ -50,7 +50,7 @@ F_080F17A4:
     mov	r2, sl
     ldr	r3, [sp, #32]
     bl	F_080F0E64
-    bl	F_080F0BEC
+    bl	StartSong
     movs	r1, #0
     strb	r1, [r6, #0]
     ldr	r2, =0x0000037E
@@ -61,7 +61,7 @@ F_080F17A4:
     .ltorg
 .L_loop_2:
     add	r0, r5, #0
-    bl	F_080EFA64
+    bl	UpdateTracks
 .L_skip_2:
     sub	r4, #1
     cmp	r4, #0

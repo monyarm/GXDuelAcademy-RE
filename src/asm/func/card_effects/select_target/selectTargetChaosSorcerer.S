@@ -69,7 +69,7 @@ SelectTargetChaosSorcerer:
     .ltorg
 .L_skip_5:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_4:
     ldr	r1, =SysState
     movs	r0, #164

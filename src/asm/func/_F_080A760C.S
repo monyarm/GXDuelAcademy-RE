@@ -65,7 +65,7 @@ F_080A760C:
     ldrh	r0, [r5, #34]
     bl	F_080A4AAC
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_6:
     ldr	r1, =SysState
     movs	r0, #164
@@ -93,7 +93,7 @@ F_080A760C:
     ldrh	r0, [r5, #34]
     bl	F_080A4AAC
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_7:
     movs	r0, #1
     bl	F_080A4980
@@ -125,7 +125,7 @@ F_080A760C:
     strh	r0, [r5, #34]
     bl	F_080A44A0
     movs	r0, #27
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_10:
     ldr	r1, =SysState
     movs	r0, #164
@@ -148,7 +148,7 @@ F_080A760C:
     strh	r0, [r5, #34]
     bl	F_080A44A0
     movs	r0, #27
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_11
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -177,7 +177,7 @@ F_080A760C:
     ldrh	r0, [r5, #34]
     bl	F_080A4AAC
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_12:
     ldr	r1, =SysState
     movs	r2, #164
@@ -201,7 +201,7 @@ F_080A760C:
     ldrh	r0, [r5, #34]
     bl	F_080A4AAC
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_13:
     movs	r0, #0
     bl	F_080A4980

@@ -59,7 +59,7 @@ F_08094ABC:
     orr	r0, r1
     strh	r0, [r6, #2]
     movs	r0, #25
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_7
     .ltorg
 .L_skip:

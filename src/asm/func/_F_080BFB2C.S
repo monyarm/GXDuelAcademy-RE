@@ -591,7 +591,7 @@ F_080BFB2C:
     add	r0, r4, #0
     bl	CardDisplayRenderer
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_20:
     ldr	r2, =SysState
     movs	r4, #164
@@ -622,7 +622,7 @@ F_080BFB2C:
     bl	F_080B8B58
 .L_loop_2:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_4
     .ltorg
 .L_skip_21:
@@ -683,7 +683,7 @@ F_080BFB2C:
     and	r0, r1
     str	r0, [r2, #0]
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

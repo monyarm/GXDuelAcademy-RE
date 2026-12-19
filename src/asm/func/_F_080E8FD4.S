@@ -149,7 +149,7 @@ F_080E8FD4:
     movs	r2, #1
     bl	F_080E46C0
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -227,7 +227,7 @@ F_080E8FD4:
     movs	r2, #1
     bl	F_080E46C0
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_3:
     ldr	r1, =SysState
     movs	r3, #164
@@ -251,7 +251,7 @@ F_080E8FD4:
     strb	r1, [r0, #14]
     movs	r5, #1
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_17:
     bl	F_080E845C
     add	r0, r5, #0

@@ -159,7 +159,7 @@ SelectTargetMetamorphosis:
     str	r0, [r4, #0]
 .L_skip_9:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop
     .ltorg
 .L_skip_6:

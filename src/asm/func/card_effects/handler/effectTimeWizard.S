@@ -427,7 +427,7 @@ EffectTimeWizard:
     .ltorg
 .L_skip_16:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop_4
 .L_case_5:
     ldr	r0, =str_select_monster_in_the_list_to_special_su_3

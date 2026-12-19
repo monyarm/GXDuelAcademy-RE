@@ -401,7 +401,7 @@ F_0807081C:
     .word 0xFFFE01FF
 .L_skip_12:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_10
 .L_case_6:
     ldr	r5, .L_pool_41

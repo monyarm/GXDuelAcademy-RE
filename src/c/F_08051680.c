@@ -11,7 +11,7 @@ struct P15
 void F_0801ABF0(s32, s32);
 void F_080220D4(s32);
 s32 DrawDialogueNumber(s32, u16, s32);
-s32 F_080E6D88(s32);
+s32 PlaySfx(s32);
 void F_08051650(u8 *p, u8 v);
 
 s32 EffectRockBombardment(u8 *a0);
@@ -22,7 +22,7 @@ void F_08051650(u8 *p, u8 v);
 
 s32 F_08051680(u8 *p, u32 v) {
     if ((p[0] & 1) == 0) {
-        F_080E6D88(1);
+        PlaySfx(1);
     }
     DrawDialogueNumber((p[0] & 1) ? 0x8001 : 1, v, 1);
     F_08051650(p, v);

@@ -1,12 +1,12 @@
-.file "_F_080DE8A8.S"
+.file "isLineStartForbidden.S"
 .thumb
-F_080DE8A8:
+IsLineStartForbidden:
     push	{r4, lr}
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     ldr	r4, =font_codes
     add	r0, r2, #0
-    bl	F_080DE640
+    bl	FindGlyph
     lsl	r0, r0, #1
     add	r0, r0, r4
     ldrh	r1, [r0, #0]

@@ -103,7 +103,7 @@ EffectPatroid:
     .ltorg
 .L_skip_8:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_7
 .L_case_3:
     ldr	r4, =str_you_will_see_the_details_of_the_card_5_s_2

@@ -113,7 +113,7 @@ SelectTargetCut5009:
     cmp	r0, r1
     bne	.L_skip_12
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_9
     lsl	r0, r4, #3
     lsl	r0, r4, #3

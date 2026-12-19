@@ -68,7 +68,7 @@ F_080A9358:
     movs	r2, #0
     bl	F_080E46C0
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_3:
     movs	r0, #2
     ldrh	r5, [r5, #0]
@@ -86,7 +86,7 @@ F_080A9358:
     cmp	r0, #0
     bne	.L_skip_6
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_4
     .ltorg
 .L_skip_6:
@@ -95,7 +95,7 @@ F_080A9358:
     strb	r0, [r4, #0]
     bl	F_080A8530
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_4
 .L_skip_5:
     bl	F_080A8938

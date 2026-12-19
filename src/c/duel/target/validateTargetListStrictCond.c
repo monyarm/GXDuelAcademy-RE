@@ -10,7 +10,7 @@ struct E
 };
 
 s32 ValidateTargetList(s32, s32, s32, s32, s32);
-s32 F_080E6D88(s32);
+s32 PlaySfx(s32);
 s32 DrawDialogueNumber(s32, u16, s32);
 void F_08051650(u8 *p, u8 v);
 

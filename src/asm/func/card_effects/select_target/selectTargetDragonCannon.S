@@ -341,7 +341,7 @@ SelectTargetDragonCannon:
     b	.L_skip_13
 .L_skip_32:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_23:
     movs	r0, #0
 .L_return_2:

@@ -155,11 +155,11 @@ F_0807D24C:
     .ltorg
 .L_skip_14:
     movs	r0, #7
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_16
 .L_skip_15:
     movs	r0, #6
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_16:
     ldr	r2, =DuelFieldState
     movs	r0, #0

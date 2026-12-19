@@ -115,7 +115,7 @@ F_0808BA5C:
     .ltorg
 .L_skip_9:
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
 .L_return:
     pop	{r4}

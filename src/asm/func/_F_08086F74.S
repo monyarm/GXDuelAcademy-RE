@@ -98,7 +98,7 @@ F_08086F74:
     movs	r3, #0
     bl	F_080B2508
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
     b	.L_return
     .ltorg

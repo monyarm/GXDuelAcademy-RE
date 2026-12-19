@@ -31,7 +31,7 @@ F_080A89F8:
     bl	F_080AA048
     bl	F_080A9D9C
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     pop	{r0}
     bx	r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool

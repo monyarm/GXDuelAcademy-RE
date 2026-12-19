@@ -33,7 +33,7 @@ F_080E99C0:
     strb	r0, [r3, #22]
     movs	r5, #1
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -49,7 +49,7 @@ F_080E99C0:
     orr	r1, r0
     strb	r1, [r3, #23]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip:
     ldr	r1, =SysState
     movs	r0, #164
@@ -82,7 +82,7 @@ F_080E99C0:
     strb	r0, [r4, #22]
     movs	r5, #1
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -97,7 +97,7 @@ F_080E99C0:
     orr	r1, r0
     strb	r1, [r4, #23]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_3:
     cmp	r5, #0
     beq	.L_skip_5
@@ -135,7 +135,7 @@ F_080E99C0:
     bl	__modsi3
     bl	F_080C8A08
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_7
     .ltorg
 .L_skip_6:
@@ -162,7 +162,7 @@ F_080E99C0:
     movs	r0, #0
     bl	F_080EA6E4
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_7:
     movs	r0, #1
     bl	F_080EAFB0

@@ -149,7 +149,7 @@ F_0808233C:
     cmp	r0, #0
     bne	.L_skip_5
     movs	r0, #18
-    bl	F_080E6D88
+    bl	PlaySfx
     cmp	r7, #20
     bne	.L_skip_5
     movs	r0, #17

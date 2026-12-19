@@ -19,6 +19,6 @@ void F_080F1CC4(u8 a0) {
 
 void F_080F1CD4(u16 a0);
 
-void F_080F1CF0(void);
+void StopSfx(void);
 
-void F_080F1D08(void);
+void StopSong(void);

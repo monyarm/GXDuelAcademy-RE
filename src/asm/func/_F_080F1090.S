@@ -33,7 +33,7 @@ F_080F1090:
     blt	.L_return
 .L_skip:
     add	r0, r6, #0
-    bl	F_080F0F94
+    bl	StartSfx
 .L_return:
     pop	{r4, r5, r6}
     pop	{r0}

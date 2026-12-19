@@ -245,7 +245,7 @@ EffectGatlingDragon:
     .ltorg
 .L_skip_26:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop_3
 .L_skip_8:
     movs	r0, #0

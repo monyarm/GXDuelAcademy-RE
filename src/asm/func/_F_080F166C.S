@@ -25,7 +25,7 @@ F_080F166C:
     movs	r6, #129
 .L_loop:
     add	r0, r4, #0
-    bl	F_080EFA64
+    bl	UpdateTracks
     ldrh	r1, [r5, #0]
     add	r0, r6, #0
     and	r0, r1
@@ -40,8 +40,8 @@ F_080F16AA:
     cmp	r7, #0
     blt	.L_skip_2
     add	r0, r7, #0
-    bl	F_080F0DA0
-    bl	F_080F0BEC
+    bl	PlaySong
+    bl	StartSong
     movs	r1, #0
     strb	r1, [r5, #0]
     ldr	r2, =0x0000037E
@@ -58,7 +58,7 @@ F_080F16AA:
     add	r6, r1, #0
 .L_loop_2:
     add	r0, r4, #0
-    bl	F_080EFA64
+    bl	UpdateTracks
     ldrh	r0, [r5, #0]
     and	r0, r6
     cmp	r0, #0
@@ -69,7 +69,7 @@ F_080F16AA:
 .L_loop_3:
     ldr	r6, [r4, #24]
     add	r0, r4, #0
-    bl	F_080EFA64
+    bl	UpdateTracks
     ldr	r0, [r4, #24]
     cmp	r0, r6
     blt	.L_skip_3
@@ -100,7 +100,7 @@ F_080F16AA:
     movs	r7, #129
 F_080F172A:
     add	r0, r4, #0
-    bl	F_080EFA64
+    bl	UpdateTracks
     ldrh	r1, [r5, #0]
     add	r0, r7, #0
     and	r0, r1

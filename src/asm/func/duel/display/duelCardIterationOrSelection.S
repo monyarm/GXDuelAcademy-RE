@@ -121,7 +121,7 @@ DuelCardIterationOrSelection:
     add	r2, r5, #0
     bl	F_080B148C
     movs	r0, #5
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
     b	.L_skip_4
     .ltorg

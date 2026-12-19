@@ -173,7 +173,7 @@ EffectMultiply:
     cmp	r0, #0
     beq	.L_skip_13
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_13
 .L_case_2:
     ldr	r0, =0x000007C7

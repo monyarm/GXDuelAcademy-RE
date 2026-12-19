@@ -132,7 +132,7 @@ SelectTargetBlastJuggler:
     b	.L_return
 .L_skip_9:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_5
 .L_skip_6:
     ldr	r0, =str_select_2nd_monster_to_destroy

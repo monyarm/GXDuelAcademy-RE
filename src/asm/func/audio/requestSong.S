@@ -1,6 +1,6 @@
-.file "_F_080F0D5C.S"
+.file "requestSong.S"
 .thumb
-F_080F0D5C:
+RequestSong:
     push	{r4, r5, lr}
     ldr	r2, =SoundDriver
     ldr	r4, =SoundDriver_unk_366

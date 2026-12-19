@@ -285,7 +285,7 @@ SelectTargetTakeControl:
     cmp	r4, #131
     beq	.L_skip_27
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_19
     .ltorg
 .L_skip_27:
@@ -304,7 +304,7 @@ SelectTargetTakeControl:
     b	.L_return
 .L_skip_28:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_19:
     movs	r0, #0
 .L_return:

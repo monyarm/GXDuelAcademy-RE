@@ -449,11 +449,11 @@ F_080BA834:
     cmp	r0, #143
     ble	.L_skip_35
     add	r0, r1, #0
-    bl	F_080DE8A8
+    bl	IsLineStartForbidden
     cmp	r0, #0
     bne	.L_skip_36
     add	r0, r4, #0
-    bl	F_080DE9F8
+    bl	IsLineEndForbidden
     cmp	r0, #0
     beq	.L_skip_35
 .L_skip_36:

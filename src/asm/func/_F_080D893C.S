@@ -53,7 +53,7 @@ F_080D893C:
     str	r1, [r2, #0]
 .L_loop_2:
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_2
     .ltorg
 .L_skip_4:
@@ -168,7 +168,7 @@ F_080D893C:
     .ltorg
 .L_skip_8:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_7:
     ldr	r1, =SysState
     movs	r7, #164
@@ -228,7 +228,7 @@ F_080D893C:
     .ltorg
 .L_skip_10:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_9:
     ldr	r1, =SysState
     movs	r0, #164
@@ -417,7 +417,7 @@ F_080D893C:
     sub	r1, r1, r0
     str	r1, [r4, #0]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_15
     .hword 0x0000
     lsl	r0, r0, #1
@@ -426,7 +426,7 @@ F_080D893C:
     .ltorg
 .L_skip_16:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_15:
     ldr	r1, =SysState
     movs	r0, #164
@@ -499,12 +499,12 @@ F_080D893C:
     str	r1, [r3, #0]
     movs	r0, #0
 .L_skip_14:
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_17
     .ltorg
 .L_skip_18:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_17:
     ldr	r1, =SysState
     movs	r2, #164
@@ -544,7 +544,7 @@ F_080D893C:
     strb	r1, [r0, #0]
 .L_skip_21:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_19:
     ldr	r0, =SysState
     movs	r5, #164
@@ -606,7 +606,7 @@ F_080D893C:
     movs	r0, #9
     strb	r0, [r1, #0]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_22:
     ldrh	r1, [r7, #0]
     movs	r0, #2
@@ -614,7 +614,7 @@ F_080D893C:
     cmp	r0, #0
     beq	.L_skip_23
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     bl	F_080D9980
     ldr	r2, =ShopState
     add	r1, r2, #0
@@ -628,7 +628,7 @@ F_080D893C:
     movs	r0, #8
     strb	r0, [r1, #0]
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_2
     .ltorg
 .L_skip_23:
@@ -687,11 +687,11 @@ F_080D893C:
     .ltorg
 .L_skip_25:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_2
 .L_skip_24:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     bl	F_080D9980
     ldr	r0, =ShopState
     add	r2, r0, #0
@@ -702,7 +702,7 @@ F_080D893C:
     movs	r1, #10
     strb	r1, [r0, #0]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_2:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

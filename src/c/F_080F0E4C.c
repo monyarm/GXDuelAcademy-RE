@@ -7,6 +7,6 @@ struct Off0
     s32 m16;
 };
 void F_080F0E4C(s32 a0, u32 a1) {
-    F_080F0DA0();
+    PlaySong();
     ((struct Off0 *)&SoundDriver)->m16 = a1;
 }

@@ -233,14 +233,14 @@ SelectTargetDonZaloog:
     beq	.L_skip_17
 .L_loop_3:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_case_5
     lsl	r6, r1, #0
     lsl	r6, r1, #0
     .ltorg
 .L_skip_17:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop_2
 .L_case_7:
     ldr	r0, =0x00FE00FE
@@ -256,7 +256,7 @@ SelectTargetDonZaloog:
     cmp	r0, #0
     bne	.L_loop_3
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop_2
     .ltorg
 .L_case_8:
@@ -274,7 +274,7 @@ SelectTargetDonZaloog:
     cmp	r0, #0
     bne	.L_loop_3
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

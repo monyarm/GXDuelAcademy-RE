@@ -129,7 +129,7 @@ EffectApprenticeMagician:
     .ltorg
 .L_skip_30:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_29
 .L_skip_19:
     ldr	r0, =EffectContext

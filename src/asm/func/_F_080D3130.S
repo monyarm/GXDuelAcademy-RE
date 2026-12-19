@@ -315,7 +315,7 @@ F_080D3130:
     orr	r0, r1
     str	r0, [r2, #0]
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #0
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -491,7 +491,7 @@ F_080D3130:
     beq	.L_skip_18
     bl	F_080D50C4
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_18:
     ldr	r2, =SysState
     movs	r1, #164
@@ -537,7 +537,7 @@ F_080D3130:
     str	r0, [r2, #0]
 .L_skip_20:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_return
     .ltorg
 .L_skip_21:
@@ -589,7 +589,7 @@ F_080D3130:
     orr	r0, r1
     str	r0, [r2, #0]
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_return:
     pop	{r3, r4, r5}
     mov	r8, r3

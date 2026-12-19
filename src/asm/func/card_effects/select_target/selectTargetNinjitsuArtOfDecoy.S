@@ -85,7 +85,7 @@ SelectTargetNinjitsuArtOfDecoy:
     .ltorg
 .L_skip_4:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_2:
     movs	r0, #0
 .L_skip_5:

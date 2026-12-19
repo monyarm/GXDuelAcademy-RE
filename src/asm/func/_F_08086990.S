@@ -33,7 +33,7 @@ F_08086990:
     movs	r3, #0
     bl	F_080B2508
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_return
 .L_skip_3:
     ldr	r3, =CardListData

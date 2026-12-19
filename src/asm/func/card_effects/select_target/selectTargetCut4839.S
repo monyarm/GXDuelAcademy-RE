@@ -107,7 +107,7 @@ SelectTargetCut4839:
     .ltorg
 .L_skip_7:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_5
 .L_case_5:
     ldr	r0, =str_select_opponent_s_monster_to_destroy

@@ -312,7 +312,7 @@ F_0807D41C:
     movs	r0, #0
     strh	r0, [r2, #6]
     movs	r0, #5
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_5
     .ltorg
 .L_skip_2:

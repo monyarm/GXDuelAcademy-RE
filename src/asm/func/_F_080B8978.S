@@ -116,7 +116,7 @@ F_080B8978:
     bl	F_080B8B58
 .L_skip_6:
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     pop	{r4, r5, r6}
     pop	{r1}
     bx	r1

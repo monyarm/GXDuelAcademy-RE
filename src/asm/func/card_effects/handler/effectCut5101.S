@@ -57,7 +57,7 @@ EffectCut5101:
     cmp	r0, #0
     beq	.L_loop
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop
 .L_case_7:
     ldr	r0, =str_select_1_spell_trap_card_in_your_hand
@@ -72,7 +72,7 @@ EffectCut5101:
     cmp	r0, #0
     beq	.L_loop_2
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop_2
 .L_case_5:
     ldr	r0, =str_select_another_spell_trap_card_in_your_h
@@ -87,7 +87,7 @@ EffectCut5101:
     cmp	r0, #0
     beq	.L_loop_3
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop_3
 .L_case_3:
     add	r7, r5, #0

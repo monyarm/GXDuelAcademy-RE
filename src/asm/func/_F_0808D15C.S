@@ -47,7 +47,7 @@ F_0808D15C:
     add	r0, #1
     strb	r0, [r1, #14]
     movs	r0, #19
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_loop_2:
     movs	r0, #0
     b	.L_return

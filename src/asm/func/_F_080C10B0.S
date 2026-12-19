@@ -88,7 +88,7 @@ F_080C10B0:
     lsr	r0, r0, #27
     bl	F_080C0AA4
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_4:
     movs	r0, #16
     ldrh	r1, [r4, #0]
@@ -113,7 +113,7 @@ F_080C10B0:
     lsr	r0, r0, #27
     bl	F_080C0AA4
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_5:
     ldrh	r1, [r4, #0]
     movs	r3, #1
@@ -226,7 +226,7 @@ F_080C10B0:
     b	.L_skip_13
 .L_skip_12:
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
     b	.L_return
 .L_skip_8:
@@ -242,7 +242,7 @@ F_080C10B0:
 .L_skip_13:
     strb	r0, [r4, #4]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_2
 .L_skip_11:
     movs	r0, #15
@@ -255,7 +255,7 @@ F_080C10B0:
     and	r0, r3
     strb	r0, [r4, #4]
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_2:
     movs	r0, #0
 .L_return:

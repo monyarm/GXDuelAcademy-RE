@@ -76,7 +76,7 @@ F_080860B8:
     cmp	r1, r4
     bne	.L_skip_9
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_3:
     movs	r0, #0
     b	.L_return

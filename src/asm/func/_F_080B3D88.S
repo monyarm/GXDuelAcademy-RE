@@ -151,13 +151,13 @@ F_080B3D88:
     beq	.L_skip_10
 .L_skip_9:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_case_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_case_2
 .L_case_3:
     bl	F_080B22B0

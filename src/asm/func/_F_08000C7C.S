@@ -44,7 +44,7 @@ F_08000C7C:
     cmp	r0, #0
     beq	.L_skip_8
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     ldrb	r0, [r4, #7]
     sub	r0, #1
     strb	r0, [r4, #7]
@@ -74,7 +74,7 @@ F_08000C7C:
     cmp	r1, r0
     bge	.L_skip_10
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     ldrb	r0, [r4, #7]
     add	r0, #1
     strb	r0, [r4, #7]
@@ -98,7 +98,7 @@ F_08000C7C:
     cmp	r0, #0
     beq	.L_skip_11
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #16
     neg	r0, r0
     ldrb	r2, [r4, #24]
@@ -117,7 +117,7 @@ F_08000C7C:
     cmp	r0, #0
     beq	.L_skip_5
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     ldrb	r0, [r4, #6]
     strb	r0, [r4, #7]
     movs	r0, #16

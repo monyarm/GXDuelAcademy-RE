@@ -78,7 +78,7 @@ F_0800C090:
     orr	r0, r1
     strb	r0, [r6, #2]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_3:
     movs	r0, #1
     ldrh	r4, [r4, #0]
@@ -269,7 +269,7 @@ F_0800C090:
     orr	r0, r1
     strb	r0, [r6, #2]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_15:
     movs	r0, #1
     ldrh	r4, [r4, #0]
@@ -746,7 +746,7 @@ F_0800C090:
     bl	F_08026E2C
 .L_loop:
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     bl	.L_F_0800DAFE
     .ltorg
 .L_skip_46:
@@ -2566,7 +2566,7 @@ F_0800C090:
 .L_F_0800D760:
     movs	r0, #1
 .L_F_0800D762:
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_F_0800D766:
     movs	r0, #0
     b	.L_skip_178

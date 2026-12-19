@@ -1,6 +1,6 @@
-.file "_F_080F0BEC.S"
+.file "startSong.S"
 .thumb
-F_080F0BEC:
+StartSong:
     push	{r4, r5, r6, lr}
     bl	F_080F091C
     ldr	r5, =SoundDriver

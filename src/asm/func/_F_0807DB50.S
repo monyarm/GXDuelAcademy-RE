@@ -9,7 +9,7 @@ F_0807DB50:
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #10
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip:
     ldr	r0, =OBJ_VRAM + 0x4000
     lsl	r1, r5, #11

@@ -68,7 +68,7 @@ F_080A7828:
     orr	r1, r2
     strb	r1, [r0, #0]
     movs	r0, #22
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -83,7 +83,7 @@ F_080A7828:
     orr	r1, r2
     strb	r1, [r0, #0]
     movs	r0, #23
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

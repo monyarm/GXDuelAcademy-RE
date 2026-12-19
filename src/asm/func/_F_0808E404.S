@@ -150,7 +150,7 @@ F_0808E404:
     cmp	r0, #64
     bls	.L_skip_2
     movs	r0, #30
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #0
     strh	r0, [r6, #10]
     ldrb	r0, [r5, #15]

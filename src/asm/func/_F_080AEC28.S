@@ -204,7 +204,7 @@ F_080AEC28:
     b	.L_skip_8
 .L_skip_9:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #0
     b	.L_return
 .L_skip_8:
@@ -212,7 +212,7 @@ F_080AEC28:
     bl	F_080B8B58
     bl	F_080B9B90
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
 .L_return:
     pop	{r4, r5, r6}

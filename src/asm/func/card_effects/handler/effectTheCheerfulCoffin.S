@@ -113,7 +113,7 @@ EffectTheCheerfulCoffin:
     cmp	r0, #20
     bhi	.L_skip_9
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     ldrb	r5, [r5, #0]
     lsl	r0, r5, #31
     lsr	r0, r0, #31
@@ -130,7 +130,7 @@ EffectTheCheerfulCoffin:
     .ltorg
 .L_skip_9:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop
 .L_skip_2:
     movs	r0, #0

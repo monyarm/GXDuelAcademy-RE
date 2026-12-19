@@ -47,12 +47,12 @@ F_080B4934:
     cmp	r0, #0
     beq	.L_skip_2
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_3
     .ltorg
 .L_skip_2:
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_3:
     movs	r0, #1
     b	.L_return

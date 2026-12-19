@@ -138,7 +138,7 @@ F_080BB228:
     .ltorg
 .L_case_6:
     add	r0, r6, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_case_7
 .L_case_3:
     sub	r0, r6, #1
@@ -177,11 +177,11 @@ F_080BB228:
     .word .L_case_11
 .L_case_10:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_case_9
 .L_case_8:
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_case_9
 .L_case_11:
     ldr	r3, =CardListData

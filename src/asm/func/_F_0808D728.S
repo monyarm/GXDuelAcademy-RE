@@ -173,7 +173,7 @@ F_0808D728:
     cmp	r0, #0
     bne	.L_case_7
     movs	r0, #16
-    bl	F_080E6D88
+    bl	PlaySfx
     ldrh	r0, [r4, #14]
     add	r0, #1
     strh	r0, [r4, #14]

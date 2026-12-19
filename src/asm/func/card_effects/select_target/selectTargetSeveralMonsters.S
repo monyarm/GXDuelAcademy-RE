@@ -253,7 +253,7 @@ SelectTargetSeveralMonsters:
     .ltorg
 .L_skip_16:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_6
 .L_skip_9:
     ldr	r0, =str_will_you_return_another_monster_to_the_h
@@ -268,7 +268,7 @@ SelectTargetSeveralMonsters:
     .ltorg
 .L_skip_15:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_6:
     movs	r0, #0
 .L_skip_11:

@@ -17,7 +17,7 @@ F_080C6B94:
     .ltorg
 .L_skip:
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
 .L_return:
     pop	{r1}

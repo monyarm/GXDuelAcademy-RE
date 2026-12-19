@@ -111,7 +111,7 @@ SelectTargetBlastMagician:
     .ltorg
 .L_skip_8:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_4
 .L_skip_5:
     ldr	r0, =PromptState

@@ -327,7 +327,7 @@ F_080AEE08:
     .ltorg
 .L_skip_20:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #0
     b	.L_return
 .L_skip_29:
@@ -335,7 +335,7 @@ F_080AEE08:
     bl	F_080B8B58
     bl	F_080B9B90
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
 .L_return:
     pop	{r3}

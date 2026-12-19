@@ -88,7 +88,7 @@ F_0807D9F4:
     cmp	r4, #0
     bne	.L_skip_7
     movs	r0, #5
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_7:
     add	r4, r7, #0
     add	r4, #76

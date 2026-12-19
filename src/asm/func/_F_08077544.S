@@ -825,7 +825,7 @@ F_08077544:
     add	r0, r6, r1
     strh	r4, [r0, #0]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     add	r1, r4, #0
     movs	r0, #1
     movs	r2, #1
@@ -901,7 +901,7 @@ F_08077544:
     b	.L_skip_85
 .L_skip_73:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
     add	r1, r4, #0
     movs	r2, #1
@@ -1059,7 +1059,7 @@ F_08077544:
     cmp	r0, #0
     beq	.L_skip_85
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
     add	r1, r4, #0
     movs	r2, #1
@@ -1087,7 +1087,7 @@ F_08077544:
     .ltorg
 .L_skip_85:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_F_08077F52
 .L_case_12:
     mov	r0, r9

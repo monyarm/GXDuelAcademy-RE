@@ -114,11 +114,11 @@ F_08098504:
     cmp	r0, r7
     blt	.L_skip_8
     add	r0, r1, #0
-    bl	F_080DE8A8
+    bl	IsLineStartForbidden
     cmp	r0, #0
     bne	.L_skip_9
     add	r0, r6, #0
-    bl	F_080DE9F8
+    bl	IsLineEndForbidden
     cmp	r0, #0
     beq	.L_skip_8
 .L_skip_9:

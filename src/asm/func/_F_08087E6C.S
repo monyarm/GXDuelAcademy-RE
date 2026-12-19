@@ -523,7 +523,7 @@ F_08087E6C:
     bl	F_08085D34
 .L_skip_37:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_case_5
     .ltorg
 .L_case_19:
@@ -624,7 +624,7 @@ F_08087E6C:
     and	r0, r7
     strh	r0, [r1, #0]
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_case_23:
     movs	r0, #1
     b	.L_skip_9
@@ -634,7 +634,7 @@ F_08087E6C:
     movs	r0, #1
     bl	F_0808596C
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_case_5
 .L_case_30:
     ldr	r0, =DuelState

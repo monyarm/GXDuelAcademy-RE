@@ -169,7 +169,7 @@ F_08080A44:
     strb	r0, [r2, #15]
 .L_skip_15:
     movs	r0, #13
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_9
 .L_skip_10:
     ldr	r4, =DuelFieldState + 0x4C

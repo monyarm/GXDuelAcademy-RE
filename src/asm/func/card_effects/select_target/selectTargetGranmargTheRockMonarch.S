@@ -103,7 +103,7 @@ SelectTargetGranmargTheRockMonarch:
     cmp	r0, #0
     beq	.L_skip_7
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_4
     .hword 0x0000
     lsl	r2, r2, #3
@@ -111,7 +111,7 @@ SelectTargetGranmargTheRockMonarch:
     .ltorg
 .L_skip_7:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_6:
     movs	r0, #0
 .L_skip_5:

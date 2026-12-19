@@ -20,7 +20,7 @@ F_080F0DF4:
     beq	.L_return
 .L_skip:
     add	r0, r2, #0
-    bl	F_080F0DA0
+    bl	PlaySong
 .L_return:
     pop	{r0}
     bx	r0

@@ -19,7 +19,7 @@ F_080D85C4:
     cmp	r0, #0
     beq	.L_skip_2
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_2:
     ldr	r0, [r4, #112]
     ldr	r1, =~ShopState_unk_70_13_MASK
@@ -47,7 +47,7 @@ F_080D85C4:
     cmp	r0, r5
     beq	.L_skip_4
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_4:
     ldr	r0, [r4, #112]
     ldr	r1, =~ShopState_unk_70_13_MASK
@@ -99,7 +99,7 @@ F_080D85C4:
     movs	r0, #5
     strb	r0, [r1, #0]
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -122,7 +122,7 @@ F_080D85C4:
     movs	r0, #8
     strb	r0, [r1, #0]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
     b	.L_return
     .ltorg
@@ -156,7 +156,7 @@ F_080D85C4:
     add	r0, #225
     strb	r5, [r0, #0]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_7:
     movs	r0, #0
 .L_return:

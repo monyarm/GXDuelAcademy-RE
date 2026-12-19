@@ -87,14 +87,14 @@ F_080AF19C:
     bl	F_080B8B58
     bl	F_080B9B90
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #0
 .L_return:
     pop	{r4, r5, r6}

@@ -46,7 +46,7 @@ F_080AF0E8:
     cmp	r0, #0
     bne	.L_skip_4
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #0
     b	.L_return
 .L_skip_4:
@@ -72,7 +72,7 @@ F_080AF0E8:
     bl	F_080B8B58
     bl	F_080B9B90
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
 .L_return:
     pop	{r4, r5, r6}

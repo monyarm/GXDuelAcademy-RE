@@ -52,7 +52,7 @@ F_080DEC9C:
     lsl	r4, r6, #24
     lsr	r4, r4, #24
     orr	r4, r7
-    bl	F_080DE640
+    bl	FindGlyph
     add	r3, r0, #0
     mov	r0, r8
     add	r1, r4, #0

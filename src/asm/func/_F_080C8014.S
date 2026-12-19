@@ -43,13 +43,13 @@ F_080C8014:
     orr	r0, r1
     strb	r0, [r4, #8]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_9
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_9
 .L_skip_7:
     movs	r0, #2
@@ -59,7 +59,7 @@ F_080C8014:
     movs	r0, #3
     strb	r0, [r4, #0]
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_4
 .L_skip_10:
     movs	r0, #1
@@ -76,7 +76,7 @@ F_080C8014:
     b	.L_skip_9
 .L_skip_11:
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     ldrb	r0, [r4, #1]
     add	r0, #1
     b	.L_skip_13
@@ -85,7 +85,7 @@ F_080C8014:
     cmp	r0, #0
     beq	.L_skip_9
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_4
 .L_skip:
     bl	F_080C6EF8

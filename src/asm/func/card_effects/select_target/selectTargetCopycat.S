@@ -82,7 +82,7 @@ SelectTargetCopycat:
     .ltorg
 .L_skip_5:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_4:
     movs	r0, #0
 .L_return:
@@ -175,7 +175,7 @@ SelectTargetCopycat:
     .ltorg
 .L_skip_13:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop
 .L_skip_10:
     ldr	r0, =str_which_points_will_you_increase_by_700

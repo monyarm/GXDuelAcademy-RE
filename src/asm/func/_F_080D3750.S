@@ -77,7 +77,7 @@ F_080D3750:
     beq	.L_skip_8
 .L_skip_7:
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_8:
     ldr	r0, =SysState
     movs	r2, #163
@@ -102,7 +102,7 @@ F_080D3750:
     and	r0, r2
     str	r0, [r1, #0]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_return:
     pop	{r4, r5, r6, r7}
     pop	{r0}

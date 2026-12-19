@@ -202,7 +202,7 @@ F_08087BDC:
     bl	F_080B2508
 .L_case_8:
     add	r0, r5, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_return:
     pop	{r4, r5}
     pop	{r0}

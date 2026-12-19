@@ -237,7 +237,7 @@ SelectTargetOjamaKing:
     cmp	r4, #0
     beq	.L_skip_15
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r4, #1
     mov	r0, r8
     lsl	r6, r0, #7
@@ -288,7 +288,7 @@ SelectTargetOjamaKing:
     .ltorg
 .L_skip_15:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop
 .L_skip_4:
     movs	r0, #1

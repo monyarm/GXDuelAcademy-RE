@@ -30,7 +30,7 @@ F_080C40C8:
     orr	r1, r0
     strb	r1, [r3, #0]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip:
     ldr	r1, =SysState
     movs	r2, #164
@@ -72,7 +72,7 @@ F_080C40C8:
     orr	r0, r1
     strb	r0, [r4, #0]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_2:
     ldr	r1, =SysState
     movs	r0, #164
@@ -105,7 +105,7 @@ F_080C40C8:
     orr	r1, r0
     strb	r1, [r3, #0]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_5
     .ltorg
 .L_skip_6:
@@ -141,7 +141,7 @@ F_080C40C8:
     orr	r1, r0
     strb	r1, [r3, #0]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_7
     .ltorg
 .L_skip_8:
@@ -199,7 +199,7 @@ F_080C40C8:
     orr	r0, r1
     strb	r0, [r3, #0]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_9
 .L_skip_14:
     ldrb	r1, [r3, #1]
@@ -213,7 +213,7 @@ F_080C40C8:
     orr	r0, r5
     strb	r0, [r3, #1]
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_9:
     bl	F_080C40B4
     ldr	r0, =SysState
@@ -239,7 +239,7 @@ F_080C40C8:
 .L_skip_18:
     movs	r0, #2
 .L_skip_17:
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
 .L_return:
     pop	{r4, r5, r6}

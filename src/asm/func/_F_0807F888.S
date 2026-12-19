@@ -363,7 +363,7 @@ F_0807F888:
     cmp	r0, r1
     beq	.L_skip_45
     movs	r0, #4
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_45:
     ldr	r1, =DuelState
     b	.L_skip_46

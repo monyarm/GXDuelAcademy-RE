@@ -17,7 +17,7 @@ F_080F18CE:
     .ltorg
 F_080F18E0:
     add	r0, r5, #0
-    bl	F_080EFA64
+    bl	UpdateTracks
 .L_skip_2:
     sub	r4, #1
 F_080F18E8:

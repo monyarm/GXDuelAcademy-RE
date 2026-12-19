@@ -93,7 +93,7 @@ F_08084460:
     cmp	r7, #5
     beq	.L_skip_6
     movs	r0, #17
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_6:
     ldr	r0, [r5, #0]
     and	r0, r6

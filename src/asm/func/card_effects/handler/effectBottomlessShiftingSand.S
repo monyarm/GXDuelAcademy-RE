@@ -378,7 +378,7 @@ EffectBottomlessShiftingSand:
     .ltorg
 .L_skip_22:
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_21:
     movs	r0, #126
     b	.L_skip_20

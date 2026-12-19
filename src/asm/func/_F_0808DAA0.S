@@ -159,7 +159,7 @@ F_0808DAA0:
     bne	.L_skip_13
 .L_skip_7:
     movs	r0, #22
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_13
     .ltorg
 .L_skip_12:
@@ -169,7 +169,7 @@ F_0808DAA0:
     cmp	r0, #8
     bne	.L_skip_13
     movs	r0, #23
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_13:
     ldr	r1, =DuelFieldState
     ldrh	r0, [r1, #6]

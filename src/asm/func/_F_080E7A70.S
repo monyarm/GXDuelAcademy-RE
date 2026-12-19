@@ -99,7 +99,7 @@ F_080E7A70:
     cmp	r0, #0
     beq	.L_skip_4
     movs	r0, #2
-    bl	F_080E6D88
+    bl	PlaySfx
     ldr	r2, =0x000001F3
     add	r1, r4, r2
     movs	r0, #63
@@ -219,7 +219,7 @@ F_080E7A70:
     cmp	r0, #0
     beq	.L_loop
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r1, #250
     lsl	r1, r1, #1
     add	r3, r4, r1
@@ -836,7 +836,7 @@ F_080E7A70:
     cmp	r0, #6
     bne	.L_skip_49
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
 .L_skip_15:
     movs	r0, #250
     lsl	r0, r0, #1

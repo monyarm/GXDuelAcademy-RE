@@ -1,6 +1,6 @@
-.file "_F_080E6D88.S"
+.file "playSfx.S"
 .thumb
-F_080E6D88:
+PlaySfx:
     push	{lr}
     ldr	r1, =SysState
     movs	r3, #128
@@ -13,7 +13,7 @@ F_080E6D88:
     cmp	r3, r1
     beq	.L_return
     strh	r1, [r2, #0]
-    bl	F_080F0F94
+    bl	StartSfx
 .L_return:
     pop	{r0}
     bx	r0

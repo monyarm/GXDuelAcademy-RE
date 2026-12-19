@@ -1,6 +1,6 @@
-.file "_F_080EFA64.S"
+.file "updateTracks.S"
 .thumb
-F_080EFA64:
+UpdateTracks:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -1421,35 +1421,35 @@ F_080EFA64:
     mov	r0, r9
     movs	r1, #0
     add	r2, sp, #8
-    bl	F_080EF2FC
+    bl	UpdateSfxSlot
     add	r2, sp, #20
     mov	r0, r9
     movs	r1, #1
-    bl	F_080EF2FC
+    bl	UpdateSfxSlot
     add	r2, sp, #32
     mov	r0, r9
     movs	r1, #2
-    bl	F_080EF2FC
+    bl	UpdateSfxSlot
     add	r2, sp, #44
     mov	r0, r9
     movs	r1, #3
-    bl	F_080EF2FC
+    bl	UpdateSfxSlot
     add	r2, sp, #188
     mov	r0, r9
     movs	r1, #4
-    bl	F_080EF2FC
+    bl	UpdateSfxSlot
     add	r2, sp, #176
     mov	r0, r9
     movs	r1, #5
-    bl	F_080EF2FC
+    bl	UpdateSfxSlot
     add	r2, sp, #164
     mov	r0, r9
     movs	r1, #6
-    bl	F_080EF2FC
+    bl	UpdateSfxSlot
     add	r2, sp, #152
     mov	r0, r9
     movs	r1, #7
-    bl	F_080EF2FC
+    bl	UpdateSfxSlot
     ldrh	r0, [r5, #0]
     cmp	r0, #0
     bne	.L_skip_111
@@ -1739,7 +1739,7 @@ F_080EFA64:
     str	r0, [sp, #4]
     add	r0, r4, #0
     ldr	r3, [sp, #220]
-    bl	F_080F15E4
+    bl	PcmNoteOn
 .L_skip_132:
     movs	r0, #32
     and	r0, r5

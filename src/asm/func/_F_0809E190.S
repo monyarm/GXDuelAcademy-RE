@@ -27,7 +27,7 @@ F_0809E190:
     orr	r0, r1
     strb	r0, [r2, #0]
     add	r0, r3, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #0
 .L_return:
     pop	{r1}

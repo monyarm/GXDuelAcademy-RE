@@ -103,7 +103,7 @@ F_0808897C:
     bl	Adds4RegistersInStackAndReturns
     bl	JustReturnsToo
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #0
     b	.L_return
     .ltorg
@@ -139,7 +139,7 @@ F_0808897C:
     bl	F_080888C0
     bl	F_08088D88
     movs	r0, #0
-    bl	F_080E6D88
+    bl	PlaySfx
     movs	r0, #1
 .L_return:
     pop	{r3}

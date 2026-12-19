@@ -39,7 +39,7 @@ F_080B3FC8:
     movs	r3, #0
     bl	F_080B2508
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_case_4
 .L_case:
     ldr	r0, =UnkRam_0203B520

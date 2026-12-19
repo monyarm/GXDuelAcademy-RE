@@ -42,7 +42,7 @@ F_080D5DF8:
     movs	r0, #0
     strh	r0, [r4, #22]
     movs	r0, #1
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_case_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -62,7 +62,7 @@ F_080D5DF8:
     cmp	r0, #0
     beq	.L_skip
     movs	r0, #22
-    bl	F_080E6D88
+    bl	PlaySfx
     ldr	r0, =0xFFFFF00F
     ldrh	r2, [r4, #18]
     and	r0, r2
@@ -72,7 +72,7 @@ F_080D5DF8:
     .ltorg
 .L_skip:
     movs	r0, #23
-    bl	F_080E6D88
+    bl	PlaySfx
     ldr	r0, =0xFFFFF00F
     ldrh	r1, [r4, #18]
     and	r0, r1

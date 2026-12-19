@@ -41,7 +41,7 @@ EffectCut5435:
     cmp	r0, #0
     beq	.L_loop
     movs	r0, #3
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_loop
 .L_skip_3:
     movs	r0, #1

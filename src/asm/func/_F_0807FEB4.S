@@ -436,7 +436,7 @@ F_0807FEB4:
     strb	r0, [r4, #10]
 .L_skip_27:
     movs	r0, #5
-    bl	F_080E6D88
+    bl	PlaySfx
     b	.L_skip_2
 .L_case_4:
     ldr	r6, =UnkRam_020214E0
