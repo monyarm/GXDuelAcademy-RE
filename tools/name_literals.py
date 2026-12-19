@@ -278,8 +278,10 @@ UNK_END = '@ ---- end of unidentified RAM ----'
 def placeholders(dry_run: bool) -> int:
     path = os.path.join(paths.ASM_DIR, 'const.inc')
     text = open(path).read()
+    at = None
     if UNK_START in text:
-        text = text[:text.index(UNK_START)] + text[text.index(UNK_END) + len(UNK_END) + 1:]
+        at = text.index(UNK_START)
+        text = text[:at] + text[text.index(UNK_END) + len(UNK_END) + 1:]
     known = {int(v, 16) for v in re.findall(r'^\.equ\s+\w+,\s*(0x0[23][0-9A-Fa-f]{6})\b', text + open(GBA_INC).read(), re.M)}
     used = set()
     for p in files():
@@ -292,6 +294,9 @@ def placeholders(dry_run: bool) -> int:
                     used |= {int(x.strip(), 16) for x in m[2].partition('@')[0].split(',')
                              if re.match(r'^0x0[23][0-9A-Fa-f]{6}$', x.strip())}
             used |= {int(v, 16) for v in re.findall(r'\bUnkRam_([0-9A-F]{8})\b', t)}
+    # the C files link against the placeholders too (`extern u8 UnkRam_X[];`)
+    for p in glob.glob(os.path.join(paths.C_DIR, '**', '*.c'), recursive=True):
+        used |= {int(v, 16) for v in re.findall(r'\bUnkRam_([0-9A-F]{8})\b', open(p).read())}
     new = sorted(v for v in used - known if _is_ram(v))
     for p in files():      # earlier placeholders for values that are not RAM addresses -> numbers again
         if os.path.exists(p):
@@ -303,7 +308,10 @@ def placeholders(dry_run: bool) -> int:
     block = [UNK_START] + [f'.equ UnkRam_{v:08X}, 0x{v:08X}' for v in new] + [UNK_END]
     if not dry_run:
         with open(path, 'w') as f:
-            f.write(text.rstrip('\n') + '\n\n' + '\n'.join(block) + '\n')
+            if at is None:
+                f.write(text.rstrip('\n') + '\n\n' + '\n'.join(block) + '\n')
+            else:       # in place
+                f.write(text[:at] + '\n'.join(block) + '\n' + text[at:])
     print(f'{len(new)} UnkRam_ placeholders')
     return ram(dry_run)
 
@@ -362,11 +370,24 @@ def _writes(line: str) -> str | None:
     return None
 
 
-def field_offsets(lines: list, ram_names: dict, ram_values: dict, offsets: dict) -> list:
+def field_offsets(lines: list, ram_names: dict, ram_values: dict, offsets: dict, strides: dict = None) -> list:
     """[(line index, new literal)] for `ldr rO, =N` whose N is added to a register holding
     a RAM block's address (`ldr rB, =Block`, a few lines before, not changed since):
-    `Name - Block` when Block + N is a named RAM address, else `Block_<field>` when a
-    field of Block's struct starts at N."""
+    `Name - Block` when Block + N has a real RAM name, else `Block_<field>` when a field of
+    Block's struct starts at N (`STRIDE * k + Block_<field>` in element k of a block declared
+    as an array, STRIDES: {block: (stride name, stride, count)}), else `UnkRam_X - Block`."""
+    strides = strides or {}
+
+    def field(blk, n):
+        if n in offsets.get(blk, {}):
+            return offsets[blk][n]
+        if blk in strides:
+            name, size, count = strides[blk]
+            k, off = divmod(n, size)
+            if 0 < k < count and off in offsets.get(blk, {}):
+                return f'{name} + {offsets[blk][off]}' if k == 1 else f'{name} * {k} + {offsets[blk][off]}'
+        return None
+
     # like tools/ram_inventory.py: no control flow (a register keeps its block across
     # labels inside the function), r0-r3/r12 die at calls, `mov` copies
     base, out = {}, []
@@ -405,10 +426,11 @@ def field_offsets(lines: list, ram_names: dict, ram_values: dict, offsets: dict)
                     if blk:
                         target = ram_values[blk] + n
                         name = ram_names.get(target)
-                        if name and name != blk:
+                        f = field(blk, n)
+                        if name and name != blk and not (f and name.startswith('UnkRam_')):
                             out.append((i, f'{name} - {blk}'))
-                        elif n in offsets.get(blk, {}):
-                            out.append((i, offsets[blk][n]))
+                        elif f:
+                            out.append((i, f))
                     break
                 if re.search(rf'\b{reg}\b', t):
                     break
@@ -566,8 +588,48 @@ def masks(dry_run: bool) -> int:
         done += len(hits)
         if hits and not dry_run:
             open(path, 'w').write('\n'.join(lines))
+    tables = word_tables()
+    for path in sorted(glob.glob(os.path.join(paths.FUNC_DIR, '**', '*.S'), recursive=True)):
+        lines = open(path).read().split('\n')
+        hits = same_pool_spelling(lines, table_masks(lines, tables, bits), values)
+        for i, lit in hits:
+            m = POOL.match(lines[i])
+            lines[i] = m[1] + lit + m[4]
+        done += len(hits)
+        if hits and not dry_run:
+            open(path, 'w').write('\n'.join(lines))
     print(f'{done} bitfield masks named')
     return 0
+
+
+def word_tables() -> dict:
+    """{ROM table label: [struct, ...]} from the `/* table: <label> ...` comments of the struct
+    headers: tables of packed words whose fields the code masks out (card_stats: CardStats)."""
+    out = {}
+    for h in sorted(glob.glob(os.path.join(paths.INCLUDE_DIR, 'structs', '*.h'))):
+        text = open(h).read()
+        for t in re.findall(r'/\* table: (\w+)', text):
+            out[t] = re.findall(r'^struct (\w+)\s*$', text, re.M)
+    return out
+
+
+def table_masks(lines: list, tables: dict, bits: dict) -> list:
+    """[(line index, new literal)] for `ldr rM, =N` in a function that loads a word table
+    (word_tables), N being one of its structs' field masks and the next use of rM (within 8
+    lines) an `and` (a table is read only, so no complement for a write)."""
+    used = {t for t in tables if any(re.search(rf'=\s*{t}\s*$', l.split('@')[0]) for l in lines)}
+    cands = [c for t in used for st in tables[t] for c in bits.get(st, {}).get(0, ())]
+    out = []
+    for i, raw in enumerate(lines):
+        m = re.match(r'\s*ldr\s+(\w+),\s*=\s*(0x[0-9A-Fa-f]+|\d+)\s*(?:@.*)?$', raw)
+        if not m or not cands:
+            continue
+        v = int(m[2], 0)
+        name = next((f'{n}_MASK' for _, _, mask, n in cands if v == mask), None)
+        use = next((l for l in lines[i + 1:i + 9] if re.search(rf'\b{m[1]}\b', l.split('@')[0])), '')
+        if name and re.match(rf'\s*ands?\s+\w+,\s*(?:\w+,\s*)?{m[1]}\b', use):
+            out.append((i, name))
+    return out
 
 
 def same_pool_spelling(lines: list, hits: list, values: dict) -> list:
@@ -614,13 +676,28 @@ def fields(dry_run: bool) -> int:
     values = dict(cv)
     for names in offsets.values():
         values.update({n: off for off, n in names.items()})
+    # blocks declared as arrays (`extern struct T Block[k];`): offsets into element 1.. too
+    strides = {}
+    for h in glob.glob(os.path.join(paths.INCLUDE_DIR, 'structs', '*.h')):
+        for t, blk, k in re.findall(r'^extern struct (\w+) (\w+)\[(\d+)\];', open(h).read(), re.M):
+            size = structs.layout().get(t, {}).get('size')
+            name = next((n for n, v in sorted(cv.items()) if n.endswith('_SIZE') and v == size), None)
+            if name:
+                strides[blk] = (name, size, int(k))
     done = 0
     for path in sorted(glob.glob(os.path.join(paths.FUNC_DIR, '**', '*.S'), recursive=True)):
-        lines = open(path).read().split('\n')
-        hits = same_pool_spelling(lines, field_offsets(lines, ram_names, ram_values, offsets), values)
+        orig = open(path).read().split('\n')
+        # placeholder spellings (`UnkRam_X - Block`) are looked at again: a field may name them now
+        lines = [re.sub(r'=\s*(UnkRam_\w+) - (\w+)(?=\s*(?:@|$))',
+                        lambda m: f'={cv[m[1]] - cv[m[2]]:#x}' if m[1] in cv and m[2] in cv else m[0], l) for l in orig]
+        hits = same_pool_spelling(lines, field_offsets(lines, ram_names, ram_values, offsets, strides), values)
+        hits = [(i, lit) for i, lit in hits if POOL.match(orig[i]) or not orig[i].split('=', 1)[1].strip().startswith(lit)]
+        lines = list(orig)
         for i, lit in hits:
-            m = POOL.match(lines[i])
+            m = POOL.match(re.sub(r'=\s*(UnkRam_\w+) - (\w+)(?=\s*(?:@|$))',
+                                  lambda m: f'={cv[m[1]] - cv[m[2]]:#x}', orig[i]))
             lines[i] = m[1] + lit + m[4]
+        hits = [h for h in hits if lines[h[0]] != orig[h[0]]]
         done += len(hits)
         if hits and not dry_run:
             open(path, 'w').write('\n'.join(lines))

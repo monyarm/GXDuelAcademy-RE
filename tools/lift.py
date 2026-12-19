@@ -150,7 +150,8 @@ def write_consts() -> None:
     undefined in the target object, i.e. relocations, which is what the extern
     declarations in asmlift's C compile to."""
     obj = os.path.join(OUT, 'consts.o')
-    subprocess.run(AS + ['-o', obj, '-'], input='.include "const.inc"\n', text=True, check=True)
+    subprocess.run(AS + ['-o', obj, '-'], input='.include "const.inc"\n.include "struct_offsets.inc"\n',
+                   text=True, check=True)
     lines, every = [], []
     # hardware names are plain numbers too: src/include/gba.h spells them as constant addresses
     hw = set(re.findall(r'^\.equ (\w+),', open(os.path.join(paths.ASM_DIR, 'gba.inc')).read(), re.M))
@@ -226,20 +227,29 @@ def m2c_result(stem: str) -> dict:
         return {'m2c': f'error: {e}'}
     if m is None:
         return {'m2c': None}
-    ours = open(os.path.join(d, 'out.c')).read()
+    return adopt_draft(stem, 'm2c', m)
+
+
+def adopt_draft(stem: str, tool: str, m: int) -> dict:
+    """Weigh a fallback decompiler's draft tmp/lift/STEM/TOOL.c (score M) against asmlift's
+    out.c: a match replaces out.c (asmlift's kept as asmlift.c); a better score than asmlift's
+    and than the --loop start tmp/lift/best/STEM.c (or C where there was none) becomes that start."""
+    d = os.path.join(OUT, stem)
+    ours = open(os.path.join(d, 'out.c')).read() if os.path.exists(os.path.join(d, 'out.c')) else ''
     a = score(stem, ours) if ours.strip() else None
-    text = open(os.path.join(d, 'm2c.c')).read()
+    text = open(os.path.join(d, tool + '.c')).read()
     if m == 0:
-        open(os.path.join(d, 'asmlift.c'), 'w').write(ours)
+        if not os.path.exists(os.path.join(d, 'asmlift.c')):
+            open(os.path.join(d, 'asmlift.c'), 'w').write(ours)
         open(os.path.join(d, 'out.c'), 'w').write(text)
-        return {'m2c': 0, 'asmlift': a, 'status': 'match', 'compiler': 'old_agbcc', 'source': 'm2c'}
+        return {tool: 0, 'asmlift': a, 'status': 'match', 'compiler': 'old_agbcc', 'source': tool}
     best = os.path.join(OUT, 'best', stem + '.c')
     if a is None or m < a:
         old = open(best).read() if os.path.exists(best) else ''
         if not old.strip() or (score(stem, strip_marks(old), *file_build_text(old)) or 1 << 30) > m:
             os.makedirs(os.path.dirname(best), exist_ok=True)
             open(best, 'w').write(text)
-    return {'m2c': m, 'asmlift': a}
+    return {tool: m, 'asmlift': a}
 
 
 M2C = os.path.join(ROOT, 'tools', 'm2c', 'm2c.py')
@@ -295,38 +305,260 @@ def expand_m2c_fields(text: str) -> str:
 def m2c_draft(stem: str):
     """m2c's C for STEM (its `gba` target on in.s, our headers and prototypes as context,
     --valid-syntax): tmp/lift/STEM/m2c.c, with an `extern u8 X[];` for each symbol the asm
-    loads that the headers do not declare and the m2c macros it uses.  Its score, None if it
-    does not compile (m2c failed or left something C cannot take, e.g. `sp` as an array)."""
+    loads that the headers do not declare and the m2c macros it uses, repaired until old_agbcc
+    takes it (m2c_repair); if it will not, again with m2c's --no-switches, then --gotos-only.
+    Its score, None if no version compiles."""
     d = os.path.join(OUT, stem)
     asm = open(os.path.join(d, 'in.s')).read()
-    have = header_items()
+    have = header_items() | gba_macros()
     syms = sorted(x for x in set(re.findall(r'=\s*([A-Za-z_]\w*)', asm)) | set(re.findall(r'\.word\s+([A-Za-z_]\w*)', asm))
                   if x not in have and not re.search(rf'\b{x}\s*\(', m2c_context()))
     externs = ''.join(f'extern u8 {x}[];\n' for x in syms)
+    frame = re.search(r'^\s*sub\s+sp,\s*#(\w+)', asm, re.M)
     import tempfile
-    with tempfile.TemporaryDirectory(dir=d) as tmp:
-        ctx, src = os.path.join(tmp, 'ctx.c'), os.path.join(tmp, 'in.s')
-        open(ctx, 'w').write(m2c_context() + externs)
-        open(src, 'w').write('.syntax unified\n' + asm)
-        try:
-            p = subprocess.run([sys.executable, M2C, '-t', 'gba', '--valid-syntax', '--context', ctx, src],
-                               capture_output=True, text=True, timeout=120)
-        except subprocess.TimeoutExpired:
-            return None
-    if p.returncode or 'Decompilation failure' in p.stdout:
-        return None
-    body = []
-    for l in p.stdout.splitlines():   # m2c's own declarations: the headers and EXTERNS have them
-        if not l.startswith((' ', '\t', '}')) and l.rstrip().endswith((';', '*/')) and \
-                (l.startswith('extern ') or '/* extern */' in l or re.search(r'\b(\w+)\s*(?:\[.*\])?;$', l)
-                 and re.search(r'\b(\w+)\s*(?:\[.*\])?;$', l)[1] in have):
+    for extra in ([], ['--no-switches'], ['--gotos-only']):
+        with tempfile.TemporaryDirectory(dir=d) as tmp:
+            ctx, src = os.path.join(tmp, 'ctx.c'), os.path.join(tmp, 'in.s')
+            open(ctx, 'w').write(m2c_context() + externs)
+            open(src, 'w').write('.syntax unified\n' + asm)
+            try:
+                p = subprocess.run([sys.executable, M2C, '-t', 'gba', '--valid-syntax', *extra, '--context', ctx, src],
+                                   capture_output=True, text=True, timeout=120)
+            except subprocess.TimeoutExpired:
+                continue
+        if p.returncode or 'Decompilation failure' in p.stdout:
             continue
-        body.append(l)
-    text = expand_m2c_fields('\n'.join(body).strip() + '\n')
-    macros = ''.join(v + '\n' for k, v in m2c_macros().items() if re.search(rf'\b{k}\b', text))
-    c = macros + externs + '\n' + text
-    open(os.path.join(d, 'm2c.c'), 'w').write(c)
+        body = []
+        for l in p.stdout.splitlines():   # m2c's own declarations: the headers and EXTERNS have them
+            if not l.startswith((' ', '\t', '}')) and l.rstrip().endswith((';', '*/')) and \
+                    (l.startswith('extern ') or '/* extern */' in l or re.search(r'\b(\w+)\s*(?:\[.*\])?;$', l)
+                     and re.search(r'\b(\w+)\s*(?:\[.*\])?;$', l)[1] in have):
+                continue
+            body.append(l)
+        text = m2c_fixups(expand_m2c_fields('\n'.join(body).strip() + '\n'), frame[1] if frame else None)
+        macros = ''.join(v + '\n' for k, v in m2c_macros().items() if re.search(rf'\b{k}\b', text))
+        c = m2c_repair(macros + externs + '\n' + text)
+        if c is not None:
+            open(os.path.join(d, 'm2c.c'), 'w').write(c)
+            return score(stem, c)
+    return None
+
+
+@functools.lru_cache(maxsize=None)
+def gba_macros() -> frozenset:
+    """The names gba.h #defines (an `extern u8 VRAM[];` would clash with its macro)."""
+    return frozenset(re.findall(r'#define\s+(\w+)', open(os.path.join(paths.INCLUDE_DIR, 'gba.h')).read()))
+
+
+def m2c_fixups(text: str, frame) -> str:
+    """The rewrites every m2c draft needs before agbcc takes it: byte arithmetic on a symbol's
+    address (m2c's `&Block + 0x5610` would step in whole structs), `u8 *` for the `void *`
+    temporaries it dereferences, and `sp` (the stack used as data) as a local array of the
+    function's frame size (FRAME, from its `sub sp, #N`)."""
+    text = re.sub(r'\bvoid \*(?=\s*\w+;|\))', 'u8 *', text)
+    text = re.sub(r'(?<![\w)])&(\w+)(\.\w+)?(?=\s*[+-])', lambda m: f'((u8 *)&{m[1]}{m[2] or ""})', text)
+    text = re.sub(r'\(&(\w+)\s*\+', r'((u8 *)&\1 +', text)
+    if frame and re.search(r'\bsp\b', text.split('{', 1)[-1]):
+        text = re.sub(r'(\)\s*\{\n)', lambda m: m[1] + f'    u8 sp[{frame}];\n', text, count=1)
+    return text
+
+
+def m2c_repair(c: str, rounds: int = 12):
+    """C with old_agbcc's errors fixed line by line where the fix is mechanical (a cast for
+    an integer dereferenced or mixed with a pointer, a declaration for an undeclared temporary,
+    a null for m2c's reference to a jump-table label); None if it still does not compile."""
+    lines = c.split('\n')
+    for _ in range(rounds):
+        errs = compile_errors('\n'.join(lines))
+        if not errs:
+            return '\n'.join(lines)
+        changed, done = False, set()
+        for i, msg in errs:
+            if i in done or not 0 <= i < len(lines):
+                continue
+            done.add(i)
+            s = lines[i]
+            m = re.search(r"`(\w+)' undeclared", msg)
+            if 'unary *' in msg:
+                s = re.sub(r'(?<![\w)\]])\*\((?!\s*(?:const\s+)?(?:unsigned\s+)?\w+\s*\*+\s*\))', '*(s32 *)(', s)
+            elif m:
+                heads = [k for k in range(i) if re.match(r'^\w.*\)\s*\{\s*$', lines[k])]
+                if heads:
+                    lines.insert(heads[-1] + 1, f'    s32 {m[1]};')
+                    changed = True
+                    break
+            elif '.L' in s:
+                s = re.sub(r'&\.L\w+', '(u8 *)0', s)
+            elif 'void' in msg:
+                s = re.sub(r'\bvoid \*', 'u8 *', s.replace('(void *)', '(u8 *)'))
+            elif 'incompatible types' in msg or 'invalid operands' in msg:
+                s = re.sub(r'(?<![\w)\]])&(\w+)\b(?!\s*\.)', r'(s32)&\1', s)
+            if s != lines[i]:
+                lines[i], changed = s, True
+        if not changed:
+            return None
+    return '\n'.join(lines) if not compile_errors('\n'.join(lines)) else None
+
+
+def compile_errors(c: str) -> list:
+    """old_agbcc's errors for the C text C as (0-based line in C, message); [] if it compiles."""
+    head = '#include "global.h"\n#include "ram.h"\n'
+    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-x', 'c', '-I', paths.INCLUDE_DIR, '-'],
+                         input=head + c, capture_output=True, text=True)
+    if pre.returncode:
+        return [(-1, pre.stderr)]
+    p = subprocess.run([os.path.join(ROOT, 'tools', 'agbcc', 'bin', 'old_agbcc'), '-mthumb-interwork', '-O2', '-o', '/dev/null'],
+                       input=pre.stdout, capture_output=True, text=True)
+    errs = [(int(m[1]) - 1 - head.count('\n'), m[2]) for m in re.finditer(r'^(?:<stdin>|stdin):(\d+): (?!warning)(.*)$', p.stderr, re.M)]
+    return errs or ([(-1, p.stderr)] if p.returncode else [])
+
+
+GHIDRA = os.path.join(ROOT, 'tmp', 'ghidra')
+GHIDRA_SCRIPT = os.path.join(ROOT, 'tools', 'ghidra')
+GHIDRA_PROGRAM = 'original.gba'
+
+
+def ghidra_batch(stems: list) -> None:
+    """Decompile STEMS with headless Ghidra (`ghidra-analyzeHeadless`, nixpkgs `ghidra`) into
+    tmp/ghidra/out/STEM.c (.err when it fails): one JVM for the whole batch. The first run
+    imports original.gba raw at 0x08000000 (ARM v4t, no auto-analysis) into the project
+    tmp/ghidra/GXDA, which tools/ghidra/DecompileFunctions.java gives the RAM blocks, Thumb
+    mode and every function start of the sources; each run names the symbols from
+    tmp/rebuilt.elf first, so the output uses the decomp's names."""
+    os.makedirs(os.path.join(GHIDRA, 'out'), exist_ok=True)
+    nm = subprocess.run(['arm-none-eabi-nm', os.path.join(ROOT, 'tmp', 'rebuilt.elf')],
+                        capture_output=True, text=True, check=True).stdout
+    addr = {}
+    for l in nm.splitlines():
+        p = l.split()
+        if len(p) == 3 and not p[2].startswith('.') and p[1] in 'TtDdRrBbAa':
+            addr.setdefault(p[2], int(p[0], 16))
+    open(os.path.join(GHIDRA, 'symbols.txt'), 'w').write(''.join(f'{a:08x} {n}\n' for n, a in addr.items()))
+    starts = set()
+    for s in paths.func_sources():
+        m = re.search(r'^([A-Za-z_]\w*):', open(src_path(s)).read(), re.M)
+        if m and m[1] in addr and '\n.arm' not in open(src_path(s)).read():
+            starts.add(addr[m[1]] & ~1)
+    for f in glob.glob(os.path.join(ROOT, 'src', 'c', '**', '*.c'), recursive=True):
+        n = os.path.basename(f)[:-2]
+        if n in addr:
+            starts.add(addr[n] & ~1)
+    open(os.path.join(GHIDRA, 'funcs.txt'), 'w').write(''.join(f'{a:08x}\n' for a in sorted(starts)))
+    jobs = []
+    for s in stems:
+        m = re.search(r'^([A-Za-z_]\w*):', open(os.path.join(OUT, s, 'in.s')).read(), re.M)
+        if m and m[1] in addr:
+            jobs.append(f'{s} {addr[m[1]] & ~1:08x}\n')
+    open(os.path.join(GHIDRA, 'jobs.txt'), 'w').write(''.join(jobs))
+    fresh = not os.path.exists(os.path.join(GHIDRA, 'GXDA.gpr'))
+    src = ['-import', os.path.join(ROOT, 'original.gba'), '-processor', 'ARM:LE:32:v4t', '-loader', 'BinaryLoader',
+           '-loader-baseAddr', '0x08000000'] if fresh else ['-process', GHIDRA_PROGRAM]
+    subprocess.run(['ghidra-analyzeHeadless', GHIDRA, 'GXDA', *src, '-noanalysis', '-scriptPath', GHIDRA_SCRIPT,
+                    '-postScript', 'DecompileFunctions.java', *(os.path.join(GHIDRA, x) for x in
+                    ('jobs.txt', 'out', 'symbols.txt', 'funcs.txt'))],
+                   stdout=open(os.path.join(GHIDRA, 'ghidra.log'), 'w'), stderr=subprocess.STDOUT, check=True)
+
+
+# Ghidra's built-in types and helpers, as agbcc C
+GHIDRA_TYPES = {'undefined': 'u8', 'undefined1': 'u8', 'undefined2': 'u16', 'undefined3': 'u32', 'undefined4': 'u32',
+                'undefined8': 'u64', 'byte': 'u8', 'uchar': 'u8', 'char': 's8', 'ushort': 'u16', 'short': 's16',
+                'uint': 'u32', 'int': 's32', 'ulong': 'u32', 'long': 's32', 'bool': 'u8', 'longlong': 's64',
+                'ulonglong': 'u64', 'code': 'void'}
+GHIDRA_MACROS = {
+    'CONCAT11': '#define CONCAT11(a, b) ((u16)(((u8)(a) << 8) | (u8)(b)))',
+    'CONCAT12': '#define CONCAT12(a, b) ((u32)(((u8)(a) << 16) | (u16)(b)))',
+    'CONCAT13': '#define CONCAT13(a, b) ((u32)(((u32)(a) << 24) | ((u32)(b) & 0xFFFFFF)))',
+    'CONCAT21': '#define CONCAT21(a, b) ((u32)(((u32)(a) << 8) | (u8)(b)))',
+    'CONCAT22': '#define CONCAT22(a, b) ((u32)(((u32)(a) << 16) | (u16)(b)))',
+    'CONCAT31': '#define CONCAT31(a, b) ((u32)(((u32)(a) << 8) | (u8)(b)))',
+    'SUB41': '#define SUB41(x, n) ((u8)((u32)(x) >> ((n) * 8)))',
+    'SUB42': '#define SUB42(x, n) ((u16)((u32)(x) >> ((n) * 8)))',
+    'SUB21': '#define SUB21(x, n) ((u8)((u16)(x) >> ((n) * 8)))',
+    'ZEXT14': '#define ZEXT14(x) ((u32)(u8)(x))', 'ZEXT24': '#define ZEXT24(x) ((u32)(u16)(x))',
+    'ZEXT12': '#define ZEXT12(x) ((u16)(u8)(x))',
+    'SEXT14': '#define SEXT14(x) ((s32)(s8)(x))', 'SEXT24': '#define SEXT24(x) ((s32)(s16)(x))',
+    'SEXT12': '#define SEXT12(x) ((s16)(s8)(x))',
+    'CARRY4': '#define CARRY4(a, b) ((u32)(a) + (u32)(b) < (u32)(a))',
+    'SBORROW4': '#define SBORROW4(a, b) (((s32)(a) - (s32)(b) < 0) != ((s32)(b) > 0 ? 1 : 0) ? 0 : 0)',
+}
+
+
+def ghidra_to_c(text: str) -> str:
+    """Ghidra's C written with our types: its built-in type names, `true`/`false`, its
+    `code *` function pointers and `in_rN`/`unaff_rN` register inputs (made
+    locals by m2c_repair's undeclared-name fix)."""
+    text = re.sub(r'^\s*/\*\s*WARNING:.*?\*/\s*$', '', text, flags=re.M)
+    text = text.replace('(code **)', '(void (**)())').replace('(code *)', '(void (*)())')
+    text = re.sub(r'\bcode \*(\w+);', r'void (*\1)();', text)
+    text = re.sub(r'\b(' + '|'.join(GHIDRA_TYPES) + r')\b', lambda m: GHIDRA_TYPES[m[1]], text)
+    text = re.sub(r'\btrue\b', '1', re.sub(r'\bfalse\b', '0', text))
+    return text
+
+
+@functools.lru_cache(maxsize=None)
+def ghidra_symbols() -> tuple:
+    """tmp/ghidra/symbols.txt as ({name: address}, sorted [(address, name)]) (RAM and ROM)."""
+    by = {}
+    for l in open(os.path.join(GHIDRA, 'symbols.txt')):
+        a, n = l.split()
+        by[n] = int(a, 16)
+    return by, sorted((a, n) for n, a in by.items() if not n.startswith(('F_', '_F_')) or a < 0x02000000)
+
+
+def ghidra_names(text: str) -> str:
+    """Ghidra's names for memory written as C on the decomp's symbols: `UNK_`/`DAT_<addr>` (an
+    address with no symbol) as the nearest symbol below it plus the offset, and `_X` (Ghidra's
+    word read at X, its convention when a bigger access overlaps X) as `*(u32 *)&X`."""
+    by, order = ghidra_symbols()
+    import bisect
+
+    def at(addr: int) -> str:
+        i = bisect.bisect_right(order, (addr, '\uffff')) - 1
+        if i < 0 or addr - order[i][0] > 0x10000 or (addr ^ order[i][0]) >> 24:
+            return f'((u8 *){addr:#x})'
+        a, n = order[i]
+        return f'((u8 *)&{n} + {addr - a:#x})' if addr != a else f'((u8 *)&{n})'
+    text = re.sub(r'&(?:UNK|DAT|PTR)_([0-9a-f]{8})\b', lambda m: at(int(m[1], 16)), text)
+    text = re.sub(r'\b_(?:UNK|DAT|PTR)_([0-9a-f]{8})\b', lambda m: f'(*(u32 *){at(int(m[1], 16))})', text)
+    text = re.sub(r'\b(?:UNK|DAT|PTR)_([0-9a-f]{8})\b', lambda m: f'(*{at(int(m[1], 16))})', text)
+    return re.sub(r'(?<![\w.>])_([A-Za-z]\w*)\b', lambda m: f'(*(u32 *)&{m[1]})' if m[1] in by else m[0], text)
+
+
+def ghidra_draft(stem: str):
+    """Ghidra's C for STEM (tmp/ghidra/out/STEM.c) made compilable like m2c's (externs for
+    the symbols the asm loads, helper macros, m2c_fixups, m2c_repair) into
+    tmp/lift/STEM/ghidra.c; its score, None if it will not compile."""
+    f = os.path.join(GHIDRA, 'out', stem + '.c')
+    if not os.path.exists(f):
+        return None
+    d = os.path.join(OUT, stem)
+    asm = open(os.path.join(d, 'in.s')).read()
+    have = header_items() | gba_macros()
+    syms = sorted(x for x in set(re.findall(r'=\s*([A-Za-z_]\w*)', asm)) | set(re.findall(r'\.word\s+([A-Za-z_]\w*)', asm))
+                  if x not in have and not re.search(rf'\b{x}\s*\(', m2c_context()))
+    frame = re.search(r'^\s*sub\s+sp,\s*#(\w+)', asm, re.M)
+    text = m2c_fixups(ghidra_names(ghidra_to_c(open(f).read())).strip() + '\n', frame[1] if frame else None)
+    by = ghidra_symbols()[0]
+    head = re.match(r'\s*\w[\w\s*]*?\b(\w+)\s*\(', text)
+    syms = sorted(set(syms) | {x for x in re.findall(r'\b([A-Za-z_]\w*)\b', text) if x in by and x not in have
+                               and (not head or x != head[1]) and not re.search(rf'\b{x}\s*\(', text + m2c_context())})
+    # a scalar: Ghidra reads an untyped global by its name (a byte) and takes its address with &
+    externs = ''.join(f'extern u8 {x};\n' for x in syms)
+    macros = ''.join(v + '\n' for k, v in GHIDRA_MACROS.items() if re.search(rf'\b{k}\b', text))
+    c = m2c_repair(macros + externs + '\n' + text, rounds=20)
+    if c is None:
+        return None
+    open(os.path.join(d, 'ghidra.c'), 'w').write(c)
     return score(stem, c)
+
+
+def ghidra_result(stem: str) -> dict:
+    """ghidra_draft's verdict for results.json (adopt_draft decides what it replaces)."""
+    try:
+        m = ghidra_draft(stem)
+    except Exception as e:      # a fallback: never fail the run over it
+        return {'ghidra': f'error: {e}'}
+    return {'ghidra': None} if m is None else adopt_draft(stem, 'ghidra', m)
 
 
 COMPILER_MARK = '// compiler: '        # first line: agbcc or agbcc_arm instead of the default old_agbcc
@@ -742,7 +974,7 @@ def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> 
     cc, opt = file_build(cfile)
     sh = os.path.join(pd, 'compile.sh')
     open(sh, 'w').write(f'#!/bin/sh\nset -e\n"{os.path.join(ROOT, "tools", "agbcc", "bin", cc)}" {" ".join(opt)} -mthumb-interwork '
-                        f'"$1" -o "$3.s"\n{" ".join(AS)} "$3.s" -o "$3"\n')
+                        f'"$1" -o "$3.s"\n{" ".join(AS)} "$3.s" -o "$3"\nrm -f "$3.s"\n')
     os.chmod(sh, 0o755)
     name = json.load(open(os.path.join(OUT, 'results.json'))).get(stem, {}).get('name', stem.lstrip('_'))
     # the gcc profile damps passes written for IDO; agbcc's register allocation does react to
@@ -755,7 +987,12 @@ def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> 
     os.makedirs(shim, exist_ok=True)
     open(os.path.join(shim, 'toml.py'), 'w').write(
         'import tomllib\n\ndef load(f):\n    return tomllib.loads(f.read())\n\n\ndef loads(s):\n    return tomllib.loads(s)\n')
-    env = dict(os.environ, PYTHONPATH=shim)
+    # the permuter's temporary files (and any a killed worker leaves) go in a folder of their own,
+    # removed after the run, not in /tmp
+    scratch = os.path.join(pd, 'tmp')
+    shutil.rmtree(scratch, ignore_errors=True)
+    os.makedirs(scratch)
+    env = dict(os.environ, PYTHONPATH=shim, TMPDIR=scratch)
     try:
         # own process group: on timeout the permuter's forkserver workers go too
         # tools/pyenv: a Python with Levenshtein (nix, gitignored) for the edit-distance scorer
@@ -768,6 +1005,7 @@ def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> 
     except subprocess.TimeoutExpired:
         os.killpg(proc.pid, signal.SIGTERM)
         log = proc.communicate()[0] or ''
+    shutil.rmtree(scratch, ignore_errors=True)
     base = re.search(r'base score = (\d+)', log)
     outs = sorted((int(m[1]), o) for o in os.listdir(pd) if (m := re.match(r'output-(\d+)-', o)))
     print(f'base score: {base[1] if base else "?"}; '
@@ -891,9 +1129,11 @@ def apply(stems: list, results: dict) -> int:
 def fitted_decls(stem: str, cfile: str) -> list:
     """asmlift's fitted `extern`s for STEM minus what the headers or CFILE itself declare
     (a hand-edited file may give a name a better type)."""
+    log = os.path.join(OUT, stem, 'log.txt')     # none where asmlift never ran (convert error)
     decls = drop_declared(re.findall(r'^asmlift:   (extern .*)$',
-                                     open(os.path.join(OUT, stem, 'log.txt')).read(), re.M))
-    own = set(re.findall(r'^extern [^;(]*?(\w+)\s*(?:\[[^\]]*\])*;', open(cfile).read(), re.M))
+                                     open(log).read() if os.path.exists(log) else '', re.M))
+    own = set(re.findall(r'^extern [^;(]*?(\w+)\s*(?:\[[^\]]*\])*;',
+                         open(cfile).read() if os.path.exists(cfile) else '', re.M))
     return [x for x in decls if re.search(r'(\w+)\s*(?:\[[^\]]*\])*\s*;', x)[1] not in own]
 
 
@@ -955,6 +1195,37 @@ def arity(text: str, callee: dict) -> int:
     return used + 1
 
 
+def stack_params(text: str) -> int:
+    """Argument count a function's reads above its own frame show (`ldr rX, [sp, #k]` past
+    the registers its first push saves and its `sub sp`): 4 + the stack words read; 0 if none."""
+    base, top = None, -1
+    for line in text.splitlines():
+        s = re.sub(r'\s+', ' ', line.split('@')[0]).strip()
+        if base is None:
+            m = re.match(r'push \{(.*)\}', s)
+            if m:
+                base = 0
+                for part in m[1].split(','):
+                    a, _, b = part.strip().partition('-')
+                    base += 4 * (int(b[1:]) - int(a[1:]) + 1 if b else 1)
+            continue
+        m = re.match(r'(?:push \{(.*)\}|sub sp, #(\d+)|add sp, #(\d+))$', s)
+        if m and m[2] and top < 0:
+            base += int(m[2])
+            continue
+        if m and m[1] and top < 0:      # the high registers, pushed after the low ones
+            base += 4 * len(m[1].split(','))
+            continue
+        if re.match(r'(?:add|sub|mov) sp, r', s):
+            return 0    # a frame sized in a register: not followed
+        m = re.match(r'ldr\w* r\d+, \[sp, #(\d+)\]', s)
+        if m and base <= int(m[1]) < base + 32:     # at most 12 arguments
+            top = max(top, int(m[1]) - base)
+        if re.match(r'(pop|bx)\b', s):
+            break
+    return 4 + top // 4 + 1 if top >= 0 else 0
+
+
 def write_protos() -> str:
     """tmp/lift/proto.json: {function: {params: N}} for every function source (named
     by its first label), iterated so callees' counts propagate through calls."""
@@ -978,21 +1249,30 @@ def write_protos() -> str:
     # most common count of r0-r3 set since the previous call/label before `bl NAME`
     sites = {}
     for t in texts.values():
-        setr = set()
+        setr, stack = set(), set()
         for line in t.splitlines():
             s = re.sub(r'\s+', ' ', line.split('@')[0]).strip()
             if not s or s.endswith(':') or re.match(r'b\w* ', s) and not s.startswith('bl '):
-                setr = set()
+                setr, stack = set(), set()
                 continue
             m = re.match(r'bl (\w+)$', s)
             if m:
                 n = max((ARG_REGS.index(x) + 1 for x in setr), default=0)
+                while n >= 4 and 4 * (n - 4) in stack:     # arguments 5+ are stored at [sp, #0], [sp, #4], ...
+                    n += 1
                 sites.setdefault(m[1], []).append(n)
-                setr = set()
+                setr, stack = set(), set()
                 continue
+            st = re.match(r'str r\d+, \[sp, #(\d+)\]', s)
+            if st:
+                stack.add(int(st[1]))
             d = re.match(r'[a-z]+ (r[0-3])\b', s)
             if d and not s.startswith(('str', 'cmp', 'cmn', 'tst')):
                 setr.add(d[1])
+    for n, t in texts.items():
+        k = stack_params(t)
+        if k > 4:
+            callee[n] = max(callee.get(n, 0), k)
     for n, counts in sites.items():
         # the count most callers set: a body that never reads its last argument (or reads it
         # only on paths arity() cannot follow) still takes it, and a prototype with too few
@@ -1015,8 +1295,8 @@ def build_symbol_elf() -> None:
              re.findall(r'#include "([^"]+)"', open(os.path.join(paths.INCLUDE_DIR, 'ram.h')).read())]
     defs = []
     for h in hdrs:
-        for t, n, arr in re.findall(r'^extern ((?:struct )?\w+) (\w+)(\[\])?;', open(h).read(), re.M):
-            defs.append(f'{t} {n}{"[1]" if arr else ""};\n')
+        for t, n, arr, k in re.findall(r'^extern ((?:struct )?\w+) (\w+)(\[(\d*)\])?;', open(h).read(), re.M):
+            defs.append(f'{t} {n}{f"[{k or 1}]" if arr else ""};\n')
     open(side, 'w').write('#include "global.h"\n#include "ram.h"\n' + ''.join(defs))
     obj = os.path.join(OUT, 'types.o')
     subprocess.run(['arm-none-eabi-gcc', '-g', '-gdwarf-4', '-c', '-mthumb', '-I', paths.INCLUDE_DIR,
@@ -1028,7 +1308,7 @@ def build_symbol_elf() -> None:
         add += ['--add-section', f'{sec}={b}']
     # absolute symbols (RAM, I/O) without a declaration above are left out: asmlift then
     # declares them itself (an untyped ELF symbol would be used undeclared)
-    typed = {re.search(r'(\w+)(\[1\])?;', d)[1] for d in defs}
+    typed = {re.search(r'(\w+)(\[\d+\])?;', d)[1] for d in defs}
     strip = os.path.join(OUT, 'untyped_abs.txt')
     open(strip, 'w').write(''.join(
         l.split()[2] + '\n' for l in subprocess.run(['arm-none-eabi-nm', ELF], capture_output=True,
@@ -1044,6 +1324,62 @@ REMOTE_DIR = '.cache/gxda-lift'     # on the remote host, relative to its home
 # on the host, e.g. the same glibc copied with `nix copy --to ssh-ng://HOST <glibc path>`)
 REMOTE_INPUTS = ['tools/lift.py', 'tools/gxda', 'tools/agbcc', 'tools/asmlift', 'tools/m2c', 'tools/pyenv', 'src/include', 'src/asm', 'src/c',
                  'src/ld', 'src/linker.ld', 'src/data', 'decomp.yaml', 'tmp/rebuilt.elf', 'tmp/generated']
+
+
+@functools.lru_cache(maxsize=None)
+def call_sites() -> dict:
+    """{function name: [files that call it]} over the asm (`bl`/`b` NAME) and C (`NAME(`) sources."""
+    sites = {}
+    for path in glob.glob(os.path.join(ROOT, 'src', 'asm', '**', '*.S'), recursive=True):
+        for n in set(re.findall(r'^\s+bl?\s+([A-Za-z_]\w*)', open(path).read(), re.M)):
+            sites.setdefault(n, []).append(os.path.relpath(path, ROOT))
+    for path in glob.glob(os.path.join(ROOT, 'src', 'c', '**', '*.c'), recursive=True):
+        for n in set(re.findall(r'\b([A-Za-z_]\w*)\s*\(', open(path).read())):
+            sites.setdefault(n, []).append(os.path.relpath(path, ROOT))
+    return sites
+
+
+def declined(stem: str) -> bool:
+    """True when STEM has no C to climb from: asmlift wrote none and no best/ file exists."""
+    out, best = os.path.join(OUT, stem, 'out.c'), os.path.join(OUT, 'best', stem + '.c')
+    return (os.path.exists(os.path.join(OUT, stem, 'in.s')) and not (os.path.exists(out) and open(out).read().strip())
+            and not (os.path.exists(best) and open(best).read().strip()))
+
+
+def draft_packet(stem: str) -> str:
+    """Everything known about STEM in one markdown page to write a first C draft from: the
+    target asm, why asmlift declined, m2c's attempt, the callees' prototypes, the RAM blocks
+    it loads (and their struct headers) and its callers."""
+    d = os.path.join(OUT, stem)
+    res = json.load(open(os.path.join(OUT, 'results.json'))).get(stem, {})
+    name = res.get('name', stem.lstrip('_'))
+    asm = open(os.path.join(d, 'in.s')).read()
+    log = open(os.path.join(d, 'log.txt')).read() if os.path.exists(os.path.join(d, 'log.txt')) else ''
+    why = re.findall(r'\[(?:declined|error)\].*', log) or [f'no C ({res.get("status", "not run")})']
+    protos = json.load(open(os.path.join(OUT, 'proto.json')))
+    callees = sorted(set(re.findall(r'^\s+bl\s+([A-Za-z_]\w*)', asm, re.M)))
+    loads = sorted(set(re.findall(r'=\s*([A-Za-z_]\w*)', asm)) | set(re.findall(r'\.word\s+([A-Za-z_]\w*)', asm)))
+    blocks = [x for x in loads if os.path.exists(os.path.join(ROOT, 'src', 'include', 'structs', x + '.h'))]
+    callers = sorted(set(call_sites().get(name, [])) - {rel(stem)})
+    insns = len(re.findall(r'^\s+[a-z]', asm, re.M))
+    parts = [f'# {name}', '', f'- source: `{rel(stem)}`', f'- {insns} instructions, {protos.get(name, {}).get("params", "?")} '
+             f'parameters (from its callers)', f'- asmlift: {"; ".join(w.strip() for w in why)}']
+    m2c = os.path.join(d, 'm2c.c')
+    parts.append(f'- m2c: score {res["m2c"]}' if isinstance(res.get('m2c'), int) else f'- m2c: {res.get("m2c") or "no compilable C"}')
+    parts += ['', '## Target (agbcc-style, `ldr =` pools explicit)', '```asm', asm.rstrip(), '```']
+    if os.path.exists(m2c):
+        parts += ['', '## m2c draft', '```c', open(m2c).read().rstrip(), '```']
+    if callees:
+        parts += ['', '## Calls'] + [f'- `{c}`: {protos[c]["params"]} parameters' if c in protos else f'- `{c}`' for c in callees]
+    if loads:
+        parts += ['', '## Symbols loaded'] + [f'- `{x}`' + (f' (struct header `src/include/structs/{x}.h`)' if x in blocks else '')
+                                              for x in loads]
+    if callers:
+        parts += ['', '## Callers'] + [f'- `{c}`' for c in callers[:20]] + ([f'- ... {len(callers) - 20} more'] if len(callers) > 20 else [])
+    parts += ['', '## Test', '```', f'python3 tools/lift.py --diff {stem} draft.c       # 0 = match',
+              f'cp draft.c tmp/lift/best/{stem}.c                # then --loop --only {stem} climbs from it', '```',
+              'The file includes `global.h` and the `structs/<Name>.h` headers it uses; `ram.h` has them all.', '']
+    return '\n'.join(parts)
 
 
 def remote_sync(host: str, extra: list = ()) -> None:
@@ -1065,9 +1401,10 @@ def remote_cache_back(host: str) -> None:
 
 def remote_run(host: str, stems: list, cmd: str, what: str):
     """Start `lift.py ... --only @list` (CMD, run in the remote copy) for STEMS on HOST in the
-    background; returns (process, stems, log path)."""
+    background; returns (process, stems, log path). Temporary files go under the remote copy,
+    not the host's /tmp (whose filesystem may be small)."""
     log = os.path.join(OUT, 'remote.log')
-    proc = subprocess.Popen(['ssh', host, f'cat > {REMOTE_DIR}/tmp/lift/remote_only.txt && cd {REMOTE_DIR} && {cmd}'],
+    proc = subprocess.Popen(['ssh', host, f'cat > {REMOTE_DIR}/tmp/lift/remote_only.txt && cd {REMOTE_DIR} && mkdir -p tmp/sys && TMPDIR=$PWD/tmp/sys {cmd}'],
                             stdin=subprocess.PIPE, stdout=open(log, 'w'), stderr=subprocess.STDOUT, text=True)
     proc.stdin.write('\n'.join(stems) + '\n')
     proc.stdin.close()
@@ -1199,6 +1536,11 @@ def main() -> int:
     ap.add_argument('--jobs', type=int, default=4)   # at most 4: more has crashed the machine
     ap.add_argument('--cflags', default='-mthumb-interwork -O2')
     ap.add_argument('--apply', action='store_true')
+    ap.add_argument('--ghidra', action='store_true',
+                    help='decompile the functions still without a match with headless Ghidra and score its C')
+    ap.add_argument('--draft', metavar='STEM', help='print the first-draft packet for STEM')
+    ap.add_argument('--drafts', type=int, metavar='N',
+                    help='write draft packets for the N smallest functions with no C to tmp/lift/drafts/')
     ap.add_argument('--diff', nargs='+', metavar=('STEM', 'C_FILE'))
     ap.add_argument('--permute', nargs='+', metavar=('STEM', 'C_FILE'),
                     help='run decomp-permuter (tools/permuter) on STEM, default 600 s')
@@ -1218,6 +1560,17 @@ def main() -> int:
     args = ap.parse_args()
     if args.diff:
         return diff(*args.diff)
+    if args.draft:
+        print(draft_packet(args.draft))
+        return 0
+    if args.drafts:
+        stems = [s for s in paths.func_sources() if declined(s) and '@ stays asm' not in open(src_path(s)).read()]
+        stems.sort(key=lambda s: len(re.findall(r'^\s+[a-z]', open(os.path.join(OUT, s, 'in.s')).read(), re.M)))
+        os.makedirs(os.path.join(OUT, 'drafts'), exist_ok=True)
+        for s in stems[:args.drafts]:
+            open(os.path.join(OUT, 'drafts', s + '.md'), 'w').write(draft_packet(s))
+        print(f'{min(args.drafts, len(stems))} of {len(stems)} packets in {os.path.join(OUT, "drafts")}')
+        return 0
     if args.permute:
         return permute(*args.permute, seconds=args.seconds, jobs=min(args.jobs, 4))
     if args.levers or args.sweep:
@@ -1279,6 +1632,18 @@ def main() -> int:
     results = {k: v for k, v in results.items() if k in live}
     if args.apply:
         return apply([s for s, _ in todo], results)
+    if args.ghidra:
+        miss = [s for s, _ in todo if results.get(s, {}).get('status') != 'match'
+                and os.path.exists(os.path.join(OUT, s, 'in.s')) and '@ stays asm' not in open(src_path(s)).read()]
+        ghidra_batch(miss)
+        with cf.ThreadPoolExecutor(args.jobs) as ex:
+            for s, r in zip(miss, ex.map(ghidra_result, miss)):
+                results.setdefault(s, {}).update(r)
+        json.dump(results, open(res_path, 'w'), indent=1, sort_keys=True)
+        got = [results[s]['ghidra'] for s in miss if isinstance(results[s].get('ghidra'), int)]
+        print(f'ghidra: {len(got)} of {len(miss)} compile, {sum(x == 0 for x in got)} match, '
+              f'{sum(x <= 20 for x in got)} within 20')
+        return 0
     if args.classify:
         miss = [s for s, _ in todo if results.get(s, {}).get('status') == 'mismatch'
                 and os.path.exists(os.path.join(OUT, s, 'log.txt'))

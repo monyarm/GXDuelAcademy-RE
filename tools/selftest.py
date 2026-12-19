@@ -209,6 +209,15 @@ class TestCoverage(unittest.TestCase):
                          '.asciz "x @ y"')
         self.assertEqual(cov.strip_comments('@ .include "z"'), '')
 
+    def test_name_patterns(self):
+        cov = self._load()
+        hdr = 'struct X\n{\n    s32 life_points;\n    u8 unk_8[0xC];\n    u32 unk_1C_0:6;\n' \
+              '    struct DuelCardSlot cards[128];\n};\n'
+        self.assertEqual(cov.STRUCT_FIELD.findall(hdr), ['life_points', 'unk_8', 'unk_1C_0', 'cards'])
+        self.assertEqual(cov.RAM_EQU.findall('.equ UnkRam_0200A1E2, 0x0200A1E2\n.equ ROM_X, 0x08000000\n'),
+                         [('UnkRam_0200A1E2', '0x0200A1E2')])
+        self.assertTrue(cov.ANON_FUNC.match('_F_0800C090') and not cov.ANON_FUNC.match('CalculateDP'))
+
     def test_eval_expr(self):
         cov = self._load()
         self.assertEqual(cov.eval_expr('0x0000C0'), 0xC0)
@@ -279,6 +288,22 @@ class TestLiftArity(unittest.TestCase):
         call = "    push\t{lr}\n    movs\tr1, #0\n    bl\tG\n    pop\t{r0}\n    bx\tr0\n"
         self.assertEqual(lift.arity(call, {'G': 3}), 3)    # r0 and r2 pass through to G
         self.assertEqual(lift.arity(call, {'G': 1}), 1)
+
+    def test_stack_params(self):
+        import lift
+        # 20 + 12 pushed, 36 of frame: [sp, #68..76] are arguments 5..7
+        f = ("F:\n    push {r4, r5, r6, r7, lr}\n    mov r7, sl\n    push {r5, r6, r7}\n    sub sp, #36\n"
+             "    str r1, [sp, #4]\n    ldr r1, [sp, #68]\n    ldr r4, [sp, #76]\n    pop {r4}\n")
+        self.assertEqual(lift.stack_params(f), 7)
+        self.assertEqual(lift.stack_params("F:\n    push {lr}\n    sub sp, #8\n    ldr r0, [sp, #4]\n    pop {r0}\n"), 0)
+
+    def test_m2c_fixups(self):
+        import lift
+        c = "s32 f(void) {\n    void *x;\n    x = &Block + 0x10;\n    return *(sp + 4);\n}\n"
+        out = lift.m2c_fixups(c, '8')
+        self.assertIn('u8 sp[8];', out)
+        self.assertIn('((u8 *)&Block) + 0x10', out)
+        self.assertIn('u8 *x;', out)
 
 
 
@@ -543,6 +568,16 @@ class TestFieldOffsets(unittest.TestCase):
                  '    ldr r3, =0x44', '    add r3, r1',                               # no field: raw
                  'F_1:', '    ldr r0, =0x40', '    add r0, r1']                      # base lost at a label
         self.assertEqual(nl.field_offsets(lines, names, vals, offs), [(1, 'Day - Blk'), (3, 'Blk_unk_40')])
+
+    def test_array_element_beats_placeholder(self):
+        import name_literals as nl
+        vals = {'Blk': 0x02000000}
+        names = {0x02000000: 'Blk', 0x02000140: 'UnkRam_02000140'}
+        offs = {'Blk': {0x40: 'Blk_unk_40'}}
+        lines = ['    ldr r1, =Blk', '    ldr r0, =0x140', '    add r0, r1, r0']   # element 1 of Blk[2]
+        self.assertEqual(nl.field_offsets(lines, names, vals, offs, {'Blk': ('BLK_SIZE', 0x100, 2)}),
+                         [(1, 'BLK_SIZE + Blk_unk_40')])
+        self.assertEqual(nl.field_offsets(lines, names, vals, offs), [(1, 'UnkRam_02000140 - Blk')])
 
     def test_one_spelling_per_pool(self):
         import name_literals as nl

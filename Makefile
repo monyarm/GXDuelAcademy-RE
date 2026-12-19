@@ -348,6 +348,10 @@ $(STAMP_DIR)/struct_offsets.stamp: $(wildcard src/include/*.h src/include/struct
 	@touch $@
 $(STRUCT_OFFSETS_INC): $(STAMP_DIR)/struct_offsets.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+# one file per struct (struct_offsets/<Struct>.inc, rewritten only when it changes): the object
+# wrapper includes the ones its source names, so a header edit reassembles only their users
+$(GENERATED_ASM_DIR)/struct_offsets/%.inc: $(STAMP_DIR)/struct_offsets.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(TYPES_S) $(TYPES_INC): $(STAMP_DIR)/format_types.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
@@ -750,9 +754,17 @@ $(STAMP_DIR)/rom_prereqs.stamp: $(ROM_PREREQS) $(C_S_FILES)
 
 tmp/obj/%.o: | $(STAMP_DIR)/rom_prereqs.stamp
 	@mkdir -p $(@D)
-	@printf '.include "const.inc"\n.section .rom, "a"\n.thumb\n.include "%s"\n' $(if $(filter c/%,$*),$*.s,$*.S) > $(@:.o=.wrap.S)
+	@# the struct offset files the source names (<Struct>_<field>); const_symbols keeps them all
+	@inc=; src='$(firstword $(wildcard $(PREPROCESSED_ASM_DIR)/$*.S $(GENERATED_ASM_DIR)/$*.S))'; \
+	if [ "$*" = const_symbols ]; then inc='.include "struct_offsets.inc"\n'; \
+	elif [ -n "$$src" ]; then for s in $$(grep -ohE '\b[A-Z][A-Za-z0-9]*_' "$$src" | sort -u); do \
+		[ -f $(GENERATED_ASM_DIR)/struct_offsets/$${s%_}.inc ] && inc="$$inc.include \"struct_offsets/$${s%_}.inc\"\n"; done; fi; \
+	printf ".include \"const.inc\"\n$$inc.section .rom, \"a\"\n.thumb\n.include \"%s\"\n" $(if $(filter c/%,$*),$*.s,$*.S) > $(@:.o=.wrap.S)
 	$(AS) $(ROM_AS_FLAGS) --MD $(@:.o=.d) $(@:.o=.wrap.S) -o $@
-	@# like gcc -MP: every dependency gets an empty rule (GAS also lists the bare .file name)
+	@# GAS also lists the bare .file name: a missing file with an empty rule counts as remade on
+	@# every run (it rebuilt every object every time), so it is dropped
+	@sed -i -E 's#(^|[[:space:]])[^[:space:]/\\:]+\.[sS]([[:space:]]|$$)# #g' $(@:.o=.d)
+	@# like gcc -MP: every dependency gets an empty rule
 	@tr ' \\' '\n\n' < $(@:.o=.d) | grep -v ':$$' | grep . | sed 's/$$/:/' >> $(@:.o=.d) || true
 	@# defined labels become global; the const.inc equates every object carries are dropped
 	@# (4,400 copies of them made rebuilt.elf 160 MB), except from const_symbols.o

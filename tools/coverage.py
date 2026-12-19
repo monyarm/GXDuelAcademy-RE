@@ -242,7 +242,23 @@ def code_stats(objects, elf=ELF):
         out[kind][1] += nxt - addr
         if kind == 'asm':
             largest.append((nxt - addr, name))
-    return {'kinds': out, 'largest_asm': sorted(largest, reverse=True)[:5]}
+    named = sum(not ANON_FUNC.match(n) for _, _, n in entries)
+    return {'kinds': out, 'largest_asm': sorted(largest, reverse=True)[:5], 'names': [named, len(entries)]}
+
+
+ANON_FUNC = re.compile(r'_?F_[0-9A-Fa-f]{8}$')
+RAM_EQU = re.compile(r'^\s*\.equ\s+(\w+)\s*,\s*(0x0?[23][0-9A-Fa-f]{6})\b', re.M)
+STRUCT_FIELD = re.compile(r'^\s+(?:struct\s+)?\w+\s+\**(\w+)\s*(?:\[[^]]*\])?\s*(?::\s*\d+)?\s*;', re.M)
+
+
+def name_stats() -> dict:
+    """Named vs placeholder: RAM addresses in const.inc (UnkRam_<ADDR> vs a real name) and
+    the fields of the src/include/structs headers (unk_<off> vs a real name), as [named, total]."""
+    ram = RAM_EQU.findall(open(os.path.join(paths.ASM_DIR, 'const.inc')).read())
+    fields = [f for h in glob.glob(os.path.join(paths.SRC_DIR, 'include', 'structs', '*.h'))
+              for f in STRUCT_FIELD.findall(open(h).read())]
+    return {'ram': [sum(not n.startswith('UnkRam_') for n, _ in ram), len(ram)],
+            'fields': [sum(not f.startswith('unk_') for f in fields), len(fields)]}
 
 
 def report(rep: dict, lit: dict, limit: int) -> str:
@@ -269,6 +285,14 @@ def report(rep: dict, lit: dict, limit: int) -> str:
                 f'  stays asm: {k["lib"][0]} library functions ({k["lib"][1]} bytes), '
                 f'{k["arm"][0]} ARM-mode ({k["arm"][1]} bytes); largest asm: '
                 + ', '.join(f'{n} {b}' for b, n in code['largest_asm'])]
+    names = rep.get('names')
+    if names:
+        def share(k):
+            a, b = names[k]
+            return f'{a}/{b} ({a / max(1, b) * 100:.3f}%)'
+        out.append('Names    : ' + ', '.join(f'{label} {share(k)} (rest {rest})' for k, label, rest in (
+            ('functions', 'functions', 'F_<ADDR>'), ('ram', 'RAM', 'UnkRam_<ADDR>'), ('fields', 'struct fields', 'unk_<off>'))
+            if k in names))
     if limit:
         out += ['', f'Undecoded regions ({"all" if limit == len(rep["regions"]) else f"top {limit}"}, '
                 'largest first):',
@@ -307,6 +331,9 @@ def main(argv=None):
     lit = literal_stats()
     rep['literal_stats'] = lit
     rep['code'] = code_stats(objects)
+    rep['names'] = name_stats()
+    if rep['code']:
+        rep['names']['functions'] = rep['code']['names']
     limit = len(rep['regions']) if args.all else min(args.top, len(rep['regions']))
     text = report(rep, lit, limit)
     print(text, end='')
