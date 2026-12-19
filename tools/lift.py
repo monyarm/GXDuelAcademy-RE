@@ -291,24 +291,33 @@ def file_build(cfile: str) -> tuple:
 
 
 @functools.lru_cache(maxsize=None)
-def headers_stamp() -> list:
-    """Newest mtime under src/include (the headers every candidate compiles with)."""
-    return max((os.stat(f).st_mtime_ns for f in glob.glob(os.path.join(paths.INCLUDE_DIR, '**', '*.h'),
-                                                          recursive=True)), default=0)
+def headers_stamp() -> str:
+    """Hash of the headers every candidate compiles with (src/include): content, not mtimes,
+    so the local and remote caches agree."""
+    import hashlib
+    h = hashlib.sha256()
+    for f in sorted(glob.glob(os.path.join(paths.INCLUDE_DIR, '**', '*.h'), recursive=True)):
+        h.update(os.path.relpath(f, paths.INCLUDE_DIR).encode() + b'\0' + open(f, 'rb').read())
+    return h.hexdigest()[:16]
+
+
+def file_hash(path: str) -> str:
+    import hashlib
+    try:
+        return hashlib.sha256(open(path, 'rb').read()).hexdigest()[:16]
+    except OSError:
+        return ''
 
 
 def score(stem: str, src: str, cc: str = None, opt: list = None):
     """Differing instruction lines between C text SRC and STEM's target (0 = match), None if it
     does not compile.  Cached in tmp/lift/cache/STEM/ by source, compiler, flags and the
-    target's and headers' stamps (outmatch's search cache): sweeps, levers and loop reruns
-    meet the same candidates again."""
+    contents of the target, asmlift's log and the headers (outmatch's search cache): sweeps,
+    levers and loop reruns meet the same candidates again; --remote shares it both ways."""
     import hashlib
     d = os.path.join(OUT, stem)
-    try:
-        st = os.stat(os.path.join(d, 'target.o'))
-        stamp = [st.st_size, st.st_mtime_ns]
-    except OSError:
-        stamp = [0, 0]
+    # the fitted declarations come from asmlift's log; the target may be re-lifted
+    stamp = [file_hash(os.path.join(d, 'target.o')), file_hash(os.path.join(d, 'log.txt'))]
     h = hashlib.sha256(src.encode('utf-8', 'replace'))
     h.update(json.dumps([cc, opt, stamp, headers_stamp(), os.environ.get('AGBCC')]).encode())
     cached = os.path.join(OUT, 'cache', stem, h.hexdigest()[:32] + '.json')
@@ -860,6 +869,13 @@ def remote_sync(host: str, extra: list = ()) -> None:
     # the preprocessed tree links to src/asm by absolute paths: copy the files instead
     subprocess.run(['rsync', '-aL', '--delete', 'tmp/preprocessed/asm/', f'{host}:{REMOTE_DIR}/tmp/preprocessed/asm/'],
                    cwd=ROOT, check=True)
+    # the score cache, merged (never deleted) both ways
+    os.makedirs(os.path.join(OUT, 'cache'), exist_ok=True)
+    subprocess.run(['rsync', '-a', os.path.join(OUT, 'cache') + '/', f'{host}:{REMOTE_DIR}/tmp/lift/cache/'], check=True)
+
+
+def remote_cache_back(host: str) -> None:
+    subprocess.run(['rsync', '-a', f'{host}:{REMOTE_DIR}/tmp/lift/cache/', os.path.join(OUT, 'cache') + '/'])
 
 
 def remote_run(host: str, stems: list, cmd: str, what: str):
@@ -899,6 +915,7 @@ def remote_loop_finish(host: str, proc, stems: list, log: str) -> int:
     its ledger lines and its matches."""
     if proc.wait():
         print(f'remote run failed ({proc.returncode}), see {log}', file=sys.stderr)
+    remote_cache_back(host)
     lst = os.path.join(OUT, 'remote_files.txt')
     open(lst, 'w').write(''.join(f'best/{s}.c\n{s}/out.c\n' for s in stems))
     subprocess.run(['rsync', '-a', f'--files-from={lst}', f'{host}:{REMOTE_DIR}/tmp/lift/', OUT + '/'])
@@ -953,6 +970,7 @@ def remote_finish(host: str, proc, stems: list, log: str) -> dict:
     results for STEMS (a stem it did not finish is a crash)."""
     if proc.wait():
         print(f'remote run failed ({proc.returncode}), see {log}', file=sys.stderr)
+    remote_cache_back(host)
     lst = os.path.join(OUT, 'remote_dirs.txt')
     open(lst, 'w').write(''.join(s + '/\n' for s in stems))
     subprocess.run(['rsync', '-ar', f'--files-from={lst}', f'{host}:{REMOTE_DIR}/tmp/lift/', OUT + '/'])
