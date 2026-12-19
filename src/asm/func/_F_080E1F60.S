@@ -33,10 +33,10 @@ F_080E1F60:
     strb	r0, [r5, #0]
     add	r0, r5, #0
     add	r1, r7, #0
-    bl	F_080E1E20
+    bl	StrCat
     lsl	r0, r6, #16
     lsr	r0, r0, #16
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -45,13 +45,13 @@ F_080E1F60:
     ldr	r0, =card_names
     add	r1, r1, r0
     add	r0, r5, #0
-    bl	F_080E1E20
+    bl	StrCat
     add	r0, r5, #0
     add	r1, r7, #0
-    bl	F_080E1E20
+    bl	StrCat
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_080E1E20
+    bl	StrCat
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

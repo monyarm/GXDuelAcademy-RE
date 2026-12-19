@@ -38,7 +38,7 @@ F_08080868:
     movs	r2, #128
     lsl	r2, r2, #2
     movs	r1, #128
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldrb	r1, [r5, #14]
     add	r1, #1
     ldr	r0, =BaseMemoryAddr

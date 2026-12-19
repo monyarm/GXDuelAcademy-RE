@@ -11,7 +11,7 @@ F_08073A58:
     lsr	r1, r1, #16
     mov	r9, r1
     mov	r0, r9
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16

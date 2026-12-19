@@ -171,7 +171,7 @@ F_080CBC28:
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     movs	r0, #1
     mov	sl, r0
 .L_skip_2:

@@ -41,7 +41,7 @@ EffectMokeyMokeyKing:
     beq	.L_skip_2
     ldr	r4, =str_will_you_special_summon_5_s_7_to_the_fie
     ldr	r0, =CARD_MOKEY_MOKEY
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

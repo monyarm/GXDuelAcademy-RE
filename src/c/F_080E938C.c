@@ -8,7 +8,7 @@ extern u8 debug_story_duels[];
 extern u16 ScreenWork_[] asm("ScreenWork");
 extern u16 SysState_[] asm("SysState");
 
-void F_080E2DF4(s32, s32, u8);
+void AddOamEntry(s32, s32, u8);
 void PlaySfx(s32);
 
 void Adds4RegistersInStackAndReturns(s32 a, s32 b, s32 c, s32 d);

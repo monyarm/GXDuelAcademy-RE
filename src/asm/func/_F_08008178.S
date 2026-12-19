@@ -73,7 +73,7 @@ F_08008178:
     cmp	r2, #0
     bge	.L_loop
     bl	BgResetOffsets
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldr	r1, =REG_BG0CNT
     movs	r0, #5
     strh	r0, [r1, #0]

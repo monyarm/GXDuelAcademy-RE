@@ -146,7 +146,7 @@ F_08091B90:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    bl	F_080E2350
+    bl	ClearScreenFade
     movs	r2, #128
     lsl	r2, r2, #19
     ldrh	r1, [r2, #0]

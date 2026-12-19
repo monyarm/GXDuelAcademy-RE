@@ -46,7 +46,7 @@ F_0808E630:
     ldr	r0, =UnkRam_020214E0
     ldrh	r0, [r0, #0]
     lsr	r6, r0, #15
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldr	r1, =REG_BLDCNT
     movs	r0, #206
     strh	r0, [r1, #0]
@@ -112,7 +112,7 @@ F_0808E630:
     ldr	r0, [r1, #0]
     str	r0, [r2, #4]
     mov	r0, r8
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r4, r0, #0
     movs	r0, #64
     sub	r0, r0, r4
@@ -261,12 +261,12 @@ F_0808E630:
     movs	r2, #132
     lsl	r2, r2, #2
     add	r1, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x0048007C
     movs	r2, #133
     lsl	r2, r2, #2
     add	r1, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     cmp	r6, #0
     bne	.L_skip_11
     ldr	r1, =DuelState
@@ -285,12 +285,12 @@ F_0808E630:
     movs	r2, #132
     lsl	r2, r2, #2
     add	r1, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x0048007C
     movs	r2, #133
     lsl	r2, r2, #2
     add	r1, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =DuelFieldState + 0x4C
     ldr	r1, =0x00580068
     movs	r2, #0
@@ -320,7 +320,7 @@ F_0808E630:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_3
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldr	r0, =0x0000FFBF
     ldrh	r1, [r4, #4]
     and	r0, r1

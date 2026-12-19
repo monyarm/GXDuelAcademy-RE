@@ -39,7 +39,7 @@ F_0809AAB4:
     lsr	r2, r2, #16
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #4
     add	r6, #1
     cmp	r6, #3

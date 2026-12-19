@@ -61,7 +61,7 @@ F_08065F20:
 .L_skip_6:
     ldr	r4, =str_you_have_received_battle_damage_will_you
     add	r0, r1, #0
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_skip_13

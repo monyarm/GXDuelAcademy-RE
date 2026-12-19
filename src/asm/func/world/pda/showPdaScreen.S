@@ -126,7 +126,7 @@ ShowPdaScreen:
     add	r4, r0, #0
 .L_skip_4:
     add	r0, r4, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     cmp	r0, #115
     ble	.L_skip_6
     ldr	r1, =TextState

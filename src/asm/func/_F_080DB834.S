@@ -29,7 +29,7 @@ F_080DB834:
     movs	r4, #0
     str	r4, [r0, #0]
     bl	BgResetOffsets
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     movs	r5, #128
     lsl	r5, r5, #19
     strh	r4, [r5, #0]

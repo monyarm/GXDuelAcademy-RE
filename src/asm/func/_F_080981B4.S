@@ -355,7 +355,7 @@ F_080981B4:
     orr	r0, r6
     ldr	r2, =0x0000013B
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r4, #0
     sub	r0, #10
     lsl	r0, r0, #16
@@ -380,7 +380,7 @@ F_080981B4:
     movs	r1, #129
     lsl	r1, r1, #7
     movs	r2, #248
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r4, #0
     sub	r0, #10
     lsl	r0, r0, #16
@@ -407,7 +407,7 @@ F_080981B4:
     movs	r1, #129
     lsl	r1, r1, #7
     movs	r2, #184
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_2:
     add	sp, #8
     pop	{r3}

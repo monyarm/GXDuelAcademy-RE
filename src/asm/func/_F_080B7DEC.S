@@ -9,7 +9,7 @@ F_080B7DEC:
     ldr	r0, =UnkRam_0202824C
     movs	r1, #4
     bl	FastClearMemory
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     movs	r5, #192
     lsl	r5, r5, #19
     movs	r1, #128

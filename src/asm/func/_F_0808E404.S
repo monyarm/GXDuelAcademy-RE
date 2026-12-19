@@ -29,7 +29,7 @@ F_0808E404:
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldr	r1, =REG_BLDCNT
     movs	r0, #206
     strh	r0, [r1, #0]
@@ -215,7 +215,7 @@ F_0808E404:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldr	r0, =0x0000FFBF
     ldrh	r1, [r4, #4]
     and	r0, r1

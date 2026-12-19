@@ -1492,7 +1492,7 @@ F_08067E60:
     ldr	r5, =str_you_have_received_battle_damage_will_you
     movs	r0, #254
     lsl	r0, r0, #4
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -1532,7 +1532,7 @@ F_08067E60:
     ldr	r4, =0x0000F057
     movs	r0, #254
     lsl	r0, r0, #4
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16

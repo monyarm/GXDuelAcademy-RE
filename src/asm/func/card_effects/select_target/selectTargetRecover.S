@@ -153,7 +153,7 @@ SelectTargetRecover:
     add	r4, sp, #256
     ldr	r5, =str_select_1_5_s_7_in_the_list_to_add_to_you
     ldr	r0, =CARD_POLYMERIZATION
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

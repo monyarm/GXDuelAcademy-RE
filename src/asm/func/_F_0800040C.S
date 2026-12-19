@@ -52,7 +52,7 @@ F_0800040C:
     orr	r0, r2
     strb	r0, [r1, #8]
     add	r0, r7, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     sub	r1, r4, #1
     cmp	r0, r1
     bcs	.L_skip_4

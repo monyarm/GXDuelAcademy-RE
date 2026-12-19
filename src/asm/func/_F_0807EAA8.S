@@ -435,7 +435,7 @@ F_0807EAA8:
 .L_skip_41:
     add	r0, r3, #0
     add	r1, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	sp, #4
     pop	{r3}
     mov	r8, r3

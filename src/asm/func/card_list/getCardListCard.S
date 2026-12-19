@@ -1,6 +1,6 @@
-.file "_F_080AA4F4.S"
+.file "getCardListCard.S"
 .thumb
-F_080AA4F4:
+GetCardListCard:
     add	r2, r1, #0
     lsl	r0, r0, #16
     lsr	r1, r0, #16

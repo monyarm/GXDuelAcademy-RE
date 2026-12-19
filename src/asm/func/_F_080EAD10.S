@@ -117,7 +117,7 @@ F_080EAD10:
     beq	.L_skip_2
 .L_skip:
     mov	r0, sp
-    bl	F_080DE72C
+    bl	GetTextWidth
     cmp	r0, #232
     ble	.L_skip_3
     movs	r0, #1
@@ -141,7 +141,7 @@ F_080EAD10:
     lsl	r0, r5, #2
     add	r4, r0, r1
     ldr	r0, [r4, #0]
-    bl	F_080DE72C
+    bl	GetTextWidth
     cmp	r0, #232
     ble	.L_skip_5
     movs	r1, #1

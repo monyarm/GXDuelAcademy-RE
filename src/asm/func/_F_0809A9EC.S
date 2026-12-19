@@ -55,7 +55,7 @@ F_0809A9EC:
     add	r0, r3, #0
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r3, sl
     orr	r3, r7
     movs	r6, #129
@@ -80,7 +80,7 @@ F_0809A9EC:
     lsr	r2, r0, #16
     add	r0, r3, #0
     add	r1, r6, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r4, #4
     movs	r0, #32
     add	sl, r0

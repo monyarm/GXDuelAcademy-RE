@@ -63,7 +63,7 @@ F_0807C598:
     orr	r2, r0
     add	r0, r6, #0
     movs	r1, #128
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_5
     .ltorg
 .L_skip_3:

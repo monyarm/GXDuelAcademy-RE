@@ -15,7 +15,7 @@ F_0801D2CC:
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #5
     movs	r0, #29
-    bl	F_0800A37C
+    bl	SetDuelScreenState
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #25
     lsr	r1, r1, #25

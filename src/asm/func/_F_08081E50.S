@@ -145,7 +145,7 @@ F_08081E50:
     ldr	r3, =str_block
     bl	F_080E03B8
     ldr	r0, =str_block
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r5, r0, #2
     cmp	r7, #9
     ble	.L_skip_6
@@ -181,7 +181,7 @@ F_08081E50:
     bl	F_080E03B8
     ldr	r0, =ui_you
 .L_skip_8:
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r5, r5, r0
     add	r5, #5
     movs	r0, #16
@@ -196,7 +196,7 @@ F_08081E50:
     add	r3, r4, #0
     bl	F_080E03B8
     add	r0, r4, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r1, r5, #5
     add	r5, r1, r0
 .L_skip_9:
@@ -212,7 +212,7 @@ F_08081E50:
     add	r3, r4, #0
     bl	F_080E03B8
     add	r0, r4, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
 .L_skip_10:
     movs	r5, #2
     movs	r2, #16

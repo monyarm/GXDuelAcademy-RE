@@ -57,7 +57,7 @@ F_0809BB44:
     and	r0, r1
 .L_skip_3:
     strh	r0, [r2, #0]
-    bl	F_080E2350
+    bl	ClearScreenFade
     pop	{r4, r5}
     pop	{r0}
     bx	r0

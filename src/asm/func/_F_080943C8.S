@@ -139,7 +139,7 @@ F_080943C8:
     cmp	r0, #5
     ble	.L_loop_3
     ldr	r0, [sp, #0]
-    bl	F_080DE72C
+    bl	GetTextWidth
     ldr	r2, =DuelFieldState
     add	r0, #2
     strh	r0, [r2, #10]

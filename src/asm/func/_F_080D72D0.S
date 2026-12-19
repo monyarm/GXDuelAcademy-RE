@@ -45,7 +45,7 @@ F_080D72D0:
     lsr	r2, r2, #16
     add	r0, r1, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r5, #0
     movs	r1, #10
     bl	__udivsi3

@@ -88,7 +88,7 @@ F_080C1788:
     orr	r2, r0
     add	r0, r6, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_3:
     movs	r2, #128
     lsl	r2, r2, #13

@@ -70,7 +70,7 @@ F_080A2A6C:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4
-    bl	F_080E2350
+    bl	ClearScreenFade
     b	.L_skip_5
 .L_skip_4:
     ldr	r1, =UnkRam_03001800
@@ -123,7 +123,7 @@ F_080A2A6C:
     bl	RoomMenuTransitionUpdate
     cmp	r0, #1
     bne	.L_skip_6
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     b	.L_skip_5
 .L_case_7:
     ldr	r0, =BaseMemoryAddr

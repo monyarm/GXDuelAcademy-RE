@@ -24,7 +24,7 @@ F_08090174:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     ldr	r1, =0x00008080
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldrh	r1, [r6, #6]
     add	r1, r8
     cmp	r4, #1
@@ -43,7 +43,7 @@ F_08090174:
     lsl	r1, r1, #7
     movs	r2, #142
     lsl	r2, r2, #1
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #132
     lsl	r0, r0, #1
     ldrh	r2, [r6, #6]
@@ -62,7 +62,7 @@ F_08090174:
     lsl	r1, r1, #7
     movs	r2, #138
     lsl	r2, r2, #1
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r7, #128
     movs	r0, #128
     lsl	r0, r0, #14
@@ -81,7 +81,7 @@ F_08090174:
     movs	r1, #128
     lsl	r1, r1, #8
     ldr	r2, =0x0000041E
-    bl	F_080E2DF4
+    bl	AddOamEntry
     pop	{r3}
     mov	r8, r3
     pop	{r4, r5, r6, r7}

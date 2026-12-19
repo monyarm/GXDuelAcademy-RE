@@ -2,7 +2,7 @@
 .thumb
 F_080AA43C:
     push	{lr}
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     movs	r0, #192
     lsl	r0, r0, #19
     movs	r1, #128
@@ -14,7 +14,7 @@ F_080AA43C:
     lsl	r1, r1, #3
     bl	FastClearMemory
     bl	BgResetOffsets
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     ldr	r0, =UnkRam_0202B560
     bl	F_080E137C
     ldr	r0, =UnkRam_0202B120

@@ -41,7 +41,7 @@ F_080DD610:
     cmp	r3, r4
     bne	.L_skip_2
     ldrh	r0, [r1, #2]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return

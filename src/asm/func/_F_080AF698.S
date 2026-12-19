@@ -72,7 +72,7 @@ F_080AF698:
     add	r2, r5, #0
     bl	CallFunctionBxR3
     add	r0, r4, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsl	r1, r0, #16
     lsr	r0, r1, #16
     cmp	r0, #189

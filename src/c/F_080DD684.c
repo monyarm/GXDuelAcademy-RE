@@ -12,8 +12,8 @@ s32 F_080DD684(u16 a0, u16 a1) {
     do {
         if (card_number_to_id[a0] == *((u16 *)&same_name_cards + (v2 << 1))) {
             if (v1 == a1) {
-                v3 = (u16)F_080DD72C(((u16 *)&same_name_cards + (v2 << 1))[1],
-                                     (u16 *)&same_name_cards + (v2 << 1), v1, v2);
+                v3 = (u16)CardIdToNumber(((u16 *)&same_name_cards + (v2 << 1))[1],
+                                         (u16 *)&same_name_cards + (v2 << 1), v1, v2);
                 return v3;
             } else {
                 v1 = (u16)(v1 + 1);

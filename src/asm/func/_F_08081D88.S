@@ -62,7 +62,7 @@ F_08081D88:
 .L_skip_3:
     add	r0, r3, #0
     movs	r1, #128
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r4, #0
     lsl	r7, r5, #7
     add	r0, r6, #3
@@ -89,7 +89,7 @@ F_08081D88:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #128
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #32
     add	r4, #1
     cmp	r4, #6

@@ -79,7 +79,7 @@ EventGotoRoom:
     bl	RoomMenuTransitionUpdate
     cmp	r0, #1
     bne	.L_skip_9
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     b	.L_skip_10
 .L_skip_8:
     ldr	r0, =BaseMemoryAddr

@@ -47,7 +47,7 @@ F_080908CC:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     sub	r6, #12
     add	r0, r5, #0
     movs	r1, #10
@@ -63,7 +63,7 @@ F_080908CC:
     movs	r1, #64
     mov	r3, sl
     lsr	r2, r3, #16
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_return:
     pop	{r3, r4, r5}
     mov	r8, r3

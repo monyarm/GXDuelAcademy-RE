@@ -46,7 +46,7 @@ F_080E1E44:
     mov	r2, sp
     add	r1, r2, r0
     add	r0, r7, #0
-    bl	F_080E1E20
+    bl	StrCat
     add	sp, #24
     pop	{r4, r5, r6, r7}
     pop	{r0}

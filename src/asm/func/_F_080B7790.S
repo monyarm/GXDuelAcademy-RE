@@ -57,7 +57,7 @@ F_080B7790:
     orr	r2, r3
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r4, #4
     add	r5, #1
     ldrb	r1, [r6, #0]

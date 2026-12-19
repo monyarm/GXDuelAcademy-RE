@@ -11,4 +11,4 @@ void F_080E2584(void) {
     REG_BLDY = (v << 26) >> 26;
 }
 
-void F_080E254C(void);
+void FadeScreenToBlack(void);

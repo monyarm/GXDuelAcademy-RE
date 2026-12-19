@@ -31,7 +31,7 @@ F_080E1FF0:
 .L_skip_4:
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_080E1E20
+    bl	StrCat
     b	.L_return
 .L_skip_2:
     ldrb	r0, [r4, #0]

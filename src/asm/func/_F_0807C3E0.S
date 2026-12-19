@@ -94,7 +94,7 @@ F_0807C3E0:
     orr	r0, r1
     movs	r1, #64
     movs	r2, #140
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_2:
     add	r5, #1
     cmp	r5, #4

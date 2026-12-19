@@ -349,7 +349,7 @@ F_080005D4:
     orr	r2, r3
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_17:
     add	r7, #16
     ldr	r0, [r6, #20]
@@ -375,7 +375,7 @@ F_080005D4:
     orr	r2, r3
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldrb	r1, [r6, #4]
     lsl	r0, r1, #26
     lsr	r0, r0, #26
@@ -415,7 +415,7 @@ F_080005D4:
     lsr	r2, r2, #16
     mov	r3, r8
     lsr	r1, r3, #16
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r7, #32
     add	r0, r5, #4
     lsl	r0, r0, #16
@@ -447,7 +447,7 @@ F_080005D4:
     lsr	r2, r2, #16
     mov	r3, r8
     lsr	r1, r3, #16
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r7, #16
     add	r0, r5, #2
     lsl	r0, r0, #16
@@ -481,7 +481,7 @@ F_080005D4:
     lsr	r2, r2, #16
     mov	r3, r8
     lsr	r1, r3, #16
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r7, #8
     add	r0, r5, #1
     lsl	r0, r0, #16

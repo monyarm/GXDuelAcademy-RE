@@ -6,7 +6,7 @@ F_080D9D68:
     add	sp, r4
     lsl	r0, r0, #16
     lsr	r7, r0, #16
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     bl	BgResetOffsets
     movs	r5, #192
     lsl	r5, r5, #19

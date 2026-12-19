@@ -88,14 +88,14 @@ PdaFormatTime:
     ldr	r1, =str_rd
 .L_skip_3:
     add	r0, r4, #0
-    bl	F_080E1E20
+    bl	StrCat
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldr	r1, =str_th
     add	r0, r4, #0
-    bl	F_080E1E20
+    bl	StrCat
 .L_skip_4:
     ldr	r0, =calendar_month_short_table
     ldr	r1, [sp, #4]
@@ -104,18 +104,18 @@ PdaFormatTime:
     add	r1, r1, r0
     ldr	r1, [r1, #0]
     add	r0, r4, #0
-    bl	F_080E1E20
+    bl	StrCat
     cmp	r6, #0
     beq	.L_skip_2
     ldr	r1, =str_item_10
     add	r0, r4, #0
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r1, =calendar_weekday_short_table
     lsl	r0, r7, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]
     add	r0, r4, #0
-    bl	F_080E1E20
+    bl	StrCat
 .L_skip_2:
     add	sp, #12
     pop	{r4, r5, r6, r7}

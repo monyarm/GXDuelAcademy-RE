@@ -7,7 +7,7 @@ F_08072598:
     cmp	r0, #5
     ble	.L_skip
     ldr	r0, =CARD_MAGIC_JAMMER
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -18,7 +18,7 @@ F_08072598:
     cmp	r0, #7
     ble	.L_skip_2
     ldr	r0, =CARD_MAGIC_JAMMER
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -29,7 +29,7 @@ F_08072598:
     cmp	r0, #3
     ble	.L_skip_3
     ldr	r0, =CARD_SEVEN_TOOLS_OF_THE_BANDIT
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -40,7 +40,7 @@ F_08072598:
     cmp	r0, #5
     ble	.L_skip_4
     ldr	r0, =CARD_SEVEN_TOOLS_OF_THE_BANDIT
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -51,7 +51,7 @@ F_08072598:
     cmp	r0, #7
     ble	.L_skip_5
     ldr	r0, =CARD_JINZO
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -62,14 +62,14 @@ F_08072598:
     cmp	r0, #5
     ble	.L_skip_6
     ldr	r0, =CARD_MAN_EATER_BUG
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_HANE_HANE
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -77,14 +77,14 @@ F_08072598:
     bl	F_0800F9DC
     movs	r0, #144
     lsl	r0, r0, #5
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_TRAP_HOLE
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -176,7 +176,7 @@ F_08072598:
     movs	r4, #3
 .L_loop_2:
     ldr	r0, =CARD_MYSTICAL_SPACE_TYPHOON
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -188,105 +188,105 @@ F_08072598:
     bne	.L_loop_2
 .L_skip_14:
     ldr	r0, =CARD_DARK_HOLE
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_RAIGEKI
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_HARPIE_S_FEATHER_DUSTER
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_GRACEFUL_CHARITY
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_CARD_DESTRUCTION
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_MONSTER_REBORN
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_POT_OF_GREED
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_CHANGE_OF_HEART
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_MIRROR_FORCE
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_HEAVY_STORM
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_SNATCH_STEAL
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_PREMATURE_BURIAL
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_CALL_OF_THE_HAUNTED
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_TORRENTIAL_TRIBUTE
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
     ldr	r0, =CARD_MAGIC_CYLINDER
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16

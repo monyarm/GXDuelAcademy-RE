@@ -142,7 +142,7 @@ F_08095898:
     lsl	r1, r7, #16
     lsr	r1, r1, #16
     str	r3, [sp, #12]
-    bl	F_080E2DF4
+    bl	AddOamEntry
     lsl	r0, r4, #3
     add	r0, sl
     lsl	r0, r0, #16

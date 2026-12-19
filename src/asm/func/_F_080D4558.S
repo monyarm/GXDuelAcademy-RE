@@ -3,7 +3,7 @@
 F_080D4558:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     bl	BgResetOffsets
     movs	r4, #192
     lsl	r4, r4, #19

@@ -107,7 +107,7 @@ F_080B6898:
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #20
     lsr	r1, r1, #20
-    bl	F_080AA4F4
+    bl	GetCardListCard
     lsl	r0, r0, #7
     ldr	r1, =card_palettes
     add	r1, r0, r1

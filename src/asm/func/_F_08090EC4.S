@@ -15,7 +15,7 @@ F_08090EC4:
     lsl	r1, r1, #7
     bl	FastClearMemory
     bl	BgResetOffsets
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     ldr	r0, =UnkRam_0202B4D0
     bl	F_080E137C
     ldr	r0, =ScreenWork

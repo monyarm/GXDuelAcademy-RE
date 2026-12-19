@@ -25,7 +25,7 @@ F_080C7AA4:
     bl	F_080E3ED8
     ldr	r0, =ScreenWork
     bl	F_080E137C
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     bl	BgResetOffsets
     movs	r0, #192
     lsl	r0, r0, #19

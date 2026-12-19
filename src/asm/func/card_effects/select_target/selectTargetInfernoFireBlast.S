@@ -20,7 +20,7 @@ SelectTargetInfernoFireBlast:
     strb	r0, [r5, #8]
     ldr	r4, =str_select_5_s_7_as_a_target
     ldr	r0, =CARD_RED_EYES_B_DRAGON
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

@@ -303,7 +303,7 @@ EffectTimeWizard:
 .L_skip_13:
     ldr	r4, =str_will_you_special_summon_5_s_7_to_the_fie
     ldr	r0, =CARD_DARK_SAGE
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -363,7 +363,7 @@ EffectTimeWizard:
 .L_skip_15:
     ldr	r4, =str_select_5_s_7_to_offer
     ldr	r0, =CARD_DARK_MAGICIAN
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -415,7 +415,7 @@ EffectTimeWizard:
     lsl	r4, r6, #31
     lsr	r4, r4, #31
     ldr	r0, =CARD_DARK_SAGE
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r2, r0, #0
     lsl	r2, r2, #16
     lsr	r2, r2, #16

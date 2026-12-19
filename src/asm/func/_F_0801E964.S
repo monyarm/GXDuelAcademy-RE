@@ -14,7 +14,7 @@ F_0801E964:
     ldrh	r2, [r2, #2]
     orr	r1, r2
     movs	r0, #25
-    bl	F_0800A37C
+    bl	SetDuelScreenState
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #25
     lsr	r1, r1, #25

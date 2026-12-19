@@ -57,7 +57,7 @@ F_0807A490:
     lsl	r4, r0, #31
     lsr	r4, r4, #31
     ldrh	r0, [r5, #0]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16

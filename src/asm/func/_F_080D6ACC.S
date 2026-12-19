@@ -28,7 +28,7 @@ F_080D6ACC:
     add	r1, r3, #0
     orr	r2, r1
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -44,7 +44,7 @@ F_080D6ACC:
     add	r1, r3, #0
     orr	r2, r1
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_3:
     add	r4, #12
     add	r5, #1
@@ -69,7 +69,7 @@ F_080D6ACC:
     movs	r1, #64
     movs	r2, #169
     lsl	r2, r2, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r4, #12
     add	r5, #1
     cmp	r5, #7

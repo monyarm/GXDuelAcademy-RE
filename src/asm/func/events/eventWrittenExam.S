@@ -48,7 +48,7 @@ EventWrittenExam:
     ldrb	r3, [r1, #0]
     and	r0, r3
     strb	r0, [r1, #0]
-    bl	F_080E2350
+    bl	ClearScreenFade
     strh	r4, [r5, #16]
     movs	r0, #170
     lsl	r0, r0, #1
@@ -154,7 +154,7 @@ EventWrittenExam:
     add	r1, r4, r0
     movs	r0, #0
     str	r0, [r1, #0]
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     ldrh	r0, [r4, #16]
     add	r0, #1
     strh	r0, [r4, #16]

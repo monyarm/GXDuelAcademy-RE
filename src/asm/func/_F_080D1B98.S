@@ -70,7 +70,7 @@ F_080D1B98:
     lsr	r2, r2, #16
     add	r0, r6, #0
     movs	r1, #192
-    bl	F_080E2DF4
+    bl	AddOamEntry
     pop	{r3, r4}
     mov	r8, r3
     mov	r9, r4

@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a)                   (0)
 #endif
 
-M2C_UNK F_080E2DF4(s32, s32, s32);      /* extern */
+M2C_UNK AddOamEntry(s32, s32, s32);     /* extern */
 M2C_UNK F_080E347C(s32, s32, s32, s32); /* extern */
 
 void F_080D6DDC(s32 arg0) {
     s32 temp_r4;
 
     temp_r4 = arg0 << 0x10;
-    F_080E2DF4(temp_r4, 0x4040, 0x8040);
-    F_080E2DF4(0x20 | temp_r4, 0x4040, 0x8041);
-    F_080E2DF4(0x40 | temp_r4, 0x4040, 0x8041);
+    AddOamEntry(temp_r4, 0x4040, 0x8040);
+    AddOamEntry(0x20 | temp_r4, 0x4040, 0x8041);
+    AddOamEntry(0x40 | temp_r4, 0x4040, 0x8041);
     F_080E347C(temp_r4 | 0x60, 0x4000, 0x8040, 0x1000);
 }

@@ -1,6 +1,6 @@
-.file "_F_080E2DF4.S"
+.file "addOamEntry.S"
 .thumb
-F_080E2DF4:
+AddOamEntry:
     push	{r4, r5, r6, lr}
     mov	r6, sl
     mov	r5, r9

@@ -5,7 +5,7 @@ F_080AC288:
     sub	sp, #16
     ldr	r1, =str_deck_list
     mov	r0, sp
-    bl	F_080E1E08
+    bl	StrCopy
     movs	r4, #8
     ldr	r1, =TextState
     movs	r0, #3
@@ -86,7 +86,7 @@ F_080AC288:
     .ltorg
 .L_skip_3:
     mov	r0, sp
-    bl	F_080E1E08
+    bl	StrCopy
     b	.L_skip_4
 .L_skip_2:
     ldr	r2, =0x00000FF6
@@ -100,7 +100,7 @@ F_080AC288:
     ldr	r0, =UnkRam_02004AE8
     add	r1, r1, r0
     mov	r0, sp
-    bl	F_080E1E08
+    bl	StrCopy
 .L_skip_4:
     mov	r1, sp
     movs	r0, #0
@@ -111,7 +111,7 @@ F_080AC288:
     orr	r0, r2
     strb	r0, [r1, #8]
     mov	r0, sp
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r1, r0, #0
     add	r0, #9
     cmp	r0, #0

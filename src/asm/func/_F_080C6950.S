@@ -37,7 +37,7 @@ F_080C6950:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     add	r1, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r6, #0
     sub	r0, #8
     lsl	r0, r0, #16
@@ -46,7 +46,7 @@ F_080C6950:
     ldr	r2, =0x00008318
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r7, #0
     movs	r1, #10
     bl	__udivsi3
@@ -76,7 +76,7 @@ F_080C6950:
     lsr	r2, r2, #16
     movs	r1, #128
     lsl	r1, r1, #8
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r7, #0
     movs	r1, #10
     bl	__udivsi3

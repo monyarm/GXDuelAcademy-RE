@@ -22,7 +22,7 @@ F_08003004:
     ldr	r0, =0x00060056
     ldr	r2, =0x000073E2
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     cmp	r5, #1
     blt	.L_return
     cmp	r5, #20
@@ -34,7 +34,7 @@ F_08003004:
     ldr	r0, =0x00150058
     ldr	r2, =0x000083E6
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -54,7 +54,7 @@ F_08003004:
     orr	r0, r7
     movs	r1, #0
     movs	r2, #1
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_3
 .L_skip_2:
     add	r0, r6, #0
@@ -64,7 +64,7 @@ F_08003004:
     orr	r0, r7
     movs	r1, #0
     movs	r2, #1
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_3:
     add	r6, #80
     add	r5, #1

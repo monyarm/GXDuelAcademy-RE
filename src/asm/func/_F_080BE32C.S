@@ -38,7 +38,7 @@ F_080BE32C:
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     str	r3, [sp, #0]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     mov	r2, r8
     add	r1, r2, #1
     lsl	r1, r1, #16

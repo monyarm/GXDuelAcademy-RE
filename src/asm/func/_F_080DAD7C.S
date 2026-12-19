@@ -77,7 +77,7 @@ F_080DAD7C:
     lsl	r0, r3, #2
     add	r0, r0, r7
     ldr	r0, [r0, #0]
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r5, r0, #0
     movs	r0, #240
     sub	r0, r0, r5

@@ -97,7 +97,7 @@ F_080BD89C:
     add	r0, r0, r6
     ldrh	r4, [r0, #0]
     add	r0, r4, #0
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     cmp	r1, #0
@@ -138,7 +138,7 @@ F_080BD89C:
     cmp	r0, #0
     bne	.L_skip_7
     add	r0, r4, #0
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     cmp	r1, #0
@@ -174,7 +174,7 @@ F_080BD89C:
     lsr	r4, r4, #13
     add	r0, r6, #0
     and	r0, r1
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     lsl	r4, r4, #13

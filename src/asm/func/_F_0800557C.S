@@ -35,7 +35,7 @@ F_0800557C:
     mov	r0, r9
     add	r4, r5, r0
     ldrh	r0, [r4, #0]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     cmp	r1, #0

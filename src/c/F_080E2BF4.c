@@ -16,4 +16,4 @@ void F_080E2BF4(void) {
     (*(u8 **)(base + 0xDE))[0x401] = zero;
 }
 
-void F_080E2350(void);
+void ClearScreenFade(void);

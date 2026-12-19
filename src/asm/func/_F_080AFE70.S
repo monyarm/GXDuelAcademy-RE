@@ -28,7 +28,7 @@ F_080AFE70:
     add	r7, r3, r0
     mov	r0, r9
     add	r1, r6, #0
-    bl	F_080AA4F4
+    bl	GetCardListCard
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r8, r0

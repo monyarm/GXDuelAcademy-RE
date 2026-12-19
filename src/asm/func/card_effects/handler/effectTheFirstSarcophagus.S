@@ -106,7 +106,7 @@ EffectTheFirstSarcophagus:
     lsl	r0, r7, #16
     lsr	r0, r0, #16
     mov	r9, r0
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -165,7 +165,7 @@ EffectTheFirstSarcophagus:
 .L_skip_9:
     ldr	r4, =str_select_5_s_7_in_the_list_to_place_on_the
     mov	r0, r9
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

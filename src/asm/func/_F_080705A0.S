@@ -45,7 +45,7 @@ F_080705A0:
     bne	.L_loop
     ldr	r4, =str_select_5_s_7_as_a_target
     mov	r0, r8
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

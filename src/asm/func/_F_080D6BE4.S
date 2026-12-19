@@ -16,7 +16,7 @@ F_080D6BE4:
     ldr	r5, =0x000044C6
     movs	r1, #0
     add	r2, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldrb	r4, [r4, #8]
     lsl	r1, r4, #28
     lsr	r1, r1, #28
@@ -42,7 +42,7 @@ F_080D6BE4:
     ldr	r0, =0x004C00E1
     movs	r1, #0
     add	r2, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     pop	{r4, r5}
     pop	{r0}
     bx	r0

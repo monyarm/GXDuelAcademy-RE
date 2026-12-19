@@ -96,7 +96,7 @@ F_080B93F4:
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #20
     lsr	r1, r1, #20
-    bl	F_080AA4F4
+    bl	GetCardListCard
     cmp	r0, #0
     bne	.L_skip_4
     movs	r0, #2

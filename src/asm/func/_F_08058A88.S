@@ -339,14 +339,14 @@ F_08058A88:
     ldr	r1, =str_you_received_battle_damage
 .L_skip_2:
     add	r0, r5, #0
-    bl	F_080E1E08
+    bl	StrCopy
     b	.L_case_19
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_21:
     ldr	r1, =str_you_received_damage
     add	r0, r5, #0
-    bl	F_080E1E08
+    bl	StrCopy
 .L_case_19:
     add	r0, r5, #0
     bl	StringLength
@@ -359,18 +359,18 @@ F_08058A88:
     beq	.L_skip_15
     ldr	r1, =table_17D621C + 0x18C
     add	r0, r5, #0
-    bl	F_080E1E20
+    bl	StrCat
 .L_skip_15:
     ldr	r1, =str_activate_the_effect_of_spell_trap_effect
     add	r0, r5, #0
-    bl	F_080E1E20
+    bl	StrCat
     b	.L_skip_16
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     ldr	r1, =str_activate_the_effect_of_spell_trap_effect
     add	r0, r5, #0
-    bl	F_080E1E08
+    bl	StrCopy
 .L_skip_16:
     add	sp, #128
     pop	{r4, r5, r6, r7}

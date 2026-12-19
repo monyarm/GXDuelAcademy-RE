@@ -316,11 +316,11 @@ F_0808596C:
 .L_skip_11:
     add	r0, sp, #4
     add	r1, r5, #0
-    bl	F_080E1E08
+    bl	StrCopy
     add	r4, sp, #132
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080E1E08
+    bl	StrCopy
     b	.L_skip_34
     .ltorg
 .L_skip_33:
@@ -382,11 +382,11 @@ F_0808596C:
     beq	.L_skip_38
     add	r0, sp, #4
     add	r1, r5, #0
-    bl	F_080E1E08
+    bl	StrCopy
     add	r4, sp, #132
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080E1E08
+    bl	StrCopy
     add	r0, r6, #0
     bl	F_08085404
     lsl	r0, r0, #16

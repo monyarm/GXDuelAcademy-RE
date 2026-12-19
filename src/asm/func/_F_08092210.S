@@ -269,7 +269,7 @@ F_08092210:
     lsr	r2, r2, #16
     add	r0, r3, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_17:
     ldr	r2, [sp, #4]
     lsl	r2, r2, #4
@@ -295,7 +295,7 @@ F_08092210:
     lsr	r2, r2, #16
     movs	r1, #128
     lsl	r1, r1, #8
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r3, =UnkRam_020281F8
     ldrb	r3, [r3, #1]
     add	r0, r3, #0
@@ -313,7 +313,7 @@ F_08092210:
     lsr	r2, r2, #16
     movs	r1, #128
     lsl	r1, r1, #8
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r2, [sp, #8]
     lsl	r0, r2, #16
     movs	r5, #0
@@ -363,7 +363,7 @@ F_08092210:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r1, sl
     ldrb	r1, [r1, #1]
     ldr	r2, [sp, #12]
@@ -382,7 +382,7 @@ F_08092210:
     add	r0, r4, #0
     movs	r1, #64
     lsr	r2, r2, #16
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r5, #1
     lsl	r0, r0, #16
     lsr	r5, r0, #16
@@ -450,7 +450,7 @@ F_08092210:
     ldr	r2, =0x00000401
     mov	r0, r9
 .L_loop_5:
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_26
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -41,7 +41,7 @@ F_080BDC9C:
     ldrh	r0, [r0, #0]
     str	r2, [sp, #0]
     str	r3, [sp, #4]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     sub	r0, #1

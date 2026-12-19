@@ -358,7 +358,7 @@ F_0800C090:
     ldrb	r2, [r6, #2]
     and	r0, r2
     strb	r0, [r6, #2]
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldrb	r0, [r6, #0]
     add	r0, #1
     strb	r0, [r6, #0]
@@ -2093,7 +2093,7 @@ F_0800C090:
     bgt	.L_skip_122
     b	.L_F_0800D766
 .L_skip_122:
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldrb	r0, [r6, #0]
     add	r0, #1
     strb	r0, [r6, #0]
@@ -2357,7 +2357,7 @@ F_0800C090:
     bgt	.L_skip_138
     b	.L_F_0800D766
 .L_skip_138:
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldrb	r0, [r6, #0]
     add	r0, #1
     strb	r0, [r6, #0]

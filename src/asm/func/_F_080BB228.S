@@ -199,7 +199,7 @@ F_080BB228:
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #20
     lsr	r1, r1, #20
-    bl	F_080AA4F4
+    bl	GetCardListCard
     lsl	r0, r0, #16
     lsr	r4, r0, #16
 .L_case_9:

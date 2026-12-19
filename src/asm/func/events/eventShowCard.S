@@ -36,7 +36,7 @@ EventShowCard:
 .L_skip_2:
     ldrh	r0, [r2, #0]
 .L_skip_3:
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     ldr	r0, =RoomState

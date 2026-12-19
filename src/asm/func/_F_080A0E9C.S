@@ -25,7 +25,7 @@ F_080A0E9C:
     ldr	r4, =RoomState
     movs	r5, #0
     strh	r5, [r4, #18]
-    bl	F_080E2350
+    bl	ClearScreenFade
     strh	r5, [r4, #16]
     movs	r1, #170
     lsl	r1, r1, #1
@@ -95,7 +95,7 @@ F_080A0E9C:
     bl	RoomMenuTransitionUpdate
     cmp	r0, #1
     bne	.L_skip_16
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     b	.L_skip_17
 .L_case_20:
     ldr	r0, =BaseMemoryAddr

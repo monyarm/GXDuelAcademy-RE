@@ -137,7 +137,7 @@ F_08097558:
     orr	r6, r2
 .L_skip_7:
     mov	r0, r9
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r7, r0, #0
     add	r5, r6, #0
     mov	r1, sl
@@ -268,7 +268,7 @@ F_08097558:
     orr	r2, r1
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r6, #0
     add	r0, #32
     lsl	r0, r0, #24
@@ -308,7 +308,7 @@ F_08097558:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r6, #0
     add	r0, #16
     lsl	r0, r0, #24
@@ -356,7 +356,7 @@ F_08097558:
     lsr	r2, r2, #16
     movs	r1, #128
     lsl	r1, r1, #8
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r6, #0
     add	r0, #8
     lsl	r0, r0, #24

@@ -140,7 +140,7 @@ F_08076CD0:
     .ltorg
 .L_skip_5:
     add	r0, r7, #0
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16

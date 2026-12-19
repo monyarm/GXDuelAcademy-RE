@@ -62,13 +62,13 @@ F_080AEB80:
     movs	r2, #219
     lsl	r2, r2, #5
     add	r1, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r6, #0
     add	r0, #8
     orr	r0, r4
     ldr	r2, =0x00001B65
     add	r1, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

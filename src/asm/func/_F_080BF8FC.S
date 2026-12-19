@@ -24,7 +24,7 @@ F_080BF8FC:
     .ltorg
 .L_loop:
     ldrh	r0, [r4, #0]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     ldr	r2, [sp, #0]

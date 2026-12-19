@@ -59,7 +59,7 @@ F_080A2458:
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    bl	F_080E2350
+    bl	ClearScreenFade
     b	.L_skip_4
 .L_case_2:
     bl	F_080E6B7C

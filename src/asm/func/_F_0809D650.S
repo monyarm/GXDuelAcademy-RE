@@ -174,7 +174,7 @@ F_0809D650:
     mov	r1, r8
     bl	ReplaceIntegerInTemplate
     add	r0, sp, #4
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r4, #240
     sub	r4, r4, r0
     asr	r4, r4, #1

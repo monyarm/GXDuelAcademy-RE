@@ -56,7 +56,7 @@ F_080B49C8:
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #20
     lsr	r1, r1, #20
-    bl	F_080AA4F4
+    bl	GetCardListCard
     add	r1, r0, #0
     movs	r0, #23
     b	.L_skip_6

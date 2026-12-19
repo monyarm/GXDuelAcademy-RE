@@ -32,7 +32,7 @@ F_080A10CC:
     ldr	r4, =RoomState
     movs	r6, #0
     strh	r6, [r4, #18]
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldr	r5, =str_acquired_5_s_7
     mov	r0, r8
     bl	F_080BDC30
@@ -119,7 +119,7 @@ F_080A10CC:
     bl	RoomMenuTransitionUpdate
     cmp	r0, #1
     bne	.L_skip_22
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     b	.L_skip_23
 .L_case_33:
     ldr	r0, =BaseMemoryAddr
@@ -180,7 +180,7 @@ F_080A10CC:
     ldr	r4, =RoomState
     movs	r5, #0
     strh	r5, [r4, #18]
-    bl	F_080E2350
+    bl	ClearScreenFade
     strh	r5, [r4, #16]
     movs	r1, #170
     lsl	r1, r1, #1
@@ -235,7 +235,7 @@ F_080A10CC:
     bne	.L_skip_25
     cmp	r7, #1
     bne	.L_case_40
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     b	.L_skip_26
 .L_case_39:
     ldr	r0, =BaseMemoryAddr

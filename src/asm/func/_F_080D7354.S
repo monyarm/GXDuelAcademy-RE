@@ -7,12 +7,12 @@ F_080D7354:
     ldr	r2, =0x00001030
     movs	r0, #154
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x000400DF
     movs	r1, #128
     lsl	r1, r1, #7
     ldr	r2, =0x0000101A
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =MaxInt
     cmp	r4, r0
     bls	.L_skip

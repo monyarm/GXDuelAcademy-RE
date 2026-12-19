@@ -306,7 +306,7 @@ F_0808DAA0:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #192
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r4, #64
     add	r5, #1
     cmp	r5, #1
@@ -443,7 +443,7 @@ F_0808DAA0:
     movs	r0, #0
     b	.L_return
 .L_skip_2:
-    bl	F_080E2350
+    bl	ClearScreenFade
     movs	r0, #1
 .L_return:
     pop	{r3, r4}

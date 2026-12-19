@@ -19,12 +19,12 @@ F_0808BE1C:
     movs	r1, #145
     lsl	r1, r1, #7
     add	r2, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r5, #0
     movs	r1, #129
     lsl	r1, r1, #7
     add	r2, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #32
     add	r6, #1
     cmp	r6, #2
@@ -33,7 +33,7 @@ F_0808BE1C:
     lsl	r0, r0, #15
     ldr	r2, =0x0000B2C0
     movs	r1, #192
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x007C0004
     movs	r2, #178
     lsl	r2, r2, #1
@@ -42,15 +42,15 @@ F_0808BE1C:
     ldr	r0, =0x00780030
     ldr	r1, =0x00004040
     ldr	r2, =0x00007388
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x00900050
     ldr	r2, =0x0000E348
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x00900060
     ldr	r2, =0x0000F34A
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r1, =ScreenWork
     movs	r0, #1
     ldrb	r1, [r1, #1]
@@ -121,7 +121,7 @@ F_0808BE1C:
     movs	r1, #64
     movs	r2, #174
     lsl	r2, r2, #8
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_5:
     movs	r2, #128
     lsl	r2, r2, #14
@@ -172,7 +172,7 @@ F_0808BE1C:
     movs	r1, #64
     movs	r2, #174
     lsl	r2, r2, #8
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_8:
     movs	r0, #128
     lsl	r0, r0, #14
@@ -239,7 +239,7 @@ F_0808BE1C:
     movs	r1, #64
     movs	r2, #174
     lsl	r2, r2, #8
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_12:
     movs	r0, #128
     lsl	r0, r0, #14
@@ -317,7 +317,7 @@ F_0808BE1C:
     movs	r1, #64
     movs	r2, #174
     lsl	r2, r2, #8
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_15:
     add	r6, #1
     cmp	r6, #5
@@ -371,7 +371,7 @@ F_0808BE1C:
     movs	r1, #64
     movs	r2, #174
     lsl	r2, r2, #8
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_18:
     add	r6, #1
     cmp	r6, #5

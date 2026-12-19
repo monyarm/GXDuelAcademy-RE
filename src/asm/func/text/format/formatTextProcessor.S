@@ -178,7 +178,7 @@ FormatTextProcessor:
     bl	ParseDecimalDigits
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     add	r6, r6, r5
@@ -406,7 +406,7 @@ FormatTextProcessor:
     sub	r2, r2, r6
     ldr	r0, [sp, #48]
     add	r1, r7, #0
-    bl	F_080E1E08
+    bl	StrCopy
     b	.L_skip_14
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -849,7 +849,7 @@ FormatTextProcessor:
     bl	ParseDecimalDigits
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     mov	r6, r8

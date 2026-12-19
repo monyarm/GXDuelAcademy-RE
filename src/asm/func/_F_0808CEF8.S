@@ -13,7 +13,7 @@ F_0808CEF8:
     bl	F_080E25BC
     cmp	r0, #0
     beq	.L_skip
-    bl	F_080E2350
+    bl	ClearScreenFade
     bl	BgResetOffsets
     cmp	r4, #0
     beq	.L_skip_2

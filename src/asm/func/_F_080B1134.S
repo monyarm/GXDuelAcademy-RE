@@ -343,7 +343,7 @@ F_080B1134:
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #20
     lsr	r1, r1, #20
-    bl	F_080AA4F4
+    bl	GetCardListCard
     ldr	r0, [r4, #0]
     movs	r1, #240
     lsl	r1, r1, #11

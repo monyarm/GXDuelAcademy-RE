@@ -34,7 +34,7 @@ F_080D76A4:
     lsr	r4, r4, #16
     movs	r1, #64
     add	r2, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x007E0016
     movs	r3, #128
     lsl	r3, r3, #6
@@ -122,7 +122,7 @@ F_080D76A4:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     add	r0, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_return:
     pop	{r3, r4, r5}
     mov	r8, r3

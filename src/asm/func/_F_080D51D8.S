@@ -48,12 +48,12 @@ F_080D51D8:
     movs	r1, #129
     lsl	r1, r1, #7
     ldr	r2, =0x00003A78
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x00600030
     movs	r1, #128
     lsl	r1, r1, #8
     ldr	r2, =0x00003A7C
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r4, #100
 .L_skip_2:
     movs	r5, #0
@@ -80,7 +80,7 @@ F_080D51D8:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r4, #0
     movs	r1, #10
     bl	__udivsi3
@@ -97,7 +97,7 @@ F_080D51D8:
     movs	r1, #128
     lsl	r1, r1, #7
     ldr	r2, =0x00007A96
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip:
     ldr	r0, =SysState
     movs	r4, #254
@@ -192,7 +192,7 @@ F_080D51D8:
     movs	r1, #128
     lsl	r1, r1, #7
     ldr	r2, =0x00003ABB
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_6:
     movs	r2, #128
     lsl	r2, r2, #13

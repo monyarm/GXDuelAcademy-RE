@@ -38,39 +38,39 @@ F_080ADB9C:
     ldr	r1, =0x000040C0
     mov	r9, r1
     ldr	r2, =0x000034A0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #88
     mov	r8, r0
     orr	r4, r0
     ldr	r2, =0x000034A8
     add	r0, r4, #0
     movs	r1, #128
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r4, #128
     lsl	r4, r4, #15
     ldr	r0, =0x00400010
     ldr	r6, =0x00008040
     ldr	r2, =0x00004420
     add	r1, r6, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r4, #0
     orr	r0, r5
     ldr	r5, =0x00004421
     mov	r1, r9
     add	r2, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r4, #0
     mov	r1, r8
     orr	r0, r1
     movs	r1, #128
     add	r2, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #120
     orr	r4, r0
     ldr	r2, =0x0000442B
     add	r0, r4, #0
     add	r1, r6, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     pop	{r3, r4}
     mov	r8, r3
     mov	r9, r4

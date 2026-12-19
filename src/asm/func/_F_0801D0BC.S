@@ -25,7 +25,7 @@ F_0801D0BC:
 .L_skip:
     movs	r0, #31
     add	r1, r3, #0
-    bl	F_0800A37C
+    bl	SetDuelScreenState
     ldrb	r2, [r5, #0]
     lsl	r1, r2, #25
     lsr	r1, r1, #25

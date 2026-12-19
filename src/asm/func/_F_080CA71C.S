@@ -28,7 +28,7 @@ F_080CA71C:
     lsl	r1, r1, #8
     bl	FastClearMemory
     bl	BgResetOffsets
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     movs	r1, #128
     lsl	r1, r1, #19
     movs	r0, #0
@@ -242,7 +242,7 @@ F_080CA71C:
     str	r0, [r2, #4]
     ldr	r4, =str_test_results
     add	r0, r4, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r1, r0, #0
     movs	r0, #192
     sub	r0, r0, r1

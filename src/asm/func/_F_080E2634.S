@@ -38,7 +38,7 @@ F_080E2634:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_3
-    bl	F_080E2350
+    bl	ClearScreenFade
     movs	r0, #1
     b	.L_return
 .L_skip_3:

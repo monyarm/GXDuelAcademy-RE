@@ -81,7 +81,7 @@ F_0801E748:
 .L_skip_5:
     orr	r1, r2
     movs	r0, #2
-    bl	F_0800A37C
+    bl	SetDuelScreenState
     ldr	r2, =UnkRam_020214E0
     ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
     add	r2, r2, r0

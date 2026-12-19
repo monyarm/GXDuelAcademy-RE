@@ -45,7 +45,7 @@ F_080BA708:
     orr	r2, r0
     add	r0, r1, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     pop	{r4, r5}
     pop	{r0}
     bx	r0

@@ -151,7 +151,7 @@ EffectOnSummonedPair:
     .ltorg
 .L_skip_13:
     add	r0, r5, #0
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

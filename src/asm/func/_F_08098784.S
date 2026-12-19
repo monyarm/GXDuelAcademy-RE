@@ -27,7 +27,7 @@ F_08098784:
     lsr	r2, r2, #16
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #32
     add	r4, #1
     cmp	r4, #7
@@ -59,7 +59,7 @@ F_08098784:
     lsr	r2, r2, #16
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #32
     add	r4, #1
     cmp	r4, r6

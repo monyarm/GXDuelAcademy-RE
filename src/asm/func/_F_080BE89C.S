@@ -52,7 +52,7 @@ F_080BE89C:
     bl	F_080BB7B8
     add	r1, r0, #0
     add	r0, r6, #0
-    bl	F_080E1E08
+    bl	StrCopy
 .L_skip_2:
     movs	r0, #1
     b	.L_skip_4

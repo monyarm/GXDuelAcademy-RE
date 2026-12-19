@@ -58,7 +58,7 @@ F_080C2BD0:
     ldr	r2, =0x0000E394
     add	r0, r4, #0
     movs	r1, #128
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_5:
     movs	r5, #0
     ldr	r7, =table_17F3248

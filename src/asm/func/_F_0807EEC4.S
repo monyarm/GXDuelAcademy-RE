@@ -151,7 +151,7 @@ F_0807EEC4:
 .L_skip_12:
     add	r0, r3, #0
     add	r1, r6, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r3, r8
     add	r3, #16
     orr	r3, r5
@@ -175,7 +175,7 @@ F_0807EEC4:
 .L_skip_14:
     add	r0, r3, #0
     add	r1, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r0, r8
     add	r0, r9
     b	.L_skip_15
@@ -207,7 +207,7 @@ F_0807EEC4:
 .L_skip_18:
     add	r0, r3, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_19
     .ltorg
 .L_skip_16:
@@ -233,7 +233,7 @@ F_0807EEC4:
 .L_skip_21:
     add	r0, r3, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_19:
     mov	r1, r8
     mov	r2, r9
@@ -343,7 +343,7 @@ F_0807EEC4:
     add	r5, r3, #0
     orr	r2, r5
     movs	r1, #16
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r0, r9
     add	r0, r8
     orr	r0, r6
@@ -351,7 +351,7 @@ F_0807EEC4:
     orr	r4, r5
     movs	r1, #0
     add	r2, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_22:
     add	sp, #24
     pop	{r3, r4, r5}

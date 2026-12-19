@@ -30,7 +30,7 @@ F_080C16EC:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #192
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #64
     add	r4, #1
     cmp	r4, #2

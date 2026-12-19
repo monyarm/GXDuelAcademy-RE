@@ -78,7 +78,7 @@ F_080B0FB4:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     add	r1, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     cmp	r5, #0
     bne	.L_skip_6
     ldr	r1, =0x0000401F
@@ -96,33 +96,33 @@ F_080B0FB4:
     orr	r0, r3
     ldr	r1, =0x00008080
     ldr	r2, =0x000034BD
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #40
     movs	r1, #184
     lsl	r1, r1, #15
     orr	r0, r1
     ldr	r1, =0x00008040
     ldr	r2, =0x000034BF
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #16
     mov	r2, r9
     orr	r0, r2
     movs	r1, #128
     ldr	r2, =0x0000442C
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #48
     mov	r3, r9
     orr	r0, r3
     ldr	r1, =0x00008040
     ldr	r2, =0x00004430
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_6:
     mov	r1, sl
     lsl	r0, r1, #16
     orr	r0, r6
     add	r1, r4, #0
     ldr	r2, =0x00004421
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, r5, r7
     mov	r2, r8
     ldrh	r2, [r2, #0]
@@ -140,7 +140,7 @@ F_080B0FB4:
     ldr	r5, =0x00008040
     ldr	r2, =0x00004420
     add	r1, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =CardListScreen
     movs	r1, #193
     lsl	r1, r1, #5
@@ -155,7 +155,7 @@ F_080B0FB4:
     orr	r0, r4
     ldr	r2, =0x0000442B
     add	r1, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4

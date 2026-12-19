@@ -39,7 +39,7 @@ F_0808E964:
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #15
     mov	r9, r0
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldr	r1, =REG_BLDCNT
     movs	r0, #206
     strh	r0, [r1, #0]
@@ -123,7 +123,7 @@ F_0808E964:
     str	r0, [r2, #4]
     ldr	r5, =str_heads
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r4, #64
     sub	r0, r4, r0
     lsr	r1, r0, #31
@@ -132,7 +132,7 @@ F_0808E964:
     strh	r0, [r7, #10]
     add	r6, r5, #6
     add	r0, r6, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     sub	r4, r4, r0
     lsr	r0, r4, #31
     add	r4, r4, r0
@@ -416,7 +416,7 @@ F_0808E964:
     add	r2, r4, #0
     orr	r2, r1
     mov	r1, r9
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r0, sl
     orr	r5, r0
     movs	r1, #133
@@ -426,7 +426,7 @@ F_0808E964:
     add	r0, r5, #0
     mov	r1, r9
     add	r2, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r7, r6, #0
     cmp	r7, r8
     blt	.L_loop_3
@@ -476,7 +476,7 @@ F_0808E964:
     orr	r2, r1
     mov	r1, r9
     str	r3, [sp, #16]
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r3, [sp, #16]
     add	r0, r3, #0
     mov	r1, sl
@@ -487,7 +487,7 @@ F_0808E964:
     orr	r4, r1
     mov	r1, r9
     add	r2, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r4, r6, #0
     ldr	r3, [sp, #16]
     cmp	r5, #0
@@ -543,7 +543,7 @@ F_0808E964:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldr	r0, =0x0000FFBF
     ldrh	r3, [r4, #4]
     and	r0, r3

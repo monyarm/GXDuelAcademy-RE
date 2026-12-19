@@ -135,7 +135,7 @@ EffectGadgetSearch:
 .L_skip_14:
     ldr	r4, =str_will_you_add_5_s_7_to_your_hand_from_the
     add	r0, r7, #0
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

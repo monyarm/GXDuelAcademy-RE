@@ -39,7 +39,7 @@ RoomUiInit:
     ldr	r0, =0x0000DFFF
     and	r0, r1
     strh	r0, [r5, #0]
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     bl	F_0809E1D4
     bl	F_0809C840
     bl	F_0809BF5C

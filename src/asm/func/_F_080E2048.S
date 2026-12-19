@@ -116,7 +116,7 @@ F_080E2048:
 .L_skip_8:
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_080E1E20
+    bl	StrCat
     b	.L_return
 .L_skip_3:
     ldrb	r0, [r4, #0]

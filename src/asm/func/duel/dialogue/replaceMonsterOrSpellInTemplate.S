@@ -41,13 +41,13 @@ ReplaceMonsterOrSpellInTemplate:
 .L_case_4:
     ldr	r1, =table_17D5F64
     add	r0, r2, #0
-    bl	F_080E1E08
+    bl	StrCopy
     add	r2, r0, #0
     ldr	r1, =UnkRam_02004CC8
-    bl	F_080E1E08
+    bl	StrCopy
     add	r2, r0, #0
     ldr	r1, =table_17D5F68
-    bl	F_080E1E08
+    bl	StrCopy
     add	r2, r0, #0
     add	r4, #2
     b	.L_skip
@@ -65,7 +65,7 @@ ReplaceMonsterOrSpellInTemplate:
     beq	.L_case_2
     ldr	r1, =table_17D5F6C
     add	r0, r2, #0
-    bl	F_080E1E08
+    bl	StrCopy
     add	r2, r0, #0
     add	r1, r5, #0
     b	.L_skip_4
@@ -76,14 +76,14 @@ ReplaceMonsterOrSpellInTemplate:
     beq	.L_case_2
     ldr	r1, =table_17D5F70
     add	r0, r2, #0
-    bl	F_080E1E08
+    bl	StrCopy
     add	r2, r0, #0
     add	r1, r6, #0
 .L_skip_4:
-    bl	F_080E1E08
+    bl	StrCopy
     add	r2, r0, #0
     ldr	r1, =table_17D5F68
-    bl	F_080E1E08
+    bl	StrCopy
     add	r2, r0, #0
     add	r4, #3
     b	.L_skip
@@ -92,13 +92,13 @@ ReplaceMonsterOrSpellInTemplate:
 .L_case:
     ldr	r1, =table_17D5F6C
     add	r0, r2, #0
-    bl	F_080E1E08
+    bl	StrCopy
     add	r2, r0, #0
     add	r1, r5, #0
-    bl	F_080E1E08
+    bl	StrCopy
     add	r2, r0, #0
     ldr	r1, =table_17D5F68
-    bl	F_080E1E08
+    bl	StrCopy
     add	r2, r0, #0
     add	r4, #2
     movs	r3, #1

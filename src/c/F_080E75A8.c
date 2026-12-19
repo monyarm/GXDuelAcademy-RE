@@ -4,7 +4,7 @@ extern u8 duel_id_pair_index[];
 extern u8 duel_id_pairs[];
 extern u8 debug_story_duels[];
 
-void F_080E2DF4(s32, s32, u8);
+void AddOamEntry(s32, s32, u8);
 
 void F_080E7998(s32 arg0, s32 arg1, u8 *arg2);
 

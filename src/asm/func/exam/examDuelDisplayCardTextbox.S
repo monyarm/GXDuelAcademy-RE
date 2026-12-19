@@ -27,7 +27,7 @@ ExamDuelDisplayCardTextbox:
     movs	r0, #0
     strh	r0, [r1, #0]
     ldr	r0, [r4, #0]
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r0, #2
     ldr	r2, =0x000004FA
     add	r1, r6, r2

@@ -75,7 +75,7 @@ F_0809970C:
     add	r0, r3, #0
     movs	r1, #128
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_4:
     movs	r6, #28
     movs	r4, #128
@@ -91,7 +91,7 @@ F_0809970C:
     lsr	r2, r2, #16
     add	r0, r4, #0
     ldr	r1, =0x00008080
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r6, #128
     movs	r2, #128
     lsl	r2, r2, #14
@@ -105,7 +105,7 @@ F_0809970C:
     lsl	r4, r4, #8
     ldr	r2, =0x0000041E
     add	r1, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r7, =Duelist
     ldr	r3, =UnkRam_0202787E - Duelist
     add	r6, r7, r3
@@ -131,7 +131,7 @@ F_0809970C:
 .L_skip_8:
     ldr	r0, =0x0037000B
     add	r1, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r5, #0
     ldr	r2, =SysState
     str	r2, [sp, #8]
@@ -231,7 +231,7 @@ F_0809970C:
     lsl	r2, r2, #16
     movs	r1, #0
     lsr	r2, r2, #16
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_13:
     movs	r0, #27
     mov	r2, r9
@@ -258,7 +258,7 @@ F_0809970C:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #39
     mov	r3, r9
     sub	r0, r0, r3
@@ -282,7 +282,7 @@ F_0809970C:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r0, r8
     movs	r1, #10
     bl	__udivsi3
@@ -312,7 +312,7 @@ F_0809970C:
     lsl	r4, r4, #7
     add	r1, r4, #0
     ldr	r2, =0x0000050C
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x00680020
     cmp	r5, #1
     bne	.L_skip_20
@@ -321,7 +321,7 @@ F_0809970C:
     add	r1, r4, #0
     movs	r2, #162
     lsl	r2, r2, #3
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_21
     .ltorg
 .L_skip_10:
@@ -335,7 +335,7 @@ F_0809970C:
     movs	r1, #129
     lsl	r1, r1, #7
     ldr	r2, =0x0000051C
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_21:
     add	r5, #1
     cmp	r5, #1
@@ -372,7 +372,7 @@ F_0809970C:
     movs	r1, #129
     lsl	r1, r1, #7
     ldr	r2, =0x00000514
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #1
     cmp	r5, #1
     ble	.L_loop_4

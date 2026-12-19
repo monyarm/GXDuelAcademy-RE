@@ -293,7 +293,7 @@ F_080A7E04:
     lsl	r3, r5, #20
     lsr	r3, r3, #20
     orr	r2, r3
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_18
 .L_skip_20:
     ldrh	r1, [r4, #0]

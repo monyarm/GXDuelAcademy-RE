@@ -45,7 +45,7 @@ F_080D7BE8:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_3
 .L_skip_2:
     add	r0, r4, #0
@@ -70,7 +70,7 @@ F_080D7BE8:
     ldr	r6, =0x000040C0
     add	r1, r6, #0
     movs	r2, #128
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r4, #0
     add	r0, #64
     lsl	r0, r0, #16
@@ -81,7 +81,7 @@ F_080D7BE8:
     orr	r0, r5
     ldr	r1, =0x00008080
     movs	r2, #136
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r4, #0
     add	r0, #16
     lsl	r0, r0, #16
@@ -92,7 +92,7 @@ F_080D7BE8:
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #138
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_return:
     pop	{r4, r5, r6}
     pop	{r0}

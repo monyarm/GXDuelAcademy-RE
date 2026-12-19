@@ -5,7 +5,7 @@ F_080C6A18:
     ldr	r0, =0x00240020
     ldr	r2, =0x0000E34E
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r4, =PdaScreen
     ldrh	r0, [r4, #6]
     movs	r1, #88
@@ -15,7 +15,7 @@ F_080C6A18:
     ldr	r0, =0x00320020
     ldr	r2, =0x0000E350
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldrh	r0, [r4, #8]
     movs	r1, #88
     movs	r2, #50
@@ -24,7 +24,7 @@ F_080C6A18:
     ldr	r0, =0x00400020
     ldr	r2, =0x0000E352
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldrh	r0, [r4, #10]
     movs	r1, #88
     movs	r2, #64
@@ -55,7 +55,7 @@ F_080C6A18:
     orr	r0, r1
     ldr	r2, =0x0000E354
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #26
     ldr	r1, =PdaScreen
     ldr	r0, =0x000003E7
@@ -83,7 +83,7 @@ F_080C6A18:
     orr	r0, r4
     ldr	r2, =0x0000E354
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     pop	{r4, r5}
     pop	{r0}
     bx	r0

@@ -162,7 +162,7 @@ F_080B8244:
     orr	r0, r2
     strb	r0, [r1, #8]
     add	r0, r6, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r1, r0, #0
     add	r0, #9
     cmp	r0, #0

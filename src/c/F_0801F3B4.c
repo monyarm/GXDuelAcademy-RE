@@ -1,7 +1,7 @@
 #include "global.h"
 
 void F_0800A464(u32, u32);
-void F_0800A37C(s32, u32);
+void SetDuelScreenState(s32, u32);
 s32 F_0801F400(void);
 
 extern u8 UnkRam_020214E0[];

@@ -101,7 +101,7 @@ F_08097CBC:
     lsr	r2, r2, #16
     lsr	r1, r6, #16
     str	r3, [sp, #4]
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #32
     add	r4, #1
     ldr	r3, [sp, #4]

@@ -22,13 +22,13 @@ F_08086374:
     movs	r1, #128
     lsl	r1, r1, #7
     ldr	r2, =0x00001698
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #128
     orr	r4, r0
     ldr	r1, =0x00004040
     ldr	r2, =0x0000169A
     add	r0, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip:
     sub	r0, r7, #1
     cmp	r5, r0
@@ -41,13 +41,13 @@ F_08086374:
     movs	r1, #128
     lsl	r1, r1, #7
     ldr	r2, =0x000016B8
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #128
     orr	r4, r0
     ldr	r1, =0x00004040
     ldr	r2, =0x000016BA
     add	r0, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_return:
     pop	{r4, r5, r6, r7}
     pop	{r0}

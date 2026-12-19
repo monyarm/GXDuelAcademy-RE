@@ -104,7 +104,7 @@ F_080DB9BC:
     lsr	r0, r0, #24
     cmp	r0, #95
     bls	.L_skip_4
-    bl	F_080E2350
+    bl	ClearScreenFade
     movs	r1, #128
     lsl	r1, r1, #19
     movs	r2, #128

@@ -58,7 +58,7 @@ CostTributeNamed:
 .L_skip_2:
     ldr	r4, =str_offer_5_s_7_on_the_field
     ldr	r0, =CARD_DARK_MAGICIAN
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

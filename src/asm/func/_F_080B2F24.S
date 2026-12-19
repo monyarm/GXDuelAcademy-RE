@@ -25,7 +25,7 @@ F_080B2F24:
     cmp	r0, #3
     beq	.L_skip_2
     ldr	r0, =str_there_are_no_cards
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r1, #232
     sub	r1, r1, r0
     lsr	r0, r1, #31
@@ -36,14 +36,14 @@ F_080B2F24:
     .ltorg
 .L_skip:
     ldr	r0, =str_there_are_no_cards
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r1, #112
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     ldr	r0, =str_there_are_no_cards
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r1, #152
 .L_skip_4:
     sub	r1, r1, r0

@@ -33,7 +33,7 @@ F_080C3CF4:
     lsr	r2, r2, #16
     add	r0, r5, #0
     mov	r1, sl
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r1, r9
     ldrb	r1, [r1, #0]
     lsl	r0, r1, #29
@@ -47,7 +47,7 @@ F_080C3CF4:
     add	r0, r5, #0
     mov	r1, sl
     add	r2, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #32
     add	r8, r0
     add	r6, #1
@@ -108,7 +108,7 @@ F_080C3CF4:
     movs	r1, #128
     lsl	r1, r1, #8
     ldr	r2, =0x0000270C
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_3:
     movs	r6, #0
     ldr	r1, =UnkRam_02019D50
@@ -143,7 +143,7 @@ F_080C3CF4:
     lsr	r2, r2, #16
     movs	r1, #128
     lsl	r1, r1, #8
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r4, #9
     add	r6, #1
     ldrb	r2, [r5, #0]
@@ -208,7 +208,7 @@ F_080C3CF4:
     lsr	r2, r2, #16
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #32
     add	r4, #4
     add	r6, #1
@@ -237,7 +237,7 @@ F_080C3CF4:
     lsr	r2, r2, #16
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #32
     add	r4, #4
     add	r6, #1
@@ -278,7 +278,7 @@ F_080C3CF4:
     lsr	r2, r2, #16
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #32
     add	r4, #4
     add	r6, #1
@@ -305,7 +305,7 @@ F_080C3CF4:
     lsr	r2, r2, #16
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #32
     add	r4, #4
     add	r6, #1
@@ -334,7 +334,7 @@ F_080C3CF4:
     lsr	r2, r2, #16
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #32
     add	r4, #4
     add	r6, #1
@@ -361,7 +361,7 @@ F_080C3CF4:
     lsr	r2, r2, #16
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #32
     add	r4, #4
     add	r6, #1

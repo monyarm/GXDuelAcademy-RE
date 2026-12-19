@@ -41,7 +41,7 @@ F_080CBAEC:
     movs	r2, #1
     bl	F_080DCA50
     add	r0, sp, #4
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r4, r0, #0
     add	r0, r4, #2
     mov	r9, r0
@@ -127,7 +127,7 @@ F_080CBAEC:
     movs	r0, #160
     lsl	r0, r0, #19
     strh	r4, [r0, #0]
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     mov	r0, r8
     add	sp, #52
     pop	{r3, r4, r5}

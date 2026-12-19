@@ -52,7 +52,7 @@ F_080898E0:
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
     add	r0, r6, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r4, #224
     sub	r4, r4, r0
     lsr	r0, r4, #31

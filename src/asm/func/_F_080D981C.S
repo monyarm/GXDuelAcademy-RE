@@ -12,7 +12,7 @@ F_080D981C:
 .L_loop:
     add	r0, r4, #0
     bl	F_080BDC30
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r5, r0

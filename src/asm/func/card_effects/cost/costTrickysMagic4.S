@@ -25,7 +25,7 @@ CostTrickysMagic4:
 .L_skip_2:
     ldr	r4, =str_select_5_s_7_to_send_to_the_graveyard
     ldr	r0, =CARD_TRICKY
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

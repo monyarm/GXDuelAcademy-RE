@@ -47,7 +47,7 @@ F_08085150:
     bl	F_080DEF70
     ldr	r4, =str_check_game_link_cable_connection
     add	r0, r4, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r5, r0, #0
     movs	r0, #224
     sub	r0, r0, r5

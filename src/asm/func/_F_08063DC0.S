@@ -439,7 +439,7 @@ F_08063DC0:
     bne	.L_skip_31
     add	r4, r0, #0
     ldr	r0, .L_pool_38
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

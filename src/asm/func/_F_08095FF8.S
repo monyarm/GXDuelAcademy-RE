@@ -106,7 +106,7 @@ F_08095FF8:
     lsr	r2, r2, #2
     add	r2, #212
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_case_6
     .ltorg
 .L_case_2:
@@ -143,7 +143,7 @@ F_08095FF8:
     orr	r0, r1
     movs	r1, #0
     movs	r2, #183
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_case_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -198,7 +198,7 @@ F_08095FF8:
 .L_skip_6:
     add	r0, r4, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r2, =PromptState
     ldr	r3, =PromptState_unk_805
     add	r0, r2, r3
@@ -260,7 +260,7 @@ F_08095FF8:
 .L_skip_9:
     add	r0, r4, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =DuelFieldState
     ldrh	r0, [r0, #6]
     lsr	r0, r0, #1
@@ -298,7 +298,7 @@ F_08095FF8:
     orr	r0, r1
     movs	r1, #128
     movs	r2, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_case_6
 .L_case_4:
     movs	r7, #1
@@ -356,7 +356,7 @@ F_08095FF8:
     lsr	r2, r0, #16
     add	r0, r1, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r7, #1
     cmp	r7, #20
     ble	.L_loop
@@ -425,7 +425,7 @@ F_08095FF8:
     lsr	r2, r0, #16
     add	r0, r6, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r2, #32
     add	r9, r2
     add	r7, #1

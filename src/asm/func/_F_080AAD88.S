@@ -43,7 +43,7 @@ F_080AAD88:
 .L_loop:
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_080AA4F4
+    bl	GetCardListCard
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, r7

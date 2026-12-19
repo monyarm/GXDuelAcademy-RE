@@ -20,7 +20,7 @@ F_080E8C70:
     ldr	r0, =UnkRam_0202B120
     bl	F_080E137C
     bl	BgResetOffsets
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     movs	r2, #128
     lsl	r2, r2, #19
     strh	r4, [r2, #0]

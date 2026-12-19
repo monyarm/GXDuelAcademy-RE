@@ -74,7 +74,7 @@ F_080BAF54:
     add	r0, r3, #0
     orr	r2, r0
     add	r0, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

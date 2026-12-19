@@ -61,7 +61,7 @@ F_0806FA30:
     lsl	r0, r0, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -272,7 +272,7 @@ F_0806FA30:
     bne	.L_skip_14
     ldr	r4, =str_you_cannot_special_summon_5_s_7_because
     ldr	r0, =CARD_VALKYRION_THE_MAGNA_WARRIOR
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

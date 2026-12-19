@@ -147,7 +147,7 @@ CalculateDP:
     .word str_your_opponent_s_deck_is_empty
 .L_CaseRandom:
     ldr	r0, [pc, #16]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     movs	r0, #250
@@ -159,7 +159,7 @@ CalculateDP:
     .word 0x00000FBB
 .L_CaseBonus:
     ldr	r0, [pc, #12]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     ldr	r1, [pc, #8]
@@ -170,7 +170,7 @@ CalculateDP:
     .word 0x00000BB8
 .L_CaseScaled:
     ldr	r0, [pc, #52]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     movs	r2, #250
@@ -491,7 +491,7 @@ CalculateDP:
     lsl	r7, r0, #1
     ldr	r1, [pc, #12]
     mov	r0, sp
-    bl	F_080E1E08
+    bl	StrCopy
     ldr	r1, [pc, #8]
     b	.L_EventTextDone
     @ literal pool/table at 0x08B3A6
@@ -504,7 +504,7 @@ CalculateDP:
     add	r7, r0, r7
     ldr	r1, [pc, #8]
     mov	r0, sp
-    bl	F_080E1E08
+    bl	StrCopy
     ldr	r1, [pc, #4]
     b	.L_EventTextDone
     @ literal pool/table at 0x08B3C0
@@ -515,13 +515,13 @@ CalculateDP:
     lsl	r7, r7, #1
     ldr	r1, [pc, #56]
     mov	r0, sp
-    bl	F_080E1E08
+    bl	StrCopy
     ldr	r1, [pc, #52]
 .L_EventTextDone:
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     mov	r0, sp
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r4, #216
     sub	r0, r4, r0
     ldr	r2, [pc, #36]
@@ -529,7 +529,7 @@ CalculateDP:
     mov	r3, sp
     bl	F_080E03B8
     mov	r0, sp
-    bl	F_080DE72C
+    bl	GetTextWidth
     sub	r4, r4, r0
     add	r0, r4, #0
     add	r1, r6, #0
@@ -548,12 +548,12 @@ CalculateDP:
     add	r1, r5, #0
     add	r1, #130
     mov	r0, sp
-    bl	F_080E1E08
+    bl	StrCopy
     ldr	r1, [pc, #132]
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     mov	r0, sp
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r4, #216
     sub	r0, r4, r0
     add	r1, r6, #0
@@ -561,7 +561,7 @@ CalculateDP:
     mov	r3, sp
     bl	F_080E03B8
     mov	r0, sp
-    bl	F_080DE72C
+    bl	GetTextWidth
     sub	r4, r4, r0
     add	r0, r4, #0
     add	r1, r6, #0

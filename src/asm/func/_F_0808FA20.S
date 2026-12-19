@@ -70,7 +70,7 @@ F_0808FA20:
 .L_skip_3:
     add	r0, r2, #0
     bl	F_0808F654
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldr	r1, =REG_WIN0H
     ldr	r2, =0x000046AA
     add	r0, r2, #0
@@ -257,7 +257,7 @@ F_0808FA20:
     sub	r0, r0, r1
     cmp	r2, r0
     blt	.L_skip_7
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldr	r1, =REG_BLDCNT
     movs	r0, #144
     strh	r0, [r1, #0]
@@ -786,7 +786,7 @@ F_0808FA20:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_7:
-    bl	F_080E2350
+    bl	ClearScreenFade
     movs	r0, #1
     b	.L_skip_26
 .L_skip_2:

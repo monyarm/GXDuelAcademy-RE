@@ -134,7 +134,7 @@ F_0807081C:
     ble	.L_skip_7
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r2, .L_pool_19
     add	r1, r5, r2
     strh	r0, [r1, #0]

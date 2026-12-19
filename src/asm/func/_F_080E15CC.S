@@ -49,7 +49,7 @@ F_080E15CC:
     ldr	r1, =UnkRam_02004AE8
     add	r0, r0, r1
     add	r1, r7, #0
-    bl	F_080E1E08
+    bl	StrCopy
     mov	r3, r8
     cmp	r3, #3
     bls	.L_loop_2

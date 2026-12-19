@@ -18,12 +18,12 @@ F_080A6260:
     lsl	r4, r0, #16
     lsr	r4, r4, #16
     add	r0, r4, #0
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r5, r0, #0
     lsl	r5, r5, #16
     lsr	r5, r5, #16
     add	r0, r4, #0
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     lsl	r1, r0, #1

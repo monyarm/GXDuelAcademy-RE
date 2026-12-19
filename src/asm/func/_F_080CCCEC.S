@@ -23,7 +23,7 @@ F_080CCCEC:
     bl	F_080E137C
     ldr	r0, =ScreenWork
     bl	F_080A7D64
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     ldr	r0, =BaseMemoryAddr
     ldr	r1, =WeekDay - BaseMemoryAddr
     add	r0, r0, r1

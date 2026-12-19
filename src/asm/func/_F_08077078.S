@@ -18,7 +18,7 @@ F_08077078:
     b	.L_skip_2
 .L_skip:
     mov	r0, r8
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16

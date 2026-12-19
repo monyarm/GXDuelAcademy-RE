@@ -71,7 +71,7 @@ F_0801E66C:
     lsr	r0, r2, #15
     orr	r1, r0
     movs	r0, #1
-    bl	F_0800A37C
+    bl	SetDuelScreenState
     ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
     add	r4, r4, r0
     ldrb	r2, [r4, #0]

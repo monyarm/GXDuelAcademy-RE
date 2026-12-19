@@ -97,12 +97,12 @@ F_080816A8:
     ldr	r1, =0x00008080
     ldr	r6, =0x0000061E
     add	r2, r6, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     orr	r4, r5
     ldr	r1, =0x000080B0
     add	r0, r4, #0
     add	r2, r6, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_5:
     add	sp, #4
     pop	{r4, r5, r6}

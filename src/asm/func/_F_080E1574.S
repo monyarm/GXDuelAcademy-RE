@@ -7,7 +7,7 @@ F_080E1574:
     add	r4, r2, #0
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     cmp	r5, #0

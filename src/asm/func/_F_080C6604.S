@@ -110,13 +110,13 @@ F_080C6604:
     orr	r0, r1
     movs	r1, #128
     ldr	r2, =0x0000E394
-    bl	F_080E2DF4
+    bl	AddOamEntry
     lsl	r0, r5, #16
     orr	r4, r0
     add	r0, r4, #0
     movs	r1, #128
     ldr	r2, =0x0000F390
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_9
     .ltorg
 .L_skip_8:
@@ -125,7 +125,7 @@ F_080C6604:
     add	r0, r4, #0
     movs	r1, #128
     ldr	r2, =0x0000F38C
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_9:
     movs	r0, #192
     lsl	r0, r0, #10

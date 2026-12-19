@@ -77,7 +77,7 @@ F_0807C6D4:
     add	r0, r1, #0
     movs	r1, #128
     movs	r2, #142
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	sp, #4
     pop	{r3}
     mov	r8, r3

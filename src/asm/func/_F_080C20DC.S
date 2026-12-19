@@ -40,7 +40,7 @@ F_080C20DC:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     ldr	r1, =0x00004040
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r5, #4
     lsl	r0, r0, #16
     lsr	r5, r0, #16

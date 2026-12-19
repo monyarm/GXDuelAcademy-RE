@@ -32,7 +32,7 @@ F_080C395C:
     lsl	r0, r2, #2
     add	r7, r0, r1
     ldr	r0, [r7, #0]
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r1, #3
@@ -46,7 +46,7 @@ F_080C395C:
     and	r0, r1
     strb	r0, [r4, #8]
     ldr	r0, [r7, #0]
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r2, #4
@@ -140,7 +140,7 @@ F_080C395C:
     bl	F_080DEE70
     ldr	r7, =str_manual
     add	r0, r7, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r1, #3
@@ -182,7 +182,7 @@ F_080C395C:
     bl	F_080DEE70
     sub	r7, #6
     add	r0, r7, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r4, #63
@@ -215,7 +215,7 @@ F_080C395C:
     ldr	r2, =0x00000A02
     add	r6, r7, r2
     add	r0, r6, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r5, #64
@@ -247,7 +247,7 @@ F_080C395C:
     ldr	r0, =0x00000A06
     add	r4, r7, r0
     add	r0, r4, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     sub	r5, r5, r0

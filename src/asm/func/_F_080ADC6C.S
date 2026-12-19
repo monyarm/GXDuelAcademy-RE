@@ -201,7 +201,7 @@ F_080ADC6C:
     orr	r0, r3
     ldr	r2, =0x00001AAC
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r6, #3
     lsr	r0, r4, #19
     cmp	r0, #0
@@ -216,7 +216,7 @@ F_080ADC6C:
     orr	r0, r4
     movs	r1, #0
     ldr	r2, =0x00001AAE
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r2, #128
     lsl	r2, r2, #12
     add	r4, r4, r2
@@ -244,7 +244,7 @@ F_080ADC6C:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r6, r6, r7
 .L_skip_20:
     add	r0, r6, #0
@@ -256,7 +256,7 @@ F_080ADC6C:
     ldr	r2, =0x00001AAD
     mov	r0, r8
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4

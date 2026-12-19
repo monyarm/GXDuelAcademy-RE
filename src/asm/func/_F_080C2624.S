@@ -58,7 +58,7 @@ F_080C2624:
     lsl	r1, r1, #7
     ldr	r2, =0x0000A74C
     add	r0, r3, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #0
 .L_return:
     pop	{r1}

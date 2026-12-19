@@ -29,7 +29,7 @@ F_080D1EF0:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_return
     .ltorg
 .L_skip_2:

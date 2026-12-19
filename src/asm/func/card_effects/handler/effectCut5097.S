@@ -26,7 +26,7 @@ EffectCut5097:
     lsl	r4, r4, #31
     lsr	r4, r4, #31
     ldr	r0, =CARD_ORD_5098
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -61,7 +61,7 @@ EffectCut5097:
 .L_skip_5:
     ldr	r4, =str_select_monster_to_equip_5_s_7
     ldr	r0, =CARD_ORD_5098
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

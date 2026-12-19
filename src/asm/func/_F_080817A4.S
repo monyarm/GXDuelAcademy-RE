@@ -77,7 +77,7 @@ F_080817A4:
     orr	r2, r0
     add	r0, r6, #0
     movs	r1, #128
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_8
 .L_skip_4:
     ldr	r0, =0x0000FEFF

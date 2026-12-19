@@ -212,7 +212,7 @@ F_080AE6A0:
     ldrh	r1, [r0, #0]
     movs	r0, #0
     str	r3, [sp, #8]
-    bl	F_080AA4F4
+    bl	GetCardListCard
     lsl	r0, r0, #16
     ldr	r1, =card_stats
     lsr	r0, r0, #14

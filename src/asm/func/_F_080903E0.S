@@ -34,7 +34,7 @@ F_080903E0:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     mov	r1, r8
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x00000251
     sub	r0, r0, r7
     lsl	r0, r0, #16
@@ -45,7 +45,7 @@ F_080903E0:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     mov	r1, r8
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r6, #32
     add	r5, #1
     cmp	r5, #2
@@ -88,12 +88,12 @@ F_080903E0:
     movs	r1, #64
     movs	r2, #224
     lsl	r2, r2, #2
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r4, #0
     orr	r0, r6
     movs	r1, #64
     ldr	r2, =0x00000382
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -102,13 +102,13 @@ F_080903E0:
     orr	r0, r7
     movs	r1, #64
     ldr	r2, =0x00000382
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r4, #0
     orr	r0, r6
     movs	r1, #64
     movs	r2, #224
     lsl	r2, r2, #2
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_5
     .ltorg
 .L_skip_6:
@@ -116,12 +116,12 @@ F_080903E0:
     orr	r0, r7
     movs	r1, #64
     mov	r2, r8
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r4, #0
     orr	r0, r6
     movs	r1, #64
     mov	r2, r8
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_5:
     add	r4, #11
     add	r5, #1
@@ -160,7 +160,7 @@ F_080903E0:
     movs	r2, #224
     lsl	r2, r2, #2
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x00000242
     sub	r0, r0, r5
     lsl	r0, r0, #16
@@ -182,7 +182,7 @@ F_080903E0:
     orr	r0, r4
     ldr	r2, =0x00000382
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x00000242
     sub	r0, r0, r5
     lsl	r0, r0, #16
@@ -192,7 +192,7 @@ F_080903E0:
 .L_skip_12:
     add	r0, r4, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -209,14 +209,14 @@ F_080903E0:
     ldr	r6, =0x00000242
     movs	r1, #64
     add	r2, r6, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     sub	r4, r6, r4
     lsl	r4, r4, #16
     orr	r5, r4
     add	r0, r5, #0
     movs	r1, #64
     add	r2, r6, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_10:
     mov	r1, sl
     asr	r0, r1, #16
@@ -231,7 +231,7 @@ F_080903E0:
     lsl	r6, r6, #2
     add	r1, r5, #0
     add	r2, r6, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #120
     orr	r4, r0
     movs	r3, #128
@@ -255,7 +255,7 @@ F_080903E0:
     orr	r0, r4
     mov	r1, r8
     add	r2, r7, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #152
     orr	r4, r0
     add	r0, r4, #0

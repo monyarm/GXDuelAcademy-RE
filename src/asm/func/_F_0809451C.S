@@ -64,7 +64,7 @@ F_0809451C:
     lsr	r2, r2, #16
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r6, #1
     lsl	r0, r0, #16
     lsr	r6, r0, #16

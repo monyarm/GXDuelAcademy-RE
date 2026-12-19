@@ -342,11 +342,11 @@ F_08097100:
     ldr	r0, =0x00900098
     ldr	r2, =0x0000800C
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x009000A8
     ldr	r2, =0x0000904C
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r4, #0
 .L_loop:
     lsl	r0, r4, #5
@@ -360,7 +360,7 @@ F_08097100:
     lsr	r2, r2, #16
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r4, #1
     cmp	r4, #3
     ble	.L_loop
@@ -368,20 +368,20 @@ F_08097100:
     movs	r2, #168
     lsl	r2, r2, #1
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x00910090
     movs	r1, #128
     lsl	r1, r1, #8
     movs	r2, #169
     lsl	r2, r2, #1
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_return
     .ltorg
 .L_skip_18:
     ldr	r0, =0x009000E0
     ldr	r2, =0x0000904C
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r4, #0
 .L_loop_2:
     lsl	r0, r4, #5
@@ -395,7 +395,7 @@ F_08097100:
     lsr	r2, r2, #16
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r4, #1
     cmp	r4, #5
     ble	.L_loop_2
@@ -427,12 +427,12 @@ F_08097100:
     ldr	r0, =0x009000D0
     ldr	r2, =0x0000800C
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x009100C0
     movs	r2, #172
     lsl	r2, r2, #1
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -442,7 +442,7 @@ F_08097100:
     lsl	r1, r1, #7
     movs	r2, #172
     lsl	r2, r2, #1
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_return:
     pop	{r4, r5, r6}
     pop	{r0}

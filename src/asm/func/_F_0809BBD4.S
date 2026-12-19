@@ -26,7 +26,7 @@ F_0809BBD4:
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
     add	r0, r4, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r0, r0, #1
@@ -53,7 +53,7 @@ F_0809BBD4:
     movs	r1, #2
     bl	F_080DEE70
     add	r0, r6, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r0, r0, #1
@@ -79,7 +79,7 @@ F_0809BBD4:
     movs	r1, #2
     bl	F_080DEE70
     add	r0, r7, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r0, r0, #1

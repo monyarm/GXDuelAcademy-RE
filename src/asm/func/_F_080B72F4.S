@@ -80,7 +80,7 @@ F_080B72F4:
     add	r1, r5, r2
     add	r1, r1, r3
     ldrh	r1, [r1, #0]
-    bl	F_080AA4F4
+    bl	GetCardListCard
     lsl	r0, r0, #16
     ldr	r1, =card_stats
     lsr	r0, r0, #14

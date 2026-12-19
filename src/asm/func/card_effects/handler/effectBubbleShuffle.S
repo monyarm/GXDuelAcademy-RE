@@ -54,7 +54,7 @@ EffectBubbleShuffle:
     strb	r0, [r6, #8]
     ldr	r4, =str_select_5_s_7_to_switch_to_defense_positi
     ldr	r0, =CARD_ELEMENTAL_HERO_BUBBLEMAN
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

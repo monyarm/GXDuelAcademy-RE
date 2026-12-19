@@ -215,7 +215,7 @@ F_0808D15C:
     movs	r2, #162
     lsl	r2, r2, #8
     movs	r1, #192
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r3, sl
     ldrb	r0, [r3, #15]
     add	r0, #1
@@ -269,12 +269,12 @@ F_0808D15C:
     movs	r2, #162
     lsl	r2, r2, #8
     movs	r1, #192
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x00220070
     ldr	r1, =0x000080C0
     movs	r2, #163
     lsl	r2, r2, #8
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r1, sl
     ldrb	r0, [r1, #15]
     add	r0, #1
@@ -298,16 +298,16 @@ F_0808D15C:
     movs	r2, #162
     lsl	r2, r2, #8
     movs	r1, #192
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x00220070
     ldr	r1, =0x000080C0
     movs	r2, #163
     lsl	r2, r2, #8
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x00220080
     ldr	r2, =0x0000A208
     movs	r1, #192
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r2, =DuelState
     ldrb	r0, [r2, #15]
     add	r0, #1
@@ -434,7 +434,7 @@ F_0808D15C:
     strb	r0, [r3, #14]
     b	.L_loop_2
 .L_skip_2:
-    bl	F_080E2350
+    bl	ClearScreenFade
     movs	r0, #1
 .L_return:
     pop	{r3, r4, r5}

@@ -31,7 +31,7 @@ GetCardNameOrYesNoString:
 .L_skip_4:
     lsl	r0, r2, #16
     lsr	r0, r0, #16
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets_jp
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -44,7 +44,7 @@ GetCardNameOrYesNoString:
 .L_skip_3:
     lsl	r0, r2, #16
     lsr	r0, r0, #16
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14

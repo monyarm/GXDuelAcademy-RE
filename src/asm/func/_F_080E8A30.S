@@ -73,7 +73,7 @@ F_080E8A30:
     str	r0, [r5, #4]
     ldr	r4, =str_warning
     add	r0, r4, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r0, r0, #1
@@ -84,7 +84,7 @@ F_080E8A30:
     add	r3, r4, #0
     bl	F_080E03B8
     add	r0, r4, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r0, r0, #1

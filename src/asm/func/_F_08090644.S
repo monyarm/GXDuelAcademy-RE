@@ -79,7 +79,7 @@ F_08090644:
     ldr	r7, =str_opponent
 .L_skip_5:
     add	r0, r7, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r4, r0, #0
     movs	r0, #96
     sub	r0, r0, r4
@@ -209,7 +209,7 @@ F_08090644:
     lsr	r2, r2, #16
     cmp	r2, #7
     bls	.L_skip_8
-    bl	F_080E2350
+    bl	ClearScreenFade
 .L_skip_9:
     movs	r0, #0
     strh	r0, [r4, #6]

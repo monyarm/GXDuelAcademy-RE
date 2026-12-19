@@ -11,7 +11,7 @@ F_080A6038:
     beq	.L_skip_2
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #9
     ldr	r1, =card_palettes

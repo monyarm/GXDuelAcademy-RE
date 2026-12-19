@@ -29,7 +29,7 @@ struct Struct0
 void F_0809C79C(u32 a0, u32 a1) {
     s32 v0;
     int new_var;
-    F_080DE72C(&text_60);
+    GetTextWidth(&text_60);
     new_var = 125;
     F_080DEE70(28, 2);
     ((struct Off0 *)(&TextState))->m16 = 1 | ((struct Off0 *)(&TextState))->m16;

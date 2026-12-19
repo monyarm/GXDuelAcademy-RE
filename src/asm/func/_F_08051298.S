@@ -182,7 +182,7 @@ F_08051298:
     beq	.L_skip_17
     ldr	r4, =0x0000F057
     ldr	r0, =CARD_ARMOR_EXE
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16

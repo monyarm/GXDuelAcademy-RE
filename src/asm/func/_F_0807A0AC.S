@@ -47,7 +47,7 @@ F_0807A0AC:
     mov	r5, r9
 .L_loop_2:
     ldrh	r0, [r5, #0]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
@@ -61,7 +61,7 @@ F_0807A0AC:
     lsl	r4, r2, #31
     lsr	r4, r4, #31
     ldrh	r0, [r5, #0]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -141,12 +141,12 @@ F_0807A0AC:
     mov	r0, r8
     add	r0, r9
     ldrh	r0, [r0, #0]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #32
-    bl	F_0800A37C
+    bl	SetDuelScreenState
 .L_case_3:
     mov	r1, r8
     add	r1, r9

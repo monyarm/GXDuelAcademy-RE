@@ -155,7 +155,7 @@ F_08004334:
     orr	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_10:
     movs	r0, #1
     lsl	r0, r6

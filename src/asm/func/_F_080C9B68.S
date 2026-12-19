@@ -6,7 +6,7 @@ F_080C9B68:
     mov	r5, r8
     push	{r5, r6}
     sub	sp, #8
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     movs	r5, #192
     lsl	r5, r5, #19
     movs	r1, #128

@@ -23,7 +23,7 @@ F_080D6B68:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r6, #12
     add	r4, #1
     cmp	r4, #7

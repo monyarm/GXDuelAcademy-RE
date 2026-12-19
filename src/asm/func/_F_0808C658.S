@@ -533,7 +533,7 @@ F_0808C658:
     add	r0, r0, r2
     ldr	r1, =F_0808BC38+1
     str	r1, [r0, #0]
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     ldr	r0, =REG_WIN0H
     movs	r2, #240
     strh	r2, [r0, #0]

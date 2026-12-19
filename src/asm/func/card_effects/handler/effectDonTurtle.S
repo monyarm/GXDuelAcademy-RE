@@ -114,7 +114,7 @@ EffectDonTurtle:
     cmp	r0, #0
     bne	.L_skip_14
     add	r0, r1, #0
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

@@ -575,7 +575,7 @@ F_08082A04:
     ldrb	r1, [r4, #19]
     and	r0, r1
     strb	r0, [r4, #19]
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldr	r0, [r6, #0]
     and	r0, r5
     str	r0, [r6, #0]

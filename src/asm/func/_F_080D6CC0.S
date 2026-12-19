@@ -53,7 +53,7 @@ F_080D6CC0:
     ldr	r7, =0x00008498
     add	r1, r5, #0
     add	r2, r7, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #53
     mov	r8, r0
     orr	r4, r0

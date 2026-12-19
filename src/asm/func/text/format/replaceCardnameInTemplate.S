@@ -57,7 +57,7 @@ ReplaceCardnameInTemplate:
     strb	r0, [r6, #0]
     add	r0, r6, #0
     ldr	r1, =str_text_color_2
-    bl	F_080E1E20
+    bl	StrCat
     add	r6, #2
     movs	r1, #2
     add	r8, r1
@@ -99,7 +99,7 @@ ReplaceCardnameInTemplate:
     beq	.L_skip_14
     lsl	r0, r4, #16
     lsr	r0, r0, #16
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets_jp
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -111,7 +111,7 @@ ReplaceCardnameInTemplate:
 .L_skip_14:
     lsl	r0, r4, #16
     lsr	r0, r0, #16
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -165,7 +165,7 @@ ReplaceCardnameInTemplate:
     strb	r0, [r6, #0]
     add	r0, r6, #0
     ldr	r1, =str_text_color_2
-    bl	F_080E1E20
+    bl	StrCat
     add	r6, #2
     movs	r1, #2
     add	r8, r1
@@ -183,7 +183,7 @@ ReplaceCardnameInTemplate:
     beq	.L_skip_18
     lsl	r0, r4, #16
     lsr	r0, r0, #16
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets_jp
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -196,7 +196,7 @@ ReplaceCardnameInTemplate:
 .L_skip_18:
     lsl	r0, r4, #16
     lsr	r0, r0, #16
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -226,7 +226,7 @@ ReplaceCardnameInTemplate:
     strb	r0, [r6, #0]
     add	r0, r6, #0
     ldr	r1, =str_text_color_7
-    bl	F_080E1E20
+    bl	StrCat
     add	r6, #2
     movs	r1, #2
     add	r8, r1

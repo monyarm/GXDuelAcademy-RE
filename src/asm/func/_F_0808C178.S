@@ -39,7 +39,7 @@ F_0808C178:
     movs	r6, #2
 .L_skip_4:
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     cmp	r0, #208
     ble	.L_skip_5
     movs	r7, #1

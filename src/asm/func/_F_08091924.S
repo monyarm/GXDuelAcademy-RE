@@ -154,7 +154,7 @@ F_08091924:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #192
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #4
     mov	r0, r9
     add	r0, #12

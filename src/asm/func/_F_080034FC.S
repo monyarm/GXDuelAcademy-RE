@@ -27,7 +27,7 @@ F_080034FC:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     add	r1, r7, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #144
     orr	r0, r4
     ldr	r1, =0x00000804
@@ -35,7 +35,7 @@ F_080034FC:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     add	r1, r7, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #176
     orr	r0, r4
     ldr	r1, =0x00000808
@@ -43,7 +43,7 @@ F_080034FC:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     add	r1, r7, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #208
     orr	r4, r0
     ldr	r0, =0x0000080C
@@ -52,7 +52,7 @@ F_080034FC:
     lsr	r2, r2, #16
     add	r0, r4, #0
     add	r1, r7, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r6, #8
     add	r5, #16
     cmp	r6, #143

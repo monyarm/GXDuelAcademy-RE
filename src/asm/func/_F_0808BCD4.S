@@ -68,7 +68,7 @@ F_0808BCD4:
     lsr	r2, r2, #16
     add	r0, r6, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r6, #0
     mov	r8, r5
     movs	r7, #0
@@ -92,7 +92,7 @@ F_0808BCD4:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r0, sl
     movs	r1, #10
     bl	__udivsi3
@@ -117,7 +117,7 @@ F_0808BCD4:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r0, r9
     movs	r1, #10
     bl	__udivsi3
@@ -137,7 +137,7 @@ F_0808BCD4:
     movs	r1, #129
     lsl	r1, r1, #7
     add	r2, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r7, #5
     add	r6, #1
     cmp	r6, #1

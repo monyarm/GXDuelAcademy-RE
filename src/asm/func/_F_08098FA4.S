@@ -362,7 +362,7 @@ F_08098FA4:
     add	r2, #212
     add	r0, r3, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_loop
     .ltorg
 .L_case_5:

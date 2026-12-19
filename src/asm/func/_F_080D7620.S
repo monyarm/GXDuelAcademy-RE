@@ -17,7 +17,7 @@ F_080D7620:
     lsl	r6, r6, #7
     ldr	r2, =0x0000101C
     add	r1, r6, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r4, #1
     str	r4, [sp, #0]
     str	r4, [sp, #4]
@@ -29,7 +29,7 @@ F_080D7620:
     ldr	r0, =0x0054006F
     ldr	r2, =0x0000101E
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #0
     str	r0, [sp, #0]
     str	r4, [sp, #4]
@@ -41,7 +41,7 @@ F_080D7620:
     ldr	r0, =0x0054009A
     ldr	r2, =0x0000101A
     add	r1, r6, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	sp, #8
     pop	{r3}
     mov	r8, r3

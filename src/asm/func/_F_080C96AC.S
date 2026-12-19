@@ -91,7 +91,7 @@ F_080C96AC:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     ldr	r1, =0x000040C0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #224
     lsl	r0, r0, #14
     add	r4, r4, r0

@@ -11,7 +11,7 @@ F_08095688:
     add	r0, r2, #0
     movs	r7, #208
     lsl	r7, r7, #2
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r1, r0, #0
     add	r5, r1, #0
     cmp	r1, #0
@@ -40,7 +40,7 @@ F_08095688:
     movs	r1, #129
     lsl	r1, r1, #7
     add	r2, r7, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r6, #32
     add	r0, r7, #4
     lsl	r0, r0, #16
@@ -74,7 +74,7 @@ F_08095688:
     orr	r0, r6
     movs	r1, #64
     add	r2, r7, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r6, #16
     add	r0, r7, #2
     lsl	r0, r0, #16

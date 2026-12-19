@@ -3,7 +3,7 @@
 F_080D6EDC:
     push	{r4, r5, r6, lr}
     sub	sp, #8
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     movs	r6, #192
     lsl	r6, r6, #19
     movs	r1, #128

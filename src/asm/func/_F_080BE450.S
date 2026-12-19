@@ -24,7 +24,7 @@ F_080BE450:
 .L_skip_2:
     ldr	r0, =0x00150010
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip:
     ldr	r0, =ScreenWork
     ldr	r0, [r0, #24]
@@ -48,7 +48,7 @@ F_080BE450:
 .L_skip_4:
     ldr	r0, =0x00150058
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_3:
     ldr	r1, =ScreenWork
     ldrh	r0, [r1, #44]
@@ -79,7 +79,7 @@ F_080BE450:
     add	r2, r4, #0
     orr	r3, r2
     add	r2, r3, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_5:
     ldr	r1, =ScreenWork
     ldrh	r0, [r1, #44]

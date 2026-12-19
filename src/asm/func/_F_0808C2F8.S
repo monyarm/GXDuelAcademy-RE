@@ -71,7 +71,7 @@ F_0808C2F8:
 .L_skip_5:
     add	r5, r1, r0
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r1, r0, #0
     movs	r0, #7
     and	r0, r1

@@ -79,7 +79,7 @@ F_080DB540:
     ldrb	r0, [r5, #4]
     cmp	r0, #31
     bls	.L_skip_7
-    bl	F_080E2350
+    bl	ClearScreenFade
     add	r0, r7, #0
     movs	r1, #2
     movs	r2, #1

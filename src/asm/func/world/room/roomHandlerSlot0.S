@@ -18,7 +18,7 @@ RoomHandlerSlot0:
     strh	r1, [r0, #0]
     bl	F_080DC4A4
     bl	BgResetOffsets
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     bl	F_080A4C30
     ldr	r1, =0x00000544
     add	r0, r6, r1

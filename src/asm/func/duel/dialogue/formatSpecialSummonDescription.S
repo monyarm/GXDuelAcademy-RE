@@ -17,7 +17,7 @@ FormatSpecialSummonDescription:
     add	r4, r4, r0
     ldr	r5, =str_will_special_summon_due_to_the_effect_of
     ldrh	r0, [r4, #0]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14

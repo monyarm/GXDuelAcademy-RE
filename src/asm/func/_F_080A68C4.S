@@ -20,10 +20,10 @@ F_080A68C4:
 .L_skip:
     ldr	r1, =str_open_bracket
     add	r0, r4, #0
-    bl	F_080E1E08
+    bl	StrCopy
     ldr	r1, =str_text_color_2
     add	r0, r4, #0
-    bl	F_080E1E20
+    bl	StrCat
     movs	r6, #0
     movs	r2, #150
     lsl	r2, r2, #2
@@ -50,7 +50,7 @@ F_080A68C4:
     add	r0, r5, r1
     add	r0, r0, r7
     ldrh	r0, [r0, #0]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets_jp
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -60,7 +60,7 @@ F_080A68C4:
     add	r1, r1, r0
     add	r0, r5, #0
     add	r0, #88
-    bl	F_080E1E20
+    bl	StrCat
     b	.L_skip_5
     .ltorg
 .L_skip_4:
@@ -68,7 +68,7 @@ F_080A68C4:
     add	r0, r5, r2
     add	r0, r0, r7
     ldrh	r0, [r0, #0]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -78,16 +78,16 @@ F_080A68C4:
     add	r1, r1, r0
     add	r0, r5, #0
     add	r0, #88
-    bl	F_080E1E20
+    bl	StrCat
 .L_skip_5:
     add	r4, r5, #0
     add	r4, #88
     add	r0, r4, #0
     ldr	r1, =str_text_color_7
-    bl	F_080E1E20
+    bl	StrCat
     add	r0, r4, #0
     ldr	r1, =str_close_bracket
-    bl	F_080E1E20
+    bl	StrCat
     movs	r1, #150
     lsl	r1, r1, #2
     add	r0, r5, r1
@@ -97,17 +97,17 @@ F_080A68C4:
     bne	.L_skip_6
     add	r0, r4, #0
     ldr	r1, =str_equals_unknown
-    bl	F_080E1E20
+    bl	StrCat
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     add	r0, r4, #0
     ldr	r1, =str_plus_open_bracket
-    bl	F_080E1E20
+    bl	StrCat
     add	r0, r4, #0
     ldr	r1, =str_text_color_2
-    bl	F_080E1E20
+    bl	StrCat
 .L_skip_7:
     add	r7, #2
     add	r6, #1
@@ -123,10 +123,10 @@ F_080A68C4:
 .L_skip_2:
     ldr	r1, =str_quote
     add	r0, r4, #0
-    bl	F_080E1E08
+    bl	StrCopy
     ldr	r1, =str_text_color_2
     add	r0, r4, #0
-    bl	F_080E1E20
+    bl	StrCat
     movs	r6, #0
     movs	r1, #150
     lsl	r1, r1, #2
@@ -141,7 +141,7 @@ F_080A68C4:
     add	r0, r5, r2
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r7
@@ -149,13 +149,13 @@ F_080A68C4:
     ldr	r0, =card_names
     add	r1, r1, r0
     add	r0, r4, #0
-    bl	F_080E1E20
+    bl	StrCat
     add	r0, r4, #0
     ldr	r1, =str_text_color_7
-    bl	F_080E1E20
+    bl	StrCat
     add	r0, r4, #0
     ldr	r1, =str_quote
-    bl	F_080E1E20
+    bl	StrCat
     movs	r1, #150
     lsl	r1, r1, #2
     add	r0, r5, r1
@@ -165,16 +165,16 @@ F_080A68C4:
     bne	.L_skip_8
     add	r0, r4, #0
     ldr	r1, =str_equals_unknown_ascii
-    bl	F_080E1E20
+    bl	StrCat
     b	.L_skip_9
     .ltorg
 .L_skip_8:
     add	r0, r4, #0
     ldr	r1, =str_plus_quote
-    bl	F_080E1E20
+    bl	StrCat
     add	r0, r4, #0
     ldr	r1, =str_text_color_2
-    bl	F_080E1E20
+    bl	StrCat
 .L_skip_9:
     add	r6, #1
     movs	r2, #150

@@ -227,7 +227,7 @@ F_0807E7C4:
 .L_skip_15:
     add	r0, r3, #0
     add	r1, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_16
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

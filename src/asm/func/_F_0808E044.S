@@ -161,7 +161,7 @@ F_0808E044:
     lsr	r0, r0, #16
     cmp	r0, #31
     bls	.L_skip_9
-    bl	F_080E2350
+    bl	ClearScreenFade
     movs	r0, #0
     strh	r0, [r4, #6]
     b	.L_skip_8

@@ -1,6 +1,6 @@
 #include "global.h"
 
-u8 *F_080E1E20(u8 *dst, u8 *src);
+u8 *StrCat(u8 *dst, u8 *src);
 
 /* Appends `value` to the string at `dst` in decimal (at most 11 digits). */
 void StringConcatenateWithInt(void *dst, s32 value) {
@@ -17,5 +17,5 @@ void StringConcatenateWithInt(void *dst, s32 value) {
         value /= 10;
         pos--;
     } while (value > 0 && pos > 0);
-    F_080E1E20(out, &digits[pos + 1]);
+    StrCat(out, &digits[pos + 1]);
 }

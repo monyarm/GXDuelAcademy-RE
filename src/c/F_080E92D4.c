@@ -15,7 +15,7 @@ s32 F_080E92D4(void) {
     LoadDataInWordChuncks((u32)&VRAM + 26656, &bg_menu_b, 158 << 4);
     F_080DC76C((u32)&VRAM + 61440, &bg_menu_b_map_1, 5150, 1, 208 << 2);
     LoadDataInWordChuncks(160 << 19, &ui_system_debug_font_pal, 32);
-    F_080E254C();
+    FadeScreenToBlack();
     v0 = (u16 *)(128 << 19);
     *v0 = *v0 | 144 << 4;
     StopMusic();

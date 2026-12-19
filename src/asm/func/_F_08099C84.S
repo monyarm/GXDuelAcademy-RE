@@ -28,7 +28,7 @@ F_08099C84:
 .L_skip_8:
     b	.L_skip_5
 .L_skip_4:
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldrb	r4, [r4, #3]
     lsl	r0, r4, #29
     lsr	r2, r0, #30

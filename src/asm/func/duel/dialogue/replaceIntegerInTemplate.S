@@ -117,7 +117,7 @@ ReplaceIntegerInTemplate:
     bl	StringConcatenateWithInt
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_080E1E20
+    bl	StrCat
     b	.L_skip
 .L_skip_7:
     strb	r1, [r5, #0]

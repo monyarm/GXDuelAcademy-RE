@@ -48,7 +48,7 @@ F_080BB140:
     bne	.L_skip_3
 .L_skip_2:
     ldrh	r0, [r4, #2]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     cmp	r5, #0

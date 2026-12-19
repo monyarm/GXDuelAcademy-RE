@@ -30,7 +30,7 @@ F_080C222C:
     orr	r0, r7
     movs	r1, #0
     ldr	r2, =0x0000931F
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #8
     sub	r4, #1
     cmp	r4, #0
@@ -52,7 +52,7 @@ F_080C222C:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_return:
     pop	{r3}
     mov	r8, r3

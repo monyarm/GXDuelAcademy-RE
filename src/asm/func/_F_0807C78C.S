@@ -140,7 +140,7 @@ F_0807C78C:
 .L_skip_11:
     add	r0, r3, #0
     add	r1, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r3, r8
     add	r0, r3, r6
     b	.L_skip_12
@@ -313,7 +313,7 @@ F_0807C78C:
     add	r5, r3, #0
     orr	r2, r5
     movs	r1, #16
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r0, sl
     add	r0, r8
     orr	r0, r6
@@ -321,7 +321,7 @@ F_0807C78C:
     orr	r4, r5
     movs	r1, #0
     add	r2, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_19:
     add	sp, #16
     pop	{r3, r4, r5}

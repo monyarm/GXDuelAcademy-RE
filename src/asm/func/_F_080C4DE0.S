@@ -25,7 +25,7 @@ F_080C4DE0:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r1, #21
     add	r9, r1
     mov	r0, r9
@@ -37,7 +37,7 @@ F_080C4DE0:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     add	r0, r6, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r1, #21
     add	r8, r1
     mov	r0, r8
@@ -54,7 +54,7 @@ F_080C4DE0:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     mov	r0, sl
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r0, r9
     mov	r1, r8
     orr	r0, r1
@@ -65,7 +65,7 @@ F_080C4DE0:
     lsr	r4, r4, #16
     movs	r1, #0
     add	r2, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4

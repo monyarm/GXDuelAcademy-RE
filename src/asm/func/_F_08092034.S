@@ -127,7 +127,7 @@ F_08092034:
     ldr	r5, =str_activation_setting
 .L_skip_4:
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r4, r0, #0
 .L_skip_3:
     add	r4, #3

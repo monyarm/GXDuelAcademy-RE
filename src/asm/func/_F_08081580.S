@@ -116,7 +116,7 @@ F_08081580:
     orr	r0, r1
     ldr	r1, =0x00008080
     ldr	r2, =0x0000048C
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_2:
     add	r5, #1
     cmp	r5, #4

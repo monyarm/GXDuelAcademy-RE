@@ -59,7 +59,7 @@ F_0805A5EC:
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #19
     lsr	r0, r0, #19
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     ldr	r1, =card_stats
@@ -76,7 +76,7 @@ F_0805A5EC:
     ldrh	r2, [r4, #0]
     lsl	r0, r2, #19
     lsr	r0, r0, #19
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     ldr	r1, =card_stats

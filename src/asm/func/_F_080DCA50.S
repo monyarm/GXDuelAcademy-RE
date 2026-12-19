@@ -26,7 +26,7 @@ F_080DCA50:
     bne	.L_skip
     ldr	r1, =str_6_d_7
     add	r0, r5, #0
-    bl	F_080E1E08
+    bl	StrCopy
     ldr	r1, =calendar_month_table
     ldr	r0, [sp, #4]
     sub	r0, #1
@@ -128,14 +128,14 @@ F_080DCA50:
     ldr	r1, =str_rd
 .L_skip_6:
     add	r0, r5, #0
-    bl	F_080E1E20
+    bl	StrCat
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldr	r1, =str_th
     add	r0, r5, #0
-    bl	F_080E1E20
+    bl	StrCat
 .L_skip_7:
     ldr	r0, =calendar_month_table
     ldr	r1, [sp, #4]
@@ -144,18 +144,18 @@ F_080DCA50:
     add	r1, r1, r0
     ldr	r1, [r1, #0]
     add	r0, r5, #0
-    bl	F_080E1E20
+    bl	StrCat
     cmp	r6, #0
     beq	.L_skip_5
     ldr	r1, =str_item_10
     add	r0, r5, #0
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r1, =calendar_weekday_table
     lsl	r0, r7, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]
     add	r0, r5, #0
-    bl	F_080E1E20
+    bl	StrCat
 .L_skip_5:
     add	sp, #12
     pop	{r4, r5, r6, r7}

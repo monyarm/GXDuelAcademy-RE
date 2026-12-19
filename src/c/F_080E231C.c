@@ -8,7 +8,7 @@ void BgResetVerticalOffsets(void);
 
 void F_080E2BF4(void);
 
-void F_080E2350(void);
+void ClearScreenFade(void);
 
 void F_080E231C(u16 x) {
     u32 v;

@@ -46,7 +46,7 @@ F_080DA8FC:
     ldr	r0, =credits_opening
     mov	r8, r0
     ldr	r0, [r0, #0]
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r7, r0, #0
     movs	r5, #240
     sub	r0, r5, r7
@@ -99,7 +99,7 @@ F_080DA8FC:
     bl	F_080DEE70
     mov	r1, r8
     ldr	r0, [r1, #4]
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r7, r0, #0
     sub	r5, r5, r7
     lsr	r0, r5, #31

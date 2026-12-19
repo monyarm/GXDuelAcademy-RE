@@ -9,7 +9,7 @@ F_080C1654:
     lsl	r0, r1, #2
     add	r5, r0, r2
     movs	r0, #0
-    bl	F_080AA4F4
+    bl	GetCardListCard
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r2, =BaseMemoryAddr

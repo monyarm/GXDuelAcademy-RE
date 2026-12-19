@@ -71,7 +71,7 @@ EffectDestinyBoard:
     lsr	r4, r4, #31
     mov	r8, r7
     mov	r0, r8
-    bl	F_080DD72C
+    bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
@@ -138,7 +138,7 @@ EffectDestinyBoard:
 .L_skip_13:
     ldr	r4, [pc, #32]
     mov	r0, r8
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

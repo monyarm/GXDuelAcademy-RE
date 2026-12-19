@@ -18,7 +18,7 @@ F_080ED460:
     strh	r2, [r0, #0]
     bl	F_080DC4A4
     bl	BgResetOffsets
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     ldr	r1, =REG_BG0CNT
     ldr	r2, =0x00001F01
     add	r0, r2, #0

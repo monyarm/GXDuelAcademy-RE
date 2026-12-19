@@ -38,7 +38,7 @@ F_080AA5C0:
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
     add	r0, r7, #0
-    bl	F_080AA4F4
+    bl	GetCardListCard
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, r9

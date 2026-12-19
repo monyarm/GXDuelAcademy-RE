@@ -62,7 +62,7 @@ F_080B1DE8:
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #20
     lsr	r1, r1, #20
-    bl	F_080AA4F4
+    bl	GetCardListCard
     add	r2, r0, #0
     add	r0, r5, #0
     add	r1, r4, #0
@@ -106,7 +106,7 @@ F_080B1DE8:
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #20
     lsr	r1, r1, #20
-    bl	F_080AA4F4
+    bl	GetCardListCard
     add	r2, r0, #0
     lsl	r2, r2, #16
     lsr	r2, r2, #16
@@ -153,7 +153,7 @@ F_080B1DE8:
     ldrh	r1, [r1, #0]
     lsl	r1, r1, #20
     lsr	r1, r1, #20
-    bl	F_080AA4F4
+    bl	GetCardListCard
     add	r2, r0, #0
     lsl	r2, r2, #16
     lsr	r2, r2, #16

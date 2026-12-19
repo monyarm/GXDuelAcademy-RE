@@ -118,7 +118,7 @@ EventDuel:
     and	r0, r3
     orr	r0, r1
     strh	r0, [r2, #0]
-    bl	F_080E2350
+    bl	ClearScreenFade
     ldr	r0, =BaseMemoryAddr
     ldr	r1, =0x0000384C
     add	r6, r0, r1
@@ -271,7 +271,7 @@ EventDuel:
     bl	RoomMenuTransitionUpdate
     cmp	r0, #1
     bne	.L_skip_15
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     b	.L_skip_17
 .L_case_5:
     ldr	r0, =BaseMemoryAddr

@@ -17,7 +17,7 @@ F_080A60A0:
     str	r3, [sp, #4]
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     lsl	r1, r0, #1

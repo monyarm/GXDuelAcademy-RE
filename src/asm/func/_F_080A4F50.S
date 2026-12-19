@@ -64,7 +64,7 @@ F_080A4F50:
     bne	.L_loop
     ldr	r0, =TextState
     ldr	r0, [r0, #0]
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r0, #7
     asr	r0, r0, #3
     add	r1, r6, #0

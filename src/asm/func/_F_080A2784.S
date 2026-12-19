@@ -180,7 +180,7 @@ F_080A2784:
     beq	.L_skip_6
     b	F_080A2A4A
 .L_skip_6:
-    bl	F_080E2350
+    bl	ClearScreenFade
     b	F_080A294A
     movs	r0, #1
     bl	F_080E26A4

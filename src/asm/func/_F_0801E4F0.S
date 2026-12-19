@@ -43,7 +43,7 @@ F_0801E4F0:
     ldr	r1, =0x00010003
 .L_skip_3:
     movs	r0, #10
-    bl	F_0800A37C
+    bl	SetDuelScreenState
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #25
     lsr	r1, r1, #25
@@ -87,7 +87,7 @@ F_0801E4F0:
     beq	.L_loop
     lsl	r1, r4, #16
     movs	r0, #1
-    bl	F_0800A37C
+    bl	SetDuelScreenState
 .L_skip_4:
     ldr	r2, =UnkRam_020214E0
     ldr	r0, =UnkRam_02021DED - UnkRam_020214E0

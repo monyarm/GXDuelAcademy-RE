@@ -70,7 +70,7 @@ F_080C2E00:
     bl	PdaFormatTime
 .L_skip_2:
     add	r0, sp, #8
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r0, r0, #1
@@ -89,7 +89,7 @@ F_080C2E00:
     lsr	r4, r4, #14
     add	r4, r4, r6
     ldr	r0, [r4, #0]
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsr	r1, r0, #31
     add	r0, r0, r1
     asr	r0, r0, #1

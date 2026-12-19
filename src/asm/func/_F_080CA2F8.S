@@ -11,7 +11,7 @@ F_080CA2F8:
     add	r0, r5, #0
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #128
     lsl	r0, r0, #11
     add	r6, r6, r0

@@ -94,7 +94,7 @@ F_080AD9E0:
     add	r1, r3, #0
     orr	r2, r1
     movs	r1, #192
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_return:
     pop	{r4, r5, r6}
     pop	{r0}

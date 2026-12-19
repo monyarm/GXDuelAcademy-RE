@@ -25,11 +25,11 @@ F_080D7584:
     lsl	r4, r4, #7
     ldr	r2, =0x00001078
     add	r1, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x00500027
     ldr	r2, =0x0000107C
     add	r1, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -47,12 +47,12 @@ F_080D7584:
     movs	r1, #129
     lsl	r1, r1, #7
     ldr	r2, =0x00001092
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x00500037
     movs	r1, #128
     lsl	r1, r1, #8
     ldr	r2, =0x00001096
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip:
     add	sp, #8
     pop	{r4}

@@ -100,7 +100,7 @@ SimpleTextFormatProcessor:
     bl	LoadDuelistShortName
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	F_080E1E08
+    bl	StrCopy
     add	r4, r0, #0
     cmp	r6, #0
     bne	.L_skip_13
@@ -137,7 +137,7 @@ SimpleTextFormatProcessor:
     bl	GetRankTitle
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	F_080E1E08
+    bl	StrCopy
     add	r4, r0, #0
     cmp	r6, #0
     beq	.L_skip
@@ -172,7 +172,7 @@ SimpleTextFormatProcessor:
     bl	GetDormText
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	F_080E1E08
+    bl	StrCopy
     add	r4, r0, #0
     cmp	r6, #0
     beq	.L_skip
@@ -196,7 +196,7 @@ SimpleTextFormatProcessor:
     bl	LoadPlaceName
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	F_080E1E08
+    bl	StrCopy
     add	r4, r0, #0
     cmp	r6, #0
     beq	.L_skip_18
@@ -233,7 +233,7 @@ SimpleTextFormatProcessor:
     bl	LoadPlaceName
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	F_080E1E08
+    bl	StrCopy
     add	r4, r0, #0
     cmp	r6, #0
     beq	.L_skip

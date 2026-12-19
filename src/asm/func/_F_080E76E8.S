@@ -34,7 +34,7 @@ F_080E76E8:
     lsl	r1, r1, #4
     bl	FastClearMemory
     bl	BgResetOffsets
-    bl	F_080E2350
+    bl	ClearScreenFade
     bl	F_080E27CC
     add	r0, r4, #0
     bl	F_080E3ED8

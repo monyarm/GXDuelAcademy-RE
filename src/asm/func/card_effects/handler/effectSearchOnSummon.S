@@ -148,7 +148,7 @@ EffectSearchOnSummon:
 .L_skip_10:
     ldr	r4, =str_will_you_add_1_5_s_7_from_your_deck_to_y
     ldr	r0, =CARD_GAZELLE_THE_KING_OF_MYTHICAL_BEASTS
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -174,7 +174,7 @@ EffectSearchOnSummon:
 .L_skip_13:
     ldr	r4, =str_will_you_add_1_5_s_7_from_your_deck_to_y
     ldr	r0, =CARD_HARPIE_LADY
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

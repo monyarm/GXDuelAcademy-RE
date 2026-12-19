@@ -67,7 +67,7 @@ F_0800250C:
     lsr	r2, r2, #16
     add	r0, r6, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	sl, r4
     movs	r6, #0
     movs	r7, #1
@@ -87,7 +87,7 @@ F_0800250C:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r0, r9
     movs	r1, #10
     bl	__udivsi3
@@ -109,7 +109,7 @@ F_0800250C:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r0, r8
     movs	r1, #10
     bl	__udivsi3

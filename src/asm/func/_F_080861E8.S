@@ -27,7 +27,7 @@ F_080861E8:
     orr	r0, r1
     movs	r1, #0
     ldr	r2, =0x00003696
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #2
     sub	r4, #1
     cmp	r4, #0
@@ -88,7 +88,7 @@ F_080861E8:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r7, #0
     movs	r1, #60
     bl	__udivsi3
@@ -119,7 +119,7 @@ F_080861E8:
     lsr	r2, r2, #16
     add	r0, r5, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r5, r8
     mov	r2, sl
     ldrh	r2, [r2, #4]
@@ -134,7 +134,7 @@ F_080861E8:
     lsr	r2, r2, #16
     add	r0, r5, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r4, r8
     mov	r0, sl
     ldrh	r0, [r0, #6]
@@ -154,7 +154,7 @@ F_080861E8:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r1, sl
     ldrh	r2, [r1, #8]
     mov	r1, r8
@@ -170,7 +170,7 @@ F_080861E8:
     mov	r0, r8
     movs	r1, #0
     add	r2, r6, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_return:
     pop	{r3, r4, r5}
     mov	r8, r3

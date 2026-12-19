@@ -5,7 +5,7 @@ extern u32 UnkRam_020278D1;
 
 void CreateQuestion(u32 a0) {
     if (a0 != 0) {
-        F_080E1E08(&UnkRam_020278D1, a0);
+        StrCopy(&UnkRam_020278D1, a0);
     } else {
         PromptState.unk_1[0][0] = a0;
     }

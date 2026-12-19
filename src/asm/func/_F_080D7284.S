@@ -31,7 +31,7 @@ F_080D7284:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     pop	{r4}
     pop	{r0}
     bx	r0

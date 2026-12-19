@@ -2,7 +2,7 @@
 .thumb
 F_080D55B8:
     push	{r4, r5, r6, lr}
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     movs	r0, #192
     lsl	r0, r0, #19
     movs	r1, #128

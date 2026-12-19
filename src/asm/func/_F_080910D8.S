@@ -487,7 +487,7 @@ F_080910D8:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
-    bl	F_080E2350
+    bl	ClearScreenFade
 .L_skip_29:
     mov	r2, r9
     cmp	r2, #0
@@ -652,7 +652,7 @@ F_080910D8:
     cmp	r0, #0
     beq	.L_skip_4
     bl	BgResetOffsets
-    bl	F_080E2350
+    bl	ClearScreenFade
     movs	r1, #128
     lsl	r1, r1, #19
     movs	r0, #0

@@ -60,7 +60,7 @@ F_0807DFB0:
     orr	r5, r1
     movs	r1, #64
     add	r2, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -240,7 +240,7 @@ F_0807DFB0:
     orr	r5, r1
     movs	r1, #64
     add	r2, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -426,7 +426,7 @@ F_0807DFB0:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_17:
     ldr	r7, [sp, #0]
     add	r7, #1
@@ -468,7 +468,7 @@ F_0807DFB0:
     add	r2, r5, #0
     orr	r2, r1
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_22:
     ldr	r3, [sp, #4]
     cmp	r3, #0
@@ -489,7 +489,7 @@ F_0807DFB0:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_4
     .ltorg
 .L_skip_3:
@@ -695,7 +695,7 @@ F_0807DFB0:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_29:
     ldr	r0, [sp, #0]
     add	r0, #1
@@ -744,7 +744,7 @@ F_0807DFB0:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_4:
     add	sp, #28
     pop	{r3, r4, r5}

@@ -209,7 +209,7 @@ F_08080D10:
     movs	r2, #128
     lsl	r2, r2, #3
     orr	r2, r3
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_16
 .L_skip_13:
     add	r0, r1, #0
@@ -241,7 +241,7 @@ F_08080D10:
     movs	r2, #128
     lsl	r2, r2, #3
     orr	r2, r3
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_16
 .L_skip_12:
     add	r4, #1
@@ -324,7 +324,7 @@ F_08080D10:
     orr	r3, r1
     movs	r1, #64
     add	r2, r3, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_4
 .L_skip_6:
     ldr	r3, =Duelist
@@ -537,7 +537,7 @@ F_08080D10:
     orr	r3, r1
     movs	r1, #64
     add	r2, r3, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_29
 .L_skip_37:
     movs	r0, #128
@@ -554,7 +554,7 @@ F_08080D10:
     orr	r3, r1
     movs	r1, #64
     add	r2, r3, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_29:
     ldr	r3, [sp, #8]
     add	r3, #1
@@ -630,7 +630,7 @@ F_08080D10:
     orr	r2, r1
     movs	r1, #64
     str	r3, [sp, #36]
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r3, [sp, #36]
 .L_skip_46:
     ldr	r5, [sp, #12]
@@ -658,7 +658,7 @@ F_08080D10:
     lsl	r2, r3, #16
     lsr	r2, r2, #16
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_4
 .L_skip_3:
     ldr	r6, =Duelist
@@ -870,7 +870,7 @@ F_08080D10:
     orr	r3, r1
     movs	r1, #64
     add	r2, r3, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_56
 .L_skip_60:
     add	r0, r5, #0
@@ -888,7 +888,7 @@ F_08080D10:
     orr	r3, r1
     movs	r1, #64
     add	r2, r3, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_56:
     ldr	r3, [sp, #8]
     add	r3, #1
@@ -963,7 +963,7 @@ F_08080D10:
     lsl	r2, r3, #16
     lsr	r2, r2, #16
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_4:
     add	sp, #44
     pop	{r3, r4, r5}

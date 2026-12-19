@@ -115,7 +115,7 @@ F_0809B1E4:
     lsl	r5, r5, #3
     movs	r1, #0
     add	r2, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r1, #1
     mov	r0, r8
     ldrh	r0, [r0, #2]

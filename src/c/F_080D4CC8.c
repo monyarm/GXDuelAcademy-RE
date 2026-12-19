@@ -28,7 +28,7 @@ void F_080D4CC8(u16 a0) {
     F_080E03B8(10, 2, v2, v1);
     F_080E03B8(10, 2, 1, v1);
     if (v0 != 0) {
-        v3 = F_080DE72C(&str_comp);
+        v3 = GetTextWidth(&str_comp);
         F_080E03B8(204 - v3, 2, v2, &str_comp);
         F_080E03B8(204 - v3, 2, 1, &str_comp);
     }

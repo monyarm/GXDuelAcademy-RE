@@ -37,7 +37,7 @@ F_080AA968:
 .L_loop:
     ldr	r0, [sp, #0]
     ldr	r1, [sp, #4]
-    bl	F_080AA4F4
+    bl	GetCardListCard
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     mov	r2, r8

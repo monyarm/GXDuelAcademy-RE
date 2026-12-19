@@ -56,7 +56,7 @@ F_080D3850:
     lsl	r1, r0, #20
     lsr	r1, r1, #20
     movs	r0, #0
-    bl	F_080AA4F4
+    bl	GetCardListCard
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r2, =ScreenWork + 0x20

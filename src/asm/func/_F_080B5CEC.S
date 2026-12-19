@@ -43,7 +43,7 @@ F_080B5CEC:
     add	r0, #4
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     movs	r4, #0

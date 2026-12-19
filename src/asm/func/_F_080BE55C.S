@@ -84,7 +84,7 @@ F_080BE55C:
     lsr	r2, r2, #16
     add	r0, r3, #0
     add	r1, r4, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	sp, #4
     pop	{r3, r4, r5}
     mov	r8, r3

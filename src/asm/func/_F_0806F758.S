@@ -82,7 +82,7 @@ F_0806F758:
     lsr	r0, r0, #28
     ldr	r2, =0x00001119
     add	r0, r0, r2
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

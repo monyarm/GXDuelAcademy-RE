@@ -28,7 +28,7 @@ F_080E77D8:
     b	.L_return
     .ltorg
 .L_skip:
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     ldr	r0, =ScreenWork + 0x10
     bl	F_080E137C
     movs	r3, #192

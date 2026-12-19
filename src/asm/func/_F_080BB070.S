@@ -15,7 +15,7 @@ F_080BB070:
 .L_loop:
     movs	r0, #0
     add	r1, r4, #0
-    bl	F_080AA4F4
+    bl	GetCardListCard
     cmp	r0, r7
     bne	.L_skip_2
     ldr	r2, [r5, #0]

@@ -13,7 +13,7 @@ F_080D5180:
     lsl	r1, r1, #7
     movs	r2, #219
     lsl	r2, r2, #5
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r0, #0
     lsl	r6, r4, #19
     add	r5, r6, #0
@@ -25,7 +25,7 @@ F_080D5180:
     movs	r1, #129
     lsl	r1, r1, #7
     ldr	r2, =0x00001B61
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r4, #0
     cmp	r4, #3
     ble	.L_loop
@@ -35,7 +35,7 @@ F_080D5180:
     movs	r1, #128
     lsl	r1, r1, #8
     ldr	r2, =0x00001B65
-    bl	F_080E2DF4
+    bl	AddOamEntry
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

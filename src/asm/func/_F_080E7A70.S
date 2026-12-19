@@ -342,7 +342,7 @@ F_080E7A70:
     orr	r0, r1
     movs	r1, #0
     movs	r2, #1
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r6, #2
     ldr	r7, =0x000040C0
     add	r4, #6
@@ -373,12 +373,12 @@ F_080E7A70:
     add	r1, r7, #0
     movs	r2, #192
     lsl	r2, r2, #1
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x003000C8
     add	r1, r7, #0
     movs	r2, #196
     lsl	r2, r2, #1
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_22
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -409,12 +409,12 @@ F_080E7A70:
     add	r1, r7, #0
     movs	r2, #200
     lsl	r2, r2, #1
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x006000C8
     add	r1, r7, #0
     movs	r2, #204
     lsl	r2, r2, #1
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_22
     .ltorg
 .L_skip_20:

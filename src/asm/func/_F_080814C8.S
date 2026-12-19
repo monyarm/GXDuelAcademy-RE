@@ -64,7 +64,7 @@ F_080814C8:
     movs	r1, #64
     movs	r2, #153
     lsl	r2, r2, #3
-    bl	F_080E2DF4
+    bl	AddOamEntry
     b	.L_skip_5
 .L_skip_6:
     movs	r0, #128
@@ -79,7 +79,7 @@ F_080814C8:
     movs	r1, #64
     movs	r2, #153
     lsl	r2, r2, #3
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_5:
     add	r5, #1
 .L_skip:

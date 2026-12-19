@@ -50,7 +50,7 @@ F_0808EE60:
     lsr	r2, r0, #16
     add	r0, r4, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     sub	r6, #12
     add	r0, r5, #0
     movs	r1, #10
@@ -79,7 +79,7 @@ F_0808EE60:
 .L_skip_5:
     add	r0, r1, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_return:
     pop	{r3, r4}
     mov	r8, r3

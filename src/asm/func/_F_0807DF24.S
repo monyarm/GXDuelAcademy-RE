@@ -52,7 +52,7 @@ F_0807DF24:
     lsr	r2, r2, #16
     add	r0, r3, #0
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r5, #1
     mov	r0, r9
     ldrb	r0, [r0, #0]

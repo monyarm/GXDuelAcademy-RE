@@ -9,12 +9,12 @@ F_080D73A4:
     ldr	r0, =0x00100099
     ldr	r2, =0x0000103A
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =0x001400DF
     movs	r1, #128
     lsl	r1, r1, #7
     ldr	r2, =0x0000201A
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =MaxInt
     cmp	r4, r0
     bls	.L_skip
@@ -32,7 +32,7 @@ F_080D73A4:
     ldr	r0, =0x002000B9
     ldr	r2, =0x0000103C
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     movs	r4, #1
     str	r4, [sp, #0]
     str	r5, [sp, #4]
@@ -44,7 +44,7 @@ F_080D73A4:
     ldr	r0, =0x002400D7
     ldr	r2, =0x0000103E
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     str	r4, [sp, #0]
     str	r4, [sp, #4]
     movs	r0, #99

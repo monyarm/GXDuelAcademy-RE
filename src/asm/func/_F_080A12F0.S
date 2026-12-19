@@ -27,7 +27,7 @@ F_080A12F0:
     ldr	r4, =RoomState
     movs	r5, #0
     strh	r5, [r4, #18]
-    bl	F_080E2350
+    bl	ClearScreenFade
     strh	r5, [r4, #16]
     movs	r1, #170
     lsl	r1, r1, #1
@@ -160,7 +160,7 @@ F_080A12F0:
     bl	RoomMenuTransitionUpdate
     cmp	r0, #1
     bne	.L_skip_3
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     ldrh	r0, [r4, #16]
     add	r0, #1
     strh	r0, [r4, #16]

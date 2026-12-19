@@ -5,7 +5,7 @@ F_080BA09C:
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6}
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     ldr	r4, =CardListScreen
     ldr	r0, =CardListScreen_unk_1818_0
     add	r1, r4, r0

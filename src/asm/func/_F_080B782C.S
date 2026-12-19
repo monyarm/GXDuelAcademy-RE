@@ -62,14 +62,14 @@ F_080B782C:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #64
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r1, r8
     lsl	r0, r1, #16
     orr	r4, r0
     add	r0, r4, #0
     ldr	r1, =0x00008080
     ldr	r2, =0x00004421
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r7, #1
     lsl	r0, r0, #16
     lsr	r7, r0, #16
@@ -84,13 +84,13 @@ F_080B782C:
     ldr	r5, =0x00008040
     ldr	r2, =0x00004420
     add	r1, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     lsl	r0, r7, #4
     add	r0, #24
     orr	r0, r4
     ldr	r2, =0x0000442B
     add	r1, r5, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4

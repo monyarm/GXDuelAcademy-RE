@@ -69,7 +69,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_3
     ldr	r0, =CARD_ORD_4667
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -130,7 +130,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r0, =CARD_WABOKU
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -148,7 +148,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_6
     ldr	r0, =CARD_ORD_5267
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -167,7 +167,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_7
     ldr	r0, =CARD_ORD_5550
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -186,7 +186,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_8
     ldr	r0, =CARD_BURST_STREAM_OF_DESTRUCTION
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -203,7 +203,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_9
     ldr	r0, =CARD_MOKEY_MOKEY_SMACKDOWN
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -220,7 +220,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_10
     ldr	r0, =CARD_THREATENING_ROAR
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -239,7 +239,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_11
     ldr	r0, =CARD_ORD_6284
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -256,7 +256,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_12
     ldr	r0, =CARD_WINGED_KURIBOH
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -273,7 +273,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_13
     ldr	r0, =CARD_KAMINOTE_BLOW
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -430,7 +430,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_20
     ldr	r0, =CARD_FINAL_COUNTDOWN
-    bl	F_080DD72C
+    bl	CardIdToNumber
     b	.L_skip_21
     .ltorg
 .L_skip_21:
@@ -445,7 +445,7 @@ F_0808A4F8:
     .ltorg
 .L_skip_20:
     ldr	r0, =CARD_FINAL_COUNTDOWN
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -455,17 +455,17 @@ F_0808A4F8:
 .L_skip_22:
     add	r1, r1, r0
     add	r0, r4, #0
-    bl	F_080E1E08
+    bl	StrCopy
     ldr	r1, =str_item_12
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r5, =ui_you
     mov	r0, sp
     add	r1, r5, #0
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r1, =str_item_11
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r6, =0x00002007
     movs	r0, #10
     add	r1, r7, #0
@@ -496,7 +496,7 @@ F_0808A4F8:
     bhi	.L_skip_23
     add	r5, #20
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r4, #214
     sub	r0, r4, r0
     add	r1, r7, #0
@@ -504,7 +504,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     sub	r4, r4, r0
     add	r0, r4, #0
     add	r1, r7, #0
@@ -512,7 +512,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     mov	r1, r8
     sub	r1, r1, r0
     mov	r8, r1
@@ -521,7 +521,7 @@ F_0808A4F8:
 .L_skip_23:
     add	r5, #34
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r4, #214
     sub	r0, r4, r0
     add	r1, r7, #0
@@ -529,7 +529,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     sub	r4, r4, r0
     add	r0, r4, #0
     add	r1, r7, #0
@@ -537,7 +537,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     mov	r2, r8
     sub	r2, r2, r0
     mov	r8, r2
@@ -595,7 +595,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_27
     ldr	r0, =CARD_FINAL_COUNTDOWN
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets_jp
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -607,7 +607,7 @@ F_0808A4F8:
     .ltorg
 .L_skip_27:
     ldr	r0, =CARD_FINAL_COUNTDOWN
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -617,17 +617,17 @@ F_0808A4F8:
 .L_skip_28:
     add	r1, r1, r0
     add	r0, r4, #0
-    bl	F_080E1E08
+    bl	StrCopy
     ldr	r1, =str_item_12
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r5, =ui_opponent
     mov	r0, sp
     add	r1, r5, #0
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r1, =str_item_11
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r6, =0x00002007
     movs	r0, #10
     add	r1, r7, #0
@@ -658,7 +658,7 @@ F_0808A4F8:
     bhi	.L_skip_29
     add	r5, #30
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r4, #214
     sub	r0, r4, r0
     add	r1, r7, #0
@@ -666,7 +666,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     sub	r4, r4, r0
     add	r0, r4, #0
     add	r1, r7, #0
@@ -674,7 +674,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     mov	r1, r8
     sub	r1, r1, r0
     mov	r8, r1
@@ -683,7 +683,7 @@ F_0808A4F8:
 .L_skip_29:
     add	r5, #44
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r4, #214
     sub	r0, r4, r0
     add	r1, r7, #0
@@ -691,7 +691,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     sub	r4, r4, r0
     add	r0, r4, #0
     add	r1, r7, #0
@@ -699,7 +699,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     mov	r2, r8
     sub	r2, r2, r0
     mov	r8, r2
@@ -757,7 +757,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_33
     ldr	r0, =CARD_ORD_4667
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets_jp
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -769,7 +769,7 @@ F_0808A4F8:
     .ltorg
 .L_skip_33:
     ldr	r0, =CARD_ORD_4667
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -779,17 +779,17 @@ F_0808A4F8:
 .L_skip_34:
     add	r1, r1, r0
     add	r0, r4, #0
-    bl	F_080E1E08
+    bl	StrCopy
     ldr	r1, =str_item_12
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r5, =ui_you
     mov	r0, sp
     add	r1, r5, #0
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r1, =str_item_11
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r6, =0x00002007
     movs	r0, #10
     add	r1, r7, #0
@@ -813,7 +813,7 @@ F_0808A4F8:
     bhi	.L_skip_35
     add	r5, #20
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r4, #214
     sub	r0, r4, r0
     add	r1, r7, #0
@@ -821,7 +821,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     sub	r4, r4, r0
     add	r0, r4, #0
     add	r1, r7, #0
@@ -829,7 +829,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     mov	r2, r8
     sub	r2, r2, r0
     mov	r8, r2
@@ -839,7 +839,7 @@ F_0808A4F8:
 .L_skip_35:
     add	r5, #34
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r4, #214
     sub	r0, r4, r0
     add	r1, r7, #0
@@ -847,7 +847,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     sub	r4, r4, r0
     add	r0, r4, #0
     add	r1, r7, #0
@@ -855,7 +855,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     mov	r1, r8
     sub	r1, r1, r0
     mov	r8, r1
@@ -900,7 +900,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_39
     ldr	r0, =CARD_ORD_4667
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets_jp
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -911,7 +911,7 @@ F_0808A4F8:
     .ltorg
 .L_skip_39:
     ldr	r0, =CARD_ORD_4667
-    bl	F_080DD72C
+    bl	CardIdToNumber
     ldr	r1, =card_name_offsets - 0x4
     lsl	r0, r0, #16
     lsr	r0, r0, #14
@@ -921,17 +921,17 @@ F_0808A4F8:
 .L_skip_40:
     add	r1, r1, r0
     add	r0, r4, #0
-    bl	F_080E1E08
+    bl	StrCopy
     ldr	r1, =str_item_12
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r5, =ui_opponent
     mov	r0, sp
     add	r1, r5, #0
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r1, =str_item_11
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r6, =0x00002007
     movs	r0, #10
     add	r1, r7, #0
@@ -955,7 +955,7 @@ F_0808A4F8:
     bhi	.L_skip_41
     add	r5, #30
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r4, #214
     sub	r0, r4, r0
     add	r1, r7, #0
@@ -963,7 +963,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     sub	r4, r4, r0
     add	r0, r4, #0
     add	r1, r7, #0
@@ -971,7 +971,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     mov	r2, r8
     sub	r2, r2, r0
     mov	r8, r2
@@ -981,7 +981,7 @@ F_0808A4F8:
 .L_skip_41:
     add	r5, #44
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     movs	r4, #214
     sub	r0, r4, r0
     add	r1, r7, #0
@@ -989,7 +989,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     sub	r4, r4, r0
     add	r0, r4, #0
     add	r1, r7, #0
@@ -997,7 +997,7 @@ F_0808A4F8:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r0, r5, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     mov	r1, r8
     sub	r1, r1, r0
     mov	r8, r1

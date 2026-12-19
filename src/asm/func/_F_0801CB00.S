@@ -69,7 +69,7 @@ F_0801CB00:
     lsl	r1, r1, #12
     orr	r1, r0
     movs	r0, #1
-    bl	F_0800A37C
+    bl	SetDuelScreenState
     mov	r0, sl
     ldrb	r2, [r0, #0]
     lsl	r1, r2, #25

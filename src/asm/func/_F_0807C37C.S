@@ -37,7 +37,7 @@ F_0807C37C:
     add	r0, r3, #0
     movs	r1, #64
     movs	r2, #200
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r4, #1
     ldrb	r2, [r6, #0]
     cmp	r4, r2

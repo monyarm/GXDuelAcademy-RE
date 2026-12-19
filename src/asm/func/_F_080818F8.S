@@ -99,7 +99,7 @@ F_080818F8:
     add	r0, r2, #0
     movs	r1, #128
     movs	r2, #142
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip_6:
     add	sp, #4
     pop	{r3, r4}

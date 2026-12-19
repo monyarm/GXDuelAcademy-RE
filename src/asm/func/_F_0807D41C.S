@@ -194,7 +194,7 @@ F_0807D41C:
     lsr	r2, r0, #16
     add	r0, r3, #0
     ldr	r1, =0x00008080
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r3, r8
     add	r3, #16
     orr	r3, r4
@@ -259,7 +259,7 @@ F_0807D41C:
     lsr	r2, r0, #16
     add	r0, r3, #0
     ldr	r1, =0x00008080
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r3, r8
     add	r3, #16
     orr	r3, r4
@@ -291,7 +291,7 @@ F_0807D41C:
     lsr	r2, r0, #16
     add	r0, r3, #0
     ldr	r1, =0x00008040
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r0, =DuelFieldState
     movs	r3, #128
     lsl	r3, r3, #6
@@ -489,7 +489,7 @@ F_0807D41C:
     lsr	r2, r0, #16
     add	r0, r3, #0
     ldr	r1, =0x00008080
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r3, r8
     add	r3, #16
     lsl	r0, r6, #16
@@ -525,7 +525,7 @@ F_0807D41C:
     lsr	r2, r0, #16
     add	r0, r3, #0
     ldr	r1, =0x00008040
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r2, =DuelFieldState
     movs	r1, #128
     lsl	r1, r1, #6
@@ -597,7 +597,7 @@ F_0807D41C:
     lsr	r2, r0, #16
     add	r0, r3, #0
     ldr	r1, =0x00008080
-    bl	F_080E2DF4
+    bl	AddOamEntry
     mov	r3, r8
     add	r3, #16
     lsl	r0, r6, #16
@@ -633,7 +633,7 @@ F_0807D41C:
     lsr	r2, r0, #16
     add	r0, r3, #0
     ldr	r1, =0x00008040
-    bl	F_080E2DF4
+    bl	AddOamEntry
     ldr	r4, =DuelFieldState
     movs	r3, #128
     lsl	r3, r3, #6

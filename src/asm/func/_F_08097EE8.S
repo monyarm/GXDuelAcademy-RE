@@ -38,7 +38,7 @@ F_08097EE8:
     ldrh	r3, [r2, #4]
     and	r0, r3
     strh	r0, [r2, #4]
-    bl	F_080E2350
+    bl	ClearScreenFade
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

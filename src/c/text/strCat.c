@@ -1,6 +1,6 @@
 #include "global.h"
 
-u8 *F_080E1E20(u8 *a0, u8 *a1) {
+u8 *StrCat(u8 *a0, u8 *a1) {
     u8 *v0;
     u8 *v1;
     u8 *v2;

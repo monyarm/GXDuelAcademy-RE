@@ -43,7 +43,7 @@ F_0800360C:
     add	r1, r1, r0
     ldr	r1, [r1, #0]
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
 .L_skip_2:
     ldr	r0, [r4, #0]
     and	r0, r7
@@ -73,7 +73,7 @@ F_0800360C:
     add	r0, r0, r2
     ldr	r1, [r0, #0]
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     ldr	r0, [r4, #0]
     movs	r1, #192
     lsl	r1, r1, #12
@@ -103,7 +103,7 @@ F_0800360C:
     beq	.L_skip_10
     ldr	r1, =str_toon
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     movs	r4, #1
 .L_skip_10:
     add	r0, r6, #0
@@ -112,7 +112,7 @@ F_0800360C:
     beq	.L_skip_11
     ldr	r1, =str_spirit
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     movs	r4, #1
 .L_skip_11:
     add	r0, r6, #0
@@ -121,7 +121,7 @@ F_0800360C:
     beq	.L_skip_12
     ldr	r1, =str_union
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     movs	r4, #1
 .L_skip_12:
     cmp	r4, #0
@@ -290,14 +290,14 @@ F_0800360C:
     ldr	r1, =str_rit_ef
 .L_skip_14:
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
     ldr	r1, =str_ritual
     mov	r0, sp
-    bl	F_080E1E20
+    bl	StrCat
 .L_skip_4:
     ldr	r6, =TextState
     ldr	r5, =rom_game_code + 0x2

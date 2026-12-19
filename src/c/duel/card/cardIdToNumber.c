@@ -10,7 +10,7 @@ void *F_080DD78C(u16 a0);
 
 s32 F_080DD924(u16 a0);
 
-u16 F_080DD72C(u16 a0) {
+u16 CardIdToNumber(u16 a0) {
     u16 key = a0;
     s32 low = 1;
     s32 high = card_total_number + 1;

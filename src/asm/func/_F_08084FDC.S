@@ -12,7 +12,7 @@ F_08084FDC:
     bl	F_080E3ED8
     ldr	r0, =UnkRam_0202B4D0
     bl	F_080E137C
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     movs	r4, #128
     lsl	r4, r4, #19
     movs	r0, #0
@@ -103,7 +103,7 @@ F_08084FDC:
     str	r0, [r2, #4]
     ldr	r4, =str_transmission_error
     add	r0, r4, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     add	r5, r0, #0
     movs	r0, #224
     sub	r0, r0, r5

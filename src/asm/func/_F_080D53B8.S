@@ -39,7 +39,7 @@ F_080D53B8:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
 .L_skip:
     ldrb	r6, [r6, #0]
     lsr	r1, r6, #1

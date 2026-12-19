@@ -11,7 +11,7 @@ F_0801D01C:
     bne	.L_skip
     movs	r0, #20
     movs	r1, #0
-    bl	F_0800A37C
+    bl	SetDuelScreenState
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #25
     lsr	r1, r1, #25

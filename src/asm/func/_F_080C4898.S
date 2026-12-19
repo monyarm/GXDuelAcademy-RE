@@ -22,7 +22,7 @@ F_080C4898:
     lsr	r3, r3, #16
     mov	r9, r3
     add	r0, r6, #0
-    bl	F_080DE72C
+    bl	GetTextWidth
     lsl	r0, r0, #16
     cmp	r4, #0
     beq	.L_skip

@@ -40,12 +40,12 @@ F_0801D20C:
     movs	r0, #14
 .L_skip_3:
     movs	r1, #0
-    bl	F_0800A37C
+    bl	SetDuelScreenState
     b	.L_skip_2
 .L_case_5:
     movs	r0, #15
     movs	r1, #0
-    bl	F_0800A37C
+    bl	SetDuelScreenState
 .L_skip_2:
     ldr	r2, =UnkRam_020214E0
     ldr	r3, =UnkRam_02021DED - UnkRam_020214E0

@@ -20,7 +20,7 @@ DuelistAnnouncingMove:
     movs	r6, #0
     cmp	r0, #0
     beq	.L_skip
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId
@@ -29,7 +29,7 @@ DuelistAnnouncingMove:
     cmp	r4, #0
     beq	.L_skip_2
     add	r0, r4, #0
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

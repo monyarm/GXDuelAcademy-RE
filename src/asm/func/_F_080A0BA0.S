@@ -74,7 +74,7 @@ F_080A0BA0:
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    bl	F_080E2350
+    bl	ClearScreenFade
     strh	r7, [r5, #16]
     movs	r0, #170
     lsl	r0, r0, #1
@@ -170,7 +170,7 @@ F_080A0BA0:
     bl	RoomMenuTransitionUpdate
     cmp	r0, #1
     bne	.L_skip_7
-    bl	F_080E254C
+    bl	FadeScreenToBlack
     b	.L_skip_8
 .L_case_4:
     ldr	r0, =BaseMemoryAddr

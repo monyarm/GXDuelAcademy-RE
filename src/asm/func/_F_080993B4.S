@@ -49,7 +49,7 @@ F_080993B4:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r0, r6, #0
     movs	r1, #10
     bl	__udivsi3
@@ -81,7 +81,7 @@ F_080993B4:
     lsr	r2, r2, #16
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080E2DF4
+    bl	AddOamEntry
     sub	r0, r7, #5
     lsl	r0, r0, #16
     lsr	r7, r0, #16

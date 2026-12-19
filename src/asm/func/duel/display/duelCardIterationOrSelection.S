@@ -60,7 +60,7 @@ DuelCardIterationOrSelection:
     add	r0, r6, #4
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r5, r0, #0

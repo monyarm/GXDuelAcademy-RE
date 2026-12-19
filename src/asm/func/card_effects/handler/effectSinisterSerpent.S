@@ -61,7 +61,7 @@ EffectSinisterSerpent:
 .L_skip_5:
     ldr	r4, =str_return_5_s_7_in_the_graveyard_to_the_han
     ldr	r0, =CARD_SINISTER_SERPENT
-    bl	F_080DD72C
+    bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	GetCardNameFromOrdId

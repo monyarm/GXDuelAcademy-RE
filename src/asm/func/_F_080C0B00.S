@@ -53,7 +53,7 @@ F_080C0B00:
     lsr	r2, r2, #16
     movs	r1, #129
     lsl	r1, r1, #7
-    bl	F_080E2DF4
+    bl	AddOamEntry
     add	r4, #32
     add	r5, #1
     cmp	r5, #2
