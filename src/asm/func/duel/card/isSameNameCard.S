@@ -1,6 +1,6 @@
-.file "_F_080DD6D0.S"
+.file "isSameNameCard.S"
 .thumb
-F_080DD6D0:
+IsSameNameCard:
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r3, r0, #16

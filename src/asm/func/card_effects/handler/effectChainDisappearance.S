@@ -104,7 +104,7 @@ EffectChainDisappearance:
     lsl	r0, r1, #17
     lsr	r0, r0, #17
     mov	r1, r8
-    bl	F_080DD6D0
+    bl	IsSameNameCard
     cmp	r0, #0
     beq	.L_skip_5
     ldrb	r3, [r5, #0]
@@ -169,7 +169,7 @@ EffectChainDisappearance:
     lsl	r0, r1, #17
     lsr	r0, r0, #17
     mov	r1, r8
-    bl	F_080DD6D0
+    bl	IsSameNameCard
     cmp	r0, #0
     beq	.L_skip_7
     ldrb	r0, [r5, #0]
@@ -231,7 +231,7 @@ EffectChainDisappearance:
     lsl	r0, r1, #17
     lsr	r0, r0, #17
     mov	r1, r8
-    bl	F_080DD6D0
+    bl	IsSameNameCard
     cmp	r0, #0
     beq	.L_skip_9
     ldrb	r0, [r5, #0]

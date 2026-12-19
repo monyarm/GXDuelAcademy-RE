@@ -89,7 +89,7 @@ F_08051298:
     cmp	r0, #0
     bne	.L_skip_9
     add	r0, r5, #0
-    bl	F_08051088
+    bl	FindUpkeepCost
     add	r2, r0, #0
     ldr	r1, =upkeep_costs
     lsl	r0, r2, #2
@@ -281,7 +281,7 @@ F_08051298:
     .ltorg
 .L_skip_2:
     add	r0, r5, #0
-    bl	F_08051088
+    bl	FindUpkeepCost
     add	r2, r0, #0
     ldr	r0, =PromptState
     ldr	r3, =PromptState_unk_816_0

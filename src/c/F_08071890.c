@@ -29,7 +29,7 @@ struct B2
     u8 f1:7;
 };
 
-s32 F_080DD6D0(u32, u16);
+s32 IsSameNameCard(u32, u16);
 void F_08071778(void);
 void DrawDialogueNumber(s32, u32, s32);
 void F_0806C578(s32, u32);

@@ -118,7 +118,7 @@ F_080BF8FC:
     mov	r1, r9
     lsl	r0, r1, #16
     lsr	r0, r0, #16
-    bl	F_080C088C
+    bl	GetBanlistEntry
     add	r4, r0, #0
     cmp	r4, #0
     bne	.L_loop

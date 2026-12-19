@@ -18,7 +18,7 @@ u16 ValidateTargetListStrictCond(u8 a, s32 b, s32 c) {
     return ValidateTargetList(0, a, b, c, 1);
 }
 
-s32 F_08051088(u32 arg0);
+s32 FindUpkeepCost(u32 arg0);
 
 void F_08051650(u8 *p, u8 v);
 

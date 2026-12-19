@@ -35,7 +35,7 @@ F_080D5B88:
     lsl	r0, r0, #2
     str	r0, [r5, #12]
     add	r0, r4, #0
-    bl	F_080D5B0C
+    bl	FindPasswordCost
     cmp	r0, #0
     blt	.L_skip_3
     ldr	r2, =password_costs

@@ -30,7 +30,7 @@ F_0807216C:
     lsr	r0, r0, #17
     add	r1, r6, #0
     str	r2, [sp, #0]
-    bl	F_080DD6D0
+    bl	IsSameNameCard
     ldr	r1, =Duelist
     ldr	r2, [sp, #0]
     cmp	r0, #0

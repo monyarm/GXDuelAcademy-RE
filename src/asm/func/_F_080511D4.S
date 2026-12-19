@@ -3,7 +3,7 @@
 F_080511D4:
     push	{r4, lr}
     add	r4, r0, #0
-    bl	F_08051088
+    bl	FindUpkeepCost
     ldr	r1, =upkeep_costs
     lsl	r0, r0, #2
     add	r0, r0, r1

@@ -108,7 +108,7 @@ F_08010DE4:
     ldrh	r5, [r5, #36]
     lsl	r1, r5, #17
     lsr	r1, r1, #17
-    bl	F_080DD6D0
+    bl	IsSameNameCard
     cmp	r0, #0
     bne	.L_loop
 .L_skip:

@@ -9,7 +9,7 @@ F_080617EC:
     mov	r8, r1
     add	r7, r2, #0
     mov	r0, r8
-    bl	F_08061730
+    bl	FindUnionPartners
     add	r4, r0, #0
     movs	r0, #1
     neg	r0, r0

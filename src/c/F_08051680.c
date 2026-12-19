@@ -16,7 +16,7 @@ void F_08051650(u8 *p, u8 v);
 
 s32 EffectRockBombardment(u8 *a0);
 
-s32 F_08051088(s32 arg0);
+s32 FindUpkeepCost(s32 arg0);
 
 void F_08051650(u8 *p, u8 v);
 

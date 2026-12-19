@@ -47,7 +47,7 @@ F_080195D8:
     lsl	r0, r0, #17
     lsr	r0, r0, #17
     mov	r1, r9
-    bl	F_080DD6D0
+    bl	IsSameNameCard
     cmp	r0, #0
     beq	.L_skip_2
     add	r0, r4, #0

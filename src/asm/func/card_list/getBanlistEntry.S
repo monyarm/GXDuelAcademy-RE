@@ -1,6 +1,6 @@
-.file "_F_080C088C.S"
+.file "getBanlistEntry.S"
 .thumb
-F_080C088C:
+GetBanlistEntry:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #62

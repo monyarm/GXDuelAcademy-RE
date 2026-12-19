@@ -15,7 +15,7 @@ void F_080B0FB4(void);
 
 void F_080C0B00(s32 a0, s32 a1);
 
-u8 *F_080C088C(s32 a0);
+u8 *GetBanlistEntry(s32 a0);
 
 s32 F_080C0974(void) {
     unsigned char new_var2;

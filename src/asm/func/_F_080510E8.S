@@ -7,7 +7,7 @@ F_080510E8:
     add	r6, r0, #0
     add	r4, r1, #0
     add	r0, r4, #0
-    bl	F_08051088
+    bl	FindUpkeepCost
     add	r1, r0, #0
     movs	r7, #0
     cmp	r1, #0
