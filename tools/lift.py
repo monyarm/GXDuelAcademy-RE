@@ -406,6 +406,10 @@ def file_build(cfile: str) -> tuple:
     return file_build_text(open(cfile).read())
 
 
+# bump when scoring or compiling changes: older cached scores stop counting
+SCORE_VERSION = 2
+
+
 @functools.lru_cache(maxsize=None)
 def headers_stamp() -> str:
     """Hash of the headers every candidate compiles with (src/include): content, not mtimes,
@@ -435,7 +439,7 @@ def score(stem: str, src: str, cc: str = None, opt: list = None):
     # the fitted declarations come from asmlift's log; the target may be re-lifted
     stamp = [file_hash(os.path.join(d, 'target.o')), file_hash(os.path.join(d, 'log.txt'))]
     h = hashlib.sha256(src.encode('utf-8', 'replace'))
-    h.update(json.dumps([cc, opt, stamp, headers_stamp(), os.environ.get('AGBCC')]).encode())
+    h.update(json.dumps([SCORE_VERSION, cc, opt, stamp, headers_stamp(), os.environ.get('AGBCC')]).encode())
     cached = os.path.join(OUT, 'cache', stem, h.hexdigest()[:32] + '.json')
     if os.path.isfile(cached):
         return json.load(open(cached))['score']
