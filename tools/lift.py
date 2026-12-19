@@ -335,7 +335,7 @@ def compile_c(cfile: str, decls: list, obj: str, cc: str = None, opt: list = Non
                           '-o', '-'], input=pre.stdout, capture_output=True, text=True)
     if pre.returncode or asm.returncode:
         return pre.stderr + asm.stderr
-    if '.section\t.rodata' in asm.stdout:
+    if re.search(r'\.section\s+\.rodata', asm.stdout):
         return 'emits .rodata (the objects have no separate section for it; it would land inline)'
     p = subprocess.run(AS + ['-o', obj, '-'], input=asm.stdout, capture_output=True, text=True)
     return p.stderr if p.returncode else ''
