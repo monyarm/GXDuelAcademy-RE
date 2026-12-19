@@ -33,6 +33,7 @@ import shlex
 import shutil
 import signal
 import subprocess
+import threading
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -289,9 +290,39 @@ def file_build(cfile: str) -> tuple:
     return file_build_text(open(cfile).read())
 
 
+@functools.lru_cache(maxsize=None)
+def headers_stamp() -> list:
+    """Newest mtime under src/include (the headers every candidate compiles with)."""
+    return max((os.stat(f).st_mtime_ns for f in glob.glob(os.path.join(paths.INCLUDE_DIR, '**', '*.h'),
+                                                          recursive=True)), default=0)
+
+
 def score(stem: str, src: str, cc: str = None, opt: list = None):
     """Differing instruction lines between C text SRC and STEM's target (0 = match), None if it
-    does not compile."""
+    does not compile.  Cached in tmp/lift/cache/STEM/ by source, compiler, flags and the
+    target's and headers' stamps (outmatch's search cache): sweeps, levers and loop reruns
+    meet the same candidates again."""
+    import hashlib
+    d = os.path.join(OUT, stem)
+    try:
+        st = os.stat(os.path.join(d, 'target.o'))
+        stamp = [st.st_size, st.st_mtime_ns]
+    except OSError:
+        stamp = [0, 0]
+    h = hashlib.sha256(src.encode('utf-8', 'replace'))
+    h.update(json.dumps([cc, opt, stamp, headers_stamp(), os.environ.get('AGBCC')]).encode())
+    cached = os.path.join(OUT, 'cache', stem, h.hexdigest()[:32] + '.json')
+    if os.path.isfile(cached):
+        return json.load(open(cached))['score']
+    sc = _score(stem, src, cc, opt)
+    os.makedirs(os.path.dirname(cached), exist_ok=True)
+    tmp = cached + f'.{os.getpid()}.{threading.get_ident()}'
+    json.dump({'score': sc}, open(tmp, 'w'))
+    os.replace(tmp, cached)
+    return sc
+
+
+def _score(stem: str, src: str, cc: str = None, opt: list = None):
     import difflib
     import tempfile
     d = os.path.join(OUT, stem)
