@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK F_08026A70(M2C_UNK, M2C_UNK, u16, u16, s32); /* extern */
+M2C_UNK DuelPromptPostDiscardCost(M2C_UNK, M2C_UNK, u16, u16, s32); /* extern */
 
 void F_08026AA4(M2C_UNK arg0, M2C_UNK arg1, u16 arg2, u16 arg3) {
-    F_08026A70(arg0, arg1, arg2, arg3, 0xFF);
+    DuelPromptPostDiscardCost(arg0, arg1, arg2, arg3, 0xFF);
 }

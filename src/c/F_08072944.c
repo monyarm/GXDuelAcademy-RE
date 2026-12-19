@@ -29,7 +29,7 @@ void F_08072598(void *);
 void F_080724B0(s32, void *, s32);
 void F_080728A4(s32);
 
-s32 F_08074AA4(void);
+s32 AiRunStep(void);
 
 s32 F_08074A4C(void);
 

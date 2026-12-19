@@ -1,6 +1,6 @@
-.file "_F_080DF1A4.S"
+.file "drawCardImageIcon16.S"
 .thumb
-F_080DF1A4:
+DrawCardImageIcon16:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

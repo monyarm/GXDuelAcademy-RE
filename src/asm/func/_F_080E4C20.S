@@ -90,7 +90,7 @@ F_080E4C20:
     ldr	r0, [sp, #40]
     ldr	r1, [sp, #44]
     ldr	r2, [sp, #48]
-    bl	F_080E2D24
+    bl	SetOamAffineRotScale
     movs	r1, #0
     ldr	r3, [sp, #44]
     cmp	r3, #255

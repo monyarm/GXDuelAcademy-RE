@@ -244,7 +244,7 @@ F_080E3954:
     ldrb	r0, [r0, #0]
     ldr	r1, [sp, #0]
     ldr	r2, [sp, #4]
-    bl	F_080E2D24
+    bl	SetOamAffineRotScale
     ldr	r0, [r5, #0]
     add	r0, r8
     ldrb	r1, [r0, #0]

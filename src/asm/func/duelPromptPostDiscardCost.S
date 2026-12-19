@@ -1,6 +1,6 @@
-.file "_F_08026A70.S"
+.file "duelPromptPostDiscardCost.S"
 .thumb
-F_08026A70:
+DuelPromptPostDiscardCost:
     push	{r4, r5, lr}
     add	r5, r0, #0
     lsl	r2, r2, #16

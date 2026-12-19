@@ -1,6 +1,6 @@
-.file "_F_08074AA4.S"
+.file "aiRunStep.S"
 .thumb
-F_08074AA4:
+AiRunStep:
     push	{r4, lr}
     ldr	r1, =ai_group_handler_ptrs + 12
     ldr	r4, =UnkRam_02019EF0
