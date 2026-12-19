@@ -558,7 +558,7 @@ def permuted_source(stem: str, src: str):
     keep = [x for x in top_items(body) if item_name(x) not in header_items()]
     marks = ''.join(l + '\n' for l in src.split('\n')[:2]
                     if l.startswith((COMPILER_MARK, FLAGS_MARK)))
-    return outs[0][0], marks + '#include "global.h"\n\n' + '\n\n'.join(keep) + '\n'
+    return outs[0][0], marks + '\n\n'.join(keep) + '\n'
 
 
 def apply(stems: list, results: dict) -> int:
