@@ -443,10 +443,13 @@ def levers(stem: str, src: str, cc: str, opt: list, rounds: int = 20, jobs: int 
 
 
 def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
-         phases: tuple = ('sweep', 'levers', 'permuter')) -> int:
-    """sweep -> levers -> permuter over STEMS (best first), from tmp/lift/best/STEM.c, a SEEDS/STEM.c
-    or asmlift's out.c.  tmp/lift/ledger.jsonl records each phase run on a given source, so a run
-    skips what an earlier one already tried; improvements land in tmp/lift/best/, a match is
+         phases: tuple = ('sweep', 'levers', 'flags', 'permuter')) -> int:
+    """sweep -> levers -> flags -> permuter over STEMS (best first), from tmp/lift/best/STEM.c, a SEEDS/STEM.c
+    or asmlift's out.c (functions asmlift wrote no C for are skipped).  A sweep (`flags`: the
+    same after the levers) adopts another compiler or flags only when they match: the levers
+    climb the default build, which almost every matched function uses.  tmp/lift/ledger.jsonl
+    records each phase run with the source it started from and the one it left, so a run
+    skips what an earlier one already tried and a phase's own result; improvements land in tmp/lift/best/, a match is
     marked in results.json for --apply."""
     import hashlib
     ledger_path, best_dir = os.path.join(OUT, 'ledger.jsonl'), os.path.join(OUT, 'best')
@@ -456,6 +459,8 @@ def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
         for l in open(ledger_path):
             e = json.loads(l)
             done.add((e['stem'], e['phase'], e['sha']))
+            if e.get('after'):      # rerunning a phase on its own output finds nothing new
+                done.add((e['stem'], e['phase'], e['after']))
     res_path = os.path.join(OUT, 'results.json')
     results = json.load(open(res_path))
     matched = 0
@@ -464,21 +469,24 @@ def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
             continue
         for cand in (os.path.join(best_dir, stem + '.c'), seeds and os.path.join(seeds, stem + '.c'),
                      os.path.join(OUT, stem, 'out.c')):
-            if cand and os.path.exists(cand):
+            if cand and os.path.exists(cand) and open(cand).read().strip():
                 src = open(cand).read()
                 break
         else:
-            continue
+            continue        # asmlift wrote no C
         cc, opt = 'old_agbcc', ['-O2']
         last = None     # the latest phase's score
         for phase in phases:
             sha = hashlib.sha1(src.encode()).hexdigest()[:16]
             if (stem, phase, sha) in done:
                 continue
-            if phase == 'sweep':
+            if phase in ('sweep', 'flags'):
                 sc, cc2, opt2 = sweep(stem, src)
-                if sc is not None:
+                if sc == 0:
                     cc, opt, src = cc2, opt2, with_marks(src, cc2, opt2)
+                elif sc is not None:    # back to the default build (older sweeps marked others)
+                    cc, opt, src = 'old_agbcc', ['-O2'], strip_marks(src)
+                    sc = score(stem, src, cc, opt)
             elif phase == 'levers':
                 cc, opt = file_build_text(src)
                 sc, src = levers(stem, src, cc, opt)
@@ -493,7 +501,9 @@ def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
                     if cand_sc is not None and (last is None or cand_sc <= last):
                         sc, src = cand_sc, got[1]
             with open(ledger_path, 'a') as fh:
-                fh.write(json.dumps({'stem': stem, 'phase': phase, 'sha': sha, 'score': sc}) + '\n')
+                fh.write(json.dumps({'stem': stem, 'phase': phase, 'sha': sha, 'score': sc,
+                                     'after': hashlib.sha1(src.encode()).hexdigest()[:16],
+                                     'cc': cc, 'flags': opt}) + '\n')
             print(json.dumps({'stem': stem, 'phase': phase, 'score': sc}), flush=True)
             if sc is not None:
                 last = sc
@@ -521,6 +531,8 @@ def classify(stem: str) -> dict:
     """How far asmlift's printed C (compiled with our headers) is from the target."""
     import difflib
     d = os.path.join(OUT, stem)
+    if not open(os.path.join(d, 'out.c')).read().strip():
+        return {'kind': 'no C'}
     decls = drop_declared(re.findall(r'^asmlift:   (extern .*)$', open(os.path.join(d, 'log.txt')).read(), re.M))
     obj = os.path.join(d, 'cls.o')
     if compile_c(os.path.join(d, 'out.c'), decls, obj):
@@ -999,7 +1011,7 @@ def main() -> int:
                     help='score STEM\'s C under both compilers and the agbcc flag sets')
     ap.add_argument('--loop', action='store_true',
                     help='sweep -> levers -> permuter over the near misses (tmp/lift/near.json, closest first)')
-    ap.add_argument('--phases', default='sweep,levers,permuter', help='--loop: phases to run, in order')
+    ap.add_argument('--phases', default='sweep,levers,flags,permuter', help='--loop: phases to run, in order')
     ap.add_argument('--seeds', help='--loop: folder of STEM.c starting points (used when tmp/lift/best has none)')
     ap.add_argument('--classify', action='store_true',
                     help='sort the mismatches by kind and distance into tmp/lift/near.json')
