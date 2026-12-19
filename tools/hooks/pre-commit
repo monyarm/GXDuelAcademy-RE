@@ -4,28 +4,54 @@
 # both with the commit.  Enable with `make hooks`.
 #
 # A file with unstaged changes is not formatted (re-adding it would commit those
-# changes too); it is listed so `make format` can be run on it.
+# changes too); it is listed so `make format` can be run on it.  Only files the
+# formatters changed are re-added, in one `git add`: another git process (an
+# editor or shell prompt polling `git status`) briefly holds .git/index.lock, so
+# the add is retried while the lock is busy.
+
+add() {
+    [ $# -eq 0 ] && return 0
+    tries=0
+    until git add -- "$@" 2>/dev/null; do
+        tries=$((tries + 1))
+        if [ $tries -ge 20 ]; then
+            git add -- "$@"   # last try, with its error message
+            return
+        fi
+        sleep 0.2
+    done
+}
 
 staged=$(git diff --cached --name-only --diff-filter=ACMR)
 partial=$(git diff --name-only)
+c_files=
+asm_files=
 for f in $staged; do
     case "$f" in
-        src/include/gba_bits.h) continue ;;
-        src/c/*.c|src/include/*.h) tool=c ;;
-        src/asm/*.S|src/asm/*.s|src/asm/*.inc) tool=asm ;;
+        src/include/gba/gba_bits.h) continue ;;
+        src/c/*.c|src/include/*.h) ;;
+        src/asm/*.S|src/asm/*.s|src/asm/*.inc) ;;
         *) continue ;;
     esac
     if printf '%s\n' "$partial" | grep -qxF "$f"; then
         echo "pre-commit: $f has unstaged changes, not formatted" >&2
         continue
     fi
-    if [ "$tool" = c ]; then
-        clang-format -i "$f" || exit 1
-    else
-        python3 tools/asmfmt.py "$f" > /dev/null || exit 1
-    fi
-    git add "$f"
+    case "$f" in
+        *.c|*.h) c_files="$c_files $f" ;;
+        *) asm_files="$asm_files $f" ;;
+    esac
 done
+# shellcheck disable=SC2086
+[ -n "$c_files" ] && { clang-format -i $c_files || exit 1; }
+# shellcheck disable=SC2086
+[ -n "$asm_files" ] && { python3 tools/asmfmt.py $asm_files > /dev/null || exit 1; }
+# the files the formatters changed now differ from the index
+# shellcheck disable=SC2086
+changed=
+[ -n "$c_files$asm_files" ] && changed=$(git diff --name-only -- $c_files $asm_files)
+# shellcheck disable=SC2086
+add $changed || exit 1
 
 python3 tools/coverage.py --readme README.md > /dev/null || exit 1
-git add README.md
+add README.md || exit 1
