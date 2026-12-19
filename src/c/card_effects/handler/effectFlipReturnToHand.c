@@ -1,22 +1,15 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
-struct Struct0
-{
-    union
-    {
-        s32 word;
-        u8 byte[3];
-    } field_0;
-};
-s32 EffectFlipReturnToHand(struct Struct0 *a0, u32 a1) {
+s32 EffectFlipReturnToHand(struct CardEffectArgs *args, u32 target) {
     s32 v0;
-    if ((8 & a0->field_0.byte[2]) != 0) {
+    if (BIT(args->unk_2, 3) != 0) {
         return 0;
     } else {
-        if ((a0->field_0.word & 252 << 11) == 224 << 8) {
-            v0 = EffectReturnToHand(a0, a1);
+        if (CARD_EFFECT_ARGS_EVENT_IS(args, CARD_EFFECT_EVENT_FLIP)) {
+            v0 = EffectReturnToHand(args, target);
         } else {
-            v0 = EffectTurnFaceDown(a0, a1);
+            v0 = EffectTurnFaceDown(args, target);
         }
         return (u16)v0;
     }

@@ -8,13 +8,21 @@ struct CardEffectArgs
 {
     u16 player:1;
     u16 location:8; /* the effect card's player << 7 | index into Duelist.cards */
-    u16 unk_0_9:7;
-    u8 unk_2; /* bit 3 set: the handlers return at once */
+    u16 unk_0_9:4;  /* 6 for Harpies' Hunting Ground and Fusion Gate; SelectTargetEquip switches on 1..6 */
+    u16 unk_0_13:3; /* the low bits of the event (CARD_EFFECT_ARGS_EVENT) */
+    u8 unk_2;       /* bits 0..2: the high bits of the event; bit 3 set: the handlers return at once */
     u8 unk_3;
     u16 unk_4;
     u16 unk_6;
     u8 unk_8;
     u8 unk_9;
 };
+
+/* The 6-bit event at bits 13..18 of the first word (what triggered the effect: 2 battle
+   (stateMachineBattlePhase), 7 flip, ...) straddles the u16 and unk_2, so the code reads it by
+   masking the whole word: */
+#define CARD_EFFECT_EVENT_FLIP              7 /* the card was flipped (FLIP effects) */
+#define CARD_EFFECT_ARGS_EVENT(args)        FIELD(*(u32 *)(args), 13, 6)
+#define CARD_EFFECT_ARGS_EVENT_IS(args, ev) ((*(u32 *)(args) & (0x3F << 13)) == (ev) << 13)
 
 #endif

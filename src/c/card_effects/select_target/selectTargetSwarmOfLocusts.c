@@ -1,39 +1,16 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
 /* same code as SelectTargetFlip */
-typedef struct
-{
-    u32 field_0;
-    u32 field_4;
-    s8 field_8;
-    u8 pad[3];
-} Unk_08055A30;
+s32 SelectTargetDustTornado(struct CardEffectArgs *args, s32 target);
 
-typedef struct
-{
-    u8 field_0;
-    u8 field_1;
-} Unk_08057FBC;
-
-s32 SelectTargetDustTornado(void *a0, s32 a1);
-s32 SelectTargetSpellTrap(void *a0);
-
-extern u16 ritual_table[];
-extern u16 card_number_to_id[];
-
-s32 SelectTargetSwarmOfLocusts(Unk_08055A30 *a0, s32 a1) {
+s32 SelectTargetSwarmOfLocusts(struct CardEffectArgs *args, s32 target) {
     s32 v0;
-    if ((a0->field_0 & 252 << 11) == 224 << 8) {
-        v0 = (u16)SelectTargetDustTornado(a0, a1);
+    if (CARD_EFFECT_ARGS_EVENT_IS(args, CARD_EFFECT_EVENT_FLIP)) {
+        v0 = (u16)SelectTargetDustTornado(args, target);
     } else {
-        a0->field_8 = a0->field_8 & -0x10;
+        args->unk_8 = (s8)args->unk_8 & -0x10;
         v0 = 1;
     }
     return v0;
 }
-
-s32 SelectTargetHarpiesHuntingGround(Unk_08057FBC *a0);
-
-#define ID_08059E90(x) (((u32)(x) << 19) >> 19)
-
-s32 F_08059E90(u16 arg0);
