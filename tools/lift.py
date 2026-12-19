@@ -269,6 +269,29 @@ def m2c_macros() -> dict:
     return out
 
 
+def expand_m2c_fields(text: str) -> str:
+    """m2c's `M2C_FIELD(expr, T *, off)` (an access at an offset with no struct member)
+    written out as the plain C it stands for, `*(T *)((u8 *)expr + off)`."""
+    while True:
+        i = text.find('M2C_FIELD(')
+        if i < 0:
+            return text
+        j, depth, args, start = i + len('M2C_FIELD('), 1, [], i + len('M2C_FIELD(')
+        while depth:
+            c = text[j]
+            if c == '(':
+                depth += 1
+            elif c == ')':
+                depth -= 1
+            if (c == ',' and depth == 1) or depth == 0:
+                args.append(text[start:j].strip())
+                start = j + 1
+            j += 1
+        expr, typ, off = args
+        base = expr if re.fullmatch(r'\w+', expr) else f'({expr})'
+        text = text[:i] + f'(*({typ})((u8 *){base} + {off}))' + text[j:]
+
+
 def m2c_draft(stem: str):
     """m2c's C for STEM (its `gba` target on in.s, our headers and prototypes as context,
     --valid-syntax): tmp/lift/STEM/m2c.c, with an `extern u8 X[];` for each symbol the asm
@@ -299,7 +322,7 @@ def m2c_draft(stem: str):
                  and re.search(r'\b(\w+)\s*(?:\[.*\])?;$', l)[1] in have):
             continue
         body.append(l)
-    text = '\n'.join(body).strip() + '\n'
+    text = expand_m2c_fields('\n'.join(body).strip() + '\n')
     macros = ''.join(v + '\n' for k, v in m2c_macros().items() if re.search(rf'\b{k}\b', text))
     c = macros + externs + '\n' + text
     open(os.path.join(d, 'm2c.c'), 'w').write(c)
