@@ -12,8 +12,8 @@ F_080CD5AC:
     add	r7, r2, #0
     movs	r0, #0
     mov	r8, r0
-    ldr	r4, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     add	r0, r0, r3
@@ -131,7 +131,7 @@ F_080CD5AC:
     and	r4, r0
 .L_skip_8:
     movs	r2, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     add	r3, r0, #4
     ldr	r5, =0x00004E9C
     movs	r6, #1

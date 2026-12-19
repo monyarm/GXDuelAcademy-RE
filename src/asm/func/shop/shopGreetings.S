@@ -13,8 +13,8 @@ ShopGreetings:
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r4, r0, r1
     movs	r0, #0
     movs	r1, #10

@@ -30,7 +30,7 @@ F_080EEC40:
     add	r1, r4, r0
     ldr	r0, =0x0000FFFF
     strh	r0, [r1, #0]
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldr	r0, =0x00004CE8
     add	r1, r2, r0
     movs	r0, #3

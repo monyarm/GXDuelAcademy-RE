@@ -269,4 +269,4 @@ F_080048A8:
     add	r2, pc, #192
     lsl	r0, r0, #8
 .L_pool_12:
-    .word BaseMemoryAddr
+    .word SaveData

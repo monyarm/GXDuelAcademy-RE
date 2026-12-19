@@ -29,7 +29,7 @@ F_0809DBB4:
     strh	r0, [r4, #2]
     b	.L_case_5
 .L_case_2:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -81,7 +81,7 @@ F_0809DBB4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

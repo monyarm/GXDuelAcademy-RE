@@ -42,7 +42,7 @@ ShowEffectActivationDialogue:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #128
     ldrb	r1, [r1, #0]
     and	r0, r1

@@ -5,7 +5,7 @@ F_080C520C:
     bl	F_080C4E78
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

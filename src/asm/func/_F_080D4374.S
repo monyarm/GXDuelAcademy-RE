@@ -63,7 +63,7 @@ F_080D4374:
     bl	GetCardListCard
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     sub	r2, r0, #1
     lsl	r1, r2, #1
     add	r1, r1, r2

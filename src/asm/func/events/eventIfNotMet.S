@@ -3,7 +3,7 @@
 EventIfNotMet:
     push	{r4, lr}
     ldrh	r3, [r0, #2]
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldrh	r4, [r0, #0]
     lsl	r1, r4, #1
     add	r1, r1, r4

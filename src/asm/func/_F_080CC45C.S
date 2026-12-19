@@ -25,7 +25,7 @@ F_080CC45C:
     bne	.L_skip_2
     b	.L_case_5
 .L_skip_2:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r2, r4, #3
     add	r0, r2, r1
     ldr	r3, =0x00004F08
@@ -105,7 +105,7 @@ F_080CC45C:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	sl, r0
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     add	r1, r6, r1
     ldr	r4, =0x00004F07
     add	r2, r1, r4
@@ -131,7 +131,7 @@ F_080CC45C:
     beq	.L_skip_6
     b	.L_skip_7
 .L_skip_6:
-    ldr	r5, =BaseMemoryAddr
+    ldr	r5, =SaveData
     add	r4, r6, r5
     ldr	r1, =0x00004F06
     add	r0, r4, r1
@@ -192,7 +192,7 @@ F_080CC45C:
     beq	.L_skip_9
     b	.L_skip_7
 .L_skip_9:
-    ldr	r5, =BaseMemoryAddr
+    ldr	r5, =SaveData
     add	r6, r6, r5
     mov	r8, r6
     ldr	r0, =0x00004F06
@@ -427,7 +427,7 @@ F_080CC45C:
     ldrh	r4, [r1, #0]
     add	r0, r4, r0
     strh	r0, [r1, #0]
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r5, =0x0000384C
     add	r1, r1, r5
     ldr	r0, =0xFFFFF000
@@ -471,7 +471,7 @@ F_080CC45C:
     beq	.L_skip_18
     b	.L_F_080CCC62
 .L_skip_18:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r5, =0x0000384C
     add	r4, r0, r5
     ldr	r5, =0x00000FFF
@@ -523,7 +523,7 @@ F_080CC45C:
     cmp	r6, #35
     bls	.L_loop_2
     movs	r6, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r5, =0x00004EA2
     add	r4, r0, r5
 .L_loop_3:
@@ -534,15 +534,15 @@ F_080CC45C:
     add	r6, #1
     cmp	r6, #25
     bls	.L_loop_3
-    ldr	r4, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     movs	r1, #7
     bl	__umodsi3
     cmp	r0, #6
     bne	.L_skip_24
-    ldr	r2, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r2, =UnkRam_0200384D - SaveData
     add	r0, r4, r2
     movs	r1, #48
     ldrb	r0, [r0, #0]
@@ -562,7 +562,7 @@ F_080CC45C:
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_24
-    ldr	r5, =UnkRam_02004E78 - BaseMemoryAddr
+    ldr	r5, =UnkRam_02004E78 - SaveData
     add	r2, r4, r5
     ldr	r0, =0xFFFFFE07
     ldrh	r1, [r2, #0]
@@ -582,7 +582,7 @@ F_080CC45C:
     movs	r1, #6
     bl	F_080CB938
 .L_skip_24:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r5, =0x00004CE8
     add	r0, r0, r5
     ldrb	r0, [r0, #0]
@@ -616,8 +616,8 @@ F_080CC45C:
 .L_skip_30:
     movs	r7, #2
 .L_skip_29:
-    ldr	r5, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r5, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r5, r1
     ldr	r0, [r0, #0]
     movs	r1, #7
@@ -635,7 +635,7 @@ F_080CC45C:
     bl	Mod
     add	r6, r0, #0
     ldr	r2, =npc_schedule_selector
-    ldr	r3, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r3, =UnkRam_0200384D - SaveData
     add	r5, r5, r3
     ldrb	r5, [r5, #0]
     lsl	r1, r5, #26
@@ -672,7 +672,7 @@ F_080CC45C:
     add	r0, r0, r6
     add	r0, r8
     ldrb	r4, [r0, #0]
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r0, r4, #2
     add	r2, r0, r1
     ldr	r3, =0x00004E9E
@@ -724,7 +724,7 @@ F_080CC45C:
     cmp	r6, #35
     bls	.L_loop_4
     movs	r6, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r1, =0x00004EA2
     add	r4, r0, r1
 .L_loop_5:
@@ -749,8 +749,8 @@ F_080CC45C:
     strb	r0, [r1, #0]
     bl	F_080E6EF8
 .L_skip_21:
-    ldr	r4, =BaseMemoryAddr
-    ldr	r5, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r5, =UnkRam_0200384D - SaveData
     add	r0, r4, r5
     movs	r1, #48
     ldrb	r0, [r0, #0]

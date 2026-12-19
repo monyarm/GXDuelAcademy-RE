@@ -6,7 +6,7 @@ F_080C5108:
     add	r0, r5, #0
     movs	r1, #36
     bl	FastClearMemory
-    ldr	r6, =BaseMemoryAddr
+    ldr	r6, =SaveData
     ldr	r1, =0x00004CE8
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
@@ -44,7 +44,7 @@ F_080C5108:
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =WeekDay - BaseMemoryAddr
+    ldr	r2, =WeekDay - SaveData
     add	r0, r6, r2
     ldr	r0, [r0, #0]
     movs	r1, #7

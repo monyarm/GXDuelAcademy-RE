@@ -172,7 +172,7 @@ F_0807FEB4:
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     str	r0, [sp, #24]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r0, r1, #30
@@ -493,7 +493,7 @@ F_0807FEB4:
     bl	F_0807F454
     lsl	r0, r0, #24
     lsr	r3, r0, #24
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r0, r1, #30
@@ -613,7 +613,7 @@ F_0807FEB4:
     lsr	r7, r0, #16
     lsr	r1, r1, #16
     mov	r8, r1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r0, r1, #30
@@ -793,7 +793,7 @@ F_0807FEB4:
     ldr	r2, =DuelFieldState
     ldrh	r1, [r2, #6]
     add	r1, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

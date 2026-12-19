@@ -41,7 +41,7 @@ F_08080868:
     bl	AddOamEntry
     ldrb	r1, [r5, #14]
     add	r1, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

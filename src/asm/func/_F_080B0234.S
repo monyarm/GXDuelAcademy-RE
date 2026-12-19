@@ -9,7 +9,7 @@ F_080B0234:
     lsr	r4, r4, #16
     bl	F_080B01AC
     ldr	r5, =CardListData
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     mov	r8, r0
     ldrb	r1, [r0, #1]
     lsl	r2, r1, #26

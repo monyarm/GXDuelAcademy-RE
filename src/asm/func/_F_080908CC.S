@@ -14,7 +14,7 @@ F_080908CC:
     bge	.L_skip
     neg	r5, r5
 .L_skip:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #64
     ldrb	r1, [r1, #0]
     and	r0, r1

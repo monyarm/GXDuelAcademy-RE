@@ -2,13 +2,13 @@
 .thumb
 F_0809E780:
     push	{r4, lr}
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x0000384C
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20
     lsr	r0, r0, #20
-    ldr	r3, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r3, =UnkRam_0200384D - SaveData
     add	r1, r1, r3
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26
@@ -108,8 +108,8 @@ F_0809E780:
     add	r1, r2, r0
     ldr	r0, =0x0000FFFF
     strh	r0, [r1, #0]
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     add	r4, r2, #0

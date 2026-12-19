@@ -5,7 +5,7 @@ F_0808CEF8:
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     bl	F_0808BE1C
-    ldr	r5, =BaseMemoryAddr
+    ldr	r5, =SaveData
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #27
     lsr	r0, r0, #30

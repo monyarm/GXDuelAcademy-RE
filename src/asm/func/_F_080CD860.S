@@ -1,7 +1,7 @@
 .file "_F_080CD860.S"
 .thumb
 F_080CD860:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r1, =0x00004CE8
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

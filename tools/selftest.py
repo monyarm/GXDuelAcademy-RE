@@ -326,7 +326,7 @@ class TestLevers(unittest.TestCase):
 
 class TestLeverFamilies(unittest.TestCase):
     """One small C function per lever family; each rewrite must keep the meaning."""
-    SYMS = ((0x02000000, 'BaseMemoryAddr'), (0x02019F00, 'EffectContext'), (0x02020000, 'PlayerDuelData'),
+    SYMS = ((0x02000000, 'SaveData'), (0x02019F00, 'EffectContext'), (0x02020000, 'PlayerDuelData'),
             (0x0202B000, 'TimedDuelScreen'))
 
     def setUp(self):
@@ -350,13 +350,13 @@ class TestLeverFamilies(unittest.TestCase):
                             and 'if (EffectContext__u8[1990] != 128)' in x for x in v))
         # getWrittenExamHighScore: a scaled index term stays in its place
         src = ('s32 G(void) {\n    u32 v2;\n    s32 v1;\n    v1 = 0;\n    v2 = 0;\n    do {\n'
-               '        if (*(u8 *)((u32)&BaseMemoryAddr + 24132 + (v2 << 2)) << 30 < 0) v1 = v1 + 1;\n'
+               '        if (*(u8 *)((u32)&SaveData + 24132 + (v2 << 2)) << 30 < 0) v1 = v1 + 1;\n'
                '        v2 = v2 + 1;\n    } while (v2 <= 99);\n    return v1;\n}\n')
         v = self.run_family(levers.split_base, src)
-        self.assertTrue(any('BaseMemoryAddr__u8[24132 + (v2 << 2)] << 30' in x for x in v))
+        self.assertTrue(any('SaveData__u8[24132 + (v2 << 2)] << 30' in x for x in v))
         # wider element: the index is divided by the element size
-        src = 'void G(u32 i) {\n    *(u16 *)((u32)&BaseMemoryAddr + 8 + i * 4) = 1;\n}\n'
-        self.assertTrue(any('BaseMemoryAddr__u16[4 + (i * 2)] = 1' in x
+        src = 'void G(u32 i) {\n    *(u16 *)((u32)&SaveData + 8 + i * 4) = 1;\n}\n'
+        self.assertTrue(any('SaveData__u16[4 + (i * 2)] = 1' in x
                             for x in self.run_family(levers.split_base, src)))
         # conditionCut4078: a per-player stride becomes an array of padded structs
         src = ('s32 C(u8 *a0) {\n    if (*(u8 *)(((u32)(*a0 << 31) >> 31) * 11016 + (u32)&PlayerDuelData'
@@ -366,10 +366,10 @@ class TestLeverFamilies(unittest.TestCase):
                             and 'PlayerDuelData__s10917_11016[((u32)(*a0 << 31) >> 31)].f << 29' in x for x in v))
         # _F_080E6AF4: a pointer walk in step with a counter from 0 becomes an index
         src = ('void F(void) {\n    u16 *v0;\n    u32 v1;\n    v1 = 0;\n'
-               '    v0 = (u16 *)((u32)&BaseMemoryAddr + 23304);\n    do {\n        *v0 = 0;\n'
+               '    v0 = (u16 *)((u32)&SaveData + 23304);\n    do {\n        *v0 = 0;\n'
                '        v0 = v0 + 1;\n        v1 = v1 + 1;\n    } while (v1 <= 11);\n    G();\n}\n')
         v = self.run_family(levers.split_base, src)
-        self.assertTrue(any('BaseMemoryAddr__u16[11652 + v1] = 0;' in x and 'v0 = v0 + 1' not in x for x in v))
+        self.assertTrue(any('SaveData__u16[11652 + v1] = 0;' in x and 'v0 = v0 + 1' not in x for x in v))
         # the walk is left alone when the counter steps before the use
         bad = src.replace('        *v0 = 0;\n        v0 = v0 + 1;\n        v1 = v1 + 1;\n',
                           '        v1 = v1 + 1;\n        *v0 = 0;\n        v0 = v0 + 1;\n')
@@ -385,7 +385,7 @@ class TestLeverFamilies(unittest.TestCase):
         self.assertTrue(any('*(s16 *)(TimedDuelScreen__u8 + 30) = 0;' in x
                             and 'extern u8 TimedDuelScreen__u8[] asm("TimedDuelScreen");' in x for x in v))
         self.assertTrue(any('G(TimedDuelScreen__u8[23])' in x for x in v))
-        self.assertTrue(any('BaseMemoryAddr__vp[1] = 0;' in x for x in v))
+        self.assertTrue(any('SaveData__vp[1] = 0;' in x for x in v))
 
     def test_unsink_join(self):
         src = ('s32 F(s32 c) {\n    s32 v0;\n    if (c) {\n        g();\n        v0 = DuelFieldState.unk_E;\n'

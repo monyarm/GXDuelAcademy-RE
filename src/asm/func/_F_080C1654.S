@@ -12,7 +12,7 @@ F_080C1654:
     bl	GetCardListCard
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     sub	r0, #1
     lsl	r1, r0, #1
     add	r1, r1, r0

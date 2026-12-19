@@ -3,7 +3,7 @@
 F_080CB238:
     push	{r4, r5, lr}
     movs	r5, #0
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     ldr	r1, =0x00004CE8
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
@@ -11,7 +11,7 @@ F_080CB238:
     lsr	r0, r0, #28
     cmp	r0, #10
     bhi	.L_skip
-    ldr	r0, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r0, =UnkRam_0200384D - SaveData
     add	r1, r4, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]
@@ -28,7 +28,7 @@ F_080CB238:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r1, =WeekDay - SaveData
     add	r4, r4, r1
     ldr	r0, [r4, #0]
     movs	r1, #2
@@ -52,7 +52,7 @@ F_080CB238:
 .L_skip:
     cmp	r5, #0
     bne	.L_skip_2
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r1, =0x00004CE8
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

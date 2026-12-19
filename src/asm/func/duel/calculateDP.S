@@ -201,7 +201,7 @@ CalculateDP:
     .hword 0x0000
     .word 0x0000169C
     .word rom_game_code + 0x2
-    .word BaseMemoryAddr
+    .word SaveData
     .word card_name_offsets_jp
     .word card_names_jp
 .L_EventText:

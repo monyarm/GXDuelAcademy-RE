@@ -100,7 +100,7 @@ EventWrittenExam:
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -161,7 +161,7 @@ EventWrittenExam:
     b	.L_skip_6
     .ltorg
 .L_case_4:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

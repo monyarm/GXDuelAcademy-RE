@@ -147,7 +147,7 @@ F_0808FA20:
     ldr	r7, =DuelFieldState
     ldrh	r5, [r7, #6]
     mul	r0, r5
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     ldrb	r3, [r3, #0]
     lsl	r4, r3, #27
     lsr	r1, r4, #30
@@ -250,7 +250,7 @@ F_0808FA20:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #24
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     ldrb	r3, [r3, #0]
     and	r1, r3
     movs	r0, #32
@@ -269,7 +269,7 @@ F_0808FA20:
 .L_case_12:
     ldr	r6, =DuelFieldState
     ldrh	r0, [r6, #6]
-    ldr	r5, =BaseMemoryAddr
+    ldr	r5, =SaveData
     ldrb	r2, [r5, #0]
     lsl	r1, r2, #27
     lsr	r1, r1, #30
@@ -309,7 +309,7 @@ F_0808FA20:
 .L_case_10:
     ldr	r6, =DuelFieldState
     ldrh	r0, [r6, #6]
-    ldr	r5, =BaseMemoryAddr
+    ldr	r5, =SaveData
     ldrb	r3, [r5, #0]
     lsl	r1, r3, #27
     lsr	r1, r1, #30
@@ -389,7 +389,7 @@ F_0808FA20:
     .word .L_case_13
     .word .L_case_13
 .L_case_13:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -408,7 +408,7 @@ F_0808FA20:
     strh	r2, [r3, #6]
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     movs	r1, #24
     ldrb	r0, [r0, #0]
     and	r1, r0
@@ -450,7 +450,7 @@ F_0808FA20:
     .word .L_case_15
     .word .L_case_15
 .L_case_15:
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     ldrb	r3, [r4, #0]
     lsl	r0, r3, #27
     lsr	r0, r0, #30
@@ -527,7 +527,7 @@ F_0808FA20:
     ldrh	r3, [r3, #6]
     add	r2, r3, #0
     mul	r2, r0
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     mov	sl, r0
     ldrb	r1, [r0, #0]
     lsl	r6, r1, #27
@@ -723,7 +723,7 @@ F_0808FA20:
 .L_case_17:
     ldr	r6, =DuelFieldState
     ldrh	r0, [r6, #6]
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldrb	r1, [r1, #0]
     lsl	r5, r1, #27
     lsr	r1, r5, #30

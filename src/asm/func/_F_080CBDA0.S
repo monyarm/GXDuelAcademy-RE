@@ -7,7 +7,7 @@ F_080CBDA0:
     sub	sp, #12
     add	r5, r0, #0
     movs	r6, #0
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldr	r1, =0x00004CE8
     add	r0, r2, r1
     ldrb	r0, [r0, #0]
@@ -15,7 +15,7 @@ F_080CBDA0:
     lsr	r4, r1, #30
     lsl	r0, r0, #26
     lsr	r7, r0, #28
-    ldr	r3, =WeekDay - BaseMemoryAddr
+    ldr	r3, =WeekDay - SaveData
     add	r2, r2, r3
     ldr	r0, [r2, #0]
     add	r2, sp, #4
@@ -81,7 +81,7 @@ F_080CBDA0:
     b	.L_case
 .L_skip_4:
     ldr	r6, =0x000002A6
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     ldr	r7, =0x00004D1C
     add	r2, r3, r7
     movs	r0, #63
@@ -116,8 +116,8 @@ F_080CBDA0:
     beq	.L_skip_6
     b	.L_case
 .L_skip_6:
-    ldr	r4, =BaseMemoryAddr
-    ldr	r0, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r0, =UnkRam_0200384D - SaveData
     add	r1, r4, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]
@@ -182,9 +182,9 @@ F_080CBDA0:
     bls	.L_skip_15
     b	.L_case
 .L_skip_15:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     mov	r8, r0
-    ldr	r0, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r0, =UnkRam_0200384D - SaveData
     add	r0, r8
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -246,7 +246,7 @@ F_080CBDA0:
     beq	.L_skip_21
     b	.L_case
 .L_skip_21:
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     ldr	r0, =0x0000613C
     add	r1, r3, r0
     movs	r0, #1
@@ -269,7 +269,7 @@ F_080CBDA0:
     b	.L_case
 .L_skip_24:
     ldr	r6, =0x00000216
-    ldr	r7, =UnkRam_02004D10 - BaseMemoryAddr
+    ldr	r7, =UnkRam_02004D10 - SaveData
     add	r2, r3, r7
     movs	r0, #63
     add	r1, r5, #0
@@ -294,8 +294,8 @@ F_080CBDA0:
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_case
-    ldr	r4, =BaseMemoryAddr
-    ldr	r0, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r0, =UnkRam_0200384D - SaveData
     add	r1, r4, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]
@@ -333,8 +333,8 @@ F_080CBDA0:
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_case
-    ldr	r4, =BaseMemoryAddr
-    ldr	r0, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r0, =UnkRam_0200384D - SaveData
     add	r1, r4, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]

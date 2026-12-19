@@ -1,6 +1,6 @@
 #include "global.h"
 
-extern u32 BaseMemoryAddr;
+extern u32 SaveData;
 
 extern u32 text_113;
 
@@ -22,12 +22,12 @@ extern u32 text_122;
 
 extern u32 text_123;
 
-extern u8 BaseMemoryAddr__u8[] asm("BaseMemoryAddr");
+extern u8 SaveData__u8[] asm("SaveData");
 
 s32 F_080BB7B8(u32 a0) {
     u8(*new_var)[];
     s32 v0;
-    new_var = &BaseMemoryAddr__u8;
+    new_var = &SaveData__u8;
     switch (((u32)((*new_var)[(a0 << 3) + 20232] << 28)) >> 28) {
         case 0:
             v0 = &text_113;

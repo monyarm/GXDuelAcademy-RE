@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/TimedDuelScreen.h"
 
-extern u32 BaseMemoryAddr;
+extern u32 SaveData;
 
 void F_080E9768(void) {
     u16 v0;
@@ -13,7 +13,7 @@ void F_080E9768(void) {
     FastClearMemory(&TimedDuelScreen, 22);
     v2 = 0;
     new_var2 = (u16 *)(&TimedDuelScreen);
-    new_var = &BaseMemoryAddr;
+    new_var = &SaveData;
     v1 = (u8 *)(((u32)new_var) + 24532);
     do {
         if (((*v1) << 30) < 0) {

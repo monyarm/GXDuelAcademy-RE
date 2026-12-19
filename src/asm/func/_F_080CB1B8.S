@@ -4,7 +4,7 @@ F_080CB1B8:
     push	{r4, r5, lr}
     add	r2, r0, #0
     movs	r5, #0
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r0, =0x00006104
     add	r1, r1, r0
     ldr	r0, =0x0000FFF9
@@ -33,7 +33,7 @@ F_080CB1B8:
 .L_skip:
     cmp	r5, #0
     bne	.L_skip_2
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r1, =0x00004CE8
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

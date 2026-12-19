@@ -6,8 +6,8 @@ F_080BDA90:
     mov	r6, r8
     push	{r6, r7}
     movs	r6, #0
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r1, r1, r0
     mov	r8, r1
     ldr	r2, =0x00004C08
@@ -77,8 +77,8 @@ F_080BDA90:
     add	r6, #1
     cmp	r6, #47
     ble	.L_loop
-    ldr	r5, =BaseMemoryAddr
-    ldr	r2, =WeekDay - BaseMemoryAddr
+    ldr	r5, =SaveData
+    ldr	r2, =WeekDay - SaveData
     add	r4, r5, r2
     ldr	r0, [r4, #0]
     movs	r1, #7

@@ -58,7 +58,7 @@ F_080ABBF8:
     movs	r0, #0
     mov	r9, r0
 .L_loop:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     add	r0, r9
     ldrh	r1, [r0, #4]
     lsr	r0, r1, #3

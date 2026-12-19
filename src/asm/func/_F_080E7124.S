@@ -21,7 +21,7 @@ F_080E7124:
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

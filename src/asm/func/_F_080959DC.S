@@ -39,7 +39,7 @@ F_080959DC:
     orr	r0, r2
     strh	r0, [r3, #4]
     strh	r1, [r3, #6]
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #24
     ldrb	r1, [r1, #0]
     and	r0, r1

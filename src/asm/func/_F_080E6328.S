@@ -12,7 +12,7 @@ F_080E6328:
     bls	.L_skip_2
     add	r2, r0, #0
 .L_skip_2:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r2, #3
     add	r1, r1, r0
     ldr	r0, =0x00004F04

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/ScreenWork.h"
 
-extern u8 BaseMemoryAddr;
+extern u8 SaveData;
 
 struct Off0
 {
@@ -10,7 +10,7 @@ struct Off0
 };
 s32 F_080E8DEC(void) {
     F_080E84C0();
-    if (F_080E2634(((u32)(BaseMemoryAddr << 27) >> 30) + 1) != 0) {
+    if (F_080E2634(((u32)(SaveData << 27) >> 30) + 1) != 0) {
         if (((struct Off0 *)&ScreenWork)->m8 != 0) {
             PlayMusic(18);
         } else {

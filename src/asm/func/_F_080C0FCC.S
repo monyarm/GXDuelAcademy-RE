@@ -26,7 +26,7 @@ F_080C0FCC:
 .L_skip_3:
     cmp	r4, #0
     ble	.L_skip_4
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #1]
     lsl	r0, r0, #26
     lsr	r0, r0, #27
@@ -44,7 +44,7 @@ F_080C0FCC:
 .L_skip_4:
     cmp	r4, #0
     ble	.L_skip_5
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #1]
     lsl	r0, r0, #26
     lsr	r0, r0, #27
@@ -79,7 +79,7 @@ F_080C0FCC:
     lsl	r0, r0, #20
     lsr	r0, r0, #20
     bl	F_080C1654
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldrb	r0, [r2, #1]
     lsl	r1, r0, #26
     lsr	r1, r1, #27

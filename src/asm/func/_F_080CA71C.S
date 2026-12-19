@@ -134,7 +134,7 @@ F_080CA71C:
     mov	r2, r9
     strh	r3, [r2, #4]
     movs	r4, #1
-    ldr	r6, =BaseMemoryAddr
+    ldr	r6, =SaveData
     mov	r5, r9
 .L_loop:
     lsl	r0, r4, #16

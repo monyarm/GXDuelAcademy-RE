@@ -386,7 +386,7 @@ F_0807D41C:
     b	.L_skip_37
     .ltorg
 .L_skip_39:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #24
     ldrb	r1, [r1, #0]
     and	r0, r1
@@ -535,7 +535,7 @@ F_0807D41C:
     strh	r0, [r2, #4]
     ldrh	r1, [r2, #6]
     add	r1, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

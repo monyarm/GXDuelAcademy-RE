@@ -119,7 +119,7 @@ EventDuel:
     orr	r0, r1
     strh	r0, [r2, #0]
     bl	ClearScreenFade
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r1, =0x0000384C
     add	r6, r0, r1
     ldr	r5, =0x00000FFF
@@ -169,7 +169,7 @@ EventDuel:
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -274,7 +274,7 @@ EventDuel:
     bl	FadeScreenToBlack
     b	.L_skip_17
 .L_case_5:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

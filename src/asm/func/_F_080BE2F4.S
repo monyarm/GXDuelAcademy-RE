@@ -9,7 +9,7 @@ F_080BE2F4:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r4, #2
     add	r1, r1, r0
     ldr	r0, =0x00004C08

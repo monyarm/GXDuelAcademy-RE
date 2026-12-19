@@ -12,7 +12,7 @@ F_080E5C78:
     bl	F_080DD52C
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r6, =BaseMemoryAddr
+    ldr	r6, =SaveData
     lsl	r0, r5, #3
     add	r0, r0, r5
     lsl	r0, r0, #2
@@ -33,7 +33,7 @@ F_080E5C78:
     movs	r1, #198
     mul	r1, r5
     add	r0, r0, r1
-    ldr	r2, =UnkRam_020044B8 - BaseMemoryAddr
+    ldr	r2, =UnkRam_020044B8 - SaveData
     add	r1, r6, r2
     add	r0, r0, r1
     strh	r4, [r0, #0]

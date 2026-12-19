@@ -53,7 +53,7 @@ F_080A0FA4:
     .word .L_case_26
     .word .L_case_27
 .L_case_22:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -91,7 +91,7 @@ F_080A0FA4:
     bl	FadeScreenToBlack
     b	.L_skip_20
 .L_case_26:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

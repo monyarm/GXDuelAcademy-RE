@@ -27,7 +27,7 @@ F_080EEA64:
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -85,7 +85,7 @@ F_080EEA64:
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldr	r0, =0x0000384C
     add	r2, r2, r0
     ldr	r0, =0xFFFFF000

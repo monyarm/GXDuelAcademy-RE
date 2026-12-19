@@ -2,7 +2,7 @@
 .thumb
 F_080E65F0:
     push	{r4, r5, r6, r7, lr}
-    ldr	r5, =BaseMemoryAddr
+    ldr	r5, =SaveData
     ldr	r0, =0x00005B04
     add	r6, r5, r0
     movs	r0, #128
@@ -20,7 +20,7 @@ F_080E65F0:
     and	r4, r6
     cmp	r4, #0
     beq	.L_skip_2
-    ldr	r2, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r2, =UnkRam_0200384D - SaveData
     add	r6, r5, r2
     lsl	r0, r4, #3
     add	r3, r0, r5

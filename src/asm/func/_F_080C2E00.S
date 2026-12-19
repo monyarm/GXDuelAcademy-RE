@@ -46,8 +46,8 @@ F_080C2E00:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     add	r0, r0, r5
@@ -59,8 +59,8 @@ F_080C2E00:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =BaseMemoryAddr
-    ldr	r2, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r2, =WeekDay - SaveData
     add	r0, r0, r2
     ldr	r0, [r0, #0]
     add	r0, r0, r5

@@ -53,7 +53,7 @@ EffectEquipToDeckTopPaid:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_7
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
     and	r0, r1

@@ -61,7 +61,7 @@ F_080A12F0:
     .word .L_case_8
     .word .L_case_9
 .L_case:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -168,7 +168,7 @@ F_080A12F0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

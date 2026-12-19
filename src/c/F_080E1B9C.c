@@ -1,6 +1,6 @@
 #include "global.h"
 
-extern u32 BaseMemoryAddr;
+extern u32 SaveData;
 
 extern u16 UnkRam_0200A1C0;
 
@@ -17,9 +17,9 @@ void F_080E1B9C(void) {
     }
     F_080E1A24();
     UnkRam_0200A1C0 = 65535;
-    F_080F2260(224 << 20, &BaseMemoryAddr, 24968);
+    F_080F2260(224 << 20, &SaveData, 24968);
     if (CheckConsistencyWRAMB() == 0) {
-        v0 = (u8 *)(((u32)(&BaseMemoryAddr)) + 14414);
+        v0 = (u8 *)(((u32)(&SaveData)) + 14414);
         new_var = 0;
         v1 = 7;
         do {

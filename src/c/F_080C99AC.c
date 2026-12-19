@@ -7,7 +7,7 @@ void FastClearMemory(void *, s32);
 s32 F_0807A050(u32);
 u16 F_080E6B7C(void);
 
-extern u8 BaseMemoryAddr[];
+extern u8 SaveData[];
 extern u8 TimedDuelScreen_[] asm("TimedDuelScreen");
 
 void F_080C99FC(u16 arg0, u16 arg1);

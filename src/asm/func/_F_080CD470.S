@@ -16,7 +16,7 @@ F_080CD470:
     cmp	r3, #0
     bne	.L_skip_2
 .L_skip:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00004CE8
     add	r0, r1, r2
     ldrb	r0, [r0, #0]

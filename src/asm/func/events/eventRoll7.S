@@ -9,7 +9,7 @@ EventRoll7:
     beq	.L_skip_8
     b	.L_skip_9
 .L_skip_7:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r1, =0x000060E8
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -35,7 +35,7 @@ EventRoll7:
 .L_skip_11:
     ldr	r0, =UnkRam_03002EC0
     strh	r4, [r0, #36]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r2, =0x00005B06
     add	r0, r0, r2
     strh	r4, [r0, #0]
@@ -44,7 +44,7 @@ EventRoll7:
     .ltorg
 .L_skip_8:
     ldr	r0, =UnkRam_03002EC0
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00005B06
     add	r1, r1, r2
     ldrh	r1, [r1, #0]

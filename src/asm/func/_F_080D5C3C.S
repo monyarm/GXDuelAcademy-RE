@@ -39,8 +39,8 @@ F_080D5C3C:
     lsr	r0, r0, #16
     cmp	r0, #24
     bls	.L_skip_8
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =DuelPoints - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =DuelPoints - SaveData
     add	r0, r0, r1
     ldr	r2, [r4, #12]
     ldr	r0, [r0, #0]

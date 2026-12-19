@@ -80,7 +80,7 @@ F_080D893C:
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
     add	r1, #1
-    ldr	r5, =BaseMemoryAddr
+    ldr	r5, =SaveData
     lsr	r0, r3, #26
     lsl	r0, r0, #2
     add	r0, r0, r5
@@ -101,7 +101,7 @@ F_080D893C:
     ldr	r1, [r2, #0]
     ldrh	r0, [r0, #6]
     add	r1, r0, r1
-    ldr	r7, =DuelPoints - BaseMemoryAddr
+    ldr	r7, =DuelPoints - SaveData
     add	r0, r5, r7
     ldr	r0, [r0, #0]
     cmp	r1, r0
@@ -191,7 +191,7 @@ F_080D893C:
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     add	r1, #1
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     lsr	r0, r2, #26
     lsl	r0, r0, #2
     add	r0, r0, r4
@@ -212,7 +212,7 @@ F_080D893C:
     ldr	r1, [r3, #0]
     ldrh	r0, [r0, #6]
     add	r1, r0, r1
-    ldr	r6, =DuelPoints - BaseMemoryAddr
+    ldr	r6, =DuelPoints - SaveData
     add	r0, r4, r6
     ldr	r0, [r0, #0]
     cmp	r1, r0
@@ -449,7 +449,7 @@ F_080D893C:
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
     add	r1, #1
-    ldr	r5, =BaseMemoryAddr
+    ldr	r5, =SaveData
     lsr	r0, r2, #26
     lsl	r0, r0, #2
     add	r0, r0, r5
@@ -470,7 +470,7 @@ F_080D893C:
     ldr	r1, [r3, #0]
     ldrh	r0, [r0, #6]
     add	r1, r0, r1
-    ldr	r7, =DuelPoints - BaseMemoryAddr
+    ldr	r7, =DuelPoints - SaveData
     add	r0, r5, r7
     ldr	r0, [r0, #0]
     cmp	r1, r0
@@ -650,7 +650,7 @@ F_080D893C:
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     add	r1, #1
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     lsr	r0, r2, #26
     lsl	r0, r0, #2
     add	r0, r0, r4
@@ -671,7 +671,7 @@ F_080D893C:
     ldr	r1, [r3, #0]
     ldrh	r0, [r0, #6]
     add	r1, r0, r1
-    ldr	r6, =DuelPoints - BaseMemoryAddr
+    ldr	r6, =DuelPoints - SaveData
     add	r0, r4, r6
     ldr	r0, [r0, #0]
     cmp	r1, r0

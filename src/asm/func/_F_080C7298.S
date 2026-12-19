@@ -626,7 +626,7 @@ F_080C7298:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_28
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
     and	r0, r1
@@ -655,7 +655,7 @@ F_080C7298:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_30
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
     and	r0, r1
@@ -686,7 +686,7 @@ F_080C7298:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_32
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
     and	r0, r1

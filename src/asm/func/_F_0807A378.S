@@ -3,7 +3,7 @@
 F_0807A378:
     push	{r4, r5, lr}
     ldr	r4, =UnkRam_0200A220
-    ldr	r5, =BaseMemoryAddr
+    ldr	r5, =SaveData
     ldrb	r2, [r5, #0]
     lsl	r1, r2, #27
     lsr	r1, r1, #30

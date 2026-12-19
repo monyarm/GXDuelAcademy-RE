@@ -10,7 +10,7 @@ typedef struct
     u32 dp;
 } BaseMem_t;
 
-extern BaseMem_t BaseMemoryAddr;
+extern BaseMem_t SaveData;
 
 u32 GetCardCollectionCount(s32 a0) {
     u16 flag = a0;
@@ -20,7 +20,7 @@ u32 GetCardCollectionCount(s32 a0) {
     u8 *p;
 
     if (nc != 0) {
-        p = (u8 *)&BaseMemoryAddr;
+        p = (u8 *)&SaveData;
         n = nc;
         do {
             s32 v = (u8)(*(u16 *)(p + 4) >> 3);

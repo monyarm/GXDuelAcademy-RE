@@ -12,7 +12,7 @@ struct TimedDuelScreen_
     u8 unk[0x4C];
 };
 extern struct TimedDuelScreen_ TimedDuelScreen_ asm("TimedDuelScreen");
-extern u8 BaseMemoryAddr[];
+extern u8 SaveData[];
 
 void F_080C99FC(u16 arg0, u16 arg1);
 
@@ -25,7 +25,7 @@ void F_080C8A2C(void) {
 
     lim = F_080E6B7C();
     i = 0;
-    base = BaseMemoryAddr;
+    base = SaveData;
     do {
         if (F_0807A050(i) <= (s32)lim) {
             base[0x5E44 + i * 4] = 1 | base[0x5E44 + i * 4];

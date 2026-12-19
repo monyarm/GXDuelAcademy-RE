@@ -70,7 +70,7 @@ F_080A2458:
 .L_loop_4:
     movs	r5, #0
     movs	r4, #0
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r1, =0x00005E44
     add	r6, r0, r1
 .L_loop_2:
@@ -94,7 +94,7 @@ F_080A2458:
     cmp	r5, #0
     bne	.L_skip_6
     movs	r4, #0
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r2, =0x00005E44
     add	r6, r0, r2
 .L_loop_3:

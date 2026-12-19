@@ -12,7 +12,7 @@ F_08090860:
     bl	F_080E3D74
     ldr	r5, =DuelFieldState + 0x4C
     ldr	r1, =fx_sparkle_layout
-    ldr	r2, =BaseMemoryAddr+1
+    ldr	r2, =SaveData+1
     add	r0, r5, #0
     movs	r3, #1
     bl	ObjAnimeInit
@@ -22,7 +22,7 @@ F_08090860:
     movs	r1, #16
     orr	r0, r1
     strb	r0, [r5, #19]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r1, r1, #30

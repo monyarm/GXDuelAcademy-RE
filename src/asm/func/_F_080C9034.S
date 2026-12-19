@@ -135,7 +135,7 @@ F_080C9034:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldr	r3, =TimedDuelScreen
     ldrb	r0, [r3, #10]
     lsl	r1, r0, #28

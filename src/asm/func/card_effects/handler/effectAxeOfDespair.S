@@ -67,7 +67,7 @@ EffectAxeOfDespair:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_14
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     add	r0, r4, #0
     ldrb	r1, [r1, #1]
     and	r0, r1

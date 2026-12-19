@@ -92,7 +92,7 @@ F_0807B270:
     movs	r2, #16
     orr	r1, r2
     strb	r1, [r0, #19]
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldrb	r1, [r1, #0]
     lsl	r2, r1, #27
     lsr	r2, r2, #30

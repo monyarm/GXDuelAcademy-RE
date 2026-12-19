@@ -24,7 +24,7 @@ F_080BD89C:
     mov	r9, r0
     movs	r1, #0
     mov	sl, r1
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r0, r4, #2
     add	r0, r0, r1
     ldr	r2, =0x00004C08

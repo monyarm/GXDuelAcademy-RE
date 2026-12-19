@@ -38,8 +38,8 @@ F_080D82A4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =DuelPoints - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =DuelPoints - SaveData
     add	r2, r0, r1
     ldr	r1, [r2, #0]
     ldr	r0, [r5, #0]

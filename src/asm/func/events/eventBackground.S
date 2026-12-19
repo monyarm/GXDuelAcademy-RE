@@ -8,7 +8,7 @@ EventBackground:
     and	r1, r0
     cmp	r2, #26
     bne	.L_skip_2
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r2, =0x0000384C
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
@@ -17,8 +17,8 @@ EventBackground:
 .L_skip_2:
     cmp	r1, #3
     bne	.L_skip_3
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =UnkRam_0200384D - SaveData
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26

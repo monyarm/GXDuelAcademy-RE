@@ -2,7 +2,7 @@
 .thumb
 F_080CE5F8:
     push	{r4, lr}
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     movs	r0, #83
     bl	GetFlag
     lsl	r0, r0, #16

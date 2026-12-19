@@ -27,7 +27,7 @@ F_080AB528:
     orr	r0, r2
     strb	r0, [r1, #0]
     movs	r5, #0
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     lsl	r0, r3, #3
     add	r0, r0, r3
     lsl	r0, r0, #2
@@ -46,7 +46,7 @@ F_080AB528:
     ldr	r0, =0x00004B08
     add	r7, r1, r0
 .L_loop:
-    ldr	r0, =UnkRam_02003E88 - BaseMemoryAddr
+    ldr	r0, =UnkRam_02003E88 - SaveData
     add	r0, r8
     add	r0, r4, r0
     ldrh	r0, [r0, #0]

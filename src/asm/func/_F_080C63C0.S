@@ -78,8 +78,8 @@ F_080C63C0:
     .ltorg
 .L_case_5:
     bl	F_080C6CF0
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     movs	r1, #7

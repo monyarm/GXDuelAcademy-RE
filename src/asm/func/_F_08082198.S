@@ -5,7 +5,7 @@ F_08082198:
     ldrb	r2, [r3, #0]
     cmp	r2, #15
     bhi	.L_skip
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r1, r1, #30

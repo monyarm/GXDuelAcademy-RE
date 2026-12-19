@@ -16,7 +16,7 @@ F_080D26B8:
     movs	r4, #0
     cmp	r3, r6
     bge	.L_skip_2
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     mov	r8, r0
     ldr	r7, =UnkRam_0203CD64
 .L_loop_2:

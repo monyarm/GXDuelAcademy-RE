@@ -7,8 +7,8 @@ F_080E6670:
     mov	r5, r8
     push	{r5, r6, r7}
     add	r7, r1, #0
-    ldr	r2, =BaseMemoryAddr
-    ldr	r3, =WeekDay - BaseMemoryAddr
+    ldr	r2, =SaveData
+    ldr	r3, =WeekDay - SaveData
     add	r1, r2, r3
     ldr	r1, [r1, #0]
     sub	r0, r0, r1
@@ -76,7 +76,7 @@ F_080E6670:
     b	.L_return
 .L_skip_7:
     mov	r3, ip
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r6, =0x00005B04
     add	r6, r6, r1
     mov	sl, r6
@@ -113,7 +113,7 @@ F_080E6670:
     beq	.L_loop_3
 .L_skip_9:
     mov	r3, ip
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r0, r3, #3
     mov	r5, r8
     add	r2, r0, r5

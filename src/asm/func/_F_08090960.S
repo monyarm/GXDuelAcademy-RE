@@ -11,7 +11,7 @@ F_08090960:
     mov	r8, r2
     movs	r4, #0
     add	r0, r7, #0
-    ldr	r6, =BaseMemoryAddr
+    ldr	r6, =SaveData
 .L_loop:
     add	r4, #1
     movs	r1, #10

@@ -4,7 +4,7 @@ F_080D57D8:
     push	{lr}
     bl	F_080D638C
     bl	F_080D6E3C
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

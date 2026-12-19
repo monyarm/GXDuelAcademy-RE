@@ -345,7 +345,7 @@ F_08077FA8:
     add	r2, #8
     add	r1, r1, r2
     ldr	r3, [r1, #0]
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     movs	r0, #32
     ldrb	r1, [r2, #0]
     and	r0, r1

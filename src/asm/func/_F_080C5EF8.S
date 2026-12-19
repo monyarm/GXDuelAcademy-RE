@@ -400,7 +400,7 @@ F_080C5EF8:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #1]
     lsl	r0, r0, #26
     lsr	r0, r0, #27

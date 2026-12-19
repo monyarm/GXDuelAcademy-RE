@@ -7,8 +7,8 @@ ShowPdaScreen:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #40
-    ldr	r4, =BaseMemoryAddr
-    ldr	r1, =DuelPoints - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r1, =DuelPoints - SaveData
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     mov	r8, r0
@@ -31,7 +31,7 @@ ShowPdaScreen:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r1, =WeekDay - SaveData
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     add	r1, sp, #8
@@ -41,7 +41,7 @@ ShowPdaScreen:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r2, =WeekDay - BaseMemoryAddr
+    ldr	r2, =WeekDay - SaveData
     add	r0, r4, r2
     ldr	r0, [r0, #0]
     add	r1, sp, #8

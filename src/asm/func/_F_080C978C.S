@@ -14,7 +14,7 @@ F_080C978C:
     and	r2, r1
     lsr	r2, r2, #16
     lsr	r4, r1, #18
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsr	r0, r0, #14
     add	r0, r0, r1
     ldr	r1, =0x00005E44

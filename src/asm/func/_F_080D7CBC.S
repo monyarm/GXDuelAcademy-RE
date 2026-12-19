@@ -10,8 +10,8 @@ F_080D7CBC:
     movs	r1, #228
     bl	FastClearMemory
     movs	r4, #0
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     movs	r1, #7

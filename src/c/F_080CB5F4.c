@@ -1,12 +1,12 @@
 #include "global.h"
 
-extern u8 BaseMemoryAddr[];
+extern u8 SaveData[];
 
 u32 F_080CB5D4(void);
 
 u32 F_080CB5F4(void) {
     u32 r = 0;
-    u32 v = BaseMemoryAddr[0x4CE8];
+    u32 v = SaveData[0x4CE8];
     if (((v << 26) >> 28) <= 2) {
         r = 0xEB;
     }

@@ -41,7 +41,7 @@ CardSelectionOrDisplayHandler:
     movs	r0, #1
     add	r1, r4, #0
     bl	F_080AB268
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     movs	r0, #31
     add	r1, r4, #0
     and	r1, r0

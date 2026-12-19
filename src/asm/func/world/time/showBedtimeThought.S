@@ -3,7 +3,7 @@
 ShowBedtimeThought:
     push	{r4, lr}
     ldr	r4, =RoomState
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldrb	r2, [r1, #0]
     lsl	r0, r2, #27
     lsr	r0, r0, #30
@@ -16,7 +16,7 @@ ShowBedtimeThought:
     bgt	.L_skip
     movs	r0, #0
     strh	r0, [r4, #18]
-    ldr	r2, =WeekDay - BaseMemoryAddr
+    ldr	r2, =WeekDay - SaveData
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     movs	r1, #7

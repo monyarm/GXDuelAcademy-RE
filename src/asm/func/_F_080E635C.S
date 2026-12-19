@@ -7,7 +7,7 @@ F_080E635C:
     ldrb	r2, [r1, #3]
     and	r0, r2
     strb	r0, [r1, #3]
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldr	r0, =0x00005B04
     add	r4, r2, r0
     ldr	r3, =0x00007FFF

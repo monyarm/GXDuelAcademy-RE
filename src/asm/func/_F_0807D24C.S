@@ -136,7 +136,7 @@ F_0807D24C:
     movs	r2, #16
     orr	r1, r2
     strb	r1, [r0, #19]
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldrb	r1, [r1, #0]
     lsl	r2, r1, #27
     lsr	r2, r2, #30
@@ -183,7 +183,7 @@ F_0807D24C:
     strh	r1, [r7, #6]
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldrb	r1, [r1, #0]
     lsl	r2, r1, #27
     lsr	r2, r2, #30

@@ -8,7 +8,7 @@ F_0809A4B4:
     bl	FastClearMemory
     movs	r0, #255
     strb	r0, [r4, #20]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #1]
     lsr	r1, r0, #6
     lsl	r1, r1, #1

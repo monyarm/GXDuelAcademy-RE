@@ -107,7 +107,7 @@ F_080ED61C:
     ldrsh	r1, [r4, r0]
     add	r0, r5, #0
     bl	Div
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #27
     lsr	r1, r1, #30

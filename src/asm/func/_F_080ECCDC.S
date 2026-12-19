@@ -10,8 +10,8 @@ F_080ECCDC:
     mov	r8, r0
     ldr	r5, =ScreenWork
     ldr	r4, =location_thumb_root
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =UnkRam_0200384D - SaveData
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r2, r0, #26

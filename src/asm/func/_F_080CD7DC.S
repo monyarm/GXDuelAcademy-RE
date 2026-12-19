@@ -5,7 +5,7 @@ F_080CD7DC:
     mov	ip, r0
     add	r6, r1, #0
     add	r5, r2, #0
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldr	r1, =0x00005B04
     add	r0, r2, r1
     ldr	r4, =0x00007FFF

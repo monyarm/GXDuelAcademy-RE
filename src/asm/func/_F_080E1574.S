@@ -12,7 +12,7 @@ F_080E1574:
     lsr	r5, r0, #16
     cmp	r5, #0
     beq	.L_return
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     sub	r1, r5, #1
     lsl	r0, r1, #1
     add	r0, r0, r1

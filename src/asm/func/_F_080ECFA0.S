@@ -21,7 +21,7 @@ F_080ECFA0:
 .L_skip:
     cmp	r3, #36
     beq	.L_skip_3
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r2, #1
     add	r1, r1, r2
     lsl	r1, r1, #2

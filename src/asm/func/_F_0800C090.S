@@ -133,7 +133,7 @@ F_0800C090:
     bl	.L_F_0800D760
     .ltorg
 .L_case_3:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -163,7 +163,7 @@ F_0800C090:
     bl	.L_F_0800D766
     .ltorg
 .L_case_4:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -189,7 +189,7 @@ F_0800C090:
     strb	r2, [r6, #1]
     lsl	r2, r2, #24
     lsr	r2, r2, #24
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r1, r1, #30
@@ -212,7 +212,7 @@ F_0800C090:
     ldrb	r0, [r6, #1]
     add	r0, #1
     strb	r0, [r6, #1]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -318,7 +318,7 @@ F_0800C090:
     strb	r2, [r6, #1]
     lsl	r2, r2, #24
     lsr	r2, r2, #24
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r1, r1, #30
@@ -341,7 +341,7 @@ F_0800C090:
     ldrb	r0, [r6, #1]
     add	r0, #1
     strb	r0, [r6, #1]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -480,7 +480,7 @@ F_0800C090:
     .word .L_case_18
 .L_case_14:
     ldrb	r0, [r6, #1]
-    ldr	r5, =BaseMemoryAddr
+    ldr	r5, =SaveData
     ldrb	r2, [r5, #0]
     lsl	r1, r2, #27
     lsr	r1, r1, #30
@@ -560,7 +560,7 @@ F_0800C090:
     bl	.L_F_0800D760
     .ltorg
 .L_case_15:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -590,7 +590,7 @@ F_0800C090:
     bl	.L_F_0800D766
     .ltorg
 .L_case_16:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -616,7 +616,7 @@ F_0800C090:
     strb	r2, [r6, #1]
     lsl	r2, r2, #24
     lsr	r2, r2, #24
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r1, r1, #30
@@ -639,7 +639,7 @@ F_0800C090:
     ldrb	r0, [r6, #1]
     add	r0, #1
     strb	r0, [r6, #1]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -796,7 +796,7 @@ F_0800C090:
     strb	r2, [r6, #1]
     lsl	r2, r2, #24
     lsr	r2, r2, #24
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r1, r1, #30
@@ -819,7 +819,7 @@ F_0800C090:
     ldrb	r0, [r6, #1]
     add	r0, #1
     strb	r0, [r6, #1]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -1146,7 +1146,7 @@ F_0800C090:
     strb	r2, [r6, #1]
     lsl	r2, r2, #24
     lsr	r2, r2, #24
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r1, r1, #30
@@ -1169,7 +1169,7 @@ F_0800C090:
     ldrb	r0, [r6, #1]
     add	r0, #1
     strb	r0, [r6, #1]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -1710,7 +1710,7 @@ F_0800C090:
     b	.L_F_0800D762
     .ltorg
 .L_case_33:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -1728,7 +1728,7 @@ F_0800C090:
     b	.L_F_0800D766
     .ltorg
 .L_case_34:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -1757,7 +1757,7 @@ F_0800C090:
     strb	r2, [r6, #1]
     lsl	r2, r2, #24
     lsr	r2, r2, #24
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r1, r1, #30
@@ -1780,7 +1780,7 @@ F_0800C090:
     ldrb	r0, [r6, #1]
     add	r0, #1
     strb	r0, [r6, #1]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -2059,7 +2059,7 @@ F_0800C090:
     strb	r2, [r6, #1]
     lsl	r2, r2, #24
     lsr	r2, r2, #24
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r1, r1, #30
@@ -2082,7 +2082,7 @@ F_0800C090:
     ldrb	r0, [r6, #1]
     add	r0, #1
     strb	r0, [r6, #1]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -2323,7 +2323,7 @@ F_0800C090:
     strb	r2, [r6, #1]
     lsl	r2, r2, #24
     lsr	r2, r2, #24
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r1, r1, #30
@@ -2346,7 +2346,7 @@ F_0800C090:
     ldrb	r0, [r6, #1]
     add	r0, #1
     strb	r0, [r6, #1]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -2573,7 +2573,7 @@ F_0800C090:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_55:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -2602,7 +2602,7 @@ F_0800C090:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_56:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -2625,7 +2625,7 @@ F_0800C090:
     strb	r2, [r6, #1]
     lsl	r2, r2, #24
     lsr	r2, r2, #24
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r1, r1, #30
@@ -2647,7 +2647,7 @@ F_0800C090:
     ldrb	r0, [r6, #1]
     add	r0, #1
     strb	r0, [r6, #1]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -2757,7 +2757,7 @@ F_0800C090:
     b	.L_F_0800D760
     .ltorg
 .L_case_62:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -2787,7 +2787,7 @@ F_0800C090:
     b	.L_F_0800D766
     .ltorg
 .L_case_63:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -2813,7 +2813,7 @@ F_0800C090:
     strb	r2, [r6, #1]
     lsl	r2, r2, #24
     lsr	r2, r2, #24
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r1, r1, #30
@@ -2836,7 +2836,7 @@ F_0800C090:
     ldrb	r0, [r6, #1]
     add	r0, #1
     strb	r0, [r6, #1]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -2924,7 +2924,7 @@ F_0800C090:
     strb	r0, [r6, #1]
     lsl	r0, r0, #24
     lsr	r0, r0, #24
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #27
     lsr	r1, r1, #30

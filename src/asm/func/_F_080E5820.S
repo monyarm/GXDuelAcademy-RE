@@ -11,7 +11,7 @@ F_080E5820:
     ldrh	r0, [r0, #0]
     cmp	r6, r0
     bhi	.L_skip
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     mov	r8, r0
     movs	r1, #8
     add	r1, r8

@@ -55,7 +55,7 @@ F_080CBC28:
     strh	r0, [r1, #0]
     movs	r0, #30
     str	r0, [r5, #0]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -66,7 +66,7 @@ F_080CBC28:
     b	.L_skip_3
     .ltorg
 .L_case_2:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r0, r1, #30
@@ -90,7 +90,7 @@ F_080CBC28:
     movs	r0, #0
     str	r0, [r5, #0]
 .L_skip_6:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r0, r1, #30
@@ -113,7 +113,7 @@ F_080CBC28:
     str	r0, [r6, #0]
     b	.L_skip_2
 .L_case_4:
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #27
     lsr	r0, r0, #30

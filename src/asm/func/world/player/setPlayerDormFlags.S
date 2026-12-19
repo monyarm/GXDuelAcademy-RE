@@ -20,7 +20,7 @@ SetPlayerDormFlags:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_6
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldr	r0, =0x00004DB8
     add	r3, r2, r0
     movs	r0, #1
@@ -35,7 +35,7 @@ SetPlayerDormFlags:
     movs	r0, #63
     bl	SetFlag
 .L_skip_6:
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     ldr	r4, =0x00004EC0
     add	r2, r3, r4
     movs	r1, #1
@@ -95,7 +95,7 @@ SetPlayerDormFlags:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_8
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     ldr	r6, =0x00004D94
     add	r1, r4, r6
     movs	r5, #1
@@ -124,7 +124,7 @@ SetPlayerDormFlags:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_9
-    ldr	r6, =WeekDay - BaseMemoryAddr
+    ldr	r6, =WeekDay - SaveData
     add	r0, r4, r6
     ldr	r0, [r0, #0]
     cmp	r0, #61
@@ -136,7 +136,7 @@ SetPlayerDormFlags:
     movs	r0, #64
     bl	SetFlag
 .L_skip_8:
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     ldr	r0, =0x00004ED8
     add	r0, r0, r4
     mov	r8, r0
@@ -201,7 +201,7 @@ SetPlayerDormFlags:
     b	.L_skip_5
     .ltorg
 .L_skip_3:
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldr	r4, =0x00004CE8
     add	r1, r2, r4
     movs	r0, #3
@@ -230,7 +230,7 @@ SetPlayerDormFlags:
     movs	r0, #65
     bl	SetFlag
 .L_skip_10:
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     ldr	r4, =0x00004EE4
     add	r2, r3, r4
     movs	r1, #1
@@ -274,7 +274,7 @@ SetPlayerDormFlags:
 .L_skip_7:
     strb	r1, [r3, #0]
 .L_skip_5:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00004CE8
     add	r1, r1, r2
     movs	r0, #3

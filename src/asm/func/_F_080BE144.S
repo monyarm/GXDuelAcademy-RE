@@ -57,7 +57,7 @@ F_080BE144:
     movs	r0, #67
     b	.L_skip_3
 .L_case_8:
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldr	r0, =0x000060D4
     add	r1, r2, r0
     movs	r3, #2

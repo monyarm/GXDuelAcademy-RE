@@ -4,7 +4,7 @@ F_080E6EF8:
     push	{lr}
     bl	F_080E1484
     bl	F_080E6E38
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00003856
     add	r1, r1, r2
     strh	r0, [r1, #0]

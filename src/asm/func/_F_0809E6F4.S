@@ -38,7 +38,7 @@ F_0809E6F4:
     add	r1, r4, r2
     strh	r0, [r1, #0]
 .L_skip_15:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r1, =0x0000384C
     add	r0, r0, r1
     ldr	r1, =0xFFFFF000

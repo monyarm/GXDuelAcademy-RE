@@ -7,7 +7,7 @@ F_0800B118:
     ldrh	r1, [r0, #4]
     lsr	r5, r1, #8
     ldr	r6, [r0, #8]
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     movs	r1, #128
     ldrb	r2, [r2, #0]
     and	r1, r2

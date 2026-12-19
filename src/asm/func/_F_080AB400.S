@@ -29,7 +29,7 @@ F_080AB400:
     movs	r1, #2
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     lsl	r0, r7, #3
     add	r0, r0, r7
     lsl	r0, r0, #2
@@ -49,7 +49,7 @@ F_080AB400:
     add	r0, r0, r1
     mov	r8, r0
 .L_loop:
-    ldr	r0, =UnkRam_02003858 - BaseMemoryAddr
+    ldr	r0, =UnkRam_02003858 - SaveData
     add	r0, sl
     add	r0, r4, r0
     ldrh	r0, [r0, #0]
@@ -69,7 +69,7 @@ F_080AB400:
     blt	.L_loop
 .L_skip:
     movs	r5, #0
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     lsl	r0, r7, #3
     add	r0, r0, r7
     lsl	r0, r0, #2
@@ -87,7 +87,7 @@ F_080AB400:
     mul	r4, r0
     add	r7, r1, r3
 .L_loop_2:
-    ldr	r0, =UnkRam_020044B8 - BaseMemoryAddr
+    ldr	r0, =UnkRam_020044B8 - SaveData
     add	r0, r8
     add	r0, r4, r0
     ldrh	r0, [r0, #0]

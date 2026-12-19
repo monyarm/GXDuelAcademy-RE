@@ -7,8 +7,8 @@
 #define LIMIT r0
 IncrementDP:
     push	{lr}
-    ldr	BASE_PTR, =BaseMemoryAddr
-    ldr	OFFSET, =(DuelPoints - BaseMemoryAddr)
+    ldr	BASE_PTR, =SaveData
+    ldr	OFFSET, =(DuelPoints - SaveData)
     add	DP_PTR, BASE_PTR, OFFSET @ Calculate Duel_Points address
     ldr	BASE_PTR, [DP_PTR]
     add	BASE_PTR, DP @ Add value to current points

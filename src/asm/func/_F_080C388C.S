@@ -3,7 +3,7 @@
 F_080C388C:
     push	{r4, r5, lr}
     ldr	r4, =UnkRam_02019D50
-    ldr	r5, =BaseMemoryAddr
+    ldr	r5, =SaveData
     ldrb	r3, [r5, #0]
     movs	r1, #24
     and	r1, r3

@@ -12,7 +12,7 @@ extern u8 ScreenWork_[] asm("ScreenWork");
 extern u8 __bss_end[];
 extern u8 D_097F3528[];
 extern u8 UnkRam_02019D70[];
-extern u8 BaseMemoryAddr[];
+extern u8 SaveData[];
 
 void F_080C89AC(u16 arg0);
 

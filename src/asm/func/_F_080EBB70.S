@@ -23,7 +23,7 @@ F_080EBB70:
     add	r0, r0, r1
     ldrh	r5, [r0, #0]
     ldrh	r6, [r0, #2]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

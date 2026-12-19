@@ -133,7 +133,7 @@ F_080A7828:
     add	r0, r2, #1
 .L_skip_11:
     str	r0, [r4, #24]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r1, #2
     add	r1, r1, r0
     ldr	r0, =0x00005B20

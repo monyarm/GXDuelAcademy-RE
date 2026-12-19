@@ -6,7 +6,7 @@ F_080D8570:
     movs	r2, #0
     ldr	r6, =ShopState
     movs	r5, #1
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
 .L_loop:
     cmp	r2, #31
     ble	.L_skip

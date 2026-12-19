@@ -335,7 +335,7 @@ F_080303D8:
     and	r0, r3
     cmp	r0, #0
     bne	.L_skip_17
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #32
     ldrb	r1, [r1, #0]
     and	r0, r1

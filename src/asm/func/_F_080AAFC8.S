@@ -28,7 +28,7 @@ F_080AAFC8:
     mov	r0, r8
     bl	FastClearMemory
     movs	r5, #0
-    ldr	r6, =BaseMemoryAddr
+    ldr	r6, =SaveData
     mov	r9, r6
 .L_loop_4:
     ldr	r0, =card_total_number
@@ -40,7 +40,7 @@ F_080AAFC8:
     lsl	r1, r5, #3
     add	r0, r1, r5
     lsl	r2, r0, #2
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     add	r0, r2, r3
     ldr	r6, =0x00004B08
     add	r0, r0, r6
@@ -88,7 +88,7 @@ F_080AAFC8:
     mov	r1, ip
     add	r0, r1, r5
     lsl	r1, r0, #2
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     add	r0, r1, r2
     ldr	r6, =0x00004B08
     add	r0, r0, r6

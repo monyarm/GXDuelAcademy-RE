@@ -2,7 +2,7 @@
 .thumb
 F_0809CD50:
     push	{r4, r5, lr}
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r1, =0x0000384C
     add	r4, r0, r1
     ldrh	r3, [r4, #0]

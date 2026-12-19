@@ -32,8 +32,8 @@ EventPlayMusic:
     bl	StopMusic
     b	.L_skip_3
 .L_skip_2:
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     movs	r1, #7

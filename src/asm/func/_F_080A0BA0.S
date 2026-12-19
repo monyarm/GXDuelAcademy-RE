@@ -65,7 +65,7 @@ F_080A0BA0:
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r6, #2
     add	r1, r1, r0
     ldr	r0, =0x00005E44
@@ -104,7 +104,7 @@ F_080A0BA0:
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -136,7 +136,7 @@ F_080A0BA0:
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #5
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     lsl	r2, r6, #2
     cmp	r0, #4
     bne	.L_skip_10
@@ -173,7 +173,7 @@ F_080A0BA0:
     bl	FadeScreenToBlack
     b	.L_skip_8
 .L_case_4:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

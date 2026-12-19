@@ -7,8 +7,8 @@ F_0809CBF4:
     lsl	r7, r7, #1
     ldr	r5, =VRAM + 0xA000
     ldr	r4, =clock_day_icons
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     movs	r1, #7

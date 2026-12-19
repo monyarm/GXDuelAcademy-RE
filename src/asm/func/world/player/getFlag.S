@@ -8,7 +8,7 @@ GetFlag:
     lsl	r0, r0, #9
     lsl	r0, r1
     lsr	r0, r0, #16
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r2, r2, #1
     ldr	r3, =0x00005B08
     add	r1, r1, r3

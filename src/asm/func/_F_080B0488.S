@@ -14,7 +14,7 @@ F_080B0488:
     movs	r2, #24
     orr	r0, r2
     strb	r0, [r3, #0]
-    ldr	r6, =BaseMemoryAddr
+    ldr	r6, =SaveData
     ldrb	r4, [r6, #1]
     lsl	r0, r4, #26
     ldr	r2, =0x0000E18A

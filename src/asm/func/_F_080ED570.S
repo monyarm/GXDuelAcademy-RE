@@ -24,8 +24,8 @@ F_080ED570:
     ldr	r0, [r4, #4]
     asr	r0, r0, #4
     strh	r0, [r4, #10]
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =UnkRam_0200384D - SaveData
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26

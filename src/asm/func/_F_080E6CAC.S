@@ -8,7 +8,7 @@ F_080E6CAC:
     bls	.L_skip
     movs	r2, #40
 .L_skip:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r2, #2
     add	r1, r1, r0
     ldr	r0, =0x000060E4

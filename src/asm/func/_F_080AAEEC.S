@@ -23,7 +23,7 @@ F_080AAEEC:
     cmp	r4, r0
     bgt	.L_skip
     add	r7, r2, #0
-    ldr	r6, =BaseMemoryAddr
+    ldr	r6, =SaveData
 .L_loop:
     ldrh	r1, [r6, #4]
     lsr	r0, r1, #3

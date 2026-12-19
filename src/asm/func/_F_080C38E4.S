@@ -2,7 +2,7 @@
 .thumb
 F_080C38E4:
     push	{r4, r5, r6, lr}
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     ldr	r6, =UnkRam_02019D50
     ldrb	r3, [r6, #0]
     movs	r1, #24

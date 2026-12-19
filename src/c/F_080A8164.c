@@ -5,7 +5,7 @@
 extern u8 UnkRam_0202B530;
 extern u8 UnkRam_0202B560;
 extern u8 ScreenWork_[] asm("ScreenWork");
-extern u8 BaseMemoryAddr[];
+extern u8 SaveData[];
 
 struct SS
 {

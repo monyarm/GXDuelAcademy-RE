@@ -3,7 +3,7 @@
 EventIfRankAbove:
     push	{lr}
     ldrh	r2, [r0, #2]
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r3, =0x00004CE8
     add	r1, r1, r3
     ldrb	r1, [r1, #0]

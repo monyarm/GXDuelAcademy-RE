@@ -5,8 +5,8 @@ F_080E67A4:
     mov	r7, r8
     push	{r7}
     movs	r6, #0
-    ldr	r4, =BaseMemoryAddr
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r0, =WeekDay - SaveData
     add	r7, r4, r0
     ldr	r0, [r7, #0]
     movs	r1, #7
@@ -19,7 +19,7 @@ F_080E67A4:
     beq	.L_skip_2
     b	.L_skip_3
 .L_skip_2:
-    ldr	r1, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r1, =UnkRam_0200384D - SaveData
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -36,7 +36,7 @@ F_080E67A4:
     bl	__umodsi3
     cmp	r0, #1
     bne	.L_skip_4
-    ldr	r3, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r3, =UnkRam_0200384D - SaveData
     add	r1, r4, r3
     movs	r0, #48
     ldrb	r1, [r1, #0]
@@ -56,13 +56,13 @@ F_080E67A4:
 .L_skip_4:
     cmp	r5, #0
     beq	.L_skip_5
-    ldr	r7, =BaseMemoryAddr
+    ldr	r7, =SaveData
     lsl	r0, r5, #3
     add	r5, r0, r7
     ldr	r1, =0x00004F04
     add	r0, r5, r1
     ldrh	r4, [r0, #0]
-    ldr	r2, =WeekDay - BaseMemoryAddr
+    ldr	r2, =WeekDay - SaveData
     add	r0, r7, r2
     ldr	r0, [r0, #0]
     movs	r1, #7
@@ -88,7 +88,7 @@ F_080E67A4:
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30
-    ldr	r3, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r3, =UnkRam_0200384D - SaveData
     add	r2, r7, r3
     lsr	r1, r1, #26
     movs	r0, #49
@@ -103,15 +103,15 @@ F_080E67A4:
     mov	r1, r8
     cmp	r1, #0
     bne	.L_skip_7
-    ldr	r4, =BaseMemoryAddr
-    ldr	r2, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r2, =WeekDay - SaveData
     add	r0, r4, r2
     ldr	r0, [r0, #0]
     movs	r1, #7
     bl	__umodsi3
     movs	r1, #5
     sub	r6, r1, r0
-    ldr	r3, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r3, =UnkRam_0200384D - SaveData
     add	r2, r4, r3
     movs	r0, #49
     neg	r0, r0
@@ -162,8 +162,8 @@ F_080E67A4:
     b	.L_skip_10
     .ltorg
 .L_skip_9:
-    ldr	r0, =BaseMemoryAddr
-    ldr	r7, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r7, =UnkRam_0200384D - SaveData
     add	r3, r0, r7
     ldrb	r2, [r3, #0]
     lsl	r0, r2, #26
@@ -246,7 +246,7 @@ F_080E67A4:
     bls	.L_loop
     bl	F_080E64BC
     movs	r4, #0
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r2, =0x000060E4
     add	r5, r0, r2
 .L_loop_2:
@@ -262,7 +262,7 @@ F_080E67A4:
     add	r4, #1
     cmp	r4, #39
     bls	.L_loop_2
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     ldr	r7, =0x00004CE8
     add	r1, r4, r7
     movs	r0, #3
@@ -276,7 +276,7 @@ F_080E67A4:
 .L_skip_14:
     movs	r0, #84
     bl	ClearFlag
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r0, =WeekDay - SaveData
     add	r1, r4, r0
     ldr	r0, [r1, #0]
     add	r0, r0, r6

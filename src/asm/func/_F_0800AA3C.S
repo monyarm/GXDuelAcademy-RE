@@ -184,7 +184,7 @@ F_0800AA3C:
     strb	r0, [r7, #15]
     lsl	r0, r0, #24
     lsr	r0, r0, #24
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldrb	r1, [r1, #0]
     lsl	r2, r1, #27
     lsr	r2, r2, #30

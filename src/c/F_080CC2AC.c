@@ -1,10 +1,10 @@
 #include "global.h"
 
-extern u8 BaseMemoryAddr[];
+extern u8 SaveData[];
 
 void F_080CC2AC(void) {
     u32 i = 0;
-    u8 *b = BaseMemoryAddr;
+    u8 *b = SaveData;
     u32 m = 3;
     u8 *p;
     p = b + 0x4E9C;

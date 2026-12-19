@@ -62,7 +62,7 @@ F_080EABD0:
     bcs	.L_skip_2
     cmp	r0, #239
     bhi	.L_skip_3
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r1, #2
     add	r1, r1, r0
     ldr	r0, =0x00005FD4

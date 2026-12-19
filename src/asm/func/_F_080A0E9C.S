@@ -54,7 +54,7 @@ F_080A0E9C:
     .word .L_case_20
     .word .L_case_21
 .L_case_15:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -98,7 +98,7 @@ F_080A0E9C:
     bl	FadeScreenToBlack
     b	.L_skip_17
 .L_case_20:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

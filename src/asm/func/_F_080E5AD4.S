@@ -8,7 +8,7 @@ F_080E5AD4:
     cmp	r2, #7
     bhi	.L_skip
     movs	r6, #0
-    ldr	r7, =BaseMemoryAddr
+    ldr	r7, =SaveData
     lsl	r0, r2, #3
     add	r0, r0, r2
     lsl	r0, r0, #2
@@ -23,7 +23,7 @@ F_080E5AD4:
     movs	r0, #198
     add	r1, r2, #0
     mul	r1, r0
-    ldr	r2, =UnkRam_02003858 - BaseMemoryAddr
+    ldr	r2, =UnkRam_02003858 - SaveData
     add	r0, r7, r2
     add	r1, r1, r0
     add	r2, r4, #0

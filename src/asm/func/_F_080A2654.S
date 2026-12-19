@@ -90,7 +90,7 @@ F_080A2654:
     bl	ClearFlag
     movs	r0, #14
     bl	SetFlag
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     ldr	r3, =0x00004EB8
     add	r2, r4, r3
     movs	r0, #1

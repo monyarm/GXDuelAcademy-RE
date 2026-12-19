@@ -41,7 +41,7 @@ F_080AB14C:
     bgt	.L_skip
     mov	r4, sp
     add	r4, #2
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     str	r3, [r7, #8]
 .L_loop:
     ldr	r1, [r7, #8]

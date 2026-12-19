@@ -27,7 +27,7 @@ F_080C29F4:
     ldrh	r5, [r0, #0]
     movs	r3, #0
     mov	sl, r3
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r0, r5, #1
     add	r0, r0, r5
     lsl	r0, r0, #2
@@ -97,7 +97,7 @@ F_080C29F4:
     lsl	r0, r5, #1
     add	r0, r0, r5
     lsl	r0, r0, #2
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     add	r0, r0, r1
     ldr	r2, =0x00004CEC
     add	r0, r0, r2

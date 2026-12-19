@@ -423,7 +423,7 @@ F_0808A4F8:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_20
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
     and	r0, r1
@@ -588,7 +588,7 @@ F_0808A4F8:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_27
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
     and	r0, r1
@@ -750,7 +750,7 @@ F_0808A4F8:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_33
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
     and	r0, r1
@@ -893,7 +893,7 @@ F_0808A4F8:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_39
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
     and	r0, r1

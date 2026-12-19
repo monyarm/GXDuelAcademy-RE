@@ -65,8 +65,8 @@ F_080ECD6C:
     bls	.L_loop
     ldr	r0, =OBJ_PLTT + 0x100
     ldr	r2, =location_thumb_root + 0xC
-    ldr	r1, =BaseMemoryAddr
-    ldr	r3, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r1, =SaveData
+    ldr	r3, =UnkRam_0200384D - SaveData
     add	r1, r1, r3
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26

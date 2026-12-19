@@ -38,7 +38,7 @@ F_080910D8:
     .word .L_case_8
     .word .L_case_9
 .L_case:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -162,7 +162,7 @@ F_080910D8:
     b	.L_skip_11
     .ltorg
 .L_case_2:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -193,7 +193,7 @@ F_080910D8:
 .L_case_3:
     ldrh	r1, [r3, #10]
     add	r1, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -378,7 +378,7 @@ F_080910D8:
     ldr	r4, =DuelFieldState
     ldrh	r1, [r4, #10]
     add	r1, #1
-    ldr	r5, =BaseMemoryAddr
+    ldr	r5, =SaveData
     mov	sl, r5
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #27
@@ -609,7 +609,7 @@ F_080910D8:
     ldr	r3, =DuelFieldState
     ldrh	r1, [r3, #10]
     add	r1, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -627,7 +627,7 @@ F_080910D8:
 .L_case_6:
     ldrh	r1, [r3, #10]
     add	r1, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -643,7 +643,7 @@ F_080910D8:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_7:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

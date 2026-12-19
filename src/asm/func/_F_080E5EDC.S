@@ -15,7 +15,7 @@ F_080E5EDC:
     b	.L_skip_2
 .L_skip:
     movs	r6, #0
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r2, r4, #3
     add	r1, r2, r4
     lsl	r1, r1, #2

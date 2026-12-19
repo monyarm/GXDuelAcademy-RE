@@ -4,7 +4,7 @@ F_080CC324:
     push	{r4, r5, r6, lr}
     add	r3, r0, #0
     movs	r2, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     movs	r5, #3
     neg	r5, r5
     ldr	r4, =0x00004EA0

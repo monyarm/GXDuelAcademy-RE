@@ -24,7 +24,7 @@ GetDuelStatByType:
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r2, #1
     add	r1, r1, r2
     lsl	r1, r1, #2
@@ -34,7 +34,7 @@ GetDuelStatByType:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r2, #1
     add	r1, r1, r2
     lsl	r1, r1, #2
@@ -46,7 +46,7 @@ GetDuelStatByType:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r2, #1
     add	r1, r1, r2
     lsl	r1, r1, #2
@@ -58,7 +58,7 @@ GetDuelStatByType:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r2, #1
     add	r1, r1, r2
     lsl	r1, r1, #2
@@ -71,7 +71,7 @@ GetDuelStatByType:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r2, #1
     add	r1, r1, r2
     lsl	r1, r1, #2

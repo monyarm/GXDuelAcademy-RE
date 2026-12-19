@@ -60,7 +60,7 @@ F_08021A90:
     cmp	r3, #0
     bne	.L_skip_10
     movs	r7, #2
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #32
     ldrb	r1, [r1, #0]
     and	r0, r1
@@ -229,7 +229,7 @@ F_08021A90:
     orr	r0, r1
     lsl	r0, r0, #16
     lsr	r7, r0, #16
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #32
     ldrb	r1, [r1, #0]
     and	r0, r1

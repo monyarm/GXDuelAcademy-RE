@@ -53,7 +53,7 @@ F_080EB7C4:
     ldrh	r3, [r1, #0]
     cmp	r3, r0
     bne	.L_skip
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r6, =0x00004CE8
     add	r0, r0, r6
     ldrb	r0, [r0, #0]

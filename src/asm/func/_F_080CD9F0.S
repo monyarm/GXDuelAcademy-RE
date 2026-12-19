@@ -150,7 +150,7 @@ F_080CD9F0:
 .L_skip_11:
     add	r2, r0, #0
 .L_case_22:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r0, r4, #2
     add	r0, r0, r1
     ldr	r1, =0x00004E9E

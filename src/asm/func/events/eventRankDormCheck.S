@@ -119,7 +119,7 @@ EventRankDormCheck:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r1, =0x00004CE8
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -205,7 +205,7 @@ EventRankDormCheck:
     bne	.L_skip_18
     cmp	r4, #2
     bne	.L_skip_18
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00004D40
     add	r1, r1, r2
     movs	r0, #1
@@ -225,7 +225,7 @@ EventRankDormCheck:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     ldr	r0, =0x00004DDC
     add	r1, r3, r0
     movs	r2, #1
@@ -253,7 +253,7 @@ EventRankDormCheck:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00004DE8
     add	r1, r1, r2
     movs	r0, #1
@@ -366,7 +366,7 @@ EventRankDormCheck:
     b	.L_skip_10
 .L_skip_34:
     mov	r2, sp
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r1, =0x00004CE8
     add	r0, r0, r1
     movs	r1, #3
@@ -395,7 +395,7 @@ EventRankDormCheck:
     .ltorg
 .L_skip_32:
     mov	r2, sp
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r3, =0x00004CE8
     add	r0, r0, r3
     movs	r1, #3
@@ -480,7 +480,7 @@ EventRankDormCheck:
     .ltorg
 .L_skip_47:
     mov	r2, sp
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r3, =0x00004CE8
     add	r0, r0, r3
     movs	r1, #3
@@ -509,7 +509,7 @@ EventRankDormCheck:
     .ltorg
 .L_skip_36:
     mov	r2, sp
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r1, =0x00004CE8
     add	r0, r0, r1
     movs	r1, #3
@@ -578,8 +578,8 @@ EventRankDormCheck:
     movs	r0, #113
     bl	SetFlag
 .L_skip_53:
-    ldr	r0, =BaseMemoryAddr
-    ldr	r2, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r2, =WeekDay - SaveData
     add	r0, r0, r2
     ldr	r0, [r0, #0]
     sub	r0, #92
@@ -593,7 +593,7 @@ EventRankDormCheck:
     movs	r0, #117
     bl	SetFlag
 .L_skip_54:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r3, =0x00004CE8
     add	r1, r1, r3
     movs	r0, #60

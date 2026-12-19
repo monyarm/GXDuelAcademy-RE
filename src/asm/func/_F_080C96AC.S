@@ -48,7 +48,7 @@ F_080C96AC:
     lsr	r2, r4, #16
     cmp	r2, #239
     bhi	.L_skip_2
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r1, #2
     add	r1, r1, r0
     ldr	r0, =0x00005E44

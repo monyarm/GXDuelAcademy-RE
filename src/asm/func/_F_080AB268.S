@@ -30,7 +30,7 @@ F_080AB268:
     movs	r1, #1
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     lsl	r0, r6, #3
     add	r0, r0, r6
     lsl	r0, r0, #2
@@ -50,7 +50,7 @@ F_080AB268:
     add	r0, r0, r1
     mov	r8, r0
 .L_loop:
-    ldr	r0, =UnkRam_02003858 - BaseMemoryAddr
+    ldr	r0, =UnkRam_02003858 - SaveData
     add	r0, r9
     add	r0, r5, r0
     ldrh	r0, [r0, #0]
@@ -70,7 +70,7 @@ F_080AB268:
     blt	.L_loop
 .L_skip:
     movs	r4, #0
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     lsl	r1, r6, #3
     add	r0, r1, r6
     lsl	r0, r0, #2
@@ -91,7 +91,7 @@ F_080AB268:
     add	r0, r0, r2
     mov	r8, r0
 .L_loop_2:
-    ldr	r0, =UnkRam_02003E88 - BaseMemoryAddr
+    ldr	r0, =UnkRam_02003E88 - SaveData
     add	r0, sl
     add	r0, r5, r0
     ldrh	r0, [r0, #0]
@@ -111,7 +111,7 @@ F_080AB268:
     blt	.L_loop_2
 .L_skip_2:
     movs	r4, #0
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     mov	r3, r9
     add	r0, r3, r6
     lsl	r0, r0, #2
@@ -130,7 +130,7 @@ F_080AB268:
     ldr	r0, =0x00004B08
     add	r6, r1, r0
 .L_loop_3:
-    ldr	r0, =UnkRam_020044B8 - BaseMemoryAddr
+    ldr	r0, =UnkRam_020044B8 - SaveData
     add	r0, r8
     add	r0, r5, r0
     ldrh	r0, [r0, #0]

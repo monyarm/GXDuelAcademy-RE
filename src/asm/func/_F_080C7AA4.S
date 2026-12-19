@@ -72,7 +72,7 @@ F_080C7AA4:
     movs	r2, #32
     bl	LoadDataInWordChuncks
     ldr	r0, =PLTT + 0x20
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00004CE8
     add	r1, r1, r2
     ldrb	r1, [r1, #0]

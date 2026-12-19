@@ -40,7 +40,7 @@ EventGotoRoom:
     beq	.L_skip_8
     b	.L_skip_6
 .L_skip_5:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -55,7 +55,7 @@ EventGotoRoom:
 .L_skip_3:
     bl	F_0809BF5C
     bl	F_0809BF84
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldr	r1, =0x0000384C
     add	r2, r2, r1
     ldr	r3, =0x00000FFF
@@ -82,7 +82,7 @@ EventGotoRoom:
     bl	FadeScreenToBlack
     b	.L_skip_10
 .L_skip_8:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

@@ -14,7 +14,7 @@ F_080CE7DC:
     movs	r0, #0
     b	.L_return
 .L_skip:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r1, #3
     add	r1, r1, r0
     ldr	r2, =0x00004F04

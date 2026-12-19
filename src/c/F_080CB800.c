@@ -10,18 +10,18 @@ typedef struct
     u8 flag1;
     u8 pad2[0x4DC4 - 0x4DB9];
     u8 flag2;
-} BaseMemoryT;
+} SaveDataT;
 
-extern BaseMemoryT BaseMemoryAddr;
+extern SaveDataT SaveData;
 
 s32 F_080CB800(void) {
     u8 new_var;
     s32 r;
-    if (BaseMemoryAddr.x <= 2) {
+    if (SaveData.x <= 2) {
         r = 0x109;
         return r;
     }
-    new_var = BaseMemoryAddr.x;
+    new_var = SaveData.x;
     r = 0x113;
     if (new_var <= 0xA) {
         r -= 5;

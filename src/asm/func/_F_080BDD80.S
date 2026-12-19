@@ -4,8 +4,8 @@ F_080BDD80:
     push	{r4, r5, lr}
     lsl	r0, r0, #16
     lsr	r5, r0, #16
-    ldr	r4, =BaseMemoryAddr
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r0, =WeekDay - SaveData
     add	r4, r4, r0
     movs	r0, #1
     movs	r1, #6
@@ -37,56 +37,56 @@ F_080BDD80:
     .word .L_case_7
     .word .L_case_8
 .L_case_2:
-    ldr	r4, =BaseMemoryAddr
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r0, =WeekDay - SaveData
     add	r4, r4, r0
     movs	r0, #0
     movs	r1, #10
     b	.L_skip_2
     .ltorg
 .L_case_3:
-    ldr	r4, =BaseMemoryAddr
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r0, =WeekDay - SaveData
     add	r4, r4, r0
     movs	r0, #0
     movs	r1, #11
     b	.L_skip_2
     .ltorg
 .L_case_4:
-    ldr	r4, =BaseMemoryAddr
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r0, =WeekDay - SaveData
     add	r4, r4, r0
     movs	r0, #1
     movs	r1, #1
     b	.L_skip_2
     .ltorg
 .L_case_5:
-    ldr	r4, =BaseMemoryAddr
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r0, =WeekDay - SaveData
     add	r4, r4, r0
     movs	r0, #1
     movs	r1, #2
     b	.L_skip_2
     .ltorg
 .L_case_6:
-    ldr	r4, =BaseMemoryAddr
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r0, =WeekDay - SaveData
     add	r4, r4, r0
     movs	r0, #1
     movs	r1, #3
     b	.L_skip_2
     .ltorg
 .L_case_7:
-    ldr	r4, =BaseMemoryAddr
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r0, =WeekDay - SaveData
     add	r4, r4, r0
     movs	r0, #1
     movs	r1, #4
     b	.L_skip_2
     .ltorg
 .L_case_8:
-    ldr	r4, =BaseMemoryAddr
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r0, =WeekDay - SaveData
     add	r4, r4, r0
     movs	r0, #1
     movs	r1, #5

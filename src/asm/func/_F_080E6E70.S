@@ -3,7 +3,7 @@
 F_080E6E70:
     push	{r4, lr}
     ldr	r0, =0x00005847
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldr	r3, =0x00006184
     add	r1, r2, r3
     cmp	r2, r1

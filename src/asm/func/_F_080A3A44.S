@@ -10,8 +10,8 @@ F_080A3A44:
     add	r4, r0, r1
     movs	r7, #0
     ldr	r6, =UnkRam_0203B610
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =DuelPoints - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =DuelPoints - SaveData
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     cmp	r4, r0

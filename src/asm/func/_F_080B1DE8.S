@@ -343,7 +343,7 @@ F_080B1DE8:
     and	r0, r4
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsr	r3, r3, #28
     lsl	r3, r3, #1
     movs	r0, #63

@@ -35,7 +35,7 @@ F_08096424:
     bhi	.L_skip_5
     b	.L_skip_3
 .L_skip_5:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #24
     ldrb	r1, [r1, #0]
     and	r0, r1

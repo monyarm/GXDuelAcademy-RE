@@ -58,7 +58,7 @@ F_080D7E50:
     and	r1, r5
     lsl	r1, r1, #5
     orr	r1, r0
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

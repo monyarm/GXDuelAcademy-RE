@@ -24,7 +24,7 @@ RoomHandlerSlot4:
     str	r3, [sp, #4]
     lsl	r0, r7, #24
     str	r0, [sp, #8]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r3, =0x00005B24
     add	r2, r0, r3
 .L_loop:
@@ -53,7 +53,7 @@ RoomHandlerSlot4:
     add	r2, r0, #0
     ldr	r0, =0x00007FFF
     and	r2, r0
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r0, r5, #2
     add	r0, r0, r1
     ldr	r1, =0x00005B20
@@ -97,7 +97,7 @@ RoomHandlerSlot4:
     b	.L_skip_4
 .L_skip_8:
     movs	r5, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     add	r3, r0, #4
 .L_loop_2:
     ldr	r0, =0x00005B20
@@ -133,7 +133,7 @@ RoomHandlerSlot4:
 .L_skip_10:
     sub	r3, r7, r4
     movs	r5, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     add	r2, r0, #4
     ldr	r6, =0x00005B20
 .L_loop_3:
@@ -171,7 +171,7 @@ RoomHandlerSlot4:
     add	r2, r0, #0
     ldr	r0, =0x00007FFF
     and	r2, r0
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r0, r5, #2
     add	r0, r0, r1
     ldr	r1, =0x00005B20
@@ -215,7 +215,7 @@ RoomHandlerSlot4:
     b	.L_skip_4
 .L_skip_17:
     movs	r5, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     add	r3, r0, #4
 .L_loop_4:
     ldr	r0, =0x00005B20
@@ -252,7 +252,7 @@ RoomHandlerSlot4:
     movs	r3, #0
     mov	r9, r3
     movs	r5, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     add	r2, r0, #4
     ldr	r3, =0x00005B20
 .L_loop_5:
@@ -293,7 +293,7 @@ RoomHandlerSlot4:
     add	r2, r0, #0
     ldr	r0, =0x00007FFF
     and	r2, r0
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r0, r6, #2
     add	r0, r0, r1
     ldr	r1, =0x00005B20
@@ -334,7 +334,7 @@ RoomHandlerSlot4:
     cmp	r4, r7
     bcs	.L_skip_4
     movs	r5, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r1, =0x00005B24
     add	r2, r0, r1
 .L_loop_7:
@@ -361,7 +361,7 @@ RoomHandlerSlot4:
     bls	.L_loop_7
 .L_skip_4:
     movs	r5, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     movs	r2, #5
     neg	r2, r2
     ldr	r3, =0x00005B24

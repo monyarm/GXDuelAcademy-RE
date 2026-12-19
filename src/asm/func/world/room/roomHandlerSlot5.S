@@ -40,7 +40,7 @@ RoomHandlerSlot5:
     movs	r1, #1
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     add	r0, r3, r0
     ldr	r2, =0x00005B20
     add	r0, r0, r2

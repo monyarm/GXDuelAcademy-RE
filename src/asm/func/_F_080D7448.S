@@ -16,7 +16,7 @@ F_080D7448:
     mov	r8, r2
     ldrh	r1, [r1, #6]
     mov	sl, r1
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     lsl	r1, r0, #2
     add	r1, r1, r2
     ldr	r2, =0x00004C08

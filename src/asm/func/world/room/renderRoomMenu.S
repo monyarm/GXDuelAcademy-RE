@@ -24,8 +24,8 @@ RenderRoomMenu:
     bne	.L_skip_3
     movs	r5, #2
 .L_skip_3:
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r0, r1
     ldr	r2, [r0, #0]
     cmp	r2, #0
@@ -131,7 +131,7 @@ RenderRoomMenu:
     .ltorg
 .L_skip_2:
     ldr	r6, =UnkRam_03002EC0
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

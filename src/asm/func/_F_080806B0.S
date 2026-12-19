@@ -108,7 +108,7 @@ F_080806B0:
 .L_case_4:
     ldr	r7, =DuelFieldState
     ldrh	r4, [r7, #6]
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     mov	r8, r2
     ldrb	r1, [r2, #0]
     lsl	r0, r1, #27

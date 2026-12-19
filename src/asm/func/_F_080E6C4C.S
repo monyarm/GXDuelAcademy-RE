@@ -7,7 +7,7 @@ F_080E6C4C:
     bls	.L_skip
     movs	r0, #40
 .L_skip:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r2, r0, #2
     add	r0, r2, r1
     ldr	r3, =0x000060E4

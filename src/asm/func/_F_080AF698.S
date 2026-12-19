@@ -42,7 +42,7 @@ F_080AF698:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_3
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     add	r0, r6, #0
     ldrb	r1, [r1, #1]
     and	r0, r1

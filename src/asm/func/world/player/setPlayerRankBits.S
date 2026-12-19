@@ -20,7 +20,7 @@ SetPlayerRankBits:
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_2
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     ldr	r0, =0x00004D7C
     add	r5, r3, r0
     movs	r0, #1
@@ -38,7 +38,7 @@ SetPlayerRankBits:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     ldr	r0, =0x00004D7C
     add	r5, r3, r0
     movs	r0, #2

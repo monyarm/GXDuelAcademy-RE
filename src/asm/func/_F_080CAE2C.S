@@ -21,7 +21,7 @@ F_080CAE2C:
     bne	.L_skip_2
     movs	r1, #3
     str	r1, [sp, #8]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r2, =0x0000384C
     add	r0, r0, r2
     ldr	r1, =0xFFFFF000
@@ -35,7 +35,7 @@ F_080CAE2C:
 .L_skip_2:
     movs	r4, #4
     str	r4, [sp, #8]
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     ldr	r5, =0x0000384C
     add	r2, r3, r5
     ldr	r0, =0xFFFFF000
@@ -92,7 +92,7 @@ F_080CAE2C:
 .L_skip_4:
     movs	r0, #5
     str	r0, [sp, #8]
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldr	r1, =0x0000384C
     add	r3, r2, r1
     ldr	r0, =0xFFFFF000
@@ -101,7 +101,7 @@ F_080CAE2C:
     movs	r1, #19
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r5, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r5, =UnkRam_0200384D - SaveData
     add	r3, r2, r5
     movs	r0, #49
     neg	r0, r0

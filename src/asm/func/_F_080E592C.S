@@ -5,7 +5,7 @@ F_080E592C:
     add	r4, r1, #0
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     sub	r0, #1
     lsl	r1, r0, #1
     add	r1, r1, r0

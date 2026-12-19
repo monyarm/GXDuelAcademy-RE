@@ -100,7 +100,7 @@ F_080ED890:
     movs	r4, #0
     cmp	r5, r0
     bcs	.L_skip_6
-    ldr	r7, =BaseMemoryAddr
+    ldr	r7, =SaveData
     mov	sl, r7
     ldr	r0, =0x0000FFFE
     mov	r9, r0
@@ -217,7 +217,7 @@ F_080ED890:
     add	r0, r4, #0
     add	r1, r7, #0
     bl	F_080EC910
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r5, #2
     add	r1, r1, r0
     ldr	r2, =0x00004E9C
@@ -519,7 +519,7 @@ F_080ED890:
     add	r1, r6, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r7, =0x0000384C
     add	r1, r1, r7
     ldr	r2, =0x00000FFF
@@ -917,7 +917,7 @@ F_080ED890:
     strh	r0, [r1, #16]
     cmp	r2, #0
     blt	.L_skip_46
-    ldr	r6, =BaseMemoryAddr
+    ldr	r6, =SaveData
     lsl	r0, r2, #1
     add	r1, r0, r3
     mov	r4, ip
@@ -1000,7 +1000,7 @@ F_080ED890:
     add	r4, #1
     cmp	r4, r2
     bge	.L_skip_51
-    ldr	r7, =BaseMemoryAddr
+    ldr	r7, =SaveData
     lsl	r0, r4, #1
     add	r5, r0, r5
     mov	r1, ip

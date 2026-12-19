@@ -4,7 +4,7 @@ GetTimedDuelClearCount:
     push	{r4, lr}
     movs	r3, #0
     movs	r2, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r4, =0x00005B24
     add	r1, r0, r4
 .L_loop:

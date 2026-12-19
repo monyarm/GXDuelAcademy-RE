@@ -196,7 +196,7 @@ F_080AC5E8:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     lsr	r1, r5, #28
     lsl	r0, r1, #3
     add	r0, r0, r1

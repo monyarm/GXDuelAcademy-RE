@@ -8,8 +8,8 @@ F_080D6E3C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =DuelPoints - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =DuelPoints - SaveData
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     bl	F_080D7354

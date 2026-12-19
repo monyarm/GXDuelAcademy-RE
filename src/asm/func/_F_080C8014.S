@@ -89,7 +89,7 @@ F_080C8014:
     b	.L_skip_4
 .L_skip:
     bl	F_080C6EF8
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

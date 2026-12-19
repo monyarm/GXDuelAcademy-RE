@@ -23,7 +23,7 @@ F_080E6074:
 .L_skip_6:
     b	.L_return
 .L_skip_4:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r2, #1
     add	r1, r1, r2
     lsl	r1, r1, #2
@@ -70,7 +70,7 @@ F_080E6074:
     b	.L_skip_12
     .ltorg
 .L_skip_3:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r2, #1
     add	r1, r1, r2
     lsl	r1, r1, #2
@@ -117,7 +117,7 @@ F_080E6074:
     b	.L_skip_12
     .ltorg
 .L_skip_5:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r2, #1
     add	r1, r1, r2
     lsl	r1, r1, #2
@@ -164,7 +164,7 @@ F_080E6074:
     b	.L_skip_12
     .ltorg
 .L_skip_7:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r2, #1
     add	r1, r1, r2
     lsl	r1, r1, #2

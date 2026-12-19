@@ -9,7 +9,7 @@ F_080C7F80:
     add	r4, r1, #0
     movs	r1, #1
     bl	F_080E592C
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     sub	r1, r4, #1
     lsl	r0, r1, #1
     add	r0, r0, r1

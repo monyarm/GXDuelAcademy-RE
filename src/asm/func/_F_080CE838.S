@@ -9,7 +9,7 @@ F_080CE838:
     sub	sp, #20
     movs	r0, #0
     str	r0, [sp, #12]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r2, =0x00006170
     add	r1, r0, r2
     ldrh	r1, [r1, #0]
@@ -18,7 +18,7 @@ F_080CE838:
     add	r1, r0, r3
     ldrh	r1, [r1, #0]
     lsr	r5, r1, #3
-    ldr	r4, =WeekDay - BaseMemoryAddr
+    ldr	r4, =WeekDay - SaveData
     add	r4, r4, r0
     mov	r8, r4
     mov	r4, sp
@@ -93,7 +93,7 @@ F_080CE838:
     lsl	r6, r6, #1
     cmp	r0, r6
     bls	.L_loop
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     ldr	r3, =0x00006170
     add	r2, r4, r3
     lsl	r3, r7, #3
@@ -159,7 +159,7 @@ F_080CE838:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r3, =WeekDay - BaseMemoryAddr
+    ldr	r3, =WeekDay - SaveData
     add	r0, r4, r3
     ldr	r2, [r0, #0]
     movs	r0, #23
@@ -180,8 +180,8 @@ F_080CE838:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r0, =BaseMemoryAddr
-    ldr	r4, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r4, =WeekDay - SaveData
     add	r0, r0, r4
     ldr	r2, [r0, #0]
     movs	r0, #51
@@ -204,8 +204,8 @@ F_080CE838:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r0, =BaseMemoryAddr
-    ldr	r6, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r6, =WeekDay - SaveData
     add	r0, r0, r6
     ldr	r2, [r0, #0]
     movs	r0, #114
@@ -228,8 +228,8 @@ F_080CE838:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_5
-    ldr	r0, =BaseMemoryAddr
-    ldr	r7, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r7, =WeekDay - SaveData
     add	r0, r0, r7
     ldr	r2, [r0, #0]
     movs	r0, #142
@@ -252,8 +252,8 @@ F_080CE838:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_6
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r0, r1
     ldr	r2, [r0, #0]
     movs	r0, #170
@@ -276,8 +276,8 @@ F_080CE838:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_7
-    ldr	r0, =BaseMemoryAddr
-    ldr	r2, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r2, =WeekDay - SaveData
     add	r0, r0, r2
     ldr	r2, [r0, #0]
     movs	r0, #205
@@ -301,8 +301,8 @@ F_080CE838:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_8
-    ldr	r0, =BaseMemoryAddr
-    ldr	r4, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r4, =WeekDay - SaveData
     add	r0, r0, r4
     ldr	r2, [r0, #0]
     movs	r0, #233
@@ -326,8 +326,8 @@ F_080CE838:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_9
-    ldr	r0, =BaseMemoryAddr
-    ldr	r7, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r7, =WeekDay - SaveData
     add	r0, r0, r7
     ldr	r2, [r0, #0]
     ldr	r0, =0x00000105
@@ -391,13 +391,13 @@ F_080CE838:
     ldrb	r2, [r1, #6]
     and	r0, r2
     strb	r0, [r1, #6]
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r3, #195
     lsl	r3, r3, #7
     add	r0, r1, r3
     ldrh	r0, [r0, #0]
     lsr	r7, r0, #3
-    ldr	r4, =WeekDay - BaseMemoryAddr
+    ldr	r4, =WeekDay - SaveData
     add	r4, r4, r1
     mov	r8, r4
     mov	r4, sp
@@ -424,7 +424,7 @@ F_080CE838:
     lsl	r5, r5, #1
     cmp	r0, r5
     bls	.L_loop_2
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     movs	r3, #195
     lsl	r3, r3, #7
     add	r2, r4, r3
@@ -440,7 +440,7 @@ F_080CE838:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_11
-    ldr	r7, =WeekDay - BaseMemoryAddr
+    ldr	r7, =WeekDay - SaveData
     add	r4, r4, r7
     ldr	r0, [r4, #0]
     add	r1, sp, #8
@@ -521,8 +521,8 @@ F_080CE838:
     movs	r0, #12
     movs	r1, #25
     bl	F_080CE708
-    ldr	r1, =BaseMemoryAddr
-    ldr	r6, =WeekDay - BaseMemoryAddr
+    ldr	r1, =SaveData
+    ldr	r6, =WeekDay - SaveData
     add	r1, r1, r6
     ldr	r1, [r1, #0]
     sub	r1, r0, r1
@@ -592,8 +592,8 @@ F_080CE838:
     movs	r0, #1
     movs	r1, #1
     bl	F_080CE708
-    ldr	r1, =BaseMemoryAddr
-    ldr	r2, =WeekDay - BaseMemoryAddr
+    ldr	r1, =SaveData
+    ldr	r2, =WeekDay - SaveData
     add	r1, r1, r2
     ldr	r1, [r1, #0]
     sub	r1, r0, r1
@@ -664,8 +664,8 @@ F_080CE838:
     movs	r1, #14
     bl	F_080CE708
     add	r4, r0, #0
-    ldr	r0, =BaseMemoryAddr
-    ldr	r6, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r6, =WeekDay - SaveData
     add	r5, r0, r6
     ldr	r0, [r5, #0]
     sub	r0, r4, r0
@@ -745,8 +745,8 @@ F_080CE838:
     movs	r1, #14
     bl	F_080CE708
     add	r4, r0, #0
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r5, r0, r1
     ldr	r0, [r5, #0]
     sub	r0, r4, r0
@@ -1080,7 +1080,7 @@ F_080CE838:
     movs	r3, #1
     str	r3, [sp, #12]
 .L_skip_17:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r4, =0x00006164
     add	r1, r0, r4
     ldrh	r1, [r1, #0]
@@ -1355,8 +1355,8 @@ F_080CE838:
     add	r1, r5, #0
     bl	F_080CE7A0
     add	r6, r0, #0
-    ldr	r4, =BaseMemoryAddr
-    ldr	r3, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r3, =WeekDay - SaveData
     add	r0, r4, r3
     ldr	r0, [r0, #0]
     sub	r0, r6, r0

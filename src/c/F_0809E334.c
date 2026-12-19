@@ -1,6 +1,6 @@
 #include "global.h"
 
-extern u8 BaseMemoryAddr;
+extern u8 SaveData;
 /* same code as F_0809DB10 */
 void F_080E6EF8(void);
 

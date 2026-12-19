@@ -3,7 +3,7 @@
 F_080CE474:
     push	{r4, r5, r6, lr}
     movs	r6, #0
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r0, r0, #3
     add	r0, r0, r1
     ldr	r2, =0x00004F0A

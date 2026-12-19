@@ -76,7 +76,7 @@ F_080A10CC:
     bne	.L_skip_22
     b	.L_skip_23
 .L_case_29:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -122,7 +122,7 @@ F_080A10CC:
     bl	FadeScreenToBlack
     b	.L_skip_23
 .L_case_33:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -238,7 +238,7 @@ F_080A10CC:
     bl	FadeScreenToBlack
     b	.L_skip_26
 .L_case_39:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

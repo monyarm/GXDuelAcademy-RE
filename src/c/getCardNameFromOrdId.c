@@ -1,6 +1,6 @@
 #include "global.h"
 
-extern u32 BaseMemoryAddr;
+extern u32 SaveData;
 
 extern u32 card_name_offsets;
 
@@ -22,8 +22,7 @@ s32 GetCardNameFromOrdId(u32 a0) {
     s32 v0;
     int new_var;
     s32 v1;
-    if (((((u32)((u16 *)(&rom_game_code))[1]) >> 8) == 74) &&
-        ((1 & ((struct Off0 *)(&BaseMemoryAddr))->m1) != 0)) {
+    if (((((u32)((u16 *)(&rom_game_code))[1]) >> 8) == 74) && ((1 & ((struct Off0 *)(&SaveData))->m1) != 0)) {
         v1 = card_name_offsets_jp[a0];
         v0 = &card_names_jp;
     } else {

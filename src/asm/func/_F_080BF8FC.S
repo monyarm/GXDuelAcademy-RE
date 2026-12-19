@@ -10,8 +10,8 @@ F_080BF8FC:
     ldr	r0, =CardListData
     mov	r8, r0
     movs	r7, #0
-    ldr	r1, =BaseMemoryAddr
-    ldr	r2, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r1, =SaveData
+    ldr	r2, =UnkRam_0200384D - SaveData
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #6

@@ -1,11 +1,11 @@
 #include "global.h"
 
-extern u8 BaseMemoryAddr[];
+extern u8 SaveData[];
 extern s32 GetFlag(u32);
 
 void F_080CC2D8(void) {
     u32 i = 0;
-    u8 *p = BaseMemoryAddr;
+    u8 *p = SaveData;
     u32 z = 0;
     u16 *q;
     p += 0x4E9E;

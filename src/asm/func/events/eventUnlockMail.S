@@ -18,7 +18,7 @@ EventUnlockMail:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r3, #1
     add	r1, r1, r3
     lsl	r1, r1, #2

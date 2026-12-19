@@ -24,8 +24,8 @@ F_080CCCEC:
     ldr	r0, =ScreenWork
     bl	F_080A7D64
     bl	FadeScreenToBlack
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     ldrh	r4, [r4, #0]

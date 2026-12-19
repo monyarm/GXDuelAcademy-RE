@@ -1,8 +1,8 @@
 .include "gba.inc"
 .equ NULL, 0                     @ null pointer: the end of a pointer table, an empty slot
 @ RAM blocks (names reviewed in batches; evidence in RE/research/ram_map.md)
-.equ BaseMemoryAddr, 0x02000000  @ start of EWRAM
-.equ SAVE_DATA_SIZE, 0x6188      @ the save routine _F_080E6F38 copies BaseMemoryAddr..+SAVE_DATA_SIZE to SRAM
+.equ SaveData, 0x02000000  @ the save data, placed at the EWRAM base: read from SRAM at boot, played in place, written back whole
+.equ SAVE_DATA_SIZE, 0x6188      @ the save routine _F_080E6F38 copies SaveData..+SAVE_DATA_SIZE to SRAM
 .equ TextState, 0x02006190       @ text drawing: font mode (bit 1 of +8), flags, current text
 .equ IrqHandlerTable, 0x03000000 @ IrqHandler calls the word for the raised interrupt (one per source, in its test order)
 .equ SysState, 0x03000040        @ global system state: input (KeyHandling), frame callbacks, shared flags

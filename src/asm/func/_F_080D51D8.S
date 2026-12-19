@@ -152,7 +152,7 @@ F_080D51D8:
     mov	r2, sl
     lsl	r1, r2, #2
     add	r1, sl
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     mov	sl, r3
     movs	r6, #128
     lsl	r6, r6, #14

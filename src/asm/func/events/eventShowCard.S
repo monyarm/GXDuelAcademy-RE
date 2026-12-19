@@ -486,7 +486,7 @@ EventShowCard:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -542,7 +542,7 @@ EventShowCard:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_11
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
     and	r0, r1
@@ -579,7 +579,7 @@ EventShowCard:
     b	.L_skip_13
     .ltorg
 .L_case_8:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -645,7 +645,7 @@ EventShowCard:
     bgt	.L_skip_17
     b	.L_skip_18
 .L_skip_17:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

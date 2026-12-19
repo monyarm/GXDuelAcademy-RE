@@ -80,7 +80,7 @@ F_08099AB8:
     and	r0, r3
     orr	r0, r1
     strb	r0, [r6, #3]
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     lsl	r1, r4, #6
     movs	r0, #63
     ldrb	r3, [r2, #1]

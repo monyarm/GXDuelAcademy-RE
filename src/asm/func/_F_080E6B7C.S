@@ -6,7 +6,7 @@ F_080E6B7C:
     push	{r7}
     sub	sp, #4
     movs	r2, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     mov	r8, r0
     b	.L_skip
     .ltorg

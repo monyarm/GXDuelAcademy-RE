@@ -9,7 +9,7 @@ F_080E6CF8:
     lsr	r4, r3, #16
     cmp	r2, #1
     bne	.L_skip
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     lsl	r3, r0, #2
     add	r1, r3, r2
     ldr	r0, =0x000060E4
@@ -21,7 +21,7 @@ F_080E6CF8:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     lsl	r3, r0, #2
     add	r1, r3, r2
     ldr	r0, =0x000060E4

@@ -2,7 +2,7 @@
 
 void F_080E6EF8(void);
 
-extern u8 BaseMemoryAddr[];
+extern u8 SaveData[];
 
 typedef struct
 {
@@ -17,7 +17,7 @@ typedef struct
 } BitsT;
 
 s32 EventUnmet(u16 *p) {
-    u8 *b = BaseMemoryAddr;
+    u8 *b = SaveData;
     ((BitsT *)(b + p[0] * 12 + 0x4CEC))->f0 = 0;
     ((BitsT *)(b + p[0] * 12 + 0x4CEC))->f2 = 0;
     F_080E6EF8();

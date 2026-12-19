@@ -17,7 +17,7 @@ F_0809E6B4:
     orr	r0, r1
     strb	r0, [r4, #0]
 .L_skip_13:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

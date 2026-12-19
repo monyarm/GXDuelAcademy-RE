@@ -22,7 +22,7 @@ F_080E95CC:
     cmn	r4, r0
     beq	.L_skip
     movs	r2, #0
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r3, =0x00005FD4
     add	r1, r0, r3
 .L_loop:

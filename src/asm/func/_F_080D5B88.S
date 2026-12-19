@@ -61,7 +61,7 @@ F_080D5B88:
     ldr	r0, [r0, #0]
     str	r0, [r5, #12]
 .L_skip_3:
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     sub	r1, r4, #1
     lsl	r0, r1, #1
     add	r0, r0, r1

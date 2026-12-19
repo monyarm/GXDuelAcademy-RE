@@ -7,7 +7,7 @@ F_0809FC60:
     ldr	r2, =SysState_unk_21E
     add	r1, r1, r2
     strh	r0, [r1, #0]
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r0, =0x0000384C
     add	r1, r1, r0
     ldr	r0, =0xFFFFF000

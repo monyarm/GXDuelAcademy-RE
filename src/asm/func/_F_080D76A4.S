@@ -81,7 +81,7 @@ F_080D76A4:
     add	r0, r0, r7
     ldrh	r1, [r0, #0]
     add	r1, #1
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     lsr	r0, r2, #26
     lsl	r0, r0, #2
     add	r0, r0, r3
@@ -102,7 +102,7 @@ F_080D76A4:
     ldr	r1, [r6, #0]
     ldrh	r0, [r0, #6]
     add	r1, r0, r1
-    ldr	r2, =DuelPoints - BaseMemoryAddr
+    ldr	r2, =DuelPoints - SaveData
     add	r0, r3, r2
     ldr	r0, [r0, #0]
     cmp	r1, r0

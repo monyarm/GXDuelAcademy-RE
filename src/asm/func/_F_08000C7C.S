@@ -156,7 +156,7 @@ F_08000C7C:
     lsl	r0, r2, #22
     lsr	r0, r0, #26
     add	r0, #1
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #27
     lsr	r1, r1, #30

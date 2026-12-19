@@ -23,7 +23,7 @@ F_080E71D4:
     beq	.L_skip_5
     b	.L_skip_4
 .L_skip_3:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

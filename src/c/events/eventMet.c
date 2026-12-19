@@ -2,10 +2,10 @@
 
 void F_080E6EF8(void);
 
-extern u8 BaseMemoryAddr[];
+extern u8 SaveData[];
 
 s32 EventMet(u16 *p) {
-    u8 *b = BaseMemoryAddr;
+    u8 *b = SaveData;
     b[p[0] * 12 + 0x4CEC] |= 1;
     b[p[0] * 12 + 0x4CEC] |= 4;
     F_080E6EF8();

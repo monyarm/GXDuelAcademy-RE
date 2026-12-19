@@ -464,7 +464,7 @@ F_0807B3B4:
     strh	r0, [r2, #4]
     ldrh	r1, [r2, #6]
     add	r1, #1
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30

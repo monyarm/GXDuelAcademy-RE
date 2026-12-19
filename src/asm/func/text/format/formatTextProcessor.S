@@ -191,7 +191,7 @@ FormatTextProcessor:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_7
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
     and	r0, r1
@@ -291,7 +291,7 @@ FormatTextProcessor:
     add	r1, sp, #4
     mov	r2, r9
     bl	PushFormatStack
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r4, =0x00004CE8
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
@@ -321,7 +321,7 @@ FormatTextProcessor:
     add	r1, sp, #4
     mov	r2, r9
     bl	PushFormatStack
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r6, =0x00004CE8
     add	r0, r0, r6
     ldrb	r0, [r0, #0]
@@ -890,7 +890,7 @@ FormatTextProcessor:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_32
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
     and	r0, r1
@@ -1127,7 +1127,7 @@ FormatTextProcessor:
     and	r0, r4
 .L_skip_46:
     strb	r0, [r1, #0]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r6, =0x00004CE8
     add	r0, r0, r6
     ldrb	r0, [r0, #0]
@@ -1209,7 +1209,7 @@ FormatTextProcessor:
     and	r0, r3
 .L_skip_50:
     strb	r0, [r1, #0]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r4, =0x00004CE8
     add	r0, r0, r4
     ldrb	r0, [r0, #0]

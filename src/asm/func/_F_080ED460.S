@@ -48,7 +48,7 @@ F_080ED460:
     ldrh	r0, [r0, #12]
     cmp	r5, r0
     bcs	.L_skip
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     mov	ip, r0
     ldr	r0, =UnkRam_03001940
     add	r2, r2, r0

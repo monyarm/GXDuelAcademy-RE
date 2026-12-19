@@ -81,7 +81,7 @@ F_080D5EE0:
 .L_skip_8:
     cmp	r4, #1
     bne	.L_skip_7
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     ldrh	r1, [r5, #10]
     sub	r1, #1
     lsl	r0, r1, #1
@@ -95,7 +95,7 @@ F_080D5EE0:
     ldrh	r0, [r5, #10]
     movs	r1, #1
     bl	F_080E58B8
-    ldr	r0, =DuelPoints - BaseMemoryAddr
+    ldr	r0, =DuelPoints - SaveData
     add	r4, r4, r0
     ldr	r0, [r4, #0]
     ldr	r1, [r5, #12]

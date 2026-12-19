@@ -12,12 +12,12 @@ typedef struct
     u8 flag1;
     u8 pad2[0x4DC4 - 0x4DB9];
     u8 flag2;
-} BaseMemoryT;
+} SaveDataT;
 
-extern BaseMemoryT BaseMemoryAddr;
+extern SaveDataT SaveData;
 
 s32 F_080CB470(void) {
-    u32 x = BaseMemoryAddr.x;
+    u32 x = SaveData.x;
     s32 r = 0x96;
     if (x > 2) {
         do {

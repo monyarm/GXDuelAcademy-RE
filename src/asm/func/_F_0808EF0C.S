@@ -71,7 +71,7 @@ F_0808EF0C:
     strh	r2, [r3, #6]
     lsl	r2, r2, #16
     lsr	r2, r2, #16
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r1, r1, #30
@@ -98,7 +98,7 @@ F_0808EF0C:
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldrb	r1, [r1, #0]
     lsl	r2, r1, #27
     lsr	r2, r2, #30

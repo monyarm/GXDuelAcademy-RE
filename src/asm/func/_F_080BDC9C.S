@@ -31,7 +31,7 @@ F_080BDC9C:
     mov	r8, r2
     cmp	r4, r5
     bge	.L_skip_3
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
 .L_loop:
     ldr	r0, [r3, #0]
     add	r0, r6, r0

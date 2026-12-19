@@ -9,7 +9,7 @@ F_080CF798:
     sub	sp, #88
     movs	r0, #0
     str	r0, [sp, #56]
-    ldr	r6, =BaseMemoryAddr
+    ldr	r6, =SaveData
     ldr	r1, =0x00004CE8
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
@@ -25,7 +25,7 @@ F_080CF798:
     str	r3, [sp, #68]
     add	r0, sp, #4
     bl	F_080CF4C0
-    ldr	r4, =WeekDay - BaseMemoryAddr
+    ldr	r4, =WeekDay - SaveData
     add	r5, r6, r4
     ldr	r0, [r5, #0]
     sub	r4, r0, #2
@@ -101,7 +101,7 @@ F_080CF798:
     orr	r0, r3
     strb	r0, [r1, #0]
 .L_skip_2:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r3, =0x00004D34
     add	r4, r1, r3
     movs	r0, #1
@@ -109,7 +109,7 @@ F_080CF798:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r3, =WeekDay - BaseMemoryAddr
+    ldr	r3, =WeekDay - SaveData
     add	r0, r1, r3
     ldr	r0, [r0, #0]
     cmp	r0, #14
@@ -124,7 +124,7 @@ F_080CF798:
     orr	r0, r1
     strb	r0, [r4, #0]
 .L_skip_3:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00004D64
     add	r3, r1, r2
     ldrb	r2, [r3, #0]
@@ -133,7 +133,7 @@ F_080CF798:
     mov	r8, r1
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r0, =WeekDay - SaveData
     add	r0, r8
     ldr	r0, [r0, #0]
     cmp	r0, #31
@@ -149,7 +149,7 @@ F_080CF798:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_5
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r0, =WeekDay - SaveData
     add	r0, r8
     ldr	r0, [r0, #0]
     cmp	r0, #61
@@ -161,7 +161,7 @@ F_080CF798:
     orr	r0, r2
     strb	r0, [r3, #0]
 .L_skip_5:
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldr	r1, =0x00006178
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
@@ -199,7 +199,7 @@ F_080CF798:
     movs	r3, #1
     bl	F_080E6CF8
 .L_skip_6:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r4, =0x00006178
     add	r0, r1, r4
     ldrh	r0, [r0, #0]
@@ -229,7 +229,7 @@ F_080CF798:
     movs	r3, #1
     bl	F_080E6CF8
 .L_skip_7:
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     ldr	r1, =0x00004CE8
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
@@ -273,7 +273,7 @@ F_080CF798:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     ldr	r3, =0x00004D7C
     add	r2, r4, r3
     ldrb	r1, [r2, #0]
@@ -378,7 +378,7 @@ F_080CF798:
     ldr	r0, [sp, #64]
     cmp	r0, #0
     bne	.L_skip_13
-    ldr	r5, =BaseMemoryAddr
+    ldr	r5, =SaveData
     ldr	r1, =0x00004CE8
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
@@ -499,7 +499,7 @@ F_080CF798:
     bhi	.L_skip_20
     b	.L_skip_17
 .L_skip_20:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #1]
     lsl	r4, r0, #26
     lsr	r4, r4, #27
@@ -715,8 +715,8 @@ F_080CF798:
     lsl	r0, r0, #16
     lsr	r7, r0, #16
 .L_skip_17:
-    ldr	r4, =BaseMemoryAddr
-    ldr	r3, =UnkRam_02004CF8 - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r3, =UnkRam_02004CF8 - SaveData
     add	r1, r4, r3
     movs	r2, #1
     add	r0, r2, #0
@@ -726,7 +726,7 @@ F_080CF798:
     bne	.L_skip_31
     b	.L_skip_32
 .L_skip_31:
-    ldr	r0, =UnkRam_02004D04 - BaseMemoryAddr
+    ldr	r0, =UnkRam_02004D04 - SaveData
     add	r1, r4, r0
     add	r0, r2, #0
     ldrb	r1, [r1, #0]
@@ -900,7 +900,7 @@ F_080CF798:
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_32:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r4, =0x00006124
     add	r0, r1, r4
     ldrh	r0, [r0, #0]
@@ -987,7 +987,7 @@ F_080CF798:
     movs	r0, #1
     str	r0, [sp, #56]
 .L_skip_48:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r2, =0x00006160
     add	r1, r0, r2
     movs	r0, #1
@@ -1240,7 +1240,7 @@ F_080CF798:
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_50:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r4, =0x00006140
     add	r1, r1, r4
     ldr	r0, =0x0000FFF9
@@ -1379,7 +1379,7 @@ F_080CF798:
     movs	r4, #1
     str	r4, [sp, #56]
 .L_skip_68:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r1, =0x00006130
     add	r0, r0, r1
     ldr	r4, =0x0000FFF9
@@ -1457,7 +1457,7 @@ F_080CF798:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_70
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r0, =0x00004D34
     add	r1, r1, r0
     movs	r0, #1
@@ -1560,8 +1560,8 @@ F_080CF798:
     movs	r2, #16
     bl	F_080CF774
     add	r6, r0, #0
-    ldr	r2, =BaseMemoryAddr
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r2, =SaveData
+    ldr	r0, =WeekDay - SaveData
     add	r4, r2, r0
     ldr	r1, [r4, #0]
     cmp	r1, r6
@@ -1570,7 +1570,7 @@ F_080CF798:
     add	r0, #30
     cmp	r1, r0
     bhi	.L_skip_71
-    ldr	r1, =DuelPoints - BaseMemoryAddr
+    ldr	r1, =DuelPoints - SaveData
     add	r0, r2, r1
     ldr	r1, [r0, #0]
     ldr	r0, =0x000003E7
@@ -1650,8 +1650,8 @@ F_080CF798:
     movs	r2, #2
     bl	F_080CF774
     add	r6, r0, #0
-    ldr	r1, =BaseMemoryAddr
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r1, =SaveData
+    ldr	r0, =WeekDay - SaveData
     add	r4, r1, r0
     sub	r0, r6, #7
     ldr	r2, [r4, #0]
@@ -1910,7 +1910,7 @@ F_080CF798:
     movs	r4, #1
     str	r4, [sp, #56]
 .L_skip_76:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r0, =0x0000617C
     add	r1, r1, r0
     ldr	r0, =0x0000FFF8
@@ -1991,7 +1991,7 @@ F_080CF798:
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_78:
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     ldr	r0, =0x00004DC4
     add	r1, r4, r0
     movs	r0, #4
@@ -2099,7 +2099,7 @@ F_080CF798:
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_80:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r4, =0x00006124
     add	r1, r1, r4
     ldr	r0, =0x0000FFF8
@@ -2200,8 +2200,8 @@ F_080CF798:
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_83:
-    ldr	r0, =BaseMemoryAddr
-    ldr	r4, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r4, =WeekDay - SaveData
     add	r0, r0, r4
     ldr	r0, [r0, #0]
     cmp	r0, #49
@@ -2298,7 +2298,7 @@ F_080CF798:
     movs	r4, #1
     str	r4, [sp, #56]
 .L_skip_85:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r2, =0x00006128
     add	r1, r0, r2
     movs	r5, #1
@@ -2391,7 +2391,7 @@ F_080CF798:
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_88:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r4, =0x00006160
     add	r1, r0, r4
     movs	r5, #1
@@ -2498,7 +2498,7 @@ F_080CF798:
     movs	r0, #169
     bl	SetFlag
 .L_skip_90:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r4, =0x00006140
     add	r1, r0, r4
     movs	r5, #1
@@ -2687,8 +2687,8 @@ F_080CF798:
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_95:
-    ldr	r4, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     ldr	r1, [sp, #76]
@@ -2869,8 +2869,8 @@ F_080CF798:
     movs	r2, #1
     str	r2, [sp, #56]
 .L_skip_98:
-    ldr	r4, =BaseMemoryAddr
-    ldr	r3, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r3, =WeekDay - SaveData
     add	r0, r4, r3
     ldr	r0, [r0, #0]
     ldr	r1, [sp, #80]
@@ -3030,8 +3030,8 @@ F_080CF798:
     movs	r4, #1
     str	r4, [sp, #56]
 .L_skip_110:
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     ldr	r1, [sp, #84]
@@ -3144,7 +3144,7 @@ F_080CF798:
     movs	r3, #1
     str	r3, [sp, #56]
 .L_skip_121:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r4, =0x00006148
     add	r5, r0, r4
     ldr	r0, =0x0000FFF8
@@ -3218,7 +3218,7 @@ F_080CF798:
 .L_skip_124:
     movs	r2, #1
     movs	r6, #0
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r3, =0x00005B04
     add	r0, r1, r3
     ldr	r3, =0x00007FFF
@@ -3271,7 +3271,7 @@ F_080CF798:
     beq	.L_skip_128
     b	.L_skip_127
 .L_skip_128:
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r0, =WeekDay - SaveData
     add	r0, r8
     ldr	r0, [r0, #0]
     cmp	r0, #6
@@ -3343,8 +3343,8 @@ F_080CF798:
     lsl	r4, r4, #2
     b	.L_skip_132
 .L_case_2:
-    ldr	r1, =BaseMemoryAddr
-    ldr	r2, =UnkRam_02004D04 - BaseMemoryAddr
+    ldr	r1, =SaveData
+    ldr	r2, =UnkRam_02004D04 - SaveData
     add	r1, r1, r2
     movs	r0, #5
     ldrb	r1, [r1, #0]
@@ -3361,7 +3361,7 @@ F_080CF798:
     lsl	r4, r4, #2
     b	.L_skip_132
 .L_case_4:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r0, =0x00004D1C
     add	r1, r1, r0
     movs	r0, #5
@@ -3379,7 +3379,7 @@ F_080CF798:
     lsl	r4, r4, #2
     b	.L_skip_132
 .L_case_6:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00004D34
     add	r1, r1, r2
     movs	r0, #5
@@ -3393,7 +3393,7 @@ F_080CF798:
     b	.L_skip_132
     .ltorg
 .L_case_7:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r0, =0x00004D40
     add	r1, r1, r0
     movs	r0, #5
@@ -3416,7 +3416,7 @@ F_080CF798:
     lsl	r4, r4, #2
     b	.L_skip_132
 .L_case_10:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00004D64
     add	r1, r1, r2
     movs	r0, #5
@@ -3430,7 +3430,7 @@ F_080CF798:
     b	.L_skip_132
     .ltorg
 .L_case_11:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r0, =0x00004D70
     add	r1, r1, r0
     movs	r0, #5
@@ -3445,7 +3445,7 @@ F_080CF798:
     b	.L_skip_132
     .ltorg
 .L_case_12:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00004D7C
     add	r1, r1, r2
     movs	r0, #4
@@ -3460,7 +3460,7 @@ F_080CF798:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_13:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r0, =0x00004D88
     add	r1, r1, r0
     movs	r0, #4
@@ -3475,7 +3475,7 @@ F_080CF798:
     b	.L_skip_132
     .ltorg
 .L_case_14:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00004D94
     add	r1, r1, r2
     movs	r0, #5
@@ -3490,7 +3490,7 @@ F_080CF798:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_15:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r0, =0x00004DA0
     add	r1, r1, r0
     movs	r0, #5
@@ -3505,7 +3505,7 @@ F_080CF798:
     b	.L_skip_132
     .ltorg
 .L_case_16:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00004DAC
     add	r1, r1, r2
     movs	r0, #5
@@ -3520,7 +3520,7 @@ F_080CF798:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_17:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r0, =0x00004DB8
     add	r1, r1, r0
     movs	r0, #5
@@ -3535,7 +3535,7 @@ F_080CF798:
     b	.L_skip_132
     .ltorg
 .L_case_18:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00004DC4
     add	r1, r1, r2
     movs	r0, #5
@@ -3547,7 +3547,7 @@ F_080CF798:
     b	.L_skip_132
     .ltorg
 .L_case_19:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r0, =0x00004DD0
     add	r1, r1, r0
     movs	r0, #5
@@ -3561,7 +3561,7 @@ F_080CF798:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_20:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00004DDC
     add	r1, r1, r2
     movs	r0, #5
@@ -3573,7 +3573,7 @@ F_080CF798:
     b	.L_skip_132
     .ltorg
 .L_case_21:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r0, =0x00004DE8
     add	r1, r1, r0
     movs	r0, #5
@@ -3587,7 +3587,7 @@ F_080CF798:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_23:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r2, =0x00004CE8
     add	r1, r1, r2
     movs	r0, #3
@@ -3599,7 +3599,7 @@ F_080CF798:
     b	.L_skip_132
     .ltorg
 .L_case_24:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r0, =0x00004CE8
     add	r1, r1, r0
     movs	r0, #3

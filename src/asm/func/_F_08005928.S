@@ -47,7 +47,7 @@ F_08005928:
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r3, =BaseMemoryAddr
+    ldr	r3, =SaveData
     ldr	r6, =0x00004CE8
     add	r7, r3, r6
     ldrh	r4, [r7, #0]

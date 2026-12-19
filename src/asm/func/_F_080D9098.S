@@ -27,7 +27,7 @@ F_080D9098:
 .L_skip_2:
     cmp	r6, #0
     beq	.L_skip_3
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r1, r7, #2
     add	r1, r1, r0
     ldr	r0, =0x00004C08

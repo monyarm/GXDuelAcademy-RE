@@ -16,7 +16,7 @@ F_08027694:
     and	r0, r1
     cmp	r0, #0
     beq	.L_return
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     mov	ip, r1
     cmp	r5, #19
     ble	.L_skip
@@ -55,7 +55,7 @@ F_08027694:
     movs	r0, #198
     add	r1, r5, #0
     mul	r1, r0
-    ldr	r0, =UnkRam_020044B8 - BaseMemoryAddr
+    ldr	r0, =UnkRam_020044B8 - SaveData
     add	r0, ip
     add	r1, r1, r0
     mov	r0, r9

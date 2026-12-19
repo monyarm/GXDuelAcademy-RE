@@ -88,7 +88,7 @@ F_080CCF34:
     cmp	r2, #35
     bls	.L_loop_2
     movs	r2, #0
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r7, =0x00004E9C
     add	r1, r0, r7
     movs	r7, #3
@@ -178,7 +178,7 @@ F_080CCF34:
     cmp	r2, #11
     bls	.L_loop_5
     movs	r2, #0
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     movs	r5, #2
     neg	r5, r5
     movs	r4, #3
@@ -206,7 +206,7 @@ F_080CCF34:
     neg	r5, r5
     movs	r4, #5
     neg	r4, r4
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     movs	r3, #7
     ldr	r7, =0x000060E4
     add	r1, r0, r7

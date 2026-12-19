@@ -14,7 +14,7 @@ F_080E5D4C:
     bne	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     lsl	r2, r5, #3
     add	r1, r2, r5
     lsl	r1, r1, #2

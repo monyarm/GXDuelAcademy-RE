@@ -8,7 +8,7 @@ F_080C52D4:
     push	{r5, r6, r7}
     lsl	r0, r0, #16
     lsr	r7, r0, #16
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r0, r7, #3
     add	r0, r0, r7
     lsl	r0, r0, #2
@@ -76,7 +76,7 @@ F_080C52D4:
     add	r9, r0
     movs	r1, #1
     add	r8, r1
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     cmp	r8, sl
     blt	.L_loop
 .L_skip:
@@ -99,7 +99,7 @@ F_080C52D4:
     add	r4, r7, #0
     mul	r4, r0
 .L_loop_2:
-    ldr	r3, =UnkRam_02003E88 - BaseMemoryAddr
+    ldr	r3, =UnkRam_02003E88 - SaveData
     add	r0, r2, r3
     add	r0, r4, r0
     ldrh	r6, [r0, #0]
@@ -137,7 +137,7 @@ F_080C52D4:
     add	r4, #2
     movs	r0, #1
     add	r8, r0
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     cmp	r8, sl
     blt	.L_loop_2
 .L_skip_7:
@@ -155,7 +155,7 @@ F_080C52D4:
     mov	r8, r0
     cmp	r8, sl
     bge	.L_skip_12
-    ldr	r1, =UnkRam_020044B8 - BaseMemoryAddr
+    ldr	r1, =UnkRam_020044B8 - SaveData
     add	r0, r2, r1
     movs	r1, #198
     mul	r1, r7

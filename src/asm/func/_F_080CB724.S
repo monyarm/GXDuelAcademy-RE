@@ -2,7 +2,7 @@
 .thumb
 F_080CB724:
     movs	r2, #0
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldr	r3, =0x00004CE8
     add	r1, r0, r3
     ldrb	r1, [r1, #0]

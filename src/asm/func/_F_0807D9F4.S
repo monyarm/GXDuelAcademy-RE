@@ -74,7 +74,7 @@ F_0807D9F4:
 .L_skip:
     ldr	r7, =DuelFieldState
     ldrh	r4, [r7, #6]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     mov	r9, r0
     ldrb	r1, [r0, #0]
     lsl	r0, r1, #27

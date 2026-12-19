@@ -4,7 +4,7 @@ F_080103A8:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldrb	r1, [r2, #1]
     lsl	r0, r1, #26
     lsr	r6, r0, #27
@@ -31,7 +31,7 @@ F_080103A8:
     mul	r4, r0
     add	r7, r1, r3
 .L_loop:
-    ldr	r0, =UnkRam_02003858 - BaseMemoryAddr
+    ldr	r0, =UnkRam_02003858 - SaveData
     add	r0, r8
     add	r0, r4, r0
     ldrh	r1, [r0, #0]
@@ -46,7 +46,7 @@ F_080103A8:
     blt	.L_loop
 .L_skip:
     movs	r5, #0
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     lsl	r0, r6, #3
     add	r0, r0, r6
     lsl	r0, r0, #2

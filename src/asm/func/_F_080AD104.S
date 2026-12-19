@@ -24,7 +24,7 @@ F_080AD104:
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    ldr	r6, =BaseMemoryAddr
+    ldr	r6, =SaveData
     ldrb	r2, [r6, #0]
     lsl	r0, r2, #27
     lsr	r0, r0, #30

@@ -36,7 +36,7 @@ F_0809F68C:
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -113,13 +113,13 @@ F_0809F68C:
     bne	.L_skip_15
     b	.L_skip_16
 .L_skip_15:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r6, =0x0000384C
     add	r0, r1, r6
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20
     lsr	r0, r0, #20
-    ldr	r2, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r2, =UnkRam_0200384D - SaveData
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26

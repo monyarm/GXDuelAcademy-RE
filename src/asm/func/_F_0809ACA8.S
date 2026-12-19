@@ -16,7 +16,7 @@ F_0809ACA8:
     cmp	r4, #1
     bls	.L_skip
     ldrb	r2, [r3, #1]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r0, r1, #30

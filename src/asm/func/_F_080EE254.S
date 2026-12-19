@@ -148,7 +148,7 @@ F_080EE254:
     b	.L_skip_10
     .ltorg
 .L_skip_5:
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -185,7 +185,7 @@ F_080EE254:
     b	.L_skip_4
     .ltorg
 .L_skip_7:
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     ldr	r4, =0x0000384C
     add	r0, r1, r4
     ldrh	r0, [r0, #0]
@@ -257,11 +257,11 @@ F_080EE254:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
-    ldr	r4, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r4, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r4, r1
     ldr	r0, [r0, #0]
-    ldr	r2, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r2, =UnkRam_0200384D - SaveData
     add	r1, r4, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26

@@ -12,7 +12,7 @@ F_080049B0:
     beq	.L_skip
     cmp	r0, #1
     beq	.L_skip_2
-    ldr	r2, =BaseMemoryAddr
+    ldr	r2, =SaveData
     ldr	r1, =UnkRam_0200A230
     movs	r0, #1
     ldrb	r1, [r1, #1]

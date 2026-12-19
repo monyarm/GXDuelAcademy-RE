@@ -48,7 +48,7 @@ F_080BD72C:
     ldrh	r0, [r0, #0]
     cmp	r4, r0
     bgt	.L_skip_2
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r0, r6, #1
     mov	r7, r9
     add	r5, r0, r7

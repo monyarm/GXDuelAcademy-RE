@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/CardListScreen.h"
 
-extern u8 BaseMemoryAddr[];
+extern u8 SaveData[];
 
 extern u8 CardListScreen_[] asm("CardListScreen");
 
@@ -23,7 +23,7 @@ s32 F_080C0974(void) {
     int new_var;
     new_var = 1;
     new_var2 = new_var;
-    if (F_080E2634(((((u32)BaseMemoryAddr[0]) << 27) >> 30) + new_var2) == 0) {
+    if (F_080E2634(((((u32)SaveData[0]) << 27) >> 30) + new_var2) == 0) {
         ret = 0;
     } else {
         F_080C195C();

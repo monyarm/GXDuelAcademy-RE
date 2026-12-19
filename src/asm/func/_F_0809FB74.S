@@ -22,8 +22,8 @@ F_0809FB74:
     add	r1, r4, r0
     movs	r0, #0
     str	r0, [r1, #0]
-    ldr	r5, =BaseMemoryAddr
-    ldr	r1, =WeekDay - BaseMemoryAddr
+    ldr	r5, =SaveData
+    ldr	r1, =WeekDay - SaveData
     add	r0, r5, r1
     ldr	r0, [r0, #0]
     movs	r1, #7

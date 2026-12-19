@@ -260,7 +260,7 @@ F_080EA084:
     lsl	r1, r1, #4
     orr	r1, r4
     bl	F_080E971C
-    ldr	r1, =BaseMemoryAddr
+    ldr	r1, =SaveData
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1

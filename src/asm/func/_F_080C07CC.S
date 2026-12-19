@@ -13,8 +13,8 @@ F_080C07CC:
     ldrh	r4, [r0, #0]
     movs	r6, #0
     movs	r5, #62
-    ldr	r0, =BaseMemoryAddr
-    ldr	r1, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r0, =SaveData
+    ldr	r1, =UnkRam_0200384D - SaveData
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #6

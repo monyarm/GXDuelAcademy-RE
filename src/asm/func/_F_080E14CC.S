@@ -2,7 +2,7 @@
 .thumb
 F_080E14CC:
     push	{r4, lr}
-    ldr	r4, =BaseMemoryAddr
+    ldr	r4, =SaveData
     ldr	r1, =0x00006188
     add	r0, r4, #0
     bl	FastClearMemory
@@ -37,7 +37,7 @@ F_080E14CC:
     orr	r0, r1
     strb	r0, [r2, #0]
     bl	F_080E15CC
-    ldr	r0, =WeekDay - BaseMemoryAddr
+    ldr	r0, =WeekDay - SaveData
     add	r1, r4, r0
     movs	r0, #0
     str	r0, [r1, #0]
@@ -49,7 +49,7 @@ F_080E14CC:
     movs	r1, #26
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =UnkRam_0200384D - BaseMemoryAddr
+    ldr	r0, =UnkRam_0200384D - SaveData
     add	r4, r4, r0
     movs	r0, #49
     neg	r0, r0

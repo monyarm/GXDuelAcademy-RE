@@ -60,7 +60,7 @@ F_0809BA5C:
     ldrb	r1, [r4, #19]
     orr	r0, r1
     strb	r0, [r4, #19]
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #27
     lsr	r0, r1, #31

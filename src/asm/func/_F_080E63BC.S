@@ -45,7 +45,7 @@ F_080E63BC:
     and	r3, r4
     add	r2, r3, #1
     ldr	r5, =0x0000017F
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     mov	r8, r0
     cmp	r2, r5
     ble	.L_skip_3

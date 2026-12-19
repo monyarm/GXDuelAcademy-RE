@@ -56,7 +56,7 @@ F_080AC4BC:
     movs	r1, #3
     mov	r3, sp
     bl	F_080E03B8
-    ldr	r0, =BaseMemoryAddr
+    ldr	r0, =SaveData
     ldrb	r0, [r0, #1]
     lsl	r0, r0, #26
     lsr	r0, r0, #27
