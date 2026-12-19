@@ -152,7 +152,7 @@ F_080F091C:
     mov	r9, r7
     movs	r3, #16
     movs	r2, #8
-    ldr	r7, =SoundDriver_unk_35B_0
+    ldr	r7, =SoundDriver_unk_224 + 7 * 0x28 + SfxSlot_unk_1F_0
     add	r1, r6, r7
 .L_loop_2:
     add	r0, r5, #0
@@ -182,7 +182,7 @@ F_080F091C:
     movs	r7, #1
     movs	r5, #16
     movs	r2, #8
-    ldr	r0, =SoundDriver_unk_35B_0
+    ldr	r0, =SoundDriver_unk_224 + 7 * 0x28 + SfxSlot_unk_1F_0
     add	r1, r6, r0
 .L_loop_3:
     add	r0, r3, #0

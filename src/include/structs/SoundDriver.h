@@ -1,6 +1,8 @@
 #ifndef SOUND_DRIVER_H
 #define SOUND_DRIVER_H
 
+#include "structs/SfxSlot.h"
+
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct SoundDriver
 {
@@ -19,56 +21,8 @@ struct SoundDriver
     u8 unk_38;
     u8 unk_39[0x5];
     u8 unk_3E;
-    u8 unk_3F[0x1ED];
-    u16 unk_22C;
-    u8 unk_22E[0x2];
-    u16 unk_230;
-    u16 unk_232;
-    u8 unk_234[0x4];
-    u16 unk_238;
-    u16 unk_23A;
-    u8 unk_23C[0x7];
-    u8 unk_243_0:7;
-    u8 unk_243_7:1;
-    u8 unk_244;
-    u8 unk_245[0x15];
-    u16 unk_25A;
-    u8 unk_25C[0xF];
-    u8 unk_26B;
-    u8 unk_26C[0x66];
-    u16 unk_2D2;
-    u8 unk_2D4[0xF];
-    u8 unk_2E3;
-    u8 unk_2E4[0x2];
-    u8 unk_2E6;
-    u8 unk_2E7[0x1];
-    u8 unk_2E8;
-    u8 unk_2E9[0x1];
-    u8 unk_2EA;
-    u8 unk_2EB;
-    u8 unk_2EC[0x50];
-    u32 unk_33C;
-    u8 unk_340[0x4];
-    u16 unk_344;
-    u8 unk_346[0x4];
-    u16 unk_34A;
-    u8 unk_34C[0x4];
-    u16 unk_350;
-    u16 unk_352;
-    u8 unk_354[0x2];
-    u16 unk_356;
-    u8 unk_358;
-    u8 unk_359;
-    u8 unk_35A[0x1];
-    u8 unk_35B_0:7;
-    u8 unk_35B_7:1;
-    u8 unk_35C;
-    u8 unk_35D;
-    u8 unk_35E;
-    u8 unk_35F;
-    u8 unk_360;
-    u8 unk_361[0x1];
-    u16 unk_362;
+    u8 unk_3F[0x1E5];
+    struct SfxSlot unk_224[8];
     u16 unk_364_0:4;
     u16 unk_364_4:1;
     u16 unk_364_5:2;
