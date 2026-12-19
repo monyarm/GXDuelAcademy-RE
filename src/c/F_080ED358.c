@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/ScreenWork.h"
 
-/* identical to F_080A1760 (matched), with its names changed by decompdecomp */
+/* same code as F_080A1760 */
 void CallsFastClearMemory(void *dst, s32 size);
 void F_080BD394(void *a, void *b, s32 c, s32 d, s32 e, s32 f);
 s32 DialogUpdateAndCheckBusy(void);

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/DuelFieldState.h"
 
-/* identical to F_08091E10 (matched), with its names changed by decompdecomp */
+/* same code as F_08091E10 */
 struct DFS
 {
     u8 pad0[3];

@@ -1,14 +1,6 @@
 #include "global.h"
 #include "structs/SysState.h"
 
-typedef s32 M2C_UNK;
-
-typedef s8 M2C_UNK8;
-
-typedef s16 M2C_UNK16;
-
-typedef s32 M2C_UNK32;
-
 extern void *SysState__vp[] asm("SysState");
 
 s32 F_080BD608(void) {

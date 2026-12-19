@@ -4,17 +4,9 @@ extern u8 UnkRam_02028210;
 
 extern u8 UnkRam_02028218;
 
-typedef s32 M2C_UNK;
+s32 ObjAnimeSetAnim(s32, s32, s32);
 
-typedef s8 M2C_UNK8;
-
-typedef s16 M2C_UNK16;
-
-typedef s32 M2C_UNK32;
-
-M2C_UNK ObjAnimeSetAnim(s32, s32, s32);
-
-M2C_UNK ObjAnimeDraw(s32, s32, s32, s32);
+s32 ObjAnimeDraw(s32, s32, s32, s32);
 
 void F_0808973C(void) {
     int temp_r2;

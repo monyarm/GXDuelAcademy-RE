@@ -38,7 +38,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import cheaders, hwnames, ldlayout, paths  # noqa: E402
+from gxda import cclean, cheaders, hwnames, ldlayout, paths  # noqa: E402
 
 ROOT = paths.ROOT
 PRE = os.path.join(ROOT, 'tmp', 'preprocessed', 'asm', 'func')
@@ -1108,7 +1108,7 @@ def apply(stems: list, results: dict) -> int:
         texts = [t for x in texts for t in dict.fromkeys((hwnames.plain(x), hwnames.exact(x)))]
         cand = os.path.join(d, 'cand.o')
         for text in texts:            # must compile to the target as written into src/c
-            open(cfile, 'w').write(cheaders.add_includes(text))
+            open(cfile, 'w').write(cheaders.add_includes(cclean.clean(text)))
             if shutil.which('clang-format'):    # house style (.clang-format); layout never changes the code
                 subprocess.run(['clang-format', '-i', cfile], check=False)
             if not compile_c(cfile, [], cand) and disasm(cand) == disasm(os.path.join(d, 'target.o')):

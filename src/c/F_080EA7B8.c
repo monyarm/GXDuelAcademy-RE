@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/TimedDuelScreen.h"
 
-/* identical to F_080C956C (matched), with its names changed by decompdecomp */
+/* same code as F_080C956C */
 void F_080EA7B8(u16 *arg0, u32 arg1) {
     u32 c;
     s32 i;

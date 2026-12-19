@@ -1,6 +1,6 @@
 #include "global.h"
 
-/* identical to SelectTargetFlip (matched), with its names changed by decompdecomp */
+/* same code as SelectTargetFlip */
 typedef struct
 {
     u32 field_0;

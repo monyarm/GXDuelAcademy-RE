@@ -2,14 +2,6 @@
 
 extern u8 UnkRam_0200A240;
 
-typedef s32 M2C_UNK;
-
-typedef s8 M2C_UNK8;
-
-typedef s16 M2C_UNK16;
-
-typedef s32 M2C_UNK32;
-
 void F_080034C4(void) {
     s32 temp_r0;
     s32 temp_r1;

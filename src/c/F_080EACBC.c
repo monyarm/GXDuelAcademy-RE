@@ -1,6 +1,6 @@
 #include "global.h"
 
-/* identical to F_080C99FC (matched), with its names changed by decompdecomp */
+/* same code as F_080C99FC */
 void F_080EA9E0(u16, u16, u16);
 void AddOamEntry(u32, u16, u16);
 

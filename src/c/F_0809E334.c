@@ -1,7 +1,7 @@
 #include "global.h"
 
 extern u8 BaseMemoryAddr;
-/* identical to F_0809DB10 (matched), with its names changed by decompdecomp */
+/* same code as F_0809DB10 */
 void F_080E6EF8(void);
 
 void F_0809E334(void) {

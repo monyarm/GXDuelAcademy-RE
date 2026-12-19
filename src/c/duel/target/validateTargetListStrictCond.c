@@ -1,6 +1,6 @@
 #include "global.h"
 
-/* identical to ValidateTargetListStrict (matched), with its names changed by decompdecomp */
+/* same code as ValidateTargetListStrict */
 extern u8 LifePoints[];
 
 struct E

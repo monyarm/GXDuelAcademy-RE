@@ -2,7 +2,7 @@
 #include "structs/CardListScreen.h"
 #include "structs/SysState.h"
 
-/* identical to F_08087454 (matched), with its names changed by decompdecomp */
+/* same code as F_08087454 */
 extern u8 UnkRam_0203B520;
 extern u8 CardListScreen_[] asm("CardListScreen");
 extern u16 SysState_[] asm("SysState");

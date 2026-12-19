@@ -2,7 +2,7 @@
 #include "structs/CardListData.h"
 #include "structs/SysState.h"
 
-/* identical to F_080B08FC (matched), with its names changed by decompdecomp */
+/* same code as F_080B08FC */
 typedef struct
 {
     u8 pad[0x1F2];

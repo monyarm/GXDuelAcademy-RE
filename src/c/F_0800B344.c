@@ -1,15 +1,7 @@
 #include "global.h"
 #include "structs/DuelState.h"
 
-typedef s32 M2C_UNK;
-
-typedef s8 M2C_UNK8;
-
-typedef s16 M2C_UNK16;
-
-typedef s32 M2C_UNK32;
-
-M2C_UNK F_08009FA8(u32, s32, s32);
+s32 F_08009FA8(u32, s32, s32);
 
 extern u8 DuelState__u8[] asm("DuelState");
 

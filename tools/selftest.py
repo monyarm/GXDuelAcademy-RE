@@ -564,6 +564,18 @@ class TestAsmFmt(unittest.TestCase):
         self.assertEqual(asmfmt.format_text(out, {'rgb'}), out)
 
 
+class TestCClean(unittest.TestCase):
+    def test_clean(self):
+        from gxda import cclean
+        src = ('/* machine draft (m2c) for x, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\n'
+               'typedef s32 M2C_UNK;\nextern s32 X__s32[] asm("X");\n#define M2C_FIELD(a, b, c) (0)\n#endif\n'
+               'M2C_UNK f(M2C_UNK16 a) { return M2C_FIELD(g(a, 1), u8 *, 0x10); }\n'
+               '/* identical to F_1 (matched), with its names changed by decompdecomp */\n')
+        self.assertEqual(cclean.clean(src),
+                         'extern s32 X__s32[] asm("X");\n'
+                         's32 f(s16 a) { return (*(u8 *)((s8 *)(g(a, 1)) + (0x10))); }\n/* same code as F_1 */\n')
+
+
 class TestDemoteLabels(unittest.TestCase):
     def test_demote_renames_definition_and_uses_only(self):
         import demote_labels

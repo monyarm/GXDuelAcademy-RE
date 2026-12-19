@@ -1,6 +1,6 @@
 #include "global.h"
 
-/* identical to F_0801C988 (matched), with its names changed by decompdecomp */
+/* same code as F_0801C988 */
 extern u32 UnkRam_020214E0;
 extern u8 LifePoints[];
 

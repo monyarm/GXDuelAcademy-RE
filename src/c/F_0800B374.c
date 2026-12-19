@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/DuelState.h"
 
-/* identical to F_0800AF94 (matched), with its names changed by decompdecomp */
+/* same code as F_0800AF94 */
 typedef struct
 {
     u8 unk0;
