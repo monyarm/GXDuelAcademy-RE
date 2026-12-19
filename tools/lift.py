@@ -210,7 +210,100 @@ def lift(stem: str, name: str, cflags: str) -> dict:
             if not compile_c(os.path.join(d, 'out.c'), decls, cand, cc) and disasm(cand) == disasm(tgt):
                 return {'name': name, 'status': 'match', 'compiler': cc,
                         'score': score[-1] if score else None, 'rc': p.returncode}
-    return {'name': name, 'status': status, 'score': score[-1] if score else None, 'rc': p.returncode}
+    res = {'name': name, 'status': status, 'score': score[-1] if score else None, 'rc': p.returncode}
+    if status != 'match' and os.path.exists(M2C):
+        res.update(m2c_result(stem))
+    return res
+
+
+def m2c_result(stem: str) -> dict:
+    """Try m2c's draft next to asmlift's C: a match replaces out.c; a better score (or C where
+    asmlift wrote none) becomes the --loop starting point tmp/lift/best/STEM.c."""
+    d = os.path.join(OUT, stem)
+    try:
+        m = m2c_draft(stem)
+    except Exception as e:      # m2c is a fallback: never fail the lift over it
+        return {'m2c': f'error: {e}'}
+    if m is None:
+        return {'m2c': None}
+    ours = open(os.path.join(d, 'out.c')).read()
+    a = score(stem, ours) if ours.strip() else None
+    text = open(os.path.join(d, 'm2c.c')).read()
+    if m == 0:
+        open(os.path.join(d, 'asmlift.c'), 'w').write(ours)
+        open(os.path.join(d, 'out.c'), 'w').write(text)
+        return {'m2c': 0, 'asmlift': a, 'status': 'match', 'compiler': 'old_agbcc', 'source': 'm2c'}
+    best = os.path.join(OUT, 'best', stem + '.c')
+    if a is None or m < a:
+        old = open(best).read() if os.path.exists(best) else ''
+        if not old.strip() or (score(stem, strip_marks(old), *file_build_text(old)) or 1 << 30) > m:
+            os.makedirs(os.path.dirname(best), exist_ok=True)
+            open(best, 'w').write(text)
+    return {'m2c': m, 'asmlift': a}
+
+
+M2C = os.path.join(ROOT, 'tools', 'm2c', 'm2c.py')
+
+
+@functools.lru_cache(maxsize=None)
+def m2c_context() -> str:
+    """m2c's --context base: the headers (preprocessed) and a prototype per function in
+    proto.json the headers do not declare (s32, its argument count)."""
+    pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', '-I', paths.INCLUDE_DIR, '-'],
+                         input='#include "global.h"\n#include "ram.h"\n', capture_output=True, text=True,
+                         check=True).stdout
+    protos = json.load(open(os.path.join(OUT, 'proto.json')))
+    have = header_items()
+    return pre + ''.join(f"s32 {n}({', '.join(['s32'] * v['params']) or 'void'});\n"
+                         for n, v in sorted(protos.items()) if n not in have)
+
+
+@functools.lru_cache(maxsize=None)
+def m2c_macros() -> dict:
+    """m2c_macros.h's definitions by name (the --valid-syntax output uses them)."""
+    out = {}
+    for l in open(os.path.join(ROOT, 'tools', 'm2c', 'm2c_macros.h')).read().splitlines():
+        m = re.match(r'(?:typedef .* (\w+);|#define (\w+))', l)
+        if m and 's64' not in l:
+            out[m[1] or m[2]] = l
+    return out
+
+
+def m2c_draft(stem: str):
+    """m2c's C for STEM (its `gba` target on in.s, our headers and prototypes as context,
+    --valid-syntax): tmp/lift/STEM/m2c.c, with an `extern u8 X[];` for each symbol the asm
+    loads that the headers do not declare and the m2c macros it uses.  Its score, None if it
+    does not compile (m2c failed or left something C cannot take, e.g. `sp` as an array)."""
+    d = os.path.join(OUT, stem)
+    asm = open(os.path.join(d, 'in.s')).read()
+    have = header_items()
+    syms = sorted(x for x in set(re.findall(r'=\s*([A-Za-z_]\w*)', asm)) | set(re.findall(r'\.word\s+([A-Za-z_]\w*)', asm))
+                  if x not in have and not re.search(rf'\b{x}\s*\(', m2c_context()))
+    externs = ''.join(f'extern u8 {x}[];\n' for x in syms)
+    import tempfile
+    with tempfile.TemporaryDirectory(dir=d) as tmp:
+        ctx, src = os.path.join(tmp, 'ctx.c'), os.path.join(tmp, 'in.s')
+        open(ctx, 'w').write(m2c_context() + externs)
+        open(src, 'w').write('.syntax unified\n' + asm)
+        try:
+            p = subprocess.run([sys.executable, M2C, '-t', 'gba', '--valid-syntax', '--context', ctx, src],
+                               capture_output=True, text=True, timeout=120)
+        except subprocess.TimeoutExpired:
+            return None
+    if p.returncode or 'Decompilation failure' in p.stdout:
+        return None
+    body = []
+    for l in p.stdout.splitlines():   # m2c's own declarations: the headers and EXTERNS have them
+        if not l.startswith((' ', '\t', '}')) and l.rstrip().endswith((';', '*/')) and \
+                (l.startswith('extern ') or '/* extern */' in l or re.search(r'\b(\w+)\s*(?:\[.*\])?;$', l)
+                 and re.search(r'\b(\w+)\s*(?:\[.*\])?;$', l)[1] in have):
+            continue
+        body.append(l)
+    text = '\n'.join(body).strip() + '\n'
+    macros = ''.join(v + '\n' for k, v in m2c_macros().items() if re.search(rf'\b{k}\b', text))
+    c = macros + externs + '\n' + text
+    open(os.path.join(d, 'm2c.c'), 'w').write(c)
+    return score(stem, c)
 
 
 COMPILER_MARK = '// compiler: '        # first line: agbcc or agbcc_arm instead of the default old_agbcc
@@ -869,7 +962,7 @@ def build_symbol_elf() -> None:
 REMOTE_DIR = '.cache/gxda-lift'     # on the remote host, relative to its home
 # what a lift run reads (tools/agbcc: the prebuilt compilers, whose ELF interpreter must exist
 # on the host, e.g. the same glibc copied with `nix copy --to ssh-ng://HOST <glibc path>`)
-REMOTE_INPUTS = ['tools/lift.py', 'tools/gxda', 'tools/agbcc', 'tools/asmlift', 'src/include', 'src/asm', 'src/c',
+REMOTE_INPUTS = ['tools/lift.py', 'tools/gxda', 'tools/agbcc', 'tools/asmlift', 'tools/m2c', 'src/include', 'src/asm', 'src/c',
                  'src/ld', 'src/linker.ld', 'src/data', 'decomp.yaml', 'tmp/rebuilt.elf', 'tmp/generated']
 
 
