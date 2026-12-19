@@ -90,7 +90,7 @@ AGBCC_FOR = $(AGBCC_DIR)/$(or $(shell head -1 $(1) | sed -n 's@^// compiler: \(a
 
 # cpp records the headers each file really includes (-MD -MP), so a header edit
 # rebuilds only the files that include it.
-$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H)
+$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H)
 	@mkdir -p $(@D)
 	set -o pipefail; $(CC) -E -P -x c -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
 	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
@@ -620,6 +620,21 @@ FORCE:
 # Per-card rule tables: properties in card.json + cut_cards.json
 # (tools/gxda/card_tables.py; fusions, rituals, upkeep, stat text, same-name groups).
 $(STAMP_DIR)/format_pda_mails.stamp: $(STAMP_DIR)/format_text_pool.stamp
+# C enums of the event-script id spaces (rooms, periods, characters, packs, music, sounds):
+# tools/format_enums.py, from the registries gxda.events.enums() reads; each header is
+# rewritten only when it changes. card_ids.h (enum CardId) comes with the card tables.
+ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h packs.h audio_ids.h)
+CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
+$(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/events.py $(CHARACTERS_JSON) $(SHOP_JSON) $(CARD_JSON) \
+                                 $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
+	python3 tools/format_enums.py
+	@touch $@
+$(ENUM_HEADERS): $(STAMP_DIR)/format_enums.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+$(CARD_IDS_H): $(STAMP_DIR)/card_tables.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
 $(STAMP_DIR)/card_tables.stamp: tools/format_card_tables.py tools/gxda/card_tables.py tools/gxda/events.py $(CARD_JSON) $(wildcard $(DATA_DIR)/cut_cards.json)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_card_tables.py
