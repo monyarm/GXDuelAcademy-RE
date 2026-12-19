@@ -1,8 +1,9 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
-s32 ConditionMultiplicationOfAnts(u8 *a0, u32 a1) {
-    if (ConditionCanActivate(a0, a1) != 0) {
-        if ((s32)CountEmptyFieldSlots((u32)(*a0 << 31) >> 31) > 1) return 1;
+s32 ConditionMultiplicationOfAnts(struct CardEffectArgs *args, u32 a1) {
+    if (ConditionCanActivate(args, a1) != 0) {
+        if ((s32)CountEmptyFieldSlots(args->player) > 1) return 1;
     }
     return 0;
 }

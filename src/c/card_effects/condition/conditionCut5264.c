@@ -1,13 +1,14 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
 // used only by cut card 5264 (Skull Lair); names from the Konami card id (YGOPRODeck)
 
-s32 ConditionCut5264(u8 *a0, u32 a1) {
+s32 ConditionCut5264(struct CardEffectArgs *args, u32 a1) {
     s32 v0;
     s32 v1;
     if (a1 == 0) {
-        if (F_0802D1C0((u32)(*a0 << 31) >> 31) != 0) {
-            if (F_08011680((u32)(*a0 << 31) >> 31) != 0) {
+        if (F_0802D1C0(args->player) != 0) {
+            if (F_08011680(args->player) != 0) {
                 v0 = 0;
                 do {
                     v1 = 0;

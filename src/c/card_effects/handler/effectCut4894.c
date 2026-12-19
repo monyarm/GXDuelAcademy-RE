@@ -1,12 +1,13 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
 // used only by cut card 4894 (Curse of Fiend); names from the Konami card id (YGOPRODeck)
 
-s32 EffectCut4894(u8 *a0, s32 a1, s32 a2, s32 a3) {
+s32 EffectCut4894(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
     s32 v0;
     s32 v1;
     s32 v2;
-    if (BIT(a0[2], 3) == 0) {
+    if (BIT(args->unk_2, 3) == 0) {
         v0 = 0;
         do {
             v1 = 0;
@@ -22,7 +23,7 @@ s32 EffectCut4894(u8 *a0, s32 a1, s32 a2, s32 a3) {
             } while (v1 <= 4);
             v0 = v0 + 1;
         } while (v0 <= 1);
-        if ((1 & *a0) != 0) {
+        if (args->player != 0) {
             v2 = 32818;
         } else {
             v2 = 50;

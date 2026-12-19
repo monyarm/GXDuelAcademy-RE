@@ -1,6 +1,7 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
-s32 CostRemoveSpellCounter(u16 *a0) {
-    F_08019718((u32)(*a0 << 23) >> 24, 1);
+s32 CostRemoveSpellCounter(struct CardEffectArgs *args) {
+    F_08019718(args->location, 1);
     return 1;
 }

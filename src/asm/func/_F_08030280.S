@@ -38,7 +38,7 @@ F_08030280:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	F_08010A30
+    bl	FindCardInZones
     lsl	r1, r0, #5
     sub	r1, r1, r0
     lsl	r1, r1, #2

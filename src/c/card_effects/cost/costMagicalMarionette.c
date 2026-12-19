@@ -1,6 +1,7 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
-s32 CostMagicalMarionette(u16 *a0) {
-    F_08019718((u32)(*a0 << 23) >> 24, 2);
+s32 CostMagicalMarionette(struct CardEffectArgs *args) {
+    F_08019718(args->location, 2);
     return 1;
 }

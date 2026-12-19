@@ -83,7 +83,7 @@ F_0806EA1C:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip_10
     b	.L_skip_2
@@ -404,7 +404,7 @@ F_0806EA1C:
     str	r1, [sp, #4]
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bgt	.L_skip_75
     b	.L_skip_2
@@ -440,7 +440,7 @@ F_0806EA1C:
     str	r1, [sp, #0]
     str	r3, [sp, #4]
     movs	r1, #255
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     b	.L_skip_77
     .ltorg
 .L_skip_18:
@@ -500,7 +500,7 @@ F_0806EA1C:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     b	.L_skip_77
     .ltorg
 .L_skip_58:

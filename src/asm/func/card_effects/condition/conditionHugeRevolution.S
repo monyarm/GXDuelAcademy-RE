@@ -35,7 +35,7 @@ ConditionHugeRevolution:
     str	r5, [sp, #4]
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip
     ldr	r0, =0x000015CB
@@ -50,7 +50,7 @@ ConditionHugeRevolution:
     str	r5, [sp, #4]
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip
     ldr	r0, =0x000015CC
@@ -65,7 +65,7 @@ ConditionHugeRevolution:
     str	r5, [sp, #4]
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip
     movs	r0, #1

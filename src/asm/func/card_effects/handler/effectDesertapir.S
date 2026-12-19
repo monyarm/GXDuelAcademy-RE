@@ -19,7 +19,7 @@ EffectDesertapir:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #15

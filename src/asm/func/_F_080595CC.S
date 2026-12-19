@@ -570,7 +570,7 @@ F_080595CC:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	F_08010A30
+    bl	FindCardInZones
     add	r4, r0, #0
     cmp	r4, #0
     ble	.L_skip_7
@@ -605,7 +605,7 @@ F_080595CC:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	F_08010A30
+    bl	FindCardInZones
     add	r4, r0, #0
     cmp	r4, #0
     ble	.L_skip_7

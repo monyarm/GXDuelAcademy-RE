@@ -78,7 +78,7 @@ F_08015A90:
     add	r1, r4, #0
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip
     mov	r1, r8

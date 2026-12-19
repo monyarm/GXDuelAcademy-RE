@@ -94,7 +94,7 @@ F_08011300:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r0, r0, #16
     lsr	r0, r0, #16
 .L_skip_4:

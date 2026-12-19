@@ -24,7 +24,7 @@ CheckPlayerCanActivateEffects:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #33
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =CARD_THE_LAST_WARRIOR_FROM_ANOTHER_PLANET
@@ -33,7 +33,7 @@ CheckPlayerCanActivateEffects:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #33
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #1

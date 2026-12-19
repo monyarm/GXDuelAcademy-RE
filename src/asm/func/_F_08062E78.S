@@ -51,7 +51,7 @@ F_08062E78:
     mov	r0, r8
     movs	r1, #255
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     add	r6, r0, #0
     cmp	r6, #0
     ble	.L_skip_9
@@ -148,7 +148,7 @@ F_08062E78:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     add	r6, r0, #0
     cmp	r6, #0
     ble	.L_skip_15

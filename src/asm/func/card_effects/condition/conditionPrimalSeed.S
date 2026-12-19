@@ -12,7 +12,7 @@ ConditionPrimalSeed:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     add	r1, r0, #0
     cmp	r1, #0
     bne	.L_skip_4
@@ -22,7 +22,7 @@ ConditionPrimalSeed:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_5
 .L_skip_4:

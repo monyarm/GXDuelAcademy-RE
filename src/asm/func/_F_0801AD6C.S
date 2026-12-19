@@ -26,7 +26,7 @@ F_0801AD6C:
     movs	r1, #255
     add	r2, r5, #0
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r4, #0
     beq	.L_skip
     movs	r0, #41
@@ -47,7 +47,7 @@ F_0801AD6C:
     movs	r1, #255
     add	r2, r5, #0
     movs	r3, #1
-    bl	F_08010A30
+    bl	FindCardInZones
     add	r5, r0, #0
     cmp	r5, #0
     ble	.L_skip

@@ -26,7 +26,7 @@ F_08010C10:
     str	r0, [sp, #4]
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     add	sp, #8
     pop	{r4}
     pop	{r1}

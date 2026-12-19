@@ -2464,7 +2464,7 @@ ProcessCardActions:
     ldr	r0, =CARD_MOKEY_MOKEY
     add	r1, r6, #0
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_88
     ldr	r0, [sp, #88]

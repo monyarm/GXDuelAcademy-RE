@@ -211,7 +211,7 @@ EffectGainLp:
     ldr	r0, =CARD_FIRE_PRINCESS
     movs	r1, #255
     movs	r3, #1
-    bl	F_08010A30
+    bl	FindCardInZones
     lsl	r1, r4, #2
     add	r1, sl
     str	r0, [r1, #0]

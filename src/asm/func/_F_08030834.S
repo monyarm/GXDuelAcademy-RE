@@ -594,7 +594,7 @@ F_08030834:
     str	r3, [sp, #4]
     movs	r1, #255
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_26
     movs	r3, #0

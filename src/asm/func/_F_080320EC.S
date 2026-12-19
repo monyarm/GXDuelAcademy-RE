@@ -25,7 +25,7 @@ F_080320EC:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     ble	.L_skip_2
     movs	r4, #0

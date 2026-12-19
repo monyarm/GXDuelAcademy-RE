@@ -933,7 +933,7 @@ F_08064388:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip_105
     ldrb	r3, [r4, #27]

@@ -37,7 +37,7 @@ F_08061E2C:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_3
     movs	r6, #0

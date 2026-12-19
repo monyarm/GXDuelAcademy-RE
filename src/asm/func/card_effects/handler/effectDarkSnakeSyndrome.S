@@ -79,7 +79,7 @@ EffectDarkSnakeSyndrome:
     ldr	r0, =CARD_DES_WOMBAT
     movs	r1, #255
     movs	r3, #1
-    bl	F_08010A30
+    bl	FindCardInZones
     cmp	r0, #0
     beq	.L_skip_5
     mov	r1, r8
@@ -152,7 +152,7 @@ EffectDarkSnakeSyndrome:
     str	r4, [sp, #8]
     movs	r1, #255
     movs	r3, #32
-    bl	F_08010A30
+    bl	FindCardInZones
     add	r5, r0, #0
     cmp	r5, #0
     ble	.L_skip_10

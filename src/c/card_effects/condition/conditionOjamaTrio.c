@@ -1,8 +1,9 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
-s32 ConditionOjamaTrio(u8 *a0, u32 a1) {
-    if (ConditionCanActivate(a0, a1) != 0) {
-        if ((s32)CountEmptyFieldSlots(1 - ((u32)(*a0 << 31) >> 31)) > 2) return 1;
+s32 ConditionOjamaTrio(struct CardEffectArgs *args, u32 a1) {
+    if (ConditionCanActivate(args, a1) != 0) {
+        if ((s32)CountEmptyFieldSlots(1 - (args->player)) > 2) return 1;
     }
     return 0;
 }

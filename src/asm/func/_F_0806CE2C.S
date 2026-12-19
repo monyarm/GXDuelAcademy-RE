@@ -352,7 +352,7 @@ F_0806CE2C:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_27
     movs	r7, #0
@@ -1081,7 +1081,7 @@ F_0806CE2C:
     str	r3, [sp, #4]
     movs	r1, #255
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_132
     b	.L_F_0806DB6C
@@ -1804,7 +1804,7 @@ F_0806CE2C:
     str	r1, [sp, #4]
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     ble	.L_skip_193
     movs	r4, #1

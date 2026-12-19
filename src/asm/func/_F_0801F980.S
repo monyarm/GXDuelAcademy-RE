@@ -222,7 +222,7 @@ F_0801F980:
     str	r4, [sp, #4]
     movs	r1, #255
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_25
     sub	r0, r4, r7

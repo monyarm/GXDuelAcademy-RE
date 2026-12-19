@@ -43,7 +43,7 @@ EffectPotOfGreed:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip
     add	r0, r5, #0

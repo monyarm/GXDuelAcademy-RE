@@ -21,7 +21,7 @@ ConditionElegantEgotist:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     add	r4, r0, #0
     ldr	r0, =CARD_CYBER_HARPIE_LADY
     str	r5, [sp, #0]
@@ -29,7 +29,7 @@ ConditionElegantEgotist:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     mov	r9, r0
     ldr	r0, =CARD_HARPIE_LADY_1
     str	r5, [sp, #0]
@@ -37,7 +37,7 @@ ConditionElegantEgotist:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     mov	r8, r0
     ldr	r0, =CARD_HARPIE_LADY_2
     str	r5, [sp, #0]
@@ -45,7 +45,7 @@ ConditionElegantEgotist:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     add	r6, r0, #0
     ldr	r0, =CARD_HARPIE_LADY_3
     str	r5, [sp, #0]
@@ -53,7 +53,7 @@ ConditionElegantEgotist:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     add	r4, r9
     add	r4, r8
     add	r4, r4, r6

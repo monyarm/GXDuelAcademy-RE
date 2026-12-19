@@ -183,7 +183,7 @@ F_08079630:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #33
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_20
     ldr	r0, =0x0000FFEF
@@ -365,7 +365,7 @@ F_08079630:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip_6
     movs	r0, #128
@@ -406,7 +406,7 @@ F_08079630:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_32
     movs	r5, #0

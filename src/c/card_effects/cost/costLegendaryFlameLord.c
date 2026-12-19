@@ -1,6 +1,7 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
-s32 CostLegendaryFlameLord(u16 *a0) {
-    F_08019718((u32)(*a0 << 23) >> 24, 3);
+s32 CostLegendaryFlameLord(struct CardEffectArgs *args) {
+    F_08019718(args->location, 3);
     return 1;
 }

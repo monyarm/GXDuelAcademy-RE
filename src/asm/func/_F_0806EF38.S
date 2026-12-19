@@ -327,7 +327,7 @@ F_0806EF38:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	F_08010A30
+    bl	FindCardInZones
     add	r5, r0, #0
     cmp	r5, #0
     ble	.L_skip_14

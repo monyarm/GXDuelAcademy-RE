@@ -197,7 +197,7 @@ F_0801AE7C:
     add	r1, sp, #12
     str	r1, [sp, #8]
     movs	r1, #255
-    bl	F_08010A30
+    bl	FindCardInZones
     add	r4, r0, #0
     cmp	r4, #0
     ble	.L_skip_14
@@ -231,7 +231,7 @@ F_0801AE7C:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	F_08010A30
+    bl	FindCardInZones
     add	r4, r0, #0
     cmp	r4, #0
     ble	.L_skip_16
@@ -272,7 +272,7 @@ F_0801AE7C:
     add	r1, sp, #12
     str	r1, [sp, #8]
     movs	r1, #255
-    bl	F_08010A30
+    bl	FindCardInZones
     add	r4, r0, #0
     cmp	r4, #0
     ble	.L_skip_18
@@ -399,7 +399,7 @@ F_0801AE7C:
     str	r3, [sp, #8]
     movs	r1, #255
     movs	r3, #32
-    bl	F_08010A30
+    bl	FindCardInZones
     add	r4, r0, #0
     cmp	r4, #0
     ble	.L_skip_24

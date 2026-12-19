@@ -74,7 +74,7 @@ SelectTargetSeveralMonsters:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip_10
     ldr	r0, =str_there_is_no_card_that_can_be_the_target
@@ -177,7 +177,7 @@ SelectTargetSeveralMonsters:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     add	r1, r6, #1
     cmp	r0, r1
     beq	.L_skip_2

@@ -33,7 +33,7 @@ F_0801B28C:
     add	r1, sp, #12
     str	r1, [sp, #8]
     movs	r1, #255
-    bl	F_08010A30
+    bl	FindCardInZones
     cmp	r0, #0
     beq	.L_skip_3
     add	r0, sp, #12

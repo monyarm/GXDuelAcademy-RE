@@ -66,7 +66,7 @@ F_080303D8:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_7
     b	.L_skip_2
@@ -129,7 +129,7 @@ F_080303D8:
     str	r4, [sp, #4]
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip_2
     ldr	r0, =0x00001834
@@ -146,7 +146,7 @@ F_080303D8:
     str	r4, [sp, #4]
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip_2
     ldr	r1, =0x00005630
@@ -218,7 +218,7 @@ F_080303D8:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip_2
     ldr	r0, =0x00001910
@@ -235,7 +235,7 @@ F_080303D8:
     str	r4, [sp, #4]
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_14
     mov	r1, r8
@@ -280,7 +280,7 @@ F_080303D8:
     str	r1, [sp, #0]
     str	r3, [sp, #4]
     movs	r1, #255
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip_2
 .L_skip_6:

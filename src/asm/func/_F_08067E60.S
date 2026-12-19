@@ -404,7 +404,7 @@ F_08067E60:
     str	r1, [sp, #8]
     movs	r1, #255
     movs	r3, #32
-    bl	F_08010A30
+    bl	FindCardInZones
     cmp	r0, #0
     ble	.L_skip_25
     add	r0, sp, #12
@@ -875,7 +875,7 @@ F_08067E60:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_48
     movs	r6, #0

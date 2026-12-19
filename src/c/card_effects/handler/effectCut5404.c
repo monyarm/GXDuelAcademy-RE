@@ -1,11 +1,12 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
 // used only by cut card 5404 (Drop Off); names from the Konami card id (YGOPRODeck)
 
-s32 EffectCut5404(u8 *a0) {
+s32 EffectCut5404(struct CardEffectArgs *args) {
     s32 v0;
-    if (BIT(a0[2], 3) == 0) {
-        if ((1 & *a0) == 0) {
+    if (BIT(args->unk_2, 3) == 0) {
+        if (args->player == 0) {
             v0 = 32816;
         } else {
             v0 = 48;

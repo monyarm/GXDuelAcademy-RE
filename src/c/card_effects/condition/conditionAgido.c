@@ -1,8 +1,9 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
-s32 ConditionAgido(u8 *a0, u32 a1) {
-    if (ConditionCanActivate(a0, a1) != 0) {
-        if (CountEmptyFieldSlots((u32)(*a0 << 31) >> 31) != 0) return 1;
+s32 ConditionAgido(struct CardEffectArgs *args, u32 a1) {
+    if (ConditionCanActivate(args, a1) != 0) {
+        if (CountEmptyFieldSlots(args->player) != 0) return 1;
     }
     return 0;
 }

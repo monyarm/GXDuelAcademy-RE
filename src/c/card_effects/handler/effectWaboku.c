@@ -1,10 +1,11 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 #include "card_ids.h"
 
-s32 EffectWaboku(u8 *a0) {
+s32 EffectWaboku(struct CardEffectArgs *args) {
     s32 v0;
-    if (BIT(a0[2], 3) == 0) {
-        if ((1 & *a0) != 0) {
+    if (BIT(args->unk_2, 3) == 0) {
+        if (args->player != 0) {
             v0 = 32822;
         } else {
             v0 = 54;

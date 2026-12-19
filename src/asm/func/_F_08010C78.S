@@ -18,7 +18,7 @@ F_08010C78:
     str	r0, [sp, #4]
     add	r0, r1, #0
     add	r1, r4, #0
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     add	sp, #8
     pop	{r4}
     pop	{r1}

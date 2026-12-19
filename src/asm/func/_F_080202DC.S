@@ -146,7 +146,7 @@ F_080202DC:
     str	r4, [sp, #4]
     movs	r1, #255
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_skip_17
@@ -213,7 +213,7 @@ F_080202DC:
     str	r1, [sp, #4]
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     b	.L_skip_22
     .ltorg
 .L_skip_20:

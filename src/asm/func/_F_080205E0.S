@@ -2528,7 +2528,7 @@ F_080205E0:
     ldr	r0, =CARD_SPIRIT_BARRIER
     movs	r1, #255
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_151
     mov	r0, r9

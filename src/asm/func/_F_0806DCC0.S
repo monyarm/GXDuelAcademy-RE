@@ -298,7 +298,7 @@ F_0806DCC0:
     str	r3, [sp, #4]
     movs	r1, #255
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_skip_35

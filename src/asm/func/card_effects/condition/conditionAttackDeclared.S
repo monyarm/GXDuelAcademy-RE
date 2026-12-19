@@ -142,7 +142,7 @@ ConditionAttackDeclared:
     movs	r0, #0
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip_3
     b	.L_skip_2
@@ -159,7 +159,7 @@ ConditionAttackDeclared:
     movs	r0, #0
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_2
 .L_skip_3:

@@ -1,6 +1,6 @@
-.file "_F_08010A30.S"
+.file "findCardInZones.S"
 .thumb
-F_08010A30:
+FindCardInZones:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

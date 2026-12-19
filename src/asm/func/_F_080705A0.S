@@ -27,7 +27,7 @@ F_080705A0:
     mov	r0, r8
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     bne	.L_skip_2
 .L_loop:

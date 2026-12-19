@@ -1,18 +1,19 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
 // used only by cut card 4991 (Earthshaker); names from the Konami card id (YGOPRODeck)
 
-s32 EffectCut4991(u8 *a0) {
+s32 EffectCut4991(struct CardEffectArgs *args) {
     s32 v0;
     s32 v1;
     s32 v2;
-    if (BIT(a0[2], 3) == 0 && FIELD(a0[8], 0, 4) == 1) {
+    if (BIT(args->unk_2, 3) == 0 && FIELD(args->unk_8, 0, 4) == 1) {
         v0 = 0;
         do {
             if (v0 != 0) {
-                v2 = (u32)(*a0 << 31) >> 31;
+                v2 = args->player;
             } else {
-                v2 = 1 - ((u32)(*a0 << 31) >> 31);
+                v2 = 1 - (args->player);
             }
             v1 = 0;
             do {

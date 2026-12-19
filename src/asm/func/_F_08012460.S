@@ -4021,7 +4021,7 @@ F_08012460:
     str	r1, [sp, #4]
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     add	r4, r0, #0
     lsl	r0, r4, #5
     sub	r0, r0, r4
@@ -4049,7 +4049,7 @@ F_08012460:
     str	r1, [sp, #4]
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     add	r4, r0, #0
     lsl	r0, r4, #5
     sub	r0, r0, r4
@@ -4166,7 +4166,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     add	r4, r0, #0
     ldr	r0, =CARD_CYBER_HARPIE_LADY
     str	r6, [sp, #0]
@@ -4174,7 +4174,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     mov	sl, r0
     ldr	r0, =CARD_HARPIE_LADY_1
     str	r6, [sp, #0]
@@ -4182,7 +4182,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     mov	r9, r0
     ldr	r0, =CARD_HARPIE_LADY_2
     str	r6, [sp, #0]
@@ -4190,7 +4190,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     mov	r8, r0
     ldr	r0, =CARD_HARPIE_LADY_3
     str	r6, [sp, #0]
@@ -4198,7 +4198,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     add	r4, sl
     add	r4, r9
     add	r4, r8
@@ -6036,7 +6036,7 @@ F_08012460:
     str	r1, [sp, #4]
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #5
     sub	r1, r1, r0
     lsl	r1, r1, #2
@@ -6126,7 +6126,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #5
     sub	r1, r1, r0
     lsl	r1, r1, #2
@@ -6141,7 +6141,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #1
     add	r1, r1, r0
     lsl	r1, r1, #3
@@ -6165,7 +6165,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #1
     add	r1, r1, r0
     lsl	r1, r1, #3
@@ -6180,7 +6180,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #5
     sub	r1, r1, r0
     lsl	r1, r1, #2
@@ -6204,7 +6204,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #5
     sub	r1, r1, r0
     lsl	r1, r1, #2
@@ -6219,7 +6219,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #1
     add	r1, r1, r0
     lsl	r1, r1, #3
@@ -6236,7 +6236,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #5
     sub	r1, r1, r0
     lsl	r1, r1, #2
@@ -6260,7 +6260,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #1
     add	r1, r1, r0
     lsl	r1, r1, #3
@@ -6275,7 +6275,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #5
     sub	r1, r1, r0
     lsl	r1, r1, #2
@@ -6299,7 +6299,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #5
     sub	r1, r1, r0
     lsl	r1, r1, #2
@@ -6314,7 +6314,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #1
     add	r1, r1, r0
     lsl	r1, r1, #3
@@ -6338,7 +6338,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #1
     add	r1, r1, r0
     lsl	r1, r1, #3
@@ -6353,7 +6353,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #5
     sub	r1, r1, r0
     lsl	r1, r1, #2
@@ -6368,7 +6368,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     lsl	r1, r0, #2
     add	r1, r1, r0
     lsl	r2, r1, #4
@@ -6681,7 +6681,7 @@ F_08012460:
     str	r1, [sp, #4]
     movs	r1, #255
     movs	r3, #1
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_589
     ldr	r0, [r7, #4]
@@ -6718,7 +6718,7 @@ F_08012460:
     movs	r1, #255
     movs	r2, #3
     movs	r3, #32
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     add	r1, r0, #0
     cmp	r1, #0
     beq	.L_skip_591

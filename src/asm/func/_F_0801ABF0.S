@@ -29,7 +29,7 @@ F_0801ABF0:
     str	r1, [sp, #8]
     movs	r1, #255
     movs	r3, #1
-    bl	F_08010A30
+    bl	FindCardInZones
     mov	r8, r0
     cmp	r0, #0
     beq	.L_skip_3
@@ -93,7 +93,7 @@ F_0801ABF0:
     str	r1, [sp, #8]
     movs	r1, #255
     movs	r3, #32
-    bl	F_08010A30
+    bl	FindCardInZones
     add	r4, r0, #0
     cmp	r4, #0
     ble	.L_skip_7

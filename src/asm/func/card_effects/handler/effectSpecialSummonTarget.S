@@ -200,7 +200,7 @@ EffectSpecialSummonTarget:
     str	r1, [sp, #4]
     movs	r1, #255
     movs	r2, #3
-    bl	ShowConfirmationPrompt
+    bl	CountCardInZones
     cmp	r0, #0
     beq	.L_skip_31
     b	.L_skip_2

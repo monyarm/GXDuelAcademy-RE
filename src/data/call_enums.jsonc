@@ -4,6 +4,6 @@
   // Evidence: what the callee does with the register.
   "CardIdToNumber": {"r0": "card"},             // binary-searches card_number_to_id for r0 (card id -> number)
   "F_08072A34": {"r0": "card"},             // compares r0 with the card ids of the player's cards
-  "ShowConfirmationPrompt": {"r0": "card"}, // passes r0 on to F_08010A30
-  "F_08010A30": {"r0": "card"}              // card shown in the confirmation prompt
+  "CountCardInZones": {"r0": "card"}, // passes r0 on to FindCardInZones
+  "FindCardInZones": {"r0": "card"}              // card shown in the confirmation prompt
 }
