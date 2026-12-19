@@ -3,8 +3,8 @@
 ConditionTokenThanksgiving:
     push	{r4, r5, r6, r7, lr}
     movs	r4, #0
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r1, =TargetSelect - Duelist
     add	r6, r0, r1
     movs	r5, #127
     movs	r3, #0

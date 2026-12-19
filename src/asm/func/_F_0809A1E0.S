@@ -240,11 +240,11 @@ F_0809A1E0:
     movs	r1, #1
     bl	F_0800BB70
 .L_skip_3:
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r1, [r4, #0]
     movs	r0, #0
     bl	F_08099BD0
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     add	r4, r4, r1
     ldr	r1, [r4, #0]
     movs	r0, #1

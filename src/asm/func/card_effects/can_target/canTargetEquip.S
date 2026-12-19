@@ -25,13 +25,13 @@ CanTargetEquip:
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mov	sl, r3
     mov	r3, sl
     mul	r3, r0
     add	r0, r3, #0
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
@@ -54,7 +54,7 @@ CanTargetEquip:
     add	r0, r1, #0
     add	r0, r8
     str	r0, [sp, #4]
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r6, r0, r1
     ldrh	r1, [r6, #36]
     lsl	r0, r1, #17
@@ -534,10 +534,10 @@ CanTargetEquip:
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r1, r1, r2
     add	r1, #48
     ldrb	r1, [r1, #0]
@@ -558,7 +558,7 @@ CanTargetEquip:
     mul	r4, r0
     add	r0, r4, #0
     add	r0, r8
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r0, r0, r2
     add	r0, #48
     ldrb	r0, [r0, #0]
@@ -582,10 +582,10 @@ CanTargetEquip:
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     add	r1, r1, r4
     add	r1, #48
     ldrb	r1, [r1, #0]
@@ -621,10 +621,10 @@ CanTargetEquip:
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     add	r1, #48
     ldrb	r1, [r1, #0]
@@ -647,10 +647,10 @@ CanTargetEquip:
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r1, r1, r2
     add	r1, #48
     ldrb	r1, [r1, #0]
@@ -680,7 +680,7 @@ CanTargetEquip:
     mul	r4, r0
     add	r0, r4, #0
     add	r0, r8
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r0, r0, r2
     add	r0, #48
     ldrb	r0, [r0, #0]
@@ -728,10 +728,10 @@ CanTargetEquip:
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     add	r1, r1, r4
     add	r1, #48
     ldrb	r1, [r1, #0]
@@ -764,10 +764,10 @@ CanTargetEquip:
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     add	r1, #48
     ldrb	r1, [r1, #0]
@@ -789,7 +789,7 @@ CanTargetEquip:
     mul	r3, r0
     add	r0, r3, #0
     add	r0, r8
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     add	r0, r0, r4
     add	r0, #48
     ldrb	r0, [r0, #0]
@@ -833,7 +833,7 @@ CanTargetEquip:
     mul	r2, r0
     add	r0, r2, #0
     add	r0, r8
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r0, r0, r3
     add	r0, #48
     ldrb	r0, [r0, #0]
@@ -1087,7 +1087,7 @@ CanTargetEquip:
     mul	r3, r0
     add	r0, r3, #0
     add	r0, r8
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     add	r0, r0, r4
     b	.L_loop_2
     .ltorg
@@ -1155,7 +1155,7 @@ CanTargetEquip:
     b	.L_F_08029F68
 .L_skip_109:
     movs	r2, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r0, #40
     ldr	r1, [sp, #4]
     add	r0, r1, r0

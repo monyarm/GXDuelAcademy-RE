@@ -10,13 +10,13 @@ F_0808919C:
     ldr	r1, =CardListData
     movs	r6, #0
     movs	r5, #0
-    ldr	r2, =CardListData_unk_70BE_0
+    ldr	r2, =CardListHalf_unk_70BE_0
     add	r0, r1, r2
     ldr	r2, =EffectContext
     mov	r9, r2
     ldr	r2, =card_number_to_id
     mov	r8, r2
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	ip, r2
     ldrh	r2, [r0, #0]
     cmp	r6, r2
@@ -52,7 +52,7 @@ F_0808919C:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, ip
@@ -111,14 +111,14 @@ F_0808919C:
     lsr	r5, r0, #24
 .L_skip_6:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r1, #127
     and	r1, r5
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3
@@ -138,14 +138,14 @@ F_0808919C:
     bl	DebugPrint
 .L_skip_3:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r1, #127
     and	r1, r5
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3
@@ -227,14 +227,14 @@ F_0808919C:
     b	.L_skip_16
 .L_skip_15:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r1, #127
     and	r1, r5
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3
@@ -292,7 +292,7 @@ F_0808919C:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, ip

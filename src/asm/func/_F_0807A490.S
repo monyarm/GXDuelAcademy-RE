@@ -16,14 +16,14 @@ F_0807A490:
     mov	sl, r0
     movs	r6, #0
     ldr	r0, =UnkRam_02019EE0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r9, r1
     add	r4, r7, #0
     add	r5, r0, #4
 .L_loop:
     ldrh	r0, [r4, #0]
     stmia	r5!, {r0}
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r6
     add	r0, r9
     ldrh	r1, [r4, #0]

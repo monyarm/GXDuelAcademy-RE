@@ -6,11 +6,11 @@ ConditionCut5153:
     mov	r7, r8
     push	{r7}
     movs	r5, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r0, [r0, #0]
     lsl	r4, r0, #31
     lsr	r0, r4, #31
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r6
     add	r1, r1, r3

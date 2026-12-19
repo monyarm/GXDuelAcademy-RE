@@ -9,7 +9,7 @@ F_08011300:
     sub	sp, #8
     add	r7, r0, #0
     movs	r5, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
     mov	r8, r9
     ldr	r1, =card_number_to_id
@@ -38,7 +38,7 @@ F_08011300:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     mov	r1, r8
@@ -71,7 +71,7 @@ F_08011300:
     add	r5, #1
     cmp	r5, #1
     ble	.L_loop_2
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r0, r9
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

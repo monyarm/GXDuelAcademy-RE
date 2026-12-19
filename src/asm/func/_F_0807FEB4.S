@@ -935,7 +935,7 @@ F_0807FEB4:
     b	.L_skip_2
     .ltorg
 .L_skip_76:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldrb	r1, [r0, #27]
     lsr	r2, r1, #7
     movs	r1, #63
@@ -956,12 +956,12 @@ F_0807FEB4:
     add	r0, #1
     b	.L_skip_80
 .L_skip_77:
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =UnkRam_02024D73 - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r2, =DUELIST_SIZE + Duelist_slots_used
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r3, =UnkRam_02024D74 - PlayerDuelData
+    ldr	r3, =DUELIST_SIZE + Duelist_hand_count_hi
     add	r1, r1, r3
     movs	r0, #63
     ldrb	r1, [r1, #0]

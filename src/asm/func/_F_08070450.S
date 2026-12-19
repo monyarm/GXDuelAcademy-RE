@@ -3,7 +3,7 @@
 F_08070450:
     push	{r4, r5, r6, lr}
     add	r5, r0, #0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldr	r0, =0x0000566A
     add	r4, r6, r0
     ldrb	r1, [r4, #0]
@@ -27,7 +27,7 @@ F_08070450:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6
@@ -71,7 +71,7 @@ F_08070450:
     beq	.L_skip_5
     ldr	r0, =str_you_can_summon_this_card_without_a_tribu
     bl	AskYesOrNoQuestion
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x0000566A
     add	r2, r2, r0
     ldrb	r3, [r2, #0]
@@ -92,7 +92,7 @@ F_08070450:
 .L_skip_5:
     ldr	r0, =str_you_must_offer_2_monsters_to_summon_this
     bl	AskYesOrNoQuestion
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r3, =0x0000566C
     add	r1, r2, r3
     movs	r0, #0

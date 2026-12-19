@@ -5,7 +5,7 @@ F_080110DC:
     add	r5, r1, #0
     movs	r4, #32
     movs	r3, #5
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     movs	r2, #11
     mul	r0, r2
     add	r1, r1, r0

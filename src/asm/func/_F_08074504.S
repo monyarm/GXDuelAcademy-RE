@@ -40,7 +40,7 @@ F_08074504:
     beq	.L_skip_14
     b	.L_skip_7
 .L_skip_6:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x0000562C
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -95,7 +95,7 @@ F_08074504:
     lsl	r0, r0, #16
     b	.L_skip_7
 .L_skip_10:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r4, [r5, #5]
     movs	r1, #127
     add	r2, r4, #0
@@ -108,7 +108,7 @@ F_08074504:
     and	r2, r0
     lsl	r2, r2, #24
     lsr	r2, r2, #31
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

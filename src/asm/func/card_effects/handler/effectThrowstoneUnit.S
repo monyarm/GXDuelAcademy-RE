@@ -11,7 +11,7 @@ EffectThrowstoneUnit:
     cmp	r0, #4
     bne	.L_skip
     ldrb	r5, [r3, #12]
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     ldrh	r1, [r3, #0]
     lsl	r4, r1, #23
@@ -28,7 +28,7 @@ EffectThrowstoneUnit:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     mov	r0, r8

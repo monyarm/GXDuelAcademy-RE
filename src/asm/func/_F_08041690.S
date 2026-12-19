@@ -2,7 +2,7 @@
 .thumb
 F_08041690:
     push	{r4, r5, r6, r7, lr}
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldrh	r1, [r0, #0]
     lsl	r3, r1, #23
     lsr	r2, r3, #24
@@ -18,7 +18,7 @@ F_08041690:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r7

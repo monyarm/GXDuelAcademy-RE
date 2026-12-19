@@ -7,8 +7,8 @@ F_08072A34:
     push	{r6, r7}
     add	r7, r0, #0
     movs	r4, #0
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =UnkRam_02024D74 - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE + Duelist_hand_count_hi
     add	r2, r1, r0
     ldrh	r3, [r2, #0]
     lsl	r0, r3, #19
@@ -31,7 +31,7 @@ F_08072A34:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r3, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5

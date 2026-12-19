@@ -11,11 +11,11 @@ F_08011B30:
     movs	r5, #1
     mov	r8, r6
     movs	r7, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	ip, r1
     movs	r1, #11
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, ip
     movs	r2, #127
     mov	r9, r2
@@ -35,7 +35,7 @@ F_08011B30:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     mov	r2, ip
@@ -69,7 +69,7 @@ F_08011B30:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, ip

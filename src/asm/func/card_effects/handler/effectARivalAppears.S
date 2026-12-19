@@ -9,7 +9,7 @@ EffectARivalAppears:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r2, [r0, #0]
     cmp	r2, #127
@@ -56,7 +56,7 @@ EffectARivalAppears:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r5, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r1, [r6, #0]
     lsl	r3, r1, #23
     lsr	r1, r3, #24
@@ -69,7 +69,7 @@ EffectARivalAppears:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4

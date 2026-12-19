@@ -27,8 +27,8 @@ F_080060B0:
     ldrh	r0, [r4, #0]
     bl	F_0807A564
     bl	F_0807A378
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r1, r1, r0
     movs	r0, #1
     ldrb	r2, [r1, #0]

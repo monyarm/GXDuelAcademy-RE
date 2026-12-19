@@ -17,10 +17,10 @@ EffectSelfDestructButton:
     beq	.L_skip_2
     ldr	r3, =0x0000802A
 .L_skip_2:
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     lsl	r2, r2, #31
     lsr	r0, r2, #31
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r0, r0, r6
     ldrh	r1, [r0, #0]

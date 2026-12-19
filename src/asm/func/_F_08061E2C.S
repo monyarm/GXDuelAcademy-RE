@@ -6,13 +6,13 @@ F_08061E2C:
     push	{r7}
     sub	sp, #8
     add	r7, r0, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x0000562C
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r0, r1
     ldr	r2, =0x00002AA6
@@ -42,8 +42,8 @@ F_08061E2C:
     beq	.L_skip_3
     movs	r6, #0
     movs	r5, #0
-    ldr	r3, =PlayerDuelData
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r4, =DUELIST_SIZE
     add	r2, r7, #0
     mul	r2, r4
     add	r0, r2, r3

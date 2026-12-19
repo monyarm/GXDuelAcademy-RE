@@ -2,7 +2,7 @@
 .thumb
 F_08026CD0:
     push	{r4, r5, lr}
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r2, =0x00005641
     add	r4, r3, r2
     movs	r2, #1

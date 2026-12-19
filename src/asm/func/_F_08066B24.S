@@ -102,7 +102,7 @@ F_08066B24:
 .L_pool_3:
     .word card_number_to_id
 .L_pool_4:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_5:
     .word 0x00002B08
 .L_skip_5:
@@ -472,7 +472,7 @@ F_08066B24:
 .L_pool_12:
     .word UnkRam_02020C20
 .L_pool_13:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_14:
     .word 0x00002B08
 .L_skip_21:
@@ -687,7 +687,7 @@ F_08066B24:
     b	F_080674CC
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_18:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_19:
     .word UnkRam_02020C20
 .L_pool_20:
@@ -746,7 +746,7 @@ F_08066B24:
     beq	.L_skip_33
     b	.L_skip_35
 .L_pool_27:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_28:
     .word UnkRam_02020C20
 .L_pool_29:
@@ -1049,7 +1049,7 @@ F_08066B24:
 .L_pool_39:
     .word card_number_to_id
 .L_pool_40:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_41:
     .word UnkRam_02020C20
 .L_pool_42:
@@ -1198,7 +1198,7 @@ F_08066B24:
 .L_pool_45:
     .word card_number_to_id
 .L_pool_46:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_47:
     .word 0x00002B08
 .L_pool_48:
@@ -1247,7 +1247,7 @@ F_08066B24:
     movs	r0, #0
     b	F_080674CC
 .L_pool_53:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_54:
     .word 0x00002B08
 .L_skip_44:

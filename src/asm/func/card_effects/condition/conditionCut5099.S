@@ -4,8 +4,8 @@ ConditionCut5099:
 @ used only by cut card 5099 (Soul Exchange); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r1, r1, r0
     movs	r0, #28
     ldrb	r1, [r1, #0]
@@ -69,11 +69,11 @@ ConditionCut5099:
     add	r5, #1
     cmp	r5, #4
     ble	.L_loop
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldrb	r6, [r6, #0]
     lsl	r3, r6, #31
     lsr	r0, r3, #31
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r0, r0, r7
     ldr	r1, =0x00002AA5

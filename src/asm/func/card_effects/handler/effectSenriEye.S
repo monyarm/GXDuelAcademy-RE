@@ -15,13 +15,13 @@ EffectSenriEye:
     lsl	r1, r1, #7
     cmp	r0, r1
     bne	.L_skip
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrb	r2, [r2, #0]
     lsl	r1, r2, #31
     lsr	r0, r1, #31
     movs	r3, #1
     sub	r0, r3, r0
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r0, r0, r4
     ldrh	r0, [r0, #28]
@@ -30,7 +30,7 @@ EffectSenriEye:
     cmp	r0, #0
     beq	.L_skip
     ldr	r0, =EffectContext
-    ldr	r5, =0x000007C6
+    ldr	r5, =EffectContext_unk_7C6
     add	r0, r0, r5
     ldrb	r0, [r0, #0]
     cmp	r0, #127

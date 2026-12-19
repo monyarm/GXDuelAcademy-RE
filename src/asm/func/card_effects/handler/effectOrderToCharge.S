@@ -10,7 +10,7 @@ EffectOrderToCharge:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r3, =0x000007C6
+    ldr	r3, =EffectContext_unk_7C6
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -52,7 +52,7 @@ EffectOrderToCharge:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

@@ -13,7 +13,7 @@ F_08021A90:
     lsr	r1, r1, #16
     mov	sl, r1
     movs	r7, #0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r5, #127
     and	r0, r5
     lsl	r1, r0, #2
@@ -23,7 +23,7 @@ F_08021A90:
     add	r0, r6, #0
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r4, r1, r4
@@ -96,7 +96,7 @@ F_08021A90:
     cmp	r0, #5
     bne	.L_skip_11
     add	r0, r4, #0
-    bl	F_0806162C
+    bl	FindCardEffect
     cmp	r0, #0
     blt	.L_skip_11
     add	r0, r4, #0
@@ -124,8 +124,8 @@ F_08021A90:
     add	r0, r1, #0
     orr	r7, r0
 .L_skip_11:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -248,7 +248,7 @@ F_08021A90:
     lsl	r0, r4, #17
     lsr	r4, r0, #17
     add	r0, r4, #0
-    bl	F_0806162C
+    bl	FindCardEffect
     cmp	r0, #0
     blt	.L_skip_6
     add	r0, r4, #0

@@ -16,7 +16,7 @@ EffectCut4503:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -30,10 +30,10 @@ EffectCut4503:
 .L_skip_3:
     cmp	r0, #128
     bne	.L_skip
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r0
     add	r1, r1, r2
     ldrb	r0, [r1, #27]
@@ -69,7 +69,7 @@ EffectCut4503:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r2, =0x00005668
     add	r0, r0, r2
     ldrb	r1, [r0, #0]

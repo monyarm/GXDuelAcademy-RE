@@ -10,7 +10,7 @@ EffectDesFrog:
     add	r6, r0, #0
     str	r1, [sp, #256]
     ldr	r1, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     sub	r0, #124
@@ -32,18 +32,18 @@ EffectDesFrog:
     .word .L_case_4
     .word .L_case_5
 .L_case_5:
-    ldr	r0, =UnkRam_020204C7 - EffectContext
+    ldr	r0, =EffectContext_unk_7C7
     add	r0, sl
     mov	ip, r0
     movs	r0, #0
     mov	r1, ip
     strb	r0, [r1, #0]
     movs	r4, #0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r0, r2
     ldr	r0, [r0, #28]
@@ -109,14 +109,14 @@ EffectDesFrog:
     cmp	r4, r0
     blt	.L_loop
 .L_skip_3:
-    ldr	r0, =UnkRam_020204C7 - EffectContext
+    ldr	r0, =EffectContext_unk_7C7
     add	r0, sl
     ldrb	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_5
     b	.L_skip_2
 .L_skip_5:
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r1, sl
     ldrb	r0, [r1, #0]
     sub	r0, #1
@@ -164,7 +164,7 @@ EffectDesFrog:
     lsl	r0, r2, #31
     lsr	r0, r0, #31
     ldr	r5, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r3, r6, #23
     lsr	r2, r3, #24
@@ -178,7 +178,7 @@ EffectDesFrog:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -206,7 +206,7 @@ EffectDesFrog:
     movs	r3, #0
     bl	RecordMonsterSet
     ldr	r0, =EffectContext
-    ldr	r1, =UnkRam_020204C7 - EffectContext
+    ldr	r1, =EffectContext_unk_7C7
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     sub	r1, #1

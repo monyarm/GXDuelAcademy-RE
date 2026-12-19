@@ -2,11 +2,11 @@
 .thumb
 ConditionFrozenSoul:
     push	{r4, lr}
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #31
     lsr	r0, r1, #31
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     add	r2, r0, #0
     mul	r2, r3
     add	r2, r2, r4

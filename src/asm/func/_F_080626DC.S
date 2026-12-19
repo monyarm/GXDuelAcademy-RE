@@ -177,7 +177,7 @@ F_080626DC:
 .L_pool_2:
     .word card_number_to_id
 .L_pool_3:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_4:
     .word 0x00002B08
 .L_pool_5:
@@ -252,7 +252,7 @@ F_080626DC:
     add	r2, r4, #0
     b	.L_skip_11
 .L_pool_12:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_13:
     .word 0x00005632
 .L_pool_14:
@@ -339,7 +339,7 @@ F_080626DC:
 .L_pool_16:
     .word card_number_to_id
 .L_pool_17:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_18:
     .word 0x00002B08
 .L_pool_19:
@@ -382,7 +382,7 @@ F_080626DC:
 .L_pool_23:
     .word 0xFFFFE01F
 .L_pool_24:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_25:
     .word 0x00005632
 .L_pool_26:
@@ -449,7 +449,7 @@ F_080626DC:
     lsl	r3, r3, #1
     b	.L_skip_21
 .L_pool_29:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_30:
     .word 0x00005632
 .L_pool_31:
@@ -490,7 +490,7 @@ F_080626DC:
 .L_pool_34:
     .word UnkRam_02020C20
 .L_pool_35:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_36:
     .word 0x00005630
 .L_pool_37:
@@ -518,7 +518,7 @@ F_080626DC:
     add	r1, pc, #512
     lsr	r6, r0, #5
 .L_pool_40:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_41:
     .word 0x00005632
 .L_pool_42:
@@ -567,7 +567,7 @@ F_080626DC:
     movs	r0, #0
     b	.L_return
 .L_pool_43:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_44:
     .word 0x00005668
 .L_pool_45:
@@ -624,7 +624,7 @@ F_080626DC:
 .L_pool_50:
     .word UnkRam_02020C20
 .L_pool_51:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_52:
     .word 0x00005632
 .L_pool_53:
@@ -667,7 +667,7 @@ F_080626DC:
 .L_pool_56:
     .word 0x00008003
 .L_pool_57:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_58:
     .word 0x00005632
 .L_pool_59:
@@ -756,7 +756,7 @@ F_080626DC:
 .L_pool_62:
     .word 0x00008001
 .L_pool_63:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_64:
     .word 0x00002B08
 .L_pool_65:
@@ -862,7 +862,7 @@ F_080626DC:
     add	r1, pc, #680
     lsr	r6, r0, #5
 .L_pool_78:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_79:
     .word 0x00005632
 .L_pool_80:
@@ -933,7 +933,7 @@ F_080626DC:
     and	r0, r3
     b	.L_skip_26
 .L_pool_85:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_86:
     .word 0x00005632
 .L_pool_87:

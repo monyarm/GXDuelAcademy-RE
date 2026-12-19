@@ -4,11 +4,11 @@ ConditionReload:
     push	{r4, r5, r6, r7, lr}
     add	r3, r0, #0
     add	r7, r1, #0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldrb	r0, [r3, #0]
     lsl	r4, r0, #31
     lsr	r0, r4, #31
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r5
     add	r1, r1, r6

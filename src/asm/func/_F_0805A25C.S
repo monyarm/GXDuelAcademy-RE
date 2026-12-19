@@ -10,7 +10,7 @@ F_0805A25C:
     movs	r4, #1
     ldr	r0, =card_number_to_id
     mov	ip, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r0, =EffectContext
     movs	r1, #251
     lsl	r1, r1, #3
@@ -25,7 +25,7 @@ F_0805A25C:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

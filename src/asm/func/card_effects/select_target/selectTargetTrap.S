@@ -28,7 +28,7 @@ SelectTargetTrap:
     cmp	r0, #0
     beq	.L_skip_2
     movs	r7, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
 .L_loop_2:
     movs	r6, #5
@@ -60,7 +60,7 @@ SelectTargetTrap:
     .ltorg
 .L_skip_2:
     movs	r7, #0
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
 .L_loop_4:
     movs	r6, #5
     movs	r0, #11
@@ -109,7 +109,7 @@ SelectTargetTrap:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

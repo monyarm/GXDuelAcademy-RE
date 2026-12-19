@@ -7,10 +7,10 @@ F_0801F400:
     push	{r6, r7}
     sub	sp, #8
     movs	r2, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     mov	r8, sp
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, ip
     mov	r9, r1
     movs	r7, #127
@@ -36,7 +36,7 @@ F_0801F400:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r2, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     mov	r0, ip

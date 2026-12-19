@@ -3,7 +3,7 @@
 F_0806AB9C:
     push	{r4, r5, lr}
     sub	sp, #256
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005654
     add	r5, r0, r1
     ldrb	r1, [r5, #0]

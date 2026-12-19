@@ -7,7 +7,7 @@ F_0806F758:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #260
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x0000566A
     add	r5, r0, r1
     ldrb	r3, [r5, #0]
@@ -38,7 +38,7 @@ F_0806F758:
     movs	r6, #128
     str	r6, [sp, #256]
     lsr	r0, r4, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	sl, r2
     mov	r3, sl
     mul	r3, r0
@@ -250,7 +250,7 @@ F_0806F758:
     movs	r3, #1
     bl	RecordMonsterSet
     ldr	r3, =MonsterRecord
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r6, =0x0000566C
     add	r0, r5, r6
     lsl	r2, r4, #16
@@ -288,7 +288,7 @@ F_0806F758:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x0000566A
     add	r2, r2, r0
     movs	r0, #31

@@ -3,7 +3,7 @@
 F_08068C8C:
     bl	CleanupCardActions
     ldr	r3, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     mov	sl, r4
     ldr	r5, =UnkRam_02020C20
     ldr	r0, [r5, #0]
@@ -21,7 +21,7 @@ F_08068C8C:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, sl
@@ -161,7 +161,7 @@ F_08068C8C:
     lsl	r4, r3, #19
     lsr	r3, r4, #24
     mov	r9, r3
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     mov	sl, r5
     add	r2, r3, #0
     movs	r5, #127
@@ -176,7 +176,7 @@ F_08068C8C:
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mov	r8, r4
     mov	r4, r8
     mul	r4, r1
@@ -355,13 +355,13 @@ F_08068C8C:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	sl, r2
     mov	r2, sl
     mul	r2, r0
     add	r0, r2, #0
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
@@ -369,7 +369,7 @@ F_08068C8C:
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
     ldr	r0, =CARD_ORD_5044
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	ip, r2
     cmp	r1, r0
     bne	.L_skip_23
@@ -501,7 +501,7 @@ F_08068C8C:
     mul	r2, r0
     add	r0, r2, #0
     add	r1, r1, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r1, r1, r3
     add	r1, #51
     ldrb	r1, [r1, #0]
@@ -532,7 +532,7 @@ F_08068C8C:
     mul	r5, r0
     add	r0, r5, #0
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     ldr	r0, [r1, #48]
     lsl	r0, r0, #12
@@ -618,7 +618,7 @@ F_08068C8C:
     and	r1, r6
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r1, r6
     add	r2, r2, r1
     add	r2, ip
@@ -794,7 +794,7 @@ F_0806928C:
     mul	r2, r0
     add	r0, r2, #0
     add	r1, r1, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r1, r1, r3
     add	r1, #51
     ldrb	r1, [r1, #0]

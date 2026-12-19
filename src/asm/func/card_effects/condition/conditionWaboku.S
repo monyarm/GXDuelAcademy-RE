@@ -1,8 +1,8 @@
 .file "conditionWaboku.S"
 .thumb
 ConditionWaboku:
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30

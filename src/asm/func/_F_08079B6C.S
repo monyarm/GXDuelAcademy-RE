@@ -13,12 +13,12 @@ F_08079B6C:
     movs	r3, #127
     add	r6, r0, #0
     and	r6, r3
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r8, r1
     lsl	r1, r6, #2
     add	r1, r1, r6
     lsl	r1, r1, #4
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r4, ip
     mul	r4, r2
     add	r2, r4, #0
@@ -108,7 +108,7 @@ F_08079B6C:
     lsl	r0, r6, #2
     add	r0, r0, r6
     lsl	r0, r0, #4
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	r4, ip
     mul	r4, r1
     add	r1, r4, #0
@@ -129,7 +129,7 @@ F_08079B6C:
     lsl	r0, r6, #2
     add	r0, r0, r6
     lsl	r0, r0, #4
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	r3, ip
     mul	r3, r1
     add	r1, r3, #0
@@ -158,7 +158,7 @@ F_08079B6C:
     lsl	r0, r6, #2
     add	r0, r0, r6
     lsl	r0, r0, #4
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	r4, ip
     mul	r4, r1
     add	r1, r4, #0

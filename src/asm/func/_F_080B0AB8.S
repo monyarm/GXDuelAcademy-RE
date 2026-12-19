@@ -74,7 +74,7 @@ F_080B0AB8:
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    ldr	r2, =CardListData_unk_E182
+    ldr	r2, =CARD_LIST_HALF_SIZE + CardListHalf_unk_70BE_0
     add	r0, r4, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0

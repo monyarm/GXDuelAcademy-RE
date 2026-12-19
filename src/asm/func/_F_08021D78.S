@@ -25,8 +25,8 @@ F_08021D78:
     bne	.L_skip_4
     cmp	r3, #0
     bne	.L_skip_4
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r1, r1, r0
     movs	r5, #2
     add	r0, r5, #0
@@ -69,7 +69,7 @@ F_08021D78:
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrh	r5, [r2, #30]
     movs	r0, #254
     lsl	r0, r0, #3
@@ -88,7 +88,7 @@ F_08021D78:
     beq	.L_skip_9
     b	.L_skip_10
 .L_skip_9:
-    ldr	r3, =UnkRam_0202787E - PlayerDuelData
+    ldr	r3, =UnkRam_0202787E - Duelist
     add	r0, r2, r3
     ldrb	r0, [r0, #0]
     and	r1, r0
@@ -125,7 +125,7 @@ F_08021D78:
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r5
@@ -161,7 +161,7 @@ F_08021D78:
     and	r3, r0
     lsl	r0, r3, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r5
@@ -210,8 +210,8 @@ F_08021D78:
     and	r1, r3
     orr	r1, r0
     strh	r1, [r2, #0]
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27

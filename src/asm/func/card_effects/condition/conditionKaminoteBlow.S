@@ -3,10 +3,10 @@
 ConditionKaminoteBlow:
     push	{r4, r5, r6, r7, lr}
     movs	r3, #0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrb	r0, [r0, #0]
     lsl	r5, r0, #31
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r7, r4, r0
     ldr	r6, =card_number_to_id
 .L_loop:
@@ -28,7 +28,7 @@ ConditionKaminoteBlow:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r2, r0, r4

@@ -19,14 +19,14 @@ EffectSetFaceDown:
     bl	F_080616B8
     cmp	r0, #0
     beq	.L_skip_30
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r1, #127
     and	r1, r5
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3

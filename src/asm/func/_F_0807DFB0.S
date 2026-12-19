@@ -81,8 +81,8 @@ F_0807DFB0:
     mov	r1, sl
     and	r1, r0
     mov	sl, r1
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     ldr	r3, [sp, #12]
     mul	r0, r3
     add	r0, r0, r2
@@ -132,10 +132,10 @@ F_0807DFB0:
     movs	r1, #128
     and	r1, r0
     asr	r1, r1, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r1, r0
     add	r0, r4, r1
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     add	r3, r0, r7
     ldrh	r2, [r3, #36]
     lsl	r0, r2, #17
@@ -245,7 +245,7 @@ F_0807DFB0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     mov	r7, sl
     and	r0, r7
@@ -255,7 +255,7 @@ F_0807DFB0:
     movs	r0, #128
     and	r0, r7
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -275,7 +275,7 @@ F_0807DFB0:
     blt	.L_skip_14
     b	.L_skip_15
 .L_skip_14:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r8, r2
     ldr	r3, [sp, #0]
     lsl	r2, r3, #1
@@ -290,7 +290,7 @@ F_0807DFB0:
     mov	r0, sl
     and	r0, r7
     asr	r0, r0, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	ip, r1
     mov	r4, ip
     mul	r4, r0
@@ -493,7 +493,7 @@ F_0807DFB0:
     b	.L_skip_4
     .ltorg
 .L_skip_3:
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     movs	r2, #127
     mov	r0, sl
     and	r0, r2
@@ -504,7 +504,7 @@ F_0807DFB0:
     mov	r0, sl
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r3, r1, r6
@@ -618,11 +618,11 @@ F_0807DFB0:
     movs	r1, #128
     and	r0, r1
     asr	r0, r0, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     add	r2, r0, #0
     mul	r2, r1
     add	r0, r3, r2
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r0, r0, r1
     ldrh	r0, [r0, #36]
     lsl	r0, r0, #17

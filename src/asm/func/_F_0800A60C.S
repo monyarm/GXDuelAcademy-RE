@@ -83,8 +83,8 @@ F_0800A60C:
     .word .L_case_2
     .word .L_case_6
 .L_case:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r6
     add	r0, r0, r1
     ldr	r1, =0x00002AEA

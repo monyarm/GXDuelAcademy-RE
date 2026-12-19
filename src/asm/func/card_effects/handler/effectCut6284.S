@@ -29,8 +29,8 @@ EffectCut6284:
     movs	r0, #11
     mul	r0, r7
     add	r0, r9
-    ldr	r5, =PlayerDuelData
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r5, =Duelist
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r6, [r0, #0]
@@ -42,7 +42,7 @@ EffectCut6284:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r6, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5
@@ -81,10 +81,10 @@ EffectCut6284:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r6, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r1, r1, r2
     ldrh	r1, [r1, #36]
     lsl	r2, r1, #17
@@ -157,8 +157,8 @@ EffectCut6284:
 .L_skip_10:
     movs	r2, #0
     mov	r9, r2
-    ldr	r3, =PlayerDuelData
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r4, =DUELIST_SIZE
     add	r0, r7, #0
     mul	r0, r4
     add	r2, r0, r3
@@ -175,12 +175,12 @@ EffectCut6284:
     mov	r8, r0
     add	r6, r2, #0
 .L_loop_2:
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     add	r0, r7, #0
     mul	r0, r1
     add	r0, r9
-    ldr	r2, =PlayerDuelData
-    ldr	r3, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r3, =Duelist_hand
     add	r1, r2, r3
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -191,10 +191,10 @@ EffectCut6284:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r1, r4, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r0, r0, r3
     ldrh	r0, [r0, #36]
     lsl	r2, r0, #17

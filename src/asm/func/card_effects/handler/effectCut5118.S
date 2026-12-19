@@ -17,7 +17,7 @@ EffectCut5118:
     b	.L_skip_7
 .L_skip_6:
     ldr	r1, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     sub	r0, #124

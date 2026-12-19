@@ -33,11 +33,11 @@ ConditionReshefTheDarkBeing:
     cmp	r0, #0
     beq	.L_skip
     movs	r4, #0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldrb	r3, [r5, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	r8, r1
     mov	r1, r8
     mul	r1, r0
@@ -54,7 +54,7 @@ ConditionReshefTheDarkBeing:
     bge	.L_skip
     mov	sl, r7
     mov	r6, r8
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, r1, r7
     mov	r9, r1
 .L_loop_2:

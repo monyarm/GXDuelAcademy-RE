@@ -10,7 +10,7 @@ F_080269D0:
     ble	.L_skip
     movs	r5, #8
 .L_skip:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005641
     add	r3, r0, r1
     movs	r1, #1

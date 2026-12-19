@@ -4,7 +4,7 @@ F_0806B104:
     push	{r4, r5, lr}
     ldr	r4, =0xFFFFFE00
     add	sp, r4
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r1, =0x00005654
     add	r0, r2, r1
     ldrb	r0, [r0, #0]
@@ -56,7 +56,7 @@ F_0806B104:
     movs	r0, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5

@@ -5,7 +5,7 @@ F_08030280:
     sub	sp, #16
     add	r6, r0, #0
     add	r4, r2, #0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     movs	r3, #127
     add	r0, r1, #0
     and	r0, r3
@@ -15,7 +15,7 @@ F_08030280:
     movs	r0, #128
     and	r0, r1
     asr	r0, r0, #7
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r2, r2, r0
     add	r2, r2, r7

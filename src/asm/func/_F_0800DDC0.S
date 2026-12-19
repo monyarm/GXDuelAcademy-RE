@@ -10,7 +10,7 @@ F_0800DDC0:
     and	r1, r4
     add	r0, r1, #0
     sub	r0, #100
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     cmp	r0, #26
     bls	.L_skip_2
     ldr	r3, =card_number_to_id
@@ -20,7 +20,7 @@ F_0800DDC0:
     movs	r1, #128
     and	r1, r4
     asr	r1, r1, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r6
@@ -45,7 +45,7 @@ F_0800DDC0:
     movs	r0, #128
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6

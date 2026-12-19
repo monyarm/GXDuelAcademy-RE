@@ -5,7 +5,7 @@ F_0806EA1C:
     sub	sp, #8
     add	r4, r0, #0
     add	r5, r1, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r5
     lsl	r1, r0, #2
@@ -14,7 +14,7 @@ F_0806EA1C:
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r7, r1, r3
@@ -455,8 +455,8 @@ F_0806EA1C:
     bl	F_0806FE4C
     b	.L_skip_77
 .L_skip_38:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r4
     add	r0, r0, r1
     ldr	r1, =0x00002AA5
@@ -508,8 +508,8 @@ F_0806EA1C:
     bl	CountEmptyFieldSlots
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r4, #0
     mul	r1, r0
     add	r1, r1, r2
@@ -563,7 +563,7 @@ F_0806EA1C:
     bl	CountEmptyFieldSlots
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     movs	r2, #127
     add	r0, r5, #0
     and	r0, r2
@@ -573,7 +573,7 @@ F_0806EA1C:
     movs	r3, #128
     and	r5, r3
     asr	r0, r5, #7
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r1, r1, r0
     add	r1, r1, r6

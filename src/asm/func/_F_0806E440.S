@@ -3,14 +3,14 @@
 F_0806E440:
     push	{r4, r5, r6, r7, lr}
     movs	r4, #0
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r7, =card_number_to_id
     movs	r1, #11
     add	r6, r0, #0
     mul	r6, r1
 .L_loop:
     add	r0, r4, r6
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -26,7 +26,7 @@ F_0806E440:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5

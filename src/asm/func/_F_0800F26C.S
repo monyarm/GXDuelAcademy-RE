@@ -17,12 +17,12 @@ F_0800F26C:
     movs	r4, #127
     add	r6, r7, #0
     and	r6, r4
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     lsl	r1, r6, #2
     add	r1, r1, r6
     lsl	r1, r1, #4
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, ip
@@ -76,7 +76,7 @@ F_0800F26C:
     movs	r0, #11
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, sl
     add	r1, r1, r0
     movs	r0, #255
@@ -84,45 +84,45 @@ F_0800F26C:
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #10
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #13
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #8
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #9
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #12
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #21
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #30
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #31
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #32
-    bl	F_0800E11C
+    bl	ClearCardFlag
     cmp	r8, r9
     bne	.L_skip_2
     b	.L_case_2
 .L_skip_2:
     add	r0, r7, #0
-    bl	F_0800F174
+    bl	ResetCardStats
     add	r0, r7, #0
     bl	F_08015C78
     cmp	r0, #0
@@ -130,7 +130,7 @@ F_0800F26C:
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #14
-    bl	F_0800E0E0
+    bl	SetCardFlag
 .L_skip_3:
     ldr	r3, =card_number_to_id
     movs	r0, #127
@@ -142,7 +142,7 @@ F_0800F26C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, sl
@@ -240,10 +240,10 @@ F_0800F26C:
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #14
-    bl	F_0800E11C
+    bl	ClearCardFlag
     b	.L_case_2
 .L_skip_4:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r7
     lsl	r1, r0, #2
@@ -253,7 +253,7 @@ F_0800F26C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -277,7 +277,7 @@ F_0800F26C:
     bne	.L_skip_17
     b	.L_case_2
 .L_skip_17:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r7
     lsl	r1, r0, #2
@@ -287,7 +287,7 @@ F_0800F26C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -297,7 +297,7 @@ F_0800F26C:
     add	r0, r7, #0
     bl	F_080118D0
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r7
     lsl	r1, r0, #2
@@ -307,7 +307,7 @@ F_0800F26C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -320,11 +320,11 @@ F_0800F26C:
     add	r0, r7, #0
     bl	F_08011598
     ldr	r3, =card_number_to_id
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     lsl	r0, r6, #2
     add	r0, r0, r6
     lsl	r0, r0, #4
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r5
     add	r0, r0, r1
     add	r0, r0, r2
@@ -356,10 +356,10 @@ F_0800F26C:
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #14
-    bl	F_0800E11C
+    bl	ClearCardFlag
     b	.L_skip_24
 .L_skip_23:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r7
     lsl	r1, r0, #2
@@ -369,7 +369,7 @@ F_0800F26C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -413,7 +413,7 @@ F_0800F26C:
     movs	r1, #16
     bl	F_0800E194
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r7
     lsl	r1, r0, #2
@@ -423,7 +423,7 @@ F_0800F26C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -455,7 +455,7 @@ F_0800F26C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     mov	r0, sl

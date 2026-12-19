@@ -28,8 +28,8 @@ F_08008624:
     movs	r1, #255
     mov	sl, r1
     movs	r4, #0
-    ldr	r5, =PlayerDuelData
-    ldr	r7, =UnkRam_0202786B - PlayerDuelData
+    ldr	r5, =Duelist
+    ldr	r7, =UnkRam_0202786B - Duelist
     add	r7, r7, r5
     mov	r9, r7
     movs	r0, #40
@@ -51,7 +51,7 @@ F_08008624:
     add	r1, r1, r3
     lsl	r1, r1, #4
     lsr	r3, r2, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r0, r1, r5

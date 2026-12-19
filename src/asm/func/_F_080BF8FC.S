@@ -78,7 +78,7 @@ F_080BF8FC:
     sub	r0, r0, r1
     lsl	r0, r0, #5
     add	r2, r2, r0
-    ldr	r0, =CardListData_unk_12E8
+    ldr	r0, =CardListHalf_unk_12E8
     add	r0, r8
     add	r0, r0, r2
     strh	r7, [r0, #0]
@@ -122,7 +122,7 @@ F_080BF8FC:
     add	r4, r0, #0
     cmp	r4, #0
     bne	.L_loop
-    ldr	r0, =CardListData_unk_70BE_0
+    ldr	r0, =CardListHalf_unk_70BE_0
     add	r0, r8
     strh	r7, [r0, #0]
     add	sp, #4

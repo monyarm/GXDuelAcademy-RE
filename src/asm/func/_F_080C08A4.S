@@ -48,7 +48,7 @@ F_080C08A4:
     ldrb	r1, [r4, #4]
     and	r0, r1
     strb	r0, [r4, #4]
-    ldr	r3, =CardListData_unk_70C0_0
+    ldr	r3, =CardListHalf_unk_70C0_0
     add	r2, r5, r3
     ldr	r0, [r2, #0]
     lsl	r0, r0, #12
@@ -58,13 +58,13 @@ F_080C08A4:
     lsl	r0, r1, #4
     sub	r0, r0, r1
     lsl	r0, r0, #5
-    ldr	r1, =CardListData_unk_12E8
+    ldr	r1, =CardListHalf_unk_12E8
     add	r5, r5, r1
     add	r0, r0, r5
     ldr	r1, =0x00000FFF
     ldrh	r0, [r0, #0]
     and	r1, r0
-    ldr	r0, =~CardListData_unk_70C0_0_MASK
+    ldr	r0, =~CardListHalf_unk_70C0_0_MASK
     ldrh	r3, [r2, #0]
     and	r0, r3
     orr	r0, r1

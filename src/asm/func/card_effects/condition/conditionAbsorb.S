@@ -11,7 +11,7 @@ ConditionAbsorb:
     movs	r0, #0
     str	r0, [sp, #0]
     mov	ip, r0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r9, r1
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -101,7 +101,7 @@ ConditionAbsorb:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r9
@@ -135,7 +135,7 @@ ConditionAbsorb:
     and	r6, r1
     add	r1, r6, #0
     movs	r2, #14
-    bl	F_0800E09C
+    bl	TestCardFlag
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_skip_4

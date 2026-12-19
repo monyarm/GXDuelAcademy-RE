@@ -10,18 +10,18 @@ F_0800B6E8:
     lsr	r6, r0, #24
     movs	r3, #0
     ldr	r1, =CardListData
-    ldr	r2, =CardListData_unk_70BE_0
+    ldr	r2, =CardListHalf_unk_70BE_0
     add	r0, r1, r2
     ldrh	r5, [r0, #0]
     cmp	r3, r5
     bge	.L_skip
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	sl, r0
     movs	r1, #127
     mov	r9, r1
     movs	r2, #128
     mov	r8, r2
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	ip, r0
     add	r1, r6, #0
     mov	r2, r9
@@ -72,12 +72,12 @@ F_0800B6E8:
     blt	.L_loop
 .L_skip:
     ldr	r0, =CardListData
-    ldr	r1, =CardListData_unk_70BE_0
+    ldr	r1, =CardListHalf_unk_70BE_0
     add	r4, r0, r1
     ldrh	r2, [r4, #0]
     lsl	r3, r2, #2
     add	r3, r0, r3
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r0, #127
     and	r0, r6
     lsl	r1, r0, #2
@@ -87,7 +87,7 @@ F_0800B6E8:
     and	r0, r6
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5

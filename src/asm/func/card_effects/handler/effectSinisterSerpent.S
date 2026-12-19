@@ -5,7 +5,7 @@ EffectSinisterSerpent:
     sub	sp, #128
     add	r6, r0, #0
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r2, r0, r1
     ldrb	r1, [r2, #0]
     add	r5, r1, #0
@@ -21,7 +21,7 @@ EffectSinisterSerpent:
 .L_skip_2:
     cmp	r5, #128
     bne	.L_skip_4
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r3, [r6, #0]
     lsl	r2, r3, #23
     lsr	r1, r2, #24
@@ -34,7 +34,7 @@ EffectSinisterSerpent:
     lsr	r2, r2, #24
     and	r5, r2
     lsr	r2, r5, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

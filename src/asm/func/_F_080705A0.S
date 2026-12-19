@@ -6,7 +6,7 @@ F_080705A0:
     push	{r7}
     sub	sp, #264
     add	r5, r0, #0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldr	r0, =0x0000566A
     add	r7, r6, r0
     ldrb	r1, [r7, #0]
@@ -93,7 +93,7 @@ F_080705A0:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r6

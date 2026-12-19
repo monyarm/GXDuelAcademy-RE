@@ -10,7 +10,7 @@ EffectPowerBond:
     beq	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r2, [r3, #22]
     lsl	r1, r2, #20
     lsr	r0, r1, #25
@@ -39,7 +39,7 @@ EffectPowerBond:
     ldrh	r0, [r0, #0]
     cmp	r0, #4
     bne	.L_skip_4
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r1, r3, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -68,11 +68,11 @@ EffectPowerBond:
     ldrb	r2, [r3, #0]
     movs	r3, #15
     bl	F_0801A5BC
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrb	r0, [r7, #0]
     lsl	r1, r0, #31
     lsr	r0, r1, #31
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r0, r0, r5
     ldr	r2, =0x00002AF0

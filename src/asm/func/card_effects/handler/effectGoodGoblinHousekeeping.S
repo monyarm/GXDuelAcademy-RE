@@ -15,7 +15,7 @@ EffectGoodGoblinHousekeeping:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #126
@@ -45,11 +45,11 @@ EffectGoodGoblinHousekeeping:
     movs	r0, #1
     mov	ip, r0
     movs	r5, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r0, r0, r3
     ldr	r0, [r0, #28]
@@ -171,7 +171,7 @@ EffectGoodGoblinHousekeeping:
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrh	r4, [r4, #0]
     lsl	r4, r4, #23
     lsr	r3, r4, #24
@@ -185,7 +185,7 @@ EffectGoodGoblinHousekeeping:
     and	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r2, r4
     add	r3, r3, r2
     add	r3, r3, r5

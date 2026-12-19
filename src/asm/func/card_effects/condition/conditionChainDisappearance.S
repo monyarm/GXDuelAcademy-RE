@@ -3,7 +3,7 @@
 ConditionChainDisappearance:
     push	{r4, lr}
     ldrh	r2, [r0, #4]
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r3, #127
     add	r0, r2, #0
     and	r0, r3
@@ -13,7 +13,7 @@ ConditionChainDisappearance:
     movs	r0, #128
     and	r2, r0
     asr	r2, r2, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r2, r1, r4

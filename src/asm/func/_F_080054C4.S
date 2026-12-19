@@ -41,7 +41,7 @@ F_080054C4:
     and	r0, r2
     strh	r0, [r1, #0]
 .L_skip_2:
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r0, =0x00005630
     add	r1, r1, r0
     movs	r0, #1

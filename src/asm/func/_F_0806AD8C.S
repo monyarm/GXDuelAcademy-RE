@@ -7,7 +7,7 @@ F_0806AD8C:
     lsr	r4, r1, #16
     lsl	r2, r2, #16
     lsr	r7, r2, #16
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldr	r0, =0x00005654
     add	r5, r6, r0
     ldrb	r0, [r5, #0]
@@ -19,7 +19,7 @@ F_0806AD8C:
     ldr	r0, [r0, #36]
     lsl	r0, r0, #13
     lsr	r2, r0, #24
-    ldr	r1, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r1, =UnkRam_020278A6 - Duelist
     add	r0, r6, r1
     strh	r2, [r0, #0]
     ldr	r0, =0x00005641
@@ -52,7 +52,7 @@ F_0806AD8C:
     ldr	r0, [r0, #36]
     lsl	r0, r0, #13
     lsr	r0, r0, #24
-    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r2, =UnkRam_020278A6 - Duelist
     add	r1, r6, r2
     strh	r0, [r1, #0]
     b	.L_skip_4
@@ -92,7 +92,7 @@ F_0806AD8C:
     ldr	r0, =str_select_monster_in_the_list_to_special_su
 .L_skip_12:
     bl	AskQuestion
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005654
     add	r0, r0, r1
     ldrb	r1, [r0, #0]

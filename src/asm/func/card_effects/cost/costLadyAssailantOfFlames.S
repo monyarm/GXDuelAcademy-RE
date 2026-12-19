@@ -5,11 +5,11 @@ CostLadyAssailantOfFlames:
     add	r5, r0, #0
     bl	CleanupCardActions
     movs	r4, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r0, r0, r1
     ldrh	r0, [r0, #28]

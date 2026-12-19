@@ -17,9 +17,9 @@ F_080117A0:
     add	r6, r7, #0
     movs	r0, #127
     and	r6, r0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r8, r1
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     add	r5, r2, #0
     mul	r5, r3
     mov	r9, r5
@@ -76,7 +76,7 @@ F_080117A0:
     lsl	r0, r0, #1
     orr	r0, r1
     add	r0, r9
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, r8
     add	r0, r0, r1
     strb	r7, [r0, #0]
@@ -107,11 +107,11 @@ F_080117A0:
     orr	r0, r1
     strb	r0, [r4, #28]
     add	r0, r7, #0
-    bl	F_0800F174
+    bl	ResetCardStats
     mov	r0, sl
     add	r1, r6, #0
     movs	r2, #1
-    bl	F_0800E11C
+    bl	ClearCardFlag
     ldr	r1, =card_number_to_id
     ldrh	r0, [r5, #36]
     lsl	r2, r0, #17

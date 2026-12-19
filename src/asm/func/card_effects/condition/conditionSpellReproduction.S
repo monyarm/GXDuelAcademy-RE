@@ -22,12 +22,12 @@ ConditionSpellReproduction:
     b	.L_return
 .L_skip:
     movs	r4, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     ldrb	r3, [r5, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	r9, r1
     mov	r1, r9
     mul	r1, r0
@@ -59,7 +59,7 @@ ConditionSpellReproduction:
     lsr	r1, r2, #7
     mul	r1, r6
     add	r0, r0, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r0, r0, r1
     ldrh	r0, [r0, #36]
     lsl	r0, r0, #17

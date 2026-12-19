@@ -11,7 +11,7 @@ F_0802D23C:
     lsr	r5, r0, #24
     movs	r0, #0
     mov	sl, r0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r9, r1
 .L_loop_2:
     movs	r2, #0
@@ -25,7 +25,7 @@ F_0802D23C:
     mul	r7, r0
     add	r0, r7, #0
     add	r0, r8
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r9
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -43,7 +43,7 @@ F_0802D23C:
     lsl	r0, r0, #4
     movs	r4, #128
     lsr	r1, r3, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	ip, r2
     mov	r7, ip
     mul	r7, r1

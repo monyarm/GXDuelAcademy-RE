@@ -11,7 +11,7 @@ ConditionFuhRinKaZan:
     str	r1, [sp, #0]
     movs	r5, #0
     movs	r7, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
 .L_loop_2:
     movs	r6, #0
@@ -21,7 +21,7 @@ ConditionFuhRinKaZan:
     movs	r0, #11
     mul	r0, r7
     add	r0, r6, r0
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r9
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -33,7 +33,7 @@ ConditionFuhRinKaZan:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r9

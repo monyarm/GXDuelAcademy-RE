@@ -13,7 +13,7 @@ ConditionOpponentSets:
     lsl	r1, r1, #9
     cmp	r0, r1
     bne	.L_skip
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r0, #127
     and	r0, r2
     lsl	r1, r0, #2
@@ -22,7 +22,7 @@ ConditionOpponentSets:
     movs	r3, #128
     and	r2, r3
     asr	r2, r2, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r4, r1, r4

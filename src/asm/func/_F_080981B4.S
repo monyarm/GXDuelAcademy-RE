@@ -34,7 +34,7 @@ F_080981B4:
     b	.L_skip_2
 .L_skip_4:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r0, r5, #0
     movs	r1, #127
     and	r0, r1
@@ -44,7 +44,7 @@ F_080981B4:
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -178,7 +178,7 @@ F_080981B4:
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -204,7 +204,7 @@ F_080981B4:
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -249,7 +249,7 @@ F_080981B4:
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -276,7 +276,7 @@ F_080981B4:
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

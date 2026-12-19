@@ -15,9 +15,9 @@ F_0801045C:
     lsr	r4, r4, #31
     movs	r6, #127
     and	r6, r5
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r1, r4, #0
     mul	r1, r0
     mov	r8, r1
@@ -26,11 +26,11 @@ F_0801045C:
     mov	r7, sl
     add	r7, #32
     add	r0, r5, #0
-    bl	F_0800F174
+    bl	ResetCardStats
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #14
-    bl	F_0800E11C
+    bl	ClearCardFlag
     mov	r2, sl
     ldrb	r2, [r2, #31]
     lsr	r1, r2, #3
@@ -40,7 +40,7 @@ F_0801045C:
     lsl	r0, r0, #5
     orr	r0, r1
     add	r0, r8
-    ldr	r1, =UnkRam_02024C74 - PlayerDuelData
+    ldr	r1, =Duelist_removed
     add	r1, r9
     add	r0, r0, r1
     strb	r5, [r0, #0]

@@ -4,7 +4,7 @@ F_08070CC4:
     push	{r4, lr}
     sub	sp, #256
     add	r2, r1, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x0000566A
     add	r4, r0, r1
     ldrb	r1, [r4, #0]

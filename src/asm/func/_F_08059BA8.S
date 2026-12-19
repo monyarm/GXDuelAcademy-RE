@@ -39,7 +39,7 @@ F_08059BA8:
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r4, =card_stats
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r1, =0x000007A4
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
@@ -55,7 +55,7 @@ F_08059BA8:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -166,7 +166,7 @@ F_08059BA8:
     beq	.L_skip_12
     cmp	r4, #2
     bne	.L_skip_13
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r3, =0x00005669
     add	r1, r2, r3
     movs	r0, #1
@@ -242,7 +242,7 @@ F_08059BA8:
     b	.L_skip_14
     .ltorg
 .L_case_4:
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005669
     add	r1, r1, r2
     movs	r0, #1

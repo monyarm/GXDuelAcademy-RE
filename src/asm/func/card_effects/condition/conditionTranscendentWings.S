@@ -27,11 +27,11 @@ ConditionTranscendentWings:
     ldrb	r3, [r7, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	sl, r1
     mov	r1, sl
     mul	r1, r0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r1, r1, r2
     ldrb	r0, [r1, #27]
     lsr	r2, r0, #7
@@ -40,7 +40,7 @@ ConditionTranscendentWings:
     and	r0, r1
     lsl	r0, r0, #1
     orr	r0, r2
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r9, r1
     add	r6, r3, #0
     cmp	ip, r0
@@ -66,7 +66,7 @@ ConditionTranscendentWings:
     mul	r3, r1
     add	r1, r3, #0
     add	r0, r0, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r0, r0, r1
     ldrh	r0, [r0, #36]
     lsl	r0, r0, #17
@@ -97,7 +97,7 @@ ConditionTranscendentWings:
     lsr	r0, r0, #31
     mov	r1, sl
     mul	r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     ldrb	r0, [r1, #27]
     lsr	r2, r0, #7
@@ -114,7 +114,7 @@ ConditionTranscendentWings:
     add	r1, r6, #0
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r0, sl
     ldrh	r0, [r0, #28]
@@ -128,7 +128,7 @@ ConditionTranscendentWings:
 .L_loop_2:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r5, r0
     ldr	r2, =UnkRam_02024AF4
@@ -143,7 +143,7 @@ ConditionTranscendentWings:
     mov	r7, r8
     and	r0, r7
     asr	r0, r0, #7
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r9
@@ -166,7 +166,7 @@ ConditionTranscendentWings:
     mov	r7, r8
     and	r4, r7
     asr	r0, r4, #7
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r1, r1, r0
     add	r1, r9
@@ -186,7 +186,7 @@ ConditionTranscendentWings:
     add	r1, r6, #0
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r0, sl
     ldrh	r0, [r0, #28]

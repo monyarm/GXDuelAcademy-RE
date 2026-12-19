@@ -5,9 +5,9 @@ CostDarkMagicCurtain:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31
     lsr	r4, r0, #31
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r0, r4, #0
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r0, r2
     ldr	r0, [r0, #0]

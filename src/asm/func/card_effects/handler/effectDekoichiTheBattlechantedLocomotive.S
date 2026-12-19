@@ -15,10 +15,10 @@ EffectDekoichiTheBattlechantedLocomotive:
     movs	r3, #0
     ldrb	r0, [r4, #0]
     mov	ip, r0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     mov	r1, ip
     lsl	r7, r1, #31
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r0, r6
     mov	r9, r0
     ldr	r1, =card_number_to_id
@@ -47,7 +47,7 @@ EffectDekoichiTheBattlechantedLocomotive:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r2, r0, r6

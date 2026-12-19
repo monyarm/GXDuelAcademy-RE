@@ -61,7 +61,7 @@ F_080910D8:
     add	r6, r1, #0
     add	r6, #68
     mov	r8, r5
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r9, r1
 .L_loop:
     movs	r0, #14
@@ -121,7 +121,7 @@ F_080910D8:
     and	r0, r3
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r9

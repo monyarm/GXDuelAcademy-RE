@@ -18,11 +18,11 @@ F_0801C6B0:
     mov	ip, r0
     mov	r4, ip
     and	r4, r1
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     lsl	r0, r4, #2
     add	r0, r0, r4
     lsl	r0, r0, #4
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r6
     add	r0, r0, r1
     add	r0, r0, r3
@@ -112,13 +112,13 @@ F_0801C6B0:
     add	r0, r6, #0
     add	r1, r4, #0
     movs	r2, #31
-    bl	F_0800E0E0
+    bl	SetCardFlag
     b	.L_skip_4
 .L_skip_2:
     add	r0, r6, #0
     add	r1, r4, #0
     movs	r2, #31
-    bl	F_0800E11C
+    bl	ClearCardFlag
 .L_skip_4:
     ldr	r1, =UnkRam_020214E0
     movs	r5, #145

@@ -2,7 +2,7 @@
 .thumb
 F_0801EABC:
     push	{r4, lr}
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r0, =EffectContext
     ldr	r1, =0x0000092C
     bl	FastClearMemory
@@ -12,11 +12,11 @@ F_0801EABC:
     ldrh	r1, [r2, #2]
     orr	r0, r1
     str	r0, [r4, #0]
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r1, r4, r0
     ldrh	r0, [r2, #6]
     str	r0, [r1, #0]
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r4, r4, r1
     movs	r0, #29
     neg	r0, r0

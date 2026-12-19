@@ -15,7 +15,7 @@ F_0807380C:
     neg	r1, r1
     cmp	r0, r1
     beq	.L_skip
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     movs	r0, #127
     and	r0, r5
     lsl	r4, r0, #2
@@ -24,7 +24,7 @@ F_0807380C:
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r4, r4, r0
     add	r4, r4, r2

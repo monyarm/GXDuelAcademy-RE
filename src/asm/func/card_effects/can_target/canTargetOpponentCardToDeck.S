@@ -17,7 +17,7 @@ CanTargetOpponentCardToDeck:
     movs	r0, #0
     mov	ip, r0
     ldr	r5, =card_stats
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r4
     lsl	r1, r0, #2
@@ -27,7 +27,7 @@ CanTargetOpponentCardToDeck:
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -67,7 +67,7 @@ CanTargetOpponentCardToDeck:
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6

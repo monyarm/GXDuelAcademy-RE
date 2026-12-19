@@ -24,7 +24,7 @@ F_08059478:
     beq	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r1, =0x000007BC
+    ldr	r1, =EffectContext_unk_7BC_0
     add	r0, r3, r1
     ldr	r1, [r0, #0]
     movs	r0, #255
@@ -51,8 +51,8 @@ F_08059478:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -131,10 +131,10 @@ F_08059478:
     movs	r1, #0
     bl	F_08058DD4
     ldr	r2, =EffectContext
-    ldr	r0, =0x000007BC
+    ldr	r0, =EffectContext_unk_7BC_0
     add	r2, r2, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC03FF
+    ldr	r1, =~EffectContext_unk_7BC_10_MASK
     and	r0, r1
     movs	r1, #200
     lsl	r1, r1, #10

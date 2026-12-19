@@ -7,13 +7,13 @@ ConditionGroundCollapse:
     push	{r6, r7}
     movs	r5, #0
     movs	r6, #0
-    ldr	r7, =PlayerDuelData
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r7, =Duelist
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r0, r7
     mov	r9, r0
     ldr	r1, =0x00002AEA
     mov	r8, r1
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	ip, r0
 .L_loop_4:
     movs	r3, #0

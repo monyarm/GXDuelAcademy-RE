@@ -55,7 +55,7 @@ F_080595CC:
 .L_skip_13:
     b	.L_skip_7
 .L_skip_4:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r7, =UnkRam_0202048C - EffectContext
     add	r0, r5, r7
     ldrh	r0, [r0, #0]
@@ -71,14 +71,14 @@ F_080595CC:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_0806162C
+    bl	FindCardEffect
     add	r4, r0, #0
     movs	r0, #1
     neg	r0, r0
@@ -528,7 +528,7 @@ F_080595CC:
     movs	r2, #33
     bl	DrawDialogueNumber
     ldr	r4, =card_stats
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r6, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -542,7 +542,7 @@ F_080595CC:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

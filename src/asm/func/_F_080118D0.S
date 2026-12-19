@@ -17,11 +17,11 @@ F_080118D0:
     movs	r4, #127
     add	r6, r0, #0
     and	r6, r4
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     lsl	r2, r6, #2
     add	r2, r2, r6
     lsl	r2, r2, #4
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     add	r0, r1, #0
     mul	r0, r7
     add	r2, r2, r0
@@ -86,7 +86,7 @@ F_080118D0:
     mul	r7, r0
     add	r0, r7, #0
     add	r2, r2, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r2, r2, r0
     movs	r0, #255
     add	r1, r4, #0
@@ -110,7 +110,7 @@ F_080118D0:
     cmp	r4, r0
     blt	.L_loop
 .L_skip_2:
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	r3, r8
     mul	r3, r0
     add	r3, ip

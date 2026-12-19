@@ -19,7 +19,7 @@ SelectTargetNinjitsuArtOfTransformation:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r8, r1
     ldr	r0, =0x00005668
     add	r0, r8
@@ -36,7 +36,7 @@ SelectTargetNinjitsuArtOfTransformation:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r1, r7, #7
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r1, r5
     add	r0, r0, r1
     add	r0, r8

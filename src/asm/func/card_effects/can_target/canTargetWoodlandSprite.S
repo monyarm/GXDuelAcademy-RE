@@ -13,7 +13,7 @@ CanTargetWoodlandSprite:
     mov	sl, r1
     movs	r0, #0
     mov	r8, r0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r9, r1
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -85,7 +85,7 @@ CanTargetWoodlandSprite:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r9

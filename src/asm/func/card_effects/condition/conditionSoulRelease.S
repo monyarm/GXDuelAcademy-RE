@@ -8,14 +8,14 @@ ConditionSoulRelease:
     bl	F_0802D1C0
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r0, [r1, #28]
     movs	r2, #254
     lsl	r2, r2, #12
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r3, =UnkRam_02024D74 - PlayerDuelData
+    ldr	r3, =DUELIST_SIZE + Duelist_hand_count_hi
     add	r0, r1, r3
     ldr	r0, [r0, #0]
     and	r0, r2

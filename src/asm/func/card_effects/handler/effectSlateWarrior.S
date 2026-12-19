@@ -17,7 +17,7 @@ EffectSlateWarrior:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r0, [r5, #0]
     lsl	r6, r0, #23
     lsr	r1, r6, #24
@@ -32,7 +32,7 @@ EffectSlateWarrior:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -69,7 +69,7 @@ EffectSlateWarrior:
     b	.L_skip_6
     .ltorg
 .L_skip_2:
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrb	r6, [r5, #4]
     movs	r3, #127
     add	r0, r3, #0
@@ -81,7 +81,7 @@ EffectSlateWarrior:
     and	r0, r6
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

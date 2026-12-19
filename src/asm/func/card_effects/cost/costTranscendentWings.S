@@ -35,12 +35,12 @@ CostTranscendentWings:
     movs	r0, #255
     mov	ip, r0
     movs	r5, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r9, r1
     ldrb	r4, [r7, #0]
     lsl	r0, r4, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	r8, r1
     mov	r1, r8
     mul	r1, r0
@@ -75,7 +75,7 @@ CostTranscendentWings:
     lsr	r1, r2, #7
     mul	r1, r3
     add	r0, r0, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r0, r0, r1
     ldrh	r0, [r0, #36]
     lsl	r0, r0, #17
@@ -110,7 +110,7 @@ CostTranscendentWings:
     movs	r5, #0
     lsl	r1, r6, #31
     lsr	r0, r1, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r0, r0, r7
     ldrh	r0, [r0, #28]
@@ -120,7 +120,7 @@ CostTranscendentWings:
     bge	.L_skip_10
     add	r3, r1, #0
     add	r4, r2, #0
-    ldr	r1, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r1, =Duelist_deck
     add	r1, r1, r7
     mov	r9, r1
     ldr	r0, =card_number_to_id
@@ -193,8 +193,8 @@ CostTranscendentWings:
     cmp	r3, #0
     beq	.L_skip_12
     movs	r4, #0
-    ldr	r5, =PlayerDuelData
-    ldr	r1, =UnkRam_0202786B - PlayerDuelData
+    ldr	r5, =Duelist
+    ldr	r1, =UnkRam_0202786B - Duelist
     add	r1, r1, r5
     mov	r8, r1
     ldr	r0, =card_number_to_id
@@ -215,7 +215,7 @@ CostTranscendentWings:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5
@@ -265,7 +265,7 @@ CostTranscendentWings:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r1, =0x00005668
     add	r0, r3, r1
     ldrb	r5, [r0, #0]
@@ -276,7 +276,7 @@ CostTranscendentWings:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3

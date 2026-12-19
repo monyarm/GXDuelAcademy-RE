@@ -8,7 +8,7 @@ F_08004F1C:
     lsr	r0, r0, #28
     cmp	r0, #6
     bne	.L_skip
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r0, =0x00005630
     add	r1, r1, r0
     movs	r0, #2

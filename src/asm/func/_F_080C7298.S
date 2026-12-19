@@ -340,7 +340,7 @@ F_080C7298:
     ldr	r1, =card_stats
     add	r1, sl
     ldr	r2, [r1, #0]
-    ldr	r1, =0x000001FF
+    ldr	r1, =CardStats_def_MASK
     and	r2, r1
     lsl	r1, r2, #2
     add	r1, r1, r2

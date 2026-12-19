@@ -20,7 +20,7 @@ F_080B3884:
     cmp	r0, #1
     bne	.L_skip_2
     ldr	r6, =CardListData
-    ldr	r7, =CardListData_unk_70C0_0
+    ldr	r7, =CardListHalf_unk_70C0_0
     add	r0, r6, r7
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -46,7 +46,7 @@ F_080B3884:
     sub	r0, r0, r1
     lsl	r0, r0, #5
     add	r2, r2, r0
-    ldr	r1, =CardListData_unk_12E8
+    ldr	r1, =CardListHalf_unk_12E8
     add	r0, r6, r1
     add	r2, r2, r0
     ldrh	r2, [r2, #0]

@@ -22,7 +22,7 @@ EffectWaveMotionCannon:
     ldrh	r7, [r5, #0]
     cmp	r0, r1
     bne	.L_skip_3
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     lsl	r6, r7, #23
     lsr	r1, r6, #24
     movs	r0, #127
@@ -36,7 +36,7 @@ EffectWaveMotionCannon:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -45,7 +45,7 @@ EffectWaveMotionCannon:
     lsr	r0, r0, #24
     and	r3, r0
     lsl	r3, r3, #16
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r4, r4, r2
     ldrb	r4, [r4, #0]
     lsl	r0, r4, #30
@@ -90,7 +90,7 @@ EffectWaveMotionCannon:
     beq	.L_skip_7
     b	.L_skip_8
 .L_skip_7:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	r9, r3
     lsl	r3, r7, #23
     lsr	r1, r3, #24
@@ -106,7 +106,7 @@ EffectWaveMotionCannon:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	sl, r2
     mov	r2, sl
     mul	r2, r0
@@ -119,7 +119,7 @@ EffectWaveMotionCannon:
     add	r1, r6, #0
     and	r1, r0
     lsl	r1, r1, #16
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r0, r9
     ldrb	r4, [r0, #0]
     lsl	r0, r4, #30

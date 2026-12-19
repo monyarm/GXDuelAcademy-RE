@@ -17,7 +17,7 @@ EffectFuhRinKaZan:
     b	.L_case_2
 .L_skip_8:
     ldr	r1, =EffectContext
-    ldr	r3, =0x000007C6
+    ldr	r3, =EffectContext_unk_7C6
     add	r0, r1, r3
     ldrb	r0, [r0, #0]
     sub	r0, #100
@@ -69,7 +69,7 @@ EffectFuhRinKaZan:
     ldr	r3, =EffectContext
     movs	r1, #15
     and	r0, r1
-    ldr	r4, =UnkRam_020204C7 - EffectContext
+    ldr	r4, =EffectContext_unk_7C7
     add	r1, r3, r4
     movs	r2, #0
     strb	r0, [r1, #0]
@@ -169,7 +169,7 @@ EffectFuhRinKaZan:
     movs	r1, #2
     strh	r1, [r0, #0]
     ldr	r2, =EffectContext
-    ldr	r4, =0x000007C6
+    ldr	r4, =EffectContext_unk_7C6
     add	r1, r2, r4
     ldrb	r0, [r1, #0]
     sub	r0, #1
@@ -327,7 +327,7 @@ EffectFuhRinKaZan:
 .L_skip_24:
     bl	CleanupCardActions
     movs	r4, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r8, r1
     ldr	r2, =card_stats
     mov	r9, r2
@@ -341,7 +341,7 @@ EffectFuhRinKaZan:
     movs	r0, #11
     mul	r0, r1
     add	r0, r4, r0
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r8
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -358,7 +358,7 @@ EffectFuhRinKaZan:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r3, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r8

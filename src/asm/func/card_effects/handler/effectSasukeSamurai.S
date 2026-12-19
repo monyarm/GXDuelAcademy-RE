@@ -3,7 +3,7 @@
 EffectSasukeSamurai:
     push	{r4, r5, r6, r7, lr}
     add	r4, r0, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     ldrh	r0, [r4, #0]
     lsl	r6, r0, #23
@@ -20,7 +20,7 @@ EffectSasukeSamurai:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, ip

@@ -34,7 +34,7 @@ F_08008FF8:
     lsr	r3, r0, #24
     cmp	r3, #255
     beq	.L_skip_2
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005668
     add	r0, r1, r2
     strb	r3, [r0, #0]
@@ -46,7 +46,7 @@ F_08008FF8:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005668
     add	r1, r2, r0
     movs	r0, #255

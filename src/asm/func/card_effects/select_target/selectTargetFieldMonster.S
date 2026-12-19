@@ -24,7 +24,7 @@ SelectTargetFieldMonster:
     and	r0, r1
     strb	r0, [r4, #8]
     movs	r7, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     ldr	r1, =card_number_to_id
     mov	r9, r1
@@ -35,7 +35,7 @@ SelectTargetFieldMonster:
     movs	r0, #11
     mul	r0, r7
     add	r0, r5, r0
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r8
     add	r0, r0, r1
     ldrb	r6, [r0, #0]
@@ -104,7 +104,7 @@ SelectTargetFieldMonster:
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r8
@@ -232,7 +232,7 @@ SelectTargetFieldMonster:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_19
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r5, [r0, #0]

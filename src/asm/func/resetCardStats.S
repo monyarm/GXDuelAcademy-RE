@@ -1,13 +1,13 @@
-.file "_F_0800F174.S"
+.file "resetCardStats.S"
 .thumb
-F_0800F174:
+ResetCardStats:
     push	{r4, r5, r6, lr}
     mov	r6, sl
     mov	r5, r9
     mov	r4, r8
     push	{r4, r5, r6}
     mov	r9, r0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     movs	r0, #127
     mov	r1, r9
     and	r1, r0
@@ -19,7 +19,7 @@ F_0800F174:
     mov	r3, r9
     and	r5, r3
     asr	r5, r5, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r5
     add	r2, r2, r0
     add	r0, r2, r6
@@ -42,7 +42,7 @@ F_0800F174:
     add	r6, #44
     add	r2, r2, r6
     ldr	r1, [r3, #0]
-    ldr	r0, =0x000001FF
+    ldr	r0, =CardStats_def_MASK
     and	r1, r0
     lsl	r0, r1, #2
     add	r0, r0, r1
@@ -86,19 +86,19 @@ F_0800F174:
     add	r0, r5, #0
     mov	r1, r8
     movs	r2, #2
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r5, #0
     mov	r1, r8
     movs	r2, #3
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r5, #0
     mov	r1, r8
     movs	r2, #15
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r5, #0
     mov	r1, r8
     movs	r2, #16
-    bl	F_0800E11C
+    bl	ClearCardFlag
     mov	r0, r9
     lsl	r0, r0, #16
     lsr	r0, r0, #16

@@ -25,7 +25,7 @@ EffectTheinenTheGreatSphinx:
     b	.L_skip_5
 .L_skip_8:
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     sub	r0, #124
@@ -68,7 +68,7 @@ EffectTheinenTheGreatSphinx:
     lsl	r2, r2, #1
     add	r0, r4, #0
     bl	F_080E1FF0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r6, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -82,7 +82,7 @@ EffectTheinenTheGreatSphinx:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -134,7 +134,7 @@ EffectTheinenTheGreatSphinx:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r5, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r3, r6, #23
     lsr	r2, r3, #24
@@ -148,7 +148,7 @@ EffectTheinenTheGreatSphinx:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -179,7 +179,7 @@ EffectTheinenTheGreatSphinx:
     .ltorg
 .L_skip_7:
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
     cmp	r5, #127
@@ -198,7 +198,7 @@ EffectTheinenTheGreatSphinx:
     add	r0, r4, #0
     bl	F_080E1FF0
     add	r7, sp, #512
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r6, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -210,7 +210,7 @@ EffectTheinenTheGreatSphinx:
     lsr	r2, r2, #24
     and	r5, r2
     lsr	r2, r5, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

@@ -4,23 +4,23 @@ EffectCut4617:
 @ used only by cut card 4617 (Hiro's Shadow Scout); names from the Konami card id (YGOPRODeck)
     push	{r4, r5, r6, r7, lr}
     add	r5, r0, #0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     movs	r4, #1
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     movs	r0, #8
     ldrb	r1, [r5, #2]
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r2, r0, r1
     ldrb	r1, [r2, #0]
     cmp	r1, #127
     beq	.L_skip_2
     cmp	r1, #128
     bne	.L_skip
-    ldr	r1, =UnkRam_020204C7 - EffectContext
+    ldr	r1, =EffectContext_unk_7C7
     add	r0, r0, r1
     movs	r1, #3
     strb	r1, [r0, #0]
@@ -43,7 +43,7 @@ EffectCut4617:
     sub	r0, r4, r0
     mul	r0, r3
     add	r0, r7, r0
-    ldr	r4, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r4, =Duelist_deck
     add	r1, r6, r4
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

@@ -16,7 +16,7 @@ EffectCut5133:
     b	.L_skip_3
 .L_skip_2:
     ldr	r0, =EffectContext
-    ldr	r3, =0x000007C6
+    ldr	r3, =EffectContext_unk_7C6
     add	r2, r0, r3
     ldrb	r1, [r2, #0]
     add	r0, r1, #0
@@ -33,13 +33,13 @@ EffectCut5133:
     beq	.L_skip_7
     b	.L_skip_3
 .L_skip_7:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r4, [r4, #0]
     lsl	r3, r4, #31
     lsr	r0, r3, #31
     movs	r4, #1
     sub	r0, r4, r0
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r0
     add	r1, r1, r2
     ldrb	r0, [r1, #27]
@@ -65,8 +65,8 @@ EffectCut5133:
     movs	r0, #127
     b	.L_return
 .L_skip_4:
-    ldr	r0, =PlayerDuelData
-    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r3, =UnkRam_020278A6 - Duelist
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -77,7 +77,7 @@ EffectCut5133:
     cmp	r5, #0
     beq	.L_skip_3
     ldr	r3, =card_stats
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
     ldrh	r1, [r5, #0]
     lsl	r2, r1, #23
@@ -94,7 +94,7 @@ EffectCut5133:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r9

@@ -11,8 +11,8 @@ F_0801C624:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r0, r1
     movs	r1, #2
     ldrb	r0, [r0, #0]
@@ -22,7 +22,7 @@ F_0801C624:
     bne	.L_skip_2
 .L_skip:
     ldr	r2, =EffectContext
-    ldr	r4, =0x00000544
+    ldr	r4, =EffectContext_unk_544_0
     add	r0, r2, r4
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #24

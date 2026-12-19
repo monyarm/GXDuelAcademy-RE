@@ -16,7 +16,7 @@ CanTargetOpponentMonster:
     beq	.L_skip
     ldrb	r0, [r4, #0]
     lsl	r2, r0, #31
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r8, r1
     movs	r6, #127
     add	r0, r3, #0
@@ -29,7 +29,7 @@ CanTargetOpponentMonster:
     and	r0, r7
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mov	ip, r3
     mov	r3, ip
     mul	r3, r0

@@ -4,7 +4,7 @@ F_080202DC:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
     add	r5, r0, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r5
     lsl	r1, r0, #2
@@ -14,7 +14,7 @@ F_080202DC:
     add	r0, r5, #0
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r1, r1, r0
     add	r6, r1, r3
@@ -125,7 +125,7 @@ F_080202DC:
     movs	r3, #128
     and	r5, r3
     asr	r4, r5, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r4
     add	r2, r2, r1
     add	r2, r2, r7
@@ -162,7 +162,7 @@ F_080202DC:
     add	r0, r5, #0
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r7
@@ -193,7 +193,7 @@ F_080202DC:
     movs	r3, #128
     and	r5, r3
     asr	r4, r5, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r4
     add	r2, r2, r1
     add	r2, r2, r7

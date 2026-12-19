@@ -16,7 +16,7 @@ EffectCyberJar:
     b	.L_skip_2
 .L_skip:
     ldr	r5, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r5, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -37,14 +37,14 @@ EffectCyberJar:
 .L_skip_7:
     bl	CleanupCardActions
     movs	r6, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	r9, r3
 .L_loop_2:
     add	r7, r6, #1
     movs	r0, #11
     add	r1, r6, #0
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r9
     add	r4, r1, r0
     movs	r5, #4
@@ -75,17 +75,17 @@ EffectCyberJar:
     ble	.L_loop_2
     bl	ProcessCardActions
     ldr	r2, =EffectContext
-    ldr	r3, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r3, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
     lsr	r0, r0, #31
-    ldr	r4, =UnkRam_020204C7 - EffectContext
+    ldr	r4, =EffectContext_unk_7C7
     add	r1, r2, r4
     movs	r4, #0
     strb	r0, [r1, #0]
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     ldrb	r1, [r1, #0]
     mul	r1, r0
     add	r1, r1, r3
@@ -109,10 +109,10 @@ EffectCyberJar:
     .ltorg
 .L_skip_3:
     movs	r6, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r2, =0x000007C7
     add	r0, r5, r2
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     ldrb	r0, [r0, #0]
     mul	r0, r1
     add	r0, r0, r3
@@ -132,8 +132,8 @@ EffectCyberJar:
     mov	r1, sl
     mul	r1, r0
     add	r1, r6, r1
-    ldr	r3, =PlayerDuelData
-    ldr	r4, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r3, =Duelist
+    ldr	r4, =Duelist_deck
     add	r2, r3, r4
     add	r1, r1, r2
     ldrb	r5, [r1, #0]
@@ -147,7 +147,7 @@ EffectCyberJar:
     mul	r3, r2
     add	r2, r3, #0
     add	r1, r1, r2
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     add	r1, r1, r4
     ldrh	r1, [r1, #36]
     lsl	r1, r1, #17
@@ -220,11 +220,11 @@ EffectCyberJar:
     add	r6, #1
     cmp	r6, #4
     bgt	.L_skip_10
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r2, =0x000007C7
     mov	r4, r9
     add	r0, r4, r2
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     ldrb	r0, [r0, #0]
     mul	r0, r1
     add	r0, r0, r3
@@ -269,8 +269,8 @@ EffectCyberJar:
     ldrb	r1, [r3, #0]
     sub	r0, r0, r1
     strb	r0, [r3, #0]
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     ldrb	r4, [r3, #0]
     add	r1, r4, #0
     mul	r1, r0
@@ -287,7 +287,7 @@ EffectCyberJar:
     add	r1, r5, r4
     strb	r0, [r1, #0]
     strh	r7, [r6, #0]
-    ldr	r6, =UnkRam_0202787E - PlayerDuelData
+    ldr	r6, =UnkRam_0202787E - Duelist
     add	r2, r2, r6
     ldrb	r2, [r2, #0]
     lsl	r0, r2, #30

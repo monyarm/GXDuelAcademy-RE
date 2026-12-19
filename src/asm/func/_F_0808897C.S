@@ -16,7 +16,7 @@ F_0808897C:
     bne	.L_skip
     sub	r7, #2
 .L_skip:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r2, [r2, #0]
     lsl	r2, r2, #13
     lsr	r2, r2, #24
@@ -26,7 +26,7 @@ F_0808897C:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3

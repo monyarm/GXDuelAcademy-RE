@@ -30,7 +30,7 @@ EffectFusionFromGraveyard:
     b	.L_fail
 .L_not_flagged:
     ldr	r1, =EffectContext
-    ldr	r3, =0x000007C6       @ current step
+    ldr	r3, =EffectContext_unk_7C6       @ current step
     add	r0, r1, r3
     ldrb	r0, [r0, #0]
     sub	r0, #98               @ steps 98..128
@@ -118,7 +118,7 @@ EffectFusionFromGraveyard:
     lsl	r0, r7, #31
     lsr	r0, r0, #31
     ldr	r5, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r3, r6, #23
     lsr	r2, r3, #24
@@ -132,7 +132,7 @@ EffectFusionFromGraveyard:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -381,7 +381,7 @@ EffectFusionFromGraveyard:
     movs	r3, #1
     bl	RecordMonsterSet
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r2, [r7, #0]
     movs	r0, #127
     and	r0, r2
@@ -392,7 +392,7 @@ EffectFusionFromGraveyard:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -450,7 +450,7 @@ EffectFusionFromGraveyard:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_step98_bookkeeping:
-    ldr	r3, =PlayerDuelData   @ Fusion Summon counter? bits 5-11 of +0x16, capped at 127
+    ldr	r3, =Duelist   @ Fusion Summon counter? bits 5-11 of +0x16, capped at 127
     ldrh	r2, [r3, #22]
     lsl	r1, r2, #20
     lsr	r0, r1, #25
@@ -479,7 +479,7 @@ EffectFusionFromGraveyard:
     ldrh	r0, [r0, #0]
     cmp	r0, #4
     bne	.L_next_step97
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData       @ tutorial message already shown (bit 1)
+    ldr	r2, =UnkRam_0202787E - Duelist       @ tutorial message already shown (bit 1)
     add	r1, r3, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

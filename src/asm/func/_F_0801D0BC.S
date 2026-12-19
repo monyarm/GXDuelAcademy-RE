@@ -41,8 +41,8 @@ F_0801D0BC:
 .L_skip_2:
     cmp	r2, #0
     beq	.L_skip_4
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r4, #0
     mul	r1, r0
     add	r1, r1, r2
@@ -56,8 +56,8 @@ F_0801D0BC:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =Duelist
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r4
     add	r1, r1, r0
     ldr	r0, [r1, #0]

@@ -13,7 +13,7 @@ F_0806BDE8:
     lsr	r4, r0, #24
     lsr	r1, r1, #24
     mov	r9, r1
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldr	r0, =0x00005654
     add	r0, r0, r7
     mov	r8, r0

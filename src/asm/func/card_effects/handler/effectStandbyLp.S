@@ -16,7 +16,7 @@ EffectStandbyLp:
     b	.L_skip_12
 .L_skip_11:
     ldr	r3, =card_number_to_id
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     ldrh	r1, [r5, #0]
     lsl	r4, r1, #23
@@ -33,7 +33,7 @@ EffectStandbyLp:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	ip, r2
     mov	r2, ip
     mul	r2, r0
@@ -528,7 +528,7 @@ EffectStandbyLp:
     movs	r2, #0
     ldrb	r1, [r5, #0]
     lsl	r4, r1, #31
-    ldr	r6, =TargetSelect - PlayerDuelData
+    ldr	r6, =TargetSelect - Duelist
     add	r6, r8
     movs	r5, #11
 .L_loop_4:
@@ -611,7 +611,7 @@ EffectStandbyLp:
     movs	r2, #0
     ldrb	r1, [r5, #0]
     lsl	r4, r1, #31
-    ldr	r7, =TargetSelect - PlayerDuelData
+    ldr	r7, =TargetSelect - Duelist
     add	r7, r8
     movs	r6, #1
     movs	r5, #11

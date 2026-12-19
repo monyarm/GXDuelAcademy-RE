@@ -7,7 +7,7 @@ F_0806FA30:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #260
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r0, =0x0000566A
     add	r5, r4, r0
     ldrb	r1, [r5, #0]
@@ -110,7 +110,7 @@ F_0806FA30:
     movs	r3, #128
     mov	sl, r3
     lsr	r0, r6, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mov	r9, r3
     mov	r3, r9
     mul	r3, r0
@@ -296,7 +296,7 @@ F_0806FA30:
     .ltorg
 .L_skip_14:
     bl	CleanupCardActions
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r2, =0x0000566C
     add	r4, r5, r2
     ldrb	r0, [r4, #0]

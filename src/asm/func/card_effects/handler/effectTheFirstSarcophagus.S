@@ -19,14 +19,14 @@ EffectTheFirstSarcophagus:
     ldrh	r4, [r6, #0]
     lsl	r2, r4, #23
     lsr	r2, r2, #24
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r1, #127
     and	r1, r2
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3
@@ -37,7 +37,7 @@ EffectTheFirstSarcophagus:
     mov	r2, r8
     sub	r7, r0, r2
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     sub	r0, #118
@@ -80,7 +80,7 @@ EffectTheFirstSarcophagus:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, sl
@@ -139,7 +139,7 @@ EffectTheFirstSarcophagus:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, sl
@@ -195,7 +195,7 @@ EffectTheFirstSarcophagus:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, sl
@@ -236,7 +236,7 @@ EffectTheFirstSarcophagus:
     orr	r1, r0
     add	r0, r4, #0
     bl	F_080188AC
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r2, [r5, #36]
     lsl	r2, r2, #13
     lsr	r2, r2, #24
@@ -247,7 +247,7 @@ EffectTheFirstSarcophagus:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r4
@@ -286,7 +286,7 @@ EffectTheFirstSarcophagus:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r5, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r2, [r6, #0]
     lsl	r3, r2, #23
     lsr	r2, r3, #24
@@ -300,7 +300,7 @@ EffectTheFirstSarcophagus:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -371,7 +371,7 @@ EffectTheFirstSarcophagus:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, sl
@@ -414,7 +414,7 @@ EffectTheFirstSarcophagus:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, sl
@@ -448,7 +448,7 @@ EffectTheFirstSarcophagus:
     movs	r2, #1
     movs	r3, #5
     bl	RecordMonsterSet
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r2, [r4, #36]
     lsl	r2, r2, #13
     lsr	r2, r2, #24
@@ -459,7 +459,7 @@ EffectTheFirstSarcophagus:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5

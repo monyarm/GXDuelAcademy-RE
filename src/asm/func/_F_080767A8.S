@@ -14,9 +14,9 @@ F_080767A8:
     movs	r0, #255
     mov	r8, r0
     movs	r6, #0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
 .L_loop:
-    ldr	r1, =UnkRam_0202786B - PlayerDuelData
+    ldr	r1, =UnkRam_0202786B - Duelist
     add	r0, r7, r1
     add	r0, r6, r0
     ldrb	r4, [r0, #0]
@@ -40,7 +40,7 @@ F_080767A8:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r3, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r0, r1, r7

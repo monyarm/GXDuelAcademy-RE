@@ -22,12 +22,12 @@ SelectTargetDestroyAndDamage:
     and	r0, r1
     strb	r0, [r7, #8]
     movs	r5, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r8
     mov	ip, r1
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r0, r8
     mov	r9, r0
 .L_loop:
@@ -42,7 +42,7 @@ SelectTargetDestroyAndDamage:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r3, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     mov	r0, r8
@@ -78,12 +78,12 @@ SelectTargetDestroyAndDamage:
     movs	r4, #1
     neg	r4, r4
     movs	r5, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
-    ldr	r1, =UnkRam_0202786B - PlayerDuelData
+    ldr	r1, =UnkRam_0202786B - Duelist
     add	r1, r8
     mov	ip, r1
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r0, r8
     mov	r9, r0
 .L_loop_2:
@@ -98,7 +98,7 @@ SelectTargetDestroyAndDamage:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r3, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     mov	r0, r8
@@ -132,7 +132,7 @@ SelectTargetDestroyAndDamage:
     bne	.L_skip_5
 .L_skip_7:
     movs	r5, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     mov	r9, r5
 .L_loop_4:
@@ -140,7 +140,7 @@ SelectTargetDestroyAndDamage:
     mov	r6, r9
 .L_loop_3:
     add	r0, r4, r6
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r8
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -152,7 +152,7 @@ SelectTargetDestroyAndDamage:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r8
@@ -196,7 +196,7 @@ SelectTargetDestroyAndDamage:
     and	r0, r1
     strb	r0, [r7, #8]
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r7, [r7, #0]
     lsl	r2, r7, #23
     lsr	r1, r2, #24
@@ -210,7 +210,7 @@ SelectTargetDestroyAndDamage:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -266,7 +266,7 @@ SelectTargetDestroyAndDamage:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_13
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r1, [r0, #0]

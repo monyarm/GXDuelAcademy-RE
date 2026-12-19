@@ -14,7 +14,7 @@ EffectTakeControl:
     cmp	r5, #1
     bne	.L_skip
     ldrb	r0, [r4, #9]
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     bl	F_0806149C
     cmp	r0, #0
     bne	.L_skip
@@ -56,7 +56,7 @@ EffectTakeControl:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6

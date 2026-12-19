@@ -14,7 +14,7 @@ F_0802F73C:
     mov	ip, r1
     mov	r9, ip
     ldr	r3, =card_number_to_id
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     movs	r4, #127
     and	r0, r4
     lsl	r1, r0, #2
@@ -26,7 +26,7 @@ F_0802F73C:
     mov	r5, sl
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r5, r1, r2
@@ -93,7 +93,7 @@ F_0802F73C:
     mov	r2, sl
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r1, r8
@@ -227,7 +227,7 @@ F_0802F73C:
     add	r0, r7, #0
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r8, r1

@@ -84,13 +84,13 @@ F_080AE8F4:
     bge	.L_loop_2
 .L_skip_8:
     ldr	r1, =CardListData
-    ldr	r2, =CardListData_unk_E184_0
+    ldr	r2, =CARD_LIST_HALF_SIZE + CardListHalf_unk_70C0_0
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
     lsr	r0, r0, #24
     lsl	r0, r0, #1
-    ldr	r4, =CardListData_unk_8384
+    ldr	r4, =CARD_LIST_HALF_SIZE + CardListHalf_unk_12C0
     add	r1, r1, r4
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

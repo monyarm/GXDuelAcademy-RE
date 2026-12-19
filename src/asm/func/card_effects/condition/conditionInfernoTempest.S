@@ -14,7 +14,7 @@ ConditionInfernoTempest:
     lsr	r0, r0, #26
     cmp	r0, #20
     bne	.L_skip
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrb	r2, [r5, #6]
     movs	r0, #127
     and	r0, r2
@@ -26,7 +26,7 @@ ConditionInfernoTempest:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

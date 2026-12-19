@@ -14,8 +14,8 @@ F_0800FBDC:
     bge	.L_skip
     movs	r7, #0
 .L_skip:
-    ldr	r5, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mov	sl, r0
     mov	r1, r8
     mul	r1, r0
@@ -29,7 +29,7 @@ F_0800FBDC:
     add	r7, r0, #0
 .L_skip_2:
     add	r0, r6, #0
-    bl	F_0800F174
+    bl	ResetCardStats
     add	r0, r6, #0
     movs	r1, #1
     bl	F_0800E194
@@ -76,8 +76,8 @@ F_0800FBDC:
     cmp	r4, r7
     bgt	.L_loop
 .L_skip_3:
-    ldr	r5, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mov	r9, r0
     mov	r2, r8
     mul	r2, r0
@@ -94,7 +94,7 @@ F_0800FBDC:
     orr	r0, r1
     strh	r0, [r4, #28]
     add	r2, r7, r2
-    ldr	r1, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r1, =Duelist_deck
     add	r0, r5, r1
     add	r2, r2, r0
     strb	r6, [r2, #0]
@@ -165,7 +165,7 @@ F_0800FBDC:
     and	r0, r6
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5

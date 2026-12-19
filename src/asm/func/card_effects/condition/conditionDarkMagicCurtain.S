@@ -4,11 +4,11 @@ ConditionDarkMagicCurtain:
     push	{r4, r5, r6, lr}
     add	r4, r0, #0
     add	r5, r1, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r0, [r4, #0]
     lsl	r1, r0, #31
     lsr	r0, r1, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r0, r0, r3
     ldr	r6, =0x00002AA5

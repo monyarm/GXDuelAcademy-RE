@@ -13,7 +13,7 @@ ConditionInspection:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldrh	r2, [r5, #0]
     lsl	r4, r2, #23
     lsr	r1, r4, #24
@@ -29,7 +29,7 @@ ConditionInspection:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0
@@ -64,7 +64,7 @@ ConditionInspection:
     lsl	r0, r1, #27
     cmp	r0, #0
     bge	.L_skip_6
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r7, r1
     ldrb	r2, [r0, #0]
     lsl	r0, r2, #30

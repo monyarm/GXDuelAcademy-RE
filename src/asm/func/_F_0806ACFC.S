@@ -3,7 +3,7 @@
 F_0806ACFC:
     push	{r4, r5, lr}
     sub	sp, #256
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005641
     add	r1, r2, r0
     movs	r0, #4
@@ -11,7 +11,7 @@ F_0806ACFC:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r3, =UnkRam_020278A6 - Duelist
     add	r1, r2, r3
     movs	r0, #1
     strh	r0, [r1, #0]
@@ -28,7 +28,7 @@ F_0806ACFC:
     ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r3, =UnkRam_020278A6 - Duelist
     add	r0, r2, r3
     strh	r1, [r0, #0]
     movs	r0, #1

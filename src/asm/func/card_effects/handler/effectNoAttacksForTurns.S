@@ -22,7 +22,7 @@ EffectNoAttacksForTurns:
     add	r0, r2, #0
     bl	F_08022084
     ldr	r3, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r1, [r6, #0]
     lsl	r2, r1, #23
     lsr	r1, r2, #24
@@ -36,7 +36,7 @@ EffectNoAttacksForTurns:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -71,7 +71,7 @@ EffectNoAttacksForTurns:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r7

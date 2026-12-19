@@ -14,7 +14,7 @@ ConditionRecycle:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldrh	r0, [r5, #0]
     lsl	r4, r0, #23
     lsr	r1, r4, #24
@@ -30,7 +30,7 @@ ConditionRecycle:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r1, r6
@@ -59,7 +59,7 @@ ConditionRecycle:
     lsl	r0, r1, #27
     cmp	r0, #0
     bge	.L_skip
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r6, r1
     ldrb	r2, [r0, #0]
     lsl	r0, r2, #30

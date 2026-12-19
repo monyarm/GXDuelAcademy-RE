@@ -9,7 +9,7 @@ EffectSearchOnSummon:
     sub	sp, #128
     add	r6, r0, #0
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     sub	r0, #123
@@ -37,7 +37,7 @@ EffectSearchOnSummon:
     lsr	r0, r0, #31
     ldr	r1, =card_number_to_id
     mov	r9, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r8, r1
     ldrh	r1, [r6, #0]
     lsl	r3, r1, #23
@@ -54,7 +54,7 @@ EffectSearchOnSummon:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r1, r7
     add	r2, r2, r1
     add	r2, r8
@@ -206,7 +206,7 @@ EffectSearchOnSummon:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r5, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r3, r6, #23
     lsr	r2, r3, #24
@@ -220,7 +220,7 @@ EffectSearchOnSummon:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4

@@ -22,9 +22,9 @@ F_0801CB00:
     beq	.L_skip
     cmp	r0, #2
     beq	.L_skip_2
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     add	r0, r2, #0
     mul	r0, r1
     mov	r3, ip
@@ -55,7 +55,7 @@ F_0801CB00:
 .L_skip_8:
     cmp	r2, #0
     bne	.L_skip_10
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldrb	r3, [r1, #27]
     lsr	r2, r3, #7
     movs	r0, #63
@@ -146,7 +146,7 @@ F_0801CB00:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r1, r2, #0
     mul	r1, r0
     add	r1, r1, r3
@@ -238,7 +238,7 @@ F_0801CB00:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, ip

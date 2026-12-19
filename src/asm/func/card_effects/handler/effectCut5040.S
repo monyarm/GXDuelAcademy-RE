@@ -51,7 +51,7 @@ EffectCut5040:
     ldrb	r0, [r6, #0]
     lsl	r4, r0, #31
     lsr	r0, r4, #31
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r3, r6, #23
     lsr	r2, r3, #24
@@ -65,7 +65,7 @@ EffectCut5040:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r5

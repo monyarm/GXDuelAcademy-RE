@@ -11,7 +11,7 @@ F_0801BA28:
     movs	r1, #127
     and	r1, r2
     ldrh	r2, [r4, #4]
-    bl	F_0800E11C
+    bl	ClearCardFlag
     movs	r0, #145
     lsl	r0, r0, #4
     add	r4, r4, r0

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/CardStats.h"
 
 extern u32 card_frame_palettes_effect;
 
@@ -28,7 +29,7 @@ s32 F_080DD7C4(u16 a0)
       return &card_frame_palettes_trap;
 
     default:
-      new_var = ((u32) (v0 & (192 << 12))) >> 18;
+      new_var = CARD_STATS_CATEGORY(v0);
       switch (new_var)
     {
       case 1:

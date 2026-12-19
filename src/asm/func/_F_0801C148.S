@@ -22,11 +22,11 @@ F_0801C148:
     mov	r1, ip
     ldrh	r1, [r1, #4]
     str	r1, [sp, #8]
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     lsl	r1, r5, #2
     add	r1, r1, r5
     lsl	r1, r1, #4
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	r6, r8
     mul	r6, r0
     add	r0, r6, #0
@@ -94,10 +94,10 @@ F_0801C148:
     ldr	r0, [sp, #8]
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r0, r3, r5
     lsl	r0, r0, #4
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	r3, r8
     mul	r3, r1
     add	r1, r3, #0
@@ -122,7 +122,7 @@ F_0801C148:
     strb	r0, [r2, #0]
 .L_skip_6:
     add	r0, r7, #0
-    bl	F_0800E2E4
+    bl	RefreshCardStats
     movs	r0, #2
     neg	r0, r0
     ldr	r2, [sp, #0]
@@ -181,11 +181,11 @@ F_0801C148:
     orr	r1, r0
     str	r1, [sp, #4]
 .L_skip_10:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r3, sl
     add	r0, r3, r5
     lsl	r0, r0, #4
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	r6, r8
     mul	r6, r1
     add	r1, r6, #0

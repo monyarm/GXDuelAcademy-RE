@@ -28,8 +28,8 @@ F_080762D8:
     orr	r0, r1
     strb	r0, [r7, #3]
     mov	r8, r6
-    ldr	r5, =PlayerDuelData
-    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
+    ldr	r5, =Duelist
+    ldr	r0, =DUELIST_SIZE + Duelist_slots_used
     add	r3, r5, r0
     ldrb	r1, [r3, #0]
     lsr	r2, r1, #7
@@ -60,10 +60,10 @@ F_080762D8:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r3, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
@@ -108,7 +108,7 @@ F_080762D8:
     mov	r0, r9
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r0, =UnkRam_02024D74 - PlayerDuelData
+    ldr	r0, =DUELIST_SIZE + Duelist_hand_count_hi
     add	r1, r5, r0
     movs	r0, #63
     ldrb	r1, [r1, #0]
@@ -131,7 +131,7 @@ F_080762D8:
 .L_skip_8:
     movs	r0, #0
     mov	r8, r0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r9, r1
     ldr	r0, =card_number_to_id
     mov	sl, r0
@@ -139,7 +139,7 @@ F_080762D8:
     lsl	r1, r1, #4
     add	r3, r1, #0
 .L_loop_3:
-    ldr	r0, =UnkRam_0202786B - PlayerDuelData
+    ldr	r0, =UnkRam_0202786B - Duelist
     add	r0, r9
     add	r0, r8
     ldrb	r4, [r0, #0]
@@ -166,7 +166,7 @@ F_080762D8:
     add	r0, r0, r5
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r9

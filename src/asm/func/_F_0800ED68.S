@@ -9,7 +9,7 @@ F_0800ED68:
     lsr	r0, r0, #16
     mov	r8, r0
     bl	F_0800EAC4
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r1, #127
     mov	r0, r8
     and	r1, r0
@@ -21,7 +21,7 @@ F_0800ED68:
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r0
     add	r0, r2, r1
     add	r0, r0, r4
@@ -87,7 +87,7 @@ F_0800ED68:
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     add	r5, r0, #0
     mul	r5, r1
     add	r3, r4, r5
@@ -136,7 +136,7 @@ F_0800ED68:
     movs	r3, #1
     add	ip, r3
 .L_skip_3:
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r1, #127
     mov	r5, r8
     and	r1, r5
@@ -147,7 +147,7 @@ F_0800ED68:
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r0
     add	r0, r2, r1
     add	r0, r0, r4

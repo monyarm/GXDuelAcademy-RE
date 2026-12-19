@@ -12,7 +12,7 @@ EffectPatroid:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     sub	r0, #124
@@ -73,7 +73,7 @@ EffectPatroid:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r6, [r0, #0]
@@ -107,7 +107,7 @@ EffectPatroid:
     b	.L_skip_7
 .L_case_3:
     ldr	r4, =str_you_will_see_the_details_of_the_card_5_s_2
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r2, [r5, #9]
     movs	r0, #127
     and	r0, r2
@@ -118,7 +118,7 @@ EffectPatroid:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

@@ -23,7 +23,7 @@ F_08078450:
     movs	r3, #0
     bl	F_0801A36C
 .L_skip:
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r0, =0x00005669
     add	r1, r1, r0
     movs	r0, #2

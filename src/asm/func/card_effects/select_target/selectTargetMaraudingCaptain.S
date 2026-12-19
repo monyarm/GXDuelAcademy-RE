@@ -37,11 +37,11 @@ SelectTargetMaraudingCaptain:
     cmp	r0, #0
     beq	.L_skip_6
     movs	r6, #0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldrb	r3, [r5, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r4
     add	r1, r1, r7
@@ -61,7 +61,7 @@ SelectTargetMaraudingCaptain:
     lsr	r0, r0, #31
     mul	r0, r7
     add	r0, r6, r0
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, r8
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -135,7 +135,7 @@ SelectTargetMaraudingCaptain:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r2, =0x00005668
     add	r0, r0, r2
     ldrb	r4, [r0, #0]

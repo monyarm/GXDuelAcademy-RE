@@ -14,7 +14,7 @@ F_08077F68:
     lsr	r1, r1, #24
     movs	r0, #0
     bl	F_0806C578
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r0, =0x00005669
     add	r1, r1, r0
     movs	r0, #2

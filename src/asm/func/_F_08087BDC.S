@@ -5,7 +5,7 @@ F_08087BDC:
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     ldr	r1, =CardListData
-    ldr	r2, =CardListData_unk_70C0_0
+    ldr	r2, =CardListHalf_unk_70C0_0
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20

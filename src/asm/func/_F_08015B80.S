@@ -7,7 +7,7 @@ F_08015B80:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #4
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     movs	r2, #127
     and	r2, r0
     lsl	r1, r2, #2
@@ -16,7 +16,7 @@ F_08015B80:
     movs	r1, #128
     and	r1, r0
     asr	r1, r1, #7
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     add	r2, r1, #0
     mul	r2, r7
     add	r0, r3, r2
@@ -73,7 +73,7 @@ F_08015B80:
     add	r3, #2
     add	r4, #1
     mov	r6, sl
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mov	r0, r8
     mul	r0, r7
     ldr	r1, [sp, #0]

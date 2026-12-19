@@ -16,7 +16,7 @@ EffectThunderDragon:
     b	.L_skip_2
 .L_skip:
     ldr	r4, =EffectContext
-    ldr	r3, =0x000007C6
+    ldr	r3, =EffectContext_unk_7C6
     add	r2, r4, r3
     ldrb	r0, [r2, #0]
     cmp	r0, #127
@@ -32,7 +32,7 @@ EffectThunderDragon:
     beq	.L_skip_6
     b	.L_skip_2
 .L_skip_6:
-    ldr	r1, =UnkRam_020204C7 - EffectContext
+    ldr	r1, =EffectContext_unk_7C7
     add	r0, r4, r1
     movs	r1, #2
     strb	r1, [r0, #0]
@@ -41,11 +41,11 @@ EffectThunderDragon:
     strb	r0, [r2, #0]
 .L_skip_3:
     movs	r4, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r0, r0, r1
     ldrh	r0, [r0, #28]
@@ -67,7 +67,7 @@ EffectThunderDragon:
     lsr	r0, r2, #31
     mul	r0, r6
     add	r0, r4, r0
-    ldr	r3, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r3, =Duelist_deck
     add	r1, r7, r3
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -89,7 +89,7 @@ EffectThunderDragon:
     bne	.L_skip_8
     strb	r3, [r5, #9]
     ldr	r1, =EffectContext
-    ldr	r2, =UnkRam_020204C7 - EffectContext
+    ldr	r2, =EffectContext_unk_7C7
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #2

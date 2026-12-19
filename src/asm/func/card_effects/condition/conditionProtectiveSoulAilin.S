@@ -3,7 +3,7 @@
 ConditionProtectiveSoulAilin:
     push	{r4, r5, r6, lr}
     add	r6, r0, #0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r0, [r6, #0]
     lsl	r5, r0, #23
     lsr	r1, r5, #24
@@ -18,7 +18,7 @@ ConditionProtectiveSoulAilin:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

@@ -12,7 +12,7 @@ EffectDraw:
     b	.L_skip_2
 .L_skip:
     ldr	r3, =card_number_to_id
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     ldrh	r1, [r5, #0]
     lsl	r2, r1, #23
@@ -27,7 +27,7 @@ EffectDraw:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, ip

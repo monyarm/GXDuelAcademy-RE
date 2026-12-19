@@ -41,7 +41,7 @@ SelectTargetSpell:
     cmp	r0, #0
     beq	.L_skip_3
     movs	r7, #0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r9, r2
 .L_loop_2:
     movs	r6, #5
@@ -117,7 +117,7 @@ SelectTargetSpell:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

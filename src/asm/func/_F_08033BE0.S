@@ -9,12 +9,12 @@ F_08033BE0:
     add	r7, r0, #0
     movs	r4, #0
     movs	r5, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
     ldrb	r3, [r7, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	sl, r1
     mov	r1, sl
     mul	r1, r0
@@ -26,7 +26,7 @@ F_08033BE0:
     cmp	r4, r0
     bge	.L_skip
     mov	r6, sl
-    ldr	r0, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r0, =Duelist_graveyard
     add	r0, r9
     mov	r8, r0
     ldr	r1, =0x0000129B
@@ -56,7 +56,7 @@ F_08033BE0:
     lsr	r0, r0, #31
     mul	r0, r6
     add	r2, r2, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r2, r2, r0
     ldrh	r2, [r2, #36]
     lsl	r0, r2, #17

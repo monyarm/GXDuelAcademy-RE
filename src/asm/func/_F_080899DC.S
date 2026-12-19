@@ -45,8 +45,8 @@ F_080899DC:
     ldr	r3, =str_practical_exam_1_battle
     bl	F_080E03B8
     add	r7, #24
-    ldr	r3, =PlayerDuelData
-    ldr	r4, =0x00002B14
+    ldr	r3, =Duelist
+    ldr	r4, =DUELIST_SIZE + Duelist_unk_C
     add	r0, r3, r4
     ldr	r5, [r0, #0]
     mov	r8, r5
@@ -150,7 +150,7 @@ F_080899DC:
     ldr	r0, [sp, #0]
     add	r0, r0, r5
     str	r0, [sp, #0]
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00002B1A
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
@@ -303,7 +303,7 @@ F_080899DC:
     add	r3, r4, #0
     bl	F_080E03B8
     add	r7, #24
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldrh	r0, [r0, #20]
     lsl	r0, r0, #18
     lsr	r5, r0, #25
@@ -418,7 +418,7 @@ F_080899DC:
     add	r3, r4, #0
     bl	F_080E03B8
     add	r7, #24
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r0, [r0, #20]
     lsl	r0, r0, #11
     lsr	r5, r0, #25
@@ -533,10 +533,10 @@ F_080899DC:
     add	r3, r4, #0
     bl	F_080E03B8
     add	r7, #24
-    ldr	r0, =PlayerDuelData
-    ldr	r2, =0x00002B10
+    ldr	r0, =Duelist
+    ldr	r2, =DUELIST_SIZE + Duelist_unk_8
     add	r1, r0, r2
-    ldr	r3, =0x00002B14
+    ldr	r3, =DUELIST_SIZE + Duelist_unk_C
     add	r0, r0, r3
     ldr	r1, [r1, #0]
     ldr	r0, [r0, #0]
@@ -655,7 +655,7 @@ F_080899DC:
     add	r3, r4, #0
     bl	F_080E03B8
     add	r7, #24
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldrh	r0, [r0, #22]
     lsl	r0, r0, #20
     lsr	r5, r0, #25
@@ -810,7 +810,7 @@ F_080899DC:
     add	r3, r4, #0
     bl	F_080E03B8
     add	r7, #24
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldrb	r0, [r1, #23]
     lsr	r2, r0, #4
     movs	r0, #7
@@ -929,7 +929,7 @@ F_080899DC:
     add	r3, r4, #0
     bl	F_080E03B8
     add	r7, #24
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldrh	r0, [r0, #24]
     lsl	r0, r0, #22
     lsr	r5, r0, #25

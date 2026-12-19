@@ -3,8 +3,8 @@
 ConditionEarthquake:
     push	{r4, r5, r6, r7, lr}
     movs	r5, #0
-    ldr	r6, =PlayerDuelData
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r6, =Duelist
+    ldr	r0, =TargetSelect - Duelist
     add	r7, r6, r0
 .L_loop_4:
     movs	r4, #0
@@ -21,7 +21,7 @@ ConditionEarthquake:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r6

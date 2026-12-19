@@ -14,7 +14,7 @@ EffectBackupSoldier:
     movs	r4, #0
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     movs	r6, #127
 .L_loop:
     add	r0, r5, #0
@@ -27,7 +27,7 @@ EffectBackupSoldier:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r3, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r7

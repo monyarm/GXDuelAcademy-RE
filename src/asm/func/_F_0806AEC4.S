@@ -5,7 +5,7 @@ F_0806AEC4:
     mov	r7, r8
     push	{r7}
     add	r3, r0, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r0, =0x00005644
     add	r5, r1, r0
     ldrh	r2, [r5, #0]
@@ -147,7 +147,7 @@ F_0806AEC4:
     cmp	r6, r1
     blt	.L_loop_2
 .L_skip_10:
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r4, =0x00005644
     add	r0, r5, r4
     ldrh	r1, [r0, #0]

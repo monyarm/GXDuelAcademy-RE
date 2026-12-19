@@ -3,8 +3,8 @@
 F_0806DF2C:
     push	{lr}
     sub	sp, #8
-    ldr	r2, =PlayerDuelData
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r0, r2
     sub	r1, #100

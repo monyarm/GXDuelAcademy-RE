@@ -22,7 +22,7 @@ F_08009EE8:
     add	r0, r1, #0
     bl	F_08091FCC
     lsl	r0, r0, #16
-    ldr	r3, =table_17D5F74
+    ldr	r3, =field_zone_cells
     lsl	r1, r6, #4
     sub	r1, r1, r6
     add	r1, r1, r5

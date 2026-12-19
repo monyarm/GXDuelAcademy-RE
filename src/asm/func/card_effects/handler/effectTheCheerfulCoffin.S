@@ -12,7 +12,7 @@ EffectTheCheerfulCoffin:
     b	.L_skip_2
 .L_skip:
     ldr	r6, =EffectContext
-    ldr	r0, =0x000007C6
+    ldr	r0, =EffectContext_unk_7C6
     add	r2, r6, r0
     ldrb	r0, [r2, #0]
     cmp	r0, #126
@@ -30,7 +30,7 @@ EffectTheCheerfulCoffin:
     beq	.L_skip_7
     b	.L_skip_2
 .L_skip_7:
-    ldr	r1, =UnkRam_020204C7 - EffectContext
+    ldr	r1, =EffectContext_unk_7C7
     add	r0, r6, r1
     movs	r1, #3
     strb	r1, [r0, #0]
@@ -38,7 +38,7 @@ EffectTheCheerfulCoffin:
     sub	r0, #1
     strb	r0, [r2, #0]
 .L_skip_6:
-    ldr	r0, =UnkRam_020204C7 - EffectContext
+    ldr	r0, =EffectContext_unk_7C7
     add	r4, r6, r0
     ldrb	r0, [r4, #0]
     cmp	r0, #0
@@ -86,7 +86,7 @@ EffectTheCheerfulCoffin:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r1, =0x00005668
     add	r0, r3, r1
     ldrb	r4, [r0, #0]
@@ -96,7 +96,7 @@ EffectTheCheerfulCoffin:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3
@@ -120,7 +120,7 @@ EffectTheCheerfulCoffin:
     add	r1, r4, #0
     movs	r2, #0
     bl	F_08019598
-    ldr	r0, =UnkRam_020204C7 - EffectContext
+    ldr	r0, =EffectContext_unk_7C7
     add	r1, r6, r0
     ldrb	r0, [r1, #0]
     sub	r0, #1

@@ -11,7 +11,7 @@ ConditionWaveMotionCannon:
     and	r0, r1
     cmp	r0, #12
     bne	.L_skip
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldrh	r2, [r4, #0]
     lsl	r3, r2, #23
     lsr	r1, r3, #24
@@ -27,7 +27,7 @@ ConditionWaveMotionCannon:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	ip, r2
     mov	r2, ip
     mul	r2, r0
@@ -40,7 +40,7 @@ ConditionWaveMotionCannon:
     add	r0, r5, #0
     and	r0, r1
     lsl	r0, r0, #16
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r1, r6, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30

@@ -5,11 +5,11 @@ ConditionHandNotEmpty:
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0
     movs	r4, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r0, [r6, #0]
     lsl	r5, r0, #31
     lsr	r0, r5, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	ip, r1
     mov	r1, ip
     mul	r1, r0

@@ -18,12 +18,12 @@ F_0801BDB4:
     movs	r4, #127
     add	r1, r5, #0
     and	r1, r4
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     mov	ip, r7
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #4
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     mov	r1, ip
@@ -137,7 +137,7 @@ F_0801BDB4:
     ldrh	r1, [r4, #4]
     add	r0, r5, #0
     bl	F_0800E38C
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r5
     lsl	r2, r0, #2
@@ -147,7 +147,7 @@ F_0801BDB4:
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r3
@@ -187,10 +187,10 @@ F_0801BDB4:
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     add	r1, r1, r4
     ldrh	r2, [r1, #56]
     lsl	r0, r2, #24
@@ -223,8 +223,8 @@ F_0801BDB4:
     mul	r0, r4
     add	r0, #5
     add	r0, r1, r0
-    ldr	r4, =PlayerDuelData
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r4, =Duelist
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r4, r2
     add	r1, r0, r1
     ldrb	r0, [r1, #0]
@@ -253,7 +253,7 @@ F_0801BDB4:
     ldr	r2, [sp, #28]
     cmp	r2, #0
     bne	.L_skip_7
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r5
     lsl	r1, r0, #2
@@ -263,7 +263,7 @@ F_0801BDB4:
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -388,7 +388,7 @@ F_0801BDB4:
     and	r6, r2
     orr	r6, r0
     str	r6, [sp, #8]
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     and	r1, r5
     lsl	r0, r1, #2
     add	r0, r0, r1
@@ -397,7 +397,7 @@ F_0801BDB4:
     and	r5, r1
     lsl	r1, r5, #16
     lsr	r1, r1, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3

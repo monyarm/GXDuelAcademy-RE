@@ -14,10 +14,10 @@ F_08071BA0:
     mov	r1, sp
     add	r1, #28
     str	r1, [sp, #40]
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r9, r2
 .L_loop:
-    ldr	r0, =UnkRam_0202786B - PlayerDuelData
+    ldr	r0, =UnkRam_0202786B - Duelist
     add	r0, r9
     add	r0, r6, r0
     ldrb	r4, [r0, #0]
@@ -29,7 +29,7 @@ F_08071BA0:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r9
@@ -73,11 +73,11 @@ F_08071BA0:
     movs	r1, #12
     bl	FastClearMemory
     mov	r4, r8
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r0, #127
     mov	r9, r0
     movs	r6, #128
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	sl, r1
 .L_loop_2:
     add	r0, r4, #0
@@ -172,7 +172,7 @@ F_08071BA0:
     movs	r1, #11
     mul	r0, r1
     add	r2, r2, r0
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r0, r5, r1
     add	r2, r2, r0
     movs	r0, #255
@@ -249,7 +249,7 @@ F_08071BA0:
     movs	r1, #11
     mul	r0, r1
     add	r2, r2, r0
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r0, r5, r1
     add	r2, r2, r0
     movs	r0, #255
@@ -296,11 +296,11 @@ F_08071BA0:
     b	.L_loop_2
 .L_skip_4:
     movs	r6, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r9, r1
     ldr	r2, [sp, #40]
     mov	ip, r2
-    ldr	r3, =TargetSelect - PlayerDuelData
+    ldr	r3, =TargetSelect - Duelist
     add	r3, r9
     mov	sl, r3
 .L_loop_4:
@@ -329,7 +329,7 @@ F_08071BA0:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r2, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     mov	r0, r9

@@ -38,18 +38,18 @@ F_0806FE4C:
     ldrb	r0, [r0, #4]
     cmp	r7, r0
     bge	.L_skip_4
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mov	sl, r3
     mov	r0, r8
     mul	r0, r3
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r0, r0, r1
     str	r0, [sp, #12]
 .L_loop_3:
     movs	r6, #1
     neg	r6, r6
     movs	r5, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r2, sl
     ldr	r3, [sp, #12]
     ldr	r0, [r3, #28]
@@ -61,7 +61,7 @@ F_0806FE4C:
     mov	r0, r8
     mul	r0, r2
     add	r0, r5, r0
-    ldr	r2, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r2, =Duelist_graveyard
     add	r1, r1, r2
     add	r4, r0, r1
     ldrb	r2, [r4, #0]
@@ -90,8 +90,8 @@ F_0806FE4C:
     bne	.L_loop
 .L_skip_6:
     add	r5, r3, #0
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r2, =DUELIST_SIZE
     mov	r0, r8
     mul	r0, r2
     add	r0, r0, r1

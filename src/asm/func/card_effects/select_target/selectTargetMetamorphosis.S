@@ -64,7 +64,7 @@ SelectTargetMetamorphosis:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     mov	r9, r4
     ldr	r0, =0x00005668
     add	r0, r9
@@ -77,7 +77,7 @@ SelectTargetMetamorphosis:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r1, r7, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r9
@@ -100,7 +100,7 @@ SelectTargetMetamorphosis:
     lsl	r1, r1, #4
     movs	r5, #128
     lsr	r2, r3, #31
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r2, r3
     add	r1, r1, r2
     add	r1, r9
@@ -136,7 +136,7 @@ SelectTargetMetamorphosis:
     lsr	r3, r3, #24
     and	r5, r3
     lsr	r1, r5, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r9
@@ -173,7 +173,7 @@ SelectTargetMetamorphosis:
     lsl	r0, r2, #31
     lsr	r0, r0, #31
     ldr	r5, =card_number_to_id
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r3, r6, #23
     lsr	r2, r3, #24
@@ -187,7 +187,7 @@ SelectTargetMetamorphosis:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r7

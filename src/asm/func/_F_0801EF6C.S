@@ -26,8 +26,8 @@ F_0801EF6C:
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r1, r1, r2
     movs	r0, #1
     ldrb	r2, [r1, #0]

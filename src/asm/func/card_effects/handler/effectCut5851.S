@@ -18,8 +18,8 @@ EffectCut5851:
     movs	r3, #0
 .L_loop_2:
     movs	r4, #0
-    ldr	r5, =PlayerDuelData
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =Duelist
+    ldr	r6, =DUELIST_SIZE
     add	r2, r3, #0
     mul	r2, r6
     add	r1, r2, r5
@@ -36,7 +36,7 @@ EffectCut5851:
     add	r6, r1, #0
 .L_loop:
     add	r0, r4, r7
-    ldr	r2, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -46,7 +46,7 @@ EffectCut5851:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r1, r3, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5

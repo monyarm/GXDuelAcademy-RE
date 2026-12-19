@@ -2,8 +2,8 @@
 .thumb
 F_0806652C:
     push	{r4, lr}
-    ldr	r3, =PlayerDuelData
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r3, =Duelist
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r1, r3, r0
     movs	r0, #2
     ldrb	r2, [r1, #0]
@@ -89,7 +89,7 @@ F_0806652C:
     and	r1, r2
     orr	r1, r0
     strh	r1, [r3, #0]
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r0, =0x00005634
     add	r2, r3, r0
     ldr	r0, [r2, #0]

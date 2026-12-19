@@ -17,7 +17,7 @@ F_080376F4:
     ble	.L_skip_3
     ldr	r0, =card_number_to_id
     mov	sl, r0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r9, r1
     mov	r5, r8
     add	r6, r7, #0
@@ -32,7 +32,7 @@ F_080376F4:
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r9
@@ -98,7 +98,7 @@ F_080376F4:
     bge	.L_skip_2
     ldr	r0, =card_number_to_id
     mov	ip, r0
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
 .L_loop_3:
     movs	r3, #0
     mov	r1, r8
@@ -113,7 +113,7 @@ F_080376F4:
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r5

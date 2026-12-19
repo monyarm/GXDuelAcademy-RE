@@ -10,7 +10,7 @@ CanTargetElementalHeroThunderGiant:
     lsl	r1, r1, #16
     lsr	r4, r1, #16
     str	r4, [sp, #0]
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r9, r1
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23
@@ -27,7 +27,7 @@ CanTargetElementalHeroThunderGiant:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r1, r7
     add	r2, r2, r1
     movs	r3, #40

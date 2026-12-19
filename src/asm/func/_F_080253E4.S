@@ -23,8 +23,8 @@ F_080253E4:
     ldrb	r1, [r1, #3]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30
@@ -34,7 +34,7 @@ F_080253E4:
     b	.L_skip_4
     .ltorg
 .L_skip:
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005641
     add	r0, r1, r2
     ldrb	r2, [r0, #0]
@@ -57,7 +57,7 @@ F_080253E4:
     .ltorg
 .L_skip_5:
     ldr	r1, =EffectContext
-    ldr	r2, =0x000007BC
+    ldr	r2, =EffectContext_unk_7BC_0
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14

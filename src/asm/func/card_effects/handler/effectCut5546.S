@@ -17,8 +17,8 @@ EffectCut5546:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r5, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mov	r4, r8
     mul	r4, r0
     add	r1, r4, r5
@@ -32,7 +32,7 @@ EffectCut5546:
     bl	CleanupCardActions
     cmp	r6, #0
     beq	.L_skip_2
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r0, r5, r1
     add	r4, r4, r0
     add	r5, r6, #0

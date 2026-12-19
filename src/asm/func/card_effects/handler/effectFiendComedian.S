@@ -14,7 +14,7 @@ EffectFiendComedian:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -23,13 +23,13 @@ EffectFiendComedian:
     beq	.L_skip_4
     b	.L_skip_2
 .L_skip_4:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r5, [r5, #0]
     lsl	r3, r5, #31
     lsr	r1, r3, #31
     movs	r0, #1
     sub	r0, r0, r1
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r0, r2
     ldr	r0, [r0, #28]
@@ -49,13 +49,13 @@ EffectFiendComedian:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     movs	r1, #1
     sub	r1, r1, r0
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r8, r2
     mov	r0, r8
     mul	r0, r1
@@ -64,7 +64,7 @@ EffectFiendComedian:
     lsl	r0, r0, #12
     lsr	r6, r0, #25
     bl	CleanupCardActions
-    ldr	r1, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r1, =UnkRam_020278A6 - Duelist
     add	r0, r7, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -72,7 +72,7 @@ EffectFiendComedian:
     movs	r4, #0
     cmp	r4, r6
     bge	.L_skip_8
-    ldr	r2, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r2, =Duelist_graveyard
     add	r7, r7, r2
 .L_loop:
     ldrb	r1, [r5, #0]
@@ -80,7 +80,7 @@ EffectFiendComedian:
     lsr	r0, r0, #31
     movs	r1, #1
     sub	r1, r1, r0
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r4, r0
     add	r0, r0, r7

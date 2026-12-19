@@ -10,9 +10,9 @@ F_08072378:
     add	r0, r4, #0
     movs	r1, #48
     bl	FastClearMemory
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     add	r0, r6, #0
     mul	r0, r1
     add	r0, ip
@@ -124,7 +124,7 @@ F_08072378:
 .L_skip_4:
     add	r7, #80
     add	r5, #1
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     add	r0, r6, #0
     mul	r0, r1
     add	r0, ip

@@ -16,7 +16,7 @@ EffectHeartOfTheUnderdog:
     cmp	r0, r1
     bne	.L_skip
     ldr	r5, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -41,7 +41,7 @@ EffectHeartOfTheUnderdog:
     lsr	r0, r0, #31
     ldrh	r1, [r4, #4]
     bl	F_0801AAA4
-    ldr	r1, =0x00000544
+    ldr	r1, =EffectContext_unk_544_0
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #1
@@ -56,7 +56,7 @@ EffectHeartOfTheUnderdog:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r2, r2, r0
     ldr	r0, [r2, #0]

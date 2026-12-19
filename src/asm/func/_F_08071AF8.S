@@ -5,7 +5,7 @@ F_08071AF8:
     mov	r7, r8
     push	{r7}
     ldr	r0, =UnkRam_0201A664
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r2, =0x0000562C
     add	r1, r4, #0
     bl	LoadDataInWordChuncks
@@ -27,7 +27,7 @@ F_08071AF8:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r2, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r0, r1, r7

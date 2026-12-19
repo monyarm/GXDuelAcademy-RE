@@ -20,13 +20,13 @@ F_080761E4:
     orr	r0, r1
     strb	r0, [r6, #3]
     movs	r3, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
     movs	r1, #208
     lsl	r1, r1, #4
     mov	r8, r1
 .L_loop:
-    ldr	r0, =UnkRam_0202786B - PlayerDuelData
+    ldr	r0, =UnkRam_0202786B - Duelist
     add	r0, r9
     add	r0, r3, r0
     ldrb	r4, [r0, #0]
@@ -53,7 +53,7 @@ F_080761E4:
     add	r0, r0, r5
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r9

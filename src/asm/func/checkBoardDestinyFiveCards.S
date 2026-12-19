@@ -5,12 +5,12 @@ CheckBoardDestinyFiveCards:
     add	r7, r0, #0
     movs	r4, #0
     movs	r5, #5
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
 .L_loop:
     movs	r0, #11
     mul	r0, r7
     add	r0, r5, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -31,7 +31,7 @@ CheckBoardDestinyFiveCards:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r6

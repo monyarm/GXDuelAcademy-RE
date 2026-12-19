@@ -20,7 +20,7 @@ EffectValkyrionTheMagnaWarrior:
 .L_skip:
     ldr	r2, =EffectContext
     mov	r8, r2
-    ldr	r4, =0x000007C6
+    ldr	r4, =EffectContext_unk_7C6
     add	r4, r8
     ldrb	r0, [r4, #0]
     cmp	r0, #127
@@ -38,7 +38,7 @@ EffectValkyrionTheMagnaWarrior:
     bl	F_08033BE0
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =UnkRam_020204C7 - EffectContext
+    ldr	r0, =EffectContext_unk_7C7
     add	r0, r8
     strb	r5, [r0, #0]
     ldrb	r0, [r4, #0]
@@ -46,11 +46,11 @@ EffectValkyrionTheMagnaWarrior:
     strb	r0, [r4, #0]
 .L_skip_3:
     movs	r7, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldrb	r2, [r6, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r0, r0, r1
     ldr	r0, [r0, #28]
@@ -68,7 +68,7 @@ EffectValkyrionTheMagnaWarrior:
     lsr	r0, r0, #31
     mul	r0, r3
     add	r0, r7, r0
-    ldr	r1, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r1, =Duelist_graveyard
     add	r1, r9
     add	r0, r0, r1
     ldrb	r5, [r0, #0]

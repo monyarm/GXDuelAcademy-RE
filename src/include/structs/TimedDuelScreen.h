@@ -1,6 +1,8 @@
 #ifndef TIMED_DUEL_SCREEN_H
 #define TIMED_DUEL_SCREEN_H
 
+#include "structs/SpriteObject.h"
+
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct TimedDuelScreen
 {
@@ -25,14 +27,7 @@ struct TimedDuelScreen
     u8 unk_1D[0x1];
     u16 unk_1E_0:16;
     u32 unk_20;
-    u8 unk_24[0x12];
-    u8 unk_36_0:7;
-    u8 unk_36_7:1;
-    u8 unk_37;
-    u8 unk_38[0x12];
-    u8 unk_4A_0:7;
-    u8 unk_4A_7:1;
-    u8 unk_4B;
+    struct SpriteObject unk_24[2];  /* _F_080EB160, _F_080C98CC */
 }; /* size 0x4C */
 
 extern struct TimedDuelScreen TimedDuelScreen;

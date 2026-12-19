@@ -4,7 +4,7 @@ EffectDestroyAtEndPhase:
 @ name: low confidence, shared by Swordsman from a Foreign Land; Zone Eater
     push	{r4, r5, lr}
     add	r5, r0, #0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r2, [r5, #6]
     movs	r3, #127
     add	r0, r3, #0
@@ -16,7 +16,7 @@ EffectDestroyAtEndPhase:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -40,7 +40,7 @@ EffectDestroyAtEndPhase:
     ldrh	r1, [r5, #6]
     movs	r0, #1
     bl	F_08022084
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r2, [r5, #6]
     movs	r0, #127
     and	r0, r2
@@ -51,7 +51,7 @@ EffectDestroyAtEndPhase:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

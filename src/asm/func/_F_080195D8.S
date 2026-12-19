@@ -12,8 +12,8 @@ F_080195D8:
     mov	r9, r1
     bl	CleanupCardActions
     movs	r5, #0
-    ldr	r1, =PlayerDuelData
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r3, =DUELIST_SIZE
     mul	r4, r3
     add	r2, r4, r1
     ldrh	r6, [r2, #28]

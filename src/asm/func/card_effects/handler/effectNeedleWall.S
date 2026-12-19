@@ -22,7 +22,7 @@ EffectNeedleWall:
     beq	.L_skip_3
     b	.L_skip_2
 .L_skip_3:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r9, r2
     ldrh	r0, [r5, #0]
     lsl	r3, r0, #23
@@ -39,7 +39,7 @@ EffectNeedleWall:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r9
@@ -49,7 +49,7 @@ EffectNeedleWall:
     add	r0, r4, #0
     and	r0, r1
     lsl	r0, r0, #16
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r1, r9
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30
@@ -114,7 +114,7 @@ EffectNeedleWall:
     mul	r0, r7
     sub	r0, #1
     add	r0, r4, r0
-    ldr	r6, =TargetSelect - PlayerDuelData
+    ldr	r6, =TargetSelect - Duelist
     add	r6, r9
     add	r0, r0, r6
     ldrb	r0, [r0, #0]

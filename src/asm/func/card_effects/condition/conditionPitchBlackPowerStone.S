@@ -14,7 +14,7 @@ ConditionPitchBlackPowerStone:
     movs	r0, #1
     b	.L_return
 .L_skip:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r4, [r4, #0]
     lsl	r4, r4, #23
     lsr	r1, r4, #24
@@ -28,7 +28,7 @@ ConditionPitchBlackPowerStone:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

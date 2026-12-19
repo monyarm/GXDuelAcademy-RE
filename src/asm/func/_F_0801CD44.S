@@ -17,19 +17,19 @@ F_0801CD44:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #2
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #3
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #15
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #16
-    bl	F_0800E11C
+    bl	ClearCardFlag
     movs	r0, #1
     ldrh	r1, [r6, #4]
     and	r0, r1
@@ -38,7 +38,7 @@ F_0801CD44:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #1
-    bl	F_0800E0E0
+    bl	SetCardFlag
 .L_skip:
     movs	r0, #2
     ldrh	r2, [r6, #4]
@@ -48,7 +48,7 @@ F_0801CD44:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #2
-    bl	F_0800E0E0
+    bl	SetCardFlag
 .L_skip_2:
     movs	r0, #4
     ldrh	r1, [r6, #4]
@@ -58,7 +58,7 @@ F_0801CD44:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #3
-    bl	F_0800E0E0
+    bl	SetCardFlag
 .L_skip_3:
     movs	r0, #8
     ldrh	r2, [r6, #4]
@@ -68,7 +68,7 @@ F_0801CD44:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #15
-    bl	F_0800E0E0
+    bl	SetCardFlag
 .L_skip_4:
     movs	r0, #16
     ldrh	r1, [r6, #4]
@@ -78,16 +78,16 @@ F_0801CD44:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #16
-    bl	F_0800E0E0
+    bl	SetCardFlag
 .L_skip_5:
     mov	r0, r8
     add	r1, r7, #0
     movs	r2, #12
-    bl	F_0800E11C
+    bl	ClearCardFlag
     mov	r0, r8
     add	r1, r7, #0
     movs	r2, #8
-    bl	F_0800E0E0
+    bl	SetCardFlag
     movs	r2, #145
     lsl	r2, r2, #4
     add	r1, r6, r2

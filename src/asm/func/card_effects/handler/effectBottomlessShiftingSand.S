@@ -25,7 +25,7 @@ EffectBottomlessShiftingSand:
     beq	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldrh	r2, [r5, #0]
     lsl	r3, r2, #23
     lsr	r1, r3, #24
@@ -41,7 +41,7 @@ EffectBottomlessShiftingSand:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	sl, r2
     mov	r2, sl
     mul	r2, r0
@@ -54,7 +54,7 @@ EffectBottomlessShiftingSand:
     mov	r1, r8
     and	r1, r0
     lsl	r1, r1, #16
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r0, r7, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -93,7 +93,7 @@ EffectBottomlessShiftingSand:
     neg	r0, r0
     mov	ip, r0
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -122,7 +122,7 @@ EffectBottomlessShiftingSand:
     movs	r1, #255
     strb	r1, [r5, #9]
     movs	r4, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r3, #40
     mov	sl, r3
     mov	r9, r0
@@ -133,8 +133,8 @@ EffectBottomlessShiftingSand:
     movs	r2, #11
     add	r1, r4, #0
     mul	r1, r2
-    ldr	r3, =PlayerDuelData
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r3, =Duelist
+    ldr	r2, =TargetSelect - Duelist
     add	r0, r3, r2
     add	r6, r1, r0
 .L_loop:
@@ -148,10 +148,10 @@ EffectBottomlessShiftingSand:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r3, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r2, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r2, r0
     add	r0, r1, #0
     add	r0, #51
@@ -262,10 +262,10 @@ EffectBottomlessShiftingSand:
     and	r0, r3
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r2, r2, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r0, #40
     add	r2, r2, r0
     ldr	r2, [r2, #0]
@@ -389,7 +389,7 @@ EffectBottomlessShiftingSand:
     lsl	r1, r1, #7
     cmp	r0, r1
     bne	.L_skip_2
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldrh	r0, [r5, #0]
     lsl	r3, r0, #23
     lsr	r1, r3, #24
@@ -406,7 +406,7 @@ EffectBottomlessShiftingSand:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, r1, r7
@@ -416,7 +416,7 @@ EffectBottomlessShiftingSand:
     add	r0, r4, #0
     and	r0, r1
     lsl	r0, r0, #16
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r1, r7, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30

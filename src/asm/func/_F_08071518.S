@@ -29,7 +29,7 @@ F_08071518:
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldrb	r1, [r7, #2]
     movs	r5, #127
     add	r0, r5, #0
@@ -42,7 +42,7 @@ F_08071518:
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mov	r9, r3
     mov	r1, r9
     mul	r1, r0

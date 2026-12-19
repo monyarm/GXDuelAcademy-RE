@@ -7,11 +7,11 @@ ConditionFinalDestiny:
     mov	ip, r0
     movs	r6, #0
     movs	r4, #0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #31
     lsr	r0, r3, #31
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r5
     add	r1, r1, r7
@@ -24,7 +24,7 @@ ConditionFinalDestiny:
     orr	r0, r2
     cmp	r6, r0
     bge	.L_skip
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, r1, r7
     mov	r8, r1
     mov	r2, ip

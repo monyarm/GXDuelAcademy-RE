@@ -17,7 +17,7 @@ ConditionAttackDeclared:
     movs	r7, #1
     sub	r0, r7, r0
     bl	F_08010BEC
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
     ldrh	r2, [r4, #4]
     movs	r1, #127
@@ -32,7 +32,7 @@ ConditionAttackDeclared:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	ip, r2
     mov	r2, ip
     mul	r2, r0

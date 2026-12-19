@@ -135,7 +135,7 @@ F_0808EF0C:
     cmp	r0, #0
     beq	.L_skip_14
     movs	r1, #1
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     cmp	r1, r5
     bcs	.L_skip_15
@@ -158,7 +158,7 @@ F_0808EF0C:
     mov	r1, r9
     cmp	r1, #0
     beq	.L_skip_17
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r7
     add	r0, r8
     ldr	r1, [r0, #0]
@@ -168,7 +168,7 @@ F_0808EF0C:
     b	.L_skip_14
     .ltorg
 .L_skip_17:
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r7
     add	r0, r8
     ldr	r0, [r0, #0]

@@ -3,12 +3,12 @@
 F_0801B808:
     push	{r4, r5, r6, r7, lr}
     movs	r1, #0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
 .L_loop_2:
     add	r6, r1, #1
     movs	r0, #11
     mul	r1, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r0, r7, r2
     add	r4, r1, r0
     movs	r5, #4

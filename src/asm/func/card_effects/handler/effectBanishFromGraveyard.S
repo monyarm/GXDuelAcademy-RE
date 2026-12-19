@@ -8,7 +8,7 @@ EffectBanishFromGraveyard:
     sub	sp, #256
     add	r5, r0, #0
     ldr	r3, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r0, [r5, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -22,7 +22,7 @@ EffectBanishFromGraveyard:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -70,7 +70,7 @@ EffectBanishFromGraveyard:
     b	.L_skip_4
 .L_skip_7:
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
     cmp	r4, #126
@@ -108,7 +108,7 @@ EffectBanishFromGraveyard:
     add	r1, r4, #0
     and	r1, r3
     lsr	r1, r1, #7
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r1, r7
     add	r2, r2, r1
     add	r2, r9
@@ -212,7 +212,7 @@ EffectBanishFromGraveyard:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r9
@@ -268,7 +268,7 @@ EffectBanishFromGraveyard:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r9
@@ -304,7 +304,7 @@ EffectBanishFromGraveyard:
     and	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r2, r4
     add	r3, r3, r2
     add	r3, r9

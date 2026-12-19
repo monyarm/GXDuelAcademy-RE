@@ -5,7 +5,7 @@ EffectTributeForDamage:
     add	r7, r0, #0
     movs	r6, #0
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r7, #0]
     lsl	r5, r0, #23
     lsr	r1, r5, #24
@@ -19,7 +19,7 @@ EffectTributeForDamage:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

@@ -6,7 +6,7 @@ F_08079200:
     push	{r7}
     mov	r8, r0
     add	r5, r1, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r5
     lsl	r1, r0, #2
@@ -15,7 +15,7 @@ F_08079200:
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r4, r1, r3
@@ -502,8 +502,8 @@ F_08079200:
     cmp	r0, #0
     beq	.L_skip_19
     movs	r4, #0
-    ldr	r3, =PlayerDuelData
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r5, =DUELIST_SIZE
     mov	r2, r8
     mul	r2, r5
     add	r0, r2, r3

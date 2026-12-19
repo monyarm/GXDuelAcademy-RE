@@ -79,7 +79,7 @@ F_080C03D4:
     strh	r4, [r0, #0]
     bl	F_080C140C
     ldr	r1, =CardListData
-    ldr	r2, =CardListData_unk_70C0_0
+    ldr	r2, =CardListHalf_unk_70C0_0
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20

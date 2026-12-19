@@ -13,7 +13,7 @@ F_0806B5D0:
     lsl	r0, r1, #8
     lsr	r6, r0, #24
     lsr	r7, r1, #24
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r0, =0x00005654
     add	r3, r5, r0
     ldrb	r2, [r3, #0]
@@ -64,7 +64,7 @@ F_0806B5D0:
     bne	.L_skip_11
     b	.L_skip_4
 .L_skip_11:
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r1, r4, #0
     mul	r1, r0
     add	r1, r1, r5
@@ -122,7 +122,7 @@ F_0806B5D0:
     movs	r4, #0
     b	.L_skip_16
 .L_loop:
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r0, r5, r1
     add	r0, r4, r0
     ldrb	r0, [r0, #0]
@@ -176,7 +176,7 @@ F_0806B5D0:
     orr	r0, r1
     strb	r0, [r2, #0]
 .L_skip_15:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005654
     add	r0, r0, r1
     ldrb	r1, [r0, #0]

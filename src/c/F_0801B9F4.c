@@ -16,7 +16,7 @@ struct B
   u8 c : 2;
 };
 
-s32 F_0800E0E0(u32, u32, u16);
+s32 SetCardFlag(u32, u32, u16);
 
 void F_0801B9F4(void)
 {
@@ -26,7 +26,7 @@ void F_0801B9F4(void)
   p1 = (u8 *) (&UnkRam_020214E0);
   v = *((u16 *) (p1 + 2));
   new_var = v;
-  F_0800E0E0(((((u32) (v & 0x80)) << 16) >> 14) >> 9, new_var & 0x7F, *((u16 *) (p1 + 4)));
+  SetCardFlag(((((u32) (v & 0x80)) << 16) >> 14) >> 9, new_var & 0x7F, *((u16 *) (p1 + 4)));
   ((struct B *) (p1 + 0x910))->b = 0;
 }
 

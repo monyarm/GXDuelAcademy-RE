@@ -18,7 +18,7 @@ EffectDiceStatChange:
     cmp	r0, #0
     bne	.L_skip
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r7, [r5, #0]
     lsl	r2, r7, #23
     lsr	r1, r2, #24
@@ -32,7 +32,7 @@ EffectDiceStatChange:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -79,7 +79,7 @@ EffectDiceStatChange:
     movs	r2, #0
     bl	DrawDialogueNumber
     movs	r6, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	sl, r1
     mov	r2, r9
     lsl	r2, r2, #4
@@ -90,7 +90,7 @@ EffectDiceStatChange:
     mul	r7, r0
     add	r0, r7, #0
     add	r0, r6, r0
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, sl
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -102,7 +102,7 @@ EffectDiceStatChange:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, sl

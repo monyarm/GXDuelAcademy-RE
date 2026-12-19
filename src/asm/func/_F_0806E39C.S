@@ -16,14 +16,14 @@ F_0806E39C:
     b	.L_return
 .L_skip:
     movs	r5, #0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldr	r0, =card_number_to_id
     mov	r8, r0
 .L_loop_2:
     movs	r0, #11
     mul	r0, r7
     add	r0, r5, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -39,7 +39,7 @@ F_0806E39C:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r4, r0, r6

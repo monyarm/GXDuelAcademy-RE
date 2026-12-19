@@ -24,7 +24,7 @@ SelectTargetAssaultOnGhq:
     and	r0, r1
     strb	r0, [r5, #8]
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r5, [r5, #0]
     lsl	r2, r5, #23
     lsr	r1, r2, #24
@@ -38,7 +38,7 @@ SelectTargetAssaultOnGhq:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -111,7 +111,7 @@ SelectTargetAssaultOnGhq:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r1, [r0, #0]

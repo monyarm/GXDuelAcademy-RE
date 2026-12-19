@@ -40,8 +40,8 @@ F_080772A4:
 .L_skip_3:
     movs	r4, #0
     movs	r3, #0
-    ldr	r5, =PlayerDuelData
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r5, =Duelist
+    ldr	r0, =TargetSelect - Duelist
     add	r7, r5, r0
 .L_loop:
     add	r0, r3, r7
@@ -56,7 +56,7 @@ F_080772A4:
     mov	r1, r8
     and	r2, r1
     asr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5
@@ -92,10 +92,10 @@ F_080772A4:
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r2, r2, r0
     ldr	r1, [r2, #48]
     lsl	r1, r1, #12
@@ -128,10 +128,10 @@ F_080772A4:
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r2, r2, r1
     ldr	r1, [r2, #48]
     lsl	r1, r1, #12

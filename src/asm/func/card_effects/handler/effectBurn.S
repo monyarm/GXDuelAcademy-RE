@@ -14,7 +14,7 @@ EffectBurn:
     b	.L_skip_2
 .L_skip:
     ldr	r3, =card_number_to_id
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r8, r2
     ldrh	r0, [r5, #0]
     lsl	r6, r0, #23
@@ -29,7 +29,7 @@ EffectBurn:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	ip, r2
     mov	r2, ip
     mul	r2, r0
@@ -445,7 +445,7 @@ EffectBurn:
     mov	r0, r9
     lsl	r3, r0, #31
     mov	r4, ip
-    ldr	r1, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r1, =Duelist_graveyard
     add	r1, r1, r5
     mov	ip, r1
 .L_loop:

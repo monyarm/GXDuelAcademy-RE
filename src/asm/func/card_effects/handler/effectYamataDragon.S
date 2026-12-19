@@ -2,11 +2,11 @@
 .thumb
 EffectYamataDragon:
     push	{r4, r5, r6, lr}
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #31
     lsr	r0, r3, #31
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r4
     add	r1, r1, r6

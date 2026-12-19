@@ -6,10 +6,10 @@ ConditionBubbleShuffle:
     push	{r7}
     movs	r3, #0
     movs	r4, #0
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrb	r0, [r0, #0]
     lsl	r6, r0, #31
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r1, r5
     mov	r8, r1
     add	r7, r0, #0
@@ -34,7 +34,7 @@ ConditionBubbleShuffle:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r2, r0, r5
@@ -64,9 +64,9 @@ ConditionBubbleShuffle:
     beq	.L_skip_2
     movs	r3, #0
     movs	r4, #0
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     lsl	r6, r7, #31
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r7, r5, r1
 .L_loop_2:
     lsr	r1, r6, #31
@@ -89,7 +89,7 @@ ConditionBubbleShuffle:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5

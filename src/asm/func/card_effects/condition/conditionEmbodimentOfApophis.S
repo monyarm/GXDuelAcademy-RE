@@ -4,8 +4,8 @@ ConditionEmbodimentOfApophis:
     push	{r4, r5, r6, lr}
     add	r4, r0, #0
     add	r5, r1, #0
-    ldr	r0, =PlayerDuelData
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r1, r0, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #27
@@ -30,7 +30,7 @@ ConditionEmbodimentOfApophis:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6

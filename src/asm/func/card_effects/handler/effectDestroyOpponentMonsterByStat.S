@@ -18,7 +18,7 @@ EffectDestroyOpponentMonsterByStat:
 .L_skip:
     ldr	r2, =EffectContext
     mov	sl, r2
-    ldr	r0, =0x000007C6
+    ldr	r0, =EffectContext_unk_7C6
     add	r0, sl
     ldrb	r5, [r0, #0]
     cmp	r5, #120
@@ -35,7 +35,7 @@ EffectDestroyOpponentMonsterByStat:
     movs	r0, #0
     str	r0, [sp, #264]
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	r1, r8
     ldrh	r1, [r1, #0]
     lsl	r2, r1, #23
@@ -48,7 +48,7 @@ EffectDestroyOpponentMonsterByStat:
     lsr	r2, r2, #24
     and	r5, r2
     lsr	r2, r5, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -77,7 +77,7 @@ EffectDestroyOpponentMonsterByStat:
 .L_skip_8:
     movs	r0, #0
     mov	sl, r0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r9, r1
 .L_loop:
     mov	r2, r8
@@ -89,7 +89,7 @@ EffectDestroyOpponentMonsterByStat:
     movs	r0, #11
     mul	r0, r1
     add	r0, sl
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r9
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -120,7 +120,7 @@ EffectDestroyOpponentMonsterByStat:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r9
@@ -190,7 +190,7 @@ EffectDestroyOpponentMonsterByStat:
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r9
@@ -241,7 +241,7 @@ EffectDestroyOpponentMonsterByStat:
     cmp	r0, #1
     beq	.L_skip_21
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	r1, r8
     ldrh	r1, [r1, #0]
     lsl	r2, r1, #23
@@ -256,7 +256,7 @@ EffectDestroyOpponentMonsterByStat:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -326,7 +326,7 @@ EffectDestroyOpponentMonsterByStat:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop_2
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
     ldr	r0, =0x00005668
     add	r0, r9
@@ -355,7 +355,7 @@ EffectDestroyOpponentMonsterByStat:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r9

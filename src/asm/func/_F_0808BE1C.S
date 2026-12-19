@@ -60,7 +60,7 @@ F_0808BE1C:
     bl	CheckDuelPhaseValid
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r0, [r0, #4]
     bl	F_0808BCD4
 .L_skip:

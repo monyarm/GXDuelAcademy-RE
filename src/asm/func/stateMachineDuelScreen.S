@@ -2,7 +2,7 @@
 .thumb
 StateMachineDuelScreen:
     push	{r4, r5, r6, lr}
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005634
     add	r0, r1, r2
     ldr	r0, [r0, #0]
@@ -69,7 +69,7 @@ StateMachineDuelScreen:
     bne	.L_skip_4
     b	.L_skip_5
 .L_skip_4:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r2, r2, r0
     b	.L_skip_6
@@ -85,7 +85,7 @@ StateMachineDuelScreen:
     orr	r1, r0
     movs	r0, #130
     bl	F_080188AC
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r1, =0x00005634
     add	r2, r2, r1
     b	.L_skip_6
@@ -106,7 +106,7 @@ StateMachineDuelScreen:
     movs	r1, #2
     movs	r3, #0
     bl	ShowEffectActivationDialogue
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r4, =0x00005634
     add	r2, r2, r4
     b	.L_skip_6
@@ -118,7 +118,7 @@ StateMachineDuelScreen:
     movs	r1, #131
     movs	r3, #1
     bl	RecordMonsterReposition
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r2, r2, r0
     b	.L_skip_6
@@ -130,7 +130,7 @@ StateMachineDuelScreen:
     bl	F_080220D4
     ldr	r0, =0x0000800E
     bl	F_080220D4
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r1, =0x00005634
     add	r2, r2, r1
     b	.L_skip_6
@@ -143,7 +143,7 @@ StateMachineDuelScreen:
     movs	r3, #0
     bl	ShowEffectActivationDialogue
 .L_skip_3:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r3, =0x00005634
     add	r2, r2, r3
 .L_skip_6:
@@ -193,8 +193,8 @@ StateMachineDuelScreen:
     bl	F_080220D4
     ldr	r0, =0x00008017
     bl	F_080220D4
-    ldr	r4, =PlayerDuelData
-    ldr	r0, =PlayerDuelData_unk_2AA6_0
+    ldr	r4, =Duelist
+    ldr	r0, =Duelist_unk_2AA6_0
     add	r6, r4, r0
     movs	r3, #65
     neg	r3, r3
@@ -202,7 +202,7 @@ StateMachineDuelScreen:
     and	r3, r1
     movs	r0, #127
     and	r3, r0
-    ldr	r2, =PlayerDuelData_unk_2AA5_0
+    ldr	r2, =Duelist_unk_2AA5_0
     add	r5, r4, r2
     sub	r0, #132
     ldrb	r1, [r5, #0]
@@ -214,12 +214,12 @@ StateMachineDuelScreen:
     neg	r1, r1
     and	r0, r1
     strb	r0, [r5, #0]
-    ldr	r1, =PlayerDuelData_unk_2AEF_0
+    ldr	r1, =Duelist_unk_2AEF_0
     add	r0, r4, r1
     ldrb	r1, [r0, #0]
     and	r2, r1
     strb	r2, [r0, #0]
-    ldr	r2, =PlayerDuelData_unk_2AA4_0
+    ldr	r2, =Duelist_unk_2AA4_0
     add	r5, r4, r2
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #25
@@ -397,7 +397,7 @@ StateMachineDuelScreen:
     bne	.L_skip_15
     b	.L_skip_5
 .L_skip_15:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r1, =0x00005632
     add	r2, r3, r1
     ldr	r1, =0xFFFF807F

@@ -5,7 +5,7 @@ F_0806BEA4:
     add	r5, r0, #0
     lsl	r2, r2, #16
     lsr	r3, r2, #16
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005654
     add	r4, r0, r1
     ldrb	r0, [r4, #0]

@@ -141,11 +141,11 @@ F_08026250:
     bls	.L_skip_7
     cmp	r0, #8
     bhi	.L_skip_7
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r0, [r4, #4]
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r7, =0x00002B0C
+    ldr	r7, =DUELIST_SIZE + Duelist_unk_4
     add	r0, r4, r7
     ldr	r0, [r0, #0]
     cmp	r0, #0
@@ -164,10 +164,10 @@ F_08026250:
     ldrb	r7, [r3, #0]
     and	r0, r7
     strb	r0, [r3, #0]
-    ldr	r3, =UnkRam_02020245 - EffectContext
+    ldr	r3, =EffectContext_unk_545
     add	r0, r2, r3
     strb	r6, [r0, #0]
-    ldr	r6, =0x00000544
+    ldr	r6, =EffectContext_unk_544_0
     add	r3, r2, r6
     add	r0, r1, #0
     ldrb	r7, [r3, #0]
@@ -178,10 +178,10 @@ F_08026250:
     ldrb	r6, [r0, #0]
     and	r1, r6
     strb	r1, [r0, #0]
-    ldr	r7, =0x000007BC
+    ldr	r7, =EffectContext_unk_7BC_0
     add	r2, r2, r7
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC03FF
+    ldr	r1, =~EffectContext_unk_7BC_10_MASK
     and	r0, r1
     str	r0, [r2, #0]
     ldr	r0, =0xFFFFFE01
@@ -243,10 +243,10 @@ F_08026250:
     ldrb	r7, [r3, #0]
     and	r0, r7
     strb	r0, [r3, #0]
-    ldr	r3, =UnkRam_02020245 - EffectContext
+    ldr	r3, =EffectContext_unk_545
     add	r0, r2, r3
     strb	r4, [r0, #0]
-    ldr	r4, =0x00000544
+    ldr	r4, =EffectContext_unk_544_0
     add	r3, r2, r4
     add	r0, r1, #0
     ldrb	r6, [r3, #0]
@@ -257,10 +257,10 @@ F_08026250:
     ldrb	r3, [r0, #0]
     and	r1, r3
     strb	r1, [r0, #0]
-    ldr	r4, =0x000007BC
+    ldr	r4, =EffectContext_unk_7BC_0
     add	r2, r2, r4
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC03FF
+    ldr	r1, =~EffectContext_unk_7BC_10_MASK
     and	r0, r1
     str	r0, [r2, #0]
     ldr	r0, =0xFFFFFE01
@@ -269,7 +269,7 @@ F_08026250:
     movs	r1, #18
     orr	r0, r1
     strh	r0, [r5, #0]
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r7, =0x00005634
     add	r3, r2, r7
     ldr	r0, [r3, #0]
@@ -301,8 +301,8 @@ F_08026250:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_14
-    ldr	r1, =PlayerDuelData
-    ldr	r4, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r4, =UnkRam_0202787E - Duelist
     add	r1, r1, r4
     movs	r0, #32
     ldrb	r1, [r1, #0]
@@ -322,8 +322,8 @@ F_08026250:
     bl	F_08005BFC
     cmp	r0, #0
     beq	.L_skip_15
-    ldr	r0, =PlayerDuelData
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =Duelist
+    ldr	r7, =DUELIST_SIZE
     add	r1, r0, r7
     ldr	r0, [r1, #0]
     cmp	r0, #0
@@ -362,7 +362,7 @@ F_08026250:
     and	r0, r2
     orr	r0, r1
     strh	r0, [r4, #0]
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r4, =0x00005634
     add	r3, r2, r4
     ldr	r0, [r3, #0]

@@ -4,8 +4,8 @@ ConditionTurnFaceDown:
     push	{r4, r5, r6, lr}
     add	r4, r0, #0
     add	r6, r1, #0
-    ldr	r2, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r2, r1
     ldrb	r3, [r0, #0]
     lsl	r1, r3, #30
@@ -36,7 +36,7 @@ ConditionTurnFaceDown:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5

@@ -7,7 +7,7 @@ F_08078E44:
     lsl	r1, r1, #16
     lsr	r3, r1, #16
     movs	r5, #0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r0, #127
     and	r0, r6
     lsl	r1, r0, #2
@@ -16,7 +16,7 @@ F_08078E44:
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -55,7 +55,7 @@ F_08078E44:
     movs	r0, #0
     b	.L_skip_5
 .L_skip_4:
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -134,7 +134,7 @@ F_08078E44:
     movs	r5, #32
     b	.L_skip_7
 .L_skip_9:
-    ldr	r0, =PlayerDuelData_unk_2AA5_0
+    ldr	r0, =Duelist_unk_2AA5_0
     add	r1, r4, r0
     add	r0, r2, #0
     ldrb	r1, [r1, #0]
@@ -160,7 +160,7 @@ F_08078E44:
     orr	r5, r0
 .L_skip_16:
     ldr	r3, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r1, #127
     mov	ip, r1
     add	r0, r6, #0
@@ -171,7 +171,7 @@ F_08078E44:
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -213,7 +213,7 @@ F_08078E44:
     orr	r0, r1
     cmp	r0, #1
     bne	.L_skip_21
-    ldr	r0, =PlayerDuelData_unk_2AA5_0
+    ldr	r0, =Duelist_unk_2AA5_0
     add	r1, r4, r0
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -298,8 +298,8 @@ F_08078E44:
     bl	CountEmptyFieldSlots
     cmp	r0, #0
     ble	.L_skip_28
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =PlayerDuelData_unk_2AA5_0
+    ldr	r1, =Duelist
+    ldr	r2, =Duelist_unk_2AA5_0
     add	r1, r1, r2
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -361,8 +361,8 @@ F_08078E44:
     lsl	r0, r5, #16
     lsr	r5, r0, #16
 .L_skip_7:
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

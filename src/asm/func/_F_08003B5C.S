@@ -33,7 +33,7 @@ F_08003B5C:
     lsl	r0, r0, #1
     str	r0, [r3, #12]
     ldr	r1, [r4, #0]
-    ldr	r0, =0x000001FF
+    ldr	r0, =CardStats_def_MASK
     and	r1, r0
     lsl	r0, r1, #2
     add	r0, r0, r1

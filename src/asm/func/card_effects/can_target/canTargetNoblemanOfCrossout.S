@@ -4,7 +4,7 @@ CanTargetNoblemanOfCrossout:
     push	{r4, lr}
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r3, #127
     add	r0, r1, #0
     and	r0, r3
@@ -15,7 +15,7 @@ CanTargetNoblemanOfCrossout:
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r4

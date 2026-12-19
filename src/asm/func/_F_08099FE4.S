@@ -17,8 +17,8 @@ F_08099FE4:
     beq	.L_skip_5
     b	.L_skip_4
 .L_skip_3:
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =UnkRam_02027881 - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r1, =UnkRam_02027881 - Duelist
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -63,8 +63,8 @@ F_08099FE4:
     ldr	r1, =PromptState_unk_816_0
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =PlayerDuelData
-    ldr	r2, =UnkRam_02027881 - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r2, =UnkRam_02027881 - Duelist
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25

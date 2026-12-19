@@ -3,10 +3,10 @@
 ConditionDesertSunlight:
     push	{r4, r5, r6, lr}
     movs	r3, #0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrb	r0, [r0, #0]
     lsl	r5, r0, #31
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r6, r4, r0
 .L_loop_3:
     lsr	r1, r5, #31
@@ -23,7 +23,7 @@ ConditionDesertSunlight:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r4

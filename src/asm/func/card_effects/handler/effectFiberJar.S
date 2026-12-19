@@ -18,7 +18,7 @@ EffectFiberJar:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #128
@@ -77,10 +77,10 @@ EffectFiberJar:
     cmp	r6, #0
     bge	.L_loop
     movs	r6, #0
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	r3, r8
     mul	r3, r0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     add	r1, r3, r4
     ldrb	r0, [r1, #27]
     lsr	r2, r0, #7
@@ -132,7 +132,7 @@ EffectFiberJar:
     blt	.L_loop_2
 .L_skip_8:
     movs	r6, #0
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	r1, r8
     mul	r1, r0
     mov	r4, r9
@@ -142,12 +142,12 @@ EffectFiberJar:
     lsr	r0, r0, #25
     cmp	r6, r0
     bge	.L_skip_10
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r5, r1, #0
     add	r2, r5, r3
 .L_loop_3:
     add	r0, r6, r5
-    ldr	r4, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r4, =Duelist_graveyard
     add	r1, r3, r4
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

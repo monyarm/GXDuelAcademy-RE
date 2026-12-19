@@ -17,7 +17,7 @@ EffectWidespreadRuin:
     b	.L_skip_2
 .L_skip:
     ldr	r2, =EffectContext
-    ldr	r3, =0x000007C6
+    ldr	r3, =EffectContext_unk_7C6
     add	r0, r2, r3
     ldrb	r0, [r0, #0]
     cmp	r0, #120
@@ -32,7 +32,7 @@ EffectWidespreadRuin:
     mov	r9, r5
     movs	r5, #0
     movs	r4, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     mov	r1, r8
     ldrb	r7, [r1, #0]
@@ -57,7 +57,7 @@ EffectWidespreadRuin:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r3, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     mov	r0, ip
@@ -112,7 +112,7 @@ EffectWidespreadRuin:
     lsl	r5, r5, #4
     add	r1, r0, r5
     strh	r6, [r1, #0]
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     movs	r1, #120
     strb	r1, [r0, #0]
@@ -135,7 +135,7 @@ EffectWidespreadRuin:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop_2
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     mov	r9, r5
     ldr	r0, =0x00005668
     add	r0, r9
@@ -147,7 +147,7 @@ EffectWidespreadRuin:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r7, r1, r0
     add	r1, r7, r5

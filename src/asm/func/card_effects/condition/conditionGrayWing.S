@@ -11,8 +11,8 @@ ConditionGrayWing:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r7, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r7, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r7, r1
     ldrb	r2, [r0, #0]
     lsl	r0, r2, #30
@@ -27,7 +27,7 @@ ConditionGrayWing:
     cmp	r0, #8
     bne	.L_skip_2
     lsr	r0, r5, #31
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r6
     add	r1, r1, r7

@@ -8,8 +8,8 @@ F_08011718:
     mov	ip, r1
     movs	r5, #0
     movs	r4, #0
-    ldr	r3, =PlayerDuelData
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r6, =DUELIST_SIZE
     add	r2, r0, #0
     mul	r2, r6
     add	r0, r2, r3

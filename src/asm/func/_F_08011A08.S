@@ -6,8 +6,8 @@ F_08011A08:
     push	{r7}
     mov	ip, r1
     movs	r5, #0
-    ldr	r6, =PlayerDuelData
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =Duelist
+    ldr	r7, =DUELIST_SIZE
     add	r4, r0, #0
     mul	r4, r7
     add	r1, r4, r6
@@ -22,7 +22,7 @@ F_08011A08:
     bge	.L_skip
     ldr	r1, =card_number_to_id
     mov	r8, r1
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r0, r6, r1
     add	r4, r4, r0
 .L_loop:

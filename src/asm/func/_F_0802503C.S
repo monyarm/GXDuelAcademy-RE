@@ -2,7 +2,7 @@
 .thumb
 F_0802503C:
     push	{r4, r5, lr}
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r1, =0x00005630
     add	r0, r4, r1
     ldr	r2, [r0, #0]
@@ -112,7 +112,7 @@ F_0802503C:
     cmp	r0, #1
     bls	.L_skip_15
 .L_skip_14:
-    ldr	r0, =0x000007BC
+    ldr	r0, =EffectContext_unk_7BC_0
     add	r3, r3, r0
     ldrh	r2, [r3, #0]
     lsl	r1, r2, #23
@@ -203,7 +203,7 @@ F_0802503C:
     ldrh	r2, [r2, #0]
     movs	r0, #1
     bl	F_08026B94
-    ldr	r0, =0x000007BC
+    ldr	r0, =EffectContext_unk_7BC_0
     add	r2, r4, r0
     ldr	r0, =0xFFFFFE01
     ldrh	r1, [r2, #0]
@@ -212,7 +212,7 @@ F_0802503C:
     b	.L_loop
     .ltorg
 .L_skip_19:
-    ldr	r2, =0x000007BC
+    ldr	r2, =EffectContext_unk_7BC_0
     add	r0, r4, r2
     ldr	r1, =0xFFFFFE01
     ldrh	r3, [r0, #0]
@@ -236,7 +236,7 @@ F_0802503C:
     add	r1, r4, r3
     ldrh	r1, [r1, #0]
     bl	F_08026C34
-    ldr	r0, =0x000007BC
+    ldr	r0, =EffectContext_unk_7BC_0
     add	r3, r4, r0
     ldrh	r2, [r3, #0]
     lsl	r1, r2, #23
@@ -318,7 +318,7 @@ F_0802503C:
     movs	r1, #18
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r3, r2, r0
     ldr	r0, [r3, #0]

@@ -62,13 +62,13 @@ F_0801CE1C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     movs	r0, #11
     mov	r1, ip
     mul	r1, r0
     add	r0, r1, #0
     add	r0, r5, r0
-    ldr	r4, =TargetSelect - PlayerDuelData
+    ldr	r4, =TargetSelect - Duelist
     add	r1, r6, r4
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -78,7 +78,7 @@ F_0801CE1C:
     lsl	r3, r2, #2
     add	r3, r3, r2
     lsl	r3, r3, #4
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     ldr	r1, [sp, #8]
     mul	r0, r1
     add	r3, r3, r0
@@ -136,7 +136,7 @@ F_0801CE1C:
     movs	r1, #8
     bl	F_0800E178
     ldr	r0, [sp, #4]
-    bl	F_0800E2E4
+    bl	RefreshCardStats
     movs	r1, #2
     neg	r1, r1
     ldr	r0, [sp, #0]

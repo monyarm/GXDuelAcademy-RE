@@ -19,11 +19,11 @@ BuildTargetListExec:
     bl	FusionRecordIndex
     ldr	r0, [sp, #4]
     bl	CountEmptyFieldSlots
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     movs	r1, #11
     ldr	r2, [sp, #4]
     mul	r1, r2
-    ldr	r3, =TargetSelect - PlayerDuelData
+    ldr	r3, =TargetSelect - Duelist
     add	r0, r0, r3
     add	r5, r1, r0
     movs	r6, #4
@@ -51,8 +51,8 @@ BuildTargetListExec:
     cmp	r6, #0
     bge	.L_loop
     movs	r6, #0
-    ldr	r4, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =Duelist
+    ldr	r0, =DUELIST_SIZE
     ldr	r5, [sp, #4]
     add	r3, r5, #0
     mul	r3, r0
@@ -71,8 +71,8 @@ BuildTargetListExec:
 .L_loop_2:
     ldr	r1, [sp, #8]
     add	r0, r6, r1
-    ldr	r2, =PlayerDuelData
-    ldr	r3, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r3, =Duelist_hand
     add	r1, r2, r3
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

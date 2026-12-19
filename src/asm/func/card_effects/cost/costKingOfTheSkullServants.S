@@ -22,7 +22,7 @@ CostKingOfTheSkullServants:
     ldr	r1, [r1, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrh	r3, [r3, #0]
     lsl	r4, r3, #23
     lsr	r3, r4, #24
@@ -36,7 +36,7 @@ CostKingOfTheSkullServants:
     and	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r2, r4
     add	r3, r3, r2
     add	r3, r3, r5
@@ -66,7 +66,7 @@ CostKingOfTheSkullServants:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r6, =card_number_to_id
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrh	r3, [r3, #0]
     lsl	r3, r3, #23
     lsr	r2, r3, #24
@@ -80,7 +80,7 @@ CostKingOfTheSkullServants:
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r1, r4
     add	r2, r2, r1
     add	r2, r2, r5

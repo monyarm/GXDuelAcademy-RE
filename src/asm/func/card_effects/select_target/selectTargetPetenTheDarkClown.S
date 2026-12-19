@@ -66,7 +66,7 @@ SelectTargetPetenTheDarkClown:
     mov	sl, r0
     ldr	r1, =str_will_you_special_summon_5_s_7_from_the_d
     mov	r8, r1
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r9, r2
     ldrh	r0, [r7, #0]
     lsl	r2, r0, #23
@@ -83,7 +83,7 @@ SelectTargetPetenTheDarkClown:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, r9
@@ -185,7 +185,7 @@ SelectTargetPetenTheDarkClown:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r6, =card_number_to_id
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrh	r7, [r7, #0]
     lsl	r3, r7, #23
     lsr	r2, r3, #24
@@ -199,7 +199,7 @@ SelectTargetPetenTheDarkClown:
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r1, r4
     add	r2, r2, r1
     add	r2, r2, r5

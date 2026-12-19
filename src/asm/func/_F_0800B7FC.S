@@ -6,7 +6,7 @@ F_0800B7FC:
     lsr	r5, r0, #24
     ldr	r4, =CardListData
     movs	r2, #0
-    ldr	r0, =CardListData_unk_70BE_0
+    ldr	r0, =CardListHalf_unk_70BE_0
     add	r1, r4, r0
     ldrh	r3, [r1, #0]
     cmp	r2, r3

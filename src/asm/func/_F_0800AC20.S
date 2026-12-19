@@ -2,8 +2,8 @@
 .thumb
 F_0800AC20:
     push	{lr}
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27

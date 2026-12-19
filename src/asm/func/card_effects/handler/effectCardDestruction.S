@@ -16,7 +16,7 @@ EffectCardDestruction:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #125
@@ -51,9 +51,9 @@ EffectCardDestruction:
 .L_skip_6:
     ldr	r5, [sp, #0]
     add	r2, r5, r1
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r7, r1, #0
     mul	r7, r0
     mov	r1, ip
@@ -81,8 +81,8 @@ EffectCardDestruction:
     add	r4, r3, #0
 .L_loop:
     add	r0, r5, r7
-    ldr	r3, =PlayerDuelData
-    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r3, =Duelist
+    ldr	r2, =Duelist_hand
     add	r1, r3, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

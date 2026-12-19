@@ -9,7 +9,7 @@ EffectKryuel:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -28,8 +28,8 @@ EffectKryuel:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r1, =UnkRam_020278A6 - Duelist
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0

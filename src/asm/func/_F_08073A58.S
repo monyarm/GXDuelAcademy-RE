@@ -21,8 +21,8 @@ F_08073A58:
     cmp	r0, #0
     beq	.L_skip
     movs	r7, #0
-    ldr	r3, =PlayerDuelData
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r4, =DUELIST_SIZE
     add	r0, r6, #0
     mul	r0, r4
     add	r2, r0, r3
@@ -41,8 +41,8 @@ F_08073A58:
     mov	r0, sl
     mul	r0, r6
     add	r0, r7, r0
-    ldr	r2, =PlayerDuelData
-    ldr	r3, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r3, =Duelist_hand
     add	r1, r2, r3
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

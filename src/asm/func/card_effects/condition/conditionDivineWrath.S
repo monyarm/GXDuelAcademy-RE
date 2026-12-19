@@ -7,7 +7,7 @@ ConditionDivineWrath:
     cmp	r5, #0
     beq	.L_skip
     ldr	r4, =card_stats
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r5, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -21,7 +21,7 @@ ConditionDivineWrath:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

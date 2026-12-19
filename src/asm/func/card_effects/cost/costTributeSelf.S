@@ -9,7 +9,7 @@ CostTributeSelf:
     ldrh	r0, [r0, #0]
     lsl	r3, r0, #23
     lsr	r1, r3, #24
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     add	r2, r1, #0
     movs	r0, #127
     and	r0, r2
@@ -21,7 +21,7 @@ CostTributeSelf:
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r2, r2, r0
     add	r2, r2, r5

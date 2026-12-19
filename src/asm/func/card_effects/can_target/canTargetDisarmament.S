@@ -4,7 +4,7 @@ CanTargetDisarmament:
     push	{r4, lr}
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r4, #127
     add	r0, r1, #0
     and	r0, r4
@@ -15,7 +15,7 @@ CanTargetDisarmament:
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r3

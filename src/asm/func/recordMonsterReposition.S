@@ -27,12 +27,12 @@ RecordMonsterReposition:
     mov	ip, r0
     and	r1, r0
     asr	r1, r1, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	sl, r0
     mov	r0, sl
     mul	r0, r1
     add	r2, r2, r0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r2, r2, r1
     ldrh	r1, [r2, #36]
     lsl	r0, r1, #17
@@ -102,7 +102,7 @@ RecordMonsterReposition:
     mov	r1, sl
     mul	r1, r2
     add	r0, r0, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r0, r0, r1
     ldrh	r0, [r0, #50]
     lsl	r1, r0, #20
@@ -190,8 +190,8 @@ RecordMonsterReposition:
     strb	r0, [r4, #5]
     b	.L_skip_6
 .L_skip_5:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r6
     add	r2, r0, r1
     ldr	r7, =0x00002AA5

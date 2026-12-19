@@ -2,7 +2,7 @@
 .thumb
 F_08022C90:
     push	{r4, r5, r6, r7, lr}
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005634
     add	r0, r1, r2
     ldr	r0, [r0, #0]
@@ -47,7 +47,7 @@ F_08022C90:
     movs	r0, #31
     bl	F_08022084
 .L_skip_2:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r2, r2, r0
     ldr	r3, [r2, #0]
@@ -327,7 +327,7 @@ F_08022C90:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5
@@ -371,7 +371,7 @@ F_08022C90:
     and	r2, r0
     cmp	r2, #0
     beq	.L_skip_16
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r1, =0x00005634
     add	r3, r2, r1
     ldr	r0, [r3, #0]

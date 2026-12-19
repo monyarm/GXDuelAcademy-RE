@@ -14,7 +14,7 @@ EffectBanishOnBattleDamage:
     b	.L_skip_2
 .L_skip:
     ldr	r3, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r5, [r6, #0]
     lsl	r2, r5, #23
     lsr	r1, r2, #24
@@ -28,7 +28,7 @@ EffectBanishOnBattleDamage:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -56,7 +56,7 @@ EffectBanishOnBattleDamage:
     movs	r7, #3
 .L_skip_5:
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
     cmp	r4, #126
@@ -90,7 +90,7 @@ EffectBanishOnBattleDamage:
     lsr	r3, r3, #24
     and	r4, r3
     lsr	r3, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, ip
@@ -166,7 +166,7 @@ EffectBanishOnBattleDamage:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, ip

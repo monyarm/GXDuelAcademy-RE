@@ -44,10 +44,10 @@ ConditionOnActivation:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
@@ -56,7 +56,7 @@ ConditionOnActivation:
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     ldr	r0, =CARD_ROYAL_COMMAND
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	ip, r2
     cmp	r1, r0
     bne	.L_skip_4
@@ -677,7 +677,7 @@ ConditionOnActivation:
     beq	.L_skip_87
     b	.L_skip_2
 .L_skip_87:
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r1, ip
     movs	r0, #28
     ldrb	r1, [r1, #0]
@@ -845,7 +845,7 @@ ConditionOnActivation:
     lsr	r0, r0, #23
     mul	r0, r7
     add	r1, r1, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r1, r1, r3
 .L_skip_90:
     ldrh	r1, [r1, #36]

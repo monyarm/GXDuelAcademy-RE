@@ -10,11 +10,11 @@ EffectSecretBarrel:
     cmp	r0, #0
     bne	.L_skip
     movs	r1, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     ldrb	r3, [r3, #0]
     lsl	r2, r3, #31
-    ldr	r7, =TargetSelect - PlayerDuelData
+    ldr	r7, =TargetSelect - Duelist
     add	r7, ip
     movs	r6, #1
     movs	r4, #11
@@ -36,7 +36,7 @@ EffectSecretBarrel:
     lsr	r1, r3, #31
     movs	r0, #1
     sub	r1, r0, r1
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r2, r1
     add	r2, ip
     ldrb	r1, [r2, #27]

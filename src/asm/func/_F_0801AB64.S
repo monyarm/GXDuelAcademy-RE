@@ -10,8 +10,8 @@ F_0801AB64:
     movs	r4, #0
     cmp	r4, r6
     bge	.L_skip
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r2, r5, #0
     mul	r2, r0
     add	r3, r2, r1
@@ -25,7 +25,7 @@ F_0801AB64:
     add	r5, r3, #0
 .L_loop:
     add	r0, r4, r7
-    ldr	r1, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r1, =Duelist_deck
     add	r1, r8
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

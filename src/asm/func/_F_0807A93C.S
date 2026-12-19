@@ -107,7 +107,7 @@ F_0807A93C:
 .L_skip_11:
     movs	r7, #255
     and	r7, r5
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r3, #127
     add	r0, r5, #0
     and	r0, r3
@@ -117,7 +117,7 @@ F_0807A93C:
     movs	r0, #128
     and	r5, r0
     asr	r2, r5, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -164,10 +164,10 @@ F_0807A93C:
     bl	F_08026A3C
     b	.L_skip_15
 .L_skip_13:
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     movs	r0, #1
     and	r5, r0
-    ldr	r3, =UnkRam_0202787E - PlayerDuelData
+    ldr	r3, =UnkRam_0202787E - Duelist
     add	r1, r1, r3
     lsl	r2, r5, #1
     movs	r0, #3

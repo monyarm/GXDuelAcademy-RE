@@ -29,12 +29,12 @@ F_080320EC:
     cmp	r0, #0
     ble	.L_skip_2
     movs	r4, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	r9, r1
     mov	r1, r9
     mul	r1, r0
@@ -50,7 +50,7 @@ F_080320EC:
     bge	.L_skip_2
     mov	sl, r8
     mov	r5, r9
-    ldr	r7, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r7, =Duelist_hand
     add	r7, r8
 .L_loop_2:
     lsl	r3, r3, #31

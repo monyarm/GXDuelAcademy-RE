@@ -3,7 +3,7 @@
 F_08007A08:
     push	{r4, r5, lr}
     sub	sp, #4
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005634
     add	r0, r1, r2
     ldr	r0, [r0, #0]
@@ -50,7 +50,7 @@ F_08007A08:
     bne	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r3, =0x00005634
     add	r2, r2, r3
     b	.L_skip_5
@@ -62,7 +62,7 @@ F_08007A08:
     bne	.L_skip_6
     b	.L_skip_4
 .L_skip_6:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r4, =0x00005634
     add	r2, r2, r4
     b	.L_skip_5
@@ -97,7 +97,7 @@ F_08007A08:
     movs	r0, #1
     movs	r1, #1
     bl	F_0801B28C
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r2, r2, r0
     b	.L_skip_5
@@ -118,7 +118,7 @@ F_08007A08:
     bl	F_080220D4
     ldr	r0, =0x0000800E
     bl	F_080220D4
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r3, =0x00005634
     add	r2, r2, r3
     b	.L_skip_5
@@ -151,7 +151,7 @@ F_08007A08:
     movs	r0, #0
     movs	r1, #1
     bl	F_0801B28C
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r2, r2, r0
     b	.L_skip_5
@@ -161,8 +161,8 @@ F_08007A08:
     bl	F_080220D4
     ldr	r0, =0x00008017
     bl	F_080220D4
-    ldr	r2, =PlayerDuelData
-    ldr	r3, =PlayerDuelData_unk_2AA6_0
+    ldr	r2, =Duelist
+    ldr	r3, =Duelist_unk_2AA6_0
     add	r1, r2, r3
     movs	r0, #128
     ldrb	r4, [r1, #0]
@@ -218,7 +218,7 @@ F_08007A08:
     movs	r2, #255
     bl	SendCardToGraveyard
     bl	ProcessCardActions
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r2, r2, r0
     b	.L_skip_5
@@ -236,7 +236,7 @@ F_08007A08:
     movs	r2, #0
     movs	r3, #1
     bl	RecordMonsterSummon
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r3, =0x00005634
     add	r2, r2, r3
     b	.L_skip_5
@@ -257,7 +257,7 @@ F_08007A08:
     movs	r1, #10
     movs	r2, #1
     bl	DrawDialogueNumber
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r4, =0x00005636
     add	r3, r2, r4
     ldr	r0, =0xFFFF807F
@@ -341,7 +341,7 @@ F_08007A08:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r1, =0x00005632
     add	r2, r3, r1
     ldr	r1, =0xFFFF807F
@@ -393,7 +393,7 @@ F_08007A08:
     movs	r1, #10
     movs	r2, #1
     bl	DrawDialogueNumber
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r3, =0x00005634
     add	r2, r2, r3
     b	.L_skip_5
@@ -419,7 +419,7 @@ F_08007A08:
     movs	r0, #0
     movs	r1, #0
     bl	F_08021A78
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r4, =0x00005634
     add	r2, r2, r4
     b	.L_skip_5
@@ -434,7 +434,7 @@ F_08007A08:
     lsr	r2, r2, #24
     movs	r0, #92
     bl	DrawDialogueNumber
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r2, r2, r0
     b	.L_skip_5
@@ -447,7 +447,7 @@ F_08007A08:
     movs	r2, #0
     bl	DrawDialogueText
 .L_skip_8:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r1, =0x00005634
     add	r2, r2, r1
 .L_skip_5:

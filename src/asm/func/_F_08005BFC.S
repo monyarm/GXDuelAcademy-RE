@@ -23,8 +23,8 @@ F_08005BFC:
     .word .L_case_6
     .word .L_case_7
 .L_case:
-    ldr	r2, =PlayerDuelData
-    ldr	r1, =0x00002B14
+    ldr	r2, =Duelist
+    ldr	r1, =DUELIST_SIZE + Duelist_unk_C
     add	r0, r2, r1
     ldr	r1, [r0, #0]
     ldr	r0, =0x00001F3F
@@ -37,20 +37,20 @@ F_08005BFC:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldrh	r0, [r0, #20]
     lsl	r0, r0, #18
     b	.L_skip_3
     .ltorg
 .L_case_3:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r0, [r0, #20]
     lsl	r0, r0, #11
     b	.L_skip_3
     .ltorg
 .L_case_4:
-    ldr	r0, =PlayerDuelData
-    ldr	r2, =0x00002B10
+    ldr	r0, =Duelist
+    ldr	r2, =DUELIST_SIZE + Duelist_unk_8
     add	r1, r0, r2
     add	r2, #4
     add	r0, r0, r2
@@ -65,7 +65,7 @@ F_08005BFC:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldrh	r0, [r0, #22]
     lsl	r0, r0, #20
     lsr	r0, r0, #25
@@ -75,7 +75,7 @@ F_08005BFC:
     b	.L_return
     .ltorg
 .L_case_6:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldrb	r1, [r0, #23]
     lsr	r2, r1, #4
     movs	r1, #7
@@ -89,7 +89,7 @@ F_08005BFC:
     b	.L_return
     .ltorg
 .L_case_7:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldrh	r0, [r0, #24]
     lsl	r0, r0, #22
 .L_skip_3:

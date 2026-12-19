@@ -4,7 +4,7 @@ F_0801DEA4:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r5, =UnkRam_020214E0
     movs	r0, #128
     lsl	r0, r0, #8
@@ -16,13 +16,13 @@ F_0801DEA4:
     movs	r2, #0
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
 .L_skip:
     add	r2, r2, r4
     movs	r1, #0
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
 .L_skip_2:
     add	r0, r1, r4
     ldr	r3, =0x00002AA4
@@ -53,13 +53,13 @@ F_0801DEA4:
     movs	r2, #0
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
 .L_skip_3:
     add	r2, r2, r4
     movs	r1, #0
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
 .L_skip_4:
     add	r0, r1, r4
     add	r0, r0, r3

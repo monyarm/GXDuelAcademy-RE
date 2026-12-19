@@ -45,7 +45,7 @@ F_080816A8:
     bhi	.L_skip_5
     cmp	r5, #255
     beq	.L_skip_5
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r0, r5, #0
     and	r0, r1
     lsl	r1, r0, #2
@@ -54,7 +54,7 @@ F_080816A8:
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

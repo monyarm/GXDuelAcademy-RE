@@ -16,7 +16,7 @@ F_08066194:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r1, =UnkRam_02020BD4 - UnkRam_02020630
     add	r0, r4, r1
     ldrh	r0, [r0, #0]
@@ -32,14 +32,14 @@ F_08066194:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_0806162C
+    bl	FindCardEffect
     ldr	r4, =EffectContext
     movs	r2, #250
     lsl	r2, r2, #3

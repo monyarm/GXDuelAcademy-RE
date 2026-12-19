@@ -9,13 +9,13 @@ ConditionDisappear:
     bl	F_0802D1C0
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r4, [r4, #0]
     lsl	r0, r4, #31
     lsr	r0, r0, #31
     movs	r1, #1
     sub	r1, r1, r0
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r0, r2
     ldr	r0, [r0, #28]

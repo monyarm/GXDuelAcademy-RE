@@ -15,13 +15,13 @@ F_0808B51C:
     ldrh	r0, [r0, #0]
     bl	F_0807A098
     add	r7, r0, #0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r4, [r2, #4]
     sub	r3, r7, r4
     str	r3, [sp, #12]
     movs	r0, #1
     bl	F_08089794
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r1, =0x0000562F
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
@@ -137,8 +137,8 @@ F_0808B51C:
     movs	r2, #8
     mov	r3, sp
     bl	F_080E03B8
-    ldr	r3, =PlayerDuelData
-    ldr	r5, =UnkRam_02027881 - PlayerDuelData
+    ldr	r3, =Duelist
+    ldr	r5, =UnkRam_02027881 - Duelist
     add	r7, r3, r5
     mov	r0, r9
     ldrb	r1, [r7, #0]

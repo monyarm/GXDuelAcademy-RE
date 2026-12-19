@@ -12,7 +12,7 @@ EffectInfernoHammer:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -103,7 +103,7 @@ EffectInfernoHammer:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop_2
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldr	r1, =0x00005668
     add	r0, r7, r1
     ldrb	r4, [r0, #0]
@@ -135,7 +135,7 @@ EffectInfernoHammer:
     add	r0, r0, r6
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r7

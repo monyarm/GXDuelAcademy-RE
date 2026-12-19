@@ -36,12 +36,12 @@ EffectAssaultOnGHQ:
     lsr	r2, r2, #24
     bl	SendCardToGraveyard
     movs	r6, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldrb	r2, [r4, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
     sub	r0, r5, r0
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r0, r0, r1
     ldrh	r0, [r0, #28]
@@ -58,7 +58,7 @@ EffectAssaultOnGHQ:
     sub	r0, r5, r0
     mul	r0, r7
     add	r0, r6, r0
-    ldr	r1, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r1, =Duelist_deck
     add	r1, r8
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

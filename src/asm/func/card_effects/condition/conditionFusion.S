@@ -17,12 +17,12 @@ ConditionFusion:
     b	.L_skip_2
 .L_skip:
     movs	r4, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, [sp, #160]
     ldrb	r3, [r2, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r0, r0, r1
     ldrh	r0, [r0, #30]
@@ -68,9 +68,9 @@ ConditionFusion:
     movs	r4, #0
     mov	r7, sl
     lsr	r0, r7, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r0, r0, r2
     ldrh	r0, [r0, #30]
     lsl	r0, r0, #21
@@ -149,12 +149,12 @@ ConditionFusion:
     ldrb	r3, [r7, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	sl, r1
     mov	r2, sl
     mul	r2, r0
     add	r0, r2, #0
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     add	r0, r0, r5
     ldrh	r0, [r0, #30]
     lsl	r0, r0, #21
@@ -244,7 +244,7 @@ ConditionFusion:
     mov	r5, sl
     mul	r5, r0
     add	r0, r5, #0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     add	r0, r0, r7
     ldrh	r0, [r0, #30]
     lsl	r0, r0, #21

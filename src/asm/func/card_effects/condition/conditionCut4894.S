@@ -4,8 +4,8 @@ ConditionCut4894:
 @ used only by cut card 4894 (Curse of Fiend); names from the Konami card id (YGOPRODeck)
     push	{r4, lr}
     add	r4, r0, #0
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r1, r1, r0
     movs	r0, #28
     ldrb	r1, [r1, #0]

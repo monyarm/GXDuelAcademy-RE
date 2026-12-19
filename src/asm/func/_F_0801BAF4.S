@@ -4,7 +4,7 @@ F_0801BAF4:
     push	{r4, lr}
     ldr	r3, =UnkRam_020214E0
     ldrh	r2, [r3, #2]
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r0, #127
     and	r0, r2
     lsl	r1, r0, #2
@@ -13,7 +13,7 @@ F_0801BAF4:
     movs	r0, #128
     and	r2, r0
     asr	r2, r2, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

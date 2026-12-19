@@ -17,12 +17,12 @@ ConditionCut5101:
     cmp	r0, #0
     beq	.L_skip
     movs	r4, #0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	ip, r2
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r5
     add	r1, ip
@@ -35,7 +35,7 @@ ConditionCut5101:
     orr	r0, r2
     cmp	r8, r0
     bge	.L_skip_2
-    ldr	r7, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r7, =Duelist_hand
     add	r7, ip
 .L_loop:
     lsl	r3, r3, #31
@@ -101,12 +101,12 @@ ConditionCut5101:
     add	r8, r1
 .L_skip_3:
     add	r4, #1
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	ip, r2
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r5
     add	r1, ip

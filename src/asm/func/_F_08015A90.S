@@ -10,13 +10,13 @@ F_08015A90:
     add	r3, r4, #0
     and	r3, r2
     asr	r3, r3, #7
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     movs	r1, #127
     and	r1, r4
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #4
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     add	r1, r3, #0
     mul	r1, r6
     add	r0, r0, r1

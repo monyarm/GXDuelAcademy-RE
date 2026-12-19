@@ -62,7 +62,7 @@ F_080B6E78:
     ldr	r0, =card_stats
     add	r0, r5, r0
     ldr	r1, [r0, #0]
-    ldr	r0, =0x000001FF
+    ldr	r0, =CardStats_def_MASK
     and	r1, r0
     lsl	r0, r1, #2
     add	r0, r0, r1

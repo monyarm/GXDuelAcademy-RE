@@ -38,11 +38,11 @@ ProcessMonsterRecord:
     bne	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r4, [r4, #3]
     lsl	r0, r4, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r0
     add	r1, r1, r2
     ldr	r2, =0x00002AA5
@@ -66,11 +66,11 @@ ProcessMonsterRecord:
     bne	.L_skip_4
     b	.L_skip_2
 .L_skip_4:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r4, [r4, #3]
     lsl	r0, r4, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r0
     add	r1, r1, r2
     ldr	r3, =0x00002AA5
@@ -78,11 +78,11 @@ ProcessMonsterRecord:
     b	.L_skip_5
     .ltorg
 .L_case_2:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r4, [r4, #3]
     lsl	r0, r4, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r0, r2
     ldr	r3, =0x00002AA4
@@ -139,7 +139,7 @@ ProcessMonsterRecord:
     neg	r1, r1
     and	r0, r1
     strb	r0, [r6, #0]
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrb	r2, [r5, #2]
     movs	r3, #127
     add	r0, r3, #0
@@ -151,7 +151,7 @@ ProcessMonsterRecord:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

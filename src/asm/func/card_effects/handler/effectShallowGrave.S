@@ -17,7 +17,7 @@ EffectShallowGrave:
     b	.L_skip_2
 .L_skip:
     ldr	r3, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r5, [r7, #0]
     lsl	r6, r5, #23
     lsr	r1, r6, #24
@@ -31,7 +31,7 @@ EffectShallowGrave:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -64,7 +64,7 @@ EffectShallowGrave:
     .ltorg
 .L_skip_3:
     ldr	r1, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     sub	r0, #124
@@ -86,7 +86,7 @@ EffectShallowGrave:
     .word .L_case_4
     .word .L_case_5
 .L_case_5:
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -126,13 +126,13 @@ EffectShallowGrave:
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mov	r8, r4
     mov	r4, r8
     mul	r4, r1
     add	r1, r4, #0
     add	r3, r3, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r3, r3, r1
     ldrh	r3, [r3, #36]
     lsl	r1, r3, #17
@@ -161,7 +161,7 @@ EffectShallowGrave:
     mul	r4, r1
     add	r1, r4, #0
     add	r2, r2, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r2, r2, r1
     ldrh	r2, [r2, #36]
     lsl	r2, r2, #17
@@ -194,7 +194,7 @@ EffectShallowGrave:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

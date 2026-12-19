@@ -20,11 +20,11 @@ ConditionMokeyMokeyKing:
     b	.L_return
 .L_skip_2:
     movs	r3, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldrb	r4, [r4, #0]
     lsl	r2, r4, #31
     lsr	r0, r2, #31
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r0, r0, r1
     ldr	r0, [r0, #28]

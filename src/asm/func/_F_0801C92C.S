@@ -2,7 +2,7 @@
 .thumb
 F_0801C92C:
     push	{r4, lr}
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r3, =UnkRam_020214E0
     ldrb	r1, [r3, #2]
     movs	r0, #127
@@ -14,7 +14,7 @@ F_0801C92C:
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r4

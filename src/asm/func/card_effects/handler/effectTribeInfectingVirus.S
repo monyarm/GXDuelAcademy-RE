@@ -12,7 +12,7 @@ EffectTribeInfectingVirus:
     bne	.L_skip
     bl	CleanupCardActions
     movs	r6, #0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r8, r2
 .L_loop_2:
     movs	r5, #0
@@ -21,7 +21,7 @@ EffectTribeInfectingVirus:
     movs	r0, #11
     mul	r0, r6
     add	r0, r5, r0
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r8
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -33,7 +33,7 @@ EffectTribeInfectingVirus:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r3, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r8

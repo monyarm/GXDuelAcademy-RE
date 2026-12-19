@@ -118,7 +118,7 @@ F_08007F58:
 .L_case:
     add	r0, r7, #0
     bl	F_0800FFA8
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	sl, r2
     movs	r4, #127
     add	r0, r7, #0
@@ -127,7 +127,7 @@ F_08007F58:
     add	r3, r3, r0
     lsl	r3, r3, #4
     lsr	r1, r7, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r1
     add	r3, r3, r0
     add	r3, sl

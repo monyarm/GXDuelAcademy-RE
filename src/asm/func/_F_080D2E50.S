@@ -205,7 +205,7 @@ F_080D2E50:
     ldrb	r0, [r0, #0]
     bl	F_080D4CC8
     ldr	r5, =CardListData
-    ldr	r2, =CardListData_unk_70C0_0
+    ldr	r2, =CardListHalf_unk_70C0_0
     add	r0, r5, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12

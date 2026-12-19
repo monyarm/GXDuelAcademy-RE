@@ -4,7 +4,7 @@ F_0808F190:
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #24
     lsr	r5, r0, #24
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r3, #127
     and	r3, r5
     lsl	r1, r3, #2
@@ -14,7 +14,7 @@ F_0808F190:
     and	r0, r5
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -61,7 +61,7 @@ F_0808F190:
     and	r0, r5
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -78,7 +78,7 @@ F_0808F190:
     lsl	r0, r6, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]
-    ldr	r0, =0x000001FF
+    ldr	r0, =CardStats_def_MASK
     and	r1, r0
     lsl	r0, r1, #2
     add	r0, r0, r1

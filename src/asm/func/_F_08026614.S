@@ -2,7 +2,7 @@
 .thumb
 F_08026614:
     push	{r4, lr}
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005641
     add	r0, r1, r2
     ldrb	r3, [r0, #0]
@@ -261,7 +261,7 @@ F_08026614:
 .L_skip_3:
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005641
     add	r4, r1, r2
     movs	r0, #5

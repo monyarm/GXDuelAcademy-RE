@@ -26,14 +26,14 @@ SelectTargetGranmargTheRockMonarch:
     cmp	r0, #0
     beq	.L_skip_2
     movs	r2, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
 .L_loop_2:
     movs	r6, #0
     movs	r0, #11
     add	r1, r2, #0
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r8
     add	r5, r1, r0
 .L_loop:
@@ -88,7 +88,7 @@ SelectTargetGranmargTheRockMonarch:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

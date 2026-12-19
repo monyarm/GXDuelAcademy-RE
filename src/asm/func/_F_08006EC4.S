@@ -2,10 +2,10 @@
 .thumb
 F_08006EC4:
     push	{lr}
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x000009C4
     str	r0, [r2, #0]
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r1, r2, r0
     movs	r0, #250
     lsl	r0, r0, #3
@@ -43,8 +43,8 @@ F_08006EC4:
     ldr	r0, =demo_power_bond_setup
     movs	r1, #15
     bl	F_08007F58
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r2, [r1, #0]

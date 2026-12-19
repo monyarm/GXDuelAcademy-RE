@@ -11,13 +11,13 @@ ConditionContractWithExodia:
     str	r1, [sp, #0]
     movs	r6, #0
     movs	r7, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     mov	r1, r8
     ldrb	r3, [r1, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r0, ip
     ldr	r0, [r0, #28]
@@ -34,7 +34,7 @@ ConditionContractWithExodia:
     add	r1, r0, #0
     mul	r1, r5
     add	r1, r7, r1
-    ldr	r4, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r4, =Duelist_graveyard
     add	r4, ip
     add	r1, r1, r4
     movs	r0, #127
@@ -100,7 +100,7 @@ ConditionContractWithExodia:
     ldrb	r3, [r0, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r0, sl
     ldr	r0, [r0, #28]
@@ -124,12 +124,12 @@ ConditionContractWithExodia:
     b	.L_skip_6
 .L_skip_5:
     movs	r7, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	r1, r8
     ldrb	r1, [r1, #0]
     lsl	r4, r1, #31
     lsr	r0, r4, #31
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r5
     add	r1, r1, r3
@@ -148,7 +148,7 @@ ConditionContractWithExodia:
     mov	r6, sl
     add	r3, r4, #0
     add	r4, r5, #0
-    ldr	r5, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r5, =Duelist_hand
     add	r5, sl
 .L_loop_3:
     lsr	r0, r3, #31

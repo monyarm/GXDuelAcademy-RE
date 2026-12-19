@@ -64,7 +64,7 @@ F_0801D20C:
     b	.L_return_2
     .ltorg
 .L_skip:
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r0, =0x0000562F
     add	r1, r1, r0
     ldrb	r3, [r4, #2]

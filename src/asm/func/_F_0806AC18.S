@@ -3,7 +3,7 @@
 F_0806AC18:
     push	{r4, r5, r6, lr}
     sub	sp, #256
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldr	r0, =0x00005654
     add	r5, r6, r0
     ldrb	r0, [r5, #0]
@@ -57,7 +57,7 @@ F_0806AC18:
     add	r0, r2, #0
     movs	r2, #1
     bl	DrawDialogueNumber
-    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r3, =UnkRam_020278A6 - Duelist
     add	r0, r6, r3
     strh	r4, [r0, #0]
     movs	r0, #5

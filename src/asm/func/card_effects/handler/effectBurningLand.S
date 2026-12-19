@@ -8,8 +8,8 @@ EffectBurningLand:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r6, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r6, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r6, r1
     ldrb	r1, [r0, #0]
     movs	r0, #28
@@ -26,7 +26,7 @@ EffectBurningLand:
 .L_skip_2:
     bl	CleanupCardActions
     movs	r4, #0
-    ldr	r0, =UnkRam_0202786A - PlayerDuelData
+    ldr	r0, =UnkRam_0202786A - Duelist
     add	r6, r6, r0
 .L_loop:
     movs	r0, #11

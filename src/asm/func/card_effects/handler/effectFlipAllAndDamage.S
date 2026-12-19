@@ -17,7 +17,7 @@ EffectFlipAllAndDamage:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -27,7 +27,7 @@ EffectFlipAllAndDamage:
     b	.L_skip_2
 .L_skip_4:
     movs	r6, #0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     movs	r0, #11
     mov	sl, r0
 .L_loop_2:
@@ -38,7 +38,7 @@ EffectFlipAllAndDamage:
     mul	r4, r6
 .L_loop:
     add	r0, r5, r4
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -54,7 +54,7 @@ EffectFlipAllAndDamage:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r7
@@ -83,7 +83,7 @@ EffectFlipAllAndDamage:
 .L_skip_3:
     movs	r7, #0
     movs	r6, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r2, =card_number_to_id
     mov	sl, r2
 .L_loop_4:
@@ -94,7 +94,7 @@ EffectFlipAllAndDamage:
     movs	r0, #11
     mul	r0, r6
     add	r0, r5, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r3, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -110,7 +110,7 @@ EffectFlipAllAndDamage:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r4, r0, r3
@@ -156,7 +156,7 @@ EffectFlipAllAndDamage:
     cmp	r7, #0
     ble	.L_skip_11
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	r0, r9
     ldrh	r0, [r0, #0]
     lsl	r2, r0, #23
@@ -171,7 +171,7 @@ EffectFlipAllAndDamage:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

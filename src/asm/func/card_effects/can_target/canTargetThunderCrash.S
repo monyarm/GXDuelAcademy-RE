@@ -5,7 +5,7 @@ CanTargetThunderCrash:
     add	r6, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r3, #127
     add	r0, r1, #0
     and	r0, r3
@@ -16,7 +16,7 @@ CanTargetThunderCrash:
     and	r1, r5
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r4

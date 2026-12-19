@@ -18,9 +18,9 @@ F_0801B650:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #10
-    bl	F_0800E0E0
+    bl	SetCardFlag
     ldr	r3, =card_number_to_id
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r0, r8
     ldrh	r1, [r0, #2]
     and	r4, r1
@@ -30,7 +30,7 @@ F_0801B650:
     and	r5, r1
     lsl	r5, r5, #16
     lsr	r5, r5, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r5
     add	r0, r0, r1
     add	r0, r0, r2
@@ -64,16 +64,16 @@ F_0801B650:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #14
-    bl	F_0800E11C
+    bl	ClearCardFlag
 .L_skip_3:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #12
-    bl	F_0800E11C
+    bl	ClearCardFlag
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #13
-    bl	F_0800E11C
+    bl	ClearCardFlag
     ldr	r1, =UnkRam_020214E0
     movs	r2, #145
     lsl	r2, r2, #4

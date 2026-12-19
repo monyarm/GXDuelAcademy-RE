@@ -6,7 +6,7 @@ F_0806C578:
     push	{r7}
     ldr	r4, =MonsterRecord
     strb	r1, [r4, #2]
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r6, #127
     add	r2, r1, #0
     and	r2, r6
@@ -16,7 +16,7 @@ F_0806C578:
     movs	r2, #128
     and	r2, r1
     asr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r3, r3, r1
     add	r3, r3, r5

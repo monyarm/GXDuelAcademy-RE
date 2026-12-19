@@ -7,7 +7,7 @@ F_080785C0:
     mov	r5, r8
     push	{r5, r6, r7}
     movs	r6, #0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldr	r0, =card_number_to_id
     mov	sl, r0
     ldr	r1, =0x00005669
@@ -18,7 +18,7 @@ F_080785C0:
 .L_loop:
     movs	r0, #11
     mul	r0, r6
-    ldr	r2, =UnkRam_0202786A - PlayerDuelData
+    ldr	r2, =UnkRam_0202786A - Duelist
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -40,7 +40,7 @@ F_080785C0:
     add	r0, r0, r5
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r7
@@ -71,7 +71,7 @@ F_080785C0:
     add	r6, #1
     cmp	r6, #1
     ble	.L_loop
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005669
     add	r1, r1, r2
     movs	r0, #2

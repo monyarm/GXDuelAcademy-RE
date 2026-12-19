@@ -3,11 +3,11 @@
 F_080111B8:
     push	{r4, r5, r6, lr}
     movs	r5, #0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
 .L_loop:
     movs	r0, #11
     mul	r0, r5
-    ldr	r2, =UnkRam_0202786A - PlayerDuelData
+    ldr	r2, =UnkRam_0202786A - Duelist
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -19,7 +19,7 @@ F_080111B8:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r6

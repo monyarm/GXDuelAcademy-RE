@@ -4,14 +4,14 @@ CountEmptyFieldSlots:
     push	{r4, r5, r6, r7, lr}
     movs	r4, #0
     movs	r5, #0
-    ldr	r2, =PlayerDuelData
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r1, =DUELIST_SIZE
     add	r3, r0, #0
     mul	r3, r1
     add	r3, r3, r2
     movs	r1, #11
     mul	r0, r1
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r2, r2, r1
     add	r2, r0, r2
     movs	r6, #1

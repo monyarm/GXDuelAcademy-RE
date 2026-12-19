@@ -40,7 +40,7 @@ F_080D2AF0:
     movs	r2, #8
     orr	r1, r2
     strh	r1, [r0, #0]
-    ldr	r0, =CardListData_unk_70C0_0
+    ldr	r0, =CardListHalf_unk_70C0_0
     add	r3, r3, r0
     ldr	r1, =0x00000FFF
     add	r0, r1, #0

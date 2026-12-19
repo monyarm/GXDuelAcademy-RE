@@ -23,14 +23,14 @@ EffectInspection:
     beq	.L_skip_3
     b	.L_skip_2
 .L_skip_3:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r9, r2
     ldrb	r5, [r6, #0]
     lsl	r3, r5, #31
     lsr	r0, r3, #31
     movs	r7, #1
     sub	r0, r7, r0
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	r8, r1
     mov	r1, r8
     mul	r1, r0
@@ -48,7 +48,7 @@ EffectInspection:
     b	.L_skip_2
 .L_skip_4:
     ldr	r4, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -114,14 +114,14 @@ EffectInspection:
     lsl	r1, r0, #2
     add	r0, r1, r0
     asr	r1, r0, #2
-    ldr	r2, =UnkRam_020204C7 - EffectContext
+    ldr	r2, =EffectContext_unk_7C7
     add	r0, r4, r2
     strb	r1, [r0, #0]
     movs	r0, #126
     b	.L_return
     .ltorg
 .L_skip_7:
-    ldr	r0, =UnkRam_020204C7 - EffectContext
+    ldr	r0, =EffectContext_unk_7C7
     add	r1, r4, r0
     ldrb	r0, [r1, #0]
     cmp	r0, #0
@@ -147,7 +147,7 @@ EffectInspection:
     mov	r1, r8
     mul	r1, r4
     add	r0, r0, r1
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, r9
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -201,7 +201,7 @@ EffectInspection:
     mov	r1, r8
     mul	r1, r4
     add	r0, r0, r1
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, r9
     add	r0, r0, r1
     ldrb	r1, [r0, #0]

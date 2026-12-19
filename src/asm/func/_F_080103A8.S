@@ -8,7 +8,7 @@ F_080103A8:
     ldrb	r1, [r2, #1]
     lsl	r0, r1, #26
     lsr	r6, r0, #27
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     movs	r0, #128
     neg	r0, r0
     ldrb	r3, [r1, #27]

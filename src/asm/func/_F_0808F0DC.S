@@ -37,7 +37,7 @@ F_0808F0DC:
     add	r0, r4, #0
     bl	F_08002B14
     ldr	r5, =card_stats
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r4
     lsl	r1, r0, #2
@@ -47,7 +47,7 @@ F_0808F0DC:
     and	r0, r4
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

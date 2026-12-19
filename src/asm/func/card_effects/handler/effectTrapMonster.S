@@ -14,7 +14,7 @@ EffectTrapMonster:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r4, =0x000007C6
+    ldr	r4, =EffectContext_unk_7C6
     add	r0, r0, r4
     ldrb	r4, [r0, #0]
     cmp	r4, #5
@@ -32,7 +32,7 @@ EffectTrapMonster:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     ldrh	r3, [r6, #0]
     lsl	r5, r3, #23
@@ -47,7 +47,7 @@ EffectTrapMonster:
     add	r0, r4, #0
     and	r0, r2
     lsr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	ip, r2
     mov	r2, ip
     mul	r2, r0
@@ -126,7 +126,7 @@ EffectTrapMonster:
     b	.L_skip_6
 .L_skip_3:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r6, #0]
     lsl	r5, r0, #23
     lsr	r1, r5, #24
@@ -140,7 +140,7 @@ EffectTrapMonster:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

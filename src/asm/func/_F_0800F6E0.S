@@ -3,7 +3,7 @@
 F_0800F6E0:
     push	{r4, r5, r6, r7, lr}
     add	r7, r0, #0
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r0, #127
     and	r0, r7
     lsl	r4, r0, #2
@@ -12,14 +12,14 @@ F_0800F6E0:
     movs	r0, #128
     and	r0, r7
     asr	r0, r0, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r4, r4, r0
     add	r6, r4, r5
     ldrh	r1, [r6, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_0806162C
+    bl	FindCardEffect
     add	r2, r0, #0
     add	r5, #112
     add	r4, r4, r5
@@ -66,7 +66,7 @@ F_0800F6E0:
     ldr	r0, =0xFFFBFFFF
     and	r5, r0
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r7
     lsl	r1, r0, #2
@@ -75,7 +75,7 @@ F_0800F6E0:
     movs	r0, #128
     and	r0, r7
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

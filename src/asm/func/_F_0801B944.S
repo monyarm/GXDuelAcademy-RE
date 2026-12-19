@@ -6,7 +6,7 @@ F_0801B944:
     movs	r0, #6
     strb	r0, [r1, #10]
     strb	r2, [r1, #11]
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005630
     add	r3, r2, r0
     ldr	r0, [r3, #0]

@@ -25,7 +25,7 @@ ConditionKingOfTheSkullServants:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r6, =card_number_to_id
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrh	r4, [r4, #0]
     lsl	r2, r4, #23
     lsr	r3, r2, #24
@@ -39,7 +39,7 @@ ConditionKingOfTheSkullServants:
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r1, r4
     add	r3, r3, r1
     add	r3, r3, r5

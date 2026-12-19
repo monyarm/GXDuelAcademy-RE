@@ -17,7 +17,7 @@ EffectSpecialSummonTarget:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r6, [r0, #0]
     cmp	r6, #126
@@ -52,7 +52,7 @@ EffectSpecialSummonTarget:
 .L_skip_8:
     ldr	r1, =card_number_to_id
     mov	sl, r1
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r2, [r4, #0]
     lsl	r7, r2, #23
     lsr	r1, r7, #24
@@ -66,7 +66,7 @@ EffectSpecialSummonTarget:
     add	r0, r6, #0
     and	r0, r2
     lsr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r9, r2
     mov	r2, r9
     mul	r2, r0
@@ -225,7 +225,7 @@ EffectSpecialSummonTarget:
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, sl
@@ -253,7 +253,7 @@ EffectSpecialSummonTarget:
     movs	r2, #1
     movs	r3, #0
     bl	RecordMonsterSet
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     movs	r3, #127
     add	r0, r5, #0
     and	r0, r3
@@ -264,7 +264,7 @@ EffectSpecialSummonTarget:
     and	r5, r0
     lsl	r0, r5, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6
@@ -342,7 +342,7 @@ EffectSpecialSummonTarget:
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, sl

@@ -5,7 +5,7 @@ EffectForgivingMaiden:
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
     cmp	r5, #127
@@ -34,7 +34,7 @@ EffectForgivingMaiden:
     b	.L_skip_4
 .L_skip_6:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r2, r6, #23
     lsr	r1, r2, #24
@@ -46,7 +46,7 @@ EffectForgivingMaiden:
     lsr	r2, r2, #24
     and	r5, r2
     lsr	r2, r5, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -100,7 +100,7 @@ EffectForgivingMaiden:
 .L_skip_3:
     bl	CleanupCardActions
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r5, r6, #23
     lsr	r1, r5, #24
@@ -114,7 +114,7 @@ EffectForgivingMaiden:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

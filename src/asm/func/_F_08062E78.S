@@ -8,7 +8,7 @@ F_08062E78:
     push	{r5, r6, r7}
     sub	sp, #8
     add	r5, r0, #0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldr	r1, =0x00005632
     add	r0, r7, r1
     ldrh	r0, [r0, #0]
@@ -76,7 +76,7 @@ F_08062E78:
     movs	r0, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r9
@@ -92,8 +92,8 @@ F_08062E78:
     cmp	r4, #4
     ble	.L_loop_2
 .L_skip_8:
-    ldr	r4, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r5
     add	r0, r0, r4
     ldrh	r0, [r0, #28]
@@ -157,7 +157,7 @@ F_08062E78:
     mov	r8, r0
     ldr	r1, =card_number_to_id
     mov	sl, r1
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r9, r2
 .L_loop_4:
     add	r0, r5, #0
@@ -175,7 +175,7 @@ F_08062E78:
     movs	r0, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r9
@@ -191,8 +191,8 @@ F_08062E78:
     cmp	r4, #4
     ble	.L_loop_4
 .L_skip_14:
-    ldr	r4, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r5, #0
     mul	r1, r0
     add	r1, r1, r4
@@ -235,7 +235,7 @@ F_08062E78:
     bl	F_0801ABD0
 .L_skip_15:
     ldr	r3, =card_number_to_id
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     ldr	r7, =UnkRam_02020C20
     ldr	r0, [r7, #0]
@@ -251,7 +251,7 @@ F_08062E78:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r9, r2
     mov	r2, r9
     mul	r2, r0
@@ -311,8 +311,8 @@ F_08062E78:
     beq	.L_skip_29
     b	.L_skip_5
 .L_skip_29:
-    ldr	r4, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r5
     add	r0, r0, r4
     ldr	r1, [r0, #0]
@@ -441,7 +441,7 @@ F_08062E78:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     bl	F_08022084
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005630
     add	r3, r2, r0
     ldr	r0, [r3, #0]
@@ -519,7 +519,7 @@ F_08062E78:
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_24
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r5
     add	r0, r0, r7
     ldr	r0, [r0, #0]

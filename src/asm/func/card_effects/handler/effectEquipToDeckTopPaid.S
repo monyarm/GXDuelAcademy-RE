@@ -22,7 +22,7 @@ EffectEquipToDeckTopPaid:
     .ltorg
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r6, [r0, #0]
     cmp	r6, #127
@@ -31,11 +31,11 @@ EffectEquipToDeckTopPaid:
     beq	.L_skip_4
     b	.L_skip_5
 .L_skip_4:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r0, r0, r2
     ldr	r1, [r0, #0]
@@ -97,7 +97,7 @@ EffectEquipToDeckTopPaid:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, ip
@@ -143,7 +143,7 @@ EffectEquipToDeckTopPaid:
     ldrh	r4, [r4, #0]
     lsl	r4, r4, #23
     lsr	r1, r4, #24
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     add	r2, r1, #0
     and	r2, r6
     lsl	r3, r2, #2
@@ -154,7 +154,7 @@ EffectEquipToDeckTopPaid:
     and	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r2, r4
     add	r3, r3, r2
     add	r3, r3, r5

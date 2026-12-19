@@ -30,7 +30,7 @@ ScreenRouterDispatch:
     mov	pc, r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_2:
     .word 0x00005630
 .L_pool_3:
@@ -416,7 +416,7 @@ ScreenRouterDispatch:
     beq	.L_skip_20
     b	.L_skip_21
 .L_pool_36:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_37:
     .word 0x0000562F
 .L_skip_19:

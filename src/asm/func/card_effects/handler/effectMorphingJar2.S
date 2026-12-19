@@ -17,7 +17,7 @@ EffectMorphingJar2:
     b	.L_skip_2
 .L_skip:
     ldr	r1, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     sub	r0, #122
@@ -61,8 +61,8 @@ EffectMorphingJar2:
     movs	r0, #11
     mul	r0, r6
     add	r0, r3, r0
-    ldr	r2, =PlayerDuelData
-    ldr	r4, =TargetSelect - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r4, =TargetSelect - Duelist
     add	r1, r2, r4
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -106,10 +106,10 @@ EffectMorphingJar2:
     add	r0, r0, r4
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r4, r0, r1
     ldrh	r2, [r4, #36]
     lsl	r0, r2, #17
@@ -174,13 +174,13 @@ EffectMorphingJar2:
     cmp	r6, #1
     ble	.L_loop_3
     ldr	r0, =EffectContext
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30
     lsr	r1, r1, #31
-    ldr	r3, =UnkRam_020204C7 - EffectContext
+    ldr	r3, =EffectContext_unk_7C7
     add	r0, r0, r3
     strb	r1, [r0, #0]
     movs	r0, #126
@@ -196,7 +196,7 @@ EffectMorphingJar2:
     ldr	r5, =0x000007C9
     add	r0, r1, r5
     strb	r2, [r0, #0]
-    ldr	r0, =0x000007C6
+    ldr	r0, =EffectContext_unk_7C6
     add	r1, r1, r0
     ldrb	r0, [r1, #0]
     sub	r0, #1
@@ -207,7 +207,7 @@ EffectMorphingJar2:
     movs	r1, #249
     lsl	r1, r1, #3
     add	r6, r0, r1
-    ldr	r2, =UnkRam_020204C7 - EffectContext
+    ldr	r2, =EffectContext_unk_7C7
     add	r1, r0, r2
     ldrb	r2, [r1, #0]
     mov	r7, r9
@@ -221,8 +221,8 @@ EffectMorphingJar2:
     bcs	.L_skip_11
     ldr	r4, =0x000007C9
     add	r1, r3, r4
-    ldr	r4, =PlayerDuelData
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =Duelist
+    ldr	r5, =DUELIST_SIZE
     mul	r2, r5
     add	r0, r2, r4
     ldrh	r0, [r0, #28]
@@ -232,7 +232,7 @@ EffectMorphingJar2:
     cmp	r1, r0
     bcs	.L_skip_11
     add	r0, r1, r2
-    ldr	r2, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r2, =Duelist_deck
     add	r1, r4, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -330,10 +330,10 @@ EffectMorphingJar2:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r5, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     add	r1, r1, r4
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
@@ -392,8 +392,8 @@ EffectMorphingJar2:
 .L_case:
     ldr	r0, =0x000007C7
     add	r2, r3, r0
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30

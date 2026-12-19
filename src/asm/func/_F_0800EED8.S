@@ -11,7 +11,7 @@ F_0800EED8:
     mov	r9, r0
     movs	r0, #0
     mov	sl, r0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r8, r1
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -60,7 +60,7 @@ F_0800EED8:
     and	r2, r0
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r0, r8
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30
@@ -84,7 +84,7 @@ F_0800EED8:
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     add	r5, r0, #0
     mul	r5, r1
     add	r3, r4, r5
@@ -140,7 +140,7 @@ F_0800EED8:
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     mov	r0, r8
@@ -172,7 +172,7 @@ F_0800EED8:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r4
     add	r0, r3, r1

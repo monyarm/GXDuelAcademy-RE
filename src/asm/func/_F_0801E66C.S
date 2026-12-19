@@ -7,7 +7,7 @@ F_0801E66C:
     sub	sp, #4
     ldr	r3, =UnkRam_020214E0
     ldrb	r5, [r3, #2]
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r0, #127
     mov	r8, r0
     add	r0, r5, #0
@@ -20,7 +20,7 @@ F_0801E66C:
     and	r0, r5
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r4, r1, r4
@@ -41,7 +41,7 @@ F_0801E66C:
     bne	.L_skip
     add	r0, r5, #0
     str	r2, [sp, #0]
-    bl	F_0800E2E4
+    bl	RefreshCardStats
     ldr	r0, [r4, #48]
     lsl	r0, r0, #12
     lsr	r0, r0, #24

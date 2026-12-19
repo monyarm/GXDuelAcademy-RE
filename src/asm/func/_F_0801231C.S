@@ -16,7 +16,7 @@ F_0801231C:
     str	r2, [sp, #4]
     movs	r0, #0
     mov	r8, r0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r2, #127
     mov	r1, r9
     and	r2, r1
@@ -27,7 +27,7 @@ F_0801231C:
     mov	r3, r9
     and	r1, r3
     asr	r1, r1, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r0, r0, r1
     add	r0, r0, r4
@@ -63,7 +63,7 @@ F_0801231C:
     movs	r1, #31
     bl	F_0800E158
 .L_skip_2:
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     movs	r3, #127
     add	r0, r4, #0
     and	r0, r3
@@ -71,7 +71,7 @@ F_0801231C:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r0, r4, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6

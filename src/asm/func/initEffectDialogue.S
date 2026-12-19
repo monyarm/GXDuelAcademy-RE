@@ -54,7 +54,7 @@ InitEffectDialogue:
     bl	F_08086008
     ldr	r0, =CardListData
     movs	r2, #10
-    ldr	r1, =CardListData_unk_70A8
+    ldr	r1, =CardListHalf_unk_70A8
     add	r0, r0, r1
     movs	r1, #9
 .L_loop:
@@ -83,7 +83,7 @@ InitEffectDialogue:
     movs	r1, #40
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =CardListData_unk_70BC_0
+    ldr	r2, =CardListHalf_unk_70BC_0
     add	r4, r3, r2
     movs	r1, #16
     neg	r1, r1
@@ -93,7 +93,7 @@ InitEffectDialogue:
     movs	r2, #4
     orr	r0, r2
     strb	r0, [r4, #0]
-    ldr	r0, =CardListData_unk_E180_0
+    ldr	r0, =CARD_LIST_HALF_SIZE + CardListHalf_unk_70BC_0
     add	r3, r3, r0
     ldrb	r2, [r3, #0]
     and	r1, r2

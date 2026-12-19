@@ -15,7 +15,7 @@ EffectMonsterGate:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -33,12 +33,12 @@ EffectMonsterGate:
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	sl, r1
     mov	r4, sl
     mul	r4, r0
     add	r0, r4, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r0, r0, r1
     ldrh	r0, [r0, #28]
     lsl	r0, r0, #19
@@ -46,7 +46,7 @@ EffectMonsterGate:
     add	r1, r2, #0
     cmp	r7, r0
     bge	.L_skip_5
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     mov	r9, r4
     mov	r8, sl
 .L_loop:
@@ -56,7 +56,7 @@ EffectMonsterGate:
     mul	r1, r0
     add	r0, r1, #0
     add	r0, r7, r0
-    ldr	r1, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r1, =Duelist_deck
     add	r1, r9
     add	r0, r0, r1
     ldrb	r6, [r0, #0]
@@ -100,7 +100,7 @@ EffectMonsterGate:
     mov	r1, sl
     mul	r1, r0
     add	r0, r1, #0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     add	r0, r0, r4
     ldrh	r0, [r0, #28]
     lsl	r0, r0, #19
@@ -123,13 +123,13 @@ EffectMonsterGate:
 .L_skip_3:
     bl	CleanupCardActions
     movs	r7, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldrb	r2, [r5, #0]
     lsl	r1, r2, #31
     lsr	r1, r1, #31
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
-    ldr	r4, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r4, =Duelist_deck
     add	r0, r0, r4
     add	r1, r1, r0
     ldrb	r1, [r1, #0]
@@ -171,7 +171,7 @@ EffectMonsterGate:
     bne	.L_loop_2
 .L_skip_9:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r2, [r5, #9]
     movs	r0, #127
     and	r0, r2
@@ -182,7 +182,7 @@ EffectMonsterGate:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

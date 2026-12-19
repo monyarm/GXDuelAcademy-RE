@@ -7,8 +7,8 @@ F_08065BF8:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #8
-    ldr	r4, =PlayerDuelData
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r4, =Duelist
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r6, r4, r0
     ldrb	r3, [r6, #0]
     ldr	r1, =0x00005634
@@ -62,8 +62,8 @@ F_08065BF8:
     mul	r1, r0
     add	r0, r1, #0
     add	r0, sl
-    ldr	r2, =PlayerDuelData
-    ldr	r3, =TargetSelect - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r3, =TargetSelect - Duelist
     add	r1, r2, r3
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -77,10 +77,10 @@ F_08065BF8:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r0, r0, r1
     add	r6, r0, #0
     add	r6, #51
@@ -182,10 +182,10 @@ F_08065BF8:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r2, r1, r0
     ldrh	r1, [r2, #36]
     lsl	r0, r1, #17
@@ -221,10 +221,10 @@ F_08065BF8:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r0, r0, r2
     add	r0, #51
     ldrb	r0, [r0, #0]
@@ -285,7 +285,7 @@ F_08065BF8:
     movs	r0, #0
     mov	r9, r0
 .L_loop_3:
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	r1, r9
     mul	r1, r0
     add	r0, r1, #0
@@ -315,7 +315,7 @@ F_08065BF8:
     cmp	r1, #1
     ble	.L_loop_3
 .L_skip_22:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r3, =0x00005634
     add	r2, r2, r3
     ldr	r3, [r2, #0]
@@ -350,7 +350,7 @@ F_08065BF8:
     ldr	r0, =0x0000F002
     bl	F_08026E2C
 .L_skip_27:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x0000562C
     add	r0, r0, r1
     ldrh	r1, [r0, #0]

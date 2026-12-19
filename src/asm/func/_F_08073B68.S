@@ -11,7 +11,7 @@ F_08073B68:
     lsr	r1, r1, #16
     mov	sl, r1
     movs	r7, #5
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     movs	r1, #127
     mov	r9, r1
@@ -19,7 +19,7 @@ F_08073B68:
     movs	r0, #11
     mul	r0, r6
     add	r0, r7, r0
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r8
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -30,7 +30,7 @@ F_08073B68:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r8

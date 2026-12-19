@@ -1,6 +1,6 @@
-.file "_F_0800E11C.S"
+.file "clearCardFlag.S"
 .thumb
-F_0800E11C:
+ClearCardFlag:
     push	{r4, r5, lr}
     lsl	r2, r2, #16
     lsr	r4, r2, #21
@@ -10,13 +10,13 @@ F_0800E11C:
     lsr	r3, r3, #16
     movs	r5, #1
     lsl	r5, r3
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     lsl	r4, r4, #2
     lsl	r2, r1, #2
     add	r2, r2, r1
     lsl	r2, r2, #4
     add	r4, r4, r2
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r4, r4, r0
     add	r3, #96

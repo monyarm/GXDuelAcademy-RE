@@ -3,13 +3,13 @@
 CostSendUmiToGraveyard:
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldrb	r0, [r6, #0]
     lsl	r5, r0, #31
     lsr	r1, r5, #31
     movs	r0, #11
     mul	r0, r1
-    ldr	r2, =UnkRam_0202786A - PlayerDuelData
+    ldr	r2, =UnkRam_0202786A - Duelist
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -22,7 +22,7 @@ CostSendUmiToGraveyard:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r1, r0, r7

@@ -7,12 +7,12 @@ ConditionBeckoningLight:
     push	{r6, r7}
     add	r6, r0, #0
     add	r3, r1, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r7
     add	r1, r8

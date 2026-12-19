@@ -148,7 +148,7 @@ F_08023154:
     ldr	r0, =UnkRam_02020594 - EffectContext
     add	r0, r0, r6
     mov	ip, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	sl, r3
     movs	r5, #128
     add	r7, r2, #0
@@ -174,7 +174,7 @@ F_08023154:
     and	r0, r3
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, sl
@@ -215,14 +215,14 @@ F_08023154:
     ldr	r3, [sp, #0]
     cmp	r6, r3
     bge	.L_skip_7
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     mov	r9, r5
     ldr	r0, =EffectContext
     mov	ip, r0
     movs	r1, #127
     mov	sl, r1
     movs	r5, #128
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     ldr	r3, =UnkRam_02020594 - EffectContext
     add	r3, ip
 .L_loop_5:

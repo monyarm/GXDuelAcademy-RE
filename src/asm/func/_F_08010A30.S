@@ -47,7 +47,7 @@ F_08010A30:
     b	.L_skip_3
 .L_skip_2:
     movs	r7, #1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     movs	r0, #11
     add	r3, r2, #0
     mul	r3, r0
@@ -55,7 +55,7 @@ F_08010A30:
     ldr	r5, =TargetSelect
     add	r5, r3, r5
     str	r5, [sp, #28]
-    ldr	r0, =UnkRam_0202786A - PlayerDuelData
+    ldr	r0, =UnkRam_0202786A - Duelist
     add	r1, r1, r0
     add	r1, r3, r1
     str	r1, [sp, #24]

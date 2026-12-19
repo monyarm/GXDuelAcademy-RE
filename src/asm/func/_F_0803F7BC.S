@@ -8,7 +8,7 @@ F_0803F7BC:
     add	r6, r1, #0
     ldr	r0, =EffectContext
     mov	r8, r0
-    ldr	r0, =0x000007C6
+    ldr	r0, =EffectContext_unk_7C6
     add	r0, r8
     ldrb	r5, [r0, #0]
     cmp	r5, #128
@@ -38,7 +38,7 @@ F_0803F7BC:
     and	r0, r2
     orr	r0, r1
     strb	r0, [r4, #0]
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r2, r6, #23
     lsr	r1, r2, #24
@@ -50,14 +50,14 @@ F_0803F7BC:
     lsr	r2, r2, #24
     and	r5, r2
     lsr	r2, r5, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_0806162C
+    bl	FindCardEffect
     movs	r3, #128
     lsl	r3, r3, #4
     add	r3, r8
@@ -82,7 +82,7 @@ F_0803F7BC:
     ldr	r2, [r1, #0]
     movs	r1, #0
     bl	CallFunctionBxR2
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r4, r4, r1
     strb	r0, [r4, #0]
     lsl	r0, r0, #24

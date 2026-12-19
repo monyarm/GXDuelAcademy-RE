@@ -9,7 +9,7 @@ EffectSandGambler:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -31,8 +31,8 @@ EffectSandGambler:
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r6, =PlayerDuelData
-    ldr	r1, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r6, =Duelist
+    ldr	r1, =UnkRam_020278A6 - Duelist
     add	r0, r6, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -42,7 +42,7 @@ EffectSandGambler:
     bl	CleanupCardActions
     movs	r4, #0
     movs	r7, #1
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r6, r6, r0
 .L_loop:
     ldrb	r1, [r5, #0]

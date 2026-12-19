@@ -72,7 +72,7 @@ SelectTargetBlastMagician:
     bne	.L_skip_7
     b	.L_skip_4
 .L_skip_7:
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldr	r1, =0x00005668
     add	r0, r7, r1
     ldrb	r4, [r0, #0]
@@ -87,7 +87,7 @@ SelectTargetBlastMagician:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r0, r7, #0
@@ -120,7 +120,7 @@ SelectTargetBlastMagician:
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_9
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r1, =0x00005668
     add	r0, r4, r1
     ldrb	r6, [r0, #0]
@@ -135,7 +135,7 @@ SelectTargetBlastMagician:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r6, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r0, r4, #0

@@ -55,7 +55,7 @@ CostMultiply:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r5, [r0, #0]

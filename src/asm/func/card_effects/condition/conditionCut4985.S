@@ -6,13 +6,13 @@ ConditionCut4985:
     mov	r7, r8
     push	{r7}
     movs	r5, #0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #31
     lsr	r1, r3, #31
     movs	r0, #1
     sub	r0, r0, r1
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r0, r2
     ldr	r0, [r0, #28]
@@ -24,7 +24,7 @@ ConditionCut4985:
     mov	r8, ip
     movs	r6, #1
     add	r4, r1, #0
-    ldr	r7, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r7, =Duelist_graveyard
     add	r7, ip
 .L_loop:
     lsr	r0, r3, #31

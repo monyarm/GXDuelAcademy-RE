@@ -17,8 +17,8 @@ EffectTheLawOfTheNormal:
     movs	r5, #0
 .L_loop_2:
     movs	r7, #0
-    ldr	r4, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r3, r5, #0
     mul	r3, r0
     add	r2, r3, r4
@@ -41,7 +41,7 @@ EffectTheLawOfTheNormal:
 .L_loop:
     mov	r3, sl
     add	r0, r7, r3
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, r9
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -70,7 +70,7 @@ EffectTheLawOfTheNormal:
     cmp	r5, #1
     ble	.L_loop_2
     movs	r5, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	r9, r3
 .L_loop_4:
     add	r0, r5, #1
@@ -78,7 +78,7 @@ EffectTheLawOfTheNormal:
     movs	r0, #11
     add	r1, r5, #0
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r9
     add	r5, r1, r0
     movs	r7, #10

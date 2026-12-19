@@ -13,7 +13,7 @@ F_0800E9B8:
     lsr	r5, r2, #16
     lsl	r3, r3, #16
     lsr	r2, r3, #16
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     movs	r1, #127
     mov	sl, r1
@@ -31,7 +31,7 @@ F_0800E9B8:
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     add	r4, r0, #0
     mul	r4, r3
     ldr	r7, [sp, #0]

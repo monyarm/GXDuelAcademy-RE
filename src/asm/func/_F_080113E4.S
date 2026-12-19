@@ -10,9 +10,9 @@ F_080113E4:
     mov	ip, r1
     movs	r6, #0
     movs	r1, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r9
     mov	sl, r0
 .L_loop_2:
@@ -36,7 +36,7 @@ F_080113E4:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r9

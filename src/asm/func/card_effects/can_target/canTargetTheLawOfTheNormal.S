@@ -6,7 +6,7 @@ CanTargetTheLawOfTheNormal:
     lsr	r6, r1, #16
     cmp	r6, #255
     beq	.L_skip
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r3, #127
     add	r5, r6, #0
     and	r5, r3
@@ -17,7 +17,7 @@ CanTargetTheLawOfTheNormal:
     and	r0, r6
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -78,7 +78,7 @@ CanTargetTheLawOfTheNormal:
     and	r0, r6
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

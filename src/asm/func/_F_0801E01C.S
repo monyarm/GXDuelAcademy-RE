@@ -13,8 +13,8 @@ F_0801E01C:
     mov	r9, r0
     cmp	r1, #0
     beq	.L_skip
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r5, #0
     mul	r1, r0
     add	r0, r1, r2
@@ -49,8 +49,8 @@ F_0801E01C:
     .ltorg
 .L_skip:
     movs	r6, #0
-    ldr	r4, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r5, #0
     mul	r1, r0
     add	r0, r1, r4
@@ -96,7 +96,7 @@ F_0801E01C:
     lsr	r0, r0, #25
     cmp	r6, r0
     bge	.L_skip_5
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r1, r5, #0
     mul	r1, r0
     ldr	r2, =UnkRam_02024CFA

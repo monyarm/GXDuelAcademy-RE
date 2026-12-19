@@ -19,8 +19,8 @@ F_0800DE44:
     .word .L_case_4
     .word .L_case_5
 .L_case_5:
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r3, #0
     mul	r1, r0
     add	r1, r1, r2
@@ -35,8 +35,8 @@ F_0800DE44:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r3
     add	r0, r0, r1
     ldrh	r0, [r0, #28]
@@ -45,8 +45,8 @@ F_0800DE44:
     b	.L_return
     .ltorg
 .L_case_3:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r3
     add	r0, r0, r1
     ldr	r0, [r0, #28]
@@ -55,8 +55,8 @@ F_0800DE44:
     b	.L_return
     .ltorg
 .L_case:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r3
     add	r0, r0, r1
     ldrh	r0, [r0, #30]
@@ -65,8 +65,8 @@ F_0800DE44:
     b	.L_return
     .ltorg
 .L_case_4:
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r3, #0
     mul	r1, r0
     add	r1, r1, r2

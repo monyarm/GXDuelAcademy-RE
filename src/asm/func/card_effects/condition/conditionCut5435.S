@@ -5,7 +5,7 @@ ConditionCut5435:
     push	{r4, r5, r6, r7, lr}
     add	r4, r0, #0
     add	r5, r1, #0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldrh	r0, [r4, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -20,7 +20,7 @@ ConditionCut5435:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r1, r6
@@ -69,7 +69,7 @@ ConditionCut5435:
     cmp	r5, r0
     bge	.L_skip_2
     add	r4, r7, #0
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r7, r6, r1
 .L_loop_2:
     lsr	r0, r3, #31
@@ -134,7 +134,7 @@ ConditionCut5435:
     cmp	r1, #0
     beq	.L_skip_3
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r1, [r1, #0]
     lsl	r2, r1, #23
     lsr	r1, r2, #24
@@ -148,7 +148,7 @@ ConditionCut5435:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

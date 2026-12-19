@@ -7,8 +7,8 @@ CheckExodiaPieces:
     mov	ip, r0
     movs	r4, #0
     movs	r5, #0
-    ldr	r6, =PlayerDuelData
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =Duelist
+    ldr	r7, =DUELIST_SIZE
     mov	r0, ip
     mul	r0, r7
     add	r0, r0, r6
@@ -27,7 +27,7 @@ CheckExodiaPieces:
     mov	r0, ip
     mul	r0, r7
     add	r0, r5, r0
-    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r2, =Duelist_hand
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -84,7 +84,7 @@ CheckExodiaPieces:
 .L_skip_2:
     add	r5, #1
     mov	r6, r8
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mov	r0, ip
     mul	r0, r7
     add	r0, r0, r6

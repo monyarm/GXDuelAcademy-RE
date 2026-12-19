@@ -33,8 +33,8 @@ SelectTargetDeclareType:
     bl	F_08026970
     b	.L_skip_3
 .L_skip_2:
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r1, =UnkRam_020278A6 - Duelist
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     add	r0, r3, #0

@@ -9,7 +9,7 @@ F_08010DE4:
     add	r7, r0, #0
     movs	r0, #0
     mov	sl, r0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r8, r1
 .L_loop_3:
     movs	r2, #0
@@ -20,7 +20,7 @@ F_08010DE4:
     mul	r3, r0
     add	r0, r3, #0
     add	r0, r9
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r8
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -46,7 +46,7 @@ F_08010DE4:
     movs	r2, #128
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r8
@@ -58,7 +58,7 @@ F_08010DE4:
     movs	r3, #128
     and	r5, r3
     asr	r1, r5, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r0, r0, r1
     add	r0, r8
@@ -79,7 +79,7 @@ F_08010DE4:
     lsl	r0, r0, #4
     movs	r3, #128
     lsr	r1, r5, #7
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r1, r6
     add	r0, r0, r1
     mov	r1, r8

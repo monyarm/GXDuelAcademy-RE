@@ -13,7 +13,7 @@ EffectGraveyardToHand:
     and	r0, r1
     cmp	r0, #1
     bne	.L_skip
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrb	r2, [r6, #9]
     movs	r4, #127
     add	r0, r4, #0
@@ -26,7 +26,7 @@ EffectGraveyardToHand:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5

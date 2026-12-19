@@ -14,7 +14,7 @@ EffectMorphingJar:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -23,11 +23,11 @@ EffectMorphingJar:
     bne	.L_skip
     bl	CleanupCardActions
     movs	r4, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	sl, r3
 .L_loop_2:
     movs	r5, #0
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r3, r4, #0
     mul	r3, r0
     mov	r0, sl
@@ -42,13 +42,13 @@ EffectMorphingJar:
     add	r7, r4, #1
     cmp	r5, r0
     bge	.L_skip_3
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r8, r1
     add	r6, r3, #0
     add	r4, r6, r1
 .L_loop:
     add	r0, r5, r6
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, r8
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

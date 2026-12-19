@@ -14,7 +14,7 @@ EffectPitchBlackPowerStone:
     b	.L_case_3
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r3, =0x000007C6
+    ldr	r3, =EffectContext_unk_7C6
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     sub	r0, #99
@@ -95,8 +95,8 @@ EffectPitchBlackPowerStone:
     movs	r0, #100
     b	.L_return
 .L_case_5:
-    ldr	r4, =PlayerDuelData
-    ldr	r3, =UnkRam_0202787E - PlayerDuelData
+    ldr	r4, =Duelist
+    ldr	r3, =UnkRam_0202787E - Duelist
     add	r0, r4, r3
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30
@@ -122,7 +122,7 @@ EffectPitchBlackPowerStone:
     movs	r0, #11
     add	r1, r6, #0
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r8
     add	r4, r1, r0
 .L_loop:
@@ -160,14 +160,14 @@ EffectPitchBlackPowerStone:
     cmp	r0, #0
     beq	.L_case_3
     movs	r6, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	r8, r3
 .L_loop_4:
     movs	r5, #0
     movs	r0, #11
     add	r1, r6, #0
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r8
     add	r4, r1, r0
 .L_loop_3:
@@ -190,7 +190,7 @@ EffectPitchBlackPowerStone:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

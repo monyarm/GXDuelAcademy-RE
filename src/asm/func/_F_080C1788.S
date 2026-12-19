@@ -18,7 +18,7 @@ F_080C1788:
     lsr	r0, r0, #20
     mov	ip, r0
     movs	r2, #5
-    ldr	r5, =CardListData_unk_70C0_0
+    ldr	r5, =CardListHalf_unk_70C0_0
     add	r0, r7, r5
     ldr	r0, [r0, #0]
     lsl	r1, r0, #12
@@ -56,7 +56,7 @@ F_080C1788:
     lsl	r4, r0, #1
     add	r5, r2, #0
 .L_loop:
-    ldr	r1, =CardListData_unk_70C0_0
+    ldr	r1, =CardListHalf_unk_70C0_0
     add	r0, r7, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -67,7 +67,7 @@ F_080C1788:
     sub	r0, r0, r1
     lsl	r0, r0, #5
     add	r0, r4, r0
-    ldr	r2, =CardListData_unk_12E8
+    ldr	r2, =CardListHalf_unk_12E8
     add	r1, r7, r2
     add	r1, r1, r0
     ldrh	r1, [r1, #0]

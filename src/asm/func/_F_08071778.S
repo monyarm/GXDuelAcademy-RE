@@ -79,7 +79,7 @@ F_08071778:
     and	r0, r3
     orr	r0, r1
     strb	r0, [r4, #2]
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r2, [r5, #0]
     lsl	r2, r2, #11
     lsr	r1, r2, #24
@@ -93,7 +93,7 @@ F_08071778:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

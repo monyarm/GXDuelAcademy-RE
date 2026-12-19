@@ -12,7 +12,7 @@ EffectPotOfGreed:
     cmp	r6, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -51,8 +51,8 @@ EffectPotOfGreed:
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =UnkRam_02024D74 - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r1, =DUELIST_SIZE + Duelist_hand_count_hi
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #19

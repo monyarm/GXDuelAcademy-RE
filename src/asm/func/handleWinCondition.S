@@ -14,10 +14,10 @@ HandleWinCondition:
     ldrb	r1, [r1, #0]
     and	r0, r1
     mov	sl, r2
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r1, r7, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -49,13 +49,13 @@ HandleWinCondition:
     ldr	r3, [r6, #0]
     cmp	r3, #0
     beq	.L_skip_3
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     add	r0, r6, r2
     ldr	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_4
 .L_skip_3:
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r4, r6, r0
     ldr	r0, [r4, #0]
     cmp	r3, r0

@@ -15,7 +15,7 @@ EffectReviveBound:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r4, [r0, #0]
     cmp	r4, #10
@@ -32,7 +32,7 @@ EffectReviveBound:
     bne	.L_skip_7
     b	.L_skip_8
 .L_skip_7:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
     ldrh	r1, [r6, #0]
     lsl	r2, r1, #23
@@ -47,7 +47,7 @@ EffectReviveBound:
     add	r0, r4, #0
     and	r0, r2
     lsr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0
@@ -205,7 +205,7 @@ EffectReviveBound:
     b	.L_skip_20
 .L_skip_4:
     ldr	r5, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r3, [r6, #0]
     lsl	r2, r3, #23
     lsr	r1, r2, #24
@@ -219,7 +219,7 @@ EffectReviveBound:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -259,7 +259,7 @@ EffectReviveBound:
     .ltorg
 .L_skip_6:
     ldr	r5, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r3, [r6, #0]
     lsl	r2, r3, #23
     lsr	r1, r2, #24
@@ -273,7 +273,7 @@ EffectReviveBound:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

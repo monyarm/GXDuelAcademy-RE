@@ -3,7 +3,7 @@
 @ Condition (card_effect_table +16) of Miracle Fusion and Dragon's Mirror: whether the
 @ activating player has a Fusion Deck monster they could summon.  r0 = the activating
 @ card (u16 card ref: bit 0 player, bits 1-7 slot, bit 8 owner).  Walks the player's
-@ Fusion Deck list (PlayerDuelData + 0x29A4, count in bits 4-10 of the halfword at
+@ Fusion Deck list (Duelist + 0x29A4, count in bits 4-10 of the halfword at
 @ +0x1E; "Fusion Deck" because Polymerization's condition walks the same list), sorted
 @ by card number so each card is tried once, and returns 1 for the first candidate
 @ that passes the card's own test and has materials (BuildTargetListCondition):
@@ -30,12 +30,12 @@ ConditionFusionFromGraveyard:
 .L_gate_ok:
     @ copy the player's Fusion Deck list (one card ref per byte) to sp+0
     movs	r4, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, [sp, #160]
     ldrb	r3, [r2, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r0, r0, r1
     ldrh	r0, [r0, #30]
@@ -45,7 +45,7 @@ ConditionFusionFromGraveyard:
     strb	r3, [r1, #0]
     cmp	r4, r0
     bge	.L_copy_done
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     add	r5, r2, #0
     add	r2, r7, #0
     ldr	r0, =0x000029A4   @ Fusion Deck list
@@ -82,9 +82,9 @@ ConditionFusionFromGraveyard:
     movs	r4, #0
     mov	r2, sl
     lsr	r0, r2, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r0, r0, r2
     ldrh	r0, [r0, #30]
     lsl	r0, r0, #21
@@ -160,13 +160,13 @@ ConditionFusionFromGraveyard:
     bne	.L_sort_pass
     @ try each distinct card of the sorted list
     movs	r4, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r8, r1
     add	r2, sp, #172
     ldrb	r2, [r2, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r0, r8
     ldrh	r0, [r0, #30]
@@ -298,13 +298,13 @@ ConditionFusionFromGraveyard:
     .ltorg
 .L_scan_next:
     add	r4, #1
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     ldr	r2, [sp, #160]
     ldrb	r1, [r2, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r0, r8
     ldrh	r0, [r0, #30]

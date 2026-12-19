@@ -19,11 +19,11 @@ F_08010570:
     add	r1, r1, r0
     lsl	r1, r1, #4
     ldr	r2, [sp, #0]
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     add	r0, r2, #0
     mul	r0, r5
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     ldr	r0, [r1, #48]
     lsl	r0, r0, #12
@@ -42,7 +42,7 @@ F_08010570:
     add	r1, r2, #0
     mul	r1, r5
     mov	r9, r1
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     add	r7, r9
     ldrb	r5, [r7, #31]
     lsr	r1, r5, #3
@@ -58,39 +58,39 @@ F_08010570:
     ldr	r0, [sp, #0]
     cmp	r0, r3
     beq	.L_skip
-    ldr	r0, =table_17D6064 + 0x120
-    ldr	r2, =table_17D6064 + 0x144
+    ldr	r0, =field_cell_zones + 0x120
+    ldr	r2, =field_cell_zones + 0x144
     movs	r1, #63
     movs	r3, #1
     bl	DebugPrint
 .L_skip:
     cmp	r6, #14
     beq	.L_skip_2
-    ldr	r0, =table_17D6064 + 0x120
-    ldr	r2, =table_17D6064 + 0x158
+    ldr	r0, =field_cell_zones + 0x120
+    ldr	r2, =field_cell_zones + 0x158
     movs	r1, #64
     movs	r3, #1
     bl	DebugPrint
 .L_skip_2:
     cmp	r4, r5
     blt	.L_skip_3
-    ldr	r0, =table_17D6064 + 0x120
-    ldr	r2, =table_17D6064 + 0x170
+    ldr	r0, =field_cell_zones + 0x120
+    ldr	r2, =field_cell_zones + 0x170
     movs	r1, #65
     movs	r3, #1
     bl	DebugPrint
 .L_skip_3:
     mov	r1, r9
     add	r0, r4, r1
-    ldr	r2, =PlayerDuelData
-    ldr	r3, =UnkRam_02024C74 - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r3, =Duelist_removed
     add	r6, r2, r3
     add	r0, r0, r6
     ldrb	r0, [r0, #0]
     cmp	r0, sl
     beq	.L_skip_4
-    ldr	r0, =table_17D6064 + 0x120
-    ldr	r2, =table_17D6064 + 0x180
+    ldr	r0, =field_cell_zones + 0x120
+    ldr	r2, =field_cell_zones + 0x180
     movs	r1, #66
     movs	r3, #1
     bl	DebugPrint
@@ -106,9 +106,9 @@ F_08010570:
     sub	r0, #1
     cmp	r4, r0
     bge	.L_skip_5
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	ip, r3
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mov	sl, r5
     mov	r5, r9
     mov	r9, r7
@@ -160,11 +160,11 @@ F_08010570:
     cmp	r4, r0
     blt	.L_loop
 .L_skip_5:
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     ldr	r5, [sp, #0]
     add	r3, r5, #0
     mul	r3, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r3, r3, r0
     ldrb	r5, [r3, #31]
     lsr	r0, r5, #3

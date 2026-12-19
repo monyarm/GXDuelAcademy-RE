@@ -81,7 +81,7 @@ F_08071180:
     lsl	r0, r1, #31
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r2, [r4, #2]
     movs	r0, #127
     and	r0, r2
@@ -92,7 +92,7 @@ F_08071180:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -201,7 +201,7 @@ F_08071180:
     orr	r1, r0
     strb	r1, [r6, #4]
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r2, [r6, #2]
     mov	r0, r8
     and	r0, r2
@@ -213,7 +213,7 @@ F_08071180:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r2, r1, r3

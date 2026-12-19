@@ -3,11 +3,11 @@
 F_0800F998:
     push	{r4, lr}
     movs	r3, #100
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     movs	r1, #1
     and	r1, r0
     lsl	r4, r1, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r0, r2
     movs	r2, #250

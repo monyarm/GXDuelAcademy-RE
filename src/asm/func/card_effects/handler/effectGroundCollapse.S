@@ -14,8 +14,8 @@ EffectGroundCollapse:
     movs	r0, #9
     add	r0, r0, r6
     mov	r8, r0
-    ldr	r5, =PlayerDuelData
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r5, =Duelist
+    ldr	r1, =TargetSelect - Duelist
     add	r7, r5, r1
 .L_loop:
     mov	r1, r8
@@ -34,7 +34,7 @@ EffectGroundCollapse:
     ldrb	r0, [r0, #0]
     cmp	r0, #255
     bne	.L_skip_2
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r0, r0, r5
     ldr	r1, =0x00002AEA

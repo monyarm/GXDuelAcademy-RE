@@ -12,7 +12,7 @@ CanTargetFaceUpMonster:
     mov	sl, r2
     cmp	r2, #255
     beq	.L_skip
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
     movs	r5, #127
     add	r0, r2, #0
@@ -25,7 +25,7 @@ CanTargetFaceUpMonster:
     and	r0, r6
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r1, r1, r0
     mov	r0, r9

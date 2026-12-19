@@ -12,9 +12,9 @@ F_08085D34:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
-    ldr	r1, =CardListData_unk_70C0_0
+    ldr	r1, =CardListHalf_unk_70C0_0
     add	r0, r7, r1
     ldrh	r0, [r0, #0]
     lsl	r2, r0, #20
@@ -33,7 +33,7 @@ F_08085D34:
     ldr	r0, [r2, #0]
     lsl	r0, r0, #13
     lsr	r0, r0, #31
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r1, r1, r0
     add	r1, ip

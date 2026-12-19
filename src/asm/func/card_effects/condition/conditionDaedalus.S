@@ -2,13 +2,13 @@
 .thumb
 ConditionDaedalus:
     push	{r4, r5, lr}
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrb	r3, [r0, #0]
     lsl	r2, r3, #31
     lsr	r2, r2, #31
     movs	r3, #11
     mul	r2, r3
-    ldr	r4, =UnkRam_0202786A - PlayerDuelData
+    ldr	r4, =UnkRam_0202786A - Duelist
     add	r3, r5, r4
     add	r2, r2, r3
     ldrb	r4, [r2, #0]
@@ -24,7 +24,7 @@ ConditionDaedalus:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r1, r0, r5

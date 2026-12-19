@@ -2,11 +2,11 @@
 .thumb
 ConditionCut4078:
 @ used only by cut card 4078 (Cocoon of Evolution); names from the Konami card id (YGOPRODeck)
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r0, r2
     sub	r1, #99

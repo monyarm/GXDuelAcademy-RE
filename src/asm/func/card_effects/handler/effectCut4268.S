@@ -6,7 +6,7 @@ EffectCut4268:
     ldrb	r1, [r0, #0]
     lsl	r4, r1, #31
     lsr	r4, r4, #31
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrh	r0, [r0, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -20,7 +20,7 @@ EffectCut4268:
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r1, r1, r5

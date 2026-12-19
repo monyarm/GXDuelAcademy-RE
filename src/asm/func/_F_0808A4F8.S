@@ -8,15 +8,15 @@ F_0808A4F8:
     movs	r7, #2
     movs	r0, #1
     bl	F_08089794
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PlayerDuelData_unk_2AEA_0
+    ldr	r2, =Duelist
+    ldr	r0, =Duelist_unk_2AEA_0
     add	r1, r2, r0
     movs	r0, #224
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =PlayerDuelData_unk_2AA8_0
+    ldr	r0, =Duelist_unk_2AA8_0
     add	r1, r2, r0
     movs	r0, #254
     lsl	r0, r0, #6
@@ -24,21 +24,21 @@ F_0808A4F8:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =PlayerDuelData_unk_2AEB_0
+    ldr	r0, =Duelist_unk_2AEB_0
     add	r1, r2, r0
     movs	r0, #66
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =PlayerDuelData_unk_2AEE_0
+    ldr	r0, =Duelist_unk_2AEE_0
     add	r1, r2, r0
     movs	r0, #64
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =PlayerDuelData_unk_2AF0_0
+    ldr	r0, =Duelist_unk_2AF0_0
     add	r1, r2, r0
     movs	r0, #254
     lsl	r0, r0, #5
@@ -60,8 +60,8 @@ F_0808A4F8:
     add	r3, r4, #0
     bl	F_080E03B8
     add	r7, #14
-    ldr	r5, =PlayerDuelData
-    ldr	r2, =PlayerDuelData_unk_2AEA_0
+    ldr	r5, =Duelist
+    ldr	r2, =Duelist_unk_2AEA_0
     add	r1, r5, r2
     movs	r0, #224
     ldrb	r1, [r1, #0]
@@ -81,7 +81,7 @@ F_0808A4F8:
     add	r7, #14
 .L_skip_3:
     movs	r4, #0
-    ldr	r0, =PlayerDuelData_unk_2AA8_0
+    ldr	r0, =Duelist_unk_2AA8_0
     add	r1, r5, r0
     ldrh	r2, [r1, #0]
     lsl	r0, r2, #18
@@ -90,7 +90,7 @@ F_0808A4F8:
     bge	.L_skip_4
     add	r6, r1, #0
 .L_loop:
-    ldr	r1, =UnkRam_02024CFA - PlayerDuelData
+    ldr	r1, =Duelist_unk_2AAA
     add	r0, r5, r1
     add	r0, r4, r0
     ldrb	r2, [r0, #0]
@@ -100,7 +100,7 @@ F_0808A4F8:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r2, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5
@@ -121,8 +121,8 @@ F_0808A4F8:
     cmp	r4, r0
     blt	.L_loop
 .L_skip_4:
-    ldr	r6, =PlayerDuelData
-    ldr	r0, =PlayerDuelData_unk_2AEB_0
+    ldr	r6, =Duelist
+    ldr	r0, =Duelist_unk_2AEB_0
     add	r4, r6, r0
     movs	r0, #2
     ldrb	r1, [r4, #0]
@@ -159,7 +159,7 @@ F_0808A4F8:
     bl	F_080E03B8
     add	r7, #14
 .L_skip_6:
-    ldr	r2, =PlayerDuelData_unk_2AEE_0
+    ldr	r2, =Duelist_unk_2AEE_0
     add	r1, r6, r2
     add	r0, r5, #0
     ldrb	r1, [r1, #0]
@@ -178,7 +178,7 @@ F_0808A4F8:
     bl	F_080E03B8
     add	r7, #14
 .L_skip_7:
-    ldr	r0, =PlayerDuelData_unk_2AF0_0
+    ldr	r0, =Duelist_unk_2AF0_0
     add	r4, r6, r0
     movs	r0, #4
     ldrb	r1, [r4, #0]
@@ -286,9 +286,9 @@ F_0808A4F8:
 .L_skip_13:
     add	r7, #4
 .L_skip_2:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
-    ldr	r6, =0x00002B10
+    ldr	r6, =DUELIST_SIZE + Duelist_unk_8
     add	r6, r8
     ldr	r0, [r6, #0]
     cmp	r0, #0
@@ -318,7 +318,7 @@ F_0808A4F8:
     bl	F_080E089C
     add	r7, #16
 .L_skip_14:
-    ldr	r6, =0x00002B14
+    ldr	r6, =DUELIST_SIZE + Duelist_unk_C
     add	r6, r8
     ldr	r0, [r6, #0]
     cmp	r0, #0
@@ -348,7 +348,7 @@ F_0808A4F8:
     bl	F_080E089C
     add	r7, #16
 .L_skip_15:
-    ldr	r6, =0x00002B18
+    ldr	r6, =DUELIST_SIZE + Duelist_unk_10
     add	r6, r8
     ldrh	r0, [r6, #0]
     cmp	r0, #0
@@ -408,7 +408,7 @@ F_0808A4F8:
     bl	F_080E089C
     add	r7, #16
 .L_skip_17:
-    ldr	r1, =PlayerDuelData_unk_2AF0_0
+    ldr	r1, =Duelist_unk_2AF0_0
     add	r1, r8
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -480,12 +480,12 @@ F_0808A4F8:
     add	r7, #14
     movs	r1, #202
     mov	r8, r1
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =PlayerDuelData_unk_2AEF_0
+    ldr	r1, =Duelist
+    ldr	r2, =Duelist_unk_2AEF_0
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #4
-    ldr	r0, =PlayerDuelData_unk_2AF0_0
+    ldr	r0, =Duelist_unk_2AF0_0
     add	r1, r1, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -543,12 +543,12 @@ F_0808A4F8:
     mov	r8, r2
 .L_skip_24:
     ldr	r2, =0x00002007
-    ldr	r5, =PlayerDuelData
-    ldr	r0, =PlayerDuelData_unk_2AEF_0
+    ldr	r5, =Duelist
+    ldr	r0, =Duelist_unk_2AEF_0
     add	r6, r5, r0
     ldrb	r1, [r6, #0]
     lsr	r0, r1, #4
-    ldr	r1, =PlayerDuelData_unk_2AF0_0
+    ldr	r1, =Duelist_unk_2AF0_0
     add	r5, r5, r1
     movs	r4, #1
     add	r3, r4, #0
@@ -572,8 +572,8 @@ F_0808A4F8:
     bl	F_080E089C
     add	r7, #16
 .L_skip_19:
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =0x000055F8
+    ldr	r1, =Duelist
+    ldr	r2, =DUELIST_SIZE + Duelist_unk_2AF0_0
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -642,12 +642,12 @@ F_0808A4F8:
     add	r7, #14
     movs	r0, #202
     mov	r8, r0
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =0x000055F7
+    ldr	r1, =Duelist
+    ldr	r2, =DUELIST_SIZE + Duelist_unk_2AEF_0
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #4
-    ldr	r0, =0x000055F8
+    ldr	r0, =DUELIST_SIZE + Duelist_unk_2AF0_0
     add	r1, r1, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -705,12 +705,12 @@ F_0808A4F8:
     mov	r8, r2
 .L_skip_30:
     ldr	r2, =0x00002007
-    ldr	r5, =PlayerDuelData
-    ldr	r0, =0x000055F7
+    ldr	r5, =Duelist
+    ldr	r0, =DUELIST_SIZE + Duelist_unk_2AEF_0
     add	r6, r5, r0
     ldrb	r1, [r6, #0]
     lsr	r0, r1, #4
-    ldr	r1, =0x000055F8
+    ldr	r1, =DUELIST_SIZE + Duelist_unk_2AF0_0
     add	r5, r5, r1
     movs	r4, #1
     add	r3, r4, #0
@@ -734,8 +734,8 @@ F_0808A4F8:
     bl	F_080E089C
     add	r7, #16
 .L_skip_26:
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =PlayerDuelData_unk_2AEA_0
+    ldr	r1, =Duelist
+    ldr	r2, =Duelist_unk_2AEA_0
     add	r1, r1, r2
     movs	r0, #224
     ldrb	r1, [r1, #0]
@@ -804,8 +804,8 @@ F_0808A4F8:
     add	r7, #14
     movs	r0, #202
     mov	r8, r0
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =PlayerDuelData_unk_2AEA_0
+    ldr	r0, =Duelist
+    ldr	r1, =Duelist_unk_2AEA_0
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #5
@@ -861,8 +861,8 @@ F_0808A4F8:
     mov	r8, r1
 .L_skip_36:
     ldr	r2, =0x00002007
-    ldr	r4, =PlayerDuelData
-    ldr	r0, =PlayerDuelData_unk_2AEA_0
+    ldr	r4, =Duelist
+    ldr	r0, =Duelist_unk_2AEA_0
     add	r4, r4, r0
     ldrb	r1, [r4, #0]
     lsr	r3, r1, #5
@@ -877,8 +877,8 @@ F_0808A4F8:
     bl	F_080E089C
     add	r7, #16
 .L_skip_32:
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =0x000055F2
+    ldr	r1, =Duelist
+    ldr	r2, =DUELIST_SIZE + Duelist_unk_2AEA_0
     add	r1, r1, r2
     movs	r0, #224
     ldrb	r1, [r1, #0]
@@ -946,8 +946,8 @@ F_0808A4F8:
     add	r7, #14
     movs	r0, #202
     mov	r8, r0
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =0x000055F2
+    ldr	r0, =Duelist
+    ldr	r1, =DUELIST_SIZE + Duelist_unk_2AEA_0
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #5
@@ -1003,8 +1003,8 @@ F_0808A4F8:
     mov	r8, r1
 .L_skip_42:
     ldr	r2, =0x00002007
-    ldr	r4, =PlayerDuelData
-    ldr	r0, =0x000055F2
+    ldr	r4, =Duelist
+    ldr	r0, =DUELIST_SIZE + Duelist_unk_2AEA_0
     add	r4, r4, r0
     ldrb	r1, [r4, #0]
     lsr	r3, r1, #5

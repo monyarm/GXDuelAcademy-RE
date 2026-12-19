@@ -9,8 +9,8 @@ F_0800557C:
     mov	r8, r0
     mov	r9, r1
     mov	sl, r2
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mov	r1, r8
     mul	r1, r0
     add	r1, r1, r2

@@ -13,14 +13,14 @@ F_08048D40:
     bne	.L_skip
     bl	CleanupCardActions
     movs	r1, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
 .L_loop_2:
     add	r0, r1, #1
     mov	r8, r0
     movs	r0, #11
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r9
     add	r5, r1, r0
     movs	r7, #4

@@ -6,10 +6,10 @@ F_08005E0C:
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r0, [r4, #4]
     mov	r9, r0
-    ldr	r1, =0x00002B0C
+    ldr	r1, =DUELIST_SIZE + Duelist_unk_4
     add	r1, r1, r4
     mov	sl, r1
     ldr	r2, [r1, #0]
@@ -73,7 +73,7 @@ F_08005E0C:
     and	r2, r3
     strh	r2, [r0, #0]
     bl	F_08022B6C
-    ldr	r6, =UnkRam_0202787E - PlayerDuelData
+    ldr	r6, =UnkRam_0202787E - Duelist
     add	r1, r4, r6
     movs	r0, #1
     ldrb	r2, [r1, #0]

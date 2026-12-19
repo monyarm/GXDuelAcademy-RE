@@ -413,7 +413,7 @@ F_080D3130:
     lsl	r0, r0, #22
     lsr	r0, r0, #24
     add	r1, r1, r0
-    ldr	r7, =CardListData_unk_70C0_0
+    ldr	r7, =CardListHalf_unk_70C0_0
     add	r0, r2, r7
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12

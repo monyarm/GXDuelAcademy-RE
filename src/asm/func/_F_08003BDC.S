@@ -36,7 +36,7 @@ F_08003BDC:
     bl	CheckDuelPhaseValid
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r0, [r0, #4]
     bl	F_0800250C
 .L_skip_8:
@@ -61,7 +61,7 @@ F_08003BDC:
     bl	CheckDuelPhaseValid
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r0, [r4, #4]
     bl	F_0800250C
     ldr	r0, [r4, #4]
@@ -94,7 +94,7 @@ F_08003BDC:
     bl	CheckDuelPhaseValid
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r0, [r0, #4]
     bl	F_0800250C
 .L_skip_12:

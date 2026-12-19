@@ -6,7 +6,7 @@ F_0800624C:
     bl	CheckDuelPhaseValid
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r0, [r0, #4]
     cmp	r0, #0
     bne	.L_skip
@@ -64,7 +64,7 @@ F_0800624C:
     bne	.L_skip_8
     bl	.L_F_08006DD2
 .L_skip_8:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r5, #30]
     lsl	r2, r0, #19
     lsr	r1, r2, #24
@@ -79,7 +79,7 @@ F_0800624C:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -889,7 +889,7 @@ F_0800624C:
     bne	.L_skip_50
     b	.L_F_08006DD2
 .L_skip_50:
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r0, =0x00005630
     add	r1, r1, r0
     movs	r0, #2

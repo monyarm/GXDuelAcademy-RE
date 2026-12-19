@@ -6,7 +6,7 @@ RemoveCardFromEffectRegister:
     lsr	r6, r0, #24
     ldr	r7, =CardListData
     movs	r1, #0
-    ldr	r2, =CardListData_unk_70BE_0
+    ldr	r2, =CardListHalf_unk_70BE_0
     add	r0, r7, r2
     ldrh	r0, [r0, #0]
     cmp	r1, r0
@@ -24,12 +24,12 @@ RemoveCardFromEffectRegister:
     cmp	r1, r3
     blt	.L_loop
 .L_skip:
-    ldr	r0, =CardListData_unk_70BE_0
+    ldr	r0, =CardListHalf_unk_70BE_0
     add	r4, r7, r0
     ldrh	r2, [r4, #0]
     lsl	r3, r2, #2
     add	r3, r7, r3
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r0, #127
     and	r0, r6
     lsl	r1, r0, #2
@@ -39,7 +39,7 @@ RemoveCardFromEffectRegister:
     and	r0, r6
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5

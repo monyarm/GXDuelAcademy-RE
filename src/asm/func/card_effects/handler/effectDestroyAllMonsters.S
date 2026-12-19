@@ -12,13 +12,13 @@ EffectDestroyAllMonsters:
     bne	.L_skip
     bl	CleanupCardActions
     movs	r1, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
 .L_loop_2:
     add	r7, r1, #1
     movs	r0, #11
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r8
     add	r4, r1, r0
     movs	r5, #4

@@ -7,7 +7,7 @@ CanTargetBlastJuggler:
     lsr	r4, r1, #16
     cmp	r4, #255
     beq	.L_skip
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     movs	r3, #127
     add	r0, r4, #0
     and	r0, r3
@@ -18,7 +18,7 @@ CanTargetBlastJuggler:
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r1, r2, r6

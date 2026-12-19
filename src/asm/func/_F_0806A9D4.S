@@ -6,7 +6,7 @@ F_0806A9D4:
     push	{r7}
     sub	sp, #128
     add	r7, r0, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     ldr	r1, =0x00005654
     add	r1, r8
@@ -71,18 +71,18 @@ F_0806A9D4:
     bl	DrawDialogueNumber
     cmp	r4, r6
     bne	.L_skip_10
-    ldr	r0, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r0, =UnkRam_020278A6 - Duelist
     add	r0, r8
     strh	r5, [r0, #0]
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    ldr	r1, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r1, =UnkRam_020278A6 - Duelist
     add	r1, r8
     movs	r0, #0
     strh	r0, [r1, #0]
 .L_skip_11:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r3, =0x00005654
     add	r0, r0, r3
     b	.L_skip_12
@@ -94,7 +94,7 @@ F_0806A9D4:
     ble	.L_skip_4
     cmp	r7, #0
     beq	.L_skip_13
-    ldr	r0, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r0, =UnkRam_020278A6 - Duelist
     add	r0, r8
     ldrh	r0, [r0, #0]
     b	.L_skip_8
@@ -104,7 +104,7 @@ F_0806A9D4:
     ldr	r0, =str_redo_coin_toss
     bl	AskYesOrNoQuestion
 .L_skip_8:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005654
     add	r0, r0, r1
 .L_skip_12:

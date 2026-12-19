@@ -15,7 +15,7 @@ ConditionSpiritualEarthArtKurogane:
     b	.L_return
 .L_skip:
     movs	r7, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     ldr	r1, =card_number_to_id
     mov	r9, r1
@@ -26,7 +26,7 @@ ConditionSpiritualEarthArtKurogane:
     movs	r1, #11
     mul	r0, r1
     add	r0, r7, r0
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r8
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -63,7 +63,7 @@ ConditionSpiritualEarthArtKurogane:
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r3, r3, r1
     add	r3, r8

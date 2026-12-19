@@ -14,7 +14,7 @@ F_08021F80:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r3, r2, r0
     ldr	r0, [r3, #0]

@@ -4,7 +4,7 @@ F_08061D10:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r6, =UnkRam_02020C20
     ldr	r0, [r6, #0]
     lsl	r4, r0, #11
@@ -20,7 +20,7 @@ F_08061D10:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5
@@ -37,11 +37,11 @@ F_08061D10:
     movs	r3, #0
     mov	ip, r5
     add	r2, r6, #0
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r0, ip
     ldrb	r0, [r0, #0]
     lsl	r4, r0, #30
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, ip
     mov	r8, r0
     movs	r7, #1
@@ -87,7 +87,7 @@ F_08061D10:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, ip
@@ -101,7 +101,7 @@ F_08061D10:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r0, ip
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

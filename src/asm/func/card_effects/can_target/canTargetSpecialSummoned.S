@@ -6,7 +6,7 @@ CanTargetSpecialSummoned:
     lsr	r4, r1, #16
     cmp	r4, #255
     beq	.L_skip
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r2, #127
     add	r5, r4, #0
     and	r5, r2
@@ -18,7 +18,7 @@ CanTargetSpecialSummoned:
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r4, r0, #23
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r4
     add	r1, r1, r0
     add	r1, r1, r3
@@ -37,7 +37,7 @@ CanTargetSpecialSummoned:
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #3
-    bl	F_0800E09C
+    bl	TestCardFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip

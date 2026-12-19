@@ -8,11 +8,11 @@ CostCut5541:
     add	r7, r0, #0
     bl	CleanupCardActions
     movs	r4, #0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldrb	r3, [r7, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -21,7 +21,7 @@ CostCut5541:
     lsr	r0, r0, #31
     mul	r0, r5
     add	r0, r4, r0
-    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r2, =Duelist_hand
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -48,14 +48,14 @@ CostCut5541:
     cmp	r4, r0
     blt	.L_loop
     movs	r4, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r8, r1
 .L_loop_3:
     add	r6, r4, #1
     movs	r0, #11
     add	r1, r4, #0
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r8
     add	r4, r1, r0
     movs	r5, #10

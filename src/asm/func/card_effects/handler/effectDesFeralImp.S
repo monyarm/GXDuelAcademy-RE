@@ -22,7 +22,7 @@ EffectDesFeralImp:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldrb	r1, [r6, #9]
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrh	r2, [r6, #0]
     lsl	r4, r2, #23
     lsr	r3, r4, #24
@@ -36,7 +36,7 @@ EffectDesFeralImp:
     and	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r2, r4
     add	r3, r3, r2
     add	r3, r3, r5

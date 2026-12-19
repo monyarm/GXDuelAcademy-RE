@@ -56,7 +56,7 @@ F_08078688:
     b	.L_skip_2
 .L_skip_5:
     ldr	r4, =card_stats
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r2, [r5, #28]
     lsl	r2, r2, #15
     lsr	r1, r2, #24
@@ -70,7 +70,7 @@ F_08078688:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -167,7 +167,7 @@ F_08078688:
     and	r1, r2
     orr	r1, r0
     str	r1, [r3, #0]
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r1, =0x00005632
     add	r2, r2, r1
     ldrh	r3, [r2, #0]
@@ -228,7 +228,7 @@ F_08078688:
     b	.L_skip_2
 .L_skip_18:
     ldr	r3, =card_stats
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
     ldr	r0, [r5, #28]
     lsl	r4, r0, #15
@@ -246,7 +246,7 @@ F_08078688:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, r9
@@ -305,7 +305,7 @@ F_08078688:
     b	.L_return
     .ltorg
 .L_skip_14:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	r9, r3
     ldr	r0, [r5, #28]
     lsl	r3, r0, #15
@@ -322,7 +322,7 @@ F_08078688:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, r9
@@ -405,8 +405,8 @@ F_08078688:
     orr	r1, r2
     bl	F_080234F4
 .L_skip_24:
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -415,7 +415,7 @@ F_08078688:
     bhi	.L_skip_25
     b	.L_skip_2
 .L_skip_25:
-    ldr	r3, =PlayerDuelData_unk_2AA6_0
+    ldr	r3, =Duelist_unk_2AA6_0
     add	r1, r1, r3
     movs	r0, #128
     ldrb	r2, [r1, #0]
@@ -426,7 +426,7 @@ F_08078688:
     .ltorg
 .L_skip_17:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r2, [r5, #28]
     lsl	r2, r2, #15
     lsr	r1, r2, #24
@@ -440,7 +440,7 @@ F_08078688:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -481,7 +481,7 @@ F_08078688:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6
@@ -549,7 +549,7 @@ F_08078688:
     mov	ip, r2
     movs	r0, #128
     mov	r8, r0
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r9, r2
     add	r7, r1, #0
 .L_loop:
@@ -569,7 +569,7 @@ F_08078688:
     mul	r2, r0
     add	r0, r2, #0
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
@@ -621,7 +621,7 @@ F_08078688:
     bl	F_080785C0
     b	.L_return
 .L_case_8:
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r2, =0x00005668
     add	r5, r4, r2
     ldr	r0, [r5, #0]
@@ -723,7 +723,7 @@ F_08078688:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
 .L_skip_13:
     ldr	r0, =0x00005669
     add	r1, r2, r0

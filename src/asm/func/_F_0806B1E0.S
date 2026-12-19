@@ -4,7 +4,7 @@ F_0806B1E0:
     push	{r4, r5, r6, lr}
     sub	sp, #128
     add	r6, r0, #0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r0, =0x00005654
     add	r5, r4, r0
     ldrb	r0, [r5, #0]
@@ -40,7 +40,7 @@ F_0806B1E0:
     mul	r6, r0
 .L_loop:
     add	r0, r5, r6
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r4, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -56,7 +56,7 @@ F_0806B1E0:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r4
@@ -70,7 +70,7 @@ F_0806B1E0:
     add	r5, #1
     cmp	r5, #9
     ble	.L_loop
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r1, =0x00005644
     add	r0, r5, r1
     ldrh	r1, [r0, #0]
@@ -134,7 +134,7 @@ F_0806B1E0:
     cmp	r5, r0
     blt	.L_loop_2
 .L_skip_9:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005654
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
@@ -160,8 +160,8 @@ F_0806B1E0:
     lsl	r1, r1, #16
     cmp	r1, #0
     bne	.L_skip_10
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r5, #0
     mul	r1, r0
     add	r1, r1, r2
@@ -179,8 +179,8 @@ F_0806B1E0:
     movs	r1, #0
     mov	ip, r1
     movs	r7, #0
-    ldr	r4, =PlayerDuelData
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =Duelist
+    ldr	r6, =DUELIST_SIZE
     add	r3, r5, #0
     mul	r3, r6
     add	r0, r3, r4
@@ -196,7 +196,7 @@ F_0806B1E0:
     bge	.L_skip_11
     ldr	r0, =card_stats
     mov	r8, r0
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r0, r4, r1
     add	r3, r3, r0
 .L_loop_3:
@@ -229,7 +229,7 @@ F_0806B1E0:
     add	r3, #1
     add	r7, #1
     mov	r4, r9
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     add	r0, r5, #0
     mul	r0, r6
     add	r0, r0, r4

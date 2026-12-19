@@ -15,12 +15,12 @@ F_080185D4:
     add	r1, r7, #1
     str	r1, [sp, #0]
 .L_loop_2:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r9, r2
     movs	r0, #11
     mul	r0, r7
     add	r0, r8
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r9
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -41,7 +41,7 @@ F_080185D4:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r1, r4, #7
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r1, r6
     add	r0, r0, r1
     add	r1, r0, r2
@@ -75,7 +75,7 @@ F_080185D4:
     add	r0, r7, #0
     mul	r0, r6
     add	r0, r5, r0
-    ldr	r1, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r1, =Duelist_graveyard
     add	r1, r9
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -131,7 +131,7 @@ F_080185D4:
 .L_skip_5:
     add	r5, #1
     mov	r9, ip
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     add	r0, r7, #0
     mul	r0, r6
     add	r0, ip
@@ -161,7 +161,7 @@ F_080185D4:
     bgt	.L_skip_7
     b	.L_loop_2
 .L_skip_7:
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r0, #11
     mul	r0, r7
     add	r0, r4, r0
@@ -183,7 +183,7 @@ F_080185D4:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r4

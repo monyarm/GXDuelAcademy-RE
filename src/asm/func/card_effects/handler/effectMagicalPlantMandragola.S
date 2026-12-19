@@ -13,13 +13,13 @@ EffectMagicalPlantMandragola:
     cmp	r0, #0
     bne	.L_skip_42
     movs	r1, #0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r9, r2
 .L_loop_4:
     add	r7, r1, #1
     movs	r0, #11
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r9
     add	r5, r1, r0
     movs	r6, #9

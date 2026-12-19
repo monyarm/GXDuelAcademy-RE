@@ -5,10 +5,10 @@ F_08011170:
     lsl	r1, r1, #16
     lsr	r7, r1, #16
     movs	r6, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     movs	r2, #11
     mul	r0, r2
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r1, r2
     add	r5, r0, r1
 .L_loop:

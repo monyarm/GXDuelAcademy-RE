@@ -13,10 +13,10 @@ Effect7:
     cmp	r0, #0
     bne	.L_skip
     movs	r4, #5
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrb	r2, [r6, #0]
     lsl	r7, r2, #31
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r0, r5
     mov	r9, r0
     ldr	r1, =card_number_to_id
@@ -42,7 +42,7 @@ Effect7:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r2, r0, r5
@@ -73,7 +73,7 @@ Effect7:
     bl	F_0801B28C
     bl	CleanupCardActions
     movs	r4, #5
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldr	r0, =card_number_to_id
     mov	r9, r0
     ldr	r1, =0x000017A5
@@ -85,7 +85,7 @@ Effect7:
     movs	r0, #11
     mul	r0, r1
     add	r0, r4, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -101,7 +101,7 @@ Effect7:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r1, r0, r7

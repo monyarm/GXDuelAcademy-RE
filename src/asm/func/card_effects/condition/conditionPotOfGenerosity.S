@@ -8,12 +8,12 @@ ConditionPotOfGenerosity:
     add	r5, r0, #0
     movs	r4, #0
     movs	r7, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     ldrb	r3, [r5, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r6
     add	r1, r8
@@ -26,7 +26,7 @@ ConditionPotOfGenerosity:
     orr	r0, r2
     cmp	r4, r0
     bge	.L_skip
-    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r2, =Duelist_hand
     add	r2, r8
     mov	r9, r2
     ldrh	r0, [r5, #0]
@@ -54,7 +54,7 @@ ConditionPotOfGenerosity:
     ldrb	r3, [r5, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r6
     add	r1, r8

@@ -14,12 +14,12 @@ F_08011468:
     mov	r8, r0
     movs	r7, #127
     and	r7, r6
-    ldr	r5, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mov	r4, r8
     mul	r4, r0
     add	r0, r6, #0
-    bl	F_0800F174
+    bl	ResetCardStats
     ldr	r1, =card_number_to_id
     lsl	r0, r7, #2
     add	r0, r0, r7
@@ -40,10 +40,10 @@ F_08011468:
     mov	r0, r8
     add	r1, r7, #0
     movs	r2, #14
-    bl	F_0800E11C
+    bl	ClearCardFlag
 .L_skip:
     ldr	r2, =card_number_to_id
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r0, #127
     mov	r9, r0
     add	r0, r6, #0
@@ -56,7 +56,7 @@ F_08011468:
     and	r0, r6
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mov	ip, r3
     mov	r3, ip
     mul	r3, r0
@@ -86,7 +86,7 @@ F_08011468:
     lsl	r0, r0, #12
     lsr	r0, r0, #25
     add	r0, r0, r3
-    ldr	r2, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r2, =Duelist_graveyard
     add	r1, r5, r2
     add	r0, r0, r1
     strb	r6, [r0, #0]

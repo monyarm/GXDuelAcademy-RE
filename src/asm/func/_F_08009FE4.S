@@ -21,7 +21,7 @@ F_08009FE4:
     mov	r1, r8
     cmp	r1, #0
     ble	.L_skip
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	r9, r3
     mov	r4, r8
     sub	r4, #1
@@ -43,7 +43,7 @@ F_08009FE4:
     and	r1, r0
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r9
@@ -78,8 +78,8 @@ F_08009FE4:
     beq	.L_skip_5
     lsl	r0, r0, #1
     add	r0, r8
-    ldr	r2, =PlayerDuelData
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r6
     add	r1, r1, r2
     ldrb	r1, [r1, #27]
@@ -107,7 +107,7 @@ F_08009FE4:
     mov	r9, r1
     mov	sl, r1
 .L_skip_8:
-    ldr	r2, =table_17D5F74
+    ldr	r2, =field_zone_cells
     lsl	r1, r6, #4
     sub	r1, r1, r6
     add	r1, r1, r7

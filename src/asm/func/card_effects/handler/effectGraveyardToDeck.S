@@ -19,7 +19,7 @@ EffectGraveyardToDeck:
     movs	r4, #0
     add	r7, r5, #0
     add	r7, #9
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     movs	r6, #127
 .L_loop:
@@ -34,7 +34,7 @@ EffectGraveyardToDeck:
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r8

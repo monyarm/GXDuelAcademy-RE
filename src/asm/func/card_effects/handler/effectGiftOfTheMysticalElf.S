@@ -11,9 +11,9 @@ EffectGiftOfTheMysticalElf:
     bne	.L_skip
     movs	r1, #0
     ldrb	r5, [r2, #0]
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     movs	r7, #11
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r6, r0, r2
 .L_loop_2:
     add	r3, r1, #1

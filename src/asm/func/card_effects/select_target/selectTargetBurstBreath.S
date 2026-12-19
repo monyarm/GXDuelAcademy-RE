@@ -40,7 +40,7 @@ SelectTargetBurstBreath:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_15
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     ldr	r0, =0x00005668
     add	r0, r8
@@ -68,7 +68,7 @@ SelectTargetBurstBreath:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r1, r4
     add	r2, r2, r1
     add	r2, r8

@@ -272,7 +272,7 @@ F_080D3D58:
     b	.L_return
 .L_skip_11:
     ldr	r1, =CardListData
-    ldr	r3, =CardListData_unk_70C0_0
+    ldr	r3, =CardListHalf_unk_70C0_0
     add	r0, r1, r3
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12

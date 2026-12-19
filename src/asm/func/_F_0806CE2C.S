@@ -18,8 +18,8 @@ F_0806CE2C:
     movs	r1, #0
     str	r1, [sp, #24]
     movs	r7, #0
-    ldr	r2, =PlayerDuelData
-    ldr	r3, =TargetSelect - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r3, =TargetSelect - Duelist
     add	r4, r2, r3
     movs	r3, #1
 .L_loop:
@@ -62,10 +62,10 @@ F_0806CE2C:
     movs	r0, #128
     and	r0, r1
     asr	r0, r0, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r0, r2, r3
     add	r0, #51
     ldrb	r0, [r0, #0]
@@ -142,7 +142,7 @@ F_0806CE2C:
     bgt	.L_skip_11
     cmp	r0, #3
     blt	.L_skip_11
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldrh	r2, [r1, #24]
     lsl	r1, r2, #22
     lsr	r0, r1, #25
@@ -152,10 +152,10 @@ F_0806CE2C:
     movs	r1, #127
     and	r0, r1
     lsl	r0, r0, #3
-    ldr	r1, =~PlayerDuelData_unk_18_3_MASK
+    ldr	r1, =~Duelist_unk_18_3_MASK
     and	r1, r2
     orr	r1, r0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     strh	r1, [r2, #24]
 .L_skip_10:
     ldr	r2, =SysState
@@ -192,7 +192,7 @@ F_0806CE2C:
     ldr	r2, [sp, #16]
     bl	DrawDialogueNumber
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     mov	r7, r8
     and	r0, r7
@@ -202,7 +202,7 @@ F_0806CE2C:
     movs	r0, #128
     and	r0, r7
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -335,7 +335,7 @@ F_0806CE2C:
     cmp	r4, #3
     blt	.L_skip_27
 .L_skip_24:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r0, #40
     add	r0, r2, r0
     ldr	r1, [r0, #0]
@@ -357,7 +357,7 @@ F_0806CE2C:
     beq	.L_skip_27
     movs	r7, #0
     ldr	r6, =card_number_to_id
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
 .L_loop_4:
     mov	r0, sl
     movs	r1, #0
@@ -374,7 +374,7 @@ F_0806CE2C:
     movs	r0, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5
@@ -457,7 +457,7 @@ F_0806CE2C:
     str	r1, [sp, #28]
 .L_skip_32:
     movs	r7, #0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r5, =card_number_to_id
 .L_loop_5:
     movs	r6, #0
@@ -467,7 +467,7 @@ F_0806CE2C:
     movs	r0, #11
     mul	r0, r7
     add	r0, r6, r0
-    ldr	r3, =TargetSelect - PlayerDuelData
+    ldr	r3, =TargetSelect - Duelist
     add	r1, r4, r3
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -485,7 +485,7 @@ F_0806CE2C:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r2, r0, r4
@@ -523,7 +523,7 @@ F_0806CE2C:
     cmp	r7, #1
     ble	.L_loop_5
     ldr	r3, =card_number_to_id
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     movs	r0, #127
     mov	r4, r8
     and	r0, r4
@@ -533,7 +533,7 @@ F_0806CE2C:
     movs	r0, #128
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, r1, r2
@@ -1099,7 +1099,7 @@ F_0806CE2C:
 .L_skip_133:
     movs	r4, #0
     movs	r7, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     mov	r9, r0
     movs	r6, #128
@@ -1170,7 +1170,7 @@ F_0806CE2C:
     orr	r4, r0
 .L_skip_135:
     add	r7, #1
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r5, #127
     mov	r9, r5
     mov	r0, r8
@@ -1182,7 +1182,7 @@ F_0806CE2C:
     mov	r0, r8
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, r1, r3
@@ -1205,7 +1205,7 @@ F_0806CE2C:
     bne	.L_skip_137
     b	.L_F_0806DB6C
 .L_skip_137:
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r0, #127
     mov	r7, r8
     and	r0, r7
@@ -1216,7 +1216,7 @@ F_0806CE2C:
     mov	r1, r8
     and	r1, r0
     asr	r1, r1, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -1239,13 +1239,13 @@ F_0806CE2C:
     mov	r9, r0
     cmp	r4, #0
     beq	.L_skip_140
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r1, =card_number_to_id
     mov	ip, r1
     movs	r0, #11
     add	r1, r7, #0
     mul	r1, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r0, r5, r2
     add	r3, r1, r0
 .L_loop_10:
@@ -1262,7 +1262,7 @@ F_0806CE2C:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r2, r0, r5
@@ -1299,7 +1299,7 @@ F_0806CE2C:
     bne	.L_skip_142
     b	.L_F_0806DB6C
 .L_skip_142:
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r0, #127
     mov	r3, r8
     and	r0, r3
@@ -1310,7 +1310,7 @@ F_0806CE2C:
     mov	r1, r8
     and	r1, r0
     asr	r1, r1, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -1539,8 +1539,8 @@ F_0806CE2C:
     movs	r0, #11
     mul	r0, r7
     add	r0, r6, r0
-    ldr	r4, =PlayerDuelData
-    ldr	r5, =TargetSelect - PlayerDuelData
+    ldr	r4, =Duelist
+    ldr	r5, =TargetSelect - Duelist
     add	r1, r4, r5
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -1558,7 +1558,7 @@ F_0806CE2C:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r1, r0, r4
@@ -1646,8 +1646,8 @@ F_0806CE2C:
     movs	r0, #11
     mul	r0, r7
     add	r0, r6, r0
-    ldr	r2, =PlayerDuelData
-    ldr	r3, =TargetSelect - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r3, =TargetSelect - Duelist
     add	r1, r2, r3
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -1665,10 +1665,10 @@ F_0806CE2C:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     add	r1, r0, r4
     add	r0, r1, #0
     add	r0, #51
@@ -1731,7 +1731,7 @@ F_0806CE2C:
     ble	.L_loop_13
 .L_F_0806DB6C:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     mov	r5, r8
     and	r0, r5
@@ -1741,7 +1741,7 @@ F_0806CE2C:
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

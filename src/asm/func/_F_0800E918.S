@@ -9,7 +9,7 @@ F_0800E918:
     lsr	r6, r2, #16
     lsl	r3, r3, #16
     lsr	r3, r3, #16
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     movs	r5, #127
     add	r0, r6, #0
     and	r0, r5
@@ -21,7 +21,7 @@ F_0800E918:
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r7

@@ -19,7 +19,7 @@ StateMachineBattlePhase:
     ldr	r0, [r0, #0]
     mov	pc, r0
 .L_pool:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_2:
     .word 0x00005634
 .L_pool_3:
@@ -74,7 +74,7 @@ StateMachineBattlePhase:
 .L_pool_8:
     .word 0xE1684018
 .L_pool_9:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_10:
     .word 0x00005634
 .L_pool_11:
@@ -117,7 +117,7 @@ StateMachineBattlePhase:
     lsl	r1, r1, #12
     b	.L_skip_2
 .L_pool_20:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_21:
     .word 0x00002AA6
     .hword 0xB166   @ cbz	r6, 0x8064d3c
@@ -170,7 +170,7 @@ StateMachineBattlePhase:
 .L_pool_26:
     .word str_will_you_end_your_turn
 .L_pool_27:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_28:
     .word 0x00005634
 .L_pool_29:
@@ -208,7 +208,7 @@ StateMachineBattlePhase:
 .L_pool_31:
     .word SysState
 .L_pool_32:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_33:
     .word 0x00005634
 .L_pool_34:
@@ -335,7 +335,7 @@ StateMachineBattlePhase:
     lsl	r0, r0, #1
     lsl	r0, r0, #12
 .L_pool_44:
-    .word PlayerDuelData
+    .word Duelist
     ldrsb	r4, [r6, r0]
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_45:
@@ -357,7 +357,7 @@ StateMachineBattlePhase:
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_46:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_47:
     .word 0x0000563B
 .L_skip_13:
@@ -532,7 +532,7 @@ F_08064FA8:
 .L_skip_27:
     b	.L_skip_28
 .L_pool_58:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_59:
     .word 0x00002B08
     strh	r4, [r4, #48]

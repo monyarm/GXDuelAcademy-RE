@@ -86,8 +86,8 @@ F_0807C598:
 .L_skip_6:
     bl	F_080981B4
 .L_skip_7:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r1, r1, r0
     movs	r0, #28
     ldrb	r1, [r1, #0]

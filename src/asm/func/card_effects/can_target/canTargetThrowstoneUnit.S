@@ -11,7 +11,7 @@ CanTargetThrowstoneUnit:
     lsr	r0, r4, #24
     cmp	r2, r0
     beq	.L_skip_6
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     movs	r5, #127
     add	r0, r2, #0
     and	r0, r5
@@ -25,7 +25,7 @@ CanTargetThrowstoneUnit:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r2, r1, r0
     add	r3, r2, r6

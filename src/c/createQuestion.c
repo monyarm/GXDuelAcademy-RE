@@ -7,11 +7,11 @@ void CreateQuestion(u32 a0) {
     if (a0 != 0) {
         F_080E1E08(&UnkRam_020278D1, a0);
     } else {
-        PromptState.unk_1 = a0;
+        PromptState.unk_1[0][0] = a0;
     }
-    PromptState.unk_201 = 0;
-    PromptState.unk_401 = 0;
-    PromptState.unk_601 = 0;
+    PromptState.unk_1[1][0] = 0;
+    PromptState.unk_1[2][0] = 0;
+    PromptState.unk_1[3][0] = 0;
     PromptState.unk_802 = 7;
     PromptState.unk_801 = 0;
     ((u8 *)&PromptState)[2054] = 0;

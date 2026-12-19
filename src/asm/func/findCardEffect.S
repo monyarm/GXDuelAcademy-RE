@@ -1,6 +1,6 @@
-.file "_F_0806162C.S"
+.file "findCardEffect.S"
 .thumb
-F_0806162C:
+FindCardEffect:
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     movs	r5, #0

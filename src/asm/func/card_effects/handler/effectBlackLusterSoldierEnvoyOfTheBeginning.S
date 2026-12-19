@@ -10,7 +10,7 @@ EffectBlackLusterSoldierEnvoyOfTheBeginning:
     and	r0, r1
     cmp	r0, #1
     bne	.L_skip
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r8, r2
     ldrb	r2, [r5, #9]
     movs	r6, #127
@@ -24,7 +24,7 @@ EffectBlackLusterSoldierEnvoyOfTheBeginning:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r8

@@ -17,10 +17,10 @@ F_08010FA4:
     movs	r0, #0
     b	.L_return
 .L_skip:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     movs	r1, #11
     mul	r1, r4
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r0, r0, r2
     add	r4, r1, r0
     movs	r5, #4

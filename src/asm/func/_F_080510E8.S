@@ -32,8 +32,8 @@ F_080510E8:
     beq	.L_skip_6
     b	.L_skip_5
 .L_skip_4:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r6
     add	r0, r0, r1
     ldr	r0, [r0, #0]
@@ -59,11 +59,11 @@ F_080510E8:
 .L_skip_6:
     ldr	r0, =table_17D621C + 0x148
     mov	ip, r0
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r0, #11
     add	r1, r6, #0
     mul	r1, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r0, r5, r2
     add	r3, r1, r0
     movs	r4, #9
@@ -81,7 +81,7 @@ F_080510E8:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5

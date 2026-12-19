@@ -20,7 +20,7 @@ F_0805A13C:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     str	r2, [sp, #0]
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
     movs	r4, #127
     and	r4, r7
@@ -31,7 +31,7 @@ F_0805A13C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r9
@@ -69,7 +69,7 @@ F_0805A13C:
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, ip

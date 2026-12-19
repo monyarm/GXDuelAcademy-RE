@@ -12,7 +12,7 @@ F_080D2964:
     lsl	r3, r3, #16
     lsr	r3, r3, #16
     ldr	r6, =CardListData
-    ldr	r0, =CardListData_unk_70BE_0
+    ldr	r0, =CardListHalf_unk_70BE_0
     add	r2, r6, r0
     ldrh	r0, [r2, #0]
     add	r1, r0, #1
@@ -74,7 +74,7 @@ F_080D2964:
     and	r0, r2
     orr	r0, r1
     strh	r0, [r4, #2]
-    ldr	r0, =CardListData_unk_70BE_0
+    ldr	r0, =CardListHalf_unk_70BE_0
     add	r4, r6, r0
     ldrh	r2, [r4, #0]
     sub	r2, #1

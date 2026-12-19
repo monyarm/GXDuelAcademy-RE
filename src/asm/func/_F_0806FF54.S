@@ -10,7 +10,7 @@ F_0806FF54:
     add	sp, r4
     add	r4, r0, #0
     add	r5, r1, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
     movs	r0, #127
     and	r0, r5
@@ -20,7 +20,7 @@ F_0806FF54:
     movs	r0, #128
     and	r0, r5
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r8, r2
     mov	r3, r8
     mul	r3, r0
@@ -104,7 +104,7 @@ F_0806FF54:
     add	r0, r7, #0
     bl	F_0806FD38
     add	r6, r0, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =ai_special_bank
     lsl	r0, r6, #3
     add	r5, r0, r2
@@ -176,7 +176,7 @@ F_0806FF54:
 .L_skip_14:
     add	r0, sp, #256
     bl	AskQuestion
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r3, =0x0000566A
     add	r2, r2, r3
     ldrb	r3, [r2, #0]
@@ -213,7 +213,7 @@ F_0806FF54:
 .L_loop:
     mov	r1, sl
     add	r0, r7, r1
-    ldr	r1, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r1, =Duelist_graveyard
     add	r1, r9
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -223,7 +223,7 @@ F_0806FF54:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r1, r4, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r9
@@ -294,7 +294,7 @@ F_0806FF54:
     movs	r1, #2
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x0000566A
     add	r2, r2, r0
     ldrb	r3, [r2, #0]
@@ -471,7 +471,7 @@ F_0806FF54:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_22
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r1, [r5, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -509,7 +509,7 @@ F_0806FF54:
     bl	ReplaceStringInTemplate2
     add	r0, r5, #0
     bl	AskQuestion
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r1, =0x0000566A
     add	r2, r2, r1
     movs	r0, #31
@@ -526,7 +526,7 @@ F_0806FF54:
     .ltorg
 .L_skip_4:
     bl	CleanupCardActions
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x0000566C
     add	r6, r0, r1
     ldrb	r3, [r6, #0]

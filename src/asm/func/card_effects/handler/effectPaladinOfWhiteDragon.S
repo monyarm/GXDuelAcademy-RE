@@ -34,7 +34,7 @@ EffectPaladinOfWhiteDragon:
     b	.L_skip_4
 .L_skip_2:
     ldr	r0, =EffectContext
-    ldr	r3, =0x000007C6
+    ldr	r3, =EffectContext_unk_7C6
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     sub	r0, #120
@@ -73,7 +73,7 @@ EffectPaladinOfWhiteDragon:
     ldrh	r6, [r6, #0]
     lsl	r4, r6, #23
     lsr	r1, r4, #24
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     add	r3, r1, #0
     movs	r2, #127
     and	r2, r3
@@ -85,7 +85,7 @@ EffectPaladinOfWhiteDragon:
     and	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r2, r4
     add	r3, r3, r2
     add	r3, r3, r5
@@ -125,7 +125,7 @@ EffectPaladinOfWhiteDragon:
     movs	r2, #1
     movs	r3, #0
     bl	RecordMonsterSet
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r2, [r4, #36]
     lsl	r2, r2, #13
     lsr	r2, r2, #24
@@ -136,7 +136,7 @@ EffectPaladinOfWhiteDragon:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5
@@ -153,8 +153,8 @@ EffectPaladinOfWhiteDragon:
 .L_case_3:
     movs	r5, #0
 .L_loop_2:
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r2, =DUELIST_SIZE
     add	r0, r5, #0
     mul	r0, r2
     add	r0, r0, r1
@@ -213,8 +213,8 @@ EffectPaladinOfWhiteDragon:
 .L_skip_9:
     add	r7, #80
     add	r4, #1
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r2, =DUELIST_SIZE
     add	r0, r5, #0
     mul	r0, r2
     add	r0, r0, r1

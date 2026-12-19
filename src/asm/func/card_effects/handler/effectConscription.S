@@ -4,13 +4,13 @@ EffectConscription:
     push	{r4, r5, lr}
     add	r4, r0, #0
     add	r3, r1, #0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     movs	r1, #1
     sub	r1, r1, r0
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r0, r2
     ldr	r1, =0x000028A4
@@ -22,7 +22,7 @@ EffectConscription:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127

@@ -15,7 +15,7 @@ EffectOjamaKing:
     movs	r7, #0
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
 .L_loop:
     add	r0, r5, #0
@@ -31,13 +31,13 @@ EffectOjamaKing:
     movs	r0, #11
     mul	r0, r2
     add	r0, r3, r0
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r8
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #255
     bne	.L_skip_2
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r0, r8
     ldr	r1, =0x00002AEA

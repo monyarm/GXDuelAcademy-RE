@@ -6,7 +6,7 @@ ConditionRedEyesBChick:
     push	{r7}
     add	r4, r0, #0
     mov	r8, r1
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldrh	r0, [r4, #0]
     lsl	r3, r0, #23
     lsr	r1, r3, #24
@@ -22,7 +22,7 @@ ConditionRedEyesBChick:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r1, r6
@@ -87,7 +87,7 @@ ConditionRedEyesBChick:
     ldr	r0, =card_number_to_id
     mov	r8, r0
     add	r4, r7, #0
-    ldr	r0, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r0, =Duelist_hand
     add	r7, r6, r0
 .L_loop_2:
     lsr	r0, r3, #31

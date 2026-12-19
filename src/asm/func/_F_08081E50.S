@@ -241,10 +241,10 @@ F_08081E50:
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r2, r2, r3
     ldrh	r2, [r2, #36]
     lsl	r0, r2, #17
@@ -270,10 +270,10 @@ F_08081E50:
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r2, r2, r3
     ldrh	r2, [r2, #36]
     lsl	r0, r2, #17

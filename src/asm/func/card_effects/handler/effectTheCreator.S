@@ -9,18 +9,18 @@ EffectTheCreator:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r5, [r0, #0]
     cmp	r5, #127
     beq	.L_skip_2
     cmp	r5, #128
     bne	.L_skip
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r0
     add	r1, r1, r2
     ldrb	r0, [r1, #27]
@@ -73,7 +73,7 @@ EffectTheCreator:
     and	r0, r2
     cmp	r0, #1
     bne	.L_skip
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r2, [r4, #9]
     add	r0, r5, #0
     and	r0, r2
@@ -84,7 +84,7 @@ EffectTheCreator:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

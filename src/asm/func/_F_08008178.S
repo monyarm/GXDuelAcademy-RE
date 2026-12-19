@@ -14,7 +14,7 @@ F_08008178:
     .ltorg
 .L_skip:
     ldr	r4, =UnkRam_02024D58
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     add	r0, r4, #0
     add	r1, r5, #0
     bl	FastClearMemory
@@ -29,7 +29,7 @@ F_08008178:
     .ltorg
 .L_skip_2:
     ldr	r4, =UnkRam_02024D58
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     add	r0, r4, #0
     add	r1, r5, #0
     bl	FastClearMemory

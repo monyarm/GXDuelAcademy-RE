@@ -7,7 +7,7 @@ EffectFieldSpell:
     mov	r5, r8
     push	{r5, r6, r7}
     mov	r8, r0
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrh	r0, [r0, #0]
     lsl	r3, r0, #23
     lsr	r1, r3, #24
@@ -23,7 +23,7 @@ EffectFieldSpell:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, r1, r5
@@ -61,7 +61,7 @@ EffectFieldSpell:
     mov	r2, r9
     mul	r2, r0
     add	r0, r2, #0
-    ldr	r1, =UnkRam_0202786A - PlayerDuelData
+    ldr	r1, =UnkRam_0202786A - Duelist
     add	r1, sl
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -81,7 +81,7 @@ EffectFieldSpell:
     lsl	r1, r1, #4
     movs	r4, #128
     lsr	r0, r5, #7
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, sl

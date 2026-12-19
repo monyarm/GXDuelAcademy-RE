@@ -7,7 +7,7 @@ CanTargetBESCrystalCore:
     lsr	r2, r1, #16
     cmp	r2, #255
     beq	.L_skip
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r3, #127
     add	r0, r2, #0
     and	r0, r3
@@ -19,7 +19,7 @@ CanTargetBESCrystalCore:
     and	r0, r5
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r4, r1, r4

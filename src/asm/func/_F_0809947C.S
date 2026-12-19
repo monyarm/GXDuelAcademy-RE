@@ -5,8 +5,8 @@ F_0809947C:
     sub	sp, #8
     lsl	r0, r0, #24
     lsr	r0, r0, #24
-    ldr	r3, =PlayerDuelData
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r1, =DUELIST_SIZE
     add	r2, r0, #0
     mul	r2, r1
     add	r2, r2, r3

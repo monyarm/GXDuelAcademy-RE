@@ -44,13 +44,13 @@ EffectSystemDown:
     cmp	r6, #4
     ble	.L_loop
     movs	r6, #0
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrb	r2, [r4, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
     movs	r1, #1
     sub	r1, r1, r0
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     add	r0, r1, #0
     mul	r0, r3
     add	r0, r0, r5
@@ -70,7 +70,7 @@ EffectSystemDown:
     mul	r1, r0
     add	r0, r1, #0
     add	r0, r6, r0
-    ldr	r1, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r1, =Duelist_graveyard
     add	r1, r9
     add	r0, r0, r1
     ldrb	r5, [r0, #0]

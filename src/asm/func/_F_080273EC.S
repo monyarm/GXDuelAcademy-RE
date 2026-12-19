@@ -23,8 +23,8 @@ F_080273EC:
     add	r4, r9
     ldr	r0, =0x0000F026
     strh	r0, [r4, #0]
-    ldr	r3, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mov	r2, r8
     mul	r2, r0
     mov	sl, r2
@@ -90,11 +90,11 @@ F_080273EC:
     cmp	r6, r0
     blt	.L_loop
 .L_skip:
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	r6, r8
     mul	r6, r0
     add	r0, r6, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r0, r0, r1
     ldrb	r6, [r0, #31]
     lsr	r2, r6, #3

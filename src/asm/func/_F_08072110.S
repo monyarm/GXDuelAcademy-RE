@@ -7,8 +7,8 @@ F_08072110:
     lsl	r1, r1, #16
     lsr	r7, r1, #16
     movs	r6, #0
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE + Duelist_slots_used
     add	r1, r2, r0
     ldrb	r3, [r1, #0]
     lsl	r0, r3, #25
@@ -16,7 +16,7 @@ F_08072110:
     cmp	r0, #0
     beq	.L_skip
     mov	r8, r1
-    ldr	r0, =0x00002B2C
+    ldr	r0, =DUELIST_SIZE + Duelist_cards
     add	r5, r2, r0
 .L_loop:
     ldrh	r1, [r5, #0]

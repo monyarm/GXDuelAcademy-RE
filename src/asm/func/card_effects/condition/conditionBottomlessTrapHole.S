@@ -4,7 +4,7 @@ ConditionBottomlessTrapHole:
     push	{r4, r5, r6, r7, lr}
     add	r7, r0, #0
     ldrh	r6, [r7, #4]
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r5, #127
     add	r0, r6, #0
     and	r0, r5
@@ -15,7 +15,7 @@ ConditionBottomlessTrapHole:
     add	r0, r6, #0
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r3, r3, r0
     add	r0, r3, r4

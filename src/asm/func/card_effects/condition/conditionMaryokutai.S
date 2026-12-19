@@ -6,8 +6,8 @@ ConditionMaryokutai:
     push	{r7}
     mov	r8, r0
     add	r2, r1, #0
-    ldr	r5, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r5, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30
@@ -37,7 +37,7 @@ ConditionMaryokutai:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, r1, r5

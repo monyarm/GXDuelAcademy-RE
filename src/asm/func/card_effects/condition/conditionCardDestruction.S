@@ -5,13 +5,13 @@ ConditionCardDestruction:
     mov	r7, r8
     push	{r7}
     mov	r8, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r0, [r0, #0]
     lsl	r5, r0, #31
     lsr	r1, r5, #31
     movs	r0, #1
     sub	r0, r0, r1
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r6
     add	r1, r1, r3

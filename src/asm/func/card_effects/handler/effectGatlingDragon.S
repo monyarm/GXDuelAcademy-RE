@@ -15,7 +15,7 @@ EffectGatlingDragon:
     b	.L_skip_8
 .L_skip_7:
     ldr	r5, =EffectContext
-    ldr	r4, =0x000007C6
+    ldr	r4, =EffectContext_unk_7C6
     add	r2, r5, r4
     ldrb	r0, [r2, #0]
     add	r3, r5, #0
@@ -51,8 +51,8 @@ EffectGatlingDragon:
     movs	r0, #127
     b	.L_skip_15
 .L_skip_13:
-    ldr	r0, =PlayerDuelData
-    ldr	r4, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r4, =UnkRam_020278A6 - Duelist
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
     cmp	r1, #0
@@ -143,7 +143,7 @@ EffectGatlingDragon:
     add	r1, r5, #0
     bl	F_080184C0
     ldr	r0, =EffectContext
-    ldr	r4, =UnkRam_020204C7 - EffectContext
+    ldr	r4, =EffectContext_unk_7C7
     add	r0, r0, r4
     ldrb	r1, [r0, #0]
     sub	r1, #1
@@ -221,7 +221,7 @@ EffectGatlingDragon:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop_3
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r4, =0x00005668
     add	r0, r0, r4
     ldrb	r4, [r0, #0]

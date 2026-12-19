@@ -47,12 +47,12 @@ F_0806E22C:
     movs	r3, #4
 .L_skip_4:
     movs	r4, #0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     mov	ip, r6
     movs	r0, #11
     mov	r1, sl
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, ip
     add	r5, r1, r0
 .L_loop_2:
@@ -70,7 +70,7 @@ F_0806E22C:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, ip

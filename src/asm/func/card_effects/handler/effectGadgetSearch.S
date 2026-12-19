@@ -18,7 +18,7 @@ EffectGadgetSearch:
     b	.L_skip_2
 .L_skip:
     ldr	r3, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r5, [r6, #0]
     lsl	r2, r5, #23
     lsr	r1, r2, #24
@@ -32,7 +32,7 @@ EffectGadgetSearch:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -72,7 +72,7 @@ EffectGadgetSearch:
     ldr	r7, =0x00001807
 .L_skip_6:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r4, [r0, #0]
     cmp	r4, #127
@@ -105,7 +105,7 @@ EffectGadgetSearch:
     lsr	r3, r3, #24
     and	r4, r3
     lsr	r3, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, ip
@@ -167,7 +167,7 @@ EffectGadgetSearch:
     ldrb	r6, [r6, #0]
     lsl	r5, r6, #31
     lsr	r0, r5, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, ip
     ldrh	r0, [r0, #28]
@@ -177,7 +177,7 @@ EffectGadgetSearch:
     bge	.L_loop
     mov	r9, ip
     add	r4, r1, #0
-    ldr	r0, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r0, =Duelist_deck
     add	r0, ip
     mov	r8, r0
     ldr	r6, =card_number_to_id

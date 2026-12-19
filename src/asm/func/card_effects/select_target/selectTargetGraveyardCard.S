@@ -18,7 +18,7 @@ SelectTargetGraveyardCard:
     ldrb	r1, [r6, #8]
     and	r0, r1
     strb	r0, [r6, #8]
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r6, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -32,7 +32,7 @@ SelectTargetGraveyardCard:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -93,7 +93,7 @@ SelectTargetGraveyardCard:
     lsr	r0, r0, #31
     ldr	r1, =card_number_to_id
     mov	sl, r1
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r9, r2
     ldrh	r1, [r6, #0]
     lsl	r3, r1, #23
@@ -110,7 +110,7 @@ SelectTargetGraveyardCard:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r1, r7
     add	r2, r2, r1
     add	r2, r9
@@ -446,7 +446,7 @@ SelectTargetGraveyardCard:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r5, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r3, r6, #23
     lsr	r2, r3, #24
@@ -460,7 +460,7 @@ SelectTargetGraveyardCard:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4

@@ -6,7 +6,7 @@ F_0801C80C:
     mov	r6, r8
     push	{r6, r7}
     movs	r6, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
 .L_loop_3:
     add	r2, r6, #1
@@ -14,19 +14,19 @@ F_0801C80C:
     movs	r0, #11
     add	r1, r6, #0
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r9
     add	r4, r1, r0
     movs	r5, #10
 .L_loop:
     ldrb	r0, [r4, #0]
-    bl	F_0800E2E4
+    bl	RefreshCardStats
     add	r4, #1
     sub	r5, #1
     cmp	r5, #0
     bge	.L_loop
     movs	r5, #0
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r3, r6, #0
     mul	r3, r0
     mov	r0, r9
@@ -40,16 +40,16 @@ F_0801C80C:
     orr	r0, r2
     cmp	r5, r0
     bge	.L_skip
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     add	r6, r3, #0
     add	r4, r6, r7
 .L_loop_2:
     add	r0, r5, r6
-    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r2, =Duelist_hand
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
-    bl	F_0800E2E4
+    bl	RefreshCardStats
     add	r5, #1
     ldrb	r0, [r4, #27]
     lsr	r1, r0, #7

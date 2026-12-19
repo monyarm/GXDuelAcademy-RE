@@ -3,8 +3,8 @@
 F_08091F78:
     push	{r4, lr}
     add	r4, r0, #0
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r4, #0
     mul	r1, r0
     add	r1, r1, r2

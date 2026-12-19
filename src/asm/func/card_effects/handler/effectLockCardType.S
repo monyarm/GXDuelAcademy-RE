@@ -19,8 +19,8 @@ EffectLockCardType:
     movs	r2, #0
     str	r2, [sp, #8]
     ldr	r5, =EffectContext
-    ldr	r3, =PlayerDuelData
-    ldr	r6, =TargetSelect - PlayerDuelData
+    ldr	r3, =Duelist
+    ldr	r6, =TargetSelect - Duelist
     add	r4, r3, r6
     movs	r3, #1
 .L_loop_2:
@@ -59,7 +59,7 @@ EffectLockCardType:
     str	r0, [sp, #8]
     cmp	r0, #1
     ble	.L_loop_2
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -103,8 +103,8 @@ EffectLockCardType:
     ldr	r3, [sp, #8]
     mul	r0, r3
     add	r0, r9
-    ldr	r6, =PlayerDuelData
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r6, =Duelist
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r6, [r0, #0]
@@ -135,10 +135,10 @@ EffectLockCardType:
     lsl	r0, r0, #4
     movs	r3, #128
     lsr	r1, r6, #7
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r1, r7
     add	r0, r0, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r5, r0, r1
     add	r0, r5, #0
     add	r0, #51
@@ -162,7 +162,7 @@ EffectLockCardType:
     lsr	r0, r3, #7
     mul	r0, r7
     add	r1, r1, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r1, r1, r3
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
@@ -205,10 +205,10 @@ EffectLockCardType:
     mov	r2, r8
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r1, r1, r3
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
@@ -238,10 +238,10 @@ EffectLockCardType:
     mov	r3, r8
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r4, r1, r0
     ldrh	r1, [r4, #36]
     lsl	r3, r1, #17
@@ -286,7 +286,7 @@ EffectLockCardType:
     add	r0, r2, #0
     mul	r0, r5
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     ldr	r0, [r1, #48]
     lsl	r0, r0, #12
@@ -313,10 +313,10 @@ EffectLockCardType:
     mov	r2, r8
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r1, r1, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r4, r1, r3
     ldrh	r1, [r4, #36]
     lsl	r0, r1, #17
@@ -342,7 +342,7 @@ EffectLockCardType:
     add	r0, r2, #0
     mul	r0, r5
     add	r1, r1, r0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r1, r1, r2
     ldr	r0, [r1, #48]
     lsl	r0, r0, #12
@@ -397,10 +397,10 @@ EffectLockCardType:
     mov	r3, r8
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r3, r1, r0
     ldrh	r1, [r3, #36]
     lsl	r0, r1, #17
@@ -432,7 +432,7 @@ EffectLockCardType:
     add	r0, r2, #0
     mul	r0, r4
     add	r1, r1, r0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r1, r1, r2
     ldr	r0, [r1, #48]
     lsl	r0, r0, #12
@@ -459,10 +459,10 @@ EffectLockCardType:
     mov	r2, r8
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r1, r1, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r4, r1, r3
     ldrh	r1, [r4, #36]
     lsl	r0, r1, #17
@@ -486,7 +486,7 @@ EffectLockCardType:
     add	r0, r2, #0
     mul	r0, r5
     add	r1, r1, r0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r1, r1, r2
     ldr	r0, [r1, #48]
     lsl	r0, r0, #12

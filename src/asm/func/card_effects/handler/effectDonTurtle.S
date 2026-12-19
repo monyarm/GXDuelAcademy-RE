@@ -10,7 +10,7 @@ EffectDonTurtle:
     add	r4, r0, #0
     add	r3, r1, #0
     ldr	r5, =EffectContext
-    ldr	r0, =0x000007C6
+    ldr	r0, =EffectContext_unk_7C6
     add	r2, r5, r0
     ldrb	r0, [r2, #0]
     cmp	r0, #127
@@ -28,7 +28,7 @@ EffectDonTurtle:
     beq	.L_skip_9
     b	.L_skip_8
 .L_skip_9:
-    ldr	r1, =UnkRam_020204C7 - EffectContext
+    ldr	r1, =EffectContext_unk_7C7
     add	r0, r5, r1
     movs	r1, #0
     strb	r1, [r0, #0]
@@ -44,11 +44,11 @@ EffectDonTurtle:
     b	.L_skip_8
 .L_skip_10:
     movs	r6, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r5, [r4, #0]
     lsl	r0, r5, #31
     lsr	r0, r0, #31
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r7
     add	r1, r1, r3
@@ -73,7 +73,7 @@ EffectDonTurtle:
     lsr	r0, r0, #31
     mul	r0, r7
     add	r0, r6, r0
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, ip
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

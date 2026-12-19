@@ -22,7 +22,7 @@ EffectMakiu:
     bl	CanTargetMakiu
     cmp	r0, #0
     beq	.L_skip
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrb	r2, [r5, #9]
     movs	r0, #127
     and	r0, r2
@@ -33,7 +33,7 @@ EffectMakiu:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r0, r4, #0
@@ -70,7 +70,7 @@ EffectMakiu:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r3, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r0, r1, r7

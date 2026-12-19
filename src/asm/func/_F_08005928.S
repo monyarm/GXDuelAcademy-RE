@@ -53,7 +53,7 @@ F_08005928:
     ldrh	r4, [r7, #0]
     lsl	r6, r4, #23
     lsr	r1, r6, #29
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r0, [r2, #20]
     lsl	r5, r0, #25
     lsr	r0, r5, #25

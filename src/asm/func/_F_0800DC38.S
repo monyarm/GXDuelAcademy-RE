@@ -11,14 +11,14 @@ F_0800DC38:
     sub	r0, #100
     cmp	r0, #26
     bls	.L_skip
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #4
     movs	r1, #128
     and	r1, r2
     asr	r1, r1, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3

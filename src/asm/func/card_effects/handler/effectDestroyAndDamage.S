@@ -11,7 +11,7 @@ EffectDestroyAndDamage:
     b	.L_skip_9
 .L_skip_8:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r6, [r0, #0]
     cmp	r6, #127
@@ -38,7 +38,7 @@ EffectDestroyAndDamage:
     add	r0, r5, #0
     add	r1, r4, #0
     bl	F_08051680
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r4
     lsl	r1, r0, #2
@@ -46,7 +46,7 @@ EffectDestroyAndDamage:
     lsl	r1, r1, #4
     and	r6, r4
     lsr	r2, r6, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r3, #40
@@ -68,7 +68,7 @@ EffectDestroyAndDamage:
     .ltorg
 .L_skip_10:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r5, #0]
     lsl	r2, r0, #23
     lsr	r0, r2, #24
@@ -81,7 +81,7 @@ EffectDestroyAndDamage:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

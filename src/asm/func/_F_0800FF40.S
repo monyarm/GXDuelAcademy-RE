@@ -2,7 +2,7 @@
 .thumb
 F_0800FF40:
     push	{r4, r5, lr}
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r4, #127
     add	r1, r0, #0
     and	r1, r4
@@ -12,7 +12,7 @@ F_0800FF40:
     movs	r1, #128
     and	r0, r1
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r3, r3, r0
     add	r3, r3, r5

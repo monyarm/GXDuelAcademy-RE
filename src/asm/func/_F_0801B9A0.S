@@ -10,8 +10,8 @@ F_0801B9A0:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

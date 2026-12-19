@@ -14,7 +14,7 @@ struct DuelFieldState
     u16 unk_A_0:16;
     u16 unk_C;
     u16 unk_E;
-    u8 unk_10[0x4];
+    u16 unk_10[2];          /* indexed (_F_08099668) */
     u8 unk_14_0:7;
     u8 unk_14_7:1;
     u8 unk_15[0x1];

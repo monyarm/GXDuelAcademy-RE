@@ -4,8 +4,8 @@ F_080728A4:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =UnkRam_02024D73 - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r2, =DUELIST_SIZE + Duelist_slots_used
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -64,8 +64,8 @@ F_080728A4:
     add	r8, r2
     add	r7, #1
 .L_skip_7:
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =UnkRam_02024D73 - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r2, =DUELIST_SIZE + Duelist_slots_used
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25

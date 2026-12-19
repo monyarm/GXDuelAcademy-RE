@@ -54,7 +54,7 @@ SelectTargetScrollOfBewitchment:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop_4
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -93,7 +93,7 @@ SelectTargetScrollOfBewitchment:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldrb	r2, [r4, #9]
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r1, #127
     and	r1, r2
     lsl	r3, r1, #2
@@ -103,7 +103,7 @@ SelectTargetScrollOfBewitchment:
     and	r1, r2
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r1, r4
     add	r3, r3, r1
     add	r3, r3, r5

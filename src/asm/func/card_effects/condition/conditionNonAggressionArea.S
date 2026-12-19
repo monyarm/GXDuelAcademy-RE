@@ -4,8 +4,8 @@ ConditionNonAggressionArea:
     push	{r4, r5, lr}
     add	r3, r0, #0
     add	r4, r1, #0
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
     lsl	r1, r2, #30

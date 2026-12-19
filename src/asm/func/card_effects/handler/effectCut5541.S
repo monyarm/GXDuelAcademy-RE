@@ -16,17 +16,17 @@ EffectCut5541:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #128
     bne	.L_skip_3
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r0, r9
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #31
     lsr	r1, r3, #31
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r0, r2
     ldrh	r0, [r0, #28]
@@ -45,14 +45,14 @@ EffectCut5541:
     b	.L_return
     .ltorg
 .L_skip_3:
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     mov	r1, r9
     ldrb	r1, [r1, #0]
     mov	r8, r1
     mov	r2, r8
     lsl	r3, r2, #31
     lsr	r0, r3, #31
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r4
     add	r1, r1, r6
@@ -93,7 +93,7 @@ EffectCut5541:
     beq	.L_skip_5
     cmp	r0, #22
     bne	.L_skip_6
-    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r2, =UnkRam_020278A6 - Duelist
     add	r0, r6, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -101,7 +101,7 @@ EffectCut5541:
     b	.L_skip_8
     .ltorg
 .L_skip_5:
-    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r2, =UnkRam_020278A6 - Duelist
     add	r0, r6, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #2
@@ -109,7 +109,7 @@ EffectCut5541:
     b	.L_skip_8
     .ltorg
 .L_skip_6:
-    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r2, =UnkRam_020278A6 - Duelist
     add	r0, r6, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -120,7 +120,7 @@ EffectCut5541:
     lsl	r1, r1, #31
     lsr	r0, r1, #31
     add	r1, r0, #0
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r1, r4
     add	r1, r1, r6
     ldr	r2, =0x000028A4

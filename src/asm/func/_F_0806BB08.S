@@ -8,9 +8,9 @@ F_0806BB08:
     push	{r5, r6, r7}
     add	r5, r0, #0
     add	r6, r2, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r1, r5, #0
     mul	r1, r0
     mov	r9, r1
@@ -79,7 +79,7 @@ F_0806BB08:
 .L_skip_4:
     mov	r1, r9
     add	r4, r0, r1
-    ldr	r0, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r0, =Duelist_hand
     add	r0, r8
     add	r4, r4, r0
     ldrb	r1, [r4, #0]

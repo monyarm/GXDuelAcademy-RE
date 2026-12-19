@@ -45,7 +45,7 @@ F_0809269C:
 .L_skip:
     movs	r5, #0
     str	r5, [sp, #20]
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	sl, r0
 .L_loop_3:
     add	r3, r2, #0
@@ -119,7 +119,7 @@ F_0809269C:
     .ltorg
 .L_skip_3:
     movs	r6, #0
-    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
+    ldr	r0, =DUELIST_SIZE + Duelist_slots_used
     add	r0, sl
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
@@ -133,7 +133,7 @@ F_0809269C:
     bge	.L_skip_6
     add	r4, r3, #1
     mov	r7, sl
-    ldr	r5, =UnkRam_02024D74 - PlayerDuelData
+    ldr	r5, =DUELIST_SIZE + Duelist_hand_count_hi
     add	r5, r5, r7
     mov	r8, r5
     add	r5, r3, #3
@@ -164,7 +164,7 @@ F_0809269C:
     ldrb	r1, [r1, #16]
     strb	r1, [r5, #0]
     add	r6, #1
-    ldr	r2, =UnkRam_02024D73 - PlayerDuelData
+    ldr	r2, =DUELIST_SIZE + Duelist_slots_used
     add	r0, r7, r2
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7

@@ -44,11 +44,11 @@ F_08079ED0:
     bls	.L_skip_8
     cmp	r0, #8
     bhi	.L_skip_8
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r0, [r1, #4]
     cmp	r0, #0
     beq	.L_skip_9
-    ldr	r2, =0x00002B0C
+    ldr	r2, =DUELIST_SIZE + Duelist_unk_4
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     cmp	r0, #0

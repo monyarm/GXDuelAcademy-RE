@@ -10,7 +10,7 @@ ConditionTimeWizard:
     movs	r2, #127
     and	r1, r2
     movs	r2, #14
-    bl	F_0800E09C
+    bl	TestCardFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip

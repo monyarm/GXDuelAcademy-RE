@@ -30,7 +30,7 @@ F_0801B3BC:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	ip, r3
     mov	r5, r8
     ldrh	r1, [r5, #2]
@@ -45,7 +45,7 @@ F_0801B3BC:
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r2, r2, r0
     add	r2, ip

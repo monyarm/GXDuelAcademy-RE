@@ -6,7 +6,7 @@ EffectSnatchSteal:
     mov	r6, r8
     push	{r6, r7}
     add	r5, r0, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
     ldrh	r1, [r5, #0]
     lsl	r3, r1, #23
@@ -23,7 +23,7 @@ EffectSnatchSteal:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0

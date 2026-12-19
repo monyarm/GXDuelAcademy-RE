@@ -21,8 +21,8 @@ F_080260CC:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -65,7 +65,7 @@ F_080260CC:
     b	.L_return
     .ltorg
 .L_skip_7:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005628
     add	r5, r0, r1
     ldrb	r2, [r5, #0]

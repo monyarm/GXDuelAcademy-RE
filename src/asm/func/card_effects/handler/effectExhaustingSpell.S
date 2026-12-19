@@ -14,7 +14,7 @@ EffectExhaustingSpell:
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	sl, r2
 .L_loop_2:
     movs	r6, #0
@@ -25,7 +25,7 @@ EffectExhaustingSpell:
     mul	r7, r2
 .L_loop:
     add	r0, r6, r7
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, sl
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -46,7 +46,7 @@ EffectExhaustingSpell:
     add	r0, r0, r4
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, sl

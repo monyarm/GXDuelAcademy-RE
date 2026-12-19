@@ -27,11 +27,11 @@ EffectInfernoFireBlast:
     add	r1, r0, #0
     add	r0, r4, #0
     bl	F_0801ABF0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r5, [r5, #0]
     lsl	r0, r5, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r0
     add	r1, r1, r2
     ldr	r2, =0x00002AF0

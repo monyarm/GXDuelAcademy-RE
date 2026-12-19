@@ -44,14 +44,14 @@ SelectTargetMobiusTheFrostMonarch:
     cmp	r0, #0
     beq	.L_skip_3
     movs	r2, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
 .L_loop_2:
     movs	r6, #0
     movs	r0, #11
     add	r1, r2, #0
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r8
     add	r5, r1, r0
 .L_loop:
@@ -132,7 +132,7 @@ SelectTargetMobiusTheFrostMonarch:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r2, =0x00005668
     add	r0, r4, r2
     ldrb	r0, [r0, #0]
@@ -196,7 +196,7 @@ SelectTargetMobiusTheFrostMonarch:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r2, =0x00005668
     add	r0, r0, r2
     ldrb	r4, [r0, #0]

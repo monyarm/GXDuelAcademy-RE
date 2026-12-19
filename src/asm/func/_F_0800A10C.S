@@ -11,13 +11,13 @@ F_0800A10C:
     add	r6, r1, #0
     cmp	r6, #10
     bgt	.L_skip
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r0, #11
     mov	r1, r8
     mul	r1, r0
     add	r0, r1, #0
     add	r0, r6, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r4, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -39,7 +39,7 @@ F_0800A10C:
     and	r3, r0
     lsl	r0, r3, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -65,7 +65,7 @@ F_0800A10C:
     and	r0, r5
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -85,7 +85,7 @@ F_0800A10C:
 .L_skip_2:
     cmp	r6, #4
     bgt	.L_skip_5
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	r3, r8
     mul	r3, r0
     add	r0, r3, #0
@@ -132,7 +132,7 @@ F_0800A10C:
     str	r2, [sp, #4]
     cmp	r7, #0
     ble	.L_skip_7
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	r9, r3
     sub	r4, r7, #1
     mov	r0, r8
@@ -153,7 +153,7 @@ F_0800A10C:
     and	r1, r0
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r9
@@ -186,8 +186,8 @@ F_0800A10C:
     beq	.L_skip_11
     lsl	r0, r7, #1
     add	r0, r0, r7
-    ldr	r2, =PlayerDuelData
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r1, =DUELIST_SIZE
     mov	r3, r8
     mul	r3, r1
     add	r1, r3, #0
@@ -217,7 +217,7 @@ F_0800A10C:
     movs	r0, #0
     str	r0, [sp, #4]
 .L_skip_14:
-    ldr	r2, =table_17D5F74
+    ldr	r2, =field_zone_cells
     mov	r3, r8
     lsl	r1, r3, #4
     sub	r1, r1, r3

@@ -15,12 +15,12 @@ FormatSpecialCardDescription:
     movs	r0, #0
     b	.L_return
 .L_skip:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3

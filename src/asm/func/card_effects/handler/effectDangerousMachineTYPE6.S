@@ -10,8 +10,8 @@ EffectDangerousMachineTYPE6:
     beq	.L_skip_15
     b	.L_skip_16
 .L_skip_15:
-    ldr	r5, =PlayerDuelData
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r5, =Duelist
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r0, r5, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -41,7 +41,7 @@ EffectDangerousMachineTYPE6:
     b	.L_skip_16
 .L_skip_19:
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #100

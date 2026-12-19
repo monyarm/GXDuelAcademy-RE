@@ -11,7 +11,7 @@ EffectContractWithExodia:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #128
@@ -21,11 +21,11 @@ EffectContractWithExodia:
     cmp	r0, #0
     beq	.L_skip
     movs	r5, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r4, [r4, #0]
     lsl	r4, r4, #31
     lsr	r0, r4, #31
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r7
     add	r1, r1, r3

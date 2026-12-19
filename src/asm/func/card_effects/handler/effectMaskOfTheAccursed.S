@@ -24,7 +24,7 @@ EffectMaskOfTheAccursed:
     b	.L_return
     .ltorg
 .L_skip_7:
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldrh	r2, [r2, #0]
     lsl	r3, r2, #23
     lsr	r1, r3, #24
@@ -40,7 +40,7 @@ EffectMaskOfTheAccursed:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r1, r4
     add	r2, r2, r1
     add	r2, r2, r6

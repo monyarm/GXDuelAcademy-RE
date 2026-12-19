@@ -30,7 +30,7 @@ F_080B0314:
     strb	r0, [r2, #0]
     movs	r0, #0
     bl	F_080AB14C
-    ldr	r0, =CardListData_unk_E180_0
+    ldr	r0, =CARD_LIST_HALF_SIZE + CardListHalf_unk_70BC_0
     add	r4, r4, r0
     movs	r0, #16
     neg	r0, r0

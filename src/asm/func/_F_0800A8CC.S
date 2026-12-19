@@ -34,8 +34,8 @@ F_0800A8CC:
     add	r1, r3, #0
     add	r1, #41
     strb	r0, [r1, #0]
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r6, #0
     mul	r1, r0
     add	r1, r1, r2

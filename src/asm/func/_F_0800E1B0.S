@@ -9,11 +9,11 @@ F_0800E1B0:
     sub	sp, #4
     str	r0, [sp, #0]
     add	r7, r1, #0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     lsl	r0, r7, #2
     add	r0, r0, r7
     lsl	r0, r0, #4
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     ldr	r3, [sp, #0]
     mul	r1, r3
     add	r5, r0, r1
@@ -78,7 +78,7 @@ F_0800E1B0:
     add	r2, #44
     add	r2, r5, r2
     ldr	r1, [r4, #0]
-    ldr	r0, =0x000001FF
+    ldr	r0, =CardStats_def_MASK
     and	r1, r0
     lsl	r0, r1, #2
     add	r0, r0, r1
@@ -119,7 +119,7 @@ F_0800E1B0:
     lsl	r1, r7, #2
     add	r1, r1, r7
     lsl	r1, r1, #4
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     ldr	r2, [sp, #0]
     mul	r0, r2
     add	r1, r1, r0

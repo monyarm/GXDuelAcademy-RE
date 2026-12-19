@@ -8,7 +8,7 @@ EffectChainDisappearance:
     push	{r5, r6, r7}
     sub	sp, #4
     add	r5, r0, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
     ldrh	r2, [r5, #4]
     movs	r3, #127
@@ -20,7 +20,7 @@ EffectChainDisappearance:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r1, r1, r0
     add	r1, r9
@@ -83,7 +83,7 @@ EffectChainDisappearance:
 .L_loop:
     mov	r1, sl
     add	r0, r6, r1
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, r9
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -96,7 +96,7 @@ EffectChainDisappearance:
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r9
@@ -131,8 +131,8 @@ EffectChainDisappearance:
     blt	.L_loop
 .L_skip_4:
     movs	r6, #0
-    ldr	r1, =PlayerDuelData
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r4, =DUELIST_SIZE
     ldr	r7, [sp, #0]
     add	r2, r7, #0
     mul	r2, r4
@@ -161,7 +161,7 @@ EffectChainDisappearance:
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r1, r1, r7
@@ -193,24 +193,24 @@ EffectChainDisappearance:
     blt	.L_loop_2
 .L_skip_6:
     movs	r6, #0
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     ldr	r7, [sp, #0]
     add	r1, r7, #0
     mul	r1, r3
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r2, r1, r0
     ldrh	r4, [r2, #30]
     lsl	r0, r4, #21
     lsr	r0, r0, #25
     cmp	r6, r0
     bge	.L_skip_8
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     mov	sl, r1
     mov	r9, r2
 .L_loop_3:
     mov	r1, sl
     add	r0, r6, r1
-    ldr	r2, =PlayerDuelData_unk_29A4_0
+    ldr	r2, =Duelist_fusion_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -223,7 +223,7 @@ EffectChainDisappearance:
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r1, r1, r7

@@ -19,7 +19,7 @@ EffectSummonCopies:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r5, [r0, #0]
     cmp	r5, #126
@@ -43,7 +43,7 @@ EffectSummonCopies:
     b	.L_skip_8
 .L_skip_10:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r6, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -55,7 +55,7 @@ EffectSummonCopies:
     lsr	r2, r2, #24
     and	r5, r2
     lsr	r2, r5, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -108,13 +108,13 @@ EffectSummonCopies:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mov	r8, r3
     mov	r3, r8
     mul	r3, r1
     add	r1, r3, #0
     add	r2, r2, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r2, r2, r1
     ldrh	r2, [r2, #36]
     lsl	r1, r2, #17
@@ -165,7 +165,7 @@ EffectSummonCopies:
     mul	r2, r0
     add	r0, r2, #0
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
@@ -247,7 +247,7 @@ EffectSummonCopies:
     .ltorg
 .L_skip_7:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r6, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -261,7 +261,7 @@ EffectSummonCopies:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

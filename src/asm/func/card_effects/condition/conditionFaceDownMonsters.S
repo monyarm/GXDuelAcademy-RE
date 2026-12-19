@@ -5,14 +5,14 @@ ConditionFaceDownMonsters:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #4
     movs	r3, #0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     movs	r7, #0
 .L_loop_2:
     movs	r4, #0
     add	r5, r7, #0
 .L_loop:
     add	r0, r4, r5
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
@@ -24,7 +24,7 @@ ConditionFaceDownMonsters:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r2, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6

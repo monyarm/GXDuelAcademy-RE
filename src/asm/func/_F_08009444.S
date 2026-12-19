@@ -118,7 +118,7 @@ F_08009444:
     bne	.L_skip_8
     b	.L_skip_9
 .L_skip_8:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r1, =0x00005666
     add	r0, r3, r1
     ldrh	r2, [r0, #0]
@@ -251,7 +251,7 @@ F_08009444:
     add	r4, r4, r0
     lsl	r4, r4, #4
     lsr	r1, r6, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r1
     add	r4, r4, r0
     add	r4, r8

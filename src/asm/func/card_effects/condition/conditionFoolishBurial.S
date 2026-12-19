@@ -6,11 +6,11 @@ ConditionFoolishBurial:
     bl	ConditionSendToGraveyard
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r4, [r4, #0]
     lsl	r0, r4, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r0, r2
     ldrh	r0, [r0, #28]

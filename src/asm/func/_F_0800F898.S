@@ -4,7 +4,7 @@ F_0800F898:
     push	{lr}
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_0806162C
+    bl	FindCardEffect
     add	r2, r0, #0
     cmp	r2, #0
     bge	.L_skip

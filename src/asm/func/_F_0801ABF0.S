@@ -61,9 +61,9 @@ F_0801ABF0:
     lsr	r1, r4, #16
     lsr	r2, r6, #16
     bl	DrawDialogueNumber
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r9, r2
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r2, r5, #0
     mul	r2, r0
     mov	r1, r9

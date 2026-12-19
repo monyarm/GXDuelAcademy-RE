@@ -4,7 +4,7 @@ CanTargetMakiu:
     push	{r4, r5, r6, r7, lr}
     lsl	r1, r1, #16
     lsr	r7, r1, #16
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r6, #127
     and	r6, r7
     lsl	r2, r6, #2
@@ -15,7 +15,7 @@ CanTargetMakiu:
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r5
@@ -60,7 +60,7 @@ CanTargetMakiu:
     and	r0, r7
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5

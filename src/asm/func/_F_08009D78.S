@@ -7,7 +7,7 @@ F_08009D78:
     bhi	.L_skip
     cmp	r2, #3
     bhi	.L_skip
-    ldr	r0, =table_17D6064
+    ldr	r0, =field_cell_zones
     lsl	r1, r2, #3
     add	r1, r1, r2
     add	r1, r1, r3
@@ -23,11 +23,11 @@ F_08009D78:
     blt	.L_skip
     cmp	r3, #10
     bgt	.L_skip
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     movs	r0, #11
     mul	r0, r2
     add	r0, r3, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r1, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

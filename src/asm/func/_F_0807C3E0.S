@@ -12,8 +12,8 @@ F_0807C3E0:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =OBJ_VRAM + 0x1180
-    ldr	r2, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r2, r2, r1
     movs	r1, #2
     ldrb	r2, [r2, #0]

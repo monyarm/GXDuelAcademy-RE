@@ -6,7 +6,7 @@ ConditionAntiSpell:
     cmp	r1, #0
     beq	.L_skip_5
     ldr	r3, =card_stats
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrh	r1, [r1, #0]
     lsl	r2, r1, #23
     lsr	r1, r2, #24
@@ -20,7 +20,7 @@ ConditionAntiSpell:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5
@@ -46,7 +46,7 @@ ConditionAntiSpell:
     movs	r3, #0
     ldrb	r6, [r6, #0]
     lsl	r6, r6, #31
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r7, r5, r0
 .L_loop_4:
     lsr	r1, r6, #31
@@ -67,7 +67,7 @@ ConditionAntiSpell:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5

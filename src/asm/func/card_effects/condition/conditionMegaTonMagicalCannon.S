@@ -4,10 +4,10 @@ ConditionMegaTonMagicalCannon:
     push	{r4, r5, r6, r7, lr}
     movs	r4, #0
     movs	r3, #0
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrb	r0, [r0, #0]
     lsl	r6, r0, #31
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r7, r5, r0
 .L_loop:
     lsr	r1, r6, #31
@@ -28,7 +28,7 @@ ConditionMegaTonMagicalCannon:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5

@@ -7,7 +7,7 @@ F_08089024:
     ldr	r1, =CardListData
     movs	r2, #0
     movs	r5, #0
-    ldr	r3, =CardListData_unk_70BE_0
+    ldr	r3, =CardListHalf_unk_70BE_0
     add	r0, r1, r3
     ldr	r7, =EffectContext
     ldrh	r3, [r0, #0]
@@ -67,7 +67,7 @@ F_08089024:
     .ltorg
 .L_skip_7:
     ldr	r4, =str_you_did_not_select_a_correct_offering_to
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r2, [r5, #0]
     movs	r0, #127
     and	r0, r2
@@ -78,7 +78,7 @@ F_08089024:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -98,7 +98,7 @@ F_08089024:
 .L_skip_5:
     ldr	r4, =str_you_have_not_selected_the_correct_offeri
 .L_skip_8:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r2, [r5, #0]
     movs	r0, #127
     and	r0, r2
@@ -109,7 +109,7 @@ F_08089024:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

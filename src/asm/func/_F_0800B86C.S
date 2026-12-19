@@ -3,7 +3,7 @@
 F_0800B86C:
     add	r1, r0, #0
     ldr	r2, =CardListData
-    ldr	r3, =CardListData_unk_70BE_0
+    ldr	r3, =CardListHalf_unk_70BE_0
     add	r0, r2, r3
     ldrh	r0, [r0, #0]
     cmp	r1, r0

@@ -21,7 +21,7 @@ EffectNegateActivation:
     b	.L_skip_2
 .L_skip_3:
     ldr	r4, =card_number_to_id
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldrh	r3, [r6, #0]
     lsl	r2, r3, #23
     lsr	r1, r2, #24
@@ -36,7 +36,7 @@ EffectNegateActivation:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	sl, r2
     mov	r2, sl
     mul	r2, r0
@@ -195,7 +195,7 @@ EffectNegateActivation:
     add	r0, r1, #0
     movs	r1, #1
     bl	F_08022084
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r5, [r5, #0]
     lsl	r5, r5, #23
     lsr	r1, r5, #24
@@ -210,7 +210,7 @@ EffectNegateActivation:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -250,7 +250,7 @@ EffectNegateActivation:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0
@@ -271,7 +271,7 @@ EffectNegateActivation:
     b	.L_skip_2
 .L_skip_36:
     ldr	r0, =EffectContext
-    ldr	r3, =0x000007C6
+    ldr	r3, =EffectContext_unk_7C6
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     cmp	r0, #128
@@ -360,7 +360,7 @@ EffectNegateActivation:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r9

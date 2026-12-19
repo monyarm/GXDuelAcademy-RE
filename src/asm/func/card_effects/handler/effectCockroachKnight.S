@@ -14,7 +14,7 @@ EffectCockroachKnight:
     ldrh	r1, [r1, #0]
     lsl	r4, r1, #23
     lsr	r1, r4, #24
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     add	r3, r1, #0
     movs	r2, #127
     and	r2, r3
@@ -26,7 +26,7 @@ EffectCockroachKnight:
     and	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r2, r4
     add	r3, r3, r2
     add	r3, r3, r5

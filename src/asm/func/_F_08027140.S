@@ -23,8 +23,8 @@ F_08027140:
     add	r3, r8
     ldr	r0, =0x0000F023
     strh	r0, [r3, #0]
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mov	r7, ip
     mul	r7, r0
     add	r5, r7, r2
@@ -50,7 +50,7 @@ F_08027140:
     movs	r5, #130
     lsl	r5, r5, #2
     add	r5, r8
-    ldr	r0, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r0, =Duelist_deck
     add	r0, r9
     movs	r2, #128
     mov	r8, r2
@@ -74,7 +74,7 @@ F_08027140:
     cmp	r4, r0
     blt	.L_loop
 .L_skip:
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	r2, ip
     mul	r2, r0
     add	r0, r2, #0

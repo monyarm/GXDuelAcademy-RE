@@ -10,8 +10,8 @@ F_080301C8:
     movs	r0, #1
     str	r0, [sp, #0]
     movs	r2, #0
-    ldr	r3, =PlayerDuelData
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r3, =Duelist
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r1, r3, r0
     movs	r0, #28
     ldrb	r1, [r1, #0]
@@ -36,7 +36,7 @@ F_080301C8:
     mul	r1, r0
     add	r0, r1, #0
     add	r0, r6, r0
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, sl
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

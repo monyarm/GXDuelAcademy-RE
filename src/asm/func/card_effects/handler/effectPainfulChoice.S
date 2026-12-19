@@ -12,7 +12,7 @@ EffectPainfulChoice:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     sub	r0, #124

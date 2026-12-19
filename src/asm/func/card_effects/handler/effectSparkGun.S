@@ -26,7 +26,7 @@ EffectSparkGun:
     movs	r2, #0
     movs	r3, #0
     bl	F_0801A36C
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r2, [r4, #0]
     lsl	r5, r2, #23
     lsr	r1, r5, #24
@@ -40,7 +40,7 @@ EffectSparkGun:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

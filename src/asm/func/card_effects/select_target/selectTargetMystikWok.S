@@ -23,7 +23,7 @@ SelectTargetMystikWok:
     ldrh	r1, [r0, #0]
     add	r0, r6, #0
     bl	F_08051650
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	r9, r3
     ldrb	r2, [r6, #9]
     movs	r5, #127
@@ -37,7 +37,7 @@ SelectTargetMystikWok:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r8, r2
     mov	r3, r8
     mul	r3, r0
@@ -95,7 +95,7 @@ SelectTargetMystikWok:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -174,7 +174,7 @@ SelectTargetMystikWok:
     lsr	r0, r0, #15
     add	r0, r0, r4
     ldr	r0, [r0, #0]
-    ldr	r1, =0x000001FF
+    ldr	r1, =CardStats_def_MASK
     and	r0, r1
     lsl	r1, r0, #2
     add	r1, r1, r0
@@ -186,7 +186,7 @@ SelectTargetMystikWok:
     lsl	r0, r3, #31
     lsr	r0, r0, #31
     ldrb	r1, [r6, #9]
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r4, r6, #23
     lsr	r3, r4, #24
@@ -200,7 +200,7 @@ SelectTargetMystikWok:
     and	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r2, r4
     add	r3, r3, r2
     add	r3, r3, r5

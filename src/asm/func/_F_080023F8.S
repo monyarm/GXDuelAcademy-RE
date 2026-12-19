@@ -13,7 +13,7 @@ F_080023F8:
     lsr	r7, r3, #16
     lsl	r0, r0, #16
     lsr	r5, r0, #16
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     movs	r3, #127
     and	r3, r2
@@ -24,7 +24,7 @@ F_080023F8:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, ip

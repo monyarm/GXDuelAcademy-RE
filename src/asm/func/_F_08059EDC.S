@@ -9,8 +9,8 @@ F_08059EDC:
     sub	sp, #4
     mov	ip, r1
     movs	r4, #0
-    ldr	r6, =PlayerDuelData
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =Duelist
+    ldr	r7, =DUELIST_SIZE
     add	r5, r0, #0
     mul	r5, r7
     add	r2, r5, r6
@@ -28,7 +28,7 @@ F_08059EDC:
     mov	r9, r1
     mov	r8, r2
     str	r3, [sp, #0]
-    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r2, =Duelist_hand
     add	r0, r6, r2
     add	r3, r5, r0
     ldr	r1, =ritual_table

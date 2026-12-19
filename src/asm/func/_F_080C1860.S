@@ -52,7 +52,7 @@ F_080C1860:
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     ldr	r2, =CardListData
-    ldr	r3, =CardListData_unk_70C0_0
+    ldr	r3, =CardListHalf_unk_70C0_0
     add	r1, r2, r3
     ldr	r1, [r1, #0]
     lsl	r1, r1, #12

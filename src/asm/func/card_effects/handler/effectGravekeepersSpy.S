@@ -9,7 +9,7 @@ EffectGravekeepersSpy:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r5, [r0, #0]
     cmp	r5, #128
@@ -24,7 +24,7 @@ EffectGravekeepersSpy:
     cmp	r0, #1
     bne	.L_skip
     ldrb	r6, [r7, #9]
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r3, #127
     add	r0, r6, #0
     and	r0, r3
@@ -33,7 +33,7 @@ EffectGravekeepersSpy:
     lsl	r1, r1, #4
     and	r5, r6
     lsr	r2, r5, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

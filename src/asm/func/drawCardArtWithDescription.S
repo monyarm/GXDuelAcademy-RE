@@ -17,7 +17,7 @@ DrawCardArtWithDescription:
     bhi	.L_skip
     movs	r6, #1
 .L_skip:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     lsl	r1, r2, #2
     add	r1, r1, r2
     lsl	r1, r1, #4
@@ -25,7 +25,7 @@ DrawCardArtWithDescription:
     and	r0, r4
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

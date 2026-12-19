@@ -7,8 +7,8 @@ F_08010010:
     add	r5, r2, #0
     cmp	r3, #0
     blt	.L_skip
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r4, #0
     mul	r1, r0
     add	r0, r1, r2
@@ -18,7 +18,7 @@ F_08010010:
     cmp	r3, r0
     bge	.L_skip
     add	r0, r3, r1
-    ldr	r6, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r6, =Duelist_deck
     add	r1, r2, r6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

@@ -14,7 +14,7 @@ CanTargetARivalAppears:
     bne	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     movs	r7, #127
     add	r0, r6, #0
     and	r0, r7
@@ -26,7 +26,7 @@ CanTargetARivalAppears:
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mov	r8, r4
     mov	r4, r8
     mul	r4, r0
@@ -87,7 +87,7 @@ CanTargetARivalAppears:
     lsr	r1, r0, #31
     mul	r1, r5
     add	r1, r7, r1
-    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r2, =Duelist_hand
     add	r2, r9
     mov	r8, r2
     add	r1, r8
@@ -139,7 +139,7 @@ CanTargetARivalAppears:
     lsr	r0, r0, #31
     add	r1, r0, #0
     mul	r1, r5
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     add	r1, r1, r4
     ldrb	r0, [r1, #27]
     lsr	r2, r0, #7

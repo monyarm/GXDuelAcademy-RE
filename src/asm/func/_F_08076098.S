@@ -26,8 +26,8 @@ F_08076098:
     movs	r0, #0
     mov	r8, r0
     movs	r2, #0
-    ldr	r3, =PlayerDuelData
-    ldr	r1, =UnkRam_02024D74 - PlayerDuelData
+    ldr	r3, =Duelist
+    ldr	r1, =DUELIST_SIZE + Duelist_hand_count_hi
     add	r0, r3, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -41,7 +41,7 @@ F_08076098:
     add	r0, r0, r1
     mov	sl, r0
 .L_loop_2:
-    ldr	r1, =0x0000542C
+    ldr	r1, =DUELIST_SIZE + Duelist_graveyard
     add	r0, r3, r1
     add	r0, r2, r0
     ldrb	r4, [r0, #0]
@@ -55,7 +55,7 @@ F_08076098:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -127,8 +127,8 @@ F_08076098:
     mov	r8, r0
 .L_skip_3:
     mov	r2, r9
-    ldr	r3, =PlayerDuelData
-    ldr	r1, =UnkRam_02024D74 - PlayerDuelData
+    ldr	r3, =Duelist
+    ldr	r1, =DUELIST_SIZE + Duelist_hand_count_hi
     add	r0, r3, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12

@@ -9,7 +9,7 @@ EffectArmorExe:
     sub	sp, #128
     mov	r8, r0
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -32,10 +32,10 @@ EffectArmorExe:
     movs	r5, #0
     mov	r2, r8
     ldrb	r3, [r2, #0]
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     mov	r9, r3
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, ip
     mov	sl, r1
     movs	r6, #1
@@ -61,7 +61,7 @@ EffectArmorExe:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r4, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, ip
@@ -105,7 +105,7 @@ EffectArmorExe:
     movs	r1, #0
     bl	ClearZoneEffects
     movs	r5, #0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
 .L_loop_2:
     mov	r1, r8
     ldrb	r1, [r1, #0]
@@ -114,7 +114,7 @@ EffectArmorExe:
     movs	r1, #11
     mul	r0, r1
     add	r0, r5, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r4, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -130,7 +130,7 @@ EffectArmorExe:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r4

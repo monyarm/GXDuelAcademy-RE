@@ -36,7 +36,7 @@ F_08073C64:
 .L_case:
     movs	r0, #0
     str	r0, [sp, #0]
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r1, =ai_group_flip_monsters
     str	r1, [sp, #8]
 .L_loop_3:
@@ -44,7 +44,7 @@ F_08073C64:
     mov	r9, r2
 .L_loop_2:
     add	r2, r3, #0
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	r0, r9
     mul	r0, r1
     add	r0, r0, r3
@@ -110,8 +110,8 @@ F_08073C64:
     add	r5, #80
     movs	r0, #1
     add	r8, r0
-    ldr	r2, =PlayerDuelData
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r1, =DUELIST_SIZE
     mov	r0, r9
     mul	r0, r1
     add	r0, r0, r2
@@ -143,7 +143,7 @@ F_08073C64:
 .L_case_2:
     movs	r0, #0
     mov	r9, r0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldr	r1, =card_number_to_id
     mov	sl, r1
     ldr	r6, =ai_group_ignition_monsters
@@ -152,7 +152,7 @@ F_08073C64:
     mov	r8, r2
     add	r4, r6, #0
 .L_loop_4:
-    ldr	r3, =UnkRam_0202786B - PlayerDuelData
+    ldr	r3, =UnkRam_0202786B - Duelist
     add	r0, r7, r3
     add	r0, r8
     ldrb	r5, [r0, #0]
@@ -168,7 +168,7 @@ F_08073C64:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r1, r0, r7
@@ -213,16 +213,16 @@ F_08073C64:
 .L_case_3:
     movs	r7, #0
     mov	r9, r7
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
 .L_loop_6:
     movs	r0, #0
     mov	r8, r0
     add	r4, r3, #0
-    ldr	r1, =UnkRam_02024D73 - PlayerDuelData
+    ldr	r1, =DUELIST_SIZE + Duelist_slots_used
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r7, =UnkRam_02024D74 - PlayerDuelData
+    ldr	r7, =DUELIST_SIZE + Duelist_hand_count_hi
     add	r1, r3, r7
     movs	r0, #63
     ldrb	r1, [r1, #0]
@@ -248,7 +248,7 @@ F_08073C64:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r6, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r7, r1, r4
@@ -313,14 +313,14 @@ F_08073C64:
     .ltorg
 .L_case_9:
     ldr	r0, =0x0000270F
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r1, #127
     and	r1, r6
     lsl	r2, r1, #2
     add	r2, r2, r1
     lsl	r2, r2, #4
     lsr	r3, r6, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -379,12 +379,12 @@ F_08073C64:
 .L_case_7:
     movs	r0, #1
     add	r8, r0
-    ldr	r4, =PlayerDuelData
-    ldr	r1, =UnkRam_02024D73 - PlayerDuelData
+    ldr	r4, =Duelist
+    ldr	r1, =DUELIST_SIZE + Duelist_slots_used
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r3, =UnkRam_02024D74 - PlayerDuelData
+    ldr	r3, =DUELIST_SIZE + Duelist_hand_count_hi
     add	r1, r4, r3
     movs	r0, #63
     ldrb	r1, [r1, #0]
@@ -411,7 +411,7 @@ F_08073C64:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r5, [r4, #4]
     movs	r2, #127
     add	r1, r5, #0
@@ -424,7 +424,7 @@ F_08073C64:
     and	r1, r0
     lsl	r1, r1, #24
     lsr	r1, r1, #31
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r3

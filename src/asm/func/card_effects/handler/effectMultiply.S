@@ -13,7 +13,7 @@ EffectMultiply:
     cmp	r0, #0
     beq	.L_skip
     ldr	r6, =EffectContext
-    ldr	r0, =0x000007C6
+    ldr	r0, =EffectContext_unk_7C6
     add	r5, r6, r0
     ldrb	r0, [r5, #0]
     cmp	r0, #127
@@ -32,7 +32,7 @@ EffectMultiply:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     bl	CountEmptyFieldSlots
-    ldr	r2, =UnkRam_020204C7 - EffectContext
+    ldr	r2, =EffectContext_unk_7C7
     add	r1, r6, r2
     strb	r0, [r1, #0]
     ldrb	r0, [r5, #0]
@@ -40,7 +40,7 @@ EffectMultiply:
     strb	r0, [r5, #0]
 .L_skip_2:
     ldr	r0, =EffectContext
-    ldr	r1, =UnkRam_020204C7 - EffectContext
+    ldr	r1, =EffectContext_unk_7C7
     add	r5, r0, r1
     ldrb	r0, [r5, #0]
     cmp	r0, #0
@@ -57,7 +57,7 @@ EffectMultiply:
     b	.L_skip
     .ltorg
 .L_skip_4:
-    ldr	r2, =UnkRam_020204C7 - EffectContext
+    ldr	r2, =EffectContext_unk_7C7
     add	r0, r6, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #0
@@ -93,7 +93,7 @@ EffectMultiply:
     b	.L_skip_7
 .L_skip_6:
     ldr	r1, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     sub	r0, #124
@@ -194,11 +194,11 @@ EffectMultiply:
     cmp	r0, #0
     beq	.L_skip_7
     movs	r5, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r4, [r4, #0]
     lsl	r4, r4, #31
     lsr	r0, r4, #31
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r6
     add	r1, r1, r3

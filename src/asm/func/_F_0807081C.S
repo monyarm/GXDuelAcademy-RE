@@ -21,7 +21,7 @@ F_0807081C:
     mov	pc, r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_2:
     .word 0x00005668
 .L_pool_3:
@@ -95,7 +95,7 @@ F_0807081C:
 .L_pool_9:
     .word 0x000015B1
 .L_pool_10:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_11:
     .word 0x0000566A
 .L_pool_12:
@@ -220,7 +220,7 @@ F_0807081C:
     b	.L_skip_16
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_24:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_25:
     .word 0x00005668
 .L_pool_26:
@@ -372,7 +372,7 @@ F_0807081C:
 .L_pool_35:
     .word 0x000007FF
 .L_pool_36:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_37:
     .word 0x0000566A
 .L_pool_38:
@@ -460,7 +460,7 @@ F_0807081C:
 .L_pool_43:
     .word 0x000007FF
 .L_pool_44:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_45:
     .word 0x00005668
 .L_pool_46:

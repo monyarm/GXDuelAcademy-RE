@@ -15,11 +15,11 @@ EffectCut5152:
     and	r0, r1
     cmp	r0, #1
     bne	.L_skip
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r0
     add	r1, r1, r7
     ldrb	r0, [r1, #27]
@@ -49,13 +49,13 @@ EffectCut5152:
     movs	r4, #0
     cmp	r4, r6
     bge	.L_skip_2
-    ldr	r0, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r0, =Duelist_hand
     add	r7, r7, r0
 .L_loop:
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r4, r0
     add	r0, r0, r7

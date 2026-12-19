@@ -12,7 +12,7 @@ ConditionMonsterSentToGraveyard:
     lsl	r0, r0, #16
     lsr	r4, r0, #23
     ldr	r5, =card_number_to_id
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     ldrh	r1, [r6, #0]
     lsl	r3, r1, #23
@@ -26,7 +26,7 @@ ConditionMonsterSentToGraveyard:
     and	r2, r3
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, ip
@@ -104,7 +104,7 @@ ConditionMonsterSentToGraveyard:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, ip
@@ -171,7 +171,7 @@ ConditionMonsterSentToGraveyard:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, ip
@@ -238,7 +238,7 @@ ConditionMonsterSentToGraveyard:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r1, r1, r0
     add	r1, ip
@@ -278,7 +278,7 @@ ConditionMonsterSentToGraveyard:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, ip
@@ -373,7 +373,7 @@ ConditionMonsterSentToGraveyard:
     lsl	r0, r3, #2
     add	r0, r0, r3
     lsl	r0, r0, #4
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r5
     add	r0, r0, r1
     add	r0, ip

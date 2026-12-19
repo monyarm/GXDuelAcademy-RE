@@ -10,8 +10,8 @@ F_0801D7DC:
     ldr	r0, =UnkRam_020214E0
     ldrh	r0, [r0, #0]
     lsr	r4, r0, #15
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r3, r2, r0
     movs	r0, #29
     neg	r0, r0
@@ -20,7 +20,7 @@ F_0801D7DC:
     movs	r1, #24
     orr	r0, r1
     strb	r0, [r3, #0]
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r3, r4, #0
     mul	r3, r0
     add	r1, r3, r2
@@ -30,7 +30,7 @@ F_0801D7DC:
     ldrh	r7, [r1, #0]
     and	r0, r7
     strh	r0, [r1, #0]
-    ldr	r0, =UnkRam_02024CFA - PlayerDuelData
+    ldr	r0, =Duelist_unk_2AAA
     add	r2, r2, r0
     add	r3, r3, r2
     movs	r1, #255
@@ -47,8 +47,8 @@ F_0801D7DC:
     mov	r7, r9
     cmp	r7, #0
     bge	.L_loop
-    ldr	r0, =PlayerDuelData
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =Duelist
+    ldr	r3, =DUELIST_SIZE
     add	r1, r4, #0
     mul	r1, r3
     add	r1, r1, r0
@@ -69,8 +69,8 @@ F_0801D7DC:
     movs	r0, #0
     mov	r9, r0
 .L_loop_7:
-    ldr	r7, =PlayerDuelData
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =Duelist
+    ldr	r1, =DUELIST_SIZE
     mov	r0, r9
     mul	r0, r1
     add	r6, r0, r7
@@ -164,7 +164,7 @@ F_0801D7DC:
     mul	r7, r0
     add	r0, r7, #0
     add	r0, r6, r0
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, sl
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -198,7 +198,7 @@ F_0801D7DC:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r1, r4, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     mov	r3, sl
@@ -240,7 +240,7 @@ F_0801D7DC:
     cmp	r6, #4
     ble	.L_loop_2
     movs	r6, #5
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r7, =card_stats
 .L_loop_3:
     movs	r0, #11
@@ -248,7 +248,7 @@ F_0801D7DC:
     mul	r1, r0
     add	r0, r1, #0
     add	r0, r6, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r5, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -266,7 +266,7 @@ F_0801D7DC:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r1, r4, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r0, r0, r1
     add	r2, r0, r5
@@ -303,8 +303,8 @@ F_0801D7DC:
     cmp	r6, #10
     ble	.L_loop_3
     movs	r6, #0
-    ldr	r3, =PlayerDuelData
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r2, =DUELIST_SIZE
     mov	r1, r9
     mul	r1, r2
     add	r1, r1, r3
@@ -319,13 +319,13 @@ F_0801D7DC:
     cmp	r6, r0
     bge	.L_skip_6
     mov	r8, sl
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	r7, r9
     mul	r7, r0
     add	r5, r7, r3
 .L_loop_4:
     add	r0, r6, r7
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, r8
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -350,7 +350,7 @@ F_0801D7DC:
     blt	.L_loop_4
 .L_skip_6:
     movs	r6, #0
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mov	r0, r9
     mul	r0, r3
     add	r0, sl
@@ -359,7 +359,7 @@ F_0801D7DC:
     lsr	r0, r0, #25
     cmp	r6, r0
     bge	.L_skip_8
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     add	r0, r3, #0
     mov	r5, r9
     mul	r5, r0
@@ -368,7 +368,7 @@ F_0801D7DC:
     mov	sl, r7
 .L_loop_5:
     add	r0, r6, r5
-    ldr	r2, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r2, =Duelist_deck
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -390,7 +390,7 @@ F_0801D7DC:
     blt	.L_loop_5
 .L_skip_8:
     movs	r6, #0
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mov	r0, r9
     mul	r0, r4
     add	r0, sl
@@ -399,7 +399,7 @@ F_0801D7DC:
     lsr	r0, r0, #25
     cmp	r6, r0
     bge	.L_skip_10
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     mov	r8, r5
     add	r0, r4, #0
     mov	r5, r9
@@ -408,7 +408,7 @@ F_0801D7DC:
     add	r7, r5, r0
 .L_loop_6:
     add	r0, r6, r5
-    ldr	r1, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r1, =Duelist_graveyard
     add	r1, r8
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

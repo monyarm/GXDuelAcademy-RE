@@ -43,7 +43,7 @@ F_080860B8:
     bgt	.L_skip_4
     cmp	r5, #0
     beq	.L_skip_5
-    ldr	r2, =CardListData_unk_70C0_0
+    ldr	r2, =CardListHalf_unk_70C0_0
     add	r0, r3, r2
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #20
@@ -56,7 +56,7 @@ F_080860B8:
     add	r1, r4, #0
     cmp	r5, #0
     beq	.L_skip_7
-    ldr	r2, =CardListData_unk_70BE_0
+    ldr	r2, =CardListHalf_unk_70BE_0
     add	r0, r3, r2
     ldrh	r0, [r0, #0]
     sub	r0, #1
@@ -84,7 +84,7 @@ F_080860B8:
     movs	r0, #40
     b	.L_skip_6
 .L_skip_5:
-    ldr	r4, =CardListData_unk_70C0_0
+    ldr	r4, =CardListHalf_unk_70C0_0
     add	r0, r3, r4
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #20

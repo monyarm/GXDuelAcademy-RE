@@ -23,8 +23,8 @@ F_0802703C:
     add	r4, ip
     ldr	r0, =0x0000F022
     strh	r0, [r4, #0]
-    ldr	r3, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r2, r7, #0
     mul	r2, r0
     mov	r8, r2
@@ -58,7 +58,7 @@ F_0802703C:
     movs	r5, #130
     lsl	r5, r5, #2
     add	r5, ip
-    ldr	r0, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r0, =Duelist_hand
     add	r0, r9
     movs	r2, #128
     mov	ip, r2
@@ -87,7 +87,7 @@ F_0802703C:
     cmp	r6, r0
     blt	.L_loop
 .L_skip:
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r7
     add	r0, r9
     ldrb	r6, [r0, #27]

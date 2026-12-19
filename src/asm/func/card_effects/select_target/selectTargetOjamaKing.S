@@ -150,7 +150,7 @@ SelectTargetOjamaKing:
     .hword 0xF7B1
     .hword 0xFA56, 0x2800   @ @	<UNDEFINED> instruction: 0xfa562800
     beq	.L_loop
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r4, =0x00005666
     add	r0, r3, r4
     ldrh	r2, [r0, #0]
@@ -183,13 +183,13 @@ SelectTargetOjamaKing:
     mul	r4, r0
     add	r0, r4, #0
     add	r0, r5, r0
-    ldr	r6, =TargetSelect - PlayerDuelData
+    ldr	r6, =TargetSelect - Duelist
     add	r1, r3, r6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #255
     bne	.L_skip_15
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	r1, r8
     mul	r1, r0
     add	r0, r1, #0

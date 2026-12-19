@@ -9,7 +9,7 @@ EffectGamble:
     cmp	r0, #0
     bne	.L_skip_17
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -28,8 +28,8 @@ EffectGamble:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
-    ldr	r4, =PlayerDuelData
-    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r4, =Duelist
+    ldr	r2, =UnkRam_020278A6 - Duelist
     add	r0, r4, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -37,7 +37,7 @@ EffectGamble:
     ldrb	r1, [r1, #0]
     lsl	r3, r1, #31
     lsr	r0, r3, #31
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r5
     add	r1, r1, r4

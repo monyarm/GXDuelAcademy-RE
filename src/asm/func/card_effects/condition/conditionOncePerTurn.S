@@ -4,8 +4,8 @@ ConditionOncePerTurn:
 @ name: low confidence, shared by #4435; Abare Ushioni; B.E.S. Crystal Core; Barrel Dragon; Blowback Dragon; Dark Master - Zorc
     push	{lr}
     add	r2, r0, #0
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30

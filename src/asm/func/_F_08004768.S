@@ -192,7 +192,7 @@ F_080048A8:
     .hword 0xE036   @ b.n	0x8004940
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_4:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_5:
     .word 0x00005634
 .L_pool_6:

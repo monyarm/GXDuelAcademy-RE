@@ -1,0 +1,23 @@
+#include "global.h"
+
+extern u32 bg_menu_b;
+extern u32 bg_menu_b_map_1;
+extern u32 bg_menu_b_pal_0;
+extern u32 ui_system_debug_font_pal;
+
+s32 F_080E92D4(void) {
+    volatile u16 *v0;
+    F_080E8A30();
+    BgResetOffsets();
+    REG_BG0CNT = 208 << 5;
+    REG_BG3CNT = 40451;
+    LoadDataInWordChuncks((u32)&PLTT + 32, &bg_menu_b_pal_0, 32);
+    LoadDataInWordChuncks((u32)&VRAM + 26656, &bg_menu_b, 158 << 4);
+    F_080DC76C((u32)&VRAM + 61440, &bg_menu_b_map_1, 5150, 1, 208 << 2);
+    LoadDataInWordChuncks(160 << 19, &ui_system_debug_font_pal, 32);
+    F_080E254C();
+    v0 = (u16 *)(128 << 19);
+    *v0 = *v0 | 144 << 4;
+    F_080E6DF4();
+    return 1;
+}

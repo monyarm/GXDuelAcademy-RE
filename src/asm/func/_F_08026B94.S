@@ -14,7 +14,7 @@ F_08026B94:
     add	r0, r0, r1
     asr	r0, r0, #1
     mov	ip, r0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005641
     add	r3, r2, r0
     movs	r0, #1

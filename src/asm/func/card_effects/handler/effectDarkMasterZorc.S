@@ -5,7 +5,7 @@ EffectDarkMasterZorc:
     add	r5, r0, #0
     add	r2, r1, #0
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     sub	r0, #100
@@ -116,7 +116,7 @@ EffectDarkMasterZorc:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

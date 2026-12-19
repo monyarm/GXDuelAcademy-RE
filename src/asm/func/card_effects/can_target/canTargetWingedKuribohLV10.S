@@ -4,7 +4,7 @@ CanTargetWingedKuribohLV10:
     push	{r4, r5, r6, lr}
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r6, #127
     add	r2, r1, #0
     and	r2, r6
@@ -15,7 +15,7 @@ CanTargetWingedKuribohLV10:
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r3, r3, r1
     add	r3, r3, r5

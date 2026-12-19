@@ -14,7 +14,7 @@ EffectTheUnfriendlyAmazon:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -24,7 +24,7 @@ EffectTheUnfriendlyAmazon:
     b	.L_skip_2
 .L_skip_4:
     movs	r5, #0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
 .L_loop:
     ldrb	r2, [r4, #0]
     lsl	r0, r2, #31
@@ -32,7 +32,7 @@ EffectTheUnfriendlyAmazon:
     movs	r1, #11
     mul	r0, r1
     add	r0, r5, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
@@ -69,7 +69,7 @@ EffectTheUnfriendlyAmazon:
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r6

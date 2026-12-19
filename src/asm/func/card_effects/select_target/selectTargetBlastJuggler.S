@@ -42,14 +42,14 @@ SelectTargetBlastJuggler:
     strb	r0, [r2, #8]
     movs	r6, #0
     movs	r7, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
 .L_loop_2:
     movs	r5, #0
     movs	r0, #11
     add	r1, r7, #0
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r9
     add	r4, r1, r0
 .L_loop:
@@ -78,7 +78,7 @@ SelectTargetBlastJuggler:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

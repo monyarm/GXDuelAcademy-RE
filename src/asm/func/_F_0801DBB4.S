@@ -7,7 +7,7 @@ F_0801DBB4:
     add	r6, r0, #0
     cmp	r1, #0
     beq	.L_skip
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r0, #128
     lsl	r0, r0, #8
     ldrh	r1, [r6, #0]
@@ -17,7 +17,7 @@ F_0801DBB4:
     movs	r0, #0
     cmp	r3, #0
     beq	.L_skip_2
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
 .L_skip_2:
     add	r0, r0, r5
     ldr	r4, =0x00002AA6
@@ -31,7 +31,7 @@ F_0801DBB4:
     movs	r1, #0
     cmp	r3, #0
     beq	.L_skip_4
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
 .L_skip_4:
     add	r1, r1, r5
     add	r1, r1, r4
@@ -47,13 +47,13 @@ F_0801DBB4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r3, =PlayerDuelData
-    ldr	r7, =UnkRam_0202787E - PlayerDuelData
+    ldr	r3, =Duelist
+    ldr	r7, =UnkRam_0202787E - Duelist
     add	r5, r3, r7
     ldrb	r0, [r5, #0]
     lsl	r1, r0, #30
     lsr	r0, r1, #31
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r0, r0, r3
     ldr	r2, =0x00002AA6

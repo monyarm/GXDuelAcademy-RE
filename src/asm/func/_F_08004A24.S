@@ -604,7 +604,7 @@ F_08004A24:
     movs	r0, #0
     b	.L_return
 .L_pool_73:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_74:
     .word 0x00005630
 .L_skip_25:

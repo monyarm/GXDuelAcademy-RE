@@ -1,7 +1,7 @@
 .file "_F_0801DD70.S"
 .thumb
 F_0801DD70:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r3, =UnkRam_020214E0
     movs	r0, #128
     lsl	r0, r0, #8
@@ -10,7 +10,7 @@ F_0801DD70:
     movs	r1, #0
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
 .L_skip:
     add	r1, r1, r2
     ldr	r2, =0x00002AA6

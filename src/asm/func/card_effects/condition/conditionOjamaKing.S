@@ -3,11 +3,11 @@
 ConditionOjamaKing:
     push	{r4, r5, r6, lr}
     movs	r2, #0
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #31
     movs	r4, #1
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r6, r5, r0
 .L_loop_3:
     lsr	r0, r3, #31
@@ -21,7 +21,7 @@ ConditionOjamaKing:
     bne	.L_skip_3
     lsr	r0, r3, #31
     sub	r0, r4, r0
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r0, r5
     sub	r1, #30

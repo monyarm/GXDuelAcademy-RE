@@ -9,15 +9,15 @@ F_0807216C:
     sub	sp, #4
     lsl	r0, r0, #16
     lsr	r6, r0, #16
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =UnkRam_02024D73 - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE + Duelist_slots_used
     add	r2, r1, r0
     ldrb	r3, [r2, #0]
     lsl	r0, r3, #25
     movs	r4, #0
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =0x00002B2C
+    ldr	r0, =DUELIST_SIZE + Duelist_cards
     add	r5, r1, r0
     mov	r8, r2
     mov	sl, r1
@@ -31,7 +31,7 @@ F_0807216C:
     add	r1, r6, #0
     str	r2, [sp, #0]
     bl	F_080DD6D0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, [sp, #0]
     cmp	r0, #0
     beq	.L_skip_2
@@ -45,7 +45,7 @@ F_0807216C:
     ldr	r5, =0x00007FFF
     mov	ip, r5
     ldr	r6, =0xFFFF8000
-    ldr	r7, =UnkRam_02024D73 - PlayerDuelData
+    ldr	r7, =DUELIST_SIZE + Duelist_slots_used
     add	r5, r1, r7
     add	r2, sl
     mov	r4, r9

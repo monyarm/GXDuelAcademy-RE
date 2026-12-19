@@ -9,7 +9,7 @@ F_08022B6C:
     ldr	r0, =UnkRam_02019EE0
     movs	r1, #16
     bl	FastClearMemory
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r1, =0x00005674
     add	r0, r4, #0
     bl	FastClearMemory
@@ -42,7 +42,7 @@ F_08022B6C:
     strb	r0, [r2, #0]
     movs	r5, #0
     mov	r8, r4
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     movs	r2, #255
     mov	r9, r2
     movs	r3, #36
@@ -58,7 +58,7 @@ F_08022B6C:
     movs	r0, #11
     add	r1, r5, #0
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r8
     add	r1, r1, r0
     movs	r2, #10

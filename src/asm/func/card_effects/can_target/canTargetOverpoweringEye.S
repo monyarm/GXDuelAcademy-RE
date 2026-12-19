@@ -4,7 +4,7 @@ CanTargetOverpoweringEye:
     push	{r4, r5, lr}
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r2, #127
     and	r2, r1
     lsl	r4, r2, #2
@@ -14,7 +14,7 @@ CanTargetOverpoweringEye:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r4, r4, r1
     add	r2, r4, r5

@@ -8,7 +8,7 @@ EffectChaosEmperorDragonEnvoyOfTheEnd:
     push	{r5, r6, r7}
     mov	r8, r0
     ldr	r4, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -31,8 +31,8 @@ EffectChaosEmperorDragonEnvoyOfTheEnd:
     movs	r0, #11
     add	r1, r7, #0
     mul	r1, r0
-    ldr	r2, =PlayerDuelData
-    ldr	r3, =TargetSelect - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r3, =TargetSelect - Duelist
     add	r0, r2, r3
     add	r5, r1, r0
     movs	r6, #10
@@ -63,10 +63,10 @@ EffectChaosEmperorDragonEnvoyOfTheEnd:
     cmp	r6, #0
     bge	.L_loop
     movs	r6, #0
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r3, r7, #0
     mul	r3, r0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r1, r3, r2
     ldrb	r0, [r1, #27]
     lsr	r2, r0, #7
@@ -77,12 +77,12 @@ EffectChaosEmperorDragonEnvoyOfTheEnd:
     orr	r0, r2
     cmp	r6, r0
     bge	.L_skip_5
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     add	r4, r3, #0
     add	r5, r4, r7
 .L_loop_2:
     add	r0, r6, r4
-    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r2, =Duelist_hand
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

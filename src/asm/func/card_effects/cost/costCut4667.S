@@ -51,7 +51,7 @@ CostCut4667:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r1, =0x00005668
     add	r0, r3, r1
     ldrb	r4, [r0, #0]
@@ -61,7 +61,7 @@ CostCut4667:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r3, #40

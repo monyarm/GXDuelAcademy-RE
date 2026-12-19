@@ -22,9 +22,9 @@ F_08077414:
     b	.L_skip_2
 .L_skip:
     movs	r7, #0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r8, r2
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     add	r3, r8
     mov	sl, r3
     ldr	r4, =card_number_to_id
@@ -68,7 +68,7 @@ F_08077414:
     and	r0, r3
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r8

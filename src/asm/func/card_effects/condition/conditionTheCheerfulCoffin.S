@@ -3,11 +3,11 @@
 ConditionTheCheerfulCoffin:
     push	{r4, r5, r6, r7, lr}
     movs	r4, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r0, [r0, #0]
     lsl	r5, r0, #31
     lsr	r0, r5, #31
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r7
     add	r1, r1, r3

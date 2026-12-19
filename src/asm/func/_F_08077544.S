@@ -13,7 +13,7 @@ F_08077544:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     mov	r9, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005668
     add	r0, r1, r2
     ldr	r0, [r0, #0]
@@ -87,7 +87,7 @@ F_08077544:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	sl, r2
     mov	r2, sl
     mul	r2, r0
@@ -301,7 +301,7 @@ F_08077544:
     bl	RecordMonsterSet
     movs	r0, #0
     bl	F_08061574
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r0, =0x00005669
     add	r1, r1, r0
     b	.L_F_08077F48
@@ -633,7 +633,7 @@ F_08077544:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_59:
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r4, =DuelState
     ldr	r0, [r4, #28]
     lsl	r3, r0, #15
@@ -650,7 +650,7 @@ F_08077544:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, r1, r5
@@ -733,7 +733,7 @@ F_08077544:
     ldr	r3, [sp, #256]
     bl	RecordMonsterReposition
 .L_skip_62:
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005669
     add	r1, r1, r2
     b	.L_F_08077F48
@@ -742,7 +742,7 @@ F_08077544:
     ldr	r0, =tribute_prompts
     ldr	r0, [r0, #4]
     bl	AskYesOrNoQuestion
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x0000566C
     add	r1, r2, r0
     movs	r0, #0
@@ -777,7 +777,7 @@ F_08077544:
     ldr	r0, =tribute_prompts
     ldr	r0, [r0, #8]
     bl	AskQuestion
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r1, =0x00005668
     add	r2, r2, r1
     b	.L_skip_78
@@ -800,7 +800,7 @@ F_08077544:
     bne	.L_skip_66
     b	.L_F_08077F52
 .L_skip_66:
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldr	r2, =0x00005668
     add	r5, r6, r2
     ldrb	r4, [r5, #0]
@@ -872,7 +872,7 @@ F_08077544:
     bne	.L_skip_70
     b	.L_F_08077F52
 .L_skip_70:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r2, =0x00005668
     add	r6, r0, r2
     ldrb	r4, [r6, #0]
@@ -928,7 +928,7 @@ F_08077544:
     cmp	r2, #0
     beq	.L_skip_74
     bl	CleanupCardActions
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r0, =0x0000566C
     add	r4, r4, r0
     ldrb	r0, [r4, #0]
@@ -958,7 +958,7 @@ F_08077544:
     ldr	r1, [r0, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r2, =0x0000566C
     add	r0, r0, r2
     ldr	r2, =0xFFFF0000
@@ -968,7 +968,7 @@ F_08077544:
     ldr	r3, [sp, #256]
     bl	RecordMonsterReposition
 .L_skip_75:
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r0, =0x00005669
     add	r1, r1, r0
     b	.L_F_08077F48
@@ -990,7 +990,7 @@ F_08077544:
     ldr	r0, [r0, #16]
 .L_skip_77:
     bl	AskQuestion
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005668
     add	r2, r2, r0
 .L_skip_78:
@@ -1039,7 +1039,7 @@ F_08077544:
     bne	.L_skip_82
     b	.L_F_08077F52
 .L_skip_82:
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldr	r2, =0x00005668
     add	r5, r6, r2
     ldrb	r4, [r5, #0]
@@ -1094,7 +1094,7 @@ F_08077544:
     cmp	r0, #0
     beq	.L_skip_86
     bl	CleanupCardActions
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x0000566C
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -1119,7 +1119,7 @@ F_08077544:
     ldr	r1, [r0, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r2, =0x0000566C
     add	r0, r0, r2
     movs	r2, #255
@@ -1130,7 +1130,7 @@ F_08077544:
     ldr	r3, [sp, #256]
     bl	RecordMonsterReposition
 .L_skip_87:
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r0, =0x00005669
     add	r1, r1, r0
     b	.L_F_08077F48

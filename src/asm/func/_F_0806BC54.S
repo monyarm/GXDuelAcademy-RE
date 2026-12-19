@@ -2,7 +2,7 @@
 .thumb
 F_0806BC54:
     push	{r4, r5, r6, lr}
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldr	r0, =0x00005654
     add	r4, r6, r0
     ldrb	r0, [r4, #0]
@@ -72,8 +72,8 @@ F_0806BC54:
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
 .L_skip_8:
-    ldr	r0, =PlayerDuelData
-    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r2, =UnkRam_020278A6 - Duelist
     add	r0, r0, r2
     strh	r1, [r0, #0]
     movs	r0, #2
@@ -167,7 +167,7 @@ F_0806BC54:
     movs	r1, #2
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r2, =0x00005654
     add	r0, r0, r2
     ldrb	r1, [r0, #0]

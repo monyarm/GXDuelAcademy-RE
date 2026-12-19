@@ -17,7 +17,7 @@ EffectHammerShot:
     b	.L_skip_4
 .L_skip_3:
     ldr	r6, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r6, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #120
@@ -32,7 +32,7 @@ EffectHammerShot:
     movs	r6, #0
     movs	r7, #0
     movs	r0, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	sl, r1
 .L_loop_3:
     movs	r5, #0
@@ -43,7 +43,7 @@ EffectHammerShot:
     mul	r3, r1
 .L_loop_2:
     add	r0, r5, r3
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, sl
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -60,7 +60,7 @@ EffectHammerShot:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     ldr	r2, =UnkRam_02022278
@@ -119,7 +119,7 @@ EffectHammerShot:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop_4
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r1, =0x00005668
     add	r0, r5, r1
     ldrb	r4, [r0, #0]
@@ -134,7 +134,7 @@ EffectHammerShot:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r0, r5, #0

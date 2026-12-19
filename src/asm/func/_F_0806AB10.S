@@ -5,7 +5,7 @@ F_0806AB10:
     mov	r7, r8
     push	{r7}
     mov	r8, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005654
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -41,8 +41,8 @@ F_0806AB10:
     lsl	r1, r6, #16
     lsr	r1, r1, #16
     bl	F_08022084
-    ldr	r0, =PlayerDuelData
-    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r2, =UnkRam_020278A6 - Duelist
     add	r1, r0, r2
     strh	r7, [r1, #0]
     add	r2, #2

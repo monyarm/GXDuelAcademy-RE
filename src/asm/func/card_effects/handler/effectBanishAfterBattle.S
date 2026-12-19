@@ -10,7 +10,7 @@ EffectBanishAfterBattle:
     add	sp, r4
     add	r5, r0, #0
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r6, [r0, #0]
     cmp	r6, #100
@@ -51,13 +51,13 @@ EffectBanishAfterBattle:
     add	r0, r6, #0
     and	r0, r2
     lsr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r8, r2
     mov	r2, r8
     mul	r2, r0
     add	r0, r2, #0
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
@@ -120,7 +120,7 @@ EffectBanishAfterBattle:
     mul	r3, r0
     add	r0, r3, #0
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
@@ -133,7 +133,7 @@ EffectBanishAfterBattle:
     .ltorg
 .L_skip_10:
     ldr	r4, =card_name_offsets - 0x4
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     lsl	r2, r2, #23
     lsr	r1, r2, #24
     movs	r0, #127
@@ -146,7 +146,7 @@ EffectBanishAfterBattle:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -181,7 +181,7 @@ EffectBanishAfterBattle:
     cmp	r0, #0
     beq	.L_skip_13
     ldr	r4, =card_name_offsets_jp
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r2, [r5, #6]
     movs	r0, #127
     and	r0, r2
@@ -192,7 +192,7 @@ EffectBanishAfterBattle:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -207,7 +207,7 @@ EffectBanishAfterBattle:
     .ltorg
 .L_skip_13:
     ldr	r4, =card_name_offsets - 0x4
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r2, [r5, #6]
     movs	r0, #127
     and	r0, r2
@@ -218,7 +218,7 @@ EffectBanishAfterBattle:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -250,7 +250,7 @@ EffectBanishAfterBattle:
     cmp	r0, #0
     beq	.L_skip_16
     ldr	r4, =card_name_offsets_jp
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r2
     lsl	r1, r0, #2
@@ -260,7 +260,7 @@ EffectBanishAfterBattle:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -275,7 +275,7 @@ EffectBanishAfterBattle:
     .ltorg
 .L_skip_16:
     ldr	r4, =card_name_offsets - 0x4
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r2, [r5, #4]
     movs	r0, #127
     and	r0, r2
@@ -286,7 +286,7 @@ EffectBanishAfterBattle:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -318,7 +318,7 @@ EffectBanishAfterBattle:
 .L_skip_18:
     bl	CleanupCardActions
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r5, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -332,7 +332,7 @@ EffectBanishAfterBattle:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -356,7 +356,7 @@ EffectBanishAfterBattle:
     cmp	r1, r0
     bne	.L_skip_21
 .L_skip_19:
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r2, [r5, #4]
     movs	r3, #127
     add	r0, r3, #0
@@ -368,7 +368,7 @@ EffectBanishAfterBattle:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -393,7 +393,7 @@ EffectBanishAfterBattle:
     lsr	r2, r2, #24
     bl	SendCardToGraveyard
 .L_skip_21:
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r2, [r5, #6]
     movs	r3, #127
     add	r0, r3, #0
@@ -405,7 +405,7 @@ EffectBanishAfterBattle:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

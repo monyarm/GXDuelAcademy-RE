@@ -15,7 +15,7 @@ EffectDustTornado:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     sub	r0, #124
@@ -63,12 +63,12 @@ EffectDustTornado:
     b	.L_return
 .L_case_4:
     movs	r5, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	sl, r0
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	r9, r1
     mov	r1, r9
     mul	r1, r0
@@ -92,7 +92,7 @@ EffectDustTornado:
     lsr	r0, r0, #31
     mul	r0, r7
     add	r0, r5, r0
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, r8
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -177,7 +177,7 @@ EffectDustTornado:
     and	r0, r1
     lsl	r0, r0, #1
     orr	r0, r2
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	ip, r1
     cmp	r5, r0
     blt	.L_loop
@@ -202,7 +202,7 @@ EffectDustTornado:
     lsl	r0, r3, #31
     lsr	r0, r0, #31
     ldr	r5, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r3, r6, #23
     lsr	r2, r3, #24
@@ -216,7 +216,7 @@ EffectDustTornado:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -234,7 +234,7 @@ EffectDustTornado:
     .ltorg
 .L_case:
     ldr	r3, =card_stats
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r4, =DuelState
     ldr	r2, [r4, #36]
     lsl	r2, r2, #13
@@ -245,7 +245,7 @@ EffectDustTornado:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5
@@ -265,7 +265,7 @@ EffectDustTornado:
     lsr	r0, r1, #31
     movs	r3, #11
     mul	r0, r3
-    ldr	r7, =UnkRam_0202786A - PlayerDuelData
+    ldr	r7, =UnkRam_0202786A - Duelist
     add	r2, r5, r7
     add	r0, r0, r2
     ldrb	r0, [r0, #0]

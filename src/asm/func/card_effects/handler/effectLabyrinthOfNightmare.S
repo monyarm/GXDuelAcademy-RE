@@ -13,8 +13,8 @@ EffectLabyrinthOfNightmare:
     and	r0, r2
     cmp	r0, #12
     bne	.L_skip
-    ldr	r2, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r2, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30
@@ -38,7 +38,7 @@ EffectLabyrinthOfNightmare:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r6

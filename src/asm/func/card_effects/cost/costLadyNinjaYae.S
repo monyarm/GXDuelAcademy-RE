@@ -60,12 +60,12 @@ CostLadyNinjaYae:
     movs	r1, #0
     bl	ClearZoneEffects
     movs	r5, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	sl, r1
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r9, r2
     mov	r1, r9
     mul	r1, r0
@@ -86,7 +86,7 @@ CostLadyNinjaYae:
     lsr	r0, r0, #31
     mul	r0, r7
     add	r0, r5, r0
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, r8
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

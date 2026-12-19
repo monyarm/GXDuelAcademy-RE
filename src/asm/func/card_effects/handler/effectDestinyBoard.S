@@ -25,7 +25,7 @@ EffectDestinyBoard:
     ldrh	r3, [r6, #0]
     lsl	r4, r3, #23
     lsr	r2, r4, #24
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	sl, r0
     add	r0, r2, #0
     movs	r1, #127
@@ -35,7 +35,7 @@ EffectDestinyBoard:
     lsl	r1, r1, #4
     movs	r5, #128
     lsr	r2, r2, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mov	r9, r3
     mov	r0, r9
     mul	r0, r2
@@ -47,7 +47,7 @@ EffectDestinyBoard:
     ldr	r1, =0x00001497
     add	r7, r0, r1
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r2, [r0, #0]
     cmp	r2, #127

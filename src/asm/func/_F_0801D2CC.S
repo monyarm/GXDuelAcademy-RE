@@ -9,7 +9,7 @@ F_0801D2CC:
     lsl	r0, r2, #25
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x0000562F
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

@@ -4,7 +4,7 @@ ConditionThrowstoneUnit:
     push	{r4, r5, r6, lr}
     add	r5, r0, #0
     movs	r4, #0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
 .L_loop:
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
@@ -12,7 +12,7 @@ ConditionThrowstoneUnit:
     movs	r1, #11
     mul	r0, r1
     add	r0, r4, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -24,7 +24,7 @@ ConditionThrowstoneUnit:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r6

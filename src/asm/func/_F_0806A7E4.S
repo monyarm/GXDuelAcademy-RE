@@ -35,10 +35,10 @@ F_0806A7E4:
     ldrb	r4, [r3, #0]
     and	r0, r4
     strb	r0, [r3, #0]
-    ldr	r3, =UnkRam_02020245 - EffectContext
+    ldr	r3, =EffectContext_unk_545
     add	r0, r2, r3
     strb	r5, [r0, #0]
-    ldr	r4, =0x00000544
+    ldr	r4, =EffectContext_unk_544_0
     add	r3, r2, r4
     add	r0, r1, #0
     ldrb	r4, [r3, #0]
@@ -49,10 +49,10 @@ F_0806A7E4:
     ldrb	r4, [r0, #0]
     and	r1, r4
     strb	r1, [r0, #0]
-    ldr	r0, =0x000007BC
+    ldr	r0, =EffectContext_unk_7BC_0
     add	r2, r2, r0
     ldr	r0, [r2, #0]
-    ldr	r1, =0xFFFC03FF
+    ldr	r1, =~EffectContext_unk_7BC_10_MASK
     and	r0, r1
     str	r0, [r2, #0]
     ldr	r2, =UnkRam_02019EE0
@@ -62,7 +62,7 @@ F_0806A7E4:
     movs	r1, #18
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r4, =0x00005634
     add	r3, r2, r4
     ldr	r0, [r3, #0]

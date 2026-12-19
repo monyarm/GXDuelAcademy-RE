@@ -49,8 +49,8 @@ F_08093FA4:
     mov	ip, r0
     lsl	r6, r7, #2
     orr	r6, r7
-    ldr	r3, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r7, #0
     mul	r1, r0
     add	r1, r1, r3
@@ -104,7 +104,7 @@ F_08093FA4:
     ldr	r4, =DuelFieldState
     add	r3, r5, #0
     add	r3, #10
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r2, r7, #0
     mul	r2, r0
     add	r2, r2, r1

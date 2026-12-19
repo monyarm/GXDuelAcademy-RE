@@ -6,7 +6,7 @@ StateMachineDuelPhases:
     push	{r7}
     sub	sp, #280
     mov	r8, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r2, =0x00005632
     add	r1, r0, r2
     ldrh	r1, [r1, #0]
@@ -179,7 +179,7 @@ StateMachineDuelPhases:
     add	r3, r0, r4
     bl	AskMultiple
 .L_skip_10:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005632
     add	r0, r0, r1
     ldr	r1, =0xFFFF807F
@@ -249,7 +249,7 @@ StateMachineDuelPhases:
     and	r0, r3
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005632
     add	r2, r2, r0
     ldrh	r3, [r2, #0]
@@ -338,7 +338,7 @@ StateMachineDuelPhases:
     cmp	r0, #3
     bne	.L_skip_20
     bl	F_08005F40
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r1, =0x00005630
     add	r3, r2, r1
     ldr	r0, [r3, #0]
@@ -420,7 +420,7 @@ StateMachineDuelPhases:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5
@@ -528,7 +528,7 @@ StateMachineDuelPhases:
     orr	r0, r1
     strb	r0, [r7, #0]
 .L_skip_26:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r4, =0x00005632
     add	r2, r2, r4
     ldrh	r3, [r2, #0]
@@ -557,7 +557,7 @@ StateMachineDuelPhases:
     lsl	r0, r0, #11
     lsr	r0, r0, #24
     bl	F_080666B8
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005632
     add	r1, r1, r2
     ldr	r0, =0xFFFF807F
@@ -598,7 +598,7 @@ StateMachineDuelPhases:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6

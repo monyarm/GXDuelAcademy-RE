@@ -11,7 +11,7 @@ F_08088F00:
     add	r6, r1, #0
     cmp	r0, #5
     bne	.L_skip
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r2, [r4, #0]
     lsl	r2, r2, #13
     lsr	r2, r2, #24
@@ -21,7 +21,7 @@ F_08088F00:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3

@@ -12,7 +12,7 @@ F_08096A5C:
     movs	r0, #192
     lsl	r0, r0, #19
     mov	r9, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r4, #127
     and	r4, r7
     lsl	r1, r4, #2
@@ -22,7 +22,7 @@ F_08096A5C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r5, r1, r3
@@ -74,7 +74,7 @@ F_08096A5C:
     add	r0, #26
 .L_skip_3:
     add	r4, r0, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r7
     lsl	r1, r0, #2
@@ -84,7 +84,7 @@ F_08096A5C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -120,10 +120,10 @@ F_08096A5C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     add	r1, #49
     ldrb	r1, [r1, #0]
@@ -162,10 +162,10 @@ F_08096A5C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r2, r0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r1, #40
     add	r0, r0, r1
     ldrh	r5, [r0, #0]
@@ -209,10 +209,10 @@ F_08096A5C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, sl
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r1, #40
     add	r0, r0, r1
     ldr	r0, [r0, #0]
@@ -245,10 +245,10 @@ F_08096A5C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, sl
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r1, #40
     add	r0, r0, r1
     ldr	r0, [r0, #0]
@@ -305,10 +305,10 @@ F_08096A5C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r2, r0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r1, #44
     add	r0, r0, r1
     ldrh	r5, [r0, #0]
@@ -353,10 +353,10 @@ F_08096A5C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, sl
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r1, #44
     add	r0, r0, r1
     ldr	r0, [r0, #0]
@@ -389,10 +389,10 @@ F_08096A5C:
     and	r0, r7
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, sl
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r1, #44
     add	r0, r0, r1
     ldr	r0, [r0, #0]

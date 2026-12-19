@@ -9,7 +9,7 @@ F_080293DC:
     ldr	r1, =F_08027D3C+1
     movs	r2, #0
     bl	F_080DC3C4
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r0, =0x00005630
     add	r1, r1, r0
     movs	r0, #2

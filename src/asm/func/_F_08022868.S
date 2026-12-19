@@ -4,7 +4,7 @@ F_08022868:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x0000563C
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -130,7 +130,7 @@ F_08022868:
     ldrb	r1, [r6, #0]
     and	r0, r1
     strb	r0, [r6, #0]
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r2, =0x0000563C
     add	r0, r0, r2
     ldrb	r1, [r0, #0]
@@ -146,7 +146,7 @@ F_08022868:
     lsl	r0, r0, #26
     cmp	r0, #0
     blt	.L_skip_10
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r2, =0x0000563C
     add	r0, r0, r2
     ldrb	r1, [r0, #0]
@@ -189,7 +189,7 @@ F_08022868:
     lsl	r0, r0, #8
     bl	F_08026E2C
     bl	F_080E6E10
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005630
     add	r1, r1, r2
     movs	r0, #1
@@ -224,7 +224,7 @@ F_08022868:
     ldrb	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x0000563C
     add	r0, r0, r1
     movs	r1, #0

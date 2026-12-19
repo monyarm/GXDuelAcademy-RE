@@ -88,7 +88,7 @@ F_080C8120:
     lsl	r1, r1, #17
     cmp	r0, r1
     bhi	.L_skip_21
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r3, =0x00005630
     add	r1, r1, r3
     movs	r0, #1
@@ -141,7 +141,7 @@ F_080C8120:
     add	r7, r2, #0
     cmp	r0, #0
     bne	.L_skip_23
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005630
     add	r1, r1, r2
     add	r0, r3, #0
@@ -245,7 +245,7 @@ F_080C8120:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_29
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r0, =0x00005630
     add	r1, r1, r0
     add	r0, r3, #0

@@ -49,14 +49,14 @@ F_0807A564:
     movs	r3, #127
     and	r0, r3
     orr	r7, r0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     add	r0, r7, #0
     and	r0, r3
     lsl	r1, r0, #2
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r7, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -112,7 +112,7 @@ F_0807A564:
     .word .L_case_6
     .word .L_case_7
 .L_case:
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     mov	r9, r5
     movs	r4, #127
     add	r0, r7, #0
@@ -121,7 +121,7 @@ F_0807A564:
     add	r3, r3, r0
     lsl	r3, r3, #4
     lsr	r1, r7, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r1
     add	r3, r3, r0
     add	r3, r9
@@ -180,7 +180,7 @@ F_0807A564:
     movs	r0, #11
     mul	r0, r1
     add	r4, r4, r0
-    ldr	r6, =TargetSelect - PlayerDuelData
+    ldr	r6, =TargetSelect - Duelist
     add	r6, r9
     add	r4, r4, r6
     strb	r7, [r4, #0]
@@ -196,7 +196,7 @@ F_0807A564:
     bl	F_0801045C
     b	.L_case_2
 .L_case_7:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	sl, r0
     add	r0, r7, #0
     movs	r1, #127
@@ -205,7 +205,7 @@ F_0807A564:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r0, r7, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r9, r2
     mov	r5, r9
     mul	r5, r0
@@ -296,7 +296,7 @@ F_0807A564:
     mul	r5, r0
     add	r0, r5, #0
     add	r1, r1, r0
-    ldr	r0, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r0, =Duelist_hand
     add	r0, sl
     add	r1, r1, r0
     strb	r7, [r1, #0]

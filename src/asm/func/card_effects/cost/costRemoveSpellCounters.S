@@ -5,7 +5,7 @@ CostRemoveSpellCounters:
     sub	sp, #128
     add	r6, r0, #0
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r6, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -19,7 +19,7 @@ CostRemoveSpellCounters:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -96,7 +96,7 @@ CostRemoveSpellCounters:
     movs	r1, #0
     bl	ClearZoneEffects
     movs	r5, #0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
 .L_loop:
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
@@ -104,7 +104,7 @@ CostRemoveSpellCounters:
     movs	r1, #11
     mul	r0, r1
     add	r0, r5, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r4, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -120,7 +120,7 @@ CostRemoveSpellCounters:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r4

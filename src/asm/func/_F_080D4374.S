@@ -54,7 +54,7 @@ F_080D4374:
     strh	r0, [r2, #0]
     movs	r4, #1
     strh	r4, [r3, #0]
-    ldr	r3, =CardListData_unk_70C0_0
+    ldr	r3, =CardListHalf_unk_70C0_0
     add	r0, r5, r3
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #20

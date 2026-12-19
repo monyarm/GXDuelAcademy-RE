@@ -13,7 +13,7 @@ EffectCut6101:
     cmp	r0, r1
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
     cmp	r5, #127
@@ -30,7 +30,7 @@ EffectCut6101:
     and	r0, r1
     cmp	r0, #1
     bne	.L_skip_3
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrb	r2, [r6, #9]
     movs	r3, #127
     add	r0, r3, #0
@@ -40,7 +40,7 @@ EffectCut6101:
     lsl	r1, r1, #4
     and	r5, r2
     lsr	r2, r5, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

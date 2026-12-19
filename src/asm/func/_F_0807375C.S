@@ -20,7 +20,7 @@ F_0807375C:
     orr	r1, r2
     strh	r1, [r3, #0]
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r1, #127
     and	r1, r0
     lsl	r2, r1, #2
@@ -30,7 +30,7 @@ F_0807375C:
     and	r1, r0
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r3

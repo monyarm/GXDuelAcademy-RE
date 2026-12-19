@@ -10,7 +10,7 @@ EffectCut4435:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r3, =0x000007C6
+    ldr	r3, =EffectContext_unk_7C6
     add	r0, r0, r3
     ldrb	r3, [r0, #0]
     cmp	r3, #127
@@ -46,7 +46,7 @@ EffectCut4435:
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrh	r4, [r4, #0]
     lsl	r2, r4, #23
     lsr	r1, r2, #24
@@ -59,7 +59,7 @@ EffectCut4435:
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r1, r4
     add	r3, r3, r1
     add	r3, r3, r5
@@ -67,7 +67,7 @@ EffectCut4435:
     lsl	r1, r3, #17
     lsr	r1, r1, #17
     lsr	r2, r2, #24
-    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r3, =UnkRam_020278A6 - Duelist
     add	r5, r5, r3
     ldrb	r5, [r5, #0]
     lsl	r3, r5, #8

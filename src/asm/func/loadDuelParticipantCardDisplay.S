@@ -10,7 +10,7 @@ LoadDuelParticipantCardDisplay:
     mov	sl, r0
     lsl	r1, r1, #24
     lsr	r1, r1, #24
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r3, #127
     and	r3, r1
     lsl	r2, r3, #2
@@ -20,7 +20,7 @@ LoadDuelParticipantCardDisplay:
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r4

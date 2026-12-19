@@ -12,8 +12,8 @@ F_0806E4C0:
     b	.L_return
 .L_skip:
     movs	r5, #0
-    ldr	r3, =PlayerDuelData
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r6, =DUELIST_SIZE
     add	r2, r4, #0
     mul	r2, r6
     add	r0, r2, r3

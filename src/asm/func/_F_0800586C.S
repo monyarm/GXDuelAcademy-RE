@@ -21,7 +21,7 @@ F_0800586C:
     ldrh	r0, [r0, #0]
     cmp	r0, #77
     bne	.L_skip_4
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r2, =0x0000562F
     add	r0, r0, r2
     ldrb	r0, [r0, #0]

@@ -4,8 +4,8 @@ F_08011270:
     push	{r4, r5, lr}
     sub	sp, #8
     movs	r3, #0
-    ldr	r4, =PlayerDuelData
-    ldr	r0, =UnkRam_0202786A - PlayerDuelData
+    ldr	r4, =Duelist
+    ldr	r0, =UnkRam_0202786A - Duelist
     add	r5, r4, r0
 .L_loop:
     movs	r0, #11
@@ -20,7 +20,7 @@ F_08011270:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r2, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

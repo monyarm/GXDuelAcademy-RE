@@ -8,11 +8,11 @@ ConditionElementalHeroBubbleman:
     add	r3, r0, #0
     mov	r8, r1
     movs	r2, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     ldrb	r0, [r3, #0]
     lsl	r4, r0, #31
-    ldr	r7, =TargetSelect - PlayerDuelData
+    ldr	r7, =TargetSelect - Duelist
     add	r7, ip
     mov	r9, r0
     movs	r6, #11
@@ -41,7 +41,7 @@ ConditionElementalHeroBubbleman:
     mov	r1, r9
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r0
     add	r1, ip
     ldrb	r5, [r1, #27]

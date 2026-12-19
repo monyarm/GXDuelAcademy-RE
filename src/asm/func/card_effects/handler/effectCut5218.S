@@ -10,7 +10,7 @@ EffectCut5218:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -34,8 +34,8 @@ EffectCut5218:
     movs	r0, #127
     b	.L_return
 .L_skip_2:
-    ldr	r0, =PlayerDuelData
-    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r2, =UnkRam_020278A6 - Duelist
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
     strb	r0, [r1, #9]
@@ -53,8 +53,8 @@ EffectCut5218:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r0, =PlayerDuelData
-    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r2, =UnkRam_020278A6 - Duelist
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
     strb	r0, [r1, #10]

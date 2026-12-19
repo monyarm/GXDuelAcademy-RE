@@ -3,7 +3,7 @@
 F_08070E0C:
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r0, =0x0000566A
     add	r5, r4, r0
     ldrb	r1, [r5, #0]
@@ -49,7 +49,7 @@ F_08070E0C:
     ldr	r0, =str_select_card_in_the_list_to_remove_from_t
     bl	AskQuestion
 .L_skip_7:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x0000566A
     add	r2, r2, r0
     ldrb	r3, [r2, #0]

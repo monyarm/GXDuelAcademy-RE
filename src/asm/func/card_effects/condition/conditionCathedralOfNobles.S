@@ -22,7 +22,7 @@ ConditionCathedralOfNobles:
     bne	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldrh	r2, [r5, #0]
     lsl	r3, r2, #23
     lsr	r1, r3, #24
@@ -38,7 +38,7 @@ ConditionCathedralOfNobles:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, r1, r7
@@ -90,7 +90,7 @@ ConditionCathedralOfNobles:
     movs	r1, #11
     mul	r0, r1
     add	r0, r4, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -106,7 +106,7 @@ ConditionCathedralOfNobles:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r7

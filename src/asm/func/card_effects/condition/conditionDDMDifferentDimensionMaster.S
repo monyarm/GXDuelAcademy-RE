@@ -12,12 +12,12 @@ ConditionDDMDifferentDimensionMaster:
     cmp	r0, #0
     beq	.L_skip
     movs	r5, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	sl, r0
     ldrb	r3, [r4, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mov	r9, r1
     mov	r1, r9
     mul	r1, r0
@@ -39,7 +39,7 @@ ConditionDDMDifferentDimensionMaster:
     lsr	r0, r3, #31
     mul	r0, r7
     add	r0, r5, r0
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, ip
     add	r0, r0, r1
     ldrb	r2, [r0, #0]

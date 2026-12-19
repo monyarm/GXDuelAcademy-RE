@@ -80,7 +80,7 @@ CalculateDP:
     .hword 0x0000
     .word SysState
     .word 0x0000020A
-    .word PlayerDuelData
+    .word Duelist
     .word 0x00002007
     .word str_remaining_lp
     .word 0x00002001
@@ -461,7 +461,7 @@ CalculateDP:
     .word card_name_offsets - 0x4
     .word card_names
     .word 0x00002007
-    .word PlayerDuelData
+    .word Duelist
     .word 0x00002B10
     .word str_total_damage_dealt_to_opponent
     .word str_item_16

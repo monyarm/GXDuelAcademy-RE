@@ -5,7 +5,7 @@ CanTargetBlastMagician:
     add	r6, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r4, #127
     add	r0, r1, #0
     and	r0, r4
@@ -17,7 +17,7 @@ CanTargetBlastMagician:
     and	r1, r0
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     add	r0, r1, #0
     mul	r0, r7
     add	r2, r2, r0

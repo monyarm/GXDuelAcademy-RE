@@ -16,7 +16,7 @@ EffectTADPOLE:
     b	.L_skip_10
 .L_skip_9:
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
     cmp	r5, #127
@@ -39,7 +39,7 @@ EffectTADPOLE:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r4, =card_number_to_id
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r9, r1
     ldrh	r1, [r6, #0]
     lsl	r3, r1, #23
@@ -54,7 +54,7 @@ EffectTADPOLE:
     add	r1, r5, #0
     and	r1, r3
     lsr	r1, r1, #7
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r1, r7
     add	r2, r2, r1
     add	r2, r9
@@ -111,11 +111,11 @@ EffectTADPOLE:
     cmp	r0, #0
     beq	.L_loop_2
     movs	r4, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldrb	r0, [r6, #0]
     lsl	r2, r0, #31
     lsr	r0, r2, #31
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r0, r0, r1
     ldrh	r0, [r0, #28]

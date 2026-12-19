@@ -8,8 +8,8 @@ F_08063AE0:
     movs	r1, #4
     movs	r2, #0
     bl	F_08059478
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r4, #0
     mul	r1, r0
     add	r1, r1, r2

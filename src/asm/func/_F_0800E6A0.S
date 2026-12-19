@@ -43,56 +43,56 @@ F_0800E6A0:
     .word .L_case_6
     .word .L_case_7
 .L_case:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r0, r4, r5
     movs	r1, #11
     mul	r1, r3
     add	r0, r0, r1
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r2, r2, r1
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     b	.L_return
     .ltorg
 .L_case_7:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r3
     add	r0, r5, r0
     ldr	r2, =0x00002824
     b	.L_skip_2
     .ltorg
 .L_case_4:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r3
     add	r0, r5, r0
-    ldr	r7, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r7, =Duelist_deck
     add	r1, r1, r7
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r3
     add	r0, r5, r0
     ldr	r2, =0x00002924
     b	.L_skip_2
     .ltorg
 .L_case_3:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r3
     add	r0, r5, r0
-    ldr	r7, =PlayerDuelData_unk_29A4_0
+    ldr	r7, =Duelist_fusion_deck
     add	r1, r1, r7
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r3
     add	r0, r5, r0
     ldr	r2, =0x00002A24
@@ -114,7 +114,7 @@ F_0800E6A0:
     b	.L_return
 .L_case_2:
     movs	r4, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     movs	r7, #48
     add	r7, r7, r0
     mov	r8, r7
@@ -129,8 +129,8 @@ F_0800E6A0:
     beq	.L_skip_4
     mov	r2, ip
     add	r2, r8
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r4
     add	r0, r0, r1
     ldrb	r0, [r0, #27]
@@ -153,7 +153,7 @@ F_0800E6A0:
     cmp	r3, r0
     blt	.L_loop_2
 .L_skip_4:
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	ip, r0
     add	r9, r0
     add	r4, #1

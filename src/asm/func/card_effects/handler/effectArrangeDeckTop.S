@@ -12,7 +12,7 @@ EffectArrangeDeckTop:
     b	.L_skip_2
 .L_skip:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r6, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -26,7 +26,7 @@ EffectArrangeDeckTop:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -53,7 +53,7 @@ EffectArrangeDeckTop:
     ldrb	r0, [r6, #0]
     lsl	r1, r0, #31
     lsr	r0, r1, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r0, r0, r4
     ldrh	r0, [r0, #28]
@@ -69,7 +69,7 @@ EffectArrangeDeckTop:
     lsr	r5, r0, #25
 .L_skip_6:
     ldr	r0, =EffectContext
-    ldr	r4, =0x000007C6
+    ldr	r4, =EffectContext_unk_7C6
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
     cmp	r0, #126
@@ -121,7 +121,7 @@ EffectArrangeDeckTop:
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r4, r0
     add	r0, r0, r7

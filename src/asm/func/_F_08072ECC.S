@@ -48,7 +48,7 @@ F_08072ECC:
     ldr	r1, [sp, #8]
     cmp	r5, r1
     bge	.L_skip_4
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	sl, r2
     ldr	r7, =UnkRam_02022278
     mov	r8, r7

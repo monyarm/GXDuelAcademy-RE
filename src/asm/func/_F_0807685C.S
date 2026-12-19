@@ -20,8 +20,8 @@ F_0807685C:
     str	r1, [sp, #8]
     movs	r2, #0
     str	r2, [sp, #12]
-    ldr	r4, =PlayerDuelData
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =Duelist
+    ldr	r3, =DUELIST_SIZE
     mov	r1, r9
     mul	r1, r3
     add	r1, r1, r4
@@ -41,7 +41,7 @@ F_0807685C:
     mul	r0, r3
     ldr	r2, [sp, #12]
     add	r0, r2, r0
-    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r2, =Duelist_hand
     add	r1, r4, r2
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
@@ -122,14 +122,14 @@ F_0807685C:
     movs	r0, #0
     mov	r8, r0
 .L_skip_9:
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     movs	r0, #127
     and	r0, r5
     lsl	r1, r0, #2
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r0, r5, #7
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r4, r1, r0
     add	r0, r4, r6
@@ -159,14 +159,14 @@ F_0807685C:
     mov	r8, r0
 .L_skip_10:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r5
     lsl	r1, r0, #2
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r5, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -190,28 +190,28 @@ F_0807685C:
     ldr	r0, [sp, #0]
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r5
     lsl	r1, r0, #2
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r5, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r3, #44
     b	.L_skip_13
     .ltorg
 .L_skip_12:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r5
     lsl	r1, r0, #2
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r5, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r3, #40
@@ -227,8 +227,8 @@ F_0807685C:
     ldr	r0, [sp, #12]
     add	r0, #1
     str	r0, [sp, #12]
-    ldr	r4, =PlayerDuelData
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =Duelist
+    ldr	r3, =DUELIST_SIZE
     mov	r0, r9
     mul	r0, r3
     add	r0, r0, r4

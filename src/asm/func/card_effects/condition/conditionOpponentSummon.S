@@ -8,7 +8,7 @@ ConditionOpponentSummon:
     push	{r5, r6, r7}
     add	r4, r0, #0
     ldrh	r1, [r4, #4]
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     movs	r7, #127
     add	r0, r1, #0
@@ -20,7 +20,7 @@ ConditionOpponentSummon:
     mov	r8, r3
     and	r1, r3
     asr	r1, r1, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     add	r0, r1, #0
     mul	r0, r3
     add	r2, r2, r0
@@ -73,7 +73,7 @@ ConditionOpponentSummon:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, ip

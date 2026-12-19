@@ -10,8 +10,8 @@ F_0801E5E0:
     lsl	r0, r1, #25
     cmp	r0, #0
     bne	.L_skip
-    ldr	r2, =PlayerDuelData
-    ldr	r6, =UnkRam_0202787E - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r6, =UnkRam_0202787E - Duelist
     add	r2, r2, r6
     movs	r0, #7
     add	r1, r3, #0

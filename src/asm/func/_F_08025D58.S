@@ -2,7 +2,7 @@
 .thumb
 F_08025D58:
     push	{r4, r5, lr}
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005634
     add	r0, r1, r2
     ldr	r0, [r0, #0]
@@ -70,7 +70,7 @@ F_08025D58:
     cmp	r0, #0
     beq	.L_loop
     bl	HandleWinCondition
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r3, =0x00005634
     add	r2, r2, r3
     ldr	r3, [r2, #0]
@@ -136,7 +136,7 @@ F_08025D58:
     and	r0, r1
     cmp	r0, #3
     bne	.L_skip_5
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x0000562F
     add	r2, r0, r1
     ldrb	r1, [r2, #0]
@@ -175,7 +175,7 @@ F_08025D58:
     strb	r0, [r1, #0]
     bl	F_080E6EF8
 .L_skip_5:
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r1, =0x0000562F
     add	r0, r4, r1
     ldrb	r0, [r0, #0]

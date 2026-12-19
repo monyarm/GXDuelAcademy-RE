@@ -13,7 +13,7 @@ EffectByserShock:
     bne	.L_skip
     bl	CleanupCardActions
     movs	r0, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r8, r1
     movs	r1, #11
     mov	r9, r1
@@ -24,7 +24,7 @@ EffectByserShock:
     mul	r5, r0
 .L_loop:
     add	r0, r4, r5
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r1, r8
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -36,7 +36,7 @@ EffectByserShock:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r8

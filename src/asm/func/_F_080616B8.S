@@ -6,7 +6,7 @@ F_080616B8:
     add	r5, r1, #0
     cmp	r4, #0
     beq	.L_skip
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r4, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -20,14 +20,14 @@ F_080616B8:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_0806162C
+    bl	FindCardEffect
     add	r2, r0, #0
     cmp	r2, #0
     blt	.L_skip_2

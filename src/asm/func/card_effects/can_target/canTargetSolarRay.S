@@ -5,7 +5,7 @@ CanTargetSolarRay:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     add	r6, r1, #0
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     movs	r7, #127
     and	r1, r7
     lsl	r2, r1, #2
@@ -16,7 +16,7 @@ CanTargetSolarRay:
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r5

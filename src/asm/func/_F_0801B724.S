@@ -8,14 +8,14 @@ F_0801B724:
     ldrh	r0, [r0, #0]
     lsr	r7, r0, #15
     movs	r5, #0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldr	r0, =card_number_to_id
     mov	r8, r0
 .L_loop:
     movs	r0, #11
     mul	r0, r7
     add	r0, r5, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -43,7 +43,7 @@ F_0801B724:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6

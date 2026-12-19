@@ -13,7 +13,7 @@ EffectNobleman:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r6, [r0, #0]
     cmp	r6, #126
@@ -46,7 +46,7 @@ EffectNobleman:
     b	.L_skip_2
 .L_skip_11:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r7, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -58,7 +58,7 @@ EffectNobleman:
     lsr	r2, r2, #24
     and	r6, r2
     lsr	r2, r6, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -110,7 +110,7 @@ EffectNobleman:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldrb	r1, [r7, #9]
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r8, r2
     ldrh	r2, [r7, #0]
     lsl	r4, r2, #23
@@ -127,7 +127,7 @@ EffectNobleman:
     and	r2, r4
     lsl	r2, r2, #16
     lsr	r2, r2, #23
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r2, r4
     add	r3, r3, r2
     add	r3, r8
@@ -227,10 +227,10 @@ EffectNobleman:
     beq	.L_skip_19
     ldr	r2, =0x00008003
 .L_skip_19:
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r0, r0, r5
     ldr	r1, =0x000028A4
@@ -271,11 +271,11 @@ EffectNobleman:
     beq	.L_skip_20
     ldr	r2, =0x00008003
 .L_skip_20:
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     sub	r0, r6, r0
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r0, r0, r5
     ldr	r1, =0x000028A4
@@ -309,11 +309,11 @@ EffectNobleman:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldrb	r1, [r7, #0]
     lsl	r2, r1, #31
     lsr	r0, r2, #31
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r0, r0, r6
     ldrh	r0, [r0, #28]
@@ -348,13 +348,13 @@ EffectNobleman:
     add	r0, r1, #0
     bl	F_080220D4
 .L_skip_21:
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldrb	r1, [r7, #0]
     lsl	r2, r1, #31
     lsr	r0, r2, #31
     movs	r4, #1
     sub	r0, r4, r0
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r0, r0, r6
     ldrh	r0, [r0, #28]

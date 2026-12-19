@@ -24,7 +24,7 @@ F_080AB9AC:
     .ltorg
 .L_loop_2:
     lsl	r1, r2, #1
-    ldr	r3, =CardListData_unk_12E8
+    ldr	r3, =CardListHalf_unk_12E8
     add	r0, r7, r3
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

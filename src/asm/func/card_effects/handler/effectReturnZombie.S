@@ -5,8 +5,8 @@ EffectReturnZombie:
     add	r2, r0, #0
     ldrb	r0, [r2, #0]
     lsl	r5, r0, #31
-    ldr	r6, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r6, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r6, r1
     ldrb	r3, [r0, #0]
     lsl	r0, r3, #30
@@ -40,7 +40,7 @@ EffectReturnZombie:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r6

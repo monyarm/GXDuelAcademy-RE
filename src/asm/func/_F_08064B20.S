@@ -4,8 +4,8 @@ F_08064B20:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r7, r1, r0
     ldrb	r4, [r7, #0]
     lsl	r0, r4, #30

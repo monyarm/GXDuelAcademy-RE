@@ -17,7 +17,7 @@ EffectAHeroEmerges:
     b	.L_skip_2
 .L_skip:
     ldr	r6, =EffectContext
-    ldr	r0, =0x000007C6
+    ldr	r0, =EffectContext_unk_7C6
     add	r7, r6, r0
     ldrb	r0, [r7, #0]
     cmp	r0, #126
@@ -46,18 +46,18 @@ EffectAHeroEmerges:
     bne	.L_skip_10
     b	.L_skip_2
 .L_skip_10:
-    ldr	r1, =UnkRam_020204C7 - EffectContext
+    ldr	r1, =EffectContext_unk_7C7
     add	r0, r6, r1
     strb	r4, [r0, #0]
     movs	r2, #249
     lsl	r2, r2, #3
     add	r0, r6, r2
     strb	r4, [r0, #0]
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r0
     add	r1, r1, r2
     ldrb	r0, [r1, #27]
@@ -81,12 +81,12 @@ EffectAHeroEmerges:
     bl	F_080E5740
     ldr	r1, =EffectContext
     mov	r9, r1
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r8, r2
     ldrb	r4, [r5, #0]
     lsl	r6, r4, #31
     lsr	r1, r6, #31
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     add	r2, r1, #0
     mul	r2, r7
     add	r2, r8
@@ -99,7 +99,7 @@ EffectAHeroEmerges:
     lsl	r1, r1, #1
     orr	r1, r3
     bl	__modsi3
-    ldr	r1, =UnkRam_020204C7 - EffectContext
+    ldr	r1, =EffectContext_unk_7C7
     add	r1, r9
     strb	r0, [r1, #0]
     movs	r0, #1
@@ -113,7 +113,7 @@ EffectAHeroEmerges:
     mul	r0, r7
     ldrb	r1, [r1, #0]
     add	r0, r1, r0
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, r8
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
@@ -147,18 +147,18 @@ EffectAHeroEmerges:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r8, r1
     ldr	r2, =0x000007C7
     add	r1, r6, r2
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     ldrb	r1, [r1, #0]
     add	r0, r1, r0
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, r8
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

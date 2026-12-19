@@ -55,8 +55,8 @@ SelectTargetCut4991:
     lsr	r1, r1, #31
     movs	r0, #1
     sub	r0, r0, r1
-    ldr	r1, =PlayerDuelData
-    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r3, =UnkRam_020278A6 - Duelist
     add	r2, r1, r3
     ldrh	r2, [r2, #0]
     add	r3, #2

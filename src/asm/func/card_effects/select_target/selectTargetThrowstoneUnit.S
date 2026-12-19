@@ -50,8 +50,8 @@ SelectTargetThrowstoneUnit:
     mul	r0, r1
     ldr	r2, [sp, #260]
     add	r0, r2, r0
-    ldr	r3, =PlayerDuelData
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r3, =Duelist
+    ldr	r1, =TargetSelect - Duelist
     add	r4, r3, r1
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
@@ -65,10 +65,10 @@ SelectTargetThrowstoneUnit:
     lsl	r0, r0, #4
     mov	r3, sl
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r0, r0, r1
     add	r0, #48
     ldrb	r0, [r0, #0]
@@ -111,13 +111,13 @@ SelectTargetThrowstoneUnit:
     lsl	r1, r1, #4
     movs	r5, #128
     lsr	r0, r2, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	ip, r2
     mov	r3, ip
     mul	r3, r0
     add	r0, r3, #0
     add	r4, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r2, r4, r0
     ldr	r1, [r2, #48]
     lsl	r1, r1, #12
@@ -132,7 +132,7 @@ SelectTargetThrowstoneUnit:
     lsl	r0, r0, #27
     cmp	r0, #0
     bge	.L_skip_9
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r3, #44
     add	r3, r4, r3
     mov	r1, r9
@@ -189,7 +189,7 @@ SelectTargetThrowstoneUnit:
     bne	.L_skip_13
     b	.L_skip_14
 .L_skip_13:
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r1, =0x00005668
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
@@ -205,7 +205,7 @@ SelectTargetThrowstoneUnit:
     lsl	r0, r0, #4
     mov	r3, sl
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r4
@@ -231,8 +231,8 @@ SelectTargetThrowstoneUnit:
 .L_skip_18:
     movs	r1, #0
     str	r1, [sp, #256]
-    ldr	r2, =PlayerDuelData
-    ldr	r3, =TargetSelect - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r3, =TargetSelect - Duelist
     add	r2, r2, r3
     mov	ip, r2
 .L_loop_5:
@@ -257,10 +257,10 @@ SelectTargetThrowstoneUnit:
     lsl	r1, r1, #4
     movs	r6, #128
     lsr	r0, r2, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r4, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r2, r4, r0
     ldr	r0, [r2, #48]
     lsl	r0, r0, #12
@@ -275,7 +275,7 @@ SelectTargetThrowstoneUnit:
     lsl	r0, r0, #27
     cmp	r0, #0
     bge	.L_skip_19
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r3, #44
     add	r3, r4, r3
     mov	r1, r9
@@ -291,10 +291,10 @@ SelectTargetThrowstoneUnit:
     add	r0, r6, #0
     and	r0, r2
     lsr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     add	r4, #40
     add	r1, r1, r4
     ldr	r2, [r3, #0]
@@ -320,7 +320,7 @@ SelectTargetThrowstoneUnit:
 .L_skip_7:
     movs	r2, #0
     str	r2, [sp, #256]
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     mov	sl, r3
     mov	ip, sl
     movs	r0, #0
@@ -328,7 +328,7 @@ SelectTargetThrowstoneUnit:
 .L_loop_7:
     movs	r1, #0
     mov	r8, r1
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, sl
     ldr	r2, [sp, #264]
     add	r7, r2, r0
@@ -344,7 +344,7 @@ SelectTargetThrowstoneUnit:
     lsl	r1, r1, #4
     movs	r4, #128
     lsr	r0, r2, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r5, r1, r0
     mov	r1, ip
@@ -414,7 +414,7 @@ SelectTargetThrowstoneUnit:
     bne	.L_skip_24
     b	.L_skip_14
 .L_skip_24:
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldr	r1, =0x00005668
     add	r0, r5, r1
     ldrb	r4, [r0, #0]
@@ -434,7 +434,7 @@ SelectTargetThrowstoneUnit:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r0, r5, #0
@@ -516,7 +516,7 @@ SelectTargetThrowstoneUnit:
     mov	r0, sl
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4
@@ -542,10 +542,10 @@ SelectTargetThrowstoneUnit:
     lsr	r3, r3, #24
     and	r6, r3
     lsr	r1, r6, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r2, r2, r1
     ldrh	r2, [r2, #36]
     lsl	r2, r2, #17

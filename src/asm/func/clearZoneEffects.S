@@ -45,8 +45,8 @@ ClearZoneEffects:
     .word .L_case_6
 .L_case:
     movs	r4, #0
-    ldr	r3, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r5, #0
     mul	r1, r0
     add	r2, r1, r3
@@ -78,8 +78,8 @@ ClearZoneEffects:
     .ltorg
 .L_case_2:
     movs	r4, #0
-    ldr	r3, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r5, #0
     mul	r1, r0
     add	r2, r1, r3
@@ -111,8 +111,8 @@ ClearZoneEffects:
     .ltorg
 .L_case_3:
     movs	r4, #0
-    ldr	r3, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r1, r5, #0
     mul	r1, r0
     add	r2, r1, r3
@@ -145,8 +145,8 @@ ClearZoneEffects:
     .ltorg
 .L_case_4:
     movs	r4, #0
-    ldr	r6, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r5, r0
     add	r2, r5, r6
     ldrb	r3, [r2, #31]
@@ -176,7 +176,7 @@ ClearZoneEffects:
     orr	r0, r1
     sub	r0, r0, r4
     add	r0, r8
-    ldr	r1, =UnkRam_02024C74 - PlayerDuelData
+    ldr	r1, =Duelist_removed
     add	r1, r9
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -195,8 +195,8 @@ ClearZoneEffects:
     .ltorg
 .L_case_5:
     movs	r4, #0
-    ldr	r6, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r3, r5, #0
     mul	r3, r0
     add	r2, r3, r6

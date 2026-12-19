@@ -20,10 +20,10 @@ EffectReversalOfGraves:
     mov	r8, r2
 .L_loop_3:
     movs	r5, #0
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mov	r1, r8
     mul	r1, r2
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r0, r1, r3
     ldr	r0, [r0, #28]
     lsl	r0, r0, #12
@@ -54,7 +54,7 @@ EffectReversalOfGraves:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     add	r1, r2, #0
     mul	r1, r3
     add	r0, r0, r1
@@ -91,10 +91,10 @@ EffectReversalOfGraves:
     blt	.L_loop
 .L_skip_3:
     movs	r5, #0
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	r1, r8
     mul	r1, r0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     add	r0, r1, r2
     ldrh	r0, [r0, #28]
     lsl	r0, r0, #19

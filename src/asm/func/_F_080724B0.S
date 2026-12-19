@@ -8,8 +8,8 @@ F_080724B0:
     sub	sp, #12
     mov	r8, r0
     add	r7, r1, #0
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mov	r2, r8
     mul	r2, r0
     add	r0, r2, #0
@@ -46,10 +46,10 @@ F_080724B0:
     add	r6, r4, #1
     cmp	r1, #0
     ble	.L_skip
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r9, r0
 .L_loop:
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	r1, r8
     mul	r1, r0
     add	r0, r1, #0

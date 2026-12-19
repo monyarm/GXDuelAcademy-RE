@@ -74,10 +74,10 @@ F_0801AD6C:
     cmp	r4, #0
     bne	.L_loop
 .L_skip_3:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #1
     sub	r0, r0, r6
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r0
     add	r1, r1, r3
     mov	r2, r8

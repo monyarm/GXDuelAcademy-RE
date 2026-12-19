@@ -36,7 +36,7 @@ F_08009094:
     lsr	r1, r0, #24
     cmp	r1, #255
     beq	.L_skip_2
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r2, =0x00005668
     add	r0, r0, r2
     strb	r1, [r0, #0]
@@ -48,7 +48,7 @@ F_08009094:
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r2, r0, r1
     movs	r1, #255

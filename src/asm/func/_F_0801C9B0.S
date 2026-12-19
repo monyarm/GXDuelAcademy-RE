@@ -25,8 +25,8 @@ F_0801C9B0:
     beq	.L_skip_5
     b	.L_skip_4
 .L_skip_3:
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r4
     add	r0, r0, r1
     ldrh	r0, [r0, #28]
@@ -89,8 +89,8 @@ F_0801C9B0:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r1, =PlayerDuelData
-    ldr	r0, =UnkRam_0202787E - PlayerDuelData
+    ldr	r1, =Duelist
+    ldr	r0, =UnkRam_0202787E - Duelist
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r1, [r1, #0]

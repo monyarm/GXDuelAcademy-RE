@@ -17,7 +17,7 @@ F_0807E6DC:
     bgt	.L_skip
     cmp	r5, #255
     beq	.L_skip
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     and	r0, r7
     lsl	r1, r0, #2
     add	r1, r1, r0
@@ -26,7 +26,7 @@ F_0807E6DC:
     add	r0, r5, #0
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

@@ -10,7 +10,7 @@ F_080204D4:
     cmp	r0, r1
     bne	.L_return
     movs	r5, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r2, [r4, #0]
     lsl	r2, r2, #11
     lsr	r1, r2, #24
@@ -26,7 +26,7 @@ F_080204D4:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, r1, r3
@@ -71,10 +71,10 @@ F_080204D4:
     cmp	r5, #0
     beq	.L_return
     movs	r1, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r7, r4, #0
     add	r7, #32
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r2, r2, r0
     mov	r8, r2
 .L_loop_2:
@@ -98,7 +98,7 @@ F_080204D4:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r2, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, ip

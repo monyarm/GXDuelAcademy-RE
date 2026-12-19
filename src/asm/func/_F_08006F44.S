@@ -2,7 +2,7 @@
 .thumb
 F_08006F44:
     push	{r4, r5, r6, r7, lr}
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, =0x00005634
     add	r0, r1, r2
     ldr	r0, [r0, #0]
@@ -47,7 +47,7 @@ F_08006F44:
     movs	r0, #1
     movs	r1, #1
     bl	F_0801B28C
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r7, =0x00005636
     add	r3, r2, r7
     ldr	r0, =0xFFFF807F
@@ -119,7 +119,7 @@ F_08006F44:
     bl	F_080220D4
     ldr	r0, =demo_power_bond_lines_8
     bl	AnnounceMove
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r2, r2, r0
     b	.L_skip_8
@@ -128,7 +128,7 @@ F_08006F44:
 .L_case_5:
     ldr	r0, =demo_power_bond_lines_9
     bl	AnnounceMove
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r1, =0x00005634
     add	r2, r2, r1
     b	.L_skip_8
@@ -198,7 +198,7 @@ F_08006F44:
     bne	.L_skip_10
     b	.L_loop
 .L_skip_10:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r2, r2, r0
     ldr	r3, [r2, #0]
@@ -221,7 +221,7 @@ F_08006F44:
     bl	F_080220D4
     ldr	r0, =0x0000800E
     bl	F_080220D4
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r1, =0x00005634
     add	r2, r2, r1
     b	.L_skip_8
@@ -276,8 +276,8 @@ F_08006F44:
     bl	F_080220D4
     ldr	r0, =0x00008017
     bl	F_080220D4
-    ldr	r4, =PlayerDuelData
-    ldr	r0, =PlayerDuelData_unk_2AA6_0
+    ldr	r4, =Duelist
+    ldr	r0, =Duelist_unk_2AA6_0
     add	r6, r4, r0
     movs	r3, #65
     neg	r3, r3
@@ -285,7 +285,7 @@ F_08006F44:
     and	r3, r1
     movs	r0, #127
     and	r3, r0
-    ldr	r2, =PlayerDuelData_unk_2AA5_0
+    ldr	r2, =Duelist_unk_2AA5_0
     add	r5, r4, r2
     sub	r0, #132
     ldrb	r7, [r5, #0]
@@ -296,7 +296,7 @@ F_08006F44:
     movs	r2, #17
     neg	r2, r2
     and	r0, r2
-    ldr	r7, =PlayerDuelData_unk_2AEF_0
+    ldr	r7, =Duelist_unk_2AEF_0
     add	r2, r4, r7
     ldrb	r7, [r2, #0]
     and	r1, r7
@@ -304,7 +304,7 @@ F_08006F44:
     movs	r1, #4
     orr	r0, r1
     strb	r0, [r5, #0]
-    ldr	r0, =PlayerDuelData_unk_2AA4_0
+    ldr	r0, =Duelist_unk_2AA4_0
     add	r5, r4, r0
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #25
@@ -509,7 +509,7 @@ F_08006F44:
     strb	r0, [r2, #10]
     strb	r0, [r2, #11]
 .L_skip_3:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
 .L_skip_4:
     ldr	r3, =0x00005634
     add	r2, r2, r3

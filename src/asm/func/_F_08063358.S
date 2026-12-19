@@ -8,7 +8,7 @@ F_08063358:
     push	{r5, r6, r7}
     sub	sp, #4
     mov	r9, r0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r0, =0x00005632
     add	r5, r4, r0
     ldrh	r1, [r5, #0]
@@ -31,7 +31,7 @@ F_08063358:
     sub	r0, r0, r2
     movs	r1, #11
     mul	r1, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r0, r4, r2
     add	r2, r1, r0
 .L_loop:
@@ -54,8 +54,8 @@ F_08063358:
     movs	r0, #11
     mul	r0, r6
     add	r0, r8
-    ldr	r2, =PlayerDuelData
-    ldr	r3, =TargetSelect - PlayerDuelData
+    ldr	r2, =Duelist
+    ldr	r3, =TargetSelect - Duelist
     add	r1, r2, r3
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -69,10 +69,10 @@ F_08063358:
     lsl	r1, r1, #4
     movs	r3, #128
     lsr	r2, r4, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r2, r1, r0
     ldrh	r1, [r2, #36]
     lsl	r0, r1, #17
@@ -153,7 +153,7 @@ F_08063358:
     movs	r1, #16
     bl	F_08059478
 .L_skip_6:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005632
     add	r2, r2, r0
     ldrh	r3, [r2, #0]

@@ -14,7 +14,7 @@ EffectKingsKnight:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -75,11 +75,11 @@ EffectKingsKnight:
     .ltorg
 .L_skip_5:
     movs	r4, #0
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldrb	r5, [r5, #0]
     lsl	r2, r5, #31
     lsr	r0, r2, #31
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     mul	r0, r5
     add	r0, r0, r1
     ldrh	r0, [r0, #28]

@@ -8,8 +8,8 @@ F_08010060:
     push	{r5, r6, r7}
     sub	sp, #4
     mov	r8, r0
-    ldr	r5, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mov	r3, r8
     mul	r3, r0
     add	r4, r3, r5
@@ -57,8 +57,8 @@ F_08010060:
     bne	.L_loop
 .L_skip_3:
     movs	r5, #0
-    ldr	r3, =PlayerDuelData
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r4, =DUELIST_SIZE
     mov	r2, r8
     mul	r2, r4
     add	r1, r2, r3

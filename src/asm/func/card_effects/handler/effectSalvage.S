@@ -14,7 +14,7 @@ EffectSalvage:
     movs	r4, #0
     add	r7, r5, #0
     add	r7, #9
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     movs	r6, #128
 .L_loop:
@@ -28,7 +28,7 @@ EffectSalvage:
     add	r0, r3, #0
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r8

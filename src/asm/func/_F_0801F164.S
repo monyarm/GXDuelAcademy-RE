@@ -12,7 +12,7 @@ F_0801F164:
     ldrh	r2, [r1, #2]
     cmp	r2, #255
     beq	.L_skip_2
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r2
     lsl	r1, r0, #2
@@ -22,7 +22,7 @@ F_0801F164:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3

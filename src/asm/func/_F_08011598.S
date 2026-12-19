@@ -10,14 +10,14 @@ F_08011598:
     and	r1, r0
     asr	r1, r1, #7
     add	r7, r1, #0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     movs	r3, #127
     add	r1, r3, #0
     and	r1, r0
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #4
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     add	r1, r7, #0
     mul	r1, r5
     add	r0, r0, r1
@@ -37,7 +37,7 @@ F_08011598:
     bge	.L_skip
     mov	sl, r5
     add	r5, r1, #0
-    ldr	r6, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r6, =Duelist_graveyard
     add	r6, ip
     mov	r8, r3
     ldr	r0, =0xFFFFF00F
@@ -63,7 +63,7 @@ F_08011598:
     mul	r1, r0
     add	r0, r1, #0
     add	r2, r2, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     add	r2, r2, r3
     movs	r1, #255
     and	r1, r4
@@ -84,7 +84,7 @@ F_08011598:
     cmp	r4, r0
     blt	.L_loop
 .L_skip:
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     add	r2, r7, #0
     mul	r2, r0
     add	r2, ip

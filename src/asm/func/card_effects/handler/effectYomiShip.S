@@ -11,7 +11,7 @@ EffectYomiShip:
     cmp	r0, #0
     bne	.L_skip_9
     bl	CleanupCardActions
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r8, r2
     ldrh	r2, [r4, #4]
     movs	r5, #127
@@ -25,7 +25,7 @@ EffectYomiShip:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r0, r6
     add	r1, r1, r0
     add	r1, r8

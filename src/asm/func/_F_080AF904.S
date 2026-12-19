@@ -78,7 +78,7 @@ F_080AF904:
     movs	r2, #1
 .L_skip_7:
     str	r2, [sp, #8]
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     lsl	r2, r1, #2
     add	r2, r2, r1
     lsl	r2, r2, #4
@@ -87,7 +87,7 @@ F_080AF904:
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r3, r2, r4

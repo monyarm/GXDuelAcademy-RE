@@ -13,11 +13,11 @@ F_0801B610:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #12
-    bl	F_0800E0E0
+    bl	SetCardFlag
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #10
-    bl	F_0800E11C
+    bl	ClearCardFlag
     movs	r0, #145
     lsl	r0, r0, #4
     add	r6, r6, r0

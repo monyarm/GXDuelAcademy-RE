@@ -13,10 +13,10 @@ EffectDDDynamite:
     lsr	r0, r1, #31
     movs	r2, #1
     sub	r0, r2, r0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     lsr	r1, r1, #31
     sub	r2, r2, r1
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r2, r1
     add	r2, r2, r3
     ldrb	r1, [r2, #31]

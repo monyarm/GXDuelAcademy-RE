@@ -10,12 +10,12 @@ EffectNeedleBall:
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldr	r1, [r3, #0]
     ldr	r0, =0x000003E7
     cmp	r1, r0
     bhi	.L_skip_2
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     add	r0, r3, r1
     ldr	r0, [r0, #0]
     movs	r1, #250
@@ -36,7 +36,7 @@ EffectNeedleBall:
     .ltorg
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r1, =0x000007C6
+    ldr	r1, =EffectContext_unk_7C6
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127

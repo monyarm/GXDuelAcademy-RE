@@ -5,8 +5,8 @@ F_08073534:
     mov	r7, r9
     mov	r6, r8
     push	{r6, r7}
-    ldr	r4, =PlayerDuelData
-    ldr	r0, =0x000055AD
+    ldr	r4, =Duelist
+    ldr	r0, =DUELIST_SIZE + Duelist_unk_2AA5_0
     add	r1, r4, r0
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -31,7 +31,7 @@ F_08073534:
     movs	r0, #128
     and	r0, r7
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r6, r1, r4
@@ -70,7 +70,7 @@ F_08073534:
     .word .L_case_3
 .L_case_2:
     ldr	r4, =card_number_to_id
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     mov	r2, r9
     and	r0, r2
@@ -80,7 +80,7 @@ F_08073534:
     movs	r0, #128
     and	r0, r2
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -161,7 +161,7 @@ F_08073534:
     .ltorg
 .L_case_3:
     ldr	r0, =0x0000270F
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     movs	r1, #127
     mov	r2, r9
     and	r1, r2
@@ -172,7 +172,7 @@ F_08073534:
     mov	r3, r9
     and	r1, r3
     asr	r1, r1, #7
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4

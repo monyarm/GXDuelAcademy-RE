@@ -9,8 +9,8 @@ F_08011680:
     movs	r0, #0
     mov	ip, r0
     movs	r7, #0
-    ldr	r4, =PlayerDuelData
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =Duelist
+    ldr	r5, =DUELIST_SIZE
     add	r1, r6, #0
     mul	r1, r5
     add	r0, r1, r4
@@ -22,7 +22,7 @@ F_08011680:
     bge	.L_skip
     ldr	r2, =card_stats
     mov	r8, r2
-    ldr	r2, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r2, =Duelist_graveyard
     add	r0, r4, r2
     add	r3, r1, r0
 .L_loop:
@@ -55,7 +55,7 @@ F_08011680:
     add	r3, #1
     add	r7, #1
     mov	r4, r9
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     add	r0, r6, #0
     mul	r0, r5
     add	r0, r0, r4

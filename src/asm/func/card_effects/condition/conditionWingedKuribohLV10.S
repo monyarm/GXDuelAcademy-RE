@@ -3,7 +3,7 @@
 ConditionWingedKuribohLV10:
     push	{r4, r5, lr}
     add	r4, r0, #0
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     ldrh	r0, [r4, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -18,7 +18,7 @@ ConditionWingedKuribohLV10:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r5
@@ -30,7 +30,7 @@ ConditionWingedKuribohLV10:
     bne	.L_skip_3
     ldrb	r4, [r4, #0]
     lsl	r1, r4, #31
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r0, r5, r2
     ldrb	r2, [r0, #0]
     lsl	r0, r2, #30

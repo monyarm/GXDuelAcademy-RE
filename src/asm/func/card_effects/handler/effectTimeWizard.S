@@ -16,7 +16,7 @@ EffectTimeWizard:
     b	.L_case_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     sub	r0, #50
@@ -125,8 +125,8 @@ EffectTimeWizard:
     movs	r0, #127
     b	.L_skip_3
 .L_case_9:
-    ldr	r4, =PlayerDuelData
-    ldr	r2, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r4, =Duelist
+    ldr	r2, =UnkRam_020278A6 - Duelist
     add	r0, r4, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -134,7 +134,7 @@ EffectTimeWizard:
     bl	CleanupCardActions
     movs	r5, #0
     movs	r7, #1
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r4, r4, r0
 .L_loop:
     ldrb	r1, [r6, #0]
@@ -180,7 +180,7 @@ EffectTimeWizard:
     b	.L_skip_7
 .L_skip_8:
     movs	r5, #0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     ldr	r2, =card_number_to_id
     mov	r8, r2
 .L_loop_2:
@@ -190,7 +190,7 @@ EffectTimeWizard:
     movs	r0, #11
     mul	r0, r1
     add	r0, r5, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -206,7 +206,7 @@ EffectTimeWizard:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r7
@@ -272,7 +272,7 @@ EffectTimeWizard:
     add	r1, r1, r0
     lsl	r1, r1, #4
     lsr	r2, r4, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r9
@@ -329,7 +329,7 @@ EffectTimeWizard:
     lsl	r0, r2, #31
     lsr	r0, r0, #31
     ldr	r5, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r3, r6, #23
     lsr	r2, r3, #24
@@ -343,7 +343,7 @@ EffectTimeWizard:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4
@@ -382,7 +382,7 @@ EffectTimeWizard:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop_4
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r1, =0x00005668
     add	r0, r4, r1
     ldrb	r5, [r0, #0]
@@ -395,7 +395,7 @@ EffectTimeWizard:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r5, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r4
@@ -441,7 +441,7 @@ EffectTimeWizard:
     lsl	r0, r2, #31
     lsr	r0, r0, #31
     ldr	r5, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r3, r6, #23
     lsr	r2, r3, #24
@@ -455,7 +455,7 @@ EffectTimeWizard:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4

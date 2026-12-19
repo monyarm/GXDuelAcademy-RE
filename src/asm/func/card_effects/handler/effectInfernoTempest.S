@@ -18,8 +18,8 @@ EffectInfernoTempest:
     movs	r7, #0
 .L_loop_3:
     movs	r4, #0
-    ldr	r1, =PlayerDuelData
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r2, =DUELIST_SIZE
     mov	r9, r2
     mov	r2, r9
     mul	r2, r7
@@ -36,7 +36,7 @@ EffectInfernoTempest:
 .L_loop:
     mov	r1, r9
     add	r0, r4, r1
-    ldr	r1, =UnkRam_02024AF4 - PlayerDuelData
+    ldr	r1, =Duelist_deck
     add	r1, r8
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -46,7 +46,7 @@ EffectInfernoTempest:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r1, r3, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r8
@@ -82,7 +82,7 @@ EffectInfernoTempest:
     blt	.L_loop
 .L_skip_20:
     movs	r4, #0
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     add	r1, r7, #0
     mul	r1, r2
     mov	r3, sl
@@ -92,7 +92,7 @@ EffectInfernoTempest:
     lsr	r0, r0, #25
     cmp	r4, r0
     bge	.L_skip_22
-    ldr	r5, =PlayerDuelData
+    ldr	r5, =Duelist
     mov	r8, r1
     ldr	r0, =card_stats
     mov	sl, r0
@@ -101,7 +101,7 @@ EffectInfernoTempest:
 .L_loop_2:
     mov	r2, r8
     add	r0, r4, r2
-    ldr	r3, =UnkRam_02024B74 - PlayerDuelData
+    ldr	r3, =Duelist_graveyard
     add	r1, r5, r3
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -111,7 +111,7 @@ EffectInfernoTempest:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r1, r3, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r5

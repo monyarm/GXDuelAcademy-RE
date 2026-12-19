@@ -3,13 +3,13 @@
 ConditionSpiritualWaterArtAoi:
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     movs	r1, #1
     sub	r1, r1, r0
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r1, r0
     add	r1, r1, r3
     ldrb	r0, [r1, #27]
@@ -29,7 +29,7 @@ ConditionSpiritualWaterArtAoi:
     b	.L_return
 .L_skip:
     movs	r5, #0
-    ldr	r1, =TargetSelect - PlayerDuelData
+    ldr	r1, =TargetSelect - Duelist
     add	r7, r3, r1
 .L_loop_2:
     ldrb	r1, [r6, #0]

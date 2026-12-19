@@ -13,7 +13,7 @@ EffectSoulReversal:
     and	r0, r1
     cmp	r0, #1
     bne	.L_skip
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrb	r2, [r5, #9]
     movs	r3, #127
     add	r0, r3, #0
@@ -25,7 +25,7 @@ EffectSoulReversal:
     and	r0, r2
     lsl	r0, r0, #24
     lsr	r0, r0, #31
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

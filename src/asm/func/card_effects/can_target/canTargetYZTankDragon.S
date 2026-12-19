@@ -5,7 +5,7 @@ CanTargetYZTankDragon:
     add	r5, r0, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r6, #127
     add	r0, r1, #0
     and	r0, r6
@@ -16,7 +16,7 @@ CanTargetYZTankDragon:
     and	r1, r4
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     add	r2, r2, r3

@@ -19,7 +19,7 @@ F_080D2A2C:
     movs	r0, #1
 .L_skip:
     mov	r9, r0
-    ldr	r2, =CardListData_unk_70BC_0
+    ldr	r2, =CardListHalf_unk_70BC_0
     add	r2, r8
     movs	r0, #16
     neg	r0, r0
@@ -28,7 +28,7 @@ F_080D2A2C:
     movs	r1, #5
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r1, =CardListData_unk_70BE_0
+    ldr	r1, =CardListHalf_unk_70BE_0
     add	r1, r8
     movs	r0, #0
     strh	r0, [r1, #0]
@@ -75,7 +75,7 @@ F_080D2A2C:
 .L_skip_2:
     movs	r1, #9
     movs	r5, #9
-    ldr	r0, =CardListData_unk_70BA
+    ldr	r0, =CardListHalf_unk_70A8 + 18
     add	r0, r8
 .L_loop_2:
     strh	r1, [r0, #0]

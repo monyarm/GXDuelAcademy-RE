@@ -26,7 +26,7 @@ ConditionHeroSignal:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r2, [r5, #4]
     movs	r3, #127
     add	r0, r3, #0
@@ -36,7 +36,7 @@ ConditionHeroSignal:
     lsl	r1, r1, #4
     and	r6, r2
     lsr	r2, r6, #7
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r4

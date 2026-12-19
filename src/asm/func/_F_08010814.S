@@ -14,7 +14,7 @@ F_08010814:
     bne	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     movs	r0, #127
     mov	ip, r0
     add	r3, r6, #0
@@ -27,7 +27,7 @@ F_08010814:
     add	r0, r6, #0
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mov	r9, r4
     mov	r4, r9
     mul	r4, r0
@@ -185,7 +185,7 @@ F_08010814:
     and	r0, r4
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r0, r3
     add	r1, r1, r0
     add	r1, sl
@@ -244,7 +244,7 @@ F_08010814:
     movs	r0, #128
     and	r0, r6
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, sl

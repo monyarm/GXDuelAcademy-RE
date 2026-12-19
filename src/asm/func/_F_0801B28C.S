@@ -7,8 +7,8 @@ F_0801B28C:
     add	r6, r1, #0
     cmp	r6, #0
     ble	.L_skip
-    ldr	r0, =PlayerDuelData
-    ldr	r1, =UnkRam_0202787E - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r1, =UnkRam_0202787E - Duelist
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     lsl	r0, r1, #30
@@ -74,8 +74,8 @@ F_0801B28C:
     lsr	r1, r1, #16
     mov	ip, r1
     movs	r4, #0
-    ldr	r6, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mov	r8, r0
     mov	r3, r8
     mul	r3, r5
@@ -94,7 +94,7 @@ F_0801B28C:
 .L_loop:
     mov	r1, r9
     add	r0, r4, r1
-    ldr	r2, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r2, =Duelist_hand
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r2, [r0, #0]

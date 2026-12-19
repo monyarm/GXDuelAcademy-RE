@@ -3,9 +3,9 @@
 F_0801F484:
     push	{lr}
     bl	F_0801F400
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     ldr	r2, [r1, #0]
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     add	r1, r1, r3
     ldr	r1, [r1, #0]
     add	r2, r2, r0

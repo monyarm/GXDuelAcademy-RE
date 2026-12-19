@@ -22,8 +22,8 @@ F_0807EEC4:
     lsl	r0, r0, #24
     lsr	r0, r0, #31
     str	r0, [sp, #8]
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mov	r1, sl
     mul	r1, r0
     add	r1, r1, r2
@@ -249,8 +249,8 @@ F_0807EEC4:
     bge	.L_skip_8
     b	.L_loop
 .L_skip_8:
-    ldr	r2, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =Duelist
+    ldr	r0, =DUELIST_SIZE
     mov	r1, sl
     mul	r1, r0
     add	r1, r1, r2

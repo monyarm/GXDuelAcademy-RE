@@ -4,11 +4,11 @@ ConditionAHeroEmerges:
     push	{r4, r5, r6, lr}
     add	r4, r0, #0
     add	r3, r1, #0
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r5, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r5
     add	r1, r1, r6

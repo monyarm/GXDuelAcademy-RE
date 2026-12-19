@@ -12,7 +12,7 @@ EffectAncientTelescope:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     cmp	r0, #128
@@ -21,14 +21,14 @@ EffectAncientTelescope:
     movs	r1, #0
     bl	ClearZoneEffects
     movs	r5, #0
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     mov	r0, r8
     ldrb	r2, [r0, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
     movs	r1, #1
     sub	r1, r1, r0
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     add	r0, r1, #0
     mul	r0, r3
     add	r0, r0, r4

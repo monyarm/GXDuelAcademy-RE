@@ -13,8 +13,8 @@ F_0806B79C:
     movs	r5, #0
     cmp	r6, r2
     bge	.L_skip
-    ldr	r3, =PlayerDuelData
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =Duelist
+    ldr	r0, =DUELIST_SIZE
     add	r4, r1, #0
     mul	r4, r0
     add	r2, r4, r3
@@ -63,8 +63,8 @@ F_0806B79C:
     ldr	r3, [sp, #8]
     add	r0, r3, r0
     ldrh	r3, [r0, #0]
-    ldr	r5, =PlayerDuelData
-    ldr	r7, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r5, =Duelist
+    ldr	r7, =UnkRam_020278A6 - Duelist
     add	r0, r5, r7
 .L_loop:
     ldrh	r5, [r0, #0]
@@ -99,8 +99,8 @@ F_0806B79C:
     bl	CleanupCardActions
     cmp	r6, #0
     ble	.L_skip_4
-    ldr	r0, =PlayerDuelData
-    ldr	r3, =UnkRam_020278A6 - PlayerDuelData
+    ldr	r0, =Duelist
+    ldr	r3, =UnkRam_020278A6 - Duelist
     add	r4, r0, r3
     add	r5, r6, #0
 .L_loop_4:

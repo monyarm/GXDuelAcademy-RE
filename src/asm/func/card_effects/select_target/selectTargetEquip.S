@@ -26,13 +26,13 @@ SelectTargetEquip:
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r6, #0]
     lsl	r2, r0, #23
     b	.L_skip
     .ltorg
 .L_case_5:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r1, [r6, #0]
     lsl	r2, r1, #23
 .L_skip:
@@ -47,7 +47,7 @@ SelectTargetEquip:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -63,7 +63,7 @@ SelectTargetEquip:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     ldrh	r0, [r6, #0]
     lsl	r2, r0, #23
     lsr	r1, r2, #24
@@ -77,7 +77,7 @@ SelectTargetEquip:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -226,7 +226,7 @@ SelectTargetEquip:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

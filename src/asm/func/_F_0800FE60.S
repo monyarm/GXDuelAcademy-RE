@@ -9,8 +9,8 @@ F_0800FE60:
     sub	sp, #8
     mov	r8, r0
     add	r3, r1, #0
-    ldr	r1, =PlayerDuelData
-    ldr	r5, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =Duelist
+    ldr	r5, =DUELIST_SIZE
     mov	r2, r8
     mul	r2, r5
     add	r6, r2, r1
@@ -21,7 +21,7 @@ F_0800FE60:
     cmp	r3, r0
     bge	.L_skip
     add	r0, r3, r2
-    ldr	r1, =PlayerDuelData_unk_29A4_0
+    ldr	r1, =Duelist_fusion_deck
     add	r1, ip
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -57,7 +57,7 @@ F_0800FE60:
     mul	r6, r0
     add	r0, r6, #0
     add	r2, r2, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r2, r2, r0
     movs	r0, #255
     add	r1, r3, #0
@@ -78,7 +78,7 @@ F_0800FE60:
     cmp	r3, r0
     blt	.L_loop
 .L_skip_2:
-    ldr	r0, =PLAYER_DUEL_DATA_SIZE
+    ldr	r0, =DUELIST_SIZE
     mov	r2, r8
     mul	r2, r0
     add	r2, ip

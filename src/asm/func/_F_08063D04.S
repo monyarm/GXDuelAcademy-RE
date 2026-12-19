@@ -4,7 +4,7 @@ F_08063D04:
     push	{r4, r5, lr}
     add	r2, r0, #0
     ldr	r3, =D_097DFED8
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldr	r0, =0x00005630
     add	r5, r4, r0
     ldr	r0, [r5, #0]

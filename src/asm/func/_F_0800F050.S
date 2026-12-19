@@ -15,7 +15,7 @@ F_0800F050:
     str	r1, [sp, #4]
     movs	r0, #0
     str	r0, [sp, #8]
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     str	r1, [sp, #12]
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -90,7 +90,7 @@ F_0800F050:
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r2, r2, r0
     ldr	r0, [sp, #12]
@@ -123,7 +123,7 @@ F_0800F050:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     add	r6, r0, #0
     mul	r6, r1
     add	r0, r4, r6

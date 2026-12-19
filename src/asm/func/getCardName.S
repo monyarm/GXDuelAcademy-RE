@@ -25,14 +25,14 @@ GetCardName:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     lsl	r0, r2, #2
     add	r0, r0, r2
     lsl	r0, r0, #4
     movs	r1, #128
     and	r1, r4
     asr	r1, r1, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3
@@ -43,7 +43,7 @@ GetCardName:
     b	.L_return
     .ltorg
 .L_skip_3:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r4
     lsl	r1, r0, #2
@@ -52,7 +52,7 @@ GetCardName:
     movs	r0, #128
     and	r0, r4
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
@@ -64,14 +64,14 @@ GetCardName:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     lsl	r0, r2, #2
     add	r0, r0, r2
     lsl	r0, r0, #4
     movs	r1, #128
     and	r1, r4
     asr	r1, r1, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3

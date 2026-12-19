@@ -17,7 +17,7 @@ EffectRitualSummon:
     b	.L_case_3
 .L_skip:
     ldr	r1, =EffectContext
-    ldr	r2, =0x000007C6
+    ldr	r2, =EffectContext_unk_7C6
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     sub	r0, #98
@@ -167,14 +167,14 @@ EffectRitualSummon:
     ldr	r1, =0x00000808
     add	r0, r5, r1
     strb	r2, [r0, #0]
-    ldr	r3, =PlayerDuelData
+    ldr	r3, =Duelist
     movs	r1, #127
     and	r1, r2
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r2, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r3
@@ -207,12 +207,12 @@ EffectRitualSummon:
     bl	ClearZoneEffects
     movs	r7, #0
     movs	r5, #0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r4
     add	r1, ip
@@ -232,7 +232,7 @@ EffectRitualSummon:
     lsr	r0, r0, #31
     mul	r0, r4
     add	r0, r5, r0
-    ldr	r1, =UnkRam_02024A74 - PlayerDuelData
+    ldr	r1, =Duelist_hand
     add	r1, ip
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -249,12 +249,12 @@ EffectRitualSummon:
     add	r7, #1
 .L_skip_9:
     add	r5, #1
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	ip, r0
     ldrb	r3, [r6, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     add	r1, r0, #0
     mul	r1, r4
     add	r1, ip
@@ -376,7 +376,7 @@ EffectRitualSummon:
     b	.L_skip_5
     .ltorg
 .L_case:
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrb	r3, [r4, #23]
     lsr	r1, r3, #4
     movs	r5, #7
@@ -418,7 +418,7 @@ EffectRitualSummon:
     ldrh	r0, [r0, #0]
     cmp	r0, #5
     bne	.L_skip_14
-    ldr	r2, =UnkRam_0202787E - PlayerDuelData
+    ldr	r2, =UnkRam_0202787E - Duelist
     add	r1, r4, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -485,7 +485,7 @@ EffectRitualSummon:
     cmp	r5, r0
     bge	.L_skip_12
     mov	r8, r4
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	sl, r0
     movs	r7, #127
     mov	r9, r1
@@ -504,7 +504,7 @@ EffectRitualSummon:
     movs	r0, #128
     and	r0, r3
     asr	r0, r0, #7
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
     add	r1, sl

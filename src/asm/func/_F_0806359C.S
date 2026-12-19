@@ -25,7 +25,7 @@ F_0806359C:
     beq	.L_skip_4
     b	.L_skip_5
 .L_pool:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_2:
     .word 0x00005632
 .L_skip_3:
@@ -81,7 +81,7 @@ F_0806359C:
 .L_pool_5:
     .word 0x00002B08
 .L_pool_6:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_7:
     .word 0x000016CB
 .L_pool_8:
@@ -177,7 +177,7 @@ F_0806359C:
     b	.L_skip_17
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_9:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_10:
     .word 0xFFFF807F
 .L_skip_11:
@@ -321,7 +321,7 @@ F_0806359C:
     b	.L_skip_21
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_11:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_12:
     .word 0x00005610
 .L_pool_13:
@@ -374,7 +374,7 @@ F_0806359C:
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #10
-    bl	F_0800E09C
+    bl	TestCardFlag
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_22
@@ -418,7 +418,7 @@ F_0806359C:
 .L_pool_19:
     .word 0x00008062
 .L_pool_20:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_21:
     .word 0x00005632
 .L_pool_22:
@@ -460,7 +460,7 @@ F_0806359C:
 .L_pool_25:
     .word str_this_card_destroyed_your_opponent_s_mons
 .L_pool_26:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_27:
     .word 0x00005632
 .L_pool_28:
@@ -603,7 +603,7 @@ F_0806359C:
 .L_pool_32:
     .word 0x0000803C
 .L_pool_33:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_34:
     .word 0x00005610
 .L_pool_35:
@@ -687,7 +687,7 @@ F_0806359C:
     pop	{r1}
     bx	r1
 .L_pool_44:
-    .word PlayerDuelData
+    .word Duelist
 .L_pool_45:
     .word 0x00005630
 .L_pool_46:

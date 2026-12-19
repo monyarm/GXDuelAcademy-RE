@@ -29,7 +29,7 @@ EffectApprenticeMagician:
     b	.L_skip_16
 .L_skip_18:
     ldr	r0, =EffectContext
-    ldr	r3, =0x000007C6
+    ldr	r3, =EffectContext_unk_7C6
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -54,14 +54,14 @@ EffectApprenticeMagician:
     b	.L_skip_16
 .L_skip_24:
     movs	r6, #0
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     mov	r8, r2
 .L_loop_2:
     movs	r5, #0
     movs	r0, #11
     add	r1, r6, #0
     mul	r1, r0
-    ldr	r0, =TargetSelect - PlayerDuelData
+    ldr	r0, =TargetSelect - Duelist
     add	r0, r8
     add	r4, r1, r0
 .L_loop:
@@ -101,7 +101,7 @@ EffectApprenticeMagician:
     bl	F_08009094
     cmp	r0, #0
     beq	.L_skip_29
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     ldr	r1, =0x00005668
     add	r0, r0, r1
     ldrb	r4, [r0, #0]
@@ -133,7 +133,7 @@ EffectApprenticeMagician:
     b	.L_skip_29
 .L_skip_19:
     ldr	r0, =EffectContext
-    ldr	r3, =0x000007C6
+    ldr	r3, =EffectContext_unk_7C6
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     cmp	r0, #126
@@ -197,7 +197,7 @@ EffectApprenticeMagician:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r5, =card_number_to_id
-    ldr	r4, =PlayerDuelData
+    ldr	r4, =Duelist
     ldrh	r7, [r7, #0]
     lsl	r3, r7, #23
     lsr	r2, r3, #24
@@ -211,7 +211,7 @@ EffectApprenticeMagician:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     mul	r1, r3
     add	r2, r2, r1
     add	r2, r2, r4

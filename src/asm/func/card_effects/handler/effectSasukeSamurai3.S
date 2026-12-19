@@ -2,13 +2,13 @@
 .thumb
 EffectSasukeSamurai3:
     push	{r4, lr}
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #31
     lsr	r0, r3, #31
     movs	r4, #1
     sub	r0, r4, r0
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r0
     add	r1, r1, r2
     ldrb	r0, [r1, #27]

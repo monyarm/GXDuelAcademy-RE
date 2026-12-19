@@ -5,7 +5,7 @@ F_080784A0:
     mov	r7, r9
     mov	r6, r8
     push	{r6, r7}
-    ldr	r6, =PlayerDuelData
+    ldr	r6, =Duelist
     ldr	r0, =DuelState
     mov	r8, r0
     ldr	r0, [r0, #28]
@@ -24,7 +24,7 @@ F_080784A0:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r7, =PLAYER_DUEL_DATA_SIZE
+    ldr	r7, =DUELIST_SIZE
     mul	r0, r7
     add	r1, r1, r0
     add	r1, r1, r6
@@ -96,7 +96,7 @@ F_080784A0:
     movs	r2, #19
     bl	DrawDialogueNumber
 .L_skip_2:
-    ldr	r2, =PlayerDuelData
+    ldr	r2, =Duelist
     ldr	r0, =0x00005668
     add	r2, r2, r0
     ldr	r3, [r2, #0]

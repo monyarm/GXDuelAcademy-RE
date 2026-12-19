@@ -12,7 +12,7 @@ EffectOnDamageTaken:
     lsr	r0, r0, #31
     ldr	r1, =card_number_to_id
     mov	sl, r1
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     mov	r9, r1
     ldrh	r1, [r5, #0]
     lsl	r3, r1, #23
@@ -29,7 +29,7 @@ EffectOnDamageTaken:
     and	r1, r3
     lsl	r1, r1, #16
     lsr	r1, r1, #23
-    ldr	r6, =PLAYER_DUEL_DATA_SIZE
+    ldr	r6, =DUELIST_SIZE
     mul	r1, r6
     add	r2, r2, r1
     add	r2, r9

@@ -10,7 +10,7 @@ F_080733C8:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     mov	r9, r2
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     mov	r8, r0
     movs	r5, #127
     add	r0, r3, #0
@@ -22,7 +22,7 @@ F_080733C8:
     add	r0, r3, #0
     and	r0, r7
     asr	r0, r0, #7
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r1, r1, r0
     add	r1, r8
@@ -84,7 +84,7 @@ F_080733C8:
     movs	r5, #128
     and	r3, r5
     asr	r0, r3, #7
-    ldr	r4, =PLAYER_DUEL_DATA_SIZE
+    ldr	r4, =DUELIST_SIZE
     mul	r0, r4
     add	r2, r2, r0
     mov	r6, r8

@@ -20,12 +20,12 @@ EffectOnAttackDeclared:
     lsl	r1, r0, #2
     add	r1, r1, r0
     lsl	r1, r1, #4
-    ldr	r3, =PLAYER_DUEL_DATA_SIZE
+    ldr	r3, =DUELIST_SIZE
     add	r0, r2, #0
     mul	r0, r3
     add	r1, r1, r0
     str	r1, [sp, #0]
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r3, r1, r0
     ldr	r1, [r3, #48]
     lsl	r1, r1, #12
@@ -64,10 +64,10 @@ EffectOnAttackDeclared:
     and	r0, r2
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    ldr	r2, =PLAYER_DUEL_DATA_SIZE
+    ldr	r2, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r0, =PlayerDuelData
+    ldr	r0, =Duelist
     add	r1, r1, r0
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
@@ -101,7 +101,7 @@ EffectOnAttackDeclared:
 .L_skip_5:
     bl	CleanupCardActions
     movs	r5, #0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     movs	r1, #1
     mov	r8, r1
 .L_loop:
@@ -113,7 +113,7 @@ EffectOnAttackDeclared:
     movs	r1, #11
     mul	r0, r1
     add	r0, r5, r0
-    ldr	r2, =TargetSelect - PlayerDuelData
+    ldr	r2, =TargetSelect - Duelist
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -125,7 +125,7 @@ EffectOnAttackDeclared:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r7
@@ -166,7 +166,7 @@ EffectOnAttackDeclared:
     cmp	r1, #0
     beq	.L_skip_2
     lsr	r0, r2, #31
-    ldr	r1, =PlayerDuelData
+    ldr	r1, =Duelist
     add	r1, #40
     ldr	r2, [sp, #0]
     add	r1, r2, r1
@@ -227,7 +227,7 @@ EffectOnAttackDeclared:
 .L_skip_9:
     bl	CleanupCardActions
     movs	r5, #0
-    ldr	r7, =PlayerDuelData
+    ldr	r7, =Duelist
     movs	r0, #1
     mov	r8, r0
 .L_loop_2:
@@ -239,7 +239,7 @@ EffectOnAttackDeclared:
     movs	r1, #11
     mul	r0, r1
     add	r0, r5, r0
-    ldr	r3, =TargetSelect - PlayerDuelData
+    ldr	r3, =TargetSelect - Duelist
     add	r1, r7, r3
     add	r0, r0, r1
     ldrb	r3, [r0, #0]
@@ -251,7 +251,7 @@ EffectOnAttackDeclared:
     add	r0, r0, r1
     lsl	r0, r0, #4
     lsr	r2, r3, #7
-    ldr	r1, =PLAYER_DUEL_DATA_SIZE
+    ldr	r1, =DUELIST_SIZE
     mul	r1, r2
     add	r0, r0, r1
     add	r0, r0, r7
