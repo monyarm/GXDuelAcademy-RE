@@ -3,7 +3,12 @@
 
 // used only by cut card 5530 (Reasoning); names from the Konami card id (YGOPRODeck)
 
-struct Elem0 { u8 _pad0[28]; u16 field_28; u8 _pad1[10986]; };
+struct Elem0
+{
+    u8 _pad0[28];
+    u16 field_28;
+    u8 _pad1[10986];
+};
 s32 ConditionCut5530(u8 *a0, u32 a1) {
     struct Elem0 *p0;
     p0 = (struct Elem0 *)&Duelist;

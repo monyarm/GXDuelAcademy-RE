@@ -1,0 +1,24 @@
+# C style of src/c and src/include (make format; tools/hooks/pre-commit)
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 110
+PointerAlignment: Right
+SortIncludes: Never
+ReflowComments: false
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterStruct: true
+  AfterUnion: true
+  AfterEnum: true
+  AfterFunction: false
+  AfterControlStatement: Never
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortLoopsOnASingleLine: true
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortBlocksOnASingleLine: Never
+AlignTrailingComments: true
+BitFieldColonSpacing: None
+AlignConsecutiveMacros: true
+IndentCaseLabels: true
+SpaceAfterCStyleCast: false
+AlignEscapedNewlines: Left

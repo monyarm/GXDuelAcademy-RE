@@ -1,6 +1,13 @@
 #include "global.h"
 
-struct Struct0 { union { u16 half; u8 byte; } field_0; };
+struct Struct0
+{
+    union
+    {
+        u16 half;
+        u8 byte;
+    } field_0;
+};
 s32 EffectGrayWing(struct Struct0 *a0) {
     s32 v0;
     if ((1 & a0->field_0.byte) != 0) {

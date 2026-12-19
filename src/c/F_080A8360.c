@@ -1,6 +1,7 @@
 #include "global.h"
 
-struct Ent {
+struct Ent
+{
     u8 pad[8];
     u16 lo:12;
     u16 hi:4;

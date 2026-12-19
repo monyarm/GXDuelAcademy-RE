@@ -1,13 +1,20 @@
 #include "global.h"
 
-typedef struct { u32 f0; u16 f4; u16 f6; u32 f8; } T12;
+typedef struct
+{
+    u32 f0;
+    u16 f4;
+    u16 f6;
+    u32 f8;
+} T12;
 extern T12 deck_story_reserved_row[];
 
 extern u32 UnkRam_02019EF0;
 extern s32 ai_group_handler_ptrs[];
 extern s32 D_097E1558[];
 
-struct Off0 {
+struct Off0
+{
     u8 m0;
     u8 m1;
     u8 m2;

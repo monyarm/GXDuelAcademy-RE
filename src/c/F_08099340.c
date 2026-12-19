@@ -1,8 +1,11 @@
 #include "global.h"
 #include "structs/DuelFieldState.h"
 
-
-struct Off0 { u8 _pad0[3]; u8 m3; };
+struct Off0
+{
+    u8 _pad0[3];
+    u8 m3;
+};
 void F_08099340(void) {
     s32 v0;
     BgResetOffsets();

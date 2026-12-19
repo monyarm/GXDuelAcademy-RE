@@ -9,7 +9,8 @@ s32 DialogUpdateAndCheckBusy(void);
 extern u8 ScreenWork_[] asm("ScreenWork");
 extern u8 UnkRam_030030D0[];
 
-typedef struct {
+typedef struct
+{
     u8 pad[0x1A4];
     u8 f1A4;
 } UnkRamT;

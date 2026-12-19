@@ -9,8 +9,7 @@ s32 __modsi3(s32 a0, s32 a1);
 
 void StringConcatenateWithInt(u8 *dst, s32 value);
 
-void ReplaceStringInTemplate2(u8 *dst, u8 *src, u8 *ins)
-{
+void ReplaceStringInTemplate2(u8 *dst, u8 *src, u8 *ins) {
     while (*src != 0) {
         if (*src == '%' && src[1] == 's') {
             *dst = 0;

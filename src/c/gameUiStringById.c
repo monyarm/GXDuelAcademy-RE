@@ -2,7 +2,8 @@
 #include "structs/SysState.h"
 
 extern u8 UnkRam_02004CC8;
-typedef struct {
+typedef struct
+{
     u8 pad[0x1C8];
     u8 *field;
 } SysStateStruct;

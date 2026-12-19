@@ -2,7 +2,8 @@
 #include "global.h"
 #include "structs/SoundDriver.h"
 
-typedef struct {
+typedef struct
+{
     u8 pad0[0x364];
     u16 f364;
     u8 pad1[0x374 - 0x366];
@@ -15,7 +16,8 @@ typedef struct {
 
 extern SoundDriver_t SoundDriver_ asm("SoundDriver");
 
-typedef struct {
+typedef struct
+{
     u32 f00;
     u32 f04;
     u8 f08;
@@ -33,8 +35,7 @@ extern u16 sound_rate_scale[];
 
 void F_080F26AC(void *a0, u32 a1, s32 a2);
 
-void F_080F1D20(void)
-{
+void F_080F1D20(void) {
     SoundDriver_.f364 |= 5;
 }
 

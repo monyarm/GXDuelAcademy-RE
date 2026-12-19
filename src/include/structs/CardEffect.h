@@ -6,12 +6,12 @@
 struct CardEffect
 {
     u32 card;
-    void *handler;          /* Effect<X>: resolves the effect */
+    void *handler; /* Effect<X>: resolves the effect */
     u32 flags;
-    void *can_target;       /* CanTarget<X> */
-    void *condition;        /* Condition<X> */
-    void *cost;             /* Cost<X> */
-    void *select_target;    /* SelectTarget<X> */
+    void *can_target;    /* CanTarget<X> */
+    void *condition;     /* Condition<X> */
+    void *cost;          /* Cost<X> */
+    void *select_target; /* SelectTarget<X> */
 }; /* size 0x1C */
 
 extern const struct CardEffect card_effect_table[];

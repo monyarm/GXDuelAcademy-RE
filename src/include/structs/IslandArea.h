@@ -6,8 +6,8 @@ struct IslandArea
 {
     u16 pin_x;
     u16 pin_y;
-    u32 entrance;           /* location code (locations.jsonc) */
-    const u16 *menu;        /* location codes in menu order */
+    u32 entrance;    /* location code (locations.jsonc) */
+    const u16 *menu; /* location codes in menu order */
     u32 menu_count;
 }; /* size 0x10 */
 

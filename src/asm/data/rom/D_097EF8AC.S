@@ -4,7 +4,7 @@ D_097EF8AC:
     .word F_080B7154+1, F_080B7188+1, F_080B71BC+1, F_080B7228+1
     .word F_080B71F0+1, F_080B7264+1, F_080B7260+1, F_080B729C+1
 table_17EF8DC:   @ _F_080B7790's 3-frame sprite animation (frame = u16 at SysState + 0x1FA / 5 % 3),
-                 @ 4 OBJ pieces per frame, tiles from 0x3A0 + 3 * frame
+    @ 4 OBJ pieces per frame, tiles from 0x3A0 + 3 * frame
     obj_frame 4
     obj_piece 0x00, 0, 0, 0, 0
     obj_piece 0x01, 3, 0, 1, 0

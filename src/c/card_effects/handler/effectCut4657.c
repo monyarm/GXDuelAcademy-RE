@@ -2,7 +2,15 @@
 
 // used only by cut card 4657 (Kunai with Chain); names from the Konami card id (YGOPRODeck)
 
-struct Struct0 { s32 field_0; union { u16 half; u8 byte; } field_4; };
+struct Struct0
+{
+    s32 field_0;
+    union
+    {
+        u16 half;
+        u8 byte;
+    } field_4;
+};
 s32 EffectCut4657(struct Struct0 *a0) {
     s16 v0;
     s16 v1;

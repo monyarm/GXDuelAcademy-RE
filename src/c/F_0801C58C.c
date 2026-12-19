@@ -2,7 +2,12 @@
 
 extern u32 UnkRam_020214E0;
 
-struct B { u8 a:5; u8 b:1; u8 c:2; };
+struct B
+{
+    u8 a:5;
+    u8 b:1;
+    u8 c:2;
+};
 void F_0801C58C(void) {
     u8 *p = (u8 *)&UnkRam_020214E0;
     F_0800EAC4(*(u16 *)(p + 2));

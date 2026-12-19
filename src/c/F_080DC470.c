@@ -2,7 +2,11 @@
 
 extern u32 IrqHandlerTable;
 
-struct Off0 { u8 _pad0[24]; s32 m24; };
+struct Off0
+{
+    u8 _pad0[24];
+    s32 m24;
+};
 void F_080DC470(void) {
     REG_IME = 0;
     REG_IE = 65503 & REG_IE;

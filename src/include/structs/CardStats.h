@@ -13,16 +13,16 @@ struct CardStats
 {
     u32 def:9;
     u32 atk:9;
-    u32 category:2;         /* categories.csv */
-    u32 race:5;             /* races.csv (21 trap, 22 spell) */
+    u32 category:2; /* categories.csv */
+    u32 race:5;     /* races.csv (21 trap, 22 spell) */
     u32 level:4;
-    u32 attribute:3;        /* attributes.csv */
+    u32 attribute:3; /* attributes.csv */
 }; /* size 0x4 */
 
 struct SpellTrapStats
 {
     u32 unk_0_0:17;
-    u32 subtype:3;          /* spelltrap_subtypes.csv */
+    u32 subtype:3; /* spelltrap_subtypes.csv */
     u32 race:5;
     u32 unk_0_25:7;
 }; /* size 0x4 */

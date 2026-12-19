@@ -3,8 +3,16 @@
 
 extern u32 UnkRam_02028240;
 
-struct Off0 { u8 _pad0[3]; u8 m3; };
-struct Off1 { u8 _pad0[2]; u16 m2; };
+struct Off0
+{
+    u8 _pad0[3];
+    u8 m3;
+};
+struct Off1
+{
+    u8 _pad0[2];
+    u16 m2;
+};
 void F_08091F14(void) {
     s32 v0;
     v0 = (u32)(((struct Off0 *)&DuelFieldState)->m3 << 29) >> 30;

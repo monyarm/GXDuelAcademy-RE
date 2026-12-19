@@ -1,6 +1,11 @@
 #include "global.h"
 
-struct R { u32 unk_0; u16 unk_4; u8 unk_6[6]; };
+struct R
+{
+    u32 unk_0;
+    u16 unk_4;
+    u8 unk_6[6];
+};
 extern struct R BaseMemoryAddr[];
 
 s32 F_080B7064(u16 a0) {

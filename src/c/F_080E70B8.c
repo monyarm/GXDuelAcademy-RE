@@ -1,6 +1,7 @@
 #include "global.h"
 
-typedef struct {
+typedef struct
+{
     u8 pad0[0x3856];
     u16 field_3856;
     u8 pad1[0x6184 - 0x3856 - 2];

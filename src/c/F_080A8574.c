@@ -3,7 +3,8 @@
 
 extern u8 UnkRam_0202B530;
 extern u8 UnkRam_0202B560;
-struct SW {
+struct SW
+{
     u8 pad0[1];
     u8 f1;
     u8 pad1[2];

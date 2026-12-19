@@ -1,6 +1,6 @@
 #include "global.h"
 
-u16 * F_080CF4C0(u16 *a0) {
+u16 *F_080CF4C0(u16 *a0) {
     u16 *v0;
     u32 v1;
     v0 = a0;

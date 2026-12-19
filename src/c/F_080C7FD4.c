@@ -3,7 +3,11 @@
 extern u8 BaseMemoryAddr;
 extern u32 UnkRam_02019D70;
 
-struct Off0 { u8 _pad0[1]; u8 m1; };
+struct Off0
+{
+    u8 _pad0[1];
+    u8 m1;
+};
 s32 F_080C7FD4(void) {
     s32 v0;
     if (((struct Off0 *)&UnkRam_02019D70)->m1 != 0) {

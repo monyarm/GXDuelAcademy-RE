@@ -1,6 +1,7 @@
 #include "global.h"
 
-typedef struct {
+typedef struct
+{
     u32 f00;
     u32 f04;
     u8 f08;
@@ -17,8 +18,7 @@ extern Unk54_t UnkRam_03001054[];
 
 void BiosRamReset(void);
 
-void F_080F223C(u8 *src, u8 *dst, s32 n)
-{
+void F_080F223C(u8 *src, u8 *dst, s32 n) {
     s32 i = n - 1;
 
     if (n != 0) {

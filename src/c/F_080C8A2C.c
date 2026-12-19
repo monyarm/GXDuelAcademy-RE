@@ -7,7 +7,8 @@ void FastClearMemory(void *, s32);
 s32 F_0807A050(u32);
 u16 F_080E6B7C(void);
 
-struct TimedDuelScreen_ {
+struct TimedDuelScreen_
+{
     u8 unk[0x4C];
 };
 extern struct TimedDuelScreen_ TimedDuelScreen_ asm("TimedDuelScreen");

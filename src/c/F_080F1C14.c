@@ -1,14 +1,17 @@
 #include "global.h"
 
-typedef union {
+typedef union
+{
     u32 w;
-    struct {
-        s32 lo : 30;
-        u32 hi : 2;
+    struct
+    {
+        s32 lo:30;
+        u32 hi:2;
     } b;
 } U32_30;
 
-typedef struct {
+typedef struct
+{
     u32 f00;
     u32 f04;
     u8 f08;
@@ -22,8 +25,7 @@ typedef struct {
 
 extern Unk54_t UnkRam_03001054[];
 
-void F_080F1C14(s32 a0, s32 a1, s32 a2)
-{
+void F_080F1C14(s32 a0, s32 a1, s32 a2) {
     Unk54_t *p;
     u32 mask;
     s32 v;

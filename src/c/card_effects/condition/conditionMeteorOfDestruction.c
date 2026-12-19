@@ -1,7 +1,11 @@
 #include "global.h"
 #include "structs/Duelist.h"
 
-struct Elem0 { s32 field_0; u8 _pad0[11012]; };
+struct Elem0
+{
+    s32 field_0;
+    u8 _pad0[11012];
+};
 s32 ConditionMeteorOfDestruction(u8 *a0) {
     struct Elem0 *p0;
     p0 = (struct Elem0 *)&Duelist;

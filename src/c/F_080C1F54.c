@@ -1,7 +1,6 @@
 #include "global.h"
 #include "structs/SysState.h"
 
-
 void F_080C1F54(void) {
     u16 *v0;
     s32 w0;

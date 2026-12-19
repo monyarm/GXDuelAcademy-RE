@@ -2,7 +2,11 @@
 
 extern u32 UnkRam_03002EC0;
 
-struct Off0 { u8 _pad0[36]; u16 m36; };
+struct Off0
+{
+    u8 _pad0[36];
+    u16 m36;
+};
 s32 F_080A3DD8(u16 *a0) {
     s32 v0;
     v0 = *a0;

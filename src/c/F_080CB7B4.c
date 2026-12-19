@@ -2,11 +2,12 @@
 
 #include "global.h"
 
-typedef struct {
+typedef struct
+{
     u8 pad0[0x4CE8];
-    u8 b0 : 2;
-    u8 x : 4;
-    u8 b1 : 2;
+    u8 b0:2;
+    u8 x:4;
+    u8 b1:2;
     u8 pad1[0x4DB8 - 0x4CE9];
     u8 flag1;
     u8 pad2[0x4DC4 - 0x4DB9];

@@ -1,11 +1,13 @@
 #include "global.h"
 
-typedef struct {
+typedef struct
+{
     u8 pad00[0xC];
     u16 unkC;
 } DObject;
 
-typedef struct {
+typedef struct
+{
     DObject *head;
     u32 pad04[2];
     DObject *slots[4];

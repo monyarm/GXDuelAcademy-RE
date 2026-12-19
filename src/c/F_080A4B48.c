@@ -1,7 +1,6 @@
 #include "global.h"
 #include "structs/SysState.h"
 
-
 s32 F_080A4B48(u32 a0) {
     s32 v0;
     s32 v1;

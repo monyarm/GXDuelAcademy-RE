@@ -250,15 +250,41 @@ ANON_FUNC = re.compile(r'_?F_[0-9A-Fa-f]{8}$')
 RAM_EQU = re.compile(r'^\s*\.equ\s+(\w+)\s*,\s*(0x0?[23][0-9A-Fa-f]{6})\b', re.M)
 STRUCT_FIELD = re.compile(r'^\s+(?:struct\s+)?\w+\s+\**(\w+)\s*(?:\[[^]]*\])?\s*(?::\s*\d+)?\s*;', re.M)
 
+# a function definition in src/c: return type and name at the start of a line, the
+# parameter list, then the opening brace (same line or the next)
+C_FUNC_DEF = re.compile(r'^[A-Za-z_][\w \t*]*?\b\w+\s*\(([^;{}]*?)\)\s*\{', re.M)
+PLACEHOLDER_ARG = re.compile(r'(?:a|arg|param_)\d+$')
+
+
+def c_params(text: str) -> list:
+    """Parameter names of the function definitions in a C source."""
+    out = []
+    for m in C_FUNC_DEF.finditer(text):
+        for p in m.group(1).split(','):
+            p = p.strip()
+            if p in ('', 'void', '...'):
+                continue
+            fp = re.search(r'\(\s*\*\s*(\w+)\s*\)', p)       # function pointer: void (*cb)(int)
+            name = fp.group(1) if fp else re.search(r'(\w+)\s*(?:\[[^]]*\])*$', p)
+            if name and not fp:
+                name = name.group(1)
+            if name:
+                out.append(name)
+    return out
+
 
 def name_stats() -> dict:
-    """Named vs placeholder: RAM addresses in const.inc (UnkRam_<ADDR> vs a real name) and
-    the fields of the src/include/structs headers (unk_<off> vs a real name), as [named, total]."""
+    """Named vs placeholder: RAM addresses in const.inc (UnkRam_<ADDR> vs a real name), the
+    fields of the src/include/structs headers (unk_<off> vs a real name) and the parameters of
+    the src/c functions (a0/arg0/param_1 vs a real name), as [named, total]."""
     ram = RAM_EQU.findall(open(os.path.join(paths.ASM_DIR, 'const.inc')).read())
     fields = [f for h in glob.glob(os.path.join(paths.SRC_DIR, 'include', 'structs', '*.h'))
               for f in STRUCT_FIELD.findall(open(h).read())]
+    args = [a for c in glob.glob(os.path.join(paths.SRC_DIR, 'c', '**', '*.c'), recursive=True)
+            for a in c_params(open(c).read())]
     return {'ram': [sum(not n.startswith('UnkRam_') for n, _ in ram), len(ram)],
-            'fields': [sum(not f.startswith('unk_') for f in fields), len(fields)]}
+            'fields': [sum(not f.startswith('unk_') for f in fields), len(fields)],
+            'args': [sum(not PLACEHOLDER_ARG.match(a) for a in args), len(args)]}
 
 
 def report(rep: dict, lit: dict, limit: int) -> str:
@@ -291,7 +317,8 @@ def report(rep: dict, lit: dict, limit: int) -> str:
             a, b = names[k]
             return f'{a}/{b} ({a / max(1, b) * 100:.3f}%)'
         out.append('Names    : ' + ', '.join(f'{label} {share(k)} (rest {rest})' for k, label, rest in (
-            ('functions', 'functions', 'F_<ADDR>'), ('ram', 'RAM', 'UnkRam_<ADDR>'), ('fields', 'struct fields', 'unk_<off>'))
+            ('functions', 'functions', 'F_<ADDR>'), ('ram', 'RAM', 'UnkRam_<ADDR>'), ('fields', 'struct fields', 'unk_<off>'),
+            ('args', 'C arguments', 'a<N>/arg<N>'))
             if k in names))
     if limit:
         out += ['', f'Undecoded regions ({"all" if limit == len(rep["regions"]) else f"top {limit}"}, '

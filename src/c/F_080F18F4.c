@@ -1,7 +1,11 @@
 #include "global.h"
 #include "structs/SoundDriver.h"
 
-struct Elem0 { u8 field_0; u8 _pad0[3]; };
+struct Elem0
+{
+    u8 field_0;
+    u8 _pad0[3];
+};
 void F_080F18F4(u32 a0, u32 a1, u32 a2) {
     u8 *p0;
     p0 = (u8 *)&SoundDriver;

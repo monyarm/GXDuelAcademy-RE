@@ -2,14 +2,16 @@
 
 // name: low confidence, shared by Golem Sentry; Guardian Statue; Medusa Worm; Swarm of Scarabs
 
-typedef struct {
+typedef struct
+{
     u32 field_0;
     u32 field_4;
     s8 field_8;
     u8 pad[3];
 } Unk_08055A30;
 
-typedef struct {
+typedef struct
+{
     u8 field_0;
     u8 field_1;
 } Unk_08057FBC;

@@ -5,9 +5,22 @@ extern u32 UnkRam_0200A200;
 extern s32 debug_duelists_table[];
 extern s32 font_desc_glyphs[];
 
-struct Off0 { u8 _pad0[8]; u8 m8; };
-struct Off1 { u8 _pad0[2]; u16 m2; };
-struct Struct0 { u8 _pad0[4]; s32 field_4; u8 field_8; };
+struct Off0
+{
+    u8 _pad0[8];
+    u8 m8;
+};
+struct Off1
+{
+    u8 _pad0[2];
+    u16 m2;
+};
+struct Struct0
+{
+    u8 _pad0[4];
+    s32 field_4;
+    u8 field_8;
+};
 void F_080E75E0(void) {
     s32 v0;
     F_080DEE70(16, 4);

@@ -1,8 +1,11 @@
 #include "global.h"
 #include "structs/TimedDuelScreen.h"
 
-
-struct Off0 { u8 _pad0[22]; u8 m22; };
+struct Off0
+{
+    u8 _pad0[22];
+    u8 m22;
+};
 void F_080EA7DC(void) {
     s32 v0;
     s32 v1;

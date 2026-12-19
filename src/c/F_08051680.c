@@ -1,7 +1,12 @@
 #include "global.h"
 
 extern u8 LifePoints;
-struct P15 { u16 pad[0x12]; u16 card : 15; u16 rest : 1; };
+struct P15
+{
+    u16 pad[0x12];
+    u16 card:15;
+    u16 rest:1;
+};
 
 void F_0801ABF0(s32, s32);
 void F_080220D4(s32);

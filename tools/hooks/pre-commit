@@ -1,5 +1,31 @@
 #!/bin/sh
-# Refresh the coverage block of README.md (tools/coverage.py --readme) and
-# stage it with the commit.  Enable with `make hooks`.
+# Format the staged C (clang-format) and assembly (tools/asmfmt.py) sources, then
+# refresh the coverage block of README.md (tools/coverage.py --readme) and stage
+# both with the commit.  Enable with `make hooks`.
+#
+# A file with unstaged changes is not formatted (re-adding it would commit those
+# changes too); it is listed so `make format` can be run on it.
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+partial=$(git diff --name-only)
+for f in $staged; do
+    case "$f" in
+        src/include/gba_bits.h) continue ;;
+        src/c/*.c|src/include/*.h) tool=c ;;
+        src/asm/*.S|src/asm/*.s|src/asm/*.inc) tool=asm ;;
+        *) continue ;;
+    esac
+    if printf '%s\n' "$partial" | grep -qxF "$f"; then
+        echo "pre-commit: $f has unstaged changes, not formatted" >&2
+        continue
+    fi
+    if [ "$tool" = c ]; then
+        clang-format -i "$f" || exit 1
+    else
+        python3 tools/asmfmt.py "$f" > /dev/null || exit 1
+    fi
+    git add "$f"
+done
+
 python3 tools/coverage.py --readme README.md > /dev/null || exit 1
 git add README.md

@@ -2,26 +2,30 @@
 
 s32 DialogUpdateAndCheckBusy(void);
 
-typedef struct {
+typedef struct
+{
     u8 pad[0x26];
     u16 f26;
 } UnkRam03002EC0T;
 
 extern UnkRam03002EC0T UnkRam_03002EC0;
 
-typedef struct {
+typedef struct
+{
     u8 pad[0x1A4];
-    union {
+    union
+    {
         u8 raw;
-        struct {
-            u8 b0 : 1;
-            u8 b1 : 1;
-            u8 b2 : 1;
-            u8 b3 : 1;
-            u8 b4 : 1;
-            u8 b5 : 1;
-            u8 b6 : 1;
-            u8 b7 : 1;
+        struct
+        {
+            u8 b0:1;
+            u8 b1:1;
+            u8 b2:1;
+            u8 b3:1;
+            u8 b4:1;
+            u8 b5:1;
+            u8 b6:1;
+            u8 b7:1;
         } bits;
     } f;
 } UnkRam030030D0T;

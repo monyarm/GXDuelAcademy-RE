@@ -1,11 +1,12 @@
 #include "global.h"
 #include "structs/CardListData.h"
 
-typedef struct {
+typedef struct
+{
     u8 pad[0xE188];
-    u16 b0 : 3;
-    u16 idx : 8;
-    u16 b1 : 5;
+    u16 b0:3;
+    u16 idx:8;
+    u16 b1:5;
 } CardListDataIdx_t;
 extern CardListDataIdx_t CardListData_ asm("CardListData");
 extern u32 D_097EDDEC[];

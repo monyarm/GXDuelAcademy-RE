@@ -1,7 +1,8 @@
 #include "global.h"
 
 /* identical to F_080E70B8 (matched), with its names changed by decompdecomp */
-typedef struct {
+typedef struct
+{
     u8 pad0[0x3856];
     u16 field_3856;
     u8 pad1[0x6184 - 0x3856 - 2];

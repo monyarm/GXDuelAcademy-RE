@@ -1,10 +1,11 @@
 #include "global.h"
 #include "structs/DuelState.h"
 
-typedef struct {
-    u8 b0 : 4;
-    u8 flag : 1;
-    u8 b1 : 3;
+typedef struct
+{
+    u8 b0:4;
+    u8 flag:1;
+    u8 b1:3;
 } DuelFlags;
 
 extern u8 DuelState_[] asm("DuelState");
@@ -22,20 +23,19 @@ void F_0800AF48(void) {
     b = m >> 8;
     val = *(u32 *)(DuelState_ + 8);
     p = DuelState_;
-    if (a == 0)
-        goto clear;
+    if (a == 0) goto clear;
     switch (p[0xE]) {
-    case 0:
-        F_08098A48();
-        p[0xE]++;
-        break;
-    case 1:
-        if (F_08098FA4(val, a, b) != 0) {
+        case 0:
+            F_08098A48();
             p[0xE]++;
-        }
-        break;
-    default:
-        goto clear;
+            break;
+        case 1:
+            if (F_08098FA4(val, a, b) != 0) {
+                p[0xE]++;
+            }
+            break;
+        default:
+            goto clear;
     }
     return;
 clear:

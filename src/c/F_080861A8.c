@@ -25,18 +25,18 @@ void F_080861A8(void) {
     s32 type = (((u32)p[4]) << 20) >> 20;
 
     switch (type) {
-    case 7:
-        F_08088760();
-        break;
-    case 0:
-    case 8:
-    case 9:
-        break;
-    default:
-        if (0x7FE & p[0]) {
-            F_08088B58();
-        }
-        break;
+        case 7:
+            F_08088760();
+            break;
+        case 0:
+        case 8:
+        case 9:
+            break;
+        default:
+            if (0x7FE & p[0]) {
+                F_08088B58();
+            }
+            break;
     }
 }
 

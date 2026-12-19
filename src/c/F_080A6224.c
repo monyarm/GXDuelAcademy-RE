@@ -1,6 +1,5 @@
 #include "global.h"
 
-
 void F_080A6224(u32 a0, u16 a1) {
     u32 v0;
     u16 *v1;

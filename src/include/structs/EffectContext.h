@@ -21,7 +21,7 @@ struct EffectContext
     u32 unk_7BC_10:8;
     u32 unk_7BC_18:14;
     u8 unk_7C0[0x6];
-    u8 unk_7C6;             /* current effect id */
+    u8 unk_7C6; /* current effect id */
     u8 unk_7C7[0xD];
     u32 unk_7D4;
     u8 unk_7D8_0:7;

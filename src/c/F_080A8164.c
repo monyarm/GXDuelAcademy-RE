@@ -7,16 +7,18 @@ extern u8 UnkRam_0202B560;
 extern u8 ScreenWork_[] asm("ScreenWork");
 extern u8 BaseMemoryAddr[];
 
-struct SS {
+struct SS
+{
     u8 pad[0x1D4];
     s32 f1D4;
 };
 extern struct SS SysState_ asm("SysState");
 
-struct SB {
+struct SB
+{
     u8 pad[2];
-    u8 lo : 4;
-    u8 hi : 4;
+    u8 lo:4;
+    u8 hi:4;
 };
 
 s32 F_0800457C(s32, s32, s32, s32, s32);

@@ -3,7 +3,14 @@
 extern s32 D_097F3AD0[];
 extern u32 UnkRam_02019E60;
 
-struct Off0 { u8 _pad0[1]; u8 m1; u8 _pad1[1]; u8 m3; u8 m4; };
+struct Off0
+{
+    u8 _pad0[1];
+    u8 m1;
+    u8 _pad1[1];
+    u8 m3;
+    u8 m4;
+};
 s32 F_080DB3F8(void) {
     s32 v0;
     v0 = D_097F3AD0[((struct Off0 *)&UnkRam_02019E60)->m1];

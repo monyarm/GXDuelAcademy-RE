@@ -8,8 +8,7 @@ s32 __modsi3(s32 a0, s32 a1);
 
 void F_080E089C(s32 a0, s32 a1, s32 a2, s32 a3);
 
-void F_080E08DC(s32 a0, s32 a1, s32 a2, s32 a3)
-{
+void F_080E08DC(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 r5 = a0;
     s32 r7 = a1;
     s32 r4 = a3;
@@ -21,7 +20,8 @@ void F_080E08DC(s32 a0, s32 a1, s32 a2, s32 a3)
     } while (r4 != 0);
 }
 
-typedef struct {
+typedef struct
+{
     u8 pad0[0x10];
     u8 flags;
     u8 pad11[3];

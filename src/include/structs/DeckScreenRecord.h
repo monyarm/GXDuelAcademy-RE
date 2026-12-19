@@ -5,7 +5,7 @@
 struct DeckScreenRecord
 {
     u8 flags;
-    char name[67];          /* Shift-JIS, zero-padded */
+    char name[67]; /* Shift-JIS, zero-padded */
     void *handler;
 }; /* size 0x48 */
 

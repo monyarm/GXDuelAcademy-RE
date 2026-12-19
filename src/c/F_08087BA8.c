@@ -1,13 +1,14 @@
 #include "global.h"
 #include "structs/CardListParams.h"
 
-typedef struct {
+typedef struct
+{
     u16 f0;
     u16 f1;
     u16 f2;
     u16 f3;
-    u16 type : 12;
-    u16 rest : 4;
+    u16 type:12;
+    u16 rest:4;
 } CardListParamsT;
 
 extern CardListParamsT CardListParams_ asm("CardListParams");
@@ -21,16 +22,16 @@ u16 F_08087BA8(void) {
     s32 v;
 
     switch (type) {
-    case 7:
-        v = F_08088850();
-        break;
-    case 8:
-    case 9:
-        v = F_08088AB4();
-        break;
-    default:
-        v = F_08089524();
-        break;
+        case 7:
+            v = F_08088850();
+            break;
+        case 8:
+        case 9:
+            v = F_08088AB4();
+            break;
+        default:
+            v = F_08089524();
+            break;
     }
     return (u16)v;
 }

@@ -7,8 +7,7 @@ s32 F_080E22EC(s32 a0);
 
 void F_080E2304(s32 a0);
 
-void ReplaceStringInTemplate(u8 *dst, u8 *src, u8 *ins)
-{
+void ReplaceStringInTemplate(u8 *dst, u8 *src, u8 *ins) {
     while (*src != 0) {
         if (*src == 0x40 && src[2] == 0x25 && src[3] == 0x73) {
             *dst = 0;

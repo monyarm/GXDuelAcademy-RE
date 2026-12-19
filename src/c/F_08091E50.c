@@ -2,7 +2,8 @@
 #include "structs/DuelFieldState.h"
 
 /* identical to F_08091E10 (matched), with its names changed by decompdecomp */
-struct DFS {
+struct DFS
+{
     u8 pad0[3];
     u8 m3;
     u8 pad1[0x27];
@@ -10,7 +11,8 @@ struct DFS {
 };
 extern struct DFS DuelFieldState_ asm("DuelFieldState");
 
-struct PDD {
+struct PDD
+{
     u8 pad0[0x1B];
     u8 f1B;
     u8 f1C;
@@ -35,17 +37,17 @@ u16 F_08091E50(void) {
     var_r1 = 0;
     temp_r0 = (u32)(DuelFieldState_.m3 << 29) >> 30;
     switch (temp_r0) {
-    case 0:
-        var_r0 = F_0807D41C();
-        break;
-    case 1:
-        var_r0 = F_0807B3B4();
-        break;
-    case 2:
-        var_r0 = F_0807FEB4();
-        break;
-    default:
-        goto done;
+        case 0:
+            var_r0 = F_0807D41C();
+            break;
+        case 1:
+            var_r0 = F_0807B3B4();
+            break;
+        case 2:
+            var_r0 = F_0807FEB4();
+            break;
+        default:
+            goto done;
     }
     var_r1 = var_r0;
 done:

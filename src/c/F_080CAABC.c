@@ -3,7 +3,11 @@
 extern u8 BaseMemoryAddr;
 extern u32 UnkRam_02019DB0;
 
-struct Off0 { u8 _pad0[1]; u8 m1; };
+struct Off0
+{
+    u8 _pad0[1];
+    u8 m1;
+};
 s32 F_080CAABC(void) {
     s32 v0;
     F_080CA2F8();

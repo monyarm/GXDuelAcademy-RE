@@ -7,20 +7,23 @@ s32 F_0801F400(void);
 extern u8 UnkRam_020214E0[];
 extern u8 LifePoints[];
 
-struct Unk19EE0 {
+struct Unk19EE0
+{
     u8 pad[0xC];
     u16 val;
 };
 extern struct Unk19EE0 UnkRam_02019EE0;
 
-struct BitCounter {
-    u8 count : 7;
-    u8 flag : 1;
+struct BitCounter
+{
+    u8 count:7;
+    u8 flag:1;
 };
-struct BitFlag {
-    u8 a : 5;
-    u8 flag : 1;
-    u8 b : 2;
+struct BitFlag
+{
+    u8 a:5;
+    u8 flag:1;
+    u8 b:2;
 };
 
 void F_0801F304(void);

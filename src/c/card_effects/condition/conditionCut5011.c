@@ -2,7 +2,14 @@
 
 // used only by cut card 5011 (Seal of the Ancients); names from the Konami card id (YGOPRODeck)
 
-struct Struct0 { union { u16 half; u8 byte; } field_0; };
+struct Struct0
+{
+    union
+    {
+        u16 half;
+        u8 byte;
+    } field_0;
+};
 s32 ConditionCut5011(struct Struct0 *a0) {
     s32 v0;
     s32 v1;

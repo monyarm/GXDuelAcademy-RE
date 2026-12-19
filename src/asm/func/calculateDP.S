@@ -6,76 +6,76 @@
 #define STAT_INDEX r6
 #define EVENT_BASE r8
 CalculateDP:
-    push {r4, r5, r6, r7, lr}
-    mov r7, sl
-    mov r6, r9
-    mov r5, r8
-    push {r5, r6, r7}
-    sub sp, #256
-    movs DP_REWARD, #0
-    movs DP_WORK, #0
-    movs r0, #0
-    bl F_08089794
-    ldr r0, [pc, #144]
-    mov r8, r0
-    ldr r0, [pc, #144]
-    add r0, r8
-    ldrh r0, [r0, #0]
-    cmp r0, #64
-    bne .L_MainBranch
-    ldr r0, [pc, #136]
-    ldr DP_REWARD, [r0, #0]
-    ldr DP_WORK, [pc, #136]
-    ldr r4, [pc, #140]
-    movs r0, #10
-    movs r1, #2
-    add r2, r5, #0
-    add r3, r4, #0
-    bl F_080E03B8
-    movs r0, #10
-    movs r1, #2
-    movs r2, #8
-    add r3, r4, #0
-    bl F_080E03B8
-    movs r0, #206
-    movs r1, #14
-    add r2, r5, #0
-    add r3, r7, #0
-    bl F_080E089C
-    movs r0, #206
-    movs r1, #14
-    movs r2, #1
-    add r3, r7, #0
-    bl F_080E089C
-    bl F_080897FC
-    bl F_08089850
-    ldr r2, [pc, #84]
-    ldr r1, [pc, #88]
-    add r4, r4, r1
-    movs r0, #2
-    movs r1, #8
-    add r3, r4, #0
-    bl F_080E03B8
-    movs r0, #2
-    movs r1, #8
-    movs r2, #7
-    add r3, r4, #0
-    bl F_080E03B8
-    movs r0, #192
-    movs r1, #20
-    add r2, r5, #0
-    add r3, r7, #0
-    bl F_080E089C
-    movs r0, #192
-    movs r1, #20
-    movs r2, #1
-    add r3, r7, #0
-    bl F_080E089C
-    bl F_080898CC
-    add r0, r7, #0
-    bl IncrementDP
-    movs r0, #28
-    b .L_MainExit
+    push	{r4, r5, r6, r7, lr}
+    mov	r7, sl
+    mov	r6, r9
+    mov	r5, r8
+    push	{r5, r6, r7}
+    sub	sp, #256
+    movs	DP_REWARD, #0
+    movs	DP_WORK, #0
+    movs	r0, #0
+    bl	F_08089794
+    ldr	r0, [pc, #144]
+    mov	r8, r0
+    ldr	r0, [pc, #144]
+    add	r0, r8
+    ldrh	r0, [r0, #0]
+    cmp	r0, #64
+    bne	.L_MainBranch
+    ldr	r0, [pc, #136]
+    ldr	DP_REWARD, [r0, #0]
+    ldr	DP_WORK, [pc, #136]
+    ldr	r4, [pc, #140]
+    movs	r0, #10
+    movs	r1, #2
+    add	r2, r5, #0
+    add	r3, r4, #0
+    bl	F_080E03B8
+    movs	r0, #10
+    movs	r1, #2
+    movs	r2, #8
+    add	r3, r4, #0
+    bl	F_080E03B8
+    movs	r0, #206
+    movs	r1, #14
+    add	r2, r5, #0
+    add	r3, r7, #0
+    bl	F_080E089C
+    movs	r0, #206
+    movs	r1, #14
+    movs	r2, #1
+    add	r3, r7, #0
+    bl	F_080E089C
+    bl	F_080897FC
+    bl	F_08089850
+    ldr	r2, [pc, #84]
+    ldr	r1, [pc, #88]
+    add	r4, r4, r1
+    movs	r0, #2
+    movs	r1, #8
+    add	r3, r4, #0
+    bl	F_080E03B8
+    movs	r0, #2
+    movs	r1, #8
+    movs	r2, #7
+    add	r3, r4, #0
+    bl	F_080E03B8
+    movs	r0, #192
+    movs	r1, #20
+    add	r2, r5, #0
+    add	r3, r7, #0
+    bl	F_080E089C
+    movs	r0, #192
+    movs	r1, #20
+    movs	r2, #1
+    add	r3, r7, #0
+    bl	F_080E089C
+    bl	F_080898CC
+    add	r0, r7, #0
+    bl	IncrementDP
+    movs	r0, #28
+    b	.L_MainExit
     @ literal pool/table at 0x08AFE2
     .hword 0x0000
     .word SysState
@@ -86,31 +86,31 @@ CalculateDP:
     .word 0x00002001
     .word 0xFFFFFDE8
 .L_MainBranch:
-    ldr r2, [pc, #52]
-    ldr r4, [pc, #56]
-    movs r0, #10
-    movs r1, #2
-    add r3, r4, #0
-    bl F_080E03B8
-    movs r0, #10
-    movs r1, #2
-    movs r2, #8
-    add r3, r4, #0
-    bl F_080E03B8
-    movs r6, #14
-    ldr r0, [pc, #32]
-    add r0, r8
-    ldrb r0, [r0, #0]
-    lsl r0, r0, #27
-    lsr r0, r0, #29
-    sub r0, #1
-    cmp r0, #4
-    bhi .L_RewardContinue
-    lsl r0, r0, #2
-    ldr r1, [pc, #20]
-    add r0, r0, r1
-    ldr r0, [r0, #0]
-    mov pc, r0
+    ldr	r2, [pc, #52]
+    ldr	r4, [pc, #56]
+    movs	r0, #10
+    movs	r1, #2
+    add	r3, r4, #0
+    bl	F_080E03B8
+    movs	r0, #10
+    movs	r1, #2
+    movs	r2, #8
+    add	r3, r4, #0
+    bl	F_080E03B8
+    movs	r6, #14
+    ldr	r0, [pc, #32]
+    add	r0, r8
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #27
+    lsr	r0, r0, #29
+    sub	r0, #1
+    cmp	r0, #4
+    bhi	.L_RewardContinue
+    lsl	r0, r0, #2
+    ldr	r1, [pc, #20]
+    add	r0, r0, r1
+    ldr	r0, [r0, #0]
+    mov	pc, r0
     @ literal pool/table at 0x08B036
     .hword 0x0000
     .word 0x00002007
@@ -124,79 +124,79 @@ CalculateDP:
     .word CalculateDP + 0x164
     .word CalculateDP + 0x17C
 .L_Case30:
-    ldr r3, [pc, #12]
-    movs r0, #30
-    add r1, r6, #0
-    movs r2, #7
-    bl F_080E03B8
-    add r7, #100
-    b .L_RewardContinue
+    ldr	r3, [pc, #12]
+    movs	r0, #30
+    add	r1, r6, #0
+    movs	r2, #7
+    bl	F_080E03B8
+    add	r7, #100
+    b	.L_RewardContinue
     @ literal pool/table at 0x08B06C
     .word str_your_opponent_has_0_lp
 .L_Case30Alt:
-    ldr r3, [pc, #16]
-    movs r0, #30
-    add r1, r6, #0
-    movs r2, #7
-    bl F_080E03B8
-    movs r2, #250
-    lsl r2, r2, #1
-    b .L_RewardScale
+    ldr	r3, [pc, #16]
+    movs	r0, #30
+    add	r1, r6, #0
+    movs	r2, #7
+    bl	F_080E03B8
+    movs	r2, #250
+    lsl	r2, r2, #1
+    b	.L_RewardScale
     @ literal pool/table at 0x08B082
     .hword 0x0000
     .word str_your_opponent_s_deck_is_empty
 .L_CaseRandom:
-    ldr r0, [pc, #16]
-    bl F_080DD72C
-    lsl r0, r0, #16
-    lsr r5, r0, #16
-    movs r0, #250
-    lsl r0, r0, #1
-    add r7, r7, r0
-    b .L_RewardContinue
+    ldr	r0, [pc, #16]
+    bl	F_080DD72C
+    lsl	r0, r0, #16
+    lsr	r5, r0, #16
+    movs	r0, #250
+    lsl	r0, r0, #1
+    add	r7, r7, r0
+    b	.L_RewardContinue
     @ literal pool/table at 0x08B09A
     .hword 0x0000
     .word 0x00000FBB
 .L_CaseBonus:
-    ldr r0, [pc, #12]
-    bl F_080DD72C
-    lsl r0, r0, #16
-    lsr r5, r0, #16
-    ldr r1, [pc, #8]
-    add r7, r7, r1
-    b .L_RewardContinue
+    ldr	r0, [pc, #12]
+    bl	F_080DD72C
+    lsl	r0, r0, #16
+    lsr	r5, r0, #16
+    ldr	r1, [pc, #8]
+    add	r7, r7, r1
+    b	.L_RewardContinue
     @ literal pool/table at 0x08B0B0
     .word 0x00001468
     .word 0x00000BB8
 .L_CaseScaled:
-    ldr r0, [pc, #52]
-    bl F_080DD72C
-    lsl r0, r0, #16
-    lsr r5, r0, #16
-    movs r2, #250
-    lsl r2, r2, #2
+    ldr	r0, [pc, #52]
+    bl	F_080DD72C
+    lsl	r0, r0, #16
+    lsr	r5, r0, #16
+    movs	r2, #250
+    lsl	r2, r2, #2
 .L_RewardScale:
-    add r7, r7, r2
+    add	r7, r7, r2
 .L_RewardContinue:
-    cmp r5, #0
-    beq .L_StatUpdate
-    ldr r0, [pc, #36]
-    ldrh r0, [r0, #0]
-    lsr r0, r0, #8
-    cmp r0, #74
-    bne .L_EventText
-    ldr r1, [pc, #32]
-    movs r0, #1
-    ldrb r1, [r1, #1]
-    and r0, r1
-    cmp r0, #0
-    beq .L_EventText
-    ldr r1, [pc, #24]
-    lsl r0, r5, #2
-    add r0, r0, r1
-    ldr r1, [r0, #0]
-    ldr r0, [pc, #20]
-    b .L_EventTextApply
+    cmp	r5, #0
+    beq	.L_StatUpdate
+    ldr	r0, [pc, #36]
+    ldrh	r0, [r0, #0]
+    lsr	r0, r0, #8
+    cmp	r0, #74
+    bne	.L_EventText
+    ldr	r1, [pc, #32]
+    movs	r0, #1
+    ldrb	r1, [r1, #1]
+    and	r0, r1
+    cmp	r0, #0
+    beq	.L_EventText
+    ldr	r1, [pc, #24]
+    lsl	r0, r5, #2
+    add	r0, r0, r1
+    ldr	r1, [r0, #0]
+    ldr	r0, [pc, #20]
+    b	.L_EventTextApply
     @ literal pool/table at 0x08B0EE
     .hword 0x0000
     .word 0x0000169C
@@ -205,258 +205,258 @@ CalculateDP:
     .word card_name_offsets_jp
     .word card_names_jp
 .L_EventText:
-    ldr r1, [pc, #552]
-    lsl r0, r5, #2
-    add r0, r0, r1
-    ldr r1, [r0, #0]
-    ldr r0, [pc, #548]
+    ldr	r1, [pc, #552]
+    lsl	r0, r5, #2
+    add	r0, r0, r1
+    ldr	r1, [r0, #0]
+    ldr	r0, [pc, #548]
 .L_EventTextApply:
-    add r3, r1, r0
-    movs r0, #30
-    add r1, r6, #0
-    movs r2, #7
-    bl F_080E03B8
+    add	r3, r1, r0
+    movs	r0, #30
+    add	r1, r6, #0
+    movs	r2, #7
+    bl	F_080E03B8
 .L_StatUpdate:
-    ldr r0, [pc, #540]
-    mov r9, r0
-    movs r0, #206
-    add r1, r6, #0
-    mov r2, r9
-    add r3, r7, #0
-    bl F_080E089C
-    movs r0, #206
-    add r1, r6, #0
-    movs r2, #1
-    add r3, r7, #0
-    bl F_080E089C
-    add r6, #14
-    ldr r1, [pc, #512]
-    mov sl, r1
-    ldr r2, [pc, #512]
-    add r2, sl
-    mov r8, r2
-    ldr r0, [r2, #0]
-    cmp r0, #0
-    beq .L_StatLoopNext
-    movs r1, #100
-    bl __udivsi3
-    add r4, r0, #0
-    add r7, r7, r4
-    ldr r5, [pc, #496]
-    movs r0, #10
-    add r1, r6, #0
-    mov r2, r9
-    add r3, r5, #0
-    bl F_080E03B8
-    movs r0, #10
-    add r1, r6, #0
-    movs r2, #8
-    add r3, r5, #0
-    bl F_080E03B8
-    add r6, #12
-    movs r0, #206
-    add r1, r6, #0
-    mov r2, r9
-    add r3, r4, #0
-    bl F_080E089C
-    movs r0, #206
-    add r1, r6, #0
-    movs r2, #1
-    add r3, r4, #0
-    bl F_080E089C
-    add r0, r4, #0
-    movs r1, #10
-    bl F_08089990
-    movs r1, #198
-    lsl r0, r0, #24
-    lsr r0, r0, #24
-    sub r4, r1, r0
-    ldr r3, [pc, #432]
-    add r0, r4, #0
-    add r1, r6, #0
-    movs r2, #7
-    bl F_080E03B8
-    sub r4, #24
-    mov r0, r8
-    ldr r3, [r0, #0]
-    add r0, r4, #0
-    add r1, r6, #0
-    mov r2, r9
-    bl F_080E089C
-    mov r1, r8
-    ldr r3, [r1, #0]
-    add r0, r4, #0
-    add r1, r6, #0
-    movs r2, #2
-    bl F_080E089C
-    add r6, #14
+    ldr	r0, [pc, #540]
+    mov	r9, r0
+    movs	r0, #206
+    add	r1, r6, #0
+    mov	r2, r9
+    add	r3, r7, #0
+    bl	F_080E089C
+    movs	r0, #206
+    add	r1, r6, #0
+    movs	r2, #1
+    add	r3, r7, #0
+    bl	F_080E089C
+    add	r6, #14
+    ldr	r1, [pc, #512]
+    mov	sl, r1
+    ldr	r2, [pc, #512]
+    add	r2, sl
+    mov	r8, r2
+    ldr	r0, [r2, #0]
+    cmp	r0, #0
+    beq	.L_StatLoopNext
+    movs	r1, #100
+    bl	__udivsi3
+    add	r4, r0, #0
+    add	r7, r7, r4
+    ldr	r5, [pc, #496]
+    movs	r0, #10
+    add	r1, r6, #0
+    mov	r2, r9
+    add	r3, r5, #0
+    bl	F_080E03B8
+    movs	r0, #10
+    add	r1, r6, #0
+    movs	r2, #8
+    add	r3, r5, #0
+    bl	F_080E03B8
+    add	r6, #12
+    movs	r0, #206
+    add	r1, r6, #0
+    mov	r2, r9
+    add	r3, r4, #0
+    bl	F_080E089C
+    movs	r0, #206
+    add	r1, r6, #0
+    movs	r2, #1
+    add	r3, r4, #0
+    bl	F_080E089C
+    add	r0, r4, #0
+    movs	r1, #10
+    bl	F_08089990
+    movs	r1, #198
+    lsl	r0, r0, #24
+    lsr	r0, r0, #24
+    sub	r4, r1, r0
+    ldr	r3, [pc, #432]
+    add	r0, r4, #0
+    add	r1, r6, #0
+    movs	r2, #7
+    bl	F_080E03B8
+    sub	r4, #24
+    mov	r0, r8
+    ldr	r3, [r0, #0]
+    add	r0, r4, #0
+    add	r1, r6, #0
+    mov	r2, r9
+    bl	F_080E089C
+    mov	r1, r8
+    ldr	r3, [r1, #0]
+    add	r0, r4, #0
+    add	r1, r6, #0
+    movs	r2, #2
+    bl	F_080E089C
+    add	r6, #14
 .L_StatLoopNext:
-    ldr r2, [pc, #392]
-    add r2, sl
-    mov r8, r2
-    ldr r0, [r2, #0]
-    cmp r0, #0
-    beq .L_EventNext
-    movs r1, #100
-    bl __udivsi3
-    add r4, r0, #0
-    add r7, r7, r4
-    ldr r5, [pc, #372]
-    movs r0, #10
-    add r1, r6, #0
-    mov r2, r9
-    add r3, r5, #0
-    bl F_080E03B8
-    movs r0, #10
-    add r1, r6, #0
-    movs r2, #8
-    add r3, r5, #0
-    bl F_080E03B8
-    add r6, #12
-    movs r0, #206
-    add r1, r6, #0
-    mov r2, r9
-    add r3, r4, #0
-    bl F_080E089C
-    movs r0, #206
-    add r1, r6, #0
-    movs r2, #1
-    add r3, r4, #0
-    bl F_080E089C
-    add r0, r4, #0
-    movs r1, #10
-    bl F_08089990
-    movs r1, #198
-    lsl r0, r0, #24
-    lsr r0, r0, #24
-    sub r4, r1, r0
-    ldr r3, [pc, #296]
-    add r0, r4, #0
-    add r1, r6, #0
-    movs r2, #7
-    bl F_080E03B8
-    sub r4, #24
-    mov r0, r8
-    ldr r3, [r0, #0]
-    add r0, r4, #0
-    add r1, r6, #0
-    mov r2, r9
-    bl F_080E089C
-    mov r1, r8
-    ldr r3, [r1, #0]
-    add r0, r4, #0
-    add r1, r6, #0
-    movs r2, #2
-    bl F_080E089C
-    add r6, #14
+    ldr	r2, [pc, #392]
+    add	r2, sl
+    mov	r8, r2
+    ldr	r0, [r2, #0]
+    cmp	r0, #0
+    beq	.L_EventNext
+    movs	r1, #100
+    bl	__udivsi3
+    add	r4, r0, #0
+    add	r7, r7, r4
+    ldr	r5, [pc, #372]
+    movs	r0, #10
+    add	r1, r6, #0
+    mov	r2, r9
+    add	r3, r5, #0
+    bl	F_080E03B8
+    movs	r0, #10
+    add	r1, r6, #0
+    movs	r2, #8
+    add	r3, r5, #0
+    bl	F_080E03B8
+    add	r6, #12
+    movs	r0, #206
+    add	r1, r6, #0
+    mov	r2, r9
+    add	r3, r4, #0
+    bl	F_080E089C
+    movs	r0, #206
+    add	r1, r6, #0
+    movs	r2, #1
+    add	r3, r4, #0
+    bl	F_080E089C
+    add	r0, r4, #0
+    movs	r1, #10
+    bl	F_08089990
+    movs	r1, #198
+    lsl	r0, r0, #24
+    lsr	r0, r0, #24
+    sub	r4, r1, r0
+    ldr	r3, [pc, #296]
+    add	r0, r4, #0
+    add	r1, r6, #0
+    movs	r2, #7
+    bl	F_080E03B8
+    sub	r4, #24
+    mov	r0, r8
+    ldr	r3, [r0, #0]
+    add	r0, r4, #0
+    add	r1, r6, #0
+    mov	r2, r9
+    bl	F_080E089C
+    mov	r1, r8
+    ldr	r3, [r1, #0]
+    add	r0, r4, #0
+    add	r1, r6, #0
+    movs	r2, #2
+    bl	F_080E089C
+    add	r6, #14
 .L_EventNext:
-    ldr r2, [pc, #264]
-    add r2, sl
-    mov r8, r2
-    ldrh r0, [r2, #0]
-    cmp r0, #0
-    beq .L_EventDone
-    movs r0, #50
-    ldrh r1, [r2, #0]
-    add r5, r1, #0
-    mul r5, r0
-    ldr r4, [pc, #248]
-    movs r0, #10
-    add r1, r6, #0
-    mov r2, r9
-    add r3, r4, #0
-    bl F_080E03B8
-    movs r0, #10
-    add r1, r6, #0
-    movs r2, #8
-    add r3, r4, #0
-    bl F_080E03B8
-    add r6, #12
-    movs r0, #206
-    add r1, r6, #0
-    mov r2, r9
-    add r3, r5, #0
-    bl F_080E089C
-    movs r0, #206
-    add r1, r6, #0
-    movs r2, #1
-    add r3, r5, #0
-    bl F_080E089C
-    add r0, r5, #0
-    movs r1, #10
-    bl F_08089990
-    movs r1, #198
-    lsl r0, r0, #24
-    lsr r0, r0, #24
-    sub r4, r1, r0
-    ldr r3, [pc, #164]
-    add r0, r4, #0
-    add r1, r6, #0
-    movs r2, #7
-    bl F_080E03B8
-    sub r4, #24
-    mov r2, r8
-    ldrh r3, [r2, #0]
-    add r0, r4, #0
-    add r1, r6, #0
-    mov r2, r9
-    bl F_080E089C
-    mov r0, r8
-    ldrh r3, [r0, #0]
-    add r0, r4, #0
-    add r1, r6, #0
-    movs r2, #2
-    bl F_080E089C
-    add r6, #14
-    add r7, r7, r5
+    ldr	r2, [pc, #264]
+    add	r2, sl
+    mov	r8, r2
+    ldrh	r0, [r2, #0]
+    cmp	r0, #0
+    beq	.L_EventDone
+    movs	r0, #50
+    ldrh	r1, [r2, #0]
+    add	r5, r1, #0
+    mul	r5, r0
+    ldr	r4, [pc, #248]
+    movs	r0, #10
+    add	r1, r6, #0
+    mov	r2, r9
+    add	r3, r4, #0
+    bl	F_080E03B8
+    movs	r0, #10
+    add	r1, r6, #0
+    movs	r2, #8
+    add	r3, r4, #0
+    bl	F_080E03B8
+    add	r6, #12
+    movs	r0, #206
+    add	r1, r6, #0
+    mov	r2, r9
+    add	r3, r5, #0
+    bl	F_080E089C
+    movs	r0, #206
+    add	r1, r6, #0
+    movs	r2, #1
+    add	r3, r5, #0
+    bl	F_080E089C
+    add	r0, r5, #0
+    movs	r1, #10
+    bl	F_08089990
+    movs	r1, #198
+    lsl	r0, r0, #24
+    lsr	r0, r0, #24
+    sub	r4, r1, r0
+    ldr	r3, [pc, #164]
+    add	r0, r4, #0
+    add	r1, r6, #0
+    movs	r2, #7
+    bl	F_080E03B8
+    sub	r4, #24
+    mov	r2, r8
+    ldrh	r3, [r2, #0]
+    add	r0, r4, #0
+    add	r1, r6, #0
+    mov	r2, r9
+    bl	F_080E089C
+    mov	r0, r8
+    ldrh	r3, [r0, #0]
+    add	r0, r4, #0
+    add	r1, r6, #0
+    movs	r2, #2
+    bl	F_080E089C
+    add	r6, #14
+    add	r7, r7, r5
 .L_EventDone:
-    ldr r4, [pc, #140]
-    add r4, sl
-    ldrh r0, [r4, #0]
-    sub r0, #6
-    lsl r0, r0, #16
-    lsr r0, r0, #16
-    cmp r0, #34
-    bhi .L_StatIncrease
-    b .L_MainContinue
+    ldr	r4, [pc, #140]
+    add	r4, sl
+    ldrh	r0, [r4, #0]
+    sub	r0, #6
+    lsl	r0, r0, #16
+    lsr	r0, r0, #16
+    cmp	r0, #34
+    bhi	.L_StatIncrease
+    b	.L_MainContinue
 .L_StatIncrease:
-    ldr r5, [pc, #124]
-    movs r0, #10
-    add r1, r6, #0
-    mov r2, r9
-    add r3, r5, #0
-    bl F_080E03B8
-    movs r0, #10
-    add r1, r6, #0
-    movs r2, #8
-    add r3, r5, #0
-    bl F_080E03B8
-    ldrh r3, [r4, #0]
-    add r3, #1
-    ldr r0, [pc, #100]
-    cmp r3, r0
-    ble .L_ClampStat
-    add r3, r0, #0
+    ldr	r5, [pc, #124]
+    movs	r0, #10
+    add	r1, r6, #0
+    mov	r2, r9
+    add	r3, r5, #0
+    bl	F_080E03B8
+    movs	r0, #10
+    add	r1, r6, #0
+    movs	r2, #8
+    add	r3, r5, #0
+    bl	F_080E03B8
+    ldrh	r3, [r4, #0]
+    add	r3, #1
+    ldr	r0, [pc, #100]
+    cmp	r3, r0
+    ble	.L_ClampStat
+    add	r3, r0, #0
 .L_ClampStat:
-    movs r0, #100
-    add r1, r6, #0
-    mov r2, r9
-    bl F_080E089C
-    ldrh r3, [r4, #0]
-    add r3, #1
-    movs r0, #100
-    add r1, r6, #0
-    movs r2, #1
-    bl F_080E089C
-    add r6, #12
-    ldrh r0, [r4, #0]
-    cmp r0, #9
-    bhi .L_Case40
-    lsl r0, r0, #2
-    ldr r1, [pc, #60]
-    add r0, r0, r1
-    ldr r0, [r0, #0]
-    mov pc, r0
+    movs	r0, #100
+    add	r1, r6, #0
+    mov	r2, r9
+    bl	F_080E089C
+    ldrh	r3, [r4, #0]
+    add	r3, #1
+    movs	r0, #100
+    add	r1, r6, #0
+    movs	r2, #1
+    bl	F_080E089C
+    add	r6, #12
+    ldrh	r0, [r4, #0]
+    cmp	r0, #9
+    bhi	.L_Case40
+    lsl	r0, r0, #2
+    ldr	r1, [pc, #60]
+    add	r0, r0, r1
+    ldr	r0, [r0, #0]
+    mov	pc, r0
     @ literal pool/table at 0x08B330
     .word card_name_offsets - 0x4
     .word card_names
@@ -486,124 +486,124 @@ CalculateDP:
     .word CalculateDP + 0x48C
     .word CalculateDP + 0x48C
 .L_Case0:
-    lsl r0, r7, #2
-    add r0, r0, r7
-    lsl r7, r0, #1
-    ldr r1, [pc, #12]
-    mov r0, sp
-    bl F_080E1E08
-    ldr r1, [pc, #8]
-    b .L_EventTextDone
+    lsl	r0, r7, #2
+    add	r0, r0, r7
+    lsl	r7, r0, #1
+    ldr	r1, [pc, #12]
+    mov	r0, sp
+    bl	F_080E1E08
+    ldr	r1, [pc, #8]
+    b	.L_EventTextDone
     @ literal pool/table at 0x08B3A6
     .hword 0x0000
     .word str_mid_duel_progress - 0xA
-    ldr r0, [r0, #116]
-    lsr r5, r7, #5
+    ldr	r0, [r0, #116]
+    lsr	r5, r7, #5
 .L_Case1:
-    lsl r0, r7, #2
-    add r7, r0, r7
-    ldr r1, [pc, #8]
-    mov r0, sp
-    bl F_080E1E08
-    ldr r1, [pc, #4]
-    b .L_EventTextDone
+    lsl	r0, r7, #2
+    add	r7, r0, r7
+    ldr	r1, [pc, #8]
+    mov	r0, sp
+    bl	F_080E1E08
+    ldr	r1, [pc, #4]
+    b	.L_EventTextDone
     @ literal pool/table at 0x08B3C0
     .word str_mid_duel_progress - 0xA
-    ldr r0, [r1, #116]
-    lsr r5, r7, #5
+    ldr	r0, [r1, #116]
+    lsr	r5, r7, #5
 .L_Case2:
-    lsl r7, r7, #1
-    ldr r1, [pc, #56]
-    mov r0, sp
-    bl F_080E1E08
-    ldr r1, [pc, #52]
+    lsl	r7, r7, #1
+    ldr	r1, [pc, #56]
+    mov	r0, sp
+    bl	F_080E1E08
+    ldr	r1, [pc, #52]
 .L_EventTextDone:
-    mov r0, sp
-    bl F_080E1E20
-    mov r0, sp
-    bl F_080DE72C
-    movs r4, #216
-    sub r0, r4, r0
-    ldr r2, [pc, #36]
-    add r1, r6, #0
-    mov r3, sp
-    bl F_080E03B8
-    mov r0, sp
-    bl F_080DE72C
-    sub r4, r4, r0
-    add r0, r4, #0
-    add r1, r6, #0
-    movs r2, #1
-    mov r3, sp
-    bl F_080E03B8
-    b .L_StatAdvance
+    mov	r0, sp
+    bl	F_080E1E20
+    mov	r0, sp
+    bl	F_080DE72C
+    movs	r4, #216
+    sub	r0, r4, r0
+    ldr	r2, [pc, #36]
+    add	r1, r6, #0
+    mov	r3, sp
+    bl	F_080E03B8
+    mov	r0, sp
+    bl	F_080DE72C
+    sub	r4, r4, r0
+    add	r0, r4, #0
+    add	r1, r6, #0
+    movs	r2, #1
+    mov	r3, sp
+    bl	F_080E03B8
+    b	.L_StatAdvance
     @ literal pool/table at 0x08B404
     .word str_mid_duel_progress - 0xA
     .word table_17D6F60 - 0x10
     .word 0x00002007
 .L_Case40:
-    cmp r0, #40
-    bls .L_StatAdvance
-    lsr r7, r7, #1
-    add r1, r5, #0
-    add r1, #130
-    mov r0, sp
-    bl F_080E1E08
-    ldr r1, [pc, #132]
-    mov r0, sp
-    bl F_080E1E20
-    mov r0, sp
-    bl F_080DE72C
-    movs r4, #216
-    sub r0, r4, r0
-    add r1, r6, #0
-    mov r2, r9
-    mov r3, sp
-    bl F_080E03B8
-    mov r0, sp
-    bl F_080DE72C
-    sub r4, r4, r0
-    add r0, r4, #0
-    add r1, r6, #0
-    movs r2, #2
-    mov r3, sp
-    bl F_080E03B8
+    cmp	r0, #40
+    bls	.L_StatAdvance
+    lsr	r7, r7, #1
+    add	r1, r5, #0
+    add	r1, #130
+    mov	r0, sp
+    bl	F_080E1E08
+    ldr	r1, [pc, #132]
+    mov	r0, sp
+    bl	F_080E1E20
+    mov	r0, sp
+    bl	F_080DE72C
+    movs	r4, #216
+    sub	r0, r4, r0
+    add	r1, r6, #0
+    mov	r2, r9
+    mov	r3, sp
+    bl	F_080E03B8
+    mov	r0, sp
+    bl	F_080DE72C
+    sub	r4, r4, r0
+    add	r0, r4, #0
+    add	r1, r6, #0
+    movs	r2, #2
+    mov	r3, sp
+    bl	F_080E03B8
 .L_StatAdvance:
-    add r6, #14
+    add	r6, #14
 .L_MainContinue:
-    bl F_080897FC
-    bl F_08089850
-    ldr r2, [pc, #80]
-    ldr r4, [pc, #80]
-    movs r0, #2
-    movs r1, #8
-    add r3, r4, #0
-    bl F_080E03B8
-    movs r0, #2
-    movs r1, #8
-    movs r2, #7
-    add r3, r4, #0
-    bl F_080E03B8
-    ldr r2, [pc, #60]
-    movs r0, #192
-    movs r1, #20
-    add r3, r7, #0
-    bl F_080E089C
-    movs r0, #192
-    movs r1, #20
-    movs r2, #1
-    add r3, r7, #0
-    bl F_080E089C
-    bl F_080898CC
-    add r0, r7, #0
-    bl IncrementDP
-    add r0, r6, #0
+    bl	F_080897FC
+    bl	F_08089850
+    ldr	r2, [pc, #80]
+    ldr	r4, [pc, #80]
+    movs	r0, #2
+    movs	r1, #8
+    add	r3, r4, #0
+    bl	F_080E03B8
+    movs	r0, #2
+    movs	r1, #8
+    movs	r2, #7
+    add	r3, r4, #0
+    bl	F_080E03B8
+    ldr	r2, [pc, #60]
+    movs	r0, #192
+    movs	r1, #20
+    add	r3, r7, #0
+    bl	F_080E089C
+    movs	r0, #192
+    movs	r1, #20
+    movs	r2, #1
+    add	r3, r7, #0
+    bl	F_080E089C
+    bl	F_080898CC
+    add	r0, r7, #0
+    bl	IncrementDP
+    add	r0, r6, #0
 .L_MainExit:
-    add sp, #256
-    pop {r3, r4, r5}
-    mov r8, r3
-    mov r9, r4
-    mov sl, r5
-    pop {r4, r5, r6, r7}
-    pop {r1}
-    bx r1
+    add	sp, #256
+    pop	{r3, r4, r5}
+    mov	r8, r3
+    mov	r9, r4
+    mov	sl, r5
+    pop	{r4, r5, r6, r7}
+    pop	{r1}
+    bx	r1

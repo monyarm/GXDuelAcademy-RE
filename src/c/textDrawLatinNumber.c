@@ -14,8 +14,7 @@ void F_080E089C(s32 a0, s32 a1, u16 a2, s32 a3);
 
 void F_080E08DC(s32 a0, s32 a1, u16 a2, s32 a3);
 
-void TextDrawLatinNumber(s32 a0, s32 a1, u16 a2, s32 a3, s32 a4)
-{
+void TextDrawLatinNumber(s32 a0, s32 a1, u16 a2, s32 a3, s32 a4) {
     u16 r7 = a2;
 
     while (a4 != 0) {

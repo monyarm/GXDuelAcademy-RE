@@ -1,7 +1,8 @@
 #include "global.h"
 #include "structs/TextState.h"
 
-typedef struct {
+typedef struct
+{
     u8 pad0[0x10];
     u8 flags;
     u8 pad11[3];
@@ -17,8 +18,7 @@ typedef struct {
 
 extern TextState_t TextState_ asm("TextState");
 
-void F_080E1218(s32 a0, s32 a1, s32 a2)
-{
+void F_080E1218(s32 a0, s32 a1, s32 a2) {
     s32 n = (u16)a2;
     TextState_t *p = &TextState_;
     u16 zero = 0;

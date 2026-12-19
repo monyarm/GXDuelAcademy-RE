@@ -3,7 +3,11 @@
 
 extern u8 BaseMemoryAddr;
 
-struct Off0 { u8 _pad0[8]; u16 m8; };
+struct Off0
+{
+    u8 _pad0[8];
+    u16 m8;
+};
 s32 F_080E8DEC(void) {
     F_080E84C0();
     if (F_080E2634(((u32)(BaseMemoryAddr << 27) >> 30) + 1) != 0) {

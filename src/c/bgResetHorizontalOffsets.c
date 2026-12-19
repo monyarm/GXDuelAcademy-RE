@@ -14,7 +14,8 @@ void F_080E2584(void);
 
 void F_080E254C(void);
 
-typedef struct {
+typedef struct
+{
     u32 w0;
     u32 w1;
 } Ent;

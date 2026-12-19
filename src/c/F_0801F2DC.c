@@ -4,9 +4,24 @@
 extern u32 UnkRam_020214E0;
 extern u8 LifePoints[];
 
-struct B { u8 a : 5; u8 b : 1; u8 c : 2; };
-struct C { u8 a : 2; u8 f : 3; u8 b : 3; };
-struct D { u8 a : 4; u8 f : 1; u8 b : 3; };
+struct B
+{
+    u8 a:5;
+    u8 b:1;
+    u8 c:2;
+};
+struct C
+{
+    u8 a:2;
+    u8 f:3;
+    u8 b:3;
+};
+struct D
+{
+    u8 a:4;
+    u8 f:1;
+    u8 b:3;
+};
 
 s32 F_0800BB70(u16, u16);
 s32 F_0800E918(u32, u16, u16, u16);

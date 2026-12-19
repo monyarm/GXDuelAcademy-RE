@@ -9,10 +9,11 @@ s32 F_080A562C(void) {
     var_r5 = 0;
     if ((*(u16 *)((u8 *)temp_r4 + 0x1C)) != 0) {
         do {
-            var_r5 = (u16) F_08001518(0, (s32) (*(u16 *)((u8 *)temp_r4 + 0x1C)), 1, 0, /* extra? */ (*(s32 *)((u8 *)temp_r4 + 0x540)));
+            var_r5 = (u16)F_08001518(0, (s32)(*(u16 *)((u8 *)temp_r4 + 0x1C)), 1, 0,
+                                     /* extra? */ (*(s32 *)((u8 *)temp_r4 + 0x540)));
         } while (var_r5 == 0);
     }
     F_08002024(0, 0x4C00D0);
     F_08001A08(0, 2);
-    return (s32) var_r5;
+    return (s32)var_r5;
 }

@@ -27,7 +27,7 @@ struct TimedDuelScreen
     u8 unk_1D[0x1];
     u16 unk_1E_0:16;
     u32 unk_20;
-    struct SpriteObject unk_24[2];  /* _F_080EB160, _F_080C98CC */
+    struct SpriteObject unk_24[2]; /* _F_080EB160, _F_080C98CC */
 }; /* size 0x4C */
 
 extern struct TimedDuelScreen TimedDuelScreen;

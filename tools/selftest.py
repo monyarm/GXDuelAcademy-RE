@@ -217,6 +217,10 @@ class TestCoverage(unittest.TestCase):
         self.assertEqual(cov.RAM_EQU.findall('.equ UnkRam_0200A1E2, 0x0200A1E2\n.equ ROM_X, 0x08000000\n'),
                          [('UnkRam_0200A1E2', '0x0200A1E2')])
         self.assertTrue(cov.ANON_FUNC.match('_F_0800C090') and not cov.ANON_FUNC.match('CalculateDP'))
+        src = ('u32 F(u32 a0, struct X *card, u8 arg1[4]) {\n}\nvoid G(void)\n{\n}\n'
+               'static void H(void (*cb)(int), s16 param_2) {\n}\nextern int D(int z);\n')
+        self.assertEqual(cov.c_params(src), ['a0', 'card', 'arg1', 'cb', 'param_2'])
+        self.assertTrue(cov.PLACEHOLDER_ARG.match('a3') and not cov.PLACEHOLDER_ARG.match('card'))
 
     def test_eval_expr(self):
         cov = self._load()
@@ -547,6 +551,17 @@ class TestLdRuns(unittest.TestCase):
         from gxda import paths
         objs = paths.rom_object_paths()     # also checks every run is INCLUDEd once
         self.assertEqual(len(objs), len(set(objs)))
+
+
+class TestAsmFmt(unittest.TestCase):
+    def test_format(self):
+        import asmfmt
+        src = ('.thumb\nF_X: @ c\n  push {r4, lr}\n    ldr r0, =Y   @ keep  \n\tmovs\tr1, #1\n'
+               '        .word 0x1\n    rgb  1, 2, 3\n    .sjis "a  b"\n    nop\n\n\n')
+        out = asmfmt.format_text(src, {'rgb'})
+        self.assertEqual(out, '.thumb\nF_X: @ c\n    push\t{r4, lr}\n    ldr\tr0, =Y   @ keep\n'
+                              '    movs\tr1, #1\n    .word 0x1\n    rgb 1, 2, 3\n    .sjis "a  b"\n    nop\n')
+        self.assertEqual(asmfmt.format_text(out, {'rgb'}), out)
 
 
 class TestDemoteLabels(unittest.TestCase):

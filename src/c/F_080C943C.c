@@ -1,11 +1,12 @@
 #include "global.h"
 #include "structs/TimedDuelScreen.h"
 
-typedef struct {
+typedef struct
+{
     u8 unk[0xD];
-    u8 b0 : 2;
-    u8 idx : 3;
-    u8 b1 : 3;
+    u8 b0:2;
+    u8 idx:3;
+    u8 b1:3;
 } TimedDuelScreen_t;
 
 extern TimedDuelScreen_t TimedDuelScreen_ asm("TimedDuelScreen");

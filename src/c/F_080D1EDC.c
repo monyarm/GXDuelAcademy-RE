@@ -1,6 +1,5 @@
 #include "global.h"
 
-
 s32 F_080D1EDC(u16 a0) {
     s32 w0;
     s32 w1;

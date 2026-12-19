@@ -5,11 +5,11 @@
 struct TokenRecord
 {
     u16 ordinal;
-    u16 name;               /* offset into token_names */
-    u16 reading;            /* offset of the JP reading (same as name in English) */
+    u16 name;    /* offset into token_names */
+    u16 reading; /* offset of the JP reading (same as name in English) */
     u16 art;
-    u8 attribute;           /* attributes.csv */
-    u8 race;                /* races.csv */
+    u8 attribute; /* attributes.csv */
+    u8 race;      /* races.csv */
     u16 level;
     u16 atk;
     u16 def;

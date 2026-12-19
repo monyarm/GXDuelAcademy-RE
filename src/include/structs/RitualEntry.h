@@ -9,7 +9,7 @@ struct RitualEntry
 {
     u32 monster:13;
     u32 ritual_spell:13;
-    u32 level:6;            /* the monster's level */
+    u32 level:6; /* the monster's level */
 }; /* size 0x4 */
 
 #endif

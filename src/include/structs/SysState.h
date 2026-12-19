@@ -45,7 +45,7 @@ struct SysState
     u32 unk_1C4;
     u32 unk_1C8_0:24;
     u32 unk_1C8_24:8;
-    u8 *unk_1CC;            /* layer manager: 0xC header (+4 count 1..2), records of 0xAC at +0xC (F_08001D90 sets it and clears 0x1B8) */
+    u8 *unk_1CC; /* layer manager: 0xC header (+4 count 1..2), records of 0xAC at +0xC (F_08001D90 sets it and clears 0x1B8) */
     u32 unk_1D0;
     u32 unk_1D4;
     u32 unk_1D8;

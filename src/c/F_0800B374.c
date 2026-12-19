@@ -2,11 +2,12 @@
 #include "structs/DuelState.h"
 
 /* identical to F_0800AF94 (matched), with its names changed by decompdecomp */
-typedef struct {
+typedef struct
+{
     u8 unk0;
-    u8 b0 : 4;
-    u8 flag : 1;
-    u8 b1 : 3;
+    u8 b0:4;
+    u8 flag:1;
+    u8 b1:3;
     u8 unk2;
     u8 unk3;
     u16 mode;

@@ -1,12 +1,13 @@
 #include "global.h"
 #include "structs/SysState.h"
 
-struct SST {
+struct SST
+{
     u8 pad[0x1F4];
-    u16 lo6 : 6;
-    u16 idx : 8;
-    u16 hi2 : 2;
-    u16 hi16 : 16;
+    u16 lo6:6;
+    u16 idx:8;
+    u16 hi2:2;
+    u16 hi16:16;
 };
 extern struct SST SysState_ asm("SysState");
 

@@ -19,7 +19,7 @@ Literals : 25989/34550 named (75.221%) in function pools/tables
   address-like: 21370/21370 named (100.000%)
 Code in C: 814/3780 functions (21.534%), 40332/991680 bytes (4.067%) of the Thumb code
   stays asm: 27 library functions (800 bytes), 1 ARM-mode (368 bytes); largest asm: F_0805AEB0 26092, F_08012460 13656, F_080CF798 8024, F_0800C090 6784, ProcessCardActions 6560
-Names    : functions 1070/3808 (28.099%) (rest F_<ADDR>), RAM 28/235 (11.915%) (rest UnkRam_<ADDR>), struct fields 90/1352 (6.657%) (rest unk_<off>)
+Names    : functions 1070/3808 (28.099%) (rest F_<ADDR>), RAM 28/235 (11.915%) (rest UnkRam_<ADDR>), struct fields 90/1352 (6.657%) (rest unk_<off>), C arguments 41/727 (5.640%) (rest a<N>/arg<N>)
 ```
 <!-- coverage:end -->
 

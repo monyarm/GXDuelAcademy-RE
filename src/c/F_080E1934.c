@@ -1,7 +1,8 @@
 #include "global.h"
 #include "structs/SysState.h"
 
-typedef struct {
+typedef struct
+{
     u8 pad0[0x172];
     u16 f172;
     u8 pad1[0x174 - 0x174];
@@ -19,8 +20,7 @@ void LoadDataInWordChuncks(u16 *dst, u16 *src, u32 len);
 
 void FastClearMemory(u16 *dst, s32 len);
 
-void F_080E1934(void)
-{
+void F_080E1934(void) {
     if (SysState_.f174 & 1) {
         F_080E1D84(0x07000000, SysState_.f1BC, 0x400);
         F_080E2B98(0, 0x80);

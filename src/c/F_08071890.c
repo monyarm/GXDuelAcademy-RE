@@ -1,7 +1,8 @@
 #include "global.h"
 #include "structs/DuelState.h"
 
-struct PDD {
+struct PDD
+{
     u8 pad0[0x2B23];
     u8 count:7;
     u8 countHi:1;
@@ -13,13 +14,15 @@ struct PDD {
 };
 extern struct PDD LifePoints;
 
-struct DST {
+struct DST
+{
     u8 pad[0x1C];
     u32 f1C;
 };
 extern struct DST DuelState_ asm("DuelState");
 
-struct B2 {
+struct B2
+{
     u8 a;
     u8 b;
     u8 f0:1;

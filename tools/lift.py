@@ -1109,6 +1109,8 @@ def apply(stems: list, results: dict) -> int:
         cand = os.path.join(d, 'cand.o')
         for text in texts:            # must compile to the target as written into src/c
             open(cfile, 'w').write(cheaders.add_includes(text))
+            if shutil.which('clang-format'):    # house style (.clang-format); layout never changes the code
+                subprocess.run(['clang-format', '-i', cfile], check=False)
             if not compile_c(cfile, [], cand) and disasm(cand) == disasm(os.path.join(d, 'target.o')):
                 break
         else:

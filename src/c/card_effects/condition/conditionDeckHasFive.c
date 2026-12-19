@@ -3,7 +3,12 @@
 
 // name: low confidence, shared by Big Eye; Fruits of Kozaky's Studies
 
-struct Elem0 { u8 _pad0[28]; u16 field_28; u8 _pad1[10986]; };
+struct Elem0
+{
+    u8 _pad0[28];
+    u16 field_28;
+    u8 _pad1[10986];
+};
 s32 ConditionDeckHasFive(u8 *a0) {
     struct Elem0 *p0;
     p0 = (struct Elem0 *)&Duelist;

@@ -8,10 +8,13 @@ s32 __modsi3(s32 a0, s32 a1);
 
 void F_080C16EC(u16 a0);
 
-typedef struct { u8 pad[0x70C0]; u32 val; } CD;
-
-void F_080C1734(void)
+typedef struct
 {
+    u8 pad[0x70C0];
+    u32 val;
+} CD;
+
+void F_080C1734(void) {
     u32 t = (((CD *)CardListData_)->val << 12) >> 24;
     s32 i = 0;
     s32 x = 0x80;

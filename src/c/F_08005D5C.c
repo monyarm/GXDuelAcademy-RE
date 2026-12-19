@@ -1,7 +1,6 @@
 #include "global.h"
 #include "structs/DuelState.h"
 
-
 s32 F_08005D5C(void) {
     s32 v0;
     v0 = 0;

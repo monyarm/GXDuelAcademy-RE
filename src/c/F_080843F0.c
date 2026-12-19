@@ -12,17 +12,17 @@ u16 F_080843F0(void) {
     var_r1 = 0;
     temp_r0 = (u32)(UnkRam_0202B4D0 << 28) >> 28;
     switch (temp_r0) {
-    case 0:
-        var_r0 = F_08084104();
-        break;
-    case 1:
-        var_r0 = F_080848FC();
-        break;
-    case 2:
-        var_r0 = F_08082A04();
-        break;
-    default:
-        goto done;
+        case 0:
+            var_r0 = F_08084104();
+            break;
+        case 1:
+            var_r0 = F_080848FC();
+            break;
+        case 2:
+            var_r0 = F_08082A04();
+            break;
+        default:
+            goto done;
     }
     var_r1 = var_r0;
 done:

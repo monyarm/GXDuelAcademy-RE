@@ -32,7 +32,7 @@ F_080E03B8:
     ldrh	r2, [r5, #14]
     and	r0, r2
     strh	r0, [r5, #14]
-    b .L_loop_test
+    b	.L_loop_test
 .L_poolA:
     .word font_desc_height
 .L_poolA_2:
@@ -42,10 +42,10 @@ F_080E03B8:
 .L_loop_body:
     lsl	r0, r0, #24
     cmp	r0, #0
-    blt .L_neg2
+    blt	.L_neg2
     ldrb	r2, [r4, #0]
     add	r1, r2, #0
-    b .L_pack
+    b	.L_pack
 .L_neg2:
     ldrb	r0, [r4, #0]
     lsl	r1, r0, #8
@@ -58,26 +58,26 @@ F_080E03B8:
     ldrsb	r0, [r4, r0]
     ldrb	r1, [r4, #0]
     cmp	r0, #0
-    blt .L_neg3
+    blt	.L_neg3
     movs	r0, #1
     ldrsb	r0, [r4, r0]
     cmp	r0, #0
-    blt .L_neg4
+    blt	.L_neg4
     ldrb	r0, [r4, #1]
-    b .L_width
+    b	.L_width
 .L_neg4:
     ldrb	r5, [r4, #1]
     lsl	r0, r5, #8
     ldrb	r6, [r4, #2]
     orr	r0, r6
-    b .L_width
+    b	.L_width
 .L_neg3:
     movs	r0, #2
     ldrsb	r0, [r4, r0]
     cmp	r0, #0
-    blt .L_neg5
+    blt	.L_neg5
     ldrb	r0, [r4, #2]
-    b .L_width
+    b	.L_width
 .L_neg5:
     ldrb	r3, [r4, #2]
     lsl	r0, r3, #8
@@ -87,18 +87,18 @@ F_080E03B8:
     add	r6, r0, #0
     add	r0, r2, #0
     cmp	r0, #10
-    beq .L_spec
+    beq	.L_spec
     cmp	r0, #10
-    bgt .L_gt10
+    bgt	.L_gt10
     cmp	r0, #9
-    beq .L_wrap
-    b .L_ctl
+    beq	.L_wrap
+    b	.L_ctl
 .L_gt10:
     cmp	r2, #13
-    beq .L_spec
+    beq	.L_spec
     cmp	r2, #64	@ 0x40
-    beq .L_digit
-    b .L_ctl
+    beq	.L_digit
+    b	.L_ctl
 .L_spec:
     ldr	r6, [sp, #4]
     mov	r8, r6
@@ -109,14 +109,14 @@ F_080E03B8:
     ldr	r2, [sp, #0]
     add	r0, r2, r0
     add	r9, r0
-    b .L_wrap
+    b	.L_wrap
 .L_poolB:
     .word TextState
 .L_digit:
     cmp	r6, #57	@ 0x39
-    bgt .L_wrap
+    bgt	.L_wrap
     cmp	r6, #48	@ 0x30
-    blt .L_wrap
+    blt	.L_wrap
     ldr	r3, [pc, #20]
     add	r0, r3, #0
     mov	r5, sl
@@ -128,20 +128,20 @@ F_080E03B8:
     add	r4, #1
 .L_wrap:
     add	r4, #1
-    b .L_loop_test
+    b	.L_loop_test
     .hword 0x0000 @ pad to align pool
 .L_poolC:
     .word 0x0000FFF0
 .L_ctl:
     lsl	r0, r1, #24
     cmp	r0, #0
-    blt .L_ctl_neg
+    blt	.L_ctl_neg
     ldr	r1, [pc, #12]
     ldrb	r1, [r1, #8]
     lsl	r0, r1, #30
     lsr	r0, r0, #31
     add	r0, #5
-    b .L_ctl_common
+    b	.L_ctl_common
     .hword 0x0000 @ pad to align pool
 .L_poolD:
     .word TextState
@@ -158,24 +158,24 @@ F_080E03B8:
     ldrb	r3, [r5, #16]
     and	r0, r3
     cmp	r0, #0
-    bne .L_wrap_branch
-    b .L_1c0
+    bne	.L_wrap_branch
+    b	.L_1c0
 .L_wrap_branch:
     movs	r0, #0
     str	r0, [sp, #20]
     movs	r0, #0
     ldrsb	r0, [r4, r0]
     cmp	r0, #0
-    blt .L_100
+    blt	.L_100
     add	r0, r4, #0
-    bl F_080DE75C
+    bl	F_080DE75C
     add	r1, r0, #0
     ldrb	r5, [r5, #8]
     lsl	r0, r5, #30
     lsr	r0, r0, #31
     add	r0, #5
     mul	r1, r0
-    b .L_104
+    b	.L_104
     .hword 0x0000 @ pad to align pool
 .L_poolE:
     .word TextState
@@ -193,24 +193,24 @@ F_080E03B8:
     mov	r3, r8
     add	r7, r3, r1
     cmp	r7, r0
-    ble .L_108
+    ble	.L_108
     movs	r0, #1
     str	r0, [sp, #20]
 .L_108:
     ldr	r1, [sp, #12]
     cmp	r1, #128	@ 0x80
-    bls .L_120
+    bls	.L_120
     add	r0, r1, #0
-    bl F_080DE9F8
+    bl	F_080DE9F8
     lsl	r0, r0, #16
     cmp	r0, #0
-    beq .L_120
+    beq	.L_120
     ldrb	r2, [r5, #8]
     lsl	r0, r2, #30
     lsr	r0, r0, #31
     add	r0, #5
     cmp	r6, #128	@ 0x80
-    bls .L_114
+    bls	.L_114
     lsl	r0, r0, #1
 .L_114:
     add	r1, r7, r0
@@ -218,7 +218,7 @@ F_080E03B8:
     lsl	r0, r5, #20
     lsr	r0, r0, #22
     cmp	r1, r0
-    ble .L_120
+    ble	.L_120
     movs	r3, #1
     str	r3, [sp, #20]
 .L_120:
@@ -227,11 +227,11 @@ F_080E03B8:
     ldrsb	r0, [r4, r0]
     movs	r5, #1
     cmp	r0, #0
-    bge .L_124
+    bge	.L_124
     movs	r5, #2
 .L_124:
     add	r2, r4, r5
-    b .L_130
+    b	.L_130
 .L_poolF:
     .word TextState
 .L_128:
@@ -240,9 +240,9 @@ F_080E03B8:
     ldrsb	r1, [r0, r1]
     add	r2, r0, #0
     cmp	r1, #0
-    blt .L_12c
+    blt	.L_12c
     ldrb	r0, [r2, #0]
-    b .L_130a
+    b	.L_130a
 .L_12c:
     ldrb	r6, [r2, #0]
     lsl	r0, r6, #8
@@ -253,32 +253,32 @@ F_080E03B8:
 .L_130:
     ldrb	r0, [r2, #0]
     cmp	r0, #0
-    beq .L_140
+    beq	.L_140
     movs	r0, #0
     cmp	r3, #13
-    beq .L_134
+    beq	.L_134
     cmp	r3, #13
-    ble .L_13a
+    ble	.L_13a
     cmp	r3, #64	@ 0x40
-    bne .L_13e
+    bne	.L_13e
     add	r5, #2
-    b .L_13c
+    b	.L_13c
 .L_13a:
     cmp	r3, #10
-    bgt .L_13e
+    bgt	.L_13e
     cmp	r3, #9
-    blt .L_13e
+    blt	.L_13e
 .L_134:
     add	r5, #1
-    b .L_13c
+    b	.L_13c
 .L_13e:
     movs	r0, #1
 .L_13c:
     cmp	r0, #1
-    bne .L_128
+    bne	.L_128
 .L_140:
     cmp	r3, #128	@ 0x80
-    bls .L_150
+    bls	.L_150
     movs	r1, #2
     ldr	r2, [pc, #104]
     ldrb	r2, [r2, #8]
@@ -290,18 +290,18 @@ F_080E03B8:
     lsl	r0, r5, #20
     lsr	r0, r0, #22
     cmp	r1, r0
-    ble .L_150
+    ble	.L_150
     add	r0, r3, #0
-    bl F_080DE8A8
+    bl	F_080DE8A8
     lsl	r0, r0, #16
     cmp	r0, #0
-    beq .L_150
+    beq	.L_150
     movs	r6, #1
     str	r6, [sp, #20]
 .L_150:
     ldr	r0, [sp, #20]
     cmp	r0, #0
-    beq .L_160
+    beq	.L_160
     ldr	r1, [sp, #4]
     mov	r8, r1
     ldr	r2, [pc, #56]
@@ -314,51 +314,51 @@ F_080E03B8:
 .L_160:
     ldr	r5, [sp, #4]
     cmp	r8, r5
-    bne .L_1c0
+    bne	.L_1c0
 .L_160b:
     movs	r1, #0
     ldrb	r6, [r4, #0]
     cmp	r6, #32
-    bne .L_164
+    bne	.L_164
 .L_162:
     add	r4, #1
     ldrb	r0, [r4, #0]
     cmp	r0, #32
-    beq .L_162
+    beq	.L_162
 .L_164:
     ldrb	r0, [r4, #0]
     cmp	r0, #13
-    beq .L_168
+    beq	.L_168
     cmp	r0, #13
-    bgt .L_16c
+    bgt	.L_16c
     cmp	r0, #10
-    bgt .L_16e
+    bgt	.L_16e
     cmp	r0, #9
-    blt .L_16e
-    b .L_168
+    blt	.L_16e
+    b	.L_168
     .hword 0x0000 @ pad to align pool
 .L_poolG:
     .word TextState
 .L_16c:
     cmp	r0, #64	@ 0x40
-    bne .L_16e
+    bne	.L_16e
 .L_168:
     movs	r1, #1
 .L_16e:
     cmp	r1, #1
-    beq .L_loop_test
+    beq	.L_loop_test
 .L_1c0:
     mov	r1, sl
     lsr	r0, r1, #8
     movs	r1, #16
     and	r0, r1
     cmp	r0, #0
-    beq .L_1d6
+    beq	.L_1d6
     movs	r0, #15
     mov	r2, sl
     and	r0, r2
     cmp	r0, #6
-    bhi .L_1d6
+    bhi	.L_1d6
     ldr	r3, [pc, #32]
     add	r0, r3, #0
     mov	r3, sl
@@ -368,14 +368,14 @@ F_080E03B8:
     movs	r0, #0
     ldrsb	r0, [r4, r0]
     cmp	r0, #0
-    blt .L_1d4
+    blt	.L_1d4
     ldrb	r0, [r4, #0]
     mov	r1, r8
     add	r1, #1
     mov	r2, r9
     add	r2, #1
-    bl F_080DFB58
-    b .L_1d6
+    bl	F_080DFB58
+    b	.L_1d6
 .L_poolH:
     .word 0x0000FFF7
 .L_1d4:
@@ -384,25 +384,25 @@ F_080E03B8:
     mov	r2, r9
     add	r2, #1
     ldr	r0, [sp, #12]
-    bl F_080DFB34
+    bl	F_080DFB34
 .L_1d6:
     movs	r0, #0
     ldrsb	r0, [r4, r0]
     cmp	r0, #0
-    blt .L_1da
+    blt	.L_1da
     ldrb	r0, [r4, #0]
     mov	r1, r8
     mov	r2, r9
     mov	r3, sl
-    bl F_080DFB58
+    bl	F_080DFB58
     add	r4, #1
-    b .L_1de
+    b	.L_1de
 .L_1da:
     ldr	r0, [sp, #12]
     mov	r1, r8
     mov	r2, r9
     mov	r3, sl
-    bl F_080DFB34
+    bl	F_080DFB34
     add	r4, #2
 .L_1de:
     ldr	r5, [pc, #80]
@@ -411,7 +411,7 @@ F_080E03B8:
     ldr	r3, [sp, #16]
     add	r3, r8
     cmp	r0, r3
-    bge .L_1e2
+    bge	.L_1e2
     lsl	r1, r3, #6
     movs	r0, #63	@ 0x3f
     and	r0, r2
@@ -424,7 +424,7 @@ F_080E03B8:
     ldr	r1, [sp, #0]
     add	r1, r9
     cmp	r0, r1
-    bge .L_1e8
+    bge	.L_1e8
     ldr	r6, [pc, #48]
     add	r0, r6, #0
     and	r1, r0
@@ -438,8 +438,8 @@ F_080E03B8:
 .L_loop_test:
     ldrb	r0, [r4, #0]
     cmp	r0, #0
-    beq .L_exit
-    b .L_loop_body
+    beq	.L_exit
+    b	.L_loop_body
 .L_exit:
     ldr	r1, [sp, #8]
     sub	r0, r4, r1

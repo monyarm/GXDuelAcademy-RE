@@ -3,7 +3,11 @@
 
 extern u32 str_there_are_no_cards;
 
-struct Off0 { u8 _pad0[8]; u8 m8; };
+struct Off0
+{
+    u8 _pad0[8];
+    u8 m8;
+};
 void F_080D4C44(u16 a0) {
     s32 v0;
     ((struct Off0 *)&TextState)->m8 = 2 | ((struct Off0 *)&TextState)->m8;

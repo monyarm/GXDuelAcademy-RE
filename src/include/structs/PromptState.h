@@ -6,7 +6,7 @@ struct PromptState
 {
     u8 unk_0_0:1;
     u8 unk_0_1:7;
-    u8 unk_1[4][0x200];     /* four text lines (CreateQuestion clears 1/0x201/0x401/0x601) */
+    u8 unk_1[4][0x200]; /* four text lines (CreateQuestion clears 1/0x201/0x401/0x601) */
     u8 unk_801;
     u8 unk_802;
     u8 unk_803[0x2];

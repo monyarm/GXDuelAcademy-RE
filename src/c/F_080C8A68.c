@@ -6,7 +6,8 @@ void F_080E2DF4(u32, u16, u16, u32);
 void FastClearMemory(void *, s32);
 s32 F_0807A050(u32);
 
-struct TimedDuelScreen_ {
+struct TimedDuelScreen_
+{
     u16 counts[5];
     u8 pad[0x4C - 10];
 };

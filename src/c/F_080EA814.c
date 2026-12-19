@@ -9,14 +9,14 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
+#define M2C_BITWISE(type, expr)           ((type)(expr))
+#define M2C_ERROR(desc)                   (0)
+#define M2C_CARRY                         0
+#define M2C_OVERFLOW(a)                   (0)
 #endif
 
-M2C_UNK F_080E46C0(s32, s32, s32);                /* extern */
-M2C_UNK F_080E487C(s32, s32, s32, s32);           /* extern */
+M2C_UNK F_080E46C0(s32, s32, s32);      /* extern */
+M2C_UNK F_080E487C(s32, s32, s32, s32); /* extern */
 
 void F_080EA814(u16 arg0, u16 arg1, u16 arg2) {
     s32 var_r1;
@@ -24,9 +24,9 @@ void F_080EA814(u16 arg0, u16 arg1, u16 arg2) {
 
     temp_r2 = arg2;
     var_r1 = 0;
-    if ((u32) temp_r2 > 8U) {
+    if ((u32)temp_r2 > 8U) {
         var_r1 = 4;
-    } else if ((u32) temp_r2 > 6U) {
+    } else if ((u32)temp_r2 > 6U) {
         var_r1 = 1;
     }
     F_080E46C0(((u32)&UnkRam_0202B024), var_r1, 0);

@@ -2,7 +2,11 @@
 
 extern u8 LifePoints[];
 
-struct E { u8 f : 4; u8 b : 4; };
+struct E
+{
+    u8 f:4;
+    u8 b:4;
+};
 
 s32 ValidateTargetList(s32, s32, s32, s32, s32);
 s32 F_080E6D88(s32);

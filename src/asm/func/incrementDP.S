@@ -6,23 +6,23 @@
 #define DP_PTR r2
 #define LIMIT r0
 IncrementDP:
-    push {lr}
-    ldr BASE_PTR, =BaseMemoryAddr
-    ldr OFFSET, =(DuelPoints - BaseMemoryAddr)
-    add DP_PTR, BASE_PTR, OFFSET @ Calculate Duel_Points address
-    ldr BASE_PTR, [DP_PTR]
-    add BASE_PTR, DP @ Add value to current points
-    ldr LIMIT, =MaxIntMinusOne
-    cmp BASE_PTR, LIMIT @ Check if limit exceeded
-    bhi .L_overflow
-    str BASE_PTR, [DP_PTR]
-    b .L_exit
+    push	{lr}
+    ldr	BASE_PTR, =BaseMemoryAddr
+    ldr	OFFSET, =(DuelPoints - BaseMemoryAddr)
+    add	DP_PTR, BASE_PTR, OFFSET @ Calculate Duel_Points address
+    ldr	BASE_PTR, [DP_PTR]
+    add	BASE_PTR, DP @ Add value to current points
+    ldr	LIMIT, =MaxIntMinusOne
+    cmp	BASE_PTR, LIMIT @ Check if limit exceeded
+    bhi	.L_overflow
+    str	BASE_PTR, [DP_PTR]
+    b	.L_exit
     .ltorg
 .L_overflow:
-    ldr LIMIT, =MaxInt
-    str LIMIT, [DP_PTR] @ Clamp to max points
+    ldr	LIMIT, =MaxInt
+    str	LIMIT, [DP_PTR] @ Clamp to max points
 .L_exit:
-    bl F_080E6EF8
-    pop {r0}
-    bx r0
+    bl	F_080E6EF8
+    pop	{r0}
+    bx	r0
     .ltorg

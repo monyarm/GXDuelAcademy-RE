@@ -4,7 +4,9 @@
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct TargetSelect
 {
-    u8 unk_0[2][11];        /* per player: 5 monster, 5 spell/trap, 1 field zone; card-location bytes (player * 11 + zone) */
+    u8 unk_0
+        [2]
+        [11]; /* per player: 5 monster, 5 spell/trap, 1 field zone; card-location bytes (player * 11 + zone) */
     u8 unk_16[0x2];
     u8 unk_18_0:1;
     u8 unk_18_1:7;
