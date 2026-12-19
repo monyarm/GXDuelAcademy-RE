@@ -3,7 +3,7 @@
 F_080E6564:
     push	{r4, r5, lr}
     ldr	r4, =SaveData
-    ldr	r0, =0x00005B04
+    ldr	r0, =SaveData_unk_5B04
     add	r5, r4, r0
     movs	r0, #128
     lsl	r0, r0, #8

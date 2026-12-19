@@ -10,7 +10,7 @@ GetFlag:
     lsr	r0, r0, #16
     ldr	r1, =SaveData
     lsl	r2, r2, #1
-    ldr	r3, =0x00005B08
+    ldr	r3, =SaveData_flags
     add	r1, r1, r3
     add	r2, r2, r1
     ldrh	r2, [r2, #0]

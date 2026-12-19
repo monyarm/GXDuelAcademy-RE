@@ -186,7 +186,7 @@ F_080EE254:
     .ltorg
 .L_skip_7:
     ldr	r1, =SaveData
-    ldr	r4, =0x0000384C
+    ldr	r4, =SaveData_room
     add	r0, r1, r4
     ldrh	r0, [r0, #0]
     lsl	r4, r0, #20
@@ -281,7 +281,7 @@ F_080EE254:
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
 .L_skip_20:
     ldr	r3, =MapScreen_unk_1538
     add	r0, r6, r3

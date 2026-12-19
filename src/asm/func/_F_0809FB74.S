@@ -67,7 +67,7 @@ F_0809FB74:
     strb	r0, [r1, #0]
     ldr	r5, =0x0000384C
     add	r1, r3, r5
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~SaveData_room_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]

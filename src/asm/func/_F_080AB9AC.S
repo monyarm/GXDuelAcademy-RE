@@ -115,7 +115,7 @@ F_080AB9AC:
     ldrh	r0, [r0, #0]
     cmp	r2, r0
     blt	.L_loop_4
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     add	sp, #4
     pop	{r4, r5, r6, r7}
     pop	{r0}

@@ -206,7 +206,7 @@ F_080A0BA0:
     orr	r0, r2
     strb	r0, [r1, #0]
 .L_skip_11:
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     movs	r4, #1
     mov	r8, r4
 .L_skip_7:

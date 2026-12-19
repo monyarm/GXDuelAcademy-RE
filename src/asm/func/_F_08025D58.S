@@ -173,7 +173,7 @@ F_08025D58:
     ldrb	r3, [r1, #0]
     orr	r0, r3
     strb	r0, [r1, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
 .L_skip_5:
     ldr	r4, =Duelist
     ldr	r1, =0x0000562F

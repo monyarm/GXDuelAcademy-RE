@@ -48,7 +48,7 @@ F_08005928:
     .ltorg
 .L_skip:
     ldr	r3, =SaveData
-    ldr	r6, =0x00004CE8
+    ldr	r6, =SaveData_dorm
     add	r7, r3, r6
     ldrh	r4, [r7, #0]
     lsl	r6, r4, #23
@@ -101,7 +101,7 @@ F_08005928:
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r3, ip
     ldr	r2, [r3, #0]
     lsl	r1, r2, #6
@@ -121,7 +121,7 @@ F_08005928:
     add	r4, r6, #0
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r3, ip
     ldr	r2, [r3, #0]
     lsl	r1, r2, #6
@@ -138,7 +138,7 @@ F_08005928:
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r3, ip
     ldr	r2, [r3, #0]
     lsl	r1, r2, #6
@@ -158,7 +158,7 @@ F_08005928:
     add	r5, r4, #0
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r3, ip
     ldr	r2, [r3, #0]
     lsl	r1, r2, #6
@@ -175,7 +175,7 @@ F_08005928:
     and	r0, r5
     cmp	r0, #0
     beq	.L_skip_9
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r3, ip
     ldr	r2, [r3, #0]
     lsl	r1, r2, #6
@@ -192,7 +192,7 @@ F_08005928:
     and	r0, r4
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r3, ip
     ldr	r2, [r3, #0]
     lsl	r1, r2, #6
@@ -205,7 +205,7 @@ F_08005928:
     orr	r0, r1
     str	r0, [r3, #0]
 .L_skip_10:
-    ldr	r5, =0x00004CE9
+    ldr	r5, =SaveData_unk_4CE9
     add	r5, ip
     ldrb	r2, [r5, #0]
     lsl	r4, r2, #28
@@ -221,7 +221,7 @@ F_08005928:
     movs	r1, #10
     orr	r0, r1
     strb	r0, [r5, #0]
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r3, ip
     ldr	r2, [r3, #0]
     lsl	r1, r2, #6
@@ -254,7 +254,7 @@ F_08005928:
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_13
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r3, ip
     ldr	r2, [r3, #0]
     lsl	r1, r2, #6
@@ -269,7 +269,7 @@ F_08005928:
     orr	r0, r1
     str	r0, [r3, #0]
 .L_skip_13:
-    ldr	r5, =0x00004CE9
+    ldr	r5, =SaveData_unk_4CE9
     add	r5, ip
     ldrb	r2, [r5, #0]
     lsl	r4, r2, #25
@@ -287,7 +287,7 @@ F_08005928:
     movs	r1, #80
     orr	r0, r1
     strb	r0, [r5, #0]
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r3, ip
     ldr	r2, [r3, #0]
     lsl	r1, r2, #6
@@ -322,7 +322,7 @@ F_08005928:
     and	r0, r6
     cmp	r0, #0
     beq	.L_skip_16
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r3, ip
     ldr	r2, [r3, #0]
     lsl	r1, r2, #6

@@ -6,7 +6,7 @@ F_080CD768:
     add	r6, r1, #0
     add	r5, r2, #0
     ldr	r2, =SaveData
-    ldr	r1, =0x00005B04
+    ldr	r1, =SaveData_unk_5B04
     add	r0, r2, r1
     ldr	r4, =0x00007FFF
     ldrh	r0, [r0, #0]

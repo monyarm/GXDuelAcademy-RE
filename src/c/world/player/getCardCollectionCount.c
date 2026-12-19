@@ -2,7 +2,7 @@
 
 extern u16 card_total_number[];
 
-void F_080E6EF8(void);
+void UpdateHeadChecksum(void);
 
 typedef struct
 {

@@ -22,7 +22,7 @@ IncrementDP:
     ldr	LIMIT, =MaxInt
     str	LIMIT, [DP_PTR] @ Clamp to max points
 .L_exit:
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     pop	{r0}
     bx	r0
     .ltorg

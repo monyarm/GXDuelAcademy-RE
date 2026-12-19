@@ -84,7 +84,7 @@ F_080E5C78:
     orr	r0, r1
     strh	r0, [r3, #0]
 .L_skip_3:
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     movs	r0, #1
     b	.L_return
     .hword 0x0000

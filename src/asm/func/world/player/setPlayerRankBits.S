@@ -57,7 +57,7 @@ SetPlayerRankBits:
     and	r0, r2
 .L_skip_3:
     strb	r0, [r4, #0]
-    ldr	r0, =0x00004CE8
+    ldr	r0, =SaveData_dorm
     add	r2, r3, r0
     movs	r0, #15
     and	r6, r0
@@ -68,7 +68,7 @@ SetPlayerRankBits:
     and	r0, r3
     orr	r0, r1
     strb	r0, [r2, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

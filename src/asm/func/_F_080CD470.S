@@ -17,7 +17,7 @@ F_080CD470:
     bne	.L_skip_2
 .L_skip:
     ldr	r1, =SaveData
-    ldr	r2, =0x00004CE8
+    ldr	r2, =SaveData_dorm
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -37,7 +37,7 @@ F_080CD470:
     b	.L_skip_4
 .L_skip_3:
     movs	r3, #1
-    ldr	r2, =0x00005B04
+    ldr	r2, =SaveData_unk_5B04
     add	r0, r1, r2
     ldr	r2, =0x00007FFF
     ldrh	r0, [r0, #0]

@@ -22,9 +22,9 @@ F_080CAE2C:
     movs	r1, #3
     str	r1, [sp, #8]
     ldr	r0, =SaveData
-    ldr	r2, =0x0000384C
+    ldr	r2, =SaveData_room
     add	r0, r0, r2
-    ldr	r1, =0xFFFFF000
+    ldr	r1, =~SaveData_room_MASK
     ldrh	r3, [r0, #0]
     and	r1, r3
     movs	r2, #5
@@ -36,9 +36,9 @@ F_080CAE2C:
     movs	r4, #4
     str	r4, [sp, #8]
     ldr	r3, =SaveData
-    ldr	r5, =0x0000384C
+    ldr	r5, =SaveData_room
     add	r2, r3, r5
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~SaveData_room_MASK
     ldrh	r7, [r2, #0]
     and	r0, r7
     movs	r1, #5
@@ -93,9 +93,9 @@ F_080CAE2C:
     movs	r0, #5
     str	r0, [sp, #8]
     ldr	r2, =SaveData
-    ldr	r1, =0x0000384C
+    ldr	r1, =SaveData_room
     add	r3, r2, r1
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~SaveData_room_MASK
     ldrh	r4, [r3, #0]
     and	r0, r4
     movs	r1, #19

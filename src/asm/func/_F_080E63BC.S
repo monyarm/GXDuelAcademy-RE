@@ -102,7 +102,7 @@ F_080E63BC:
     cmp	r7, r0
     bls	.L_loop_2
 .L_skip_7:
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     movs	r0, #192
     lsl	r0, r0, #1
     cmp	r7, r0

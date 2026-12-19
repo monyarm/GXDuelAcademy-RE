@@ -76,7 +76,7 @@ F_080AB8FC:
     ldrh	r0, [r0, #0]
     cmp	r2, r0
     blt	.L_loop_2
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     pop	{r3}
     mov	r8, r3
     pop	{r4, r5, r6, r7}

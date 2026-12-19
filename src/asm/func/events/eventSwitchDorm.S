@@ -5,7 +5,7 @@ EventSwitchDorm:
     add	r1, r0, #0
     movs	r2, #0
     ldr	r0, =SaveData
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

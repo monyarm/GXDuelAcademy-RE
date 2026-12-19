@@ -20,7 +20,7 @@ F_080CD5AC:
     movs	r1, #7
     bl	__umodsi3
     str	r0, [sp, #108]
-    ldr	r5, =0x00004CE8
+    ldr	r5, =SaveData_dorm
     add	r4, r4, r5
     ldrb	r4, [r4, #0]
     lsl	r0, r4, #30

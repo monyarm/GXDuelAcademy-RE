@@ -1,7 +1,7 @@
 #ifndef CARD_STATS_H
 #define CARD_STATS_H
 
-#include "card_types.h" /* enum Type, Attribute, CardCategory, SpellTrapSubtype (tools/format_types.py) */
+#include "card_types.h"
 
 /* table: card_stats (tools/name_literals.py --masks names the masks of code that loads it) */
 

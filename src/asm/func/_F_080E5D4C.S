@@ -167,7 +167,7 @@ F_080E5D4C:
     cmp	r3, r0
     blt	.L_loop_3
 .L_skip_5:
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     movs	r0, #1
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

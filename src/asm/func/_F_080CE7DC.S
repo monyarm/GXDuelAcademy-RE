@@ -34,7 +34,7 @@ F_080CE7DC:
     mov	r1, r8
     strh	r0, [r1, #0]
     bl	F_080E64BC
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     movs	r0, #1
 .L_return:
     pop	{r3}

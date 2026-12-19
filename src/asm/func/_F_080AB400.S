@@ -49,7 +49,7 @@ F_080AB400:
     add	r0, r0, r1
     mov	r8, r0
 .L_loop:
-    ldr	r0, =UnkRam_02003858 - SaveData
+    ldr	r0, =SaveData_unk_3858
     add	r0, sl
     add	r0, r4, r0
     ldrh	r0, [r0, #0]

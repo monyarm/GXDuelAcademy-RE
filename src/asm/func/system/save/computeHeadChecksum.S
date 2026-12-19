@@ -1,10 +1,10 @@
-.file "_F_080E6E70.S"
+.file "computeHeadChecksum.S"
 .thumb
-F_080E6E70:
+ComputeHeadChecksum:
     push	{r4, lr}
-    ldr	r0, =0x00005847
+    ldr	r0, =0x00000573
     ldr	r2, =SaveData
-    ldr	r3, =0x00006184
+    ldr	r3, =SaveData_head_checksum
     add	r1, r2, r3
     cmp	r2, r1
     beq	.L_return

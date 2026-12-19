@@ -11,7 +11,7 @@ F_080CDB68:
     movs	r0, #0
     str	r0, [sp, #20]
     ldr	r4, =SaveData
-    ldr	r1, =0x00004CE8
+    ldr	r1, =SaveData_dorm
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #26
@@ -34,7 +34,7 @@ F_080CDB68:
     bl	GetDuelStatByType
     cmp	r0, #0
     ble	.L_skip
-    ldr	r2, =0x0000384C
+    ldr	r2, =SaveData_room
     add	r1, r4, r2
     ldr	r0, =0x00000FFF
     ldrh	r1, [r1, #0]
@@ -800,7 +800,7 @@ F_080CDB68:
     str	r0, [sp, #20]
     movs	r0, #4
     strb	r0, [r7, #3]
-    ldr	r1, =0x00004CE8
+    ldr	r1, =SaveData_dorm
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -1031,7 +1031,7 @@ F_080CDB68:
     movs	r0, #157
     bl	SetFlag
 .L_skip_3:
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     ldr	r0, [sp, #20]
     add	sp, #24
     pop	{r3, r4, r5}

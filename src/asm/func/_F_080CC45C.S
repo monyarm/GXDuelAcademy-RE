@@ -78,7 +78,7 @@ F_080CC45C:
     ldr	r3, =0x00000FFF
     add	r1, r3, #0
     and	r0, r1
-    ldr	r1, =0xFFFFF000
+    ldr	r1, =~SaveData_room_MASK
     ldrh	r5, [r2, #0]
     and	r1, r5
     orr	r1, r0
@@ -164,9 +164,9 @@ F_080CC45C:
     and	r0, r4
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r0, =0x0000384C
+    ldr	r0, =SaveData_room
     add	r1, r5, r0
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~SaveData_room_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
@@ -217,9 +217,9 @@ F_080CC45C:
     and	r0, r3
     orr	r0, r4
     strb	r0, [r1, #0]
-    ldr	r4, =0x0000384C
+    ldr	r4, =SaveData_room
     add	r5, r5, r4
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~SaveData_room_MASK
     ldrh	r1, [r5, #0]
     and	r0, r1
     strh	r0, [r5, #0]
@@ -243,7 +243,7 @@ F_080CC45C:
     orr	r0, r5
     mov	r2, r8
     strh	r0, [r2, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -428,9 +428,9 @@ F_080CC45C:
     add	r0, r4, r0
     strh	r0, [r1, #0]
     ldr	r1, =SaveData
-    ldr	r5, =0x0000384C
+    ldr	r5, =SaveData_room
     add	r1, r1, r5
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~SaveData_room_MASK
     ldrh	r3, [r1, #0]
     and	r0, r3
     strh	r0, [r1, #0]
@@ -472,7 +472,7 @@ F_080CC45C:
     b	.L_F_080CCC62
 .L_skip_18:
     ldr	r0, =SaveData
-    ldr	r5, =0x0000384C
+    ldr	r5, =SaveData_room
     add	r4, r0, r5
     ldr	r5, =0x00000FFF
     add	r0, r5, #0
@@ -503,7 +503,7 @@ F_080CC45C:
     bne	.L_skip_22
     bl	F_0809E29C
     and	r0, r5
-    ldr	r1, =0xFFFFF000
+    ldr	r1, =~SaveData_room_MASK
     ldrh	r3, [r4, #0]
     and	r1, r3
     orr	r1, r0
@@ -583,7 +583,7 @@ F_080CC45C:
     bl	F_080CB938
 .L_skip_24:
     ldr	r0, =SaveData
-    ldr	r5, =0x00004CE8
+    ldr	r5, =SaveData_dorm
     add	r0, r0, r5
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -747,7 +747,7 @@ F_080CC45C:
     ldrb	r3, [r1, #0]
     orr	r0, r3
     strb	r0, [r1, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
 .L_skip_21:
     ldr	r4, =SaveData
     ldr	r5, =UnkRam_0200384D - SaveData

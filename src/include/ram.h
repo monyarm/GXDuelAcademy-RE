@@ -1,6 +1,7 @@
 #ifndef RAM_H
 #define RAM_H
 
+#include "structs/SaveData.h"
 #include "structs/TextState.h"
 #include "structs/SysState.h"
 #include "structs/RoomState.h"

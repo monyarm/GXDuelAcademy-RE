@@ -8,9 +8,9 @@ F_0809FC60:
     add	r1, r1, r2
     strh	r0, [r1, #0]
     ldr	r1, =SaveData
-    ldr	r0, =0x0000384C
+    ldr	r0, =SaveData_room
     add	r1, r1, r0
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~SaveData_room_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]

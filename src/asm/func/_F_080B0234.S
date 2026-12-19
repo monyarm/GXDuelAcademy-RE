@@ -52,7 +52,7 @@ F_080B0234:
     orr	r0, r4
     strb	r0, [r5, #0]
     ldr	r2, =CardListScreen
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r8, r3
     mov	r4, r8
     ldrb	r4, [r4, #0]

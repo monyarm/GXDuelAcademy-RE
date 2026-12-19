@@ -86,9 +86,9 @@ F_080EEA64:
     orr	r0, r1
     strh	r0, [r2, #0]
     ldr	r2, =SaveData
-    ldr	r0, =0x0000384C
+    ldr	r0, =SaveData_room
     add	r2, r2, r0
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~SaveData_room_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     movs	r1, #6

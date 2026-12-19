@@ -6,10 +6,10 @@ typedef struct
     u16 field_3856;
 } SaveDataT;
 extern SaveDataT SaveData;
-s32 F_080E6E38(void);
+s32 ComputeHeadChecksum(void);
 
-s32 F_080E6EA8(void) {
-    u16 v = (u16)F_080E6E38();
+s32 IsHeadChecksumValid(void) {
+    u16 v = (u16)ComputeHeadChecksum();
     u16 cur = SaveData.field_3856;
     s32 result = 0;
 

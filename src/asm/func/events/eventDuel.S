@@ -120,7 +120,7 @@ EventDuel:
     strh	r0, [r2, #0]
     bl	ClearScreenFade
     ldr	r0, =SaveData
-    ldr	r1, =0x0000384C
+    ldr	r1, =SaveData_room
     add	r6, r0, r1
     ldr	r5, =0x00000FFF
     add	r0, r5, #0

@@ -37,7 +37,7 @@ F_080B0488:
     movs	r0, #1
     bl	F_080AB528
     ldr	r3, =CardListScreen
-    ldr	r4, =0x00004CE8
+    ldr	r4, =SaveData_dorm
     add	r6, r6, r4
     ldrb	r6, [r6, #0]
     lsl	r1, r6, #30

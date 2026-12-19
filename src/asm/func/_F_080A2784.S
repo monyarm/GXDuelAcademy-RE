@@ -168,11 +168,11 @@ F_080A2784:
     movs	r0, #9
     strh	r0, [r5, #0]
     b	F_080A2A4A
-    bl	F_080E6EA8
+    bl	IsHeadChecksumValid
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	F_080A294A
-    bl	F_080E6F38
+    bl	WriteSaveData
     b	F_080A294A
     movs	r0, #1
     bl	F_080F1368

@@ -44,7 +44,7 @@ F_080E5974:
     movs	r2, #0
     mov	ip, r2
     movs	r2, #198
-    ldr	r3, =UnkRam_02003858 - SaveData
+    ldr	r3, =SaveData_unk_3858
     add	r4, r7, r3
     ldr	r5, =UnkRam_02003E88 - SaveData
     add	r3, r7, r5
@@ -76,7 +76,7 @@ F_080E5974:
     mov	r0, ip
     cmp	r0, #98
     ble	.L_loop
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0

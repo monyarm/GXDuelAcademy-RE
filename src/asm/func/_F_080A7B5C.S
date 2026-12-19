@@ -47,7 +47,7 @@ F_080A7B5C:
     ldr	r1, [r5, #4]
     str	r1, [r0, #0]
     bl	F_080A553C
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     movs	r0, #1
     pop	{r4, r5}
     pop	{r1}

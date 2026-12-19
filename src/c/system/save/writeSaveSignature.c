@@ -3,7 +3,7 @@
 extern u8 str_yugiohgx[];
 extern u8 UnkRam_0200384E[];
 
-void F_080E1484(void) {
+void WriteSaveSignature(void) {
     u8 *s = str_yugiohgx;
     u8 *d = UnkRam_0200384E;
     s32 i = 7;

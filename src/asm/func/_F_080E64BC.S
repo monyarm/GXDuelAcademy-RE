@@ -73,7 +73,7 @@ F_080E64BC:
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     pop	{r3}
     mov	r8, r3
     pop	{r4, r5, r6, r7}

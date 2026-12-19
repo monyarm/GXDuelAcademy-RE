@@ -120,7 +120,7 @@ EventRankDormCheck:
     .ltorg
 .L_case_4:
     ldr	r0, =SaveData
-    ldr	r1, =0x00004CE8
+    ldr	r1, =SaveData_dorm
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -367,7 +367,7 @@ EventRankDormCheck:
 .L_skip_34:
     mov	r2, sp
     ldr	r0, =SaveData
-    ldr	r1, =0x00004CE8
+    ldr	r1, =SaveData_dorm
     add	r0, r0, r1
     movs	r1, #3
     ldrb	r0, [r0, #0]
@@ -396,7 +396,7 @@ EventRankDormCheck:
 .L_skip_32:
     mov	r2, sp
     ldr	r0, =SaveData
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r0, r0, r3
     movs	r1, #3
     ldrb	r0, [r0, #0]
@@ -481,7 +481,7 @@ EventRankDormCheck:
 .L_skip_47:
     mov	r2, sp
     ldr	r0, =SaveData
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r0, r0, r3
     movs	r1, #3
     ldrb	r0, [r0, #0]
@@ -510,7 +510,7 @@ EventRankDormCheck:
 .L_skip_36:
     mov	r2, sp
     ldr	r0, =SaveData
-    ldr	r1, =0x00004CE8
+    ldr	r1, =SaveData_dorm
     add	r0, r0, r1
     movs	r1, #3
     ldrb	r0, [r0, #0]
@@ -594,7 +594,7 @@ EventRankDormCheck:
     bl	SetFlag
 .L_skip_54:
     ldr	r1, =SaveData
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r1, r1, r3
     movs	r0, #60
     ldrb	r1, [r1, #0]
@@ -609,7 +609,7 @@ EventRankDormCheck:
     movs	r0, #177
     bl	SetFlag
 .L_skip_55:
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
 .L_skip_11:
     ldr	r1, =UnkRam_03001800
     ldrh	r0, [r1, #0]

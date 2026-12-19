@@ -10,7 +10,7 @@ F_080CF798:
     movs	r0, #0
     str	r0, [sp, #56]
     ldr	r6, =SaveData
-    ldr	r1, =0x00004CE8
+    ldr	r1, =SaveData_dorm
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #26
@@ -183,7 +183,7 @@ F_080CF798:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_6
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r1, r2, r3
     movs	r0, #3
     ldrb	r1, [r1, #0]
@@ -213,7 +213,7 @@ F_080CF798:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_7
-    ldr	r4, =0x00004CE8
+    ldr	r4, =SaveData_dorm
     add	r1, r1, r4
     movs	r0, #3
     ldrb	r1, [r1, #0]
@@ -230,7 +230,7 @@ F_080CF798:
     bl	F_080E6CF8
 .L_skip_7:
     ldr	r4, =SaveData
-    ldr	r1, =0x00004CE8
+    ldr	r1, =SaveData_dorm
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -379,7 +379,7 @@ F_080CF798:
     cmp	r0, #0
     bne	.L_skip_13
     ldr	r5, =SaveData
-    ldr	r1, =0x00004CE8
+    ldr	r1, =SaveData_dorm
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -817,7 +817,7 @@ F_080CF798:
     movs	r1, #84
     orr	r0, r1
     strb	r0, [r2, #2]
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r0, r4, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -2751,7 +2751,7 @@ F_080CF798:
     ldrb	r3, [r2, #6]
     orr	r1, r3
     strb	r1, [r2, #6]
-    ldr	r1, =0x00004CE8
+    ldr	r1, =SaveData_dorm
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -2931,7 +2931,7 @@ F_080CF798:
     ldrb	r3, [r2, #6]
     orr	r1, r3
     strb	r1, [r2, #6]
-    ldr	r1, =0x00004CE8
+    ldr	r1, =SaveData_dorm
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -3219,7 +3219,7 @@ F_080CF798:
     movs	r2, #1
     movs	r6, #0
     ldr	r1, =SaveData
-    ldr	r3, =0x00005B04
+    ldr	r3, =SaveData_unk_5B04
     add	r0, r1, r3
     ldr	r3, =0x00007FFF
     ldrh	r0, [r0, #0]
@@ -3588,7 +3588,7 @@ F_080CF798:
     .ltorg
 .L_case_23:
     ldr	r1, =SaveData
-    ldr	r2, =0x00004CE8
+    ldr	r2, =SaveData_dorm
     add	r1, r1, r2
     movs	r0, #3
     ldrb	r1, [r1, #0]
@@ -3600,7 +3600,7 @@ F_080CF798:
     .ltorg
 .L_case_24:
     ldr	r1, =SaveData
-    ldr	r0, =0x00004CE8
+    ldr	r0, =SaveData_dorm
     add	r1, r1, r0
     movs	r0, #3
     ldrb	r1, [r1, #0]

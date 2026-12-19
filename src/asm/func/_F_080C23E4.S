@@ -71,7 +71,7 @@ F_080C23E4:
     and	r4, r6
     orr	r4, r0
     strb	r4, [r5, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
 .L_skip_8:
     ldr	r0, =UnkRam_0203B550
     movs	r1, #1

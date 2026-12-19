@@ -5,7 +5,7 @@ F_080CB360:
     add	r7, r0, #0
     movs	r4, #0
     ldr	r5, =SaveData
-    ldr	r1, =0x00004CE8
+    ldr	r1, =SaveData_dorm
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26

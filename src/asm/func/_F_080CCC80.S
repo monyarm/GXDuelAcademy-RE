@@ -24,7 +24,7 @@ F_080CCC80:
     ldr	r0, =F_0809FE48+1
     cmp	r1, r0
     beq	.L_skip_40
-    ldr	r0, =0x0000384C
+    ldr	r0, =SaveData_room
     add	r1, r4, r0
     ldr	r0, =0x00000FFF
     ldrh	r1, [r1, #0]

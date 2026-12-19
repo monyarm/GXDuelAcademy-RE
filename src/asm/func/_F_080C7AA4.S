@@ -73,7 +73,7 @@ F_080C7AA4:
     bl	LoadDataInWordChuncks
     ldr	r0, =PLTT + 0x20
     ldr	r1, =SaveData
-    ldr	r2, =0x00004CE8
+    ldr	r2, =SaveData_dorm
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30

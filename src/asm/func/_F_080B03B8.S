@@ -64,7 +64,7 @@ F_080B03B8:
     strb	r0, [r5, #0]
     ldr	r2, =CardListScreen
     ldr	r0, =SaveData
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30

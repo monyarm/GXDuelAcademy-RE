@@ -10,7 +10,7 @@ F_080BDA90:
     ldr	r1, =WeekDay - SaveData
     add	r1, r1, r0
     mov	r8, r1
-    ldr	r2, =0x00004C08
+    ldr	r2, =SaveData_unk_4C08
     add	r7, r0, r2
 .L_loop:
     ldrb	r0, [r7, #0]
@@ -87,7 +87,7 @@ F_080BDA90:
     bne	.L_return
     movs	r6, #0
     mov	r9, r4
-    ldr	r0, =0x00004C08
+    ldr	r0, =SaveData_unk_4C08
     add	r0, r0, r5
     mov	r8, r0
     movs	r7, #0

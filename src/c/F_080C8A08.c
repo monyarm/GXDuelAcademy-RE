@@ -5,8 +5,8 @@ void LoadDataInWordChuncks(s32, s32, s32);
 s32 CallFunctionBxR0(s32);
 void F_080E592C(u16, s32);
 void F_080E58B8(u16, s32);
-void F_080E6EF8(void);
-void F_080E6F38(void);
+void UpdateHeadChecksum(void);
+void WriteSaveData(void);
 
 extern u8 ScreenWork_[] asm("ScreenWork");
 extern u8 __bss_end[];

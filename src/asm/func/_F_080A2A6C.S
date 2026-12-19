@@ -216,7 +216,7 @@ F_080A2A6C:
     strh	r1, [r0, #0]
     b	.L_skip_6
 .L_case_11:
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
 .L_skip_5:
     ldr	r1, =UnkRam_03001800
 .L_skip_10:

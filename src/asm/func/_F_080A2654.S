@@ -107,9 +107,9 @@ F_080A2654:
     movs	r0, #2
     bl	SetFlag
     bl	F_080E67A4
-    ldr	r0, =0x0000384C
+    ldr	r0, =SaveData_room
     add	r1, r4, r0
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~SaveData_room_MASK
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
@@ -120,7 +120,7 @@ F_080A2654:
     movs	r3, #0
     movs	r1, #3
     neg	r1, r1
-    ldr	r0, =0x00004E9C
+    ldr	r0, =SaveData_unk_4E9C
     add	r4, r4, r0
 .L_loop_2:
     add	r0, r1, #0
@@ -131,7 +131,7 @@ F_080A2654:
     add	r3, #1
     cmp	r3, #25
     bls	.L_loop_2
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     b	F_080A294A
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

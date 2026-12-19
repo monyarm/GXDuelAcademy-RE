@@ -47,7 +47,7 @@ F_080CD2A4:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r3, =0x00004CE8
+    ldr	r3, =SaveData_dorm
     add	r1, r4, r3
     movs	r0, #3
     ldrb	r1, [r1, #0]

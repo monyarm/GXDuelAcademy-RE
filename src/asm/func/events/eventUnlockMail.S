@@ -53,7 +53,7 @@ EventUnlockMail:
     bl	F_0809DBB4
     cmp	r0, #5
     bne	.L_skip_3
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     movs	r1, #1
     mov	r8, r1
 .L_skip_3:

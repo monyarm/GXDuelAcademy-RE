@@ -56,7 +56,7 @@ F_080C9E24:
     movs	r1, #2
     bl	F_080DEE70
     ldr	r0, =SaveData
-    ldr	r1, =0x00004CE8
+    ldr	r1, =SaveData_dorm
     add	r0, r0, r1
     movs	r1, #3
     ldrb	r0, [r0, #0]

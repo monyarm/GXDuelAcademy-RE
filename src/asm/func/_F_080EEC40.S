@@ -31,14 +31,14 @@ F_080EEC40:
     ldr	r0, =0x0000FFFF
     strh	r0, [r1, #0]
     ldr	r2, =SaveData
-    ldr	r0, =0x00004CE8
+    ldr	r0, =SaveData_dorm
     add	r1, r2, r0
     movs	r0, #3
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_2
-    ldr	r0, =0x0000384C
+    ldr	r0, =SaveData_room
     add	r1, r2, r0
     ldr	r0, =0x00000FFF
     ldrh	r1, [r1, #0]

@@ -110,7 +110,7 @@ F_080CE838:
     and	r1, r3
     orr	r1, r0
     strh	r1, [r2, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     mov	r1, sp
     ldrb	r0, [r1, #2]
     movs	r2, #3
@@ -434,7 +434,7 @@ F_080CE838:
     and	r0, r6
     orr	r0, r1
     strh	r0, [r2, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     movs	r0, #50
     bl	GetFlag
     lsl	r0, r0, #16
@@ -1382,7 +1382,7 @@ F_080CE838:
     and	r1, r3
     orr	r1, r0
     strh	r1, [r2, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     ldr	r0, [sp, #12]
     add	sp, #20
     pop	{r3, r4, r5}

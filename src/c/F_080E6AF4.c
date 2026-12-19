@@ -11,6 +11,6 @@ void F_080E6AF4(void) {
         SaveData__u16[11652 + v1] = 0;
         v1 = v1 + 1;
     } while (v1 <= 11);
-    F_080E6EF8();
+    UpdateHeadChecksum();
     return;
 }

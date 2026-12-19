@@ -9,7 +9,7 @@ SetDP:
     ldr	OFFSET, =(DuelPoints - SaveData)
     add	BASE_PTR, OFFSET @ BASE_PTR now points to the DP value
     str	DP, [BASE_PTR] @ set DP to the value in DP
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     pop	{r0}
     bx	r0
     .ltorg

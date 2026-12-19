@@ -31,8 +31,8 @@ F_080C7F80:
     add	r0, r4, #0
     movs	r1, #1
     bl	F_080E58B8
-    bl	F_080E6EF8
-    bl	F_080E6F38
+    bl	UpdateHeadChecksum
+    bl	WriteSaveData
     pop	{r4}
     pop	{r0}
     bx	r0

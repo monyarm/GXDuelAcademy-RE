@@ -202,7 +202,7 @@ SetPlayerDormFlags:
     .ltorg
 .L_skip_3:
     ldr	r2, =SaveData
-    ldr	r4, =0x00004CE8
+    ldr	r4, =SaveData_dorm
     add	r1, r2, r4
     movs	r0, #3
     ldrb	r1, [r1, #0]
@@ -275,7 +275,7 @@ SetPlayerDormFlags:
     strb	r1, [r3, #0]
 .L_skip_5:
     ldr	r1, =SaveData
-    ldr	r2, =0x00004CE8
+    ldr	r2, =SaveData_dorm
     add	r1, r1, r2
     movs	r0, #3
     and	r7, r0
@@ -285,7 +285,7 @@ SetPlayerDormFlags:
     and	r0, r3
     orr	r0, r7
     strb	r0, [r1, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     pop	{r3}
     mov	r8, r3
     pop	{r4, r5, r6, r7}

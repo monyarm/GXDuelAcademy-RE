@@ -11,9 +11,9 @@ typedef struct
 extern SaveDataT SaveData;
 
 void FastClearMemory(void *dst, s32 size);
-void F_080E1484(void);
-s32 F_080E6E70(void);
-s32 F_080E6E38(void);
+void WriteSaveSignature(void);
+s32 ComputeSaveChecksum(void);
+s32 ComputeHeadChecksum(void);
 
 void F_080E70B8(void) {
     u16 *p;
@@ -43,8 +43,8 @@ void F_080E70B8(void) {
     } while (n >= 0);
 }
 
-void F_080E6F18(void);
+void UpdateSaveChecksum(void);
 
-void F_080E6EF8(void);
+void UpdateHeadChecksum(void);
 
-s32 CheckConsistencyWRAMB(void);
+s32 IsSaveChecksumValid(void);

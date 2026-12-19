@@ -7,7 +7,7 @@ SetFlag:
     and	r2, r0
     ldr	r0, =SaveData
     lsl	r1, r1, #1
-    ldr	r3, =0x00005B08
+    ldr	r3, =SaveData_flags
     add	r0, r0, r3
     add	r1, r1, r0
     movs	r0, #1
@@ -15,7 +15,7 @@ SetFlag:
     ldrh	r2, [r1, #0]
     orr	r0, r2
     strh	r0, [r1, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     pop	{r0}
     bx	r0
     .ltorg

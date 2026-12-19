@@ -1,6 +1,6 @@
-.file "_F_080F2260.S"
+.file "readSram.S"
 .thumb
-F_080F2260:
+ReadSram:
     push	{r4, r5, r6, lr}
     sub	sp, #128
     add	r4, r0, #0
@@ -22,7 +22,7 @@ F_080F2274:
     bic	r3, r0
 F_080F227E:
     mov	r2, sp
-    ldr	r0, =F_080F2260+1
+    ldr	r0, =ReadSram+1
     ldr	r1, =F_080F223C+1
     sub	r0, r0, r1
     lsl	r0, r0, #15

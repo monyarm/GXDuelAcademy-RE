@@ -120,9 +120,9 @@ F_080E67A4:
     movs	r1, #32
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =0x0000384C
+    ldr	r0, =SaveData_room
     add	r4, r4, r0
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~SaveData_room_MASK
     ldrh	r1, [r4, #0]
     and	r0, r1
     strh	r0, [r4, #0]
@@ -247,7 +247,7 @@ F_080E67A4:
     bl	F_080E64BC
     movs	r4, #0
     ldr	r0, =SaveData
-    ldr	r2, =0x000060E4
+    ldr	r2, =SaveData_card_counts
     add	r5, r0, r2
 .L_loop_2:
     ldrb	r3, [r5, #0]
@@ -263,7 +263,7 @@ F_080E67A4:
     cmp	r4, #39
     bls	.L_loop_2
     ldr	r4, =SaveData
-    ldr	r7, =0x00004CE8
+    ldr	r7, =SaveData_dorm
     add	r1, r4, r7
     movs	r0, #3
     ldrb	r1, [r1, #0]
@@ -294,7 +294,7 @@ F_080E67A4:
     orr	r0, r6
     lsr	r0, r0, #31
     bl	F_080CD2A4
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     add	r0, r6, #0
     pop	{r3}
     mov	r8, r3

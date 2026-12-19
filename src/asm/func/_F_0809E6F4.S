@@ -39,9 +39,9 @@ F_0809E6F4:
     strh	r0, [r1, #0]
 .L_skip_15:
     ldr	r0, =SaveData
-    ldr	r1, =0x0000384C
+    ldr	r1, =SaveData_room
     add	r0, r0, r1
-    ldr	r1, =0xFFFFF000
+    ldr	r1, =~SaveData_room_MASK
     ldrh	r2, [r0, #0]
     and	r1, r2
     strh	r1, [r0, #0]

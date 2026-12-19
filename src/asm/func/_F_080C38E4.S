@@ -53,7 +53,7 @@ F_080C38E4:
     and	r0, r1
 .L_skip_2:
     strb	r0, [r4, #1]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

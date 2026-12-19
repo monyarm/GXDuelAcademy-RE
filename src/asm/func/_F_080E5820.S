@@ -66,7 +66,7 @@ F_080E5820:
     cmp	r6, r0
     bls	.L_loop
 .L_skip:
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     pop	{r3, r4}
     mov	r8, r3
     mov	r9, r4

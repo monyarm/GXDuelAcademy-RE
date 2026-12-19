@@ -22,7 +22,7 @@ F_080E5A30:
     ldr	r2, =0xFFFC07FF
     and	r0, r2
     str	r0, [r1, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     pop	{r0}
     bx	r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool

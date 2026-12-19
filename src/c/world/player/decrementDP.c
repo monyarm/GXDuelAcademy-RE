@@ -10,6 +10,6 @@ void DecrementDP(u32 a0) {
     } else {
         p0[3602] = 0;
     }
-    F_080E6EF8();
+    UpdateHeadChecksum();
     return;
 }

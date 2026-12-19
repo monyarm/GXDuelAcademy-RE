@@ -2,6 +2,6 @@
 
 s32 EventClearFlag(u16 *a0) {
     ClearFlag(*a0);
-    F_080E6EF8();
+    UpdateHeadChecksum();
     return 1;
 }

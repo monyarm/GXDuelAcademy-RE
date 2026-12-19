@@ -3,7 +3,7 @@
 F_080E65F0:
     push	{r4, r5, r6, r7, lr}
     ldr	r5, =SaveData
-    ldr	r0, =0x00005B04
+    ldr	r0, =SaveData_unk_5B04
     add	r6, r5, r0
     movs	r0, #128
     lsl	r0, r0, #8
@@ -12,7 +12,7 @@ F_080E65F0:
     cmp	r0, #0
     beq	.L_skip
     bl	F_080E64BC
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
 .L_skip:
     movs	r7, #0
     ldr	r4, =0x00007FFF

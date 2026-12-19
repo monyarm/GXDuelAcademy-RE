@@ -6,6 +6,6 @@ void F_080E6AA8(s32 a0, u16 a1) {
     } else {
         ClearFlag();
     }
-    F_080E6EF8();
+    UpdateHeadChecksum();
     return;
 }

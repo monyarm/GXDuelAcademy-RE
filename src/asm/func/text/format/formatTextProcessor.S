@@ -292,7 +292,7 @@ FormatTextProcessor:
     mov	r2, r9
     bl	PushFormatStack
     ldr	r0, =SaveData
-    ldr	r4, =0x00004CE8
+    ldr	r4, =SaveData_dorm
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -322,7 +322,7 @@ FormatTextProcessor:
     mov	r2, r9
     bl	PushFormatStack
     ldr	r0, =SaveData
-    ldr	r6, =0x00004CE8
+    ldr	r6, =SaveData_dorm
     add	r0, r0, r6
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -1128,7 +1128,7 @@ FormatTextProcessor:
 .L_skip_46:
     strb	r0, [r1, #0]
     ldr	r0, =SaveData
-    ldr	r6, =0x00004CE8
+    ldr	r6, =SaveData_dorm
     add	r0, r0, r6
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -1210,7 +1210,7 @@ FormatTextProcessor:
 .L_skip_50:
     strb	r0, [r1, #0]
     ldr	r0, =SaveData
-    ldr	r4, =0x00004CE8
+    ldr	r4, =SaveData_dorm
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

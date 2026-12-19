@@ -36,16 +36,16 @@ EventRoll7:
     ldr	r0, =UnkRam_03002EC0
     strh	r4, [r0, #36]
     ldr	r0, =SaveData
-    ldr	r2, =0x00005B06
+    ldr	r2, =SaveData_unk_5B06
     add	r0, r0, r2
     strh	r4, [r0, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     b	.L_skip_9
     .ltorg
 .L_skip_8:
     ldr	r0, =UnkRam_03002EC0
     ldr	r1, =SaveData
-    ldr	r2, =0x00005B06
+    ldr	r2, =SaveData_unk_5B06
     add	r1, r1, r2
     ldrh	r1, [r1, #0]
     strh	r1, [r0, #36]

@@ -5,7 +5,7 @@ extern u8 ShopState_[] asm("ShopState");
 extern u8 UnkRam_0203B630[];
 extern u16 __modsi3(s32, s32);
 extern void F_080E58B8(u32, u32);
-extern void F_080E6EF8(void);
+extern void UpdateHeadChecksum(void);
 extern u16 F_080BE32C(s32, void *);
 extern s16 F_080D26B8(u16, void *);
 

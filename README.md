@@ -14,12 +14,12 @@ ROM size : 33554432 bytes (32.00 MiB)
 Decoded  : 33554432 bytes (100.000% of ROM)
 Incbin'd : 0 bytes (0.000% of ROM) across 0 contiguous region(s)
 Raw data : 838 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: table_17D7466 154, table_17EDD8A 42, D_097D94A0 32, table_17D5F40 32, table_17D7178 32)
-Literals : 26027/34550 named (75.331%) in function pools/tables
-  placeholders: 3563 of the named are UnkRam_/unk_ field names awaiting review
-  address-like: 21408/21408 named (100.000%)
+Literals : 26182/34550 named (75.780%) in function pools/tables
+  placeholders: 3582 of the named are UnkRam_/unk_ field names awaiting review
+  address-like: 21563/21563 named (100.000%)
 Code in C: 814/3780 functions (21.534%), 40332/991680 bytes (4.067%) of the Thumb code
   stays asm: 27 library functions (800 bytes), 1 ARM-mode (368 bytes); largest asm: F_0805AEB0 26092, F_08012460 13656, F_080CF798 8024, F_0800C090 6784, ProcessCardActions 6560
-Names    : functions 1156/3808 (30.357%) (rest F_<ADDR>), RAM 28/235 (11.915%) (rest UnkRam_<ADDR>), struct fields 97/1342 (7.228%) (rest unk_<off>), C arguments 41/727 (5.640%) (rest a<N>/arg<N>)
+Names    : functions 1165/3808 (30.593%) (rest F_<ADDR>), RAM 28/235 (11.915%) (rest UnkRam_<ADDR>), struct fields 105/1342 (7.824%) (rest unk_<off>), C arguments 41/727 (5.640%) (rest a<N>/arg<N>)
 ```
 <!-- coverage:end -->
 

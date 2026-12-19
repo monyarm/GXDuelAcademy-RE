@@ -4,7 +4,7 @@ F_080BDE88:
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     ldr	r1, =SaveData
-    ldr	r2, =0x00004CE8
+    ldr	r2, =SaveData_dorm
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26

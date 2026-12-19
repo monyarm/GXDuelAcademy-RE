@@ -101,7 +101,7 @@ F_080D5EE0:
     ldr	r1, [r5, #12]
     sub	r0, r0, r1
     str	r0, [r4, #0]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

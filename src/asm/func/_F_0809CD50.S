@@ -3,7 +3,7 @@
 F_0809CD50:
     push	{r4, r5, lr}
     ldr	r0, =SaveData
-    ldr	r1, =0x0000384C
+    ldr	r1, =SaveData_room
     add	r4, r0, r1
     ldrh	r3, [r4, #0]
     lsl	r0, r3, #20

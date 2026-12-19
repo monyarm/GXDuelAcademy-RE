@@ -27,7 +27,7 @@ F_080E14CC:
     strb	r0, [r4, #1]
     movs	r0, #0
     bl	SetDP
-    ldr	r0, =0x00004CE8
+    ldr	r0, =SaveData_dorm
     add	r2, r4, r0
     movs	r0, #61
     neg	r0, r0
@@ -41,9 +41,9 @@ F_080E14CC:
     add	r1, r4, r0
     movs	r0, #0
     str	r0, [r1, #0]
-    ldr	r1, =0x0000384C
+    ldr	r1, =SaveData_room
     add	r2, r4, r1
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~SaveData_room_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     movs	r1, #26
@@ -58,8 +58,8 @@ F_080E14CC:
     strb	r0, [r4, #0]
     bl	JustReturns3
     bl	F_080CCF34
-    bl	F_080E6EF8
-    bl	F_080E6F38
+    bl	UpdateHeadChecksum
+    bl	WriteSaveData
     pop	{r4}
     pop	{r0}
     bx	r0

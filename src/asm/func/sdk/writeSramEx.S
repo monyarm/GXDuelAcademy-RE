@@ -1,6 +1,6 @@
-.file "_F_080F2398.S"
+.file "writeSramEx.S"
 .thumb
-F_080F2398:
+WriteSramEx:
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0
     add	r5, r1, #0

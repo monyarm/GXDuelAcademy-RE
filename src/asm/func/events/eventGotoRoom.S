@@ -56,20 +56,20 @@ EventGotoRoom:
     bl	F_0809BF5C
     bl	F_0809BF84
     ldr	r2, =SaveData
-    ldr	r1, =0x0000384C
+    ldr	r1, =SaveData_room
     add	r2, r2, r1
-    ldr	r3, =0x00000FFF
+    ldr	r3, =SaveData_room_MASK
     add	r0, r3, #0
     add	r1, r4, #0
     and	r1, r0
-    ldr	r0, =0xFFFFF000
+    ldr	r0, =~SaveData_room_MASK
     ldrh	r3, [r2, #0]
     and	r0, r3
     orr	r0, r1
     strh	r0, [r2, #0]
     ldr	r0, =UnkRam_03002EB8
     strh	r4, [r0, #4]
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

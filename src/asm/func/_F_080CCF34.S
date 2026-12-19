@@ -89,7 +89,7 @@ F_080CCF34:
     bls	.L_loop_2
     movs	r2, #0
     ldr	r0, =SaveData
-    ldr	r7, =0x00004E9C
+    ldr	r7, =SaveData_unk_4E9C
     add	r1, r0, r7
     movs	r7, #3
 .L_loop_3:
@@ -185,7 +185,7 @@ F_080CCF34:
     neg	r4, r4
     movs	r3, #5
     neg	r3, r3
-    ldr	r7, =0x00005B20
+    ldr	r7, =SaveData_unk_5B20
     add	r1, r0, r7
 .L_loop_6:
     add	r0, r5, #0
@@ -208,7 +208,7 @@ F_080CCF34:
     neg	r4, r4
     ldr	r0, =SaveData
     movs	r3, #7
-    ldr	r7, =0x000060E4
+    ldr	r7, =SaveData_card_counts
     add	r1, r0, r7
 .L_loop_7:
     mov	r0, r8
@@ -336,7 +336,7 @@ F_080CCF34:
     str	r0, [sp, #4]
     mov	r0, sp
     bl	F_080E63BC
-    bl	F_080E6EF8
+    bl	UpdateHeadChecksum
     add	sp, #8
     pop	{r3, r4, r5}
     mov	r8, r3

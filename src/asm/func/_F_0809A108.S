@@ -16,7 +16,7 @@ F_0809A108:
     .ltorg
 .L_skip:
     ldr	r0, =SaveData
-    ldr	r1, =0x0000384C
+    ldr	r1, =SaveData_room
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20

@@ -4,7 +4,7 @@
 extern u8 UnkRam_0203B630[];
 extern u16 __modsi3(s32, s32);
 extern void F_080E58B8(u32, u32);
-extern void F_080E6EF8(void);
+extern void UpdateHeadChecksum(void);
 
 typedef struct
 {
@@ -28,5 +28,5 @@ void F_080D2678(void) {
             i++;
         } while (i < (s32)*count);
     }
-    F_080E6EF8();
+    UpdateHeadChecksum();
 }
