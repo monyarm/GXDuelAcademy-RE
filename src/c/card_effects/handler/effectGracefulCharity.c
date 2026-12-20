@@ -1,0 +1,20 @@
+#include "global.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
+
+s32 EffectGracefulCharity(struct CardEffectArgs *args, u32 a1) {
+    if (CARD_EFFECT_ARGS_NEGATED(args) == 0) {
+        if (EffectContext.handler_step != 127) {
+            if (EffectContext.handler_step == 128) {
+                if (ConditionCanDraw(args, a1) != 0) {
+                    DrawCards(args->player, 3);
+                    return 127;
+                }
+            }
+        } else {
+            F_08026A3C(args->player, 2, 0, 0);
+            return 126;
+        }
+    }
+    return 0;
+}
