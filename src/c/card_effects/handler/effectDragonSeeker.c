@@ -1,8 +1,11 @@
 #include "global.h"
+#include "card_ids.h"
+#include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 
-s32 EffectDragonSeeker(struct CardEffectArgs *a0) {
-    if (!(a0->unk_2 & 8) && (a0->unk_8 & 15) == 1 && CanTargetDragonSeeker(a0, a0->unk_9))
-        DestroyCard(a0->player, a0->unk_9, a0->location);
+s32 EffectDragonSeeker(struct CardEffectArgs *args) {
+    if (!(CARD_EFFECT_ARGS_NEGATED(args)) && (args->unk_8 & 15) == 1 &&
+        CanTargetDragonSeeker(args, args->unk_9))
+        DestroyCard(args->player, args->unk_9, args->location);
     return 0;
 }

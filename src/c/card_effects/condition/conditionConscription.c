@@ -4,11 +4,11 @@
 #include "structs/Duelist.h"
 
 s32 ConditionConscription(struct CardEffectArgs *args, u32 a1) {
-    s32 v0;
+    s32 result;
     if (Duelist[OPPONENT(args->player)].deck_count != 0) {
-        v0 = (u16)ConditionOnSummon(args, a1);
+        result = (u16)ConditionOnSummon(args, a1);
     } else {
-        v0 = 0;
+        result = 0;
     }
-    return v0;
+    return result;
 }

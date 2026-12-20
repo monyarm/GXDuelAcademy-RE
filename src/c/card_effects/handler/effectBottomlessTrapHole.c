@@ -1,10 +1,12 @@
 #include "global.h"
+#include "card_ids.h"
+#include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 
-s32 EffectBottomlessTrapHole(struct CardEffectArgs *a0, s32 a1) {
-    if (!(a0->unk_2 & 8) && ConditionBottomlessTrapHole(a0, a1)) {
+s32 EffectBottomlessTrapHole(struct CardEffectArgs *args, s32 a1) {
+    if (!(CARD_EFFECT_ARGS_NEGATED(args)) && ConditionBottomlessTrapHole(args, a1)) {
         CleanupCardActions();
-        SendCardToGraveyard(a0->unk_4, a0->player << 15 | 66, a0->location);
+        SendCardToGraveyard(args->unk_4, args->player << 15 | 66, args->location);
         ProcessCardActions();
     }
     return 0;

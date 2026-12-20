@@ -312,6 +312,18 @@ def c_address_literals() -> tuple:
     return n, files
 
 
+# a local variable declaration inside a function body (indented), and the decompilers' and
+# permuter's placeholder names for them
+C_LOCAL = re.compile(r'^[ \t]+(?:register |const |volatile |unsigned |signed )*(?:struct \w+|u8|u16|u32|s8|s16|s32|vu8|vu16|vu32|'
+                     r'int|char|short|long|void)[ \t]+\**(\w+)\s*(?:\[[^\]]*\])*\s*(?:=[^;]*)?;', re.M)
+PLACEHOLDER_LOCAL = re.compile(r'(?:v|p|r|sp|spC|sp)\d+$|temp_\w+|var_\w+|new_var\d*$|spC$')
+
+
+def c_locals(text: str) -> list:
+    """Local variable names declared in the function bodies of a C source."""
+    return [m[1] for m in C_LOCAL.finditer(text)]
+
+
 def name_stats() -> dict:
     """Named vs placeholder: RAM addresses in const.inc (UnkRam_<ADDR> vs a real name), the
     fields of the src/include/structs headers (unk_<off> vs a real name) and the parameters of
@@ -321,9 +333,12 @@ def name_stats() -> dict:
               for f in STRUCT_FIELD.findall(open(h).read())]
     args = [a for c in glob.glob(os.path.join(paths.SRC_DIR, 'c', '**', '*.c'), recursive=True)
             for a in c_params(open(c).read())]
+    locs = [v for c in glob.glob(os.path.join(paths.SRC_DIR, 'c', '**', '*.c'), recursive=True)
+            for v in c_locals(open(c).read())]
     return {'ram': [sum(not n.startswith('UnkRam_') for n, _ in ram), len(ram)],
             'fields': [sum(not f.startswith('unk_') for f in fields), len(fields)],
-            'args': [sum(not PLACEHOLDER_ARG.match(a) for a in args), len(args)]}
+            'args': [sum(not PLACEHOLDER_ARG.match(a) for a in args), len(args)],
+            'locals': [sum(not PLACEHOLDER_LOCAL.match(v) for v in locs), len(locs)]}
 
 
 def report(rep: dict, lit: dict, limit: int) -> str:
@@ -363,7 +378,7 @@ def report(rep: dict, lit: dict, limit: int) -> str:
             return f'{a}/{b} ({a / max(1, b) * 100:.3f}%)'
         out.append('Names    : ' + ', '.join(f'{label} {share(k)} (rest {rest})' for k, label, rest in (
             ('functions', 'functions', 'F_<ADDR>'), ('ram', 'RAM', 'UnkRam_<ADDR>'), ('fields', 'struct fields', 'unk_<off>'),
-            ('args', 'C arguments', 'a<N>/arg<N>'))
+            ('args', 'C arguments', 'a<N>/arg<N>'), ('locals', 'C locals', 'v<N>/p<N>/temp_/var_'))
             if k in names))
     if limit:
         out += ['', f'Undecoded regions ({"all" if limit == len(rep["regions"]) else f"top {limit}"}, '

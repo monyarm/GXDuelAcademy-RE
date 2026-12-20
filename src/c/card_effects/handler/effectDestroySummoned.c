@@ -1,7 +1,10 @@
 #include "global.h"
+#include "card_ids.h"
+#include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 
-s32 EffectDestroySummoned(struct CardEffectArgs *a0, s32 a1) {
-    if (!(a0->unk_2 & 8) && ConditionOpponentSummon(a0, a1)) DestroyCard(a0->player, a0->unk_4, a0->location);
+s32 EffectDestroySummoned(struct CardEffectArgs *args, s32 a1) {
+    if (!(CARD_EFFECT_ARGS_NEGATED(args)) && ConditionOpponentSummon(args, a1))
+        DestroyCard(args->player, args->unk_4, args->location);
     return 0;
 }

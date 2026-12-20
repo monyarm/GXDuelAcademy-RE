@@ -221,6 +221,9 @@ class TestCoverage(unittest.TestCase):
                'static void H(void (*cb)(int), s16 param_2) {\n}\nextern int D(int z);\n')
         self.assertEqual(cov.c_params(src), ['a0', 'card', 'arg1', 'cb', 'param_2'])
         self.assertTrue(cov.PLACEHOLDER_ARG.match('a3') and not cov.PLACEHOLDER_ARG.match('card'))
+        body = 'void f(void) {\n    s32 v0;\n    u8 *p0 = &x;\n    struct T *card;\n    u16 counts[4];\n    v0 = 1;\n}\n'
+        self.assertEqual(cov.c_locals(body), ['v0', 'p0', 'card', 'counts'])
+        self.assertTrue(cov.PLACEHOLDER_LOCAL.match('temp_r0') and not cov.PLACEHOLDER_LOCAL.match('action'))
         hits = [m[0] for m in cov.C_ADDRESS.finditer('f((void *)0x06000140, 224 << 20, 0x800, x1 << 3)')]
         self.assertEqual(hits, ['0x06000140', '224 << 20'])
 

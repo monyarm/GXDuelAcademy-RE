@@ -4,11 +4,11 @@
 // name: low confidence, shared by Horn of Light; Horn of the Unicorn; Malevolent Nuzzler; Sword of Deep-Seated
 
 s32 CanTargetEquipFromGraveyard(struct CardEffectArgs *args, u16 target) {
-    s32 v0;
+    s32 result;
     if (!CARD_EFFECT_ARGS_IS(args, 4, CARD_EFFECT_EVENT_GRAVEYARD)) {
-        v0 = (u16)CanTargetEquip(args, target, args, target);
+        result = (u16)CanTargetEquip(args, target, args, target);
     } else {
-        v0 = 1;
+        result = 1;
     }
-    return v0;
+    return result;
 }

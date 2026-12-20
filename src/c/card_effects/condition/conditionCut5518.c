@@ -8,20 +8,20 @@ extern u16 card_total_number;
 s32 ConditionCut5518(struct CardEffectArgs *args) {
     s32 v0;
     s32 v1;
-    s32 v2;
+    s32 result;
     v1 = 0;
     v0 = 1;
     do {
         if ((s32)F_0800E874(v0 - (args->player), v1) <= (s32)card_total_number) {
             if (F_0800E874(v0 - (args->player), v1) != 0) {
                 if (F_0800E888(v0 - (args->player), v1) == 0) {
-                    v2 = 1;
-                    return v2;
+                    result = 1;
+                    return result;
                 }
             }
         }
         v1 = v1 + 1;
     } while (v1 <= 10);
-    v2 = 0;
-    return v2;
+    result = 0;
+    return result;
 }

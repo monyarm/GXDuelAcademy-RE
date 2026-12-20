@@ -5,11 +5,11 @@
 // name: low confidence, shared by Horn of Light; Malevolent Nuzzler
 
 s32 ConditionEquipToDeckTop(struct CardEffectArgs *args) {
-    s32 v0;
+    s32 result;
     if (!CARD_EFFECT_ARGS_IS(args, 4, CARD_EFFECT_EVENT_GRAVEYARD)) {
-        v0 = 1;
+        result = 1;
     } else {
-        v0 = (u16)CanPayLifePoints(args->player, args->location, 500);
+        result = (u16)CanPayLifePoints(args->player, args->location, 500);
     }
-    return v0;
+    return result;
 }
