@@ -1,6 +1,6 @@
-.file "_F_08015C40.S"
+.file "isFlipMonsterAtLocation.S"
 .thumb
-F_08015C40:
+IsFlipMonsterAtLocation:
     push	{lr}
     ldr	r3, =Duelist
     movs	r1, #127
@@ -18,7 +18,7 @@ F_08015C40:
     ldrh	r2, [r2, #36]
     lsl	r0, r2, #17
     lsr	r0, r0, #17
-    bl	F_080DCD44
+    bl	IsFlipMonster
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     pop	{r1}

@@ -303,7 +303,7 @@ F_0806CB58:
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DCE58
+    bl	IsUnionMonster
     cmp	r0, #0
     beq	.L_skip_29
     movs	r0, #59
@@ -317,7 +317,7 @@ F_0806CB58:
     bl	QueueActionParams
 .L_skip_29:
     add	r0, r6, #0
-    bl	F_08015C40
+    bl	IsFlipMonsterAtLocation
     cmp	r0, #0
     beq	.L_skip_31
     ldr	r0, [sp, #0]

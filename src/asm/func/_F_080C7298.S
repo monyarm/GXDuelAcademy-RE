@@ -138,7 +138,7 @@ F_080C7298:
     b	.L_skip_6
 .L_skip_8:
     mov	r0, r8
-    bl	F_080DCE58
+    bl	IsUnionMonster
     cmp	r0, #0
     beq	.L_skip_9
     movs	r6, #3

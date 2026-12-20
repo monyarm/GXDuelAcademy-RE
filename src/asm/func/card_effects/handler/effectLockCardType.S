@@ -321,7 +321,7 @@ EffectLockCardType:
     ldrh	r1, [r4, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DCE58
+    bl	IsUnionMonster
     cmp	r0, #0
     bne	.L_skip_25
     b	.L_skip_17
@@ -467,7 +467,7 @@ EffectLockCardType:
     ldrh	r1, [r4, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DCE58
+    bl	IsUnionMonster
     cmp	r0, #0
     beq	.L_skip_17
     add	r0, r4, #0

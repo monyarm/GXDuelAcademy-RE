@@ -1,6 +1,6 @@
-.file "_F_08015C78.S"
+.file "isOncePerTurnEffectMonster.S"
 .thumb
-F_08015C78:
+IsOncePerTurnEffectMonster:
     push	{r4, lr}
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist

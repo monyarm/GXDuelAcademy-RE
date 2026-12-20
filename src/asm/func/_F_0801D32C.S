@@ -28,7 +28,7 @@ F_0801D32C:
     ldrh	r1, [r4, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DCE58
+    bl	IsUnionMonster
     cmp	r0, #0
     beq	.L_skip_2
     add	r0, r5, #0
@@ -137,7 +137,7 @@ F_0801D32C:
     bl	ClearCardFlagAt
 .L_skip_9:
     add	r0, r5, #0
-    bl	F_08015C40
+    bl	IsFlipMonsterAtLocation
     cmp	r0, #0
     beq	.L_skip_12
     add	r0, r5, #0
@@ -145,7 +145,7 @@ F_0801D32C:
     bl	SetCardFlagAt
 .L_skip_12:
     add	r0, r5, #0
-    bl	F_08015C78
+    bl	IsOncePerTurnEffectMonster
     cmp	r0, #0
     beq	.L_skip_13
     add	r0, r5, #0

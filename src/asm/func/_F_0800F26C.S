@@ -124,7 +124,7 @@ F_0800F26C:
     add	r0, r7, #0
     bl	ResetCardStats
     add	r0, r7, #0
-    bl	F_08015C78
+    bl	IsOncePerTurnEffectMonster
     cmp	r0, #0
     beq	.L_skip_3
     add	r0, r5, #0

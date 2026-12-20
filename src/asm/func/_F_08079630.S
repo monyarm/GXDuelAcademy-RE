@@ -320,7 +320,7 @@ F_08079630:
     lsr	r5, r0, #16
 .L_skip_23:
     add	r0, r6, #0
-    bl	F_08015C40
+    bl	IsFlipMonsterAtLocation
     cmp	r0, #0
     bne	.L_skip_29
     b	.L_skip_6

@@ -23,7 +23,7 @@ F_08079200:
     lsl	r0, r1, #17
     lsr	r6, r0, #17
     add	r0, r6, #0
-    bl	F_080DCE58
+    bl	IsUnionMonster
     cmp	r0, #0
     beq	.L_skip
     b	.L_skip_2

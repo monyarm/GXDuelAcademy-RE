@@ -47,7 +47,7 @@ F_080AF788:
     b	.L_skip_4
 .L_skip_5:
     add	r0, r4, #0
-    bl	F_080DCE58
+    bl	IsUnionMonster
     cmp	r0, #0
     beq	.L_skip_6
     movs	r5, #2

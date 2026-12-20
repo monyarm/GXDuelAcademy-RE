@@ -3,7 +3,7 @@
 F_08018794:
     push	{r4, r5, r6, r7, lr}
     add	r4, r0, #0
-    bl	F_08015C78
+    bl	IsOncePerTurnEffectMonster
     cmp	r0, #0
     beq	.L_skip
     ldr	r3, =Duelist

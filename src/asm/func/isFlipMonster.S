@@ -1,6 +1,6 @@
-.file "_F_080DCD44.S"
+.file "isFlipMonster.S"
 .thumb
-F_080DCD44:
+IsFlipMonster:
     lsl	r0, r0, #16
     ldr	r1, =card_number_to_id
     lsr	r0, r0, #15

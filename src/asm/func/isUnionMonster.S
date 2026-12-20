@@ -1,6 +1,6 @@
-.file "_F_080DCE58.S"
+.file "isUnionMonster.S"
 .thumb
-F_080DCE58:
+IsUnionMonster:
     lsl	r0, r0, #16
     ldr	r1, =card_number_to_id
     lsr	r0, r0, #15

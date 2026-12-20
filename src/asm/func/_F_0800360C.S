@@ -116,7 +116,7 @@ F_0800360C:
     movs	r4, #1
 .L_skip_11:
     add	r0, r6, #0
-    bl	F_080DCE58
+    bl	IsUnionMonster
     cmp	r0, #0
     beq	.L_skip_12
     ldr	r1, =str_union
