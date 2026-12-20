@@ -33,7 +33,7 @@ EffectTrickysMagic4:
     lsr	r1, r1, #31
     movs	r0, #1
     sub	r0, r0, r1
-    bl	F_08010BEC
+    bl	CountMonsters
     ldr	r1, =0x000007C7
     add	r4, r6, r1
     strb	r0, [r4, #0]

@@ -274,7 +274,7 @@ F_080188AC:
     ldr	r0, =0x0000804E
 .L_skip_14:
     add	r1, r5, #0
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_7
     .ltorg
 .L_skip_5:
@@ -419,7 +419,7 @@ F_080188AC:
     ldr	r0, =0x0000804E
 .L_skip_20:
     add	r1, r5, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_7:
     movs	r0, #56
     add	r1, r5, #0
@@ -668,7 +668,7 @@ F_080188AC:
     bne	.L_skip_25
     movs	r0, #34
     movs	r1, #255
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_25
 .L_skip_24:
     ldr	r4, =card_number_to_id

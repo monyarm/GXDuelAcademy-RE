@@ -452,7 +452,7 @@ F_08073C64:
     beq	.L_skip_16
     ldrb	r1, [r4, #4]
     movs	r0, #1
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r0, =0x80600000
     ldrb	r1, [r4, #4]
     orr	r0, r1
@@ -491,7 +491,7 @@ F_08073C64:
 .L_skip_7:
     movs	r0, #1
     add	r1, r5, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r0, =SysState
     movs	r2, #130
     lsl	r2, r2, #2

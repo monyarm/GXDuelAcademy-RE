@@ -160,7 +160,7 @@ EffectInspection:
 .L_skip_12:
     add	r0, r2, #0
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31
@@ -206,7 +206,7 @@ EffectInspection:
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r5, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #126
     b	.L_return
     .ltorg

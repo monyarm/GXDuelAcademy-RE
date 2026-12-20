@@ -24,7 +24,7 @@ EffectReflectDestruction:
 .L_skip_2:
     add	r0, r1, #0
     movs	r1, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
     ldrh	r0, [r5, #0]

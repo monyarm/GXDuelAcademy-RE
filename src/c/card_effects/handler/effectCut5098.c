@@ -11,7 +11,7 @@ s32 EffectCut5098(struct CardEffectArgs *args) {
         } else {
             v0 = 36;
         }
-        F_080220D4(v0);
+        QueueAction(v0);
     }
     return 0;
 }

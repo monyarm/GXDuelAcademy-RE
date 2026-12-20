@@ -992,7 +992,7 @@ F_08067E60:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #1
     cmp	r7, #0
     beq	.L_skip_53
@@ -1001,7 +1001,7 @@ F_08067E60:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_40:
     ldr	r1, =card_number_to_id
     mov	sl, r1

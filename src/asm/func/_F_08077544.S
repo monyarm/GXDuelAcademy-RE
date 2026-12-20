@@ -517,7 +517,7 @@ F_08077544:
     and	r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #23
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     bne	.L_skip_59
     ldr	r2, [r6, #28]
@@ -547,7 +547,7 @@ F_08077544:
     lsr	r1, r1, #23
     movs	r0, #1
     sub	r0, r0, r1
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     ble	.L_skip_59
     ldr	r1, [r6, #28]

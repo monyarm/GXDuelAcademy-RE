@@ -217,7 +217,7 @@ EffectFiberJar:
     beq	.L_skip_17
     ldr	r0, =0x00008024
 .L_skip_17:
-    bl	F_080220D4
+    bl	QueueAction
     add	r0, r4, #0
     movs	r1, #5
     bl	DrawCards

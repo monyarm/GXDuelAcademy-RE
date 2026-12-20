@@ -1,6 +1,6 @@
 #include "global.h"
 
-s32 F_08022084(s32, u16); /* extern */
+s32 QueueActionParam(s32, u16); /* extern */
 
 void F_0801A5E4(s32 arg0, u16 arg1) {
     s32 var_r2;
@@ -9,5 +9,5 @@ void F_0801A5E4(s32 arg0, u16 arg1) {
     if (arg0 != 0) {
         var_r2 = 0x804C;
     }
-    F_08022084(var_r2, arg1);
+    QueueActionParam(var_r2, arg1);
 }

@@ -48,7 +48,7 @@ EffectShuffleSelfIntoDeck:
     beq	.L_skip_7
     ldr	r0, =0x00008024
 .L_skip_7:
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip_6:
     movs	r0, #0
     movs	r3, #128

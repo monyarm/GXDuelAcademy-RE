@@ -44,7 +44,7 @@ EffectGainAtkPerDestroyed:
 .L_skip_2:
     lsr	r1, r5, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     add	r0, r4, #0
     ldrb	r1, [r6, #0]
     and	r0, r1
@@ -57,7 +57,7 @@ EffectGainAtkPerDestroyed:
     lsl	r1, r6, #23
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip:
     movs	r0, #0
     pop	{r4, r5, r6}

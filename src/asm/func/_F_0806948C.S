@@ -1039,7 +1039,7 @@ F_0806948C:
     ldr	r1, [r2, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #59
     cmp	r7, #0
     beq	.L_skip_60

@@ -859,7 +859,7 @@ F_08023D6C:
     lsl	r1, r0, #23
     lsr	r1, r1, #24
     movs	r0, #1
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_F_08023F06
     .ltorg
 .L_skip_37:
@@ -2088,7 +2088,7 @@ F_08023D6C:
     .ltorg
 .L_F_08024F14:
     movs	r0, #32
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r5, =0x00000544
     add	r3, r6, r5
     ldrb	r2, [r3, #0]

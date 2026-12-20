@@ -15,7 +15,7 @@ ConditionCut5099:
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     beq	.L_skip
     bl	F_0802D130

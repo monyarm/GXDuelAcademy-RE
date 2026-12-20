@@ -61,7 +61,7 @@ EffectCut6284:
     lsl	r4, r6, #16
     lsr	r5, r4, #16
     add	r1, r5, #0
-    bl	F_08022084
+    bl	QueueActionParam
     mov	r0, r8
     cmp	r0, #0
     beq	.L_skip_5
@@ -225,7 +225,7 @@ EffectCut6284:
     ldr	r0, =0x00008001
 .L_skip_13:
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     cmp	r5, #0
     beq	.L_skip_14
     add	r0, r7, #0

@@ -121,7 +121,7 @@ F_080201A8:
     ldr	r1, =0x000014C6
     mov	r0, r9
     add	r2, r7, #0
-    bl	F_08010C4C
+    bl	CountFaceUpMonsters
     cmp	r0, #0
     ble	.L_skip_2
 .L_skip_3:

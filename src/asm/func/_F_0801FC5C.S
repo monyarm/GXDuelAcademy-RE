@@ -338,7 +338,7 @@ F_0801FC5C:
     bne	.L_skip_12
     mov	r2, r9
     sub	r0, r3, r2
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     bne	.L_skip_12
     b	.L_skip
@@ -563,7 +563,7 @@ F_0801FC5C:
     movs	r0, #1
     mov	r2, r9
     sub	r0, r0, r2
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     bne	.L_skip_41
     b	.L_skip

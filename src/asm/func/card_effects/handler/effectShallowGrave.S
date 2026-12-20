@@ -177,7 +177,7 @@ EffectShallowGrave:
     add	r0, r4, r2
     ldrh	r1, [r0, #0]
     movs	r0, #2
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #125
     b	.L_skip_8
     .ltorg

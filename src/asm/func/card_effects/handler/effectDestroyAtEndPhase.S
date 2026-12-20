@@ -39,7 +39,7 @@ EffectDestroyAtEndPhase:
 .L_skip:
     ldrh	r1, [r5, #6]
     movs	r0, #1
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r3, =Duelist
     ldrh	r2, [r5, #6]
     movs	r0, #127

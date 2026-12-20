@@ -144,7 +144,7 @@ F_080652C0:
     ldr	r0, =0x0000802E
 .L_skip_14:
     movs	r1, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r0, [r5, #0]
     ldr	r1, =0xFF807FFF
     and	r0, r1
@@ -159,7 +159,7 @@ F_080652C0:
     beq	.L_skip_16
     ldr	r0, =0x00008016
 .L_skip_16:
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r2, [r5, #0]
     lsl	r1, r2, #9
     lsr	r1, r1, #24

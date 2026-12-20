@@ -36,7 +36,7 @@ EffectBlindDestruction:
     lsl	r1, r5, #16
     lsr	r1, r1, #16
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     bl	CleanupCardActions
     movs	r3, #0
     ldr	r0, =Duelist

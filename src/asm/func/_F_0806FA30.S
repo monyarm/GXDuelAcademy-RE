@@ -134,7 +134,7 @@ F_0806FA30:
     bne	.L_loop
     add	r1, r6, #0
     movs	r0, #1
-    bl	F_08022084
+    bl	QueueActionParam
     ldrh	r1, [r5, #0]
     lsl	r0, r1, #23
     lsr	r0, r0, #28

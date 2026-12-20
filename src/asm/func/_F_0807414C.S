@@ -163,7 +163,7 @@ F_0807414C:
     blt	.L_skip_12
     add	r1, r4, #0
     ldr	r0, =0x0000803A
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_12:
     movs	r0, #255
     and	r0, r4

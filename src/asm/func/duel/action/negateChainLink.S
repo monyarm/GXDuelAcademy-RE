@@ -1,6 +1,6 @@
-.file "_F_0801C624.S"
+.file "negateChainLink.S"
 .thumb
-F_0801C624:
+NegateChainLink:
     push	{r4, lr}
     ldr	r1, =SysState
     movs	r0, #130

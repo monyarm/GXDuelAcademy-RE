@@ -40,7 +40,7 @@ F_0806AB10:
 .L_skip_4:
     lsl	r1, r6, #16
     lsr	r1, r1, #16
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r0, =Duelist
     ldr	r2, =UnkRam_020278A6 - Duelist
     add	r1, r0, r2

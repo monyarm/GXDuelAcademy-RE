@@ -840,7 +840,7 @@ F_0802F9C4:
     lsr	r5, r1, #8
     movs	r0, #1
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #79
     add	r1, r4, #0
     add	r2, r5, #0

@@ -96,7 +96,7 @@ FindCardInZones:
     ldr	r1, [sp, #0]
     mov	r2, sl
     ldr	r3, [sp, #12]
-    bl	F_08010724
+    bl	CardMatchesFilter
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_9
@@ -132,7 +132,7 @@ FindCardInZones:
     ldr	r1, [sp, #0]
     mov	r2, sl
     ldr	r3, [sp, #12]
-    bl	F_08010724
+    bl	CardMatchesFilter
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_12
@@ -164,7 +164,7 @@ FindCardInZones:
     ldr	r1, [sp, #0]
     mov	r2, sl
     ldr	r3, [sp, #12]
-    bl	F_08010724
+    bl	CardMatchesFilter
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4

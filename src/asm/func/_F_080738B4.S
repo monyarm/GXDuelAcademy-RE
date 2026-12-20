@@ -123,7 +123,7 @@ F_080738B4:
     bne	.L_skip_2
     movs	r0, #1
     sub	r0, r0, r6
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     beq	.L_skip_2
     b	.L_skip_10

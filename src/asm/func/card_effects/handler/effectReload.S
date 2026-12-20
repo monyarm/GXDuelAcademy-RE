@@ -56,7 +56,7 @@ EffectReload:
     ldr	r1, =0x00008024
 .L_skip_3:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     ldrb	r5, [r5, #0]
     lsl	r0, r5, #31
     lsr	r0, r0, #31

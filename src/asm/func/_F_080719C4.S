@@ -30,7 +30,7 @@ F_080719C4:
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #0
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     bne	.L_skip_2
 .L_skip:

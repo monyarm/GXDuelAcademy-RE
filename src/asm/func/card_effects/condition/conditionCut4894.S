@@ -15,7 +15,7 @@ ConditionCut4894:
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     bgt	.L_skip_2
     ldrb	r4, [r4, #0]
@@ -23,7 +23,7 @@ ConditionCut4894:
     lsr	r1, r1, #31
     movs	r0, #1
     sub	r0, r0, r1
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     bgt	.L_skip_2
 .L_skip:

@@ -59,7 +59,7 @@ F_08078D00:
     blt	.L_skip_8
     lsr	r1, r4, #24
     movs	r0, #58
-    bl	F_08022084
+    bl	QueueActionParam
     .hword 0xE062   @ b.n	0x8078e3c
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

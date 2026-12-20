@@ -523,7 +523,7 @@ F_0806EA1C:
     cmp	r0, #1
     bls	.L_skip_2
     add	r0, r4, #0
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #4
     bgt	.L_skip_81
     b	.L_skip_13
@@ -551,12 +551,12 @@ F_0806EA1C:
     b	.L_skip_14
 .L_skip_68:
     add	r0, r4, #0
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     bne	.L_skip_2
     movs	r0, #1
     sub	r0, r0, r4
-    bl	F_08010BEC
+    bl	CountMonsters
     b	.L_loop_2
 .L_skip_74:
     add	r0, r4, #0

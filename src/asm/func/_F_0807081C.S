@@ -305,7 +305,7 @@ F_0807081C:
 .L_skip_16:
     add	r1, r6, #0
     movs	r0, #1
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r3, .L_pool_34
     ldr	r4, [r3, #4]
     lsr	r0, r4, #11

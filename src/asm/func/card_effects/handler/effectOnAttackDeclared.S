@@ -203,7 +203,7 @@ EffectOnAttackDeclared:
 .L_skip_12:
     ldrh	r1, [r6, #4]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_2
     .ltorg
 .L_skip_7:

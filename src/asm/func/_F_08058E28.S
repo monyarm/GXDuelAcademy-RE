@@ -480,7 +480,7 @@ F_08058E28:
     b	.L_skip_34
 .L_skip_60:
     movs	r0, #38
-    bl	F_080220D4
+    bl	QueueAction
     b	.L_skip_34
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

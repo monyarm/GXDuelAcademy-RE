@@ -55,7 +55,7 @@ EffectCut5546:
     beq	.L_skip_3
     ldr	r0, =0x00008024
 .L_skip_3:
-    bl	F_080220D4
+    bl	QueueAction
     mov	r0, r8
     add	r1, r6, #0
     bl	DrawCards

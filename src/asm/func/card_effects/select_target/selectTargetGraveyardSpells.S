@@ -119,7 +119,7 @@ SelectTargetGraveyardSpells:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     movs	r0, #2
-    bl	F_08022084
+    bl	QueueActionParam
     add	r5, #1
     cmp	r5, #1
     ble	.L_skip_3

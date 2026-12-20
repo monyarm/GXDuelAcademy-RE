@@ -67,7 +67,7 @@ EffectOrderToCharge:
 .L_skip_6:
     add	r0, r1, #0
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     bl	CleanupCardActions
     ldrb	r0, [r5, #9]
     ldrb	r1, [r5, #0]

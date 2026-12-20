@@ -158,7 +158,7 @@ EffectReversalOfGraves:
     beq	.L_skip_8
     ldr	r0, =0x00008024
 .L_skip_8:
-    bl	F_080220D4
+    bl	QueueAction
     movs	r2, #1
     add	r8, r2
     mov	r3, r8

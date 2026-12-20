@@ -209,7 +209,7 @@ F_08063B18:
     beq	.L_skip_7
     ldr	r0, =0x0000805F
 .L_skip_7:
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #1
     pop	{r3, r4}
     mov	r8, r3

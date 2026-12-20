@@ -50,7 +50,7 @@ EffectBlockAttack:
     ldr	r0, =0x00008003
 .L_skip_2:
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r5, [r5, #0]
     lsl	r0, r5, #31
     lsr	r0, r0, #31

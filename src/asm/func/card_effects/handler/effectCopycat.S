@@ -117,7 +117,7 @@ EffectCopycat:
     lsl	r1, r4, #23
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #0
     pop	{r3, r4}
     mov	r8, r3

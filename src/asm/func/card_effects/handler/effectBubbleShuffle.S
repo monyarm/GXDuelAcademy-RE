@@ -117,7 +117,7 @@ EffectBubbleShuffle:
 .L_skip_19:
     add	r0, r1, #0
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     add	r0, r6, #0
     add	r1, r4, #0
     bl	F_08051680
@@ -157,7 +157,7 @@ EffectBubbleShuffle:
 .L_skip_20:
     ldrb	r1, [r6, #10]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #124
     b	.L_skip_17
     .hword 0x0000   @ pad to 4-byte boundary before the pool

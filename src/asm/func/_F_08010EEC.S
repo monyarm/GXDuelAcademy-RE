@@ -21,7 +21,7 @@ F_08010EEC:
     movs	r1, #0
     movs	r2, #1
     movs	r3, #14
-    bl	F_08010724
+    bl	CardMatchesFilter
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip

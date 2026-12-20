@@ -33,7 +33,7 @@ enum ZoneMask
     ZONE_MASK_FIELD = 1 << ZONE_FIELD,
 };
 
-/* a card's state as a bit mask (F_08010724's filter: a card passes when the bits of its face and
+/* a card's state as a bit mask (CardMatchesFilter's filter: a card passes when the bits of its face and
    battle position are set) */
 enum CardStateMask
 {

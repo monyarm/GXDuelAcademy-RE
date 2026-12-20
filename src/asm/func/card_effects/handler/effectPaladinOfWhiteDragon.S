@@ -240,7 +240,7 @@ EffectPaladinOfWhiteDragon:
     ldr	r1, =0x00008024
 .L_skip_11:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip_7:
     movs	r0, #124
     b	.L_skip_4

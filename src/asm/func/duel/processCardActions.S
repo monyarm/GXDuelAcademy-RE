@@ -439,7 +439,7 @@ ProcessCardActions:
     add	r4, r6, #0
     movs	r0, #98
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #59
     add	r1, r4, #0
     movs	r2, #8
@@ -2435,7 +2435,7 @@ ProcessCardActions:
     movs	r2, #32
     movs	r3, #131
     lsl	r3, r3, #1
-    bl	F_08010724
+    bl	CardMatchesFilter
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_136

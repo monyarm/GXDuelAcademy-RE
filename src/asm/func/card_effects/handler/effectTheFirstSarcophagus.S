@@ -264,7 +264,7 @@ EffectTheFirstSarcophagus:
     beq	.L_skip_12
     ldr	r0, =0x00008024
 .L_skip_12:
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip_11:
     movs	r0, #1
     ldrb	r1, [r6, #0]
@@ -278,7 +278,7 @@ EffectTheFirstSarcophagus:
     lsl	r1, r3, #23
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     mov	r0, r8
     cmp	r0, #1
     bne	.L_skip_14
@@ -480,7 +480,7 @@ EffectTheFirstSarcophagus:
     ldr	r1, =0x00008024
 .L_skip_22:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     b	.L_skip_14
     .ltorg
 .L_skip_2:
@@ -488,7 +488,7 @@ EffectTheFirstSarcophagus:
     lsl	r1, r6, #23
     lsr	r1, r1, #24
     movs	r0, #66
-    bl	F_08022084
+    bl	QueueActionParam
 .L_case_4:
     movs	r0, #0
 .L_skip_10:

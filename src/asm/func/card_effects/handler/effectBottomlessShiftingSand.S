@@ -232,7 +232,7 @@ EffectBottomlessShiftingSand:
 .L_skip_16:
     ldrb	r1, [r5, #9]
     movs	r0, #1
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #31
 .L_loop_3:
@@ -246,7 +246,7 @@ EffectBottomlessShiftingSand:
 .L_skip_19:
     ldrb	r1, [r5, #9]
     movs	r0, #1
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r3, [r5, #0]
     lsl	r0, r3, #31
     b	.L_loop_3
@@ -365,7 +365,7 @@ EffectBottomlessShiftingSand:
 .L_skip_23:
     lsr	r1, r7, #16
     movs	r0, #1
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r3, [r5, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31

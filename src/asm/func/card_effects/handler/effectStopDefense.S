@@ -74,7 +74,7 @@ EffectStopDefense:
 .L_skip_4:
     add	r0, r1, #0
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip:
     movs	r0, #0
     pop	{r4, r5}

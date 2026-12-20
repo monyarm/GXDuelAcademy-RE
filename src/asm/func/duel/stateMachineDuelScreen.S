@@ -37,7 +37,7 @@ StateMachineDuelScreen:
     .word .L_case_15
 .L_case:
     ldr	r0, =0x00008017
-    bl	F_080220D4
+    bl	QueueAction
     b	.L_skip_3
     .ltorg
 .L_case_2:
@@ -125,11 +125,11 @@ StateMachineDuelScreen:
     .ltorg
 .L_case_8:
     ldr	r0, =0x0000801A
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =0x0000800D
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =0x0000800E
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r2, =Duelist
     ldr	r1, =0x00005634
     add	r2, r2, r1
@@ -176,7 +176,7 @@ StateMachineDuelScreen:
     add	r0, #1
     strh	r0, [r1, #0]
     movs	r0, #12
-    bl	F_080220D4
+    bl	QueueAction
     add	r4, #6
     add	r3, r5, r4
     b	.L_skip_7
@@ -185,14 +185,14 @@ StateMachineDuelScreen:
     .ltorg
 .L_case_11:
     movs	r0, #21
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #0
     movs	r1, #1
     bl	DrawCards
     ldr	r0, =0x00008016
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =0x00008017
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r4, =Duelist
     ldr	r0, =Duelist_unk_2AA6_0
     add	r6, r4, r0
@@ -347,7 +347,7 @@ StateMachineDuelScreen:
 .L_skip_13:
     movs	r0, #58
     movs	r1, #6
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_14:
     ldr	r0, =0x00200006
     movs	r1, #0

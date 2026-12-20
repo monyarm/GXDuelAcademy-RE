@@ -35,7 +35,7 @@ F_08022C90:
     bl	DrawDialogueText
     movs	r0, #28
     movs	r1, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r0, =UnkRam_02020C88
     ldrb	r1, [r0, #6]
     movs	r0, #12
@@ -45,7 +45,7 @@ F_08022C90:
     lsl	r1, r1, #30
     lsr	r1, r1, #30
     movs	r0, #31
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_2:
     ldr	r2, =Duelist
     ldr	r0, =0x00005634
@@ -181,7 +181,7 @@ F_08022C90:
     ldr	r1, =0x00008024
 .L_skip_9:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     add	r0, r6, #0
     ldrb	r4, [r4, #0]
     and	r0, r4
@@ -191,7 +191,7 @@ F_08022C90:
     ldr	r1, =0x00008024
 .L_skip_10:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =0x00005634
     add	r3, r5, r0
     ldr	r2, [r3, #0]
@@ -338,13 +338,13 @@ F_08022C90:
     bge	.L_skip_14
     ldrb	r1, [r3, #0]
     movs	r0, #34
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_14:
     add	r4, #1
     cmp	r4, #1
     ble	.L_loop
     movs	r0, #30
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #1
     b	.L_return
     ldrsb	r4, [r5, r0]
@@ -364,7 +364,7 @@ F_08022C90:
     bl	ExamDialogueShow
 .L_skip_15:
     movs	r0, #30
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r4, =UnkRam_02019EE0
     movs	r2, #1
     ldrb	r0, [r4, #0]

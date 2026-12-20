@@ -111,7 +111,7 @@ F_08062E78:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r0, =0x00005630
     add	r2, r4, r0
     ldr	r0, [r2, #0]
@@ -214,7 +214,7 @@ F_08062E78:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r0, =0x00005630
     add	r2, r4, r0
     ldr	r0, [r2, #0]
@@ -327,7 +327,7 @@ F_08062E78:
     ldr	r1, [r6, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r3, =0x00005630
     add	r2, r4, r3
     ldr	r0, [r2, #0]
@@ -378,7 +378,7 @@ F_08062E78:
     ldr	r1, [r7, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r2, =0x00005630
     add	r2, r8
     ldr	r0, [r2, #0]
@@ -440,7 +440,7 @@ F_08062E78:
     ldr	r1, [r4, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r2, =Duelist
     ldr	r0, =0x00005630
     add	r3, r2, r0

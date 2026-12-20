@@ -2532,7 +2532,7 @@ F_080205E0:
     cmp	r0, #0
     beq	.L_skip_151
     mov	r0, r9
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     ble	.L_skip_151
     movs	r0, #0

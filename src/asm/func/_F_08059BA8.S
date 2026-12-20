@@ -217,7 +217,7 @@ F_08059BA8:
     cmp	r4, #0
     beq	.L_skip_13
     movs	r0, #38
-    bl	F_080220D4
+    bl	QueueAction
     b	.L_skip_13
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

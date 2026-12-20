@@ -58,7 +58,7 @@ F_08061F14:
     ldr	r0, =0x0000802F
 .L_skip_10:
     movs	r1, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r0, =0xFFFF807F
     ldrh	r2, [r4, #0]
     and	r0, r2
@@ -100,7 +100,7 @@ F_08061F14:
     ldr	r1, =0x00008018
 .L_skip_13:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip_7:
     ldrh	r2, [r4, #0]
     lsl	r1, r2, #17

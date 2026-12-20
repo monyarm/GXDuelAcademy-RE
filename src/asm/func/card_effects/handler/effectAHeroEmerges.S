@@ -118,7 +118,7 @@ EffectAHeroEmerges:
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r2, #249
     lsl	r2, r2, #3
     add	r2, r9
@@ -175,7 +175,7 @@ EffectAHeroEmerges:
 .L_skip_13:
     ldrb	r1, [r4, #0]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r6, #1
     movs	r1, #127
     ldrb	r2, [r4, #0]

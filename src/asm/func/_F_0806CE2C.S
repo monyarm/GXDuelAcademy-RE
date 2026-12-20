@@ -289,9 +289,9 @@ F_0806CE2C:
     ldr	r0, =0x00008003
 .L_skip_21:
     ldrb	r1, [r3, #2]
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #32
-    bl	F_080220D4
+    bl	QueueAction
     ldrb	r3, [r5, #0]
     lsr	r0, r3, #5
     add	r1, r6, #0
@@ -1044,7 +1044,7 @@ F_0806CE2C:
     lsl	r2, r2, #3
     movs	r3, #135
     lsl	r3, r3, #1
-    bl	F_08010724
+    bl	CardMatchesFilter
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_130
@@ -1456,7 +1456,7 @@ F_0806CE2C:
     beq	.L_skip_167
     ldr	r0, =0x00008024
 .L_skip_167:
-    bl	F_080220D4
+    bl	QueueAction
     b	.L_skip_178
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -1526,7 +1526,7 @@ F_0806CE2C:
     mov	r2, r8
     lsl	r1, r2, #16
     lsr	r1, r1, #16
-    bl	F_08022084
+    bl	QueueActionParam
     mov	r0, sl
     mov	r1, r8
     bl	F_0801AA84
@@ -1594,7 +1594,7 @@ F_0806CE2C:
 .L_skip_182:
     add	r4, r5, #0
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #59
     mov	r3, sl
     cmp	r3, #0
@@ -1633,7 +1633,7 @@ F_0806CE2C:
     mov	r5, r8
     lsl	r1, r5, #16
     lsr	r1, r1, #16
-    bl	F_08022084
+    bl	QueueActionParam
     mov	r0, sl
     mov	r1, r8
     bl	F_0801AA84
@@ -1702,7 +1702,7 @@ F_0806CE2C:
 .L_skip_187:
     add	r4, r5, #0
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #59
     mov	r3, sl
     cmp	r3, #0

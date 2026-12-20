@@ -94,7 +94,7 @@ EffectNeedleWall:
     lsl	r1, r4, #16
     lsr	r1, r1, #16
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     cmp	r4, #1
     blt	.L_skip_2
     cmp	r4, #5
@@ -128,7 +128,7 @@ EffectNeedleWall:
     add	r0, r0, r6
     ldrb	r1, [r0, #0]
     movs	r0, #1
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r0, [r5, #0]
     lsl	r1, r0, #31
     lsr	r0, r1, #31

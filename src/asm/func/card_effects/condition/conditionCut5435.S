@@ -43,7 +43,7 @@ ConditionCut5435:
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     bgt	.L_skip_2
     ldrb	r1, [r4, #0]

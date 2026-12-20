@@ -8,7 +8,7 @@ EffectJustDesserts:
     lsr	r0, r0, #31
     movs	r5, #1
     sub	r0, r5, r0
-    bl	F_08010BEC
+    bl	CountMonsters
     add	r2, r0, #0
     movs	r0, #8
     ldrb	r1, [r4, #2]

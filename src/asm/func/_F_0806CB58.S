@@ -120,7 +120,7 @@ F_0806CB58:
     lsl	r1, r6, #16
     lsr	r1, r1, #16
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_14
     .ltorg
 .L_skip_17:

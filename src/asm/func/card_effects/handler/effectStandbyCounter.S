@@ -81,7 +81,7 @@ EffectStandbyCounter:
 .L_skip_2:
     lsr	r1, r3, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

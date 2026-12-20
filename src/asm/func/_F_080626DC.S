@@ -9,7 +9,7 @@ F_080626DC:
     add	r7, r0, #0
     movs	r1, #1
     sub	r0, r1, r7
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, .L_pool
@@ -467,7 +467,7 @@ F_080626DC:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r2, .L_pool_35
     ldr	r4, .L_pool_36
     add	r3, r2, r4
@@ -642,7 +642,7 @@ F_080626DC:
     ldr	r1, [r1, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #2
     bl	PlaySfx
     ldr	r2, .L_pool_57

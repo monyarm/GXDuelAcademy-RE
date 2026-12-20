@@ -29,7 +29,7 @@ F_080049B0:
 .L_skip:
     movs	r0, #15
     movs	r1, #1
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_3
 .L_skip_2:
     bl	F_08009EA0

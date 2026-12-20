@@ -354,7 +354,7 @@ EffectSummonCopies:
     ldr	r1, =0x00008024
 .L_skip_30:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip_2:
     movs	r0, #0
 .L_skip_24:

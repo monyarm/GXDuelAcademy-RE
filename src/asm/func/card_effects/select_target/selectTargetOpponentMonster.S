@@ -56,7 +56,7 @@ SelectTargetOpponentMonster:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     sub	r0, r4, r0
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     bne	.L_skip_7
     b	.L_skip_2

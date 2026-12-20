@@ -168,7 +168,7 @@ EffectMorphingJar2:
     beq	.L_skip_10
     ldr	r0, =0x00008024
 .L_skip_10:
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip_9:
     add	r6, #1
     cmp	r6, #1

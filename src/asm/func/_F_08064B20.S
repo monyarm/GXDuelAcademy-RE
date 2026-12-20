@@ -60,7 +60,7 @@ F_08064B20:
     beq	.L_skip_6
     ldr	r0, =0x0000800C
 .L_skip_6:
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r2, [r6, #0]
     lsl	r1, r2, #9
     lsr	r1, r1, #24

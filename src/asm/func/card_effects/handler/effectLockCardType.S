@@ -526,7 +526,7 @@ EffectLockCardType:
     add	r4, r6, #0
     add	r0, r1, #0
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     add	r0, r5, #0
     ldr	r2, [sp, #4]
     ldrb	r2, [r2, #0]

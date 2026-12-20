@@ -65,7 +65,7 @@ EffectGraveyardToDeck:
     ldr	r1, =0x00008024
 .L_skip_3:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip:
     movs	r0, #0
     pop	{r3}

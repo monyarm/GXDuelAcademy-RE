@@ -649,7 +649,7 @@ StateMachineDuelPhases:
     ldr	r1, [r7, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #59
     mov	r4, r8
     cmp	r4, #0
@@ -683,7 +683,7 @@ StateMachineDuelPhases:
     ldr	r1, [r4, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #5
     neg	r0, r0
     ldrb	r1, [r4, #1]

@@ -131,7 +131,7 @@ SelectTargetGroundCollapse:
     lsl	r0, r6, #8
     orr	r1, r0
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     mov	r6, r8
     ldr	r2, [r6, #0]
     lsl	r0, r2, #14
@@ -223,7 +223,7 @@ SelectTargetGroundCollapse:
     lsl	r0, r5, #8
     orr	r1, r0
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #1
     b	.L_return
     .ltorg

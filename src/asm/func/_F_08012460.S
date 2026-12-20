@@ -4892,7 +4892,7 @@ F_08012460:
 .L_skip_490:
     ldr	r4, [sp, #56]
     sub	r0, r1, r4
-    bl	F_08010BEC
+    bl	CountMonsters
     movs	r1, #200
     mul	r1, r0
     ldr	r0, [r7, #4]
@@ -5322,7 +5322,7 @@ F_08012460:
 .L_skip_515:
     ldr	r3, [sp, #56]
     sub	r0, r1, r3
-    bl	F_08010BEC
+    bl	CountMonsters
     lsl	r1, r0, #5
     sub	r1, r1, r0
     lsl	r1, r1, #2

@@ -333,7 +333,7 @@ F_08078688:
     blt	.L_skip_22
     add	r1, r2, #0
     movs	r0, #58
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_22:
     ldr	r0, [r5, #28]
     lsl	r4, r0, #15

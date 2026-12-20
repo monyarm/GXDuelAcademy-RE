@@ -130,7 +130,7 @@ EffectInfernoHammer:
 .L_skip_13:
     add	r1, r4, #0
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     lsl	r0, r6, #2
     add	r0, r0, r6
     lsl	r0, r0, #4

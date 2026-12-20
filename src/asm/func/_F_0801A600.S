@@ -59,7 +59,7 @@ F_0801A600:
     ldr	r0, =0x00008003
 .L_skip:
     add	r1, r6, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #72
     mov	r3, r8
     cmp	r3, #0
@@ -76,7 +76,7 @@ F_0801A600:
     ldr	r0, =0x00008003
 .L_skip_3:
     add	r1, r5, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r2, =card_stats
     mov	r3, r9
     ldrh	r3, [r3, #36]

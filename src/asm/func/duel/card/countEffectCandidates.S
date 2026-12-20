@@ -12008,7 +12008,7 @@ CountEffectCandidates:
     ldr	r1, =0x000012BE
     mov	r0, r8
     movs	r2, #255
-    bl	F_08010CAC
+    bl	CountFaceUpCards
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     movs	r0, #0

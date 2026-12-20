@@ -58,7 +58,7 @@ StateMachineBattlePhase:
     lsr	r6, r0, #32
 .L_case:
     movs	r0, #23
-    bl	F_080220D4
+    bl	QueueAction
 .L_loop:
     ldr	r2, .L_pool_9
     ldr	r3, .L_pool_10
@@ -241,7 +241,7 @@ StateMachineBattlePhase:
     bge	.L_skip_8
     movs	r0, #47
     movs	r1, #0
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_8
     .hword 0x0000
     cmp	r2, #166

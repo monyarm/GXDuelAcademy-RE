@@ -57,7 +57,7 @@ EffectFireDarts:
     add	r0, r6, r0
     ldrb	r1, [r0, #0]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r2, [r5, #8]
     lsl	r1, r2, #28
     lsr	r1, r1, #28

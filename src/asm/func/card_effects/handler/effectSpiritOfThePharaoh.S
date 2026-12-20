@@ -177,7 +177,7 @@ EffectSpiritOfThePharaoh:
     ldr	r1, =0x00008024
 .L_skip_8:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r1, =EffectContext
     ldr	r0, =EffectContext_unk_7C7
     add	r1, r1, r0

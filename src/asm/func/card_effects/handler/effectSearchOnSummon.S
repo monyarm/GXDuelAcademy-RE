@@ -242,7 +242,7 @@ EffectSearchOnSummon:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     movs	r0, #2
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #124
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -273,7 +273,7 @@ EffectSearchOnSummon:
     ldr	r1, =0x00008024
 .L_skip_14:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #100
     b	.L_skip_7
     .ltorg

@@ -202,7 +202,7 @@ EffectArmorExe:
 .L_skip_18:
     ldr	r0, =0x00008001
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r0, =0x00008045
     add	r1, r4, #0
     movs	r2, #1

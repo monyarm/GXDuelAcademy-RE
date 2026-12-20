@@ -107,7 +107,7 @@ F_08063DC0:
     ldr	r0, .L_pool_7
 .L_skip_18:
     movs	r1, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r1, .L_pool_8
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
@@ -288,7 +288,7 @@ F_08063DC0:
     beq	.L_skip_27
     ldr	r0, .L_pool_21
 .L_skip_27:
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r2, .L_pool_22
     add	r3, r4, r2
     ldr	r2, [r3, #0]

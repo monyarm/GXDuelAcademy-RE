@@ -40,7 +40,7 @@ RemoveSpellCounters:
     lsr	r6, r0, #16
     movs	r0, #70
     add	r1, r6, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r1, =card_number_to_id
     ldrh	r2, [r4, #36]
     lsl	r0, r2, #17

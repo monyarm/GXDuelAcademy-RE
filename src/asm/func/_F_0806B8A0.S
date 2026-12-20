@@ -101,7 +101,7 @@ F_0806B8A0:
     ldr	r0, =0x00008001
 .L_skip_12:
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r3, =UnkRam_020278A6 - Duelist
     add	r0, r5, r3
     strh	r4, [r0, #0]
@@ -235,7 +235,7 @@ F_0806B8A0:
     ldr	r1, [r5, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r4, =Duelist
     ldr	r0, [r5, #36]
     lsl	r0, r0, #13

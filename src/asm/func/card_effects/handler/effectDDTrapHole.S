@@ -62,7 +62,7 @@ EffectDDTrapHole:
 .L_skip_3:
     add	r0, r1, #0
     add	r1, r5, #0
-    bl	F_08022084
+    bl	QueueActionParam
     bl	CleanupCardActions
     ldrh	r0, [r6, #4]
     ldrb	r2, [r6, #0]

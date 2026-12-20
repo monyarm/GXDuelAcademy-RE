@@ -177,7 +177,7 @@ EffectDarkMagicCurtain:
     ldr	r1, =0x00008024
 .L_skip_13:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #120
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -205,7 +205,7 @@ EffectDarkMagicCurtain:
     ldr	r1, =0x00008024
 .L_skip_15:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip_3:
     movs	r0, #0
 .L_return:

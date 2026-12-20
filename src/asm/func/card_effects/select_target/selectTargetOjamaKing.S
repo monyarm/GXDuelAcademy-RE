@@ -257,7 +257,7 @@ SelectTargetOjamaKing:
     lsl	r0, r5, #8
     orr	r1, r0
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r2, =EffectContext
     ldr	r1, =0x000007C2
     add	r4, r2, r1

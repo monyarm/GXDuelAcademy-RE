@@ -285,7 +285,7 @@ F_08068C8C:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -741,7 +741,7 @@ F_08068C8C:
     lsl	r1, r7, #19
 .L_skip_51:
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_15
     .ltorg
     ldr	r1, =UnkRam_02020C20

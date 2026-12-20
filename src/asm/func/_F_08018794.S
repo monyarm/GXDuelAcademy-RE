@@ -73,7 +73,7 @@ F_08018794:
     ldr	r0, =0x00008003
 .L_skip_5:
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_3:
     movs	r0, #1
     b	.L_return

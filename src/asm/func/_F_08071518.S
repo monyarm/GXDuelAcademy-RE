@@ -262,7 +262,7 @@ F_08071518:
 .L_skip_6:
     ldrb	r1, [r7, #2]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_4:
     mov	r3, sl
     ldrh	r2, [r3, #0]

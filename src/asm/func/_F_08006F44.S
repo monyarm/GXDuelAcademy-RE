@@ -43,7 +43,7 @@ F_08006F44:
     .ltorg
 .L_case_2:
     ldr	r0, =0x00008015
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #1
     movs	r1, #1
     bl	DrawCards
@@ -114,9 +114,9 @@ F_08006F44:
     .hword 0x0000
 .L_case_4:
     ldr	r0, =0x00008016
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =0x00008017
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =demo_power_bond_lines_8
     bl	AnnounceMove
     ldr	r2, =Duelist
@@ -216,11 +216,11 @@ F_08006F44:
     .ltorg
 .L_case_10:
     ldr	r0, =0x0000801A
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =0x0000800D
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =0x0000800E
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r2, =Duelist
     ldr	r1, =0x00005634
     add	r2, r2, r1
@@ -248,7 +248,7 @@ F_08006F44:
     add	r0, #1
     strh	r0, [r1, #0]
     movs	r0, #12
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip_9:
     add	r7, #6
 .L_skip_7:
@@ -268,14 +268,14 @@ F_08006F44:
     .ltorg
 .L_case_13:
     .hword 0x2015
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #0
     movs	r1, #1
     bl	DrawCards
     ldr	r0, =0x00008016
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =0x00008017
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r4, =Duelist
     ldr	r0, =Duelist_unk_2AA6_0
     add	r6, r4, r0
@@ -423,7 +423,7 @@ F_08006F44:
 .L_skip_15:
     movs	r0, #58
     movs	r1, #4
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_16:
     ldr	r0, =0x00200004
     b	.L_skip_17
@@ -440,7 +440,7 @@ F_08006F44:
     bne	.L_skip_18
     movs	r0, #1
     movs	r1, #5
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r0, =0x00600005
 .L_skip_17:
     movs	r1, #0
@@ -481,10 +481,10 @@ F_08006F44:
     movs	r2, #0
     bl	DrawDialogueNumber
     movs	r0, #24
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #1
     movs	r1, #5
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #97
     movs	r1, #5
     movs	r2, #1

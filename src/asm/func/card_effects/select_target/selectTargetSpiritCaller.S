@@ -112,7 +112,7 @@ SelectTargetSpiritCaller:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     movs	r0, #2
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r1, [r4, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -175,7 +175,7 @@ SelectTargetSpiritCaller:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     movs	r0, #2
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_12:
     ldr	r2, [r7, #0]
     lsl	r1, r2, #14

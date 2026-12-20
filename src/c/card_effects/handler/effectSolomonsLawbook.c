@@ -9,7 +9,7 @@ s32 EffectSolomonsLawbook(struct CardEffectArgs *args) {
         } else {
             v0 = 46;
         }
-        F_08022084(v0, 1);
+        QueueActionParam(v0, 1);
     }
     return 0;
 }

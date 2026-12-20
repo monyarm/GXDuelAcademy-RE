@@ -265,7 +265,7 @@ EffectChainDisappearance:
     beq	.L_skip_10
     ldr	r0, =0x00008024
 .L_skip_10:
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip_2:
     movs	r0, #0
     add	sp, #4

@@ -10,13 +10,13 @@ ConditionAttackDeclared:
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    bl	F_08010BEC
+    bl	CountMonsters
     ldrb	r2, [r4, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
     movs	r7, #1
     sub	r0, r7, r0
-    bl	F_08010BEC
+    bl	CountMonsters
     ldr	r0, =Duelist
     mov	r9, r0
     ldrh	r2, [r4, #4]

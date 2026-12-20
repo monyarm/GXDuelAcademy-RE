@@ -157,7 +157,7 @@ SelectTargetPetenTheDarkClown:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     movs	r0, #2
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r2, =EffectContext
     movs	r1, #248
     lsl	r1, r1, #3
@@ -223,7 +223,7 @@ SelectTargetPetenTheDarkClown:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     movs	r0, #2
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_6:
     ldr	r2, =EffectContext
     movs	r1, #248

@@ -118,7 +118,7 @@ EffectUnion:
     lsl	r1, r0, #23
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     add	r0, r4, #0
     ldrb	r1, [r5, #0]
     and	r0, r1
@@ -144,7 +144,7 @@ EffectUnion:
 .L_skip_16:
     ldrb	r1, [r5, #9]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #126
     b	.L_skip_13
     .ltorg
@@ -281,7 +281,7 @@ EffectUnion:
     lsl	r1, r5, #23
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #127
     b	.L_skip_13
     .hword 0x0000   @ pad to 4-byte boundary before the pool

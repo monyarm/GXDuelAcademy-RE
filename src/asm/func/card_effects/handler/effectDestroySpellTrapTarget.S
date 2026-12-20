@@ -143,7 +143,7 @@ EffectDestroySpellTrapTarget:
 .L_skip_10:
     add	r0, r1, #0
     add	r1, r5, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
@@ -190,7 +190,7 @@ EffectDestroySpellTrapTarget:
 .L_skip_12:
     add	r0, r1, #0
     add	r1, r5, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_2:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

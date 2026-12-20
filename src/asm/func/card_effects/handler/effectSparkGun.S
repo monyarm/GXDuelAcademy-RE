@@ -56,7 +56,7 @@ EffectSparkGun:
     ldr	r0, =0x00008040
 .L_skip_24:
     lsr	r1, r5, #24
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_22
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

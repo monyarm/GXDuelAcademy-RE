@@ -56,7 +56,7 @@ EffectMindWipe:
     beq	.L_skip_14
     ldr	r0, =0x00008024
 .L_skip_14:
-    bl	F_080220D4
+    bl	QueueAction
     mov	r0, r8
     add	r1, r6, #0
     bl	DrawCards

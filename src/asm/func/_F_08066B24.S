@@ -670,7 +670,7 @@ F_08066B24:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #59
     cmp	r6, #0
     beq	.L_skip_30
@@ -1175,7 +1175,7 @@ F_08066B24:
     ldr	r1, [r2, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #59
     cmp	r6, #0
     beq	.L_skip_43

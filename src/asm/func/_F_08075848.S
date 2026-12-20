@@ -551,7 +551,7 @@ F_08075848:
     bl	ShowEffectActivationDialogue
     ldr	r0, =0x0000803A
     ldrb	r1, [r5, #0]
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_35:
     ldr	r1, =UnkRam_0201A550
     add	r1, #230
@@ -639,7 +639,7 @@ F_08075848:
 .L_skip_38:
     ldr	r0, =0x0000803A
     add	r1, r5, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #7
     bl	F_080086EC
     ldr	r0, =SysState

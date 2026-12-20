@@ -172,7 +172,7 @@ EffectNegateActivation:
 .L_skip_30:
     add	r0, r1, #0
     movs	r1, #0
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -194,7 +194,7 @@ EffectNegateActivation:
 .L_skip_32:
     add	r0, r1, #0
     movs	r1, #1
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r4, =Duelist
     ldrh	r5, [r5, #0]
     lsl	r5, r5, #23
@@ -287,7 +287,7 @@ EffectNegateActivation:
 .L_skip_38:
     add	r0, r1, #0
     movs	r1, #1
-    bl	F_08022084
+    bl	QueueActionParam
     add	r0, r4, #0
     ldrb	r6, [r6, #0]
     and	r0, r6
@@ -385,7 +385,7 @@ EffectNegateActivation:
 .L_skip_44:
     add	r0, r1, #0
     movs	r1, #1
-    bl	F_08022084
+    bl	QueueActionParam
     ldrh	r5, [r5, #0]
     lsl	r3, r5, #23
     lsr	r1, r3, #24
@@ -430,7 +430,7 @@ EffectNegateActivation:
 .L_skip_46:
     add	r0, r1, #0
     movs	r1, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31
@@ -449,7 +449,7 @@ EffectNegateActivation:
 .L_skip_47:
     add	r0, r1, #0
     movs	r1, #1
-    bl	F_08022084
+    bl	QueueActionParam
     ldrh	r5, [r5, #0]
     lsl	r3, r5, #23
     lsr	r1, r3, #24

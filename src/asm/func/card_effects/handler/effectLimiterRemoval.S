@@ -46,7 +46,7 @@ EffectLimiterRemoval:
 .L_skip_3:
     add	r1, r4, #0
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_2:
     add	r6, #1
     cmp	r6, #4

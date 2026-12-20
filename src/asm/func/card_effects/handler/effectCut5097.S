@@ -97,7 +97,7 @@ EffectCut5097:
     ldr	r1, =0x00008024
 .L_skip_9:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #124
     b	.L_skip_8
     .ltorg

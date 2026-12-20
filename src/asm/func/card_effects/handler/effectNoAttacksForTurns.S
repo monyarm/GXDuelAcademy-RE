@@ -20,7 +20,7 @@ EffectNoAttacksForTurns:
     lsl	r1, r0, #23
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r3, =card_number_to_id
     ldr	r4, =Duelist
     ldrh	r1, [r6, #0]

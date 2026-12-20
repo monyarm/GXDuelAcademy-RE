@@ -111,7 +111,7 @@ F_080705A0:
     ldr	r0, =0x00008001
 .L_skip_5:
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r2, #74
     cmp	r5, #0
     beq	.L_skip_6

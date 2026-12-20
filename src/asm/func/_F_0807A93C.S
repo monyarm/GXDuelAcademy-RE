@@ -92,7 +92,7 @@ F_0807A93C:
     lsr	r1, r1, #16
     orr	r1, r2
     movs	r0, #7
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_15
 .L_skip_7:
     add	r0, r1, #0

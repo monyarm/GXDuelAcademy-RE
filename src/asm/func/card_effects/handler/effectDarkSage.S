@@ -147,7 +147,7 @@ EffectDarkSage:
     ldr	r1, =0x00008024
 .L_skip_27:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #10
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

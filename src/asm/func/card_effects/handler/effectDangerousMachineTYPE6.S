@@ -89,7 +89,7 @@ EffectDangerousMachineTYPE6:
 .L_skip_31:
     ldrb	r1, [r4, #10]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r0, [r4, #10]
     sub	r0, #1
     cmp	r0, #5

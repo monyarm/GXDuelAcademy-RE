@@ -21,7 +21,7 @@ EffectHarpieLady3:
     lsl	r1, r1, #24
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     add	r0, r5, #0
     ldrb	r1, [r4, #0]
     and	r0, r1
@@ -53,7 +53,7 @@ EffectHarpieLady3:
     lsl	r1, r1, #24
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     add	r0, r5, #0
     ldrb	r1, [r4, #0]
     and	r0, r1

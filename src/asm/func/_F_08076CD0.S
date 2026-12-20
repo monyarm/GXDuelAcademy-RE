@@ -337,7 +337,7 @@ F_08076CD0:
     cmp	r2, #0
     beq	.L_skip_22
     ldr	r0, =0x00008026
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip_22:
     add	r0, r5, #0
     mov	r3, r8
@@ -361,7 +361,7 @@ F_08076CD0:
     bne	.L_skip_24
     add	r1, r5, #0
     ldr	r0, =0x0000803A
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #7
     bl	F_080086EC
     ldr	r0, =UnkRam_03000248
@@ -381,7 +381,7 @@ F_08076CD0:
 .L_skip_23:
     add	r1, r5, #0
     ldr	r0, =0x00008001
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #6
     bl	F_080086EC
     ldr	r1, =UnkRam_03000248

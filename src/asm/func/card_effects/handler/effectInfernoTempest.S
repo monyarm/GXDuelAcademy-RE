@@ -159,7 +159,7 @@ EffectInfernoTempest:
     beq	.L_skip_25
     ldr	r0, =0x00008024
 .L_skip_25:
-    bl	F_080220D4
+    bl	QueueAction
     add	r7, #1
     cmp	r7, #1
     ble	.L_loop_4

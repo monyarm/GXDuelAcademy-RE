@@ -18,7 +18,7 @@ F_0806BEA4:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     movs	r0, #2
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r1, [r4, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -58,7 +58,7 @@ F_0806BEA4:
     b	.L_return
     .ltorg
 .L_skip_3:
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #1
 .L_return:
     pop	{r4, r5}

@@ -319,11 +319,11 @@ F_08078E44:
     b	.L_skip_30
 .L_skip_29:
     movs	r0, #0
-    bl	F_08010BEC
+    bl	CountMonsters
     add	r4, r0, #0
     add	r4, #1
     movs	r0, #1
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r4, r0
     bge	.L_skip_28
     movs	r0, #0

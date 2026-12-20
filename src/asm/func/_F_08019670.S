@@ -67,7 +67,7 @@ F_08019670:
 .L_skip_2:
     lsr	r1, r4, #16
     movs	r0, #68
-    bl	F_08022084
+    bl	QueueActionParam
     mov	r0, r8
     add	r0, #1
 .L_return:

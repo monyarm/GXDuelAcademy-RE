@@ -271,7 +271,7 @@ F_08065BF8:
     ldr	r1, =0x0000800D
 .L_skip_23:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     add	r0, r5, #0
     ldrb	r6, [r6, #0]
     and	r0, r6
@@ -281,7 +281,7 @@ F_08065BF8:
     ldr	r1, =0x0000800E
 .L_skip_24:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #0
     mov	r9, r0
 .L_loop_3:
@@ -307,7 +307,7 @@ F_08065BF8:
     orr	r1, r0
     add	r1, #1
     movs	r0, #19
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_25:
     movs	r0, #1
     add	r9, r0

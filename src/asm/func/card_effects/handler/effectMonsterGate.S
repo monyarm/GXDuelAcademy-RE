@@ -117,7 +117,7 @@ EffectMonsterGate:
     ldr	r1, =0x00008024
 .L_skip_8:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     b	.L_skip_2
     .ltorg
 .L_skip_3:

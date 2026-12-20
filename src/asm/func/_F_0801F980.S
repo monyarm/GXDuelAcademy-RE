@@ -28,7 +28,7 @@ F_0801F980:
     movs	r0, #1
     sub	r5, r0, r7
     add	r0, r5, #0
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =card_number_to_id

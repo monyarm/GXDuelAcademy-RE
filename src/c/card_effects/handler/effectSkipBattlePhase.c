@@ -8,6 +8,6 @@ s32 EffectSkipBattlePhase(struct CardEffectArgs *args) {
     } else {
         v0 = 47;
     }
-    F_08022084(v0, 1);
+    QueueActionParam(v0, 1);
     return 0;
 }

@@ -62,7 +62,7 @@ F_080706E4:
     ldr	r0, =0x00008001
 .L_skip_9:
     add	r1, r3, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_8:
     ldrb	r2, [r6, #0]
     lsl	r1, r2, #27
@@ -104,7 +104,7 @@ F_080706E4:
     ldr	r0, =0x00008001
 .L_skip_11:
     add	r1, r6, #0
-    bl	F_08022084
+    bl	QueueActionParam
     bl	CleanupCardActions
     ldrb	r0, [r5, #0]
     movs	r1, #1

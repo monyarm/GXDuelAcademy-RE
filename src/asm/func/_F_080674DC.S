@@ -297,7 +297,7 @@ F_080674DC:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_36
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -341,7 +341,7 @@ F_080674DC:
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r6, #1
     add	r0, r6, #0
     ldrb	r3, [r5, #0]
@@ -489,7 +489,7 @@ F_080674DC:
     ldrh	r5, [r5, #2]
     lsl	r1, r5, #19
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_56
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -551,7 +551,7 @@ F_080674DC:
     ldrh	r5, [r5, #2]
     lsl	r1, r5, #19
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_56:
     movs	r0, #3
     cmp	r7, #0
@@ -562,7 +562,7 @@ F_080674DC:
     ldrh	r3, [r4, #2]
     lsl	r1, r3, #19
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r0, [r4, #11]
     add	r0, #1
     b	.L_skip_59
@@ -866,7 +866,7 @@ F_080674DC:
     ldr	r0, =0x00008042
 .L_skip_77:
     lsr	r1, r5, #24
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_78:
     ldr	r1, =UnkRam_02020C20
     ldrb	r0, [r1, #11]
@@ -1008,7 +1008,7 @@ F_080674DC:
     beq	.L_skip_84
     ldr	r0, =0x00008065
 .L_skip_84:
-    bl	F_080220D4
+    bl	QueueAction
     ldrb	r0, [r5, #11]
     add	r0, #1
     b	.L_skip_86

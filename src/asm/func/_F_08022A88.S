@@ -54,7 +54,7 @@ F_08022A88:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    bl	F_08022124
+    bl	RunAction
     ldr	r0, =UnkRam_020214E0
     movs	r6, #145
     lsl	r6, r6, #4

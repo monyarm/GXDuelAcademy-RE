@@ -82,7 +82,7 @@ EffectFairyBox:
 .L_skip_4:
     ldrh	r1, [r4, #4]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_3:
     movs	r0, #10
     b	.L_return

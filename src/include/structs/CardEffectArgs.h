@@ -25,7 +25,7 @@ struct CardEffectArgs
 #define CARD_EFFECT_EVENT_GRAVEYARD         14 /* sent to the Graveyard (Horn of Light; _F_080188AC) */
 #define CARD_EFFECT_ARGS_EVENT(args)        FIELD(*(u32 *)(args), 13, 6)
 #define CARD_EFFECT_ARGS_EVENT_IS(args, ev) ((*(u32 *)(args) & (0x3F << 13)) == (ev) << 13)
-/* the effect was negated (bit 3 of unk_2: queued action 80, F_0801C624, sets it on the chain link
+/* the effect was negated (bit 3 of unk_2: queued action 80, NegateChainLink, sets it on the chain link
    that EffectNegateActivation negates); its handler then does nothing. The code masks the byte. */
 #define CARD_EFFECT_ARGS_NEGATED(args) BIT((args)->unk_2, 3)
 /* unk_0_9 as the code tests it, through byte 1 */

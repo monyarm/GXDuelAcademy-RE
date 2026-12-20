@@ -70,7 +70,7 @@ EffectDarkMasterZorc:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     cmp	r4, #5
     bhi	.L_case_2
     lsl	r0, r4, #2

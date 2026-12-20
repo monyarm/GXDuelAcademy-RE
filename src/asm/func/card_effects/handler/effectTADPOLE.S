@@ -184,7 +184,7 @@ EffectTADPOLE:
     ldr	r1, =0x00008024
 .L_skip_18:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #0
 .L_skip_10:
     add	sp, #256

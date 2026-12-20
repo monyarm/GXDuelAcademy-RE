@@ -52,7 +52,7 @@ EffectDesFeralImp:
     beq	.L_skip_2
     ldr	r0, =0x00008024
 .L_skip_2:
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

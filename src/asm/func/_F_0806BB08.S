@@ -84,7 +84,7 @@ F_0806BB08:
     add	r4, r4, r0
     ldrb	r1, [r4, #0]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r1, [r4, #0]
     add	r0, r5, #0
     movs	r2, #0

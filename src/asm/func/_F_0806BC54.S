@@ -15,7 +15,7 @@ F_0806BC54:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     movs	r0, #2
-    bl	F_08022084
+    bl	QueueActionParam
     add	r3, r6, #0
     ldr	r0, [r4, #36]
     lsl	r0, r0, #13
@@ -77,7 +77,7 @@ F_0806BC54:
     add	r0, r0, r2
     strh	r1, [r0, #0]
     movs	r0, #2
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_9
     .ltorg
 .L_skip_6:

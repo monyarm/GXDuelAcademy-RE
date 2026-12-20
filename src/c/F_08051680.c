@@ -9,7 +9,7 @@ struct P15
 };
 
 void InflictDamage(s32, s32);
-void F_080220D4(s32);
+void QueueAction(s32);
 s32 DrawDialogueNumber(s32, u16, s32);
 s32 PlaySfx(s32);
 void F_08051650(u8 *p, u8 v);

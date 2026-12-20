@@ -224,7 +224,7 @@ F_0806E7A8:
     cmp	r0, #0
     ble	.L_skip_2
     add	r0, r5, #0
-    bl	F_08010BEC
+    bl	CountMonsters
     cmp	r0, #0
     bgt	.L_skip_34
     b	.L_skip_35

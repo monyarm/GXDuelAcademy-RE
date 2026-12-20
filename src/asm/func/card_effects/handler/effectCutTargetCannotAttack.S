@@ -31,7 +31,7 @@ EffectCutTargetCannotAttack:
     lsl	r1, r0, #23
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     add	r0, r5, #0
     ldrb	r1, [r4, #0]
     and	r0, r1
@@ -42,7 +42,7 @@ EffectCutTargetCannotAttack:
 .L_skip_3:
     ldrb	r1, [r4, #9]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r2, [r4, #0]
     and	r5, r2
     movs	r0, #74

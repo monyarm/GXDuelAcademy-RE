@@ -137,7 +137,7 @@ F_08022868:
     add	r1, #1
     strb	r1, [r0, #0]
 .L_skip:
-    bl	F_08022124
+    bl	RunAction
     ldr	r0, =UnkRam_020214E0
     movs	r1, #145
     lsl	r1, r1, #4

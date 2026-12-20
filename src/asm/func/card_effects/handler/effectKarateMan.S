@@ -56,7 +56,7 @@ EffectKarateMan:
 .L_skip_3:
     lsr	r1, r5, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip:
     movs	r0, #0
 .L_return:

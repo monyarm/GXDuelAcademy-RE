@@ -25,7 +25,7 @@ SelectTargetSoulReversal:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     movs	r0, #2
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #1
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool

@@ -57,7 +57,7 @@ F_08064388:
     ldr	r0, =0x0000802F
 .L_skip_10:
     movs	r1, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_9:
     movs	r0, #26
     mov	r1, r8
@@ -65,7 +65,7 @@ F_08064388:
     beq	.L_skip_11
     ldr	r0, =0x0000801A
 .L_skip_11:
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r2, =Duelist
     ldr	r3, =0x00005637
     add	r1, r2, r3
@@ -426,7 +426,7 @@ F_08064388:
 .L_skip_75:
     add	r4, r5, #0
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #1
     mov	r2, r8
     cmp	r2, #0
@@ -434,7 +434,7 @@ F_08064388:
     ldr	r0, =0x00008001
 .L_skip_76:
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     mov	r0, r8
     add	r1, r5, #0
     bl	F_0801AA84
@@ -510,7 +510,7 @@ F_08064388:
 .L_skip_85:
     add	r4, r5, #0
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
     add	r0, r5, #0
     movs	r1, #31
     bl	TestCardFlagAt
@@ -594,7 +594,7 @@ F_08064388:
     ldr	r0, =0x00008040
 .L_skip_68:
     add	r1, r5, #0
-    bl	F_08022084
+    bl	QueueActionParam
     b	.L_skip_14
     .ltorg
 .L_skip_40:

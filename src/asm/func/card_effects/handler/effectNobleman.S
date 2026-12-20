@@ -100,7 +100,7 @@ EffectNobleman:
 .L_skip_15:
     ldrb	r1, [r7, #9]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r2, [r7, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
@@ -237,7 +237,7 @@ EffectNobleman:
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r2, [r7, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
@@ -282,7 +282,7 @@ EffectNobleman:
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r2, [r7, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
@@ -336,7 +336,7 @@ EffectNobleman:
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r3, #0
-    bl	F_08022084
+    bl	QueueActionParam
     add	r0, r5, #0
     ldrb	r2, [r7, #0]
     and	r0, r2
@@ -346,7 +346,7 @@ EffectNobleman:
     ldr	r1, =0x00008024
 .L_skip_23:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip_21:
     ldr	r6, =Duelist
     ldrb	r1, [r7, #0]
@@ -377,7 +377,7 @@ EffectNobleman:
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r3, #0
-    bl	F_08022084
+    bl	QueueActionParam
     add	r0, r4, #0
     ldrb	r7, [r7, #0]
     and	r0, r7
@@ -387,7 +387,7 @@ EffectNobleman:
     ldr	r1, =0x00008024
 .L_skip_26:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip_24:
     movs	r0, #123
     b	.L_return

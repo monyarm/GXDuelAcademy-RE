@@ -74,7 +74,7 @@ F_08063D04:
     ldr	r1, =0x00008019
 .L_skip_3:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #1
 .L_return:
     pop	{r4, r5}

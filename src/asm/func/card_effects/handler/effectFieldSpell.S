@@ -149,7 +149,7 @@ EffectFieldSpell:
     lsl	r1, r0, #23
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip:
     movs	r0, #0
     pop	{r3, r4, r5}

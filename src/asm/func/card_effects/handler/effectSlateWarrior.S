@@ -111,7 +111,7 @@ EffectSlateWarrior:
     ldrb	r1, [r5, #4]
 .L_skip_6:
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_3:
     movs	r0, #0
     pop	{r4, r5, r6}

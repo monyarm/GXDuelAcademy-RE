@@ -121,11 +121,11 @@ F_08025D58:
     .word .L_case_10
 .L_case_9:
     movs	r0, #17
-    bl	F_080220D4
+    bl	QueueAction
     b	.L_case_8
 .L_case_10:
     movs	r0, #20
-    bl	F_080220D4
+    bl	QueueAction
 .L_case_8:
     ldr	r3, =SysState
     movs	r0, #130
@@ -181,7 +181,7 @@ F_08025D58:
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #5
     movs	r0, #15
-    bl	F_08022084
+    bl	QueueActionParam
     ldr	r1, =UnkRam_02020C88
     movs	r0, #12
     ldrb	r1, [r1, #6]
@@ -189,7 +189,7 @@ F_08025D58:
     cmp	r0, #12
     bne	.L_skip_7
     movs	r0, #16
-    bl	F_080220D4
+    bl	QueueAction
 .L_skip_7:
     ldr	r2, =0x00005634
     add	r3, r4, r2

@@ -68,7 +68,7 @@ EffectWaveMotionCannon:
 .L_skip_4:
     lsr	r1, r6, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     add	r0, r4, #0
     ldrb	r1, [r5, #0]
     and	r0, r1
@@ -168,7 +168,7 @@ EffectWaveMotionCannon:
 .L_skip_10:
     lsr	r1, r3, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
@@ -223,7 +223,7 @@ EffectWaveMotionCannon:
 .L_skip_6:
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_2:
     movs	r0, #0
     pop	{r3, r4, r5}

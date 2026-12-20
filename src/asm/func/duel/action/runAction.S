@@ -1,6 +1,6 @@
-.file "_F_08022124.S"
+.file "runAction.S"
 .thumb
-F_08022124:
+RunAction:
     push	{r4, lr}
     movs	r4, #0
     ldr	r0, =UnkRam_020214E0
@@ -551,7 +551,7 @@ F_08022124:
     movs	r4, #1
     b	.L_skip_2
 .L_case_80:
-    bl	F_0801C624
+    bl	NegateChainLink
     b	.L_skip_2
 .L_case_81:
     bl	F_0801C8BC

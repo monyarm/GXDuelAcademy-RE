@@ -84,14 +84,14 @@ F_08007A08:
     movs	r2, #5
     bl	DrawDialogueNumber
     movs	r0, #30
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r4, =0x00005634
     add	r3, r5, r4
     b	.L_skip_7
     .ltorg
 .L_case_4:
     ldr	r0, =0x00008015
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =demo_cyber_end_lines_0
     bl	AnnounceMove
     movs	r0, #1
@@ -104,20 +104,20 @@ F_08007A08:
     .ltorg
 .L_case_5:
     ldr	r0, =0x00008016
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =0x00008017
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =demo_cyber_end_lines_1
     bl	AnnounceMove
     b	.L_skip_8
     .ltorg
 .L_case_6:
     ldr	r0, =0x0000801A
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =0x0000800D
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =0x0000800E
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r2, =Duelist
     ldr	r3, =0x00005634
     add	r2, r2, r3
@@ -138,14 +138,14 @@ F_08007A08:
     add	r0, #1
     strh	r0, [r1, #0]
     movs	r0, #12
-    bl	F_080220D4
+    bl	QueueAction
     add	r4, #6
     add	r3, r5, r4
     b	.L_skip_7
     .ltorg
 .L_case_8:
     movs	r0, #21
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =demo_cyber_end_lines_2
     bl	AnnounceMove
     movs	r0, #0
@@ -158,9 +158,9 @@ F_08007A08:
     .ltorg
 .L_case_9:
     ldr	r0, =0x00008016
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =0x00008017
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r2, =Duelist
     ldr	r3, =Duelist_unk_2AA6_0
     add	r1, r2, r3
@@ -252,7 +252,7 @@ F_08007A08:
     movs	r2, #255
     bl	F_08018518
     movs	r0, #32
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #1
     movs	r1, #10
     movs	r2, #1

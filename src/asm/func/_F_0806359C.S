@@ -389,7 +389,7 @@ F_0806359C:
     ldr	r0, .L_pool_19
 .L_skip_23:
     add	r1, r4, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_22:
     add	r6, #1
     cmp	r6, #4

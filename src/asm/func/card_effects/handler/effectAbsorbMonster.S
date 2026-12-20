@@ -174,7 +174,7 @@ EffectAbsorbMonster:
 .L_skip_7:
     ldrb	r1, [r4, #9]
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r2, [r4, #0]
     and	r5, r2
     movs	r0, #1
@@ -185,7 +185,7 @@ EffectAbsorbMonster:
     ldrh	r4, [r4, #0]
     lsl	r1, r4, #23
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_2:
     movs	r0, #0
     pop	{r3, r4}

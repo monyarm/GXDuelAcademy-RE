@@ -198,7 +198,7 @@ EffectBazooTheSoulEater:
     lsl	r1, r7, #23
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_2:
     movs	r0, #0
 .L_skip_10:

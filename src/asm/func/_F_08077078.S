@@ -85,7 +85,7 @@ F_08077078:
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r0, =0x00008026
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #5
     bl	F_080086EC
     ldr	r0, =SysState
@@ -179,10 +179,10 @@ F_08077078:
     cmp	r0, #0
     beq	.L_skip_6
     ldr	r0, =0x00008026
-    bl	F_080220D4
+    bl	QueueAction
     ldr	r0, =0x0000803A
     add	r1, r5, #0
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #7
     bl	F_080086EC
     ldr	r0, =SysState

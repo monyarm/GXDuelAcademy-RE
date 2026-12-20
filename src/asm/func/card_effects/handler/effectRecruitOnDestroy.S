@@ -298,7 +298,7 @@ EffectRecruitOnDestroy:
     ldr	r1, =0x00008024
 .L_skip_15:
     add	r0, r1, #0
-    bl	F_080220D4
+    bl	QueueAction
     movs	r0, #100
     b	.L_skip_7
     .ltorg

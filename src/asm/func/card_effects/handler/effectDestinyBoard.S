@@ -210,7 +210,7 @@ EffectDestinyBoard:
     ldrb	r1, [r4, #0]
     add	r1, #2
     movs	r0, #18
-    bl	F_08022084
+    bl	QueueActionParam
     ldrb	r0, [r6, #0]
     and	r5, r0
     movs	r0, #64
@@ -221,7 +221,7 @@ EffectDestinyBoard:
     ldrh	r6, [r6, #0]
     lsl	r1, r6, #23
     lsr	r1, r1, #24
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #10
     b	.L_skip_14
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -231,10 +231,10 @@ EffectDestinyBoard:
     lsl	r1, r6, #23
     lsr	r1, r1, #24
     movs	r0, #66
-    bl	F_08022084
+    bl	QueueActionParam
     movs	r0, #18
     movs	r1, #1
-    bl	F_08022084
+    bl	QueueActionParam
 .L_skip_2:
     movs	r0, #0
 .L_skip_14:
