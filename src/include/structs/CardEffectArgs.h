@@ -64,6 +64,9 @@ enum CardEffectEvent
 #define CARD_EFFECT_ARGS_PLAYER_SHIFT(args) ((u32)(((u8 *)(args))[0] << 31) >> 31)
 /* sub_event as the code tests it, through byte 1 */
 #define CARD_EFFECT_ARGS_SUB_EVENT_IS(args, v) ((0x1E & ((u8 *)(args))[1]) == (v) << 1)
+/* ATTACK_DECLARED payload: the attacking monster's player in the low byte and its slot in the high byte */
+#define CARD_EFFECT_ARGS_ATTACKER_PLAYER(args) ((args)->unk_4 & 0xFF)
+#define CARD_EFFECT_ARGS_ATTACKER_SLOT(args)   ((args)->unk_4 >> 8)
 /* sub_event and the event tested together (bits 9..18) */
 #define CARD_EFFECT_ARGS_IS(args, sub_event, ev) \
     ((*(u32 *)(args) & (0x3FF << 9)) == ((ev) << 13 | (sub_event) << 9))
