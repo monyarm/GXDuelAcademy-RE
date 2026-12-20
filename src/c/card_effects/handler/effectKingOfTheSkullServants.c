@@ -1,21 +1,12 @@
 #include "global.h"
-#include "structs/AiSpecialCard.h"
+#include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-struct Struct0
-{
-    union
-    {
-        u16 half;
-        u8 byte;
-    } field_0;
-};
-s32 EffectKingOfTheSkullServants(struct Struct0 *a0, u32 a1) {
+s32 EffectKingOfTheSkullServants(struct CardEffectArgs *args, u32 a1) {
     if (EffectContext.handler_step == 128) {
-        if (CountEmptyFieldSlots((u32)(a0->field_0.byte << 31) >> 31) != 0) {
-            if (ConditionCanActivate(a0, a1) << 16 != 0) {
-                RecordMonsterSet((u32)(a0->field_0.byte << 31) >> 31, (u32)(a0->field_0.half << 23) >> 24, 1,
-                                 4);
+        if (CountEmptyFieldSlots(args->player) != 0) {
+            if (ConditionCanActivate(args, a1) << 16 != 0) {
+                RecordMonsterSet(args->player, args->location, 1, 4);
                 return 10;
             }
         }

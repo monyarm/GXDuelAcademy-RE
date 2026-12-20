@@ -49,6 +49,7 @@ enum CardStateMask
 #define ACTION_PLAYER_1 0x8000
 enum Action
 {
+    ACTION_SHUFFLE_DECK = 36,
     ACTION_DRAW = 37,
     ACTION_GAIN_LP = 41,
     ACTION_DAMAGE = 42,

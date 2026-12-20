@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 
 // used only by cut card 6135; names from the Konami card id (YGOPRODeck)
@@ -17,9 +18,9 @@ s32 EffectCut6135(struct CardEffectArgs *args) {
         } while (i <= 1);
         ProcessCardActions();
         if (args->player != 0) {
-            action = 32804;
+            action = ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK;
         } else {
-            action = 36;
+            action = ACTION_SHUFFLE_DECK;
         }
         QueueAction(action);
     }

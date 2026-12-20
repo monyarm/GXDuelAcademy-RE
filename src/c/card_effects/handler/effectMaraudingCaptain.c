@@ -1,11 +1,12 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
 
-s32 EffectMaraudingCaptain(u8 *a0, u32 a1) {
+s32 EffectMaraudingCaptain(struct CardEffectArgs *args, u32 a1) {
     if (EffectContext.handler_step == 128) {
-        if (ConditionOnSummon(a0, a1) != 0 && (15 & a0[8]) == 1) {
-            if (F_0802B02C(a0, a0[9]) != 0) {
-                RecordMonsterSet((u32)(*a0 << 31) >> 31, a0[9], 1, 4);
+        if (ConditionOnSummon(args, a1) != 0 && CARD_EFFECT_ARGS_TARGET_COUNT(args) == 1) {
+            if (F_0802B02C(args, args->target) != 0) {
+                RecordMonsterSet(args->player, args->target, 1, 4);
                 return 127;
             }
         }

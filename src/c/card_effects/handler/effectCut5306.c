@@ -1,0 +1,28 @@
+#include "global.h"
+#include "card_ids.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
+
+// used only by cut card 5306 (Skull Knight #2); names from the Konami card id (YGOPRODeck)
+
+s32 EffectCut5306(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
+    s32 action;
+    if (EffectContext.handler_step == 128) {
+        if ((s32)CountEffectCandidates(args->player, CARD_ORD_5306, 0, a3) > 0) {
+            if (ConditionCanActivate(args, a1) != 0) {
+                if (CountEmptyFieldSlots(args->player) != 0) {
+                    RecordMonsterSet(args->player, F_0800B86C(0), 1, 4);
+                }
+            }
+            return 10;
+        }
+    }
+    if (args->player != 0) {
+        action = ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK;
+    } else {
+        action = ACTION_SHUFFLE_DECK;
+    }
+    QueueAction(action);
+    return 0;
+}
