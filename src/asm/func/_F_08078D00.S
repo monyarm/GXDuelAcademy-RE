@@ -95,7 +95,7 @@ F_08078D00:
     ldr	r1, [r1, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24
-    bl	F_08026E60
+    bl	QueueDuelCommandOneArg
     b	.L_skip_12
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

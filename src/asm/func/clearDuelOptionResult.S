@@ -1,6 +1,6 @@
-.file "_F_08026D54.S"
+.file "clearDuelOptionResult.S"
 .thumb
-F_08026D54:
+ClearDuelOptionResult:
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     movs	r2, #160

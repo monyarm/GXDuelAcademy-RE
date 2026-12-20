@@ -1,6 +1,6 @@
-.file "_F_08027140.S"
+.file "sendPlayerFusionDeck.S"
 .thumb
-F_08027140:
+SendPlayerFusionDeck:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -21,15 +21,15 @@ F_08027140:
     movs	r3, #129
     lsl	r3, r3, #2
     add	r3, r8
-    ldr	r0, =0x0000F023
+    ldr	r0, =0x0000F025
     strh	r0, [r3, #0]
     ldr	r2, =Duelist
     ldr	r0, =DUELIST_SIZE
     mov	r7, ip
     mul	r7, r0
     add	r5, r7, r2
-    ldrh	r4, [r5, #28]
-    lsl	r1, r4, #19
+    ldrh	r4, [r5, #30]
+    lsl	r1, r4, #21
     lsr	r1, r1, #25
     mov	r4, ip
     lsl	r0, r4, #24
@@ -39,8 +39,8 @@ F_08027140:
     add	r0, r8
     strh	r1, [r0, #0]
     movs	r4, #0
-    ldrh	r1, [r5, #28]
-    lsl	r0, r1, #19
+    ldrh	r1, [r5, #30]
+    lsl	r0, r1, #21
     lsr	r0, r0, #25
     mov	r9, r2
     mov	sl, r3
@@ -50,7 +50,7 @@ F_08027140:
     movs	r5, #130
     lsl	r5, r5, #2
     add	r5, r8
-    ldr	r0, =Duelist_deck
+    ldr	r0, =Duelist_fusion_deck
     add	r0, r9
     movs	r2, #128
     mov	r8, r2
@@ -68,8 +68,8 @@ F_08027140:
     add	r5, #2
     add	r3, #1
     add	r4, #1
-    ldrh	r1, [r6, #28]
-    lsl	r0, r1, #19
+    ldrh	r1, [r6, #30]
+    lsl	r0, r1, #21
     lsr	r0, r0, #25
     cmp	r4, r0
     blt	.L_loop
@@ -79,16 +79,17 @@ F_08027140:
     mul	r2, r0
     add	r0, r2, #0
     add	r0, r9
-    ldrh	r0, [r0, #28]
-    lsl	r1, r0, #19
+    ldrh	r0, [r0, #30]
+    lsl	r1, r0, #21
     lsr	r1, r1, #25
     add	r1, #2
     lsl	r1, r1, #1
     mov	r0, sl
-    bl	F_08026E1C
-    ldr	r1, =0x00000149
+    bl	EnqueueDuelPacket
+    movs	r1, #165
+    lsl	r1, r1, #1
     add	r1, sl
-    movs	r0, #65
+    movs	r0, #2
     neg	r0, r0
     ldrb	r4, [r1, #0]
     and	r0, r4
@@ -101,4 +102,5 @@ F_08027140:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -85,7 +85,7 @@ F_08022A88:
     ldr	r2, =0x000005D4
     add	r1, r4, r2
     ldrh	r1, [r1, #0]
-    bl	F_08026E60
+    bl	QueueDuelCommandOneArg
     movs	r6, #212
     lsl	r6, r6, #2
     add	r4, r4, r6

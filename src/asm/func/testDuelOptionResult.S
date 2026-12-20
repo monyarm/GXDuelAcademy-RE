@@ -1,6 +1,6 @@
-.file "_F_08026D84.S"
+.file "testDuelOptionResult.S"
 .thumb
-F_08026D84:
+TestDuelOptionResult:
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     movs	r1, #160

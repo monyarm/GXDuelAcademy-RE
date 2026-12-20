@@ -1,6 +1,6 @@
-.file "_F_080273EC.S"
+.file "sendPlayerRemovedZone.S"
 .thumb
-F_080273EC:
+SendPlayerRemovedZone:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -107,7 +107,7 @@ F_080273EC:
     add	r1, #2
     lsl	r1, r1, #1
     ldr	r0, =UnkRam_02020834
-    bl	F_08026E1C
+    bl	EnqueueDuelPacket
     ldr	r0, =UnkRam_02020834
     movs	r2, #165
     lsl	r2, r2, #1

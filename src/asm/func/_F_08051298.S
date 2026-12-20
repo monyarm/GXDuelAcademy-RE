@@ -187,7 +187,7 @@ F_08051298:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     add	r0, r4, #0
-    bl	F_08026E60
+    bl	QueueDuelCommandOneArg
     add	r0, r7, #0
     mov	r3, r9
     ldrb	r3, [r3, #0]

@@ -103,7 +103,7 @@ F_08023A48:
 .L_skip_7:
     ldr	r0, =0x0000F061
     lsr	r1, r2, #25
-    bl	F_08026E60
+    bl	QueueDuelCommandOneArg
     movs	r4, #0
     ldrb	r5, [r5, #0]
     lsr	r0, r5, #1
@@ -139,7 +139,7 @@ F_08023A48:
     add	r1, r1, r3
     ldrb	r1, [r1, #0]
     lsr	r1, r1, #1
-    bl	F_08026E60
+    bl	QueueDuelCommandOneArg
     ldr	r1, =UnkRam_02020630
     ldr	r0, =0x00000352
     add	r1, r1, r0

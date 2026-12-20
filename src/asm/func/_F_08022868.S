@@ -187,7 +187,7 @@ F_08022868:
     strh	r3, [r2, #0]
     movs	r0, #231
     lsl	r0, r0, #8
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     bl	F_080E6E10
     ldr	r1, =Duelist
     ldr	r2, =0x00005630

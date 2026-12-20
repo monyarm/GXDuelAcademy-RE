@@ -348,7 +348,7 @@ F_08065BF8:
     beq	.L_skip_27
 .L_skip_5:
     ldr	r0, =0x0000F002
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
 .L_skip_27:
     ldr	r0, =Duelist
     ldr	r1, =0x0000562C

@@ -196,7 +196,7 @@ EffectArrangeDeckTop:
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
     lsr	r0, r0, #31
-    bl	F_08027140
+    bl	SendPlayerDeck
 .L_loop_3:
     movs	r0, #125
     b	.L_skip_14

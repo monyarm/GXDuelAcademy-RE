@@ -1537,7 +1537,7 @@ F_08067E60:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     add	r0, r4, #0
-    bl	F_08026E60
+    bl	QueueDuelCommandOneArg
     ldr	r1, =UnkRam_02020630
     movs	r4, #179
     lsl	r4, r4, #3

@@ -62,7 +62,7 @@ F_08026250:
     cmp	r0, #0
     bne	.L_skip_3
     ldr	r0, =0x0000F042
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
 .L_skip_3:
     ldr	r1, =DuelState
     movs	r0, #16

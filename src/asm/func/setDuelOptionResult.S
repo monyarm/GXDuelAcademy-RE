@@ -1,6 +1,6 @@
-.file "_F_08026D24.S"
+.file "setDuelOptionResult.S"
 .thumb
-F_08026D24:
+SetDuelOptionResult:
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     movs	r2, #160

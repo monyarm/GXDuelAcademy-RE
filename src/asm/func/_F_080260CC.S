@@ -96,7 +96,7 @@ F_080260CC:
     and	r0, r2
     strh	r0, [r1, #4]
     ldr	r0, =0x0000F008
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     movs	r0, #32
     ldrb	r1, [r4, #0]
     orr	r0, r1
@@ -149,7 +149,7 @@ F_080260CC:
     and	r0, r2
     strh	r0, [r1, #4]
     ldr	r0, =0x0000F009
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     movs	r0, #33
     neg	r0, r0
     ldrb	r1, [r4, #0]

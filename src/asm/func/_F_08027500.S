@@ -81,7 +81,7 @@ F_08027500:
     lsr	r1, r1, #24
     add	r1, #4
     mov	r0, r8
-    bl	F_08026E1C
+    bl	EnqueueDuelPacket
 .L_return:
     pop	{r3, r4}
     mov	r8, r3

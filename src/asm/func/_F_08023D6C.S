@@ -89,7 +89,7 @@ F_08023D6C:
     add	r4, r6, r1
     ldrb	r2, [r4, #0]
     lsr	r1, r2, #1
-    bl	F_08026E60
+    bl	QueueDuelCommandOneArg
     movs	r7, #0
     ldrb	r4, [r4, #0]
     lsr	r0, r4, #1
@@ -124,7 +124,7 @@ F_08023D6C:
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsr	r1, r1, #1
-    bl	F_08026E60
+    bl	QueueDuelCommandOneArg
     ldr	r1, =UnkRam_02020630
     ldr	r3, =0x00000352
     add	r1, r1, r3

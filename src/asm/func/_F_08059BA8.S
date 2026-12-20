@@ -110,7 +110,7 @@ F_08059BA8:
     cmp	r0, #0
     bne	.L_skip_7
     ldr	r0, =0x0000F055
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     b	.L_case_5
     .ltorg
 .L_skip_7:

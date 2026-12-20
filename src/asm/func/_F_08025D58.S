@@ -219,7 +219,7 @@ F_08025D58:
     add	r1, r4, r2
     ldrb	r1, [r1, #0]
     lsr	r1, r1, #5
-    bl	F_08026E60
+    bl	QueueDuelCommandOneArg
     ldr	r3, =0x00005636
     add	r1, r4, r3
     ldr	r0, =0xFFFF807F

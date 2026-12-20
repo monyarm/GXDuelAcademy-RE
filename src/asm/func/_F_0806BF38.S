@@ -99,7 +99,7 @@ F_0806BF38:
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, =0x0000F05B
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
 .L_skip:
     ldr	r0, =MonsterRecord
     add	r0, #94

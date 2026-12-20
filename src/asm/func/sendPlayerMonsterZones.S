@@ -1,6 +1,6 @@
-.file "_F_08026F80.S"
+.file "sendPlayerMonsterZones.S"
 .thumb
-F_08026F80:
+SendPlayerMonsterZones:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
     mov	r6, r8
@@ -68,7 +68,7 @@ F_08026F80:
     lsr	r1, r1, #24
     add	r1, #4
     mov	r0, r8
-    bl	F_08026E1C
+    bl	EnqueueDuelPacket
     ldr	r1, =0x00000149
     add	r1, r8
     movs	r0, #17

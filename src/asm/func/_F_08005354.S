@@ -28,7 +28,7 @@ F_08005354:
 .L_case:
     movs	r0, #231
     lsl	r0, r0, #8
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     movs	r0, #4
     bl	F_080E25BC
     cmp	r0, #0

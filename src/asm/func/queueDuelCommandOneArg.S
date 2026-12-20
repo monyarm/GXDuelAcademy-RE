@@ -1,10 +1,12 @@
-.file "_F_08026E2C.S"
+.file "queueDuelCommandOneArg.S"
 .thumb
-F_08026E2C:
+QueueDuelCommandOneArg:
     push	{lr}
     sub	sp, #4
-    mov	r1, sp
-    strh	r0, [r1, #0]
+    lsl	r0, r0, #16
+    lsr	r2, r0, #16
+    lsl	r1, r1, #16
+    lsr	r3, r1, #16
     ldr	r1, =SysState
     movs	r0, #130
     lsl	r0, r0, #2
@@ -15,8 +17,10 @@ F_08026E2C:
     cmp	r0, #0
     beq	.L_skip
     mov	r0, sp
-    movs	r1, #2
-    bl	F_08026E1C
+    strh	r2, [r0, #0]
+    strh	r3, [r0, #2]
+    movs	r1, #4
+    bl	EnqueueDuelPacket
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_skip_2

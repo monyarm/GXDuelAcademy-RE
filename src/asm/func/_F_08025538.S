@@ -122,7 +122,7 @@ F_08025538:
     add	r1, r1, r2
     ldr	r2, [r1, #0]
     add	r1, r5, #0
-    bl	F_08026E9C
+    bl	QueueDuelCommandTwoArgs
 .L_return:
     pop	{r3}
     mov	r8, r3

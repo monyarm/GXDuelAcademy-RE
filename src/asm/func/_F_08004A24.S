@@ -196,7 +196,7 @@ F_08004A24:
 .L_pool_21:
     .word 0xFFFFFC03
 .L_case_5:
-    bl	F_08026DF4
+    bl	ResetDuelOptions
     ldr	r1, .L_pool_23
     ldr	r0, .L_pool_24
     add	r1, r1, r0
@@ -254,9 +254,9 @@ F_08004A24:
     b	.L_case_6
 .L_skip_10:
     ldr	r0, .L_pool_31
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     movs	r0, #0
-    bl	F_08026F80
+    bl	SendPlayerMonsterZones
     b	.L_skip_11
 .L_pool_30:
     .word UnkRam_02020630
@@ -274,7 +274,7 @@ F_08004A24:
     b	.L_case_6
 .L_skip_12:
     ldr	r0, .L_pool_34
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     ldr	r2, .L_pool_35
     ldr	r0, .L_pool_36
     add	r2, r2, r0
@@ -457,7 +457,7 @@ F_08004A24:
     cmp	r0, #0
     bne	.L_case_6
     ldr	r0, .L_pool_62
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     b	.L_case_6
 .L_pool_57:
     .word UnkRam_02020630
@@ -577,7 +577,7 @@ F_08004A24:
     cmp	r0, #0
     bne	.L_skip_22
     ldr	r0, .L_pool_72
-    bl	F_08026D84
+    bl	TestDuelOptionResult
     cmp	r0, #0
     beq	.L_skip_23
 .L_skip_22:

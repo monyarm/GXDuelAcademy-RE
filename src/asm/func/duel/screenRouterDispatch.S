@@ -134,7 +134,7 @@ ScreenRouterDispatch:
     .word 0x00000209
 .L_skip_13:
     ldr	r0, .L_pool_8
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     ldr	r2, .L_pool_9
     add	r3, r6, r2
     ldrh	r2, [r3, #0]
@@ -159,7 +159,7 @@ ScreenRouterDispatch:
     .word 0xFFFFFC03
 .L_case_2:
     ldr	r0, .L_pool_11
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     bl	F_080B0488
     ldr	r1, .L_pool_12
     movs	r0, #63
@@ -280,7 +280,7 @@ ScreenRouterDispatch:
     .word DuelState
 .L_case_12:
     ldr	r0, .L_pool_20
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     ldr	r2, .L_pool_21
     ldr	r0, .L_pool_22
     add	r2, r2, r0

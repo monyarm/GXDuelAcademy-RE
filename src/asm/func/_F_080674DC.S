@@ -941,7 +941,7 @@ F_080674DC:
     ldrh	r2, [r2, #36]
     lsl	r1, r2, #17
     lsr	r1, r1, #17
-    bl	F_08026E60
+    bl	QueueDuelCommandOneArg
     ldr	r1, =UnkRam_02020630
     movs	r4, #179
     lsl	r4, r4, #3

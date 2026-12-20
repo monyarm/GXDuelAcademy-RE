@@ -39,7 +39,7 @@ F_080663C4:
     lsl	r5, r5, #3
     add	r3, r4, r5
     ldrh	r3, [r3, #0]
-    bl	F_08026EE4
+    bl	QueueDuelCommandThreeArgs
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -148,7 +148,7 @@ F_080663C4:
     strb	r0, [r4, #0]
     ldr	r0, =0x0000F065
 .L_skip_8:
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
 .L_skip_3:
     movs	r0, #1
     b	.L_return

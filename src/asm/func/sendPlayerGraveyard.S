@@ -1,6 +1,6 @@
-.file "_F_08027224.S"
+.file "sendPlayerGraveyard.S"
 .thumb
-F_08027224:
+SendPlayerGraveyard:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -85,7 +85,7 @@ F_08027224:
     add	r1, #2
     lsl	r1, r1, #1
     mov	r0, sl
-    bl	F_08026E1C
+    bl	EnqueueDuelPacket
     ldr	r1, =0x00000149
     add	r1, sl
     movs	r0, #127

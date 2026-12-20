@@ -80,7 +80,7 @@ DispatchDuelCommands:
     beq	.L_skip_4
     movs	r0, #231
     lsl	r0, r0, #8
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     ldr	r0, =Duelist
     ldr	r3, =0x00005630
     add	r0, r0, r3
@@ -125,7 +125,7 @@ DispatchDuelCommands:
     cmp	r1, #0
     bne	.L_skip_5
     add	r0, r7, #0
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
 .L_skip_5:
     ldr	r0, [r4, #0]
     lsl	r0, r0, #12
@@ -136,7 +136,7 @@ DispatchDuelCommands:
     bls	.L_skip_6
     movs	r0, #231
     lsl	r0, r0, #8
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     ldr	r0, =Duelist
     ldr	r1, =0x00005630
     add	r0, r0, r1
@@ -167,7 +167,7 @@ DispatchDuelCommands:
     ldrh	r0, [r6, #0]
     ldr	r2, =0xFFFF1400
     add	r4, r0, r2
-    bl	F_08026D24
+    bl	SetDuelOptionResult
     lsl	r4, r4, #1
     movs	r3, #193
     lsl	r3, r3, #2
@@ -330,7 +330,7 @@ DispatchDuelCommands:
     bl	.L_F_08028D68
 .L_skip_34:
     movs	r0, #0
-    bl	F_08027140
+    bl	SendPlayerDeck
     bl	.L_F_08028D52
     .ltorg
 .L_skip_35:
@@ -1857,7 +1857,7 @@ DispatchDuelCommands:
     .ltorg
 .L_F_08028D30:
     movs	r0, #0
-    bl	F_08026F80
+    bl	SendPlayerMonsterZones
     ldr	r1, =UnkRam_02020630
     movs	r4, #211
     lsl	r4, r4, #2
@@ -1870,7 +1870,7 @@ DispatchDuelCommands:
     .ltorg
 .L_F_08028D4C:
     movs	r0, #0
-    bl	F_0802703C
+    bl	SendPlayerHand
 .L_F_08028D52:
     movs	r0, #5
     neg	r0, r0
@@ -1882,11 +1882,11 @@ DispatchDuelCommands:
     b	.L_F_080293C8
 .L_F_08028D60:
     movs	r0, #0
-    bl	F_08027224
+    bl	SendPlayerGraveyard
     b	.L_F_0802937E
 .L_F_08028D68:
     movs	r0, #0
-    bl	F_08027308
+    bl	SendPlayerFusionDeck
     ldr	r1, =UnkRam_02020630
     movs	r4, #211
     lsl	r4, r4, #2
@@ -1899,7 +1899,7 @@ DispatchDuelCommands:
     .ltorg
 .L_F_08028D84:
     movs	r0, #0
-    bl	F_080273EC
+    bl	SendPlayerRemovedZone
     movs	r0, #211
     lsl	r0, r0, #2
     add	r1, r6, r0
@@ -1962,7 +1962,7 @@ DispatchDuelCommands:
     orr	r0, r7
     strb	r0, [r1, #27]
     ldr	r0, =0x0000F031
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     ldr	r1, =UnkRam_02020630
     ldr	r3, =0x0000034E
     add	r2, r1, r3
@@ -2075,7 +2075,7 @@ DispatchDuelCommands:
     orr	r0, r2
     strb	r0, [r3, #28]
     ldr	r0, =0x0000F032
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     ldr	r1, =UnkRam_02020630
     ldr	r3, =0x0000034E
     add	r2, r1, r3
@@ -2179,7 +2179,7 @@ DispatchDuelCommands:
     orr	r0, r2
     strh	r0, [r1, #28]
     ldr	r0, =0x0000F033
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     ldr	r1, =UnkRam_02020630
     ldr	r6, =0x0000034E
     add	r2, r1, r6
@@ -2280,7 +2280,7 @@ DispatchDuelCommands:
     orr	r0, r3
     str	r0, [r2, #28]
     ldr	r0, =0x0000F034
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     ldr	r1, =UnkRam_02020630
     ldr	r4, =0x0000034E
     add	r2, r1, r4
@@ -2383,7 +2383,7 @@ DispatchDuelCommands:
     orr	r0, r2
     strh	r0, [r1, #30]
     ldr	r0, =0x0000F035
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     ldr	r1, =UnkRam_02020630
     ldr	r6, =0x0000034E
     add	r2, r1, r6
@@ -2494,7 +2494,7 @@ DispatchDuelCommands:
     orr	r0, r1
     strb	r0, [r2, #0]
     ldr	r0, =0x0000F036
-    bl	F_08026E2C
+    bl	QueueDuelCommandNoArgs
     ldr	r1, =UnkRam_02020630
     ldr	r0, =0x0000034E
     add	r2, r1, r0

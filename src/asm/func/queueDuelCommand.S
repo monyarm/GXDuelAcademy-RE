@@ -32,7 +32,7 @@ QueueDuelCommand:
 .L_skip_3:
     add	r1, r4, #2
     mov	r0, sp
-    bl	F_08026E1C
+    bl	EnqueueDuelPacket
     lsl	r0, r0, #16
     lsr	r0, r0, #16
 .L_skip_2:

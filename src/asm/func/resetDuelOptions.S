@@ -1,6 +1,6 @@
-.file "_F_08026DF4.S"
+.file "resetDuelOptions.S"
 .thumb
-F_08026DF4:
+ResetDuelOptions:
     ldr	r0, =UnkRam_02020630
     movs	r3, #0
     ldr	r1, =0x0001DB04

@@ -52,7 +52,7 @@ F_0808CEF8:
     orr	r1, r2
     ldrh	r2, [r4, #16]
     ldrh	r3, [r4, #18]
-    bl	F_08026EE4
+    bl	QueueDuelCommandThreeArgs
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

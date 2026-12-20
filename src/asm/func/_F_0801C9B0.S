@@ -98,7 +98,7 @@ F_0801C9B0:
     cmp	r0, #0
     bne	.L_skip_6
     add	r0, r2, #0
-    bl	F_08027140
+    bl	SendPlayerDeck
     movs	r0, #128
     neg	r0, r0
     ldrb	r1, [r5, #0]
