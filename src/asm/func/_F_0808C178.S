@@ -23,7 +23,7 @@ F_0808C178:
     ldrh	r0, [r0, #0]
     movs	r4, #1
     lsl	r4, r0
-    bl	F_0800BD0C
+    bl	GetEffectEventName
     add	r5, r0, #0
     ldr	r0, =ScreenWork
     ldr	r1, [r0, #12]

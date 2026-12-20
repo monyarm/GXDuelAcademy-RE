@@ -44,8 +44,8 @@ inline int inline_fn(int arg0) {
     return arg0;
 }
 
-s32 F_0800BD0C(u32 a0) {
-    switch (inline_fn(a0 - 1)) {
+s32 GetEffectEventName(u32 event) {
+    switch (inline_fn(event - 1)) {
         case 0:
             return &str_draw_phase;
 
