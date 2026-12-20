@@ -4,7 +4,7 @@
 s32 EffectGranadora(struct CardEffectArgs *args) {
     s32 v0;
     if (!CARD_EFFECT_ARGS_NEGATED(args)) {
-        v0 = args->unk_0_9;
+        v0 = args->sub_event;
         if (v0 != 3) {
             if (v0 == 4) InflictDamage(args->player, 2000);
         } else {

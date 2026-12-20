@@ -7,10 +7,11 @@
 struct CardEffectArgs
 {
     u16 player:1;
-    u16 location:8; /* the effect card's player << 7 | index into Duelist.cards */
-    u16 unk_0_9:4;  /* 6 for Harpies' Hunting Ground and Fusion Gate; SelectTargetEquip switches on 1..6 */
-    u16 unk_0_13:3; /* the low bits of the event (CARD_EFFECT_ARGS_EVENT) */
-    u8 unk_2;       /* bits 0..2: the high bits of the event; bit 3: negated (CARD_EFFECT_ARGS_NEGATED) */
+    u16 location:8;  /* the effect card's player << 7 | index into Duelist.cards */
+    u16 sub_event:4; /* trigger variant within the event (6 for Harpies' Hunting Ground and Fusion Gate;
+                       SelectTargetEquip switches on 1..6; Granadora's 3/4) */
+    u16 unk_0_13:3;  /* the low bits of the event (CARD_EFFECT_ARGS_EVENT) */
+    u8 unk_2;        /* bits 0..2: the high bits of the event; bit 3: negated (CARD_EFFECT_ARGS_NEGATED) */
     u8 unk_3;
     u16 unk_4;   /* event-dependent payload: location for DestroySummoned, LP amount for GainLpOnBattleDamage,
                   packed [player, slot] for Cut4657, or the first operand for the event's trigger */
@@ -61,10 +62,10 @@ enum CardEffectEvent
 #define CARD_EFFECT_ARGS_PLAYER(args) (((u8 *)(args))[0] & 1)
 /* the same bit shifted out of byte 0; needed where old_agbcc must keep the ldrb/lsls/lsrs shape */
 #define CARD_EFFECT_ARGS_PLAYER_SHIFT(args) ((u32)(((u8 *)(args))[0] << 31) >> 31)
-/* unk_0_9 as the code tests it, through byte 1 */
-#define CARD_EFFECT_ARGS_UNK_0_9_IS(args, v) ((0x1E & ((u8 *)(args))[1]) == (v) << 1)
-/* unk_0_9 and the event tested together (bits 9..18) */
-#define CARD_EFFECT_ARGS_IS(args, unk_0_9, ev) \
-    ((*(u32 *)(args) & (0x3FF << 9)) == ((ev) << 13 | (unk_0_9) << 9))
+/* sub_event as the code tests it, through byte 1 */
+#define CARD_EFFECT_ARGS_SUB_EVENT_IS(args, v) ((0x1E & ((u8 *)(args))[1]) == (v) << 1)
+/* sub_event and the event tested together (bits 9..18) */
+#define CARD_EFFECT_ARGS_IS(args, sub_event, ev) \
+    ((*(u32 *)(args) & (0x3FF << 9)) == ((ev) << 13 | (sub_event) << 9))
 
 #endif
