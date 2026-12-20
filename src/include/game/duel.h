@@ -77,4 +77,15 @@ enum Action
     ACTION_END_BATTLE = 100,
 };
 
+/* count predicates: macros, not static inline, because old_agbcc does not fold an inline
+   function's 0/1 return into the caller's branch (it materializes the predicate, adding
+   instructions and shifting the whole ROM) */
+#define NoEmptyFieldSlots(player)  (CountEmptyFieldSlots(player) == 0)
+#define HasEmptyFieldSlots(player) (CountEmptyFieldSlots(player) != 0)
+#define HasMonsters(player)        (CountMonsters(player) != 0)
+#define NoCardsInZones(card, exclude, players, zones, states, a5) \
+    (CountCardInZones(card, exclude, players, zones, states, a5) == 0)
+#define HasCardsInZones(card, exclude, players, zones, states, a5) \
+    (CountCardInZones(card, exclude, players, zones, states, a5) != 0)
+
 #endif

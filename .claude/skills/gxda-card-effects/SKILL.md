@@ -78,6 +78,7 @@ Work in bounded batches. Do not start a multi-hour background lift/permuter, and
 ### Codegen cautions
 
 - old_agbcc is sensitive to declaration order, type widths, expression shape, macro expansion, and `static inline` vs macro. A readability edit that changes instructions is not acceptable.
+- A `static inline` predicate returning 0/1 is not folded into the caller's branch by old_agbcc: it materializes the result (`movs r1,#0; cmp; bne; movs r1,#1; cmp r1,#0`) instead of a direct `cmp r0,#0`. Small zero-count predicates (e.g. `HasEmptyFieldSlots`/`NoEmptyFieldSlots`, `HasCardsInZones`) are therefore macros; `static inline` is fine for pure expression getters or void helpers.
 - Use `make -j4 verify` as the final gate; `lift.py --diff` score 0 is necessary but not a replacement for the full build.
 - Do not decode `CardStats` words with narrow bitfields if the original masks the whole word; use the `CARD_STATS_*` getters in the headers.
 - Pending raw data or `.hword` bytes stay untouched unless the task is decoding that region.

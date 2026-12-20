@@ -3,8 +3,8 @@
 #include "structs/CardEffectArgs.h"
 
 s32 ConditionTakeControl(struct CardEffectArgs *args) {
-    if (CountMonsters(OPPONENT(args->player)) != 0) {
-        if (CountEmptyFieldSlots(args->player) != 0) return 1;
+    if (HasMonsters(OPPONENT(args->player))) {
+        if (HasEmptyFieldSlots(args->player)) return 1;
     }
     return 0;
 }
