@@ -1,7 +1,9 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
-s32 ConditionKozakysSelfDestructButton(s32 arg0) {
-    if ((((*(s32 *)((u8 *)arg0 + 0)) & 0x7E000) == 0x1C000) && ((0x1E & (*(u8 *)((u8 *)arg0 + 1))) == 8)) {
+s32 ConditionKozakysSelfDestructButton(struct CardEffectArgs *args) {
+    if (CARD_EFFECT_ARGS_EVENT_IS(args, CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD) &&
+        CARD_EFFECT_ARGS_UNK_0_9_IS(args, 4)) {
         return 1;
     }
     return 0;
