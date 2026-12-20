@@ -7,6 +7,8 @@ description: Use when matching a GBA function to its original bytes with agbcc/o
 
 **Also load the `gba-matching-decomp` skill** (vendored in `.claude/skills/gba-matching-decomp/`, MIT, FacundoMainere/gba-matching-decomp-skill; upstream commit in its `UPSTREAM` file) for its `reference/matching_tips.md` and `reference/STRATEGY.md`. Its pipeline, templates and tools are for a fresh project: in this repo, use `tools/lift.py`, the Makefile and AGENTS.md instead wherever the two differ.
 
+**For card-effect functions and naming/struct work, load `gxda-card-effects`** (`.claude/skills/gxda-card-effects/SKILL.md`): it covers the card-text/args analysis loop, naming batches, struct/field regeneration, and lift/apply/cleanup hygiene.
+
 agbcc (GCC 2.95 for ARM/GBA) is sensitive to variable types, declaration order, expression form, and loop structure. These patterns help match target codegen when asmlift's initial output or hand-translation scores poorly.
 
 ## 1. Type Width: 32-bit vs 8/16-bit
