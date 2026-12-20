@@ -379,7 +379,7 @@ F_0806359C:
     cmp	r0, #0
     beq	.L_skip_22
     add	r0, r4, #0
-    bl	F_0801FC5C
+    bl	CanMonsterAttack
     cmp	r0, #0
     bne	.L_skip_22
     movs	r0, #98

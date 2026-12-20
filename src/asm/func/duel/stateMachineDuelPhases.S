@@ -442,7 +442,7 @@ StateMachineDuelPhases:
     .ltorg
 .L_skip_21:
     lsr	r0, r4, #24
-    bl	F_0801FC5C
+    bl	CanMonsterAttack
     cmp	r0, #0
     bne	.L_skip_22
     b	.L_skip_23
@@ -615,7 +615,7 @@ StateMachineDuelPhases:
     .ltorg
 .L_skip_29:
     lsr	r0, r4, #24
-    bl	F_0801FC5C
+    bl	CanMonsterAttack
     cmp	r0, #0
     bne	.L_skip_31
     ldr	r3, =0x00005632

@@ -59,7 +59,7 @@ F_0801E4F0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    bl	F_0801C80C
+    bl	RefreshAllCardStats
     ldr	r1, =Duelist
     ldr	r2, =UnkRam_0202787E - Duelist
     add	r1, r1, r2

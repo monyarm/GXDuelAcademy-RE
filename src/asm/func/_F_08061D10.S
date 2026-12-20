@@ -31,7 +31,7 @@ F_08061D10:
     cmp	r3, #0
     bne	.L_skip
     lsr	r0, r4, #24
-    bl	F_0801FC5C
+    bl	CanMonsterAttack
     cmp	r0, #0
     beq	.L_skip
     movs	r3, #0

@@ -1,6 +1,6 @@
-.file "_F_0801B808.S"
+.file "clearAllMonsterCanAttackFlags.S"
 .thumb
-F_0801B808:
+ClearAllMonsterCanAttackFlags:
     push	{r4, r5, r6, r7, lr}
     movs	r1, #0
     ldr	r7, =Duelist

@@ -357,7 +357,7 @@ RunAction:
     bl	F_0801EFD4
     b	.L_skip_2
 .L_case_32:
-    bl	F_0801C80C
+    bl	RefreshAllCardStats
     b	.L_skip_2
 .L_case_33:
     bl	F_0801CE1C
@@ -593,10 +593,10 @@ RunAction:
     bl	F_0801B8B4
     b	.L_skip_2
 .L_case_94:
-    bl	F_0801B724
+    bl	InitializeBattleAttackFlags
     b	.L_skip_2
 .L_case_95:
-    bl	F_0801B808
+    bl	ClearAllMonsterCanAttackFlags
     b	.L_skip_2
 .L_case_96:
     bl	F_0801B3BC
@@ -605,10 +605,10 @@ RunAction:
     bl	F_0801B520
     b	.L_skip_2
 .L_case_98:
-    bl	F_0801B610
+    bl	MarkMonsterCannotAttack
     b	.L_skip_2
 .L_case_99:
-    bl	F_0801B650
+    bl	MarkMonsterCanAttack
     b	.L_skip_2
 .L_case_100:
     bl	ActionEndBattle

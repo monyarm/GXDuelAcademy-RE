@@ -51,7 +51,7 @@ F_0801E5E0:
     b	.L_return
     .ltorg
 .L_skip:
-    bl	F_0801C80C
+    bl	RefreshAllCardStats
     movs	r0, #145
     lsl	r0, r0, #4
     add	r1, r4, r0

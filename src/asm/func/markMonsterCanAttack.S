@@ -1,6 +1,6 @@
-.file "_F_0801B650.S"
+.file "markMonsterCanAttack.S"
 .thumb
-F_0801B650:
+MarkMonsterCanAttack:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}

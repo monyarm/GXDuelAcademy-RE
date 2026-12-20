@@ -1,6 +1,6 @@
-.file "_F_0801B610.S"
+.file "markMonsterCannotAttack.S"
 .thumb
-F_0801B610:
+MarkMonsterCannotAttack:
     push	{r4, r5, r6, lr}
     ldr	r6, =UnkRam_020214E0
     ldrh	r0, [r6, #2]

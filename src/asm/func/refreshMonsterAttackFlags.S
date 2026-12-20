@@ -1,6 +1,6 @@
-.file "_F_080301C8.S"
+.file "refreshMonsterAttackFlags.S"
 .thumb
-F_080301C8:
+RefreshMonsterAttackFlags:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -53,7 +53,7 @@ F_080301C8:
     cmp	r0, #0
     beq	.L_skip_3
     add	r0, r4, #0
-    bl	F_0801FC5C
+    bl	CanMonsterAttack
     lsl	r0, r0, #16
     ldr	r2, [sp, #4]
     cmp	r0, #0
@@ -61,14 +61,14 @@ F_080301C8:
     cmp	r5, #0
     bne	.L_skip_2
     strh	r4, [r7, #2]
-    bl	F_0801B650
+    bl	MarkMonsterCanAttack
     b	.L_skip_4
     .ltorg
 .L_skip_3:
     cmp	r5, #0
     beq	.L_skip_2
     strh	r4, [r7, #2]
-    bl	F_0801B610
+    bl	MarkMonsterCannotAttack
 .L_skip_4:
     movs	r2, #1
 .L_skip_2:

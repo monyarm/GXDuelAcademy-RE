@@ -57,7 +57,7 @@ F_08071BA0:
     movs	r1, #12
     bl	ClearCardFlagAt
     add	r0, r4, #0
-    bl	F_0801FC5C
+    bl	CanMonsterAttack
     cmp	r0, #0
     beq	.L_skip
     add	r0, r4, #0

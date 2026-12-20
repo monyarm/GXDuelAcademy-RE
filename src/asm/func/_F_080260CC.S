@@ -89,7 +89,7 @@ F_080260CC:
     lsl	r0, r1, #26
     cmp	r0, #0
     blt	.L_skip_9
-    bl	F_0801C80C
+    bl	RefreshAllCardStats
     ldr	r1, =DuelFieldState
     ldr	r0, =0x0000FFFD
     ldrh	r2, [r1, #4]
@@ -120,7 +120,7 @@ F_080260CC:
     and	r0, r2
     b	.L_skip_11
 .L_skip_8:
-    bl	F_0801C80C
+    bl	RefreshAllCardStats
     ldr	r0, =DuelFieldState
     ldr	r1, =0x0000FFFD
     ldrh	r2, [r0, #4]
@@ -142,7 +142,7 @@ F_080260CC:
     lsl	r0, r1, #26
     cmp	r0, #0
     bge	.L_skip_2
-    bl	F_0801C80C
+    bl	RefreshAllCardStats
     ldr	r1, =DuelFieldState
     ldr	r0, =0x0000FFFD
     ldrh	r2, [r1, #4]

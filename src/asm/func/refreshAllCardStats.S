@@ -1,6 +1,6 @@
-.file "_F_0801C80C.S"
+.file "refreshAllCardStats.S"
 .thumb
-F_0801C80C:
+RefreshAllCardStats:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
     mov	r6, r8
@@ -64,7 +64,7 @@ F_0801C80C:
     mov	r6, r8
     cmp	r6, #1
     ble	.L_loop_3
-    bl	F_080301C8
+    bl	RefreshMonsterAttackFlags
     ldr	r1, =UnkRam_020214E0
     movs	r0, #145
     lsl	r0, r0, #4

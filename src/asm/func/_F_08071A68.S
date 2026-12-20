@@ -19,7 +19,7 @@ F_08071A68:
     cmp	r4, #255
     beq	.L_skip
     add	r0, r4, #0
-    bl	F_0801FC5C
+    bl	CanMonsterAttack
     cmp	r0, #0
     beq	.L_skip
     stmia	r6!, {r4}
