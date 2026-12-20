@@ -1,0 +1,25 @@
+#include "global.h"
+#include "structs/CardEffectArgs.h"
+
+s32 EffectKeldo(struct CardEffectArgs *args) {
+    u8 *target;
+    s32 i;
+    s32 action;
+    if (CARD_EFFECT_ARGS_NEGATED(args) == 0 && CARD_EFFECT_ARGS_TARGET_COUNT(args) == 2) {
+        CleanupCardActions();
+        i = 0;
+        target = &args->target;
+        do {
+            SendCardToGraveyard(target[i], 16, args->location);
+            i = i + 1;
+        } while (i <= 1);
+        ProcessCardActions();
+        if (args->player == 0) {
+            action = 32804;
+        } else {
+            action = 36;
+        }
+        QueueAction(action);
+    }
+    return 0;
+}
