@@ -72,7 +72,7 @@ ConditionPayLp:
     ldrb	r5, [r5, #0]
     lsl	r0, r5, #31
     lsr	r0, r0, #31
-    bl	F_0802D1C0
+    bl	CanBanishFromGraveyard
     b	.L_skip_7
 .L_skip:
     ldrb	r5, [r5, #0]

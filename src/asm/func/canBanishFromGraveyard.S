@@ -1,6 +1,6 @@
-.file "_F_0802D1C0.S"
+.file "canBanishFromGraveyard.S"
 .thumb
-F_0802D1C0:
+CanBanishFromGraveyard:
     push	{r4, r5, r6, r7, lr}
     movs	r4, #0
     ldr	r5, =Duelist

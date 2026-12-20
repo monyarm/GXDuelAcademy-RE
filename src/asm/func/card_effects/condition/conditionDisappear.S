@@ -6,7 +6,7 @@ ConditionDisappear:
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    bl	F_0802D1C0
+    bl	CanBanishFromGraveyard
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r2, =Duelist

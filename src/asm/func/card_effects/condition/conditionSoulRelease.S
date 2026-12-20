@@ -5,7 +5,7 @@ ConditionSoulRelease:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31
     lsr	r0, r0, #31
-    bl	F_0802D1C0
+    bl	CanBanishFromGraveyard
     cmp	r0, #0
     beq	.L_skip_3
     ldr	r1, =Duelist

@@ -7,7 +7,7 @@ s32 ConditionCut5264(struct CardEffectArgs *args, u32 a1) {
     s32 v0;
     s32 v1;
     if (a1 == 0) {
-        if (F_0802D1C0(args->player) != 0) {
+        if (CanBanishFromGraveyard(args->player) != 0) {
             if (F_08011680(args->player) != 0) {
                 v0 = 0;
                 do {

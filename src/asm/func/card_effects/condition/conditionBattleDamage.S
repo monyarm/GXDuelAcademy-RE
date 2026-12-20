@@ -18,7 +18,7 @@ ConditionBattleDamage:
     cmp	r0, #0
     beq	.L_skip_2
     lsr	r0, r3, #31
-    bl	F_0802D1C0
+    bl	CanBanishFromGraveyard
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return_2

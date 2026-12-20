@@ -22,7 +22,7 @@ F_0806FE4C:
     cmp	r0, r4
     beq	.L_skip
     mov	r0, r8
-    bl	F_0802D1C0
+    bl	CanBanishFromGraveyard
     cmp	r0, #0
     bne	.L_skip_2
 .L_skip:
