@@ -1,6 +1,6 @@
-.file "_F_08065F20.S"
+.file "promptEffectQuestion.S"
 .thumb
-F_08065F20:
+PromptEffectQuestion:
     push	{r4, lr}
     sub	sp, #256
     ldr	r1, =UnkRam_02020630

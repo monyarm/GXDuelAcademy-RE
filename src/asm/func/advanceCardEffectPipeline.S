@@ -17,7 +17,7 @@ AdvanceCardEffectPipeline:
     lsl	r0, r0, #27
     cmp	r0, #0
     blt	.L_skip
-    bl	F_08065F20
+    bl	PromptEffectQuestion
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
@@ -105,7 +105,7 @@ AdvanceCardEffectPipeline:
     lsl	r0, r0, #27
     cmp	r0, #0
     blt	.L_skip_6
-    bl	F_08059BA8
+    bl	PromptChainResponse
     cmp	r0, #0
     beq	.L_skip_3
     movs	r0, #9

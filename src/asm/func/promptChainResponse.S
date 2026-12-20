@@ -1,6 +1,6 @@
-.file "_F_08059BA8.S"
+.file "promptChainResponse.S"
 .thumb
-F_08059BA8:
+PromptChainResponse:
     push	{r4, r5, lr}
     sub	sp, #256
     ldr	r0, =EffectContext
