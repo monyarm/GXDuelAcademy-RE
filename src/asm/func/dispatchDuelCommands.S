@@ -1189,7 +1189,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_131:
-    bl	F_0802794C
+    bl	NormalizeDuelActionParams
     ldr	r1, =UnkRam_02020630
     movs	r0, #212
     lsl	r0, r0, #2

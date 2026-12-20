@@ -1,6 +1,6 @@
-.file "_F_0802794C.S"
+.file "normalizeDuelActionParams.S"
 .thumb
-F_0802794C:
+NormalizeDuelActionParams:
     push	{r4, r5, r6, r7, lr}
     ldr	r1, =UnkRam_02020630
     ldrh	r6, [r1, #2]
