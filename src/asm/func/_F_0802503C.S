@@ -146,7 +146,7 @@ F_0802503C:
     add	r1, r4, r2
     ldrh	r2, [r0, #0]
     movs	r0, #0
-    bl	F_08026B94
+    bl	RequestTargetSelectList
     ldr	r3, =0x000007BC
     add	r2, r4, r3
     ldr	r0, =0xFFFFFE01
@@ -202,7 +202,7 @@ F_0802503C:
     add	r1, r0, r1
     ldrh	r2, [r2, #0]
     movs	r0, #1
-    bl	F_08026B94
+    bl	RequestTargetSelectList
     ldr	r0, =EffectContext_unk_7BC_0
     add	r2, r4, r0
     ldr	r0, =0xFFFFFE01

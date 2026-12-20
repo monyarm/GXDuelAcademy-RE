@@ -399,7 +399,7 @@ F_08051298:
     lsl	r0, r0, #16
     lsr	r0, r0, #23
     movs	r1, #1
-    bl	F_08026CD0
+    bl	RequestTargetSelectEquippedMonster
 .L_skip_24:
     mov	r5, r9
     ldrb	r3, [r5, #0]

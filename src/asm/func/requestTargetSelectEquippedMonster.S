@@ -1,6 +1,6 @@
-.file "_F_08026CD0.S"
+.file "requestTargetSelectEquippedMonster.S"
 .thumb
-F_08026CD0:
+RequestTargetSelectEquippedMonster:
     push	{r4, r5, lr}
     ldr	r3, =Duelist
     ldr	r2, =0x00005641

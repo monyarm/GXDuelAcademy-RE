@@ -23,7 +23,7 @@ F_0807A3F0:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip
-    bl	F_08026614
+    bl	ProcessTargetSelectRequest
     cmp	r0, #0
     bne	.L_skip
     bl	F_0806BF38

@@ -1,6 +1,6 @@
-.file "_F_08026B94.S"
+.file "requestTargetSelectList.S"
 .thumb
-F_08026B94:
+RequestTargetSelectList:
     push	{r4, r5, r6, r7, lr}
     add	r4, r0, #0
     add	r6, r1, #0

@@ -1,6 +1,6 @@
-.file "_F_08026614.S"
+.file "processTargetSelectRequest.S"
 .thumb
-F_08026614:
+ProcessTargetSelectRequest:
     push	{r4, lr}
     ldr	r1, =Duelist
     ldr	r2, =0x00005641

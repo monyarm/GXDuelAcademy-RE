@@ -1,6 +1,6 @@
-.file "_F_08026C74.S"
+.file "requestTargetSelectCardDetails.S"
 .thumb
-F_08026C74:
+RequestTargetSelectCardDetails:
     push	{r4, r5, r6, lr}
     ldr	r4, =Duelist
     ldr	r3, =0x00005641
