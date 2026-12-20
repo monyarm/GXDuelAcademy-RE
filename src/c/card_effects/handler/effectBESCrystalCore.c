@@ -3,8 +3,8 @@
 
 s32 EffectBESCrystalCore(struct CardEffectArgs *args) {
     if ((15 & args->unk_8) == 1) {
-        if (CallCanTarget(args, args->unk_9) != 0) {
-            ChangeBattlePosition(args->player, args->unk_9, 0, 0);
+        if (CallCanTarget(args, args->target) != 0) {
+            ChangeBattlePosition(args->player, args->target, 0, 0);
             F_08018850(args->location);
         }
     }

@@ -1,6 +1,6 @@
-.file "_F_0801E168.S"
+.file "actionCardEffect.S"
 .thumb
-F_0801E168:
+ActionCardEffect:
     push	{r4, lr}
     ldr	r0, =UnkRam_020214E0
     ldrh	r1, [r0, #0]

@@ -14,8 +14,8 @@ struct CardEffectArgs
     u8 unk_3;
     u16 unk_4;
     u16 unk_6;
-    u8 unk_8;
-    u8 unk_9;
+    u8 unk_8;  /* bits 0..3: the number of targets chosen (CARD_EFFECT_ARGS_TARGET_COUNT) */
+    u8 target; /* the chosen target's location */
 };
 
 /* The 6-bit event at bits 13..18 of the first word (what triggered the effect: 2 battle
@@ -28,6 +28,8 @@ struct CardEffectArgs
 /* the effect was negated (bit 3 of unk_2: queued action 80, NegateChainLink, sets it on the chain link
    that EffectNegateActivation negates); its handler then does nothing. The code masks the byte. */
 #define CARD_EFFECT_ARGS_NEGATED(args) BIT((args)->unk_2, 3)
+/* the number of targets chosen, as the code reads it (a mask of the byte) */
+#define CARD_EFFECT_ARGS_TARGET_COUNT(args) ((args)->unk_8 & 15)
 /* unk_0_9 as the code tests it, through byte 1 */
 #define CARD_EFFECT_ARGS_UNK_0_9_IS(args, v) ((0x1E & ((u8 *)(args))[1]) == (v) << 1)
 /* unk_0_9 and the event tested together (bits 9..18) */

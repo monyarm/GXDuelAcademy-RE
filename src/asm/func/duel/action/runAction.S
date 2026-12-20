@@ -421,7 +421,7 @@ RunAction:
     bl	F_0801E01C
     b	.L_skip_2
 .L_case_54:
-    bl	F_0801E168
+    bl	ActionCardEffect
     b	.L_skip_2
 .L_case_21:
     movs	r0, #0

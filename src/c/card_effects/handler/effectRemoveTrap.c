@@ -4,9 +4,10 @@
 #include "structs/CardEffectArgs.h"
 
 s32 EffectRemoveTrap(struct CardEffectArgs *args) {
-    if (!(CARD_EFFECT_ARGS_NEGATED(args)) && (args->unk_8 & 15) == 1 && CallCanTarget(args, args->unk_9)) {
+    if (!(CARD_EFFECT_ARGS_NEGATED(args)) && CARD_EFFECT_ARGS_TARGET_COUNT(args) == 1 &&
+        CallCanTarget(args, args->target)) {
         CleanupCardActions();
-        SendCardToGraveyard(args->unk_9, (args->player & 1) << 15 | 65, args->location);
+        SendCardToGraveyard(args->target, (args->player & 1) << 15 | 65, args->location);
         ProcessCardActions();
     }
     return 0;

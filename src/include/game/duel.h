@@ -55,7 +55,7 @@ enum Action
     ACTION_SKIP_DRAW = 45,
     ACTION_SKIP_STANDBY = 46,
     ACTION_SKIP_BATTLE = 47,
-    ACTION_CARD_EFFECT = 54, /* apply a card's lasting effect: the card is the parameter (F_0801E168) */
+    ACTION_CARD_EFFECT = 54, /* apply a card's lasting effect: the card is the parameter (ActionCardEffect) */
     ACTION_CHANGE_POSITION = 57,
     ACTION_TAKE_CONTROL = 59,
     ACTION_NEGATE = 80,

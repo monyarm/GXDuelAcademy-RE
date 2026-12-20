@@ -4,14 +4,14 @@
 #include "structs/CardEffectArgs.h"
 
 s32 EffectTempStatBoost(struct CardEffectArgs *args) {
-    u8 n, idx;
+    u8 n, target;
     if (CARD_EFFECT_ARGS_NEGATED(args)) return 0;
-    n = args->unk_8 & 15;
+    n = CARD_EFFECT_ARGS_TARGET_COUNT(args);
     if (n != 1) return 0;
-    idx = args->unk_9;
-    if (CallCanTarget(args, idx)) {
-        F_0801A5BC(args->player, args->location, idx, 4);
-        QueueActionParam(args->player ? ACTION_PLAYER_1 | 3 : 3, idx);
+    target = args->target;
+    if (CallCanTarget(args, target)) {
+        F_0801A5BC(args->player, args->location, target, 4);
+        QueueActionParam(args->player ? ACTION_PLAYER_1 | 3 : 3, target);
     }
     return 0;
 }
