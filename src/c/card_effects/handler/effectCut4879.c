@@ -22,8 +22,8 @@ s32 EffectCut4879(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
             }
             v2 = 0;
             do {
-                if (F_0800E874(v3, v2) != 0) {
-                    if (F_0800E888(v3, v2) == 0) {
+                if (GetMonsterCardNumber(v3, v2) != 0) {
+                    if (IsMonsterFaceUp(v3, v2) == 0) {
                         if (args->player != 0) {
                             v4 = ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD;
                         } else {
@@ -37,7 +37,7 @@ s32 EffectCut4879(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
                         }
                         QueueActionParams(action, (u16)v2, 0);
                         v0 = *(u8 *)args;
-                        F_0801AA64((u32)(v0 << 31) >> 31, F_0800E6A0(v3, 0, v2));
+                        F_0801AA64((u32)(v0 << 31) >> 31, GetCardLocationAtSlot(v3, 0, v2));
                         if (v3 != 0) {
                             v6 = ACTION_PLAYER_1 | ACTION_UNK_58;
                         } else {

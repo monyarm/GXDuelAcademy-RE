@@ -11,7 +11,7 @@ EffectCut5246:
     bne	.L_skip
     ldrb	r0, [r1, #9]
     movs	r1, #0
-    bl	F_0800E874
+    bl	GetMonsterCardNumber
     lsl	r0, r0, #16
 .L_skip:
     movs	r0, #0

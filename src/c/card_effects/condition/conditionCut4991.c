@@ -10,8 +10,8 @@ s32 ConditionCut4991(struct CardEffectArgs *args) {
     v1 = 0;
     v0 = 1;
     do {
-        if (F_0800E874(v0 - (args->player), v1) != 0) {
-            if (F_0800E888(v0 - (args->player), v1) != 0) {
+        if (GetMonsterCardNumber(v0 - (args->player), v1) != 0) {
+            if (IsMonsterFaceUp(v0 - (args->player), v1) != 0) {
                 result = 1;
                 return result;
             }

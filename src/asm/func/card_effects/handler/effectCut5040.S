@@ -29,12 +29,12 @@ EffectCut5040:
     beq	.L_skip
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_0800E874
+    bl	GetMonsterCardNumber
     cmp	r0, #0
     beq	.L_skip
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_0800E888
+    bl	IsMonsterFaceUp
     cmp	r0, #0
     beq	.L_skip
     movs	r0, #1

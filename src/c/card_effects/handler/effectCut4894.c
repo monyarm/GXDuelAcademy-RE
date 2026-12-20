@@ -13,8 +13,8 @@ s32 EffectCut4894(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
         do {
             v1 = 0;
             do {
-                if (F_0800E874(v0, v1) != 0) {
-                    if (F_0800E888(v0, v1) != 0) {
+                if (GetMonsterCardNumber(v0, v1) != 0) {
+                    if (IsMonsterFaceUp(v0, v1) != 0) {
                         ChangeBattlePosition(v0, v1, 0, 0);
                     } else {
                         ChangeBattlePosition(v0, v1, 1, 1);

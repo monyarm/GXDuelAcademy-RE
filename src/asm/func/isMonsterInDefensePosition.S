@@ -1,8 +1,10 @@
-.file "_F_0800E830.S"
+.file "isMonsterInDefensePosition.S"
 .thumb
-F_0800E830:
+IsMonsterInDefensePosition:
     push	{lr}
-    bl	F_0800E6A0
+    add	r2, r1, #0
+    movs	r1, #0
+    bl	GetCardLocationAtSlot
     lsl	r0, r0, #24
     lsr	r2, r0, #24
     cmp	r2, #255
@@ -21,11 +23,11 @@ F_0800E830:
     mul	r0, r2
     add	r1, r1, r0
     add	r1, r1, r3
-    ldrh	r1, [r1, #36]
-    lsl	r0, r1, #17
-    lsr	r0, r0, #17
+    add	r1, #51
+    ldrb	r1, [r1, #0]
+    lsl	r0, r1, #26
+    lsr	r0, r0, #31
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     movs	r0, #0

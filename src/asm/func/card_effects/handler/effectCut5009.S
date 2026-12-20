@@ -23,22 +23,22 @@ EffectCut5009:
     movs	r4, #0
     add	r0, r7, #0
     add	r1, r6, #0
-    bl	F_0800E874
+    bl	GetMonsterCardNumber
     cmp	r0, #0
     beq	.L_skip
     add	r0, r7, #0
     add	r1, r6, #0
-    bl	F_0800E888
+    bl	IsMonsterFaceUp
     cmp	r0, #0
     beq	.L_skip
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_0800E874
+    bl	GetMonsterCardNumber
     cmp	r0, #0
     beq	.L_skip
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_0800E888
+    bl	IsMonsterFaceUp
     cmp	r0, #0
     beq	.L_skip
     ldrb	r1, [r5, #0]

@@ -66,7 +66,7 @@ F_0805376C:
     ldr	r4, =str_select_monster_to_switch_5_s_7_to
     ldrb	r0, [r5, #9]
     movs	r1, #0
-    bl	F_0800E874
+    bl	GetMonsterCardNumber
     bl	GetCardNameFromOrdId
     add	r2, r0, #0
     mov	r0, sp

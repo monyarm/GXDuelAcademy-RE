@@ -27,7 +27,7 @@ ConditionCut5099:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     add	r1, r5, #0
-    bl	F_0800E874
+    bl	GetMonsterCardNumber
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     cmp	r4, #0
@@ -36,7 +36,7 @@ ConditionCut5099:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     add	r1, r5, #0
-    bl	F_0800E888
+    bl	IsMonsterFaceUp
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r1, =card_number_to_id

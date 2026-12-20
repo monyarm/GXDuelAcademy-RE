@@ -185,7 +185,7 @@ F_0806692C:
     add	r0, r6, #0
     movs	r1, #5
     add	r2, r4, #0
-    bl	F_0800E6A0
+    bl	GetCardLocationAtSlot
     add	r3, r0, #0
     cmp	r3, #255
     beq	.L_skip_15

@@ -1,10 +1,10 @@
-.file "_F_0800E888.S"
+.file "isMonsterFaceUp.S"
 .thumb
-F_0800E888:
+IsMonsterFaceUp:
     push	{lr}
     add	r2, r1, #0
     movs	r1, #0
-    bl	F_0800E6A0
+    bl	GetCardLocationAtSlot
     lsl	r0, r0, #24
     lsr	r2, r0, #24
     cmp	r2, #255

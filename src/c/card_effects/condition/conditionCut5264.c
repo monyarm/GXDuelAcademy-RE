@@ -13,8 +13,8 @@ s32 ConditionCut5264(struct CardEffectArgs *args, u32 a1) {
                 do {
                     v1 = 0;
                     do {
-                        F_0800E874(v0, v1);
-                        F_0800E888(v0, v1);
+                        GetMonsterCardNumber(v0, v1);
+                        IsMonsterFaceUp(v0, v1);
                         v1 = v1 + 1;
                     } while (v1 <= 4);
                     v0 = v0 + 1;

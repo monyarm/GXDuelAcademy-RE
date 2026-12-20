@@ -21,7 +21,7 @@ ConditionMetamorphosis:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     add	r1, r5, #0
-    bl	F_0800E874
+    bl	GetMonsterCardNumber
     ldr	r1, =card_total_number
     ldrh	r1, [r1, #0]
     cmp	r0, r1
@@ -30,7 +30,7 @@ ConditionMetamorphosis:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     add	r1, r5, #0
-    bl	F_0800E874
+    bl	GetMonsterCardNumber
     cmp	r0, #0
     beq	.L_skip_4
     ldrb	r1, [r4, #0]

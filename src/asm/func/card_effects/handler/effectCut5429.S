@@ -36,14 +36,14 @@ EffectCut5429:
 .L_loop_3:
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_0800E874
+    bl	GetMonsterCardNumber
     ldr	r1, =card_total_number
     ldrh	r1, [r1, #0]
     cmp	r0, r1
     bgt	.L_skip_26
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_0800E874
+    bl	GetMonsterCardNumber
     cmp	r0, #0
     bne	.L_skip_27
 .L_skip_26:

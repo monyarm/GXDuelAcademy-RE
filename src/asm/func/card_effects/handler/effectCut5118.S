@@ -49,7 +49,7 @@ EffectCut5118:
     beq	.L_skip_7
     mov	r0, r8
     add	r1, r7, #0
-    bl	F_0800E874
+    bl	GetMonsterCardNumber
     ldr	r4, =EffectContext
     movs	r1, #146
     lsl	r1, r1, #4

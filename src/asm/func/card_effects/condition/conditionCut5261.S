@@ -16,12 +16,12 @@ ConditionCut5261:
 .L_loop_3:
     mov	r0, r9
     mov	r1, r8
-    bl	F_0800E874
+    bl	GetMonsterCardNumber
     cmp	r0, #0
     beq	.L_skip
     mov	r0, r9
     mov	r1, r8
-    bl	F_0800E888
+    bl	IsMonsterFaceUp
     cmp	r0, #0
     beq	.L_skip
     movs	r6, #0

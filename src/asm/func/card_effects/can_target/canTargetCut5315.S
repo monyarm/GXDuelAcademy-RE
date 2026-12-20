@@ -9,7 +9,7 @@ CanTargetCut5315:
     lsr	r5, r1, #24
     add	r0, r6, #0
     add	r1, r5, #0
-    bl	F_0800E874
+    bl	GetMonsterCardNumber
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     ldr	r0, =card_total_number
@@ -20,7 +20,7 @@ CanTargetCut5315:
     beq	.L_skip_3
     add	r0, r6, #0
     add	r1, r5, #0
-    bl	F_0800E888
+    bl	IsMonsterFaceUp
     cmp	r0, #0
     beq	.L_skip_3
     ldr	r1, =card_number_to_id
