@@ -1,10 +1,11 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
 s32 CanTargetEquip();
-s32 CanTargetMaskOfTheAccursed(s32 *a0, u16 a1) {
+s32 CanTargetMaskOfTheAccursed(struct CardEffectArgs *args, u16 target) {
     s32 v0;
-    if ((*a0 & 523776) != 152 << 7) {
-        v0 = (u16)CanTargetEquip(a0, a1, a0, a1);
+    if (!CARD_EFFECT_ARGS_IS(args, 6, 2)) {
+        v0 = (u16)CanTargetEquip(args, target, args, target);
     } else {
         v0 = 1;
     }

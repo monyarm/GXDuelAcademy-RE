@@ -1,16 +1,9 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
-struct Struct0
-{
-    union
-    {
-        u16 half;
-        u8 byte[2];
-    } field_0;
-};
-s32 CanTargetHarpiesHuntingGround(struct Struct0 *a0, u16 a1) {
-    if ((30 & a0->field_0.byte[1]) == 12 && a1 != (u32)(a0->field_0.half << 23) >> 24) {
-        return (u16)CanTargetSpellTrap(a0, a1);
+s32 CanTargetHarpiesHuntingGround(struct CardEffectArgs *args, u16 target) {
+    if (CARD_EFFECT_ARGS_UNK_0_9_IS(args, 6) && target != args->location) {
+        return (u16)CanTargetSpellTrap(args, target);
     } else {
         return 1;
     }

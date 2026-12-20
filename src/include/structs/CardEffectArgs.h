@@ -21,8 +21,14 @@ struct CardEffectArgs
 /* The 6-bit event at bits 13..18 of the first word (what triggered the effect: 2 battle
    (stateMachineBattlePhase), 7 flip, ...) straddles the u16 and unk_2, so the code reads it by
    masking the whole word: */
-#define CARD_EFFECT_EVENT_FLIP              7 /* the card was flipped (FLIP effects) */
+#define CARD_EFFECT_EVENT_FLIP              7  /* the card was flipped (FLIP effects) */
+#define CARD_EFFECT_EVENT_GRAVEYARD         14 /* sent to the Graveyard (Horn of Light; _F_080188AC) */
 #define CARD_EFFECT_ARGS_EVENT(args)        FIELD(*(u32 *)(args), 13, 6)
 #define CARD_EFFECT_ARGS_EVENT_IS(args, ev) ((*(u32 *)(args) & (0x3F << 13)) == (ev) << 13)
+/* unk_0_9 as the code tests it, through byte 1 */
+#define CARD_EFFECT_ARGS_UNK_0_9_IS(args, v) ((0x1E & ((u8 *)(args))[1]) == (v) << 1)
+/* unk_0_9 and the event tested together (bits 9..18) */
+#define CARD_EFFECT_ARGS_IS(args, unk_0_9, ev) \
+    ((*(u32 *)(args) & (0x3FF << 9)) == ((ev) << 13 | (unk_0_9) << 9))
 
 #endif
