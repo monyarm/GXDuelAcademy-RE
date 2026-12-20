@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "card_ids.h"
 
 s32 FindCardInZones(s32, s32, s32, s32, s32, s32, u8 *); /* extern */
@@ -10,7 +11,8 @@ void F_08061574(s32 arg0) {
     s32 temp_r0;
 
     spC = 0xFF;
-    temp_r0 = FindCardInZones(CARD_CHAIN_ENERGY, 0xFF, 3, 0x20, 0x106, 0, &spC);
+    temp_r0 = FindCardInZones(CARD_CHAIN_ENERGY, LOCATION_NONE, PLAYER_MASK_BOTH, ZONE_MASK_SPELL_TRAP,
+                              STATE_FACE_UP | STATE_ATTACK | STATE_UNK_8, 0, &spC);
     if ((temp_r0 > 0) && (spC != 0xFF)) {
         F_0801AAA4(arg0, spC);
         F_0801ABD0(arg0, temp_r0 * 0x1F4);
