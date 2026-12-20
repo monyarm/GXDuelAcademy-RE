@@ -14,8 +14,9 @@ struct CardEffectArgs
     u8 unk_3;
     u16 unk_4;
     u16 unk_6;
-    u8 unk_8;  /* bits 0..3: the number of targets chosen (CARD_EFFECT_ARGS_TARGET_COUNT) */
-    u8 target; /* the chosen target's location */
+    u8 unk_8;    /* bits 0..3: the number of targets chosen (CARD_EFFECT_ARGS_TARGET_COUNT) */
+    u8 target;   /* the chosen target's location */
+    u8 unk_A[2]; /* to 12 bytes: agbcc rounds struct sizes to 4 anyway (a ChainLink starts with one) */
 };
 
 /* What triggered an effect (the event field), labelled by the game itself (GetEffectEventName). The

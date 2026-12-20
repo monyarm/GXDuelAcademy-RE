@@ -114,6 +114,13 @@ def _put(path: str, text: str) -> None:
 def write(path: str = INC_PATH) -> None:
     """struct_offsets/<Struct>.inc per struct (only the changed ones rewritten, stale ones
     removed) and struct_offsets.inc including them all."""
+    # old_agbcc rounds every struct's size up to a multiple of 4 (the old ARM ABI's 32-bit
+    # structure size boundary); modern gcc, whose DWARF these offsets come from, does not. A
+    # struct of another size would lay out differently in the game's C: pad it explicitly.
+    odd = {n: v['size'] for n, v in layout().items() if v['size'] % 4}
+    if odd:
+        raise SystemExit('struct size not a multiple of 4 (agbcc would pad it): '
+                         + ', '.join(f'{n} {sz:#x}' for n, sz in sorted(odd.items())))
     os.makedirs(INC_DIR, exist_ok=True)
     texts = inc_texts()
     for s, text in texts.items():

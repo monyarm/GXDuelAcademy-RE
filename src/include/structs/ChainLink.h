@@ -8,7 +8,7 @@
 struct ChainLink
 {
     struct CardEffectArgs args;
-    u8 unk_A[7];
+    u8 unk_C[5];
     u8 unk_11_0:5;
     u8 unk_11_5:1;
     u8 unk_11_6:2;
