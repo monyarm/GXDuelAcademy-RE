@@ -918,7 +918,7 @@ F_080626DC:
     movs	r1, #24
     movs	r2, #0
     movs	r3, #0
-    bl	F_08026970
+    bl	SetTargetSelectRequest
     ldr	r2, .L_pool_85
     ldr	r4, .L_pool_86
     add	r2, r2, r4

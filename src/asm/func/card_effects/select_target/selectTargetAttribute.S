@@ -61,7 +61,7 @@ SelectTargetAttribute:
     movs	r1, #12
     movs	r2, #255
     movs	r3, #0
-    bl	F_08026970
+    bl	SetTargetSelectRequest
     b	.L_skip_8
 .L_skip_7:
     ldrb	r4, [r4, #0]
@@ -86,7 +86,7 @@ SelectTargetAttribute:
     lsr	r3, r2, #5
     movs	r1, #12
     movs	r2, #255
-    bl	F_08026970
+    bl	SetTargetSelectRequest
 .L_skip_8:
     ldr	r2, =EffectContext
     movs	r1, #248

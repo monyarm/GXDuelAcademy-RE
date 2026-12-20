@@ -121,7 +121,7 @@ EffectTimeWizard:
     movs	r1, #21
     movs	r2, #0
     movs	r3, #0
-    bl	F_08026970
+    bl	SetTargetSelectRequest
     movs	r0, #127
     b	.L_skip_3
 .L_case_9:

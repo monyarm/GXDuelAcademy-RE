@@ -23,7 +23,7 @@ F_08026A3C:
     add	r0, r5, #0
     movs	r1, #1
     add	r3, r4, #0
-    bl	F_08026970
+    bl	SetTargetSelectRequest
     pop	{r4, r5}
     pop	{r0}
     bx	r0

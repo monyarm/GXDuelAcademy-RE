@@ -1,6 +1,6 @@
-.file "_F_08026970.S"
+.file "setTargetSelectRequest.S"
 .thumb
-F_08026970:
+SetTargetSelectRequest:
     push	{r4, r5, r6, r7, lr}
     ldr	r5, =Duelist
     ldr	r4, =0x00005641

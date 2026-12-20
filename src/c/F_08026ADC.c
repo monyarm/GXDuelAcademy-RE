@@ -7,6 +7,6 @@ void F_08026ADC(u32 a0, u16 a1, u32 a2) {
     if ((((s32 *)&Duelist)[5520] & 258560) == 200 << 6) {
         p0[11043] = p0[11043] + a2;
     } else {
-        F_08026970(a0, 3, a1, (u16)a2);
+        SetTargetSelectRequest(a0, 3, a1, (u16)a2);
     }
 }

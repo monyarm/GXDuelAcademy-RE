@@ -64,7 +64,7 @@ SelectTargetCut4991:
     ldrh	r3, [r1, #0]
     movs	r1, #14
 .L_skip_10:
-    bl	F_08026970
+    bl	SetTargetSelectRequest
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14
     lsr	r1, r1, #24

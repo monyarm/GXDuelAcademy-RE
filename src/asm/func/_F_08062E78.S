@@ -485,7 +485,7 @@ F_08062E78:
     movs	r1, #21
     movs	r2, #0
     movs	r3, #0
-    bl	F_08026970
+    bl	SetTargetSelectRequest
     ldr	r1, [r7, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24

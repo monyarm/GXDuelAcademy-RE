@@ -111,7 +111,7 @@ SelectTargetScrollOfBewitchment:
     ldrb	r3, [r3, #0]
     lsr	r3, r3, #5
     movs	r1, #12
-    bl	F_08026970
+    bl	SetTargetSelectRequest
 .L_skip_29:
     ldr	r2, [r6, #0]
     lsl	r1, r2, #14

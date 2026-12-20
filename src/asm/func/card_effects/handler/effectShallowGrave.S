@@ -168,7 +168,7 @@ EffectShallowGrave:
     lsr	r2, r2, #17
     lsr	r3, r3, #24
     movs	r1, #17
-    bl	F_08026970
+    bl	SetTargetSelectRequest
     movs	r0, #126
     b	.L_skip_8
     .ltorg
