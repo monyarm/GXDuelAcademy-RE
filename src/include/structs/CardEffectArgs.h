@@ -12,8 +12,9 @@ struct CardEffectArgs
     u16 unk_0_13:3; /* the low bits of the event (CARD_EFFECT_ARGS_EVENT) */
     u8 unk_2;       /* bits 0..2: the high bits of the event; bit 3: negated (CARD_EFFECT_ARGS_NEGATED) */
     u8 unk_3;
-    u16 unk_4;
-    u16 unk_6;
+    u16 unk_4;   /* event-dependent payload: location for DestroySummoned, LP amount for GainLpOnBattleDamage,
+                  packed [player, slot] for Cut4657, or the first operand for the event's trigger */
+    u16 unk_6;   /* second event-dependent payload: location for SasukeSamurai4 and MechaDogMarron */
     u8 unk_8;    /* bits 0..3: the number of targets chosen (CARD_EFFECT_ARGS_TARGET_COUNT) */
     u8 target;   /* the chosen target's location */
     u8 unk_A[2]; /* to 12 bytes: agbcc rounds struct sizes to 4 anyway (a ChainLink starts with one) */

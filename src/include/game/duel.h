@@ -22,6 +22,12 @@ enum CardDestination
     CARD_DESTINATION_DECK = 16,
 };
 
+/* extra low bits of SendCardToGraveyard's flags (combined with CardDestination) */
+enum CardMoveFlag
+{
+    CARD_MOVE_DESTROYED = 0x40, /* a destruction: DestroyCard and effects that destroy then move */
+};
+
 /* the zones of a duelist's field and piles (DuelCard.zone); the field zones are slot ranges
    of TargetSelect: monsters 0..4, Spell/Trap 5..9, field 10 */
 enum Zone
