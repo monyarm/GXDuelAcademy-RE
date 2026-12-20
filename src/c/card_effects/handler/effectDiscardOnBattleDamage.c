@@ -5,7 +5,7 @@
 
 s32 EffectDiscardOnBattleDamage(struct CardEffectArgs *args) {
     s32 v0;
-    if (EffectContext.handler_step != 128) {
+    if (EffectContext.handler_step != EFFECT_HANDLER_STEP_START) {
         v0 = 0;
     } else {
         F_08026ADC(OPPONENT(args->player), 1, 1);

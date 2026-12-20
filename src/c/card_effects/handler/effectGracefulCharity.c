@@ -5,7 +5,7 @@
 s32 EffectGracefulCharity(struct CardEffectArgs *args, u32 a1) {
     if (!CARD_EFFECT_ARGS_NEGATED(args)) {
         if (EffectContext.handler_step != 127) {
-            if (EffectContext.handler_step == 128) {
+            if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
                 if (ConditionCanDraw(args, a1) != 0) {
                     DrawCards(args->player, 3);
                     return 127;

@@ -9,7 +9,7 @@ s32 SelectTargetFlip(struct CardEffectArgs *args, s32 target) {
     if (CARD_EFFECT_ARGS_EVENT_IS(args, CARD_EFFECT_EVENT_FLIP_SUMMONED)) {
         result = (u16)SelectTargetOpponentMonster(args, target);
     } else {
-        args->unk_8 = (s8)args->unk_8 & -0x10;
+        CARD_EFFECT_ARGS_CLEAR_TARGET_COUNT(args);
         result = 1;
     }
     return result;

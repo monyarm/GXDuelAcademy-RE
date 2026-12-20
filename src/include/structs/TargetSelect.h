@@ -36,9 +36,7 @@ struct TargetSelect
     u8 unk_38[0xC];
     u8 unk_44;
     u8 unk_45[1];
-    u16 unk_46_0:7;
-    u16 unk_46_7:1;
-    u16 unk_46_8:8;
+    u16 unk_46; /* tested as a whole word by EffectSasukeSamurai4 */
     u16 unk_48;
     u8 unk_4A[0xC];
     u16 unk_56_0:8;

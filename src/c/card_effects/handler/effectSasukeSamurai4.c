@@ -5,23 +5,22 @@
 #include "structs/EffectContext.h"
 #include "structs/Duelist.h"
 
-struct E
-{
-    u8 pad[0x7C6];
-    u8 f;
-};
-struct P
+/* old_agbcc emits the Duelist base and 0x5656 as two pool words for a struct member;
+   pointer arithmetic folds them into one. The address is TargetSelect.unk_46. */
+struct DuelistOverlay
 {
     u8 pad[0x5656];
-    u16 f;
+    u16 target_select_unk_46;
 };
+
 s32 EffectSasukeSamurai4(struct CardEffectArgs *args) {
     if (!CARD_EFFECT_ARGS_NEGATED(args)) {
-        if (((struct E *)&EffectContext)->f == 128) {
+        if (EffectContext.handler_step == 128) {
             F_08026970(args->player, 21, 0, 0);
             return 127;
         }
-        if (((struct P *)&Duelist)->f) DestroyCard(args->player, args->unk_6, args->location);
+        if (((struct DuelistOverlay *)&Duelist)->target_select_unk_46)
+            DestroyCard(args->player, args->unk_6, args->location);
     }
     return 0;
 }

@@ -3,6 +3,14 @@
 
 #include "structs/ChainLink.h"
 
+/* values of EffectContext.handler_step: the dispatchers set 128 for the first call of a
+   handler; it returns the next step (0 ends the handler) */
+enum EffectHandlerStep
+{
+    EFFECT_HANDLER_STEP_DONE = 0,
+    EFFECT_HANDLER_STEP_START = 128,
+};
+
 /* fields unk_<offset>[_<bit>] until named.  The code reaches up to +0x918 through this
    base; the RAM after it (0x02020620..) is used through other names. */
 struct EffectContext

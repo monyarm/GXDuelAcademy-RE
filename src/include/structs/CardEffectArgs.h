@@ -54,6 +54,8 @@ enum CardEffectEvent
 #define CARD_EFFECT_ARGS_NEGATED(args) BIT((args)->unk_2, 3)
 /* the number of targets chosen, as the code reads it (a mask of the byte) */
 #define CARD_EFFECT_ARGS_TARGET_COUNT(args) ((args)->unk_8 & 15)
+/* clear the low target-count nibble, as the flip-select handlers write it */
+#define CARD_EFFECT_ARGS_CLEAR_TARGET_COUNT(args) ((args)->unk_8 = (s8)(args)->unk_8 & -0x10)
 /* the player bit as the code tests it, through byte 0 */
 #define CARD_EFFECT_ARGS_PLAYER(args) (((u8 *)(args))[0] & 1)
 /* the same bit shifted out of byte 0; needed where old_agbcc must keep the ldrb/lsls/lsrs shape */

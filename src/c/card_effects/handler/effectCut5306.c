@@ -8,7 +8,7 @@
 
 s32 EffectCut5306(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
     s32 action;
-    if (EffectContext.handler_step == 128) {
+    if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
         if ((s32)CountEffectCandidates(args->player, CARD_ORD_5306, 0, a3) > 0) {
             if (ConditionCanActivate(args, a1)) {
                 if (HasEmptyFieldSlots(args->player)) {
