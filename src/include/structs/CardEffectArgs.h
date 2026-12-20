@@ -54,6 +54,8 @@ enum CardEffectEvent
 #define CARD_EFFECT_ARGS_NEGATED(args) BIT((args)->unk_2, 3)
 /* the number of targets chosen, as the code reads it (a mask of the byte) */
 #define CARD_EFFECT_ARGS_TARGET_COUNT(args) ((args)->unk_8 & 15)
+/* the player bit as the code tests it, through byte 0 */
+#define CARD_EFFECT_ARGS_PLAYER(args) ((u8 *)(args))[0]
 /* unk_0_9 as the code tests it, through byte 1 */
 #define CARD_EFFECT_ARGS_UNK_0_9_IS(args, v) ((0x1E & ((u8 *)(args))[1]) == (v) << 1)
 /* unk_0_9 and the event tested together (bits 9..18) */

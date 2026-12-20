@@ -1,13 +1,14 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
-s32 EffectGranadora(u8 *a0) {
+s32 EffectGranadora(struct CardEffectArgs *args) {
     s32 v0;
-    if (BIT(a0[2], 3) == 0) {
-        v0 = (u32)(a0[1] << 27) >> 28;
+    if (CARD_EFFECT_ARGS_NEGATED(args) == 0) {
+        v0 = args->unk_0_9;
         if (v0 != 3) {
-            if (v0 == 4) InflictDamage((u32)(*a0 << 31) >> 31, 2000);
+            if (v0 == 4) InflictDamage(args->player, 2000);
         } else {
-            GainLifePoints((u32)(*a0 << 31) >> 31, 1000);
+            GainLifePoints(args->player, 1000);
         }
     }
     return 0;
