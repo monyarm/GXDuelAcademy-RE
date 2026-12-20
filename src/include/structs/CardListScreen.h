@@ -4,7 +4,7 @@
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct CardListScreen
 {
-    u16 unk_0[3][32][32]; /* three 32x32 BG screen maps (u16 cells); the code writes single cells */
+    u16 bg_maps[3][32][32]; /* three 32x32 BG screen maps (u16 cells); the code writes single cells */
     u32 unk_1800;
     u32 unk_1804_0:2;
     u32 unk_1804_2:16;
@@ -21,7 +21,7 @@ struct CardListScreen
     u32 unk_1814;
     u8 unk_1818_0:1;
     u8 unk_1818_1:7;
-    u8 unk_1819[0x3];
+    u8 unk_1819[3];
     u32 unk_181C_0:2;
     u32 unk_181C_2:1;
     u32 unk_181C_3:3;
@@ -54,28 +54,28 @@ struct CardListScreen
     u8 unk_18E4_0:1;
     u8 unk_18E4_1:1;
     u8 unk_18E4_2:6;
-    u8 unk_18E5[0x1];
+    u8 unk_18E5[1];
     u16 unk_18E6;
     u16 unk_18E8_0:16;
     u8 unk_18EA_0:4;
     u8 unk_18EA_4:4;
-    u8 unk_18EB[0x1];
+    u8 unk_18EB[1];
     u16 unk_18EC;
     u16 unk_18EE_0:4;
     u16 unk_18EE_4:12;
     u8 unk_18F0_0:2;
     u8 unk_18F0_2:6;
-    u8 unk_18F1[0x3];
+    u8 unk_18F1[3];
     u32 unk_18F4;
     u8 unk_18F8_0:4;
     u8 unk_18F8_4:4;
     u8 unk_18F9;
-    u8 unk_18FA[0x7];
+    u8 unk_18FA[7];
     u8 unk_1901;
     u8 unk_1902_0:8;
     u8 unk_1903_0:2;
     u8 unk_1903_2:6;
-    u8 unk_1904[0x4];
+    u8 unk_1904[4];
 }; /* size 0x1908 */
 
 extern struct CardListScreen CardListScreen;

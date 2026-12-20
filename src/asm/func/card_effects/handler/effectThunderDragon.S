@@ -16,7 +16,7 @@ EffectThunderDragon:
     b	.L_skip_2
 .L_skip:
     ldr	r4, =EffectContext
-    ldr	r3, =EffectContext_unk_7C6
+    ldr	r3, =EffectContext_handler_step
     add	r2, r4, r3
     ldrb	r0, [r2, #0]
     cmp	r0, #127

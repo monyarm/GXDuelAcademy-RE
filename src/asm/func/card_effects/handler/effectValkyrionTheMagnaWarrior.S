@@ -20,7 +20,7 @@ EffectValkyrionTheMagnaWarrior:
 .L_skip:
     ldr	r2, =EffectContext
     mov	r8, r2
-    ldr	r4, =EffectContext_unk_7C6
+    ldr	r4, =EffectContext_handler_step
     add	r4, r8
     ldrb	r0, [r4, #0]
     cmp	r0, #127

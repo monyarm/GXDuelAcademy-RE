@@ -17,7 +17,7 @@ EffectWidespreadRuin:
     b	.L_skip_2
 .L_skip:
     ldr	r2, =EffectContext
-    ldr	r3, =EffectContext_unk_7C6
+    ldr	r3, =EffectContext_handler_step
     add	r0, r2, r3
     ldrb	r0, [r0, #0]
     cmp	r0, #120
@@ -112,7 +112,7 @@ EffectWidespreadRuin:
     lsl	r5, r5, #4
     add	r1, r0, r5
     strh	r6, [r1, #0]
-    ldr	r1, =EffectContext_unk_7C6
+    ldr	r1, =EffectContext_handler_step
     add	r0, r0, r1
     movs	r1, #120
     strb	r1, [r0, #0]

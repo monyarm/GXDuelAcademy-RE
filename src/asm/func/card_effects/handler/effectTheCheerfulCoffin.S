@@ -12,7 +12,7 @@ EffectTheCheerfulCoffin:
     b	.L_skip_2
 .L_skip:
     ldr	r6, =EffectContext
-    ldr	r0, =EffectContext_unk_7C6
+    ldr	r0, =EffectContext_handler_step
     add	r2, r6, r0
     ldrb	r0, [r2, #0]
     cmp	r0, #126

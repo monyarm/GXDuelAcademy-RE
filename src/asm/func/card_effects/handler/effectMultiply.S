@@ -13,7 +13,7 @@ EffectMultiply:
     cmp	r0, #0
     beq	.L_skip
     ldr	r6, =EffectContext
-    ldr	r0, =EffectContext_unk_7C6
+    ldr	r0, =EffectContext_handler_step
     add	r5, r6, r0
     ldrb	r0, [r5, #0]
     cmp	r0, #127
@@ -93,7 +93,7 @@ EffectMultiply:
     b	.L_skip_7
 .L_skip_6:
     ldr	r1, =EffectContext
-    ldr	r2, =EffectContext_unk_7C6
+    ldr	r2, =EffectContext_handler_step
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     sub	r0, #124

@@ -59,7 +59,7 @@ EffectLockCardType:
     str	r0, [sp, #8]
     cmp	r0, #1
     ble	.L_loop_2
-    ldr	r1, =EffectContext_unk_7C6
+    ldr	r1, =EffectContext_handler_step
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127

@@ -160,11 +160,11 @@ F_080AF904:
     cmp	r7, #22
     beq	.L_skip_10
     ldr	r1, =CardListScreen
-    ldr	r0, =CardListScreen_unk_0 + 0xC9E
+    ldr	r0, =CardListScreen_bg_maps + 0xC9E
     add	r2, r1, r0
     ldr	r0, =0x000090A6
     strh	r0, [r2, #0]
-    ldr	r2, =CardListScreen_unk_0 + 0xCDE
+    ldr	r2, =CardListScreen_bg_maps + 0xCDE
     add	r1, r1, r2
     add	r0, #1
     strh	r0, [r1, #0]
@@ -430,9 +430,9 @@ F_080AF904:
     movs	r2, #0
     ldr	r0, =CardListScreen
     movs	r3, #0
-    ldr	r4, =CardListScreen_unk_0 + 0xC0C
+    ldr	r4, =CardListScreen_bg_maps + 0xC0C
     add	r1, r0, r4
-    ldr	r6, =CardListScreen_unk_0 + 0xC4C
+    ldr	r6, =CardListScreen_bg_maps + 0xC4C
     add	r0, r0, r6
 .L_loop_4:
     strh	r3, [r1, #0]

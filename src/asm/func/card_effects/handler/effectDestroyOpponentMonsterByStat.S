@@ -18,7 +18,7 @@ EffectDestroyOpponentMonsterByStat:
 .L_skip:
     ldr	r2, =EffectContext
     mov	sl, r2
-    ldr	r0, =EffectContext_unk_7C6
+    ldr	r0, =EffectContext_handler_step
     add	r0, sl
     ldrb	r5, [r0, #0]
     cmp	r5, #120

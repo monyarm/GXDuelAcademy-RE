@@ -16,7 +16,7 @@ EffectCut5133:
     b	.L_skip_3
 .L_skip_2:
     ldr	r0, =EffectContext
-    ldr	r3, =EffectContext_unk_7C6
+    ldr	r3, =EffectContext_handler_step
     add	r2, r0, r3
     ldrb	r1, [r2, #0]
     add	r0, r1, #0

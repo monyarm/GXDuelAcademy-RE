@@ -7,11 +7,11 @@ void CreateQuestion(u32 a0) {
     if (a0 != 0) {
         StrCopy(&UnkRam_020278D1, a0);
     } else {
-        PromptState.unk_1[0][0] = a0;
+        PromptState.lines[0][0] = a0;
     }
-    PromptState.unk_1[1][0] = 0;
-    PromptState.unk_1[2][0] = 0;
-    PromptState.unk_1[3][0] = 0;
+    PromptState.lines[1][0] = 0;
+    PromptState.lines[2][0] = 0;
+    PromptState.lines[3][0] = 0;
     PromptState.unk_802 = 7;
     PromptState.unk_801 = 0;
     ((u8 *)&PromptState)[2054] = 0;

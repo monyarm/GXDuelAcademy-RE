@@ -9,7 +9,7 @@ EffectMultiplicationOfAnts:
     cmp	r0, #0
     bne	.L_skip
     ldr	r1, =EffectContext
-    ldr	r5, =EffectContext_unk_7C6
+    ldr	r5, =EffectContext_handler_step
     add	r3, r1, r5
     ldrb	r0, [r3, #0]
     add	r4, r1, #0

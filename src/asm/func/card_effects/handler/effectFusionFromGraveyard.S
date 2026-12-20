@@ -30,7 +30,7 @@ EffectFusionFromGraveyard:
     b	.L_fail
 .L_not_flagged:
     ldr	r1, =EffectContext
-    ldr	r3, =EffectContext_unk_7C6       @ current step
+    ldr	r3, =EffectContext_handler_step       @ current step
     add	r0, r1, r3
     ldrb	r0, [r0, #0]
     sub	r0, #98               @ steps 98..128

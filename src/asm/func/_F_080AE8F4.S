@@ -55,7 +55,7 @@ F_080AE8F4:
     movs	r3, #11
     movs	r1, #0
     movs	r5, #9
-    ldr	r4, =CardListScreen_unk_0 + 0x914
+    ldr	r4, =CardListScreen_bg_maps + 0x914
     add	r0, r2, r4
 .L_loop:
     strh	r1, [r0, #0]

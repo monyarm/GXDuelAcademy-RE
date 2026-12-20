@@ -9,7 +9,7 @@ EffectCobraJar:
     cmp	r0, #0
     bne	.L_skip
     ldr	r6, =EffectContext
-    ldr	r0, =EffectContext_unk_7C6
+    ldr	r0, =EffectContext_handler_step
     add	r7, r6, r0
     ldrb	r0, [r7, #0]
     add	r2, r6, #0

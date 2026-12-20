@@ -11,14 +11,14 @@ struct CardListEntry
 /* One of the two lists (CARD_LIST_HALF_SIZE; the index is CardListData.unk_E188 bits 15..18) */
 struct CardListHalf
 {
-    struct CardListEntry unk_0[1200]; /* count at unk_70BE_0 (_F_0800B6E8) */
-    u16 unk_12C0[10];                 /* _F_080AAA5C clears it (FastClearMemory, 20 bytes) */
+    struct CardListEntry entries[1200]; /* count at unk_70BE_0 (_F_0800B6E8) */
+    u16 unk_12C0[10];                   /* _F_080AAA5C clears it (FastClearMemory, 20 bytes) */
     u16 unk_12D4[10];
     u16 unk_12E8[10][1200]; /* _F_08088B58: k * 0x960 + 0x12E8 */
     u16 unk_70A8[10];
     u8 unk_70BC_0:4;
     u8 unk_70BC_4:4;
-    u8 unk_70BD[0x1];
+    u8 unk_70BD[1];
     u16 unk_70BE_0:10;
     u16 unk_70BE_10:6;
     u32 unk_70C0_0:12;
@@ -34,12 +34,12 @@ struct CardListData
     u32 unk_E188_11:8;
     u32 unk_E188_19:13;
     u16 unk_E18C;
-    u8 unk_E18E[0x2];
+    u8 unk_E18E[2];
     u32 unk_E190;
     u8 unk_E194;
     u8 unk_E195;
     u8 unk_E196;
-    u8 unk_E197[0x1];
+    u8 unk_E197[1];
     u16 unk_E198;
     u16 unk_E19A;
 }; /* size 0xE19C */

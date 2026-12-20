@@ -15,7 +15,7 @@ struct TextState
     u16 unk_E_10:6;
     u8 unk_10_0:1;
     u8 unk_10_1:7;
-    u8 unk_11[0x3];
+    u8 unk_11[3];
     u32 unk_14;
     u32 unk_18;
     u32 unk_1C;
@@ -27,26 +27,26 @@ struct TextState
     u16 unk_2A;
     u8 unk_2C_0:1;
     u8 unk_2C_1:7;
-    u8 unk_2D[0x2];
+    u8 unk_2D[2];
     u8 unk_2F;
     u8 unk_30;
     u8 unk_31_0:1;
     u8 unk_31_1:7;
-    u8 unk_32[0x4];
+    u8 unk_32[4];
     u8 unk_36;
-    u8 unk_37[0x1];
+    u8 unk_37[1];
     u8 unk_38;
-    u8 unk_39[0x3];
+    u8 unk_39[3];
     u8 unk_3C;
     u8 unk_3D[0xEC3];
     u32 unk_F00;
-    u8 unk_F04[0x5];
+    u8 unk_F04[5];
     u8 unk_F09_0:4;
     u8 unk_F09_4:2;
     u8 unk_F09_6:2;
     u8 unk_F0A[0x3126];
     u16 unk_4030;
-    u8 unk_4032[0x2];
+    u8 unk_4032[2];
 }; /* size 0x4034 */
 
 extern struct TextState TextState;

@@ -9,7 +9,7 @@ struct DuelCard
 {
     u16 card:15; /* card number (card_number_to_id / card_stats index) */
     u16 unk_0_15:1;
-    u8 unk_2[0x2];
+    u8 unk_2[2];
     s32 atk;
     s32 def;
     u32 race:5;      /* races.csv code (21 trap, 22 spell) */
@@ -25,7 +25,7 @@ struct DuelCard
     u8 unk_10_0:2; /* written with unk_C_30 as one 4-bit counter (_F_0801C8BC; EffectDestroyAtEndPhase) */
     u8 unk_10_2:3; /* _F_0801C92C writes, _F_0801D7DC / _F_0801FC5C read */
     u8 unk_10_5:3;
-    u8 unk_11[0x3];
+    u8 unk_11[3];
     u16 effect_value; /* per-card effect memory: Homunculus's chosen attribute, 0xFFFF for Copycat (_F_0800FA38) */
     u8 turn_counter;   /* turns on the field (EffectWaveMotionCannon, Destiny Board) */
     u8 spell_counters; /* ConditionThreeSpellCounters, CostRemoveSpellCounters */
@@ -36,7 +36,7 @@ struct DuelCard
     u8 unk_1A_4:4;
     u8 unk_1B;
     u16 linked_by[16]; /* cards linked to this one: card-location byte | kind << 8 (_F_0800ED68) */
-    u32 unk_3C[5];     /* flag bitset: TestCardFlag test, SetCardFlag set, ClearCardFlag clear */
+    u32 flags[5];      /* TestCardFlag / SetCardFlag / ClearCardFlag */
 }; /* size 0x50 */
 
 #endif

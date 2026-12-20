@@ -7,21 +7,21 @@
 struct SfxSlot
 {
     u32 unk_0;
-    u8 unk_4[0x4];
+    u8 unk_4[4];
     u16 unk_8;
-    u8 unk_A[0x2];
+    u8 unk_A[2];
     u16 unk_C;
-    s16 unk_E; /* sound id (StartSfx compares it) */
-    u8 unk_10[0x4];
+    s16 sound;
+    u8 unk_10[4];
     u16 unk_14;
     u16 unk_16;
-    u8 unk_18[0x2];
+    u8 unk_18[2];
     u16 unk_1A;
     u8 unk_1C;
     u8 unk_1D;
     u8 unk_1E;
     u8 unk_1F_0:7;
-    u8 unk_1F_7:1; /* slot in use */
+    u8 active:1;
     u8 unk_20;
     u8 unk_21;
     u8 unk_22;

@@ -15,16 +15,16 @@ struct PdaScreen
     u16 unk_E;
     u8 unk_10_0:4;
     u8 unk_10_4:4;
-    u8 unk_11[0x1];
+    u8 unk_11[1];
     u16 unk_12;
     u32 unk_14;
-    u8 unk_18[0x8];
+    u8 unk_18[8];
     u8 unk_20_0:2;
     u8 unk_20_2:6;
     u8 unk_21[0xF];
     u8 unk_30_0:3;
     u8 unk_30_3:5;
-    u8 unk_31[0x1];
+    u8 unk_31[1];
     u16 unk_32;
     u16 unk_34;
     u8 unk_36[0xA];
@@ -36,7 +36,7 @@ struct PdaScreen
     u8 unk_57_0:8;
     u8 unk_58_0:2;
     u8 unk_58_2:6;
-    u8 unk_59[0x7];
+    u8 unk_59[7];
     u8 unk_60;
     u8 unk_61_0:1;
     u8 unk_61_1:7;
@@ -48,7 +48,7 @@ struct PdaScreen
     u16 unk_74;
     u16 unk_76;
     u16 unk_78;
-    u8 unk_7A[0x2];
+    u8 unk_7A[2];
     u32 unk_7C;
     u32 unk_80;
     u32 unk_84;

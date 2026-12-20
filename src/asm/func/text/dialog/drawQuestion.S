@@ -57,7 +57,7 @@ DrawQuestion:
     add	r0, r4, r3
     strh	r1, [r0, #0]
     add	r1, r7, #1
-    ldr	r0, =PromptState_unk_1 + 0x200
+    ldr	r0, =PromptState_lines + 0x200
     add	r2, r4, r0
     movs	r0, #20
     bl	F_08095004
@@ -80,7 +80,7 @@ DrawQuestion:
     add	r0, r4, r2
     strh	r1, [r0, #0]
     add	r1, r7, #1
-    ldr	r3, =PromptState_unk_1 + 0x200
+    ldr	r3, =PromptState_lines + 0x200
     add	r2, r4, r3
     movs	r0, #20
     bl	F_08095004
@@ -105,7 +105,7 @@ DrawQuestion:
     add	r0, r4, r2
     strh	r1, [r0, #0]
     add	r1, r7, #1
-    ldr	r3, =PromptState_unk_1 + 0x200
+    ldr	r3, =PromptState_lines + 0x200
     add	r2, r4, r3
     movs	r0, #20
     bl	F_08095004
@@ -117,7 +117,7 @@ DrawQuestion:
     add	r0, r4, r2
     strh	r1, [r0, #0]
     add	r1, r7, #1
-    ldr	r3, =PromptState_unk_1 + 0x400
+    ldr	r3, =PromptState_lines + 0x400
     add	r2, r4, r3
     movs	r0, #20
     bl	F_08095004

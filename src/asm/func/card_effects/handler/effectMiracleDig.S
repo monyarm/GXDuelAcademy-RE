@@ -9,7 +9,7 @@ EffectMiracleDig:
     cmp	r0, #0
     bne	.L_skip
     ldr	r5, =EffectContext
-    ldr	r0, =EffectContext_unk_7C6
+    ldr	r0, =EffectContext_handler_step
     add	r4, r5, r0
     ldrb	r0, [r4, #0]
     cmp	r0, #126

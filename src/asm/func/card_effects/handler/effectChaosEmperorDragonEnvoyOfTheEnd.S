@@ -8,7 +8,7 @@ EffectChaosEmperorDragonEnvoyOfTheEnd:
     push	{r5, r6, r7}
     mov	r8, r0
     ldr	r4, =EffectContext
-    ldr	r1, =EffectContext_unk_7C6
+    ldr	r1, =EffectContext_handler_step
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127

@@ -69,7 +69,7 @@ EffectArrangeDeckTop:
     lsr	r5, r0, #25
 .L_skip_6:
     ldr	r0, =EffectContext
-    ldr	r4, =EffectContext_unk_7C6
+    ldr	r4, =EffectContext_handler_step
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
     cmp	r0, #126

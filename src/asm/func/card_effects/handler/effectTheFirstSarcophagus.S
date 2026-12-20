@@ -37,7 +37,7 @@ EffectTheFirstSarcophagus:
     mov	r2, r8
     sub	r7, r0, r2
     ldr	r0, =EffectContext
-    ldr	r1, =EffectContext_unk_7C6
+    ldr	r1, =EffectContext_handler_step
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     sub	r0, #118

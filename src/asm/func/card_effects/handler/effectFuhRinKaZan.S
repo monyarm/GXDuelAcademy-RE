@@ -17,7 +17,7 @@ EffectFuhRinKaZan:
     b	.L_case_2
 .L_skip_8:
     ldr	r1, =EffectContext
-    ldr	r3, =EffectContext_unk_7C6
+    ldr	r3, =EffectContext_handler_step
     add	r0, r1, r3
     ldrb	r0, [r0, #0]
     sub	r0, #100
@@ -169,7 +169,7 @@ EffectFuhRinKaZan:
     movs	r1, #2
     strh	r1, [r0, #0]
     ldr	r2, =EffectContext
-    ldr	r4, =EffectContext_unk_7C6
+    ldr	r4, =EffectContext_handler_step
     add	r1, r2, r4
     ldrb	r0, [r1, #0]
     sub	r0, #1

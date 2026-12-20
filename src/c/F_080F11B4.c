@@ -6,7 +6,7 @@ extern u8 UnkRam_03000D6C[];
 
 void F_080F11B4(s32 a0, u32 a1) {
     StartSfx(a0);
-    SoundDriver_[0x388] = a1 & 3;
+    SoundDriver.unk_388 = a1 & 3;
 }
 
 void F_080F11D4(s32 a0, u32 a1, u32 a2);

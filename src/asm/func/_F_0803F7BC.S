@@ -8,7 +8,7 @@ F_0803F7BC:
     add	r6, r1, #0
     ldr	r0, =EffectContext
     mov	r8, r0
-    ldr	r0, =EffectContext_unk_7C6
+    ldr	r0, =EffectContext_handler_step
     add	r0, r8
     ldrb	r5, [r0, #0]
     cmp	r5, #128
@@ -82,7 +82,7 @@ F_0803F7BC:
     ldr	r2, [r1, #0]
     movs	r1, #0
     bl	CallFunctionBxR2
-    ldr	r1, =EffectContext_unk_7C6
+    ldr	r1, =EffectContext_handler_step
     add	r4, r4, r1
     strb	r0, [r4, #0]
     lsl	r0, r0, #24

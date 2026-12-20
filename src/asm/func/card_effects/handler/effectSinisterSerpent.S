@@ -5,7 +5,7 @@ EffectSinisterSerpent:
     sub	sp, #128
     add	r6, r0, #0
     ldr	r0, =EffectContext
-    ldr	r1, =EffectContext_unk_7C6
+    ldr	r1, =EffectContext_handler_step
     add	r2, r0, r1
     ldrb	r1, [r2, #0]
     add	r5, r1, #0

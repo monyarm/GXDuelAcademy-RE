@@ -7,10 +7,10 @@ struct TargetSelect
     u8 unk_0
         [2]
         [11]; /* per player: 5 monster, 5 spell/trap, 1 field zone; card-location bytes (player * 11 + zone) */
-    u8 unk_16[0x2];
+    u8 unk_16[2];
     u8 unk_18_0:1;
     u8 unk_18_1:7;
-    u8 unk_19[0x3];
+    u8 unk_19[3];
     u16 unk_1C_0:16;
     u8 unk_1E_0:1;
     u8 unk_1E_1:7;
@@ -26,7 +26,7 @@ struct TargetSelect
     u32 unk_28_15:8;
     u32 unk_28_23:9;
     u8 unk_2C;
-    u8 unk_2D[0x3];
+    u8 unk_2D[3];
     u32 unk_30_0:12;
     u32 unk_30_12:6;
     u32 unk_30_18:14;
@@ -35,7 +35,7 @@ struct TargetSelect
     u16 unk_36;
     u8 unk_38[0xC];
     u8 unk_44;
-    u8 unk_45[0x1];
+    u8 unk_45[1];
     u16 unk_46_0:7;
     u16 unk_46_7:1;
     u16 unk_46_8:8;
@@ -49,7 +49,7 @@ struct TargetSelect
     u16 unk_5C_0:6;
     u16 unk_5C_6:2;
     u16 unk_5C_8:8;
-    u8 unk_5E[0x2];
+    u8 unk_5E[2];
 }; /* size 0x60 */
 
 extern struct TargetSelect TargetSelect;

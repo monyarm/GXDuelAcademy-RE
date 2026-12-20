@@ -14,7 +14,7 @@ EffectEmblemOfDragonDestroyer:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
-    ldr	r3, =EffectContext_unk_7C6
+    ldr	r3, =EffectContext_handler_step
     add	r0, r0, r3
     ldrb	r6, [r0, #0]
     cmp	r6, #126

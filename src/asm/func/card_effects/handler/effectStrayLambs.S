@@ -9,7 +9,7 @@ EffectStrayLambs:
     cmp	r0, #0
     bne	.L_skip
     ldr	r5, =EffectContext
-    ldr	r0, =EffectContext_unk_7C6
+    ldr	r0, =EffectContext_handler_step
     add	r6, r5, r0
     ldrb	r0, [r6, #0]
     add	r2, r5, #0

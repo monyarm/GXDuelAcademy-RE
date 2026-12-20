@@ -47,7 +47,7 @@ EffectDestinyBoard:
     ldr	r1, =0x00001497
     add	r7, r0, r1
     ldr	r0, =EffectContext
-    ldr	r2, =EffectContext_unk_7C6
+    ldr	r2, =EffectContext_handler_step
     add	r0, r0, r2
     ldrb	r2, [r0, #0]
     cmp	r2, #127

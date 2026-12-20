@@ -17,7 +17,7 @@ EffectMorphingJar2:
     b	.L_skip_2
 .L_skip:
     ldr	r1, =EffectContext
-    ldr	r2, =EffectContext_unk_7C6
+    ldr	r2, =EffectContext_handler_step
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     sub	r0, #122
@@ -196,7 +196,7 @@ EffectMorphingJar2:
     ldr	r5, =0x000007C9
     add	r0, r1, r5
     strb	r2, [r0, #0]
-    ldr	r0, =EffectContext_unk_7C6
+    ldr	r0, =EffectContext_handler_step
     add	r1, r1, r0
     ldrb	r0, [r1, #0]
     sub	r0, #1

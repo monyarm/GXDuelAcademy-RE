@@ -19,7 +19,7 @@ EffectOnSummonedPair:
 .L_skip:
     ldr	r3, =EffectContext
     mov	r9, r3
-    ldr	r0, =EffectContext_unk_7C6
+    ldr	r0, =EffectContext_handler_step
     add	r0, r9
     ldrb	r0, [r0, #0]
     cmp	r0, #127

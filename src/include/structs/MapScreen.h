@@ -27,14 +27,14 @@ struct MapScreen
     u8 unk_2B;
     u8 unk_2C_0:1;
     u8 unk_2C_1:7;
-    u8 unk_2D[0x7];
+    u8 unk_2D[7];
     u16 unk_34;
     u16 unk_36;
     u16 unk_38;
     u16 unk_3A;
-    u8 unk_3C[0x2];
+    u8 unk_3C[2];
     u8 unk_3E;
-    u8 unk_3F[0x1];
+    u8 unk_3F[1];
     u32 unk_40;
     u8 unk_44_0:1;
     u8 unk_44_1:7;
@@ -44,7 +44,7 @@ struct MapScreen
     u32 unk_64;
     u8 unk_68[0x14D0];
     u32 unk_1538;
-    u8 unk_153C[0x4];
+    u8 unk_153C[4];
     u32 unk_1540;
     u32 unk_1544;
     u16 unk_1548;
@@ -76,7 +76,7 @@ struct MapScreen
     u16 unk_15BE;
     u16 unk_15C0;
     u16 unk_15C2;
-    u8 unk_15C4[0x2];
+    u8 unk_15C4[2];
     u16 unk_15C6;
     u16 unk_15C8;
     u16 unk_15CA;
@@ -104,10 +104,10 @@ struct MapScreen
     u16 unk_1778;
     u16 unk_177A;
     u16 unk_177C;
-    u8 unk_177E[0x4];
+    u8 unk_177E[4];
     u16 unk_1782;
     u16 unk_1784;
-    u8 unk_1786[0x2];
+    u8 unk_1786[2];
     u8 unk_1788_0:1;
     u8 unk_1788_1:1;
     u8 unk_1788_2:6;
@@ -124,7 +124,7 @@ struct MapScreen
     u16 unk_1952;
     u32 unk_1954;
     u16 unk_1958;
-    u8 unk_195A[0x2];
+    u8 unk_195A[2];
 }; /* size 0x195C */
 
 extern struct MapScreen MapScreen;

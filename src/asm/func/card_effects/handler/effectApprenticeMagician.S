@@ -29,7 +29,7 @@ EffectApprenticeMagician:
     b	.L_skip_16
 .L_skip_18:
     ldr	r0, =EffectContext
-    ldr	r3, =EffectContext_unk_7C6
+    ldr	r3, =EffectContext_handler_step
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     cmp	r0, #127
@@ -133,7 +133,7 @@ EffectApprenticeMagician:
     b	.L_skip_29
 .L_skip_19:
     ldr	r0, =EffectContext
-    ldr	r3, =EffectContext_unk_7C6
+    ldr	r3, =EffectContext_handler_step
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     cmp	r0, #126

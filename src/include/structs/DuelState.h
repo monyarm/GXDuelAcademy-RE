@@ -9,7 +9,7 @@ struct DuelState
     u32 unk_0_20:12;
     u16 unk_4_0:8;
     u16 unk_4_8:8;
-    u8 unk_6[0x2];
+    u8 unk_6[2];
     u32 unk_8_0:16;
     u32 unk_8_16:16;
     u16 unk_C;
@@ -21,13 +21,13 @@ struct DuelState
     u8 unk_11_0:6;
     u8 unk_11_6:1;
     u8 unk_11_7:1;
-    u8 unk_12[0x2];
+    u8 unk_12[2];
     u8 unk_14_0:1;
     u8 unk_14_1:7;
     u8 unk_15_0:6;
     u8 unk_15_6:1;
     u8 unk_15_7:1;
-    u8 unk_16[0x2];
+    u8 unk_16[2];
     u32 unk_18_0:9;
     u32 unk_18_9:16;
     u32 unk_18_25:7;
@@ -37,7 +37,7 @@ struct DuelState
     u16 unk_20_0:6;
     u16 unk_20_6:8;
     u16 unk_20_14:2;
-    u8 unk_22[0x2];
+    u8 unk_22[2];
     u32 unk_24_0:11;
     u32 unk_24_11:21;
     u32 unk_28_0:11;

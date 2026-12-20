@@ -18,15 +18,15 @@ struct RoomState
     u8 unk_18[0xA];
     u16 unk_22;
     u32 unk_24;
-    u8 unk_28[0x6];
+    u8 unk_28[6];
     u16 unk_2E;
     u8 unk_30[0xA];
     u16 unk_3A;
-    u8 unk_3C[0x4];
+    u8 unk_3C[4];
     u32 unk_40;
-    u8 unk_44[0x6];
+    u8 unk_44[6];
     u16 unk_4A;
-    u8 unk_4C[0x4];
+    u8 unk_4C[4];
     u16 unk_50_0:16;
     u16 unk_52;
     u16 unk_54;
@@ -42,13 +42,13 @@ struct RoomState
     u16 unk_146;
     u16 unk_148;
     u16 unk_14A;
-    u8 unk_14C[0x2];
+    u8 unk_14C[2];
     u8 unk_14E;
     u8 unk_14F;
     u32 unk_150;
     u8 unk_154;
     u8 unk_155;
-    u8 unk_156[0x2];
+    u8 unk_156[2];
 }; /* size 0x158 (room code reads up to +0x155) */
 
 extern struct RoomState RoomState;

@@ -16,7 +16,7 @@ EffectHeartOfTheUnderdog:
     cmp	r0, r1
     bne	.L_skip
     ldr	r5, =EffectContext
-    ldr	r1, =EffectContext_unk_7C6
+    ldr	r1, =EffectContext_handler_step
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     cmp	r0, #127

@@ -5,7 +5,7 @@ EffectForgivingMaiden:
     push	{r4, r5, r6, r7, lr}
     add	r6, r0, #0
     ldr	r0, =EffectContext
-    ldr	r1, =EffectContext_unk_7C6
+    ldr	r1, =EffectContext_handler_step
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
     cmp	r5, #127

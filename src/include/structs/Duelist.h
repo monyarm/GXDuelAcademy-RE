@@ -12,7 +12,7 @@ struct Duelist
     s32 unk_4;
     s32 unk_8; /* _F_08005BFC: opponent unk_8 - unk_C and unk_C compared with 7999 */
     s32 unk_C;
-    u8 unk_10[0x4];
+    u8 unk_10[4];
     u32 unk_14_0:14;
     u32 unk_14_14:7;
     u32 unk_14_21:11;
@@ -34,7 +34,7 @@ struct Duelist
     u32 removed_count_lo:5; /* removed count bits 0..4 */
     u8 removed_count_hi:2;  /* removed count bits 5..6 */
     u8 unk_20_2:6;
-    u8 unk_21[0x3];
+    u8 unk_21[3];
     struct DuelCard cards[128];
     u8 hand[0x80];        /* zone 15, card-location bytes */
     u8 deck[0x80];        /* zone 12 */
@@ -51,7 +51,7 @@ struct Duelist
     u8 unk_2AA6_0:6;
     u8 unk_2AA6_6:1;
     u8 unk_2AA6_7:1;
-    u8 unk_2AA7[0x1];
+    u8 unk_2AA7[1];
     u16 unk_2AA8_0:7;
     u16 unk_2AA8_7:7;
     u16 unk_2AA8_14:2;
@@ -61,7 +61,7 @@ struct Duelist
     u8 unk_2AEB_0:1;
     u8 unk_2AEB_1:1;
     u8 unk_2AEB_2:6;
-    u8 unk_2AEC[0x2];
+    u8 unk_2AEC[2];
     u8 unk_2AEE_0:6;
     u8 unk_2AEE_6:1;
     u8 unk_2AEE_7:1;

@@ -30,7 +30,7 @@ EffectSenriEye:
     cmp	r0, #0
     beq	.L_skip
     ldr	r0, =EffectContext
-    ldr	r5, =EffectContext_unk_7C6
+    ldr	r5, =EffectContext_handler_step
     add	r0, r0, r5
     ldrb	r0, [r0, #0]
     cmp	r0, #127

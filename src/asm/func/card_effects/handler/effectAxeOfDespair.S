@@ -16,7 +16,7 @@ EffectAxeOfDespair:
     b	.L_skip_2
 .L_skip:
     ldr	r1, =EffectContext
-    ldr	r2, =EffectContext_unk_7C6
+    ldr	r2, =EffectContext_handler_step
     add	r0, r1, r2
     ldrb	r5, [r0, #0]
     cmp	r5, #126

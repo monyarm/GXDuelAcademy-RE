@@ -17,7 +17,7 @@ struct DuelFieldState
     u16 unk_10[2]; /* indexed (_F_08099668) */
     u8 unk_14_0:7;
     u8 unk_14_7:1;
-    u8 unk_15[0x1];
+    u8 unk_15[1];
     u16 unk_16;
     u8 unk_18_0:1;
     u8 unk_18_1:7;
@@ -32,32 +32,32 @@ struct DuelFieldState
     u16 unk_20_8:8;
     u8 unk_22_0:4;
     u8 unk_22_4:4;
-    u8 unk_23[0x1];
+    u8 unk_23[1];
     u32 unk_24;
     u8 unk_28_0:8;
     u8 unk_29_0:8;
     u8 unk_2A_0:8;
     u8 unk_2B;
     u8 unk_2C;
-    u8 unk_2D[0x1];
+    u8 unk_2D[1];
     u16 unk_2E;
     u8 unk_30;
     u8 unk_31;
-    u8 unk_32[0x2];
+    u8 unk_32[2];
     u32 unk_34;
     u8 unk_38[0xE];
     u8 unk_46;
-    u8 unk_47[0x3];
+    u8 unk_47[3];
     u8 unk_4A_0:4;
     u8 unk_4A_4:4;
     u8 unk_4B;
-    u8 unk_4C[0x8];
+    u8 unk_4C[8];
     u32 unk_54;
-    u8 unk_58[0x1];
+    u8 unk_58[1];
     u8 unk_59;
     u8 unk_5A;
     u8 unk_5B_0:8;
-    u8 unk_5C[0x2];
+    u8 unk_5C[2];
     u8 unk_5E_0:4;
     u8 unk_5E_4:4;
     u8 unk_5F_0:1;
@@ -66,7 +66,7 @@ struct DuelFieldState
     u8 unk_60;
     u8 unk_61_0:8;
     u8 unk_62;
-    u8 unk_63[0x1];
+    u8 unk_63[1];
     u16 unk_64;
     u8 unk_66[0x2A];
     u32 unk_90_0:22;
@@ -76,7 +76,7 @@ struct DuelFieldState
     u8 unk_95_0:7;
     u8 unk_95_7:1;
     u8 unk_96;
-    u8 unk_97[0x1];
+    u8 unk_97[1];
 }; /* size 0x98 */
 
 extern struct DuelFieldState DuelFieldState;

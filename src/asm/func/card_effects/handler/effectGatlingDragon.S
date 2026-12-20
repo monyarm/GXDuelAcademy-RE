@@ -15,7 +15,7 @@ EffectGatlingDragon:
     b	.L_skip_8
 .L_skip_7:
     ldr	r5, =EffectContext
-    ldr	r4, =EffectContext_unk_7C6
+    ldr	r4, =EffectContext_handler_step
     add	r2, r5, r4
     ldrb	r0, [r2, #0]
     add	r3, r5, #0

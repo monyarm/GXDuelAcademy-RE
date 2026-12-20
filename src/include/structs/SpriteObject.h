@@ -12,7 +12,7 @@ struct SpriteObject
     u16 unk_8_0:6;
     u16 unk_8_6:4;
     u16 unk_8_10:6;
-    u8 unk_A[0x2];
+    u8 unk_A[2];
     u32 unk_C_0:6;
     u32 unk_C_6:4;
     u32 unk_C_10:6;

@@ -10,7 +10,7 @@ EffectDonTurtle:
     add	r4, r0, #0
     add	r3, r1, #0
     ldr	r5, =EffectContext
-    ldr	r0, =EffectContext_unk_7C6
+    ldr	r0, =EffectContext_handler_step
     add	r2, r5, r0
     ldrb	r0, [r2, #0]
     cmp	r0, #127

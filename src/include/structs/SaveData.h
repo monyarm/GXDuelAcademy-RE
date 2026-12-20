@@ -21,10 +21,10 @@ struct SaveCard
     u8 unk_0_6:1;
     u8 unk_0_7:1;
     u8 unk_1;
-    u8 unk_2[0x2];
+    u8 unk_2[2];
     u16 unk_4_0:3;
     u16 count:13; /* copies owned (GetCardCollectionCount) */
-    u8 unk_6[0x6];
+    u8 unk_6[6];
 };
 
 /* A counter of the table the give_card / card_mark? events and F_080E6C4C / F_080E6CAC use
@@ -43,13 +43,13 @@ struct SaveCardCount
 struct SaveData
 {
     struct SaveCard cards[1200]; /* by card number - 1 */
-    u8 unk_3840[0x4];
+    u8 unk_3840[4];
     u32 week_day;
     u32 duel_points;
     u16 room:12;  /* enum Room */
     u16 period:2; /* enum Period */
     u16 unk_384C_14:2;
-    u8 signature[0x8]; /* "YUGIOHGX" (WriteSaveSignature) */
+    u8 signature[8]; /* "YUGIOHGX" (WriteSaveSignature) */
     u16 head_checksum;
     u8 unk_3858[0x13B0];
     u8 unk_4C08;
@@ -57,7 +57,7 @@ struct SaveData
     u8 dorm:2;
     u8 rank:4;
     u8 unk_4CE8_6:2;
-    u8 unk_4CE9[0x3];
+    u8 unk_4CE9[3];
     struct SaveCharacter characters[36];
     u8 unk_4E9C[0xC68];
     u16 unk_5B04;
@@ -66,7 +66,7 @@ struct SaveData
     u8 unk_5B20[0x5C4];
     struct SaveCardCount card_counts[40];
     u16 checksum;
-    u8 unk_6186[0x2];
+    u8 unk_6186[2];
 };
 
 extern struct SaveData SaveData;
