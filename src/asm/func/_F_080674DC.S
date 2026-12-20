@@ -58,7 +58,7 @@ F_080674DC:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #8
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     bl	.L_F_08067E18
     .ltorg
 .L_skip_3:
@@ -288,7 +288,7 @@ F_080674DC:
     lsr	r1, r6, #24
     movs	r2, #27
 .L_skip_30:
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #1
     cmp	r7, #0
     beq	.L_skip_31
@@ -314,7 +314,7 @@ F_080674DC:
     add	r0, r2, #0
 .L_skip_34:
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_36
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -458,7 +458,7 @@ F_080674DC:
 .L_skip_47:
     lsr	r1, r4, #24
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_56
     .ltorg
 .L_skip_48:
@@ -480,7 +480,7 @@ F_080674DC:
 .L_skip_50:
     lsr	r1, r1, #24
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #1
     cmp	r7, #1
     beq	.L_skip_51
@@ -542,7 +542,7 @@ F_080674DC:
 .L_skip_54:
     lsr	r1, r4, #24
     movs	r2, #28
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #1
     cmp	r7, #1
     beq	.L_skip_55
@@ -699,7 +699,7 @@ F_080674DC:
     lsl	r0, r0, #24
     lsr	r2, r0, #24
     add	r0, r3, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r1, =UnkRam_02020C20
     ldrb	r0, [r1, #11]
     add	r0, #1
@@ -798,7 +798,7 @@ F_080674DC:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #8
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
     ldr	r0, [r5, #0]
@@ -1002,7 +1002,7 @@ F_080674DC:
     lsl	r1, r2, #19
     lsr	r1, r1, #24
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #101
     cmp	r7, #0
     beq	.L_skip_84

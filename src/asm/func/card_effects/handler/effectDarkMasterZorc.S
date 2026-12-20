@@ -131,7 +131,7 @@ EffectDarkMasterZorc:
     add	r0, r1, #0
     add	r1, r4, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31

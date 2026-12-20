@@ -383,7 +383,7 @@ RunAction:
 .L_case_42:
     movs	r0, #0
 .L_skip_3:
-    bl	F_0801D0BC
+    bl	ActionChangeLifePoints
     movs	r4, #1
     b	.L_skip_2
 .L_case_43:
@@ -397,13 +397,13 @@ RunAction:
     bl	F_0801DDB4
     b	.L_skip_2
 .L_case_45:
-    bl	F_0801DBB4
+    bl	ActionSkipDraw
     b	.L_skip_2
 .L_case_46:
-    bl	F_0801DCC4
+    bl	ActionSkipStandby
     b	.L_skip_2
 .L_case_47:
-    bl	F_0801DD1C
+    bl	ActionSkipBattle
     b	.L_skip_2
 .L_case_49:
     bl	F_0801DDF8
@@ -447,7 +447,7 @@ RunAction:
     bl	F_0801E5E0
     b	.L_skip_2
 .L_case_37:
-    bl	F_0801CB00
+    bl	ActionDrawCards
     movs	r4, #1
     b	.L_skip_2
 .L_case_36:
@@ -460,7 +460,7 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_57:
-    bl	F_0801C148
+    bl	ActionChangePosition
     movs	r4, #1
     b	.L_skip_2
 .L_case_58:
@@ -468,7 +468,7 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_59:
-    bl	F_0801B9F4
+    bl	ActionTakeControl
     movs	r4, #1
     b	.L_skip_2
 .L_case_60:
@@ -611,7 +611,7 @@ RunAction:
     bl	F_0801B650
     b	.L_skip_2
 .L_case_100:
-    bl	F_0801B8E0
+    bl	ActionEndBattle
     b	.L_skip_2
 .L_case_101:
     bl	F_0801B9A0

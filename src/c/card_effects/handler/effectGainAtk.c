@@ -12,19 +12,19 @@ struct Struct0
 };
 s32 EffectGainAtk(struct Struct0 *a0) {
     s32 v0;
-    s32 v2;
+    s32 action;
     v0 = 1;
     if ((v0 & a0->field_0.byte) != 0) {
-        v2 = 32832;
+        action = 32832;
     } else {
-        v2 = 64;
+        action = 64;
     }
-    QueueActionParam(v2, (u32)(a0->field_0.half << 23) >> 24);
+    QueueActionParam(action, (u32)(a0->field_0.half << 23) >> 24);
     if ((v0 & (u8)a0->field_0.half) != 0) {
-        v2 = 32769;
+        action = 32769;
     } else {
-        v2 = 1;
+        action = 1;
     }
-    QueueActionParam(v2, (u32)(a0->field_0.half << 23) >> 24);
+    QueueActionParam(action, (u32)(a0->field_0.half << 23) >> 24);
     return 0;
 }

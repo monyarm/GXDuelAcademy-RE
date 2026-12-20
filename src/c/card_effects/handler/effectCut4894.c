@@ -6,7 +6,7 @@
 s32 EffectCut4894(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
     s32 v0;
     s32 v1;
-    s32 v2;
+    s32 action;
     if (CARD_EFFECT_ARGS_NEGATED(args) == 0) {
         v0 = 0;
         do {
@@ -24,11 +24,11 @@ s32 EffectCut4894(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
             v0 = v0 + 1;
         } while (v0 <= 1);
         if (args->player != 0) {
-            v2 = 32818;
+            action = 32818;
         } else {
-            v2 = 50;
+            action = 50;
         }
-        DrawDialogueNumber(v2, 1, 0);
+        QueueActionParams(action, 1, 0);
     }
     return 0;
 }

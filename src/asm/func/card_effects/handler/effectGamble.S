@@ -80,7 +80,7 @@ EffectGamble:
     add	r0, r1, #0
     movs	r1, #1
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_20:
     movs	r0, #10
     b	.L_return_2

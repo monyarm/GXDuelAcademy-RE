@@ -54,7 +54,7 @@ EffectSlateWarrior:
     lsr	r1, r6, #24
     add	r0, r2, #0
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r4, #0
     ldrb	r2, [r5, #0]
     and	r0, r2

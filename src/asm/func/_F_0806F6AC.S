@@ -42,7 +42,7 @@ F_0806F6AC:
     lsl	r0, r0, #2
     orr	r2, r0
     add	r0, r7, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldrb	r1, [r5, #3]
     lsl	r0, r1, #31
     movs	r2, #3

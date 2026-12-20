@@ -1,13 +1,14 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 
 s32 EffectSkipBattlePhase(struct CardEffectArgs *args) {
-    s32 v0;
+    s32 action;
     if (args->player == 0) {
-        v0 = 32815;
+        action = ACTION_PLAYER_1 | ACTION_SKIP_BATTLE;
     } else {
-        v0 = 47;
+        action = ACTION_SKIP_BATTLE;
     }
-    QueueActionParam(v0, 1);
+    QueueActionParam(action, 1);
     return 0;
 }

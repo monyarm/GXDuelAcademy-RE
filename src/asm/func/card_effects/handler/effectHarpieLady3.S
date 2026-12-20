@@ -33,7 +33,7 @@ EffectHarpieLady3:
     ldrb	r1, [r4, #4]
     add	r0, r2, #0
     movs	r2, #5
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip:
     ldrh	r2, [r4, #0]
     lsl	r0, r2, #23
@@ -65,7 +65,7 @@ EffectHarpieLady3:
     ldrb	r1, [r4, #6]
     add	r0, r2, #0
     movs	r2, #5
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_4:
     movs	r0, #0
     pop	{r4, r5}

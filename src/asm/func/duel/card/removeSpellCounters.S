@@ -31,7 +31,7 @@ RemoveSpellCounters:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r0, #67
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

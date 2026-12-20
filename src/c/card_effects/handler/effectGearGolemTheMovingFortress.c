@@ -1,13 +1,14 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 
 s32 EffectGearGolemTheMovingFortress(struct CardEffectArgs *args) {
-    s32 v0;
+    s32 action;
     if (args->player != 0) {
-        v0 = 32827;
+        action = ACTION_PLAYER_1 | ACTION_TAKE_CONTROL;
     } else {
-        v0 = 59;
+        action = ACTION_TAKE_CONTROL;
     }
-    DrawDialogueNumber(v0, args->location, 14);
+    QueueActionParams(action, args->location, 14);
     return 0;
 }

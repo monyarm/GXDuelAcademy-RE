@@ -77,7 +77,7 @@ EffectDiceStatChange:
     lsr	r1, r1, #16
     add	r0, r2, #0
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r6, #0
     ldr	r1, =Duelist
     mov	sl, r1

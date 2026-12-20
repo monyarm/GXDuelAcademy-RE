@@ -1,6 +1,6 @@
-.file "_F_0801D0BC.S"
+.file "actionChangeLifePoints.S"
 .thumb
-F_0801D0BC:
+ActionChangeLifePoints:
     push	{r4, r5, lr}
     lsl	r0, r0, #16
     lsr	r2, r0, #16

@@ -94,7 +94,7 @@ EffectDarkSnakeSyndrome:
     mov	r2, sl
     ldrb	r1, [r2, #0]
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_6:
     movs	r0, #0
     strh	r0, [r4, #0]
@@ -111,7 +111,7 @@ EffectDarkSnakeSyndrome:
     lsr	r1, r3, #16
     ldr	r3, [sp, #24]
     lsr	r2, r3, #16
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r1, =Duelist
     ldr	r0, =DUELIST_SIZE
     add	r2, r5, #0
@@ -171,7 +171,7 @@ EffectDarkSnakeSyndrome:
     ldrb	r1, [r3, #0]
     add	r0, r2, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r7, #0
     ldrb	r1, [r6, #0]
     and	r0, r1
@@ -188,7 +188,7 @@ EffectDarkSnakeSyndrome:
     lsr	r1, r1, #16
     add	r0, r2, #0
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_10:
     movs	r5, #0
     mov	r2, r9

@@ -21,7 +21,7 @@ EffectInjectionFairyLily:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_4:
     movs	r0, #0
     pop	{r1}

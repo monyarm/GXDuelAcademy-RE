@@ -138,7 +138,7 @@ EffectEquip:
     lsr	r1, r1, #24
     ldrb	r2, [r4, #10]
     add	r0, r3, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

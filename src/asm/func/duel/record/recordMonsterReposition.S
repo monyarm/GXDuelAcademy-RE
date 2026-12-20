@@ -236,7 +236,7 @@ RecordMonsterReposition:
     ldrb	r1, [r0, #0]
     add	r0, r2, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r6, #0
     add	r1, r4, #0
     bl	F_0801ABD0

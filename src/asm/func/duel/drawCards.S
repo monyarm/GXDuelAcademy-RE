@@ -52,7 +52,7 @@ DrawCards:
     lsl	r2, r6, #16
     lsr	r2, r2, #16
     movs	r1, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #1
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool

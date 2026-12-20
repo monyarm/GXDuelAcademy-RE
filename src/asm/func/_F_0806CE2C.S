@@ -92,7 +92,7 @@ F_0806CE2C:
 .L_skip_2:
     add	r1, r4, #0
     ldr	r2, [sp, #16]
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     bl	.L_F_0806DCA2
     .ltorg
 .L_skip_3:
@@ -190,7 +190,7 @@ F_0806CE2C:
     add	r0, r1, #0
     add	r1, r5, #0
     ldr	r2, [sp, #16]
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
     movs	r0, #127
@@ -229,7 +229,7 @@ F_0806CE2C:
 .L_skip_14:
     add	r1, r5, #0
     movs	r2, #255
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_27
     .ltorg
 .L_skip_15:
@@ -250,7 +250,7 @@ F_0806CE2C:
 .L_skip_18:
     movs	r1, #1
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_27
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -1363,7 +1363,7 @@ F_0806CE2C:
     lsl	r1, r2, #16
     lsr	r1, r1, #16
     movs	r2, #17
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_F_0806DB6C
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -1603,7 +1603,7 @@ F_0806CE2C:
 .L_skip_183:
     add	r1, r4, #0
     movs	r2, #31
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r5, #0
     movs	r1, #32
     bl	TestCardFlagAt
@@ -1711,7 +1711,7 @@ F_0806CE2C:
 .L_skip_188:
     add	r1, r4, #0
     movs	r2, #31
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r5, #0
     movs	r1, #32
     bl	TestCardFlagAt
@@ -1823,7 +1823,7 @@ F_0806CE2C:
     lsl	r1, r2, #16
     lsr	r1, r1, #16
     movs	r2, #25
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_195:
     ldr	r3, [sp, #20]
     cmp	r3, #0

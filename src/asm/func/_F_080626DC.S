@@ -169,7 +169,7 @@ F_080626DC:
     add	r0, r2, #0
 .L_loop_3:
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_case_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool:
@@ -691,7 +691,7 @@ F_080626DC:
     lsl	r1, r2, #19
     lsr	r1, r1, #24
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     cmp	r7, #0
     beq	.L_skip_33
     ldr	r3, .L_pool_63
@@ -777,7 +777,7 @@ F_080626DC:
     ldrh	r6, [r6, #2]
     lsl	r2, r6, #19
     lsr	r2, r2, #24
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_case_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_68:

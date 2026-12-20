@@ -3,14 +3,14 @@
 #include "card_ids.h"
 
 s32 EffectFinalCountdown(struct CardEffectArgs *args) {
-    s32 v0;
+    s32 action;
     if (CARD_EFFECT_ARGS_NEGATED(args) == 0) {
         if (args->player != 0) {
-            v0 = 32822;
+            action = 32822;
         } else {
-            v0 = 54;
+            action = 54;
         }
-        DrawDialogueNumber(v0, CARD_FINAL_COUNTDOWN, 1);
+        QueueActionParams(action, CARD_FINAL_COUNTDOWN, 1);
     }
     return 0;
 }

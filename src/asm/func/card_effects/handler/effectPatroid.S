@@ -95,7 +95,7 @@ EffectPatroid:
     add	r0, r1, #0
     add	r1, r4, #0
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     strb	r6, [r5, #9]
     movs	r0, #126
     b	.L_skip_6
@@ -153,7 +153,7 @@ EffectPatroid:
     ldrb	r1, [r5, #9]
     add	r0, r2, #0
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #10
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool

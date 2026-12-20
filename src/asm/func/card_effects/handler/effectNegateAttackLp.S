@@ -72,7 +72,7 @@ EffectNegateAttackLp:
     ldrh	r1, [r4, #4]
     add	r0, r2, #0
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r3, =card_number_to_id
     ldrh	r2, [r4, #4]
     add	r0, r7, #0
@@ -112,7 +112,7 @@ EffectNegateAttackLp:
     ldrh	r1, [r4, #4]
     add	r0, r2, #0
     movs	r2, #19
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_7:
     ldr	r3, =card_number_to_id
     ldr	r2, =Duelist

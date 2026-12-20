@@ -161,7 +161,7 @@ F_0801A8A4:
 .L_skip_8:
     add	r1, r6, #0
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r1, #250
     lsl	r1, r1, #3
     ldr	r0, [sp, #0]
@@ -188,7 +188,7 @@ F_0801A8A4:
 .L_skip_9:
     add	r1, r6, #0
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r1, =0x00000BB8
     mov	r0, r9
     bl	InflictDamage

@@ -481,7 +481,7 @@ F_08073C64:
     add	r1, r4, #0
     movs	r0, #59
     movs	r2, #8
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r1, =UnkRam_02019EF0
     movs	r0, #10
     strb	r0, [r1, #3]

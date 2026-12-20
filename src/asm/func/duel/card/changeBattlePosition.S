@@ -49,7 +49,7 @@ ChangeBattlePosition:
 .L_skip_3:
     add	r1, r5, #0
     add	r2, r6, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     cmp	r6, #0
     beq	.L_skip_4
     add	r0, r4, #0

@@ -68,7 +68,7 @@ F_0801A600:
 .L_skip_2:
     add	r1, r6, #0
     add	r2, r5, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #3
     mov	r1, r8
     cmp	r1, #0
@@ -169,7 +169,7 @@ F_0801A600:
 .L_skip_8:
     add	r1, r5, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     bl	CleanupCardActions
     add	r0, r6, #0
     movs	r1, #65

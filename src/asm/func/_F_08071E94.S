@@ -244,14 +244,14 @@ F_08071E94:
     add	r1, r5, #0
     movs	r0, #59
     movs	r2, #8
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #0
     b	.L_return
 .L_skip_23:
     ldr	r0, =0x00008001
     add	r1, r5, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #6
     bl	F_080086EC
     ldr	r0, =SysState

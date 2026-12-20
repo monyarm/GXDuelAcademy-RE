@@ -188,7 +188,7 @@ EffectArmorExe:
     lsr	r1, r1, #24
     movs	r0, #69
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r4, #4
     add	r5, #1
     ldr	r0, =CardListParams
@@ -206,7 +206,7 @@ EffectArmorExe:
     ldr	r0, =0x00008045
     add	r1, r4, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_15:
     movs	r0, #0
 .L_skip_20:

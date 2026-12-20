@@ -69,7 +69,7 @@ EffectTurnFaceDown:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #19
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_return:
     pop	{r4, r5}
     pop	{r1}

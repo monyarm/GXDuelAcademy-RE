@@ -478,7 +478,7 @@ F_08077FA8:
     movs	r0, #59
     add	r1, r6, #0
     movs	r2, #30
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_29:
     ldr	r0, =DuelState
     ldrb	r0, [r0, #27]

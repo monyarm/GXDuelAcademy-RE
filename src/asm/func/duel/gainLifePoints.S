@@ -37,7 +37,7 @@ GainLifePoints:
     lsl	r1, r4, #16
     lsr	r1, r1, #16
     lsr	r2, r4, #16
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     mov	r2, r8
     str	r2, [sp, #0]
     str	r7, [sp, #4]

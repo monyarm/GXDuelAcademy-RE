@@ -204,7 +204,7 @@ F_0802F73C:
     movs	r2, #1
 .L_skip_20:
     add	r1, r3, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_18:
     add	r4, #2
     add	r6, #1

@@ -1,6 +1,6 @@
-.file "_F_0801DCC4.S"
+.file "actionSkipStandby.S"
 .thumb
-F_0801DCC4:
+ActionSkipStandby:
     push	{r4, lr}
     ldr	r1, =Duelist
     ldr	r3, =UnkRam_020214E0

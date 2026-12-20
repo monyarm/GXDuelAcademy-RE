@@ -83,7 +83,7 @@ EffectCopycat:
     lsl	r1, r2, #23
     lsr	r1, r1, #24
     add	r2, r6, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #1
     mov	r9, r0
 .L_skip:
@@ -103,7 +103,7 @@ EffectCopycat:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #255
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_3:
     movs	r0, #1
     ldrb	r1, [r4, #0]

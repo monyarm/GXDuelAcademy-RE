@@ -208,7 +208,7 @@ EffectPaladinOfWhiteDragon:
     add	r0, r2, #0
     movs	r2, #25
     str	r3, [sp, #0]
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r3, [sp, #0]
 .L_skip_9:
     add	r7, #80

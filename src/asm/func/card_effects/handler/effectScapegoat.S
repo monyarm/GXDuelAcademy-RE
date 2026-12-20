@@ -84,7 +84,7 @@ EffectScapegoat:
     add	r0, r1, #0
     movs	r1, #7
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_5:
     movs	r0, #0
 .L_return:

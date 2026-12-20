@@ -81,7 +81,7 @@ EffectReversalOfGraves:
     ldr	r0, [sp, #4]
     orr	r2, r0
     add	r0, r3, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r5, #1
     ldr	r1, [sp, #0]
     ldr	r0, [r1, #28]
@@ -134,7 +134,7 @@ EffectReversalOfGraves:
     add	r0, r2, #0
     lsr	r2, r6, #16
     str	r3, [sp, #8]
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r5, #1
     ldr	r1, [sp, #12]
     ldrh	r1, [r1, #28]

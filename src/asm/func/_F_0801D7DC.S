@@ -451,5 +451,5 @@ F_0801D7DC:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    b	F_0801DBB4
+    b	ActionSkipDraw
     .ltorg

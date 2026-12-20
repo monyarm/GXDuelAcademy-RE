@@ -32,7 +32,7 @@ F_08018850:
     lsl	r1, r5, #16
     lsr	r1, r1, #16
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #1
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

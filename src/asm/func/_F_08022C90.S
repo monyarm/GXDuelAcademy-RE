@@ -225,7 +225,7 @@ F_08022C90:
     add	r0, r1, #0
     movs	r1, #0
     movs	r2, #5
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r6, #0
     ldrb	r4, [r4, #0]
     and	r0, r4
@@ -237,7 +237,7 @@ F_08022C90:
     add	r0, r1, #0
     movs	r1, #0
     movs	r2, #5
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r0, =0x00005634
     add	r3, r5, r0
     ldr	r2, [r3, #0]

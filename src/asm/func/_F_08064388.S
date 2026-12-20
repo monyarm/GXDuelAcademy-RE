@@ -642,14 +642,14 @@ F_08064388:
     add	r1, r5, #0
     ldr	r0, =0x0000803C
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_14
     .ltorg
 .L_skip_95:
     add	r1, r5, #0
     ldr	r0, =0x0000803C
     movs	r2, #9
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_14
     .ltorg
 .L_skip_36:

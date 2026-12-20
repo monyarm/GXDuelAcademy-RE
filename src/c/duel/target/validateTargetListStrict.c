@@ -10,7 +10,7 @@ struct E
 
 s32 ValidateTargetList(s32, s32, s32, s32, s32);
 s32 PlaySfx(s32);
-s32 DrawDialogueNumber(s32, u16, s32);
+s32 QueueActionParams(s32, u16, s32);
 void F_08051650(u8 *p, u8 v);
 
 u16 ValidateTargetListStrict(u8 a, s32 b, s32 c) {

@@ -61,7 +61,7 @@ SelectTargetBlackLusterSoldierEnvoyOfTheBeginning:
     lsl	r1, r5, #23
     lsr	r1, r1, #24
     movs	r2, #25
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #1
     b	.L_return
     lsl	r0, r6, #3

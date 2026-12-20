@@ -259,7 +259,7 @@ EffectTheinenTheGreatSphinx:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #19
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #126
     b	.L_skip_15
     .hword 0x0000   @ pad to 4-byte boundary before the pool

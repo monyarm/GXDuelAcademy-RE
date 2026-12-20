@@ -53,7 +53,7 @@ F_0801AE7C:
 .L_skip_4:
     mov	r1, r9
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r6, #0
     mov	r1, r8
     bl	InflictDamage
@@ -116,7 +116,7 @@ F_0801AE7C:
     lsl	r1, r2, #16
     lsr	r1, r1, #16
     lsr	r2, r2, #16
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     cmp	r6, #0
     beq	.L_skip_11
     cmp	r5, #12
@@ -214,7 +214,7 @@ F_0801AE7C:
     ldrb	r1, [r0, #0]
     add	r0, r2, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r6, #0
     movs	r1, #1
     add	r2, r4, #0
@@ -248,7 +248,7 @@ F_0801AE7C:
     ldrb	r1, [r0, #0]
     add	r0, r2, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     bl	CleanupCardActions
     mov	r0, r9
     movs	r1, #4
@@ -289,7 +289,7 @@ F_0801AE7C:
     ldrb	r1, [r0, #0]
     add	r0, r2, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r6, #0
     add	r1, r4, #0
     movs	r2, #1
@@ -344,7 +344,7 @@ F_0801AE7C:
     lsl	r1, r3, #16
     lsr	r1, r1, #16
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_23
     .ltorg
 .L_skip_21:
@@ -416,7 +416,7 @@ F_0801AE7C:
     ldrb	r1, [r0, #0]
     add	r0, r2, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     lsl	r1, r4, #5
     sub	r1, r1, r4
     lsl	r1, r1, #2
@@ -457,7 +457,7 @@ F_0801AE7C:
 .L_skip_26:
     mov	r1, r9
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r6, #0
     movs	r1, #1
     movs	r2, #1

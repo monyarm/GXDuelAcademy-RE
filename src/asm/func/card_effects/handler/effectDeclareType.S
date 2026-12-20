@@ -33,7 +33,7 @@ EffectDeclareType:
     lsl	r1, r3, #23
     lsr	r1, r1, #24
     ldrb	r2, [r2, #9]
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #127
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

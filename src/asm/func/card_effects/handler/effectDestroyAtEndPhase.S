@@ -70,7 +70,7 @@ EffectDestroyAtEndPhase:
     ldrh	r1, [r5, #6]
     movs	r0, #81
     movs	r2, #5
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_3:
     movs	r0, #0
     pop	{r4, r5}

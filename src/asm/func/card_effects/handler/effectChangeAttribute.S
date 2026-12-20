@@ -16,7 +16,7 @@ EffectChangeAttribute:
     lsr	r1, r1, #24
     ldrb	r2, [r5, #9]
     add	r0, r3, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
     ldrh	r5, [r5, #0]

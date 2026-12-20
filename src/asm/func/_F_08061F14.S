@@ -78,7 +78,7 @@ F_08061F14:
 .L_skip_12:
     movs	r1, #1
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r2, =UnkRam_02020C20
     ldr	r0, [r2, #0]
     movs	r1, #255

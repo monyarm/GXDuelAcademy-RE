@@ -14,7 +14,7 @@ F_0801A2BC:
     lsl	r1, r4, #16
     lsr	r1, r1, #16
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r4

@@ -98,7 +98,7 @@ F_0807A93C:
     add	r0, r1, #0
     add	r1, r5, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_15
 .L_skip_10:
     add	r0, r5, #0

@@ -72,7 +72,7 @@ EffectUnion:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #19
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldrh	r1, [r5, #0]
     lsl	r4, r1, #23
     lsr	r4, r4, #24
@@ -313,7 +313,7 @@ EffectUnion:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #19
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_4:
     movs	r0, #0
 .L_skip_13:

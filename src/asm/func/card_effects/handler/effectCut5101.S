@@ -126,7 +126,7 @@ EffectCut5101:
     ldrb	r2, [r0, #0]
     add	r0, r1, #0
     movs	r1, #15
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #122
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -149,7 +149,7 @@ EffectCut5101:
     movs	r0, #15
     orr	r2, r0
     add	r0, r3, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #121
     b	.L_return
     .ltorg

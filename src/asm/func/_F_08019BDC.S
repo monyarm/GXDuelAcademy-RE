@@ -357,7 +357,7 @@ F_08019BDC:
     lsl	r1, r7, #16
     lsr	r1, r1, #16
     movs	r2, #19
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_19:
     add	r0, r7, #0
     bl	F_08018794
@@ -390,7 +390,7 @@ F_08019BDC:
     lsl	r1, r7, #16
     lsr	r1, r1, #16
     movs	r2, #19
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_22
     .ltorg
 .L_skip_2:

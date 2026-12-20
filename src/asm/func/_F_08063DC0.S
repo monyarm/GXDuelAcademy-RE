@@ -122,7 +122,7 @@ F_08063DC0:
 .L_skip_20:
     ldr	r1, .L_pool_10
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_19:
     ldr	r2, .L_pool_11
     ldr	r3, .L_pool_12
@@ -228,7 +228,7 @@ F_08063DC0:
 .L_skip_25:
     ldr	r1, .L_pool_16
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     bl	CleanupCardActions
     movs	r5, #0
     ldr	r4, .L_pool_18

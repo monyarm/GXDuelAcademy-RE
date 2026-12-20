@@ -223,7 +223,7 @@ EffectGainLp:
     movs	r1, #250
     lsl	r1, r1, #2
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r5, #1
     cmp	r5, #1
     ble	.L_loop

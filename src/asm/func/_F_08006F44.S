@@ -479,7 +479,7 @@ F_08006F44:
     movs	r0, #94
     movs	r1, #1
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #24
     bl	QueueAction
     movs	r0, #1
@@ -488,11 +488,11 @@ F_08006F44:
     movs	r0, #97
     movs	r1, #5
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #59
     movs	r1, #5
     movs	r2, #13
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r2, =UnkRam_02020C20
     movs	r0, #1
     ldrb	r1, [r2, #0]

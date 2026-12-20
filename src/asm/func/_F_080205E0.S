@@ -1847,7 +1847,7 @@ F_080205E0:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_85:
     movs	r1, #1
     ldr	r0, [sp, #12]
@@ -2288,7 +2288,7 @@ F_080205E0:
     lsl	r1, r4, #19
     lsr	r1, r1, #24
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_118:
     movs	r0, #1
     ldr	r5, [sp, #12]

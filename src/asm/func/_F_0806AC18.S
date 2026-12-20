@@ -56,7 +56,7 @@ F_0806AC18:
     add	r1, r4, #0
     add	r0, r2, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r3, =UnkRam_020278A6 - Duelist
     add	r0, r6, r3
     strh	r4, [r0, #0]

@@ -290,7 +290,7 @@ EffectBottomlessShiftingSand:
     ldrb	r1, [r0, #0]
     movs	r0, #55
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r4, #1
     ldrb	r2, [r5, #8]
     lsl	r0, r2, #28
@@ -355,7 +355,7 @@ EffectBottomlessShiftingSand:
     ldrb	r1, [r0, #0]
     movs	r0, #55
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r4, #1
     ldrb	r2, [r5, #8]
     lsl	r0, r2, #28

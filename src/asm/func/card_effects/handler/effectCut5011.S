@@ -50,7 +50,7 @@ EffectCut5011:
     lsl	r2, r7, #24
     lsr	r2, r2, #16
     add	r0, r3, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     mov	r0, r8
     ldrb	r1, [r5, #0]
     and	r0, r1
@@ -64,7 +64,7 @@ EffectCut5011:
     add	r0, r1, #0
     add	r1, r6, #0
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
     lsr	r4, r0, #31
@@ -88,7 +88,7 @@ EffectCut5011:
     add	r0, r1, #0
     add	r1, r6, #0
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_2:
     add	r7, #1
     cmp	r7, #10

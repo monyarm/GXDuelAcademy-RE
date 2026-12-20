@@ -52,7 +52,7 @@ F_0806F418:
     ldrb	r1, [r4, #2]
     add	r0, r2, #0
     movs	r2, #8
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -63,7 +63,7 @@ F_0806F418:
     ldrb	r1, [r4, #2]
     movs	r0, #85
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldrh	r2, [r5, #0]
     lsl	r1, r2, #19
     lsr	r1, r1, #25

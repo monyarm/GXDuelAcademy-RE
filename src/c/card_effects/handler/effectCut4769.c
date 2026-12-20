@@ -4,14 +4,14 @@
 // used only by cut card 4769 (Parasite Paracide); names from the Konami card id (YGOPRODeck)
 
 s32 EffectCut4769(struct CardEffectArgs *args) {
-    s32 v0;
+    s32 action;
     if (CARD_EFFECT_ARGS_NEGATED(args) == 0) {
         if (args->player == 0) {
-            v0 = 32804;
+            action = 32804;
         } else {
-            v0 = 36;
+            action = 36;
         }
-        QueueAction(v0);
+        QueueAction(action);
     }
     return 0;
 }

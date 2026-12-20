@@ -68,7 +68,7 @@ F_0806A9D4:
 .L_skip_9:
     add	r1, r4, #0
     add	r2, r6, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     cmp	r4, r6
     bne	.L_skip_10
     ldr	r0, =UnkRam_020278A6 - Duelist

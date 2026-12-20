@@ -37,7 +37,7 @@ F_08019670:
     movs	r0, #1
     add	r1, r7, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r1, =card_number_to_id
     ldrh	r6, [r6, #36]
     lsl	r0, r6, #17
@@ -59,7 +59,7 @@ F_08019670:
     movs	r0, #67
     add	r1, r7, #0
     movs	r2, #4
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #4
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

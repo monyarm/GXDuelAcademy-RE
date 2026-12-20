@@ -22,7 +22,7 @@ EffectDarkMagicCurtain:
     add	r0, r1, #0
     movs	r1, #7
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -195,7 +195,7 @@ EffectDarkMagicCurtain:
     add	r0, r1, #0
     movs	r1, #7
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r4, #0
     ldrb	r6, [r6, #0]
     and	r0, r6

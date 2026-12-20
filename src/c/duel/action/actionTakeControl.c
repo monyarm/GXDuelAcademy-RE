@@ -18,7 +18,7 @@ struct B
 
 s32 SetCardFlag(u32, u32, u16);
 
-void F_0801B9F4(void) {
+void ActionTakeControl(void) {
     u8 *p1;
     short new_var;
     s32 v;

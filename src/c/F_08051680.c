@@ -10,7 +10,7 @@ struct P15
 
 void InflictDamage(s32, s32);
 void QueueAction(s32);
-s32 DrawDialogueNumber(s32, u16, s32);
+s32 QueueActionParams(s32, u16, s32);
 s32 PlaySfx(s32);
 void F_08051650(u8 *p, u8 v);
 
@@ -24,7 +24,7 @@ s32 F_08051680(u8 *p, u32 v) {
     if ((p[0] & 1) == 0) {
         PlaySfx(1);
     }
-    DrawDialogueNumber((p[0] & 1) ? 0x8001 : 1, v, 1);
+    QueueActionParams((p[0] & 1) ? 0x8001 : 1, v, 1);
     F_08051650(p, v);
     return 1;
 }

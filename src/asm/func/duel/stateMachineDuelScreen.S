@@ -444,13 +444,13 @@ StateMachineDuelScreen:
     lsr	r1, r1, #24
     movs	r0, #97
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r1, [r4, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r0, #59
     movs	r2, #13
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r2, #0
     add	r6, r4, #0
     add	r6, #92

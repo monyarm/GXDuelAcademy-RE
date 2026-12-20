@@ -120,7 +120,7 @@ EffectCut5133:
     add	r0, r1, #0
     movs	r1, #1
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldrh	r5, [r5, #0]
     lsl	r3, r5, #23
     lsr	r1, r3, #24

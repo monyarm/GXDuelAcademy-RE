@@ -490,7 +490,7 @@ F_0806359C:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #10
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #60
     mov	r2, r9
     cmp	r2, #0
@@ -501,7 +501,7 @@ F_0806359C:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #12
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #60
     mov	r3, r9
     cmp	r3, #0
@@ -512,7 +512,7 @@ F_0806359C:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #19
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #9
     neg	r0, r0
     ldrb	r6, [r4, #0]
@@ -628,7 +628,7 @@ F_0806359C:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #10
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #59
     mov	r2, r9
     cmp	r2, #0
@@ -639,7 +639,7 @@ F_0806359C:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #12
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r0, .L_pool_43
     mov	r3, r8
     ldrh	r3, [r3, #0]

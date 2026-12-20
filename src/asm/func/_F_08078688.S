@@ -662,7 +662,7 @@ F_08078688:
     movs	r0, #40
     movs	r1, #1
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_41:
     ldr	r0, =0x00005669
     add	r1, r4, r0

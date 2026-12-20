@@ -30,7 +30,7 @@ EffectDiceJar:
     lsr	r1, r1, #16
     add	r0, r2, #0
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r7, #0
     ldrb	r1, [r6, #0]
     and	r0, r1
@@ -43,7 +43,7 @@ EffectDiceJar:
     lsr	r1, r1, #16
     add	r0, r2, #0
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     cmp	r5, r4
     bge	.L_skip_11
     cmp	r4, #6

@@ -1,15 +1,16 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 
 s32 EffectEndBattlePhase(struct CardEffectArgs *args) {
-    s32 v0;
+    s32 action;
     if (CARD_EFFECT_ARGS_NEGATED(args) == 0) {
         if (args->player != 0) {
-            v0 = 32868;
+            action = ACTION_PLAYER_1 | ACTION_END_BATTLE;
         } else {
-            v0 = 100;
+            action = ACTION_END_BATTLE;
         }
-        DrawDialogueNumber(v0, 0, 0);
+        QueueActionParams(action, 0, 0);
     }
     return 0;
 }

@@ -121,7 +121,7 @@ EffectApprenticeMagician:
     add	r0, r1, #0
     add	r1, r4, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r4, #0
     bl	F_08019670
     b	.L_skip_16

@@ -252,7 +252,7 @@ F_08071518:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     add	r0, r6, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldrb	r1, [r7, #3]
     lsl	r0, r1, #31
     movs	r2, #3

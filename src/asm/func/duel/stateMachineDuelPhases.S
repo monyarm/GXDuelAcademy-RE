@@ -660,7 +660,7 @@ StateMachineDuelPhases:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #8
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_23:
     ldr	r0, =0x00005632
     add	r1, r5, r0

@@ -1,6 +1,6 @@
-.file "_F_0801DD1C.S"
+.file "actionSkipBattle.S"
 .thumb
-F_0801DD1C:
+ActionSkipBattle:
     push	{r4, r5, lr}
     ldr	r1, =Duelist
     ldr	r4, =UnkRam_020214E0

@@ -35,7 +35,7 @@ F_08018794:
     add	r0, r2, #0
     add	r1, r4, #0
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r6, #0
     sub	r0, #100
     cmp	r0, #26
@@ -61,7 +61,7 @@ F_08018794:
 .L_skip_4:
     add	r1, r4, #0
     movs	r2, #13
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r0, [r5, #48]
     lsl	r0, r0, #12
     lsr	r0, r0, #24

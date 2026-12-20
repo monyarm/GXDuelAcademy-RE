@@ -199,7 +199,7 @@ EffectWidespreadRuin:
     add	r0, r1, #0
     add	r1, r4, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     mov	r5, r8
     ldrb	r5, [r5, #0]
     lsl	r0, r5, #31

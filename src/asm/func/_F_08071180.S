@@ -311,7 +311,7 @@ F_08071180:
     ldrb	r1, [r4, #2]
     add	r0, r2, #0
     movs	r2, #8
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_13
     .ltorg
 .L_case_4:
@@ -342,7 +342,7 @@ F_08071180:
     ldrb	r1, [r4, #2]
     movs	r0, #85
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_19:
     add	r1, r4, #0
     add	r1, #95

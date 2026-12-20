@@ -24,7 +24,7 @@ EffectKaminoteBlow:
     ldr	r1, =0x000018CD
     add	r0, r2, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_3:
     movs	r0, #0
     pop	{r4}

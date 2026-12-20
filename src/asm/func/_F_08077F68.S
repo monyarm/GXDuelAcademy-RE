@@ -8,7 +8,7 @@ F_08077F68:
     lsr	r1, r1, #24
     movs	r0, #59
     movs	r2, #8
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r1, [r4, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24

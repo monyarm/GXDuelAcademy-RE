@@ -140,7 +140,7 @@ F_08069E3E:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #1
     cmp	r7, #0
     beq	.L_skip_21
@@ -574,7 +574,7 @@ F_08069E3E:
 .L_skip_43:
     lsr	r1, r4, #24
     movs	r2, #27
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #1
     cmp	r7, #0
     beq	.L_skip_44
@@ -722,7 +722,7 @@ F_08069E3E:
     lsl	r1, r4, #19
     lsr	r1, r1, #24
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #1
     cmp	r7, #1
     beq	.L_skip_69
@@ -1107,7 +1107,7 @@ F_08069E3E:
     mov	r2, r8
     lsr	r1, r2, #24
     movs	r2, #28
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #1
     cmp	r7, #1
     beq	.L_skip_89

@@ -172,7 +172,7 @@ F_08070E0C:
     lsl	r2, r0, #21
     lsr	r2, r2, #22
     add	r0, r3, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #1
 .L_return:
     pop	{r4, r5, r6, r7}

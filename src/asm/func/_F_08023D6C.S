@@ -1111,7 +1111,7 @@ F_08023D6C:
     lsr	r1, r1, #24
     movs	r0, #60
     movs	r2, #33
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_48:
     mov	r3, sl
     ldrb	r0, [r3, #0]
@@ -1124,7 +1124,7 @@ F_08023D6C:
     ldrb	r1, [r5, #0]
     movs	r0, #59
     movs	r2, #32
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_49:
     bl	HandleWinCondition
     cmp	r0, #0

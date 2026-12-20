@@ -210,7 +210,7 @@ ProcessMonsterRecord:
     ldrb	r1, [r0, #2]
     movs	r0, #8
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_case_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -218,7 +218,7 @@ ProcessMonsterRecord:
     movs	r0, #8
     movs	r1, #255
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_case_7:
     ldr	r2, =MonsterRecord
     ldrb	r1, [r2, #3]

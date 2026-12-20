@@ -48,7 +48,7 @@ InflictDamage:
     ldrb	r1, [r0, #0]
     add	r0, r2, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_2
     .ltorg
 .L_skip_3:
@@ -60,7 +60,7 @@ InflictDamage:
     lsl	r4, r6, #16
     lsr	r1, r4, #16
     lsr	r2, r6, #16
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r2, =Duelist
     mov	r9, r2
     ldr	r0, =DUELIST_SIZE
@@ -110,7 +110,7 @@ InflictDamage:
     ldrb	r1, [r0, #0]
     add	r0, r2, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r2, #42
     cmp	r5, #0
     beq	.L_skip_9
@@ -125,7 +125,7 @@ InflictDamage:
     lsr	r1, r1, #16
     add	r0, r2, #0
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r4, r6, r4
     mov	r2, sl
     ldr	r0, [r2, #0]

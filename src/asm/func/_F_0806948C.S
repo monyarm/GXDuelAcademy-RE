@@ -78,7 +78,7 @@ F_0806948C:
 .L_skip_8:
     lsr	r1, r5, #24
     movs	r2, #19
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     bl	F_08069E3C
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -220,7 +220,7 @@ F_0806948C:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_17
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -624,7 +624,7 @@ F_0806948C:
 .L_skip_33:
     lsr	r1, r5, #24
     movs	r2, #19
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_31:
     ldr	r1, =UnkRam_02020C20
     mov	sl, r1
@@ -755,7 +755,7 @@ F_0806948C:
     lsl	r1, r3, #19
     lsr	r1, r1, #24
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_41
     .ltorg
 .L_skip_38:
@@ -1050,7 +1050,7 @@ F_0806948C:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #8
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_51
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

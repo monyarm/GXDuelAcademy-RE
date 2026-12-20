@@ -526,7 +526,7 @@ F_080595CC:
     lsr	r1, r1, #24
     movs	r0, #59
     movs	r2, #33
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r4, =card_stats
     ldr	r3, =Duelist
     ldrh	r0, [r6, #0]

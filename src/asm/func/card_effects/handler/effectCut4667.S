@@ -72,7 +72,7 @@ EffectCut4667:
 .L_skip_6:
     add	r1, r5, #0
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_5:
     ldr	r3, =card_stats
     movs	r0, #127
@@ -146,7 +146,7 @@ EffectCut4667:
 .L_skip_9:
     lsr	r1, r4, #16
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_3:
     movs	r0, #1
     add	r9, r0
@@ -272,7 +272,7 @@ EffectCut4667:
 .L_skip_16:
     ldr	r1, =0x0000123B
     movs	r2, #3
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_2:
     movs	r0, #0
     add	sp, #4

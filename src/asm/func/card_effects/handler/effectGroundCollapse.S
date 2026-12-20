@@ -66,7 +66,7 @@ EffectGroundCollapse:
     ldrb	r1, [r5, #0]
     add	r0, r2, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r7, #0
     ldrb	r1, [r6, #0]
     and	r0, r1

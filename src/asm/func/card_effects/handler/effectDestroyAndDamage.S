@@ -138,7 +138,7 @@ EffectDestroyAndDamage:
     add	r0, r1, #0
     movs	r1, #1
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_9
     .ltorg
 .L_skip_17:

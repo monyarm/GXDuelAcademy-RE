@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 
 struct Struct0
 {
@@ -9,12 +10,12 @@ struct Struct0
     } field_0;
 };
 s32 EffectGrayWing(struct Struct0 *a0) {
-    s32 v0;
+    s32 action;
     if ((1 & a0->field_0.byte) != 0) {
-        v0 = 32827;
+        action = ACTION_PLAYER_1 | ACTION_TAKE_CONTROL;
     } else {
-        v0 = 59;
+        action = ACTION_TAKE_CONTROL;
     }
-    DrawDialogueNumber(v0, (u32)(a0->field_0.half << 23) >> 24, 14);
+    QueueActionParams(action, (u32)(a0->field_0.half << 23) >> 24, 14);
     return 0;
 }

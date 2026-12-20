@@ -159,7 +159,7 @@ EffectCut5541:
     add	r0, r1, #0
     add	r1, r5, #0
     add	r2, r4, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r7, #0
     mov	r1, r9
     ldrb	r1, [r1, #0]
@@ -172,7 +172,7 @@ EffectCut5541:
     add	r0, r1, #0
     add	r1, r5, #0
     add	r2, r4, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_9:
     cmp	r6, #0
     bge	.L_skip_2
@@ -193,7 +193,7 @@ EffectCut5541:
     add	r0, r1, #0
     add	r1, r4, #0
     add	r2, r6, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r5, #0
     mov	r1, r9
     ldrb	r1, [r1, #0]
@@ -206,7 +206,7 @@ EffectCut5541:
     add	r0, r1, #0
     add	r1, r4, #0
     add	r2, r6, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_2:
     movs	r0, #0
 .L_return:

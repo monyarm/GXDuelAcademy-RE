@@ -136,7 +136,7 @@ EffectDarkSage:
     lsr	r1, r1, #16
     lsr	r2, r2, #16
     movs	r0, #4
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_26:
     movs	r0, #1
     ldrb	r6, [r6, #0]

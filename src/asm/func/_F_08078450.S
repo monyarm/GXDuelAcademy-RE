@@ -10,7 +10,7 @@ F_08078450:
     lsr	r1, r1, #24
     movs	r0, #59
     movs	r2, #8
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     cmp	r4, #3
     bgt	.L_skip
     cmp	r4, #2

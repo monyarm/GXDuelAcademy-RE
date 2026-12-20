@@ -27,11 +27,11 @@ F_0806F308:
     ldrb	r1, [r4, #2]
     add	r0, r2, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldrb	r1, [r4, #2]
     movs	r0, #85
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldrh	r2, [r6, #0]
     lsl	r1, r2, #19
     lsr	r1, r1, #25

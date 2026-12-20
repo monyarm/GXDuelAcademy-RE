@@ -30,7 +30,7 @@ EffectCut4435:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldrb	r4, [r4, #0]
     lsl	r0, r4, #31
     lsr	r0, r0, #31

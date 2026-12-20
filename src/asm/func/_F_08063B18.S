@@ -199,7 +199,7 @@ F_08063B18:
     add	r1, r4, #0
     ldr	r0, =0x0000803B
     movs	r2, #9
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_4:
     add	r5, #1
     cmp	r5, #4

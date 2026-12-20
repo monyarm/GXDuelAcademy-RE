@@ -74,7 +74,7 @@ EffectBlackLusterSoldierEnvoyOfTheBeginning:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r4, #0
     ldrb	r1, [r5, #0]
     and	r0, r1
@@ -88,7 +88,7 @@ EffectBlackLusterSoldierEnvoyOfTheBeginning:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #19
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #0
     pop	{r3}
     mov	r8, r3

@@ -94,7 +94,7 @@ F_080784A0:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #19
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_2:
     ldr	r2, =Duelist
     ldr	r0, =0x00005668

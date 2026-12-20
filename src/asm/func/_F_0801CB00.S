@@ -1,6 +1,6 @@
-.file "_F_0801CB00.S"
+.file "actionDrawCards.S"
 .thumb
-F_0801CB00:
+ActionDrawCards:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

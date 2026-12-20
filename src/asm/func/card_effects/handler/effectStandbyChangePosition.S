@@ -158,7 +158,7 @@ EffectStandbyChangePosition:
     add	r1, r6, #0
     add	r0, r2, #0
     movs	r2, #8
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_13:
     movs	r0, #125
     b	.L_return

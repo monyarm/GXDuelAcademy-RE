@@ -493,7 +493,7 @@ EffectTimeWizard:
     lsr	r1, r1, #16
     lsr	r2, r2, #16
     movs	r0, #4
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_7
     .ltorg
 .L_skip_11:

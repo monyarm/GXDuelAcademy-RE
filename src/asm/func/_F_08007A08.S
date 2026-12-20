@@ -78,11 +78,11 @@ F_08007A08:
     ldr	r0, =0x00008025
     movs	r1, #0
     movs	r2, #5
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #37
     movs	r1, #0
     movs	r2, #5
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #30
     bl	QueueAction
     ldr	r4, =0x00005634
@@ -191,7 +191,7 @@ F_08007A08:
     movs	r0, #1
     movs	r1, #4
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r0, =demo_cyber_end_lines_3
     bl	AnnounceMove
     movs	r0, #0
@@ -256,7 +256,7 @@ F_08007A08:
     movs	r0, #1
     movs	r1, #10
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r2, =Duelist
     ldr	r4, =0x00005636
     add	r3, r2, r4
@@ -388,11 +388,11 @@ F_08007A08:
     movs	r0, #1
     movs	r1, #10
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #97
     movs	r1, #10
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r2, =Duelist
     ldr	r3, =0x00005634
     add	r2, r2, r3
@@ -433,7 +433,7 @@ F_08007A08:
     lsl	r2, r0, #19
     lsr	r2, r2, #24
     movs	r0, #92
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r2, r2, r0
@@ -478,7 +478,7 @@ F_08007A08:
     movs	r1, #250
     lsl	r1, r1, #5
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldr	r4, =0x00005634
     add	r3, r5, r4
     b	.L_skip_7

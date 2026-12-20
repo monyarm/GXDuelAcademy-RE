@@ -83,7 +83,7 @@ EffectLockCardType:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #32
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #127
     b	.L_skip_8
     .ltorg
@@ -539,7 +539,7 @@ EffectLockCardType:
     add	r0, r1, #0
     add	r1, r4, #0
     movs	r2, #31
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r6, #0
     movs	r1, #32
     bl	TestCardFlagAt

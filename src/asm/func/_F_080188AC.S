@@ -77,7 +77,7 @@ F_080188AC:
     movs	r0, #56
     add	r1, r5, #0
     mov	r2, sl
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     bl	.L_case
     .ltorg
 .L_skip:
@@ -230,7 +230,7 @@ F_080188AC:
 .L_skip_13:
     add	r1, r3, #0
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_12:
     add	r4, #1
     movs	r1, #127
@@ -375,7 +375,7 @@ F_080188AC:
 .L_skip_19:
     add	r1, r3, #0
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_18:
     add	r4, #1
     movs	r1, #127
@@ -424,7 +424,7 @@ F_080188AC:
     movs	r0, #56
     add	r1, r5, #0
     mov	r2, sl
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r1, #0
     str	r1, [sp, #36]
     cmp	r6, #5

@@ -270,7 +270,7 @@ F_0806EF38:
 .L_skip_12:
     ldrb	r1, [r4, #2]
     movs	r2, #8
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r3, r4, #0
     add	r3, #94
     ldrh	r2, [r3, #0]
@@ -370,7 +370,7 @@ F_0806EF38:
     movs	r0, #85
     movs	r2, #1
 .L_skip_17:
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r3, r4, #0
     add	r3, #94
     ldrh	r2, [r3, #0]

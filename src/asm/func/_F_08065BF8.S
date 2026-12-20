@@ -101,7 +101,7 @@ F_08065BF8:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r0, #81
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     ldrb	r6, [r6, #0]
     lsr	r1, r6, #6
     add	r0, r7, #0
@@ -161,7 +161,7 @@ F_08065BF8:
 .L_skip_17:
     add	r1, r4, #0
     movs	r2, #21
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r4, #0
     ldr	r1, [sp, #0]
     bl	F_0801A8A4

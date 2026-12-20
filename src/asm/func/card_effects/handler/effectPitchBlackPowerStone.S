@@ -73,7 +73,7 @@ EffectPitchBlackPowerStone:
     lsr	r1, r1, #24
     movs	r0, #67
     movs	r2, #3
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #1
     ldrb	r1, [r7, #0]
     and	r0, r1
@@ -87,7 +87,7 @@ EffectPitchBlackPowerStone:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #32
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #127
     b	.L_return
     .ltorg
@@ -211,7 +211,7 @@ EffectPitchBlackPowerStone:
     add	r1, r4, #0
     add	r0, r2, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r5, #0
     ldrb	r1, [r7, #0]
     and	r0, r1
@@ -225,7 +225,7 @@ EffectPitchBlackPowerStone:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r4, #0
     bl	F_08019670
     ldrh	r7, [r7, #0]

@@ -44,4 +44,21 @@ enum CardStateMask
     STATE_UNK_8 = 1 << 8, /* also tests card flags 31 (must be clear) and 32 (must be set) */
 };
 
+/* an action queue id (QueueAction / QueueActionParam / QueueActionParams, run by RunAction);
+   ACTION_PLAYER_1 tags it with player 1. Ids not listed here are not traced yet. */
+#define ACTION_PLAYER_1 0x8000
+enum Action
+{
+    ACTION_DRAW = 37,
+    ACTION_GAIN_LP = 41,
+    ACTION_DAMAGE = 42,
+    ACTION_SKIP_DRAW = 45,
+    ACTION_SKIP_STANDBY = 46,
+    ACTION_SKIP_BATTLE = 47,
+    ACTION_CHANGE_POSITION = 57,
+    ACTION_TAKE_CONTROL = 59,
+    ACTION_NEGATE = 80,
+    ACTION_END_BATTLE = 100,
+};
+
 #endif

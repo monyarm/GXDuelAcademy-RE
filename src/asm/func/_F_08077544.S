@@ -829,7 +829,7 @@ F_08077544:
     add	r1, r4, #0
     movs	r0, #1
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_84
     .ltorg
 .L_case_6:
@@ -905,7 +905,7 @@ F_08077544:
     movs	r0, #1
     add	r1, r4, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     lsl	r4, r4, #8
     ldrb	r1, [r5, #0]
     orr	r4, r1
@@ -1063,7 +1063,7 @@ F_08077544:
     movs	r0, #1
     add	r1, r4, #0
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r1, #255
     lsl	r1, r1, #8
     add	r0, r1, #0

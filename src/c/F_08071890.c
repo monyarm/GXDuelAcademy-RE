@@ -31,7 +31,7 @@ struct B2
 
 s32 IsSameNameCard(u32, u16);
 void F_08071778(void);
-void DrawDialogueNumber(s32, u32, s32);
+void QueueActionParams(s32, u32, s32);
 void F_0806C578(s32, u32);
 
 s32 F_08072110(s32 arg0, s32 arg1);

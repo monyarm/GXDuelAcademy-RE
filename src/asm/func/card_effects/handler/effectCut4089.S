@@ -22,7 +22,7 @@ EffectCut4089:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r5, #0
 .L_loop_2:
     movs	r4, #0

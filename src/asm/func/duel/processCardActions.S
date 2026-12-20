@@ -443,7 +443,7 @@ ProcessCardActions:
     movs	r0, #59
     add	r1, r4, #0
     movs	r2, #8
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r6, #0
     movs	r1, #127
     and	r0, r1
@@ -660,7 +660,7 @@ ProcessCardActions:
     add	r1, r6, #0
     movs	r0, #59
     movs	r2, #4
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_35:
     ldr	r1, [sp, #104]
     cmp	r1, #0
@@ -1035,7 +1035,7 @@ ProcessCardActions:
     movs	r0, #59
     movs	r2, #5
     str	r3, [sp, #156]
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     sub	r4, #100
     ldr	r3, [sp, #156]
     cmp	r4, #26
@@ -2477,7 +2477,7 @@ ProcessCardActions:
 .L_skip_138:
     ldr	r1, =0x00001843
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_88:
     movs	r7, #1
     add	sl, r7

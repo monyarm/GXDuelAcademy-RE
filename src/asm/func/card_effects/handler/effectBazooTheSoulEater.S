@@ -185,7 +185,7 @@ EffectBazooTheSoulEater:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	r0, r4, #0
     ldrb	r1, [r7, #0]
     and	r0, r1

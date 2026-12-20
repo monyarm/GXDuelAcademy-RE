@@ -59,7 +59,7 @@ EffectShallowGrave:
     lsr	r1, r6, #24
     add	r0, r2, #0
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_2
     .ltorg
 .L_skip_3:

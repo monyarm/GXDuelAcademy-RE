@@ -1,6 +1,6 @@
-.file "drawDialogueNumber.S"
+.file "queueActionParams.S"
 .thumb
-DrawDialogueNumber:
+QueueActionParams:
     push	{r4, r5, r6, lr}
     ldr	r4, =UnkRam_020214E0
     ldr	r3, =0x0000090C

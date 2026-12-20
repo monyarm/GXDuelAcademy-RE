@@ -87,7 +87,7 @@ F_0806BF38:
     movs	r0, #8
     movs	r1, #255
     movs	r2, #0
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     bl	F_0801F4C0
     movs	r0, #2
     ldrb	r4, [r4, #0]

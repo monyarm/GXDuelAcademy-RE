@@ -85,7 +85,7 @@ F_080666B8:
 .L_skip_6:
     lsr	r1, r7, #16
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r2, #1
     str	r2, [sp, #0]
     b	.L_skip_3
@@ -109,7 +109,7 @@ F_080666B8:
 .L_skip_7:
     lsr	r1, r7, #16
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #1
     str	r0, [sp, #0]
 .L_skip_3:
@@ -223,7 +223,7 @@ F_080666B8:
 .L_skip_12:
     add	r1, r4, #0
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_11:
     movs	r0, #2
     add	r8, r0
@@ -272,7 +272,7 @@ F_080666B8:
 .L_skip_16:
     lsr	r1, r7, #16
     movs	r2, #13
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
 .L_skip_15:
     movs	r0, #59
     mov	r3, sl
@@ -282,7 +282,7 @@ F_080666B8:
 .L_skip_17:
     lsr	r1, r7, #16
     movs	r2, #8
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     add	sp, #12
     pop	{r3, r4, r5}
     mov	r8, r3

@@ -216,7 +216,7 @@ F_0806692C:
     lsl	r1, r3, #16
     lsr	r1, r1, #16
     movs	r2, #1
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     b	.L_skip_17
     .ltorg
 .L_skip_15:

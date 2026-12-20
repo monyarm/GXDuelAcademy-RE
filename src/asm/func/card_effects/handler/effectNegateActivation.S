@@ -301,7 +301,7 @@ EffectNegateActivation:
     lsr	r1, r1, #24
     add	r0, r2, #0
     movs	r2, #31
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #127
     b	.L_skip_40
     .ltorg

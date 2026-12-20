@@ -3,12 +3,12 @@
 #include "card_ids.h"
 
 s32 EffectHinoKaguTsuchi(struct CardEffectArgs *args) {
-    s32 v0;
+    s32 action;
     if (args->player == 0) {
-        v0 = 32822;
+        action = 32822;
     } else {
-        v0 = 54;
+        action = 54;
     }
-    DrawDialogueNumber(v0, CARD_HINO_KAGU_TSUCHI, 1);
+    QueueActionParams(action, CARD_HINO_KAGU_TSUCHI, 1);
     return 0;
 }

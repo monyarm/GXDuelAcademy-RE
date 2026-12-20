@@ -76,7 +76,7 @@ EffectCut6101:
     ldrb	r1, [r6, #9]
     add	r0, r2, #0
     movs	r2, #14
-    bl	DrawDialogueNumber
+    bl	QueueActionParams
     movs	r0, #10
     b	.L_return
     .ltorg
