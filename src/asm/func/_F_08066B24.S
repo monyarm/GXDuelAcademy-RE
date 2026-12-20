@@ -573,7 +573,7 @@ F_08066B24:
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DCED4
+    bl	IsFlipEffectMonster
     movs	r1, #1
     and	r0, r1
     lsl	r0, r0, #3

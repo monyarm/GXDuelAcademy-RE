@@ -129,7 +129,7 @@ F_080C7298:
     .ltorg
 .L_skip_5:
     mov	r0, r8
-    bl	F_080DCDC0
+    bl	GetToonClass
     cmp	r0, #0
 .L_loop_3:
     beq	.L_skip_8

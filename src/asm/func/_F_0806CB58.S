@@ -317,7 +317,7 @@ F_0806CB58:
     bl	QueueActionParams
 .L_skip_29:
     add	r0, r6, #0
-    bl	IsFlipMonsterAtLocation
+    bl	CanFlipFaceDownAtLocation
     cmp	r0, #0
     beq	.L_skip_31
     ldr	r0, [sp, #0]

@@ -91,7 +91,7 @@ F_08030834:
     b	.L_case_2
 .L_skip_5:
     add	r0, r6, #0
-    bl	F_080DCED4
+    bl	IsFlipEffectMonster
     cmp	r0, #0
     beq	.L_skip_6
     b	.L_case_2

@@ -34,7 +34,7 @@ F_0801100C:
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DCDC0
+    bl	GetToonClass
     cmp	r0, #0
     beq	.L_skip
     movs	r0, #1

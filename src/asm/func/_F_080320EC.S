@@ -92,7 +92,7 @@ F_080320EC:
     cmp	r0, #1
     bne	.L_skip_4
     add	r0, r2, #0
-    bl	F_080DCDC0
+    bl	GetToonClass
     cmp	r0, #0
     beq	.L_loop
 .L_skip_4:

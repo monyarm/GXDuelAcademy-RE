@@ -72,7 +72,7 @@ F_0806F308:
     and	r0, r2
     strb	r0, [r1, #0]
     ldrh	r0, [r4, #0]
-    bl	F_080DCED4
+    bl	IsFlipEffectMonster
     cmp	r0, #0
     beq	.L_skip_6
     ldrb	r1, [r4, #3]

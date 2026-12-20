@@ -33,7 +33,7 @@ F_080DD328:
     b	.L_skip_5
 .L_skip_4:
     add	r0, r4, #0
-    bl	F_080DCDC0
+    bl	GetToonClass
     cmp	r0, #2
     bgt	.L_skip_6
     cmp	r0, #1

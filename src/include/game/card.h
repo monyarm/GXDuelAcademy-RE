@@ -4,6 +4,10 @@
 #include "structs/CardStats.h"
 
 extern s32 card_stats[];
+extern u16 card_number_to_id[];
+
+s32 IsFusionMonster(u16 card);
+s32 IsRitualMonster(u16 card);
 
 /* IsFusionMonster / IsRitualMonster: 1 when the card is a monster of that category.
    DEFINE_IS_CATEGORY_MONSTER(Fusion) pastes the category into the function name and into

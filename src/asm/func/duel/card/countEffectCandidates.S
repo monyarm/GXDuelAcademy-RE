@@ -8993,7 +8993,7 @@ CountEffectCandidates:
     ldrh	r0, [r0, #36]
     lsl	r0, r0, #17
     lsr	r0, r0, #17
-    bl	F_080DCED4
+    bl	IsFlipEffectMonster
     cmp	r0, #0
     beq	.L_F_0805FA04_skip_2
     add	r0, r4, #0
@@ -12043,7 +12043,7 @@ CountEffectCandidates:
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DCDC0
+    bl	GetToonClass
     cmp	r0, #2
     bgt	.L_F_08061288_skip_10
     cmp	r0, #1

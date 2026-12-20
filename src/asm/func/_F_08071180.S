@@ -106,7 +106,7 @@ F_08071180:
     movs	r6, #0
     strh	r6, [r5, #0]
     add	r0, r4, #0
-    bl	F_080DCED4
+    bl	IsFlipEffectMonster
     cmp	r0, #0
     beq	.L_skip_9
     movs	r0, #1

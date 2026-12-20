@@ -56,7 +56,7 @@ F_080AA7C8:
     add	r0, r0, r1
     strh	r5, [r0, #0]
     add	r0, r6, #0
-    bl	F_080DD58C
+    bl	GetFusionMaterialCount
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #2

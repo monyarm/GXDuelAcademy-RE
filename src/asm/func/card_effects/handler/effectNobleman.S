@@ -182,7 +182,7 @@ EffectNobleman:
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DCED4
+    bl	IsFlipEffectMonster
     cmp	r0, #0
     bne	.L_skip_18
     b	.L_skip_2

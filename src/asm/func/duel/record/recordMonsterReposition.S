@@ -175,7 +175,7 @@ RecordMonsterReposition:
     movs	r0, #2
     strh	r0, [r5, #0]
     ldrh	r0, [r4, #0]
-    bl	F_080DCDC0
+    bl	GetToonClass
     cmp	r0, #2
     bgt	.L_skip_5
     cmp	r0, #1

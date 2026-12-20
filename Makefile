@@ -90,7 +90,7 @@ AGBCC_FOR = $(AGBCC_DIR)/$(or $(shell head -1 $(1) | sed -n 's@^// compiler: \(a
 
 # cpp records the headers each file really includes (-MD -MP), so a header edit
 # rebuilds only the files that include it.
-$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
+$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_card_traits.stamp
 	@mkdir -p $(@D)
 	set -o pipefail; $(CC) -E -P -x c -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
 	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
@@ -330,7 +330,7 @@ reassemble: $(OUT_ROM)
 # and gitignored. If present it is used as-is (rom-hack edits survive);
 # on a fresh clone the exporter creates it once. Re-run the exporter
 # explicitly to reset to vanilla ROM content.
-$(STAMP_DIR)/export_cards.stamp: tools/export_cards.py $(TYPES_CSVS) $(ORIG_ROM)
+$(STAMP_DIR)/export_cards.stamp: tools/export_cards.py tools/gxda/rom_predicates.py $(TYPES_CSVS) $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_cards.py
 	@touch $@
@@ -648,6 +648,13 @@ $(CARD_IDS_H): $(STAMP_DIR)/card_tables.stamp
 $(STAMP_DIR)/card_tables.stamp: tools/format_card_tables.py tools/gxda/card_tables.py tools/gxda/events.py $(CARD_JSON) $(wildcard $(DATA_DIR)/cut_cards.json)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_card_tables.py
+	@touch $@
+
+# Card trait/subtype predicate test lists (tools/format_card_traits.py): generated C
+# include fragments under tmp/generated/include/card_predicates/ from card.json.
+$(STAMP_DIR)/format_card_traits.stamp: tools/format_card_traits.py tools/gxda/card_tables.py tools/gxda/rom_predicates.py $(CARD_JSON) $(wildcard $(DATA_DIR)/cut_cards.json)
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
+	python3 tools/format_card_traits.py
 	@touch $@
 
 # Starter decks (tools/export_starter_decks.py): gitignored .ydk files under

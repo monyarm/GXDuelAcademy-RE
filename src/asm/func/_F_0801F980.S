@@ -196,7 +196,7 @@ F_0801F980:
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DCDC0
+    bl	GetToonClass
     cmp	r0, #1
     blt	.L_skip_25
     cmp	r0, #2

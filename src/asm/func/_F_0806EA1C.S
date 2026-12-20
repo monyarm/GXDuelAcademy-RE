@@ -61,7 +61,7 @@ F_0806EA1C:
     b	.L_skip_2
 .L_skip_6:
     add	r0, r6, #0
-    bl	F_080DCDC0
+    bl	GetToonClass
     cmp	r0, #1
     blt	.L_skip_7
     cmp	r0, #2

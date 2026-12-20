@@ -1,6 +1,6 @@
 .file "isFlipMonsterAtLocation.S"
 .thumb
-IsFlipMonsterAtLocation:
+CanFlipFaceDownAtLocation:
     push	{lr}
     ldr	r3, =Duelist
     movs	r1, #127
@@ -18,7 +18,7 @@ IsFlipMonsterAtLocation:
     ldrh	r2, [r2, #36]
     lsl	r0, r2, #17
     lsr	r0, r0, #17
-    bl	IsFlipMonster
+    bl	CanFlipFaceDown
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     pop	{r1}

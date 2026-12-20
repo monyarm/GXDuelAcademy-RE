@@ -70,7 +70,7 @@ F_08030330:
     cmp	r5, #1
     bne	.L_skip_9
     add	r0, r4, #0
-    bl	F_080DCED4
+    bl	IsFlipEffectMonster
     cmp	r0, #0
     beq	.L_skip_6
 .L_skip_3:

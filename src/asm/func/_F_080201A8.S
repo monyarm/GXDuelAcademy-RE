@@ -53,7 +53,7 @@ F_080201A8:
     ldrh	r2, [r2, #36]
     lsl	r0, r2, #17
     lsr	r0, r0, #17
-    bl	F_080DCDC0
+    bl	GetToonClass
     cmp	r0, #2
     bgt	.L_skip
     cmp	r0, #1
@@ -64,7 +64,7 @@ F_080201A8:
     cmp	r0, #0
     beq	.L_skip_2
     add	r0, r6, #0
-    bl	F_080DCDC0
+    bl	GetToonClass
     cmp	r0, #0
     beq	.L_skip_3
     b	.L_skip_2

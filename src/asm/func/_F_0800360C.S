@@ -98,7 +98,7 @@ F_0800360C:
 .L_skip_5:
     movs	r4, #0
     add	r0, r6, #0
-    bl	F_080DCDC0
+    bl	GetToonClass
     cmp	r0, #0
     beq	.L_skip_10
     ldr	r1, =str_toon

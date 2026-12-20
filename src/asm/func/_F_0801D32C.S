@@ -137,7 +137,7 @@ F_0801D32C:
     bl	ClearCardFlagAt
 .L_skip_9:
     add	r0, r5, #0
-    bl	IsFlipMonsterAtLocation
+    bl	CanFlipFaceDownAtLocation
     cmp	r0, #0
     beq	.L_skip_12
     add	r0, r5, #0
