@@ -8,7 +8,7 @@ struct P15
     u16 rest:1;
 };
 
-void F_0801ABF0(s32, s32);
+void InflictDamage(s32, s32);
 void F_080220D4(s32);
 s32 DrawDialogueNumber(s32, u16, s32);
 s32 PlaySfx(s32);

@@ -81,7 +81,7 @@ EffectOnDamageTaken:
     lsr	r0, r0, #31
     movs	r1, #250
     lsl	r1, r1, #2
-    bl	F_0801AD6C
+    bl	GainLifePoints
     cmp	r4, #0
     ble	.L_skip_12
 .L_loop:
@@ -90,7 +90,7 @@ EffectOnDamageTaken:
     lsr	r0, r0, #31
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801AD6C
+    bl	GainLifePoints
     sub	r4, #1
     cmp	r4, #0
     bne	.L_loop
@@ -103,7 +103,7 @@ EffectOnDamageTaken:
     sub	r0, r0, r1
     movs	r1, #175
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
     cmp	r4, #0
     ble	.L_skip_12
     movs	r6, #1
@@ -114,7 +114,7 @@ EffectOnDamageTaken:
     sub	r0, r6, r0
     movs	r1, #150
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
     sub	r4, #1
     cmp	r4, #0
     bne	.L_loop_2

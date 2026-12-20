@@ -862,7 +862,7 @@ F_08064388:
     lsl	r0, r1, #30
     lsr	r0, r0, #31
     mov	r1, r8
-    bl	F_0801ABF0
+    bl	InflictDamage
     ldrb	r4, [r4, #0]
     lsl	r0, r4, #30
     lsr	r0, r0, #31

@@ -116,7 +116,7 @@ EffectGoodGoblinHousekeeping:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     mov	r1, ip
-    bl	F_0801B28C
+    bl	DrawCards
     movs	r0, #127
     b	.L_skip_12
     .hword 0x0000   @ pad to 4-byte boundary before the pool

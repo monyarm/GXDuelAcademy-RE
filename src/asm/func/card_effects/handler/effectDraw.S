@@ -150,7 +150,7 @@ EffectDraw:
     lsl	r0, r5, #31
     lsr	r0, r0, #31
     add	r1, r4, #0
-    bl	F_0801B28C
+    bl	DrawCards
 .L_skip_2:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

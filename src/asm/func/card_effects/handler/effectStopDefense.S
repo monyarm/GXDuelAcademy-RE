@@ -51,7 +51,7 @@ EffectStopDefense:
     add	r1, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -62,7 +62,7 @@ EffectStopDefense:
     add	r1, r4, #0
     movs	r2, #1
     movs	r3, #1
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
 .L_skip_3:
     movs	r0, #1
     ldrb	r5, [r5, #0]

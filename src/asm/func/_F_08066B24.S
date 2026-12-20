@@ -1017,7 +1017,7 @@ F_08066B24:
     add	r1, r1, r4
     ldr	r1, [r1, #0]
     add	r0, r6, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
     add	r3, r6, #0
     mul	r3, r5
     add	r3, r3, r7

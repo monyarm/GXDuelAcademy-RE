@@ -40,7 +40,7 @@ EffectPrincessOfTsurugi:
     lsl	r1, r1, #2
     add	r1, r1, r3
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

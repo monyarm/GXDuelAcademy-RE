@@ -21,7 +21,7 @@ F_08078450:
     movs	r0, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
 .L_skip:
     ldr	r1, =Duelist
     ldr	r0, =0x00005669

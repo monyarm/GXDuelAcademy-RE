@@ -46,7 +46,7 @@ EffectCut4592:
     lsl	r2, r1, #23
     lsr	r2, r2, #24
     add	r1, r3, #0
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip_2:
     add	r4, #1
     ldrb	r1, [r5, #8]

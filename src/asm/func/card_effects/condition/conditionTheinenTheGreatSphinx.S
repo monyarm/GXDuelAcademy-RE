@@ -19,7 +19,7 @@ ConditionTheinenTheGreatSphinx:
     lsr	r1, r1, #24
     movs	r2, #250
     lsl	r2, r2, #1
-    bl	F_08030280
+    bl	CanPayLifePoints
     cmp	r0, #0
     beq	.L_skip_2
     add	r0, r4, #0
@@ -40,7 +40,7 @@ ConditionTheinenTheGreatSphinx:
     lsr	r1, r1, #24
     movs	r2, #250
     lsl	r2, r2, #1
-    bl	F_08030280
+    bl	CanPayLifePoints
 .L_skip_3:
     lsl	r0, r0, #16
     lsr	r0, r0, #16

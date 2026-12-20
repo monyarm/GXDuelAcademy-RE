@@ -271,7 +271,7 @@ EffectGainLp:
     sub	r0, r7, r4
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
     add	r5, #1
     ldr	r0, [r6, #0]
     cmp	r5, r0
@@ -319,7 +319,7 @@ EffectGainLp:
 .L_skip_29:
     orr	r1, r3
 .L_skip_22:
-    bl	F_0801AD6C
+    bl	GainLifePoints
 .L_skip_2:
     movs	r0, #0
     add	sp, #24

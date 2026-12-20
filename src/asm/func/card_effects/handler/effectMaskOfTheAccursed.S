@@ -66,7 +66,7 @@ EffectMaskOfTheAccursed:
     lsr	r0, r0, #23
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_6:
     movs	r0, #0
 .L_return:

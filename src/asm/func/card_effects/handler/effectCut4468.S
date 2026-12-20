@@ -20,7 +20,7 @@ EffectCut4468:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r1, =0x00001388
-    bl	F_0801ABF0
+    bl	InflictDamage
     movs	r0, #1
     ldrb	r1, [r4, #0]
     and	r0, r1
@@ -43,7 +43,7 @@ EffectCut4468:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r1, =0x00000BB8
-    bl	F_0801AD6C
+    bl	GainLifePoints
     movs	r0, #1
     ldrb	r1, [r4, #0]
     and	r0, r1

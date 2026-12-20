@@ -81,7 +81,7 @@ F_080784A0:
     add	r0, r4, #0
     movs	r2, #1
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
 .L_skip_4:
     movs	r2, #60
     cmp	r4, #0

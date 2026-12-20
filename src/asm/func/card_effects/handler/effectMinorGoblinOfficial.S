@@ -31,7 +31,7 @@ EffectMinorGoblinOfficial:
     sub	r0, r0, r1
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_16:
     movs	r0, #0
     b	.L_return

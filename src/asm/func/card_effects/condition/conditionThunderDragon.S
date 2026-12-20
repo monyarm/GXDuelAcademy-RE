@@ -38,7 +38,7 @@ ConditionThunderDragon:
     lsr	r0, r0, #31
     lsr	r1, r5, #24
     movs	r2, #0
-    bl	F_08030280
+    bl	CanPayLifePoints
     lsl	r0, r0, #16
     lsr	r0, r0, #16
 .L_return:

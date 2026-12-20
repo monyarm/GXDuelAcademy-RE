@@ -200,7 +200,7 @@ EffectFlipAllAndDamage:
     lsl	r1, r1, #2
     add	r1, r1, r7
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_11
 .L_skip_13:
     mov	r1, r9
@@ -212,7 +212,7 @@ EffectFlipAllAndDamage:
     lsl	r1, r1, #3
     add	r1, r1, r7
     lsl	r1, r1, #4
-    bl	F_0801AD6C
+    bl	GainLifePoints
 .L_skip_11:
     movs	r0, #120
     b	.L_skip_6

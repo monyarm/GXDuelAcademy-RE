@@ -219,7 +219,7 @@ F_08069E3E:
     add	r0, r7, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
     b	.L_skip_5
 .L_skip_7:
     movs	r0, #1
@@ -779,7 +779,7 @@ F_08069E3E:
     add	r0, r7, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
     b	.L_skip_27
 .L_skip_50:
     mov	r3, sl

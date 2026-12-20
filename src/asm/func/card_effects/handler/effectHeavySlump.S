@@ -77,7 +77,7 @@ EffectHeavySlump:
     lsr	r0, r0, #31
     sub	r0, r5, r0
     movs	r1, #2
-    bl	F_0801B28C
+    bl	DrawCards
     movs	r0, #0
     pop	{r3}
     mov	r8, r3

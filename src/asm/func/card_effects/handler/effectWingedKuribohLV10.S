@@ -73,7 +73,7 @@ EffectWingedKuribohLV10:
     movs	r0, #1
     sub	r0, r0, r1
     mov	r1, r9
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_5:
     movs	r0, #0
     pop	{r3, r4}

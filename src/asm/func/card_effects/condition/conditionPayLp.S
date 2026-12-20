@@ -66,7 +66,7 @@ ConditionPayLp:
     lsr	r1, r6, #24
     movs	r2, #250
     lsl	r2, r2, #2
-    bl	F_08030280
+    bl	CanPayLifePoints
     cmp	r0, #0
     beq	.L_skip_4
     ldrb	r5, [r5, #0]
@@ -82,7 +82,7 @@ ConditionPayLp:
     movs	r2, #250
     lsl	r2, r2, #3
 .L_skip_6:
-    bl	F_08030280
+    bl	CanPayLifePoints
 .L_skip_7:
     lsl	r0, r0, #16
     lsr	r0, r0, #16

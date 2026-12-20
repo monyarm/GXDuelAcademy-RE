@@ -98,7 +98,7 @@ EffectArmorExe:
     lsl	r2, r3, #23
     lsr	r1, r2, #24
     add	r2, r1, #0
-    bl	F_080184C0
+    bl	DestroyCard
     b	.L_skip_15
 .L_skip_11:
     movs	r0, #6

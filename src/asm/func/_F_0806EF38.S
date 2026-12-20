@@ -340,7 +340,7 @@ F_0806EF38:
     lsl	r0, r2, #31
     lsr	r0, r0, #31
     lsl	r1, r5, #1
-    bl	F_0801B28C
+    bl	DrawCards
     cmp	r0, #0
     beq	.L_skip_14
     ldrb	r4, [r4, #3]

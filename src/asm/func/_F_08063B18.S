@@ -195,7 +195,7 @@ F_08063B18:
     add	r1, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
     add	r1, r4, #0
     ldr	r0, =0x0000803B
     movs	r2, #9

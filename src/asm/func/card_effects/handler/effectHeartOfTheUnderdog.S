@@ -51,7 +51,7 @@ EffectHeartOfTheUnderdog:
     lsl	r0, r4, #31
     lsr	r0, r0, #31
     movs	r1, #1
-    bl	F_0801B28C
+    bl	DrawCards
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

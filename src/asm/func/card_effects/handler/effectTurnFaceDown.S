@@ -54,7 +54,7 @@ EffectTurnFaceDown:
     lsr	r1, r5, #24
     movs	r2, #1
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
 .L_skip_3:
     movs	r0, #1
     ldrb	r1, [r4, #0]

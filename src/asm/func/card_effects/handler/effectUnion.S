@@ -242,7 +242,7 @@ EffectUnion:
     lsl	r1, r1, #2
     add	r1, r1, r7
     lsl	r1, r1, #3
-    bl	F_0801AD6C
+    bl	GainLifePoints
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

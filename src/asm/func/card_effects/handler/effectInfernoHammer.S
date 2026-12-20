@@ -159,7 +159,7 @@ EffectInfernoHammer:
     add	r1, r4, #0
     movs	r2, #1
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
     b	.L_skip_2
 .L_skip_12:
     movs	r0, #3

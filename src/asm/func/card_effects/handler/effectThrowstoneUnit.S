@@ -66,7 +66,7 @@ EffectThrowstoneUnit:
     lsr	r0, r0, #31
     lsr	r2, r4, #24
     add	r1, r5, #0
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip:
     movs	r0, #0
     pop	{r3}

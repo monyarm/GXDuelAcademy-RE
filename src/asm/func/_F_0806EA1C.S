@@ -55,7 +55,7 @@ F_0806EA1C:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #0
-    bl	F_08030280
+    bl	CanPayLifePoints
     cmp	r0, #0
     bne	.L_skip_6
     b	.L_skip_2
@@ -485,7 +485,7 @@ F_0806EA1C:
     lsl	r2, r2, #1
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_08030280
+    bl	CanPayLifePoints
     cmp	r0, #0
     beq	.L_skip_2
     add	r0, r4, #0

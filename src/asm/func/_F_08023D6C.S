@@ -753,7 +753,7 @@ F_08023D6C:
     add	r2, r2, r5
     ldrb	r1, [r2, #0]
     movs	r2, #255
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip_33:
     ldr	r0, =EffectContext
     ldr	r1, =0x000007CC
@@ -1360,7 +1360,7 @@ F_08023D6C:
     lsr	r0, r6, #7
     add	r2, r4, #0
     add	r1, r2, #0
-    bl	F_080184C0
+    bl	DestroyCard
     ldr	r0, =EffectContext
     ldr	r3, =UnkRam_0202048C - EffectContext
     add	r0, r0, r3
@@ -1368,7 +1368,7 @@ F_08023D6C:
     lsl	r0, r0, #31
     lsr	r0, r0, #31
     ldr	r1, =0x00000BB8
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_62:
     movs	r4, #1
     add	r8, r4

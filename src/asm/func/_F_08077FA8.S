@@ -270,7 +270,7 @@ F_08077FA8:
     lsr	r0, r0, #31
     movs	r1, #250
     lsl	r1, r1, #3
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_15:
     mov	r0, sl
     cmp	r0, #0

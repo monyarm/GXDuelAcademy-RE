@@ -67,7 +67,7 @@ EffectDesertapir:
     ldrb	r1, [r4, #9]
     movs	r2, #1
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
 .L_skip:
     movs	r0, #0
     add	sp, #8

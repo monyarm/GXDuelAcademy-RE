@@ -459,7 +459,7 @@ F_08067E60:
     lsr	r1, r1, #24
     add	r0, r7, #0
     movs	r2, #255
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip_24:
     ldr	r3, [sp, #272]
     cmp	r3, #0
@@ -605,7 +605,7 @@ F_08067E60:
     add	r0, r4, #0
     add	r1, r2, #0
     movs	r2, #0
-    bl	F_08030280
+    bl	CanPayLifePoints
     cmp	r0, #0
     beq	.L_skip_29
     .hword 0xF000, 0xFF80   @ bl	0x8069288
@@ -922,7 +922,7 @@ F_08067E60:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     movs	r2, #255
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip_48:
     ldr	r3, =card_number_to_id
     ldr	r6, =Duelist
@@ -1637,7 +1637,7 @@ F_08067E60:
     add	r1, r4, #0
     movs	r2, #0
     str	r3, [sp, #276]
-    bl	F_08030280
+    bl	CanPayLifePoints
     ldr	r3, [sp, #276]
     cmp	r0, #0
     beq	.L_skip_86

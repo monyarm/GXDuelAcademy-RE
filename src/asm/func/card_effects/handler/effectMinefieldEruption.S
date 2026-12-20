@@ -56,7 +56,7 @@ EffectMinefieldEruption:
     lsl	r1, r1, #2
     add	r1, r1, r7
     lsl	r1, r1, #3
-    bl	F_0801ABF0
+    bl	InflictDamage
     bl	ProcessCardActions
 .L_skip:
     movs	r0, #0

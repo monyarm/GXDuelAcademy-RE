@@ -66,7 +66,7 @@ EffectDestroyDefenseMonster:
     lsr	r0, r4, #31
     ldrh	r1, [r5, #6]
     lsr	r2, r6, #24
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

@@ -393,7 +393,7 @@ F_0806CE2C:
     mov	r0, sl
     mov	r1, r8
     movs	r2, #255
-    bl	F_080184C0
+    bl	DestroyCard
     bl	.L_F_0806DCA2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -1326,7 +1326,7 @@ F_0806CE2C:
     lsr	r2, r2, #16
 .L_skip_144:
     mov	r1, r8
-    bl	F_080184C0
+    bl	DestroyCard
     b	.L_F_0806DB6C
     .ltorg
 .L_skip_145:
@@ -1392,7 +1392,7 @@ F_0806CE2C:
     mov	r1, r8
     movs	r2, #0
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
     b	.L_F_0806DB6C
 .L_skip_156:
     ldr	r4, [sp, #12]

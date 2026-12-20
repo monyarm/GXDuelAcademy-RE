@@ -110,7 +110,7 @@ EffectGraverobbersRetribution:
     mov	r2, r8
     mul	r2, r1
     add	r1, r2, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip:
     movs	r0, #0
     pop	{r3, r4}

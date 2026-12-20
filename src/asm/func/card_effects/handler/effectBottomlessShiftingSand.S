@@ -241,7 +241,7 @@ EffectBottomlessShiftingSand:
     ldrh	r5, [r5, #0]
     lsl	r2, r5, #23
     lsr	r2, r2, #24
-    bl	F_080184C0
+    bl	DestroyCard
     b	.L_skip_2
 .L_skip_19:
     ldrb	r1, [r5, #9]
@@ -373,7 +373,7 @@ EffectBottomlessShiftingSand:
     lsl	r2, r5, #23
     lsr	r2, r2, #24
     add	r1, r6, #0
-    bl	F_080184C0
+    bl	DestroyCard
     b	.L_skip_2
     .ltorg
 .L_skip_22:
@@ -463,7 +463,7 @@ EffectBottomlessShiftingSand:
     lsr	r0, r4, #31
     lsr	r1, r3, #24
     add	r2, r1, #0
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip_2:
     movs	r0, #0
 .L_skip_20:

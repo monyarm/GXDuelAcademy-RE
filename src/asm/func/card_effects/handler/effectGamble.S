@@ -64,7 +64,7 @@ EffectGamble:
     orr	r2, r3
     movs	r1, #5
     sub	r1, r1, r2
-    bl	F_0801B28C
+    bl	DrawCards
     b	.L_skip_20
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

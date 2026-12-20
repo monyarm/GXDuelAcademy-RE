@@ -290,7 +290,7 @@ EffectTimeWizard:
     bl	F_080E2304
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_7
     .ltorg
 .L_case_8:

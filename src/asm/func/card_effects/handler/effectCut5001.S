@@ -45,7 +45,7 @@ EffectCut5001:
     add	r1, r3, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
 .L_skip_2:
     add	r5, #1
     cmp	r5, #4

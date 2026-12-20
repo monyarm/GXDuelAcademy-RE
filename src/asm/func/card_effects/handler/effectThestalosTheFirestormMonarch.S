@@ -80,7 +80,7 @@ EffectThestalosTheFirestormMonarch:
     lsr	r1, r1, #28
     movs	r2, #100
     mul	r1, r2
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip:
     movs	r0, #0
 .L_return:

@@ -46,7 +46,7 @@ F_08006F44:
     bl	F_080220D4
     movs	r0, #1
     movs	r1, #1
-    bl	F_0801B28C
+    bl	DrawCards
     ldr	r2, =Duelist
     ldr	r7, =0x00005636
     add	r3, r2, r7
@@ -271,7 +271,7 @@ F_08006F44:
     bl	F_080220D4
     movs	r0, #0
     movs	r1, #1
-    bl	F_0801B28C
+    bl	DrawCards
     ldr	r0, =0x00008016
     bl	F_080220D4
     ldr	r0, =0x00008017

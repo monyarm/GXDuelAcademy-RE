@@ -188,7 +188,7 @@ StateMachineDuelScreen:
     bl	F_080220D4
     movs	r0, #0
     movs	r1, #1
-    bl	F_0801B28C
+    bl	DrawCards
     ldr	r0, =0x00008016
     bl	F_080220D4
     ldr	r0, =0x00008017

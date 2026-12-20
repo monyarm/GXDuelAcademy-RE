@@ -1,6 +1,6 @@
-.file "_F_0801AD6C.S"
+.file "gainLifePoints.S"
 .thumb
-F_0801AD6C:
+GainLifePoints:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
     mov	r6, r8
@@ -69,7 +69,7 @@ F_0801AD6C:
     sub	r0, r7, r6
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
     sub	r4, #1
     cmp	r4, #0
     bne	.L_loop

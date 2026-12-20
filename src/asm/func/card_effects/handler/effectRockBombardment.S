@@ -15,7 +15,7 @@ EffectRockBombardment:
     sub	r0, r4, r0
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
     ldrb	r5, [r5, #0]
     and	r4, r5
     movs	r0, #36

@@ -227,7 +227,7 @@ F_0806692C:
     movs	r0, #1
     sub	r0, r0, r6
     ldr	r1, [sp, #28]
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_return:
     pop	{r3, r4}
     mov	r8, r3

@@ -44,7 +44,7 @@ EffectMassDriver:
     sub	r0, r1, r0
     movs	r1, #200
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip:
     movs	r0, #0
     pop	{r4, r5}

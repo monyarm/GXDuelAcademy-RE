@@ -41,7 +41,7 @@ EffectGiftOfTheMysticalElf:
     lsl	r1, r2, #4
     sub	r1, r1, r2
     lsl	r1, r1, #2
-    bl	F_0801AD6C
+    bl	GainLifePoints
 .L_skip:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

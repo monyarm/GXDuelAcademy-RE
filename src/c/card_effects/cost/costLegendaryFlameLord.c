@@ -2,6 +2,6 @@
 #include "structs/CardEffectArgs.h"
 
 s32 CostLegendaryFlameLord(struct CardEffectArgs *args) {
-    F_08019718(args->location, 3);
+    RemoveSpellCounters(args->location, 3);
     return 1;
 }

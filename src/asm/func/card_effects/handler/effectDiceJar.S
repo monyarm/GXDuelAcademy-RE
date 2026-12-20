@@ -52,7 +52,7 @@ EffectDiceJar:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r1, =0x00001770
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_11
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -65,7 +65,7 @@ EffectDiceJar:
     lsl	r1, r1, #2
     add	r1, r1, r4
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_11:
     cmp	r5, r4
     ble	.L_skip_13
@@ -76,7 +76,7 @@ EffectDiceJar:
     lsr	r0, r0, #31
     sub	r0, r7, r0
     ldr	r1, =0x00001770
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_13
     .ltorg
 .L_skip_14:
@@ -89,7 +89,7 @@ EffectDiceJar:
     lsl	r1, r1, #2
     add	r1, r1, r5
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_13:
     cmp	r5, r4
     beq	.L_loop_2

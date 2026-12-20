@@ -128,7 +128,7 @@ EffectDangerousMachineTYPE6:
     sub	r0, r0, r1
 .L_skip_33:
     movs	r1, #1
-    bl	F_0801B28C
+    bl	DrawCards
     movs	r0, #10
     b	.L_return
 .L_case_5:
@@ -203,7 +203,7 @@ EffectDangerousMachineTYPE6:
     lsl	r2, r4, #23
     lsr	r2, r2, #24
 .L_skip_35:
-    bl	F_080184C0
+    bl	DestroyCard
     movs	r0, #10
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

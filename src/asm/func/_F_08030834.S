@@ -225,7 +225,7 @@ F_08030834:
     lsl	r1, r2, #23
     lsr	r1, r1, #24
     movs	r2, #0
-    bl	F_08030280
+    bl	CanPayLifePoints
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_case_2

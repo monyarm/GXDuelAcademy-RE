@@ -120,7 +120,7 @@ EffectAttachToAttacker:
     add	r1, #40
     add	r1, r7, r1
     ldr	r1, [r1, #0]
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip
 .L_skip_3:
     ldrb	r6, [r6, #0]
@@ -133,7 +133,7 @@ EffectAttachToAttacker:
     bl	F_080E22EC
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	F_0801AD6C
+    bl	GainLifePoints
 .L_skip:
     movs	r0, #0
     pop	{r3, r4, r5}

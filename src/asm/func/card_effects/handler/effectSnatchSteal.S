@@ -132,7 +132,7 @@ EffectSnatchSteal:
     sub	r0, r0, r1
     movs	r1, #250
     lsl	r1, r1, #2
-    bl	F_0801AD6C
+    bl	GainLifePoints
     b	.L_skip_2
     .ltorg
 .L_skip_3:
@@ -154,7 +154,7 @@ EffectSnatchSteal:
     lsl	r2, r5, #23
     lsr	r1, r2, #24
     add	r2, r1, #0
-    bl	F_080184C0
+    bl	DestroyCard
     b	.L_skip_2
 .L_skip_6:
     ldrb	r2, [r5, #0]

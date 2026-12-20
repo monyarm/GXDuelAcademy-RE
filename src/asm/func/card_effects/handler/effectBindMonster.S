@@ -44,7 +44,7 @@ EffectBindMonster:
     sub	r0, r0, r1
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
     .ltorg
 .L_skip:

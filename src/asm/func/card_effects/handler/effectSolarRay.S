@@ -43,7 +43,7 @@ EffectSolarRay:
     lsl	r1, r2, #4
     sub	r1, r1, r2
     lsl	r1, r1, #3
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_8:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

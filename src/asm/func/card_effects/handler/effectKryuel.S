@@ -41,7 +41,7 @@ EffectKryuel:
     ldrh	r2, [r2, #0]
     lsl	r2, r2, #23
     lsr	r2, r2, #24
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip_3:
     movs	r0, #126
     b	.L_return

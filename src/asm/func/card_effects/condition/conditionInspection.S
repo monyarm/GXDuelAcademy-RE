@@ -82,7 +82,7 @@ ConditionInspection:
     lsr	r1, r4, #24
     movs	r2, #250
     lsl	r2, r2, #1
-    bl	F_08030280
+    bl	CanPayLifePoints
     cmp	r0, #0
     beq	.L_skip_7
     ldrb	r5, [r5, #0]

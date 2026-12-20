@@ -104,7 +104,7 @@ EffectTributeForDamage:
     movs	r0, #1
     sub	r0, r0, r1
     add	r1, r6, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
     movs	r0, #0
     pop	{r4, r5, r6, r7}
     pop	{r1}

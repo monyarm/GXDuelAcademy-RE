@@ -61,7 +61,7 @@ EffectGryphonsFeatherDuster:
     lsl	r1, r1, #2
     add	r1, r1, r7
     lsl	r1, r1, #2
-    bl	F_0801AD6C
+    bl	GainLifePoints
 .L_skip:
     movs	r0, #0
     pop	{r3}

@@ -6,7 +6,7 @@
 s32 ConditionCut5011(struct CardEffectArgs *args) {
     s32 v0;
     s32 v1;
-    if (F_08030280(args->player, args->location, 250 << 2) == 0) {
+    if (CanPayLifePoints(args->player, args->location, 250 << 2) == 0) {
         return 0;
     } else {
         v1 = 0;

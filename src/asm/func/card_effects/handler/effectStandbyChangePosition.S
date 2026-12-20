@@ -120,7 +120,7 @@ EffectStandbyChangePosition:
     add	r1, r6, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
     ldr	r3, =card_number_to_id
     ldrh	r0, [r5, #0]
     lsl	r2, r0, #23

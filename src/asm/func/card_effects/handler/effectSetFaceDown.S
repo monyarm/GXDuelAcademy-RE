@@ -51,7 +51,7 @@ EffectSetFaceDown:
     add	r1, r5, #0
     movs	r2, #1
     movs	r3, #1
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
 .L_skip_30:
     movs	r0, #0
     pop	{r4, r5}

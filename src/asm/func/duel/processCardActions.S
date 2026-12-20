@@ -1052,7 +1052,7 @@ ProcessCardActions:
     sub	r0, r2, r3
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_55
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -2091,7 +2091,7 @@ ProcessCardActions:
     ldr	r0, [sp, #88]
     movs	r1, #150
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_119
     .ltorg
 .L_skip_117:
@@ -2230,7 +2230,7 @@ ProcessCardActions:
     lsl	r1, r1, #3
     add	r1, r1, r2
     lsl	r1, r1, #4
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_125
 .L_skip_121:
     ldr	r4, [sp, #124]
@@ -2613,7 +2613,7 @@ ProcessCardActions:
     add	r1, r1, r0
     lsl	r1, r1, #2
     add	r0, r5, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_140
 .L_skip_148:
     ldr	r1, [sp, #136]
@@ -2637,7 +2637,7 @@ ProcessCardActions:
     sub	r1, r1, r0
     lsl	r1, r1, #2
     movs	r0, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
     ldr	r3, [sp, #136]
     ldrb	r1, [r3, #1]
     lsl	r0, r1, #2
@@ -2665,7 +2665,7 @@ ProcessCardActions:
     add	r1, r1, r0
     lsl	r1, r1, #2
     movs	r0, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
     ldrb	r0, [r4, #1]
     lsl	r1, r0, #5
     sub	r1, r1, r0
@@ -2674,7 +2674,7 @@ ProcessCardActions:
 .L_skip_156:
     lsl	r1, r1, #2
     movs	r0, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_140
 .L_skip_151:
     movs	r0, #1
@@ -2691,7 +2691,7 @@ ProcessCardActions:
     add	r0, r4, #0
     movs	r1, #150
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_140
 .L_skip_149:
     ldr	r2, [sp, #148]
@@ -2713,7 +2713,7 @@ ProcessCardActions:
     add	r1, r1, r0
     lsl	r1, r1, #2
     mov	r0, sl
-    bl	F_0801AD6C
+    bl	GainLifePoints
     b	.L_skip_140
 .L_skip_153:
     ldr	r0, [sp, #152]
@@ -2729,7 +2729,7 @@ ProcessCardActions:
     sub	r0, r0, r1
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_140:
     add	r7, #1
     cmp	r7, #9

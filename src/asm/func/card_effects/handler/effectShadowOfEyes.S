@@ -18,7 +18,7 @@ EffectShadowOfEyes:
     ldrh	r1, [r4, #4]
     movs	r2, #1
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
 .L_skip_11:
     movs	r0, #0
     pop	{r4}

@@ -58,7 +58,7 @@ EffectDustTornado:
     ldrh	r6, [r6, #0]
     lsl	r2, r6, #23
     lsr	r2, r2, #24
-    bl	F_080184C0
+    bl	DestroyCard
     movs	r0, #127
     b	.L_return
 .L_case_4:
@@ -158,7 +158,7 @@ EffectDustTornado:
     lsr	r0, r0, #31
     add	r1, r4, #0
     movs	r2, #0
-    bl	F_08030280
+    bl	CanPayLifePoints
     cmp	r0, #0
     beq	.L_skip_7
     b	.L_skip_9
@@ -279,7 +279,7 @@ EffectDustTornado:
     ldrh	r3, [r6, #0]
     lsl	r2, r3, #23
     lsr	r2, r2, #24
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip_12:
     ldrb	r7, [r6, #0]
     lsl	r0, r7, #31

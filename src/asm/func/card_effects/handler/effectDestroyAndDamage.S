@@ -61,7 +61,7 @@ EffectDestroyAndDamage:
     lsl	r2, r5, #23
     lsr	r2, r2, #24
     add	r1, r4, #0
-    bl	F_080184C0
+    bl	DestroyCard
     movs	r0, #127
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -116,7 +116,7 @@ EffectDestroyAndDamage:
     lsl	r1, r2, #8
     ldrb	r2, [r5, #11]
     orr	r1, r2
-    bl	F_0801ABF0
+    bl	InflictDamage
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
@@ -124,7 +124,7 @@ EffectDestroyAndDamage:
     lsl	r1, r2, #8
     ldrb	r5, [r5, #11]
     orr	r1, r5
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_9
 .L_skip_14:
     movs	r0, #1
@@ -150,12 +150,12 @@ EffectDestroyAndDamage:
     movs	r4, #250
     lsl	r4, r4, #2
     add	r1, r4, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
     ldrb	r5, [r5, #0]
     lsl	r0, r5, #31
     lsr	r0, r0, #31
     add	r1, r4, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_9:
     movs	r0, #0
 .L_return:

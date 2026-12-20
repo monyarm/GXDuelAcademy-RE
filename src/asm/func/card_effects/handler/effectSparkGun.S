@@ -25,7 +25,7 @@ EffectSparkGun:
     add	r1, r5, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
     ldr	r3, =Duelist
     ldrh	r2, [r4, #0]
     lsl	r5, r2, #23
@@ -66,7 +66,7 @@ EffectSparkGun:
     lsr	r0, r0, #31
     lsr	r1, r5, #24
     add	r2, r1, #0
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip_22:
     movs	r0, #0
     b	.L_return_2

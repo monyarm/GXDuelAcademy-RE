@@ -72,7 +72,7 @@ ConditionPayLpRevive:
     lsr	r1, r5, #24
     ldr	r2, =0x000005DC
 .L_skip_5:
-    bl	F_08030280
+    bl	CanPayLifePoints
     cmp	r0, #0
     bne	.L_skip_4
     movs	r0, #0

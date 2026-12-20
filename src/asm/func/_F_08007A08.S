@@ -96,7 +96,7 @@ F_08007A08:
     bl	AnnounceMove
     movs	r0, #1
     movs	r1, #1
-    bl	F_0801B28C
+    bl	DrawCards
     ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r2, r2, r0
@@ -150,7 +150,7 @@ F_08007A08:
     bl	AnnounceMove
     movs	r0, #0
     movs	r1, #1
-    bl	F_0801B28C
+    bl	DrawCards
     ldr	r2, =Duelist
     ldr	r0, =0x00005634
     add	r2, r2, r0

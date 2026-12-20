@@ -74,7 +74,7 @@ EffectDekoichiTheBattlechantedLocomotive:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     add	r1, r5, #0
-    bl	F_0801B28C
+    bl	DrawCards
 .L_skip:
     movs	r0, #0
     pop	{r3, r4}

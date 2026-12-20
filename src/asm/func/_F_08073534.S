@@ -45,7 +45,7 @@ F_08073534:
     movs	r0, #1
     add	r1, r7, #0
     movs	r2, #0
-    bl	F_08030280
+    bl	CanPayLifePoints
     cmp	r0, #0
     bne	.L_skip_3
     b	.L_case

@@ -1,6 +1,6 @@
-.file "_F_08030280.S"
+.file "canPayLifePoints.S"
 .thumb
-F_08030280:
+CanPayLifePoints:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #16
     add	r6, r0, #0

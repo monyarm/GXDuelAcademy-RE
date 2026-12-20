@@ -11,7 +11,7 @@ ConditionGearGolemTheMovingFortress:
     lsr	r1, r1, #24
     movs	r2, #200
     lsl	r2, r2, #2
-    bl	F_08030280
+    bl	CanPayLifePoints
     cmp	r0, #0
     beq	.L_skip
     ldr	r0, =Duelist

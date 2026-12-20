@@ -143,7 +143,7 @@ EffectCardDestruction:
     beq	.L_skip_11
     add	r1, r0, #0
     add	r0, r2, #0
-    bl	F_0801B28C
+    bl	DrawCards
 .L_skip_11:
     add	r4, #1
     cmp	r4, #1

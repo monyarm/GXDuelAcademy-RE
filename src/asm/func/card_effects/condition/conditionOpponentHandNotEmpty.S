@@ -27,7 +27,7 @@ ConditionOpponentHandNotEmpty:
     lsr	r1, r1, #24
     movs	r2, #250
     lsl	r2, r2, #2
-    bl	F_08030280
+    bl	CanPayLifePoints
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return_2

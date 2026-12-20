@@ -220,7 +220,7 @@ EffectFiberJar:
     bl	F_080220D4
     add	r0, r4, #0
     movs	r1, #5
-    bl	F_0801B28C
+    bl	DrawCards
     add	r5, #1
     cmp	r5, #1
     ble	.L_loop_5

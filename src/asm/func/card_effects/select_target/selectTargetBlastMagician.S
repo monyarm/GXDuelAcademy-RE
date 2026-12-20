@@ -151,7 +151,7 @@ SelectTargetBlastMagician:
     lsl	r0, r1, #23
     lsr	r0, r0, #24
     add	r1, r4, #0
-    bl	F_08019718
+    bl	RemoveSpellCounters
     add	r0, r5, #0
     add	r1, r4, #0
     bl	F_08051650

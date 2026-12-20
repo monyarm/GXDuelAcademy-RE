@@ -79,7 +79,7 @@ EffectOnBattleDestroy:
     bl	F_080122EC
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	F_0801AD6C
+    bl	GainLifePoints
     b	.L_skip_2
 .L_skip_4:
     ldrb	r4, [r4, #0]
@@ -106,7 +106,7 @@ EffectOnBattleDestroy:
     lsl	r1, r1, #2
     add	r1, r1, r2
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
 .L_skip_8:
     ldrb	r4, [r4, #0]
@@ -131,7 +131,7 @@ EffectOnBattleDestroy:
     lsl	r1, r2, #4
     sub	r1, r1, r2
     lsl	r1, r1, #2
-    bl	F_0801AD6C
+    bl	GainLifePoints
     b	.L_skip_2
 .L_skip_6:
     ldrb	r4, [r4, #0]
@@ -140,7 +140,7 @@ EffectOnBattleDestroy:
     movs	r0, #1
     sub	r0, r0, r1
     mov	r1, r8
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_2:
     movs	r0, #0
     pop	{r3, r4}

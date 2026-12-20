@@ -165,7 +165,7 @@ F_0801A8A4:
     movs	r1, #250
     lsl	r1, r1, #3
     ldr	r0, [sp, #0]
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -191,7 +191,7 @@ F_0801A8A4:
     bl	DrawDialogueNumber
     ldr	r1, =0x00000BB8
     mov	r0, r9
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_7:
     movs	r0, #1
     mov	r2, sl

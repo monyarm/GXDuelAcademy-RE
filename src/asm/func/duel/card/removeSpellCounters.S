@@ -1,6 +1,6 @@
-.file "_F_08019718.S"
+.file "removeSpellCounters.S"
 .thumb
-F_08019718:
+RemoveSpellCounters:
     push	{r4, r5, r6, r7, lr}
     add	r5, r0, #0
     add	r6, r1, #0
@@ -59,7 +59,7 @@ F_08019718:
     lsr	r0, r0, #23
     add	r1, r5, #0
     add	r2, r6, #0
-    bl	F_080184C0
+    bl	DestroyCard
 .L_return:
     pop	{r4, r5, r6, r7}
     pop	{r0}

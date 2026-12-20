@@ -70,7 +70,7 @@ F_0807414C:
     movs	r0, #1
     add	r1, r4, #0
     movs	r2, #0
-    bl	F_08030280
+    bl	CanPayLifePoints
     cmp	r0, #0
     beq	.L_skip_5
     b	.L_skip_6
@@ -367,7 +367,7 @@ F_0807414C:
     movs	r1, #250
     lsl	r1, r1, #3
     movs	r0, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_18:
     ldr	r1, =UnkRam_0201A550
     ldr	r2, =0x000057A8

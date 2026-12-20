@@ -112,7 +112,7 @@ EffectHammerShot:
     lsl	r2, r3, #23
     lsr	r2, r2, #24
     ldr	r1, [sp, #256]
-    bl	F_080184C0
+    bl	DestroyCard
     b	.L_skip_4
 .L_skip_5:
     ldr	r0, =0x00F000F0
@@ -156,7 +156,7 @@ EffectHammerShot:
     lsl	r2, r3, #23
     lsr	r2, r2, #24
     add	r1, r4, #0
-    bl	F_080184C0
+    bl	DestroyCard
     b	.L_skip_4
     .ltorg
 .L_skip_11:

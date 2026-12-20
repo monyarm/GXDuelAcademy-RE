@@ -77,7 +77,7 @@ ConditionRecycle:
     lsr	r1, r4, #24
     movs	r2, #150
     lsl	r2, r2, #1
-    bl	F_08030280
+    bl	CanPayLifePoints
     cmp	r0, #0
     bne	.L_skip_3
 .L_skip_2:

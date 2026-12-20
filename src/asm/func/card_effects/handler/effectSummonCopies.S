@@ -80,7 +80,7 @@ EffectSummonCopies:
     sub	r0, r0, r1
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_13
 .L_skip_12:
     ldrb	r6, [r6, #0]
@@ -88,7 +88,7 @@ EffectSummonCopies:
     lsr	r0, r0, #31
     movs	r1, #250
     lsl	r1, r1, #2
-    bl	F_0801AD6C
+    bl	GainLifePoints
     b	.L_skip_13
 .L_skip_9:
     ldrb	r1, [r6, #0]

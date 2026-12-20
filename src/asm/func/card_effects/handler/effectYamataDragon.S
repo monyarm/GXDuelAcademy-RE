@@ -33,7 +33,7 @@ EffectYamataDragon:
     orr	r2, r3
     movs	r1, #5
     sub	r1, r1, r2
-    bl	F_0801B28C
+    bl	DrawCards
 .L_skip:
     movs	r0, #0
     pop	{r4, r5, r6}

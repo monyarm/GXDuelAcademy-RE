@@ -99,7 +99,7 @@ EffectTheUnfriendlyAmazon:
     lsl	r2, r4, #23
     lsr	r1, r2, #24
     add	r2, r1, #0
-    bl	F_080184C0
+    bl	DestroyCard
     b	.L_skip_2
 .L_skip_3:
     ldr	r0, =PromptState

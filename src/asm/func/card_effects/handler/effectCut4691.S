@@ -72,7 +72,7 @@ EffectCut4691:
     ldrh	r4, [r4, #0]
     lsl	r2, r4, #23
     lsr	r2, r2, #24
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip:
     movs	r0, #0
     pop	{r4}

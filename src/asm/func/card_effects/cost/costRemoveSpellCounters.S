@@ -179,7 +179,7 @@ CostRemoveSpellCounters:
     lsr	r0, r0, #24
     ldrh	r2, [r4, #2]
     lsr	r1, r2, #5
-    bl	F_08019718
+    bl	RemoveSpellCounters
     add	r4, #4
     add	r5, #1
     ldr	r0, =CardListParams

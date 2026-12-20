@@ -464,7 +464,7 @@ F_08063DC0:
 .L_skip_30:
     mov	r0, r8
     movs	r1, #1
-    bl	F_0801B28C
+    bl	DrawCards
     mov	r0, r8
     bl	F_080615CC
     movs	r3, #255

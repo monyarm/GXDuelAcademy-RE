@@ -171,7 +171,7 @@ EffectOnAttackDeclared:
     ldr	r2, [sp, #0]
     add	r1, r2, r1
     ldr	r1, [r1, #0]
-    bl	F_0801AD6C
+    bl	GainLifePoints
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -222,7 +222,7 @@ EffectOnAttackDeclared:
     add	r0, r1, #0
     lsr	r2, r5, #24
     mov	r1, r9
-    bl	F_080184C0
+    bl	DestroyCard
     b	.L_skip_2
 .L_skip_9:
     bl	CleanupCardActions

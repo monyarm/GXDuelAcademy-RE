@@ -53,7 +53,7 @@ EffectExhaustingSpell:
     add	r0, #59
     ldrb	r1, [r0, #0]
     add	r0, r5, #0
-    bl	F_08019718
+    bl	RemoveSpellCounters
 .L_skip_2:
     add	r6, #1
     cmp	r6, #9

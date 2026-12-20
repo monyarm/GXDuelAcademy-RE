@@ -127,7 +127,7 @@ EffectDestroySpellTrapTarget:
     lsl	r2, r6, #23
     lsr	r2, r2, #24
     add	r1, r5, #0
-    bl	F_080184C0
+    bl	DestroyCard
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -170,7 +170,7 @@ EffectDestroySpellTrapTarget:
     lsl	r2, r6, #23
     lsr	r2, r2, #24
     add	r1, r5, #0
-    bl	F_080184C0
+    bl	DestroyCard
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

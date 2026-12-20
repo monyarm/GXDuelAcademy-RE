@@ -113,7 +113,7 @@ EffectGatlingDragon:
     lsl	r2, r7, #23
     lsr	r2, r2, #24
     add	r1, r5, #0
-    bl	F_080184C0
+    bl	DestroyCard
     ldrb	r0, [r4, #0]
     sub	r0, #1
     strb	r0, [r4, #0]
@@ -141,7 +141,7 @@ EffectGatlingDragon:
     lsl	r2, r7, #23
     lsr	r2, r2, #24
     add	r1, r5, #0
-    bl	F_080184C0
+    bl	DestroyCard
     ldr	r0, =EffectContext
     ldr	r4, =EffectContext_unk_7C7
     add	r0, r0, r4
@@ -184,7 +184,7 @@ EffectGatlingDragon:
     lsl	r2, r7, #23
     lsr	r2, r2, #24
     add	r1, r5, #0
-    bl	F_080184C0
+    bl	DestroyCard
     mov	r1, r8
 .L_loop_4:
     ldrb	r0, [r1, #0]
@@ -237,7 +237,7 @@ EffectGatlingDragon:
     lsl	r2, r7, #23
     lsr	r2, r2, #24
     add	r1, r4, #0
-    bl	F_080184C0
+    bl	DestroyCard
     ldr	r4, =0x000007C7
     add	r1, r5, r4
     b	.L_loop_4

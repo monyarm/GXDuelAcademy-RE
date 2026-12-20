@@ -195,7 +195,7 @@ EffectBurn:
     movs	r0, #1
     sub	r0, r0, r1
     movs	r1, #200
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
 .L_skip_21:
     ldrb	r5, [r5, #0]
@@ -205,7 +205,7 @@ EffectBurn:
     sub	r0, r0, r1
     movs	r1, #150
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
 .L_skip_4:
     ldrb	r5, [r5, #0]
@@ -222,7 +222,7 @@ EffectBurn:
     sub	r0, r0, r1
     movs	r1, #150
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
 .L_skip_16:
     ldrb	r5, [r5, #0]
@@ -232,7 +232,7 @@ EffectBurn:
     sub	r0, r0, r1
     movs	r1, #200
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
 .L_skip_7:
     ldrb	r5, [r5, #0]
@@ -248,7 +248,7 @@ EffectBurn:
     movs	r0, #1
     sub	r0, r0, r1
     ldr	r1, =0x000005DC
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
     .ltorg
 .L_skip_28:
@@ -258,7 +258,7 @@ EffectBurn:
     movs	r0, #1
     sub	r0, r0, r1
     ldr	r1, =0x00000BB8
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -270,14 +270,14 @@ EffectBurn:
     sub	r0, r0, r1
     movs	r1, #250
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
     ldrb	r5, [r5, #0]
     lsl	r0, r5, #31
     lsr	r0, r0, #31
 .L_skip_42:
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
 .L_skip_39:
     ldrb	r5, [r5, #0]
@@ -286,7 +286,7 @@ EffectBurn:
 .L_skip_43:
     movs	r1, #250
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
 .L_skip_23:
     ldrb	r5, [r5, #0]
@@ -366,7 +366,7 @@ EffectBurn:
     lsl	r1, r1, #3
     add	r1, r1, r2
     lsl	r1, r1, #4
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
 .L_skip_25:
     ldrb	r3, [r5, #0]
@@ -377,12 +377,12 @@ EffectBurn:
     movs	r4, #250
     lsl	r4, r4, #1
     add	r1, r4, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
     ldrb	r5, [r5, #0]
     lsl	r0, r5, #31
     lsr	r0, r0, #31
     add	r1, r4, #0
-    bl	F_0801AD6C
+    bl	GainLifePoints
     b	.L_skip_2
 .L_skip_35:
     ldrb	r5, [r5, #0]
@@ -413,7 +413,7 @@ EffectBurn:
     movs	r2, #100
 .L_skip_45:
     mul	r1, r2
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
 .L_skip_37:
     ldrb	r5, [r5, #0]
@@ -423,7 +423,7 @@ EffectBurn:
     bl	F_080122EC
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
 .L_skip_41:
     movs	r7, #0
@@ -500,7 +500,7 @@ EffectBurn:
     sub	r0, r0, r1
     movs	r1, #200
     mul	r1, r7
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_2:
     movs	r0, #0
     pop	{r3, r4}

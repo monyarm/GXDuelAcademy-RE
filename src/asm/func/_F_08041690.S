@@ -69,7 +69,7 @@ F_08041690:
     bl	F_080E22EC
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	F_0801AD6C
+    bl	GainLifePoints
 .L_skip:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

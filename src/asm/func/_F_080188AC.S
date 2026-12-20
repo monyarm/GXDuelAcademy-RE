@@ -492,7 +492,7 @@ F_080188AC:
     add	r1, r1, r4
     lsl	r1, r1, #3
     mov	r0, r9
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_28:
     ldr	r2, =card_number_to_id
     mov	sl, r2
@@ -857,7 +857,7 @@ F_080188AC:
     add	r1, r1, r5
     lsl	r1, r1, #2
     add	r0, r4, #0
-    bl	F_0801AD6C
+    bl	GainLifePoints
 .L_skip_45:
     mov	r7, r9
     cmp	r7, #1
@@ -1112,7 +1112,7 @@ F_080188AC:
     sub	r0, r0, r3
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_56
 .L_skip_63:
     mov	r0, r9
@@ -1346,7 +1346,7 @@ F_080188AC:
     sub	r0, r0, r2
     movs	r1, #175
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_56
 .L_skip_83:
     cmp	r6, #5
@@ -1377,7 +1377,7 @@ F_080188AC:
     lsl	r1, r1, #2
 .L_skip_112:
     ldr	r0, [sp, #24]
-    bl	F_0801AD6C
+    bl	GainLifePoints
     b	.L_skip_56
 .L_skip_78:
     mov	r0, r9

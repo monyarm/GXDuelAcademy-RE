@@ -82,7 +82,7 @@ EffectMorphingJar:
     lsl	r0, r3, #31
     lsr	r0, r0, #31
     movs	r1, #5
-    bl	F_0801B28C
+    bl	DrawCards
     mov	r0, r9
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #31
@@ -90,7 +90,7 @@ EffectMorphingJar:
     movs	r0, #1
     sub	r0, r0, r1
     movs	r1, #5
-    bl	F_0801B28C
+    bl	DrawCards
     movs	r0, #10
     b	.L_return
 .L_skip:

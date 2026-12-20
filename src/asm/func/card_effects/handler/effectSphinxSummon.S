@@ -63,7 +63,7 @@ EffectSphinxSummon:
     bl	F_080E22EC
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_3
 .L_skip_2:
     ldrb	r1, [r5, #0]
@@ -90,7 +90,7 @@ EffectSphinxSummon:
     bl	F_080E22EC
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_3:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

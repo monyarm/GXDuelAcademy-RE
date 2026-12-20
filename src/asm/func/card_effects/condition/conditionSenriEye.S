@@ -81,7 +81,7 @@ ConditionSenriEye:
     lsr	r0, r3, #31
     lsr	r1, r4, #24
     movs	r2, #100
-    bl	F_08030280
+    bl	CanPayLifePoints
     cmp	r0, #0
     beq	.L_skip_2
     ldrb	r5, [r5, #0]

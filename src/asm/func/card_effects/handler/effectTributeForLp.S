@@ -73,7 +73,7 @@ EffectTributeForLp:
     sub	r0, r0, r1
     movs	r1, #150
     lsl	r1, r1, #3
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_8
 .L_skip_10:
     ldrb	r5, [r5, #0]
@@ -81,7 +81,7 @@ EffectTributeForLp:
     lsr	r0, r0, #31
     movs	r1, #250
     lsl	r1, r1, #2
-    bl	F_0801AD6C
+    bl	GainLifePoints
 .L_skip_8:
     movs	r0, #0
     pop	{r4, r5, r6}

@@ -435,7 +435,7 @@ EffectNegateActivation:
     lsl	r0, r6, #31
     lsr	r0, r0, #31
     movs	r1, #1
-    bl	F_0801B28C
+    bl	DrawCards
     b	.L_skip_2
     .ltorg
 .L_skip_23:
@@ -485,7 +485,7 @@ EffectNegateActivation:
     lsl	r2, r6, #23
 .L_skip_42:
     lsr	r2, r2, #24
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip_2:
     movs	r0, #0
 .L_skip_40:

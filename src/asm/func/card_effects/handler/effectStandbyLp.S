@@ -240,7 +240,7 @@ EffectStandbyLp:
     lsr	r0, r0, #31
     movs	r1, #250
     lsl	r1, r1, #2
-    bl	F_0801AD6C
+    bl	GainLifePoints
     b	.L_skip_12
 .L_skip_20:
     movs	r0, #30
@@ -303,7 +303,7 @@ EffectStandbyLp:
     lsr	r0, r0, #31
     movs	r1, #200
     lsl	r1, r1, #2
-    bl	F_0801AD6C
+    bl	GainLifePoints
     b	.L_skip_12
 .L_skip_14:
     movs	r0, #30
@@ -342,7 +342,7 @@ EffectStandbyLp:
     lsl	r0, r5, #31
     lsr	r0, r0, #31
     movs	r1, #200
-    bl	F_0801AD6C
+    bl	GainLifePoints
     b	.L_skip_12
 .L_skip_25:
     movs	r0, #30
@@ -553,7 +553,7 @@ EffectStandbyLp:
     lsl	r1, r1, #3
     add	r1, r1, r3
     lsl	r1, r1, #4
-    bl	F_0801AD6C
+    bl	GainLifePoints
     b	.L_skip_12
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -641,7 +641,7 @@ EffectStandbyLp:
     sub	r1, r1, r2
     lsl	r1, r1, #2
 .L_skip_45:
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_12:
     movs	r0, #0
     pop	{r3}

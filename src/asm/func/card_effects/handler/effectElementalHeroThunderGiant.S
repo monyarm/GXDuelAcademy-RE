@@ -26,7 +26,7 @@ EffectElementalHeroThunderGiant:
     ldrh	r3, [r4, #0]
     lsl	r2, r3, #23
     lsr	r2, r2, #24
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip_2:
     ldrh	r4, [r4, #0]
     lsl	r0, r4, #23

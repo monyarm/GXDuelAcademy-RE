@@ -24,7 +24,7 @@ EffectSasukeSamurai3:
     ble	.L_skip
     lsr	r0, r3, #31
     sub	r0, r4, r0
-    bl	F_0801B28C
+    bl	DrawCards
 .L_skip:
     movs	r0, #0
     pop	{r4}

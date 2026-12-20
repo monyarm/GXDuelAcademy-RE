@@ -14,9 +14,9 @@ s32 EffectCut4894(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
             do {
                 if (F_0800E874(v0, v1) != 0) {
                     if (F_0800E888(v0, v1) != 0) {
-                        F_0801A36C(v0, v1, 0, 0);
+                        ChangeBattlePosition(v0, v1, 0, 0);
                     } else {
-                        F_0801A36C(v0, v1, 1, 1);
+                        ChangeBattlePosition(v0, v1, 1, 1);
                     }
                 }
                 v1 = v1 + 1;

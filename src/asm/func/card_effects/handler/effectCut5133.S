@@ -151,7 +151,7 @@ EffectCut5133:
     ldrh	r4, [r4, #0]
     lsl	r2, r4, #23
     lsr	r2, r2, #24
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip_9:
     movs	r0, #100
     b	.L_return

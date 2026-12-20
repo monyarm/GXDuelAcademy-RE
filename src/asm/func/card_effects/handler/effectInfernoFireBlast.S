@@ -26,7 +26,7 @@ EffectInfernoFireBlast:
     bl	F_080122EC
     add	r1, r0, #0
     add	r0, r4, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
     ldr	r2, =Duelist
     ldrb	r5, [r5, #0]
     lsl	r0, r5, #31

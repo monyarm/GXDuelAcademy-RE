@@ -59,7 +59,7 @@ EffectMindWipe:
     bl	F_080220D4
     mov	r0, r8
     add	r1, r6, #0
-    bl	F_0801B28C
+    bl	DrawCards
 .L_skip_12:
     movs	r0, #0
     pop	{r3}

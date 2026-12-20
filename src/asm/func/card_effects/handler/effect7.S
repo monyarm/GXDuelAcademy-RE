@@ -70,7 +70,7 @@ Effect7:
     lsl	r0, r2, #31
     lsr	r0, r0, #31
     movs	r1, #3
-    bl	F_0801B28C
+    bl	DrawCards
     bl	CleanupCardActions
     movs	r4, #5
     ldr	r7, =Duelist

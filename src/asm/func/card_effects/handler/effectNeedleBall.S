@@ -31,7 +31,7 @@ EffectNeedleBall:
     sub	r0, r5, r0
     movs	r1, #250
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
     .ltorg
 .L_skip:
@@ -71,7 +71,7 @@ EffectNeedleBall:
     sub	r0, r5, r0
     movs	r1, #250
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_5:
     movs	r0, #126
     b	.L_skip_4

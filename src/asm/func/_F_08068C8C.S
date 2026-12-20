@@ -327,7 +327,7 @@ F_08068C8C:
     add	r0, r7, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
 .L_skip_7:
     ldr	r4, =UnkRam_02020C20
     mov	r8, r4
@@ -812,7 +812,7 @@ F_0806928C:
     lsr	r1, r1, #24
     movs	r2, #0
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
 .L_skip_15:
     bl	ProcessCardActions
 F_0806931E:

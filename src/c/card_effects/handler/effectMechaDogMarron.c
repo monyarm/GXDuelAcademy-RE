@@ -10,8 +10,8 @@ struct Struct0
 };
 s32 EffectMechaDogMarron(struct Struct0 *a0) {
     if ((8 & a0->field_2) == 0) {
-        F_0801ABF0(1 - ((u32)(a0->field_0 << 31) >> 31), 250 << 2);
-        if (a0->field_6 != 255) F_0801ABF0((u32)(a0->field_0 << 31) >> 31, 250 << 2);
+        InflictDamage(1 - ((u32)(a0->field_0 << 31) >> 31), 250 << 2);
+        if (a0->field_6 != 255) InflictDamage((u32)(a0->field_0 << 31) >> 31, 250 << 2);
     }
     return 0;
 }

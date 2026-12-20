@@ -172,7 +172,7 @@ EffectNegateAttackLp:
     add	r1, #40
     add	r2, r2, r1
     ldr	r1, [r2, #0]
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
 .L_skip_10:
     ldrb	r1, [r4, #0]
@@ -194,7 +194,7 @@ EffectNegateAttackLp:
     add	r1, #40
     add	r2, r2, r1
     ldr	r1, [r2, #0]
-    bl	F_0801AD6C
+    bl	GainLifePoints
 .L_skip_2:
     movs	r0, #0
     pop	{r3, r4}

@@ -56,7 +56,7 @@ F_0801AE7C:
     bl	DrawDialogueNumber
     add	r0, r6, #0
     mov	r1, r8
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -358,7 +358,7 @@ F_0801AE7C:
 .L_loop_2:
     sub	r0, r5, r6
     mov	r1, r8
-    bl	F_0801AD6C
+    bl	GainLifePoints
     sub	r4, #1
     cmp	r4, #0
     bne	.L_loop_2
@@ -423,7 +423,7 @@ F_0801AE7C:
     add	r1, r1, r4
     lsl	r1, r1, #2
     add	r0, r6, #0
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_24:
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist

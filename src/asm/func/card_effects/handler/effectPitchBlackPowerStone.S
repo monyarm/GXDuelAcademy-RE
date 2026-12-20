@@ -232,7 +232,7 @@ EffectPitchBlackPowerStone:
     lsl	r0, r7, #23
     lsr	r0, r0, #24
     movs	r1, #1
-    bl	F_08019718
+    bl	RemoveSpellCounters
     b	.L_case_3
     .ltorg
 .L_skip_8:

@@ -19,7 +19,7 @@ s32 EffectSasukeSamurai4(struct CardEffectArgs *a0) {
             F_08026970(a0->player, 21, 0, 0);
             return 127;
         }
-        if (((struct P *)&Duelist)->f) F_080184C0(a0->player, a0->unk_6, a0->location);
+        if (((struct P *)&Duelist)->f) DestroyCard(a0->player, a0->unk_6, a0->location);
     }
     return 0;
 }

@@ -174,7 +174,7 @@ EffectBubbleShuffle:
     ldrb	r1, [r1, #0]
     movs	r2, #0
     movs	r3, #0
-    bl	F_0801A36C
+    bl	ChangeBattlePosition
     add	r4, #1
     cmp	r4, #1
     ble	.L_loop_3

@@ -18,7 +18,8 @@ s32 EffectCut4657(struct Struct0 *a0) {
         v0 = a0->field_4.byte;
         v1 = (u32)a0->field_4.half >> 8;
         if (F_0800E874(v0, v1) != 0) {
-            if (F_0800E8D0(v0, v1) == 0 && (u32)((u8)a0->field_0 << 31) >> 31 != v0) F_0801A36C(v0, v1, 0, 0);
+            if (F_0800E8D0(v0, v1) == 0 && (u32)((u8)a0->field_0 << 31) >> 31 != v0)
+                ChangeBattlePosition(v0, v1, 0, 0);
         }
     }
     return 0;

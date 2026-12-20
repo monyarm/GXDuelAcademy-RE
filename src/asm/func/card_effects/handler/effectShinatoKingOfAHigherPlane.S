@@ -24,7 +24,7 @@ EffectShinatoKingOfAHigherPlane:
     lsr	r2, r2, #31
     movs	r0, #1
     sub	r0, r0, r2
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip:
     movs	r0, #0
     pop	{r4}

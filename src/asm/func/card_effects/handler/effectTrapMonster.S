@@ -157,7 +157,7 @@ EffectTrapMonster:
     lsr	r0, r0, #31
     lsr	r1, r5, #24
     add	r2, r1, #0
-    bl	F_080184C0
+    bl	DestroyCard
 .L_skip_2:
     movs	r0, #0
 .L_skip_6:

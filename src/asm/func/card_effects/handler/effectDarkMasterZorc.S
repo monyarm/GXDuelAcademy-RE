@@ -139,7 +139,7 @@ EffectDarkMasterZorc:
     lsl	r2, r5, #23
     lsr	r2, r2, #24
     add	r1, r4, #0
-    bl	F_080184C0
+    bl	DestroyCard
     movs	r0, #10
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

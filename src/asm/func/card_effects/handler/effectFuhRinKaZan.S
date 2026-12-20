@@ -413,7 +413,7 @@ EffectFuhRinKaZan:
     lsl	r0, r6, #31
     lsr	r0, r0, #31
     movs	r1, #2
-    bl	F_0801B28C
+    bl	DrawCards
 .L_case_2:
     movs	r0, #0
 .L_return:

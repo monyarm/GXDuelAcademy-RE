@@ -65,7 +65,7 @@ EffectMaskOfDispel:
     lsr	r0, r0, #23
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip
     .ltorg
 .L_skip_2:

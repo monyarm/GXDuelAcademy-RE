@@ -1,6 +1,6 @@
-.file "_F_0801B28C.S"
+.file "drawCards.S"
 .thumb
-F_0801B28C:
+DrawCards:
     push	{r4, r5, r6, lr}
     sub	sp, #16
     add	r4, r0, #0

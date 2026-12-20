@@ -590,7 +590,7 @@ F_080595CC:
     lsl	r1, r1, #2
     add	r1, r1, r4
     lsl	r1, r1, #3
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_7
     .ltorg
 .L_skip_31:
@@ -625,7 +625,7 @@ F_080595CC:
     lsl	r1, r1, #2
     add	r1, r1, r4
     lsl	r1, r1, #3
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_7:
     ldr	r1, =EffectContext
     ldr	r3, =0x000007BF

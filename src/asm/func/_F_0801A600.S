@@ -145,7 +145,7 @@ F_0801A600:
     lsl	r1, r1, #2
     add	r1, r1, r4
     lsl	r1, r1, #3
-    bl	F_0801AD6C
+    bl	GainLifePoints
 .L_skip_4:
     ldr	r4, =card_number_to_id
     ldr	r2, [sp, #16]

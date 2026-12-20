@@ -42,7 +42,7 @@ EffectAbareUshioni:
     sub	r0, r0, r1
     movs	r1, #250
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
     b	.L_skip_4
     .ltorg
 .L_skip_6:
@@ -51,7 +51,7 @@ EffectAbareUshioni:
     lsr	r0, r0, #31
     movs	r1, #250
     lsl	r1, r1, #2
-    bl	F_0801ABF0
+    bl	InflictDamage
 .L_skip_4:
     movs	r0, #0
 .L_return_2:
