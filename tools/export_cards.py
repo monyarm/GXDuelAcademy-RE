@@ -193,6 +193,7 @@ def main() -> int:
     with open(card_tables.CUT_JSON, encoding='utf-8') as f:
         cut = json.load(f)
     cut = rom_predicates.attach_traits(cards, cut)
+    rom_predicates.verify_traits(cards, cut)
     with open(out_path, 'w', encoding='utf-8') as f:
         json.dump(cards, f, ensure_ascii=False, indent=1)
         f.write('\n')

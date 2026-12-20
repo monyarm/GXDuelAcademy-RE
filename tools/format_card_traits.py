@@ -127,6 +127,53 @@ def fragments() -> dict:
                            (5, 3))
         + '    return 2;\n')
 
+    def listed_restriction(key):
+        def listed(c):
+            if not c.get('traits', {}).get(key):
+                return False
+            if c.get('traits', {}).get('toon_class') in (1, 2):
+                return False
+            category = c.get('stats', {}).get('category')
+            return category is None or category == 'Effect'
+        return listed
+
+    out['f_080dd328.inc'] = (
+        '    s32 category;\n'
+        '    if (!CARD_STATS_IS_MONSTER(card_stats[card]))\n'
+        '        return 0;\n'
+        '    category = CARD_STATS_CATEGORY(card_stats[card]);\n'
+        '    switch (category) {\n'
+        '    case CATEGORY_Normal:\n'
+        '        return 0;\n'
+        '    case CATEGORY_Fusion:\n'
+        '    case CATEGORY_Ritual:\n'
+        '        return 1;\n'
+        '    }\n'
+        '    switch (GetToonClass(card)) {\n'
+        '    case 1:\n'
+        '    case 2:\n'
+        '        return 1;\n'
+        '    }\n'
+        + _bool_switch(every, fwd,
+                       listed_restriction('cannot_be_special_summoned')))
+
+    out['f_0806e634.inc'] = (
+        '    u32 card = Duelist[(location & 0x80) >> 7].cards[location & 0x7F].card;\n'
+        '    if (!CARD_STATS_IS_MONSTER(card_stats[card]))\n'
+        '        return 0;\n'
+        '    if (CARD_STATS_CATEGORY(card_stats[card]) == CATEGORY_Ritual ||\n'
+        '        CARD_STATS_CATEGORY(card_stats[card]) == CATEGORY_Fusion)\n'
+        '        return 0;\n'
+        '    switch (GetToonClass(card)) {\n'
+        '    case 1:\n'
+        '    case 2:\n'
+        '        return 0;\n'
+        '    }\n'
+        + _switch_cases(every, fwd,
+                        listed_restriction('cannot_be_normal_summoned'),
+                        '        return 0;\n')
+        + '    return 1;\n')
+
     return out
 
 

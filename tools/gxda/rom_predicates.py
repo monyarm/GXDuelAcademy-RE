@@ -560,15 +560,97 @@ def attach_traits(cards: list, cut: list) -> list:
         v = vm2.run(addr, 1)
         if v >= 3:
             _set_prop(_init_cut(cut_by_ord, o), 'fusion_material_count', v)
+
+    # Summon restrictions.  Both are pure card-number lists, but they first
+    # gate on the stat word/category and the Toon classifier.  Cut/unused
+    # ordinals are tested with a synthetic Effect monster stat word.
+    effect_word = next(
+        bytes(data[stats_off + 4 * i:stats_off + 4 * i + 4])
+        for i, c in enumerate(cards, 1)
+        if c['stats'].get('category') == 'Effect')
+    orig_stat1 = bytes(data[stats_off + 4:stats_off + 8])
+    data[stats_off + 4:stats_off + 8] = effect_word
+
+    addr = PREDICATES['F_080DD328']
+    for i, c in enumerate(cards, 1):
+        if vm.run(addr, i):
+            _set_prop(c, 'cannot_be_special_summoned', 1)
+    for o in range(ORDINAL_MIN, ORDINAL_MAX + 1):
+        if o in card_by_ord:
+            continue
+        data[table_off + 2:table_off + 4] = o.to_bytes(2, 'little')
+        if vm.run(addr, 1):
+            _set_prop(_init_cut(cut_by_ord, o), 'cannot_be_special_summoned', 1)
+    data[table_off + 2:table_off + 4] = (1).to_bytes(2, 'little')
+
+    # Location-based normal-summon predicate used by Conscription.
+    addr = PREDICATES['F_0806E634']
+    for i, c in enumerate(cards, 1):
+        ram[DUELIST + 36] = i & 0xFF
+        ram[DUELIST + 37] = (i >> 8) & 0xFF
+        if (not loc_vm.run(addr, 0)
+                and c['stats'].get('category') not in ('Spell', 'Trap')):
+            _set_prop(c, 'cannot_be_normal_summoned', 1)
+    ram[DUELIST + 36] = 1
+    ram[DUELIST + 37] = 0
+    for o in range(ORDINAL_MIN, ORDINAL_MAX + 1):
+        if o in card_by_ord:
+            continue
+        data[table_off + 2:table_off + 4] = o.to_bytes(2, 'little')
+        if not loc_vm.run(addr, 0):
+            _set_prop(_init_cut(cut_by_ord, o), 'cannot_be_normal_summoned', 1)
+    data[table_off + 2:table_off + 4] = (1).to_bytes(2, 'little')
+    data[stats_off + 4:stats_off + 8] = orig_stat1
+
     return sorted(cut_by_ord.values(), key=lambda c: c['ordinal'])
 
 
 def verify_traits(cards: list, cut: list) -> None:
-    """Self-check that the evaluator reproduces the asm predicate results."""
+    """Self-check that the evaluator reproduces the stored card traits."""
     data = rom.read(0, os.path.getsize(paths.ROM_PATH))
-    for pname, addr in PREDICATES.items():
-        if pname == 'F_0800F8EC':
-            continue        # stateful spell-counter helper, excluded
-        loc = pname in _LOCATION_WRAPPERS
-        vals = evaluate_cards(addr, data, location=loc)
-        assert len(vals) == NUM_CARDS + 1
+
+    def check_prop(card, key, value):
+        if key in ('union', 'flip', 'toon', 'spirit', 'effect'):
+            actual = key in card.get('subtypes', [])
+            assert bool(value) == actual, (card.get('ordinal'), key, value, actual)
+        else:
+            actual = card.get('traits', {}).get(key, 0)
+            assert actual == value, (card.get('ordinal'), key, value, actual)
+
+    vm = ThumbVM(data)
+    for pname, (prop, is_trait) in PURE_PREDICATES.items():
+        addr = PREDICATES[pname]
+        for i, card in enumerate(cards, 1):
+            value = vm.run(addr, i)
+            if pname == 'F_080DCDC0':
+                check_prop(card, 'toon_class', value)
+                check_prop(card, 'toon', bool(value))
+            elif is_trait:
+                check_prop(card, prop, value)
+            else:
+                check_prop(card, prop, bool(value))
+
+    # Location-based predicates take a Duelist slot containing the card.
+    ram = {}
+    loc_vm = ThumbVM(data, ram)
+    for pname, prop in (('IsOncePerTurnEffectMonster', 'once_per_turn_effect'),
+                        ('F_0806E634', 'cannot_be_normal_summoned')):
+        addr = PREDICATES[pname]
+        for i, card in enumerate(cards, 1):
+            ram[DUELIST + 36] = i & 0xFF
+            ram[DUELIST + 37] = (i >> 8) & 0xFF
+            value = loc_vm.run(addr, 0)
+            if pname == 'F_0806E634':
+                expected = bool(value == 0 and card['stats'].get('category')
+                                not in ('Spell', 'Trap'))
+            else:
+                expected = bool(value)
+            check_prop(card, prop, expected)
+
+    for pname, prop in (('F_080DD58C', 'fusion_material_count'),
+                        ('F_080DD328', 'cannot_be_special_summoned')):
+        addr = PREDICATES[pname]
+        for i, card in enumerate(cards, 1):
+            value = vm.run(addr, i)
+            expected = value if pname == 'F_080DD58C' else bool(value)
+            check_prop(card, prop, expected)
