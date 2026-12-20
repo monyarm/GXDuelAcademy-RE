@@ -15,7 +15,7 @@ s32 EffectCut5306(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
                     RecordMonsterSet(args->player, F_0800B86C(0), 1, 4);
                 }
             }
-            return 10;
+            return EFFECT_HANDLER_STEP_10;
         }
     }
     if (args->player != 0) {

@@ -8,7 +8,7 @@ s32 EffectKingOfTheSkullServants(struct CardEffectArgs *args, u32 a1) {
         if (HasEmptyFieldSlots(args->player)) {
             if (ConditionCanActivate(args, a1) << 16 != 0) {
                 RecordMonsterSet(args->player, args->location, 1, 4);
-                return 10;
+                return EFFECT_HANDLER_STEP_10;
             }
         }
     }

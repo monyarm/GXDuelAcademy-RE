@@ -8,6 +8,6 @@ s32 EffectCut5530(struct CardEffectArgs *args) {
         return 0;
     } else {
         F_08026970(OPPONENT(args->player), 9, 0, 0);
-        return 127;
+        return EFFECT_HANDLER_STEP_127;
     }
 }
