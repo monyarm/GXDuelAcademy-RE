@@ -3,7 +3,7 @@
 
 s32 ConditionRitual(struct CardEffectArgs *args, u32 a1) {
     u8 sp0[16];
-    if (ConditionCanActivate(args, a1) == 0) {
+    if (!ConditionCanActivate(args, a1)) {
         return 0;
     } else {
         if (F_0802D130() == 0) {

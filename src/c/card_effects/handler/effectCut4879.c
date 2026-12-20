@@ -25,9 +25,9 @@ s32 EffectCut4879(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
                 if (F_0800E874(v3, v2) != 0) {
                     if (F_0800E888(v3, v2) == 0) {
                         if (args->player != 0) {
-                            v4 = 32769;
+                            v4 = ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD;
                         } else {
-                            v4 = 1;
+                            v4 = ACTION_REFRESH_SELECTED_CARD;
                         }
                         QueueActionParams(v4, (u16)v3, (u32)(v2 << 24) >> 16);
                         if (v3 != 0) {
