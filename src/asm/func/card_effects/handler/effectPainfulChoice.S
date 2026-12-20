@@ -102,7 +102,7 @@ EffectPainfulChoice:
     ldr	r2, =UnkRam_02020622
     movs	r1, #15
     movs	r3, #3
-    bl	F_080269D0
+    bl	ApplyTargetSelectRequest
     movs	r0, #124
     b	.L_return
     .ltorg

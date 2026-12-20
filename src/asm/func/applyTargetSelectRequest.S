@@ -1,6 +1,6 @@
-.file "_F_080269D0.S"
+.file "applyTargetSelectRequest.S"
 .thumb
-F_080269D0:
+ApplyTargetSelectRequest:
     push	{r4, r5, r6, r7, lr}
     add	r4, r0, #0
     add	r6, r1, #0
@@ -39,7 +39,7 @@ F_080269D0:
     lsl	r2, r5, #1
     add	r1, r7, #0
     bl	LoadDataInWordChuncks
-    bl	F_080268C0
+    bl	FlushTargetSelectRequest
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0

@@ -549,14 +549,14 @@ F_08058E28:
     ldr	r0, =0x0000F054
     ldr	r1, =UnkRam_020204A4
     movs	r2, #24
-    bl	F_08026F30
+    bl	QueueDuelCommand
     b	.L_skip_63
     .ltorg
 .L_skip_62:
     ldr	r0, =0x0000F051
     ldr	r1, =UnkRam_0202048C
     movs	r2, #24
-    bl	F_08026F30
+    bl	QueueDuelCommand
 .L_skip_63:
     ldr	r1, =UnkRam_02020630
     movs	r2, #212

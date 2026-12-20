@@ -273,7 +273,7 @@ F_08026614:
     add	r2, #21
     add	r1, r1, r2
     movs	r2, #16
-    bl	F_08026F30
+    bl	QueueDuelCommand
 .L_skip_6:
     movs	r0, #3
     neg	r0, r0

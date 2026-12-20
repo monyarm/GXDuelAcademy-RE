@@ -71,7 +71,7 @@ F_08026B94:
     cmp	r3, ip
     blt	.L_loop
 .L_skip_2:
-    bl	F_080268C0
+    bl	FlushTargetSelectRequest
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0

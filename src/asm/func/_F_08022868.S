@@ -97,7 +97,7 @@ F_08022868:
     ldrb	r1, [r5, #8]
     lsl	r2, r1, #1
     add	r1, r5, #0
-    bl	F_08026F30
+    bl	QueueDuelCommand
     movs	r0, #5
     neg	r0, r0
     ldrb	r2, [r4, #0]

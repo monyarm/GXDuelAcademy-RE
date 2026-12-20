@@ -6,7 +6,7 @@ F_080293DC:
     ldr	r1, =0x000005E4
     bl	FastClearMemory
     ldr	r0, =UnkRam_02020C90
-    ldr	r1, =F_08027D3C+1
+    ldr	r1, =DispatchDuelCommands+1
     movs	r2, #0
     bl	F_080DC3C4
     ldr	r1, =Duelist

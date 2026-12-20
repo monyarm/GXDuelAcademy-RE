@@ -32,7 +32,7 @@ SetTargetSelectRequest:
     ldr	r4, =0x00005646
     add	r5, r5, r4
     strh	r3, [r5, #0]
-    bl	F_080268C0
+    bl	FlushTargetSelectRequest
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0

@@ -31,7 +31,7 @@ F_08026C74:
     ldr	r3, =0x00005644
     add	r4, r4, r3
     strh	r1, [r4, #0]
-    bl	F_080268C0
+    bl	FlushTargetSelectRequest
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

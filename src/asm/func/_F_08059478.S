@@ -84,7 +84,7 @@ F_08059478:
     blt	.L_skip_2
     ldr	r0, =0x0000F059
     movs	r2, #10
-    bl	F_08026F30
+    bl	QueueDuelCommand
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

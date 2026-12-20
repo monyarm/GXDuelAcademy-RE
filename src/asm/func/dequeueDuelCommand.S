@@ -1,6 +1,6 @@
-.file "_F_080DBDEC.S"
+.file "dequeueDuelCommand.S"
 .thumb
-F_080DBDEC:
+DequeueDuelCommand:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
     mov	r6, r8

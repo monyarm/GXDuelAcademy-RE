@@ -1,6 +1,6 @@
-.file "_F_08027D3C.S"
+.file "dispatchDuelCommands.S"
 .thumb
-F_08027D3C:
+DispatchDuelCommands:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -61,7 +61,7 @@ F_08027D3C:
     lsl	r7, r7, #8
     strh	r7, [r6, #0]
     add	r0, r6, #0
-    bl	F_080DBDEC
+    bl	DequeueDuelCommand
     add	r1, r0, #0
     movs	r2, #224
     lsl	r2, r2, #1
@@ -1466,7 +1466,7 @@ F_08027D3C:
     add	r2, r6, #4
     movs	r0, #0
     movs	r3, #8
-    bl	F_080269D0
+    bl	ApplyTargetSelectRequest
     ldr	r0, =Duelist
     ldr	r3, =0x00005641
     add	r0, r0, r3

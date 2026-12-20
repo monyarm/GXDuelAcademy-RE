@@ -217,7 +217,7 @@ F_080595CC:
     ldr	r0, =0x0000F091
     add	r1, sp, #12
     movs	r2, #52
-    bl	F_08026F30
+    bl	QueueDuelCommand
     ldr	r1, =UnkRam_02020630
     ldr	r2, =0x00000351
     add	r1, r1, r2
@@ -394,7 +394,7 @@ F_080595CC:
     ldr	r0, =0x0000F081
     add	r1, r4, #0
     movs	r2, #52
-    bl	F_08026F30
+    bl	QueueDuelCommand
     ldr	r1, =UnkRam_02020630
     ldr	r2, =0x00000351
     add	r1, r1, r2

@@ -174,7 +174,7 @@ F_0802503C:
     add	r0, #130
     ldrh	r1, [r0, #0]
     add	r0, r4, #0
-    bl	F_08026C34
+    bl	CopyTargetSelectResult
     sub	r4, #216
     ldrh	r2, [r4, #0]
     lsl	r1, r2, #23
@@ -235,7 +235,7 @@ F_0802503C:
     ldr	r3, =EffectContext_unk_918
     add	r1, r4, r3
     ldrh	r1, [r1, #0]
-    bl	F_08026C34
+    bl	CopyTargetSelectResult
     ldr	r0, =EffectContext_unk_7BC_0
     add	r3, r4, r0
     ldrh	r2, [r3, #0]

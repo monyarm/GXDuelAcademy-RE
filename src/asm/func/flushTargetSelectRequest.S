@@ -1,6 +1,6 @@
-.file "_F_080268C0.S"
+.file "flushTargetSelectRequest.S"
 .thumb
-F_080268C0:
+FlushTargetSelectRequest:
     push	{r4, r5, lr}
     sub	sp, #20
     ldr	r3, =Duelist
@@ -53,7 +53,7 @@ F_080268C0:
     ldr	r0, =0x0000F0A1
     mov	r1, sp
     movs	r2, #18
-    bl	F_08026F30
+    bl	QueueDuelCommand
     ldr	r1, =UnkRam_02020630
     ldr	r0, =0x00000351
     add	r1, r1, r0

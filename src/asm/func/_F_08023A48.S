@@ -125,7 +125,7 @@ F_08023A48:
     ldr	r0, =0x0000F062
     add	r1, r5, #0
     movs	r2, #26
-    bl	F_08026F30
+    bl	QueueDuelCommand
     add	r6, #24
     add	r4, #1
     ldrb	r2, [r7, #0]
