@@ -72,6 +72,7 @@ enum Action
     ACTION_DRAW = 37,
     ACTION_GAIN_LP = 41,
     ACTION_DAMAGE = 42,
+    ACTION_UNK_43 = 43, /* F_0801D17C: duel screen sequence 31 with an LP amount */
     ACTION_SKIP_DRAW = 45,
     ACTION_SKIP_STANDBY = 46,
     ACTION_SKIP_BATTLE = 47,
@@ -85,6 +86,13 @@ enum Action
     ACTION_INCREMENT_TURN_COUNTER = 64, /* F_0801BB3C: DuelCard.turn_counter++ for the selected card */
     ACTION_DECREMENT_TURN_COUNTER = 65, /* F_0801BB88: DuelCard.turn_counter-- for the selected card */
     ACTION_NEGATE = 80,
+    ACTION_UNK_84 = 84, /* F_0801EB6C: duel screen sequence 6 with the parameter */
+    ACTION_UNK_85 = 85, /* F_0801EBBC: duel screen sequence 6 with 0x10000 | parameter */
+    ACTION_UNK_86 = 86, /* F_0801EC14: duel screen sequence 6 with 0x70000 | parameter */
+    ACTION_UNK_87 = 87, /* F_0801EC6C: duel screen sequence 6 with 0x80000 | parameter */
+    ACTION_UNK_88 = 88, /* F_0801ECC4: duel screen sequence 6 with 0x50000 | parameter */
+    ACTION_UNK_89 = 89, /* F_0801ED1C: duel screen sequence 6 with 0x90000 | parameter */
+    ACTION_UNK_90 = 90, /* F_0801ED74: duel screen sequence 6 with 0x30000 | parameter */
     ACTION_END_BATTLE = 100,
 };
 

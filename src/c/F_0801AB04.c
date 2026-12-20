@@ -1,11 +1,12 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/PromptState.h"
 
 void F_0801AB04(u32 a0, u32 a1) {
     s32 action;
     if ((1 & *(u8 *)&PromptState) == 0) {
-        action = 89;
-        if (a0 != 0) action = 32857;
+        action = ACTION_UNK_89;
+        if (a0 != 0) action = ACTION_PLAYER_1 | ACTION_UNK_89;
         QueueActionParams(action, (u16)a1, 1);
     }
 }
