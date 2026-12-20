@@ -49,7 +49,7 @@ InvokeCardEffectHandler:
     lsl	r0, r0, #16
     cmp	r0, #0
     blt	.L_loop
-    ldr	r0, =EffectContext_unk_7D4
+    ldr	r0, =EffectContext_handler
     add	r3, r4, r0
     ldr	r2, =card_effect_table
     movs	r0, #0
@@ -83,7 +83,7 @@ InvokeCardEffectHandler:
     cmp	r0, #0
     beq	.L_skip_3
     ldr	r4, =EffectContext
-    ldr	r0, =EffectContext_unk_7D4
+    ldr	r0, =EffectContext_handler
     add	r2, r4, r0
     ldr	r1, =0x000005A4
     add	r0, r5, r1
@@ -95,7 +95,7 @@ InvokeCardEffectHandler:
     .ltorg
 .L_skip_3:
     ldr	r4, =EffectContext
-    ldr	r2, =EffectContext_unk_7D4
+    ldr	r2, =EffectContext_handler
     add	r1, r4, r2
     ldr	r3, =0x000005A4
     add	r0, r5, r3

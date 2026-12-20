@@ -280,7 +280,7 @@ F_08023D6C:
     bl	.L_F_08024F40
     .ltorg
 .L_skip_22:
-    ldr	r0, =EffectContext_unk_7D4
+    ldr	r0, =EffectContext_handler
     add	r3, r6, r0
     ldr	r2, =card_effect_table
     movs	r0, #0
@@ -964,7 +964,7 @@ F_08023D6C:
     lsr	r0, r4, #25
     cmp	r0, #1
     bls	.L_skip_42
-    ldr	r5, =EffectContext_unk_7D4
+    ldr	r5, =EffectContext_handler
     add	r3, r6, r5
     add	r1, r0, #0
     lsl	r0, r1, #1
@@ -986,7 +986,7 @@ F_08023D6C:
     b	.L_skip_43
     .ltorg
 .L_skip_42:
-    ldr	r0, =EffectContext_unk_7D4
+    ldr	r0, =EffectContext_handler
     add	r2, r6, r0
     lsr	r1, r4, #25
     lsl	r0, r1, #1

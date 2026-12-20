@@ -43,12 +43,12 @@ struct EffectContext
     u8 unk_7C7[9];
     s16 effect_index; /* card_effect_table index of the card (FindCardEffect) */
     u8 unk_7D2[2];
-    u32 unk_7D4;
+    u32 handler; /* the card-effect handler running its steps (card_effect_table entry +4) */
     u8 unk_7D8_0:7;
     u8 unk_7D8_7:1;
     u8 unk_7D9[3];
-    void *hook; /* a card_effect_table hook (entry + 20), called with &hook_args[0] (InvokeCardEffectCost) */
-    u32 unk_7E0;
+    void *cost_hook;          /* card_effect_table cost hook (entry + 20), called with &hook_args[0] */
+    void *select_target_hook; /* card_effect_table select-target hook (entry + 24) */
     u8 unk_7E4[0x20];
     u8 unk_804;
     u8 unk_805;

@@ -48,7 +48,7 @@ InvokeCardEffectCost:
     lsl	r0, r0, #16
     cmp	r0, #0
     blt	.L_loop
-    ldr	r0, =EffectContext_hook
+    ldr	r0, =EffectContext_cost_hook
     add	r3, r4, r0
     ldr	r2, =card_effect_table
     movs	r0, #0
@@ -81,7 +81,7 @@ InvokeCardEffectCost:
     cmp	r1, #0
     beq	.L_skip_4
     ldr	r2, =EffectContext
-    ldr	r0, =EffectContext_hook
+    ldr	r0, =EffectContext_cost_hook
     add	r2, r2, r0
     ldr	r1, =EffectContext_hook_args
     add	r0, r4, r1
@@ -92,7 +92,7 @@ InvokeCardEffectCost:
     .ltorg
 .L_skip_4:
     ldr	r1, =EffectContext
-    ldr	r0, =EffectContext_hook
+    ldr	r0, =EffectContext_cost_hook
     add	r1, r1, r0
     ldr	r2, =EffectContext_hook_args
     add	r0, r4, r2
