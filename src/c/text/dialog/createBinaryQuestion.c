@@ -1,10 +1,9 @@
 #include "global.h"
+#include "strings/system_string.h"
 #include "structs/PromptState.h"
 
 extern u32 UnkRam_02027AD1;
 extern u32 UnkRam_02027CD1;
-extern u32 str_no;
-extern u32 str_yes;
 
 void CreateBinaryQuestion(u32 a0, u32 a1, u32 a2) {
     CreateQuestion(a0);

@@ -1,9 +1,5 @@
 #include "global.h"
-
-extern u32 str_select_a_pack;
-extern u32 str_use_password_machine;
-extern u32 str_yes;
-extern u32 str_yes_i_do;
+#include "strings/system_string.h"
 
 void F_080D9398(u16 a0) {
     switch (a0 - 4) {

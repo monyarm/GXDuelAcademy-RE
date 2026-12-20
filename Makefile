@@ -90,7 +90,7 @@ AGBCC_FOR = $(AGBCC_DIR)/$(or $(shell head -1 $(1) | sed -n 's@^// compiler: \(a
 
 # cpp records the headers each file really includes (-MD -MP), so a header edit
 # rebuilds only the files that include it.
-$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H)
+$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
 	@mkdir -p $(@D)
 	set -o pipefail; $(CC) -E -P -x c -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
 	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
@@ -624,6 +624,16 @@ $(STAMP_DIR)/format_pda_mails.stamp: $(STAMP_DIR)/format_text_pool.stamp
 # tools/format_enums.py, from the registries gxda.events.enums() reads; each header is
 # rewritten only when it changes. card_ids.h (enum CardId) comes with the card tables.
 ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h packs.h audio_ids.h)
+# extern declarations of the str_ text labels with each string's text, one header per source
+# (include/strings/<source>.h; tools/format_string_header.py)
+STRING_SOURCES := $(shell grep -rlE '^str_' $(ASM_DIR)/data 2>/dev/null)
+STRING_HEADERS := $(patsubst %.S,$(GENERATED_ASM_DIR)/include/strings/%.h,$(notdir $(STRING_SOURCES)))
+$(STAMP_DIR)/string_headers.stamp: tools/format_string_header.py $(STRING_SOURCES)
+	@mkdir -p $(STAMP_DIR)
+	python3 tools/format_string_header.py
+	@touch $@
+$(STRING_HEADERS): $(STAMP_DIR)/string_headers.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
 $(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/events.py $(CHARACTERS_JSON) $(SHOP_JSON) $(CARD_JSON) \
                                  $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc

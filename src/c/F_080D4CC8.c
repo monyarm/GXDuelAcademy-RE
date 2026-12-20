@@ -1,9 +1,7 @@
 #include "global.h"
+#include "strings/system_string.h"
 #include "structs/CardListScreen.h"
 #include "structs/TextState.h"
-
-extern u32 str_all_packs;
-extern u32 str_comp;
 
 void F_080D4CC8(u16 a0) {
     s32 v0;

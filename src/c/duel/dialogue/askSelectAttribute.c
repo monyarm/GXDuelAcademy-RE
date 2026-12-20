@@ -1,7 +1,6 @@
 #include "global.h"
+#include "strings/system_string.h"
 #include "structs/PromptState.h"
-
-extern u32 str_select_attribute;
 
 void AskSelectAttribute(u8 a0) {
     CreateQuestion(&str_select_attribute);

@@ -1,6 +1,6 @@
 #include "global.h"
+#include "strings/debug_strings.h"
 
-extern u8 str_yugiohgx[];
 extern u8 UnkRam_0200384E[];
 
 void WriteSaveSignature(void) {

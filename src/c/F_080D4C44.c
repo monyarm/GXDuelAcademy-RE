@@ -1,7 +1,6 @@
 #include "global.h"
+#include "strings/system_string.h"
 #include "structs/TextState.h"
-
-extern u32 str_there_are_no_cards;
 
 struct Off0
 {

@@ -1,7 +1,7 @@
 #include "global.h"
+#include "strings/system_string.h"
 
 extern u32 attr_name_fire;
-extern u32 str_custom;
 
 s32 F_080BB120(u16 a0) {
     s32 v0;
