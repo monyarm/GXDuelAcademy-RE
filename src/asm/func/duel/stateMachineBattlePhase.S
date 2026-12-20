@@ -217,7 +217,7 @@ StateMachineBattlePhase:
     movs	r0, #1
     movs	r1, #3
     movs	r2, #0
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     b	.L_loop
 .L_skip_6:
     ldr	r5, .L_pool_35
@@ -298,7 +298,7 @@ StateMachineBattlePhase:
     movs	r0, #1
     movs	r1, #3
     movs	r2, #0
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     b	.L_skip_11
     ldrsb	r3, [r7, r0]
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -321,7 +321,7 @@ StateMachineBattlePhase:
     movs	r0, #1
     movs	r1, #3
     movs	r2, #0
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     ldr	r2, .L_pool_44
     .hword 0x4906   @ ldr	r1, [pc, #24]	@ (0x8064ed0)
 .L_pool_43:

@@ -377,7 +377,7 @@ F_08078688:
     lsl	r1, r3, #16
     ldrh	r2, [r2, #0]
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     b	.L_skip_24
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -403,7 +403,7 @@ F_08078688:
     lsl	r1, r3, #16
     ldrh	r2, [r2, #0]
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_24:
     ldr	r1, =Duelist
     ldr	r2, =UnkRam_0202787E - Duelist
@@ -614,7 +614,7 @@ F_08078688:
 .L_skip_21:
     orr	r0, r1
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     b	.L_skip_2
     .ltorg
 .L_case_9:

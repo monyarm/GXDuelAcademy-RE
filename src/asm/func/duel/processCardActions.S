@@ -2829,7 +2829,7 @@ ProcessCardActions:
     orr	r1, r4
     ldr	r2, =0xFFFF0000
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     ldr	r1, [sp, #124]
     add	r1, sl
     movs	r0, #4
@@ -2942,7 +2942,7 @@ ProcessCardActions:
     orr	r1, r4
     ldr	r2, =0xFFFF0000
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     ldr	r1, [sp, #124]
     add	r1, sl
     movs	r0, #4
@@ -3050,7 +3050,7 @@ ProcessCardActions:
     orr	r4, r1
     orr	r2, r4
     movs	r1, #13
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     b	.L_F_0801846E
     .ltorg
 .L_skip_167:
@@ -3105,7 +3105,7 @@ ProcessCardActions:
     orr	r4, r1
     orr	r2, r4
     movs	r1, #12
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     b	.L_F_0801846E
     .ltorg
 .L_skip_168:
@@ -3160,7 +3160,7 @@ ProcessCardActions:
     orr	r4, r1
     orr	r2, r4
     movs	r1, #14
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
 .L_F_0801846E:
     add	sp, #160
     pop	{r3, r4, r5}

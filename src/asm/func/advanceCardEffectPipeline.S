@@ -1,6 +1,6 @@
-.file "_F_080663C4.S"
+.file "advanceCardEffectPipeline.S"
 .thumb
-F_080663C4:
+AdvanceCardEffectPipeline:
     push	{r4, r5, lr}
     ldr	r0, =UnkRam_02020630
     movs	r1, #179
@@ -50,7 +50,7 @@ F_080663C4:
     lsl	r0, r1, #28
     cmp	r0, #0
     bge	.L_skip_4
-    bl	F_08066088
+    bl	InvokeCardEffectCost
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3
@@ -75,7 +75,7 @@ F_080663C4:
     lsl	r0, r1, #30
     cmp	r0, #0
     bge	.L_skip_5
-    bl	F_08066194
+    bl	InvokeCardEffectSelectTarget
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3
@@ -123,7 +123,7 @@ F_080663C4:
     lsl	r0, r1, #26
     cmp	r0, #0
     bge	.L_skip_7
-    bl	F_0806629C
+    bl	InvokeCardEffectHandler
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3

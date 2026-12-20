@@ -74,7 +74,7 @@ F_0806F6AC:
     lsr	r0, r0, #31
     ldrb	r2, [r5, #2]
     movs	r1, #8
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     movs	r0, #1
 .L_return:
     pop	{r4, r5, r6, r7}

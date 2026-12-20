@@ -457,7 +457,7 @@ F_08073C64:
     ldrb	r1, [r4, #4]
     orr	r0, r1
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     movs	r0, #10
     strb	r0, [r4, #3]
     b	.L_skip_5
@@ -509,7 +509,7 @@ F_08073C64:
     ldr	r0, =0x80600000
     orr	r0, r5
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     ldr	r1, =UnkRam_02019EF0
     movs	r0, #10
     strb	r0, [r1, #3]

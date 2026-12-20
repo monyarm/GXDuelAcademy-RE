@@ -122,7 +122,7 @@ F_08078D00:
     lsl	r1, r1, #16
     ldrh	r2, [r2, #0]
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_12:
     ldr	r2, =Duelist
     ldr	r0, =0x00005669

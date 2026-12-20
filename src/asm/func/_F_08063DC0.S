@@ -587,7 +587,7 @@ F_08063DC0:
     add	r2, r3, #0
     ldr	r1, [sp, #8]
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     movs	r6, #1
     str	r6, [sp, #0]
     b	.L_skip_32
@@ -662,7 +662,7 @@ F_08063DC0:
     add	r1, r6, #0
     orr	r2, r1
     movs	r1, #1
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
 .L_skip_35:
     ldr	r2, .L_pool_50
     ldr	r0, .L_pool_52
@@ -732,7 +732,7 @@ F_08063DC0:
     add	r1, r3, #0
     orr	r2, r1
     movs	r1, #1
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     ldr	r0, [r4, #0]
     ldr	r1, .L_pool_56
     and	r0, r1

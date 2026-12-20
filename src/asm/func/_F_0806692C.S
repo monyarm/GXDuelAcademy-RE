@@ -162,7 +162,7 @@ F_0806692C:
     mov	r3, r8
     lsl	r2, r3, #16
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

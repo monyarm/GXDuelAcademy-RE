@@ -7,7 +7,7 @@ F_08063AE0:
     sub	r0, r0, r4
     movs	r1, #4
     movs	r2, #0
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     ldr	r2, =Duelist
     ldr	r0, =DUELIST_SIZE
     add	r1, r4, #0

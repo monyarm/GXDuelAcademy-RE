@@ -166,7 +166,7 @@ F_08006F44:
     strb	r0, [r1, #0]
     ldr	r0, =0x80200082
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     b	.L_skip_9
     .ltorg
 .L_case_8:
@@ -444,7 +444,7 @@ F_08006F44:
     ldr	r0, =0x00600005
 .L_skip_17:
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     b	.L_loop
     .ltorg
 .L_skip_18:

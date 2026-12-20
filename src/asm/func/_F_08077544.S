@@ -722,7 +722,7 @@ F_08077544:
     lsl	r1, r1, #21
     orr	r0, r1
     add	r1, r2, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     b	.L_skip_62
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

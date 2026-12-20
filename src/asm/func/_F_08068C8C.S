@@ -111,7 +111,7 @@ F_08068C8C:
     lsr	r2, r2, #24
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     b	.L_skip_7
     .ltorg
 .L_skip_4:
@@ -210,7 +210,7 @@ F_08068C8C:
     lsl	r4, r4, #16
     orr	r4, r2
     orr	r1, r4
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -648,7 +648,7 @@ F_08068C8C:
     orr	r3, r2
 .L_skip_44:
     orr	r1, r3
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     b	.L_skip_15
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

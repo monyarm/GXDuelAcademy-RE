@@ -331,7 +331,7 @@ F_0806948C:
     movs	r2, #255
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_17:
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
@@ -477,7 +477,7 @@ F_0806948C:
     movs	r2, #255
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_28:
     ldr	r5, =UnkRam_02020C20
     ldrh	r1, [r5, #2]
@@ -829,7 +829,7 @@ F_0806948C:
     movs	r2, #255
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_41:
     ldr	r5, =card_number_to_id
     ldr	r4, =Duelist
@@ -1064,7 +1064,7 @@ F_0806948C:
     movs	r2, #255
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_51:
     movs	r0, #64
     ldr	r1, [sp, #20]

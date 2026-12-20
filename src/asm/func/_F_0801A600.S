@@ -292,7 +292,7 @@ F_0801A600:
     lsl	r2, r5, #16
     orr	r2, r6
     movs	r1, #15
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
 .L_skip_11:
     add	sp, #24
     pop	{r3, r4, r5}

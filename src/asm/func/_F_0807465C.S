@@ -411,7 +411,7 @@ F_0807465C:
     mov	r2, r9
     movs	r0, #1
     movs	r1, #10
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     movs	r0, #0
     b	.L_skip_37
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -445,7 +445,7 @@ F_0807465C:
     movs	r0, #0
     movs	r1, #3
     movs	r2, #0
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
 .L_skip_38:
     ldrb	r0, [r4, #2]
     add	r0, #1

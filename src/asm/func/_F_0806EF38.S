@@ -130,7 +130,7 @@ F_0806EF38:
     orr	r1, r5
     orr	r0, r1
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_3:
     cmp	r6, #255
     beq	.L_skip_6
@@ -183,7 +183,7 @@ F_0806EF38:
     orr	r6, r1
     orr	r0, r6
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_6:
     mov	r3, r8
     cmp	r3, #255
@@ -240,7 +240,7 @@ F_0806EF38:
     orr	r1, r2
     orr	r0, r1
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_9:
     bl	ProcessCardActions
     ldr	r4, =MonsterRecord
@@ -299,7 +299,7 @@ F_0806EF38:
     ldrb	r2, [r4, #2]
     mov	r0, sl
     movs	r1, #9
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     add	r2, r4, #0
     add	r2, #94
     ldr	r0, =0xFFFFE03F

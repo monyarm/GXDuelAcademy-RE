@@ -58,7 +58,7 @@ F_0806652C:
     lsl	r0, r1, #27
     cmp	r0, #0
     blt	.L_skip_3
-    bl	F_080663C4
+    bl	AdvanceCardEffectPipeline
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_3

@@ -60,7 +60,7 @@ F_080314B4:
 .L_skip:
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     movs	r0, #1
 .L_skip_2:
     add	sp, #24

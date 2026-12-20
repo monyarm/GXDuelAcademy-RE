@@ -243,7 +243,7 @@ F_08023A48:
     lsl	r1, r1, #3
     add	r1, r1, r4
     mov	r0, sp
-    bl	F_08058DD4
+    bl	SetPendingCardEffectArgs
     ldr	r0, =0x000007BC
     add	r2, r6, r0
     ldr	r0, [r2, #0]

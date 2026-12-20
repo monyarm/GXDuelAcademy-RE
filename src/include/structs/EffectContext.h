@@ -47,7 +47,7 @@ struct EffectContext
     u8 unk_7D8_0:7;
     u8 unk_7D8_7:1;
     u8 unk_7D9[3];
-    void *hook; /* a card_effect_table hook (entry + 20), called with &hook_args[0] (_F_08066088) */
+    void *hook; /* a card_effect_table hook (entry + 20), called with &hook_args[0] (InvokeCardEffectCost) */
     u32 unk_7E0;
     u8 unk_7E4[0x20];
     u8 unk_804;

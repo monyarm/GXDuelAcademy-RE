@@ -27,7 +27,7 @@ s32 SelectTargetFlip(Unk_08055A30 *a0, s32 a1);
 
 s32 SelectTargetHarpiesHuntingGround(Unk_08057FBC *a0);
 
-void F_08058DD4(void *a0, void *a1) {
+void SetPendingCardEffectArgs(void *a0, void *a1) {
     if (a0 == NULL) {
         FastClearMemory(UnkRam_0202048C, 0x18);
         FastClearMemory(UnkRam_0202048C + 0x18, 0x18);

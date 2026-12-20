@@ -281,7 +281,7 @@ F_0806CB58:
     orr	r0, r4
     lsl	r1, r6, #16
     lsr	r1, r1, #16
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_28:
     add	r7, #1
     cmp	r7, #9

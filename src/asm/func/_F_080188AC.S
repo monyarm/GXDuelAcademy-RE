@@ -1599,7 +1599,7 @@ F_080188AC:
     orr	r2, r0
     mov	r0, r9
     movs	r1, #14
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
 .L_case:
     add	sp, #40
     pop	{r3, r4, r5}

@@ -94,7 +94,7 @@ StateMachineDuelScreen:
 .L_case_5:
     ldr	r0, =0x80200082
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     b	.L_skip_3
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -351,7 +351,7 @@ StateMachineDuelScreen:
 .L_skip_14:
     ldr	r0, =0x00200006
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

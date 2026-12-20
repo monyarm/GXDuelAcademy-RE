@@ -103,7 +103,7 @@ F_0806F308:
     lsl	r2, r2, #20
     orr	r2, r1
     orr	r0, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_6:
     ldr	r2, =MonsterRecord
     add	r2, #94

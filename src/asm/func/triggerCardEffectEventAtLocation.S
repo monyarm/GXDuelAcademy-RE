@@ -1,6 +1,6 @@
-.file "_F_080234F4.S"
+.file "triggerCardEffectEventAtLocation.S"
 .thumb
-F_080234F4:
+TriggerCardEffectEventAtLocation:
     push	{r4, r5, r6, lr}
     sub	sp, #32
     add	r4, r0, #0

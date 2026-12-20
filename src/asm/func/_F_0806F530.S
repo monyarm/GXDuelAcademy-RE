@@ -111,7 +111,7 @@ F_0806F530:
     ldrb	r2, [r4, #2]
     movs	r0, #0
     movs	r1, #9
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     ldr	r0, =0xFFFFE03F
     ldrh	r3, [r7, #0]
     and	r0, r3

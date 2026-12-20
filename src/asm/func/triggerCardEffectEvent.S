@@ -1,6 +1,6 @@
-.file "_F_08059478.S"
+.file "triggerCardEffectEvent.S"
 .thumb
-F_08059478:
+TriggerCardEffectEvent:
     push	{r4, r5, r6, lr}
     sub	sp, #32
     add	r4, r0, #0
@@ -129,7 +129,7 @@ F_08059478:
     strh	r0, [r1, #6]
     mov	r0, sp
     movs	r1, #0
-    bl	F_08058DD4
+    bl	SetPendingCardEffectArgs
     ldr	r2, =EffectContext
     ldr	r0, =EffectContext_unk_7BC_0
     add	r2, r2, r0

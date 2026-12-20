@@ -83,7 +83,7 @@ F_0806CE2C:
     mov	r0, sl
     movs	r1, #8
     add	r2, r4, #0
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     movs	r0, #71
     mov	r7, sl
     cmp	r7, #0
@@ -514,7 +514,7 @@ F_0806CE2C:
     mov	r3, r8
     lsl	r1, r3, #16
     lsr	r1, r1, #16
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_33:
     add	r6, #1
     cmp	r6, #4
@@ -1059,7 +1059,7 @@ F_0806CE2C:
     mov	r3, r8
     lsl	r1, r3, #16
     lsr	r1, r1, #16
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_130:
     add	r7, #1
     cmp	r7, #1
@@ -1852,7 +1852,7 @@ F_0806CE2C:
     mov	r3, r8
     lsl	r1, r3, #16
     lsr	r1, r1, #16
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_196:
     ldr	r0, =EffectContext
     movs	r4, #192
@@ -1867,7 +1867,7 @@ F_0806CE2C:
     mov	r0, sl
     ldr	r1, [sp, #28]
 .L_F_0806DC9E:
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
 .L_F_0806DCA2:
     movs	r0, #1
 .L_F_0806DCA4:

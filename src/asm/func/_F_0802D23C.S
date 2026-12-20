@@ -98,7 +98,7 @@ F_0802D23C:
     orr	r2, r5
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip:
     movs	r7, #1
     add	r8, r7

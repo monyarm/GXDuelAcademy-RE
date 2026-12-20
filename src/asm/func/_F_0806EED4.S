@@ -35,7 +35,7 @@ F_0806EED4:
     orr	r1, r2
     orr	r0, r1
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_return:
     pop	{r4, r5}
     pop	{r0}

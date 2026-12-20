@@ -47,7 +47,7 @@ F_0801A2BC:
     lsr	r0, r0, #31
     movs	r1, #9
     add	r2, r4, #0
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
 .L_skip_3:
     movs	r6, #0
     ldr	r3, =Duelist

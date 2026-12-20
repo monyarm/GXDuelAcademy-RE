@@ -170,7 +170,7 @@ F_0807414C:
     ldr	r1, =0x80400000
     orr	r0, r1
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_case_7:
     movs	r0, #1
     b	.L_return
@@ -376,7 +376,7 @@ F_0807414C:
     ldrb	r1, [r1, #0]
     orr	r0, r1
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     ldr	r1, =UnkRam_02019EF0
     ldrb	r0, [r1, #3]
     add	r0, #1

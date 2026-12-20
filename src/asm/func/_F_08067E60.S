@@ -489,7 +489,7 @@ F_08067E60:
     orr	r1, r2
     ldrh	r3, [r3, #0]
     orr	r1, r3
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     b	.L_skip_4
     .ltorg
 .L_skip_27:
@@ -512,7 +512,7 @@ F_08067E60:
     orr	r2, r3
     add	r0, r7, #0
     movs	r1, #20
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
 .L_skip_4:
     ldr	r1, =UnkRam_02020C20
     ldrb	r0, [r1, #11]
@@ -1251,7 +1251,7 @@ F_08067E60:
     ldrh	r2, [r2, #0]
     orr	r1, r2
     add	r0, r4, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_76:
     add	r6, #1
     cmp	r6, #9
@@ -1310,7 +1310,7 @@ F_08067E60:
     ldrh	r3, [r3, #0]
     orr	r2, r3
     movs	r1, #20
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
 .L_skip_31:
     ldr	r1, =UnkRam_02020C20
     ldrb	r0, [r1, #11]

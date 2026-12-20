@@ -24,7 +24,7 @@ F_08071518:
     lsr	r0, r0, #31
     ldrb	r2, [r7, #2]
     movs	r1, #8
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     movs	r0, #1
     b	.L_return
     .ltorg

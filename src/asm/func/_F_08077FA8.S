@@ -290,7 +290,7 @@ F_08077FA8:
     orr	r1, r2
     orr	r0, r1
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     b	.L_skip_18
     .ltorg
 .L_skip_17:
@@ -315,7 +315,7 @@ F_08077FA8:
     lsl	r1, r2, #16
     ldrh	r5, [r5, #4]
     orr	r1, r5
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     b	.L_skip_18
     .ltorg
 .L_skip_14:
@@ -486,7 +486,7 @@ F_08077FA8:
     lsr	r0, r0, #31
     lsr	r2, r4, #16
     movs	r1, #10
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
 .L_skip_18:
     ldr	r2, =Duelist
     ldr	r1, =0x00005668

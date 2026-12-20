@@ -205,7 +205,7 @@ EffectDarkSnakeSyndrome:
     lsl	r2, r5, #16
     orr	r2, r7
     movs	r1, #21
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
 .L_skip_13:
     add	r4, #2
     add	r5, #1

@@ -408,7 +408,7 @@ F_08076CD0:
     ldrh	r6, [r6, #4]
     orr	r1, r6
 .L_skip_10:
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     movs	r0, #1
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

@@ -263,7 +263,7 @@ ChangeBattlePosition:
     lsr	r0, r0, #31
     ldr	r1, [sp, #0]
     add	r2, r5, #0
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
 .L_skip_2:
     add	sp, #4
     pop	{r3, r4, r5}

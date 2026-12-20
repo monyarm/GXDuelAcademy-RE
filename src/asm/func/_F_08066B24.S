@@ -49,7 +49,7 @@ F_08066B24:
     lsl	r1, r1, #16
     orr	r2, r1
     movs	r1, #17
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     movs	r0, #4
     bl	.L_F_0806744A
 .L_skip_2:
@@ -661,7 +661,7 @@ F_08066B24:
     lsr	r2, r3, #24
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     movs	r0, #98
     cmp	r6, #0
     beq	.L_skip_29
@@ -1069,7 +1069,7 @@ F_08066B24:
     lsl	r1, r1, #16
     orr	r2, r1
     movs	r1, #17
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     ldrb	r0, [r4, #11]
     add	r0, #1
     strb	r0, [r4, #11]
@@ -1165,7 +1165,7 @@ F_08066B24:
 .L_skip_17:
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     movs	r0, #98
     cmp	r6, #0
     beq	.L_skip_42

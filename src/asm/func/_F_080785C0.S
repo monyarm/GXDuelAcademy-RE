@@ -56,7 +56,7 @@ F_080785C0:
     orr	r4, r0
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     movs	r1, #2
     neg	r1, r1
     add	r0, r1, #0

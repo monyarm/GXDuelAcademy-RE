@@ -228,7 +228,7 @@ F_08071E94:
     movs	r0, #0
     movs	r1, #3
     movs	r2, #0
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     ldrb	r0, [r4, #1]
     add	r0, #1
     strb	r0, [r4, #1]
@@ -271,7 +271,7 @@ F_08071E94:
     ldr	r0, =0x80600000
     orr	r0, r5
     movs	r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     movs	r0, #0
     b	.L_return
     .ltorg

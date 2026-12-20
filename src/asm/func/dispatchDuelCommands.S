@@ -1255,7 +1255,7 @@ DispatchDuelCommands:
     lsl	r1, r3, #16
     ldrh	r6, [r4, #6]
     orr	r1, r6
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     movs	r0, #212
     lsl	r0, r0, #2
     add	r1, r4, r0
@@ -1327,7 +1327,7 @@ DispatchDuelCommands:
     lsl	r2, r2, #16
     ldrh	r3, [r3, #4]
     orr	r2, r3
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     bl	.L_F_0802939A
     .ltorg
 .L_F_08028868:
@@ -1422,7 +1422,7 @@ DispatchDuelCommands:
     ldrh	r2, [r2, #0]
     orr	r1, r2
     add	r0, r3, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     ldr	r2, =0x000007A4
     add	r0, r5, r2
     ldr	r3, =0x0000078C
@@ -1452,7 +1452,7 @@ DispatchDuelCommands:
     ldrh	r4, [r6, #2]
     orr	r1, r4
     add	r0, r1, #0
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     movs	r0, #211
     lsl	r0, r0, #2
     add	r1, r6, r0
@@ -1759,7 +1759,7 @@ DispatchDuelCommands:
     lsl	r2, r6, #16
     ldrh	r3, [r4, #4]
     orr	r2, r3
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
     ldrb	r6, [r4, #0]
     lsl	r0, r6, #31
     ldr	r1, [sp, #24]
@@ -1780,7 +1780,7 @@ DispatchDuelCommands:
     lsl	r1, r3, #16
     ldrh	r4, [r4, #4]
     orr	r1, r4
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
     movs	r4, #211
     lsl	r4, r4, #2
     add	r5, r5, r4

@@ -159,7 +159,7 @@ InflictDamage:
     orr	r2, r0
     add	r0, r5, #0
     movs	r1, #21
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
 .L_skip_2:
     add	sp, #20
     pop	{r3, r4, r5}

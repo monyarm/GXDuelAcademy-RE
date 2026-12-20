@@ -126,7 +126,7 @@ F_08063358:
     lsr	r2, r2, #24
     lsl	r2, r2, #16
     orr	r1, r2
-    bl	F_080234F4
+    bl	TriggerCardEffectEventAtLocation
 .L_skip_5:
     movs	r0, #1
     add	r8, r0
@@ -151,7 +151,7 @@ F_08063358:
     lsl	r1, r1, #16
     orr	r2, r1
     movs	r1, #16
-    bl	F_08059478
+    bl	TriggerCardEffectEvent
 .L_skip_6:
     ldr	r2, =Duelist
     ldr	r0, =0x00005632
