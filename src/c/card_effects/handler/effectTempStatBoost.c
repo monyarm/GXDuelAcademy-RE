@@ -10,7 +10,7 @@ s32 EffectTempStatBoost(struct CardEffectArgs *args) {
     target = args->target;
     if (CallCanTarget(args, target)) {
         F_0801A5BC(args->player, args->location, target, 4);
-        QueueActionParam(args->player ? ACTION_PLAYER_1 | 3 : 3, target);
+        QueueActionParam(args->player ? ACTION_PLAYER_1 | ACTION_UNK_3 : ACTION_UNK_3, target);
     }
     return 0;
 }

@@ -31,17 +31,17 @@ s32 EffectCut4879(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
                         }
                         QueueActionParams(v4, (u16)v3, (u32)(v2 << 24) >> 16);
                         if (v3 != 0) {
-                            action = 32826;
+                            action = ACTION_PLAYER_1 | ACTION_UNK_58;
                         } else {
-                            action = 58;
+                            action = ACTION_UNK_58;
                         }
                         QueueActionParams(action, (u16)v2, 0);
                         v0 = *(u8 *)args;
                         F_0801AA64((u32)(v0 << 31) >> 31, F_0800E6A0(v3, 0, v2));
                         if (v3 != 0) {
-                            v6 = 32826;
+                            v6 = ACTION_PLAYER_1 | ACTION_UNK_58;
                         } else {
-                            v6 = 58;
+                            v6 = ACTION_UNK_58;
                         }
                         QueueActionParams(v6, (u16)v2, 0);
                     }

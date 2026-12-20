@@ -61,6 +61,7 @@ enum CardStateMask
 enum Action
 {
     ACTION_REFRESH_SELECTED_CARD = 1, /* F_0801E748: refresh the selected card's stats and screen record */
+    ACTION_UNK_3 = 3,                 /* F_0801E66C: selected-card display refresh with screen state 1 */
     ACTION_SHUFFLE_DECK = 36,
     ACTION_DRAW = 37,
     ACTION_GAIN_LP = 41,
@@ -68,8 +69,12 @@ enum Action
     ACTION_SKIP_DRAW = 45,
     ACTION_SKIP_STANDBY = 46,
     ACTION_SKIP_BATTLE = 47,
+    ACTION_UNK_48 = 48,      /* F_0801DDB4: sets Duelist+0x2AEE bit 1 */
+    ACTION_UNK_50 = 50,      /* F_0801DE4C: sets Duelist+0x2AA4 bit 3 from the parameter's bit 0 */
+    ACTION_UNK_52 = 52,      /* F_0801DF60: writes bits 7..9 of Duelist+0x2AA4 */
     ACTION_CARD_EFFECT = 54, /* apply a card's lasting effect: the card is the parameter (ActionCardEffect) */
     ACTION_CHANGE_POSITION = 57,
+    ACTION_UNK_58 = 58, /* F_0801C320: updates the selected card's display state */
     ACTION_TAKE_CONTROL = 59,
     ACTION_INCREMENT_TURN_COUNTER = 64, /* F_0801BB3C: DuelCard.turn_counter++ for the selected card */
     ACTION_DECREMENT_TURN_COUNTER = 65, /* F_0801BB88: DuelCard.turn_counter-- for the selected card */
