@@ -37,6 +37,7 @@ Use this skill when a task improves a card-effect function or the structs, field
 - Avoid comments that just restate a name (e.g. `u16 checksum; /* checksum */`). Keep comments that record evidence, caveats, or non-obvious math.
 - Do not add speculative helper macros just to shorten code. Add a shared helper/macro when the same concept recurs and the representation is settled; verify byte identity.
 - New per-card data belongs in `card.json` as a property of the card (or `cut_cards.json` for cut cards), never hardcoded in a tool or source array.
+- **Data-to-C generation for hardcoded game data:** when a function is largely a hardcoded list/table of cards or subtypes (e.g. `IsUnionMonster`, Toon/Spirit/Effect deck marks, once-per-turn lists), the AI agent **must suggest** generating the C/predicate from card data (for example a `subtypes` property on the cards in `card.json` plus generated C/header code) and **ask the user for approval before implementing it**. Do not silently hand-code the data or implement the generator without asking.
 
 ### Naming review batches
 

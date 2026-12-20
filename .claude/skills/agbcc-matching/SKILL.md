@@ -322,6 +322,10 @@ python3 tools/lift.py --diff STEM /path/to/permuter/output-NN/out.c
 ```
 If it still matches after audit, it's safe.
 
+## 13. Suggest Data-to-C Generation for Hardcoded Data
+
+When a function is largely a hardcoded list of cards or other game data (e.g. `IsUnionMonster`, Toon/Spirit/Effect deck marks, once-per-turn lists), the AI agent **must suggest** a data-to-C approach — store the list as data (e.g. a `subtypes` property on the cards in `card.json`) and generate the C/matching code — and **ask the user before implementing it**. Do not implement the generator or hand-code a replacement list without their approval.
+
 ## References & Sources
 
 **This project:**

@@ -20,6 +20,7 @@ What's bundled:
 3. **Track header dependencies.** Use `-MMD -MP` in the Makefile from the start. Stale objects can make `make compare` lie after a header change.
 4. **No inline asm.** Only code that can't come from agbcc stays as named `.s` files, and each one is listed in PROGRESS.md with its reason: the header, crt0, BIOS SWI stubs and libgcc.
 5. **Commit and push after each batch** and add a dated line to PROGRESS.md. Keep `docs/STRATEGY.md` updated with new findings.
+6. **Suggest data-to-C generation for hardcoded data, and ask first.** When a function is largely a hardcoded list of cards or other game data, the AI agent **must suggest** storing it as data (e.g. on the cards in the entity JSON) and generating the C, and **ask the user before implementing it**.
 
 ## Phase 0: Scaffold (about half a day)
 
