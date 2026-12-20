@@ -1,21 +1,21 @@
 #ifndef EFFECT_CONTEXT_H
 #define EFFECT_CONTEXT_H
 
+#include "structs/ChainLink.h"
+
 /* fields unk_<offset>[_<bit>] until named.  The code reaches up to +0x918 through this
    base; the RAM after it (0x02020620..) is used through other names. */
 struct EffectContext
 {
     u8 unk_0;
-    u8 unk_1[0x4AC];
-    u8 unk_4AD_0:5;
-    u8 unk_4AD_5:1;
-    u8 unk_4AD_6:2;
-    u8 unk_4AE[0x96];
+    u8 unk_1[0x2D3];
+    struct ChainLink chain[26]; /* 0x544 - 0x2D4 = 26 links of 0x18 */
     u8 unk_544_0:1;
-    u8 unk_544_1:7;
+    u8 chain_length:7;
     u8 unk_545;
     u8 unk_546[0x5E];
-    u8 unk_5A4[2][0x18]; /* two records passed to the card_effect_table hook at unk_7DC (_F_08066088) */
+    struct ChainLink
+        unk_5A4[2]; /* passed to the card_effect_table hook at unk_7DC as its args (_F_08066088) */
     u8 unk_5D4[0x1B4];
     u8 unk_788;
     u8 unk_789[0x33];

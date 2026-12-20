@@ -37,5 +37,6 @@
 #include "structs/TokenRecord.h"
 #include "structs/UpkeepCost.h"
 #include "structs/CardEffectArgs.h"
+#include "structs/ChainLink.h"
 
 #endif
