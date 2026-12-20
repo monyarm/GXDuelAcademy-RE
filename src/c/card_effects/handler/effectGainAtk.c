@@ -1,22 +1,21 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 
 // name: low confidence, shared by Emes the Infinity; Satellite Cannon
 
 s32 EffectGainAtk(struct CardEffectArgs *args) {
-    s32 v0;
     s32 action;
-    v0 = 1;
-    if ((v0 & CARD_EFFECT_ARGS_PLAYER(args)) != 0) {
-        action = 32832;
+    if (CARD_EFFECT_ARGS_PLAYER(args) != 0) {
+        action = ACTION_PLAYER_1 | ACTION_INCREMENT_TURN_COUNTER;
     } else {
-        action = 64;
+        action = ACTION_INCREMENT_TURN_COUNTER;
     }
     QueueActionParam(action, args->location);
-    if ((v0 & CARD_EFFECT_ARGS_PLAYER(args)) != 0) {
-        action = 32769;
+    if (CARD_EFFECT_ARGS_PLAYER(args) != 0) {
+        action = ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD;
     } else {
-        action = 1;
+        action = ACTION_REFRESH_SELECTED_CARD;
     }
     QueueActionParam(action, args->location);
     return 0;

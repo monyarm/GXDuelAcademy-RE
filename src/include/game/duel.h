@@ -11,6 +11,17 @@
 #define PLAYER_MASK(player) (1 << (player))
 #define PLAYER_MASK_BOTH    3
 
+/* the destination bits of SendCardToGraveyard's flags (the low bits of its u16; the
+   source card's race adds 0x1000/0x2000 and callers use the high bits for their own
+   reasons); ProcessCardActions moves the card to the zone named here */
+enum CardDestination
+{
+    CARD_DESTINATION_GRAVEYARD = 1,
+    CARD_DESTINATION_REMOVED = 2,
+    CARD_DESTINATION_HAND = 4,
+    CARD_DESTINATION_DECK = 16,
+};
+
 /* the zones of a duelist's field and piles (DuelCard.zone); the field zones are slot ranges
    of TargetSelect: monsters 0..4, Spell/Trap 5..9, field 10 */
 enum Zone
@@ -49,6 +60,7 @@ enum CardStateMask
 #define ACTION_PLAYER_1 0x8000
 enum Action
 {
+    ACTION_REFRESH_SELECTED_CARD = 1, /* F_0801E748: refresh the selected card's stats and screen record */
     ACTION_SHUFFLE_DECK = 36,
     ACTION_DRAW = 37,
     ACTION_GAIN_LP = 41,
@@ -59,6 +71,8 @@ enum Action
     ACTION_CARD_EFFECT = 54, /* apply a card's lasting effect: the card is the parameter (ActionCardEffect) */
     ACTION_CHANGE_POSITION = 57,
     ACTION_TAKE_CONTROL = 59,
+    ACTION_INCREMENT_TURN_COUNTER = 64, /* F_0801BB3C: DuelCard.turn_counter++ for the selected card */
+    ACTION_DECREMENT_TURN_COUNTER = 65, /* F_0801BB88: DuelCard.turn_counter-- for the selected card */
     ACTION_NEGATE = 80,
     ACTION_END_BATTLE = 100,
 };

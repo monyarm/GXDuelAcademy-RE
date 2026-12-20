@@ -4,7 +4,7 @@
 
 s32 EffectMinorGoblinOfficial(struct CardEffectArgs *args, u32 a1) {
     if (CARD_EFFECT_ARGS_IS(args, 6, STANDBY_PHASE)) {
-        if (CARD_EFFECT_ARGS_NEGATED(args) == 0) {
+        if (!CARD_EFFECT_ARGS_NEGATED(args)) {
             if ((TestCardFlagAt(args->location, 11) << 16) == 0) {
                 InflictDamage(OPPONENT(args->player), 500);
             }

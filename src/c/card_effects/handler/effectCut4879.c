@@ -12,7 +12,7 @@ s32 EffectCut4879(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
     s32 v4;
     s32 action;
     s32 v6;
-    if (CARD_EFFECT_ARGS_NEGATED(args) == 0) {
+    if (!CARD_EFFECT_ARGS_NEGATED(args)) {
         v1 = 0;
         do {
             if (v1 != 0) {

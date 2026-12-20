@@ -16,7 +16,7 @@ struct P
     u16 f;
 };
 s32 EffectSasukeSamurai4(struct CardEffectArgs *args) {
-    if (!(CARD_EFFECT_ARGS_NEGATED(args))) {
+    if (!CARD_EFFECT_ARGS_NEGATED(args)) {
         if (((struct E *)&EffectContext)->f == 128) {
             F_08026970(args->player, 21, 0, 0);
             return 127;
