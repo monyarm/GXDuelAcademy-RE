@@ -1,10 +1,11 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 
 s32 EffectUpstartGoblin(struct CardEffectArgs *args) {
-    if (BIT(args->unk_2, 3) == 0) {
+    if (CARD_EFFECT_ARGS_NEGATED(args) == 0) {
         DrawCards(args->player, 1);
-        GainLifePoints(1 - (args->player), 250 << 2);
+        GainLifePoints(OPPONENT(args->player), 1000);
     }
     return 0;
 }

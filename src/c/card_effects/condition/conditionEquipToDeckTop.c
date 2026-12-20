@@ -9,7 +9,7 @@ s32 ConditionEquipToDeckTop(struct CardEffectArgs *args) {
     if (!CARD_EFFECT_ARGS_IS(args, 4, CARD_EFFECT_EVENT_GRAVEYARD)) {
         v0 = 1;
     } else {
-        v0 = (u16)CanPayLifePoints(args->player, args->location, 250 << 1);
+        v0 = (u16)CanPayLifePoints(args->player, args->location, 500);
     }
     return v0;
 }

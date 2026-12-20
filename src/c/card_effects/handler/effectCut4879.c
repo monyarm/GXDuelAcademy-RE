@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 
 // used only by cut card 4879 (The Stern Mystic); names from the Konami card id (YGOPRODeck)
@@ -11,13 +12,13 @@ s32 EffectCut4879(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
     s32 v4;
     s32 v5;
     s32 v6;
-    if (BIT(args->unk_2, 3) == 0) {
+    if (CARD_EFFECT_ARGS_NEGATED(args) == 0) {
         v1 = 0;
         do {
             if (v1 != 0) {
                 v3 = args->player;
             } else {
-                v3 = 1 - (args->player);
+                v3 = OPPONENT(args->player);
             }
             v2 = 0;
             do {

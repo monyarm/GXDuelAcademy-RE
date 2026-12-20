@@ -3,7 +3,7 @@
 
 s32 EffectFlipReturnToHand(struct CardEffectArgs *args, u32 target) {
     s32 v0;
-    if (BIT(args->unk_2, 3) != 0) {
+    if (CARD_EFFECT_ARGS_NEGATED(args) != 0) {
         return 0;
     } else {
         if (CARD_EFFECT_ARGS_EVENT_IS(args, CARD_EFFECT_EVENT_FLIP)) {

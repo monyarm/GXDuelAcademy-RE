@@ -1,11 +1,12 @@
 #include "global.h"
+#include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 
 // used only by cut card 4839 (Two-Pronged Attack); names from the Konami card id (YGOPRODeck)
 
 s32 ConditionCut4839(struct CardEffectArgs *args) {
     if ((s32)F_08010BEC(args->player) > 1) {
-        if ((s32)F_08010BEC(1 - (args->player)) > 0) return 1;
+        if ((s32)F_08010BEC(OPPONENT(args->player)) > 0) return 1;
     }
     return 0;
 }

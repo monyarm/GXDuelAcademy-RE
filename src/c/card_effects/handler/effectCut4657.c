@@ -14,7 +14,7 @@ struct Struct0
 s32 EffectCut4657(struct Struct0 *a0) {
     s16 v0;
     s16 v1;
-    if ((a0->field_0 & 252 << 11) == 128 << 10) {
+    if ((a0->field_0 & 0x7E000) == 0x20000) {
         v0 = a0->field_4.byte;
         v1 = (u32)a0->field_4.half >> 8;
         if (F_0800E874(v0, v1) != 0) {

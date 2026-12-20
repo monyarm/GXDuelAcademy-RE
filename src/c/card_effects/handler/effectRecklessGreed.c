@@ -3,7 +3,7 @@
 
 s32 EffectRecklessGreed(struct CardEffectArgs *args) {
     s32 v0;
-    if (BIT(args->unk_2, 3) == 0) {
+    if (CARD_EFFECT_ARGS_NEGATED(args) == 0) {
         DrawCards(args->player, 2);
         if (args->player != 0) {
             v0 = 32813;

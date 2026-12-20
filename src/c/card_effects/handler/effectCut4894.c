@@ -7,7 +7,7 @@ s32 EffectCut4894(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
     s32 v0;
     s32 v1;
     s32 v2;
-    if (BIT(args->unk_2, 3) == 0) {
+    if (CARD_EFFECT_ARGS_NEGATED(args) == 0) {
         v0 = 0;
         do {
             v1 = 0;
