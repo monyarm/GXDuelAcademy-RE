@@ -13,7 +13,7 @@ void F_0808973C(void) {
     unsigned char new_var;
     new_var = 2;
     temp_r2 = *((u16 *)(((s8 *)((void *)((u32)(&UnkRam_02028210)))) + new_var));
-    if (1 & (*((u8 *)(((s8 *)((void *)((u32)(&UnkRam_02028210)))) + 0)))) {
+    if (1 & (*((u8 *)(((s8 *)((void *)((u32)(&UnkRam_02028210)))))))) {
         if (((s32)temp_r2) <= 0x60) {
             do {
             } while (0);

@@ -6,7 +6,6 @@ s32 EventWait(u16 *a0) {
     s32 v1;
     u8 *p0;
     p0 = (u8 *)(&RoomState);
-    ;
     if (BIT(p0[170 << 1], 1) == 0) {
         RoomState.unk_12 = *a0;
         p0[170 << 1] = 2 | p0[170 << 1];

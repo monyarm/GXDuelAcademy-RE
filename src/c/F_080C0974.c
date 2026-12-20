@@ -19,9 +19,7 @@ u8 *GetBanlistEntry(s32 a0);
 s32 F_080C0974(void) {
     unsigned char new_var2;
     s32 ret;
-    int new_var;
-    new_var = 1;
-    new_var2 = new_var;
+    new_var2 = 1;
     if (F_080E2634(SAVE_OPTION_0_3 + new_var2) == 0) {
         ret = 0;
     } else {

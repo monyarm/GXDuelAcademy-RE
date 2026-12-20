@@ -24,7 +24,6 @@ void F_080BE9C0(void) {
     s32 j;
     s16 *p;
     s16 v;
-    s32 *new_var;
     goto dummy_label_227653;
 dummy_label_227653:;
     p = (s16 *)&VRAM[0x181E];
@@ -51,12 +50,11 @@ inner2:
 
     p++;
     j--;
-    new_var = &i;
     if (j >= 0) {
         goto inner2;
     }
     p += 0x11;
-    if ((*new_var) <= 0x13) {
+    if ((*(&i)) <= 0x13) {
         goto outer2;
     }
 }

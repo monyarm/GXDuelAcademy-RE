@@ -9,7 +9,6 @@ void sub_080EC84C(void);
 void F_080EC8E0(void) {
     u32 *new_var2;
     u32 *base = (u32 *)UnkRam_03001860;
-    u32 **new_var3;
     u32 *new_var;
     u32 i = 0;
     do {
@@ -21,8 +20,7 @@ void F_080EC8E0(void) {
             F_080A8164(*(new_var2 = q++));
             j++;
         } while (j <= 3);
-        new_var3 = &next;
-        new_var = *new_var3;
+        new_var = *(&next);
         base = new_var;
         i = n;
     } while (i <= 6);
