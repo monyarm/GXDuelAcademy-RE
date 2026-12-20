@@ -18,11 +18,34 @@ struct CardEffectArgs
     u8 target; /* the chosen target's location */
 };
 
-/* The 6-bit event at bits 13..18 of the first word (what triggered the effect: 2 battle
-   (stateMachineBattlePhase), 7 flip, ...) straddles the u16 and unk_2, so the code reads it by
+/* What triggered an effect (the event field), labelled by the game itself (GetEffectEventName). The
+   phases go without a prefix. */
+enum CardEffectEvent
+{
+    DRAW_PHASE = 1,
+    STANDBY_PHASE = 2,
+    MAIN_PHASE_END = 3,
+    BATTLE_PHASE_END = 4,
+    END_PHASE = 5,
+    CARD_EFFECT_EVENT_SUMMONED = 6,
+    CARD_EFFECT_EVENT_FLIP_SUMMONED = 7,
+    CARD_EFFECT_EVENT_SPECIAL_SUMMONED = 8,
+    CARD_EFFECT_EVENT_MONSTER_SET = 9,
+    CARD_EFFECT_EVENT_SPELL_TRAP_SET = 10,
+    CARD_EFFECT_EVENT_POSITION_CHANGED = 11,
+    CARD_EFFECT_EVENT_DESTROYED = 12,
+    CARD_EFFECT_EVENT_DESTROYED_IN_BATTLE = 13,
+    CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD = 14,
+    CARD_EFFECT_EVENT_EQUIPPED = 15,
+    CARD_EFFECT_EVENT_ATTACK_DECLARED = 16,
+    CARD_EFFECT_EVENT_BEFORE_DAMAGE_CALCULATION = 17,
+    CARD_EFFECT_EVENT_DAMAGE_STEP = 19,
+    CARD_EFFECT_EVENT_BATTLE_DAMAGE = 20,
+    CARD_EFFECT_EVENT_DAMAGE = 21,
+};
+
+/* The 6-bit event at bits 13..18 of the first word (enum CardEffectEvent) straddles the u16 and unk_2, so the code reads it by
    masking the whole word: */
-#define CARD_EFFECT_EVENT_FLIP              7  /* the card was flipped (FLIP effects) */
-#define CARD_EFFECT_EVENT_GRAVEYARD         14 /* sent to the Graveyard (Horn of Light; _F_080188AC) */
 #define CARD_EFFECT_ARGS_EVENT(args)        FIELD(*(u32 *)(args), 13, 6)
 #define CARD_EFFECT_ARGS_EVENT_IS(args, ev) ((*(u32 *)(args) & (0x3F << 13)) == (ev) << 13)
 /* the effect was negated (bit 3 of unk_2: queued action 80, NegateChainLink, sets it on the chain link
