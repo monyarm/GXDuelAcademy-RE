@@ -92,6 +92,8 @@ C_FILES := $(shell find $(C_DIR) -type f -name "*.c" 2>/dev/null)
 C_S_FILES := $(patsubst $(C_DIR)/%.c,$(GENERATED_ASM_DIR)/c/%.s,$(C_FILES))
 C_S_FILES += $(SYSTEM_STRING_S) $(SHOP_STRINGS_S) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(EXAM_QUESTIONS_S)
 C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,duel_ids keyboard field_positions field_grid pda_markers7 pda_markers8 deck_edit_boxes))
+C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,related_cards fusions rituals upkeep_costs card_stat_text same_name_cards union_partners ai_special_bank contact_fusions banlist password_costs))
+C_S_FILES += $(GENERATED_ASM_DIR)/c/tokens_jp.s $(GENERATED_ASM_DIR)/c/lessons.s
 # The game code matches old_agbcc.  A file whose first line is `// compiler: agbcc` (the sound
 # library) is built with pret's newer agbcc, `// compiler: agbcc_arm` with its ARM-mode build
 # (its output gets `.arm`: the object wrapper is Thumb).  A `// flags: ...` line among the first
@@ -116,6 +118,8 @@ $(GENERATED_ASM_DIR)/c/%.s: $(GENERATED_ASM_DIR)/c_src/%.c | $(TYPES_H) $(ENUM_H
 $(GENERATED_ASM_DIR)/c_src/%.c: $(STAMP_DIR)/format_%.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 $(GENERATED_ASM_DIR)/c_src/pda_markers7.c $(GENERATED_ASM_DIR)/c_src/pda_markers8.c: $(STAMP_DIR)/format_pda_points.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+$(GENERATED_ASM_DIR)/c_src/related_cards.c $(GENERATED_ASM_DIR)/c_src/fusions.c $(GENERATED_ASM_DIR)/c_src/rituals.c $(GENERATED_ASM_DIR)/c_src/upkeep_costs.c $(GENERATED_ASM_DIR)/c_src/card_stat_text.c $(GENERATED_ASM_DIR)/c_src/same_name_cards.c $(GENERATED_ASM_DIR)/c_src/union_partners.c $(GENERATED_ASM_DIR)/c_src/ai_special_bank.c $(GENERATED_ASM_DIR)/c_src/contact_fusions.c $(GENERATED_ASM_DIR)/c_src/banlist.c $(GENERATED_ASM_DIR)/c_src/password_costs.c : $(STAMP_DIR)/card_tables.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(C_S_FILES:.s=.d): ;
@@ -633,7 +637,7 @@ $(STAMP_DIR)/format_exam.stamp: $(CARD_JSON) tools/gxda/events.py tools/gxda/str
 $(EXAM_QUESTIONS_C): $(STAMP_DIR)/format_exam.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 $(STAMP_DIR)/format_island_areas.stamp: $(DATA_DIR)/locations.jsonc tools/gxda/locations.py
-$(STAMP_DIR)/format_lessons.stamp: $(DATA_DIR)/lesson_titles.json
+$(STAMP_DIR)/format_lessons.stamp: $(DATA_DIR)/lesson_titles.json tools/gxda/cdata.py
 FORCE:
 
 # Per-card rule tables: properties in card.json + cut_cards.json

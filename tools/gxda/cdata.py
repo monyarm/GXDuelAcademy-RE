@@ -110,6 +110,12 @@ class CData:
         """Append a GAS `.asciz` string body (already escaped) plus its NUL."""
         return self.asciz_bytes(gas_bytes(raw))
 
+    def words(self, values) -> 'CData':
+        return self.words32(values)
+
+    def hwords(self, values) -> 'CData':
+        return self.hwords16(values)
+
     def words32(self, values) -> 'CData':
         for v in values:
             self._buf.extend((int(v) & 0xFFFFFFFF).to_bytes(4, 'little'))

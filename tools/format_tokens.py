@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths, textcodec, tokens, types  # noqa: E402
+from gxda import asmout, cdata, paths, textcodec, tokens, types  # noqa: E402
 
 import export_tokens  # noqa: E402
 
@@ -54,7 +54,7 @@ def main() -> int:
     asmout.write_file(paths.generated('tokens.S'), w.text())
 
     # unused JP data before the EN names
-    j = asmout.Writer().raw(asmout.header('format_tokens.py')).label('token_names_jp')
+    j = cdata.CData().label('token_names_jp')
     jp_offsets, pos = [], 0
     for k in toks:
         offs = []
@@ -67,11 +67,11 @@ def main() -> int:
         jp_offsets.append(offs)
     j.label('token_records_jp')
     for i, k in enumerate(toks):
-        j.hwords([k['ordinal'], *jp_offsets[i], i + 1])
+        j.hwords16([k['ordinal'], *jp_offsets[i], i + 1])
         j.bytes([t.attr_code(k['attribute']), t.code_by_name(k['type'])])
-        j.hwords([k['level'], k['atk'], k['def']])
-    j.hwords([len(toks)])                        # token count
-    asmout.write_file(paths.generated('tokens_jp.S'), j.text())
+        j.hwords16([k['level'], k['atk'], k['def']])
+    j.hwords16([len(toks)])                      # token count
+    asmout.write_file(paths.generated('c_src/tokens_jp.c'), j.render('format_tokens.py'))
 
     th = asmout.Writer().raw(head).label('token_thumbs')
     thumbs = ['_dummy'] + stems

@@ -85,7 +85,7 @@ import re
 import struct
 import subprocess
 
-from gxda import asmout, paths, rom
+from gxda import asmout, cdata, paths, rom
 
 CUT_JSON = os.path.join(paths.DATA_DIR, 'cut_cards.json')
 FUSIONS, RITUALS, UPKEEP = 0x17D9678, 0x17D9B90, 0x17D9B78
@@ -280,14 +280,17 @@ def emit(cards: list, cut: list) -> dict:
     level = {c['ordinal']: c.get('stats', {}).get('level', 0) for c in every}
 
     def w(label):
+        return cdata.CData().label(label)
+
+    def wa(label):
         return asmout.Writer().raw(asmout.header('format_card_tables.py')).label(label)
     fus, rit, upk, stx = w('card_type_category_lut'), w('ritual_table'), w('upkeep_costs'), w('card_stat_text')
     uni, bank, con, ban = w('union_partners'), w('ai_special_bank'), w('ai_group_dragon_cannon_materials'), w('banlist')
-    eff, labels, pw = w('card_effect_table'), _labels(), w('password_costs')
+    eff, labels, pw = wa('card_effect_table'), _labels(), w('password_costs')
     field = [c for c in every if 'field_bonus' in c]
     assert [c['ordinal'] for c in field] == list(range(FIELD_FIRST, FIELD_FIRST + len(field)))
     code = {r['key']: r['code'] for r in _races()}
-    fb = w('table_17D621C')
+    fb = wa('table_17D621C')
     for c in field:
         row = [0] * RACE_SLOTS
         for k, v in c['field_bonus'].items():
@@ -355,8 +358,15 @@ def emit(cards: list, cut: list) -> dict:
             if 'related_cards' in c and (c.get('stats', {}).get('category') == 'Fusion') == fusion:
                 r = c['related_cards']
                 rel.bytes(_related(c['ordinal'], r['kind'], sorted(_ordinal(back, x) for x in r['cards'])))
-    return {'related_cards.S': rel.text(), 'fusions.S': fus.text(), 'rituals.S': rit.text(), 'upkeep_costs.S': upk.text(),
-            'card_stat_text.S': stx.text(), 'same_name_cards.S': same.text(),
-            'union_partners.S': uni.text(), 'ai_special_bank.S': bank.text(),
-            'contact_fusions.S': con.text(), 'banlist.S': ban.text(), 'card_effects.S': eff.text(), 'password_costs.S': pw.text(), 'field_bonus.S': fb.text(), 'card_enums.inc': card_enums(every),
-            'include/card_ids.h': card_ids_h(every)}
+    out = {}
+    for name, cd in (('related_cards', rel), ('fusions', fus), ('rituals', rit),
+                     ('upkeep_costs', upk), ('card_stat_text', stx),
+                     ('same_name_cards', same), ('union_partners', uni),
+                     ('ai_special_bank', bank), ('contact_fusions', con),
+                     ('banlist', ban), ('password_costs', pw)):
+        out[f'c_src/{name}.c'] = cd.render('format_card_tables.py')
+    out['field_bonus.S'] = fb.text()
+    out['card_effects.S'] = eff.text()
+    out['card_enums.inc'] = card_enums(every)
+    out['include/card_ids.h'] = card_ids_h(every)
+    return out
