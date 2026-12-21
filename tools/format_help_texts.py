@@ -24,14 +24,15 @@ def main() -> int:
     labels = strtab.emit_strings(s, 'help_text', [data[i] for i in ids])
     # offsets into the pool as numbers: the pool is another object, and GAS cannot subtract
     # symbols of two objects (each string is its bytes + NUL, padded to even)
-    t = asmout.Writer().raw(head).label('help_text_table')
+    t = cdata.CData().label('help_text_table')
     off = 0
     for i in ids:
-        t.words([int(i), off])
+        t.words32([int(i), off])
         n = len(textcodec.encode(strtab.join_lines(data[i]), terminator=True))
         off += n + (n & 1)
     asmout.write_file(paths.generated('include/cdata/help_texts_strings.inc'), s.render('format_help_texts.py', include_header=False))
-    asmout.write_file(paths.generated('help_texts_table.S'), t.text())
+    asmout.write_file(paths.generated('c_src/help_texts_table.c'),
+                      t.render('format_help_texts.py'))
     return 0
 
 

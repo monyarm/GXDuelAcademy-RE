@@ -42,12 +42,14 @@ def main() -> int:
         strtab.emit_strings(w, f'calendar_{g}', groups[g])
     asmout.write_file(paths.generated('include/cdata/calendar_strings.inc'), w.render('format_calendar.py', include_header=False))
 
-    t = asmout.Writer().raw(head)
-    t.label('calendar_month_days').hwords([e['days'] for e in months.values()])
+    t = cdata.CData()
+    t.label('calendar_month_days').hwords16([e['days'] for e in months.values()])
     for g in ('month', 'month_short', 'weekday', 'weekday_short'):
-        t.label(f'calendar_{g}_table').words(
-            [f'calendar_{g}_{i}' for i in range(len(groups[g]))])
-    asmout.write_file(paths.generated('calendar_tables.S'), t.text())
+        labels = [f'calendar_{g}_{i}' for i in range(len(groups[g]))]
+        t.label(f'calendar_{g}_table').expr_words(
+            [f'(u32){x}' for x in labels], labels)
+    asmout.write_file(paths.generated('c_src/calendar_tables.c'),
+                      t.render('format_calendar.py'))
     return 0
 
 

@@ -209,6 +209,21 @@ class CData:
             if name in by_offset.values():
                 raise ValueError(f'duplicate label {name}')
             by_offset.setdefault(off, []).append(name)
+        # Expressions may reference labels defined later in the same file
+        # (e.g. a pointer table before the data it points at): forward-declare
+        # them with the matching element type (u32 for expression chunks,
+        # u8 for byte ranges).
+        label_off = {name: off for off, name in self._labels}
+        referenced = set()
+        for exprs in self._expr.values():
+            for e in exprs:
+                referenced.update(re.findall(r'[A-Za-z_]\w*', e))
+        local_fwds = [(name, 'u32' if label_off[name] in self._expr else 'u8')
+                      for name in sorted(referenced & defined)]
+        for name, typ in local_fwds:
+            lines.append(f'extern const {typ} {name}[];')
+        if local_fwds:
+            lines.append('')
         used_expr = set()
 
         def emit_range(start: int, end: int, base: str, static_base: bool) -> None:

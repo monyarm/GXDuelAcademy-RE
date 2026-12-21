@@ -29,20 +29,21 @@ def strings_cdata(data: dict) -> cdata.CData:
 def main() -> int:
     with open(JSON, encoding='utf-8') as f:
         data = json.load(f)
-    head = asmout.header('format_debug_menu.py')
-    t = asmout.Writer().raw(head)
+    t = cdata.CData()
     for group in ('duelists', 'categories'):
         names = data[group]
         labels = [f'debug_{group}_{i}' for i in range(len(names))]
-        t.label(f'debug_{group}_table').words(labels)
+        t.label(f'debug_{group}_table').expr_words(
+            [f'(u32){x}' for x in labels], labels)
     duels = data['story_duels']
     t.label('debug_story_duels')
     for i, title in enumerate(duels['titles']):
         text = textcodec.encode(title, terminator=True)
         assert len(text) <= RECORD - 2, title
-        t.hwords([duels['first_id'] + i]).bytes(text)
-        t.raw(f'    .space {RECORD - 2 - len(text)}')
-    asmout.write_file(paths.generated('debug_menu_tables.S'), t.text())
+        t.hwords16([duels['first_id'] + i]).bytes(text)
+        t.space(RECORD - 2 - len(text))
+    asmout.write_file(paths.generated('c_src/debug_menu_tables.c'),
+                      t.render('format_debug_menu.py'))
     return 0
 
 

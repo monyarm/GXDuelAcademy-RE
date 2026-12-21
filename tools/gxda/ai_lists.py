@@ -61,19 +61,22 @@ def _handlers() -> list[str]:
 
 
 def emit() -> dict:
-    """{generated file: assembly}: ai_groups_pre.S and ai_groups_post.S."""
-    from gxda import asmout
+    """{generated C file: source}: ai_groups_pre.c and ai_groups_post.c."""
+    from gxda import cdata
     _, back = _enums()
 
     def lists(w, items):
         for name, _, _ in items:
             with open(os.path.join(DIR, name + '.json'), encoding='utf-8') as f:
                 vals = json.load(f)
-            w.label(f'ai_group_{name}').hwords([back[v] if isinstance(v, str) else v for v in vals])
-    head = asmout.header('format_ai_groups.py')
-    pre, post = asmout.Writer().raw(head), asmout.Writer().raw(head)
+            w.label(f'ai_group_{name}').hwords16([back[v] if isinstance(v, str) else v for v in vals])
+    pre, post = cdata.CData(), cdata.CData()
     lists(pre, PRE)
     lists(post, POST)
-    post.label('ai_group_handler_ptrs').words(_handlers())
+    handlers = _handlers()
+    exprs = ['0' if h == '0' else f'(u32){h}' for h in handlers]
+    externs = {h.split('+')[0] for h in handlers if h != '0'}
+    post.label('ai_group_handler_ptrs').expr_words(exprs, externs)
     lists(post, POST_2)
-    return {'ai_groups_pre.S': pre.text(), 'ai_groups_post.S': post.text()}
+    return {'c_src/ai_groups_pre.c': pre.render('format_ai_groups.py'),
+            'c_src/ai_groups_post.c': post.render('format_ai_groups.py')}

@@ -21,8 +21,12 @@ def main() -> int:
     head = asmout.header('format_credits.py')
     os.makedirs(paths.generated('include/cdata'), exist_ok=True)
     s = cdata.CData()
-    t = asmout.Writer().raw(head)
+    t = cdata.CData()
     count = 0
+
+    def ptr_words(label, refs):
+        exprs = ['0' if not r else f'(u32){r}' for r in refs] + ['0']
+        t.label(label).expr_words(exprs, {r for r in refs if r})
 
     def block(lines, label):
         nonlocal count
@@ -33,16 +37,17 @@ def main() -> int:
             else:
                 refs += strtab.emit_strings(s, f'credits_line_{count}', [line])
                 count += 1
-        t.label(label).words(refs + [0])
+        ptr_words(label, refs)
 
     block(data['opening'], 'credits_opening')
     for r, roll in enumerate(data['rolls']):
         names = [f'credits_roll{r}_block{b}' for b in range(len(roll))]
         for b, lines in enumerate(roll):
             block(lines, names[b])
-        t.label(f'credits_roll{r}').words(names + [0])
+        ptr_words(f'credits_roll{r}', names)
     asmout.write_file(paths.generated('include/cdata/credits_strings.inc'), s.render('format_credits.py', include_header=False))
-    asmout.write_file(paths.generated('credits_tables.S'), t.text())
+    asmout.write_file(paths.generated('c_src/credits_tables.c'),
+                      t.render('format_credits.py'))
     return 0
 
 

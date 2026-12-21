@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths  # noqa: E402
+from gxda import asmout, cdata, paths  # noqa: E402
 
 from export_sfx_direct import OUT as JSON, SLOT, track  # noqa: E402
 
@@ -17,13 +17,22 @@ from export_sfx_direct import OUT as JSON, SLOT, track  # noqa: E402
 def main() -> int:
     with open(JSON, encoding='utf-8') as f:
         sfx = json.load(f)
-    w = asmout.Writer().raw(asmout.header('format_sfx_direct.py')).label('sfx_direct_table')
+    w = cdata.CData().label('sfx_direct_table')
     for k, e in enumerate(sfx):
-        w.words([f'sfx_direct_{k}_track' if i == SLOT else 0 for i in range(8)]).bytes(e['params'])
+        exprs, externs = [], set()
+        for i in range(8):
+            if i == SLOT:
+                label = f'sfx_direct_{k}_track'
+                exprs.append(f'(u32){label}')
+                externs.add(label)
+            else:
+                exprs.append('0')
+        w.expr_words(exprs, externs).bytes(e['params'])
     for k, e in enumerate(sfx):
         w.label(f'sfx_direct_{k}_track').bytes(track(e['sample'], e['volume']))
     w.balign(16)
-    asmout.write_file(paths.generated('sfx_direct.S'), w.text())
+    asmout.write_file(paths.generated('c_src/sfx_direct.c'),
+                      w.render('format_sfx_direct.py'))
     return 0
 
 

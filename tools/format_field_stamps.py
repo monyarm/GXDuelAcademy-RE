@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths  # noqa: E402
+from gxda import asmout, cdata, paths  # noqa: E402
 
 from export_field_stamps import MODES, SLOTS, SMALL_SLOTS  # noqa: E402
 from export_field_stamps import OUT as JSON  # noqa: E402
@@ -20,7 +20,7 @@ from export_field_stamps import OUT as JSON  # noqa: E402
 def main() -> int:
     with open(JSON, encoding='utf-8') as f:
         data = json.load(f)
-    w = asmout.Writer().raw(asmout.header('format_field_stamps.py'))
+    w = cdata.CData()
     for mode, (blobs, counted, _, _, slot_sizes) in MODES.items():
         m = data[mode]
         lists = m['pieces'] if len(blobs) > 1 else [m['pieces']]
@@ -31,18 +31,20 @@ def main() -> int:
             for piece in pieces:
                 offs.append(pos // 2)
                 if counted:
-                    w.hwords([len(piece)])
+                    w.hwords16([len(piece)])
                     pos += 2
                 for x, y, tile in piece:
-                    w.bytes([x, y]).hwords([tile])
+                    w.bytes([x, y]).hwords16([tile])
                     pos += 4
             offsets.append(offs)
         if counted:
-            w.label(f'field_{mode}_piece_ptrs').words([f'field_{mode}_pieces_{b}' for b in range(len(blobs))])
+            labels = [f'field_{mode}_pieces_{b}' for b in range(len(blobs))]
+            w.label(f'field_{mode}_piece_ptrs').expr_words(
+                [f'(u32){x}' for x in labels], labels)
         w.label(f'field_{mode}_areas')
         for row in m['areas']:
             for pos, wd, ht in row:
-                w.hwords([pos]).bytes([wd, ht])
+                w.hwords16([pos]).bytes([wd, ht])
         w.label(f'field_{mode}_map')
         for p, row in enumerate(m['map']):
             assert len(row) == SLOTS, mode
@@ -51,8 +53,9 @@ def main() -> int:
                 if not counted:
                     size = len((m['pieces'])[piece])
                     assert size == slot_sizes[i >= SMALL_SLOTS], f'{mode} slot {i}: piece {piece} has {size} tiles'
-                w.hwords([offs[piece] | flip << 10 | area << 12])
-    asmout.write_file(paths.generated('field_stamps.S'), w.text())
+                w.hwords16([offs[piece] | flip << 10 | area << 12])
+    asmout.write_file(paths.generated('c_src/field_stamps.c'),
+                      w.render('format_field_stamps.py'))
     return 0
 
 

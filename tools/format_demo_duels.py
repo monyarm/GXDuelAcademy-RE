@@ -23,7 +23,7 @@ def main() -> int:
     card, who = en['card_ordinal'][1], en['character'][1]
     head = asmout.header('format_demo_duels.py')
     os.makedirs(paths.generated('include/cdata'), exist_ok=True)
-    s, t = cdata.CData(), asmout.Writer().raw(head)
+    s, t = cdata.CData(), cdata.CData()
     for duel, table, kind, _ in TABLES:
         name = f'demo_{duel}_{table}'
         t.label(name)
@@ -31,14 +31,16 @@ def main() -> int:
         labels = strtab.emit_strings(s, f'{name}_text', [r['text'] for r in rows]) if kind == 'lines' else []
         for k, r in enumerate(rows):
             if kind == 'setup':
-                t.hwords([card[r['card']], r['side'] | r['location'] << 1 | r['slot'] << 8])
+                t.hwords16([card[r['card']], r['side'] | r['location'] << 1 | r['slot'] << 8])
                 t.bytes([r['mode'], 0, 0, 0])
                 continue
             cards = [card[c] for c in r.get('cards', [])] + [0, 0]
-            t.label(f'{name}_{k}').bytes([who[r['speaker']], r.get('expression', 0)]).hwords([0])
-            t.words([labels[k]]).hwords(cards[:2])
+            t.label(f'{name}_{k}').bytes([who[r['speaker']], r.get('expression', 0)]).hwords16([0])
+            t.expr_words([f'(u32){labels[k]}'], [labels[k]])
+            t.hwords16(cards[:2])
     asmout.write_file(paths.generated('include/cdata/demo_duels_strings.inc'), s.render('format_demo_duels.py', include_header=False))
-    asmout.write_file(paths.generated('demo_duels_tables.S'), t.text())
+    asmout.write_file(paths.generated('c_src/demo_duels_tables.c'),
+                      t.render('format_demo_duels.py'))
     return 0
 
 

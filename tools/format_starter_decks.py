@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cards, paths  # noqa: E402
+from gxda import asmout, cards, cdata, paths  # noqa: E402
 
 from export_starter_decks import DIR  # noqa: E402
 
@@ -44,17 +44,23 @@ def main() -> int:
     for slot, name in slots:
         order.append(name)
         order += [n for n, (h, _) in decks.items() if h.get('after') == str(slot)]
-    head = asmout.header('format_starter_decks.py')
-    w, t = asmout.Writer().raw(head), asmout.Writer().raw(head).label('starter_deck_table')
+    w, t = cdata.CData(), cdata.CData().label('starter_deck_table')
     for name in order:
         h, pairs = decks[name]
         w.label(f'starter_deck_{name}')
         for o, n in pairs:
-            w.words([o, n])
+            w.words32([o, n])
         if 'slot' in h:
-            t.words([int(h['slot']), f'starter_deck_{name}', len(pairs), h['name']])
-    asmout.write_file(paths.generated('starter_decks.S'), w.text())
-    asmout.write_file(paths.generated('starter_deck_table.S'), t.text())
+            t.words32([int(h['slot'])])
+            label = f'starter_deck_{name}'
+            t.expr_words([f'(u32){label}'], [label])
+            t.words32([len(pairs)])
+            label = h['name']
+            t.expr_words([f'(u32){label}'], [label])
+    asmout.write_file(paths.generated('c_src/starter_decks.c'),
+                      w.render('format_starter_decks.py'))
+    asmout.write_file(paths.generated('c_src/starter_deck_table.c'),
+                      t.render('format_starter_decks.py'))
     return 0
 
 
