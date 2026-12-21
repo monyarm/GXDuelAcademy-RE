@@ -1,12 +1,5 @@
 #include "global.h"
 
-typedef struct
-{
-    u32 f0;
-    u16 f4;
-    u16 f6;
-    u32 f8;
-} T12;
 extern u32 UnkRam_02019EF0;
 extern s32 ai_group_handler_ptrs[];
 struct Off0

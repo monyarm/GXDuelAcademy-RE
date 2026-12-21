@@ -1,12 +1,6 @@
 #include "global.h"
 #include "structs/ScreenWork.h"
 
-struct SW
-{
-    u8 pad[0x2C];
-    u16 f2C;
-};
-
 void F_080BE954(void) {
     s32 i;
     vu16 *p;

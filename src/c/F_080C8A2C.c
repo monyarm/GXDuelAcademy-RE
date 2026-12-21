@@ -4,11 +4,6 @@
 s32 F_0807A050(u32);
 u16 F_080E6B7C(void);
 
-struct TimedDuelScreen_
-{
-    u8 unk[0x4C];
-};
-extern struct TimedDuelScreen_ TimedDuelScreen_ asm("TimedDuelScreen");
 extern u8 SaveData[];
 
 void F_080C8A2C(void) {

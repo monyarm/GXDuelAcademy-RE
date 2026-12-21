@@ -11,18 +11,6 @@ typedef struct
     u16 b1:5;
 } CardListDataIdx_t;
 
-typedef struct
-{
-    u8 pad[0x1E4];
-    u32 field;
-} SysStateT06F4;
-
-typedef struct
-{
-    u8 pad[0x1800];
-    u32 field;
-} CardListScreenT06F4;
-
 extern CardListDataIdx_t CardListData_ asm("CardListData");
 extern u32 D_097EDDD8[];
 

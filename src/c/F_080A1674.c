@@ -8,26 +8,6 @@ typedef struct
 
 extern UnkRam03002EC0T UnkRam_03002EC0;
 
-typedef struct
-{
-    u8 pad[0x1A4];
-    union
-    {
-        u8 raw;
-        struct
-        {
-            u8 b0:1;
-            u8 b1:1;
-            u8 b2:1;
-            u8 b3:1;
-            u8 b4:1;
-            u8 b5:1;
-            u8 b6:1;
-            u8 b7:1;
-        } bits;
-    } f;
-} UnkRam030030D0T;
-
 void F_080A1674(void) {
     REG_WININ = 0x3F3F;
     REG_WINOUT = 0x3F1F;

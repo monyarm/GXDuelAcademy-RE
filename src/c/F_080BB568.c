@@ -11,15 +11,6 @@ typedef struct
 } CardListDataIdx_t;
 extern CardListDataIdx_t CardListData_ asm("CardListData");
 
-struct SST
-{
-    u8 pad[0x1F4];
-    u16 lo6:6;
-    u16 idx:8;
-    u16 hi2:2;
-    u16 hi16:16;
-};
-
 extern u32 D_097F0BB4[];
 
 s32 CallFunctionBxR0(s32 a);

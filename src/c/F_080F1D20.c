@@ -16,19 +16,6 @@ typedef struct
 
 extern SoundDriver_t SoundDriver_ asm("SoundDriver");
 
-typedef struct
-{
-    u32 f00;
-    u32 f04;
-    u8 f08;
-    u8 f09;
-    u8 pad0A[2];
-    u32 f0C;
-    u8 pad10;
-    u8 f11;
-    u8 pad12[2];
-} Unk54_t;
-
 void F_080F1D20(void) {
     SoundDriver_.f364 |= 5;
 }

@@ -16,18 +16,3 @@ void F_080E089C(s32 a0, s32 a1, s32 a2, s32 a3) {
         r4 = __divsi3(r4, 10);
     } while (r4 != 0);
 }
-
-typedef struct
-{
-    u8 pad0[0x10];
-    u8 flags;
-    u8 pad11[3];
-    u32 f14;
-    u8 pad18[8];
-    u16 f20;
-    u16 f22;
-    u16 f24;
-    u16 f26;
-    u16 f28;
-    u16 f2a;
-} TextState_t;

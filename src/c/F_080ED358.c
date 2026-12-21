@@ -3,12 +3,6 @@
 
 /* same code as F_080A1760 */
 
-typedef struct
-{
-    u8 pad[0x1A4];
-    u8 f1A4;
-} UnkRamT;
-
 void F_080ED358(void) {
     REG_WININ = 0x3F3F;
     REG_WINOUT = 0x3F3F;

@@ -5,12 +5,6 @@ extern u8 UnkRam_0203B630[];
 extern void F_080E58B8(u32, u32);
 extern void UpdateHeadChecksum(void);
 
-typedef struct
-{
-    u8 pad[6];
-    u16 arr[0x30];
-} ShopStateT;
-
 void F_080D2678(void) {
     s32 i = 0;
     u8 *base = UnkRam_0203B630;

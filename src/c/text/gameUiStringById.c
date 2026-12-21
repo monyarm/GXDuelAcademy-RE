@@ -1,12 +1,6 @@
 #include "global.h"
 #include "structs/SysState.h"
 
-typedef struct
-{
-    u8 pad[0x1C8];
-    u8 *field;
-} SysStateStruct;
-
 extern u32 ui_string_offsets_en[];
 extern u8 EVENT_DATA[];
 

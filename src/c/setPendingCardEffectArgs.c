@@ -1,19 +1,5 @@
 #include "global.h"
 
-typedef struct
-{
-    u32 field_0;
-    u32 field_4;
-    u8 field_8;
-    u8 pad[3];
-} Unk_08055A30;
-
-typedef struct
-{
-    u8 field_0;
-    u8 field_1;
-} Unk_08057FBC;
-
 void FastClearMemory(void *dst, s32 size);
 void LoadDataInWordChuncks(void *dst, void *src, s32 size);
 

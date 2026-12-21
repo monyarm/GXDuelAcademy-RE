@@ -1,12 +1,6 @@
 #include "global.h"
 #include "structs/DuelState.h"
 
-struct DST
-{
-    u8 pad[0x1C];
-    u32 f1C;
-};
-
 struct B2
 {
     u8 a;

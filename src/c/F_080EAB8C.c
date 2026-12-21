@@ -7,14 +7,6 @@ void ObjAnimeDraw(s32, s32, s32, s32);
 
 extern u8 UnkRam_0202B038[];
 
-typedef struct
-{
-    u8 unk[0x1C];
-    u8 b0:3;
-    u8 idx:3;
-    u8 b1:2;
-} TimedDuelScreen_t;
-
 void F_080EAB8C(u32 arg0) {
     u32 x;
     u32 a;

@@ -34,9 +34,3 @@ typedef union
         u8 f2:6;
     } f;
 } U1822;
-
-typedef struct
-{
-    u8 f0:5;
-    u8 f1:3;
-} B1820;
