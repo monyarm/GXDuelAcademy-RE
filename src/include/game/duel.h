@@ -5,7 +5,10 @@
 #define OPPONENT(player) (1 - (player))
 
 /* no card location (a location is player << 7 | index into Duelist.cards) */
-#define LOCATION_NONE 255
+#define LOCATION_NONE             255
+#define LOCATION_PLAYER(location) (((location) & 0x80) >> 7)
+#define LOCATION_SLOT(location)   ((location) & 0x7F)
+#define LOCATION_CARD(location)   (Duelist[LOCATION_PLAYER(location)].cards[LOCATION_SLOT(location)])
 
 /* players as a bit mask (bit = player): FindCardInZones and friends */
 #define PLAYER_MASK(player) (1 << (player))

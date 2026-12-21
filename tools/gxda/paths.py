@@ -8,7 +8,6 @@ DATA_DIR = os.path.join(SRC_DIR, 'data')
 ASM_DIR = os.path.join(SRC_DIR, 'asm')
 PNG_DIR = os.path.join(SRC_DIR, 'png')
 GENERATED_DIR = os.path.join(ROOT, 'tmp', 'generated')
-GENERATED_C_DIR = os.path.join(GENERATED_DIR, 'c_src')   # generated C function sources
 # C headers generated from ROM-derived data (card_types.h): not committed, on the C include path
 GENERATED_INCLUDE_DIR = os.path.join(GENERATED_DIR, 'include')
 EXTRACT_DIR = os.path.join(ROOT, 'extract')

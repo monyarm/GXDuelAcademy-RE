@@ -222,11 +222,7 @@ def code_stats(objects, elf=ELF):
         if not inc.startswith(('func/', 'c/')):
             continue
         if inc.startswith('c/'):
-            rel = inc[2:-2] + '.c'
-            cpath = os.path.join(paths.C_DIR, rel)
-            if not os.path.exists(cpath):
-                cpath = os.path.join(paths.GENERATED_C_DIR, rel)
-            body = open(cpath).read()
+            body = open(os.path.join(paths.SRC_DIR, 'c', inc[2:-2] + '.c')).read()
             fdef = r'^\w[\w\s\*]*?\b(\w+)\s*\([^;]*\)\s*\{'
             m = re.search(fdef, body, re.M)
             if not m and re.search(r'^DEFINE_\w+\(', body, re.M):
