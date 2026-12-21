@@ -17,7 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, jsonc, ldruns, paths, pngio, rom  # noqa: E402
+from gxda import asmout, cdata, jsonc, ldruns, paths, pngio, rom  # noqa: E402
 from gxda.scenes import rgb  # noqa: E402
 
 REGISTRY = os.path.join(paths.DATA_DIR, 'tile_images.jsonc')
@@ -45,9 +45,9 @@ def ld_objects() -> list:
         start = e['tiles']
         if 'palette' in e and not e['palette_apart']:
             start = min(start, e['palette'])
-        out.append((start, key, 'tiles', e.get('run')))
+        out.append((start, 'c/' + key, 'tiles', e.get('run')))
         if 'palette' in e and e['palette_apart']:
-            out.append((e['palette'], f'{key}_palette', 'palette', e.get('run')))
+            out.append((e['palette'], f'c/{key}_palette', 'palette', e.get('run')))
     return out
 
 
@@ -82,16 +82,12 @@ def fmt() -> None:
         im = pngio.Image(_png(key))
         assert im.ctype == 3 and im.w == 8 * e['width'], _png(key)
         label = key.replace('/', '_')
-        w = asmout.Writer().raw(asmout.header('tile_images.py'))
         pal_first = 'palette' in e and e['palette'] < e['tiles']
-        if 'palette' in e:
-            pal = [im.palette_word(i) for i in range(e['colors'])]
-            pw = asmout.Writer().label(label + '_pal').hwords(pal)
-            if e['palette_apart']:   # its own include, at the palette's place
-                asmout.write_file(paths.generated(key + '_palette.S'),
-                                  asmout.header('tile_images.py') + pw.text())
-            elif pal_first:
-                w.raw(pw.text())
+        pal = [im.palette_word(i) for i in range(e['colors'])] if 'palette' in e else []
+        if 'palette' in e and e['palette_apart']:
+            pc = cdata.CData().label(label + '_pal').hwords16(pal)
+            asmout.write_file(paths.generated(f'c_src/{key}_palette.c'),
+                              pc.render('tile_images.py'))
         out = bytearray()
         for t in range(e['count']):
             vals = [im.value((t % e['width']) * 8 + i % 8, (t // e['width']) * 8 + i // 8)[0] for i in range(64)]
@@ -105,13 +101,17 @@ def fmt() -> None:
         os.makedirs(os.path.dirname(bin_path), exist_ok=True)
         with open(bin_path, 'wb') as f:
             f.write(out)
+        cd = cdata.CData()
+        if 'palette' in e and not e['palette_apart'] and pal_first:
+            cd.label(label + '_pal').hwords16(pal)
         if e.get('sized'):
-            w.label(label).words([len(out)]).raw(f'    .incbin "{rel}"').balign(16)
+            cd.label(label).words32([len(out)]).bytes(out).balign(16)
         else:
-            w.label(label).raw(f'    .incbin "{rel}"')
-        if 'palette' in e and not pal_first and not e['palette_apart']:
-            w.raw(pw.text())
-        asmout.write_file(paths.generated(key + '.S'), w.text())
+            cd.label(label).bytes(out)
+        if 'palette' in e and not e['palette_apart'] and not pal_first:
+            cd.label(label + '_pal').hwords16(pal)
+        asmout.write_file(paths.generated(f'c_src/{key}.c'),
+                          cd.render('tile_images.py'))
     ldruns.write('tile_images')
 
 

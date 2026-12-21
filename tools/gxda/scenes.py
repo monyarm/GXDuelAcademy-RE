@@ -32,7 +32,8 @@ from gxda import jsonc, paths, pngio, rom
 LAYOUT = paths.LINKER_SCRIPT
 LAYOUT_PARTS = paths.layout_files()   # the linker script and the data sources
 TABLES_JSON = os.path.join(paths.DATA_DIR, 'scene_tables.jsonc')
-SCENE_LINE = re.compile(r'^\s*(?:\.include\s+"(\w+/[^"]+)\.S"\s*@|tmp/obj/(?!c/)(\w+/[^ (]+)\.o\(\.rom\)\s*/\*\s*@)'
+SCENE_LINE = re.compile(r'^\s*(?:\.include\s+"(\w+/[^"]+)\.S"\s*@|tmp/obj/(?!c/)(\w+/[^ (]+)\.o\(\.rom\)\s*/\*\s*@|'
+                        r'tmp/obj/c/((?:ui|fx|sprites|scenes|card_rotation)/[^ (]+)\.o\(\.rom\)\s*/\*\s*@)'
                         r'\s*(0x[0-9A-Fa-f]+)(\s+8bpp)?', re.M)
 CATEGORIES = ('ui', 'fx', 'sprites', 'scenes')   # top folders left out of labels
 SCREEN_W = 32          # cells per screen row
@@ -43,7 +44,7 @@ def declared() -> list[tuple[str, int, int]]:
     """(name, file offset, bpp) for every scene include of the layout; an
     "8bpp" after the offset marks a 256-color scene (64-byte tiles, no
     palette banks)."""
-    return [(m.group(1) or m.group(2), int(m.group(3), 16), 8 if m.group(4) else 4)
+    return [(m.group(1) or m.group(2) or m.group(3), int(m.group(4), 16), 8 if m.group(5) else 4)
             for part in LAYOUT_PARTS for m in SCENE_LINE.finditer(open(part).read())]
 
 

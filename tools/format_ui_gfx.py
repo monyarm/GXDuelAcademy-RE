@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import ldruns, paths, sprites, ui_gfx  # noqa: E402
+from gxda import asmout, cdata, ldruns, paths, sprites, ui_gfx  # noqa: E402
 
 GFX = os.path.join(paths.ROOT, 'tmp', 'gfx')
 OUT = paths.GENERATED_DIR
@@ -21,46 +21,62 @@ def layout(base: str) -> dict:
     return sprites.from_darkfunction(open(base + '.sprites').read(), open(base + '.anim').read())
 
 
+def write_c(rel: str, cd) -> None:
+    text = cd.render('format_ui_gfx.py')
+    path = os.path.join(paths.GENERATED_DIR, 'c_src', rel + '.c')
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if not os.path.exists(path) or open(path).read() != text:
+        with open(path, 'w') as f:
+            f.write(text)
+
+
 def main() -> int:
+    os.makedirs(os.path.join(paths.GENERATED_DIR, 'c_src'), exist_ok=True)
     for asset, d in ui_gfx.load().items():
-        out = os.path.join(OUT, d['dir'])
-        os.makedirs(out, exist_ok=True)
         img = d['image']
         tiles = ui_gfx.unstack(open(os.path.join(GFX, img + '.8bpp'), 'rb').read(), len(d['pal_labels']),
                                f'src/png/{img}.png')
         parts = ui_gfx.split(d, tiles)
-        lines = []
         for k, part in enumerate(parts):
             name = f'{img}_part{k + 1}.4bpp'
             with open(os.path.join(GFX, name), 'wb') as f:
                 f.write(part)
-            lines += [d['label'] + (f'_part{k + 1}' if k else '') + ':', f'    .incbin "{name}"']
         if d['group']:      # layouts table + layouts + tiles table + tile block
             g, lab = d['group'], d['label']
-            grp = [f'{lab}_layouts_table:', '    .word 0']
-            grp += [f'    .word {lab}_{i}_layout' for i in range(1, len(g['layouts']) + 1)]
+            cd = cdata.CData()
+            layout_labels = [f'{lab}_{i}_layout' for i in range(1, len(g['layouts']) + 1)]
+            cd.label(f'{lab}_layouts_table').expr_words(
+                ['0'] + [f'(u32){x}' for x in layout_labels], layout_labels)
             for i, e in enumerate(g['layouts'], 1):
                 lay = layout(os.path.join(paths.PNG_DIR, d['dir'], asset, str(i)))
-                grp += sprites.asm(f'{lab}_{i}_layout', ui_gfx.shift_rows(lay, -e['row']))
-            grp += [f'{lab}_tiles_table:', '    .word 0']
-            grp += [f'    .word {lab} + 0x{e["row"] * 32 * d["width"]:X}' for e in g['layouts']]
-            lines = grp + lines
-            name = f'{asset}.S'
+                cd.append(sprites.to_cdata(f'{lab}_{i}_layout',
+                                           ui_gfx.shift_rows(lay, -e['row'])))
+            tile_exprs = ['0'] + [f'(u32){lab} + 0x{e["row"] * 32 * d["width"]:X}'
+                                  for e in g['layouts']]
+            cd.label(f'{lab}_tiles_table').expr_words(tile_exprs, [lab])
+            for k, part in enumerate(parts):
+                cd.label(d['label'] + (f'_part{k + 1}' if k else '')).bytes(part)
+            write_c(f'{d["dir"]}/{asset}', cd)
         else:
-            name = f'{asset}_tiles.S'
-        with open(os.path.join(out, name), 'w') as f:
-            f.write('\n'.join([HEAD] + lines) + '\n')
-        if d['own_palettes']:   # one file per run of adjacent palettes: <asset>_palettes[_<k>].S
+            cd = cdata.CData()
+            for k, part in enumerate(parts):
+                cd.label(d['label'] + (f'_part{k + 1}' if k else '')).bytes(part)
+            write_c(f'{d["dir"]}/{asset}_tiles', cd)
+        if d['own_palettes']:   # one file per run of adjacent palettes
+            with open(os.path.join(GFX, img + '.gbapal'), 'rb') as f:
+                pal_data = f.read()
             for k, run in enumerate(ui_gfx.palette_runs(d)):
-                with open(os.path.join(out, f'{asset}_palettes{f"_{k}" if k else ""}.S'), 'w') as f:
-                    f.write('\n'.join([HEAD] + [f'{d["pal_labels"][i]}:\n    .incbin "{img}.gbapal", {32 * i}, 32'
-                                                for i in run]) + '\n')
+                sfx = f'_{k}' if k else ''
+                cd = cdata.CData()
+                for i in run:
+                    cd.label(d['pal_labels'][i]).bytes(pal_data[32 * i:32 * i + 32])
+                write_c(f'{d["dir"]}/{asset}_palettes{sfx}', cd)
         if d['layout'] is not None:
-            with open(os.path.join(out, f'{asset}_layout.S'), 'w') as f:
-                f.write('\n'.join([HEAD] + sprites.asm(d['label'] + '_layout',
-                                                       layout(os.path.join(paths.PNG_DIR, d['dir'], asset)))) + '\n')
+            lay = layout(os.path.join(paths.PNG_DIR, d['dir'], asset))
+            cd = sprites.to_cdata(d['label'] + '_layout', lay)
+            write_c(f'{d["dir"]}/{asset}_layout', cd)
     ldruns.write('ui_gfx')
-    print(f'Generated ui sources -> {OUT}')
+    print(f'Generated ui sources -> {os.path.join(paths.GENERATED_DIR, "c_src")}')
     return 0
 
 

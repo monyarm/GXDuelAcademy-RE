@@ -551,6 +551,11 @@ $(AI_GROUPS_PRE_C) $(AI_GROUPS_POST_C): $(STAMP_DIR)/format_ai_groups.stamp
 SCENES_LAYOUT := $(LINKER_SCRIPT) $(shell find $(ASM_DIR)/data -name '*.S')
 SCENE_FILES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import scenes as s; print(" ".join(e["stem"] for e in s.entries()))')
 SCENE_SRC := $(foreach f,$(SCENE_FILES),$(PNG_DIR)/$(f).png $(PNG_DIR)/$(f).json)
+SCENE_ENTRY_STEMS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import scenes; print(" ".join(e["stem"] for e in scenes.declared_entries()))')
+SCENE_TABLE_NAMES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import scenes; print(" ".join(scenes.tables()))')
+SCENE_C := $(addprefix $(GENERATED_ASM_DIR)/c_src/,$(addsuffix .c,$(SCENE_ENTRY_STEMS) $(foreach n,$(SCENE_TABLE_NAMES),scenes/$(n) scenes/$(n)_table)))
+SCENE_S := $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,$(SCENE_ENTRY_STEMS) $(foreach n,$(SCENE_TABLE_NAMES),scenes/$(n) scenes/$(n)_table)))
+C_S_FILES += $(SCENE_S)
 
 $(STAMP_DIR)/export_scenes.stamp: tools/export_scenes.py tools/gxda/scenes.py tools/gxda/pngio.py $(SCENES_LAYOUT) $(DATA_DIR)/scene_tables.jsonc $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
@@ -565,10 +570,12 @@ SCENE_BINS := $(foreach f,$(SCENE_FILES),$(GFX_DIR)/$(f).gbapal $(GFX_DIR)/$(f).
 $(SCENE_BINS): $(STAMP_DIR)/format_scenes.stamp ;
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_scenes.stamp: tools/format_scenes.py tools/gxda/scenes.py tools/gxda/pngio.py $(SCENES_LAYOUT) $(DATA_DIR)/scene_tables.jsonc $(SCENE_SRC)
+$(STAMP_DIR)/format_scenes.stamp: tools/format_scenes.py tools/gxda/scenes.py tools/gxda/pngio.py tools/gxda/cdata.py $(SCENES_LAYOUT) $(DATA_DIR)/scene_tables.jsonc $(SCENE_SRC)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/format_scenes.py
 	@touch $@
+$(SCENE_C): $(STAMP_DIR)/format_scenes.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(STAMP_DIR)/format_icon_sets.stamp: tools/format_icon_sets.py tools/export_icons.py $(DATA_DIR)/icon_sets.jsonc $(ICON_BINS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/c_src
@@ -582,7 +589,7 @@ C_S_FILES += $(ICON_SETS_S)
 # (src/data/ui_gfx.jsonc, tools/export_ui_gfx.py).
 UI_ART := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import ui_gfx; print(" ".join(ui_gfx.art_names()))')
 UI_ASSETS := $(foreach a,$(UI_ART),$(PNG_DIR)/$(a).png)
-UI_BINS := $(foreach a,$(UI_ART),$(GFX_DIR)/$(a).8bpp)
+UI_BINS := $(foreach a,$(UI_ART),$(GFX_DIR)/$(a).8bpp $(GFX_DIR)/$(a).gbapal)
 UI_LAYOUTS := $(foreach a,$(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import ui_gfx; print(" ".join(ui_gfx.layout_names()))'),$(PNG_DIR)/$(a).sprites $(PNG_DIR)/$(a).anim)
 
 $(STAMP_DIR)/export_ui_gfx.stamp: tools/export_ui_gfx.py tools/gxda/ui_gfx.py tools/gxda/sprites.py $(DATA_DIR)/ui_gfx.jsonc $(ORIG_ROM)
@@ -605,10 +612,16 @@ $(GFX_DIR)/fx/%.8bpp $(GFX_DIR)/fx/%.gbapal &: $(PNG_DIR)/fx/%.png tools/pngtobi
 	python3 tools/pngpad.py "$<" "$(GFX_DIR)/fx/$*.png" --ui-gfx fx/$*
 	tools/pngtobin "$(GFX_DIR)/fx/$*.png" 8 0 "$(GFX_DIR)/fx/$*"
 
-$(STAMP_DIR)/format_ui_gfx.stamp: tools/format_ui_gfx.py tools/gxda/ui_gfx.py tools/gxda/ldruns.py tools/gxda/sprites.py $(DATA_DIR)/ui_gfx.jsonc $(UI_BINS) $(UI_LAYOUTS)
+UI_OBJECTS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import ui_gfx; print(" ".join(o for _, o, _, _ in ui_gfx.ld_objects()))')
+UI_C := $(addprefix $(GENERATED_ASM_DIR)/c_src/,$(patsubst c/%,%.c,$(UI_OBJECTS)))
+UI_S := $(addprefix $(GENERATED_ASM_DIR)/c/,$(patsubst c/%,%.s,$(UI_OBJECTS)))
+C_S_FILES += $(UI_S)
+$(STAMP_DIR)/format_ui_gfx.stamp: tools/format_ui_gfx.py tools/gxda/ui_gfx.py tools/gxda/ldruns.py tools/gxda/sprites.py tools/gxda/cdata.py $(DATA_DIR)/ui_gfx.jsonc $(UI_BINS) $(UI_LAYOUTS)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/format_ui_gfx.py
 	@touch $@
+$(UI_C): $(STAMP_DIR)/format_ui_gfx.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 # Duel cut-ins: 8bpp sheet PNG + darkFunction layouts per character
 # (tools/export_cutins.py, tools/gxda/cutins.py; names from characters.json).
@@ -680,10 +693,15 @@ $(STAMP_DIR)/export_shopkeepers.stamp: tools/export_shopkeepers.py tools/gxda/sc
 $(SHOPKEEPER_SRC): $(STAMP_DIR)/export_shopkeepers.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_shopkeepers.stamp: tools/format_shopkeepers.py tools/format_scenes.py tools/gxda/scenes.py $(SHOP_JSON) $(SHOPKEEPER_SRC)
+SHOPKEEPER_C := $(foreach k,$(SHOPKEEPERS),$(GENERATED_ASM_DIR)/c_src/shopkeepers/$(k).c)
+SHOPKEEPER_S := $(foreach k,$(SHOPKEEPERS),$(GENERATED_ASM_DIR)/c/shopkeepers/$(k).s)
+C_S_FILES += $(SHOPKEEPER_S)
+$(STAMP_DIR)/format_shopkeepers.stamp: tools/format_shopkeepers.py tools/format_scenes.py tools/gxda/scenes.py tools/gxda/cdata.py $(SHOP_JSON) $(SHOPKEEPER_SRC)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/format_shopkeepers.py
 	@touch $@
+$(SHOPKEEPER_C): $(STAMP_DIR)/format_shopkeepers.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 # Committed semantic/rule/config JSON datasets plus the text-bearing ones
 # still extracted from the ROM.  Every formatter reads src/data/<name>.json;
@@ -842,10 +860,16 @@ TILE_IMAGES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); impo
 TILE_IMAGE_BINS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); import tile_images; print(" ".join("$(GFX_DIR)/" + k + "." + str(e["bpp"]) + "bpp" for k, e in tile_images.images().items()))' 2>/dev/null)
 $(TILE_IMAGE_BINS): $(STAMP_DIR)/tile_images.stamp ;
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
-$(STAMP_DIR)/tile_images.stamp: tools/tile_images.py tools/gxda/ldruns.py $(DATA_DIR)/tile_images.jsonc $(wildcard $(TILE_IMAGES:%=$(PNG_DIR)/%.png))
+TILE_OBJECTS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); import tile_images; print(" ".join(o for _, o, _, _ in tile_images.ld_objects()))')
+TILE_C := $(addprefix $(GENERATED_ASM_DIR)/c_src/,$(patsubst c/%,%.c,$(TILE_OBJECTS)))
+TILE_S := $(addprefix $(GENERATED_ASM_DIR)/c/,$(patsubst c/%,%.s,$(TILE_OBJECTS)))
+C_S_FILES += $(TILE_S)
+$(STAMP_DIR)/tile_images.stamp: tools/tile_images.py tools/gxda/ldruns.py tools/gxda/cdata.py $(DATA_DIR)/tile_images.jsonc $(wildcard $(TILE_IMAGES:%=$(PNG_DIR)/%.png))
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/tile_images.py format
 	@touch $@
+$(TILE_C): $(STAMP_DIR)/tile_images.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 # Character PDA face-sheet indices (tools/format_character_pda_icons.py) from
 # characters.json "pda_icon".

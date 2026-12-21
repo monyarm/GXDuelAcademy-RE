@@ -85,7 +85,7 @@ def ld_objects() -> list:
     "palettes_<k>" and "layout"."""
     out = []
     for asset, d in load().items():
-        base = f'{d["dir"]}/{asset}'
+        base = f'c/{d["dir"]}/{asset}'
         if d['group']:
             out.append((d['group']['layouts_table'], base, 'tiles', d['run']))
         else:
