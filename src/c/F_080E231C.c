@@ -2,13 +2,6 @@
 #include "structs/SysState.h"
 
 extern u8 SysState_[] asm("SysState");
-void F_080E2B98(s32 start, s32 end);
-
-void BgResetVerticalOffsets(void);
-
-void F_080E2BF4(void);
-
-void ClearScreenFade(void);
 
 void F_080E231C(u16 x) {
     u32 v;

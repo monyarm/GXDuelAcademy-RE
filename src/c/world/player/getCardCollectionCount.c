@@ -2,8 +2,6 @@
 
 extern u16 card_total_number[];
 
-void UpdateHeadChecksum(void);
-
 typedef struct
 {
     u8 pad[0x3848];

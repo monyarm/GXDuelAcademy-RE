@@ -16,8 +16,6 @@ typedef struct
 
 extern Unk54_t UnkRam_03001054[];
 
-void BiosRamReset(void);
-
 void F_080F223C(u8 *src, u8 *dst, s32 n) {
     s32 i = n - 1;
 
@@ -28,7 +26,3 @@ void F_080F223C(u8 *src, u8 *dst, s32 n) {
         } while (i != -1);
     }
 }
-
-void F_080F22C4(u8 *src, u8 *dst, s32 n);
-
-void F_080F1BD4(s32 a0, u8 a1, s32 a2);

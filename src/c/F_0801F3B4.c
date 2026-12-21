@@ -1,9 +1,5 @@
 #include "global.h"
 
-void F_0800A464(u32, u32);
-void SetDuelScreenState(s32, u32);
-s32 F_0801F400(void);
-
 extern u8 UnkRam_020214E0[];
 extern u8 LifePoints[];
 
@@ -26,8 +22,6 @@ struct BitFlag
     u8 b:2;
 };
 
-void F_0801F304(void);
-
 void F_0801F3B4(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         if ((s32)(s16)UnkRam_02019EE0.val - arg1 > -0x1F40) {
@@ -43,7 +37,3 @@ void F_0801F3B4(s32 arg0, s32 arg1) {
         }
     }
 }
-
-s32 F_0801F484(void);
-
-void F_0801F114(void);

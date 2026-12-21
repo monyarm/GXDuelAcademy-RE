@@ -2,15 +2,9 @@
 #include "structs/TimedDuelScreen.h"
 
 void F_080C98CC(u16, u16, u16);
-void AddOamEntry(u32, u16, s16);
-void FastClearMemory(void *, s32);
-s32 F_0807A050(u32);
-u16 F_080E6B7C(void);
 
 extern u8 SaveData[];
 extern u8 TimedDuelScreen_[] asm("TimedDuelScreen");
-
-void F_080C99FC(u16 arg0, u16 arg1);
 
 void F_080C99AC(u16 arg0, s32 arg1) {
     s32 temp;
@@ -35,7 +29,3 @@ void F_080C99AC(u16 arg0, s32 arg1) {
         i += 1;
     } while (i <= 4);
 }
-
-void F_080C8A68(void);
-
-void F_080C8A2C(void);

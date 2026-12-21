@@ -9,7 +9,3 @@ s32 EventMet(u16 *p) {
     UpdateHeadChecksum();
     return 1;
 }
-
-s32 EventUnmet(u16 *p);
-
-s32 F_0809DDC0(u16 *p);

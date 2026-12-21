@@ -14,9 +14,3 @@ s32 F_080CB470(void) {
     }
     return r;
 }
-
-s32 F_080CB76C(void);
-
-s32 F_080CB7B4(void);
-
-s32 F_080CB800(void);

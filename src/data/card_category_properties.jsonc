@@ -1,0 +1,5 @@
+{
+    // CardCategory keys from categories.csv grouped by special handling.
+    "non_standard": ["ritual"],
+    "extra_deck": ["fusion"]
+}

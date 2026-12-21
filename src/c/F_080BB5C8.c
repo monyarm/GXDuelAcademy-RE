@@ -27,5 +27,3 @@ s32 F_080BB5C8(void) {
     }
     return 1;
 }
-
-s32 PopFormatStack(u32 *arg0, u16 *arg1);

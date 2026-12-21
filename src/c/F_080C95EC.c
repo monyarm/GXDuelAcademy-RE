@@ -1,8 +1,6 @@
 #include "global.h"
 #include "structs/TimedDuelScreen.h"
 
-void F_080C956C(u16 *arg0, s32 arg1);
-
 void F_080C95B4(s32, s32, u16);
 
 void F_080C95EC(u16 arg0, s32 arg1) {
@@ -28,6 +26,3 @@ void F_080C95EC(u16 arg0, s32 arg1) {
 
 extern u8 TimedDuelScreen_[] asm("TimedDuelScreen");
 extern u32 D_097F3540[];
-s32 _080F23D0(void *);
-
-s32 F_080C943C(void);

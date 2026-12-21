@@ -29,12 +29,6 @@ struct Off0
 };
 s32 CallFunctionBxR0(void);
 s32 F_080734AC(s32);
-void F_0800557C(s32, s32, u16);
-void F_08072378(s32, void *);
-void F_08072598(void *);
-void F_080724B0(s32, void *, s32);
-void F_080728A4(s32);
-s32 AiRunStep(void);
 s32 F_08074A4C(void) {
     s32 v0;
     v0 = ai_group_handler_ptrs[((struct Off0 *)(&UnkRam_02019EF0))->m1];
@@ -57,5 +51,3 @@ s32 F_08074A4C(void) {
         return 1;
     }
 }
-
-void F_08072944(s32 arg0);

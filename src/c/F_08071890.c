@@ -29,12 +29,7 @@ struct B2
     u8 f1:7;
 };
 
-s32 IsSameNameCard(u32, u16);
 void F_08071778(void);
-void QueueActionParams(s32, u32, s32);
-void F_0806C578(s32, u32);
-
-s32 F_08072110(s32 arg0, s32 arg1);
 
 void F_08071890(struct B2 *arg0, u8 arg1, u8 arg2, u16 arg3) {
     arg0->a = arg1;
@@ -42,5 +37,3 @@ void F_08071890(struct B2 *arg0, u8 arg1, u8 arg2, u16 arg3) {
     arg0->f0 = arg3 & 1;
     F_08071778();
 }
-
-void F_08077F68(void);

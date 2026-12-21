@@ -1,10 +1,6 @@
 #include "global.h"
 #include "structs/ScreenWork.h"
 
-void CallsFastClearMemory(void *dst, s32 size);
-void F_080BD394(void *a, void *b, s32 c, s32 d, s32 e, s32 f);
-s32 DialogUpdateAndCheckBusy(void);
-
 extern u8 ScreenWork_[] asm("ScreenWork");
 extern u8 UnkRam_030030D0[];
 
@@ -25,9 +21,3 @@ void F_080A1760(void) {
     REG_BLDCNT = 0x3F3F;
     REG_BLDY = 0;
 }
-
-void F_080A1674(void);
-
-void F_080A17A8(void);
-
-void F_080A17E4(void);

@@ -1,8 +1,6 @@
 #include "global.h"
 #include "structs/TimedDuelScreen.h"
 
-void F_080C98CC(u16, u16, u16);
-void AddOamEntry(u32, u16, u16, u32);
 void FastClearMemory(void *, s32);
 s32 F_0807A050(u32);
 
@@ -13,8 +11,6 @@ struct TimedDuelScreen_
 };
 extern struct TimedDuelScreen_ TimedDuelScreen_ asm("TimedDuelScreen");
 extern u8 SaveData[];
-
-void F_080C99FC(u16 arg0, u16 arg1);
 
 void F_080C8A68(void) {
     s32 i;

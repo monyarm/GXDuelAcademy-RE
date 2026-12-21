@@ -2,7 +2,6 @@
 #include "structs/TextState.h"
 
 s32 F_080DFB34(u16 a0, s32 a1, s32 a2, u16 a3);
-s32 F_080DFB58(u8 a0, s32 a1, s32 a2, u16 a3);
 s32 __divsi3(s32 a0, s32 a1);
 s32 __modsi3(s32 a0, s32 a1);
 
@@ -17,8 +16,6 @@ void F_080E089C(s32 a0, s32 a1, s32 a2, s32 a3) {
         r4 = __divsi3(r4, 10);
     } while (r4 != 0);
 }
-
-void F_080E08DC(s32 a0, s32 a1, s32 a2, s32 a3);
 
 typedef struct
 {
@@ -36,5 +33,3 @@ typedef struct
 } TextState_t;
 
 extern TextState_t TextState_ asm("TextState");
-
-void F_080E1218(s32 a0, s32 a1, u16 a2);

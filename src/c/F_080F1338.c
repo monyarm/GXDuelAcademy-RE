@@ -6,8 +6,6 @@
 extern u8 UnkRam_03000E0C[];
 extern u8 UnkRam_03000D6C[];
 
-void F_080F12F8(s32 a0, u32 a1);
-
 s32 F_080F1338(void) {
     u8 *p = UnkRam_03000D6C;
     s32 i = 8;

@@ -1,4 +1,3 @@
 #include "global.h"
 #include "game/card.h"
-
-DEFINE_IS_CATEGORY_MONSTER(Fusion)
+#include "card_categories/is_fusion_monster.inc"

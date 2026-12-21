@@ -1,37 +1,30 @@
 #include "global.h"
+#include "game/card.h"
 
-extern s32 card_stats[];
-extern u16 card_total_number;
-extern u16 card_number_to_id[];
-
-u32 F_080DD830(u32 a0);
-
-void *F_080DD78C(u16 a0);
-
-s32 F_080DD924(u16 a0);
-
-u16 CardIdToNumber(u16 a0) {
-    u16 key = a0;
+/* card_number_to_id maps each dense card number (1..card_total_number) to a card id.
+   Binary-search the table for card_id and return its dense card number. */
+u16 CardIdToNumber(u16 card_id) {
+    u16 key = card_id;
     s32 low = 1;
     s32 high = card_total_number + 1;
     s32 prev_low = 1;
     s32 prev_high = high;
     s32 mid;
-    u16 v;
+    u16 id;
 
     for (;;) {
         mid = (low + high) / 2;
-        v = card_number_to_id[mid];
-        if (v == key) {
+        id = card_number_to_id[mid];
+        if (id == key) {
             return (u16)mid;
         }
         if (low == high) {
             return 0;
         }
-        if (v < key) {
+        if (id < key) {
             low = mid;
         }
-        if (v > key) {
+        if (id > key) {
             high = mid;
         }
         if (prev_low == low && prev_high == high) {

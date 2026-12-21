@@ -1,5 +1,6 @@
 #include "global.h"
+#include "game/duel.h"
 
-void ClearCardFlagAt(s32 a0, u16 a1) {
-    ClearCardFlag(BIT(a0, 7) >> 7, 127 & a0, a1, a0);
+void ClearCardFlagAt(s32 location, u16 flag) {
+    ClearCardFlag(LOCATION_PLAYER(location), LOCATION_SLOT(location), flag, location);
 }

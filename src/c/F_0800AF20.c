@@ -20,15 +20,7 @@ typedef struct
 
 extern DuelState_t DuelState_ asm("DuelState");
 
-s32 F_08099AB8(u16);
-s32 F_08098A48(void);
-s32 F_08098FA4(u32);
 s32 F_0808E404(u32, u16);
-s32 F_0808E964(u32, u32, u32);
-
-void F_0800AF94(void);
-
-void F_0800AF48(void);
 
 void F_0800AF20(void) {
     u32 w;
@@ -41,5 +33,3 @@ void F_0800AF20(void) {
         DuelState_.flag = 0;
     }
 }
-
-void F_0800AEE4(void);

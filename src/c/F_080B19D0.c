@@ -4,12 +4,6 @@
 extern u8 SaveData[];
 extern u8 CardListScreen_[] asm("CardListScreen");
 
-void F_080B9598(void);
-void F_080B986C(void);
-s32 F_080E2634(s32 a);
-
-s32 F_080B056C(void);
-
 s32 F_080B19D0(void) {
     u8 v = CardListScreen_[0x1821];
 

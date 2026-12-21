@@ -14,5 +14,3 @@ void F_080E7998(s32 arg0, s32 arg1, u8 *arg2) {
         arg0 += 8;
     }
 }
-
-s32 F_080E75A8(s32 arg0);

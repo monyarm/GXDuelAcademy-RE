@@ -8,17 +8,8 @@ extern u16 CardListParams_[] asm("CardListParams");
 extern u8 D_0200AAA0[];
 extern u16 SysState_[] asm("SysState");
 
-void FastClearMemory(void *dst, s32 size);
-s32 F_080B2508(s32 a, s32 b, s32 c, s32 d);
-s32 F_08088850(void);
-s32 F_08088AB4(void);
-s32 F_08089524(void);
 void F_08088760(void);
 void F_08088B58(void);
-
-s32 F_08087420(void);
-
-u16 F_08087BA8(void);
 
 void F_080861A8(void) {
     u16 *p = CardListParams_;
@@ -39,5 +30,3 @@ void F_080861A8(void) {
             break;
     }
 }
-
-void F_08085940(void);

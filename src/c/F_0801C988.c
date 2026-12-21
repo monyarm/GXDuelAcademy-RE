@@ -23,7 +23,6 @@ struct D
 };
 
 s32 F_0800F050(u16, u16);
-s32 F_0800E918(u32, u16, u16, u16);
 
 void F_0801C988(void) {
     u16 *p0;
@@ -33,9 +32,3 @@ void F_0801C988(void) {
     F_0800F050(p0[1], p0[2]);
     ((struct B *)(p1 + 0x910))->b = 0;
 }
-
-void F_0801C92C(void);
-
-void F_0801C5D4(void);
-
-void F_0801C534(void);

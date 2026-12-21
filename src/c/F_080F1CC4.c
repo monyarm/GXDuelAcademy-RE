@@ -16,9 +16,3 @@ extern SoundDriver_t SoundDriver_ asm("SoundDriver");
 void F_080F1CC4(u8 a0) {
     SoundDriver_.f39C = a0;
 }
-
-void F_080F1CD4(u16 a0);
-
-void StopSfx(void);
-
-void StopSong(void);

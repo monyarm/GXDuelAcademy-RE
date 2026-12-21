@@ -38,7 +38,7 @@ def _case_list(every, fwd, pred) -> str:
     """Case labels for the selected cards, ordered by ordinal."""
     ords = sorted(c['ordinal'] for c in every if pred(c))
     assert ords, 'no ordinals selected'
-    return BANNER + ''.join(f'        case {_cname(fwd, o)}:\n' for o in ords)
+    return ''.join(f'        case {_cname(fwd, o)}:\n' for o in ords)
 
 
 def frags(every, fwd) -> dict:
@@ -105,6 +105,11 @@ def frags(every, fwd) -> dict:
     out['can_place_spell_counter_unlimited_cases.inc'] = _case_list(
         every, fwd, lambda c: c.get('traits', {}).get('unlimited_spell_counters'))
 
+    for name, body in list(out.items()):
+        macro = name[:-len('.inc')].upper()
+        lines = body.splitlines()
+        assert lines, name
+        out[name] = BANNER + f'#define {macro} \\\n' + ' \\\n'.join(lines) + '\n'
     return out
 
 

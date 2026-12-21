@@ -6,8 +6,6 @@ extern u8 CardListData_[] asm("CardListData");
 void AddOamEntry(s32 a0, s32 a1, s32 a2);
 s32 __modsi3(s32 a0, s32 a1);
 
-void F_080C16EC(u16 a0);
-
 typedef struct
 {
     u8 pad[0x70C0];

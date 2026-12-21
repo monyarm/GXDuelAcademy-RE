@@ -19,5 +19,3 @@ void F_080A8360(struct Ent **arg0, u32 arg1, s32 arg2) {
         i++;
     }
 }
-
-void F_080A8310(u32 *arg0, u32 arg1, u32 arg2);

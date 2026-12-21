@@ -14,5 +14,3 @@ void F_080CC2AC(void) {
         i++;
     } while (i <= 0x19);
 }
-
-void F_080CC2F8(void);

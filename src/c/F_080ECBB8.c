@@ -2,8 +2,6 @@
 
 extern u8 UnkRam_03001860[];
 
-void F_080ECB8C(u32 arg0);
-
 void F_080ECBB8(u32 arg0) {
     u32 idx = arg0;
     u8 *p = UnkRam_03001860;

@@ -22,14 +22,7 @@ extern DuelState_t DuelState_ asm("DuelState");
 extern u8 LifePoints[];
 extern u32 UnkRam_020214E0;
 
-s32 F_0808D060(u32);
-s32 F_08099C20(void);
 s32 F_0808FA20(u16, u16);
-s32 F_0808EF0C(u32, s32, s32);
-
-void F_0800ABEC(void);
-
-void F_0800AA1C(void);
 
 void F_0800A9F4(void) {
     u16 lo;
@@ -40,5 +33,3 @@ void F_0800A9F4(void) {
         DuelState_.flag = 0;
     }
 }
-
-void F_0800AE68(void);

@@ -1,4 +1,3 @@
 #include "global.h"
 #include "game/card.h"
-
-DEFINE_IS_CATEGORY_MONSTER(Ritual)
+#include "card_categories/is_ritual_monster.inc"

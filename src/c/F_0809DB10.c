@@ -1,7 +1,6 @@
 #include "global.h"
 
 extern u8 SaveData;
-void UpdateHeadChecksum(void);
 
 void F_0809DB10(void) {
     REG_BLDCNT = 0x3F3F;
@@ -12,9 +11,3 @@ void F_0809DB10(void) {
     REG_WIN0V = 0xA0;
     REG_DISPCNT &= 0xDFFF;
 }
-
-s32 EventMet(u16 *p);
-
-s32 EventUnmet(u16 *p);
-
-s32 F_0809DDC0(u16 *p);

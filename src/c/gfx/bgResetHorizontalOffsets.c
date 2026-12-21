@@ -10,10 +10,6 @@ void BgResetHorizontalOffsets(void) {
 
 extern u8 SysState_[] asm("SysState");
 
-void F_080E2584(void);
-
-void FadeScreenToBlack(void);
-
 typedef struct
 {
     u32 w0;
@@ -21,5 +17,3 @@ typedef struct
 } Ent;
 
 extern Ent *UnkRam_030001FC;
-
-void F_080E2B98(s32 start, s32 end);

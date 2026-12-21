@@ -8,9 +8,3 @@ void F_080F11B4(s32 a0, u32 a1) {
     StartSfx(a0);
     SoundDriver.unk_388 = a1 & 3;
 }
-
-void F_080F11D4(s32 a0, u32 a1, u32 a2);
-
-void F_080F1200(s32 a0);
-
-u32 F_080F115C(s32 a0, s32 a1, s32 a2);

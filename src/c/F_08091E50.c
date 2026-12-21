@@ -23,12 +23,6 @@ extern struct PDD LifePoints[];
 s32 F_0807D41C(void);
 s32 F_0807B3B4(void);
 s32 F_0807FEB4(void);
-s32 F_0807DE38(u16);
-s32 F_0807BCD4(u16);
-s32 F_08080BE8(u16);
-s32 F_0807DCE4(void);
-s32 F_0807BBB4(void);
-s32 F_08080A44(void);
 
 u16 F_08091E50(void) {
     u16 var_r1;
@@ -53,9 +47,3 @@ u16 F_08091E50(void) {
 done:
     return var_r1;
 }
-
-s32 F_08091E90(u16 arg0, s32 arg1, s32 arg2);
-
-u16 F_08091ED4(void);
-
-void F_08091F78(s32 arg0);

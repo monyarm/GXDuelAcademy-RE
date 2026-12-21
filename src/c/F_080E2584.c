@@ -10,5 +10,3 @@ void F_080E2584(void) {
     REG_BLDCNT = 0x3FBF;
     REG_BLDY = (v << 26) >> 26;
 }
-
-void FadeScreenToBlack(void);

@@ -17,5 +17,3 @@ void F_080ECB8C(u32 arg0) {
     *(u16 *)(p + 0x14) = *(u16 *)(*(u32 *)p);
     *(u16 *)(p + 0x16) = z;
 }
-
-void F_080ECBB8(u32 arg0);

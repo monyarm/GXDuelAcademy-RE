@@ -3,9 +3,6 @@
 #include "structs/TimedDuelScreen.h"
 
 s32 CallFunctionBxR0(void *);
-void ObjAnimeSetAnim(s32, s32, s32);
-void ObjAnimeDraw(s32, s32, s32, s32);
-void FastClearMemory(void *, s32);
 
 extern u8 ScreenWork_[] asm("ScreenWork");
 extern u8 __bss_end[];
@@ -21,8 +18,6 @@ typedef struct
 extern TimedDuelScreen_t TimedDuelScreen_ asm("TimedDuelScreen");
 extern u32 D_097FD74C[];
 
-void F_080EA6E4(u16 arg0);
-
 s32 F_080EA480(void) {
     if (D_097FD74C[TimedDuelScreen_.idx] != 0) {
         if ((CallFunctionBxR0((void *)D_097FD74C[TimedDuelScreen_.idx]) << 16) != 0) {
@@ -32,7 +27,3 @@ s32 F_080EA480(void) {
     }
     return 1;
 }
-
-void F_080EAB8C(u32 arg0);
-
-void F_080EAF8C(void);

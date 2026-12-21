@@ -12,11 +12,6 @@ struct SW
 };
 extern struct SW ScreenWork_ asm("ScreenWork");
 
-s32 F_0800457C(s32, s32, s32, s32, s32);
-s32 F_080046C4(s32, s32, s32);
-
-void F_080A84EC(void);
-
 s32 F_080A8574(u16 arg0) {
     u16 a0;
     s32 i;
@@ -39,7 +34,3 @@ s32 F_080A8574(u16 arg0) {
     }
     return 1;
 }
-
-void F_080A8360(u32 *arg0, u32 arg1, s32 arg2);
-
-void F_080A8310(u32 *arg0, u32 arg1, u32 arg2);

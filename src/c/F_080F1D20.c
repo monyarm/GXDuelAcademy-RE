@@ -33,14 +33,6 @@ extern Unk54_t UnkRam_03001054[];
 extern u16 sound_rate_tune[];
 extern u16 sound_rate_scale[];
 
-void F_080F26AC(void *a0, u32 a1, s32 a2);
-
 void F_080F1D20(void) {
     SoundDriver_.f364 |= 5;
 }
-
-s32 F_080F1D38(s32 a0);
-
-void F_080F1C70(s32 a0, s32 a1, s32 a2);
-
-void F_080F1C14(s32 a0, s32 a1, s32 a2);

@@ -2,8 +2,6 @@
 
 extern u8 SaveData[];
 
-void F_080CC2AC(void);
-
 void F_080CC2F8(void) {
     u32 i = 1;
     u8 *b = SaveData;

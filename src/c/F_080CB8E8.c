@@ -3,12 +3,6 @@
 extern u8 SaveData[];
 extern s32 GetFlag(u32);
 
-void F_080CC2D8(void);
-
-void F_080CC2AC(void);
-
-void F_080CC2F8(void);
-
 u32 F_080CB8E8(void) {
     u32 r = 0;
     u16 t;

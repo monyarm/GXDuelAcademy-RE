@@ -31,9 +31,6 @@ extern u32 __bss_end[];
 extern u32 D_097EDDD8[];
 
 s32 CallFunctionBxR0(s32 a);
-void F_080B9598(void);
-void F_080B986C(void);
-s32 F_080E2634(s32 a);
 
 s32 F_080B0744(void) {
     if (D_097EDDD8[CardListData_.idx] != 0) {
@@ -44,9 +41,3 @@ s32 F_080B0744(void) {
     }
     return 1;
 }
-
-s32 F_080B06F4(void);
-
-s32 F_080B056C(void);
-
-s32 F_080B19D0(void);

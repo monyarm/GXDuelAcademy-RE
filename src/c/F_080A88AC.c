@@ -27,17 +27,9 @@ struct SB
     u8 hi:4;
 };
 
-s32 F_0800457C(s32, s32, s32, s32, s32);
-
-s32 F_080046C4(s32, s32, s32);
-
 s32 FastClearMemory(u8 *, s32);
 
 void F_080AA43C(void);
-
-s32 F_080E2634(s32);
-
-void F_080A8530(void);
 
 extern u8 rom_game_code__u8[] asm("rom_game_code");
 
@@ -58,7 +50,3 @@ s32 F_080A88AC(void) {
     F_080AA43C();
     return 1;
 }
-
-void F_080A8164(u8 *arg0);
-
-s32 F_080A88FC(void);

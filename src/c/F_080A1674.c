@@ -1,7 +1,5 @@
 #include "global.h"
 
-s32 DialogUpdateAndCheckBusy(void);
-
 typedef struct
 {
     u8 pad[0x26];
@@ -42,5 +40,3 @@ void F_080A1674(void) {
     REG_BLDY = 8;
     UnkRam_03002EC0.f26 = 0x14;
 }
-
-void F_080A17E4(void);

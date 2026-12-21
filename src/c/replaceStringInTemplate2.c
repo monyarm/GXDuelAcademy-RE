@@ -3,11 +3,6 @@
 extern u16 D_080000AE;
 
 u8 *StrCat(u8 *a0, u8 *a1);
-void F_080E1E44(u8 *a0, s32 a1);
-s32 __divsi3(s32 a0, s32 a1);
-s32 __modsi3(s32 a0, s32 a1);
-
-void StringConcatenateWithInt(u8 *dst, s32 value);
 
 void ReplaceStringInTemplate2(u8 *dst, u8 *src, u8 *ins) {
     while (*src != 0) {
@@ -23,7 +18,3 @@ void ReplaceStringInTemplate2(u8 *dst, u8 *src, u8 *ins) {
         dst++;
     }
 }
-
-void F_080E1FF0(u8 *dst, u8 *src, s32 value);
-
-s32 F_080E22A0(u8 *a, u8 *b);

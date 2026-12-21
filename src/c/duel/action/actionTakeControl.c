@@ -28,7 +28,3 @@ void ActionTakeControl(void) {
     SetCardFlag(((((u32)(v & 0x80)) << 16) >> 14) >> 9, new_var & 0x7F, *((u16 *)(p1 + 4)));
     ((struct B *)(p1 + 0x910))->b = 0;
 }
-
-void F_0801B9A0(void);
-
-void F_0801BAA4(void);

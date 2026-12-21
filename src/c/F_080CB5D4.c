@@ -9,9 +9,3 @@ u32 F_080CB5D4(void) {
     }
     return r;
 }
-
-u32 F_080CB5F4(void);
-
-u32 F_080CB6DC(void);
-
-u32 F_080CB724(void);

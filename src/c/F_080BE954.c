@@ -9,10 +9,6 @@ struct SW
 
 extern struct SW ScreenWork_ asm("ScreenWork");
 
-s32 FastModulo(u16, s32);
-
-void F_080BE980(void);
-
 void F_080BE954(void) {
     s32 i;
     vu16 *p;
@@ -27,5 +23,3 @@ void F_080BE954(void) {
         i--;
     } while (((i - new_var) + 1) >= ((0 - 1) + 1));
 }
-
-void F_080BEBA0(void);
