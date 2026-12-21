@@ -47,7 +47,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, jsonc, ldruns, paths, pngio, rom  # noqa: E402
+from gxda import asmout, cdata, jsonc, ldruns, paths, pngio, rom  # noqa: E402
 from gxda.scenes import rgb  # noqa: E402
 
 REGISTRY = os.path.join(paths.DATA_DIR, 'bg_screens.jsonc')
@@ -280,7 +280,7 @@ def objects(name: str, s: dict) -> list[tuple[int, str]]:
 def ld_objects() -> list:
     """[(file offset, object, part, run spec)] for gxda.ldruns; parts "tiles", "map_<k>",
     "pal_<i>", "palettes" (palette sets) and "maps" (map table)."""
-    return [(at, f'bg/{label}', label[len(f'bg_{name}_'):] or 'tiles', s.get('run'))
+    return [(at, f'c/bg/{label}', label[len(f'bg_{name}_'):] or 'tiles', s.get('run'))
             for name, s in screens().items() for at, label in objects(name, s)]
 
 
@@ -288,21 +288,18 @@ def fmt() -> None:
     export(False)
     for name, s in screens().items():
         for label, data in build(name, s).items():
-            w = asmout.Writer().raw(asmout.header('bg_screens.py')).label(label)
+            cd = cdata.CData().label(label)
             if isinstance(data, list):   # pointer table
-                asmout.write_file(paths.generated(f'bg/{label}.S'), w.words(data).text())
-                continue
-            rel = f'bg/{label}.bin'
-            os.makedirs(paths.generated('bg'), exist_ok=True)
-            with open(paths.generated(rel), 'wb') as f:
-                f.write(data)
-            sized = s.get('sized') and not label.split(f'bg_{name}')[1].startswith(('_pal', '_maps'))
-            if sized:
-                w.words([len(data)])
-            w.raw(f'    .incbin "{rel}"')
-            if sized:
-                w.balign(16)
-            asmout.write_file(paths.generated(f'bg/{label}.S'), w.text())
+                cd.expr_words([f'(u32){x}' for x in data], data)
+            else:
+                sized = s.get('sized') and not label.split(f'bg_{name}')[1].startswith(('_pal', '_maps'))
+                if sized:
+                    cd.words32([len(data)])
+                cd.bytes(data)
+                if sized:
+                    cd.balign(16)
+            asmout.write_file(paths.generated(f'c_src/bg/{label}.c'),
+                              cd.render('bg_screens.py'))
     ldruns.write('bg_screens')
 
 

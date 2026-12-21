@@ -928,10 +928,16 @@ $(STAMP_DIR)/format_music.stamp: tools/format_music.py tools/gxda/songs.py tools
 
 # Background screens (src/data/bg_screens.jsonc, tools/bg_screens.py).
 BG_SCREEN_DIRS := $(PNG_DIR)/ui/title $(PNG_DIR)/ui/bg $(PNG_DIR)/fx/final_countdown $(PNG_DIR)/ui/duel/duel_hud.json
-$(STAMP_DIR)/bg_screens.stamp: tools/bg_screens.py tools/gxda/ldruns.py $(DATA_DIR)/bg_screens.jsonc $(if $(shell find $(BG_SCREEN_DIRS) -newer $(STAMP_DIR)/bg_screens.stamp 2>/dev/null | head -1),FORCE)
+BG_OBJECTS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); import bg_screens; print(" ".join(o for _, o, _, _ in bg_screens.ld_objects()))')
+BG_C := $(addprefix $(GENERATED_ASM_DIR)/c_src/,$(patsubst c/%,%.c,$(BG_OBJECTS)))
+BG_S := $(addprefix $(GENERATED_ASM_DIR)/c/,$(patsubst c/%,%.s,$(BG_OBJECTS)))
+C_S_FILES += $(BG_S)
+$(STAMP_DIR)/bg_screens.stamp: tools/bg_screens.py tools/gxda/ldruns.py tools/gxda/cdata.py $(DATA_DIR)/bg_screens.jsonc $(if $(shell find $(BG_SCREEN_DIRS) -newer $(STAMP_DIR)/bg_screens.stamp 2>/dev/null | head -1),FORCE)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/bg_screens.py format
 	@touch $@
+$(BG_C): $(STAMP_DIR)/bg_screens.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 # Scene palette animation steps (tools/scene_palette_steps.py).
 $(STAMP_DIR)/scene_palette_steps.stamp: tools/scene_palette_steps.py $(DATA_DIR)/scene_palette_steps.jsonc $(wildcard $(PNG_DIR)/*/*_steps_*.* $(PNG_DIR)/*/*/*_palettes.*)
