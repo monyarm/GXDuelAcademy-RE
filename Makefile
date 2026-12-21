@@ -107,8 +107,8 @@ LOCATION_TITLE_S := $(GENERATED_ASM_DIR)/c/location_title_ptrs.s \
                     $(GENERATED_ASM_DIR)/c/location_short_title_ptrs.s
 DUELIST_ART_C   := $(GENERATED_ASM_DIR)/c_src/duelist_art.c
 DUELIST_ART_S   := $(GENERATED_ASM_DIR)/c/duelist_art.s
-SOUND_ARCHIVE_S := $(GENERATED_ASM_DIR)/sound_archive.S
-SOUND_DIRECT_S := $(GENERATED_ASM_DIR)/sound_direct.S
+SOUND_ARCHIVE_S := $(GENERATED_ASM_DIR)/obj/sound_archive.o
+SOUND_DIRECT_S := $(GENERATED_ASM_DIR)/obj/sound_direct.o
 SOUND_DIRECT_WAVS := $(foreach i,$(shell seq -w 0 36),src/audio/direct/direct_$(i).wav)
 SOUND_SAMPLE_FILES := $(wildcard src/audio/samples/arc_*.wav)
 
@@ -504,13 +504,10 @@ $(STAMP_DIR)/export_sound_direct.stamp: tools/export_sound.py tools/gxda/sound.p
 $(SOUND_DIRECT_WAVS): $(STAMP_DIR)/export_sound_direct.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(SOUND_DIRECT_S): $(STAMP_DIR)/format_sound.stamp
+$(SOUND_DIRECT_S) $(SOUND_ARCHIVE_S): $(STAMP_DIR)/format_sound.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(SOUND_ARCHIVE_S): tools/format_sound.py $(ORIG_ROM) $(STAMP_DIR)/format_sound.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
-
-$(STAMP_DIR)/format_sound.stamp: tools/format_sound.py tools/gxda/sound.py $(SOUND_SAMPLE_FILES) $(SOUND_DIRECT_WAVS)
+$(STAMP_DIR)/format_sound.stamp: tools/format_sound.py tools/gxda/sound.py tools/gxda/elfobj.py $(ORIG_ROM) $(SOUND_SAMPLE_FILES) $(SOUND_DIRECT_WAVS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_sound.py
 	@touch $@
@@ -849,7 +846,10 @@ C_S_FILES += $(GENERATED_ASM_DIR)/c/sound_tables.s
 
 # Location backgrounds: src/png/location_backgrounds/ (names contain spaces,
 # so a change there forces the format step).
-$(STAMP_DIR)/location_backgrounds.stamp: tools/format_location_backgrounds.py tools/export_location_backgrounds.py tools/gxda/location_bgs.py tools/gxda/scenes.py $(if $(shell find $(PNG_DIR)/location_backgrounds -newer $(STAMP_DIR)/location_backgrounds.stamp 2>/dev/null | head -1),FORCE)
+LOCATION_BACKGROUNDS_OBJ := $(GENERATED_ASM_DIR)/obj/location_backgrounds.o
+$(LOCATION_BACKGROUNDS_OBJ): $(STAMP_DIR)/location_backgrounds.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+$(STAMP_DIR)/location_backgrounds.stamp: tools/format_location_backgrounds.py tools/export_location_backgrounds.py tools/gxda/location_bgs.py tools/gxda/scenes.py tools/gxda/elfobj.py $(if $(shell find $(PNG_DIR)/location_backgrounds -newer $(STAMP_DIR)/location_backgrounds.stamp 2>/dev/null | head -1),FORCE)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_location_backgrounds.py
 	@touch $@

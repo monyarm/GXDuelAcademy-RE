@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, location_bgs as lb, paths, scenes  # noqa: E402
+from gxda import asmout, elfobj, location_bgs as lb, paths, scenes  # noqa: E402
 from gxda.slug import slugify  # noqa: E402
 
 import export_location_backgrounds  # noqa: E402
@@ -40,24 +40,39 @@ def main() -> int:
     rec_label = {}
     for i in lay['record_order']:
         rec_label.setdefault(tuple(lay['uses'][i]), f'location_bg_record_{len(rec_label)}')
-    w = asmout.Writer().raw(asmout.header('format_location_backgrounds.py'))
+
+    data = bytearray()
+    symbols = []
+    relocs = []
+
+    def word(target=None, addend=0):
+        if target is not None:
+            relocs.append((len(data), target, addend))
+        data.extend(b'\0' * 4)
+
     for k, off in zip(lb.KINDS, (0, 12, 24)):
-        w.label(f'location_bg_{k}_table').words(
-            [f'{rec_label[tuple(u)]} + {off}' for u in lay['uses']])
+        symbols.append((f'location_bg_{k}_table', len(data)))
+        for u in lay['uses']:
+            word(rec_label[tuple(u)], off)
     for i in lay['record_order']:
         uses = lay['uses'][i]
-        w.label(rec_label[tuple(uses)]).words(
-            [f'location_bg_{slug[n]}_{k}' for k in lb.KINDS for n in uses])
-    data = {}
+        symbols.append((rec_label[tuple(uses)], len(data)))
+        for k in lb.KINDS:
+            for n in uses:
+                word(f'location_bg_{slug[n]}_{k}')
+
+    blobs = {}
     for name, kind in lay['blob_order']:
-        if name not in data:
-            data[name] = image_blobs(name)
-        rel = f'location_backgrounds/{slug[name]}.{kind}.bin'
-        os.makedirs(os.path.join(GFX, 'location_backgrounds'), exist_ok=True)
-        with open(os.path.join(GFX, rel), 'wb') as f:
-            f.write(data[name][kind])
-        w.balign(16).label(f'location_bg_{slug[name]}_{kind}').raw(f'    .incbin "{rel}"')
-    asmout.write_file(paths.generated('location_backgrounds.S'), w.text())
+        if name not in blobs:
+            blobs[name] = image_blobs(name)
+        blob = blobs[name][kind]
+        pad = (-len(data)) % 16
+        if pad:
+            data.extend(b'\0' * pad)
+        symbols.append((f'location_bg_{slug[name]}_{kind}', len(data)))
+        data.extend(blob)
+    elfobj.write(paths.generated('obj/location_backgrounds.o'),
+                 bytes(data), symbols, relocs)
     return 0
 
 
