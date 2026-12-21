@@ -5,7 +5,6 @@
 
 extern u8 CardListScreen_[] asm("CardListScreen");
 extern u16 CardListParams_[] asm("CardListParams");
-extern u8 D_0200AAA0[];
 extern u16 SysState_[] asm("SysState");
 
 void F_08088760(void);

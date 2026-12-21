@@ -1,7 +1,5 @@
 #include "global.h"
 
-#include "global.h"
-
 s32 F_080DFB58(u8 a0, s32 a1, s32 a2, u16 a3);
 s32 __divsi3(s32 a0, s32 a1);
 s32 __modsi3(s32 a0, s32 a1);

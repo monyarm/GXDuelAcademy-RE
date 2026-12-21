@@ -2,8 +2,6 @@
 #include "structs/DuelFieldState.h"
 #include "structs/SysState.h"
 
-#include "global.h"
-
 s32 F_08006210(); /* extern */
 s32 F_08093678(); /* extern */
 extern u16 SysState__u16[] asm("SysState");

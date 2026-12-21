@@ -84,5 +84,26 @@
           "note": "as step npc, set up before the script runs"},
     "2": {"name": "dialog_reserve"},
     "3": {"name": "background", "params": [{"pack": [["room", 8, 8], ["period", 0, 8]]}], "note": "load a room background (_F_0809C854)"}
-  }
+  },
+  "handlers": {
+    "immediate": [
+      "ReturnsOne", "EventNpcImmediate", "EventDialogReserve", "EventBackground", "EventPlayMusic"
+    ],
+    "step": [
+      "EventEnd", "EventWait", "NULL", "EventWindowOpen", "EventWindowClose", "EventSay",
+      "EventNpcMove", "F_0809C298", "EventNpc", "EventNpcExpression", "EventNpcPart", "EventDuel",
+      "EventAsk", "EventShowCard", "EventGoto", "F_080A38D0", "EventGotoRoom", "F_080A38D0",
+      "EventGiveDp", "F_080A3A44", "F_080A3AD4", "EventMenu", "EventSwitch", "EventSetFlag",
+      "EventClearFlag", "EventIfFlag", "EventIfNotFlag", "EventMet", "F_0809DDC0",
+      "EventUnlockMail", "F_080A3B3C", "EventWrittenExam", "F_080A0B78", "EventUnmet",
+      "F_0809DDE8", "F_0809DEA8", "F_080A0BA0", "EventRankDormCheck", "F_080A0D80",
+      "F_080A2458", "EventSwitchDorm", "EventRoll7", "F_080A0E9C", "EventMusic",
+      "EventStopMusic", "F_080A0FA4", "EventRankNotify", "EventNpcFadeOut", "F_0809C5E0",
+      "EventRandom", "EventIfNotMet", "EventDormNotify", "EventGivePack", "EventIfRankAbove",
+      "EventSound", "F_080A10CC + 0x131", "F_080A2654", "F_080A12F0", "F_0809DF58",
+      "F_080A2A6C", "EventCard", "F_0809DFC4"
+    ]
+  },
+  // X positions of the stage slots (table 0x17D6F8C) for enums.position.
+  "position_x": [-128, -128, 60, 120, 180, 368]
 }

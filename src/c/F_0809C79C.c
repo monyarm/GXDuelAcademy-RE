@@ -16,16 +16,6 @@ struct Off0
     u8 m16;
 };
 
-struct Struct0
-{
-    u8 _pad0[4];
-    s32 field_4;
-    u8 field_8;
-    u8 _pad1[6];
-    u8 field_15;
-    u8 field_16;
-};
-
 void F_0809C79C(u32 a0, u32 a1) {
     s32 v0;
     int new_var;

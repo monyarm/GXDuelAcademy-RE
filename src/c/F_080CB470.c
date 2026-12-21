@@ -1,8 +1,6 @@
 #include "global.h"
 #include "structs/SaveData.h"
 
-#include "global.h"
-
 s32 F_080CB470(void) {
     u32 x = SaveData.rank;
     s32 r = 0x96;

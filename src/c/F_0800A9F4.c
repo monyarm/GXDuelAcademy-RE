@@ -19,8 +19,6 @@ typedef struct
 } DuelState_t;
 
 extern DuelState_t DuelState_ asm("DuelState");
-extern u8 LifePoints[];
-extern u32 UnkRam_020214E0;
 
 s32 F_0808FA20(u16, u16);
 

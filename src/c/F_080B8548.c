@@ -2,10 +2,8 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 
-extern u32 __bss_end[];
 extern u8 CardListScreen_[] asm("CardListScreen");
 extern u8 CardListData_[] asm("CardListData");
-extern u8 ui_system_debug_font_pal[];
 
 void AddOamEntry(u32 a, u32 b, u32 c);
 

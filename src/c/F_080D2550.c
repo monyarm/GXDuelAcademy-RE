@@ -2,7 +2,6 @@
 #include "structs/ShopState.h"
 
 extern u8 ShopState_[] asm("ShopState");
-extern u8 UnkRam_0203B630[];
 
 u16 F_080D2550(void) {
     u16 count = 0;

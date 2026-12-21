@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u8 LifePoints;
 struct P15
 {
     u16 pad[0x12];

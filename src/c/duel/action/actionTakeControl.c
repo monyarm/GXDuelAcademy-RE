@@ -3,10 +3,6 @@
 
 extern u32 UnkRam_020214E0;
 
-extern u8 UnkRam_02020C20[];
-
-extern u8 LifePoints[];
-
 extern u8 SysState_[] asm("SysState");
 
 struct B

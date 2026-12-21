@@ -1,8 +1,6 @@
 #include "global.h"
 #include "structs/ShopState.h"
 
-#include "global.h"
-
 s32 F_080D9874(s32, u32); /* extern */
 extern u16 ShopState__u16[] asm("ShopState");
 

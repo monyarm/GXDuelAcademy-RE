@@ -1,7 +1,5 @@
 #include "global.h"
 
-extern u8 SaveData;
-
 void F_0809DB10(void) {
     REG_BLDCNT = 0x3F3F;
     REG_BLDY = 0;

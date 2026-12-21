@@ -1,7 +1,5 @@
 #include "global.h"
 
-extern u8 LifePoints[];
-
 struct E
 {
     u8 f:4;

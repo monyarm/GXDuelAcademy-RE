@@ -1,7 +1,6 @@
 #include "global.h"
 #include "structs/CardListScreen.h"
 
-extern u8 SaveData[];
 extern u8 CardListScreen_[] asm("CardListScreen");
 
 s32 F_080B19D0(void) {

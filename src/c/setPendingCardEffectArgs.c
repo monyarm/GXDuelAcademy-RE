@@ -18,8 +18,6 @@ void FastClearMemory(void *dst, s32 size);
 void LoadDataInWordChuncks(void *dst, void *src, s32 size);
 
 extern u8 UnkRam_0202048C[];
-extern u16 ritual_table[];
-extern u16 card_number_to_id[];
 
 void SetPendingCardEffectArgs(void *a0, void *a1) {
     if (a0 == NULL) {

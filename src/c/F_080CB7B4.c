@@ -2,8 +2,6 @@
 #include "structs/SaveData.h"
 #include "characters.h"
 
-#include "global.h"
-
 s32 F_080CB7B4(void) {
     s32 r = 0;
     if (SaveData.characters[CHARACTER_TORREY].met == 0) r = 0x13D;

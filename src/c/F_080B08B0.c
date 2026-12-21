@@ -21,7 +21,6 @@ typedef struct
 
 extern SysStateIdx_t SysState_ asm("SysState");
 extern CardListDataIdx_t CardListData_ asm("CardListData");
-extern u32 D_097EDE00[];
 
 s32 F_080B0804(void);
 s32 F_080B0314(s32 a);

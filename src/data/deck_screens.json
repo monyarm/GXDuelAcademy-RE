@@ -1,0 +1,22 @@
+[
+  {
+    "flags": 8,
+    "name": "チュートリアル",
+    "handler": "F_080BB5C8"
+  },
+  {
+    "flags": 0,
+    "name": "デッキ編集画面",
+    "handler": "F_080B0864"
+  },
+  {
+    "flags": 0,
+    "name": "デッキ入れ替え",
+    "handler": "F_080B08FC"
+  },
+  {
+    "flags": 0,
+    "name": "カード選択画面",
+    "handler": "F_080B08B0"
+  }
+]

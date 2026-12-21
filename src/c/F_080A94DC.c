@@ -4,8 +4,6 @@
 
 extern u32 IrqHandlerTable;
 
-#include "global.h"
-
 extern u8 UnkRam_02004CC8;
 
 s32 F_080A94A0(s32);      /* extern */

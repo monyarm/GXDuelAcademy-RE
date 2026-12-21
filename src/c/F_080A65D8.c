@@ -1,8 +1,6 @@
 #include "global.h"
 #include "structs/SysState.h"
 
-#include "global.h"
-
 s32 F_080A55B0(); /* extern */
 extern void *SysState__vp[] asm("SysState");
 

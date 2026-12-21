@@ -1,8 +1,6 @@
 #include "global.h"
 #include "structs/SysState.h"
 
-#include "global.h"
-
 s32 F_080E945C(void) {
     u16 *p0;
     int new_var;
@@ -11,7 +9,7 @@ s32 F_080E945C(void) {
     BgResetOffsets();
     p0 = (u16 *)(&SysState);
     p0 = (u8 *)(&SysState);
-    p0[249] = (new_var = 4294950975 & ((long long)p0[249])) | (224 << 2);
+    p0[249] = (new_var = 0xFFFFC03F & ((long long)p0[249])) | (224 << 2);
     p1 = p0;
     p1[514] = p1[514] | 2;
     StopMusic();

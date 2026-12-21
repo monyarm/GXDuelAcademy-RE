@@ -1244,7 +1244,9 @@ str_card_name:
     .asciz "OFF"
 str_yes_i_do:
     .asciz "Yes, I do."
+str_no_i_dont:
     .asciz "No, I don't."
+str_exit_shop:
     .asciz "Exit Shop"
 str_5_s_7_and_5_s_7:
     .asciz "@5%s@7 and @5%s@7"

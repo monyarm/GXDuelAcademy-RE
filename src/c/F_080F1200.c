@@ -3,7 +3,6 @@
 #include "structs/SoundDriver.h"
 
 extern u8 SoundDriver_[] asm("SoundDriver");
-extern u8 UnkRam_03000D6C[];
 
 void F_080F1200(s32 a0) {
     if (a0 <= 0x3F) {

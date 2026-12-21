@@ -17,4 +17,3 @@ void F_080C956C(u16 *arg0, u32 arg1) {
 }
 
 extern u8 TimedDuelScreen_[] asm("TimedDuelScreen");
-extern u32 D_097F3540[];

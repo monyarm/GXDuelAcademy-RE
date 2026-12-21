@@ -1,10 +1,6 @@
 #include "global.h"
 
-extern u8 UnkRam_02004CC8;
-extern u8 *D_097F0BC8[];
 extern u8 *rank_titles[];
-extern u8 *D_097F0D88[];
-extern u8 *D_097F0CE8[];
 
 u8 *LoadDuelistFullName(u32 idx);
 

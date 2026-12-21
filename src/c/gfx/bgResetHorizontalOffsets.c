@@ -15,5 +15,3 @@ typedef struct
     u32 w0;
     u32 w1;
 } Ent;
-
-extern Ent *UnkRam_030001FC;

@@ -5,8 +5,6 @@
 s32 CallFunctionBxR0(void *);
 
 extern u8 ScreenWork_[] asm("ScreenWork");
-extern u8 __bss_end[];
-extern u8 UnkRam_0202B038[];
 
 typedef struct
 {

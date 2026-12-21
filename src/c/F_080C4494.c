@@ -3,8 +3,6 @@
 
 extern u32 IrqHandlerTable;
 
-#include "global.h"
-
 extern s32 IrqHandlerTable__s32[] asm("IrqHandlerTable");
 
 s32 F_080C4494(void) {

@@ -14,8 +14,6 @@ typedef struct
     u8 pad12[2];
 } Unk54_t;
 
-extern Unk54_t UnkRam_03001054[];
-
 void F_080F223C(u8 *src, u8 *dst, s32 n) {
     s32 i = n - 1;
 

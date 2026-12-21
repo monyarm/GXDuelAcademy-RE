@@ -28,8 +28,6 @@ typedef struct
     } f;
 } UnkRam030030D0T;
 
-extern UnkRam030030D0T UnkRam_030030D0P;
-
 void F_080A1674(void) {
     REG_WININ = 0x3F3F;
     REG_WINOUT = 0x3F1F;

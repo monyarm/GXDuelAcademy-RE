@@ -65,6 +65,8 @@ SHOP_STRINGS_S  := $(GENERATED_ASM_DIR)/shop_strings.S
 PACK_DATA_S     := $(GENERATED_ASM_DIR)/pack_data.S
 PACK_ART_S      := $(GENERATED_ASM_DIR)/pack_art.S $(GENERATED_ASM_DIR)/pack_art_small.S
 LOC_THUMBS_S    := $(GENERATED_ASM_DIR)/location_thumbs.S
+EVENT_TABLES_S  := $(GENERATED_ASM_DIR)/event_handler_tables.S $(GENERATED_ASM_DIR)/event_position_table.S
+DECK_SCREENS_S  := $(GENERATED_ASM_DIR)/deck_screen_records.S
 LOCATION_TITLE_S := $(GENERATED_ASM_DIR)/location_titles.S \
                     $(GENERATED_ASM_DIR)/location_title_ptrs.S \
                     $(GENERATED_ASM_DIR)/location_short_title_ptrs.S
@@ -90,7 +92,7 @@ AGBCC_FOR = $(AGBCC_DIR)/$(or $(shell head -1 $(1) | sed -n 's@^// compiler: \(a
 
 # cpp records the headers each file really includes (-MD -MP), so a header edit
 # rebuilds only the files that include it.
-$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_card_traits.stamp $(STAMP_DIR)/format_card_categories.stamp
+$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_card_traits.stamp $(STAMP_DIR)/format_card_categories.stamp $(STAMP_DIR)/format_location_titles.stamp $(STAMP_DIR)/format_effect_event_names.stamp $(STAMP_DIR)/format_character_pda_icons.stamp
 	@mkdir -p $(@D)
 	set -o pipefail; $(CC) -E -P -x c -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
 	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
@@ -708,6 +710,39 @@ $(STAMP_DIR)/tile_images.stamp: tools/tile_images.py tools/gxda/ldruns.py $(DATA
 	python3 tools/tile_images.py format
 	@touch $@
 
+# Event command handler tables and stage-position table from
+# src/data/event_opcodes.jsonc (tools/format_event_tables.py).
+$(STAMP_DIR)/format_event_tables.stamp: tools/format_event_tables.py tools/gxda/jsonc.py tools/gxda/asmout.py $(DATA_DIR)/event_opcodes.jsonc
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
+	python3 tools/format_event_tables.py
+	@touch $@
+
+$(EVENT_TABLES_S): $(STAMP_DIR)/format_event_tables.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
+# Character PDA face-sheet indices (tools/format_character_pda_icons.py) from
+# characters.json "pda_icon".
+$(STAMP_DIR)/format_character_pda_icons.stamp: tools/format_character_pda_icons.py tools/gxda/paths.py $(CHARACTERS_JSON)
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
+	python3 tools/format_character_pda_icons.py
+	@touch $@
+
+# GetEffectEventName case list (tools/format_effect_event_names.py) from
+# src/data/effect_event_names.json.
+$(STAMP_DIR)/format_effect_event_names.stamp: tools/format_effect_event_names.py tools/gxda/paths.py $(DATA_DIR)/effect_event_names.json
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
+	python3 tools/format_effect_event_names.py
+	@touch $@
+
+# Deck-screen records (tools/format_deck_screens.py) from src/data/deck_screens.json.
+$(STAMP_DIR)/format_deck_screens.stamp: tools/format_deck_screens.py tools/gxda/textcodec.py tools/gxda/asmout.py $(DATA_DIR)/deck_screens.json
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
+	python3 tools/format_deck_screens.py
+	@touch $@
+
+$(DECK_SCREENS_S): $(STAMP_DIR)/format_deck_screens.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
 # Event scripts: src/data/events/*.evt (tools/export_events.py), compiled by
 # tools/format_events.py; opcode names in src/data/event_opcodes.jsonc.
 $(STAMP_DIR)/format_events.stamp: tools/format_events.py tools/export_events.py tools/gxda/events.py $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(wildcard $(DATA_DIR)/events/*.evt)
@@ -782,7 +817,7 @@ $(ROM_FILLER): tools/gen_filler.py
 
 # Everything a ROM object may include (generated sources, derived bins, preprocessed
 # sources); each object also records what it really included (as --MD).
-ROM_PREREQS = $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S $(PACK_DATA_S) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(STRUCT_OFFSETS_INC) $(ROM_FILLER) $(FONT_S) $(GENERATED_ASM_DIR)/font_descriptors.S $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/scene_palette_steps.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/debug_font.S $(GENERATED_ASM_DIR)/stat_font.S $(GENERATED_ASM_DIR)/math_tables.S $(GENERATED_ASM_DIR)/toupper_table.S $(GENERATED_ASM_DIR)/mask_bit_lists.S $(GENERATED_ASM_DIR)/sound_tables.S
+ROM_PREREQS = $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S $(PACK_DATA_S) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(EVENT_TABLES_S) $(STAMP_DIR)/format_event_tables.stamp $(DECK_SCREENS_S) $(STAMP_DIR)/format_deck_screens.stamp $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_INC) $(STRUCT_OFFSETS_INC) $(ROM_FILLER) $(FONT_S) $(GENERATED_ASM_DIR)/font_descriptors.S $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/scene_palette_steps.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/debug_font.S $(GENERATED_ASM_DIR)/stat_font.S $(GENERATED_ASM_DIR)/math_tables.S $(GENERATED_ASM_DIR)/toupper_table.S $(GENERATED_ASM_DIR)/mask_bit_lists.S $(GENERATED_ASM_DIR)/sound_tables.S
 
 # The ROM is the objects src/linker.ld lists, in that order: tmp/obj/<path>.o is
 # assembled from src/asm/<path>.S (preprocessed), tmp/generated/<path>.S or, for C,

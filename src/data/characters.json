@@ -80,7 +80,8 @@
    2,
    3,
    4
-  ]
+  ],
+  "pda_icon": 0
  },
  {
   "en": "Syrus Truesdale",
@@ -147,7 +148,8 @@
    2,
    3,
    3
-  ]
+  ],
+  "pda_icon": 2
  },
  {
   "en": "Chumley Huffington",
@@ -210,7 +212,8 @@
    2,
    3,
    3
-  ]
+  ],
+  "pda_icon": 3
  },
  {
   "en": "Bastion Misawa",
@@ -274,7 +277,8 @@
    2,
    3,
    3
-  ]
+  ],
+  "pda_icon": 4
  },
  {
   "en": "Alexis Rhodes",
@@ -344,7 +348,8 @@
    2,
    3,
    3
-  ]
+  ],
+  "pda_icon": 1
  },
  {
   "en": "Chazz Princeton",
@@ -423,7 +428,8 @@
    2,
    3,
    3
-  ]
+  ],
+  "pda_icon": 6
  },
  {
   "en": "Zane Truesdale",
@@ -489,7 +495,8 @@
    2,
    3,
    3
-  ]
+  ],
+  "pda_icon": 5
  },
  {
   "en": "Vellian Crowler",
@@ -545,7 +552,8 @@
    2,
    3,
    3
-  ]
+  ],
+  "pda_icon": 7
  },
  {
   "en": "Lyman Banner",
@@ -606,7 +614,8 @@
    2,
    3,
    3
-  ]
+  ],
+  "pda_icon": 8
  },
  {
   "en": "Fonda Fontaine",
@@ -664,7 +673,8 @@
    2,
    3,
    3
-  ]
+  ],
+  "pda_icon": 13
  },
  {
   "en": "Sartyr",
@@ -728,7 +738,8 @@
    2,
    3,
    3
-  ]
+  ],
+  "pda_icon": 14
  },
  {
   "en": "Jasmine",
@@ -792,7 +803,8 @@
    2,
    2,
    2
-  ]
+  ],
+  "pda_icon": 9
  },
  {
   "en": "Mindy",
@@ -841,7 +853,8 @@
    2,
    2,
    2
-  ]
+  ],
+  "pda_icon": 10
  },
  {
   "en": "Brier",
@@ -896,7 +909,8 @@
    2,
    2,
    2
-  ]
+  ],
+  "pda_icon": 22
  },
  {
   "en": "Beauregard",
@@ -951,7 +965,8 @@
    2,
    2,
    2
-  ]
+  ],
+  "pda_icon": 23
  },
  {
   "en": "Dimitri",
@@ -1011,7 +1026,8 @@
    2,
    2,
    2
-  ]
+  ],
+  "pda_icon": 21
  },
  {
   "en": "Damon",
@@ -1075,7 +1091,8 @@
    2,
    2,
    2
-  ]
+  ],
+  "pda_icon": 19
  },
  {
   "en": "Torrey",
@@ -1141,7 +1158,8 @@
    2,
    2,
    2
-  ]
+  ],
+  "pda_icon": 20
  },
  {
   "en": "Blair",
@@ -1203,7 +1221,8 @@
    2,
    2,
    2
-  ]
+  ],
+  "pda_icon": 24
  },
  {
   "en": "Blair",
@@ -1253,7 +1272,8 @@
    2,
    2,
    2
-  ]
+  ],
+  "pda_icon": 25
  },
  {
   "en": "Gerard",
@@ -1320,7 +1340,8 @@
    2,
    2,
    2
-  ]
+  ],
+  "pda_icon": 26
  },
  {
   "portrait": "Entourage A",
@@ -1356,7 +1377,8 @@
    2,
    2,
    2
-  ]
+  ],
+  "pda_icon": 28
  },
  {
   "portrait": "Entourage B",
@@ -1431,7 +1453,8 @@
    2,
    2,
    2
-  ]
+  ],
+  "pda_icon": 17
  },
  {
   "portrait": "Titan",
@@ -1515,7 +1538,8 @@
    2,
    2,
    2
-  ]
+  ],
+  "pda_icon": 18
  },
  {
   "en": "Shadow Duelist",
@@ -1585,7 +1609,8 @@
    2,
    2,
    2
-  ]
+  ],
+  "pda_icon": 28
  },
  {
   "portrait": "Proctor",
@@ -1621,7 +1646,8 @@
    0,
    0,
    0
-  ]
+  ],
+  "pda_icon": 28
  },
  {
   "portrait": "Pharaoh",
@@ -1657,7 +1683,8 @@
    2,
    0,
    0
-  ]
+  ],
+  "pda_icon": 28
  },
  {
   "portrait": "Beauregard Silhouette",
@@ -1693,7 +1720,8 @@
    2,
    0,
    0
-  ]
+  ],
+  "pda_icon": 28
  },
  {
   "duel_portrait": 0,
@@ -1721,7 +1749,8 @@
    "damaged": "",
    "defeated": "",
    "end_turn": ""
-  }
+  },
+  "pda_icon": 28
  },
  {
   "duel_portrait": 0,
@@ -1749,7 +1778,8 @@
    "damaged": "",
    "defeated": "",
    "end_turn": ""
-  }
+  },
+  "pda_icon": 28
  },
  {
   "en": "Sheppard",
@@ -1815,7 +1845,8 @@
     "I end my turn!",
     "But remember, #P, a duel isn't over until the last life point."
    ]
-  }
+  },
+  "pda_icon": 15
  },
  {
   "en": "Dorothy",
@@ -1846,7 +1877,8 @@
    "damaged": "",
    "defeated": "",
    "end_turn": ""
-  }
+  },
+  "pda_icon": 12
  },
  {
   "en": "Sadie",
@@ -1876,7 +1908,8 @@
    "damaged": "",
    "defeated": "",
    "end_turn": ""
-  }
+  },
+  "pda_icon": 11
  },
  {
   "duel_portrait": 27,
@@ -1916,7 +1949,8 @@
     "text": "Meow meow meow!",
     "expression": 1
    }
-  }
+  },
+  "pda_icon": 28
  },
  {
   "en": "Proctor",
@@ -1946,6 +1980,7 @@
    "damaged": "",
    "defeated": "",
    "end_turn": ""
-  }
+  },
+  "pda_icon": 16
  }
 ]

@@ -12,7 +12,6 @@ struct PDD
     u8 flag0:1;
     u8 flag1:7;
 };
-extern struct PDD LifePoints;
 
 struct DST
 {

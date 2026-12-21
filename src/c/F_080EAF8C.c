@@ -4,8 +4,6 @@
 void FastClearMemory(void *, s32);
 
 extern u8 ScreenWork_[] asm("ScreenWork");
-extern u8 __bss_end[];
-extern u8 F_080EA4D4[];
 
 void F_080EAF8C(void) {
     void *dst;

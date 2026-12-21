@@ -26,8 +26,6 @@ typedef struct
 extern CardListDataIdx_t CardListData_ asm("CardListData");
 extern SysStateT06F4 SysState_ asm("SysState");
 extern CardListScreenT06F4 CardListScreen_ asm("CardListScreen");
-extern u8 SaveData[];
-extern u32 __bss_end[];
 extern u32 D_097EDDD8[];
 
 s32 CallFunctionBxR0(s32 a);

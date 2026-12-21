@@ -1,9 +1,6 @@
 // compiler: agbcc
 #include "global.h"
 
-#include "global.h"
-
-extern u8 UnkRam_03000E0C[];
 extern u8 UnkRam_03000D6C[];
 
 s32 F_080F1338(void) {

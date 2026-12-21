@@ -2,9 +2,6 @@
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
 
-extern u8 duel_id_pair_index[];
-extern u8 duel_id_pairs[];
-extern u8 debug_story_duels[];
 extern u16 ScreenWork_[] asm("ScreenWork");
 extern u16 SysState_[] asm("SysState");
 

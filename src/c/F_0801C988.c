@@ -1,7 +1,6 @@
 #include "global.h"
 
 extern u32 UnkRam_020214E0;
-extern u8 LifePoints[];
 
 struct B
 {

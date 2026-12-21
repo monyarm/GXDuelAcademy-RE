@@ -9,10 +9,6 @@ typedef struct
 } T12;
 extern T12 deck_story_reserved_row[];
 
-extern u32 UnkRam_02019EF0;
-extern s32 ai_group_handler_ptrs[];
-extern s32 D_097E1558[];
-
 struct Off0
 {
     u8 m0;

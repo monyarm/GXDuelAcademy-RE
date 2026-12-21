@@ -3,7 +3,6 @@
 
 void F_080C98CC(u16, u16, u16);
 
-extern u8 SaveData[];
 extern u8 TimedDuelScreen_[] asm("TimedDuelScreen");
 
 void F_080C99AC(u16 arg0, s32 arg1) {

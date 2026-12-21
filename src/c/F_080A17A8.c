@@ -13,8 +13,6 @@ typedef struct
     u8 f1A4;
 } UnkRamT;
 
-extern UnkRamT UnkRam_03002EC0_Base;
-
 void F_080A17A8(void) {
     CallsFastClearMemory(UnkRam_030030D0, 0x1A8);
     F_080BD394(UnkRam_030030D0 + 8, ScreenWork_, 0, 0x40, 0, 0xF);

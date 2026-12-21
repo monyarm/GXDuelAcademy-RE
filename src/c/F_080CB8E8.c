@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u8 SaveData[];
 extern s32 GetFlag(u32);
 
 u32 F_080CB8E8(void) {

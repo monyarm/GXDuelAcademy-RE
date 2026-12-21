@@ -29,10 +29,6 @@ typedef struct
     u8 pad12[2];
 } Unk54_t;
 
-extern Unk54_t UnkRam_03001054[];
-extern u16 sound_rate_tune[];
-extern u16 sound_rate_scale[];
-
 void F_080F1D20(void) {
     SoundDriver_.f364 |= 5;
 }

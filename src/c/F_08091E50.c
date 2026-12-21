@@ -18,7 +18,6 @@ struct PDD
     u8 f1C;
     u8 pad1[0x2B08 - 0x1D];
 };
-extern struct PDD LifePoints[];
 
 s32 F_0807D41C(void);
 s32 F_0807B3B4(void);

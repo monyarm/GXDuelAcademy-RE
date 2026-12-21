@@ -1,7 +1,6 @@
 #include "global.h"
 
 /* same code as ValidateTargetListStrict */
-extern u8 LifePoints[];
 
 struct E
 {

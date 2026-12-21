@@ -1,8 +1,5 @@
 #include "global.h"
 
-extern u8 UnkRam_020214E0[];
-extern u8 LifePoints[];
-
 struct Unk19EE0
 {
     u8 pad[0xC];

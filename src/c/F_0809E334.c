@@ -1,6 +1,5 @@
 #include "global.h"
 
-extern u8 SaveData;
 /* same code as F_0809DB10 */
 
 void F_0809E334(void) {

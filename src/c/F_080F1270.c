@@ -2,8 +2,6 @@
 #include "structs/SoundDriver.h"
 
 extern u8 SoundDriver_[] asm("SoundDriver");
-extern u8 UnkRam_03000E0C[];
-extern u8 UnkRam_03000D6C[];
 
 void F_080F1270(s32 a0, u32 a1, s32 a2, u32 a3) {
     StartSfx(a0);

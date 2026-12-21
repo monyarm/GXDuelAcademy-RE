@@ -13,8 +13,6 @@ struct Pk
     u32 f4;
     u32 f8;
 };
-extern struct Pk shop_string_offsets[];
-extern u8 shop_pack_basic_1_a_name[];
 void F_080BE9C0(void) {
     s32 i;
     s32 j;
