@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, events, paths, strtab, textcodec, textpool  # noqa: E402
+from gxda import cdata, events, paths, strtab, textpool  # noqa: E402
 
 import export_events  # noqa: E402
 import export_text_pool  # noqa: E402
@@ -32,21 +32,34 @@ def main() -> int:
         pool = json.load(f)
     assert len(pool) == textpool.COUNT, f'{textpool.JSON}: {len(pool)} ids, expected {textpool.COUNT}'
     texts, incs = event_texts(), textpool.includes()
-    inc_labels = {}                         # include name -> remaining labels
-    label, current = [], None
-    w = asmout.Writer().raw(asmout.header('format_text_pool.py')).label('EVENT_DATA')
+    import format_location_titles
+    import format_characters
+    with open(os.path.join(paths.DATA_DIR, 'characters.json'), encoding='utf-8') as f:
+        characters = json.load(f)
+    builders = {
+        'location_titles.S': format_location_titles.title_cdata,
+        'roster_en_duel_replies.S': lambda: format_characters.duel_replies_cdata(characters)[0],
+    }
+    inc_data, inc_labels = {}, {}
+    for owner in sorted(set(incs.values())):
+        assert owner in builders, f'no C data builder for text pool include {owner}'
+        cd = builders[owner]()
+        inc_data[owner] = cd
+        inc_labels[owner] = cd.label_names()
+    master = cdata.CData().label('EVENT_DATA')
+    labels = []
+    current = None
     for i, entry in enumerate(pool):
         if entry is None:                   # same string as the previous id
             assert current, 'id 0 cannot repeat a previous string'
             if i in texts:
                 assert texts[i] == texts.get(i - 1, texts[i]), f'text [{i}] must equal [{i - 1}] (same string)'
-            label.append(current)
+            labels.append(current)
             continue
         owner = entry.get('owner') if isinstance(entry, dict) else None
         if owner in incs.values():
             if i in incs and incs[i] == owner:
-                w.raw(f'    .include "{owner}"')
-                inc_labels[owner] = textpool.include_labels(owner)
+                master.append(inc_data[owner])
             current = inc_labels[owner].pop(0)
         else:
             if owner == 'events':
@@ -55,14 +68,17 @@ def main() -> int:
             else:
                 text = strtab.join_lines(entry)
             current = f'text_{i}'
-            w.label(current).raw(f'    .asciz "{textcodec.gas_asciz(text)}"').raw('    .balign 2')
-        label.append(current)
+            master.label(current).asciz_text(text).balign(2)
+        labels.append(current)
     for name, rest in inc_labels.items():
         assert not rest, f'{name}: {len(rest)} strings left over'
-    asmout.write_file(paths.generated('text_pool.S'), w.text())
-    t = asmout.Writer().raw(asmout.header('format_text_pool.py')).label('ui_string_offsets_en')
-    t.words([f'{lab} - EVENT_DATA' for lab in label])
-    asmout.write_file(paths.generated('text_offsets.S'), t.text())
+    offsets = [master.label_offset(lab) - master.label_offset('EVENT_DATA') for lab in labels]
+    assert len(offsets) == textpool.COUNT
+    master.balign(16).label('ui_string_offsets_en').words32(offsets)
+    out = paths.generated('c_src/data/rom/event_text.c')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(master.render('format_text_pool.py'))
     return 0
 
 

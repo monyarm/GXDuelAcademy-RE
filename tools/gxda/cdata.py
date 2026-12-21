@@ -132,6 +132,9 @@ class CData:
         self._labels.extend((base + off, name) for off, name in other._labels)
         return self
 
+    def label_names(self) -> list[str]:
+        return [name for _, name in self._labels]
+
     def label_offset(self, name: str) -> int:
         for off, label in self._labels:
             if label == name:

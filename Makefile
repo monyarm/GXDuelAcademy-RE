@@ -79,8 +79,7 @@ SYSTEM_STRING_C := $(GENERATED_ASM_DIR)/c_src/data/text/system_string.c
 SYSTEM_STRING_S := $(GENERATED_ASM_DIR)/c/data/text/system_string.s
 EXAM_QUESTIONS_C := $(GENERATED_ASM_DIR)/c_src/exam_questions.c
 EXAM_QUESTIONS_S := $(GENERATED_ASM_DIR)/c/exam_questions.s
-LOCATION_TITLE_S := $(GENERATED_ASM_DIR)/location_titles.S \
-                    $(GENERATED_ASM_DIR)/location_title_ptrs.S \
+LOCATION_TITLE_S := $(GENERATED_ASM_DIR)/location_title_ptrs.S \
                     $(GENERATED_ASM_DIR)/location_short_title_ptrs.S
 DUELIST_ART_S   := $(GENERATED_ASM_DIR)/duelist_art.S
 SOUND_ARCHIVE_S := $(GENERATED_ASM_DIR)/sound_archive.S
@@ -98,6 +97,7 @@ C_S_FILES += $(SYSTEM_STRING_S) $(SHOP_STRINGS_S) $(CARD_NAMES_S) $(CARD_NAMES_J
 C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,duel_ids keyboard field_positions field_grid pda_markers7 pda_markers8 deck_edit_boxes))
 C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,related_cards fusions rituals upkeep_costs card_stat_text same_name_cards union_partners ai_special_bank contact_fusions banlist password_costs))
 C_S_FILES += $(GENERATED_ASM_DIR)/c/tokens_jp.s $(GENERATED_ASM_DIR)/c/lessons.s
+C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/event_text.s
 C_S_FILES += $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(GENERATED_ASM_DIR)/c/math_tables.s $(GENERATED_ASM_DIR)/c/toupper_table.s $(GENERATED_ASM_DIR)/c/mask_bit_lists.s $(GENERATED_ASM_DIR)/c/npc_schedules.s
 # The game code matches old_agbcc.  A file whose first line is `// compiler: agbcc` (the sound
 # library) is built with pret's newer agbcc, `// compiler: agbcc_arm` with its ARM-mode build
@@ -472,7 +472,7 @@ $(STAMP_DIR)/format_shop.stamp: $(SHOP_JSON) $(FORMAT_SHOP) $(CARD_JSON) tools/g
 $(SHOP_STRINGS_C) $(PACK_DATA_S) $(PACK_ART_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S: $(STAMP_DIR)/format_shop.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-ROSTER_FILES := $(ROSTER_NAMES_C) $(ROSTER_TABLES_S) $(addprefix $(GENERATED_ASM_DIR)/include/cdata/,roster_en_bios.inc roster_en_duel_quotes.inc) $(addprefix $(GENERATED_ASM_DIR)/,roster_en_bio_ptrs.S roster_en_duel_replies.S roster_en_duel_reply_ptrs.S roster_en_duel_quote_table.S)
+ROSTER_FILES := $(ROSTER_NAMES_C) $(ROSTER_TABLES_S) $(addprefix $(GENERATED_ASM_DIR)/include/cdata/,roster_en_bios.inc roster_en_duel_quotes.inc) $(addprefix $(GENERATED_ASM_DIR)/,roster_en_bio_ptrs.S roster_en_duel_reply_ptrs.S roster_en_duel_quote_table.S)
 
 $(STAMP_DIR)/format_characters.stamp: $(CHARACTERS_JSON) $(DATA_DIR)/duel_quote_situations.jsonc $(FORMAT_CHARACTERS) tools/gxda/cdata.py tools/gxda/textcodec.py
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
@@ -670,6 +670,10 @@ $(STAMP_DIR)/format_system_strings.stamp: tools/format_system_strings.py tools/g
 	@touch $@
 $(SYSTEM_STRING_C): $(STAMP_DIR)/format_system_strings.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+EVENT_TEXT_C := $(GENERATED_ASM_DIR)/c_src/data/rom/event_text.c
+$(EVENT_TEXT_C): $(STAMP_DIR)/format_text_pool.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
 # Pattern-rule prerequisites expand at parse time, before these header lists
 # are defined, so attach them explicitly here (fresh-clone C builds).
@@ -798,7 +802,7 @@ $(STAMP_DIR)/format_events.stamp: tools/format_events.py tools/export_events.py 
 
 # Text pool (gxda/textpool.py): event texts from the .evt files, the rest
 # from src/data/text_pool.json, location titles / duel replies included.
-$(STAMP_DIR)/format_text_pool.stamp: tools/format_text_pool.py tools/export_text_pool.py tools/gxda/textpool.py tools/gxda/events.py $(DATA_DIR)/text_pool.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(wildcard $(DATA_DIR)/events/*.evt $(DATA_DIR)/text_pool.json) $(LOCATION_TITLE_S) $(ROSTER_FILES)
+$(STAMP_DIR)/format_text_pool.stamp: tools/format_text_pool.py tools/export_text_pool.py tools/gxda/textpool.py tools/gxda/events.py tools/format_location_titles.py tools/format_characters.py tools/gxda/locations.py tools/gxda/cdata.py $(CHARACTERS_JSON) $(DATA_DIR)/locations.jsonc $(DATA_DIR)/text_pool.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(wildcard $(DATA_DIR)/events/*.evt $(DATA_DIR)/text_pool.json)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_text_pool.py
 	@touch $@

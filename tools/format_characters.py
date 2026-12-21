@@ -134,22 +134,27 @@ def generate_bios(characters: list) -> tuple[str, str]:
     return w.render('format_characters.py', include_header=False), t.text()
 
 
-def generate_duel_replies(characters: list) -> tuple[str, str]:
-    head = asmout.header('format_characters.py')
-    w = asmout.Writer().raw(head)
+def duel_replies_cdata(characters: list):
+    """CData for the duel accept/decline replies plus the two pointer lists."""
+    cd = cdata.CData()
     accept, decline = [], []
     last = max(i for i, c in enumerate(characters) if 'duel_accept' in c)
     for i, c in enumerate(characters[:last + 1]):
         for key, table in (('duel_accept', accept), ('duel_decline', decline)):
             if key in c:
-                table += strtab.emit_strings(w, f'char_{key}_{i}', [c[key]])
+                table += strtab.emit_strings(cd, f'char_{key}_{i}', [c[key]])
             else:
                 table.append(0)
+    return cd, accept, decline
+
+
+def generate_duel_replies(characters: list) -> tuple[object, str]:
+    cd, accept, decline = duel_replies_cdata(characters)
+    head = asmout.header('format_characters.py')
     t = asmout.Writer().raw(head)
     t.label('char_duel_accept_table').words(accept)
     t.label('char_duel_decline_table').words(decline)
-    return w.text(), t.text()
-
+    return cd, t.text()
 
 def generate_duel_quotes(characters: list) -> tuple[str, str]:
     situations = jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'duel_quote_situations.jsonc'))
@@ -180,14 +185,13 @@ def main():
 
     names, tables = generate(characters)
     bios_text, bio_ptrs = generate_bios(characters)
-    replies_text, reply_ptrs = generate_duel_replies(characters)
+    _, reply_ptrs = generate_duel_replies(characters)
     quotes_text, quote_table = generate_duel_quotes(characters)
     outputs = [
         (NAMES_OUT, names),
         (TABLES_OUT, tables),
         (paths.generated('include/cdata/roster_en_bios.inc'), bios_text),
         (paths.generated('roster_en_bio_ptrs.S'), bio_ptrs),
-        (paths.generated('roster_en_duel_replies.S'), replies_text),
         (paths.generated('roster_en_duel_reply_ptrs.S'), reply_ptrs),
         (paths.generated('include/cdata/roster_en_duel_quotes.inc'), quotes_text),
         (paths.generated('roster_en_duel_quote_table.S'), quote_table),
