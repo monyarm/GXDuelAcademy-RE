@@ -405,7 +405,7 @@ $(LOCATION_TITLE_S): $(STAMP_DIR)/format_location_titles.stamp
 $(DUELIST_ART_S): tools/format_duelists.py $(CHARACTERS_JSON) $(STAMP_DIR)/format_duelists.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_duelists.stamp: tools/format_duelists.py tools/gxda/characters.py tools/gxda/duelists.py $(CHARACTERS_JSON)
+$(STAMP_DIR)/format_duelists.stamp: tools/format_duelists.py tools/gxda/characters.py tools/gxda/duelists.py $(CHARACTERS_JSON) $(DUELIST_BINS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_duelists.py
 	@touch $@
