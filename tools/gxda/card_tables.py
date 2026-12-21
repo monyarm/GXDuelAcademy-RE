@@ -290,7 +290,7 @@ def emit(cards: list, cut: list) -> dict:
     field = [c for c in every if 'field_bonus' in c]
     assert [c['ordinal'] for c in field] == list(range(FIELD_FIRST, FIELD_FIRST + len(field)))
     code = {r['key']: r['code'] for r in _races()}
-    fb = wa('table_17D621C')
+    fb = cdata.CData().label('table_17D621C').label('L_0817D621C')
     for c in field:
         row = [0] * RACE_SLOTS
         for k, v in c['field_bonus'].items():
@@ -363,9 +363,8 @@ def emit(cards: list, cut: list) -> dict:
                      ('upkeep_costs', upk), ('card_stat_text', stx),
                      ('same_name_cards', same), ('union_partners', uni),
                      ('ai_special_bank', bank), ('contact_fusions', con),
-                     ('banlist', ban), ('password_costs', pw)):
+                     ('banlist', ban), ('password_costs', pw), ('field_bonus', fb)):
         out[f'c_src/{name}.c'] = cd.render('format_card_tables.py')
-    out['field_bonus.S'] = fb.text()
     out['card_effects.S'] = eff.text()
     out['card_enums.inc'] = card_enums(every)
     out['include/card_ids.h'] = card_ids_h(every)

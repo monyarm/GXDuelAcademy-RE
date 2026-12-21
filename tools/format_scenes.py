@@ -13,7 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import paths, scenes  # noqa: E402
+from gxda import jsonc, paths, scenes  # noqa: E402
 
 BIN_DIR = os.path.join(paths.ROOT, 'tmp', 'gfx')
 
@@ -71,12 +71,16 @@ def main() -> int:
     # Root tables: the entries (contiguous in ROM, emitted in ROM order)
     # and the pointer table that lists them (in table order).
     tables = scenes.tables()
+    table_conf = jsonc.load_jsonc(scenes.TABLES_JSON)
     for name, (_, es) in tables.items():
         lines = []
         for e in sorted(es, key=lambda e: e['frames'][0] if e['table'] is None else e['table']):
             lines += entry_lines(e)
         write(f'scenes/{name}.S', lines)
-        write(f'scenes/{name}_table.S', [f'{name}_table:'] + [f'    .word {e["label"]}' for e in es])
+        aliases = table_conf.get(name, {}).get('aliases', [])
+        write(f'scenes/{name}_table.S',
+              [f'{alias}:' for alias in aliases] + [f'{name}_table:'] +
+              [f'    .word {e["label"]}' for e in es])
     print(f'Generated {len(declared)} scene sources + {len(tables)} scene tables')
     return 0
 

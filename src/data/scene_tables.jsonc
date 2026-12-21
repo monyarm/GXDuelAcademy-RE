@@ -57,6 +57,8 @@
     // duel-screen card list backgrounds (loaded around 0x08085E3C)
     "root": "0x12515F4",
     "dir": "ui/card_list_background",
+    // the background base pointer shared with the whole table
+    "aliases": ["card_pile_backgrounds"],
     "names": ["1", "2", "Graveyard", "Fusion", "Ritual", "Bottomless Trap Hole", "7", "8"]
   }
 }

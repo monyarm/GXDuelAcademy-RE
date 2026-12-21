@@ -214,7 +214,8 @@ def write_descriptions(cards: list, path: str) -> None:
     write_c_data(path, 'format_cards.py', cd)
 
 
-def write_card_art(cards: list, pal_path: str, bmp_path: str, subdir: str = 'cards') -> None:
+def write_card_art(cards: list, pal_label: str, pal_path: str, bmp_label: str,
+                   bmp_path: str, subdir: str = 'cards') -> None:
     """Emit the hi-res card artwork incbin runs (palettes and bitmaps).
 
     The ROM stores 1201 fixed-stride slots starting at file 0x7AA24C
@@ -224,11 +225,12 @@ def write_card_art(cards: list, pal_path: str, bmp_path: str, subdir: str = 'car
     directives: the region must stay byte-contiguous.
     """
     stems = _cards.art_file_stems(cards)
-    for path, ext in ((pal_path, '.gbapal'), (bmp_path, '.8bpp')):
+    for label, path, ext in ((pal_label, pal_path, '.gbapal'), (bmp_label, bmp_path, '.8bpp')):
         with open(path, 'w', encoding='utf-8') as f:
             f.write(HEADER)
             f.write(f'@ Card artwork {"palettes" if ext == ".gbapal" else "bitmaps"}; '
                     f'bins derived from src/png/{subdir}/<passcode>.png\n')
+            f.write(f'{label}:\n')
             for stem in stems:
                 f.write(f'    .incbin "{subdir}/{stem}{ext}"\n')
 
@@ -248,8 +250,9 @@ def main() -> None:
     write_card_ordinals(cards, ORDINALS_OUT)
     write_card_password_keys(cards, PASSWORD_KEYS_OUT)
     write_card_sort_rank(cards, SORT_RANK_OUT)
-    write_card_art(cards, CARD_PALETTES_OUT, CARD_BITMAPS_OUT)
-    write_card_art(cards, THUMB_PALETTES_OUT, THUMB_BITMAPS_OUT, 'card_thumbs')
+    write_card_art(cards, 'card_palettes', CARD_PALETTES_OUT, 'card_bitmaps', CARD_BITMAPS_OUT)
+    write_card_art(cards, 'card_thumb_palettes', THUMB_PALETTES_OUT,
+                   'card_thumb_bitmaps', THUMB_BITMAPS_OUT, 'card_thumbs')
     print(f'Generated {NAMES_OUT}')
     print(f'Generated {DESCS_OUT}')
     print(f'Generated {STATS_OUT}')

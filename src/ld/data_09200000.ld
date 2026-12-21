@@ -1,7 +1,7 @@
 /* data_09200000: objects in ROM order (INCLUDEd by src/linker.ld). SORT_BY_NAME(..._F_<prefix>*.o)
    matches an uninterrupted run of anonymous functions, whose names sort by address; a
    function given a real name must be listed on its own at its place. */
-tmp/obj/data/rom/card_pile_backgrounds.o(.rom)
+tmp/obj/scenes/card_list_background_table.o(.rom)
 tmp/obj/scenes/card_list_background.o(.rom)   /* @ generated from src/data/scene_tables.jsonc */
 . = ALIGN(4);
 INCLUDE tmp/generated/ld/ui_gfx/count_gems.ld
