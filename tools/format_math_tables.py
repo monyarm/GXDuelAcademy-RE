@@ -16,7 +16,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths  # noqa: E402
+from gxda import asmout, cdata, paths  # noqa: E402
 
 SINE_STEPS = 128
 
@@ -30,17 +30,16 @@ def upper(c: int) -> int:
 
 
 def main() -> int:
-    w = asmout.Writer().raw(asmout.header('format_math_tables.py')).label('sine_table')
-    w.hwords([int(256 * math.sin(2 * math.pi * i / SINE_STEPS)) & 0xFFFF for i in range(SINE_STEPS)])
-    asmout.write_file(paths.generated('math_tables.S'), w.text())
-    w = asmout.Writer().raw(asmout.header('format_math_tables.py')).label('toupper_table')
-    w.bytes([upper(c) for c in range(256)])
-    asmout.write_file(paths.generated('toupper_table.S'), w.text())
-    w = asmout.Writer().raw(asmout.header('format_math_tables.py')).label('table_17D9524')
+    w = cdata.CData().label('sine_table')
+    w.hwords16([int(256 * math.sin(2 * math.pi * i / SINE_STEPS)) & 0xFFFF for i in range(SINE_STEPS)])
+    asmout.write_file(paths.generated('c_src/math_tables.c'), w.render('format_math_tables.py'))
+    w = cdata.CData().label('toupper_table').bytes([upper(c) for c in range(256)])
+    asmout.write_file(paths.generated('c_src/toupper_table.c'), w.render('format_math_tables.py'))
+    w = cdata.CData().label('table_17D9524')
     for mask in range(16):
         bits = [b + 1 for b in range(4) if mask >> b & 1]
-        w.words([len(bits)] + bits + [0] * (4 - len(bits)))
-    asmout.write_file(paths.generated('mask_bit_lists.S'), w.text())
+        w.words32([len(bits)] + bits + [0] * (4 - len(bits)))
+    asmout.write_file(paths.generated('c_src/mask_bit_lists.c'), w.render('format_math_tables.py'))
     return 0
 
 

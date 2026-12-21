@@ -29,10 +29,10 @@ GENERATED_DIR = paths.GENERATED_DIR
 NAMES_OUT  = paths.generated('c_src/card_names.c')
 NAMES_JP_OUT = paths.generated('c_src/card_names_jp.c')
 DESCS_OUT  = paths.generated('c_src/card_descriptions.c')
-STATS_OUT  = paths.generated('card_stats.S')
-ORDINALS_OUT = paths.generated('card_ordinals.S')
-PASSWORD_KEYS_OUT = paths.generated('card_password_keys.S')
-SORT_RANK_OUT = paths.generated('card_sort_rank.S')
+STATS_OUT  = paths.generated('c_src/card_stats.c')
+ORDINALS_OUT = paths.generated('c_src/card_ordinals.c')
+PASSWORD_KEYS_OUT = paths.generated('c_src/card_password_keys.c')
+SORT_RANK_OUT = paths.generated('c_src/card_sort_rank.c')
 CARD_PALETTES_OUT = paths.generated('card_palettes.S')
 CARD_BITMAPS_OUT = paths.generated('card_bitmaps.S')
 THUMB_PALETTES_OUT = paths.generated('card_thumb_palettes.S')
@@ -80,14 +80,9 @@ def pack_card_stats(stats: dict) -> int:
 
 
 def write_card_stats(cards: list, path: str) -> None:
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(HEADER)
-        f.write('.balign 4\n')
-        f.write('card_stats:\n')
-        f.write('    .word 0x00000000            @ card 0: dummy entry\n')
-        for index, card in enumerate(cards, 1):
-            word = pack_card_stats(card['stats'])
-            f.write(f'    .word 0x{word:08X}            @ {index}: {card["name"]}\n')
+    words = [0] + [pack_card_stats(c['stats']) for c in cards]
+    cd = cdata.CData().balign(4).label('card_stats').words32(words)
+    write_c_data(path, 'format_cards.py', cd)
 
 
 def write_card_ordinals(cards: list, path: str) -> None:
@@ -105,17 +100,9 @@ def write_card_ordinals(cards: list, path: str) -> None:
     GX card set, and the ~5268 unused ordinal slots are unexplained. Treat
     them as an opaque second ID space for now.
     """
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(HEADER)
-        f.write('@ Semantics of the ordinal values are unknown (see function\n')
-        f.write('@ docstring in tools/format_cards.py); emitted verbatim from\n')
-        f.write('@ src/data/card.json to keep the rebuild byte-identical.\n')
-        f.write('.balign 4\n')
-        f.write(f'card_total_number:\n    .word {len(cards)}\n')
-        f.write('card_number_to_id:\n')
-        f.write('    .hword 0x0000               @ card 0: dummy entry\n')
-        for index, card in enumerate(cards, 1):
-            f.write(f'    .hword 0x{card["ordinal"]:04X}               @ {index}: {card["name"]}\n')
+    cd = cdata.CData().balign(4).label('card_total_number').words32([len(cards)])
+    cd.label('card_number_to_id').hwords16([0] + [c['ordinal'] for c in cards])
+    write_c_data(path, 'format_cards.py', cd)
 
 
 def sort_key(name: str) -> str:
@@ -132,13 +119,8 @@ def write_card_sort_rank(cards: list, path: str) -> None:
     rank = [0] * len(cards)
     for r, i in enumerate(order):
         rank[i] = r
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(HEADER)
-        f.write('card_sort_rank:\n')
-        f.write('    .hword 0xFFFF               @ card 0: dummy entry\n')
-        for index, card in enumerate(cards):
-            f.write(f'    .hword {rank[index]:4d}               @ {index + 1}: {card["name"]}\n')
-        f.write('    .hword 0                    @ pad to 4 bytes\n')
+    cd = cdata.CData().label('card_sort_rank').hwords16([0xFFFF] + rank + [0])
+    write_c_data(path, 'format_cards.py', cd)
 
 
 # In-game password system (CARD_PASSWORD_KEYS table at file offset 0x7A8F88,
@@ -167,16 +149,10 @@ def password_key(passcode: str, card_number: int) -> int:
 
 
 def write_card_password_keys(cards: list, path: str) -> None:
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(HEADER)
-        f.write('@ Hashed in-game passwords; see write_card_password_keys\n')
-        f.write('@ docstring in tools/format_cards.py.\n')
-        f.write('.balign 4\n')
-        f.write('card_password_keys:\n')
-        f.write(f'    .word 0x{PASSWORD_DUMMY_KEY:08X}   @ card 0: dummy entry\n')
-        for index, card in enumerate(cards, 1):
-            key = password_key(card['passcode'], index)
-            f.write(f'    .word 0x{key:08X}   @ {index}: {card["name"]}\n')
+    keys = [PASSWORD_DUMMY_KEY] + [password_key(c['passcode'], i)
+                                   for i, c in enumerate(cards, 1)]
+    cd = cdata.CData().balign(4).label('card_password_keys').words32(keys)
+    write_c_data(path, 'format_cards.py', cd)
 
 
 def gas_text(text: str) -> str:
