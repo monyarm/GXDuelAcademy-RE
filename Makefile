@@ -859,15 +859,27 @@ $(STAMP_DIR)/island_map.stamp: tools/island_map.py $(if $(shell find $(PNG_DIR)/
 	python3 tools/island_map.py format
 	@touch $@
 
-$(STAMP_DIR)/duel_fields.stamp: tools/duel_fields.py $(CARD_JSON) $(if $(shell find $(PNG_DIR)/duel_fields -newer $(STAMP_DIR)/duel_fields.stamp 2>/dev/null | head -1),FORCE)
+DUEL_FIELDS_C := $(GENERATED_ASM_DIR)/c_src/duel_fields.c
+DUEL_FIELDS_S := $(GENERATED_ASM_DIR)/c/duel_fields.s
+DUEL_FIELD_MAPS_C := $(GENERATED_ASM_DIR)/c_src/duel_field_maps.c
+DUEL_FIELD_MAPS_S := $(GENERATED_ASM_DIR)/c/duel_field_maps.s
+C_S_FILES += $(DUEL_FIELDS_S) $(DUEL_FIELD_MAPS_S)
+$(STAMP_DIR)/duel_fields.stamp: tools/duel_fields.py tools/gxda/cdata.py $(CARD_JSON) $(if $(shell find $(PNG_DIR)/duel_fields -newer $(STAMP_DIR)/duel_fields.stamp 2>/dev/null | head -1),FORCE)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/duel_fields.py format
 	@touch $@
+$(DUEL_FIELDS_C) $(DUEL_FIELD_MAPS_C): $(STAMP_DIR)/duel_fields.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/exam_ui.stamp: tools/exam_ui.py $(DATA_DIR)/exam_ui.jsonc $(if $(shell find $(PNG_DIR)/exam_ui -newer $(STAMP_DIR)/exam_ui.stamp 2>/dev/null | head -1),FORCE)
+EXAM_UI_C := $(GENERATED_ASM_DIR)/c_src/exam_ui.c
+EXAM_UI_S := $(GENERATED_ASM_DIR)/c/exam_ui.s
+C_S_FILES += $(EXAM_UI_S)
+$(STAMP_DIR)/exam_ui.stamp: tools/exam_ui.py tools/gxda/cdata.py $(DATA_DIR)/exam_ui.jsonc $(if $(shell find $(PNG_DIR)/exam_ui -newer $(STAMP_DIR)/exam_ui.stamp 2>/dev/null | head -1),FORCE)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/exam_ui.py format
 	@touch $@
+$(EXAM_UI_C): $(STAMP_DIR)/exam_ui.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 # Plain tile pictures (src/data/tile_images.jsonc, tools/tile_images.py).
 TILE_IMAGES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); import tile_images; print(" ".join(tile_images.images()))' 2>/dev/null)
@@ -962,10 +974,15 @@ $(STAMP_DIR)/scene_palette_steps.stamp: tools/scene_palette_steps.py tools/gxda/
 	@touch $@
 
 # Boot screens (tools/boot_screens.py): src/png/boot/<n>.png.
-$(STAMP_DIR)/boot_screens.stamp: tools/boot_screens.py $(DATA_DIR)/boot_screens.jsonc $(if $(shell find $(PNG_DIR)/boot -newer $(STAMP_DIR)/boot_screens.stamp 2>/dev/null | head -1),FORCE)
+BOOT_SCREENS_C := $(GENERATED_ASM_DIR)/c_src/boot_screens.c
+BOOT_SCREENS_S := $(GENERATED_ASM_DIR)/c/boot_screens.s
+C_S_FILES += $(BOOT_SCREENS_S)
+$(STAMP_DIR)/boot_screens.stamp: tools/boot_screens.py tools/gxda/cdata.py $(DATA_DIR)/boot_screens.jsonc $(if $(shell find $(PNG_DIR)/boot -newer $(STAMP_DIR)/boot_screens.stamp 2>/dev/null | head -1),FORCE)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/boot_screens.py format
 	@touch $@
+$(BOOT_SCREENS_C): $(STAMP_DIR)/boot_screens.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(EXTRACTED_JSON_DATASETS:%=$(DATA_DIR)/%.json): $(DATA_DIR)/%.json: | tools/export_%.py
 	python3 tools/export_$*.py

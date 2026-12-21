@@ -22,7 +22,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, jsonc, paths, pngio, rom  # noqa: E402
+from gxda import asmout, cdata, jsonc, paths, pngio, rom  # noqa: E402
 from gxda.scenes import rgb  # noqa: E402
 
 TILES, MAPS, PALS, END = 0x142CA90, 0x142CAFC, 0x142CB54, 0x1430BE0
@@ -173,20 +173,23 @@ def fmt() -> None:
             label[o], data[o] = f"exam_ui_{sh['name']}_{k}", b
         for k, (p, c) in enumerate(zip(sh['palettes'], pals)):
             label[p], data[p] = f"exam_ui_{sh['name']}_pal_{k}", struct.pack(f'<{len(c)}H', *c)
-    w = asmout.Writer().raw(asmout.header('exam_ui.py'))
+    w = cdata.CData()
     for name in ('tiles', 'maps', 'palettes'):
-        w.label(f'exam_ui_{name}_table').words([label.get(i, f'exam_ui_map_{i}') for i in lay['tables'][name]])
+        labels = [label.get(i, f'exam_ui_map_{i}') for i in lay['tables'][name]]
+        w.label(f'exam_ui_{name}_table').expr_words(
+            [f'(u32){x}' for x in labels], labels)
     for i, o in enumerate(objs):
         if o['kind'] == 'maps':
             label[i], data[i] = f'exam_ui_map_{i}', rom.read(o['offset'] + 4, o['size'])
         assert len(data[i]) == o['size'], (label[i], len(data[i]), o['size'])
         w.label(label[i])
         if o['header']:
-            w.words([o['size']])
+            w.words32([o['size']])
         w.bytes(data[i])
         if o['align16']:
             w.balign(16)
-    asmout.write_file(paths.generated('exam_ui.S'), w.text())
+    asmout.write_file(paths.generated('c_src/exam_ui.c'),
+                      w.render('exam_ui.py'))
 
 
 if __name__ == '__main__':

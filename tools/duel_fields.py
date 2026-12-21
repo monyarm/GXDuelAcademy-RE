@@ -27,7 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cards, paths, pngio, rom  # noqa: E402
+from gxda import asmout, cards, cdata, paths, pngio, rom  # noqa: E402
 from gxda.scenes import rgb  # noqa: E402
 
 DESIGNS, PALETTES, MAPS = 0x10BDE20, 0x11049D0, 0x1104C7C
@@ -120,26 +120,36 @@ def fmt() -> None:
     export(False)
     ms = maps()
     names = designs()
-    out = asmout.Writer().raw(asmout.header('duel_fields.py'))
-    out.label('duel_field_designs').words([f'duel_field_{d}' for d in range(len(names))])
+    out = cdata.CData()
+    labels = [f'duel_field_{d}' for d in range(len(names))]
+    out.label('duel_field_designs').expr_words(
+        [f'(u32){x}' for x in labels], labels)
     pals = []
     for d, name in enumerate(names):
-        out.label(f'duel_field_{d}').words([f'duel_field_{d}_layout_{v}' for v in range(3)])
+        labels = [f'duel_field_{d}_layout_{v}' for v in range(3)]
+        out.label(f'duel_field_{d}').expr_words(
+            [f'(u32){x}' for x in labels], labels)
         for v, m in enumerate(ms):
             block, pal = _tiles(os.path.join(DIR, name, f'{v}.png'), m)
             assert v == 0 or pal == pals[-1], f'{name}: layouts use different palettes'
             if v == 0:
                 pals.append(pal)
             out.label(f'duel_field_{d}_layout_{v}').bytes(block)
-    out.label('duel_field_palettes').words([f'duel_field_{d}_palette' for d in range(len(names))])
+    labels = [f'duel_field_{d}_palette' for d in range(len(names))]
+    out.label('duel_field_palettes').expr_words(
+        [f'(u32){x}' for x in labels], labels)
     for d, pal in enumerate(pals):
-        out.label(f'duel_field_{d}_palette').hwords(pal)
-    asmout.write_file(paths.generated('duel_fields.S'), out.text())
-    mw = asmout.Writer().raw(asmout.header('duel_fields.py')).label('duel_field_maps')
-    mw.words([f'duel_field_map_{v}' for v in range(len(ms))])
+        out.label(f'duel_field_{d}_palette').hwords16(pal)
+    asmout.write_file(paths.generated('c_src/duel_fields.c'),
+                      out.render('duel_fields.py'))
+    mw = cdata.CData()
+    labels = [f'duel_field_map_{v}' for v in range(len(ms))]
+    mw.label('duel_field_maps').expr_words(
+        [f'(u32){x}' for x in labels], labels)
     for v, m in enumerate(ms):
-        mw.label(f'duel_field_map_{v}').hwords(m)
-    asmout.write_file(paths.generated('duel_field_maps.S'), mw.text())
+        mw.label(f'duel_field_map_{v}').hwords16(m)
+    asmout.write_file(paths.generated('c_src/duel_field_maps.c'),
+                      mw.render('duel_fields.py'))
 
 
 if __name__ == '__main__':

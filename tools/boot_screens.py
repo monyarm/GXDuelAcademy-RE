@@ -17,7 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, jsonc, paths, pngio, rom  # noqa: E402
+from gxda import asmout, cdata, jsonc, paths, pngio, rom  # noqa: E402
 from gxda.scenes import bgr, rgb  # noqa: E402
 
 FIRST, END = 0x5EF6F8, 0x60BA48
@@ -53,15 +53,16 @@ def export(force: bool) -> None:
 
 def fmt() -> None:
     export(False)
-    out = asmout.Writer().raw(asmout.header('boot_screens.py'))
+    out = cdata.CData()
     for name in names():
         path = os.path.join(DIR, f'{name}.png')
         im = pngio.Image(path)
         px = bytes(im.value(x, y)[0] for y in range(im.h) for x in range(im.w))
         assert max(px) < len(im.palette), path
-        out.label(f'boot_screen_{name}').words([len(im.palette)])
-        out.hwords([bgr(*c) for c in im.palette]).hwords([im.w, im.h]).bytes(px).balign(4)
-    asmout.write_file(paths.generated('boot_screens.S'), out.text())
+        out.label(f'boot_screen_{name}').words32([len(im.palette)])
+        out.hwords16([bgr(*c) for c in im.palette]).hwords16([im.w, im.h]).bytes(px).balign(4)
+    asmout.write_file(paths.generated('c_src/boot_screens.c'),
+                      out.render('boot_screens.py'))
 
 
 if __name__ == '__main__':
