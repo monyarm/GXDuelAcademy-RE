@@ -18,9 +18,9 @@ s32 CannotBeSpecialSummoned(u16 card) {
         case 2:
             return 1;
     }
-    switch (card_number_to_id[card]) {
-#include "card_predicates/cannot_be_special_summoned_cases.inc"
+    switch (card_number_to_id[card]) { // clang-format off
+        #include "card_predicates/cannot_be_special_summoned_cases.inc"
         return 1;
-    }
+    } // clang-format on
     return 0;
 }

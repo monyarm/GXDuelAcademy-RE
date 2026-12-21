@@ -15,9 +15,9 @@ s32 CanBeNormalSummoned(s32 location) {
         case 2:
             return 0;
     }
-    switch (card_number_to_id[card]) {
-#include "card_predicates/can_be_normal_summoned_cases.inc"
+    switch (card_number_to_id[card]) { // clang-format off
+        #include "card_predicates/can_be_normal_summoned_cases.inc"
         return 0;
-    }
+    } // clang-format on
     return 1;
 }
