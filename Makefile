@@ -68,9 +68,12 @@ CHAR_DECKS_YDK   := $(wildcard $(DECKS_DIR)/duelist/*.ydk)
 STORY_DECKS_YDK  := $(wildcard $(DECKS_DIR)/story/*.ydk)
 EVENT_IDS_JSONC  := $(DECKS_DIR)/event_ids.jsonc
 GEN_DECKS_YDK    := $(wildcard $(DECKS_DIR)/generic/*.ydk)
-DECKS_S          := $(GENERATED_ASM_DIR)/decks.S
-DECKS_STORY_S    := $(GENERATED_ASM_DIR)/decks_story.S
-DECKS_STORY2_S   := $(GENERATED_ASM_DIR)/decks_story2.S
+DECKS_C          := $(GENERATED_ASM_DIR)/c_src/decks.c
+DECKS_S          := $(GENERATED_ASM_DIR)/c/decks.s
+DECKS_STORY_C    := $(GENERATED_ASM_DIR)/c_src/decks_story.c
+DECKS_STORY_S    := $(GENERATED_ASM_DIR)/c/decks_story.s
+DECKS_STORY2_C   := $(GENERATED_ASM_DIR)/c_src/decks_story2.c
+DECKS_STORY2_S   := $(GENERATED_ASM_DIR)/c/decks_story2.s
 AI_GROUPS_PRE_C  := $(GENERATED_ASM_DIR)/c_src/ai_groups_pre.c
 AI_GROUPS_POST_C := $(GENERATED_ASM_DIR)/c_src/ai_groups_post.c
 AI_GROUPS_PRE_S  := $(GENERATED_ASM_DIR)/c/ai_groups_pre.s
@@ -123,6 +126,7 @@ C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/D_097EF8AC.s $(GENERATED_ASM_DIR)/c
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/D_097D7CD4.s $(GENERATED_ASM_DIR)/c/data/rom/D_097D8054.s $(GENERATED_ASM_DIR)/c/data/rom/D_097D9664.s $(GENERATED_ASM_DIR)/c/data/rom/D_097DFED8.s $(GENERATED_ASM_DIR)/c/data/rom/D_097ED9D4.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F0BB4.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F0D94.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F2D84.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F2F8C.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F4678.s $(GENERATED_ASM_DIR)/c/data/rom/D_097FD654.s $(GENERATED_ASM_DIR)/c/data/rom/L_08008B4A8.s $(GENERATED_ASM_DIR)/c/data/rom/blue_box_set.s $(GENERATED_ASM_DIR)/c/data/rom/clock_day_icons.s $(GENERATED_ASM_DIR)/c/data/rom/color_ramp_153DD54.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_just_a_moment_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_just_a_moment_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_phases_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_phases_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_surrender_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_surrender_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_time_is_up_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_time_is_up_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_a.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_b.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_c.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_d.s $(GENERATED_ASM_DIR)/c/data/rom/location_banner_set.s $(GENERATED_ASM_DIR)/c/data/rom/message_window_set.s $(GENERATED_ASM_DIR)/c/data/rom/palettes_unused_126FD70.s $(GENERATED_ASM_DIR)/c/data/rom/palettes_unused_14F4664.s $(GENERATED_ASM_DIR)/c/data/rom/puzzle_plate_palettes.s $(GENERATED_ASM_DIR)/c/data/rom/puzzle_plate_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/result_banner_images.s $(GENERATED_ASM_DIR)/c/data/rom/result_banner_palettes.s $(GENERATED_ASM_DIR)/c/data/rom/rom_1467B80.s $(GENERATED_ASM_DIR)/c/data/rom/rom_17F0CE8.s $(GENERATED_ASM_DIR)/c/data/rom/room_frame_palette_table.s $(GENERATED_ASM_DIR)/c/data/rom/room_frame_tiles_table.s $(GENERATED_ASM_DIR)/c/data/rom/skip_arrows_ptrs.s $(GENERATED_ASM_DIR)/c/data/rom/table_17F37EC.s $(GENERATED_ASM_DIR)/c/data/rom/tile_grid_unused.s
 C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,island_areas pda_mails sfx_direct field_stamps help_texts_table calendar_tables credits_tables demo_duels_tables debug_menu_tables starter_decks starter_deck_table))
 C_S_FILES += $(PACK_DATA_S) $(PACK_ART_S) $(SHOP_OFFSETS_S) $(DUELIST_ART_S)
+C_S_FILES += $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S)
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/D_097D7B18.s $(GENERATED_ASM_DIR)/c/data/rom/D_097D948C.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F337C.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F34D8.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F3ABC.s $(GENERATED_ASM_DIR)/c/data/rom/room_interaction_texts.s $(GENERATED_ASM_DIR)/c/data/rom/rank_titles.s $(GENERATED_ASM_DIR)/c/data/rom/table_17F322C.s $(GENERATED_ASM_DIR)/c/data/rom/tribute_prompts.s
 # The game code matches old_agbcc.  A file whose first line is `// compiler: agbcc` (the sound
 # library) is built with pret's newer agbcc, `// compiler: agbcc_arm` with its ARM-mode build
@@ -531,7 +535,7 @@ $(STAMP_DIR)/format_decks.stamp: $(CHAR_DECKS_YDK) $(GEN_DECKS_YDK) $(STORY_DECK
 	python3 $(FORMAT_DECKS)
 	@touch $@
 
-$(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S): $(STAMP_DIR)/format_decks.stamp
+$(DECKS_C) $(DECKS_STORY_C) $(DECKS_STORY2_C): $(STAMP_DIR)/format_decks.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(STAMP_DIR)/format_ai_groups.stamp: $(wildcard $(DATA_DIR)/ai_groups/*.json) $(CARD_JSON) tools/format_ai_groups.py tools/gxda/ai_lists.py tools/gxda/events.py $(STAMP_DIR)/format_cards.stamp
