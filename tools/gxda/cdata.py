@@ -108,6 +108,28 @@ class CData:
         """Append a GAS `.asciz` string body (already escaped) plus its NUL."""
         return self.asciz_bytes(gas_bytes(raw))
 
+    def words32(self, values) -> 'CData':
+        for v in values:
+            self._buf.extend((int(v) & 0xFFFFFFFF).to_bytes(4, 'little'))
+        return self
+
+    def hwords16(self, values) -> 'CData':
+        for v in values:
+            self._buf.extend((int(v) & 0xFFFF).to_bytes(2, 'little'))
+        return self
+
+    def append(self, other: 'CData') -> 'CData':
+        base = len(self._buf)
+        self._buf.extend(other._buf)
+        self._labels.extend((base + off, name) for off, name in other._labels)
+        return self
+
+    def label_offset(self, name: str) -> int:
+        for off, label in self._labels:
+            if label == name:
+                return off
+        raise KeyError(name)
+
     def has_data(self) -> bool:
         return bool(self._buf or self._labels)
 

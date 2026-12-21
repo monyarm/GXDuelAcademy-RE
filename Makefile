@@ -38,9 +38,12 @@ GENERATED_ASM_DIR := tmp/generated
 CARD_ART_S := $(GENERATED_ASM_DIR)/card_palettes.S $(GENERATED_ASM_DIR)/card_bitmaps.S \
               $(GENERATED_ASM_DIR)/card_thumb_palettes.S $(GENERATED_ASM_DIR)/card_thumb_bitmaps.S
 CARD_JSON    := $(DATA_DIR)/card.json
-CARD_NAMES_S := $(GENERATED_ASM_DIR)/card_names.S
-CARD_NAMES_JP_S := $(GENERATED_ASM_DIR)/card_names_jp.S
-CARD_DESCS_S := $(GENERATED_ASM_DIR)/card_descriptions.S
+CARD_NAMES_C := $(GENERATED_ASM_DIR)/c_src/card_names.c
+CARD_NAMES_JP_C := $(GENERATED_ASM_DIR)/c_src/card_names_jp.c
+CARD_DESCS_C := $(GENERATED_ASM_DIR)/c_src/card_descriptions.c
+CARD_NAMES_S := $(GENERATED_ASM_DIR)/c/card_names.s
+CARD_NAMES_JP_S := $(GENERATED_ASM_DIR)/c/card_names_jp.s
+CARD_DESCS_S := $(GENERATED_ASM_DIR)/c/card_descriptions.s
 CARD_STATS_S := $(GENERATED_ASM_DIR)/card_stats.S
 CARD_ORDINALS_S := $(GENERATED_ASM_DIR)/card_ordinals.S
 CARD_PASSWORD_KEYS_S := $(GENERATED_ASM_DIR)/card_password_keys.S
@@ -61,7 +64,8 @@ AI_GROUPS_PRE_S  := $(GENERATED_ASM_DIR)/ai_groups_pre.S
 AI_GROUPS_POST_S := $(GENERATED_ASM_DIR)/ai_groups_post.S
 FORMAT_DECKS     := tools/format_decks.py
 SHOP_JSON       := $(DATA_DIR)/shop.json
-SHOP_STRINGS_S  := $(GENERATED_ASM_DIR)/shop_strings.S
+SHOP_STRINGS_C  := $(GENERATED_ASM_DIR)/c_src/shop_strings.c
+SHOP_STRINGS_S  := $(GENERATED_ASM_DIR)/c/shop_strings.s
 PACK_DATA_S     := $(GENERATED_ASM_DIR)/pack_data.S
 PACK_ART_S      := $(GENERATED_ASM_DIR)/pack_art.S $(GENERATED_ASM_DIR)/pack_art_small.S
 LOC_THUMBS_S    := $(GENERATED_ASM_DIR)/location_thumbs.S
@@ -69,6 +73,8 @@ EVENT_TABLES_S  := $(GENERATED_ASM_DIR)/event_handler_tables.S $(GENERATED_ASM_D
 DECK_SCREENS_S  := $(GENERATED_ASM_DIR)/deck_screen_records.S
 SYSTEM_STRING_C := $(GENERATED_ASM_DIR)/c_src/data/text/system_string.c
 SYSTEM_STRING_S := $(GENERATED_ASM_DIR)/c/data/text/system_string.s
+EXAM_QUESTIONS_C := $(GENERATED_ASM_DIR)/c_src/exam_questions.c
+EXAM_QUESTIONS_S := $(GENERATED_ASM_DIR)/c/exam_questions.s
 LOCATION_TITLE_S := $(GENERATED_ASM_DIR)/location_titles.S \
                     $(GENERATED_ASM_DIR)/location_title_ptrs.S \
                     $(GENERATED_ASM_DIR)/location_short_title_ptrs.S
@@ -84,7 +90,7 @@ SOUND_SAMPLE_FILES := $(wildcard src/audio/samples/arc_*.wav)
 C_DIR := $(SRC_DIR)/c
 C_FILES := $(shell find $(C_DIR) -type f -name "*.c" 2>/dev/null)
 C_S_FILES := $(patsubst $(C_DIR)/%.c,$(GENERATED_ASM_DIR)/c/%.s,$(C_FILES))
-C_S_FILES += $(SYSTEM_STRING_S)
+C_S_FILES += $(SYSTEM_STRING_S) $(SHOP_STRINGS_S) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(EXAM_QUESTIONS_S)
 # The game code matches old_agbcc.  A file whose first line is `// compiler: agbcc` (the sound
 # library) is built with pret's newer agbcc, `// compiler: agbcc_arm` with its ARM-mode build
 # (its output gets `.arm`: the object wrapper is Thumb).  A `// flags: ...` line among the first
@@ -101,10 +107,10 @@ $(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS
 	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
 	    $(if $(findstring agbcc_arm,$(call AGBCC_FOR,$<)),-e '1i .arm') > $@
 
-$(SYSTEM_STRING_S): $(SYSTEM_STRING_C) | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_types.stamp $(STAMP_DIR)/format_characters.stamp $(STAMP_DIR)/format_calendar.stamp $(STAMP_DIR)/format_credits.stamp $(STAMP_DIR)/format_demo_duels.stamp $(STAMP_DIR)/format_help_texts.stamp
+$(GENERATED_ASM_DIR)/c/%.s: $(GENERATED_ASM_DIR)/c_src/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
 	@mkdir -p $(@D)
 	set -o pipefail; $(CC) -E -P -x c -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
-	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_data_text_system_string_\1/g' > $@
+	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' > $@
 
 $(C_S_FILES:.s=.d): ;
 -include $(C_S_FILES:.s=.d)
@@ -381,12 +387,12 @@ $(GENERATED_ASM_DIR)/struct_offsets/%.inc: $(STAMP_DIR)/struct_offsets.stamp
 $(TYPES_S) $(TYPES_C) $(TYPES_INC) $(TYPES_H): $(STAMP_DIR)/format_types.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS) $(TYPES_CSVS)
+$(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS) $(TYPES_CSVS) tools/gxda/cdata.py tools/gxda/textcodec.py
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_CARDS)
 	@touch $@
 
-$(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_S): $(STAMP_DIR)/format_cards.stamp
+$(CARD_NAMES_C) $(CARD_NAMES_JP_C) $(CARD_DESCS_C) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_S): $(STAMP_DIR)/format_cards.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 # The generated art .S files incbin the derived card-art bins; make
@@ -443,15 +449,15 @@ $(STAMP_DIR)/format_sound.stamp: tools/format_sound.py tools/gxda/sound.py $(SOU
 	python3 tools/format_sound.py
 	@touch $@
 
-$(STAMP_DIR)/format_shop.stamp: $(SHOP_JSON) $(FORMAT_SHOP) $(CARD_JSON) $(STAMP_DIR)/format_cards.stamp
+$(STAMP_DIR)/format_shop.stamp: $(SHOP_JSON) $(FORMAT_SHOP) $(CARD_JSON) tools/gxda/cdata.py tools/gxda/textcodec.py $(STAMP_DIR)/format_cards.stamp
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_SHOP)
 	@touch $@
 
-$(SHOP_STRINGS_S) $(PACK_DATA_S) $(PACK_ART_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S: $(STAMP_DIR)/format_shop.stamp
+$(SHOP_STRINGS_C) $(PACK_DATA_S) $(PACK_ART_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S: $(STAMP_DIR)/format_shop.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-ROSTER_FILES := $(ROSTER_NAMES_C) $(ROSTER_TABLES_S) $(addprefix $(GENERATED_ASM_DIR)/include/cdata/,roster_en_bios.inc roster_en_duel_replies.inc roster_en_duel_quotes.inc) $(addprefix $(GENERATED_ASM_DIR)/,roster_en_bio_ptrs.S roster_en_duel_reply_ptrs.S roster_en_duel_quote_table.S)
+ROSTER_FILES := $(ROSTER_NAMES_C) $(ROSTER_TABLES_S) $(addprefix $(GENERATED_ASM_DIR)/include/cdata/,roster_en_bios.inc roster_en_duel_quotes.inc) $(addprefix $(GENERATED_ASM_DIR)/,roster_en_bio_ptrs.S roster_en_duel_replies.S roster_en_duel_reply_ptrs.S roster_en_duel_quote_table.S)
 
 $(STAMP_DIR)/format_characters.stamp: $(CHARACTERS_JSON) $(DATA_DIR)/duel_quote_situations.jsonc $(FORMAT_CHARACTERS) tools/gxda/cdata.py tools/gxda/textcodec.py
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
@@ -617,7 +623,9 @@ DATASET_DIRS_tokens := $(PNG_DIR)/cards/tokens $(PNG_DIR)/card_thumbs/tokens
 $(foreach d,$(JSON_DATASETS),$(eval $(STAMP_DIR)/format_$(d).stamp: $(wildcard tools/gxda/$(d).py) \
   $(if $(DATASET_DIRS_$(d)),$(if $(shell find $(DATASET_DIRS_$(d)) -newer $(STAMP_DIR)/format_$(d).stamp 2>/dev/null | head -1),FORCE))))
 $(STAMP_DIR)/format_demo_duels.stamp: $(CHARACTERS_JSON) $(CARD_JSON) tools/gxda/events.py
-$(STAMP_DIR)/format_exam.stamp: $(CARD_JSON) tools/gxda/events.py
+$(STAMP_DIR)/format_exam.stamp: $(CARD_JSON) tools/gxda/events.py tools/gxda/strtab.py tools/gxda/cdata.py tools/gxda/textcodec.py
+$(EXAM_QUESTIONS_C): $(STAMP_DIR)/format_exam.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 $(STAMP_DIR)/format_island_areas.stamp: $(DATA_DIR)/locations.jsonc tools/gxda/locations.py
 $(STAMP_DIR)/format_lessons.stamp: $(DATA_DIR)/lesson_titles.json
 FORCE:

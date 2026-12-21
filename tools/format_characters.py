@@ -136,7 +136,7 @@ def generate_bios(characters: list) -> tuple[str, str]:
 
 def generate_duel_replies(characters: list) -> tuple[str, str]:
     head = asmout.header('format_characters.py')
-    w = cdata.CData()
+    w = asmout.Writer().raw(head)
     accept, decline = [], []
     last = max(i for i, c in enumerate(characters) if 'duel_accept' in c)
     for i, c in enumerate(characters[:last + 1]):
@@ -148,7 +148,7 @@ def generate_duel_replies(characters: list) -> tuple[str, str]:
     t = asmout.Writer().raw(head)
     t.label('char_duel_accept_table').words(accept)
     t.label('char_duel_decline_table').words(decline)
-    return w.render('format_characters.py', include_header=False), t.text()
+    return w.text(), t.text()
 
 
 def generate_duel_quotes(characters: list) -> tuple[str, str]:
@@ -187,7 +187,7 @@ def main():
         (TABLES_OUT, tables),
         (paths.generated('include/cdata/roster_en_bios.inc'), bios_text),
         (paths.generated('roster_en_bio_ptrs.S'), bio_ptrs),
-        (paths.generated('include/cdata/roster_en_duel_replies.inc'), replies_text),
+        (paths.generated('roster_en_duel_replies.S'), replies_text),
         (paths.generated('roster_en_duel_reply_ptrs.S'), reply_ptrs),
         (paths.generated('include/cdata/roster_en_duel_quotes.inc'), quotes_text),
         (paths.generated('roster_en_duel_quote_table.S'), quote_table),

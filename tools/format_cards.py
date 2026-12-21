@@ -21,14 +21,14 @@ import json
 import re
 import os
 
-from gxda import cards as _cards, paths, textcodec, types as _types
+from gxda import cards as _cards, cdata, paths, textcodec, types as _types
 from gxda.slug import unique_slugs
 from gxda.textcodec import gas_asciz
 
 GENERATED_DIR = paths.GENERATED_DIR
-NAMES_OUT  = paths.generated('card_names.S')
-NAMES_JP_OUT = paths.generated('card_names_jp.S')
-DESCS_OUT  = paths.generated('card_descriptions.S')
+NAMES_OUT  = paths.generated('c_src/card_names.c')
+NAMES_JP_OUT = paths.generated('c_src/card_names_jp.c')
+DESCS_OUT  = paths.generated('c_src/card_descriptions.c')
 STATS_OUT  = paths.generated('card_stats.S')
 ORDINALS_OUT = paths.generated('card_ordinals.S')
 PASSWORD_KEYS_OUT = paths.generated('card_password_keys.S')
@@ -197,56 +197,45 @@ def _make_slugs(cards: list, prefix: str) -> list[str]:
     return slugs
 
 
+def write_c_data(path: str, tool: str, data: cdata.CData) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(data.render(tool))
+
+
 def write_names(cards: list, path: str) -> None:
     slugs = _make_slugs(cards, 'card_name')
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(HEADER)
-        f.write('card_names:\n')
-        f.write('    .byte 0x00, 0x00\n')
-        for slug, card in zip(slugs, cards):
-            f.write(f'{slug}:\n')
-            f.write(f'    .asciz "{gas_text(card["name"])}"\n')
-            f.write('    .balign 2\n')
-        f.write('    .balign 8\n')
-        f.write('card_name_offsets:\n')
-        for slug in slugs:
-            f.write(f'    .word {slug} - card_names\n')
+    cd = cdata.CData().label('card_names').bytes([0, 0])
+    for slug, card in zip(slugs, cards):
+        cd.label(slug).asciz_text(card['name']).balign(2)
+    cd.balign(8).label('card_name_offsets')
+    base = cd.label_offset('card_names')
+    cd.words32(cd.label_offset(slug) - base for slug in slugs)
+    write_c_data(path, 'format_cards.py', cd)
 
 
 def write_names_jp(cards: list, path: str) -> None:
     """JP name offset table (1201 u32, dummy [0]) then the glyph pool."""
     slugs = _make_slugs(cards, 'card_name_jp')
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(HEADER)
-        f.write('card_name_offsets_jp:\n')
-        f.write('    .word 0\n')
-        for slug in slugs:
-            f.write(f'    .word {slug} - card_names_jp\n')
-        f.write('card_names_jp:\n')
-        f.write('    .hword 0\n')
-        for slug, card in zip(slugs, cards):
-            data = textcodec.encode_jp(card['name_jp'])
-            f.write(f'{slug}:   @ {card["name_jp"]}\n')
-            if data:
-                f.write(f'    .byte {", ".join(f"0x{b:02X}" for b in data)}\n')
-            f.write('    .hword 0\n')
+    strings = cdata.CData().label('card_names_jp').hwords16([0])
+    for slug, card in zip(slugs, cards):
+        strings.label(slug).bytes(textcodec.encode_jp(card['name_jp'])).hwords16([0])
+    base = strings.label_offset('card_names_jp')
+    cd = cdata.CData().label('card_name_offsets_jp').words32([0])
+    cd.words32(strings.label_offset(slug) - base for slug in slugs)
+    cd.append(strings)
+    write_c_data(path, 'format_cards.py', cd)
 
 
 def write_descriptions(cards: list, path: str) -> None:
     slugs = _make_slugs(cards, 'card_desc')
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(HEADER)
-        f.write('card_descriptions:\n')
-        f.write('    .byte 0x00, 0x00\n')
-        for slug, card in zip(slugs, cards):
-            f.write(f'{slug}:\n')
-            f.write(f'    .asciz "{gas_text(card["description"])}"\n')
-            f.write('    .balign 2\n')
-        f.write('    .balign 8\n')
-        f.write('card_desc_offsets:\n')
-        # f.write('    .word 0\n')          # dummy entry [0]
-        for slug in slugs:
-            f.write(f'    .word {slug} - card_descriptions\n')
+    cd = cdata.CData().label('card_descriptions').bytes([0, 0])
+    for slug, card in zip(slugs, cards):
+        cd.label(slug).asciz_text(card['description']).balign(2)
+    cd.balign(8).label('card_desc_offsets')
+    base = cd.label_offset('card_descriptions')
+    cd.words32(cd.label_offset(slug) - base for slug in slugs)
+    write_c_data(path, 'format_cards.py', cd)
 
 
 def write_card_art(cards: list, pal_path: str, bmp_path: str, subdir: str = 'cards') -> None:

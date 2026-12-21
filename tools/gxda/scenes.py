@@ -32,7 +32,7 @@ from gxda import jsonc, paths, pngio, rom
 LAYOUT = paths.LINKER_SCRIPT
 LAYOUT_PARTS = paths.layout_files()   # the linker script and the data sources
 TABLES_JSON = os.path.join(paths.DATA_DIR, 'scene_tables.jsonc')
-SCENE_LINE = re.compile(r'^\s*(?:\.include\s+"(\w+/[^"]+)\.S"\s*@|tmp/obj/(\w+/[^ (]+)\.o\(\.rom\)\s*/\*\s*@)'
+SCENE_LINE = re.compile(r'^\s*(?:\.include\s+"(\w+/[^"]+)\.S"\s*@|tmp/obj/(?!c/)(\w+/[^ (]+)\.o\(\.rom\)\s*/\*\s*@)'
                         r'\s*(0x[0-9A-Fa-f]+)(\s+8bpp)?', re.M)
 CATEGORIES = ('ui', 'fx', 'sprites', 'scenes')   # top folders left out of labels
 SCREEN_W = 32          # cells per screen row
