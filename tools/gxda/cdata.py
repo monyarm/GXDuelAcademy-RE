@@ -220,7 +220,10 @@ class CData:
             lines.append('};')
             lines.append('')
         aliases = []
+        empty_aliases = []
         if offsets:
+            last_canonical = None
+            last_off = 0
             for idx, off in enumerate(offsets):
                 end = offsets[idx + 1] if idx + 1 < len(offsets) else len(self._buf)
                 names = by_offset[off]
@@ -228,11 +231,17 @@ class CData:
                 aliases += [(a, canonical) for a in names[1:]]
                 data = self._buf[off:end]
                 if not data:
-                    # An empty label at the end of the stream: keep a zero-byte
-                    # alias target in a one-byte static array? Not used by our
-                    # data; reject so generators surface the layout issue.
-                    raise ValueError(f'empty data for label {canonical}')
-                if off in self._expr:
+                    if off == len(self._buf):
+                        if last_canonical is not None:
+                            base, delta = last_canonical, off - last_off
+                        elif off > 0:
+                            base, delta = anon_name, off
+                        else:
+                            raise ValueError(f'empty data for label {canonical}')
+                        empty_aliases.append((canonical, base, delta))
+                    else:
+                        raise ValueError(f'empty data for label {canonical}')
+                elif off in self._expr:
                     exprs = self._expr[off]
                     if 4 * len(exprs) != len(data):
                         raise ValueError(f'expression chunk {canonical} does not cover its data')
@@ -241,14 +250,20 @@ class CData:
                     lines.append(f'const u32 {canonical}[] = {{')
                     lines += [f'    {e},' for e in exprs]
                     lines.append('};')
+                    lines.append('')
+                    last_canonical, last_off = canonical, off
                 else:
                     lines.append(f'const u8 {canonical}[] = {{')
                     lines += _format_bytes(data)
                     lines.append('};')
-                lines.append('')
-        if aliases:
-            for alias, canonical in aliases:
-                lines.append(f'asm(".globl {alias}\\n.set {alias}, {canonical}");')
+                    lines.append('')
+                    last_canonical, last_off = canonical, off
+        for alias, canonical in aliases:
+            lines.append(f'asm(".globl {alias}\\n.set {alias}, {canonical}");')
+        for alias, base, delta in empty_aliases:
+            target = base + (f' + {delta}' if delta else '')
+            lines.append(f'asm(".globl {alias}\\n.set {alias}, {target}");')
+        if aliases or empty_aliases:
             lines.append('')
         if not include_header and len(lines) == 1:
             return ''
@@ -283,6 +298,18 @@ def emit_entry(cd: CData, entry: dict) -> None:
         cd.balign(2)
     elif key == 'ascii':
         cd.ascii_raw(value)
+    elif key == 'sjis_codes':
+        for ch in value:
+            raw = ch.encode('shift_jis')
+            assert len(raw) == 2, ch
+            cd.bytes([raw[1], raw[0]])
+    elif key == 'rgb':
+        cd.hwords16([(r & 31) | ((g & 31) << 5) | ((b & 31) << 10) for r, g, b in value])
+    elif key == 'obj_frame':
+        cd.words32([value])
+    elif key == 'obj_piece':
+        tile, x, y, shape, size = value
+        cd.bytes([tile, (y << 4) | x]).hwords16([(shape << 14) | (size << 6)])
     elif key == 'bytes':
         cd.bytes(value)
     elif key == 'hwords':

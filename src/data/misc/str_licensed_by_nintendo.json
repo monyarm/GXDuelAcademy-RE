@@ -1,0 +1,84 @@
+{
+ "domain": "str_licensed_by_nintendo",
+ "entries": [
+  {
+   "label": "str_licensed_by_nintendo"
+  },
+  {
+   "asciz": "LICENSED BY NINTENDO"
+  },
+  {
+   "label": "L_0817D5F3A"
+  },
+  {
+   "hwords": [
+    0
+   ]
+  },
+  {
+   "words": [
+    0
+   ]
+  },
+  {
+   "label": "table_17D5F40"
+  },
+  {
+   "words": [
+    1073741824,
+    4294918208,
+    4227072,
+    4294918272,
+    2155905088,
+    1086324864,
+    4294967295,
+    12615872
+   ]
+  },
+  {
+   "label": "quote_none"
+  },
+  {
+   "asciz": ""
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_fmt_color_6"
+  },
+  {
+   "asciz": "@6"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_fmt_color_7"
+  },
+  {
+   "asciz": "@7"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_fmt_color_5"
+  },
+  {
+   "asciz": "@5"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_fmt_color_2"
+  },
+  {
+   "asciz": "@2"
+  },
+  {
+   "balign": 4
+  }
+ ]
+}

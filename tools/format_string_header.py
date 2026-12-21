@@ -39,6 +39,9 @@ def strings() -> dict:
         path = os.path.join(paths.DATA_DIR, stem + '.json')
         if os.path.exists(path):
             _json_strings(out, stem, json.load(open(path, encoding='utf-8'))['entries'])
+    for f in sorted(glob.glob(os.path.join(paths.DATA_DIR, 'misc', '*.json'))):
+        stem = os.path.splitext(os.path.basename(f))[0]
+        _json_strings(out, stem, json.load(open(f, encoding='utf-8'))['entries'])
     return out
 
 

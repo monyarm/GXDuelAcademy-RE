@@ -99,6 +99,10 @@ C_S_FILES += $(GENERATED_ASM_DIR)/c/tokens_jp.s $(GENERATED_ASM_DIR)/c/lessons.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/event_text.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/text/debug_strings.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/text/duelist_names.s
+C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/L_0817D7B06.s
+C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/table_17D7A44.s
+C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/str_licensed_by_nintendo.s
+C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/table_17EDD44.s
 C_S_FILES += $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(GENERATED_ASM_DIR)/c/math_tables.s $(GENERATED_ASM_DIR)/c/toupper_table.s $(GENERATED_ASM_DIR)/c/mask_bit_lists.s $(GENERATED_ASM_DIR)/c/npc_schedules.s
 # The game code matches old_agbcc.  A file whose first line is `// compiler: agbcc` (the sound
 # library) is built with pret's newer agbcc, `// compiler: agbcc_arm` with its ARM-mode build
@@ -123,6 +127,9 @@ $(GENERATED_ASM_DIR)/c/%.s: $(GENERATED_ASM_DIR)/c_src/%.c | $(TYPES_H) $(ENUM_H
 
 $(GENERATED_ASM_DIR)/c_src/%.c: $(STAMP_DIR)/format_%.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+$(GENERATED_ASM_DIR)/c_src/data/rom/%.c: $(DATA_DIR)/misc/%.json tools/format_data_file.py tools/gxda/cdata.py
+	@mkdir -p $(@D)
+	python3 tools/format_data_file.py $< $@
 $(GENERATED_ASM_DIR)/c_src/pda_markers7.c $(GENERATED_ASM_DIR)/c_src/pda_markers8.c: $(STAMP_DIR)/format_pda_points.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 $(GENERATED_ASM_DIR)/c_src/related_cards.c $(GENERATED_ASM_DIR)/c_src/fusions.c $(GENERATED_ASM_DIR)/c_src/rituals.c $(GENERATED_ASM_DIR)/c_src/upkeep_costs.c $(GENERATED_ASM_DIR)/c_src/card_stat_text.c $(GENERATED_ASM_DIR)/c_src/same_name_cards.c $(GENERATED_ASM_DIR)/c_src/union_partners.c $(GENERATED_ASM_DIR)/c_src/ai_special_bank.c $(GENERATED_ASM_DIR)/c_src/contact_fusions.c $(GENERATED_ASM_DIR)/c_src/banlist.c $(GENERATED_ASM_DIR)/c_src/password_costs.c : $(STAMP_DIR)/card_tables.stamp
@@ -656,11 +663,12 @@ ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h p
 # extern declarations of the str_ text labels with each string's text, one header per source
 # (include/strings/<source>.h; tools/format_string_header.py)
 STRING_SOURCES := $(shell grep -rlE '^str_' $(ASM_DIR)/data 2>/dev/null)
-STRING_JSON_SOURCES := $(wildcard $(DATA_DIR)/strings/*.json) $(DATA_DIR)/debug_strings.json $(DATA_DIR)/duelist_names.json
+STRING_JSON_SOURCES := $(wildcard $(DATA_DIR)/strings/*.json) $(DATA_DIR)/debug_strings.json $(DATA_DIR)/duelist_names.json $(wildcard $(DATA_DIR)/misc/*.json)
 STRING_HEADERS := $(patsubst %.S,$(GENERATED_ASM_DIR)/include/strings/%.h,$(notdir $(STRING_SOURCES))) \
                   $(GENERATED_ASM_DIR)/include/strings/system_string.h \
                   $(GENERATED_ASM_DIR)/include/strings/debug_strings.h \
-                  $(GENERATED_ASM_DIR)/include/strings/duelist_names.h
+                  $(GENERATED_ASM_DIR)/include/strings/duelist_names.h \
+                  $(GENERATED_ASM_DIR)/include/strings/str_licensed_by_nintendo.h
 $(STAMP_DIR)/string_headers.stamp: tools/format_string_header.py $(STRING_SOURCES) $(STRING_JSON_SOURCES)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/format_string_header.py
