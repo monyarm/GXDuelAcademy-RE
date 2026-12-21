@@ -1,0 +1,1590 @@
+{
+ "domain": "duel_prompts",
+ "entries": [
+  {
+   "label": "system_strings"
+  },
+  {
+   "asciz": "reserved."
+  },
+  {
+   "label": "str_you_must_offer_1_monster_to_summon_this"
+  },
+  {
+   "asciz": "You must offer 1 monster to summon this monster.  Will you summon?"
+  },
+  {
+   "label": "str_you_must_offer_2_monsters_to_summon_this"
+  },
+  {
+   "asciz": "You must offer 2 monsters to summon this monster.  Will you summon?"
+  },
+  {
+   "label": "str_select_1st_monster_to_offer_as_a_tribute"
+  },
+  {
+   "asciz": "Select 1st monster to offer as a Tribute."
+  },
+  {
+   "label": "str_select_2nd_monster_to_offer_as_a_tribute"
+  },
+  {
+   "asciz": "Select 2nd monster to offer as a Tribute."
+  },
+  {
+   "label": "str_select_monster_to_offer_as_a_tribute"
+  },
+  {
+   "asciz": "Select monster to offer as a Tribute."
+  },
+  {
+   "label": "str_will_you_surrender"
+  },
+  {
+   "asciz": "Will you surrender?"
+  },
+  {
+   "label": "str_the_effect_of_5_s_7_has_activated_will_y"
+  },
+  {
+   "asciz": "The effect of @5%s@7 has activated.  Will you chain?"
+  },
+  {
+   "label": "str_5_s_7_has_activated_will_you_chain"
+  },
+  {
+   "asciz": "@5%s@7 has activated.  Will you chain?"
+  },
+  {
+   "label": "str_target_is_incorrect"
+  },
+  {
+   "asciz": "Target is incorrect."
+  },
+  {
+   "label": "str_select_up_to_6_d_7_cards_in_the_list_to_2"
+  },
+  {
+   "asciz": "Select up to @6%d@7 cards in the list to add to your hand from the Graveyard."
+  },
+  {
+   "label": "str_select_6_d_7_cards_in_the_list_to_add_to"
+  },
+  {
+   "asciz": "Select @6%d@7 cards in the list to add to your hand from the Graveyard."
+  },
+  {
+   "label": "str_select_spell_card_to_discard_from_your_h"
+  },
+  {
+   "asciz": "Select Spell Card to discard from your hand."
+  },
+  {
+   "label": "str_will_you_special_summon_5_s_7_to_the_fie"
+  },
+  {
+   "asciz": "Will you Special Summon @5%s@7 to the field?"
+  },
+  {
+   "label": "str_your_opponent_has_special_summoned_5_s_7"
+  },
+  {
+   "asciz": "Your opponent has Special Summoned @5%s@7.  Will you Special Summon a monster from the Graveyard?"
+  },
+  {
+   "label": "str_select_2_spell_cards_in_your_hand_to_dis"
+  },
+  {
+   "asciz": "Select 2 Spell Cards in your hand to discard to the Graveyard."
+  },
+  {
+   "label": "str_select_5_s_7_monster_in_your_hand_to_dis"
+  },
+  {
+   "asciz": "Select @5%s@7 monster in your hand to discard to the Graveyard."
+  },
+  {
+   "label": "str_select_5_s_7_monster_with_6_d_7_or_fewer"
+  },
+  {
+   "asciz": "Select @5%s@7 monster with @6%d@7-or-fewer ATK to offer."
+  },
+  {
+   "label": "str_select_5_s_7_monster_with_6_d_7_or_great"
+  },
+  {
+   "asciz": "Select @5%s@7 monster with @6%d@7-or-greater ATK to offer."
+  },
+  {
+   "label": "str_select_5_s_7_to_offer"
+  },
+  {
+   "asciz": "Select @5%s@7 to offer."
+  },
+  {
+   "label": "str_select_spell_card_in_your_deck_to_discar"
+  },
+  {
+   "asciz": "Select Spell Card in your Deck to discard to the Graveyard."
+  },
+  {
+   "label": "str_there_are_no_cards_in_your_deck_that_you"
+  },
+  {
+   "asciz": "There are no cards in your Deck that you can add to your hand."
+  },
+  {
+   "label": "str_there_is_no_card_you_can_special_summon"
+  },
+  {
+   "asciz": "There is no card you can Special Summon."
+  },
+  {
+   "label": "str_5_s_7_has_been_sent_to_the_graveyard_wil_2"
+  },
+  {
+   "asciz": "@5%s@7 has been sent to the Graveyard.  Will you offer to put the card in your Deck?"
+  },
+  {
+   "label": "str_5_s_7_has_been_sent_to_the_graveyard_wil"
+  },
+  {
+   "asciz": "@5%s@7 has been sent to the Graveyard.  Will you pay @6%d@7 LP to put the card in your Deck?"
+  },
+  {
+   "label": "str_select_monster_in_the_list_to_special_su_3"
+  },
+  {
+   "asciz": "Select monster in the list to Special Summon."
+  },
+  {
+   "label": "str_select_monster_in_the_list_to_special_su_2"
+  },
+  {
+   "asciz": "Select monster in the list to Special Summon from the Fusion Deck."
+  },
+  {
+   "label": "str_select_monster_in_the_list_to_discard_to"
+  },
+  {
+   "asciz": "Select monster in the list to discard to the Graveyard from the Fusion Deck."
+  },
+  {
+   "label": "str_will_you_add_5_s_7_to_your_hand_from_the"
+  },
+  {
+   "asciz": "Will you add @5%s@7 to your hand from the Deck?"
+  },
+  {
+   "label": "str_will_you_pay_6_d_7_lp"
+  },
+  {
+   "asciz": "Will you pay @6%d@7 LP?"
+  },
+  {
+   "label": "str_will_you_place_a_card_in_your_hand_at_th"
+  },
+  {
+   "asciz": "Will you place a card in your hand at the bottom of the Deck?"
+  },
+  {
+   "label": "str_select_6_d_7_cards_in_your_hand_to_retur"
+  },
+  {
+   "asciz": "Select @6%d@7 cards in your hand to return to the Deck."
+  },
+  {
+   "label": "str_select_6_d_7_cards_in_the_list_to_return"
+  },
+  {
+   "asciz": "Select @6%d@7 cards in the list to return to the Deck."
+  },
+  {
+   "label": "str_select_card_in_the_list_and_remove_6_d_7"
+  },
+  {
+   "asciz": "Select card in the list and remove @6%d@7 Spell Counters."
+  },
+  {
+   "label": "str_will_you_special_summon_5_s_7_monster_to"
+  },
+  {
+   "asciz": "Will you Special Summon @5%s@7 monster to the field?"
+  },
+  {
+   "label": "str_will_you_special_summon_another_monster"
+  },
+  {
+   "asciz": "Will you Special Summon another monster?"
+  },
+  {
+   "label": "str_select_5_s_7_monster_to_special_summon_f"
+  },
+  {
+   "asciz": "Select @5%s@7 monster to Special Summon from the hand."
+  },
+  {
+   "label": "str_select_card_in_the_list_to_remove_from_t"
+  },
+  {
+   "asciz": "Select card in the list to remove from the Graveyard. "
+  },
+  {
+   "label": "str_select_up_to_6_d_7_cards_in_the_list_to"
+  },
+  {
+   "asciz": "Select up to @6%d@7 cards in the list to remove from the Graveyard. "
+  },
+  {
+   "label": "str_you_cannot_special_summon_5_s_7_because"
+  },
+  {
+   "asciz": "You cannot Special Summon @5%s@7 because there is no open space on your field.  You must select at least 1 space on your field."
+  },
+  {
+   "label": "str_will_you_discard_a_monster_card_in_your"
+  },
+  {
+   "asciz": "Will you discard a Monster Card in your hand to the Graveyard?"
+  },
+  {
+   "label": "str_select_monster_card_in_your_hand_to_disc"
+  },
+  {
+   "asciz": "Select Monster Card in your hand to discard."
+  },
+  {
+   "label": "str_there_are_several_face_up_attack_positio"
+  },
+  {
+   "asciz": "There are several face-up Attack Position monsters with @6%d@7 ATK.  Select which monster to destroy."
+  },
+  {
+   "label": "str_there_are_several_face_up_monsters_with_2"
+  },
+  {
+   "asciz": "There are several face-up monsters with @6%d@7 DEF on your opponent's field.  Select which monster to destroy."
+  },
+  {
+   "label": "str_there_are_several_face_up_monsters_with"
+  },
+  {
+   "asciz": "There are several face-up monsters with @6%d@7 ATK.  Select which monster to destroy."
+  },
+  {
+   "label": "str_select_5_s_7_as_a_target"
+  },
+  {
+   "asciz": "Select @5%s@7 as a target."
+  },
+  {
+   "label": "str_select_5_cards_in_the_deck"
+  },
+  {
+   "asciz": "Select 5 cards in the Deck."
+  },
+  {
+   "label": "str_will_you_special_summon_a_monster_to_the"
+  },
+  {
+   "asciz": "Will you Special Summon a monster to the Field?"
+  },
+  {
+   "label": "str_select_1_5_s_7_in_the_list_to_add_to_you"
+  },
+  {
+   "asciz": "Select 1 @5%s@7 in the list to add to your hand."
+  },
+  {
+   "label": "str_will_you_add_a_ritual_monster_card_from"
+  },
+  {
+   "asciz": "Will you add a Ritual Monster Card from your Deck to your hand?"
+  },
+  {
+   "label": "str_will_you_add_a_ritual_spell_card_from_yo"
+  },
+  {
+   "asciz": "Will you add a Ritual Spell Card from your Deck to your hand?"
+  },
+  {
+   "label": "str_select_card_in_the_list_to_add_to_your_h"
+  },
+  {
+   "asciz": "Select card in the list to add to your hand from your Deck."
+  },
+  {
+   "label": "str_will_you_set_5_s_7_on_the_field"
+  },
+  {
+   "asciz": "Will you Set @5%s@7 on the Field?"
+  },
+  {
+   "label": "str_select_5_s_7_monster_to_offer"
+  },
+  {
+   "asciz": "Select @5%s@7 monster to offer."
+  },
+  {
+   "asciz": "You were unable to draw a Normal Monster."
+  },
+  {
+   "label": "str_select_monster_card_to_add_to_your_hand"
+  },
+  {
+   "asciz": "Select Monster Card to add to your hand."
+  },
+  {
+   "label": "str_select_heads_or_tails"
+  },
+  {
+   "asciz": "Select heads or tails."
+  },
+  {
+   "bytes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "str_will_you_pay_6_d_7_lp_to_special_summon"
+  },
+  {
+   "asciz": "Will you pay @6%d@7 LP to Special Summon @5%s@7?"
+  },
+  {
+   "label": "str_will_you_pay_6_d_7_lp_to_increase_the_at"
+  },
+  {
+   "asciz": "Will you pay @6%d@7 LP to increase the ATK of @5%s@7?"
+  },
+  {
+   "label": "str_will_you_set_a_monster_on_the_field"
+  },
+  {
+   "asciz": "Will you Set a monster on the Field?"
+  },
+  {
+   "label": "str_will_you_set_a_spell_or_trap_card_from_y"
+  },
+  {
+   "asciz": "Will you Set a Spell or Trap Card from your hand on the Field?"
+  },
+  {
+   "label": "str_select_card_in_the_list_to_set_on_the_fi"
+  },
+  {
+   "asciz": "Select card in the list to Set on the Field."
+  },
+  {
+   "label": "str_will_you_add_1_5_s_7_from_your_deck_to_y"
+  },
+  {
+   "asciz": "Will you add 1 @5%s@7 from your Deck to your hand?"
+  },
+  {
+   "label": "str_you_did_not_select_a_correct_offering_to"
+  },
+  {
+   "asciz": "You did not select a correct offering to Special Summon @5%s@7.  Select at least 1 from the Field."
+  },
+  {
+   "label": "str_select_monster_to_equip_5_s_7"
+  },
+  {
+   "asciz": "Select monster to equip @5%s@7."
+  },
+  {
+   "label": "str_select_opponent_s_monster_to_switch_atk"
+  },
+  {
+   "asciz": "Select opponent's monster to switch ATK/DEF."
+  },
+  {
+   "label": "str_select_monster_to_change_position"
+  },
+  {
+   "asciz": "Select monster to change position."
+  },
+  {
+   "label": "str_will_you_add_5_s_7_card_from_your_gravey"
+  },
+  {
+   "asciz": "Will you add @5%s@7 card from your Graveyard to your hand?"
+  },
+  {
+   "label": "str_will_you_place_5_s_7_on_top_of_your_deck"
+  },
+  {
+   "asciz": "Will you place @5%s@7 on top of your Deck?"
+  },
+  {
+   "label": "str_select_1_monster_in_the_list_to_remove_f"
+  },
+  {
+   "asciz": "Select 1 monster in the list to remove from the Graveyard."
+  },
+  {
+   "label": "str_select_monster_card_in_your_hand"
+  },
+  {
+   "asciz": "Select Monster Card in your hand."
+  },
+  {
+   "label": "str_select_1_spell_trap_card_in_your_hand"
+  },
+  {
+   "asciz": "Select 1 Spell/Trap Card in your hand."
+  },
+  {
+   "label": "str_select_another_spell_trap_card_in_your_h"
+  },
+  {
+   "asciz": "Select another Spell/Trap Card in your hand."
+  },
+  {
+   "label": "str_select_monster_to_return_to_the_deck"
+  },
+  {
+   "asciz": "Select monster to return to the Deck."
+  },
+  {
+   "label": "str_select_spell_card_to_return_to_the_deck"
+  },
+  {
+   "asciz": "Select Spell Card to return to the Deck."
+  },
+  {
+   "label": "str_will_you_remove_a_monster_from_your_oppo"
+  },
+  {
+   "asciz": "Will you remove a monster from your opponent's Graveyard?"
+  },
+  {
+   "label": "str_will_you_add_a_spell_card_from_your_deck"
+  },
+  {
+   "asciz": "Will you add a Spell Card from your Deck to your hand?"
+  },
+  {
+   "label": "str_select_your_monster_to_offer"
+  },
+  {
+   "asciz": "Select your monster to offer."
+  },
+  {
+   "label": "str_select_card_in_the_list_to_discard_from"
+  },
+  {
+   "asciz": "Select card in the list to discard from your opponent's hand to the Graveyard."
+  },
+  {
+   "label": "str_select_card_in_the_list_to_return_from_y"
+  },
+  {
+   "asciz": "Select card in the list to return from your opponent's hand to the Deck."
+  },
+  {
+   "label": "str_select_spell_card_in_the_list_to_add_to"
+  },
+  {
+   "asciz": "Select Spell Card in the list to add to your hand."
+  },
+  {
+   "label": "str_select_opponent_s_face_up_monster_to_cha"
+  },
+  {
+   "asciz": "Select opponent's face-up monster to change position."
+  },
+  {
+   "label": "str_will_you_change_the_position_of_your_opp"
+  },
+  {
+   "asciz": "Will you change the position of your opponent's face-up monster?"
+  },
+  {
+   "label": "str_will_you_special_summon_a_fusion_materia"
+  },
+  {
+   "asciz": "Will you Special Summon a Fusion-Material Monster to the field?"
+  },
+  {
+   "label": "str_select_removed_card_in_the_list_to_retur"
+  },
+  {
+   "asciz": "Select removed card in the list to return to the Graveyard."
+  },
+  {
+   "label": "str_select_fusion_monster_in_the_list_to_spe"
+  },
+  {
+   "asciz": "Select Fusion Monster in the list to Special Summon."
+  },
+  {
+   "label": "str_select_6_d_7_monsters_in_the_list_to_use"
+  },
+  {
+   "asciz": "Select @6%d@7 monsters in the list to use as Fusion-Material."
+  },
+  {
+   "label": "str_incorrect_fusion_material_for_5_s_7_sele"
+  },
+  {
+   "asciz": "Incorrect Fusion-Material for @5%s@7.  Select correct Fusion-Material Monsters."
+  },
+  {
+   "label": "str_select_target_card_from_list"
+  },
+  {
+   "asciz": "Select target card from list."
+  },
+  {
+   "label": "str_select_trap_card_to_destroy"
+  },
+  {
+   "asciz": "Select Trap Card to destroy."
+  },
+  {
+   "label": "str_select_trap_card_in_the_list_to_add_to_y"
+  },
+  {
+   "asciz": "Select Trap Card in the list to add to your hand."
+  },
+  {
+   "label": "str_select_opponent_s_monster_to_return_to_t"
+  },
+  {
+   "asciz": "Select opponent's monster to return to the hand."
+  },
+  {
+   "label": "str_select_opponent_s_monster_to_destroy"
+  },
+  {
+   "asciz": "Select opponent's monster to destroy."
+  },
+  {
+   "label": "str_select_opponent_s_monster_to_absorb"
+  },
+  {
+   "asciz": "Select opponent's monster to absorb."
+  },
+  {
+   "label": "str_select_opponent_s_monster_as_a_target"
+  },
+  {
+   "asciz": "Select opponent's monster as a target."
+  },
+  {
+   "label": "str_select_monster_to_equip"
+  },
+  {
+   "asciz": "Select monster to equip."
+  },
+  {
+   "label": "str_select_opponent_s_monster_to_switch_to_a"
+  },
+  {
+   "asciz": "Select opponent's monster to switch to Attack Position."
+  },
+  {
+   "label": "str_select_2_fusion_material_monsters_in_the"
+  },
+  {
+   "asciz": "Select 2 Fusion-Material Monsters in the list to add to your hand."
+  },
+  {
+   "label": "str_that_monster_is_not_required_to_special"
+  },
+  {
+   "asciz": "That monster is not required to Special Summon @5%s@7.  Select correct monster."
+  },
+  {
+   "label": "str_select_1_card_on_opponent_s_field_to_ret"
+  },
+  {
+   "asciz": "Select 1 card on opponent's field to return to the Deck."
+  },
+  {
+   "label": "str_select_card_on_the_field_to_destroy"
+  },
+  {
+   "asciz": "Select card on the field to destroy."
+  },
+  {
+   "label": "str_select_spell_card_to_destroy"
+  },
+  {
+   "asciz": "Select Spell Card to destroy."
+  },
+  {
+   "label": "str_select_5_s_7_monster_to_destroy"
+  },
+  {
+   "asciz": "Select @5%s@7 monster to destroy."
+  },
+  {
+   "label": "str_select_monster_to_destroy"
+  },
+  {
+   "asciz": "Select monster to destroy."
+  },
+  {
+   "label": "str_select_monster_to_return_to_the_hand"
+  },
+  {
+   "asciz": "Select monster to return to the hand."
+  },
+  {
+   "label": "str_select_1_monster_as_a_target"
+  },
+  {
+   "asciz": "Select 1 monster as a target."
+  },
+  {
+   "label": "str_select_1_opponent_s_face_down_card_as_a"
+  },
+  {
+   "asciz": "Select 1 opponent's face-down card as a target."
+  },
+  {
+   "label": "str_select_1st_card_to_destroy"
+  },
+  {
+   "asciz": "Select 1st card to destroy."
+  },
+  {
+   "label": "str_select_2nd_card_to_destroy"
+  },
+  {
+   "asciz": "Select 2nd card to destroy."
+  },
+  {
+   "label": "str_will_you_return_a_monster_to_the_hand"
+  },
+  {
+   "asciz": "Will you return a monster to the hand?"
+  },
+  {
+   "label": "str_start_to_calculate_battle_damage"
+  },
+  {
+   "asciz": "Start to calculate battle damage."
+  },
+  {
+   "label": "str_will_you_return_another_monster_to_the_h"
+  },
+  {
+   "asciz": "Will you return another monster to the hand?"
+  },
+  {
+   "label": "str_select_2nd_monster_to_destroy"
+  },
+  {
+   "asciz": "Select 2nd monster to destroy."
+  },
+  {
+   "label": "str_select_and_gain_control_of_1_opponent_s_2"
+  },
+  {
+   "asciz": "Select and gain control of 1 opponent's monster."
+  },
+  {
+   "label": "str_select_and_gain_control_of_1_opponent_s"
+  },
+  {
+   "asciz": "Select and gain control of 1 opponent's face-up monster."
+  },
+  {
+   "label": "str_select_your_monster_to_equip"
+  },
+  {
+   "asciz": "Select your monster to equip."
+  },
+  {
+   "label": "str_select_1_face_down_defense_position_mons"
+  },
+  {
+   "asciz": "Select 1 face-down Defense Position monster to destroy."
+  },
+  {
+   "label": "str_you_must_remove_6_d_7_spell_counters_to"
+  },
+  {
+   "asciz": "You must remove @6%d@7 Spell Counters to destroy this monster.  OK?"
+  },
+  {
+   "label": "str_put_spell_counter_on_the_card"
+  },
+  {
+   "asciz": "Put Spell Counter on the card?"
+  },
+  {
+   "label": "str_select_1_of_your_monsters_to_recover"
+  },
+  {
+   "asciz": "Select 1 of your monsters to recover."
+  },
+  {
+   "label": "str_select_1_of_your_monsters_to_remove"
+  },
+  {
+   "asciz": "Select 1 of your monsters to remove."
+  },
+  {
+   "label": "str_which_points_will_you_increase_by_700"
+  },
+  {
+   "asciz": "Which points will you increase by 700?"
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_select_1_face_up_trap_card_to_destroy"
+  },
+  {
+   "asciz": "Select 1 face-up Trap Card to destroy."
+  },
+  {
+   "label": "str_select_your_1st_monster"
+  },
+  {
+   "asciz": "Select your 1st monster."
+  },
+  {
+   "label": "str_select_your_2nd_monster"
+  },
+  {
+   "asciz": "Select your 2nd monster."
+  },
+  {
+   "label": "str_will_you_remove_this_card_5_s_7_and_your"
+  },
+  {
+   "asciz": "Will you remove this card @5%s@7 and your opponent's monster @5%s@7?"
+  },
+  {
+   "label": "str_select_monster_to_increase_atk"
+  },
+  {
+   "asciz": "Select monster to increase ATK."
+  },
+  {
+   "label": "str_select_monster_to_increase_def"
+  },
+  {
+   "asciz": "Select monster to increase DEF."
+  },
+  {
+   "label": "str_select_monster_to_decrease_def"
+  },
+  {
+   "asciz": "Select monster to decrease DEF."
+  },
+  {
+   "label": "str_select_opponent_s_monster_to_switch_to_d"
+  },
+  {
+   "asciz": "Select opponent's monster to switch to Defense Position."
+  },
+  {
+   "label": "str_select_monster_to_turn_face_down"
+  },
+  {
+   "asciz": "Select monster to turn face-down."
+  },
+  {
+   "label": "str_select_5_s_7_to_switch_to_defense_positi"
+  },
+  {
+   "asciz": "Select @5%s@7 to switch to Defense Position."
+  },
+  {
+   "label": "str_select_equip_card_to_switch"
+  },
+  {
+   "asciz": "Select Equip Card to switch."
+  },
+  {
+   "label": "str_select_monster_to_switch_5_s_7_to"
+  },
+  {
+   "asciz": "Select monster to switch @5%s@7 to."
+  },
+  {
+   "label": "str_select_spell_trap_card_to_destroy"
+  },
+  {
+   "asciz": "Select Spell/Trap Card to destroy."
+  },
+  {
+   "label": "str_select_opponent_s_spell_trap_card_to_des"
+  },
+  {
+   "asciz": "Select opponent's Spell/Trap Card to destroy."
+  },
+  {
+   "label": "str_select_face_down_monster_to_remove"
+  },
+  {
+   "asciz": "Select face-down monster to remove."
+  },
+  {
+   "label": "str_select_face_down_spell_trap_card_to_remo"
+  },
+  {
+   "asciz": "Select face-down Spell/Trap Card to remove."
+  },
+  {
+   "label": "str_select_1_opponent_s_monster_to_switch_co"
+  },
+  {
+   "asciz": "Select 1 opponent's monster to switch control with."
+  },
+  {
+   "label": "str_select_monster_to_halve_its_atk"
+  },
+  {
+   "asciz": "Select monster to halve its ATK."
+  },
+  {
+   "label": "str_select_2_cards_in_the_list_to_add_to_you"
+  },
+  {
+   "asciz": "Select 2 cards in the list to add to your hand."
+  },
+  {
+   "label": "str_select_card_to_put_spell_counter_on"
+  },
+  {
+   "asciz": "Select card to put Spell Counter on."
+  },
+  {
+   "label": "str_select_opponent_s_monster_to_offer_2"
+  },
+  {
+   "asciz": "Select opponent's monster to offer."
+  },
+  {
+   "label": "str_select_face_up_5_s_7_or_5_s_7_monster_on"
+  },
+  {
+   "asciz": "Select face-up @5%s@7 or @5%s@7 monster on your field."
+  },
+  {
+   "asciz": "Select opponent's @5%s@7 monster to gain control of."
+  },
+  {
+   "label": "str_select_6_d_7_cards_in_the_list"
+  },
+  {
+   "asciz": "Select @6%d@7 cards in the list."
+  },
+  {
+   "label": "str_select_6_d_7_of_your_opponent_s_cards_in"
+  },
+  {
+   "asciz": "Select @6%d@7 of your opponent's cards in the list to send to the Graveyard."
+  },
+  {
+   "label": "str_select_monster_to_switch_to_face_down_de"
+  },
+  {
+   "asciz": "Select monster to switch to face-down Defense Position."
+  },
+  {
+   "label": "str_select_another_monster_to_offer"
+  },
+  {
+   "asciz": "Select another monster to offer."
+  },
+  {
+   "label": "str_select_6_d_7_monsters_to_remove_from_the"
+  },
+  {
+   "asciz": "Select @6%d@7 monsters to remove from the Graveyard."
+  },
+  {
+   "label": "str_there_are_6_d_7_remaining"
+  },
+  {
+   "asciz": "There are @6%d@7 remaining."
+  },
+  {
+   "asciz": "Select opponent's Spell/Trap Card to return to the hand."
+  },
+  {
+   "label": "str_select_trap_card_to_activate_by_force"
+  },
+  {
+   "asciz": "Select Trap Card to activate by force."
+  },
+  {
+   "label": "str_select_fusion_monster_to_return_to_the_d"
+  },
+  {
+   "asciz": "Select Fusion Monster to return to the Deck."
+  },
+  {
+   "label": "str_you_summoned_a_monster"
+  },
+  {
+   "asciz": "You Summoned a monster."
+  },
+  {
+   "label": "str_your_opponent_summoned_a_monster"
+  },
+  {
+   "asciz": "Your opponent Summoned a monster."
+  },
+  {
+   "label": "str_you_flip_summoned_a_monster"
+  },
+  {
+   "asciz": "You Flip Summoned a monster."
+  },
+  {
+   "label": "str_your_opponent_flip_summoned_a_monster"
+  },
+  {
+   "asciz": "Your opponent Flip Summoned a monster."
+  },
+  {
+   "label": "str_you_special_summoned_a_monster"
+  },
+  {
+   "asciz": "You Special Summoned a monster."
+  },
+  {
+   "label": "str_your_opponent_special_summoned_a_monster"
+  },
+  {
+   "asciz": "Your opponent Special Summoned a monster."
+  },
+  {
+   "label": "str_you_he_set_a_monster"
+  },
+  {
+   "asciz": "You he Set a monster."
+  },
+  {
+   "label": "str_your_opponent_set_a_monster"
+  },
+  {
+   "asciz": "Your opponent Set a monster."
+  },
+  {
+   "label": "str_the_target_of_attack_is_5_s_7_6_d_7_atk"
+  },
+  {
+   "asciz": "The target of attack is @5%s@7 (@6%d@7 ATK/@6%d@7 DEF)."
+  },
+  {
+   "label": "str_monster_has_switched_position"
+  },
+  {
+   "asciz": "Monster has switched position."
+  },
+  {
+   "asciz": "Monster Flipped face-up."
+  },
+  {
+   "asciz": "Control of monster transferred."
+  },
+  {
+   "label": "L_0801469B00"
+  },
+  {
+   "asciz": "Reverse Effect activated as the result of battle."
+  },
+  {
+   "label": "str_you_declared_an_attack"
+  },
+  {
+   "asciz": "You declared an attack."
+  },
+  {
+   "label": "str_your_opponent_declared_an_attack"
+  },
+  {
+   "asciz": "Your opponent declared an attack."
+  },
+  {
+   "label": "str_a_monster_was_destroyed_in_battle"
+  },
+  {
+   "asciz": "A monster was destroyed in battle."
+  },
+  {
+   "label": "str_you_received_battle_damage"
+  },
+  {
+   "asciz": "You received battle damage."
+  },
+  {
+   "asciz": "You dealt battle damage to your opponent."
+  },
+  {
+   "asciz": "You have received Counter Damage as a result of battle."
+  },
+  {
+   "asciz": "Your opponent has received Counter Damage as a result of battle."
+  },
+  {
+   "label": "str_you_received_damage"
+  },
+  {
+   "asciz": "You received damage."
+  },
+  {
+   "asciz": "You dealt damage to your opponent."
+  },
+  {
+   "asciz": "Spell Card destroyed."
+  },
+  {
+   "asciz": "Trap Card destroyed."
+  },
+  {
+   "asciz": "A Continuous Trap Card has been played."
+  },
+  {
+   "asciz": "A Continuous Spell Card has been played."
+  },
+  {
+   "asciz": "Field Spell has been used."
+  },
+  {
+   "label": "str_the_equip_card_has_equipped_on_the_monst"
+  },
+  {
+   "asciz": "The Equip Card has equipped on the monster."
+  },
+  {
+   "label": "str_select_5_s_7_to_remove_from_the_field"
+  },
+  {
+   "asciz": "Select @5%s@7 to remove from the field."
+  },
+  {
+   "label": "str_will_you_draw_a_card"
+  },
+  {
+   "asciz": "Will you draw a card?"
+  },
+  {
+   "asciz": "A monster has been returned from the field to the hand."
+  },
+  {
+   "asciz": "A card has been sent from the Deck to the Graveyard."
+  },
+  {
+   "asciz": "Discarded."
+  },
+  {
+   "asciz": "Opponent has discarded."
+  },
+  {
+   "label": "str_card_was_sent_to_the_graveyard"
+  },
+  {
+   "asciz": "Card was sent to the Graveyard."
+  },
+  {
+   "label": "str_activate_the_effect_of_spell_trap_effect"
+  },
+  {
+   "asciz": "Activate the effect of Spell/Trap/Effect Monster?"
+  },
+  {
+   "label": "str_select_spell_trap_card_to_chain_and_acti"
+  },
+  {
+   "asciz": "Select Spell/Trap Card to chain and activate."
+  },
+  {
+   "label": "str_select_spell_trap_card_to_activate"
+  },
+  {
+   "asciz": "Select Spell/Trap Card to activate."
+  },
+  {
+   "label": "str_offer_monsters_to_meet_level_stars_requi"
+  },
+  {
+   "asciz": "Offer monsters to meet Level Stars requirement."
+  },
+  {
+   "label": "str_return_5_s_7_in_the_graveyard_to_the_han"
+  },
+  {
+   "asciz": "Return @5%s@7 in the Graveyard to the hand?"
+  },
+  {
+   "label": "str_select_card_to_add_to_the_deck"
+  },
+  {
+   "asciz": "Select card to add to the Deck."
+  },
+  {
+   "label": "str_offer_5_s_7_on_the_field"
+  },
+  {
+   "asciz": "Offer @5%s@7 on the field."
+  },
+  {
+   "label": "str_select_monster_card_zone_location_to_ren"
+  },
+  {
+   "asciz": "Select Monster Card Zone location to render unusable."
+  },
+  {
+   "asciz": "Select another Monster Card Zone location to render unusable."
+  },
+  {
+   "label": "str_will_you_make_your_opponent_s_monster_ca"
+  },
+  {
+   "asciz": "Will you make your opponent's Monster Card Zone location unusable?"
+  },
+  {
+   "label": "str_will_you_make_another_opponent_s_monster"
+  },
+  {
+   "asciz": "Will you make another opponent's Monster Card Zone location unusable?"
+  },
+  {
+   "label": "str_will_you_target_atk_or_def"
+  },
+  {
+   "asciz": "Will you target ATK or DEF?"
+  },
+  {
+   "label": "str_select_5_s_7_monster_and_5_s_7_monster_t"
+  },
+  {
+   "asciz": "Select @5%s@7 monster and @5%s@7 monster to remove from the Graveyard."
+  },
+  {
+   "label": "str_select_6_d_7_5_s_7_monsters_to_remove_fr"
+  },
+  {
+   "asciz": "Select @6%d@7 @5%s@7 monsters to remove from the Graveyard."
+  },
+  {
+   "label": "str_select_opponent_s_monster_to_offer"
+  },
+  {
+   "asciz": "Select opponent's monster to offer."
+  },
+  {
+   "label": "str_select_another_opponent_s_monster_to_off"
+  },
+  {
+   "asciz": "Select another opponent's monster to offer."
+  },
+  {
+   "label": "str_will_you_end_the_battle_phase"
+  },
+  {
+   "asciz": "Will you end the Battle Phase?"
+  },
+  {
+   "label": "str_it_s_the_damage_step"
+  },
+  {
+   "asciz": "It's the Damage Step."
+  },
+  {
+   "asciz": "Select your opponent's monster to attack."
+  },
+  {
+   "asciz": "This monster can attack your opponent's LP directly.  Will you attack your opponent's LP directly?"
+  },
+  {
+   "label": "str_will_you_switch_your_opponent_s_face_up"
+  },
+  {
+   "asciz": "Will you switch your opponent's face-up monster on the field to face-down Defense Position?"
+  },
+  {
+   "label": "str_5_s_7_has_been_selected_as_attack_target_3"
+  },
+  {
+   "asciz": "@5%s@7 has been selected as attack target.  Will you activate effect to reduce your opponent's ATK to 0?"
+  },
+  {
+   "label": "str_5_s_7_has_been_selected_as_attack_target_2"
+  },
+  {
+   "asciz": "@5%s@7 has been selected as attack target.  Will you activate effect and have your opponent's monster receive the attack instead?"
+  },
+  {
+   "label": "str_you_have_received_battle_damage_will_you"
+  },
+  {
+   "asciz": "You have received battle damage.  Will you discard @5%s@7 from your hand and reduce the damage to 0?"
+  },
+  {
+   "label": "str_start_over"
+  },
+  {
+   "asciz": "Start over"
+  },
+  {
+   "asciz": "Will you end the Main Phase?"
+  },
+  {
+   "label": "str_will_you_end_your_turn"
+  },
+  {
+   "asciz": "Will you end your turn?"
+  },
+  {
+   "asciz": "Continue"
+  },
+  {
+   "label": "str_you_must_pay_6_d_7_lp_to_maintain_5_s_7"
+  },
+  {
+   "asciz": "You must pay @6%d@7 LP to maintain @5%s@7 on the field.  Will you pay the maintenance cost?"
+  },
+  {
+   "label": "str_will_you_offer_a_monster_on_your_field_t_2"
+  },
+  {
+   "asciz": "Will you offer a monster on your field to maintain @5%s@7 on the field?"
+  },
+  {
+   "label": "str_you_will_see_the_details_of_the_card_5_s_2"
+  },
+  {
+   "asciz": "You will see the details of the card @5%s@7.  When you are finished, press the A Button or B Button."
+  },
+  {
+   "label": "str_discard_hand"
+  },
+  {
+   "asciz": "Discard hand."
+  },
+  {
+   "label": "str_there_is_no_card_that_can_be_the_target"
+  },
+  {
+   "asciz": "There is no card that can be the target."
+  },
+  {
+   "label": "str_select_level_4_or_below_monster_to_set"
+  },
+  {
+   "asciz": "Select Level 4-or-below monster to Set."
+  },
+  {
+   "label": "str_select_monster_in_the_list_to_play_from"
+  },
+  {
+   "asciz": "Select monster in the list to play from the Graveyard."
+  },
+  {
+   "label": "str_select_monster_in_the_list_to_set_from_t"
+  },
+  {
+   "asciz": "Select monster in the list to Set from the Graveyard."
+  },
+  {
+   "label": "str_select_monster_in_the_list_to_special_su"
+  },
+  {
+   "asciz": "Select monster in the list to Special Summon from the Graveyard."
+  },
+  {
+   "label": "str_select_type"
+  },
+  {
+   "asciz": "Select Type."
+  },
+  {
+   "label": "str_select_attribute"
+  },
+  {
+   "asciz": "Select Attribute."
+  },
+  {
+   "label": "str_you_can_change_the_order_of_the_cards"
+  },
+  {
+   "asciz": "You can change the order of the cards."
+  },
+  {
+   "label": "str_select_face_down_card_on_your_opponent_s"
+  },
+  {
+   "asciz": "Select face-down card on your opponent's field to see."
+  },
+  {
+   "label": "str_you_will_see_the_details_of_the_card_5_s"
+  },
+  {
+   "asciz": "You will see the details of the card @5%s@7.  When you are finished, press the A Button or B Button."
+  },
+  {
+   "label": "str_select_1_of_the_5_cards"
+  },
+  {
+   "asciz": "Select 1 of the 5 cards."
+  },
+  {
+   "label": "str_select_card_position"
+  },
+  {
+   "asciz": "Select card position."
+  },
+  {
+   "label": "str_5_s_7_has_been_selected_as_attack_target"
+  },
+  {
+   "asciz": "@5%s@7 has been selected as attack target.  Will you activate effect to change attack target to another monster?"
+  },
+  {
+   "label": "str_select_1_face_down_monster"
+  },
+  {
+   "asciz": "Select 1 face-down monster."
+  },
+  {
+   "label": "str_select_1_card_on_the_field_as_a_target"
+  },
+  {
+   "asciz": "Select 1 card on the field as a target."
+  },
+  {
+   "label": "str_select_effect_to_activate"
+  },
+  {
+   "asciz": "Select effect to activate:"
+  },
+  {
+   "label": "str_select_5_s_7_monster_to_send_to_the_grav"
+  },
+  {
+   "asciz": "Select @5%s@7 monster to send to the Graveyard."
+  },
+  {
+   "label": "str_redo_coin_toss"
+  },
+  {
+   "asciz": "Redo coin toss?"
+  },
+  {
+   "label": "str_select_card_type"
+  },
+  {
+   "asciz": "Select card type."
+  },
+  {
+   "asciz": "Declare monster Level."
+  },
+  {
+   "label": "str_5_s_7_has_been_selected_as_the_target"
+  },
+  {
+   "asciz": "@5%s@7 has been selected as the target."
+  },
+  {
+   "label": "str_will_you_add_1_ritual_monster_card_or_ri"
+  },
+  {
+   "asciz": "Will you add 1 Ritual Monster Card or Ritual Spell Card to your hand?"
+  },
+  {
+   "label": "str_select_equip_card_to_send_to_the_graveya"
+  },
+  {
+   "asciz": "Select Equip Card to send to the Graveyard."
+  },
+  {
+   "label": "str_select_monster_on_the_field_to_send_to_t"
+  },
+  {
+   "asciz": "Select monster on the field to send to the Graveyard."
+  },
+  {
+   "asciz": "Select Spell/Trap Card to send to the Graveyard."
+  },
+  {
+   "label": "str_will_you_send_another_card_to_the_gravey"
+  },
+  {
+   "asciz": "Will you send another card to the Graveyard?"
+  },
+  {
+   "label": "str_select_opponent_s_card_to_destroy"
+  },
+  {
+   "asciz": "Select opponent's card to destroy."
+  },
+  {
+   "label": "str_select_1_monster_on_the_field_to_remove"
+  },
+  {
+   "asciz": "Select 1 monster on the field to remove."
+  },
+  {
+   "label": "str_select_5_s_7_in_the_list_to_place_on_the"
+  },
+  {
+   "asciz": "Select @5%s@7 in the list to place on the field."
+  },
+  {
+   "label": "str_discard_6_d_7_cards_from_your_hand"
+  },
+  {
+   "asciz": "Discard @6%d@7 cards from your hand."
+  },
+  {
+   "label": "str_select_5_s_7_to_send_to_the_graveyard"
+  },
+  {
+   "asciz": "Select @5%s@7 to send to the Graveyard."
+  },
+  {
+   "label": "str_you_have_not_selected_the_correct_offeri_2"
+  },
+  {
+   "asciz": "You have not selected the correct offerings to Special Summon @5%s@7: You have unnecessary cards."
+  },
+  {
+   "label": "str_you_have_not_selected_the_correct_offeri"
+  },
+  {
+   "sjis": "You have not selected the correct offerings to Special Summon @5%s@7: You do not have enough ★."
+  },
+  {
+   "label": "str_will_you_draw_again"
+  },
+  {
+   "asciz": "Will you draw again?"
+  },
+  {
+   "label": "str_will_you_special_summon_5_s_7_from_the_d"
+  },
+  {
+   "asciz": "Will you Special Summon @5%s@7 from the Deck or hand by removing @5%s@7 that was sent to the Graveyard?"
+  },
+  {
+   "label": "str_select_6_d_7_monsters_in_the_list_to_off"
+  },
+  {
+   "asciz": "Select @6%d@7 monsters in the list to offer on the field."
+  },
+  {
+   "label": "str_you_did_not_correctly_pay_the_activation"
+  },
+  {
+   "asciz": "You did not correctly pay the activation cost for @5%s@7.  Select 1 @5%s@7, @5%s@7, @5%s@7, and @5%s@7 monster."
+  },
+  {
+   "label": "str_will_you_place_a_trap_card_in_your_grave"
+  },
+  {
+   "asciz": "Will you place a Trap Card in your Graveyard on top of your Deck?"
+  },
+  {
+   "label": "str_will_you_place_a_continuous_spell_card_i"
+  },
+  {
+   "asciz": "Will you place a Continuous Spell Card in your Graveyard on top of your Deck?"
+  },
+  {
+   "label": "str_will_you_destroy_a_spell_trap_card_on_th"
+  },
+  {
+   "asciz": "Will you destroy a Spell/Trap Card on the field?"
+  },
+  {
+   "label": "str_will_you_destroy_another_spell_trap_card"
+  },
+  {
+   "asciz": "Will you destroy another Spell/Trap Card on the field?"
+  },
+  {
+   "label": "str_spell_or_trap_card_has_been_set"
+  },
+  {
+   "asciz": "Spell or Trap Card has been Set."
+  },
+  {
+   "label": "str_the_battle_has_been_rewound_will_you_con"
+  },
+  {
+   "asciz": "The battle has been rewound.  Will you continue to battle with this monster @5%s@7?"
+  },
+  {
+   "asciz": "Card with \\\"Ninja\\\" in its name"
+  },
+  {
+   "asciz": "ATK"
+  },
+  {
+   "asciz": "DEF"
+  },
+  {
+   "label": "str_will_you_offer_a_monster_on_your_field_t"
+  },
+  {
+   "asciz": "Will you offer a monster on your field to deal damage to your opponent?"
+  },
+  {
+   "label": "str_card_on_the_field_has_been_destroyed"
+  },
+  {
+   "asciz": "Card on the field has been destroyed."
+  },
+  {
+   "label": "str_it_s_the_draw_phase"
+  },
+  {
+   "asciz": "It's the Draw Phase."
+  },
+  {
+   "label": "str_it_s_the_standby_phase"
+  },
+  {
+   "asciz": "It's the Standby Phase."
+  },
+  {
+   "label": "str_your_opponent_is_ending_the_main_phase"
+  },
+  {
+   "asciz": "Your opponent is ending the Main Phase."
+  },
+  {
+   "label": "str_your_opponent_is_ending_the_battle_phase"
+  },
+  {
+   "asciz": "Your opponent is ending the Battle Phase."
+  },
+  {
+   "label": "str_it_s_the_end_phase"
+  },
+  {
+   "asciz": "It's the End Phase."
+  },
+  {
+   "label": "str_you_must_remove_1_spell_counter_to_maint"
+  },
+  {
+   "asciz": "You must remove 1 Spell Counter to maintain @5%s@7 on the field.  Will you remove a Spell Counter?"
+  },
+  {
+   "asciz": "Card with \\\"Elemental Hero\\\" in its name"
+  },
+  {
+   "asciz": "Fusion-Material Monsters used in fusion"
+  }
+ ]
+}

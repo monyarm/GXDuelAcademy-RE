@@ -1,0 +1,452 @@
+{
+ "domain": "card_type_labels",
+ "entries": [
+  {
+   "include": "types_race_names.S"
+  },
+  {
+   "label": "str_tournament_ticket"
+  },
+  {
+   "asciz": "Tournament Entry Ticket"
+  },
+  {
+   "label": "str_divine_beast_type"
+  },
+  {
+   "asciz": "Divine Beast-Type"
+  },
+  {
+   "include": "types_attr_names.S"
+  },
+  {
+   "label": "ui_st_dash"
+  },
+  {
+   "asciz": "---"
+  },
+  {
+   "label": "ui_st_spell_uc"
+  },
+  {
+   "asciz": "Spell"
+  },
+  {
+   "label": "ui_st_trap_uc"
+  },
+  {
+   "asciz": "TRAP"
+  },
+  {
+   "label": "ui_st_divine_uc"
+  },
+  {
+   "asciz": "DIVINE"
+  },
+  {
+   "label": "str_effect"
+  },
+  {
+   "asciz": "/Effect"
+  },
+  {
+   "label": "str_fusion"
+  },
+  {
+   "asciz": "/Fusion"
+  },
+  {
+   "label": "str_ritual"
+  },
+  {
+   "asciz": "/Ritual"
+  },
+  {
+   "label": "str_fus_ef"
+  },
+  {
+   "asciz": "/Fus./Ef."
+  },
+  {
+   "label": "str_rit_ef"
+  },
+  {
+   "asciz": "/Rit./Ef."
+  },
+  {
+   "label": "str_toon"
+  },
+  {
+   "asciz": "/Toon"
+  },
+  {
+   "label": "str_spirit"
+  },
+  {
+   "asciz": "/Spirit"
+  },
+  {
+   "label": "str_union"
+  },
+  {
+   "asciz": "/Union"
+  },
+  {
+   "asciz": "Token"
+  },
+  {
+   "label": "str_will_special_summon_due_to_the_effect_of"
+  },
+  {
+   "sjis": "Will Special Summon due to the effect of @5「@7@5%s@7@5」@7. @5%s@7・@5%s@7・★@6%d@7・@6%d@7 ATK／@6%d@7 DEF"
+  },
+  {
+   "include": "types_subtype_names.S"
+  },
+  {
+   "asciz": "["
+  },
+  {
+   "asciz": "]"
+  },
+  {
+   "asciz": "Attack!"
+  },
+  {
+   "asciz": "Direct Attack!"
+  },
+  {
+   "asciz": "Summoned!"
+  },
+  {
+   "asciz": "Sp. Summoned!"
+  },
+  {
+   "asciz": "Break!"
+  },
+  {
+   "asciz": "Exclude!"
+  },
+  {
+   "asciz": "Activate!"
+  },
+  {
+   "asciz": "Solution!"
+  },
+  {
+   "asciz": "Invalidated!"
+  },
+  {
+   "label": "str_item"
+  },
+  {
+   "sjis": "？？？？？"
+  },
+  {
+   "label": "str_there_are_no_cards"
+  },
+  {
+   "asciz": "There are no cards."
+  },
+  {
+   "label": "str_fusion_deck_2"
+  },
+  {
+   "asciz": "Fusion Deck:"
+  },
+  {
+   "asciz": "Fusion Deck:"
+  },
+  {
+   "label": "str_deck"
+  },
+  {
+   "asciz": "Deck:"
+  },
+  {
+   "asciz": "Deck:"
+  },
+  {
+   "label": "str_graveyard"
+  },
+  {
+   "asciz": "Graveyard:"
+  },
+  {
+   "asciz": "Graveyard:"
+  },
+  {
+   "label": "str_cards_removed_from_play"
+  },
+  {
+   "asciz": "Cards removed from play:"
+  },
+  {
+   "asciz": "Removed Cards:"
+  },
+  {
+   "label": "str_chain_activating"
+  },
+  {
+   "asciz": "Chain: Activating"
+  },
+  {
+   "label": "str_chain_resolving"
+  },
+  {
+   "asciz": "Chain: Resolving"
+  },
+  {
+   "label": "str_block"
+  },
+  {
+   "asciz": "BLOCK"
+  },
+  {
+   "label": "str_trunk"
+  },
+  {
+   "asciz": "Trunk"
+  },
+  {
+   "label": "ui_opponent"
+  },
+  {
+   "asciz": "Opponent"
+  },
+  {
+   "label": "ui_you"
+  },
+  {
+   "asciz": "You"
+  },
+  {
+   "label": "ui_destroy"
+  },
+  {
+   "asciz": "Destroy"
+  },
+  {
+   "label": "ui_negate"
+  },
+  {
+   "asciz": "Negate"
+  },
+  {
+   "asciz": "Turns Passed"
+  },
+  {
+   "asciz": "Turns Passed"
+  },
+  {
+   "label": "str_duel_results"
+  },
+  {
+   "asciz": "Duel Results"
+  },
+  {
+   "label": "str_total_damage_dealt_to_opponent"
+  },
+  {
+   "asciz": "Total damage dealt to opponent"
+  },
+  {
+   "label": "str_total_damage_dealt_in_battle"
+  },
+  {
+   "asciz": "Total damage dealt in battle"
+  },
+  {
+   "label": "str_of_opponent_s_monsters_destroyed"
+  },
+  {
+   "asciz": "# of opponent's monsters destroyed"
+  },
+  {
+   "label": "str_of_monsters_destroyed_in_battle"
+  },
+  {
+   "asciz": "# of monsters destroyed in battle"
+  },
+  {
+   "asciz": "# of effects activated"
+  },
+  {
+   "label": "str_of_turns"
+  },
+  {
+   "asciz": "# of turns"
+  },
+  {
+   "asciz": "The effect of @5%s@7 decided the victory"
+  },
+  {
+   "label": "str_your_opponent_has_0_lp"
+  },
+  {
+   "asciz": "Your opponent has 0 LP."
+  },
+  {
+   "label": "str_your_opponent_s_deck_is_empty"
+  },
+  {
+   "asciz": "Your opponent's deck is empty."
+  },
+  {
+   "label": "str_victory_conditions_2"
+  },
+  {
+   "asciz": "Victory Conditions"
+  },
+  {
+   "asciz": "DP Earned"
+  },
+  {
+   "label": "str_mid_duel_progress"
+  },
+  {
+   "asciz": "Mid-Duel Progress"
+  },
+  {
+   "label": "str_effects_that_can_be_used_during_turn"
+  },
+  {
+   "asciz": "Effects that can be used during turn"
+  },
+  {
+   "asciz": "Spells used during turn"
+  },
+  {
+   "asciz": "Traps used during turn"
+  },
+  {
+   "asciz": "# of Fusion Summons"
+  },
+  {
+   "asciz": "# of Ritual Summons"
+  },
+  {
+   "asciz": "# of Special Summons"
+  },
+  {
+   "asciz": "Non-battle damage dealt"
+  },
+  {
+   "label": "str_timed_duel_results"
+  },
+  {
+   "asciz": "Timed Duel Results"
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_practical_exam_grade"
+  },
+  {
+   "asciz": "Practical Exam - Grade"
+  },
+  {
+   "label": "str_timed_duel_score"
+  },
+  {
+   "asciz": "Timed Duel Score"
+  },
+  {
+   "label": "str_correct"
+  },
+  {
+   "asciz": "Correct"
+  },
+  {
+   "label": "str_incorrect"
+  },
+  {
+   "asciz": "Incorrect"
+  },
+  {
+   "asciz": "Time Passed"
+  },
+  {
+   "label": "str_practical_exam_progress"
+  },
+  {
+   "asciz": "Practical Exam - Progress"
+  },
+  {
+   "label": "str_practical_exam_decision"
+  },
+  {
+   "asciz": "Practical Exam - Decision"
+  },
+  {
+   "label": "str_practical_exam_1_battle"
+  },
+  {
+   "asciz": "Practical Exam 1 - Battle"
+  },
+  {
+   "label": "str_practical_exam_2_spells"
+  },
+  {
+   "asciz": "Practical Exam 2 - Spells"
+  },
+  {
+   "label": "str_practical_exam_3_traps"
+  },
+  {
+   "asciz": "Practical Exam 3 - Traps"
+  },
+  {
+   "label": "str_practical_exam_4_damage"
+  },
+  {
+   "asciz": "Practical Exam 4 - Damage"
+  },
+  {
+   "label": "str_practical_exam_5_fusion"
+  },
+  {
+   "asciz": "Practical Exam 5 - Fusion"
+  },
+  {
+   "label": "str_practical_exam_6_ritual"
+  },
+  {
+   "asciz": "Practical Exam 6 - Ritual"
+  },
+  {
+   "label": "str_practical_exam_7_special_summon"
+  },
+  {
+   "asciz": "Practical Exam 7 - Special Summon"
+  },
+  {
+   "label": "str_remaining_lp"
+  },
+  {
+   "asciz": "Remaining LP"
+  },
+  {
+   "asciz": "# of Retries"
+  },
+  {
+   "asciz": "Points"
+  },
+  {
+   "asciz": "Cannot be used in duel."
+  },
+  {
+   "asciz": "This is not a card."
+  },
+  {
+   "asciz": "Restriction"
+  },
+  {
+   "asciz": "Change"
+  },
+  {
+   "asciz": "Name"
+  }
+ ]
+}

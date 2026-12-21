@@ -1,0 +1,521 @@
+{
+ "domain": "battle_text",
+ "entries": [
+  {
+   "balign": 4
+  },
+  {
+   "asciz": "Will you apply the effect of @5%s@7?"
+  },
+  {
+   "label": "str_this_card_destroyed_your_opponent_s_mons"
+  },
+  {
+   "asciz": "This card destroyed your opponent's monster in battle.  Will you attack again?"
+  },
+  {
+   "label": "str_the_application_requirements_for_the_eff"
+  },
+  {
+   "asciz": "The application requirements for the effect has changed.  The effect will misfire."
+  },
+  {
+   "label": "str_heads"
+  },
+  {
+   "asciz": "Heads"
+  },
+  {
+   "asciz": "Tails"
+  },
+  {
+   "label": "str_hand"
+  },
+  {
+   "asciz": "Hand"
+  },
+  {
+   "label": "str_deck_2"
+  },
+  {
+   "asciz": "Deck"
+  },
+  {
+   "asciz": "Set/Summon high-level monster"
+  },
+  {
+   "asciz": "Activate effect"
+  },
+  {
+   "asciz": "Restore own LP"
+  },
+  {
+   "asciz": "Restore opponent's LP"
+  },
+  {
+   "asciz": "ATK +700"
+  },
+  {
+   "asciz": "DEF +700"
+  },
+  {
+   "asciz": "Enter Battle Phase"
+  },
+  {
+   "asciz": "Temporarily end Battle Phase"
+  },
+  {
+   "asciz": "Continue Battle Phase"
+  },
+  {
+   "asciz": "Continue Main Phase"
+  },
+  {
+   "asciz": "Go to Main Phase 2"
+  },
+  {
+   "label": "str_end_turn"
+  },
+  {
+   "asciz": "End Turn"
+  },
+  {
+   "label": "str_surrender_2"
+  },
+  {
+   "asciz": "Surrender"
+  },
+  {
+   "asciz": "Correct!"
+  },
+  {
+   "label": "str_miss"
+  },
+  {
+   "asciz": "Miss!"
+  },
+  {
+   "label": "str_there_is_no_valid_effect_you_can_select"
+  },
+  {
+   "asciz": "There is no valid effect you can select."
+  },
+  {
+   "asciz": "Deal 800 points of damage to your opponent."
+  },
+  {
+   "asciz": "Destroy 1 face-up monster with a DEF of 800 points or less."
+  },
+  {
+   "asciz": "Randomly select and discard 1 card in your opponent's hand."
+  },
+  {
+   "asciz": "Discard top 2 cards on your opponent's Deck to the Graveyard."
+  },
+  {
+   "asciz": "ATK +200"
+  },
+  {
+   "asciz": "DEF +500"
+  },
+  {
+   "asciz": "Discard one card at random from your hand."
+  },
+  {
+   "asciz": "Select one monster from your side of the field and destroy it. "
+  },
+  {
+   "asciz": "Effect does not activate"
+  },
+  {
+   "asciz": "You regain 1200 LP."
+  },
+  {
+   "label": "str_select_monster_equipped_with_5_s_7_to_re"
+  },
+  {
+   "asciz": "Select monster equipped with @5%s@7 to receive attack."
+  },
+  {
+   "label": "str_destroy_all_monsters_on_opponent_s_field"
+  },
+  {
+   "asciz": "Destroy all monsters on opponent's field."
+  },
+  {
+   "label": "str_destroy_all_spell_trap_cards_on_opponent"
+  },
+  {
+   "asciz": "Destroy all Spell/Trap Cards on opponent's field."
+  },
+  {
+   "label": "str_discard_2_random_cards_in_opponent_s_han"
+  },
+  {
+   "asciz": "Discard 2 random cards in opponent's hand."
+  },
+  {
+   "asciz": "Destroy 1 Spell Card or Trap Card on the field."
+  },
+  {
+   "asciz": "Return 1 card on the field to its owner's hand."
+  },
+  {
+   "asciz": "See 1 card from the top of your opponent's Deck. Then return it to the top or bottom of your opponent's Deck."
+  },
+  {
+   "asciz": "Return 1 Monster Card from your opponent's side of the field to return to the top of its owner's Deck."
+  },
+  {
+   "asciz": "Send 1 card from the top of your opponent's Deck to send to the Graveyard."
+  },
+  {
+   "asciz": "Remove 1 Monster on the field from play."
+  },
+  {
+   "asciz": "If this card destroyed your opponent's Monster as a result of battle, it can attack again."
+  },
+  {
+   "asciz": "Return @5%s@7 to which Deck?"
+  },
+  {
+   "asciz": "Top of the Deck"
+  },
+  {
+   "asciz": "Bottom of the Deck"
+  },
+  {
+   "asciz": "Draw 1 card from your Deck."
+  },
+  {
+   "label": "str_draw_2_cards_from_your_deck"
+  },
+  {
+   "asciz": "Draw 2 cards from your Deck."
+  },
+  {
+   "asciz": "Change position of Equip Monster."
+  },
+  {
+   "asciz": "Remove equipped card to Special Summon in face-up Attack Position."
+  },
+  {
+   "asciz": "Select different effect."
+  },
+  {
+   "label": "str_draw_phase"
+  },
+  {
+   "asciz": "Draw Phase"
+  },
+  {
+   "label": "str_standby_phase"
+  },
+  {
+   "asciz": "Standby Phase"
+  },
+  {
+   "label": "str_main_phase"
+  },
+  {
+   "asciz": "Main Phase"
+  },
+  {
+   "label": "str_battle_phase"
+  },
+  {
+   "asciz": "Battle Phase"
+  },
+  {
+   "label": "str_main_phase_2"
+  },
+  {
+   "asciz": "Main Phase 2"
+  },
+  {
+   "label": "str_end_phase"
+  },
+  {
+   "asciz": "End Phase"
+  },
+  {
+   "label": "str_when_the_main_phase_ends"
+  },
+  {
+   "asciz": "When the Main Phase ends"
+  },
+  {
+   "label": "str_when_the_battle_phase_ends"
+  },
+  {
+   "asciz": "When the Battle Phase ends"
+  },
+  {
+   "asciz": "End of Main Phase 2"
+  },
+  {
+   "label": "str_skip_the_draw_phase"
+  },
+  {
+   "asciz": "Skip the Draw Phase."
+  },
+  {
+   "label": "str_skip_the_standby_phase"
+  },
+  {
+   "asciz": "Skip the Standby Phase."
+  },
+  {
+   "asciz": "Skip Main Phase."
+  },
+  {
+   "label": "str_skip_the_battle_phase"
+  },
+  {
+   "asciz": "Skip the Battle Phase."
+  },
+  {
+   "asciz": "Skip Main Phase 2."
+  },
+  {
+   "asciz": "Skip End Phase."
+  },
+  {
+   "label": "str_skip_this_turn"
+  },
+  {
+   "asciz": "Skip this turn."
+  },
+  {
+   "label": "str_when_monster_is_successfully_summoned"
+  },
+  {
+   "asciz": "When monster is successfully summoned"
+  },
+  {
+   "label": "str_when_monster_is_successfully_flip_summon"
+  },
+  {
+   "asciz": "When monster is successfully Flip Summoned"
+  },
+  {
+   "label": "str_when_monster_is_successfully_special_sum"
+  },
+  {
+   "asciz": "When monster is successfully Special Summoned"
+  },
+  {
+   "label": "str_when_monster_is_set"
+  },
+  {
+   "asciz": "When monster is Set"
+  },
+  {
+   "label": "str_when_attack_is_declared"
+  },
+  {
+   "asciz": "When attack is declared"
+  },
+  {
+   "label": "str_during_the_damage_step"
+  },
+  {
+   "asciz": "During the Damage Step"
+  },
+  {
+   "label": "str_when_battle_damage_occurs"
+  },
+  {
+   "asciz": "When Battle Damage occurs"
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_when_damage_occurs"
+  },
+  {
+   "asciz": "When damage occurs"
+  },
+  {
+   "label": "str_when_equip_card_is_equipped"
+  },
+  {
+   "asciz": "When Equip Card is equipped"
+  },
+  {
+   "label": "str_when_card_is_sent_to_the_graveyard"
+  },
+  {
+   "asciz": "When card is sent to the Graveyard"
+  },
+  {
+   "asciz": "When a Spell Card is destroyed."
+  },
+  {
+   "asciz": "When a Trap Card is destroyed."
+  },
+  {
+   "label": "str_when_position_of_monster_changes"
+  },
+  {
+   "asciz": "When position of monster changes"
+  },
+  {
+   "label": "str_when_monster_is_destroyed_in_battle"
+  },
+  {
+   "asciz": "When monster is destroyed in battle"
+  },
+  {
+   "label": "str_when_spell_trap_card_is_set"
+  },
+  {
+   "asciz": "When Spell/Trap Card is Set"
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_when_card_on_the_field_is_destroyed"
+  },
+  {
+   "asciz": "When card on the field is destroyed"
+  },
+  {
+   "label": "str_damage_step_before_damage_calculation"
+  },
+  {
+   "asciz": "Damage Step: Before damage calculation"
+  },
+  {
+   "label": "str_you_have_multiple_cards_on_the_field_wit"
+  },
+  {
+   "asciz": "You have multiple cards on the field with maintenance costs.  Select the order of maintenance costs to pay."
+  },
+  {
+   "label": "str_select_the_order_of_effects_to_add_to_th"
+  },
+  {
+   "asciz": "Select the order of effects to add to the chain."
+  },
+  {
+   "label": "str_you_can_summon_this_card_without_a_tribu"
+  },
+  {
+   "asciz": "You can summon this card without a Tribute.  If you want to Tribute Summon, you must offer 2 monsters as a Tribute.  Will you offer 2 monsters?"
+  },
+  {
+   "label": "str_detail_screen"
+  },
+  {
+   "asciz": "Detail Screen"
+  },
+  {
+   "label": "str_defense_position"
+  },
+  {
+   "asciz": "Defense Position"
+  },
+  {
+   "label": "str_attack_position"
+  },
+  {
+   "asciz": "Attack Position"
+  },
+  {
+   "label": "str_flip_summon_2"
+  },
+  {
+   "asciz": "Flip Summon"
+  },
+  {
+   "label": "str_set"
+  },
+  {
+   "asciz": "Set"
+  },
+  {
+   "label": "ui_summon"
+  },
+  {
+   "asciz": "Summon"
+  },
+  {
+   "label": "str_activate_effect"
+  },
+  {
+   "asciz": "Activate Effect"
+  },
+  {
+   "label": "ui_attack"
+  },
+  {
+   "asciz": "Attack"
+  },
+  {
+   "label": "str_draw"
+  },
+  {
+   "asciz": "Draw"
+  },
+  {
+   "label": "str_surrender"
+  },
+  {
+   "asciz": "Surrender"
+  },
+  {
+   "label": "ui_fusion"
+  },
+  {
+   "asciz": "Fusion"
+  },
+  {
+   "label": "str_special_summon_2"
+  },
+  {
+   "asciz": "Special Summon"
+  },
+  {
+   "label": "str_activation_setting"
+  },
+  {
+   "asciz": "Activation Setting"
+  },
+  {
+   "asciz": "Drop"
+  },
+  {
+   "asciz": "Tribute"
+  },
+  {
+   "asciz": "Normal"
+  },
+  {
+   "asciz": "Effect"
+  },
+  {
+   "asciz": "Fusion"
+  },
+  {
+   "asciz": "Ritual"
+  },
+  {
+   "label": "str_spell"
+  },
+  {
+   "asciz": "Spell"
+  },
+  {
+   "label": "str_trap"
+  },
+  {
+   "asciz": "Trap"
+  },
+  {
+   "asciz": "Monster"
+  }
+ ]
+}

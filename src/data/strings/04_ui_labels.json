@@ -1,0 +1,380 @@
+{
+ "domain": "ui_labels",
+ "entries": [
+  {
+   "label": "ui_number"
+  },
+  {
+   "asciz": "Number"
+  },
+  {
+   "asciz": "Category"
+  },
+  {
+   "label": "ui_type"
+  },
+  {
+   "asciz": "Type"
+  },
+  {
+   "label": "ui_attribute"
+  },
+  {
+   "asciz": "Attribute"
+  },
+  {
+   "asciz": "Level"
+  },
+  {
+   "asciz": "3 cards"
+  },
+  {
+   "asciz": "2 cards"
+  },
+  {
+   "asciz": "1 card"
+  },
+  {
+   "asciz": "Deck-1"
+  },
+  {
+   "asciz": "Deck-2"
+  },
+  {
+   "asciz": "Deck-3"
+  },
+  {
+   "asciz": "Deck requires 40 or more cards."
+  },
+  {
+   "label": "ui_atk_1"
+  },
+  {
+   "asciz": "ATK"
+  },
+  {
+   "label": "ui_def_1"
+  },
+  {
+   "asciz": "DEF"
+  },
+  {
+   "asciz": "Deck can hold up to 60 cards."
+  },
+  {
+   "asciz": "Fusion Deck can hold up to 20 cards."
+  },
+  {
+   "label": "str_where_will_you_copy_the_deck"
+  },
+  {
+   "asciz": "Where will you copy the Deck?"
+  },
+  {
+   "label": "str_the_deck_will_be_overwritten_ok"
+  },
+  {
+   "asciz": "The Deck will be overwritten.  OK?"
+  },
+  {
+   "label": "str_this_deck_will_be_erased_ok"
+  },
+  {
+   "asciz": "This Deck will be erased.  OK?"
+  },
+  {
+   "asciz": "COPY"
+  },
+  {
+   "asciz": "CLEAR"
+  },
+  {
+   "label": "deck_name_static"
+  },
+  {
+   "asciz": "STATIC"
+  },
+  {
+   "asciz": "Sorting now."
+  },
+  {
+   "asciz": "STATIC"
+  },
+  {
+   "asciz": "Starting a new game will erase previously saved data. Press START to erase data and begin a new game, or press the B Button to cancel."
+  },
+  {
+   "label": "str_warning"
+  },
+  {
+   "sjis": "■■■Warning■■■"
+  },
+  {
+   "asciz": "The game is saving now. Do not turn the power off."
+  },
+  {
+   "asciz": "New Game"
+  },
+  {
+   "asciz": "Continue"
+  },
+  {
+   "label": "str_yes"
+  },
+  {
+   "asciz": "Yes"
+  },
+  {
+   "label": "str_no"
+  },
+  {
+   "asciz": "No"
+  },
+  {
+   "asciz": "Push Start"
+  },
+  {
+   "label": "ui_atk_2"
+  },
+  {
+   "asciz": "ATK"
+  },
+  {
+   "label": "ui_def_2"
+  },
+  {
+   "asciz": "DEF"
+  },
+  {
+   "label": "ui_win"
+  },
+  {
+   "asciz": "Win"
+  },
+  {
+   "label": "ui_loss"
+  },
+  {
+   "asciz": "Loss"
+  },
+  {
+   "label": "ui_draw"
+  },
+  {
+   "asciz": "Draw"
+  },
+  {
+   "label": "str_card_details"
+  },
+  {
+   "asciz": "Card Details"
+  },
+  {
+   "label": "ui_end"
+  },
+  {
+   "asciz": "End"
+  },
+  {
+   "asciz": "SORT"
+  },
+  {
+   "asciz": "OK"
+  },
+  {
+   "asciz": "EDIT"
+  },
+  {
+   "asciz": "SELECT"
+  },
+  {
+   "asciz": "LICENSED BY NINTENDO"
+  },
+  {
+   "label": "str_your_graveyard"
+  },
+  {
+   "asciz": "Your Graveyard"
+  },
+  {
+   "label": "str_opponent_s_graveyard"
+  },
+  {
+   "asciz": "Opponent's Graveyard"
+  },
+  {
+   "label": "str_your_cards_removed_from_play"
+  },
+  {
+   "asciz": "Your cards removed from play"
+  },
+  {
+   "label": "str_opponent_s_cards_removed_from_play"
+  },
+  {
+   "asciz": "Opponent's cards removed from play"
+  },
+  {
+   "label": "str_fusion_deck"
+  },
+  {
+   "asciz": "Fusion Deck"
+  },
+  {
+   "label": "str_select_card_3"
+  },
+  {
+   "asciz": "Select card."
+  },
+  {
+   "label": "str_select_to_go_first_or_second"
+  },
+  {
+   "asciz": "Select to go first or second."
+  },
+  {
+   "label": "ui_go_first"
+  },
+  {
+   "asciz": "Go First"
+  },
+  {
+   "label": "ui_go_second"
+  },
+  {
+   "asciz": "Go Second"
+  },
+  {
+   "label": "str_you"
+  },
+  {
+   "asciz": "You"
+  },
+  {
+   "label": "str_opponent"
+  },
+  {
+   "asciz": "Opponent"
+  },
+  {
+   "asciz": "Ready"
+  },
+  {
+   "label": "str_opponent_is_processing"
+  },
+  {
+   "sjis": "Opponent is processing…"
+  },
+  {
+   "asciz": "Not enough cards in Deck."
+  },
+  {
+   "label": "str_trade_card"
+  },
+  {
+   "asciz": "Trade Card"
+  },
+  {
+   "label": "str_select_card_2"
+  },
+  {
+   "asciz": "Select Card"
+  },
+  {
+   "label": "str_start_trade"
+  },
+  {
+   "asciz": "Start Trade"
+  },
+  {
+   "label": "str_transmitting"
+  },
+  {
+   "sjis": "Transmitting…"
+  },
+  {
+   "label": "str_transmission_error"
+  },
+  {
+   "asciz": "Transmission Error"
+  },
+  {
+   "label": "str_check_game_link_cable_connection"
+  },
+  {
+   "asciz": "Check Game Link cable connection."
+  },
+  {
+   "asciz": "You cannot hold more copies of this card."
+  },
+  {
+   "label": "str_before_duel_select_card_to_ante"
+  },
+  {
+   "asciz": "Before Duel, select card to ante."
+  },
+  {
+   "label": "str_are_these_settings_ok"
+  },
+  {
+   "asciz": "Are these settings OK?"
+  },
+  {
+   "label": "str_you_go_first"
+  },
+  {
+   "asciz": "You go first."
+  },
+  {
+   "label": "str_you_go_second"
+  },
+  {
+   "asciz": "You go second."
+  },
+  {
+   "asciz": "Campaign"
+  },
+  {
+   "label": "ui_link_battle"
+  },
+  {
+   "asciz": "Link Battle"
+  },
+  {
+   "asciz": "Edit Deck"
+  },
+  {
+   "asciz": "Options"
+  },
+  {
+   "asciz": "Main Menu"
+  },
+  {
+   "asciz": "Complete:"
+  },
+  {
+   "asciz": "Limitation"
+  },
+  {
+   "label": "str_custom"
+  },
+  {
+   "asciz": "Custom"
+  },
+  {
+   "label": "ui_basic"
+  },
+  {
+   "asciz": "Basic"
+  },
+  {
+   "asciz": "Language Selection"
+  },
+  {
+   "label": "ui_title"
+  },
+  {
+   "asciz": "Title"
+  }
+ ]
+}

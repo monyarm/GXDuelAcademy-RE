@@ -10,6 +10,7 @@ strings stay where they are in ROM.
 """
 
 import glob
+import json
 import os
 import re
 import sys
@@ -31,6 +32,17 @@ def strings() -> dict:
             if m and i + 1 < len(lines):
                 t = TEXT.match(lines[i + 1])
                 out.setdefault(os.path.splitext(os.path.basename(f))[0], []).append((m[1], t[1] if t else None))
+    for f in sorted(glob.glob(os.path.join(paths.DATA_DIR, 'strings', '*.json'))):
+        entries = json.load(open(f, encoding='utf-8'))['entries']
+        for i, entry in enumerate(entries):
+            label = entry.get('label')
+            if not label or not label.startswith('str_') or i + 1 >= len(entries):
+                continue
+            nxt = entries[i + 1]
+            text = nxt.get('asciz')
+            if text is None:
+                text = nxt.get('sjis')
+            out.setdefault('system_string', []).append((label, text))
     return out
 
 

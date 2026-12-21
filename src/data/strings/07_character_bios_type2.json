@@ -1,0 +1,341 @@
+{
+ "domain": "character_bios_type2",
+ "entries": [
+  {
+   "include": "roster_en_bios.S"
+  },
+  {
+   "include": "types_attr_names_2.S"
+  },
+  {
+   "label": "type2_name_spell"
+  },
+  {
+   "asciz": "Spell"
+  },
+  {
+   "label": "type2_name_trap"
+  },
+  {
+   "asciz": "Trap"
+  },
+  {
+   "label": "type2_name_divine"
+  },
+  {
+   "asciz": "Divine"
+  },
+  {
+   "include": "types_race_names_2.S"
+  },
+  {
+   "label": "ui_emote_00"
+  },
+  {
+   "asciz": "(^-^)"
+  },
+  {
+   "label": "ui_emote_01"
+  },
+  {
+   "asciz": "(-o-)"
+  },
+  {
+   "label": "ui_emote_02"
+  },
+  {
+   "asciz": "(^^;"
+  },
+  {
+   "label": "ui_emote_03"
+  },
+  {
+   "asciz": "^-^/~~"
+  },
+  {
+   "label": "ui_emote_04"
+  },
+  {
+   "asciz": "(>_<)"
+  },
+  {
+   "label": "ui_emote_05"
+  },
+  {
+   "asciz": "(*^_^*)"
+  },
+  {
+   "label": "ui_emote_06"
+  },
+  {
+   "asciz": "m(__)m"
+  },
+  {
+   "label": "ui_emote_07"
+  },
+  {
+   "sjis": "(^o^)丿"
+  },
+  {
+   "label": "ui_emote_08"
+  },
+  {
+   "sjis": "(^O^)／"
+  },
+  {
+   "label": "ui_emote_09"
+  },
+  {
+   "asciz": "(T_T)"
+  },
+  {
+   "label": "ui_emote_10"
+  },
+  {
+   "asciz": "(+_+)"
+  },
+  {
+   "label": "ui_emote_11"
+  },
+  {
+   "asciz": "(^_^)v"
+  },
+  {
+   "label": "ui_boy"
+  },
+  {
+   "asciz": "Boy"
+  },
+  {
+   "label": "ui_girl"
+  },
+  {
+   "asciz": "Girl"
+  },
+  {
+   "label": "ui_human"
+  },
+  {
+   "asciz": "Human"
+  },
+  {
+   "label": "ui_king"
+  },
+  {
+   "asciz": "King"
+  },
+  {
+   "label": "ui_great_king"
+  },
+  {
+   "asciz": "Great King"
+  },
+  {
+   "asciz": "Queen"
+  },
+  {
+   "label": "ui_fiend_king"
+  },
+  {
+   "asciz": "Fiend King"
+  },
+  {
+   "label": "ui_squadron"
+  },
+  {
+   "asciz": "Squadron"
+  },
+  {
+   "label": "ui_commanding_officer"
+  },
+  {
+   "asciz": "Commanding Officer"
+  },
+  {
+   "label": "ui_three_sisters"
+  },
+  {
+   "asciz": "Three Sisters"
+  },
+  {
+   "label": "ui_greatest"
+  },
+  {
+   "asciz": "Greatest"
+  },
+  {
+   "label": "ui_invincible"
+  },
+  {
+   "asciz": "Invincible"
+  },
+  {
+   "label": "ui_hero"
+  },
+  {
+   "asciz": "Hero"
+  },
+  {
+   "label": "ui_army"
+  },
+  {
+   "asciz": "Army"
+  },
+  {
+   "label": "ui_sir"
+  },
+  {
+   "asciz": "Sir"
+  },
+  {
+   "label": "ui_slacker"
+  },
+  {
+   "asciz": "Slacker"
+  },
+  {
+   "label": "ui_small_fry"
+  },
+  {
+   "asciz": "Small Fry"
+  },
+  {
+   "label": "ui_emperor"
+  },
+  {
+   "asciz": "Emperor"
+  },
+  {
+   "label": "ui_special_2"
+  },
+  {
+   "asciz": "Special"
+  },
+  {
+   "label": "ui_mask"
+  },
+  {
+   "asciz": "Mask"
+  },
+  {
+   "label": "ui_millennium"
+  },
+  {
+   "asciz": "Millennium"
+  },
+  {
+   "label": "ui_legend"
+  },
+  {
+   "asciz": "Legend"
+  },
+  {
+   "label": "ui_brothers"
+  },
+  {
+   "asciz": "Brothers"
+  },
+  {
+   "label": "ui_gravekeeper"
+  },
+  {
+   "asciz": "Gravekeeper"
+  },
+  {
+   "label": "ui_restore"
+  },
+  {
+   "asciz": "Restore"
+  },
+  {
+   "label": "ui_space"
+  },
+  {
+   "asciz": "Space"
+  },
+  {
+   "label": "ui_knight"
+  },
+  {
+   "asciz": "Knight"
+  },
+  {
+   "label": "ui_police"
+  },
+  {
+   "asciz": "Police"
+  },
+  {
+   "label": "ui_special_attack"
+  },
+  {
+   "asciz": "Special Attack"
+  },
+  {
+   "label": "ui_super"
+  },
+  {
+   "asciz": "Super"
+  },
+  {
+   "label": "ui_rascal"
+  },
+  {
+   "asciz": "Rascal"
+  },
+  {
+   "label": "ui_comet"
+  },
+  {
+   "asciz": "Comet"
+  },
+  {
+   "label": "ui_black"
+  },
+  {
+   "asciz": "Black"
+  },
+  {
+   "label": "ui_white"
+  },
+  {
+   "asciz": "White"
+  },
+  {
+   "label": "ui_red"
+  },
+  {
+   "asciz": "Red"
+  },
+  {
+   "label": "ui_blue"
+  },
+  {
+   "asciz": "Blue"
+  },
+  {
+   "label": "ui_yellow"
+  },
+  {
+   "asciz": "Yellow"
+  },
+  {
+   "label": "ui_green"
+  },
+  {
+   "asciz": "Green"
+  },
+  {
+   "label": "ui_special_1"
+  },
+  {
+   "asciz": "Special"
+  },
+  {
+   "label": "ui_not_use"
+  },
+  {
+   "asciz": "Not Use"
+  }
+ ]
+}

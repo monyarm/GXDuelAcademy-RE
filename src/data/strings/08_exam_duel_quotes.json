@@ -1,0 +1,101 @@
+{
+ "domain": "exam_duel_quotes",
+ "entries": [
+  {
+   "label": "str_test_results"
+  },
+  {
+   "asciz": "Test Results"
+  },
+  {
+   "label": "str_written_exam"
+  },
+  {
+   "asciz": "Written Exam"
+  },
+  {
+   "label": "str_skill_exam"
+  },
+  {
+   "asciz": "Skill Exam"
+  },
+  {
+   "label": "str_practical_exam"
+  },
+  {
+   "asciz": "Practical Exam"
+  },
+  {
+   "include": "credits_strings.S"
+  },
+  {
+   "bytes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "include": "roster_en_duel_quotes.S"
+  },
+  {
+   "label": "str_begin_the_practical_exam"
+  },
+  {
+   "asciz": "Begin the practical exam!"
+  },
+  {
+   "label": "str_okay_nit_s_so_enough_for_the_examination"
+  },
+  {
+   "asciz": "Okay.#nIt's so enough for the examination, finish the duel now.#nYou're perfect."
+  },
+  {
+   "label": "str_hmm_nice_attack"
+  },
+  {
+   "asciz": "Hmm, nice attack."
+  },
+  {
+   "asciz": "Hmm, so you're using that Spell."
+  },
+  {
+   "asciz": "I see, you choose to activate a Trap..."
+  },
+  {
+   "asciz": "Excellent direct damage."
+  },
+  {
+   "label": "str_special_summon_a_monster_via_fusion_good"
+  },
+  {
+   "asciz": "Special Summon a monster via fusion. Good!"
+  },
+  {
+   "label": "str_special_summon_a_monster_via_ritual_good"
+  },
+  {
+   "asciz": "Special Summon a monster via ritual. Good!"
+  },
+  {
+   "label": "str_special_summon_a_monster_good"
+  },
+  {
+   "asciz": "Special Summon a monster... Good!"
+  },
+  {
+   "label": "str_after_a_few_turns"
+  },
+  {
+   "asciz": "After a few turns."
+  },
+  {
+   "include": "demo_duels_strings.S"
+  }
+ ]
+}

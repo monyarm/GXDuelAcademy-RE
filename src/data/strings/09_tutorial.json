@@ -1,0 +1,827 @@
+{
+ "domain": "tutorial",
+ "entries": [
+  {
+   "label": "str_on_the_duel_screen_you_place_your_cards"
+  },
+  {
+   "asciz": "On the duel screen, you place your cards in 8 locations: #r Deck Zone"
+  },
+  {
+   "asciz": "Fusion Deck Zone"
+  },
+  {
+   "asciz": "Monster Card Zone"
+  },
+  {
+   "asciz": "Spell & Trap Card Zone"
+  },
+  {
+   "asciz": "Field Card Zone"
+  },
+  {
+   "asciz": "Hand"
+  },
+  {
+   "asciz": "Graveyard"
+  },
+  {
+   "asciz": "Cards removed from play"
+  },
+  {
+   "asciz": "I'll explain each location in detail. #r I may use some words that you don't understand yet, but I promise to explain it to you later."
+  },
+  {
+   "asciz": "You place your Deck here. #n This is the Deck Zone."
+  },
+  {
+   "asciz": "You place your Fusion Deck here. #n This is the Fusion Deck Zone."
+  },
+  {
+   "asciz": "This is your hand. You'll see the cards you draw from your Deck."
+  },
+  {
+   "asciz": "If you have too many cards in your hand to fit in the screen, press Left or Right on the +Control Pad. #r You can see the rest of your cards."
+  },
+  {
+   "asciz": "You Summon or Set monsters in the Monster Card Zone."
+  },
+  {
+   "asciz": "You can have up to 5 monsters in the Monster Card Zone."
+  },
+  {
+   "asciz": "You can Set Spells and Traps in the Spell & Trap Card Zone. You must place them here first before activating them."
+  },
+  {
+   "asciz": "You can have up to 5 cards in the Spell & Trap Card Zone. #r However, you only place Field Spell Cards in the Field Spell Zone."
+  },
+  {
+   "asciz": "Therefore, even if your Spell & Trap Card Zone is full, you can still play a Field Spell Card."
+  },
+  {
+   "asciz": "Destroyed or offered monsters, used Spells, etc. #r are placed in the Graveyard."
+  },
+  {
+   "asciz": "Cards can sometimes be \\\"removed from play.\\\" #r If they are, they're placed here. This shows that the cards are removed from play."
+  },
+  {
+   "asciz": "You can look at the cards in your opponent's Graveyard. You can also look at your opponent's cards that are removed from play."
+  },
+  {
+   "asciz": "Therefore, if your opponent's card goes to the Graveyard, you should see what it is."
+  },
+  {
+   "asciz": "In a Duel, you and your opponent take alternating turns. #r Turns are broken down into 5 phases: #n Draw Phase, #n Standby Phase, #n Main Phase, #n Battle Phase #n and End Phase. #r I'll explain each phase individually."
+  },
+  {
+   "asciz": "First is the Draw Phase. In this phase, you draw one card from your Deck. #r When you \\\"draw,\\\" you take the top card from your Deck and place it in your hand."
+  },
+  {
+   "asciz": "A \\\"draw\\\" is when you take the top card from your Deck and place it in your hand."
+  },
+  {
+   "asciz": "After you draw, this phase ends. Proceed to the next phase."
+  },
+  {
+   "asciz": "Standby Phase: #n In this phase, you make preparations before entering the Main Phase."
+  },
+  {
+   "asciz": "Depending on the card, during this phase, card effects can activate, you might pay LP, etc. An example is @5\\\"Snatch Steal\\\"@7."
+  },
+  {
+   "asciz": "The Standby Phase is the phase for these kinds of effects."
+  },
+  {
+   "asciz": "Main Phase: #n You mainly use your cards during this phase."
+  },
+  {
+   "asciz": "First, you can summon monsters. Take a monster in your hand and place it on the field."
+  },
+  {
+   "asciz": "You can Flip Summon and Special Summon as many times as you like per turn, but you can only Normal Summon or Set once per turn. #r Once you Normal Summon or Set one monster, you cannot Normal Summon or Set another monster. #r I'll explain more about summoning later. #r For now, just remember that you can only Normal Summon or Set once per turn. #r Other than summoning monsters, you can use Spells and Set Traps."
+  },
+  {
+   "asciz": "Next is the Battle Phase. #n You can battle with your monsters!"
+  },
+  {
+   "asciz": "You can attack your opponent's monsters with the monsters on your field."
+  },
+  {
+   "asciz": "However, each monster can only attack once per turn. Make sure you know the target of your monster's attack."
+  },
+  {
+   "asciz": "You're not required to enter this phase. #n You can skip this phase if you want. #r After the Battle Phase, you enter the Main Phase again. #r The Main Phase after the Battle Phase is called Main Phase 2. #r Therefore, the Main Phase before the Battle Phase is known as Main Phase 1. #r If you choose not to enter the Battle Phase, it means Main Phase 1 simply continues."
+  },
+  {
+   "asciz": "Main Phase 2: #n As I explained previously, this is the Main Phase after the Battle Phase."
+  },
+  {
+   "asciz": "Even though it's called Main Phase 2, you can do the same things as in Main Phase 1. #r You can summon monsters, use Spells and Set Traps."
+  },
+  {
+   "asciz": "However, as I mentioned before, you can only Normal Summon or Set one monster per turn. #r Therefore, if you Normal Summoned or Set a monster in Main Phase 1, #r you can't Normal Summon or Set another monster in Main Phase 2. #r In this phase, you'll usually play a post-battle Spell or Trap."
+  },
+  {
+   "asciz": "End Phase: #n This ends your turn. #r There are Spells, etc that can only be used during the End Phase, so their effects activate here."
+  },
+  {
+   "asciz": "At this time, if you have more than 6 cards in your hand, you must discard until you have 6 cards remaining in your hand."
+  },
+  {
+   "asciz": "If you have 7 or fewer cards in your hand, your turn ends. Now it's your opponent's turn. #r Your opponent proceeds from the Draw Phase to the End Phase. After your opponent is done, it's your turn again."
+  },
+  {
+   "asciz": "There are various ways to win a Duel. #r The first way is to lower your opponent's LP to 0. #r You start a Duel with 8000 LP. #r LP decreases due to card effects, losing battles, etc. #r The first person with 0 LP is the loser. #r If you and your opponent's LP become 0 at the same time, it's a draw. #r There are other ways to win than lowering your opponent's LP to 0."
+  },
+  {
+   "asciz": "If a player can't draw a card from the Deck at the required time, the player loses. #r You must always draw a card during the Draw Phase, but there are also card effects that require you to draw cards. #r You can win by lowering your opponent's LP to 0 or forcing your opponent to run out of cards in the Deck. #r$t01 I bet you already have some strategies in my mind."
+  },
+  {
+   "asciz": "These are still more ways to win. #r I'll teach you one. #r In this method, you don't have to worry about your opponent's LP or the number of cards in your opponent's Deck. You win if you gather all the required cards in your hand. #k#n These cards are: #r@5\\\"Right Leg of the Forbidden One\\\"@7"
+  },
+  {
+   "asciz": "@5\\\"Left Leg of the Forbidden One\\\"@7"
+  },
+  {
+   "asciz": "@5\\\"Right Arm of the Forbidden One\\\"@7"
+  },
+  {
+   "asciz": "@5\\\"Left Arm of the Forbidden One\\\"@7"
+  },
+  {
+   "asciz": "@5\\\"Exodia the Forbidden One\\\"@7"
+  },
+  {
+   "asciz": "$t01 If you have all 5 cards in your hand, you win. It's awesome! #r$t00 There are still other ways to win, but try discovering them for yourself!"
+  },
+  {
+   "asciz": "I'll start with Normal Summon. #r Normal Summon means to Summon or Set a monster from your hand. #r As I mentioned before, you can only Normal Summon once per turn. #r First, select a monster in your hand that you want to place on your field."
+  },
+  {
+   "asciz": "Once you decide which monster to place on the field, place it vertically face-up in the Monster Card Zone."
+  },
+  {
+   "asciz": "Placing a monster on the field vertically face-up is called \\\"Attack Position.\\\" #r When you Summon, you place a monster in your hand on the field in \\\"Attack Position.\\\""
+  },
+  {
+   "sjis": "There are instances when you must \\\"offer\\\" during a Normal Summon. #r This is called \\\"Tribute Summon.\\\" #r Look at your Monster Card. Do you see ★? #r The number of ★ shows you the monster's Level. #r If the number of ★ is 1-4, the monster is a \\\"Low-Level Monster.\\\""
+  },
+  {
+   "asciz": "You can summon a \\\"Low-Level Monster\\\" as long as there is an open location in your Monster Card Zone."
+  },
+  {
+   "sjis": "Monsters with 5-6 ★ are \\\"Mid-Level Monsters.\\\""
+  },
+  {
+   "asciz": "In order to place a \\\"Mid-Level Monster\\\" from your hand on to the field, you must \\\"offer\\\" 1 monster on your field as a Tribute."
+  },
+  {
+   "asciz": "$t03 If you do not have a monster on your field that you can \\\"offer,\\\" #r you can't summon a \\\"Mid-Level Monster.\\\""
+  },
+  {
+   "sjis": "$t00 There are higher-Level monsters than \\\"Mid-Level Monsters.\\\" They have 7 or more ★. #r They are \\\"High-Level Monsters.\\\""
+  },
+  {
+   "asciz": "Similar to a \\\"Mid-Level Monster,\\\" you must \\\"offer\\\" to Normal Summon a \\\"High-Level Monster.\\\" However, a \\\"High-Level Monster\\\" requires 2 monsters to be \\\"offered\\\" as a Tribute."
+  },
+  {
+   "asciz": "You lose 2 monsters on your field, but a \\\"High-Level Monster\\\" is a very powerful monster. #r Be careful: Even if you Set, you still must \\\"offer\\\" monsters. Therefore, your opponent will know that you Set a \\\"Mid-Level Monster\\\" or \\\"High-Level Monster.\\\" #r You can choose to attack with a lot of monsters, or you can deal lots of damage with a single powerful monster. #k#n$t01 How you duel is up to you."
+  },
+  {
+   "asciz": "Instead of Summoning, you can also Set a monster."
+  },
+  {
+   "asciz": "Place the monster horizontally face-down. #r When the monster is horizontal, it's in \\\"Defense Position.\\\" #r Summon and Set. #n These are the two ways to place a monster from your hand on to the field."
+  },
+  {
+   "asciz": "Summon and Set. These are the two ways to place a monster from your hand on to the field."
+  },
+  {
+   "asciz": "When you change a monster on your field from \\\"face-down Defense Position\\\" to \\\"face-up Attack Position,\\\" #r this is called a \\\"Flip Summon.\\\""
+  },
+  {
+   "asciz": "Some monsters have effects that activate when they're \\\"Flip Summoned.\\\" Make sure you first Set these monsters."
+  },
+  {
+   "asciz": "Important note: When Flip Summoning, you cannot change a monster from \\\"face-down Defense Position\\\" to \\\"face-up Defense Position.\\\" It must become \\\"face-up Attack Position.\\\" #r Also, a monster cannot be Set and \\\"Flip Summoned\\\" on the same turn. #r A common mistake is Setting a monster when you really want to place it in Attack Position."
+  },
+  {
+   "asciz": "It's time for your monsters to battle. #r The points you use in battle change depending on whether the card is in \\\"Attack Position\\\" or \\\"Defense Position.\\\""
+  },
+  {
+   "asciz": "On a Monster Card, there are ATK and DEF numbers. #r These are the card's Attack Points and Defense Points. #r When the card is in \\\"Attack Position,\\\" use the ATK number. When the card is in \\\"Defense Position,\\\" use the DEF number. Make sure you know what both numbers are before you play the card."
+  },
+  {
+   "asciz": "Now I'll explain the flow of a battle."
+  },
+  {
+   "asciz": "When you enter the Battle Phase, first select which monster you want to attack with. #r Only monsters in \\\"Attack Position\\\" can attack."
+  },
+  {
+   "asciz": "Monsters that can attack have a mark. #r Therefore, select a monster with a mark."
+  },
+  {
+   "asciz": "After you select a monster to attack with, select one of your opponent's monsters as the target of attack."
+  },
+  {
+   "asciz": "The monster that you attack can be in \\\"Attack Position\\\" or \\\"Defense Position.\\\" #r However, be careful: You don't know the DEF of a monster in \\\"face-down Defense Position.\\\""
+  },
+  {
+   "asciz": "If your opponent has no monsters on the field, you can attack your opponent's LP directly. #r Your opponent has no monsters to block your attack, so this is a great opportunity to lower your opponent's LP."
+  },
+  {
+   "asciz": "After selecting your opponent's monster, the two monsters battle. #r First, I'll explain what happens when both monsters are in \\\"Attack Position.\\\""
+  },
+  {
+   "asciz": "First, I'll explain what happens when both monsters are in \\\"Attack Position.\\\""
+  },
+  {
+   "asciz": "If your monster's ATK > your opponent's monster's ATK, #r your opponent's monster is destroyed. #r When both monsters are in \\\"Attack Position,\\\" the monster with greater ATK #r wins. #r The defeated monster is destroyed and sent to the Graveyard. #r Next, the difference in ATK is subtracted from the LP of the losing player. #r If your monster has fewer ATK than your opponent's monster, your monster is destroyed #r and you receive damage. #k#n Be careful when choosing the target of your attack."
+  },
+  {
+   "asciz": "If the ATK of both monsters are the same, they are both destroyed. However, neither player takes any damage to their LP."
+  },
+  {
+   "asciz": "Next, I'll explain a battle where a monster in \\\"Attack Position\\\" attacks a monster in \\\"Defense Position.\\\""
+  },
+  {
+   "asciz": "When attacking a monster in \\\"Defense Position,\\\" compare the attacking monster's ATK with the defending monster's DEF."
+  },
+  {
+   "asciz": "Like now, if the attacking monster's ATK > the defending monster's DEF, #r the defending monster is destroyed. #r Unlike attacking a monster in \\\"Attack Position,\\\" if you destroy a monster in \\\"Defense Position,\\\" #r no damage is dealt to your opponent's LP. #r If the defending monster's DEF > the attacking monster's ATK, #r the attacking monster is not destroyed. However, the point difference is dealt to you as damage. #r You have to be careful when attacking a Set monster."
+  },
+  {
+   "asciz": "If you Set a monster with high DEF, you have a good chance of dealing damage to your opponent. #r Place cards with high DEF in \\\"Defense Position.\\\" #r If the attacking monster's ATK = defending monster's DEF, #r neither monster is destroyed and neither player takes damage."
+  },
+  {
+   "asciz": "When attacking your opponent directly, all the attacking monster's ATK is dealt as damage. #r If you can attack your opponent directly with powerful monsters, your chances of winning increase. #r The damage calculation step is called the \\\"Damage Step.\\\" #r$t01 Make sure to remember that."
+  },
+  {
+   "asciz": "When attacking a monster in \\\"face-down Defense Position,\\\" the \\\"face-down Defense Position\\\" monster #r changes to \\\"face-up Defense Position.\\\""
+  },
+  {
+   "asciz": "If the monster has a \\\"Flip Effect,\\\" the \\\"Flip Effect\\\" activates at this time. #r However, the effect activates after the \\\"Damage Step.\\\" In other words, it activates after damage calculation."
+  },
+  {
+   "asciz": "Even if the monster is destroyed in battle, the effect still activates. #r$t01 Be wary of \\\"Flip Effects\\\" when attacking a monster in \\\"face-down Defense Position.\\\""
+  },
+  {
+   "asciz": "If you have no more monsters to attack with, end the Battle Phase."
+  },
+  {
+   "asciz": "The menu appears when you press the B Button. Select whether to proceed to Main Phase 2 or End Phase."
+  },
+  {
+   "asciz": "You can end the Battle Phase even if you have other monsters to battle with. #r If you want to end the Battle Phase, proceed using the same method."
+  },
+  {
+   "asciz": "Let me talk about Spell Cards. If you use Spell Cards wisely, #r the Duel will proceed in your favor. #r You can use Spell Cards from your hand or you can first place it on your field. #r These are the 2 ways to use Spell Cards. #r However, regardless of which way you choose, you must have an open space in your \\\"Spell & Trap Card Zone\\\" to play a Spell."
+  },
+  {
+   "asciz": "To use a Spell, move the cursor to the card and select \\\"Activate Effect.\\\" #r If you want to place it on the field, place it face-down. #r Unlike a Monster Card, it will always be placed vertically."
+  },
+  {
+   "asciz": "You can Set it to use on your next turn or to trick your opponent. #r$t01 There are various strategies you can use."
+  },
+  {
+   "asciz": "$t00 Depending on the Spell, you may have to pay an \\\"activation cost\\\" when it activates. #r \\\"Discard 1 card from your hand,\\\" \\\"Pay 800 LP\\\" ... are types of \\\"activation costs\\\" written in the card text. #r If you cannot pay this cost, such as having no cards in your hand when the cost is \\\"Discard 1 card from your hand,\\\" #r then you cannot activate the Spell. #r If you have less than 1000 LP and try to play a card with the cost \\\"Pay 1000 LP,\\\" #r what happens? #r If you pay the cost, your LP will fall to 0, so you'll lose. #r Therefore, you also cannot activate the card in this situation."
+  },
+  {
+   "asciz": "Now that you know about \\\"activation cost,\\\" let me teach you about \\\"target.\\\" #r When activating a Spell, you have to select a suitable \\\"target\\\" for the Spell's effect. #r For example, with an \\\"Equip Spell Card,\\\" you have to declare which monster the Spell will equip on."
+  },
+  {
+   "asciz": "The \\\"target\\\" can be a monster, a Spell on the field or something else. #r That's it for activating Spells."
+  },
+  {
+   "asciz": "After the effect of a Spell activates, it becomes effective when it is \\\"applied.\\\" #r For an \\\"Equip Spell Card,\\\" it is \\\"applied\\\" when it is equipped on to the target monster."
+  },
+  {
+   "asciz": "\\\"Destroy\\\" and \\\"draw\\\" effects are also performed when they are \\\"applied.\\\""
+  },
+  {
+   "asciz": "After the effect is \\\"applied,\\\" the Spell is complete. #r Used Spells are sent to the Graveyard."
+  },
+  {
+   "asciz": "However, \\\"Equip Spells\\\" and \\\"Continuous Spells\\\" are not sent to the Graveyard and remain on the field."
+  },
+  {
+   "asciz": "You \\\"activate\\\" a Spell. You pay the \\\"activation cost.\\\" You select a \\\"target.\\\" #r \\\"Activation\\\" occurs first. #r Then the \\\"effect is applied.\\\" Afterwards, the used Spell is sent to the Graveyard. #r This is the flow of using a Spell. Please remember it."
+  },
+  {
+   "asciz": "Let's start with a \\\"Normal Spell.\\\" This Spell Card does not have an icon. #r You can only activate a Normal Spell during your Main Phase."
+  },
+  {
+   "asciz": "After it is used, it is sent to the Graveyard."
+  },
+  {
+   "asciz": "These Spells are easy to use, and many of them have powerful effects."
+  },
+  {
+   "asciz": "Next, I'll explain an \\\"Equip Spell.\\\" #r An \\\"Equip Spell\\\" is a Spell Card with the Equip Icon below the card's name."
+  },
+  {
+   "asciz": "When you activate it, you must designate which monster on the field you will equip it on. #r You are selecting a \\\"target.\\\""
+  },
+  {
+   "asciz": "If the card text specifically states what kind of monster it can equip, #r you must select a target monster that meets the requirements. #r Some Equip Spells can only equip on specific Monster Types or Attributes #r or on your opponent's monsters. Therefore, make sure to read the card text carefully. #r If it meets the requirements, you can not only equip your own monsters, #r but you can also equip your opponent's monsters. #r However, an \\\"Equip Spell\\\" can only equip face-up monsters. #r Since you cannot equip face-down monsters, you cannot select them as targets. #r After selecting a target, it equips on the target monster when the effect is applied."
+  },
+  {
+   "asciz": "After it is used, the equipped \\\"Equip Spell\\\" does not go to the Graveyard and remains on the field. #r However, if the equipped monster is destroyed or offered as a Tribute and leaves the field, #r the \\\"Equip Spell\\\" is destroyed."
+  },
+  {
+   "asciz": "I'll now talk about a \\\"Continuous Spell.\\\" #r When activating, a \\\"Continuous Spell\\\" is the same as a \\\"Normal Spell.\\\" #r It can only be activated during the Main Phase."
+  },
+  {
+   "asciz": "Unlike a \\\"Normal Spell,\\\" once it is activated and becomes face-up, #r it remains on the field."
+  },
+  {
+   "asciz": "Even after the Spell is \\\"applied,\\\" it remains on the field. You can continue to use it as long as it remains on the field. #r Most \\\"Continuous Spells\\\" have this effect. #r Since \\\"Continuous Spells\\\" remain on the field, if you activate 5 Continuous Spells, #r you'll have no more open spaces in your Spell & Trap Card Zone. #r If that happens, you can't activate another Spell."
+  },
+  {
+   "asciz": "Next, I'll explain a \\\"Quick-Play Spell.\\\" #r A \\\"Quick-Play Spell\\\" has one major difference than other Spells. #r As long as it's your turn, you can activate it even if it's not your Main Phase. #r Even if it's not the Main Phase, such as the Standby Phase or when you're attacking during the Battle Phase, #r you can still activate it. This is why it's called a \\\"Quick-Play Spell.\\\" #r However, you can only activate a \\\"Quick-Play Spell\\\" during your turn when it's in your hand."
+  },
+  {
+   "asciz": "If you Set a \\\"Quick-Play Spell\\\" on the field, you can no longer activate it during that turn. #r At this point, it's the same as a Trap Card."
+  },
+  {
+   "asciz": "However, if you Set it, you can also activate it during your opponent's turn. This is the same as a Trap Card."
+  },
+  {
+   "asciz": "Even if it's the Main Phase, you can activate a \\\"Quick-Play Spell\\\" during your opponent's turn as long as it is Set. #r Therefore, you can judge your opponent's actions and choose when to use it."
+  },
+  {
+   "asciz": "A \\\"Ritual Spell\\\" is a Spell used to \\\"Special Summon\\\" a \\\"Ritual Monster.\\\" #r Similar to a \\\"Normal Monster,\\\" if it's your Main Phase, you can activate it #r from your hand or the field."
+  },
+  {
+   "asciz": "I'll explain \\\"Special Summoning\\\" a \\\"Ritual Monster\\\" later."
+  },
+  {
+   "asciz": "Last, I'll explain a \\\"Field Spell.\\\" #r Unlike other Spells, you don't place a \\\"Field Spell\\\" in the \\\"Spell & Trap Card Zone.\\\" #r You place it in the \\\"Field Spell Zone.\\\""
+  },
+  {
+   "asciz": "Even if you Set it face-down or activate it directly from your hand, you must place it in the \\\"Field Spell Zone.\\\" #r After a \\\"Field Spell\\\" activates, it is not sent to the Graveyard. #r It remains in the \\\"Field Spell Zone.\\\" #r You may have noticed that you and your opponent each have 1 space in the \\\"Field Card Zone.\\\" #r That means you can activate or Set #r only 1 Field Spell Card."
+  },
+  {
+   "asciz": "However, only one Field Spell can be active at a time. #r In other words, if you have an active Field Spell on the field and your opponent activates another Field Spell, #r your Field Spell is sent to the Graveyard."
+  },
+  {
+   "asciz": "This also occurs when you activate a new Field Spell when you have an old Field Spell on the field. The active Field Spell on the field #r goes to the Graveyard when you activate the new Field Spell."
+  },
+  {
+   "asciz": "This also happens if you Set it face-down. After sending the old Field Spell to the Graveyard, Set the new Field Spell."
+  },
+  {
+   "asciz": "A Field Spell affects the entire Duel Field. Not only does it affect your monsters, but it affects your opponent's monsters as well. Similarly, your opponent's Field Spell also affect your monsters. #r Be careful when using Field Spells."
+  },
+  {
+   "asciz": "Unlike Spell Cards, you cannot activate Trap Cards from your hand. #r You must first Set them on the field. They also cannot be activated until your current turn is over."
+  },
+  {
+   "asciz": "However, unlike a Spell, if a Trap is Set on the field and your turn is over, #r you can activate it even during your opponent's turn. #r When your opponent is performing an action, such as drawing a card or summoning a monster, #r you can activate it even then."
+  },
+  {
+   "sjis": "However, there are \\\"activation timings.\\\" If \\\"can activate when ×××\\\" is written in the card text, #r you can only activate it at that time. #r Examples of \\\"activation timings\\\" are \\\"Can activate when your opponent summons a monster\\\" and \\\"Can activate when your opponent declares an attack.\\\" #r During a game, if you Set a Trap and the activation timing is appropriate, #r you will automatically be asked if you want to activate it. Therefore, there's no need to worry about missing your chance."
+  },
+  {
+   "asciz": "Similar to Spells, some Traps have \\\"activation costs.\\\"  You must pay them to activate the Traps. #r Also, there are Traps that require you to select a \\\"target.\\\" #r Similar to Spells, you must select a target when you activate them."
+  },
+  {
+   "asciz": "Similar to a Spell Card, when a Trap's effect ends, you send it to the Graveyard."
+  },
+  {
+   "asciz": "However, \\\"Continuous Traps\\\" remain on the field, similar to \\\"Continuous Spells.\\\" #r The differences between a Spell and a Trap are: A Spell can activate from your hand or your field as long as it's your Main Phase, but a Trap must first be Set on the field and cannot activate until your current turn is done. #r However, you can activate a Trap even during your opponent's turn. These are the main differences between a Spell and a Trap."
+  },
+  {
+   "asciz": "Let's look at a \\\"Counter Trap.\\\" #r A \\\"Counter Trap\\\" is always activated due to an effect. #r It may activate due to the activation of a Spell or a Trap. #r It may also activate when your opponent summons a monster. #r Whatever the cause, it only activates due to some effect or action."
+  },
+  {
+   "asciz": "Be careful - Unlike other Traps, you cannot activate it whenever you like."
+  },
+  {
+   "asciz": "A \\\"Continuous Trap\\\" remain on the field even after it activates. #r As mentioned previously, this is the same as a \\\"Continuous Spell.\\\""
+  },
+  {
+   "asciz": "As long as a \\\"Continuous Trap\\\" remain on the field, its effect remains active. #r It's a powerful Trap because not only can you activate it during your opponent's turn, but it also remains on the field. #r However, since the card remains on the field, the card's effect continues to affect you too. #r Think carefully when using it."
+  },
+  {
+   "sjis": "I mentioned Spell/Trap activation timings earlier. #r The game automatically asks you at the appropriate activation timing, #r so you don't have to worry if you can activate a Spell/Trap or not. #r$t03 However, it can become annoying to be asked over and over, such as when you have a \\\"Quick-Play Spell.\\\" #r$t00 In that case, you can select the activation timing. #r In the Option Screen, set Activation Timing to Manual. You can now freely choose the activation timings of Spells and Traps. #r Once you get used to dueling, it may be good to set your activation timing. #r However, you cannot choose activation timings for cards that only activate during exact timings, such as cards that have \\\"can only activate during ×××\\\" written in its text. #r Be careful."
+  },
+  {
+   "asciz": "Now, I'll explain \\\"Chains.\\\" #r A \\\"chain\\\" is when a card activates in response to another card's activation. #r When you activate a card's effect, your opponent has the chance to \\\"chain.\\\""
+  },
+  {
+   "asciz": "In this example, you are allowed to \\\"chain\\\" in response to the activation of your opponent's Spell."
+  },
+  {
+   "asciz": "Your opponent can chain in response to this Trap's activation."
+  },
+  {
+   "asciz": "If your opponent doesn't chain, you are allowed to \\\"chain\\\" your own card. #r You can add as much as you like to the \\\"chain.\\\" #r When neither player chooses to \\\"chain\\\" any further, the \\\"chain\\\" resolves, #r starting with the last card added to the \\\"chain.\\\""
+  },
+  {
+   "asciz": "Spells, Traps and the effects of Effect Monsters have certain speeds. #r In order to chain, the speed of the new card must be equal or faster than the previously activated card. #r Normal Spells, Equip Spells, Field Spells and the effects of Effect Monsters are Speed 1."
+  },
+  {
+   "asciz": "These cards cannot activate a chain. #r Quick-Play Spells, Normal Traps and induced effects of Effect Monsters are Speed 2."
+  },
+  {
+   "asciz": "These cards can chain to cards with Speed 1-2. #r Cards that activate without selecting a timing is Speed 2. #r Counter Traps are Speed 3."
+  },
+  {
+   "asciz": "They can chain regardless of the other card's speed. #r These cards have the fastest speed. #r Only Speed 3 cards can chain to other Speed 3 cards."
+  },
+  {
+   "asciz": "There is a difference between activation and application. They're easily confused, so please listen carefully. #r First is \\\"activation.\\\" When an effect activates, if there is an activation cost, you must pay it. #r Also, if you must select a target, select it. #r So far, this is activation. For example, for Equip Spell Cards, \\\"activation\\\" is the period of time from when you activate the effect to when you select which monster to equip."
+  },
+  {
+   "asciz": "Next is \\\"application.\\\" This is when the effect is fulfilled. #r In the previous example, this is when the monster's ATK and DEF increase."
+  },
+  {
+   "asciz": "Do you now understand the difference between \\\"activation\\\" and \\\"application?\\\" #r During \\\"chain\\\" progression, effects are not \\\"applied.\\\" #r When the \\\"chain\\\" ends, the effect you want to \\\"activate\\\" may have been negated, #r so you have to be careful about the order of the \\\"chain.\\\""
+  },
+  {
+   "asciz": "Sometimes, multiple Spell effects activate at the same time."
+  },
+  {
+   "asciz": "The player whose turn it is #r gets to choose which card activates first. #r In this case, you get to choose which effect activates: #r @5\\\"Man-Eater Bug\\\"@7's effect or @5\\\"Needle Worm\\\"@7's effect. #r What happens if you and your opponent activate an effect at the same time? #r The person whose turn it is gets to activate his/her effect first. #r That's important to remember."
+  },
+  {
+   "asciz": "Next, I'll explain \\\"Special Summon.\\\" \\\"Special Summon\\\" is a little difficult, so please listen carefully. #r \\\"Special Summon\\\" is when you summon a monster in a special way. #r Unlike a \\\"Normal Summon,\\\" you can \\\"Special Summon\\\" multiple times within a single turn. #r However, unless specifically allowed, #r you cannot \\\"Special Summon\\\" a monster to the field in \\\"face-down Defense Position.\\\" #r Be careful - you are not allowed to \\\"Set,\\\" like in a \\\"Normal Summon/Set.\\\""
+  },
+  {
+   "asciz": "Now I'll explain \\\"Fusion Summon.\\\" \\\"Fusion Summon\\\" is a type of Special Summon. #r First, place your \\\"Fusion Monsters\\\" in the Fusion Deck. #r If you don't place them in your Fusion Deck, you can't use \\\"Fusion Monsters\\\" during the Duel."
+  },
+  {
+   "sjis": "In order to \\\"Fusion Summon\\\" a \\\"Fusion Monster,\\\" #r you must have the following cards: #r First, you need \\\"Fusion-Material Monsters.\\\" #r There are specific \\\"Fusion-Material Monsters\\\" for each \\\"Fusion Monster.\\\" #r Look at the card text of the \\\"Fusion Monster.\\\" #r The names of the monsters are: \\\"△△△△＋××××\\\" #r Those are \\\"Fusion-Material Monsters.\\\" #r \\\"Fusion-Material Monsters\\\" can be on the field and/or in your hand. #r Unlike a \\\"Tribute Summon,\\\" they do not need to be on the field."
+  },
+  {
+   "asciz": "You also need the Spell Card @5\\\"Polymerization\\\"@7."
+  },
+  {
+   "asciz": "If you do not have it, you cannot \\\"Fusion Summon.\\\" Therefore, don't forget to include it in your Deck. #r Once you have @5\\\"Polymerization\\\"@7 and the \\\"Fusion-Material Monsters,\\\" you can \\\"Fusion Summon.\\\" #r First, activate @5\\\"Polymerization\\\"@7."
+  },
+  {
+   "asciz": "Next, select the \\\"Fusion Monster\\\" from your Fusion Deck that you wish to \\\"Fusion Summon.\\\""
+  },
+  {
+   "asciz": "Select the \\\"Fusion Monster,\\\" and then select the \\\"Fusion Monster's\\\" \\\"Fusion-Material Monsters.\\\" #r When selecting \\\"Fusion-Material Monsters,\\\" a list appears. Select them from the list. #r After you finish selecting, choose OK from the menu, and you're done! #r When you have multiple copies of the same monster in your hand and on the field, #r you should be careful selecting which monster will be Fusion-Material."
+  },
+  {
+   "asciz": "Send the Fusion-Material Monsters to the Graveyard in order to Special Summon the Fusion Monster to the field. #r \\\"Fusion Monsters\\\" must be in \\\"face-up Attack Position\\\" or \\\"face-up Defense Position.\\\" #r Select Attack Position or Defense Position and place it on the field."
+  },
+  {
+   "asciz": "This is how you use @5\\\"Polymerization\\\"@7 to \\\"Fusion Summon.\\\" #r Since \\\"Fusion Monsters\\\" require @5\\\"Polymerization\\\"@7 and \\\"Fusion-Material,\\\" it may seem like a high cost. However, these monsters are very powerful. #r Use them wisely to win your Duel."
+  },
+  {
+   "asciz": "Next is \\\"Ritual Summon.\\\" This is how you Special Summon \\\"Ritual Monsters.\\\" #r You cannot summon \\\"Ritual Monsters\\\" directly from your hand. #r You must use \\\"Ritual Spell Cards\\\" to \\\"Ritual Summon.\\\" #r To Ritual Summon, you must have the following cards: #r First is a \\\"Ritual Monster.\\\""
+  },
+  {
+   "asciz": "If you don't have this in your hand, you can't even start. #r Next, you must have the appropriate \\\"Ritual Spell Card\\\" for your \\\"Ritual Monster.\\\" #r For example, you need @5\\\"Black Luster Ritual\\\"@7 for @5\\\"Black Luster Soldier\\\"@7."
+  },
+  {
+   "asciz": "You can have this in your hand or on the field. #r Finally, you need monster(s) to \\\"offer.\\\" These can also be in your hand and/or on the field."
+  },
+  {
+   "sjis": "You must \\\"offer\\\" monsters whose total number of ★ #r equals or exceeds the number of ★ of the \\\"Ritual Monster.\\\" #r For example, @5\\\"Black Luster Soldier\\\"@7 has 8 ★."
+  },
+  {
+   "sjis": "Therefore, you can \\\"offer\\\" 2 monsters with 4 ★."
+  },
+  {
+   "sjis": "Or you can offer 1 monster with 4 ★, 1 monster with 3 ★ and 1 monster with 1 ★."
+  },
+  {
+   "sjis": "The total number of ★ of the \\\"offered\\\" monsters can exceed the number of ★ of the Ritual Monster. #r Offering 1 monster with 4 ★, 1 monster with 3 ★ and 1 monster with 2 ★ is OK. #r One warning: #r You cannot \\\"offer\\\" unnecessary monsters. #r You cannot \\\"offer\\\" 1 monster with 5 ★, 1 monster with 4 ★ and 1 monster with 3 ★ #r because 1 monster with 5 ★ and 1 monster with 3 ★ already accounts for 8 ★. #r However, you are allowed to offer 1 monster with 5 ★ and 1 monster with 4 ★ for a total of 9 ★. #r This may be a little difficult to understand, so you may want to study this again."
+  },
+  {
+   "asciz": "It's very difficult to summon \\\"Ritual Monsters,\\\" but their ATK/DEF are very high. #r Use them wisely to win your Duel."
+  },
+  {
+   "asciz": "There are many ways to Special Summon monsters from the Graveyard. You will usually use the effects of Spells/Traps. #r A couple examples are @5\\\"Monster Reborn\\\"@7 and @5\\\"Call of the Haunted\\\"@7."
+  },
+  {
+   "asciz": "Let's use @5\\\"Monster Reborn\\\"@7 as an example. #r First, check to see if you have an open space in your Monster Card Zone. #r If there is no open space in your Monster Card Zone, you can't summon a monster."
+  },
+  {
+   "asciz": "Next, check the Graveyard to see if there is a monster you can Special Summon."
+  },
+  {
+   "asciz": "You may not be able to Special Summon all the monsters that are in your Graveyard. #r A monster that can only be Special Summoned to the field, #r such as a Fusion Monster or a Ritual Monster, must be Special Summoned once in the normal manner #r before it is sent to the Graveyard. If not, it cannot be Special Summoned from the Graveyard. #r A Fusion Monster must be Fusion Summoned with the appropriate Fusion-Material Monsters before it is sent to the Graveyard. #r A Ritual Monster must be properly Ritual Summoned before it is sent to the Graveyard. #r If not, it cannot be Special Summoned from the Graveyard. #r For example, a Ritual Monster that is discarded to the Graveyard from your hand cannot be Special Summoned. #r Once you find the monster you wish to Special Summon from your Graveyard, activate @5\\\"Monster Reborn\\\"@7."
+  },
+  {
+   "asciz": "After you activate @5\\\"Monster Reborn\\\"@7, select the monster you want to Special Summon from the list."
+  },
+  {
+   "asciz": "Once you select your monster, choose Attack Position or Defense Position and place it on the field. #r Since it's a Special Summon, it will be placed face-up."
+  },
+  {
+   "asciz": "That's it for Special Summoning from the Graveyard. #r in this example, we used @5\\\"Monster Reborn\\\"@7, but there are other Spells/Traps that require activation costs #r or determine card position when the monster is Special Summoned to the field. #r For specifics, carefully read the card text."
+  },
+  {
+   "sjis": "Some card text have \\\"This monster cannot be Normal Summoned\\\" written on it. #r Monsters that have specific summoning procedures are \\\"Special Summon Monsters.\\\" #r \\\"Ritual Monsters\\\" and \\\"Fusion Monsters\\\" are \\\"Special Summon Monsters,\\\" #r but there are also other \\\"Special Summon Monsters.\\\" #r An example is: \\\"Remove from play ○ Attribute Monster from the Graveyard...\\\" #r Let's look at the case for @5\\\"Soul of Purity and Light\\\"@7."
+  },
+  {
+   "asciz": "The card text for @5\\\"Soul of Purity and Light\\\"@7 reads: #r \\\"Remove 2 Light Attribute Monsters from your Graveyard to Special Summon.\\\" #r Check to see if you have 2 Light Attribute Monsters in your Graveyard."
+  },
+  {
+   "asciz": "If you do, you can Special Summon @5\\\"Soul of Purity and Light\\\"@7. #r When you point to @5\\\"Soul of Purity and Light\\\"@7 in your hand and press the A Button, the \\\"Special Summon\\\" command appears. #r Select it. #n After you select, the list of cards to remove from the Graveyard appears. #r Select 2 from the list. #r After you do, the selected cards are placed in the \\\"Cards Removed from Play\\\" area."
+  },
+  {
+   "asciz": "Similar to Fusion Summon and Ritual Summon, after selecting Attack Position or Defense Position, #r @5\\\"Soul of Purity and Light\\\"@7 is Special Summoned to the field."
+  },
+  {
+   "asciz": "There are other \\\"Special Summon Monsters,\\\" and the \\\"Special Summon\\\" methods are each different. #r Carefully read the card text."
+  },
+  {
+   "asciz": "I previously mentioned \\\"Fusion Summons\\\" using the Spell Card @5\\\"Polymerization\\\"@7. #r However, there are other ways to \\\"Fusion Summon.\\\" #r One of the ways is to use the Field Spell Card @5\\\"Fusion Gate\\\"@7."
+  },
+  {
+   "asciz": "When @5\\\"Fusion Gate\\\"@7 is active, #r if you have the appropriate \\\"Fusion-Material Monsters,\\\" #r you can \\\"Fusion Summon\\\" without the Spell Card @5\\\"Polymerization\\\"@7. #r If you have the \\\"Fusion-Material Monsters,\\\" press the A Button while on the Fusion Deck. #r When you do, the \\\"Fusion\\\" command appears."
+  },
+  {
+   "asciz": "After that, the rest is the same as when activating @5\\\"Polymerization\\\"@7. #r Select your \\\"Fusion Monster\\\" and the designated \\\"Fusion-Material Monsters.\\\""
+  },
+  {
+   "asciz": "The difference than using the Spell Card @5\\\"Polymerization\\\"@7 is that you do not place the selected \\\"Fusion-Material Monsters\\\" in the Graveyard. #r You remove them from play."
+  },
+  {
+   "asciz": "After removing the \\\"Fusion-Material Monsters\\\" from play, select Attack Position or Defense Position and place it on the field."
+  },
+  {
+   "asciz": "@5\\\"Fusion Gate\\\"@7 is a Field Spell, #r so after you activate the card, you can use its effect as many times as you want. #r The \\\"Fusion-Material Monsters\\\" are removed from play, but since you don't have to use the Spell Card @5\\\"Polymerization\\\"@7, #r it may be easier to \\\"Fusion Summon.\\\""
+  },
+  {
+   "asciz": "There is a special monster among \\\"Fusion Monsters\\\": #r @5\\\"XYZ-Dragon Cannon\\\"@7. This monster is a \\\"Fusion Monster,\\\" #r but you cannot \\\"Fusion Summon\\\" it. #r To Special Summon this monster, you need @5\\\"X-Head Cannon\\\"@7,"
+  },
+  {
+   "asciz": "@5\\\"Y-Dragon Head\\\"@7,"
+  },
+  {
+   "asciz": "and @5\\\"Z-Metal Tank\\\"@7 on your field."
+  },
+  {
+   "asciz": "Remove these 3 monsters from play to Special Summon. #r When the 3 monsters are on your field, press the A Button while on the Fusion Deck. #r The \\\"Special Summon\\\" command appears."
+  },
+  {
+   "asciz": "After selecting, proceed as if it's a regular Fusion Summon. #r Instead of \\\"Fusion-Material Monsters,\\\" #r select @5\\\"X-Head Cannon\\\"@7, @5\\\"Y-Dragon Head\\\"@7 #r and @5\\\"Z-Metal Tank\\\"@7."
+  },
+  {
+   "asciz": "After removing the 3 selected monsters from play, choose Attack Position or Defense Position and place it on the field."
+  },
+  {
+   "asciz": "That's it for Special Summoning @5\\\"XYZ-Dragon Cannon\\\"@7. #r It's a \\\"Fusion Monster,\\\" but you cannot \\\"Fusion Summon\\\" it. Be careful when playing it."
+  },
+  {
+   "asciz": "There are some card effects that may be difficult to understand. #r First is the case when you chain @5\\\"Mystical Space Typhoon\\\"@7 to the activation of @5\\\"Raigeki\\\"@7."
+  },
+  {
+   "asciz": "Apply the effects in chain activation order. #r First is @5\\\"Mystical Space Typhoon\\\"@7."
+  },
+  {
+   "asciz": "@5\\\"Raigeki\\\"@7 is destroyed due to the effect of @5\\\"Mystical Space Typhoon\\\"@7. #r However, the chain remains."
+  },
+  {
+   "asciz": "@5\\\"Raigeki\\\"@7 is destroyed, but the effect still activates. #n Is this strange? #r The effect of @5\\\"Mystical Space Typhoon\\\"@7 is only \\\"Destroy one Spell or Trap Card.\\\" #r It cannot destroy an effect that already activated. Be careful."
+  },
+  {
+   "asciz": "The next example is when you chain @5\\\"Mystical Space Typhoon\\\"@7 to the activation of @5\\\"Premature Burial\\\"@7."
+  },
+  {
+   "asciz": "Apply the effects in chain activation order. First is @5\\\"Mystical Space Typhoon\\\"@7."
+  },
+  {
+   "sjis": "Due to the effect of @5\\\"Mystical Space Typhoon\\\"@7, @5\\\"Premature Burial\\\"@7 is destroyed. #r The effect of @5\\\"Premature Burial\\\"@7 is applied next. However…"
+  },
+  {
+   "asciz": "@5\\\"Premature Burial\\\"@7 was already destroyed by the effect of @5\\\"Mystical Space Typhoon\\\"@7. #r Therefore, the effect of @5\\\"Premature Burial\\\"@7 is not applied. #r For an Equip Spell, Field Spell, Continuous Spell or Continuous Trap, #r its effect only stays active when it's on the field. #r Therefore, if it is destroyed in a chain, its effect is not applied. #r This is different than a Normal Spell, Quick-Play Spell or Normal Trap."
+  },
+  {
+   "asciz": "The next example is when you chain 3 @5\\\"Numinous Healer\\\"@7 cards."
+  },
+  {
+   "asciz": "When you receive battle damage, the face-down Trap Card @5\\\"Numinous Healer\\\"@7 activates."
+  },
+  {
+   "asciz": "Next, @5\\\"Numinous Healer\\\"@7 chains."
+  },
+  {
+   "asciz": "Do you know why it chains at this timing? #r For Traps with specific activation timings, they can chain if they have the same activation timings. #r If the activation timings are not the same, they cannot chain. #r Now we'll chain another @5\\\"Numinous Healer\\\"@7!"
+  },
+  {
+   "asciz": "Apply the effects of the 3 @5\\\"Numinous Healer\\\"@7 in order."
+  },
+  {
+   "asciz": "Be careful - Cards in the chain are not sent to the Graveyard until the chain ends. #r Until then, they remain on the field. #r Therefore, the effect \\\"Gain 500 LP for every @5\\\"Numinous Healer\\\"@7 in your Graveyard\\\" #r does not activate."
+  },
+  {
+   "asciz": "The 3 cards were sent to the Graveyard simultaneously when the chain ended. #r Cards in a chain are sent to the Graveyard after the chain ends. #r Please remember that."
+  },
+  {
+   "asciz": "You can't win a Duel just by playing powerful cards. #r In order to win a Duel, you have to effectively use Spells, Traps and Effect Monsters. #r It takes time to learn how to use your cards effectively, so I'll teach you some techniques."
+  },
+  {
+   "asciz": "If you use @5\\\"Tribute to the Doomed\\\"@7 and @5\\\"Call of the Haunted\\\"@7, #r you can quickly summon a powerful monster and destroy your opponent's monster. #r I'll show you. #r First, activate @5\\\"Tribute to the Doomed\\\"@7. Discard @5\\\"Blue-Eyes White Dragon\\\"@7 #r and destroy your opponent's monster on the field."
+  },
+  {
+   "asciz": "Next, you chain. Activate @5\\\"Call of the Haunted\\\"@7 that you Set earlier."
+  },
+  {
+   "asciz": "Special Summon @5\\\"Blue-Eyes White Dragon\\\"@7 that you discarded to the Graveyard earlier when you paid the cost of @5\\\"Tribute to the Doomed\\\"@7."
+  },
+  {
+   "asciz": "Use the effect of @5\\\"Tribute to the Doomed\\\"@7 to destroy the target monster."
+  },
+  {
+   "asciz": "If you effectively use Spells and Traps, you can do combos like this one. #r Instead of using cards separately, they can sometimes be more effective in combos."
+  },
+  {
+   "asciz": "I'll show you a combo using an Effect Monster and a Spell Card."
+  },
+  {
+   "asciz": "This one uses the effects of @5\\\"Cyber-Stein\\\"@7 and @5\\\"Megamorph\\\"@7. #r If you use these 2 cards together, you can quickly summon a powerful monster."
+  },
+  {
+   "asciz": "Activate the effect of @5\\\"Cyber-Stein\\\"@7. Pay 5000 LP #r to Special Summon 1 Fusion Monster from your Fusion Deck in Attack Position."
+  },
+  {
+   "asciz": "@5\\\"Blue-Eyes Ultimate Dragon\\\"@7 has excellent ATK, but you can increase its ATK further with this card. #r Activate @5\\\"Megamorph\\\"@7."
+  },
+  {
+   "asciz": "With this card, if you have less LP than your opponent, #r the equipped monster's original ATK is doubled. #r Since you already paid 5000 LP for the effect of @5\\\"Cyber-Stein\\\"@7, #r you have less LP than your opponent. #r Therefore, the ATK of @5\\\"Blue-Eyes Ultimate Dragon\\\"@7 is doubled to 9000."
+  },
+  {
+   "asciz": "You can instantly decrease your opponent's LP to 0 with this combo. #r But be careful - if you have more LP than your opponent, the effect of @5\\\"Megamorph\\\"@7 will halve the equipped monster's original ATK. #r If you don't decrease your opponent's LP to 0, #r your monster will be weakened."
+  },
+  {
+   "asciz": "The opponent has 3 @5\\\"Blue-Eyes White Dragon\\\"@7 on his field."
+  },
+  {
+   "asciz": "You only have @5\\\"Catapult Turtle\\\"@7 in Defense Position and @5\\\"Magical Scientist\\\"@7 in your hand."
+  },
+  {
+   "asciz": "At first glance, it doesn't look like you can win, but this is not necessarily the case. Watch closely. #r Summon @5\\\"Magical Scientist\\\"@7 from your hand in Attack Position."
+  },
+  {
+   "asciz": "Next, activate the effect of @5\\\"Magical Scientist\\\"@7. #r Pay 1000 LP to Special Summon #r a Level 6-or-below Fusion Monster from your Fusion Deck."
+  },
+  {
+   "asciz": "@5\\\"Crimson Sunbird\\\"@7 has 2300 ATK, which is not enough to defeat @5\\\"Blue-Eyes White Dragon\\\"@7. #r However, your turn isn't over."
+  },
+  {
+   "asciz": "Activate the effect of @5\\\"Catapult Turtle\\\"@7. #r By offering 1 monster on your field as a Tribute, #r half that monster's ATK is dealt to the opponent as damage."
+  },
+  {
+   "asciz": "Attacking with summoned monsters is not the only way to deal damage to your opponent. #r If you don't use monster effects effectively, you can't win a Duel."
+  },
+  {
+   "asciz": "I'll teach you how to instantly decrease your opponent's LP to 0 using @5\\\"Power Bond\\\"@7."
+  },
+  {
+   "asciz": "@5\\\"Power Bond\\\"@7 allows you to Special Summon one Machine-Type Fusion Monster from the Fusion Deck. #r Furthermore, the Special Summoned Fusion Monster's ATK increases by its original ATK value. #r Activate @5\\\"Power Bond\\\"@7 to Special Summon @5\\\"Cyber End Dragon\\\"@7."
+  },
+  {
+   "asciz": "Now @5\\\"Cyber End Dragon\\\"@7 has 8000 ATK. #r However, you cannot attack due to the effect of @5\\\"Gravity Bind\\\"@7."
+  },
+  {
+   "asciz": "But you now know that attacking is not the only way to deal damage to your opponent. #r Are you ready? #n Summon @5\\\"Granadora\\\"@7 from your hand in Attack Position."
+  },
+  {
+   "asciz": "Due to the effect of @5\\\"Granadora\\\"@7, you gain 1000 LP."
+  },
+  {
+   "asciz": "Now, @5\\\"Ring of Destruction\\\"@7 that you Set previously activates."
+  },
+  {
+   "asciz": "@5\\\"Ring of Destruction\\\"@7 destroys 1 face-up monster on the field, #r and you both take damage equal to its ATK. #r Select @5\\\"Cyber End Dragon\\\"@7."
+  },
+  {
+   "asciz": "Depending on the situation, destroying your own monster can be an effective strategy. #r Remember that there are many different ways to win a Duel."
+  },
+  {
+   "asciz": "Cards are divided into @5 Monster Cards@7, @5 Spell Cards@7 and @5 Trap Cards@7."
+  },
+  {
+   "asciz": "Let's start with Monster Cards."
+  },
+  {
+   "asciz": "First are @5 Normal Monster Cards@7. These have yellow borders."
+  },
+  {
+   "asciz": "These are the basic cards in battle."
+  },
+  {
+   "sjis": "There are ★ below the card's name. This is the monster's @2 Level@7."
+  },
+  {
+   "asciz": "On the top-right is the @2 Attribute@7."
+  },
+  {
+   "asciz": "At the bottom of the card is important battle information: @2 ATK @7 and @2 DEF@7."
+  },
+  {
+   "asciz": "If you look at the card, @2 Type @7 is not on the card visual. Therefore, on the Detail Screen, check the @4 card text @7 that appears on the right."
+  },
+  {
+   "asciz": "Next are @5 Effect Monsters@7. These have orange borders."
+  },
+  {
+   "asciz": "Unlike Normal Monsters, these monsters have various @2 effects@7."
+  },
+  {
+   "asciz": "The effects are written in the card text."
+  },
+  {
+   "asciz": "Therefore, the text is very important."
+  },
+  {
+   "asciz": "Make sure to check the text in the Detail Screen."
+  },
+  {
+   "asciz": "Next are @5 Ritual Monsters@7. These have blue borders."
+  },
+  {
+   "asciz": "These monsters are @5 summoned @7 using @2 rituals@7."
+  },
+  {
+   "asciz": "The ritual requirements are written in the card text."
+  },
+  {
+   "asciz": "There are Ritual Monsters that also have effects, so make sure to read the text to find out what the effects are."
+  },
+  {
+   "asciz": "Finally, there are @5 Fusion Monsters@7. These cards have violet borders."
+  },
+  {
+   "asciz": "Summon these monsters by @2 fusing@7 various monsters together."
+  },
+  {
+   "asciz": "The card text specifies which monsters you need to fuse together in order to summon this monster."
+  },
+  {
+   "asciz": "There are Fusion Monsters that also have effects."
+  },
+  {
+   "asciz": "I can't stress how important it is to read the card text."
+  },
+  {
+   "asciz": "Next are @5 Spell Cards@7. These cards have green borders."
+  },
+  {
+   "asciz": "There are 6 different types of Spells:"
+  },
+  {
+   "asciz": "Normal Spells,"
+  },
+  {
+   "asciz": "Equip Spells,"
+  },
+  {
+   "asciz": "Field Spells,"
+  },
+  {
+   "asciz": "Quick-Play Spells,"
+  },
+  {
+   "asciz": "Continuous Spells"
+  },
+  {
+   "asciz": "and Ritual Spells."
+  },
+  {
+   "asciz": "Spell Cards that are not Normal Spell Cards have icons under the cards' names."
+  },
+  {
+   "asciz": "The effect of a Spell Card is also written in the card text."
+  },
+  {
+   "asciz": "In order to use Spells effectively, make sure to read and understand the card text."
+  },
+  {
+   "asciz": "Finally, there are @5 Trap Cards@7. These have purple borders."
+  },
+  {
+   "asciz": "There are 3 different kinds of traps:"
+  },
+  {
+   "asciz": "Normal Traps,"
+  },
+  {
+   "asciz": "Continuous Traps"
+  },
+  {
+   "asciz": "and Counter Traps."
+  },
+  {
+   "asciz": "Continuous Traps and Counter Traps also have icons, so you can tell them apart from Normal Traps."
+  },
+  {
+   "asciz": "A Trap's effect is also written in the card text."
+  },
+  {
+   "asciz": "Make sure to read the card text before using it."
+  },
+  {
+   "include": "help_texts_strings.S"
+  }
+ ]
+}

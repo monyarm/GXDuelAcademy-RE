@@ -1,0 +1,1073 @@
+{
+ "domain": "calendar_progress",
+ "entries": [
+  {
+   "include": "roster_en_names.S"
+  },
+  {
+   "asciz": "Option"
+  },
+  {
+   "include": "calendar_weekdays.S"
+  },
+  {
+   "label": "ui_am"
+  },
+  {
+   "asciz": "AM"
+  },
+  {
+   "label": "ui_pm"
+  },
+  {
+   "asciz": "PM"
+  },
+  {
+   "label": "ui_night"
+  },
+  {
+   "asciz": "Night"
+  },
+  {
+   "label": "str_6_d_7"
+  },
+  {
+   "asciz": "@6%d@7"
+  },
+  {
+   "include": "calendar_strings.S"
+  },
+  {
+   "label": "str_gained_2_6_d_7_7"
+  },
+  {
+   "sjis": "Gained @2@6%d@7@7 ＤＰ！"
+  },
+  {
+   "label": "str_acquired_5_s_7"
+  },
+  {
+   "asciz": "Acquired @5%s@7!"
+  },
+  {
+   "asciz": "Your DP decreased to half."
+  },
+  {
+   "asciz": "You lost \\\"@5%s@7\\\"!"
+  },
+  {
+   "label": "str_acquired_2_5_s_7_7_card"
+  },
+  {
+   "asciz": "Acquired @2@5%s@7@7 card!"
+  },
+  {
+   "asciz": "The Harpies in your Deck have gone away."
+  },
+  {
+   "label": "str_lost_2_6_d_7_7"
+  },
+  {
+   "sjis": "Lost @2@6%d@7@7 ＤＰ!"
+  },
+  {
+   "label": "str_your_title_is_now_5_s_7"
+  },
+  {
+   "asciz": "Your title is now \\\"@5%s@7.\\\""
+  },
+  {
+   "label": "str_your_dorm_is_now_5_s_7"
+  },
+  {
+   "asciz": "Your dorm is now \\\"@5%s@7!\\\""
+  },
+  {
+   "label": "str_animation_speed"
+  },
+  {
+   "asciz": "Animation Speed"
+  },
+  {
+   "label": "str_confirm_activation"
+  },
+  {
+   "asciz": "Confirm Activation"
+  },
+  {
+   "asciz": "Auto"
+  },
+  {
+   "label": "str_manual"
+  },
+  {
+   "asciz": "Manual"
+  },
+  {
+   "asciz": "Enter the password."
+  },
+  {
+   "asciz": "Analyzing now."
+  },
+  {
+   "asciz": "Incorrect Password."
+  },
+  {
+   "asciz": "All Spell."
+  },
+  {
+   "asciz": "All Field Spell."
+  },
+  {
+   "asciz": "All Equip Spell."
+  },
+  {
+   "asciz": "All Infinite Spell."
+  },
+  {
+   "label": "str_request_duel_with"
+  },
+  {
+   "asciz": "Request Duel with"
+  },
+  {
+   "asciz": "All Spell."
+  },
+  {
+   "asciz": "All Trap."
+  },
+  {
+   "asciz": "All Counter Trap."
+  },
+  {
+   "asciz": "All Infinite Trap."
+  },
+  {
+   "asciz": "All Effect Monsters."
+  },
+  {
+   "asciz": "Written Exam"
+  },
+  {
+   "asciz": "All Ritual Monsters."
+  },
+  {
+   "asciz": "All Fusion Monsters."
+  },
+  {
+   "asciz": "All High Level Monsters."
+  },
+  {
+   "asciz": "All Middle Level Monsters."
+  },
+  {
+   "asciz": "All Level 5 or above Monsters."
+  },
+  {
+   "asciz": "Remove Forbidden/Limited cards."
+  },
+  {
+   "label": "str_forbidden_cards"
+  },
+  {
+   "asciz": "Forbidden Cards"
+  },
+  {
+   "label": "str_limited_cards"
+  },
+  {
+   "asciz": "Limited Cards"
+  },
+  {
+   "label": "str_semi_limited_cards"
+  },
+  {
+   "asciz": "Semi-Limited Cards"
+  },
+  {
+   "asciz": "Remove"
+  },
+  {
+   "label": "str_selected_cards"
+  },
+  {
+   "asciz": "Selected Cards"
+  },
+  {
+   "asciz": "Your card"
+  },
+  {
+   "asciz": "Opponent's card"
+  },
+  {
+   "label": "str_traded_cards"
+  },
+  {
+   "asciz": "Traded Cards"
+  },
+  {
+   "asciz": "Are you sure you want to start trading?"
+  },
+  {
+   "asciz": "Details of opponent's card"
+  },
+  {
+   "asciz": "Returning to card selection because the opponent cancelled trading."
+  },
+  {
+   "asciz": "Trade completed."
+  },
+  {
+   "asciz": "End Trade"
+  },
+  {
+   "asciz": "Completion Ratio:"
+  },
+  {
+   "asciz": "In which Deck do you want to set \\\"@5%s@7\\\"?"
+  },
+  {
+   "asciz": "No Deck"
+  },
+  {
+   "asciz": "Pack"
+  },
+  {
+   "asciz": "FAVOURITES"
+  },
+  {
+   "asciz": "Number of cards"
+  },
+  {
+   "asciz": "MAIN DECK"
+  },
+  {
+   "asciz": "SIDE DECK"
+  },
+  {
+   "asciz": "FILTER"
+  },
+  {
+   "label": "str_all_packs"
+  },
+  {
+   "asciz": "All Packs"
+  },
+  {
+   "asciz": "Prohibited/Limited for the \\\"@5%s@7\\\""
+  },
+  {
+   "asciz": "This week"
+  },
+  {
+   "label": "str_status"
+  },
+  {
+   "asciz": "Status"
+  },
+  {
+   "asciz": "Duel Point"
+  },
+  {
+   "label": "str_return_to_original_screen_without_changi"
+  },
+  {
+   "asciz": "Return to original screen without changing name."
+  },
+  {
+   "asciz": "Today/@5%s@7"
+  },
+  {
+   "label": "str_result_record"
+  },
+  {
+   "asciz": "Result Record"
+  },
+  {
+   "asciz": "Duel Type"
+  },
+  {
+   "label": "str_single"
+  },
+  {
+   "asciz": "Single"
+  },
+  {
+   "asciz": "Match"
+  },
+  {
+   "asciz": "Time Limit"
+  },
+  {
+   "label": "str_none"
+  },
+  {
+   "asciz": "None"
+  },
+  {
+   "label": "str_6_d_7_minutes"
+  },
+  {
+   "asciz": "@6%d@7 Minutes"
+  },
+  {
+   "label": "str_start_duel"
+  },
+  {
+   "asciz": "Start Duel"
+  },
+  {
+   "asciz": "Linked as @6%d@7"
+  },
+  {
+   "sjis": "Another player is selecting now…"
+  },
+  {
+   "label": "str_there_are_words_unsuitable_in_a_name"
+  },
+  {
+   "asciz": "There are words unsuitable in a name."
+  },
+  {
+   "asciz": "All"
+  },
+  {
+   "label": "str_effect_monster"
+  },
+  {
+   "asciz": "Effect Monster"
+  },
+  {
+   "label": "str_normal_monster"
+  },
+  {
+   "asciz": "Normal Monster"
+  },
+  {
+   "asciz": "New"
+  },
+  {
+   "asciz": "Rare"
+  },
+  {
+   "asciz": "Icon"
+  },
+  {
+   "asciz": "Spell"
+  },
+  {
+   "asciz": "High Level"
+  },
+  {
+   "asciz": "Middle Level"
+  },
+  {
+   "asciz": "Low Level"
+  },
+  {
+   "label": "str_fusion_monster"
+  },
+  {
+   "asciz": "Fusion Monster"
+  },
+  {
+   "label": "str_ritual_monster"
+  },
+  {
+   "asciz": "Ritual Monster"
+  },
+  {
+   "asciz": "First or Second?"
+  },
+  {
+   "asciz": "Opponent chooses First or Second."
+  },
+  {
+   "asciz": "Opponent is choosing a card now."
+  },
+  {
+   "asciz": "Opponent cancelled the Duel."
+  },
+  {
+   "asciz": "DECK IN USE"
+  },
+  {
+   "label": "str_slifer_red"
+  },
+  {
+   "asciz": "Slifer Red"
+  },
+  {
+   "asciz": "Ra Yellow"
+  },
+  {
+   "label": "str_obelisk_blue"
+  },
+  {
+   "asciz": "Obelisk Blue"
+  },
+  {
+   "label": "str_this_deck_cannot_be_edited"
+  },
+  {
+   "asciz": "This Deck cannot be edited."
+  },
+  {
+   "label": "str_there_are_not_enough_related_cards"
+  },
+  {
+   "asciz": "There are not enough related cards."
+  },
+  {
+   "label": "str_cannot_move_all_related_cards"
+  },
+  {
+   "asciz": "Cannot move all related cards."
+  },
+  {
+   "label": "str_there_are_not_enough_cards_in_the_deck_t"
+  },
+  {
+   "asciz": "There are not enough cards in the Deck.  The Deck must have at least 40 cards."
+  },
+  {
+   "label": "str_you_cannot_change_the_number_of_cards_in"
+  },
+  {
+   "asciz": "You cannot change the number of cards in the Deck during a Duel."
+  },
+  {
+   "asciz": "You can't get the card any more."
+  },
+  {
+   "label": "str_select_card"
+  },
+  {
+   "asciz": "Select card"
+  },
+  {
+   "label": "str_select_remaining_6_d_7_cards"
+  },
+  {
+   "asciz": "Select remaining @6%d@7 cards"
+  },
+  {
+   "label": "str_save_game_data_ok"
+  },
+  {
+   "asciz": "Save game data.  OK?"
+  },
+  {
+   "label": "str_name"
+  },
+  {
+   "asciz": "Name:"
+  },
+  {
+   "label": "str_comp"
+  },
+  {
+   "asciz": "Comp."
+  },
+  {
+   "label": "str_select_related_cards"
+  },
+  {
+   "asciz": "Select related cards"
+  },
+  {
+   "label": "str_you_can_still_select_6_d_7_cards"
+  },
+  {
+   "asciz": "You can still select @6%d@7 cards"
+  },
+  {
+   "label": "str_6_d_7_cards_remaining"
+  },
+  {
+   "asciz": "@6%d@7 cards remaining"
+  },
+  {
+   "label": "str_up_to_6_d_7_cards"
+  },
+  {
+   "asciz": "Up to @6%d@7 cards"
+  },
+  {
+   "label": "str_6_d_7_remaining"
+  },
+  {
+   "asciz": "@6%d@7 remaining"
+  },
+  {
+   "label": "str_main"
+  },
+  {
+   "asciz": "Main"
+  },
+  {
+   "asciz": "Side"
+  },
+  {
+   "asciz": "Return to Duel"
+  },
+  {
+   "label": "str_select_card_order"
+  },
+  {
+   "asciz": "Select card order"
+  },
+  {
+   "label": "str_6_d_7_more_fusion_material_required"
+  },
+  {
+   "asciz": "@6%d@7 more Fusion-Material required"
+  },
+  {
+   "label": "str_6_d_7_more_stars_required"
+  },
+  {
+   "asciz": "@6%d@7 more Stars required"
+  },
+  {
+   "label": "str_remove_6_d_7_more"
+  },
+  {
+   "asciz": "Remove @6%d@7 more"
+  },
+  {
+   "label": "str_add_6_d_7_more"
+  },
+  {
+   "asciz": "Add @6%d@7 more"
+  },
+  {
+   "label": "str_select"
+  },
+  {
+   "asciz": "Select"
+  },
+  {
+   "label": "str_current_forbidden_limited_card_list"
+  },
+  {
+   "asciz": "Current Forbidden/Limited Card List"
+  },
+  {
+   "label": "str_stop_entering_password"
+  },
+  {
+   "asciz": "Stop entering password?"
+  },
+  {
+   "label": "str_the_card_password_is_incorrect_or_cannot"
+  },
+  {
+   "asciz": "The card password is incorrect or cannot be used in this game."
+  },
+  {
+   "label": "str_you_cannot_acquire_this_card_from_the_pa"
+  },
+  {
+   "asciz": "You cannot acquire this card from the password machine."
+  },
+  {
+   "label": "str_you_have_already_used_this_password"
+  },
+  {
+   "asciz": "You have already used this password."
+  },
+  {
+   "label": "str_you_need_6_d_7_dp_to_acquire_this_card"
+  },
+  {
+   "asciz": "You need @6%d@7 DP to acquire this card."
+  },
+  {
+   "label": "str_you_need_6_d_7_dp_to_acquire_this_card_w"
+  },
+  {
+   "asciz": "You need @6%d@7 DP to acquire this card.  Will you pay?"
+  },
+  {
+   "label": "str_select_a_pack"
+  },
+  {
+   "asciz": "Select a pack."
+  },
+  {
+   "label": "str_use_password_machine"
+  },
+  {
+   "asciz": "Use Password Machine."
+  },
+  {
+   "label": "str_you_have_too_many_forbidden_limited_card"
+  },
+  {
+   "asciz": "You have too many Forbidden/Limited Cards in your Deck.  Remove cards from your Deck."
+  },
+  {
+   "label": "str_deck_list"
+  },
+  {
+   "asciz": "Deck List"
+  },
+  {
+   "label": "str_simple_battle"
+  },
+  {
+   "asciz": "Simple Battle"
+  },
+  {
+   "label": "str_duel_direction"
+  },
+  {
+   "asciz": "Duel Direction"
+  },
+  {
+   "label": "str_card_name"
+  },
+  {
+   "asciz": "Card Name"
+  },
+  {
+   "asciz": "Alphabet"
+  },
+  {
+   "asciz": "Normal"
+  },
+  {
+   "asciz": "ON"
+  },
+  {
+   "asciz": "OFF"
+  },
+  {
+   "label": "str_yes_i_do"
+  },
+  {
+   "asciz": "Yes, I do."
+  },
+  {
+   "label": "str_no_i_dont"
+  },
+  {
+   "asciz": "No, I don't."
+  },
+  {
+   "label": "str_exit_shop"
+  },
+  {
+   "asciz": "Exit Shop"
+  },
+  {
+   "label": "str_5_s_7_and_5_s_7"
+  },
+  {
+   "asciz": "@5%s@7 and @5%s@7"
+  },
+  {
+   "label": "str_timed_duel_level_6_d_7"
+  },
+  {
+   "asciz": "Timed Duel Level @6%d@7"
+  },
+  {
+   "label": "str_1_card_types"
+  },
+  {
+   "asciz": "1. Card Types"
+  },
+  {
+   "label": "str_2_how_to_construct_a_deck"
+  },
+  {
+   "asciz": "2. How to Construct a Deck"
+  },
+  {
+   "label": "str_3_field_description"
+  },
+  {
+   "asciz": "3. Field Description"
+  },
+  {
+   "label": "str_4_flow_of_a_duel"
+  },
+  {
+   "asciz": "4. Flow of a Duel"
+  },
+  {
+   "label": "str_5_monster_summon"
+  },
+  {
+   "asciz": "5. Monster Summon"
+  },
+  {
+   "label": "str_6_battle_phase"
+  },
+  {
+   "asciz": "6. Battle Phase"
+  },
+  {
+   "label": "str_7_how_to_use_spells_traps"
+  },
+  {
+   "asciz": "7. How to Use Spells/Traps"
+  },
+  {
+   "label": "str_8_chains"
+  },
+  {
+   "asciz": "8. Chains"
+  },
+  {
+   "label": "str_9_special_summon"
+  },
+  {
+   "asciz": "9. Special Summon"
+  },
+  {
+   "label": "str_10_specific_card_faq"
+  },
+  {
+   "asciz": "10. Specific Card FAQ"
+  },
+  {
+   "label": "str_11_combos"
+  },
+  {
+   "asciz": "11. Combos"
+  },
+  {
+   "label": "str_decks"
+  },
+  {
+   "asciz": "Decks"
+  },
+  {
+   "label": "str_deck_edit_screen"
+  },
+  {
+   "asciz": "Deck Edit Screen"
+  },
+  {
+   "label": "str_card_details_2"
+  },
+  {
+   "asciz": "Card Details"
+  },
+  {
+   "label": "str_examine_target_card"
+  },
+  {
+   "asciz": "Examine Target Card"
+  },
+  {
+   "label": "str_put_card_in_deck"
+  },
+  {
+   "asciz": "Put Card in Deck"
+  },
+  {
+   "label": "str_save_different_deck"
+  },
+  {
+   "asciz": "Save Different Deck"
+  },
+  {
+   "label": "str_other_functions"
+  },
+  {
+   "asciz": "Other Functions"
+  },
+  {
+   "label": "str_duel_field"
+  },
+  {
+   "asciz": "Duel Field"
+  },
+  {
+   "label": "str_deck_fusion_deck_location"
+  },
+  {
+   "asciz": "Deck/Fusion Deck Location"
+  },
+  {
+   "label": "str_monster_location"
+  },
+  {
+   "asciz": "Monster Location"
+  },
+  {
+   "label": "str_spell_trap_location"
+  },
+  {
+   "asciz": "Spell/Trap Location"
+  },
+  {
+   "label": "str_graveyard_remove_from_play"
+  },
+  {
+   "asciz": "Graveyard/Remove from Play"
+  },
+  {
+   "label": "str_flow_of_a_duel"
+  },
+  {
+   "asciz": "Flow of a Duel"
+  },
+  {
+   "label": "str_victory_conditions"
+  },
+  {
+   "asciz": "Victory Conditions"
+  },
+  {
+   "label": "str_special_victory_methods"
+  },
+  {
+   "asciz": "Special Victory Methods"
+  },
+  {
+   "label": "str_summon_from_hand"
+  },
+  {
+   "asciz": "Summon from Hand"
+  },
+  {
+   "label": "str_set_from_hand"
+  },
+  {
+   "asciz": "Set from Hand"
+  },
+  {
+   "label": "str_tribute_summon_from_hand"
+  },
+  {
+   "asciz": "Tribute Summon from Hand"
+  },
+  {
+   "label": "str_flip_summon"
+  },
+  {
+   "asciz": "Flip Summon"
+  },
+  {
+   "label": "str_start_battle_phase"
+  },
+  {
+   "asciz": "Start Battle Phase"
+  },
+  {
+   "label": "str_select_attacking_monster"
+  },
+  {
+   "asciz": "Select Attacking Monster"
+  },
+  {
+   "label": "str_target_of_attack"
+  },
+  {
+   "asciz": "Target of Attack"
+  },
+  {
+   "label": "str_damage_step"
+  },
+  {
+   "asciz": "Damage Step"
+  },
+  {
+   "label": "str_activate_flip_effect"
+  },
+  {
+   "asciz": "Activate Flip Effect"
+  },
+  {
+   "label": "str_end_battle"
+  },
+  {
+   "asciz": "End Battle"
+  },
+  {
+   "label": "str_activate_spell_from_hand"
+  },
+  {
+   "asciz": "Activate Spell from Hand"
+  },
+  {
+   "label": "str_normal_spell"
+  },
+  {
+   "asciz": "Normal Spell"
+  },
+  {
+   "label": "str_equip_spell"
+  },
+  {
+   "asciz": "Equip Spell"
+  },
+  {
+   "label": "str_continuous_spell"
+  },
+  {
+   "asciz": "Continuous Spell"
+  },
+  {
+   "label": "str_quick_play_spell"
+  },
+  {
+   "asciz": "Quick-Play Spell"
+  },
+  {
+   "label": "str_ritual_spell"
+  },
+  {
+   "asciz": "Ritual Spell"
+  },
+  {
+   "label": "str_field_spell"
+  },
+  {
+   "asciz": "Field Spell"
+  },
+  {
+   "label": "str_set_trap"
+  },
+  {
+   "asciz": "Set Trap"
+  },
+  {
+   "label": "str_activate_trap"
+  },
+  {
+   "asciz": "Activate Trap"
+  },
+  {
+   "label": "str_counter_trap"
+  },
+  {
+   "asciz": "Counter Trap"
+  },
+  {
+   "label": "str_continuous_trap"
+  },
+  {
+   "asciz": "Continuous Trap"
+  },
+  {
+   "label": "str_set_activation_timings"
+  },
+  {
+   "asciz": "Set Activation Timings"
+  },
+  {
+   "label": "str_chains"
+  },
+  {
+   "asciz": "Chains"
+  },
+  {
+   "label": "str_spell_speed"
+  },
+  {
+   "asciz": "Spell Speed"
+  },
+  {
+   "label": "str_difference_between_activation_and_applic"
+  },
+  {
+   "asciz": "Difference between Activation and Application"
+  },
+  {
+   "label": "str_set_activation_order"
+  },
+  {
+   "asciz": "Set Activation Order"
+  },
+  {
+   "label": "str_special_summon"
+  },
+  {
+   "asciz": "Special Summon"
+  },
+  {
+   "label": "str_fusion_summon_using_c4837"
+  },
+  {
+   "asciz": "Fusion Summon using %c4837"
+  },
+  {
+   "label": "str_ritual_summon_using_ritual_spell"
+  },
+  {
+   "asciz": "Ritual Summon using Ritual Spell"
+  },
+  {
+   "label": "str_special_summon_from_graveyard_using_c484"
+  },
+  {
+   "asciz": "Special Summon from Graveyard using %c4842"
+  },
+  {
+   "label": "str_special_summon_c5251_by_removing_from_gr"
+  },
+  {
+   "asciz": "Special Summon %c5251 by Removing from Graveyard"
+  },
+  {
+   "label": "str_fusion_summon_using_c5276"
+  },
+  {
+   "asciz": "Fusion Summon using %c5276"
+  },
+  {
+   "label": "str_special_summon_c5556"
+  },
+  {
+   "asciz": "Special Summon %c5556"
+  },
+  {
+   "label": "str_c4343_and_c4909"
+  },
+  {
+   "asciz": "%c4343 and %c4909"
+  },
+  {
+   "label": "str_c4966_and_c4909"
+  },
+  {
+   "asciz": "%c4966 and %c4909"
+  },
+  {
+   "label": "str_c4946"
+  },
+  {
+   "sjis": "%c4946×３"
+  },
+  {
+   "label": "str_c4856_c4989"
+  },
+  {
+   "sjis": "%c4856＋%c4989"
+  },
+  {
+   "label": "str_c4426_c4386_c4663"
+  },
+  {
+   "sjis": "%c4426＋%c4386＋%c4663"
+  },
+  {
+   "label": "str_c5657_c4095"
+  },
+  {
+   "sjis": "%c5657＋%c4095"
+  },
+  {
+   "label": "str_c6398_c6397_c5005"
+  },
+  {
+   "sjis": "%c6398＋%c6397＋%c5005"
+  }
+ ]
+}

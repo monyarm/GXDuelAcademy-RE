@@ -1,0 +1,190 @@
+{
+ "domain": "rank_system",
+ "entries": [
+  {
+   "label": "rank_title_king_of_games"
+  },
+  {
+   "asciz": "King of Games"
+  },
+  {
+   "label": "rank_title_prince_of_games"
+  },
+  {
+   "asciz": "Prince of Games"
+  },
+  {
+   "label": "rank_title_celebrity_duelist"
+  },
+  {
+   "asciz": "Celebrity Duelist"
+  },
+  {
+   "label": "rank_title_elite_duelist"
+  },
+  {
+   "asciz": "Elite Duelist"
+  },
+  {
+   "label": "rank_title_honored_duelist"
+  },
+  {
+   "asciz": "Honored Duelist"
+  },
+  {
+   "label": "rank_title_shrewd_duelist"
+  },
+  {
+   "asciz": "Shrewd Duelist"
+  },
+  {
+   "label": "rank_title_superior_duelist"
+  },
+  {
+   "asciz": "Superior Duelist"
+  },
+  {
+   "label": "rank_title_calm_duelist"
+  },
+  {
+   "asciz": "Calm Duelist"
+  },
+  {
+   "label": "rank_title_fiery_duelist"
+  },
+  {
+   "asciz": "Fiery Duelist"
+  },
+  {
+   "label": "rank_title_average_duelist"
+  },
+  {
+   "asciz": "Average Duelist"
+  },
+  {
+   "label": "rank_title_novice_duelist"
+  },
+  {
+   "asciz": "Novice Duelist"
+  },
+  {
+   "label": "rank_title_apprentice_duelist"
+  },
+  {
+   "asciz": "Apprentice Duelist"
+  },
+  {
+   "label": "rank_title_dropout_boy"
+  },
+  {
+   "asciz": "Dropout Boy"
+  },
+  {
+   "asciz": "Occult Duelist"
+  },
+  {
+   "label": "str_duel_points"
+  },
+  {
+   "asciz": "Duel Points"
+  },
+  {
+   "bytes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "str_status_2"
+  },
+  {
+   "asciz": "Status"
+  },
+  {
+   "label": "str_limitation"
+  },
+  {
+   "asciz": "Limitation"
+  },
+  {
+   "label": "str_calendar"
+  },
+  {
+   "asciz": "Calendar"
+  },
+  {
+   "label": "str_edit_deck"
+  },
+  {
+   "asciz": "Edit Deck"
+  },
+  {
+   "label": "str_save"
+  },
+  {
+   "asciz": "Save"
+  },
+  {
+   "label": "str_send_mail"
+  },
+  {
+   "asciz": "Send Mail"
+  },
+  {
+   "label": "str_option"
+  },
+  {
+   "asciz": "Option"
+  },
+  {
+   "label": "str_transmit"
+  },
+  {
+   "asciz": "Transmit"
+  },
+  {
+   "asciz": "Look at current record."
+  },
+  {
+   "asciz": "Look at current limitation rule."
+  },
+  {
+   "asciz": "Look at schedule."
+  },
+  {
+   "asciz": "Edit your Deck."
+  },
+  {
+   "asciz": "Save game data."
+  },
+  {
+   "asciz": "Request a Duel against a rival."
+  },
+  {
+   "asciz": "Change options, such as animation speed and so on."
+  },
+  {
+   "asciz": "Use the Game Boy Advance Game Link cable to trade cards or link battle."
+  },
+  {
+   "asciz": "Duel against another GBA via Game Link cable."
+  },
+  {
+   "asciz": "Trade cards with another GBA via Game Link cable."
+  },
+  {
+   "label": "str_saving_data_now"
+  },
+  {
+   "asciz": "Saving data now."
+  }
+ ]
+}
