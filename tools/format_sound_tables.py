@@ -50,7 +50,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths, rom  # noqa: E402
+from gxda import asmout, cdata, paths, rom  # noqa: E402
 
 WAVES = os.path.join(paths.DATA_DIR, 'wave_shapes.json')
 PAN_GAINS = os.path.join(paths.DATA_DIR, 'pan_gains.json')
@@ -144,29 +144,25 @@ def main() -> int:
         export_pan_gains()
         print(f'Extracted {WAVES}, {PAN_GAINS}')
         return 0
-    w = asmout.Writer().raw(asmout.header('format_sound_tables.py'))
+    w = cdata.CData()
     with open(WAVES, encoding='utf-8') as f:
         waves = b''.join(wave_bytes(x) for x in json.load(f))
-    w.label('sound_waves')
-    for i in range(0, len(waves), 16):
-        w.raw('    .byte ' + ', '.join(f'0x{b:02X}' for b in waves[i:i + 16]))
+    w.label('sound_waves').bytes(waves)
     # noise settings n (D0 command on the noise track): GB NR43 value | 0x8000
     # (restart), written to REG_SOUND4CNT_H by _F_080EFA64
-    w.label('sound_noise').hwords([0x8000 | v for v in NOISE_NR43])
+    w.label('sound_noise').hwords16([0x8000 | v for v in NOISE_NR43])
     with open(PAN_GAINS, encoding='utf-8') as f:
         vol = volume_bytes(json.load(f))
-    w.label('sound_volume')
-    for i in range(0, len(vol), 16):
-        w.raw('    .byte ' + ', '.join(str(b) for b in vol[i:i + 16]))
+    w.label('sound_volume').bytes(vol)
     w.label('sound_unused_psg_mix').bytes(
         [(a * b // 15) << 4 | a * c // 15 for a in range(16) for b in range(16) for c in range(16)])
-    w.label('sound_unused_pitch').hwords([round(256 * 2 ** (n / 384)) for n in range(PCM_STEPS)])
-    w.label('sound_pcm_pitch').hwords([pcm_pitch(n) for n in range(PCM_STEPS)])
-    w.label('sound_psg_pitch').hwords([psg_pitch(n) for n in range(PSG_STEPS)])
-    w.label('sound_psg_steps').hwords(psg_steps())
-    w.label('sound_vibrato_lfo').hwords([lfo(i) & 0xFFFF for i in range(LFO_STEPS)])
-    w.label('sound_rate_scale').hwords([4096 * r // 21024 for r in RATES]).balign(4)
-    w.label('sound_timer_reload').words([0x10000 - round(2 ** 24 / r) for r in RATES])
+    w.label('sound_unused_pitch').hwords16([round(256 * 2 ** (n / 384)) for n in range(PCM_STEPS)])
+    w.label('sound_pcm_pitch').hwords16([pcm_pitch(n) for n in range(PCM_STEPS)])
+    w.label('sound_psg_pitch').hwords16([psg_pitch(n) for n in range(PSG_STEPS)])
+    w.label('sound_psg_steps').hwords16(psg_steps())
+    w.label('sound_vibrato_lfo').hwords16([lfo(i) & 0xFFFF for i in range(LFO_STEPS)])
+    w.label('sound_rate_scale').hwords16([4096 * r // 21024 for r in RATES]).balign(4)
+    w.label('sound_timer_reload').words32([0x10000 - round(2 ** 24 / r) for r in RATES])
     w.label('sound_channel_map').bytes([0] * 4 + [11 - k for k in range(4)])   # nothing reads it
     w.label('sound_channel_rot')
     for k in range(4):
@@ -174,10 +170,11 @@ def main() -> int:
     w.label('sound_interleave')
     for r in range(4):
         w.bytes([(i % 2 ** r) * (16 >> r) + (i >> r) for i in range(16)])
-    w.label('sound_music_index').hwords([0, 0] + list(range(MUSIC_IDS - 2)))
-    w.label('sound_sfx_index').hwords([0] + list(range(SFX_IDS - 1)))
-    w.label('sound_rate_tune').hwords([4096 * 21024 // r for r in RATES]).balign(16)
-    asmout.write_file(paths.generated('sound_tables.S'), w.text())
+    w.label('sound_music_index').hwords16([0, 0] + list(range(MUSIC_IDS - 2)))
+    w.label('sound_sfx_index').hwords16([0] + list(range(SFX_IDS - 1)))
+    w.label('sound_rate_tune').hwords16([4096 * 21024 // r for r in RATES]).balign(16)
+    asmout.write_file(paths.generated('c_src/sound_tables.c'),
+                      w.render('format_sound_tables.py'))
     return 0
 
 

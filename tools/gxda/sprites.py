@@ -88,6 +88,12 @@ def pack(lay: dict) -> bytes:
     return struct.pack('<4I', 16, 16 + len(ft), 0, 0) + ft + at
 
 
+def to_cdata(label: str, lay: dict):
+    """CData object with the layout's exact bytes under `label`."""
+    from gxda import cdata
+    return cdata.CData().label(label).bytes(pack(lay))
+
+
 def asm(label: str, lay: dict) -> list[str]:
     """Assembly for a layout, offsets as local-label differences; bytes == pack()."""
     nf, na, loc = len(lay['frames']), len(lay['anims']), f'.L{label}'

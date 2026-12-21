@@ -15,7 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths, pngio, rom  # noqa: E402
+from gxda import asmout, cdata, paths, pngio, rom  # noqa: E402
 
 # name: (file offset, characters, label)
 FONTS = {'debug8': (0x144C9CC, 256, 'debug_font'), 'stat8': (0x10BDC58, 16, 'stat_font')}
@@ -56,8 +56,9 @@ def fmt() -> None:
             for r in range(8):
                 out.append(sum(1 << (7 - x) for x in range(8)
                                if im.luminance((c % PER_ROW) * 8 + x, (c // PER_ROW) * 8 + r) >= 128))
-        w = asmout.Writer().raw(asmout.header('font_1bpp.py')).label(label).bytes(out)
-        asmout.write_file(paths.generated(f'{label}.S'), w.text())
+        w = cdata.CData().label(label).bytes(out)
+        asmout.write_file(paths.generated(f'c_src/{label}.c'),
+                          w.render('font_1bpp.py'))
 
 
 if __name__ == '__main__':
