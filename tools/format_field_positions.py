@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths  # noqa: E402
+from gxda import cdata, paths  # noqa: E402
 
 from export_field_positions import OUT as JSON  # noqa: E402
 
@@ -17,13 +17,16 @@ from export_field_positions import OUT as JSON  # noqa: E402
 def main() -> int:
     with open(JSON, encoding='utf-8') as f:
         data = json.load(f)
-    w = asmout.Writer().raw(asmout.header('format_field_positions.py')).balign(4)
+    cd = cdata.CData().balign(4)
     for k, table in enumerate(data['tables']):
-        w.label(f'field_positions_{k}')
+        cd.label(f'field_positions_{k}')
         for row in table:
-            w.words([v for p in row for v in p])
-    w.label('field_position_sequence').words(data['sequence'])
-    asmout.write_file(paths.generated('field_positions.S'), w.text())
+            cd.words32([v for p in row for v in p])
+    cd.label('field_position_sequence').words32(data['sequence'])
+    out = paths.generated('c_src/field_positions.c')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(cd.render('format_field_positions.py'))
     return 0
 
 

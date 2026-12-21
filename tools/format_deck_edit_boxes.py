@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths  # noqa: E402
+from gxda import cdata, paths  # noqa: E402
 
 from export_deck_edit_boxes import OUT as JSON, PIECES  # noqa: E402
 
@@ -17,14 +17,16 @@ from export_deck_edit_boxes import OUT as JSON, PIECES  # noqa: E402
 def main() -> int:
     with open(JSON, encoding='utf-8') as f:
         d = json.load(f)
-    w = asmout.Writer().raw(asmout.header('format_deck_edit_boxes.py')).label('deck_edit_columns')
-    w.hwords(d['columns']).label('deck_edit_boxes')
+    cd = cdata.CData().label('deck_edit_columns').hwords16(d['columns']).label('deck_edit_boxes')
     for box in d['boxes']:
         assert len(box) <= PIECES
-        w.words([len(box)])
+        cd.words32([len(box)])
         for t, x, y, attr in box + [[0, 0, 0, 0]] * (PIECES - len(box)):
-            w.bytes([t, x | y << 4]).hwords([attr])
-    asmout.write_file(paths.generated('deck_edit_boxes.S'), w.text())
+            cd.bytes([t, x | y << 4]).hwords16([attr])
+    out = paths.generated('c_src/deck_edit_boxes.c')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(cd.render('format_deck_edit_boxes.py'))
     return 0
 
 

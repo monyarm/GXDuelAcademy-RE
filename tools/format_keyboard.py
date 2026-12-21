@@ -8,28 +8,31 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths  # noqa: E402
+from gxda import cdata, paths  # noqa: E402
 
 from export_keyboard import END, OUT as JSON  # noqa: E402
 
 
-def page(w, label: str, keys: str) -> None:
-    w.label(label)
+def page(cd: cdata.CData, label: str, keys: str) -> None:
+    cd.label(label)
     if keys.isascii():
-        w.bytes(keys.encode('ascii'))
+        cd.bytes(keys.encode('ascii'))
     else:
-        w.hwords([int.from_bytes(k.encode('cp932'), 'big') for k in keys])
-    w.bytes(END)
+        cd.hwords16([int.from_bytes(k.encode('cp932'), 'big') for k in keys])
+    cd.bytes(END)
 
 
 def main() -> int:
     with open(JSON, encoding='utf-8') as f:
         data = json.load(f)
-    w = asmout.Writer().raw(asmout.header('format_keyboard.py'))
+    cd = cdata.CData()
     for i, keys in enumerate(data['jp']):
-        page(w, f'keyboard_jp_{i}', keys)
-    page(w, 'keyboard_en', data['en'])
-    asmout.write_file(paths.generated('keyboard.S'), w.text())
+        page(cd, f'keyboard_jp_{i}', keys)
+    page(cd, 'keyboard_en', data['en'])
+    out = paths.generated('c_src/keyboard.c')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(cd.render('format_keyboard.py'))
     return 0
 
 

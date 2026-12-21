@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths  # noqa: E402
+from gxda import cdata, paths  # noqa: E402
 
 from export_pda_points import OUT as JSON  # noqa: E402
 
@@ -21,12 +21,13 @@ def flat(sets) -> list:
 def main() -> int:
     with open(JSON, encoding='utf-8') as f:
         data = json.load(f)
-    w = asmout.Writer().raw(asmout.header('format_pda_points.py')).label('table_17F3248').bytes(flat(data['markers7']))
-    asmout.write_file(paths.generated('pda_markers7.S'), w.text())
-    w = asmout.Writer().raw(asmout.header('format_pda_points.py'))
-    w.label('table_17F33C8').hwords(data['sizes']).label('table_17F33D8').hwords(data['order'])
-    w.label('table_17F33E8').bytes(flat(data['markers8']))
-    asmout.write_file(paths.generated('pda_markers8.S'), w.text())
+    cd7 = cdata.CData().label('table_17F3248').bytes(flat(data['markers7']))
+    cd8 = cdata.CData().label('table_17F33C8').hwords16(data['sizes']).label('table_17F33D8').hwords16(data['order'])
+    cd8.label('table_17F33E8').bytes(flat(data['markers8']))
+    os.makedirs(paths.generated('c_src'), exist_ok=True)
+    for rel, cd in (('c_src/pda_markers7.c', cd7), ('c_src/pda_markers8.c', cd8)):
+        with open(paths.generated(rel), 'w', encoding='utf-8') as f:
+            f.write(cd.render('format_pda_points.py'))
     return 0
 
 
