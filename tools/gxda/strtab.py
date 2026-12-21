@@ -37,6 +37,10 @@ def emit_strings(w, prefix: str, strings: list) -> list[str]:
     for i, s in enumerate(map(join_lines, strings)):
         labels.append(f'{prefix}_{i}')
         w.label(labels[-1])
-        w.raw(f'    .asciz "{textcodec.gas_asciz(s)}"')
-        w.raw("    .balign 2")
+        if hasattr(w, 'asciz_text'):
+            w.asciz_text(s)
+            w.balign(2)
+        else:
+            w.raw(f'    .asciz "{textcodec.gas_asciz(s)}"')
+            w.raw("    .balign 2")
     return labels

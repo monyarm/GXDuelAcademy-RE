@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths, strtab  # noqa: E402
+from gxda import asmout, cdata, paths, strtab  # noqa: E402
 from gxda.events import enums  # noqa: E402
 
 from export_demo_duels import OUT as JSON, TABLES  # noqa: E402
@@ -22,7 +22,8 @@ def main() -> int:
     en = enums()
     card, who = en['card_ordinal'][1], en['character'][1]
     head = asmout.header('format_demo_duels.py')
-    s, t = asmout.Writer().raw(head), asmout.Writer().raw(head)
+    os.makedirs(paths.generated('include/cdata'), exist_ok=True)
+    s, t = cdata.CData(), asmout.Writer().raw(head)
     for duel, table, kind, _ in TABLES:
         name = f'demo_{duel}_{table}'
         t.label(name)
@@ -36,7 +37,7 @@ def main() -> int:
             cards = [card[c] for c in r.get('cards', [])] + [0, 0]
             t.label(f'{name}_{k}').bytes([who[r['speaker']], r.get('expression', 0)]).hwords([0])
             t.words([labels[k]]).hwords(cards[:2])
-    asmout.write_file(paths.generated('demo_duels_strings.S'), s.text())
+    asmout.write_file(paths.generated('include/cdata/demo_duels_strings.inc'), s.render('format_demo_duels.py', include_header=False))
     asmout.write_file(paths.generated('demo_duels_tables.S'), t.text())
     return 0
 

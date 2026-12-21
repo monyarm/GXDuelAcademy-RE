@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths, strtab  # noqa: E402
+from gxda import asmout, cdata, paths, strtab  # noqa: E402
 
 from export_calendar import OUT as JSON, short  # noqa: E402
 
@@ -30,16 +30,17 @@ def main() -> int:
         'month_short': [e.get('short', short(n)) for n, e in months.items()],
     }
     head = asmout.header('format_calendar.py')
+    os.makedirs(paths.generated('include/cdata'), exist_ok=True)
 
-    w = asmout.Writer().raw(head)
+    w = cdata.CData()
     strtab.emit_strings(w, 'calendar_weekday', groups['weekday'])
-    asmout.write_file(paths.generated('calendar_weekdays.S'), w.text())
+    asmout.write_file(paths.generated('include/cdata/calendar_weekdays.inc'), w.render('format_calendar.py', include_header=False))
 
-    w = asmout.Writer().raw(head)
+    w = cdata.CData()
     strtab.emit_strings(w, 'calendar_weekday_copy', groups['weekday'])
     for g in ('month', 'weekday_short', 'month_short'):
         strtab.emit_strings(w, f'calendar_{g}', groups[g])
-    asmout.write_file(paths.generated('calendar_strings.S'), w.text())
+    asmout.write_file(paths.generated('include/cdata/calendar_strings.inc'), w.render('format_calendar.py', include_header=False))
 
     t = asmout.Writer().raw(head)
     t.label('calendar_month_days').hwords([e['days'] for e in months.values()])

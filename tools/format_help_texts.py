@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths, strtab, textcodec  # noqa: E402
+from gxda import asmout, cdata, paths, strtab, textcodec  # noqa: E402
 
 from export_help_texts import OUT as JSON  # noqa: E402
 
@@ -19,7 +19,8 @@ def main() -> int:
         data = json.load(f)
     ids = sorted(data, key=int)
     head = asmout.header('format_help_texts.py')
-    s = asmout.Writer().raw(head).label('help_texts')
+    os.makedirs(paths.generated('include/cdata'), exist_ok=True)
+    s = cdata.CData().label('help_texts')
     labels = strtab.emit_strings(s, 'help_text', [data[i] for i in ids])
     # offsets into the pool as numbers: the pool is another object, and GAS cannot subtract
     # symbols of two objects (each string is its bytes + NUL, padded to even)
@@ -29,7 +30,7 @@ def main() -> int:
         t.words([int(i), off])
         n = len(textcodec.encode(strtab.join_lines(data[i]), terminator=True))
         off += n + (n & 1)
-    asmout.write_file(paths.generated('help_texts_strings.S'), s.text())
+    asmout.write_file(paths.generated('include/cdata/help_texts_strings.inc'), s.render('format_help_texts.py', include_header=False))
     asmout.write_file(paths.generated('help_texts_table.S'), t.text())
     return 0
 

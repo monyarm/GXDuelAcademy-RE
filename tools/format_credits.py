@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths, strtab  # noqa: E402
+from gxda import asmout, cdata, paths, strtab  # noqa: E402
 
 from export_credits import OUT as JSON  # noqa: E402
 
@@ -19,7 +19,8 @@ def main() -> int:
     with open(JSON, encoding='utf-8') as f:
         data = json.load(f)
     head = asmout.header('format_credits.py')
-    s = asmout.Writer().raw(head)
+    os.makedirs(paths.generated('include/cdata'), exist_ok=True)
+    s = cdata.CData()
     t = asmout.Writer().raw(head)
     count = 0
 
@@ -40,7 +41,7 @@ def main() -> int:
         for b, lines in enumerate(roll):
             block(lines, names[b])
         t.label(f'credits_roll{r}').words(names + [0])
-    asmout.write_file(paths.generated('credits_strings.S'), s.text())
+    asmout.write_file(paths.generated('include/cdata/credits_strings.inc'), s.render('format_credits.py', include_header=False))
     asmout.write_file(paths.generated('credits_tables.S'), t.text())
     return 0
 
