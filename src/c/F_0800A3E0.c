@@ -2,9 +2,10 @@
 #include "structs/DuelState.h"
 
 void F_0800A3E0(u32 a0, u32 a1) {
-    s32 v0;
-    v0 = *(s32 *)&DuelState;
-    *(s32 *)&DuelState = v0 & 0xFFF01FFF | 160 << 8;
-    ((s32 *)&DuelState)[2] = a1;
-    F_0800A334(a0, 0, v0 & 0xFFF01FFF | 160 << 8, 160 << 8);
+    u32 state;
+
+    state = (*(u32 *)&DuelState & ~(0x7F << 13)) | (5 << 13);
+    *(u32 *)&DuelState = state;
+    ((u32 *)&DuelState)[2] = a1;
+    F_0800A334(a0, 0, state, 5 << 13);
 }

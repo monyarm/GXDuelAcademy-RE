@@ -1,5 +1,9 @@
 #include "global.h"
 
+/* Event records start at SaveData+0x4F04 (8 bytes each); byte +4 of a record holds
+   the event kind in its low nibble.  Return the short label shown for that kind. */
+extern u8 SaveData__u8[] asm("SaveData");
+
 extern u32 text_113;
 extern u32 text_114;
 extern u32 text_115;
@@ -11,45 +15,44 @@ extern u32 text_121;
 extern u32 text_122;
 extern u32 text_123;
 
-extern u8 SaveData__u8[] asm("SaveData");
+s32 F_080BB7B8(u32 event_id) {
+    u8(*records)[];
+    s32 text;
 
-s32 F_080BB7B8(u32 a0) {
-    u8(*new_var)[];
-    s32 v0;
-    new_var = &SaveData__u8;
-    switch (((u32)((*new_var)[(a0 << 3) + 20232] << 28)) >> 28) {
+    records = &SaveData__u8;
+    switch (((u32)((*records)[(event_id << 3) + 0x4F08] << 28)) >> 28) {
         case 0:
-            v0 = &text_113;
+            text = &text_113;
             break;
         case 1:
-            v0 = &text_114;
+            text = &text_114;
             break;
         case 2:
-            v0 = &text_115;
+            text = &text_115;
             break;
         case 3:
-            v0 = &text_116;
+            text = &text_116;
             break;
         case 4:
-            v0 = &text_118;
+            text = &text_118;
             break;
         case 5:
-            v0 = &text_119;
+            text = &text_119;
             break;
         case 6:
-            v0 = &text_120;
+            text = &text_120;
             break;
         case 7:
-            v0 = &text_121;
+            text = &text_121;
             break;
         case 8:
-            v0 = &text_122;
+            text = &text_122;
             break;
         case 9:
-            v0 = &text_123;
+            text = &text_123;
             break;
         default:
-            v0 = 0;
+            text = 0;
     }
-    return v0;
+    return text;
 }

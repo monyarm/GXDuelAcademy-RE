@@ -107,11 +107,13 @@ def generate(characters: list):
         short_entries.append((cid, label))
 
     tables.append('@ full names\n')
+    tables.append('char_full_name_ptrs:\n')
     for cid, entry in full_entries:
         comment = '' if 'en' in characters[cid - FIRST_CHARACTER_ID] else \
             f'   @ id {cid} reserved.'
         tables.append(f'.word {entry}{comment}\n')
     tables.append('@ short names\n')
+    tables.append('char_short_name_ptrs:\n')
     for cid, entry in short_entries:
         comment = ''
         if 'en' not in characters[cid - FIRST_CHARACTER_ID]:

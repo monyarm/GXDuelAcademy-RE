@@ -94,7 +94,7 @@ F_0800A498:
     bl	F_0800AC20
     b	.L_skip_5
 .L_case_11:
-    bl	F_0800AC54
+    bl	RunDuelTextScreen
     b	.L_skip_5
 .L_case_12:
     bl	F_0800B17C

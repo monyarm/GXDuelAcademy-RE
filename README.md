@@ -20,7 +20,7 @@ Literals : 26086/34435 named (75.754%) in function pools/tables
 Code in C: 849/3780 functions (22.460%), 44968/991680 bytes (4.535%) of the Thumb code
   stays asm: 27 library functions (800 bytes), 1 ARM-mode (368 bytes); largest asm: CountEffectCandidates 26092, F_08012460 13656, F_080CF798 8024, F_0800C090 6784, ProcessCardActions 6560
 C literals: 0 raw address constants in 0 src/c files (want a gba.h name or a symbol)
-Names    : functions 1269/3808 (33.325%) (rest F_<ADDR>), RAM 28/235 (11.915%) (rest UnkRam_<ADDR>), struct fields 125/1350 (9.259%) (rest unk_<off>), C arguments 222/773 (28.719%) (rest a<N>/arg<N>), C locals 836/1258 (66.455%) (rest v<N>/p<N>/temp_/var_)
+Names    : functions 1270/3808 (33.351%) (rest F_<ADDR>), RAM 28/235 (11.915%) (rest UnkRam_<ADDR>), struct fields 125/1350 (9.259%) (rest unk_<off>), C arguments 224/773 (28.978%) (rest a<N>/arg<N>), C locals 841/1257 (66.905%) (rest v<N>/p<N>/temp_/var_)
 ```
 <!-- coverage:end -->
 
