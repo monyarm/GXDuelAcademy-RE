@@ -864,6 +864,12 @@ $(GENERATED_ASM_DIR)/c_src/data/rom/D_097FD74C.c: $(DATA_DIR)/lesson_titles.json
 
 # Event scripts: src/data/events/*.evt (tools/export_events.py), compiled by
 # tools/format_events.py; opcode names in src/data/event_opcodes.jsonc.
+MUSIC_C := $(GENERATED_ASM_DIR)/c_src/music.c
+MUSIC_S := $(GENERATED_ASM_DIR)/c/music.s
+C_S_FILES += $(MUSIC_S)
+$(MUSIC_C): $(STAMP_DIR)/format_music.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
 EVENTS_C := $(GENERATED_ASM_DIR)/c_src/events.c
 EVENTS_S := $(GENERATED_ASM_DIR)/c/events.s
 C_S_FILES += $(EVENTS_S)
