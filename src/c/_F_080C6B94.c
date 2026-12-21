@@ -1,0 +1,16 @@
+#include "global.h"
+#include "structs/SysState.h"
+struct SysStateOverlay
+{
+    u8 pad[0x148];
+    u16 value_148;
+};
+void F_080C6A18(void);
+s32 F_080C6B94(void) {
+    F_080C6A18();
+    if ((((struct SysStateOverlay *)&SysState)->value_148 & 3) != 0) {
+        PlaySfx(2);
+        return 1;
+    }
+    return 0;
+}
