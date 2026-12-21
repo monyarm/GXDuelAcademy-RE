@@ -33,10 +33,10 @@ STATS_OUT  = paths.generated('c_src/card_stats.c')
 ORDINALS_OUT = paths.generated('c_src/card_ordinals.c')
 PASSWORD_KEYS_OUT = paths.generated('c_src/card_password_keys.c')
 SORT_RANK_OUT = paths.generated('c_src/card_sort_rank.c')
-CARD_PALETTES_OUT = paths.generated('card_palettes.S')
-CARD_BITMAPS_OUT = paths.generated('card_bitmaps.S')
-THUMB_PALETTES_OUT = paths.generated('card_thumb_palettes.S')
-THUMB_BITMAPS_OUT = paths.generated('card_thumb_bitmaps.S')
+CARD_PALETTES_OUT = paths.generated('card_palettes.bin')
+CARD_BITMAPS_OUT = paths.generated('card_bitmaps.bin')
+THUMB_PALETTES_OUT = paths.generated('card_thumb_palettes.bin')
+THUMB_BITMAPS_OUT = paths.generated('card_thumb_bitmaps.bin')
 
 # Legacy banner text kept byte-identical on purpose (other generators
 # historically imported it); see tools/gxda.asmout.header for new code.
@@ -216,23 +216,20 @@ def write_descriptions(cards: list, path: str) -> None:
 
 def write_card_art(cards: list, pal_label: str, pal_path: str, bmp_label: str,
                    bmp_path: str, subdir: str = 'cards') -> None:
-    """Emit the hi-res card artwork incbin runs (palettes and bitmaps).
+    """Emit the card artwork region as raw binary data (one symbol per file).
 
     The ROM stores 1201 fixed-stride slots starting at file 0x7AA24C
     (palettes) followed by the bitmaps at 0x7CFACC; slot 0 is a dummy.
-    The raw bins are derived from src/png/cards/<stem>.png by
-    tools/pngtobin (see tools/export_card_art.py).  No alignment
-    directives: the region must stay byte-contiguous.
+    The raw bins are derived from src/png/<subdir>/<stem>.png by
+    tools/pngtobin (see tools/export_card_art.py).  No alignment: the
+    region stays byte-contiguous.
     """
     stems = _cards.art_file_stems(cards)
-    for label, path, ext in ((pal_label, pal_path, '.gbapal'), (bmp_label, bmp_path, '.8bpp')):
-        with open(path, 'w', encoding='utf-8') as f:
-            f.write(HEADER)
-            f.write(f'@ Card artwork {"palettes" if ext == ".gbapal" else "bitmaps"}; '
-                    f'bins derived from src/png/{subdir}/<passcode>.png\n')
-            f.write(f'{label}:\n')
+    for path, ext in ((pal_path, '.gbapal'), (bmp_path, '.8bpp')):
+        with open(path, 'wb') as out:
             for stem in stems:
-                f.write(f'    .incbin "{subdir}/{stem}{ext}"\n')
+                with open(os.path.join(paths.ROOT, 'tmp', 'gfx', subdir, stem + ext), 'rb') as f:
+                    out.write(f.read())
 
 
 def main() -> None:
