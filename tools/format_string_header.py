@@ -34,16 +34,23 @@ def strings() -> dict:
                 out.setdefault(os.path.splitext(os.path.basename(f))[0], []).append((m[1], t[1] if t else None))
     for f in sorted(glob.glob(os.path.join(paths.DATA_DIR, 'strings', '*.json'))):
         entries = json.load(open(f, encoding='utf-8'))['entries']
-        for i, entry in enumerate(entries):
-            label = entry.get('label')
-            if not label or not label.startswith('str_') or i + 1 >= len(entries):
-                continue
-            nxt = entries[i + 1]
-            text = nxt.get('asciz')
-            if text is None:
-                text = nxt.get('sjis')
-            out.setdefault('system_string', []).append((label, text))
+        _json_strings(out, 'system_string', entries)
+    debug = os.path.join(paths.DATA_DIR, 'debug_strings.json')
+    if os.path.exists(debug):
+        _json_strings(out, 'debug_strings', json.load(open(debug, encoding='utf-8'))['entries'])
     return out
+
+
+def _json_strings(out: dict, stem: str, entries: list) -> None:
+    for i, entry in enumerate(entries):
+        label = entry.get('label')
+        if not label or not label.startswith('str_') or i + 1 >= len(entries):
+            continue
+        nxt = entries[i + 1]
+        text = nxt.get('asciz')
+        if text is None:
+            text = nxt.get('sjis')
+        out.setdefault(stem, []).append((label, text))
 
 
 def header(stem: str, items: list) -> str:

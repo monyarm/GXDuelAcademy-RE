@@ -61,12 +61,34 @@ def gas_bytes(text: str) -> bytes:
     return bytes(out)
 
 
+def preprocessor_sjis_bytes(text: str) -> bytes:
+    """Match tools/preprocessor.py's replacement for a `.sjis` string body."""
+    text = text.replace('\\"', '"')
+    out = bytearray()
+    i = 0
+    while i < len(text):
+        if text[i] == '\\' and i + 1 < len(text):
+            if text[i + 1] == 'x' and i + 3 < len(text):
+                try:
+                    out.append(int(text[i + 2:i + 4], 16))
+                    i += 4
+                    continue
+                except ValueError:
+                    pass
+        out.extend(text[i].encode('shift_jis', errors='replace'))
+        i += 1
+    out.append(0)
+    return bytes(out)
+
+
 class CData:
     """Ordered byte stream with labels; renders `const u8` C data arrays."""
 
     def __init__(self):
         self._buf = bytearray()
         self._labels = []
+        self._expr = {}
+        self._externs = set()
         self._align = 1
 
     def _check(self, name: str) -> str:
@@ -126,10 +148,31 @@ class CData:
             self._buf.extend((int(v) & 0xFFFF).to_bytes(2, 'little'))
         return self
 
+    def ascii_raw(self, raw: str) -> 'CData':
+        self._buf.extend(gas_bytes(raw))
+        return self
+
+    def expr_words(self, exprs, externs=()) -> 'CData':
+        start = len(self._buf)
+        assert start not in self._expr
+        self._expr[start] = list(exprs)
+        self._buf.extend(b'\0' * (4 * len(exprs)))
+        self._externs.update(externs)
+        self._align = max(self._align, 4)
+        return self
+
+    def add_externs(self, names) -> 'CData':
+        self._externs.update(names)
+        return self
+
     def append(self, other: 'CData') -> 'CData':
         base = len(self._buf)
         self._buf.extend(other._buf)
         self._labels.extend((base + off, name) for off, name in other._labels)
+        for off, exprs in other._expr.items():
+            self._expr[base + off] = list(exprs)
+        self._externs.update(other._externs)
+        self._align = max(self._align, other._align)
         return self
 
     def label_names(self) -> list[str]:
@@ -154,6 +197,9 @@ class CData:
             lines += ['#include "global.h"']
             if self._align > 1:
                 lines.append(f'asm(".balign {self._align}");')
+            lines.append('')
+        if self._externs:
+            lines += [f'extern u8 {name}[];' for name in sorted(self._externs)]
             lines.append('')
         offsets = sorted({off for off, _ in self._labels})
         by_offset = {}
@@ -186,9 +232,19 @@ class CData:
                     # alias target in a one-byte static array? Not used by our
                     # data; reject so generators surface the layout issue.
                     raise ValueError(f'empty data for label {canonical}')
-                lines.append(f'const u8 {canonical}[] = {{')
-                lines += _format_bytes(data)
-                lines.append('};')
+                if off in self._expr:
+                    exprs = self._expr[off]
+                    if 4 * len(exprs) != len(data):
+                        raise ValueError(f'expression chunk {canonical} does not cover its data')
+                    if off % 4:
+                        raise ValueError(f'expression chunk {canonical} is not 4-byte aligned')
+                    lines.append(f'const u32 {canonical}[] = {{')
+                    lines += [f'    {e},' for e in exprs]
+                    lines.append('};')
+                else:
+                    lines.append(f'const u8 {canonical}[] = {{')
+                    lines += _format_bytes(data)
+                    lines.append('};')
                 lines.append('')
         if aliases:
             for alias, canonical in aliases:
@@ -204,3 +260,53 @@ def _format_bytes(data: bytes) -> list:
     for i in range(0, len(data), 16):
         out.append('    ' + ', '.join(f'0x{b:02X}' for b in data[i:i + 16]) + ',')
     return out
+
+
+def emit_entry(cd: CData, entry: dict) -> None:
+    """Emit one ordered data entry from a JSON source (shared schema)."""
+    keys = set(entry) - {'comment'}
+    skip = {'comment'}
+    if 'include' in keys or 'c_snippet' in keys:
+        raise ValueError(f'entry not handled by CData.emit_entry: {entry!r}')
+    keys -= skip
+    if len(keys) != 1:
+        raise ValueError(f'entry must have exactly one form: {entry!r}')
+    key = next(iter(keys))
+    value = entry[key]
+    if key == 'label':
+        cd.label(value)
+    elif key == 'asciz':
+        cd.asciz_raw(value)
+        cd.balign(2)
+    elif key == 'sjis':
+        cd.bytes(preprocessor_sjis_bytes(value))
+        cd.balign(2)
+    elif key == 'ascii':
+        cd.ascii_raw(value)
+    elif key == 'bytes':
+        cd.bytes(value)
+    elif key == 'hwords':
+        cd.hwords16(value)
+    elif key == 'words':
+        cd.words32(value)
+    elif key == 'expr_words':
+        exprs = []
+        externs = set()
+        for token in value:
+            if token == 'NULL':
+                exprs.append('0')
+            elif token[0].isdigit() or token.startswith('-'):
+                exprs.append(token)
+            else:
+                import re
+                m = re.fullmatch(r'([A-Za-z_]\w*)(?:\s*\+\s*(\S+))?', token)
+                assert m, token
+                externs.add(m.group(1))
+                exprs.append(f'(u32){m.group(1)}' + (f' + {m.group(2)}' if m.group(2) else ''))
+        cd.expr_words(exprs, externs)
+    elif key == 'space':
+        cd.space(value)
+    elif key == 'balign':
+        cd.balign(value)
+    else:
+        raise ValueError(f'unknown entry form {key!r}')

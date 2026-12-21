@@ -8,18 +8,25 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths  # noqa: E402
+from gxda import cdata, paths  # noqa: E402
 
 from export_rank_texts import KINDS, OUT as JSON  # noqa: E402
 
 
-def main() -> int:
+def build_cdata() -> cdata.CData:
     with open(JSON, encoding='utf-8') as f:
         d = json.load(f)
-    w = asmout.Writer().raw(asmout.header('format_rank_texts.py'))
+    cd = cdata.CData()
     for k in KINDS:
-        w.label(f'rank_texts_{k}').hwords(d[k])
-    asmout.write_file(paths.generated('rank_texts.S'), w.text())
+        cd.label(f'rank_texts_{k}').hwords16(d[k])
+    return cd
+
+
+def main() -> int:
+    out = paths.generated('include/cdata/rank_texts.inc')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(build_cdata().render('format_rank_texts.py', include_header=False))
     return 0
 
 

@@ -9,18 +9,24 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths  # noqa: E402
+from gxda import cdata, paths  # noqa: E402
 
 from export_student_ranking import OUT as JSON  # noqa: E402
 
 
-def main() -> int:
+def build_cdata() -> cdata.CData:
     with open(JSON, encoding='utf-8') as f:
         d = json.load(f)
-    w = asmout.Writer().raw(asmout.header('format_student_ranking.py'))
-    w.label('student_ranking_histogram').bytes(d['histogram'])
-    w.label('student_ranking_scores').hwords([v for p in d['scores'] for v in p])
-    asmout.write_file(paths.generated('student_ranking.S'), w.text())
+    cd = cdata.CData().label('student_ranking_histogram').bytes(d['histogram'])
+    cd.label('student_ranking_scores').hwords16([v for p in d['scores'] for v in p])
+    return cd
+
+
+def main() -> int:
+    out = paths.generated('include/cdata/student_ranking.inc')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(build_cdata().render('format_student_ranking.py', include_header=False))
     return 0
 
 

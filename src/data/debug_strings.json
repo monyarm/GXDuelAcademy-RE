@@ -1,0 +1,835 @@
+{
+ "domain": "debug_strings",
+ "entries": [
+  {
+   "label": "dummy_text"
+  },
+  {
+   "asciz": "Scc operate is max!\\n"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_scc_num_is_orign_n"
+  },
+  {
+   "asciz": "Scc num is orign!\\n"
+  },
+  {
+   "label": "str_scc_num_is_zero_n"
+  },
+  {
+   "asciz": "Scc num is zero!\\n"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_duel_visual_list_d_list_selcard_c"
+  },
+  {
+   "asciz": "duel/visual/list/d_list_selcard.c"
+  },
+  {
+   "bytes": [
+    0,
+    0,
+    48,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "str_item_15"
+  },
+  {
+   "asciz": "/"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_item_14"
+  },
+  {
+   "sjis": "＝"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_item_13"
+  },
+  {
+   "sjis": "×"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_item_12"
+  },
+  {
+   "sjis": "（"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_item_11"
+  },
+  {
+   "sjis": "）"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_item_16"
+  },
+  {
+   "asciz": "="
+  },
+  {
+   "balign": 4
+  },
+  {
+   "sjis": "×１０"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "sjis": "×５"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "sjis": "×２"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "sjis": "÷２"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "table_17D6F60"
+  },
+  {
+   "bytes": [
+    253,
+    2,
+    0,
+    255,
+    253,
+    5,
+    0,
+    2,
+    252,
+    2
+   ]
+  },
+  {
+   "label": "table_17D6F6A"
+  },
+  {
+   "bytes": [
+    0,
+    255,
+    4
+   ]
+  },
+  {
+   "bytes": [
+    255,
+    2,
+    0,
+    5,
+    253,
+    251,
+    4
+   ]
+  },
+  {
+   "label": "table_17D6F74"
+  },
+  {
+   "bytes": [
+    253,
+    2,
+    0,
+    255,
+    253,
+    5,
+    0,
+    2,
+    252
+   ]
+  },
+  {
+   "bytes": [
+    2,
+    0,
+    255,
+    4,
+    255,
+    2,
+    0,
+    4,
+    253,
+    252,
+    4
+   ]
+  },
+  {
+   "label": "table_17D6F88"
+  },
+  {
+   "bytes": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "include": "event_position_table.S"
+  },
+  {
+   "include": "event_handler_tables.S"
+  },
+  {
+   "label": "table_17D70A4"
+  },
+  {
+   "expr_words": [
+    "F_0809C044+1",
+    "3",
+    "F_0809E0D4+1",
+    "4",
+    "F_0809E190+1",
+    "3"
+   ]
+  },
+  {
+   "include": "room_menus.S"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "include": "rank_texts.S"
+  },
+  {
+   "label": "table_17D7124"
+  },
+  {
+   "hwords": [
+    0,
+    10,
+    20,
+    320,
+    160,
+    170,
+    180,
+    330
+   ]
+  },
+  {
+   "label": "str_text_color_2"
+  },
+  {
+   "asciz": "@2"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_text_color_7"
+  },
+  {
+   "asciz": "@7"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_open_bracket"
+  },
+  {
+   "sjis": "「"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_close_bracket"
+  },
+  {
+   "sjis": "」"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_equals_unknown"
+  },
+  {
+   "sjis": "＝？        "
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_plus_open_bracket"
+  },
+  {
+   "sjis": "＋「"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_quote"
+  },
+  {
+   "asciz": "\\\""
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_equals_unknown_ascii"
+  },
+  {
+   "asciz": " = ?         "
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_plus_quote"
+  },
+  {
+   "asciz": " + \\\""
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "table_17D7178"
+  },
+  {
+   "bytes": [
+    0,
+    0,
+    0,
+    64,
+    64,
+    64,
+    255,
+    255,
+    0,
+    128,
+    64,
+    0,
+    128,
+    64,
+    255,
+    255
+   ]
+  },
+  {
+   "bytes": [
+    64,
+    128,
+    128,
+    128,
+    128,
+    0,
+    192,
+    64,
+    255,
+    255,
+    255,
+    255,
+    192,
+    128,
+    192,
+    0
+   ]
+  },
+  {
+   "label": "str_dbgprint_d_n"
+  },
+  {
+   "asciz": "-----dbgprint=%d\\n"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_dbgprint2_d_n"
+  },
+  {
+   "asciz": "-----dbgprint2=%d\\n"
+  },
+  {
+   "label": "roster_short_empty"
+  },
+  {
+   "bytes": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "sjis": "スゲー！#kオレ、$C2$p00$C1！#r強いな、お前。#n今年の受験生で$C2二番目$C1くらいに強いかもな。#rそれではセニョール、#k$C3フィールド魔法$C1の説明をお願いしますーノ。#r一つ忠告しておくわ。#kあなたたち、$C2万丈目$C1君たちの挑発にのらないことね。あいつら、ろくでもない連中なんだから。"
+  },
+  {
+   "ascii": "Currently accepting applications for the $C2Weekend Tournament$C1"
+  },
+  {
+   "ascii": "!#rYou've already registered"
+  },
+  {
+   "asciz": ".#nMake sure you - and your Deck - are ready!"
+  },
+  {
+   "sjis": "遊技　十代"
+  },
+  {
+   "asciz": "Judai Yugi"
+  },
+  {
+   "label": "table_17D7380"
+  },
+  {
+   "bytes": [
+    13,
+    0,
+    29,
+    0,
+    14,
+    0,
+    30,
+    0,
+    15,
+    0,
+    31,
+    0
+   ]
+  },
+  {
+   "label": "table_17D738C"
+  },
+  {
+   "bytes": [
+    45,
+    0,
+    61
+   ]
+  },
+  {
+   "bytes": [
+    0,
+    46,
+    0,
+    62,
+    0,
+    47,
+    0,
+    63,
+    0,
+    129,
+    244,
+    0,
+    0
+   ]
+  },
+  {
+   "c_snippet": "msg/msg_main.c"
+  },
+  {
+   "label": "empty_text_17D73F4"
+  },
+  {
+   "bytes": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "include": "student_ranking.S"
+  },
+  {
+   "label": "table_17D7466"
+  },
+  {
+   "hwords": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "hwords": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "hwords": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "hwords": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "hwords": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "label": "L_08017D7500"
+  },
+  {
+   "bytes": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "include": "npc_schedule_selector.S"
+  },
+  {
+   "label": "blank_string"
+  },
+  {
+   "bytes": [
+    0,
+    0
+   ]
+  },
+  {
+   "bytes": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "str_trade_04x_04d_04d_n"
+  },
+  {
+   "asciz": "TRADE:%04X -> %04d/%04d\\n"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_st"
+  },
+  {
+   "asciz": "st "
+  },
+  {
+   "label": "str_nd"
+  },
+  {
+   "asciz": "nd "
+  },
+  {
+   "label": "str_rd"
+  },
+  {
+   "asciz": "rd "
+  },
+  {
+   "label": "str_th"
+  },
+  {
+   "asciz": "th "
+  },
+  {
+   "label": "str_item_10"
+  },
+  {
+   "asciz": " - "
+  },
+  {
+   "label": "table_17D759C"
+  },
+  {
+   "bytes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "bytes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    80,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "sjis": "@！¨＃＄％＆´（）※＋，−．／＾１２３４５６７８９\\x82F；＜＝＞？＠〜ＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺＮ￥］＾＿　＝ｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚＰ｜｝〜\\x81"
+  },
+  {
+   "label": "str_yugiohgx"
+  },
+  {
+   "ascii": "YUGIOHGX"
+  },
+  {
+   "words": [
+    67108880,
+    16
+   ]
+  },
+  {
+   "words": [
+    67108884,
+    32
+   ]
+  },
+  {
+   "words": [
+    67108888,
+    64
+   ]
+  },
+  {
+   "words": [
+    67108892,
+    128
+   ]
+  },
+  {
+   "words": [
+    67108882,
+    256
+   ]
+  },
+  {
+   "words": [
+    67108886,
+    512
+   ]
+  },
+  {
+   "words": [
+    67108890,
+    1024
+   ]
+  },
+  {
+   "words": [
+    67108894,
+    2048
+   ]
+  },
+  {
+   "label": "str_start_initialize_n"
+  },
+  {
+   "asciz": "Start initialize\\n"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_item_9"
+  },
+  {
+   "asciz": "\\\""
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_objanime_loadano_use_d_d_n"
+  },
+  {
+   "asciz": "OBJANIME_LoadANO:Use %d - %d\\n"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_system_s_opdobj_c"
+  },
+  {
+   "asciz": "system/s_opdobj.c"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_ptnno_aob_ptnsect_header_p_ptnsect_ptnnu"
+  },
+  {
+   "asciz": "PtnNo < ((AOB_PTNSECT_HEADER*)p_ptnsect)->PtnNum"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_anmno_aob_anmsect_header_p_anmsect_anmnu"
+  },
+  {
+   "asciz": "AnmNo < ((AOB_ANMSECT_HEADER*)p_anmsect)->AnmNum"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_pwork_canmwait_0"
+  },
+  {
+   "asciz": "pWork->cAnmWait > 0"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_pwork_canmcrntfrm_frmnum"
+  },
+  {
+   "asciz": "pWork->cAnmCrntFrm < frmnum"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_0"
+  },
+  {
+   "asciz": "0"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_push_select_button"
+  },
+  {
+   "asciz": "[PUSH SELECT BUTTON]"
+  },
+  {
+   "balign": 4
+  }
+ ]
+}
