@@ -46,7 +46,7 @@ EffectConscription:
     .ltorg
 .L_skip_2:
     add	r0, r5, #0
-    bl	F_0806E634
+    bl	CanBeNormalSummoned
     cmp	r0, #0
     beq	.L_skip_3
     ldrb	r4, [r4, #0]

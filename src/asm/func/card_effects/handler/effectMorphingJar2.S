@@ -349,7 +349,7 @@ EffectMorphingJar2:
     cmp	r0, #4
     bhi	.L_skip_15
     add	r0, r2, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     add	r4, r0, #0
     cmp	r4, #0
     bne	.L_skip_15

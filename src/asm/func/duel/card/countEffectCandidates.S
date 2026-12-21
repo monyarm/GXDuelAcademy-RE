@@ -2133,7 +2133,7 @@ CountEffectCandidates:
     cmp	r0, #10
     bne	.L_F_0805C008_skip_2
     add	r0, r4, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_F_0805C008_skip_2
     ldr	r1, =card_number_to_id
@@ -2864,7 +2864,7 @@ CountEffectCandidates:
     add	r7, r1, #0
 .L_F_0805C564_case_2:
     add	r0, r5, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     beq	.L_F_0805C564_skip_7
     movs	r7, #0
@@ -3002,7 +3002,7 @@ CountEffectCandidates:
     cmp	r1, r0
     bgt	.L_F_0805C758_skip_2
     add	r0, r2, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_F_0805C758_skip_2
     ldr	r1, =card_number_to_id
@@ -3437,7 +3437,7 @@ CountEffectCandidates:
     cmp	r1, r0
     bgt	.L_F_0805CB14_skip_2
     add	r0, r2, #0
-    bl	F_080DD1CC
+    bl	IsEffectMonster
     cmp	r0, #0
     bne	.L_F_0805CB14_skip_2
     add	r0, r4, #0
@@ -4119,7 +4119,7 @@ CountEffectCandidates:
     cmp	r0, sl
     bne	.L_F_0805D0F0_skip_2
     add	r0, r2, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_F_0805D0F0_skip_2
     add	r0, r4, #0
@@ -4826,7 +4826,7 @@ CountEffectCandidates:
     cmp	r0, #20
     bhi	.L_F_0805D6E8_skip_2
     lsr	r0, r2, #17
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_F_0805D6E8_skip_2
     ldrh	r4, [r4, #36]
@@ -4917,7 +4917,7 @@ CountEffectCandidates:
     cmp	r0, #20
     bhi	.L_F_0805D6E8_skip_6
     lsr	r0, r2, #17
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_F_0805D6E8_skip_6
     ldrh	r4, [r4, #36]
@@ -5684,7 +5684,7 @@ CountEffectCandidates:
     ldrh	r4, [r4, #36]
     lsl	r0, r4, #17
     lsr	r0, r0, #17
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_F_0805DE10_skip_2
     add	r0, r5, #0
@@ -6717,7 +6717,7 @@ CountEffectCandidates:
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_F_0805E700_skip_2
     add	r0, r4, #0
@@ -7906,7 +7906,7 @@ CountEffectCandidates:
     cmp	r0, #4
     bne	.L_F_0805F0E4_skip_2
     add	r0, r4, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_F_0805F0E4_skip_2
     ldr	r1, =card_number_to_id
@@ -8474,11 +8474,11 @@ CountEffectCandidates:
     cmp	r0, r1
     bcs	.L_F_0805F5A0_skip_2
     add	r0, r5, #0
-    bl	F_080DCE18
+    bl	IsSpiritMonster
     cmp	r0, #0
     bne	.L_F_0805F5A0_skip_2
     add	r0, r5, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_F_0805F5A0_skip_2
     add	r0, r4, #0
@@ -8559,11 +8559,11 @@ CountEffectCandidates:
     cmp	r0, r1
     bcs	.L_F_0805F5A0_skip_5
     add	r0, r5, #0
-    bl	F_080DCE18
+    bl	IsSpiritMonster
     cmp	r0, #0
     bne	.L_F_0805F5A0_skip_5
     add	r0, r5, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_F_0805F5A0_skip_5
     add	r0, r4, #0
@@ -9620,7 +9620,7 @@ CountEffectCandidates:
     cmp	r1, r0
     bgt	.L_F_0805FF08_skip_2
     add	r0, r2, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_F_0805FF08_skip_2
     ldr	r1, =card_number_to_id
@@ -9735,7 +9735,7 @@ CountEffectCandidates:
     cmp	r1, r0
     bgt	.L_F_0806000C_skip_2
     add	r0, r2, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_F_0806000C_skip_2
     ldr	r1, =card_number_to_id
@@ -10866,7 +10866,7 @@ CountEffectCandidates:
     cmp	r1, r0
     bgt	.L_F_0806099C_skip_2
     add	r0, r2, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_F_0806099C_skip_2
     ldr	r1, =card_number_to_id
@@ -11945,7 +11945,7 @@ CountEffectCandidates:
     cmp	r1, r0
     bgt	.L_F_08061288_skip
     add	r0, r2, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_F_08061288_skip
     ldr	r1, =card_number_to_id

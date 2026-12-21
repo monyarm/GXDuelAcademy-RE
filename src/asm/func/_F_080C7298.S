@@ -120,7 +120,7 @@ F_080C7298:
     cmp	r0, #3
     bgt	.L_skip_6
     mov	r0, r8
-    bl	F_080DD1CC
+    bl	IsEffectMonster
     neg	r1, r0
     orr	r1, r0
     lsr	r6, r1, #31
@@ -145,7 +145,7 @@ F_080C7298:
     b	.L_skip_6
 .L_skip_9:
     mov	r0, r8
-    bl	F_080DCE18
+    bl	IsSpiritMonster
     cmp	r0, #0
     beq	.L_skip_6
     movs	r6, #4
@@ -264,7 +264,7 @@ F_080C7298:
     cmp	r4, #0
     bge	.L_loop_8
     mov	r0, r8
-    bl	F_080DD8AC
+    bl	HasVariableAtkDef
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_12
@@ -314,7 +314,7 @@ F_080C7298:
     bl	F_080C7214
 .L_skip_14:
     mov	r0, r8
-    bl	F_080DD8AC
+    bl	HasVariableAtkDef
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_15

@@ -74,12 +74,18 @@ SOUND_DIRECT_S := $(GENERATED_ASM_DIR)/sound_direct.S
 SOUND_DIRECT_WAVS := $(foreach i,$(shell seq -w 0 36),src/audio/direct/direct_$(i).wav)
 SOUND_SAMPLE_FILES := $(wildcard src/audio/samples/arc_*.wav)
 
-# Functions decompiled to C: src/c/<name>.c -> agbcc -> tmp/generated/c/<name>.s, included by
-# src/linker.ld in place of the function's .S (.text dropped so it stays in the .rom section, .L
-# labels namespaced per file).
+# Functions decompiled to C: src/c/<name>.c and generated predicate C sources under
+# tmp/generated/c_src/ -> agbcc -> tmp/generated/c/<name>.s, included by src/linker.ld in place
+# of the function's .S (.text dropped so it stays in the .rom section, .L labels namespaced per
+# file).
 C_DIR := $(SRC_DIR)/c
 C_FILES := $(shell find $(C_DIR) -type f -name "*.c" 2>/dev/null)
-C_S_FILES := $(patsubst $(C_DIR)/%.c,$(GENERATED_ASM_DIR)/c/%.s,$(C_FILES))
+GEN_C_DIR := $(GENERATED_ASM_DIR)/c_src
+GEN_C_FILES := $(addprefix $(GEN_C_DIR)/,$(shell python3 tools/format_card_traits.py --list))
+C_S_FILES := $(patsubst $(C_DIR)/%.c,$(GENERATED_ASM_DIR)/c/%.s,$(C_FILES)) \
+             $(patsubst $(GEN_C_DIR)/%.c,$(GENERATED_ASM_DIR)/c/%.s,$(GEN_C_FILES))
+C_S_FROM_C := $(patsubst $(C_DIR)/%.c,$(GENERATED_ASM_DIR)/c/%.s,$(C_FILES))
+C_S_FROM_GEN := $(patsubst $(GEN_C_DIR)/%.c,$(GENERATED_ASM_DIR)/c/%.s,$(GEN_C_FILES))
 # The game code matches old_agbcc.  A file whose first line is `// compiler: agbcc` (the sound
 # library) is built with pret's newer agbcc, `// compiler: agbcc_arm` with its ARM-mode build
 # (its output gets `.arm`: the object wrapper is Thumb).  A `// flags: ...` line among the first
@@ -90,12 +96,20 @@ AGBCC_FOR = $(AGBCC_DIR)/$(or $(shell head -1 $(1) | sed -n 's@^// compiler: \(a
 
 # cpp records the headers each file really includes (-MD -MP), so a header edit
 # rebuilds only the files that include it.
-$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_card_traits.stamp
-	@mkdir -p $(@D)
-	set -o pipefail; $(CC) -E -P -x c -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
-	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
-	    $(if $(findstring agbcc_arm,$(call AGBCC_FOR,$<)),-e '1i .arm') > $@
+define COMPILE_C
+@mkdir -p $(@D)
+set -o pipefail; $(CC) -E -P -x c -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
+  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
+    $(if $(findstring agbcc_arm,$(call AGBCC_FOR,$<)),-e '1i .arm') > $@
+endef
 
+$(C_S_FROM_C): $(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
+	$(COMPILE_C)
+$(C_S_FROM_GEN): $(GENERATED_ASM_DIR)/c/%.s: $(GEN_C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_card_traits.stamp
+	$(COMPILE_C)
+
+$(GEN_C_FILES): $(STAMP_DIR)/format_card_traits.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 $(C_S_FILES:.s=.d): ;
 -include $(C_S_FILES:.s=.d)
 
@@ -650,10 +664,10 @@ $(STAMP_DIR)/card_tables.stamp: tools/format_card_tables.py tools/gxda/card_tabl
 	python3 tools/format_card_tables.py
 	@touch $@
 
-# Card trait/subtype predicate test lists (tools/format_card_traits.py): generated C
-# include fragments under tmp/generated/include/card_predicates/ from card.json.
+# Card trait/subtype predicate C functions (tools/format_card_traits.py): generated C
+# sources under tmp/generated/c_src/duel/card/ from card.json.
 $(STAMP_DIR)/format_card_traits.stamp: tools/format_card_traits.py tools/gxda/card_tables.py tools/gxda/rom_predicates.py $(CARD_JSON) $(wildcard $(DATA_DIR)/cut_cards.json)
-	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
+	@mkdir -p $(STAMP_DIR) $(GEN_C_DIR)
 	python3 tools/format_card_traits.py
 	@touch $@
 

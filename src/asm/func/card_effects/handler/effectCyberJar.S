@@ -172,11 +172,11 @@ EffectCyberJar:
     cmp	r0, #4
     bhi	.L_skip_11
     add	r0, r4, #0
-    bl	F_080DCE18
+    bl	IsSpiritMonster
     cmp	r0, #0
     bne	.L_skip_11
     add	r0, r4, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_skip_11
     mov	r1, r8

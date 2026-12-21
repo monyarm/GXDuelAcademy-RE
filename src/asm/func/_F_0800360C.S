@@ -107,7 +107,7 @@ F_0800360C:
     movs	r4, #1
 .L_skip_10:
     add	r0, r6, #0
-    bl	F_080DCE18
+    bl	IsSpiritMonster
     cmp	r0, #0
     beq	.L_skip_11
     ldr	r1, =str_spirit

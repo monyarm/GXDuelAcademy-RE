@@ -87,7 +87,7 @@ F_0806C8A0:
     cmp	r1, #0
     beq	.L_skip_7
     add	r0, r4, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_skip_7
     movs	r0, #3
@@ -165,7 +165,7 @@ F_0806C8A0:
     cmp	r1, #0
     beq	.L_skip_10
     add	r0, r4, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_skip_10
 .L_skip_9:

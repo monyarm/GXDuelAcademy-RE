@@ -118,7 +118,7 @@ EffectFlipAllAndDamage:
     lsl	r0, r1, #17
     lsr	r0, r0, #17
     str	r3, [sp, #0]
-    bl	F_080DD1CC
+    bl	IsEffectMonster
     ldr	r3, [sp, #0]
     cmp	r0, #0
     beq	.L_skip_8

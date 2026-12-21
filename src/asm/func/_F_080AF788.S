@@ -30,7 +30,7 @@ F_080AF788:
     cmp	r0, #3
     bgt	.L_skip_3
     add	r0, r4, #0
-    bl	F_080DD1CC
+    bl	IsEffectMonster
     cmp	r0, #0
     beq	.L_skip_3
     movs	r5, #0
@@ -54,7 +54,7 @@ F_080AF788:
     b	.L_skip_4
 .L_skip_6:
     add	r0, r6, #0
-    bl	F_080DCE18
+    bl	IsSpiritMonster
     cmp	r0, #0
     beq	.L_skip_3
     movs	r5, #3

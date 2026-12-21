@@ -23,7 +23,7 @@ F_08019670:
     ldrb	r0, [r0, #0]
     mov	r8, r0
     add	r0, r5, #0
-    bl	F_0800F8EC
+    bl	CanPlaceSpellCounter
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip

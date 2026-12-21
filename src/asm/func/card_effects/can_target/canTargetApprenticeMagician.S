@@ -52,7 +52,7 @@ CanTargetApprenticeMagician:
     bne	.L_skip_4
 .L_skip_5:
     add	r0, r6, #0
-    bl	F_0800F8EC
+    bl	CanPlaceSpellCounter
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return_2

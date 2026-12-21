@@ -27,18 +27,18 @@ DUELIST_SIZE = 0x2B08
 # Predicate entry points (symbol addresses in the US ROM).
 PREDICATES = {
     'IsUnionMonster': 0x080DCE58,
-    'IsFlipMonster': 0x080DCD44,
-    'IsFlipMonsterAtLocation': 0x08015C40,
+    'CanFlipFaceDown': 0x080DCD44,
+    'CanFlipFaceDownAtLocation': 0x08015C40,
     'IsOncePerTurnEffectMonster': 0x08015C78,
-    'F_080DCED4': 0x080DCED4,
-    'F_080DCDC0': 0x080DCDC0,
-    'F_080DCE18': 0x080DCE18,
-    'F_080DD1CC': 0x080DD1CC,
-    'F_080DD8AC': 0x080DD8AC,
-    'F_080DD58C': 0x080DD58C,
-    'F_080DD328': 0x080DD328,
-    'F_0806E634': 0x0806E634,
-    'F_0800F8EC': 0x0800F8EC,
+    'IsFlipEffectMonster': 0x080DCED4,
+    'GetToonClass': 0x080DCDC0,
+    'IsSpiritMonster': 0x080DCE18,
+    'IsEffectMonster': 0x080DD1CC,
+    'HasVariableAtkDef': 0x080DD8AC,
+    'GetFusionMaterialCount': 0x080DD58C,
+    'CannotBeSpecialSummoned': 0x080DD328,
+    'CanBeNormalSummoned': 0x0806E634,
+    'CanPlaceSpellCounter': 0x0800F8EC,
 }
 
 NUM_CARDS = 1200
@@ -425,17 +425,18 @@ def evaluate_cards(addr: int, data: bytes | None = None,
 #   key: (subtype or trait name, is_trait)
 PURE_PREDICATES = {
     'IsUnionMonster': ('union', False),
-    'IsFlipMonster': ('can_flip_face_down', True),
-    'F_080DCED4': ('flip', False),
-    'F_080DCDC0': ('toon_class', True),
-    'F_080DCE18': ('spirit', False),
-    'F_080DD1CC': ('effect', False),
-    'F_080DD8AC': ('variable_atk_def', True),
+    'CanFlipFaceDown': ('can_flip_face_down', True),
+    'IsFlipEffectMonster': ('flip', False),
+    'GetToonClass': ('toon_class', True),
+    'IsSpiritMonster': ('spirit', False),
+    'IsEffectMonster': ('effect', False),
+    'HasVariableAtkDef': ('variable_atk_def', True),
 }
 
 ORDINAL_MIN, ORDINAL_MAX = 4000, 6470
 _FUSION_CARD_INDEX = 11          # Flame Swordsman (dense card index, Fusion)
-_LOCATION_WRAPPERS = frozenset(('IsOncePerTurnEffectMonster', 'IsFlipMonsterAtLocation', 'F_0806E634'))
+_LOCATION_WRAPPERS = frozenset(('IsOncePerTurnEffectMonster', 'CanFlipFaceDownAtLocation',
+                                'CanBeNormalSummoned', 'CanPlaceSpellCounter'))
 
 
 def _set_prop(card: dict, name: str, value) -> None:
@@ -502,7 +503,7 @@ def attach_traits(cards: list, cut: list) -> list:
                 _set_prop(c, prop, 1)
             elif is_trait:
                 _set_prop(c, prop, v)
-                if pname == 'F_080DCDC0' and v:
+                if pname == 'GetToonClass' and v:
                     _set_prop(c, 'toon', 1)
             elif v:
                 _set_prop(c, prop, 1)
@@ -517,7 +518,7 @@ def attach_traits(cards: list, cut: list) -> list:
                 c = _init_cut(cut_by_ord, o)
                 if is_trait:
                     _set_prop(c, prop, v)
-                    if pname == 'F_080DCDC0':
+                    if pname == 'GetToonClass':
                         _set_prop(c, 'toon', 1)
                 else:
                     _set_prop(c, prop, 1)
@@ -544,7 +545,7 @@ def attach_traits(cards: list, cut: list) -> list:
 
     # Fusion material-count classifier: IsFusionMonster gate, then switch
     # counts 2 (default), 3, 5 (F.G.D.).
-    addr = PREDICATES['F_080DD58C']
+    addr = PREDICATES['GetFusionMaterialCount']
     for i, c in enumerate(cards, 1):
         v = vm.run(addr, i)
         if v:
@@ -571,7 +572,7 @@ def attach_traits(cards: list, cut: list) -> list:
     orig_stat1 = bytes(data[stats_off + 4:stats_off + 8])
     data[stats_off + 4:stats_off + 8] = effect_word
 
-    addr = PREDICATES['F_080DD328']
+    addr = PREDICATES['CannotBeSpecialSummoned']
     for i, c in enumerate(cards, 1):
         if vm.run(addr, i):
             _set_prop(c, 'cannot_be_special_summoned', 1)
@@ -584,7 +585,7 @@ def attach_traits(cards: list, cut: list) -> list:
     data[table_off + 2:table_off + 4] = (1).to_bytes(2, 'little')
 
     # Location-based normal-summon predicate used by Conscription.
-    addr = PREDICATES['F_0806E634']
+    addr = PREDICATES['CanBeNormalSummoned']
     for i, c in enumerate(cards, 1):
         ram[DUELIST + 36] = i & 0xFF
         ram[DUELIST + 37] = (i >> 8) & 0xFF
@@ -601,6 +602,47 @@ def attach_traits(cards: list, cut: list) -> list:
             _set_prop(_init_cut(cut_by_ord, o), 'cannot_be_normal_summoned', 1)
     data[table_off + 2:table_off + 4] = (1).to_bytes(2, 'little')
     data[stats_off + 4:stats_off + 8] = orig_stat1
+
+    # Spell-counter placement helper: a stateful check of the DuelCard's
+    # spell_counters byte and which listed cards accept counters (some with a
+    # cap of 1 or 3, the rest unrestricted).
+    addr = PREDICATES['CanPlaceSpellCounter']
+    spell_ram = {DUELIST + 36: 1, DUELIST + 37: 0}
+    spell_vm = ThumbVM(data, spell_ram)
+
+    def classify_spell_counters():
+        values = []
+        for n in (0, 1, 3):
+            spell_ram[DUELIST + 59] = n
+            values.append(bool(spell_vm.run(addr, 0)))
+        if not values[0]:
+            return None
+        if not values[1]:
+            return 1
+        if not values[2]:
+            return 3
+        return 0                    # unrestricted
+
+    def set_spell_counter_trait(c, kind):
+        if kind == 0:
+            _set_prop(c, 'unlimited_spell_counters', 1)
+        elif kind:
+            _set_prop(c, 'spell_counter_limit', kind)
+
+    for i, c in enumerate(cards, 1):
+        spell_ram[DUELIST + 36] = i & 0xFF
+        spell_ram[DUELIST + 37] = (i >> 8) & 0xFF
+        set_spell_counter_trait(c, classify_spell_counters())
+    spell_ram[DUELIST + 36] = 1
+    spell_ram[DUELIST + 37] = 0
+    for o in range(ORDINAL_MIN, ORDINAL_MAX + 1):
+        if o in card_by_ord:
+            continue
+        data[table_off + 2:table_off + 4] = o.to_bytes(2, 'little')
+        kind = classify_spell_counters()
+        if kind is not None:
+            set_spell_counter_trait(_init_cut(cut_by_ord, o), kind)
+    data[table_off + 2:table_off + 4] = (1).to_bytes(2, 'little')
 
     return sorted(cut_by_ord.values(), key=lambda c: c['ordinal'])
 
@@ -622,7 +664,7 @@ def verify_traits(cards: list, cut: list) -> None:
         addr = PREDICATES[pname]
         for i, card in enumerate(cards, 1):
             value = vm.run(addr, i)
-            if pname == 'F_080DCDC0':
+            if pname == 'GetToonClass':
                 check_prop(card, 'toon_class', value)
                 check_prop(card, 'toon', bool(value))
             elif is_trait:
@@ -634,23 +676,39 @@ def verify_traits(cards: list, cut: list) -> None:
     ram = {}
     loc_vm = ThumbVM(data, ram)
     for pname, prop in (('IsOncePerTurnEffectMonster', 'once_per_turn_effect'),
-                        ('F_0806E634', 'cannot_be_normal_summoned')):
+                        ('CanBeNormalSummoned', 'cannot_be_normal_summoned')):
         addr = PREDICATES[pname]
         for i, card in enumerate(cards, 1):
             ram[DUELIST + 36] = i & 0xFF
             ram[DUELIST + 37] = (i >> 8) & 0xFF
             value = loc_vm.run(addr, 0)
-            if pname == 'F_0806E634':
+            if pname == 'CanBeNormalSummoned':
                 expected = bool(value == 0 and card['stats'].get('category')
                                 not in ('Spell', 'Trap'))
             else:
                 expected = bool(value)
             check_prop(card, prop, expected)
 
-    for pname, prop in (('F_080DD58C', 'fusion_material_count'),
-                        ('F_080DD328', 'cannot_be_special_summoned')):
+    for pname, prop in (('GetFusionMaterialCount', 'fusion_material_count'),
+                        ('CannotBeSpecialSummoned', 'cannot_be_special_summoned')):
         addr = PREDICATES[pname]
         for i, card in enumerate(cards, 1):
             value = vm.run(addr, i)
-            expected = value if pname == 'F_080DD58C' else bool(value)
+            expected = value if pname == 'GetFusionMaterialCount' else bool(value)
             check_prop(card, prop, expected)
+
+    addr = PREDICATES['CanPlaceSpellCounter']
+    spell_ram = {DUELIST + 36: 1, DUELIST + 37: 0}
+    spell_vm = ThumbVM(data, spell_ram)
+    for i, card in enumerate(cards, 1):
+        spell_ram[DUELIST + 36] = i & 0xFF
+        spell_ram[DUELIST + 37] = (i >> 8) & 0xFF
+        values = []
+        for n in (0, 1, 3):
+            spell_ram[DUELIST + 59] = n
+            values.append(bool(spell_vm.run(addr, 0)))
+        limit = 1 if values[0] and not values[1] else (
+            3 if values[0] and not values[2] else 0)
+        check_prop(card, 'spell_counter_limit', limit)
+        check_prop(card, 'unlimited_spell_counters',
+                   values[0] and values[1] and values[2])

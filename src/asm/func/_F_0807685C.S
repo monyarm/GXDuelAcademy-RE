@@ -77,7 +77,7 @@ F_0807685C:
     b	.L_skip_4
 .L_skip_5:
     add	r0, r6, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     beq	.L_skip_6
     b	.L_skip_4

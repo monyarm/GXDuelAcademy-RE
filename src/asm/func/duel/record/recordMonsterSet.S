@@ -30,7 +30,7 @@ RecordMonsterSet:
     ldrh	r1, [r4, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     beq	.L_skip
     movs	r7, #1

@@ -19,8 +19,8 @@
     "tiles": "0x10BD7B8", "palette": "0x10BDAB8",
     "names_from": "spelltrap_subtypes.csv"
   },
-  // Deck list marks (_F_080AF788): effect monster (_F_080DD1CC), Toon
-  // (_F_080DCDC0), Union (IsUnionMonster), Spirit (_F_080DCE18)
+  // Deck list marks (_F_080AF788): effect monster (IsEffectMonster), Toon
+  // (GetToonClass), Union (IsUnionMonster), Spirit (IsSpiritMonster)
   "deck_marks": {
     "tiles": "0x145D7B8", "palettes": "0x145D9B8",
     "names": ["effect", "toon", "union", "spirit"]

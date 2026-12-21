@@ -88,7 +88,7 @@ F_0808F190:
     movs	r1, #2
     bl	F_080DF06C
     add	r0, r6, #0
-    bl	F_080DD8AC
+    bl	HasVariableAtkDef
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_5

@@ -81,7 +81,7 @@ F_08002E18:
     movs	r2, #32
     bl	LoadDataInWordChuncks
     add	r0, r5, #0
-    bl	F_080DD8AC
+    bl	HasVariableAtkDef
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_5

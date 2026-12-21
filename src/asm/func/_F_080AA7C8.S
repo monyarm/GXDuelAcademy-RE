@@ -89,7 +89,7 @@ F_080AA7C8:
     strh	r5, [r0, #0]
 .L_skip_6:
     add	r0, r6, #0
-    bl	F_080DD1CC
+    bl	IsEffectMonster
     cmp	r0, #0
     beq	.L_skip_7
     ldr	r0, =0x000012CC

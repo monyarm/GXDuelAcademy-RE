@@ -50,7 +50,7 @@ F_0802B02C:
     cmp	r0, #20
     bhi	.L_skip
     add	r0, r2, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     bne	.L_skip
     add	r0, r5, #0

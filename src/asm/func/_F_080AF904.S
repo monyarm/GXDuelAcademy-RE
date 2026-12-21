@@ -169,7 +169,7 @@ F_080AF904:
     add	r0, #1
     strh	r0, [r1, #0]
     ldr	r0, [sp, #0]
-    bl	F_080DD8AC
+    bl	HasVariableAtkDef
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_11

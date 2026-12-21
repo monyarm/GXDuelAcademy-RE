@@ -209,7 +209,7 @@ EffectAHeroEmerges:
     bge	.L_skip_15
 .L_skip_14:
     add	r0, r4, #0
-    bl	F_080DD328
+    bl	CannotBeSpecialSummoned
     cmp	r0, #0
     beq	.L_skip_16
     movs	r6, #0

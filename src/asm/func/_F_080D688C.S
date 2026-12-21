@@ -59,7 +59,7 @@ F_080D688C:
     movs	r3, #8
     bl	F_080DFCE0
     add	r0, r5, #0
-    bl	F_080DD8AC
+    bl	HasVariableAtkDef
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3

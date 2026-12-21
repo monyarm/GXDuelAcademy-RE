@@ -633,7 +633,7 @@ F_0809CE64:
     neg	r7, r7
     lsr	r4, r6, #16
     add	r0, r4, #0
-    bl	F_080DD8AC
+    bl	HasVariableAtkDef
 .L_loop_10:
     lsl	r0, r0, #16
     cmp	r0, #0
