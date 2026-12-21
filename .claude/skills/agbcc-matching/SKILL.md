@@ -152,6 +152,19 @@ int val = *ptr;
 ```
 Or rewrite the struct to group fields. See AGENTS.md "Assembly Functions" on struct layout preservation.
 
+## 6b. Local Masks, Statement Order, and Raw-Byte Overlays
+
+- **Mask variables reproduce `neg` sequences.** `byte &= ~0xF` often folds to `movs #240`; writing `u32 mask = 0x0F; byte &= ~mask;` makes old_agbcc emit the `movs`/`negs`/`ands` sequence. In C89 declare the mask at the top of the block and assign it where the target materializes it. Assigning it *after* a call avoids pinning an extra callee-saved register across the call.
+- **Statement order controls load scheduling.** Independent loads/constants are not always freely reordered the way you expect. Put the memory load before the constant assignment (`v = *p; mask = 30;`) when the target has `ldrb` before `movs`; reorder if the target schedules the constant first.
+- **Branch polarity controls block layout.** `if (a == b) return 0; return 1;` and `if (a != b) return 1; return 0;` can produce different `beq`/`bne`/`bls`/`bhi` layouts and even duplicate shifts in the return path. Keep the order that matches the original condition structure.
+- **Raw-byte overlay beats bitfield RMW.** Accessing a header bitfield (`State.unk_208_0 &= 7`) can emit extraction/read-modify-write shifts. If the original does a plain `ldrb`/`movs/negs/ands`/`strb`, use a small local overlay ending at that byte (`struct Overlay { u8 pad[0x208]; u8 field; };`) or an equivalent explicit scalar access, and keep the overlay named/commented only as a codegen shape.
+- **Large offsets want overlay structs.** A local overlay member (`((struct Overlay *)&State)->field`) can reproduce old_agbcc's `ldr =State; ldr =offset; add` pool pair; folding the address through `(u8 *)&State + 0xNNN` often collapses to a different pooled constant. This applies to non-card RAM blocks such as `DuelState`, `SysState`, `TextState`, and `ScreenWork` too.
+- **Reuse a constant via a local variable.** `INC << 16` folds to a separate literal (`0x9EC30000`), whereas loading `u32 inc = INC;` and using `inc << 16` can make old_agbcc reuse the loaded pool word with `lsl r1, r1, #16`. Check how early the compiler hoists the local load; declaration order still matters.
+- **Trailing original padding:** If the C object is shorter only because the asm source had a trailing `.hword 0` before its literal pool, preserve it with `. = ALIGN(4);` after the C object in the linker fragment. A mid-function/trailing unreachable stub (e.g. `AskCardPositionDialogue`) may need a small top-level `asm(...)` emitted with the C.
+- **Converting an anonymous function inside a `SORT_BY_NAME(tmp/obj/func/_F_<prefix>*.o)` run:** expand that glob line into explicit object entries in address order (C object lines `tmp/obj/c/...o(.rom)` for converted functions, remaining `tmp/obj/func/...o(.rom)` for asm), instead of leaving a glob that no longer matches only asm objects.
+
+**Fast iteration tip:** compare a candidate C object directly against the existing target object (`objcopy -j .rom`, relocation records, and `objdump -D -j .rom -r`) before running the full link; this exposes register-allocation and pool-addend differences immediately. In the repo, `tools/lift.py --diff` remains the standard front door.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
