@@ -210,14 +210,30 @@ class CData:
         if not offsets:
             if not self._buf:
                 return ''
-            lines.append(f'static const u8 {self._check(anon_name)}[] = {{')
-            lines += _format_bytes(bytes(self._buf))
-            lines.append('};')
+            if 0 in self._expr:
+                exprs = self._expr[0]
+                if 4 * len(exprs) != len(self._buf):
+                    raise ValueError('leading expression chunk does not cover its data')
+                lines.append(f'static const u32 {self._check(anon_name)}[] = {{')
+                lines += [f'    {e},' for e in exprs]
+                lines.append('};')
+            else:
+                lines.append(f'static const u8 {self._check(anon_name)}[] = {{')
+                lines += _format_bytes(bytes(self._buf))
+                lines.append('};')
             lines.append('')
         elif offsets[0] > 0:
-            lines.append(f'static const u8 {self._check(anon_name)}[] = {{')
-            lines += _format_bytes(bytes(self._buf[:offsets[0]]))
-            lines.append('};')
+            if 0 in self._expr:
+                exprs = self._expr[0]
+                if 4 * len(exprs) != offsets[0]:
+                    raise ValueError('leading expression chunk does not cover its data')
+                lines.append(f'static const u32 {self._check(anon_name)}[] = {{')
+                lines += [f'    {e},' for e in exprs]
+                lines.append('};')
+            else:
+                lines.append(f'static const u8 {self._check(anon_name)}[] = {{')
+                lines += _format_bytes(bytes(self._buf[:offsets[0]]))
+                lines.append('};')
             lines.append('')
         aliases = []
         empty_aliases = []
@@ -284,6 +300,8 @@ def emit_entry(cd: CData, entry: dict) -> None:
     if 'include' in keys or 'c_snippet' in keys:
         raise ValueError(f'entry not handled by CData.emit_entry: {entry!r}')
     keys -= skip
+    if not keys:
+        return
     if len(keys) != 1:
         raise ValueError(f'entry must have exactly one form: {entry!r}')
     key = next(iter(keys))

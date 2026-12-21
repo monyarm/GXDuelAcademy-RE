@@ -104,6 +104,7 @@ C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/table_17D7A44.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/str_licensed_by_nintendo.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/table_17EDD44.s
 C_S_FILES += $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(GENERATED_ASM_DIR)/c/math_tables.s $(GENERATED_ASM_DIR)/c/toupper_table.s $(GENERATED_ASM_DIR)/c/mask_bit_lists.s $(GENERATED_ASM_DIR)/c/npc_schedules.s
+C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/D_097D7B18.s $(GENERATED_ASM_DIR)/c/data/rom/D_097D948C.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F337C.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F34D8.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F3ABC.s $(GENERATED_ASM_DIR)/c/data/rom/room_interaction_texts.s $(GENERATED_ASM_DIR)/c/data/rom/rank_titles.s $(GENERATED_ASM_DIR)/c/data/rom/table_17F322C.s $(GENERATED_ASM_DIR)/c/data/rom/tribute_prompts.s
 # The game code matches old_agbcc.  A file whose first line is `// compiler: agbcc` (the sound
 # library) is built with pret's newer agbcc, `// compiler: agbcc_arm` with its ARM-mode build
 # (its output gets `.arm`: the object wrapper is Thumb).  A `// flags: ...` line among the first

@@ -1,0 +1,25 @@
+{
+ "domain": "tribute_prompts",
+ "entries": [
+  {
+   "comment": "unknown word"
+  },
+  {
+   "words": [
+    407836202
+   ]
+  },
+  {
+   "label": "tribute_prompts"
+  },
+  {
+   "expr_words": [
+    "str_you_must_offer_1_monster_to_summon_this",
+    "str_you_must_offer_2_monsters_to_summon_this",
+    "str_select_1st_monster_to_offer_as_a_tribute",
+    "str_select_2nd_monster_to_offer_as_a_tribute",
+    "str_select_monster_to_offer_as_a_tribute"
+   ]
+  }
+ ]
+}
