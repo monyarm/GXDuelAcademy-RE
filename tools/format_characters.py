@@ -150,24 +150,26 @@ def generate_duel_replies(characters: list) -> tuple[object, str]:
 
 def generate_duel_quotes(characters: list) -> tuple[str, str]:
     situations = jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'duel_quote_situations.jsonc'))
-    head = asmout.header('format_characters.py')
     w = cdata.CData()
-    t = asmout.Writer().raw(head).label('char_duel_portraits')
-    t.raw('    .hword ' + ', '.join(str(c.get('duel_portrait', i)) for i, c in enumerate(characters)))
+    t = cdata.CData().label('char_duel_portraits')
+    t.hwords16([c.get('duel_portrait', i) for i, c in enumerate(characters)])
     t.label('char_duel_quote_table')
-    t.raw('    .rept %d\n    .hword 0, 0\n    .word quote_none\n    .endr' % len(characters))
+    for _ in range(len(characters)):
+        t.hwords16([0, 0]).expr_words(['(u32)quote_none'], ['quote_none'])
     for situation in situations:
         for i, c in enumerate(characters):
             q = c.get('duel_quotes', {}).get(situation)
             if q is None:
                 assert 'duel_quotes' not in c, f'character {i}: no "{situation}" line'
-                t.raw('    .hword 0, 0\n    .word quote_none')
+                t.hwords16([0, 0]).expr_words(['(u32)quote_none'], ['quote_none'])
                 continue
             q = q if isinstance(q, dict) else {'text': q}
             label = f'char_quote_{situation}_{i}'
             w.label(label).asciz_text(strtab.join_lines(q['text'])).balign(2)
-            t.raw(f"    .hword {q.get('flag', 0)}\n    .byte {q.get('expression', 0)}, 0\n    .word {label}")
-    return w.render('format_characters.py', include_header=False), t.text()
+            t.hwords16([q.get('flag', 0)]).bytes([q.get('expression', 0), 0])
+            t.expr_words([f'(u32){label}'], [label])
+    return (w.render('format_characters.py', include_header=False),
+            t.render('format_characters.py'))
 
 
 def main():
@@ -186,7 +188,7 @@ def main():
         (BIO_PTRS_OUT, bio_ptrs),
         (REPLY_PTRS_OUT, reply_ptrs),
         (paths.generated('include/cdata/roster_en_duel_quotes.inc'), quotes_text),
-        (paths.generated('roster_en_duel_quote_table.S'), quote_table),
+        (paths.generated('c_src/roster_en_duel_quote_table.c'), quote_table),
     ]
     for path, content in outputs:
         os.makedirs(os.path.dirname(path), exist_ok=True)

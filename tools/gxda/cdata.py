@@ -285,10 +285,10 @@ class CData:
                 emit_range(off, end, canonical, False)
                 last_canonical, last_off = canonical, off
             for alias, canonical in aliases:
-                lines.append(f'asm(".globl {alias}\n.set {alias}, {canonical}");')
+                lines.append(f'asm(".globl {alias}\\n.set {alias}, {canonical}");')
             for alias, base, delta in empty_aliases:
                 target = base + (f' + {delta}' if delta else '')
-                lines.append(f'asm(".globl {alias}\n.set {alias}, {target}");')
+                lines.append(f'asm(".globl {alias}\\n.set {alias}, {target}");')
             if aliases or empty_aliases:
                 lines.append('')
         missing = set(self._expr) - used_expr

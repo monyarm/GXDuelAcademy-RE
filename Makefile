@@ -60,6 +60,8 @@ ROSTER_BIO_PTRS_C := $(GENERATED_ASM_DIR)/c_src/roster_en_bio_ptrs.c
 ROSTER_BIO_PTRS_S := $(GENERATED_ASM_DIR)/c/roster_en_bio_ptrs.s
 ROSTER_REPLY_PTRS_C := $(GENERATED_ASM_DIR)/c_src/roster_en_duel_reply_ptrs.c
 ROSTER_REPLY_PTRS_S := $(GENERATED_ASM_DIR)/c/roster_en_duel_reply_ptrs.s
+ROSTER_QUOTE_TABLE_C := $(GENERATED_ASM_DIR)/c_src/roster_en_duel_quote_table.c
+ROSTER_QUOTE_TABLE_S := $(GENERATED_ASM_DIR)/c/roster_en_duel_quote_table.s
 FORMAT_CHARACTERS := tools/format_characters.py
 DECKS_DIR        := $(DATA_DIR)/decks
 CHAR_DECKS_YDK   := $(wildcard $(DECKS_DIR)/duelist/*.ydk)
@@ -497,8 +499,8 @@ $(STAMP_DIR)/format_shop.stamp: $(SHOP_JSON) $(FORMAT_SHOP) $(CARD_JSON) tools/g
 $(SHOP_STRINGS_C) $(PACK_DATA_S) $(PACK_ART_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S: $(STAMP_DIR)/format_shop.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-ROSTER_FILES := $(ROSTER_NAMES_C) $(ROSTER_TABLES_C) $(ROSTER_BIO_PTRS_C) $(ROSTER_REPLY_PTRS_C) $(addprefix $(GENERATED_ASM_DIR)/include/cdata/,roster_en_bios.inc roster_en_duel_quotes.inc) $(addprefix $(GENERATED_ASM_DIR)/,roster_en_duel_quote_table.S)
-C_S_FILES += $(ROSTER_TABLES_S) $(ROSTER_BIO_PTRS_S) $(ROSTER_REPLY_PTRS_S)
+ROSTER_FILES := $(ROSTER_NAMES_C) $(ROSTER_TABLES_C) $(ROSTER_BIO_PTRS_C) $(ROSTER_REPLY_PTRS_C) $(ROSTER_QUOTE_TABLE_C) $(addprefix $(GENERATED_ASM_DIR)/include/cdata/,roster_en_bios.inc roster_en_duel_quotes.inc)
+C_S_FILES += $(ROSTER_TABLES_S) $(ROSTER_BIO_PTRS_S) $(ROSTER_REPLY_PTRS_S) $(ROSTER_QUOTE_TABLE_S)
 
 $(STAMP_DIR)/format_characters.stamp: $(CHARACTERS_JSON) $(DATA_DIR)/duel_quote_situations.jsonc $(FORMAT_CHARACTERS) tools/gxda/cdata.py tools/gxda/textcodec.py
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
