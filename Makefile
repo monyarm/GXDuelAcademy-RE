@@ -864,6 +864,12 @@ $(GENERATED_ASM_DIR)/c_src/data/rom/D_097FD74C.c: $(DATA_DIR)/lesson_titles.json
 
 # Event scripts: src/data/events/*.evt (tools/export_events.py), compiled by
 # tools/format_events.py; opcode names in src/data/event_opcodes.jsonc.
+EVENTS_C := $(GENERATED_ASM_DIR)/c_src/events.c
+EVENTS_S := $(GENERATED_ASM_DIR)/c/events.s
+C_S_FILES += $(EVENTS_S)
+$(EVENTS_C): $(STAMP_DIR)/format_events.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
 $(GENERATED_ASM_DIR)/c_src/tokens_jp.c $(GENERATED_ASM_DIR)/c_src/tokens.c $(GENERATED_ASM_DIR)/c_src/token_thumbs.c: $(STAMP_DIR)/format_tokens.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 

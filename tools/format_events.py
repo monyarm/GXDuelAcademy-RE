@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, events, paths  # noqa: E402
+from gxda import asmout, cdata, events, paths  # noqa: E402
 
 import export_events  # noqa: E402
 
@@ -26,13 +26,15 @@ def main() -> int:
             assert i not in start, f'event index {i} listed twice'
             start[i] = k
     assert sorted(start) == list(range(events.COUNT)), 'event indices must cover 0..%d' % (events.COUNT - 1)
-    w = asmout.Writer().raw(asmout.header('format_events.py'))
-    w.label('event_script_table').hwords([f'(event_{evs[start[i]]["entries"][0]:04d} - event_scripts) / 2'
-                                          for i in range(events.COUNT)])
-    w.label('event_scripts')
+    scripts = cdata.CData().label('event_scripts')
     for ev in evs:
-        w.label(f"event_{ev['entries'][0]:04d}").bytes(events.encode(ev))
-    asmout.write_file(paths.generated('events.S'), w.text())
+        scripts.label(f"event_{ev['entries'][0]:04d}").bytes(events.encode(ev))
+    offsets = [scripts.label_offset(f"event_{evs[start[i]]['entries'][0]:04d}") // 2
+               for i in range(events.COUNT)]
+    cd = cdata.CData().label('event_script_table').hwords16(offsets)
+    cd.append(scripts)
+    asmout.write_file(paths.generated('c_src/events.c'),
+                      cd.render('format_events.py'))
     return 0
 
 
