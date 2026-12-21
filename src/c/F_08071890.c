@@ -6,7 +6,6 @@ struct DST
     u8 pad[0x1C];
     u32 f1C;
 };
-extern struct DST DuelState_ asm("DuelState");
 
 struct B2
 {

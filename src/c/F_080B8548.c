@@ -3,7 +3,6 @@
 #include "structs/CardListScreen.h"
 
 extern u8 CardListScreen_[] asm("CardListScreen");
-extern u8 CardListData_[] asm("CardListData");
 
 void AddOamEntry(u32 a, u32 b, u32 c);
 

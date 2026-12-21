@@ -16,5 +16,3 @@ void F_080EA7B8(u16 *arg0, u32 arg1) {
         i--;
     } while (i >= 0);
 }
-
-extern u8 TimedDuelScreen_[] asm("TimedDuelScreen");

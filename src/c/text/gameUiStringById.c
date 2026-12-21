@@ -7,8 +7,6 @@ typedef struct
     u8 *field;
 } SysStateStruct;
 
-extern SysStateStruct SysState_ asm("SysState");
-extern u16 REG_BG0CNT_[] asm("REG_BG0CNT");
 extern u32 ui_string_offsets_en[];
 extern u8 EVENT_DATA[];
 

@@ -31,5 +31,3 @@ typedef struct
     u16 f28;
     u16 f2a;
 } TextState_t;
-
-extern TextState_t TextState_ asm("TextState");

@@ -18,7 +18,6 @@ typedef struct
     u16 b1:5;
 } CardListDataIdx_t;
 
-extern SysStateIdx_t SysState_ asm("SysState");
 extern CardListDataIdx_t CardListData_ asm("CardListData");
 extern u32 D_097EDE00[];
 

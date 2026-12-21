@@ -1,8 +1,6 @@
 #include "global.h"
 #include "structs/SoundDriver.h"
 
-extern u8 SoundDriver_[] asm("SoundDriver");
-
 void F_080F1270(s32 a0, u32 a1, s32 a2, u32 a3) {
     StartSfx(a0);
     SoundDriver.unk_387 = a1;

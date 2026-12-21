@@ -2,8 +2,6 @@
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
 
-extern u8 ScreenWork_[] asm("ScreenWork");
-
 struct SS
 {
     u8 pad[0x1D4];

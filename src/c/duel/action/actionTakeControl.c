@@ -3,8 +3,6 @@
 
 extern u32 UnkRam_020214E0;
 
-extern u8 SysState_[] asm("SysState");
-
 struct B
 {
     u8 a:5;

@@ -3,8 +3,6 @@
 
 void LoadDataInWordChuncks(s32, s32, s32);
 
-extern u8 ScreenWork_[] asm("ScreenWork");
-
 void F_080C8A08(s32 arg0) {
     s32 dst;
 

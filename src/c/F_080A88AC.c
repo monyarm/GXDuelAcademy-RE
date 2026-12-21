@@ -12,8 +12,6 @@ struct SS
     s32 f1D4;
 };
 
-extern struct SS SysState_ asm("SysState");
-
 struct SB
 {
     u8 pad[2];

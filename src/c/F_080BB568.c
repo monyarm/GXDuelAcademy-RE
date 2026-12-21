@@ -19,7 +19,6 @@ struct SST
     u16 hi2:2;
     u16 hi16:16;
 };
-extern struct SST SysState_ asm("SysState");
 
 extern u32 D_097F0BB4[];
 

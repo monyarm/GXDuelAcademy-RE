@@ -2,7 +2,6 @@
 #include "global.h"
 #include "structs/SoundDriver.h"
 
-extern u8 SoundDriver_[] asm("SoundDriver");
 extern u8 UnkRam_03000D6C[];
 
 u32 F_080F115C(s32 a0, s32 a1, s32 a2) {

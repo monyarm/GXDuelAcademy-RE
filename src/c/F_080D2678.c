@@ -11,8 +11,6 @@ typedef struct
     u16 arr[0x30];
 } ShopStateT;
 
-extern ShopStateT ShopState_ asm("ShopState");
-
 void F_080D2678(void) {
     s32 i = 0;
     u8 *base = UnkRam_0203B630;

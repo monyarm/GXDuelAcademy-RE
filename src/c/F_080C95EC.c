@@ -23,5 +23,3 @@ void F_080C95EC(u16 arg0, s32 arg1) {
         off += 0x180000;
     }
 }
-
-extern u8 TimedDuelScreen_[] asm("TimedDuelScreen");

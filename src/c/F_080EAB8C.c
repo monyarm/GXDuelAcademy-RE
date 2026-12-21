@@ -5,7 +5,6 @@
 void ObjAnimeSetAnim(s32, s32, s32);
 void ObjAnimeDraw(s32, s32, s32, s32);
 
-extern u8 ScreenWork_[] asm("ScreenWork");
 extern u8 UnkRam_0202B038[];
 
 typedef struct
@@ -15,7 +14,6 @@ typedef struct
     u8 idx:3;
     u8 b1:2;
 } TimedDuelScreen_t;
-extern TimedDuelScreen_t TimedDuelScreen_ asm("TimedDuelScreen");
 
 void F_080EAB8C(u32 arg0) {
     u32 x;

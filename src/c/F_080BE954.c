@@ -7,8 +7,6 @@ struct SW
     u16 f2C;
 };
 
-extern struct SW ScreenWork_ asm("ScreenWork");
-
 void F_080BE954(void) {
     s32 i;
     vu16 *p;

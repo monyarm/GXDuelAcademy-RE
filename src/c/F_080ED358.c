@@ -3,8 +3,6 @@
 
 /* same code as F_080A1760 */
 
-extern u8 ScreenWork_[] asm("ScreenWork");
-
 typedef struct
 {
     u8 pad[0x1A4];

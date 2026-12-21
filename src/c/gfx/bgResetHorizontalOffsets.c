@@ -8,8 +8,6 @@ void BgResetHorizontalOffsets(void) {
     REG_BG3HOFS = 0;
 }
 
-extern u8 SysState_[] asm("SysState");
-
 typedef struct
 {
     u32 w0;

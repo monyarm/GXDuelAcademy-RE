@@ -3,9 +3,7 @@
 #include "structs/CardListScreen.h"
 #include "structs/SysState.h"
 
-extern u8 CardListScreen_[] asm("CardListScreen");
 extern u16 CardListParams_[] asm("CardListParams");
-extern u16 SysState_[] asm("SysState");
 
 void F_08088760(void);
 void F_08088B58(void);
