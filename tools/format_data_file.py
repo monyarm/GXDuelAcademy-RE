@@ -10,6 +10,49 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gxda import cdata, paths  # noqa: E402
 
 
+def _escape_snippet_line(s: str) -> str:
+    # Keep in sync with tools/c_snippet.py.
+    out = []
+    i = 0
+    while i < len(s):
+        if i + 3 < len(s) and s[i:i + 2] == '\\x':
+            try:
+                int(s[i + 2:i + 4], 16)
+                out.append(s[i:i + 4])
+                i += 4
+                continue
+            except ValueError:
+                pass
+        ch = s[i]
+        if ch == '"':
+            out.append('\\"')
+        elif ord(ch) < 32 or ord(ch) > 126:
+            out.append(f'\\x{ord(ch):02x}')
+        else:
+            out.append(ch)
+        i += 1
+    return ''.join(out)
+
+
+def emit_snippet(cd: cdata.CData, rel: str) -> None:
+    path = os.path.join(paths.SRC_DIR, 'asm', 'original_code', rel)
+    with open(path, encoding='utf-8', errors='ignore') as f:
+        lines = f.read().splitlines()
+    cd.asciz_raw(_escape_snippet_line(rel)).balign(4)
+    for line in lines:
+        cd.asciz_raw(_escape_snippet_line(line)).balign(2)
+
+
+def build_includes(owner: str) -> cdata.CData:
+    if owner == 'lesson_titles.S':
+        import format_lessons
+        return format_lessons.titles_cdata()
+    if owner == 'deck_screen_records.S':
+        import format_deck_screens
+        return format_deck_screens.records_cdata()
+    raise ValueError(f'unknown data include {owner}')
+
+
 def main() -> int:
     if len(sys.argv) != 3:
         raise SystemExit('usage: format_data_file.py <input.json> <output.c>')
@@ -18,7 +61,12 @@ def main() -> int:
         data = json.load(f)
     cd = cdata.CData()
     for entry in data['entries']:
-        cdata.emit_entry(cd, entry)
+        if 'include' in entry:
+            cd.append(build_includes(entry['include']))
+        elif 'c_snippet' in entry:
+            emit_snippet(cd, entry['c_snippet'])
+        else:
+            cdata.emit_entry(cd, entry)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w', encoding='utf-8') as f:
         stem = os.path.splitext(os.path.basename(out))[0]

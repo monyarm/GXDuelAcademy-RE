@@ -73,7 +73,6 @@ SHOP_STRINGS_S  := $(GENERATED_ASM_DIR)/c/shop_strings.s
 PACK_DATA_S     := $(GENERATED_ASM_DIR)/pack_data.S
 PACK_ART_S      := $(GENERATED_ASM_DIR)/pack_art.S $(GENERATED_ASM_DIR)/pack_art_small.S
 LOC_THUMBS_S    := $(GENERATED_ASM_DIR)/location_thumbs.S
-DECK_SCREENS_S  := $(GENERATED_ASM_DIR)/deck_screen_records.S
 SYSTEM_STRING_C := $(GENERATED_ASM_DIR)/c_src/data/text/system_string.c
 SYSTEM_STRING_S := $(GENERATED_ASM_DIR)/c/data/text/system_string.s
 EXAM_QUESTIONS_C := $(GENERATED_ASM_DIR)/c_src/exam_questions.c
@@ -104,6 +103,7 @@ C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/table_17D7A44.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/str_licensed_by_nintendo.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/table_17EDD44.s
 C_S_FILES += $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(GENERATED_ASM_DIR)/c/math_tables.s $(GENERATED_ASM_DIR)/c/toupper_table.s $(GENERATED_ASM_DIR)/c/mask_bit_lists.s $(GENERATED_ASM_DIR)/c/npc_schedules.s
+C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/D_097EF8AC.s $(GENERATED_ASM_DIR)/c/data/rom/D_097FD74C.s $(GENERATED_ASM_DIR)/c/data/rom/rom_152AAA8.s $(GENERATED_ASM_DIR)/c/data/rom/rom_17D6184.s $(GENERATED_ASM_DIR)/c/data/rom/rom_17D633C.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/D_097D7CD4.s $(GENERATED_ASM_DIR)/c/data/rom/D_097D8054.s $(GENERATED_ASM_DIR)/c/data/rom/D_097D9664.s $(GENERATED_ASM_DIR)/c/data/rom/D_097DFED8.s $(GENERATED_ASM_DIR)/c/data/rom/D_097ED9D4.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F0BB4.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F0D94.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F2D84.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F2F8C.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F4678.s $(GENERATED_ASM_DIR)/c/data/rom/D_097FD654.s $(GENERATED_ASM_DIR)/c/data/rom/L_08008B4A8.s $(GENERATED_ASM_DIR)/c/data/rom/blue_box_set.s $(GENERATED_ASM_DIR)/c/data/rom/clock_day_icons.s $(GENERATED_ASM_DIR)/c/data/rom/color_ramp_153DD54.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_just_a_moment_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_just_a_moment_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_phases_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_phases_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_surrender_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_surrender_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_time_is_up_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_time_is_up_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_a.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_b.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_c.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_d.s $(GENERATED_ASM_DIR)/c/data/rom/location_banner_set.s $(GENERATED_ASM_DIR)/c/data/rom/message_window_set.s $(GENERATED_ASM_DIR)/c/data/rom/palettes_unused_126FD70.s $(GENERATED_ASM_DIR)/c/data/rom/palettes_unused_14F4664.s $(GENERATED_ASM_DIR)/c/data/rom/puzzle_plate_palettes.s $(GENERATED_ASM_DIR)/c/data/rom/puzzle_plate_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/result_banner_images.s $(GENERATED_ASM_DIR)/c/data/rom/result_banner_palettes.s $(GENERATED_ASM_DIR)/c/data/rom/rom_1467B80.s $(GENERATED_ASM_DIR)/c/data/rom/rom_17F0CE8.s $(GENERATED_ASM_DIR)/c/data/rom/room_frame_palette_table.s $(GENERATED_ASM_DIR)/c/data/rom/room_frame_tiles_table.s $(GENERATED_ASM_DIR)/c/data/rom/skip_arrows_ptrs.s $(GENERATED_ASM_DIR)/c/data/rom/table_17F37EC.s $(GENERATED_ASM_DIR)/c/data/rom/tile_grid_unused.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/D_097D7B18.s $(GENERATED_ASM_DIR)/c/data/rom/D_097D948C.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F337C.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F34D8.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F3ABC.s $(GENERATED_ASM_DIR)/c/data/rom/room_interaction_texts.s $(GENERATED_ASM_DIR)/c/data/rom/rank_titles.s $(GENERATED_ASM_DIR)/c/data/rom/table_17F322C.s $(GENERATED_ASM_DIR)/c/data/rom/tribute_prompts.s
 # The game code matches old_agbcc.  A file whose first line is `// compiler: agbcc` (the sound
@@ -803,14 +803,10 @@ $(STAMP_DIR)/format_effect_event_names.stamp: tools/format_effect_event_names.py
 	python3 tools/format_effect_event_names.py
 	@touch $@
 
-# Deck-screen records (tools/format_deck_screens.py) from src/data/deck_screens.json.
-$(STAMP_DIR)/format_deck_screens.stamp: tools/format_deck_screens.py tools/gxda/textcodec.py tools/gxda/asmout.py $(DATA_DIR)/deck_screens.json
-	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
-	python3 tools/format_deck_screens.py
-	@touch $@
-
-$(DECK_SCREENS_S): $(STAMP_DIR)/format_deck_screens.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+# Deck-screen records embedded in D_097EF8AC (tools/format_deck_screens.py)
+# from src/data/deck_screens.json.
+$(GENERATED_ASM_DIR)/c_src/data/rom/D_097EF8AC.c: $(DATA_DIR)/deck_screens.json tools/format_deck_screens.py
+$(GENERATED_ASM_DIR)/c_src/data/rom/D_097FD74C.c: $(DATA_DIR)/lesson_titles.json tools/format_lessons.py
 
 # Event scripts: src/data/events/*.evt (tools/export_events.py), compiled by
 # tools/format_events.py; opcode names in src/data/event_opcodes.jsonc.
@@ -855,9 +851,6 @@ $(STAMP_DIR)/boot_screens.stamp: tools/boot_screens.py $(DATA_DIR)/boot_screens.
 $(EXTRACTED_JSON_DATASETS:%=$(DATA_DIR)/%.json): $(DATA_DIR)/%.json: | tools/export_%.py
 	python3 tools/export_$*.py
 
-$(GENERATED_ASM_DIR)/lesson_titles.S: $(STAMP_DIR)/format_lessons.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
-
 $(DATASET_STAMPS): $(STAMP_DIR)/format_%.stamp: tools/format_%.py $(DATA_DIR)/%.json tools/gxda/strtab.py tools/gxda/cdata.py tools/gxda/textcodec.py tools/gxda/asmout.py
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_$*.py
@@ -889,7 +882,7 @@ $(ROM_FILLER): tools/gen_filler.py
 
 # Everything a ROM object may include (generated sources, derived bins, preprocessed
 # sources); each object also records what it really included (as --MD).
-ROM_PREREQS = $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S $(PACK_DATA_S) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DECK_SCREENS_S) $(STAMP_DIR)/format_deck_screens.stamp $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_C) $(TYPES_INC) $(STRUCT_OFFSETS_INC) $(ROM_FILLER) $(FONT_S) $(GENERATED_ASM_DIR)/font_descriptors.S $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(GENERATED_ASM_DIR)/lesson_titles.S $(SYSTEM_STRING_S) $(STAMP_DIR)/format_system_strings.stamp $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/scene_palette_steps.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/debug_font.S $(GENERATED_ASM_DIR)/stat_font.S $(GENERATED_ASM_DIR)/c/math_tables.s $(GENERATED_ASM_DIR)/c/toupper_table.s $(GENERATED_ASM_DIR)/c/mask_bit_lists.s $(GENERATED_ASM_DIR)/sound_tables.S
+ROM_PREREQS = $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_S) $(SHOP_STRINGS_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S $(PACK_DATA_S) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_S) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_C) $(TYPES_INC) $(STRUCT_OFFSETS_INC) $(ROM_FILLER) $(FONT_S) $(GENERATED_ASM_DIR)/font_descriptors.S $(ICON_SETS_S) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(SYSTEM_STRING_S) $(STAMP_DIR)/format_system_strings.stamp $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/scene_palette_steps.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/debug_font.S $(GENERATED_ASM_DIR)/stat_font.S $(GENERATED_ASM_DIR)/c/math_tables.s $(GENERATED_ASM_DIR)/c/toupper_table.s $(GENERATED_ASM_DIR)/c/mask_bit_lists.s $(GENERATED_ASM_DIR)/sound_tables.S
 
 # The ROM is the objects src/linker.ld lists, in that order: tmp/obj/<path>.o is
 # assembled from src/asm/<path>.S (preprocessed), tmp/generated/<path>.S or, for C,

@@ -1,7 +1,7 @@
 #ifndef DECK_SCREEN_RECORD_H
 #define DECK_SCREEN_RECORD_H
 
-/* A deck-screen menu entry (ROM deck_screen_records, src/asm/data/rom/D_097EF8AC.S) */
+/* A deck-screen menu entry (ROM deck_screen_records, src/data/misc/D_097EF8AC.json) */
 struct DeckScreenRecord
 {
     u8 flags;

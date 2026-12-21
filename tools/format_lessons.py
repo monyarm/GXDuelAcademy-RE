@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate lessons.S (lesson_chapter_start + lesson_topic_values, file
-0x17FD6AC) from src/data/lessons.json, and lesson_titles.S (the chapter and
-topic title pointer table at file 0x17FD75C) from src/data/lesson_titles.json."""
+"""Generate lessons.c (lesson_chapter_start + lesson_topic_values, file
+0x17FD6AC) from src/data/lessons.json; titles_cdata() builds the chapter and
+topic title pointer table (file 0x17FD75C) for format_data_file.py."""
 
 import itertools
 import json
@@ -17,6 +17,14 @@ from export_lessons import OUT as JSON  # noqa: E402
 TITLES_JSON = os.path.join(paths.DATA_DIR, 'lesson_titles.json')
 
 
+def titles_cdata() -> cdata.CData:
+    with open(TITLES_JSON, encoding='utf-8') as f:
+        titles = json.load(f)
+    names = titles['chapter_titles'] + titles['topic_titles']
+    return cdata.CData().label('lesson_titles').expr_words(
+        ['0'] + [f'(u32){name}' for name in names], names)
+
+
 def main() -> int:
     with open(JSON, encoding='utf-8') as f:
         chapters = json.load(f)
@@ -24,12 +32,7 @@ def main() -> int:
     w.label('lesson_topic_values').hwords16([v for c in chapters for v in c])
     asmout.write_file(paths.generated('c_src/lessons.c'), w.render('format_lessons.py'))
 
-    with open(TITLES_JSON, encoding='utf-8') as f:
-        titles = json.load(f)
-    t = asmout.Writer().raw(asmout.header('format_lessons.py'))
-    t.label('lesson_titles')
-    t.words(['NULL'] + titles['chapter_titles'] + titles['topic_titles'])
-    asmout.write_file(paths.generated('lesson_titles.S'), t.text())
+    titles_cdata()
     return 0
 
 

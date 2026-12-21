@@ -209,37 +209,60 @@ class CData:
             if name in by_offset.values():
                 raise ValueError(f'duplicate label {name}')
             by_offset.setdefault(off, []).append(name)
+        used_expr = set()
+
+        def emit_range(start: int, end: int, base: str, static_base: bool) -> None:
+            nonlocal lines
+            expr_offs = sorted(k for k in self._expr if start <= k < end)
+            cur = start
+            part = 0
+
+            def name_for(first: bool) -> str:
+                if first:
+                    return base
+                return f'{base}_part{part}'
+
+            for off in expr_offs:
+                assert off >= cur, f'overlapping expression chunk at {off}'
+                exprs = self._expr[off]
+                size = 4 * len(exprs)
+                if off % 4:
+                    raise ValueError(f'expression chunk {base} at {off} is not 4-byte aligned')
+                if off + size > end:
+                    raise ValueError(f'expression chunk {base} exceeds its data')
+                if off > cur:
+                    name = name_for(part == 0)
+                    qual = '' if (part == 0 and not static_base) else 'static '
+                    lines.append(f'{qual}const u8 {self._check(name)}[] = {{')
+                    lines += _format_bytes(bytes(self._buf[cur:off]))
+                    lines.append('};')
+                    lines.append('')
+                    part += 1
+                name = name_for(part == 0)
+                qual = '' if (part == 0 and not static_base) else 'static '
+                lines.append(f'{qual}const u32 {self._check(name)}[] = {{')
+                lines += [f'    {e},' for e in exprs]
+                lines.append('};')
+                lines.append('')
+                part += 1
+                cur = off + size
+                used_expr.add(off)
+            if cur < end:
+                name = name_for(part == 0)
+                qual = '' if (part == 0 and not static_base) else 'static '
+                lines.append(f'{qual}const u8 {self._check(name)}[] = {{')
+                lines += _format_bytes(bytes(self._buf[cur:end]))
+                lines.append('};')
+                lines.append('')
+
         if not offsets:
-            if not self._buf:
-                return ''
-            if 0 in self._expr:
-                exprs = self._expr[0]
-                if 4 * len(exprs) != len(self._buf):
-                    raise ValueError('leading expression chunk does not cover its data')
-                lines.append(f'static const u32 {self._check(anon_name)}[] = {{')
-                lines += [f'    {e},' for e in exprs]
-                lines.append('};')
-            else:
-                lines.append(f'static const u8 {self._check(anon_name)}[] = {{')
-                lines += _format_bytes(bytes(self._buf))
-                lines.append('};')
-            lines.append('')
-        elif offsets[0] > 0:
-            if 0 in self._expr:
-                exprs = self._expr[0]
-                if 4 * len(exprs) != offsets[0]:
-                    raise ValueError('leading expression chunk does not cover its data')
-                lines.append(f'static const u32 {self._check(anon_name)}[] = {{')
-                lines += [f'    {e},' for e in exprs]
-                lines.append('};')
-            else:
-                lines.append(f'static const u8 {self._check(anon_name)}[] = {{')
-                lines += _format_bytes(bytes(self._buf[:offsets[0]]))
-                lines.append('};')
-            lines.append('')
-        aliases = []
-        empty_aliases = []
-        if offsets:
+            if self._buf:
+                emit_range(0, len(self._buf), anon_name, True)
+        else:
+            if offsets[0] > 0:
+                emit_range(0, offsets[0], anon_name, True)
+            aliases = []
+            empty_aliases = []
             last_canonical = None
             last_off = 0
             for idx, off in enumerate(offsets):
@@ -247,8 +270,7 @@ class CData:
                 names = by_offset[off]
                 canonical = names[0]
                 aliases += [(a, canonical) for a in names[1:]]
-                data = self._buf[off:end]
-                if not data:
+                if end == off:
                     if off == len(self._buf):
                         if last_canonical is not None:
                             base, delta = last_canonical, off - last_off
@@ -259,35 +281,19 @@ class CData:
                         empty_aliases.append((canonical, base, delta))
                     else:
                         raise ValueError(f'empty data for label {canonical}')
-                elif off in self._expr:
-                    exprs = self._expr[off]
-                    expr_size = 4 * len(exprs)
-                    if expr_size > len(data):
-                        raise ValueError(f'expression chunk {canonical} exceeds its data')
-                    if off % 4:
-                        raise ValueError(f'expression chunk {canonical} is not 4-byte aligned')
-                    lines.append(f'const u32 {canonical}[] = {{')
-                    lines += [f'    {e},' for e in exprs]
-                    lines.append('};')
-                    if expr_size < len(data):
-                        lines.append(f'static const u8 {canonical}_tail[] = {{')
-                        lines += _format_bytes(data[expr_size:])
-                        lines.append('};')
-                    lines.append('')
-                    last_canonical, last_off = canonical, off
-                else:
-                    lines.append(f'const u8 {canonical}[] = {{')
-                    lines += _format_bytes(data)
-                    lines.append('};')
-                    lines.append('')
-                    last_canonical, last_off = canonical, off
-        for alias, canonical in aliases:
-            lines.append(f'asm(".globl {alias}\\n.set {alias}, {canonical}");')
-        for alias, base, delta in empty_aliases:
-            target = base + (f' + {delta}' if delta else '')
-            lines.append(f'asm(".globl {alias}\\n.set {alias}, {target}");')
-        if aliases or empty_aliases:
-            lines.append('')
+                    continue
+                emit_range(off, end, canonical, False)
+                last_canonical, last_off = canonical, off
+            for alias, canonical in aliases:
+                lines.append(f'asm(".globl {alias}\n.set {alias}, {canonical}");')
+            for alias, base, delta in empty_aliases:
+                target = base + (f' + {delta}' if delta else '')
+                lines.append(f'asm(".globl {alias}\n.set {alias}, {target}");')
+            if aliases or empty_aliases:
+                lines.append('')
+        missing = set(self._expr) - used_expr
+        if missing:
+            raise ValueError(f'expression chunks outside rendered ranges: {sorted(missing)}')
         if not include_header and len(lines) == 1:
             return ''
         return '\n'.join(lines) + '\n'
@@ -359,6 +365,10 @@ def emit_entry(cd: CData, entry: dict) -> None:
         cd.expr_words(exprs, externs)
     elif key == 'space':
         cd.space(value)
+    elif key == 'fill':
+        count, size, fill_value = value
+        assert size == 1
+        cd.bytes([fill_value & 0xFF] * count)
     elif key == 'balign':
         cd.balign(value)
     else:

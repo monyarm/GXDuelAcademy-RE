@@ -1,0 +1,8 @@
+{
+ "domain": "rom_17D6184",
+ "entries": [
+  {
+   "c_snippet": "duel/kernel/basic/d_accs_exclude.c"
+  }
+ ]
+}
