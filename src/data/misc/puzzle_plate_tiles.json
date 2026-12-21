@@ -1,0 +1,17 @@
+{
+ "domain": "puzzle_plate_tiles",
+ "entries": [
+  {
+   "label": "puzzle_plate_tiles"
+  },
+  {
+   "expr_words": [
+    "ui_puzzle_plate_0",
+    "ui_puzzle_plate_1",
+    "ui_puzzle_plate_2",
+    "ui_puzzle_plate_3",
+    "ui_puzzle_plate_4"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "domain": "result_banner_palettes",
+ "entries": [
+  {
+   "label": "result_banner_palettes"
+  },
+  {
+   "expr_words": [
+    "fx_result_failed_pal_0",
+    "fx_result_succeeded_pal_0"
+   ]
+  }
+ ]
+}

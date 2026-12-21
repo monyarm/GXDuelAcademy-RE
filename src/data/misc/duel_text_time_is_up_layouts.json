@@ -1,0 +1,14 @@
+{
+ "domain": "duel_text_time_is_up_layouts",
+ "entries": [
+  {
+   "label": "duel_text_time_is_up_layouts"
+  },
+  {
+   "expr_words": [
+    "ui_duel_text_time_is_up_jp_layout",
+    "ui_duel_text_time_is_up_layout"
+   ]
+  }
+ ]
+}

@@ -198,8 +198,10 @@ class CData:
             if self._align > 1:
                 lines.append(f'asm(".balign {self._align}");')
             lines.append('')
-        if self._externs:
-            lines += [f'extern u8 {name}[];' for name in sorted(self._externs)]
+        defined = {name for _, name in self._labels}
+        externs = sorted(self._externs - defined)
+        if externs:
+            lines += [f'extern u8 {name}[];' for name in externs]
             lines.append('')
         offsets = sorted({off for off, _ in self._labels})
         by_offset = {}
@@ -259,13 +261,18 @@ class CData:
                         raise ValueError(f'empty data for label {canonical}')
                 elif off in self._expr:
                     exprs = self._expr[off]
-                    if 4 * len(exprs) != len(data):
-                        raise ValueError(f'expression chunk {canonical} does not cover its data')
+                    expr_size = 4 * len(exprs)
+                    if expr_size > len(data):
+                        raise ValueError(f'expression chunk {canonical} exceeds its data')
                     if off % 4:
                         raise ValueError(f'expression chunk {canonical} is not 4-byte aligned')
                     lines.append(f'const u32 {canonical}[] = {{')
                     lines += [f'    {e},' for e in exprs]
                     lines.append('};')
+                    if expr_size < len(data):
+                        lines.append(f'static const u8 {canonical}_tail[] = {{')
+                        lines += _format_bytes(data[expr_size:])
+                        lines.append('};')
                     lines.append('')
                     last_canonical, last_off = canonical, off
                 else:
@@ -344,10 +351,11 @@ def emit_entry(cd: CData, entry: dict) -> None:
                 exprs.append(token)
             else:
                 import re
-                m = re.fullmatch(r'([A-Za-z_]\w*)(?:\s*\+\s*(\S+))?', token)
+                m = re.fullmatch(r'([A-Za-z_]\w*)(?:\s*([+-])\s*(\S+))?', token)
                 assert m, token
                 externs.add(m.group(1))
-                exprs.append(f'(u32){m.group(1)}' + (f' + {m.group(2)}' if m.group(2) else ''))
+                op = f' {m.group(2)} {m.group(3)}' if m.group(2) else ''
+                exprs.append(f'(u32){m.group(1)}{op}')
         cd.expr_words(exprs, externs)
     elif key == 'space':
         cd.space(value)

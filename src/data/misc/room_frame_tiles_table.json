@@ -1,0 +1,24 @@
+{
+ "domain": "room_frame_tiles_table",
+ "entries": [
+  {
+   "label": "room_frame_tiles_table"
+  },
+  {
+   "expr_words": [
+    "ui_room_frames_default",
+    "ui_room_frames_duel_arena",
+    "ui_room_frames_test_room",
+    "ui_room_frames_offices",
+    "ui_room_frames_gym_shop",
+    "ui_room_frames_obelisk_dorm",
+    "ui_room_frames_ra_dorm",
+    "ui_room_frames_slifer_dorm",
+    "ui_room_frames_ocean",
+    "ui_room_frames_volcano",
+    "ui_room_frames_harbor",
+    "ui_room_frames_outdoors"
+   ]
+  }
+ ]
+}

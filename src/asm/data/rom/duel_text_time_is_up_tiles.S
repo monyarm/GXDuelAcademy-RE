@@ -1,3 +1,0 @@
-.thumb
-duel_text_time_is_up_tiles:   @ by language: JP, EN
-    .word ui_duel_text_time_is_up_jp, ui_duel_text_time_is_up

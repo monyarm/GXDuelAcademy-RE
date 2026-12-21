@@ -1,0 +1,14 @@
+{
+ "domain": "duel_text_surrender_tiles",
+ "entries": [
+  {
+   "label": "duel_text_surrender_tiles"
+  },
+  {
+   "expr_words": [
+    "ui_duel_text_surrender_jp",
+    "ui_duel_text_surrender"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "domain": "result_banner_images",
+ "entries": [
+  {
+   "label": "result_banner_images"
+  },
+  {
+   "expr_words": [
+    "result_banner_images + 8",
+    "result_banner_images + 16",
+    "fx_result_failed",
+    "fx_result_failed + 0x1000",
+    "fx_result_succeeded",
+    "fx_result_succeeded + 0x1000"
+   ]
+  }
+ ]
+}

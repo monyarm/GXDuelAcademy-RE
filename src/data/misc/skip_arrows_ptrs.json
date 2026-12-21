@@ -1,0 +1,14 @@
+{
+ "domain": "skip_arrows_ptrs",
+ "entries": [
+  {
+   "label": "skip_arrows_ptrs"
+  },
+  {
+   "expr_words": [
+    "ui_system_skip_arrows",
+    "ui_system_skip_arrows_pal"
+   ]
+  }
+ ]
+}

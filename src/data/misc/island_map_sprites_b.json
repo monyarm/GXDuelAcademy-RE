@@ -1,0 +1,14 @@
+{
+ "domain": "island_map_sprites_b",
+ "entries": [
+  {
+   "label": "island_map_sprites_b"
+  },
+  {
+   "expr_words": [
+    "ui_island_map_arrows",
+    "ui_island_map_arrows_pal"
+   ]
+  }
+ ]
+}

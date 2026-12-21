@@ -1,0 +1,14 @@
+{
+ "domain": "duel_text_just_a_moment_layouts",
+ "entries": [
+  {
+   "label": "duel_text_just_a_moment_layouts"
+  },
+  {
+   "expr_words": [
+    "ui_duel_text_just_a_moment_jp_layout",
+    "ui_duel_text_just_a_moment_layout"
+   ]
+  }
+ ]
+}

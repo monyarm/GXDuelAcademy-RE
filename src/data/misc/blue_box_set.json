@@ -1,0 +1,14 @@
+{
+ "domain": "blue_box_set",
+ "entries": [
+  {
+   "label": "blue_box_set"
+  },
+  {
+   "expr_words": [
+    "ui_duel_blue_box",
+    "ui_duel_blue_box_pal"
+   ]
+  }
+ ]
+}

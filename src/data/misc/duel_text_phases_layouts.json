@@ -1,0 +1,14 @@
+{
+ "domain": "duel_text_phases_layouts",
+ "entries": [
+  {
+   "label": "duel_text_phases_layouts"
+  },
+  {
+   "expr_words": [
+    "ui_duel_text_phases_jp_layout",
+    "ui_duel_text_phases_layout"
+   ]
+  }
+ ]
+}
