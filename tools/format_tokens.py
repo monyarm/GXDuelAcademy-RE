@@ -31,27 +31,34 @@ def main() -> int:
     toks = tokens.load()
     t = types.Types()
     stems = [tokens.stem(k) for k in toks]
-    head = asmout.header('format_tokens.py')
-    w = asmout.Writer().raw(head).label('token_names')
+    w = cdata.CData().label('token_names')
     offsets, pos = [], 0
+    names = bytearray()
     for k in toks:
         offsets.append(pos)
         raw = textcodec.encode(k['name'], terminator=True)
-        pos += len(raw) + len(raw) % 2
-        w.raw(f'    .asciz "{textcodec.gas_asciz(k["name"])}"').raw('    .balign 2')
+        pad = len(raw) % 2
+        names.extend(raw)
+        names.extend(b'\0' * pad)
+        pos += len(raw) + pad
+    w.bytes(names)
     w.label('token_records')
     for i, k in enumerate(toks):
-        w.raw(f'    @ {k["name"] or k["ordinal"]}')
-        w.hwords([k['ordinal'], offsets[i], offsets[i], i + 1])
+        w.hwords16([k['ordinal'], offsets[i], offsets[i], i + 1])
         w.bytes([t.attr_code(k['attribute']), t.code_by_name(k['type'])])
-        w.hwords([k['level'], k['atk'], k['def']])
-    w.balign(4).label('token_pointer_table')
-    w.words(['token_art_0'] + [f'token_art_{i}' for i in range(len(stems))])
+        w.hwords16([k['level'], k['atk'], k['def']])
+    labels = ['token_art_0'] + [f'token_art_{i}' for i in range(len(stems))]
+    w.balign(4).label('token_pointer_table').expr_words(
+        [f'(u32){x}' for x in labels], labels)
     for i, s in enumerate(stems):
         _bins(tokens.ART_DIR, s, 64)
-        w.label(f'token_art_{i}')
-        w.raw(f'    .incbin "{tokens.ART_DIR}/{s}.gbapal"').raw(f'    .incbin "{tokens.ART_DIR}/{s}.8bpp"')
-    asmout.write_file(paths.generated('tokens.S'), w.text())
+        with open(os.path.join(GFX, tokens.ART_DIR, f'{s}.gbapal'), 'rb') as f:
+            pal = f.read()
+        with open(os.path.join(GFX, tokens.ART_DIR, f'{s}.8bpp'), 'rb') as f:
+            bmp = f.read()
+        w.label(f'token_art_{i}').bytes(pal).bytes(bmp)
+    asmout.write_file(paths.generated('c_src/tokens.c'),
+                      w.render('format_tokens.py'))
 
     # unused JP data before the EN names
     j = cdata.CData().label('token_names_jp')
@@ -73,15 +80,18 @@ def main() -> int:
     j.hwords16([len(toks)])                      # token count
     asmout.write_file(paths.generated('c_src/tokens_jp.c'), j.render('format_tokens.py'))
 
-    th = asmout.Writer().raw(head).label('token_thumbs')
+    th = cdata.CData().label('token_thumbs')
     thumbs = ['_dummy'] + stems
     for s in thumbs:
         _bins(tokens.THUMB_DIR, s, 32)
-        th.raw(f'    .incbin "{tokens.THUMB_DIR}/{s}.8bpp"')
+        with open(os.path.join(GFX, tokens.THUMB_DIR, f'{s}.8bpp'), 'rb') as f:
+            th.bytes(f.read())
     th.label('token_thumb_palettes')
     for s in thumbs:
-        th.raw(f'    .incbin "{tokens.THUMB_DIR}/{s}.gbapal"')
-    asmout.write_file(paths.generated('token_thumbs.S'), th.text())
+        with open(os.path.join(GFX, tokens.THUMB_DIR, f'{s}.gbapal'), 'rb') as f:
+            th.bytes(f.read())
+    asmout.write_file(paths.generated('c_src/token_thumbs.c'),
+                      th.render('format_tokens.py'))
     return 0
 
 

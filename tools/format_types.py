@@ -38,19 +38,22 @@ def _slug(en: str) -> str:
 SENTINEL = 0x097D5F3C
 
 
+def _asset(icon: str, ext: str) -> bytes:
+    path = os.path.join(paths.ROOT, 'tmp', 'gfx', 'icons', 'type', icon + ext)
+    with open(path, 'rb') as f:
+        return f.read()
+
+
 def emit_icons(t) -> str:
-    w = asmout.Writer()
-    w.comment(BANNER)
-    w.raw('icon_sprites:')
+    cd = cdata.CData().label('icon_sprites')
     for r in t.icon_races():
         sym = r['key'].replace('-', '_')
-        w.raw(f'{sym}_icon:'.ljust(28) + f'.incbin "icons/type/{r["icon"]}.4bpp"')
-    w.raw('icon_palettes:')
+        cd.label(f'{sym}_icon').bytes(_asset(r['icon'], '.4bpp'))
+    cd.label('icon_palettes')
     for r in t.icon_races():
         sym = r['key'].replace('-', '_')
-        w.raw(f'{sym}_icon_palette:'.ljust(28)
-              + f'.incbin "icons/type/{r["icon"]}.gbapal"')
-    return w.text()
+        cd.label(f'{sym}_icon_palette').bytes(_asset(r['icon'], '.gbapal'))
+    return cd.render('format_types.py')
 
 
 def _run(w, label_prefix: str, rows) -> None:
@@ -135,14 +138,10 @@ def emit_ptr_table_main(t) -> str:
         + [f'subtype_name_{s["key"].replace("-", "_")}' for s in t.subtypes if s['code'] != 0]
     )
     assert len(slots) == 39, len(slots)
-    w = asmout.Writer()
-    w.comment(BANNER)
-    w.comment('Main type/attribute/subtype pointer table (39 entries,')
-    w.comment('file 0x17D7B38); consumers index groups by race code,')
-    w.comment('attribute code (+25) and subtype code (+33).')
-    w.label('type_ptr_table_main')
-    _emit_table(w, slots)
-    return w.text()
+    ex = [f'(u32){s}' for s in slots if s != '@sentinel']
+    ex_set = {s for s in slots if s != '@sentinel'}
+    exprs = [f'0x{SENTINEL:X}' if s == '@sentinel' else f'(u32){s}' for s in slots]
+    return cdata.CData().label('type_ptr_table_main').expr_words(exprs, ex_set).render('format_types.py')
 
 
 def emit_ptr_table_ui(t) -> str:
@@ -167,14 +166,8 @@ def emit_ptr_table_ui(t) -> str:
         + TABLE_UI_TAIL
     )
     assert len(slots) == 120, len(slots)
-    w = asmout.Writer()
-    w.comment(BANNER)
-    w.comment('UI label pointer table (120 entries, file 0x17EDB64):')
-    w.comment('emoticons, duel-view labels, calendar/colors, the post-bios')
-    w.comment('type list, and title-suffix words. Consumer not yet traced.')
-    w.label('type_ptr_table_ui')
-    _emit_table(w, slots)
-    return w.text()
+    exprs = [f'(u32){s}' for s in slots]
+    return cdata.CData().label('type_ptr_table_ui').expr_words(exprs, set(slots)).render('format_types.py')
 
 
 def _emit_table(w, slots) -> None:
@@ -231,14 +224,14 @@ def emit_c_header(t) -> str:
 def main() -> None:
     t = _types.Types()
     outputs = {
-        paths.generated('types_icons.S'): emit_icons(t),
+        paths.generated('c_src/types_icons.c'): emit_icons(t),
         paths.generated('include/cdata/types_race_names.inc'): emit_race_names(t),
         paths.generated('include/cdata/types_attr_names.inc'): emit_attr_names(t),
         paths.generated('include/cdata/types_attr_names_2.inc'): emit_attr_names_2(t),
         paths.generated('include/cdata/types_subtype_names.inc'): emit_subtype_names(t),
         paths.generated('include/cdata/types_race_names_2.inc'): emit_race_names_2(t),
-        paths.generated('types_ptr_table_main.S'): emit_ptr_table_main(t),
-        paths.generated('types_ptr_table_ui.S'): emit_ptr_table_ui(t),
+        paths.generated('c_src/types_ptr_table_main.c'): emit_ptr_table_main(t),
+        paths.generated('c_src/types_ptr_table_ui.c'): emit_ptr_table_ui(t),
         paths.generated('types.inc'): emit_equates(t),
         os.path.join(paths.GENERATED_INCLUDE_DIR, 'card_types.h'): emit_c_header(t),
     }

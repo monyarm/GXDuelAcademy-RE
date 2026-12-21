@@ -90,7 +90,9 @@ LOCATION_TITLE_C := $(GENERATED_ASM_DIR)/c_src/location_title_ptrs.c \
                     $(GENERATED_ASM_DIR)/c_src/location_short_title_ptrs.c
 LOCATION_TITLE_S := $(GENERATED_ASM_DIR)/c/location_title_ptrs.s \
                     $(GENERATED_ASM_DIR)/c/location_short_title_ptrs.s
-DUELIST_ART_S   := $(GENERATED_ASM_DIR)/duelist_art.S
+DUELIST_ART_C   := $(GENERATED_ASM_DIR)/c_src/duelist_art.c
+DUELIST_ART_S   := $(GENERATED_ASM_DIR)/c/duelist_art.s
+C_S_FILES += $(DUELIST_ART_S)
 SOUND_ARCHIVE_S := $(GENERATED_ASM_DIR)/sound_archive.S
 SOUND_DIRECT_S := $(GENERATED_ASM_DIR)/sound_direct.S
 SOUND_DIRECT_WAVS := $(foreach i,$(shell seq -w 0 36),src/audio/direct/direct_$(i).wav)
@@ -105,7 +107,7 @@ C_S_FILES := $(patsubst $(C_DIR)/%.c,$(GENERATED_ASM_DIR)/c/%.s,$(C_FILES))
 C_S_FILES += $(SYSTEM_STRING_S) $(SHOP_STRINGS_S) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(EXAM_QUESTIONS_S)
 C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,duel_ids keyboard field_positions field_grid pda_markers7 pda_markers8 deck_edit_boxes))
 C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,related_cards fusions rituals upkeep_costs card_stat_text same_name_cards union_partners ai_special_bank contact_fusions banlist password_costs field_bonus))
-C_S_FILES += $(GENERATED_ASM_DIR)/c/tokens_jp.s $(GENERATED_ASM_DIR)/c/lessons.s
+C_S_FILES += $(GENERATED_ASM_DIR)/c/tokens_jp.s $(GENERATED_ASM_DIR)/c/tokens.s $(GENERATED_ASM_DIR)/c/token_thumbs.s $(GENERATED_ASM_DIR)/c/lessons.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/event_text.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/text/debug_strings.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/text/duelist_names.s
@@ -316,6 +318,7 @@ $(GFX_DIR)/duelists/%.8bpp $(GFX_DIR)/duelists/%.gbapal &: \
 
 DUELIST_BINS := $(foreach a,$(DUELIST_ART),$(GFX_DIR)/duelists/$(a).8bpp $(GFX_DIR)/duelists/$(a).gbapal)
 
+$(STAMP_DIR)/format_types.stamp: $(ICON_BINS)
 ICON_BINS := $(foreach key,$(addprefix type/,$(ICON_KEYS)) $(ICON_SET_KEYS),$(GFX_DIR)/icons/$(key).4bpp \
               $(GFX_DIR)/icons/$(key).gbapal)
 CARD_ART_BINS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),$(GFX_DIR)/$(d)/$(stem).8bpp \
@@ -400,11 +403,15 @@ $(STAMP_DIR)/format_types.stamp: $(TYPES_CSVS) tools/format_types.py tools/gxda/
 	python3 tools/format_types.py
 	@touch $@
 
-TYPES_S := $(GENERATED_ASM_DIR)/types_icons.S \
-           $(GENERATED_ASM_DIR)/types_ptr_table_main.S $(GENERATED_ASM_DIR)/types_ptr_table_ui.S
+TYPES_S := $(GENERATED_ASM_DIR)/c/types_icons.s \
+           $(GENERATED_ASM_DIR)/c/types_ptr_table_main.s $(GENERATED_ASM_DIR)/c/types_ptr_table_ui.s
+C_S_FILES += $(TYPES_S)
 TYPES_C := $(addprefix $(GENERATED_ASM_DIR)/include/cdata/,types_race_names.inc \
              types_attr_names.inc types_attr_names_2.inc types_subtype_names.inc \
-             types_race_names_2.inc)
+             types_race_names_2.inc) \
+           $(GENERATED_ASM_DIR)/c_src/types_icons.c \
+           $(GENERATED_ASM_DIR)/c_src/types_ptr_table_main.c \
+           $(GENERATED_ASM_DIR)/c_src/types_ptr_table_ui.c
 TYPES_INC := $(GENERATED_ASM_DIR)/types.inc
 # the same names as C enums, on the C include path (tmp/generated/include)
 TYPES_H := $(GENERATED_ASM_DIR)/include/card_types.h
@@ -423,7 +430,7 @@ $(STRUCT_OFFSETS_INC): $(STAMP_DIR)/struct_offsets.stamp
 $(GENERATED_ASM_DIR)/struct_offsets/%.inc: $(STAMP_DIR)/struct_offsets.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(TYPES_S) $(TYPES_C) $(TYPES_INC) $(TYPES_H): $(STAMP_DIR)/format_types.stamp
+$(TYPES_C) $(TYPES_INC) $(TYPES_H): $(STAMP_DIR)/format_types.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS) $(TYPES_CSVS) tools/gxda/cdata.py tools/gxda/textcodec.py
@@ -466,7 +473,7 @@ $(LOCATION_TITLE_C): $(STAMP_DIR)/format_location_titles.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 C_S_FILES += $(LOCATION_TITLE_S)
 
-$(DUELIST_ART_S): tools/format_duelists.py $(CHARACTERS_JSON) $(STAMP_DIR)/format_duelists.stamp
+$(DUELIST_ART_C): tools/format_duelists.py $(CHARACTERS_JSON) $(STAMP_DIR)/format_duelists.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(STAMP_DIR)/format_duelists.stamp: tools/format_duelists.py tools/gxda/characters.py tools/gxda/duelists.py $(CHARACTERS_JSON) $(DUELIST_BINS)
@@ -475,7 +482,7 @@ $(STAMP_DIR)/format_duelists.stamp: tools/format_duelists.py tools/gxda/characte
 	@touch $@
 
 # duelist_art.S incbins the derived portrait bins.
-$(DUELIST_ART_S): $(DUELIST_BINS)
+$(DUELIST_ART_C): $(DUELIST_BINS)
 
 $(STAMP_DIR)/export_sound_direct.stamp: tools/export_sound.py tools/gxda/sound.py $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
@@ -853,6 +860,9 @@ $(GENERATED_ASM_DIR)/c_src/data/rom/D_097FD74C.c: $(DATA_DIR)/lesson_titles.json
 
 # Event scripts: src/data/events/*.evt (tools/export_events.py), compiled by
 # tools/format_events.py; opcode names in src/data/event_opcodes.jsonc.
+$(GENERATED_ASM_DIR)/c_src/tokens_jp.c $(GENERATED_ASM_DIR)/c_src/tokens.c $(GENERATED_ASM_DIR)/c_src/token_thumbs.c: $(STAMP_DIR)/format_tokens.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+
 $(STAMP_DIR)/format_events.stamp: tools/format_events.py tools/export_events.py tools/gxda/events.py $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(wildcard $(DATA_DIR)/events/*.evt)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_events.py
