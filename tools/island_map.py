@@ -22,7 +22,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, locations, paths, pngio, rom  # noqa: E402
+from gxda import asmout, cdata, locations, paths, pngio, rom  # noqa: E402
 from gxda.scenes import rgb  # noqa: E402
 
 ROOT = 0x173E920
@@ -63,13 +63,17 @@ def export(force: bool) -> None:
 
 def fmt() -> None:
     export(False)
-    out = asmout.Writer().raw(asmout.header('island_map.py'))
+    out = cdata.CData()
     periods = [locations.PERIOD_LABELS[p].lower() for p in locations.PERIODS]
-    out.label('island_map_columns').words([f'island_map_{p}_columns' for p in periods])
-    out.label('island_map_palettes').words([f'island_map_{p}_palette' for p in periods])
-    out.label('island_map_banks').words([f'island_map_{p}_banks' for p in periods])
+    for label, suffix in (('island_map_columns', 'columns'),
+                          ('island_map_palettes', 'palette'),
+                          ('island_map_banks', 'banks')):
+        labels = [f'island_map_{p}_{suffix}' for p in periods]
+        out.label(label).expr_words([f'(u32){x}' for x in labels], labels)
     for p in periods:
-        out.label(f'island_map_{p}_columns').words([f'island_map_{p}_column_{i}' for i in range(COLS)])
+        labels = [f'island_map_{p}_column_{i}' for i in range(COLS)]
+        out.label(f'island_map_{p}_columns').expr_words(
+            [f'(u32){x}' for x in labels], labels)
     for period, p in zip(locations.PERIODS, periods):
         im = pngio.Image(_png(period))
         assert (im.w, im.h) == (COLS * 8, ROWS * 8) and im.ctype == 3, _png(period)
@@ -81,12 +85,13 @@ def fmt() -> None:
                 assert all(v >> 4 == bank for v in vals), f'{_png(period)}: cell {col},{row} mixes banks'
                 banks.append(bank << 12 | row * COLS + col)
                 cols[col] += bytes(vals[i] & 15 | (vals[i + 1] & 15) << 4 for i in range(0, 64, 2))
-        out.balign(16).label(f'island_map_{p}_banks').words([2 * len(banks)]).hwords(banks)
-        out.balign(16).label(f'island_map_{p}_palette').hwords(
+        out.balign(16).label(f'island_map_{p}_banks').words32([2 * len(banks)]).hwords16(banks)
+        out.balign(16).label(f'island_map_{p}_palette').hwords16(
             [im.palette_word(i) for i in range(COLORS)])
         for i, data in enumerate(cols):
-            out.balign(16).label(f'island_map_{p}_column_{i}').words([len(data)]).bytes(data)
-    asmout.write_file(paths.generated('island_map.S'), out.text())
+            out.balign(16).label(f'island_map_{p}_column_{i}').words32([len(data)]).bytes(data)
+    asmout.write_file(paths.generated('c_src/island_map.c'),
+                      out.render('island_map.py'))
 
 
 if __name__ == '__main__':
