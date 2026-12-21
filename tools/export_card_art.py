@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Extract hi-res card artwork from original.gba into
-src/png/cards/ (gitignored): one 80x80 PNG per card plus a .bitcorr
-mask (MSB of every palette byte, replayed by tools/pngtobin after a
-PNG round-trip).  All outputs are ROM-derived; nothing is authored.
+src/png/cards/ (gitignored): one 80x80 PNG per card (its palette bit
+15s travel in a gXPh PNG chunk, replayed by tools/pngtobin after a PNG
+round-trip).  All outputs are ROM-derived; nothing is authored.
 
 ROM layout (verified against the yugiohgx-da research toolchain and
 byte-checked; bus addresses are +0x08000000):
@@ -64,17 +64,15 @@ def _render(index: int, name: str, out_dir: str, subdir: str) -> None:
         f.write(bmp)
     with open(pal_path, 'wb') as f:
         f.write(pal)
-    # bintopng shells out to ./tools/gencorrection.py, so it must run
-    # from the repo root; give it absolute paths.
+    # Give bintopng absolute paths so it can run from the repo root.
     subprocess.run([BINTOPNG, bin_path, str(width), BPP], cwd=paths.ROOT,
                    check=True)
     os.unlink(bin_path)
     os.unlink(pal_path)
 
 
-def _assets(name: str, out_dir: str) -> tuple[str, str]:
-    return (os.path.join(out_dir, f'{name}.png'),
-            os.path.join(out_dir, f'{name}.bitcorr'))
+def _asset(name: str, out_dir: str) -> str:
+    return os.path.join(out_dir, f'{name}.png')
 
 
 def extract(out_root: str | None = None, force: bool = False) -> None:
@@ -84,7 +82,7 @@ def extract(out_root: str | None = None, force: bool = False) -> None:
         out_dir = os.path.join(out_root, subdir) if out_root else _card_dir(subdir)
         os.makedirs(out_dir, exist_ok=True)
         for index, name in enumerate(_names(cards)):
-            png, corr = _assets(name, out_dir)
+            png = _asset(name, out_dir)
             if not force and os.path.exists(png):
                 continue
             _render(index, name, out_dir, subdir)
@@ -101,17 +99,17 @@ def verify() -> int:
         cards = json.load(f)
     for subdir in SETS:
         for name in _names(cards):
-            for path in _assets(name, _card_dir(subdir)):
-                base = os.path.basename(path)
-                fresh = os.path.join(scratch, subdir, base)
-                if os.path.exists(path) != os.path.exists(fresh):   # no .bitcorr when nothing to correct
-                    bad.append(f'{subdir}/{base}: ' + ('missing' if os.path.exists(fresh) else 'unexpected'))
-                elif os.path.exists(path) and open(path, 'rb').read() != open(fresh, 'rb').read():
-                    bad.append(f'{subdir}/{base}: differs')
+            path = _asset(name, _card_dir(subdir))
+            base = os.path.basename(path)
+            fresh = os.path.join(scratch, subdir, base)
+            if not os.path.exists(path):
+                bad.append(f'{subdir}/{base}: missing')
+            elif open(path, 'rb').read() != open(fresh, 'rb').read():
+                bad.append(f'{subdir}/{base}: differs')
     if bad:
         print('\n'.join(bad))
         return 1
-    print(f'verified: all {len(SETS) * (NUM_CARDS + 1)} card png/bitcorr pairs match ROM')
+    print(f'verified: all {len(SETS) * (NUM_CARDS + 1)} card PNGs match ROM')
     return 0
 
 
@@ -122,8 +120,7 @@ def main() -> int:
         return verify()
 
     extract(force='--force' in args)
-    print(f'Extracted {NUM_CARDS + 1} card png/bitcorr pairs '
-          f'-> {_card_dir()}')
+    print(f'Extracted {NUM_CARDS + 1} card PNGs -> {_card_dir()}')
     return 0
 
 

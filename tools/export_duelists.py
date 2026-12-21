@@ -2,8 +2,8 @@
 """Extract duelist portrait art from original.gba into
 src/png/duelists/ (gitignored): one spritesheet per character,
 <stem>.png, its distinct 64x64 portraits side by side in that
-character's palette (frame k at x = 64 k), plus a .bitcorr mask (MSB of
-every palette byte, replayed by tools/pngtobin).  Which frame each of the
+character's palette (frame k at x = 64 k); its palette bit 15s travel
+in a gXPh PNG chunk (replayed by tools/pngtobin).  Which frame each of the
 5 expression variants shows is "portrait_variants" in characters.json
 (on the owning slot, see gxda.duelists.owner; added here when missing).
 
@@ -50,8 +50,7 @@ def _render(name: str, bmp_off: int, pal_off: int, out_dir: str) -> None:
         f.write(bmp)
     with open(pal_path, 'wb') as f:
         f.write(pal)
-    # bintopng shells out to ./tools/gencorrection.py, so it must run
-    # from the repo root; give it absolute paths.
+    # Give bintopng absolute paths so it can run from the repo root.
     subprocess.run([BINTOPNG, bin_path, str(WIDTH), BPP], cwd=paths.ROOT,
                    check=True)
     os.unlink(bin_path)
@@ -59,9 +58,8 @@ def _render(name: str, bmp_off: int, pal_off: int, out_dir: str) -> None:
     pngio.set_transparent(bin_path[:-4] + '.png', [0])   # GBA color 0
 
 
-def _assets(name: str, out_dir: str) -> tuple[str, str]:
-    return (os.path.join(out_dir, f'{name}.png'),
-            os.path.join(out_dir, f'{name}.bitcorr'))
+def _asset(name: str, out_dir: str) -> str:
+    return os.path.join(out_dir, f'{name}.png')
 
 
 def extract(out_dir: str | None = None, force: bool = False) -> None:
@@ -76,7 +74,7 @@ def extract(out_dir: str | None = None, force: bool = False) -> None:
         if 'portrait_variants' not in chars[o]:
             chars[o]['portrait_variants'] = mapping
             changed = True
-        png, corr = _assets(stem, out_dir)
+        png = _asset(stem, out_dir)
         if not force and os.path.exists(png):
             continue
         tmp = []
@@ -85,15 +83,12 @@ def extract(out_dir: str | None = None, force: bool = False) -> None:
             tmp.append(pngio.Image(os.path.join(out_dir, f'{stem}__f{k}.png')))
         w = WIDTH * len(frames)
         px = bytes(tmp[x // WIDTH].value(x % WIDTH, y)[0] for y in range(WIDTH) for x in range(w))
-        pngio.write_indexed(png, w, WIDTH, px, tmp[0].palette, transparent=[0])
-        first_corr = os.path.join(out_dir, f'{stem}__f0.bitcorr')
-        if os.path.exists(first_corr):
-            os.replace(first_corr, corr)
+        pngio.write_indexed(png, w, WIDTH, px, tmp[0].palette,
+                            transparent=[0], high_bits=tmp[0].high_bits)
         for k in range(len(frames)):
-            for ext in ('.png', '.bitcorr'):
-                path = os.path.join(out_dir, f'{stem}__f{k}{ext}')
-                if os.path.exists(path):
-                    os.unlink(path)
+            path = os.path.join(out_dir, f'{stem}__f{k}.png')
+            if os.path.exists(path):
+                os.unlink(path)
     if changed and out_dir == _dir():
         characters.save(chars)
 
@@ -109,17 +104,17 @@ def verify() -> int:
     bad = []
     names = duelists.sheet_names()
     for name in names:
-        for path in _assets(name, _dir()):
-            base = os.path.basename(path)
-            fresh = os.path.join(scratch, base)
-            if os.path.exists(path) != os.path.exists(fresh):   # no .bitcorr when nothing to correct
-                bad.append(f'{base}: missing' if os.path.exists(fresh) else f'{base}: unexpected')
-            elif os.path.exists(path) and open(path, 'rb').read() != open(fresh, 'rb').read():
-                bad.append(f'{base}: differs')
+        path = _asset(name, _dir())
+        base = os.path.basename(path)
+        fresh = os.path.join(scratch, base)
+        if not os.path.exists(path):
+            bad.append(f'{base}: missing')
+        elif open(path, 'rb').read() != open(fresh, 'rb').read():
+            bad.append(f'{base}: differs')
     if bad:
         print('\n'.join(bad))
         return 1
-    print(f'verified: all {len(names)} duelist png/bitcorr pairs match ROM')
+    print(f'verified: all {len(names)} duelist PNGs match ROM')
     return 0
 
 

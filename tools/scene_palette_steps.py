@@ -11,9 +11,9 @@ palettes {at, count | names, scenes}:
     drawn on it, giving <stem>_palettes.png with one frame per name.
 Frame k is drawn in palette block k (colors 16k..16k+15).  The rebuild
 takes each palette from its frame's block (the first file that shows it)
-and checks the pixels of every frame match frame 0.  Each PNG has a
-sidecar <png stem>.json with palette bit 15 per frame.  Output: <label>.S
-with the block in ROM order (labels <label> and <label>_<name>).
+and checks the pixels of every frame match frame 0.  Palette bit 15 is
+kept in each PNG's gXPh chunk.  Output: <label>.S with the block in ROM
+order (labels <label> and <label>_<name>).
 
   python3 tools/scene_palette_steps.py export [--force]
   python3 tools/scene_palette_steps.py format"""
@@ -67,30 +67,28 @@ def export(force: bool) -> None:
     for label, e in registry().items():
         pals = _palettes(e)
         for path, idx in files(e):
-            side = path[:-4] + '.json'
-            if os.path.exists(side) and not force:
+            if os.path.exists(path) and not force:
                 continue
             scene = pngio.Image(_scene(path))
             assert scene.ctype == 3, path
             nib = bytes(scene.value(x, y)[0] & 15 for y in range(scene.h) for x in range(scene.w))
             frames = [bytes(16 * k + v if v else 0 for v in nib) for k in range(len(idx))]
-            pal = [rgb(c) for i in idx for c in pals[i]]
+            flat_words = [c for i in idx for c in pals[i]]
+            pal = [rgb(c) for c in flat_words]
+            high_bits = pngio.pack_high_bits(flat_words)
             if 'names' in e:    # static recolors, side by side
                 w = scene.w
                 px = b''.join(f[y * w:(y + 1) * w] for y in range(scene.h) for f in frames)
-                pngio.write_indexed(path, w * len(frames), scene.h, px, pal, transparent=range(0, len(pal), 16))
+                pngio.write_indexed(path, w * len(frames), scene.h, px, pal,
+                                    transparent=range(0, len(pal), 16), high_bits=high_bits)
             else:
                 pngio.write_apng_indexed(path, scene.w, scene.h, frames, pal, [(1, 15)] * len(frames),
-                                         transparent=range(0, len(pal), 16))
-            with open(side, 'w') as f:
-                json.dump({'palette_high_bits': [[c for c, v in enumerate(pals[i]) if v & 0x8000] for i in idx]}, f)
+                                         transparent=range(0, len(pal), 16), high_bits=high_bits)
 
 
 def build(e: dict) -> list:
     pals = [None] * _count(e)
     for path, idx in files(e):
-        with open(path[:-4] + '.json') as f:
-            high = json.load(f)['palette_high_bits']
         if 'names' in e:
             im = pngio.Image(path)
             assert im.w % len(idx) == 0, f'{path}: width is not {len(idx)} copies'
@@ -109,7 +107,7 @@ def build(e: dict) -> list:
                     assert v & 15 == first[y * w + x] and (not v & 15 or v >> 4 == k), \
                         f'{path}: copy {k} changes pixels or leaves palette block {k} at ({x}, {y})'
             if pals[i] is None:
-                pals[i] = [bgr(*im.palette[16 * k + c]) | (0x8000 if c in high[k] else 0) for c in range(16)]
+                pals[i] = [im.palette_word(16 * k + c) for c in range(16)]
     assert all(p is not None for p in pals), 'a palette is drawn on no scene'
     return pals
 

@@ -34,8 +34,8 @@ Per screen (file offsets in the registry):
 
   python3 tools/bg_screens.py export [--force]
       -> src/png/<dir>/<screen>[_<k>].png (one per map; index = bank * 16 +
-         pixel, color 0 of each bank transparent), <screen>.json (map
-         entries, tiles no map shows, palette bit 15s)
+         pixel, color 0 of each bank transparent; palette bit 15 in the
+         PNG's gXPh chunk), <screen>.json (map entries, tiles no map shows)
   python3 tools/bg_screens.py format -> tmp/generated/bg/<screen>_*.S, one per
       object, each included at its ROM offset (labels bg_<screen>,
       bg_<screen>_map_<k>, bg_<screen>_pal_<i>, bg_<screen>_palettes)."""
@@ -48,7 +48,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from gxda import asmout, jsonc, ldruns, paths, pngio, rom  # noqa: E402
-from gxda.scenes import bgr, rgb  # noqa: E402
+from gxda.scenes import rgb  # noqa: E402
 
 REGISTRY = os.path.join(paths.DATA_DIR, 'bg_screens.jsonc')
 MAGENTA = (255, 0, 255)
@@ -90,14 +90,16 @@ def _colors(at: int, n: int) -> list[int]:
     return list(struct.unpack(f'<{n}H', rom.read(at, 2 * n)))
 
 
-def _palette(s: dict) -> list:
-    """256 display colors: owned, view and the first palette-set variant."""
-    pal = [MAGENTA] * 256
+def _palette(s: dict) -> tuple[list, list]:
+    """256 display colors and full GBA words: owned, view and the first
+    palette-set variant."""
+    pal, words = [MAGENTA] * 256, [0] * 256
     sets = [dict(s['palette_sets'], at=s['palette_sets']['at'])] if 'palette_sets' in s else []
     for p in s['view_palettes'] + sets + s['palettes']:
         for i, c in enumerate(_colors(p['at'], p['colors'])):
             pal[16 * p['bank'] + i] = rgb(c)
-    return pal
+            words[16 * p['bank'] + i] = c
+    return pal, words
 
 
 def _cell(tile: bytes, e: int, x: int, y: int) -> int:
@@ -161,37 +163,40 @@ def export(force: bool) -> None:
             continue
         os.makedirs(os.path.dirname(side_path), exist_ok=True)
         tiles = _tiles(s)
-        pal, shown, slots, own = _palette(s), set(), _slots(s), _set_banks(s)
+        (pal, pal_words), shown, slots, own = _palette(s), set(), _slots(s), _set_banks(s)
         maps = []
         for k, m in enumerate(s['maps']):
             cells = _colors(m['at'], m['width'] * m['rows'])
             maps.append([f'{e:04X}' for e in cells])
             w, h = 8 * m['width'], 8 * m['rows']
             if slots is not None:   # all variants side by side in one PNG
-                full, vpal = bytearray(w * len(slots) * h), list(pal)
+                full, vpal, vwords = bytearray(w * len(slots) * h), list(pal), list(pal_words)
                 for v, banks in enumerate(slots):
                     px = _render(s, m, cells, tiles, lambda b: banks[own.index(b)] if b in own else b, shown)
                     for y in range(h):
                         full[(y * len(slots) + v) * w:(y * len(slots) + v + 1) * w] = px[y * w:(y + 1) * w]
                     if v:
                         for i, c in enumerate(_variant(s, v)):
-                            vpal[16 * banks[i // 16] + i % 16] = rgb(c)
+                            idx = 16 * banks[i // 16] + i % 16
+                            vpal[idx] = rgb(c)
+                            vwords[idx] = c
                 pngio.write_indexed(_png(s, name, k), w * len(slots), h, bytes(full), vpal,
-                                    transparent=range(0, 256, 16))
+                                    transparent=range(0, 256, 16),
+                                    high_bits=pngio.pack_high_bits(vwords))
                 continue
             px = bytes(_render(s, m, cells, tiles, lambda b: b, shown))
             for v, path in enumerate(_variant_paths(s, name, k)):
-                vpal = list(pal)
+                vpal, vwords = list(pal), list(pal_words)
                 for i, c in enumerate(_variant(s, v)):
-                    vpal[16 * own[0] + i] = rgb(c)
+                    idx = 16 * own[0] + i
+                    vpal[idx] = rgb(c)
+                    vwords[idx] = c
                 os.makedirs(os.path.dirname(path), exist_ok=True)
-                pngio.write_indexed(path, w, h, px, vpal, transparent=range(0, 256, 16))
-        high = {f"{p['at']:X}": [i for i, c in enumerate(_colors(p['at'], p['colors'])) if c & 0x8000]
-                for p in s['palettes'] + _sets(s)}
+                pngio.write_indexed(path, w, h, px, vpal, transparent=range(0, 256, 16),
+                                    high_bits=pngio.pack_high_bits(vwords))
         with open(side_path, 'w', encoding='utf-8') as f:
             json.dump({'maps': maps, 'hidden_tiles': {} if s['tiles_from'] else
-                       {str(t): tiles[t].hex() for t in range(len(tiles)) if t not in shown},
-                       'palette_high_bits': high}, f)
+                       {str(t): tiles[t].hex() for t in range(len(tiles)) if t not in shown}}, f)
 
 
 def _tiles(s: dict) -> list:
@@ -206,12 +211,6 @@ def _tiles(s: dict) -> list:
         for k in range(len(block) // 32):
             tiles[b['vram_tile'] + k] = block[32 * k:32 * k + 32]
     return tiles
-
-
-def _sets(s: dict) -> list:
-    """The palette set as one palette entry (for palette_high_bits)."""
-    ps = s.get('palette_sets')
-    return [{'at': ps['at'], 'colors': ps['colors'] * ps['count']}] if ps else []
 
 
 def build(name: str, s: dict) -> dict:
@@ -251,18 +250,15 @@ def build(name: str, s: dict) -> dict:
         assert all(t is not None for t in tiles), f'{name}: tiles missing'
         out[f'bg_{name}'] = b''.join(tiles)
     for i, p in enumerate(s['palettes']):
-        high = set(side['palette_high_bits'][f"{p['at']:X}"])
-        cols = [bgr(*im0.palette[16 * p['bank'] + c]) | (0x8000 if c in high else 0) for c in range(p['colors'])]
+        cols = [im0.palette_word(16 * p['bank'] + c) for c in range(p['colors'])]
         out[f'bg_{name}_pal_{i}'] = struct.pack(f'<{len(cols)}H', *cols)
     if 'palette_sets' in s:
         ps, cols = s['palette_sets'], []
-        pals = ([im0.palette] * ps['count'] if slots is not None else
-                [pngio.Image(p).palette for p in _variant_paths(s, name, 0)])
+        pals = ([im0] * ps['count'] if slots is not None else
+                [pngio.Image(p) for p in _variant_paths(s, name, 0)])
         for v in range(ps['count']):
             banks = slots[v] if slots is not None else own
-            cols += [bgr(*pals[v][16 * banks[c // 16] + c % 16]) for c in range(ps['colors'])]
-        high = set(side['palette_high_bits'][f"{ps['at']:X}"])
-        cols = [c | (0x8000 if i in high else 0) for i, c in enumerate(cols)]
+            cols += [pals[v].palette_word(16 * banks[c // 16] + c % 16) for c in range(ps['colors'])]
         out[f'bg_{name}_palettes'] = struct.pack(f'<{len(cols)}H', *cols)
     if 'map_table' in s:
         out[f'bg_{name}_maps'] = [f'bg_{name}_map_{k}' for k in range(len(s['maps']))]

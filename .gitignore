@@ -31,12 +31,10 @@ RE/PreviousGames/repos/
 .baseline/
 /src/png/cards/*.png
 /src/png/cards/*.gbapal
-/src/png/cards/*.bitcorr
 /src/png/cards/tokens/
 /src/png/card_thumbs/tokens/
 /src/png/packs/*.png
 /src/png/packs/*.gbapal
-/src/png/packs/*.bitcorr
 /src/png/packs/small/
 /src/png/boot/
 /src/png/location_backgrounds/
@@ -45,13 +43,10 @@ RE/PreviousGames/repos/
 /src/png/exam_ui/
 /src/png/locations/*.png
 /src/png/locations/*.gbapal
-/src/png/locations/*.bitcorr
 /src/png/duelists/*.png
 /src/png/duelists/*.gbapal
-/src/png/duelists/*.bitcorr
 /src/png/card_thumbs/*.png
 /src/png/card_thumbs/*.gbapal
-/src/png/card_thumbs/*.bitcorr
 /src/audio/direct/
 /src/audio/samples/
 /src/audio/music/

@@ -141,7 +141,7 @@ $(SNIPPET_OUT_DIR)/%.c.s: $(SNIPPET_SRC_DIR)/%.c tools/c_snippet.py
 	@mkdir -p $(dir $@)
 	python3 tools/c_snippet.py $< $@
 
-# Icon graphics are extracted from the ROM (PNGs/bitcorr masks land in
+# Icon graphics are extracted from the ROM (PNGs land in
 # src/png/icons/type/, gitignored). See tools/export_icons.py.
 #
 # Card artwork is likewise extracted into src/png/cards/ (gitignored).
@@ -165,7 +165,7 @@ ICON_ASSETS := $(foreach key,$(addprefix type/,$(ICON_KEYS)) $(ICON_SET_KEYS),$(
 $(ICON_ASSETS): $(STAMP_DIR)/export_icons.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-# Card artwork: extracted PNG/bitcorr pairs named after the zero-padded
+# Card artwork: extracted PNGs named after the zero-padded
 # card passwords (see tools/export_card_art.py).  Stems come from the
 # committed card.json.
 ifneq ($(wildcard $(CARD_JSON)),)
@@ -185,25 +185,25 @@ $(CARD_ART_ASSETS): $(STAMP_DIR)/export_card_art.stamp
 .SECONDEXPANSION:
 
 # Assembler-ready raw bins are derived per image by pngtobin, which
-# replays the .bitcorr MSB mask onto the palette (only written when some
-# color has bit 15 set; a missing .bitcorr means no correction).  Grouped-target
+# replays palette bit 15 from the PNG's gXPh chunk (a missing chunk or
+# bit means 0).  Grouped-target
 # pattern rules: editing one PNG refreshes exactly its own bin pair;
 # nothing else is reconverted.  Icons are 16x16 4bpp, card art 80x80
 # 8bpp.  Delete a bin pair (or touch its PNG) to refresh it.
 $(GFX_DIR)/icons/%.4bpp $(GFX_DIR)/icons/%.gbapal &: \
-		$(PNG_DIR)/icons/%.png $$(wildcard $(PNG_DIR)/icons/$$*.bitcorr) tools/pngtobin tools/pngpad.py
-	python3 tools/pngpad.py $< $(GFX_DIR)/icons/$*.png
-	tools/pngtobin $(GFX_DIR)/icons/$*.png 4 16 $(GFX_DIR)/icons/$*
+		$(PNG_DIR)/icons/%.png tools/pngtobin tools/pngpad.py
+	python3 tools/pngpad.py "$<" "$(GFX_DIR)/icons/$*.png"
+	tools/pngtobin "$(GFX_DIR)/icons/$*.png" 4 16 "$(GFX_DIR)/icons/$*"
 
 $(GFX_DIR)/cards/%.8bpp $(GFX_DIR)/cards/%.gbapal &: \
-		$(PNG_DIR)/cards/%.png $$(wildcard $(PNG_DIR)/cards/$$*.bitcorr) tools/pngtobin
-	tools/pngtobin $< 8 64 $(GFX_DIR)/cards/$*
+		$(PNG_DIR)/cards/%.png tools/pngtobin
+	tools/pngtobin "$<" 8 64 "$(GFX_DIR)/cards/$*"
 
 $(GFX_DIR)/card_thumbs/%.8bpp $(GFX_DIR)/card_thumbs/%.gbapal &: \
-		$(PNG_DIR)/card_thumbs/%.png $$(wildcard $(PNG_DIR)/card_thumbs/$$*.bitcorr) tools/pngtobin
-	tools/pngtobin $< 8 32 $(GFX_DIR)/card_thumbs/$*
+		$(PNG_DIR)/card_thumbs/%.png tools/pngtobin
+	tools/pngtobin "$<" 8 32 "$(GFX_DIR)/card_thumbs/$*"
 
-# Booster-pack art: extracted PNG/bitcorr pairs named after the
+# Booster-pack art: extracted PNGs named after the
 # slugified pack names from shop.json (see tools/export_card_packs.py).
 ifneq ($(wildcard $(SHOP_JSON)),)
 PACK_ART_STEMS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import shop as s; print(" ".join(s.pack_art_stems(s.packs())))')
@@ -221,14 +221,14 @@ $(PACK_ART_ASSETS): $(STAMP_DIR)/export_card_packs.stamp
 
 # Pack images are trimmed of blank right/bottom space; pad them back first.
 $(GFX_DIR)/packs/small/%.8bpp $(GFX_DIR)/packs/small/%.gbapal &: \
-		$(PNG_DIR)/packs/small/%.png $$(wildcard $(PNG_DIR)/packs/small/$$*.bitcorr) tools/pngtobin tools/pngpad.py
-	python3 tools/pngpad.py $< $(GFX_DIR)/packs/small/$*.png 48 72
-	tools/pngtobin $(GFX_DIR)/packs/small/$*.png 8 48 $(GFX_DIR)/packs/small/$*
+		$(PNG_DIR)/packs/small/%.png tools/pngtobin tools/pngpad.py
+	python3 tools/pngpad.py "$<" "$(GFX_DIR)/packs/small/$*.png" 48 72
+	tools/pngtobin "$(GFX_DIR)/packs/small/$*.png" 8 48 "$(GFX_DIR)/packs/small/$*"
 
 $(GFX_DIR)/packs/%.8bpp $(GFX_DIR)/packs/%.gbapal &: \
-		$(PNG_DIR)/packs/%.png $$(wildcard $(PNG_DIR)/packs/$$*.bitcorr) tools/pngtobin tools/pngpad.py
-	python3 tools/pngpad.py $< $(GFX_DIR)/packs/$*.png 64 88
-	tools/pngtobin $(GFX_DIR)/packs/$*.png 8 48 $(GFX_DIR)/packs/$*
+		$(PNG_DIR)/packs/%.png tools/pngtobin tools/pngpad.py
+	python3 tools/pngpad.py "$<" "$(GFX_DIR)/packs/$*.png" 64 88
+	tools/pngtobin "$(GFX_DIR)/packs/$*.png" 8 48 "$(GFX_DIR)/packs/$*"
 
 PACK_ART_BINS := $(foreach stem,$(PACK_ART_STEMS),$(foreach d,packs packs/small,$(GFX_DIR)/$(d)/$(stem).8bpp \
                   $(GFX_DIR)/$(d)/$(stem).gbapal))
@@ -241,7 +241,7 @@ $(STAMP_DIR)/export_locations.stamp: tools/export_locations.py $(DATA_DIR)/locat
 locations-bins: $(STAMP_DIR)/export_locations.stamp tools/convert_locations.py
 	python3 tools/convert_locations.py
 
-# Duelist portraits: extracted PNG/bitcorr pairs named <slug>_v<k>
+# Duelist portraits: extracted PNGs named <slug>_v<k>
 # from src/data/characters.json ids 0..28 (see tools/export_duelists.py).
 # <slug>_v<k> art names; slot and variant counts are read from the ROM.
 DUELIST_ART := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import duelists as d; print(" ".join(d.sheet_names()))')
@@ -257,9 +257,9 @@ $(DUELIST_ASSETS): $(STAMP_DIR)/export_duelists.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(GFX_DIR)/duelists/%.8bpp $(GFX_DIR)/duelists/%.gbapal &: \
-		$(PNG_DIR)/duelists/%.png $$(wildcard $(PNG_DIR)/duelists/$$*.bitcorr) tools/pngtobin
-	python3 tools/pngpad.py $< $(GFX_DIR)/duelists/$*.png
-	tools/pngtobin $(GFX_DIR)/duelists/$*.png 8 64 $(GFX_DIR)/duelists/$*
+		$(PNG_DIR)/duelists/%.png tools/pngtobin
+	python3 tools/pngpad.py "$<" "$(GFX_DIR)/duelists/$*.png"
+	tools/pngtobin "$(GFX_DIR)/duelists/$*.png" 8 64 "$(GFX_DIR)/duelists/$*"
 
 DUELIST_BINS := $(foreach a,$(DUELIST_ART),$(GFX_DIR)/duelists/$(a).8bpp $(GFX_DIR)/duelists/$(a).gbapal)
 
@@ -511,17 +511,17 @@ $(STAMP_DIR)/export_ui_gfx.stamp: tools/export_ui_gfx.py tools/gxda/ui_gfx.py to
 $(UI_ASSETS) $(UI_LAYOUTS): $(STAMP_DIR)/export_ui_gfx.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(GFX_DIR)/ui/%.8bpp $(GFX_DIR)/ui/%.gbapal &: $(PNG_DIR)/ui/%.png $$(wildcard $(PNG_DIR)/ui/$$*.bitcorr) tools/pngtobin
-	python3 tools/pngpad.py $< $(GFX_DIR)/ui/$*.png --ui-gfx ui/$*
-	tools/pngtobin $(GFX_DIR)/ui/$*.png 8 0 $(GFX_DIR)/ui/$*
+$(GFX_DIR)/ui/%.8bpp $(GFX_DIR)/ui/%.gbapal &: $(PNG_DIR)/ui/%.png tools/pngtobin
+	python3 tools/pngpad.py "$<" "$(GFX_DIR)/ui/$*.png" --ui-gfx ui/$*
+	tools/pngtobin "$(GFX_DIR)/ui/$*.png" 8 0 "$(GFX_DIR)/ui/$*"
 
-$(GFX_DIR)/sprites/%.8bpp $(GFX_DIR)/sprites/%.gbapal &: $(PNG_DIR)/sprites/%.png $$(wildcard $(PNG_DIR)/sprites/$$*.bitcorr) tools/pngtobin
-	python3 tools/pngpad.py $< $(GFX_DIR)/sprites/$*.png --ui-gfx sprites/$*
-	tools/pngtobin $(GFX_DIR)/sprites/$*.png 8 0 $(GFX_DIR)/sprites/$*
+$(GFX_DIR)/sprites/%.8bpp $(GFX_DIR)/sprites/%.gbapal &: $(PNG_DIR)/sprites/%.png tools/pngtobin
+	python3 tools/pngpad.py "$<" "$(GFX_DIR)/sprites/$*.png" --ui-gfx sprites/$*
+	tools/pngtobin "$(GFX_DIR)/sprites/$*.png" 8 0 "$(GFX_DIR)/sprites/$*"
 
-$(GFX_DIR)/fx/%.8bpp $(GFX_DIR)/fx/%.gbapal &: $(PNG_DIR)/fx/%.png $$(wildcard $(PNG_DIR)/fx/$$*.bitcorr) tools/pngtobin
-	python3 tools/pngpad.py $< $(GFX_DIR)/fx/$*.png --ui-gfx fx/$*
-	tools/pngtobin $(GFX_DIR)/fx/$*.png 8 0 $(GFX_DIR)/fx/$*
+$(GFX_DIR)/fx/%.8bpp $(GFX_DIR)/fx/%.gbapal &: $(PNG_DIR)/fx/%.png tools/pngtobin
+	python3 tools/pngpad.py "$<" "$(GFX_DIR)/fx/$*.png" --ui-gfx fx/$*
+	tools/pngtobin "$(GFX_DIR)/fx/$*.png" 8 0 "$(GFX_DIR)/fx/$*"
 
 $(STAMP_DIR)/format_ui_gfx.stamp: tools/format_ui_gfx.py tools/gxda/ui_gfx.py tools/gxda/ldruns.py tools/gxda/sprites.py $(DATA_DIR)/ui_gfx.jsonc $(UI_BINS) $(UI_LAYOUTS)
 	@mkdir -p $(STAMP_DIR)
@@ -542,9 +542,9 @@ $(STAMP_DIR)/export_cutins.stamp: tools/export_cutins.py tools/gxda/cutins.py to
 $(CUTIN_SRC): $(STAMP_DIR)/export_cutins.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(GFX_DIR)/cutins/%.8bpp $(GFX_DIR)/cutins/%.gbapal &: $(PNG_DIR)/cutins/%.png $$(wildcard $(PNG_DIR)/cutins/$$*.bitcorr) tools/pngtobin tools/pngpad.py
-	python3 tools/pngpad.py $< $(GFX_DIR)/cutins/$*.png
-	tools/pngtobin $(GFX_DIR)/cutins/$*.png 8 128 $(GFX_DIR)/cutins/$*
+$(GFX_DIR)/cutins/%.8bpp $(GFX_DIR)/cutins/%.gbapal &: $(PNG_DIR)/cutins/%.png tools/pngtobin tools/pngpad.py
+	python3 tools/pngpad.py "$<" "$(GFX_DIR)/cutins/$*.png"
+	tools/pngtobin "$(GFX_DIR)/cutins/$*.png" 8 128 "$(GFX_DIR)/cutins/$*"
 
 $(STAMP_DIR)/format_cutins.stamp: tools/format_cutins.py tools/gxda/cutins.py tools/gxda/sprites.py $(CHARACTERS_JSON) $(CUTIN_SRC) $(CUTIN_BINS)
 	@mkdir -p $(STAMP_DIR)
@@ -567,10 +567,10 @@ $(STAMP_DIR)/export_dialog_sprites.stamp: tools/export_dialog_sprites.py tools/g
 $(DIALOG_SRC): $(STAMP_DIR)/export_dialog_sprites.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(GFX_DIR)/dialog_sprites/%.8bpp $(GFX_DIR)/dialog_sprites/%.gbapal &: $(PNG_DIR)/dialog_sprites/%.png $$(wildcard $(PNG_DIR)/dialog_sprites/$$*.bitcorr) tools/pngtobin tools/pngpad.py
+$(GFX_DIR)/dialog_sprites/%.8bpp $(GFX_DIR)/dialog_sprites/%.gbapal &: $(PNG_DIR)/dialog_sprites/%.png tools/pngtobin tools/pngpad.py
 	@mkdir -p $(@D)
-	python3 tools/pngpad.py $< $(GFX_DIR)/dialog_sprites/$*.png
-	tools/pngtobin $(GFX_DIR)/dialog_sprites/$*.png 8 112 $(GFX_DIR)/dialog_sprites/$*
+	python3 tools/pngpad.py "$<" "$(GFX_DIR)/dialog_sprites/$*.png"
+	tools/pngtobin "$(GFX_DIR)/dialog_sprites/$*.png" 8 112 "$(GFX_DIR)/dialog_sprites/$*"
 
 $(STAMP_DIR)/format_dialog_sprites.stamp: tools/format_dialog_sprites.py tools/gxda/dialog_sprites.py tools/gxda/sprites.py $(CHARACTERS_JSON) $(DIALOG_SRC) $(DIALOG_BINS)
 	@mkdir -p $(STAMP_DIR)
@@ -705,7 +705,12 @@ $(STAMP_DIR)/exam_ui.stamp: tools/exam_ui.py $(DATA_DIR)/exam_ui.jsonc $(if $(sh
 
 # Plain tile pictures (src/data/tile_images.jsonc, tools/tile_images.py).
 TILE_IMAGES := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); import tile_images; print(" ".join(tile_images.images()))' 2>/dev/null)
-$(STAMP_DIR)/tile_images.stamp: tools/tile_images.py tools/gxda/ldruns.py $(DATA_DIR)/tile_images.jsonc $(wildcard $(TILE_IMAGES:%=$(PNG_DIR)/%.png) $(TILE_IMAGES:%=$(PNG_DIR)/%.bitcorr))
+# Their bins are written by tile_images.py; claim them so the ui/fx/sprites
+# PNG-to-bin pattern rules never try to rebuild them from src/png.
+TILE_IMAGE_BINS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); import tile_images; print(" ".join("$(GFX_DIR)/" + k + "." + str(e["bpp"]) + "bpp" for k, e in tile_images.images().items()))' 2>/dev/null)
+$(TILE_IMAGE_BINS): $(STAMP_DIR)/tile_images.stamp ;
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+$(STAMP_DIR)/tile_images.stamp: tools/tile_images.py tools/gxda/ldruns.py $(DATA_DIR)/tile_images.jsonc $(wildcard $(TILE_IMAGES:%=$(PNG_DIR)/%.png))
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/tile_images.py format
 	@touch $@

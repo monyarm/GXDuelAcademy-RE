@@ -16,9 +16,9 @@ extracted when missing) and are emitted as duel_field_maps.S.
 
   python3 tools/duel_fields.py export [--force] -> src/png/duel_fields/<design>/<layout>.png
   python3 tools/duel_fields.py format           -> tmp/generated/duel_fields.S
-PNG = the composed 240x160 layout, pixel index = color (0 transparent);
-<layout>.json lists tiles the map never shows ("hidden_tiles") and the
-palette entries with bit 15 set ("palette_high_bits")."""
+PNG = the composed 240x160 layout, pixel index = color (0 transparent),
+palette bit 15 in its gXPh chunk; <layout>.json lists tiles the map never
+shows ("hidden_tiles")."""
 
 import json
 import os
@@ -28,7 +28,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from gxda import asmout, cards, paths, pngio, rom  # noqa: E402
-from gxda.scenes import bgr, rgb  # noqa: E402
+from gxda.scenes import rgb  # noqa: E402
 
 DESIGNS, PALETTES, MAPS = 0x10BDE20, 0x11049D0, 0x1104C7C
 COLS, ROWS = 30, 20
@@ -85,11 +85,11 @@ def export(force: bool) -> None:
                     for p in range(64):
                         px[((i // COLS) * 8 + p // 8) * COLS * 8 + (i % COLS) * 8 + p % 8] = \
                             _cell(e, tiles[(e & 0x3FF) - 1], p % 8, p // 8)
-            pngio.write_indexed(png, COLS * 8, ROWS * 8, bytes(px), [rgb(c) for c in pal], transparent=[0])
+            pngio.write_indexed(png, COLS * 8, ROWS * 8, bytes(px), [rgb(c) for c in pal],
+                                transparent=[0], high_bits=pngio.pack_high_bits(pal))
             shown = {e & 0x3FF for e in m}
             with open(png[:-4] + '.json', 'w', encoding='utf-8') as f:
-                json.dump({'hidden_tiles': {str(k): tiles[k].hex() for k in range(n) if k + 1 not in shown},
-                           'palette_high_bits': [i for i, c in enumerate(pal) if c & 0x8000]}, f)
+                json.dump({'hidden_tiles': {str(k): tiles[k].hex() for k in range(n) if k + 1 not in shown}}, f)
 
 
 def _tiles(png: str, m: list[int]) -> tuple[bytes, list[int]]:
@@ -112,8 +112,7 @@ def _tiles(png: str, m: list[int]) -> tuple[bytes, list[int]]:
             assert v < 16, f'{png}: color index {v} beyond the 16-color palette'
             nib[(7 - y if e >> 11 & 1 else y) * 8 + (7 - x if e >> 10 & 1 else x)] = v
         tiles[k] = bytes(nib[j] | nib[j + 1] << 4 for j in range(0, 64, 2))
-    high = set(side['palette_high_bits'])
-    pal = [bgr(*c) | (0x8000 if i in high else 0) for i, c in enumerate(im.palette[:16])]
+    pal = [im.palette_word(i) for i in range(16)]
     return b''.join(tiles), pal
 
 

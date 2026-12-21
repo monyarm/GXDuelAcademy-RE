@@ -12,27 +12,31 @@ proc parseBpp(s: string): GfxBpp =
     stderr.writeLine("unsupported bpp: " & s)
     quit(1)
 
-proc applyBitmaskToEveryByte(inputOutputFile, bitmaskFile: string) =
-  ## Applies bitmask to MSB of EVERY byte in input file
-  var 
-    inputData = readFile(inputOutputFile)
-    bitData = readFile(bitmaskFile)
-    bitPos = 0
+proc readHighBits(pngData: string): string =
+  ## gXPh payload: bit i of byte i // 8 is bit 15 of palette entry i.
+  var pos = 8
+  while pos + 12 <= pngData.len:
+    let n = (uint32(pngData[pos].ord) shl 24) or (uint32(pngData[pos + 1].ord) shl 16) or
+            (uint32(pngData[pos + 2].ord) shl 8) or uint32(pngData[pos + 3].ord)
+    let t = pngData[pos + 4 ..< pos + 8]
+    if t == "gXPh":
+      return pngData[pos + 8 ..< pos + 8 + int(n)]
+    pos += 12 + int(n)
+  result = ""
 
-  for i in 0..<inputData.len:
-    if bitPos >= bitData.len * 8:
-      break  # Stop if we run out of mask bits
-    
-    let
-      maskByte = bitPos div 8
-      maskBit = 7 - (bitPos mod 8)  # MSB first
-      maskValue = (bitData[maskByte].ord and (1 shl maskBit)) shr maskBit
-    
-    # Apply to MSB of current byte
-    inputData[i] = chr((inputData[i].ord and 0x7F) or (maskValue shl 7))
-    inc(bitPos)
-
-  writeFile(inputOutputFile, inputData)
+proc applyPaletteHighBits(palPath, highBits: string) =
+  ## Sets/clears bit 15 of each stored palette word from the PNG metadata.
+  var palData = readFile(palPath)
+  let count = palData.len div 2
+  for i in 0 ..< count:
+    let bit =
+      if i div 8 < highBits.len:
+        (highBits[i div 8].ord shr (i mod 8)) and 1
+      else:
+        0
+    let hi = 2 * i + 1
+    palData[hi] = chr((palData[hi].ord and 0x7F) or (bit shl 7))
+  writeFile(palPath, palData)
   
 when isMainModule:
   let png = commandLineParams()[0]
@@ -51,7 +55,7 @@ when isMainModule:
   createDir(parentDir(outBase))
   let bin = outBase & binExt
   let pal = outBase & ".gbapal"
-  let bitCorrection = png.replace(".png", ".bitcorr");
+  let highBits = readHighBits(readFile(png))
 
   var conf = GfxInfo(
     pal: @[],   # initial palette
@@ -73,6 +77,4 @@ when isMainModule:
   # output to files
   writeFile(bin, data)
   writePal(pal, conf.pal)
-
-  if fileExists(bitCorrection):
-    applyBitmaskToEveryByte(pal, bitCorrection)
+  applyPaletteHighBits(pal, highBits)

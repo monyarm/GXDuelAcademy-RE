@@ -4,9 +4,9 @@
 Usage:
   python tools/roundtrip_check.py <path-to-bin-or-4bpp> <width>
 
-The tool copies the input bin/4bpp, its .gbapal, and optional .bitcorr
-into a temp directory, runs bintopng and pngtobin, then compares the
-original bin and palette bytes to the regenerated outputs.
+The tool copies the input bin/4bpp and its .gbapal into a temp
+directory, runs bintopng and pngtobin, then compares the original bin and
+palette bytes to the regenerated outputs.
 """
 from __future__ import annotations
 
@@ -33,7 +33,6 @@ def main() -> int:
     # Normalize names to .bin in temp.
     base_name = bin_path.stem
     pal_path = bin_path.with_suffix(".gbapal")
-    bitcorr_path = bin_path.with_suffix(".bitcorr")
 
     if not pal_path.exists():
         print(f"Palette file not found: {pal_path}")
@@ -47,8 +46,6 @@ def main() -> int:
 
         shutil.copy2(bin_path, tmp_bin)
         shutil.copy2(pal_path, tmp_pal)
-        if bitcorr_path.exists():
-            shutil.copy2(bitcorr_path, tmpdir_path / f"{base_name}.bitcorr")
 
         def run_cmd(cmd: list[str]) -> None:
             result = subprocess.run(cmd, capture_output=True, text=True)

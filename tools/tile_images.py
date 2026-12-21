@@ -2,7 +2,7 @@
 """Plain tile pictures listed in src/data/tile_images.jsonc: tiles in
 row-major order at a fixed width, no map.
 
-  python3 tools/tile_images.py export [--force] -> src/png/<key>.png (+ .bitcorr)
+  python3 tools/tile_images.py export [--force] -> src/png/<key>.png
   python3 tools/tile_images.py format           -> tmp/generated/<key>.S
 The generated file holds the image's own palette (if any) followed by its
 tiles; labels <key with / as _> and <...>_pal.  "sized": the tiles carry a
@@ -17,8 +17,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, bitcorr, jsonc, ldruns, paths, pngio, rom  # noqa: E402
-from gxda.scenes import bgr, rgb  # noqa: E402
+from gxda import asmout, jsonc, ldruns, paths, pngio, rom  # noqa: E402
+from gxda.scenes import rgb  # noqa: E402
 
 REGISTRY = os.path.join(paths.DATA_DIR, 'tile_images.jsonc')
 
@@ -72,9 +72,8 @@ def export(force: bool) -> None:
                 px[((t // w) * 8 + i // 8) * width + (t % w) * 8 + i % 8] = v
         os.makedirs(os.path.dirname(_png(key)), exist_ok=True)
         pngio.write_indexed(_png(key), width, height, bytes(px), [rgb(c) for c in pal],
-                            transparent=[0] if e.get('transparent') else ())
-        if 'palette' in e:
-            bitcorr.write(_png(key)[:-4] + '.bitcorr', list(pal))
+                            transparent=[0] if e.get('transparent') else (),
+                            high_bits=pngio.pack_high_bits(pal) if 'palette' in e else b'')
 
 
 def fmt() -> None:
@@ -86,7 +85,7 @@ def fmt() -> None:
         w = asmout.Writer().raw(asmout.header('tile_images.py'))
         pal_first = 'palette' in e and e['palette'] < e['tiles']
         if 'palette' in e:
-            pal = bitcorr.apply(_png(key)[:-4] + '.bitcorr', [bgr(*c) for c in im.palette[:e['colors']]])
+            pal = [im.palette_word(i) for i in range(e['colors'])]
             pw = asmout.Writer().label(label + '_pal').hwords(pal)
             if e['palette_apart']:   # its own include, at the palette's place
                 asmout.write_file(paths.generated(key + '_palette.S'),

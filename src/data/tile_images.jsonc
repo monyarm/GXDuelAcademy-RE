@@ -5,7 +5,7 @@
 // elsewhere: then <key>_palette.S is its own include); "view_palette" = offset of
 // a palette owned elsewhere, used only to display the image;
 // "transparent": true shows color 0 transparent (sprites).
-// Images: src/png/<key>.png (+ .bitcorr).
+// Images: src/png/<key>.png.
 // "run": the stretch of ROM the entry's objects sit in (tmp/generated/ld/<tool>/<run>.ld,
 // INCLUDEd by src/ld; per part {"tiles": .., "palettes": ..} when they lie apart);
 // an entry without one is new data, linked after the original data (gxda.ldruns).

@@ -89,11 +89,10 @@ def verify() -> int:
     bad = []
     for fresh in extract(True, scratch):
         rel = os.path.relpath(fresh, scratch)
-        for ext in ('.png', '.bitcorr'):
-            a, b = fresh[:-4] + ext, os.path.join(paths.PNG_DIR, rel)[:-4] + ext
-            if os.path.exists(a) != os.path.exists(b) or (
-                    os.path.exists(a) and open(a, 'rb').read() != open(b, 'rb').read()):
-                bad.append(rel[:-4] + ext)
+        a, b = fresh, os.path.join(paths.PNG_DIR, rel)
+        if os.path.exists(a) != os.path.exists(b) or (
+                os.path.exists(a) and open(a, 'rb').read() != open(b, 'rb').read()):
+            bad.append(rel)
     print('\n'.join(bad) or 'verified: token art matches ROM')
     return 1 if bad else 0
 

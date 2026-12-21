@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extract the duel cut-ins (tools/gxda/cutins.py) into gitignored
 src/png/cutins/: <character>.png (8bpp, both tile blocks side by side,
-the character's palette) + .bitcorr, and <character>_<n>.sprites + .anim
+the character's palette), and <character>_<n>.sprites + .anim
 (darkFunction Editor) for its two layouts (layout n draws block n, shown
 16 tiles to the right for n = 1).  Existing outputs are never overwritten
 unless --force is passed."""

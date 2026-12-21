@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extract map location thumbnails from original.gba into
 src/png/locations/ (gitignored): one 96x64 PNG per location id and
-time-of-day variant plus a .bitcorr mask (MSB of every palette byte,
+time-of-day variant (its palette bit 15s travel in a gXPh PNG chunk,
 replayed by tools/pngtobin after a PNG round-trip).  All outputs are
 ROM-derived; nothing is authored.
 
@@ -68,17 +68,15 @@ def _render(name: str, bmp_off: int, pal_off: int, out_dir: str) -> None:
         f.write(bmp)
     with open(pal_path, 'wb') as f:
         f.write(pal)
-    # bintopng shells out to ./tools/gencorrection.py, so it must run
-    # from the repo root; give it absolute paths.
+    # Give bintopng absolute paths so it can run from the repo root.
     subprocess.run([BINTOPNG, bin_path, str(WIDTH), BPP], cwd=paths.ROOT,
                    check=True)
     os.unlink(bin_path)
     os.unlink(pal_path)
 
 
-def _assets(name: str, out_dir: str) -> tuple[str, str]:
-    return (os.path.join(out_dir, f'{name}.png'),
-            os.path.join(out_dir, f'{name}.bitcorr'))
+def _asset(name: str, out_dir: str) -> str:
+    return os.path.join(out_dir, f'{name}.png')
 
 
 def extract(out_dir: str | None = None, force: bool = False) -> None:
@@ -88,7 +86,7 @@ def extract(out_dir: str | None = None, force: bool = False) -> None:
     for i, row in enumerate(locations.load()):
         for v, period in enumerate(PERIODS):
             name = row['asset_name'][period]
-            png, corr = _assets(name, out_dir)
+            png = _asset(name, out_dir)
             if not force and os.path.exists(png):
                 continue
             _render(name, bmp_tbl[v][i], pal_tbl[v][i], out_dir)
@@ -105,17 +103,17 @@ def verify() -> int:
     bad = []
     names = locations.art_names()
     for name in names:
-        for path in _assets(name, _loc_dir()):
-            base = os.path.basename(path)
-            fresh = os.path.join(scratch, base)
-            if os.path.exists(path) != os.path.exists(fresh):   # no .bitcorr when nothing to correct
-                bad.append(f'{base}: missing' if os.path.exists(fresh) else f'{base}: unexpected')
-            elif os.path.exists(path) and open(path, 'rb').read() != open(fresh, 'rb').read():
-                bad.append(f'{base}: differs')
+        path = _asset(name, _loc_dir())
+        base = os.path.basename(path)
+        fresh = os.path.join(scratch, base)
+        if not os.path.exists(path):
+            bad.append(f'{base}: missing')
+        elif open(path, 'rb').read() != open(fresh, 'rb').read():
+            bad.append(f'{base}: differs')
     if bad:
         print('\n'.join(bad))
         return 1
-    print(f'verified: all {len(names)} location png/bitcorr pairs match ROM')
+    print(f'verified: all {len(names)} location PNGs match ROM')
     return 0
 
 
@@ -126,8 +124,8 @@ def main() -> int:
         return verify()
 
     extract(force='--force' in args)
-    print(f'Extracted {len(PERIODS) * NUM_LOCATIONS} location png/bitcorr '
-          f'pairs -> {_loc_dir()}')
+    print(f'Extracted {len(PERIODS) * NUM_LOCATIONS} location PNGs '
+          f'-> {_loc_dir()}')
     return 0
 
 

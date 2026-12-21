@@ -55,7 +55,7 @@ progressions, cafeteria tables, shore/crater/pier).
 
 Canonical registry: `src/data/locations.jsonc` (flattened order = thumbnail id).
 Extracted art: `tools/export_locations.py` ->
-`src/png/locations/<Area> (<Location>) [<Period>].png` +
-`.bitcorr`; generated `location_thumbs.S` reproduces root + tables +
+`src/png/locations/<Area> (<Location>) [<Period>].png`; generated
+`location_thumbs.S` reproduces root + tables +
 blobs with original addresses preserved (blob headers/padding stay as
 `original.gba` incbin slices).

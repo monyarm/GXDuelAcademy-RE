@@ -42,8 +42,8 @@ the vanilla version back. Committed datasets have explicit reset targets (`make 
 per-kind targets in `RE/research/data_policy.md`), which overwrite local edits with vanilla ROM
 values. `make verify` remains the acceptance check for byte identity.
 
-Images are indexed PNGs. Some sit next to a `.bitcorr` file holding the top bit of every palette
-color (a bit PNG cannot store), written only where the ROM sets it; keep it alongside the PNG.
+Images are indexed PNGs. The top bit of every GBA palette color (a bit PNG palettes cannot store)
+travels in a private `gXPh` PNG chunk, written only when some palette entry has it set.
 
 | What | Where | Format | Edit with |
 | --- | --- | --- | --- |

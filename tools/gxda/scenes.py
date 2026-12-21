@@ -184,7 +184,8 @@ def export(s: dict, png_path: str) -> dict:
     used = max(px) + 1 if px else 1
     palette = [rgb(c) for c in s['pal']] + [MAGENTA] * max(0, used - len(s['pal']))
     pngio.write_indexed(png_path, box[2] - box[0], box[3] - box[1], _crop(w, px, box), palette,
-                        transparent=[0] if bpp == 8 else range(0, len(palette), 16))
+                        transparent=[0] if bpp == 8 else range(0, len(palette), 16),
+                        high_bits=pngio.pack_high_bits(s['pal']))
     return sidecar(s, w, h, box)
 
 
@@ -196,7 +197,6 @@ def sidecar(s: dict, w: int, h: int, box: tuple) -> dict:
     return {**_trim(w, h, box),
             **({'bpp': 8} if s.get('bpp') == 8 else {}),
             'palette_size': len(s['pal']),
-            'palette_high_bits': [i for i, c in enumerate(s['pal']) if c & 0x8000],
             'tile_count': len(s['tiles']),
             'hidden_tiles': {str(t): s['tiles'][t].hex() for t in range(len(s['tiles'])) if t not in vis},
             'pairs': s['pairs']}
@@ -213,8 +213,7 @@ def _rebuild(im, png_path: str, side: dict, x0: int, y0: int, base: int,
     assert im.ctype == 3, f'{png_path}: must stay an indexed (palette) PNG'
     n = side['palette_size']
     assert len(im.palette) >= base + n, f'{png_path}: palette shrank below {base + n} colors'
-    high = set(side['palette_high_bits'])
-    pal = [bgr(*im.palette[base + i]) | (0x8000 if i in high else 0) for i in range(n)]
+    pal = [im.palette_word(base + i) for i in range(n)]
     tile_n = side['tile_count']
     tiles = [bytes.fromhex(side['hidden_tiles'][str(t)]) if str(t) in side['hidden_tiles'] else None
              for t in range(tile_n)]
@@ -297,12 +296,13 @@ def export_sheet(frames: list, png_path: str) -> dict:
     box = (min(b[0] for b in boxes), min(b[1] for b in boxes),
            max(b[2] for b in boxes), max(b[3] for b in boxes))   # shared by all frames
     fw, fh = box[2] - box[0], box[3] - box[1]
-    pics, palette, sides, base = [], [], [], 0
+    pics, palette, palette_words, sides, base = [], [], [], [], 0
     for s, (cw, ch, cpx) in zip(frames, comps):
         used = max(cpx) + 1
         banks = max(_banks(len(s['pal'])), _banks(used))
         assert base + banks * 16 <= 256, 'animation needs more than 256 colors'
         palette += [rgb(c) for c in s['pal']] + [MAGENTA] * (banks * 16 - len(s['pal']))
+        palette_words += list(s['pal']) + [0] * (banks * 16 - len(s['pal']))
         px = bytearray(fw * fh)
         for y in range(box[1], min(box[3], ch)):
             for x in range(box[0], min(box[2], cw)):
@@ -313,7 +313,8 @@ def export_sheet(frames: list, png_path: str) -> dict:
         sides.append(side)
         base += banks * 16
     pngio.write_apng_indexed(png_path, fw, fh, pics, palette, [(1, 15)] * len(pics),
-                             transparent=range(0, len(palette), 16))
+                             transparent=range(0, len(palette), 16),
+                             high_bits=pngio.pack_high_bits(palette_words))
     return {'frames': sides}
 
 
@@ -385,7 +386,8 @@ def export_shopkeeper(off: int, png_path: str) -> dict:
     draw_face(f, out, W, bw, 0)
     used = max(out) + 1
     palette = [rgb(c) for c in s['pal']] + [MAGENTA] * max(0, used - len(s['pal']))
-    pngio.write_indexed(png_path, W, H, bytes(out), palette, transparent=range(0, len(palette), 16))
+    pngio.write_indexed(png_path, W, H, bytes(out), palette, transparent=range(0, len(palette), 16),
+                        high_bits=pngio.pack_high_bits(s['pal']))
     side = {'body': sidecar(s, w, h, box), 'face': face_sidecar(f)}
     if bh != H:
         side['body']['height'] = bh

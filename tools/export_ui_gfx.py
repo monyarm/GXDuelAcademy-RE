@@ -47,7 +47,8 @@ def blank_unused(path: str, d: dict) -> None:
     # palette and the build pads the image back (tools/pngpad.py)
     while n > 1 and not any(v & 15 for v in px[(n - 1) * h * im.w:n * h * im.w]):
         n -= 1
-    pngio.write_indexed(path, im.w, n * h, bytes(px[:n * h * im.w]), im.palette)
+    pngio.write_indexed(path, im.w, n * h, bytes(px[:n * h * im.w]), im.palette,
+                        high_bits=im.high_bits)
 
 
 def blank_by_rects(path: str, d: dict) -> None:
@@ -68,7 +69,8 @@ def blank_by_rects(path: str, d: dict) -> None:
                     for y in range(8):
                         row = (i * h + ty * 8 + y) * im.w + tx * 8
                         px[row:row + 8] = bytes([16 * i]) * 8
-    pngio.write_indexed(path, im.w, im.h, bytes(px), im.palette)
+    pngio.write_indexed(path, im.w, im.h, bytes(px), im.palette,
+                        high_bits=im.high_bits)
 
 
 def exists(base: str) -> bool:
@@ -97,7 +99,7 @@ def main() -> int:
             f.write(ui_gfx.stack(tiles, len(d['pal_labels'])))
         with open(base + '.gbapal', 'wb') as f:
             f.write(b''.join(rom.read(a, 32) for a in d['pal_at']))
-        # bintopng shells out to tools/gencorrection.py: run from the root.
+        # Give bintopng absolute paths so it can run from the repo root.
         subprocess.run([BINTOPNG, base + '.bin', str(8 * d['width'] * len(d['tiles'])), '8'],
                        cwd=paths.ROOT, check=True, stdout=subprocess.DEVNULL)
         os.unlink(base + '.bin')

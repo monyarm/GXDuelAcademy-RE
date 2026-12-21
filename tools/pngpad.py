@@ -2,13 +2,12 @@
 """Build copy of a PNG for tools/pngtobin: padded back to the size its
 bins need (index 0 to the right and bottom) when it was trimmed, without
 its transparency (pngtobin's PNG library zeroes transparent palette
-colors), with its .bitcorr copied along:
+colors), keeping its gXPh palette high-bit chunk:
 
   python3 tools/pngpad.py <in.png> <out.png> [<width> <height>]
   python3 tools/pngpad.py <in.png> <out.png> --ui-gfx <dir/asset>   (size from ui_gfx.jsonc)"""
 
 import os
-import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -27,11 +26,6 @@ def main() -> int:
         w, h = int(sys.argv[3]), int(sys.argv[4])
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     pngio.resize_indexed(src, dst, w, h, keep_transparency=False)
-    corr_src, corr_dst = src[:-4] + '.bitcorr', dst[:-4] + '.bitcorr'
-    if os.path.exists(corr_src):
-        shutil.copyfile(corr_src, corr_dst)
-    elif os.path.exists(corr_dst):
-        os.unlink(corr_dst)
     return 0
 
 

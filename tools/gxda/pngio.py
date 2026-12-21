@@ -19,15 +19,28 @@ def write_gray(path: str, w: int, h: int, px: bytes) -> None:
                 + _chunk(b'IDAT', zlib.compress(raw, 9)) + _chunk(b'IEND', b''))
 
 
-def write_indexed(path: str, w: int, h: int, px: bytes, palette: list, transparent=()) -> None:
+def pack_high_bits(colors) -> bytes:
+    """Packed GBA palette bit-15 mask for the `gXPh` chunk: bit i of byte
+    i // 8 is bit 15 of palette entry i (LSB first); empty when none set."""
+    out = bytearray((len(colors) + 7) // 8)
+    for i, c in enumerate(colors):
+        if c & 0x8000:
+            out[i // 8] |= 1 << (i % 8)
+    return bytes(out).rstrip(b'\0')
+
+
+def write_indexed(path: str, w: int, h: int, px: bytes, palette: list, transparent=(),
+                  high_bits: bytes = b'') -> None:
     """8-bit palette PNG; palette = [(r, g, b)], transparent = indices."""
     raw = b''.join(b'\0' + px[y * w:(y + 1) * w] for y in range(h))
     plte = b''.join(bytes(c) for c in palette)
     trns = bytes(0 if i in set(transparent) else 255 for i in range(len(palette)))
+    chunks = [_chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 3, 0, 0, 0)), _chunk(b'PLTE', plte)]
+    if high_bits:
+        chunks.append(_chunk(b'gXPh', high_bits))
+    chunks += [_chunk(b'tRNS', trns), _chunk(b'IDAT', zlib.compress(raw, 9)), _chunk(b'IEND', b'')]
     with open(path, 'wb') as f:
-        f.write(b'\x89PNG\r\n\x1a\n' + _chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 3, 0, 0, 0))
-                + _chunk(b'PLTE', plte) + _chunk(b'tRNS', trns)
-                + _chunk(b'IDAT', zlib.compress(raw, 9)) + _chunk(b'IEND', b''))
+        f.write(b'\x89PNG\r\n\x1a\n' + b''.join(chunks))
 
 
 def write_rgb(path: str, w: int, h: int, px: list) -> None:
@@ -44,7 +57,7 @@ class Image:
     def __init__(self, path, data: bytes = None):
         data = data if data is not None else open(path, 'rb').read()
         assert data[:8] == b'\x89PNG\r\n\x1a\n', path
-        pos, idat, self.palette = 8, b'', []
+        pos, idat, self.palette, self.high_bits = 8, b'', [], b''
         while pos < len(data):
             n, t = struct.unpack('>I4s', data[pos:pos + 8])
             body = data[pos + 8:pos + 8 + n]
@@ -53,6 +66,8 @@ class Image:
                 assert interlace == 0, f'{path}: interlaced PNG not supported'
             elif t == b'PLTE':
                 self.palette = [tuple(body[i:i + 3]) for i in range(0, len(body), 3)]
+            elif t == b'gXPh':
+                self.high_bits = body
             elif t == b'IDAT':
                 idat += body
             pos += 12 + n
@@ -81,6 +96,17 @@ class Image:
             self.rows.append(bytes(line))
             prev = line
 
+    def high_bit(self, i: int) -> int:
+        """GBA palette bit 15 of entry i from the `gXPh` chunk (0 if absent)."""
+        if i < 0 or i // 8 >= len(self.high_bits):
+            return 0
+        return (self.high_bits[i // 8] >> (i % 8)) & 1
+
+    def palette_word(self, i: int) -> int:
+        """16-bit GBA palette word for entry i, including bit 15."""
+        r, g, b = self.palette[i]
+        return (r >> 3) | ((g >> 3) << 5) | ((b >> 3) << 10) | (self.high_bit(i) << 15)
+
     def value(self, x: int, y: int) -> tuple:
         """Raw sample(s) at (x, y): palette index or channel values."""
         line = self.rows[y]
@@ -99,13 +125,16 @@ class Image:
 
 
 def write_apng_indexed(path: str, w: int, h: int, frames: list, palette: list, delays: list,
-                       transparent=()) -> None:
+                       transparent=(), high_bits: bytes = b'') -> None:
     """Animated 8-bit palette PNG: frames = [pixels], delays = [(num, den)]
     seconds per frame; every frame is full size and replaces the last."""
     trns = bytes(0 if i in set(transparent) else 255 for i in range(len(palette)))
     out = [b'\x89PNG\r\n\x1a\n', _chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 3, 0, 0, 0)),
            _chunk(b'acTL', struct.pack('>II', len(frames), 0)),
-           _chunk(b'PLTE', b''.join(bytes(c) for c in palette)), _chunk(b'tRNS', trns)]
+           _chunk(b'PLTE', b''.join(bytes(c) for c in palette))]
+    if high_bits:
+        out.append(_chunk(b'gXPh', high_bits))
+    out.append(_chunk(b'tRNS', trns))
     seq = 0
     for k, (px, (num, den)) in enumerate(zip(frames, delays)):
         out.append(_chunk(b'fcTL', struct.pack('>IIIIIHHBB', seq, w, h, 0, 0, num, den, 1, 0)))
@@ -133,7 +162,7 @@ def read_apng_frames(path: str) -> list:
         pos += 12 + n
     ihdr = next(b for t, b in chunks if t == b'IHDR')
     W, H = struct.unpack('>II', ihdr[:8])
-    common = b''.join(_chunk(t, b) for t, b in chunks if t in (b'PLTE', b'tRNS'))
+    common = b''.join(_chunk(t, b) for t, b in chunks if t in (b'PLTE', b'gXPh', b'tRNS'))
     trns = next((b for t, b in chunks if t == b'tRNS'), b'')
     frames, cur = [], None
     for t, b in chunks:
@@ -206,7 +235,8 @@ def resize_indexed(src: str, dst: str, w: int, h: int, keep_transparency: bool =
     im, data = Image(src), open(src, 'rb').read()
     assert im.ctype == 3, f'{src}: must be a palette PNG'
     px = bytes(im.value(x, y)[0] if x < im.w and y < im.h else 0 for y in range(h) for x in range(w))
-    write_indexed(dst, w, h, px, im.palette, transparent=_transparent(data) if keep_transparency else ())
+    write_indexed(dst, w, h, px, im.palette, transparent=_transparent(data) if keep_transparency else (),
+                  high_bits=im.high_bits)
 
 
 def trim_box(path: str) -> tuple[int, int]:

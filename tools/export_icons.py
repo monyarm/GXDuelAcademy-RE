@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extract monster-type icon graphics from original.gba into
-src/png/icons/type/ (gitignored): one PNG per icon plus a .bitcorr mask
-(MSB of every palette byte, replayed by tools/pngtobin after a PNG
+src/png/icons/type/ (gitignored): one PNG per icon (its palette bit 15s
+travel in a gXPh PNG chunk, replayed by tools/pngtobin after a PNG
 round-trip).  All outputs are ROM-derived; nothing is authored.
 
 ROM layout (pinned against the ROM layout and the former committed assets):
@@ -74,7 +74,7 @@ def _icon_dir():
 
 
 def _render(key: str, tile_off: int, pal_off: int, out_dir: str) -> None:
-    """Render one icon's PNG + bitcorr into out_dir via tools/bintopng."""
+    """Render one icon's PNG into out_dir via tools/bintopng."""
     tiles = rom.read(tile_off, TILE_SIZE)
     pal = rom.read(pal_off, PAL_SIZE)
     os.makedirs(os.path.dirname(os.path.join(out_dir, key)), exist_ok=True)
@@ -84,8 +84,7 @@ def _render(key: str, tile_off: int, pal_off: int, out_dir: str) -> None:
         f.write(tiles)
     with open(pal_path, 'wb') as f:
         f.write(pal)
-    # bintopng shells out to ./tools/gencorrection.py, so it must run
-    # from the repo root; give it absolute paths.
+    # Give bintopng absolute paths so it can run from the repo root.
     subprocess.run([BINTOPNG, bin_path, str(WIDTH), BPP], cwd=paths.ROOT,
                    check=True)
     os.unlink(bin_path)
@@ -93,16 +92,15 @@ def _render(key: str, tile_off: int, pal_off: int, out_dir: str) -> None:
     pngio.set_transparent(bin_path[:-4] + '.png', [0])   # GBA color 0
 
 
-def _assets(key: str, out_dir: str) -> tuple[str, str]:
-    return (os.path.join(out_dir, f'{key}.png'),
-            os.path.join(out_dir, f'{key}.bitcorr'))
+def _asset(key: str, out_dir: str) -> str:
+    return os.path.join(out_dir, f'{key}.png')
 
 
 def extract(out_dir: str | None = None, force: bool = False) -> None:
     out_dir = out_dir or _icon_dir()
     os.makedirs(out_dir, exist_ok=True)
     for key, t, p in all_icons():
-        png, corr = _assets(key, out_dir)
+        png = _asset(key, out_dir)
         if not force and os.path.exists(png):
             continue
         _render(key, t, p, out_dir)
@@ -116,17 +114,17 @@ def verify() -> int:
 
     bad = []
     for key, _, _ in all_icons():
-        for path in _assets(key, _icon_dir()):
-            name = os.path.relpath(path, _icon_dir())
-            fresh = os.path.join(scratch, name)
-            if os.path.exists(path) != os.path.exists(fresh):   # no .bitcorr when nothing to correct
-                bad.append(f'{name}: ' + ('missing' if os.path.exists(fresh) else 'unexpected'))
-            elif os.path.exists(path) and open(path, 'rb').read() != open(fresh, 'rb').read():
-                bad.append(f'{name}: differs')
+        path = _asset(key, _icon_dir())
+        name = os.path.relpath(path, _icon_dir())
+        fresh = os.path.join(scratch, name)
+        if not os.path.exists(path):
+            bad.append(f'{name}: missing')
+        elif open(path, 'rb').read() != open(fresh, 'rb').read():
+            bad.append(f'{name}: differs')
     if bad:
         print('\n'.join(bad))
         return 1
-    print(f'verified: all {len(all_icons())} icon png/bitcorr pairs match ROM')
+    print(f'verified: all {len(all_icons())} icon PNGs match ROM')
     return 0
 
 
@@ -137,8 +135,7 @@ def main() -> int:
         return verify()
 
     extract(force='--force' in args)
-    print(f'Extracted {len(all_icons())} icon png/bitcorr pairs '
-          f'-> {_icon_dir()}')
+    print(f'Extracted {len(all_icons())} icon PNGs -> {_icon_dir()}')
     return 0
 
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Extract shop booster-pack art from original.gba into
-src/png/packs/ (gitignored): one 64x88 PNG per pack plus a .bitcorr
-mask (MSB of every palette byte, replayed by tools/pngtobin after a
-PNG round-trip).  All outputs are ROM-derived; nothing is authored.
+src/png/packs/ (gitignored): one 64x88 PNG per pack (its palette bit
+15s travel in a gXPh PNG chunk, replayed by tools/pngtobin after a PNG
+round-trip).  All outputs are ROM-derived; nothing is authored.
 
 ROM layout (byte-checked against original.gba; bus addresses are
 +0x08000000):
@@ -73,8 +73,7 @@ def _render(index: int, name: str, out_dir: str, subdir: str) -> None:
         f.write(bmp)
     with open(pal_path, 'wb') as f:
         f.write(pal)
-    # bintopng shells out to ./tools/gencorrection.py, so it must run
-    # from the repo root; give it absolute paths.
+    # Give bintopng absolute paths so it can run from the repo root.
     subprocess.run([BINTOPNG, bin_path, str(width), BPP], cwd=paths.ROOT,
                    check=True, stdout=subprocess.DEVNULL)
     os.unlink(bin_path)
@@ -84,9 +83,8 @@ def _render(index: int, name: str, out_dir: str, subdir: str) -> None:
     pngio.resize_indexed(png, png, *pngio.trim_box(png))   # drop blank right/bottom space
 
 
-def _assets(name: str, out_dir: str) -> tuple[str, str]:
-    return (os.path.join(out_dir, f'{name}.png'),
-            os.path.join(out_dir, f'{name}.bitcorr'))
+def _asset(name: str, out_dir: str) -> str:
+    return os.path.join(out_dir, f'{name}.png')
 
 
 def extract(out_root: str | None = None, force: bool = False) -> None:
@@ -95,7 +93,7 @@ def extract(out_root: str | None = None, force: bool = False) -> None:
         out_dir = os.path.join(out_root or _pack_dir(), subdir)
         os.makedirs(out_dir, exist_ok=True)
         for index, name in enumerate(_names(packs)):
-            png, corr = _assets(name, out_dir)
+            png = _asset(name, out_dir)
             if not force and os.path.exists(png):
                 continue
             _render(index, name, out_dir, subdir)
@@ -109,17 +107,17 @@ def verify() -> int:
 
     bad = []
     for name in _names(shop_db.packs()):
-        for path in _assets(name, _pack_dir()):
-            base = os.path.basename(path)
-            fresh = os.path.join(scratch, base)
-            if os.path.exists(path) != os.path.exists(fresh):   # no .bitcorr when nothing to correct
-                bad.append(f'{base}: missing' if os.path.exists(fresh) else f'{base}: unexpected')
-            elif os.path.exists(path) and open(path, 'rb').read() != open(fresh, 'rb').read():
-                bad.append(f'{base}: differs')
+        path = _asset(name, _pack_dir())
+        base = os.path.basename(path)
+        fresh = os.path.join(scratch, base)
+        if not os.path.exists(path):
+            bad.append(f'{base}: missing')
+        elif open(path, 'rb').read() != open(fresh, 'rb').read():
+            bad.append(f'{base}: differs')
     if bad:
         print('\n'.join(bad))
         return 1
-    print(f'verified: all {NUM_PACK_SLOTS} pack png/bitcorr pairs match ROM')
+    print(f'verified: all {NUM_PACK_SLOTS} pack PNGs match ROM')
     return 0
 
 
@@ -130,8 +128,7 @@ def main() -> int:
         return verify()
 
     extract(force='--force' in args)
-    print(f'Extracted {NUM_PACK_SLOTS} pack png/bitcorr pairs '
-          f'-> {_pack_dir()}')
+    print(f'Extracted {NUM_PACK_SLOTS} pack PNGs -> {_pack_dir()}')
     return 0
 
 

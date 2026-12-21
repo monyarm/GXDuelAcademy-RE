@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Extract the character dialog sprites (tools/gxda/dialog_sprites.py) into
 gitignored src/png/dialog_sprites/:
-  <set>/<k>.png [+ .bitcorr]     body + face entry k (8bpp, 128x120), shown
+  <set>/<k>.png                body + face entry k (8bpp, 128x120), shown
                                 with the set's first character's palette
   <set>/layout_<a>_<b>.sprites/.anim   darkFunction layout per unique layout
-  palettes/<character>.png [+ .bitcorr] palette swatch (pixel i = color i);
+  palettes/<character>.png     palette swatch (pixel i = color i);
                                 the build takes palettes from these
 Existing outputs are never overwritten unless --force is passed."""
 

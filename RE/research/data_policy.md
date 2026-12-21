@@ -108,15 +108,15 @@ refuse to overwrite existing committed files without `--force`.
 | Event scripts (dialogue included) | ROM-derived | *(nothing)* | `src/data/events/*.evt` ← `export_events.py` |
 | Text pool | ROM-derived | `src/data/text_pool.jsonc` (committed config) | `src/data/text_pool.json` ← `export_text_pool.py` |
 | Shopkeeper art (body + face sheet, composed PNG + JSON) | ROM-derived | *(nothing)* | `src/png/shopkeepers/<key>.{png,json}` ← `export_shopkeepers.py` |
-| Monster-type icons and icon sets (PNG/bitcorr; raw bins derived at build time) | ROM-derived | *(nothing)* | `src/png/icons/**` ← `export_icons.py` |
-| Card artwork, 1201 slots incl. dummy 0 (PNG/bitcorr; raw bins derived at build time) | ROM-derived | *(nothing)* | `src/png/cards/<password>.png` ← `export_card_art.py` |
+| Monster-type icons and icon sets (PNG; raw bins derived at build time) | ROM-derived | *(nothing)* | `src/png/icons/**` ← `export_icons.py` |
+| Card artwork, 1201 slots incl. dummy 0 (PNG; raw bins derived at build time) | ROM-derived | *(nothing)* | `src/png/cards/<password>.png` ← `export_card_art.py` |
 | Token art | ROM-derived | *(nothing)* | `src/png/cards/tokens/`, `src/png/card_thumbs/tokens/` ← `export_tokens.py` |
-| Card thumbnails, 1201 slots (32x32 8bpp PNG/bitcorr) | ROM-derived | *(nothing)* | `src/png/card_thumbs/<password>.png` ← `export_card_art.py` |
-| Booster-pack art, 49 slots incl. generic `_extra` (PNG/bitcorr) | ROM-derived | *(nothing)* | `src/png/packs/**` ← `export_card_packs.py` |
-| Location thumbnails, 26 ids x 3 times-of-day (PNG/bitcorr) | ROM-derived | `src/data/locations.jsonc` (authored ordered hierarchy) | `src/png/locations/<Area> (<Location>) [<Period>].png` ← `export_locations.py` |
+| Card thumbnails, 1201 slots (32x32 8bpp PNG) | ROM-derived | *(nothing)* | `src/png/card_thumbs/<password>.png` ← `export_card_art.py` |
+| Booster-pack art, 49 slots incl. generic `_extra` (PNG) | ROM-derived | *(nothing)* | `src/png/packs/**` ← `export_card_packs.py` |
+| Location thumbnails, 26 ids x 3 times-of-day (PNG) | ROM-derived | `src/data/locations.jsonc` (authored ordered hierarchy) | `src/png/locations/<Area> (<Location>) [<Period>].png` ← `export_locations.py` |
 | Tiled scenes, 72 images (composed PNG / spritesheet + JSON) | ROM-derived | scene includes in `main.S`; `src/data/scene_tables.jsonc` (root tables, names) | `src/png/**` ← `export_scenes.py` |
 | Dialogue glyph sheets | ROM-derived | *(nothing; codes above are committed)* | `src/png/font/font<h>.png` ← `export_font.py` |
-| Duelist portraits, 29 ids x 5 variants (PNG/bitcorr) | ROM-derived | *(nothing; names from characters.json)* | `src/png/duelists/<slug>_v<k>.png` ← `export_duelists.py` |
+| Duelist portraits, 29 ids x 5 variants (PNG) | ROM-derived | *(nothing; names from characters.json)* | `src/png/duelists/<slug>_v<k>.png` ← `export_duelists.py` |
 | Sound archive MATRIX1, 172 blocks (decoded samples) | ROM-derived | *(nothing)* | `src/audio/samples/arc_NNN.wav` ← `export_sound.py` |
 | Pre-archive PCM bank (37 samples) | ROM-derived | *(nothing)* | `src/audio/direct/direct_NN.wav` ← `export_sound.py` |
 | Music | ROM-derived | *(nothing)* | `src/audio/music/song_NN.mid` ← `export_sound.py` |

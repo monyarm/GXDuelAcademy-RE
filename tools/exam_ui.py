@@ -8,7 +8,7 @@ a u32 byte count; some objects are padded to 16 bytes.  Unused slots point
 at the first object.  Sheets (src/data/exam_ui.jsonc) are the runs of
 adjacent tile objects, shown with the palette(s) stored right after them.
 
-  python3 tools/exam_ui.py export [--force] -> src/png/exam_ui/<sheet>.png (+ .bitcorr),
+  python3 tools/exam_ui.py export [--force] -> src/png/exam_ui/<sheet>.png,
                                                layout.json (object order, padding, tables)
   python3 tools/exam_ui.py format           -> tmp/generated/exam_ui.S
 A piece with its own palette (one palette per piece) uses colors from
@@ -22,8 +22,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, bitcorr, jsonc, paths, pngio, rom  # noqa: E402
-from gxda.scenes import bgr, rgb  # noqa: E402
+from gxda import asmout, jsonc, paths, pngio, rom  # noqa: E402
+from gxda.scenes import rgb  # noqa: E402
 
 TILES, MAPS, PALS, END = 0x142CA90, 0x142CAFC, 0x142CB54, 0x1430BE0
 DIR = os.path.join(paths.PNG_DIR, 'exam_ui')
@@ -129,8 +129,8 @@ def export(force: bool) -> None:
                     px[((xs[k][1] + t // w) * 8 + i // 8) * 8 * wt + (xs[k][0] + t % w) * 8 + i % 8] = base + v
         pal_rgb = [rgb(c) for c in pal] or GRAY
         pngio.write_indexed(_png(sh['name']), 8 * wt, 8 * ht, bytes(px), pal_rgb,   # 4bpp: color 0 of
-                            transparent=range(0, len(pal_rgb), 16) if bpp == 4 else ())  # each bank
-        bitcorr.write(_png(sh['name'])[:-4] + '.bitcorr', list(pal))
+                            transparent=range(0, len(pal_rgb), 16) if bpp == 4 else (),  # each bank
+                            high_bits=pngio.pack_high_bits(pal))
     with open(LAYOUT, 'w', encoding='utf-8') as f:
         json.dump(lay, f, indent=1)
 
@@ -152,7 +152,7 @@ def _sheet_data(sh: dict, objs: list) -> tuple[list, list]:
                 f"{_png(sh['name'])}: piece {k} uses colors outside its palette"
             out += bytes(vals) if bpp == 8 else bytes(vals[i] | vals[i + 1] << 4 for i in range(0, 64, 2))
         pieces.append(bytes(out))
-    colors = bitcorr.apply(_png(sh['name'])[:-4] + '.bitcorr', [bgr(*c) for c in im.palette])
+    colors = [im.palette_word(i) for i in range(len(im.palette))]
     pals, at = [], 0
     for p in sh['palettes']:
         n = objs[p]['size'] // 2

@@ -196,6 +196,47 @@ class TestApng(unittest.TestCase):
         self.assertEqual(got, frames)
 
 
+class TestPaletteHighBits(unittest.TestCase):
+    def test_pack_bits_is_lsb_first_and_trims_zeros(self):
+        self.assertEqual(pngio.pack_high_bits([0, 0x8000, 0, 0x8000]), b'\x0a')
+        self.assertEqual(pngio.pack_high_bits([0, 0, 0]), b'')
+        self.assertEqual(pngio.pack_high_bits([0] * 8 + [0x8000]), b'\x00\x01')
+
+    def test_indexed_round_trip_and_missing_bits_default_to_zero(self):
+        pal = [(0, 0, 0), (248, 0, 0), (0, 248, 0), (0, 0, 248)]
+        words = [0, 0x8000 | 31, 31 << 5, 0x8000 | (31 << 10)]
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'a.png')
+            pngio.write_indexed(path, 2, 2, bytes([0, 1, 2, 3]), pal,
+                                high_bits=pngio.pack_high_bits(words))
+            im = pngio.Image(path)
+            self.assertEqual([im.high_bit(i) for i in range(4)], [0, 1, 0, 1])
+            self.assertEqual([im.palette_word(i) for i in range(4)], words)
+
+            bare = os.path.join(d, 'b.png')
+            pngio.write_indexed(bare, 2, 2, bytes([0, 1, 2, 3]), pal)
+            im = pngio.Image(bare)
+            self.assertEqual([im.high_bit(i) for i in range(4)], [0, 0, 0, 0])
+
+    def test_resize_and_apng_preserve_high_bits(self):
+        pal = [(0, 0, 0), (248, 0, 0), (0, 248, 0), (0, 0, 248)]
+        high = pngio.pack_high_bits([0, 0x8000, 0x8000, 0])
+        with tempfile.TemporaryDirectory() as d:
+            src = os.path.join(d, 'a.png')
+            pngio.write_indexed(src, 2, 2, bytes([0, 1, 2, 3]), pal, high_bits=high)
+            dst = os.path.join(d, 'b.png')
+            pngio.resize_indexed(src, dst, 3, 3)
+            self.assertEqual(pngio.Image(dst).high_bits, high)
+
+            apng = os.path.join(d, 'c.png')
+            frames = [bytes([0, 1, 2, 3]), bytes([3, 2, 1, 0])]
+            pngio.write_apng_indexed(apng, 2, 2, frames, pal, [(1, 15)] * 2,
+                                     transparent=[0], high_bits=high)
+            images = pngio.read_apng_frames(apng)
+            self.assertTrue(all(im.high_bits == high for im in images))
+            self.assertTrue(all(im.palette_word(1) & 0x8000 for im in images))
+
+
 class TestCoverage(unittest.TestCase):
     @staticmethod
     def _load():
