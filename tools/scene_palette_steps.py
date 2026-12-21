@@ -25,7 +25,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, jsonc, paths, pngio, rom  # noqa: E402
+from gxda import asmout, cdata, jsonc, paths, pngio, rom  # noqa: E402
 from gxda.scenes import bgr, rgb  # noqa: E402
 
 REGISTRY = os.path.join(paths.DATA_DIR, 'scene_palette_steps.jsonc')
@@ -115,12 +115,13 @@ def build(e: dict) -> list:
 def fmt() -> None:
     export(False)
     for label, e in registry().items():
-        w = asmout.Writer().raw(asmout.header('scene_palette_steps.py')).label(label)
+        w = cdata.CData().label(label)
         for k, p in enumerate(build(e)):
             if 'names' in e:
                 w.label(f'{label}_{e["names"][k]}')
-            w.hwords(p)
-        asmout.write_file(paths.generated(label + '.S'), w.text())
+            w.hwords16(p)
+        asmout.write_file(paths.generated(f'c_src/{label}.c'),
+                          w.render('scene_palette_steps.py'))
 
 
 if __name__ == '__main__':

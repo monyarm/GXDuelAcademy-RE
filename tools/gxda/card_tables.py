@@ -286,7 +286,15 @@ def emit(cards: list, cut: list) -> dict:
         return asmout.Writer().raw(asmout.header('format_card_tables.py')).label(label)
     fus, rit, upk, stx = w('card_type_category_lut'), w('ritual_table'), w('upkeep_costs'), w('card_stat_text')
     uni, bank, con, ban = w('union_partners'), w('ai_special_bank'), w('ai_group_dragon_cannon_materials'), w('banlist')
-    eff, labels, pw = wa('card_effect_table'), _labels(), w('password_costs')
+    eff, labels, pw = w('card_effect_table'), _labels(), w('password_costs')
+    eff_exprs, eff_externs = [], set()
+
+    def _eff_word(word: str) -> str:
+        if word.startswith('0x') or word.isdigit():
+            return word
+        base, _, off = word.partition('+')
+        eff_externs.add(base)
+        return f'(u32){base}' + (f' + {off}' if off else '')
     field = [c for c in every if 'field_bonus' in c]
     assert [c['ordinal'] for c in field] == list(range(FIELD_FIRST, FIELD_FIRST + len(field)))
     code = {r['key']: r['code'] for r in _races()}
@@ -322,8 +330,9 @@ def emit(cards: list, cut: list) -> dict:
             e = c['effect'] if isinstance(c['effect'], dict) else {'handler': c['effect']}
             assert set(e) <= {'handler', 'flags', *HOOKS}, o
             hooks = [e.get(k) for k in HOOKS]
-            eff.raw(f'    .word {o}, {_code_word(e["handler"], labels)}, '
-                    f'0x{e.get("flags", NO_FLAGS):08X}, ' + ', '.join(_code_word(h, labels) for h in hooks) + '\n')
+            row = [str(o), _code_word(e['handler'], labels),
+                   f'0x{e.get("flags", NO_FLAGS):08X}'] + [_code_word(h, labels) for h in hooks]
+            eff_exprs.extend(_eff_word(x) for x in row)
         if 'password_cost' in c or c.get('password_blocked'):
             pw.hwords([1 if c.get('password_blocked') else 0, o]).words([c.get('password_cost', 0)])
         if 'ai' in c:
@@ -331,6 +340,7 @@ def emit(cards: list, cut: list) -> dict:
         if 'stat_text' in c:
             t = c['stat_text']
             stx.bytes(STAT.pack(o, t['atk'].encode('ascii'), t['def'].encode('ascii'), 0))
+    eff.expr_words(eff_exprs, eff_externs)
     fus.hwords([0, 0]).words([0, 0, 0])
     rit.words([0])
     groups = {}
@@ -363,9 +373,9 @@ def emit(cards: list, cut: list) -> dict:
                      ('upkeep_costs', upk), ('card_stat_text', stx),
                      ('same_name_cards', same), ('union_partners', uni),
                      ('ai_special_bank', bank), ('contact_fusions', con),
-                     ('banlist', ban), ('password_costs', pw), ('field_bonus', fb)):
+                     ('banlist', ban), ('password_costs', pw), ('field_bonus', fb),
+                     ('card_effects', eff)):
         out[f'c_src/{name}.c'] = cd.render('format_card_tables.py')
-    out['card_effects.S'] = eff.text()
     out['card_enums.inc'] = card_enums(every)
     out['include/card_ids.h'] = card_ids_h(every)
     return out
