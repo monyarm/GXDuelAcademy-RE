@@ -11,24 +11,29 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, paths, textcodec  # noqa: E402
+from gxda import asmout, cdata, paths, textcodec  # noqa: E402
 
 from export_debug_menu import OUT as JSON, RECORD  # noqa: E402
+
+
+def strings_cdata(data: dict) -> cdata.CData:
+    cd = cdata.CData().label('japanese_duelists')
+    for group in ('duelists', 'categories'):
+        names = data[group]
+        labels = [f'debug_{group}_{i}' for i in range(len(names))]
+        for i in reversed(range(len(names))):
+            cd.balign(4).label(labels[i]).asciz_text(names[i]).balign(2)
+    return cd
 
 
 def main() -> int:
     with open(JSON, encoding='utf-8') as f:
         data = json.load(f)
     head = asmout.header('format_debug_menu.py')
-    s = asmout.Writer().raw(head).label('japanese_duelists')
     t = asmout.Writer().raw(head)
     for group in ('duelists', 'categories'):
         names = data[group]
         labels = [f'debug_{group}_{i}' for i in range(len(names))]
-        for i in reversed(range(len(names))):
-            s.raw('    .balign 4').label(labels[i])
-            s.raw(f'    .asciz "{textcodec.gas_asciz(names[i])}"')
-            s.raw("    .balign 2")
         t.label(f'debug_{group}_table').words(labels)
     duels = data['story_duels']
     t.label('debug_story_duels')
@@ -37,7 +42,6 @@ def main() -> int:
         assert len(text) <= RECORD - 2, title
         t.hwords([duels['first_id'] + i]).bytes(text)
         t.raw(f'    .space {RECORD - 2 - len(text)}')
-    asmout.write_file(paths.generated('debug_menu_strings.S'), s.text())
     asmout.write_file(paths.generated('debug_menu_tables.S'), t.text())
     return 0
 

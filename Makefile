@@ -98,6 +98,7 @@ C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,related_cards fu
 C_S_FILES += $(GENERATED_ASM_DIR)/c/tokens_jp.s $(GENERATED_ASM_DIR)/c/lessons.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/event_text.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/text/debug_strings.s
+C_S_FILES += $(GENERATED_ASM_DIR)/c/data/text/duelist_names.s
 C_S_FILES += $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(GENERATED_ASM_DIR)/c/math_tables.s $(GENERATED_ASM_DIR)/c/toupper_table.s $(GENERATED_ASM_DIR)/c/mask_bit_lists.s $(GENERATED_ASM_DIR)/c/npc_schedules.s
 # The game code matches old_agbcc.  A file whose first line is `// compiler: agbcc` (the sound
 # library) is built with pret's newer agbcc, `// compiler: agbcc_arm` with its ARM-mode build
@@ -655,10 +656,11 @@ ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h p
 # extern declarations of the str_ text labels with each string's text, one header per source
 # (include/strings/<source>.h; tools/format_string_header.py)
 STRING_SOURCES := $(shell grep -rlE '^str_' $(ASM_DIR)/data 2>/dev/null)
-STRING_JSON_SOURCES := $(wildcard $(DATA_DIR)/strings/*.json) $(DATA_DIR)/debug_strings.json
+STRING_JSON_SOURCES := $(wildcard $(DATA_DIR)/strings/*.json) $(DATA_DIR)/debug_strings.json $(DATA_DIR)/duelist_names.json
 STRING_HEADERS := $(patsubst %.S,$(GENERATED_ASM_DIR)/include/strings/%.h,$(notdir $(STRING_SOURCES))) \
                   $(GENERATED_ASM_DIR)/include/strings/system_string.h \
-                  $(GENERATED_ASM_DIR)/include/strings/debug_strings.h
+                  $(GENERATED_ASM_DIR)/include/strings/debug_strings.h \
+                  $(GENERATED_ASM_DIR)/include/strings/duelist_names.h
 $(STAMP_DIR)/string_headers.stamp: tools/format_string_header.py $(STRING_SOURCES) $(STRING_JSON_SOURCES)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/format_string_header.py
@@ -674,6 +676,8 @@ $(SYSTEM_STRING_C): $(STAMP_DIR)/format_system_strings.stamp
 EVENT_TEXT_C := $(GENERATED_ASM_DIR)/c_src/data/rom/event_text.c
 $(EVENT_TEXT_C): $(STAMP_DIR)/format_text_pool.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+DUELIST_NAMES_C := $(GENERATED_ASM_DIR)/c_src/data/text/duelist_names.c
+DUELIST_NAMES_S := $(GENERATED_ASM_DIR)/c/data/text/duelist_names.s
 DEBUG_STRINGS_C := $(GENERATED_ASM_DIR)/c_src/data/text/debug_strings.c
 DEBUG_STRINGS_S := $(GENERATED_ASM_DIR)/c/data/text/debug_strings.s
 $(STAMP_DIR)/format_debug_strings.stamp: tools/format_debug_strings.py tools/gxda/cdata.py tools/format_event_tables.py tools/format_room_menus.py tools/format_rank_texts.py tools/format_student_ranking.py tools/format_npc_schedules.py tools/gxda/jsonc.py tools/gxda/events.py $(DATA_DIR)/debug_strings.json $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/room_menus.json $(DATA_DIR)/rank_texts.json $(DATA_DIR)/student_ranking.json $(DATA_DIR)/npc_schedules.json $(CARD_JSON) $(CHARACTERS_JSON)
@@ -681,6 +685,12 @@ $(STAMP_DIR)/format_debug_strings.stamp: tools/format_debug_strings.py tools/gxd
 	python3 tools/format_debug_strings.py
 	@touch $@
 $(DEBUG_STRINGS_C): $(STAMP_DIR)/format_debug_strings.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+$(STAMP_DIR)/format_duelist_names.stamp: tools/format_duelist_names.py tools/format_debug_menu.py tools/gxda/cdata.py tools/gxda/textcodec.py $(DATA_DIR)/duelist_names.json $(DATA_DIR)/debug_menu.json
+	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/c_src/data/text
+	python3 tools/format_duelist_names.py
+	@touch $@
+$(DUELIST_NAMES_C): $(STAMP_DIR)/format_duelist_names.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h

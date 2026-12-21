@@ -35,9 +35,10 @@ def strings() -> dict:
     for f in sorted(glob.glob(os.path.join(paths.DATA_DIR, 'strings', '*.json'))):
         entries = json.load(open(f, encoding='utf-8'))['entries']
         _json_strings(out, 'system_string', entries)
-    debug = os.path.join(paths.DATA_DIR, 'debug_strings.json')
-    if os.path.exists(debug):
-        _json_strings(out, 'debug_strings', json.load(open(debug, encoding='utf-8'))['entries'])
+    for stem in ('debug_strings', 'duelist_names'):
+        path = os.path.join(paths.DATA_DIR, stem + '.json')
+        if os.path.exists(path):
+            _json_strings(out, stem, json.load(open(path, encoding='utf-8'))['entries'])
     return out
 
 

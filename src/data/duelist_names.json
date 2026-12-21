@@ -1,0 +1,95 @@
+{
+ "domain": "duelist_names",
+ "entries": [
+  {
+   "space": 2
+  },
+  {
+   "label": "str_item_8"
+  },
+  {
+   "sjis": "デュエル☆テスト"
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_item_7"
+  },
+  {
+   "sjis": "通信対戦"
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_item_6"
+  },
+  {
+   "sjis": "ＣＰＵ対戦　　："
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_item_5"
+  },
+  {
+   "sjis": "詰めデュエル　："
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_item_4"
+  },
+  {
+   "sjis": "チュートリアル："
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_item_3"
+  },
+  {
+   "sjis": "実技試験　　　："
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_duel"
+  },
+  {
+   "sjis": "イベントDUEL　："
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_eventid"
+  },
+  {
+   "asciz": "EventID:"
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_v_s_who"
+  },
+  {
+   "asciz": "V.S.Who:"
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_item_2"
+  },
+  {
+   "sjis": "イベントデュエル"
+  }
+ ]
+}
