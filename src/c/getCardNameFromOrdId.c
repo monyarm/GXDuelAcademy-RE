@@ -1,6 +1,5 @@
 #include "global.h"
-
-extern u32 SaveData;
+#include "structs/SaveData.h"
 
 extern u32 card_name_offsets;
 
@@ -12,17 +11,11 @@ extern u32 card_names_jp;
 
 extern u32 rom_game_code;
 
-struct Off0
-{
-    u8 _pad0[1];
-    u8 m1;
-};
-
 s32 GetCardNameFromOrdId(u32 a0) {
     s32 v0;
     int new_var;
     s32 v1;
-    if (((((u32)((u16 *)(&rom_game_code))[1]) >> 8) == 74) && ((1 & ((struct Off0 *)(&SaveData))->m1) != 0)) {
+    if (((((u32)((u16 *)(&rom_game_code))[1]) >> 8) == 74) && ((1 & SaveData.cards[0].unk_1) != 0)) {
         v1 = card_name_offsets_jp[a0];
         v0 = &card_names_jp;
     } else {
