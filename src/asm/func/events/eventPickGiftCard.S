@@ -1,6 +1,7 @@
-.file "_F_080A2A6C.S"
+.file "eventPickGiftCard.S"
 .thumb
-F_080A2A6C:
+@ Event opcode 59: picks a Level 4+ monster card as a gift.
+EventPickGiftCard:
     push	{r4, r5, r6, lr}
     sub	sp, #20
     movs	r6, #0

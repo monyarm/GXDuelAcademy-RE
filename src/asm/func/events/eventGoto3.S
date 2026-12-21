@@ -1,6 +1,7 @@
-.file "_F_080A3AD4.S"
+.file "eventGoto3.S"
 .thumb
-F_080A3AD4:
+@ Duplicate of EventGoto (unused event opcode 20).
+EventGoto3:
     push	{lr}
     ldrh	r0, [r0, #0]
     bl	GetEventScript

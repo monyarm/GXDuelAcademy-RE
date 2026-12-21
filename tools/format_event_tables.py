@@ -29,7 +29,7 @@ def _word(expr: str) -> str:
         return 'NULL'
     if IDENT.match(expr):
         return expr + '+1'
-    return expr  # already an assembly expression such as F_080A10CC + 0x131
+    return expr  # already an assembly expression
 
 
 def main() -> int:

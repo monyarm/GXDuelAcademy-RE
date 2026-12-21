@@ -3,7 +3,7 @@
 (committed source data, ROM-derived).
 
 _F_080CA5B0 (from the ranking screen set up by _F_080CA71C, called from the room
-state machine's rank and dorm evaluation, _F_080A0D80) fills the 150 scores the
+state machine's rank and dorm evaluation, EventShowTestResults) fills the 150 scores the
 player is ranked among (the caller passes 150):
   - "histogram" (file 0x17D73F8, one u8 per 10-point bin 0..49): that many random
     students score rand() % 10 + 10 * bin in the bin;

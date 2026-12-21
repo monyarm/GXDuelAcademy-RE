@@ -1,6 +1,7 @@
-.file "_F_080A3A44.S"
+.file "eventLoseDp.S"
 .thumb
-F_080A3A44:
+@ Event opcode 19: subtracts DP with the "Lost %d DP!" message.
+EventLoseDp:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #4
     ldr	r1, =0x00002710

@@ -1,6 +1,7 @@
-.file "_F_0809DDE8.S"
+.file "eventClearLocationFlag.S"
 .thumb
-F_0809DDE8:
+@ Event opcode 34: clears bit 0 of the 26-entry location record at SaveData+0x4E9C.
+EventClearLocationFlag:
     push	{lr}
     ldr	r2, =SaveData
     ldrh	r0, [r0, #0]

@@ -1,6 +1,7 @@
-.file "_F_080A3B3C.S"
+.file "eventAppointment.S"
 .thumb
-F_080A3B3C:
+@ Event opcode 30: stores the appointment record via F_080E63BC.
+EventAppointment:
     push	{r4, r5, r6, lr}
     mov	r6, sl
     mov	r5, r9

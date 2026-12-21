@@ -1,6 +1,7 @@
-.file "_F_080A0BA0.S"
+.file "eventTimedDuelMatch.S"
 .thumb
-F_080A0BA0:
+@ Event opcode 36: plays a timed-duel screen and updates its SaveData+0x5E44 record.
+EventTimedDuelMatch:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}

@@ -1,6 +1,7 @@
-.file "_F_0809DFC4.S"
+.file "eventIfCardsElse.S"
 .thumb
-F_0809DFC4:
+@ Event opcode 61: jumps to the first or second script based on the card-filter check.
+EventIfCardsElse:
     push	{r4, r5, lr}
     sub	sp, #4
     ldrh	r5, [r0, #0]

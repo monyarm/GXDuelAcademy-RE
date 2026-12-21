@@ -1,6 +1,7 @@
-.file "_F_0809C298.S"
+.file "eventNpcActive.S"
 .thumb
-F_0809C298:
+@ Event opcode 7: returns 0 while a matching character is active on stage.
+EventNpcActive:
     push	{r4, r5, r6, lr}
     ldrh	r3, [r0, #0]
     movs	r4, #1

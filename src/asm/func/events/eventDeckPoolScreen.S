@@ -1,6 +1,7 @@
-.file "_F_080A2458.S"
+.file "eventDeckPoolScreen.S"
 .thumb
-F_080A2458:
+@ Event opcode 39: deck-pool selection screen (F_0807A050).
+EventDeckPoolScreen:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

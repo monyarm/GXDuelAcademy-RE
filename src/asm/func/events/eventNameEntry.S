@@ -1,6 +1,7 @@
-.file "_F_080A12F0.S"
+.file "eventNameEntry.S"
 .thumb
-F_080A12F0:
+@ Event opcode 57: name-entry screen with a confirmation script.
+EventNameEntry:
     push	{r4, r5, r6, r7, lr}
     movs	r7, #0
     ldrh	r6, [r0, #0]

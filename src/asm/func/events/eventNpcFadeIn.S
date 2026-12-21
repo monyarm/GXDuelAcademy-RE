@@ -1,6 +1,7 @@
-.file "_F_0809C5E0.S"
+.file "eventNpcFadeIn.S"
 .thumb
-F_0809C5E0:
+@ Event opcode 48: fades a character in over the given number of frames.
+EventNpcFadeIn:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

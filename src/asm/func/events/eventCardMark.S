@@ -1,6 +1,7 @@
-.file "_F_0809DEA8.S"
+.file "eventCardMark.S"
 .thumb
-F_0809DEA8:
+@ Event opcode 35: marks a card record via F_080E6CF8.
+EventCardMark:
     push	{r4, lr}
     add	r4, r0, #0
     ldrh	r1, [r4, #0]

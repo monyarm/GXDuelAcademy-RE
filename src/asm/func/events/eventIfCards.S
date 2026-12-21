@@ -1,6 +1,7 @@
-.file "_F_0809DF58.S"
+.file "eventIfCards.S"
 .thumb
-F_0809DF58:
+@ Event opcode 58: jumps to the script if the card-filter check finds a card.
+EventIfCards:
     push	{r4, lr}
     sub	sp, #4
     ldrh	r4, [r0, #0]
