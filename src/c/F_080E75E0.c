@@ -15,12 +15,6 @@ struct Off1
     u8 _pad0[2];
     u16 m2;
 };
-struct Struct0
-{
-    u8 _pad0[4];
-    s32 field_4;
-    u8 field_8;
-};
 void F_080E75E0(void) {
     s32 v0;
     F_080DEE70(16, 4);

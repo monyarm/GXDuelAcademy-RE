@@ -16,19 +16,6 @@ struct Off0
     u8 _pad3[2];
     u16 m14;
 };
-struct Struct0
-{
-    u8 _pad0[1];
-    u8 field_1;
-    u8 _pad1[1];
-    u8 field_3;
-    u8 field_4;
-    u8 _pad2[5];
-    u8 field_10;
-    u8 field_11;
-    u8 _pad3[2];
-    u16 field_14;
-};
 s32 F_080DB0A4(void) {
     s32 v0;
     v0 = D_097F3ABC[((struct Off0 *)&UnkRam_02019E60)->m1];

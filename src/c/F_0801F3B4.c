@@ -7,18 +7,6 @@ struct Unk19EE0
 };
 extern struct Unk19EE0 UnkRam_02019EE0;
 
-struct BitCounter
-{
-    u8 count:7;
-    u8 flag:1;
-};
-struct BitFlag
-{
-    u8 a:5;
-    u8 flag:1;
-    u8 b:2;
-};
-
 void F_0801F3B4(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         if ((s32)(s16)UnkRam_02019EE0.val - arg1 > -0x1F40) {

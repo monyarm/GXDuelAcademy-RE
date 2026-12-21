@@ -1,12 +1,5 @@
 #include "global.h"
 
-struct P15
-{
-    u16 pad[0x12];
-    u16 card:15;
-    u16 rest:1;
-};
-
 s32 QueueActionParams(s32, u16, s32);
 s32 PlaySfx(s32);
 void F_08051650(u8 *p, u8 v);

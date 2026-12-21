@@ -2,8 +2,6 @@
 #include "global.h"
 #include "structs/ScreenWork.h"
 
-extern u32 IrqHandlerTable;
-
 extern u8 UnkRam_02004CC8;
 
 s32 F_080A94A0(s32);      /* extern */

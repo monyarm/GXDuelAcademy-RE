@@ -10,14 +10,6 @@ struct DFS
 };
 extern struct DFS DuelFieldState_ asm("DuelFieldState");
 
-struct PDD
-{
-    u8 pad0[0x1B];
-    u8 f1B;
-    u8 f1C;
-    u8 pad1[0x2B08 - 0x1D];
-};
-
 s32 F_0807DE38(u16);
 s32 F_0807BCD4(u16);
 s32 F_08080BE8(u16);

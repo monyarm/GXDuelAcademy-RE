@@ -9,21 +9,6 @@ typedef struct
 } T12;
 extern T12 deck_story_reserved_row[];
 
-struct Off0
-{
-    u8 m0;
-    u8 m1;
-    u8 m2;
-    u8 m3;
-    u8 m4;
-    u8 m5;
-    u8 m6;
-    u8 m7;
-    u8 m8;
-    u8 m9;
-    u8 mA;
-};
-
 void F_0800557C(s32, s32, u16);
 void F_08072378(s32, void *);
 void F_08072598(void *);

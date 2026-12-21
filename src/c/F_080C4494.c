@@ -1,8 +1,6 @@
 // flags: -O2 -fvolatile
 #include "global.h"
 
-extern u32 IrqHandlerTable;
-
 extern s32 IrqHandlerTable__s32[] asm("IrqHandlerTable");
 
 s32 F_080C4494(void) {

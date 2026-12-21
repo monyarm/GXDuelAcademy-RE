@@ -1,18 +1,6 @@
 #include "global.h"
 #include "structs/DuelState.h"
 
-struct PDD
-{
-    u8 pad0[0x2B23];
-    u8 count:7;
-    u8 countHi:1;
-    u8 pad1[0x2B2C - 0x2B24];
-    u16 list[1];
-    u8 pad2[0x5669 - 0x2B2E];
-    u8 flag0:1;
-    u8 flag1:7;
-};
-
 struct DST
 {
     u8 pad[0x1C];

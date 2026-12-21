@@ -8,19 +8,6 @@ struct B
     u8 b:1;
     u8 c:2;
 };
-struct C
-{
-    u8 a:2;
-    u8 f:3;
-    u8 b:3;
-};
-struct D
-{
-    u8 a:4;
-    u8 f:1;
-    u8 b:3;
-};
-
 s32 F_0800F050(u16, u16);
 
 void F_0801C988(void) {
