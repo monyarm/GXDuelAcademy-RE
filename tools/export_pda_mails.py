@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract the PDA mail / gossip messages into src/data/pda_mails.json
-(gitignored, ROM-derived): a list of {"character", "kind", "value", "text"}.
+(committed source data, ROM-derived): a list of {"character", "kind", "value", "text"}.
 
 ROM: file 0x17F2F94 (read by _F_080C1B98 / _F_080C23A0), 12-byte records
 {u16 character id (sender; a name from characters.json when it has one),

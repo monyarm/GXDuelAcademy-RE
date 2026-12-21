@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract the built-in sound effects into src/data/sfx_direct.json
-(gitignored, ROM-derived): one entry per sound id 0.. (ids with bit 13 set
+(committed source data, ROM-derived): one entry per sound id 0.. (ids with bit 13 set
 come from the archive instead, _F_080F091C), each playing one sample of the
 direct PCM bank once:
 

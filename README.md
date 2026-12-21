@@ -27,29 +27,35 @@ Names    : functions 1269/3808 (33.325%) (rest F_<ADDR>), RAM 28/235 (11.915%) (
 ## Building
 
 Needs `arm-none-eabi-*` binutils/gcc, Python 3 and Nim (`trick`, `nimPNG`), plus your own
-`original.gba` in the repo root. `make` (or `make verify`) extracts everything below from the ROM,
+`original.gba` in the repo root. Semantic source data (cards, types, shop, decks, AI lists and
+other game-logic tables) is committed. `make` (or `make verify`) extracts the remaining
+ROM-derived assets (graphics, audio, dialogue/events, text-heavy datasets) from your `original.gba`,
 rebuilds `rebuilt.gba` and fails unless it is byte-identical to `original.gba`. See `AGENTS.md` for
-the full toolchain notes.
+the full toolchain notes and `RE/research/data_policy.md` for the committed-vs-ROM-derived policy.
 
 ## Editable formats
 
-Data reproducible from the ROM is extracted on the first `make` into gitignored files (committed
-files are hand-made registries and names). `make` never overwrites an extracted file, so edit it in
-place; delete it (or run its exporter with `--force`) to get the vanilla version back.
+Committed source data can be edited directly and is tracked in git. ROM-derived files are extracted
+on the first `make` into gitignored files at their natural `src/` paths; `make` never overwrites an
+existing extracted file, so edit it in place. Delete it (or run its exporter with `--force`) to get
+the vanilla version back. Committed datasets have explicit reset targets (`make export-data` and
+per-kind targets in `RE/research/data_policy.md`), which overwrite local edits with vanilla ROM
+values. `make verify` remains the acceptance check for byte identity.
 
 Images are indexed PNGs. Some sit next to a `.bitcorr` file holding the top bit of every palette
 color (a bit PNG cannot store), written only where the ROM sets it; keep it alongside the PNG.
 
 | What | Where | Format | Edit with |
 | --- | --- | --- | --- |
-| Cards (names EN/JP, texts, stats) | `src/data/card.json` | JSON | text editor |
-| Card types, attributes, categories | `src/data/*.csv` | CSV | spreadsheet / text editor |
-| Shop, booster packs, shopkeepers | `src/data/shop.json` | JSON | text editor |
-| Character names | `src/data/characters.json` | JSON | text editor |
-| CPU decks | `src/data/decks/` | YDK, with `#` comment lines for what YDK cannot hold | any YDK deck editor (keep the comments) |
-| AI card lists | `src/data/ai_groups/*.json` (extracted) | JSON | text editor |
+| Cards (names EN/JP, texts, stats) | `src/data/card.json` (committed) | JSON | text editor |
+| Card types, attributes, categories | `src/data/*.csv` (committed) | CSV | spreadsheet / text editor |
+| Shop, booster packs, shopkeepers | `src/data/shop.json` (committed) | JSON | text editor |
+| Character names | `src/data/characters.json` (committed) | JSON | text editor |
+| CPU decks and starter decks | `src/data/decks/` (committed) | YDK, with `#` comment lines for what YDK cannot hold | any YDK deck editor (keep the comments) |
+| AI card lists | `src/data/ai_groups/*.json` (committed) | JSON | text editor |
+| Rule/config datasets (calendar, field grid/positions, lessons, tutorial, NPC schedules, ...) | `src/data/<name>.json` (committed; see policy inventory) | JSON | text editor |
 | Locations | `src/data/locations.jsonc` + `src/png/locations/` | JSONC + PNG (96x64, 8bpp) | text editor, image editor |
-| Dialogue fonts | `src/data/font_codes.json` + `src/png/font/` | character list + 1bpp glyph sheet PNG (white on black) | text editor, image editor |
+| Dialogue fonts | `src/data/font_codes.json` (committed) + `src/png/font/` | character list + 1bpp glyph sheet PNG (white on black) | text editor, image editor |
 | Extra Shift-JIS glyphs | `src/data/sjis_ext.json` | JSON (`{{name}}` tokens in text) | text editor |
 | Card art, card thumbnails | `src/png/cards/`, `src/png/card_thumbs/` | PNG (80x80 / 32x32, 8bpp) | image editor |
 | Pack art, PDA call portraits | `src/png/packs/`, `src/png/duelists/` | PNG (8bpp) | image editor |
@@ -85,5 +91,9 @@ graphics review gallery for still-raw data in `tmp/review/index.html`.
 - [YGOPRODeck card database API](https://db.ygoprodeck.com/api-guide/), downloaded card statistics keyed by official passcode; GX `src/data/card.json` remains authoritative for order.
 
 Reference ROMs used locally for comparison are not linked or redistributed here; obtain them yourself and verify against the SHA-1 hashes in `RE/PreviousGames/SOURCES.md`.
+
+## Legal notice
+
+This is an unofficial reverse-engineering and decompilation project, not affiliated with or endorsed by Konami. This repository contains no game ROM, no compiled playable ROM, and no original audiovisual assets; you must supply your own legally obtained `original.gba` to build and verify. Rights in the original game, its characters, artwork, audio and text remain with their respective owners. The MIT license applies to this project's own code and tooling, not to original game content.
 
 Additional sources used during reverse engineering will be added here with URLs and relevant attribution.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the calendar into src/data/calendar.json (gitignored,
+"""Extract the calendar into src/data/calendar.json (committed source data,
 ROM-derived): {"months": {name: {"days": n}}, "weekdays": [name, ...]}.
 Abbreviations are the first three letters in capitals; a month whose
 abbreviation differs stores it as "short" (none do in the original).

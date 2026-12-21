@@ -1,7 +1,8 @@
 """AI card lists: ordered lists of card ordinals the duel AI steps through
 (u16 each, priority order; each list's length is fixed in the code that
-reads it).  Extracted to gitignored src/data/ai_groups/<name>.json (a list
+reads it).  Committed source data in src/data/ai_groups/<name>.json (a list
 of card_ordinal slugs; plain numbers for values that are not cards).
+`tools/export_ai_groups.py --force` resets them from the ROM.
 
 File offsets (each list ends where the next starts):
   magnet_warriors     0x17DFF3C  Alpha/Beta/Gamma + 0 (_F_0806FA30)

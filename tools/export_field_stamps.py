@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract the duel-field BG tile stamps into src/data/field_stamps.json
-(gitignored, ROM-derived).  They place the tiles of each field zone's card
+(committed source data, ROM-derived).  They place the tiles of each field zone's card
 graphic into the BG map at 0x06000800, one set per field mode (a: _F_0807ABF4,
 b: _F_0807CB74, c: _F_0807F51C):
 

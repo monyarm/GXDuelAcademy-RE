@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Extract the type-name registries from original.gba into src/data/*.csv
-(gitignored): races.csv, attributes.csv, categories.csv,
-spelltrap_subtypes.csv.
+"""Extract the type-name registries from original.gba into the committed
+source CSVs in src/data/: races.csv, attributes.csv, categories.csv,
+spelltrap_subtypes.csv, races_obsolete.csv.  This is an explicit reset tool
+(`make export-types`) and refuses to overwrite existing CSVs unless --force
+is passed.
 
 The name runs live inside the system-strings blob; each is a sequence of
 null-terminated ASCII strings aligned to 2 bytes (the same layout
@@ -108,6 +110,15 @@ def write_csv(path: str, header: list, rows: list) -> None:
 
 
 def main() -> int:
+    force = '--force' in sys.argv
+    names = ('races.csv', 'attributes.csv', 'categories.csv',
+             'spelltrap_subtypes.csv', 'races_obsolete.csv')
+    existing = [n for n in names
+                if os.path.exists(os.path.join(paths.DATA_DIR, n))]
+    if existing and not force:
+        print('refusing to overwrite committed type CSVs (use --force): '
+              + ', '.join(existing), file=sys.stderr)
+        return 1
     data = extract()
     layouts = {
         'races.csv': (['code', 'key', 'en', 'icon'], data['races']),

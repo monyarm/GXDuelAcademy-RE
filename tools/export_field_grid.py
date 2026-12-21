@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract the duel-field zone/grid maps into src/data/field_grid.json
-(gitignored, ROM-derived): {"cells": [player rows of 15 [col, row]],
+(committed source data, ROM-derived): {"cells": [player rows of 15 [col, row]],
 "grid": [4 rows of 9 [zone, player]]}.
 
 ROM: file 0x17D5F74, 2 x 15 {s32 col, s32 row}: the grid cell of each zone

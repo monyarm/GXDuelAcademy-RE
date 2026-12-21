@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract the deck-edit highlight boxes into src/data/deck_edit_boxes.json
-(gitignored, ROM-derived): {"columns": [...], "boxes": [[[tile, x, y,
+(committed source data, ROM-derived): {"columns": [...], "boxes": [[[tile, x, y,
 attr], ...], ...]}.
 
 ROM: file 0x17EFA54: 12 u16 column x positions (the code reads from the

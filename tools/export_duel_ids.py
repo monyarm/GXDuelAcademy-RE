@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the story-duel id table into src/data/duel_ids.json (gitignored,
+"""Extract the story-duel id table into src/data/duel_ids.json (committed source data,
 ROM-derived): one [type, value, n] per duel id (the u16 at the start of
 each 516-byte story-duel record at 0x17F4738).  _F_080A0708 passes type
 and value on to F_08006DD8 (with the duel id itself for type 2, n for

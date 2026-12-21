@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract the PDA screen's marker point tables into src/data/pda_points.json
-(gitignored, ROM-derived).  Points are {u8 x, u8 y}.
+(committed source data, ROM-derived).  Points are {u8 x, u8 y}.
 
   markers7   file 0x17F3248, 20 sets of 7 points; _F_080C2BD0 draws one
              sprite per point at (x + 143, y + 34), the set picked by a

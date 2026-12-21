@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Extract the dialogue fonts from original.gba (gitignored outputs).
+"""Extract the dialogue fonts from original.gba.
 
-  src/data/font_codes.json   glyph index -> character (Shift-JIS decoded
-                             by gxda.textcodec; one entry per glyph)
+  src/data/font_codes.json   committed glyph index -> character (Shift-JIS
+                             decoded by gxda.textcodec; one entry per glyph)
   src/png/font/font<h>.png   one sheet per font (sizes from the ROM's
-                             font descriptors), 32 glyphs per row
+                             font descriptors), 32 glyphs per row; gitignored
 White pixels are ink (black background).  Layout: tools/gxda/font.py.  Existing outputs are
-never overwritten unless --force is passed.
+never overwritten unless --force is passed; `make export-font` resets both.
 """
 
 import json

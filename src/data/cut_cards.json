@@ -1,0 +1,1492 @@
+[
+ {
+  "ordinal": 4046,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 4062,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 4063,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 4073,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 4078,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "condition": "ConditionCut4078",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 4089,
+  "effect": "EffectCut4089",
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 4090,
+  "effect": {
+   "handler": "EffectDestroySpellTrapTarget",
+   "can_target": "CanTargetTrap",
+   "select_target": "SelectTargetTrap"
+  },
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 4205,
+  "effect": "EffectCut4205"
+ },
+ {
+  "ordinal": 4226,
+  "effect": "EffectDraw"
+ },
+ {
+  "ordinal": 4268,
+  "effect": {
+   "handler": "EffectCut4268",
+   "condition": "ConditionHasTribute",
+   "cost": "CostTributeMonster"
+  }
+ },
+ {
+  "ordinal": 4375,
+  "traits": {
+   "cannot_be_special_summoned": 1,
+   "cannot_be_normal_summoned": 1
+  }
+ },
+ {
+  "ordinal": 4380,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 4435,
+  "effect": {
+   "handler": "EffectCut4435",
+   "condition": "ConditionOncePerTurn"
+  }
+ },
+ {
+  "ordinal": 4468,
+  "effect": "EffectCut4468",
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 4469,
+  "effect": "EffectDraw"
+ },
+ {
+  "ordinal": 4503,
+  "effect": "EffectCut4503"
+ },
+ {
+  "ordinal": 4540,
+  "effect": "EffectBurn"
+ },
+ {
+  "ordinal": 4589,
+  "effect": "EffectCut4589",
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 4592,
+  "effect": {
+   "handler": "EffectCut4592",
+   "condition": "ConditionCut4592",
+   "select_target": "SelectTargetCut4592"
+  },
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 4617,
+  "effect": "EffectCut4617",
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 4647,
+  "effect": {
+   "handler": "EffectCut4647",
+   "can_target": "CanTargetOpponentMonster",
+   "select_target": "SelectTargetTakeControl"
+  },
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 4657,
+  "effect": {
+   "handler": "EffectCut4657",
+   "condition": "ConditionCut4657",
+   "select_target": "SelectTargetCut4657"
+  }
+ },
+ {
+  "ordinal": 4658,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 4667,
+  "effect": {
+   "handler": "EffectCut4667",
+   "condition": "ConditionCut4667",
+   "cost": "CostCut4667"
+  }
+ },
+ {
+  "ordinal": 4691,
+  "effect": {
+   "handler": "EffectCut4691",
+   "can_target": "CanTargetCut4691",
+   "select_target": "SelectTargetCut4691"
+  }
+ },
+ {
+  "ordinal": 4695,
+  "effect": "EffectCut4695"
+ },
+ {
+  "ordinal": 4736,
+  "effect": {
+   "handler": "EffectCutTargetCannotAttack",
+   "can_target": "CanTargetOpponentMonster",
+   "select_target": "SelectTargetOpponentMonster"
+  },
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 4738,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 4746,
+  "effect": {
+   "handler": "EffectCutTargetCannotAttack",
+   "can_target": "CanTargetOpponentMonster",
+   "select_target": "SelectTargetOpponentMonster"
+  }
+ },
+ {
+  "ordinal": 4769,
+  "effect": "EffectCut4769",
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 4775,
+  "effect": "EffectCut4775"
+ },
+ {
+  "ordinal": 4777,
+  "effect": {
+   "handler": "EffectChangePosition",
+   "can_target": "CanTargetFaceUpMonster",
+   "select_target": "SelectTargetFaceUpMonster"
+  },
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 4814,
+  "effect": "EffectCut4814"
+ },
+ {
+  "ordinal": 4826,
+  "effect": {
+   "handler": "EffectCut4826",
+   "condition": "ConditionOnActivation"
+  }
+ },
+ {
+  "ordinal": 4839,
+  "effect": {
+   "handler": "EffectCut4839",
+   "condition": "ConditionCut4839",
+   "select_target": "SelectTargetCut4839"
+  }
+ },
+ {
+  "ordinal": 4848,
+  "effect": {
+   "handler": "EffectCut4848",
+   "condition": "ConditionForcefulSentry"
+  }
+ },
+ {
+  "ordinal": 4851,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 4867,
+  "effect": {
+   "handler": "EffectFusionSummon",
+   "condition": "ConditionFusion"
+  },
+  "same_name_group": 0
+ },
+ {
+  "ordinal": 4877,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 4878,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 4879,
+  "effect": "EffectCut4879",
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 4888,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 4889,
+  "effect": {
+   "handler": "EffectCut4889",
+   "condition": "ConditionHasTribute",
+   "cost": "CostTributeMonster"
+  }
+ },
+ {
+  "ordinal": 4890,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 4894,
+  "effect": {
+   "handler": "EffectCut4894",
+   "condition": "ConditionCut4894"
+  }
+ },
+ {
+  "ordinal": 4902,
+  "effect": {
+   "handler": "EffectCut4902",
+   "can_target": "CanTargetFaceUpForFaceDown",
+   "condition": "ConditionCut4902",
+   "cost": "CostDiscardOne",
+   "select_target": "SelectTargetSetFaceDown"
+  }
+ },
+ {
+  "ordinal": 4923,
+  "effect": "EffectShallowGrave",
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 4952,
+  "effect": {
+   "handler": "EffectDeclareType",
+   "select_target": "SelectTargetDeclareType"
+  }
+ },
+ {
+  "ordinal": 4985,
+  "effect": {
+   "handler": "EffectCut4985",
+   "condition": "ConditionCut4985",
+   "select_target": "SelectTargetGraveyardCard"
+  }
+ },
+ {
+  "ordinal": 4987,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 4991,
+  "effect": {
+   "handler": "EffectCut4991",
+   "condition": "ConditionCut4991",
+   "select_target": "SelectTargetCut4991"
+  }
+ },
+ {
+  "ordinal": 4993,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 4999,
+  "stat_text": {
+   "atk": "X000",
+   "def": "X000"
+  },
+  "traits": {
+   "variable_atk_def": 1
+  }
+ },
+ {
+  "ordinal": 5000,
+  "stat_text": {
+   "atk": "????",
+   "def": "????"
+  },
+  "traits": {
+   "variable_atk_def": 1
+  }
+ },
+ {
+  "ordinal": 5001,
+  "effect": {
+   "handler": "EffectCut5001",
+   "can_target": "CanTargetOpponentFaceUp"
+  }
+ },
+ {
+  "ordinal": 5008,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5009,
+  "effect": {
+   "handler": "EffectCut5009",
+   "can_target": "CanTargetFaceUpMonster",
+   "condition": "ConditionCut5009",
+   "select_target": "SelectTargetCut5009"
+  }
+ },
+ {
+  "ordinal": 5010,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 5011,
+  "effect": {
+   "handler": "EffectCut5011",
+   "condition": "ConditionCut5011",
+   "cost": "CostPayLp"
+  }
+ },
+ {
+  "ordinal": 5017,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5020,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5035,
+  "effect": {
+   "handler": "EffectTakeControl",
+   "can_target": "CanTargetOpponentMonster",
+   "condition": "ConditionTakeControl",
+   "select_target": "SelectTargetTakeControl"
+  },
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5040,
+  "effect": {
+   "handler": "EffectCut5040",
+   "select_target": "SelectTargetCut5040"
+  },
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5044,
+  "effect": "EffectCut5044",
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5053,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5097,
+  "effect": {
+   "handler": "EffectCut5097",
+   "can_target": "CanTargetEquip"
+  },
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 5098,
+  "effect": "EffectCut5098"
+ },
+ {
+  "ordinal": 5099,
+  "effect": {
+   "handler": "EffectCut5099",
+   "can_target": "CanTargetAnyMonster",
+   "condition": "ConditionCut5099",
+   "cost": "CostMakiu",
+   "select_target": "SelectTargetCut5099"
+  }
+ },
+ {
+  "ordinal": 5101,
+  "effect": {
+   "handler": "EffectCut5101",
+   "condition": "ConditionCut5101"
+  }
+ },
+ {
+  "ordinal": 5109,
+  "effect": {
+   "handler": "EffectForgivingMaiden",
+   "condition": "ConditionCut5109",
+   "select_target": "SelectTargetCut5109"
+  }
+ },
+ {
+  "ordinal": 5111,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5118,
+  "effect": {
+   "handler": "EffectCut5118",
+   "can_target": "CanTargetCut5118",
+   "select_target": "SelectTargetCut5118"
+  }
+ },
+ {
+  "ordinal": 5119,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5133,
+  "effect": {
+   "handler": "EffectCut5133",
+   "condition": "ConditionCut5133"
+  }
+ },
+ {
+  "ordinal": 5138,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5141,
+  "effect": null
+ },
+ {
+  "ordinal": 5152,
+  "effect": {
+   "handler": "EffectCut5152",
+   "can_target": "CanTargetCut5152",
+   "condition": "ConditionHandNotEmpty",
+   "select_target": "SelectTargetAssaultOnGhq"
+  }
+ },
+ {
+  "ordinal": 5153,
+  "effect": {
+   "handler": "EffectCut5153",
+   "condition": "ConditionCut5153",
+   "cost": "CostCut5153"
+  }
+ },
+ {
+  "ordinal": 5162,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5165,
+  "same_name_group": 1
+ },
+ {
+  "ordinal": 5193,
+  "effect": {
+   "handler": "EffectForgivingMaiden",
+   "condition": "ConditionForgivingMaiden",
+   "cost": "CostTributeSelf"
+  }
+ },
+ {
+  "ordinal": 5196,
+  "effect": {
+   "handler": "EffectForgivingMaiden",
+   "condition": "ConditionForgivingMaiden",
+   "cost": "CostTributeSelf"
+  }
+ },
+ {
+  "ordinal": 5202,
+  "effect": {
+   "handler": "EffectCut5202",
+   "condition": "ConditionCut5202",
+   "cost": "CostTributeSelf"
+  }
+ },
+ {
+  "ordinal": 5218,
+  "effect": {
+   "handler": "EffectCut5218",
+   "condition": "ConditionCut5218"
+  }
+ },
+ {
+  "ordinal": 5222,
+  "effect": {
+   "handler": "EffectCut5222",
+   "can_target": "CanTargetSnatchSteal",
+   "select_target": "SelectTargetTakeControl"
+  },
+  "traits": {
+   "cannot_be_special_summoned": 1,
+   "cannot_be_normal_summoned": 1
+  }
+ },
+ {
+  "ordinal": 5238,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5246,
+  "effect": {
+   "handler": "EffectCut5246",
+   "can_target": "CanTargetOpponentSpellTrap",
+   "select_target": "SelectTargetCut5246"
+  }
+ },
+ {
+  "ordinal": 5257,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5261,
+  "effect": {
+   "handler": "EffectCut5261",
+   "condition": "ConditionCut5261",
+   "select_target": "SelectTargetDestroyAndDamage"
+  }
+ },
+ {
+  "ordinal": 5263,
+  "effect": {
+   "handler": "EffectNegateActivation",
+   "condition": "ConditionOnActivation"
+  }
+ },
+ {
+  "ordinal": 5264,
+  "effect": {
+   "handler": "EffectCut5264",
+   "condition": "ConditionCut5264",
+   "select_target": "SelectTargetCut5264"
+  }
+ },
+ {
+  "ordinal": 5267,
+  "effect": {
+   "handler": "EffectCut5267",
+   "condition": "ConditionCut5267"
+  }
+ },
+ {
+  "ordinal": 5269,
+  "effect": "EffectLockCardType"
+ },
+ {
+  "ordinal": 5277,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 5279,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 5281,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5285,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5302,
+  "fusion": [
+   "ord_5304",
+   "ord_5322"
+  ],
+  "subtypes": [
+   "effect"
+  ]
+ },
+ {
+  "ordinal": 5304,
+  "effect": {
+   "handler": "EffectPassive",
+   "cost": "CostTributeSelf"
+  }
+ },
+ {
+  "ordinal": 5305,
+  "effect": {
+   "handler": "EffectPassive",
+   "cost": "CostTributeSelf"
+  }
+ },
+ {
+  "ordinal": 5306,
+  "effect": "EffectCut5306"
+ },
+ {
+  "ordinal": 5310,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5312,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5313,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5314,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5315,
+  "effect": {
+   "handler": "EffectDestroyTarget",
+   "can_target": "CanTargetCut5315",
+   "select_target": "SelectTargetCut5315"
+  }
+ },
+ {
+  "ordinal": 5316,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5319,
+  "fusion": [
+   "warrior_dai_grepher",
+   "ord_5335"
+  ],
+  "effect": "EffectPassive",
+  "subtypes": [
+   "effect"
+  ]
+ },
+ {
+  "ordinal": 5321,
+  "effect": "EffectPassive",
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5322,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5325,
+  "effect": "EffectPassive",
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5326,
+  "effect": "EffectPassive",
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5327,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5329,
+  "effect": {
+   "handler": "EffectDeclareType",
+   "select_target": "SelectTargetDeclareType"
+  }
+ },
+ {
+  "ordinal": 5331,
+  "effect": {
+   "handler": "EffectDesertapir",
+   "can_target": "CanTargetCut5331",
+   "select_target": "SelectTargetCut5331"
+  }
+ },
+ {
+  "ordinal": 5332,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5333,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5335,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5338,
+  "fusion": [
+   "cave_dragon",
+   "lesser_fiend"
+  ],
+  "effect": "EffectPassive",
+  "subtypes": [
+   "effect"
+  ]
+ },
+ {
+  "ordinal": 5342,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5346,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5373,
+  "subtypes": [
+   "spirit"
+  ]
+ },
+ {
+  "ordinal": 5379,
+  "subtypes": [
+   "spirit"
+  ]
+ },
+ {
+  "ordinal": 5381,
+  "subtypes": [
+   "spirit"
+  ]
+ },
+ {
+  "ordinal": 5383,
+  "fusion": [
+   "ord_5072",
+   "ord_5073"
+  ],
+  "effect": "EffectPassive",
+  "subtypes": [
+   "effect"
+  ]
+ },
+ {
+  "ordinal": 5384,
+  "fusion": [
+   "ord_5073",
+   "ord_5072"
+  ],
+  "effect": "EffectPassive",
+  "subtypes": [
+   "effect"
+  ]
+ },
+ {
+  "ordinal": 5385,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5386,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5388,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 5389,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5390,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5391,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5392,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5393,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5394,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5395,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5396,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5398,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5399,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5401,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5402,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5403,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5404,
+  "effect": {
+   "handler": "EffectCut5404",
+   "condition": "ConditionCut5404"
+  }
+ },
+ {
+  "ordinal": 5409,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5410,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5415,
+  "traits": {
+   "can_flip_face_down": 1
+  }
+ },
+ {
+  "ordinal": 5416,
+  "traits": {
+   "can_flip_face_down": 1
+  }
+ },
+ {
+  "ordinal": 5425,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5428,
+  "effect": "EffectPassive",
+  "traits": {
+   "can_flip_face_down": 1,
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 5429,
+  "effect": "EffectCut5429",
+  "traits": {
+   "can_flip_face_down": 1
+  }
+ },
+ {
+  "ordinal": 5430,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5433,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5434,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5435,
+  "effect": {
+   "handler": "EffectCut5435",
+   "condition": "ConditionCut5435"
+  }
+ },
+ {
+  "ordinal": 5436,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5438,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5439,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5441,
+  "effect": {
+   "handler": "EffectNegateActivation",
+   "condition": "ConditionOnActivation"
+  }
+ },
+ {
+  "ordinal": 5446,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5447,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5449,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5473,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5488,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5518,
+  "effect": {
+   "handler": "EffectCut5518",
+   "condition": "ConditionCut5518"
+  }
+ },
+ {
+  "ordinal": 5520,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5523,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5528,
+  "fusion": [
+   "ord_5526",
+   "ord_5527"
+  ],
+  "subtypes": [
+   "effect"
+  ]
+ },
+ {
+  "ordinal": 5530,
+  "effect": {
+   "handler": "EffectCut5530",
+   "condition": "ConditionCut5530"
+  },
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 5534,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 5535,
+  "effect": {
+   "handler": "EffectCut5535",
+   "condition": "ConditionPayLp",
+   "cost": "CostPayLp"
+  }
+ },
+ {
+  "ordinal": 5541,
+  "effect": {
+   "handler": "EffectCut5541",
+   "cost": "CostCut5541"
+  }
+ },
+ {
+  "ordinal": 5545,
+  "effect": {
+   "handler": "EffectPassive",
+   "condition": "ConditionCut5545"
+  }
+ },
+ {
+  "ordinal": 5546,
+  "effect": {
+   "handler": "EffectCut5546",
+   "condition": "ConditionForcefulSentry"
+  }
+ },
+ {
+  "ordinal": 5550,
+  "effect": "EffectCut5550"
+ },
+ {
+  "ordinal": 5583,
+  "union_partners": [
+   "dark_blade"
+  ],
+  "effect": {
+   "handler": "EffectUnion",
+   "can_target": "CanTargetUnionHost",
+   "condition": "ConditionUnion",
+   "select_target": "SelectTargetEquip"
+  },
+  "subtypes": [
+   "union"
+  ]
+ },
+ {
+  "ordinal": 5587,
+  "union_partners": [
+   "giant_orc"
+  ],
+  "effect": {
+   "handler": "EffectUnion",
+   "can_target": "CanTargetUnionHost",
+   "condition": "ConditionUnion",
+   "select_target": "SelectTargetEquip"
+  },
+  "subtypes": [
+   "union"
+  ]
+ },
+ {
+  "ordinal": 5590,
+  "union_partners": [
+   "ord_5591"
+  ],
+  "effect": {
+   "handler": "EffectUnion",
+   "can_target": "CanTargetUnionHost",
+   "condition": "ConditionUnion",
+   "select_target": "SelectTargetEquip"
+  },
+  "subtypes": [
+   "union"
+  ]
+ },
+ {
+  "ordinal": 5591,
+  "union_partners": [
+   "ord_5590"
+  ],
+  "effect": {
+   "handler": "EffectUnion",
+   "can_target": "CanTargetUnionHost",
+   "condition": "ConditionUnion",
+   "select_target": "SelectTargetEquip"
+  },
+  "subtypes": [
+   "union"
+  ]
+ },
+ {
+  "ordinal": 5597,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5663,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5667,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5700,
+  "traits": {
+   "cannot_be_special_summoned": 1,
+   "cannot_be_normal_summoned": 1
+  }
+ },
+ {
+  "ordinal": 5703,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 5716,
+  "stat_text": {
+   "atk": "?",
+   "def": "0"
+  },
+  "traits": {
+   "variable_atk_def": 1
+  }
+ },
+ {
+  "ordinal": 5724,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 5725,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 5726,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 5727,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "cost": "CostDiscardOne",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 5728,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 5729,
+  "effect": {
+   "handler": "EffectEquip",
+   "can_target": "CanTargetEquip",
+   "condition": "ConditionHandNotEmpty",
+   "cost": "CostDiscardOne",
+   "select_target": "SelectTargetEquip"
+  }
+ },
+ {
+  "ordinal": 5777,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 5779,
+  "subtypes": [
+   "union"
+  ]
+ },
+ {
+  "ordinal": 5838,
+  "effect": {
+   "handler": "EffectLimiterRemoval",
+   "can_target": "CanTargetEquip"
+  }
+ },
+ {
+  "ordinal": 5840,
+  "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5851,
+  "effect": {
+   "handler": "EffectCut5851",
+   "condition": "ConditionCut5851"
+  }
+ },
+ {
+  "ordinal": 5859,
+  "effect": {
+   "handler": "EffectTempStatBoost",
+   "can_target": "CanTargetFaceUpMonster",
+   "select_target": "SelectTargetFaceUpMonster"
+  }
+ },
+ {
+  "ordinal": 5868,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 5925,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 5929,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 5935,
+  "effect": {
+   "handler": "EffectTrapMonster",
+   "condition": "ConditionOnSummon"
+  }
+ },
+ {
+  "ordinal": 5996,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 6042,
+  "effect": {
+   "handler": "EffectDestroyTarget",
+   "can_target": "CanTargetAnyMonster",
+   "select_target": "SelectTargetFieldMonster"
+  },
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 6082,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 6086,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 6100,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 6101,
+  "effect": {
+   "handler": "EffectCut6101",
+   "condition": "ConditionCut6101",
+   "cost": "CostCut6101",
+   "select_target": "SelectTargetCut6101"
+  },
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 6102,
+  "effect": "EffectCut6102"
+ },
+ {
+  "ordinal": 6107,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 6112,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 6122,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 6135,
+  "effect": {
+   "handler": "EffectCut6135",
+   "condition": "ConditionGraveyardHasTwoMonsters",
+   "select_target": "SelectTargetKeldo"
+  }
+ },
+ {
+  "ordinal": 6166,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 6181,
+  "subtypes": [
+   "union"
+  ]
+ },
+ {
+  "ordinal": 6263,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 6265,
+  "fusion": [
+   "ord_4747",
+   "divine_dragon_ragnarok"
+  ],
+  "subtypes": [
+   "effect"
+  ]
+ },
+ {
+  "ordinal": 6284,
+  "effect": {
+   "handler": "EffectCut6284",
+   "condition": "ConditionCut6284",
+   "cost": "CostCut6284"
+  }
+ },
+ {
+  "ordinal": 6293,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ },
+ {
+  "ordinal": 6325,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 6333,
+  "traits": {
+   "can_flip_face_down": 1
+  }
+ },
+ {
+  "ordinal": 6335,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 6336,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 6337,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 6338,
+  "subtypes": [
+   "flip"
+  ]
+ },
+ {
+  "ordinal": 6368,
+  "traits": {
+   "cannot_be_special_summoned": 1
+  }
+ }
+]

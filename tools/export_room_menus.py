@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the room screen's action menus into src/data/room_menus.json (gitignored,
+"""Extract the room screen's action menus into src/data/room_menus.json (committed source data,
 ROM-derived): one list of option ids per menu.
 
 ROM: file 0x17D70BC, one u8 option count per menu (renderRoomMenu, indexed by the

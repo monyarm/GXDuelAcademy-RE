@@ -6,15 +6,15 @@ build); the rest stay labeled original.gba slices:
 
   sound_waves        0x5E66C0  16-byte GB wave-channel shapes x 16 volumes:
                                nibble round(n * v / 15) of the shape in
-                               src/data/wave_shapes.json (extracted from the
-                               loudest copy when missing; {"fixed": hex} =
-                               the same bytes at every volume)
+                               committed src/data/wave_shapes.json
+                               ({"fixed": hex} = the same bytes at every
+                               volume; `--export` re-extracts it)
   sound_noise        0x5E70C0  noise settings: 0x8000 | GB NR43 value
   sound_volume       0x5E70CC  [volume 0-255][pan 0-63] output levels
                                (_F_080EFA64 reads [channel volume][left /
                                right pan]): (v * H + K) >> 14 per pan
-                               column [H, K] in src/data/pan_gains.json
-                               (extracted when missing).  H / 16384 is the
+                               column [H, K] in committed src/data/pan_gains.json
+                               (`--export` re-extracts it).  H / 16384 is the
                                pan gain (about p / 61, slightly S-shaped,
                                1 from p = 61); K is a small rounding bias
                                the original float-made table needs (no
@@ -139,9 +139,12 @@ def psg_steps() -> list[int]:
 
 
 def main() -> int:
-    w = asmout.Writer().raw(asmout.header('format_sound_tables.py'))
-    if not os.path.exists(WAVES):
+    if '--export' in sys.argv:
         export_waves()
+        export_pan_gains()
+        print(f'Extracted {WAVES}, {PAN_GAINS}')
+        return 0
+    w = asmout.Writer().raw(asmout.header('format_sound_tables.py'))
     with open(WAVES, encoding='utf-8') as f:
         waves = b''.join(wave_bytes(x) for x in json.load(f))
     w.label('sound_waves')
@@ -150,8 +153,6 @@ def main() -> int:
     # noise settings n (D0 command on the noise track): GB NR43 value | 0x8000
     # (restart), written to REG_SOUND4CNT_H by _F_080EFA64
     w.label('sound_noise').hwords([0x8000 | v for v in NOISE_NR43])
-    if not os.path.exists(PAN_GAINS):
-        export_pan_gains()
     with open(PAN_GAINS, encoding='utf-8') as f:
         vol = volume_bytes(json.load(f))
     w.label('sound_volume')

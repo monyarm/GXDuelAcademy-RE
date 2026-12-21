@@ -1,0 +1,107 @@
+[
+ {
+  "area": "Slifer Red Dorm",
+  "pin": [
+   153,
+   96
+  ],
+  "entrance": "Front of Dorm",
+  "menu": [
+   "Your Room",
+   "Front of Dorm",
+   "Cafeteria",
+   "Headmaster's Room",
+   "Jaden's Room"
+  ]
+ },
+ {
+  "area": "Ra Yellow Dorm",
+  "pin": [
+   132,
+   132
+  ],
+  "entrance": "Front of Dorm",
+  "menu": [
+   "Your Room",
+   "Front of Dorm",
+   "Cafeteria"
+  ]
+ },
+ {
+  "area": "Obelisk Blue - Boys' Dorm",
+  "pin": [
+   210,
+   144
+  ],
+  "entrance": "Front of Dorm",
+  "menu": [
+   "Your Room",
+   "Front of Dorm",
+   "Lobby"
+  ]
+ },
+ {
+  "area": "Obelisk Blue - Girls' Dorm",
+  "pin": [
+   253,
+   155
+  ],
+  "entrance": "Front of Dorm",
+  "menu": [
+   "Front of Dorm",
+   "Lobby",
+   "Your Room"
+  ]
+ },
+ {
+  "area": "Duel Academy",
+  "pin": [
+   216,
+   113
+  ],
+  "entrance": "Front of School",
+  "menu": [
+   "Front of School",
+   "Duel Arena",
+   "Test Room",
+   "Classroom",
+   "Gym",
+   "Shop",
+   "Principal's Office",
+   "Dr. Crowler's Room"
+  ]
+ },
+ {
+  "area": "Ocean",
+  "pin": [
+   177,
+   80
+  ],
+  "entrance": "Next to Ocean",
+  "menu": [
+   "Next to Ocean"
+  ]
+ },
+ {
+  "area": "Volcano",
+  "pin": [
+   437,
+   32
+  ],
+  "entrance": "Near Crater",
+  "menu": [
+   "Near Crater"
+  ]
+ },
+ {
+  "area": "Harbor",
+  "pin": [
+   60,
+   120
+  ],
+  "entrance": "Harbor",
+  "menu": [
+   "Harbor"
+  ]
+ }
+]

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Extract the AI card lists into gitignored src/data/ai_groups/<name>.json
-(see tools/gxda/ai_lists.py).  Never overwrites unless --force."""
+"""Extract the AI card lists into committed src/data/ai_groups/<name>.json
+(see tools/gxda/ai_lists.py).  Explicit reset tool; never overwrites unless
+--force."""
 
 import os
 import sys

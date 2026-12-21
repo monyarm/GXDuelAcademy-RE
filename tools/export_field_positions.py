@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract the duel-field position tables into src/data/field_positions.json
-(gitignored, ROM-derived): {"tables": [table, ...], "sequence": [...]}.
+(committed source data, ROM-derived): {"tables": [table, ...], "sequence": [...]}.
 
 ROM: file 0x17D6440 (after 2 bytes of alignment padding), read by the field
 drawing code at 0x0807A000..0x08085000 (_F_0807AF34, _F_0807CE98,

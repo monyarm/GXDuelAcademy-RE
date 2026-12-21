@@ -144,17 +144,11 @@ $(SNIPPET_OUT_DIR)/%.c.s: $(SNIPPET_SRC_DIR)/%.c tools/c_snippet.py
 #
 # Card artwork is likewise extracted into src/png/cards/ (gitignored).
 # See tools/export_card_art.py.
+# The type registries are committed source data (src/data/*.csv); their
+# extractor is an explicit reset tool (`make export-types`).
 TYPES_CSVS := $(DATA_DIR)/races.csv $(DATA_DIR)/attributes.csv \
               $(DATA_DIR)/categories.csv $(DATA_DIR)/spelltrap_subtypes.csv \
               $(DATA_DIR)/races_obsolete.csv
-
-$(STAMP_DIR)/export_type_names.stamp: tools/export_type_names.py $(ORIG_ROM)
-	@mkdir -p $(STAMP_DIR)
-	python3 tools/export_type_names.py
-	@touch $@
-
-$(TYPES_CSVS): $(STAMP_DIR)/export_type_names.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(STAMP_DIR)/export_icons.stamp: tools/export_icons.py $(DATA_DIR)/races.csv $(DATA_DIR)/icon_sets.jsonc $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
@@ -170,8 +164,8 @@ $(ICON_ASSETS): $(STAMP_DIR)/export_icons.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 # Card artwork: extracted PNG/bitcorr pairs named after the zero-padded
-# card passwords (see tools/export_card_art.py).  Stems come from
-# card.json; on a fresh clone the bootstrap branch below seeds them.
+# card passwords (see tools/export_card_art.py).  Stems come from the
+# committed card.json.
 ifneq ($(wildcard $(CARD_JSON)),)
 CARD_ART_STEMS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import cards as c; print(" ".join(c.art_file_stems(c.load())))')
 endif
@@ -273,7 +267,9 @@ CARD_ART_BINS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),
                   $(GFX_DIR)/$(d)/$(stem).gbapal))
 
 
-.PHONY: all clean verify reassemble disassemble diff-generated check-tools locations-bins hooks format format-check
+.PHONY: all clean verify reassemble disassemble diff-generated check-tools locations-bins hooks format format-check \
+        export-data export-types export-cards export-shop export-datasets \
+        export-ai-groups export-starter-decks export-tokens export-font export-sound-data
 
 check-tools:
 	python3 tools/selftest.py
@@ -295,21 +291,7 @@ hooks:
 diff-generated:
 	@python3 tools/check_generated.py .baseline/generated
 
-# Fresh clone: card.json (and with it the card-art stems) does not
-# exist when this makefile is parsed, so the per-image rules cannot be
-# listed yet.  Seed the data/art once, then re-execute make, which now
-# sees the full dependency graph.  Every later invocation takes the
-# normal path.
-ifeq ($(strip $(CARD_ART_STEMS)),)
-all: bootstrap-cards
-
-bootstrap-cards:
-	@echo '== First run: seeding card.json + card art =='
-	@$(MAKE) $(MAKEFLAGS) $(STAMP_DIR)/export_card_art.stamp
-	@$(MAKE) $(MAKEFLAGS) all
-else
 all: verify
-endif
 
 .DEFAULT_GOAL := all
 
@@ -326,17 +308,37 @@ reassemble: $(OUT_ROM)
 # that only exist as recipe side effects (e.g. ai_groups_post.S) a real
 # dependency chain.
 
-# Extracted data: card.json is produced by export_cards.py from the ROM
-# and gitignored. If present it is used as-is (rom-hack edits survive);
-# on a fresh clone the exporter creates it once. Re-run the exporter
-# explicitly to reset to vanilla ROM content.
-$(STAMP_DIR)/export_cards.stamp: tools/export_cards.py tools/gxda/rom_predicates.py $(TYPES_CSVS) $(ORIG_ROM)
-	@mkdir -p $(STAMP_DIR)
-	python3 tools/export_cards.py
-	@touch $@
+# Explicit reset targets for the committed source data (ROM-extracted
+# vanilla values overwrite local edits).  Normal builds never run these.
+export-data:
+	$(MAKE) export-types
+	$(MAKE) export-cards
+	$(MAKE) export-shop
+	$(MAKE) export-datasets
+	$(MAKE) export-ai-groups
+	$(MAKE) export-starter-decks
+	$(MAKE) export-tokens
+	$(MAKE) export-font
+	$(MAKE) export-sound-data
 
-$(CARD_JSON): $(STAMP_DIR)/export_cards.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+export-types:
+	python3 tools/export_type_names.py --force
+export-cards: $(TYPES_CSVS) $(ORIG_ROM)
+	python3 tools/export_cards.py --force
+export-shop: $(CARD_JSON) $(ORIG_ROM)
+	python3 tools/export_shop.py --force
+export-datasets:
+	@for name in $(filter-out tokens,$(COMMITTED_JSON_DATASETS)); do python3 tools/export_$$name.py --force || exit 1; done
+export-ai-groups:
+	python3 tools/export_ai_groups.py --force
+export-starter-decks: $(CARD_JSON)
+	python3 tools/export_starter_decks.py --force
+export-tokens: $(CARD_JSON)
+	python3 tools/export_tokens.py --force
+export-font:
+	python3 tools/export_font.py --force
+export-sound-data:
+	python3 tools/format_sound_tables.py --export
 
 $(STAMP_DIR)/format_types.stamp: $(TYPES_CSVS) tools/format_types.py
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
@@ -429,14 +431,6 @@ $(STAMP_DIR)/format_sound.stamp: tools/format_sound.py tools/gxda/sound.py $(SOU
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_sound.py
 	@touch $@
-
-$(STAMP_DIR)/export_shop.stamp: tools/export_shop.py $(ORIG_ROM) $(CARD_JSON)
-	@mkdir -p $(STAMP_DIR)
-	python3 tools/export_shop.py
-	@touch $@
-
-$(SHOP_JSON): $(STAMP_DIR)/export_shop.stamp
-	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(STAMP_DIR)/format_shop.stamp: $(SHOP_JSON) $(FORMAT_SHOP) $(CARD_JSON) $(STAMP_DIR)/format_cards.stamp
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
@@ -601,13 +595,12 @@ $(STAMP_DIR)/format_shopkeepers.stamp: tools/format_shopkeepers.py tools/format_
 	python3 tools/format_shopkeepers.py
 	@touch $@
 
-# Small ROM-derived JSON datasets: tools/export_<name>.py writes the
-# gitignored src/data/<name>.json (only when missing), tools/format_<name>.py
-# turns it into tmp/generated sources.
-# Image folders a dataset also reads go in DATASET_DIRS_<name>; file names
-# may contain spaces, so a change there forces the format step instead of
-# being listed as prerequisites.
+# Committed semantic/rule/config JSON datasets plus the text-bearing ones
+# still extracted from the ROM.  Every formatter reads src/data/<name>.json;
+# only the extracted ones have an exporter rule on the build path.
 JSON_DATASETS := student_ranking room_menus rank_texts calendar credits debug_menu tokens keyboard demo_duels exam field_positions field_grid pda_points island_areas lessons field_stamps pda_mails sfx_direct duel_ids deck_edit_boxes help_texts tutorial npc_schedules
+COMMITTED_JSON_DATASETS := student_ranking room_menus rank_texts calendar keyboard tokens field_positions field_grid pda_points island_areas lessons field_stamps pda_mails sfx_direct duel_ids deck_edit_boxes tutorial npc_schedules
+EXTRACTED_JSON_DATASETS := credits debug_menu demo_duels exam help_texts
 DATASET_STAMPS := $(JSON_DATASETS:%=$(STAMP_DIR)/format_%.stamp)
 DATASET_DIRS_tokens := $(PNG_DIR)/cards/tokens $(PNG_DIR)/card_thumbs/tokens
 $(foreach d,$(JSON_DATASETS),$(eval $(STAMP_DIR)/format_$(d).stamp: $(wildcard tools/gxda/$(d).py) \
@@ -664,11 +657,9 @@ $(STAMP_DIR)/format_card_categories.stamp: tools/format_card_categories.py tools
 	python3 tools/format_card_categories.py
 	@touch $@
 
-# Starter decks (tools/export_starter_decks.py): gitignored .ydk files under
-# src/data/decks/starter, extracted when the folder is missing.
-$(DATA_DIR)/decks/starter/fire.ydk: | tools/export_starter_decks.py
-	python3 tools/export_starter_decks.py
-$(STAMP_DIR)/starter_decks.stamp: tools/format_starter_decks.py tools/export_starter_decks.py $(CARD_JSON) $(DATA_DIR)/decks/starter/fire.ydk $(wildcard $(DATA_DIR)/decks/starter/*.ydk)
+# Starter decks (tools/export_starter_decks.py): committed .ydk files under
+# src/data/decks/starter (`make export-starter-decks` resets to vanilla).
+$(STAMP_DIR)/starter_decks.stamp: tools/format_starter_decks.py $(CARD_JSON) $(DATA_DIR)/decks/starter/fire.ydk $(wildcard $(DATA_DIR)/decks/starter/*.ydk)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_starter_decks.py
 	@touch $@
@@ -754,24 +745,27 @@ $(STAMP_DIR)/boot_screens.stamp: tools/boot_screens.py $(DATA_DIR)/boot_screens.
 	python3 tools/boot_screens.py format
 	@touch $@
 
-$(JSON_DATASETS:%=$(DATA_DIR)/%.json): $(DATA_DIR)/%.json: | tools/export_%.py
+$(EXTRACTED_JSON_DATASETS:%=$(DATA_DIR)/%.json): $(DATA_DIR)/%.json: | tools/export_%.py
 	python3 tools/export_$*.py
 
-$(DATASET_STAMPS): $(STAMP_DIR)/format_%.stamp: tools/format_%.py tools/export_%.py $(DATA_DIR)/%.json tools/gxda/strtab.py tools/gxda/textcodec.py tools/gxda/asmout.py
+$(DATASET_STAMPS): $(STAMP_DIR)/format_%.stamp: tools/format_%.py $(DATA_DIR)/%.json tools/gxda/strtab.py tools/gxda/textcodec.py tools/gxda/asmout.py
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_$*.py
 	@touch $@
 
-# Dialogue fonts: code list JSON + glyph-sheet PNGs (tools/export_font.py).
+# Dialogue fonts: committed code list JSON (src/data/font_codes.json) +
+# extracted glyph-sheet PNGs (tools/export_font.py).
 FONT_S := $(GENERATED_ASM_DIR)/font.S
-FONT_SRC := $(DATA_DIR)/font_codes.json $(addprefix $(PNG_DIR)/font/,font10.png font12.png half10.png half12.png)
+FONT_CODES := $(DATA_DIR)/font_codes.json
+FONT_PNGS := $(addprefix $(PNG_DIR)/font/,font10.png font12.png half10.png half12.png)
+FONT_SRC := $(FONT_CODES) $(FONT_PNGS)
 
 $(STAMP_DIR)/export_font.stamp: tools/export_font.py tools/gxda/font.py $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_font.py
 	@touch $@
 
-$(FONT_SRC): $(STAMP_DIR)/export_font.stamp
+$(FONT_PNGS): $(STAMP_DIR)/export_font.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(FONT_S) $(GENERATED_ASM_DIR)/font_descriptors.S &: tools/format_font.py tools/gxda/font.py tools/gxda/textcodec.py $(FONT_SRC)

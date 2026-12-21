@@ -1,0 +1,10 @@
+code,key,en
+0,normal,Normal
+1,counter,Counter
+2,field,Field
+3,equip,Equip
+4,continuous,Continuous
+5,quick-play,Quick-Play
+6,ritual,Ritual
+# code 0 (Normal) has no string in the ROM subtype run;
+# it reuses the category-run "Normal" string.

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Extract the full shop database from original.gba into src/data/shop.json
-(gitignored).  Output: {"shopkeepers": [...], "packs": [...]}; shopkeepers
-give each shopkeeper's art offset (body scene + face overlay, exported by
-tools/export_shopkeepers.py); packs use the historical schema: 48 packs
-in display order with name, dorothy/sadie descriptions, rarity-tier card sections
-(passcodes), and the header-table metadata.  Edit freely once you no
-longer need byte-identical rebuilds; re-run for a vanilla reset.
+"""Extract the full shop database from original.gba into the committed source
+file src/data/shop.json.  Output: {"shopkeepers": [...], "packs": [...]};
+shopkeepers give each shopkeeper's art offset (body scene + face overlay,
+exported by tools/export_shopkeepers.py); packs use the historical schema: 48
+packs in display order with name, dorothy/sadie descriptions, rarity-tier card
+sections (passcodes), and the header-table metadata.  Edit freely (reset to
+vanilla with `make export-shop`, which passes --force).  This explicit reset
+tool refuses to overwrite an existing shop.json unless --force is passed.
 
 ROM layout (see RE/research/shop_pack_data.md and format_shop.py):
   0x14EDD78            shop strings region (name, dorothy, sadie per pack,
@@ -124,9 +125,8 @@ def extract() -> list:
 
 def main() -> int:
     out_path = paths.SHOP_JSON
-    packs = extract()
-
     if len(sys.argv) > 2 and sys.argv[1] == '--verify':
+        packs = extract()
         with open(sys.argv[2], encoding='utf-8') as f:
             ref = json.load(f)
         ref = ref['packs'] if isinstance(ref, dict) else ref
@@ -151,6 +151,11 @@ def main() -> int:
         print(f'verified: all {len(packs)} packs match reference')
         return 0
 
+    if os.path.exists(out_path) and '--force' not in sys.argv:
+        print('refusing to overwrite committed shop.json '
+              '(use `make export-shop` or --force)', file=sys.stderr)
+        return 1
+    packs = extract()
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, 'w', encoding='utf-8') as f:
         json.dump({'shopkeepers': SHOPKEEPERS, 'packs': packs}, f, ensure_ascii=False, indent=2)

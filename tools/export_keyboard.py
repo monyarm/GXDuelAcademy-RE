@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract the name-entry keyboards into src/data/keyboard.json
-(gitignored, ROM-derived): {"jp": [page, ...], "en": page}, a page being
+(committed source data, ROM-derived): {"jp": [page, ...], "en": page}, a page being
 a string with one character per key.
 
 ROM (file offsets): 0x1453978 the Japanese pages back to back, 0x1453C60

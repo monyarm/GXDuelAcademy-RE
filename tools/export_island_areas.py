@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract the island map's area records into src/data/island_areas.json
-(gitignored, ROM-derived): [{"area", "pin": [x, y], "entrance", "menu"}].
+(committed source data, ROM-derived): [{"area", "pin": [x, y], "entrance", "menu"}].
 
 ROM: file 0x17D7A7C, 8 records {u16 x, u16 y, u32 entrance location, u32
 pointer to the menu list, u32 menu length}, read by the map screen

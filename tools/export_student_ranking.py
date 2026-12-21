@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract the class ranking simulation tables into src/data/student_ranking.json
-(gitignored, ROM-derived).
+(committed source data, ROM-derived).
 
 _F_080CA5B0 (from the ranking screen set up by _F_080CA71C, called from the room
 state machine's rank and dorm evaluation, _F_080A0D80) fills the 150 scores the

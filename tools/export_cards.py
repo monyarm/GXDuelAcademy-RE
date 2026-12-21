@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Extract the full card database from original.gba into src/data/card.json
-(gitignored).  The output uses the historical schema (1200 entries, game
-card index order): passcode, ordinal, name, description, and semantic
+"""Extract the full card database from original.gba into the committed source
+file src/data/card.json.  The output uses the historical schema (1200 entries,
+game card index order): passcode, ordinal, name, description, and semantic
 stats unpacked from the packed stat word, plus the optional rule-table
-properties of tools/gxda/card_tables.py (cut cards: src/data/cut_cards.json).  Downstream generators consume
-this file like any other data file; edit it freely once you no longer
-need byte-identical rebuilds, and re-run this exporter for a vanilla reset.
+properties of tools/gxda/card_tables.py (cut cards: src/data/cut_cards.json).
+Downstream generators consume this file like any other data file; edit it
+freely (reset to vanilla with `make export-cards`, which passes --force).
+This explicit reset tool refuses to overwrite existing card.json/cut_cards.json
+unless --force is passed.
 
 ROM layout (bus addresses; see RE/tables.txt and RE/research/*.md):
   0x08F243CC  packed stat words   (1201 u32, dummy [0])
@@ -140,9 +142,15 @@ def extract() -> list:
 
 def main() -> int:
     out_path = paths.CARD_JSON
+    verify = len(sys.argv) > 2 and sys.argv[1] == '--verify'
+    if not verify and '--force' not in sys.argv and (
+            os.path.exists(out_path) or os.path.exists(card_tables.CUT_JSON)):
+        print('refusing to overwrite committed card data '
+              '(use `make export-cards` or --force)', file=sys.stderr)
+        return 1
     cards = extract()
 
-    if len(sys.argv) > 2 and sys.argv[1] == '--verify':
+    if verify:
         with open(sys.argv[2], encoding='utf-8') as f:
             ref = json.load(f)
 

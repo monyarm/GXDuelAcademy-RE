@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Extract the starter decks into gitignored src/data/decks/starter/*.ydk.
+"""Extract the starter decks into committed src/data/decks/starter/*.ydk
+(explicit reset tool; `make export-starter-decks` passes --force).
 
 ROM (file offsets): 0x17F451C four slots {u32 deck slot, u32 list, u32
 entries, u32 name string} read by _F_080E15CC (fills the player's deck

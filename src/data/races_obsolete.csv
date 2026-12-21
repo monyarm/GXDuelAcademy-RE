@@ -1,0 +1,25 @@
+en,current_key
+Dragon,dragon
+Spirit,
+Fiend,fiend
+Sea Serpent,sea-serpent
+Rock,rock
+Machine,machine
+Fish,fish
+Dinosaur,dinosaur
+Insect,insect
+Beast-Warrior,beast-warrior
+Plant,plant
+Aqua,aqua
+Warrior,warrior
+Winged Beast,winged-beast
+Fairy,fairy
+Spellcaster,spellcaster
+Thunder,thunder
+Reptile,reptile
+Ocean,
+Ancient,
+Vehicle,
+Flash,
+# Post-bios type list (consumer unknown). current_key maps
+# to races.csv; blank = obsolete/alternate name.

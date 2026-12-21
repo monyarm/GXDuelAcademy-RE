@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the rank evaluation messages into src/data/rank_texts.json (gitignored,
+"""Extract the rank evaluation messages into src/data/rank_texts.json (committed source data,
 ROM-derived): {"up": [...], "same": [...], "down": [...]}, the text-pool id shown for
 each new rank (0..13) when it rose, stayed the same or fell (rankAndDormEvaluationSm;
 0 = no message).

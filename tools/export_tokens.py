@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Extract token cards: src/data/tokens.json (ordinal, name, attribute,
-type, level, atk, def; layout in gxda/tokens.py) plus the art as
-src/png/cards/tokens/<name>.png (80x80) and
+"""Extract token cards: committed src/data/tokens.json (ordinal, name,
+attribute, type, level, atk, def; layout in gxda/tokens.py) plus the ROM-derived
+art as src/png/cards/tokens/<name>.png (80x80) and
 src/png/card_thumbs/tokens/<name>.png (32x32, slot 0 = '_dummy'); an
-unnamed token's files are ord_<ordinal>, all gitignored and ROM-derived.  Existing
-files are kept unless --force; --verify re-renders and compares."""
+unnamed token's files are ord_<ordinal>.  Existing files are kept unless
+--force; --verify re-renders and compares."""
 
 import json
 import os

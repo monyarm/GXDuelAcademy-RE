@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the deck-edit tutorial into src/data/tutorial.json (gitignored,
+"""Extract the deck-edit tutorial into src/data/tutorial.json (committed source data,
 ROM-derived): {"hand_positions", "scripts", "cards"}.
 
 ROM (file offsets):

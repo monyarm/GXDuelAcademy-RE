@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extract where each character stays into src/data/npc_schedules.json
-(gitignored, ROM-derived).
+(committed source data, ROM-derived).
 
 ROM: file 0x13F6020 (after the event scripts; _F_080CC45C), 98 rows of 36
 bytes: row r, byte c = the room code of character id c (0 = not placed;

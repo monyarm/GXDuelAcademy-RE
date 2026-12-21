@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the lesson topic table into src/data/lessons.json (gitignored,
+"""Extract the lesson topic table into src/data/lessons.json (committed source data,
 ROM-derived): [chapter, ...], each chapter a list of its topics' values.
 
 ROM: file 0x17FD6AC (lesson_chapter_start), u16 first topic of each of the

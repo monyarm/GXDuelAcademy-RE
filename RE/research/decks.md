@@ -137,7 +137,7 @@ names get `unnamed<index>`).  Roster slots without EN names:
 27/28/29 = Psycho Torrey & Lackey A/B (JP names only, see
 0x17F468C), 31 = 'dummy26' unused NPC slot, 39 = Pharaoh.
 
-## AI card groups (`src/data/ai_groups/*.jsonc`, one file per group)
+## AI card groups (`src/data/ai_groups/*.json`, one file per group)
 All groups parse as stride-8 records `{card; v; y; z}` where v/y/z are
 usually OTHER CARD ORDINALS - i.e. each entry maps a card to a set of
 related cards (authored order = AI priority; not sorted).  Files are
