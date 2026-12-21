@@ -628,6 +628,9 @@ $(STAMP_DIR)/string_headers.stamp: tools/format_string_header.py $(STRING_SOURCE
 $(STRING_HEADERS): $(STAMP_DIR)/string_headers.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
+# Pattern-rule prerequisites expand at parse time, before these header lists
+# are defined, so attach them explicitly here (fresh-clone C builds).
+$(C_S_FILES): | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
 $(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/events.py $(CHARACTERS_JSON) $(SHOP_JSON) $(CARD_JSON) \
                                  $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
