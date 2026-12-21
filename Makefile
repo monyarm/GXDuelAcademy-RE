@@ -54,7 +54,12 @@ CARD_PASSWORD_KEYS_S := $(GENERATED_ASM_DIR)/c/card_password_keys.s
 CARD_SORT_RANK_S := $(GENERATED_ASM_DIR)/c/card_sort_rank.s
 CHARACTERS_JSON  := $(DATA_DIR)/characters.json
 ROSTER_NAMES_C   := $(GENERATED_ASM_DIR)/include/cdata/roster_en_names.inc
-ROSTER_TABLES_S  := $(GENERATED_ASM_DIR)/roster_en_tables.S
+ROSTER_TABLES_C  := $(GENERATED_ASM_DIR)/c_src/roster_en_tables.c
+ROSTER_TABLES_S  := $(GENERATED_ASM_DIR)/c/roster_en_tables.s
+ROSTER_BIO_PTRS_C := $(GENERATED_ASM_DIR)/c_src/roster_en_bio_ptrs.c
+ROSTER_BIO_PTRS_S := $(GENERATED_ASM_DIR)/c/roster_en_bio_ptrs.s
+ROSTER_REPLY_PTRS_C := $(GENERATED_ASM_DIR)/c_src/roster_en_duel_reply_ptrs.c
+ROSTER_REPLY_PTRS_S := $(GENERATED_ASM_DIR)/c/roster_en_duel_reply_ptrs.s
 FORMAT_CHARACTERS := tools/format_characters.py
 DECKS_DIR        := $(DATA_DIR)/decks
 CHAR_DECKS_YDK   := $(wildcard $(DECKS_DIR)/duelist/*.ydk)
@@ -77,8 +82,10 @@ SYSTEM_STRING_C := $(GENERATED_ASM_DIR)/c_src/data/text/system_string.c
 SYSTEM_STRING_S := $(GENERATED_ASM_DIR)/c/data/text/system_string.s
 EXAM_QUESTIONS_C := $(GENERATED_ASM_DIR)/c_src/exam_questions.c
 EXAM_QUESTIONS_S := $(GENERATED_ASM_DIR)/c/exam_questions.s
-LOCATION_TITLE_S := $(GENERATED_ASM_DIR)/location_title_ptrs.S \
-                    $(GENERATED_ASM_DIR)/location_short_title_ptrs.S
+LOCATION_TITLE_C := $(GENERATED_ASM_DIR)/c_src/location_title_ptrs.c \
+                    $(GENERATED_ASM_DIR)/c_src/location_short_title_ptrs.c
+LOCATION_TITLE_S := $(GENERATED_ASM_DIR)/c/location_title_ptrs.s \
+                    $(GENERATED_ASM_DIR)/c/location_short_title_ptrs.s
 DUELIST_ART_S   := $(GENERATED_ASM_DIR)/duelist_art.S
 SOUND_ARCHIVE_S := $(GENERATED_ASM_DIR)/sound_archive.S
 SOUND_DIRECT_S := $(GENERATED_ASM_DIR)/sound_direct.S
@@ -448,8 +455,9 @@ $(STAMP_DIR)/format_location_titles.stamp: tools/format_location_titles.py tools
 	python3 tools/format_location_titles.py
 	@touch $@
 
-$(LOCATION_TITLE_S): $(STAMP_DIR)/format_location_titles.stamp
+$(LOCATION_TITLE_C): $(STAMP_DIR)/format_location_titles.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
+C_S_FILES += $(LOCATION_TITLE_S)
 
 $(DUELIST_ART_S): tools/format_duelists.py $(CHARACTERS_JSON) $(STAMP_DIR)/format_duelists.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
@@ -489,7 +497,8 @@ $(STAMP_DIR)/format_shop.stamp: $(SHOP_JSON) $(FORMAT_SHOP) $(CARD_JSON) tools/g
 $(SHOP_STRINGS_C) $(PACK_DATA_S) $(PACK_ART_S) $(GENERATED_ASM_DIR)/shop_string_offsets.S: $(STAMP_DIR)/format_shop.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-ROSTER_FILES := $(ROSTER_NAMES_C) $(ROSTER_TABLES_S) $(addprefix $(GENERATED_ASM_DIR)/include/cdata/,roster_en_bios.inc roster_en_duel_quotes.inc) $(addprefix $(GENERATED_ASM_DIR)/,roster_en_bio_ptrs.S roster_en_duel_reply_ptrs.S roster_en_duel_quote_table.S)
+ROSTER_FILES := $(ROSTER_NAMES_C) $(ROSTER_TABLES_C) $(ROSTER_BIO_PTRS_C) $(ROSTER_REPLY_PTRS_C) $(addprefix $(GENERATED_ASM_DIR)/include/cdata/,roster_en_bios.inc roster_en_duel_quotes.inc) $(addprefix $(GENERATED_ASM_DIR)/,roster_en_duel_quote_table.S)
+C_S_FILES += $(ROSTER_TABLES_S) $(ROSTER_BIO_PTRS_S) $(ROSTER_REPLY_PTRS_S)
 
 $(STAMP_DIR)/format_characters.stamp: $(CHARACTERS_JSON) $(DATA_DIR)/duel_quote_situations.jsonc $(FORMAT_CHARACTERS) tools/gxda/cdata.py tools/gxda/textcodec.py
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
