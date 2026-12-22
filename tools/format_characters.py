@@ -124,7 +124,7 @@ def generate_bios(characters: list) -> tuple[str, str]:
             t.render('format_characters.py'))
 
 
-def duel_replies_cdata(characters: list):
+def duel_replies_cdata(characters: list, region: str = None):
     """CData for the duel accept/decline replies plus the two pointer lists."""
     cd = cdata.CData()
     accept, decline = [], []
@@ -132,7 +132,8 @@ def duel_replies_cdata(characters: list):
     for i, c in enumerate(characters[:last + 1]):
         for key, table in (('duel_accept', accept), ('duel_decline', decline)):
             if key in c:
-                table += strtab.emit_strings(cd, f'char_{key}_{i}', [c[key]])
+                text = c.get(f'{key}_jp', c[key]) if region == 'jp' else c[key]
+                table += strtab.emit_strings(cd, f'char_{key}_{i}', [text], region)
             else:
                 table.append(0)
     return cd, accept, decline

@@ -44,6 +44,13 @@ JP_NAME_OFFSETS_OFF = paths.off(0x08F59EBC)   # 1201 u32 (dummy [0])
 JP_NAME_BASE_OFF = paths.off(0x08F5B180)      # F0-F2 glyph pairs, 00 00 end
 JP_NAME_POOL_SIZE = 0xF61184 - 0xF5B180
 
+# Japanese release card layout (file offsets; data shifted +0x2C190 from US)
+JP_CARD_NAMES_OFF = 0x0F25110
+JP_CARD_NAME_OFFSETS_OFF = 0x0F29D0C
+JP_CARD_DESCS_OFF = 0x0F3128C
+JP_CARD_DESC_OFFSETS_OFF = 0x0F56324
+JP_ROM_PATH = os.path.join(paths.ROMS_DIR, 'jp.gba')
+
 PASSWORD_DUMMY_KEY = 1376767222  # keys[0], unused by the game
 
 
@@ -94,7 +101,55 @@ def password_from_key(key: int, n: int) -> str:
     return ''.join(digits).lstrip('0') or '0'
 
 
-def extract() -> list:
+def _jp_string(jp: bytes, base: int, start: int, end: int) -> bytes:
+    """Read a NUL-terminated string from a JP pool slice."""
+    pos = jp.find(b'\x00', base + start, base + end)
+    if pos < 0:
+        pos = base + end
+    return jp[base + start:pos]
+
+
+def _offset_table(jp: bytes, table_off: int, count: int) -> list:
+    return [int.from_bytes(jp[table_off + i * 4:table_off + i * 4 + 4], 'little')
+            for i in range(count)]
+
+
+def attach_jp_fields(cards: list, jp_path: str = None) -> list:
+    """Attach Japanese-release localized card fields to US card entries.
+
+    Adds `name_jp` / `description_jp` (mixed ASCII/custom
+    glyph Unicode decoded through font_codes.json) for every card.  The JP
+    ROM's extra English tables are derived from the US fields by
+    format_cards.py using the `card_text_transforms` in src/data/regions.jsonc.
+    """
+    jp_path = jp_path or JP_ROM_PATH
+    if not os.path.exists(jp_path):
+        raise FileNotFoundError(f'JP ROM not found: {jp_path}')
+    jp = open(jp_path, 'rb').read()
+
+    name_offs = _offset_table(jp, JP_CARD_NAME_OFFSETS_OFF, NUM_CARDS + 1)
+    name_end = JP_CARD_NAME_OFFSETS_OFF - JP_CARD_NAMES_OFF
+    desc_offs = _offset_table(jp, JP_CARD_DESC_OFFSETS_OFF, NUM_CARDS + 1)
+    desc_end = JP_CARD_DESC_OFFSETS_OFF - JP_CARD_DESCS_OFF
+
+    for i, card in enumerate(cards, 1):
+        raw = _jp_string(jp, JP_CARD_NAMES_OFF, name_offs[i],
+                         name_offs[i + 1] if i < NUM_CARDS else name_end)
+        text = textcodec.decode_glyphs(raw)
+        if textcodec.encode_glyphs(text) != raw:
+            raise ValueError(f'JP localized name roundtrip failed for card {i}')
+        card['name_jp'] = text
+
+        raw = _jp_string(jp, JP_CARD_DESCS_OFF, desc_offs[i],
+                         desc_offs[i + 1] if i < NUM_CARDS else desc_end)
+        text = textcodec.decode_glyphs(raw)
+        if textcodec.encode_glyphs(text) != raw:
+            raise ValueError(f'JP localized description roundtrip failed for card {i}')
+        card['description_jp'] = text
+    return cards
+
+
+def extract(jp_path: str = None) -> list:
     data = rom.read(STATS_WORD_OFF, 4 * (NUM_CARDS + 1))
     name_offs = rom.read(NAME_OFFSETS_OFF, 4 * NUM_CARDS)
     desc_offs = rom.read(DESC_OFFSETS_OFF, 4 * (NUM_CARDS + 1))
@@ -133,25 +188,32 @@ def extract() -> list:
             'passcode': password_from_key(key, i),
             'ordinal': ordinal,
             'name': _read_cstring(name_pool, noff),
-            'name_jp': jp_name(i),
+            'name_jp_sort': jp_name(i),
             'description': _read_cstring(desc_pool, doff),
             'stats': unpack_stats(word),
         })
+    attach_jp_fields(cards, jp_path)
     return cards
 
 
 def main() -> int:
     out_path = paths.CARD_JSON
-    verify = len(sys.argv) > 2 and sys.argv[1] == '--verify'
-    if not verify and '--force' not in sys.argv and (
+    argv = sys.argv[1:]
+    jp_path = None
+    if '--jp-rom' in argv:
+        i = argv.index('--jp-rom')
+        jp_path = argv[i + 1]
+        del argv[i:i + 2]
+    verify = len(argv) > 1 and argv[0] == '--verify'
+    if not verify and '--force' not in argv and (
             os.path.exists(out_path) or os.path.exists(card_tables.CUT_JSON)):
         print('refusing to overwrite committed card data '
               '(use `make export-cards` or --force)', file=sys.stderr)
         return 1
-    cards = extract()
+    cards = extract(jp_path)
 
     if verify:
-        with open(sys.argv[2], encoding='utf-8') as f:
+        with open(argv[1], encoding='utf-8') as f:
             ref = json.load(f)
 
         from format_cards import pack_card_stats

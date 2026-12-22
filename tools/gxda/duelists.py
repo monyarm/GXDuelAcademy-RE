@@ -14,7 +14,7 @@ File offsets (bus - 0x08000000):
 import os
 import struct
 
-from gxda import paths, rom
+from gxda import paths, region_offsets, rom
 
 BMP_ROOT = 0x11F24DC
 PAL_ROOT = 0x1250780
@@ -23,33 +23,57 @@ BMP_SIZE = 4096
 PAL_SIZE = 128
 
 
-def _word(off: int) -> int:
-    return struct.unpack('<I', rom.read(off, 4))[0] - paths.ROM_BASE
+def _region():
+    return rom.current_region()
+
+
+def _offs():
+    return region_offsets.offsets_for(_region())
+
+
+def _u32_raw(off: int) -> int:
+    return struct.unpack('<I', rom.read_region(_region(), off, 4))[0]
+
+
+def bmp_root_offset() -> int:
+    return _offs().map_offset(BMP_ROOT)
+
+
+def pal_root_offset() -> int:
+    return _offs().map_offset(PAL_ROOT)
+
+
+def region_end_offset() -> int:
+    return _offs().map_offset(REGION_END)
 
 
 def num_portraits() -> int:
     """Root length: the first variant array starts right after it."""
-    n = (_word(BMP_ROOT) - BMP_ROOT) // 4
-    assert n == (_word(PAL_ROOT) - PAL_ROOT) // 4, 'root lengths differ'
+    br = bmp_root_offset()
+    n = (_u32_raw(br) - paths.ROM_BASE - br) // 4
+    assert n == (struct.unpack('<I', rom.read_region(_region(), pal_root_offset(), 4))[0]
+                 - paths.ROM_BASE - pal_root_offset()) // 4, 'root lengths differ'
     return n
 
 
 def num_variants() -> int:
     """Array length: the first bitmap starts right after the first array."""
-    first = _word(BMP_ROOT)
-    return (_word(first) - first) // 4
+    first = _u32_raw(bmp_root_offset()) - paths.ROM_BASE
+    return (_u32_raw(first) - paths.ROM_BASE - first) // 4
 
 
 def tables() -> tuple[list, list]:
     """(variant_ptrs, pal_ptrs): per slot, variant file offsets; palettes."""
+    region = _region()
     n, v = num_portraits(), num_variants()
-    br = struct.unpack(f'<{n}I', rom.read(BMP_ROOT, 4 * n))
-    pr = struct.unpack(f'<{n}I', rom.read(PAL_ROOT, 4 * n))
+    br_off, pr_off = bmp_root_offset(), pal_root_offset()
+    br = struct.unpack(f'<{n}I', rom.read_region(region, br_off, 4 * n))
+    pr = struct.unpack(f'<{n}I', rom.read_region(region, pr_off, 4 * n))
     variants = []
     for entry in br:
         off = entry - paths.ROM_BASE
         variants.append([p - paths.ROM_BASE
-                         for p in struct.unpack(f'<{v}I', rom.read(off, 4 * v))])
+                         for p in struct.unpack(f'<{v}I', rom.read_region(region, off, 4 * v))])
     pals = [p - paths.ROM_BASE for p in pr]
     return variants, pals
 

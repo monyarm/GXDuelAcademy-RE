@@ -47,6 +47,7 @@ RE/PreviousGames/repos/
 /src/png/duelists/*.gbapal
 /src/png/card_thumbs/*.png
 /src/png/card_thumbs/*.gbapal
+/src/png/regions/
 /src/audio/direct/
 /src/audio/samples/
 /src/audio/music/
@@ -56,8 +57,11 @@ RE/PreviousGames/repos/
 /src/data/demo_duels.json
 /src/data/exam.json
 /src/data/help_texts.json
+/src/data/regions/jp/*.json
+!/src/data/regions/jp/layout.json
 /src/data/events/
 /src/data/text_pool.json
+/src/data/text_pool_jp.json
 /src/png/font/
 /src/png/card_rotation/
 /src/png/icons/*/

@@ -31,7 +31,7 @@ import os
 import struct
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROM_PATH = os.path.join(BASE, 'original.gba')
+ROM_PATH = os.path.join(BASE, 'roms', 'us.gba')
 CARD_JSON = os.path.join(BASE, 'src', 'data', 'card.json')
 OUT_DIR = os.path.join(BASE, 'src', 'data', 'decks')
 

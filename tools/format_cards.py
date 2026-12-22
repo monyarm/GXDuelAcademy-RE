@@ -20,6 +20,7 @@ constant, then cards 1..1200).
 import json
 import re
 import os
+import unicodedata
 
 from gxda import cards as _cards, cdata, paths, textcodec, types as _types
 from gxda.slug import unique_slugs
@@ -112,15 +113,108 @@ def sort_key(name: str) -> str:
     return re.sub(r'[^a-z0-9 .]', '', name.lower())
 
 
+# Kana-collation normalization used for the JP card_sort_rank table.  The
+# original table sorts each card by its kana reading (card.json "name_jp_sort"):
+# katakana folded to hiragana, dakuten ignored, small kana treated as large,
+# long-vowel marks expanded to the previous vowel, and fullwidth ASCII
+# letters/digits read aloud as Japanese letter/number names.  Reproduces the
+# JP ROM's first rank table exactly.
+_JP_SMALL_KANA = {
+    'ぁ': 'あ', 'ぃ': 'い', 'ぅ': 'う', 'ぇ': 'え', 'ぉ': 'お',
+    'っ': 'つ', 'ゃ': 'や', 'ゅ': 'ゆ', 'ょ': 'よ', 'ゎ': 'わ',
+}
+_JP_LETTER_NAMES = {
+    'Ａ': 'え', 'Ｂ': 'ひ', 'Ｃ': 'し', 'Ｄ': 'て\uE000', 'Ｅ': 'い',
+    'Ｆ': 'ふ', 'Ｇ': 'し', 'Ｈ': 'えいち', 'Ｉ': 'あい', 'Ｊ': 'しえ',
+    'Ｋ': 'け', 'Ｌ': 'える', 'Ｍ': 'えむ', 'Ｎ': 'えぬ', 'Ｏ': 'お',
+    'Ｐ': 'ひ', 'Ｑ': 'きゆ', 'Ｒ': 'える', 'Ｓ': 'えす',
+    'Ｔ': 'て\uE000', 'Ｕ': 'ゆう', 'Ｖ': 'ひ', 'Ｗ': 'たふりゆ',
+    'Ｘ': 'えつくす', 'Ｙ': 'わい', 'Ｚ': 'せつと',
+}
+_JP_DIGIT_NAMES = {
+    '０': 'ぜろ', '１': 'いち', '２': 'に', '３': 'さん', '４': 'よん',
+    '５': 'こ', '６': 'ろく', '７': 'なな', '８': 'はち', '９': 'きゆう',
+}
+_JP_VU_NAMES = {'ァ': 'は', 'ィ': 'ひ', 'ェ': 'へ', 'ォ': 'ほ'}
+_JP_VOWELS = {}
+for _row, _vowel in (
+        ('あかさたなはまやらわ', 'あ'), ('いきしちにひみり', 'い'),
+        ('うくすつぬふむゆる', 'う'), ('えけせてねへめれ', 'え'),
+        ('おこそとのほもよろを', 'お')):
+    for _ch in _row:
+        _JP_VOWELS[_ch] = _vowel
+
+
+def _jp_reading_key(reading: str) -> str:
+    """Collation key for one card's kana reading (see _JP_LETTER_NAMES)."""
+    text = unicodedata.normalize('NFD', _expand_jp_reading(reading))
+    out = []
+    for ch in text:
+        if ch == '\uE000':
+            out.append('ぃ')
+            continue
+        if ch in ('\u3099', '\u309a'):
+            continue
+        code = ord(ch)
+        if 0x30a1 <= code <= 0x30f6:
+            ch = chr(code - 0x60)
+            code = ord(ch)
+        if ch == 'ー':
+            if out:
+                out.append(_JP_VOWELS.get(out[-1], out[-1]))
+            continue
+        if ch in _JP_SMALL_KANA:
+            ch = _JP_SMALL_KANA[ch]
+            code = ord(ch)
+        if 0x3041 <= code <= 0x3093 or (ch.isascii() and ch.isalnum()):
+            out.append(ch)
+    return ''.join(out)
+
+
+def _expand_jp_reading(reading: str) -> str:
+    out = []
+    i = 0
+    while i < len(reading):
+        ch = reading[i]
+        if ch == 'ヴ' and i + 1 < len(reading) and reading[i + 1] in _JP_VU_NAMES:
+            out.append(_JP_VU_NAMES[reading[i + 1]])
+            i += 2
+        elif ch == 'ヴ':
+            out.append('ふ')
+            i += 1
+        elif ch in _JP_LETTER_NAMES:
+            out.append(_JP_LETTER_NAMES[ch])
+            i += 1
+        elif ch in _JP_DIGIT_NAMES:
+            out.append(_JP_DIGIT_NAMES[ch])
+            i += 1
+        else:
+            out.append(ch)
+            i += 1
+    return ''.join(out)
+
+
+def _rank_table(names: list, key) -> list:
+    order = sorted(range(len(names)), key=lambda i: (key(names[i]), i))
+    rank = [0] * len(names)
+    for r, i in enumerate(order):
+        rank[i] = r
+    return rank
+
+
 def write_card_sort_rank(cards: list, path: str) -> None:
     """Emit the alphabetical rank of every card (file offset 0xF59558;
     _F_080B70B0 compares two cards by it).  Ties keep card order."""
-    order = sorted(range(len(cards)), key=lambda i: (sort_key(cards[i]['name']), i))
-    rank = [0] * len(cards)
-    for r, i in enumerate(order):
-        rank[i] = r
-    cd = cdata.CData().label('card_sort_rank').hwords16([0xFFFF] + rank + [0])
-    write_c_data(path, 'format_cards.py', cd)
+    def build(region):
+        if region != 'jp':
+            ranks = _rank_table([c['name'] for c in cards], sort_key)
+            return cdata.CData().label('card_sort_rank').hwords16([0xFFFF] + ranks + [0])
+        readings = [textcodec.decode_glyphs(textcodec.encode_jp(c['name_jp_sort'])) for c in cards]
+        en_names = _cards.transformed_card_texts(cards, 'name', 'jp')
+        cd = cdata.CData().label('card_sort_rank')
+        cd.hwords16([0xFFFF] + _rank_table(readings, _jp_reading_key) + [0])
+        return cd.label('card_sort_rank_en').hwords16([0xFFFF] + _rank_table(en_names, sort_key) + [0])
+    write_c_data(path, 'format_cards.py', build)
 
 
 # In-game password system (CARD_PASSWORD_KEYS table at file offset 0x7A8F88,
@@ -173,21 +267,37 @@ def _make_slugs(cards: list, prefix: str) -> list[str]:
     return slugs
 
 
-def write_c_data(path: str, tool: str, data: cdata.CData) -> None:
+def write_c_data(path: str, tool: str, data) -> None:
+    """data: a CData, or a region -> CData builder (cdata.render_regions)."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as f:
-        f.write(data.render(tool))
+        f.write(cdata.render_regions(data, tool) if callable(data) else data.render(tool))
+
+
+def _string_table(pool: str, offsets: str, slugs: list, texts: list, region: str) -> cdata.CData:
+    """A string pool and its offset table; JP tables start with an entry for card 0."""
+    cd = cdata.CData().label(pool).bytes([0, 0])
+    for slug, text in zip(slugs, texts):
+        cd.label(slug).text(text, region)
+    cd.balign(4 if region == 'jp' else 8).label(offsets)
+    base = cd.label_offset(pool)
+    return cd.words32([0] * (region == 'jp') + [cd.label_offset(slug) - base for slug in slugs])
+
+
+def _write_card_texts(cards: list, path: str, field: str, stem: str, pool: str) -> None:
+    """JP has the Japanese texts (`<field>_jp`) and behind them a second, English table."""
+    def build(region):
+        slugs = _make_slugs(cards, f'card_{stem}')
+        if region != 'jp':
+            return _string_table(pool, f'card_{stem}_offsets', slugs, [c[field] for c in cards], region)
+        cd = _string_table(pool, f'card_{stem}_offsets', slugs, [c[f'{field}_jp'] for c in cards], 'jp')
+        return cd.append(_string_table(f'{pool}_en', f'card_{stem}_offsets_en', _make_slugs(cards, f'card_{stem}_en'),
+                                       _cards.transformed_card_texts(cards, field, 'jp'), 'jp'))
+    write_c_data(path, 'format_cards.py', build)
 
 
 def write_names(cards: list, path: str) -> None:
-    slugs = _make_slugs(cards, 'card_name')
-    cd = cdata.CData().label('card_names').bytes([0, 0])
-    for slug, card in zip(slugs, cards):
-        cd.label(slug).asciz_text(card['name']).balign(2)
-    cd.balign(8).label('card_name_offsets')
-    base = cd.label_offset('card_names')
-    cd.words32(cd.label_offset(slug) - base for slug in slugs)
-    write_c_data(path, 'format_cards.py', cd)
+    _write_card_texts(cards, path, 'name', 'name', 'card_names')
 
 
 def write_names_jp(cards: list, path: str) -> None:
@@ -195,7 +305,7 @@ def write_names_jp(cards: list, path: str) -> None:
     slugs = _make_slugs(cards, 'card_name_jp')
     strings = cdata.CData().label('card_names_jp').hwords16([0])
     for slug, card in zip(slugs, cards):
-        strings.label(slug).bytes(textcodec.encode_jp(card['name_jp'])).hwords16([0])
+        strings.label(slug).bytes(textcodec.encode_jp(card['name_jp_sort'])).hwords16([0])
     base = strings.label_offset('card_names_jp')
     cd = cdata.CData().label('card_name_offsets_jp').words32([0])
     cd.words32(strings.label_offset(slug) - base for slug in slugs)
@@ -204,31 +314,30 @@ def write_names_jp(cards: list, path: str) -> None:
 
 
 def write_descriptions(cards: list, path: str) -> None:
-    slugs = _make_slugs(cards, 'card_desc')
-    cd = cdata.CData().label('card_descriptions').bytes([0, 0])
-    for slug, card in zip(slugs, cards):
-        cd.label(slug).asciz_text(card['description']).balign(2)
-    cd.balign(8).label('card_desc_offsets')
-    base = cd.label_offset('card_descriptions')
-    cd.words32(cd.label_offset(slug) - base for slug in slugs)
-    write_c_data(path, 'format_cards.py', cd)
+    _write_card_texts(cards, path, 'description', 'desc', 'card_descriptions')
 
 
 def write_card_art(cards: list, pal_label: str, pal_path: str, bmp_label: str,
-                   bmp_path: str, subdir: str = 'cards') -> None:
+                   bmp_path: str, subdir: str = 'cards', region: str = None) -> None:
     """Emit the card artwork region as raw binary data (one symbol per file).
 
     The ROM stores 1201 fixed-stride slots starting at file 0x7AA24C
     (palettes) followed by the bitmaps at 0x7CFACC; slot 0 is a dummy.
     The raw bins are derived from src/png/<subdir>/<stem>.png by
     tools/pngtobin (see tools/export_card_art.py).  No alignment: the
-    region stays byte-contiguous.
+    region stays byte-contiguous.  With a region, its own bins
+    (tmp/gfx/regions/<region>/) stand in where it has them.
     """
+    gfx = os.path.join(paths.ROOT, 'tmp', 'gfx')
+
+    def art(name):
+        own = os.path.join(gfx, 'regions', region or '', subdir, name)
+        return own if region and os.path.exists(own) else os.path.join(gfx, subdir, name)
     stems = _cards.art_file_stems(cards)
     for path, ext in ((pal_path, '.gbapal'), (bmp_path, '.8bpp')):
         with open(path, 'wb') as out:
             for stem in stems:
-                with open(os.path.join(paths.ROOT, 'tmp', 'gfx', subdir, stem + ext), 'rb') as f:
+                with open(art(stem + ext), 'rb') as f:
                     out.write(f.read())
 
 

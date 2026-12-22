@@ -98,7 +98,7 @@ def scan_file(path, rom_size, intervals, seen):
         line = strip_comments(line)
         m = INCBIN_RE.search(line)
         if m:
-            if m.group(1) == 'original.gba':
+            if m.group(1) in ('original.gba', 'roms/us.gba'):
                 args = [a.strip() for a in m.group(2).split(',') if a.strip()]
                 off = eval_expr(args[0])
                 assert off is not None, line

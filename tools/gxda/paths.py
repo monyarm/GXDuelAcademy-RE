@@ -11,7 +11,8 @@ GENERATED_DIR = os.path.join(ROOT, 'tmp', 'generated')
 # C headers generated from ROM-derived data (card_types.h): not committed, on the C include path
 GENERATED_INCLUDE_DIR = os.path.join(GENERATED_DIR, 'include')
 EXTRACT_DIR = os.path.join(ROOT, 'extract')
-ROM_PATH = os.path.join(ROOT, 'original.gba')
+ROMS_DIR = os.path.join(ROOT, 'roms')
+ROM_PATH = os.path.join(ROMS_DIR, 'us.gba')
 
 LINKER_SCRIPT = os.path.join(SRC_DIR, 'linker.ld')   # the ROM's objects in order
 CARD_JSON = os.path.join(DATA_DIR, 'card.json')

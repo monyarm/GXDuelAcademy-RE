@@ -424,10 +424,12 @@ def main():
     # ---- event-id -> script-offset table (rom 0x17E4288) ----
     ev_path = os.path.join(DECKS_DIR, 'event_ids.jsonc')
     ids = jsonc.load_jsonc(ev_path)
-    tl = ['deck_event_ids:\n']
-    for eid, off in ids:
-        tl.append(f'    .word 0x{int(eid, 16):08X}, 0x{int(off, 16):08X}\n')
-    emit(0x17E4288, tl)
+
+    def event_ids(region):      # [event id, US offset, JP offset]
+        return ['deck_event_ids:\n'] + [
+            f'    .word 0x{int(item[0], 16):08X}, 0x{int(item[-1 if region == "jp" else 1], 16):08X}\n' for item in ids]
+    EVENT_IDS_OFF = 0x17E4288
+    emit(EVENT_IDS_OFF, event_ids('us'))
 
     # ---- generic pool table ----
     tl = ['deck_pool_table:\n']
@@ -549,9 +551,9 @@ def main():
     assert len(events_blocks) == len(events)
     out_s = render(events_blocks, STORY_SPAN_START, STORY_SPAN_END)
     out_s2 = render(story2_blocks, STORY2_SPAN_START, STORY2_SPAN_END)
-    out = render(blocks, SPAN_START, SPAN_END)
 
-    asmout.write_file(OUT_PATH, out.render('format_decks.py'))
+    asmout.write_file(OUT_PATH, cdata.render_regions(
+        lambda region: render({**blocks, EVENT_IDS_OFF: event_ids(region)}, SPAN_START, SPAN_END), 'format_decks.py'))
     asmout.write_file(OUT_STORY_PATH, out_s.render('format_decks.py'))
     asmout.write_file(OUT_STORY2_PATH, out_s2.render('format_decks.py'))
     print(f'Generated {OUT_PATH}: {len(blocks)} blocks, span '

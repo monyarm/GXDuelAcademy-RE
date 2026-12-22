@@ -10,15 +10,19 @@ import struct
 from gxda import paths, rom, textcodec
 
 
-def read_string(bus: int) -> str:
+def read_string(bus: int, raw: bool = False, glyphs: bool = False) -> str:
     off = paths.off(bus)
-    data = rom.read(off, 0x400)
-    return textcodec.decode(data[:data.index(b'\0')])
+    if raw:
+        data = rom.read_region(rom.current_region(), off, 0x400)
+    else:
+        data = rom.read(off, 0x400)
+    raw_s = data[:data.index(b'\0')]
+    return textcodec.decode_glyphs(raw_s) if glyphs else textcodec.decode(raw_s)
 
 
 def read_table(offset: int, count: int) -> list[str]:
     ptrs = struct.unpack(f'<{count}I', rom.read(offset, 4 * count))
-    return [read_string(p) for p in ptrs]
+    return [read_string(p, raw=True) for p in ptrs]
 
 
 def join_lines(text) -> str:
@@ -31,15 +35,15 @@ def split_lines(text: str):
     return text.split('#n') if '#n' in text else text
 
 
-def emit_strings(w, prefix: str, strings: list) -> list[str]:
+def emit_strings(w, prefix: str, strings: list, region: str = None) -> list[str]:
     """Emit labeled `.asciz` strings (str or list of lines); returns the labels."""
     labels = []
+    region = region or rom.current_region()
     for i, s in enumerate(map(join_lines, strings)):
         labels.append(f'{prefix}_{i}')
         w.label(labels[-1])
-        if hasattr(w, 'asciz_text'):
-            w.asciz_text(s)
-            w.balign(2)
+        if hasattr(w, 'text'):
+            w.text(s, region)
         else:
             w.raw(f'    .asciz "{textcodec.gas_asciz(s)}"')
             w.raw("    .balign 2")

@@ -48,27 +48,25 @@ def _block_bytes(archive: sound.SoundArchive, idx: int) -> bytes:
 
 def emit(out_path: str) -> None:
     archive = sound.SoundArchive()
-    table_off = sound.ARCHIVE_VADDR - paths.ROM_BASE
     n_words = archive.num_entries
-    ptrs = struct.unpack(f'<{n_words}I',
-                         rom.read(table_off, 4 * n_words))
+    ptrs = archive.ptrs
     assert all(0x08000000 <= p < 0x0A000000 for p in ptrs)
 
     data = bytearray(b'\0' * (4 * n_words))
     symbols = [('sound_archive_ptr_table', 0)]
     relocs = [(4 * i, f'sound_entry_{i:03d}', 0) for i in range(n_words)]
 
-    output_pos = table_off + 4 * n_words
+    output_pos = 4 * n_words
     source_pos = output_pos
+    archive_len = archive.length
     BLOCK_DIR.mkdir(parents=True, exist_ok=True)
     for i, p in enumerate(ptrs):
-        off = p - paths.ROM_BASE
-        original_end = (ptrs[i + 1] if i + 1 < n_words
-                        else sound.ARCHIVE_END + paths.ROM_BASE) - paths.ROM_BASE
+        off = p - archive.vaddr
+        original_end = (ptrs[i + 1] - archive.vaddr if i + 1 < n_words else archive_len)
         assert off >= source_pos, hex(off)
         if off > source_pos:
             gap = off - source_pos
-            data.extend(rom.read(source_pos, gap))
+            data.extend(rom.read_raw(archive.start + source_pos, gap))
             output_pos += gap
         source_pos = off
         original = archive.get_entry_data(i)
@@ -82,14 +80,14 @@ def emit(out_path: str) -> None:
         source_pos = off + len(original)
         if original_end > source_pos:
             gap = original_end - source_pos
-            data.extend(rom.read(source_pos, gap))
+            data.extend(rom.read_raw(archive.start + source_pos, gap))
             output_pos += gap
             source_pos = original_end
-    if output_pos < sound.ARCHIVE_END:
-        data.extend(b'\0' * (sound.ARCHIVE_END - output_pos))
+    if output_pos < archive_len:
+        data.extend(b'\0' * (archive_len - output_pos))
     else:
-        assert output_pos == sound.ARCHIVE_END, 'sound archive overflow'
-    assert len(data) == sound.ARCHIVE_END - table_off
+        assert output_pos == archive_len, 'sound archive overflow'
+    assert len(data) == archive_len
     elfobj.write(out_path, bytes(data), symbols, relocs)
 
 

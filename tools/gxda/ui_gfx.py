@@ -5,12 +5,12 @@ import os
 
 import struct
 
-from gxda import jsonc, paths, rom
+from gxda import jsonc, paths, region_offsets, rom
 
 REGISTRY = os.path.join(paths.DATA_DIR, 'ui_gfx.jsonc')
 
 
-def load() -> dict:
+def load(region=None) -> dict:
     """asset -> dict(dir, label, tiles, sizes, size, width, palettes,
     pal_at, own_palettes, pal_labels, image, layout, group).
     tiles = file offsets of the sheet's parts (one, or several sheets of
@@ -36,12 +36,40 @@ def load() -> dict:
     (fnmatch): [[tile x, tile y, width, height], ...]}: the copies of the
     matching palettes show only those tiles (what the game draws with that
     palette); other copies show the whole sheet."""
+    from gxda import rom
+    region = region or rom.current_region()
     raw = jsonc.load_jsonc(REGISTRY)
+    offs = region_offsets.offsets_for(region)
+    if region:
+        cfg = jsonc.load_jsonc(os.path.join(paths.DATA_DIR, 'regions.jsonc'))
+        for name, over in cfg.get(region, {}).get('ui_gfx_structure', {}).items():
+            if name in raw:
+                raw[name] = dict(raw[name], **over)
+    if not offs.identity:
+        def mapped(v):
+            if isinstance(v, list):
+                return [hex(offs.map_offset(int(x, 16))) for x in v]
+            return hex(offs.map_offset(int(v, 16)))
+        for name, d in list(raw.items()):
+            d = dict(d)
+            if 'size' in d and 'tiles' in d:
+                # derive tile sizes from the US object spans (whole 32-byte tiles)
+                options = d['tiles'] if isinstance(d['tiles'], list) else [d['tiles']]
+                us_sizes = d['size'] if isinstance(d['size'], list) else [d['size']] * len(options)
+                us_tiles = [int(x, 16) for x in options]
+                sizes = []
+                for t, z in zip(us_tiles, us_sizes):
+                    sizes.append(hex(offs.object_size(t, int(z, 16)) // 32 * 32))
+                d['size'] = sizes if isinstance(d['size'], list) else sizes[0]
+            for key in ('tiles', 'palettes', 'view_palettes', 'layout', 'tiles_table', 'layouts_table'):
+                if key in d and d[key] is not None:
+                    d[key] = mapped(d[key])
+            raw[name] = d
     out = {}
     for name, d in raw.items():
         pf = d.get('palettes_from', '')
         src = raw[pf.split('/')[0]] if pf else d
-        group = _group(d) if 'tiles_table' in d else None
+        group = _group(d, region) if 'tiles_table' in d else None
         if group:
             d = dict(d, tiles=hex(group['start']), size=hex(group['end'] - group['start']))
         parts = [int(t, 16) for t in (d['tiles'] if isinstance(d['tiles'], list) else [d['tiles']])]
@@ -99,14 +127,14 @@ def ld_objects() -> list:
     return out
 
 
-def full_size(image: str) -> tuple[int, int]:
+def full_size(image: str, region=None) -> tuple[int, int]:
     """Pixel size of a sheet image before trimming (see "trim")."""
-    d = next(d for d in load().values() if d['image'] == image)
+    d = next(d for d in load(region).values() if d['image'] == image)
     row = 32 * d['width']
     return 8 * d['width'] * len(d['tiles']), -(-d['size'] // row) * 8 * len(d['pal_labels'])
 
 
-def _group(d: dict) -> dict:
+def _group(d: dict, region=None) -> dict:
     """A table pair: "layouts_table" (null, then one layout pointer per
     entry, followed by the layouts) and "tiles_table" (null, then each
     layout's tile pointer, followed by one shared tile block).  Each tile
@@ -115,17 +143,20 @@ def _group(d: dict) -> dict:
     from gxda import sprites
     lt, tt = int(d['layouts_table'], 16), int(d['tiles_table'], 16)
 
+    def read(off, size):
+        return rom.read_region(region, off, size) if region else rom.read(off, size)
+
     def ptrs(table):
-        first = struct.unpack('<I', rom.read(table + 4, 4))[0] - paths.ROM_BASE
+        first = struct.unpack('<I', read(table + 4, 4))[0] - paths.ROM_BASE
         n = (first - table) // 4 - 1
-        return [p - paths.ROM_BASE for p in struct.unpack(f'<{n}I', rom.read(table + 4, 4 * n))]
+        return [p - paths.ROM_BASE for p in struct.unpack(f'<{n}I', read(table + 4, 4 * n))]
     lays, tiles = ptrs(lt), ptrs(tt)
     assert len(lays) == len(tiles), f'{lt:#x}: {len(lays)} layouts, {len(tiles)} tile pointers'
     row, start = 32 * d['width'], tiles[0]
     end, out = start, []
     for lp, tp in zip(lays, tiles):
         assert (tp - start) % row == 0 and tp >= start, f'tile pointer {tp:#x} not on a row of {start:#x}'
-        lay = sprites.parse(lp)
+        lay = sprites.parse(lp, region=region)
         rows = max(o['tile'][1] + int(o['size'].split('x')[1]) // 8 for f in lay['frames'] for o in f)
         end = max(end, tp + rows * row)
         out.append(dict(layout=lp, size=lay['size'], row=(tp - start) // row))
@@ -182,7 +213,7 @@ def unstack(tiles8: bytes, n: int, where: str) -> bytes:
     return bytes(out[j] | out[j + 1] << 4 for j in range(0, k, 2))
 
 
-def layout_palettes(d: dict) -> dict:
+def layout_palettes(d: dict, region=None) -> dict:
     """(tile column, row) -> palettes the sprite layouts draw that sheet tile
     with (pieces without their own palette use palette 0)."""
     from gxda import sprites
@@ -190,7 +221,7 @@ def layout_palettes(d: dict) -> dict:
         [(g['layout'], g['row']) for g in (d['group']['layouts'] if d['group'] else [])]
     use = {}
     for off, rows in lays:
-        for f in shift_rows(sprites.parse(off), rows)['frames']:
+        for f in shift_rows(sprites.parse(off, region=region), rows)['frames']:
             for o in f:
                 w, h = (int(v) // 8 for v in o['size'].split('x'))
                 for dy in range(h):

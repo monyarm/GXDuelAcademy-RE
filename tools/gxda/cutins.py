@@ -13,7 +13,7 @@ Characters are characters.json ids 1..N in table order.
 
 import struct
 
-from gxda import characters, paths, rom, slug, sprites
+from gxda import characters, paths, region_offsets, rom, slug, sprites
 
 TILES, PALETTES, LAYOUTS = 0x114D17C, 0x118D1E0, 0x118DA04
 BLOCK = 0x4000          # 16x16 8bpp tiles
@@ -21,13 +21,21 @@ PAL_SIZE = 256
 BLOCKS = 2              # per character
 
 
+def _region_offs():
+    region = rom.current_region()
+    return region, region_offsets.offsets_for(region)
+
+
 def _ptrs(at: int, n: int) -> list[int]:
-    return [p - paths.ROM_BASE for p in struct.unpack(f'<{n}I', rom.read(at, 4 * n))]
+    region, _ = _region_offs()
+    return [p - paths.ROM_BASE for p in struct.unpack(f'<{n}I', rom.read_region(region, at, 4 * n))]
 
 
 def count() -> int:
-    first = _ptrs(TILES + 4, 1)[0]
-    return (first - TILES) // 4 - 1
+    _, offs = _region_offs()
+    tiles = offs.map_offset(TILES)
+    first = _ptrs(tiles + 4, 1)[0]
+    return (first - tiles) // 4 - 1
 
 
 def load() -> list[dict]:
@@ -36,8 +44,9 @@ def load() -> list[dict]:
     chars = characters.load()
     stems = slug.unique_slugs([chars[i + 1].get('en') or f'cutin_{i + 1}' for i in range(n)],
                               strip_escapes=True, fallback='cutin')
+    _, offs = _region_offs()
     out = []
-    for i, (t, p, l) in enumerate(zip(_ptrs(TILES + 4, n), _ptrs(PALETTES + 4, n), _ptrs(LAYOUTS + 4, n))):
+    for i, (t, p, l) in enumerate(zip(_ptrs(offs.map_offset(TILES) + 4, n), _ptrs(offs.map_offset(PALETTES) + 4, n), _ptrs(offs.map_offset(LAYOUTS) + 4, n))):
         out.append(dict(stem=stems[i], tiles=_ptrs(t, BLOCKS), pal=p, layouts=_ptrs(l, BLOCKS)))
     return out
 

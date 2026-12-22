@@ -12,7 +12,7 @@ import struct
 import wave
 from pathlib import Path
 
-from gxda import paths, rom
+from gxda import paths, region_offsets, rom
 
 ARCHIVE_VADDR = 0x081EE230
 ARCHIVE_END = 0x5E66C0  # file offset
@@ -23,8 +23,12 @@ class SoundArchive:
     """The sample archive at bus 0x081EE230."""
 
     def __init__(self):
-        self.raw = rom.read(ARCHIVE_VADDR - paths.ROM_BASE,
-                            ARCHIVE_END - (ARCHIVE_VADDR - paths.ROM_BASE))
+        region = rom.current_region()
+        offs = region_offsets.offsets_for(region)
+        self.start = offs.map_offset(ARCHIVE_VADDR - paths.ROM_BASE)
+        self.vaddr = paths.ROM_BASE + self.start
+        self.length = offs.map_offset(ARCHIVE_END) - self.start
+        self.raw = rom.read_region(region, self.start, self.length)
         self.ptrs = []
         while paths.ROM_BASE <= (p := struct.unpack_from('<I', self.raw, 4 * len(self.ptrs))[0]) < 0x0A000000:
             self.ptrs.append(p)
@@ -34,11 +38,11 @@ class SoundArchive:
         return len(self.ptrs)
 
     def _entry_offset(self, idx):
-        return self.ptrs[idx] - ARCHIVE_VADDR
+        return self.ptrs[idx] - self.vaddr
 
     def _entry_end_offset(self, idx):
         if idx + 1 < len(self.ptrs):
-            return self.ptrs[idx + 1] - ARCHIVE_VADDR
+            return self.ptrs[idx + 1] - self.vaddr
         return len(self.raw)
 
     def get_entry_data(self, idx):
@@ -88,10 +92,12 @@ DIRECT_HEAD = (0x800, 0xFFFFFFFF)
 
 def direct_samples() -> list[bytes]:
     """Signed PCM payload of each direct sample, in table order."""
+    region = rom.current_region()
     ptrs = struct.unpack(f'<{DIRECT_COUNT}I', rom.read(DIRECT_TABLE, 4 * DIRECT_COUNT))
     out = []
     for p in ptrs:
-        rate, n, loop = struct.unpack('<3I', rom.read(p - paths.ROM_BASE, 12))
+        off = p - paths.ROM_BASE
+        rate, n, loop = struct.unpack('<3I', rom.read_region(region, off, 12))
         assert (rate, loop) == DIRECT_HEAD, hex(p)
-        out.append(rom.read(p - paths.ROM_BASE + 12, n))
+        out.append(rom.read_region(region, off + 12, n))
     return out

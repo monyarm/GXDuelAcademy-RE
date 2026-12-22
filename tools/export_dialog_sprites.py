@@ -46,20 +46,21 @@ def main() -> int:
     for im in ds.images(d):
         base = os.path.join(DIR, im['stem'])
         if force or fresh(base, '.png'):
-            render(base, rom.read(im['body'], ds.BODY) + rom.read(im['face'], ds.FACE),
-                   rom.read(im['pal'], ds.PAL_SIZE), 128, transparent=True)
+            region = rom.current_region()
+            render(base, rom.read_region(region, im['body'], ds.BODY) + rom.read_region(region, im['face'], ds.FACE),
+                   rom.read_region(region, im['pal'], ds.PAL_SIZE), 128, transparent=True)
             n += 1
     for off, name in d['pal_names'].items():
         base = os.path.join(DIR, 'palettes', name)
         if force or fresh(base, '.png'):
-            render(base, SWATCH, rom.read(off, ds.PAL_SIZE), 16)
+            render(base, SWATCH, rom.read_region(rom.current_region(), off, ds.PAL_SIZE), 16)
             n += 1
     for lf in ds.layout_files(d):
         base = os.path.join(DIR, lf['stem'])
         if not force and not fresh(base, '.sprites', '.anim'):
             continue
         lay = sprites.parse(lf['layout'])
-        assert sprites.pack(lay) == rom.read(lf['layout'], lay.pop('size')), lf['stem']
+        assert sprites.pack(lay) == rom.read_region(rom.current_region(), lf['layout'], lay.pop('size')), lf['stem']
         for ext, text in zip(('.sprites', '.anim'), sprites.to_darkfunction(
                 lay, lf['image'], 128, 120, os.path.basename(base) + '.sprites')):
             with open(base + ext, 'w') as f:

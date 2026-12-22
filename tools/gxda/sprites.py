@@ -46,9 +46,10 @@ def _obj(raw: tuple) -> dict:
     return o
 
 
-def parse(off: int, size: int = 0x10000) -> dict:
+def parse(off: int, size: int = 0x10000, region=None) -> dict:
     """Layout at file offset `off` as an editable dict (+ 'size' in bytes)."""
-    data = rom.read(off, size)
+    region = region or rom.current_region()
+    data = rom.read_region(region, off, size)
     hdr = struct.unpack_from('<4I', data, 0)
     assert hdr[2] == hdr[3] == 0, f'0x{off:X}: layouts with their own palette/tiles not handled yet'
     frames, anims, end = [], [], 0

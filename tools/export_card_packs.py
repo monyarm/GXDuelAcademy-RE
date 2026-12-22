@@ -36,7 +36,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import paths, pngio, rom, shop as shop_db  # noqa: E402
+from gxda import paths, pngio, region_offsets, rom, shop as shop_db  # noqa: E402
 
 NUM_PACK_SLOTS = shop_db.NUM_PACK_SLOTS
 PAL_SIZE = 96              # 48 colors x BGR555
@@ -65,8 +65,9 @@ def _pointers(table: int) -> list:
 
 def _render(index: int, name: str, out_dir: str, subdir: str) -> None:
     table, pal_base, bmp_size, width = SETS[subdir]
-    pal = rom.read(pal_base + index * PAL_SIZE, PAL_SIZE)
-    bmp = rom.read(_pointers(table)[index] - paths.ROM_BASE, bmp_size)
+    region = rom.current_region()
+    pal = rom.read_region(region, region_offsets.offsets_for(region).map_offset(pal_base) + index * PAL_SIZE, PAL_SIZE)
+    bmp = rom.read_region(region, _pointers(table)[index] - paths.ROM_BASE, bmp_size)
     bin_path = os.path.join(out_dir, f'{name}.bin')
     pal_path = os.path.join(out_dir, f'{name}.gbapal')
     with open(bin_path, 'wb') as f:

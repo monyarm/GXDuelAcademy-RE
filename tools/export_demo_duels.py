@@ -52,7 +52,7 @@ def extract() -> dict:
             else:
                 sp, ex, z, p, c1, c2 = struct.unpack('<BBHIHH', rom.read(a, 12))
                 assert z == 0
-                r = {'speaker': who[sp], 'text': strtab.split_lines(strtab.read_string(p))}
+                r = {'speaker': who[sp], 'text': strtab.split_lines(strtab.read_string(p, raw=True, glyphs=True))}
                 if ex:
                     r['expression'] = ex
                 if c1 or c2:

@@ -8,16 +8,17 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cdata, events, paths  # noqa: E402
+from gxda import asmout, cdata, events, paths, rom  # noqa: E402
 
 import export_events  # noqa: E402
 
 
 def main() -> int:
-    export_events.main()                    # re-extract when the folder is missing
+    region = rom.current_region()
+    export_events.export_region(region)     # re-extract when the folder is missing
     spec, en = events.registry(), events.enums()
     evs = []
-    for path in sorted(glob.glob(os.path.join(events.DIR, '*.evt'))):
+    for path in sorted(glob.glob(os.path.join(events.directory(region), '*.evt'))):
         with open(path, encoding='utf-8') as f:
             evs.append(events.parse(f.read(), spec, en, path))
     start = {}

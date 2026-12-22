@@ -59,18 +59,21 @@ def main() -> int:
     src, out = sys.argv[1], sys.argv[2]
     with open(src, encoding='utf-8') as f:
         data = json.load(f)
-    cd = cdata.CData()
-    for entry in data['entries']:
-        if 'include' in entry:
-            cd.append(build_includes(entry['include']))
-        elif 'c_snippet' in entry:
-            emit_snippet(cd, entry['c_snippet'])
-        else:
-            cdata.emit_entry(cd, entry)
+
+    def build(region):
+        cd = cdata.CData()
+        for entry in data['entries']:
+            if 'include' in entry:
+                cd.append(build_includes(entry['include']))
+            elif 'c_snippet' in entry:
+                emit_snippet(cd, entry['c_snippet'])
+            else:
+                cdata.emit_entry(cd, entry, region)
+        return cd
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w', encoding='utf-8') as f:
         stem = os.path.splitext(os.path.basename(out))[0]
-        f.write(cd.render('format_data_file.py', anon_name=f'cdata_prefix_{stem}'))
+        f.write(cdata.render_regions(build, 'format_data_file.py', anon_name=f'cdata_prefix_{stem}'))
     return 0
 
 

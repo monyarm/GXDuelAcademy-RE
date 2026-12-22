@@ -65,19 +65,22 @@ def emit_snippet(cd: cdata.CData, rel: str) -> None:
 def main() -> int:
     with open(INPUT, encoding='utf-8') as f:
         data = json.load(f)
-    cd = cdata.CData()
-    for entry in data['entries']:
-        if 'include' in entry:
-            owner = entry['include']
-            assert owner in INCLUDES, f'unknown debug_strings include {owner}'
-            cd.append(INCLUDES[owner]())
-        elif 'c_snippet' in entry:
-            emit_snippet(cd, entry['c_snippet'])
-        else:
-            cdata.emit_entry(cd, entry)
+
+    def build(region):
+        cd = cdata.CData()
+        for entry in data['entries']:
+            if 'include' in entry:
+                owner = entry['include']
+                assert owner in INCLUDES, f'unknown debug_strings include {owner}'
+                cd.append(INCLUDES[owner]())
+            elif 'c_snippet' in entry:
+                emit_snippet(cd, entry['c_snippet'])
+            else:
+                cdata.emit_entry(cd, entry, region)
+        return cd
     os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
     with open(OUTPUT, 'w', encoding='utf-8') as f:
-        f.write(cd.render('format_debug_strings.py'))
+        f.write(cdata.render_regions(build, 'format_debug_strings.py'))
     print(f'Generated {OUTPUT}')
     return 0
 

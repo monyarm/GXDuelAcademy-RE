@@ -27,7 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cards, cdata, paths, pngio, rom  # noqa: E402
+from gxda import asmout, cards, cdata, paths, pngio, region_offsets, rom  # noqa: E402
 from gxda.scenes import rgb  # noqa: E402
 
 DESIGNS, PALETTES, MAPS = 0x10BDE20, 0x11049D0, 0x1104C7C
@@ -35,14 +35,24 @@ COLS, ROWS = 30, 20
 DIR = os.path.join(paths.PNG_DIR, 'duel_fields')
 
 
-def _w(off: int) -> int:
+def _region():
+    region = rom.current_region()
+    return region, region_offsets.offsets_for(region)
+
+
+def _w(off: int, raw: bool = False) -> int:
+    region, _ = _region()
+    if raw:
+        return struct.unpack('<I', rom.read_region(region, off, 4))[0]
     return struct.unpack('<I', rom.read(off, 4))[0]
 
 
 def designs() -> list[str]:
     names = ['_none'] + [c['name'] for c in cards.load() if c['stats'].get('type') == 'Field']
-    first = _w(DESIGNS) - paths.ROM_BASE
-    assert len(names) == (first - DESIGNS) // 4, 'field spell count does not match the ROM table'
+    _, offs = _region()
+    designs_off = offs.map_offset(DESIGNS)
+    first = _w(designs_off, raw=True) - paths.ROM_BASE
+    assert len(names) == (first - designs_off) // 4, 'field spell count does not match the ROM table'
     return names
 
 
@@ -52,7 +62,9 @@ LAYOUTS = 3
 
 def maps() -> list[list[int]]:
     if not os.path.exists(MAPS_JSON):
-        ms = [list(struct.unpack(f'<{COLS * ROWS}H', rom.read(_w(MAPS + 4 * v) - paths.ROM_BASE, 2 * COLS * ROWS)))
+        region, offs = _region()
+        maps_off = offs.map_offset(MAPS)
+        ms = [list(struct.unpack(f'<{COLS * ROWS}H', rom.read_region(region, _w(maps_off + 4 * v, raw=True) - paths.ROM_BASE, 2 * COLS * ROWS)))
               for v in range(LAYOUTS)]
         os.makedirs(DIR, exist_ok=True)
         with open(MAPS_JSON, 'w', encoding='utf-8') as f:
@@ -67,17 +79,20 @@ def _cell(e: int, tile: bytes, x: int, y: int) -> int:
 
 
 def export(force: bool) -> None:
+    region, offs = _region()
+    designs_off = offs.map_offset(DESIGNS)
+    palettes_off = offs.map_offset(PALETTES)
     ms = maps()
     for d, name in enumerate(designs()):
-        rec = _w(DESIGNS + 4 * d) - paths.ROM_BASE
-        pal = struct.unpack('<16H', rom.read(_w(PALETTES + 4 * d) - paths.ROM_BASE, 32))
+        rec = _w(designs_off + 4 * d, raw=True) - paths.ROM_BASE
+        pal = struct.unpack('<16H', rom.read_region(region, _w(palettes_off + 4 * d, raw=True) - paths.ROM_BASE, 32))
         os.makedirs(os.path.join(DIR, name), exist_ok=True)
         for v, m in enumerate(ms):
             png = os.path.join(DIR, name, f'{v}.png')
             if not force and os.path.exists(png):
                 continue
             n = max(e & 0x3FF for e in m)
-            block = rom.read(_w(rec + 4 * v) - paths.ROM_BASE, 32 * n)
+            block = rom.read_region(region, _w(rec + 4 * v, raw=True) - paths.ROM_BASE, 32 * n)
             tiles = [block[32 * k:32 * k + 32] for k in range(n)]
             px = bytearray(COLS * 8 * ROWS * 8)
             for i, e in enumerate(m):

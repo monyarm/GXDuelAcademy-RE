@@ -22,18 +22,35 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cdata, jsonc, paths, pngio, rom  # noqa: E402
+from gxda import asmout, cdata, jsonc, paths, pngio, region_offsets, rom  # noqa: E402
 from gxda.scenes import rgb  # noqa: E402
 
-TILES, MAPS, PALS, END = 0x142CA90, 0x142CAFC, 0x142CB54, 0x1430BE0
+US_LAYOUT = (0x142CA90, 0x142CAFC, 0x142CB54, 0x1430BE0)
+REGION = None
+OUT_REGION = None
+TILES, MAPS, PALS, END = US_LAYOUT
 DIR = os.path.join(paths.PNG_DIR, 'exam_ui')
 LAYOUT = os.path.join(DIR, 'layout.json')
+
+
+def configure(region=None):
+    global REGION, OUT_REGION, TILES, MAPS, PALS, END, DIR, LAYOUT
+    OUT_REGION = region
+    REGION = region or rom.current_region()
+    offs = region_offsets.offsets_for(REGION)
+    TILES, MAPS, PALS, END = (offs.map_offset(o) for o in US_LAYOUT)
+    DIR = os.path.join(paths.PNG_DIR, 'regions', OUT_REGION, 'exam_ui') if OUT_REGION else os.path.join(paths.PNG_DIR, 'exam_ui')
+    LAYOUT = os.path.join(DIR, 'layout.json')
+
+
+def _read(off, size):
+    return rom.read_region(REGION, off, size)
 REGISTRY = os.path.join(paths.DATA_DIR, 'exam_ui.jsonc')
 GRAY = [(17 * i,) * 3 for i in range(16)]
 
 
 def _w(off: int) -> int:
-    return struct.unpack('<I', rom.read(off, 4))[0]
+    return struct.unpack('<I', _read(off, 4))[0]
 
 
 def _table(start: int, end: int) -> list[int]:
@@ -115,11 +132,11 @@ def export(force: bool) -> None:
         bpp = sh.get('bpp', 4)
         pal = []
         for p in sh['palettes']:
-            pal += struct.unpack(f"<{objs[p]['size'] // 2}H", rom.read(objs[p]['offset'], objs[p]['size']))
+            pal += struct.unpack(f"<{objs[p]['size'] // 2}H", _read(objs[p]['offset'], objs[p]['size']))
         xs, wt, ht = _geometry(objs, sh)
         px = bytearray(64 * wt * ht)
         for k, (o, w) in enumerate(zip(sh['parts'], sh['widths'])):
-            data = rom.read(objs[o]['offset'] + 4 * objs[o]['header'], objs[o]['size'])
+            data = _read(objs[o]['offset'] + 4 * objs[o]['header'], objs[o]['size'])
             base, ts = _palette_base(sh, objs, k), 8 * bpp
             assert len(data) % (ts * w) == 0, f"{sh['name']}: piece {k} is not {w} tiles wide"
             for t in range(len(data) // ts):
@@ -180,7 +197,7 @@ def fmt() -> None:
             [f'(u32){x}' for x in labels], labels)
     for i, o in enumerate(objs):
         if o['kind'] == 'maps':
-            label[i], data[i] = f'exam_ui_map_{i}', rom.read(o['offset'] + 4, o['size'])
+            label[i], data[i] = f'exam_ui_map_{i}', _read(o['offset'] + 4, o['size'])
         assert len(data[i]) == o['size'], (label[i], len(data[i]), o['size'])
         w.label(label[i])
         if o['header']:
@@ -188,12 +205,15 @@ def fmt() -> None:
         w.bytes(data[i])
         if o['align16']:
             w.balign(16)
-    asmout.write_file(paths.generated('c_src/exam_ui.c'),
+    asmout.write_file(paths.generated(os.path.join('regions', OUT_REGION, 'c_src/exam_ui.c') if OUT_REGION else 'c_src/exam_ui.c'),
                       w.render('exam_ui.py'))
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == 'export':
+    a = sys.argv[1:]
+    reg = a[a.index('--region') + 1] if '--region' in a else None
+    configure(reg)
+    if 'export' in sys.argv:
         export('--force' in sys.argv)
     else:
         fmt()

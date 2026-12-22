@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import asmout, cdata, font, paths, textcodec  # noqa: E402
+from gxda import asmout, cdata, font, paths, region_offsets, rom, textcodec  # noqa: E402
 
 OUT = paths.generated('font.S')
 
@@ -32,7 +32,8 @@ def main() -> int:
     cd.label('font_codes').hwords16(codes + [0])
     cd.label('font_glyph_count').words32([n])
     fonts = font.fonts()
-    pos = font.COUNT + 4
+    offs = region_offsets.offsets_for(rom.current_region())
+    pos = offs.map_offset(font.COUNT) + 4
     for name, (base, w, h) in sorted(fonts.items(), key=lambda kv: kv[1][0]):
         k = n if name.startswith('font') else font.HALF_GLYPHS
         rows = font.png_to_rows(os.path.join(paths.PNG_DIR, 'font', f'{name}.png'), w, h, k)
@@ -47,7 +48,7 @@ def main() -> int:
         cd.label(f'{name}_glyphs').bytes(data)
         pos += 2 * (k + name.startswith('font')) + 2 * h * k
         assert pos == base + 2 * h * k, name
-    assert pos == font.END
+    assert pos == offs.map_offset(font.END)
     asmout.write_file(paths.generated('c_src/font.c'),
                       cd.render('format_font.py'))
     desc = cdata.CData()

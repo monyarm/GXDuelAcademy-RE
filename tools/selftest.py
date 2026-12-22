@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import archetypes, card_tables, cards, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, rom, slug, sprites, textcodec  # noqa: E402
+from gxda import archetypes, card_tables, cards, cdata, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, slug, sprites, textcodec  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
 
@@ -775,6 +775,52 @@ class TestArchetypes(unittest.TestCase):
 
 
 @unittest.skipUnless(os.path.exists(paths.ROM_PATH), 'needs the original ROM')
+class TestRegionObjects(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.put('src/asm/func/plain.S', 'Plain:\n    bx lr\n')
+        self.put('src/c/plain.c', '#include "plain.h"\n')
+        self.put('src/include/plain.h', '#include "plain.h"\n')
+
+    def put(self, path, text):
+        path = os.path.join(self.tmp.name, path)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w') as f:
+            f.write(text)
+
+    def overrides(self, region, *objects):
+        return regions.overrides(region, ['func/plain', 'c/plain', *objects], self.tmp.name)
+
+    def test_shared_source_mentions_the_region(self):
+        self.put('src/asm/func/a.S', '.ifdef REGION_JP\n.endif\n')
+        self.put('src/c/b.c', '#include "outer.h"\n')
+        self.put('src/include/outer.h', '#include "inner.h"\n')
+        self.put('tmp/generated/include/inner.h', '#ifdef REGION_JP\n#endif\n')
+        self.put('tmp/generated/c_src/c.c', '#if defined(REGION_JP)\n#endif\n')
+        objects = ('func/a', 'c/b', 'c/c')
+        self.assertEqual(self.overrides('jp', *objects), list(objects))
+        self.assertEqual(self.overrides('eu', *objects), [])
+        self.assertEqual(self.overrides('us', *objects), [])
+
+    def test_region_has_a_source_of_its_own(self):
+        self.put('src/asm/regions/jp/func/plain.S', '')
+        self.put('tmp/generated/regions/jp/c_src/plain.c', '')
+        self.assertEqual(self.overrides('jp'), ['func/plain', 'c/plain'])
+
+    def test_region_has_a_binary_of_its_own(self):
+        self.put('tmp/generated/regions/eu/art.bin', '')
+        self.assertEqual(self.overrides('eu', 'art'), ['art'])
+        self.assertEqual(self.overrides('jp', 'art'), [])
+
+
+class TestRegionData(unittest.TestCase):
+    def test_entry_fields_fall_back_to_the_base(self):
+        entry = {'words': [1], 'words_jp': [2]}
+        self.assertEqual(cdata.region_entry(entry, 'jp'), {'words': [2]})
+        self.assertEqual(cdata.region_entry(entry, 'eu'), {'words': [1]})
+
+
 class TestRelatedCards(unittest.TestCase):
     def test_extract_and_emit_round_trip(self):
         want = cards.load()

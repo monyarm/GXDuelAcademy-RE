@@ -42,8 +42,9 @@ def _dir():
 
 
 def _render(name: str, bmp_off: int, pal_off: int, out_dir: str) -> None:
-    pal = rom.read(pal_off, duelists.PAL_SIZE)
-    bmp = rom.read(bmp_off, duelists.BMP_SIZE)
+    region = rom.current_region()
+    pal = rom.read_region(region, pal_off, duelists.PAL_SIZE)
+    bmp = rom.read_region(region, bmp_off, duelists.BMP_SIZE)
     bin_path = os.path.join(out_dir, f'{name}.bin')
     pal_path = os.path.join(out_dir, f'{name}.gbapal')
     with open(bin_path, 'wb') as f:

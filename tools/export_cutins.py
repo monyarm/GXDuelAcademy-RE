@@ -26,9 +26,9 @@ def main() -> int:
         base = os.path.join(DIR, c['stem'])
         if force or not (os.path.exists(base + '.png')):
             with open(base + '.bin', 'wb') as f:
-                f.write(cutins.sheet([rom.read(t, cutins.BLOCK) for t in c['tiles']]))
+                f.write(cutins.sheet([rom.read_region(rom.current_region(), t, cutins.BLOCK) for t in c['tiles']]))
             with open(base + '.gbapal', 'wb') as f:
-                f.write(rom.read(c['pal'], cutins.PAL_SIZE))
+                f.write(rom.read_region(rom.current_region(), c['pal'], cutins.PAL_SIZE))
             subprocess.run([BINTOPNG, base + '.bin', str(128 * cutins.BLOCKS), '8'], cwd=paths.ROOT, check=True)
             os.unlink(base + '.bin')
             os.unlink(base + '.gbapal')
@@ -39,7 +39,7 @@ def main() -> int:
             if not force and os.path.exists(lb + '.sprites') and os.path.exists(lb + '.anim'):
                 continue
             lay = sprites.parse(off)
-            assert sprites.pack(lay) == rom.read(off, lay.pop('size')), lb
+            assert sprites.pack(lay) == rom.read_region(rom.current_region(), off, lay.pop('size')), lb
             for ext, text in zip(('.sprites', '.anim'), sprites.to_darkfunction(
                     cutins.shift_cols(lay, 16 * k), c['stem'] + '.png', 128 * cutins.BLOCKS, 128,
                     f'{c["stem"]}_{k}.sprites')):

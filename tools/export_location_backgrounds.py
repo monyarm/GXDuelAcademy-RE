@@ -19,12 +19,13 @@ from gxda import location_bgs as lb, locations, paths, rom, scenes  # noqa: E402
 
 
 def scene(t: int, p: int, m: int) -> dict:
-    n = struct.unpack('<I', rom.read(t, 4))[0] // 32
-    tiles = [bytes(32)] + [rom.read(t + 4 + 32 * i, 32) for i in range(n)]
+    region = rom.current_region()
+    n = struct.unpack('<I', rom.read_region(region, t, 4))[0] // 32
+    tiles = [bytes(32)] + [rom.read_region(region, t + 4 + 32 * i, 32) for i in range(n)]
     n_pal = lb.blob_size('palette', p) // 2
-    pal = list(struct.unpack(f'<{n_pal}H', rom.read(p, 2 * n_pal)))
-    assert struct.unpack('<I', rom.read(m, 4))[0] == 0x800
-    cells = struct.unpack('<1024H', rom.read(m + 4, 0x800))
+    pal = list(struct.unpack(f'<{n_pal}H', rom.read_region(region, p, 2 * n_pal)))
+    assert struct.unpack('<I', rom.read_region(region, m, 4))[0] == 0x800
+    cells = struct.unpack('<1024H', rom.read_region(region, m + 4, 0x800))
     pairs = [[(c // 32) << 8 | c % 32, d] for c, d in enumerate(cells)]
     return {'pal': pal, 'tiles': tiles, 'pairs': pairs}
 

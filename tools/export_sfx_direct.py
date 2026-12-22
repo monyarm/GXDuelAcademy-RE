@@ -31,13 +31,16 @@ def track(sample: int, volume: int) -> bytes:
 
 
 def extract() -> list:
-    first = struct.unpack('<I', rom.read(TABLE + 4 * SLOT, 4))[0] - paths.ROM_BASE
+    region = rom.current_region()
+    offs = __import__('gxda.region_offsets', fromlist=['']).offsets_for(region)
+    table_off = offs.map_offset(TABLE)
+    first = struct.unpack('<I', rom.read_region(region, table_off + 4 * SLOT, 4))[0] - paths.ROM_BASE
     out = []
-    for k in range((first - TABLE) // RECORD):
-        rec = rom.read(TABLE + RECORD * k, RECORD)
+    for k in range((first - table_off) // RECORD):
+        rec = rom.read_region(region, table_off + RECORD * k, RECORD)
         ptrs = struct.unpack_from('<8I', rec)
         assert ptrs[SLOT] - paths.ROM_BASE == first + TRACK * k and not any(ptrs[:SLOT] + ptrs[SLOT + 1:]), k
-        t = rom.read(first + TRACK * k, TRACK)
+        t = rom.read_region(region, first + TRACK * k, TRACK)
         assert t == track(t[2], t[4]), k
         out.append({'sample': t[2], 'volume': t[4], 'params': list(rec[32:])})
     return out

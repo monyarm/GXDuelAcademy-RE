@@ -14,7 +14,7 @@ symbol alias; no bytes are duplicated.
 
 import re
 
-from gxda import textcodec
+from gxda import rom, textcodec
 
 _IDENT = re.compile(r'^[A-Za-z_]\w*$')
 
@@ -127,6 +127,14 @@ class CData:
     def asciz_text(self, text: str) -> 'CData':
         """Append a mixed string encoded to Shift-JIS plus its NUL terminator."""
         return self.asciz_bytes(textcodec.encode(text, terminator=False))
+
+    def glyphs(self, text: str) -> 'CData':
+        """Append a JP game-glyph string, its NUL and the padding to 2 bytes."""
+        return self.asciz_bytes(textcodec.encode_glyphs(text)).balign(2)
+
+    def text(self, text: str, region: str) -> 'CData':
+        """Append a string in the region's encoding, padded to 2 bytes."""
+        return self.glyphs(text) if region == 'jp' else self.asciz_text(text).balign(2)
 
     def asciz_raw(self, raw: str) -> 'CData':
         """Append a GAS `.asciz` string body (already escaped) plus its NUL."""
@@ -321,8 +329,37 @@ def _format_bytes(data: bytes) -> list:
     return out
 
 
-def emit_entry(cd: CData, entry: dict) -> None:
+def region_branches(source) -> str:
+    """C text of source(region) for every region: one plain body where all regions agree,
+    else a REGION_<R> branch for each region that differs from US.
+    A JP base ROM extracts JP text into the shared files, so only JP is built then."""
+    if rom.base_region() == 'jp':
+        return source('jp')
+    base = source('us')
+    out, word = '', '#if'
+    for region in ('jp', 'eu'):
+        text = source(region)
+        if text != base:
+            out += f'{word} defined(REGION_{region.upper()})\n{text}'
+            word = '#elif'
+    return f'{out}#else\n{base}#endif\n' if out else base
+
+
+def render_regions(build, tool: str, **render_args) -> str:
+    """region_branches of build(region) -> CData."""
+    return region_branches(lambda region: build(region).render(tool, **render_args))
+
+
+def region_entry(entry: dict, region: str) -> dict:
+    """The entry as `region` sees it: its `<form>_<region>` keys replace the base forms
+    (an entry with only region forms is empty elsewhere)."""
+    own = {k[:-3]: v for k, v in entry.items() if k.endswith(f'_{region}')}
+    return own or {k: v for k, v in entry.items() if not k.endswith(('_jp', '_eu'))}
+
+
+def emit_entry(cd: CData, entry: dict, region: str = 'us') -> None:
     """Emit one ordered data entry from a JSON source (shared schema)."""
+    entry = region_entry(entry, region)
     keys = set(entry) - {'comment'}
     skip = {'comment'}
     if 'include' in keys or 'c_snippet' in keys:
@@ -342,6 +379,9 @@ def emit_entry(cd: CData, entry: dict) -> None:
     elif key == 'sjis':
         cd.bytes(preprocessor_sjis_bytes(value))
         cd.balign(2)
+    elif key == 'glyphs':
+        for text in [value] if isinstance(value, str) else value:
+            cd.glyphs(text)
     elif key == 'ascii':
         cd.ascii_raw(value)
     elif key == 'sjis_codes':

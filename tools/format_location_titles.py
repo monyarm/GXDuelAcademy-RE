@@ -10,20 +10,23 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gxda import cdata, locations, paths  # noqa: E402
 
 
-def title_cdata():
-    """CData for the location title strings in ROM order."""
+def title_cdata(region: str = 'us'):
+    """CData for the location title strings in ROM order (JP names: `names_jp`)."""
     data = locations.load_data()
     rows = locations.load()
     areas = locations.area_titles(data)
+    jp_names = data.get('names_jp', {}) if region == 'jp' else {}
     cd = cdata.CData()
+
+    def title(label, name):
+        cd.label(label).text(jp_names.get(name, name), region)
     for i, area in enumerate(areas):
-        cd.label(f'location_area_{i}').asciz_text(area).balign(2)
+        title(f'location_area_{i}', area)
     for row in rows[1:]:
-        cd.label(f'location_title_{row["code"]:02d}').asciz_text(row['name']).balign(2)
+        title(f'location_title_{row["code"]:02d}', row['name'])
     for short in locations.physical_short_titles(data):
-        label = short.lower().replace(' ', '_')
-        cd.label(f'location_short_{label}').asciz_text(short).balign(2)
-    cd.label('location_title_zane').asciz_text(data['extras']['zane_room']).balign(2)
+        title(f'location_short_{short.lower().replace(" ", "_")}', short)
+    title('location_title_zane', data['extras']['zane_room'])
     return cd
 
 

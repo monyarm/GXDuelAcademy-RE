@@ -16,7 +16,7 @@ PCM samples have root key 60 = their recorded rate (note index 0).
 
 import struct
 
-from gxda import paths, rom
+from gxda import paths, region_offsets, rom
 
 MIXER_HZ = 21024                 # rate field 4096 = 21024 Hz (mixer table 0x5EF640, entry 0)
 ARCHIVE, DIRECT = 0x1EE230, 0xF2D50
@@ -52,17 +52,20 @@ def _table(at: int) -> list[int]:
 
 def samples(table: int) -> list[dict]:
     """[dict(rate (Hz), data (signed 8-bit), loop (sample index or None))]."""
+    region = rom.current_region()
     out = []
     for off in _table(table):
-        rate, length, loop = struct.unpack('<IIi', rom.read(off, 12))
-        out.append(dict(rate=round(rate * MIXER_HZ / 4096), data=rom.read(off + 12, length & 0x7FFFFFFF),
+        rate, length, loop = struct.unpack('<IIi', rom.read_region(region, off, 12))
+        out.append(dict(rate=round(rate * MIXER_HZ / 4096),
+                        data=rom.read_region(region, off + 12, length & 0x7FFFFFFF),
                         loop=loop if 0 <= loop < length else None))
     return out
 
 
 def song_count() -> int:
     lo, hi = struct.unpack('<HH', rom.read(SONGS, 4))
-    return ((lo | hi << 16) - paths.ROM_BASE - SONGS) // SONG_SIZE
+    songs_off = region_offsets.offsets_for(rom.current_region()).map_offset(SONGS)
+    return ((lo | hi << 16) - paths.ROM_BASE - songs_off) // SONG_SIZE
 
 
 def song(n: int) -> tuple[int, list[int]]:

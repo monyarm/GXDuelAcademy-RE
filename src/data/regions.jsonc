@@ -1,0 +1,488 @@
+{
+  "us": {
+    "title": "YUGIOHGXDA",
+    "game_code": "BYGE",
+    "maker": "A4",
+    "revision": 0,
+    "symbol_aliases": {
+      "card_name_offsets_lookup": "card_name_offsets - 4",
+      "card_desc_offsets_lookup": "card_desc_offsets - 4",
+      "token_records_lookup": "token_records",
+      "token_names_lookup": "token_names"
+    }
+  },
+  "eu": {
+    "title": "YUGIOHGXDA",
+    "game_code": "BYGP",
+    "maker": "A4",
+    "revision": 0,
+    "symbol_aliases": {
+      "card_name_offsets_lookup": "card_name_offsets - 4",
+      "card_desc_offsets_lookup": "card_desc_offsets - 4",
+      "token_records_lookup": "token_records",
+      "token_names_lookup": "token_names"
+    }
+  },
+  "jp": {
+    "title": "YUGIOHDMGX",
+    "game_code": "BYGJ",
+    "maker": "A4",
+    "revision": 0,
+    "gap_overrides": {
+      "0x1A8": "0x1AC"
+    },
+    "align_overrides": {
+      "data_09400000.ld": 4,
+      "data_09600000.ld": 4
+    },
+    "align_before": {
+      "c/decks": 4
+    },
+    "pad_before": {
+      "c/credits_tables": 4,
+      "rom_filler": 4
+    },
+    "symbol_aliases": {
+      "card_name_offsets_lookup": "card_name_offsets",
+      "card_desc_offsets_lookup": "card_desc_offsets",
+      "token_records_lookup": "token_records_jp",
+      "token_names_lookup": "token_names_jp"
+    },
+    "ui_gfx_structure": {
+      "lr_buttons": {
+        "width": 2
+      }
+    },
+    "card_text_transforms": {
+      "name": {
+        "246": [
+          [
+            "replace",
+            "#",
+            "＃"
+          ]
+        ],
+        "483": [
+          [
+            "replace",
+            "#",
+            "＃"
+          ]
+        ],
+        "485": [
+          [
+            "replace",
+            "#",
+            "＃"
+          ]
+        ],
+        "489": [
+          [
+            "replace",
+            "#",
+            "＃"
+          ]
+        ],
+        "1200": [
+          [
+            "replace",
+            "Elemental Hero",
+            "E-Hero"
+          ]
+        ]
+      },
+      "description": {
+        "11": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "21": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "25": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "28": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "36": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "41": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "44": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "53": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "56": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "69": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "75": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "83": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "85": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "86": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "88": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "97": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "104": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "164": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "166": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "167": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "170": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "172": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "181": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "189": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "193": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "196": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "201": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "202": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "204": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "206": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "207": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "213": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "214": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "219": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "223": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "224": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "228": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "233": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "235": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "241": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "252": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "253": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "256": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "260": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "266": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "267": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "268": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "274": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "313": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "319": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "334": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "346": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "359": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "501": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "529": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "589": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "745": [
+          [
+            "replace",
+            "@5\"Polymerization\"@7",
+            "Polymerization"
+          ]
+        ],
+        "747": [
+          [
+            "replace",
+            "@5\"Polymerization\"@7",
+            "Polymerization"
+          ]
+        ],
+        "774": [
+          [
+            "replace",
+            "@5\"Polymerization\"@7",
+            "Polymerization"
+          ]
+        ],
+        "775": [
+          [
+            "replace",
+            "@5\"Polymerization\"@7",
+            "Polymerization"
+          ]
+        ],
+        "955": [
+          [
+            "replace",
+            "Inflict",
+            "Infict"
+          ]
+        ],
+        "986": [
+          [
+            "replace",
+            "@5\"7\"@700",
+            "700"
+          ]
+        ],
+        "999": [
+          [
+            "set",
+            "When @5\"Pyramid of Light\"@7 is on the field, this card is guided by the Hierarchic Text. This card cannot attack during the turn that it is Summoned. Inflict damage to your opponent's Life Points equal to half of the @4ATK@7 of a Defense Position monster destroyed by this monster, and increase the @4ATK@7 of this monster by an amount equal to the @4ATK@7 of the destroyed monster."
+          ]
+        ],
+        "1000": [
+          [
+            "set",
+            "When @5\"Pyramid of Light\"@7 is on the field, this card is guided by the Hierarchic Text. This card cannot attack during the turn that it is Summoned. Destroy a monster that cannot answer the Riddle of Wisdom, and increase the @4ATK@7 of this monster by an amount equal to the @4ATK@7 of the destroyed monster."
+          ]
+        ],
+        "1001": [
+          [
+            "set",
+            "When both \"@7Androsphinx\"@7 and \"@7Gynosphinx\"@7 are destroyed at the same time, pay 1000 Life Points to Special Summon this card. Also, when this card is Special Summoned, you can pay 1000 Life Points to increase the @4ATK@7 of this card by an amount equal to the @4ATK@7 of all monsters in your Graveyard. This effect lasts until the end of your next turn."
+          ]
+        ],
+        "1019": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "1020": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "1037": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "1073": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "1145": [
+          [
+            "slice_from",
+            "Send "
+          ]
+        ],
+        "1155": [
+          [
+            "strip_name_markup"
+          ]
+        ],
+        "1156": [
+          [
+            "replace",
+            "\"@71 Warrior-Type monster\"@7",
+            "1 Warrior-Type monster"
+          ]
+        ],
+        "1200": [
+          [
+            "replace",
+            " + ",
+            " and "
+          ],
+          [
+            "replace",
+            " This monster cannot be Special Summoned except by Fusion Summon.",
+            " can only be summoned with a Fusion Summon."
+          ]
+        ]
+      }
+    }
+  }
+}

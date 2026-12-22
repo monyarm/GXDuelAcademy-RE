@@ -33,9 +33,8 @@ def _slug(en: str) -> str:
     return en.lower().replace(' ', '_').replace('-', '_')
 
 
-# Sentinel entries in the main table point at an empty string inside an
-# unrelated raw incbin (file offset 0x17D5F3C); referenced absolutely.
-SENTINEL = 0x097D5F3C
+# Sentinel entries in the main table point at an empty string: this label + 2.
+SENTINEL = 'L_0817D5F3A'
 
 
 def _asset(icon: str, ext: str) -> bytes:
@@ -138,10 +137,9 @@ def emit_ptr_table_main(t) -> str:
         + [f'subtype_name_{s["key"].replace("-", "_")}' for s in t.subtypes if s['code'] != 0]
     )
     assert len(slots) == 39, len(slots)
-    ex = [f'(u32){s}' for s in slots if s != '@sentinel']
-    ex_set = {s for s in slots if s != '@sentinel'}
-    exprs = [f'0x{SENTINEL:X}' if s == '@sentinel' else f'(u32){s}' for s in slots]
-    return cdata.CData().label('type_ptr_table_main').expr_words(exprs, ex_set).render('format_types.py')
+    exprs = [f'(u32){SENTINEL} + 2' if s == '@sentinel' else f'(u32){s}' for s in slots]
+    externs = {SENTINEL if s == '@sentinel' else s for s in slots}
+    return cdata.CData().label('type_ptr_table_main').expr_words(exprs, externs).render('format_types.py')
 
 
 def emit_ptr_table_ui(t) -> str:
@@ -168,14 +166,6 @@ def emit_ptr_table_ui(t) -> str:
     assert len(slots) == 120, len(slots)
     exprs = [f'(u32){s}' for s in slots]
     return cdata.CData().label('type_ptr_table_ui').expr_words(exprs, set(slots)).render('format_types.py')
-
-
-def _emit_table(w, slots) -> None:
-    for slot in slots:
-        if slot == '@sentinel':
-            w.raw(f'    .word 0x{SENTINEL:X}   @ empty-string sentinel')
-        else:
-            w.raw(f'    .word {slot}')
 
 
 def emit_equates(t) -> str:

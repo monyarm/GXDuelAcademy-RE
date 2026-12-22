@@ -17,7 +17,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import paths, rom, strtab  # noqa: E402
+from gxda import paths, region_offsets, rom, strtab  # noqa: E402
 
 OUT = os.path.join(paths.DATA_DIR, 'credits.json')
 OPENING = 0x17F3880
@@ -26,21 +26,26 @@ BLANK = 0x17D7564          # shared empty string (label blank_string)
 
 
 def _list(off: int) -> list[int]:
+    region = rom.current_region()
     out = []
-    while (w := struct.unpack('<I', rom.read(off, 4))[0]):
+    while (w := struct.unpack('<I', rom.read_region(region, off, 4))[0]):
         out.append(w)
         off += 4
     return out
 
 
 def _block(off: int) -> list:
-    return [None if paths.off(p) == BLANK else strtab.split_lines(strtab.read_string(p))
+    region = rom.current_region()
+    blank = region_offsets.offsets_for(region).map_offset(BLANK)
+    return [None if paths.off(p) == blank else strtab.split_lines(strtab.read_string(p, raw=True, glyphs=True))
             for p in _list(off)]
 
 
 def extract() -> dict:
-    return {'opening': _block(OPENING),
-            'rolls': [[_block(paths.off(b)) for b in _list(r)] for r in ROLLS]}
+    region = rom.current_region()
+    offs = region_offsets.offsets_for(region)
+    return {'opening': _block(offs.map_offset(OPENING)),
+            'rolls': [[_block(paths.off(b)) for b in _list(offs.map_offset(r))] for r in ROLLS]}
 
 
 def main() -> int:

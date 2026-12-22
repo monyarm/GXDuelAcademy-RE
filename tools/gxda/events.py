@@ -29,8 +29,14 @@ from gxda import cards, characters, jsonc, locations, paths, rom, shop, textcode
 from gxda.slug import unique_slugs
 
 TABLE, STREAM, END = 0x13EB200, 0x13EBB90, 0x13F6012
+LAYOUTS = {
+    'us': (TABLE, STREAM, END),
+    'eu': (TABLE, STREAM, END),
+    'jp': (0x1417290, 0x1417C20, 0x14220A2),
+}
 COUNT = (STREAM - TABLE) // 2
 DIR = os.path.join(paths.DATA_DIR, 'events')
+DIR_JP = os.path.join(DIR, 'jp')
 REGISTRY = os.path.join(paths.DATA_DIR, 'event_opcodes.jsonc')
 FLAGS = os.path.join(paths.DATA_DIR, 'flags.jsonc')
 MUSIC_TABLE, SOUND_TABLE, SOUND_END = 0x5EF594, 0x5EF5F4, 0x5EF640   # sound_misc_tables
@@ -106,11 +112,20 @@ def _value(t: str, w: str, en: dict, where: str) -> int:
     return en[t][1][w]
 
 
-def text(tid: int) -> str | None:
+def layout(region: str = 'us'):
+    table, stream, end = LAYOUTS[region]
+    return table, stream, end
+
+
+def directory(region: str = 'us') -> str:
+    return DIR if region == 'us' else os.path.join(DIR, region)
+
+
+def text(tid: int, region: str = 'us') -> str | None:
     """ROM text of a pool id (None outside the pool)."""
     if not 0 < tid < textpool.COUNT:
         return None
-    return textpool.rom_text(textpool.offsets()[tid])
+    return textpool.rom_text(textpool.offsets(region)[tid], region)
 
 
 def _quote(t: str) -> str:
@@ -146,13 +161,14 @@ def _tokens(line: str, where: str) -> list[str]:
     return out
 
 
-def decode() -> list[dict]:
+def decode(region: str = 'us') -> list[dict]:
     """[{entries: [index...], commands: [(immediate, op, [params])]}] in ROM order."""
-    starts = struct.unpack(f'<{COUNT}H', rom.read(TABLE, 2 * COUNT))
+    table, stream, end = layout(region)
+    starts = struct.unpack(f'<{COUNT}H', rom.read_region(region, table, 2 * COUNT))
     entries = {}
     for i, s in enumerate(starts):
         entries.setdefault(s, []).append(i)
-    data = rom.read(STREAM, END - STREAM)
+    data = rom.read_region(region, stream, end - stream)
     order = sorted(entries) + [len(data) // 2]
     out = []
     for s, nxt in zip(order, order[1:]):

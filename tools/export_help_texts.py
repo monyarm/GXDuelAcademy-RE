@@ -15,15 +15,21 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import paths, rom, strtab  # noqa: E402
+from gxda import paths, rom, strtab, textcodec  # noqa: E402
 
 OUT = os.path.join(paths.DATA_DIR, 'help_texts.json')
 TABLE, END, POOL = 0x17EFB0C, 0x17EFDBC, 0x147D2AA
+POOL_JP = 0x14AF31C     # inside the JP system strings, whose sizes differ from US
 
 
 def extract() -> dict:
-    return {str(i): strtab.split_lines(strtab.read_string(0x08000000 + POOL + o))
-            for i, o in struct.iter_unpack('<II', rom.read(TABLE, END - TABLE))}
+    jp = rom.current_region() == 'jp'
+    out = {}
+    for i, o in struct.iter_unpack('<II', rom.read(TABLE, END - TABLE)):
+        data = rom.read_raw((POOL_JP if jp else POOL) + o, 0x400)
+        text = data[:data.index(b'\0')]
+        out[str(i)] = strtab.split_lines(textcodec.decode_glyphs(text) if jp else textcodec.decode(text))
+    return out
 
 
 def main() -> int:

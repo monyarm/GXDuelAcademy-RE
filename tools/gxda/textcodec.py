@@ -244,3 +244,86 @@ def encode_jp(text: str) -> bytes:
         out += rev[text[i]]
         i += 1
     return bytes(out)
+
+
+# ---------------------------------------------------------------- full glyph stream
+# Japanese localized text uses a mixed byte stream: ASCII bytes (< 0x80) are
+# single characters; every other character is a 2-byte code whose glyph is
+# `font_codes[index]` for codes above 0xEFFF (see ReadTextChar/FindGlyph).
+_FONT_CHARS = None
+_FONT_INDEX = None
+
+
+def _font_tables():
+    global _FONT_CHARS, _FONT_INDEX
+    if _FONT_CHARS is None:
+        with open(paths.DATA_DIR + '/font_codes.json', encoding='utf-8') as f:
+            chars = json.load(f)
+        _FONT_CHARS = chars
+        _FONT_INDEX = {ch: i for i, ch in enumerate(chars)}
+    return _FONT_CHARS, _FONT_INDEX
+
+
+def decode_glyphs(data: bytes) -> str:
+    """Mixed ASCII + game-glyph stream -> Unicode text (inverse of encode_glyphs)."""
+    chars, _ = _font_tables()
+    out = []
+    i = 0
+    n = len(data)
+    while i < n:
+        b = data[i]
+        if b < 0x80:
+            out.append(chr(b))
+            i += 1
+            continue
+        if i + 1 >= n:
+            out.append(f'\\x{b:02x}')
+            i += 1
+            continue
+        code = (b << 8) | data[i + 1]
+        i += 2
+        if code > 0xEFFF:
+            idx = (code & 0x7F) | ((code & 0xF00) >> 1)
+            if idx < len(chars):
+                out.append(chars[idx])
+                continue
+        try:
+            out.append(bytes((b, data[i - 1])).decode('shift_jis'))
+        except UnicodeDecodeError:
+            out.append(f'\\x{b:02x}\\x{data[i - 1]:02x}')
+    return ''.join(out)
+
+
+def encode_glyphs(text: str) -> bytes:
+    """Unicode mixed text -> mixed ASCII/game-glyph bytes (inverse of decode_glyphs).
+
+    `{{name}}` glyph tokens and literal `\\xNN` escapes are accepted too, so
+    unchanged English card fields can be reused verbatim.
+    """
+    text = _substitute_tokens(text)
+    check_user_codes(text)
+    _, index = _font_tables()
+    out = bytearray()
+    i = 0
+    while i < len(text):
+        match = ESCAPE_TOKEN.match(text, i)
+        if match:
+            out.append(int(match.group(1), 16))
+            i = match.end()
+            continue
+        ch = text[i]
+        i += 1
+        if ord(ch) < 0x80:
+            out.append(ord(ch))
+            continue
+        idx = index.get(ch)
+        if idx is not None:
+            code = 0xF000 | (((idx >> 7) & 0xF) << 8) | 0x80 | (idx & 0x7F)
+            out.append(code >> 8)
+            out.append(code & 0xFF)
+            continue
+        try:
+            out.extend(ch.encode('shift_jis'))
+        except UnicodeEncodeError as e:
+            raise EncodeError(f'no game glyph for {ch!r}') from e
+    return bytes(out)

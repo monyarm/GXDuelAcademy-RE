@@ -16,7 +16,7 @@ Characters are characters.json ids in table order.
 
 import struct
 
-from gxda import characters, paths, rom, slug, sprites
+from gxda import characters, paths, region_offsets, rom, slug, sprites
 
 TILES, PALETTES, LAYOUTS = 0x60BA48, 0x798018, 0x799A08
 SET_SIZE, EXPRESSIONS, PARTS = 12, 6, 3
@@ -26,15 +26,23 @@ ROW = 64 * 16           # bytes per row of 16 8bpp tiles
 ALT = 6                 # alternate body/faces start at entry 6
 
 
+def _region_offs():
+    region = rom.current_region()
+    return region, region_offsets.offsets_for(region)
+
+
 def _ptrs(at: int, n: int) -> list[int]:
-    return [p - paths.ROM_BASE for p in struct.unpack(f'<{n}I', rom.read(at, 4 * n))]
+    region, _ = _region_offs()
+    return [p - paths.ROM_BASE for p in struct.unpack(f'<{n}I', rom.read_region(region, at, 4 * n))]
 
 
 def count() -> int:
     """Table length: entries up to the first thing the table points at."""
+    region, offs = _region_offs()
+    lays = offs.map_offset(LAYOUTS)
     n, first = 0, None
-    while first is None or LAYOUTS + 4 * n < first:
-        p = _ptrs(LAYOUTS + 4 * n, 1)[0]
+    while first is None or lays + 4 * n < first:
+        p = _ptrs(lays + 4 * n, 1)[0]
         first = p if first is None else min(first, p)
         n += 1
     return n
@@ -46,7 +54,8 @@ def load() -> dict:
     lists {offset: [3 layout offsets]}, names {set offset: stem},
     pal_names {palette offset: stem}, end."""
     n = count()
-    tiles, pals, lays = _ptrs(TILES, n), _ptrs(PALETTES, n), _ptrs(LAYOUTS, n)
+    _, offs = _region_offs()
+    tiles, pals, lays = (_ptrs(offs.map_offset(o), n) for o in (TILES, PALETTES, LAYOUTS))
     chars = characters.load()
     stems = slug.unique_slugs([chars[c].get('en') or chars[c].get('portrait') or f'portrait_{c}'
                                for c in range(n)], strip_escapes=True, fallback='portrait')

@@ -11,7 +11,7 @@ Layout (see RE/research/location_thumbnails.md; file offsets):
 import os
 import struct
 
-from gxda import jsonc, paths, rom
+from gxda import jsonc, paths, region_offsets, rom
 
 NUM_LOCATIONS = 26
 PERIODS = ('morning', 'afternoon', 'night')
@@ -100,15 +100,26 @@ def _short_title(area: str) -> str | None:
     return area.split(' - ', 1)[0].removesuffix(' Dorm')
 
 
+def root_offset(region=None) -> int:
+    region = region or rom.current_region()
+    return region_offsets.offsets_for(region).map_offset(ROOT)
+
+
+def blob_end_offset(region=None) -> int:
+    region = region or rom.current_region()
+    return region_offsets.offsets_for(region).map_offset(BLOB_END)
+
+
 def tables() -> tuple[list, list]:
     """(bmp_ptrs, pal_ptrs): per period, 26 file-offset blob addresses."""
-    root = struct.unpack('<6I', rom.read(ROOT, 24))
+    region = rom.current_region()
+    root = struct.unpack('<6I', rom.read_region(region, root_offset(region), 24))
     out = []
     for half in (root[0:3], root[3:6]):
         per = []
         for table_addr in half:
-            ptrs = struct.unpack('<26I', rom.read(table_addr - paths.ROM_BASE,
-                                                  4 * NUM_LOCATIONS))
+            ptrs = struct.unpack('<26I', rom.read_region(region, table_addr - paths.ROM_BASE,
+                                                         4 * NUM_LOCATIONS))
             per.append([p - paths.ROM_BASE for p in ptrs])
         out.append(per)
     return out[0], out[1]

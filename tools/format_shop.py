@@ -10,6 +10,7 @@ import os
 
 from gxda import asmout, cdata, paths
 from gxda.slug import unique_slugs
+from gxda import textcodec
 from gxda.textcodec import encode as sjis_encode
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -36,15 +37,24 @@ def _str_to_sjis_bytes(text: str) -> bytes:
     return sjis_encode(text, terminator=True)
 
 
-def _emit_byte_directive(f, label: str, data_bytes: bytes) -> int:
-    """Writes an explicit label, its byte data sequence, and enforces 2-byte alignment;
-    returns the bytes it takes (padding included)."""
-    f.write(f'{label}:\n')
-    # Formats array into strings of decimal or hex bytes: .byte 0x81, 0xf4, 0x54...
-    byte_str = ", ".join(f"0x{b:02X}" for b in data_bytes)
-    f.write(f'    .byte {byte_str}\n')
-    f.write('    .balign 2\n')
-    return len(data_bytes) + (len(data_bytes) & 1)
+def strings_cdata(packs: list, slugs: list, region: str) -> cdata.CData:
+    """Per pack its name and two descriptions, "dorothy" (shop flavor) and "sadie" (pack
+    display); a missing slot stores the literal "No message".  JP: `name_jp` /
+    `descriptions_jp` where a pack has them."""
+    cd = cdata.CData().label('shop_strings')
+    for slug, pack in zip(slugs, packs):
+        name, descs = pack['name'], dict(pack.get('descriptions', {}))
+        if region == 'jp':
+            name = pack.get('name_jp', name)
+            descs.update({k: v for k, v in pack.get('descriptions_jp', {}).items() if v})
+        for key, text in (('name', name), ('dorothy', descs.get('dorothy', 'No message')),
+                          ('sadie', descs.get('sadie', 'No message'))):
+            cd.label(f'{slug}_{key}')
+            if region == 'jp':
+                cd.glyphs(text)
+            else:
+                cd.bytes(_str_to_sjis_bytes(text)).balign(2)
+    return cd
 
 
 # ---------------------------------------------------------------------------
@@ -190,39 +200,18 @@ def main():
     slugs = _make_slugs(packs)
     os.makedirs(GENERATED_DIR, exist_ok=True)
 
-    cd = cdata.CData().label('shop_strings')
-    offsets, off = {}, 0   # each string's offset into shop_strings
-    for slug, pack in zip(slugs, packs):
-        # Pack Name
-        name_bytes = _str_to_sjis_bytes(pack['name'])
-        offsets[f'{slug}_name'] = off
-        cd.label(f'{slug}_name').bytes(name_bytes).balign(2)
-        off += len(name_bytes) + (len(name_bytes) & 1)
-
-        # Descriptions: "dorothy" (shop flavor) and "sadie" (pack
-        # display); missing slots store the literal "No message".
-        descs = pack.get('descriptions', {})
-        dorothy_bytes = _str_to_sjis_bytes(descs.get('dorothy', 'No message'))
-        offsets[f'{slug}_dorothy'] = off
-        cd.label(f'{slug}_dorothy').bytes(dorothy_bytes).balign(2)
-        off += len(dorothy_bytes) + (len(dorothy_bytes) & 1)
-
-        sadie_bytes = _str_to_sjis_bytes(descs.get('sadie', 'No message'))
-        offsets[f'{slug}_sadie'] = off
-        cd.label(f'{slug}_sadie').bytes(sadie_bytes).balign(2)
-        off += len(sadie_bytes) + (len(sadie_bytes) & 1)
-
     os.makedirs(os.path.dirname(STRINGS_OUT), exist_ok=True)
-    with open(STRINGS_OUT, 'w', encoding='utf-8') as f:
-        f.write(cd.render('format_shop.py'))
+    asmout.write_file(STRINGS_OUT, cdata.render_regions(
+        lambda region: strings_cdata(packs, slugs, region), 'format_shop.py'))
     print(f'Generated {STRINGS_OUT}')
 
     # per-pack {name, dorothy, sadie} offsets into shop_strings, as numbers: the strings are
     # another object, and GAS cannot subtract symbols of two objects
-    off_cd = cdata.CData().label('shop_string_offsets')
-    for slug in slugs:
-        off_cd.words32([offsets[f'{slug}_{k}'] for k in ('name', 'dorothy', 'sadie')])
-    asmout.write_file(OFFSETS_OUT, off_cd.render('format_shop.py'))
+    def offsets_cdata(region):
+        cd = strings_cdata(packs, slugs, region)
+        return cdata.CData().label('shop_string_offsets').words32(
+            cd.label_offset(f'{slug}_{k}') for slug in slugs for k in ('name', 'dorothy', 'sadie'))
+    asmout.write_file(OFFSETS_OUT, cdata.render_regions(offsets_cdata, 'format_shop.py'))
 
     pack_data_len = _write_pack_data(packs, PACK_DATA_OUT)
     print(f'Generated {PACK_DATA_OUT} ({pack_data_len} bytes)')

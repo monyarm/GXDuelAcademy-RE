@@ -4,22 +4,19 @@ credits_strings.S (every own string in roll order, the system string pool
 order) and credits_tables.S (the block lists and roll tables, file
 0x17F3880..0x17F3A1C)."""
 
-import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cdata, paths, strtab  # noqa: E402
+from gxda import asmout, cdata, paths, regiondata, strtab  # noqa: E402
 
-from export_credits import OUT as JSON  # noqa: E402
+import export_credits  # noqa: E402
 
 
-def main() -> int:
-    with open(JSON, encoding='utf-8') as f:
-        data = json.load(f)
-    head = asmout.header('format_credits.py')
-    os.makedirs(paths.generated('include/cdata'), exist_ok=True)
+def build(region: str) -> tuple:
+    """(strings, tables)."""
+    data = regiondata.load('credits', export_credits.extract, region)
     s = cdata.CData()
     t = cdata.CData()
     count = 0
@@ -35,7 +32,7 @@ def main() -> int:
             if line is None:
                 refs.append('blank_string')
             else:
-                refs += strtab.emit_strings(s, f'credits_line_{count}', [line])
+                refs += strtab.emit_strings(s, f'credits_line_{count}', [line], region)
                 count += 1
         ptr_words(label, refs)
 
@@ -45,9 +42,14 @@ def main() -> int:
         for b, lines in enumerate(roll):
             block(lines, names[b])
         ptr_words(f'credits_roll{r}', names)
-    asmout.write_file(paths.generated('include/cdata/credits_strings.inc'), s.render('format_credits.py', include_header=False))
+    return s, t
+
+
+def main() -> int:
+    asmout.write_file(paths.generated('include/cdata/credits_strings.inc'),
+                      cdata.render_regions(lambda r: build(r)[0], 'format_credits.py', include_header=False))
     asmout.write_file(paths.generated('c_src/credits_tables.c'),
-                      t.render('format_credits.py'))
+                      cdata.render_regions(lambda r: build(r)[1], 'format_credits.py'))
     return 0
 
 

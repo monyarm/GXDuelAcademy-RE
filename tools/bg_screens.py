@@ -47,7 +47,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cdata, jsonc, ldruns, paths, pngio, rom  # noqa: E402
+from gxda import asmout, cdata, jsonc, ldruns, paths, pngio, region_offsets, rom  # noqa: E402
 from gxda.scenes import rgb  # noqa: E402
 
 REGISTRY = os.path.join(paths.DATA_DIR, 'bg_screens.jsonc')
@@ -58,45 +58,70 @@ def _int(v):
     return int(v, 16) if isinstance(v, str) else v
 
 
-def screens() -> dict:
+def screens(region=None) -> dict:
+    region = region or rom.current_region()
     out = {}
-    for name, s in jsonc.load_jsonc(REGISTRY).items():
-        if 'tiles_from' in s:
-            s = dict(s, tiles=None, tiles_size=0, first_tile=s.get('first_tile', 0),
-                     tiles_from=[{k: _int(v) for k, v in b.items()} for b in s['tiles_from']])
+    offs = region_offsets.offsets_for(region)
+    for name, base in jsonc.load_jsonc(REGISTRY).items():
+        if 'tiles_from' in base:
+            s = dict(base, tiles=None, tiles_size=0, first_tile=base.get('first_tile', 0),
+                     tiles_from=[{k: _int(v) for k, v in b.items()} for b in base['tiles_from']])
         else:
-            s = dict(s, tiles=_int(s['tiles']), tiles_size=_int(s['tiles_size']), tiles_from=[])
+            s = dict(base, tiles=_int(base['tiles']), tiles_size=_int(base['tiles_size']), tiles_from=[])
         for key in ('maps', 'palettes', 'view_palettes'):
-            s[key] = [dict(m, at=_int(m['at'])) for m in s.get(key, [])]
+            s[key] = [dict(m, at=_int(m['at'])) for m in base.get(key, [])]
         if 'palette_sets' in s:
             s['palette_sets'] = dict(s['palette_sets'], at=_int(s['palette_sets']['at']))
         if 'map_table' in s:
             s['map_table'] = {'at': _int(s['map_table']['at'])}
+        if region and not offs.identity:
+            if s['tiles_from']:
+                s['tiles_from'] = [dict(b, at=offs.map_offset(b['at']),
+                                        size=offs.object_size(b['at'], b['size'])) for b in s['tiles_from']]
+            else:
+                us_tiles, us_size = s['tiles'], s['tiles_size']
+                s['tiles'] = offs.map_offset(us_tiles)
+                # tile blocks are whole 32-byte tiles; object_size can include the
+                # alignment gap before the following object
+                s['tiles_size'] = offs.object_size(us_tiles, us_size) // 32 * 32
+            for m in s['maps']:
+                m['at'] = offs.map_offset(m['at'])
+            for m in s['palettes'] + s['view_palettes']:
+                m['at'] = offs.map_offset(m['at'])
+            if 'palette_sets' in s:
+                s['palette_sets']['at'] = offs.map_offset(s['palette_sets']['at'])
+            if 'map_table' in s:
+                s['map_table']['at'] = offs.map_offset(s['map_table']['at'])
         out[name] = s
     return out
 
+def _base(s: dict, name: str, region=None) -> str:
+    root = os.path.join(paths.PNG_DIR, 'regions', region) if region else paths.PNG_DIR
+    return os.path.join(root, s.get('dir', 'ui/bg'), name)
 
-def _base(s: dict, name: str) -> str:
-    return os.path.join(paths.PNG_DIR, s.get('dir', 'ui/bg'), name)
 
-
-def _png(s: dict, name: str, k: int) -> str:
+def _png(s: dict, name: str, k: int, region=None) -> str:
     if 'name' in s['maps'][k]:
-        return _base(s, s['maps'][k]['name']) + '.png'
-    return _base(s, name) + (f'_{k}' if len(s['maps']) > 1 else '') + '.png'
+        return _base(s, s['maps'][k]['name'], region) + '.png'
+    return _base(s, name, region) + (f'_{k}' if len(s['maps']) > 1 else '') + '.png'
 
 
-def _colors(at: int, n: int) -> list[int]:
-    return list(struct.unpack(f'<{n}H', rom.read(at, 2 * n)))
+def _read(region, off: int, size: int) -> bytes:
+    region = region or rom.current_region()
+    return rom.read_region(region, off, size)
 
 
-def _palette(s: dict) -> tuple[list, list]:
+def _colors(at: int, n: int, region=None) -> list[int]:
+    return list(struct.unpack(f'<{n}H', _read(region, at, 2 * n)))
+
+
+def _palette(s: dict, region=None) -> tuple[list, list]:
     """256 display colors and full GBA words: owned, view and the first
     palette-set variant."""
     pal, words = [MAGENTA] * 256, [0] * 256
     sets = [dict(s['palette_sets'], at=s['palette_sets']['at'])] if 'palette_sets' in s else []
     for p in s['view_palettes'] + sets + s['palettes']:
-        for i, c in enumerate(_colors(p['at'], p['colors'])):
+        for i, c in enumerate(_colors(p['at'], p['colors'], region)):
             pal[16 * p['bank'] + i] = rgb(c)
             words[16 * p['bank'] + i] = c
     return pal, words
@@ -126,7 +151,7 @@ def _slots(s: dict) -> list | None:
     return [own] + [free[(v - 1) * len(own):v * len(own)] for v in range(1, ps['count'])]
 
 
-def _variant_paths(s: dict, name: str, k: int) -> list:
+def _variant_paths(s: dict, name: str, k: int, region=None) -> list:
     """One PNG per palette-set variant (when they do not fit side by side):
     <screen>/<group>/<step>[_<k>].png, groups = palette_sets names."""
     ps = s['palette_sets']
@@ -134,12 +159,12 @@ def _variant_paths(s: dict, name: str, k: int) -> list:
     n = ps['count'] // len(groups)
     assert n * len(groups) == ps['count'], name
     tail = f'_{k}' if len(s['maps']) > 1 else ''
-    return [os.path.join(_base(s, name), g, f'{v % n}{tail}.png') for v in range(ps['count']) for g in [groups[v // n]]]
+    return [os.path.join(_base(s, name, region), g, f'{v % n}{tail}.png') for v in range(ps['count']) for g in [groups[v // n]]]
 
 
-def _variant(s: dict, v: int) -> list[int]:
+def _variant(s: dict, v: int, region=None) -> list[int]:
     ps = s['palette_sets']
-    return _colors(ps['at'] + 2 * ps['colors'] * v, ps['colors'])
+    return _colors(ps['at'] + 2 * ps['colors'] * v, ps['colors'], region)
 
 
 def _render(s: dict, m: dict, cells: list, tiles: list, remap, shown: set) -> bytearray:
@@ -156,17 +181,54 @@ def _render(s: dict, m: dict, cells: list, tiles: list, remap, shown: set) -> by
     return px
 
 
-def export(force: bool) -> None:
-    for name, s in screens().items():
-        side_path = _base(s, name) + '.json'
+def _screen_differs(name: str, s: dict, region: str) -> bool:
+    base = rom.base_region()
+    us = screens(base)[name]
+    if s.get('tiles_from'):
+        for bs, bu in zip(s['tiles_from'], us['tiles_from']):
+            if bs['size'] != bu['size'] or _read(region, bs['at'], bs['size']) != _read(base, bu['at'], bu['size']):
+                return True
+    elif 'tiles' in s:
+        if s['tiles_size'] != us['tiles_size'] or \
+                _read(region, s['tiles'], s['tiles_size']) != _read(base, us['tiles'], us['tiles_size']):
+            return True
+    for ms, mu in zip(s['maps'], us['maps']):
+        if (ms['width'], ms['rows'], ms.get('first_tile'), ms.get('bank_offset'), ms.get('zero_is_blank')) != \
+           (mu['width'], mu['rows'], mu.get('first_tile'), mu.get('bank_offset'), mu.get('zero_is_blank')):
+            return True
+        n = ms['width'] * ms['rows']
+        if _colors(ms['at'], n, region) != _colors(mu['at'], n, base):
+            return True
+    for key in ('palettes', 'view_palettes'):
+        for ps, pu in zip(s.get(key, []), us.get(key, [])):
+            if (ps['colors'], ps['bank']) != (pu['colors'], pu['bank']) or \
+                    _colors(ps['at'], ps['colors'], region) != _colors(pu['at'], pu['colors'], base):
+                return True
+    if 'palette_sets' in s:
+        ps, pu = s['palette_sets'], us['palette_sets']
+        if (ps['colors'], ps['count'], ps['bank']) != (pu['colors'], pu['count'], pu['bank']) or \
+                _colors(ps['at'], ps['colors'] * ps['count'], region) != _colors(pu['at'], pu['colors'] * pu['count'], base):
+            return True
+    return False
+
+
+def export(force: bool, region=None) -> None:
+    out_region = region
+    region = region or rom.current_region()
+    cfg_screens = screens(region)
+    base = rom.base_region()
+    for name, s in cfg_screens.items():
+        if out_region and region != base and not _screen_differs(name, s, region):
+            continue
+        side_path = _base(s, name, out_region) + '.json'
         if not force and os.path.exists(side_path):
             continue
         os.makedirs(os.path.dirname(side_path), exist_ok=True)
-        tiles = _tiles(s)
-        (pal, pal_words), shown, slots, own = _palette(s), set(), _slots(s), _set_banks(s)
+        tiles = _tiles(s, region)
+        (pal, pal_words), shown, slots, own = _palette(s, region), set(), _slots(s), _set_banks(s)
         maps = []
         for k, m in enumerate(s['maps']):
-            cells = _colors(m['at'], m['width'] * m['rows'])
+            cells = _colors(m['at'], m['width'] * m['rows'], region)
             maps.append([f'{e:04X}' for e in cells])
             w, h = 8 * m['width'], 8 * m['rows']
             if slots is not None:   # all variants side by side in one PNG
@@ -176,18 +238,18 @@ def export(force: bool) -> None:
                     for y in range(h):
                         full[(y * len(slots) + v) * w:(y * len(slots) + v + 1) * w] = px[y * w:(y + 1) * w]
                     if v:
-                        for i, c in enumerate(_variant(s, v)):
+                        for i, c in enumerate(_variant(s, v, region)):
                             idx = 16 * banks[i // 16] + i % 16
                             vpal[idx] = rgb(c)
                             vwords[idx] = c
-                pngio.write_indexed(_png(s, name, k), w * len(slots), h, bytes(full), vpal,
+                pngio.write_indexed(_png(s, name, k, out_region), w * len(slots), h, bytes(full), vpal,
                                     transparent=range(0, 256, 16),
                                     high_bits=pngio.pack_high_bits(vwords))
                 continue
             px = bytes(_render(s, m, cells, tiles, lambda b: b, shown))
-            for v, path in enumerate(_variant_paths(s, name, k)):
+            for v, path in enumerate(_variant_paths(s, name, k, out_region)):
                 vpal, vwords = list(pal), list(pal_words)
-                for i, c in enumerate(_variant(s, v)):
+                for i, c in enumerate(_variant(s, v, region)):
                     idx = 16 * own[0] + i
                     vpal[idx] = rgb(c)
                     vwords[idx] = c
@@ -199,24 +261,24 @@ def export(force: bool) -> None:
                        {str(t): tiles[t].hex() for t in range(len(tiles)) if t not in shown}}, f)
 
 
-def _tiles(s: dict) -> list:
+def _tiles(s: dict, region=None) -> list:
     """Tiles by index (map tile - first_tile): the owned block, or the
     foreign blocks at their VRAM tile numbers (None where nothing is)."""
     if not s.get('tiles_from'):
-        block = rom.read(s['tiles'], s['tiles_size'])
+        block = _read(region, s['tiles'], s['tiles_size'])
         return [block[32 * k:32 * k + 32] for k in range(len(block) // 32)]
     tiles = [None] * 1024
     for b in s['tiles_from']:
-        block = rom.read(b['at'], b['size'])
+        block = _read(region, b['at'], b['size'])
         for k in range(len(block) // 32):
             tiles[b['vram_tile'] + k] = block[32 * k:32 * k + 32]
     return tiles
 
 
-def build(name: str, s: dict) -> dict:
+def build(name: str, s: dict, region=None, out_region=None) -> dict:
     """{label: bytes} for every object of the screen, from its PNGs + sidecar.
     Tiles come from the first copy / variant 0's PNG."""
-    with open(_base(s, name) + '.json', encoding='utf-8') as f:
+    with open(_base(s, name, out_region) + '.json', encoding='utf-8') as f:
         side = json.load(f)
     n = s['tiles_size'] // 32
     tiles = [bytes.fromhex(side['hidden_tiles'][str(t)]) if str(t) in side['hidden_tiles'] else None
@@ -229,7 +291,7 @@ def build(name: str, s: dict) -> dict:
         if s['tiles_from']:     # foreign tiles: the PNG is a preview
             assert not s['palettes'] and 'palette_sets' not in s, f'{name}: owned palettes need owned tiles'
             continue
-        path = _png(s, name, k) if slots is not None else _variant_paths(s, name, k)[0]
+        path = _png(s, name, k, out_region) if slots is not None else _variant_paths(s, name, k, out_region)[0]
         im = pngio.Image(path)
         copies = len(slots) if slots is not None else 1
         assert im.ctype == 3 and (im.w, im.h) == (8 * m['width'] * copies, 8 * m['rows']), path
@@ -255,7 +317,7 @@ def build(name: str, s: dict) -> dict:
     if 'palette_sets' in s:
         ps, cols = s['palette_sets'], []
         pals = ([im0] * ps['count'] if slots is not None else
-                [pngio.Image(p) for p in _variant_paths(s, name, 0)])
+                [pngio.Image(p) for p in _variant_paths(s, name, 0, out_region)])
         for v in range(ps['count']):
             banks = slots[v] if slots is not None else own
             cols += [pals[v].palette_word(16 * banks[c // 16] + c % 16) for c in range(ps['colors'])]
@@ -284,10 +346,16 @@ def ld_objects() -> list:
             for name, s in screens().items() for at, label in objects(name, s)]
 
 
-def fmt() -> None:
-    export(False)
-    for name, s in screens().items():
-        for label, data in build(name, s).items():
+def fmt(region=None) -> None:
+    out_region = region
+    src_region = region or rom.current_region()
+    if not out_region:
+        export(False, None)
+    out_dir = os.path.join('regions', out_region, 'c_src') if out_region else 'c_src'
+    for name, s in screens(src_region).items():
+        if out_region and src_region != rom.base_region() and not os.path.exists(_base(s, name, out_region) + '.json'):
+            continue
+        for label, data in build(name, s, src_region, out_region).items():
             cd = cdata.CData().label(label)
             if isinstance(data, list):   # pointer table
                 cd.expr_words([f'(u32){x}' for x in data], data)
@@ -298,13 +366,16 @@ def fmt() -> None:
                 cd.bytes(data)
                 if sized:
                     cd.balign(16)
-            asmout.write_file(paths.generated(f'c_src/bg/{label}.c'),
+            asmout.write_file(paths.generated(f'{out_dir}/bg/{label}.c'),
                               cd.render('bg_screens.py'))
-    ldruns.write('bg_screens')
+    if not out_region:
+        ldruns.write('bg_screens')
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == 'export':
-        export('--force' in sys.argv)
+    a = sys.argv[1:]
+    reg = a[a.index('--region') + 1] if '--region' in a else None
+    if 'export' in sys.argv:
+        export('--force' in sys.argv, reg)
     else:
-        fmt()
+        fmt(reg)

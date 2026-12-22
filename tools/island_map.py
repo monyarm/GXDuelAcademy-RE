@@ -22,7 +22,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cdata, locations, paths, pngio, rom  # noqa: E402
+from gxda import asmout, cdata, locations, paths, pngio, region_offsets, rom  # noqa: E402
 from gxda.scenes import rgb  # noqa: E402
 
 ROOT = 0x173E920
@@ -30,7 +30,9 @@ COLS, ROWS, COLORS = 64, 32, 240
 DIR = os.path.join(paths.PNG_DIR, 'island_map')
 
 
-def _w(off: int) -> int:
+def _w(off: int, raw: bool = False) -> int:
+    if raw:
+        return struct.unpack('<I', rom.read_region(rom.current_region(), off, 4))[0]
     return struct.unpack('<I', rom.read(off, 4))[0]
 
 
@@ -40,18 +42,22 @@ def _png(period: str) -> str:
 
 def export(force: bool) -> None:
     os.makedirs(DIR, exist_ok=True)
+    region = rom.current_region()
+    offs = region_offsets.offsets_for(region)
+    root = offs.map_offset(ROOT)
     for p, period in enumerate(locations.PERIODS):
         if not force and os.path.exists(_png(period)):
             continue
-        cols = [_w(_w(ROOT + 4 * p) - paths.ROM_BASE + 4 * i) - paths.ROM_BASE for i in range(COLS)]
-        pal = struct.unpack(f'<{COLORS}H', rom.read(_w(ROOT + 12 + 4 * p) - paths.ROM_BASE, 2 * COLORS))
-        bank_map = _w(ROOT + 24 + 4 * p) - paths.ROM_BASE
-        cells = struct.unpack(f'<{COLS * ROWS}H', rom.read(bank_map + 4, 2 * COLS * ROWS))
+        col_table = _w(root + 4 * p, raw=True) - paths.ROM_BASE
+        cols = [_w(col_table + 4 * i, raw=True) - paths.ROM_BASE for i in range(COLS)]
+        pal = struct.unpack(f'<{COLORS}H', rom.read_region(region, _w(root + 12 + 4 * p, raw=True) - paths.ROM_BASE, 2 * COLORS))
+        bank_map = _w(root + 24 + 4 * p, raw=True) - paths.ROM_BASE
+        cells = struct.unpack(f'<{COLS * ROWS}H', rom.read_region(region, bank_map + 4, 2 * COLS * ROWS))
         assert all(c & 0xFFF == i for i, c in enumerate(cells))
         w = COLS * 8
         px = bytearray(w * ROWS * 8)
         for col, off in enumerate(cols):
-            data = rom.read(off + 4, 32 * ROWS)
+            data = rom.read_region(region, off + 4, 32 * ROWS)
             for row in range(ROWS):
                 bank = cells[row * COLS + col] >> 12
                 for i in range(64):

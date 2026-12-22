@@ -11,4 +11,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gxda import ai_lists  # noqa: E402
 
 if __name__ == '__main__':
-    print(f'Extracted {ai_lists.export("--force" in sys.argv)} AI card lists')
+    force = '--force' in sys.argv
+    if '--region' in sys.argv:
+        region = sys.argv[sys.argv.index('--region') + 1]
+        if region == 'jp':
+            print(f'Extracted {ai_lists.export_region(region, force)} {region} AI card lists')
+        else:
+            print(f'Extracted {ai_lists.export(force)} {region} AI card lists')
+    else:
+        print(f'Extracted {ai_lists.export(force)} AI card lists')

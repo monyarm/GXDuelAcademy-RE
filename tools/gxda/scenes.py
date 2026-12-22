@@ -27,7 +27,7 @@ import os
 import re
 import struct
 
-from gxda import jsonc, paths, pngio, rom
+from gxda import jsonc, paths, pngio, region_offsets, rom
 
 LAYOUT = paths.LINKER_SCRIPT
 LAYOUT_PARTS = paths.layout_files()   # the linker script and the data sources
@@ -54,31 +54,38 @@ def _count(data: bytes, pos: int) -> int:
     return n[0]
 
 
-def parse(off: int, bpp: int = 4) -> dict:
+def _read(region, off: int, size: int) -> bytes:
+    region = region or rom.current_region()
+    return rom.read_region(region, off, size)
+
+
+def parse(off: int, bpp: int = 4, region=None) -> dict:
+    region = region or rom.current_region()
     ts = 8 * bpp            # tile bytes
-    data = rom.read(off, 8)
+    data = _read(region, off, 8)
     pal_n = _count(data, 0)
-    data = rom.read(off, 16 + pal_n * 2)
+    data = _read(region, off, 16 + pal_n * 2)
     tile_n = _count(data, 8 + pal_n * 2)
     tiles_at = 16 + pal_n * 2
-    data = rom.read(off, tiles_at + tile_n * ts + 8)
+    data = _read(region, off, tiles_at + tile_n * ts + 8)
     pair_n = _count(data, tiles_at + tile_n * ts)
     size = tiles_at + tile_n * ts + 8 + pair_n * 4
-    data = rom.read(off, size)
+    data = _read(region, off, size)
     return dict(pal=list(struct.unpack_from(f'<{pal_n}H', data, 8)),
                 tiles=[data[tiles_at + ts * t:tiles_at + ts * (t + 1)] for t in range(tile_n)],
                 pairs=[list(p) for p in struct.iter_unpack('<2H', data[size - pair_n * 4:])],
                 size=size, bpp=bpp)
 
 
-def anim_frames(table: int) -> list[int] | None:
+def anim_frames(table: int, region=None) -> list[int] | None:
     """Frame offsets if `table` is an animation: a pointer table immediately
     followed by its first frame (which gives the frame count); else None."""
-    first = struct.unpack('<I', rom.read(table, 4))[0] - paths.ROM_BASE
+    region = region or rom.current_region()
+    first = struct.unpack('<I', _read(region, table, 4))[0] - paths.ROM_BASE
     n = (first - table) // 4
     if not (2 <= n <= 256 and first == table + 4 * n):
         return None
-    return [p - paths.ROM_BASE for p in struct.unpack(f'<{n}I', rom.read(table, 4 * n))]
+    return [p - paths.ROM_BASE for p in struct.unpack(f'<{n}I', _read(region, table, 4 * n))]
 
 
 def _cell(src: int) -> int:
@@ -248,39 +255,74 @@ def name(stem: str) -> str:
     return (rest if top in CATEGORIES else stem).replace('/', '_')
 
 
-def _entry(stem: str, off: int, label: str = None, bpp: int = 4) -> dict:
-    frames = anim_frames(off) if bpp == 4 else None
+def _entry(stem: str, off: int, label: str = None, bpp: int = 4, region=None) -> dict:
+    frames = anim_frames(off, region) if bpp == 4 else None
     return dict(stem=stem, label=label or 'scene_' + name(stem),
                 table=off if frames else None, frames=frames or [off], bpp=bpp)
 
 
-def tables() -> dict:
+def tables(region=None) -> dict:
     """Scene root tables from src/data/scene_tables.jsonc:
     name -> (root offset, [entries in table order])."""
     from gxda import slug
+    region = region or rom.current_region()
     out = {}
+    offs = region_offsets.offsets_for(region)
     for name, t in jsonc.load_jsonc(TABLES_JSON).items():
-        root, names = int(t['root'], 16), t['names']
-        ptrs = [p - paths.ROM_BASE for p in struct.unpack(f'<{len(names)}I', rom.read(root, 4 * len(names)))]
-        nxt = struct.unpack('<I', rom.read(root + 4 * len(names), 4))[0] - paths.ROM_BASE
+        root = offs.map_offset(int(t['root'], 16))
+        names = t['names']
+        ptrs = [p - paths.ROM_BASE for p in struct.unpack(f'<{len(names)}I', _read(region, root, 4 * len(names)))]
+        nxt = struct.unpack('<I', _read(region, root + 4 * len(names), 4))[0] - paths.ROM_BASE
         assert nxt not in range(min(ptrs), max(ptrs) + 0x40000) or nxt in ptrs, \
             f'{TABLES_JSON}: table {name} seems longer than its {len(names)} names'
         if 'dir' in t:      # own folder: <dir>/<name slug>, label scene_<table>_<name slug>
-            out[name] = (root, [_entry(f'{t["dir"]}/{st}', p, f'scene_{name}_{st}')
+            out[name] = (root, [_entry(f'{t["dir"]}/{st}', p, f'scene_{name}_{st}', region=region)
                                 for st, p in zip(slug.unique_slugs(names), ptrs)])
         else:
-            out[name] = (root, [_entry(f'scenes/{st}', p)
+            out[name] = (root, [_entry(f'scenes/{st}', p, region=region)
                                 for st, p in zip(slug.unique_slugs(names, prefix=name), ptrs)])
     return out
 
 
-def declared_entries() -> list[dict]:
+def _entry_frames(e: dict, region=None) -> list[dict]:
+    return [parse(off, e['bpp'], region) for off in e['frames']]
+
+
+def _entry_size(e: dict, frames: list[dict]) -> int:
+    # animation entries start with a pointer table followed by their frames
+    base = e['table'] if e['table'] is not None else e['frames'][0]
+    return max(off + fr['size'] for off, fr in zip(e['frames'], frames)) - base
+
+
+def declared_entries(region=None) -> list[dict]:
     """Scenes/animations included individually by the layout."""
-    return [_entry(stem, off, bpp=bpp) for stem, off, bpp in declared()]
+    region = region or rom.current_region()
+    offs = region_offsets.offsets_for(region)
+    entries = sorted(declared(), key=lambda x: x[1])
+    out = []
+    prev = None   # (target offset, target content size) of the previous declared entry
+    for stem, us_off, bpp in entries:
+        off = offs.map_offset(us_off)
+        e = _entry(stem, off, bpp=bpp, region=region)
+        try:
+            frames = _entry_frames(e, region)
+        except Exception:
+            frames = None
+        if frames is None and prev is not None:
+            # A changed-size preceding scene shifts later objects; its parsed
+            # content gives the exact target end.
+            off = prev[0] + prev[1]
+            e = _entry(stem, off, bpp=bpp, region=region)
+            frames = _entry_frames(e, region)
+        if frames is None:
+            raise ValueError(f'{stem}: cannot parse scene at derived offset 0x{off:X}')
+        prev = (off, _entry_size(e, frames))
+        out.append(e)
+    return out
 
 
-def entries() -> list[dict]:
-    return declared_entries() + [e for _, es in tables().values() for e in es]
+def entries(region=None) -> list[dict]:
+    return declared_entries(region) + [e for _, es in tables(region).values() for e in es]
 
 
 def _banks(pal_n: int) -> int:
@@ -334,10 +376,11 @@ def rebuild_sheet(png_path: str, sheet: dict) -> list:
 # width*height 4bpp tiles in row-major order.  It has no palette of its
 # own and draws with the body scene's palette.
 
-def parse_face(off: int) -> dict:
-    w, h = rom.read(off, 2)
+def parse_face(off: int, region=None) -> dict:
+    region = region or rom.current_region()
+    w, h = rom.read_region(region, off, 2)
     n = w * h
-    data = rom.read(off + 2, n + 32 * n)
+    data = rom.read_region(region, off + 2, n + 32 * n)
     return dict(w=w, h=h, banks=list(data[:n]), tiles=data[n:], size=2 + n + 32 * n)
 
 
@@ -371,11 +414,12 @@ def read_face(im, png_path: str, side: dict, x0: int, y0: int) -> bytes:
 
 
 # ---------------------------------------------------------------- shopkeepers
-def export_shopkeeper(off: int, png_path: str) -> dict:
+def export_shopkeeper(off: int, png_path: str, region=None) -> dict:
     """One image: the trimmed body scene with the face sheet to its right,
     all in the body's palette.  Returns the sidecar."""
-    s = parse(off)
-    f = parse_face(off + s['size'])
+    region = region or rom.current_region()
+    s = parse(off, region=region)
+    f = parse_face(off + s['size'], region)
     w, h, px = compose(s)
     box = content_box(w, h, px)
     bw, bh = box[2] - box[0], box[3] - box[1]

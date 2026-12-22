@@ -48,20 +48,12 @@ def _loc_dir():
 
 
 def _tables() -> tuple[list, list]:
-    """Return (bmp_ptrs, pal_ptrs): 3 x 26 file-offset lists each."""
-    root = struct.unpack('<6I', rom.read(ROOT, 24))
-    bmp_tbl, pal_tbl = [], []
-    for half, out in ((root[0:3], bmp_tbl), (root[3:6], pal_tbl)):
-        for table_addr in half:
-            off = table_addr - paths.ROM_BASE
-            ptrs = struct.unpack('<26I', rom.read(off, 4 * NUM_LOCATIONS))
-            out.append([p - paths.ROM_BASE for p in ptrs])
-    return bmp_tbl, pal_tbl
-
+    return locations.tables()
 
 def _render(name: str, bmp_off: int, pal_off: int, out_dir: str) -> None:
-    pal = rom.read(pal_off, PAL_SIZE)
-    bmp = rom.read(bmp_off + BMP_HEADER, BMP_SIZE)
+    region = rom.current_region()
+    pal = rom.read_region(region, pal_off, PAL_SIZE)
+    bmp = rom.read_region(region, bmp_off + BMP_HEADER, BMP_SIZE)
     bin_path = os.path.join(out_dir, f'{name}.bin')
     pal_path = os.path.join(out_dir, f'{name}.gbapal')
     with open(bin_path, 'wb') as f:

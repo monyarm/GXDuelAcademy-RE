@@ -30,6 +30,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from gxda import paths, rom, textcodec  # noqa: E402
 
+JP_STRINGS_OFF = 0x15200A0
+
 NUM_PACKS = 48
 TIERS = ['common', 'rare', 'super_rare', 'ultra_rare', 'secret_rare']
 DEFAULT_DESC = 'No message'
@@ -123,7 +125,57 @@ def extract() -> list:
     return out
 
 
+
+def extract_region(region: str) -> dict:
+    assert region == 'jp'
+    jp = open(os.path.join(paths.ROMS_DIR, 'jp.gba'), 'rb').read()
+    pos = JP_STRINGS_OFF
+    packs = []
+    for _ in range(NUM_PACKS):
+        vals = []
+        for _k in range(3):
+            end = jp.index(0, pos)
+            vals.append(textcodec.decode_glyphs(jp[pos:end]))
+            pos = end + 1
+            if pos & 1:
+                pos += 1
+        packs.append({'name': vals[0], 'descriptions': {'dorothy': vals[1], 'sadie': vals[2]}})
+    return {'shopkeepers': SHOPKEEPERS, 'packs': packs}
+
 def main() -> int:
+    if '--region' in sys.argv:
+        region = sys.argv[sys.argv.index('--region') + 1]
+        if region != 'jp':
+            if os.path.exists(paths.SHOP_JSON) and '--force' in sys.argv:
+                packs = extract()
+                with open(paths.SHOP_JSON, 'w', encoding='utf-8') as f:
+                    json.dump({'shopkeepers': SHOPKEEPERS, 'packs': packs}, f, ensure_ascii=False, indent=2)
+                    f.write('\n')
+                print(f'Extracted {len(packs)} {region} packs -> {paths.SHOP_JSON}')
+            return 0
+        if os.path.exists(paths.SHOP_JSON) and '--force' in sys.argv:
+            with open(paths.SHOP_JSON, encoding='utf-8') as f:
+                base = json.load(f)
+            jp = extract_region(region)
+            assert len(base['packs']) == len(jp['packs'])
+            for bp, jpp in zip(base['packs'], jp['packs']):
+                if jpp['name'] != bp['name']:
+                    bp['name_jp'] = jpp['name']
+                # reset previous JP overrides before writing the current extraction
+                bp.pop('descriptions_jp', None)
+                bd = bp.get('descriptions', {})
+                patch = {}
+                for who in ('dorothy', 'sadie'):
+                    val = jpp.get('descriptions', {}).get(who, '')
+                    if val and val != bd.get(who) and val != 'No message':
+                        patch[who] = val
+                if patch:
+                    bp['descriptions_jp'] = patch
+            with open(paths.SHOP_JSON, 'w', encoding='utf-8') as f:
+                json.dump(base, f, ensure_ascii=False, indent=2)
+                f.write('\n')
+            print(f'Merged {region} strings into {paths.SHOP_JSON}')
+        return 0
     out_path = paths.SHOP_JSON
     if len(sys.argv) > 2 and sys.argv[1] == '--verify':
         packs = extract()

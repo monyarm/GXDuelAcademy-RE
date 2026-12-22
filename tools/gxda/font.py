@@ -60,7 +60,7 @@ def glyph_rows(name: str) -> list[list[int]]:
     """Per glyph, its u16 rows."""
     base, _, h = fonts()[name]
     n = count(name)
-    data = struct.unpack(f'<{n * h}H', rom.read(base, n * h * 2))
+    data = struct.unpack(f'<{n * h}H', rom.read_region(rom.current_region(), base, n * h * 2))
     return [list(data[i * h:(i + 1) * h]) for i in range(n)]
 
 

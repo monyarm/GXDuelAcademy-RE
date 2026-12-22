@@ -451,7 +451,7 @@ def ghidra_batch(stems: list) -> None:
             jobs.append(f'{s} {addr[m[1]] & ~1:08x}\n')
     open(os.path.join(GHIDRA, 'jobs.txt'), 'w').write(''.join(jobs))
     fresh = not os.path.exists(os.path.join(GHIDRA, 'GXDA.gpr'))
-    src = ['-import', os.path.join(ROOT, 'original.gba'), '-processor', 'ARM:LE:32:v4t', '-loader', 'BinaryLoader',
+    src = ['-import', os.path.join(ROOT, 'roms', 'us.gba'), '-processor', 'ARM:LE:32:v4t', '-loader', 'BinaryLoader',
            '-loader-baseAddr', '0x08000000'] if fresh else ['-process', GHIDRA_PROGRAM]
     subprocess.run(['ghidra-analyzeHeadless', GHIDRA, 'GXDA', *src, '-noanalysis', '-scriptPath', GHIDRA_SCRIPT,
                     '-postScript', 'DecompileFunctions.java', *(os.path.join(GHIDRA, x) for x in

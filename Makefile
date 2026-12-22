@@ -12,9 +12,31 @@ PREPROCESSOR := tools/preprocessor.py
 
 # Files
 STAMP_DIR := tmp/stamps
-ORIG_ROM := original.gba
+# Region variants: inputs (override on the command line as needed) and outputs.
+# A checkout with only one region ROM builds that region: the available ROMs
+# are detected and all base extraction reads the base region (first available
+# in US, EU, JP order unless REGION=... is given on the command line).
+REGIONS := us eu jp
+ROM_us ?= roms/us.gba
+ROM_eu ?= roms/eu.gba
+ROM_jp ?= roms/jp.gba
+AVAILABLE_REGIONS := $(foreach r,$(REGIONS),$(if $(wildcard $(ROM_$r)),$r))
+ifeq ($(origin REGION),command line)
+BUILD_REGIONS := $(REGION)
+BASE_REGION := $(REGION)
+else
+BUILD_REGIONS := $(AVAILABLE_REGIONS)
+BASE_REGION := $(if $(filter us,$(BUILD_REGIONS)),us,$(if $(filter eu,$(BUILD_REGIONS)),eu,$(firstword $(BUILD_REGIONS))))
+endif
+ifeq ($(strip $(BASE_REGION)),)
+BASE_REGION := us
+endif
+BASE_ROM := $(ROM_$(BASE_REGION))
+ORIG_ROM := $(BASE_ROM)
+export GXDA_REGION := $(BASE_REGION)
+REGION_OUT := $(foreach r,$(BUILD_REGIONS),rebuilt_$(r).gba)
 DISASM_ASM := tmp/rom.s
-OUT_ROM := rebuilt.gba
+OUT_BASE := tmp/rebuilt_base.gba
 LINKER_SCRIPT := src/linker.ld
 
 SRC_DIR := src
@@ -146,16 +168,17 @@ AGBCC_FOR = $(AGBCC_DIR)/$(or $(shell head -1 $(1) | sed -n 's@^// compiler: \(a
 
 # cpp records the headers each file really includes (-MD -MP), so a header edit
 # rebuilds only the files that include it.
-$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_card_traits.stamp $(STAMP_DIR)/format_card_categories.stamp $(STAMP_DIR)/format_location_titles.stamp $(STAMP_DIR)/format_effect_event_names.stamp $(STAMP_DIR)/format_character_pda_icons.stamp
+# $(1): extra cpp flags (a region's -DREGION_<R>=1), $(2): the dependency file.
+define COMPILE_C
 	@mkdir -p $(@D)
-	set -o pipefail; $(CC) -E -P -x c -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
+	set -o pipefail; $(CC) -E -P -x c $(1) -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(2) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
 	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' \
 	    $(if $(findstring agbcc_arm,$(call AGBCC_FOR,$<)),-e '1i .arm') > $@
-
+endef
+$(GENERATED_ASM_DIR)/c/%.s: $(C_DIR)/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(STAMP_DIR)/format_card_traits.stamp $(STAMP_DIR)/format_card_categories.stamp $(STAMP_DIR)/format_location_titles.stamp $(STAMP_DIR)/format_effect_event_names.stamp $(STAMP_DIR)/format_character_pda_icons.stamp
+	$(call COMPILE_C,,$(@:.s=.d))
 $(GENERATED_ASM_DIR)/c/%.s: $(GENERATED_ASM_DIR)/c_src/%.c | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
-	@mkdir -p $(@D)
-	set -o pipefail; $(CC) -E -P -x c -I src/include -I $(GENERATED_ASM_DIR)/include -MD -MP -MT $@ -MF $(@:.s=.d) $< | $(call AGBCC_FOR,$<) $(call AGBCC_FLAGS,$<) -o - \
-	  | sed -e '/^\.gcc2_compiled\./d' -e '/^\.text$$/d' -e '/^\s*\.section\s\+\.rodata$$/d' -e 's/\.L\([0-9A-Za-z_]\+\)/.L_c_$(subst /,_,$*)_\1/g' > $@
+	$(call COMPILE_C,,$(@:.s=.d))
 
 $(GENERATED_ASM_DIR)/c_src/%.c: $(STAMP_DIR)/format_%.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
@@ -193,7 +216,7 @@ $(PREPROCESSED_ASM_DIR)/%.S: $(ASM_DIR)/%.S $(PREPROCESSOR)
 
 # Note: GAS-level `.include`s (const.inc, data/text/*.S, generated files)
 # are invisible to cpp -MD; they are covered by ASM_FILES and the generated
-# prerequisites on the $(OUT_ROM) link rule.
+# prerequisites on the $(OUT_BASE) link rule.
 DEPFILES := $(shell find $(PREPROCESSED_ASM_DIR) -name '*.d' 2>/dev/null)
 ifneq ($(DEPFILES),)
 include $(DEPFILES)
@@ -309,8 +332,10 @@ $(STAMP_DIR)/export_locations.stamp: tools/export_locations.py $(DATA_DIR)/locat
 	python3 tools/export_locations.py
 	@touch $@
 
-locations-bins: $(STAMP_DIR)/export_locations.stamp tools/convert_locations.py
+# the PNG names hold spaces and parentheses, so an edited one forces the step
+$(STAMP_DIR)/locations_bins.stamp: $(STAMP_DIR)/export_locations.stamp tools/convert_locations.py $(if $(shell find $(PNG_DIR)/locations -name '*.png' -newer $(STAMP_DIR)/locations_bins.stamp 2>/dev/null | head -1),FORCE)
 	python3 tools/convert_locations.py
+	@touch $@
 
 # Duelist portraits: extracted PNGs named <slug>_v<k>
 # from src/data/characters.json ids 0..28 (see tools/export_duelists.py).
@@ -334,14 +359,13 @@ $(GFX_DIR)/duelists/%.8bpp $(GFX_DIR)/duelists/%.gbapal &: \
 
 DUELIST_BINS := $(foreach a,$(DUELIST_ART),$(GFX_DIR)/duelists/$(a).8bpp $(GFX_DIR)/duelists/$(a).gbapal)
 
-$(STAMP_DIR)/format_types.stamp: $(ICON_BINS)
 ICON_BINS := $(foreach key,$(addprefix type/,$(ICON_KEYS)) $(ICON_SET_KEYS),$(GFX_DIR)/icons/$(key).4bpp \
               $(GFX_DIR)/icons/$(key).gbapal)
 CARD_ART_BINS := $(foreach d,cards card_thumbs,$(foreach stem,$(CARD_ART_STEMS),$(GFX_DIR)/$(d)/$(stem).8bpp \
                   $(GFX_DIR)/$(d)/$(stem).gbapal))
 
 
-.PHONY: all clean verify reassemble disassemble diff-generated check-tools locations-bins hooks format format-check \
+.PHONY: all clean verify reassemble disassemble diff-generated check-tools hooks format format-check \
         export-data export-types export-cards export-shop export-datasets \
         export-ai-groups export-starter-decks export-tokens export-font export-sound-data
 
@@ -374,7 +398,7 @@ disassemble: $(DISASM_ASM)
 $(DISASM_ASM): $(ORIG_ROM)
 	python3 tools/disassemble.py $< $@
 
-reassemble: $(OUT_ROM)
+reassemble: $(REGION_OUT)
 
 # Multi-output generators run once per stamp; every real output depends on
 # the stamp. This avoids the classic make pitfall where a recipe listed with
@@ -397,8 +421,8 @@ export-data:
 
 export-types:
 	python3 tools/export_type_names.py --force
-export-cards: $(TYPES_CSVS) $(ORIG_ROM)
-	python3 tools/export_cards.py --force
+export-cards: $(TYPES_CSVS) $(ORIG_ROM) $(ROM_jp)
+	python3 tools/export_cards.py --force --jp-rom $(ROM_jp)
 export-shop: $(CARD_JSON) $(ORIG_ROM)
 	python3 tools/export_shop.py --force
 export-datasets:
@@ -414,7 +438,7 @@ export-font:
 export-sound-data:
 	python3 tools/format_sound_tables.py --export
 
-$(STAMP_DIR)/format_types.stamp: $(TYPES_CSVS) tools/format_types.py tools/gxda/cdata.py tools/gxda/textcodec.py
+$(STAMP_DIR)/format_types.stamp: $$(ICON_BINS) $(TYPES_CSVS) tools/format_types.py tools/gxda/cdata.py tools/gxda/textcodec.py
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_types.py
 	@touch $@
@@ -435,7 +459,7 @@ TYPES_H := $(GENERATED_ASM_DIR)/include/card_types.h
 # Field offsets of the RAM block structs (`.equ <Struct>_<field>, off`, included by const.inc),
 # read from the DWARF of src/include/structs/*.h; rewritten only when they change.
 STRUCT_OFFSETS_INC := $(GENERATED_ASM_DIR)/struct_offsets.inc
-$(STAMP_DIR)/struct_offsets.stamp: $(wildcard src/include/*.h src/include/gba/*.h src/include/structs/*.h) tools/gxda/structs.py
+$(STAMP_DIR)/struct_offsets.stamp: $(wildcard src/include/*.h src/include/gba/*.h src/include/structs/*.h) tools/gxda/structs.py | $(TYPES_H)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	PYTHONPATH=tools python3 -m gxda.structs
 	@touch $@
@@ -449,7 +473,7 @@ $(GENERATED_ASM_DIR)/struct_offsets/%.inc: $(STAMP_DIR)/struct_offsets.stamp
 $(TYPES_C) $(TYPES_INC) $(TYPES_H): $(STAMP_DIR)/format_types.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS) $(TYPES_CSVS) tools/gxda/cdata.py tools/gxda/textcodec.py $(CARD_ART_BINS)
+$(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS) $(TYPES_CSVS) $(DATA_DIR)/regions.jsonc tools/gxda/cards.py tools/gxda/cdata.py tools/gxda/jsonc.py tools/gxda/textcodec.py $(CARD_ART_BINS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_CARDS)
 	@touch $@
@@ -465,10 +489,10 @@ $(CARD_ART_BIN): $(CARD_ART_BINS)
 $(PACK_ART_C): $(PACK_ART_BINS)
 
 C_S_FILES += $(LOC_THUMBS_S) $(ISLAND_MAP_S)
-$(LOC_THUMBS_C): tools/format_locations.py tools/gxda/cdata.py $(DATA_DIR)/locations.jsonc $(STAMP_DIR)/format_locations.stamp locations-bins
+$(LOC_THUMBS_C): tools/format_locations.py tools/gxda/cdata.py $(DATA_DIR)/locations.jsonc $(STAMP_DIR)/format_locations.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_locations.stamp: tools/format_locations.py tools/gxda/locations.py tools/gxda/cdata.py $(DATA_DIR)/locations.jsonc
+$(STAMP_DIR)/format_locations.stamp: tools/format_locations.py tools/gxda/locations.py tools/gxda/cdata.py $(DATA_DIR)/locations.jsonc $(STAMP_DIR)/locations_bins.stamp
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_locations.py
 	@touch $@
@@ -512,7 +536,7 @@ $(STAMP_DIR)/format_sound.stamp: tools/format_sound.py tools/gxda/sound.py tools
 	python3 tools/format_sound.py
 	@touch $@
 
-$(STAMP_DIR)/format_shop.stamp: $(SHOP_JSON) $(FORMAT_SHOP) $(CARD_JSON) tools/gxda/cdata.py tools/gxda/textcodec.py $(STAMP_DIR)/format_cards.stamp
+$(STAMP_DIR)/format_shop.stamp: $(PACK_ART_BINS) $(SHOP_JSON) $(FORMAT_SHOP) $(CARD_JSON) tools/gxda/cdata.py tools/gxda/textcodec.py $(STAMP_DIR)/format_cards.stamp
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_SHOP)
 	@touch $@
@@ -539,7 +563,7 @@ $(STAMP_DIR)/format_decks.stamp: $(CHAR_DECKS_YDK) $(GEN_DECKS_YDK) $(STORY_DECK
 $(DECKS_C) $(DECKS_STORY_C) $(DECKS_STORY2_C): $(STAMP_DIR)/format_decks.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_ai_groups.stamp: $(wildcard $(DATA_DIR)/ai_groups/*.json) $(CARD_JSON) tools/format_ai_groups.py tools/gxda/ai_lists.py tools/gxda/events.py $(STAMP_DIR)/format_cards.stamp
+$(STAMP_DIR)/format_ai_groups.stamp: $(wildcard $(DATA_DIR)/ai_groups/*.json) $(wildcard $(DATA_DIR)/ai_groups/jp/*.json) $(CARD_JSON) tools/format_ai_groups.py tools/gxda/ai_lists.py tools/gxda/events.py $(STAMP_DIR)/format_cards.stamp
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_ai_groups.py
 	@touch $@
@@ -712,8 +736,9 @@ COMMITTED_JSON_DATASETS := student_ranking room_menus rank_texts calendar keyboa
 EXTRACTED_JSON_DATASETS := credits debug_menu demo_duels exam help_texts
 DATASET_STAMPS := $(JSON_DATASETS:%=$(STAMP_DIR)/format_%.stamp)
 DATASET_DIRS_tokens := $(PNG_DIR)/cards/tokens $(PNG_DIR)/card_thumbs/tokens
-$(foreach d,$(JSON_DATASETS),$(eval $(STAMP_DIR)/format_$(d).stamp: $(wildcard tools/gxda/$(d).py) \
+$(foreach d,$(JSON_DATASETS),$(eval $(STAMP_DIR)/format_$(d).stamp: $(wildcard tools/gxda/$(d).py $(DATA_DIR)/regions/jp/$(d).json) \
   $(if $(DATASET_DIRS_$(d)),$(if $(shell find $(DATASET_DIRS_$(d)) -newer $(STAMP_DIR)/format_$(d).stamp 2>/dev/null | head -1),FORCE))))
+$(STAMP_DIR)/format_help_texts.stamp $(STAMP_DIR)/format_credits.stamp $(STAMP_DIR)/format_demo_duels.stamp: tools/gxda/regiondata.py $(wildcard $(ROM_jp))
 $(STAMP_DIR)/format_demo_duels.stamp: $(CHARACTERS_JSON) $(CARD_JSON) tools/gxda/events.py
 $(STAMP_DIR)/format_exam.stamp: $(CARD_JSON) tools/gxda/events.py tools/gxda/strtab.py tools/gxda/cdata.py tools/gxda/textcodec.py
 $(EXAM_QUESTIONS_C): $(STAMP_DIR)/format_exam.stamp
@@ -935,14 +960,15 @@ $(EVENTS_C): $(STAMP_DIR)/format_events.stamp
 $(GENERATED_ASM_DIR)/c_src/tokens_jp.c $(GENERATED_ASM_DIR)/c_src/tokens.c $(GENERATED_ASM_DIR)/c_src/token_thumbs.c: $(STAMP_DIR)/format_tokens.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_events.stamp: tools/format_events.py tools/export_events.py tools/gxda/events.py $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(wildcard $(DATA_DIR)/events/*.evt)
+$(STAMP_DIR)/format_events.stamp: tools/format_events.py tools/export_events.py tools/gxda/events.py tools/gxda/rom.py $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(BASE_ROM) $(wildcard $(DATA_DIR)/events/*.evt)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_events.py
 	@touch $@
 
 # Text pool (gxda/textpool.py): event texts from the .evt files, the rest
 # from src/data/text_pool.json, location titles / duel replies included.
-$(STAMP_DIR)/format_text_pool.stamp: tools/format_text_pool.py tools/export_text_pool.py tools/gxda/textpool.py tools/gxda/events.py tools/format_location_titles.py tools/format_characters.py tools/gxda/locations.py tools/gxda/cdata.py $(CHARACTERS_JSON) $(DATA_DIR)/locations.jsonc $(DATA_DIR)/text_pool.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(wildcard $(DATA_DIR)/events/*.evt $(DATA_DIR)/text_pool.json)
+TEXT_POOL_DEPS := tools/format_text_pool.py tools/export_text_pool.py tools/export_events.py tools/gxda/textpool.py tools/gxda/events.py tools/gxda/rom.py tools/format_location_titles.py tools/format_characters.py tools/gxda/locations.py tools/gxda/cdata.py $(CHARACTERS_JSON) $(DATA_DIR)/locations.jsonc $(DATA_DIR)/text_pool.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc
+$(STAMP_DIR)/format_text_pool.stamp: $(TEXT_POOL_DEPS) $(BASE_ROM) $(wildcard $(DATA_DIR)/events/*.evt $(DATA_DIR)/text_pool.json)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_text_pool.py
 	@touch $@
@@ -1016,9 +1042,9 @@ $(FONT_C) $(FONT_DESC_C) &: tools/format_font.py tools/gxda/font.py tools/gxda/t
 	python3 tools/format_font.py
 
 ROM_FILLER := $(GENERATED_ASM_DIR)/rom_filler.bin
-$(ROM_FILLER): tools/gen_filler.py
+$(ROM_FILLER): tools/gen_filler.py tools/gxda/region_offsets.py tools/gxda/rom.py $(wildcard $(DATA_DIR)/regions/*/layout.json) $(BASE_ROM)
 	@mkdir -p $(@D)
-	python3 $< $@
+	python3 $< $@ --region $(BASE_REGION)
 
 # Empty generated C source for const_symbols.o (kept for const.inc/struct_offset equates in the ELF).
 CONST_SYMBOLS_C := $(GENERATED_ASM_DIR)/c_src/const_symbols.c
@@ -1049,21 +1075,16 @@ ROM_LD := $(LINKER_SCRIPT) $(wildcard src/ld/*.ld) $(wildcard tmp/generated/ld/*
 ROM_OBJS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import paths; print(" ".join(paths.rom_object_paths()))')
 ROM_AS_FLAGS := --no-pad-sections -march=armv4t -mcpu=arm7tdmi -mthumb -I $(SRC_DIR) -I $(BIN_DIR) -I $(DATA_DIR)/bin -I $(GFX_DIR) -I $(PREPROCESSED_ASM_DIR) -I $(GENERATED_ASM_DIR)
 
-# One stamp stands for "every generated source and bin exists": 4,593 objects each listing
-# thousands of prerequisites would make the dependency graph (and make's memory) explode.
-$(STAMP_DIR)/rom_prereqs.stamp: $(ROM_PREREQS) $(CONST_SYMBOLS_S) $(C_S_FILES)
-	@mkdir -p $(@D)
-	@touch $@
-
-tmp/obj/%.o: | $(STAMP_DIR)/rom_prereqs.stamp
+# Assembles $@ from the source $(1), with the extra assembler flags $(2).
+define ASSEMBLE_OBJECT
 	@mkdir -p $(@D)
 	@# the struct offset files the source names (<Struct>_<field>); const_symbols keeps them all
-	@inc=; src='$(firstword $(wildcard $(GENERATED_ASM_DIR)/$*.S $(PREPROCESSED_ASM_DIR)/$*.S))'; \
+	@inc=; src='$(filter %.S,$(1))'; \
 	if [ "$*" = const_symbols ] || [ "$*" = c/const_symbols ]; then inc='.include "struct_offsets.inc"\n'; \
 	elif [ -n "$$src" ]; then for s in $$(grep -ohE '\b[A-Z][A-Za-z0-9]*_' "$$src" | sort -u); do \
 		[ -f $(GENERATED_ASM_DIR)/struct_offsets/$${s%_}.inc ] && inc="$$inc.include \"struct_offsets/$${s%_}.inc\"\n"; done; fi; \
-	printf ".include \"const.inc\"\n$$inc.section .rom, \"a\"\n.thumb\n.include \"%s\"\n" $(if $(filter c/%,$*),$*.s,$*.S) > $(@:.o=.wrap.S)
-	$(AS) $(ROM_AS_FLAGS) --MD $(@:.o=.d) $(@:.o=.wrap.S) -o $@
+	printf ".include \"const.inc\"\n$$inc.section .rom, \"a\"\n.thumb\n.include \"%s\"\n" "$(1)" > $(@:.o=.wrap.S)
+	$(AS) $(2) $(ROM_AS_FLAGS) --MD $(@:.o=.d) $(@:.o=.wrap.S) -o $@
 	@# GAS also lists the bare .file name: a missing file with an empty rule counts as remade on
 	@# every run (it rebuilt every object every time), so it is dropped
 	@sed -i -E 's#(^|[[:space:]])[^[:space:]/\\:]+\.[sS]([[:space:]]|$$)# #g' $(@:.o=.d)
@@ -1077,6 +1098,80 @@ tmp/obj/%.o: | $(STAMP_DIR)/rom_prereqs.stamp
 	@set --; [ -s $(@:.o=.globals) ] && set -- --globalize-symbols=$(@:.o=.globals); \
 	if [ -s $(@:.o=.strip) ] && [ "$*" != const_symbols ] && [ "$*" != c/const_symbols ]; then set -- "$$@" --strip-symbols=$(@:.o=.strip); fi; \
 	if [ $$# -gt 0 ]; then $(OBJCOPY) "$$@" $@; fi
+endef
+
+# Regions share every object that is the same for all of them.  An object that differs (it has a
+# source of the region, or its shared source mentions REGION_<R>: tools/gxda/regions.py) is built a
+# second time as tmp/region_obj/<r>/<path>.o with REGION_<R> defined.  tools/gen_region_linker.py
+# writes that list to tmp/regions/<r>.mk; make restarts itself when the file changes.
+REGION_ASSET_STAMP_eu := $(STAMP_DIR)/region_assets_eu.stamp
+REGION_ASSET_STAMP_jp := $(STAMP_DIR)/region_assets_jp.stamp
+REGION_GOALS := $(filter all verify% progress% reassemble rebuilt_% tmp/rebuilt% tmp/region%,$(or $(MAKECMDGOALS),all))
+ifneq ($(REGION_GOALS),)
+ifneq ($(strip $(if $(strip $(BUILD_REGIONS)),$(foreach r,$(BUILD_REGIONS),$(if $(wildcard $(ROM_$r)),,missing)),missing)),)
+$(error No ROM$(if $(REGION), for region $(REGION)) found: put your own at roms/us.gba (or roms/eu.gba, roms/jp.gba))
+endif
+include $(foreach r,$(BUILD_REGIONS),tmp/regions/$(r).mk)
+endif
+
+define REGION_RULES
+REGION_DEF_$(1) := REGION_$(shell echo $(1) | tr a-z A-Z)=1
+REGION_OBJECTS_$(1) := $$(REGION_OVERRIDES_$(1):%=tmp/region_obj/$(1)/%.o)
+REGION_LINK_OBJS_$(1) := $$(filter-out $$(REGION_OVERRIDES_$(1):%=tmp/obj/%.o),$$(ROM_OBJS)) $$(REGION_OBJECTS_$(1))
+tmp/region_obj/$(1)/c/%.s: $(GENERATED_ASM_DIR)/regions/$(1)/c_src/%.c
+	$$(call COMPILE_C,-D$$(REGION_DEF_$(1)),$$(@:.s=.s.d))
+tmp/region_obj/$(1)/c/%.s: $(C_DIR)/%.c
+	$$(call COMPILE_C,-D$$(REGION_DEF_$(1)),$$(@:.s=.s.d))
+tmp/region_obj/$(1)/c/%.s: $(GENERATED_ASM_DIR)/c_src/%.c
+	$$(call COMPILE_C,-D$$(REGION_DEF_$(1)),$$(@:.s=.s.d))
+tmp/region_obj/$(1)/%.o: $(GENERATED_ASM_DIR)/regions/$(1)/%.bin
+	@mkdir -p $$(@D)
+	$(OBJCOPY) -I binary -O elf32-littlearm -B arm --set-section-alignment=.data=4 \
+	  --rename-section .data=.rom,alloc,load,readonly,data,contents \
+	  --add-symbol $$*=.rom:0,global --strip-all $$< $$@
+tmp/region_obj/$(1)/%.o: | $(STAMP_DIR)/rom_prereqs.stamp $$(REGION_ASSET_STAMP_$(1))
+	$$(call ASSEMBLE_OBJECT,$$(firstword $$(wildcard $(ASM_DIR)/regions/$(1)/$$*.S $(GENERATED_ASM_DIR)/regions/$(1)/$$*.S) $$(if $$(filter c/%,$$*),tmp/region_obj/$(1)/$$*.s) $$(wildcard $(GENERATED_ASM_DIR)/$$*.S $(PREPROCESSED_ASM_DIR)/$$*.S)),-I $(GENERATED_ASM_DIR)/regions/$(1) -I $(GFX_DIR)/regions/$(1) --defsym $$(REGION_DEF_$(1)))
+# C objects of the region, except those with an assembly source of their own
+$$(foreach o,$$(filter c/%,$$(REGION_OVERRIDES_$(1))),$$(if $$(wildcard $(ASM_DIR)/regions/$(1)/$$(o).S),,$$(eval tmp/region_obj/$(1)/$$(o).o: tmp/region_obj/$(1)/$$(o).s)))
+$$(REGION_OBJECTS_$(1):.o=.d) $$(REGION_OBJECTS_$(1):.o=.s.d): ;
+-include $$(REGION_OBJECTS_$(1):.o=.d) $$(REGION_OBJECTS_$(1):.o=.s.d)
+endef
+$(foreach r,$(BUILD_REGIONS),$(eval $(call REGION_RULES,$(r))))
+
+$(STAMP_DIR)/region_assets_%.stamp: tools/export_region_assets.py tools/export_card_art.py tools/format_cards.py tools/gxda/cards.py tools/gxda/paths.py tools/gxda/region_offsets.py tools/bintopng tools/pngtobin $(DATA_DIR)/regions.jsonc $(CARD_JSON) $$(ROM_$$*) $$(wildcard $(PNG_DIR)/regions/$$*/card*/*.png) | $(STAMP_DIR)/rom_prereqs.stamp
+	@mkdir -p $(@D)
+	python3 tools/export_region_assets.py --region $* --rom $(ROM_$*) --us-rom $(BASE_ROM)
+	@touch $@
+
+# JP differs in layout, text and assets beyond card art: extract the changed UI sheets,
+# backgrounds, scenes, tile images, exam UI, events and text pool from the JP ROM and
+# generate the region's own sources (tmp/generated/regions/jp/).
+REGION_JP_PNGS := $(shell find $(PNG_DIR)/regions/jp -type f 2>/dev/null)
+$(STAMP_DIR)/region_assets_jp.stamp: $(TEXT_POOL_DEPS) $(wildcard $(DATA_DIR)/events/jp/*.evt $(DATA_DIR)/text_pool_jp.json) tools/export_region_assets.py tools/export_card_art.py tools/format_cards.py tools/export_ui_gfx.py tools/export_scenes.py tools/bg_screens.py tools/tile_images.py tools/exam_ui.py tools/format_ui_gfx.py tools/format_scenes.py tools/gen_filler.py tools/pngpad.py tools/gxda/cards.py tools/gxda/paths.py tools/gxda/region_offsets.py tools/region_progress.py tools/gxda/scenes.py tools/gxda/ui_gfx.py tools/gxda/sprites.py tools/bintopng tools/pngtobin $(DATA_DIR)/regions.jsonc $(CARD_JSON) $(DATA_DIR)/ui_gfx.jsonc $(DATA_DIR)/bg_screens.jsonc $(DATA_DIR)/tile_images.jsonc $(DATA_DIR)/exam_ui.jsonc $(DATA_DIR)/scene_tables.jsonc $(ROM_jp) $(REGION_JP_PNGS) $(DATA_DIR)/regions/jp/layout.json | $(STAMP_DIR)/rom_prereqs.stamp
+	@mkdir -p $(@D) $(GENERATED_ASM_DIR)/regions/jp
+	python3 tools/gen_filler.py $(GENERATED_ASM_DIR)/regions/jp/rom_filler.bin --region jp
+	python3 tools/format_text_pool.py --region jp
+	python3 tools/export_region_assets.py --region jp --rom $(ROM_jp) --us-rom $(BASE_ROM)
+	python3 tools/export_ui_gfx.py --region jp --force
+	python3 tools/bg_screens.py export --region jp --force
+	python3 tools/export_scenes.py --region jp --force
+	python3 tools/tile_images.py export --region jp --force
+	python3 tools/exam_ui.py --region jp export --force
+	python3 tools/format_ui_gfx.py --region jp
+	python3 tools/format_scenes.py --region jp
+	python3 tools/bg_screens.py format --region jp
+	python3 tools/tile_images.py format --region jp
+	python3 tools/exam_ui.py --region jp format
+	@touch $@
+
+# One stamp stands for "every generated source and bin exists": 4,593 objects each listing
+# thousands of prerequisites would make the dependency graph (and make's memory) explode.
+$(STAMP_DIR)/rom_prereqs.stamp: $(ROM_PREREQS) $(CONST_SYMBOLS_S) $(C_S_FILES)
+	@mkdir -p $(@D)
+	@touch $@
+
+tmp/obj/%.o: | $(STAMP_DIR)/rom_prereqs.stamp
+	$(call ASSEMBLE_OBJECT,$(if $(filter c/%,$*),$*.s,$(firstword $(wildcard $(GENERATED_ASM_DIR)/$*.S $(PREPROCESSED_ASM_DIR)/$*.S))))
 
 $(ROM_OBJS:.o=.d): ;
 -include $(ROM_OBJS:.o=.d)
@@ -1091,16 +1186,43 @@ $(GBAFIX): tools/gba-tools/src/gbafix.c
 tools/gba-tools/src/gbafix.c:
 	@echo 'gbafix missing: git clone https://github.com/devkitPro/gba-tools tools/gba-tools' && false
 
-$(OUT_ROM): $(ROM_OBJS) $(ROM_LD) $(GBAFIX)
-	$(file >tmp/obj/objects.rsp,$(ROM_OBJS))
-	$(LD) -T $(LINKER_SCRIPT) -Map tmp/rebuilt.map @tmp/obj/objects.rsp -o tmp/rebuilt.elf   # tmp/rebuilt.elf stays for symbol lookups
-	$(OBJCOPY) -O binary tmp/rebuilt.elf $@
-	$(GBAFIX) $@ $(GBAFIX_FLAGS)
-	@# Ensure exact size match
-	truncate -r $(ORIG_ROM) $@
+tmp/regions/%.ld tmp/regions/%.mk &: tools/gen_region_linker.py tools/gxda/regions.py $(LINKER_SCRIPT) $(ROM_LD) $(DATA_DIR)/regions.jsonc $(STAMP_DIR)/rom_prereqs.stamp $$(REGION_ASSET_STAMP_$$*)
+	@mkdir -p $(@D)
+	python3 tools/gen_region_linker.py $* tmp/regions/$*.ld --config $(DATA_DIR)/regions.jsonc
 
-verify: $(OUT_ROM)
-	@python3 tools/romdiff.py $(ORIG_ROM) $(OUT_ROM)
+tmp/rebuilt_%.raw: $$(REGION_LINK_OBJS_$$*) tmp/regions/%.ld $(GBAFIX)
+	$(file >tmp/obj/objects_$*.rsp,$(REGION_LINK_OBJS_$*))
+	$(LD) -T tmp/regions/$*.ld -Map tmp/rebuilt_$*.map @tmp/obj/objects_$*.rsp -o tmp/rebuilt_$*.elf
+	$(OBJCOPY) -O binary tmp/rebuilt_$*.elf $@
+
+# Keep the historical US symbol/map paths that analysis tools expect.
+tmp/rebuilt.elf: tmp/rebuilt_us.elf
+	cp $< $@
+tmp/rebuilt.map: tmp/rebuilt_us.map
+	cp $< $@
+
+# Write the region's cartridge header with gbafix and match the target ROM size.
+rebuilt_%.gba: tmp/rebuilt_%.raw tools/build_region.py $(DATA_DIR)/regions.jsonc $(GBAFIX)
+	python3 tools/build_region.py $* $< $@ --rom $(ROM_$*) --gbafix $(GBAFIX)
+
+.PHONY: verifyUS verifyEU verifyJP progressUS progressEU progressJP
+verifyUS: rebuilt_us.gba
+	@python3 tools/romdiff.py $(ROM_us) $<
+verifyEU: rebuilt_eu.gba
+	@python3 tools/romdiff.py $(ROM_eu) $<
+verifyJP: rebuilt_jp.gba
+	@python3 tools/romdiff.py $(ROM_jp) $<
+
+# Per-object masked comparison against a region ROM (progress benchmark before
+# full verify succeeds).
+progressUS: tmp/rebuilt_us.raw
+	python3 tools/region_progress.py us
+progressEU: tmp/rebuilt_eu.raw
+	python3 tools/region_progress.py eu
+progressJP: tmp/rebuilt_jp.raw
+	python3 tools/region_progress.py jp
+
+verify: $(foreach r,$(BUILD_REGIONS),verify$(shell echo $(r) | tr a-z A-Z))
 
 clean:
-	rm -rf tmp $(OUT_ROM)
+	rm -rf tmp $(foreach r,$(REGIONS),rebuilt_$(r).gba)

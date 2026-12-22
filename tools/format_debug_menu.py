@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cdata, paths, textcodec  # noqa: E402
+from gxda import asmout, cdata, paths, rom, textcodec  # noqa: E402
 
 from export_debug_menu import OUT as JSON, RECORD  # noqa: E402
 
