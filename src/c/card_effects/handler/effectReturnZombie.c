@@ -1,0 +1,17 @@
+#include "global.h"
+
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+#include "structs/Duelist.h"
+#include "structs/EffectContext.h"
+
+s32 EffectReturnZombie(struct CardEffectArgs *args) {
+
+    if (args->player == DUEL_FIELD->select.unk_1E_1 && DUEL_FIELD->select.unk_1E_2 == 1 && args->event == 2) {
+
+        if (LOCATION_SLOT(LOCATION_CARD(args->location).zone) == ZONE_GRAVEYARD)
+            F_08018570(args->player, args->location, args->location);
+    }
+    return 0;
+}

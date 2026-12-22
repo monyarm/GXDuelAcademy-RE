@@ -1593,6 +1593,141 @@ def logic_order(head: str, body: str, tail: str) -> list[str]:
     return out
 
 
+_CONST_RETURN = re.compile(r"\s*return\s+(-?\w+)\s*;")
+
+
+def _plain_ifs(body: str):
+    """(if_at, condition, block text, end) of each `if (C) {B}` / `if (C) stmt;` without an else."""
+    masked = _blank(body)
+    for m in re.finditer(r"\bif\s*\(", masked):
+        close = _skip_parens(masked, m.end() - 1)
+        if close < 0:
+            continue
+        at = close + len(masked[close:]) - len(masked[close:].lstrip())
+        if masked[at:at + 1] == "{":
+            end = _block_end(body, at) + 1
+            block = body[at + 1:end - 1]
+        else:
+            if re.match(r"(?:if|for|while|do|switch)\b", masked[at:]):
+                continue
+            end = masked.find(";", at) + 1
+            block = body[at:end]
+        if end > 0 and not re.match(r"\s*else\b", masked[end:]):
+            yield m.start(), body[m.end():close - 1], block, end
+
+
+def early_returns(head: str, body: str, tail: str) -> list[str]:
+    """`if (a && b) {B} return K;` with the leading operands as guards `if (!a) return K;` (agbcc repeats
+    an extraction per statement, and lays out the first return first), all operands negated in one
+    `if (!a || !b) return K;`, and guards of the same K joined back."""
+    out = []
+    for at, cond, block, end in _plain_ifs(body):
+        ret = _CONST_RETURN.match(body, end)
+        op, spans = _cmp_operands(cond)
+        parts = [cond[s:e].strip() for s, e in spans]
+        if ret and parts:
+            give = f"return {ret.group(1)};"
+            leaves = re.search(r"\breturn\b[^;{}]*;\s*$", _blank(block)) is not None
+            rest = f"{block.strip()}\n" + ("" if leaves else f"{give}\n")
+            forms = [f"if ({_negate(cond) if op is None else ' || '.join(map(_negate, parts))}) {give}\n{rest}"] \
+                if op != "||" else [f"if ({' && '.join(map(_negate, parts))}) {give}\n{rest}"]
+            if op == "&&":
+                forms.append("".join(f"if ({_negate(c)}) {give}\n" for c in parts) + rest)
+                for k in range(1, len(parts)):
+                    guard = f"if ({' || '.join(map(_negate, parts[:k]))}) {give}\n"
+                    forms.append(guard + f"if ({' && '.join(parts[k:])}) {{ {block.strip()} }}\n{give}\n")
+                    forms.append(guard + f"if ({' || '.join(map(_negate, parts[k:]))}) {give}\n{rest}")
+            out += [head + body[:at] + f + body[ret.end():].lstrip("\n") + tail for f in forms]
+        # guards: `if (a) return K; if (b) return K;` <-> `if (a || b) return K;`
+        own = _CONST_RETURN.fullmatch(block.rstrip() if block.strip() else "x")
+        if own:
+            if op == "||":
+                split = "\n".join(f"if ({c}) return {own.group(1)};" for c in parts)
+                out.append(head + body[:at] + split + body[end:] + tail)
+            for at2, cond2, block2, end2 in _plain_ifs(body):
+                if at2 > end and not body[end:at2].strip() and block2.strip() == block.strip():
+                    out.append(head + body[:at] + f"if ({cond.strip()} || {cond2.strip()}) return {own.group(1)};"
+                               + body[end2:] + tail)
+    return out
+
+
+_CASE_CONST = r"-?(?:0[xX][0-9A-Fa-f]+|\d+)[uU]?|[A-Z][A-Z0-9_]*"
+
+
+def equality_switch(head: str, body: str, tail: str) -> list[str]:
+    """`x == A || x == B` (or one `x == K`, the last operand of an &&) as a switch with those cases:
+    agbcc compares a switch value in a register of its own, in case order."""
+    out = []
+
+    def test(c: str):
+        m = re.fullmatch(rf"\(?\s*(.+?)\s*(==|!=)\s*({_CASE_CONST})\s*\)?", c.strip())
+        return m.groups() if m and _pure(m.group(1)) else None
+
+    for at, cond, block, end in _plain_ifs(body):
+        op, spans = _cmp_operands(cond)
+        parts = [cond[s:e].strip() for s, e in spans]
+        tests = [test(c) for c in parts]
+        if not parts or re.search(r"\bbreak\b", _blank(block)):
+            continue
+        tail_break = "" if re.search(r"\breturn\b[^;{}]*;\s*$", _blank(block)) else " break;"
+        same = all(tests) and len({(v, o) for v, o, _ in tests}) == 1
+        if same and (len(parts) == 1 or op == {"==": "||", "!=": "&&"}[tests[0][1]]):
+            v, o, _ = tests[0]
+            labels = " ".join(f"case {k}:" for _, _, k in tests)
+            arms = f"{labels} {block.strip()}{tail_break}" if o == "==" else \
+                f"{labels} break; default: {block.strip()}{tail_break}"
+            out.append(head + body[:at] + f"switch ({v}) {{ {arms} }}" + body[end:] + tail)
+        elif op == "&&" and tests[-1] and tests[-1][1] == "==":
+            v, _, k = tests[-1]
+            out.append(head + body[:at] + f"if ({' && '.join(parts[:-1])}) {{ switch ({v}) {{ case {k}: "
+                       f"{block.strip()}{tail_break} }} }}" + body[end:] + tail)
+    return out
+
+
+def compare_sign(head: str, body: str, tail: str) -> list[str]:
+    """The signedness of an ordered comparison: `x > 5` as `x > 5u` or `(u32)x > 5` / `(s32)x > 5` (a
+    bitfield or a narrow local promotes to int, so bhi/bls needs the unsigned spelling)."""
+    out = []
+    for s, e in _cond_spans(body):
+        cond = body[s:e]
+        for a, b in _cmp_operands(cond)[1]:
+            m = re.fullmatch(r"(\s*)([^<>=!]+?)\s*(<=|>=|<|>)\s*([^<>=!]+?)(\s*)", cond[a:b])
+            if not m or _tokens(m.group(2)) is None:
+                continue
+            x, y = m.group(2), m.group(4)
+            forms = [f"({c})({x}) {m.group(3)} {y}" for c in ("u32", "s32") if not x.startswith(f"({c})")]
+            if re.fullmatch(r"0[xX][0-9A-Fa-f]+|\d+", y):
+                forms.insert(0, f"{x} {m.group(3)} {y}u")
+            out += [head + body[:s + a] + m.group(1) + f + m.group(5) + body[s + b:] + tail for f in forms]
+    return out
+
+
+def narrow_bool(head: str, body: str, tail: str) -> list[str]:
+    """`return x != 0;` through a u8/u16 local (neg; orr; lsr #31 on the narrow value)."""
+    return [head + body[:m.start()] + f"{{ {t} v_nz = {m.group(1)}; return v_nz != 0; }}" + body[m.end():] + tail
+            for m in re.finditer(r"\breturn\s+([^;?]+?)\s*!=\s*0\s*;", body) for t in ("u8", "u16")]
+
+
+def local_init(head: str, body: str, tail: str) -> list[str]:
+    """A local declared without a value starting at 0 (the zero register is then live, and reused, before
+    the first real assignment); and a local that only names an expression replaced by it, each use
+    computing it again (agbcc then folds the bitfield shift of each use into the use)."""
+    out, lines = [], body.split("\n")
+    for i in _decls(lines):
+        m = DECL.match(lines[i])
+        name, rest = m.group("name"), m.group("rest").strip()
+        if rest == ";" and "*" not in m.group("ptr"):
+            out.append(lines[:i] + [lines[i].replace(";", " = 0;")] + lines[i + 1:])
+        value = rest[1:-1].strip() if rest.startswith("=") else ""
+        after = "\n".join(lines[i + 1:])
+        uses = re.findall(rf"(?<![\w.>]){name}\b", _blank(after))
+        if value and _tokens(value) and len(_tokens(value)) > 1 and _pure(value) and 1 <= len(uses) <= 8 and \
+                not re.search(rf"(?<![\w.>]){name}\s*(?:[-+*/%&|^]|<<|>>)?=(?!=)|(?:\+\+|--|&)\s*{name}\b|"
+                              rf"(?<![\w.>]){name}\s*(?:\+\+|--)", _blank(after)):
+            out.append(lines[:i] + [re.sub(rf"(?<![\w.>]){name}\b", lambda _: f"({value})", after)])
+    return [head + "\n".join(v) + tail for v in out]
+
+
 def _lines_family(f):
     def run(head: str, body: str, tail: str) -> list[str]:
         return [head + "\n".join(v) + tail for v in f(body.split("\n"))]
@@ -1608,11 +1743,36 @@ def _body_family(f):
 
 
 # in round-robin order: the cap keeps the first few of every family, not all of the first ones
+def pass_param(head: str, body: str, tail: str) -> list[str]:
+    """One more parameter, handed on to the calls that take only the ones before it: a decompiler cannot
+    see an argument that stays in its register (`EffectX(args)` calling `EffectY(args)` for
+    `EffectX(args, target)` calling `EffectY(args, target)`), but agbcc keeps that register free."""
+    m = re.search(r"\(([^()]*)\)\s*\{\s*$", head)
+    if not m:
+        return []
+    names = [p.split()[-1].lstrip("*") for p in m.group(1).split(",") if p.strip() not in ("", "void")]
+    if not names or len(names) > 3:
+        return []
+    typ, name = ("u16", "target") if len(names) == 1 else ("s32", f"a{len(names)}")
+    if re.search(rf"\b{name}\b", head[m.start():] + body):
+        return []
+    new = f"{head[:m.end(1)]}, {typ} {name}{head[m.end(1):]}"
+    calls = list(re.finditer(rf"\b(?!if\b|while\b|switch\b)\w+\(\s*{r'\s*,\s*'.join(map(re.escape, names))}\s*(?=\))", body))
+    out = [new + body + tail]
+    for pick in ([calls] if len(calls) > 1 else []) + [[c] for c in calls]:
+        b = body
+        for c in reversed(pick):
+            b = f"{b[:c.end()]}, {name}{b[c.end():]}"
+        out.append(new + b + tail)
+    return out if calls else []
+
+
 FAMILIES = [split_base, int_to_sym, _lines_family(decl_order), _lines_family(retype), _lines_family(register),
             _body_family(loops), _body_family(goto_loops), _body_family(conditions), _body_family(temps),
             _body_family(casts), _body_family(const_sets), _body_family(init_near_loop), unsink_join, void_ret,
             switch_chain, cross_jump_block, match_trick, narrow_args, commute, negate_else, stmt_order, cmp_swap,
-            ternary, logic_order]
+            ternary, logic_order, early_returns, equality_switch, compare_sign, narrow_bool, local_init,
+            pass_param]
 
 
 def labelled_variants(src: str, family: str = "agbcc", cap: int = 240) -> list[tuple[str, str]]:

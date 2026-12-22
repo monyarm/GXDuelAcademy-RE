@@ -1,0 +1,35 @@
+#include "global.h"
+#include "structs/Duelist.h"
+
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+#include "structs/EffectContext.h"
+
+s32 EffectGamble(struct CardEffectArgs *args) {
+
+    s32 action;
+    if (!args->negated) {
+        if (EffectContext.handler_step != EFFECT_HANDLER_STEP_127) {
+            if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
+                SetTargetSelectRequest(args->player, 21, 0, 0);
+                return EFFECT_HANDLER_STEP_127;
+            }
+        } else {
+            if (DUEL_FIELD->select.unk_46 != 0) {
+
+                if (Duelist[args->player].hand_count <= 4u)
+                    DrawCards(args->player, 5 - Duelist[args->player].hand_count);
+            } else {
+                if (args->player) {
+                    action = ACTION_PLAYER_1 | 44;
+                } else {
+                    action = 44;
+                }
+                QueueActionParams(action, 1, 0);
+            }
+            return EFFECT_HANDLER_STEP_10;
+        }
+    }
+    return 0;
+}

@@ -568,6 +568,50 @@ class TestLeverFamilies(unittest.TestCase):
         self.assertEqual(len({f for f, _ in lab}), 6)       # six families, one variant each
         self.assertEqual(levers.variants(src, cap=6), [x for _, x in lab])
 
+    def test_pass_param(self):
+        src = 's32 F(struct CardEffectArgs *args) {\n    if (args->event == 2) return G(args);\n    return 0;\n}\n'
+        v = self.run_family(levers.pass_param, src)
+        self.assertTrue(any('F(struct CardEffectArgs *args, u16 target)' in x and 'G(args, target)' in x for x in v))
+
+    def test_condition_levers(self):
+        src = 's32 F(s32 a, s32 b) {\n    if (a == 1 && b > 2) {\n        return 1;\n    }\n    return 0;\n}\n'
+        self.assertTrue(any('||' in x and 'return 0;' in x for x in self.run_family(levers.early_returns, src)))
+        self.assertTrue(any('(u32)' in x or '2u' in x.lower() for x in self.run_family(levers.compare_sign, src)))
+
+
+class TestIdioms(unittest.TestCase):
+    """Drafts of matched functions, rewritten to the fields their C uses."""
+
+    def rewrite(self, body, params='u8 *a0, u16 a1', head=''):
+        from gxda import idioms
+        return idioms.rewrite(f'{head}s32 F({params}) {{\n{body}\n}}\n')
+
+    def test_args_fields(self):
+        v = self.rewrite('    if (8 & a0[2]) return (u32)(*a0 << 31) >> 31;\n    return 1 - ((u32)(*a0 << 31) >> 31);')
+        self.assertIn('if (args->negated) return args->player;', v[0])
+        self.assertIn('return OPPONENT(args->player);', v[0])
+
+    def test_location_card(self):
+        at = '(a1 & 127) * 80 + ((u32)((128 & a1) << 16) >> 23) * 11016 + (u32)&Duelist'
+        v = self.rewrite(f'    return (127 & (u32)(((s32 *)({at}))[12] << 12) >> 24) == 0 && *(u8 *)({at} + 51) << 27 < 0;')
+        self.assertIn('return LOCATION_SLOT(LOCATION_CARD(target).zone) == 0 && LOCATION_CARD(target).face_up != 0;', v[0])
+
+    def test_field_across_words(self):
+        head = 'struct Elem0 { u8 _pad0[27]; u8 field_27; u8 field_28; u8 _pad1[10987]; };\n'
+        v = self.rewrite('    struct Elem0 *p0;\n    p0 = (struct Elem0 *)&Duelist;\n'
+                         '    return (63 & p0[(u32)(*a0 << 31) >> 31].field_28) << 1 | (u32)p0[(u32)(*a0 << 31) >> 31].field_27 >> 7;',
+                         head=head)
+        self.assertIn('return Duelist[args->player].hand_count;', v[0])
+
+    def test_switch_from_comparisons(self):
+        from gxda import idioms
+        body = '\nif (x <= 5) {\nif (x == 3) {\nreturn 1;\n}\nif (x == 5) {\nreturn 1;\n}\nreturn 0;\n}\nif (x == 9) {\nreturn 1;\n}\nreturn 0;\n'
+        self.assertEqual(idioms._switches(body).split(),
+                         'switch (x) { case 3: case 5: case 9: return 1; } return 0;'.split())
+
+    def test_unknown_stays(self):
+        self.assertEqual(self.rewrite('    return G(a1);'), [])
+
 
 class TestLdLayout(unittest.TestCase):
     def test_compress_prefix_patterns(self):

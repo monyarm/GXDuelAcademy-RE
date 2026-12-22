@@ -671,6 +671,8 @@ def score(stem: str, src: str, cc: str = None, opt: list = None):
     # the fitted declarations come from asmlift's log; the target may be re-lifted
     stamp = [file_hash(os.path.join(d, 'target.o')), file_hash(os.path.join(d, 'log.txt'))]
     h = hashlib.sha256(src.encode('utf-8', 'replace'))
+    if '#include "game/' in src:
+        h.update(b'game externs')       # fitted_decls leaves those out since then
     h.update(json.dumps([SCORE_VERSION, cc, opt, stamp, headers_stamp(), os.environ.get('AGBCC')]).encode())
     cached = os.path.join(OUT, 'cache', stem, h.hexdigest()[:32] + '.json')
     if os.path.isfile(cached):
@@ -815,14 +817,43 @@ def levers(stem: str, src: str, cc: str, opt: list, rounds: int = 20, jobs: int 
     return best, with_marks(best_body, cc, opt)
 
 
+def idioms(stem: str, src: str, cc: str, opt: list, jobs: int = 4) -> tuple:
+    """The best of SRC and gxda.idioms' rewrites of it and of every decompiler's draft for STEM; a
+    rewrite wins a tie, since the levers get further from field accesses than from address
+    arithmetic.  Returns (score, source)."""
+    from gxda import idioms as idiom
+    drafts = [src]
+    for name in ('out.c', 'asmlift.c', 'm2c.c', 'ghidra.c'):
+        path = os.path.join(OUT, stem, name)
+        if os.path.exists(path) and open(path).read().strip():
+            drafts.append(open(path).read())
+    body = strip_marks(src)
+    cands = [body]
+    for d in dict.fromkeys(drafts):
+        cands += [r for r in idiom.rewrite(strip_marks(d), stem_is_effect(stem)) if r not in cands]
+    with cf.ThreadPoolExecutor(jobs) as ex:
+        scores = list(ex.map(lambda c: score(stem, c, cc, opt), cands))
+    ranked = [(sc, c == body, i) for i, (sc, c) in enumerate(zip(scores, cands)) if sc is not None]
+    if not ranked:
+        return None, src
+    sc, same, i = min(ranked)
+    return sc, src if same else with_marks(cands[i], cc, opt)
+
+
+def stem_is_effect(stem: str) -> bool:
+    """STEM is a card effect function, whose first parameter is a struct CardEffectArgs *."""
+    return bool(re.match(r'(effect|condition|canTarget|cost|selectTarget)[A-Z]', stem))
+
+
 @functools.lru_cache(maxsize=None)
 def phase_version(phase: str) -> str:
     """What a --loop phase's result depends on besides the source: the lever code, the flag
     groups, the permuter settings, and the scoring.  A ledger row from another version (or
     an old row without one, for levers/sweeps) no longer counts as tried."""
     import hashlib
-    from gxda import levers as lv
-    dep = {'levers': open(lv.__file__).read() + inspect_source(levers),
+    from gxda import idioms as idiom, levers as lv
+    dep = {'idioms': open(idiom.__file__).read() + inspect_source(idioms),
+           'levers': open(lv.__file__).read() + inspect_source(levers),
            'sweep': repr(FLAG_GROUPS), 'flags': repr(FLAG_GROUPS),
            'permuter': repr(PERMUTER_WEIGHTS)}.get(phase, '')
     return hashlib.sha1(f'{SCORE_VERSION}{dep}'.encode()).hexdigest()[:8]
@@ -834,8 +865,8 @@ def inspect_source(fn) -> str:
 
 
 def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
-         phases: tuple = ('sweep', 'levers', 'flags', 'permuter')) -> int:
-    """sweep -> levers -> flags -> permuter over STEMS (best first), from tmp/lift/best/STEM.c, a SEEDS/STEM.c
+         phases: tuple = ('idioms', 'sweep', 'levers', 'flags', 'permuter')) -> int:
+    """idioms -> sweep -> levers -> flags -> permuter over STEMS (best first), from tmp/lift/best/STEM.c, a SEEDS/STEM.c
     or asmlift's out.c (functions asmlift wrote no C for are skipped).  A sweep (`flags`: the
     same after the levers) adopts another compiler or flags only when they match: the levers
     climb the default build, which almost every matched function uses.  tmp/lift/ledger.jsonl
@@ -880,6 +911,9 @@ def loop(stems: list, seeds: str = None, seconds: int = 300, jobs: int = 4,
                 elif sc is not None:    # back to the default build (older sweeps marked others)
                     cc, opt, src = 'old_agbcc', ['-O2'], strip_marks(src)
                     sc = score(stem, src, cc, opt)
+            elif phase == 'idioms':
+                cc, opt = file_build_text(src)
+                sc, src = idioms(stem, src, cc, opt, jobs)
             elif phase == 'levers':
                 cc, opt = file_build_text(src)
                 sc, src = levers(stem, src, cc, opt)
@@ -1107,11 +1141,16 @@ def apply(stems: list, results: dict) -> int:
         # the plain register names first (they add `volatile` where asmlift had none)
         texts = [t for x in texts for t in dict.fromkeys((hwnames.plain(x), hwnames.exact(x)))]
         cand = os.path.join(d, 'cand.o')
+        # a callee named since the function was lifted still has its F_<address> name in the draft
+        at = {v: n for n, v in addrs.items() if not n.startswith('F_')}
+        def current(x):
+            return re.sub(r'\bF_([0-9A-F]{8})\b', lambda m: m[0] if m[0] in addrs else at.get(int(m[1], 16), m[0]), x)
+        texts = [current(x) for x in texts]
         for text in texts:            # must compile to the target as written into src/c
             open(cfile, 'w').write(cheaders.add_includes(cclean.clean(text)))
             if shutil.which('clang-format'):    # house style (.clang-format); layout never changes the code
                 subprocess.run(['clang-format', '-i', cfile], check=False)
-            if not compile_c(cfile, [], cand) and disasm(cand) == disasm(os.path.join(d, 'target.o')):
+            if not compile_c(cfile, [], cand) and disasm(cand) == [current(x) for x in disasm(os.path.join(d, 'target.o'))]:
                 break
         else:
             os.remove(cfile)
@@ -1134,8 +1173,10 @@ def fitted_decls(stem: str, cfile: str) -> list:
     log = os.path.join(OUT, stem, 'log.txt')     # none where asmlift never ran (convert error)
     decls = drop_declared(re.findall(r'^asmlift:   (extern .*)$',
                                      open(log).read() if os.path.exists(log) else '', re.M))
-    own = set(re.findall(r'^extern [^;(]*?(\w+)\s*(?:\[[^\]]*\])*;',
-                         open(cfile).read() if os.path.exists(cfile) else '', re.M))
+    text = open(cfile).read() if os.path.exists(cfile) else ''
+    for name in re.findall(r'^#include "(game/[\w/]+\.h)"', text, re.M):     # and what the game headers it uses declare
+        text += open(os.path.join(paths.INCLUDE_DIR, name)).read()
+    own = set(re.findall(r'^extern [^;(]*?(\w+)\s*(?:\[[^\]]*\])*;', text, re.M))
     return [x for x in decls if re.search(r'(\w+)\s*(?:\[[^\]]*\])*\s*;', x)[1] not in own]
 
 
@@ -1489,6 +1530,12 @@ def prettify(stem: str, src: str, cc: str = 'old_agbcc', opt: list = None) -> st
     for m in re.finditer(r'^extern \w+ (\w+)\[\] asm\("\w+"\);\n', src, re.M):
         if not re.search(rf'\b{m[1]}\b', src[:m.start()] + src[m.end():]):
             src = src.replace(m[0], '', 1)
+    if re.search(r'args->|LOCATION_CARD|Duelist\[', src):
+        from gxda import idioms as idiom
+        for edit in idiom.tidy(src):
+            cand = edit(src)
+            if cand != src and score(stem, cand, cc, opt) == 0:
+                src = cand
     return src
 
 
@@ -1553,7 +1600,7 @@ def main() -> int:
                     help='score STEM\'s C under both compilers and the agbcc flag sets')
     ap.add_argument('--loop', action='store_true',
                     help='sweep -> levers -> permuter over the near misses (tmp/lift/near.json, closest first)')
-    ap.add_argument('--phases', default='sweep,levers,flags,permuter', help='--loop: phases to run, in order')
+    ap.add_argument('--phases', default='idioms,sweep,levers,flags,permuter', help='--loop: phases to run, in order')
     ap.add_argument('--seeds', help='--loop: folder of STEM.c starting points (used when tmp/lift/best has none)')
     ap.add_argument('--classify', action='store_true',
                     help='sort the mismatches by kind and distance into tmp/lift/near.json')

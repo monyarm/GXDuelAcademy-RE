@@ -190,6 +190,21 @@ old_agbcc computes a bitfield in the machine mode of its **declared type**, and 
 - **`bgt`/`blt` on an extracted field** means a signed `switch` value: cast it to `s32`. The reverse, `bhi`/`bls` on a bitfield, wants a `(u32)` cast, because the field promotes to `int`.
 - **`neg; orr; lsr #31`** is `return x != 0` on a narrow local (`u8 count = field; return count != 0;`).
 
+## 6e. Card-Effect Shapes (old_agbcc)
+
+`python3 tools/lift.py --loop --only STEM --phases idioms,levers` applies most of these by itself; try it before writing C by hand.
+
+- **Start from fields, not from a draft's shifts.** Address arithmetic in a draft almost never matches, whatever the statement shape. The field access (`LOCATION_CARD(target).zone`) usually does.
+- **Unsigned comparisons of bitfields.** A bitfield promotes to `int`, so `hand_count > 7` gives `bgt`; `bhi`/`bls` in the target means `> 7u`, or a `(u32)` cast when the other side is not a constant.
+- **`args->target` in a local:** `u16 target` gives `lsl #16; lsr #23` for the slot; `u8` does not. For a location kept in a `u8`, bit 7 is `location >> 7` (`LOCATION_U8_PLAYER`), not the masked `LOCATION_PLAYER`.
+- **Zone and player tested together:** `zone == ((args->player << 7) & 0x80)`, mask included.
+- **`DUEL_FIELD->select.x`** gives two pool words (base, large offset); `TargetSelect.x` gives one.
+- **A flag that never changes** (`s32 has_space = 1;` at the top) explains `movs r0,#1; cmp r0,#0`.
+- **Return shape:** `if (a && b) return 1; return 0;` and inverted guards lay out differently; two identical `return` statements can stay separate; leave out the final `return` when the original falls off the end.
+- **Case order does not matter** for the comparison tree a `switch` compiles to; the bodies follow source order.
+- **Registers off by one throughout** (r1/r2 swapped with r2/r3) often mean a missing parameter that is passed on: `EffectX(args, target)` calling `EffectY(args, target)`.
+- **Code after the last `bx`** (`movs r0,#0; bx lr`) is a second function in the same source file, not part of the first.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.
