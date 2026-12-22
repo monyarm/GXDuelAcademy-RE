@@ -16,7 +16,6 @@ SelectTargetCorpseOfYataGarasu:
     beq	.L_skip_2
     movs	r0, #0
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     movs	r0, #16
@@ -90,10 +89,16 @@ SelectTargetCorpseOfYataGarasu:
     b	.L_skip_5
 .L_skip_6:
     ldr	r0, =str_select_effect_to_activate
+.ifdef REGION_JP
+    ldr	r2, =0x00000DF2
+    add	r1, r0, r2
+    ldr	r3, =0x00000E1C
+.else
     movs	r2, #230
     lsl	r2, r2, #4
     add	r1, r0, r2
     ldr	r3, =0x00000E7C
+.endif
     add	r2, r0, r3
     movs	r3, #0
     bl	AskMultiple
@@ -116,7 +121,11 @@ SelectTargetCorpseOfYataGarasu:
     b	.L_return
     .ltorg
 .L_skip_2:
+.ifdef REGION_JP
+    ldr	r0, =PromptState
+.else
     ldr	r0, [pc, #20]
+.endif
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
@@ -128,7 +137,9 @@ SelectTargetCorpseOfYataGarasu:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
+.ifndef REGION_JP
     .hword 0x0000
     ldrb	r0, [r2, #3]
     lsl	r2, r0, #8
+.endif
     .ltorg

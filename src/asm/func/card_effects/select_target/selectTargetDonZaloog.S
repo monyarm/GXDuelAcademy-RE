@@ -80,9 +80,15 @@ SelectTargetDonZaloog:
     b	.L_case_5
 .L_skip_4:
     ldr	r0, =str_select_effect_to_activate
+.ifdef REGION_JP
+    ldr	r4, =0x00000A2A
+    add	r1, r0, r4
+    ldr	r3, =0x00000AF6
+.else
     ldr	r4, =0x00000A2E
     add	r1, r0, r4
     ldr	r3, =0x00000B28
+.endif
     add	r2, r0, r3
     movs	r3, #0
     bl	AskMultiple
@@ -98,10 +104,17 @@ SelectTargetDonZaloog:
     b	.L_skip_8
     .ltorg
 .L_skip_6:
+.ifdef REGION_JP
+    ldr	r0, =str_select_effect_to_activate
+    ldr	r2, =0x00000A56
+    add	r1, r0, r2
+    ldr	r3, =0x00000AF6
+.else
     ldr	r0, [pc, #32]
     ldr	r2, =0x00000A6A
     add	r1, r0, r2
     ldr	r3, =0x00000B28
+.endif
     add	r2, r0, r3
     movs	r3, #0
     bl	AskMultiple
@@ -115,16 +128,27 @@ SelectTargetDonZaloog:
     movs	r1, #128
     lsl	r1, r1, #4
     b	.L_skip_8
+.ifndef REGION_JP
     add	r7, pc, #952
     lsr	r6, r0, #5
+.endif
     .ltorg
 .L_skip_7:
+.ifdef REGION_JP
+    ldr	r0, =str_select_effect_to_activate
+    ldr	r2, =0x00000A2A
+    add	r1, r0, r2
+    ldr	r3, =0x00000A56
+    add	r2, r0, r3
+    ldr	r4, =0x00000AF6
+.else
     ldr	r0, [pc, #36]
     ldr	r2, =0x00000A2E
     add	r1, r0, r2
     ldr	r3, =0x00000A6A
     add	r2, r0, r3
     ldr	r4, =0x00000B28
+.endif
     add	r3, r0, r4
     bl	AskMultiple
     ldr	r2, =EffectContext
@@ -137,12 +161,18 @@ SelectTargetDonZaloog:
     movs	r1, #192
     lsl	r1, r1, #4
     b	.L_skip_8
+.ifndef REGION_JP
     .hword 0x0000
     add	r7, pc, #952
     lsr	r6, r0, #5
+.endif
     .ltorg
 .L_case_2:
+.ifdef REGION_JP
+    ldr	r0, =PromptState
+.else
     .hword 0x4804
+.endif
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -151,9 +181,11 @@ SelectTargetDonZaloog:
     cmp	r0, #1
     beq	.L_skip_10
     b	.L_skip_11
+.ifndef REGION_JP
     .hword 0x0000
     ldrb	r0, [r2, #3]
     lsl	r2, r0, #8
+.endif
     .ltorg
 .L_skip_9:
     add	r0, r6, #0
@@ -174,7 +206,6 @@ SelectTargetDonZaloog:
     cmp	r0, #1
     beq	.L_skip_14
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     add	r0, r6, #0
@@ -219,7 +250,11 @@ SelectTargetDonZaloog:
     b	.L_return
     .ltorg
 .L_case_6:
+.ifdef REGION_JP
+    ldr	r0, =0x000E000E
+.else
     .hword 0x4808
+.endif
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop_2
@@ -235,8 +270,10 @@ SelectTargetDonZaloog:
     movs	r0, #1
     bl	PlaySfx
     b	.L_case_5
+.ifndef REGION_JP
     lsl	r6, r1, #0
     lsl	r6, r1, #0
+.endif
     .ltorg
 .L_skip_17:
     movs	r0, #3
@@ -276,7 +313,6 @@ SelectTargetDonZaloog:
     movs	r0, #3
     bl	PlaySfx
     b	.L_loop_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     movs	r0, #1

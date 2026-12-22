@@ -1,6 +1,345 @@
 .file "selectTargetThrowstoneUnit.S"
 .thumb
 SelectTargetThrowstoneUnit:
+.ifdef REGION_JP
+    push	{r4, r5, r6, r7, lr}
+    mov	r7, sl
+    mov	r6, r9
+    mov	r5, r8
+    push	{r5, r6, r7}
+    sub	sp, #260
+    add	r7, r0, #0
+    ldr	r0, =EffectContext
+    movs	r1, #248
+    lsl	r1, r1, #3
+    add	r4, r0, r1
+    ldr	r0, [r4, #0]
+    lsl	r0, r0, #14
+    lsr	r0, r0, #24
+    cmp	r0, #1
+    beq	.L_jp
+    cmp	r0, #1
+    bgt	.L_jp_2
+    cmp	r0, #0
+    beq	.L_jp_3
+    b	.L_jp_4
+    .ltorg
+.L_jp_2:
+    cmp	r0, #2
+    bne	.L_jp_5
+    b	.L_jp_6
+.L_jp_5:
+    b	.L_jp_4
+.L_jp_3:
+    movs	r0, #16
+    neg	r0, r0
+    ldrb	r2, [r7, #8]
+    and	r0, r2
+    strb	r0, [r7, #8]
+    ldr	r1, =str_select_5_s_7_monster_to_offer
+    ldr	r3, =0x00003730
+    add	r2, r1, r3
+    mov	r0, sp
+    bl	ReplaceStringInTemplate2
+    mov	r0, sp
+.L_jp_17:
+    bl	AskQuestion
+    ldr	r2, [r4, #0]
+    lsl	r1, r2, #14
+    lsr	r1, r1, #24
+    add	r1, #1
+    movs	r0, #255
+    and	r1, r0
+    lsl	r1, r1, #10
+    ldr	r0, =0xFFFC03FF
+    and	r0, r2
+    orr	r0, r1
+    str	r0, [r4, #0]
+    b	.L_jp_7
+    .ltorg
+.L_jp:
+    movs	r0, #240
+    bl	F_08009094
+    cmp	r0, #0
+    bne	.L_jp_8
+    b	.L_jp_7
+.L_jp_8:
+    ldr	r4, =Duelist
+    ldr	r1, =0x00005668
+    add	r0, r4, r1
+    ldrb	r0, [r0, #0]
+    mov	r9, r0
+    cmp	r0, #255
+    bne	.L_jp_9
+    b	.L_jp_10
+.L_jp_9:
+    movs	r1, #127
+    and	r1, r0
+    lsl	r0, r1, #2
+    add	r0, r0, r1
+    lsl	r0, r0, #4
+    mov	r3, r9
+    lsr	r2, r3, #7
+    ldr	r1, =DUELIST_SIZE
+    mul	r1, r2
+    add	r0, r0, r1
+    add	r0, r0, r4
+    add	r0, #48
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #27
+    lsr	r0, r0, #27
+    cmp	r0, #15
+    beq	.L_jp_11
+    b	.L_jp_10
+.L_jp_11:
+    ldrh	r0, [r7, #0]
+    lsl	r2, r0, #23
+    lsr	r2, r2, #24
+    mov	r0, r9
+    movs	r1, #3
+    bl	F_08010814
+    lsl	r0, r0, #16
+    cmp	r0, #0
+    bne	.L_jp_12
+    b	.L_jp_10
+.L_jp_12:
+    movs	r1, #0
+    str	r1, [sp, #256]
+.L_jp_16:
+    movs	r2, #0
+    mov	ip, r2
+    movs	r0, #11
+    ldr	r3, [sp, #256]
+    mul	r0, r3
+    ldr	r1, =TargetSelect
+    add	r5, r0, r1
+.L_jp_15:
+    ldrb	r2, [r5, #0]
+    cmp	r2, #255
+    beq	.L_jp_13
+    cmp	r2, r9
+    beq	.L_jp_13
+    movs	r3, #127
+    mov	r8, r3
+    add	r0, r2, #0
+    and	r0, r3
+    lsl	r1, r0, #2
+    add	r1, r1, r0
+    lsl	r1, r1, #4
+    movs	r6, #128
+    lsr	r0, r2, #7
+    ldr	r2, =DUELIST_SIZE
+    mov	sl, r2
+    mov	r3, sl
+    mul	r3, r0
+    add	r0, r3, #0
+    add	r4, r1, r0
+    ldr	r0, =Duelist
+    add	r2, r4, r0
+    ldr	r0, [r2, #48]
+    lsl	r0, r0, #12
+    lsr	r0, r0, #24
+    mov	r1, r8
+    and	r1, r0
+    cmp	r1, #0
+    bne	.L_jp_13
+    add	r0, r2, #0
+    add	r0, #51
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #27
+    cmp	r0, #0
+    bge	.L_jp_13
+    ldr	r3, =Duelist
+    add	r3, #44
+    add	r3, r4, r3
+    ldrh	r1, [r7, #0]
+    lsl	r2, r1, #23
+    lsr	r1, r2, #24
+    mov	r0, r8
+    and	r0, r1
+    lsl	r1, r0, #2
+    add	r1, r1, r0
+    lsl	r1, r1, #4
+    lsr	r2, r2, #24
+    add	r0, r6, #0
+    and	r0, r2
+    lsr	r0, r0, #7
+    mov	r2, sl
+    mul	r2, r0
+    add	r0, r2, #0
+    add	r1, r1, r0
+    ldr	r4, =Duelist
+    add	r4, #40
+    add	r1, r1, r4
+    ldr	r2, [r3, #0]
+    ldr	r0, [r1, #0]
+    cmp	r2, r0
+    bls	.L_jp_14
+.L_jp_13:
+    add	r5, #1
+    movs	r3, #1
+    add	ip, r3
+    mov	r0, ip
+    cmp	r0, #4
+    ble	.L_jp_15
+    ldr	r1, [sp, #256]
+    add	r1, #1
+    str	r1, [sp, #256]
+    cmp	r1, #1
+    ble	.L_jp_16
+    b	.L_jp_10
+    .ltorg
+.L_jp_6:
+    ldr	r0, =str_select_monster_to_destroy
+    b	.L_jp_17
+    .ltorg
+.L_jp_4:
+    ldr	r0, =0x00E000E0
+    bl	F_08009094
+    cmp	r0, #0
+    bne	.L_jp_18
+    b	.L_jp_7
+.L_jp_18:
+    ldr	r5, =Duelist
+    ldr	r2, =0x00005668
+    add	r0, r5, r2
+    ldrb	r4, [r0, #0]
+    ldrh	r0, [r7, #0]
+    lsl	r3, r0, #23
+    lsr	r1, r3, #24
+    movs	r2, #127
+    mov	r9, r2
+    mov	r0, r9
+    and	r0, r1
+    lsl	r1, r0, #2
+    add	r1, r1, r0
+    lsl	r1, r1, #4
+    lsr	r2, r3, #24
+    movs	r0, #128
+    mov	r8, r0
+    and	r0, r2
+    lsl	r0, r0, #16
+    lsr	r0, r0, #23
+    ldr	r6, =DUELIST_SIZE
+    mul	r0, r6
+    add	r1, r1, r0
+    add	r0, r5, #0
+    add	r0, #40
+    add	r1, r1, r0
+    ldr	r2, [r1, #0]
+    lsr	r3, r3, #24
+    ldrb	r1, [r7, #11]
+    cmp	r1, r3
+    bne	.L_jp_19
+    ldrb	r3, [r7, #10]
+    lsl	r2, r3, #8
+    ldrb	r0, [r7, #9]
+    orr	r2, r0
+.L_jp_19:
+    add	r0, r4, #0
+    mov	r1, r9
+    and	r0, r1
+    lsl	r1, r0, #2
+    add	r1, r1, r0
+    lsl	r1, r1, #4
+    add	r0, r4, #0
+    mov	r3, r8
+    and	r0, r3
+    asr	r0, r0, #7
+    mul	r0, r6
+    add	r1, r1, r0
+    add	r0, r5, #0
+    add	r0, #44
+    add	r1, r1, r0
+    ldr	r0, [r1, #0]
+    cmp	r0, r2
+    bhi	.L_jp_10
+    add	r0, r7, #0
+    add	r1, r4, #0
+    bl	F_08051680
+    cmp	r0, #0
+    beq	.L_jp_10
+    movs	r0, #1
+    b	.L_jp_20
+    .ltorg
+.L_jp_14:
+    mov	r0, r9
+    mov	r1, r8
+    and	r0, r1
+    lsl	r1, r0, #2
+    add	r1, r1, r0
+    lsl	r1, r1, #4
+    mov	r0, r9
+    and	r0, r6
+    asr	r0, r0, #7
+    mov	r2, sl
+    mul	r2, r0
+    add	r0, r2, #0
+    add	r1, r1, r0
+    add	r1, r1, r4
+    ldr	r1, [r1, #0]
+    add	r0, r7, #0
+    bl	F_080516C8
+    add	r0, r7, #0
+    mov	r1, r9
+    bl	F_08051680
+    ldrb	r3, [r7, #0]
+    lsl	r0, r3, #31
+    lsr	r0, r0, #31
+    ldrh	r7, [r7, #0]
+    lsl	r3, r7, #23
+    lsr	r2, r3, #24
+    mov	r1, r8
+    and	r1, r2
+    lsl	r2, r1, #2
+    add	r2, r2, r1
+    lsl	r2, r2, #4
+    lsr	r3, r3, #24
+    and	r6, r3
+    lsr	r1, r6, #7
+    mov	r3, sl
+    mul	r3, r1
+    add	r1, r3, #0
+    add	r2, r2, r1
+    ldr	r1, =Duelist
+    add	r2, r2, r1
+    ldrh	r2, [r2, #36]
+    lsl	r2, r2, #17
+    lsr	r2, r2, #17
+    mov	r1, r9
+    bl	F_080184EC
+    ldr	r2, =EffectContext
+    movs	r3, #248
+    lsl	r3, r3, #3
+    add	r2, r2, r3
+    ldr	r3, [r2, #0]
+    lsl	r1, r3, #14
+    lsr	r1, r1, #24
+    add	r1, #1
+    movs	r0, #255
+    and	r1, r0
+    lsl	r1, r1, #10
+    ldr	r0, =0xFFFC03FF
+    and	r0, r3
+    orr	r0, r1
+    str	r0, [r2, #0]
+    b	.L_jp_7
+    .ltorg
+.L_jp_10:
+    movs	r0, #3
+    bl	PlaySfx
+.L_jp_7:
+    movs	r0, #0
+.L_jp_20:
+    add	sp, #260
+    pop	{r3, r4, r5}
+    mov	r8, r3
+    mov	r9, r4
+    mov	sl, r5
+    pop	{r4, r5, r6, r7}
+    pop	{r1}
+    bx	r1
+.else
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -180,7 +519,6 @@ SelectTargetThrowstoneUnit:
 .L_skip_11:
     movs	r0, #1
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     movs	r0, #240
@@ -315,7 +653,6 @@ SelectTargetThrowstoneUnit:
     cmp	r1, #1
     ble	.L_loop_5
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     movs	r2, #0
@@ -477,7 +814,6 @@ SelectTargetThrowstoneUnit:
     beq	.L_skip_16
     movs	r0, #1
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     ldr	r1, =str_select_5_s_7_monster_to_offer
@@ -505,7 +841,6 @@ SelectTargetThrowstoneUnit:
     orr	r0, r1
     str	r0, [r2, #0]
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
     mov	r0, sl
@@ -576,3 +911,4 @@ SelectTargetThrowstoneUnit:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
+.endif

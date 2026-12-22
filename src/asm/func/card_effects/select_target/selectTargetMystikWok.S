@@ -88,7 +88,6 @@ SelectTargetMystikWok:
     ldr	r0, =str_select_monster_to_offer_as_a_tribute
     bl	AskQuestion
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     movs	r0, #240
@@ -114,9 +113,15 @@ SelectTargetMystikWok:
     cmp	r0, #0
     beq	.L_skip_7
     ldr	r0, =str_will_you_target_atk_or_def
+.ifdef REGION_JP
+    ldr	r2, =0x00000CD6
+    add	r1, r0, r2
+    ldr	r3, =0x00000CDE
+.else
     ldr	r2, =0x00000D92
     add	r1, r0, r2
     ldr	r3, =0x00000D96
+.endif
     add	r2, r0, r3
     movs	r3, #0
     bl	AskMultiple

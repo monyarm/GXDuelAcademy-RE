@@ -19,8 +19,12 @@ SelectTargetOrderToCharge:
     and	r0, r1
     strb	r0, [r5, #8]
     ldr	r1, =str_select_5_s_7_monster_to_offer
+.ifdef REGION_JP
+    ldr	r0, =0x0000368E
+.else
     movs	r0, #211
     lsl	r0, r0, #6
+.endif
     add	r2, r1, r0
     mov	r0, sp
     bl	ReplaceStringInTemplate2
@@ -38,10 +42,13 @@ SelectTargetOrderToCharge:
     orr	r0, r1
     str	r0, [r4, #0]
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
+.ifdef REGION_JP
+    ldr	r1, =SysState
+.else
     ldr	r1, [pc, #24]
+.endif
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -54,9 +61,11 @@ SelectTargetOrderToCharge:
     and	r2, r0
     str	r2, [r4, #0]
     b	.L_skip_2
+.ifndef REGION_JP
     .hword 0x0000
     lsl	r0, r0, #1
     lsl	r0, r0, #12
+.endif
     .ltorg
 .L_skip_3:
     movs	r0, #224
@@ -79,7 +88,6 @@ SelectTargetOrderToCharge:
     beq	.L_skip_4
     movs	r0, #1
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     movs	r0, #3

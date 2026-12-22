@@ -75,7 +75,11 @@ SelectTargetNinjitsuArtOfTransformation:
     and	r0, r1
     strb	r0, [r6, #8]
     ldr	r1, =str_select_5_s_7_to_offer
+.ifdef REGION_JP
+    ldr	r0, =0x00002F4A
+.else
     ldr	r0, =0x00002E70
+.endif
     add	r2, r1, r0
     mov	r0, sp
     bl	ReplaceStringInTemplate2

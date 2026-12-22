@@ -95,7 +95,12 @@ EffectSpiritOfThePharaoh:
     b	.L_skip_2
 .L_skip_6:
     ldr	r1, =str_will_you_special_summon_5_s_7_monster_to
+.ifdef REGION_JP
+    movs	r0, #236
+    lsl	r0, r0, #6
+.else
     ldr	r0, =0x000039A2
+.endif
     add	r2, r1, r0
     mov	r0, sp
     bl	ReplaceStringInTemplate2
@@ -115,7 +120,6 @@ EffectSpiritOfThePharaoh:
     bl	AskQuestion
     movs	r0, #125
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     ldrb	r2, [r6, #0]
@@ -150,7 +154,6 @@ EffectSpiritOfThePharaoh:
     bl	FusionSummonDialogue
     movs	r0, #124
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldrb	r6, [r6, #0]
@@ -165,7 +168,6 @@ EffectSpiritOfThePharaoh:
     bl	RecordMonsterSet
     movs	r0, #123
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case:
     movs	r0, #1

@@ -91,7 +91,6 @@ EffectFuhRinKaZan:
     cmp	r0, #0
     beq	.L_skip_14
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     cmp	r0, #2
@@ -132,7 +131,6 @@ EffectFuhRinKaZan:
     ldr	r2, [r2, #0]
     movs	r3, #0
     b	.L_skip_18
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
     ldr	r0, =str_select_effect_to_activate
@@ -185,12 +183,20 @@ EffectFuhRinKaZan:
     cmp	r0, #1
     beq	.L_skip_20
     ldr	r0, =str_select_effect_to_activate
+.ifdef REGION_JP
+    ldr	r2, =0x00000B68
+    add	r1, r0, r2
+    ldr	r3, =0x00000B94
+    add	r2, r0, r3
+    ldr	r4, =0x00000E98
+.else
     ldr	r2, =0x00000B8E
     add	r1, r0, r2
     ldr	r3, =0x00000BB8
     add	r2, r0, r3
     movs	r4, #240
     lsl	r4, r4, #4
+.endif
     add	r3, r0, r4
     bl	AskMultiple
     movs	r0, #126
@@ -218,12 +224,20 @@ EffectFuhRinKaZan:
     cmp	r0, #1
     beq	.L_skip_23
     ldr	r0, =str_select_effect_to_activate
+.ifdef REGION_JP
+    ldr	r2, =0x00000BC6
+    add	r1, r0, r2
+    ldr	r3, =0x00000E1C
+    add	r2, r0, r3
+    ldr	r4, =0x00000E98
+.else
     ldr	r2, =0x00000BEA
     add	r1, r0, r2
     ldr	r3, =0x00000E7C
     add	r2, r0, r3
     movs	r4, #240
     lsl	r4, r4, #4
+.endif
     add	r3, r0, r4
     bl	AskMultiple
     movs	r0, #127
@@ -395,7 +409,6 @@ EffectFuhRinKaZan:
     ble	.L_loop_27
     bl	ProcessCardActions
     b	.L_case_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
     ldrb	r6, [r6, #0]

@@ -59,7 +59,6 @@ SelectTargetCopycat:
     orr	r0, r1
     str	r0, [r5, #0]
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     movs	r0, #224
@@ -78,7 +77,6 @@ SelectTargetCopycat:
 .L_skip_2:
     movs	r0, #1
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     movs	r0, #3
@@ -139,7 +137,11 @@ SelectTargetCopycat:
     b	.L_return_2
     .ltorg
 .L_skip_12:
+.ifdef REGION_JP
+    ldr	r0, =0x00E000E0
+.else
     ldr	r0, [pc, #64]
+.endif
     bl	F_08009094
     cmp	r0, #0
     beq	.L_loop
@@ -170,8 +172,10 @@ SelectTargetCopycat:
     orr	r0, r1
     str	r0, [r6, #0]
     b	.L_loop
+.ifndef REGION_JP
     lsl	r0, r4, #3
     lsl	r0, r4, #3
+.endif
     .ltorg
 .L_skip_13:
     movs	r0, #3
@@ -179,10 +183,16 @@ SelectTargetCopycat:
     b	.L_loop
 .L_skip_10:
     ldr	r0, =str_which_points_will_you_increase_by_700
+.ifdef REGION_JP
+    ldr	r2, =0x00001D78
+    add	r1, r0, r2
+    ldr	r3, =0x00001D88
+.else
     ldr	r2, =0x00001CF6
     add	r1, r0, r2
     movs	r3, #232
     lsl	r3, r3, #5
+.endif
     add	r2, r0, r3
     movs	r3, #0
     bl	AskMultiple
@@ -199,10 +209,13 @@ SelectTargetCopycat:
     orr	r0, r1
     str	r0, [r6, #0]
     b	.L_loop
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
+.ifdef REGION_JP
+    ldr	r0, =PromptState
+.else
     ldr	r0, [pc, #20]
+.endif
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
@@ -214,6 +227,8 @@ SelectTargetCopycat:
     pop	{r4, r5, r6}
     pop	{r1}
     bx	r1
+.ifndef REGION_JP
     ldrb	r0, [r2, #3]
     lsl	r2, r0, #8
+.endif
     .ltorg

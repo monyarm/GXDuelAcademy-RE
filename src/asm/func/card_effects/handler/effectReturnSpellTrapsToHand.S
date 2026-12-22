@@ -33,12 +33,14 @@ EffectReturnSpellTrapsToHand:
     bl	CallCanTarget
     cmp	r0, #0
     beq	.L_skip_2
+.ifndef REGION_JP
     add	r0, r4, #0
     movs	r1, #33
     bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
+.endif
     ldrh	r1, [r7, #0]
     lsl	r2, r1, #23
     lsr	r2, r2, #24
