@@ -1,0 +1,17 @@
+#include "global.h"
+#include "card_ids.h"
+#include "card_predicates/gravekeepers_cannonholder_tribute_cases.inc"
+#include "game/card.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/Duelist.h"
+
+s32 CanTargetGravekeepersCannonholder(struct CardEffectArgs *args, u16 target) {
+    if (LOCATION_CARD(target).zone == ((args->player << 7) & 0x80)) {
+        switch (card_number_to_id[LOCATION_CARD(target).card]) {
+            GRAVEKEEPERS_CANNONHOLDER_TRIBUTE_CASES
+            return (u16)F_08010814(target, 3, args->location);
+        }
+    }
+    return 0;
+}
