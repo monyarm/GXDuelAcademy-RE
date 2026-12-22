@@ -80,7 +80,7 @@ travels in a private `gXPh` PNG chunk, written only when some palette entry has 
 | Duel cut-ins, character dialog sprites | `src/png/cutins/`, `src/png/dialog_sprites/` | PNG (8bpp) + palette swatches; same darkFunction layouts as below | image editor, darkFunction Editor |
 | Sprite animations | `src/png/ui/`, `src/png/sprites/`, `src/png/fx/`, `src/png/cutins/`, `src/png/dialog_sprites/`: `.sprites` + `.anim` | [darkFunction Editor](https://github.com/darkFunction/darkFunction-Editor) XML over the sheet PNG; piece names `c<col>_r<row>_<w>x<h>[_p<palette>]`, first animation `_frames` is the frame table, delays in game frames | darkFunction Editor |
 | Sound effects (pre-archive PCM bank) | `src/audio/direct/` | WAV | audio editor |
-| Music | `python3 tools/export_sound.py sf2` and `midi` → `src/audio/gxda.sf2`, `src/audio/music/song_NN.mid` | SoundFont of the game's samples + PSG voices; one MIDI per song (loop markers `loopStart`/`loopEnd`) | any SF2-capable player/DAW (export only) |
+| Music | `python3 tools/export_sound.py sf2` and `midi` → `src/audio/gxda.sf2`, `src/audio/music/<name>.mid` | SoundFont of the game's samples + PSG voices; one MIDI per song (loop markers `loopStart`/`loopEnd`) | any SF2-capable player/DAW (export only) |
 | Instrument samples | `python3 tools/export_sound.py samples` → `src/audio/samples/arc_NNN.wav` | WAV at each sample's real rate; an edited WAV replaces that sample in the build | audio editor |
 | Code | `src/asm/func/*.S` | Thumb assembly, one file per function | text editor |
 

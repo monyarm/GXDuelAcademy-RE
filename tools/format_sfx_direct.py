@@ -29,7 +29,7 @@ def main() -> int:
                 exprs.append('0')
         w.expr_words(exprs, externs).bytes(e['params'])
     for k, e in enumerate(sfx):
-        w.label(f'sfx_direct_{k}_track').bytes(track(e['sample'], e['volume']))
+        w.label(f'sfx_direct_{k}_track').bytes(track(k, e['volume']))
     w.balign(16)
     asmout.write_file(paths.generated('c_src/sfx_direct.c'),
                       w.render('format_sfx_direct.py'))

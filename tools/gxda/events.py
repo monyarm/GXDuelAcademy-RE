@@ -11,7 +11,7 @@ import json
 import os
 import struct
 
-from gxda import cards, characters, duels, jsonc, locations, paths, rom, shop, tokens
+from gxda import cards, characters, duels, jsonc, locations, paths, rom, shop, songs, sound, tokens
 from gxda.slug import unique_slugs
 
 TABLE, STREAM, END = 0x13EB200, 0x13EBB90, 0x13F6012
@@ -25,9 +25,6 @@ DIR = os.path.join(paths.DATA_DIR, 'events')
 DIR_JP = os.path.join(DIR, 'jp')
 REGISTRY = os.path.join(paths.DATA_DIR, 'event_opcodes.jsonc')
 FLAGS = os.path.join(paths.DATA_DIR, 'flags.jsonc')
-AUDIO_NAMES = os.path.join(paths.DATA_DIR, 'audio_names.jsonc')
-MUSIC_TABLE, SOUND_TABLE, SOUND_END = 0x5EF594, 0x5EF5F4, 0x5EF640   # sound_misc_tables
-MUSIC_COUNT, SOUND_COUNT = (SOUND_TABLE - MUSIC_TABLE) // 2, (SOUND_END - SOUND_TABLE) // 2
 
 
 @functools.cache
@@ -60,15 +57,12 @@ def enums() -> dict:
     with open(os.path.join(paths.DATA_DIR, 'strings', '05_rank_system.json'), encoding='utf-8') as f:
         titles = [e['label'] for e in json.load(f)['entries'] if e.get('label', '').startswith('rank_title_')]
     out['rank'] = make(enumerate((t.removeprefix('rank_title_') for t in titles), 1))
-    # music / sound params index tables in the sound engine data: index -> song
-    # or sound effect number, which is what the C code passes ('song', 'sfx'); 0
-    # stops, music 1 picks the song of the weekday or the weekend
-    audio = jsonc.load_jsonc(AUDIO_NAMES)
-    out['song'], out['sfx'] = make(enumerate(audio['music'])), make(enumerate(audio['sound']))
-    songs = struct.unpack(f'<{MUSIC_COUNT}H', rom.read(MUSIC_TABLE, 2 * MUSIC_COUNT))
-    sfx = struct.unpack(f'<{SOUND_COUNT}H', rom.read(SOUND_TABLE, 2 * SOUND_COUNT))
-    out['music'] = make([(0, 'stop'), (1, 'song_of_the_day')] + [(i, audio['music'][songs[i]]) for i in range(2, MUSIC_COUNT)])
-    out['sound'] = make([(0, 'stop')] + [(i, audio['sound'][sfx[i]]) for i in range(1, SOUND_COUNT)])
+    # songs and sound effects by the number the C code passes ('song', 'sfx'), and by the id the
+    # scripts store, an index into sound_music_index / sound_sfx_index (format_sound_tables.py)
+    song, sfx = songs.names(), sound.effect_names()
+    out['song'], out['sfx'] = make(enumerate(song)), make(enumerate(sfx))
+    out['music'] = make(enumerate(['stop', 'song_of_the_day', *song]))
+    out['sound'] = make(enumerate(['stop', *sfx]))
     out['flag'] = make(enumerate(jsonc.load_jsonc(FLAGS)))
     duel = duels.names(duels.load())
     out['duel'] = duel, {n: i for i, n in duel.items()}

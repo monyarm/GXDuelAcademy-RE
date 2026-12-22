@@ -92,13 +92,15 @@ def emit(out_path: str) -> None:
 
 
 def emit_direct(out_path: str) -> None:
-    """Pre-archive PCM bank from src/audio/direct/direct_NN.wav."""
-    data = bytearray(b'\0' * (4 * sound.DIRECT_COUNT))
+    """Pre-archive PCM bank from src/audio/direct/<name>.wav, one per
+    sound effect of sfx_direct.json."""
+    names = sound.effect_names()
+    data = bytearray(b'\0' * (4 * len(names)))
     symbols = [('sound_direct_table', 0)]
-    relocs = [(4 * i, f'sound_direct_{i:02d}', 0) for i in range(sound.DIRECT_COUNT)]
+    relocs = [(4 * i, f'sound_direct_{i:02d}', 0) for i in range(len(names))]
     BLOCK_DIR.mkdir(parents=True, exist_ok=True)
-    for i in range(sound.DIRECT_COUNT):
-        pcm = _wav_pcm(AUDIO_DIR / 'direct' / f'direct_{i:02d}.wav')
+    for i, name in enumerate(names):
+        pcm = _wav_pcm(Path(sound.DIRECT_DIR) / f'{name}.wav')
         pcm_path = BLOCK_DIR / f'direct_{i:02d}.pcm'
         pcm_path.write_bytes(pcm)
         rate, loop = sound.DIRECT_HEAD

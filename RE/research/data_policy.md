@@ -118,8 +118,8 @@ refuse to overwrite existing committed files without `--force`.
 | Dialogue glyph sheets | ROM-derived | *(nothing; codes above are committed)* | `src/png/font/font<h>.png` ← `export_font.py` |
 | Duelist portraits, 29 ids x 5 variants (PNG) | ROM-derived | *(nothing; names from characters.json)* | `src/png/duelists/<slug>_v<k>.png` ← `export_duelists.py` |
 | Sound archive MATRIX1, 172 blocks (decoded samples) | ROM-derived | *(nothing)* | `src/audio/samples/arc_NNN.wav` ← `export_sound.py` |
-| Pre-archive PCM bank (37 samples) | ROM-derived | *(nothing)* | `src/audio/direct/direct_NN.wav` ← `export_sound.py` |
-| Music | ROM-derived | *(nothing)* | `src/audio/music/song_NN.mid` ← `export_sound.py` |
+| Pre-archive PCM bank (37 samples) | ROM-derived | *(nothing)* | `src/audio/direct/<name>.wav` ← `export_sound.py` |
+| Music | ROM-derived | *(nothing)* | `src/audio/music/<name>.mid` ← `export_sound.py` |
 | Location backgrounds, duel fields, exam UI, boot screens, island map, tile images, placed art | ROM-derived | committed `*.jsonc` configs | respective exporters |
 | JP card name/desc pools | committed in `card.json` | `card.json` | `export_cards.py` (reset only) |
 

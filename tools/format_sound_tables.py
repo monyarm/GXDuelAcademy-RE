@@ -50,7 +50,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cdata, paths, rom  # noqa: E402
+from gxda import asmout, cdata, paths, rom, songs, sound  # noqa: E402
 
 WAVES = os.path.join(paths.DATA_DIR, 'wave_shapes.json')
 PAN_GAINS = os.path.join(paths.DATA_DIR, 'pan_gains.json')
@@ -59,7 +59,6 @@ WAVES_AT, WAVES_END, VOLUMES = 0x5E66C0, 0x5E70C0, 16
 
 C2 = 440 * 2 ** (-33 / 12)
 RATES = [21024, 18157, 15768, 13379, 10512]
-MUSIC_IDS, SFX_IDS = (0x5EF5F4 - 0x5EF594) // 2, (0x5EF640 - 0x5EF5F4) // 2   # table sizes
 PCM_STEPS, PSG_STEPS, LFO_STEPS = 1536, 2688, 256
 NOISE_NR43 = [0x00, 0x88, 0x60, 0x00, 0x00, 0x00]
 
@@ -170,8 +169,8 @@ def main() -> int:
     w.label('sound_interleave')
     for r in range(4):
         w.bytes([(i % 2 ** r) * (16 >> r) + (i >> r) for i in range(16)])
-    w.label('sound_music_index').hwords16([0, 0] + list(range(MUSIC_IDS - 2)))
-    w.label('sound_sfx_index').hwords16([0] + list(range(SFX_IDS - 1)))
+    w.label('sound_music_index').hwords16([0, 0, *range(len(songs.names()))])
+    w.label('sound_sfx_index').hwords16([0, *range(len(sound.effect_names()))])
     w.label('sound_rate_tune').hwords16([4096 * 21024 // r for r in RATES]).balign(16)
     asmout.write_file(paths.generated('c_src/sound_tables.c'),
                       w.render('format_sound_tables.py'))

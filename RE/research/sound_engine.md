@@ -105,3 +105,48 @@ a sample's recorded rate, detune as pitch bend (range 12), one pass with
 `loopStart`/`loopEnd` markers. Not exported: vibrato, volume envelopes,
 channel effects, which side F0 pans to (assumed MIDI-like), the PSG/PCM
 mixing ratio, and the SFX sequences.
+
+## Names of the sound effects
+
+The names in `src/data/sfx_direct.json` come from where the game plays the effects, not from
+listening. "?" marks a guess.
+
+| Number | Name | Played for |
+|---|---|---|
+| 0 | `cursor` | moving in a menu |
+| 1 | `confirm` | accept |
+| 2 | `cancel` | the B button |
+| 3 | `error` | an invalid choice |
+| 4 | `card_flip` | ? a card turns in its zone |
+| 5 | `card_slide` | ? a card moves to another zone |
+| 6 | `sfx_06` | an animation of a card on the field |
+| 7 | `sfx_07` | the same, and showing a card |
+| 8 | `sfx_08` | an attack destroys a card |
+| 9 | `impact` | ? the same; "Timber!!!", "Crack!" |
+| 10 | `sfx_10` | the opening hand |
+| 11 | `chain` | the Chain banner |
+| 12 | `effect_trigger` | ? the screen of an effect that triggers |
+| 13 | `card_activate` | ? the screen of an activated card |
+| 14 | `lp_damage` | LP go down |
+| 15 | `lp_gain` | LP go up |
+| 16 | `duel_start` | the Duel banner |
+| 17 | `destiny_board_letter` | a letter of Destiny Board |
+| 18 | `final_countdown_flame` | a flame of Final Countdown |
+| 19 | `duel_win` | the Win banner |
+| 20 | `duel_lose` | the Lose banner |
+| 21 | `duel_draw` | the Draw banner |
+| 22 | `success` | SUCCEEDED, a right answer |
+| 23 | `failure` | FAILED, a wrong answer |
+| 24 | `cutin_1` | ? the cut-in of a character |
+| 25 | `cutin_2` | ? |
+| 26 | `winged_kuriboh` | after the credits |
+| 27 | `exam_page` | ? turning a page of the written exam |
+| 28 | `door_knock` | "Knock knock knock..." |
+| 29 | `coin_toss` | the coin screen |
+| 30 | `dice_roll` | the dice screen |
+| 31 | `splash` | a duelist falls into the ocean |
+| 32 | `ocean_waves` | the beach |
+| 33 | `drum_roll` | ? "This year's queen is..." |
+| 34 | `cheering` | introductions, victories |
+| 35 | `cymbal_crash` | ? right after 33 |
+| 36 | `school_bell` | after school |

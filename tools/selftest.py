@@ -10,7 +10,7 @@ import unittest.mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import archetypes, card_tables, cards, cardtext, cdata, duels, eventcheck, eventfile, eventids, eventtext, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, sprites, textcodec, textpool  # noqa: E402
+from gxda import archetypes, card_tables, cards, cardtext, cdata, duels, eventcheck, eventfile, eventids, eventtext, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, songs, sprites, textcodec, textpool  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
 
@@ -306,6 +306,14 @@ class TestDuels(unittest.TestCase):
         self.assertEqual(decks, ['case DUEL_SYRUS: PRESET_DECK(deck_story_yugi, 27); break;',
                                  'case DUEL_A: PRESET_DECK_BOTH(deck_story_yugi, 27); break;'])
         self.assertRaises(AssertionError, duels.special, entries)
+
+
+class TestSongFiles(unittest.TestCase):
+    def test_order(self):
+        layouts = {'zane': {'song': 0, 'name': 'song_00'}, 'duel': {'song': 1, 'name': 'duel'},
+                   'a_copy': {'song': 1, 'name': 'duel'}, 'a': {}}
+        self.assertEqual(songs.order(layouts), ['zane', 'duel', 'a', 'a_copy'])
+        self.assertRaises(AssertionError, songs.order, {'b': {'song': 1}})
 
 
 class TestJsonc(unittest.TestCase):

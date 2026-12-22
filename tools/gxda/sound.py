@@ -8,6 +8,9 @@ first ported from yugiohgx-da, whose song/SFX/instrument block types were
 really sample rates.
 """
 
+import functools
+import json
+import os
 import struct
 import wave
 from pathlib import Path
@@ -85,9 +88,23 @@ class SoundArchive:
 # followed by `length` signed 8-bit PCM bytes, zero-padded to 4 bytes.
 # The 0x800 and loop words are constant across all 37 entries.
 DIRECT_TABLE = 0xF2D50
-DIRECT_COUNT = 37
+DIRECT_COUNT = 37     # in the ROM
 DIRECT_END = 0x191970
 DIRECT_HEAD = (0x800, 0xFFFFFFFF)
+
+
+EFFECTS = os.path.join(paths.DATA_DIR, 'sfx_direct.json')
+DIRECT_DIR = os.path.join(paths.ROOT, 'src', 'audio', 'direct')
+
+
+@functools.cache
+def effect_names() -> list:
+    """Names of the built-in sound effects by number; effect n plays sample n of the bank,
+    src/audio/direct/<name>.wav."""
+    with open(EFFECTS, encoding='utf-8') as f:
+        names = [e['name'] for e in json.load(f)]
+    assert len(set(names)) == len(names), 'sfx_direct.json: two sound effects have the same name'
+    return names
 
 
 def direct_samples() -> list[bytes]:

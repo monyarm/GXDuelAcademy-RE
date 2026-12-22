@@ -1,0 +1,51 @@
+// What tools/export_sound.py calls the MIDI files it extracts, by the number of the song in the ROM.
+// The build does not read it: there a song has the name of its file.  The comments say where the
+// game plays the song; "?" marks a guess (the names come from that, not from listening).
+[
+  "weekend",                  //  0 Saturday and Sunday; relief after an ordeal
+  "weekday",                  //  1 the other days
+  "dorothy",                  //  2 ? all of Dorothy's scenes
+  "shop",                     //  3 ? the shop on Saturdays
+  "duel_puzzle",              //  4 ? duel puzzles (duel kind 4, up to 48)
+  "gift_visit",               //  5 ? visits with a return gift; duel kind 4 above 48
+  "timed_duel",               //  6 ? timed duels (duel kind 3)
+  "written_exam",             //  7 the written exam
+  "practical_exam_duel",      //  8 exam duels (duel kind 5)
+  "exam_result_good",         //  9 exam score above 299
+  "exam_result_poor",         // 10 exam score up to 299
+  "song_11",                  // 11 a menu before some duels (F_0808BA24)
+  "link_duel",                // 12 ? duel kind 1, by the LP
+  "link_duel_winning",        // 13 ?
+  "link_duel_losing",         // 14 ?
+  "exodia_win",               // 15 the Exodia head
+  "destiny_board_win",        // 16 the last letter of Destiny Board
+  "final_countdown_win",      // 17 the last flame of Final Countdown
+  "title",                    // 18 the title menu
+  "credits",                  // 19 the credits
+  "duel",                     // 20 duels with a character, by the LP
+  "duel_winning",             // 21 the opponent is low
+  "duel_losing",              // 22 the player is low
+  "story_duel_2",             // 23 ? some story duels
+  "story_duel",               // 24 ? most story duels
+  "chazz_duel",               // 25 Chazz and the elite cronies
+  "occult_duel",              // 26 torrey_occult
+  "shadow_duel",              // 27 Titan, Goblin King, Psycho Shocker
+  "festival_duel",            // 28 festival and dorm representative duels
+  "advice_duel",              // 29 the *_advice duels
+  "duel_challenge",           // 30 "(Will you duel?)"
+  "confrontation",            // 31 ? Chazz picks a fight
+  "song_32",                  // 32 interschool tournament, but also other scenes
+  "song_33",                  // 33 nothing plays it
+  "dread",                    // 34 ? the seance, the harbor at night
+  "serious_talk",             // 35 ? Syrus and Zane, Blair
+  "quarrel",                  // 36 ? Crowler's accusation, Jaden and Blair
+  "welcome_speech",           // 37 the chancellor's welcome
+  "emergency",                // 38 ? "What are you doing!"
+  "uneasy",                   // 39 ? card thief, bitter defeats
+  "excited",                  // 40 ? Torrey's request
+  "shadow_duelist",           // 41 the Shadow Duelist appears
+  "school_event",             // 42 exams, assemblies, festival, tournaments
+  "sunset",                   // 43 the ocean at sunset
+  "song_44",                  // 44 nothing plays it; the same data as 37
+  "title_intro"               // 45 ? the title screen, before 18
+]

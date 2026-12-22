@@ -24,12 +24,21 @@ song's tempo 256, one MIDI track per game track after the conductor):
                    with a "loopStart" marker at F3
 Program changes on PSG tracks (from the duty bytes), markers, track names
 and other controllers are for listening only and ignored on import.  An
-edited file re-encodes canonically; events it cannot map are dropped."""
+edited file re-encodes canonically; events it cannot map are dropped.
 
+A song is called what its file src/audio/music/<name>.mid is.  The layout
+meta holds its number ("song") and the name it was exported under: a
+renamed file keeps its number, and a copy under another name, next to the
+file it was made from, is a new song.  New songs follow the others in the
+order of their names."""
+
+import functools
 import json
+import os
+import re
 import struct
 
-from gxda import music, rom
+from gxda import jsonc, music, paths, rom
 
 TABLE, RECORD, TRACKS = music.SONGS, music.SONG_SIZE, 16
 PSG, NOISE = music.PSG_TRACKS, 3
@@ -224,10 +233,14 @@ def _mtrk(events: list) -> bytes:
     return b'MTrk' + struct.pack('>I', len(body)) + bytes(body)
 
 
+def _layout_meta(layout: dict) -> bytes:
+    return _meta(LAYOUT, json.dumps(layout, separators=(',', ':')).encode())
+
+
 def to_midi(song: dict) -> bytes:
-    layout = json.dumps({'order': song['order'], 'same': {str(k): v for k, v in song['same'].items()}},
-                        separators=(',', ':')).encode()
-    conductor = [(0, b'\xff\x51\x03' + MPQN.to_bytes(3, 'big')), (0, _meta(LAYOUT, layout))]
+    layout = _layout_meta({'order': song['order'], 'same': {str(k): v for k, v in song['same'].items()},
+                           **{k: song[k] for k in ('song', 'name') if k in song}})
+    conductor = [(0, b'\xff\x51\x03' + MPQN.to_bytes(3, 'big')), (0, layout)]
     tracks = [_mtrk(conductor)]
     for t in range(TRACKS):
         tracks.append(_mtrk(_track_events(t, song['tracks'][t] or [])))
@@ -338,7 +351,7 @@ def _track_items(t: int, events: list) -> list:
     return items
 
 
-def from_midi(data: bytes) -> dict:
+def _chunks(data: bytes) -> list:
     assert data[:4] == b'MThd', 'not a MIDI file'
     ntrk = struct.unpack('>H', data[10:12])[0]
     p, chunks = 14, []
@@ -346,12 +359,95 @@ def from_midi(data: bytes) -> dict:
         n = struct.unpack('>I', data[p + 4:p + 8])[0]
         chunks.append(data[p + 8:p + 8 + n])
         p += 8 + n
+    return chunks
+
+
+def _layout(conductor: bytes) -> dict:
     layout = None
-    for _, msg in _read_events(chunks[0]):
+    for _, msg in _read_events(conductor):
         m = _meta_payload(msg)
         if m and m[0] == LAYOUT:
             layout = json.loads(m[1])
     assert layout, 'missing the song layout meta (conductor track)'
+    return layout
+
+
+def from_midi(data: bytes) -> dict:
+    chunks = _chunks(data)
+    layout = _layout(chunks[0])
     same = {int(k): v for k, v in layout['same'].items()}
     tracks = [None if t in same else _track_items(t, _read_events(chunks[1 + t])) for t in range(TRACKS)]
     return {'tracks': tracks, 'same': same, 'order': layout['order']}
+
+
+# ---- the files
+
+DIR = os.path.join(paths.ROOT, 'src', 'audio', 'music')
+NAMES = os.path.join(paths.DATA_DIR, 'song_names.jsonc')     # only for exporting
+
+
+def _write(path: str, data: bytes):
+    with open(f'{path}.{os.getpid()}', 'wb') as f:           # several tools may export at once
+        f.write(data)
+    os.replace(f.name, path)
+
+
+def _numbered(data: bytes, n: int, name: str) -> bytes:
+    """The MIDI file with the number and name in its layout meta."""
+    chunks = _chunks(data)
+    layout = _layout(chunks[0]) | {'song': n, 'name': name}
+    events = [(t, _layout_meta(layout) if (m := _meta_payload(msg)) and m[0] == LAYOUT else msg)
+              for t, msg in _read_events(chunks[0]) if msg[:2] != b'\xff\x2f']       # _mtrk adds the end
+    return data[:14] + _mtrk(events) + data[14 + 8 + len(chunks[0]):]
+
+
+def order(layouts: dict) -> list:
+    """The names of the songs by number.  layouts: file name -> layout."""
+    by_number, new = {}, []
+    for name, layout in sorted(layouts.items()):
+        by_number.setdefault(layout.get('song'), []).append(name)
+    new += by_number.pop(None, [])
+    for n, names in by_number.items():
+        own = next((name for name in names if name == layouts[name].get('name')), names[0])
+        new += [name for name in names if name != own]
+        by_number[n] = own
+    assert sorted(by_number) == list(range(len(by_number))), 'src/audio/music: a song is missing'
+    return [by_number[n] for n in sorted(by_number)] + sorted(new)
+
+
+def _layouts(directory: str) -> dict:
+    out = {}
+    for f in sorted(os.listdir(directory)) if os.path.isdir(directory) else []:
+        if f.endswith('.mid'):
+            assert re.fullmatch('[a-z][a-z0-9_]*', f[:-4]), f'{directory}/{f}: only a-z, 0-9 and _ in the name of a song'
+            with open(os.path.join(directory, f), 'rb') as file:
+                out[f[:-4]] = _layout(_chunks(file.read())[0])
+    return out
+
+
+def export(directory: str = DIR, force: bool = False):
+    """Write the songs that have no file; a song_NN.mid from before the files had names is renamed."""
+    os.makedirs(directory, exist_ok=True)
+    have = {} if force else {layout.get('song') for layout in _layouts(directory).values()}
+    for n, name in enumerate(jsonc.load_jsonc(NAMES)):
+        old = os.path.join(directory, f'song_{n:02d}.mid')
+        if n in have:
+            continue
+        if os.path.exists(old) and not force:
+            with open(old, 'rb') as f:
+                data = _numbered(f.read(), n, name)
+        else:
+            data = to_midi(rom_song(n) | {'song': n, 'name': name})
+        _write(os.path.join(directory, f'{name}.mid'), data)
+        if os.path.exists(old) and name != f'song_{n:02d}':
+            os.remove(old)
+
+
+@functools.cache
+def names() -> list:
+    """The names of the songs by number, extracting the missing ones."""
+    layouts = _layouts(DIR)
+    if not set(range(song_count())) <= {layout.get('song') for layout in layouts.values()}:
+        export()
+        layouts = _layouts(DIR)
+    return order(layouts)

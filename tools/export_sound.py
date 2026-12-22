@@ -11,12 +11,14 @@ Subcommands:
   blocks DIR              split all blocks to DIR as .bin files
   samples [DIR]           every sample of both banks as .wav at its real rate
                           (default src/audio/samples: arc_NNN.wav, dir_NN.wav)
-  direct [DIR]            export the pre-archive PCM bank (default src/audio/direct;
-                          the build reads these)
+  direct [DIR] [--force]  the pre-archive PCM bank, <name>.wav by sfx_direct.json
+                          (default src/audio/direct; the build reads these);
+                          existing files are kept unless --force
   sf2 [PATH]              SoundFont of both sample banks + the PSG voices
                           (default src/audio/gxda.sf2)
   midi [DIR] [--force]    every song as a lossless MIDI file for that SoundFont
-                          (default src/audio/music/song_NN.mid; the build
+                          (default src/audio/music/<name>.mid, names from
+                          src/data/song_names.jsonc; the build
                           rebuilds the songs from these, gxda/songs.py);
                           existing files are kept unless --force
   preview [DIR]           the older playback-style MIDI rendering (vibrato as
@@ -58,11 +60,16 @@ def main(argv):
                 n += 1
         print(f'{n} samples -> {d}')
     elif cmd == 'direct':
-        d = rest[0] if rest else os.path.join(out, 'direct')
+        args = [a for a in rest if not a.startswith('--')]
+        d = args[0] if args else sound.DIRECT_DIR
         os.makedirs(d, exist_ok=True)
         rate = music.samples(music.DIRECT)[0]['rate']
-        for i, pcm in enumerate(sound.direct_samples()):
-            sound.SoundArchive._write_wav(os.path.join(d, f'direct_{i:02d}.wav'), pcm, rate)
+        for i, (name, pcm) in enumerate(zip(sound.effect_names(), sound.direct_samples())):
+            path, old = os.path.join(d, f'{name}.wav'), os.path.join(d, f'direct_{i:02d}.wav')
+            if os.path.exists(old) and not os.path.exists(path):
+                os.rename(old, path)        # from before the files had names
+            if '--force' in rest or not os.path.exists(path):
+                sound.SoundArchive._write_wav(path, pcm, rate)
         print(f'{sound.DIRECT_COUNT} direct samples -> {d}')
     elif cmd == 'sf2':
         p = rest[0] if rest else os.path.join(out, 'gxda.sf2')
@@ -72,13 +79,8 @@ def main(argv):
         print(f'sf2 -> {p}')
     elif cmd == 'midi':
         args = [a for a in rest if not a.startswith('--')]
-        d = args[0] if args else os.path.join(out, 'music')
-        os.makedirs(d, exist_ok=True)
-        for n in range(songs.song_count()):
-            path = os.path.join(d, f'song_{n:02d}.mid')
-            if '--force' in rest or not os.path.exists(path):
-                with open(path, 'wb') as f:
-                    f.write(songs.to_midi(songs.rom_song(n)))
+        d = args[0] if args else songs.DIR
+        songs.export(d, '--force' in rest)
         print(f'{songs.song_count()} songs -> {d}')
     elif cmd == 'preview':
         d = rest[0] if rest else os.path.join(paths.ROOT, 'tmp', 'music_preview')

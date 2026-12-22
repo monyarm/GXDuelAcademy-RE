@@ -132,7 +132,8 @@ DUELIST_ART_C   := $(GENERATED_ASM_DIR)/c_src/duelist_art.c
 DUELIST_ART_S   := $(GENERATED_ASM_DIR)/c/duelist_art.s
 SOUND_ARCHIVE_S := $(GENERATED_ASM_DIR)/obj/sound_archive.o
 SOUND_DIRECT_S := $(GENERATED_ASM_DIR)/obj/sound_direct.o
-SOUND_DIRECT_WAVS := $(foreach i,$(shell seq -w 0 36),src/audio/direct/direct_$(i).wav)
+SOUND_DIRECT_WAVS := $(patsubst %,src/audio/direct/%.wav,$(shell python3 -c 'import json; print(*(e["name"] for e in json.load(open("src/data/sfx_direct.json"))))'))
+MUSIC_MIDIS := $(wildcard src/audio/music/*.mid)
 SOUND_SAMPLE_FILES := $(wildcard src/audio/samples/arc_*.wav)
 
 # Functions decompiled to C: src/c/<name>.c -> agbcc -> tmp/generated/c/<name>.s, included by
@@ -523,7 +524,7 @@ $(STAMP_DIR)/format_duelists.stamp: tools/format_duelists.py tools/gxda/characte
 # duelist_art.S incbins the derived portrait bins.
 $(DUELIST_ART_C): $(DUELIST_BINS)
 
-$(STAMP_DIR)/export_sound_direct.stamp: tools/export_sound.py tools/gxda/sound.py $(ORIG_ROM)
+$(STAMP_DIR)/export_sound_direct.stamp: tools/export_sound.py tools/gxda/sound.py $(DATA_DIR)/sfx_direct.json $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_sound.py direct
 	@touch $@
@@ -534,7 +535,7 @@ $(SOUND_DIRECT_WAVS): $(STAMP_DIR)/export_sound_direct.stamp
 $(SOUND_DIRECT_S) $(SOUND_ARCHIVE_S): $(STAMP_DIR)/format_sound.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_sound.stamp: tools/format_sound.py tools/gxda/sound.py tools/gxda/elfobj.py $(ORIG_ROM) $(SOUND_SAMPLE_FILES) $(SOUND_DIRECT_WAVS)
+$(STAMP_DIR)/format_sound.stamp: tools/format_sound.py tools/gxda/sound.py tools/gxda/elfobj.py $(DATA_DIR)/sfx_direct.json $(ORIG_ROM) $(SOUND_SAMPLE_FILES) $(SOUND_DIRECT_WAVS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_sound.py
 	@touch $@
@@ -819,7 +820,7 @@ CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
 # are defined, so attach them explicitly here (fresh-clone C builds).
 $(C_S_FILES): | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
 $(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/events.py tools/gxda/duels.py tools/gxda/story_decks.py $(DATA_DIR)/duels.json $(STORY_DECKS_YDK) $(CHARACTERS_JSON) $(SHOP_PACKS) $(CARD_JSON) \
-                                 $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/audio_names.jsonc $(DATA_DIR)/strings/05_rank_system.json
+                                 $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/sfx_direct.json tools/gxda/songs.py $(MUSIC_MIDIS) $(DATA_DIR)/strings/05_rank_system.json
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
 	python3 tools/format_enums.py
 	@touch $@
@@ -871,7 +872,7 @@ $(GENERATED_ASM_DIR)/c_src/math_tables.c $(GENERATED_ASM_DIR)/c_src/toupper_tabl
 	@mkdir -p $(@D)
 	python3 $<
 
-$(GENERATED_ASM_DIR)/c_src/sound_tables.c: tools/format_sound_tables.py tools/gxda/asmout.py tools/gxda/cdata.py $(wildcard $(DATA_DIR)/wave_shapes.json) $(wildcard $(DATA_DIR)/pan_gains.json)
+$(GENERATED_ASM_DIR)/c_src/sound_tables.c: tools/format_sound_tables.py tools/gxda/songs.py $(MUSIC_MIDIS) $(DATA_DIR)/sfx_direct.json tools/gxda/asmout.py tools/gxda/cdata.py $(wildcard $(DATA_DIR)/wave_shapes.json) $(wildcard $(DATA_DIR)/pan_gains.json)
 	@mkdir -p $(@D)
 	python3 $<
 C_S_FILES += $(GENERATED_ASM_DIR)/c/sound_tables.s
@@ -968,8 +969,8 @@ $(GENERATED_ASM_DIR)/c_src/tokens_jp.c $(GENERATED_ASM_DIR)/c_src/tokens.c $(GEN
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 EVENT_DEPS := tools/export_events.py $(addprefix tools/gxda/,events.py eventfile.py eventlib.py eventcheck.py eventids.py eventtext.py duels.py rom.py textpool.py) \
-              $(addprefix $(DATA_DIR)/,event_opcodes.jsonc event_ids.jsonc event_labels.jsonc audio_names.jsonc flags.jsonc duels.json locations.jsonc text_pool.jsonc pda_mails.json strings/05_rank_system.json) \
-              $(CHARACTERS_JSON) $(CARD_JSON) $(SHOP_PACKS) $(BASE_ROM) $(wildcard $(DATA_DIR)/events/*.evt $(DATA_DIR)/events/$(BASE_REGION)/*.evt)
+              $(addprefix $(DATA_DIR)/,event_opcodes.jsonc event_ids.jsonc event_labels.jsonc sfx_direct.json flags.jsonc duels.json locations.jsonc text_pool.jsonc pda_mails.json strings/05_rank_system.json) \
+              $(MUSIC_MIDIS) $(CHARACTERS_JSON) $(CARD_JSON) $(SHOP_PACKS) $(BASE_ROM) $(wildcard $(DATA_DIR)/events/*.evt $(DATA_DIR)/events/$(BASE_REGION)/*.evt)
 $(STAMP_DIR)/format_events.stamp: tools/format_events.py $(EVENT_DEPS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_events.py
@@ -983,9 +984,9 @@ $(STAMP_DIR)/format_text_pool.stamp: $(TEXT_POOL_DEPS) $(wildcard $(DATA_DIR)/te
 	python3 tools/format_text_pool.py
 	@touch $@
 
-# Songs: lossless MIDI files src/audio/music/song_NN.mid (export_sound.py midi),
+# Songs: lossless MIDI files src/audio/music/<name>.mid (export_sound.py midi),
 # compiled back by tools/format_music.py (gxda/songs.py).
-$(STAMP_DIR)/format_music.stamp: tools/format_music.py tools/gxda/songs.py tools/gxda/music.py $(wildcard src/audio/music/*.mid)
+$(STAMP_DIR)/format_music.stamp: tools/format_music.py tools/gxda/songs.py tools/gxda/music.py $(MUSIC_MIDIS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_music.py
 	@touch $@
