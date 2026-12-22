@@ -5199,7 +5199,7 @@
   "ordinal": 4578,
   "name": "Empress Judge",
   "name_jp_sort": "さばきをくだすじょて\\xf0\\xff",
-  "description": "<queen_s_double> + <hibikime>",
+  "description": "<queens_double> + <hibikime>",
   "stats": {
    "category": "Fusion",
    "type": "Warrior",
@@ -5209,7 +5209,7 @@
    "def": 1700
   },
   "fusion": [
-   "queen_s_double",
+   "queens_double",
    "hibikime"
   ],
   "traits": {
@@ -5218,7 +5218,7 @@
    "cannot_be_normal_summoned": 1
   },
   "name_jp": "裁きを下す女帝",
-  "description_jp": "<queen_s_double>＋<hibikime>"
+  "description_jp": "<queens_double>＋<hibikime>"
  },
  {
   "passcode": "78010363",
@@ -5955,7 +5955,7 @@
   "ordinal": 4680,
   "name": "Beastly Mirror Ritual",
   "name_jp_sort": "\\xf0\\xfdくまかがみのぎしき",
-  "description": "This card is used to summon <fiend_s_mirror>. You must also offer monsters whose total Level stars equal 6 or more as a Tribute from the field or your hand.",
+  "description": "This card is used to summon <fiends_mirror>. You must also offer monsters whose total Level stars equal 6 or more as a Tribute from the field or your hand.",
   "stats": {
    "category": "Spell",
    "type": "Ritual"
@@ -5965,7 +5965,7 @@
    "condition": "ConditionRitual"
   },
   "name_jp": "悪魔鏡の儀式",
-  "description_jp": "<fiend_s_mirror>の降臨に必要。場か手札から、星の数が合計６個以上になるようカードを生け贄に捧げなければならない。"
+  "description_jp": "<fiends_mirror>の降臨に必要。場か手札から、星の数が合計６個以上になるようカードを生け贄に捧げなければならない。"
  },
  {
   "passcode": "43417563",
@@ -6240,7 +6240,7 @@
   "ordinal": 4710,
   "name": "Skull Guardian",
   "name_jp_sort": "ローガーディアン",
-  "description": "This monster can only be Ritual Summoned with the Ritual Spell Card, <novox_s_prayer>. You must also offer monsters whose total Level Stars equal 7 or more as a Tribute from the field or your hand.",
+  "description": "This monster can only be Ritual Summoned with the Ritual Spell Card, <novoxs_prayer>. You must also offer monsters whose total Level Stars equal 7 or more as a Tribute from the field or your hand.",
   "stats": {
    "category": "Ritual",
    "type": "Warrior",
@@ -6249,13 +6249,13 @@
    "atk": 2050,
    "def": 2500
   },
-  "ritual_spell": "novox_s_prayer",
+  "ritual_spell": "novoxs_prayer",
   "traits": {
    "cannot_be_special_summoned": 1,
    "cannot_be_normal_summoned": 1
   },
   "name_jp": "ローガーディアン",
-  "description_jp": "<novox_s_prayer>により降臨。場か手札から、星の数が合計７個以上になるようカードを生け贄に捧げなければならない。"
+  "description_jp": "<novoxs_prayer>により降臨。場か手札から、星の数が合計７個以上になるようカードを生け贄に捧げなければならない。"
  },
  {
   "passcode": "39111158",
@@ -6504,7 +6504,7 @@
   "ordinal": 4724,
   "name": "Fortress Whale",
   "name_jp_sort": "ようさ\\xf0\\xffクジラ",
-  "description": "This monster is summoned with the Ritual Spell Card, <fortress_whale_s_oath>. You must also offer monsters whose total Level stars equal 7 or more as a Tribute from the field or your hand.",
+  "description": "This monster is summoned with the Ritual Spell Card, <fortress_whales_oath>. You must also offer monsters whose total Level stars equal 7 or more as a Tribute from the field or your hand.",
   "stats": {
    "category": "Ritual",
    "type": "Fish",
@@ -6513,13 +6513,13 @@
    "atk": 2350,
    "def": 2150
   },
-  "ritual_spell": "fortress_whale_s_oath",
+  "ritual_spell": "fortress_whales_oath",
   "traits": {
    "cannot_be_special_summoned": 1,
    "cannot_be_normal_summoned": 1
   },
   "name_jp": "要塞クジラ",
-  "description_jp": "<fortress_whale_s_oath>により降臨。場か手札から、星の数が合計７個以上になるようカードを生け贄に捧げなければならない。"
+  "description_jp": "<fortress_whales_oath>により降臨。場か手札から、星の数が合計７個以上になるようカードを生け贄に捧げなければならない。"
  },
  {
   "passcode": "99721536",
@@ -8559,7 +8559,7 @@
   "ordinal": 4892,
   "name": "Gryphon Wing",
   "name_jp_sort": "グリフォンのつばさ",
-  "description": "When your opponent activates <harpie_s_feather_duster>, all of your opponent's Spell and Trap Cards are destroyed in place of your own.",
+  "description": "When your opponent activates <harpies_feather_duster>, all of your opponent's Spell and Trap Cards are destroyed in place of your own.",
   "stats": {
    "category": "Trap",
    "type": "Normal"
@@ -8569,7 +8569,7 @@
    "condition": "ConditionOnActivation"
   },
   "name_jp": "グリフォンの翼",
-  "description_jp": "相手が<harpie_s_feather_duster>を使用した時、自分の魔法・罠カードの代わりに相手の魔法・罠カードを全て破壊する。"
+  "description_jp": "相手が<harpies_feather_duster>を使用した時、自分の魔法・罠カードの代わりに相手の魔法・罠カードを全て破壊する。"
  },
  {
   "passcode": "16762927",
@@ -10045,7 +10045,7 @@
   "ordinal": 5003,
   "name": "Alligator's Sword Dragon",
   "name_jp_sort": "ドラゴンにのるワイバーン",
-  "description": "<baby_dragon> + <alligator_s_sword> You can Inflict Direct Damage to your opponent's Life Points with this card if the only Attributes of Monster Cards on your opponent's side of the field are EARTH, WATER, or FIRE.",
+  "description": "<baby_dragon> + <alligators_sword> You can Inflict Direct Damage to your opponent's Life Points with this card if the only Attributes of Monster Cards on your opponent's side of the field are EARTH, WATER, or FIRE.",
   "stats": {
    "category": "Fusion",
    "type": "Dragon",
@@ -10056,7 +10056,7 @@
   },
   "fusion": [
    "baby_dragon",
-   "alligator_s_sword"
+   "alligators_sword"
   ],
   "subtypes": [
    "effect"
@@ -10067,7 +10067,7 @@
    "cannot_be_normal_summoned": 1
   },
   "name_jp": "ドラゴンに乗るワイバーン",
-  "description_jp": "<baby_dragon>＋<alligator_s_sword>　　相手フィールド上モンスターが地・水・炎属性のみの場合、相手プレイヤーに直接攻撃できる。"
+  "description_jp": "<baby_dragon>＋<alligators_sword>　　相手フィールド上モンスターが地・水・炎属性のみの場合、相手プレイヤーに直接攻撃できる。"
  },
  {
   "passcode": "14898066",
@@ -14729,8 +14729,8 @@
   "related_cards": {
    "kind": "reference",
    "cards": [
-    "king_s_knight",
-    "jack_s_knight"
+    "kings_knight",
+    "jacks_knight"
    ]
   },
   "name_jp": "クィーンズ・ナイト",
@@ -15278,7 +15278,7 @@
   "ordinal": 5558,
   "name": "King's Knight",
   "name_jp_sort": "キングス・ナイト",
-  "description": "After successfully summoning <~> with <queen_s_knight> on your Field, you may Special Summon one <jack_s_knight> from your Deck.",
+  "description": "After successfully summoning <~> with <queens_knight> on your Field, you may Special Summon one <jacks_knight> from your Deck.",
   "stats": {
    "category": "Effect",
    "type": "Warrior",
@@ -15290,8 +15290,8 @@
   "related_cards": {
    "kind": "reference",
    "cards": [
-    "queen_s_knight",
-    "jack_s_knight"
+    "queens_knight",
+    "jacks_knight"
    ]
   },
   "effect": {
@@ -15303,7 +15303,7 @@
    "effect"
   ],
   "name_jp": "キングス・ナイト",
-  "description_jp": "自分フィールド上に<queen_s_knight>が存在する場合にこのカードが召喚に成功した時、デッキから<jack_s_knight>１体を特殊召喚する事ができる。"
+  "description_jp": "自分フィールド上に<queens_knight>が存在する場合にこのカードが召喚に成功した時、デッキから<jacks_knight>１体を特殊召喚する事ができる。"
  },
  {
   "passcode": "90876561",
@@ -15322,8 +15322,8 @@
   "related_cards": {
    "kind": "reference",
    "cards": [
-    "queen_s_knight",
-    "king_s_knight"
+    "queens_knight",
+    "kings_knight"
    ]
   },
   "name_jp": "ジャックス・ナイト",
@@ -16780,7 +16780,7 @@
   "ordinal": 5697,
   "name": "Shinato, King of a Higher Plane",
   "name_jp_sort": "て\\xf1\\xceか\\xf0\\xffおう\\xf0\\x80シナト",
-  "description": "This card can only be Ritual Summoned with the Ritual Spell Card, <shinato_s_ark>. You must also offer monsters whose total Level Stars equal 8 or more as a Tribute from the field or your hand. When a Defense Position monster on your opponent's side of the field is destroyed and sent to the Graveyard by this card as a result of battle, inflict damage to your opponent's Life Points equal to the original ATK of the destroyed monster.",
+  "description": "This card can only be Ritual Summoned with the Ritual Spell Card, <shinatos_ark>. You must also offer monsters whose total Level Stars equal 8 or more as a Tribute from the field or your hand. When a Defense Position monster on your opponent's side of the field is destroyed and sent to the Graveyard by this card as a result of battle, inflict damage to your opponent's Life Points equal to the original ATK of the destroyed monster.",
   "stats": {
    "category": "Ritual",
    "type": "Fairy",
@@ -16789,7 +16789,7 @@
    "atk": 3300,
    "def": 3000
   },
-  "ritual_spell": "shinato_s_ark",
+  "ritual_spell": "shinatos_ark",
   "effect": {
    "handler": "EffectShinatoKingOfAHigherPlane",
    "flags": 16384
@@ -16802,7 +16802,7 @@
    "cannot_be_normal_summoned": 1
   },
   "name_jp": "天界王　シナト",
-  "description_jp": "<shinato_s_ark>により降臨。フィールドか手札から、レベルが８以上になるようカードを生け贄に捧げなければならない。このカードが相手の守備表示モンスターを戦闘によって破壊し墓地へ送った時、破壊したモンスターの元々の攻撃力分のダメージを相手ライフに与える。"
+  "description_jp": "<shinatos_ark>により降臨。フィールドか手札から、レベルが８以上になるようカードを生け贄に捧げなければならない。このカードが相手の守備表示モンスターを戦闘によって破壊し墓地へ送った時、破壊したモンスターの元々の攻撃力分のダメージを相手ライフに与える。"
  },
  {
   "passcode": "13722870",
@@ -17172,7 +17172,7 @@
   "ordinal": 5756,
   "name": "Dark Magician Knight",
   "name_jp_sort": "ブラック・マジシャンズ・ナイト",
-  "description": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by the effect of <knight_s_title>. If this card is Special Summoned successfully, select 1 card on the field and destroy it.",
+  "description": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by the effect of <knights_title>. If this card is Special Summoned successfully, select 1 card on the field and destroy it.",
   "stats": {
    "category": "Effect",
    "type": "Warrior",
@@ -17185,7 +17185,7 @@
    "kind": "reference",
    "cards": [
     "dark_magician",
-    "knight_s_title"
+    "knights_title"
    ]
   },
   "effect": {
@@ -17201,7 +17201,7 @@
    "cannot_be_normal_summoned": 1
   },
   "name_jp": "ブラック・マジシャンズ・ナイト",
-  "description_jp": "このカードは通常召喚できない。このカードは<knight_s_title>の効果でのみ特殊召喚する事ができる。このカードの特殊召喚に成功した場合、フィールド上のカードを１枚選択して破壊する。"
+  "description_jp": "このカードは通常召喚できない。このカードは<knights_title>の効果でのみ特殊召喚する事ができる。このカードの特殊召喚に成功した場合、フィールド上のカードを１枚選択して破壊する。"
  },
  {
   "passcode": "87210505",
@@ -23631,7 +23631,7 @@
   "ordinal": 6343,
   "name": "Elemental Mistress Doriado",
   "name_jp_sort": "エレメンタルマスター\\xf0\\x80ドリアード",
-  "description": "This card can only be Ritual Summoned with the Ritual Spell Card, <doriado_s_blessing>. The Attribute of this card is also treated as WIND, WATER, FIRE, and EARTH.",
+  "description": "This card can only be Ritual Summoned with the Ritual Spell Card, <doriados_blessing>. The Attribute of this card is also treated as WIND, WATER, FIRE, and EARTH.",
   "stats": {
    "category": "Ritual",
    "type": "Spellcaster",
@@ -23640,7 +23640,7 @@
    "atk": 1200,
    "def": 1400
   },
-  "ritual_spell": "doriado_s_blessing",
+  "ritual_spell": "doriados_blessing",
   "subtypes": [
    "effect"
   ],
@@ -23649,7 +23649,7 @@
    "cannot_be_normal_summoned": 1
   },
   "name_jp": "精霊術師　ドリアード",
-  "description_jp": "<doriado_s_blessing>により降臨。このカードの属性は{name 風}{name 水}{name 炎}{name 地}としても扱う。"
+  "description_jp": "<doriados_blessing>により降臨。このカードの属性は{name 風}{name 水}{name 炎}{name 地}としても扱う。"
  },
  {
   "passcode": "35809262",

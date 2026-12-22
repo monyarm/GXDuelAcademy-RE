@@ -41,7 +41,7 @@ EffectBurn:
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =CARD_GRAVEKEEPER_S_CURSE
+    ldr	r0, =CARD_GRAVEKEEPERS_CURSE
     cmp	r1, r0
     bne	.L_skip_3
     b	.L_skip_4

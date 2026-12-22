@@ -43,7 +43,7 @@ F_0806B104:
     add	r0, r5, r1
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
-    ldr	r4, =str_this_card_destroyed_your_opponent_s_mons
+    ldr	r4, =str_this_card_destroyed_your_opponents_mons
     cmp	r0, #0
     beq	.L_skip_5
     .ifdef REGION_JP

@@ -24,7 +24,7 @@ F_080BDD4C:
     movs	r0, #3
     b	.L_return
 .L_skip_4:
-    cmp	r1, #PACK_DOROTHY_S_GIFT
+    cmp	r1, #PACK_DOROTHYS_GIFT
     beq	.L_skip_5
     movs	r0, #5
     b	.L_return

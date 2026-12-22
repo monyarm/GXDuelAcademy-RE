@@ -42,7 +42,7 @@ F_080BD89C:
     orr	r0, r1
     strb	r0, [r3, #0]
 .L_skip:
-    cmp	r4, #PACK_DOROTHY_S_GIFT
+    cmp	r4, #PACK_DOROTHYS_GIFT
     bne	.L_skip_2
     ldr	r0, [sp, #0]
     bl	F_080BD72C

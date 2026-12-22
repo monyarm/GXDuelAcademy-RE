@@ -84,7 +84,7 @@ F_080202DC:
 .L_skip_10:
     cmp	r1, r0
     bgt	.L_skip_11
-    ldr	r0, =CARD_GRAVEKEEPER_S_SPEAR_SOLDIER
+    ldr	r0, =CARD_GRAVEKEEPERS_SPEAR_SOLDIER
     cmp	r1, r0
     bne	.L_skip_12
     b	.L_skip_2

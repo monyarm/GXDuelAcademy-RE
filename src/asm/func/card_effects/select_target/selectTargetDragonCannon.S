@@ -212,11 +212,11 @@ SelectTargetDragonCannon:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    ldr	r0, =str_select_opponent_s_spell_trap_card_to_des
+    ldr	r0, =str_select_opponents_spell_trap_card_to_des
     b	.L_skip_22
     .ltorg
 .L_skip_21:
-    ldr	r0, =str_select_opponent_s_card_to_destroy
+    ldr	r0, =str_select_opponents_card_to_destroy
     b	.L_skip_22
     .ltorg
 .L_skip_20:

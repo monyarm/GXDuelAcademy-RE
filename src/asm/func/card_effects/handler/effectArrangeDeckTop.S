@@ -38,7 +38,7 @@ EffectArrangeDeckTop:
     ldr	r0, =CARD_BIG_EYE
     cmp	r1, r0
     beq	.L_skip_3
-    ldr	r0, =CARD_FRUITS_OF_KOZAKY_S_STUDIES
+    ldr	r0, =CARD_FRUITS_OF_KOZAKYS_STUDIES
     cmp	r1, r0
     beq	.L_skip_4
     b	.L_skip_2

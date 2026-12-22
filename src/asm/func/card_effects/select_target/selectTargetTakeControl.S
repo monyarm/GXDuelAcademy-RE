@@ -119,7 +119,7 @@ SelectTargetTakeControl:
     bne	.L_skip_14
     b	.L_skip_2
 .L_skip_14:
-    ldr	r0, =str_select_1_opponent_s_monster_to_switch_co
+    ldr	r0, =str_select_1_opponents_monster_to_switch_co
     bl	AskQuestion
     b	.L_skip_15
     .ltorg
@@ -135,7 +135,7 @@ SelectTargetTakeControl:
     bne	.L_skip_16
     b	.L_skip_2
 .L_skip_16:
-    ldr	r0, =str_select_and_gain_control_of_1_opponent_s_2
+    ldr	r0, =str_select_and_gain_control_of_1_opponents_2
     bl	AskQuestion
     b	.L_skip_15
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -152,7 +152,7 @@ SelectTargetTakeControl:
     bne	.L_skip_17
     b	.L_skip_2
 .L_skip_17:
-    ldr	r0, =str_select_and_gain_control_of_1_opponent_s
+    ldr	r0, =str_select_and_gain_control_of_1_opponents
     bl	AskQuestion
     b	.L_skip_15
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -169,7 +169,7 @@ SelectTargetTakeControl:
     bne	.L_skip_18
     b	.L_skip_2
 .L_skip_18:
-    ldr	r0, =str_select_opponent_s_monster_as_a_target
+    ldr	r0, =str_select_opponents_monster_as_a_target
     bl	AskQuestion
 .L_skip_15:
     ldr	r2, =EffectContext

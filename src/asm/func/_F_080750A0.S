@@ -502,7 +502,7 @@ F_080750A0:
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =CARD_DRAGON_S_MIRROR
+    ldr	r0, =CARD_DRAGONS_MIRROR
     cmp	r1, r0
     bgt	.L_skip_24
     sub	r0, #1

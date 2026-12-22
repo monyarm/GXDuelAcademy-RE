@@ -946,7 +946,7 @@ F_080188AC:
 .L_skip_66:
     cmp	r1, r0
     bgt	.L_skip_67
-    ldr	r0, =CARD_DARK_MAGICIAN_S_TOME_OF_BLACK_MAGIC
+    ldr	r0, =CARD_DARK_MAGICIANS_TOME_OF_BLACK_MAGIC
     cmp	r1, r0
     bne	.L_skip_68
     b	.L_skip_69

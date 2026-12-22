@@ -37,7 +37,7 @@ F_080852A4:
     cmp	r0, #0
     beq	.L_case_10
 .L_case_8:
-    ldr	r0, =str_opponent_s_graveyard
+    ldr	r0, =str_opponents_graveyard
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -48,7 +48,7 @@ F_080852A4:
     cmp	r0, #0
     beq	.L_case_11
 .L_case_9:
-    ldr	r0, =str_opponent_s_cards_removed_from_play
+    ldr	r0, =str_opponents_cards_removed_from_play
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

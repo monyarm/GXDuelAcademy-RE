@@ -18,7 +18,7 @@ CountEffectCandidates:
     movs	r0, #6
     movs	r1, #0
     bl	ClearZoneEffects
-    ldr	r0, =CARD_KING_S_KNIGHT
+    ldr	r0, =CARD_KINGS_KNIGHT
     cmp	r4, r0
     bne	.L_skip
     bl	.L_F_0805E17C
@@ -505,7 +505,7 @@ CountEffectCandidates:
     bl	.L_F_08061382
     .ltorg
 .L_skip_87:
-    ldr	r0, =CARD_GRAVEKEEPER_S_SPY
+    ldr	r0, =CARD_GRAVEKEEPERS_SPY
     cmp	r4, r0
     bne	.L_skip_100
     bl	.L_F_0805DEC8
@@ -649,7 +649,7 @@ CountEffectCandidates:
     bl	.L_F_08061382
     .ltorg
 .L_skip_119:
-    ldr	r0, =CARD_KNIGHT_S_TITLE
+    ldr	r0, =CARD_KNIGHTS_TITLE
     cmp	r4, r0
     bne	.L_skip_130
     bl	.L_F_0805EB0C
@@ -6061,7 +6061,7 @@ CountEffectCandidates:
     lsl	r0, r0, #17
     lsr	r0, r0, #16
     add	r0, r9
-    ldr	r1, =CARD_JACK_S_KNIGHT
+    ldr	r1, =CARD_JACKS_KNIGHT
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_F_0805E17C_skip_2

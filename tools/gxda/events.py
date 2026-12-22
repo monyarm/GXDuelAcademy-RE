@@ -66,13 +66,13 @@ def enums() -> dict:
     sfx = struct.unpack(f'<{SOUND_COUNT}H', rom.read(SOUND_TABLE, 2 * SOUND_COUNT))
     out['music'] = make([(0, 'stop'), (1, 'weekday_song')] + [(i, f'song_{songs[i]:02d}') for i in range(2, MUSIC_COUNT)])
     out['sound'] = make([(0, 'stop')] + [(i, f'sfx_{sfx[i]:02d}') for i in range(1, SOUND_COUNT)])
-    out['flag'] = make((int(k), v) for k, v in jsonc.load_jsonc(FLAGS).items())
+    out['flag'] = make(enumerate(jsonc.load_jsonc(FLAGS)))
     duel = duels.names(duels.load())
     out['duel'] = duel, {n: i for i, n in duel.items()}
     for name, extra in raw.get('enum_extra', {}).items():
         for v, n in extra.items():
-            out[name][0][int(v)] = n
-            out[name][1][n] = int(v)
+            names, numbers = out.setdefault(name, ({}, {}))
+            names[int(v)], numbers[n] = n, int(v)
     return out
 
 

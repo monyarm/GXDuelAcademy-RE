@@ -84,7 +84,7 @@ F_0801F980:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r0, =CARD_QUEEN_S_DOUBLE
+    ldr	r0, =CARD_QUEENS_DOUBLE
     cmp	r1, r0
     bne	.L_skip_13
     b	.L_skip_5

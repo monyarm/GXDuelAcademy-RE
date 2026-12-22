@@ -201,7 +201,7 @@ F_08072598:
     lsr	r1, r1, #16
     movs	r0, #1
     bl	F_0800F9DC
-    ldr	r0, =CARD_HARPIE_S_FEATHER_DUSTER
+    ldr	r0, =CARD_HARPIES_FEATHER_DUSTER
     bl	CardIdToNumber
     add	r1, r0, #0
     lsl	r1, r1, #16

@@ -458,7 +458,7 @@ F_0806359C:
     strh	r0, [r2, #0]
     b	.L_skip_21
 .L_pool_25:
-    .word str_this_card_destroyed_your_opponent_s_mons
+    .word str_this_card_destroyed_your_opponents_mons
 .L_pool_26:
     .word Duelist
 .L_pool_27:

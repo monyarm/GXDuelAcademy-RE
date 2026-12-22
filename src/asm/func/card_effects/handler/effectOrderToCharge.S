@@ -39,7 +39,7 @@ EffectOrderToCharge:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =str_select_opponent_s_monster_to_destroy
+    ldr	r0, =str_select_opponents_monster_to_destroy
     bl	AskQuestion
 .L_loop:
     movs	r0, #127

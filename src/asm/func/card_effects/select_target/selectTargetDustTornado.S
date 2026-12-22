@@ -12,7 +12,7 @@ SelectTargetDustTornado:
     lsr	r0, r0, #24
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =str_select_opponent_s_spell_trap_card_to_des
+    ldr	r0, =str_select_opponents_spell_trap_card_to_des
     bl	AskQuestion
     movs	r0, #16
     neg	r0, r0

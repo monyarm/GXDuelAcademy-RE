@@ -14,10 +14,10 @@ NON_ALNUM = re.compile(r'[^a-zA-Z0-9]+')
 
 
 def slugify(text: str, strip_escapes: bool = False, fallback: str = 'item') -> str:
-    """Lower-case alnum+underscore slug; runs collapse to single `_`."""
+    """Lower-case alnum+underscore slug; apostrophes vanish, other runs collapse to single `_`."""
     if strip_escapes:
         text = ESCAPE_TOKEN.sub('', text)
-    slug = NON_ALNUM.sub('_', text).strip('_').lower()
+    slug = NON_ALNUM.sub('_', re.sub("['\u2019]", '', text)).strip('_').lower()
     return slug or fallback
 
 

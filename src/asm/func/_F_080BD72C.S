@@ -9,7 +9,7 @@ F_080BD72C:
     sub	sp, #8
     mov	r9, r0
     ldr	r0, =pack_headers
-    movs	r1, #(PACK_DOROTHY_S_GIFT * 16 + 4) / 4   @ its cards_per_pack
+    movs	r1, #(PACK_DOROTHYS_GIFT * 16 + 4) / 4   @ its cards_per_pack
     lsl	r1, r1, #2
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

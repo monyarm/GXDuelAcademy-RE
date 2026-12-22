@@ -259,7 +259,7 @@ F_08030834:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r0, =CARD_SEBEK_S_BLESSING
+    ldr	r0, =CARD_SEBEKS_BLESSING
     cmp	r1, r0
     beq	.L_skip_11
     ldr	r0, =0x000017CA

@@ -17,7 +17,7 @@ SelectTargetARivalAppears:
     ldrb	r1, [r5, #8]
     and	r0, r1
     strb	r0, [r5, #8]
-    ldr	r0, =str_select_opponent_s_monster_as_a_target
+    ldr	r0, =str_select_opponents_monster_as_a_target
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14

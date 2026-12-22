@@ -735,7 +735,7 @@ F_0806CE2C:
     b	.L_skip_156
     .ltorg
 .L_skip_71:
-    ldr	r0, =CARD_GRAVEKEEPER_S_CURSE
+    ldr	r0, =CARD_GRAVEKEEPERS_CURSE
     cmp	r4, r0
     bne	.L_skip_72
     b	.L_skip_170
@@ -746,7 +746,7 @@ F_0806CE2C:
     b	.L_skip_112
     .ltorg
 .L_skip_73:
-    ldr	r0, =CARD_KING_S_KNIGHT
+    ldr	r0, =CARD_KINGS_KNIGHT
     cmp	r4, r0
     bne	.L_skip_74
     b	.L_skip_145

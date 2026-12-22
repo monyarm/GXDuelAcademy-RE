@@ -18,7 +18,7 @@ SelectTargetOpponentCardToDeck:
     ldrb	r1, [r5, #8]
     and	r0, r1
     strb	r0, [r5, #8]
-    ldr	r0, =str_select_1_card_on_opponent_s_field_to_ret
+    ldr	r0, =str_select_1_card_on_opponents_field_to_ret
     bl	AskQuestion
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14

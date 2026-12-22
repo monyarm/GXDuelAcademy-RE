@@ -166,7 +166,7 @@ EffectInfernoHammer:
     bl	PlaySfx
     b	.L_loop_2
 .L_skip_10:
-    ldr	r0, =str_will_you_switch_your_opponent_s_face_up
+    ldr	r0, =str_will_you_switch_your_opponents_face_up
     bl	AskYesOrNoQuestion
     movs	r0, #127
     b	.L_skip_11

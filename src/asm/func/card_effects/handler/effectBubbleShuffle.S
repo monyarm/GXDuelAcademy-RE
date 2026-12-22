@@ -130,7 +130,7 @@ EffectBubbleShuffle:
     bl	PlaySfx
     b	.L_loop
 .L_case_7:
-    ldr	r0, =str_select_opponent_s_monster_to_switch_to_d
+    ldr	r0, =str_select_opponents_monster_to_switch_to_d
     bl	AskQuestion
 .L_loop_2:
     movs	r0, #125

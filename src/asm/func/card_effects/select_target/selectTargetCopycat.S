@@ -45,7 +45,7 @@ SelectTargetCopycat:
     bl	CountMonsters
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r0, =str_select_opponent_s_monster_to_switch_atk
+    ldr	r0, =str_select_opponents_monster_to_switch_atk
     bl	AskQuestion
     ldr	r2, [r5, #0]
     lsl	r1, r2, #14

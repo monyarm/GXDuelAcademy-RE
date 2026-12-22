@@ -534,7 +534,7 @@ F_080626DC:
     b	.L_skip_26
 .L_jp_2:
 .ifdef REGION_JP
-    .word str_it_s_the_damage_step + 0x18
+    .word str_its_the_damage_step + 0x18
 .else
     add	r1, pc, #512
     lsr	r6, r0, #5

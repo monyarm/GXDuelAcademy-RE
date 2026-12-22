@@ -9,7 +9,9 @@ import textwrap
 
 from gxda import cards, events
 
-COLOURS = {'red': '$C2', 'cyan': '$C3', 'gold': '$C4', 'hint': '@3'}
+# "name" and "meeting" are the colours of names and meeting places in mails
+COLOURS = {'red': '$C2', 'cyan': '$C3', 'gold': '$C4', 'hint': '@3', 'name': '@1', 'meeting': '@2'}
+CODES = {'plain': '$C1', 'pause': '#k', 'clear': '#r'}      # colours off; the marks inside a menu text
 NOTE = '\u266a'               # US texts have it as "$t", JP texts as the character
 MARKS = {'': '', 'pause': '#k', 'close': '#r#e'}
 CODE = re.compile(r'''\{\{.*?\}\}                      # a user glyph, kept as it is
@@ -21,6 +23,14 @@ MARKUP = re.compile(r'\{\{.*?\}\}|\{(?P<brace>[^{}]*)\}|<(?P<card>\w+)>|\[(?P<na
 
 def quote(s: str) -> str:
     return '"' + s.replace('"', '\\"') + '"'
+
+
+def _end(colour: str) -> str:
+    return '@7' if COLOURS[colour][0] == '@' else '$C1'
+
+
+def _named(code: str) -> str:
+    return '{' + next((n for n, c in CODES.items() if c == code), 'raw ' + code) + '}'
 
 
 @functools.cache
@@ -57,7 +67,7 @@ def _decode_line(s: str, open_colour: list, region: str) -> str:
             if start and not open_colour:
                 open_colour.append(start)
                 out = '{' + start + '}'
-            elif open_colour and c == ('@7' if open_colour[0] == 'hint' else '$C1'):
+            elif open_colour and c == _end(open_colour[0]):
                 open_colour.clear()
                 out = '{/}'
         elif kind in ('short', 'full'):
@@ -75,7 +85,7 @@ def _decode_line(s: str, open_colour: list, region: str) -> str:
         elif kind == 'note':
             out = NOTE
         elif kind == 'string':
-            out = f'{{string {int(v)}}}'
+            out = f"{{string {en['string'][0].get(int(v), int(v))}}}"
         elif kind == 'card':
             n = en['card_ordinal'][0].get(int(v))
             out = n and f'<{n}>'
@@ -86,7 +96,7 @@ def _decode_line(s: str, open_colour: list, region: str) -> str:
             out = f'{{shake {int(v[:2])} {int(v[2:])}}}'
         elif kind == 'sfx':
             out = f'{{sfx {int(v)}}}'
-        return out or f'{{raw {c}}}'
+        return out or _named(c)
 
     # names first: the markup contains none
     if region != 'jp':
@@ -116,7 +126,7 @@ def decode(code: str, speaker: int = 0, region: str = 'us') -> list:
 def inline(code: str, region: str = 'us') -> str:
     """A text on one line, for the texts that are not speech."""
     colour = []
-    return ''.join(f'{{raw {s}}}' if re.fullmatch('#[nrke]', s) else _decode_line(s, colour, region)
+    return ''.join(_named(s) if re.fullmatch('#[nrke]', s) else _decode_line(s, colour, region)
                    for s in re.split('(#[nrke])', code))
 
 
@@ -141,7 +151,9 @@ def encode(lines: list, speaker: int = 0, region: str = 'us', where: str = '') -
             return rest
         if word == '/':
             assert colour, f'{where}: {{/}} without a colour before it'
-            return '@7' if colour.pop() == 'hint' else '$C1'
+            return _end(colour.pop())
+        if word in CODES and not rest:
+            return CODES[word]
         if word in COLOURS and not rest:
             assert not colour, f'{where}: {{{word}}} inside {{{colour[0]}}}'
             colour.append(word)
@@ -154,7 +166,7 @@ def encode(lines: list, speaker: int = 0, region: str = 'us', where: str = '') -
         if word == 'sfx':
             return f'#>2_{int(args[0]):03d}'
         if word == 'string':
-            return f'$m{int(args[0]):05d}'
+            return f"$m{int(en['string'][1].get(args[0], args[0])):05d}"
         if word == 'face':
             who = 0 if args[0] == 'player' else value('character', args[0])
             return f"#>0_{who:02d}{value('expression', args[1])}"

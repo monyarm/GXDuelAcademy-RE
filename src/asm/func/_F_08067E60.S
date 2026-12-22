@@ -538,7 +538,7 @@ F_08067E60:
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r9
-    ldr	r1, =CARD_GRAVEKEEPER_S_VASSAL
+    ldr	r1, =CARD_GRAVEKEEPERS_VASSAL
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     beq	.L_skip_28

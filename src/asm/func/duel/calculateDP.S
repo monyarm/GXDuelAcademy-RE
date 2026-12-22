@@ -181,7 +181,7 @@ CalculateDP:
 .ifdef REGION_JP
     .ltorg
 .L_jp_4:
-    ldr	r3, =str_your_opponent_s_deck_is_empty
+    ldr	r3, =str_your_opponents_deck_is_empty
 .else
     .word str_your_opponent_has_0_lp
 .L_Case30Alt:
@@ -201,7 +201,7 @@ CalculateDP:
     ldr	r0, =0x00000FBB
 .else
     .hword 0x0000
-    .word str_your_opponent_s_deck_is_empty
+    .word str_your_opponents_deck_is_empty
 .L_CaseRandom:
     ldr	r0, [pc, #16]
 .endif

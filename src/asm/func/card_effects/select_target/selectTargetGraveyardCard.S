@@ -187,7 +187,7 @@ SelectTargetGraveyardCard:
     lsr	r0, r0, #16
     add	r0, sl
     ldrh	r1, [r0, #0]
-    ldr	r0, =CARD_SAGE_S_STONE
+    ldr	r0, =CARD_SAGES_STONE
     cmp	r1, r0
     bgt	.L_skip_15
     sub	r0, #1
@@ -233,7 +233,7 @@ SelectTargetGraveyardCard:
     b	.L_skip_29
     .ltorg
 .L_skip_20:
-    ldr	r0, =CARD_GRAVEKEEPER_S_SPY
+    ldr	r0, =CARD_GRAVEKEEPERS_SPY
     cmp	r1, r0
     bne	.L_skip_30
     b	.L_skip_17

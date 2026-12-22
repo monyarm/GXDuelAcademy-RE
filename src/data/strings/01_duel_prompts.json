@@ -469,7 +469,7 @@
    "glyphs_jp": "@5%s@7を装備するモンスターを選んでください。"
   },
   {
-   "label": "str_select_opponent_s_monster_to_switch_atk"
+   "label": "str_select_opponents_monster_to_switch_atk"
   },
   {
    "asciz": "Select opponent's monster to switch ATK/DEF.",
@@ -581,7 +581,7 @@
    "glyphs_jp": "手札に加える魔法カードを一覧から選んでください。"
   },
   {
-   "label": "str_select_opponent_s_face_up_monster_to_cha"
+   "label": "str_select_opponents_face_up_monster_to_cha"
   },
   {
    "asciz": "Select opponent's face-up monster to change position.",
@@ -651,28 +651,28 @@
    "glyphs_jp": "手札に加える罠カードを一覧から選んでください。"
   },
   {
-   "label": "str_select_opponent_s_monster_to_return_to_t"
+   "label": "str_select_opponents_monster_to_return_to_t"
   },
   {
    "asciz": "Select opponent's monster to return to the hand.",
    "glyphs_jp": "手札に戻す相手のモンスターを指定してください。"
   },
   {
-   "label": "str_select_opponent_s_monster_to_destroy"
+   "label": "str_select_opponents_monster_to_destroy"
   },
   {
    "asciz": "Select opponent's monster to destroy.",
    "glyphs_jp": "破壊する相手のモンスターを指定してください。"
   },
   {
-   "label": "str_select_opponent_s_monster_to_absorb"
+   "label": "str_select_opponents_monster_to_absorb"
   },
   {
    "asciz": "Select opponent's monster to absorb.",
    "glyphs_jp": "吸収する相手のモンスターを指定してください。"
   },
   {
-   "label": "str_select_opponent_s_monster_as_a_target"
+   "label": "str_select_opponents_monster_as_a_target"
   },
   {
    "asciz": "Select opponent's monster as a target.",
@@ -686,7 +686,7 @@
    "glyphs_jp": "装備するモンスターを指定してください。"
   },
   {
-   "label": "str_select_opponent_s_monster_to_switch_to_a"
+   "label": "str_select_opponents_monster_to_switch_to_a"
   },
   {
    "asciz": "Select opponent's monster to switch to Attack Position.",
@@ -707,7 +707,7 @@
    "glyphs_jp": "@5%s@7を特殊召喚する為に必要なモンスターではありません。正しいモンスターを指定して下さい。"
   },
   {
-   "label": "str_select_1_card_on_opponent_s_field_to_ret"
+   "label": "str_select_1_card_on_opponents_field_to_ret"
   },
   {
    "asciz": "Select 1 card on opponent's field to return to the Deck.",
@@ -756,7 +756,7 @@
    "glyphs_jp": "対象とするモンスターを１体指定してください。"
   },
   {
-   "label": "str_select_1_opponent_s_face_down_card_as_a"
+   "label": "str_select_1_opponents_face_down_card_as_a"
   },
   {
    "asciz": "Select 1 opponent's face-down card as a target.",
@@ -805,14 +805,14 @@
    "glyphs_jp": "破壊する２体目のモンスターを指定して下さい。"
   },
   {
-   "label": "str_select_and_gain_control_of_1_opponent_s_2"
+   "label": "str_select_and_gain_control_of_1_opponents_2"
   },
   {
    "asciz": "Select and gain control of 1 opponent's monster.",
    "glyphs_jp": "コントロールを得る相手のモンスターを１体指定してください。"
   },
   {
-   "label": "str_select_and_gain_control_of_1_opponent_s"
+   "label": "str_select_and_gain_control_of_1_opponents"
   },
   {
    "asciz": "Select and gain control of 1 opponent's face-up monster.",
@@ -921,7 +921,7 @@
    "glyphs_jp": "守備力をダウンするモンスターを指定してください。"
   },
   {
-   "label": "str_select_opponent_s_monster_to_switch_to_d"
+   "label": "str_select_opponents_monster_to_switch_to_d"
   },
   {
    "asciz": "Select opponent's monster to switch to Defense Position.",
@@ -963,7 +963,7 @@
    "glyphs_jp": "破壊する魔法・罠カードを指定してください。"
   },
   {
-   "label": "str_select_opponent_s_spell_trap_card_to_des"
+   "label": "str_select_opponents_spell_trap_card_to_des"
   },
   {
    "asciz": "Select opponent's Spell/Trap Card to destroy.",
@@ -984,7 +984,7 @@
    "glyphs_jp": "除外する裏側表示の魔法・罠を指定してください。"
   },
   {
-   "label": "str_select_1_opponent_s_monster_to_switch_co"
+   "label": "str_select_1_opponents_monster_to_switch_co"
   },
   {
    "asciz": "Select 1 opponent's monster to switch control with.",
@@ -1012,7 +1012,7 @@
    "glyphs_jp": "魔力カウンターを乗せるカードを指定して下さい。"
   },
   {
-   "label": "str_select_opponent_s_monster_to_offer_2"
+   "label": "str_select_opponents_monster_to_offer_2"
   },
   {
    "asciz": "Select opponent's monster to offer.",
@@ -1037,7 +1037,7 @@
    "glyphs_jp": "一覧からカードを@6%d@7枚選択して下さい。"
   },
   {
-   "label": "str_select_6_d_7_of_your_opponent_s_cards_in"
+   "label": "str_select_6_d_7_of_your_opponents_cards_in"
   },
   {
    "asciz": "Select @6%d@7 of your opponent's cards in the list to send to the Graveyard.",
@@ -1350,14 +1350,14 @@
    "glyphs_jp": "使用不可能とするモンスターカードゾーンを更にもう１箇所選んでください。"
   },
   {
-   "label": "str_will_you_make_your_opponent_s_monster_ca"
+   "label": "str_will_you_make_your_opponents_monster_ca"
   },
   {
    "asciz": "Will you make your opponent's Monster Card Zone location unusable?",
    "glyphs_jp": "相手のモンスターカードゾーンを使用不可能にしますか？"
   },
   {
-   "label": "str_will_you_make_another_opponent_s_monster"
+   "label": "str_will_you_make_another_opponents_monster"
   },
   {
    "asciz": "Will you make another opponent's Monster Card Zone location unusable?",
@@ -1385,14 +1385,14 @@
    "glyphs_jp": "墓地から取り除く@5%s@7モンスターを@6%d@7体選んでください。"
   },
   {
-   "label": "str_select_opponent_s_monster_to_offer"
+   "label": "str_select_opponents_monster_to_offer"
   },
   {
    "asciz": "Select opponent's monster to offer.",
    "glyphs_jp": "生贄に捧げる相手のモンスターを選んでください。"
   },
   {
-   "label": "str_select_another_opponent_s_monster_to_off"
+   "label": "str_select_another_opponents_monster_to_off"
   },
   {
    "asciz": "Select another opponent's monster to offer.",
@@ -1406,7 +1406,7 @@
    "glyphs_jp": "バトルフェイズを終了しますか？"
   },
   {
-   "label": "str_it_s_the_damage_step"
+   "label": "str_its_the_damage_step"
   },
   {
    "asciz": "It's the Damage Step.",
@@ -1421,7 +1421,7 @@
    "glyphs_jp": "このモンスターは相手のＬＰに直接攻撃をすることができます。相手のＬＰに直接攻撃しますか？"
   },
   {
-   "label": "str_will_you_switch_your_opponent_s_face_up"
+   "label": "str_will_you_switch_your_opponents_face_up"
   },
   {
    "asciz": "Will you switch your opponent's face-up monster on the field to face-down Defense Position?",
@@ -1555,7 +1555,7 @@
    "glyphs_jp": "カードの順番を入れ替えられます。"
   },
   {
-   "label": "str_select_face_down_card_on_your_opponent_s"
+   "label": "str_select_face_down_card_on_your_opponents"
   },
   {
    "asciz": "Select face-down card on your opponent's field to see.",
@@ -1675,7 +1675,7 @@
    "glyphs_jp": "更にカードを墓地へ送りますか？"
   },
   {
-   "label": "str_select_opponent_s_card_to_destroy"
+   "label": "str_select_opponents_card_to_destroy"
   },
   {
    "asciz": "Select opponent's card to destroy.",
@@ -1820,14 +1820,14 @@
    "glyphs_jp": "場のカードが破壊されました。"
   },
   {
-   "label": "str_it_s_the_draw_phase"
+   "label": "str_its_the_draw_phase"
   },
   {
    "asciz": "It's the Draw Phase.",
    "glyphs_jp": "ドローフェイズです。"
   },
   {
-   "label": "str_it_s_the_standby_phase"
+   "label": "str_its_the_standby_phase"
   },
   {
    "asciz": "It's the Standby Phase.",
@@ -1848,7 +1848,7 @@
    "glyphs_jp": "相手がバトルフェイズを終了しようとしています。"
   },
   {
-   "label": "str_it_s_the_end_phase"
+   "label": "str_its_the_end_phase"
   },
   {
    "asciz": "It's the End Phase.",

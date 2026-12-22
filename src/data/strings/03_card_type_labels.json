@@ -516,7 +516,7 @@
    "glyphs_jp": "戦闘で与えた総ダメージ"
   },
   {
-   "label": "str_of_opponent_s_monsters_destroyed"
+   "label": "str_of_opponents_monsters_destroyed"
   },
   {
    "asciz": "# of opponent's monsters destroyed",
@@ -552,7 +552,7 @@
    "glyphs_jp": "相手のＬＰが０になった"
   },
   {
-   "label": "str_your_opponent_s_deck_is_empty"
+   "label": "str_your_opponents_deck_is_empty"
   },
   {
    "asciz": "Your opponent's deck is empty.",

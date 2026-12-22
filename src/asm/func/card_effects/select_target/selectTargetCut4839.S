@@ -110,7 +110,7 @@ SelectTargetCut4839:
     bl	PlaySfx
     b	.L_skip_5
 .L_case_5:
-    ldr	r0, =str_select_opponent_s_monster_to_destroy
+    ldr	r0, =str_select_opponents_monster_to_destroy
     bl	AskQuestion
 .L_skip_3:
     ldr	r2, =EffectContext

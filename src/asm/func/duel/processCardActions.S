@@ -2129,7 +2129,7 @@ ProcessCardActions:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_122:
-    ldr	r0, =CARD_KOZAKY_S_SELF_DESTRUCT_BUTTON
+    ldr	r0, =CARD_KOZAKYS_SELF_DESTRUCT_BUTTON
     cmp	r1, r0
     beq	.L_skip_126
     cmp	r1, r0

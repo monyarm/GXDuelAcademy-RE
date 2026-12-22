@@ -44,11 +44,11 @@ F_08058A88:
     .word .L_case_20
     .word .L_case_21
 .L_case:
-    ldr	r1, =str_it_s_the_draw_phase
+    ldr	r1, =str_its_the_draw_phase
     b	.L_skip_2
     .ltorg
 .L_case_2:
-    ldr	r1, =str_it_s_the_standby_phase
+    ldr	r1, =str_its_the_standby_phase
     b	.L_skip_2
     .ltorg
 .L_case_3:
@@ -60,7 +60,7 @@ F_08058A88:
     b	.L_skip_2
     .ltorg
 .L_case_5:
-    ldr	r1, =str_it_s_the_end_phase
+    ldr	r1, =str_its_the_end_phase
     b	.L_skip_2
     .ltorg
 .L_case_6:
@@ -278,7 +278,7 @@ F_08058A88:
     ldrh	r2, [r6, #6]
     cmp	r2, #255
     bne	.L_skip_13
-    ldr	r1, =str_it_s_the_damage_step
+    ldr	r1, =str_its_the_damage_step
     b	.L_skip_2
     .ltorg
 .L_skip_13:

@@ -35,7 +35,7 @@ F_080706E4:
     and	r0, r2
     strb	r0, [r1, #0]
 .L_skip_7:
-    ldr	r0, =str_select_opponent_s_monster_to_offer
+    ldr	r0, =str_select_opponents_monster_to_offer
     bl	AskQuestion
     b	.L_skip_8
     .ltorg
@@ -80,7 +80,7 @@ F_080706E4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =str_select_another_opponent_s_monster_to_off
+    ldr	r0, =str_select_another_opponents_monster_to_off
     bl	AskQuestion
     b	.L_skip_8
     .ltorg

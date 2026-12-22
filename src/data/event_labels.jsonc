@@ -1,0 +1,61 @@
+// Names of the labels in the .evt files (tools/export_events.py), by script number.  A branch that
+// several places lead to and that is not listed is called after its first use: won, lost, draw,
+// accepted, declined, done.
+{
+  // event 5
+  "1001": "good_night",
+  // event 6
+  "1002": "at_school", "1003": "in_class",
+  // event 378
+  "368": "not_ready", "369": "battle_exam", "370": "spells_exam", "371": "traps_exam", "372":
+  "direct_damage_exam", "373": "fusion_exam", "374": "ritual_exam", "375": "special_summon_exam", "377":
+  "exam_over",
+  // event 561
+  "562": "duel_over",
+  // event 573
+  "582": "rematch",
+  // event 600
+  "603": "joined_the_club",
+  // event 635
+  "636": "at_the_arena", "640": "chazz_leaves",
+  // event 648
+  "649": "unmasked", "652": "case_solved",
+  // event 654
+  "657": "dimitri_gives_up",
+  // event 659
+  "661": "at_the_harbor", "665": "secret_kept",
+  // event 683
+  "702": "gerard_talks", "1018": "opening", "1019": "questions", "1023": "dorm_matches", "1025":
+  "slifer_vs_syrus", "1027": "slifer_lost", "1030": "slifer_second_duel", "1033": "slifer_won", "1037":
+  "ra_lost", "1042": "ra_vs_bastion", "1046": "obelisk_lost", "1047": "obelisk_vs_zane", "1051":
+  "obelisk_won", "1052": "interdorm_duel", "1055": "slifer_final", "1057": "slifer_champion", "1058":
+  "closing", "1059": "interdorm_lost", "1060": "obelisk_wins_festival", "1064": "ra_champion", "1067":
+  "obelisk_final", "1069": "obelisk_interdorm_lost", "1070": "slifer_wins_festival",
+  // event 697
+  "698": "at_the_arena", "701": "cronies_give_up",
+  // event 710
+  "711": "slifer_party",
+  // event 715
+  "1142": "signup", "1143": "entered", "1144": "not_entering", "1145": "got_chocolate", "1146": "rules",
+  "1147": "round_1", "1148": "round_1_vs_syrus", "1150": "lost_to_syrus", "1151": "lost_to_brier", "1152":
+  "round_2", "1153": "round_2_vs_chumley", "1156": "lost_to_chumley", "1157": "lost_to_damon", "1158":
+  "lost_to_dimitri", "1159": "round_3", "1160": "round_3_vs_jaden", "1163": "lost_to_jaden", "1164":
+  "lost_to_bastion", "1165": "lost_to_chazz", "1166": "queen_duel", "1172": "lost_to_the_queen", "1173":
+  "champion", "1179": "closing", "1180": "redo_vs_syrus", "1181": "redo_vs_brier", "1182": "redo_vs_chumley",
+  "1183": "redo_vs_damon", "1184": "redo_vs_dimitri", "1185": "redo_vs_jaden", "1186": "redo_vs_bastion",
+  "1187": "redo_vs_chazz", "1188": "redo_vs_alexis", "1189": "redo_vs_jasmine", "1190": "redo_vs_mindy",
+  "1191": "redo_vs_fontaine", "1192": "redo_vs_blair",
+  // event 726
+  "1193": "reverse_valentine", "1195": "choose_gift", "1198": "no_card_to_give", "1201": "nothing_for_alexis",
+  "1204": "nothing_for_jasmine", "1207": "nothing_for_mindy", "1210": "nothing_for_fontaine", "1213":
+  "nothing_for_blair", "1214": "ask_gift",
+  // event 1009
+  "350": "written_exam", "357": "with_jaden_and_syrus", "358": "with_bastion", "359": "with_alexis", "1013":
+  "to_the_exam",
+  // event 1072
+  "1076": "jaden_at_dorm", "1079": "syrus", "1082": "syrus_at_dorm", "1085": "chumley", "1088":
+  "chumley_at_dorm", "1094": "bastion_at_dorm", "1098": "alexis_is_busy", "1100": "alexis_at_dorm", "1106":
+  "chazz_at_dorm", "1112": "zane_at_dorm",
+  // event 1215
+  "1218": "ask_player_name"
+}

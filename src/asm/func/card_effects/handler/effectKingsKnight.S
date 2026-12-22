@@ -35,7 +35,7 @@ EffectKingsKnight:
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r4, =str_will_you_special_summon_5_s_7_to_the_fie
-    ldr	r0, =CARD_JACK_S_KNIGHT
+    ldr	r0, =CARD_JACKS_KNIGHT
     bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r0, r0, #16
@@ -113,7 +113,7 @@ EffectKingsKnight:
     lsl	r0, r0, #17
     lsr	r0, r0, #16
     add	r0, r0, r7
-    ldr	r1, =CARD_JACK_S_KNIGHT
+    ldr	r1, =CARD_JACKS_KNIGHT
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_9

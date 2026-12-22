@@ -71,7 +71,7 @@ s32 CanTargetEquip(struct CardEffectArgs *args, u16 target) {
         case CARD_SALAMANDRA:
         case CARD_BURNING_SPEAR:
             return (u16)F_0800DDC0(target, ATTR_FIRE);
-        case CARD_ELF_S_LIGHT:
+        case CARD_ELFS_LIGHT:
         case CARD_BRIGHT_CASTLE:
             return (u16)F_0800DDC0(target, ATTR_LIGHT);
         case CARD_GUST_FAN:
@@ -96,7 +96,7 @@ s32 CanTargetEquip(struct CardEffectArgs *args, u16 target) {
                     return 1;
             }
             return 0;
-        case CARD_DARK_MAGICIAN_S_TOME_OF_BLACK_MAGIC:
+        case CARD_DARK_MAGICIANS_TOME_OF_BLACK_MAGIC:
             if (IS_TOKEN_SLOT(LOCATION_SLOT(target))) return 0;
             switch (card_number_to_id[card]) {
                 NAMED_DARK_MAGICIAN_CASES
@@ -176,7 +176,7 @@ s32 CanTargetEquip(struct CardEffectArgs *args, u16 target) {
         case 5727 /* cut: Wicked Dash Breaking Flamberge Dash Baou */:
         case 5728 /* cut: Rod Of Silence Dash Kay Apostrophe Est */:
         case 5729 /* cut: Twin Swords Of Flashing Light Dash Tryce */:
-        case CARD_ROD_OF_THE_MIND_S_EYE:
+        case CARD_ROD_OF_THE_MINDS_EYE:
             return 1;
         case CARD_PREMATURE_BURIAL:
         case CARD_AUTONOMOUS_ACTION_UNIT:

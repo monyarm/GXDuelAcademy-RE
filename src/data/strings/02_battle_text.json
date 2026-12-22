@@ -12,7 +12,7 @@
    "glyphs_jp": "@5%s@7の効果を適用しますか？"
   },
   {
-   "label": "str_this_card_destroyed_your_opponent_s_mons"
+   "label": "str_this_card_destroyed_your_opponents_mons"
   },
   {
    "asciz": "This card destroyed your opponent's monster in battle.  Will you attack again?",
@@ -174,7 +174,7 @@
    "glyphs_jp": "攻撃を受ける@5%s@7を装備したモンスターを選んでください"
   },
   {
-   "label": "str_destroy_all_monsters_on_opponent_s_field"
+   "label": "str_destroy_all_monsters_on_opponents_field"
   },
   {
    "asciz": "Destroy all monsters on opponent's field.",
@@ -188,7 +188,7 @@
    "glyphs_jp": "相手フィールド上の魔法・罠カードを全て破壊する。"
   },
   {
-   "label": "str_discard_2_random_cards_in_opponent_s_han"
+   "label": "str_discard_2_random_cards_in_opponents_han"
   },
   {
    "asciz": "Discard 2 random cards in opponent's hand.",

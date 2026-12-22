@@ -12,7 +12,7 @@ F_08052804:
     lsr	r0, r0, #24
     cmp	r0, #0
     bne	.L_skip
-    ldr	r0, =str_select_1_opponent_s_face_down_card_as_a
+    ldr	r0, =str_select_1_opponents_face_down_card_as_a
     bl	AskQuestion
     movs	r0, #16
     neg	r0, r0

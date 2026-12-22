@@ -41,7 +41,7 @@ s32 ConditionFusionFromGraveyard(struct CardEffectArgs *args, s32 a1) {
                         if (BuildTargetListCondition(args->player, location, materials)) return 1;
                     }
                     break;
-                case CARD_DRAGON_S_MIRROR:
+                case CARD_DRAGONS_MIRROR:
                     if (CARD_STATS_RACE(card_stats[LOCATION_CARD(location).card]) == TYPE_DRAGON) {
                         if (BuildTargetListCondition(args->player, location, materials)) return 1;
                     }

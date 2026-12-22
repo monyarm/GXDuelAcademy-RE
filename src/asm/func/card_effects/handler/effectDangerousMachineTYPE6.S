@@ -181,7 +181,7 @@ EffectDangerousMachineTYPE6:
     movs	r0, #10
     b	.L_return
 .L_skip_21:
-    ldr	r0, =str_select_opponent_s_monster_to_destroy
+    ldr	r0, =str_select_opponents_monster_to_destroy
     bl	AskQuestion
 .L_loop_4:
     movs	r0, #99

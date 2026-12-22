@@ -6,6 +6,7 @@ import os
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -95,6 +96,7 @@ class TestTextCodec(unittest.TestCase):
 
 class TestSlug(unittest.TestCase):
     def test_basic(self):
+        self.assertEqual(slug.slugify("Dorothy's Gift"), 'dorothys_gift')
         self.assertEqual(slug.slugify('Blue-Eyes White Dragon'),
                          'blue_eyes_white_dragon')
 
@@ -162,7 +164,7 @@ class TestCardText(unittest.TestCase):
 class TestEventFiles(unittest.TestCase):
     SRC = """\
 event 7:
-    setup:
+    stage:
         npc jaden happy center
     jaden "Hi, {player}!" pause
     jaden sad "Bye."
@@ -199,15 +201,17 @@ label out:
         self.assertEqual(eventtext.encode_mail('at {place}, {player}#n{jaden}'), 'at $m, $p#n$p01')
 
     def test_numbers_and_ids(self):
-        ids = {'first_text': 100, 'shared': [], 'next': [], 'numbers': {}, 'texts': {},
+        ids = {'unreachable': {}, 'first_text': 100, 'shared': [], 'next': [], 'numbers': {}, 'texts': {},
                'repeat': {'script': 0, 'scripts': 1, 'texts': 1, 'times': 1}}
         numbers, texts = eventids.assign([self.parse('event 8:\n    "x"\n    end\n'), self.parse(self.SRC)], ids, {101})
         self.assertEqual({n: s.path for n, s in numbers.items()},
                          {7: 'event 7', 8: 'event 8', 9: 'event 7 > 1', 10: 'label out'})
         self.assertEqual(sorted(texts), [100, *range(102, 110)])
-        ids |= {'numbers': {'7': {'1': 20}}, 'texts': {'7': {'1': 300}}}
+        self.assertEqual([[c[0] for c in numbers[n].commands[-2:]] for n in (7, 9)], [['goto', 'end'], ['end']])
+        ids |= {'unreachable': {'none': [7]}, 'numbers': {'7': {'1': 20}}, 'texts': {'7': {'1': 300}}}
         numbers, texts = eventids.assign([self.parse(self.SRC)], ids, set())
         self.assertEqual(list(numbers), [7, 20, 21])
+        self.assertEqual(numbers[7].commands[-1][0], 'goto')
         self.assertEqual(texts[300].code(), 'New.')
 
     def test_errors(self):
@@ -216,6 +220,40 @@ label out:
                              ('event 1:\n    end\nlabel a:\n    end\n', 'nothing leads'),
                              ('event 1:\n    npc jaden happy middle\n    end\n', 'not a position')):
             self.assertRaisesRegex(AssertionError, message, self.parse, src)
+
+    def test_conditions_round_trip(self):
+        src = '''event 1:
+    if not flag got_dorm: jump out
+    if has_gift_card
+    if has_spare_card:
+        no:
+            end
+    ask_name:
+        entered: jump out
+    duel jaden:
+        win: jump out
+        otherwise:
+            set_counter test_timer 3
+            by_exam_topic:
+                battle: jump out
+                spells: jump out
+                traps: jump out
+                direct_damage: jump out
+                fusion: jump out
+                ritual: jump out
+                special_summon: jump out
+
+label out:
+    end
+'''
+        scripts = self.parse(src)
+        for n, s in enumerate(scripts, 1):
+            s.number = n
+        for s in scripts:
+            for _, params in s.commands:
+                params[:] = [f'@{p.number}' if isinstance(p, eventfile.Script) else p for p in params]
+        with unittest.mock.patch.object(eventfile, 'label_names', lambda: {'@2': 'out', '@3': 'out'}):
+            self.assertEqual(eventfile.dump(scripts), src)
 
     def test_overlong(self):
         self.assertEqual(eventtext.overlong('a#nb#nc#nd#ke'), 0)

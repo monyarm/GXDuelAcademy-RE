@@ -238,7 +238,7 @@
    "glyphs_jp": "自分の墓地"
   },
   {
-   "label": "str_opponent_s_graveyard"
+   "label": "str_opponents_graveyard"
   },
   {
    "asciz": "Opponent's Graveyard",
@@ -252,7 +252,7 @@
    "glyphs_jp": "自分の除外カード"
   },
   {
-   "label": "str_opponent_s_cards_removed_from_play"
+   "label": "str_opponents_cards_removed_from_play"
   },
   {
    "asciz": "Opponent's cards removed from play",

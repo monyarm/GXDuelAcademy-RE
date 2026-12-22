@@ -62,7 +62,7 @@ EffectLightOfJudgment:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r1, =str_select_6_d_7_of_your_opponent_s_cards_in
+    ldr	r1, =str_select_6_d_7_of_your_opponents_cards_in
     mov	r0, sp
     movs	r2, #1
     bl	F_080E1FF0

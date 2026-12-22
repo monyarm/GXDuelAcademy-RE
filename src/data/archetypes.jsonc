@@ -54,7 +54,7 @@
     // any Gravekeeper's monster but itself (Servant is a Spell)
     "gravekeepers_cannonholder_tribute": {
       "archetype": "gravekeepers",
-      "exclude": ["gravekeeper_s_servant", "gravekeeper_s_cannonholder"]
+      "exclude": ["gravekeepers_servant", "gravekeepers_cannonholder"]
     }
   }
 }

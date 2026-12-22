@@ -46,7 +46,7 @@ EffectGainLp:
     beq	.L_skip_3
     cmp	r1, r0
     bgt	.L_skip_4
-    ldr	r0, =CARD_GOBLIN_S_SECRET_REMEDY
+    ldr	r0, =CARD_GOBLINS_SECRET_REMEDY
     cmp	r1, r0
     beq	.L_skip_5
     cmp	r1, r0

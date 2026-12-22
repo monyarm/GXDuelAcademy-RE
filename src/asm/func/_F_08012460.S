@@ -3727,7 +3727,7 @@ F_08012460:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_379:
-    ldr	r0, =CARD_HARPIE_S_PET_DRAGON
+    ldr	r0, =CARD_HARPIES_PET_DRAGON
     cmp	r2, r0
     bne	.L_skip_380
     b	.L_skip_445
@@ -6135,7 +6135,7 @@ F_08012460:
     ldr	r0, [r7, #4]
     add	r0, r0, r1
     str	r0, [r7, #4]
-    ldr	r0, =CARD_WITCH_S_APPRENTICE
+    ldr	r0, =CARD_WITCHS_APPRENTICE
     str	r5, [sp, #0]
     str	r4, [sp, #4]
     movs	r1, #255
@@ -6174,7 +6174,7 @@ F_08012460:
     ldr	r0, [r7, #4]
     sub	r0, r0, r1
     str	r0, [r7, #4]
-    ldr	r0, =CARD_WITCH_S_APPRENTICE
+    ldr	r0, =CARD_WITCHS_APPRENTICE
     str	r5, [sp, #0]
     str	r4, [sp, #4]
     movs	r1, #255

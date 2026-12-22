@@ -8,14 +8,18 @@ import functools
 import os
 import re
 
-from gxda import events, eventtext
+from gxda import events, eventtext, jsonc, paths
 
 INDENT = '    '
+LABEL_NAMES = os.path.join(paths.DATA_DIR, 'event_labels.jsonc')
 OFF_STAGE = ('off_left', 'off_left_2', 'off_right')
 STAY, STOP = 0xC000, 0x8000     # start_timer counts down, and stays on at 0 or not
 BRANCHES = {'duel': ('win', 'lose', 'draw'), 'ask': ('yes', 'no'), 'written_exam': ('pass', 'fail'),
-            'by_dorm': ('slifer', 'ra', 'obelisk'), 'if cards': ('then', 'else')}
-LABELS = {'goto': 'next', 'win': 'won', 'lose': 'lost'}     # names of the labels an export makes up
+            'by_dorm': ('slifer', 'ra', 'obelisk'), 'if has_spare_card': ('yes', 'no'), 'ask_name': ('entered',)}
+CONDITIONS = {'flag': ('if_flag', 'flag'), 'not flag': ('if_not_flag', 'flag'), 'not met': ('if_not_met', 'character'),
+              'rank_above': ('if_rank_above', 'rank'), 'has_gift_card': ('if_gift_card', None)}
+TOPIC = ('roll_exam_topic', 'by_exam_topic')
+LABELS = {'goto': 'done', 'win': 'won', 'lose': 'lost', 'yes': 'accepted', 'no': 'declined'}     # labels without a name in event_labels.jsonc
 
 
 class Text:
@@ -32,9 +36,11 @@ class Text:
 
 class Script:
     """`commands`: [name, [param]] ("cut": a text no command uses); a param is a number, a Text, a
-    Script (or, before they are resolved, the name of one).  `event`: the number written in the file."""
+    Script (or, before they are resolved, the name of one).  `event`: the number written in the file.
+    `falls`: runs on into the next script; `tail`: its unreachable commands are in the file."""
     def __init__(self, path, number=None):
         self.path, self.event, self.number, self.commands, self.falls = path, number, number, [], False
+        self.tail = False
 
     def texts(self) -> list:
         return [p for _, params in self.commands for p in params if isinstance(p, Text)]
@@ -70,7 +76,7 @@ def _ends(name: str, params: list) -> bool:
     refs = [p for p in params if not isinstance(p, Text)]
     if name in ('switch', 'written_exam', 'if_flag', 'duel'):
         refs = refs[1:]
-    return name in ('end', 'goto') or (name in ('switch', 'switch_dorm', 'ask', 'written_exam', 'if_cards_else?') and all(refs))
+    return name in ('end', 'goto') or (name in ('switch', 'switch_dorm', 'ask', 'written_exam', 'if_spare_card', 'duel') and all(refs))
 
 
 class _Stage:
@@ -134,7 +140,7 @@ class _Writer:
             follow = cmds[i + 1] if i + 1 < len(cmds) else ['', []]
             i += 1
             if name[0] == '!' and not setup:
-                self.line(depth, 'setup:')
+                self.line(depth, 'stage:')
             setup, d = name[0] == '!', depth + (name[0] == '!')
             before, speaker = speaker, None
             if name == 'say':
@@ -160,13 +166,13 @@ class _Writer:
                 self.line(d, f'jump {p[0]}')
             elif name in ('give_dp', 'lose_dp'):
                 self.line(d, f'{name} {p[0] * 10000 + p[1]}')
-            elif name == 'card_mark?':
+            elif name == 'set_counter':
                 kind, n = p[0] & 0xC000, slug('counter', p[0] & 0x3FFF)
                 assert kind in (0, STAY, STOP)
                 self.line(d, (f'start_timer {n} {p[1]}' + ' stay' * (kind == STAY)) if kind else f'set_counter {n} {p[1]}')
-            elif name == 'card':
+            elif name == 'add_counter':
                 self.line(d, f"{'add_to' if p[0] >> 15 else 'subtract_from'}_counter {slug('counter', p[0] & 0x7FFF)} {p[1]}")
-            elif name == 'appointment?':
+            elif name == 'appointment':
                 event, day, kind, who = p[:4]
                 assert not (kind & 0xFFF or who & 15 or p[4])
                 self.line(d, f"schedule {slug('schedule', kind >> 12)} {slug('character', who >> 9 & 31)} "
@@ -177,7 +183,7 @@ class _Writer:
             elif name == 'duel':
                 self.line(d, f"duel {slug('duel', p[0])}:")
                 self.branches(d + 1, BRANCHES[name], p[1:])
-                if i < len(cmds):
+                if i < len(cmds) and not all(p[1:]):
                     self.line(d + 1, 'otherwise:')
                     return self.block(d + 2, cmds[i:], stage)
             elif name == 'written_exam':
@@ -186,27 +192,27 @@ class _Writer:
             elif name == 'switch_dorm':
                 self.line(d, 'by_dorm:')
                 self.branches(d + 1, BRANCHES['by_dorm'], p)
-            elif name == 'if_cards_else?':
-                self.line(d, 'if cards:')
-                self.branches(d + 1, BRANCHES['if cards'], p)
-            elif name in ('if_flag', 'if_not_flag'):
-                self.branch(d, f"if {'not ' * (name == 'if_not_flag')}flag {slug('flag', p[0])}", p[1])
-            elif name == 'if_not_met':
-                self.branch(d, f"if not met {slug('character', p[0])}", p[1])
-            elif name == 'if_rank_above':
-                self.branch(d, f"if rank_above {slug('rank', p[0])}", p[1])
-            elif name in ('if_cards?', 'op_57?'):
-                head = 'if some_cards' if name == 'if_cards?' else 'if op_57'
-                self.branch(d, head, p[0]) if p[0] else self.line(d, head)
+            elif name in ('if_spare_card', 'ask_name'):
+                head = 'ask_name' if name == 'ask_name' else 'if has_spare_card'
+                self.line(d, head + ':')
+                self.branches(d + 1, BRANCHES[head], p)
+            elif name[:3] == 'if_':
+                head, kind = next((h, kind) for h, (n, kind) in CONDITIONS.items() if n == name)
+                head = f'if {head}' + (f' {slug(kind, p[0])}' if kind else '')
+                self.branch(d, head, p[-1]) if p[-1] else self.line(d, head)
             elif name == 'menu' and follow[0] == 'switch' and len(follow[1]) == len(p) - 1:
                 self.line(d, f'menu {_quoted(p[1])}:')
                 self.cases(d + 1, [_quoted(t) for t in p[2:]], follow[1][1:])
                 i += 1
             elif name == 'menu':
                 self.line(d, 'menu ' + ' '.join(map(_quoted, p[1:])))
-            elif name in ('random', 'roll7') and follow[0] == 'switch':
+            elif name == 'exam_topic' and follow[0] == 'switch':
+                self.line(d, TOPIC[p[0]] + ':')
+                self.cases(d + 1, [slug('exam_topic', k) for k in range(1, len(follow[1]))], follow[1][1:])
+                i += 1
+            elif name == 'random' and follow[0] == 'switch':
                 refs = follow[1][1:]
-                self.line(d, ('random:' if name == 'random' and p[0] == len(refs) else f'{name} {p[0]}:'))
+                self.line(d, 'random:' if p[0] == len(refs) else f'random {p[0]}:')
                 self.cases(d + 1, map(str, range(1, len(refs) + 1)), refs)
                 i += 1
             elif name == 'switch':
@@ -228,6 +234,11 @@ def _quoted(text: Text) -> str:
     return eventtext.quote(text.lines[0][1])
 
 
+@functools.cache
+def label_names() -> dict:
+    return {f'@{n}': s for n, s in jsonc.load_jsonc(LABEL_NAMES).items()}
+
+
 def dump(scripts: list) -> str:
     """The file of an event.  `scripts`: Scripts of one group, by number, whose params name the
     scripts they lead to by number ('@12'); the ones nothing leads to are the events."""
@@ -238,7 +249,7 @@ def dump(scripts: list) -> str:
             for k, p in enumerate(params):
                 if isinstance(p, str):
                     users.setdefault(p, []).append((s, n, name, k))
-    roots = [r for r in by_ref if all(u[2] == 'appointment?' or f'@{u[0].number}' == r for u in users.get(r, []))]
+    roots = [r for r in by_ref if all(u[2] == 'appointment' or f'@{u[0].number}' == r for u in users.get(r, []))]
     leads, reached = {}, set()
     for r, us in users.items():
         for u in us:
@@ -265,18 +276,28 @@ def dump(scripts: list) -> str:
             _, _, name, k = users[r][0]
             keys_ = BRANCHES.get({'switch_dorm': 'by_dorm'}.get(name, name))
             key = keys_[k - (name != 'switch_dorm')] if keys_ else 'case' if name == 'switch' else name
-            base = LABELS.get(key, key.replace('?', '').replace('if_', ''))
+            base = label_names().get(r) or LABELS.get(key, key.replace('if_', ''))
             labels[r] = next(n for i in range(1, 99) if (n := base if i == 1 else f'{base}_{i}') not in taken)
             taken.add(labels[r])
     for s in scripts:
-        s.commands = [[name, [(p[1:] if name == 'appointment?' else labels.get(p, by_ref[p])) if isinstance(p, str) else p
+        s.commands = [[name, [(p[1:] if name == 'appointment' else labels.get(p, by_ref[p])) if isinstance(p, str) else p
                               for p in params]] for name, params in s.commands]
+    order, seen = [], set()
+
+    def visit(r):                       # what a script leads to comes after it
+        if r not in seen:
+            seen.add(r)
+            for to in reversed(leads.get(r, [])):
+                visit(to)
+            order.insert(0, r)
+    for r in reversed(roots):
+        visit(r)
     w = _Writer()
-    for r, s in by_ref.items():
+    for r in order:
         if r not in inline:
             w.out += [''] * bool(w.out)
             w.line(0, labels[r] + ':' if r in roots else f'label {labels[r]}:')
-            w.script(1, s)
+            w.script(1, by_ref[r])
     return '\n'.join(w.out) + '\n'
 
 
@@ -351,7 +372,7 @@ class _Reader:
                 otherwise(b)
                 continue
             if not set(heads) <= set(names) or not b.colon:
-                self.fail(b, f'expected {", ".join(names)}')
+                self.fail(b, f'expected {", ".join(names)}' + ' ("otherwise:" is for a duel)' * (heads == ['otherwise']))
             ref = self.ref(b, f"{path} > {', '.join(heads)}")
             for h in heads:
                 if refs[names.index(h)]:
@@ -377,6 +398,7 @@ class _Reader:
             if w == ['unused']:
                 if not ended or node is not nodes[-1]:
                     self.fail(node, '"unused" follows the end of a block')
+                script.tail = True
                 self.block(script, node.block, stage)
                 break
             said = self.speech(node, speech and speech[1])
@@ -388,7 +410,7 @@ class _Reader:
                     cmds.append(['cut', [said]] if w[0] == 'cut' else ['say', [said, said.speaker]])
                 continue
             speech = None
-            if w == ['setup'] and node.block:
+            if w == ['stage'] and node.block:
                 for n in node.block:
                     self.command(cmds, n, '!', stage, path)
                 continue
@@ -400,6 +422,8 @@ class _Reader:
                 refs = self.branches(node, BRANCHES['duel'], path, over.append)
                 cmds.append(['duel', [number('duel', w[1], at), *refs]])
                 if over:
+                    if all(refs):
+                        self.fail(over[0], 'never reached: every result has a branch')
                     if node is not nodes[-1]:
                         self.fail(nodes[nodes.index(node) + 1], 'commands after a duel go in its "otherwise:"')
                     rest = over[0].block or [_Node(over[0].at, 0, over[0].tail, False, [], False)]
@@ -479,14 +503,14 @@ class _Reader:
             args = args[:len(args) - stay]
             take(2)
             kind = 0 if w == 'set_counter' else STAY if stay else STOP
-            name, params = 'card_mark?', [kind | number('counter', args[0], at), int(args[1])]
+            name, params = 'set_counter', [kind | number('counter', args[0], at), int(args[1])]
         elif w in ('add_to_counter', 'subtract_from_counter'):
             take(2)
-            name, params = 'card', [(w[0] == 'a') << 15 | number('counter', args[0], at), int(args[1])]
+            name, params = 'add_counter', [(w[0] == 'a') << 15 | number('counter', args[0], at), int(args[1])]
         elif w == 'schedule':
             take(6)
             kind, who, room, period = (number(k, v, at) for k, v in zip(('schedule', 'character', 'room', 'period'), args))
-            name, params = 'appointment?', ['event ' + args[5], int(args[4]), kind << 12, period << 14 | who << 9 | room << 4, 0]
+            name, params = 'appointment', ['event ' + args[5], int(args[4]), kind << 12, period << 14 | who << 9 | room << 4, 0]
         elif w == 'ask':
             take(1)
             params, blocks = [text(args[0]), *self.branches(node, BRANCHES[w], path)], True
@@ -497,19 +521,17 @@ class _Reader:
             name, params, blocks = 'switch_dorm', self.branches(node, BRANCHES[w], path), True
         elif w == 'if':
             blocks = True
-            if args == ['cards']:
-                name, params = 'if_cards_else?', self.branches(node, BRANCHES['if cards'], path)
+            if args == ['has_spare_card']:
+                name, params = 'if_spare_card', self.branches(node, BRANCHES['if has_spare_card'], path)
             else:
-                known = {'flag': ('if_flag', 'flag'), 'not flag': ('if_not_flag', 'flag'), 'not met': ('if_not_met', 'character'),
-                         'rank_above': ('if_rank_above', 'rank')}
                 ref = self.ref(node, f"{path} > {' '.join(node.words)}")
-                if args in (['some_cards'], ['op_57']):
-                    name, params = 'if_cards?' if args[0] == 'some_cards' else 'op_57?', [ref]
-                elif ' '.join(args[:-1]) in known:
-                    name, kind = known[' '.join(args[:-1])]
-                    params = [number(kind, args[-1], at), ref]
-                else:
+                name, kind = CONDITIONS.get(' '.join(args), CONDITIONS.get(' '.join(args[:-1]), (None, None)))
+                if name is None or bool(kind) != (' '.join(args) not in CONDITIONS):
                     self.fail(node, 'unknown condition')
+                params = [number(kind, args[-1], at), ref] if kind else [ref]
+        elif w == 'ask_name':
+            take(0)
+            params, blocks = self.branches(node, BRANCHES[w], path), True
         elif w == 'menu':
             texts = [text(a) for a in args]
             if node.colon:
@@ -522,12 +544,15 @@ class _Reader:
                 name, params, blocks = 'switch', self.cases(node, path), True
             else:
                 params = [len(texts), *texts]
-        elif w in ('random', 'roll7', 'switch') and node.colon:
+        elif w in ('random', 'switch', *TOPIC) and node.colon:
             for k, b in enumerate(node.block, 1):
-                if b.words != [str(k)]:
-                    self.fail(b, f'expected case {k}')
+                want = slug('exam_topic', k) if w in TOPIC else str(k)
+                if b.words != [want]:
+                    self.fail(b, f'expected case {want}')
             refs = self.cases(node, path)
-            if w != 'switch':
+            if w in TOPIC:
+                cmds.append(['exam_topic', [TOPIC.index(w)]])
+            elif w == 'random':
                 cmds.append([w, [int(args[0]) if args else refs[0]]])
             name, params, blocks = 'switch', refs, True
         elif name in keys():

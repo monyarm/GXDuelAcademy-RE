@@ -159,7 +159,7 @@ EffectPatroid:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, =str_select_face_down_card_on_your_opponent_s
+    ldr	r0, =str_select_face_down_card_on_your_opponents
     bl	AskQuestion
 .L_skip_7:
     movs	r0, #127

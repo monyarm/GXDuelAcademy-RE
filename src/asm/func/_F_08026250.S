@@ -330,7 +330,7 @@ F_08026250:
     beq	.L_skip_15
     movs	r0, #0
     str	r0, [r1, #0]
-    ldr	r0, =str_okay_nit_s_so_enough_for_the_examination
+    ldr	r0, =str_okay_nits_so_enough_for_the_examination
     bl	ExamDialogueShow
     b	.L_skip_4
     ldr	r6, [sp, #896]

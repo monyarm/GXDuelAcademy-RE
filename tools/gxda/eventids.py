@@ -82,11 +82,25 @@ def identify(numbers: dict, given: dict, ids: dict, taken: set, region: str = 'u
     return by_id
 
 
+def close(numbers: dict, ids: dict):
+    """Adds the `end` that the original has after a jump, or after branches for every case, although
+    nothing reaches it; or what `ids` says stands there: "none", or a jump to that script."""
+    given = {n: k for k, row in ids['unreachable'].items() for n in row}
+    for n, s in numbers.items():
+        if s.falls or s.tail or [name for name, _ in s.commands if name != 'cut'][-1] == 'end':
+            continue
+        after = given.get(n, 'end')
+        if after != 'none':
+            s.commands.append(['goto', [numbers[int(after)]]] if after != 'end' and int(after) in numbers else ['end', []])
+
+
 def assign(files: list, ids: dict, taken: set, region: str = 'us') -> tuple[dict, dict]:
     """({script number: Script}, {text id: Text})."""
     given_numbers, given_texts = _repeated(ids)
     numbers = number(files, given_numbers)
-    return numbers, identify(numbers, given_texts, ids, taken, region)
+    by_id = identify(numbers, given_texts, ids, taken, region)
+    close(numbers, ids)
+    return numbers, by_id
 
 
 def exceptions(files: list, want: dict, ids: dict, taken: set, fixed: set, region: str) -> dict:

@@ -113,7 +113,7 @@ F_08021A90:
     lsl	r1, r4, #1
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
-    ldr	r0, =CARD_SEBEK_S_BLESSING
+    ldr	r0, =CARD_SEBEKS_BLESSING
     cmp	r1, r0
     beq	.L_skip_11
     ldr	r0, =CARD_INFERNO_TEMPEST
@@ -275,7 +275,7 @@ F_08021A90:
     lsl	r1, r4, #1
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
-    ldr	r0, =CARD_SEBEK_S_BLESSING
+    ldr	r0, =CARD_SEBEKS_BLESSING
     cmp	r1, r0
     beq	.L_skip_6
     ldr	r0, =CARD_INFERNO_TEMPEST

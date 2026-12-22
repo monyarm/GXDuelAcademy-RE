@@ -162,23 +162,23 @@ SelectTargetOpponentMonster:
     cmp	r1, r0
     bne	.L_skip_14
 .L_skip_19:
-    ldr	r0, =str_select_opponent_s_monster_to_return_to_t
+    ldr	r0, =str_select_opponents_monster_to_return_to_t
     bl	AskQuestion
     b	.L_skip_21
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r0, =str_select_opponent_s_monster_to_destroy
+    ldr	r0, =str_select_opponents_monster_to_destroy
     bl	AskQuestion
     b	.L_skip_21
     .ltorg
 .L_skip_10:
-    ldr	r0, =str_select_opponent_s_monster_to_absorb
+    ldr	r0, =str_select_opponents_monster_to_absorb
     bl	AskQuestion
     b	.L_skip_21
     .ltorg
 .L_skip_14:
-    ldr	r0, =str_select_opponent_s_monster_as_a_target
+    ldr	r0, =str_select_opponents_monster_as_a_target
     bl	AskQuestion
 .L_skip_21:
     ldr	r2, =EffectContext

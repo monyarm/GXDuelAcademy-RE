@@ -1,8 +1,202 @@
-// Names for event flags (the bit array at 0x2005B08; set_flag, clear_flag,
-// if_flag, if_not_flag).  Flag number -> name; unnamed flags are written as
-// plain numbers in the .evt files.  Add names as their meaning is found.
-// Known uses: flag 84 is set the first time character 11 speaks
-// (EventSay); flags 6 and 61 are touched by the end
-// handler's daily roll.
-{
-}
+// Event flags (the bit array at 0x2005B08; set_flag, clear_flag, if flag): the place in the list is
+// the flag's number, so a new flag goes at the end.  null: no use found yet, free or only in code.
+// The comments name the event or function that shows what the flag means.
+[
+  // 0
+  null,
+  "got_dorm",   // event 4
+  "day_over",   // cleared when a day starts (_F_0809FB74)
+  "heard_entrance_speech",   // event 3
+  "first_night_done",   // event 5
+  "saw_jadens_new_hero",   // 530
+  "chazz_is_angry",   // 1 in 3 after refused_chazz (EventEnd)
+  "saw_power_bond",   // 561
+  "coward_brothers_got_serious",   // 589
+  "beat_beauregard",   // 589
+  // 10
+  "saw_heroes_scolded",   // 597
+  null,
+  "exam_exempt",   // 635, 654; the exam is skipped
+  "beat_obelisk_queens",   // 573
+  "became_king_of_games",   // EventGraduation
+  "school_champion",   // 1005; read nowhere
+  "beat_sheppard",   // 1005
+  "gerard_interview_done",   // 630
+  "chazz_left",   // 635
+  "bastion_seventh_deck_done",   // 678
+  // 20
+  "chazz_came_back",   // 642
+  "week_planned",   // the weekly scheduler (_F_080CD2A4)
+  "knows_blairs_secret",   // 659
+  "damon_returned",   // 668
+  "damon_missing",   // 666
+  "card_thief_caught",   // 648
+  "heard_ghost_voices",   // 589
+  "chazz_return_pending",   // 635, until it is planned (_F_080CE838)
+  "crowler_hired_shadow_duelist",   // 673
+  null,
+  // 30
+  null,
+  null,
+  "cronies_asked_for_help",   // 697
+  "saw_zane_vs_syrus",   // 563
+  null,
+  "beat_zane",   // 568
+  "beat_psycho_torrey",   // 605
+  null,
+  null,
+  null,
+  // 40
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  // 50
+  "festival_planned",   // 683
+  "christmas_planned",
+  "new_year_planned",
+  null,
+  "valentine_planned",   // 715
+  "reverse_valentine_planned",   // 726
+  "won_valentine_tournament",   // 715
+  "shadow_duelist_1",   // 615
+  "shadow_duelist_2",   // 615
+  "shadow_duelist_3",   // 615
+  // 60
+  "syrus_sighted",   // 542, unfinished
+  "refused_chazz",   // 110-126, until the script ends
+  "chazz_ambush_done",   // 546
+  "moved_to_obelisk",   // SetPlayerDormFlags
+  "moved_to_ra",   // SetPlayerDormFlags
+  "changed_dorm",   // SetPlayerDormFlags
+  "beat_yugis_deck",   // 654
+  "chumley_cheered_me_up",   // 534
+  "gerard_festival_gift",   // 683, whoever wins
+  "dueled_at_harbor",   // EventDuel
+  // 70
+  "dueled_at_volcano",   // EventDuel
+  "fixed_date_1_planned",   // the eight fixed dates (_F_080CE838)
+  "fixed_date_2_planned",
+  "fixed_date_3_planned",
+  "fixed_date_4_planned",
+  "fixed_date_5_planned",
+  "fixed_date_6_planned",
+  "fixed_date_7_planned",
+  "fixed_date_8_planned",
+  "home_for_the_night",   // _F_080EE254, until the next day
+  // 80
+  "more_tutorials",   // 9 of the 11 tutorial chapters are open (F_080E9654)
+  "all_tutorials",
+  "exam_topic_announced",   // 387
+  "dorothy_gift_pending",   // 1009, 1012
+  "talked_to_sartyr_today",   // EventSay
+  "chocolate_from_alexis",   // 715, 726
+  "chocolate_from_jasmine",
+  "chocolate_from_mindy",
+  "chocolate_from_fontaine",
+  "chocolate_from_blair",
+  // 90
+  "chocolate_from_sadie",
+  "walked_home_with_jaden",   // 1072
+  "walked_home_twice_with_jaden",
+  "beach_duel_with_jaden",
+  "walked_home_with_syrus",
+  "walked_home_twice_with_syrus",
+  "beach_duel_with_syrus",
+  "walked_home_with_chumley",
+  "walked_home_twice_with_chumley",
+  "beach_duel_with_chumley",
+  // 100
+  "walked_home_with_bastion",
+  "walked_home_twice_with_bastion",
+  "beach_duel_with_bastion",
+  "walked_home_with_alexis",
+  "walked_home_twice_with_alexis",
+  "beach_duel_with_alexis",
+  "walked_home_with_chazz",
+  "walked_home_twice_with_chazz",
+  "beach_duel_with_chazz",
+  "walked_home_with_zane",
+  // 110
+  "walked_home_twice_with_zane",
+  "beach_duel_with_zane",
+  "heard_duel_points",   // hints and rumors, events 450-495 in order
+  "hint_ra_unlocked",   // EventRankDormCheck
+  "heard_dorm_switch",
+  "heard_raise_your_rank",
+  "heard_win_duels",
+  "hint_obelisk_unlocked",   // EventRankDormCheck
+  "heard_prepare_for_tests",
+  "heard_blair_looks_like_a_girl",
+  // 120
+  "heard_gerard_looks_old",
+  "heard_chazz_loses_temper",
+  "heard_fontaine_is_kind",
+  "heard_syrus_in_the_morning",
+  "heard_zane_reward",
+  "heard_prowler",
+  "heard_sartyr_gets_lonely",
+  "heard_brier_and_beauregard",
+  "heard_blair_at_harbor",
+  "heard_jinzo_club",
+  // 130
+  "heard_real_headmaster",
+  "heard_shadow_games",
+  "heard_thief_meet_everyone",
+  "heard_chazz_keeps_losing",
+  "heard_school_representative",
+  "heard_rival_school",
+  "heard_card_thief",
+  "heard_yugi_deck_exhibit",
+  "heard_blair_at_boys_dorm",
+  "heard_damon_flees",
+  // 140
+  "heard_crowler_revenge",
+  "heard_bastion_anti_jaden_deck",
+  "heard_festival",
+  "heard_festival_next_month",
+  "heard_chazz_dropped_out",
+  "saw_the_real_headmaster",   // 610
+  "passed_occult_test",   // 600
+  "left_my_room",   // _F_080EEC40, until the next day
+  "heard_staying_indoors",
+  "festival_over",   // 683
+  // 150
+  "heard_gerard_cheering",
+  "heard_going_home_together",
+  "heard_christmas",
+  "heard_new_year",
+  "heard_valentine",
+  "valentine_over",   // 715
+  "heard_reverse_valentine",
+  "heard_gifts_for_the_girls",
+  "crowler_doubt_planned",   // event 568 (_F_080CDB68)
+  "duel_points_rumor_planned",   // the rumors above, planned by the scheduler (_F_080CF798)
+  // 160
+  null,
+  "raise_your_rank_rumor_planned",
+  "chazz_loses_temper_rumor_planned",
+  "zane_reward_rumor_planned",
+  "prowler_rumor_planned",
+  "jinzo_club_rumor_planned",
+  "chazz_keeps_losing_rumor_planned",
+  "school_representative_rumor_planned",
+  "rival_school_rumor_planned",
+  "card_thief_rumor_planned",
+  // 170
+  "yugi_deck_exhibit_rumor_planned",
+  "damon_flees_rumor_planned",
+  null,
+  null,
+  "christmas_rumor_planned",
+  "valentine_rumor_planned",
+  "reverse_valentine_rumor_planned",
+  "king_of_games_ceremony",   // EventRankDormCheck, 360
+  "map_event_pending"   // _F_0809F68C
+]

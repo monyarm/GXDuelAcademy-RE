@@ -73,7 +73,7 @@ def scripts_of(region: str) -> dict:
                     text.id = v
                     values.append(text)
                     waiting += unused.pop(v, [])
-                elif t == 'script' or (name == 'appointment?' and not values):
+                elif t == 'script' or (name == 'appointment' and not values):
                     values.append(f'@{first[v]}' if v else 0)
                 else:
                     values.append(v)
@@ -81,12 +81,22 @@ def scripts_of(region: str) -> dict:
             if not (name == 'menu' and following == 'switch'):
                 s.commands += map(cut, waiting)
                 waiting = []
-        s.falls = not _ends(s.commands)
+        s.falls, s.tail = not any(eventfile._ends(*c) for c in s.commands), []
+        *_, before, last = [[]] + [c for c in s.commands if c[0] != 'cut']
+        if before and eventfile._ends(*before) and last[0] in ('end', 'goto'):
+            s.tail = [s.commands.pop()]
     return out
 
 
-def _ends(commands: list) -> bool:
-    return any(eventfile._ends(name, p) or (name == 'duel' and all(p[1:])) for name, p in commands)
+def unreachable(scripts: dict) -> dict:
+    """The "unreachable" of event_ids.jsonc: {"none" or a script: the scripts with that after their end}."""
+    out = {}
+    for n, s in scripts.items():
+        if s.tail and s.tail[0][0] == 'goto':
+            out.setdefault(s.tail[0][1][0][1:], []).append(n)
+        elif not s.tail and s.commands[-1][0] != 'end' and not s.falls and eventfile._ends(*[c for c in s.commands if c[0] != 'cut'][-1]):
+            out.setdefault('none', []).append(n)
+    return out
 
 
 def grouped(scripts: dict) -> list:
@@ -111,7 +121,7 @@ def sources(region: str) -> tuple[dict, dict]:
     """({first event: .evt source}, {number: the original Script, with numbers for the others})."""
     scripts, original = scripts_of(region), {}
     for n, s in scripts.items():
-        original[n] = [(name, [int(p[1:]) if isinstance(p, str) else p for p in params]) for name, params in s.commands]
+        original[n] = [(name, [int(p[1:]) if isinstance(p, str) else p for p in params]) for name, params in s.commands + s.tail]
     texts = map(eventfile.dump, grouped(scripts))
     return {eventfile.parse(t, 'export')[0].event: t for t in texts}, original
 
@@ -123,10 +133,11 @@ def matched(files: list, original: dict) -> dict:
         s, n = todo.pop()
         if id(s) in out:
             continue
-        assert [c[0] for c in s.commands] == [c[0] for c in original[n]], f'script {n}: {s.path}'
+        theirs = original[n][:len(s.commands)]      # without what follows the end
+        assert [c[0] for c in s.commands] == [c[0] for c in theirs], f'script {n}: {s.path}'
         out[id(s)] = n, [p.id for _, params in original[n] for p in params if isinstance(p, Text)]
-        for (_, mine), (_, theirs) in zip(s.commands, original[n]):
-            todo += [(p, q) for p, q in zip(mine, theirs, strict=True) if isinstance(p, Script)]
+        for (_, mine), (_, other) in zip(s.commands, theirs):
+            todo += [(p, q) for p, q in zip(mine, other, strict=True) if isinstance(p, Script)]
     return out
 
 
@@ -143,13 +154,14 @@ def write_ids() -> int:
         want[region] = matched(files[region], original)
     ids = {'first_text': FIRST_EVENT_TEXT, 'shared': sorted(i for i, n in uses.items() if n > 1),
            'next': sorted(i for i in uses if i and i not in textpool.real_ids('us')),
-           'repeat': {'script': 10, 'scripts': 20, 'texts': 30, 'times': 14}, 'numbers': {}, 'texts': {}}
+           'repeat': {'script': 10, 'scripts': 20, 'texts': 30, 'times': 14},
+           'unreachable': unreachable(scripts_of('us')), 'numbers': {}, 'texts': {}}
     for region in ('us', 'jp', 'us', 'jp'):     # the second round finds nothing more
         ids = eventids.exceptions(files[region], want[region], ids, taken, export_text_pool.mail_ids() | CODE_TEXTS, region)
     with open(eventids.PATH, encoding='utf-8') as f:
         head = f.read().split('\n{', 1)[0]
     rows = ',\n'.join(f'  {json.dumps(k)}: ' + ('{\n' + ',\n'.join(f'    {json.dumps(n)}: {json.dumps(row)}' for n, row in v.items()) + '\n  }'
-                                               if k in ('numbers', 'texts') else json.dumps(v)) for k, v in ids.items())
+                                               if k in ('unreachable', 'numbers', 'texts') else json.dumps(v)) for k, v in ids.items())
     with open(eventids.PATH, 'w', encoding='utf-8') as f:
         f.write(f'{head}\n{{\n{rows}\n}}\n')
     print(f'{eventids.PATH}: {sum(map(len, ids["numbers"].values()))} numbers, {sum(map(len, ids["texts"].values()))} texts')

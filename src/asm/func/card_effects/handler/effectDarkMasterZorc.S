@@ -104,7 +104,7 @@ EffectDarkMasterZorc:
     lsr	r0, r0, #16
     b	.L_return
 .L_case_3:
-    ldr	r0, =str_select_opponent_s_monster_to_destroy
+    ldr	r0, =str_select_opponents_monster_to_destroy
     bl	AskQuestion
 .L_loop:
     movs	r0, #111

@@ -532,7 +532,7 @@ ConditionOnActivation:
     b	.L_loop
     .ltorg
 .L_skip_65:
-    ldr	r0, =CARD_DARK_MAGICIAN_S_TOME_OF_BLACK_MAGIC
+    ldr	r0, =CARD_DARK_MAGICIANS_TOME_OF_BLACK_MAGIC
     cmp	r1, r0
     bne	.L_skip_72
     b	.L_skip_33

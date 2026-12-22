@@ -72,7 +72,7 @@ CanTargetDarkMagician:
     lsl	r0, r1, #17
     lsr	r0, r0, #16
     add	r0, r0, r3
-    ldr	r1, =CARD_KNIGHT_S_TITLE
+    ldr	r1, =CARD_KNIGHTS_TITLE
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_2

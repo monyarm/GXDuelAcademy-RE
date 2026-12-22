@@ -93,12 +93,12 @@ SelectTargetOjamaKing:
     and	r0, r7
     cmp	r0, #0
     bne	.L_skip_10
-    ldr	r0, =str_will_you_make_your_opponent_s_monster_ca
+    ldr	r0, =str_will_you_make_your_opponents_monster_ca
     bl	AskYesOrNoQuestion
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    ldr	r0, =str_will_you_make_another_opponent_s_monster
+    ldr	r0, =str_will_you_make_another_opponents_monster
     bl	AskYesOrNoQuestion
 .L_skip_11:
     ldr	r2, =EffectContext

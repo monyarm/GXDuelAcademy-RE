@@ -354,7 +354,7 @@ F_0808A4F8:
     cmp	r0, #0
     beq	.L_skip_16
     ldr	r5, =0x00002007
-    ldr	r4, =str_of_opponent_s_monsters_destroyed
+    ldr	r4, =str_of_opponents_monsters_destroyed
     movs	r0, #10
     add	r1, r7, #0
     add	r2, r5, #0

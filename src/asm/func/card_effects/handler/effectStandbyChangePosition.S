@@ -90,7 +90,7 @@ EffectStandbyChangePosition:
     b	.L_skip_2
     .ltorg
 .L_skip_9:
-    ldr	r0, =str_select_opponent_s_face_up_monster_to_cha
+    ldr	r0, =str_select_opponents_face_up_monster_to_cha
     b	.L_skip_12
     .ltorg
 .L_skip_11:
