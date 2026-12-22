@@ -10,7 +10,7 @@ import unittest.mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import archetypes, card_tables, cards, cardtext, cdata, duels, eventfile, eventids, eventtext, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, sprites, textcodec, textpool  # noqa: E402
+from gxda import archetypes, card_tables, cards, cardtext, cdata, duels, eventcheck, eventfile, eventids, eventtext, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, sprites, textcodec, textpool  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
 
@@ -244,7 +244,7 @@ label out:
                 special_summon: jump out
 
 label out:
-    end
+end
 '''
         scripts = self.parse(src)
         for n, s in enumerate(scripts, 1):
@@ -254,6 +254,34 @@ label out:
                 params[:] = [f'@{p.number}' if isinstance(p, eventfile.Script) else p for p in params]
         with unittest.mock.patch.object(eventfile, 'label_names', lambda: {'@2': 'out', '@3': 'out'}):
             self.assertEqual(eventfile.dump(scripts), src)
+
+    def test_scenes(self):
+        body = lambda src: self.parse(src)[0].commands[:-1]
+        self.assertEqual(body('event 1:\n    syrus enters from left sad to left together\nend\n'),
+                         body('event 1:\n    npc syrus sad off_left_2 facing right\n    move syrus left 30 together\n    end\n'))
+        own = '''scene <who> greets <friend> [with <text>] [twice]:
+    <who> happy <text>
+    <who> "Hi, {friend}!"
+event 1:
+    jaden greets syrus with "Yo."
+end
+'''
+        self.assertEqual([t.code() for t in self.parse(own)[0].texts()], ['#>0_012Yo.#nHi, $p02!'])
+        self.assertRaisesRegex(AssertionError, 'calls itself', self.parse, 'scene go on:\n    go on\nevent 1:\n    go on\nend\n')
+
+    def test_returns_after_a_duel(self):
+        duel = 'event 1:\n    duel syrus:\n        win: jump won\n        lose, draw:\n            {}wait 3\n            end\nlabel won:\n    end\n'
+        first, won, lost = self.parse(duel.format(''))
+        self.assertEqual([c[0] for c in won.commands], ['!window', '!npc', 'music', 'end'])
+        self.assertEqual(won.commands[1], ['!npc', [1 << 14 | 3 << 8 | 2, 1 << 8 | 1]])
+        self.assertEqual([c[0] for c in lost.commands], ['!window', '!npc', 'music', 'wait', 'end'])
+        self.assertEqual([c[0] for c in self.parse(duel.format('no_return\n            '))[2].commands], ['wait', 'end'])
+
+    def test_warnings(self):
+        src = 'event 1:\n    if flag {}: jump out\n    {}\n    move jaden left 30\nend\nlabel out:\n    end\n'
+        self.assertEqual(eventcheck.warnings([self.parse(src.format('got_dorm', 'set_flag got_dorm\n    npc jaden happy center'))]), [])
+        messages = eventcheck.warnings([self.parse(src.format('178', 'wait 3').replace('178', '177'))])
+        self.assertEqual([m for m in messages if 'on stage' in m], ['event 1: event 1: jaden is not on stage (move)'])
 
     def test_overlong(self):
         self.assertEqual(eventtext.overlong('a#nb#nc#nd#ke'), 0)
@@ -270,10 +298,10 @@ class TestDuels(unittest.TestCase):
         self.assertRaises(AssertionError, duels.names, [{'opponent': 'jaden'}] * 2)
 
     def test_case_lists(self):
-        entries = [{'opponent': 'jaden', 'music': 'song_44'}, {'opponent': 'syrus', 'music': 'song_24', 'deck': 'yugi'},
+        entries = [{'opponent': 'jaden', 'music': 'song_44'}, {'opponent': 'syrus', 'music': 'shadow_duel', 'deck': 'yugi'},
                    {'name': 'a', 'music': 'song_44', 'deck': 'yugi', 'both_players': True}]
         music, decks = (lines for _, lines in duels.case_lists(entries))
-        self.assertEqual(music, ['case DUEL_SYRUS: PlayMusic(MUSIC_SONG_24); break;',
+        self.assertEqual(music, ['case DUEL_SYRUS: PlayMusic(MUSIC_SHADOW_DUEL); break;',
                                  'case DUEL_JADEN: case DUEL_A: PlayMusic(MUSIC_SONG_44); break;'])
         self.assertEqual(decks, ['case DUEL_SYRUS: PRESET_DECK(deck_story_yugi, 27); break;',
                                  'case DUEL_A: PRESET_DECK_BOTH(deck_story_yugi, 27); break;'])

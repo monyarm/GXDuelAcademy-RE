@@ -171,7 +171,7 @@ def write_ids() -> int:
 def export_region(region: str = 'us', force: bool = False) -> int:
     texts_only = region == 'jp' and rom.base_region() != 'jp'
     directory, suffix = events.directory(region), '.txt' if texts_only else '.evt'
-    old = [f for f in os.listdir(directory) if f.endswith(suffix)] if os.path.isdir(directory) else []
+    old = [f for f in os.listdir(directory) if f.endswith(suffix) and f != 'lib.evt'] if os.path.isdir(directory) else []
     if old and not force:
         return 0
     source_region = rom.base_region() if texts_only else region
@@ -194,7 +194,7 @@ def export_region(region: str = 'us', force: bool = False) -> int:
     os.makedirs(directory, exist_ok=True)
     for f in os.listdir(directory):
         path = os.path.join(directory, f)
-        if f.endswith(suffix) or (f.endswith('.evt') and open(path, encoding='utf-8').read(8) == '.entries'):
+        if f != 'lib.evt' and f.endswith(suffix) or (f.endswith('.evt') and open(path, encoding='utf-8').read(8) == '.entries'):
             os.remove(path)         # --force: also those with other numbers, or in the old format
     for n, text in src.items():
         if text:

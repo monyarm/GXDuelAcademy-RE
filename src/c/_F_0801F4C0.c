@@ -13,13 +13,13 @@ void F_0801F4C0(void) {
         case 1:
             switch (F_0801F484()) {
                 case 0:
-                    PlayMusic(MUSIC_SONG_10);
+                    PlayMusic(MUSIC_LINK_DUEL);
                     break;
                 case 1:
-                    PlayMusic(MUSIC_SONG_11);
+                    PlayMusic(MUSIC_LINK_DUEL_WINNING);
                     break;
                 case 2:
-                    PlayMusic(MUSIC_SONG_12);
+                    PlayMusic(MUSIC_LINK_DUEL_LOSING);
                     break;
             }
             break;
@@ -29,27 +29,27 @@ void F_0801F4C0(void) {
                 default:
                     switch (F_0801F484()) {
                         case 0:
-                            PlayMusic(MUSIC_SONG_18);
+                            PlayMusic(MUSIC_DUEL);
                             break;
                         case 1:
-                            PlayMusic(MUSIC_SONG_19);
+                            PlayMusic(MUSIC_DUEL_WINNING);
                             break;
                         case 2:
-                            PlayMusic(MUSIC_SONG_20);
+                            PlayMusic(MUSIC_DUEL_LOSING);
                             break;
                     }
                     break;
             }
             break;
         case 3:
-            PlayMusic(MUSIC_SONG_04);
+            PlayMusic(MUSIC_TIMED_DUEL);
             break;
         case 4:
-            if (SysState.unk_20A <= 48) PlayMusic(MUSIC_SONG_02);
-            else PlayMusic(MUSIC_SONG_03);
+            if (SysState.unk_20A <= 48) PlayMusic(MUSIC_DUEL_PUZZLE);
+            else PlayMusic(MUSIC_GIFT_VISIT);
             break;
         case 5:
-            PlayMusic(MUSIC_SONG_06);
+            PlayMusic(MUSIC_PRACTICAL_EXAM_DUEL);
             break;
     }
 }

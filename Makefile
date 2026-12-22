@@ -819,7 +819,7 @@ CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
 # are defined, so attach them explicitly here (fresh-clone C builds).
 $(C_S_FILES): | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
 $(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/events.py tools/gxda/duels.py tools/gxda/story_decks.py $(DATA_DIR)/duels.json $(STORY_DECKS_YDK) $(CHARACTERS_JSON) $(SHOP_PACKS) $(CARD_JSON) \
-                                 $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/strings/05_rank_system.json
+                                 $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/audio_names.jsonc $(DATA_DIR)/strings/05_rank_system.json
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
 	python3 tools/format_enums.py
 	@touch $@
@@ -967,8 +967,8 @@ $(EVENTS_C): $(STAMP_DIR)/format_events.stamp
 $(GENERATED_ASM_DIR)/c_src/tokens_jp.c $(GENERATED_ASM_DIR)/c_src/tokens.c $(GENERATED_ASM_DIR)/c_src/token_thumbs.c: $(STAMP_DIR)/format_tokens.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-EVENT_DEPS := tools/export_events.py $(addprefix tools/gxda/,events.py eventfile.py eventids.py eventtext.py duels.py rom.py textpool.py) \
-              $(addprefix $(DATA_DIR)/,event_opcodes.jsonc event_ids.jsonc event_labels.jsonc flags.jsonc duels.json locations.jsonc text_pool.jsonc pda_mails.json strings/05_rank_system.json) \
+EVENT_DEPS := tools/export_events.py $(addprefix tools/gxda/,events.py eventfile.py eventlib.py eventcheck.py eventids.py eventtext.py duels.py rom.py textpool.py) \
+              $(addprefix $(DATA_DIR)/,event_opcodes.jsonc event_ids.jsonc event_labels.jsonc audio_names.jsonc flags.jsonc duels.json locations.jsonc text_pool.jsonc pda_mails.json strings/05_rank_system.json) \
               $(CHARACTERS_JSON) $(CARD_JSON) $(SHOP_PACKS) $(BASE_ROM) $(wildcard $(DATA_DIR)/events/*.evt $(DATA_DIR)/events/$(BASE_REGION)/*.evt)
 $(STAMP_DIR)/format_events.stamp: tools/format_events.py $(EVENT_DEPS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)

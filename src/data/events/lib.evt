@@ -1,0 +1,64 @@
+# Scenes for all events (RE/research/event_format.md, "Scenes").  A line that fits a head stands for
+# the block below it.  The exporter uses them too: it writes the first, longest one that fits.
+# <who> is a character, [ ] may be left out, <mood=neutral> is what counts then.
+
+# A challenge: walks up to the player, who stands there already.
+scene <who> approaches [<mood=neutral>] [music <song=duel_challenge>]:
+    stage:
+        npc <who> <mood> off_right facing left
+    music <song>
+    wait 30
+    window_open
+    move <who> center 20
+
+# Small talk on the way, with the sound of the room before it.
+scene <who> strolls by [<mood=neutral>]:
+    stage:
+        npc <who> <mood> off_left_2 facing right
+    window_open
+    sound stop
+    move <who> center 30
+
+# On the stage of a festival, with applause.
+scene <who> takes the stage [<mood=happy>]:
+    music school_event
+    sound cheering
+    window_open
+    npc <who> <mood> off_left_2 facing right
+    move <who> center 30
+
+# Back after a duel or another screen, which leaves neither window nor characters.  Each result of a
+# duel starts with it by itself, with the opponent.
+scene <who> returns [<mood=neutral>] [facing <side=left>] [music <song=song_of_the_day>]:
+    stage:
+        window
+        npc <who> <mood> center facing <side>
+    music <song>
+
+# The same without music.
+scene <who> stays [<mood=neutral>] [facing <side=left>]:
+    stage:
+        window
+        npc <who> <mood> center facing <side>
+
+scene arrive at <room> [after <frames=60>]:
+    goto_room <room>
+    wait <frames>
+    window_open
+
+scene <who> enters from right [<mood=neutral>] [to <place=center>] [facing <side=left>] [in <frames=30>] [slot <slot>] [together]:
+    npc <who> <mood> off_right [slot <slot>] facing <side>
+    move <who> <place> <frames> [together]
+
+scene <who> enters from left [<mood=neutral>] [to <place=center>] [facing <side=right>] [in <frames=30>] [slot <slot>] [together]:
+    npc <who> <mood> off_left_2 [slot <slot>] facing <side>
+    move <who> <place> <frames> [together]
+
+scene <who> exits right [in <frames=30>] [together]:
+    move <who> off_right <frames> [together]
+
+scene <who> exits left [in <frames=30>] [together]:
+    move <who> off_left_2 <frames> [together]
+
+scene <who> moves to <place> [in <frames=30>] [together]:
+    move <who> <place> <frames> [together]

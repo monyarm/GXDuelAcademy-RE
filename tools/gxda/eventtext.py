@@ -95,7 +95,7 @@ def _decode_line(s: str, open_colour: list, region: str) -> str:
         elif kind == 'shake':
             out = f'{{shake {int(v[:2])} {int(v[2:])}}}'
         elif kind == 'sfx':
-            out = f'{{sfx {int(v)}}}'
+            out = name('sound', v, 'sfx {}')
         return out or _named(c)
 
     # names first: the markup contains none
@@ -164,7 +164,7 @@ def encode(lines: list, speaker: int = 0, region: str = 'us', where: str = '') -
         if word == 'shake':
             return f'#>1_{int(args[0]):02d}{int(args[1]):02d}'
         if word == 'sfx':
-            return f'#>2_{int(args[0]):03d}'
+            return f"#>2_{value('sound', args[0]):03d}"
         if word == 'string':
             return f"$m{int(en['string'][1].get(args[0], args[0])):05d}"
         if word == 'face':

@@ -10,8 +10,8 @@ path; ROM-derived names, so not committed):
   packs.h       enum Pack (PACK_*, pack "id" order)
   duels.h       enum Duel (DUEL_*, duels.json index), the names of the special duels and the case
                 lists of the switches over the duel (gxda.duels)
-  audio_ids.h   enum Music (MUSIC_*: the music index table, song_NN = src/audio/music/song_NN.mid)
-                and enum Sound (SOUND_*: the sound-effect index table, sfx_NN)
+  audio_ids.h   enum Music (MUSIC_*: PlayMusic's song numbers, audio_names.jsonc)
+                and enum Sound (SOUND_*: PlaySfx's numbers)
 
 Card ids are in card_ids.h (tools/format_card_tables.py), card types in card_types.h
 (tools/format_types.py).
@@ -33,7 +33,7 @@ HEADERS = {
     'characters.h': [('Character', 'character', 'CHARACTER_'), ('Expression', 'expression', 'EXPRESSION_')],
     'schedule.h': [('ScheduleKind', 'schedule', 'SCHEDULE_')],
     'packs.h': [('Pack', 'pack', 'PACK_')],
-    'audio_ids.h': [('Music', 'music', 'MUSIC_'), ('Sound', 'sound', 'SOUND_')],
+    'audio_ids.h': [('Music', 'song', 'MUSIC_'), ('Sound', 'sfx', 'SOUND_')],
 }
 
 

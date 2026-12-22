@@ -25,6 +25,7 @@ DIR = os.path.join(paths.DATA_DIR, 'events')
 DIR_JP = os.path.join(DIR, 'jp')
 REGISTRY = os.path.join(paths.DATA_DIR, 'event_opcodes.jsonc')
 FLAGS = os.path.join(paths.DATA_DIR, 'flags.jsonc')
+AUDIO_NAMES = os.path.join(paths.DATA_DIR, 'audio_names.jsonc')
 MUSIC_TABLE, SOUND_TABLE, SOUND_END = 0x5EF594, 0x5EF5F4, 0x5EF640   # sound_misc_tables
 MUSIC_COUNT, SOUND_COUNT = (SOUND_TABLE - MUSIC_TABLE) // 2, (SOUND_END - SOUND_TABLE) // 2
 
@@ -60,12 +61,14 @@ def enums() -> dict:
         titles = [e['label'] for e in json.load(f)['entries'] if e.get('label', '').startswith('rank_title_')]
     out['rank'] = make(enumerate((t.removeprefix('rank_title_') for t in titles), 1))
     # music / sound params index tables in the sound engine data: index -> song
-    # (song_NN = src/audio/music/song_NN.mid) or sound effect; 0 stops, music 1
-    # picks the day-of-week song
+    # or sound effect number, which is what the C code passes ('song', 'sfx'); 0
+    # stops, music 1 picks the song of the weekday or the weekend
+    audio = jsonc.load_jsonc(AUDIO_NAMES)
+    out['song'], out['sfx'] = make(enumerate(audio['music'])), make(enumerate(audio['sound']))
     songs = struct.unpack(f'<{MUSIC_COUNT}H', rom.read(MUSIC_TABLE, 2 * MUSIC_COUNT))
     sfx = struct.unpack(f'<{SOUND_COUNT}H', rom.read(SOUND_TABLE, 2 * SOUND_COUNT))
-    out['music'] = make([(0, 'stop'), (1, 'weekday_song')] + [(i, f'song_{songs[i]:02d}') for i in range(2, MUSIC_COUNT)])
-    out['sound'] = make([(0, 'stop')] + [(i, f'sfx_{sfx[i]:02d}') for i in range(1, SOUND_COUNT)])
+    out['music'] = make([(0, 'stop'), (1, 'song_of_the_day')] + [(i, audio['music'][songs[i]]) for i in range(2, MUSIC_COUNT)])
+    out['sound'] = make([(0, 'stop')] + [(i, audio['sound'][sfx[i]]) for i in range(1, SOUND_COUNT)])
     out['flag'] = make(enumerate(jsonc.load_jsonc(FLAGS)))
     duel = duels.names(duels.load())
     out['duel'] = duel, {n: i for i, n in duel.items()}

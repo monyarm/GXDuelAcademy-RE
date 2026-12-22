@@ -7,11 +7,7 @@ compiles the scripts and `tools/format_text_pool.py` the texts.  Parser and writ
 
 ```
 event 561:
-    stage:
-        npc syrus neutral off_right
-    music song_30
-    window_open
-    move syrus center 20
+    syrus approaches
     syrus "Watch me, {jaden}!"
     syrus happy "I'll prove it!" pause
     syrus "Look."
@@ -23,11 +19,13 @@ event 561:
     duel syrus_power_bond:
         win, draw: jump over
         lose:
-            syrus sad "I lost..."
+            syrus returns sad
+            syrus "I lost..."
             end
 
 label over:
-    end
+    syrus "That was close."
+end
 ```
 
 ## Blocks
@@ -39,13 +37,41 @@ label over:
 - A branch is a block below it, or `jump` on its line. A branch that is not written goes on with the
   next command.
 - Every block ends in `end`, `jump`, or a command with a branch for every case; the build stops
-  otherwise. `falls_into next` runs on into the script with the next number.
+  otherwise. The `end` of an event or label stands below its name, without an indent.
+  `falls_into next` runs on into the script with the next number.
 - `unused:` holds commands after the end of a block, which the game never reaches.
 - `stage:` puts everything in it in place at once, where it stands: `npc` (without it, a step of its
   own), `window` (the empty text window), `background`. An event that opens another screen
-  (`give_pack`, `duel`, `goto_room`, ...) needs one after it too, because that screen clears the
-  window and the characters.
+  (`give_pack`, `goto_room`, ...) needs one after it too, because that screen clears the window and
+  the characters.
 - `#` starts a comment.
+
+## Scenes
+
+A scene is a block with a name and parameters. A line that fits its head stands for its body:
+
+```
+scene <who> enters from right [<mood=neutral>] [to <place=center>] [together]:
+    npc <who> <mood> off_right
+    move <who> <place> 30 [together]
+```
+
+With it, `sheppard enters from right happy to right` in an event is an `npc` and a `move` line.
+
+- `[ ]` in the head may be left out; `<mood=neutral>` is the value then. In the body, a `[ ]` is there
+  only if the call has it.
+- `{who}` inside a text is the parameter. A whole text can be one too: `greets <friend> with <text>`.
+- The body can hold anything a block can, other scenes and `jump` to labels of the event included.
+- Scenes for all events are in the committed `src/data/events/lib.evt`; one at the top level of an
+  event's file is for that event. The exporter writes a scene of `lib.evt` wherever its body stands in
+  the original, so a new one there makes the exported files shorter (`export_events.py --force`,
+  which overwrites edits). Do not put text of the game into `lib.evt`: it is committed.
+
+A duel leaves neither window, characters nor music. Each block below a `duel`, and a label that only
+duels lead to, starts with `<opponent> returns` (`lib.evt`: window, the opponent in the middle, the
+song of the day) by itself. Write the line to change it (`syrus returns sad music confrontation`), or
+`no_return` to start with an empty screen. A block that starts with a scene or `stage:` that puts
+somebody there has nothing added.
 
 ## Speech
 
@@ -69,7 +95,7 @@ label over:
 | `{plain}` | the normal colour again, without a colour before it |
 | `{pause}`, `{clear}` | `pause` and an empty line inside the text of a `menu` or `ask` |
 | `{shake 20 3}` | shakes the screen: frames, strength |
-| `{sfx 12}` | a sound effect |
+| `{sfx cheering}` | a sound effect |
 | `{face sheppard neutral}` | another portrait |
 | `{string classroom}` | a UI text (`enum_extra` `string` in `event_opcodes.jsonc`, or its id) |
 | `{raw $x}` | any other code of the game |
@@ -82,9 +108,9 @@ there `{place}` is the meeting place.
 
 | Command | |
 |---|---|
-| `npc <who> <expression> <position> [slot n] [part n]` | puts a character on stage; the slot is written only where it is not the free one |
+| `npc <who> <expression> <position> [slot n] [facing right]` | puts a character on stage; the slot is written only where it is not the free one |
 | `move <who> <position> <frames> [together]` | slides them; `together`: does not wait for it |
-| `expression <who> <expression>`, `part <who> <n>` | |
+| `expression <who> <expression>`, `turn <who> left` / `right` | |
 | `ask "...":` `yes:` `no:` | |
 | `menu "...":` with a line per option | |
 | `random:` with `1:` `2:` ... | one of them by chance |
@@ -103,6 +129,12 @@ there `{place}` is the meeting place.
 | `schedule <kind> <who> <room> <period> +<days> <event>` | plans an event; kinds: `enum ScheduleKind` |
 
 All others are a name and its values (`src/data/event_opcodes.jsonc`).
+
+## Warnings
+
+The build warns about a flag that is tested but never set (the game's code counts), and about a
+character that moves, turns or changes the face without being on stage on any way through the event
+(`tools/gxda/eventcheck.py`). The original's events have none of either.
 
 ## Numbers and text ids
 

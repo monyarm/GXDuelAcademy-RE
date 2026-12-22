@@ -8,11 +8,12 @@ import functools
 import os
 import re
 
-from gxda import events, eventtext, jsonc, paths
+from gxda import eventlib, events, eventtext, jsonc, paths
 
 INDENT = '    '
 LABEL_NAMES = os.path.join(paths.DATA_DIR, 'event_labels.jsonc')
 OFF_STAGE = ('off_left', 'off_left_2', 'off_right')
+FACING = ('left', 'right')     # which of the two drawings of the body
 STAY, STOP = 0xC000, 0x8000     # start_timer counts down, and stays on at 0 or not
 BRANCHES = {'duel': ('win', 'lose', 'draw'), 'ask': ('yes', 'no'), 'written_exam': ('pass', 'fail'),
             'by_dorm': ('slifer', 'ra', 'obelisk'), 'if has_spare_card': ('yes', 'no'), 'ask_name': ('entered',)}
@@ -152,7 +153,7 @@ class _Writer:
             elif name in ('npc', '!npc'):
                 slot, pos, who, expr, part = (p[0] >> 14) - 1, p[0] >> 8 & 63, p[0] & 255, p[1] >> 8, (p[1] & 255) - 1
                 self.line(d, f"npc {slug('character', who)} {slug('expression', expr)} {slug('position', pos)}"
-                          + (f' slot {slot}' if slot != stage.slot(who) else '') + (f' part {part}' if part else ''))
+                          + (f' slot {slot}' if slot != stage.slot(who) else '') + f' facing {FACING[part]}')
                 stage.place(who, slot)
             elif name == 'npc_move':
                 who, pos = p[0] & 255, p[0] >> 8 & 127
@@ -161,7 +162,7 @@ class _Writer:
             elif name == 'npc_expression':
                 self.line(d, f"expression {slug('character', p[0] >> 8)} {slug('expression', p[0] & 255)}")
             elif name == 'npc_part':
-                self.line(d, f"part {slug('character', p[0] >> 8)} {(p[0] & 255) - 1}")
+                self.line(d, f"turn {slug('character', p[0] >> 8)} {FACING[(p[0] & 255) - 1]}")
             elif name == 'goto':
                 self.line(d, f'jump {p[0]}')
             elif name in ('give_dp', 'lose_dp'):
@@ -298,50 +299,13 @@ def dump(scripts: list) -> str:
             w.out += [''] * bool(w.out)
             w.line(0, labels[r] + ':' if r in roots else f'label {labels[r]}:')
             w.script(1, by_ref[r])
-    return '\n'.join(w.out) + '\n'
+            if w.out[-1] == INDENT + 'end':
+                w.out[-1] = 'end'
+    lines = [re.sub('( *npc .*) facing left$', r'\1', ln) for ln in eventlib.fold(w.out)]
+    return '\n'.join(lines) + '\n'
 
 
 # ---- reading
-
-class _Node:
-    """A line: its words and "strings", what follows a colon on it, and the block below it."""
-    def __init__(self, at, depth, words, colon, tail, gap):
-        self.at, self.depth, self.words, self.colon, self.tail, self.gap = at, depth, words, colon, tail, gap
-        self.block = []
-
-
-TOKEN = re.compile(r'\s*(?:(#.*)|"((?:\\"|[^"])*)"|(:)(?=\s|$)|([^\s":]+)|(.))')
-
-
-def _tree(src: str, where: str) -> list:
-    root, stack, gap = [], [], False
-    for n, raw in enumerate(src.splitlines(), 1):
-        at, words, colon, tail = f'{where}:{n}', [], False, []
-        for comment, string, sep, word, bad in TOKEN.findall(raw.rstrip()):
-            if comment:
-                break
-            assert not bad, f'{at}: unexpected {bad!r}'
-            if sep:
-                assert not colon, f'{at}: two colons'
-                colon = True
-            else:
-                (tail if colon else words).append(word or '"' + string.replace('\\"', '"'))
-        if not words:
-            gap = gap or not raw.strip()
-            continue
-        indent = raw[:len(raw) - len(raw.lstrip())]
-        node = _Node(at, len(indent), words, colon, tail, gap)
-        gap = False
-        assert '\t' not in indent, f'{at}: indent with spaces'
-        while stack and stack[-1].depth >= node.depth:
-            stack.pop()
-        siblings = stack[-1].block if stack else root
-        assert not stack or (stack[-1].colon and not stack[-1].tail), f'{at}: unexpected indent'
-        assert not siblings or siblings[0].depth == node.depth, f'{at}: the indent does not match the lines above'
-        siblings.append(node)
-        stack.append(node)
-    return root
-
 
 class _Reader:
     def __init__(self, where):
@@ -426,7 +390,7 @@ class _Reader:
                         self.fail(over[0], 'never reached: every result has a branch')
                     if node is not nodes[-1]:
                         self.fail(nodes[nodes.index(node) + 1], 'commands after a duel go in its "otherwise:"')
-                    rest = over[0].block or [_Node(over[0].at, 0, over[0].tail, False, [], False)]
+                    rest = over[0].block or [eventlib.Node(over[0].at, 0, over[0].tail)]
                     return self.block(script, rest, stage)
                 ended = all(refs)
                 continue
@@ -474,12 +438,12 @@ class _Reader:
         name, params, blocks = mode + w, None, False
         if w == 'npc':
             extra = dict(zip(args[3::2], args[4::2]))
-            if len(args) < 3 or len(args) % 2 == 0 or not set(extra) <= {'slot', 'part'}:
-                self.fail(node, 'expected: npc <character> <expression> <position> [slot <n>] [part <n>]')
+            if len(args) < 3 or len(args) % 2 == 0 or not set(extra) <= {'slot', 'facing'} or extra.get('facing', 'left') not in FACING:
+                self.fail(node, 'expected: npc <character> <expression> <position> [slot <n>] [facing left|right]')
             who, expr, pos = (number(k, v, at) for k, v in zip(('character', 'expression', 'position'), args))
             slot = int(extra.get('slot', stage.slot(who)))
             stage.place(who, slot)
-            params = [slot + 1 << 14 | pos << 8 | who, expr << 8 | int(extra.get('part', 0)) + 1]
+            params = [slot + 1 << 14 | pos << 8 | who, expr << 8 | FACING.index(extra.get('facing', 'left')) + 1]
         elif w == 'move':
             wait = args[-1:] != ['together']
             args = args[:len(args) - (not wait)]
@@ -487,10 +451,12 @@ class _Reader:
             who, pos = number('character', args[0], at), number('position', args[1], at)
             stage.move(who, pos)
             name, params = 'npc_move', [wait << 15 | pos << 8 | who, int(args[2])]
-        elif w in ('expression', 'part'):
+        elif w in ('expression', 'turn'):
             take(2)
-            v = number('expression', args[1], at) if w == 'expression' else int(args[1]) + 1
-            name, params = 'npc_' + w, [number('character', args[0], at) << 8 | v]
+            if w == 'turn' and args[1] not in FACING:
+                self.fail(node, 'expected: turn <character> left|right')
+            v = number('expression', args[1], at) if w == 'expression' else FACING.index(args[1]) + 1
+            name, params = 'npc_expression' if w == 'expression' else 'npc_part', [number('character', args[0], at) << 8 | v]
         elif w == 'jump':
             if len(args) not in (1, 2):
                 self.fail(node, 'expected: jump <label>')
@@ -572,11 +538,15 @@ class _Reader:
 def parse(src: str, where: str) -> list:
     """The scripts of a file: its events, then the branches in the order of their numbers (level by
     level from each event, those of `ask` last)."""
-    r, top = _Reader(where), []
-    for node in _tree(src, where):
+    r, top, nodes = _Reader(where), [], eventlib.tree(src, where)
+    scenes = [eventlib.Scene(n) for n in nodes if n.words[0] == 'scene'] + list(eventlib.library())
+    nodes = [n for n in nodes if n.words[0] != 'scene']
+    eventlib.add_returns(nodes, scenes)
+    for node in nodes:
+        node.block = eventlib.expand(node.block, scenes)
         kind, *args = node.words
         if kind not in ('event', 'label') or len(args) != 1 or not node.colon or (kind == 'event' and not args[0].isdigit()):
-            r.fail(node, 'expected "event <number>:" or "label <name>:"')
+            r.fail(node, 'expected "event <number>:", "label <name>:" or "scene <words>:"')
         name = args[0] if kind == 'label' else f'event {args[0]}'
         if name in r.labels:
             r.fail(node, f'{name} twice')
@@ -643,7 +613,7 @@ def translation(scripts: list, region: str) -> list:
         return []
     where, sections, seen, out = os.path.relpath(path, events.paths.ROOT), dict(_sections(scripts)), {}, []
     with open(path, encoding='utf-8') as f:
-        tree = _tree(f.read(), where)
+        tree = eventlib.tree(f.read(), where)
     reader = _Reader(where)
     for node in tree:
         name = ' '.join(node.words)

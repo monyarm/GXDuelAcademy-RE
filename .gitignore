@@ -59,7 +59,8 @@ RE/PreviousGames/repos/
 /src/data/help_texts.json
 /src/data/regions/jp/*.json
 !/src/data/regions/jp/layout.json
-/src/data/events/
+/src/data/events/*
+!/src/data/events/lib.evt
 /src/data/text_pool.json
 /src/data/text_pool_jp.json
 /src/png/font/

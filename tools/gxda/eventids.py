@@ -9,7 +9,7 @@ import functools
 import glob
 import os
 
-from gxda import eventfile, events, jsonc, paths, rom, textpool
+from gxda import eventfile, eventlib, events, jsonc, paths, rom, textpool
 
 PATH = os.path.join(paths.DATA_DIR, 'event_ids.jsonc')
 
@@ -142,6 +142,8 @@ def read(region: str) -> list:
     """The .evt files of a base region, parsed."""
     files = []
     for path in sorted(glob.glob(os.path.join(events.directory(region), '*.evt'))):
+        if os.path.abspath(path) == eventlib.PATH:
+            continue
         with open(path, encoding='utf-8') as f:
             src = f.read()
         if src.startswith('.entries'):

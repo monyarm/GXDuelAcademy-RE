@@ -68,7 +68,8 @@ def pairs(entries: list, characters: dict) -> list:
 
 
 # The game's switch over the duel songs lists them in this order; other songs follow.
-SONG_ORDER = ['song_24', 'song_23', 'song_27', 'song_25', 'song_21', 'song_22', 'song_26']
+SONG_ORDER = ['occult_duel', 'chazz_duel', 'advice_duel', 'shadow_duel',
+              'story_duel_2', 'story_duel', 'festival_duel']
 
 
 def case_lists(entries: list) -> list:

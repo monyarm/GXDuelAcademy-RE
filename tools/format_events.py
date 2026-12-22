@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cdata, eventfile, eventids, events, eventtext, paths, rom  # noqa: E402
+from gxda import asmout, cdata, eventcheck, eventfile, eventids, events, eventtext, paths, rom  # noqa: E402
 
 import export_events  # noqa: E402
 
@@ -24,6 +24,8 @@ def main() -> int:
     region = rom.current_region()
     export_events.export_region(region)     # re-extract when the folder is missing
     numbers, _ = eventids.build(region)
+    for message in eventcheck.warnings(eventids.read(rom.base_region() if region == 'jp' else region)):
+        print(f'warning: {message}')
     assert 0 in numbers, 'event 0 is missing'
     scripts = cdata.CData().label('event_scripts')
     for n, s in numbers.items():
