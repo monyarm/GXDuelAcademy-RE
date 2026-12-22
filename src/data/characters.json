@@ -6,11 +6,10 @@
   "en": "Jaden Yuki",
   "en_short": "Jaden",
   "jp": "遊城十代",
-  "deck": "jaden_yuki",
   "duel_accept": [
    "Sure!",
    "There's nothing I love better than dueling.  And I love a challenge!",
-   "I'll wait for ya at $m!"
+   "I'll wait for ya at {place}!"
   ],
   "duel_decline": "Sorry - I have a report on duel theory due, like, yesterday.  Another day, I promise!",
   "bio": "The ace of Slifer Red.  Uses Elemental Heroes.  Rumored to hear the voices of a monster.",
@@ -86,7 +85,7 @@
   "duel_accept_jp": [
    "いいぜ！",
    "オレ、いろんなヤツとデュエルをやってみたい！どんなヤツからの挑戦（ちょうせん）でも受けたいんだ！！",
-   "$mで待ってるゼ！"
+   "{place}で待ってるゼ！"
   ],
   "duel_decline_jp": "ワリィ！それ、デュエル理論（りろん）のレポート提出日（ていしゅつび）なんだよな〜。どっかべつの日にしてくれよ。な？"
  },
@@ -94,11 +93,10 @@
   "en": "Syrus Truesdale",
   "en_short": "Syrus",
   "jp": "丸籐翔",
-  "deck": "syrus_truesdale",
   "duel_accept": [
    "Sure, why not.",
-   "If I don't duel, I'll never be as good as $p01.",
-   "Is $m good for you?"
+   "If I don't duel, I'll never be as good as {jaden}.",
+   "Is {place} good for you?"
   ],
   "duel_decline": [
    "Aww, sorry!",
@@ -160,8 +158,8 @@
   "pda_icon": 2,
   "duel_accept_jp": [
    "よし、やろう！",
-   "どんどんデュエルをして、$p01のアニキみたいに強くなるんだ！",
-   "場所は$mでいいよね？"
+   "どんどんデュエルをして、{jaden}のアニキみたいに強くなるんだ！",
+   "場所は{place}でいいよね？"
   ],
   "duel_decline_jp": [
    "ゴメンなさ〜い！",
@@ -172,10 +170,9 @@
   "en": "Chumley Huffington",
   "en_short": "Chumley",
   "jp": "前田隼人",
-  "deck": "chumley_huffington",
   "duel_accept": [
    "Sure.",
-   "I oughta get out of bed sometime.  How about we duel at $m?"
+   "I oughta get out of bed sometime.  How about we duel at {place}?"
   ],
   "duel_decline": "Nah, I gotta take a make-up class on duel strategy.  I can't flunk again.",
   "bio": "Slifer Red flunk.  Uses Australian Deck with koalas and kangaroos.",
@@ -234,7 +231,7 @@
   "pda_icon": 3,
   "duel_accept_jp": [
    "いいぞ。",
-   "場所は$mがいいんだナ。部屋にばかりいて、ちょうど体がなまっていたとこだし、たまには外出するのもいいんだナ。"
+   "場所は{place}がいいんだナ。部屋にばかりいて、ちょうど体がなまっていたとこだし、たまには外出するのもいいんだナ。"
   ],
   "duel_decline_jp": "デュエル戦略（せんりゃく）についての補習（ほしゅう）があるんだナ。オレ、みんなより授業（じゅぎょう）おくれてるから。"
  },
@@ -242,9 +239,8 @@
   "en": "Bastion Misawa",
   "en_short": "Bastion",
   "jp": "三沢大地",
-  "deck": "bastion_misawa",
   "duel_accept": [
-   "Interesting.  I accept your challenge.  We shall meet at $m.",
+   "Interesting.  I accept your challenge.  We shall meet at {place}.",
    "Now that that's decided, I'll research your Deck to exploit all its weaknesses."
   ],
   "duel_decline": "I don't have time.  The housekeeping staff are checking our rooms.  I have to erase all my equations off the walls.",
@@ -304,8 +300,8 @@
   ],
   "pda_icon": 4,
   "duel_accept_jp": [
-   "面白い、受けて立とう。場所は$mだ。",
-   "そうと決まれば、当日までに$pのデッキを研究しておかなければいけないな。"
+   "面白い、受けて立とう。場所は{place}だ。",
+   "そうと決まれば、当日までに{player}のデッキを研究しておかなければいけないな。"
   ],
   "duel_decline_jp": "悪いが、その日は寮（りょう）の見回りがあってね。それまでに部屋中の数式を消さなきゃいけないんだ。"
  },
@@ -313,10 +309,9 @@
   "en": "Alexis Rhodes",
   "en_short": "Alexis",
   "jp": "天上院明日香",
-  "deck": "alexis_rhodes",
   "duel_accept": [
    "Sounds like fun.  I knew our paths would cross sometime.  Better now than never.",
-   "I'll be waiting at $m."
+   "I'll be waiting at {place}."
   ],
   "duel_decline": [
    "I'm sorry, but there's something I need to look into.",
@@ -382,7 +377,7 @@
   "pda_icon": 1,
   "duel_accept_jp": [
    "フフッ、面白いじゃない。いずれあなたとは、一戦（いっせん）交えなければと思っていたのよ。",
-   "じゃあ、$mで待ってるわね。"
+   "じゃあ、{place}で待ってるわね。"
   ],
   "duel_decline_jp": [
    "ごめんなさい。その日はちょっと、調べたい事があるの。",
@@ -393,10 +388,9 @@
   "en": "Chazz Princeton",
   "en_short": "Chazz",
   "jp": "万丈目準",
-  "deck": "chazz_princeton",
   "duel_accept": [
    "Humph, you dare challenge me!",
-   "Fine!  Come to $m, $p!  I'll show you how pathetic you are!"
+   "Fine!  Come to {place}, {player}!  I'll show you how pathetic you are!"
   ],
   "duel_decline": [
    "I refuse!",
@@ -471,7 +465,7 @@
   "pda_icon": 6,
   "duel_accept_jp": [
    "フン、このオレ様に挑戦状（ちょうせんじょう）だとぉ？",
-   "面白い！$mに来い、$p！そして無様（ぶざま）に負けるがいい！！"
+   "面白い！{place}に来い、{player}！そして無様（ぶざま）に負けるがいい！！"
   ],
   "duel_decline_jp": [
    "ことわる！",
@@ -483,10 +477,9 @@
   "en": "Zane Truesdale",
   "en_short": "Zane",
   "jp": "丸籐亮",
-  "deck": "zane_truesdale",
   "duel_accept": [
    "I accept.",
-   "I will wait for you at $m.  I hope you present a challenge, $p."
+   "I will wait for you at {place}.  I hope you present a challenge, {player}."
   ],
   "duel_decline": [
    "I promised to duel someone else that day.",
@@ -548,7 +541,7 @@
   "pda_icon": 5,
   "duel_accept_jp": [
    "いいだろう。",
-   "では、$mで待つとしよう。$pとのデュエル、楽しみにしている。"
+   "では、{place}で待つとしよう。{player}とのデュエル、楽しみにしている。"
   ],
   "duel_decline_jp": [
    "その日は、べつの相手とデュエルすることになっている。",
@@ -603,7 +596,6 @@
     "expression": 1
    }
   },
-  "deck": "vellian_crowler",
   "portrait_variants": [
    0,
    1,
@@ -666,7 +658,6 @@
     "Show me what you can do!"
    ]
   },
-  "deck": "lyman_banner",
   "portrait_variants": [
    0,
    1,
@@ -726,7 +717,6 @@
     "expression": 1
    }
   },
-  "deck": "fonda_fontaine",
   "portrait_variants": [
    0,
    1,
@@ -792,7 +782,6 @@
     "I end my turn!"
    ]
   },
-  "deck": "sartyr",
   "portrait_variants": [
    0,
    1,
@@ -858,7 +847,6 @@
     "If you want to give up, now's your chance!"
    ]
   },
-  "deck": "jasmine",
   "portrait_variants": [
    0,
    1,
@@ -909,7 +897,6 @@
    },
    "end_turn": "I'm done!  It's your turn!  Be gentle!"
   },
-  "deck": "mindy",
   "portrait_variants": [
    0,
    1,
@@ -966,7 +953,6 @@
    },
    "end_turn": "My t-t-turn's done!"
   },
-  "deck": "brier",
   "portrait_variants": [
    0,
    1,
@@ -1023,7 +1009,6 @@
     "I end my turn"
    ]
   },
-  "deck": "beauregard",
   "portrait_variants": [
    0,
    1,
@@ -1085,7 +1070,6 @@
    },
    "end_turn": "I end my turn.  It's your move!"
   },
-  "deck": "dimitri",
   "portrait_variants": [
    0,
    1,
@@ -1151,7 +1135,6 @@
    },
    "end_turn": "Me end me turn!"
   },
-  "deck": "damon",
   "portrait_variants": [
    0,
    1,
@@ -1219,7 +1202,6 @@
    },
    "end_turn": "Hee hee!  I hope you're not getting spooked out!"
   },
-  "deck": "torrey",
   "portrait_variants": [
    0,
    1,
@@ -1283,7 +1265,6 @@
     "expression": 1
    }
   },
-  "deck": "blair",
   "portrait_variants": [
    0,
    1,
@@ -1335,7 +1316,6 @@
    "defeated": "No stinkin' way!",
    "end_turn": "I'm gonna end my turn.  How do you like that!"
   },
-  "deck": "blair_2",
   "portrait_variants": [
    0,
    1,
@@ -1404,7 +1384,6 @@
     "I'll write about you in the obituaries!"
    ]
   },
-  "deck": "gerard",
   "portrait_variants": [
    0,
    1,
@@ -1415,8 +1394,8 @@
   "pda_icon": 26
  },
  {
+  "slug": "psycho_torrey",
   "portrait": "Entourage A",
-  "deck": "unnamed22",
   "duel_portrait": 18,
   "duel_quotes": {
    "draw": "",
@@ -1453,8 +1432,8 @@
   "pda_icon": 28
  },
  {
+  "slug": "crony_a",
   "portrait": "Entourage B",
-  "deck": "unnamed23",
   "duel_portrait": 22,
   "duel_quotes": {
    "draw": [
@@ -1530,8 +1509,8 @@
   "pda_icon": 17
  },
  {
+  "slug": "crony_b",
   "portrait": "Titan",
-  "deck": "unnamed24",
   "duel_portrait": 23,
   "duel_quotes": {
    "draw": [
@@ -1618,7 +1597,6 @@
  {
   "en": "Shadow Duelist",
   "jp": "タイタン",
-  "deck": "shadow_duelist",
   "duel_portrait": 24,
   "duel_quotes": {
    "draw": [
@@ -1688,8 +1666,8 @@
   "pda_icon": 28
  },
  {
+  "slug": "mystery_duelist",
   "portrait": "Proctor",
-  "deck": "unnamed26",
   "duel_portrait": 0,
   "duel_quotes": {
    "draw": "",
@@ -1861,7 +1839,6 @@
   "en": "Sheppard",
   "en_short": "Sheppard",
   "jp": "鮫島校長",
-  "deck": "sheppard",
   "duel_portrait": 25,
   "duel_quotes": {
    "draw": "#P, show me that you're a true duelist!",
@@ -1989,7 +1966,7 @@
   "pda_icon": 11
  },
  {
-  "deck": "unnamed34",
+  "slug": "pharaoh",
   "duel_portrait": 27,
   "duel_quotes": {
    "draw": "Meow.",
@@ -2033,7 +2010,6 @@
  {
   "en": "Proctor",
   "jp": "試験官",
-  "deck": "proctor",
   "duel_portrait": 26,
   "duel_quotes": {
    "draw": "",

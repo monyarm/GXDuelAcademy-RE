@@ -194,7 +194,7 @@ def story_cdata(roster):
     presets, base = cdata.CData(), cdata.CData()
     for name in story_decks.presets():
         deck(presets, name)
-    decks = [c.get('deck') for c in roster]
+    decks = story_decks.base(roster)
     for name in dict.fromkeys(filter(None, decks)):
         deck(base, name)
     base.label('deck_story_table')

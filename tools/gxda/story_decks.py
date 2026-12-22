@@ -1,5 +1,5 @@
-"""Decks a duel against a character uses (src/data/decks/story/*.ydk): the base decks, named by
-"deck" in characters.json (the game adds counter cards, staples and random monsters to them), and
+"""Decks a duel against a character uses (src/data/decks/story/*.ydk): the base decks, named after
+their character (the game adds counter cards, staples and random monsters to them), and
 the preset decks, named by "deck" in duels.json and used as they are.
 
 A line is a passcode (or ORD:<ordinal>), one per copy; `#alt=<n>` gives the ROM's count instead.
@@ -8,7 +8,7 @@ A preset deck starts with `# gxda-story preset=<place>`, its place among the pre
 import os
 import re
 
-from . import cards, paths
+from . import cards, paths, slug
 
 DIR = os.path.join(paths.DECKS_DIR, 'story')
 
@@ -45,6 +45,15 @@ def presets() -> list:
             assert int(m[1]) not in places, f'{f} and {places[int(m[1])]}.ydk have the same place'
             places[int(m[1])] = f[:-4]
     return [places[p] for p in sorted(places)]
+
+
+def base(characters: list) -> list:
+    """The base deck's name per character: their slug, or None without such a deck (an empty deck)."""
+    slugs = slug.unique_slugs([c.get('slug') or c.get('en') or '' for c in characters], strip_escapes=True)
+    decks = [s if os.path.exists(os.path.join(DIR, s + '.ydk')) else None for s in slugs]
+    rest = {f[:-4] for f in os.listdir(DIR) if f.endswith('.ydk')} - set(decks) - set(presets())
+    assert not rest, f'decks/story: no character is named after {sorted(rest)}, and they have no preset line'
+    return decks
 
 
 def label(name: str) -> str:

@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import archetypes, card_tables, cards, cdata, duels, events, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, sprites, textcodec, textpool  # noqa: E402
+from gxda import archetypes, card_tables, cards, cdata, duels, eventfile, eventids, eventtext, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, sprites, textcodec, textpool  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
 
@@ -145,15 +145,68 @@ class TestTextPool(unittest.TestCase):
         self.assertEqual(pool.label_names(), ['EVENT_DATA', 'text_0', 'text_3', 'text_4', 'area_0', 'area_1', 'text_8'])
         self.assertRaises(AssertionError, textpool.pool_cdata, {6: 'x'}, {5: run}, 'us')
 
-    def test_event_text_lines(self):
-        spec, en = {(False, 5): {'name': 'say', 'params': ['text']}}, {}
-        event = {'entries': [7], 'commands': [(False, 5, [2540]), (False, 5, [2544])]}
-        src = events.to_text(event, spec, en, texts={2544: 'Yo "x"', 3148: 'cut'}.get, unused=(3148,), resolve=lambda i: 2544)
-        self.assertIn('say 2540   # shows [2544]\n', src)
-        self.assertIn('.text [3148] "cut"\n', src)
-        texts = {}
-        self.assertEqual(events.parse(src, spec, en, 'x', texts), event)
-        self.assertEqual(texts, {2544: 'Yo "x"', 3148: 'cut'})
+
+class TestEventFiles(unittest.TestCase):
+    SRC = """\
+event 7:
+    setup:
+        npc jaden happy center
+    jaden "Hi, {player}!" pause
+    jaden sad "Bye."
+
+    jaden "{red}<kuriboh>{/}"
+    say jaden "New."
+    ask "Go?":
+        no: jump out
+    give_dp 15000
+    menu "Which?":
+        "A":
+            end
+        "B"
+    cut "Gone"
+    jump out
+
+label out:
+    "..."
+    end
+"""
+
+    def parse(self, src):
+        return eventfile.parse(src, 'x')
+
+    def test_texts(self):
+        texts = [t.code() for s in self.parse(self.SRC) for t in s.texts()]
+        self.assertRegex(texts[0], r'^Hi, \$p00!#k#>0_014Bye\.#r\$C2\$c\d{4}\$C1$')
+        self.assertEqual(texts[1:], ['New.', 'Go?', 'Which?', 'A', 'B', 'Gone', '...'])
+
+    def test_text_codes_round_trip(self):
+        for code in ('$C2Hi$C1#r#>0_021Yo #>1_2003#k$t#r#e', '@3x@7 $s06$S06$l01$L$Y$y2$m00101', '$C2open#n$q @1#>0_991'):
+            self.assertEqual(eventtext.encode(eventtext.decode(code, 2), 2), code)
+        self.assertEqual(eventtext.decode_mail('at $m, $p#n$p01'), 'at {place}, {player}#n{jaden}')
+        self.assertEqual(eventtext.encode_mail('at {place}, {player}#n{jaden}'), 'at $m, $p#n$p01')
+
+    def test_numbers_and_ids(self):
+        ids = {'first_text': 100, 'shared': [], 'next': [], 'numbers': {}, 'texts': {},
+               'repeat': {'script': 0, 'scripts': 1, 'texts': 1, 'times': 1}}
+        numbers, texts = eventids.assign([self.parse('event 8:\n    "x"\n    end\n'), self.parse(self.SRC)], ids, {101})
+        self.assertEqual({n: s.path for n, s in numbers.items()},
+                         {7: 'event 7', 8: 'event 8', 9: 'event 7 > 1', 10: 'label out'})
+        self.assertEqual(sorted(texts), [100, *range(102, 110)])
+        ids |= {'numbers': {'7': {'1': 20}}, 'texts': {'7': {'1': 300}}}
+        numbers, texts = eventids.assign([self.parse(self.SRC)], ids, set())
+        self.assertEqual(list(numbers), [7, 20, 21])
+        self.assertEqual(texts[300].code(), 'New.')
+
+    def test_errors(self):
+        for src, message in (('event 1:\n    "x"\n', 'must end'), ('event 1:\n    end\n    wait 3\n', 'never reached'),
+                             ('event 1:\n    jump a\n', 'no label'), ('event 1:\n    jadn "x"\n    end\n', 'unknown command'),
+                             ('event 1:\n    end\nlabel a:\n    end\n', 'nothing leads'),
+                             ('event 1:\n    npc jaden happy middle\n    end\n', 'not a position')):
+            self.assertRaisesRegex(AssertionError, message, self.parse, src)
+
+    def test_overlong(self):
+        self.assertEqual(eventtext.overlong('a#nb#nc#nd#ke'), 0)
+        self.assertEqual(eventtext.overlong('a#nb#nc#nd#ne'), 5)
 
 
 class TestDuels(unittest.TestCase):

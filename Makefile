@@ -550,7 +550,7 @@ $(SHOP_STRINGS_C) $(PACK_DATA_C) $(PACK_ART_C) $(SHOP_OFFSETS_C): $(STAMP_DIR)/f
 ROSTER_FILES := $(ROSTER_NAMES_C) $(ROSTER_TABLES_C) $(ROSTER_BIO_PTRS_C) $(ROSTER_REPLY_PTRS_C) $(ROSTER_QUOTE_TABLE_C) $(addprefix $(GENERATED_ASM_DIR)/include/cdata/,roster_en_bios.inc roster_en_duel_quotes.inc)
 C_S_FILES += $(ROSTER_TABLES_S) $(ROSTER_BIO_PTRS_S) $(ROSTER_REPLY_PTRS_S) $(ROSTER_QUOTE_TABLE_S)
 
-$(STAMP_DIR)/format_characters.stamp: $(CHARACTERS_JSON) $(DATA_DIR)/duel_quote_situations.jsonc $(FORMAT_CHARACTERS) tools/gxda/cdata.py tools/gxda/textcodec.py
+$(STAMP_DIR)/format_characters.stamp: $(CHARACTERS_JSON) $(DATA_DIR)/duel_quote_situations.jsonc $(FORMAT_CHARACTERS) tools/gxda/cdata.py tools/gxda/textcodec.py tools/gxda/events.py tools/gxda/eventtext.py
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_CHARACTERS)
 	@touch $@
@@ -772,7 +772,7 @@ $(STAMP_DIR)/format_pda_mails.stamp: $(STAMP_DIR)/format_text_pool.stamp
 # C enums of the event-script id spaces (rooms, periods, characters, packs, music, sounds):
 # tools/format_enums.py, from the registries gxda.events.enums() reads; each header is
 # rewritten only when it changes. card_ids.h (enum CardId) comes with the card tables.
-ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h packs.h duels.h audio_ids.h) $(PACKS_INC)
+ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h packs.h schedule.h duels.h audio_ids.h) $(PACKS_INC)
 # extern declarations of the str_ text labels with each string's text, one header per source
 # (include/strings/<source>.h; tools/format_string_header.py)
 STRING_SOURCES := $(shell grep -rlE '^str_' $(ASM_DIR)/data 2>/dev/null)
@@ -819,7 +819,7 @@ CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
 # are defined, so attach them explicitly here (fresh-clone C builds).
 $(C_S_FILES): | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
 $(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/events.py tools/gxda/duels.py tools/gxda/story_decks.py $(DATA_DIR)/duels.json $(STORY_DECKS_YDK) $(CHARACTERS_JSON) $(SHOP_PACKS) $(CARD_JSON) \
-                                 $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc
+                                 $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/strings/05_rank_system.json
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
 	python3 tools/format_enums.py
 	@touch $@
@@ -967,15 +967,18 @@ $(EVENTS_C): $(STAMP_DIR)/format_events.stamp
 $(GENERATED_ASM_DIR)/c_src/tokens_jp.c $(GENERATED_ASM_DIR)/c_src/tokens.c $(GENERATED_ASM_DIR)/c_src/token_thumbs.c: $(STAMP_DIR)/format_tokens.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_events.stamp: tools/format_events.py tools/export_events.py tools/gxda/events.py tools/gxda/duels.py tools/gxda/rom.py $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/duels.json $(BASE_ROM) $(wildcard $(DATA_DIR)/events/*.evt)
+EVENT_DEPS := tools/export_events.py $(addprefix tools/gxda/,events.py eventfile.py eventids.py eventtext.py duels.py rom.py textpool.py) \
+              $(addprefix $(DATA_DIR)/,event_opcodes.jsonc event_ids.jsonc flags.jsonc duels.json locations.jsonc text_pool.jsonc pda_mails.json strings/05_rank_system.json) \
+              $(CHARACTERS_JSON) $(CARD_JSON) $(SHOP_PACKS) $(BASE_ROM) $(wildcard $(DATA_DIR)/events/*.evt $(DATA_DIR)/events/$(BASE_REGION)/*.evt)
+$(STAMP_DIR)/format_events.stamp: tools/format_events.py $(EVENT_DEPS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_events.py
 	@touch $@
 
 # Text pool (gxda/textpool.py): event texts from the .evt files, the id runs of
 # src/data/text_pool.jsonc (location titles, duel replies), the rest from src/data/text_pool.json.
-TEXT_POOL_DEPS := tools/format_text_pool.py tools/export_text_pool.py tools/export_events.py tools/gxda/textpool.py tools/gxda/events.py tools/gxda/rom.py tools/format_location_titles.py tools/format_characters.py tools/gxda/locations.py tools/gxda/cdata.py $(CHARACTERS_JSON) $(DATA_DIR)/locations.jsonc $(DATA_DIR)/text_pool.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc
-$(STAMP_DIR)/format_text_pool.stamp: $(TEXT_POOL_DEPS) $(BASE_ROM) $(wildcard $(DATA_DIR)/events/*.evt $(DATA_DIR)/text_pool.json)
+TEXT_POOL_DEPS := tools/format_text_pool.py tools/export_text_pool.py tools/format_location_titles.py tools/format_characters.py tools/gxda/locations.py tools/gxda/cdata.py $(EVENT_DEPS)
+$(STAMP_DIR)/format_text_pool.stamp: $(TEXT_POOL_DEPS) $(wildcard $(DATA_DIR)/text_pool.json)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_text_pool.py
 	@touch $@
@@ -1142,7 +1145,7 @@ $(STAMP_DIR)/region_assets_%.stamp: tools/export_region_assets.py tools/export_c
 # backgrounds, scenes, tile images, exam UI, events and text pool from the JP ROM and
 # generate the region's own sources (tmp/generated/regions/jp/).
 REGION_JP_PNGS := $(shell find $(PNG_DIR)/regions/jp -type f 2>/dev/null)
-$(STAMP_DIR)/region_assets_jp.stamp: $(TEXT_POOL_DEPS) $(wildcard $(DATA_DIR)/events/jp/*.evt $(DATA_DIR)/text_pool_jp.json) tools/export_region_assets.py tools/export_card_art.py tools/format_cards.py tools/export_ui_gfx.py tools/export_scenes.py tools/bg_screens.py tools/tile_images.py tools/exam_ui.py tools/format_ui_gfx.py tools/format_scenes.py tools/pngpad.py tools/gxda/cards.py tools/gxda/paths.py tools/gxda/region_offsets.py tools/region_progress.py tools/gxda/scenes.py tools/gxda/ui_gfx.py tools/gxda/sprites.py tools/bintopng tools/pngtobin $(DATA_DIR)/regions.jsonc $(CARD_JSON) $(DATA_DIR)/ui_gfx.jsonc $(DATA_DIR)/bg_screens.jsonc $(DATA_DIR)/tile_images.jsonc $(DATA_DIR)/exam_ui.jsonc $(DATA_DIR)/scene_tables.jsonc $(ROM_jp) $(REGION_JP_PNGS) $(DATA_DIR)/regions/jp/layout.json | $(STAMP_DIR)/rom_prereqs.stamp
+$(STAMP_DIR)/region_assets_jp.stamp: $(TEXT_POOL_DEPS) $(wildcard $(DATA_DIR)/events/jp/*.txt $(DATA_DIR)/text_pool_jp.json) tools/export_region_assets.py tools/export_card_art.py tools/format_cards.py tools/export_ui_gfx.py tools/export_scenes.py tools/bg_screens.py tools/tile_images.py tools/exam_ui.py tools/format_ui_gfx.py tools/format_scenes.py tools/pngpad.py tools/gxda/cards.py tools/gxda/paths.py tools/gxda/region_offsets.py tools/region_progress.py tools/gxda/scenes.py tools/gxda/ui_gfx.py tools/gxda/sprites.py tools/bintopng tools/pngtobin $(DATA_DIR)/regions.jsonc $(CARD_JSON) $(DATA_DIR)/ui_gfx.jsonc $(DATA_DIR)/bg_screens.jsonc $(DATA_DIR)/tile_images.jsonc $(DATA_DIR)/exam_ui.jsonc $(DATA_DIR)/scene_tables.jsonc $(ROM_jp) $(REGION_JP_PNGS) $(DATA_DIR)/regions/jp/layout.json | $(STAMP_DIR)/rom_prereqs.stamp
 	@mkdir -p $(@D) $(GENERATED_ASM_DIR)/regions/jp
 	python3 tools/format_text_pool.py --region jp
 	python3 tools/export_region_assets.py --region jp --rom $(ROM_jp) --us-rom $(BASE_ROM)

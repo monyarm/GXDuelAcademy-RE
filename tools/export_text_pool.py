@@ -9,9 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import paths, strtab, textpool  # noqa: E402
-
-import format_text_pool  # noqa: E402
+from gxda import eventids, paths, strtab, textpool  # noqa: E402
 
 
 def mail_ids() -> set:
@@ -25,7 +23,7 @@ def extract_region(region: str = 'us', force: bool = False) -> int:
     out_path = textpool.JSON_JP if region == 'jp' else textpool.JSON
     if os.path.exists(out_path) and not force:
         return 0
-    owned = format_text_pool.event_texts(region).keys() | textpool.run_ids(region)
+    owned = eventids.build(region)[1].keys() | textpool.run_ids(region)
     out = {str(i): strtab.split_lines(textpool.rom_text(off, region))
            for i, off in textpool.real_ids(region).items() if i not in owned}
     with open(out_path, 'w', encoding='utf-8') as f:

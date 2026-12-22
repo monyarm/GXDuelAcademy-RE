@@ -1,37 +1,39 @@
 #!/usr/bin/env python3
-"""Compile src/data/events/*.evt (gxda/events.py) into tmp/generated/events.S:
-the event offset table (file 0x13EB200) and the command stream after it."""
+"""Compile src/data/events/*.evt (gxda/eventfile.py, numbers and text ids: gxda/eventids.py) into
+tmp/generated/c_src/events.c: the event offset table (file 0x13EB200) and the command stream after
+it.  A number without a script shows script 0, which only ends."""
 
-import glob
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cdata, events, paths, rom  # noqa: E402
+from gxda import asmout, cdata, eventfile, eventids, events, eventtext, paths, rom  # noqa: E402
 
 import export_events  # noqa: E402
+
+
+def commands(script) -> list:
+    """The script's commands as events.encode takes them; "cut" texts have none."""
+    return [(*eventfile.keys()[name], [p.number if isinstance(p, eventfile.Script)
+                                       else p.id if isinstance(p, eventfile.Text) else p for p in params])
+            for name, params in script.commands if name != 'cut']
 
 
 def main() -> int:
     region = rom.current_region()
     export_events.export_region(region)     # re-extract when the folder is missing
-    spec, en = events.registry(), events.enums()
-    evs = []
-    for path in sorted(glob.glob(os.path.join(events.directory(region), '*.evt'))):
-        with open(path, encoding='utf-8') as f:
-            evs.append(events.parse(f.read(), spec, en, path))
-    start = {}
-    for k, ev in enumerate(evs):
-        for i in ev['entries']:
-            assert i not in start, f'event index {i} listed twice'
-            start[i] = k
-    assert sorted(start) == list(range(events.COUNT)), 'event indices must cover 0..%d' % (events.COUNT - 1)
+    numbers, _ = eventids.build(region)
+    assert 0 in numbers, 'event 0 is missing'
     scripts = cdata.CData().label('event_scripts')
-    for ev in evs:
-        scripts.label(f"event_{ev['entries'][0]:04d}").bytes(events.encode(ev))
-    offsets = [scripts.label_offset(f"event_{evs[start[i]]['entries'][0]:04d}") // 2
-               for i in range(events.COUNT)]
+    for n, s in numbers.items():
+        scripts.label(f'event_{n:04d}').bytes(events.encode({'commands': commands(s)}))
+        for text in (p[0] for name, p in s.commands if name == 'say'):
+            if (rows := eventtext.overlong(text.code(region))):
+                print(f'{text.where}: warning: {rows} rows without a pause, the box shows {eventtext.ROWS}')
+    offsets = [scripts.label_offset(f'event_{n if n in numbers else 0:04d}') // 2
+               for n in range(max(events.COUNT, max(numbers) + 1))]
+    assert max(offsets) < 0x10000, 'the event scripts are longer than 128 KiB'
     cd = cdata.CData().label('event_script_table').hwords16(offsets)
     cd.append(scripts)
     asmout.write_file(paths.generated('c_src/events.c'),

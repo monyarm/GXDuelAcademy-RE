@@ -45,7 +45,7 @@ Conventions (derived from the original ROM):
 import json
 import os
 
-from gxda import asmout, cdata, jsonc, paths, strtab
+from gxda import asmout, cdata, eventtext, jsonc, paths, strtab
 from gxda.slug import unique_slugs
 
 CHARACTERS_JSON = paths.CHARACTERS_JSON
@@ -133,6 +133,8 @@ def duel_replies_cdata(characters: list, region: str = None):
         for key, table in (('duel_accept', accept), ('duel_decline', decline)):
             if key in c:
                 text = c.get(f'{key}_jp', c[key]) if region == 'jp' else c[key]
+                text = [eventtext.encode_mail(line, region or 'us', f'characters.json: {key} of {i}')
+                        for line in ([text] if isinstance(text, str) else text)]
                 table += strtab.emit_strings(cd, f'char_{key}_{i}', [text], region)
             else:
                 table.append(0)

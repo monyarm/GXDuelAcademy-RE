@@ -2,27 +2,31 @@
 // (bits 0-10 opcode, bit 11 immediate, bits 12-15 length in halfwords incl.
 // the header) + u16 params.  Step commands run one at a time through the
 // handler table at 0x17D6FAC (= 0x17D6F98 + 5 entries); immediate commands
-// (written "!name") use 0x17D6F98 itself and run as a block.
-// "params": types of the params in order ("script" = event index, shown
-// @NNNN; "text" = text id, shown with its text; "num" = plain number);
-// "rest": type of any further params.  "int" = decimal, "count" = decimal
-// left out when 1 (last param), "len" = number of params after it (not
-// written).  Enum types: "character"
+// (the "setup:" block of an .evt file) use 0x17D6F98 itself and run as a
+// block.  How the .evt files write them: RE/research/event_format.md; a
+// command without a form of its own there is its name and its params.
+// "params": types of the params in order; "rest": type of any further ones.
+// "script" = event index, "text" = text id, "len" = number of params after
+// it, "int" / "num" = number, or the name of an enum: "character"
 // (characters.json index), "room" (locations.jsonc order), "pack"
-// (shop/*.json "id"), "music" (song_NN), "sound" (sfx_NN), "flag" (flags.jsonc
-// names, else a number), "card" (card
-// number), "card_ordinal" (cards and tokens), "card_signed" (+card / -card).  A "?" in a name marks a guess.
-// A packed param is {"pack": [[type, low bit, bits, stored offset?], ...]}:
-// one DSL value per field, in the listed order.  "enums" lists named
-// values by number.  Unlisted opcodes are written op_<n>.
+// (shop/*.json "id"), "music" (song_NN), "sound" (sfx_NN), "flag"
+// (flags.jsonc), "duel" (duels.json), "rank" (rank titles), "card" (card
+// number), "card_ordinal" (cards and tokens).  A "?" in a name marks a guess.
+// A packed param is {"pack": [[type, low bit, bits, stored offset?], ...]}.
+// "enums" lists named values by number.
 {
   "enums": {
     // x positions of the stage slots (table 0x17D6F8C: -128, -128, 60, 120, 180, 368)
     "position": ["off_left", "off_left_2", "left", "center", "right", "off_right"],
-    "period": ["morning", "afternoon", "night", "current_period"]
+    "period": ["morning", "afternoon", "night", "current_period"],
+    // faces: "special" is always a copy of another one
+    "expression": [null, "neutral", "happy", "angry", "sad", "special"],
+    "dorm": ["slifer", "ra", "obelisk"],
+    // kinds of the "schedule" command
+    "schedule": [null, "event", "meet", "date", "shop", "unused", "event_alt", "class", "shop_day", "october_day"]
   },
   // extra names for values of the built-in enums
-  "enum_extra": {"room": {"26": "current_room"}},
+  "enum_extra": {"room": {"26": "current_room"}, "character": {"36": "everyone"}},
   "step": {
     "0":  {"name": "end", "note": "end of script (handler also rolls a daily random flag)"},
     "1":  {"name": "wait", "params": ["int"], "note": "wait n frames"},
@@ -63,12 +67,12 @@
     "43": {"name": "music", "params": ["music"], "note": "song_NN = src/audio/music/song_NN.mid; bits 8-15 (options) are never used"},
     "44": {"name": "stop_music"},
     "45": {"name": "op_45_screen?", "note": "screen launch (F_080E967C)"},
-    "46": {"name": "rank_notify", "params": ["num"], "note": "\"Your title is now ...\""},
+    "46": {"name": "rank_notify", "params": ["rank"], "note": "\"Your title is now ...\""},
     "47": {"name": "npc_fade_out", "params": ["character"], "note": "36 = everyone on stage"},
-    "48": {"name": "npc_fade?", "params": [{"pack": [["character", 0, 8], ["int", 8, 8]]}]},
+    "48": {"name": "npc_fade_in", "params": [{"pack": [["character", 0, 8], ["int", 8, 8]]}]},
     "49": {"name": "random", "params": ["int"], "note": "choice = random value below n (for switch)"},
     "50": {"name": "if_not_met", "params": ["character", "script"], "note": "goto unless the character has been met (record bit 2)"},
-    "51": {"name": "dorm_notify", "params": ["num"], "note": "\"Your dorm is now ...\""},
+    "51": {"name": "dorm_notify", "params": ["dorm"], "note": "\"Your dorm is now ...\""},
     "52": {"name": "give_pack", "params": ["pack"], "note": "\"Acquired ...!\" with the pack name"},
     "53": {"name": "if_rank_above", "params": ["int", "script"], "note": "goto if the rank (0x2004CE8 bits 2-5) is above n"},
     "54": {"name": "sound", "params": ["sound"], "note": "sound effect sfx_NN (id from the table at 0x5EF5F4)"},
