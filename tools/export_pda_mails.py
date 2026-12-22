@@ -25,13 +25,11 @@ TABLE, END = 0x17F2F94, 0x17F31EC
 
 def extract() -> list:
     chars = enums()['character'][0]
-    first = {}
-    for i, o in enumerate(textpool.offsets()):
-        first.setdefault(o, i)
+    ids = {o: i for i, o in textpool.real_ids().items()}
     out = []
     for ch, kind, value, ptr in struct.iter_unpack('<HHII', rom.read(TABLE, END - TABLE)):
         out.append({'character': chars.get(ch, ch), 'kind': kind, 'value': value,
-                    'text': first[paths.off(ptr) - textpool.BASE] if ptr else None})
+                    'text': ids[paths.off(ptr) - textpool.BASE] if ptr else None})
     return out
 
 

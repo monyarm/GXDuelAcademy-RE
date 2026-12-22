@@ -9,44 +9,27 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import events, strtab, textpool  # noqa: E402
+from gxda import paths, strtab, textpool  # noqa: E402
+
+import format_text_pool  # noqa: E402
 
 
-def owners(region: str = 'us') -> dict:
-    """id -> owner for ids whose text lives elsewhere."""
-    out = {}
-    spec = events.registry()
-    for ev in events.decode(region):
-        for imm, op, params in ev['commands']:
-            for t, v in zip(events._types(spec.get((imm, op), {}), len(params)), params):
-                if t == 'text' and 0 < v < textpool.COUNT:
-                    out[v] = 'events'
-    offs, data = textpool.offsets(region), textpool.include_data(region)
-    for first, name in textpool.includes().items():
-        n, i = len(data[name].label_names()), first
-        while n:
-            out[i] = name
-            i += 1
-            if i >= textpool.COUNT or offs[i] != offs[i - 1]:
-                n -= 1
-    return out
+def mail_ids() -> set:
+    """The text ids of the PDA mails."""
+    with open(os.path.join(paths.DATA_DIR, 'pda_mails.json'), encoding='utf-8') as f:
+        return {m['text'] for m in json.load(f)} - {None}
 
 
 def extract_region(region: str = 'us', force: bool = False) -> int:
-    out_path = (textpool.JSON_JP if region == 'jp' else textpool.JSON)
+    """The strings neither the events nor an id run owns."""
+    out_path = textpool.JSON_JP if region == 'jp' else textpool.JSON
     if os.path.exists(out_path) and not force:
         return 0
-    offs, own = textpool.offsets(region), owners(region)
-    out = []
-    for i, o in enumerate(offs):
-        if i and o == offs[i - 1]:
-            out.append(None)
-        elif i in own:
-            out.append({'owner': own[i]})
-        else:
-            out.append(strtab.split_lines(textpool.rom_text(o, region)))
+    owned = format_text_pool.event_texts(region).keys() | textpool.run_ids(region)
+    out = {str(i): strtab.split_lines(textpool.rom_text(off, region))
+           for i, off in textpool.real_ids(region).items() if i not in owned}
     with open(out_path, 'w', encoding='utf-8') as f:
-        json.dump(out, f, ensure_ascii=False, indent=0)
+        json.dump(out, f, ensure_ascii=False, indent=1)
         f.write('\n')
     print(f'Extracted {out_path}')
     return 0

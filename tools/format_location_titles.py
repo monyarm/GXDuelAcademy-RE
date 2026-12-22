@@ -10,24 +10,28 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gxda import cdata, locations, paths  # noqa: E402
 
 
-def title_cdata(region: str = 'us'):
-    """CData for the location title strings in ROM order (JP names: `names_jp`)."""
-    data = locations.load_data()
-    rows = locations.load()
-    areas = locations.area_titles(data)
-    jp_names = data.get('names_jp', {}) if region == 'jp' else {}
+def _titles(region: str, titles: list) -> cdata.CData:
+    """CData of (label, English name) titles (JP names: `names_jp`)."""
+    jp_names = locations.load_data().get('names_jp', {}) if region == 'jp' else {}
     cd = cdata.CData()
-
-    def title(label, name):
+    for label, name in titles:
         cd.label(label).text(jp_names.get(name, name), region)
-    for i, area in enumerate(areas):
-        title(f'location_area_{i}', area)
-    for row in rows[1:]:
-        title(f'location_title_{row["code"]:02d}', row['name'])
-    for short in locations.physical_short_titles(data):
-        title(f'location_short_{short.lower().replace(" ", "_")}', short)
-    title('location_title_zane', data['extras']['zane_room'])
     return cd
+
+
+def area_cdata(region: str = 'us') -> cdata.CData:
+    areas = locations.area_titles(locations.load_data())
+    return _titles(region, [(f'location_area_{i}', area) for i, area in enumerate(areas)])
+
+
+def title_cdata(region: str = 'us') -> cdata.CData:
+    """The locations, the short titles and Zane's room, in ROM order."""
+    data = locations.load_data()
+    return _titles(region, [
+        *((f'location_title_{row["code"]:02d}', row['name']) for row in locations.load()[1:]),
+        *((f'location_short_{short.lower().replace(" ", "_")}', short)
+          for short in locations.physical_short_titles(data)),
+        ('location_title_zane', data['extras']['zane_room'])])
 
 
 def generate_ptrs():

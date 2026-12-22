@@ -971,8 +971,8 @@ $(STAMP_DIR)/format_events.stamp: tools/format_events.py tools/export_events.py 
 	python3 tools/format_events.py
 	@touch $@
 
-# Text pool (gxda/textpool.py): event texts from the .evt files, the rest
-# from src/data/text_pool.json, location titles / duel replies included.
+# Text pool (gxda/textpool.py): event texts from the .evt files, the id runs of
+# src/data/text_pool.jsonc (location titles, duel replies), the rest from src/data/text_pool.json.
 TEXT_POOL_DEPS := tools/format_text_pool.py tools/export_text_pool.py tools/export_events.py tools/gxda/textpool.py tools/gxda/events.py tools/gxda/rom.py tools/format_location_titles.py tools/format_characters.py tools/gxda/locations.py tools/gxda/cdata.py $(CHARACTERS_JSON) $(DATA_DIR)/locations.jsonc $(DATA_DIR)/text_pool.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc
 $(STAMP_DIR)/format_text_pool.stamp: $(TEXT_POOL_DEPS) $(BASE_ROM) $(wildcard $(DATA_DIR)/events/*.evt $(DATA_DIR)/text_pool.json)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)

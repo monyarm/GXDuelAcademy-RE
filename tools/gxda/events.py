@@ -19,7 +19,10 @@ pack, card, card_ordinal, position, period, music, sound, flag) is written as th
 "card_signed" param as +card (bit 15 set) or -card.  Anything after '#' is
 a comment (outside quotes).  The text of a text param is the source of
 that id's string in the text pool (gxda/textpool.py); inside quotes only
-\" is an escape.  An id outside the pool is written as a plain number."""
+\" is an escape.  A param whose id has no string of its own is a plain
+number: it shows the next id's string.
+  .text [3148] "..."         a string no command uses (cut lines, or read by
+                             code); encodes to nothing"""
 
 import os
 import re
@@ -41,7 +44,6 @@ REGISTRY = os.path.join(paths.DATA_DIR, 'event_opcodes.jsonc')
 FLAGS = os.path.join(paths.DATA_DIR, 'flags.jsonc')
 MUSIC_TABLE, SOUND_TABLE, SOUND_END = 0x5EF594, 0x5EF5F4, 0x5EF640   # sound_misc_tables
 MUSIC_COUNT, SOUND_COUNT = (SOUND_TABLE - MUSIC_TABLE) // 2, (SOUND_END - SOUND_TABLE) // 2
-TEXT_OFFSETS, TEXT_BASE, TEXT_COUNT = 0x14280B0, 0x13F6DF0, 0x11AA
 
 
 def registry() -> dict:
@@ -85,7 +87,7 @@ def enums() -> dict:
 
 
 def _format(t: str, v: int, en: dict) -> str:
-    if t in ('int', 'count') or (t == 'flag' and v not in en['flag'][0]):
+    if t in ('int', 'count', 'text') or (t == 'flag' and v not in en['flag'][0]):
         return str(v)
     if t == 'script':
         return f'@{v:04d}'
@@ -122,10 +124,9 @@ def directory(region: str = 'us') -> str:
 
 
 def text(tid: int, region: str = 'us') -> str | None:
-    """ROM text of a pool id (None outside the pool)."""
-    if not 0 < tid < textpool.COUNT:
-        return None
-    return textpool.rom_text(textpool.offsets(region)[tid], region)
+    """ROM text of a pool id (None for an id without a string of its own)."""
+    off = textpool.real_ids(region).get(tid)
+    return None if off is None or not tid else textpool.rom_text(off, region)
 
 
 def _quote(t: str) -> str:
@@ -199,12 +200,19 @@ def _pack(t: dict, vals: list[int]) -> int:
     return sum((x + (f[3] if len(f) > 3 else 0)) << f[1] for f, x in zip(t['pack'], vals))
 
 
-def to_text(event: dict, spec: dict, en: dict, texts=text) -> str:
+def used_texts(event: dict, spec: dict) -> list[int]:
+    """The ids of an event's text params."""
+    return [v for imm, op, params in event['commands']
+            for t, v in zip(_types(spec.get((imm, op), {}), len(params)), params) if t == 'text']
+
+
+def to_text(event: dict, spec: dict, en: dict, texts=text, unused: tuple = (), resolve=textpool.resolve) -> str:
+    """`unused`: ids of strings no command uses, written as .text lines."""
     lines = ['.entries ' + ' '.join(map(str, event['entries']))]
     for imm, op, params in event['commands']:
         s = spec.get((imm, op), {})
         name = ('!' if imm else '') + s.get('name', f'op_{op}')
-        args = []
+        args, note = [], ''
         types = _types(s, len(params))
         for k, (t, v) in enumerate(zip(types, params)):
             if isinstance(t, dict):
@@ -215,13 +223,16 @@ def to_text(event: dict, spec: dict, en: dict, texts=text) -> str:
             if t == 'text' and (tx := texts(v)) is not None:
                 args += [f'[{v}]', _quote(tx)]
                 continue
+            if t == 'text' and v:
+                note = f'   # shows [{resolve(v)}]'
             if t == 'len':
                 assert v == len(params) - k - 1, f'{name}: length param {v} does not match'
                 continue
             if t == 'count' and v == 1 and k == len(params) - 1:
                 continue
             args.append(_format(t, v, en))
-        lines.append(' '.join([name] + args))
+        lines.append(' '.join([name] + args) + note)
+    lines += [f'.text [{i}] {_quote(texts(i))}' for i in unused]
     return '\n'.join(lines) + '\n'
 
 
@@ -247,6 +258,9 @@ def parse(src: str, spec: dict, en: dict, where: str, texts: dict | None = None)
         words = joined
         if words[0] == '.entries':
             entries = [int(w) for w in words[1:]]
+            continue
+        if words[0] == '.text':
+            assert len(words) == 2 and words[1].isdigit(), f'{where}:{ln}: expected .text [id] "text"'
             continue
         imm = words[0].startswith('!')
         name = words[0].lstrip('!')

@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import archetypes, card_tables, cards, cdata, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, sprites, textcodec  # noqa: E402
+from gxda import archetypes, card_tables, cards, cdata, events, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, sprites, textcodec, textpool  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
 
@@ -134,6 +134,26 @@ class TestShopPacks(unittest.TestCase):
             self.assertRaises(AssertionError, shop.packs, d)
             write(first, {**packs[0], 'name': 'Other'})     # the name of another file
             self.assertRaises(AssertionError, shop.packs, d)
+
+
+class TestTextPool(unittest.TestCase):
+    def test_id_without_a_string_takes_the_next_one(self):
+        run = cdata.CData().label('area_0').text('Ab', 'us').label('area_1').text('C', 'us')
+        pool, offsets = textpool.pool_cdata({0: 'Hi', 3: 'Same', 4: 'Same', 8: ''}, {5: run}, 'us')
+        # 0 "Hi\\0" + pad, 3 and 4 kept apart though equal, the run at 5 and 6, 8 for 7 too
+        self.assertEqual(offsets, [0, 4, 4, 4, 10, 16, 20, 22, 22])
+        self.assertEqual(pool.label_names(), ['EVENT_DATA', 'text_0', 'text_3', 'text_4', 'area_0', 'area_1', 'text_8'])
+        self.assertRaises(AssertionError, textpool.pool_cdata, {6: 'x'}, {5: run}, 'us')
+
+    def test_event_text_lines(self):
+        spec, en = {(False, 5): {'name': 'say', 'params': ['text']}}, {}
+        event = {'entries': [7], 'commands': [(False, 5, [2540]), (False, 5, [2544])]}
+        src = events.to_text(event, spec, en, texts={2544: 'Yo "x"', 3148: 'cut'}.get, unused=(3148,), resolve=lambda i: 2544)
+        self.assertIn('say 2540   # shows [2544]\n', src)
+        self.assertIn('.text [3148] "cut"\n', src)
+        texts = {}
+        self.assertEqual(events.parse(src, spec, en, 'x', texts), event)
+        self.assertEqual(texts, {2544: 'Yo "x"', 3148: 'cut'})
 
 
 class TestJsonc(unittest.TestCase):

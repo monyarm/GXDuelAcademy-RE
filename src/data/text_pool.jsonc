@@ -1,10 +1,8 @@
-// Text pool (tools/format_text_pool.py): the strings shown by text id
-// (GameUiStringById: EVENT_DATA + offset table at 0x14280B0).  Runs of ids
-// whose strings another generator owns: first id -> generated include, its
-// labels taken in order for consecutive ids.
+// Text pool (tools/format_text_pool.py): runs of text ids whose strings another
+// generator owns (gxda/textpool.py, runs()): first id -> strings, which take
+// consecutive ids in order.
 {
-  "includes": {
-    "9": "location_titles.S",
-    "1229": "roster_en_duel_replies.S"
-  }
+  "10": "location_areas",
+  "20": "location_titles",
+  "1501": "duel_replies"
 }

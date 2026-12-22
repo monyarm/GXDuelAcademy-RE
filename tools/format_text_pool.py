@@ -2,7 +2,7 @@
 """Generate the text pool (text_pool.S at EVENT_DATA, file 0x13F6DF0) and
 its offset table (text_offsets.S, file 0x14280B0) from the owners of each
 id's text: src/data/events/*.evt (or events/jp/*.evt for REGION_JP),
-the generated includes listed in src/data/text_pool.jsonc and
+the id runs listed in src/data/text_pool.jsonc and
 src/data/text_pool.json / text_pool_jp.json (gxda/textpool.py)."""
 
 import glob
@@ -29,40 +29,17 @@ def event_texts(region: str = 'us') -> dict:
 def build(region: str) -> cdata.CData:
     path = textpool.JSON_JP if region == 'jp' else textpool.JSON
     with open(path, encoding='utf-8') as f:
-        pool = json.load(f)
-    assert len(pool) == textpool.COUNT, f'{path}: {len(pool)} ids, expected {textpool.COUNT}'
-    texts, incs = event_texts(region), textpool.includes()
-    inc_data = textpool.include_data(region)
-    inc_labels = {owner: inc_data[owner].label_names() for owner in incs.values()}
-    master = cdata.CData().label('EVENT_DATA')
-    labels = []
-    current = None
-    for i, entry in enumerate(pool):
-        if entry is None:
-            assert current, 'id 0 cannot repeat a previous string'
-            if i in texts:
-                assert texts[i] == texts.get(i - 1, texts[i]), f'text [{i}] must equal [{i - 1}] (same string)'
-            labels.append(current)
-            continue
-        owner = entry.get('owner') if isinstance(entry, dict) else None
-        if owner in incs.values():
-            if i in incs and incs[i] == owner:
-                master.append(inc_data[owner])
-            current = inc_labels[owner].pop(0)
-        else:
-            if owner == 'events':
-                assert i in texts, f'text [{i}] belongs to the events but no .evt uses it'
-                text = texts[i]
-            else:
-                text = strtab.join_lines(entry)
-            current = f'text_{i}'
-            master.label(current).text(text, region)
-        labels.append(current)
-    for name, rest in inc_labels.items():
-        assert not rest, f'{name}: {len(rest)} strings left over'
-    offsets = [master.label_offset(lab) - master.label_offset('EVENT_DATA') for lab in labels]
-    assert len(offsets) == textpool.COUNT
-    return master.balign(16).label('ui_string_offsets_en').words32(offsets)
+        rest = json.load(f)
+    if isinstance(rest, list):
+        sys.exit(f'{path} and the .evt files are in an old format; export both again:\n'
+                 f'  python3 tools/export_events.py --force --region {region}\n'
+                 f'  python3 tools/export_text_pool.py --force --region {region}')
+    texts = event_texts(region)
+    for i, text in rest.items():
+        text = strtab.join_lines(text)
+        assert texts.setdefault(int(i), text) == text, f'{path}: text [{i}] differs from the events\' own'
+    pool, offsets = textpool.pool_cdata(texts, textpool.runs(region), region)
+    return pool.balign(16).label('ui_string_offsets_en').words32(offsets)
 
 
 def main() -> int:
