@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import archetypes, card_tables, cards, cdata, duels, eventfile, eventids, eventtext, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, sprites, textcodec, textpool  # noqa: E402
+from gxda import archetypes, card_tables, cards, cardtext, cdata, duels, eventfile, eventids, eventtext, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, sprites, textcodec, textpool  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
 
@@ -144,6 +144,19 @@ class TestTextPool(unittest.TestCase):
         self.assertEqual(offsets, [0, 4, 4, 4, 10, 16, 20, 22, 22])
         self.assertEqual(pool.label_names(), ['EVENT_DATA', 'text_0', 'text_3', 'text_4', 'area_0', 'area_1', 'text_8'])
         self.assertRaises(AssertionError, textpool.pool_cdata, {6: 'x'}, {5: run}, 'us')
+
+
+class TestCardText(unittest.TestCase):
+    CARDS = [{'name': 'Umi', 'name_jp': '\u6d77', 'description': '<~> and <big_eye>: 1 ATK, {raw DEF}, {quoted Toon} {name Token}',
+              'description_jp': '<big_eye>\uff11\uff12{raw \uff13}'}, {'name': 'Big Eye', 'name_jp': '\u773c', 'description': '', 'description_jp': ''}]
+
+    def test_codes(self):
+        us, jp = cardtext.expand(self.CARDS), cardtext.expand(self.CARDS, 'jp')
+        self.assertEqual(us[0], '@5"Umi"@7 and @5"Big Eye"@7: 1 @4ATK@7, DEF, "@7Toon"@7 @5"Token"@7')
+        self.assertEqual(jp[0], '@5\u300c\u773c\u300d@7@6\uff11\uff12@7\uff13')
+        self.assertEqual(cardtext.collapse(self.CARDS, us), [c['description'] for c in self.CARDS])
+        self.assertEqual(cardtext.collapse(self.CARDS, jp, 'jp'), [c['description_jp'] for c in self.CARDS])
+        self.assertRaisesRegex(AssertionError, 'unknown card', cardtext.expand, [{**self.CARDS[0], 'description': '<nope>'}])
 
 
 class TestEventFiles(unittest.TestCase):

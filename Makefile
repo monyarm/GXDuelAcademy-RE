@@ -476,7 +476,7 @@ $(GENERATED_ASM_DIR)/struct_offsets/%.inc: $(STAMP_DIR)/struct_offsets.stamp
 $(TYPES_C) $(TYPES_INC) $(TYPES_H): $(STAMP_DIR)/format_types.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS) $(TYPES_CSVS) $(DATA_DIR)/regions.jsonc tools/gxda/cards.py tools/gxda/cdata.py tools/gxda/jsonc.py tools/gxda/textcodec.py $(CARD_ART_BINS)
+$(STAMP_DIR)/format_cards.stamp: $(CARD_JSON) $(FORMAT_CARDS) $(TYPES_CSVS) $(DATA_DIR)/regions.jsonc tools/gxda/cards.py tools/gxda/cardtext.py tools/gxda/cdata.py tools/gxda/jsonc.py tools/gxda/textcodec.py $(CARD_ART_BINS)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_CARDS)
 	@touch $@

@@ -22,7 +22,7 @@ import re
 import os
 import unicodedata
 
-from gxda import cards as _cards, cdata, paths, textcodec, types as _types
+from gxda import cards as _cards, cardtext, cdata, paths, textcodec, types as _types
 from gxda.slug import unique_slugs
 from gxda.textcodec import gas_asciz
 
@@ -314,6 +314,8 @@ def write_names_jp(cards: list, path: str) -> None:
 
 
 def write_descriptions(cards: list, path: str) -> None:
+    cards = [{**c, 'description': us, 'description_jp': jp}
+             for c, us, jp in zip(cards, cardtext.expand(cards, 'us'), cardtext.expand(cards, 'jp'))]
     _write_card_texts(cards, path, 'description', 'desc', 'card_descriptions')
 
 

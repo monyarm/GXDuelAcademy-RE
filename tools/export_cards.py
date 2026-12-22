@@ -28,7 +28,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import card_tables, paths, rom, textcodec  # noqa: E402
+from gxda import card_tables, cardtext, paths, rom, textcodec  # noqa: E402
 from gxda import types as _types  # noqa: E402
 
 NUM_CARDS = 1200
@@ -193,6 +193,9 @@ def extract(jp_path: str = None) -> list:
             'stats': unpack_stats(word),
         })
     attach_jp_fields(cards, jp_path)
+    for field, region in (('description', 'us'), ('description_jp', 'jp')):
+        for card, text in zip(cards, cardtext.collapse(cards, [c[field] for c in cards], region)):
+            card[field] = text
     return cards
 
 
