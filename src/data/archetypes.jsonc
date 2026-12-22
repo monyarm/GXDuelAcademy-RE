@@ -1,0 +1,43 @@
+{
+  // Card archetypes, defined the way the card game does it: by name. A member is every card whose
+  // English name contains "name" (case-sensitive), plus "include", minus "exclude" (card slugs).
+  // Membership is derived (tools/gxda/archetypes.py; run it to list the members), never stored in
+  // card.json. The original game has no such concept: its code tests hardcoded ordinals. ord_<n> is
+  // a card cut from the game (it has no name) that those tests still cover.
+  // Only archetypes this rule represents fully are listed.
+  "archetypes": {
+    "elemental_hero": {"name": "Elemental Hero"},
+    // CanTargetGravekeepersCannonholder: Spy .. Spy+6, Spy+8
+    "gravekeepers": {"name": "Gravekeeper's", "include": ["ord_5514", "ord_5515", "ord_5517"]},
+    // F_08012460, Amazoness Paladin's ATK (which also counts Amazon Archer, by name)
+    "amazoness": {"name": "Amazoness", "include": ["ord_5291", "ord_5646", "ord_5647"]},
+    // CanTargetNinjitsuArtOfDecoy, CanTargetNinjitsuArtOfTransformation
+    "ninja": {"name": "Ninja", "include": ["ord_5817"]},
+    "batteryman": {"name": "Batteryman"},
+    "harpie_lady": {"name": "Harpie Lady"},
+    // the name; the Toon monster subtype is card.json "subtypes" / "toon_class"
+    // CountEffectCandidates, Toon Table of Contents
+    "toon": {"name": "Toon", "include": ["ord_4387", "ord_5473"]},
+    "ancient_gear": {"name": "Ancient Gear"},
+    "roid": {"name": "roid"},
+    "magnet_warrior": {"name": "Magnet Warrior"},
+    "blue_eyes": {"name": "Blue-Eyes"},
+    "red_eyes": {"name": "Red-Eyes"},
+    "kuriboh": {"name": "Kuriboh"},
+    "gearfried": {"name": "Gearfried"},
+    "gadget": {"name": "Gadget"},
+    "skull_servant": {"name": "Skull Servant"},
+    "ojama": {"name": "Ojama"}
+  },
+  // Case lists for the effect functions that test an archetype (tools/format_card_traits.py writes
+  // card_predicates/<key>_cases.inc with the macro <KEY>_CASES): its members minus the cards that
+  // function leaves out.
+  "case_lists": {
+    "ninja": {"archetype": "ninja"},
+    // any Gravekeeper's monster but itself (Servant is a Spell)
+    "gravekeepers_cannonholder_tribute": {
+      "archetype": "gravekeepers",
+      "exclude": ["gravekeeper_s_servant", "gravekeeper_s_cannonholder"]
+    }
+  }
+}

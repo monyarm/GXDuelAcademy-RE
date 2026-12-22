@@ -40,12 +40,15 @@ Other cards are named by their card_ordinal slug ("ord_<n>" for cut cards).
                    the table from the card's stats: ritual spells
                    (0x17EDE50, kind 2: the ritual monsters) and ritual
                    monsters (0x17EE0B8, kind 2: the ritual spell) are
-                   derived from "ritual_spell"; fusion monsters (0x17EE320)
-                   and all other cards (0x17EEB54) store {"kind": n,
-                   "cards": [...]} (cards sorted; kind 1 = fusion
-                   materials, 3-6 seen on other cards: 3 needs (Toon World
-                   for Manga Ryu-Ran), 4 belongs with (Exodia pieces), 5
-                   named partner/material, 6 supports; not confirmed).
+                   derived from "ritual_spell"; fusion monsters (0x17EE320,
+                   kind 1) from fusion_lineage(); all other cards
+                   (0x17EEB54) store {"kind": name, "cards": [...]} (cards
+                   sorted; RELATED_KINDS, meanings in
+                   src/include/structs/RelatedCards.h), or in place of
+                   "cards" a group: {"archetype": key} (archetypes.jsonc)
+                   or {"same_name": card} (that card's same_name_group),
+                   both without cut cards.  A stored record replaces a
+                   derived one.
   effect           0x17D9BEC (card_effect_table): 28-byte records {u32 card,
                    handler, flags, hooks[4]}, sorted by card, binary
                    searched by _F_0806162C (901 records).  handler (+4)
@@ -107,6 +110,8 @@ ELF = os.path.join(paths.ROOT, 'tmp', 'rebuilt.elf')
 REL = struct.Struct('<7I')
 UPKEEP_KINDS = ['lp', 'tribute', 'counters']
 STAT = struct.Struct('<H8s8sH')
+# related_cards kinds by number (enum RelatedCardsKind, structs/RelatedCards.h)
+RELATED_KINDS = {1: 'fusion_lineage', 2: 'ritual', 3: 'requirement', 4: 'reference', 5: 'partner', 6: 'any_of'}
 
 
 def _names() -> tuple[dict, dict]:
@@ -168,10 +173,87 @@ def _code_word(n, labels: set) -> str:
     return f'{n}+1'
 
 
+def fusion_lineage(card: dict, by: dict, back: dict) -> list:
+    """Ordinals of everything a Fusion Monster is made from: its materials,
+    theirs in turn (repeats kept) and the Ritual Spell of a ritual material.
+    `by`: ordinal -> card."""
+    mats = card.get('fusion') or card.get('contact_fusion') or []
+    if isinstance(mats, dict):
+        mats = mats['materials']
+    out = []
+    for m in mats:
+        o = _ordinal(back, m)
+        c = by.get(o, {})
+        out.append(o)
+        if 'ritual_spell' in c:
+            out.append(_ordinal(back, c['ritual_spell']))
+        out += fusion_lineage(c, by, back)
+    return sorted(out)
+
+
+def _is_fusion(c: dict) -> bool:
+    return c.get('stats', {}).get('category') == 'Fusion'
+
+
+def related_tables(every: list, back: dict) -> list:
+    """[(label, records)] of the four related_cards tables; `every`: all cards
+    by ordinal."""
+    from gxda.archetypes import Archetypes
+    by = {c['ordinal']: c for c in every}
+    real = [c for c in every if 'name' in c]
+    groups = Archetypes(real)
+    number = {n: k for k, n in RELATED_KINDS.items()}
+    spells = {}
+    for c in every:
+        if 'ritual_spell' in c:
+            spells.setdefault(_ordinal(back, c['ritual_spell']), []).append(c['ordinal'])
+
+    def members(r):
+        if 'archetype' in r:
+            return groups.real_members(r['archetype'])
+        if 'same_name' in r:
+            k = by[_ordinal(back, r['same_name'])]['same_name_group']
+            return [c['ordinal'] for c in real if c.get('same_name_group') == k]
+        return sorted(_ordinal(back, x) for x in r['cards'])
+
+    def records(fusion):
+        for c in every:
+            if _is_fusion(c) != fusion:
+                continue
+            if 'related_cards' in c:
+                r = c['related_cards']
+                yield _related(c['ordinal'], number[r['kind']], members(r))
+            elif fusion and (cs := fusion_lineage(c, by, back)):
+                yield _related(c['ordinal'], number['fusion_lineage'], cs)
+
+    ritual = number['ritual']
+    return [
+        ('related_cards_ritual_spells', [_related(s, ritual, ms) for s, ms in sorted(spells.items())]),
+        ('related_cards_ritual_monsters', [_related(c['ordinal'], ritual, [_ordinal(back, c['ritual_spell'])])
+                                           for c in every if 'ritual_spell' in c]),
+        ('related_cards_fusions', list(records(True))),
+        ('related_cards_other', list(records(False))),
+    ]
+
+
+def _same_name_groups() -> list:
+    """The groups of the same_name_cards table, each a sorted ordinal list."""
+    raw = list(struct.iter_unpack('<HH', rom.read(SAME_NAME, STAT_TEXT - SAME_NAME)))
+    i, out = 0, []
+    while i < len(raw):
+        g = sorted([raw[i][0]] + [b for x, b in raw[i:i + 64] if x == raw[i][0]])
+        n = len(g) * (len(g) - 1)
+        assert _pairs(g) == raw[i:i + n], f'0x{SAME_NAME + 4 * i:X}'
+        out.append(g)
+        i += n
+    return out
+
+
 def extract(cards: list) -> list:
     """Add the properties to `cards` (card.json entries); returns the cut
     cards list."""
-    fwd, _ = _names()
+    from gxda.archetypes import Archetypes
+    fwd, back = _names()
     by = {c['ordinal']: c for c in cards}
     cut = {}
 
@@ -207,12 +289,18 @@ def extract(cards: list) -> list:
     for c, pa, pb, z in struct.iter_unpack('<4H', rom.read(AI_BANK, AI_BANK_END - AI_BANK)):
         assert z == 0
         entry(c)['ai'] = {'param_a': pa, 'param_b': pb}
-    recs = list(REL.iter_unpack(rom.read(RELATED, RELATED_END - RELATED)))
-    for w0, *cs in recs:
-        kind, c, n = w0 & 15, w0 >> 4 & 0xFFFF, w0 >> 20
+    same_name = _same_name_groups()
+    archetypes = Archetypes(cards)
+    refs = {tuple(o for o in g if o in by): {'same_name': _slug(fwd, min(o for o in g if o in by))} for g in same_name}
+    refs |= {tuple(archetypes.real_members(k)): {'archetype': k} for k in archetypes.keys()}
+    for w0, *cs in REL.iter_unpack(rom.read(RELATED, RELATED_END - RELATED)):
+        kind, c, n = RELATED_KINDS[w0 & 15], w0 >> 4 & 0xFFFF, w0 >> 20
         assert not any(cs[n:]), hex(c)
-        if kind != 2:
-            entry(c)['related_cards'] = {'kind': kind, 'cards': [_slug(fwd, x) for x in cs[:n]]}
+        cs = cs[:n]
+        if kind == 'ritual' or kind == 'fusion_lineage' and cs == fusion_lineage(entry(c), by, back):
+            continue
+        ref = refs.get(tuple(cs)) if kind == 'any_of' else None
+        entry(c)['related_cards'] = {'kind': kind, **(ref or {'cards': [_slug(fwd, x) for x in cs]})}
     code = _code_names()
     for c, handler, flags, *hooks in EFFECT.iter_unpack(rom.read(EFFECTS, EFFECTS_END - EFFECTS)):
         e = {'handler': code(handler)}
@@ -228,15 +316,9 @@ def extract(cards: list) -> list:
     for k in range(FIELD_CARDS):
         row = bonus[k * RACE_SLOTS:(k + 1) * RACE_SLOTS]
         entry(FIELD_FIRST + k)['field_bonus'] = {race[i]: v for i, v in enumerate(row) if v}
-    raw = list(struct.iter_unpack('<HH', rom.read(SAME_NAME, STAT_TEXT - SAME_NAME)))
-    i, k = 0, 0
-    while i < len(raw):
-        g = sorted([raw[i][0]] + [b for x, b in raw[i:i + 64] if x == raw[i][0]])
-        n = len(g) * (len(g) - 1)
-        assert _pairs(g) == raw[i:i + n], f'0x{SAME_NAME + 4 * i:X}'
+    for k, g in enumerate(same_name):
         for o in g:
             entry(o)['same_name_group'] = k
-        i, k = i + n, k + 1
     return [cut[o] for o in sorted(cut)]
 
 
@@ -351,23 +433,11 @@ def emit(cards: list, cut: list) -> dict:
     for k in sorted(groups):
         for a, b in _pairs(groups[k]):
             same.hwords([a, b])
-    rel = w('related_cards_ritual_spells')
-    spells = {}
-    for c in every:
-        if 'ritual_spell' in c:
-            spells.setdefault(_ordinal(back, c['ritual_spell']), []).append(c['ordinal'])
-    for s_, ms in sorted(spells.items()):
-        rel.bytes(_related(s_, 2, ms))
-    rel.label('related_cards_ritual_monsters')
-    for c in every:
-        if 'ritual_spell' in c:
-            rel.bytes(_related(c['ordinal'], 2, [_ordinal(back, c['ritual_spell'])]))
-    for label, fusion in (('related_cards_fusions', True), ('related_cards_other', False)):
+    rel = cdata.CData()
+    for label, recs in related_tables(every, back):
         rel.label(label)
-        for c in every:
-            if 'related_cards' in c and (c.get('stats', {}).get('category') == 'Fusion') == fusion:
-                r = c['related_cards']
-                rel.bytes(_related(c['ordinal'], r['kind'], sorted(_ordinal(back, x) for x in r['cards'])))
+        for r in recs:
+            rel.bytes(r)
     out = {}
     for name, cd in (('related_cards', rel), ('fusions', fus), ('rituals', rit),
                      ('upkeep_costs', upk), ('card_stat_text', stx),

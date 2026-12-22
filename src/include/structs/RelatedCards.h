@@ -1,0 +1,27 @@
+#ifndef RELATED_CARDS_H
+#define RELATED_CARDS_H
+
+/* What a card's related cards are to it (tools/gxda/card_tables.py RELATED_KINDS). The code tells
+   three groups apart (F_080B5F50): any_of, partner, and the rest; the names within the rest come
+   from the data. */
+enum RelatedCardsKind
+{
+    RELATED_CARDS_FUSION_LINEAGE = 1, /* the Fusion Materials, and theirs in turn */
+    RELATED_CARDS_RITUAL = 2,         /* a Ritual Spell and its monsters */
+    RELATED_CARDS_REQUIREMENT = 3,    /* needed to summon or use the card (Toon World) */
+    RELATED_CARDS_REFERENCE = 4,      /* named by its text, or the same set (Exodia) */
+    RELATED_CARDS_PARTNER = 5,        /* works with the card; F_080B5F50 checks nothing */
+    RELATED_CARDS_ANY_OF = 6,         /* one of these is enough: F_080B5DF8 lists the available ones */
+};
+
+/* A record of the related_cards_* tables, the list behind the card list's "Related Cards" option:
+   sorted by card, binary searched by F_080B5B64. */
+struct RelatedCards
+{
+    u32 kind:4;  /* enum RelatedCardsKind */
+    u32 card:16; /* enum CardId */
+    u32 count:12;
+    u32 cards[6];
+}; /* size 0x1C */
+
+#endif

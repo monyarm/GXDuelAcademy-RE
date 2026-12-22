@@ -796,14 +796,14 @@ $(ENUM_HEADERS): $(STAMP_DIR)/format_enums.stamp
 $(CARD_IDS_H): $(STAMP_DIR)/card_tables.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/card_tables.stamp: tools/format_card_tables.py tools/gxda/card_tables.py tools/gxda/events.py $(CARD_JSON) $(wildcard $(DATA_DIR)/cut_cards.json)
+$(STAMP_DIR)/card_tables.stamp: tools/format_card_tables.py tools/gxda/card_tables.py tools/gxda/archetypes.py tools/gxda/events.py $(DATA_DIR)/archetypes.jsonc $(CARD_JSON) $(wildcard $(DATA_DIR)/cut_cards.json)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_card_tables.py
 	@touch $@
 
 # Card trait/subtype predicate case lists (tools/format_card_traits.py): generated
 # macro fragments under tmp/generated/include/card_predicates/ from card.json.
-$(STAMP_DIR)/format_card_traits.stamp: tools/format_card_traits.py tools/gxda/card_tables.py tools/gxda/rom_predicates.py $(CARD_JSON) $(wildcard $(DATA_DIR)/cut_cards.json)
+$(STAMP_DIR)/format_card_traits.stamp: tools/format_card_traits.py tools/gxda/card_tables.py tools/gxda/archetypes.py $(DATA_DIR)/archetypes.jsonc tools/gxda/rom_predicates.py $(CARD_JSON) $(wildcard $(DATA_DIR)/cut_cards.json)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
 	python3 tools/format_card_traits.py
 	@touch $@

@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import jsonc, ldlayout, ldruns, levers, locations, pngio, slug, sprites, textcodec  # noqa: E402
+from gxda import archetypes, card_tables, cards, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, rom, slug, sprites, textcodec  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
 
@@ -695,6 +695,39 @@ class TestFlagClimb(unittest.TestCase):
         # neither flag alone changes anything; together they match
         ev = lambda f: 0 if {'-g', '-fforce-addr'} <= set(f) and '-O2' in f else 5
         self.assertEqual(lift.flag_climb(ev, self.GROUPS), (0, ['-O2', '-g', '-fforce-addr']))
+
+
+class TestArchetypes(unittest.TestCase):
+    def test_registry(self):
+        a = archetypes.Archetypes()
+        sizes = {k: len(a.real_members(k)) for k in a.keys()}
+        self.assertEqual((sizes['elemental_hero'], sizes['gravekeepers'], sizes['roid']), (8, 7, 8))
+        valkyrion = next(c['ordinal'] for c in a.cards if c['name'] == 'Valkyrion the Magna Warrior')
+        self.assertNotIn(valkyrion, a.members('magnet_warrior'))
+        # the comparisons of CanTargetGravekeepersCannonholder and CanTargetNinjitsuArtOfDecoy
+        self.assertEqual(a.case_lists()['gravekeepers_cannonholder_tribute'], [*range(5509, 5516), 5517])
+        self.assertEqual(a.case_lists()['ninja'], [4475, 5816, 5817, 5972, 6111, 6334])
+
+    def test_rejects_bad_rules(self):
+        for entry in ({'name': 'Nnija'}, {'name': 'Ninja', 'include': ['no_such_card']},
+                      {'name': 'Ninja', 'include': ['white_ninja']}, {'name': 'Ninja', 'exclude': ['kuriboh']},
+                      {'name': 'Ninja', 'excludes': []}):
+            with self.assertRaises(ValueError):
+                archetypes.Archetypes(registry={'archetypes': {'ninja': entry}})
+
+
+@unittest.skipUnless(os.path.exists(paths.ROM_PATH), 'needs the original ROM')
+class TestRelatedCards(unittest.TestCase):
+    def test_extract_and_emit_round_trip(self):
+        want = cards.load()
+        cs = [{k: v for k, v in c.items() if k != 'related_cards'} for c in want]
+        cut = card_tables.extract(cs)
+        self.assertEqual([c.get('related_cards') for c in cs], [c.get('related_cards') for c in want])
+        every = sorted(cs + cut, key=lambda c: c['ordinal'])
+        tables = card_tables.related_tables(every, card_tables._names()[1])
+        size = card_tables.RELATED_END - card_tables.RELATED
+        self.assertEqual(b''.join(r for _, recs in tables for r in recs), rom.read(card_tables.RELATED, size))
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

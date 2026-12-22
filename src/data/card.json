@@ -134,7 +134,7 @@
    "def": 1500
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "lava_battleguard"
    ]
@@ -176,13 +176,6 @@
    "flame_manipulator",
    "masaki_the_legendary_swordsman"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "flame_manipulator",
-    "masaki_the_legendary_swordsman"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -234,7 +227,7 @@
    2
   ],
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "left_leg_of_the_forbidden_one",
     "right_arm_of_the_forbidden_one",
@@ -264,7 +257,7 @@
    2
   ],
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "right_leg_of_the_forbidden_one",
     "right_arm_of_the_forbidden_one",
@@ -294,7 +287,7 @@
    2
   ],
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "right_leg_of_the_forbidden_one",
     "left_leg_of_the_forbidden_one",
@@ -324,7 +317,7 @@
    2
   ],
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "right_leg_of_the_forbidden_one",
     "left_leg_of_the_forbidden_one",
@@ -354,7 +347,7 @@
    2
   ],
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "right_leg_of_the_forbidden_one",
     "left_leg_of_the_forbidden_one",
@@ -430,13 +423,6 @@
    "skull_servant",
    "battle_warrior"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "skull_servant",
-    "battle_warrior"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -507,13 +493,6 @@
    "gaia_the_fierce_knight",
    "curse_of_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "gaia_the_fierce_knight",
-    "curse_of_dragon"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -568,13 +547,6 @@
    "m_warrior_1",
    "m_warrior_2"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "m_warrior_1",
-    "m_warrior_2"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -673,7 +645,7 @@
    "def": 2100
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "elegant_egotist"
    ]
@@ -734,13 +706,6 @@
    "time_wizard",
    "baby_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "baby_dragon",
-    "time_wizard"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -825,13 +790,6 @@
    "frenzied_panda",
    "ryu_kishin"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "ryu_kishin",
-    "frenzied_panda"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -894,13 +852,6 @@
    "battle_ox",
    "mystic_horseman"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "battle_ox",
-    "mystic_horseman"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -1065,13 +1016,6 @@
    "mystical_elf",
    "curtain_of_the_dark_ones"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "mystical_elf",
-    "curtain_of_the_dark_ones"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -1134,13 +1078,6 @@
    "monster_egg",
    "hinotama_soul"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "monster_egg",
-    "hinotama_soul"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -1353,13 +1290,6 @@
    "firegrass",
    "petit_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "firegrass",
-    "petit_dragon"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -1467,13 +1397,6 @@
    "petit_angel",
    "mystical_sheep_2"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "petit_angel",
-    "mystical_sheep_2"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -1603,13 +1526,6 @@
    "skull_servant",
    "dissolverock"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "skull_servant",
-    "dissolverock"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -1649,13 +1565,6 @@
    "summoned_skull",
    "red_eyes_b_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "summoned_skull",
-    "red_eyes_b_dragon"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -1680,13 +1589,6 @@
    "mystic_lamp",
    "hyosube"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "mystic_lamp",
-    "hyosube"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -1735,15 +1637,6 @@
    "fusionist",
    "enchanting_mermaid"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "fusionist",
-    "petit_angel",
-    "enchanting_mermaid",
-    "mystical_sheep_2"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -1900,13 +1793,6 @@
    "tyhone",
    "wings_of_wicked_flame"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "tyhone",
-    "wings_of_wicked_flame"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -2024,13 +1910,6 @@
    "armaill",
    "one_eyed_shield_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "armaill",
-    "one_eyed_shield_dragon"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -2335,15 +2214,8 @@
    "type": "Equip"
   },
   "related_cards": {
-   "kind": 6,
-   "cards": [
-    "harpie_lady",
-    "harpie_lady_sisters",
-    "cyber_harpie_lady",
-    "harpie_lady_1",
-    "harpie_lady_2",
-    "harpie_lady_3"
-   ]
+   "kind": "any_of",
+   "archetype": "harpie_lady"
   },
   "effect": {
    "handler": "EffectEquip",
@@ -2362,15 +2234,8 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 6,
-   "cards": [
-    "harpie_lady",
-    "harpie_lady_sisters",
-    "cyber_harpie_lady",
-    "harpie_lady_1",
-    "harpie_lady_2",
-    "harpie_lady_3"
-   ]
+   "kind": "any_of",
+   "archetype": "harpie_lady"
   },
   "effect": {
    "handler": "EffectElegantEgotist",
@@ -3020,13 +2885,6 @@
    "giga_tech_wolf",
    "cannon_soldier"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "giga_tech_wolf",
-    "cannon_soldier"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -3067,14 +2925,6 @@
    "blue_eyes_white_dragon",
    "blue_eyes_white_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "blue_eyes_white_dragon",
-    "blue_eyes_white_dragon",
-    "blue_eyes_white_dragon"
-   ]
-  },
   "traits": {
    "fusion_material_count": 3,
    "cannot_be_special_summoned": 1,
@@ -3099,13 +2949,6 @@
    "crass_clown",
    "dream_clown"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "crass_clown",
-    "dream_clown"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -3127,14 +2970,8 @@
    "def": 2500
   },
   "related_cards": {
-   "kind": 6,
-   "cards": [
-    "harpie_lady",
-    "cyber_harpie_lady",
-    "harpie_lady_1",
-    "harpie_lady_2",
-    "harpie_lady_3"
-   ]
+   "kind": "any_of",
+   "same_name": "harpie_lady"
   },
   "subtypes": [
    "effect"
@@ -3176,13 +3013,6 @@
    "guardian_of_the_labyrinth",
    "protector_of_the_throne"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "guardian_of_the_labyrinth",
-    "protector_of_the_throne"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -3234,7 +3064,7 @@
    "def": 2300
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "zoa",
     "metalmorph"
@@ -3352,7 +3182,7 @@
    "def": 350
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "polymerization"
    ]
@@ -3403,13 +3233,6 @@
    "steel_ogre_grotto_1",
    "lesser_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "steel_ogre_grotto_1",
-    "lesser_dragon"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -3570,13 +3393,6 @@
    "winged_dragon_guardian_of_the_fortress_1",
    "fairy_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "winged_dragon_guardian_of_the_fortress_1",
-    "fairy_dragon"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -3654,13 +3470,6 @@
    "bottom_dweller",
    "tongyo"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "bottom_dweller",
-    "tongyo"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -3716,14 +3525,6 @@
    "amazon_of_the_seas",
    "zone_eater"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "zone_eater",
-    "fairy_dragon",
-    "amazon_of_the_seas"
-   ]
-  },
   "traits": {
    "fusion_material_count": 3,
    "cannot_be_special_summoned": 1,
@@ -3808,13 +3609,6 @@
    "ocubeam",
    "mega_thunderball"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "ocubeam",
-    "mega_thunderball"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -3839,13 +3633,6 @@
    "blue_winged_crown",
    "niwatori"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "niwatori",
-    "blue_winged_crown"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -3885,13 +3672,6 @@
    "faith_bird",
    "skull_red_bird"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "faith_bird",
-    "skull_red_bird"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -3940,13 +3720,6 @@
    "lord_of_the_lamp",
    "invader_from_another_dimension"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "lord_of_the_lamp",
-    "invader_from_another_dimension"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -3971,13 +3744,6 @@
    "rhaimundos_of_the_red_sword",
    "fireyarou"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "rhaimundos_of_the_red_sword",
-    "fireyarou"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -4100,13 +3866,6 @@
    "trakadon",
    "flame_viper"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "trakadon",
-    "flame_viper"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -4131,13 +3890,6 @@
    "silver_fang",
    "darkworld_thorns"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "silver_fang",
-    "darkworld_thorns"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -4236,13 +3988,6 @@
    "witch_of_the_black_forest",
    "lady_of_faith"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "witch_of_the_black_forest",
-    "lady_of_faith"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -4337,13 +4082,6 @@
    "blast_juggler",
    "two_headed_king_rex"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "two_headed_king_rex",
-    "blast_juggler"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -4368,13 +4106,6 @@
    "two_headed_king_rex",
    "crawling_dragon_2"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "two_headed_king_rex",
-    "crawling_dragon_2"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -4455,13 +4186,6 @@
    "takuhee",
    "temple_of_skulls"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "temple_of_skulls",
-    "takuhee"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -4556,13 +4280,6 @@
    "giant_soldier_of_stone",
    "ancient_elf"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "giant_soldier_of_stone",
-    "ancient_elf"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -4602,13 +4319,6 @@
    "kuwagata_alpha_suffix",
    "hercules_beetle"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "hercules_beetle",
-    "kuwagata_alpha_suffix"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -4722,13 +4432,6 @@
    "the_snake_hair",
    "blackland_fire_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "blackland_fire_dragon",
-    "the_snake_hair"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -4798,7 +4501,7 @@
    "def": 1800
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "swamp_battleguard"
    ]
@@ -4920,13 +4623,6 @@
    "the_snake_hair",
    "dragon_zombie"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "the_snake_hair",
-    "dragon_zombie"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -4952,14 +4648,6 @@
    "gruesome_goo",
    "amazon_of_the_seas"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "sea_kamen",
-    "amazon_of_the_seas",
-    "gruesome_goo"
-   ]
-  },
   "traits": {
    "fusion_material_count": 3,
    "cannot_be_special_summoned": 1,
@@ -5014,13 +4702,6 @@
    "queen_s_double",
    "hibikime"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "queen_s_double",
-    "hibikime"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -5114,13 +4795,6 @@
    "feral_imp",
    "snakeyashi"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "feral_imp",
-    "snakeyashi"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -5235,13 +4909,6 @@
    "thunder_dragon",
    "thunder_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "thunder_dragon",
-    "thunder_dragon"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -5266,13 +4933,6 @@
    "water_magician",
    "behegon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "water_magician",
-    "behegon"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -5297,13 +4957,6 @@
    "sonic_maid",
    "beautiful_headhuntress"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "beautiful_headhuntress",
-    "sonic_maid"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -5409,13 +5062,6 @@
    "ground_attacker_bugroth",
    "guardian_of_the_sea"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "ground_attacker_bugroth",
-    "guardian_of_the_sea"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -6039,13 +5685,6 @@
    "tainted_wisdom",
    "ancient_brain"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "tainted_wisdom",
-    "ancient_brain"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -6155,13 +5794,6 @@
    "red_eyes_b_dragon",
    "meteor_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "red_eyes_b_dragon",
-    "meteor_dragon"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -6343,7 +5975,7 @@
    "def": 2600
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "toon_world"
    ]
@@ -6373,7 +6005,7 @@
    "def": 1500
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "toon_world"
    ]
@@ -6403,7 +6035,7 @@
    "def": 1200
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "toon_world"
    ]
@@ -6481,14 +6113,6 @@
    "relinquished",
    "thousand_eyes_idol"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "relinquished",
-    "thousand_eyes_idol",
-    "black_illusion_ritual"
-   ]
-  },
   "effect": {
    "handler": "EffectAbsorbMonster",
    "can_target": "CanTargetOpponentMonster",
@@ -6587,7 +6211,7 @@
    "def": 2400
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "red_eyes_b_dragon",
     "metalmorph"
@@ -6722,7 +6346,7 @@
    "def": 1800
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "gazelle_the_king_of_mythical_beasts"
    ]
@@ -6750,13 +6374,6 @@
    "gazelle_the_king_of_mythical_beasts",
    "berfomet"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "gazelle_the_king_of_mythical_beasts",
-    "berfomet"
-   ]
-  },
   "effect": {
    "handler": "EffectSpecialSummonTarget",
    "condition": "ConditionGraveyardHasMonster",
@@ -6891,7 +6508,7 @@
    "def": 1700
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "dark_magician",
     "magician_of_black_chaos"
@@ -6988,7 +6605,7 @@
    "def": 2500
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "toon_world"
    ]
@@ -7043,13 +6660,6 @@
    "zombyra_the_dark",
    "maryokutai"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "zombyra_the_dark",
-    "maryokutai"
-   ]
-  },
   "effect": {
    "handler": "EffectTheLastWarriorFromAnotherPlanet",
    "can_target": "CanTargetFaceUpMonster"
@@ -7223,7 +6833,7 @@
    "type": "Quick-Play"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "kuriboh"
    ]
@@ -7366,7 +6976,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "dark_magician"
    ]
@@ -7890,7 +7500,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "polymerization"
    ]
@@ -9410,7 +9020,7 @@
    "def": 3850
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "alpha_the_magnet_warrior",
     "beta_the_magnet_warrior",
@@ -9448,13 +9058,6 @@
    "baby_dragon",
    "alligator_s_sword"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "baby_dragon",
-    "alligator_s_sword"
-   ]
-  },
   "subtypes": [
    "effect"
   ],
@@ -9592,14 +9195,8 @@
    "def": 1600
   },
   "related_cards": {
-   "kind": 6,
-   "cards": [
-    "harpie_lady",
-    "cyber_harpie_lady",
-    "harpie_lady_1",
-    "harpie_lady_2",
-    "harpie_lady_3"
-   ]
+   "kind": "any_of",
+   "same_name": "harpie_lady"
   },
   "effect": "EffectSearchOnSummon",
   "subtypes": [
@@ -9968,13 +9565,6 @@
    "worm_drake",
    "humanoid_slime"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "humanoid_slime",
-    "worm_drake"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -10691,7 +10281,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "dark_magician"
    ]
@@ -10993,13 +10583,6 @@
    "the_forgiving_maiden",
    "marie_the_fallen_one"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "the_forgiving_maiden",
-    "marie_the_fallen_one"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -11213,7 +10796,7 @@
    "type": "Equip"
   },
   "related_cards": {
-   "kind": 6,
+   "kind": "any_of",
    "cards": [
     "dark_magician",
     "dark_magician_girl"
@@ -11236,7 +10819,7 @@
    "type": "Continuous"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "spirit_message_i",
     "spirit_message_n",
@@ -11303,7 +10886,7 @@
    "def": 3200
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "time_wizard",
     "dark_magician"
@@ -11332,7 +10915,7 @@
    "type": "Continuous"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "mystical_beast_serket"
    ]
@@ -11425,7 +11008,7 @@
    "def": 2000
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "cathedral_of_nobles"
    ]
@@ -11848,7 +11431,7 @@
    "type": "Equip"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "gradius"
    ]
@@ -11870,7 +11453,7 @@
    "type": "Continuous"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "destiny_board",
     "spirit_message_n",
@@ -11890,7 +11473,7 @@
    "type": "Continuous"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "destiny_board",
     "spirit_message_i",
@@ -11910,7 +11493,7 @@
    "type": "Continuous"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "destiny_board",
     "spirit_message_i",
@@ -11930,7 +11513,7 @@
    "type": "Continuous"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "destiny_board",
     "spirit_message_i",
@@ -12701,7 +12284,7 @@
    "def": "?"
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "gradius"
    ]
@@ -13330,7 +12913,7 @@
    "def": 1700
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "toon_world"
    ]
@@ -13397,7 +12980,7 @@
    "def": 1400
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "toon_world"
    ]
@@ -13429,7 +13012,7 @@
    "def": 900
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "toon_world"
    ]
@@ -13458,7 +13041,7 @@
    "def": 1300
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "toon_world"
    ]
@@ -13491,7 +13074,7 @@
    "def": 0
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "toon_world"
    ]
@@ -13647,17 +13230,6 @@
    "black_luster_soldier",
    "blue_eyes_ultimate_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "blue_eyes_white_dragon",
-    "blue_eyes_white_dragon",
-    "blue_eyes_white_dragon",
-    "black_luster_soldier",
-    "blue_eyes_ultimate_dragon",
-    "black_luster_ritual"
-   ]
-  },
   "password_blocked": true,
   "subtypes": [
    "effect"
@@ -13711,7 +13283,7 @@
    "def": 1600
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "king_s_knight",
     "jack_s_knight"
@@ -13733,7 +13305,7 @@
    "def": 1500
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "y_dragon_head",
     "z_metal_tank"
@@ -14085,7 +13657,7 @@
    "x_head_cannon"
   ],
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "x_head_cannon",
     "z_metal_tank"
@@ -14120,13 +13692,6 @@
    "x_head_cannon",
    "y_dragon_head"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "x_head_cannon",
-    "y_dragon_head"
-   ]
-  },
   "effect": {
    "handler": "EffectDestroyTarget",
    "can_target": "CanTargetXYDragonCannon",
@@ -14162,7 +13727,7 @@
    "y_dragon_head"
   ],
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "x_head_cannon",
     "y_dragon_head"
@@ -14198,14 +13763,6 @@
    "y_dragon_head",
    "z_metal_tank"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "x_head_cannon",
-    "y_dragon_head",
-    "z_metal_tank"
-   ]
-  },
   "effect": {
    "handler": "EffectDestroyTarget",
    "can_target": "CanTargetOpponentCards",
@@ -14237,7 +13794,7 @@
    "def": 1400
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "queen_s_knight",
     "jack_s_knight"
@@ -14267,7 +13824,7 @@
    "def": 1000
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "queen_s_knight",
     "king_s_knight"
@@ -14352,7 +13909,7 @@
    "def": 1500
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "pitch_dark_dragon"
    ]
@@ -14376,7 +13933,7 @@
    "dark_blade"
   ],
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "dark_blade"
    ]
@@ -14407,7 +13964,7 @@
    "def": 1500
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "zombie_tiger"
    ]
@@ -14438,7 +13995,7 @@
    "decayed_commander"
   ],
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "decayed_commander"
    ]
@@ -14487,7 +14044,7 @@
    "def": 1000
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "wicked_plant_token"
    ]
@@ -14518,7 +14075,7 @@
    "vampire_orchis"
   ],
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "vampire_orchis"
    ]
@@ -14706,7 +14263,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "people_running_about",
     "oppressed_people",
@@ -14780,13 +14337,6 @@
    "x_head_cannon",
    "z_metal_tank"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "x_head_cannon",
-    "z_metal_tank"
-   ]
-  },
   "effect": {
    "handler": "EffectDestroyTarget",
    "can_target": "CanTargetXZTankCannon",
@@ -14821,13 +14371,6 @@
    "y_dragon_head",
    "z_metal_tank"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "y_dragon_head",
-    "z_metal_tank"
-   ]
-  },
   "effect": {
    "handler": "EffectDestroyTarget",
    "can_target": "CanTargetYZTankDragon",
@@ -14862,13 +14405,6 @@
    "dark_magician",
    "buster_blader"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "dark_magician",
-    "buster_blader"
-   ]
-  },
   "effect": {
    "handler": "EffectNegateActivation",
    "condition": "ConditionSpellActivated",
@@ -14913,7 +14449,7 @@
    "def": 100
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "koitsu"
    ]
@@ -14982,7 +14518,7 @@
    "def": 1900
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "buster_blader"
    ]
@@ -15014,7 +14550,7 @@
    "def": 1700
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "dark_magician"
    ]
@@ -15313,7 +14849,7 @@
    "aitsu"
   ],
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "aitsu"
    ]
@@ -15406,7 +14942,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "buster_blader"
    ]
@@ -15502,7 +15038,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 6,
+   "kind": "any_of",
    "cards": [
     "dark_magician",
     "buster_blader"
@@ -15662,15 +15198,6 @@
    "dark_magician",
    "flame_swordsman"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "flame_swordsman",
-    "dark_magician",
-    "flame_manipulator",
-    "masaki_the_legendary_swordsman"
-   ]
-  },
   "effect": {
    "handler": "EffectSpecialSummonTarget",
    "condition": "ConditionDeckHasMatch",
@@ -15700,7 +15227,7 @@
    "def": 2000
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "dark_flare_knight"
    ]
@@ -15728,7 +15255,7 @@
    "def": 0
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "right_leg_of_the_forbidden_one",
     "left_leg_of_the_forbidden_one",
@@ -15882,7 +15409,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "right_leg_of_the_forbidden_one",
     "left_leg_of_the_forbidden_one",
@@ -15997,7 +15524,7 @@
    "def": 2100
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "dark_magician",
     "knight_s_title"
@@ -16027,7 +15554,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "dark_magician",
     "dark_magician_knight"
@@ -16052,7 +15579,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "dark_magician",
     "dark_magician_girl"
@@ -16538,7 +16065,7 @@
    "def": 100
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "pot_of_greed"
    ]
@@ -16852,7 +16379,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "ojama_green",
     "ojama_yellow",
@@ -16934,7 +16461,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 6,
+   "kind": "any_of",
    "cards": [
     "black_luster_soldier_envoy_of_the_beginning",
     "chaos_emperor_dragon_envoy_of_the_end"
@@ -17288,7 +16815,7 @@
    2
   ],
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "dark_magician",
     "dedication_through_light_and_darkness"
@@ -17487,11 +17014,8 @@
    "def": 1300
   },
   "related_cards": {
-   "kind": 6,
-   "cards": [
-    "umi",
-    "a_legendary_ocean"
-   ]
+   "kind": "any_of",
+   "same_name": "umi"
   },
   "subtypes": [
    "effect"
@@ -17512,11 +17036,8 @@
    "def": 1500
   },
   "related_cards": {
-   "kind": 6,
-   "cards": [
-    "umi",
-    "a_legendary_ocean"
-   ]
+   "kind": "any_of",
+   "same_name": "umi"
   },
   "effect": {
    "handler": "EffectLeviaDragonDaedalus",
@@ -17675,7 +17196,7 @@
    "type": "Quick-Play"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "dark_magician",
     "dark_magician_of_chaos"
@@ -18163,11 +17684,8 @@
    "def": 700
   },
   "related_cards": {
-   "kind": 6,
-   "cards": [
-    "umi",
-    "a_legendary_ocean"
-   ]
+   "kind": "any_of",
+   "same_name": "umi"
   },
   "subtypes": [
    "effect"
@@ -18286,7 +17804,7 @@
    "def": 2300
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "warrior_of_zera",
     "the_sanctuary_in_the_sky"
@@ -18333,7 +17851,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "blue_eyes_white_dragon"
    ]
@@ -18423,7 +17941,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "the_sanctuary_in_the_sky"
    ]
@@ -18699,7 +18217,7 @@
    "def": 2000
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "the_third_sarcophagus",
     "the_second_sarcophagus",
@@ -19005,7 +18523,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "dark_magician"
    ]
@@ -19027,7 +18545,7 @@
    "type": "Continuous"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "spirit_of_the_pharaoh",
     "the_second_sarcophagus",
@@ -19046,7 +18564,7 @@
    "type": "Continuous"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "spirit_of_the_pharaoh",
     "the_third_sarcophagus",
@@ -19065,7 +18583,7 @@
    "type": "Continuous"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "spirit_of_the_pharaoh",
     "the_third_sarcophagus",
@@ -19204,7 +18722,7 @@
    "def": 2500
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "pyramid_of_light"
    ]
@@ -19232,7 +18750,7 @@
    "def": 3000
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "pyramid_of_light"
    ]
@@ -19260,7 +18778,7 @@
    "def": 3000
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "andro_sphinx",
     "sphinx_teleia"
@@ -19369,7 +18887,7 @@
    "def": 500
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "red_eyes_b_dragon"
    ]
@@ -19606,14 +19124,6 @@
    "ojama_yellow",
    "ojama_black"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "ojama_green",
-    "ojama_yellow",
-    "ojama_black"
-   ]
-  },
   "effect": {
    "handler": "EffectOjamaKing",
    "condition": "ConditionOjamaKing",
@@ -19646,13 +19156,6 @@
    "big_koala",
    "des_kangaroo"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "big_koala",
-    "des_kangaroo"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -19677,13 +19180,6 @@
    "sangan",
    "witch_of_the_black_forest"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "sangan",
-    "witch_of_the_black_forest"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -19748,7 +19244,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "red_eyes_b_dragon"
    ]
@@ -19883,7 +19379,7 @@
    "def": 600
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "red_gadget_stronghold",
     "red_gadget",
@@ -19906,7 +19402,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "green_gadget",
     "red_gadget",
@@ -19933,7 +19429,7 @@
    "def": 1500
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "green_gadget",
     "red_gadget_stronghold",
@@ -19960,7 +19456,7 @@
    "def": 1200
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "green_gadget",
     "red_gadget_stronghold",
@@ -19983,7 +19479,7 @@
    "type": "Quick-Play"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "tricky"
    ]
@@ -20070,7 +19566,7 @@
    "def": 3000
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "the_creator_incarnate"
    ]
@@ -20102,7 +19598,7 @@
    "def": 1500
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "the_creator"
    ]
@@ -20399,7 +19895,7 @@
    "def": 1000
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "bokoichi_the_freightening_car"
    ]
@@ -20480,13 +19976,6 @@
    "dark_blade",
    "pitch_dark_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "dark_blade",
-    "pitch_dark_dragon"
-   ]
-  },
   "effect": {
    "handler": "EffectBanishOnBattleDamage",
    "flags": 1048576,
@@ -20520,14 +20009,6 @@
    "mokey_mokey",
    "mokey_mokey"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "mokey_mokey",
-    "mokey_mokey",
-    "mokey_mokey"
-   ]
-  },
   "effect": {
    "handler": "EffectMokeyMokeyKing",
    "flags": 16384,
@@ -20553,15 +20034,8 @@
    "type": "Field"
   },
   "related_cards": {
-   "kind": 6,
-   "cards": [
-    "harpie_lady",
-    "harpie_lady_sisters",
-    "cyber_harpie_lady",
-    "harpie_lady_1",
-    "harpie_lady_2",
-    "harpie_lady_3"
-   ]
+   "kind": "any_of",
+   "archetype": "harpie_lady"
   },
   "effect": {
    "handler": "EffectHarpiesHuntingGround",
@@ -20580,7 +20054,7 @@
    "type": "Continuous"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "mokey_mokey"
    ]
@@ -20967,7 +20441,7 @@
    "def": 2200
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "gearfried_the_iron_knight",
     "release_restraint"
@@ -21074,13 +20548,6 @@
    "barrel_dragon",
    "blowback_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "barrel_dragon",
-    "blowback_dragon"
-   ]
-  },
   "effect": {
    "handler": "EffectGatlingDragon",
    "can_target": "CanTargetAnyMonster",
@@ -21136,7 +20603,7 @@
    "type": "Continuous"
   },
   "related_cards": {
-   "kind": 6,
+   "kind": "any_of",
    "cards": [
     "gaia_the_dragon_champion",
     "gaia_the_fierce_knight",
@@ -21156,7 +20623,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "gearfried_the_iron_knight",
     "gearfried_the_swordmaster"
@@ -21368,7 +20835,7 @@
    "def": 2000
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "red_eyes_b_dragon"
    ]
@@ -21396,7 +20863,7 @@
    "def": 700
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "blue_eyes_white_dragon"
    ]
@@ -21699,7 +21166,7 @@
    "def": 1000
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "monk_fighter"
    ]
@@ -21805,7 +21272,7 @@
    "def": 0
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "batteryman_aa",
     "batteryman_aa"
@@ -21852,7 +21319,7 @@
    "def": "0"
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "skull_servant",
     "skull_servant",
@@ -21946,13 +21413,6 @@
    "elemental_hero_avian",
    "elemental_hero_burstinatrix"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "elemental_hero_avian",
-    "elemental_hero_burstinatrix"
-   ]
-  },
   "effect": "EffectOnBattleDestroy",
   "password_cost": 3000,
   "subtypes": [
@@ -21982,13 +21442,6 @@
    "elemental_hero_sparkman",
    "elemental_hero_clayman"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "elemental_hero_clayman",
-    "elemental_hero_sparkman"
-   ]
-  },
   "effect": {
    "handler": "EffectElementalHeroThunderGiant",
    "can_target": "CanTargetElementalHeroThunderGiant",
@@ -22018,11 +21471,8 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 6,
-   "cards": [
-    "batteryman_aa",
-    "batteryman_c"
-   ]
+   "kind": "any_of",
+   "archetype": "batteryman"
   },
   "effect": {
    "handler": "EffectReviveBound",
@@ -22042,7 +21492,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 6,
+   "kind": "any_of",
    "cards": [
     "chu_ske_the_mouse_fighter",
     "monk_fighter",
@@ -22095,7 +21545,7 @@
    "type": "Equip"
   },
   "related_cards": {
-   "kind": 6,
+   "kind": "any_of",
    "cards": [
     "chu_ske_the_mouse_fighter",
     "monk_fighter",
@@ -22136,7 +21586,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "mine_golem",
     "mine_golem",
@@ -22275,7 +21725,7 @@
    "def": 1600
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "levia_dragon_daedalus"
    ]
@@ -22494,13 +21944,6 @@
    "gyroid",
    "steamroid"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "gyroid",
-    "steamroid"
-   ]
-  },
   "traits": {
    "fusion_material_count": 2,
    "cannot_be_special_summoned": 1,
@@ -22531,12 +21974,6 @@
    "atk": "?",
    "def": "?"
   },
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "uforoid"
-   ]
-  },
   "password_cost": 3000,
   "subtypes": [
    "effect"
@@ -22566,13 +22003,6 @@
    "cyber_dragon",
    "cyber_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "cyber_dragon",
-    "cyber_dragon"
-   ]
-  },
   "password_cost": 10000,
   "subtypes": [
    "effect"
@@ -22602,14 +22032,6 @@
    "cyber_dragon",
    "cyber_dragon"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "cyber_dragon",
-    "cyber_dragon",
-    "cyber_dragon"
-   ]
-  },
   "password_cost": 10000,
   "subtypes": [
    "effect"
@@ -22663,7 +22085,7 @@
    "def": 200
   },
   "related_cards": {
-   "kind": 3,
+   "kind": "requirement",
    "cards": [
     "winged_kuriboh",
     "transcendent_wings"
@@ -22695,7 +22117,7 @@
    "type": "Quick-Play"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "winged_kuriboh",
     "winged_kuriboh_lv10"
@@ -22719,7 +22141,7 @@
    "type": "Quick-Play"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "elemental_hero_bubbleman"
    ]
@@ -22740,7 +22162,7 @@
    "type": "Equip"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "elemental_hero_sparkman"
    ]
@@ -22766,7 +22188,7 @@
    "def": 0
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "doitsu"
    ]
@@ -22898,7 +22320,7 @@
    "def": 2400
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "kozaky"
    ]
@@ -22926,7 +22348,7 @@
    "def": 0
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "protective_soul_ailin"
    ]
@@ -22953,7 +22375,7 @@
    "indomitable_fighter_lei_lei"
   ],
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "indomitable_fighter_lei_lei"
    ]
@@ -22990,7 +22412,7 @@
    "soitsu"
   ],
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "soitsu"
    ]
@@ -23114,7 +22536,7 @@
    "def": 0
   },
   "related_cards": {
-   "kind": 5,
+   "kind": "partner",
    "cards": [
     "batteryman_c",
     "batteryman_c"
@@ -23247,7 +22669,7 @@
    "type": "Normal"
   },
   "related_cards": {
-   "kind": 4,
+   "kind": "reference",
    "cards": [
     "des_frog",
     "des_frog",
@@ -23476,15 +22898,6 @@
    "elemental_hero_flame_wingman",
    "elemental_hero_sparkman"
   ],
-  "related_cards": {
-   "kind": 1,
-   "cards": [
-    "elemental_hero_avian",
-    "elemental_hero_burstinatrix",
-    "elemental_hero_sparkman",
-    "elemental_hero_flame_wingman"
-   ]
-  },
   "effect": "EffectOnBattleDestroy",
   "password_blocked": true,
   "subtypes": [
