@@ -27,24 +27,7 @@ F_08067E60:
     .word .L_case_2
     .word .L_case_3
     .word .L_case_4
-    ldrh	r4, [r1, #36]
-    lsr	r6, r0, #32
-    ldrh	r4, [r1, #36]
-    lsr	r6, r0, #32
-    ldrh	r4, [r1, #36]
-    lsr	r6, r0, #32
-    ldrh	r4, [r1, #36]
-    lsr	r6, r0, #32
-    ldrh	r4, [r1, #36]
-    lsr	r6, r0, #32
-    ldrh	r4, [r1, #36]
-    lsr	r6, r0, #32
-    ldrh	r4, [r6, #22]
-    lsr	r6, r0, #32
-    ldrh	r0, [r3, #28]
-    lsr	r6, r0, #32
-    ldrh	r0, [r2, #30]
-    lsr	r6, r0, #32
+    .word F_08068C8C, F_08068C8C, F_08068C8C, F_08068C8C, F_08068C8C, F_08068C8C, F_08067E60 + 0xC94, F_08067E60 + 0xD38, F_08067E60 + 0xD70
 .L_case:
     movs	r0, #2
     ldrb	r1, [r6, #0]

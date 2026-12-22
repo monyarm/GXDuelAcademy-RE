@@ -14,6 +14,7 @@ it reads GAS as C and joins the lines.
   python3 tools/asmfmt.py [--check] [FILE...]   (default: every tracked src/asm source)
 """
 
+import os
 import argparse
 import re
 import subprocess
@@ -27,7 +28,7 @@ STATEMENT = re.compile(r'^[ \t]+([.\w]+)(?:[ \t]+(.*))?$')
 def tracked_sources() -> list:
     out = subprocess.run(['git', 'ls-files', 'src/asm/*.S', 'src/asm/*.s', 'src/asm/*.inc'],
                          capture_output=True, text=True, check=True).stdout
-    return out.split()
+    return [f for f in out.split() if os.path.exists(f)]
 
 
 def macro_names(texts) -> set:

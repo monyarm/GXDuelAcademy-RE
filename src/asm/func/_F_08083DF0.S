@@ -165,8 +165,7 @@ F_08083DF0:
 .L_skip_4:
     movs	r0, #0
     b	.L_skip_5
-    bpl	.L_loop
-    lsr	r3, r3, #4
+    .word fx_exodia_attack_1
     .ltorg
 .L_case_5:
     .hword 0x8873

@@ -50,24 +50,15 @@ EventGraduation:
     .word .L_case
     .word .L_case_2
     .word .L_case_3
-    movs	r7, #132
-    lsr	r2, r1, #32
-    movs	r7, #200
-    lsr	r2, r1, #32
-    cmp	r0, #88
-    lsr	r2, r1, #32
-    cmp	r0, #136
-    lsr	r2, r1, #32
-    cmp	r0, #168
-    lsr	r2, r1, #32
-    cmp	r1, #28
-    lsr	r2, r1, #32
-    cmp	r1, #44
-    lsr	r2, r1, #32
-    cmp	r1, #62
-    lsr	r2, r1, #32
-    cmp	r1, #88
-    lsr	r2, r1, #32
+    .word F_080A2784
+    .word F_080A2784 + 0x44
+    .word F_080A2784 + 0xD4
+    .word F_080A2784 + 0x104
+    .word F_080A2784 + 0x124
+    .word F_080A2784 + 0x198
+    .word F_080A2784 + 0x1A8
+    .word F_080A2784 + 0x1BA
+    .word F_080A2784 + 0x1D4
 .L_case:
     ldrh	r0, [r5, #0]
     add	r0, #1

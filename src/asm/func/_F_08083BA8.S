@@ -231,8 +231,7 @@ F_08083BA8:
     str	r0, [r2, #0]
     b	.L_skip_4
     .hword 0x0000
-    b	.L_loop_5
-    lsr	r2, r3, #4
+    .word scene_exodia_charge
     .ltorg
 .L_case_7:
     .hword 0x4663

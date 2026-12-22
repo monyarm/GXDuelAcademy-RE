@@ -177,8 +177,7 @@ SelectTargetPetenTheDarkClown:
     lsl	r0, r0, #3
     add	r2, r2, r0
     b	.L_skip_8
-    strh	r0, [r2, #6]
-    lsr	r6, r0, #5
+    .word str_select_monster_in_the_list_to_special_su_3
     .ltorg
 .L_case_4:
     ldrb	r1, [r7, #0]

@@ -176,6 +176,5 @@ SelectTargetBlastJuggler:
     pop	{r1}
     bx	r1
     .hword 0x0000
-    str	r1, [sp, #104]
-    lsr	r6, r0, #5
+    .word str_select_monster_to_destroy
     .ltorg

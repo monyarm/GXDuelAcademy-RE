@@ -150,8 +150,7 @@ EffectDestinyBoard:
     bl	AskQuestion
     movs	r0, #127
     b	.L_skip_14
-    add	r1, sp, #968
-    lsr	r6, r0, #5
+    .word str_select_5_s_7_in_the_list_to_place_on_the
 .L_skip_5:
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31

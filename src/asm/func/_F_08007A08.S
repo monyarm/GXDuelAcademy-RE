@@ -398,8 +398,7 @@ F_08007A08:
     add	r2, r2, r3
     b	.L_skip_5
     .hword 0x0000
-    strh	r0, [r0, #26]
-    lsr	r5, r7, #5
+    .word demo_cyber_end_lines_10
     .ltorg
 .L_case_18:
     ldr	r0, =demo_cyber_end_lines   @ + 136: line 11 text

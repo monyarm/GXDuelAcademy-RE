@@ -155,8 +155,7 @@ SelectTargetEmergencyProvisions:
     lsl	r1, r1, #3
     add	r2, r2, r1
     b	.L_skip_9
-    add	r1, sp, #272
-    lsr	r6, r0, #5
+    .word str_select_monster_on_the_field_to_send_to_t + 0x36
     .ltorg
 .L_skip_7:
     ldr	r0, =str_will_you_send_another_card_to_the_gravey

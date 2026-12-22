@@ -104,8 +104,7 @@ EffectFusionSummon:
     movs	r0, #127
     b	.L_skip_6
     .hword 0x0000
-    ldrh	r4, [r7, #44]
-    lsr	r6, r0, #5
+    .word str_select_fusion_monster_in_the_list_to_spe
 .L_case_7:
     ldrb	r3, [r7, #0]
     lsl	r0, r3, #31
@@ -233,8 +232,7 @@ EffectFusionSummon:
     bl	AskQuestion
     movs	r0, #125
     b	.L_skip_6
-    ldrh	r2, [r6, #46]
-    lsr	r6, r0, #5
+    .word str_select_6_d_7_monsters_in_the_list_to_use
     .ltorg
 .L_case_5:
     movs	r0, #6

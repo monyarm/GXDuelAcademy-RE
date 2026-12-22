@@ -25,10 +25,10 @@
     "view_palettes": [{"at": "0x173427C", "colors": 96, "bank": 0}]},
   // Unreferenced trial-version (体験版) JP logo: a 30x20 map then its tiles,
   // between the title palettes and the island map; banks 6-8 as the title
-  // logos (palette shown from title_logo_en)
+  // logos (palette shown from title_logo_jp)
   "title_logo_trial": {"run": "title_logo_trial", "dir": "ui/title", "tiles": "0x173C2C0", "tiles_size": "0x2660", "first_tile": 1,
     "maps": [{"at": "0x173BE10", "width": 30, "rows": 20}],
-    "view_palettes": [{"at": "0x17341FC", "colors": 64, "bank": 6}]},
+    "view_palettes": [{"at": "0x173417C", "colors": 64, "bank": 6}]},
   // Final Countdown backdrop (_F_08082824; the maps are taller than the copies)
   "final_countdown": {"run": "final_countdown", "dir": "fx/final_countdown", "tiles": "0x11E10D8", "tiles_size": "0x7D80", "first_tile": 1,
     "maps": [{"at": "0x11E8E58", "width": 32, "rows": 64}, {"at": "0x11E9E58", "width": 32, "rows": 128},

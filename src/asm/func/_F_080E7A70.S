@@ -284,8 +284,7 @@ F_080E7A70:
     lsl	r0, r0, #1
     add	r3, r3, r0
     b	.L_skip_13
-    bx	r7
-    lsr	r7, r7, #5
+    .word debug_story_duels
     .ltorg
 .L_case_5:
     movs	r1, #129

@@ -63,8 +63,7 @@ F_08087838:
     strh	r0, [r4, #2]
     b	.L_loop
     .hword 0x0000
-    bls	.L_loop_2
-    lsr	r6, r7, #5
+    .word D_097ED9D4 + 0xC
     .ltorg
 .L_skip_2:
     movs	r0, #1
