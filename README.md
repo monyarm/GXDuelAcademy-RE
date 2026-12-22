@@ -14,9 +14,9 @@ ROM size : 33554432 bytes (32.00 MiB)
 Decoded  : 33554432 bytes (100.000% of ROM)
 Incbin'd : 0 bytes (0.000% of ROM) across 0 contiguous region(s)
 Raw data : 0 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: )
-Literals : 25542/33903 named (75.338%) in function pools/tables
-  placeholders: 3255 of the named are UnkRam_/unk_ field names awaiting review
-  address-like: 20923/20923 named (100.000%)
+Literals : 25629/34018 named (75.340%) in function pools/tables
+  placeholders: 3257 of the named are UnkRam_/unk_ field names awaiting review
+  address-like: 20972/20972 named (100.000%)
 C literals: 2 raw address constants in 2 src/c files (want a gba.h name or a symbol)
 Names    : RAM 28/235 (11.915%) (rest UnkRam_<ADDR>), struct fields 128/1356 (9.440%) (rest unk_<off>), C arguments 476/1133 (42.012%) (rest a<N>/arg<N>), C locals 877/1306 (67.152%) (rest v<N>/p<N>/temp_/var_)
 ```

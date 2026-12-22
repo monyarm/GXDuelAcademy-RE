@@ -31,7 +31,6 @@ EventShowCard:
     bne	.L_skip_2
     ldr	r0, =0x000018A7
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     ldrh	r0, [r2, #0]
@@ -51,7 +50,6 @@ EventShowCard:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -86,7 +84,6 @@ EventShowCard:
     lsl	r1, r1, #7
     bl	CallsFastClearMemory
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
     add	r0, r4, #0
@@ -114,10 +111,18 @@ EventShowCard:
     movs	r7, #0
     mov	r2, r9
     add	r2, #40
+.ifdef REGION_JP
+    str	r2, [sp, #8]
+.else
     str	r2, [sp, #24]
+.endif
     mov	r3, r9
     add	r3, #72
+.ifdef REGION_JP
+    str	r3, [sp, #12]
+.else
     str	r3, [sp, #8]
+.endif
     ldr	r1, =RoomState
     mov	r0, r9
     lsl	r6, r0, #16
@@ -408,7 +413,11 @@ EventShowCard:
     strh	r5, [r0, #10]
     movs	r2, #1
     add	sl, r2
+.ifdef REGION_JP
+    ldr	r0, [sp, #8]
+.else
     ldr	r0, [sp, #24]
+.endif
     mov	r1, r9
     movs	r2, #148
     bl	F_080A80D4
@@ -437,7 +446,11 @@ EventShowCard:
     strh	r5, [r0, #10]
     movs	r0, #1
     add	sl, r0
+.ifdef REGION_JP
+    ldr	r0, [sp, #12]
+.else
     ldr	r0, [sp, #8]
+.endif
     mov	r1, r9
     movs	r2, #152
     bl	F_080A80D4
@@ -483,7 +496,6 @@ EventShowCard:
     add	r0, #1
     strh	r0, [r7, #16]
     b	.L_F_080A3882
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     ldr	r0, =SaveData
@@ -537,11 +549,13 @@ EventShowCard:
     b	.L_F_080A3882
     .ltorg
 .L_case_7:
+.ifndef REGION_JP
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_11
+.endif
     ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
@@ -562,7 +576,11 @@ EventShowCard:
 .L_skip_11:
     ldr	r0, =UnkRam_0203B610
     ldr	r1, =str_acquired_2_5_s_7_7_card
+.ifdef REGION_JP
+    ldr	r3, =card_name_offsets
+.else
     ldr	r3, =card_name_offsets - 0x4
+.endif
     lsl	r2, r4, #2
     add	r2, r2, r3
     ldr	r2, [r2, #0]
@@ -614,7 +632,6 @@ EventShowCard:
     add	r0, #1
     strh	r0, [r6, #16]
     b	.L_F_080A3882
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_9:
     movs	r0, #0
@@ -634,7 +651,6 @@ EventShowCard:
     movs	r1, #90
     strh	r1, [r0, #18]
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_10:
     mov	r5, r9
@@ -674,18 +690,30 @@ EventShowCard:
     movs	r6, #0
     add	r5, r1, #0
     sub	r5, #40
+.ifdef REGION_JP
+    str	r5, [sp, #24]
+.else
     str	r5, [sp, #20]
+.endif
     movs	r0, #64
     neg	r0, r0
     add	r0, r0, r1
     mov	ip, r0
     add	r2, r1, #0
     sub	r2, #66
+.ifdef REGION_JP
+    str	r2, [sp, #16]
+.else
     str	r2, [sp, #12]
+.endif
     add	r7, r1, #0
     sub	r7, #72
     sub	r1, #50
+.ifdef REGION_JP
+    str	r1, [sp, #20]
+.else
     str	r1, [sp, #16]
+.endif
     mov	r8, r9
     movs	r3, #36
 .L_loop_6:
@@ -722,7 +750,11 @@ EventShowCard:
     movs	r6, #0
     movs	r1, #80
     mov	r8, r1
+.ifdef REGION_JP
+    ldr	r1, [sp, #24]
+.else
     ldr	r1, [sp, #20]
+.endif
     mov	r2, sl
     lsl	r0, r2, #2
     add	r5, r0, #0
@@ -789,7 +821,11 @@ EventShowCard:
     strh	r1, [r2, #0]
     ldr	r0, [r0, #0]
     mov	r6, sp
+.ifdef REGION_JP
+    ldrh	r6, [r6, #16]
+.else
     ldrh	r6, [r6, #12]
+.endif
     strh	r6, [r0, #2]
     movs	r0, #1
     add	sl, r0
@@ -801,7 +837,11 @@ EventShowCard:
     strh	r1, [r2, #0]
     ldr	r0, [r0, #0]
     mov	r2, sp
+.ifdef REGION_JP
+    ldrh	r2, [r2, #20]
+.else
     ldrh	r2, [r2, #16]
+.endif
     strh	r2, [r0, #2]
     movs	r5, #1
     add	sl, r5
@@ -813,7 +853,11 @@ EventShowCard:
     strh	r1, [r2, #0]
     ldr	r0, [r0, #0]
     mov	r1, sp
+.ifdef REGION_JP
+    ldrh	r1, [r1, #20]
+.else
     ldrh	r1, [r1, #16]
+.endif
     strh	r1, [r0, #2]
     add	sl, r5
     mov	r2, sl
@@ -824,7 +868,11 @@ EventShowCard:
     strh	r1, [r2, #0]
     ldr	r0, [r0, #0]
     mov	r5, sp
+.ifdef REGION_JP
+    ldrh	r5, [r5, #20]
+.else
     ldrh	r5, [r5, #16]
+.endif
     strh	r5, [r0, #2]
     movs	r6, #1
     add	sl, r6
@@ -852,7 +900,6 @@ EventShowCard:
     cmp	r4, sl
     bcc	.L_loop_9
     b	.L_F_080A3882
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
     movs	r0, #0
@@ -937,7 +984,6 @@ EventShowCard:
     add	r1, #1
     strh	r1, [r0, #16]
     b	.L_F_080A3882
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_11:
     ldr	r4, =RoomState

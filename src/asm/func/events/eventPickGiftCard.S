@@ -149,11 +149,13 @@ EventPickGiftCard:
     strh	r0, [r4, #0]
     b	.L_skip_6
 .L_case_9:
+.ifndef REGION_JP
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_11
+.endif
     ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
@@ -172,11 +174,14 @@ EventPickGiftCard:
     add	r0, r5, #0
     bl	ReplaceStringInTemplate2
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     ldr	r1, =text_4522
+.ifdef REGION_JP
+    ldr	r2, =card_name_offsets
+.else
     ldr	r2, =card_name_offsets - 0x4
+.endif
     movs	r3, #4
     ldrsh	r0, [r4, r3]
     lsl	r0, r0, #2
@@ -191,7 +196,6 @@ EventPickGiftCard:
     movs	r1, #12
     bl	F_0809DBA0
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_10:
     bl	F_0809DBB4
@@ -204,7 +208,6 @@ EventPickGiftCard:
     and	r0, r1
     strh	r0, [r2, #0]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     movs	r0, #128

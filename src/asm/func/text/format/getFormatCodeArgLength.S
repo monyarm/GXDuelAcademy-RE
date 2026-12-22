@@ -2,6 +2,7 @@
 .thumb
 GetFormatCodeArgLength:
     ldrb	r1, [r0, #1]
+.ifndef REGION_JP
     ldrb	r2, [r0, #0]
     cmp	r2, #64
     bne	.L_skip
@@ -12,6 +13,7 @@ GetFormatCodeArgLength:
 .L_case:
     movs	r0, #2
     b	.L_return
+.endif
 .L_skip:
     ldrb	r0, [r0, #0]
     cmp	r0, #36
@@ -30,10 +32,13 @@ GetFormatCodeArgLength:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
+.ifdef REGION_JP
+    .word .L_jp
+.else
     .word .L_case
+.endif
     .word .L_case_2
     .word .L_case_2
     .word .L_case_2
@@ -73,7 +78,11 @@ GetFormatCodeArgLength:
     .word .L_case_2
     .word .L_case_2
     .word .L_case_2
+.ifdef REGION_JP
+    .word .L_jp
+.else
     .word .L_case
+.endif
     .word .L_case_2
     .word .L_case_2
     .word .L_case_2
@@ -86,7 +95,11 @@ GetFormatCodeArgLength:
     .word .L_case_2
     .word .L_case_2
     .word .L_case_2
+.ifdef REGION_JP
+    .word .L_jp
+.else
     .word .L_case
+.endif
     .word .L_case_2
     .word .L_case_2
     .word .L_case_2
@@ -113,7 +126,11 @@ GetFormatCodeArgLength:
     .word .L_case_2
     .word .L_case_2
     .word .L_case_4
+.ifdef REGION_JP
+    .word .L_jp
+.else
     .word .L_case
+.endif
     .word .L_case_2
     .word .L_case_2
     .word .L_case_2
@@ -131,6 +148,11 @@ GetFormatCodeArgLength:
 .L_case_3:
     movs	r0, #3
     b	.L_return
+.L_jp:
+.ifdef REGION_JP
+    movs	r0, #2
+    b	.L_return
+.endif
 .L_case_2:
     movs	r0, #1
 .L_return:

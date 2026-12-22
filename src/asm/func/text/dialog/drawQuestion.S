@@ -30,7 +30,6 @@ DrawQuestion:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -95,7 +94,6 @@ DrawQuestion:
     add	r1, r7, #1
     ldr	r3, =0x00000401
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     ldr	r4, =PromptState
@@ -190,7 +188,6 @@ DrawQuestion:
     movs	r3, #2
     bl	F_080E3DA8
     b	.L_case_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     ldr	r4, =PromptState
@@ -413,14 +410,26 @@ DrawQuestion:
     movs	r1, #2
     bl	F_080DEE70
     ldr	r2, =TextState
+.ifdef REGION_JP
+    ldr	r0, =SaveData
+    movs	r1, #7
+    ldrb	r0, [r0, #0]
+    and	r1, r0
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
     eor	r1, r0
+.endif
     neg	r1, r1
     lsr	r1, r1, #31
+.ifdef REGION_JP
+    movs	r0, #2
+    neg	r0, r0
+.else
     sub	r0, #76
+.endif
     ldrb	r3, [r2, #8]
     and	r0, r3
     orr	r0, r1
@@ -461,14 +470,26 @@ DrawQuestion:
     movs	r1, #2
     bl	F_080DEE70
     ldr	r2, =TextState
+.ifdef REGION_JP
+    ldr	r0, =SaveData
+    movs	r1, #7
+    ldrb	r0, [r0, #0]
+    and	r1, r0
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
     eor	r1, r0
+.endif
     neg	r1, r1
     lsr	r1, r1, #31
+.ifdef REGION_JP
+    movs	r0, #2
+    neg	r0, r0
+.else
     sub	r0, #76
+.endif
     ldrb	r3, [r2, #8]
     and	r0, r3
     orr	r0, r1

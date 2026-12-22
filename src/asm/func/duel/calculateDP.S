@@ -16,17 +16,31 @@ CalculateDP:
     movs	DP_WORK, #0
     movs	r0, #0
     bl	F_08089794
+.ifdef REGION_JP
+    ldr	r0, =SysState
+    mov	r8, r0
+    ldr	r0, =0x0000020A
+.else
     ldr	r0, [pc, #144]
     mov	r8, r0
     ldr	r0, [pc, #144]
+.endif
     add	r0, r8
     ldrh	r0, [r0, #0]
     cmp	r0, #64
+.ifdef REGION_JP
+    bne	.L_jp
+    ldr	r0, =Duelist
+    ldr	r7, [r0, #0]
+    ldr	r5, =0x00002007
+    ldr	r4, =str_remaining_lp
+.else
     bne	.L_MainBranch
     ldr	r0, [pc, #136]
     ldr	DP_REWARD, [r0, #0]
     ldr	DP_WORK, [pc, #136]
     ldr	r4, [pc, #140]
+.endif
     movs	r0, #10
     movs	r1, #2
     add	r2, r5, #0
@@ -49,8 +63,13 @@ CalculateDP:
     bl	F_080E089C
     bl	F_080897FC
     bl	F_08089850
+.ifdef REGION_JP
+    ldr	r2, =0x00002001
+    ldr	r1, =0xFFFFFE44
+.else
     ldr	r2, [pc, #84]
     ldr	r1, [pc, #88]
+.endif
     add	r4, r4, r1
     movs	r0, #2
     movs	r1, #8
@@ -77,6 +96,12 @@ CalculateDP:
     movs	r0, #28
     b	.L_MainExit
     @ literal pool/table at 0x08AFE2
+.ifdef REGION_JP
+    .ltorg
+.L_jp:
+    ldr	r2, =0x00002007
+    ldr	r4, =str_victory_conditions_2
+.else
     .hword 0x0000
     .word SysState
     .word 0x0000020A
@@ -88,6 +113,7 @@ CalculateDP:
 .L_MainBranch:
     ldr	r2, [pc, #52]
     ldr	r4, [pc, #56]
+.endif
     movs	r0, #10
     movs	r1, #2
     add	r3, r4, #0
@@ -98,7 +124,11 @@ CalculateDP:
     add	r3, r4, #0
     bl	F_080E03B8
     movs	r6, #14
+.ifdef REGION_JP
+    ldr	r0, =0x00000209
+.else
     ldr	r0, [pc, #32]
+.endif
     add	r0, r8
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -107,11 +137,26 @@ CalculateDP:
     cmp	r0, #4
     bhi	.L_RewardContinue
     lsl	r0, r0, #2
+.ifdef REGION_JP
+    ldr	r1, =.L_jp_2
+.else
     ldr	r1, [pc, #20]
+.endif
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
     @ literal pool/table at 0x08B036
+.ifdef REGION_JP
+    .ltorg
+.L_jp_2:
+    .word .L_jp_3
+    .word .L_jp_4
+    .word .L_jp_5
+    .word .L_jp_6
+    .word .L_jp_7
+.L_jp_3:
+    ldr	r3, =str_your_opponent_has_0_lp
+.else
     .hword 0x0000
     .word 0x00002007
     .word str_victory_conditions_2
@@ -125,6 +170,7 @@ CalculateDP:
     .word CalculateDP + 0x17C
 .L_Case30:
     ldr	r3, [pc, #12]
+.endif
     movs	r0, #30
     add	r1, r6, #0
     movs	r2, #7
@@ -132,9 +178,15 @@ CalculateDP:
     add	r7, #100
     b	.L_RewardContinue
     @ literal pool/table at 0x08B06C
+.ifdef REGION_JP
+    .ltorg
+.L_jp_4:
+    ldr	r3, =str_your_opponent_s_deck_is_empty
+.else
     .word str_your_opponent_has_0_lp
 .L_Case30Alt:
     ldr	r3, [pc, #16]
+.endif
     movs	r0, #30
     add	r1, r6, #0
     movs	r2, #7
@@ -143,10 +195,16 @@ CalculateDP:
     lsl	r2, r2, #1
     b	.L_RewardScale
     @ literal pool/table at 0x08B082
+.ifdef REGION_JP
+    .ltorg
+.L_jp_5:
+    ldr	r0, =0x00000FBB
+.else
     .hword 0x0000
     .word str_your_opponent_s_deck_is_empty
 .L_CaseRandom:
     ldr	r0, [pc, #16]
+.endif
     bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r5, r0, #16
@@ -155,21 +213,37 @@ CalculateDP:
     add	r7, r7, r0
     b	.L_RewardContinue
     @ literal pool/table at 0x08B09A
+.ifdef REGION_JP
+    .ltorg
+.L_jp_6:
+    ldr	r0, =0x00001468
+.else
     .hword 0x0000
     .word 0x00000FBB
 .L_CaseBonus:
     ldr	r0, [pc, #12]
+.endif
     bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r5, r0, #16
+.ifdef REGION_JP
+    ldr	r1, =0x00000BB8
+.else
     ldr	r1, [pc, #8]
+.endif
     add	r7, r7, r1
     b	.L_RewardContinue
     @ literal pool/table at 0x08B0B0
+.ifdef REGION_JP
+    .ltorg
+.L_jp_7:
+    ldr	r0, =0x0000169C
+.else
     .word 0x00001468
     .word 0x00000BB8
 .L_CaseScaled:
     ldr	r0, [pc, #52]
+.endif
     bl	CardIdToNumber
     lsl	r0, r0, #16
     lsr	r5, r0, #16
@@ -180,21 +254,42 @@ CalculateDP:
 .L_RewardContinue:
     cmp	r5, #0
     beq	.L_StatUpdate
+.ifdef REGION_JP
+    ldr	r0, =rom_game_code + 0x2
+.else
     ldr	r0, [pc, #36]
+.endif
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
+.ifdef REGION_JP
+    bne	.L_jp_8
+    ldr	r1, =SaveData
+.else
     bne	.L_EventText
     ldr	r1, [pc, #32]
+.endif
     movs	r0, #1
     ldrb	r1, [r1, #1]
     and	r0, r1
     cmp	r0, #0
+.ifdef REGION_JP
+    beq	.L_jp_8
+    ldr	r1, =card_name_offsets_jp
+.else
     beq	.L_EventText
     ldr	r1, [pc, #24]
+.endif
     lsl	r0, r5, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]
+.ifdef REGION_JP
+    ldr	r0, =card_names_jp
+    b	.L_EventTextApply
+    .ltorg
+.L_jp_8:
+    ldr	r1, =card_name_offsets
+.else
     ldr	r0, [pc, #20]
     b	.L_EventTextApply
     @ literal pool/table at 0x08B0EE
@@ -206,10 +301,15 @@ CalculateDP:
     .word card_names_jp
 .L_EventText:
     ldr	r1, [pc, #552]
+.endif
     lsl	r0, r5, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]
+.ifdef REGION_JP
+    ldr	r0, =card_names
+.else
     ldr	r0, [pc, #548]
+.endif
 .L_EventTextApply:
     add	r3, r1, r0
     movs	r0, #30
@@ -217,7 +317,11 @@ CalculateDP:
     movs	r2, #7
     bl	F_080E03B8
 .L_StatUpdate:
+.ifdef REGION_JP
+    ldr	r0, =0x00002007
+.else
     ldr	r0, [pc, #540]
+.endif
     mov	r9, r0
     movs	r0, #206
     add	r1, r6, #0
@@ -230,9 +334,15 @@ CalculateDP:
     add	r3, r7, #0
     bl	F_080E089C
     add	r6, #14
+.ifdef REGION_JP
+    ldr	r1, =Duelist
+    mov	sl, r1
+    ldr	r2, =0x00002B10
+.else
     ldr	r1, [pc, #512]
     mov	sl, r1
     ldr	r2, [pc, #512]
+.endif
     add	r2, sl
     mov	r8, r2
     ldr	r0, [r2, #0]
@@ -242,7 +352,11 @@ CalculateDP:
     bl	__udivsi3
     add	r4, r0, #0
     add	r7, r7, r4
+.ifdef REGION_JP
+    ldr	r5, =str_total_damage_dealt_to_opponent
+.else
     ldr	r5, [pc, #496]
+.endif
     movs	r0, #10
     add	r1, r6, #0
     mov	r2, r9
@@ -271,7 +385,11 @@ CalculateDP:
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r4, r1, r0
+.ifdef REGION_JP
+    ldr	r3, =str_item_16
+.else
     ldr	r3, [pc, #432]
+.endif
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #7
@@ -291,7 +409,11 @@ CalculateDP:
     bl	F_080E089C
     add	r6, #14
 .L_StatLoopNext:
+.ifdef REGION_JP
+    ldr	r2, =0x00002B14
+.else
     ldr	r2, [pc, #392]
+.endif
     add	r2, sl
     mov	r8, r2
     ldr	r0, [r2, #0]
@@ -301,7 +423,11 @@ CalculateDP:
     bl	__udivsi3
     add	r4, r0, #0
     add	r7, r7, r4
+.ifdef REGION_JP
+    ldr	r5, =str_total_damage_dealt_in_battle
+.else
     ldr	r5, [pc, #372]
+.endif
     movs	r0, #10
     add	r1, r6, #0
     mov	r2, r9
@@ -330,7 +456,11 @@ CalculateDP:
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r4, r1, r0
+.ifdef REGION_JP
+    ldr	r3, =str_item_16
+.else
     ldr	r3, [pc, #296]
+.endif
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #7
@@ -350,7 +480,11 @@ CalculateDP:
     bl	F_080E089C
     add	r6, #14
 .L_EventNext:
+.ifdef REGION_JP
+    ldr	r2, =0x00002B1A
+.else
     ldr	r2, [pc, #264]
+.endif
     add	r2, sl
     mov	r8, r2
     ldrh	r0, [r2, #0]
@@ -360,7 +494,11 @@ CalculateDP:
     ldrh	r1, [r2, #0]
     add	r5, r1, #0
     mul	r5, r0
+.ifdef REGION_JP
+    ldr	r4, =str_of_monsters_destroyed_in_battle
+.else
     ldr	r4, [pc, #248]
+.endif
     movs	r0, #10
     add	r1, r6, #0
     mov	r2, r9
@@ -389,7 +527,11 @@ CalculateDP:
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     sub	r4, r1, r0
+.ifdef REGION_JP
+    ldr	r3, =str_item_16
+.else
     ldr	r3, [pc, #164]
+.endif
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #7
@@ -410,7 +552,11 @@ CalculateDP:
     add	r6, #14
     add	r7, r7, r5
 .L_EventDone:
+.ifdef REGION_JP
+    ldr	r4, =0x0000562C
+.else
     ldr	r4, [pc, #140]
+.endif
     add	r4, sl
     ldrh	r0, [r4, #0]
     sub	r0, #6
@@ -420,7 +566,11 @@ CalculateDP:
     bhi	.L_StatIncrease
     b	.L_MainContinue
 .L_StatIncrease:
+.ifdef REGION_JP
+    ldr	r5, =str_of_turns
+.else
     ldr	r5, [pc, #124]
+.endif
     movs	r0, #10
     add	r1, r6, #0
     mov	r2, r9
@@ -433,7 +583,11 @@ CalculateDP:
     bl	F_080E03B8
     ldrh	r3, [r4, #0]
     add	r3, #1
+.ifdef REGION_JP
+    ldr	r0, =0x000003E7
+.else
     ldr	r0, [pc, #100]
+.endif
     cmp	r3, r0
     ble	.L_ClampStat
     add	r3, r0, #0
@@ -453,11 +607,29 @@ CalculateDP:
     cmp	r0, #9
     bhi	.L_Case40
     lsl	r0, r0, #2
+.ifdef REGION_JP
+    ldr	r1, =.L_jp_9
+.else
     ldr	r1, [pc, #60]
+.endif
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
     @ literal pool/table at 0x08B330
+.ifdef REGION_JP
+    .ltorg
+.L_jp_9:
+    .word .L_Case0
+    .word .L_Case0
+    .word .L_Case1
+    .word .L_Case1
+    .word .L_Case2
+    .word .L_Case2
+    .word .L_Case2
+    .word .L_Case2
+    .word .L_Case2
+    .word .L_Case2
+.else
     .word card_name_offsets - 0x4
     .word card_names
     .word 0x00002007
@@ -485,13 +657,23 @@ CalculateDP:
     .word CalculateDP + 0x48C
     .word CalculateDP + 0x48C
     .word CalculateDP + 0x48C
+.endif
 .L_Case0:
     lsl	r0, r7, #2
     add	r0, r0, r7
     lsl	r7, r0, #1
+.ifdef REGION_JP
+    ldr	r1, =str_victory_conditions_2 + 0xa
+.else
     ldr	r1, [pc, #12]
+.endif
     mov	r0, sp
     bl	StrCopy
+.ifdef REGION_JP
+    ldr	r1, =str_item_16 + 0x4
+    b	.L_EventTextDone
+    .ltorg
+.else
     ldr	r1, [pc, #8]
     b	.L_EventTextDone
     @ literal pool/table at 0x08B3A6
@@ -499,24 +681,43 @@ CalculateDP:
     .word str_mid_duel_progress - 0xA
     ldr	r0, [r0, #116]
     lsr	r5, r7, #5
+.endif
 .L_Case1:
     lsl	r0, r7, #2
     add	r7, r0, r7
+.ifdef REGION_JP
+    ldr	r1, =str_victory_conditions_2 + 0xa
+.else
     ldr	r1, [pc, #8]
+.endif
     mov	r0, sp
     bl	StrCopy
+.ifdef REGION_JP
+    ldr	r1, =str_item_16 + 0xc
+    b	.L_EventTextDone
+    .ltorg
+.else
     ldr	r1, [pc, #4]
     b	.L_EventTextDone
     @ literal pool/table at 0x08B3C0
     .word str_mid_duel_progress - 0xA
     ldr	r0, [r1, #116]
     lsr	r5, r7, #5
+.endif
 .L_Case2:
     lsl	r7, r7, #1
+.ifdef REGION_JP
+    ldr	r1, =str_victory_conditions_2 + 0xa
+.else
     ldr	r1, [pc, #56]
+.endif
     mov	r0, sp
     bl	StrCopy
+.ifdef REGION_JP
+    ldr	r1, =str_item_16 + 0x14
+.else
     ldr	r1, [pc, #52]
+.endif
 .L_EventTextDone:
     mov	r0, sp
     bl	StrCat
@@ -524,7 +725,11 @@ CalculateDP:
     bl	GetTextWidth
     movs	r4, #216
     sub	r0, r4, r0
+.ifdef REGION_JP
+    ldr	r2, =0x00002007
+.else
     ldr	r2, [pc, #36]
+.endif
     add	r1, r6, #0
     mov	r3, sp
     bl	F_080E03B8
@@ -538,15 +743,23 @@ CalculateDP:
     bl	F_080E03B8
     b	.L_StatAdvance
     @ literal pool/table at 0x08B404
+.ifdef REGION_JP
+    .ltorg
+.else
     .word str_mid_duel_progress - 0xA
     .word table_17D6F60 - 0x10
     .word 0x00002007
+.endif
 .L_Case40:
     cmp	r0, #40
     bls	.L_StatAdvance
     lsr	r7, r7, #1
     add	r1, r5, #0
+.ifdef REGION_JP
+    add	r1, #90
+.else
     add	r1, #130
+.endif
     mov	r0, sp
     bl	StrCopy
     ldr	r1, [pc, #132]

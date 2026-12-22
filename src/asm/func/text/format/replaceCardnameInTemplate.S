@@ -70,7 +70,6 @@ ReplaceCardnameInTemplate:
     ldr	r1, =type_ptr_table_main + 0x64
     lsl	r0, r4, #2
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     add	r0, r4, #0
@@ -83,14 +82,15 @@ ReplaceCardnameInTemplate:
     add	r0, r0, r1
     ldr	r5, [r0, #0]
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
+.ifndef REGION_JP
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_14
+.endif
     ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
@@ -112,7 +112,11 @@ ReplaceCardnameInTemplate:
     lsl	r0, r4, #16
     lsr	r0, r0, #16
     bl	CardIdToNumber
+.ifdef REGION_JP
+    ldr	r1, =card_name_offsets
+.else
     ldr	r1, =card_name_offsets - 0x4
+.endif
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1
@@ -170,11 +174,13 @@ ReplaceCardnameInTemplate:
     movs	r1, #2
     add	r8, r1
 .L_skip_17:
+.ifndef REGION_JP
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_18
+.endif
     ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
@@ -191,13 +197,16 @@ ReplaceCardnameInTemplate:
     ldr	r1, [r0, #0]
     ldr	r0, =card_names_jp
     b	.L_skip_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
     lsl	r0, r4, #16
     lsr	r0, r0, #16
     bl	CardIdToNumber
+.ifdef REGION_JP
+    ldr	r1, =card_name_offsets
+.else
     ldr	r1, =card_name_offsets - 0x4
+.endif
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1
@@ -231,7 +240,6 @@ ReplaceCardnameInTemplate:
     movs	r1, #2
     add	r8, r1
     b	.L_skip
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     strb	r0, [r6, #0]

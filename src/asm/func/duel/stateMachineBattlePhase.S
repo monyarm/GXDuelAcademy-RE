@@ -40,6 +40,16 @@ StateMachineBattlePhase:
     .word .L_case_5
 .L_pool_4:
     .word .L_case_2
+.ifdef REGION_JP
+    .word .L_case_2
+    .word .L_case_2
+    .word .L_case_2
+    .word .L_case_2
+    .word .L_case_2
+    .word .L_case_2
+    .word .L_jp
+    .word .L_jp_2
+.else
     ldr	r7, .L_pool_13
     lsr	r6, r0, #32
     ldr	r7, .L_pool_14
@@ -56,6 +66,7 @@ StateMachineBattlePhase:
     lsr	r6, r0, #32
     ldr	r6, .L_pool_57
     lsr	r6, r0, #32
+.endif
 .L_case:
     movs	r0, #23
     bl	QueueAction
@@ -66,6 +77,16 @@ StateMachineBattlePhase:
     ldr	r3, [r2, #0]
     lsl	r1, r3, #9
 .L_pool_5:
+.ifdef REGION_JP
+    lsr	r1, r1, #24
+    add	r1, #1
+    movs	r0, #255
+    and	r1, r0
+    lsl	r1, r1, #15
+    ldr	r0, .L_pool_11
+    and	r0, r3
+    b	.L_skip_2
+.else
     .word 0x31010E09
 .L_pool_6:
     .word 0x400120FF
@@ -73,6 +94,7 @@ StateMachineBattlePhase:
     .word 0x480303C9
 .L_pool_8:
     .word 0xE1684018
+.endif
 .L_pool_9:
     .word Duelist
 .L_pool_10:
@@ -80,16 +102,42 @@ StateMachineBattlePhase:
 .L_pool_11:
     .word 0xFF807FFF
 .L_case_3:
+.ifdef REGION_JP
+    movs	r0, #0
+    bl	F_08061E2C
+    cmp	r0, #0
+    beq	.L_jp_3
+.else
     .word 0xF7FD2000
 .L_pool_12:
     .word 0x2800F8AD
     .hword 0xD032   @ beq.n	0x8064d3c
+.endif
     ldr	r4, .L_pool_20
     ldr	r5, .L_pool_21
     add	r0, r4, r5
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
     cmp	r0, #0
+.ifdef REGION_JP
+    blt	.L_jp_3
+    ldr	r2, .L_jp_4
+    ldr	r1, .L_jp_5
+    movs	r0, #130
+    lsl	r0, r0, #2
+    add	r1, r1, r0
+    movs	r0, #7
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #3
+    bne	.L_jp_6
+    add	r2, #24
+.L_jp_6:
+    ldr	r0, .L_jp_7
+    ldr	r3, .L_jp_8
+    add	r1, r0, r3
+    ldr	r5, .L_jp_9
+.else
     .hword 0xDB2B   @ blt.n	0x8064d3c
 .L_pool_13:
     .word 0x490F4A0E
@@ -106,12 +154,18 @@ StateMachineBattlePhase:
     ldr	r3, .L_pool_22
     add	r1, r0, r3
     ldr	r5, .L_pool_23
+.endif
     add	r3, r0, r5
     bl	AskMultiple
     ldr	r0, .L_pool_24
     add	r2, r4, r0
 .L_pool_19:
+.ifdef REGION_JP
+    ldr	r0, [r2, #0]
+    ldr	r1, .L_jp_10
+.else
     .word 0x490A6810
+.endif
     and	r0, r1
     movs	r1, #160
     lsl	r1, r1, #12
@@ -120,6 +174,18 @@ StateMachineBattlePhase:
     .word Duelist
 .L_pool_21:
     .word 0x00002AA6
+.L_jp_4:
+.ifdef REGION_JP
+    .word str_end_turn
+.L_jp_5:
+    .word SysState
+.L_jp_7:
+    .word str_start_over + 0x12
+.L_jp_8:
+    .word 0x00000CFE
+.L_jp_9:
+    .word 0x00000D4A
+.else
     .hword 0xB166   @ cbz	r6, 0x8064d3c
     lsr	r6, r0, #5
     lsl	r0, r0, #1
@@ -130,10 +196,18 @@ StateMachineBattlePhase:
     .word 0x00000D2E
 .L_pool_23:
     .word 0x00000D76
+.endif
 .L_pool_24:
     .word 0x00005634
+.L_jp_10:
+.ifdef REGION_JP
+    .word 0xFF807FFF
+.L_jp_3:
+    ldr	r1, .L_jp_11
+.else
     ldrb	r7, [r7, #31]
     .hword 0xFF80, 0x4906   @ @	<UNDEFINED> instruction: 0xff804906
+.endif
     movs	r2, #130
     lsl	r2, r2, #2
     add	r1, r1, r2
@@ -146,8 +220,13 @@ StateMachineBattlePhase:
     bl	AskYesOrNoQuestion
     b	.L_skip_5
     .hword 0x0000
+.L_jp_11:
+.ifdef REGION_JP
+    .word SysState
+.else
     lsl	r0, r0, #1
     lsl	r0, r0, #12
+.endif
 .L_pool_25:
     .word str_will_you_surrender
 .L_skip_4:
@@ -176,7 +255,11 @@ StateMachineBattlePhase:
 .L_pool_29:
     .word 0xFF807FFF
 .L_case_4:
+.ifdef REGION_JP
+    ldr	r0, .L_jp_12
+.else
     .hword 0x480C
+.endif
     ldr	r5, .L_pool_30
     add	r0, r0, r5
     ldrh	r0, [r0, #0]
@@ -201,8 +284,13 @@ StateMachineBattlePhase:
     movs	r1, #128
     lsl	r1, r1, #8
     b	.L_skip_2
+.L_jp_12:
+.ifdef REGION_JP
+    .word PromptState
+.else
     ldrb	r0, [r2, #3]
     lsl	r2, r0, #8
+.endif
 .L_pool_30:
     .word 0x00000816
 .L_pool_31:
@@ -233,7 +321,11 @@ StateMachineBattlePhase:
 .L_pool_36:
     .word 0xFF807FFF
 .L_case_5:
+.ifdef REGION_JP
+    ldr	r1, .L_jp_13
+.else
     .hword 0x4905
+.endif
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -244,8 +336,14 @@ StateMachineBattlePhase:
     bl	QueueActionParam
     b	.L_skip_8
     .hword 0x0000
+.L_jp_13:
+.ifdef REGION_JP
+    .word 0x00002AA6
+.else
     cmp	r2, #166
     .hword 0x0000
+.endif
+.L_jp:
     ldr	r0, .L_pool_37
     ldr	r2, .L_pool_38
     add	r0, r0, r2
@@ -271,7 +369,11 @@ StateMachineBattlePhase:
 .L_pool_40:
     .word 0xFF807FFF
 .L_skip_9:
+.ifdef REGION_JP
+    ldr	r5, .L_jp_14
+.else
     ldr	r5, [pc, #56]
+.endif
     add	r1, r4, r5
     movs	r0, #127
     ldrb	r2, [r1, #0]
@@ -300,14 +402,23 @@ StateMachineBattlePhase:
     movs	r2, #0
     bl	TriggerCardEffectEvent
     b	.L_skip_11
+.L_jp_14:
+.ifdef REGION_JP
+    .word 0x0000563B
+.else
     ldrsb	r3, [r7, r0]
     .hword 0x0000   @ pad to 4-byte boundary before the pool
+.endif
 .L_pool_41:
     .word 0x00005630
 .L_pool_42:
     .word 0xFF807FFF
 .L_skip_10:
+.ifdef REGION_JP
+    ldr	r1, .L_jp_15
+.else
     ldr	r1, [pc, #48]
+.endif
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -323,24 +434,45 @@ StateMachineBattlePhase:
     movs	r2, #0
     bl	TriggerCardEffectEvent
     ldr	r2, .L_pool_44
+.ifdef REGION_JP
+    ldr	r1, .L_jp_16
+    add	r2, r2, r1
+    ldr	r0, [r2, #0]
+.else
     .hword 0x4906   @ ldr	r1, [pc, #24]	@ (0x8064ed0)
 .L_pool_43:
     .word 0x68101852
+.endif
     ldr	r1, .L_pool_45
     and	r0, r1
     movs	r1, #192
     lsl	r1, r1, #11
     b	.L_skip_2
     .hword 0x0000
+.L_jp_15:
+.ifdef REGION_JP
+    .word SysState
+.else
     lsl	r0, r0, #1
     lsl	r0, r0, #12
+.endif
 .L_pool_44:
     .word Duelist
+.L_jp_16:
+.ifdef REGION_JP
+    .word 0x00005634
+.else
     ldrsb	r4, [r6, r0]
     .hword 0x0000   @ pad to 4-byte boundary before the pool
+.endif
 .L_pool_45:
     .word 0xFF807FFF
+.L_jp_2:
+.ifdef REGION_JP
+    movs	r0, #0
+.else
     .hword 0x2000
+.endif
     bl	F_08063D04
     cmp	r0, #0
     beq	.L_skip_11
@@ -450,7 +582,11 @@ StateMachineBattlePhase:
 .L_pool_56:
     .word 0xFF807FFF
 F_08064FA8:
+.ifdef REGION_JP
+    push	{r4, r5, r6, r7, lr}
+.else
     .hword 0xB5F0
+.endif
     mov	r7, sl
     mov	r6, r9
     mov	r5, r8
@@ -495,7 +631,12 @@ F_08064FA8:
     mov	r9, r0
     add	r3, #60
 .L_pool_57:
+.ifdef REGION_JP
+    ldrb	r4, [r3, #0]
+    ldr	r0, .L_jp_17
+.else
     .word 0x4811781C
+.endif
     lsr	r2, r2, #16
     add	r2, r2, r0
     ldrh	r1, [r2, #0]
@@ -535,8 +676,13 @@ F_08064FA8:
     .word Duelist
 .L_pool_59:
     .word 0x00002B08
+.L_jp_17:
+.ifdef REGION_JP
+    .word card_number_to_id
+.else
     strh	r4, [r4, #48]
     lsr	r2, r7, #1
+.endif
 .L_pool_60:
     .word 0x00001494
 .L_skip_24:

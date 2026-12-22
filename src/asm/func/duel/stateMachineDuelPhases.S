@@ -86,10 +86,13 @@ StateMachineDuelPhases:
 .L_loop:
     movs	r0, #0
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
+.ifdef REGION_JP
+    mov	r1, r8
+.else
     .hword 0x4641
+.endif
     cmp	r1, #0
     beq	.L_skip_3
     b	.L_skip_4
@@ -135,7 +138,6 @@ StateMachineDuelPhases:
     ldrh	r3, [r1, #0]
     and	r0, r3
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r1, =UnkRam_02019EE0
@@ -153,7 +155,11 @@ StateMachineDuelPhases:
     and	r0, r1
     cmp	r0, #3
     bne	.L_skip_8
+.ifdef REGION_JP
+    add	r2, #24
+.else
     add	r2, #10
+.endif
 .L_skip_8:
     ldr	r1, =0x00002AA5
     add	r0, r5, r1
@@ -162,20 +168,31 @@ StateMachineDuelPhases:
     cmp	r0, #0
     bge	.L_skip_9
     ldr	r0, =str_will_you_end_the_battle_phase
+.ifdef REGION_JP
+    ldr	r3, =0x00000F1A
+    add	r1, r0, r3
+    ldr	r4, =0x00000F38
+.else
     movs	r3, #252
     lsl	r3, r3, #4
     add	r1, r0, r3
     ldr	r4, =0x00000FDE
+.endif
     add	r3, r0, r4
     bl	AskMultiple
     b	.L_skip_10
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldr	r0, =str_will_you_end_the_battle_phase
+.ifdef REGION_JP
+    ldr	r3, =0x00000F68
+    add	r1, r0, r3
+    ldr	r4, =0x00000F38
+.else
     ldr	r3, =0x00001008
     add	r1, r0, r3
     ldr	r4, =0x00000FDE
+.endif
     add	r3, r0, r4
     bl	AskMultiple
 .L_skip_10:
@@ -189,11 +206,15 @@ StateMachineDuelPhases:
     lsl	r3, r3, #3
     add	r2, r3, #0
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
+.ifdef REGION_JP
+    bl	F_08071AF8
+    add	r0, sp, #8
+.else
     .hword 0xF00F
     .hword 0xFC5E, 0xA802   @ mrrc2	8, 0, sl, lr, cr2
+.endif
     bl	F_08071A68
     lsl	r0, r0, #16
     lsr	r4, r0, #16
@@ -265,7 +286,11 @@ StateMachineDuelPhases:
     b	.L_loop
     .ltorg
 .L_skip_13:
+.ifdef REGION_JP
+    ldr	r2, =Duelist
+.else
     ldr	r2, [pc, #28]
+.endif
     ldr	r1, =0x00005630
     add	r3, r2, r1
     ldr	r0, [r3, #0]
@@ -281,11 +306,17 @@ StateMachineDuelPhases:
     ldrh	r4, [r2, #0]
     and	r0, r4
     b	.L_skip_14
+.ifndef REGION_JP
     movs	r2, #80
     lsl	r2, r0, #8
+.endif
     .ltorg
 .L_case_4:
+.ifdef REGION_JP
+    ldr	r0, =PromptState
+.else
     .hword 0x4805
+.endif
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -296,9 +327,11 @@ StateMachineDuelPhases:
     cmp	r0, #0
     beq	.L_skip_17
     b	.L_loop
+.ifndef REGION_JP
     .hword 0x0000
     ldrb	r0, [r2, #3]
     lsl	r2, r0, #8
+.endif
     .ltorg
 .L_skip_16:
     cmp	r0, #2
@@ -328,7 +361,11 @@ StateMachineDuelPhases:
     b	.L_skip_19
     .ltorg
 .L_skip_15:
+.ifdef REGION_JP
+    ldr	r1, =SysState
+.else
     ldr	r1, [pc, #64]
+.endif
     movs	r0, #130
     lsl	r0, r0, #2
     add	r1, r1, r0
@@ -361,8 +398,10 @@ StateMachineDuelPhases:
     and	r0, r1
     strb	r0, [r2, #0]
     b	.L_loop
+.ifndef REGION_JP
     lsl	r0, r0, #1
     lsl	r0, r0, #12
+.endif
     .ltorg
 .L_skip_20:
     ldr	r3, =0x00005630
@@ -390,7 +429,11 @@ StateMachineDuelPhases:
     b	.L_loop
     .ltorg
 .L_skip_18:
+.ifdef REGION_JP
+    ldr	r1, =0x00005632
+.else
     ldr	r1, [pc, #16]
+.endif
     add	r0, r5, r1
     ldr	r1, =0xFFFF807F
     ldrh	r2, [r0, #0]
@@ -400,12 +443,17 @@ StateMachineDuelPhases:
     orr	r1, r2
     strh	r1, [r0, #0]
     b	.L_loop
+.ifndef REGION_JP
     .hword 0x0000
     ldrsb	r2, [r6, r0]
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.endif
     .ltorg
 .L_case_5:
+.ifdef REGION_JP
+    ldr	r7, =UnkRam_02020C20
+.else
     .hword 0x4F0F
+.endif
     ldr	r0, [r7, #0]
     lsl	r4, r0, #11
     lsr	r1, r4, #24
@@ -437,8 +485,10 @@ StateMachineDuelPhases:
     ldrh	r4, [r1, #0]
     and	r0, r4
     b	.L_skip_7
+.ifndef REGION_JP
     lsr	r0, r4, #16
     lsl	r2, r0, #8
+.endif
     .ltorg
 .L_skip_21:
     lsr	r0, r4, #24
@@ -461,7 +511,6 @@ StateMachineDuelPhases:
     ldrh	r4, [r1, #0]
     and	r0, r4
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
     mov	r0, r8
@@ -480,7 +529,6 @@ StateMachineDuelPhases:
     add	r0, r4, #0
     bl	AskYesOrNoQuestion
     b	.L_skip_26
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
     bl	F_08071AF8
@@ -503,7 +551,6 @@ StateMachineDuelPhases:
     beq	.L_skip_27
     strh	r6, [r5, #0]
     b	.L_skip_26
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
     lsl	r1, r0, #13
@@ -546,7 +593,11 @@ StateMachineDuelPhases:
     b	.L_loop
     .ltorg
 .L_case_6:
+.ifdef REGION_JP
+    ldr	r0, =PromptState
+.else
     .hword 0x4809
+.endif
     ldr	r1, =0x00000816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -564,12 +615,18 @@ StateMachineDuelPhases:
     ldrh	r3, [r1, #0]
     and	r0, r3
     b	.L_skip_7
+.ifndef REGION_JP
     .hword 0x0000
     ldrb	r0, [r2, #3]
     lsl	r2, r0, #8
+.endif
     .ltorg
 .L_skip_28:
+.ifdef REGION_JP
+    ldr	r0, =UnkRam_02020C20
+.else
     ldr	r0, [pc, #16]
+.endif
     movs	r1, #2
     neg	r1, r1
     ldrb	r4, [r0, #0]
@@ -579,8 +636,12 @@ StateMachineDuelPhases:
     and	r1, r2
     strb	r1, [r0, #0]
     b	.L_case_3
+.ifdef REGION_JP
+    .ltorg
+.else
     lsr	r0, r4, #16
     lsl	r2, r0, #8
+.endif
 .L_case_7:
     add	r6, r5, #0
     ldr	r7, =UnkRam_02020C20
@@ -611,7 +672,6 @@ StateMachineDuelPhases:
     ldr	r0, =0x00005632
     add	r1, r6, r0
     b	.L_skip_30
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_29:
     lsr	r0, r4, #24
@@ -624,7 +684,6 @@ StateMachineDuelPhases:
     ldrh	r4, [r1, #0]
     and	r0, r4
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
     ldr	r0, [r7, #0]

@@ -14,7 +14,11 @@ ShopService:
     ldr	r1, =text_512
     cmp	r0, #0
     beq	.L_skip_2
+.ifdef REGION_JP
+    add	r1, #34
+.else
     add	r1, #30
+.endif
 .L_skip_2:
     add	r0, r1, #0
     movs	r1, #2
@@ -35,7 +39,11 @@ ShopService:
     ldr	r1, =text_502
     cmp	r0, #0
     beq	.L_skip_4
+.ifdef REGION_JP
+    add	r1, #22
+.else
     add	r1, #26
+.endif
 .L_skip_4:
     add	r0, r1, #0
     movs	r1, #0

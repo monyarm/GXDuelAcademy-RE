@@ -40,7 +40,6 @@ FormatTextProcessor:
     mov	r9, r5
     mov	sl, r4
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop:
     add	r0, r6, #0
@@ -109,7 +108,11 @@ FormatTextProcessor:
     .word .L_case_2
     .word .L_case_2
     .word .L_case_2
+.ifdef REGION_JP
+    .word .L_case_2
+.else
     .word .L_case
+.endif
     .word .L_case_2
     .word .L_case_2
     .word .L_case_2
@@ -186,11 +189,13 @@ FormatTextProcessor:
     add	r1, sp, #4
     mov	r2, r9
     bl	PushFormatStack
+.ifndef REGION_JP
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_7
+.endif
     ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
@@ -206,14 +211,17 @@ FormatTextProcessor:
     b	.L_skip_2
     .ltorg
 .L_skip_7:
+.ifdef REGION_JP
+    ldr	r1, =card_name_offsets
+.else
     ldr	r1, =card_name_offsets - 0x4
+.endif
     lsl	r0, r4, #2
     add	r0, r0, r1
     ldr	r1, [r0, #0]
     ldr	r0, =card_names
     add	r6, r1, r0
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_10:
     add	r0, r2, #1
@@ -298,7 +306,6 @@ FormatTextProcessor:
     lsl	r0, r0, #26
     lsr	r0, r0, #28
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
     add	r0, r2, #1
@@ -328,7 +335,6 @@ FormatTextProcessor:
     lsl	r0, r0, #30
     lsr	r0, r0, #30
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_13:
     add	r0, r2, #1
@@ -354,7 +360,6 @@ FormatTextProcessor:
     ldr	r0, =D_097F0D94
     ldr	r6, [r0, #0]
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     add	r6, r6, r5
@@ -408,7 +413,6 @@ FormatTextProcessor:
     add	r1, r7, #0
     bl	StrCopy
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     movs	r0, #0
@@ -650,8 +654,11 @@ FormatTextProcessor:
     ldr	r0, [r1, #64]
     add	r0, #2
     str	r0, [r1, #64]
+.ifdef REGION_JP
+    b	.L_jp
+.else
     b	.L_skip_25
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.endif
     .ltorg
 .L_skip_24:
     ldr	r0, =rom_game_code + 0x2
@@ -707,7 +714,11 @@ FormatTextProcessor:
     ldr	r0, [r3, #64]
     add	r0, #1
     str	r0, [r3, #64]
+.ifdef REGION_JP
+    b	.L_jp
+.else
     b	.L_skip_25
+.endif
 .L_skip_23:
     mov	r4, r8
     ldr	r0, [r4, #64]
@@ -740,6 +751,15 @@ FormatTextProcessor:
     .word .L_case_15
     .word .L_case_15
     .word .L_case_15
+.ifdef REGION_JP
+    .word .L_case_15
+    .word .L_case_15
+    .word .L_case_15
+    .word .L_case_15
+    .word .L_case_15
+    .word .L_case_15
+    .word .L_case_15
+.else
     .word .L_case_16
     .word .L_case_16
     .word .L_case_16
@@ -747,6 +767,7 @@ FormatTextProcessor:
     .word .L_case_16
     .word .L_case_16
     .word .L_case_17
+.endif
     .word .L_case_15
     .word .L_case_15
     .word .L_case_15
@@ -758,7 +779,11 @@ FormatTextProcessor:
     .word .L_case_15
     .word .L_case_15
     .word .L_case_15
+.ifdef REGION_JP
+    .word .L_case_16
+.else
     .word .L_case_18
+.endif
     .word .L_case_15
     .word .L_case_15
     .word .L_case_15
@@ -842,7 +867,15 @@ FormatTextProcessor:
     ldrb	r0, [r6, #0]
     bl	F_080DE6B8
     add	r9, r0
+.ifdef REGION_JP
+    mov	r3, r8
+    ldr	r0, [r3, #64]
+    add	r0, r0, r7
+    str	r0, [r3, #64]
+    b	.L_jp
+.else
     b	.L_skip_29
+.endif
 .L_case_23:
     add	r0, r6, #1
     sub	r1, r7, #2
@@ -885,11 +918,13 @@ FormatTextProcessor:
     and	r0, r3
 .L_skip_31:
     strb	r0, [r1, #0]
+.ifndef REGION_JP
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_32
+.endif
     ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
@@ -902,17 +937,28 @@ FormatTextProcessor:
     ldr	r0, [r0, #0]
     ldr	r1, =card_names_jp
     add	r0, r0, r1
+.ifdef REGION_JP
+    b	.L_jp_2
+.else
     b	.L_skip_33
+.endif
     .ltorg
 .L_skip_32:
+.ifdef REGION_JP
+    ldr	r1, =card_name_offsets
+.else
     ldr	r1, =card_name_offsets - 0x4
+.endif
     lsl	r0, r4, #2
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     ldr	r1, =card_names
     add	r0, r0, r1
+.ifdef REGION_JP
+    b	.L_skip_33
+.else
     b	.L_skip_34
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.endif
     .ltorg
 .L_case_26:
     add	r0, r6, #1
@@ -1035,7 +1081,11 @@ FormatTextProcessor:
     strb	r0, [r1, #0]
     add	r0, r4, #0
     bl	LoadPlaceName
+.ifdef REGION_JP
+    b	.L_jp_2
+.else
     b	.L_skip_33
+.endif
 .L_case_21:
     add	r0, r6, #1
     sub	r1, r7, #2
@@ -1076,7 +1126,14 @@ FormatTextProcessor:
     strb	r0, [r1, #0]
     add	r0, r4, #0
     bl	LoadAreaName
+.L_jp_2:
+.ifdef REGION_JP
+    mov	r4, r8
+    str	r0, [r4, #64]
+    b	.L_jp
+.else
     b	.L_skip_33
+.endif
 .L_case_25:
     add	r0, r6, #1
     sub	r1, r7, #2
@@ -1092,8 +1149,12 @@ FormatTextProcessor:
     bl	PushFormatStack
     add	r0, r4, #0
     bl	GameUiStringById
+.ifdef REGION_JP
+    b	.L_jp_3
+.else
     str	r0, [r6, #64]
     b	.L_skip_25
+.endif
 .L_case_19:
     add	r0, r2, r7
     mov	r1, r8
@@ -1217,9 +1278,13 @@ FormatTextProcessor:
     lsr	r0, r0, #30
     bl	GetDormText
 .L_skip_34:
+.ifdef REGION_JP
+    b	.L_skip_33
+.else
     mov	r6, r8
     str	r0, [r6, #64]
     b	.L_skip_25
+.endif
     .ltorg
 .L_case_29:
     add	r0, r6, #1
@@ -1264,7 +1329,11 @@ FormatTextProcessor:
 .L_skip_37:
     mov	r1, r8
     str	r0, [r1, #64]
+.ifdef REGION_JP
+    b	.L_jp
+.else
     b	.L_skip_25
+.endif
 .L_case_28:
     add	r0, r2, r7
     mov	r2, r8
@@ -1277,15 +1346,20 @@ FormatTextProcessor:
 .L_skip_40:
     mov	r3, r8
     str	r0, [r3, #64]
+.ifdef REGION_JP
+    b	.L_jp
+.else
     b	.L_skip_25
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.endif
     .ltorg
 .L_case_16:
+.ifndef REGION_JP
     mov	r4, r8
     ldr	r0, [r4, #64]
     ldrb	r0, [r0, #0]
     cmp	r0, #64
     bne	.L_skip_53
+.endif
     ldrb	r1, [r6, #1]
     sub	r1, #48
     movs	r2, #162
@@ -1311,6 +1385,13 @@ FormatTextProcessor:
     add	r0, r8
     strh	r1, [r0, #0]
 .L_skip_53:
+.ifdef REGION_JP
+    mov	r4, r8
+    ldr	r0, [r4, #64]
+    add	r0, r0, r7
+    str	r0, [r4, #64]
+    b	.L_jp
+.else
     mov	r6, r8
     ldr	r0, [r6, #64]
     add	r0, r0, r7
@@ -1363,21 +1444,36 @@ FormatTextProcessor:
     add	r0, r0, r7
     str	r0, [r3, #64]
     b	.L_skip_25
+.endif
 .L_case_15:
     add	r0, r2, r7
 .L_skip_33:
+.ifdef REGION_JP
+    mov	r6, r8
+.L_jp_3:
+    str	r0, [r6, #64]
+.L_jp:
+    ldr	r0, [sp, #44]
+    cmp	r9, r0
+.else
     mov	r4, r8
     str	r0, [r4, #64]
 .L_skip_25:
     ldr	r6, [sp, #44]
     cmp	r9, r6
+.endif
     bcs	.L_skip_20
     b	.L_skip_19
 .L_skip_20:
     bl	F_080BB860
     add	r5, r0, #0
+.ifdef REGION_JP
+    mov	r2, r8
+    ldrb	r1, [r2, #18]
+.else
     mov	r0, r8
     ldrb	r1, [r0, #18]
+.endif
     sub	r1, #2
     movs	r0, #164
     lsl	r0, r0, #1
@@ -1385,12 +1481,19 @@ FormatTextProcessor:
     ldrh	r0, [r0, #0]
     mul	r0, r1
     lsl	r0, r0, #1
+.ifdef REGION_JP
+    ldrh	r3, [r2, #10]
+    add	r0, r3, r0
+.else
     mov	r1, r8
     ldrh	r1, [r1, #10]
     add	r0, r1, r0
+.endif
     lsl	r0, r0, #5
     add	r5, r5, r0
+.ifndef REGION_JP
     mov	r2, r8
+.endif
     ldr	r0, [r2, #0]
     movs	r1, #6
     and	r0, r1
@@ -1399,9 +1502,15 @@ FormatTextProcessor:
     lsr	r4, r4, #31
     bl	F_080BB860
     add	r1, r0, #0
+.ifdef REGION_JP
+    mov	r6, r8
+    ldrh	r6, [r6, #12]
+    add	r4, r6, r4
+.else
     mov	r3, r8
     ldrh	r3, [r3, #12]
     add	r4, r3, r4
+.endif
     lsl	r4, r4, #5
     add	r1, r1, r4
     add	r0, r5, #0
@@ -1409,9 +1518,15 @@ FormatTextProcessor:
     bl	F_080E1CBC
     add	r0, r5, #0
     add	r0, #32
+.ifdef REGION_JP
+    mov	r1, r8
+    ldrb	r1, [r1, #18]
+    lsl	r2, r1, #6
+.else
     mov	r4, r8
     ldrb	r4, [r4, #18]
     lsl	r2, r4, #6
+.endif
     sub	r2, #160
     add	r1, r5, #0
     bl	F_080E1CBC
