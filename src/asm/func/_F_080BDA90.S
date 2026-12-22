@@ -51,7 +51,7 @@ F_080BDA90:
     cmp	r0, #6
     bne	.L_skip
 .L_skip_5:
-    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r1, =pack_headers
     lsl	r0, r6, #4
     add	r0, r0, r1
     ldrh	r4, [r0, #12]
@@ -75,7 +75,7 @@ F_080BDA90:
 .L_skip:
     add	r7, #4
     add	r6, #1
-    cmp	r6, #47
+    cmp	r6, #PACK_COUNT - 1
     ble	.L_loop
     ldr	r5, =SaveData
     ldr	r2, =WeekDay - SaveData
@@ -97,18 +97,18 @@ F_080BDA90:
     movs	r1, #7
     bl	__udivsi3
     add	r0, #1
-    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r1, =pack_headers
     add	r1, r7, r1
     ldrh	r1, [r1, #10]
     bl	__umodsi3
     lsl	r0, r0, #16
     lsr	r5, r0, #16
-    cmp	r6, #25
+    cmp	r6, #PACK_EXPERT_IV
     bgt	.L_skip_8
-    cmp	r6, #23
+    cmp	r6, #PACK_EXPERT_II
     blt	.L_skip_8
     add	r0, r6, #0
-    sub	r0, #22
+    sub	r0, #PACK_EXPERT_I
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     b	.L_skip_9
@@ -126,7 +126,7 @@ F_080BDA90:
     mov	r0, r8
     ldrb	r2, [r0, #0]
     lsr	r1, r2, #1
-    ldr	r0, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r0, =pack_headers
     add	r0, r7, r0
     ldrh	r0, [r0, #8]
     add	r1, r0, r1
@@ -147,7 +147,7 @@ F_080BDA90:
     add	r8, r2
     add	r7, #16
     add	r6, #1
-    cmp	r6, #47
+    cmp	r6, #PACK_COUNT - 1
     ble	.L_loop_2
 .L_return:
     pop	{r3, r4}
@@ -161,11 +161,11 @@ F_080BDA90:
     lsr	r0, r0, #16
     lsl	r1, r1, #16
     lsr	r2, r1, #16
-    cmp	r0, #47
+    cmp	r0, #PACK_COUNT - 1
     bhi	.L_skip_12
     cmp	r2, #4
     bhi	.L_skip_12
-    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r1, =pack_headers
     lsl	r0, r0, #4
     add	r0, r0, r1
     ldr	r1, [r0, #0]
@@ -181,13 +181,13 @@ F_080BDA90:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r3, #0
-    cmp	r0, #47
+    cmp	r0, #PACK_COUNT - 1
     bls	.L_skip_13
     movs	r0, #0
     b	.L_return_3
 .L_skip_13:
     lsl	r0, r0, #4
-    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r1, =pack_headers
     add	r0, r0, r1
     ldr	r1, [r0, #0]
     movs	r2, #4

@@ -68,11 +68,11 @@ F_080D7CBC:
     beq	.L_skip_3
     b	.L_skip_6
 .L_skip_5:
-    cmp	r4, #47
+    cmp	r4, #PACK_DOROTHY_S_GIFT
     beq	.L_skip_3
     add	r0, r4, #0
-    sub	r0, #26
-    cmp	r0, #6
+    sub	r0, #PACK_POWER_DESTRUCTIONS
+    cmp	r0, #PACK_TRAP_SPECIAL_2 - PACK_POWER_DESTRUCTIONS
     bls	.L_skip_3
 .L_skip_6:
     cmp	r4, #31
@@ -97,7 +97,7 @@ F_080D7CBC:
     lsr	r7, r0, #16
 .L_skip_3:
     add	r4, #1
-    cmp	r4, #47
+    cmp	r4, #PACK_COUNT - 1
     ble	.L_loop
     cmp	r7, #1
     bne	.L_skip_9

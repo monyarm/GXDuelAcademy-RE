@@ -12,7 +12,7 @@ F_080BD89C:
     lsr	r0, r0, #16
     add	r4, r0, #0
     lsl	r1, r4, #4
-    ldr	r0, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r0, =pack_headers
     add	r1, r1, r0
     str	r1, [sp, #4]
     bl	Random
@@ -42,7 +42,7 @@ F_080BD89C:
     orr	r0, r1
     strb	r0, [r3, #0]
 .L_skip:
-    cmp	r4, #47
+    cmp	r4, #PACK_DOROTHY_S_GIFT
     bne	.L_skip_2
     ldr	r0, [sp, #0]
     bl	F_080BD72C

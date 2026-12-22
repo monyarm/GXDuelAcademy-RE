@@ -7,6 +7,7 @@ Converts strings to Shift-JIS bytes and emits them sequentially as explicit byte
 
 import json
 import os
+import sys
 
 from gxda import asmout, cdata, paths, shop as shop_db
 from gxda.slug import unique_slugs
@@ -135,6 +136,7 @@ def _write_pack_data(packs: list, out_path: str):
         header_rows.append((slug, dir_label, pack))
 
     assert len(header_rows) == len(packs)
+    cd.label('pack_headers')
     for slug, dir_label, pack in header_rows:
         cd.expr_words([f'(u32){dir_label}'], [dir_label]).hwords16([
             pack['cards_per_pack'], pack['price_dp'],
@@ -166,6 +168,7 @@ def write_pack_art(packs: list, out_path: str) -> None:
     for stem in stems:
         bins[stem] = _pack_bins('packs', stem)
         cd.label(f'pack_bmp_{stem}').bytes(bins[stem][0])
+    cd.label('pack_palettes')
     for stem in stems:
         cd.label(f'pack_pal_{stem}').bytes(bins[stem][1])
     asmout.write_file(out_path, cd.render('format_shop.py'))
@@ -183,6 +186,7 @@ def write_pack_art_small(packs: list, out_path: str) -> None:
     for stem in stems:
         bins[stem] = _pack_bins('packs/small', stem)
         cd.label(f'pack_small_bmp_{stem}').bytes(bins[stem][0])
+    cd.label('pack_small_palettes')
     for stem in stems:
         cd.label(f'pack_small_pal_{stem}').bytes(bins[stem][1])
     asmout.write_file(out_path, cd.render('format_shop.py'))
@@ -190,6 +194,9 @@ def write_pack_art_small(packs: list, out_path: str) -> None:
 
 def main():
     packs = shop_db.packs()
+    if len(packs) > shop_db.ROM_PACKS:
+        print(f'warning: {len(packs)} packs, but the game\'s RAM and save hold {shop_db.ROM_PACKS}: the stock of the '
+              'rest overwrites the player name (RE/research/shop_pack_data.md, section 2)', file=sys.stderr)
 
     slugs = _make_slugs(packs)
     os.makedirs(GENERATED_DIR, exist_ok=True)

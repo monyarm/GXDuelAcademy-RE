@@ -6,7 +6,7 @@ ShopShowPacks:
     add	r3, r2, #0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    cmp	r2, #47
+    cmp	r2, #PACK_COUNT - 1
     bhi	.L_skip
     cmp	r1, #0
     bne	.L_skip_2

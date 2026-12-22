@@ -36,7 +36,7 @@ F_080D8570:
 .L_skip_3:
     add	r3, #4
     add	r2, #1
-    cmp	r2, #47
+    cmp	r2, #PACK_COUNT - 1
     ble	.L_loop
     add	r0, r4, #0
     pop	{r4, r5, r6}

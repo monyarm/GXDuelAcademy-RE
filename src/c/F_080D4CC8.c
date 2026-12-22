@@ -1,4 +1,5 @@
 #include "global.h"
+#include "packs.h"
 #include "strings/system_string.h"
 #include "structs/CardListScreen.h"
 #include "structs/TextState.h"
@@ -13,11 +14,11 @@ void F_080D4CC8(u16 a0) {
     s32 v6;
     u8 *p0;
     v0 = 0;
-    if (a0 > 47) {
+    if (a0 >= PACK_COUNT) {
         v1 = &str_all_packs;
     } else {
         v1 = F_080BDC30(a0);
-        if (a0 != 47) v0 = 1;
+        if (a0 != PACK_DOROTHY_S_GIFT) v0 = 1;
     }
     p0 = (u8 *)&TextState;
     p0[8] = 2 | p0[8];

@@ -9,7 +9,7 @@ F_080D2514:
     add	r4, r0, #1
 .L_loop:
     add	r0, r4, #0
-    movs	r1, #48
+    movs	r1, #PACK_COUNT
     bl	__modsi3
     lsl	r0, r0, #16
     lsr	r2, r0, #16
@@ -25,9 +25,9 @@ F_080D2514:
 .L_skip:
     add	r4, #1
     add	r5, #1
-    cmp	r5, #47
+    cmp	r5, #PACK_COUNT - 1
     ble	.L_loop
-    movs	r0, #48
+    movs	r0, #PACK_COUNT
 .L_return:
     pop	{r4, r5, r6}
     pop	{r1}

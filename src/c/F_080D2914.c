@@ -1,4 +1,5 @@
 #include "global.h"
+#include "packs.h"
 #include "structs/ShopState.h"
 
 extern u8 ShopState_[] asm("ShopState");
@@ -13,7 +14,7 @@ void F_080D2914(void) {
     u8 *tbl = UnkRam_0203B630;
     u16 *dst = (u16 *)(tbl + 0x1740);
     u16 *src = (u16 *)(shop + 6);
-    for (; i <= 0x2F; i++) {
+    for (; i < PACK_COUNT; i++) {
         if (*src != 0) {
             *dst = F_080D26B8(F_080BE32C(i, buf), buf);
         }

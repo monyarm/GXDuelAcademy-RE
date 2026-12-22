@@ -111,7 +111,7 @@ F_080D1F54:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    movs	r0, #47
+    movs	r0, #PACK_COUNT - 1
     bl	F_080D2514
     movs	r2, #189
     lsl	r2, r2, #5
@@ -198,7 +198,7 @@ F_080D1F54:
     ldrb	r3, [r1, #0]
     and	r0, r3
     strb	r0, [r1, #0]
-    movs	r0, #47
+    movs	r0, #PACK_COUNT - 1
     bl	F_080D2514
     movs	r2, #189
     lsl	r2, r2, #5

@@ -11,13 +11,13 @@ F_080BDC9C:
     movs	r1, #0
     mov	r9, r1
     movs	r7, #0
-    cmp	r0, #47
+    cmp	r0, #PACK_COUNT - 1
     bls	.L_skip
     movs	r0, #0
     b	.L_skip_2
 .L_skip:
     lsl	r1, r0, #4
-    ldr	r0, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r0, =pack_headers
     add	r3, r1, r0
     movs	r2, #0
 .L_loop_2:

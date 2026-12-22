@@ -20,7 +20,7 @@ F_080D981C:
     add	r5, r0, #0
 .L_skip:
     add	r4, #1
-    cmp	r4, #47
+    cmp	r4, #PACK_COUNT - 1
     ble	.L_loop
     ldr	r2, =ShopState
     add	r1, r5, #7

@@ -54,7 +54,7 @@ F_080D16F0:
 .L_skip_3:
     add	r5, #2
     add	r4, #1
-    cmp	r4, #47
+    cmp	r4, #PACK_COUNT - 1
     ble	.L_loop
     movs	r0, #1
     pop	{r4, r5}

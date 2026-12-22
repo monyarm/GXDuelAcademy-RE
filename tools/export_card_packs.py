@@ -38,7 +38,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from gxda import paths, pngio, region_offsets, rom, shop as shop_db  # noqa: E402
 
-NUM_PACK_SLOTS = shop_db.NUM_PACK_SLOTS
+NUM_PACK_SLOTS = shop_db.ROM_PACKS + 1
 PAL_SIZE = 96              # 48 colors x BGR555
 # subdir of src/png/packs: (pointer table, palettes, bitmap size, width);
 # file offsets (bus - 0x08000000)
@@ -53,10 +53,6 @@ BINTOPNG = os.path.join(paths.ROOT, 'tools', 'bintopng')
 
 def _pack_dir():
     return os.path.join(paths.PNG_DIR, 'packs')
-
-
-def _names(packs: list) -> list:
-    return shop_db.pack_art_stems(packs)
 
 
 def _pointers(table: int) -> list:
@@ -89,11 +85,10 @@ def _asset(name: str, out_dir: str) -> str:
 
 
 def extract(out_root: str | None = None, force: bool = False) -> None:
-    packs = shop_db.packs()
     for subdir in SETS:
         out_dir = os.path.join(out_root or _pack_dir(), subdir)
         os.makedirs(out_dir, exist_ok=True)
-        for index, name in enumerate(_names(packs)):
+        for name, index in shop_db.rom_art_slots().items():
             png = _asset(name, out_dir)
             if not force and os.path.exists(png):
                 continue
@@ -107,7 +102,7 @@ def verify() -> int:
     extract(scratch, force=True)
 
     bad = []
-    for name in _names(shop_db.packs()):
+    for name in shop_db.rom_art_slots():
         path = _asset(name, _pack_dir())
         base = os.path.basename(path)
         fresh = os.path.join(scratch, base)

@@ -6,7 +6,7 @@ F_080D7620:
     push	{r6}
     sub	sp, #8
     lsl	r0, r0, #16
-    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r1, =pack_headers
     lsr	r0, r0, #12
     add	r0, r0, r1
     ldrh	r5, [r0, #4]

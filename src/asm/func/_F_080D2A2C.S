@@ -14,7 +14,7 @@ F_080D2A2C:
     add	r0, r4, r1
     ldrb	r7, [r0, #0]
     movs	r0, #0
-    cmp	r7, #48
+    cmp	r7, #PACK_COUNT
     bne	.L_skip
     movs	r0, #1
 .L_skip:

@@ -454,6 +454,8 @@ TYPES_C := $(addprefix $(GENERATED_ASM_DIR)/include/cdata/,types_race_names.inc 
            $(GENERATED_ASM_DIR)/c_src/types_ptr_table_main.c \
            $(GENERATED_ASM_DIR)/c_src/types_ptr_table_ui.c
 TYPES_INC := $(GENERATED_ASM_DIR)/types.inc
+# PACK_* equates, with the enum headers (tools/format_enums.py)
+PACKS_INC := $(GENERATED_ASM_DIR)/packs.inc
 # the same names as C enums, on the C include path (tmp/generated/include)
 TYPES_H := $(GENERATED_ASM_DIR)/include/card_types.h
 
@@ -769,7 +771,7 @@ $(STAMP_DIR)/format_pda_mails.stamp: $(STAMP_DIR)/format_text_pool.stamp
 # C enums of the event-script id spaces (rooms, periods, characters, packs, music, sounds):
 # tools/format_enums.py, from the registries gxda.events.enums() reads; each header is
 # rewritten only when it changes. card_ids.h (enum CardId) comes with the card tables.
-ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h packs.h audio_ids.h)
+ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h packs.h audio_ids.h) $(PACKS_INC)
 # extern declarations of the str_ text labels with each string's text, one header per source
 # (include/strings/<source>.h; tools/format_string_header.py)
 STRING_SOURCES := $(shell grep -rlE '^str_' $(ASM_DIR)/data 2>/dev/null)
@@ -1067,7 +1069,7 @@ $(ROM_FILLER_OBJ): $(ROM_FILLER)
 
 # Everything a ROM object may include (generated sources, derived bins, preprocessed
 # sources); each object also records what it really included (as --MD).
-ROM_PREREQS = $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_BIN) $(SHOP_STRINGS_S) $(SHOP_OFFSETS_C) $(PACK_DATA_C) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_C) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_C) $(TYPES_INC) $(STRUCT_OFFSETS_INC) $(ROM_FILLER) $(FONT_S) $(FONT_DESC_S) $(ICON_SETS_C) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(SYSTEM_STRING_S) $(STAMP_DIR)/format_system_strings.stamp $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/scene_palette_steps.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/c/debug_font.s $(GENERATED_ASM_DIR)/c/stat_font.s $(GENERATED_ASM_DIR)/c/math_tables.s $(GENERATED_ASM_DIR)/c/toupper_table.s $(GENERATED_ASM_DIR)/c/mask_bit_lists.s $(GENERATED_ASM_DIR)/c/sound_tables.s
+ROM_PREREQS = $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(BIN_FILES) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(CARD_ART_BIN) $(SHOP_STRINGS_S) $(SHOP_OFFSETS_C) $(PACK_DATA_C) $(ROSTER_FILES) $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S) $(AI_GROUPS_PRE_S) $(AI_GROUPS_POST_S) $(SNIPPET_S_FILES) $(ICON_ASSETS) $(ICON_BINS) $(CARD_ART_BINS) $(PACK_ART_BINS) $(PACK_ART_C) $(LOC_BINS) $(LOC_THUMBS_S) $(LOCATION_TITLE_S) $(DUELIST_BINS) $(DUELIST_ART_S) $(SOUND_ARCHIVE_S) $(SOUND_DIRECT_S) $(TYPES_S) $(TYPES_C) $(TYPES_INC) $(PACKS_INC) $(STRUCT_OFFSETS_INC) $(ROM_FILLER) $(FONT_S) $(FONT_DESC_S) $(ICON_SETS_C) $(STAMP_DIR)/format_ui_gfx.stamp $(STAMP_DIR)/format_cutins.stamp $(STAMP_DIR)/format_dialog_sprites.stamp $(STAMP_DIR)/format_shopkeepers.stamp $(STAMP_DIR)/format_scenes.stamp $(DATASET_STAMPS) $(SYSTEM_STRING_S) $(STAMP_DIR)/format_system_strings.stamp $(STAMP_DIR)/boot_screens.stamp $(STAMP_DIR)/location_backgrounds.stamp $(STAMP_DIR)/island_map.stamp $(STAMP_DIR)/duel_fields.stamp $(STAMP_DIR)/exam_ui.stamp $(STAMP_DIR)/tile_images.stamp $(STAMP_DIR)/format_events.stamp $(STAMP_DIR)/format_text_pool.stamp $(STAMP_DIR)/format_music.stamp $(STAMP_DIR)/bg_screens.stamp $(STAMP_DIR)/scene_palette_steps.stamp $(STAMP_DIR)/starter_decks.stamp $(STAMP_DIR)/card_tables.stamp $(GENERATED_ASM_DIR)/c/debug_font.s $(GENERATED_ASM_DIR)/c/stat_font.s $(GENERATED_ASM_DIR)/c/math_tables.s $(GENERATED_ASM_DIR)/c/toupper_table.s $(GENERATED_ASM_DIR)/c/mask_bit_lists.s $(GENERATED_ASM_DIR)/c/sound_tables.s
 
 # The ROM is the objects src/linker.ld lists, in that order: tmp/obj/<path>.o is
 # assembled from src/asm/<path>.S (preprocessed), tmp/generated/<path>.S or, for C,

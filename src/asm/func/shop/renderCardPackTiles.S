@@ -29,7 +29,7 @@ RenderCardPackTiles:
     add	r0, r0, r1
     add	r0, #10
     mov	ip, r0
-    ldr	r0, =pack_small_pal_basic_1_a
+    ldr	r0, =pack_small_palettes
     mov	r8, r0
     mov	r1, ip
     lsl	r4, r1, #4

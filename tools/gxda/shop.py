@@ -6,9 +6,7 @@ import os
 
 from gxda import paths, slug
 
-# 49 art slots in the ROM; slots 0..47 are the packs by their "id", slot 48 is the generic pack-pile graphic (see
-# tools/export_card_packs.py).
-NUM_PACK_SLOTS = 49
+ROM_PACKS = 48      # the original game's packs, ids 0..47; its art slot after them is the generic pack pile
 EXTRA_PACK_STEM = '_extra'
 
 
@@ -23,7 +21,7 @@ def pack_path(pack: dict) -> str:
 
 
 def packs(directory: str = paths.SHOP_DIR) -> list:
-    """The packs in "id" order: the ROM's, the shop's and enum Pack's order."""
+    """The packs in the ROM's, the shop's and enum Pack's order: by "id", then those without one by file name."""
     out = []
     for path in glob.glob(os.path.join(directory, '*.json')):
         with open(path, encoding='utf-8') as f:
@@ -31,9 +29,9 @@ def packs(directory: str = paths.SHOP_DIR) -> list:
         assert os.path.basename(path) == os.path.basename(pack_path(pack)), \
             f'{path}: the pack is named {pack["name"]!r}, expected {os.path.basename(pack_path(pack))}'
         out.append(pack)
-    out.sort(key=lambda p: p['id'])
-    assert [p['id'] for p in out] == list(range(NUM_PACK_SLOTS - 1)), \
-        f'{directory}: pack ids must be 0..{NUM_PACK_SLOTS - 2}, each once'
+    ids = [p['id'] for p in out if 'id' in p]
+    assert len(set(ids)) == len(ids), f'{directory}: a pack id is given twice'
+    out.sort(key=lambda p: ('id' not in p, p.get('id', 0), slug.slugify(p['name'])))
     return out
 
 
@@ -50,8 +48,13 @@ def shopkeepers() -> list:
 
 
 def pack_art_stems(packs: list) -> list:
-    """File stems for the 49 pack-art slots, in ROM order."""
-    assert len(packs) == NUM_PACK_SLOTS - 1, len(packs)
+    """File stems of the pack art, in ROM order: the packs, then the generic pack pile."""
     names = [slug.slugify(p['name']) for p in packs]
     assert len(set(names)) == len(names), 'pack name slugs are not unique'
     return names + [EXTRA_PACK_STEM]
+
+
+def rom_art_slots() -> dict:
+    """{file stem: art slot in the original ROM}; a pack the game does not have is left out."""
+    slots = {slug.slugify(p['name']): p['id'] for p in packs() if p.get('id', ROM_PACKS) < ROM_PACKS}
+    return {**slots, EXTRA_PACK_STEM: ROM_PACKS}

@@ -40,7 +40,7 @@ F_080D893C:
     ldrh	r0, [r2, #4]
     sub	r0, #1
     strh	r0, [r2, #4]
-    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r1, =pack_headers
     ldrb	r7, [r7, #0]
     lsl	r0, r7, #25
     lsr	r0, r0, #26
@@ -94,7 +94,7 @@ F_080D893C:
     add	r0, #1
     cmp	r0, #99
     bgt	.L_skip_6
-    ldr	r6, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r6, =pack_headers
     lsr	r0, r3, #26
     lsl	r0, r0, #4
     add	r0, r0, r6
@@ -205,7 +205,7 @@ F_080D893C:
     add	r0, #1
     cmp	r0, #99
     bgt	.L_skip_10
-    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r1, =pack_headers
     lsr	r0, r2, #26
     lsl	r0, r0, #4
     add	r0, r0, r1
@@ -406,7 +406,7 @@ F_080D893C:
     ldrh	r0, [r4, #4]
     sub	r0, #1
     strh	r0, [r4, #4]
-    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r1, =pack_headers
     ldrb	r5, [r5, #0]
     lsl	r0, r5, #25
     lsr	r0, r0, #26
@@ -463,7 +463,7 @@ F_080D893C:
     add	r0, #1
     cmp	r0, #99
     bgt	.L_skip_18
-    ldr	r6, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r6, =pack_headers
     lsr	r0, r2, #26
     lsl	r0, r0, #4
     add	r0, r0, r6
@@ -664,7 +664,7 @@ F_080D893C:
     add	r0, #1
     cmp	r0, #99
     bgt	.L_skip_25
-    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r1, =pack_headers
     lsr	r0, r2, #26
     lsl	r0, r0, #4
     add	r0, r0, r1

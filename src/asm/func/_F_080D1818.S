@@ -34,7 +34,7 @@ F_080D1818:
     orr	r0, r2
     strb	r0, [r1, #0]
 .L_skip_4:
-    movs	r0, #47
+    movs	r0, #PACK_COUNT - 1
     bl	F_080D2514
     ldr	r4, =UnkRam_0203B630
     movs	r2, #189

@@ -10,7 +10,7 @@ RenderCardPackLayoutType1:
     add	r0, r0, r1
     ldr	r5, [r0, #0]
     movs	r7, #68
-    ldr	r0, =pack_pal_basic_1_a
+    ldr	r0, =pack_palettes
     mov	ip, r0
     movs	r4, #176
     lsl	r4, r4, #4

@@ -97,7 +97,7 @@ F_080D8F48:
     ldrh	r0, [r4, #4]
     add	r0, #1
     strh	r0, [r4, #4]
-    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r1, =pack_headers
     ldrb	r3, [r3, #0]
     lsl	r0, r3, #25
     lsr	r0, r0, #26

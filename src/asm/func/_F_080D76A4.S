@@ -95,7 +95,7 @@ F_080D76A4:
     add	r0, #1
     cmp	r0, #99
     bgt	.L_return
-    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r1, =pack_headers
     lsr	r0, r2, #26
     lsl	r0, r0, #4
     add	r0, r0, r1

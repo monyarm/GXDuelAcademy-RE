@@ -126,6 +126,9 @@ class TestShopPacks(unittest.TestCase):
             for p in packs:
                 write(os.path.basename(shop.pack_path(p)), p)
             self.assertEqual(shop.packs(d), packs)
+            for name in ('Zebra', 'Apple'):                 # without an id: last, by name
+                write(name.lower() + '.json', {'name': name})
+            self.assertEqual([p['name'] for p in shop.packs(d)[-3:]], [packs[-1]['name'], 'Apple', 'Zebra'])
             first = os.path.basename(shop.pack_path(packs[0]))
             write(first, {**packs[0], 'id': 1})             # an id given twice
             self.assertRaises(AssertionError, shop.packs, d)

@@ -16,7 +16,7 @@ F_080D7584:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r1, r0, #0
-    cmp	r4, #47
+    cmp	r4, #PACK_DOROTHY_S_GIFT
     beq	.L_skip
     cmp	r0, #99
     bls	.L_skip_2

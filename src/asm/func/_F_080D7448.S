@@ -9,7 +9,7 @@ F_080D7448:
     sub	sp, #8
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r2, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r2, =pack_headers
     lsl	r1, r0, #4
     add	r1, r1, r2
     ldrh	r2, [r1, #4]

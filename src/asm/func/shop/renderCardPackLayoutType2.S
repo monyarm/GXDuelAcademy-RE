@@ -80,7 +80,7 @@ RenderCardPackLayoutType2:
     mov	r1, sl
     add	r1, r8
     lsl	r1, r1, #5
-    ldr	r3, =pack_pal_basic_1_a
+    ldr	r3, =pack_palettes
     add	r1, r1, r3
     movs	r2, #96
     bl	LoadDataInWordChuncks

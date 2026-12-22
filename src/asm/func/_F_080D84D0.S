@@ -12,10 +12,10 @@ F_080D84D0:
     movs	r4, #1
     ldr	r3, =ShopState
     movs	r7, #1
-    add	r5, #47
+    add	r5, #PACK_COUNT - 1
 .L_loop:
     add	r0, r5, #0
-    movs	r1, #48
+    movs	r1, #PACK_COUNT
     str	r3, [sp, #0]
     bl	__modsi3
     lsl	r0, r0, #16
@@ -39,7 +39,7 @@ F_080D84D0:
     bne	.L_skip_4
     sub	r5, #1
     add	r4, #1
-    cmp	r4, #47
+    cmp	r4, #PACK_COUNT - 1
     ble	.L_loop
     b	.L_skip_5
 .L_skip:
@@ -48,7 +48,7 @@ F_080D84D0:
     movs	r7, #1
 .L_loop_2:
     add	r0, r5, r4
-    movs	r1, #48
+    movs	r1, #PACK_COUNT
     str	r3, [sp, #0]
     bl	__modsi3
     lsl	r0, r0, #16
@@ -77,7 +77,7 @@ F_080D84D0:
     b	.L_skip_5
 .L_skip_7:
     add	r4, #1
-    cmp	r4, #47
+    cmp	r4, #PACK_COUNT - 1
     ble	.L_loop_2
 .L_skip_5:
     add	r0, r6, #0

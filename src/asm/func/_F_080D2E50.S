@@ -42,19 +42,19 @@ F_080D2E50:
     bne	.L_skip_3
     add	r4, #1
 .L_skip_2:
-    cmp	r4, #48
+    cmp	r4, #PACK_COUNT
     bgt	.L_skip_3
     movs	r2, #189
     lsl	r2, r2, #5
     add	r0, r5, r2
     ldrb	r0, [r0, #0]
     sub	r0, r0, r4
-    add	r0, #48
-    movs	r1, #49
+    add	r0, #PACK_COUNT
+    movs	r1, #PACK_COUNT + 1
     bl	__modsi3
     lsl	r0, r0, #16
     lsr	r1, r0, #16
-    cmp	r1, #48
+    cmp	r1, #PACK_COUNT
     bne	.L_loop
 .L_skip_3:
     movs	r3, #189
@@ -126,7 +126,7 @@ F_080D2E50:
     bne	.L_skip_6
     add	r4, #1
 .L_skip_5:
-    cmp	r4, #48
+    cmp	r4, #PACK_COUNT
     bgt	.L_skip_6
     movs	r2, #189
     lsl	r2, r2, #5
@@ -134,11 +134,11 @@ F_080D2E50:
     ldrb	r0, [r0, #0]
     add	r0, r0, r4
     add	r0, #1
-    movs	r1, #49
+    movs	r1, #PACK_COUNT + 1
     bl	__modsi3
     lsl	r0, r0, #16
     lsr	r1, r0, #16
-    cmp	r1, #48
+    cmp	r1, #PACK_COUNT
     bne	.L_loop_2
 .L_skip_6:
     movs	r3, #189

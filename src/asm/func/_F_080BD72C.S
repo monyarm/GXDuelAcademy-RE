@@ -8,8 +8,8 @@ F_080BD72C:
     push	{r5, r6, r7}
     sub	sp, #8
     mov	r9, r0
-    ldr	r0, =shop_pack_dorothy_s_gift_dir + 0x28
-    movs	r1, #189
+    ldr	r0, =pack_headers
+    movs	r1, #(PACK_DOROTHY_S_GIFT * 16 + 4) / 4   @ its cards_per_pack
     lsl	r1, r1, #2
     add	r0, r0, r1
     ldrh	r0, [r0, #0]

@@ -17,7 +17,7 @@ F_080D2574:
     mov	r1, sp
     add	r0, r1, #0
     str	r0, [r7, #8]
-    ldr	r1, =shop_pack_dorothy_s_gift_dir + 0x28
+    ldr	r1, =pack_headers
     mov	r2, r9
     lsl	r0, r2, #4
     add	r0, r0, r1

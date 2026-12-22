@@ -33,7 +33,7 @@ from gxda import paths, rom, shop, textcodec  # noqa: E402
 
 JP_STRINGS_OFF = 0x15200A0
 
-NUM_PACKS = 48
+NUM_PACKS = shop.ROM_PACKS
 TIERS = ['common', 'rare', 'super_rare', 'ultra_rare', 'secret_rare']
 DEFAULT_DESC = 'No message'
 
