@@ -35,7 +35,7 @@
            "note": "put a character in stage slot n at a position with expression and part (dialog sprite layouts)"},
     "9":  {"name": "npc_expression", "params": [{"pack": [["character", 8, 8], ["int", 0, 8]]}]},
     "10": {"name": "npc_part", "params": [{"pack": [["character", 8, 8], ["int", 0, 8, 1]]}]},
-    "11": {"name": "duel", "params": ["int", "script", "script", "script"], "note": "duel id (60..130 = the story duels listed in debug_menu.json); result scripts (Jaden: 11 \"No wonder you're $L!\", 12 \"great duel!\", 13 \"thought $L would do better\")"},
+    "11": {"name": "duel", "params": ["duel", "script", "script", "script"], "note": "a duel of duel_ids.json; result scripts (Jaden: 11 \"No wonder you're $L!\", 12 \"great duel!\", 13 \"thought $L would do better\")"},
     "12": {"name": "ask", "params": ["text", "script", "script"], "note": "yes/no question; script for yes (@0000 = go on), script for no"},
     "13": {"name": "show_card", "params": ["card_ordinal"]},
     "14": {"name": "goto", "params": ["script"]},

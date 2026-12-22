@@ -427,7 +427,7 @@ export-cards: $(TYPES_CSVS) $(ORIG_ROM) $(ROM_jp)
 export-shop: $(CARD_JSON) $(ORIG_ROM)
 	python3 tools/export_shop.py --force
 export-datasets:
-	@for name in $(filter-out tokens,$(COMMITTED_JSON_DATASETS)); do python3 tools/export_$$name.py --force || exit 1; done
+	@for name in $(filter-out tokens duel_ids,$(COMMITTED_JSON_DATASETS)); do python3 tools/export_$$name.py --force || exit 1; done
 export-ai-groups:
 	python3 tools/export_ai_groups.py --force
 export-starter-decks: $(CARD_JSON)
@@ -762,6 +762,7 @@ $(SCENE_PALETTE_C): $(STAMP_DIR)/scene_palette_steps.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(STAMP_DIR)/format_island_areas.stamp: $(DATA_DIR)/locations.jsonc tools/gxda/locations.py
+$(STAMP_DIR)/format_duel_ids.stamp: $(CHARACTERS_JSON) tools/gxda/duels.py tools/gxda/events.py
 $(STAMP_DIR)/format_lessons.stamp: $(DATA_DIR)/lesson_titles.json tools/gxda/cdata.py
 FORCE:
 
@@ -966,7 +967,7 @@ $(EVENTS_C): $(STAMP_DIR)/format_events.stamp
 $(GENERATED_ASM_DIR)/c_src/tokens_jp.c $(GENERATED_ASM_DIR)/c_src/tokens.c $(GENERATED_ASM_DIR)/c_src/token_thumbs.c: $(STAMP_DIR)/format_tokens.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_events.stamp: tools/format_events.py tools/export_events.py tools/gxda/events.py tools/gxda/rom.py $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(BASE_ROM) $(wildcard $(DATA_DIR)/events/*.evt)
+$(STAMP_DIR)/format_events.stamp: tools/format_events.py tools/export_events.py tools/gxda/events.py tools/gxda/duels.py tools/gxda/rom.py $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/duel_ids.json $(BASE_ROM) $(wildcard $(DATA_DIR)/events/*.evt)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_events.py
 	@touch $@

@@ -28,7 +28,7 @@ import os
 import re
 import struct
 
-from gxda import cards, characters, jsonc, locations, paths, rom, shop, textcodec, textpool, tokens
+from gxda import cards, characters, duels, jsonc, locations, paths, rom, shop, textcodec, textpool, tokens
 from gxda.slug import unique_slugs
 
 TABLE, STREAM, END = 0x13EB200, 0x13EBB90, 0x13F6012
@@ -79,6 +79,8 @@ def enums() -> dict:
     out['music'] = make([(0, 'stop'), (1, 'weekday_song')] + [(i, f'song_{songs[i]:02d}') for i in range(2, MUSIC_COUNT)])
     out['sound'] = make([(0, 'stop')] + [(i, f'sfx_{sfx[i]:02d}') for i in range(1, SOUND_COUNT)])
     out['flag'] = make((int(k), v) for k, v in jsonc.load_jsonc(FLAGS).items())
+    duel = duels.names(duels.load())
+    out['duel'] = duel, {n: i for i, n in duel.items()}
     for name, extra in raw.get('enum_extra', {}).items():
         for v, n in extra.items():
             out[name][0][int(v)] = n
@@ -87,7 +89,7 @@ def enums() -> dict:
 
 
 def _format(t: str, v: int, en: dict) -> str:
-    if t in ('int', 'count', 'text') or (t == 'flag' and v not in en['flag'][0]):
+    if t in ('int', 'count', 'text') or (t in ('flag', 'duel') and v not in en[t][0]):
         return str(v)
     if t == 'script':
         return f'@{v:04d}'
@@ -101,7 +103,7 @@ def _format(t: str, v: int, en: dict) -> str:
 
 
 def _value(t: str, w: str, en: dict, where: str) -> int:
-    if t in ('int', 'count', 'len') or (t in ('text', 'flag') and w.isdigit()):
+    if t in ('int', 'count', 'len') or (t in ('text', 'flag', 'duel') and w.isdigit()):
         return int(w, 0)
     if w.startswith('@'):
         return int(w[1:], 10)

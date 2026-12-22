@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import archetypes, card_tables, cards, cdata, events, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, sprites, textcodec, textpool  # noqa: E402
+from gxda import archetypes, card_tables, cards, cdata, duels, events, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, sprites, textcodec, textpool  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
 
@@ -154,6 +154,16 @@ class TestTextPool(unittest.TestCase):
         texts = {}
         self.assertEqual(events.parse(src, spec, en, 'x', texts), event)
         self.assertEqual(texts, {2544: 'Yo "x"', 3148: 'cut'})
+
+
+class TestDuels(unittest.TestCase):
+    def test_pairs(self):
+        entries = [{}, {'opponent': 'jaden'}, {'same_as': 'exam_traps'}, {'exam': 'spells'}, {'exam': 'traps'},
+                   {'pool': 4}, {'name': 'crony', 'opponent': 23}, {'name': 'jaden_final', 'opponent': 'jaden'}]
+        self.assertEqual(duels.names(entries), {1: 'jaden', 3: 'exam_spells', 4: 'exam_traps', 6: 'crony', 7: 'jaden_final'})
+        self.assertEqual(duels.pairs(entries, {'jaden': 1, 'proctor': 35}),
+                         [(0x2000, 0), (0x2001, 0), (0x5023, 1), (0x5023, 0), (0x5023, 1), (0x3004, 0), (0x2017, 1), (0x2001, 2)])
+        self.assertRaises(AssertionError, duels.names, [{'opponent': 'jaden'}] * 2)
 
 
 class TestJsonc(unittest.TestCase):
