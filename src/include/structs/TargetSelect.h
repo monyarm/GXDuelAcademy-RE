@@ -13,7 +13,9 @@ struct TargetSelect
     u8 unk_19[3];
     u16 unk_1C_0:16;
     u8 unk_1E_0:1;
-    u8 unk_1E_1:7;
+    u8 unk_1E_1:1; /* a player: Waboku needs the other one */
+    u8 unk_1E_2:3; /* F_0808D060 argument; Makiu and Overpowering Eye need 2 */
+    u8 unk_1E_5:3;
     u8 unk_1F_0:5;
     u8 unk_1F_5:3;
     u32 unk_20_0:15;

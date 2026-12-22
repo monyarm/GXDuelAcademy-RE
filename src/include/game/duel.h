@@ -9,8 +9,14 @@
 #define LOCATION_PLAYER(location) (((location) & 0x80) >> 7)
 #define LOCATION_SLOT(location)   ((location) & 0x7F)
 #define LOCATION_CARD(location)   (Duelist[LOCATION_PLAYER(location)].cards[LOCATION_SLOT(location)])
+/* the same for a location held in a u8, where the code shifts bit 7 down without masking it */
+#define LOCATION_U8_PLAYER(location) ((location) >> 7)
+#define LOCATION_U8_CARD(location)   (Duelist[LOCATION_U8_PLAYER(location)].cards[LOCATION_SLOT(location)])
 
 /* players as a bit mask (bit = player): FindCardInZones and friends */
+/* slots 100..126 of Duelist.cards hold Tokens: their card field counts from 1 into token_records */
+#define IS_TOKEN_SLOT(slot) ((slot) >= 100 && (slot) <= 126)
+
 #define PLAYER_MASK(player) (1 << (player))
 #define PLAYER_MASK_BOTH    3
 
@@ -109,5 +115,10 @@ enum Action
     (CountCardInZones(card, exclude, players, zones, states, a5) == 0)
 #define HasCardsInZones(card, exclude, players, zones, states, a5) \
     (CountCardInZones(card, exclude, players, zones, states, a5) != 0)
+
+/* CountFaceUpMonsters for both players' fields (as an inline function, old_agbcc loads the card last) */
+#define CountFaceUpMonstersOnField(card)                                       \
+    CountCardInZones(card, LOCATION_NONE, PLAYER_MASK_BOTH, ZONE_MASK_MONSTER, \
+                     STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 0)
 
 #endif

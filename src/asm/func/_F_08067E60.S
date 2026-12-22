@@ -1516,7 +1516,7 @@ F_08067E60:
     cmp	r0, #0
     bne	.L_skip_82
     ldr	r0, =PromptState
-    ldr	r3, =PromptState_unk_816_0
+    ldr	r3, =PromptState_unk_816
     add	r0, r0, r3
     movs	r1, #1
     strh	r1, [r0, #0]
@@ -1567,7 +1567,7 @@ F_08067E60:
     ldr	r2, =0x000005A2
     add	r1, r1, r2
     ldrh	r1, [r1, #0]
-    ldr	r3, =PromptState_unk_816_0
+    ldr	r3, =PromptState_unk_816
     add	r0, r0, r3
     strh	r1, [r0, #0]
     ldrb	r0, [r6, #11]
@@ -1576,7 +1576,7 @@ F_08067E60:
     .hword 0xE366   @ b.n	0x806928e
     .ltorg
     ldr	r0, =PromptState
-    ldr	r4, =PromptState_unk_816_0
+    ldr	r4, =PromptState_unk_816
     add	r0, r0, r4
     ldrh	r0, [r0, #0]
     cmp	r0, #0

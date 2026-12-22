@@ -9,7 +9,8 @@ in src/c/duel/card/.  The generated `case CARD_<name>:` lists preserve the
 original abgcc comparison chains, including the ordinal ranges that cover cut
 cards, while the surrounding logic stays readable in C.  The "case_lists" of
 src/data/archetypes.jsonc (effects that test an archetype) are written the
-same way, <key>_cases.inc, with <KEY>_CARDS(X) for code that calls something per card.
+same way, <key>_cases.inc, with <KEY>_SUM(f) for code that adds up a count per card, and
+<KEY>_MARK_CASES(found) / <KEY>_ALL for code that sets one bit per card and wants them all.
 """
 
 import json
@@ -121,8 +122,13 @@ def frags(every, fwd) -> dict:
         assert lines, name
         out[name] = BANNER + f'#define {macro} \\\n' + ' \\\n'.join(lines) + '\n'
         if ords := lists.get(name[:-len('_cases.inc')]):
-            cards = ' '.join(f'X({_cname(fwd, o) if o in fwd else o})' for o in ords)
-            out[name] += f'#define {macro[:-len("_CASES")]}_CARDS(X) {cards}\n'
+            key = macro[:-len('_CASES')]
+            terms = ' + '.join(f'f({_cname(fwd, o) if o in fwd else o})' for o in ords)
+            out[name] += f'#define {key}_SUM(f) {terms}\n'
+            marks = [line for i, o in enumerate(ords) for line in (
+                _archetype_cases(fwd, [o]).rstrip('\n'), f'            found |= {1 << i};', '            break;')]
+            out[name] += f'#define {key}_MARK_CASES(found) \\\n' + ' \\\n'.join(marks) + '\n'
+            out[name] += f'#define {key}_ALL {(1 << len(ords)) - 1}\n'
     return out
 
 

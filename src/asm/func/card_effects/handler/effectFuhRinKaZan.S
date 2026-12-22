@@ -164,7 +164,7 @@ EffectFuhRinKaZan:
     .ltorg
 .L_skip_15:
     ldr	r0, =PromptState
-    ldr	r3, =PromptState_unk_816_0
+    ldr	r3, =PromptState_unk_816
     add	r0, r0, r3
     movs	r1, #2
     strh	r1, [r0, #0]
@@ -177,7 +177,7 @@ EffectFuhRinKaZan:
     add	r4, r2, #0
 .L_case_5:
     ldr	r0, =PromptState
-    ldr	r5, =PromptState_unk_816_0
+    ldr	r5, =PromptState_unk_816
     add	r0, r0, r5
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -210,7 +210,7 @@ EffectFuhRinKaZan:
     b	.L_skip_21
 .L_case_4:
     ldr	r0, =PromptState
-    ldr	r1, =PromptState_unk_816_0
+    ldr	r1, =PromptState_unk_816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -247,7 +247,7 @@ EffectFuhRinKaZan:
 .L_case_3:
     ldr	r3, =table_17D9524
     ldr	r1, =PromptState
-    ldr	r2, =PromptState_unk_816_0
+    ldr	r2, =PromptState_unk_816
     add	r1, r1, r2
     ldr	r5, =0x000007C7
     add	r2, r4, r5

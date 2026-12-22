@@ -4,6 +4,7 @@ name rule plus explicit includes/excludes; membership is derived from card.json.
 
     python3 tools/gxda/archetypes.py    list the members and the overlaps"""
 
+import json
 import os
 import sys
 
@@ -58,11 +59,13 @@ class Archetypes:
         if 'same_name' in u:
             self._keys(key, u, {'same_name', 'exclude'})
             card, = self._ordinals(key, [u['same_name']])
-            group = next((c['same_name_group'] for c in self.cards
+            with open(card_tables.CUT_JSON, encoding='utf-8') as f:
+                every = self.cards + json.load(f)
+            group = next((c['same_name_group'] for c in every
                           if c['ordinal'] == card and 'same_name_group' in c), None)
             if group is None:
                 raise ValueError(f'archetypes.jsonc: {key}: {u["same_name"]!r} has no same_name_group')
-            return self._exclude(key, {c['ordinal'] for c in self.cards if c.get('same_name_group') == group}, u)
+            return self._exclude(key, {c['ordinal'] for c in every if c.get('same_name_group') == group}, u)
         self._keys(key, u, {'archetype', 'exclude'})
         if u['archetype'] not in self._members:
             raise ValueError(f'archetypes.jsonc: {key}: unknown archetype {u["archetype"]!r}')

@@ -80,7 +80,7 @@ F_0806B104:
     .ltorg
 .L_skip:
     ldr	r0, =PromptState
-    ldr	r1, =PromptState_unk_816_0
+    ldr	r1, =PromptState_unk_816
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     ldr	r3, =0x00005656

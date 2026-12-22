@@ -166,7 +166,7 @@ SelectTargetDonZaloog:
     b	.L_skip_11
 .L_case_3:
     ldr	r0, =PromptState
-    ldr	r4, =PromptState_unk_816_0
+    ldr	r4, =PromptState_unk_816
     add	r0, r0, r4
     ldrh	r0, [r0, #0]
     cmp	r0, #0
@@ -194,7 +194,7 @@ SelectTargetDonZaloog:
     .ltorg
 .L_case_4:
     ldr	r0, =PromptState
-    ldr	r1, =PromptState_unk_816_0
+    ldr	r1, =PromptState_unk_816
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     add	r0, r6, #0

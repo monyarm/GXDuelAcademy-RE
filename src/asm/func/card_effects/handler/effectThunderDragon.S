@@ -95,7 +95,7 @@ EffectThunderDragon:
     cmp	r0, #2
     bne	.L_skip_9
     ldr	r0, =PromptState
-    ldr	r3, =PromptState_unk_816_0
+    ldr	r3, =PromptState_unk_816
     add	r0, r0, r3
     movs	r1, #1
     strh	r1, [r0, #0]
@@ -133,7 +133,7 @@ EffectThunderDragon:
     b	.L_skip_12
 .L_skip_5:
     ldr	r0, =PromptState
-    ldr	r2, =PromptState_unk_816_0
+    ldr	r2, =PromptState_unk_816
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0

@@ -137,7 +137,7 @@ EffectAxeOfDespair:
     .ltorg
 .L_skip_9:
     ldr	r0, =PromptState
-    ldr	r2, =PromptState_unk_816_0
+    ldr	r2, =PromptState_unk_816
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0

@@ -421,7 +421,7 @@ F_0806EA1C:
 .L_skip_23:
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_0806E094
+    bl	CanTributeMagnetWarriors
     b	.L_skip_77
 .L_skip_20:
     add	r0, r4, #0

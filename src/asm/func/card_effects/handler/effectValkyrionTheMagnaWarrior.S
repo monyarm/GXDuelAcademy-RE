@@ -35,7 +35,7 @@ EffectValkyrionTheMagnaWarrior:
     ble	.L_skip_2
     add	r0, r6, #0
     add	r1, r7, #0
-    bl	F_08033BE0
+    bl	GraveyardHasMagnetWarriors
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r0, =EffectContext_unk_7C7

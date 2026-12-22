@@ -222,7 +222,7 @@ EffectSummonCopies:
     b	.L_skip_2
 .L_skip_17:
     ldr	r0, =PromptState
-    ldr	r2, =PromptState_unk_816_0
+    ldr	r2, =PromptState_unk_816
     add	r0, r0, r2
     strh	r4, [r0, #0]
     movs	r0, #126
@@ -236,7 +236,7 @@ EffectSummonCopies:
     b	.L_skip_24
 .L_skip_4:
     ldr	r0, =PromptState
-    ldr	r3, =PromptState_unk_816_0
+    ldr	r3, =PromptState_unk_816
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     cmp	r0, #0

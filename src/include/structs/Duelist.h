@@ -67,7 +67,11 @@ struct Duelist
     u8 unk_2AEF_0:3;
     u8 unk_2AEF_3:1;
     u8 unk_2AEF_4:4;
-    u16 unk_2AF0_0:6;
+    u16 unk_2AF0_0:2;
+    u16 unk_2AF0_2:1; /* set: Burst Stream of Destruction may not activate */
+    u16 unk_2AF0_3:1;
+    u16 unk_2AF0_4:1; /* set: Inferno Fire Blast may not activate */
+    u16 unk_2AF0_5:1;
     u16 unk_2AF0_6:7;
     u16 unk_2AF0_13:3;
     u8 unk_2AF2[0x16];

@@ -97,7 +97,7 @@ SelectTargetMobiusTheFrostMonarch:
     .ltorg
 .L_case_2:
     ldr	r0, =PromptState
-    ldr	r1, =PromptState_unk_816_0
+    ldr	r1, =PromptState_unk_816
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
