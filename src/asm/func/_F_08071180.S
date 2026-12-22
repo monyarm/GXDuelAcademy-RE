@@ -101,7 +101,7 @@ F_08071180:
     lsr	r0, r0, #17
     add	r4, r0, #0
     ldr	r0, =PromptState
-    ldr	r2, =PromptState_unk_816
+    ldr	r2, =PromptState_answer
     add	r5, r0, r2
     movs	r6, #0
     strh	r6, [r5, #0]
@@ -134,7 +134,7 @@ F_08071180:
     .ltorg
 .L_skip_10:
     ldr	r0, =PromptState
-    ldr	r3, =PromptState_unk_816
+    ldr	r3, =PromptState_answer
     add	r0, r0, r3
     movs	r1, #1
     strh	r1, [r0, #0]
@@ -155,7 +155,7 @@ F_08071180:
 .L_case_3:
     ldr	r6, =MonsterRecord
     ldr	r0, =PromptState
-    ldr	r1, =PromptState_unk_816
+    ldr	r1, =PromptState_answer
     add	r0, r0, r1
     movs	r4, #1
     ldrh	r0, [r0, #0]

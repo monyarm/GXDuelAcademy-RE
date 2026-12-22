@@ -52,7 +52,7 @@ EffectTheCheerfulCoffin:
     cmp	r4, #3
     bne	.L_skip_8
     ldr	r0, =PromptState
-    ldr	r1, =PromptState_unk_816
+    ldr	r1, =PromptState_answer
     add	r0, r0, r1
     movs	r1, #1
     strh	r1, [r0, #0]
@@ -69,7 +69,7 @@ EffectTheCheerfulCoffin:
     .ltorg
 .L_skip_3:
     ldr	r0, =PromptState
-    ldr	r1, =PromptState_unk_816
+    ldr	r1, =PromptState_answer
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0

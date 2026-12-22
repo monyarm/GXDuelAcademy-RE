@@ -30,7 +30,7 @@ s32 EffectGadgetSearch(struct CardEffectArgs *args) {
             if (CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card],
                                       wanted) != 0) {
                 if (args->player) {
-                    PromptState.unk_816 = 1;
+                    PromptState.answer = 1;
                     return EFFECT_HANDLER_STEP_127;
                 } else {
                     ReplaceStringInTemplate2(text, str_will_you_add_5_s_7_to_your_hand_from_the,
@@ -42,7 +42,7 @@ s32 EffectGadgetSearch(struct CardEffectArgs *args) {
             AskQuestion(str_there_are_no_cards_in_your_deck_that_you);
             return EFFECT_HANDLER_STEP_10;
         case EFFECT_HANDLER_STEP_127:
-            if (PromptState.unk_816 == 0) return EFFECT_HANDLER_STEP_10;
+            if (PromptState.answer == 0) return EFFECT_HANDLER_STEP_10;
             for (i = 0; i < Duelist[args->player].deck_count; i++) {
                 u8 location = Duelist[args->player].deck[i];
                 if (card_number_to_id[LOCATION_U8_CARD(location).card] == wanted) {

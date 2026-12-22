@@ -42,7 +42,7 @@ F_08099EF8:
     .ltorg
 .L_skip_5:
     ldr	r0, =PromptState
-    ldr	r1, =PromptState_unk_816
+    ldr	r1, =PromptState_answer
     add	r0, r0, r1
     ldrh	r2, [r0, #0]
     ldr	r1, =SysState

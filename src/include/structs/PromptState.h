@@ -20,7 +20,7 @@ struct PromptState
     u8 unk_812;
     u8 unk_813[1];
     u16 unk_814_0:16;
-    u16 unk_816; /* the yes/no answer: 1 yes (effects set it themselves for the opponent) */
+    u16 answer; /* 1 yes, 0 no (effects set it themselves for the opponent) */
     u8 unk_818;
     u8 unk_819[3];
 }; /* size 0x81C */

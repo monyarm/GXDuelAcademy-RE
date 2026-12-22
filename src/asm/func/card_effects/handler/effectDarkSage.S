@@ -33,7 +33,7 @@ EffectDarkSage:
     .ltorg
 .L_skip_22:
     ldr	r0, =PromptState
-    ldr	r3, =PromptState_unk_816
+    ldr	r3, =PromptState_answer
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     cmp	r0, #0

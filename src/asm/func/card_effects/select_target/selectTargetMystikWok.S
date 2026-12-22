@@ -18,7 +18,7 @@ SelectTargetMystikWok:
     cmp	r0, #1
     beq	.L_skip_2
     ldr	r0, =PromptState
-    ldr	r2, =PromptState_unk_816
+    ldr	r2, =PromptState_answer
     add	r0, r0, r2
     ldrh	r1, [r0, #0]
     add	r0, r6, #0

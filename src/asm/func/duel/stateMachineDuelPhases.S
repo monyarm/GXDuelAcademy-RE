@@ -488,7 +488,7 @@ StateMachineDuelPhases:
     add	r0, r4, #0
     bl	F_08071A68
     ldr	r1, =PromptState
-    ldr	r2, =PromptState_unk_816
+    ldr	r2, =PromptState_answer
     add	r5, r1, r2
     strh	r0, [r5, #0]
     bl	F_08071B84
