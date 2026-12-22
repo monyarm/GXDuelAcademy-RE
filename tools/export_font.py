@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the dialogue fonts from original.gba.
+"""Extract the dialogue fonts from roms/us.gba.
 
   src/data/font_codes.json   committed glyph index -> character (Shift-JIS
                              decoded by gxda.textcodec; one entry per glyph)

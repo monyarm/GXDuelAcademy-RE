@@ -10,7 +10,7 @@ pointer arrays (one per slot; counts derived in gxda.duelists) with the
 deduplicated 64x64 8bpp bitmap blobs, followed by the palette root
 table and deduplicated 128-byte palettes.  Bitmap/palette data comes
 from the derived bins under src/png/duelists/ (see
-tools/export_duelists.py); inter-blob padding stays as original.gba
+tools/export_duelists.py); inter-blob padding stays as roms/us.gba
 incbin slices.
 """
 

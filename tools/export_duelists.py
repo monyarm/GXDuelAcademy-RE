@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract duelist portrait art from original.gba into
+"""Extract duelist portrait art from roms/us.gba into
 src/png/duelists/ (gitignored): one spritesheet per character,
 <stem>.png, its distinct 64x64 portraits side by side in that
 character's palette (frame k at x = 64 k); its palette bit 15s travel

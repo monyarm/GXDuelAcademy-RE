@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the type-name registries from original.gba into the committed
+"""Extract the type-name registries from roms/us.gba into the committed
 source CSVs in src/data/: races.csv, attributes.csv, categories.csv,
 spelltrap_subtypes.csv, races_obsolete.csv.  This is an explicit reset tool
 (`make export-types`) and refuses to overwrite existing CSVs unless --force

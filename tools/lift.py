@@ -415,13 +415,13 @@ def compile_errors(c: str) -> list:
 
 GHIDRA = os.path.join(ROOT, 'tmp', 'ghidra')
 GHIDRA_SCRIPT = os.path.join(ROOT, 'tools', 'ghidra')
-GHIDRA_PROGRAM = 'original.gba'
+GHIDRA_PROGRAM = 'us.gba'   # Ghidra names it after the file
 
 
 def ghidra_batch(stems: list) -> None:
     """Decompile STEMS with headless Ghidra (`ghidra-analyzeHeadless`, nixpkgs `ghidra`) into
     tmp/ghidra/out/STEM.c (.err when it fails): one JVM for the whole batch. The first run
-    imports original.gba raw at 0x08000000 (ARM v4t, no auto-analysis) into the project
+    imports roms/us.gba raw at 0x08000000 (ARM v4t, no auto-analysis) into the project
     tmp/ghidra/GXDA, which tools/ghidra/DecompileFunctions.java gives the RAM blocks, Thumb
     mode and every function start of the sources; each run names the symbols from
     tmp/rebuilt.elf first, so the output uses the decomp's names."""

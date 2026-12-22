@@ -7,7 +7,7 @@ Modules:
     textcodec -- Shift-JIS + \\xNN escape codec, GAS string escaping
     cards     -- src/data/card.json access
     asmout    -- assembly emission helpers
-    rom       -- original.gba access
+    rom       -- roms/us.gba access
 
 Import as `from gxda import ...` with tools/ on sys.path (the format_*.py
 scripts get this automatically; standalone use needs PYTHONPATH=tools).

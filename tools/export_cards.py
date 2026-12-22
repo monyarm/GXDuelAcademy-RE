@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the full card database from original.gba into the committed source
+"""Extract the full card database from roms/us.gba into the committed source
 file src/data/card.json.  The output uses the historical schema (1200 entries,
 game card index order): passcode, ordinal, name, description, and semantic
 stats unpacked from the packed stat word, plus the optional rule-table

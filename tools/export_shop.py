@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the full shop database from original.gba into the committed source
+"""Extract the full shop database from roms/us.gba into the committed source
 file src/data/shop.json.  Output: {"shopkeepers": [...], "packs": [...]};
 shopkeepers give each shopkeeper's art offset (body scene + face overlay,
 exported by tools/export_shopkeepers.py); packs use the historical schema: 48

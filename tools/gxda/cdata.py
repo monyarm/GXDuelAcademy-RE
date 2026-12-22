@@ -377,8 +377,8 @@ def emit_entry(cd: CData, entry: dict, region: str = 'us') -> None:
         cd.asciz_raw(value)
         cd.balign(2)
     elif key == 'sjis':
-        cd.bytes(preprocessor_sjis_bytes(value))
-        cd.balign(2)
+        for text in [value] if isinstance(value, str) else value:
+            cd.bytes(preprocessor_sjis_bytes(text)).balign(2)
     elif key == 'glyphs':
         for text in [value] if isinstance(value, str) else value:
             cd.glyphs(text)

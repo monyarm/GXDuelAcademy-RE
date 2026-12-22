@@ -2,7 +2,7 @@
 """Generate sound_tables.S, the sound engine's lookup tables (file
 0x5E66C0..0x5EF650, see RE/research/sound_engine.md).  Tables that follow
 a formula are computed here (verified exactly against the ROM by the
-build); the rest stay labeled original.gba slices:
+build); the rest stay labeled roms/us.gba slices:
 
   sound_waves        0x5E66C0  16-byte GB wave-channel shapes x 16 volumes:
                                nibble round(n * v / 15) of the shape in

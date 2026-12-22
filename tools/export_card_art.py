@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract hi-res card artwork from original.gba into
+"""Extract hi-res card artwork from roms/us.gba into
 src/png/cards/ (gitignored): one 80x80 PNG per card (its palette bit
 15s travel in a gXPh PNG chunk, replayed by tools/pngtobin after a PNG
 round-trip).  All outputs are ROM-derived; nothing is authored.

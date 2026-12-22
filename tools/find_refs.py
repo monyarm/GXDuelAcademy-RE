@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find literal-pool references to ROM addresses.
 
-Scans original.gba for 4-byte little-endian words equal to the given bus
+Scans roms/us.gba for 4-byte little-endian words equal to the given bus
 addresses (0x08......) and reports every referencing site.  ARM/Thumb code
 loads constants like asset table bases through literal pools, so each hit is
 a candidate code reference useful for labelling generated data regions.

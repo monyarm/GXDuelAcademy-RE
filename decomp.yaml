@@ -6,10 +6,10 @@ versions:
   - name: us
     fullname: US
     paths:
-      target: original.gba
+      target: roms/us.gba
       build_dir: tmp
       map: tmp/rebuilt.map
-      compiled_target: rebuilt.gba
+      compiled_target: rebuilt_us.gba
 
 tools:
   asmlift:

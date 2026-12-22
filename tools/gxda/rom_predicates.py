@@ -1,4 +1,4 @@
-"""Deterministic evaluator for the pure card-list predicates in original.gba.
+"""Deterministic evaluator for the pure card-list predicates in roms/us.gba.
 
 The game's card-subtype/trait helper functions are hardcoded Thumb predicates
 (comparison chains over ``card_number_to_id[card_number]`` and the packed
@@ -17,7 +17,7 @@ from gxda import paths, rom
 
 ROM_BASE = 0x08000000
 
-# Bus addresses in original.gba (US release).  Card data tables:
+# Bus addresses in roms/us.gba (US release).  Card data tables:
 CARD_STATS = 0x08F243CC
 CARD_NUMBER_TO_ID = 0x087A8624
 CARD_TOTAL_NUMBER = 0x087A8620
@@ -385,7 +385,7 @@ class ThumbVM:
 
 def evaluate(addr: int, r0: int = 0, data: bytes | None = None,
              ram: dict | None = None) -> int:
-    """Run a predicate from original.gba at bus address `addr` with r0."""
+    """Run a predicate from roms/us.gba at bus address `addr` with r0."""
     vm = ThumbVM(data, ram)
     return vm.run(addr, r0)
 

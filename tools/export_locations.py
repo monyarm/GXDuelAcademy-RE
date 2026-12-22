@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract map location thumbnails from original.gba into
+"""Extract map location thumbnails from roms/us.gba into
 src/png/locations/ (gitignored): one 96x64 PNG per location id and
 time-of-day variant (its palette bit 15s travel in a gXPh PNG chunk,
 replayed by tools/pngtobin after a PNG round-trip).  All outputs are

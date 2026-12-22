@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Extract shop booster-pack art from original.gba into
+"""Extract shop booster-pack art from roms/us.gba into
 src/png/packs/ (gitignored): one 64x88 PNG per pack (its palette bit
 15s travel in a gXPh PNG chunk, replayed by tools/pngtobin after a PNG
 round-trip).  All outputs are ROM-derived; nothing is authored.
 
-ROM layout (byte-checked against original.gba; bus addresses are
+ROM layout (byte-checked against roms/us.gba; bus addresses are
 +0x08000000):
   0x0947EBB0  pointer table, 49 entries -> 64x88 8bpp bitmaps
               (stride 0x1600; table is immediately followed by the

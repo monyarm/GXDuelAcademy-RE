@@ -1194,12 +1194,8 @@ tmp/rebuilt_%.raw: $$(REGION_LINK_OBJS_$$*) tmp/regions/%.ld $(GBAFIX)
 	$(file >tmp/obj/objects_$*.rsp,$(REGION_LINK_OBJS_$*))
 	$(LD) -T tmp/regions/$*.ld -Map tmp/rebuilt_$*.map @tmp/obj/objects_$*.rsp -o tmp/rebuilt_$*.elf
 	$(OBJCOPY) -O binary tmp/rebuilt_$*.elf $@
-
-# Keep the historical US symbol/map paths that analysis tools expect.
-tmp/rebuilt.elf: tmp/rebuilt_us.elf
-	cp $< $@
-tmp/rebuilt.map: tmp/rebuilt_us.map
-	cp $< $@
+	@# the analysis tools read the US symbols from tmp/rebuilt.elf
+	$(if $(filter us,$*),ln -f tmp/rebuilt_us.elf tmp/rebuilt.elf && ln -f tmp/rebuilt_us.map tmp/rebuilt.map)
 
 # Write the region's cartridge header with gbafix and match the target ROM size.
 rebuilt_%.gba: tmp/rebuilt_%.raw tools/build_region.py $(DATA_DIR)/regions.jsonc $(GBAFIX)

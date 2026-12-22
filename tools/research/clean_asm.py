@@ -84,6 +84,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("input_asm")
     parser.add_argument("output_asm")
-    parser.add_argument("--rom", default="original.gba")
+    parser.add_argument("--rom", default="roms/us.gba")
     args = parser.parse_args()
     process_asm(args.input_asm, args.output_asm, args.rom)

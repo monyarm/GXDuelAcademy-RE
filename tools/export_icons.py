@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract monster-type icon graphics from original.gba into
+"""Extract monster-type icon graphics from roms/us.gba into
 src/png/icons/type/ (gitignored): one PNG per icon (its palette bit 15s
 travel in a gXPh PNG chunk, replayed by tools/pngtobin after a PNG
 round-trip).  All outputs are ROM-derived; nothing is authored.

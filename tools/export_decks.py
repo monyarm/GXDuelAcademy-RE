@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Extracts CPU deck data from original.gba into src/data/decks/ (YDK files
+Extracts CPU deck data from roms/us.gba into src/data/decks/ (YDK files
 with extra #-comments carrying everything the YDK format cannot encode).
 
 Two systems are exported (see RE/research/decks.md):

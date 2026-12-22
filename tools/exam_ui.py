@@ -13,7 +13,7 @@ adjacent tile objects, shown with the palette(s) stored right after them.
   python3 tools/exam_ui.py format           -> tmp/generated/exam_ui.S
 A piece with its own palette (one palette per piece) uses colors from
 i * palette size on; a sheet without a palette is gray.  The BG maps stay
-original.gba bytes."""
+roms/us.gba bytes."""
 
 import json
 import os
