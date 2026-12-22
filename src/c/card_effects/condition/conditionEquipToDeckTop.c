@@ -6,7 +6,7 @@
 
 s32 ConditionEquipToDeckTop(struct CardEffectArgs *args) {
     s32 result;
-    if (!CARD_EFFECT_ARGS_IS(args, 4, CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD)) {
+    if (!(args->sub_event == 4 && args->event == CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD)) {
         result = 1;
     } else {
         result = (u16)CanPayLifePoints(args->player, args->location, 500);

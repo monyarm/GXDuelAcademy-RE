@@ -3,10 +3,10 @@
 
 s32 EffectFlipReturnToHand(struct CardEffectArgs *args, u32 target) {
     s32 result;
-    if (CARD_EFFECT_ARGS_NEGATED(args)) {
+    if (args->negated) {
         return 0;
     } else {
-        if (CARD_EFFECT_ARGS_EVENT_IS(args, CARD_EFFECT_EVENT_FLIP_SUMMONED)) {
+        if (args->event == CARD_EFFECT_EVENT_FLIP_SUMMONED) {
             result = EffectReturnToHand(args, target);
         } else {
             result = EffectTurnFaceDown(args, target);

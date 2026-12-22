@@ -4,7 +4,7 @@
 #include "structs/Duelist.h"
 
 s32 ConditionHiddenSoldier(struct CardEffectArgs *args, s32 a1) {
-    switch ((s32)((u32)(*(u32 *)args << 13) >> 26)) {
+    switch (args->event) {
         case CARD_EFFECT_EVENT_SUMMONED:
         case CARD_EFFECT_EVENT_FLIP_SUMMONED:
             if (args->unk_4 != LOCATION_NONE &&

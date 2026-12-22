@@ -7,7 +7,7 @@ s32 EffectSolarRay(struct CardEffectArgs *args) {
     s32 slot;
     s32 count;
     u8 location;
-    if (!CARD_EFFECT_ARGS_NEGATED(args)) {
+    if (!args->negated) {
         count = 0;
         slot = 0;
         do {

@@ -5,7 +5,7 @@
 
 s32 ConditionFlip(struct CardEffectArgs *args, u32 target) {
     s32 result;
-    if (!CARD_EFFECT_ARGS_EVENT_IS(args, CARD_EFFECT_EVENT_FLIP_SUMMONED)) {
+    if (args->event != CARD_EFFECT_EVENT_FLIP_SUMMONED) {
         result = (u16)ConditionTurnFaceDown(args, target, args, target);
     } else {
         result = 1;

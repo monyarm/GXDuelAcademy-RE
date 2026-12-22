@@ -4,7 +4,7 @@
 #include "structs/EffectContext.h"
 
 s32 EffectCut5530(struct CardEffectArgs *args) {
-    if (CARD_EFFECT_ARGS_NEGATED(args) || EffectContext.handler_step != EFFECT_HANDLER_STEP_START) {
+    if (args->negated || EffectContext.handler_step != EFFECT_HANDLER_STEP_START) {
         return 0;
     } else {
         SetTargetSelectRequest(OPPONENT(args->player), 9, 0, 0);

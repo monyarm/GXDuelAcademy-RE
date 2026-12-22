@@ -4,7 +4,7 @@
 s32 CanTargetEquip();
 s32 CanTargetMaskOfTheAccursed(struct CardEffectArgs *args, u16 target) {
     s32 result;
-    if (!CARD_EFFECT_ARGS_IS(args, 6, STANDBY_PHASE)) {
+    if (!(args->sub_event == 6 && args->event == STANDBY_PHASE)) {
         result = (u16)CanTargetEquip(args, target, args, target);
     } else {
         result = 1;

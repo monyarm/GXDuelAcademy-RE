@@ -2,6 +2,6 @@
 #include "structs/CardEffectArgs.h"
 
 s32 EffectGainLpOnBattleDamage(struct CardEffectArgs *args) {
-    if (!CARD_EFFECT_ARGS_NEGATED(args)) GainLifePoints(args->player, args->unk_4);
+    if (!args->negated) GainLifePoints(args->player, args->unk_4);
     return 0;
 }

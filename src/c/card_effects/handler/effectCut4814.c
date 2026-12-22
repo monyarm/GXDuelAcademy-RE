@@ -6,7 +6,7 @@
 
 s32 EffectCut4814(struct CardEffectArgs *args) {
     s32 action;
-    if (!CARD_EFFECT_ARGS_NEGATED(args)) {
+    if (!args->negated) {
         if (args->player == 0) {
             action = ACTION_PLAYER_1 | ACTION_UNK_50;
         } else {

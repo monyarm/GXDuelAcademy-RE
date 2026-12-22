@@ -9,7 +9,7 @@ s32 EffectInfernoFireBlast(struct CardEffectArgs *args) {
     s32 count;
     u8 *p;
 
-    if (!CARD_EFFECT_ARGS_NEGATED(args)) {
+    if (!args->negated) {
         count = CARD_EFFECT_ARGS_TARGET_COUNT(args);
         if (count == 1 && CallCanTarget(args, args->target) != 0) {
             damage = count - CARD_EFFECT_ARGS_PLAYER_SHIFT(args);

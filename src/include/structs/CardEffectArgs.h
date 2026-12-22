@@ -10,8 +10,10 @@ struct CardEffectArgs
     u16 location:8;  /* the effect card's player << 7 | index into Duelist.cards */
     u16 sub_event:4; /* trigger variant within the event (6 for Harpies' Hunting Ground and Fusion Gate;
                        SelectTargetEquip switches on 1..6; Granadora's 3/4) */
-    u16 unk_0_13:3;  /* the low bits of the event (CARD_EFFECT_ARGS_EVENT) */
-    u8 unk_2;        /* bits 0..2: the high bits of the event; bit 3: negated (CARD_EFFECT_ARGS_NEGATED) */
+    u16 event:6 __attribute__((packed)); /* enum CardEffectEvent; crosses the halfword, like DuelCard.zone */
+    u8 negated:1; /* queued action 80 (NegateChainLink) sets it on the chain link that EffectNegateActivation
+                     negates; its handler then does nothing */
+    u8 unk_2_4:4;
     u8 unk_3;
     u16 unk_4;   /* event-dependent payload: location for DestroySummoned, LP amount for GainLpOnBattleDamage,
                   packed [player, slot] for Cut4657, or the first operand for the event's trigger */
@@ -47,13 +49,6 @@ enum CardEffectEvent
     CARD_EFFECT_EVENT_DAMAGE = 21,
 };
 
-/* The 6-bit event at bits 13..18 of the first word (enum CardEffectEvent) straddles the u16 and unk_2, so the code reads it by
-   masking the whole word: */
-#define CARD_EFFECT_ARGS_EVENT(args)        FIELD(*(u32 *)(args), 13, 6)
-#define CARD_EFFECT_ARGS_EVENT_IS(args, ev) ((*(u32 *)(args) & (0x3F << 13)) == (ev) << 13)
-/* the effect was negated (bit 3 of unk_2: queued action 80, NegateChainLink, sets it on the chain link
-   that EffectNegateActivation negates); its handler then does nothing. The code masks the byte. */
-#define CARD_EFFECT_ARGS_NEGATED(args) BIT((args)->unk_2, 3)
 /* the number of targets chosen, as the code reads it (a mask of the byte) */
 #define CARD_EFFECT_ARGS_TARGET_COUNT(args) ((args)->unk_8 & 15)
 /* clear the low target-count nibble, as the flip-select handlers write it */
@@ -67,8 +62,4 @@ enum CardEffectEvent
 /* ATTACK_DECLARED payload: the attacking monster's player in the low byte and its slot in the high byte */
 #define CARD_EFFECT_ARGS_ATTACKER_PLAYER(args) ((args)->unk_4 & 0xFF)
 #define CARD_EFFECT_ARGS_ATTACKER_SLOT(args)   ((args)->unk_4 >> 8)
-/* sub_event and the event tested together (bits 9..18) */
-#define CARD_EFFECT_ARGS_IS(args, sub_event, ev) \
-    ((*(u32 *)(args) & (0x3FF << 9)) == ((ev) << 13 | (sub_event) << 9))
-
 #endif

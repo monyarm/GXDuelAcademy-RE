@@ -14,7 +14,7 @@ struct DuelistOverlay
 };
 
 s32 EffectSasukeSamurai4(struct CardEffectArgs *args) {
-    if (!CARD_EFFECT_ARGS_NEGATED(args)) {
+    if (!args->negated) {
         if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
             SetTargetSelectRequest(args->player, 21, 0, 0);
             return EFFECT_HANDLER_STEP_127;

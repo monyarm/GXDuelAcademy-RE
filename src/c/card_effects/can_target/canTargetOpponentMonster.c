@@ -6,7 +6,7 @@
 #include "structs/Duelist.h"
 
 s32 CanTargetOpponentMonster(struct CardEffectArgs *args, u16 target) {
-    if (CARD_EFFECT_ARGS_IS(args, 6, STANDBY_PHASE)) return 1;
+    if ((args->sub_event == 6 && args->event == STANDBY_PHASE)) return 1;
     if (args->player == LOCATION_PLAYER(LOCATION_CARD(target).zone)) return 0;
     if (LOCATION_SLOT(LOCATION_CARD(target).zone) != ZONE_MONSTER) return 0;
     switch (card_number_to_id[LOCATION_CARD(args->location).card]) {

@@ -171,6 +171,7 @@ old_agbcc computes a bitfield in the machine mode of its **declared type**, and 
 
 - **Wrong declared type.** Only the destination register of an `and` differs, and no cast, lever or permuter run fixes it. `DuelCard.zone` was `u32 zone:8`; the original is `u16 zone:8`. Sign: `and rMASK, rVALUE; lsl #16; lsr #23` right after `ldr; lsl #12; lsr #24`.
 - **One field written as two halves.** `ldrb [27]; lsr #7` and `ldrb [28]; and #63; lsl #1; orr` is a single 7-bit field that starts at bit 7 of byte 27, not a `_lo:1` and a `_hi:6` field: `Duelist.hand_count`.
+- **Hand masks over a whole word.** `ldr; and #(0x3F << 13); cmp` is a plain compare of a crossing field: `u16 event:6` in `CardEffectArgs`. Replace the mask macro with the field.
 - **Declare such a field once, with `__attribute__((packed))`:**
   ```c
   u16 zone:8 __attribute__((packed));
@@ -186,7 +187,8 @@ old_agbcc computes a bitfield in the machine mode of its **declared type**, and 
 - **Early returns.** A shift repeated although its result is still in a register (`lsr r1, r2, #24` twice) means separate `if (...) return 0;` statements, not one `&&` chain.
 - **Two return blocks.** `beq` to a late `movs r0, #1` with `movs r0, #0` first means `if (a != b) return 0; return 1;`.
 - **`x == 5 || x == 10`** folds into another form. `cmp #5; beq; cmp #10; bne` is a `switch` with two cases.
-- **`bgt`/`blt` on an extracted field** means a signed `switch` value: cast it to `s32`.
+- **`bgt`/`blt` on an extracted field** means a signed `switch` value: cast it to `s32`. The reverse, `bhi`/`bls` on a bitfield, wants a `(u32)` cast, because the field promotes to `int`.
+- **`neg; orr; lsr #31`** is `return x != 0` on a narrow local (`u8 count = field; return count != 0;`).
 
 ## 7. Function Pointer Calls
 

@@ -6,7 +6,7 @@
 s32 ConditionCut4657(struct CardEffectArgs *args) {
     s32 player;
     s32 slot;
-    if (CARD_EFFECT_ARGS_EVENT_IS(args, CARD_EFFECT_EVENT_ATTACK_DECLARED)) {
+    if (args->event == CARD_EFFECT_EVENT_ATTACK_DECLARED) {
         player = CARD_EFFECT_ARGS_ATTACKER_PLAYER(args);
         slot = CARD_EFFECT_ARGS_ATTACKER_SLOT(args);
         if (GetMonsterCardNumber(player, slot) != 0 && IsMonsterInDefensePosition(player, slot) == 0 &&

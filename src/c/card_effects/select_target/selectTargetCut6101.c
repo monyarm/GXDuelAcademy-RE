@@ -5,7 +5,7 @@
 
 s32 SelectTargetCut6101(struct CardEffectArgs *args, u32 target) {
     s32 result;
-    if (!CARD_EFFECT_ARGS_IS(args, 3, STANDBY_PHASE)) {
+    if (!(args->sub_event == 3 && args->event == STANDBY_PHASE)) {
         result = 1;
     } else {
         result = (u16)SelectTargetGraveyardCard(args, target, args, target);
