@@ -10,8 +10,7 @@ event 561:
     syrus approaches
     syrus "Watch me, {jaden}!"
     syrus happy "I'll prove it!" pause
-    syrus "Look."
-
+    syrus "Look." break
     syrus "This starts a new box."
     ask "(Will you duel?)":
         no:
@@ -78,12 +77,12 @@ somebody there has nothing added.
 
 ## Speech
 
-- `<character> [expression] "text" [pause|close]`; without a character it is narration.
-- Lines of the same character follow each other in one speech: the next line is a new row, a line
-  after an empty line starts with an empty box. `pause` waits for a button before the next row,
-  `close` ends the text. `say` before the character starts a new speech.
+- `<character> [expression] "text" [pause|break|close]`; without a character it is narration.
+- Lines of the same character follow each other in one speech: the next line is a new row.
+  `pause` waits for a button before the next row, after `break` the next line starts with an empty
+  box, `close` ends the text. Empty lines mean nothing. `say` before the character starts a new speech.
 - Expressions: `neutral`, `happy`, `angry`, `sad`, `special`. Without one the face stays.
-- The build warns when more than 4 rows (38 columns) come without a `pause`.
+- The build warns when more than 4 rows (38 columns) come without a `pause` or `break`.
 
 | Markup | Shows |
 |---|---|
@@ -95,7 +94,7 @@ somebody there has nothing added.
 | `<power_bond>`, `[power_bond]` | a card's name by its number, the same as plain text |
 | `{red}`, `{cyan}`, `{gold}`, `{hint}` ... `{/}` | coloured text; `{name}` and `{meeting}` are the colours of names and meeting places in mails |
 | `{plain}` | the normal colour again, without a colour before it |
-| `{pause}`, `{clear}` | `pause` and an empty line inside the text of a `menu` or `ask` |
+| `{pause}`, `{break}` | the same inside the text of a `menu` or `ask` |
 | `{shake 20 3}` | shakes the screen: frames, strength |
 | `{sfx cheering}` | a sound effect |
 | `{face sheppard neutral}` | another portrait |

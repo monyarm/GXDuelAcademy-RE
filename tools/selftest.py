@@ -167,8 +167,8 @@ event 7:
     stage:
         npc jaden happy center
     jaden "Hi, {player}!" pause
-    jaden sad "Bye."
 
+    jaden sad "Bye." break
     jaden "{red}<kuriboh>{/}"
     say jaden "New."
     ask "Go?":

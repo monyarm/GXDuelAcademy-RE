@@ -1,7 +1,7 @@
 """Speech and other texts of the .evt files <-> the game's text codes (RE/research/event_format.md).
 
-A text is a list of lines: (expression, text, mark), where mark is '', 'pause' (#k) or 'close'
-(#r#e), or None for an empty line (#r, the box is cleared); lines in a row are joined by #n."""
+A text is a list of lines: (expression, text, mark), where mark is '', 'pause' (#k),
+'break' (#r, the box is cleared) or 'close' (#r#e); #n follows a line without one."""
 
 import functools
 import re
@@ -11,9 +11,9 @@ from gxda import cards, events
 
 # "name" and "meeting" are the colours of names and meeting places in mails
 COLOURS = {'red': '$C2', 'cyan': '$C3', 'gold': '$C4', 'hint': '@3', 'name': '@1', 'meeting': '@2'}
-CODES = {'plain': '$C1', 'pause': '#k', 'clear': '#r'}      # colours off; the marks inside a menu text
+CODES = {'plain': '$C1', 'pause': '#k', 'break': '#r'}      # colours off; the marks inside a menu text
 NOTE = '\u266a'               # US texts have it as "$t", JP texts as the character
-MARKS = {'': '', 'pause': '#k', 'close': '#r#e'}
+MARKS = {'': '', 'pause': '#k', 'break': '#r', 'close': '#r#e'}
 CODE = re.compile(r'''\{\{.*?\}\}                      # a user glyph, kept as it is
     | \$C(?P<colour>[1-4]) | @(?P<at>[1-7]) | \$p(?P<short>\d\d) | \$P(?P<full>\d\d) | \$s(?P<place>\d\d)
     | \$S(?P<area>\d\d) | \$l(?P<rank>\d\d) | \$(?P<own>[LY]) | \$y(?P<dorm>\d) | \$m(?P<string>\d{5})
@@ -115,9 +115,9 @@ def decode(code: str, speaker: int = 0, region: str = 'us') -> list:
         m = re.match(r'#>0_(\d\d)(\d)', s)
         if m and speaker and int(m[1]) == speaker and int(m[2]) in en['expression'][0]:
             expr, s = en['expression'][0][int(m[2])], s[7:]
-        lines.append((expr, _decode_line(s, colour, region), 'pause' if sep == '#k' else ''))
-        if sep == '#r':
-            lines.append(None)
+        lines.append((expr, _decode_line(s, colour, region), {'#k': 'pause', '#r': 'break'}.get(sep, '')))
+    if len(lines) > 1 and lines[-1] == ('', '', '') and lines[-2][2]:
+        lines.pop()                     # nothing after the last pause or break
     if close:
         lines[-1] = (*lines[-1][:2], 'close')
     return lines
@@ -183,12 +183,9 @@ def encode(lines: list, speaker: int = 0, region: str = 'us', where: str = '') -
         raise AssertionError(f'{where}: unknown code {m[0]}')
 
     for i, ln in enumerate(lines):
-        if ln is None:
-            out += '#r'
-            continue
-        if i and lines[i - 1] is not None and lines[i - 1][2] != 'pause':
+        if i:
             assert lines[i - 1][2] != 'close', f'{where}: text after "close"'
-            out += '#n'
+            out += '#n' * (not lines[i - 1][2])
         expr, s, mark = ln
         assert not expr or speaker, f'{where}: an expression needs a speaker'
         out += (f"#>0_{speaker:02d}{value('expression', expr)}" if expr else '') + MARKUP.sub(markup, s if region == 'jp' else s.replace(NOTE, '$t')) + MARKS[mark]

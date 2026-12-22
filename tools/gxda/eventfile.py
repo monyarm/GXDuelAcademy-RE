@@ -120,11 +120,7 @@ class _Writer:
 
     def speech(self, depth, text, start):
         who = slug('character', text.speaker) + ' ' if text.speaker else ''
-        for i, ln in enumerate(text.lines):
-            if ln is None:
-                self.out.append('')
-                continue
-            expr, s, mark = ln
+        for i, (expr, s, mark) in enumerate(text.lines):
             self.line(depth, ('' if i else start) + who + (expr and expr + ' ') + eventtext.quote(s) + (mark and ' ' + mark))
 
     def cut(self, texts):
@@ -435,7 +431,7 @@ class _Reader:
             self.fail(node, f'unexpected {w[1]!r} after the text')
         line = (expr, w[0][1:], mark)
         if before and not new and before.speaker == who:
-            before.lines += [None, line] if node.gap else [line]
+            before.lines.append(line)
             return before
         return Text([line], who, node.at)
 

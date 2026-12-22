@@ -27,13 +27,13 @@ MAX_DEPTH = 20
 
 class Node:
     """A line: its words and "strings", what follows a colon on it, and the block below it."""
-    def __init__(self, at, depth, words, colon=False, tail=(), gap=False):
-        self.at, self.depth, self.words, self.colon, self.tail, self.gap = at, depth, words, colon, list(tail), gap
+    def __init__(self, at, depth, words, colon=False, tail=()):
+        self.at, self.depth, self.words, self.colon, self.tail = at, depth, words, colon, list(tail)
         self.block = []
 
 
 def tree(src: str, where: str) -> list:
-    root, stack, gap = [], [], False
+    root, stack = [], []
     for n, raw in enumerate(src.splitlines(), 1):
         at, words, colon, tail = f'{where}:{n}', [], False, []
         for comment, string, sep, word, bad in TOKEN.findall(raw.rstrip()):
@@ -46,11 +46,9 @@ def tree(src: str, where: str) -> list:
             else:
                 (tail if colon else words).append(word or '"' + string.replace('\\"', '"'))
         if not words:
-            gap = gap or not raw.strip()
             continue
         indent = raw[:len(raw) - len(raw.lstrip())]
-        node = Node(at, len(indent), words, colon, tail, gap)
-        gap = False
+        node = Node(at, len(indent), words, colon, tail)
         assert '\t' not in indent, f'{at}: indent with spaces'
         while stack and stack[-1].depth >= node.depth:
             stack.pop()
@@ -150,7 +148,7 @@ def _filled(node: Node, got: dict, at: str) -> Node:
     def fill(words):
         return [word(w) for g, optional in groups(words, node.at)
                 if not optional or all(got.get(PARAM.sub(r'\1', w)) for w in g if PARAM.fullmatch(w) or len(g) == 1) for w in g]
-    out = Node(at, node.depth, fill(node.words), node.colon, fill(node.tail), node.gap)
+    out = Node(at, node.depth, fill(node.words), node.colon, fill(node.tail))
     out.block = [_filled(b, got, at) for b in node.block]
     return out
 
@@ -169,7 +167,6 @@ def expand(nodes: list, scenes: list, depth: int = 0) -> list:
         scene, got = called
         got = {k: v for k, v in scene.defaults.items() if v is not None} | got
         body = [_filled(copy.deepcopy(b), got, node.at) for b in scene.body]
-        body[0].gap = node.gap
         out += expand(body, scenes, depth + 1)
     return out
 
