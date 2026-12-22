@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Finalize a linked region ROM: write the region cartridge header with gbafix
-and pad/truncate to the target region ROM's exact size.  Region-specific data
-and code are compiled into the linked image already; this script only handles
-the header fields and size, which gbafix cannot fully produce without the
-target header spec.
+"""Finalize a linked region ROM: pad it to the size of the target ROM and write
+the region's cartridge header with gbafix.
+
+The padding is MSVC rand() output seeded with 1, starting right after the last
+data byte, as Konami's mastering tool wrote it (other Yu-Gi-Oh! GBA titles have
+the same stream), so added data only shortens it.
 """
 
 import argparse
@@ -14,6 +15,14 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from gxda import jsonc, paths  # noqa: E402
+
+
+def padding(length: int) -> bytes:
+    s, out = 1, bytearray(length)
+    for i in range(length):
+        s = (s * 214013 + 2531011) & 0xFFFFFFFF
+        out[i] = (s >> 16) & 0xFF
+    return bytes(out)
 
 
 def main() -> int:
@@ -40,9 +49,11 @@ def main() -> int:
         return 2
 
     data = open(args.base, 'rb').read()
+    size = os.path.getsize(args.rom)
+    assert len(data) <= size, f'{args.base}: {len(data)} bytes do not fit the {size} of {args.rom}'
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, 'wb') as f:
-        f.write(data)
+        f.write(data + padding(size - len(data)))
 
     flags = [
         args.gbafix,
@@ -53,10 +64,7 @@ def main() -> int:
         '-r' + str(cfg['revision']),
     ]
     subprocess.run(flags, check=True)
-
-    target_size = os.path.getsize(args.rom)
-    with open(args.out, 'r+b') as f:
-        f.truncate(target_size)
+    assert os.path.getsize(args.out) == size, f'{args.out}: gbafix changed the size'
     return 0
 
 

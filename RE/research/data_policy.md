@@ -81,8 +81,8 @@ refuse to overwrite existing committed files without `--force`.
 
 - ROM tail padding, file `0x17FD8D0..0x2000000` (8,398,640 B): MSVC
   `rand()` seeded with 1 (`s = s*214013 + 2531011`, byte = `s >> 16`),
-  Konami's mastering filler. `tools/gen_filler.py` writes
-  `tmp/generated/rom_filler.bin`; nothing is read from the ROM.
+  Konami's mastering filler. `tools/build_region.py` appends it to the
+  linked data; nothing is read from the ROM.
 - Derived assembler bins (`.4bpp`/`.8bpp`/`.gbapal`) and generated `.S`
   outputs under `tmp/generated/` are build intermediates and never
   committed, as are `tmp/` and `rebuilt.gba`.

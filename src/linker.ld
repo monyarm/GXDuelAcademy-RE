@@ -1,6 +1,6 @@
 /* GBA ROM linker script: every object in ROM order. An object is built from src/asm/PATH.S, tmp/generated/PATH.S or (C) tmp/generated/c/PATH.s; see the Makefile. */
 MEMORY {
-    ROM (rx) : ORIGIN = 0x08000000, LENGTH = 34M
+    ROM (rx) : ORIGIN = 0x08000000, LENGTH = 32M
     IWRAM (rwx) : ORIGIN = 0x03000000, LENGTH = 32K
     EWRAM (rwx) : ORIGIN = 0x02000000, LENGTH = 256K
 }
@@ -26,7 +26,6 @@ SECTIONS {
         INCLUDE src/ld/data_09400000.ld
         INCLUDE src/ld/data_09600000.ld
     } >ROM =0
-    ASSERT(SIZEOF(.text) <= 0x2000000, "ROM over 32 MiB: shorten the tail filler (tools/gen_filler.py) to make room for added data")
 
     /* Data that will be copied to IWRAM */
     .data : {

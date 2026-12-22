@@ -39,8 +39,7 @@
       "c/decks": 4
     },
     "pad_before": {
-      "c/credits_tables": 4,
-      "rom_filler": 4
+      "c/credits_tables": 4
     },
     "symbol_aliases": {
       "card_name_offsets_lookup": "card_name_offsets",
