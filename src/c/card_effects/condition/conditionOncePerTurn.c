@@ -7,7 +7,7 @@
 
 s32 ConditionOncePerTurn(struct CardEffectArgs *args) {
     s32 v0;
-    if (DUEL_FIELD->select.unk_1E_1 == args->player) {
+    if (DUEL_FIELD->select.turn_player == args->player) {
         v0 = (u16)TestCardFlagAt(args->location, 14);
     } else {
         v0 = 0;

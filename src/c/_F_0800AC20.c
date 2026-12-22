@@ -10,7 +10,7 @@ struct DB
 };
 
 void F_0800AC20(void) {
-    if (F_0808D060(DUEL_FIELD->select.unk_1E_2) != 0) {
+    if (F_0808D060(DUEL_FIELD->select.phase) != 0) {
         struct DB *p = (struct DB *)&DuelState;
         u32 mask = ~16;
         p->b &= mask;

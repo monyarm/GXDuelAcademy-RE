@@ -12,7 +12,7 @@ s32 CanTributeMagnetWarriors(s32 player, s32 source) {
     s32 i;
     s32 has_space = 1; /* always set, so the free-slot count below never runs; the original keeps the test */
     for (i = 0; i <= 4; i++) {
-        u8 location = DUEL_FIELD->select.unk_0[player][i];
+        u8 location = DUEL_FIELD->select.field[player][i];
         if (location != LOCATION_NONE) {
             u32 slot = LOCATION_SLOT(location);
             if (!IS_TOKEN_SLOT(slot) && (u16)F_08010814(location, 2, (u16)source)) {

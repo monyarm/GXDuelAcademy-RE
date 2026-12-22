@@ -1,0 +1,17 @@
+#include "global.h"
+#include "structs/Duelist.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+
+s32 ConditionSpiritualWaterArtAoi(struct CardEffectArgs *args) {
+    s32 i;
+    if (!Duelist[OPPONENT(args->player)].hand_count) return 0;
+    for (i = 0; i < 5; i++) {
+        u32 location = DUEL_FIELD->select.field[args->player][i];
+        if (location != LOCATION_NONE && (u16)F_0800DDC0(location, 3) &&
+            (u16)F_08010814(location, 3, args->location))
+            return 1;
+    }
+    return 0;
+}

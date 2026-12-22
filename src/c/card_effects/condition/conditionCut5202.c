@@ -1,0 +1,10 @@
+#include "global.h"
+#include "card_ids.h"
+#include "structs/CardEffectArgs.h"
+
+s32 ConditionCut5202(struct CardEffectArgs *args) {
+    if (!(u16)F_08010814(args->location, 3, args->location) ||
+        CountEffectCandidates(args->player, CARD_ORD_5202, 0) <= 0)
+        return 0;
+    return 1;
+}

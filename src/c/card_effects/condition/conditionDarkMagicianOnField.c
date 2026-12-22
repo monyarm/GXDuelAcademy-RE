@@ -9,7 +9,7 @@
 s32 ConditionDarkMagicianOnField(struct CardEffectArgs *args) {
     s32 i;
     for (i = 0; i <= 9; i++) {
-        u8 location = DUEL_FIELD->select.unk_0[args->player][i];
+        u8 location = DUEL_FIELD->select.field[args->player][i];
         if (location != LOCATION_NONE) {
             u32 slot = LOCATION_SLOT(location);
             if (!IS_TOKEN_SLOT(slot)) {

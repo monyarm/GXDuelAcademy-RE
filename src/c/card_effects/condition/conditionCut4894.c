@@ -6,7 +6,7 @@
 #include "structs/EffectContext.h"
 
 s32 ConditionCut4894(struct CardEffectArgs *args) {
-    if (DUEL_FIELD->select.unk_1E_2 != 1) {
+    if (DUEL_FIELD->select.phase != PHASE_STANDBY) {
         return 0;
     } else {
         if (CountMonsters(args->player) > 0) {

@@ -1,20 +1,29 @@
 #ifndef TARGET_SELECT_H
 #define TARGET_SELECT_H
 
+/* TargetSelect.phase */
+enum Phase
+{
+    PHASE_DRAW = 0,
+    PHASE_STANDBY = 1, /* Thunder of Ruler */
+    PHASE_MAIN_1 = 2,
+    PHASE_BATTLE = 3,
+    PHASE_MAIN_2 = 4, /* Embodiment of Apophis takes 2 and 4 */
+    PHASE_END = 5,
+};
+
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct TargetSelect
 {
-    u8 unk_0
-        [2]
-        [11]; /* per player: 5 monster, 5 spell/trap, 1 field zone; card-location bytes (player * 11 + zone) */
+    u8 field[2][11]; /* per player: 5 monster, 5 spell/trap, 1 field zone; card-location bytes */
     u8 unk_16[2];
     u8 unk_18_0:1;
     u8 unk_18_1:7;
     u8 unk_19[3];
     u16 unk_1C_0:16;
     u8 unk_1E_0:1;
-    u8 unk_1E_1:1; /* a player: Waboku needs the other one */
-    u8 unk_1E_2:3; /* F_0808D060 argument; Makiu and Overpowering Eye need 2 */
+    u8 turn_player:1;
+    u8 phase:3; /* enum Phase */
     u8 unk_1E_5:3;
     u8 unk_1F_0:5;
     u8 unk_1F_5:3;

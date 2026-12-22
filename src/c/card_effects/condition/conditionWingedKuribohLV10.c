@@ -9,7 +9,7 @@
 s32 ConditionWingedKuribohLV10(struct CardEffectArgs *args) {
 
     if (LOCATION_SLOT(LOCATION_CARD(args->location).zone) == ZONE_MONSTER &&
-        args->player != DUEL_FIELD->select.unk_1E_1 && DUEL_FIELD->select.unk_1E_2 == 3) {
+        args->player != DUEL_FIELD->select.turn_player && DUEL_FIELD->select.phase == PHASE_BATTLE) {
         return 1;
     } else {
         return 0;

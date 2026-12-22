@@ -8,7 +8,8 @@
 
 s32 ConditionReturnZombie(struct CardEffectArgs *args) {
 
-    if (args->player == DUEL_FIELD->select.unk_1E_1 && DUEL_FIELD->select.unk_1E_2 == 1 && args->event == 2) {
+    if (args->player == DUEL_FIELD->select.turn_player && DUEL_FIELD->select.phase == PHASE_STANDBY &&
+        args->event == 2) {
 
         if (LOCATION_SLOT(LOCATION_CARD(args->location).zone) == ZONE_GRAVEYARD) {
             if (Duelist[args->player].hand_count == 0)

@@ -3,8 +3,8 @@
 #include "structs/DuelField.h"
 
 s32 ConditionOverpoweringEye(void) {
-    switch (DUEL_FIELD->select.unk_1E_2) {
-        case 2:
+    switch (DUEL_FIELD->select.phase) {
+        case PHASE_MAIN_1:
             return 1;
     }
     return 0;

@@ -6,7 +6,7 @@
 #include "structs/EffectContext.h"
 
 s32 ConditionKarateMan(struct CardEffectArgs *args) {
-    if (DUEL_FIELD->select.unk_1E_1 == args->player) {
+    if (DUEL_FIELD->select.turn_player == args->player) {
         if ((u16)TestCardFlagAt(args->location, 14)) return 1;
     }
     return 0;

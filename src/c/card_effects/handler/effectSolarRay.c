@@ -11,7 +11,7 @@ s32 EffectSolarRay(struct CardEffectArgs *args) {
         count = 0;
         slot = 0;
         do {
-            location = TargetSelect.unk_0[CARD_EFFECT_ARGS_PLAYER_SHIFT(args)][slot];
+            location = TargetSelect.field[CARD_EFFECT_ARGS_PLAYER_SHIFT(args)][slot];
             if (location != LOCATION_NONE && CallCanTarget(args, location)) {
                 count += 1;
             }

@@ -11,7 +11,7 @@ s32 EffectStandbyCounter(struct CardEffectArgs *args) {
     s32 action;
     if (args->sub_event == 3 && args->event == 2) {
 
-        if (LOCATION_PLAYER(LOCATION_CARD(args->location).zone) == DUEL_FIELD->select.unk_1E_1 &&
+        if (LOCATION_PLAYER(LOCATION_CARD(args->location).zone) == DUEL_FIELD->select.turn_player &&
             LOCATION_SLOT(LOCATION_CARD(args->location).zone) == ZONE_MONSTER) {
             if (args->location != 0) {
                 action = ACTION_PLAYER_1 | ACTION_INCREMENT_TURN_COUNTER;

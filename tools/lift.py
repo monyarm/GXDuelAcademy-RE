@@ -1714,7 +1714,7 @@ def main() -> int:
         far = [s for i, (s, _) in enumerate(todo) if i % k < args.remote_jobs]
         todo = [t for i, t in enumerate(todo) if i % k >= args.remote_jobs]
         remote = remote_start(args.remote, far, args.remote_jobs, args.cflags)
-    with cf.ThreadPoolExecutor(args.jobs) as ex:
+    with cf.ThreadPoolExecutor(max(args.jobs, 1)) as ex:
         futs = {ex.submit(lift, s, n, args.cflags): s for s, n in todo}
         for i, f in enumerate(cf.as_completed(futs), 1):
             s = futs[f]

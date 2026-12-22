@@ -8,7 +8,7 @@
 
 s32 ConditionWaveMotionCannon(struct CardEffectArgs *args, u32 a1, s32 a2, s32 a3) {
     if (args->sub_event == 6) {
-        if (LOCATION_PLAYER(LOCATION_CARD(args->location).zone) == DUEL_FIELD->select.unk_1E_1 &&
+        if (LOCATION_PLAYER(LOCATION_CARD(args->location).zone) == DUEL_FIELD->select.turn_player &&
             LOCATION_SLOT(LOCATION_CARD(args->location).zone) == ZONE_SPELL_TRAP)
             return (u16)ConditionSendToGraveyard(args, a1);
     }

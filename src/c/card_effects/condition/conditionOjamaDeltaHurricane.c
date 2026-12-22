@@ -11,7 +11,7 @@ s32 ConditionOjamaDeltaHurricane(struct CardEffectArgs *args) {
     u16 found = 0;
     s32 i;
     for (i = 0; i <= 4; i++) {
-        u8 location = DUEL_FIELD->select.unk_0[args->player][i];
+        u8 location = DUEL_FIELD->select.field[args->player][i];
         if (location != LOCATION_NONE) {
             u32 slot = LOCATION_SLOT(location);
             if (!IS_TOKEN_SLOT(slot)) {
