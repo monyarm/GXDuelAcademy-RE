@@ -75,7 +75,7 @@ Work in bounded batches. Do not start a multi-hour background lift/permuter, and
    - `python3 tools/coverage.py`
    - after tool changes: `make check-tools`
    - format only C with `make format` / `make format-check`; never run clang-format over `.S`, `.ld`, or `.inc` files.
-6. Commit verified logical groups with `Assisted-by: Claude <noreply@anthropic.com>` (unsigned, no `Co-Authored-By`), never before verification passes. If the user is reviewing visual/ambiguous work, wait for their go-ahead before committing.
+6. Commit verified logical groups with an `Assisted-by` trailer naming harness and model (`Assisted-by: Claude Code (Claude Opus 5.6) <noreply@anthropic.com>`) (unsigned, no `Co-Authored-By`), never before verification passes. If the user is reviewing visual/ambiguous work, wait for their go-ahead before committing.
 
 ### Codegen cautions
 
