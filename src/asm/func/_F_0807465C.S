@@ -37,7 +37,7 @@ F_0807465C:
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
     ldr	r3, =Duelist
-    ldr	r4, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r4, =DUELIST_SIZE + Duelist_deck_count
     add	r2, r3, r4
     movs	r0, #63
     ldrb	r3, [r2, #0]

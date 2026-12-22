@@ -180,7 +180,7 @@ F_080750A0:
     add	r0, sl
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
-    ldr	r2, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r2, =DUELIST_SIZE + Duelist_deck_count
     add	r2, sl
     movs	r0, #63
     ldrb	r3, [r2, #0]
@@ -332,7 +332,7 @@ F_080750A0:
     add	r0, r9
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
-    ldr	r2, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r2, =DUELIST_SIZE + Duelist_deck_count
     add	r2, r9
     movs	r0, #63
     ldrb	r3, [r2, #0]
@@ -468,7 +468,7 @@ F_080750A0:
     add	r0, r9
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
-    ldr	r2, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r2, =DUELIST_SIZE + Duelist_deck_count
     add	r2, r9
     movs	r0, #63
     ldrb	r3, [r2, #0]

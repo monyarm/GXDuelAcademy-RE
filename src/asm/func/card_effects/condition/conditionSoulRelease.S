@@ -15,7 +15,7 @@ ConditionSoulRelease:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r3, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r3, =DUELIST_SIZE + Duelist_deck_count
     add	r0, r1, r3
     ldr	r0, [r0, #0]
     and	r0, r2

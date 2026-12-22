@@ -54,7 +54,7 @@ EffectDrawOnDestroy:
     and	r0, r5
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r4, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r4, =DUELIST_SIZE + Duelist_deck_count
     add	r0, r3, r4
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #19

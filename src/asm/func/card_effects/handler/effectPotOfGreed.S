@@ -52,7 +52,7 @@ EffectPotOfGreed:
     cmp	r0, #0
     beq	.L_skip_6
     ldr	r0, =Duelist
-    ldr	r1, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r1, =DUELIST_SIZE + Duelist_deck_count
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #19

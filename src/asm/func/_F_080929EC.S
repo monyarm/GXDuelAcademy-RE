@@ -149,7 +149,7 @@ F_080929EC:
     movs	r2, #0
     str	r2, [sp, #28]
     ldr	r7, =Duelist
-    ldr	r3, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r3, =DUELIST_SIZE + Duelist_deck_count
     add	r3, r3, r7
     mov	sl, r3
 .L_loop_7:
@@ -399,7 +399,7 @@ F_080929EC:
     movs	r0, #0
     str	r0, [sp, #28]
     ldr	r7, =Duelist
-    ldr	r1, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r1, =DUELIST_SIZE + Duelist_deck_count
     add	r1, r1, r7
     mov	sl, r1
 .L_loop_14:

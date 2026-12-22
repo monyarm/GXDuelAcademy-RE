@@ -34,6 +34,7 @@
   // function leaves out.
   "case_lists": {
     "ninja": {"archetype": "ninja"},
+    "skull_servant": {"archetype": "skull_servant"},
     // any Gravekeeper's monster but itself (Servant is a Spell)
     "gravekeepers_cannonholder_tribute": {
       "archetype": "gravekeepers",

@@ -56,6 +56,7 @@ New names for functions, struct fields, RAM, and parameters are reviewed by the 
   - `python3 tools/name_literals.py --fields`
   - `python3 tools/name_literals.py --masks`
 - Follow the field bitfield names generated in `tmp/generated/struct_offsets/<Struct>.inc`; do not hand-write offsets the DWARF generator owns.
+- A bitfield that crosses a halfword or word (`DuelCard.zone`, `Duelist.hand_count`) is one field with the original's type plus `__attribute__((packed))`, never `_lo`/`_hi` halves; see `agbcc-matching` section 6c.
 - A record repeated inside a block gets its own struct header (e.g. `DuelCard` inside `Duelist`).
 
 ## 4. Lift -> Apply -> Cleanup Loop

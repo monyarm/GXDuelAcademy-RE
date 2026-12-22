@@ -8,7 +8,7 @@ F_08072A34:
     add	r7, r0, #0
     movs	r4, #0
     ldr	r1, =Duelist
-    ldr	r0, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r0, =DUELIST_SIZE + Duelist_deck_count
     add	r2, r1, r0
     ldrh	r3, [r2, #0]
     lsl	r0, r3, #19

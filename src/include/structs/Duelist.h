@@ -25,14 +25,13 @@ struct Duelist
     u8 unk_1A_3:3;
     u8 unk_1A_6:1;
     u8 unk_1A_7:1;
-    u8 slots_used:7;     /* entries of cards in use (_F_08072994 inserts, _F_0800557C clears) */
-    u8 hand_count_lo:1;  /* hand count bit 0 */
-    u32 hand_count_hi:6; /* hand count bits 1..6 */
+    u8 slots_used:7; /* entries of cards in use (_F_08072994 inserts, _F_0800557C clears) */
+    /* crosses into the next word, as removed_count does; packed for the modern gcc that writes the offsets */
+    u32 hand_count:7 __attribute__((packed));
     u32 deck_count:7;
     u32 graveyard_count:7;
     u32 fusion_deck_count:7;
-    u32 removed_count_lo:5; /* removed count bits 0..4 */
-    u8 removed_count_hi:2;  /* removed count bits 5..6 */
+    u32 removed_count:7 __attribute__((packed));
     u8 unk_20_2:6;
     u8 unk_21[3];
     struct DuelCard cards[128];

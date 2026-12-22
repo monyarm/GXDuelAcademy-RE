@@ -222,7 +222,7 @@ F_08073C64:
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r7, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r7, =DUELIST_SIZE + Duelist_deck_count
     add	r1, r3, r7
     movs	r0, #63
     ldrb	r1, [r1, #0]
@@ -384,7 +384,7 @@ F_08073C64:
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r3, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r3, =DUELIST_SIZE + Duelist_deck_count
     add	r1, r4, r3
     movs	r0, #63
     ldrb	r1, [r1, #0]

@@ -53,7 +53,7 @@ F_08075E6C:
     b	.L_skip_3
 .L_skip_2:
     ldr	r2, =Duelist
-    ldr	r4, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r4, =DUELIST_SIZE + Duelist_deck_count
     add	r3, r2, r4
 .L_loop_5:
     mov	r0, sp

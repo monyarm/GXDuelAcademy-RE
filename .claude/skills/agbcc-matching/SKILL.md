@@ -165,6 +165,29 @@ Or rewrite the struct to group fields. See AGENTS.md "Assembly Functions" on str
 
 **Fast iteration tip:** compare a candidate C object directly against the existing target object (`objcopy -j .rom`, relocation records, and `objdump -D -j .rom -r`) before running the full link; this exposes register-allocation and pool-addend differences immediately. In the repo, `tools/lift.py --diff` remains the standard front door.
 
+## 6c. Bitfields: Declared Type, and Fields That Cross a Storage Unit
+
+old_agbcc computes a bitfield in the machine mode of its **declared type**, and packs a field across a halfword or word boundary. Both show in the asm, so a wrong header blocks every function that reads the field, whatever the C looks like.
+
+- **Wrong declared type.** Only the destination register of an `and` differs, and no cast, lever or permuter run fixes it. `DuelCard.zone` was `u32 zone:8`; the original is `u16 zone:8`. Sign: `and rMASK, rVALUE; lsl #16; lsr #23` right after `ldr; lsl #12; lsr #24`.
+- **One field written as two halves.** `ldrb [27]; lsr #7` and `ldrb [28]; and #63; lsl #1; orr` is a single 7-bit field that starts at bit 7 of byte 27, not a `_lo:1` and a `_hi:6` field: `Duelist.hand_count`.
+- **Declare such a field once, with `__attribute__((packed))`:**
+  ```c
+  u16 zone:8 __attribute__((packed));
+  u32 hand_count:7 __attribute__((packed));
+  ```
+  old_agbcc needs no attribute, but modern gcc writes our struct offsets (`tools/gxda/structs.py`) and would move the field to the next storage unit. That shifts every later offset and breaks the ROM.
+- **Check after such a change:** `sizeof` and the offsets in `tmp/generated/struct_offsets/<Struct>.inc` stay the same, then `make -j4 verify`. The `.inc` equate of a crossing field sits at the start of its storage unit, so an asm literal may need the name of the next field instead.
+- **Test cheaply first** with a local overlay struct in the candidate C, before editing the shared header.
+- **When stuck on one register**, dump RTL (`old_agbcc x.i -O2 -mthumb-interwork -da`) and compare modes (QI/HI/SI) before trying more rewrites.
+
+## 6d. Statement Shapes That Decide the Match
+
+- **Early returns.** A shift repeated although its result is still in a register (`lsr r1, r2, #24` twice) means separate `if (...) return 0;` statements, not one `&&` chain.
+- **Two return blocks.** `beq` to a late `movs r0, #1` with `movs r0, #0` first means `if (a != b) return 0; return 1;`.
+- **`x == 5 || x == 10`** folds into another form. `cmp #5; beq; cmp #10; bne` is a `switch` with two cases.
+- **`bgt`/`blt` on an extracted field** means a signed `switch` value: cast it to `s32`.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.

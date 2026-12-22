@@ -18,7 +18,7 @@ F_0807303C:
     add	r0, sl
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r1, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r1, =DUELIST_SIZE + Duelist_deck_count
     add	r1, sl
     movs	r0, #63
     ldrb	r1, [r1, #0]
@@ -70,7 +70,7 @@ F_0807303C:
     cmp	r1, #2
     bls	.L_loop
     ldr	r5, [sp, #0]
-    ldr	r1, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r1, =DUELIST_SIZE + Duelist_deck_count
     add	r1, sl
     movs	r0, #63
     ldrb	r1, [r1, #0]
@@ -96,7 +96,7 @@ F_0807303C:
     add	r0, r3, r2
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r4, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r4, =DUELIST_SIZE + Duelist_deck_count
     add	r1, r3, r4
     movs	r0, #63
     ldrb	r1, [r1, #0]
@@ -145,7 +145,7 @@ F_0807303C:
     add	r1, r4, r2
     ldrb	r1, [r1, #0]
     lsr	r3, r1, #7
-    ldr	r1, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r1, =DUELIST_SIZE + Duelist_deck_count
     add	r2, r4, r1
     movs	r1, #63
     ldrb	r2, [r2, #0]

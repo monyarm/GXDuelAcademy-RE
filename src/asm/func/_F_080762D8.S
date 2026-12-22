@@ -108,7 +108,7 @@ F_080762D8:
     mov	r0, r9
     ldrb	r0, [r0, #0]
     lsr	r2, r0, #7
-    ldr	r0, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r0, =DUELIST_SIZE + Duelist_deck_count
     add	r1, r5, r0
     movs	r0, #63
     ldrb	r1, [r1, #0]

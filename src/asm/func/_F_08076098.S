@@ -27,7 +27,7 @@ F_08076098:
     mov	r8, r0
     movs	r2, #0
     ldr	r3, =Duelist
-    ldr	r1, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r1, =DUELIST_SIZE + Duelist_deck_count
     add	r0, r3, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12
@@ -128,7 +128,7 @@ F_08076098:
 .L_skip_3:
     mov	r2, r9
     ldr	r3, =Duelist
-    ldr	r1, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r1, =DUELIST_SIZE + Duelist_deck_count
     add	r0, r3, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #12

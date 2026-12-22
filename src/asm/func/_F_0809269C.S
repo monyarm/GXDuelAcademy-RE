@@ -133,7 +133,7 @@ F_0809269C:
     bge	.L_skip_6
     add	r4, r3, #1
     mov	r7, sl
-    ldr	r5, =DUELIST_SIZE + Duelist_hand_count_hi
+    ldr	r5, =DUELIST_SIZE + Duelist_deck_count
     add	r5, r5, r7
     mov	r8, r5
     add	r5, r3, #3
