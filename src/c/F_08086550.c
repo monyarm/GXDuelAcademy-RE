@@ -11,5 +11,9 @@ void F_08086550(void) {
     LoadDataInWordChuncks((u32)&OBJ_PLTT + 128, &ui_card_info_frame_pal, 32);
     F_080E3D74((u32)&OBJ_VRAM + 20864, &ui_card_info_digits, 11, 1);
     LoadDataInWordChuncks((u32)&OBJ_PLTT + 32, &ui_card_info_lr_buttons_pal, 32);
+#ifdef REGION_JP
+    F_080E3D74((u32)&OBJ_VRAM + 21248, &ui_card_info_lr_buttons, 2, 2);
+#else
     F_080E3D74((u32)&OBJ_VRAM + 21248, &ui_card_info_lr_buttons, 6, 2);
+#endif
 }

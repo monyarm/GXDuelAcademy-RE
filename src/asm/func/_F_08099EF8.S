@@ -18,9 +18,17 @@ F_08099EF8:
     b	.L_skip_4
 .L_skip_3:
     ldr	r1, =str_status
+.ifdef REGION_JP
+    ldr	r0, =0xFFFFF5FC
+.else
     ldr	r0, =0xFFFFF6F4
+.endif
     add	r2, r1, r0
+.ifdef REGION_JP
+    ldr	r0, =0x0000044E
+.else
     ldr	r0, =0x00000406
+.endif
     add	r3, r1, r0
     movs	r0, #0
     bl	AskMultiple

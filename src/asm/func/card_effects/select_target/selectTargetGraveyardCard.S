@@ -403,13 +403,21 @@ SelectTargetGraveyardCard:
     .ltorg
 .L_skip_43:
     ldr	r1, =str_select_5_s_7_monster_to_special_summon_f
+.ifdef REGION_JP
+    ldr	r0, =0x00003AEC
+.else
     ldr	r0, =0x00003976
+.endif
     b	.L_skip_54
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_38:
     ldr	r1, =str_select_5_s_7_monster_to_special_summon_f
+.ifdef REGION_JP
+    ldr	r0, =0x00003B7C
+.else
     ldr	r0, =0x00003A1C
+.endif
 .L_skip_54:
     add	r2, r1, r0
     mov	r0, sp

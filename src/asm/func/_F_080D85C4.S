@@ -77,7 +77,11 @@ F_080D85C4:
     ldr	r1, =text_506
     cmp	r0, #0
     beq	.L_skip_6
+    .ifdef REGION_JP
+    add	r1, #24
+    .else
     add	r1, #34
+    .endif
 .L_skip_6:
     add	r0, r1, #0
     movs	r1, #2

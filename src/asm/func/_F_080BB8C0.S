@@ -47,7 +47,11 @@ F_080BB8C0:
     bne	.L_skip_3
     ldr	r0, =table_17D738C + 0x10
     ldr	r2, =table_17D738C + 0x20
+    .ifdef REGION_JP
+    movs	r1, #217
+    .else
     movs	r1, #218
+    .endif
     movs	r3, #0
     bl	AgbAssert
 .L_skip_3:
@@ -56,7 +60,11 @@ F_080BB8C0:
     bls	.L_skip_4
     ldr	r0, =table_17D738C + 0x10
     ldr	r2, =table_17D738C + 0x28
+    .ifdef REGION_JP
+    movs	r1, #222
+    .else
     movs	r1, #223
+    .endif
     movs	r3, #0
     bl	AgbAssert
 .L_skip_4:
@@ -64,7 +72,11 @@ F_080BB8C0:
     bls	.L_skip_5
     ldr	r0, =table_17D738C + 0x10
     ldr	r2, =table_17D738C + 0x30
+    .ifdef REGION_JP
+    movs	r1, #223
+    .else
     movs	r1, #224
+    .endif
     movs	r3, #0
     bl	AgbAssert
 .L_skip_5:
@@ -74,7 +86,11 @@ F_080BB8C0:
     bls	.L_skip_6
     ldr	r0, =table_17D738C + 0x10
     ldr	r2, =table_17D738C + 0x38
+    .ifdef REGION_JP
+    movs	r1, #224
+    .else
     movs	r1, #225
+    .endif
     movs	r3, #0
     bl	AgbAssert
 .L_skip_6:
@@ -90,7 +106,11 @@ F_080BB8C0:
     bls	.L_skip_8
     ldr	r0, =table_17D738C + 0x10
     ldr	r2, =table_17D738C + 0x48
+    .ifdef REGION_JP
+    movs	r1, #226
+    .else
     movs	r1, #227
+    .endif
     movs	r3, #0
     bl	AgbAssert
     b	.L_skip_8
@@ -103,7 +123,11 @@ F_080BB8C0:
     bls	.L_skip_8
     ldr	r0, =table_17D738C + 0x10
     ldr	r2, =table_17D738C + 0x58
+    .ifdef REGION_JP
+    movs	r1, #229
+    .else
     movs	r1, #230
+    .endif
     movs	r3, #0
     bl	AgbAssert
 .L_skip_8:

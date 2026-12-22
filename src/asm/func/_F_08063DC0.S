@@ -718,8 +718,11 @@ F_08063DC0:
     and	r0, r2
     b	.L_skip_15
     .hword 0x0000
-    strh	r6, [r0, #60]
-    lsr	r6, r0, #5
+.ifdef REGION_JP
+    .word str_select_5_s_7_monster_to_offer + 0x32
+.else
+    .word str_select_5_s_7_monster_to_offer + 0x20
+.endif
 .L_pool_55:
     .word 0xFF807FFF
 .L_skip_14:

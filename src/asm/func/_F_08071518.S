@@ -73,7 +73,7 @@ F_08071518:
     add	r0, r1, #0
     add	r2, r2, r0
     add	r2, r2, r6
-    ldr	r3, =token_records
+    ldr	r3, =token_records_lookup
     mov	r8, r3
     ldrh	r0, [r7, #0]
     sub	r0, #1

@@ -26,17 +26,29 @@ F_08099FE4:
     cmp	r0, #9
     bhi	.L_skip_6
     ldr	r1, =str_start_over
+    .ifdef REGION_JP
+    ldr	r0, =0x00000DA4
+    .else
     ldr	r0, =0x00000DB4
+    .endif
     add	r2, r1, r0
     add	r3, r1, #0
+    .ifdef REGION_JP
+    add	r3, #80
+    .else
     add	r3, #66
+    .endif
     movs	r0, #0
     bl	AskMultiple
     b	.L_skip_7
     .ltorg
 .L_skip_6:
     ldr	r1, =str_surrender_2
+    .ifdef REGION_JP
+    ldr	r0, =0xFFFFF2AC
+    .else
     ldr	r0, =0xFFFFF28E
+    .endif
     add	r2, r1, r0
     movs	r0, #0
     bl	AskBinaryQuestion

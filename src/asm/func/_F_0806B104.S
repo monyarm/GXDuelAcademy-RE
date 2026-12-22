@@ -46,7 +46,11 @@ F_0806B104:
     ldr	r4, =str_this_card_destroyed_your_opponent_s_mons
     cmp	r0, #0
     beq	.L_skip_5
+    .ifdef REGION_JP
+    sub	r4, #30
+    .else
     sub	r4, #38
+    .endif
 .L_skip_5:
     movs	r0, #127
     and	r0, r3

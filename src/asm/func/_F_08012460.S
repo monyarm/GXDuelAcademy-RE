@@ -56,7 +56,7 @@ F_08012460:
     ldrh	r5, [r5, #36]
     lsl	r2, r5, #17
     lsr	r2, r2, #13
-    ldr	r0, =token_records
+    ldr	r0, =token_records_lookup
     sub	r2, #16
     add	r2, r2, r0
     movs	r0, #31

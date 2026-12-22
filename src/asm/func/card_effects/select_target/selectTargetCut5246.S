@@ -15,7 +15,11 @@ SelectTargetCut5246:
     .hword 0xD11A
     .hword 0x480B
     .hword 0xF7B4
+    .ifdef REGION_JP
+    .hword 0xFD36
+    .else
     .hword 0xFCB8
+    .endif
     .hword 0x2010
     .hword 0x4240
     .hword 0x7A21
@@ -36,8 +40,11 @@ SelectTargetCut5246:
     .hword 0x0000
     .hword 0xFD00
     .hword 0x0201
-    .hword 0x98E0
-    .hword 0x0946
+.ifdef REGION_JP
+    .word str_there_are_6_d_7_remaining + 0x14
+.else
+    .word str_there_are_6_d_7_remaining + 0x1C
+.endif
     .hword 0x03FF
     .hword 0xFFFC
     .hword 0x4906
@@ -52,7 +59,11 @@ SelectTargetCut5246:
     .hword 0x20E0
     .hword 0x0300
     .hword 0xF7B4
+    .ifdef REGION_JP
+    .hword 0xF9B9
+    .else
     .hword 0xF93B
+    .endif
     .hword 0xE004
     .hword 0x0040
     .hword 0x0300

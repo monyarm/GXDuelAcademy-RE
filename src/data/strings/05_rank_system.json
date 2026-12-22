@@ -5,88 +5,103 @@
    "label": "rank_title_king_of_games"
   },
   {
-   "asciz": "King of Games"
+   "asciz": "King of Games",
+   "glyphs_jp": "デュエルキング"
   },
   {
    "label": "rank_title_prince_of_games"
   },
   {
-   "asciz": "Prince of Games"
+   "asciz": "Prince of Games",
+   "glyphs_jp": "デュエルプリンス"
   },
   {
    "label": "rank_title_celebrity_duelist"
   },
   {
-   "asciz": "Celebrity Duelist"
+   "asciz": "Celebrity Duelist",
+   "glyphs_jp": "セレブデュエリスト"
   },
   {
    "label": "rank_title_elite_duelist"
   },
   {
-   "asciz": "Elite Duelist"
+   "asciz": "Elite Duelist",
+   "glyphs_jp": "エリートデュエリスト"
   },
   {
    "label": "rank_title_honored_duelist"
   },
   {
-   "asciz": "Honored Duelist"
+   "asciz": "Honored Duelist",
+   "glyphs_jp": "優等生デュエリスト"
   },
   {
    "label": "rank_title_shrewd_duelist"
   },
   {
-   "asciz": "Shrewd Duelist"
+   "asciz": "Shrewd Duelist",
+   "glyphs_jp": "やり手デュエリスト"
   },
   {
    "label": "rank_title_superior_duelist"
   },
   {
-   "asciz": "Superior Duelist"
+   "asciz": "Superior Duelist",
+   "glyphs_jp": "優秀デュエリスト"
   },
   {
    "label": "rank_title_calm_duelist"
   },
   {
-   "asciz": "Calm Duelist"
+   "asciz": "Calm Duelist",
+   "glyphs_jp": "冷静デュエリスト"
   },
   {
    "label": "rank_title_fiery_duelist"
   },
   {
-   "asciz": "Fiery Duelist"
+   "asciz": "Fiery Duelist",
+   "glyphs_jp": "熱血デュエリスト"
   },
   {
    "label": "rank_title_average_duelist"
   },
   {
-   "asciz": "Average Duelist"
+   "asciz": "Average Duelist",
+   "glyphs_jp": "一般デュエリスト"
   },
   {
    "label": "rank_title_novice_duelist"
   },
   {
-   "asciz": "Novice Duelist"
+   "asciz": "Novice Duelist",
+   "glyphs_jp": "駆け出しデュエリスト"
   },
   {
    "label": "rank_title_apprentice_duelist"
   },
   {
-   "asciz": "Apprentice Duelist"
+   "asciz": "Apprentice Duelist",
+   "glyphs_jp": "見習いデュエリスト"
   },
   {
    "label": "rank_title_dropout_boy"
   },
   {
-   "asciz": "Dropout Boy"
+   "asciz": "Dropout Boy",
+   "glyphs_jp": "ドロップアウトボーイ"
   },
   {
-   "asciz": "Occult Duelist"
+   "asciz": "Occult Duelist",
+   "glyphs_jp": "オカルトデュエリスト"
   },
   {
    "label": "str_duel_points"
   },
   {
-   "asciz": "Duel Points"
+   "asciz": "Duel Points",
+   "glyphs_jp": "デュエルポイント"
   },
   {
    "bytes": [
@@ -100,91 +115,117 @@
     0,
     0,
     0
+   ],
+   "glyphs_jp": [
+    "ひらがな",
+    "カタナカ",
+    "英数",
+    "定型",
+    "記号"
    ]
   },
   {
    "label": "str_status_2"
   },
   {
-   "asciz": "Status"
+   "asciz": "Status",
+   "glyphs_jp": "ステータス"
   },
   {
    "label": "str_limitation"
   },
   {
-   "asciz": "Limitation"
+   "asciz": "Limitation",
+   "glyphs_jp": "禁止制限カード"
   },
   {
    "label": "str_calendar"
   },
   {
-   "asciz": "Calendar"
+   "asciz": "Calendar",
+   "glyphs_jp": "カレンダー"
   },
   {
    "label": "str_edit_deck"
   },
   {
-   "asciz": "Edit Deck"
+   "asciz": "Edit Deck",
+   "glyphs_jp": "デッキの編集"
   },
   {
    "label": "str_save"
   },
   {
-   "asciz": "Save"
+   "asciz": "Save",
+   "glyphs_jp": "セーブ"
   },
   {
    "label": "str_send_mail"
   },
   {
-   "asciz": "Send Mail"
+   "asciz": "Send Mail",
+   "glyphs_jp": "メール送信"
   },
   {
    "label": "str_option"
   },
   {
-   "asciz": "Option"
+   "asciz": "Option",
+   "glyphs_jp": "オプション"
   },
   {
    "label": "str_transmit"
   },
   {
-   "asciz": "Transmit"
+   "asciz": "Transmit",
+   "glyphs_jp": "通信"
   },
   {
-   "asciz": "Look at current record."
+   "asciz": "Look at current record.",
+   "glyphs_jp": "今までのあなたのせいせきを見ます。"
   },
   {
-   "asciz": "Look at current limitation rule."
+   "asciz": "Look at current limitation rule.",
+   "glyphs_jp": "今の禁止・制限・準制限カードのリストを見ます。"
   },
   {
-   "asciz": "Look at schedule."
+   "asciz": "Look at schedule.",
+   "glyphs_jp": "予定を見ることができます。"
   },
   {
-   "asciz": "Edit your Deck."
+   "asciz": "Edit your Deck.",
+   "glyphs_jp": "デッキやサイドデッキの編集を行います。"
   },
   {
-   "asciz": "Save game data."
+   "asciz": "Save game data.",
+   "glyphs_jp": "これまでのゲームデータをセーブします。"
   },
   {
-   "asciz": "Request a Duel against a rival."
+   "asciz": "Request a Duel against a rival.",
+   "glyphs_jp": "メールでライバルへデュエルを申しこむことが出来ます。"
   },
   {
-   "asciz": "Change options, such as animation speed and so on."
+   "asciz": "Change options, such as animation speed and so on.",
+   "glyphs_jp": "アニメーションのスピード、デュエルの確認タイミングなどのオプションをかえることができます。"
   },
   {
-   "asciz": "Use the Game Boy Advance Game Link cable to trade cards or link battle."
+   "asciz": "Use the Game Boy Advance Game Link cable to trade cards or link battle.",
+   "glyphs_jp": "GBA専用通信ケーブルを利用してカードのトレードや通信対戦を行うことができます。"
   },
   {
-   "asciz": "Duel against another GBA via Game Link cable."
+   "asciz": "Duel against another GBA via Game Link cable.",
+   "glyphs_jp": "通信ケーブルでつながれた別のGBAとデュエルを行います。"
   },
   {
-   "asciz": "Trade cards with another GBA via Game Link cable."
+   "asciz": "Trade cards with another GBA via Game Link cable.",
+   "glyphs_jp": "通信ケーブルでつながれた別のGBAとカードのトレードを行います。"
   },
   {
    "label": "str_saving_data_now"
   },
   {
-   "asciz": "Saving data now."
+   "asciz": "Saving data now.",
+   "glyphs_jp": "セーブ中です。しばらくお待ちください。"
   }
  ]
 }

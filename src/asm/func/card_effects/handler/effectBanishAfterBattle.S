@@ -132,7 +132,7 @@ EffectBanishAfterBattle:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    ldr	r4, =card_name_offsets - 0x4
+    ldr	r4, =card_name_offsets_lookup
     ldr	r3, =Duelist
     lsl	r2, r2, #23
     lsr	r1, r2, #24
@@ -206,7 +206,7 @@ EffectBanishAfterBattle:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r4, =card_name_offsets - 0x4
+    ldr	r4, =card_name_offsets_lookup
     ldr	r3, =Duelist
     ldrh	r2, [r5, #6]
     movs	r0, #127
@@ -274,7 +274,7 @@ EffectBanishAfterBattle:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
-    ldr	r4, =card_name_offsets - 0x4
+    ldr	r4, =card_name_offsets_lookup
     ldr	r3, =Duelist
     ldrh	r2, [r5, #4]
     movs	r0, #127

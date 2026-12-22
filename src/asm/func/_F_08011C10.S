@@ -39,7 +39,7 @@ F_08011C10:
     sub	r2, r0, #1
     cmp	r6, #0
     beq	.L_skip_4
-    ldr	r0, =token_records
+    ldr	r0, =token_records_lookup
     lsl	r1, r2, #4
     add	r1, r1, r0
     ldrh	r0, [r1, #12]
@@ -49,7 +49,7 @@ F_08011C10:
     bne	.L_skip_5
     b	.L_skip_2
 .L_skip_5:
-    ldr	r0, =token_records
+    ldr	r0, =token_records_lookup
     lsl	r1, r2, #4
     add	r1, r1, r0
     ldrh	r0, [r1, #14]

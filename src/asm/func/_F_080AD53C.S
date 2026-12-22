@@ -141,7 +141,7 @@ F_080AD53C:
     b	.L_skip_6
     .ltorg
 .L_skip_5:
-    ldr	r0, =card_name_offsets - 0x4
+    ldr	r0, =card_name_offsets_lookup
     lsl	r2, r4, #2
     add	r0, r2, r0
     ldr	r1, [r0, #0]
@@ -171,7 +171,7 @@ F_080AD53C:
     b	.L_skip_8
     .ltorg
 .L_skip_7:
-    ldr	r0, =card_name_offsets - 0x4
+    ldr	r0, =card_name_offsets_lookup
     add	r0, r4, r0
     ldr	r1, [r0, #0]
     ldr	r0, =card_names

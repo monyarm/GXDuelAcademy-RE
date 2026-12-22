@@ -47,6 +47,36 @@
       "Harbor"
     ]
   },
+  "names_jp": {
+    "Duel Academy": "アカデミア本校舎",
+    "Obelisk Blue - Boys' Dorm": "オベリスク・ブルー男子寮",
+    "Obelisk Blue - Girls' Dorm": "オベリスク・ブルー女子寮",
+    "Ra Yellow Dorm": "ラー・イエロー寮",
+    "Slifer Red Dorm": "オシリス・レッド寮",
+    "Ocean": "海岸",
+    "Volcano": "火山",
+    "Harbor": "港",
+    "Front of School": "校舎前",
+    "Duel Arena": "デュエル施設",
+    "Test Room": "試験会場",
+    "Classroom": "教室",
+    "Gym": "体育館",
+    "Shop": "購買部",
+    "Principal's Office": "校長室",
+    "Dr. Crowler's Room": "クロノス教諭室",
+    "Front of Dorm": "寮舎前",
+    "Lobby": "ロビー",
+    "Your Room": "自分の部屋",
+    "Cafeteria": "食堂",
+    "Headmaster's Room": "寮長の部屋",
+    "Jaden's Room": "十代たちの部屋",
+    "Next to Ocean": "海岸沿い",
+    "Near Crater": "火口付近",
+    "Obelisk Blue": "オベリスク・ブルー",
+    "Ra Yellow": "ラー・イエロー",
+    "Slifer Red": "オシリス・レッド",
+    "Zane's Room": "丸藤　亮の部屋"
+  },
   "extras": {
     "zane_room": "Zane's Room"
   }

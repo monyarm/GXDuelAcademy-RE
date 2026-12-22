@@ -5,15 +5,28 @@ F_08089794:
 #define FLAG_VAL r5
     push	{r4, r5, lr}
     ldr	BASE_PTR, =TextState
+    .ifdef REGION_JP
+    @ JP tests the save option bits instead of the cartridge game-code character.
+    ldr	r1, =SaveData
+    movs	r2, #7
+    ldrb	r1, [r1, #0]
+    and	r2, r1
+    neg	r2, r2
+    movs	r5, #1
+    lsr	r2, r2, #31
+    movs	r1, #2
+    neg	r1, r1
+    .else
     ldr	r1, =rom_game_code + 0x2
     ldrh	r1, [r1, #0]
     lsr	r2, r1, #8
     movs	r1, #74
     eor	r2, r1
     neg	r2, r2
-    movs	FLAG_VAL, #1
+    movs	r5, #1
     lsr	r2, r2, #31
     sub	r1, #76
+    .endif
     ldrb	r3, [BASE_PTR, #8]
     and	r1, r3
     orr	r1, r2

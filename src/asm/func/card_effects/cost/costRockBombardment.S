@@ -39,7 +39,11 @@ CostRockBombardment:
     b	.L_skip_3
 .L_skip_4:
     ldr	r1, =str_select_5_s_7_monster_to_send_to_the_grav
+.ifdef REGION_JP
+    ldr	r0, =0x0000144C
+.else
     ldr	r0, =0x00001478
+.endif
     add	r2, r1, r0
     mov	r0, sp
     bl	ReplaceStringInTemplate2

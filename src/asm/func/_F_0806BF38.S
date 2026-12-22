@@ -41,7 +41,11 @@ F_0806BF38:
     .word .L_case_7
     .word .L_case_8
 .L_case:
+    .ifdef REGION_JP
+    .hword 0xF002, 0xFFC4
+    .else
     .hword 0xF002, 0xFFCE   @ bllt	0x806ef38
+    .endif
     b	.L_skip_4
 .L_case_2:
     bl	F_0806F308

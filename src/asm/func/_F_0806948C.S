@@ -203,7 +203,11 @@ F_0806948C:
     bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
+    .ifdef REGION_JP
+    bne	.L_skip_23
+    .else
     beq	.L_skip_23
+    .endif
     b	.L_skip_17
 .L_skip_23:
     ldr	r1, [r6, #0]
@@ -738,7 +742,11 @@ F_0806948C:
     bl	TestCardFlagAt
     lsl	r0, r0, #16
     cmp	r0, #0
+    .ifdef REGION_JP
+    beq	.L_skip_41
+    .else
     bne	.L_skip_41
+    .endif
     mov	r2, sl
     ldrh	r2, [r2, #2]
     lsl	r1, r2, #19

@@ -25,7 +25,11 @@ SelectTargetMakiu:
     add	r1, r4, #0
     bl	ReplaceStringInTemplate2
     add	r5, sp, #256
+.ifdef REGION_JP
+    ldr	r0, =0x00002518
+.else
     ldr	r0, =0x0000259A
+.endif
     add	r4, r4, r0
     add	r0, r5, #0
     mov	r1, sp

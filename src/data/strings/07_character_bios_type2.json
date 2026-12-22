@@ -2,31 +2,250 @@
  "domain": "character_bios_type2",
  "entries": [
   {
-   "include": "roster_en_bios.S"
+   "include": "roster_en_bios.S",
+   "include_jp": [
+    {
+     "label": "char_bio_0"
+    },
+    {
+     "glyphs": "オシリス・レッドのエース。数々のＥ・ＨＥＲＯを使いこなす。デュエルの精霊の声が聞けるといううわさあり。"
+    },
+    {
+     "label": "char_bio_1"
+    },
+    {
+     "glyphs": "十代のことを兄としたう、オシリス・レッドの少年。乗り物を中心としたビークロイドデッキを使いこなす。"
+    },
+    {
+     "label": "char_bio_2"
+    },
+    {
+     "glyphs": "オシリス・レッドの落第生。コアラやカンガルーを中心としたオーストラリアデッキを使う。"
+    },
+    {
+     "label": "char_bio_3"
+    },
+    {
+     "glyphs": "入学筆記試験をトップで通過したラー・イエローの秀才。論理派で相手によって６つのデッキを使いこなす。"
+    },
+    {
+     "label": "char_bio_4"
+    },
+    {
+     "glyphs": "デュエル・アカデミアのアイドル。デュエルの実力もオベリスク・ブルー女子の中でトップクラス。"
+    },
+    {
+     "label": "char_bio_5"
+    },
+    {
+     "glyphs": "自他共に認めるデュエル・アカデミアのトップデュエリスト。その強さから『カイザー』の異名を持つ。"
+    },
+    {
+     "label": "char_bio_6"
+    },
+    {
+     "glyphs": "カイザーの後をつぐオベリスク・ブルーのエリート。非常にプライドが高い。"
+    }
+   ]
   },
   {
-   "include": "types_attr_names_2.S"
+   "include": "types_attr_names_2.S",
+   "include_jp": [
+    {
+     "label": "type2_attr_name_light"
+    },
+    {
+     "glyphs": "光"
+    },
+    {
+     "label": "type2_attr_name_dark"
+    },
+    {
+     "glyphs": "闇"
+    },
+    {
+     "label": "type2_attr_name_water"
+    },
+    {
+     "glyphs": "水"
+    },
+    {
+     "label": "type2_attr_name_fire"
+    },
+    {
+     "glyphs": "炎"
+    },
+    {
+     "label": "type2_attr_name_earth"
+    },
+    {
+     "glyphs": "地"
+    },
+    {
+     "label": "type2_attr_name_wind"
+    },
+    {
+     "glyphs": "風"
+    }
+   ]
   },
   {
    "label": "type2_name_spell"
   },
   {
-   "asciz": "Spell"
+   "asciz": "Spell",
+   "glyphs_jp": "魔"
   },
   {
    "label": "type2_name_trap"
   },
   {
-   "asciz": "Trap"
+   "asciz": "Trap",
+   "glyphs_jp": "罠"
   },
   {
    "label": "type2_name_divine"
   },
   {
-   "asciz": "Divine"
+   "asciz": "Divine",
+   "glyphs_jp": "神"
   },
   {
-   "include": "types_race_names_2.S"
+   "include": "types_race_names_2.S",
+   "include_jp": [
+    {
+     "label": "type2_name_dragon"
+    },
+    {
+     "glyphs": "ドラゴン"
+    },
+    {
+     "label": "type2_name_spirit"
+    },
+    {
+     "glyphs": "死霊"
+    },
+    {
+     "label": "type2_name_fiend"
+    },
+    {
+     "glyphs": "悪魔"
+    },
+    {
+     "label": "type2_name_sea_serpent"
+    },
+    {
+     "glyphs": "海竜"
+    },
+    {
+     "label": "type2_name_rock"
+    },
+    {
+     "glyphs": "岩石"
+    },
+    {
+     "label": "type2_name_machine"
+    },
+    {
+     "glyphs": "機械"
+    },
+    {
+     "label": "type2_name_fish"
+    },
+    {
+     "glyphs": "魚"
+    },
+    {
+     "label": "type2_name_dinosaur"
+    },
+    {
+     "glyphs": "恐竜"
+    },
+    {
+     "label": "type2_name_insect"
+    },
+    {
+     "glyphs": "昆虫"
+    },
+    {
+     "label": "type2_name_beast_warrior"
+    },
+    {
+     "glyphs": "獣戦士"
+    },
+    {
+     "label": "type2_name_plant"
+    },
+    {
+     "glyphs": "植物"
+    },
+    {
+     "label": "type2_name_aqua"
+    },
+    {
+     "glyphs": "水"
+    },
+    {
+     "label": "type2_name_warrior"
+    },
+    {
+     "glyphs": "戦士"
+    },
+    {
+     "label": "type2_name_winged_beast"
+    },
+    {
+     "glyphs": "鳥獣"
+    },
+    {
+     "label": "type2_name_fairy"
+    },
+    {
+     "glyphs": "天使"
+    },
+    {
+     "label": "type2_name_spellcaster"
+    },
+    {
+     "glyphs": "魔法使い"
+    },
+    {
+     "label": "type2_name_thunder"
+    },
+    {
+     "glyphs": "雷"
+    },
+    {
+     "label": "type2_name_reptile"
+    },
+    {
+     "glyphs": "爬虫類"
+    },
+    {
+     "label": "type2_name_ocean"
+    },
+    {
+     "glyphs": "海"
+    },
+    {
+     "label": "type2_name_ancient"
+    },
+    {
+     "glyphs": "古代"
+    },
+    {
+     "label": "type2_name_vehicle"
+    },
+    {
+     "glyphs": "乗り物"
+    },
+    {
+     "label": "type2_name_flash"
+    },
+    {
+     "glyphs": "閃光"
+    }
+   ]
   },
   {
    "label": "ui_emote_00"
@@ -74,13 +293,15 @@
    "label": "ui_emote_07"
   },
   {
-   "sjis": "(^o^)丿"
+   "sjis": "(^o^)丿",
+   "glyphs_jp": "(^o^)丿"
   },
   {
    "label": "ui_emote_08"
   },
   {
-   "sjis": "(^O^)／"
+   "sjis": "(^O^)／",
+   "glyphs_jp": "(^O^)／"
   },
   {
    "label": "ui_emote_09"
@@ -104,238 +325,278 @@
    "label": "ui_boy"
   },
   {
-   "asciz": "Boy"
+   "asciz": "Boy",
+   "glyphs_jp": "男"
   },
   {
    "label": "ui_girl"
   },
   {
-   "asciz": "Girl"
+   "asciz": "Girl",
+   "glyphs_jp": "女"
   },
   {
    "label": "ui_human"
   },
   {
-   "asciz": "Human"
+   "asciz": "Human",
+   "glyphs_jp": "人間"
   },
   {
    "label": "ui_king"
   },
   {
-   "asciz": "King"
+   "asciz": "King",
+   "glyphs_jp": "王"
   },
   {
    "label": "ui_great_king"
   },
   {
-   "asciz": "Great King"
+   "asciz": "Great King",
+   "glyphs_jp": "大王"
   },
   {
-   "asciz": "Queen"
+   "asciz": "Queen",
+   "glyphs_jp": "女王"
   },
   {
    "label": "ui_fiend_king"
   },
   {
-   "asciz": "Fiend King"
+   "asciz": "Fiend King",
+   "glyphs_jp": "魔王"
   },
   {
    "label": "ui_squadron"
   },
   {
-   "asciz": "Squadron"
+   "asciz": "Squadron",
+   "glyphs_jp": "戦隊"
   },
   {
    "label": "ui_commanding_officer"
   },
   {
-   "asciz": "Commanding Officer"
+   "asciz": "Commanding Officer",
+   "glyphs_jp": "隊長"
   },
   {
    "label": "ui_three_sisters"
   },
   {
-   "asciz": "Three Sisters"
+   "asciz": "Three Sisters",
+   "glyphs_jp": "三姉妹"
   },
   {
    "label": "ui_greatest"
   },
   {
-   "asciz": "Greatest"
+   "asciz": "Greatest",
+   "glyphs_jp": "最強"
   },
   {
    "label": "ui_invincible"
   },
   {
-   "asciz": "Invincible"
+   "asciz": "Invincible",
+   "glyphs_jp": "無敵"
   },
   {
    "label": "ui_hero"
   },
   {
-   "asciz": "Hero"
+   "asciz": "Hero",
+   "glyphs_jp": "勇者"
   },
   {
    "label": "ui_army"
   },
   {
-   "asciz": "Army"
+   "asciz": "Army",
+   "glyphs_jp": "軍団"
   },
   {
    "label": "ui_sir"
   },
   {
-   "asciz": "Sir"
+   "asciz": "Sir",
+   "glyphs_jp": "様"
   },
   {
    "label": "ui_slacker"
   },
   {
-   "asciz": "Slacker"
+   "asciz": "Slacker",
+   "glyphs_jp": "凡骨"
   },
   {
    "label": "ui_small_fry"
   },
   {
-   "asciz": "Small Fry"
+   "asciz": "Small Fry",
+   "glyphs_jp": "雑魚"
   },
   {
    "label": "ui_emperor"
   },
   {
-   "asciz": "Emperor"
+   "asciz": "Emperor",
+   "glyphs_jp": "皇帝"
   },
   {
    "label": "ui_special_2"
   },
   {
-   "asciz": "Special"
+   "asciz": "Special",
+   "glyphs_jp": "必殺"
   },
   {
    "label": "ui_mask"
   },
   {
-   "asciz": "Mask"
+   "asciz": "Mask",
+   "glyphs_jp": "仮面"
   },
   {
    "label": "ui_millennium"
   },
   {
-   "asciz": "Millennium"
+   "asciz": "Millennium",
+   "glyphs_jp": "千年"
   },
   {
    "label": "ui_legend"
   },
   {
-   "asciz": "Legend"
+   "asciz": "Legend",
+   "glyphs_jp": "伝説"
   },
   {
    "label": "ui_brothers"
   },
   {
-   "asciz": "Brothers"
+   "asciz": "Brothers",
+   "glyphs_jp": "兄弟"
   },
   {
    "label": "ui_gravekeeper"
   },
   {
-   "asciz": "Gravekeeper"
+   "asciz": "Gravekeeper",
+   "glyphs_jp": "墓守"
   },
   {
    "label": "ui_restore"
   },
   {
-   "asciz": "Restore"
+   "asciz": "Restore",
+   "glyphs_jp": "回復"
   },
   {
    "label": "ui_space"
   },
   {
-   "asciz": "Space"
+   "asciz": "Space",
+   "glyphs_jp": "宇宙"
   },
   {
    "label": "ui_knight"
   },
   {
-   "asciz": "Knight"
+   "asciz": "Knight",
+   "glyphs_jp": "騎士"
   },
   {
    "label": "ui_police"
   },
   {
-   "asciz": "Police"
+   "asciz": "Police",
+   "glyphs_jp": "刑事"
   },
   {
    "label": "ui_special_attack"
   },
   {
-   "asciz": "Special Attack"
+   "asciz": "Special Attack",
+   "glyphs_jp": "特攻"
   },
   {
    "label": "ui_super"
   },
   {
-   "asciz": "Super"
+   "asciz": "Super",
+   "glyphs_jp": "超"
   },
   {
    "label": "ui_rascal"
   },
   {
-   "asciz": "Rascal"
+   "asciz": "Rascal",
+   "glyphs_jp": "野郎"
   },
   {
    "label": "ui_comet"
   },
   {
-   "asciz": "Comet"
+   "asciz": "Comet",
+   "glyphs_jp": "彗星"
   },
   {
    "label": "ui_black"
   },
   {
-   "asciz": "Black"
+   "asciz": "Black",
+   "glyphs_jp": "黒い"
   },
   {
    "label": "ui_white"
   },
   {
-   "asciz": "White"
+   "asciz": "White",
+   "glyphs_jp": "白い"
   },
   {
    "label": "ui_red"
   },
   {
-   "asciz": "Red"
+   "asciz": "Red",
+   "glyphs_jp": "赤い"
   },
   {
    "label": "ui_blue"
   },
   {
-   "asciz": "Blue"
+   "asciz": "Blue",
+   "glyphs_jp": "青い"
   },
   {
    "label": "ui_yellow"
   },
   {
-   "asciz": "Yellow"
+   "asciz": "Yellow",
+   "glyphs_jp": "黄色"
   },
   {
    "label": "ui_green"
   },
   {
-   "asciz": "Green"
+   "asciz": "Green",
+   "glyphs_jp": "緑色"
   },
   {
    "label": "ui_special_1"
   },
   {
-   "asciz": "Special"
+   "asciz": "Special",
+   "glyphs_jp": "特殊"
   },
   {
    "label": "ui_not_use"
   },
   {
-   "asciz": "Not Use"
+   "asciz": "Not Use",
+   "glyphs_jp": "試験"
   }
  ]
 }

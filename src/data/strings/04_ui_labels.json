@@ -5,112 +5,139 @@
    "label": "ui_number"
   },
   {
-   "asciz": "Number"
+   "asciz": "Number",
+   "glyphs_jp": "番号"
   },
   {
-   "asciz": "Category"
+   "asciz": "Category",
+   "glyphs_jp": "カード種類"
   },
   {
    "label": "ui_type"
   },
   {
-   "asciz": "Type"
+   "asciz": "Type",
+   "glyphs_jp": "種族"
   },
   {
    "label": "ui_attribute"
   },
   {
-   "asciz": "Attribute"
+   "asciz": "Attribute",
+   "glyphs_jp": "属性"
   },
   {
-   "asciz": "Level"
+   "asciz": "Level",
+   "glyphs_jp": "レベル"
   },
   {
-   "asciz": "3 cards"
+   "asciz": "3 cards",
+   "glyphs_jp": "制限なし"
   },
   {
-   "asciz": "2 cards"
+   "asciz": "2 cards",
+   "glyphs_jp": "準制限"
   },
   {
-   "asciz": "1 card"
+   "asciz": "1 card",
+   "glyphs_jp": "制限"
   },
   {
-   "asciz": "Deck-1"
+   "asciz": "Deck-1",
+   "glyphs_jp": "デッキ１"
   },
   {
-   "asciz": "Deck-2"
+   "asciz": "Deck-2",
+   "glyphs_jp": "デッキ２"
   },
   {
-   "asciz": "Deck-3"
+   "asciz": "Deck-3",
+   "glyphs_jp": "デッキ３"
   },
   {
-   "asciz": "Deck requires 40 or more cards."
+   "asciz": "Deck requires 40 or more cards.",
+   "glyphs_jp": "デッキには４０枚以上のカードが必要です。"
   },
   {
    "label": "ui_atk_1"
   },
   {
-   "asciz": "ATK"
+   "asciz": "ATK",
+   "glyphs_jp": "攻撃力"
   },
   {
    "label": "ui_def_1"
   },
   {
-   "asciz": "DEF"
+   "asciz": "DEF",
+   "glyphs_jp": "守備力"
   },
   {
-   "asciz": "Deck can hold up to 60 cards."
+   "asciz": "Deck can hold up to 60 cards.",
+   "glyphs_jp": "デッキに入れられるカードは６０枚までです。"
   },
   {
-   "asciz": "Fusion Deck can hold up to 20 cards."
+   "asciz": "Fusion Deck can hold up to 20 cards.",
+   "glyphs_jp": "融合モンスターは２０枚までです。"
   },
   {
    "label": "str_where_will_you_copy_the_deck"
   },
   {
-   "asciz": "Where will you copy the Deck?"
+   "asciz": "Where will you copy the Deck?",
+   "glyphs_jp": "どのデッキへコピーしますか？"
   },
   {
    "label": "str_the_deck_will_be_overwritten_ok"
   },
   {
-   "asciz": "The Deck will be overwritten.  OK?"
+   "asciz": "The Deck will be overwritten.  OK?",
+   "glyphs_jp": "コピー先のデッキの中身は失われます。よろしいですか？"
   },
   {
    "label": "str_this_deck_will_be_erased_ok"
   },
   {
-   "asciz": "This Deck will be erased.  OK?"
+   "asciz": "This Deck will be erased.  OK?",
+   "glyphs_jp": "このデッキをクリアします。よろしいですか？"
   },
   {
-   "asciz": "COPY"
+   "asciz": "COPY",
+   "glyphs_jp": "デッキコピー"
   },
   {
-   "asciz": "CLEAR"
+   "asciz": "CLEAR",
+   "glyphs_jp": "デッキクリア"
   },
   {
    "label": "deck_name_static"
   },
   {
-   "asciz": "STATIC"
+   "asciz": "STATIC",
+   "glyphs_jp": "編集不可"
   },
   {
-   "asciz": "Sorting now."
+   "asciz": "Sorting now.",
+   "glyphs_jp": "並び替えています…。"
   },
   {
-   "asciz": "STATIC"
+   "asciz": "STATIC",
+   "glyphs_jp": "編集不可"
   },
   {
-   "asciz": "Starting a new game will erase previously saved data. Press START to erase data and begin a new game, or press the B Button to cancel."
+   "asciz": "Starting a new game will erase previously saved data. Press START to erase data and begin a new game, or press the B Button to cancel.",
+   "glyphs_jp": "このカートリッジに保存されている全てのデータを初期化しますか？初期化しても良い場合はSTARTボタンを、中止する場合はＢボタンを押して前の画面へ戻ってください。"
   },
   {
    "label": "str_warning"
   },
   {
-   "sjis": "■■■Warning■■■"
+   "sjis": "■■■Warning■■■",
+   "glyphs_jp": "■■■警告■■■"
   },
   {
-   "asciz": "The game is saving now. Do not turn the power off."
+   "asciz": "The game is saving now. Do not turn the power off.",
+   "glyphs_jp": "データを保存しています。電源を切らないで下さい。"
   },
   {
    "asciz": "New Game"
@@ -122,13 +149,15 @@
    "label": "str_yes"
   },
   {
-   "asciz": "Yes"
+   "asciz": "Yes",
+   "glyphs_jp": "はい"
   },
   {
    "label": "str_no"
   },
   {
-   "asciz": "No"
+   "asciz": "No",
+   "glyphs_jp": "いいえ"
   },
   {
    "asciz": "Push Start"
@@ -137,55 +166,66 @@
    "label": "ui_atk_2"
   },
   {
-   "asciz": "ATK"
+   "asciz": "ATK",
+   "glyphs_jp": "攻"
   },
   {
    "label": "ui_def_2"
   },
   {
-   "asciz": "DEF"
+   "asciz": "DEF",
+   "glyphs_jp": "守"
   },
   {
    "label": "ui_win"
   },
   {
-   "asciz": "Win"
+   "asciz": "Win",
+   "glyphs_jp": "勝"
   },
   {
    "label": "ui_loss"
   },
   {
-   "asciz": "Loss"
+   "asciz": "Loss",
+   "glyphs_jp": "負"
   },
   {
    "label": "ui_draw"
   },
   {
-   "asciz": "Draw"
+   "asciz": "Draw",
+   "glyphs_jp": "引分"
   },
   {
    "label": "str_card_details"
   },
   {
-   "asciz": "Card Details"
+   "asciz": "Card Details",
+   "glyphs_jp": "カード詳細"
   },
   {
    "label": "ui_end"
   },
   {
-   "asciz": "End"
+   "asciz": "End",
+   "glyphs_jp": "終了"
   },
   {
-   "asciz": "SORT"
+   "asciz": "SORT",
+   "glyphs_jp": "並び替え"
   },
   {
-   "asciz": "OK"
+   "asciz": "OK",
+   "glyphs_jp": "決定"
   },
   {
-   "asciz": "EDIT"
+   "asciz": "EDIT",
+   "glyphs_jp": "デッキ編集"
   },
   {
-   "asciz": "SELECT"
+   "asciz": "SELECT",
+   "glyphs_jp": "デッキ選択"
   },
   {
    "asciz": "LICENSED BY NINTENDO"
@@ -194,187 +234,223 @@
    "label": "str_your_graveyard"
   },
   {
-   "asciz": "Your Graveyard"
+   "asciz": "Your Graveyard",
+   "glyphs_jp": "自分の墓地"
   },
   {
    "label": "str_opponent_s_graveyard"
   },
   {
-   "asciz": "Opponent's Graveyard"
+   "asciz": "Opponent's Graveyard",
+   "glyphs_jp": "相手の墓地"
   },
   {
    "label": "str_your_cards_removed_from_play"
   },
   {
-   "asciz": "Your cards removed from play"
+   "asciz": "Your cards removed from play",
+   "glyphs_jp": "自分の除外カード"
   },
   {
    "label": "str_opponent_s_cards_removed_from_play"
   },
   {
-   "asciz": "Opponent's cards removed from play"
+   "asciz": "Opponent's cards removed from play",
+   "glyphs_jp": "相手の除外カード"
   },
   {
    "label": "str_fusion_deck"
   },
   {
-   "asciz": "Fusion Deck"
+   "asciz": "Fusion Deck",
+   "glyphs_jp": "融合デッキ"
   },
   {
    "label": "str_select_card_3"
   },
   {
-   "asciz": "Select card."
+   "asciz": "Select card.",
+   "glyphs_jp": "カードを選んで下さい。"
   },
   {
    "label": "str_select_to_go_first_or_second"
   },
   {
-   "asciz": "Select to go first or second."
+   "asciz": "Select to go first or second.",
+   "glyphs_jp": "先攻・後攻を選んでください"
   },
   {
    "label": "ui_go_first"
   },
   {
-   "asciz": "Go First"
+   "asciz": "Go First",
+   "glyphs_jp": "先攻"
   },
   {
    "label": "ui_go_second"
   },
   {
-   "asciz": "Go Second"
+   "asciz": "Go Second",
+   "glyphs_jp": "後攻"
   },
   {
    "label": "str_you"
   },
   {
-   "asciz": "You"
+   "asciz": "You",
+   "glyphs_jp": "あなた"
   },
   {
    "label": "str_opponent"
   },
   {
-   "asciz": "Opponent"
+   "asciz": "Opponent",
+   "glyphs_jp": "相手"
   },
   {
-   "asciz": "Ready"
+   "asciz": "Ready",
+   "glyphs_jp": "準備完了"
   },
   {
    "label": "str_opponent_is_processing"
   },
   {
-   "sjis": "Opponent is processing…"
+   "sjis": "Opponent is processing…",
+   "glyphs_jp": "相手が操作中です"
   },
   {
-   "asciz": "Not enough cards in Deck."
+   "asciz": "Not enough cards in Deck.",
+   "glyphs_jp": "デッキ内の枚数が足りません。"
   },
   {
    "label": "str_trade_card"
   },
   {
-   "asciz": "Trade Card"
+   "asciz": "Trade Card",
+   "glyphs_jp": "カードトレード"
   },
   {
    "label": "str_select_card_2"
   },
   {
-   "asciz": "Select Card"
+   "asciz": "Select Card",
+   "glyphs_jp": "カードセレクト"
   },
   {
    "label": "str_start_trade"
   },
   {
-   "asciz": "Start Trade"
+   "asciz": "Start Trade",
+   "glyphs_jp": "トレード開始"
   },
   {
    "label": "str_transmitting"
   },
   {
-   "sjis": "Transmitting…"
+   "sjis": "Transmitting…",
+   "glyphs_jp": "通信中・・・"
   },
   {
    "label": "str_transmission_error"
   },
   {
-   "asciz": "Transmission Error"
+   "asciz": "Transmission Error",
+   "glyphs_jp": "通信エラー"
   },
   {
    "label": "str_check_game_link_cable_connection"
   },
   {
-   "asciz": "Check Game Link cable connection."
+   "asciz": "Check Game Link cable connection.",
+   "glyphs_jp": "通信ケーブルの接続を確認して下さい。"
   },
   {
-   "asciz": "You cannot hold more copies of this card."
+   "asciz": "You cannot hold more copies of this card.",
+   "glyphs_jp": "このカードは、これ以上持てません。"
   },
   {
    "label": "str_before_duel_select_card_to_ante"
   },
   {
-   "asciz": "Before Duel, select card to ante."
+   "asciz": "Before Duel, select card to ante.",
+   "glyphs_jp": "デュエル前に賭けるアンティ・カードを選んでください。"
   },
   {
    "label": "str_are_these_settings_ok"
   },
   {
-   "asciz": "Are these settings OK?"
+   "asciz": "Are these settings OK?",
+   "glyphs_jp": "この設定でよろしいですか？"
   },
   {
    "label": "str_you_go_first"
   },
   {
-   "asciz": "You go first."
+   "asciz": "You go first.",
+   "glyphs_jp": "あなたが先攻です。"
   },
   {
    "label": "str_you_go_second"
   },
   {
-   "asciz": "You go second."
+   "asciz": "You go second.",
+   "glyphs_jp": "あなたが後攻です。"
   },
   {
-   "asciz": "Campaign"
+   "asciz": "Campaign",
+   "glyphs_jp": "ＣＰＵ対戦"
   },
   {
    "label": "ui_link_battle"
   },
   {
-   "asciz": "Link Battle"
+   "asciz": "Link Battle",
+   "glyphs_jp": "通信対戦"
   },
   {
-   "asciz": "Edit Deck"
+   "asciz": "Edit Deck",
+   "glyphs_jp": "デッキ編集"
   },
   {
-   "asciz": "Options"
+   "asciz": "Options",
+   "glyphs_jp": "オプション"
   },
   {
-   "asciz": "Main Menu"
+   "asciz": "Main Menu",
+   "glyphs_jp": "メインメニュー"
   },
   {
-   "asciz": "Complete:"
+   "asciz": "Complete:",
+   "glyphs_jp": "カード収集率"
   },
   {
-   "asciz": "Limitation"
+   "asciz": "Limitation",
+   "glyphs_jp": "カード制限設定"
   },
   {
    "label": "str_custom"
   },
   {
-   "asciz": "Custom"
+   "asciz": "Custom",
+   "glyphs_jp": "カスタム"
   },
   {
    "label": "ui_basic"
   },
   {
-   "asciz": "Basic"
+   "asciz": "Basic",
+   "glyphs_jp": "標準"
   },
   {
-   "asciz": "Language Selection"
+   "asciz": "Language Selection",
+   "glyphs_jp": "言語選択"
   },
   {
    "label": "ui_title"
   },
   {
-   "asciz": "Title"
+   "asciz": "Title",
+   "glyphs_jp": "称号"
   }
  ]
 }

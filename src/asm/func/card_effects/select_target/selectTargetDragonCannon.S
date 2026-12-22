@@ -294,7 +294,11 @@ SelectTargetDragonCannon:
     beq	.L_skip_27
     add	r0, #3
     b	.L_skip_28
+    .ifdef REGION_JP
+    strh	r4, [r4, #4]
+    .else
     strh	r4, [r4, #48]
+    .endif
     lsr	r2, r7, #1
     .ltorg
 .L_skip_26:

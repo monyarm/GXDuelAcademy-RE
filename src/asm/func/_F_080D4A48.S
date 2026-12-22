@@ -197,7 +197,7 @@ F_080D4A48:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
-    ldr	r0, =card_name_offsets - 0x4
+    ldr	r0, =card_name_offsets_lookup
     lsl	r2, r3, #2
     add	r0, r2, r0
     ldr	r1, [r0, #0]
@@ -227,7 +227,7 @@ F_080D4A48:
     b	.L_skip_22
     .ltorg
 .L_skip_21:
-    ldr	r0, =card_name_offsets - 0x4
+    ldr	r0, =card_name_offsets_lookup
     add	r0, r4, r0
     ldr	r1, [r0, #0]
     ldr	r0, =card_names

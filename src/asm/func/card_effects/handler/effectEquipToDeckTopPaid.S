@@ -83,7 +83,7 @@ EffectEquipToDeckTopPaid:
     b	.L_skip_8
     .ltorg
 .L_skip_7:
-    ldr	r3, =card_name_offsets - 0x4
+    ldr	r3, =card_name_offsets_lookup
     ldrh	r4, [r4, #0]
     lsl	r2, r4, #23
     lsr	r1, r2, #24

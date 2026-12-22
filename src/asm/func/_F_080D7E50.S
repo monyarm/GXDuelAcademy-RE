@@ -336,7 +336,11 @@ F_080D7E50:
     .ltorg
 .L_case_10:
     .hword 0xF001
+    .ifdef REGION_JP
+    .hword 0xFB2A, 0x2800
+    .else
     .hword 0xFB2E, 0x2800   @ smlad	r8, lr, r0, r2
+    .endif
     bne	.L_skip_20
     b	.L_skip_2
 .L_skip_20:
@@ -390,7 +394,11 @@ F_080D7E50:
     ldr	r0, =text_515
     cmp	r1, #0
     beq	.L_skip_24
+    .ifdef REGION_JP
+    add	r0, #16
+    .else
     add	r0, #12
+    .endif
 .L_skip_24:
     movs	r1, #1
     movs	r2, #1

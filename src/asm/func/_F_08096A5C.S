@@ -41,7 +41,7 @@ F_08096A5C:
     lsr	r4, r4, #24
     cmp	r4, #26
     bhi	.L_skip
-    ldr	r1, =token_records
+    ldr	r1, =token_records_lookup
     ldrh	r5, [r5, #36]
     lsl	r0, r5, #17
     lsr	r0, r0, #13

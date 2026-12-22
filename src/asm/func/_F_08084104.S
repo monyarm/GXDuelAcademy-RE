@@ -100,7 +100,11 @@ F_08084104:
     .ltorg
 .L_skip:
     .hword 0xF062
+    .ifdef REGION_JP
+    .hword 0xFDA4, 0x2001
+    .else
     .hword 0xFE16, 0x2001   @ cdp2	0, 1, cr2, cr6, cr1, {0}
+    .endif
 .L_return:
     pop	{r4}
     pop	{r1}

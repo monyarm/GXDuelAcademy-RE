@@ -64,9 +64,17 @@ SelectTargetProtectiveSoulAilin:
     .ltorg
 .L_skip_9:
     ldr	r0, =str_select_effect_to_activate
+    .ifdef REGION_JP
+    ldr	r3, =0x00000E46
+    .else
     ldr	r3, =0x00000E9A
+    .endif
     add	r1, r0, r3
+    .ifdef REGION_JP
+    add	r3, #38
+    .else
     add	r3, #34
+    .endif
     add	r2, r0, r3
     movs	r3, #0
     bl	AskMultiple

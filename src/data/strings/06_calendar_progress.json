@@ -2,640 +2,1337 @@
  "domain": "calendar_progress",
  "entries": [
   {
-   "include": "roster_en_names.S"
+   "include": "roster_en_names.S",
+   "include_jp": [
+    {
+     "label": "char_full_jaden_yuki"
+    },
+    {
+     "glyphs": "遊城　十代"
+    },
+    {
+     "label": "char_full_syrus_truesdale"
+    },
+    {
+     "glyphs": "丸籐　翔"
+    },
+    {
+     "label": "char_full_chumley_huffington"
+    },
+    {
+     "glyphs": "前田　隼人"
+    },
+    {
+     "label": "char_full_bastion_misawa"
+    },
+    {
+     "glyphs": "三沢　大地"
+    },
+    {
+     "label": "char_full_alexis_rhodes"
+    },
+    {
+     "glyphs": "天上院　明日香"
+    },
+    {
+     "label": "char_full_chazz_princeton"
+    },
+    {
+     "glyphs": "万丈目　準"
+    },
+    {
+     "label": "char_full_zane_truesdale"
+    },
+    {
+     "glyphs": "丸籐　亮"
+    },
+    {
+     "label": "char_full_vellian_crowler"
+    },
+    {
+     "glyphs": "クロノス・デ・メディチ"
+    },
+    {
+     "label": "char_full_lyman_banner"
+    },
+    {
+     "glyphs": "大徳寺"
+    },
+    {
+     "label": "char_full_fonda_fontaine"
+    },
+    {
+     "glyphs": "鮎川　恵美"
+    },
+    {
+     "label": "char_full_sartyr"
+    },
+    {
+     "glyphs": "樺山"
+    },
+    {
+     "label": "char_full_jasmine"
+    },
+    {
+     "glyphs": "枕田　ジュンコ"
+    },
+    {
+     "label": "char_full_mindy"
+    },
+    {
+     "glyphs": "浜口　ももえ"
+    },
+    {
+     "label": "char_full_brier"
+    },
+    {
+     "glyphs": "小原　洋司"
+    },
+    {
+     "label": "char_full_beauregard"
+    },
+    {
+     "glyphs": "大原　進"
+    },
+    {
+     "label": "char_full_dimitri"
+    },
+    {
+     "glyphs": "神楽坂"
+    },
+    {
+     "label": "char_full_damon"
+    },
+    {
+     "glyphs": "大山　平"
+    },
+    {
+     "label": "char_full_torrey"
+    },
+    {
+     "glyphs": "高寺"
+    },
+    {
+     "label": "char_full_blair"
+    },
+    {
+     "glyphs": "早乙女　レイ"
+    },
+    {
+     "label": "char_full_blair_1"
+    },
+    {
+     "glyphs": "早乙女　レイ"
+    },
+    {
+     "label": "char_full_gerard"
+    },
+    {
+     "glyphs": "国崎　康介"
+    },
+    {
+     "label": "char_full_shadow_duelist"
+    },
+    {
+     "glyphs": "タイタン"
+    },
+    {
+     "label": "char_full_sheppard"
+    },
+    {
+     "glyphs": "鮫島"
+    },
+    {
+     "label": "char_full_dorothy"
+    },
+    {
+     "glyphs": "トメさん"
+    },
+    {
+     "label": "char_full_sadie"
+    },
+    {
+     "glyphs": "セイコ"
+    },
+    {
+     "label": "char_full_proctor"
+    },
+    {
+     "glyphs": "試験官"
+    },
+    {
+     "label": "char_short_jaden"
+    },
+    {
+     "glyphs": "十代"
+    },
+    {
+     "label": "char_short_syrus"
+    },
+    {
+     "glyphs": "翔"
+    },
+    {
+     "label": "char_short_chumley"
+    },
+    {
+     "glyphs": "隼人"
+    },
+    {
+     "label": "char_short_bastion"
+    },
+    {
+     "glyphs": "三沢"
+    },
+    {
+     "label": "char_short_alexis"
+    },
+    {
+     "glyphs": "明日香"
+    },
+    {
+     "label": "char_short_chazz"
+    },
+    {
+     "glyphs": "万丈目"
+    },
+    {
+     "label": "char_short_zane"
+    },
+    {
+     "glyphs": "亮"
+    },
+    {
+     "label": "char_short_crowler"
+    },
+    {
+     "glyphs": "クロノス"
+    },
+    {
+     "label": "char_short_banner"
+    },
+    {
+     "glyphs": "大徳寺"
+    },
+    {
+     "label": "char_short_fontaine"
+    },
+    {
+     "glyphs": "鮎川"
+    },
+    {
+     "label": "char_short_sartyr"
+    },
+    {
+     "glyphs": "樺山"
+    },
+    {
+     "label": "char_short_jasmine"
+    },
+    {
+     "glyphs": "ジュンコ"
+    },
+    {
+     "label": "char_short_mindy"
+    },
+    {
+     "glyphs": "ももえ"
+    },
+    {
+     "label": "char_short_brier"
+    },
+    {
+     "glyphs": "小原"
+    },
+    {
+     "label": "char_short_beauregard"
+    },
+    {
+     "glyphs": "大原"
+    },
+    {
+     "label": "char_short_damon"
+    },
+    {
+     "glyphs": "大山"
+    },
+    {
+     "label": "char_short_blair"
+    },
+    {
+     "glyphs": "レイ"
+    },
+    {
+     "label": "char_short_blair_1"
+    },
+    {
+     "glyphs": "レイ"
+    },
+    {
+     "label": "char_short_gerard"
+    },
+    {
+     "glyphs": "国崎"
+    },
+    {
+     "label": "char_short_sheppard"
+    },
+    {
+     "glyphs": "鮫島"
+    },
+    {
+     "label": "char_short_dorothy"
+    },
+    {
+     "glyphs": "トメ"
+    }
+   ]
   },
   {
-   "asciz": "Option"
+   "asciz": "Option",
+   "glyphs_jp": "オプション"
   },
   {
-   "include": "calendar_weekdays.S"
+   "include": "calendar_weekdays.S",
+   "include_jp": [
+    {
+     "label": "calendar_weekday_0"
+    },
+    {
+     "glyphs": "日"
+    },
+    {
+     "label": "calendar_weekday_1"
+    },
+    {
+     "glyphs": "月"
+    },
+    {
+     "label": "calendar_weekday_2"
+    },
+    {
+     "glyphs": "火"
+    },
+    {
+     "label": "calendar_weekday_3"
+    },
+    {
+     "glyphs": "水"
+    },
+    {
+     "label": "calendar_weekday_4"
+    },
+    {
+     "glyphs": "木"
+    },
+    {
+     "label": "calendar_weekday_5"
+    },
+    {
+     "glyphs": "金"
+    },
+    {
+     "label": "calendar_weekday_6"
+    },
+    {
+     "glyphs": "土"
+    }
+   ]
   },
   {
    "label": "ui_am"
   },
   {
-   "asciz": "AM"
+   "asciz": "AM",
+   "glyphs_jp": "午前"
   },
   {
    "label": "ui_pm"
   },
   {
-   "asciz": "PM"
+   "asciz": "PM",
+   "glyphs_jp": "午後"
   },
   {
    "label": "ui_night"
   },
   {
-   "asciz": "Night"
+   "asciz": "Night",
+   "glyphs_jp": "夜"
   },
   {
    "label": "str_6_d_7"
   },
   {
-   "asciz": "@6%d@7"
+   "asciz": "@6%d@7",
+   "glyphs_jp": "mm月dd日 (ww)"
   },
   {
-   "include": "calendar_strings.S"
+   "include": "calendar_strings.S",
+   "include_jp": [
+    {
+     "label": "calendar_weekday_copy_0"
+    },
+    {
+     "glyphs": "日曜日"
+    },
+    {
+     "label": "calendar_weekday_copy_1"
+    },
+    {
+     "glyphs": "月曜日"
+    },
+    {
+     "label": "calendar_weekday_copy_2"
+    },
+    {
+     "glyphs": "火曜日"
+    },
+    {
+     "label": "calendar_weekday_copy_3"
+    },
+    {
+     "glyphs": "水曜日"
+    },
+    {
+     "label": "calendar_weekday_copy_4"
+    },
+    {
+     "glyphs": "木曜日"
+    },
+    {
+     "label": "calendar_weekday_copy_5"
+    },
+    {
+     "glyphs": "金曜日"
+    },
+    {
+     "label": "calendar_weekday_copy_6"
+    },
+    {
+     "glyphs": "土曜日"
+    },
+    {
+     "label": "calendar_month_0"
+    },
+    {
+     "glyphs": " 1月"
+    },
+    {
+     "label": "calendar_month_1"
+    },
+    {
+     "glyphs": " 2月"
+    },
+    {
+     "label": "calendar_month_2"
+    },
+    {
+     "glyphs": " 3月"
+    },
+    {
+     "label": "calendar_month_3"
+    },
+    {
+     "glyphs": " 4月"
+    },
+    {
+     "label": "calendar_month_4"
+    },
+    {
+     "glyphs": " 5月"
+    },
+    {
+     "label": "calendar_month_5"
+    },
+    {
+     "glyphs": " 6月"
+    },
+    {
+     "label": "calendar_month_6"
+    },
+    {
+     "glyphs": " 7月"
+    },
+    {
+     "label": "calendar_month_7"
+    },
+    {
+     "glyphs": " 8月"
+    },
+    {
+     "label": "calendar_month_8"
+    },
+    {
+     "glyphs": " 9月"
+    },
+    {
+     "label": "calendar_month_9"
+    },
+    {
+     "glyphs": "10月"
+    },
+    {
+     "label": "calendar_month_10"
+    },
+    {
+     "glyphs": "11月"
+    },
+    {
+     "label": "calendar_month_11"
+    },
+    {
+     "glyphs": "12月"
+    },
+    {
+     "label": "calendar_weekday_short_0"
+    },
+    {
+     "glyphs": "日"
+    },
+    {
+     "label": "calendar_weekday_short_1"
+    },
+    {
+     "glyphs": "月"
+    },
+    {
+     "label": "calendar_weekday_short_2"
+    },
+    {
+     "glyphs": "火"
+    },
+    {
+     "label": "calendar_weekday_short_3"
+    },
+    {
+     "glyphs": "水"
+    },
+    {
+     "label": "calendar_weekday_short_4"
+    },
+    {
+     "glyphs": "木"
+    },
+    {
+     "label": "calendar_weekday_short_5"
+    },
+    {
+     "glyphs": "金"
+    },
+    {
+     "label": "calendar_weekday_short_6"
+    },
+    {
+     "glyphs": "土"
+    },
+    {
+     "label": "calendar_month_short_0"
+    },
+    {
+     "glyphs": "１月"
+    },
+    {
+     "label": "calendar_month_short_1"
+    },
+    {
+     "glyphs": "２月"
+    },
+    {
+     "label": "calendar_month_short_2"
+    },
+    {
+     "glyphs": "３月"
+    },
+    {
+     "label": "calendar_month_short_3"
+    },
+    {
+     "glyphs": "４月"
+    },
+    {
+     "label": "calendar_month_short_4"
+    },
+    {
+     "glyphs": "５月"
+    },
+    {
+     "label": "calendar_month_short_5"
+    },
+    {
+     "glyphs": "６月"
+    },
+    {
+     "label": "calendar_month_short_6"
+    },
+    {
+     "glyphs": "７月"
+    },
+    {
+     "label": "calendar_month_short_7"
+    },
+    {
+     "glyphs": "８月"
+    },
+    {
+     "label": "calendar_month_short_8"
+    },
+    {
+     "glyphs": "９月"
+    },
+    {
+     "label": "calendar_month_short_9"
+    },
+    {
+     "glyphs": "10月"
+    },
+    {
+     "label": "calendar_month_short_10"
+    },
+    {
+     "glyphs": "11月"
+    },
+    {
+     "label": "calendar_month_short_11"
+    },
+    {
+     "glyphs": "12月"
+    }
+   ]
   },
   {
    "label": "str_gained_2_6_d_7_7"
   },
   {
-   "sjis": "Gained @2@6%d@7@7 ＤＰ！"
+   "sjis": "Gained @2@6%d@7@7 ＤＰ！",
+   "glyphs_jp": "@2@6%d@7@7ＤＰを手に入れた！"
   },
   {
    "label": "str_acquired_5_s_7"
   },
   {
-   "asciz": "Acquired @5%s@7!"
+   "asciz": "Acquired @5%s@7!",
+   "glyphs_jp": "@5%s@7を手に入れた！"
   },
   {
-   "asciz": "Your DP decreased to half."
+   "asciz": "Your DP decreased to half.",
+   "glyphs_jp": "ＤＰが半分になった！"
   },
   {
-   "asciz": "You lost \\\"@5%s@7\\\"!"
+   "asciz": "You lost \\\"@5%s@7\\\"!",
+   "glyphs_jp": "@4@5%s@7@7のカードを奪われた！"
   },
   {
    "label": "str_acquired_2_5_s_7_7_card"
   },
   {
-   "asciz": "Acquired @2@5%s@7@7 card!"
+   "asciz": "Acquired @2@5%s@7@7 card!",
+   "glyphs_jp": "@2@5%s@7@7のカードを手に入れた！"
   },
   {
-   "asciz": "The Harpies in your Deck have gone away."
+   "asciz": "The Harpies in your Deck have gone away.",
+   "glyphs_jp": "デッキ内のハーピィ系カードを没収！"
   },
   {
    "label": "str_lost_2_6_d_7_7"
   },
   {
-   "sjis": "Lost @2@6%d@7@7 ＤＰ!"
+   "sjis": "Lost @2@6%d@7@7 ＤＰ!",
+   "glyphs_jp": "@2@6%d@7@7ＤＰを失った！"
   },
   {
    "label": "str_your_title_is_now_5_s_7"
   },
   {
-   "asciz": "Your title is now \\\"@5%s@7.\\\""
+   "asciz": "Your title is now \\\"@5%s@7.\\\"",
+   "glyphs_jp": "称号が「@5%s@7」になりました。"
   },
   {
    "label": "str_your_dorm_is_now_5_s_7"
   },
   {
-   "asciz": "Your dorm is now \\\"@5%s@7!\\\""
+   "asciz": "Your dorm is now \\\"@5%s@7!\\\"",
+   "glyphs_jp": "寮が「@5%s@7」になりました！"
   },
   {
    "label": "str_animation_speed"
   },
   {
-   "asciz": "Animation Speed"
+   "asciz": "Animation Speed",
+   "glyphs_jp": "アニメスピード"
   },
   {
    "label": "str_confirm_activation"
   },
   {
-   "asciz": "Confirm Activation"
+   "asciz": "Confirm Activation",
+   "glyphs_jp": "発動確認"
   },
   {
-   "asciz": "Auto"
+   "asciz": "Auto",
+   "glyphs_jp": "オート"
   },
   {
    "label": "str_manual"
   },
   {
-   "asciz": "Manual"
+   "asciz": "Manual",
+   "glyphs_jp": "マニュアル"
   },
   {
-   "asciz": "Enter the password."
+   "asciz": "Enter the password.",
+   "glyphs_jp": "パスワードを入力してください。"
   },
   {
-   "asciz": "Analyzing now."
+   "asciz": "Analyzing now.",
+   "glyphs_jp": "検索中・・・。"
   },
   {
-   "asciz": "Incorrect Password."
+   "asciz": "Incorrect Password.",
+   "glyphs_jp": "パスワードが間違っています。"
   },
   {
-   "asciz": "All Spell."
+   "asciz": "All Spell.",
+   "glyphs_jp": "全魔法カード"
   },
   {
-   "asciz": "All Field Spell."
+   "asciz": "All Field Spell.",
+   "glyphs_jp": "全フィールド魔法カード"
   },
   {
-   "asciz": "All Equip Spell."
+   "asciz": "All Equip Spell.",
+   "glyphs_jp": "全装備魔法カード"
   },
   {
-   "asciz": "All Infinite Spell."
+   "asciz": "All Infinite Spell.",
+   "glyphs_jp": "全永続魔法カード"
   },
   {
    "label": "str_request_duel_with"
   },
   {
-   "asciz": "Request Duel with"
+   "asciz": "Request Duel with",
+   "glyphs_jp": "にデュエルを申し込む"
   },
   {
-   "asciz": "All Spell."
+   "asciz": "All Spell.",
+   "glyphs_jp": "全儀式魔法カード"
   },
   {
-   "asciz": "All Trap."
+   "asciz": "All Trap.",
+   "glyphs_jp": "全罠カード"
   },
   {
-   "asciz": "All Counter Trap."
+   "asciz": "All Counter Trap.",
+   "glyphs_jp": "全カウンター罠カード"
   },
   {
-   "asciz": "All Infinite Trap."
+   "asciz": "All Infinite Trap.",
+   "glyphs_jp": "全永続罠カード"
   },
   {
-   "asciz": "All Effect Monsters."
+   "asciz": "All Effect Monsters.",
+   "glyphs_jp": "全効果モンスターカード"
   },
   {
-   "asciz": "Written Exam"
+   "asciz": "Written Exam",
+   "glyphs_jp": "筆記試験達成率"
   },
   {
-   "asciz": "All Ritual Monsters."
+   "asciz": "All Ritual Monsters.",
+   "glyphs_jp": "全儀式モンスターカード"
   },
   {
-   "asciz": "All Fusion Monsters."
+   "asciz": "All Fusion Monsters.",
+   "glyphs_jp": "全融合モンスターカード"
   },
   {
-   "asciz": "All High Level Monsters."
+   "asciz": "All High Level Monsters.",
+   "glyphs_jp": "全高レベルモンスターカード"
   },
   {
-   "asciz": "All Middle Level Monsters."
+   "asciz": "All Middle Level Monsters.",
+   "glyphs_jp": "全中レベルモンスターカード"
   },
   {
-   "asciz": "All Level 5 or above Monsters."
+   "asciz": "All Level 5 or above Monsters.",
+   "glyphs_jp": "高・中レベルモンスターカード"
   },
   {
-   "asciz": "Remove Forbidden/Limited cards."
+   "asciz": "Remove Forbidden/Limited cards.",
+   "glyphs_jp": "ルールにそってデッキ内からカードを削除します。"
   },
   {
    "label": "str_forbidden_cards"
   },
   {
-   "asciz": "Forbidden Cards"
+   "asciz": "Forbidden Cards",
+   "glyphs_jp": "禁止カード"
   },
   {
    "label": "str_limited_cards"
   },
   {
-   "asciz": "Limited Cards"
+   "asciz": "Limited Cards",
+   "glyphs_jp": "制限カード"
   },
   {
    "label": "str_semi_limited_cards"
   },
   {
-   "asciz": "Semi-Limited Cards"
+   "asciz": "Semi-Limited Cards",
+   "glyphs_jp": "準制限カード"
   },
   {
-   "asciz": "Remove"
+   "asciz": "Remove",
+   "glyphs_jp": "カード削除"
   },
   {
    "label": "str_selected_cards"
   },
   {
-   "asciz": "Selected Cards"
+   "asciz": "Selected Cards",
+   "glyphs_jp": "選択したカード"
   },
   {
-   "asciz": "Your card"
+   "asciz": "Your card",
+   "glyphs_jp": "あなたのカード"
   },
   {
-   "asciz": "Opponent's card"
+   "asciz": "Opponent's card",
+   "glyphs_jp": "相手のカード"
   },
   {
    "label": "str_traded_cards"
   },
   {
-   "asciz": "Traded Cards"
+   "asciz": "Traded Cards",
+   "glyphs_jp": "トレードしたカード"
   },
   {
-   "asciz": "Are you sure you want to start trading?"
+   "asciz": "Are you sure you want to start trading?",
+   "glyphs_jp": "トレードを開始します。よろしいですか？"
   },
   {
-   "asciz": "Details of opponent's card"
+   "asciz": "Details of opponent's card",
+   "glyphs_jp": "相手のカード詳細"
   },
   {
-   "asciz": "Returning to card selection because the opponent cancelled trading."
+   "asciz": "Returning to card selection because the opponent cancelled trading.",
+   "glyphs_jp": "相手がトレードを取り消しました。カード選択に戻ります。"
   },
   {
-   "asciz": "Trade completed."
+   "asciz": "Trade completed.",
+   "glyphs_jp": "トレードが完了しました。"
   },
   {
-   "asciz": "End Trade"
+   "asciz": "End Trade",
+   "glyphs_jp": "トレード終了"
   },
   {
-   "asciz": "Completion Ratio:"
+   "asciz": "Completion Ratio:",
+   "glyphs_jp": "パック内カード収集率"
   },
   {
-   "asciz": "In which Deck do you want to set \\\"@5%s@7\\\"?"
+   "asciz": "In which Deck do you want to set \\\"@5%s@7\\\"?",
+   "glyphs_jp": "どのデッキに「@5%s@7」をセットしますか？"
   },
   {
-   "asciz": "No Deck"
+   "asciz": "No Deck",
+   "glyphs_jp": "セットしない"
   },
   {
-   "asciz": "Pack"
+   "asciz": "Pack",
+   "glyphs_jp": "パック"
   },
   {
-   "asciz": "FAVOURITES"
+   "asciz": "FAVOURITES",
+   "glyphs_jp": "お気に入り"
   },
   {
-   "asciz": "Number of cards"
+   "asciz": "Number of cards",
+   "glyphs_jp": "カード枚数"
   },
   {
-   "asciz": "MAIN DECK"
+   "asciz": "MAIN DECK",
+   "glyphs_jp": "メインデッキ"
   },
   {
-   "asciz": "SIDE DECK"
+   "asciz": "SIDE DECK",
+   "glyphs_jp": "サイドデッキ"
   },
   {
-   "asciz": "FILTER"
+   "asciz": "FILTER",
+   "glyphs_jp": "リスト変更"
   },
   {
    "label": "str_all_packs"
   },
   {
-   "asciz": "All Packs"
+   "asciz": "All Packs",
+   "glyphs_jp": "全てのパック"
   },
   {
-   "asciz": "Prohibited/Limited for the \\\"@5%s@7\\\""
+   "asciz": "Prohibited/Limited for the \\\"@5%s@7\\\"",
+   "glyphs_jp": "@5%s@7の禁止／制限カードリスト"
   },
   {
-   "asciz": "This week"
+   "asciz": "This week",
+   "glyphs_jp": "今週"
   },
   {
    "label": "str_status"
   },
   {
-   "asciz": "Status"
+   "asciz": "Status",
+   "glyphs_jp": "ステータス"
   },
   {
-   "asciz": "Duel Point"
+   "asciz": "Duel Point",
+   "glyphs_jp": "デュエルポイント"
   },
   {
    "label": "str_return_to_original_screen_without_changi"
   },
   {
-   "asciz": "Return to original screen without changing name."
+   "asciz": "Return to original screen without changing name.",
+   "glyphs_jp": "名前を変更せずに元の画面に戻ります。"
   },
   {
-   "asciz": "Today/@5%s@7"
+   "asciz": "Today/@5%s@7",
+   "glyphs_jp": "今日／@5%s@7"
   },
   {
    "label": "str_result_record"
   },
   {
-   "asciz": "Result Record"
+   "asciz": "Result Record",
+   "glyphs_jp": "通算対戦成績"
   },
   {
-   "asciz": "Duel Type"
+   "asciz": "Duel Type",
+   "glyphs_jp": "試合形式"
   },
   {
    "label": "str_single"
   },
   {
-   "asciz": "Single"
+   "asciz": "Single",
+   "glyphs_jp": "シングル"
   },
   {
-   "asciz": "Match"
+   "asciz": "Match",
+   "glyphs_jp": "マッチ"
   },
   {
-   "asciz": "Time Limit"
+   "asciz": "Time Limit",
+   "glyphs_jp": "時間制限"
   },
   {
    "label": "str_none"
   },
   {
-   "asciz": "None"
+   "asciz": "None",
+   "glyphs_jp": "なし"
   },
   {
    "label": "str_6_d_7_minutes"
   },
   {
-   "asciz": "@6%d@7 Minutes"
+   "asciz": "@6%d@7 Minutes",
+   "glyphs_jp": "@6%d@7分"
   },
   {
    "label": "str_start_duel"
   },
   {
-   "asciz": "Start Duel"
+   "asciz": "Start Duel",
+   "glyphs_jp": "デュエル開始"
   },
   {
-   "asciz": "Linked as @6%d@7"
+   "asciz": "Linked as @6%d@7",
+   "glyphs_jp": "@6%d@7Ｐとして接続しました"
   },
   {
-   "sjis": "Another player is selecting now…"
+   "sjis": "Another player is selecting now…",
+   "glyphs_jp": "１Ｐ選択中・・・"
   },
   {
    "label": "str_there_are_words_unsuitable_in_a_name"
   },
   {
-   "asciz": "There are words unsuitable in a name."
+   "asciz": "There are words unsuitable in a name.",
+   "glyphs_jp": "名前としてふさわしくない言葉がふくまれています。"
   },
   {
-   "asciz": "All"
+   "asciz": "All",
+   "glyphs_jp": "全て"
   },
   {
    "label": "str_effect_monster"
   },
   {
-   "asciz": "Effect Monster"
+   "asciz": "Effect Monster",
+   "glyphs_jp": "効果モンスター"
   },
   {
    "label": "str_normal_monster"
   },
   {
-   "asciz": "Normal Monster"
+   "asciz": "Normal Monster",
+   "glyphs_jp": "通常モンスター"
   },
   {
-   "asciz": "New"
+   "asciz": "New",
+   "glyphs_jp": "新しいカード"
   },
   {
-   "asciz": "Rare"
+   "asciz": "Rare",
+   "glyphs_jp": "レア"
   },
   {
-   "asciz": "Icon"
+   "asciz": "Icon",
+   "glyphs_jp": "アイコン"
   },
   {
-   "asciz": "Spell"
+   "asciz": "Spell",
+   "glyphs_jp": "魔法"
   },
   {
-   "asciz": "High Level"
+   "asciz": "High Level",
+   "glyphs_jp": "高レベル"
   },
   {
-   "asciz": "Middle Level"
+   "asciz": "Middle Level",
+   "glyphs_jp": "中レベル"
   },
   {
-   "asciz": "Low Level"
+   "asciz": "Low Level",
+   "glyphs_jp": "低レベル"
   },
   {
    "label": "str_fusion_monster"
   },
   {
-   "asciz": "Fusion Monster"
+   "asciz": "Fusion Monster",
+   "glyphs_jp": "融合モンスター"
   },
   {
    "label": "str_ritual_monster"
   },
   {
-   "asciz": "Ritual Monster"
+   "asciz": "Ritual Monster",
+   "glyphs_jp": "儀式モンスター"
   },
   {
-   "asciz": "First or Second?"
+   "asciz": "First or Second?",
+   "glyphs_jp": "先攻／後攻を選んでください。"
   },
   {
-   "asciz": "Opponent chooses First or Second."
+   "asciz": "Opponent chooses First or Second.",
+   "glyphs_jp": "相手が先攻／後攻を選びます。"
   },
   {
-   "asciz": "Opponent is choosing a card now."
+   "asciz": "Opponent is choosing a card now.",
+   "glyphs_jp": "相手がカードを選んでいます。"
   },
   {
-   "asciz": "Opponent cancelled the Duel."
+   "asciz": "Opponent cancelled the Duel.",
+   "glyphs_jp": "相手がデュエルを取り消しました。"
   },
   {
-   "asciz": "DECK IN USE"
+   "asciz": "DECK IN USE",
+   "glyphs_jp": "使用デッキ"
   },
   {
    "label": "str_slifer_red"
   },
   {
-   "asciz": "Slifer Red"
+   "asciz": "Slifer Red",
+   "glyphs_jp": "オシリス・レッド"
   },
   {
-   "asciz": "Ra Yellow"
+   "asciz": "Ra Yellow",
+   "glyphs_jp": "ラー・イエロー"
   },
   {
    "label": "str_obelisk_blue"
   },
   {
-   "asciz": "Obelisk Blue"
+   "asciz": "Obelisk Blue",
+   "glyphs_jp": "オベリスク・ブルー"
   },
   {
    "label": "str_this_deck_cannot_be_edited"
   },
   {
-   "asciz": "This Deck cannot be edited."
+   "asciz": "This Deck cannot be edited.",
+   "glyphs_jp": "このデッキは編集できないデッキです。"
   },
   {
    "label": "str_there_are_not_enough_related_cards"
   },
   {
-   "asciz": "There are not enough related cards."
+   "asciz": "There are not enough related cards.",
+   "glyphs_jp": "関連カードが足りません。"
   },
   {
    "label": "str_cannot_move_all_related_cards"
   },
   {
-   "asciz": "Cannot move all related cards."
+   "asciz": "Cannot move all related cards.",
+   "glyphs_jp": "全ての関連カードを移動することができません。"
   },
   {
    "label": "str_there_are_not_enough_cards_in_the_deck_t"
   },
   {
-   "asciz": "There are not enough cards in the Deck.  The Deck must have at least 40 cards."
+   "asciz": "There are not enough cards in the Deck.  The Deck must have at least 40 cards.",
+   "glyphs_jp": "デッキの枚数が足りません。　デッキは４０枚以上でなければいけません。"
   },
   {
    "label": "str_you_cannot_change_the_number_of_cards_in"
   },
   {
-   "asciz": "You cannot change the number of cards in the Deck during a Duel."
+   "asciz": "You cannot change the number of cards in the Deck during a Duel.",
+   "glyphs_jp": "デュエルのとちゅうにデッキの枚数を変更することはできません。"
   },
   {
-   "asciz": "You can't get the card any more."
+   "asciz": "You can't get the card any more.",
+   "glyphs_jp": "そのカードはもう取得できません。"
   },
   {
    "label": "str_select_card"
   },
   {
-   "asciz": "Select card"
+   "asciz": "Select card",
+   "glyphs_jp": "カードを選んでください"
   },
   {
    "label": "str_select_remaining_6_d_7_cards"
   },
   {
-   "asciz": "Select remaining @6%d@7 cards"
+   "asciz": "Select remaining @6%d@7 cards",
+   "glyphs_jp": "残り@6%d@7枚選んでください"
   },
   {
    "label": "str_save_game_data_ok"
   },
   {
-   "asciz": "Save game data.  OK?"
+   "asciz": "Save game data.  OK?",
+   "glyphs_jp": "ここまでのゲームデータを全てセーブします。よろしいですか？"
   },
   {
    "label": "str_name"
   },
   {
-   "asciz": "Name:"
+   "asciz": "Name:",
+   "glyphs_jp": "名前："
   },
   {
    "label": "str_comp"
   },
   {
-   "asciz": "Comp."
+   "asciz": "Comp.",
+   "glyphs_jp": "収集率"
   },
   {
    "label": "str_select_related_cards"
   },
   {
-   "asciz": "Select related cards"
+   "asciz": "Select related cards",
+   "glyphs_jp": "関連カードを選んでください"
   },
   {
    "label": "str_you_can_still_select_6_d_7_cards"
   },
   {
-   "asciz": "You can still select @6%d@7 cards"
+   "asciz": "You can still select @6%d@7 cards",
+   "glyphs_jp": "あと@6%d@7枚まで選べます"
   },
   {
    "label": "str_6_d_7_cards_remaining"
   },
   {
-   "asciz": "@6%d@7 cards remaining"
+   "asciz": "@6%d@7 cards remaining",
+   "glyphs_jp": "残り@6%d@7枚"
   },
   {
    "label": "str_up_to_6_d_7_cards"
   },
   {
-   "asciz": "Up to @6%d@7 cards"
+   "asciz": "Up to @6%d@7 cards",
+   "glyphs_jp": "@6%d@7枚まで"
   },
   {
    "label": "str_6_d_7_remaining"
   },
   {
-   "asciz": "@6%d@7 remaining"
+   "asciz": "@6%d@7 remaining",
+   "glyphs_jp": "残り@6%d@7個"
   },
   {
    "label": "str_main"
   },
   {
-   "asciz": "Main"
+   "asciz": "Main",
+   "glyphs_jp": "メイン"
   },
   {
-   "asciz": "Side"
+   "asciz": "Side",
+   "glyphs_jp": "サイド"
   },
   {
-   "asciz": "Return to Duel"
+   "asciz": "Return to Duel",
+   "glyphs_jp": "デュエルに戻る"
   },
   {
    "label": "str_select_card_order"
   },
   {
-   "asciz": "Select card order"
+   "asciz": "Select card order",
+   "glyphs_jp": "カードの順番を決めてください"
   },
   {
    "label": "str_6_d_7_more_fusion_material_required"
   },
   {
-   "asciz": "@6%d@7 more Fusion-Material required"
+   "asciz": "@6%d@7 more Fusion-Material required",
+   "glyphs_jp": "残り@6%d@7体融合素材が必要です"
   },
   {
    "label": "str_6_d_7_more_stars_required"
   },
   {
-   "asciz": "@6%d@7 more Stars required"
+   "asciz": "@6%d@7 more Stars required",
+   "glyphs_jp": "残り@6%d@7個星が必要です"
   },
   {
    "label": "str_remove_6_d_7_more"
   },
   {
-   "asciz": "Remove @6%d@7 more"
+   "asciz": "Remove @6%d@7 more",
+   "glyphs_jp": "残り@6%d@7個取り除いてください"
   },
   {
    "label": "str_add_6_d_7_more"
   },
   {
-   "asciz": "Add @6%d@7 more"
+   "asciz": "Add @6%d@7 more",
+   "glyphs_jp": "残り@6%d@7個乗せてください"
   },
   {
    "label": "str_select"
   },
   {
-   "asciz": "Select"
+   "asciz": "Select",
+   "glyphs_jp": "決定してください"
   },
   {
    "label": "str_current_forbidden_limited_card_list"
   },
   {
-   "asciz": "Current Forbidden/Limited Card List"
+   "asciz": "Current Forbidden/Limited Card List",
+   "glyphs_jp": "現在の禁止・制限カードリスト"
   },
   {
    "label": "str_stop_entering_password"
   },
   {
-   "asciz": "Stop entering password?"
+   "asciz": "Stop entering password?",
+   "glyphs_jp": "パスワード入力を中止しますか？"
   },
   {
    "label": "str_the_card_password_is_incorrect_or_cannot"
   },
   {
-   "asciz": "The card password is incorrect or cannot be used in this game."
+   "asciz": "The card password is incorrect or cannot be used in this game.",
+   "glyphs_jp": "間違ったパスワードか、このゲームでは使用できないカードのパスワードです。"
   },
   {
    "label": "str_you_cannot_acquire_this_card_from_the_pa"
   },
   {
-   "asciz": "You cannot acquire this card from the password machine."
+   "asciz": "You cannot acquire this card from the password machine.",
+   "glyphs_jp": "パスワードマシンでは取得できないカードです。"
   },
   {
    "label": "str_you_have_already_used_this_password"
   },
   {
-   "asciz": "You have already used this password."
+   "asciz": "You have already used this password.",
+   "glyphs_jp": "すでに１度使用したパスワードです。"
   },
   {
    "label": "str_you_need_6_d_7_dp_to_acquire_this_card"
   },
   {
-   "asciz": "You need @6%d@7 DP to acquire this card."
+   "asciz": "You need @6%d@7 DP to acquire this card.",
+   "glyphs_jp": "このカードを取得するには@6%d@7DPが必要です。"
   },
   {
    "label": "str_you_need_6_d_7_dp_to_acquire_this_card_w"
   },
   {
-   "asciz": "You need @6%d@7 DP to acquire this card.  Will you pay?"
+   "asciz": "You need @6%d@7 DP to acquire this card.  Will you pay?",
+   "glyphs_jp": "このカードを取得するには@6%d@7DPが必要です。払いますか？"
   },
   {
    "label": "str_select_a_pack"
   },
   {
-   "asciz": "Select a pack."
+   "asciz": "Select a pack.",
+   "glyphs_jp": "パックを買う"
   },
   {
    "label": "str_use_password_machine"
   },
   {
-   "asciz": "Use Password Machine."
+   "asciz": "Use Password Machine.",
+   "glyphs_jp": "パスワードマシンを使う"
   },
   {
    "label": "str_you_have_too_many_forbidden_limited_card"
   },
   {
-   "asciz": "You have too many Forbidden/Limited Cards in your Deck.  Remove cards from your Deck."
+   "asciz": "You have too many Forbidden/Limited Cards in your Deck.  Remove cards from your Deck.",
+   "glyphs_jp": "あなたの使用するデッキ内に、禁止／制限カードが規定枚数以上含まれています。これらのカードをデッキから取り除いてください。"
   },
   {
    "label": "str_deck_list"
   },
   {
-   "asciz": "Deck List"
+   "asciz": "Deck List",
+   "glyphs_jp": "デッキリスト"
   },
   {
    "label": "str_simple_battle"
   },
   {
-   "asciz": "Simple Battle"
+   "asciz": "Simple Battle",
+   "glyphs_jp": "簡易戦闘"
   },
   {
    "label": "str_duel_direction"
   },
   {
-   "asciz": "Duel Direction"
+   "asciz": "Duel Direction",
+   "glyphs_jp": "デュエル演出"
   },
   {
    "label": "str_card_name"
   },
   {
-   "asciz": "Card Name"
+   "asciz": "Card Name",
+   "glyphs_jp": "カード名表記"
   },
   {
-   "asciz": "Alphabet"
+   "asciz": "Alphabet",
+   "glyphs_jp": "かな"
   },
   {
-   "asciz": "Normal"
+   "asciz": "Normal",
+   "glyphs_jp": "通常"
   },
   {
    "asciz": "ON"
@@ -647,427 +1344,498 @@
    "label": "str_yes_i_do"
   },
   {
-   "asciz": "Yes, I do."
+   "asciz": "Yes, I do.",
+   "glyphs_jp": "買う"
   },
   {
    "label": "str_no_i_dont"
   },
   {
-   "asciz": "No, I don't."
+   "asciz": "No, I don't.",
+   "glyphs_jp": "買わない"
   },
   {
    "label": "str_exit_shop"
   },
   {
-   "asciz": "Exit Shop"
+   "asciz": "Exit Shop",
+   "glyphs_jp": "購買部を出る"
   },
   {
    "label": "str_5_s_7_and_5_s_7"
   },
   {
-   "asciz": "@5%s@7 and @5%s@7"
+   "asciz": "@5%s@7 and @5%s@7",
+   "glyphs_jp": "@5%s@7と@5%s@7"
   },
   {
    "label": "str_timed_duel_level_6_d_7"
   },
   {
-   "asciz": "Timed Duel Level @6%d@7"
+   "asciz": "Timed Duel Level @6%d@7",
+   "glyphs_jp": "詰めデュエル レベル@6%d@7"
   },
   {
    "label": "str_1_card_types"
   },
   {
-   "asciz": "1. Card Types"
+   "asciz": "1. Card Types",
+   "glyphs_jp": "1.カードの種類"
   },
   {
    "label": "str_2_how_to_construct_a_deck"
   },
   {
-   "asciz": "2. How to Construct a Deck"
+   "asciz": "2. How to Construct a Deck",
+   "glyphs_jp": "2.デッキの作り方"
   },
   {
    "label": "str_3_field_description"
   },
   {
-   "asciz": "3. Field Description"
+   "asciz": "3. Field Description",
+   "glyphs_jp": "3.場の説明"
   },
   {
    "label": "str_4_flow_of_a_duel"
   },
   {
-   "asciz": "4. Flow of a Duel"
+   "asciz": "4. Flow of a Duel",
+   "glyphs_jp": "4.デュエルの流れ"
   },
   {
    "label": "str_5_monster_summon"
   },
   {
-   "asciz": "5. Monster Summon"
+   "asciz": "5. Monster Summon",
+   "glyphs_jp": "5.モンスターの召喚"
   },
   {
    "label": "str_6_battle_phase"
   },
   {
-   "asciz": "6. Battle Phase"
+   "asciz": "6. Battle Phase",
+   "glyphs_jp": "6.バトルフェイズ"
   },
   {
    "label": "str_7_how_to_use_spells_traps"
   },
   {
-   "asciz": "7. How to Use Spells/Traps"
+   "asciz": "7. How to Use Spells/Traps",
+   "glyphs_jp": "7.魔法・罠の使い方"
   },
   {
    "label": "str_8_chains"
   },
   {
-   "asciz": "8. Chains"
+   "asciz": "8. Chains",
+   "glyphs_jp": "8.チェーンについて"
   },
   {
    "label": "str_9_special_summon"
   },
   {
-   "asciz": "9. Special Summon"
+   "asciz": "9. Special Summon",
+   "glyphs_jp": "9.特殊召喚"
   },
   {
    "label": "str_10_specific_card_faq"
   },
   {
-   "asciz": "10. Specific Card FAQ"
+   "asciz": "10. Specific Card FAQ",
+   "glyphs_jp": "10.特殊カードFAQ"
   },
   {
    "label": "str_11_combos"
   },
   {
-   "asciz": "11. Combos"
+   "asciz": "11. Combos",
+   "glyphs_jp": "11.コンボ集"
   },
   {
    "label": "str_decks"
   },
   {
-   "asciz": "Decks"
+   "asciz": "Decks",
+   "glyphs_jp": "デッキとは"
   },
   {
    "label": "str_deck_edit_screen"
   },
   {
-   "asciz": "Deck Edit Screen"
+   "asciz": "Deck Edit Screen",
+   "glyphs_jp": "デッキ編集画面の見方"
   },
   {
    "label": "str_card_details_2"
   },
   {
-   "asciz": "Card Details"
+   "asciz": "Card Details",
+   "glyphs_jp": "カード情報の見方"
   },
   {
    "label": "str_examine_target_card"
   },
   {
-   "asciz": "Examine Target Card"
+   "asciz": "Examine Target Card",
+   "glyphs_jp": "目的カードの検索"
   },
   {
    "label": "str_put_card_in_deck"
   },
   {
-   "asciz": "Put Card in Deck"
+   "asciz": "Put Card in Deck",
+   "glyphs_jp": "デッキへカードを入れる"
   },
   {
    "label": "str_save_different_deck"
   },
   {
-   "asciz": "Save Different Deck"
+   "asciz": "Save Different Deck",
+   "glyphs_jp": "別のデッキを保存する"
   },
   {
    "label": "str_other_functions"
   },
   {
-   "asciz": "Other Functions"
+   "asciz": "Other Functions",
+   "glyphs_jp": "その他の機能"
   },
   {
    "label": "str_duel_field"
   },
   {
-   "asciz": "Duel Field"
+   "asciz": "Duel Field",
+   "glyphs_jp": "デュエルフィールド"
   },
   {
    "label": "str_deck_fusion_deck_location"
   },
   {
-   "asciz": "Deck/Fusion Deck Location"
+   "asciz": "Deck/Fusion Deck Location",
+   "glyphs_jp": "デッキ・融合デッキ置き場"
   },
   {
    "label": "str_monster_location"
   },
   {
-   "asciz": "Monster Location"
+   "asciz": "Monster Location",
+   "glyphs_jp": "モンスター置き場"
   },
   {
    "label": "str_spell_trap_location"
   },
   {
-   "asciz": "Spell/Trap Location"
+   "asciz": "Spell/Trap Location",
+   "glyphs_jp": "魔法・罠置き場"
   },
   {
    "label": "str_graveyard_remove_from_play"
   },
   {
-   "asciz": "Graveyard/Remove from Play"
+   "asciz": "Graveyard/Remove from Play",
+   "glyphs_jp": "墓地・除外"
   },
   {
    "label": "str_flow_of_a_duel"
   },
   {
-   "asciz": "Flow of a Duel"
+   "asciz": "Flow of a Duel",
+   "glyphs_jp": "デュエルの流れ"
   },
   {
    "label": "str_victory_conditions"
   },
   {
-   "asciz": "Victory Conditions"
+   "asciz": "Victory Conditions",
+   "glyphs_jp": "勝利条件"
   },
   {
    "label": "str_special_victory_methods"
   },
   {
-   "asciz": "Special Victory Methods"
+   "asciz": "Special Victory Methods",
+   "glyphs_jp": "特殊な勝利方法"
   },
   {
    "label": "str_summon_from_hand"
   },
   {
-   "asciz": "Summon from Hand"
+   "asciz": "Summon from Hand",
+   "glyphs_jp": "手札から召喚"
   },
   {
    "label": "str_set_from_hand"
   },
   {
-   "asciz": "Set from Hand"
+   "asciz": "Set from Hand",
+   "glyphs_jp": "手札からセット"
   },
   {
    "label": "str_tribute_summon_from_hand"
   },
   {
-   "asciz": "Tribute Summon from Hand"
+   "asciz": "Tribute Summon from Hand",
+   "glyphs_jp": "手札から生け贄召喚"
   },
   {
    "label": "str_flip_summon"
   },
   {
-   "asciz": "Flip Summon"
+   "asciz": "Flip Summon",
+   "glyphs_jp": "反転召喚"
   },
   {
    "label": "str_start_battle_phase"
   },
   {
-   "asciz": "Start Battle Phase"
+   "asciz": "Start Battle Phase",
+   "glyphs_jp": "バトルフェイズ開始"
   },
   {
    "label": "str_select_attacking_monster"
   },
   {
-   "asciz": "Select Attacking Monster"
+   "asciz": "Select Attacking Monster",
+   "glyphs_jp": "攻撃モンスターを選択"
   },
   {
    "label": "str_target_of_attack"
   },
   {
-   "asciz": "Target of Attack"
+   "asciz": "Target of Attack",
+   "glyphs_jp": "攻撃先を指定"
   },
   {
    "label": "str_damage_step"
   },
   {
-   "asciz": "Damage Step"
+   "asciz": "Damage Step",
+   "glyphs_jp": "ダメージステップ"
   },
   {
    "label": "str_activate_flip_effect"
   },
   {
-   "asciz": "Activate Flip Effect"
+   "asciz": "Activate Flip Effect",
+   "glyphs_jp": "リバース効果の発動"
   },
   {
    "label": "str_end_battle"
   },
   {
-   "asciz": "End Battle"
+   "asciz": "End Battle",
+   "glyphs_jp": "戦闘終了"
   },
   {
    "label": "str_activate_spell_from_hand"
   },
   {
-   "asciz": "Activate Spell from Hand"
+   "asciz": "Activate Spell from Hand",
+   "glyphs_jp": "手札から魔法発動"
   },
   {
    "label": "str_normal_spell"
   },
   {
-   "asciz": "Normal Spell"
+   "asciz": "Normal Spell",
+   "glyphs_jp": "通常魔法"
   },
   {
    "label": "str_equip_spell"
   },
   {
-   "asciz": "Equip Spell"
+   "asciz": "Equip Spell",
+   "glyphs_jp": "装備魔法"
   },
   {
    "label": "str_continuous_spell"
   },
   {
-   "asciz": "Continuous Spell"
+   "asciz": "Continuous Spell",
+   "glyphs_jp": "永続魔法"
   },
   {
    "label": "str_quick_play_spell"
   },
   {
-   "asciz": "Quick-Play Spell"
+   "asciz": "Quick-Play Spell",
+   "glyphs_jp": "速攻魔法"
   },
   {
    "label": "str_ritual_spell"
   },
   {
-   "asciz": "Ritual Spell"
+   "asciz": "Ritual Spell",
+   "glyphs_jp": "儀式魔法"
   },
   {
    "label": "str_field_spell"
   },
   {
-   "asciz": "Field Spell"
+   "asciz": "Field Spell",
+   "glyphs_jp": "フィールド魔法"
   },
   {
    "label": "str_set_trap"
   },
   {
-   "asciz": "Set Trap"
+   "asciz": "Set Trap",
+   "glyphs_jp": "罠をセットする"
   },
   {
    "label": "str_activate_trap"
   },
   {
-   "asciz": "Activate Trap"
+   "asciz": "Activate Trap",
+   "glyphs_jp": "罠を発動する"
   },
   {
    "label": "str_counter_trap"
   },
   {
-   "asciz": "Counter Trap"
+   "asciz": "Counter Trap",
+   "glyphs_jp": "カウンター罠"
   },
   {
    "label": "str_continuous_trap"
   },
   {
-   "asciz": "Continuous Trap"
+   "asciz": "Continuous Trap",
+   "glyphs_jp": "永続罠"
   },
   {
    "label": "str_set_activation_timings"
   },
   {
-   "asciz": "Set Activation Timings"
+   "asciz": "Set Activation Timings",
+   "glyphs_jp": "発動タイミングの設定"
   },
   {
    "label": "str_chains"
   },
   {
-   "asciz": "Chains"
+   "asciz": "Chains",
+   "glyphs_jp": "チェーンとは"
   },
   {
    "label": "str_spell_speed"
   },
   {
-   "asciz": "Spell Speed"
+   "asciz": "Spell Speed",
+   "glyphs_jp": "スペルスピード"
   },
   {
    "label": "str_difference_between_activation_and_applic"
   },
   {
-   "asciz": "Difference between Activation and Application"
+   "asciz": "Difference between Activation and Application",
+   "glyphs_jp": "発動と適用の違い"
   },
   {
    "label": "str_set_activation_order"
   },
   {
-   "asciz": "Set Activation Order"
+   "asciz": "Set Activation Order",
+   "glyphs_jp": "発動順序の設定"
   },
   {
    "label": "str_special_summon"
   },
   {
-   "asciz": "Special Summon"
+   "asciz": "Special Summon",
+   "glyphs_jp": "特殊召喚とは"
   },
   {
    "label": "str_fusion_summon_using_c4837"
   },
   {
-   "asciz": "Fusion Summon using %c4837"
+   "asciz": "Fusion Summon using %c4837",
+   "glyphs_jp": "%c4837を使って融合召喚する"
   },
   {
    "label": "str_ritual_summon_using_ritual_spell"
   },
   {
-   "asciz": "Ritual Summon using Ritual Spell"
+   "asciz": "Ritual Summon using Ritual Spell",
+   "glyphs_jp": "儀式魔法を使って儀式召喚する"
   },
   {
    "label": "str_special_summon_from_graveyard_using_c484"
   },
   {
-   "asciz": "Special Summon from Graveyard using %c4842"
+   "asciz": "Special Summon from Graveyard using %c4842",
+   "glyphs_jp": "%c4842を使って墓地から特殊召喚する"
   },
   {
    "label": "str_special_summon_c5251_by_removing_from_gr"
   },
   {
-   "asciz": "Special Summon %c5251 by Removing from Graveyard"
+   "asciz": "Special Summon %c5251 by Removing from Graveyard",
+   "glyphs_jp": "墓地から除外して%c5251を特殊召喚する"
   },
   {
    "label": "str_fusion_summon_using_c5276"
   },
   {
-   "asciz": "Fusion Summon using %c5276"
+   "asciz": "Fusion Summon using %c5276",
+   "glyphs_jp": "%c5276を使って融合召喚する"
   },
   {
    "label": "str_special_summon_c5556"
   },
   {
-   "asciz": "Special Summon %c5556"
+   "asciz": "Special Summon %c5556",
+   "glyphs_jp": "%c5556を特殊召喚する"
   },
   {
    "label": "str_c4343_and_c4909"
   },
   {
-   "asciz": "%c4343 and %c4909"
+   "asciz": "%c4343 and %c4909",
+   "glyphs_jp": "%c4343と%c4909"
   },
   {
    "label": "str_c4966_and_c4909"
   },
   {
-   "asciz": "%c4966 and %c4909"
+   "asciz": "%c4966 and %c4909",
+   "glyphs_jp": "%c4966と%c4909"
   },
   {
    "label": "str_c4946"
   },
   {
-   "sjis": "%c4946×３"
+   "sjis": "%c4946×３",
+   "glyphs_jp": "%c4946×３"
   },
   {
    "label": "str_c4856_c4989"
   },
   {
-   "sjis": "%c4856＋%c4989"
+   "sjis": "%c4856＋%c4989",
+   "glyphs_jp": "%c4856＋%c4989"
   },
   {
    "label": "str_c4426_c4386_c4663"
   },
   {
-   "sjis": "%c4426＋%c4386＋%c4663"
+   "sjis": "%c4426＋%c4386＋%c4663",
+   "glyphs_jp": "%c4426＋%c4386＋%c4663"
   },
   {
    "label": "str_c5657_c4095"
   },
   {
-   "sjis": "%c5657＋%c4095"
+   "sjis": "%c5657＋%c4095",
+   "glyphs_jp": "%c5657＋%c4095"
   },
   {
    "label": "str_c6398_c6397_c5005"
   },
   {
-   "sjis": "%c6398＋%c6397＋%c5005"
+   "sjis": "%c6398＋%c6397＋%c5005",
+   "glyphs_jp": "%c6398＋%c6397＋%c5005"
   }
  ]
 }

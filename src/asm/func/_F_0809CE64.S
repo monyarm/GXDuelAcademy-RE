@@ -218,7 +218,7 @@ F_0809CE64:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_6
-    ldr	r0, =card_name_offsets - 0x4
+    ldr	r0, =card_name_offsets_lookup
     ldr	r1, [sp, #0]
     lsl	r2, r1, #2
     add	r0, r2, r0
@@ -250,7 +250,7 @@ F_0809CE64:
     str	r2, [sp, #20]
     movs	r5, #0
     mov	sl, r5
-    ldr	r0, =card_name_offsets - 0x4
+    ldr	r0, =card_name_offsets_lookup
     ldr	r1, [sp, #0]
     lsl	r2, r1, #2
     add	r0, r2, r0

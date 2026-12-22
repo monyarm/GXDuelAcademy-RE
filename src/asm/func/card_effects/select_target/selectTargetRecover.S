@@ -77,7 +77,11 @@ SelectTargetRecover:
     .ltorg
 .L_skip_5:
     ldr	r1, =str_select_1_5_s_7_in_the_list_to_add_to_you
+.ifdef REGION_JP
+    ldr	r0, =0x00002A90
+.else
     ldr	r0, =0x00002902
+.endif
     add	r2, r1, r0
     mov	r0, sp
     bl	ReplaceStringInTemplate2
@@ -86,7 +90,11 @@ SelectTargetRecover:
     .ltorg
 .L_skip_6:
     ldr	r1, =str_select_1_5_s_7_in_the_list_to_add_to_you
+.ifdef REGION_JP
+    ldr	r0, =0x00002AB4
+.else
     ldr	r0, =0x0000292A
+.endif
     add	r2, r1, r0
     mov	r0, sp
     bl	ReplaceStringInTemplate2

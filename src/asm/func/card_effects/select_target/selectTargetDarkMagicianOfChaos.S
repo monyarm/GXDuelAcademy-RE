@@ -33,7 +33,11 @@ SelectTargetDarkMagicianOfChaos:
     and	r0, r1
     strb	r0, [r2, #8]
     ldr	r1, =str_will_you_add_5_s_7_card_from_your_gravey
+.ifdef REGION_JP
+    ldr	r0, =0x00003476
+.else
     ldr	r0, =0x00003360
+.endif
     add	r2, r1, r0
     mov	r0, sp
     bl	ReplaceStringInTemplate2

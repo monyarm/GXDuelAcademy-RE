@@ -164,7 +164,11 @@ F_080772A4:
     movs	r1, #1
     add	sl, r1
     mov	r0, sl
+    .ifdef REGION_JP
+    cmp	r0, #54
+    .else
     cmp	r0, #53
+    .endif
     bhi	.L_skip_11
     b	.L_loop_2
 .L_skip_11:

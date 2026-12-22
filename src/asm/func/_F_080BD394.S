@@ -33,7 +33,11 @@ F_080BD394:
     bl	F_080BB860
     lsl	r6, r6, #5
     add	r0, r0, r6
+    .ifdef REGION_JP
+    ldr	r1, =ui_deck_buttons_sort_keys + 0x270C
+    .else
     ldr	r1, =ui_deck_buttons_sort_keys + 0x2708
+    .endif
     ldr	r2, [r1, #0]
     add	r1, r2, #4
     ldr	r2, [r2, #0]
@@ -42,7 +46,11 @@ F_080BD394:
     movs	r0, #160
     lsl	r0, r0, #19
     add	r4, r4, r0
+    .ifdef REGION_JP
+    ldr	r0, =ui_deck_buttons_sort_keys + 0x2710
+    .else
     ldr	r0, =ui_deck_buttons_sort_keys + 0x270C
+    .endif
     ldr	r1, [r0, #0]
     add	r0, r4, #0
     movs	r2, #32

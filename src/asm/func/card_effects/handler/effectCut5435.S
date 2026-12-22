@@ -24,7 +24,11 @@ EffectCut5435:
     cmp	r0, #0
     beq	.L_skip
     ldr	r1, =str_select_5_s_7_monster_to_special_summon_f
+.ifdef REGION_JP
+    ldr	r0, =0x00003AB2
+.else
     ldr	r0, =0x00003942
+.endif
     add	r2, r1, r0
     mov	r0, sp
     bl	ReplaceStringInTemplate2

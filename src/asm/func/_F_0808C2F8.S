@@ -60,7 +60,7 @@ F_0808C2F8:
     b	.L_skip_5
     .ltorg
 .L_skip_4:
-    ldr	r1, =card_name_offsets - 0x4
+    ldr	r1, =card_name_offsets_lookup
     ldr	r0, =ScreenWork
     ldrh	r0, [r0, #8]
     lsl	r0, r0, #20

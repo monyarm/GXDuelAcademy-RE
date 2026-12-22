@@ -126,7 +126,11 @@ EffectAgido:
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r0, =str_select_monster_in_the_list_to_special_su_3
+    .ifdef REGION_JP
+    bl	AskYesOrNoQuestion
+    .else
     bl	AskQuestion
+    .endif
     movs	r0, #125
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

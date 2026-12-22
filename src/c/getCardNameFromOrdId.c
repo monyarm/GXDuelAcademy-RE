@@ -19,7 +19,11 @@ s32 GetCardNameFromOrdId(u32 a0) {
         v1 = card_name_offsets_jp[a0];
         v0 = &card_names_jp;
     } else {
+#ifdef REGION_JP
+        new_var = (u32)(&card_name_offsets);
+#else
         new_var = ((u32)(&card_name_offsets)) + (-4);
+#endif
         v1 = ((s32 *)new_var)[a0];
         v0 = &card_names;
     }

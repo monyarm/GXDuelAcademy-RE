@@ -19,12 +19,20 @@ SelectTargetNinjitsuArtOfDecoy:
     and	r0, r1
     strb	r0, [r5, #8]
     ldr	r4, =str_select_5_s_7_as_a_target
+.ifdef REGION_JP
+    ldr	r0, =0x0000295A
+.else
     ldr	r0, =0x000027DE
+.endif
     add	r2, r4, r0
     mov	r0, sp
     add	r1, r4, #0
     bl	ReplaceStringInTemplate2
+.ifdef REGION_JP
+    ldr	r1, =0x00000C14
+.else
     ldr	r1, =0x00000B6C
+.endif
     add	r4, r4, r1
     add	r0, r4, #0
     bl	AskQuestion

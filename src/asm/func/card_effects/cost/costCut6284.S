@@ -21,7 +21,11 @@ CostCut6284:
     .ltorg
 .L_skip:
     ldr	r1, =str_select_5_s_7_monster_with_6_d_7_or_great
+.ifdef REGION_JP
+    ldr	r0, =0x00003F20
+.else
     ldr	r0, =0x00003E1A
+.endif
     add	r2, r1, r0
     mov	r0, sp
     bl	ReplaceStringInTemplate2

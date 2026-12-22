@@ -58,7 +58,7 @@ DrawCardArtWithDescription:
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
-    ldr	r1, =card_desc_offsets - 0x4
+    ldr	r1, =card_desc_offsets_lookup
     lsl	r0, r5, #2
     add	r0, r0, r1
     ldr	r3, [r0, #0]

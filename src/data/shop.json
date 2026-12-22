@@ -74,6 +74,11 @@
       "descriptions": {
         "dorothy": "I recommend this for one of your first purchases.",
         "sadie": "♪Try buying this first!"
+      },
+      "name_jp": "スタンダード１−Ａ",
+      "descriptions_jp": {
+        "dorothy": "まずはコレから買ってみなさい。",
+        "sadie": "はじめはコレからどうぞ〜♪"
       }
     },
     {
@@ -138,6 +143,11 @@
       "descriptions": {
         "dorothy": "I recommend this for one of your first purchases.",
         "sadie": "♪Try buying this first!"
+      },
+      "name_jp": "スタンダード１−Ｂ",
+      "descriptions_jp": {
+        "dorothy": "まずはコレから買ってみなさい。",
+        "sadie": "はじめはコレからどうぞ〜♪"
       }
     },
     {
@@ -202,6 +212,11 @@
       "descriptions": {
         "dorothy": "I recommend this for one of your first purchases.",
         "sadie": "♪Try buying this first!"
+      },
+      "name_jp": "スタンダード２−Ａ",
+      "descriptions_jp": {
+        "dorothy": "まずはコレから買ってみなさい。",
+        "sadie": "はじめはコレからどうぞ〜♪"
       }
     },
     {
@@ -264,6 +279,11 @@
       "descriptions": {
         "dorothy": "I recommend this for one of your first purchases.",
         "sadie": "♪Try buying this first!"
+      },
+      "name_jp": "スタンダード２−Ｂ",
+      "descriptions_jp": {
+        "dorothy": "まずはコレから買ってみなさい。",
+        "sadie": "はじめはコレからどうぞ〜♪"
       }
     },
     {
@@ -328,6 +348,11 @@
       "descriptions": {
         "dorothy": "This contains many easy-to-use cards.",
         "sadie": "♪I think this has a lot of helpful cards."
+      },
+      "name_jp": "スタンダード３−Ａ",
+      "descriptions_jp": {
+        "dorothy": "使いやすいカードがたくさん入ってるよ。",
+        "sadie": "使いやすいカードが入っているそうです〜♪"
       }
     },
     {
@@ -390,6 +415,11 @@
       "descriptions": {
         "dorothy": "This contains many easy-to-use cards.",
         "sadie": "♪I think this has a lot of helpful cards."
+      },
+      "name_jp": "スタンダード３−Ｂ",
+      "descriptions_jp": {
+        "dorothy": "使いやすいカードがたくさん入ってるよ。",
+        "sadie": "使いやすいカードが入っているそうです〜♪"
       }
     },
     {
@@ -454,6 +484,11 @@
       "descriptions": {
         "dorothy": "This contains many easy-to-use cards.",
         "sadie": "♪I think this has a lot of helpful cards."
+      },
+      "name_jp": "スタンダード４−Ａ",
+      "descriptions_jp": {
+        "dorothy": "使いやすいカードがたくさん入ってるよ。",
+        "sadie": "使いやすいカードが入っているそうです〜♪"
       }
     },
     {
@@ -517,6 +552,11 @@
       "descriptions": {
         "dorothy": "This contains many easy-to-use cards.",
         "sadie": "♪I think this has a lot of helpful cards."
+      },
+      "name_jp": "スタンダード４−Ｂ",
+      "descriptions_jp": {
+        "dorothy": "使いやすいカードがたくさん入ってるよ。",
+        "sadie": "使いやすいカードが入っているそうです〜♪"
       }
     },
     {
@@ -581,6 +621,11 @@
       "descriptions": {
         "dorothy": "This contains many easy-to-use cards.",
         "sadie": "♪I think this has a lot of helpful cards."
+      },
+      "name_jp": "スタンダード１−Ｃ",
+      "descriptions_jp": {
+        "dorothy": "使いやすいカードがたくさん入ってるよ。",
+        "sadie": "使いやすいカードが入っているそうです〜♪"
       }
     },
     {
@@ -645,6 +690,11 @@
       "descriptions": {
         "dorothy": "This contains many easy-to-use cards.",
         "sadie": "♪I think this has a lot of helpful cards."
+      },
+      "name_jp": "スタンダード２−Ｃ",
+      "descriptions_jp": {
+        "dorothy": "使いやすいカードがたくさん入ってるよ。",
+        "sadie": "使いやすいカードが入っているそうです〜♪"
       }
     },
     {
@@ -709,6 +759,11 @@
       "descriptions": {
         "dorothy": "This contains many easy-to-use cards.",
         "sadie": "♪I think this has a lot of helpful cards."
+      },
+      "name_jp": "スタンダード３−Ｃ",
+      "descriptions_jp": {
+        "dorothy": "使いやすいカードがたくさん入ってるよ。",
+        "sadie": "使いやすいカードが入っているそうです〜♪"
       }
     },
     {
@@ -773,6 +828,11 @@
       "descriptions": {
         "dorothy": "This contains many easy-to-use cards.",
         "sadie": "♪I think this has a lot of helpful cards."
+      },
+      "name_jp": "スタンダード４−Ｃ",
+      "descriptions_jp": {
+        "dorothy": "使いやすいカードがたくさん入ってるよ。",
+        "sadie": "使いやすいカードが入っているそうです〜♪"
       }
     },
     {
@@ -845,6 +905,11 @@
       "descriptions": {
         "dorothy": "This pack has lots of Effect Monsters!#kBy the way, what's an Effect Monster?",
         "sadie": "♪Get this pack if you want Effect Monster Cards."
+      },
+      "name_jp": "効果モンスターの反乱",
+      "descriptions_jp": {
+        "dorothy": "効果モンスターばかりを集めたパックらしいよ。#kところで、効果モンスターって何だい？",
+        "sadie": "効果モンスターカードを集めるならこのパックです〜♪"
       }
     },
     {
@@ -886,6 +951,11 @@
       "descriptions": {
         "dorothy": "I heard this one has Field Spell Cards.",
         "sadie": "♪Get this pack if you want Field Spell Cards."
+      },
+      "name_jp": "フィールドチェンジ",
+      "descriptions_jp": {
+        "dorothy": "フィールド魔法が入ってるらしいよ。",
+        "sadie": "フィールド魔法カードを集めるならこのパックです〜♪"
       }
     },
     {
@@ -963,6 +1033,11 @@
       "descriptions": {
         "dorothy": "This pack contains Equip Spell Cards.",
         "sadie": "♪Get this pack if you want Equip Spell Cards."
+      },
+      "name_jp": "装備品の山",
+      "descriptions_jp": {
+        "dorothy": "装備魔法カードを集めたパックらしいよ。",
+        "sadie": "装備魔法カードを集めるならこのパックです〜♪"
       }
     },
     {
@@ -1048,6 +1123,11 @@
       "descriptions": {
         "dorothy": "This pack's for you if you want to fuse.",
         "sadie": "♪Get this pack if you want Fusion Monster Cards."
+      },
+      "name_jp": "融合のすすめ",
+      "descriptions_jp": {
+        "dorothy": "融合をやってみたいならこのパックだね。",
+        "sadie": "融合モンスターカードを集めるならこのパックです〜♪"
       }
     },
     {
@@ -1121,6 +1201,11 @@
       "descriptions": {
         "dorothy": "If you like Ritual Monsters, this one's for you!",
         "sadie": "♪Get this pack if you want Ritual Monster Cards."
+      },
+      "name_jp": "召喚の儀式",
+      "descriptions_jp": {
+        "dorothy": "儀式をやってみたいならこのパックだね。",
+        "sadie": "儀式モンスターカードを集めるならこのパックです〜♪"
       }
     },
     {
@@ -1223,6 +1308,11 @@
       "descriptions": {
         "dorothy": "If I remember correctly, this pack only has Continuous Spells and Traps.",
         "sadie": "♪Get this pack if you want Continuous Spell and Trap Cards."
+      },
+      "name_jp": "永遠の罠",
+      "descriptions_jp": {
+        "dorothy": "永続魔法、永続罠だけを集めたパックらしいよ。",
+        "sadie": "永続魔法カード、永続罠カードを集めるならこのパックです〜♪"
       }
     },
     {
@@ -1278,6 +1368,11 @@
       "descriptions": {
         "dorothy": "Lots and lots of Spell Cards are in this one!",
         "sadie": "♪Get this pack if you want Spell Cards."
+      },
+      "name_jp": "魔法のすすめ１",
+      "descriptions_jp": {
+        "dorothy": "魔法カードがたくさん入ってるらしいよ。",
+        "sadie": "魔法カードを集めるならこのパックです〜♪"
       }
     },
     {
@@ -1333,6 +1428,11 @@
       "descriptions": {
         "dorothy": "Lots and lots of Spell Cards are in this one!",
         "sadie": "♪Get this pack if you want Spell Cards."
+      },
+      "name_jp": "魔法のすすめ２",
+      "descriptions_jp": {
+        "dorothy": "魔法カードがたくさん入ってるらしいよ。",
+        "sadie": "魔法カードを集めるならこのパックです〜♪"
       }
     },
     {
@@ -1381,6 +1481,11 @@
       "descriptions": {
         "dorothy": "This pack will help you collect Trap Cards!",
         "sadie": "♪Get this pack if you want Trap Cards."
+      },
+      "name_jp": "罠のすすめ１",
+      "descriptions_jp": {
+        "dorothy": "罠カードがたくさん入ってるらしいよ。",
+        "sadie": "罠カードを集めるならこのパックです〜♪"
       }
     },
     {
@@ -1429,6 +1534,11 @@
       "descriptions": {
         "dorothy": "This pack will help you collect Trap Cards!",
         "sadie": "♪Get this pack if you want Trap Cards."
+      },
+      "name_jp": "罠のすすめ２",
+      "descriptions_jp": {
+        "dorothy": "罠カードがたくさん入ってるらしいよ。",
+        "sadie": "罠カードを集めるならこのパックです〜♪"
       }
     },
     {
@@ -1523,6 +1633,11 @@
       "descriptions": {
         "dorothy": "This pack is for advanced duelists. #n Are you sure you can use these cards?",
         "sadie": "♪I think this pack is for advanced players."
+      },
+      "name_jp": "エキスパート１",
+      "descriptions_jp": {
+        "dorothy": "上級者向けのパックだよ。#nちゃんと使いこなせるかい？",
+        "sadie": "上級者向けのパックみたいですよ〜♪"
       }
     },
     {
@@ -1617,6 +1732,11 @@
       "descriptions": {
         "dorothy": "This pack is for advanced duelists. #n Are you sure you can use these cards?",
         "sadie": "♪I think this pack is for advanced players."
+      },
+      "name_jp": "エキスパート２",
+      "descriptions_jp": {
+        "dorothy": "上級者向けのパックだよ。#nちゃんと使いこなせるかい？",
+        "sadie": "上級者向けのパックみたいですよ〜♪"
       }
     },
     {
@@ -1711,6 +1831,11 @@
       "descriptions": {
         "dorothy": "This pack is for advanced duelists. #n Are you sure you can use these cards?",
         "sadie": "♪I think this pack is for advanced players."
+      },
+      "name_jp": "エキスパート３",
+      "descriptions_jp": {
+        "dorothy": "上級者向けのパックだよ。#nちゃんと使いこなせるかい？",
+        "sadie": "上級者向けのパックみたいですよ〜♪"
       }
     },
     {
@@ -1805,6 +1930,11 @@
       "descriptions": {
         "dorothy": "This pack is for advanced duelists. #n Are you sure you can use these cards?",
         "sadie": "♪I think this pack is for advanced players."
+      },
+      "name_jp": "エキスパート４",
+      "descriptions_jp": {
+        "dorothy": "上級者向けのパックだよ。#nちゃんと使いこなせるかい？",
+        "sadie": "上級者向けのパックみたいですよ〜♪"
       }
     },
     {
@@ -1881,6 +2011,10 @@
       ],
       "descriptions": {
         "dorothy": "This pack is filled with powerful monsters!  #n But umm, how do you summon monsters?"
+      },
+      "name_jp": "破壊の力",
+      "descriptions_jp": {
+        "dorothy": "強そうなモンスターばっかり入ってるパックだよ。#kところで、このモンスターをどう使うんだい？"
       }
     },
     {
@@ -1938,6 +2072,10 @@
       ],
       "descriptions": {
         "dorothy": "Let me see… #n It says Toon, Spirit and Union on the pack."
+      },
+      "name_jp": "めずらしい効果モンスター",
+      "descriptions_jp": {
+        "dorothy": "トゥーン、スピリット、ユニオン・・・・。#nって書いてあるねぇ。"
       }
     },
     {
@@ -1997,6 +2135,10 @@
       ],
       "descriptions": {
         "dorothy": "This contains powerful Fusion Monster Cards!"
+      },
+      "name_jp": "スペシャル融合",
+      "descriptions_jp": {
+        "dorothy": "強力な融合モンスターカードが集められてるらしいよ。"
       }
     },
     {
@@ -2051,6 +2193,10 @@
       ],
       "descriptions": {
         "dorothy": "This has Spell Cards for advanced players."
+      },
+      "name_jp": "スペシャル魔法１",
+      "descriptions_jp": {
+        "dorothy": "上級者向けの魔法カードが入ってるみたいだね。"
       }
     },
     {
@@ -2105,6 +2251,10 @@
       ],
       "descriptions": {
         "dorothy": "This has Spell Cards for advanced players."
+      },
+      "name_jp": "スペシャル魔法２",
+      "descriptions_jp": {
+        "dorothy": "上級者向けの魔法カードが入ってるみたいだね。"
       }
     },
     {
@@ -2154,6 +2304,10 @@
       ],
       "descriptions": {
         "dorothy": "This has Trap Cards for advanced players."
+      },
+      "name_jp": "スペシャル罠１",
+      "descriptions_jp": {
+        "dorothy": "上級者向けの罠カードが入ってるみたいだね。"
       }
     },
     {
@@ -2203,6 +2357,10 @@
       ],
       "descriptions": {
         "dorothy": "This has Trap Cards for advanced players."
+      },
+      "name_jp": "スペシャル罠２",
+      "descriptions_jp": {
+        "dorothy": "上級者向けの罠カードが入ってるみたいだね。"
       }
     },
     {
@@ -2252,6 +2410,10 @@
       ],
       "descriptions": {
         "sadie": "♪This pack contains $p01's cards!"
+      },
+      "name_jp": "ヒーロー召喚",
+      "descriptions_jp": {
+        "sadie": "$p01クンが使うカードが入っているらしいですよ〜♪"
       }
     },
     {
@@ -2286,6 +2448,10 @@
       ],
       "descriptions": {
         "sadie": "♪This pack contains $p02's cards!"
+      },
+      "name_jp": "生命ある乗り物",
+      "descriptions_jp": {
+        "sadie": "$p02クンが使うカードが入っているらしいですよ〜♪"
       }
     },
     {
@@ -2396,6 +2562,10 @@
       ],
       "descriptions": {
         "sadie": "♪I recommend this pack if you want to construct a Sea Deck."
+      },
+      "name_jp": "海からの使者",
+      "descriptions_jp": {
+        "sadie": "海デッキを作る人はこのパックがオススメです〜♪"
       }
     },
     {
@@ -2466,6 +2636,10 @@
       ],
       "descriptions": {
         "sadie": "♪I recommend this pack if you want to construct a Fairy Deck."
+      },
+      "name_jp": "天空の住人",
+      "descriptions_jp": {
+        "sadie": "天使デッキを作る人はこのパックがオススメです〜♪"
       }
     },
     {
@@ -2524,6 +2698,10 @@
       ],
       "descriptions": {
         "sadie": "♪I recommend this pack if you want to construct an Insect Deck."
+      },
+      "name_jp": "虫のぎょうれつ",
+      "descriptions_jp": {
+        "sadie": "昆虫デッキを作る人はこのパックがオススメです〜♪"
       }
     },
     {
@@ -2604,6 +2782,10 @@
       ],
       "descriptions": {
         "sadie": "♪I recommend this pack if you want to construct a Dragon Deck."
+      },
+      "name_jp": "竜のはばたき",
+      "descriptions_jp": {
+        "sadie": "ドラゴンデッキを作る人はこのパックがオススメです〜♪"
       }
     },
     {
@@ -2697,6 +2879,10 @@
       ],
       "descriptions": {
         "sadie": "♪This pack has tons of Beast and Beast-Warrior monsters."
+      },
+      "name_jp": "野獣のさけび",
+      "descriptions_jp": {
+        "sadie": "獣族や獣戦士族ばかり集めたパックです〜♪"
       }
     },
     {
@@ -2736,6 +2922,10 @@
       ],
       "descriptions": {
         "sadie": "♪This pack is for impatient duelists!"
+      },
+      "name_jp": "速攻！！",
+      "descriptions_jp": {
+        "sadie": "せっかちな人はこのパックがオススメです〜♪"
       }
     },
     {
@@ -2810,6 +3000,10 @@
       ],
       "descriptions": {
         "sadie": "♪Get this pack if you like dueling in unusual ways!"
+      },
+      "name_jp": "特殊な感覚",
+      "descriptions_jp": {
+        "sadie": "普段と違うデュエルを楽しみたいあなたにおすすめなパックです〜♪"
       }
     },
     {
@@ -3006,6 +3200,10 @@
       ],
       "descriptions": {
         "sadie": "♪I recommend this pack if you want to construct a Dark Deck."
+      },
+      "name_jp": "闇からの誘い",
+      "descriptions_jp": {
+        "sadie": "闇デッキを作る人はこのパックがオススメです〜♪"
       }
     },
     {
@@ -3104,6 +3302,10 @@
       ],
       "descriptions": {
         "sadie": "♪I recommend this pack if you want to construct a Pyro Deck."
+      },
+      "name_jp": "燃え盛る炎",
+      "descriptions_jp": {
+        "sadie": "炎デッキを作る人はこのパックがオススメです〜♪"
       }
     },
     {
@@ -3237,6 +3439,10 @@
       ],
       "descriptions": {
         "sadie": "♪I recommend this pack if you want to construct a Warrior Deck."
+      },
+      "name_jp": "行け行け！ソルジャー",
+      "descriptions_jp": {
+        "sadie": "戦士デッキを作る人はこのパックがオススメです〜♪"
       }
     },
     {
@@ -3339,6 +3545,10 @@
       ],
       "descriptions": {
         "sadie": "♪I recommend this pack if you want to construct a Machine Deck."
+      },
+      "name_jp": "ザ・マシーン",
+      "descriptions_jp": {
+        "sadie": "マシーンデッキを作る人はこのパックがオススメです〜♪"
       }
     },
     {
@@ -3451,6 +3661,10 @@
       ],
       "descriptions": {
         "sadie": "♪I recommend this pack if you want to construct a Spellcaster Deck."
+      },
+      "name_jp": "マジシャンカーニバル",
+      "descriptions_jp": {
+        "sadie": "マジシャンデッキを作る人はこのパックがオススメです〜♪"
       }
     },
     {
@@ -3462,6 +3676,10 @@
       "initial_stock": 10,
       "descriptions": {
         "dorothy": "Why don't you come over here.  Hee hee hee."
+      },
+      "name_jp": "乙女のほほえみ",
+      "descriptions_jp": {
+        "dorothy": "こっちへいらっしゃいよ。ふふふふふふ。"
       }
     }
   ]

@@ -92,7 +92,11 @@ ShowPdaScreen:
     strb	r0, [r4, #8]
     lsl	r2, r7, #16
     lsr	r2, r2, #16
+.ifdef REGION_JP
+    ldr	r3, =0xFFFFF094
+.else
     ldr	r3, =0xFFFFF24C
+.endif
     add	r3, sl
     str	r6, [sp, #0]
     str	r5, [sp, #4]
@@ -110,7 +114,11 @@ ShowPdaScreen:
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_3
+.ifdef REGION_JP
+    ldr	r4, =0xFFFFF196
+.else
     ldr	r4, =0xFFFFF31E
+.endif
     add	r4, sl
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool

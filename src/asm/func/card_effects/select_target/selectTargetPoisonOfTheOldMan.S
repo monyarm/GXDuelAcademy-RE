@@ -28,9 +28,17 @@ SelectTargetPoisonOfTheOldMan:
     and	r0, r1
     strb	r0, [r3, #8]
     ldr	r0, =str_select_effect_to_activate
+    .ifdef REGION_JP
+    ldr	r2, =0x00000B08
+    .else
     ldr	r2, =0x00000B42
+    .endif
     add	r1, r0, r2
+    .ifdef REGION_JP
+    ldr	r3, =0x000009B8
+    .else
     ldr	r3, =0x000009C6
+    .endif
     add	r2, r0, r3
     movs	r3, #0
     bl	AskMultiple

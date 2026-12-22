@@ -32,7 +32,11 @@ F_080C68AC:
     movs	r2, #2
     add	r3, r5, #0
     bl	F_080C4898
+.ifdef REGION_JP
+    ldr	r1, =0xFFFFF3D8
+.else
     ldr	r1, =0xFFFFF538
+.endif
     add	r3, r5, r1
     mov	r0, r8
     str	r0, [sp, #0]
@@ -41,7 +45,11 @@ F_080C68AC:
     movs	r1, #44
     movs	r2, #56
     bl	F_080C4898
+.ifdef REGION_JP
+    ldr	r1, =0xFFFFFD10
+.else
     ldr	r1, =0xFFFFFD2A
+.endif
     add	r5, r5, r1
     mov	r0, r8
     str	r0, [sp, #0]

@@ -270,7 +270,11 @@ F_080BFB2C:
     .ltorg
 .L_skip_9:
     .hword 0xF7F3
+    .ifdef REGION_JP
+    .hword 0xFA22, 0x2000
+    .else
     .hword 0xF9E2, 0x2000   @ vld1.8	{d18[0]}, [r2], r0
+    .endif
     bl	F_080C1508
     bl	F_080BFA24
     movs	r2, #1

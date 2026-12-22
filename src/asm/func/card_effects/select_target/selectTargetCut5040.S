@@ -79,7 +79,11 @@ SelectTargetCut5040:
     .ltorg
 .L_skip_15:
     ldr	r1, [pc, #48]
+    .ifdef REGION_JP
+    ldr	r0, =0x0000246A
+    .else
     ldr	r0, =0x000024FA
+    .endif
     add	r2, r1, r0
     mov	r0, sp
     bl	ReplaceStringInTemplate2
@@ -102,8 +106,11 @@ SelectTargetCut5040:
     str	r0, [r2, #0]
     b	.L_skip_18
     .hword 0x0000
-    str	r7, [sp, #568]
-    lsr	r6, r0, #5
+.ifdef REGION_JP
+    .word str_select_face_up_5_s_7_or_5_s_7_monster_on + 0x4E
+.else
+    .word str_select_face_up_5_s_7_or_5_s_7_monster_on + 0x38
+.endif
     .ltorg
 .L_skip_17:
     movs	r0, #224

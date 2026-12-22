@@ -60,19 +60,31 @@ CostTributeAttribute:
     .ltorg
 .L_skip_21:
     ldr	r1, =str_select_5_s_7_monster_to_offer
+.ifdef REGION_JP
+    ldr	r0, =0x000037AA
+.else
     ldr	r0, =0x000035E8
+.endif
     b	.L_skip_25
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
     ldr	r1, =str_select_5_s_7_monster_to_offer
+.ifdef REGION_JP
+    ldr	r0, =0x0000379A
+.else
     ldr	r0, =0x000035DC
+.endif
     b	.L_skip_25
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
     ldr	r1, =str_select_5_s_7_monster_to_offer
+.ifdef REGION_JP
+    ldr	r0, =0x000037A2
+.else
     ldr	r0, =0x000035E2
+.endif
 .L_skip_25:
     add	r2, r1, r0
     mov	r0, sp
@@ -82,7 +94,11 @@ CostTributeAttribute:
     .ltorg
 .L_skip_24:
     ldr	r1, =str_select_5_s_7_monster_to_offer
+.ifdef REGION_JP
+    ldr	r0, =0x000037B2
+.else
     ldr	r0, =0x000035EE
+.endif
     add	r2, r1, r0
     mov	r0, sp
     bl	ReplaceStringInTemplate2

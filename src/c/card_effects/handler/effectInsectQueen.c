@@ -7,7 +7,10 @@
 s32 EffectInsectQueen(struct CardEffectArgs *args) {
     s32 action;
     if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
-        if ((u16)TestCardFlagAt(args->location, 14)) {
+#ifndef REGION_JP
+        if ((u16)TestCardFlagAt(args->location, 14))
+#endif
+        {
             if (args->player) {
                 action = ACTION_PLAYER_1 | 60;
             } else {

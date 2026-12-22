@@ -36,7 +36,11 @@ CostSanctuary:
     .ltorg
 .L_skip:
     ldr	r1, =str_select_5_s_7_monster_in_your_hand_to_dis
+.ifdef REGION_JP
+    ldr	r0, =0x00003F90
+.else
     ldr	r0, =0x00003E8E
+.endif
     add	r2, r1, r0
     mov	r0, sp
     bl	ReplaceStringInTemplate2

@@ -1,8 +1,14 @@
 #include "global.h"
 
-u16 F_080DBBC0(u16 *);
+#ifdef REGION_JP
+typedef u32 Value; /* JP leaves the second argument and the result untruncated */
+#else
+typedef u16 Value;
+#endif
 
-u16 F_080DBC48(u16 a0, u16 a1) {
+Value F_080DBBC0(u16 *);
+
+Value F_080DBC48(u16 a0, Value a1) {
     u16 buf[8];
     buf[0] = 0x8006;
     buf[1] = a0;

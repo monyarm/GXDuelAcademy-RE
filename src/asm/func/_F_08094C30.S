@@ -222,7 +222,11 @@ F_08094C30:
     .ltorg
 .L_skip_12:
     .hword 0xF04D
+    .ifdef REGION_JP
+    .hword 0xFC6C, 0x2280
+    .else
     .hword 0xFCCA, 0x2280   @ stc2l	2, cr2, [sl], {128}	@ 0x80
+    .endif
     lsl	r2, r2, #19
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000DFFF

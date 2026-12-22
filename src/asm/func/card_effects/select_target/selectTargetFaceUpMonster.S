@@ -191,7 +191,11 @@ SelectTargetFaceUpMonster:
     bne	.L_skip_5
     b	.L_loop
     .hword 0x0000
+    .ifdef REGION_JP
+    strh	r4, [r4, #4]
+    .else
     strh	r4, [r4, #48]
+    .endif
     lsr	r2, r7, #1
     .ltorg
 .L_skip_16:

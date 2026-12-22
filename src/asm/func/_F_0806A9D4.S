@@ -40,9 +40,17 @@ F_0806A9D4:
     .ltorg
 .L_skip_7:
     ldr	r0, =str_select_heads_or_tails
+.ifdef REGION_JP
+    ldr	r3, =0x00002A22
+.else
     ldr	r3, =0x0000289C
+.endif
     add	r1, r0, r3
+.ifdef REGION_JP
+    add	r3, #8
+.else
     add	r3, #6
+.endif
     add	r2, r0, r3
     movs	r3, #0
     bl	AskMultiple

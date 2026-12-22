@@ -59,7 +59,11 @@ SelectTargetGroundCollapse:
     .ltorg
 .L_skip:
     .hword 0xF7B4
+    .ifdef REGION_JP
+    .hword 0xFCDE, 0x2800
+    .else
     .hword 0xFC60, 0x2800   @ vcmla.f16	d18, d0, d0, #0
+    .endif
     bne	.L_skip_9
     b	.L_skip_4
 .L_skip_9:
@@ -150,8 +154,11 @@ SelectTargetGroundCollapse:
     ldr	r0, [pc, #4]
     bl	AskQuestion
     b	.L_loop
-    ldr	r7, [sp, #584]
-    lsr	r6, r0, #5
+.ifdef REGION_JP
+    .word str_select_monster_card_zone_location_to_ren + 0x3A
+.else
+    .word str_select_monster_card_zone_location_to_ren + 0x36
+.endif
 .L_skip_8:
     bl	F_08008FF8
     cmp	r0, #0

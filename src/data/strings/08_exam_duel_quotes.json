@@ -5,25 +5,29 @@
    "label": "str_test_results"
   },
   {
-   "asciz": "Test Results"
+   "asciz": "Test Results",
+   "glyphs_jp": "試験結果"
   },
   {
    "label": "str_written_exam"
   },
   {
-   "asciz": "Written Exam"
+   "asciz": "Written Exam",
+   "glyphs_jp": "筆記試験"
   },
   {
    "label": "str_skill_exam"
   },
   {
-   "asciz": "Skill Exam"
+   "asciz": "Skill Exam",
+   "glyphs_jp": "技能試験"
   },
   {
    "label": "str_practical_exam"
   },
   {
-   "asciz": "Practical Exam"
+   "asciz": "Practical Exam",
+   "glyphs_jp": "実技試験"
   },
   {
    "include": "credits_strings.S"
@@ -38,61 +42,3019 @@
     0,
     0,
     0
+   ],
+   "glyphs_jp": [
+    "@5%s@7を攻撃表示で召喚！！",
+    "@5%s@7でプレイヤーへ@6直接攻撃@6！！",
+    "@5%s@7で@5%s@7へ@6攻撃@7！！",
+    "@5%s@7で伏せモンスターへ@6攻撃@7！！"
    ]
   },
   {
-   "include": "roster_en_duel_quotes.S"
+   "include": "roster_en_duel_quotes.S",
+   "include_jp": [
+    {
+     "label": "char_quote_draw_1"
+    },
+    {
+     "glyphs": "オレの引きは奇跡（きせき）をよぶぜ！#nオレのターン、ドロー！！"
+    },
+    {
+     "label": "char_quote_draw_2"
+    },
+    {
+     "glyphs": "何事も始めが大事！#nそのためにも…来て！ボクのカード！！"
+    },
+    {
+     "label": "char_quote_draw_3"
+    },
+    {
+     "glyphs": "オレだって本気でがんばる時もあるんだぞ。"
+    },
+    {
+     "label": "char_quote_draw_4"
+    },
+    {
+     "glyphs": "このデッキがハッタリかどうか、すぐに分かるゼ！"
+    },
+    {
+     "label": "char_quote_draw_5"
+    },
+    {
+     "glyphs": "それじゃあ、遠慮（えんりょ）なく行かせてもらうわ。#n私のターン、ドロー！"
+    },
+    {
+     "label": "char_quote_draw_6"
+    },
+    {
+     "glyphs": "ククク…恐怖（きょうふ）のオレのターンが始まる！#nドロー！！"
+    },
+    {
+     "label": "char_quote_draw_7"
+    },
+    {
+     "glyphs": "このデュエル、オレの持てる力の全てを出すとしよう。"
+    },
+    {
+     "label": "char_quote_draw_8"
+    },
+    {
+     "glyphs": "私のターン、ドロー！#n特別講義（とくべつこうぎ）の始まりです〜ノ！！"
+    },
+    {
+     "label": "char_quote_draw_9"
+    },
+    {
+     "glyphs": "では私のターンですニャ。#nドローするニャ〜。"
+    },
+    {
+     "label": "char_quote_draw_10"
+    },
+    {
+     "glyphs": "先生のターン、ドロー！#nデュエルは楽しくやらないとネ！"
+    },
+    {
+     "label": "char_quote_draw_11"
+    },
+    {
+     "glyphs": "デュエル理論（りろん）その一！カードをドロー…っと"
+    },
+    {
+     "label": "char_quote_draw_12"
+    },
+    {
+     "glyphs": "行くわよ、私のターン！#nドロー！"
+    },
+    {
+     "label": "char_quote_draw_13"
+    },
+    {
+     "glyphs": "私のターンですわ。#nさぁ、行きますわよ！"
+    },
+    {
+     "label": "char_quote_draw_14"
+    },
+    {
+     "glyphs": "オ、オレのターンだ！ドロー！！"
+    },
+    {
+     "label": "char_quote_draw_15"
+    },
+    {
+     "glyphs": "ボクのターンだよ。#nドローだ。"
+    },
+    {
+     "label": "char_quote_draw_16"
+    },
+    {
+     "glyphs": "お前はこのターン、このデッキの本当の力を思い知ることになるぜ！"
+    },
+    {
+     "label": "char_quote_draw_17"
+    },
+    {
+     "glyphs": "オレの最高（さいこう）の引きを見せてやるぜ！#nドロー！"
+    },
+    {
+     "label": "char_quote_draw_18"
+    },
+    {
+     "glyphs": "精霊（せいれい）よ…よい引きを…#nドロー！"
+    },
+    {
+     "label": "char_quote_draw_19"
+    },
+    {
+     "glyphs": "じゃあいくよ！#nドロー！"
+    },
+    {
+     "label": "char_quote_draw_20"
+    },
+    {
+     "glyphs": "ボクのターン！#nドロー！"
+    },
+    {
+     "label": "char_quote_draw_21"
+    },
+    {
+     "glyphs": "デュエルなんて、所詮（しょせん）お遊びさ。#nトクダネがオレをよんでるぜ！"
+    },
+    {
+     "label": "char_quote_draw_22"
+    },
+    {
+     "glyphs": "#M2のクセに生意気なんだよッ！"
+    },
+    {
+     "label": "char_quote_draw_23"
+    },
+    {
+     "glyphs": "「#M1」が場に出たときが、お前の最期（さいご）だ！#nカード、ドロー！"
+    },
+    {
+     "label": "char_quote_draw_24"
+    },
+    {
+     "glyphs": "行くぜ、インパチッ！#nお前の力を見せてやれッ！！"
+    },
+    {
+     "label": "char_quote_draw_25"
+    },
+    {
+     "glyphs": "私のターンだ。#nこのターンでキサマは、新たな地獄（じごく）を見る！！"
+    },
+    {
+     "label": "char_quote_draw_26"
+    },
+    {
+     "glyphs": "素晴らしい！デュエル理論（りろん）を理解（りかい）している証拠（しょうこ）です！"
+    },
+    {
+     "label": "char_quote_draw_27"
+    },
+    {
+     "glyphs": "こいつ、まだデュエルがつづけられるのか！？"
+    },
+    {
+     "label": "char_quote_draw_28"
+    },
+    {
+     "glyphs": "この程度（ていど）のダメージなら！"
+    },
+    {
+     "label": "char_quote_draw_29"
+    },
+    {
+     "glyphs": "アァンッ！#n#Pのいじわる！！"
+    },
+    {
+     "label": "char_quote_draw_30"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_draw_31"
+    },
+    {
+     "glyphs": "キミのデッキへの信頼（しんらい）！#nモンスターとのあつい友情（ゆうじょう）！#nそして勝負をすてないデュエルスピリット！#n私に見せて下さい。#n#Pクン！"
+    },
+    {
+     "label": "char_quote_draw_32"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_draw_33"
+    },
+    {
+     "glyphs": "…ターン・エンド！"
+    },
+    {
+     "label": "char_quote_draw_34"
+    },
+    {
+     "glyphs": "ニャ〜。"
+    },
+    {
+     "label": "char_quote_draw_35"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_summon_1"
+    },
+    {
+     "glyphs": "オレは#M1を攻撃表示で召喚！！"
+    },
+    {
+     "label": "char_quote_summon_2"
+    },
+    {
+     "glyphs": "ボクは#M1を召喚！攻撃表示！！"
+    },
+    {
+     "label": "char_quote_summon_3"
+    },
+    {
+     "glyphs": "よし　こいつで攻撃だ！#M1を召喚！"
+    },
+    {
+     "label": "char_quote_summon_4"
+    },
+    {
+     "glyphs": "#M1を攻撃表示で召喚する！"
+    },
+    {
+     "label": "char_quote_summon_5"
+    },
+    {
+     "glyphs": "#M1、召喚！！"
+    },
+    {
+     "label": "char_quote_summon_6"
+    },
+    {
+     "glyphs": "#M1を攻撃表示で召喚！！"
+    },
+    {
+     "label": "char_quote_summon_7"
+    },
+    {
+     "glyphs": "オレは#M1を攻撃表示で召喚する！"
+    },
+    {
+     "label": "char_quote_summon_8"
+    },
+    {
+     "glyphs": "ではでは、#M1を攻撃表示で召喚しまス〜ノ"
+    },
+    {
+     "label": "char_quote_summon_9"
+    },
+    {
+     "glyphs": "#M1を攻撃表示で召喚するニャ〜"
+    },
+    {
+     "label": "char_quote_summon_10"
+    },
+    {
+     "glyphs": "#M1を攻撃表示で召喚！"
+    },
+    {
+     "label": "char_quote_summon_11"
+    },
+    {
+     "glyphs": "デュエル理論（りろん）そのニ！#M1を攻撃表示で召喚！！"
+    },
+    {
+     "label": "char_quote_summon_12"
+    },
+    {
+     "glyphs": "#M1を手札から召喚！"
+    },
+    {
+     "label": "char_quote_summon_13"
+    },
+    {
+     "glyphs": "#M1を攻撃表示で召喚ですわ！"
+    },
+    {
+     "label": "char_quote_summon_14"
+    },
+    {
+     "glyphs": "オ、オレは#M1を攻撃表示で召喚…"
+    },
+    {
+     "label": "char_quote_summon_15"
+    },
+    {
+     "glyphs": "ボクは#M1を攻撃表示で召喚するよ。"
+    },
+    {
+     "label": "char_quote_summon_16"
+    },
+    {
+     "glyphs": "お前は今から伝説（でんせつ）を目にする…#n出でよ、#M1！！"
+    },
+    {
+     "label": "char_quote_summon_17"
+    },
+    {
+     "glyphs": "オレはこのドローカード、#M1を召喚！#nアーアアーッ！！"
+    },
+    {
+     "label": "char_quote_summon_18"
+    },
+    {
+     "glyphs": "ボクは#M1を攻撃表示で召喚！"
+    },
+    {
+     "label": "char_quote_summon_19"
+    },
+    {
+     "glyphs": "#M1を攻撃表示で召喚！！"
+    },
+    {
+     "label": "char_quote_summon_20"
+    },
+    {
+     "glyphs": "#M1を攻撃表示で召喚！！"
+    },
+    {
+     "label": "char_quote_summon_21"
+    },
+    {
+     "glyphs": "オレは#M1を攻撃表示で召喚するぜ！"
+    },
+    {
+     "label": "char_quote_summon_22"
+    },
+    {
+     "glyphs": "豪然（ごうぜん）一発ッ！#n#M1で攻撃！！"
+    },
+    {
+     "label": "char_quote_summon_23"
+    },
+    {
+     "glyphs": "オレは#M1を攻撃表示で召喚！"
+    },
+    {
+     "label": "char_quote_summon_24"
+    },
+    {
+     "glyphs": "#M1を攻撃表示で召喚！！#nガオーッ！"
+    },
+    {
+     "label": "char_quote_summon_25"
+    },
+    {
+     "glyphs": "後悔（こうかい）するなよ、小僧（こぞう）！#n#M1を攻撃表示で召喚！！"
+    },
+    {
+     "label": "char_quote_summon_26"
+    },
+    {
+     "glyphs": "#M1が…いい度胸（どきょう）してるじゃない！"
+    },
+    {
+     "label": "char_quote_summon_27"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_summon_28"
+    },
+    {
+     "glyphs": "クッ、まだだ！#nいい気になるなよ！！"
+    },
+    {
+     "label": "char_quote_summon_29"
+    },
+    {
+     "glyphs": "…このぐらい、すぐに逆転（ぎゃくてん）してやる！"
+    },
+    {
+     "label": "char_quote_summon_30"
+    },
+    {
+     "glyphs": "ウ〜…"
+    },
+    {
+     "label": "char_quote_summon_31"
+    },
+    {
+     "glyphs": "デュエルアカデミアにつたわる秘宝（ひほう）のカード、#n見せてあげましょう！#n#M1を攻撃表示で召喚！！"
+    },
+    {
+     "label": "char_quote_summon_32"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_summon_33"
+    },
+    {
+     "glyphs": "デュエルは美！#nたたかいは華麗（かれい）でなければなりませんノ〜ネ"
+    },
+    {
+     "label": "char_quote_summon_34"
+    },
+    {
+     "glyphs": "フニャッ！"
+    },
+    {
+     "label": "char_quote_summon_35"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_special_summon_1"
+    },
+    {
+     "glyphs": "オレは新しいヒーローを召喚する！#n来い！#M1！！"
+    },
+    {
+     "label": "char_quote_special_summon_2"
+    },
+    {
+     "glyphs": "流れはボクに向いてきた！#n#M1を特殊召喚！"
+    },
+    {
+     "label": "char_quote_special_summon_3"
+    },
+    {
+     "glyphs": "#M1を特殊召喚するんだナ！"
+    },
+    {
+     "label": "char_quote_special_summon_4"
+    },
+    {
+     "glyphs": "全てはオレの計算通り！#M1を特殊召喚！！"
+    },
+    {
+     "label": "char_quote_special_summon_5"
+    },
+    {
+     "glyphs": "この瞬間（しゅんかん）を待っていたわ！#M1を特殊召喚！"
+    },
+    {
+     "label": "char_quote_special_summon_6"
+    },
+    {
+     "glyphs": "オレが特殊召喚するカードはコレだ！#M1！！"
+    },
+    {
+     "label": "char_quote_special_summon_7"
+    },
+    {
+     "glyphs": "#M1を特殊召喚！！"
+    },
+    {
+     "label": "char_quote_special_summon_8"
+    },
+    {
+     "glyphs": "#M1を特殊召喚するノ〜ネ！#n出でよ、#M1！！"
+    },
+    {
+     "label": "char_quote_special_summon_9"
+    },
+    {
+     "glyphs": "#M1を特殊召喚するニャ〜"
+    },
+    {
+     "label": "char_quote_special_summon_10"
+    },
+    {
+     "glyphs": "#M1を特殊召喚するわ！"
+    },
+    {
+     "label": "char_quote_special_summon_11"
+    },
+    {
+     "glyphs": "デュエル理論（りろん）その三！#M1を特殊召喚！！"
+    },
+    {
+     "label": "char_quote_special_summon_12"
+    },
+    {
+     "glyphs": "#M1を特殊召喚！"
+    },
+    {
+     "label": "char_quote_special_summon_13"
+    },
+    {
+     "glyphs": "#M1を特殊召喚いたしますわ！"
+    },
+    {
+     "label": "char_quote_special_summon_14"
+    },
+    {
+     "glyphs": "特殊…#M1を…特殊召喚する！"
+    },
+    {
+     "label": "char_quote_special_summon_15"
+    },
+    {
+     "glyphs": "#M1を特殊召喚したよ。"
+    },
+    {
+     "label": "char_quote_special_summon_16"
+    },
+    {
+     "glyphs": "このカードこそが、このデッキの真のエース！出でよ、#M1！！"
+    },
+    {
+     "label": "char_quote_special_summon_17"
+    },
+    {
+     "glyphs": "来た！#nオレは#M1を特殊召喚！！"
+    },
+    {
+     "label": "char_quote_special_summon_18"
+    },
+    {
+     "glyphs": "オカルト・パワー！#n#M1を特殊召喚！！"
+    },
+    {
+     "label": "char_quote_special_summon_19"
+    },
+    {
+     "glyphs": "ボクはいつだって本気だよ！#n#M1を特殊召喚！"
+    },
+    {
+     "label": "char_quote_special_summon_20"
+    },
+    {
+     "glyphs": "ボクはいつだって本気だよ！#n#M1を特殊召喚！"
+    },
+    {
+     "label": "char_quote_special_summon_21"
+    },
+    {
+     "glyphs": "#M1を特殊召喚！#nま、オレにかかればこんなもんさ。"
+    },
+    {
+     "label": "char_quote_special_summon_22"
+    },
+    {
+     "glyphs": "くらうがいい、わがデーモンたちのいかりを！"
+    },
+    {
+     "label": "char_quote_special_summon_23"
+    },
+    {
+     "glyphs": "#M1を特殊召喚するゼ！"
+    },
+    {
+     "label": "char_quote_special_summon_24"
+    },
+    {
+     "glyphs": "ダダダダダーンッ、と#n#M1を特殊召喚！"
+    },
+    {
+     "label": "char_quote_special_summon_25"
+    },
+    {
+     "glyphs": "フッフッフ…もがけ！くるしめ！#n#M1を新たに召喚！！"
+    },
+    {
+     "label": "char_quote_special_summon_26"
+    },
+    {
+     "glyphs": "まぁ！私の#M1に何てコトを！！"
+    },
+    {
+     "label": "char_quote_special_summon_27"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_special_summon_28"
+    },
+    {
+     "glyphs": "……ッ！"
+    },
+    {
+     "label": "char_quote_special_summon_29"
+    },
+    {
+     "glyphs": "ココであきらめてたまるかよ！"
+    },
+    {
+     "label": "char_quote_special_summon_30"
+    },
+    {
+     "glyphs": "ウワァッ！コイツ、とんでもなく強い！！"
+    },
+    {
+     "label": "char_quote_special_summon_31"
+    },
+    {
+     "glyphs": "おもしろい。#n#M1を特殊召喚しましょっ！！"
+    },
+    {
+     "label": "char_quote_special_summon_32"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_special_summon_33"
+    },
+    {
+     "glyphs": "ターン・エンド！#nさぁ、キミの番ですニャ。"
+    },
+    {
+     "label": "char_quote_special_summon_34"
+    },
+    {
+     "glyphs": "ニャニャッ！"
+    },
+    {
+     "label": "char_quote_special_summon_35"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_fusion_summon_1"
+    },
+    {
+     "glyphs": "出でよ！マイ・フェイバリットカード、#n#M1ッ！！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_2"
+    },
+    {
+     "glyphs": "行くよ！融合召喚ッ！#n出でよ　#M1ッ！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_3"
+    },
+    {
+     "glyphs": "#M1を融合召喚すっゾ〜ッ！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_4"
+    },
+    {
+     "glyphs": "#M1を融合召喚！出でよ、#M1！"
+    },
+    {
+     "label": "char_quote_fusion_summon_5"
+    },
+    {
+     "glyphs": "#M1を融合召喚する！"
+    },
+    {
+     "label": "char_quote_fusion_summon_6"
+    },
+    {
+     "glyphs": "この時を待ってたぜ。#nオレは#M1を融合召喚！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_7"
+    },
+    {
+     "glyphs": "いよいよ大詰め（おおづめ）だな…#n#M1を融合召喚！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_8"
+    },
+    {
+     "glyphs": "ホホホのヒュ〜ッ！#n#M1を融合召喚〜ッ！"
+    },
+    {
+     "label": "char_quote_fusion_summon_9"
+    },
+    {
+     "glyphs": "さぁ、錬金術（れんきんじゅつ）の始まりだニャ！#n#M1を融合召喚！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_10"
+    },
+    {
+     "glyphs": "融合召喚！これが私の自慢（じまん）のカード、#M1よ！"
+    },
+    {
+     "label": "char_quote_fusion_summon_11"
+    },
+    {
+     "glyphs": "デュエル理論（りろん）その四！#M1を融合！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_12"
+    },
+    {
+     "glyphs": "#M1を融合召喚！"
+    },
+    {
+     "label": "char_quote_fusion_summon_13"
+    },
+    {
+     "glyphs": "#M1を融合召喚いたしますわ！"
+    },
+    {
+     "label": "char_quote_fusion_summon_14"
+    },
+    {
+     "glyphs": "#M1を融合召喚…融合召喚だッ！"
+    },
+    {
+     "label": "char_quote_fusion_summon_15"
+    },
+    {
+     "glyphs": "#M1を融合召喚だ。"
+    },
+    {
+     "label": "char_quote_fusion_summon_16"
+    },
+    {
+     "glyphs": "ここで#M1を融合召喚！#n出でよ、#M1！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_17"
+    },
+    {
+     "glyphs": "見える！#nオレは#M1を融合召喚！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_18"
+    },
+    {
+     "glyphs": "オカルト・パワー！#n#M1を融合召喚！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_19"
+    },
+    {
+     "glyphs": "融合召喚！来て！#M1！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_20"
+    },
+    {
+     "glyphs": "融合召喚！来て！#M1！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_21"
+    },
+    {
+     "glyphs": "ヘヘッ、ビンゴ！#n#M1を融合召喚！"
+    },
+    {
+     "label": "char_quote_fusion_summon_22"
+    },
+    {
+     "glyphs": "そろそろ決着を付けようではないか…#n#M1を融合召喚！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_23"
+    },
+    {
+     "glyphs": "オレのエリート・モンスターを見せてやる！#n#M1を融合召喚！"
+    },
+    {
+     "label": "char_quote_fusion_summon_24"
+    },
+    {
+     "glyphs": "バババババーンッ、と#n#M1を特殊召喚！"
+    },
+    {
+     "label": "char_quote_fusion_summon_25"
+    },
+    {
+     "glyphs": "そろそろ決着をつけようではないか…#n#M1を融合召喚！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_26"
+    },
+    {
+     "glyphs": "#M1がやられたって！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_27"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_fusion_summon_28"
+    },
+    {
+     "glyphs": "オー、ディーオ！"
+    },
+    {
+     "label": "char_quote_fusion_summon_29"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_fusion_summon_30"
+    },
+    {
+     "glyphs": "うわぁ〜〜〜ッ！もうダメだぁ〜〜ッ！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_31"
+    },
+    {
+     "glyphs": "勝者への褒美（ほうび）は私のものですよ。#n#M1を融合召喚！！"
+    },
+    {
+     "label": "char_quote_fusion_summon_32"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_fusion_summon_33"
+    },
+    {
+     "glyphs": "先生のターンは終了よ。"
+    },
+    {
+     "label": "char_quote_fusion_summon_34"
+    },
+    {
+     "glyphs": "ニャ〜ニャッ！"
+    },
+    {
+     "label": "char_quote_fusion_summon_35"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_spell_1"
+    },
+    {
+     "glyphs": "行くぜ！#n手札からマジックカードを発動！#n#S！！"
+    },
+    {
+     "label": "char_quote_spell_2"
+    },
+    {
+     "glyphs": "ボクは手札からマジックカード発動！#n#S！！"
+    },
+    {
+     "label": "char_quote_spell_3"
+    },
+    {
+     "glyphs": "それじゃあ、コイツで・・・#nマジックカード、#S、発動！"
+    },
+    {
+     "label": "char_quote_spell_4"
+    },
+    {
+     "glyphs": "オレは手札からマジックカード、#Sを発動！"
+    },
+    {
+     "label": "char_quote_spell_5"
+    },
+    {
+     "glyphs": "行くわよ！#n手札からマジックカードを発動！！"
+    },
+    {
+     "label": "char_quote_spell_6"
+    },
+    {
+     "glyphs": "オレはマジックカード、#Sを発動！"
+    },
+    {
+     "label": "char_quote_spell_7"
+    },
+    {
+     "glyphs": "手札からマジックカード、#Sを発動！"
+    },
+    {
+     "label": "char_quote_spell_8"
+    },
+    {
+     "glyphs": "手札よりマジックカード、#Sを発動するノ〜ネ！"
+    },
+    {
+     "label": "char_quote_spell_9"
+    },
+    {
+     "glyphs": "手札からマジックカード発動ニャ！"
+    },
+    {
+     "label": "char_quote_spell_10"
+    },
+    {
+     "glyphs": "私は手札からマジックカード、#Sを発動します！"
+    },
+    {
+     "label": "char_quote_spell_11"
+    },
+    {
+     "glyphs": "デュエル理論（りろん）のマジックカード発動！"
+    },
+    {
+     "label": "char_quote_spell_12"
+    },
+    {
+     "glyphs": "手札からマジックカードを発動よ！"
+    },
+    {
+     "label": "char_quote_spell_13"
+    },
+    {
+     "glyphs": "私、手札から#Sを発動させていただきますわ！"
+    },
+    {
+     "label": "char_quote_spell_14"
+    },
+    {
+     "glyphs": "え〜と、え〜と・・・#nて、手札から#Sを発動！"
+    },
+    {
+     "label": "char_quote_spell_15"
+    },
+    {
+     "glyphs": "ボクは手札からマジックカード、#Sを発動するよ"
+    },
+    {
+     "label": "char_quote_spell_16"
+    },
+    {
+     "glyphs": "オレのマジックカード、#Sを手札から発動！"
+    },
+    {
+     "label": "char_quote_spell_17"
+    },
+    {
+     "glyphs": "オレはこのマジックカード、#Sを発動する！"
+    },
+    {
+     "label": "char_quote_spell_18"
+    },
+    {
+     "glyphs": "オカルト・パワー全開！#nマジックカードを発動！"
+    },
+    {
+     "label": "char_quote_spell_19"
+    },
+    {
+     "glyphs": "手札からマジックカード、#Sを発動する！"
+    },
+    {
+     "label": "char_quote_spell_20"
+    },
+    {
+     "glyphs": "手札からマジックカード、#Sを発動する！"
+    },
+    {
+     "label": "char_quote_spell_21"
+    },
+    {
+     "glyphs": "さてと　オレはマジックカード、#n#Sを発動するぜ"
+    },
+    {
+     "label": "char_quote_spell_22"
+    },
+    {
+     "glyphs": "私はこのマジックカード、#Sを手札から発動！"
+    },
+    {
+     "label": "char_quote_spell_23"
+    },
+    {
+     "glyphs": "ビビるなよ、#P！#n手札から、#Sを発動！"
+    },
+    {
+     "label": "char_quote_spell_24"
+    },
+    {
+     "glyphs": "いいも悪いもマジック次第！#n#Sを手札から発動！！"
+    },
+    {
+     "label": "char_quote_spell_25"
+    },
+    {
+     "glyphs": "私はこのマジックカード、#Sを手札から発動！"
+    },
+    {
+     "label": "char_quote_spell_26"
+    },
+    {
+     "glyphs": "スゴイよ、#Pクン。さすがだね。"
+    },
+    {
+     "label": "char_quote_spell_27"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_spell_28"
+    },
+    {
+     "glyphs": "ニャニャニャ〜ッ！#nニャンてことするのニャ！"
+    },
+    {
+     "label": "char_quote_spell_29"
+    },
+    {
+     "glyphs": "うわっ！#n万丈目サン、ヤバイっすよ！！"
+    },
+    {
+     "label": "char_quote_spell_30"
+    },
+    {
+     "glyphs": "ひ〜〜〜っ！勉強不足だったんだナ〜ッ！！"
+    },
+    {
+     "label": "char_quote_spell_31"
+    },
+    {
+     "glyphs": "おお、これはよいカードが来ましたよ。#n手札から#Sを発動！"
+    },
+    {
+     "label": "char_quote_spell_32"
+    },
+    {
+     "glyphs": "ヌゥッ！！#nキミのデュエリストとしての勇気と実力！#nたしかに見せてもらいましたよ！"
+    },
+    {
+     "label": "char_quote_spell_33"
+    },
+    {
+     "glyphs": "デュエル理論（りろん）その六！ターン終了…っと"
+    },
+    {
+     "label": "char_quote_spell_34"
+    },
+    {
+     "glyphs": "ニャニャ〜ンッ！"
+    },
+    {
+     "label": "char_quote_spell_35"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_effect_1"
+    },
+    {
+     "glyphs": "一気に決めるぜ！#n#Eの効果を発動！！"
+    },
+    {
+     "label": "char_quote_effect_2"
+    },
+    {
+     "glyphs": "ヘヘッ、#Eの効果発動！！"
+    },
+    {
+     "label": "char_quote_effect_3"
+    },
+    {
+     "glyphs": "#Eの効果発動なんだナ！！"
+    },
+    {
+     "label": "char_quote_effect_4"
+    },
+    {
+     "glyphs": "#Eの効果を発動するぜ！"
+    },
+    {
+     "label": "char_quote_effect_5"
+    },
+    {
+     "glyphs": "私は#Eの効果を発動！！"
+    },
+    {
+     "label": "char_quote_effect_6"
+    },
+    {
+     "glyphs": "ねらい通りだぜ！#n#Eの効果を発動！！"
+    },
+    {
+     "label": "char_quote_effect_7"
+    },
+    {
+     "glyphs": "オレはここで、#Eの効果を発動する！"
+    },
+    {
+     "label": "char_quote_effect_8"
+    },
+    {
+     "glyphs": "ここで#Eの効果を発動しまス〜ノ！"
+    },
+    {
+     "label": "char_quote_effect_9"
+    },
+    {
+     "glyphs": "それでは、#Eの効果を発動しますのニャ！"
+    },
+    {
+     "label": "char_quote_effect_10"
+    },
+    {
+     "glyphs": "これが#Eの効果よ！#nおぼえておきなさい！"
+    },
+    {
+     "label": "char_quote_effect_11"
+    },
+    {
+     "glyphs": "デュエル理論（りろん）による#Eの効果発動！"
+    },
+    {
+     "label": "char_quote_effect_12"
+    },
+    {
+     "glyphs": "このタイミングで、#Eの効果発動！"
+    },
+    {
+     "label": "char_quote_effect_13"
+    },
+    {
+     "glyphs": "#Eの効果を発動いたしますわ！"
+    },
+    {
+     "label": "char_quote_effect_14"
+    },
+    {
+     "glyphs": "あまいな・・・#Eの効果を発動！！"
+    },
+    {
+     "label": "char_quote_effect_15"
+    },
+    {
+     "glyphs": "悪いけど、#Eの効果が発動するよ"
+    },
+    {
+     "label": "char_quote_effect_16"
+    },
+    {
+     "glyphs": "あまいぜ#P！#n#Eの効果発動！"
+    },
+    {
+     "label": "char_quote_effect_17"
+    },
+    {
+     "glyphs": "#Eの効果発動！#nア〜アア〜ッ！！"
+    },
+    {
+     "label": "char_quote_effect_18"
+    },
+    {
+     "glyphs": "神秘（しんぴ）の力で#Eの効果発動！"
+    },
+    {
+     "label": "char_quote_effect_19"
+    },
+    {
+     "glyphs": "ゴメンネ！#n#Eの効果を発動ッ！"
+    },
+    {
+     "label": "char_quote_effect_20"
+    },
+    {
+     "glyphs": "#Eの効果を発動するよ！"
+    },
+    {
+     "label": "char_quote_effect_21"
+    },
+    {
+     "glyphs": "ホラよ#n#Eの効果を発動するぜ！"
+    },
+    {
+     "label": "char_quote_effect_22"
+    },
+    {
+     "glyphs": "#Eの効果を発動する！！"
+    },
+    {
+     "label": "char_quote_effect_23"
+    },
+    {
+     "glyphs": "#Eの効果発動！#nこのオレがエリートだって、証明（しょうめい）してやる！"
+    },
+    {
+     "label": "char_quote_effect_24"
+    },
+    {
+     "glyphs": "#Pにわたすか！大事な勝利（しょうり）！#n#Eの効果発動！"
+    },
+    {
+     "label": "char_quote_effect_25"
+    },
+    {
+     "glyphs": "#Eの効果を発動する！！"
+    },
+    {
+     "label": "char_quote_effect_26"
+    },
+    {
+     "glyphs": "ありがとう、#n#M1…"
+    },
+    {
+     "label": "char_quote_effect_27"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_effect_28"
+    },
+    {
+     "glyphs": "キャアッ！油断（ゆだん）したわ。"
+    },
+    {
+     "label": "char_quote_effect_29"
+    },
+    {
+     "glyphs": "うわっ！#n万丈目サン、ヤバイっすよ！！"
+    },
+    {
+     "label": "char_quote_effect_30"
+    },
+    {
+     "glyphs": "オレの数式がやぶられただと！？"
+    },
+    {
+     "label": "char_quote_effect_31"
+    },
+    {
+     "glyphs": "#Eの効果を発動ッ！#nこれでまた、勝負の行方も分からなくなりましたな〜。#n#Pクン。"
+    },
+    {
+     "label": "char_quote_effect_32"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_effect_33"
+    },
+    {
+     "glyphs": "ターン終了！#n降参（こうさん）するなら今のうちよ！"
+    },
+    {
+     "label": "char_quote_effect_34"
+    },
+    {
+     "glyphs": "ニャ〜ンッ！"
+    },
+    {
+     "label": "char_quote_effect_35"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_trap_1"
+    },
+    {
+     "glyphs": "この瞬間（しゅんかん）を待っていたぜ！#nリバースカード発動！#n#R！！"
+    },
+    {
+     "label": "char_quote_trap_2"
+    },
+    {
+     "glyphs": "そうはさせない！#nリバースカード、オープン！#R！！"
+    },
+    {
+     "label": "char_quote_trap_3"
+    },
+    {
+     "glyphs": "コレを待っていたんだナ！#nリバースカード発動！！"
+    },
+    {
+     "label": "char_quote_trap_4"
+    },
+    {
+     "glyphs": "あまいぞ、#P！#nリバースカード発動！#n#R！！"
+    },
+    {
+     "label": "char_quote_trap_5"
+    },
+    {
+     "glyphs": "まったく、ツメがあまいんだから・・・#nリバースカード、オープン！#n#R！！"
+    },
+    {
+     "label": "char_quote_trap_6"
+    },
+    {
+     "glyphs": "小細工は通用しないぜ！#nリバースカード、オープン！！"
+    },
+    {
+     "label": "char_quote_trap_7"
+    },
+    {
+     "glyphs": "なめられたものだな・・・#nリバースカード、#Rを発動！"
+    },
+    {
+     "label": "char_quote_trap_8"
+    },
+    {
+     "glyphs": "リバースカード、オープン！#n#R発動〜ッ！！"
+    },
+    {
+     "label": "char_quote_trap_9"
+    },
+    {
+     "glyphs": "先生のお手本、#nよ〜く見ておくのニャ！#nリバースカード発動！"
+    },
+    {
+     "label": "char_quote_trap_10"
+    },
+    {
+     "glyphs": "私はこの瞬間（しゅんかん）、リバースカード#Rを発動！"
+    },
+    {
+     "label": "char_quote_trap_11"
+    },
+    {
+     "glyphs": "デュエル理論（りろん）のためのリバースカード、オープン！"
+    },
+    {
+     "label": "char_quote_trap_12"
+    },
+    {
+     "glyphs": "調子に乗らないで！#nリバースカード、オープン！！"
+    },
+    {
+     "label": "char_quote_trap_13"
+    },
+    {
+     "glyphs": "うかつですわ！#nリバースカード、#R発動！！"
+    },
+    {
+     "label": "char_quote_trap_14"
+    },
+    {
+     "glyphs": "オ、オレは場のリバースカードをオープン！"
+    },
+    {
+     "label": "char_quote_trap_15"
+    },
+    {
+     "glyphs": "ボクはリバースカードをオープンするよ。#n#R！"
+    },
+    {
+     "label": "char_quote_trap_16"
+    },
+    {
+     "glyphs": "この程度（ていど）で、このデッキをやぶれると思うなよ！#nリバースカード、オープン！"
+    },
+    {
+     "label": "char_quote_trap_17"
+    },
+    {
+     "glyphs": "場からリバースカード、#R発動！"
+    },
+    {
+     "label": "char_quote_trap_18"
+    },
+    {
+     "glyphs": "オカルト、オカルト・・・#nリバースカード、オープン！！"
+    },
+    {
+     "label": "char_quote_trap_19"
+    },
+    {
+     "glyphs": "させない！#nリバースカード、オープン！！"
+    },
+    {
+     "label": "char_quote_trap_20"
+    },
+    {
+     "glyphs": "ジャマするな！#nリバースカード、#R発動！！"
+    },
+    {
+     "label": "char_quote_trap_21"
+    },
+    {
+     "glyphs": "ちょっと待ったぁ！#nリバースカード発動！！"
+    },
+    {
+     "label": "char_quote_trap_22"
+    },
+    {
+     "glyphs": "そんな小細工など、私のデーモンデッキには通用しない！#nリバースカード、#R発動！！"
+    },
+    {
+     "label": "char_quote_trap_23"
+    },
+    {
+     "glyphs": "と、いうワケには行かないんだな！#nリバースカード、オープン！！"
+    },
+    {
+     "label": "char_quote_trap_24"
+    },
+    {
+     "glyphs": "わざわざ様子を見ていた甲斐（かい）があったぜ！#nリバースカード発動ッ！！"
+    },
+    {
+     "label": "char_quote_trap_25"
+    },
+    {
+     "glyphs": "そんな小細工など、私のデーモンデッキには通用しない！#nリバースカード、#R発動！！"
+    },
+    {
+     "label": "char_quote_trap_26"
+    },
+    {
+     "glyphs": "クッ！#n#M1よ、お前の敵（かたき）はかならず取る！"
+    },
+    {
+     "label": "char_quote_trap_27"
+    },
+    {
+     "glyphs": "ホホウ、キミのモンスターもやるねぇ。#n#Pクン！"
+    },
+    {
+     "label": "char_quote_trap_28"
+    },
+    {
+     "glyphs": "ムムッ！その程度（ていど）ではデュエル理論（りろん）はやぶれませんよ！"
+    },
+    {
+     "label": "char_quote_trap_29"
+    },
+    {
+     "glyphs": "ンヌオォォォッー！#nだが、この程度（ていど）なら私のデーモンは不滅（ふめつ）！"
+    },
+    {
+     "label": "char_quote_trap_30"
+    },
+    {
+     "glyphs": "キャァーッ！ダメ、これいじょうは…！！"
+    },
+    {
+     "label": "char_quote_trap_31"
+    },
+    {
+     "glyphs": "なんと！？#nそうは行くか！#nリバースカード、オープン！！"
+    },
+    {
+     "label": "char_quote_trap_32"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_trap_33"
+    },
+    {
+     "glyphs": "ターンエンドですわ！"
+    },
+    {
+     "label": "char_quote_trap_34"
+    },
+    {
+     "glyphs": "フ〜、ニャッ！"
+    },
+    {
+     "label": "char_quote_trap_35"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_direct_attack_1"
+    },
+    {
+     "glyphs": "行くぜ！ガラ空きの本陣突破だ！！"
+    },
+    {
+     "label": "char_quote_direct_attack_2"
+    },
+    {
+     "glyphs": "ボクは見のがしていないぞ！今だ！！"
+    },
+    {
+     "label": "char_quote_direct_attack_3"
+    },
+    {
+     "glyphs": "そっちのフィールドはガラ空きなんだナ！"
+    },
+    {
+     "label": "char_quote_direct_attack_4"
+    },
+    {
+     "glyphs": "このままおし切らせてもらおう！！"
+    },
+    {
+     "label": "char_quote_direct_attack_5"
+    },
+    {
+     "glyphs": "遊びは終わりね　この攻撃がかわせるかしら！"
+    },
+    {
+     "label": "char_quote_direct_attack_6"
+    },
+    {
+     "glyphs": "たっぷり味わえ！持たざる者の悲しさを！！"
+    },
+    {
+     "label": "char_quote_direct_attack_7"
+    },
+    {
+     "glyphs": "キミのほこりに全力を持ってこたえよう！！"
+    },
+    {
+     "label": "char_quote_direct_attack_8"
+    },
+    {
+     "glyphs": "アパッ　コレでシニョ〜ルも終わりデ〜ス！"
+    },
+    {
+     "label": "char_quote_direct_attack_9"
+    },
+    {
+     "glyphs": "いけませんね〜#nフィールドがガラ空きになってますニャ！"
+    },
+    {
+     "label": "char_quote_direct_attack_10"
+    },
+    {
+     "glyphs": "プレイヤーへダイレクトアタック！#nいいわね？行くわよ！！"
+    },
+    {
+     "label": "char_quote_direct_attack_11"
+    },
+    {
+     "glyphs": "私のデュエル理論（りろん）攻撃にたえられるかな？"
+    },
+    {
+     "label": "char_quote_direct_attack_12"
+    },
+    {
+     "glyphs": "キミのフィールド、ガラ空きだよ！"
+    },
+    {
+     "label": "char_quote_direct_attack_13"
+    },
+    {
+     "glyphs": "ケチョンケチョンにしてさし上げますわ！"
+    },
+    {
+     "label": "char_quote_direct_attack_14"
+    },
+    {
+     "glyphs": "く、くらえ！#n#M1でダ、ダ、イレクトアターック！！"
+    },
+    {
+     "label": "char_quote_direct_attack_15"
+    },
+    {
+     "glyphs": "キミのフィールドにモンスターはいない…行くよ！"
+    },
+    {
+     "label": "char_quote_direct_attack_16"
+    },
+    {
+     "glyphs": "受けてみるがいい！DM界最強（さいきょう）モンスターの攻撃を！！"
+    },
+    {
+     "label": "char_quote_direct_attack_17"
+    },
+    {
+     "glyphs": "勝負あったな！#n#M1でプレイヤーへダイレクトアタック！！"
+    },
+    {
+     "label": "char_quote_direct_attack_18"
+    },
+    {
+     "glyphs": "サイコさま　ボクに力をかして下さい！！"
+    },
+    {
+     "label": "char_quote_direct_attack_19"
+    },
+    {
+     "glyphs": "今こそ乙女（おとめ）の一途（いちず）な想い、受け止めてッ！！"
+    },
+    {
+     "label": "char_quote_direct_attack_20"
+    },
+    {
+     "glyphs": "この勝負、ボクの勝ちだ！"
+    },
+    {
+     "label": "char_quote_direct_attack_21"
+    },
+    {
+     "glyphs": "チャンス到来（とうらい）ってか？プレイヤーにダイレクトアタック！！"
+    },
+    {
+     "label": "char_quote_direct_attack_22"
+    },
+    {
+     "glyphs": "消えていく…お前の身体が…ライフポイントに従い徐々に消える！！"
+    },
+    {
+     "label": "char_quote_direct_attack_23"
+    },
+    {
+     "glyphs": "ダイレクトにお注射（ちゅうしゃ）してやるぜッ！！"
+    },
+    {
+     "label": "char_quote_direct_attack_24"
+    },
+    {
+     "glyphs": "巨大な敵（てき）はくだけてちった！#nプレイヤーへダイレクトアタック！！"
+    },
+    {
+     "label": "char_quote_direct_attack_25"
+    },
+    {
+     "glyphs": "消えていく…お前の身体が…ライフポイントにしたがい徐々（じょじょ）に消える！！"
+    },
+    {
+     "label": "char_quote_direct_attack_26"
+    },
+    {
+     "glyphs": "ボクの#M1が！？#nうらめしや〜！"
+    },
+    {
+     "label": "char_quote_direct_attack_27"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_direct_attack_28"
+    },
+    {
+     "glyphs": "イッタ〜イ！#n女の子に何てことするのヨ！"
+    },
+    {
+     "label": "char_quote_direct_attack_29"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_direct_attack_30"
+    },
+    {
+     "glyphs": "バカな！このオレが負けるのか…！？"
+    },
+    {
+     "label": "char_quote_direct_attack_31"
+    },
+    {
+     "glyphs": "ウ〜ン、そんなに元気があまっているのなら、#nダイレクトアタックをかけましょう！"
+    },
+    {
+     "label": "char_quote_direct_attack_32"
+    },
+    {
+     "glyphs": "ミ〜〜〜ッ！"
+    },
+    {
+     "label": "char_quote_direct_attack_33"
+    },
+    {
+     "glyphs": "オレのターン、終了だ！"
+    },
+    {
+     "label": "char_quote_direct_attack_34"
+    },
+    {
+     "glyphs": "ゴロニャ〜〜ゴッ！！"
+    },
+    {
+     "label": "char_quote_direct_attack_35"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_winning_attack_1"
+    },
+    {
+     "glyphs": "見せてやるぜ！ヒーローはかならず勝つ！！"
+    },
+    {
+     "label": "char_quote_winning_attack_2"
+    },
+    {
+     "glyphs": "よし　バトルだ！行っけぇーッ！！"
+    },
+    {
+     "label": "char_quote_winning_attack_3"
+    },
+    {
+     "glyphs": "父ちゃん直伝のサツマ示現流！受けてみろ！"
+    },
+    {
+     "label": "char_quote_winning_attack_4"
+    },
+    {
+     "glyphs": "すでにお前をたおす方程式は完成している！"
+    },
+    {
+     "label": "char_quote_winning_attack_5"
+    },
+    {
+     "glyphs": "あまいのはあなたの方だわ！覚悟なさい！"
+    },
+    {
+     "label": "char_quote_winning_attack_6"
+    },
+    {
+     "glyphs": "くらえ！万丈目サンダースペシャル！！"
+    },
+    {
+     "label": "char_quote_winning_attack_7"
+    },
+    {
+     "glyphs": "いいデュエルだ…だが手加減はしない！"
+    },
+    {
+     "label": "char_quote_winning_attack_8"
+    },
+    {
+     "glyphs": "ウォーッホホホッ！行く〜ノでス〜ヨ！"
+    },
+    {
+     "label": "char_quote_winning_attack_9"
+    },
+    {
+     "glyphs": "では、そろそろ本気を出すとするニャ！！"
+    },
+    {
+     "label": "char_quote_winning_attack_10"
+    },
+    {
+     "glyphs": "悪く思わないでネ！#n#M1で#M2を攻撃！！"
+    },
+    {
+     "label": "char_quote_winning_attack_11"
+    },
+    {
+     "glyphs": "行きますよ〜#n奥義（おうぎ）！デュエル理論（りろん）アタック！！"
+    },
+    {
+     "label": "char_quote_winning_attack_12"
+    },
+    {
+     "glyphs": "フフッ　コレで決まりね！#M1で攻撃！！"
+    },
+    {
+     "label": "char_quote_winning_attack_13"
+    },
+    {
+     "glyphs": "ウフフ、ごめんあそばせ！"
+    },
+    {
+     "label": "char_quote_winning_attack_14"
+    },
+    {
+     "glyphs": "こ、こ、これがボクの本当の力だ！！"
+    },
+    {
+     "label": "char_quote_winning_attack_15"
+    },
+    {
+     "glyphs": "ボクは#M1で#M2を攻撃したいんだけど…"
+    },
+    {
+     "label": "char_quote_winning_attack_16"
+    },
+    {
+     "glyphs": "そんな雑魚（ざこ）モンスターがエースとは、なけてくるぜ！"
+    },
+    {
+     "label": "char_quote_winning_attack_17"
+    },
+    {
+     "glyphs": "オレは勝てる…勝てるんだ！#n#M1を攻撃！"
+    },
+    {
+     "label": "char_quote_winning_attack_18"
+    },
+    {
+     "glyphs": "今だ！高寺超常（ちょうじょう）オカルトスマッシュ！！"
+    },
+    {
+     "label": "char_quote_winning_attack_19"
+    },
+    {
+     "glyphs": "恋する乙女の力、あまく見ないで！"
+    },
+    {
+     "label": "char_quote_winning_attack_20"
+    },
+    {
+     "glyphs": "さぁ　行くよ！#nボクの#M1の攻撃！"
+    },
+    {
+     "label": "char_quote_winning_attack_21"
+    },
+    {
+     "glyphs": "この攻撃をくらったら、タダじゃすまないゼ！！"
+    },
+    {
+     "label": "char_quote_winning_attack_22"
+    },
+    {
+     "glyphs": "ホッホッホッ。#nデュエルには最後（さいご）の最後で大逆転（ぎゃくてん）のコンボがあるのですよ！"
+    },
+    {
+     "label": "char_quote_winning_attack_23"
+    },
+    {
+     "glyphs": "#M2のクセに生意気なんだよッ！"
+    },
+    {
+     "label": "char_quote_winning_attack_24"
+    },
+    {
+     "glyphs": "豪然（ごうぜん）一発ッ！#n#M1で攻撃！！"
+    },
+    {
+     "label": "char_quote_winning_attack_25"
+    },
+    {
+     "glyphs": "くらうがいい、わがデーモンたちのいかりを！"
+    },
+    {
+     "label": "char_quote_winning_attack_26"
+    },
+    {
+     "glyphs": "#M1！？#nもぉ、責任（せきにん）取ってよネ！！"
+    },
+    {
+     "label": "char_quote_winning_attack_27"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_winning_attack_28"
+    },
+    {
+     "glyphs": "キャンッ！やりましたわね〜！"
+    },
+    {
+     "label": "char_quote_winning_attack_29"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_winning_attack_30"
+    },
+    {
+     "glyphs": "…これまでか！！"
+    },
+    {
+     "label": "char_quote_winning_attack_31"
+    },
+    {
+     "glyphs": "ホッホッホッ。#nデュエルには最後（さいご）の最後で大逆転（ぎゃくてん）のコンボがあるのですよ！"
+    },
+    {
+     "label": "char_quote_winning_attack_32"
+    },
+    {
+     "glyphs": "ターン・エンドだぜ！"
+    },
+    {
+     "label": "char_quote_winning_attack_33"
+    },
+    {
+     "glyphs": "ターンを終了するよ。"
+    },
+    {
+     "label": "char_quote_winning_attack_34"
+    },
+    {
+     "glyphs": "ニャオ〜〜〜ンッ！"
+    },
+    {
+     "label": "char_quote_winning_attack_35"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_attack_1"
+    },
+    {
+     "glyphs": "行くぜ#P！#n#M1で#M2を攻撃だ！"
+    },
+    {
+     "label": "char_quote_attack_2"
+    },
+    {
+     "glyphs": "#M1の攻撃力なら、キミの#M2に勝てるぞ！"
+    },
+    {
+     "label": "char_quote_attack_3"
+    },
+    {
+     "glyphs": "#M1で#M2を攻撃するんだナ！"
+    },
+    {
+     "label": "char_quote_attack_4"
+    },
+    {
+     "glyphs": "#M1の攻撃！#n#M2を墓地へと送れ！！"
+    },
+    {
+     "label": "char_quote_attack_5"
+    },
+    {
+     "glyphs": "行くわよ！#n#M1で#M2に攻撃ッ！！"
+    },
+    {
+     "label": "char_quote_attack_6"
+    },
+    {
+     "glyphs": "行け#M1！#n#M2を粉砕（ふんさい）せよッ！！"
+    },
+    {
+     "label": "char_quote_attack_7"
+    },
+    {
+     "glyphs": "行け、#M1！#n#M2に攻撃！！"
+    },
+    {
+     "label": "char_quote_attack_8"
+    },
+    {
+     "glyphs": "#M2では#M1の足元にもおよびませン〜ノ！"
+    },
+    {
+     "label": "char_quote_attack_9"
+    },
+    {
+     "glyphs": "それじゃあ、#M1で#M2を攻撃するニャ！！"
+    },
+    {
+     "label": "char_quote_attack_10"
+    },
+    {
+     "glyphs": "ホラ、よそ見しないで！#n#M2に攻撃！！"
+    },
+    {
+     "label": "char_quote_attack_11"
+    },
+    {
+     "glyphs": "デュエル理論（りろん）その五！#M2を攻撃！！"
+    },
+    {
+     "label": "char_quote_attack_12"
+    },
+    {
+     "glyphs": "#M1で#M2に攻撃よ！！"
+    },
+    {
+     "label": "char_quote_attack_13"
+    },
+    {
+     "glyphs": "#M1で#M2に攻撃ですわ！"
+    },
+    {
+     "label": "char_quote_attack_14"
+    },
+    {
+     "glyphs": "こ、攻撃！#n#M1で攻撃だ！！"
+    },
+    {
+     "label": "char_quote_attack_15"
+    },
+    {
+     "glyphs": "ボクは#M1で#M2を攻撃するよ"
+    },
+    {
+     "label": "char_quote_attack_16"
+    },
+    {
+     "glyphs": "#M1！そのこざかしいモンスターを破壊（はかい）しろ！！"
+    },
+    {
+     "label": "char_quote_attack_17"
+    },
+    {
+     "glyphs": "どんな事があっても、オレは勝つ！"
+    },
+    {
+     "label": "char_quote_attack_18"
+    },
+    {
+     "glyphs": "#M1で#n#M2に攻撃だ！"
+    },
+    {
+     "label": "char_quote_attack_19"
+    },
+    {
+     "glyphs": "デュエルのモンスターを夢中（むちゅう）にさせる事ぐらい簡単（かんたん）よ！"
+    },
+    {
+     "label": "char_quote_attack_20"
+    },
+    {
+     "glyphs": "バトルだ！#n#M1で#M2に攻撃！"
+    },
+    {
+     "label": "char_quote_attack_21"
+    },
+    {
+     "glyphs": "もうあきらめろよな#n#M1で#M2に攻撃！"
+    },
+    {
+     "label": "char_quote_attack_22"
+    },
+    {
+     "glyphs": "行け#M1！#nその目障りなモンスターを八つ裂きにしろ！！"
+    },
+    {
+     "label": "char_quote_attack_23"
+    },
+    {
+     "glyphs": "ドロップアウト組の#n身のほど知らずが！！"
+    },
+    {
+     "label": "char_quote_attack_24"
+    },
+    {
+     "glyphs": "行け、#M1！#n#Pの手先をたたきつぶせ！！"
+    },
+    {
+     "label": "char_quote_attack_25"
+    },
+    {
+     "glyphs": "行け#M1！#nその目障り（めざわり）なモンスターを八つざきにしろ！！"
+    },
+    {
+     "label": "char_quote_attack_26"
+    },
+    {
+     "glyphs": "#M1がやられたぐらいで！！"
+    },
+    {
+     "label": "char_quote_attack_27"
+    },
+    {
+     "glyphs": "ニ〜…"
+    },
+    {
+     "label": "char_quote_attack_28"
+    },
+    {
+     "glyphs": "クッ…！#nだがまだ、ライフポイントはのこる！"
+    },
+    {
+     "label": "char_quote_attack_29"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_attack_30"
+    },
+    {
+     "glyphs": "チョー　マンマミ〜ヤ〜ッ！！！"
+    },
+    {
+     "label": "char_quote_attack_31"
+    },
+    {
+     "glyphs": "いけませんねぇ〜。#n日々の努力（どりょく）をおこたっていませんか？"
+    },
+    {
+     "label": "char_quote_attack_32"
+    },
+    {
+     "glyphs": "ターン終了っす！"
+    },
+    {
+     "label": "char_quote_attack_33"
+    },
+    {
+     "glyphs": "オレはこれで、ターンを終了する。"
+    },
+    {
+     "label": "char_quote_attack_34"
+    },
+    {
+     "glyphs": "ニャオンッ！"
+    },
+    {
+     "label": "char_quote_attack_35"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_monster_destroyed_1"
+    },
+    {
+     "glyphs": "クソッ！#nすまない、#M1…"
+    },
+    {
+     "label": "char_quote_monster_destroyed_2"
+    },
+    {
+     "glyphs": "一瞬（いっしゅん）で#M1がやられるなんて…"
+    },
+    {
+     "label": "char_quote_monster_destroyed_3"
+    },
+    {
+     "glyphs": "ああっ！#nオレの#M1が〜ッ！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_4"
+    },
+    {
+     "glyphs": "チッ、少々計算を見あやまっていたか…！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_5"
+    },
+    {
+     "glyphs": "私の#M1なんか、眼中（がんちゅう）にないっていうの！？"
+    },
+    {
+     "label": "char_quote_monster_destroyed_6"
+    },
+    {
+     "glyphs": "ウワァァーッ！オレの#M1がぁっ！？"
+    },
+    {
+     "label": "char_quote_monster_destroyed_7"
+    },
+    {
+     "glyphs": "#M1が破壊（はかい）されたか…"
+    },
+    {
+     "label": "char_quote_monster_destroyed_8"
+    },
+    {
+     "glyphs": "マンマミーヤ！わが#M1が〜っ！！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_9"
+    },
+    {
+     "glyphs": "#M1が！先生最大（さいだい）の危機（きき）ですニャ〜ッ！！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_10"
+    },
+    {
+     "glyphs": "#M1が…#nフフ、やるじゃない！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_11"
+    },
+    {
+     "glyphs": "素晴らしい！デュエル理論（りろん）を理解（りかい）している証拠（しょうこ）です！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_12"
+    },
+    {
+     "glyphs": "#M1が…いい度胸（どきょう）してるじゃない！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_13"
+    },
+    {
+     "glyphs": "まぁ！私の#M1に何てコトを！！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_14"
+    },
+    {
+     "glyphs": "#M1がやられたって！！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_15"
+    },
+    {
+     "glyphs": "スゴイよ、#Pクン。さすがだね。"
+    },
+    {
+     "label": "char_quote_monster_destroyed_16"
+    },
+    {
+     "glyphs": "ありがとう、#n#M1…"
+    },
+    {
+     "label": "char_quote_monster_destroyed_17"
+    },
+    {
+     "glyphs": "クッ！#n#M1よ、お前の敵（かたき）はかならず取る！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_18"
+    },
+    {
+     "glyphs": "ボクの#M1が！？#nうらめしや〜！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_19"
+    },
+    {
+     "glyphs": "#M1！？#nもぉ、責任（せきにん）取ってよネ！！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_20"
+    },
+    {
+     "glyphs": "#M1がやられたぐらいで！！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_21"
+    },
+    {
+     "glyphs": "へぇ、やるねぇ！！#nオレの#M1を破壊（はかい）しやがった！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_22"
+    },
+    {
+     "glyphs": "こいつ、まだデュエルが続けられるのか！？"
+    },
+    {
+     "label": "char_quote_monster_destroyed_23"
+    },
+    {
+     "glyphs": "オレの#M1が！#n#Pって、そうとう大物なのか！？"
+    },
+    {
+     "label": "char_quote_monster_destroyed_24"
+    },
+    {
+     "glyphs": "オレの#M1が！#n#Pって、そうとう大物なのか！？"
+    },
+    {
+     "label": "char_quote_monster_destroyed_25"
+    },
+    {
+     "glyphs": "こいつ、まだデュエルがつづけられるのか！？"
+    },
+    {
+     "label": "char_quote_monster_destroyed_26"
+    },
+    {
+     "glyphs": "へぇ、やるねぇ！！#nオレの#M1を破壊（はかい）しやがった！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_27"
+    },
+    {
+     "glyphs": "クッ！このターンさえ乗り切れば！！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_28"
+    },
+    {
+     "glyphs": "助けて、小原クン！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_29"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_monster_destroyed_30"
+    },
+    {
+     "glyphs": "ちょ、ちょっと待ってほしいんだニャ〜ッ！！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_31"
+    },
+    {
+     "glyphs": "ホホウ、キミのモンスターもやるねぇ。#n#Pクン！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_32"
+    },
+    {
+     "glyphs": "ターン終了なんだナ"
+    },
+    {
+     "label": "char_quote_monster_destroyed_33"
+    },
+    {
+     "glyphs": "これでターンエンド！"
+    },
+    {
+     "label": "char_quote_monster_destroyed_34"
+    },
+    {
+     "glyphs": "ニ〜…"
+    },
+    {
+     "label": "char_quote_monster_destroyed_35"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_damaged_1"
+    },
+    {
+     "glyphs": "クッ！このターンさえ乗り切れば！！"
+    },
+    {
+     "label": "char_quote_damaged_2"
+    },
+    {
+     "glyphs": "いきなり本気を出すなんてヒドイよ〜"
+    },
+    {
+     "label": "char_quote_damaged_3"
+    },
+    {
+     "glyphs": "クゥッ…くるしいところなんだナ！"
+    },
+    {
+     "label": "char_quote_damaged_4"
+    },
+    {
+     "glyphs": "ウッ！#nやるな#P！"
+    },
+    {
+     "label": "char_quote_damaged_5"
+    },
+    {
+     "glyphs": "この程度（ていど）のダメージなら！"
+    },
+    {
+     "label": "char_quote_damaged_6"
+    },
+    {
+     "glyphs": "クッ、まだだ！#nいい気になるなよ！！"
+    },
+    {
+     "label": "char_quote_damaged_7"
+    },
+    {
+     "glyphs": "……ッ！"
+    },
+    {
+     "label": "char_quote_damaged_8"
+    },
+    {
+     "glyphs": "オー、ディーオ！"
+    },
+    {
+     "label": "char_quote_damaged_9"
+    },
+    {
+     "glyphs": "ニャニャニャ〜ッ！#nニャンてことするのニャ！"
+    },
+    {
+     "label": "char_quote_damaged_10"
+    },
+    {
+     "glyphs": "キャアッ！油断（ゆだん）したわ。"
+    },
+    {
+     "label": "char_quote_damaged_11"
+    },
+    {
+     "glyphs": "ムムッ！その程度（ていど）ではデュエル理論（りろん）はやぶれませんよ！"
+    },
+    {
+     "label": "char_quote_damaged_12"
+    },
+    {
+     "glyphs": "イッタ〜イ！#n女の子に何てことするのヨ！"
+    },
+    {
+     "label": "char_quote_damaged_13"
+    },
+    {
+     "glyphs": "キャンッ！やりましたわね〜！"
+    },
+    {
+     "label": "char_quote_damaged_14"
+    },
+    {
+     "glyphs": "クッ…！#nだがまだ、ライフポイントはのこる！"
+    },
+    {
+     "label": "char_quote_damaged_15"
+    },
+    {
+     "glyphs": "助けて、小原クン！"
+    },
+    {
+     "label": "char_quote_damaged_16"
+    },
+    {
+     "glyphs": "グアァッ!#nしかし、まだライフは十分だ！"
+    },
+    {
+     "label": "char_quote_damaged_17"
+    },
+    {
+     "glyphs": "ウオォォォーッ！#nたかがこの程度（ていど）のマイナスなど！"
+    },
+    {
+     "label": "char_quote_damaged_18"
+    },
+    {
+     "glyphs": "うわっ！#nなんの、まだまだ！"
+    },
+    {
+     "label": "char_quote_damaged_19"
+    },
+    {
+     "glyphs": "アァンッ！#n#Pのいじわる！！"
+    },
+    {
+     "label": "char_quote_damaged_20"
+    },
+    {
+     "glyphs": "…このぐらい、すぐに逆転（ぎゃくてん）してやる！"
+    },
+    {
+     "label": "char_quote_damaged_21"
+    },
+    {
+     "glyphs": "ココであきらめてたまるかよ！"
+    },
+    {
+     "label": "char_quote_damaged_22"
+    },
+    {
+     "glyphs": "ニャオ〜〜〜ンッ！"
+    },
+    {
+     "label": "char_quote_damaged_23"
+    },
+    {
+     "glyphs": "うわっ！#n万丈目サン、ヤバイっすよ！！"
+    },
+    {
+     "label": "char_quote_damaged_24"
+    },
+    {
+     "glyphs": "うわっ！#n万丈目サン、ヤバイっすよ！！"
+    },
+    {
+     "label": "char_quote_damaged_25"
+    },
+    {
+     "glyphs": "ンヌオォォォッー！#nだが、この程度（ていど）なら私のデーモンは不滅（ふめつ）！"
+    },
+    {
+     "label": "char_quote_damaged_26"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_damaged_27"
+    },
+    {
+     "glyphs": "いきなり本気を出すなんてヒドイよ〜"
+    },
+    {
+     "label": "char_quote_damaged_28"
+    },
+    {
+     "glyphs": "グアァッ!#nしかし、まだライフは十分だ！"
+    },
+    {
+     "label": "char_quote_damaged_29"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_damaged_30"
+    },
+    {
+     "glyphs": "…先生の負けよ#n強くなったわね、#Pクン"
+    },
+    {
+     "label": "char_quote_damaged_31"
+    },
+    {
+     "glyphs": "コレ、#Pクン！#n行儀（ぎょうぎ）が悪いですゾ！！"
+    },
+    {
+     "label": "char_quote_damaged_32"
+    },
+    {
+     "glyphs": "オレのターンは終了だ"
+    },
+    {
+     "label": "char_quote_damaged_33"
+    },
+    {
+     "glyphs": "へへっ　おそれ入ったかい？"
+    },
+    {
+     "label": "char_quote_damaged_34"
+    },
+    {
+     "glyphs": "ウ〜…"
+    },
+    {
+     "label": "char_quote_damaged_35"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_defeated_1"
+    },
+    {
+     "glyphs": "ウワァッ！コイツ、とんでもなく強い！！"
+    },
+    {
+     "label": "char_quote_defeated_2"
+    },
+    {
+     "glyphs": "うわぁ〜〜〜ッ！もうダメだぁ〜〜ッ！！"
+    },
+    {
+     "label": "char_quote_defeated_3"
+    },
+    {
+     "glyphs": "ひ〜〜〜っ！勉強不足だったんだナ〜ッ！！"
+    },
+    {
+     "label": "char_quote_defeated_4"
+    },
+    {
+     "glyphs": "オレの数式がやぶられただと！？"
+    },
+    {
+     "label": "char_quote_defeated_5"
+    },
+    {
+     "glyphs": "キャァーッ！ダメ、これいじょうは…！！"
+    },
+    {
+     "label": "char_quote_defeated_6"
+    },
+    {
+     "glyphs": "バカな！このオレが負けるのか…！？"
+    },
+    {
+     "label": "char_quote_defeated_7"
+    },
+    {
+     "glyphs": "…これまでか！！"
+    },
+    {
+     "label": "char_quote_defeated_8"
+    },
+    {
+     "glyphs": "チョー　マンマミ〜ヤ〜ッ！！！"
+    },
+    {
+     "label": "char_quote_defeated_9"
+    },
+    {
+     "glyphs": "ちょ、ちょっと待ってほしいんだニャ〜ッ！！"
+    },
+    {
+     "label": "char_quote_defeated_10"
+    },
+    {
+     "glyphs": "…先生の負けよ#n強くなったわね、#Pクン"
+    },
+    {
+     "label": "char_quote_defeated_11"
+    },
+    {
+     "glyphs": "ムムッ、そのわかさでデュエル理論（りろん）を体得（たいとく）するとは…！"
+    },
+    {
+     "label": "char_quote_defeated_12"
+    },
+    {
+     "glyphs": "ウッソッ！コレってマジヤバくない！？"
+    },
+    {
+     "label": "char_quote_defeated_13"
+    },
+    {
+     "glyphs": "そ、そんな〜！#nアリエマセンわ〜ッ！"
+    },
+    {
+     "label": "char_quote_defeated_14"
+    },
+    {
+     "glyphs": "くそうッ！#n緊張（きんちょう）して手足が動かない！！"
+    },
+    {
+     "label": "char_quote_defeated_15"
+    },
+    {
+     "glyphs": "うわ〜っ！#nこんな時小原クンがいれば…！"
+    },
+    {
+     "label": "char_quote_defeated_16"
+    },
+    {
+     "glyphs": "そ、そんな！#n最強（さいきょう）のデッキを使っているのに…！？"
+    },
+    {
+     "label": "char_quote_defeated_17"
+    },
+    {
+     "glyphs": "クッ、クソゥッ#nあのカードを引いていれば、こんな事には…！"
+    },
+    {
+     "label": "char_quote_defeated_18"
+    },
+    {
+     "glyphs": "うわぁっ！？#nボクのオカルト・コンビネーションが！？"
+    },
+    {
+     "label": "char_quote_defeated_19"
+    },
+    {
+     "glyphs": "キャァッ！！#nあともうちょっとだったのにィ〜！"
+    },
+    {
+     "label": "char_quote_defeated_20"
+    },
+    {
+     "glyphs": "そんな！？ココまで来て負けるなんて！"
+    },
+    {
+     "label": "char_quote_defeated_21"
+    },
+    {
+     "glyphs": "くそっ！#nここまでなのかよ…！？"
+    },
+    {
+     "label": "char_quote_defeated_22"
+    },
+    {
+     "glyphs": "行くぜ#P！#n#M1で#M2を攻撃だ！"
+    },
+    {
+     "label": "char_quote_defeated_23"
+    },
+    {
+     "glyphs": "うわ〜ッ！#n万丈目サ〜〜〜ンッ！！"
+    },
+    {
+     "label": "char_quote_defeated_24"
+    },
+    {
+     "glyphs": "うわ〜ッ！#n万丈目サ〜〜〜ンッ！！"
+    },
+    {
+     "label": "char_quote_defeated_25"
+    },
+    {
+     "glyphs": "バカな！本当に闇（やみ）のゲームはあると言うのかぁッ…！？"
+    },
+    {
+     "label": "char_quote_defeated_26"
+    },
+    {
+     "glyphs": "オレの#M1が！#n#Pって、そうとう大物なのか！？"
+    },
+    {
+     "label": "char_quote_defeated_27"
+    },
+    {
+     "glyphs": "クゥッ…くるしいところなんだナ！"
+    },
+    {
+     "label": "char_quote_defeated_28"
+    },
+    {
+     "glyphs": "ウオォォォーッ！#nたかがこの程度（ていど）のマイナスなど！"
+    },
+    {
+     "label": "char_quote_defeated_29"
+    },
+    {
+     "glyphs": "コレ、#Pクン！#n行儀（ぎょうぎ）が悪いですゾ！！"
+    },
+    {
+     "label": "char_quote_defeated_30"
+    },
+    {
+     "glyphs": "ムムッ、そのわかさでデュエル理論（りろん）を体得（たいとく）するとは…！"
+    },
+    {
+     "label": "char_quote_defeated_31"
+    },
+    {
+     "glyphs": "ヌゥッ！！#nキミのデュエリストとしての勇気と実力！#nたしかに見せてもらいましたよ！"
+    },
+    {
+     "label": "char_quote_defeated_32"
+    },
+    {
+     "glyphs": "ターンエンドよ"
+    },
+    {
+     "label": "char_quote_defeated_33"
+    },
+    {
+     "glyphs": "ターン終了！#nねぇ、まだつづける？"
+    },
+    {
+     "label": "char_quote_defeated_34"
+    },
+    {
+     "glyphs": "ミ〜〜〜ッ！"
+    },
+    {
+     "label": "char_quote_defeated_35"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_end_turn_1"
+    },
+    {
+     "glyphs": "ターン・エンドだぜ！"
+    },
+    {
+     "label": "char_quote_end_turn_2"
+    },
+    {
+     "glyphs": "ターン終了っす！"
+    },
+    {
+     "label": "char_quote_end_turn_3"
+    },
+    {
+     "glyphs": "ターン終了なんだナ"
+    },
+    {
+     "label": "char_quote_end_turn_4"
+    },
+    {
+     "glyphs": "オレのターンは終了だ"
+    },
+    {
+     "label": "char_quote_end_turn_5"
+    },
+    {
+     "glyphs": "ターンエンドよ"
+    },
+    {
+     "label": "char_quote_end_turn_6"
+    },
+    {
+     "glyphs": "しぶといヤツめ…#nだが次のターンで確実（かくじつ）に終わりだ！"
+    },
+    {
+     "label": "char_quote_end_turn_7"
+    },
+    {
+     "glyphs": "…ターン・エンド！"
+    },
+    {
+     "label": "char_quote_end_turn_8"
+    },
+    {
+     "glyphs": "デュエルは美！#nたたかいは華麗（かれい）でなければなりませんノ〜ネ"
+    },
+    {
+     "label": "char_quote_end_turn_9"
+    },
+    {
+     "glyphs": "ターン・エンド！#nさぁ、キミの番ですニャ。"
+    },
+    {
+     "label": "char_quote_end_turn_10"
+    },
+    {
+     "glyphs": "先生のターンは終了よ。"
+    },
+    {
+     "label": "char_quote_end_turn_11"
+    },
+    {
+     "glyphs": "デュエル理論（りろん）その六！ターン終了…っと"
+    },
+    {
+     "label": "char_quote_end_turn_12"
+    },
+    {
+     "glyphs": "ターン終了！#n降参（こうさん）するなら今のうちよ！"
+    },
+    {
+     "label": "char_quote_end_turn_13"
+    },
+    {
+     "glyphs": "ターンエンドですわ！"
+    },
+    {
+     "label": "char_quote_end_turn_14"
+    },
+    {
+     "glyphs": "オレのターン、終了だ！"
+    },
+    {
+     "label": "char_quote_end_turn_15"
+    },
+    {
+     "glyphs": "ターンを終了するよ。"
+    },
+    {
+     "label": "char_quote_end_turn_16"
+    },
+    {
+     "glyphs": "オレはこれで、ターンを終了する。"
+    },
+    {
+     "label": "char_quote_end_turn_17"
+    },
+    {
+     "glyphs": "これでターンエンド！"
+    },
+    {
+     "label": "char_quote_end_turn_18"
+    },
+    {
+     "glyphs": "へへっ　おそれ入ったかい？"
+    },
+    {
+     "label": "char_quote_end_turn_19"
+    },
+    {
+     "glyphs": "ターン終了！#nねぇ、まだつづける？"
+    },
+    {
+     "label": "char_quote_end_turn_20"
+    },
+    {
+     "glyphs": "ボクのターンは終わりだ！"
+    },
+    {
+     "label": "char_quote_end_turn_21"
+    },
+    {
+     "glyphs": "ターン・エンド！#nさすがに打つ手はないだろ？"
+    },
+    {
+     "label": "char_quote_end_turn_22"
+    },
+    {
+     "glyphs": "#M1の攻撃力なら、キミの#M2に勝てるぞ！"
+    },
+    {
+     "label": "char_quote_end_turn_23"
+    },
+    {
+     "glyphs": "ターン・エンド！#nこのデッキに勝てるヤツなんて、いないよな〜。"
+    },
+    {
+     "label": "char_quote_end_turn_24"
+    },
+    {
+     "glyphs": "ターン・エンド！#nこの１８デッキに勝てるヤツなんて、いないよな〜。"
+    },
+    {
+     "label": "char_quote_end_turn_25"
+    },
+    {
+     "glyphs": "私のターンは終了だ。#nさぁ小僧（こぞう）、キサマのターンだ！"
+    },
+    {
+     "label": "char_quote_end_turn_26"
+    },
+    {
+     "glyphs": "オレの#M1が！#n#Pって、そうとう大物なのか！？"
+    },
+    {
+     "label": "char_quote_end_turn_27"
+    },
+    {
+     "glyphs": "ウッ！#nやるな#P！"
+    },
+    {
+     "label": "char_quote_end_turn_28"
+    },
+    {
+     "glyphs": "うわっ！#nなんの、まだまだ！"
+    },
+    {
+     "label": "char_quote_end_turn_29"
+    },
+    {
+     "glyphs": ""
+    },
+    {
+     "label": "char_quote_end_turn_30"
+    },
+    {
+     "glyphs": "ウッソッ！コレってマジヤバくない！？"
+    },
+    {
+     "label": "char_quote_end_turn_31"
+    },
+    {
+     "glyphs": "ターンエンド！#nデュエルは最後（さいご）までわからないものですよ。#n#Pクン。"
+    },
+    {
+     "label": "char_quote_end_turn_32"
+    },
+    {
+     "glyphs": "しぶといヤツめ…#nだが次のターンで確実（かくじつ）に終わりだ！"
+    },
+    {
+     "label": "char_quote_end_turn_33"
+    },
+    {
+     "glyphs": "ボクのターンは終わりだ！"
+    },
+    {
+     "label": "char_quote_end_turn_34"
+    },
+    {
+     "glyphs": "ニャッ！"
+    },
+    {
+     "label": "char_quote_end_turn_35"
+    },
+    {
+     "glyphs": ""
+    }
+   ]
   },
   {
    "label": "str_begin_the_practical_exam"
   },
   {
-   "asciz": "Begin the practical exam!"
+   "asciz": "Begin the practical exam!",
+   "glyphs_jp": "それでは、実技試験開始！"
   },
   {
    "label": "str_okay_nit_s_so_enough_for_the_examination"
   },
   {
-   "asciz": "Okay.#nIt's so enough for the examination, finish the duel now.#nYou're perfect."
+   "asciz": "Okay.#nIt's so enough for the examination, finish the duel now.#nYou're perfect.",
+   "glyphs_jp": "よし、今回のテーマとしては充分だろう。実技試験は合格だ。デュエルはここまでで終了！"
   },
   {
    "label": "str_hmm_nice_attack"
   },
   {
-   "asciz": "Hmm, nice attack."
+   "asciz": "Hmm, nice attack.",
+   "glyphs_jp": "うむ、すばらしい攻撃だ"
   },
   {
-   "asciz": "Hmm, so you're using that Spell."
+   "asciz": "Hmm, so you're using that Spell.",
+   "glyphs_jp": "うむ、その魔法を使うのか"
   },
   {
-   "asciz": "I see, you choose to activate a Trap..."
+   "asciz": "I see, you choose to activate a Trap...",
+   "glyphs_jp": "なるほど、そこでその罠を発動するのか"
   },
   {
-   "asciz": "Excellent direct damage."
+   "asciz": "Excellent direct damage.",
+   "glyphs_jp": "すばらしい直接ダメージだ"
   },
   {
    "label": "str_special_summon_a_monster_via_fusion_good"
   },
   {
-   "asciz": "Special Summon a monster via fusion. Good!"
+   "asciz": "Special Summon a monster via fusion. Good!",
+   "glyphs_jp": "融合によってモンスターを特殊召喚…よろしい！"
   },
   {
    "label": "str_special_summon_a_monster_via_ritual_good"
   },
   {
-   "asciz": "Special Summon a monster via ritual. Good!"
+   "asciz": "Special Summon a monster via ritual. Good!",
+   "glyphs_jp": "儀式によってモンスターを特殊召喚…よろしい！"
   },
   {
    "label": "str_special_summon_a_monster_good"
   },
   {
-   "asciz": "Special Summon a monster... Good!"
+   "asciz": "Special Summon a monster... Good!",
+   "glyphs_jp": "モンスターを特殊召喚…よろしい！"
   },
   {
    "label": "str_after_a_few_turns"
   },
   {
-   "asciz": "After a few turns."
+   "asciz": "After a few turns.",
+   "glyphs_jp": "数ターン後…"
   },
   {
    "include": "demo_duels_strings.S"

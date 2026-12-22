@@ -20,11 +20,23 @@ F_0806A8D8:
     .ltorg
 .L_skip:
     ldr	r0, =str_select_card_type
+.ifdef REGION_JP
+    ldr	r5, =0x000013C4
+.else
     ldr	r5, =0x00001408
+.endif
     add	r1, r0, r5
+.ifdef REGION_JP
+    ldr	r3, =0x0000147C
+.else
     ldr	r3, =0x000014BC
+.endif
     add	r2, r0, r3
+.ifdef REGION_JP
+    add	r5, #180
+.else
     add	r5, #174
+.endif
     add	r3, r0, r5
     bl	AskMultiple
     ldrb	r0, [r4, #0]

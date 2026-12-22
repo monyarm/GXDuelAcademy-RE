@@ -141,7 +141,11 @@ EffectMultiply:
     b	.L_skip_7
 .L_skip_10:
     ldr	r1, =str_will_you_special_summon_5_s_7_monster_to
+.ifdef REGION_JP
+    ldr	r0, =0x00003AF4
+.else
     ldr	r0, =0x0000399A
+.endif
     add	r2, r1, r0
     mov	r0, sp
     bl	ReplaceStringInTemplate2
@@ -160,7 +164,11 @@ EffectMultiply:
     beq	.L_skip_12
     add	r4, sp, #256
     ldr	r1, =str_will_you_special_summon_5_s_7_monster_to
+.ifdef REGION_JP
+    ldr	r0, =0x00003AF4
+.else
     ldr	r0, =0x0000399A
+.endif
     add	r2, r1, r0
     add	r0, r4, #0
     bl	ReplaceStringInTemplate2
@@ -280,7 +288,11 @@ EffectMultiply:
     beq	.L_skip_7
     add	r4, sp, #512
     ldr	r1, =str_select_5_s_7_monster_to_special_summon_f
+.ifdef REGION_JP
+    ldr	r0, =0x00003AA6
+.else
     ldr	r0, =0x0000393A
+.endif
     add	r2, r1, r0
     add	r0, r4, #0
     bl	ReplaceStringInTemplate2

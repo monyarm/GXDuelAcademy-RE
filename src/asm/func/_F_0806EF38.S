@@ -290,7 +290,11 @@ F_0806EF38:
     .ltorg
 .L_case_2:
     .hword 0xF7A9
+    .ifdef REGION_JP
+    .hword 0xFB86, 0xE03B
+    .else
     .hword 0xFA12, 0xE03B   @ @	<UNDEFINED> instruction: 0xfa12e03b
+    .endif
 .L_case_3:
     ldrb	r2, [r4, #5]
     lsl	r0, r2, #30

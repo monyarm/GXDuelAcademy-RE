@@ -2,22 +2,196 @@
  "domain": "card_type_labels",
  "entries": [
   {
-   "include": "types_race_names.S"
+   "include": "types_race_names.S",
+   "include_jp": [
+    {
+     "label": "type_name_dragon"
+    },
+    {
+     "glyphs": "ドラゴン族"
+    },
+    {
+     "label": "type_name_zombie"
+    },
+    {
+     "glyphs": "アンデット族"
+    },
+    {
+     "label": "type_name_fiend"
+    },
+    {
+     "glyphs": "悪魔族"
+    },
+    {
+     "label": "type_name_pyro"
+    },
+    {
+     "glyphs": "炎族"
+    },
+    {
+     "label": "type_name_sea_serpent"
+    },
+    {
+     "glyphs": "海竜族"
+    },
+    {
+     "label": "type_name_rock"
+    },
+    {
+     "glyphs": "岩石族"
+    },
+    {
+     "label": "type_name_machine"
+    },
+    {
+     "glyphs": "機械族"
+    },
+    {
+     "label": "type_name_fish"
+    },
+    {
+     "glyphs": "魚族"
+    },
+    {
+     "label": "type_name_dinosaur"
+    },
+    {
+     "glyphs": "恐竜族"
+    },
+    {
+     "label": "type_name_insect"
+    },
+    {
+     "glyphs": "昆虫族"
+    },
+    {
+     "label": "type_name_beast"
+    },
+    {
+     "glyphs": "獣族"
+    },
+    {
+     "label": "type_name_beast_warrior"
+    },
+    {
+     "glyphs": "獣戦士族"
+    },
+    {
+     "label": "type_name_plant"
+    },
+    {
+     "glyphs": "植物族"
+    },
+    {
+     "label": "type_name_aqua"
+    },
+    {
+     "glyphs": "水族"
+    },
+    {
+     "label": "type_name_warrior"
+    },
+    {
+     "glyphs": "戦士族"
+    },
+    {
+     "label": "type_name_winged_beast"
+    },
+    {
+     "glyphs": "鳥獣族"
+    },
+    {
+     "label": "type_name_fairy"
+    },
+    {
+     "glyphs": "天使族"
+    },
+    {
+     "label": "type_name_spellcaster"
+    },
+    {
+     "glyphs": "魔法使い族"
+    },
+    {
+     "label": "type_name_thunder"
+    },
+    {
+     "glyphs": "雷族"
+    },
+    {
+     "label": "type_name_reptile"
+    },
+    {
+     "glyphs": "爬虫類族"
+    },
+    {
+     "label": "type_name_trap"
+    },
+    {
+     "glyphs": "罠"
+    },
+    {
+     "label": "type_name_spell"
+    },
+    {
+     "glyphs": "魔法"
+    }
+   ]
   },
   {
    "label": "str_tournament_ticket"
   },
   {
-   "asciz": "Tournament Entry Ticket"
+   "asciz": "Tournament Entry Ticket",
+   "glyphs_jp": "大会参加チケット"
   },
   {
    "label": "str_divine_beast_type"
   },
   {
-   "asciz": "Divine Beast-Type"
+   "asciz": "Divine Beast-Type",
+   "glyphs_jp": "幻神獣族"
   },
   {
-   "include": "types_attr_names.S"
+   "include": "types_attr_names.S",
+   "include_jp": [
+    {
+     "label": "attr_name_light"
+    },
+    {
+     "glyphs": "光属性"
+    },
+    {
+     "label": "attr_name_dark"
+    },
+    {
+     "glyphs": "闇属性"
+    },
+    {
+     "label": "attr_name_water"
+    },
+    {
+     "glyphs": "水属性"
+    },
+    {
+     "label": "attr_name_fire"
+    },
+    {
+     "glyphs": "炎属性"
+    },
+    {
+     "label": "attr_name_earth"
+    },
+    {
+     "glyphs": "地属性"
+    },
+    {
+     "label": "attr_name_wind"
+    },
+    {
+     "glyphs": "風属性"
+    }
+   ]
   },
   {
    "label": "ui_st_dash"
@@ -29,424 +203,550 @@
    "label": "ui_st_spell_uc"
   },
   {
-   "asciz": "Spell"
+   "asciz": "Spell",
+   "glyphs_jp": "魔法"
   },
   {
    "label": "ui_st_trap_uc"
   },
   {
-   "asciz": "TRAP"
+   "asciz": "TRAP",
+   "glyphs_jp": "罠"
   },
   {
    "label": "ui_st_divine_uc"
   },
   {
-   "asciz": "DIVINE"
+   "asciz": "DIVINE",
+   "glyphs_jp": "神属性"
   },
   {
    "label": "str_effect"
   },
   {
-   "asciz": "/Effect"
+   "asciz": "/Effect",
+   "glyphs_jp": "・効果"
   },
   {
    "label": "str_fusion"
   },
   {
-   "asciz": "/Fusion"
+   "asciz": "/Fusion",
+   "glyphs_jp": "・融合"
   },
   {
    "label": "str_ritual"
   },
   {
-   "asciz": "/Ritual"
+   "asciz": "/Ritual",
+   "glyphs_jp": "・儀式"
   },
   {
    "label": "str_fus_ef"
   },
   {
-   "asciz": "/Fus./Ef."
+   "asciz": "/Fus./Ef.",
+   "glyphs_jp": "・融合／効果"
   },
   {
    "label": "str_rit_ef"
   },
   {
-   "asciz": "/Rit./Ef."
+   "asciz": "/Rit./Ef.",
+   "glyphs_jp": "・儀式／効果"
   },
   {
    "label": "str_toon"
   },
   {
-   "asciz": "/Toon"
+   "asciz": "/Toon",
+   "glyphs_jp": "・トゥーン"
   },
   {
    "label": "str_spirit"
   },
   {
-   "asciz": "/Spirit"
+   "asciz": "/Spirit",
+   "glyphs_jp": "・スピリット"
   },
   {
    "label": "str_union"
   },
   {
-   "asciz": "/Union"
+   "asciz": "/Union",
+   "glyphs_jp": "・ユニオン"
   },
   {
-   "asciz": "Token"
+   "asciz": "Token",
+   "glyphs_jp": "トークン"
   },
   {
    "label": "str_will_special_summon_due_to_the_effect_of"
   },
   {
-   "sjis": "Will Special Summon due to the effect of @5「@7@5%s@7@5」@7. @5%s@7・@5%s@7・★@6%d@7・@6%d@7 ATK／@6%d@7 DEF"
+   "sjis": "Will Special Summon due to the effect of @5「@7@5%s@7@5」@7. @5%s@7・@5%s@7・★@6%d@7・@6%d@7 ATK／@6%d@7 DEF",
+   "glyphs_jp": "@5「@7@5%s@7@5」@7の効果により特殊召喚される。@5%s@7・@5%s@7・★@6%d@7・攻撃力@6%d@7／守備力@6%d@7"
   },
   {
-   "include": "types_subtype_names.S"
+   "include": "types_subtype_names.S",
+   "include_jp": [
+    {
+     "label": "subtype_name_counter"
+    },
+    {
+     "glyphs": "カウンター"
+    },
+    {
+     "label": "subtype_name_field"
+    },
+    {
+     "glyphs": "フィールド"
+    },
+    {
+     "label": "subtype_name_equip"
+    },
+    {
+     "glyphs": "装備"
+    },
+    {
+     "label": "subtype_name_continuous"
+    },
+    {
+     "glyphs": "永続"
+    },
+    {
+     "label": "subtype_name_quick_play"
+    },
+    {
+     "glyphs": "速攻"
+    },
+    {
+     "label": "subtype_name_ritual"
+    },
+    {
+     "glyphs": "儀式"
+    }
+   ]
   },
   {
-   "asciz": "["
+   "asciz": "[",
+   "glyphs_jp": "【"
   },
   {
-   "asciz": "]"
+   "asciz": "]",
+   "glyphs_jp": "】"
   },
   {
-   "asciz": "Attack!"
+   "asciz": "Attack!",
+   "glyphs_jp": "攻撃！"
   },
   {
-   "asciz": "Direct Attack!"
+   "asciz": "Direct Attack!",
+   "glyphs_jp": "直接攻撃！"
   },
   {
-   "asciz": "Summoned!"
+   "asciz": "Summoned!",
+   "glyphs_jp": "召還！"
   },
   {
-   "asciz": "Sp. Summoned!"
+   "asciz": "Sp. Summoned!",
+   "glyphs_jp": "特殊召還！"
   },
   {
-   "asciz": "Break!"
+   "asciz": "Break!",
+   "glyphs_jp": "破壊！"
   },
   {
-   "asciz": "Exclude!"
+   "asciz": "Exclude!",
+   "glyphs_jp": "除外！"
   },
   {
-   "asciz": "Activate!"
+   "asciz": "Activate!",
+   "glyphs_jp": "効果発動！"
   },
   {
-   "asciz": "Solution!"
+   "asciz": "Solution!",
+   "glyphs_jp": "効果解決！"
   },
   {
-   "asciz": "Invalidated!"
+   "asciz": "Invalidated!",
+   "glyphs_jp": "無効化！"
   },
   {
    "label": "str_item"
   },
   {
-   "sjis": "？？？？？"
+   "sjis": "？？？？？",
+   "glyphs_jp": "？？？？？"
   },
   {
    "label": "str_there_are_no_cards"
   },
   {
-   "asciz": "There are no cards."
+   "asciz": "There are no cards.",
+   "glyphs_jp": "カードがありません"
   },
   {
    "label": "str_fusion_deck_2"
   },
   {
-   "asciz": "Fusion Deck:"
+   "asciz": "Fusion Deck:",
+   "glyphs_jp": "融合デッキ："
   },
   {
-   "asciz": "Fusion Deck:"
+   "asciz": "Fusion Deck:",
+   "glyphs_jp": "融合デッキ："
   },
   {
    "label": "str_deck"
   },
   {
-   "asciz": "Deck:"
+   "asciz": "Deck:",
+   "glyphs_jp": "デッキ："
   },
   {
-   "asciz": "Deck:"
+   "asciz": "Deck:",
+   "glyphs_jp": "デッキ："
   },
   {
    "label": "str_graveyard"
   },
   {
-   "asciz": "Graveyard:"
+   "asciz": "Graveyard:",
+   "glyphs_jp": "墓地："
   },
   {
-   "asciz": "Graveyard:"
+   "asciz": "Graveyard:",
+   "glyphs_jp": "墓地："
   },
   {
    "label": "str_cards_removed_from_play"
   },
   {
-   "asciz": "Cards removed from play:"
+   "asciz": "Cards removed from play:",
+   "glyphs_jp": "除外カード："
   },
   {
-   "asciz": "Removed Cards:"
+   "asciz": "Removed Cards:",
+   "glyphs_jp": "除外カード："
   },
   {
    "label": "str_chain_activating"
   },
   {
-   "asciz": "Chain: Activating"
+   "asciz": "Chain: Activating",
+   "glyphs_jp": "チェーン：発動中"
   },
   {
    "label": "str_chain_resolving"
   },
   {
-   "asciz": "Chain: Resolving"
+   "asciz": "Chain: Resolving",
+   "glyphs_jp": "チェーン：解決中"
   },
   {
    "label": "str_block"
   },
   {
-   "asciz": "BLOCK"
+   "asciz": "BLOCK",
+   "glyphs_jp": "ＢＬＯＣＫ"
   },
   {
    "label": "str_trunk"
   },
   {
-   "asciz": "Trunk"
+   "asciz": "Trunk",
+   "glyphs_jp": "カバン"
   },
   {
    "label": "ui_opponent"
   },
   {
-   "asciz": "Opponent"
+   "asciz": "Opponent",
+   "glyphs_jp": "相手"
   },
   {
    "label": "ui_you"
   },
   {
-   "asciz": "You"
+   "asciz": "You",
+   "glyphs_jp": "自分"
   },
   {
    "label": "ui_destroy"
   },
   {
-   "asciz": "Destroy"
+   "asciz": "Destroy",
+   "glyphs_jp": "破壊"
   },
   {
    "label": "ui_negate"
   },
   {
-   "asciz": "Negate"
+   "asciz": "Negate",
+   "glyphs_jp": "無効"
   },
   {
-   "asciz": "Turns Passed"
+   "asciz": "Turns Passed",
+   "glyphs_jp": "ターン経過"
   },
   {
-   "asciz": "Turns Passed"
+   "asciz": "Turns Passed",
+   "glyphs_jp": "ターン経過"
   },
   {
    "label": "str_duel_results"
   },
   {
-   "asciz": "Duel Results"
+   "asciz": "Duel Results",
+   "glyphs_jp": "デュエル結果"
   },
   {
    "label": "str_total_damage_dealt_to_opponent"
   },
   {
-   "asciz": "Total damage dealt to opponent"
+   "asciz": "Total damage dealt to opponent",
+   "glyphs_jp": "相手に与えた総ダメージ数"
   },
   {
    "label": "str_total_damage_dealt_in_battle"
   },
   {
-   "asciz": "Total damage dealt in battle"
+   "asciz": "Total damage dealt in battle",
+   "glyphs_jp": "戦闘で与えた総ダメージ"
   },
   {
    "label": "str_of_opponent_s_monsters_destroyed"
   },
   {
-   "asciz": "# of opponent's monsters destroyed"
+   "asciz": "# of opponent's monsters destroyed",
+   "glyphs_jp": "破壊した相手のモンスター数"
   },
   {
    "label": "str_of_monsters_destroyed_in_battle"
   },
   {
-   "asciz": "# of monsters destroyed in battle"
+   "asciz": "# of monsters destroyed in battle",
+   "glyphs_jp": "戦闘で破壊したモンスター数"
   },
   {
-   "asciz": "# of effects activated"
+   "asciz": "# of effects activated",
+   "glyphs_jp": "効果を発動した回数"
   },
   {
    "label": "str_of_turns"
   },
   {
-   "asciz": "# of turns"
+   "asciz": "# of turns",
+   "glyphs_jp": "ターン数"
   },
   {
-   "asciz": "The effect of @5%s@7 decided the victory"
+   "asciz": "The effect of @5%s@7 decided the victory",
+   "glyphs_jp": "@5%s@7によって勝利"
   },
   {
    "label": "str_your_opponent_has_0_lp"
   },
   {
-   "asciz": "Your opponent has 0 LP."
+   "asciz": "Your opponent has 0 LP.",
+   "glyphs_jp": "相手のＬＰが０になった"
   },
   {
    "label": "str_your_opponent_s_deck_is_empty"
   },
   {
-   "asciz": "Your opponent's deck is empty."
+   "asciz": "Your opponent's deck is empty.",
+   "glyphs_jp": "相手のデッキが空になった"
   },
   {
    "label": "str_victory_conditions_2"
   },
   {
-   "asciz": "Victory Conditions"
+   "asciz": "Victory Conditions",
+   "glyphs_jp": "勝利方法"
   },
   {
-   "asciz": "DP Earned"
+   "asciz": "DP Earned",
+   "glyphs_jp": "獲得ＤＰ"
   },
   {
    "label": "str_mid_duel_progress"
   },
   {
-   "asciz": "Mid-Duel Progress"
+   "asciz": "Mid-Duel Progress",
+   "glyphs_jp": "デュエル途中経過"
   },
   {
    "label": "str_effects_that_can_be_used_during_turn"
   },
   {
-   "asciz": "Effects that can be used during turn"
+   "asciz": "Effects that can be used during turn",
+   "glyphs_jp": "ターン内に有効な効果"
   },
   {
-   "asciz": "Spells used during turn"
+   "asciz": "Spells used during turn",
+   "glyphs_jp": "ターン中に使用した魔法"
   },
   {
-   "asciz": "Traps used during turn"
+   "asciz": "Traps used during turn",
+   "glyphs_jp": "ターン中に使用した罠"
   },
   {
-   "asciz": "# of Fusion Summons"
+   "asciz": "# of Fusion Summons",
+   "glyphs_jp": "融合召喚を行った回数"
   },
   {
-   "asciz": "# of Ritual Summons"
+   "asciz": "# of Ritual Summons",
+   "glyphs_jp": "儀式召喚を行った回数"
   },
   {
-   "asciz": "# of Special Summons"
+   "asciz": "# of Special Summons",
+   "glyphs_jp": "特殊召喚を行った回数"
   },
   {
-   "asciz": "Non-battle damage dealt"
+   "asciz": "Non-battle damage dealt",
+   "glyphs_jp": "戦闘以外で与えたダメージ"
   },
   {
    "label": "str_timed_duel_results"
   },
   {
-   "asciz": "Timed Duel Results"
+   "asciz": "Timed Duel Results",
+   "glyphs_jp": "詰めデュエル結果"
   },
   {
-   "space": 2
+   "space": 2,
+   "glyphs_jp": "実技試験−経過"
   },
   {
    "label": "str_practical_exam_grade"
   },
   {
-   "asciz": "Practical Exam - Grade"
+   "asciz": "Practical Exam - Grade",
+   "glyphs_jp": "実技試験−採点"
   },
   {
    "label": "str_timed_duel_score"
   },
   {
-   "asciz": "Timed Duel Score"
+   "asciz": "Timed Duel Score",
+   "glyphs_jp": "詰めデュエル得点"
   },
   {
    "label": "str_correct"
   },
   {
-   "asciz": "Correct"
+   "asciz": "Correct",
+   "glyphs_jp": "正解"
   },
   {
    "label": "str_incorrect"
   },
   {
-   "asciz": "Incorrect"
+   "asciz": "Incorrect",
+   "glyphs_jp": "不正解"
   },
   {
-   "asciz": "Time Passed"
+   "asciz": "Time Passed",
+   "glyphs_jp": "経過時間"
   },
   {
    "label": "str_practical_exam_progress"
   },
   {
-   "asciz": "Practical Exam - Progress"
+   "asciz": "Practical Exam - Progress",
+   "glyphs_jp": "実技試験−経過"
   },
   {
    "label": "str_practical_exam_decision"
   },
   {
-   "asciz": "Practical Exam - Decision"
+   "asciz": "Practical Exam - Decision",
+   "glyphs_jp": "実技試験−判定"
   },
   {
    "label": "str_practical_exam_1_battle"
   },
   {
-   "asciz": "Practical Exam 1 - Battle"
+   "asciz": "Practical Exam 1 - Battle",
+   "glyphs_jp": "実技試験１−戦闘"
   },
   {
    "label": "str_practical_exam_2_spells"
   },
   {
-   "asciz": "Practical Exam 2 - Spells"
+   "asciz": "Practical Exam 2 - Spells",
+   "glyphs_jp": "実技試験２−魔法"
   },
   {
    "label": "str_practical_exam_3_traps"
   },
   {
-   "asciz": "Practical Exam 3 - Traps"
+   "asciz": "Practical Exam 3 - Traps",
+   "glyphs_jp": "実技試験３−罠"
   },
   {
    "label": "str_practical_exam_4_damage"
   },
   {
-   "asciz": "Practical Exam 4 - Damage"
+   "asciz": "Practical Exam 4 - Damage",
+   "glyphs_jp": "実技試験４−ダメージ"
   },
   {
    "label": "str_practical_exam_5_fusion"
   },
   {
-   "asciz": "Practical Exam 5 - Fusion"
+   "asciz": "Practical Exam 5 - Fusion",
+   "glyphs_jp": "実技試験５−融合"
   },
   {
    "label": "str_practical_exam_6_ritual"
   },
   {
-   "asciz": "Practical Exam 6 - Ritual"
+   "asciz": "Practical Exam 6 - Ritual",
+   "glyphs_jp": "実技試験６−儀式"
   },
   {
    "label": "str_practical_exam_7_special_summon"
   },
   {
-   "asciz": "Practical Exam 7 - Special Summon"
+   "asciz": "Practical Exam 7 - Special Summon",
+   "glyphs_jp": "実技試験７−特殊召喚"
   },
   {
    "label": "str_remaining_lp"
   },
   {
-   "asciz": "Remaining LP"
+   "asciz": "Remaining LP",
+   "glyphs_jp": "残りLP"
   },
   {
-   "asciz": "# of Retries"
+   "asciz": "# of Retries",
+   "glyphs_jp": "やりなおした回数"
   },
   {
-   "asciz": "Points"
+   "asciz": "Points",
+   "glyphs_jp": "点"
   },
   {
-   "asciz": "Cannot be used in duel."
+   "asciz": "Cannot be used in duel.",
+   "glyphs_jp": "デュエルでは使用できません"
   },
   {
-   "asciz": "This is not a card."
+   "asciz": "This is not a card.",
+   "glyphs_jp": "カードではありません"
   },
   {
-   "asciz": "Restriction"
+   "asciz": "Restriction",
+   "glyphs_jp": "カード制限"
   },
   {
-   "asciz": "Change"
+   "asciz": "Change",
+   "glyphs_jp": "デッキ変更"
   },
   {
-   "asciz": "Name"
+   "asciz": "Name",
+   "glyphs_jp": "名前"
   }
  ]
 }

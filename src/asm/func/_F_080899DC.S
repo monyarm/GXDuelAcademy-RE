@@ -62,7 +62,11 @@ F_080899DC:
     movs	r5, #200
 .L_skip_2:
     ldr	r0, =str_practical_exam_1_battle
+.ifdef REGION_JP
+    ldr	r1, =0xFFFFFE0A
+.else
     ldr	r1, =0xFFFFFDA8
+.endif
     add	r4, r0, r1
     movs	r0, #10
     add	r1, r7, #0
@@ -163,7 +167,11 @@ F_080899DC:
     movs	r5, #100
 .L_skip_3:
     ldr	r3, =str_practical_exam_1_battle
+.ifdef REGION_JP
+    ldr	r0, =0xFFFFFE3E
+.else
     ldr	r0, =0xFFFFFDEA
+.endif
     add	r4, r3, r0
     movs	r0, #10
     add	r1, r7, #0
@@ -318,7 +326,11 @@ F_080899DC:
     ble	.L_skip_4
     mov	r5, r9
 .L_skip_4:
+.ifdef REGION_JP
+    ldr	r1, =0xFFFFFEE8
+.else
     ldr	r1, =0xFFFFFECE
+.endif
     add	r4, r4, r1
     movs	r0, #10
     add	r1, r7, #0
@@ -433,7 +445,11 @@ F_080899DC:
     ble	.L_skip_6
     mov	r5, r9
 .L_skip_6:
+.ifdef REGION_JP
+    ldr	r1, =0xFFFFFEEE
+.else
     ldr	r1, =0xFFFFFECC
+.endif
     add	r4, r4, r1
     movs	r0, #10
     add	r1, r7, #0
@@ -565,7 +581,11 @@ F_080899DC:
     ble	.L_skip_8
     mov	r5, r9
 .L_skip_8:
+.ifdef REGION_JP
+    sub	r4, #202
+.else
     sub	r4, #248
+.endif
     movs	r0, #10
     add	r1, r7, #0
     mov	r2, sl
@@ -668,7 +688,11 @@ F_080899DC:
     ble	.L_skip_10
     mov	r5, r9
 .L_skip_10:
+.ifdef REGION_JP
+    ldr	r1, =0xFFFFFEDE
+.else
     ldr	r1, =0xFFFFFEB0
+.endif
     add	r4, r4, r1
     movs	r0, #10
     add	r1, r7, #0
@@ -830,7 +854,11 @@ F_080899DC:
     ble	.L_skip_11
     mov	r5, r9
 .L_skip_11:
+.ifdef REGION_JP
+    ldr	r3, =0xFFFFFEE2
+.else
     ldr	r3, =0xFFFFFEAA
+.endif
     add	r4, r4, r3
     movs	r0, #10
     add	r1, r7, #0
@@ -944,7 +972,11 @@ F_080899DC:
     ble	.L_skip_13
     mov	r5, r9
 .L_skip_13:
+.ifdef REGION_JP
+    ldr	r3, =0xFFFFFEE6
+.else
     ldr	r3, =0xFFFFFEA4
+.endif
     add	r4, r4, r3
     movs	r0, #10
     add	r1, r7, #0

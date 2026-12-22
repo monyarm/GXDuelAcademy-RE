@@ -53,7 +53,11 @@ SelectTargetDragonSeeker:
     ldr	r2, =str_select_5_s_7_monster_to_destroy
     mov	r0, sp
     add	r1, r2, #0
+.ifdef REGION_JP
+    ldr	r3, =0x00002C84
+.else
     ldr	r3, =0x00002B62
+.endif
     add	r2, r2, r3
     bl	ReplaceStringInTemplate2
     mov	r0, sp

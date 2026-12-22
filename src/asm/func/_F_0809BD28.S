@@ -45,7 +45,11 @@ F_0809BD28:
     movs	r0, #16
     movs	r1, #2
     bl	F_080DEE70
+    .ifdef REGION_JP
+    add	r4, #6
+    .else
     add	r4, #4
+    .endif
     add	r0, r4, #0
     bl	GetTextWidth
     lsr	r1, r0, #31

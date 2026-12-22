@@ -8,6 +8,17 @@ F_08094FB0:
     movs	r3, #2
     bl	F_080DEF70
     ldr	r2, =TextState
+.ifdef REGION_JP
+    @ JP tests the save option bits instead of the cartridge game-code character.
+    ldr	r0, =SaveData
+    movs	r1, #7
+    ldrb	r0, [r0, #0]
+    and	r1, r0
+    neg	r1, r1
+    lsr	r1, r1, #31
+    movs	r0, #2
+    neg	r0, r0
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
@@ -16,6 +27,7 @@ F_08094FB0:
     neg	r1, r1
     lsr	r1, r1, #31
     sub	r0, #76
+.endif
     ldrb	r3, [r2, #8]
     and	r0, r3
     orr	r0, r1

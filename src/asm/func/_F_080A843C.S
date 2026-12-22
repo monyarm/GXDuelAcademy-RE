@@ -9,7 +9,11 @@ F_080A843C:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     movs	r7, #0
+    .ifdef REGION_JP
+    movs	r6, #0
+    .else
     movs	r6, #1
+    .endif
     ldr	r1, =D_097EDB44
     mov	sl, r1
     ldr	r2, =pack_bitmap_table - 0x2

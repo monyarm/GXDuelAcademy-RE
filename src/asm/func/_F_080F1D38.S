@@ -608,7 +608,15 @@ F_080F1D38:
     asr	r0, r1, #32
 .L_skip_23:
     lsl	r0, r0, #12
+    .ifdef REGION_JP
+    .hword 0xDCB0
+    .else
     b	F_080F2654
+    .endif
     lsr	r6, r3, #32
+    .ifdef REGION_JP
+    .hword 0x27D0
+    .else
     cmp	r5, #80
+    .endif
     lsr	r7, r1, #32

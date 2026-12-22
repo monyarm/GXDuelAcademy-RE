@@ -42,7 +42,7 @@ DrawCardDescriptionPopup:
 .L_skip:
     cmp	r5, #0
     bne	.L_skip_2
-    ldr	r1, =card_desc_offsets - 0x4
+    ldr	r1, =card_desc_offsets_lookup
     ldr	r0, [r4, #0]
     lsl	r0, r0, #21
     lsr	r0, r0, #19

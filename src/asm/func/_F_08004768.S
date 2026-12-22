@@ -247,7 +247,11 @@ F_080048A8:
     .word 0xFF807FFF
 .L_skip_13:
     .hword 0xF003
+    .ifdef REGION_JP
+    .hword 0xF80C, 0x4B08
+    .else
     .hword 0xF85A, 0x4B08   @ ldr.w	r4, [sl], #8
+    .endif
     ldr	r4, .L_pool_12
     ldrb	r1, [r4, #0]
     lsr	r2, r1, #7

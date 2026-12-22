@@ -55,5 +55,7 @@ F_080F26AC:
     add	r0, r5, #0
     pop	{r4, r5, pc}
     .hword 0x0000
+.ifndef REGION_JP
     .hword 0x0000
     .hword 0x0000   @ pad to 4-byte boundary
+.endif

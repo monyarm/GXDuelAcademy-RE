@@ -65,7 +65,11 @@ F_080C5DB0:
     .ltorg
 .L_case_3:
     .hword 0xF000
+    .ifdef REGION_JP
+    .hword 0xFBE4, 0x2800
+    .else
     .hword 0xFBE0, 0x2800   @ umlal	r2, r8, r0, r0
+    .endif
     beq	.L_return
     ldr	r0, =PdaScreen
     movs	r1, #16
@@ -106,7 +110,11 @@ F_080C5DB0:
     .ltorg
 .L_case_5:
     .hword 0xF000
+    .ifdef REGION_JP
+    .hword 0xFBB8, 0x2800
+    .else
     .hword 0xFBB4, 0x2800   @ @	<UNDEFINED> instruction: 0xfbb42800
+    .endif
     beq	.L_return
     ldr	r0, =PdaScreen
     movs	r1, #16

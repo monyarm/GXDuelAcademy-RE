@@ -26,7 +26,7 @@ F_0808F190:
     lsr	r3, r3, #24
     cmp	r3, #26
     bhi	.L_skip
-    ldr	r1, =token_records
+    ldr	r1, =token_records_lookup
     lsr	r0, r0, #13
     sub	r0, #16
     add	r0, r0, r1
@@ -53,7 +53,7 @@ F_0808F190:
     lsr	r0, r0, #24
     cmp	r0, #26
     bhi	.L_skip_3
-    ldr	r3, =token_records
+    ldr	r3, =token_records_lookup
     lsl	r1, r2, #2
     add	r1, r1, r2
     lsl	r1, r1, #4

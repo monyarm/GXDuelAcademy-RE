@@ -99,7 +99,7 @@ EffectAxeOfDespair:
     b	.L_skip_15
     .ltorg
 .L_skip_14:
-    ldr	r4, =card_name_offsets - 0x4
+    ldr	r4, =card_name_offsets_lookup
     ldr	r3, =Duelist
     ldrh	r6, [r6, #0]
     lsl	r2, r6, #23

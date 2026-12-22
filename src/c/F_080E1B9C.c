@@ -26,6 +26,16 @@ void F_080E1B9C(void) {
             v0 = v0 + 1;
             v1 = v1 - 1;
         } while (v1 >= 0);
+#ifdef REGION_JP
+    }
+    if (SaveData.cards[0].unk_0_0 > 1) {
+        if ((((u32)((u16 *)(&rom_game_code))[1]) >> 8) == 74) {
+            F_080E14A4(0);
+        } else {
+            F_080E14A4(1);
+        }
+    }
+#else
     } else if (IsSaveHeadValid() != 0) {
         if ((((u32)((u16 *)(&rom_game_code))[1]) >> 8) == 74) {
             F_080E14A4(0);
@@ -40,6 +50,7 @@ void F_080E1B9C(void) {
     } else {
         F_080E14A4(1);
     }
+#endif
     F_080E19A0();
     return;
 }

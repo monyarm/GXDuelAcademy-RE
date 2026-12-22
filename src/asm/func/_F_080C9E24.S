@@ -66,7 +66,11 @@ F_080C9E24:
     ldr	r3, =str_slifer_red
     cmp	r1, #1
     bne	.L_skip_2
+    .ifdef REGION_JP
+    add	r3, #18
+    .else
     add	r3, #12
+    .endif
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

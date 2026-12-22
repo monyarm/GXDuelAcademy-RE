@@ -163,7 +163,11 @@ F_08081E50:
     cmp	r0, #0
     beq	.L_skip_7
     ldr	r4, =str_block
+    .ifdef REGION_JP
+    add	r4, #20
+    .else
     add	r4, #12
+    .endif
     add	r0, r5, #0
     movs	r1, #4
     movs	r2, #6
@@ -278,7 +282,7 @@ F_08081E50:
     ldrh	r2, [r2, #36]
     lsl	r0, r2, #17
     lsr	r0, r0, #15
-    ldr	r1, =card_name_offsets - 0x4
+    ldr	r1, =card_name_offsets_lookup
     add	r0, r0, r1
     ldr	r1, [r0, #0]
     ldr	r0, =card_names

@@ -31,7 +31,7 @@ F_080E6F5C:
     add	r0, sl
     ldr	r0, [r0, #0]
     str	r0, [r5, #4]
-    ldr	r0, =card_name_offsets - 0x4
+    ldr	r0, =card_name_offsets_lookup
     lsl	r1, r6, #2
     mov	r8, r1
     add	r8, r0
