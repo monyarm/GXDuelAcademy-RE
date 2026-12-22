@@ -30,10 +30,14 @@
     "ojama": {"name": "Ojama"}
   },
   // Case lists for the effect functions that test an archetype (tools/format_card_traits.py writes
-  // card_predicates/<key>_cases.inc with the macro <KEY>_CASES): its members minus the cards that
-  // function leaves out.
+  // card_predicates/<key>_cases.inc with the macro <KEY>_CASES for a switch, and <KEY>_CARDS(X) =
+  // X(card) X(card) ... for one expression per card): its members minus the cards that function
+  // leaves out.  "same_name": the cards treated as having that card's name (card.json same_name_group)
+  // instead of an archetype.
   "case_lists": {
     "ninja": {"archetype": "ninja"},
+    // Harpie Lady, or a card whose name counts as hers (Elegant Egotist); not the Sisters
+    "named_harpie_lady": {"same_name": "harpie_lady"},
     "skull_servant": {"archetype": "skull_servant"},
     // any Gravekeeper's monster but itself (Servant is a Spell)
     "gravekeepers_cannonholder_tribute": {

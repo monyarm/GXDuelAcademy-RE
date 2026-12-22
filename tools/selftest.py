@@ -715,6 +715,14 @@ class TestArchetypes(unittest.TestCase):
             with self.assertRaises(ValueError):
                 archetypes.Archetypes(registry={'archetypes': {'ninja': entry}})
 
+    def test_same_name_list(self):
+        a = archetypes.Archetypes()
+        name = {c['ordinal']: c['name'] for c in a.cards}
+        self.assertEqual([name[o] for o in a.case_lists()['named_harpie_lady']],
+                         ['Harpie Lady', 'Cyber Harpie Lady', 'Harpie Lady 1', 'Harpie Lady 2', 'Harpie Lady 3'])
+        with self.assertRaises(ValueError):
+            archetypes.Archetypes(registry={'archetypes': {}, 'case_lists': {'x': {'same_name': 'kuriboh'}}})
+
 
 @unittest.skipUnless(os.path.exists(paths.ROM_PATH), 'needs the original ROM')
 class TestRelatedCards(unittest.TestCase):

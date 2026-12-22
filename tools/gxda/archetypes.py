@@ -55,6 +55,14 @@ class Archetypes:
         return self._exclude(key, named | extra, a)
 
     def _case_list(self, key: str, u: dict) -> list:
+        if 'same_name' in u:
+            self._keys(key, u, {'same_name', 'exclude'})
+            card, = self._ordinals(key, [u['same_name']])
+            group = next((c['same_name_group'] for c in self.cards
+                          if c['ordinal'] == card and 'same_name_group' in c), None)
+            if group is None:
+                raise ValueError(f'archetypes.jsonc: {key}: {u["same_name"]!r} has no same_name_group')
+            return self._exclude(key, {c['ordinal'] for c in self.cards if c.get('same_name_group') == group}, u)
         self._keys(key, u, {'archetype', 'exclude'})
         if u['archetype'] not in self._members:
             raise ValueError(f'archetypes.jsonc: {key}: unknown archetype {u["archetype"]!r}')

@@ -9,7 +9,7 @@ in src/c/duel/card/.  The generated `case CARD_<name>:` lists preserve the
 original abgcc comparison chains, including the ordinal ranges that cover cut
 cards, while the surrounding logic stays readable in C.  The "case_lists" of
 src/data/archetypes.jsonc (effects that test an archetype) are written the
-same way, <key>_cases.inc.
+same way, <key>_cases.inc, with <KEY>_CARDS(X) for code that calls something per card.
 """
 
 import json
@@ -50,7 +50,8 @@ def _archetype_cases(fwd, ords) -> str:
 
 def frags(every, fwd) -> dict:
     out = {}
-    for key, ords in archetypes.Archetypes().case_lists().items():
+    lists = archetypes.Archetypes().case_lists()
+    for key, ords in lists.items():
         out[f'{key}_cases.inc'] = _archetype_cases(fwd, ords)
 
     out['is_union_monster_cases.inc'] = _case_list(
@@ -119,6 +120,9 @@ def frags(every, fwd) -> dict:
         lines = body.splitlines()
         assert lines, name
         out[name] = BANNER + f'#define {macro} \\\n' + ' \\\n'.join(lines) + '\n'
+        if ords := lists.get(name[:-len('_cases.inc')]):
+            cards = ' '.join(f'X({_cname(fwd, o) if o in fwd else o})' for o in ords)
+            out[name] += f'#define {macro[:-len("_CASES")]}_CARDS(X) {cards}\n'
     return out
 
 
