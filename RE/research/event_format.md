@@ -44,6 +44,9 @@ end
   own), `window` (the empty text window), `background`. An event that opens another screen
   (`give_pack`, `goto_room`, ...) needs one after it too, because that screen clears the window and
   the characters.
+- `cut:`, at the end of the file, holds the texts of the original that nothing shows: dropped lines and
+  other versions of a scene. An empty one was dropped from the English game only; JP has its text.
+  They are there so that the build gives the original ROM; a new event needs none.
 - `#` starts a comment.
 
 ## Scenes
@@ -80,7 +83,6 @@ somebody there has nothing added.
   after an empty line starts with an empty box. `pause` waits for a button before the next row,
   `close` ends the text. `say` before the character starts a new speech.
 - Expressions: `neutral`, `happy`, `angry`, `sad`, `special`. Without one the face stays.
-- `cut "..."` is a text no command uses.
 - The build warns when more than 4 rows (38 columns) come without a `pause`.
 
 | Markup | Shows |

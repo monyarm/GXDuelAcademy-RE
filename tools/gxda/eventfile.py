@@ -36,12 +36,13 @@ class Text:
 
 
 class Script:
-    """`commands`: [name, [param]] ("cut": a text no command uses); a param is a number, a Text, a
-    Script (or, before they are resolved, the name of one).  `event`: the number written in the file.
-    `falls`: runs on into the next script; `tail`: its unreachable commands are in the file."""
+    """`commands`: [name, [param]]; a param is a number, a Text, a Script (or, before they are
+    resolved, the name of one).  `event`: the number written in the file.  `falls`: runs on into the
+    next script; `tail`: its unreachable commands are in the file.  `cut`: the texts nothing shows,
+    of the whole file on its first script."""
     def __init__(self, path, number=None):
         self.path, self.event, self.number, self.commands, self.falls = path, number, number, [], False
-        self.tail = False
+        self.tail, self.cut = False, []
 
     def texts(self) -> list:
         return [p for _, params in self.commands for p in params if isinstance(p, Text)]
@@ -126,6 +127,12 @@ class _Writer:
             expr, s, mark = ln
             self.line(depth, ('' if i else start) + who + (expr and expr + ' ') + eventtext.quote(s) + (mark and ' ' + mark))
 
+    def cut(self, texts):
+        self.out += [''] * bool(self.out)
+        self.line(0, 'cut:')
+        for before, t in zip([None, *texts], texts):
+            self.speech(1, t, 'say ' if before and before.speaker == t.speaker else '')
+
     def script(self, depth, script):
         self.block(depth, script.commands, _Stage())
         if script.falls:
@@ -135,7 +142,7 @@ class _Writer:
         speaker, setup, ended, i = None, False, False, 0
         while i < len(cmds):
             name, p = cmds[i]
-            if ended and name != 'cut':
+            if ended:
                 self.line(depth, 'unused:')
                 return self.block(depth + 1, cmds[i:], stage)
             follow = cmds[i + 1] if i + 1 < len(cmds) else ['', []]
@@ -147,9 +154,6 @@ class _Writer:
             if name == 'say':
                 self.speech(d, p[0], 'say ' if before == p[1] else '')
                 speaker = p[1]
-            elif name == 'cut':
-                self.speech(d, p[0], 'cut ')
-                speaker = p[0].speaker
             elif name in ('npc', '!npc'):
                 slot, pos, who, expr, part = (p[0] >> 14) - 1, p[0] >> 8 & 63, p[0] & 255, p[1] >> 8, (p[1] & 255) - 1
                 self.line(d, f"npc {slug('character', who)} {slug('expression', expr)} {slug('position', pos)}"
@@ -301,6 +305,8 @@ def dump(scripts: list) -> str:
             w.script(1, by_ref[r])
             if w.out[-1] == INDENT + 'end':
                 w.out[-1] = 'end'
+    if (cut := sorted((t for s in scripts for t in s.cut), key=lambda t: t.id)):
+        w.cut(cut)
     lines = [re.sub('( *npc .*) facing left$', r'\1', ln) for ln in eventlib.fold(w.out)]
     return '\n'.join(lines) + '\n'
 
@@ -365,13 +371,13 @@ class _Reader:
                 script.tail = True
                 self.block(script, node.block, stage)
                 break
-            said = self.speech(node, speech and speech[1])
-            if ended and w[0] != 'cut' and not (said and speech and speech[0] == 'cut' and said is speech[1]):
+            said = self.speech(node, speech)
+            if ended:
                 self.fail(node, 'never reached (put it in an "unused:" block)')
             if said:
-                if not speech or said is not speech[1]:
-                    speech = ('cut', said) if w[0] == 'cut' else ('say', said)
-                    cmds.append(['cut', [said]] if w[0] == 'cut' else ['say', [said, said.speaker]])
+                if said is not speech:
+                    speech = said
+                    cmds.append(['say', [said, said.speaker]])
                 continue
             speech = None
             if w == ['stage'] and node.block:
@@ -398,10 +404,21 @@ class _Reader:
             ended = ended or _ends(*cmds[-1])
         return ended
 
+    def texts(self, node) -> list:
+        """The texts of a block that holds nothing else."""
+        out, last = [], None
+        for line in node.block:
+            last, before = self.speech(line, last), last
+            if not last:
+                self.fail(line, 'expected a text')
+            if last is not before:
+                out.append(last)
+        return out
+
     def speech(self, node, before):
         """The Text a speech line belongs to (a new one, or `before` with the line added)."""
         w, en = list(node.words), events.enums()
-        new = w[0] in ('say', 'cut', 'text')
+        new = w[0] in ('say', 'text')
         w = w[new:]
         who = 0
         if w and w[0] in en['character'][1]:
@@ -538,15 +555,18 @@ class _Reader:
 def parse(src: str, where: str) -> list:
     """The scripts of a file: its events, then the branches in the order of their numbers (level by
     level from each event, those of `ask` last)."""
-    r, top, nodes = _Reader(where), [], eventlib.tree(src, where)
+    r, top, cut, nodes = _Reader(where), [], [], eventlib.tree(src, where)
     scenes = [eventlib.Scene(n) for n in nodes if n.words[0] == 'scene'] + list(eventlib.library())
     nodes = [n for n in nodes if n.words[0] != 'scene']
     eventlib.add_returns(nodes, scenes)
     for node in nodes:
+        if node.words == ['cut'] and node.colon:
+            cut += r.texts(node)
+            continue
         node.block = eventlib.expand(node.block, scenes)
         kind, *args = node.words
         if kind not in ('event', 'label') or len(args) != 1 or not node.colon or (kind == 'event' and not args[0].isdigit()):
-            r.fail(node, 'expected "event <number>:", "label <name>:" or "scene <words>:"')
+            r.fail(node, 'expected "event <number>:", "label <name>:", "cut:" or "scene <words>:"')
         name = args[0] if kind == 'label' else f'event {args[0]}'
         if name in r.labels:
             r.fail(node, f'{name} twice')
@@ -573,6 +593,8 @@ def parse(src: str, where: str) -> list:
             queue += s.branches()
     for s in top:
         assert id(s) in seen, f'{where}: nothing leads to {s.path}'
+    assert out, f'{where}: no event'
+    out[0].cut = cut
     return out
 
 
@@ -589,7 +611,7 @@ def _sections(scripts: list) -> list:
         seen[s.path] = n = seen.get(s.path, 0) + 1
         if s.texts():
             out.append(((s.path, n), s.texts()))
-    return out
+    return out + [(('cut', 1), scripts[0].cut)] * bool(scripts[0].cut)
 
 
 def dump_texts(scripts: list, texts: dict) -> str:
@@ -599,9 +621,9 @@ def dump_texts(scripts: list, texts: dict) -> str:
     for (path, _), originals in _sections(scripts):
         w.out += [''] * bool(w.out)
         w.line(0, path + ':')
-        said = {id(p[0]): 'say ' if name == 'say' else 'cut ' for s in scripts for name, p in s.commands if name in ('say', 'cut')}
+        said = {id(p[0]) for s in scripts for name, p in s.commands if name == 'say'} | set(map(id, scripts[0].cut))
         for t in originals:
-            w.speech(1, texts[id(t)], said.get(id(t), 'text '))
+            w.speech(1, texts[id(t)], 'say ' if id(t) in said else 'text ')
     return '\n'.join(w.out) + '\n'
 
 
@@ -619,12 +641,7 @@ def translation(scripts: list, region: str) -> list:
         name = ' '.join(node.words)
         seen[name] = n = seen.get(name, 0) + 1
         assert (name, n) in sections, f'{node.at}: the event has no texts at "{name}"'
-        texts, last = [], None
-        for line in node.block:
-            last, before = reader.speech(line, last), last
-            assert last, f'{line.at}: expected a text'
-            if last is not before:
-                texts.append(last)
+        texts = reader.texts(node)
         originals = sections[name, n]
         assert len(texts) == len(originals), f'{node.at}: {len(texts)} texts, the event has {len(originals)} there'
         for a, b in zip(originals, texts):

@@ -60,29 +60,25 @@ def scripts_of(region: str) -> dict:
         faces = re.findall(r'#>0_(\d\d)', _text(i, region))
         text = _speech(i, int(faces[0]) if faces and int(faces[0]) in characters else 0, region)
         text.id = i
-        return ['cut', [text]]
+        return text
     for ev in decoded:
         s = out[ev['entries'][0]] = Script('', ev['entries'][0])
-        names = [('!' if imm else '') + spec[imm, op]['name'] for imm, op, _ in ev['commands']] + ['']
-        waiting = []
-        for name, following, (imm, op, params) in zip(names, names[1:], ev['commands']):
+        names = [('!' if imm else '') + spec[imm, op]['name'] for imm, op, _ in ev['commands']]
+        for name, (imm, op, params) in zip(names, ev['commands']):
             values = []
             for t, v in zip(events.types(spec[imm, op], len(params)), params):
                 if t == 'text':
                     text = _speech(v, params[1], region) if name == 'say' else _line(v, region)
                     text.id = v
                     values.append(text)
-                    waiting += unused.pop(v, [])
+                    s.cut += map(cut, unused.pop(v, []))
                 elif t == 'script' or (name == 'appointment' and not values):
                     values.append(f'@{first[v]}' if v else 0)
                 else:
                     values.append(v)
             s.commands.append([name, values])
-            if not (name == 'menu' and following == 'switch'):
-                s.commands += map(cut, waiting)
-                waiting = []
         s.falls, s.tail = not any(eventfile._ends(*c) for c in s.commands), []
-        *_, before, last = [[]] + [c for c in s.commands if c[0] != 'cut']
+        *_, before, last = [[]] + s.commands
         if before and eventfile._ends(*before) and last[0] in ('end', 'goto'):
             s.tail = [s.commands.pop()]
     return out
@@ -94,7 +90,7 @@ def unreachable(scripts: dict) -> dict:
     for n, s in scripts.items():
         if s.tail and s.tail[0][0] == 'goto':
             out.setdefault(s.tail[0][1][0][1:], []).append(n)
-        elif not s.tail and s.commands[-1][0] != 'end' and not s.falls and eventfile._ends(*[c for c in s.commands if c[0] != 'cut'][-1]):
+        elif not s.tail and s.commands[-1][0] != 'end' and not s.falls and eventfile._ends(*s.commands[-1]):
             out.setdefault('none', []).append(n)
     return out
 
@@ -155,13 +151,17 @@ def write_ids() -> int:
     ids = {'first_text': FIRST_EVENT_TEXT, 'shared': sorted(i for i, n in uses.items() if n > 1),
            'next': sorted(i for i in uses if i and i not in textpool.real_ids('us')),
            'repeat': {'script': 10, 'scripts': 20, 'texts': 30, 'times': 14},
+           'cut': {},
            'unreachable': unreachable(scripts_of('us')), 'numbers': {}, 'texts': {}}
+    for group in grouped(scripts_of('us')):
+        if (cut := sorted(t.id for s in group for t in s.cut)):
+            ids['cut'][str(group[0].event)] = cut
     for region in ('us', 'jp', 'us', 'jp'):     # the second round finds nothing more
         ids = eventids.exceptions(files[region], want[region], ids, taken, export_text_pool.mail_ids() | CODE_TEXTS, region)
     with open(eventids.PATH, encoding='utf-8') as f:
         head = f.read().split('\n{', 1)[0]
     rows = ',\n'.join(f'  {json.dumps(k)}: ' + ('{\n' + ',\n'.join(f'    {json.dumps(n)}: {json.dumps(row)}' for n, row in v.items()) + '\n  }'
-                                               if k in ('unreachable', 'numbers', 'texts') else json.dumps(v)) for k, v in ids.items())
+                                               if k in ('cut', 'unreachable', 'numbers', 'texts') else json.dumps(v)) for k, v in ids.items())
     with open(eventids.PATH, 'w', encoding='utf-8') as f:
         f.write(f'{head}\n{{\n{rows}\n}}\n')
     print(f'{eventids.PATH}: {sum(map(len, ids["numbers"].values()))} numbers, {sum(map(len, ids["texts"].values()))} texts')
@@ -186,10 +186,10 @@ def export_region(region: str = 'us', force: bool = False) -> int:
         for n, scripts in files.items():
             translated = {}
             for s in scripts:
-                for name, params in s.commands:
-                    for t in (p for p in params if isinstance(p, Text)):
-                        translated[id(t)] = new = _translated(t, t.id, region, name in ('say', 'cut'))
-                        assert new.code(region) == _text(t.id, region), f'text {t.id}'
+                texts = [(t, name == 'say') for name, params in s.commands for t in params if isinstance(t, Text)]
+                for t, speech in texts + [(t, True) for t in s.cut]:
+                    translated[id(t)] = new = _translated(t, t.id, region, speech)
+                    assert new.code(region) == _text(t.id, region), f'text {t.id}'
             src[n] = eventfile.dump_texts(scripts, translated) if translated else ''
     os.makedirs(directory, exist_ok=True)
     for f in os.listdir(directory):

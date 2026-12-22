@@ -14,10 +14,10 @@ import export_events  # noqa: E402
 
 
 def commands(script) -> list:
-    """The script's commands as events.encode takes them; "cut" texts have none."""
+    """The script's commands as events.encode takes them."""
     return [(*eventfile.keys()[name], [p.number if isinstance(p, eventfile.Script)
                                        else p.id if isinstance(p, eventfile.Text) else p for p in params])
-            for name, params in script.commands if name != 'cut']
+            for name, params in script.commands]
 
 
 def main() -> int:

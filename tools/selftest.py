@@ -178,12 +178,15 @@ event 7:
         "A":
             end
         "B"
-    cut "Gone"
     jump out
 
 label out:
     "..."
     end
+
+cut:
+    "Gone"
+    say "Gone too"
 """
 
     def parse(self, src):
@@ -192,7 +195,8 @@ label out:
     def test_texts(self):
         texts = [t.code() for s in self.parse(self.SRC) for t in s.texts()]
         self.assertRegex(texts[0], r'^Hi, \$p00!#k#>0_014Bye\.#r\$C2\$c\d{4}\$C1$')
-        self.assertEqual(texts[1:], ['New.', 'Go?', 'Which?', 'A', 'B', 'Gone', '...'])
+        self.assertEqual(texts[1:], ['New.', 'Go?', 'Which?', 'A', 'B', '...'])
+        self.assertEqual([t.code() for t in self.parse(self.SRC)[0].cut], ['Gone', 'Gone too'])
 
     def test_text_codes_round_trip(self):
         for code in ('$C2Hi$C1#r#>0_021Yo #>1_2003#k$t#r#e', '@3x@7 $s06$S06$l01$L$Y$y2$m00101', '$C2open#n$q @1#>0_991'):
@@ -201,12 +205,12 @@ label out:
         self.assertEqual(eventtext.encode_mail('at {place}, {player}#n{jaden}'), 'at $m, $p#n$p01')
 
     def test_numbers_and_ids(self):
-        ids = {'unreachable': {}, 'first_text': 100, 'shared': [], 'next': [], 'numbers': {}, 'texts': {},
+        ids = {'cut': {'7': [500]}, 'unreachable': {}, 'first_text': 100, 'shared': [], 'next': [], 'numbers': {}, 'texts': {},
                'repeat': {'script': 0, 'scripts': 1, 'texts': 1, 'times': 1}}
         numbers, texts = eventids.assign([self.parse('event 8:\n    "x"\n    end\n'), self.parse(self.SRC)], ids, {101})
         self.assertEqual({n: s.path for n, s in numbers.items()},
                          {7: 'event 7', 8: 'event 8', 9: 'event 7 > 1', 10: 'label out'})
-        self.assertEqual(sorted(texts), [100, *range(102, 110)])
+        self.assertEqual(sorted(texts), [100, *range(102, 110), 500])
         self.assertEqual([[c[0] for c in numbers[n].commands[-2:]] for n in (7, 9)], [['goto', 'end'], ['end']])
         ids |= {'unreachable': {'none': [7]}, 'numbers': {'7': {'1': 20}}, 'texts': {'7': {'1': 300}}}
         numbers, texts = eventids.assign([self.parse(self.SRC)], ids, set())

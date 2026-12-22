@@ -3,7 +3,7 @@ exceptions are in src/data/event_ids.jsonc.
 
 A branch takes the next free number after the script before it in its file (eventfile.parse gives
 their order); a text, in the order of the script numbers, the next free id after the text before it.
-A text equal to a shared one takes that id."""
+A text equal to a shared one takes that id.  The texts nothing shows ("cut:") come last."""
 
 import functools
 import glob
@@ -60,7 +60,8 @@ def number(files: list, given: dict) -> dict:
 
 def identify(numbers: dict, given: dict, ids: dict, taken: set, region: str = 'us') -> dict:
     """Sets the `id` of every Text; {id: Text}.  `taken`: ids of other owners."""
-    reserved, by_id, by_text, last = taken | set(given.values()), {}, {}, ids['first_text'] - 1
+    cut = {i for row in ids['cut'].values() for i in row}
+    reserved, by_id, by_text, last = taken | cut | set(given.values()), {}, {}, ids['first_text'] - 1
     for n, script in numbers.items():
         for k, text in enumerate(script.texts()):
             code, i = text.code(region), given.get((n, k))
@@ -79,6 +80,11 @@ def identify(numbers: dict, given: dict, ids: dict, taken: set, region: str = 'u
                 by_text.setdefault(code, i)
             else:
                 last = i
+    for script in numbers.values():
+        rest = iter(ids['cut'].get(str(script.event), []))
+        for text in script.cut:
+            text.id = next(rest, None) or next(i for i in range(ids['first_text'], 1 << 16) if i not in reserved and i not in by_id)
+            by_id[text.id] = text
     return by_id
 
 
@@ -87,7 +93,7 @@ def close(numbers: dict, ids: dict):
     nothing reaches it; or what `ids` says stands there: "none", or a jump to that script."""
     given = {n: k for k, row in ids['unreachable'].items() for n in row}
     for n, s in numbers.items():
-        if s.falls or s.tail or [name for name, _ in s.commands if name != 'cut'][-1] == 'end':
+        if s.falls or s.tail or s.commands[-1][0] == 'end':
             continue
         after = given.get(n, 'end')
         if after != 'none':
