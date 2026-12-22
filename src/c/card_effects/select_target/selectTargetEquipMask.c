@@ -1,0 +1,16 @@
+#include "global.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/Duelist.h"
+
+/* name: low confidence, shared by Mask of Brutality; Mask of the Accursed */
+s32 SelectTargetEquipMask(struct CardEffectArgs *args, s32 a1) {
+    if (args->event == STANDBY_PHASE) {
+        switch (args->sub_event) {
+            case 5:
+            case 6:
+                return 1;
+        }
+    }
+    return (u16)SelectTargetEquip(args, a1);
+}

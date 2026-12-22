@@ -1,0 +1,10 @@
+#include "global.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/Duelist.h"
+
+/* used only by cut card 4268 (The Little Swordsman of Aile); names from the Konami card id (YGOPRODeck) */
+s32 EffectCut4268(struct CardEffectArgs *args) {
+    F_0801A5BC(args->player, LOCATION_CARD(args->location).card, args->location, 4);
+    return 0;
+}

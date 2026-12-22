@@ -1,0 +1,11 @@
+#include "global.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/Duelist.h"
+
+s32 ConditionChainDestruction(struct CardEffectArgs *args) {
+    if (LOCATION_SLOT(LOCATION_CARD(args->unk_4).zone) == ZONE_MONSTER &&
+        LOCATION_CARD(args->unk_4).face_up && (u32)LOCATION_CARD(args->unk_4).atk <= 2000)
+        return 1;
+    return 0;
+}
