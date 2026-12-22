@@ -7,7 +7,7 @@
 #include "structs/Duelist.h"
 
 s32 CanTargetGravekeepersCannonholder(struct CardEffectArgs *args, u16 target) {
-    if (LOCATION_CARD(target).zone == ((args->player << 7) & 0x80)) {
+    if (LOCATION_CARD(target).zone == PLAYER_ZONE(args->player, ZONE_MONSTER)) {
         switch (card_number_to_id[LOCATION_CARD(target).card]) {
             GRAVEKEEPERS_CANNONHOLDER_TRIBUTE_CASES
             return (u16)F_08010814(target, 3, args->location);

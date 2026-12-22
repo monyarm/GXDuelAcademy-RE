@@ -609,6 +609,12 @@ class TestIdioms(unittest.TestCase):
         self.assertEqual(idioms._switches(body).split(),
                          'switch (x) { case 3: case 5: case 9: return 1; } return 0;'.split())
 
+    def test_prune_includes(self):
+        from gxda import idioms
+        head = '#include "game/card.h"\n#include "structs/DuelField.h"\n'
+        self.assertEqual(idioms.prune_includes(head + '\nif (x == TYPE_INSECT) y();\n'),
+                         '#include "game/card.h"\n\nif (x == TYPE_INSECT) y();\n')
+
     def test_unknown_stays(self):
         self.assertEqual(self.rewrite('    return G(a1);'), [])
 

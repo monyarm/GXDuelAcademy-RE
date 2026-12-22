@@ -7,7 +7,8 @@
 #include "structs/Duelist.h"
 
 s32 CanTargetNinjitsuArtOfDecoy(struct CardEffectArgs *args, u16 target) {
-    if (LOCATION_CARD(target).zone == ((args->player << 7) & 0x80) && LOCATION_CARD(target).face_up) {
+    if (LOCATION_CARD(target).zone == PLAYER_ZONE(args->player, ZONE_MONSTER) &&
+        LOCATION_CARD(target).face_up) {
         switch (card_number_to_id[LOCATION_CARD(target).card]) {
             NINJA_CASES
             return 1;

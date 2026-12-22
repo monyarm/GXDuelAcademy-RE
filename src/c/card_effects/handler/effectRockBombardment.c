@@ -1,17 +1,17 @@
 #include "global.h"
-s32 EffectRockBombardment(u8 *a0) {
-    s32 v0;
-    s32 v1;
-    if ((8 & a0[2]) == 0) {
-        u32 player = (u32)(*a0 << 31) >> 31;
-        v0 = 1;
-        InflictDamage(v0 - player, 250 << 1);
-        if ((v0 & *a0) != 0) {
-            v1 = 32804;
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+
+s32 EffectRockBombardment(struct CardEffectArgs *args) {
+    s32 action;
+    if (!args->negated) {
+        InflictDamage(OPPONENT(args->player), 500);
+        if (args->player) {
+            action = ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK;
         } else {
-            v1 = 36;
+            action = ACTION_SHUFFLE_DECK;
         }
-        QueueAction(v1);
+        QueueAction(action);
     }
     return 0;
 }

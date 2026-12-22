@@ -951,7 +951,7 @@ INCLUDES = ['card_ids.h', 'game/card.h', 'game/duel.h', 'structs/CardEffectArgs.
             'structs/Duelist.h', 'structs/EffectContext.h']
 
 
-NEEDS = {'card_ids.h': None, 'game/card.h': r'\bcard_number_to_id\b|\bcard_stats\b|\bcard_total_number\b|\bCARD_STATS_',
+NEEDS = {'card_ids.h': None, 'game/card.h': r'\bcard_number_to_id\b|\bcard_stats\b|\bcard_total_number\b|\bCARD_STATS_|\b(?:TYPE|ATTRIBUTE|CATEGORY)_',
          'structs/Duelist.h': r'\bDuelist\[|\bLOCATION_(?:U8_)?CARD\(',
          'structs/DuelField.h': r'\bDUEL_FIELD\b', 'structs/EffectContext.h': r'\bEffectContext\b|\bEFFECT_HANDLER_',
          'structs/CardEffectArgs.h': r'\bCardEffectArgs\b|\bCARD_EFFECT_'}
@@ -1097,6 +1097,19 @@ def tidy(src: str) -> list:
                 t = re.sub(rf'\b{name}\b', 'action', t)
         return t
 
+    def stats(t):
+        """A masked card_stats word as its CARD_STATS_* getter."""
+        word = r'(card_stats\[[^\]]*\.card\])'
+        for (at, width), (name, _) in fields('CardStats').items():
+            mask, get = (1 << width) - 1 << at, f'CARD_STATS_{name.upper()}'
+            t = re.sub(rf'\(u32\)\({word} & {mask}\) >> {at}\b', rf'{get}(\1)', t)
+            t = re.sub(rf'\({word} & {mask}\) ([!=]=) 0\b', rf'{get}(\1) \2 0', t)
+        t = re.sub(r'CARD_STATS_RACE\((.*?\])\) <= 20[uU]?', r'CARD_STATS_IS_MONSTER(\1)', t)
+        t = re.sub(r'(CARD_STATS_CATEGORY\(.*?\]\) [!=]= )0\b', r'\1CATEGORY_NORMAL', t)
+        if 'CARD_STATS_' in t and 'structs/CardStats.h' not in t:
+            t = re.sub(r'(#include "structs/CardEffectArgs.h"\n)', r'\1#include "structs/CardStats.h"\n', t, count=1)
+        return t
+
     n = r'(\d+|0x[0-9A-Fa-f]+)\b(?![uU])'
     import os
     from gxda import jsonc, paths
@@ -1120,7 +1133,9 @@ def tidy(src: str) -> list:
         lambda t: re.sub(r'\b(\w+\([^()]*(?:\([^()]*\)[^()]*)*\)) << 16 == 0', r'!(u16)\1', t),
         lambda t: re.sub(r'\(s32\)(\w+\()', r'\1', t),
         lambda t: re.sub(r'\(u16\)\((\w+\([^;]*\))\);', r'(u16)\1;', t),
-        lambda t: re.sub(r'(args->player << 7) & 128', r'(\1) & 0x80', t),
+        lambda t: re.sub(r'== \(\(?((?:\(.*?\)|[^()])*?)\)? << 7\)? & (?:128|0x80)(?: \| (\w+))?\)', lambda m: '== PLAYER_ZONE('
+                         f"{m.group(1).lstrip('(')}, {zones.get(int(m.group(2) or 0), m.group(2)) if (m.group(2) or '0').isdigit() else m.group(2)})", t),
+        stats,
         lambda t: re.sub(r'(?<=case )(\d+)(?=:)', lambda m: cards.get(int(m.group(1)), m.group(1)), t)
         if re.findall(r'\bswitch \((.*)\)', t) and all('card_number_to_id' in x for x in re.findall(r'\bswitch \((.*)\)', t)) else t,
         lambda t: re.sub(r'\b0x([0-9A-Fa-f]{1,4})\b(?=[,;)])', lambda m: str(int(m.group(1), 16)), t),

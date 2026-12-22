@@ -9,6 +9,8 @@
 #define LOCATION_PLAYER(location) (((location) & 0x80) >> 7)
 #define LOCATION_SLOT(location)   ((location) & 0x7F)
 #define LOCATION_CARD(location)   (Duelist[LOCATION_PLAYER(location)].cards[LOCATION_SLOT(location)])
+/* a DuelCard.zone value: the player in bit 7, enum Zone below */
+#define PLAYER_ZONE(player, zone) (((player) << 7) & 0x80 | (zone))
 /* the same for a location held in a u8, where the code shifts bit 7 down without masking it */
 #define LOCATION_U8_PLAYER(location) ((location) >> 7)
 #define LOCATION_U8_CARD(location)   (Duelist[LOCATION_U8_PLAYER(location)].cards[LOCATION_SLOT(location)])
