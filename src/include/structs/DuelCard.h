@@ -54,8 +54,9 @@ struct DuelCard
     u32 attribute:3; /* attributes.csv code */
     u32 level:4;
     /* bit 7 owner, bits 0..6 zone (0 monster, 5 spell/trap, 10 field, 11 fusion deck, 12 deck,
-       13 graveyard, 14 removed, 15 hand) */
-    u32 zone:8;
+       13 graveyard, 14 removed, 15 hand). A u16 field across a halfword: old_agbcc computes in the
+       declared type's mode, and the original masks this in 16 bits; packed for the modern gcc that writes the offsets */
+    u16 zone:8 __attribute__((packed));
     u32 zone_index:8; /* index within the zone */
     u32 face_up:1;
     u32 defense_position:1;
