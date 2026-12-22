@@ -104,7 +104,7 @@ refuse to overwrite existing committed files without `--force`.
 | SJIS user-glyph table | committed | `src/data/sjis_ext.json` | — |
 | Roster names/bios/quotes | committed | `src/data/characters.json` | — |
 | Registries and metadata | committed | `src/data/*.jsonc` (locations, scenes, UI, screens, opcodes, flags, ...) | — |
-| Text-bearing JSON datasets (credits, debug_menu, demo_duels, exam, help_texts) | ROM-derived | *(nothing)* | `src/data/<name>.json` ← `export_<name>.py`; JP beside another base region: `src/data/regions/jp/<name>.json` (credits, demo_duels, help_texts; `gxda/regiondata.py`) |
+| Text-bearing JSON datasets (credits, debug_menu, demo_duels, exam, help_texts) | ROM-derived | *(nothing)* | `src/data/<name>.json` ← `export_<name>.py`; JP beside another base region: `src/data/regions/jp/<name>.json` (credits, demo_duels, exam, help_texts; `gxda/regiondata.py`) |
 | Event scripts (dialogue included) | ROM-derived | *(nothing)* | `src/data/events/*.evt` ← `export_events.py` |
 | Text pool | ROM-derived | `src/data/text_pool.jsonc` (committed config) | `src/data/text_pool.json` ← `export_text_pool.py` |
 | Shopkeeper art (body + face sheet, composed PNG + JSON) | ROM-derived | *(nothing)* | `src/png/shopkeepers/<key>.{png,json}` ← `export_shopkeepers.py` |

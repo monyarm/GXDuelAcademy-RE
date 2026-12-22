@@ -1,36 +1,33 @@
 #!/usr/bin/env python3
 """Generate exam_questions.S (file 0x1430BE0..0x14345A4: exam_offset_table + exam_data)
-from src/data/exam.json; record layout in export_exam.py; the JP branch uses the
-questions' `_jp` fields."""
+from src/data/exam.json; record layout in export_exam.py."""
 
-import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cdata, paths, strtab  # noqa: E402
+from gxda import asmout, cdata, paths, regiondata, strtab  # noqa: E402
 from gxda.events import enums  # noqa: E402
 
-from export_exam import OUT as JSON, TYPES  # noqa: E402
+import export_exam  # noqa: E402
+from export_exam import TYPES  # noqa: E402
 
 CODES = {name: code for code, name in TYPES.items() if code != 0x12}
 
 
-def build(exam: list, region: str) -> cdata.CData:
-    """The offset table and records; JP texts are the `_jp` fields where a question has them."""
+def build(region: str) -> cdata.CData:
+    """The offset table and records."""
+    exam = regiondata.load('exam', export_exam.extract, region)
     cards = enums()['card_ordinal'][1]
 
     def card(v):
         return cards[v] if isinstance(v, str) else v
-
-    def field(q, name):
-        return q.get(f'{name}_jp', q.get(name)) if region == 'jp' else q.get(name)
     data_cd = cdata.CData().label('exam_data')
     for i, q in enumerate(exam):
         lab = f'exam_q_{i}'
         card_answers = q['type'] == 'card'
-        question, answers = field(q, 'question'), field(q, 'answers') or []
+        question, answers = q.get('question'), q['answers']
         texts = ([] if question is None else [question]) + ([] if card_answers else answers)
         code = 0x12 if question is None else CODES[q['type']]
         strings = cdata.CData()
@@ -49,10 +46,8 @@ def build(exam: list, region: str) -> cdata.CData:
 
 
 def main() -> int:
-    with open(JSON, encoding='utf-8') as f:
-        exam = json.load(f)
     out = paths.generated('c_src/exam_questions.c')
-    asmout.write_file(out, cdata.render_regions(lambda region: build(exam, region), 'format_exam.py'))
+    asmout.write_file(out, cdata.render_regions(build, 'format_exam.py'))
     print(f'Generated {out}')
     return 0
 

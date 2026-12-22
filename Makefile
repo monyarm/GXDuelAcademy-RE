@@ -738,7 +738,10 @@ DATASET_STAMPS := $(JSON_DATASETS:%=$(STAMP_DIR)/format_%.stamp)
 DATASET_DIRS_tokens := $(PNG_DIR)/cards/tokens $(PNG_DIR)/card_thumbs/tokens
 $(foreach d,$(JSON_DATASETS),$(eval $(STAMP_DIR)/format_$(d).stamp: $(wildcard tools/gxda/$(d).py $(DATA_DIR)/regions/jp/$(d).json) \
   $(if $(DATASET_DIRS_$(d)),$(if $(shell find $(DATASET_DIRS_$(d)) -newer $(STAMP_DIR)/format_$(d).stamp 2>/dev/null | head -1),FORCE))))
-$(STAMP_DIR)/format_help_texts.stamp $(STAMP_DIR)/format_credits.stamp $(STAMP_DIR)/format_demo_duels.stamp: tools/gxda/regiondata.py $(wildcard $(ROM_jp))
+# Datasets with a JP copy of their own: it is extracted when the JP ROM is added later, too.
+JP_DATASETS := credits demo_duels exam help_texts
+$(JP_DATASETS:%=$(STAMP_DIR)/format_%.stamp): tools/gxda/regiondata.py
+$(foreach d,$(if $(filter-out jp,$(BASE_REGION)),$(if $(wildcard $(ROM_jp)),$(JP_DATASETS))),$(if $(wildcard $(DATA_DIR)/regions/jp/$(d).json),,$(eval $(STAMP_DIR)/format_$(d).stamp: FORCE)))
 $(STAMP_DIR)/format_demo_duels.stamp: $(CHARACTERS_JSON) $(CARD_JSON) tools/gxda/events.py
 $(STAMP_DIR)/format_exam.stamp: $(CARD_JSON) tools/gxda/events.py tools/gxda/strtab.py tools/gxda/cdata.py tools/gxda/textcodec.py
 $(EXAM_QUESTIONS_C): $(STAMP_DIR)/format_exam.stamp
