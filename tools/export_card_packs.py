@@ -17,7 +17,7 @@ ROM layout (byte-checked against roms/us.gba; bus addresses are
 Images drop blank (color 0) space on the right and bottom; the build pads
 it back (tools/pngpad.py).
 
-Slots 0..47 map in array order to src/data/shop.json packs and are
+Slots 0..47 are the packs of src/data/shop/ by "id" and are
 named after the slugified pack name; slot 48 is the generic pack-pile
 graphic used by the shop UI and is named '_extra'.
 

@@ -18,6 +18,7 @@ LINKER_SCRIPT = os.path.join(SRC_DIR, 'linker.ld')   # the ROM's objects in orde
 CARD_JSON = os.path.join(DATA_DIR, 'card.json')
 CHARACTERS_JSON = os.path.join(DATA_DIR, 'characters.json')
 SHOP_JSON = os.path.join(DATA_DIR, 'shop.json')
+SHOP_DIR = os.path.join(DATA_DIR, 'shop')      # one JSON per booster pack
 TYPES_JSON = os.path.join(DATA_DIR, 'races.csv')  # legacy pointer; see gxda.types
 TYPE_CSVS = ('races.csv', 'attributes.csv', 'categories.csv',
              'spelltrap_subtypes.csv')

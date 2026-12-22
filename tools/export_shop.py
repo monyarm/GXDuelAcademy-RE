@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Extract the full shop database from roms/us.gba into the committed source
-file src/data/shop.json.  Output: {"shopkeepers": [...], "packs": [...]};
-shopkeepers give each shopkeeper's art offset (body scene + face overlay,
-exported by tools/export_shopkeepers.py); packs use the historical schema: 48
-packs in display order with name, dorothy/sadie descriptions, rarity-tier card
-sections (passcodes), and the header-table metadata.  Edit freely (reset to
-vanilla with `make export-shop`, which passes --force).  This explicit reset
-tool refuses to overwrite an existing shop.json unless --force is passed.
+"""Extract the shop database into the committed source files
+src/data/shop/<pack slug>.json, one per booster pack: "id" (display order, also
+the ROM order), name, dorothy/sadie descriptions, rarity-tier card sections
+(passcodes) and the header-table metadata, with the JP texts as name_jp /
+descriptions_jp when roms/jp.gba is present; and the shopkeepers' art offsets
+(body scene + face overlay, exported by tools/export_shopkeepers.py) into
+src/data/shop.json, keeping its other keys.  Edit freely (reset to vanilla with
+`make export-shop`, which passes --force); without --force existing files are
+never overwritten.
 
 ROM layout (see RE/research/shop_pack_data.md and format_shop.py):
   0x14EDD78            shop strings region (name, dorothy, sadie per pack,
@@ -18,8 +19,8 @@ ROM layout (see RE/research/shop_pack_data.md and format_shop.py):
                         price_dp; restock_quantity; unlock_code;
                         initial_stock; 0}
 
-With --verify, compares against a reference JSON (the pre-extraction
-src/data/shop.json snapshot), filling the "No message" defaults.
+With --verify <ref>, compares against a reference JSON (a list of packs or
+{"packs": [...]}), filling the "No message" defaults.
 """
 
 import json
@@ -28,7 +29,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from gxda import paths, rom, textcodec  # noqa: E402
+from gxda import paths, rom, shop, textcodec  # noqa: E402
 
 JP_STRINGS_OFF = 0x15200A0
 
@@ -126,59 +127,35 @@ def extract() -> list:
 
 
 
-def extract_region(region: str) -> dict:
-    assert region == 'jp'
-    jp = open(os.path.join(paths.ROMS_DIR, 'jp.gba'), 'rb').read()
+def merge_jp(packs: list) -> None:
+    """Add the JP ROM's texts where they differ; without a JP ROM keep the ones already in shop/."""
+    path = os.path.join(paths.ROMS_DIR, 'jp.gba')
+    if not os.path.exists(path):
+        old = {p['name']: p for p in shop.packs()} if os.path.isdir(paths.SHOP_DIR) else {}
+        for p in packs:
+            p.update({k: v for k, v in old.get(p['name'], {}).items() if k.endswith('_jp')})
+        return
+    with open(path, 'rb') as f:
+        jp = f.read()
     pos = JP_STRINGS_OFF
-    packs = []
-    for _ in range(NUM_PACKS):
-        vals = []
-        for _k in range(3):
+    for p in packs:
+        texts = []
+        for _ in range(3):
             end = jp.index(0, pos)
-            vals.append(textcodec.decode_glyphs(jp[pos:end]))
-            pos = end + 1
-            if pos & 1:
-                pos += 1
-        packs.append({'name': vals[0], 'descriptions': {'dorothy': vals[1], 'sadie': vals[2]}})
-    return {'shopkeepers': SHOPKEEPERS, 'packs': packs}
+            texts.append(textcodec.decode_glyphs(jp[pos:end]))
+            pos = end + 1 + (end + 1) % 2       # strings are 2-byte aligned
+        if texts[0] != p['name']:
+            p['name_jp'] = texts[0]
+        descs = {who: t for who, t in zip(('dorothy', 'sadie'), texts[1:])
+                 if t not in ('', DEFAULT_DESC, p.get('descriptions', {}).get(who))}
+        if descs:
+            p['descriptions_jp'] = descs
+
 
 def main() -> int:
-    if '--region' in sys.argv:
-        region = sys.argv[sys.argv.index('--region') + 1]
-        if region != 'jp':
-            if os.path.exists(paths.SHOP_JSON) and '--force' in sys.argv:
-                packs = extract()
-                with open(paths.SHOP_JSON, 'w', encoding='utf-8') as f:
-                    json.dump({'shopkeepers': SHOPKEEPERS, 'packs': packs}, f, ensure_ascii=False, indent=2)
-                    f.write('\n')
-                print(f'Extracted {len(packs)} {region} packs -> {paths.SHOP_JSON}')
-            return 0
-        if os.path.exists(paths.SHOP_JSON) and '--force' in sys.argv:
-            with open(paths.SHOP_JSON, encoding='utf-8') as f:
-                base = json.load(f)
-            jp = extract_region(region)
-            assert len(base['packs']) == len(jp['packs'])
-            for bp, jpp in zip(base['packs'], jp['packs']):
-                if jpp['name'] != bp['name']:
-                    bp['name_jp'] = jpp['name']
-                # reset previous JP overrides before writing the current extraction
-                bp.pop('descriptions_jp', None)
-                bd = bp.get('descriptions', {})
-                patch = {}
-                for who in ('dorothy', 'sadie'):
-                    val = jpp.get('descriptions', {}).get(who, '')
-                    if val and val != bd.get(who) and val != 'No message':
-                        patch[who] = val
-                if patch:
-                    bp['descriptions_jp'] = patch
-            with open(paths.SHOP_JSON, 'w', encoding='utf-8') as f:
-                json.dump(base, f, ensure_ascii=False, indent=2)
-                f.write('\n')
-            print(f'Merged {region} strings into {paths.SHOP_JSON}')
-        return 0
-    out_path = paths.SHOP_JSON
     if len(sys.argv) > 2 and sys.argv[1] == '--verify':
         packs = extract()
+        merge_jp(packs)
         with open(sys.argv[2], encoding='utf-8') as f:
             ref = json.load(f)
         ref = ref['packs'] if isinstance(ref, dict) else ref
@@ -203,16 +180,19 @@ def main() -> int:
         print(f'verified: all {len(packs)} packs match reference')
         return 0
 
-    if os.path.exists(out_path) and '--force' not in sys.argv:
-        print('refusing to overwrite committed shop.json '
+    if (os.path.exists(paths.SHOP_JSON) or os.path.isdir(paths.SHOP_DIR)) and '--force' not in sys.argv:
+        print('refusing to overwrite the committed shop data '
               '(use `make export-shop` or --force)', file=sys.stderr)
         return 1
     packs = extract()
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, 'w', encoding='utf-8') as f:
-        json.dump({'shopkeepers': SHOPKEEPERS, 'packs': packs}, f, ensure_ascii=False, indent=2)
+    merge_jp(packs)
+    shop.save_packs(packs)
+    data = shop.load() if os.path.exists(paths.SHOP_JSON) else {}
+    data['shopkeepers'] = SHOPKEEPERS
+    with open(paths.SHOP_JSON, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
         f.write('\n')
-    print(f'Extracted {len(packs)} packs -> {out_path}')
+    print(f'Extracted {len(packs)} packs -> {paths.SHOP_DIR}')
     return 0
 
 

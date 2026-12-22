@@ -9,7 +9,7 @@
 // left out when 1 (last param), "len" = number of params after it (not
 // written).  Enum types: "character"
 // (characters.json index), "room" (locations.jsonc order), "pack"
-// (shop.json order), "music" (song_NN), "sound" (sfx_NN), "flag" (flags.jsonc
+// (shop/*.json "id"), "music" (song_NN), "sound" (sfx_NN), "flag" (flags.jsonc
 // names, else a number), "card" (card
 // number), "card_ordinal" (cards and tokens), "card_signed" (+card / -card).  A "?" in a name marks a guess.
 // A packed param is {"pack": [[type, low bit, bits, stored offset?], ...]}:

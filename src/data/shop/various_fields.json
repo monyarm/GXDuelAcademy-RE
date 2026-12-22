@@ -1,0 +1,47 @@
+{
+  "id": 13,
+  "name": "Various Fields",
+  "price_dp": 150,
+  "cards_per_pack": 3,
+  "restock_quantity": 20,
+  "unlock_code": 1,
+  "initial_stock": 8,
+  "sections": [
+    [
+      "87430998",
+      "23424603",
+      "50913601",
+      "86318356",
+      "22702055",
+      "59197169",
+      "81380218",
+      "56594520",
+      "82999629",
+      "19384334",
+      "45778932",
+      "81777047",
+      "18161786",
+      "17214465",
+      "33550694",
+      "73628505"
+    ],
+    null,
+    [
+      "295517",
+      "75782277",
+      "63035430"
+    ],
+    [
+      "56433456"
+    ]
+  ],
+  "descriptions": {
+    "dorothy": "I heard this one has Field Spell Cards.",
+    "sadie": "♪Get this pack if you want Field Spell Cards."
+  },
+  "name_jp": "フィールドチェンジ",
+  "descriptions_jp": {
+    "dorothy": "フィールド魔法が入ってるらしいよ。",
+    "sadie": "フィールド魔法カードを集めるならこのパックです〜♪"
+  }
+}

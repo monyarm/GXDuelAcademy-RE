@@ -1,6 +1,6 @@
 #!/usr/bin/env encoding=utf-8
 """
-Generates tmp/generated/shop_strings.S from src/data/shop.json.
+Generates tmp/generated/shop_strings.S from src/data/shop/*.json.
 
 Converts strings to Shift-JIS bytes and emits them sequentially as explicit bytes.
 """
@@ -8,13 +8,12 @@ Converts strings to Shift-JIS bytes and emits them sequentially as explicit byte
 import json
 import os
 
-from gxda import asmout, cdata, paths
+from gxda import asmout, cdata, paths, shop as shop_db
 from gxda.slug import unique_slugs
 from gxda import textcodec
 from gxda.textcodec import encode as sjis_encode
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOP_JSON     = paths.SHOP_JSON
 GENERATED_DIR = paths.GENERATED_DIR
 STRINGS_OUT   = paths.generated('c_src/shop_strings.c')
 PACK_DATA_OUT = paths.generated('c_src/pack_data.c')
@@ -158,8 +157,6 @@ def _pack_bins(subdir: str, stem: str) -> tuple[bytes, bytes]:
 def write_pack_art(packs: list, out_path: str) -> None:
     """Emit the booster-pack art region (pointer table, bitmaps, palettes)
     as C data from the derived bins under tmp/gfx/packs/."""
-    from gxda import shop as shop_db
-
     stems = shop_db.pack_art_stems(packs)
     cd = cdata.CData()
     labels = [f'pack_bmp_{stem}' for stem in stems]
@@ -177,8 +174,6 @@ def write_pack_art(packs: list, out_path: str) -> None:
 def write_pack_art_small(packs: list, out_path: str) -> None:
     """Emit the small pack images (pack piles): pointer table, bitmaps and
     palettes as C data from tmp/gfx/packs/small/."""
-    from gxda import shop as shop_db
-
     stems = shop_db.pack_art_stems(packs)
     cd = cdata.CData()
     labels = [f'pack_small_bmp_{stem}' for stem in stems]
@@ -194,8 +189,7 @@ def write_pack_art_small(packs: list, out_path: str) -> None:
 
 
 def main():
-    with open(SHOP_JSON, 'r', encoding='utf-8') as f:
-        packs = json.load(f)['packs']
+    packs = shop_db.packs()
 
     slugs = _make_slugs(packs)
     os.makedirs(GENERATED_DIR, exist_ok=True)

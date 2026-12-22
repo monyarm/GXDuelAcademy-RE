@@ -107,6 +107,7 @@ AI_GROUPS_PRE_S  := $(GENERATED_ASM_DIR)/c/ai_groups_pre.s
 AI_GROUPS_POST_S := $(GENERATED_ASM_DIR)/c/ai_groups_post.s
 FORMAT_DECKS     := tools/format_decks.py
 SHOP_JSON       := $(DATA_DIR)/shop.json
+SHOP_PACKS      := $(wildcard $(DATA_DIR)/shop/*.json)
 SHOP_STRINGS_C  := $(GENERATED_ASM_DIR)/c_src/shop_strings.c
 SHOP_STRINGS_S  := $(GENERATED_ASM_DIR)/c/shop_strings.s
 PACK_DATA_C     := $(GENERATED_ASM_DIR)/c_src/pack_data.c
@@ -298,12 +299,12 @@ $(GFX_DIR)/card_thumbs/%.8bpp $(GFX_DIR)/card_thumbs/%.gbapal &: \
 	tools/pngtobin "$<" 8 32 "$(GFX_DIR)/card_thumbs/$*"
 
 # Booster-pack art: extracted PNGs named after the
-# slugified pack names from shop.json (see tools/export_card_packs.py).
-ifneq ($(wildcard $(SHOP_JSON)),)
+# slugified pack names from src/data/shop/ (see tools/export_card_packs.py).
+ifneq ($(SHOP_PACKS),)
 PACK_ART_STEMS := $(shell python3 -c 'import sys; sys.path.insert(0, "tools"); from gxda import shop as s; print(" ".join(s.pack_art_stems(s.packs())))')
 endif
 
-$(STAMP_DIR)/export_card_packs.stamp: tools/export_card_packs.py $(SHOP_JSON) $(ORIG_ROM)
+$(STAMP_DIR)/export_card_packs.stamp: tools/export_card_packs.py $(SHOP_PACKS) $(ORIG_ROM)
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/export_card_packs.py
 	@touch $@
@@ -536,7 +537,7 @@ $(STAMP_DIR)/format_sound.stamp: tools/format_sound.py tools/gxda/sound.py tools
 	python3 tools/format_sound.py
 	@touch $@
 
-$(STAMP_DIR)/format_shop.stamp: $(PACK_ART_BINS) $(SHOP_JSON) $(FORMAT_SHOP) $(CARD_JSON) tools/gxda/cdata.py tools/gxda/textcodec.py $(STAMP_DIR)/format_cards.stamp
+$(STAMP_DIR)/format_shop.stamp: $(PACK_ART_BINS) $(SHOP_PACKS) $(FORMAT_SHOP) $(CARD_JSON) tools/gxda/cdata.py tools/gxda/textcodec.py $(STAMP_DIR)/format_cards.stamp
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_SHOP)
 	@touch $@
@@ -814,7 +815,7 @@ CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
 # Pattern-rule prerequisites expand at parse time, before these header lists
 # are defined, so attach them explicitly here (fresh-clone C builds).
 $(C_S_FILES): | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
-$(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/events.py $(CHARACTERS_JSON) $(SHOP_JSON) $(CARD_JSON) \
+$(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/events.py $(CHARACTERS_JSON) $(SHOP_PACKS) $(CARD_JSON) \
                                  $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
 	python3 tools/format_enums.py

@@ -63,7 +63,7 @@ travels in a private `gXPh` PNG chunk, written only when some palette entry has 
 | --- | --- | --- | --- |
 | Cards (names EN/JP, texts, stats) | `src/data/card.json` (committed) | JSON | text editor |
 | Card types, attributes, categories | `src/data/*.csv` (committed) | CSV | spreadsheet / text editor |
-| Shop, booster packs, shopkeepers | `src/data/shop.json` (committed) | JSON | text editor |
+| Shop, booster packs, shopkeepers | `src/data/shop.json`, `src/data/shop/*.json` (committed) | JSON | text editor |
 | Character names | `src/data/characters.json` (committed) | JSON | text editor |
 | CPU decks and starter decks | `src/data/decks/` (committed) | YDK, with `#` comment lines for what YDK cannot hold | any YDK deck editor (keep the comments) |
 | AI card lists | `src/data/ai_groups/*.json` (committed) | JSON | text editor |

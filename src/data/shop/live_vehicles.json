@@ -1,0 +1,39 @@
+{
+  "id": 34,
+  "name": "Live Vehicles",
+  "price_dp": 400,
+  "cards_per_pack": 3,
+  "restock_quantity": 20,
+  "unlock_code": 2,
+  "initial_stock": 20,
+  "sections": [
+    [
+      "24094653",
+      "23171610",
+      "45945685",
+      "71930383",
+      "18325492",
+      "44729197",
+      "71218746",
+      "5368615"
+    ],
+    null,
+    [
+      "30683373",
+      "7602840"
+    ],
+    [
+      "32752319"
+    ],
+    [
+      "37630732"
+    ]
+  ],
+  "descriptions": {
+    "sadie": "♪This pack contains $p02's cards!"
+  },
+  "name_jp": "生命ある乗り物",
+  "descriptions_jp": {
+    "sadie": "$p02クンが使うカードが入っているらしいですよ〜♪"
+  }
+}

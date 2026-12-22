@@ -25,7 +25,7 @@ unrelated data. The LUT address came from the pinned yugiohgx-da repo registry
 (`repos/yugiohgx-da/src/ygogxda/registry.py`, commit `4c594e5`); everything
 else was located and verified independently in this session.
 
-This data is now generated: `src/data/shop.json` holds per-pack prices,
+This data is now generated: `src/data/shop/*.json` holds per-pack prices,
 quantities, unlock codes and rarity-tiered passcode lists; each pack's two
 description strings are attributed to the shopkeepers who say them
 (`descriptions.dorothy` = slot 0, `descriptions.sadie` = slot 1 —
@@ -57,7 +57,7 @@ Max ordinal observed: 6467 ("Elemental Hero Shining Flare Wingman").
 ───────────────────────────────────────────────────────────
 File offset `0x17F2844` (immediately after the card data), 48 records,
 16 bytes each, one per pack **in shop display order** (= order of
-`src/data/shop.json`; Basic 1-A .. Spellcaster's Dance, then Dorothy's Gift):
+`src/data/shop/*.json` by `id`; Basic 1-A .. Spellcaster's Dance, then Dorothy's Gift):
 
     struct pack_header {
         u16 blob_offset;    // byte offset from 0x097F0000 to this pack's
@@ -125,7 +125,7 @@ plus ROM-name duplicates like the two "Luster Dragon" entries, disambiguated
 by passcode: 662 = Luster Dragon #2 (2400 ATK), 779 = Luster Dragon (1900)).
 
 Final proof: the generator reproduces file range `0x17F0DCC..0x17F2B44`
-byte-for-byte from `src/data/shop.json` alone; `make verify` passes.
+byte-for-byte from `src/data/shop/*.json` alone; `make verify` passes.
 
 ───────────────────────────────────────────────────────────
 4. DOROTHY'S GIFT (special pack)
@@ -176,7 +176,7 @@ via the LUT and adds the rarity-section directory + central header table.
   wiki/ascending/descending), nor as bitmaps over card numbers or display-sort
   positions, nor as {id, rarity} interleaved records, nor in display-order ID
   space.
-- Prices are NOT a plain array anywhere in shop.json order; they live inside
+- Prices are NOT a plain array anywhere in pack order; they live inside
   the interleaved pack headers (§2).
 - The Data Crystal WE pack addresses are file offsets; treating them as bus
   addresses gives Thumb code.

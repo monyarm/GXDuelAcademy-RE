@@ -64,7 +64,7 @@ def enums() -> dict:
     out |= {
         'character': make((i, c.get('en_short') or c.get('en')) for i, c in enumerate(characters.load())),
         'room': make((r['code'], r['display_name']) for r in locations.load()),
-        'pack': make(enumerate(p['name'] for p in shop.load()['packs'])),
+        'pack': make(enumerate(p['name'] for p in shop.packs())),
         'card': make((i + 1, c['name']) for i, c in enumerate(card_list)),
         'card_ordinal': make([(c['ordinal'], c['name']) for c in card_list]
                              + [(t['ordinal'], t['name'] or f"token_{t['ordinal']}") for t in tokens.load()]),

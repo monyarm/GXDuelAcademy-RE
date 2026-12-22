@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """C enums for the game's id spaces, from the registries the event scripts use
-(gxda.events.enums(): locations.jsonc, characters.json, shop.json, the sound index tables,
+(gxda.events.enums(): locations.jsonc, characters.json, shop/*.json, the sound index tables,
 event_opcodes.jsonc).  One generated header each in tmp/generated/include/ (on the C include
 path; ROM-derived names, so not committed):
 
   rooms.h       enum Room (ROOM_<LOCATION>, locations.jsonc order), enum Period (PERIOD_*)
   characters.h  enum Character (CHARACTER_*, characters.json index)
-  packs.h       enum Pack (PACK_*, shop.json order)
+  packs.h       enum Pack (PACK_*, pack "id" order)
   audio_ids.h   enum Music (MUSIC_*: the music index table, song_NN = src/audio/music/song_NN.mid)
                 and enum Sound (SOUND_*: the sound-effect index table, sfx_NN)
 

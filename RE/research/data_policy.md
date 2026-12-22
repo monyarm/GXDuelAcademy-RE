@@ -65,7 +65,7 @@ run on the normal build path:
 | `make export-data` | all committed data below, sequentially |
 | `make export-types` | `src/data/*.csv` type registries |
 | `make export-cards` | `src/data/card.json`, `cut_cards.json` |
-| `make export-shop` | `src/data/shop.json` |
+| `make export-shop` | `src/data/shop.json`, `src/data/shop/*.json` |
 | `make export-datasets` | committed small JSON datasets |
 | `make export-ai-groups` | `src/data/ai_groups/*.json` |
 | `make export-starter-decks` | `src/data/decks/starter/*.ydk` |
@@ -93,7 +93,7 @@ refuse to overwrite existing committed files without `--force`.
 |---|---|---|---|
 | Card names/descriptions/passcodes/ordinals/stats | committed | `src/data/card.json` | `export_cards.py` (reset only) |
 | Per-card rule tables (fusions, rituals, unions, AI bank, ...) | committed | `card.json` properties, `cut_cards.json` | `export_cards.py` / `format_card_tables.py` (reset only) |
-| Booster-pack blob incl. pack names/descriptions, shopkeeper art offsets | committed | `src/data/shop.json` ({shopkeepers, packs}) | `export_shop.py` (reset only) |
+| Booster-pack blob incl. pack names/descriptions, shopkeeper art offsets | committed | `src/data/shop/<pack>.json`, `src/data/shop.json` (shopkeepers) | `export_shop.py` (reset only) |
 | Type registries (races/attributes/categories/subtypes) | committed | `src/data/*.csv` | `export_type_names.py` (reset only) |
 | AI card lists | committed | `src/data/ai_groups/*.json` | `export_ai_groups.py` (reset only) |
 | CPU decks / pools / story decks / starter decks | committed | `src/data/decks/**/*.ydk` | starter decks: `export_starter_decks.py` (reset only) |

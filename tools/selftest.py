@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Unit selftests for the tools/gxda library. Run: make check-tools"""
 
+import json
 import os
 import sys
 import tempfile
@@ -8,7 +9,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import archetypes, card_tables, cards, cdata, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, slug, sprites, textcodec  # noqa: E402
+from gxda import archetypes, card_tables, cards, cdata, jsonc, ldlayout, ldruns, levers, locations, paths, pngio, regions, rom, shop, slug, sprites, textcodec  # noqa: E402
 from gxda.textcodec import EncodeError  # noqa: E402
 import preprocessor  # noqa: E402
 
@@ -113,6 +114,23 @@ class TestSlug(unittest.TestCase):
 
     def test_unique_slugs_empty_prefix(self):
         self.assertEqual(slug.unique_slugs(['Jaden'], prefix='')[0], 'jaden')
+
+
+class TestShopPacks(unittest.TestCase):
+    def test_ids_and_file_names(self):
+        packs = shop.packs()
+        with tempfile.TemporaryDirectory() as d:
+            def write(name, pack):
+                with open(os.path.join(d, name), 'w', encoding='utf-8') as f:
+                    json.dump(pack, f)
+            for p in packs:
+                write(os.path.basename(shop.pack_path(p)), p)
+            self.assertEqual(shop.packs(d), packs)
+            first = os.path.basename(shop.pack_path(packs[0]))
+            write(first, {**packs[0], 'id': 1})             # an id given twice
+            self.assertRaises(AssertionError, shop.packs, d)
+            write(first, {**packs[0], 'name': 'Other'})     # the name of another file
+            self.assertRaises(AssertionError, shop.packs, d)
 
 
 class TestJsonc(unittest.TestCase):
