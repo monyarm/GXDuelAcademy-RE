@@ -1,0 +1,28 @@
+#include "global.h"
+#include "card_ids.h"
+#include "game/card.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+
+s32 ConditionCathedralOfNobles(struct CardEffectArgs *args, u32 a1) {
+    s32 found, i;
+    if (args->sub_event != 6) return 1;
+    if (!ConditionSendToGraveyard(args, a1)) return 0;
+    if (LOCATION_SLOT(LOCATION_CARD(args->location).zone) != ZONE_SPELL_TRAP) return 0;
+    if (!LOCATION_CARD(args->location).face_up) return 0;
+    if (!(u16)TestCardFlagAt(args->location, CARD_FLAG_UNK_32)) return 0;
+    if (!ConditionCanActivate(args, a1)) return 0;
+    found = 0;
+    for (i = 0; i < 5 && !found; i++) {
+        u32 location = DUEL_FIELD->select.field[args->player][i];
+        if (location != LOCATION_NONE && !IS_TOKEN_SLOT(LOCATION_SLOT(location))) {
+            switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
+                case CARD_MYSTICAL_BEAST_SERKET:
+                    if ((u16)F_08010814(location, 3, args->location)) found = 1;
+            }
+        }
+    }
+    if (!found) return 0;
+    return (u16)ConditionDeckHasMatch(args, a1);
+}
