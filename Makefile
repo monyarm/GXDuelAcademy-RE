@@ -1181,6 +1181,8 @@ $(ROM_OBJS:.o=.d): ;
 # gitignored tools/gba-tools (git clone https://github.com/devkitPro/gba-tools).
 GBAFIX := tools/gba-tools/gbafix
 GBAFIX_FLAGS := -tYUGIOHGXDA -cBYGE -mA4 -r0
+tools/pngtobin: tools/pngtobin.nim
+	nim c -d:release --hints:off --nimcache:tmp/nimcache -o:$@ $<
 $(GBAFIX): tools/gba-tools/src/gbafix.c
 	cc -O2 -o $@ $<
 tools/gba-tools/src/gbafix.c:
