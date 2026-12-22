@@ -27,25 +27,13 @@ def event_texts(region: str = 'us') -> dict:
 
 
 def build(region: str) -> cdata.CData:
-    import format_characters
-    import format_location_titles
     path = textpool.JSON_JP if region == 'jp' else textpool.JSON
     with open(path, encoding='utf-8') as f:
         pool = json.load(f)
     assert len(pool) == textpool.COUNT, f'{path}: {len(pool)} ids, expected {textpool.COUNT}'
     texts, incs = event_texts(region), textpool.includes()
-    with open(os.path.join(paths.DATA_DIR, 'characters.json'), encoding='utf-8') as f:
-        characters = json.load(f)
-    builders = {
-        'location_titles.S': lambda: format_location_titles.title_cdata(region),
-        'roster_en_duel_replies.S': lambda: format_characters.duel_replies_cdata(characters, region)[0],
-    }
-    inc_data, inc_labels = {}, {}
-    for owner in sorted(set(incs.values())):
-        assert owner in builders, f'no C data builder for text pool include {owner}'
-        cd = builders[owner]()
-        inc_data[owner] = cd
-        inc_labels[owner] = cd.label_names()
+    inc_data = textpool.include_data(region)
+    inc_labels = {owner: inc_data[owner].label_names() for owner in incs.values()}
     master = cdata.CData().label('EVENT_DATA')
     labels = []
     current = None

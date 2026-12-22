@@ -11,8 +11,8 @@ ROM-derived) for the rest: a list by id of text (a list of lines when it
 holds "#n"), null = same string as the previous id, or {"owner": ...}."""
 
 import functools
+import json
 import os
-import re
 import struct
 
 from gxda import jsonc, paths, rom, textcodec
@@ -48,7 +48,13 @@ def includes() -> dict:
     return {int(k): v for k, v in jsonc.load_jsonc(REGISTRY)['includes'].items()}
 
 
-def include_labels(name: str) -> list[str]:
-    """Labels of a generated include, one per string, in order."""
-    with open(paths.generated(name), encoding='utf-8') as f:
-        return re.findall(r'^([A-Za-z_]\w*):', f.read(), re.M)
+def include_data(region: str) -> dict:
+    """include name -> CData of the strings another generator owns, one label per string."""
+    import format_characters
+    import format_location_titles
+    with open(os.path.join(paths.DATA_DIR, 'characters.json'), encoding='utf-8') as f:
+        characters = json.load(f)
+    return {
+        'location_titles.S': format_location_titles.title_cdata(region),
+        'roster_en_duel_replies.S': format_characters.duel_replies_cdata(characters, region)[0],
+    }

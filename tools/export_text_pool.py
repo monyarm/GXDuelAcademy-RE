@@ -21,9 +21,9 @@ def owners(region: str = 'us') -> dict:
             for t, v in zip(events._types(spec.get((imm, op), {}), len(params)), params):
                 if t == 'text' and 0 < v < textpool.COUNT:
                     out[v] = 'events'
-    offs = textpool.offsets(region)
+    offs, data = textpool.offsets(region), textpool.include_data(region)
     for first, name in textpool.includes().items():
-        n, i = len(textpool.include_labels(name)), first
+        n, i = len(data[name].label_names()), first
         while n:
             out[i] = name
             i += 1
