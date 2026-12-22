@@ -33,14 +33,26 @@ F_08096FB0:
     movs	r1, #2
     bl	F_080DEE70
     ldr	r2, =TextState
+.ifdef REGION_JP
+    ldr	r0, =SaveData
+    movs	r1, #7
+    ldrb	r0, [r0, #0]
+    and	r1, r0
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
     eor	r1, r0
+.endif
     neg	r1, r1
     lsr	r1, r1, #31
+.ifdef REGION_JP
+    movs	r0, #2
+    neg	r0, r0
+.else
     sub	r0, #76
+.endif
     ldrb	r3, [r2, #8]
     and	r0, r3
     orr	r0, r1
@@ -76,7 +88,6 @@ F_08096FB0:
     add	r3, r5, #0
     bl	F_080E03B8
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     movs	r6, #1
@@ -110,7 +121,6 @@ F_08096FB0:
     add	r5, #1
     add	r7, #1
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     ldrb	r1, [r5, #0]
@@ -147,5 +157,4 @@ F_08096FB0:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -2,6 +2,15 @@
 .thumb
 F_080A99A8:
     push	{r4, r5, r6, lr}
+.ifdef REGION_JP
+    ldr	r1, =SysState
+    movs	r0, #164
+    lsl	r0, r0, #1
+    add	r1, r1, r0
+    movs	r0, #64
+    ldrh	r1, [r1, #0]
+    and	r0, r1
+.else
     movs	r1, #0
     ldr	r0, =SysState
     movs	r2, #164
@@ -60,6 +69,7 @@ F_080A99A8:
     movs	r0, #64
     ldrh	r6, [r6, #0]
     and	r0, r6
+.endif
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r1, =ScreenWork
@@ -77,11 +87,15 @@ F_080A99A8:
     bhi	.L_skip_7
     movs	r0, #13
     neg	r0, r0
+.ifdef REGION_JP
+    ldrb	r1, [r3, #0]
+    and	r0, r1
+.else
     ldrb	r2, [r3, #0]
     and	r0, r2
+.endif
     movs	r1, #4
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     movs	r0, #13
@@ -94,8 +108,13 @@ F_080A99A8:
     strb	r0, [r3, #0]
     movs	r0, #16
     neg	r0, r0
+.ifdef REGION_JP
+    ldrb	r1, [r3, #2]
+    and	r0, r1
+.else
     ldrb	r2, [r3, #2]
     and	r0, r2
+.endif
     movs	r1, #3
     orr	r0, r1
     strb	r0, [r3, #2]
@@ -145,7 +164,6 @@ F_080A99A8:
     orr	r1, r0
     strh	r1, [r3, #20]
     b	.L_skip_11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
     ldrb	r1, [r3, #20]
@@ -155,8 +173,13 @@ F_080A99A8:
     bhi	.L_skip_12
     movs	r0, #13
     neg	r0, r0
+.ifdef REGION_JP
+    ldrb	r1, [r3, #0]
+    and	r0, r1
+.else
     ldrb	r2, [r3, #0]
     and	r0, r2
+.endif
     movs	r1, #4
     b	.L_skip_13
 .L_skip_12:
@@ -170,8 +193,13 @@ F_080A99A8:
     strb	r0, [r3, #0]
     movs	r0, #16
     neg	r0, r0
+.ifdef REGION_JP
+    ldrb	r1, [r3, #2]
+    and	r0, r1
+.else
     ldrb	r2, [r3, #2]
     and	r0, r2
+.endif
     movs	r1, #3
     orr	r0, r1
     strb	r0, [r3, #2]
@@ -184,6 +212,59 @@ F_080A99A8:
     movs	r0, #0
     bl	PlaySfx
 .L_skip_4:
+.ifdef REGION_JP
+    ldr	r0, =SysState
+    movs	r1, #164
+    lsl	r1, r1, #1
+    add	r6, r0, r1
+    movs	r0, #32
+    ldrh	r1, [r6, #0]
+    and	r0, r1
+    cmp	r0, #0
+    beq	.L_jp
+    ldr	r5, =ScreenWork
+    ldrb	r4, [r5, #20]
+    lsl	r0, r4, #26
+    lsr	r0, r0, #26
+    add	r0, #25
+    movs	r1, #26
+    bl	__modsi3
+    movs	r1, #63
+    and	r0, r1
+    movs	r1, #64
+    neg	r1, r1
+    and	r1, r4
+    orr	r1, r0
+    strb	r1, [r5, #20]
+    movs	r0, #0
+    bl	PlaySfx
+.L_jp:
+    movs	r0, #16
+    ldrh	r1, [r6, #0]
+    and	r0, r1
+    cmp	r0, #0
+    beq	.L_jp_2
+    ldr	r5, =ScreenWork
+    ldrb	r4, [r5, #20]
+    lsl	r0, r4, #26
+    lsr	r0, r0, #26
+    add	r0, #1
+    movs	r1, #26
+    bl	__modsi3
+    movs	r1, #63
+    and	r0, r1
+    movs	r1, #64
+    neg	r1, r1
+    and	r1, r4
+    orr	r1, r0
+    strb	r1, [r5, #20]
+    movs	r0, #0
+    bl	PlaySfx
+.L_jp_2:
+    movs	r0, #1
+    ldrh	r6, [r6, #0]
+    and	r0, r6
+.else
     ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1
@@ -191,6 +272,7 @@ F_080A99A8:
     movs	r0, #1
     ldrh	r1, [r1, #0]
     and	r0, r1
+.endif
     cmp	r0, #0
     beq	.L_skip_14
     bl	F_080A97F8
@@ -222,5 +304,4 @@ F_080A99A8:
     pop	{r4, r5, r6}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -35,11 +35,13 @@ F_080A68C4:
 .L_skip_3:
     movs	r7, #0
 .L_loop:
+.ifndef REGION_JP
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip_4
+.endif
     ldr	r1, =SaveData
     movs	r0, #1
     ldrb	r1, [r1, #1]
@@ -69,7 +71,11 @@ F_080A68C4:
     add	r0, r0, r7
     ldrh	r0, [r0, #0]
     bl	CardIdToNumber
+.ifdef REGION_JP
+    ldr	r1, =card_name_offsets
+.else
     ldr	r1, =card_name_offsets - 0x4
+.endif
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1
@@ -99,7 +105,6 @@ F_080A68C4:
     ldr	r1, =str_equals_unknown
     bl	StrCat
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     add	r0, r4, #0
@@ -118,7 +123,6 @@ F_080A68C4:
     cmp	r6, r0
     bcc	.L_loop
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     ldr	r1, =str_quote
@@ -134,7 +138,11 @@ F_080A68C4:
     ldrh	r0, [r0, #0]
     cmp	r6, r0
     bcs	.L_return
+.ifdef REGION_JP
+    ldr	r7, =card_name_offsets
+.else
     ldr	r7, =card_name_offsets - 0x4
+.endif
 .L_loop_2:
     lsl	r1, r6, #1
     ldr	r2, =0x0000025A

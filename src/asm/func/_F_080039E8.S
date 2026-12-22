@@ -100,10 +100,18 @@ F_080039E8:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_9
+.ifdef REGION_JP
+    ldr	r1, =SaveData
+    movs	r0, #7
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
+.endif
     bne	.L_skip_9
     ldrb	r2, [r4, #0]
     lsl	r0, r2, #31
@@ -122,5 +130,4 @@ F_080039E8:
     pop	{r4}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

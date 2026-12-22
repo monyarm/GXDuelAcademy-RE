@@ -21,7 +21,6 @@ F_0800C090:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case_67
@@ -96,7 +95,6 @@ F_0800C090:
     cmp	r1, #1
     beq	.L_skip_6
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     ldr	r0, =DuelState
@@ -151,7 +149,11 @@ F_0800C090:
     ldr	r1, =str_you_go_first
     cmp	r0, #0
     beq	.L_skip_10
+.ifdef REGION_JP
+    add	r1, #20
+.else
     add	r1, #14
+.endif
 .L_skip_10:
     add	r0, r1, #0
     movs	r1, #0
@@ -181,7 +183,6 @@ F_0800C090:
     add	r0, #1
     strb	r0, [r1, #0]
     bl	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     ldrb	r2, [r6, #1]
@@ -225,7 +226,6 @@ F_0800C090:
     bl	.L_F_0800DAFE
 .L_skip_13:
     bl	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_7:
     ldr	r0, =DuelSettings
@@ -363,7 +363,6 @@ F_0800C090:
     add	r0, #1
     strb	r0, [r6, #0]
     bl	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_11:
     ldrb	r3, [r6, #2]
@@ -390,7 +389,11 @@ F_0800C090:
 .L_skip_22:
     ldr	r0, =str_opponent_is_processing
     add	r1, r0, #0
+.ifdef REGION_JP
+    sub	r1, #36
+.else
     sub	r1, #40
+.endif
     add	r2, r0, #0
     sub	r2, #30
     bl	F_0809BBD4
@@ -399,9 +402,15 @@ F_0800C090:
 .L_skip_23:
     ldr	r0, =str_select_to_go_first_or_second
     add	r1, r0, #0
+.ifdef REGION_JP
+    add	r1, #28
+    add	r2, r0, #0
+    add	r2, #34
+.else
     add	r1, #30
     add	r2, r0, #0
     add	r2, #40
+.endif
     bl	F_0809BBD4
 .L_skip_24:
     ldr	r0, =DuelFieldState + 0x4C
@@ -456,7 +465,6 @@ F_0800C090:
     movs	r0, #0
     strb	r0, [r6, #0]
     bl	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_13:
     ldr	r0, =DuelSettings
@@ -578,7 +586,11 @@ F_0800C090:
     ldr	r1, =str_you_go_second
     cmp	r0, #0
     beq	.L_skip_38
+.ifdef REGION_JP
+    sub	r1, #20
+.else
     sub	r1, #14
+.endif
 .L_skip_38:
     add	r0, r1, #0
     movs	r1, #0
@@ -608,7 +620,6 @@ F_0800C090:
     add	r0, #1
     strb	r0, [r1, #0]
     bl	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_17:
     ldrb	r2, [r6, #1]
@@ -652,7 +663,6 @@ F_0800C090:
     bl	.L_F_0800DAFE
 .L_skip_41:
     bl	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_19:
     ldr	r0, =DuelSettings
@@ -707,7 +717,6 @@ F_0800C090:
     strb	r0, [r6, #2]
     movs	r0, #0
     bl	.L_F_0800D762
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_43:
     movs	r0, #1
@@ -733,7 +742,6 @@ F_0800C090:
     strb	r0, [r6, #0]
     strb	r4, [r6, #1]
     bl	.L_F_0800D760
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_44:
     movs	r0, #2
@@ -780,7 +788,6 @@ F_0800C090:
     strb	r0, [r3, #0]
     strb	r1, [r3, #1]
     bl	.L_F_0800D760
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_47:
     ldr	r0, =0x0000EC02
@@ -788,7 +795,6 @@ F_0800C090:
     cmp	r0, #0
     bne	.L_loop
     bl	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_21:
     ldrb	r2, [r6, #1]
@@ -846,12 +852,20 @@ F_0800C090:
     movs	r1, #4
     ldrb	r0, [r0, #0]
     and	r1, r0
+.ifdef REGION_JP
+    ldr	r3, =0xFFFFF224
+.else
     ldr	r3, =0xFFFFF3AE
+.endif
     add	r0, r4, r3
     cmp	r1, #0
     bne	.L_skip_50
     add	r0, r4, #0
+.ifdef REGION_JP
+    sub	r0, #16
+.else
     sub	r0, #18
+.endif
 .L_skip_50:
     sub	r1, r4, #6
     mov	r2, sp
@@ -937,7 +951,6 @@ F_0800C090:
     movs	r0, #0
     strb	r0, [r1, #0]
     bl	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_25:
     ldr	r0, =DuelSettings
@@ -989,7 +1002,6 @@ F_0800C090:
     strb	r0, [r6, #0]
     strb	r5, [r6, #1]
     bl	.L_F_0800D760
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_55:
     movs	r0, #2
@@ -1011,7 +1023,6 @@ F_0800C090:
     strb	r4, [r6, #1]
     movs	r0, #2
     bl	.L_F_0800D762
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_56:
     movs	r0, #64
@@ -1099,7 +1110,6 @@ F_0800C090:
     strb	r0, [r2, #0]
     strb	r1, [r2, #1]
     bl	.L_F_0800D760
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_63:
     ldr	r4, =0x0000EC07
@@ -1163,7 +1173,6 @@ F_0800C090:
     strb	r0, [r6, #0]
     strb	r3, [r6, #1]
     bl	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_28:
     ldrb	r0, [r6, #1]
@@ -1194,12 +1203,21 @@ F_0800C090:
     ldr	r0, =str_opponent_is_processing
     cmp	r1, #0
     bne	.L_skip_68
+.ifdef REGION_JP
+    movs	r4, #219
+    lsl	r4, r4, #4
+.else
     ldr	r4, =0x00000C28
+.endif
     add	r0, r0, r4
 .L_skip_68:
     ldr	r1, =str_single
     add	r2, r1, #0
+.ifdef REGION_JP
+    add	r2, #10
+.else
     add	r2, #8
+.endif
     bl	F_0809BBD4
     b	.L_skip_76
     .ltorg
@@ -1218,7 +1236,6 @@ F_0800C090:
     bl	ReplaceIntegerInTemplate
     add	r2, r4, #0
     b	.L_skip_72
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_70:
     ldr	r2, =str_none
@@ -1244,12 +1261,20 @@ F_0800C090:
     movs	r0, #8
     ldrb	r1, [r1, #2]
     and	r0, r1
+.ifdef REGION_JP
+    ldr	r4, =0x00000CC2
+.else
     ldr	r4, =0x00000B48
+.endif
     add	r1, r3, r4
     cmp	r0, #0
     beq	.L_skip_73
+.ifdef REGION_JP
+    ldr	r6, =0x00000CCC
+.else
     movs	r6, #181
     lsl	r6, r6, #4
+.endif
     add	r1, r3, r6
 .L_skip_73:
     add	r0, r3, #0
@@ -1263,11 +1288,19 @@ F_0800C090:
     movs	r0, #8
     ldrb	r1, [r1, #2]
     and	r0, r1
+.ifdef REGION_JP
+    ldr	r4, =0x00000DBA
+.else
     ldr	r4, =0x00000C32
+.endif
     add	r1, r3, r4
     cmp	r0, #0
     beq	.L_skip_75
+.ifdef REGION_JP
+    ldr	r6, =0x00000DC4
+.else
     ldr	r6, =0x00000C3A
+.endif
     add	r1, r3, r6
 .L_skip_75:
     add	r0, r3, #0
@@ -1335,7 +1368,6 @@ F_0800C090:
     ldrb	r3, [r2, #0]
     and	r0, r3
     b	.L_skip_81
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_79:
     ldr	r2, =DuelState
@@ -1345,7 +1377,6 @@ F_0800C090:
     ldrb	r6, [r2, #0]
     and	r0, r6
     b	.L_skip_83
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_80:
     ldr	r0, =0x0000EC01
@@ -1527,7 +1558,6 @@ F_0800C090:
     ldrb	r6, [r4, #6]
     orr	r0, r6
     b	.L_skip_91
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_90:
     movs	r0, #13
@@ -1564,7 +1594,6 @@ F_0800C090:
     strb	r4, [r6, #1]
     movs	r0, #2
     bl	.L_F_0800D762
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_93:
     movs	r4, #164
@@ -1816,12 +1845,20 @@ F_0800C090:
     movs	r1, #4
     ldrb	r0, [r0, #0]
     and	r1, r0
+.ifdef REGION_JP
+    ldr	r6, =0xFFFFF224
+.else
     ldr	r6, =0xFFFFF3AE
+.endif
     add	r0, r4, r6
     cmp	r1, #0
     bne	.L_skip_105
     add	r0, r4, #0
+.ifdef REGION_JP
+    sub	r0, #16
+.else
     sub	r0, #18
+.endif
 .L_skip_105:
     sub	r1, r4, #6
     mov	r2, sp
@@ -1839,18 +1876,30 @@ F_0800C090:
     cmp	r0, #0
     bne	.L_skip_107
     ldr	r0, =str_opponent_is_processing
+.ifdef REGION_JP
+    ldr	r2, =0xFFFFE9DC
+    add	r1, r0, r2
+    ldr	r3, =0xFFFFE9E4
+.else
     ldr	r2, =0xFFFFE9A8
     add	r1, r0, r2
     ldr	r3, =0xFFFFE9AE
+.endif
     add	r2, r0, r3
     bl	F_0809BBD4
     b	.L_skip_108
     .ltorg
 .L_skip_107:
     ldr	r0, =str_select_heads_or_tails
+.ifdef REGION_JP
+    ldr	r4, =0x00002A22
+    add	r1, r0, r4
+    ldr	r6, =0x00002A2A
+.else
     ldr	r4, =0x0000289C
     add	r1, r0, r4
     ldr	r6, =0x000028A2
+.endif
     add	r2, r0, r6
     bl	F_0809BBD4
 .L_skip_108:
@@ -1947,7 +1996,6 @@ F_0800C090:
     ldr	r0, =0x0000EC07
     bl	ClearDuelOptionResult
     b	.L_skip_116
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_114:
     ldr	r0, =DuelState
@@ -1965,7 +2013,6 @@ F_0800C090:
     movs	r0, #0
     strb	r0, [r1, #0]
     b	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_39:
     ldr	r0, =DuelSettings
@@ -1980,7 +2027,6 @@ F_0800C090:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable_8:
     .word .L_case_40
@@ -2051,7 +2097,6 @@ F_0800C090:
     add	r0, #1
     strb	r0, [r4, #0]
     b	.L_F_0800D760
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_41:
     ldrb	r2, [r6, #1]
@@ -2098,7 +2143,6 @@ F_0800C090:
     add	r0, #1
     strb	r0, [r6, #0]
     b	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_43:
     ldrb	r0, [r6, #2]
@@ -2139,21 +2183,30 @@ F_0800C090:
     cmp	r0, #1
     beq	.L_skip_126
     b	.L_skip_127
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_125:
     ldr	r0, =str_select_to_go_first_or_second
     add	r1, r0, #0
+.ifdef REGION_JP
+    add	r1, #28
+    add	r2, r0, #0
+    add	r2, #34
+.else
     add	r1, #30
     add	r2, r0, #0
     add	r2, #40
+.endif
     bl	F_0809BBD4
     b	.L_skip_127
     .ltorg
 .L_skip_126:
     ldr	r0, =str_opponent_is_processing
     add	r1, r0, #0
+.ifdef REGION_JP
+    sub	r1, #36
+.else
     sub	r1, #40
+.endif
     add	r2, r0, #0
     sub	r2, #30
     bl	F_0809BBD4
@@ -2167,7 +2220,6 @@ F_0800C090:
     add	r0, #1
     strb	r0, [r1, #0]
     b	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_45:
     ldrb	r0, [r6, #1]
@@ -2195,7 +2247,6 @@ F_0800C090:
     and	r1, r3
     movs	r2, #160
     b	.L_skip_131
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_130:
     ldr	r0, =DuelState
@@ -2213,7 +2264,6 @@ F_0800C090:
     strb	r0, [r6, #0]
     strb	r0, [r6, #1]
     b	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_46:
     ldr	r0, =DuelSettings
@@ -2228,7 +2278,6 @@ F_0800C090:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable_9:
     .word .L_case_47
@@ -2362,7 +2411,6 @@ F_0800C090:
     add	r0, #1
     strb	r0, [r6, #0]
     b	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_51:
     ldrb	r0, [r6, #2]
@@ -2392,7 +2440,11 @@ F_0800C090:
 .L_skip_140:
     ldr	r0, =str_opponent_is_processing
     add	r1, r0, #0
+.ifdef REGION_JP
+    sub	r1, #36
+.else
     sub	r1, #40
+.endif
     add	r2, r0, #0
     sub	r2, #30
     bl	F_0809BBD4
@@ -2401,9 +2453,15 @@ F_0800C090:
 .L_skip_141:
     ldr	r0, =str_select_to_go_first_or_second
     add	r1, r0, #0
+.ifdef REGION_JP
+    add	r1, #28
+    add	r2, r0, #0
+    add	r2, #34
+.else
     add	r1, #30
     add	r2, r0, #0
     add	r2, #40
+.endif
     bl	F_0809BBD4
 .L_skip_142:
     ldr	r4, =DuelSettings
@@ -2447,7 +2505,6 @@ F_0800C090:
     and	r1, r3
     movs	r2, #176
     b	.L_skip_146
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_145:
     ldr	r0, =DuelState
@@ -2465,7 +2522,6 @@ F_0800C090:
     strb	r0, [r6, #0]
     strb	r0, [r6, #1]
     b	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_53:
     ldr	r0, =DuelSettings
@@ -2480,7 +2536,6 @@ F_0800C090:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable_10:
     .word .L_case_54
@@ -2570,7 +2625,6 @@ F_0800C090:
 .L_F_0800D766:
     movs	r0, #0
     b	.L_skip_178
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_55:
     ldr	r0, =SaveData
@@ -2589,7 +2643,11 @@ F_0800C090:
     ldr	r1, =str_you_go_first
     cmp	r0, #0
     beq	.L_skip_154
+.ifdef REGION_JP
+    add	r1, #20
+.else
     add	r1, #14
+.endif
 .L_skip_154:
     add	r0, r1, #0
     movs	r1, #0
@@ -2599,7 +2657,6 @@ F_0800C090:
     add	r0, #1
     strb	r0, [r4, #0]
     b	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_56:
     ldr	r0, =SaveData
@@ -2641,7 +2698,6 @@ F_0800C090:
     add	r0, #1
     strb	r0, [r6, #0]
     b	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_58:
     ldrb	r0, [r6, #1]
@@ -2669,7 +2725,6 @@ F_0800C090:
     ldr	r0, =0x0000EC0F
     bl	QueueDuelCommandNoArgs
     b	.L_F_0800DAFE
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_60:
     ldr	r0, =DuelSettings
@@ -2684,7 +2739,6 @@ F_0800C090:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable_11:
     .word .L_case_61
@@ -2720,7 +2774,6 @@ F_0800C090:
     cmp	r0, #1
     beq	.L_skip_158
     b	.L_skip_159
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_157:
     ldr	r0, =DuelState
@@ -2775,7 +2828,11 @@ F_0800C090:
     ldr	r1, =str_you_go_second
     cmp	r0, #0
     beq	.L_skip_161
+.ifdef REGION_JP
+    sub	r1, #20
+.else
     sub	r1, #14
+.endif
 .L_skip_161:
     add	r0, r1, #0
     movs	r1, #0
@@ -2805,7 +2862,6 @@ F_0800C090:
     add	r0, #1
     strb	r0, [r1, #0]
     b	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_64:
     ldrb	r2, [r6, #1]
@@ -2862,7 +2918,6 @@ F_0800C090:
     b	.L_F_0800DAFE
 .L_skip_165:
     b	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_67:
     ldr	r6, =DuelSettings
@@ -2897,7 +2952,6 @@ F_0800C090:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #29
     b	.L_skip_169
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_168:
     ldr	r0, =UnkRam_02020630
@@ -2913,7 +2967,6 @@ F_0800C090:
     add	r0, r2, #1
     strb	r0, [r6, #0]
     b	.L_F_0800D766
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_171:
     add	r0, r2, #1
@@ -2963,7 +3016,6 @@ F_0800C090:
     strb	r4, [r6, #0]
     strb	r4, [r6, #1]
     b	.L_F_0800DAFE
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_177:
     ldr	r0, =0x0000EC01
@@ -2972,7 +3024,6 @@ F_0800C090:
     strb	r0, [r6, #0]
     strb	r0, [r6, #1]
     b	.L_F_0800DAFE
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_68:
     ldr	r0, =UnkRam_02020630

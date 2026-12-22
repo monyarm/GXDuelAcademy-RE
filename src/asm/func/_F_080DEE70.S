@@ -89,6 +89,30 @@ F_080DEE70:
     bne	.L_loop
 .L_skip:
     ldr	r2, =TextState
+.ifdef REGION_JP
+    ldr	r1, =SaveData
+    movs	r0, #7
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    neg	r0, r0
+    lsr	r0, r0, #31
+    movs	r1, #2
+    neg	r1, r1
+    ldrb	r3, [r2, #8]
+    and	r1, r3
+    orr	r1, r0
+    strb	r1, [r2, #8]
+    ldr	r3, =font_desc_glyphs
+    lsl	r0, r1, #30
+    lsr	r0, r0, #31
+    lsl	r0, r0, #2
+    lsl	r1, r1, #31
+    lsr	r1, r1, #31
+    lsl	r1, r1, #3
+    add	r0, r0, r1
+    add	r0, r0, r3
+    ldr	r0, [r0, #0]
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
@@ -111,9 +135,9 @@ F_080DEE70:
     add	r1, r1, r0
     add	r1, r1, r3
     ldr	r0, [r1, #0]
+.endif
     str	r0, [r2, #4]
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

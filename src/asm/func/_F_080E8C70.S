@@ -15,6 +15,9 @@ F_080E8C70:
     ldr	r1, =0x00001001
     strh	r1, [r0, #0]
     bl	F_080DC4A4
+.ifdef REGION_JP
+    bl	F_080E3ED8
+.endif
     ldr	r0, =UnkRam_0203B120
     bl	F_080E3ED8
     ldr	r0, =UnkRam_0202B120
@@ -56,5 +59,4 @@ F_080E8C70:
     pop	{r4}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

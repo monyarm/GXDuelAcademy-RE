@@ -99,12 +99,8 @@ F_08084104:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    .hword 0xF062
-    .ifdef REGION_JP
-    .hword 0xFDA4, 0x2001
-    .else
-    .hword 0xFE16, 0x2001   @ cdp2	0, 1, cr2, cr6, cr1, {0}
-    .endif
+    bl	F_080E6E10
+    movs	r0, #1
 .L_return:
     pop	{r4}
     pop	{r1}

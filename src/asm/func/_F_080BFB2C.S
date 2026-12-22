@@ -269,12 +269,8 @@ F_080BFB2C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    .hword 0xF7F3
-    .ifdef REGION_JP
-    .hword 0xFA22, 0x2000
-    .else
-    .hword 0xF9E2, 0x2000   @ vld1.8	{d18[0]}, [r2], r0
-    .endif
+    bl	F_080B3150
+    movs	r0, #0
     bl	F_080C1508
     bl	F_080BFA24
     movs	r2, #1

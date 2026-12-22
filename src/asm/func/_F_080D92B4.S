@@ -12,7 +12,6 @@ F_080D92B4:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -41,7 +40,11 @@ F_080D92B4:
     ldr	r0, =text_508
     cmp	r1, #0
     beq	.L_skip
+.ifdef REGION_JP
+    add	r0, #16
+.else
     add	r0, #20
+.endif
 .L_skip:
     movs	r1, #0
     b	.L_skip_2
@@ -62,7 +65,6 @@ F_080D92B4:
     movs	r2, #1
     bl	ShopDialogueShow
     b	.L_case_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     ldr	r0, =ShopState
@@ -73,7 +75,11 @@ F_080D92B4:
     ldr	r0, =text_504
     cmp	r1, #0
     beq	.L_skip_3
+.ifdef REGION_JP
+    add	r0, #20
+.else
     add	r0, #14
+.endif
     b	.L_skip_3
     .ltorg
 .L_case_7:
@@ -85,7 +91,11 @@ F_080D92B4:
     ldr	r0, =text_510
     cmp	r1, #0
     beq	.L_skip_3
+.ifdef REGION_JP
+    add	r0, #22
+.else
     add	r0, #26
+.endif
 .L_skip_3:
     movs	r1, #1
 .L_skip_2:
@@ -93,7 +103,6 @@ F_080D92B4:
     bl	ShopDialogueShow
     movs	r0, #1
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     movs	r0, #0

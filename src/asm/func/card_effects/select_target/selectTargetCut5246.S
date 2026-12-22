@@ -14,12 +14,7 @@ SelectTargetCut5246:
     .hword 0x2800
     .hword 0xD11A
     .hword 0x480B
-    .hword 0xF7B4
-    .ifdef REGION_JP
-    .hword 0xFD36
-    .else
-    .hword 0xFCB8
-    .endif
+    bl	AskQuestion
     .hword 0x2010
     .hword 0x4240
     .hword 0x7A21
@@ -58,12 +53,7 @@ SelectTargetCut5246:
     .hword 0xD106
     .hword 0x20E0
     .hword 0x0300
-    .hword 0xF7B4
-    .ifdef REGION_JP
-    .hword 0xF9B9
-    .else
-    .hword 0xF93B
-    .endif
+    bl	F_08009094
     .hword 0xE004
     .hword 0x0040
     .hword 0x0300

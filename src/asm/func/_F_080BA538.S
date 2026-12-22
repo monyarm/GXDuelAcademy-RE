@@ -30,11 +30,18 @@ F_080BA538:
     movs	r3, #2
     bl	F_080DEF70
     ldr	r2, =TextState
+.ifdef REGION_JP
+    ldr	r0, =SaveData
+    movs	r1, #7
+    ldrb	r0, [r0, #0]
+    and	r1, r0
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
     eor	r1, r0
+.endif
     neg	r1, r1
     lsr	r1, r1, #31
     movs	r4, #2

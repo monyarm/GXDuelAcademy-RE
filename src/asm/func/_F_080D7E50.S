@@ -335,12 +335,8 @@ F_080D7E50:
     b	.L_skip_19
     .ltorg
 .L_case_10:
-    .hword 0xF001
-    .ifdef REGION_JP
-    .hword 0xFB2A, 0x2800
-    .else
-    .hword 0xFB2E, 0x2800   @ smlad	r8, lr, r0, r2
-    .endif
+    bl	F_080D9794
+    cmp	r0, #0
     bne	.L_skip_20
     b	.L_skip_2
 .L_skip_20:

@@ -66,7 +66,6 @@ F_080C84A0:
     movs	r0, #2
     bl	PlaySfx
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     movs	r0, #23
@@ -99,7 +98,11 @@ F_080C84A0:
     movs	r2, #7
     add	r3, r4, #0
     bl	F_080E03B8
+.ifdef REGION_JP
+    ldr	r0, =0x00000D68
+.else
     ldr	r0, =0x00000C08
+.endif
     add	r4, r4, r0
     movs	r0, #2
     movs	r1, #21
@@ -119,7 +122,6 @@ F_080C84A0:
     add	r0, #1
     strb	r0, [r6, #1]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldr	r4, =UnkRam_02019D70
@@ -151,7 +153,6 @@ F_080C84A0:
 .L_skip_5:
     movs	r0, #0
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     movs	r0, #1
@@ -206,7 +207,6 @@ F_080C84A0:
     add	r0, #1
     strb	r0, [r1, #1]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     ldr	r0, =SaveData
@@ -221,7 +221,6 @@ F_080C84A0:
     movs	r0, #1
     strb	r0, [r1, #1]
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     movs	r0, #1

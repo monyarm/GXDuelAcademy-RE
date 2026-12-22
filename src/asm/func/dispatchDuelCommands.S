@@ -7,6 +7,10 @@ DispatchDuelCommands:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #48
+.ifdef REGION_JP
+    ldr	r0, =REG_SIOCNT
+    ldrh	r0, [r0, #0]
+.else
     ldr	r1, =REG_SIOCNT
     ldrh	r0, [r1, #0]
     movs	r0, #48
@@ -31,11 +35,18 @@ DispatchDuelCommands:
     and	r0, r4
     bl	.L_F_080293C4
     .ltorg
+.endif
 .L_skip:
     ldr	r4, =SysState
+.ifdef REGION_JP
+    movs	r0, #130
+    lsl	r0, r0, #2
+    add	r1, r4, r0
+.else
     movs	r6, #130
     lsl	r6, r6, #2
     add	r1, r4, r6
+.endif
     movs	r0, #8
     ldrb	r1, [r1, #0]
     and	r0, r1
@@ -44,9 +55,15 @@ DispatchDuelCommands:
     bl	.L_F_080293C6
 .L_skip_2:
     ldr	r6, =UnkRam_02020630
+.ifdef REGION_JP
+    movs	r1, #211
+    lsl	r1, r1, #2
+    add	r5, r6, r1
+.else
     movs	r0, #211
     lsl	r0, r0, #2
     add	r5, r6, r0
+.endif
     ldrb	r1, [r5, #0]
     movs	r0, #4
     and	r0, r1
@@ -94,7 +111,6 @@ DispatchDuelCommands:
     and	r0, r6
     strb	r0, [r5, #0]
     bl	.L_F_080293C6
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
     cmp	r1, #0
@@ -180,7 +196,6 @@ DispatchDuelCommands:
     ldrb	r4, [r5, #0]
     and	r0, r4
     bl	.L_F_08028D5A
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     ldrh	r1, [r6, #0]
@@ -227,7 +242,6 @@ DispatchDuelCommands:
     bl	.L_F_080286D0
 .L_skip_15:
     bl	.L_F_080293B4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     movs	r0, #231
@@ -252,7 +266,6 @@ DispatchDuelCommands:
     add	r0, r6, r1
     movs	r1, #2
     b	.L_skip_105
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
     ldr	r0, =0x0000F008
@@ -373,7 +386,6 @@ DispatchDuelCommands:
     b	.L_skip_116
 .L_skip_43:
     bl	.L_F_080293B4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_44:
     ldr	r0, =0x0000F034
@@ -396,7 +408,6 @@ DispatchDuelCommands:
     b	.L_skip_121
 .L_skip_48:
     bl	.L_F_080293B4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_49:
     ldr	r0, =0x0000F064
@@ -435,7 +446,6 @@ DispatchDuelCommands:
     b	.L_skip_131
 .L_skip_55:
     bl	.L_F_080293B4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_56:
     ldr	r0, =0x0000F043
@@ -624,7 +634,6 @@ DispatchDuelCommands:
     bl	.L_F_08029364
 .L_skip_89:
     bl	.L_F_080293B4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_90:
     ldr	r0, =0x0000FE04
@@ -647,7 +656,6 @@ DispatchDuelCommands:
     bl	.L_F_0802933C
 .L_skip_94:
     bl	.L_F_080293B4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_95:
     movs	r0, #211
@@ -705,7 +713,6 @@ DispatchDuelCommands:
     and	r1, r2
     movs	r2, #64
     b	.L_skip_102
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_100:
     ldr	r0, =Duelist
@@ -768,7 +775,6 @@ DispatchDuelCommands:
     strb	r0, [r2, #0]
     movs	r0, #1
     bl	.L_F_080293C8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_107:
     ldr	r1, =Duelist
@@ -840,7 +846,6 @@ DispatchDuelCommands:
     ldrb	r2, [r4, #0]
     and	r0, r2
     bl	.L_F_080293A8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_112:
     ldr	r1, =Duelist
@@ -901,7 +906,6 @@ DispatchDuelCommands:
     ldrb	r6, [r1, #0]
     and	r0, r6
     bl	.L_F_0802938C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_115:
     ldr	r2, =UnkRam_02020630
@@ -920,7 +924,6 @@ DispatchDuelCommands:
     ldrb	r6, [r1, #0]
     and	r0, r6
     bl	.L_F_0802938C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_116:
     ldr	r1, =UnkRam_02020630
@@ -954,7 +957,6 @@ DispatchDuelCommands:
     ldrb	r4, [r1, #0]
     and	r0, r4
     bl	.L_F_0802938C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_118:
     ldr	r1, =UnkRam_02020630
@@ -988,7 +990,6 @@ DispatchDuelCommands:
     ldrb	r4, [r1, #0]
     and	r0, r4
     bl	.L_F_0802938C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_120:
     ldr	r1, =UnkRam_02020630
@@ -1052,7 +1053,6 @@ DispatchDuelCommands:
     ldrb	r2, [r1, #0]
     and	r0, r2
     bl	.L_F_0802938C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_124:
     movs	r3, #179
@@ -1090,7 +1090,6 @@ DispatchDuelCommands:
     ldrb	r4, [r1, #0]
     and	r0, r4
     bl	.L_F_0802938C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_126:
     ldr	r0, =0x00000594
@@ -1145,7 +1144,6 @@ DispatchDuelCommands:
     ldrb	r2, [r1, #0]
     and	r0, r2
     bl	.L_F_080293C4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_080286D0:
     ldr	r1, =UnkRam_02020630
@@ -1171,7 +1169,6 @@ DispatchDuelCommands:
     orr	r0, r1
     strb	r0, [r2, #0]
     bl	.L_F_0802937E
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_130:
     ldr	r0, =MonsterRecord
@@ -1243,7 +1240,6 @@ DispatchDuelCommands:
     ldrb	r6, [r1, #0]
     and	r0, r6
     bl	.L_F_0802938C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_133:
     ldr	r4, =UnkRam_02020630
@@ -1271,7 +1267,6 @@ DispatchDuelCommands:
     ldrb	r4, [r1, #0]
     and	r0, r4
     bl	.L_F_0802938C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_134:
     mov	r2, sp
@@ -1366,7 +1361,6 @@ DispatchDuelCommands:
     ldrb	r4, [r1, #0]
     and	r0, r4
     bl	.L_F_0802938C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_080288C0:
     ldr	r1, =EffectContext
@@ -1406,7 +1400,6 @@ DispatchDuelCommands:
     orr	r3, r0
     orr	r3, r4
     b	.L_skip_136
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_135:
     add	r3, r4, #0
@@ -1542,7 +1535,6 @@ DispatchDuelCommands:
     ldrb	r6, [r4, #0]
     and	r0, r6
     bl	.L_F_080293A8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08028A6C:
     ldr	r4, =UnkRam_02020630
@@ -1581,7 +1573,6 @@ DispatchDuelCommands:
     lsl	r0, r0, #2
     add	r4, r4, r0
     bl	.L_F_080293A0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08028ACC:
     ldr	r4, =UnkRam_02020BD4
@@ -1623,7 +1614,6 @@ DispatchDuelCommands:
     ldrb	r6, [r4, #0]
     and	r0, r6
     bl	.L_F_080293A8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08028B38:
     ldr	r0, =0x00000351
@@ -1789,7 +1779,6 @@ DispatchDuelCommands:
     ldrb	r6, [r5, #0]
     and	r0, r6
     b	.L_F_08028D5A
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08028CA8:
     ldr	r5, =UnkRam_02020630
@@ -1853,7 +1842,6 @@ DispatchDuelCommands:
     ldrb	r3, [r5, #0]
     and	r0, r3
     b	.L_F_08028D5A
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08028D30:
     movs	r0, #0
@@ -1978,7 +1966,6 @@ DispatchDuelCommands:
     ldrb	r2, [r1, #0]
     and	r0, r2
     b	.L_F_0802938C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08028E40:
     ldrh	r0, [r6, #2]
@@ -2091,7 +2078,6 @@ DispatchDuelCommands:
     ldrb	r2, [r1, #0]
     and	r0, r2
     b	.L_F_0802938C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08028F3C:
     ldr	r0, =UnkRam_02020630
@@ -2543,7 +2529,6 @@ DispatchDuelCommands:
     ldrb	r6, [r1, #0]
     and	r0, r6
     b	.L_F_0802938C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_0802933C:
     ldr	r1, =UnkRam_02020630
@@ -2561,7 +2546,6 @@ DispatchDuelCommands:
     ldrb	r6, [r1, #0]
     and	r0, r6
     b	.L_F_0802938C
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08029364:
     ldr	r4, =UnkRam_02020630
@@ -2605,10 +2589,13 @@ DispatchDuelCommands:
     strb	r0, [r4, #0]
     movs	r0, #1
     b	.L_F_080293C8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_080293B4:
+.ifdef REGION_JP
+    ldr	r1, [pc, #32]
+.else
     ldr	r1, =UnkRam_02020630
+.endif
     movs	r2, #211
     lsl	r2, r2, #2
     add	r1, r1, r2
@@ -2623,6 +2610,7 @@ DispatchDuelCommands:
 .L_F_080293C8:
     add	sp, #48
     pop	{r3, r4, r5}
+.ifndef REGION_JP
     mov	r8, r3
     mov	r9, r4
     mov	sl, r5
@@ -2630,3 +2618,4 @@ DispatchDuelCommands:
     pop	{r1}
     bx	r1
     .ltorg
+.endif

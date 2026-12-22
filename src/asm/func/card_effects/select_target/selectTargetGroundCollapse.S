@@ -58,12 +58,8 @@ SelectTargetGroundCollapse:
     b	.L_skip_4
     .ltorg
 .L_skip:
-    .hword 0xF7B4
-    .ifdef REGION_JP
-    .hword 0xFCDE, 0x2800
-    .else
-    .hword 0xFC60, 0x2800   @ vcmla.f16	d18, d0, d0, #0
-    .endif
+    bl	F_08008FF8
+    cmp	r0, #0
     bne	.L_skip_9
     b	.L_skip_4
 .L_skip_9:

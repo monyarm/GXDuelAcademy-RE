@@ -310,12 +310,8 @@ F_08097EE8:
     b	.L_skip_12
     .ltorg
 .L_skip_5:
-    .hword 0xF04A
-    .ifdef REGION_JP
-    .hword 0xF87A, 0x6828
-    .else
-    .hword 0xF8D8, 0x6828   @ ldr.w	r6, [r8, #2088]	@ 0x828
-    .endif
+    bl	ClearScreenFade
+    ldr	r0, [r5, #0]
     ldr	r1, =0xFFFE01FF
     and	r0, r1
     str	r0, [r5, #0]

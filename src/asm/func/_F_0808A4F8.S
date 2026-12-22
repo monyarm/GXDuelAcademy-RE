@@ -441,12 +441,15 @@ F_0808A4F8:
     ldr	r1, [r0, #0]
     ldr	r0, =card_names_jp
     b	.L_skip_22
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
     ldr	r0, =CARD_FINAL_COUNTDOWN
     bl	CardIdToNumber
+.ifdef REGION_JP
+    ldr	r1, =card_name_offsets
+.else
     ldr	r1, =card_name_offsets - 0x4
+.endif
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1
@@ -494,7 +497,11 @@ F_0808A4F8:
     orr	r0, r2
     cmp	r0, #1
     bhi	.L_skip_23
+.ifdef REGION_JP
+    add	r5, #18
+.else
     add	r5, #20
+.endif
     add	r0, r5, #0
     bl	GetTextWidth
     movs	r4, #214
@@ -519,7 +526,11 @@ F_0808A4F8:
     b	.L_skip_24
     .ltorg
 .L_skip_23:
+.ifdef REGION_JP
+    add	r5, #30
+.else
     add	r5, #34
+.endif
     add	r0, r5, #0
     bl	GetTextWidth
     movs	r4, #214
@@ -603,12 +614,15 @@ F_0808A4F8:
     ldr	r1, [r0, #0]
     ldr	r0, =card_names_jp
     b	.L_skip_28
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
     ldr	r0, =CARD_FINAL_COUNTDOWN
     bl	CardIdToNumber
+.ifdef REGION_JP
+    ldr	r1, =card_name_offsets
+.else
     ldr	r1, =card_name_offsets - 0x4
+.endif
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1
@@ -656,7 +670,11 @@ F_0808A4F8:
     orr	r0, r2
     cmp	r0, #1
     bhi	.L_skip_29
+.ifdef REGION_JP
+    add	r5, #24
+.else
     add	r5, #30
+.endif
     add	r0, r5, #0
     bl	GetTextWidth
     movs	r4, #214
@@ -681,7 +699,11 @@ F_0808A4F8:
     b	.L_skip_30
     .ltorg
 .L_skip_29:
+.ifdef REGION_JP
+    add	r5, #36
+.else
     add	r5, #44
+.endif
     add	r0, r5, #0
     bl	GetTextWidth
     movs	r4, #214
@@ -765,12 +787,15 @@ F_0808A4F8:
     ldr	r1, [r0, #0]
     ldr	r0, =card_names_jp
     b	.L_skip_34
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_33:
     ldr	r0, =CARD_ORD_4667
     bl	CardIdToNumber
+.ifdef REGION_JP
+    ldr	r1, =card_name_offsets
+.else
     ldr	r1, =card_name_offsets - 0x4
+.endif
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1
@@ -811,7 +836,11 @@ F_0808A4F8:
     lsr	r0, r0, #5
     cmp	r0, #1
     bhi	.L_skip_35
+.ifdef REGION_JP
+    add	r5, #18
+.else
     add	r5, #20
+.endif
     add	r0, r5, #0
     bl	GetTextWidth
     movs	r4, #214
@@ -834,10 +863,13 @@ F_0808A4F8:
     sub	r2, r2, r0
     mov	r8, r2
     b	.L_skip_36
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_35:
+.ifdef REGION_JP
+    add	r5, #30
+.else
     add	r5, #34
+.endif
     add	r0, r5, #0
     bl	GetTextWidth
     movs	r4, #214
@@ -912,7 +944,11 @@ F_0808A4F8:
 .L_skip_39:
     ldr	r0, =CARD_ORD_4667
     bl	CardIdToNumber
+.ifdef REGION_JP
+    ldr	r1, =card_name_offsets
+.else
     ldr	r1, =card_name_offsets - 0x4
+.endif
     lsl	r0, r0, #16
     lsr	r0, r0, #14
     add	r0, r0, r1
@@ -953,7 +989,11 @@ F_0808A4F8:
     lsr	r0, r0, #5
     cmp	r0, #1
     bhi	.L_skip_41
+.ifdef REGION_JP
+    add	r5, #24
+.else
     add	r5, #30
+.endif
     add	r0, r5, #0
     bl	GetTextWidth
     movs	r4, #214
@@ -976,10 +1016,13 @@ F_0808A4F8:
     sub	r2, r2, r0
     mov	r8, r2
     b	.L_skip_42
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_41:
+.ifdef REGION_JP
+    add	r5, #36
+.else
     add	r5, #44
+.endif
     add	r0, r5, #0
     bl	GetTextWidth
     movs	r4, #214

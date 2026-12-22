@@ -246,19 +246,15 @@ F_080048A8:
 .L_pool_10:
     .word 0xFF807FFF
 .L_skip_13:
-    .hword 0xF003
-    .ifdef REGION_JP
-    .hword 0xF80C, 0x4B08
-    .else
-    .hword 0xF85A, 0x4B08   @ ldr.w	r4, [sl], #8
-    .endif
+    bl	F_080079F4
+    ldr	r3, .L_pool_11
     ldr	r4, .L_pool_12
     ldrb	r1, [r4, #0]
     lsr	r2, r1, #7
     movs	r0, #2
     neg	r0, r0
-.L_pool_11:
-    .word 0x4028785D
+    ldrb	r5, [r3, #1]
+    and	r0, r5
     orr	r0, r2
     strb	r0, [r3, #1]
     movs	r0, #128
@@ -270,7 +266,7 @@ F_080048A8:
     pop	{r1}
     bx	r1
     .hword 0x0000
-    add	r2, pc, #192
-    lsl	r0, r0, #8
+.L_pool_11:
+    .word UnkRam_0200A230
 .L_pool_12:
     .word SaveData

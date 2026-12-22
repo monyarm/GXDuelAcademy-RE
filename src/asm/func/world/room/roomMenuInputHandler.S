@@ -143,12 +143,8 @@ RoomMenuInputHandler:
     b	.L_skip_3
     .ltorg
 .L_skip_4:
-    .hword 0xF047
-    .ifdef REGION_JP
-    .hword 0xFD34, 0x4915
-    .else
-    .hword 0xFD76, 0x4915   @ ldc2l	9, cr4, [r6, #-42]!	@ 0xffffffd6	@ <UNPREDICTABLE>
-    .endif
+    bl	F_080E6E10
+    ldr	r1, =SaveData
     ldr	r0, =0x0000384D
     add	r2, r1, r0
     ldrb	r3, [r2, #0]
@@ -193,8 +189,6 @@ RoomMenuInputHandler:
     movs	r3, #192
     lsl	r3, r3, #2
     b	.L_skip_11
-    .hword 0x0000
-    lsl	r0, r0, #8
     .ltorg
 .L_case_4:
     .hword 0x4804

@@ -6,7 +6,11 @@ F_08098AAC:
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
+.ifdef REGION_JP
+    sub	sp, #4
+.else
     sub	sp, #8
+.endif
     add	r7, r0, #0
     ldr	r4, =DuelFieldState
     ldrb	r0, [r4, #30]
@@ -29,20 +33,34 @@ F_08098AAC:
     lsl	r0, r0, #28
     lsr	r0, r0, #28
     str	r0, [sp, #0]
+.ifndef REGION_JP
     movs	r2, #0
     str	r2, [sp, #4]
+.endif
     movs	r0, #18
     movs	r1, #8
     bl	F_080DEE70
     ldr	r2, =TextState
+.ifdef REGION_JP
+    ldr	r0, =SaveData
+    movs	r1, #7
+    ldrb	r0, [r0, #0]
+    and	r1, r0
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
     eor	r1, r0
+.endif
     neg	r1, r1
     lsr	r1, r1, #31
+.ifdef REGION_JP
+    movs	r0, #2
+    neg	r0, r0
+.else
     sub	r0, #76
+.endif
     ldrb	r3, [r2, #8]
     and	r0, r3
     orr	r0, r1
@@ -65,7 +83,6 @@ F_08098AAC:
     orr	r0, r1
     strb	r0, [r4, #29]
     b	.L_skip
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_loop_2:
     ldrb	r0, [r7, #0]
@@ -182,7 +199,6 @@ F_08098AAC:
     mov	r2, ip
     strh	r0, [r2, #28]
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
     add	r7, #1
@@ -277,7 +293,6 @@ F_08098AAC:
     mov	r3, ip
     strh	r1, [r3, #28]
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
     ldr	r0, =DuelFieldState
@@ -299,25 +314,61 @@ F_08098AAC:
     add	r5, #1
     b	.L_skip_15
 .L_skip_11:
+.ifndef REGION_JP
     sub	r0, r7, #1
     ldrb	r0, [r0, #0]
     cmp	r0, #32
     bne	.L_skip_25
     movs	r2, #1
     str	r2, [sp, #4]
+.endif
 .L_skip_25:
     ldrb	r0, [r7, #1]
     sub	r0, #48
     cmp	r0, #22
+.ifdef REGION_JP
+    bhi	.L_case
+.else
     bhi	.L_case_4
+.endif
     lsl	r0, r0, #2
     ldr	r1, =.L_jumptable
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
+.ifdef REGION_JP
+    .word .L_case_7
+    .word .L_jp
+    .word .L_case_6
+    .word .L_case
+    .word .L_case
+    .word .L_jp_2
+    .word .L_jp_3
+    .word .L_case
+    .word .L_case
+    .word .L_case
+    .word .L_case
+    .word .L_case
+    .word .L_case
+    .word .L_case
+    .word .L_case
+    .word .L_case
+    .word .L_case
+    .word .L_case
+    .word .L_case
+    .word .L_case
+    .word .L_case
+    .word .L_case
+    .word .L_jp_4
+.L_jp_2:
+    movs	r2, #10
+    str	r2, [sp, #0]
+    b	.L_skip_26
+.L_jp_3:
+    movs	r3, #5
+.else
     .word .L_case
     .word .L_case_2
     .word .L_case_3
@@ -343,9 +394,20 @@ F_08098AAC:
     .word .L_case_7
 .L_case_5:
     movs	r3, #10
+.endif
     str	r3, [sp, #0]
     b	.L_skip_26
 .L_case_6:
+.ifdef REGION_JP
+    movs	r0, #3
+    b	.L_jp_5
+.L_jp:
+    movs	r1, #8
+    str	r1, [sp, #0]
+    b	.L_skip_26
+.L_jp_4:
+    movs	r2, #7
+.else
     movs	r0, #5
     str	r0, [sp, #0]
     b	.L_skip_26
@@ -354,13 +416,23 @@ F_08098AAC:
     b	.L_skip_27
 .L_case_2:
     movs	r2, #8
+.endif
     str	r2, [sp, #0]
     b	.L_skip_26
 .L_case_7:
+.ifdef REGION_JP
+    movs	r3, #1
+.else
     movs	r3, #7
+.endif
     str	r3, [sp, #0]
     b	.L_skip_26
 .L_case:
+.ifdef REGION_JP
+    movs	r0, #15
+.L_jp_5:
+    str	r0, [sp, #0]
+.else
     movs	r0, #1
     str	r0, [sp, #0]
     b	.L_skip_26
@@ -368,6 +440,7 @@ F_08098AAC:
     movs	r1, #15
 .L_skip_27:
     str	r1, [sp, #0]
+.endif
 .L_skip_26:
     ldr	r1, =DuelFieldState
     add	r1, #34
@@ -378,6 +451,9 @@ F_08098AAC:
     ldr	r3, [sp, #0]
     orr	r0, r3
     strb	r0, [r1, #0]
+.ifdef REGION_JP
+    b	.L_skip_43
+.else
     add	r7, #1
     ldrb	r0, [r7, #1]
     cmp	r0, #32
@@ -390,23 +466,47 @@ F_08098AAC:
     movs	r2, #0
     str	r2, [sp, #4]
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.endif
     .ltorg
 .L_skip_9:
+.ifdef REGION_JP
+    ldrb	r2, [r7, #0]
+    lsl	r1, r2, #24
+.else
     ldrb	r3, [r7, #0]
     lsl	r1, r3, #24
+.endif
     cmp	r1, #0
     blt	.L_skip_29
     lsr	r0, r1, #24
     cmp	r0, #32
     bne	.L_skip_30
+.ifdef REGION_JP
+    mov	r3, r9
+    cmp	r3, #0
+.else
     mov	r0, r9
     cmp	r0, #0
+.endif
     bne	.L_skip_30
     b	.L_skip_15
 .L_skip_30:
     add	r0, r7, #0
     bl	F_080DE75C
+.ifdef REGION_JP
+    lsl	r1, r0, #1
+    add	r1, r1, r0
+    lsl	r1, r1, #1
+    add	r1, r8
+    cmp	r1, #144
+    ble	.L_skip_32
+    movs	r0, #2
+    mov	r8, r0
+    movs	r1, #14
+    add	sl, r1
+    movs	r2, #0
+    mov	r9, r2
+.else
     add	r1, r0, #0
     add	r2, r7, r1
     sub	r0, r2, #1
@@ -430,14 +530,20 @@ F_08098AAC:
     add	sl, r2
     movs	r3, #0
     mov	r9, r3
+.endif
     add	r5, #1
 .L_skip_32:
     cmp	r5, #3
     bgt	.L_skip_33
     cmp	r5, #3
     bne	.L_skip_34
+.ifdef REGION_JP
+    mov	r3, r9
+    cmp	r3, #25
+.else
     mov	r0, r9
     cmp	r0, #25
+.endif
     bne	.L_skip_34
 .L_skip_33:
     ldr	r2, =DuelFieldState
@@ -451,7 +557,6 @@ F_08098AAC:
     mov	r3, r9
     lsl	r1, r3, #24
     b	.L_skip_35
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_34:
     ldrb	r0, [r7, #0]
@@ -561,7 +666,6 @@ F_08098AAC:
     orr	r1, r0
     strh	r1, [r2, #30]
     b	.L_skip_42
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_41:
     ldr	r3, =0x00002C0B
@@ -618,7 +722,11 @@ F_08098AAC:
     orr	r0, r1
     strb	r0, [r2, #29]
 .L_skip_42:
+.ifdef REGION_JP
+    add	sp, #4
+.else
     add	sp, #8
+.endif
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4
@@ -626,5 +734,4 @@ F_08098AAC:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -131,9 +131,15 @@ F_080C395C:
 .L_skip_4:
     ldr	r2, =TextState
     mov	sl, r2
+.ifdef REGION_JP
+    movs	r0, #2
+    ldrb	r1, [r2, #8]
+    orr	r0, r1
+.else
     movs	r5, #2
     ldrb	r0, [r2, #8]
     orr	r0, r5
+.endif
     strb	r0, [r2, #8]
     movs	r0, #8
     movs	r1, #2
@@ -143,12 +149,31 @@ F_080C395C:
     bl	GetTextWidth
     lsl	r0, r0, #16
     lsr	r0, r0, #16
+.ifdef REGION_JP
+    movs	r2, #3
+    mov	r9, r2
+    cmp	r0, #51
+    bls	.L_jp
+.else
     movs	r1, #3
     mov	r9, r1
     cmp	r0, #51
     bls	.L_skip_5
+.endif
     movs	r0, #3
     neg	r0, r0
+.ifdef REGION_JP
+    mov	r1, sl
+    ldrb	r1, [r1, #8]
+    and	r0, r1
+    mov	r2, sl
+    strb	r0, [r2, #8]
+    movs	r0, #4
+    mov	r9, r0
+.L_jp:
+    ldr	r1, =0x00002007
+    mov	r8, r1
+.else
     mov	r2, sl
     ldrb	r2, [r2, #8]
     and	r0, r2
@@ -159,6 +184,7 @@ F_080C395C:
 .L_skip_5:
     ldr	r0, =0x00002007
     mov	r8, r0
+.endif
     movs	r0, #1
     mov	r1, r9
     mov	r2, r8
@@ -180,7 +206,11 @@ F_080C395C:
     movs	r0, #8
     movs	r1, #2
     bl	F_080DEE70
+.ifdef REGION_JP
+    sub	r7, #8
+.else
     sub	r7, #6
+.endif
     add	r0, r7, #0
     bl	GetTextWidth
     lsl	r0, r0, #16
@@ -205,33 +235,128 @@ F_080C395C:
     movs	r1, #1
     movs	r2, #1
     bl	F_080B64E8
+.ifdef REGION_JP
+    movs	r0, #2
+    mov	r2, sl
+    ldrb	r2, [r2, #8]
+    orr	r0, r2
+    mov	r1, sl
+.else
     mov	r1, sl
     ldrb	r0, [r1, #8]
     orr	r0, r5
+.endif
     strb	r0, [r1, #8]
     movs	r0, #8
     movs	r1, #2
     bl	F_080DEE70
+.ifdef REGION_JP
+    ldr	r2, =0x00000AD6
+    add	r5, r7, r2
+    add	r0, r5, #0
+.else
     ldr	r2, =0x00000A02
     add	r6, r7, r2
     add	r0, r6, #0
+.endif
     bl	GetTextWidth
     lsl	r0, r0, #16
     lsr	r0, r0, #16
+.ifdef REGION_JP
+    movs	r6, #64
+    sub	r4, r6, r0
+.else
     movs	r5, #64
     sub	r4, r5, r0
+.endif
     lsr	r0, r4, #31
     add	r4, r4, r0
     asr	r4, r4, #1
     add	r0, r4, #0
     movs	r1, #3
     mov	r2, r8
+.ifdef REGION_JP
+    add	r3, r5, #0
+.else
     add	r3, r6, #0
+.endif
     bl	F_080E03B8
     add	r0, r4, #0
     movs	r1, #3
     movs	r2, #8
+.ifdef REGION_JP
+    add	r3, r5, #0
+    bl	F_080E03B8
+    ldr	r0, =0x06015000
+    movs	r1, #0
+    movs	r2, #1
+    bl	F_080B64E8
+    ldr	r0, =0x06015400
+    movs	r1, #1
+    movs	r2, #1
+    bl	F_080B64E8
+    movs	r0, #8
+    movs	r1, #2
+    bl	F_080DEE70
+    ldr	r0, =0x00000ADC
+    add	r5, r7, r0
+    add	r0, r5, #0
+    bl	GetTextWidth
+    lsl	r0, r0, #16
+    lsr	r0, r0, #16
+    sub	r4, r6, r0
+    lsr	r0, r4, #31
+    add	r4, r4, r0
+    asr	r4, r4, #1
+    add	r0, r4, #0
+    movs	r1, #3
+    mov	r2, r8
+    add	r3, r5, #0
+    bl	F_080E03B8
+    add	r0, r4, #0
+    movs	r1, #3
+    movs	r2, #8
+    add	r3, r5, #0
+    bl	F_080E03B8
+    ldr	r0, =0x06015200
+    movs	r1, #0
+    movs	r2, #1
+    bl	F_080B64E8
+    ldr	r0, =0x06015600
+    movs	r1, #1
+    movs	r2, #1
+    bl	F_080B64E8
+    movs	r0, #2
+    mov	r1, sl
+    ldrb	r1, [r1, #8]
+    orr	r0, r1
+    mov	r2, sl
+    strb	r0, [r2, #8]
+    movs	r0, #8
+    movs	r1, #2
+    bl	F_080DEE70
+    ldr	r0, =0x00000AE2
+    add	r5, r7, r0
+    add	r0, r5, #0
+    bl	GetTextWidth
+    lsl	r0, r0, #16
+    lsr	r0, r0, #16
+    sub	r4, r6, r0
+    lsr	r0, r4, #31
+    add	r4, r4, r0
+    asr	r4, r4, #1
+    add	r0, r4, #0
+    movs	r1, #3
+    mov	r2, r8
+    add	r3, r5, #0
+    bl	F_080E03B8
+    add	r0, r4, #0
+    movs	r1, #3
+    movs	r2, #8
+    add	r3, r5, #0
+.else
     add	r3, r6, #0
+.endif
     bl	F_080E03B8
     ldr	r0, =OBJ_VRAM + 0x5800
     movs	r1, #0
@@ -244,22 +369,39 @@ F_080C395C:
     movs	r0, #8
     movs	r1, #2
     bl	F_080DEE70
+.ifdef REGION_JP
+    ldr	r1, =0x00000AE6
+    add	r4, r7, r1
+.else
     ldr	r0, =0x00000A06
     add	r4, r7, r0
+.endif
     add	r0, r4, #0
     bl	GetTextWidth
     lsl	r0, r0, #16
     lsr	r0, r0, #16
+.ifdef REGION_JP
+    sub	r6, r6, r0
+    lsr	r0, r6, #31
+    add	r6, r6, r0
+    asr	r6, r6, #1
+    add	r0, r6, #0
+.else
     sub	r5, r5, r0
     lsr	r0, r5, #31
     add	r5, r5, r0
     asr	r5, r5, #1
     add	r0, r5, #0
+.endif
     movs	r1, #3
     mov	r2, r8
     add	r3, r4, #0
     bl	F_080E03B8
+.ifdef REGION_JP
+    add	r0, r6, #0
+.else
     add	r0, r5, #0
+.endif
     movs	r1, #3
     movs	r2, #8
     add	r3, r4, #0

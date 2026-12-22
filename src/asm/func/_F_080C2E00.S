@@ -14,9 +14,13 @@ F_080C2E00:
     lsl	r0, r0, #28
     lsr	r0, r0, #26
     add	r0, r0, r1
+.ifdef REGION_JP
+    ldrh	r4, [r0, #0]
+.else
     ldrh	r0, [r0, #0]
     bl	LoadDuelistShortName
     add	r4, r0, #0
+.endif
     ldr	r1, =TextState
     movs	r0, #2
     ldrb	r2, [r1, #8]
@@ -32,6 +36,11 @@ F_080C2E00:
     movs	r2, #1
     movs	r3, #2
     bl	F_080DEF70
+.ifdef REGION_JP
+    add	r0, r4, #0
+    bl	LoadDuelistFullName
+    add	r3, r0, #0
+.endif
     movs	r0, #8
     str	r0, [sp, #0]
     movs	r0, #7
@@ -39,7 +48,9 @@ F_080C2E00:
     movs	r0, #0
     movs	r1, #44
     movs	r2, #2
+.ifndef REGION_JP
     add	r3, r4, #0
+.endif
     bl	F_080C4898
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
@@ -56,7 +67,6 @@ F_080C2E00:
     movs	r2, #1
     bl	F_080DCA50
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldr	r0, =SaveData

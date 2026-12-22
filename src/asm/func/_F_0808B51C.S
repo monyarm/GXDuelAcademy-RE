@@ -33,7 +33,6 @@ F_0808B51C:
     b	.L_skip_3
 .L_skip_2:
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldr	r2, =str_correct
@@ -83,7 +82,11 @@ F_0808B51C:
     movs	r6, #60
 .L_skip_6:
     mov	r4, r8
+.ifdef REGION_JP
+    add	r4, #14
+.else
     add	r4, #18
+.endif
     add	r0, r4, #0
     bl	StringLength
     add	r0, #6
@@ -145,9 +148,13 @@ F_0808B51C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
+.ifdef REGION_JP
+    add	r4, #182
+.else
     movs	r4, #143
     lsl	r4, r4, #1
     add	r4, r8
+.endif
     add	r0, r4, #0
     bl	StringLength
     add	r0, #4
@@ -212,7 +219,6 @@ F_0808B51C:
     cmp	r6, #0
     bge	.L_skip_4
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     ldr	r4, =str_incorrect

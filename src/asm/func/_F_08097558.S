@@ -32,18 +32,29 @@ F_08097558:
     orr	r0, r1
     strh	r0, [r5, #4]
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     ldr	r2, =TextState
+.ifdef REGION_JP
+    ldr	r0, =SaveData
+    movs	r1, #7
+    ldrb	r0, [r0, #0]
+    and	r1, r0
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
     eor	r1, r0
+.endif
     neg	r1, r1
     lsr	r1, r1, #31
+.ifdef REGION_JP
+    movs	r0, #2
+    neg	r0, r0
+.else
     sub	r0, #76
+.endif
     ldrb	r3, [r2, #8]
     and	r0, r3
     orr	r0, r1
@@ -68,7 +79,6 @@ F_08097558:
     cmp	r7, #11
     beq	.L_skip_6
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     mov	r0, ip
@@ -144,14 +154,21 @@ F_08097558:
     cmp	r1, #0
     bne	.L_skip_10
 .L_loop:
+.ifdef REGION_JP
+    ldr	r1, =SaveData
+    movs	r0, #7
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
+.endif
     bne	.L_skip_11
     bl	F_080DE6C8
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     bl	F_080DE6B8
@@ -166,7 +183,9 @@ F_08097558:
     bne	.L_loop
 .L_skip_10:
     add	r0, r7, r4
+.ifndef REGION_JP
     add	r0, #1
+.endif
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     mov	r8, r2
@@ -188,10 +207,18 @@ F_08097558:
     mov	r3, sl
     cmp	r3, #0
     bne	.L_skip_13
+.ifdef REGION_JP
+    ldr	r1, =SaveData
+    movs	r0, #7
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
+.endif
     bne	.L_skip_14
     bl	F_080DE6C8
     sub	r4, r4, r0
@@ -238,7 +265,6 @@ F_08097558:
     and	r0, r1
     strh	r0, [r2, #4]
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     ldrh	r5, [r5, #22]

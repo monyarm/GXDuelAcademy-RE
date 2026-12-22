@@ -64,13 +64,16 @@ F_080B8244:
 .L_skip:
     ldr	r7, =str_main
 .ifdef REGION_JP
-    .hword 0x1C3E, 0x3608, 0x2202, 0x4690, 0xE00B
+    add	r6, r7, #0
+    add	r6, #8
+    movs	r2, #2
+    mov	r8, r2
+    b	.L_skip_8
 .else
     add	r6, r7, #6
     movs	r2, #2
     mov	r8, r2
     b	.L_skip_8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
 .endif
     .ltorg
 .L_skip_4:

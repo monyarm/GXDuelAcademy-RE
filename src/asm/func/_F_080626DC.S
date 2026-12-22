@@ -388,7 +388,11 @@ F_080626DC:
 .L_pool_26:
     .word 0xFFFF807F
 .L_skip_18:
+.ifdef REGION_JP
+    ldr	r0, .L_jp
+.else
     ldr	r0, [pc, #16]
+.endif
     ldr	r4, .L_pool_27
     add	r0, r0, r4
     ldr	r1, .L_pool_28
@@ -398,14 +402,23 @@ F_080626DC:
     lsl	r3, r3, #4
     b	.L_skip_21
     .hword 0x0000
+.L_jp:
+.ifdef REGION_JP
+    .word Duelist
+.else
     movs	r2, #80
     lsl	r2, r0, #8
+.endif
 .L_pool_27:
     .word 0x00005632
 .L_pool_28:
     .word 0xFFFF807F
 .L_skip_14:
+.ifdef REGION_JP
+    ldr	r2, .L_pool_29
+.else
     ldr	r2, [pc, #80]
+.endif
     ldr	r4, .L_pool_30
     add	r2, r2, r4
     ldrh	r3, [r2, #0]
@@ -500,7 +513,11 @@ F_080626DC:
 .L_pool_39:
     .word 0xFFFF807F
 .L_skip_22:
+.ifdef REGION_JP
+    ldr	r0, .L_jp_2
+.else
     ldr	r0, [pc, #28]
+.endif
     bl	AskQuestion
     ldr	r2, .L_pool_40
     ldr	r3, .L_pool_41
@@ -515,8 +532,13 @@ F_080626DC:
     ldr	r0, .L_pool_42
     and	r0, r3
     b	.L_skip_26
+.L_jp_2:
+.ifdef REGION_JP
+    .word str_it_s_the_damage_step + 0x18
+.else
     add	r1, pc, #512
     lsr	r6, r0, #5
+.endif
 .L_pool_40:
     .word Duelist
 .L_pool_41:
@@ -524,7 +546,11 @@ F_080626DC:
 .L_pool_42:
     .word 0xFFFF807F
 .L_case_3:
+.ifdef REGION_JP
+    movs	r0, #240
+.else
     .hword 0x20F0
+.endif
     lsl	r0, r0, #16
     bl	F_08009094
     cmp	r0, #0
@@ -677,7 +703,11 @@ F_080626DC:
 .L_pool_61:
     .word 0xFF807FFF
 .L_case_4:
+.ifdef REGION_JP
+    movs	r0, #1
+.else
     .hword 0x2001
+.endif
     ldrb	r1, [r6, #0]
     and	r0, r1
     cmp	r0, #0
@@ -766,7 +796,11 @@ F_080626DC:
 .L_pool_67:
     .word 0xFFFF807F
 .L_case_5:
+.ifdef REGION_JP
+    movs	r0, #96
+.else
     .hword 0x2060
+.endif
     cmp	r7, #0
     beq	.L_skip_35
     ldr	r0, .L_pool_68
@@ -844,7 +878,11 @@ F_080626DC:
 .L_pool_77:
     .word 0xFFFF807F
 .L_skip_38:
+.ifdef REGION_JP
+    ldr	r0, .L_jp_3
+.else
     ldr	r0, [pc, #28]
+.endif
     bl	AskYesOrNoQuestion
     ldr	r2, .L_pool_78
     ldr	r3, .L_pool_79
@@ -859,8 +897,13 @@ F_080626DC:
     ldr	r0, .L_pool_80
     and	r0, r3
     b	.L_skip_26
+.L_jp_3:
+.ifdef REGION_JP
+    .word 0x0949C330
+.else
     add	r1, pc, #680
     lsr	r6, r0, #5
+.endif
 .L_pool_78:
     .word Duelist
 .L_pool_79:
@@ -868,7 +911,11 @@ F_080626DC:
 .L_pool_80:
     .word 0xFFFF807F
 .L_case_8:
+.ifdef REGION_JP
+    ldr	r0, .L_jp_4
+.else
     .hword 0x4808
+.endif
     ldr	r1, .L_pool_81
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
@@ -887,8 +934,13 @@ F_080626DC:
     lsl	r1, r1, #11
     lsr	r1, r1, #24
     b	.L_loop_3
+.L_jp_4:
+.ifdef REGION_JP
+    .word PromptState
+.else
     ldrb	r0, [r2, #3]
     lsl	r2, r0, #8
+.endif
 .L_pool_81:
     .word 0x00000816
 .L_pool_82:
@@ -913,7 +965,11 @@ F_080626DC:
 .L_pool_84:
     .word 0xFFFF807F
 .L_case_9:
+.ifdef REGION_JP
+    movs	r0, #1
+.else
     .hword 0x2001
+.endif
     sub	r0, r0, r7
     movs	r1, #24
     movs	r2, #0
@@ -939,7 +995,11 @@ F_080626DC:
 .L_pool_87:
     .word 0xFFFF807F
 .L_case_10:
+.ifdef REGION_JP
+    ldr	r1, .L_jp_5
+.else
     .hword 0x4909
+.endif
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #5
@@ -961,8 +1021,13 @@ F_080626DC:
 .L_skip_25:
     strh	r0, [r2, #0]
     b	.L_skip_19
+.L_jp_5:
+.ifdef REGION_JP
+    .word 0x00005656
+.else
     ldrsb	r6, [r2, r1]
     .hword 0x0000   @ pad to 4-byte boundary before the pool
+.endif
 .L_pool_88:
     .word 0xFFFFE01F
 .L_pool_89:

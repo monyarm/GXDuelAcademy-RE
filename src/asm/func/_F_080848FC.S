@@ -54,6 +54,14 @@ F_080848FC:
     .word .L_case_9
     .word .L_case_10
 .L_pool_4:
+.ifdef REGION_JP
+    .word .L_jp
+    .word .L_jp_2
+    .word .L_jp_3
+    .word .L_jp_4
+    .word .L_jp_5
+    .word .L_jp_6
+.else
     .word F_080848FC + 0x318
     ldr	r4, .L_pool_27
     lsr	r0, r1, #32
@@ -65,6 +73,7 @@ F_080848FC:
     lsr	r0, r1, #32
     ldr	r7, .L_pool_5
     lsr	r0, r1, #32
+.endif
 .L_case:
     ldr	r4, .L_pool_7
     ldr	r6, .L_pool_8
@@ -83,7 +92,12 @@ F_080848FC:
     lsr	r2, r2, #24
     lsl	r2, r2, #2
 .L_pool_5:
+.ifdef REGION_JP
+    sub	r2, #64
+    strh	r2, [r4, #0]
+.else
     .word 0x80223A40
+.endif
     lsl	r0, r5, #12
     lsr	r0, r0, #24
     cmp	r0, #16
@@ -98,7 +112,12 @@ F_080848FC:
     strh	r0, [r1, #0]
     movs	r2, #128
 .L_pool_6:
+.ifdef REGION_JP
+    lsl	r2, r2, #19
+    ldrh	r0, [r2, #0]
+.else
     .word 0x881004D2
+.endif
     movs	r3, #128
     lsl	r3, r3, #2
     add	r1, r3, #0
@@ -165,7 +184,12 @@ F_080848FC:
     and	r4, r6
     str	r4, [r5, #0]
 .L_pool_12:
+.ifdef REGION_JP
+    b	.L_skip_8
+    .hword 0x0000
+.else
     .word 0x0000E182
+.endif
 .L_pool_13:
     .word 0x05000020
 .L_pool_14:
@@ -203,7 +227,12 @@ F_080848FC:
     lsl	r0, r1, #12
     lsr	r0, r0, #24
 .L_pool_18:
+.ifdef REGION_JP
+    cmp	r0, #15
+    bhi	.L_skip_9
+.else
     .word 0xD800280F
+.endif
     b	.L_skip_6
 .L_skip_9:
     and	r1, r6
@@ -244,9 +273,15 @@ F_080848FC:
     .word UnkRam_0202B4D0
 .L_case_6:
     ldr	r4, .L_pool_26
+.ifdef REGION_JP
+    ldr	r1, .L_jp_7
+    add	r0, r4, #0
+    movs	r2, #0
+.else
     .hword 0x490B   @ ldr	r1, [pc, #44]	@ (0x8084b14)
 .L_pool_25:
     .word 0x22001C20
+.endif
     movs	r3, #0
     bl	ObjAnimeDraw
     add	r0, r4, #0
@@ -265,13 +300,24 @@ F_080848FC:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_26:
     .word UnkRam_0202B500
+.L_jp_7:
+.ifdef REGION_JP
+    .word 0x003301F7
+.else
     lsl	r7, r6, #7
     lsl	r3, r6, #0
+.endif
 .L_case_7:
     ldr	r4, .L_pool_28
+.ifdef REGION_JP
+    ldr	r1, .L_jp_8
+    add	r0, r4, #0
+    movs	r2, #0
+.else
     .hword 0x4906   @ ldr	r1, [pc, #24]	@ (0x8084b34)
 .L_pool_27:
     .word 0x22001C20
+.endif
     movs	r3, #0
     bl	ObjAnimeDraw
     add	r0, r4, #0
@@ -280,8 +326,13 @@ F_080848FC:
     b	.L_skip_13
 .L_pool_28:
     .word UnkRam_0202B500
+.L_jp_8:
+.ifdef REGION_JP
+    .word 0x003301F7
+.else
     lsl	r7, r6, #7
     lsl	r3, r6, #0
+.endif
 .L_case_8:
     ldr	r5, .L_pool_30
     ldr	r1, .L_pool_31
@@ -299,9 +350,14 @@ F_080848FC:
     movs	r3, #1
     bl	ObjAnimeDraw
     add	r0, r4, #0
+.ifdef REGION_JP
+    bl	ObjAnimeUpdate
+    lsl	r0, r0, #16
+.else
     .hword 0xF05F
 .L_pool_29:
     .word 0x0400FE11
+.endif
     cmp	r0, #0
     beq	.L_skip_16
     b	.L_skip_6
@@ -317,9 +373,15 @@ F_080848FC:
     .word 0x001B0026
 .L_case_9:
     ldr	r4, .L_pool_35
+.ifdef REGION_JP
+    ldr	r1, .L_jp_9
+    add	r0, r4, #0
+    movs	r2, #0
+.else
     .hword 0x490C   @ ldr	r1, [pc, #48]	@ (0x8084bb0)
 .L_pool_33:
     .word 0x22001C20
+.endif
     movs	r3, #0
     bl	ObjAnimeDraw
     add	r0, r4, #0
@@ -332,15 +394,25 @@ F_080848FC:
     movs	r3, #1
     bl	ObjAnimeDraw
     add	r0, r5, #0
+.ifdef REGION_JP
+    bl	ObjAnimeUpdate
+    sub	r4, #48
+.else
     .hword 0xF05F
 .L_pool_34:
     .word 0x3C30FDEF
+.endif
     b	.L_skip_13
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_35:
     .word UnkRam_0202B500
+.L_jp_9:
+.ifdef REGION_JP
+    .word 0x003301F7
+.else
     lsl	r7, r6, #7
     lsl	r3, r6, #0
+.endif
 .L_pool_36:
     .word 0x001B0026
 .L_case_10:
@@ -385,6 +457,7 @@ F_080848FC:
     .word 0x001B0026
 .L_pool_40:
     .word 0x00100058
+.L_jp:
     ldr	r4, .L_pool_43
     ldr	r1, .L_pool_44
     add	r0, r4, #0
@@ -396,7 +469,12 @@ F_080848FC:
     add	r5, r4, #0
     add	r5, #20
 .L_pool_41:
+.ifdef REGION_JP
+    ldr	r1, .L_jp_10
+    add	r0, r5, #0
+.else
     .word 0x1C28490C
+.endif
     movs	r2, #0
     movs	r3, #1
     bl	ObjAnimeDraw
@@ -412,15 +490,26 @@ F_080848FC:
     bl	ObjAnimeUpdate
     sub	r4, #48
 .L_pool_42:
+.ifdef REGION_JP
+    b	.L_skip_13
+    .hword 0x0000
+.else
     .word 0x0000E12A
+.endif
 .L_pool_43:
     .word UnkRam_0202B500
 .L_pool_44:
     .word 0x003301F7
+.L_jp_10:
+.ifdef REGION_JP
+    .word 0x001B0026
+.else
     lsl	r6, r4, #0
     lsl	r3, r3, #0
+.endif
 .L_pool_45:
     .word 0x00100058
+.L_jp_2:
     ldr	r5, .L_pool_46
     ldr	r1, .L_pool_47
     add	r0, r5, #0
@@ -472,6 +561,7 @@ F_080848FC:
     .word 0x00100058
 .L_pool_50:
     .word 0x001B008A
+.L_jp_3:
     ldr	r5, .L_pool_53
     ldr	r1, .L_pool_54
     add	r0, r5, #0
@@ -481,9 +571,16 @@ F_080848FC:
     add	r0, r5, #0
     bl	ObjAnimeUpdate
 .L_pool_51:
+.ifdef REGION_JP
+    add	r4, r5, #0
+    add	r4, #20
+    ldr	r1, .L_jp_11
+    add	r0, r4, #0
+.else
     .word 0x34141C2C
 .L_pool_52:
     .word 0x1C20491F
+.endif
     movs	r2, #0
     movs	r3, #1
     bl	ObjAnimeDraw
@@ -543,8 +640,13 @@ F_080848FC:
     .word UnkRam_0202B500
 .L_pool_54:
     .word 0x003301F7
+.L_jp_11:
+.ifdef REGION_JP
+    .word 0x001B0026
+.else
     lsl	r6, r4, #0
     lsl	r3, r3, #0
+.endif
 .L_pool_55:
     .word 0x00100058
 .L_pool_56:
@@ -553,7 +655,12 @@ F_080848FC:
     .word 0xFFF00FFF
 .L_pool_58:
     .word 0xFFFFF00F
+.L_jp_4:
+.ifdef REGION_JP
+    ldr	r5, .L_jp_12
+.else
     .hword 0x4D26
+.endif
     ldr	r1, .L_pool_59
     add	r0, r5, #0
     movs	r2, #0
@@ -624,8 +731,13 @@ F_080848FC:
     orr	r0, r1
     strh	r0, [r2, #0]
     b	.L_skip_6
+.L_jp_12:
+.ifdef REGION_JP
+    .word UnkRam_0202B500
+.else
     push	{lr}
     lsl	r2, r0, #8
+.endif
 .L_pool_59:
     .word 0x003301F7
 .L_pool_60:
@@ -640,7 +752,12 @@ F_080848FC:
     .word 0xFFF00FFF
 .L_pool_65:
     .word 0xFFFFF00F
+.L_jp_5:
+.ifdef REGION_JP
+    ldr	r5, .L_jp_13
+.else
     .hword 0x4D28
+.endif
     ldr	r1, .L_pool_66
     add	r0, r5, #0
     movs	r2, #0
@@ -713,8 +830,13 @@ F_080848FC:
     strh	r0, [r4, #0]
     b	.L_skip_6
     .hword 0x0000
+.L_jp_13:
+.ifdef REGION_JP
+    .word UnkRam_0202B500
+.else
     push	{lr}
     lsl	r2, r0, #8
+.endif
 .L_pool_66:
     .word 0x003301F7
 .L_pool_67:
@@ -729,7 +851,12 @@ F_080848FC:
     .word 0xFFF00FFF
 .L_pool_72:
     .word 0xFFFFF00F
+.L_jp_6:
+.ifdef REGION_JP
+    ldr	r5, .L_jp_14
+.else
     .hword 0x4D27
+.endif
     ldr	r1, .L_pool_73
     add	r0, r5, #0
     movs	r2, #0
@@ -799,8 +926,13 @@ F_080848FC:
     movs	r0, #0
     b	.L_return
     .hword 0x0000
+.L_jp_14:
+.ifdef REGION_JP
+    .word UnkRam_0202B500
+.else
     push	{lr}
     lsl	r2, r0, #8
+.endif
 .L_pool_73:
     .word 0x003301F7
 .L_pool_74:
@@ -816,8 +948,13 @@ F_080848FC:
 .L_pool_79:
     .word 0xFFFFF00F
 .L_skip_4:
+.ifdef REGION_JP
+    bl	F_080E6E10
+    movs	r0, #1
+.else
     .hword 0xF061
     .hword 0xFF22, 0x2001   @ vhadd.u32	d2, d2, d1
+.endif
     bl	F_080E271C
     lsl	r0, r0, #16
     lsr	r0, r0, #16

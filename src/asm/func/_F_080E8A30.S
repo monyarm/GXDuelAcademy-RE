@@ -95,7 +95,11 @@ F_080E8A30:
     add	r3, r4, #0
     bl	F_080E03B8
     ldr	r2, =0x00002208
+.ifdef REGION_JP
+    sub	r4, #156
+.else
     sub	r4, #136
+.endif
     movs	r0, #0
     movs	r1, #48
     add	r3, r4, #0

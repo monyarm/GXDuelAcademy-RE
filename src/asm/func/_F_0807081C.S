@@ -45,10 +45,26 @@ F_0807081C:
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #0
+.ifdef REGION_JP
+    bne	.L_jp
+.else
     bne	.L_skip_4
+.endif
     ldr	r2, .L_pool_7
     add	r1, r5, r2
+.ifdef REGION_JP
+    movs	r0, #2
+    neg	r0, r0
+    ldrb	r2, [r1, #0]
+    and	r0, r2
+    strb	r0, [r1, #0]
+.L_jp:
+    ldr	r0, .L_skip_4
+    bl	AskQuestion
+    b	.L_skip_3
+.else
     b	.L_skip_5
+.endif
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_5:
     .word PromptState
@@ -57,9 +73,11 @@ F_0807081C:
 .L_pool_7:
     .word 0x00005669
 .L_skip_4:
+.ifndef REGION_JP
     ldr	r0, .L_pool_8
     bl	AskQuestion
     b	.L_skip_3
+.endif
 .L_pool_8:
     .word str_select_fusion_monster_in_the_list_to_spe
 .L_case_3:
@@ -176,7 +194,11 @@ F_0807081C:
 .L_pool_23:
     .word 0xFFFE01FF
 .L_case_5:
+.ifdef REGION_JP
+    movs	r0, #254
+.else
     .hword 0x20FE
+.endif
     bl	F_08009094
     cmp	r0, #0
     bne	.L_skip_9
@@ -275,7 +297,11 @@ F_0807081C:
 .L_pool_33:
     .word 0xFFFF0000
 .L_skip_17:
+.ifdef REGION_JP
+    ldr	r3, .L_pool_34
+.else
     ldr	r3, [pc, #176]
+.endif
     ldr	r4, [r3, #4]
     movs	r5, #15
     lsl	r1, r4, #5
@@ -380,7 +406,11 @@ F_0807081C:
 .L_pool_39:
     .word 0xFFFE01FF
 .L_skip_20:
+.ifdef REGION_JP
+    ldr	r2, .L_jp_2
+.else
     ldr	r2, [pc, #24]
+.endif
     add	r3, r5, r2
 .L_skip_6:
     ldr	r2, [r3, #0]
@@ -395,8 +425,13 @@ F_0807081C:
     orr	r0, r1
     str	r0, [r3, #0]
     b	.L_skip_10
+.L_jp_2:
+.ifdef REGION_JP
+    .word 0x00005668
+.else
     ldrsb	r0, [r5, r1]
     .hword 0x0000   @ pad to 4-byte boundary before the pool
+.endif
 .L_pool_40:
     .word 0xFFFE01FF
 .L_skip_12:
@@ -466,7 +501,11 @@ F_0807081C:
 .L_pool_46:
     .word 0xFFFE01FF
 .L_skip_2:
+.ifdef REGION_JP
+    ldr	r2, .L_jp_3
+.else
     ldr	r2, [pc, #20]
+.endif
     add	r1, r1, r2
 .L_skip_5:
     movs	r0, #2
@@ -480,5 +519,10 @@ F_0807081C:
     pop	{r0}
     bx	r0
     .hword 0x0000
+.L_jp_3:
+.ifdef REGION_JP
+    .word 0x00005669
+.else
     ldrsb	r1, [r5, r1]
     .hword 0x0000   @ pad to 4-byte boundary
+.endif

@@ -32,7 +32,6 @@ F_08058E28:
     cmp	r0, #1
     beq	.L_skip
     b	.L_skip_9
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
     cmp	r0, #3
@@ -152,10 +151,13 @@ F_08058E28:
 .L_skip_34:
     movs	r0, #0
     b	.L_skip_38
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_36:
+.ifdef REGION_JP
+    ldr	r4, =UnkRam_0202048C
+.else
     ldr	r4, [pc, #40]
+.endif
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #31
     lsr	r1, r1, #31
@@ -176,8 +178,10 @@ F_08058E28:
     orr	r0, r1
     str	r0, [r4, #48]
     b	.L_skip_34
+.ifndef REGION_JP
     lsl	r4, r1, #18
     lsl	r2, r0, #8
+.endif
     .ltorg
 .L_skip_37:
     movs	r3, #1
@@ -227,12 +231,20 @@ F_08058E28:
     b	.L_skip_41
     .ltorg
 .L_skip_39:
+.ifdef REGION_JP
+    ldr	r1, =0x0000078C
+.else
     ldr	r1, [pc, #4]
+.endif
     add	r0, r6, r1
     b	.L_skip_42
+.ifdef REGION_JP
+    .ltorg
+.else
     .hword 0x0000
     lsl	r4, r1, #30
     .hword 0x0000
+.endif
 .L_skip_7:
     ldr	r2, =0x0000078C
     add	r1, r6, r2
@@ -259,7 +271,6 @@ F_08058E28:
     movs	r1, #144
     lsl	r1, r1, #12
     b	.L_skip_45
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_44:
     ldr	r2, =0x000007BC
@@ -342,7 +353,6 @@ F_08058E28:
     ldr	r3, =EffectContext_unk_7BC_0
     add	r2, r2, r3
     b	.L_skip_50
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     ldr	r0, =PromptState
@@ -398,15 +408,21 @@ F_08058E28:
     b	.L_skip_41
     .ltorg
 .L_skip_51:
+.ifdef REGION_JP
+    ldr	r0, =str_select_spell_trap_card_to_activate
+.else
     ldr	r0, [pc, #12]
+.endif
     bl	AskQuestion
     ldr	r2, =EffectContext
     ldr	r3, =EffectContext_unk_7BC_0
     add	r2, r2, r3
     b	.L_skip_50
+.ifndef REGION_JP
     .hword 0x0000
     ldr	r6, [sp, #640]
     lsr	r6, r0, #5
+.endif
     .ltorg
 .L_skip_13:
     cmp	r5, #0
@@ -414,7 +430,6 @@ F_08058E28:
     ldr	r1, =UnkRam_020204A4
     movs	r0, #9
     b	.L_skip_56
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_55:
     ldr	r1, =UnkRam_0202048C
@@ -482,7 +497,6 @@ F_08058E28:
     movs	r0, #38
     bl	QueueAction
     b	.L_skip_34
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_57:
     ldr	r2, =EffectContext
@@ -505,7 +519,11 @@ F_08058E28:
     b	.L_skip_34
     .ltorg
 .L_skip_4:
+.ifdef REGION_JP
+    ldr	r1, =Duelist
+.else
     ldr	r1, [pc, #20]
+.endif
     ldr	r2, =0x00005669
     add	r1, r1, r2
     movs	r0, #1
@@ -515,9 +533,11 @@ F_08058E28:
     beq	.L_skip_61
     bl	F_08078688
     b	.L_skip_34
+.ifndef REGION_JP
     .hword 0x0000
     movs	r2, #80
     lsl	r2, r0, #8
+.endif
     .ltorg
 .L_skip_61:
     ldr	r0, =0x000007BC
@@ -537,12 +557,20 @@ F_08058E28:
     b	.L_skip_34
     .ltorg
 .L_skip_18:
+.ifdef REGION_JP
+    ldr	r1, =0x0000078C
+.else
     ldr	r1, [pc, #4]
+.endif
     add	r0, r6, r1
     b	.L_skip_42
+.ifdef REGION_JP
+    .ltorg
+.else
     .hword 0x0000
     lsl	r4, r1, #30
     .hword 0x0000
+.endif
 .L_skip_15:
     cmp	r5, #0
     beq	.L_skip_62
@@ -583,10 +611,13 @@ F_08058E28:
     orr	r0, r1
     str	r0, [r2, #0]
     b	.L_skip_34
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
+.ifdef REGION_JP
+    ldr	r0, =UnkRam_02020630
+.else
     ldr	r0, [pc, #52]
+.endif
     movs	r1, #212
     lsl	r1, r1, #2
     add	r0, r0, r1
@@ -615,14 +646,15 @@ F_08058E28:
     ldr	r0, =0x0000078C
     add	r3, r6, r0
     b	.L_skip_41
+.ifndef REGION_JP
     lsl	r0, r6, #24
     lsl	r2, r0, #8
+.endif
     .ltorg
 .L_skip_65:
     ldr	r1, =0x0000078C
     add	r0, r6, r1
     b	.L_skip_42
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
     cmp	r5, #0
@@ -635,7 +667,6 @@ F_08058E28:
     add	r0, r4, #0
     sub	r0, #24
     b	.L_skip_42
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_66:
     ldr	r4, =UnkRam_0202048C
@@ -651,7 +682,11 @@ F_08058E28:
     b	.L_skip_68
     .ltorg
 .L_skip_67:
+.ifdef REGION_JP
+    ldr	r3, =EffectContext
+.else
     ldr	r3, [pc, #60]
+.endif
     ldr	r2, =0x000007BC
     add	r4, r3, r2
     ldr	r2, [r4, #0]
@@ -684,13 +719,14 @@ F_08058E28:
     orr	r0, r1
     strb	r0, [r3, #0]
     b	.L_skip_34
+.ifndef REGION_JP
     .hword 0xFD00, 0x0201   @ stc2	2, cr0, [r0, #-4]
+.endif
     .ltorg
 .L_skip_69:
     ldr	r1, =0x0000078C
     add	r0, r3, r1
     b	.L_skip_42
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldr	r2, =0x0000078C
@@ -709,5 +745,4 @@ F_08058E28:
     pop	{r4, r5, r6}
     pop	{r1}
     bx	r1
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

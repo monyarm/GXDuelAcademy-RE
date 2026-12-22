@@ -64,12 +64,8 @@ F_080C5DB0:
     b	.L_skip_4
     .ltorg
 .L_case_3:
-    .hword 0xF000
-    .ifdef REGION_JP
-    .hword 0xFBE4, 0x2800
-    .else
-    .hword 0xFBE0, 0x2800   @ umlal	r2, r8, r0, r0
-    .endif
+    bl	F_080C6604
+    cmp	r0, #0
     beq	.L_return
     ldr	r0, =PdaScreen
     movs	r1, #16
@@ -109,12 +105,8 @@ F_080C5DB0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    .hword 0xF000
-    .ifdef REGION_JP
-    .hword 0xFBB8, 0x2800
-    .else
-    .hword 0xFBB4, 0x2800   @ @	<UNDEFINED> instruction: 0xfbb42800
-    .endif
+    bl	F_080C6604
+    cmp	r0, #0
     beq	.L_return
     ldr	r0, =PdaScreen
     movs	r1, #16

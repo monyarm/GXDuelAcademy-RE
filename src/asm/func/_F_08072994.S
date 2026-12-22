@@ -30,11 +30,7 @@ F_08072994:
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #80
-    .ifdef REGION_JP
-    .hword 0xF07F, 0xFDFA
-    .else
-    .hword 0xF07F, 0xFE6E   @ bl	0x80f26ac
-    .endif
+    bl	F_080F26AC
     sub	r6, #80
     sub	r5, #80
     cmp	r4, r7

@@ -43,10 +43,18 @@ F_080E2048:
     bl	StringConcatenateWithInt
     b	.L_skip_6
 .L_skip_5:
+.ifdef REGION_JP
+    ldr	r1, =SaveData
+    movs	r0, #7
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
+.endif
     bne	.L_skip_7
     add	r0, r6, #0
     mov	r1, r8

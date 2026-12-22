@@ -204,7 +204,6 @@ F_0808919C:
     add	r2, r6, #0
     bl	ValidateTargetListStrict
     b	.L_skip_13
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     add	r0, sp, #4
@@ -256,7 +255,6 @@ F_0808919C:
     bgt	.L_skip_20
     sub	r0, #30
     b	.L_skip_21
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
     ldr	r0, =0x0000149C
@@ -315,6 +313,7 @@ F_0808919C:
     add	r1, r4, #0
     bl	ReplaceStringInTemplate2
     add	r5, sp, #516
+.ifndef REGION_JP
     ldr	r0, =0x00001166
     add	r2, r4, r0
     add	r0, r5, #0
@@ -325,13 +324,28 @@ F_0808919C:
     add	r0, sp, #4
     add	r1, r5, #0
     bl	ReplaceStringInTemplate2
+.endif
     ldr	r0, =0x0000115A
     add	r2, r4, r0
     add	r0, r5, #0
     add	r1, sp, #4
     bl	ReplaceStringInTemplate2
+.ifdef REGION_JP
+    ldr	r1, =0x00001142
+    add	r2, r4, r1
+    add	r0, sp, #4
+    add	r1, r5, #0
+    bl	ReplaceStringInTemplate2
+    ldr	r0, =0x0000114A
+    add	r2, r4, r0
+    add	r0, r5, #0
+    add	r1, sp, #4
+    bl	ReplaceStringInTemplate2
+    ldr	r1, =0x00001152
+.else
     movs	r1, #139
     lsl	r1, r1, #5
+.endif
     add	r4, r4, r1
     add	r0, sp, #4
     add	r1, r5, #0
@@ -359,7 +373,6 @@ F_0808919C:
     strb	r0, [r1, #0]
     movs	r0, #0
     b	.L_skip_23
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     movs	r0, #1

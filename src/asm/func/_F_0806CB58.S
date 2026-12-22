@@ -63,11 +63,15 @@ F_0806CB58:
     cmp	r1, r0
     bgt	.L_skip_10
     sub	r0, #12
+.ifdef REGION_JP
+    b	.L_skip_16
+.else
     cmp	r1, r0
     bne	.L_skip_11
     b	.L_skip_12
 .L_skip_11:
     b	.L_skip_7
+.endif
     .ltorg
 .L_skip_10:
     ldr	r0, =CARD_SLATE_WARRIOR
@@ -76,7 +80,6 @@ F_0806CB58:
     b	.L_skip_14
 .L_skip_13:
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     ldr	r0, =CARD_BALLOON_LIZARD
@@ -101,7 +104,6 @@ F_0806CB58:
     cmp	r1, r0
     beq	.L_skip_2
     b	.L_skip_7
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
     ldr	r0, =CARD_B_E_S_CRYSTAL_CORE
@@ -132,7 +134,6 @@ F_0806CB58:
     lsl	r1, r6, #16
     lsr	r1, r1, #16
     b	.L_skip_22
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_19:
     movs	r1, #59
@@ -180,14 +181,15 @@ F_0806CB58:
     cmp	r3, #0
     beq	.L_skip_25
     ldr	r0, =0x0000803B
+.ifndef REGION_JP
     b	.L_skip_25
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     movs	r0, #60
     cmp	r5, #0
     beq	.L_skip_25
     ldr	r0, =0x0000803C
+.endif
 .L_skip_25:
     lsl	r1, r6, #16
     lsr	r1, r1, #16
@@ -344,5 +346,4 @@ F_0806CB58:
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

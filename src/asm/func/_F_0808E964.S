@@ -25,7 +25,6 @@ F_0808E964:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -95,15 +94,27 @@ F_0808E964:
     movs	r1, #4
     bl	F_080DEE70
     ldr	r2, =TextState
+.ifdef REGION_JP
+    ldr	r0, =SaveData
+    movs	r1, #7
+    ldrb	r0, [r0, #0]
+    and	r1, r0
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
     eor	r1, r0
+.endif
     neg	r1, r1
     lsr	r1, r1, #31
     and	r1, r6
+.ifdef REGION_JP
+    movs	r0, #2
+    neg	r0, r0
+.else
     sub	r0, #76
+.endif
     ldrb	r3, [r2, #8]
     and	r0, r3
     orr	r0, r1
@@ -130,7 +141,12 @@ F_0808E964:
     add	r0, r0, r1
     asr	r0, r0, #1
     strh	r0, [r7, #10]
+.ifdef REGION_JP
+    add	r6, r5, #0
+    add	r6, #8
+.else
     add	r6, r5, #6
+.endif
     add	r0, r6, #0
     bl	GetTextWidth
     sub	r4, r4, r0
@@ -309,7 +325,6 @@ F_0808E964:
     add	r0, #1
     strb	r0, [r5, #14]
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
     movs	r7, #0
@@ -438,7 +453,6 @@ F_0808E964:
 .L_skip_19:
     ldr	r1, =DuelState
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
     movs	r7, #0
@@ -531,7 +545,6 @@ F_0808E964:
     add	r0, #1
     strb	r0, [r1, #14]
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     ldr	r4, =DuelFieldState
@@ -550,7 +563,6 @@ F_0808E964:
     strh	r0, [r4, #4]
     movs	r0, #1
     b	.L_skip_23
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     movs	r0, #0

@@ -53,11 +53,20 @@ F_080C4BDC:
     add	r3, r4, #0
     bl	F_080C4898
     ldr	r1, =TextState
+.ifdef REGION_JP
+    movs	r0, #3
+    neg	r0, r0
+    ldrb	r2, [r1, #8]
+    and	r0, r2
+    strb	r0, [r1, #8]
+    add	r4, #92
+.else
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
     strb	r0, [r1, #8]
     add	r4, #74
+.endif
     b	.L_skip_2
     .ltorg
 .L_case_2:
@@ -72,11 +81,20 @@ F_080C4BDC:
     add	r3, r4, #0
     bl	F_080C4898
     ldr	r1, =TextState
+.ifdef REGION_JP
+    movs	r0, #3
+    neg	r0, r0
+    ldrb	r2, [r1, #8]
+    and	r0, r2
+    strb	r0, [r1, #8]
+    add	r4, #116
+.else
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
     strb	r0, [r1, #8]
     add	r4, #90
+.endif
     b	.L_skip_2
     .ltorg
 .L_case_3:
@@ -91,11 +109,20 @@ F_080C4BDC:
     add	r3, r4, #0
     bl	F_080C4898
     ldr	r1, =TextState
+.ifdef REGION_JP
+    movs	r0, #3
+    neg	r0, r0
+    ldrb	r2, [r1, #8]
+    and	r0, r2
+    strb	r0, [r1, #8]
+    add	r4, #148
+.else
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
     strb	r0, [r1, #8]
     add	r4, #112
+.endif
     b	.L_skip_2
     .ltorg
 .L_case_4:
@@ -110,11 +137,20 @@ F_080C4BDC:
     add	r3, r4, #0
     bl	F_080C4898
     ldr	r1, =TextState
+.ifdef REGION_JP
+    movs	r0, #3
+    neg	r0, r0
+    ldrb	r2, [r1, #8]
+    and	r0, r2
+    strb	r0, [r1, #8]
+    add	r4, #164
+.else
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
     strb	r0, [r1, #8]
     add	r4, #120
+.endif
     b	.L_skip_2
     .ltorg
 .L_case_5:
@@ -129,11 +165,20 @@ F_080C4BDC:
     add	r3, r4, #0
     bl	F_080C4898
     ldr	r1, =TextState
+.ifdef REGION_JP
+    movs	r0, #3
+    neg	r0, r0
+    ldrb	r2, [r1, #8]
+    and	r0, r2
+    strb	r0, [r1, #8]
+    add	r4, #190
+.else
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
     strb	r0, [r1, #8]
     add	r4, #126
+.endif
     b	.L_skip_2
     .ltorg
 .L_case_6:
@@ -148,11 +193,20 @@ F_080C4BDC:
     add	r3, r4, #0
     bl	F_080C4898
     ldr	r1, =TextState
+.ifdef REGION_JP
+    movs	r0, #3
+    neg	r0, r0
+    ldrb	r2, [r1, #8]
+    and	r0, r2
+    strb	r0, [r1, #8]
+    add	r4, #222
+.else
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
     strb	r0, [r1, #8]
     add	r4, #136
+.endif
     b	.L_skip_2
     .ltorg
 .L_case_7:
@@ -167,11 +221,22 @@ F_080C4BDC:
     add	r3, r4, #0
     bl	F_080C4898
     ldr	r1, =TextState
+.ifdef REGION_JP
+    movs	r0, #3
+    neg	r0, r0
+    ldrb	r2, [r1, #8]
+    and	r0, r2
+    strb	r0, [r1, #8]
+    movs	r0, #132
+    lsl	r0, r0, #1
+    add	r4, r4, r0
+.else
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
     strb	r0, [r1, #8]
     add	r4, #158
+.endif
 .L_skip_2:
     movs	r0, #4
     movs	r1, #20
@@ -192,11 +257,22 @@ F_080C4BDC:
     add	r3, r4, #0
     bl	F_080C4898
     ldr	r1, =TextState
+.ifdef REGION_JP
+    movs	r0, #3
+    neg	r0, r0
+    ldrb	r2, [r1, #8]
+    and	r0, r2
+    strb	r0, [r1, #8]
+    movs	r0, #172
+    lsl	r0, r0, #1
+    add	r4, r4, r0
+.else
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
     strb	r0, [r1, #8]
     add	r4, #202
+.endif
     movs	r0, #4
     movs	r1, #20
     movs	r2, #8

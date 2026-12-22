@@ -147,12 +147,8 @@ SelectTargetOjamaKing:
     lsl	r2, r0, #8
     .ltorg
 .L_skip_7:
-    .hword 0xF7B1
-    .ifdef REGION_JP
-    .hword 0xFBC0, 0x2800
-    .else
-    .hword 0xFA56, 0x2800   @ @	<UNDEFINED> instruction: 0xfa562800
-    .endif
+    bl	F_08008FF8
+    cmp	r0, #0
     beq	.L_loop
     ldr	r3, =Duelist
     ldr	r4, =0x00005666

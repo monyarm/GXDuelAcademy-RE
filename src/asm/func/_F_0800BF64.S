@@ -22,7 +22,6 @@ F_0800BF64:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	pc, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_jumptable:
     .word .L_case
@@ -54,29 +53,48 @@ F_0800BF64:
     ldr	r0, =str_opponent_is_processing
     cmp	r1, #0
     bne	.L_skip_3
+.ifdef REGION_JP
+    movs	r3, #219
+    lsl	r3, r3, #4
+.else
     ldr	r3, =0x00000C28
+.endif
     add	r0, r0, r3
 .L_skip_3:
     ldr	r1, =str_single
     add	r2, r1, #0
+.ifdef REGION_JP
+    add	r2, #10
+.else
     add	r2, #8
+.endif
     bl	F_0809BBD4
     b	.L_case_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
     ldr	r0, =str_opponent_is_processing
+.ifdef REGION_JP
+    ldr	r2, =0xFFFFE9DC
+    add	r1, r0, r2
+    ldr	r3, =0xFFFFE9E4
+.else
     ldr	r2, =0xFFFFE9A8
     add	r1, r0, r2
     ldr	r3, =0xFFFFE9AE
+.endif
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
     ldr	r0, =str_select_heads_or_tails
+.ifdef REGION_JP
+    ldr	r2, =0x00002A22
+    add	r1, r0, r2
+    ldr	r3, =0x00002A2A
+.else
     ldr	r2, =0x0000289C
     add	r1, r0, r2
     ldr	r3, =0x000028A2
+.endif
 .L_skip_4:
     add	r2, r0, r3
     bl	F_0809BBD4
@@ -85,16 +103,26 @@ F_0800BF64:
 .L_case_3:
     ldr	r0, =str_select_to_go_first_or_second
     add	r1, r0, #0
+.ifdef REGION_JP
+    add	r1, #28
+    add	r2, r0, #0
+    add	r2, #34
+.else
     add	r1, #30
     add	r2, r0, #0
     add	r2, #40
+.endif
     bl	F_0809BBD4
     b	.L_case_4
     .ltorg
 .L_case_7:
     ldr	r0, =str_opponent_is_processing
     add	r1, r0, #0
+.ifdef REGION_JP
+    sub	r1, #36
+.else
     sub	r1, #40
+.endif
     add	r2, r0, #0
     sub	r2, #30
     bl	F_0809BBD4
@@ -105,7 +133,6 @@ F_0800BF64:
     strb	r0, [r1, #0]
     movs	r0, #0
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     bl	F_0809BDDC

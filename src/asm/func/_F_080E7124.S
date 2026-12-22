@@ -43,14 +43,21 @@ F_080E7124:
     ldr	r0, =0xFFFFC03F
     and	r0, r3
     b	.L_skip_3
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
+.ifdef REGION_JP
+    bl	F_080DC4A4
+    bl	F_080E27CC
+    bl	BgResetOffsets
+    bl	ClearScreenFade
+    ldr	r0, =0x0202B0D0
+.else
     .hword 0xF7F5
     .hword 0xF98E, 0xF7FB   @ vst4.16	{d15[3],d17[3],d19[3],d21[3]}, [lr :64], fp
     .hword 0xFB20, 0xF7FB   @ @	<UNDEFINED> instruction: 0xfb20f7fb
     .hword 0xFB16, 0xF7FB   @ @	<UNDEFINED> instruction: 0xfb16f7fb
     .hword 0xF8DE, 0x480C   @ ldr.w	r4, [lr, #2060]	@ 0x80c
+.endif
     bl	F_080E137C
     bl	F_080E7048
     ldr	r0, =ScreenWork
@@ -74,6 +81,8 @@ F_080E7124:
     pop	{r4, r5}
     pop	{r1}
     bx	r1
+.ifndef REGION_JP
     sub	sp, #320
     lsl	r2, r0, #8
+.endif
     .ltorg

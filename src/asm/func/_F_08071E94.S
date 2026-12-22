@@ -15,7 +15,6 @@ F_08071E94:
     cmp	r0, #0
     beq	.L_skip_4
     b	.L_skip_5
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     cmp	r0, #2
@@ -76,35 +75,76 @@ F_08071E94:
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r4, [r0, #0]
+.ifdef REGION_JP
+    movs	r0, #144
+    lsl	r0, r0, #5
+.else
     ldr	r0, =CARD_BLAST_SPHERE
     cmp	r4, r0
     beq	.L_skip_12
     cmp	r4, r0
     bgt	.L_skip_13
     sub	r0, #174
+.endif
     cmp	r4, r0
     beq	.L_skip_12
     cmp	r4, r0
+.ifdef REGION_JP
+    bgt	.L_jp
+.else
     bgt	.L_skip_14
+.endif
     sub	r0, #61
     cmp	r4, r0
     beq	.L_skip_12
+.ifdef REGION_JP
+    cmp	r4, r0
+    bgt	.L_skip_14
+    sub	r0, #40
+    b	.L_jp_2
+.else
     add	r0, #40
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.endif
     .ltorg
 .L_skip_14:
+.ifdef REGION_JP
+    ldr	r0, =0x000011D8
+.else
     ldr	r0, =CARD_MORPHING_JAR
+.endif
     cmp	r4, r0
     beq	.L_skip_12
+.ifdef REGION_JP
+    add	r0, #29
+    b	.L_jp_2
+    .ltorg
+.L_jp:
+    ldr	r0, =0x00001369
+    cmp	r4, r0
+    beq	.L_skip_12
+    cmp	r4, r0
+    bgt	.L_skip_13
+    sub	r0, #227
+    cmp	r4, r0
+    beq	.L_skip_12
+    add	r0, #171
+.L_jp_2:
+    cmp	r4, r0
+    beq	.L_skip_12
+    b	.L_skip_17
+.else
     add	r0, #11
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.endif
     .ltorg
 .L_skip_13:
     ldr	r0, =CARD_KISEITAI
     cmp	r4, r0
     beq	.L_skip_12
+.ifdef REGION_JP
+    add	r0, #163
+.else
     cmp	r4, r0
     bgt	.L_skip_16
     sub	r0, #63
@@ -121,6 +161,7 @@ F_08071E94:
     cmp	r4, r0
     beq	.L_skip_12
     ldr	r0, =CARD_GIANT_KOZAKY
+.endif
     cmp	r4, r0
     bne	.L_skip_17
 .L_skip_12:
@@ -141,11 +182,14 @@ F_08071E94:
 .L_skip_8:
     add	r7, #1
     cmp	r7, #4
+.ifdef REGION_JP
+    ble	.L_loop
+.else
     bgt	.L_skip_19
     b	.L_loop
+.endif
 .L_skip_19:
     b	.L_skip_20
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
     movs	r7, #0
@@ -201,7 +245,6 @@ F_08071E94:
     strb	r0, [r1, #1]
     movs	r0, #0
     b	.L_return
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r2, =Duelist

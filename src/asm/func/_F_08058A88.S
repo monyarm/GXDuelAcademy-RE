@@ -91,7 +91,6 @@ F_08058A88:
     cmp	r3, #1
     beq	.L_skip_4
     b	.L_case_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
     ldr	r1, =str_you_summoned_a_monster
@@ -129,7 +128,6 @@ F_08058A88:
     cmp	r3, #1
     beq	.L_skip_6
     b	.L_case_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     ldr	r1, =str_you_flip_summoned_a_monster
@@ -167,7 +165,6 @@ F_08058A88:
     cmp	r3, #1
     beq	.L_skip_8
     b	.L_case_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
     ldr	r1, =str_you_special_summoned_a_monster
@@ -205,7 +202,6 @@ F_08058A88:
     cmp	r3, #1
     beq	.L_skip_10
     b	.L_case_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
     ldr	r1, =str_you_he_set_a_monster
@@ -267,7 +263,6 @@ F_08058A88:
     cmp	r3, #1
     beq	.L_skip_12
     b	.L_case_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
     ldr	r1, =str_you_declared_an_attack
@@ -285,7 +280,6 @@ F_08058A88:
     bne	.L_skip_13
     ldr	r1, =str_it_s_the_damage_step
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
     ldr	r3, =Duelist
@@ -341,7 +335,6 @@ F_08058A88:
     add	r0, r5, #0
     bl	StrCopy
     b	.L_case_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_21:
     ldr	r1, =str_you_received_damage
@@ -352,10 +345,18 @@ F_08058A88:
     bl	StringLength
     cmp	r0, #0
     ble	.L_skip_14
+.ifdef REGION_JP
+    ldr	r1, =SaveData
+    movs	r0, #7
+    ldrb	r1, [r1, #0]
+    and	r0, r1
+    cmp	r0, #0
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
     cmp	r0, #74
+.endif
     beq	.L_skip_15
     ldr	r1, =table_17D621C + 0x18C
     add	r0, r5, #0
@@ -365,7 +366,6 @@ F_08058A88:
     add	r0, r5, #0
     bl	StrCat
     b	.L_skip_16
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_14:
     ldr	r1, =str_activate_the_effect_of_spell_trap_effect

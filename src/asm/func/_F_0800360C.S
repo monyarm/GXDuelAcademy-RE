@@ -58,7 +58,6 @@ F_0800360C:
     movs	r2, #4
     mov	r8, r2
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldr	r2, =type_ptr_table_main
@@ -93,7 +92,6 @@ F_0800360C:
     b	.L_skip_9
 .L_skip_8:
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
     movs	r4, #0
@@ -165,7 +163,6 @@ F_0800360C:
     bgt	.L_skip_20
     ldr	r0, =0x0000138B
     b	.L_skip_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_20:
     ldr	r0, =0x000014C7
@@ -187,7 +184,6 @@ F_0800360C:
     beq	.L_skip_15
     add	r0, #25
     b	.L_skip_19
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
     ldr	r0, =CARD_MOKEY_MOKEY_KING
@@ -203,7 +199,6 @@ F_0800360C:
     bgt	.L_skip_24
     sub	r0, #2
     b	.L_skip_22
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_24:
     ldr	r0, =CARD_DARK_FLARE_KNIGHT
@@ -214,7 +209,6 @@ F_0800360C:
     cmp	r1, r0
     beq	.L_skip_15
     b	.L_skip_25
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_23:
     ldr	r0, =CARD_ELEMENTAL_HERO_THUNDER_GIANT
@@ -231,7 +225,6 @@ F_0800360C:
     cmp	r1, r0
     blt	.L_skip_25
     b	.L_skip_15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_26:
     ldr	r0, =CARD_UFOROID_FIGHTER
@@ -246,7 +239,6 @@ F_0800360C:
 .L_skip_15:
     ldr	r1, =str_fus_ef
     b	.L_skip_14
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
     ldr	r1, =str_fusion
@@ -270,7 +262,6 @@ F_0800360C:
     bgt	.L_skip_29
     ldr	r0, =0x00001281
     b	.L_skip_30
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_29:
     ldr	r0, =0x00001641
@@ -292,7 +283,6 @@ F_0800360C:
     mov	r0, sp
     bl	StrCat
     b	.L_skip_4
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
     ldr	r1, =str_ritual
@@ -300,11 +290,18 @@ F_0800360C:
     bl	StrCat
 .L_skip_4:
     ldr	r6, =TextState
+.ifdef REGION_JP
+    ldr	r7, =SaveData
+    movs	r1, #7
+    ldrb	r0, [r7, #0]
+    and	r1, r0
+.else
     ldr	r5, =rom_game_code + 0x2
     ldrh	r0, [r5, #0]
     lsr	r1, r0, #8
     movs	r7, #74
     eor	r1, r7
+.endif
     neg	r1, r1
     lsr	r1, r1, #31
     movs	r0, #2
@@ -328,10 +325,17 @@ F_0800360C:
     and	r0, r1
     strb	r0, [r6, #8]
 .L_skip_32:
+.ifdef REGION_JP
+    ldrb	r7, [r7, #0]
+    lsl	r0, r7, #29
+    movs	r4, #2
+    cmp	r0, #0
+.else
     ldrh	r5, [r5, #0]
     lsr	r0, r5, #8
     movs	r4, #2
     cmp	r0, r7
+.endif
     bne	.L_skip_33
     movs	r4, #3
 .L_skip_33:
@@ -361,7 +365,11 @@ F_0800360C:
     mov	r1, r8
     bl	F_080E0A84
     movs	r1, #0
+.ifdef REGION_JP
+    ldr	r2, =card_desc_offsets
+.else
     ldr	r2, =card_desc_offsets - 0x4
+.endif
     mov	ip, r2
     ldr	r0, =card_descriptions
     mov	r8, r0

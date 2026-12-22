@@ -732,12 +732,8 @@ F_08082A04:
     b	.L_skip_5
     .ltorg
 .L_skip_2:
-    .hword 0xF063
-    .ifdef REGION_JP
-    .hword 0xFE5A, 0x2001
-    .else
-    .hword 0xFECC, 0x2001   @ cdp2	0, 12, cr2, cr12, cr1, {0}
-    .endif
+    bl	F_080E6E10
+    movs	r0, #1
 .L_return:
     pop	{r4, r5, r6}
     pop	{r1}

@@ -63,12 +63,8 @@ F_080C59F8:
     b	.L_skip_2
     .ltorg
 .L_case_3:
-    .hword 0xF7FD
-    .ifdef REGION_JP
-    .hword 0xF830, 0x2800
-    .else
-    .hword 0xF8A2, 0x2800   @ strh.w	r2, [r2, #2048]	@ 0x800
-    .endif
+    bl	F_080C2BD0
+    cmp	r0, #0
     beq	.L_return
     ldr	r2, =PdaScreen
     movs	r0, #0
@@ -105,12 +101,8 @@ F_080C59F8:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    .hword 0xF7FD
-    .ifdef REGION_JP
-    .hword 0xF806, 0x2800
-    .else
-    .hword 0xF878, 0x2800   @ ldr??.w	r2, [r8, <undefined>]
-    .endif
+    bl	F_080C2BD0
+    cmp	r0, #0
     beq	.L_return
     ldr	r2, =PdaScreen
     movs	r0, #0

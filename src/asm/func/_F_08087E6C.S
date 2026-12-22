@@ -475,12 +475,8 @@ F_08087E6C:
     b	.L_skip_37
     .ltorg
 .L_case_9:
-    .hword 0xF02E
-    .ifdef REGION_JP
-    .hword 0xFB88, 0xE0D1
-    .else
-    .hword 0xFBDA, 0xE0D1   @ smlsldx	lr, r0, sl, r1
-    .endif
+    bl	F_080B6A58
+    b	.L_skip_10
 .L_case_10:
     ldr	r0, =CardListScreen_unk_18E8_0
     add	r0, r8

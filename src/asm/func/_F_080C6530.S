@@ -1,12 +1,22 @@
 .file "_F_080C6530.S"
 .thumb
 F_080C6530:
+.ifdef REGION_JP
+    push	{r4, r5, lr}
+.else
     push	{r4, r5, r6, lr}
+.endif
     sub	sp, #8
     ldr	r5, =TextState
+.ifdef REGION_JP
+    movs	r0, #2
+    ldrb	r1, [r5, #8]
+    orr	r0, r1
+.else
     movs	r6, #2
     ldrb	r0, [r5, #8]
     orr	r0, r6
+.endif
     strb	r0, [r5, #8]
     add	r1, r5, #0
     add	r1, #44
@@ -37,11 +47,21 @@ F_080C6530:
     movs	r2, #2
     add	r3, r4, #0
     bl	F_080C4898
+.ifdef REGION_JP
+    movs	r0, #3
+    neg	r0, r0
+    ldrb	r1, [r5, #8]
+    and	r0, r1
+    strb	r0, [r5, #8]
+    ldr	r2, =0x000003B6
+    add	r4, r4, r2
+.else
     ldrb	r0, [r5, #8]
     orr	r0, r6
     strb	r0, [r5, #8]
     ldr	r0, =0x000002AA
     add	r4, r4, r0
+.endif
     movs	r0, #4
     movs	r1, #20
     movs	r2, #8
@@ -60,10 +80,19 @@ F_080C6530:
     movs	r2, #2
     add	r3, r4, #0
     bl	F_080C4898
+.ifdef REGION_JP
+    movs	r0, #3
+    neg	r0, r0
+    ldrb	r1, [r5, #8]
+    and	r0, r1
+    strb	r0, [r5, #8]
+    ldr	r2, =0x00000504
+.else
     ldrb	r0, [r5, #8]
     orr	r0, r6
     strb	r0, [r5, #8]
     ldr	r2, =0x000003CE
+.endif
     add	r4, r4, r2
     movs	r0, #4
     movs	r1, #20
@@ -83,8 +112,11 @@ F_080C6530:
     strb	r0, [r1, #0]
     bl	F_080C4BA4
     add	sp, #8
+.ifdef REGION_JP
+    pop	{r4, r5}
+.else
     pop	{r4, r5, r6}
+.endif
     pop	{r0}
     bx	r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

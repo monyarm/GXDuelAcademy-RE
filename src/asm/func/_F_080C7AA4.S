@@ -14,7 +14,6 @@ F_080C7AA4:
     ldr	r0, =UnkRam_02019D70
     ldrh	r0, [r0, #4]
     b	.L_skip_2
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
     ldr	r0, =UnkRam_02019D70
@@ -187,14 +186,26 @@ F_080C7AA4:
     movs	r1, #2
     bl	F_080DEE70
     ldr	r2, =TextState
+.ifdef REGION_JP
+    ldr	r0, =SaveData
+    movs	r1, #7
+    ldrb	r0, [r0, #0]
+    and	r1, r0
+.else
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r1, r0, #8
     movs	r0, #74
     eor	r1, r0
+.endif
     neg	r1, r1
     lsr	r1, r1, #31
+.ifdef REGION_JP
+    movs	r0, #2
+    neg	r0, r0
+.else
     sub	r0, #76
+.endif
     ldrb	r3, [r2, #8]
     and	r0, r3
     orr	r0, r1
@@ -300,7 +311,11 @@ F_080C7AA4:
     mov	r0, r9
     cmp	r0, #0
     beq	.L_skip_6
+.ifdef REGION_JP
+    add	r3, #46
+.else
     add	r3, #42
+.endif
 .L_skip_6:
     movs	r0, #2
     movs	r1, #3
@@ -310,7 +325,11 @@ F_080C7AA4:
     mov	r1, r9
     cmp	r1, #0
     beq	.L_skip_7
+.ifdef REGION_JP
+    add	r3, #46
+.else
     add	r3, #42
+.endif
 .L_skip_7:
     movs	r0, #2
     movs	r1, #3
@@ -347,7 +366,11 @@ F_080C7AA4:
     mov	r0, r9
     cmp	r0, #0
     beq	.L_skip_8
+.ifdef REGION_JP
+    ldr	r1, =0xFFFFFED0
+.else
     ldr	r1, =0xFFFFFEB8
+.endif
     add	r3, r3, r1
 .L_skip_8:
     movs	r0, #2
@@ -358,7 +381,11 @@ F_080C7AA4:
     mov	r2, r9
     cmp	r2, #0
     beq	.L_skip_9
+.ifdef REGION_JP
+    ldr	r5, =0xFFFFFED0
+.else
     ldr	r5, =0xFFFFFEB8
+.endif
     add	r3, r3, r5
 .L_skip_9:
     movs	r0, #2
@@ -369,7 +396,11 @@ F_080C7AA4:
     mov	r0, r9
     cmp	r0, #0
     beq	.L_skip_10
+.ifdef REGION_JP
+    ldr	r1, =0x00000C28
+.else
     ldr	r1, =0x00000AB4
+.endif
     add	r3, r3, r1
 .L_skip_10:
     movs	r0, #2
@@ -380,7 +411,11 @@ F_080C7AA4:
     mov	r2, r9
     cmp	r2, #0
     beq	.L_skip_11
+.ifdef REGION_JP
+    ldr	r5, =0x00000C28
+.else
     ldr	r5, =0x00000AB4
+.endif
     add	r3, r3, r5
 .L_skip_11:
     movs	r0, #2
@@ -421,7 +456,11 @@ F_080C7AA4:
     add	r3, r5, #0
     bl	F_080E03B8
     add	r6, r5, #0
+.ifdef REGION_JP
+    add	r6, #14
+.else
     add	r6, #16
+.endif
     movs	r0, #2
     movs	r1, #19
     mov	r2, r8
@@ -455,7 +494,11 @@ F_080C7AA4:
     ldr	r0, [r0, #0]
     str	r0, [r7, #4]
     add	r4, r5, #0
+.ifdef REGION_JP
+    add	r4, #26
+.else
     add	r4, #36
+.endif
     movs	r0, #2
     movs	r1, #3
     mov	r2, r8
@@ -466,11 +509,14 @@ F_080C7AA4:
     movs	r2, #7
     add	r3, r4, #0
     b	.L_skip_12
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
     bl	F_080E03B8
+.ifdef REGION_JP
+    add	r5, #64
+.else
     add	r5, #70
+.endif
     movs	r0, #2
     movs	r1, #35
     mov	r2, r8
