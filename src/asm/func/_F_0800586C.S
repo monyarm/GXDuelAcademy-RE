@@ -19,7 +19,7 @@ F_0800586C:
     ldr	r2, =SysState_unk_20A
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
-    cmp	r0, #77
+    cmp	r0, #DUEL_TITAN_SHADOW_DUEL
     bne	.L_skip_4
     ldr	r0, =Duelist
     ldr	r2, =0x0000562F

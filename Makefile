@@ -142,7 +142,7 @@ C_DIR := $(SRC_DIR)/c
 C_FILES := $(shell find $(C_DIR) -type f -name "*.c" 2>/dev/null)
 C_S_FILES := $(patsubst $(C_DIR)/%.c,$(GENERATED_ASM_DIR)/c/%.s,$(C_FILES))
 C_S_FILES += $(SYSTEM_STRING_S) $(SHOP_STRINGS_S) $(CARD_NAMES_S) $(CARD_NAMES_JP_S) $(CARD_DESCS_S) $(EXAM_QUESTIONS_S)
-C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,duel_ids keyboard field_positions field_grid pda_markers7 pda_markers8 deck_edit_boxes))
+C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,duels keyboard field_positions field_grid pda_markers7 pda_markers8 deck_edit_boxes))
 C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,related_cards fusions rituals upkeep_costs card_stat_text same_name_cards union_partners ai_special_bank contact_fusions banlist password_costs field_bonus card_effects))
 C_S_FILES += $(GENERATED_ASM_DIR)/c/tokens_jp.s $(GENERATED_ASM_DIR)/c/tokens.s $(GENERATED_ASM_DIR)/c/token_thumbs.s $(GENERATED_ASM_DIR)/c/lessons.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/event_text.s
@@ -427,7 +427,7 @@ export-cards: $(TYPES_CSVS) $(ORIG_ROM) $(ROM_jp)
 export-shop: $(CARD_JSON) $(ORIG_ROM)
 	python3 tools/export_shop.py --force
 export-datasets:
-	@for name in $(filter-out tokens duel_ids,$(COMMITTED_JSON_DATASETS)); do python3 tools/export_$$name.py --force || exit 1; done
+	@for name in $(filter-out tokens duels,$(COMMITTED_JSON_DATASETS)); do python3 tools/export_$$name.py --force || exit 1; done
 export-ai-groups:
 	python3 tools/export_ai_groups.py --force
 export-starter-decks: $(CARD_JSON)
@@ -454,8 +454,8 @@ TYPES_C := $(addprefix $(GENERATED_ASM_DIR)/include/cdata/,types_race_names.inc 
            $(GENERATED_ASM_DIR)/c_src/types_ptr_table_main.c \
            $(GENERATED_ASM_DIR)/c_src/types_ptr_table_ui.c
 TYPES_INC := $(GENERATED_ASM_DIR)/types.inc
-# PACK_* equates, with the enum headers (tools/format_enums.py)
-PACKS_INC := $(GENERATED_ASM_DIR)/packs.inc
+# PACK_* and DUEL_* equates, with the enum headers (tools/format_enums.py)
+PACKS_INC := $(GENERATED_ASM_DIR)/packs.inc $(GENERATED_ASM_DIR)/duels.inc
 # the same names as C enums, on the C include path (tmp/generated/include)
 TYPES_H := $(GENERATED_ASM_DIR)/include/card_types.h
 
@@ -558,7 +558,7 @@ $(STAMP_DIR)/format_characters.stamp: $(CHARACTERS_JSON) $(DATA_DIR)/duel_quote_
 $(ROSTER_FILES): $(STAMP_DIR)/format_characters.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_decks.stamp: $(CHAR_DECKS_YDK) $(GEN_DECKS_YDK) $(STORY_DECKS_YDK) $(EVENT_IDS_JSONC) $(CARD_JSON) $(ROSTER_JSON_PATH) $(FORMAT_DECKS) $(STAMP_DIR)/format_cards.stamp
+$(STAMP_DIR)/format_decks.stamp: $(CHAR_DECKS_YDK) $(GEN_DECKS_YDK) $(STORY_DECKS_YDK) $(EVENT_IDS_JSONC) $(CARD_JSON) $(CHARACTERS_JSON) $(FORMAT_DECKS) tools/gxda/story_decks.py $(STAMP_DIR)/format_cards.stamp
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 $(FORMAT_DECKS)
 	@touch $@
@@ -734,8 +734,8 @@ $(SHOPKEEPER_C): $(STAMP_DIR)/format_shopkeepers.stamp
 # Committed semantic/rule/config JSON datasets plus the text-bearing ones
 # still extracted from the ROM.  Every formatter reads src/data/<name>.json;
 # only the extracted ones have an exporter rule on the build path.
-JSON_DATASETS := calendar credits debug_menu tokens keyboard demo_duels exam field_positions field_grid pda_points island_areas lessons field_stamps pda_mails sfx_direct duel_ids deck_edit_boxes help_texts tutorial npc_schedules
-COMMITTED_JSON_DATASETS := student_ranking room_menus rank_texts calendar keyboard tokens field_positions field_grid pda_points island_areas lessons field_stamps pda_mails sfx_direct duel_ids deck_edit_boxes tutorial npc_schedules
+JSON_DATASETS := calendar credits debug_menu tokens keyboard demo_duels exam field_positions field_grid pda_points island_areas lessons field_stamps pda_mails sfx_direct duels deck_edit_boxes help_texts tutorial npc_schedules
+COMMITTED_JSON_DATASETS := student_ranking room_menus rank_texts calendar keyboard tokens field_positions field_grid pda_points island_areas lessons field_stamps pda_mails sfx_direct duels deck_edit_boxes tutorial npc_schedules
 EXTRACTED_JSON_DATASETS := credits debug_menu demo_duels exam help_texts
 DATASET_STAMPS := $(JSON_DATASETS:%=$(STAMP_DIR)/format_%.stamp)
 DATASET_DIRS_tokens := $(PNG_DIR)/cards/tokens $(PNG_DIR)/card_thumbs/tokens
@@ -762,7 +762,7 @@ $(SCENE_PALETTE_C): $(STAMP_DIR)/scene_palette_steps.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 $(STAMP_DIR)/format_island_areas.stamp: $(DATA_DIR)/locations.jsonc tools/gxda/locations.py
-$(STAMP_DIR)/format_duel_ids.stamp: $(CHARACTERS_JSON) tools/gxda/duels.py tools/gxda/events.py
+$(STAMP_DIR)/format_duels.stamp: $(CHARACTERS_JSON) tools/gxda/duels.py tools/gxda/events.py
 $(STAMP_DIR)/format_lessons.stamp: $(DATA_DIR)/lesson_titles.json tools/gxda/cdata.py
 FORCE:
 
@@ -772,7 +772,7 @@ $(STAMP_DIR)/format_pda_mails.stamp: $(STAMP_DIR)/format_text_pool.stamp
 # C enums of the event-script id spaces (rooms, periods, characters, packs, music, sounds):
 # tools/format_enums.py, from the registries gxda.events.enums() reads; each header is
 # rewritten only when it changes. card_ids.h (enum CardId) comes with the card tables.
-ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h packs.h audio_ids.h) $(PACKS_INC)
+ENUM_HEADERS := $(addprefix $(GENERATED_ASM_DIR)/include/,rooms.h characters.h packs.h duels.h audio_ids.h) $(PACKS_INC)
 # extern declarations of the str_ text labels with each string's text, one header per source
 # (include/strings/<source>.h; tools/format_string_header.py)
 STRING_SOURCES := $(shell grep -rlE '^str_' $(ASM_DIR)/data 2>/dev/null)
@@ -818,7 +818,7 @@ CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
 # Pattern-rule prerequisites expand at parse time, before these header lists
 # are defined, so attach them explicitly here (fresh-clone C builds).
 $(C_S_FILES): | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
-$(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/events.py $(CHARACTERS_JSON) $(SHOP_PACKS) $(CARD_JSON) \
+$(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/events.py tools/gxda/duels.py tools/gxda/story_decks.py $(DATA_DIR)/duels.json $(STORY_DECKS_YDK) $(CHARACTERS_JSON) $(SHOP_PACKS) $(CARD_JSON) \
                                  $(DATA_DIR)/locations.jsonc $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)/include
 	python3 tools/format_enums.py
@@ -967,7 +967,7 @@ $(EVENTS_C): $(STAMP_DIR)/format_events.stamp
 $(GENERATED_ASM_DIR)/c_src/tokens_jp.c $(GENERATED_ASM_DIR)/c_src/tokens.c $(GENERATED_ASM_DIR)/c_src/token_thumbs.c: $(STAMP_DIR)/format_tokens.stamp
 	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
-$(STAMP_DIR)/format_events.stamp: tools/format_events.py tools/export_events.py tools/gxda/events.py tools/gxda/duels.py tools/gxda/rom.py $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/duel_ids.json $(BASE_ROM) $(wildcard $(DATA_DIR)/events/*.evt)
+$(STAMP_DIR)/format_events.stamp: tools/format_events.py tools/export_events.py tools/gxda/events.py tools/gxda/duels.py tools/gxda/rom.py $(DATA_DIR)/event_opcodes.jsonc $(DATA_DIR)/flags.jsonc $(DATA_DIR)/duels.json $(BASE_ROM) $(wildcard $(DATA_DIR)/events/*.evt)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_events.py
 	@touch $@

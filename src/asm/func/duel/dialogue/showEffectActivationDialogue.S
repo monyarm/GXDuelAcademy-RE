@@ -166,7 +166,7 @@ ShowEffectActivationDialogue:
     ldr	r1, =SysState_unk_20A
     add	r0, r6, r1
     ldrh	r0, [r0, #0]
-    cmp	r0, #80
+    cmp	r0, #CYBER_END_DUEL
     bne	.L_skip_9
     movs	r3, #28
     mov	r8, r3

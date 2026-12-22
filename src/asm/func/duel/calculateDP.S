@@ -27,7 +27,7 @@ CalculateDP:
 .endif
     add	r0, r8
     ldrh	r0, [r0, #0]
-    cmp	r0, #64
+    cmp	r0, #DUEL_FONTAINE_DROPOUT
 .ifdef REGION_JP
     bne	.L_jp
     ldr	r0, =Duelist

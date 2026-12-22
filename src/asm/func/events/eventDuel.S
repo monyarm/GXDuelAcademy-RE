@@ -207,11 +207,11 @@ EventDuel:
     cmp	r0, #2
     bls	.L_skip_17
     mov	r2, sl
-    cmp	r2, #129
+    cmp	r2, #SCRIPTED_DUEL
     beq	.L_skip_17
-    cmp	r2, #80
+    cmp	r2, #CYBER_END_DUEL
     beq	.L_skip_17
-    cmp	r2, #65
+    cmp	r2, #POWER_BOND_DUEL
     beq	.L_skip_17
     mov	r0, r8
     add	r1, r4, #0

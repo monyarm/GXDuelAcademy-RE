@@ -4,7 +4,8 @@
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct DuelState
 {
-    u32 unk_0_0:13;
+    u32 unk_0_0:4;
+    u32 unk_0_4:9;
     u32 unk_0_13:7;
     u32 unk_0_20:12;
     u16 unk_4_0:8;
@@ -54,7 +55,8 @@ struct DuelState
     u32 unk_430;
     u32 unk_434_0:12;
     u32 unk_434_12:8;
-    u32 unk_434_20:12;
+    u32 unk_434_20:4;
+    u32 unk_434_24:8;
     u16 unk_438_0:6;
     u16 unk_438_6:4;
     u16 unk_438_10:6;

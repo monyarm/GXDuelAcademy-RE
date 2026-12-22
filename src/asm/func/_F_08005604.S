@@ -9,7 +9,7 @@ F_08005604:
     blt	.L_skip
     cmp	r0, #27
     ble	.L_skip_2
-    cmp	r0, #64
+    cmp	r0, #DUEL_FONTAINE_DROPOUT
     bne	.L_skip
 .L_skip_2:
     ldr	r0, =Duelist

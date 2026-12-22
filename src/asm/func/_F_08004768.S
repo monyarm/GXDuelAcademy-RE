@@ -183,11 +183,11 @@ F_080048A8:
     ldr	r4, .L_pool_7
     add	r0, r0, r4
     ldrh	r0, [r0, #0]
-    cmp	r0, #80
+    cmp	r0, #CYBER_END_DUEL
     beq	.L_skip_11
-    cmp	r0, #80
+    cmp	r0, #CYBER_END_DUEL
     bgt	.L_skip_12
-    cmp	r0, #65
+    cmp	r0, #POWER_BOND_DUEL
     beq	.L_skip_11
     .hword 0xE036   @ b.n	0x8004940
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -200,7 +200,7 @@ F_080048A8:
 .L_pool_7:
     .word 0x0000020A
 .L_skip_12:
-    cmp	r0, #129
+    cmp	r0, #SCRIPTED_DUEL
     beq	.L_skip_13
     .hword 0xE02A   @ b.n	0x8004940
 .L_skip_11:

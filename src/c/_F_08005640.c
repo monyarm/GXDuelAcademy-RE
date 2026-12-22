@@ -1,0 +1,87 @@
+#include "global.h"
+#include "duels.h"
+#include "structs/DuelState.h"
+#include "structs/SysState.h"
+
+struct Unk02019EE0
+{
+    u8 unk_0_0:1;
+    u8 unk_0_1:7;
+};
+extern struct Unk02019EE0 UnkRam_02019EE0;
+extern u8 UnkRam_02020C88[];
+
+s32 F_080B0314(s32);
+s32 F_080B07A4(void);
+s32 F_080ABAB0(void);
+void F_08022B6C(void);
+void F_080061E8(void);
+void FastClearMemory(void *, s32);
+void F_080103A8(void);
+void F_08010270(s32);
+void F_08010060(s32, s32);
+void F_08072944(s32);
+void F_0800557C(s32, const void *, u16);
+void F_08025664(s32);
+
+/* the duel's own deck (duels.json "deck") in place of the opponent's */
+#define PRESET_DECK(deck, count) \
+    F_0800557C(1, deck, count);  \
+    F_08010270(1);               \
+    F_08010060(1, 8)
+#define PRESET_DECK_BOTH(deck, count) \
+    for (i = 0; i < 2; i++) {         \
+        F_0800557C(i, deck, count);   \
+        F_08010270(i);                \
+        F_08010060(i, 8);             \
+    }
+
+s32 F_08005640(void) {
+    s32 i;
+    switch (SysState.unk_228_18) {
+        case 0:
+            SysState.unk_20C = 0;
+            if (SysState.unk_20A == DUEL_TITAN_SHADOW_DUEL) {
+                SysState.unk_228_18 = 100;
+                return 0;
+            }
+            break;
+        case 100:
+            if (F_080B0314(1)) SysState.unk_228_18++;
+            return 0;
+        case 101:
+            if (F_080B07A4()) {
+                SysState.unk_20C = F_080ABAB0();
+                SysState.unk_228_18 = 1;
+            }
+            return 0;
+    }
+    F_08022B6C();
+    F_080061E8();
+    FastClearMemory(UnkRam_02020C88, 8);
+    switch (SysState.unk_20A) {
+        case POWER_BOND_DUEL:
+        case CYBER_END_DUEL:
+            UnkRam_02019EE0.unk_0_0 = 1;
+            break;
+        case SCRIPTED_DUEL:
+            UnkRam_02019EE0.unk_0_0 = 1;
+            return 1;
+    }
+    F_080103A8();
+    F_08010270(0);
+    F_08072944(SysState.unk_208_4);
+    F_08010270(1);
+    F_08010060(1, 8);
+    switch (SysState.unk_20A) { PRESET_DECK_CASES }
+    F_08025664(0);
+    {
+        struct DuelState *p = &DuelState;
+        u8 *q = (u8 *)p + 0x437;
+        s32 m = -16;
+        s32 v = 32;
+        *q = v;
+        *(u8 *)p = (*(u8 *)p & m) | 6;
+    }
+    return 1;
+}

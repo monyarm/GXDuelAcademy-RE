@@ -3,17 +3,14 @@
 Extracts CPU deck data from roms/us.gba into src/data/decks/ (YDK files
 with extra #-comments carrying everything the YDK format cannot encode).
 
-Two systems are exported (see RE/research/decks.md):
+Two systems are exported (see RE/research/decks.md); the decks of story/ are
+source files (tools/gxda/story_decks.py) and have no exporter:
 
 Characters  - table at 0x17EC508, 61 entries x {u32 struct_ptr, u32 script_ptr}.
               NOT story decks (contents are mixed-theme candidate pools;
               purpose TBD - possibly rank-ladder/free-duel opponents).
               61 entries but only 50 distinct structs; duplicates carry a
               "# duplicate-of:" comment.  Files named by deck id.
-Story       - table at 0x17E12A0, 26 entries x {u32 list_ptr; u32 pair_count;
-              u32 zero} -> {u32 ordinal; u32 count} pairs at 0x17DFFA4+.
-              These ARE the named character decks (FAQ-verified): Jaden,
-              Syrus, Chumley, ...  Files named after the character.
 Generic     - table at 0x17E3AB8, 100 entries x {ptr, size, tier, unkA, unkB};
               random-duel draw pools grouped in tiers 1..5.
 
@@ -39,62 +36,7 @@ CHAR_TABLE_OFF = 0x17EC508
 CHAR_COUNT = 61
 POOL_TABLE_OFF = 0x17E3AB8
 POOL_COUNT = 100
-STORY_TABLE_OFF = 0x17E12A0
 TERMINATOR_META = 0x0101
-
-# Story deck identities established by matching against the GameFAQs
-# "Character Deck List FAQ" (see RE/research/decks.md).  Suffix _2 marks a
-# second variant whose exact in-game trigger is not yet traced.
-# Story table entry k sits at file 0x17E1294 + k*12, where k = id - 5 and
-# id is the characters.json roster slot: the decks are stored in roster
-# order, so file names come straight from each entry's EN name (generic
-# name when the slot has none).  Extra decks are addressed the same way
-# via their descriptor roster slots.
-import re as _re
-
-
-def _slug(text):
-    return _re.sub(r'[^a-z0-9]+', '_', text.lower()).strip('_')
-
-
-ROSTER_JSON = os.path.join(BASE, 'src', 'data', 'characters.json')
-with open(ROSTER_JSON, encoding='utf-8') as _f:
-    ROSTER = json.load(_f)
-if isinstance(ROSTER, dict):
-    ROSTER = ROSTER.get('characters', ROSTER)
-
-
-_slug_counts = {}
-
-
-def roster_slug(cid):
-    idx = cid - 5
-    en = ROSTER[idx].get('en') if 0 <= idx < len(ROSTER) else None
-    slug = _slug(en) if en else f'unnamed{idx:02d}'
-    n = _slug_counts.get(slug, 0)
-    _slug_counts[slug] = n + 1
-    return slug if n == 0 else f'{slug}_{n + 1}'
-
-
-STORY_NAMES = [roster_slug(k + 5) for k in range(1, 27)]
-
-EXTRA_STORY = [
-    # (roster_id, list_ptr_bus, descriptor_file_offset)
-    (36, 0x097E10DC, 0x17E1408),   # Sheppard
-    (39, 0x097E1164, 0x17E142C),   # Pharaoh
-    (40, 0x097E1224, 0x17E1438),   # Test Proctor
-]
-
-# Event duel decks inside the pre-union region, delimited by literal-pool
-# pointers from setup code at file 0x57AC..0x5DF0.  Pair word order varies
-# per deck ('ord-first' = {ordinal,count}, 'count-first' = {count,ordinal}).
-# Theme-based names; exact in-game triggers TBD (see RE/research/decks.md).
-EVENT_DECKS = [
-    # (name, file_start, file_end, fmt)
-    ('event_ojama', 0x17D7CEC, 0x17D7DBC, 'ord-first'),
-    ('event_yugi', 0x17D7DBC, 0x17D7E94, 'ord-first'),
-    ('event_exodia_board', 0x17D7E94, 0x17D8054, 'ord-first'),
-]
 
 
 def main():
@@ -111,10 +53,8 @@ def main():
 
     char_dir = os.path.join(OUT_DIR, 'duelist')
     gen_dir = os.path.join(OUT_DIR, 'generic')
-    story_dir = os.path.join(OUT_DIR, 'story')
     os.makedirs(char_dir, exist_ok=True)
     os.makedirs(gen_dir, exist_ok=True)
-    os.makedirs(story_dir, exist_ok=True)
 
     # ---- duelist script blobs ----------------------------------------
     # Compute the free (unclaimed) ranges of the duelist/generic span so
@@ -278,68 +218,6 @@ def main():
                   'w') as f:
             f.write('\n'.join(lines) + '\n')
 
-    # ---- story (named character) decks -------------------------------
-    for i in range(len(STORY_NAMES)):
-        off = STORY_TABLE_OFF + i * 12
-        ptr, pair_count, zero = struct.unpack_from('<3I', rom, off)
-        assert zero == 0, i
-        s = ptr - 0x08000000
-        lines = [
-            f'# gxda-story',
-            '#main',
-        ]
-        for k in range(pair_count):
-            o, c = struct.unpack_from('<2I', rom, s + k * 8)
-            name = ord_to_name.get(o, f'?ordinal {o}')
-            lines.append(f'# {name}')
-            token = ref(o)
-            if c == 0:
-                lines.append(f'{token} #alt=0')
-            else:
-                lines.extend([token] * c)
-        with open(os.path.join(story_dir,
-                               f'{STORY_NAMES[i]}.ydk'), 'w') as f:
-            f.write('\n'.join(lines) + '\n')
-
-    for cid, list_ptr, desc_off in EXTRA_STORY:
-        name = roster_slug(cid)
-        p, cnt, zero = struct.unpack_from('<3I', rom, desc_off)
-        assert p == list_ptr and zero == 0, name
-        s2 = p - 0x08000000
-        lines = [
-            f'# gxda-story id={name}',
-            f'# rom-list={s2:06X}',
-            f'# desc={desc_off:X}',
-            f'# count={cnt}',
-            '#main',
-        ]
-        for k in range(cnt):
-            o, c = struct.unpack_from('<2I', rom, s2 + k * 8)
-            card_name = ord_to_name.get(o, f'?ordinal {o}')
-            for _ in range(c):
-                lines.append(f'# {card_name}')
-                lines.append(ref(o))
-        with open(os.path.join(story_dir, f'{name}.ydk'), 'w') as f:
-            f.write('\n'.join(lines) + '\n')
-
-    for name, fs, fe, fmt in EVENT_DECKS:
-        lines = [
-            f'# gxda-story event={name}',
-            '#main',
-        ]
-        o = fs
-        while o < fe:
-            ordinal, count = struct.unpack_from('<2I', rom, o)
-            card_name = ord_to_name.get(ordinal, f'?ordinal {ordinal}')
-            lines.append(f'# {card_name}')
-            if count == 0:
-                lines.append(f'{ref(ordinal)} #alt=0')
-            else:
-                lines.extend([ref(ordinal)] * count)
-            o += 8
-        with open(os.path.join(story_dir, f'{name}.ydk'), 'w') as f:
-            f.write('\n'.join(lines) + '\n')
-
     # ---- event-id table (0x17E4288, 272 pairs) ------------------------
     ids = []
     for k in range(0x880 // 8):
@@ -352,9 +230,7 @@ def main():
                  + json.dumps([[f'{e:04x}', f'{o:#x}'] for e, o in ids],
                               indent=0) + '\n')
 
-    print(f'Wrote {CHAR_COUNT} duelist decks, {POOL_COUNT} pools, '
-          f'{len(STORY_NAMES)}+{len(EXTRA_STORY)} story and '
-          f'{len(EVENT_DECKS)} event decks under {OUT_DIR}')
+    print(f'Wrote {CHAR_COUNT} duelist decks and {POOL_COUNT} pools under {OUT_DIR}')
 
 
 if __name__ == '__main__':

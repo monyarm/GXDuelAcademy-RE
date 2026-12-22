@@ -89,7 +89,7 @@ F_08022C90:
     ldr	r2, =0x0000020A
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
-    cmp	r0, #129
+    cmp	r0, #SCRIPTED_DUEL
     bne	.L_skip_7
     ldr	r0, =0x00005634
     add	r2, r5, r0

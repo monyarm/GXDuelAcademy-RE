@@ -72,7 +72,8 @@ struct SysState
     u8 unk_202_1:7;
     u8 unk_203[1];
     u32 unk_204;
-    u16 unk_208_0:4;
+    u16 duel_kind:3; /* the duel's type in duel_id_pairs (tools/gxda/duels.py) */
+    u16 unk_208_3:1;
     u16 unk_208_4:6;
     u16 unk_208_10:6;
     u16 unk_20A;
@@ -97,7 +98,8 @@ struct SysState
     u32 unk_224_23:9;
     u32 unk_228_0:10;
     u32 unk_228_10:8;
-    u32 unk_228_18:14;
+    u32 unk_228_18:8;
+    u32 unk_228_26:6;
     u8 unk_22C[4];
     u32 unk_230;
     u32 unk_234;

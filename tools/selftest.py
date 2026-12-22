@@ -165,6 +165,16 @@ class TestDuels(unittest.TestCase):
                          [(0x2000, 0), (0x2001, 0), (0x5023, 1), (0x5023, 0), (0x5023, 1), (0x3004, 0), (0x2017, 1), (0x2001, 2)])
         self.assertRaises(AssertionError, duels.names, [{'opponent': 'jaden'}] * 2)
 
+    def test_case_lists(self):
+        entries = [{'opponent': 'jaden', 'music': 'song_44'}, {'opponent': 'syrus', 'music': 'song_24', 'deck': 'yugi'},
+                   {'name': 'a', 'music': 'song_44', 'deck': 'yugi', 'both_players': True}]
+        music, decks = (lines for _, lines in duels.case_lists(entries))
+        self.assertEqual(music, ['case DUEL_SYRUS: PlayMusic(MUSIC_SONG_24); break;',
+                                 'case DUEL_JADEN: case DUEL_A: PlayMusic(MUSIC_SONG_44); break;'])
+        self.assertEqual(decks, ['case DUEL_SYRUS: PRESET_DECK(deck_story_yugi, 27); break;',
+                                 'case DUEL_A: PRESET_DECK_BOTH(deck_story_yugi, 27); break;'])
+        self.assertRaises(AssertionError, duels.special, entries)
+
 
 class TestJsonc(unittest.TestCase):
     def test_full_line_and_trailing_comments(self):

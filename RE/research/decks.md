@@ -27,23 +27,17 @@ The actual named character decks.
   FAQ describes are consistent with runtime ban-list filtering instead
   (unverified).
 
-### Extra named decks (outside the story table)
-- `{ptr, count, zero}` descriptors at `0x17E1408/0x17E142C/0x17E1438`
-  (12 B apart, first one preceded by zeros) -> pair lists at `0x17E10DC`
-  (**Sheppard**, FAQ-verified), `0x17E1164` (**Pharoah**, FAQ-verified),
-  `0x17E1224` (**Test Proctor**, FAQ-verified). Exported as
-  `story/sheppard.ydk`, `story/pharoah.ydk`, `story/test_proctor.ydk`.
-- Event duel decks inside the pre-union incbin: a run of {ordinal,count}
-  pair lists at `0x17D7CEC..0x17D8054`, split by literal-pool pointers from
-  setup code at file `0x57AC..0x5DF0`:
-  - `0x17D7CEC..0x17D7DBC` = Ojama/D.D.-banish event deck (Ojama King,
-    Ojama Delta Hurricane, D.D. Dynamite...) -> `event_ojama.ydk`
-  - `0x17D7DBC..0x17D7E94` = **Yugi's deck** used by the Dmitri event,
-    matches FAQ exactly (Dark Magician x3, Knights, Dark Paladin...) ->
-    `event_yugi.ydk`
-  - `0x17D7E94..0x17D8054` = Exodia + Destiny Board/Yata-Gorasu event deck
-    -> `event_exodia_board.ydk`
-  In-game triggers for these three are not yet traced (names are thematic).
+### Story decks as source (`tools/gxda/story_decks.py`)
+- The table is indexed by the character id (`F_08072944`): 36 rows of
+  `{ptr, count, 0}` from `0x17E1294` (row 0, no deck) to `0x17E1444`, right
+  after the lists, which lie in table order. Sheppard, `unnamed34` and the
+  Proctor are rows 31, 34 and 35. `"deck"` in `characters.json` names each
+  row's file; addresses and counts are derived.
+- This is only the base deck: `F_08072944` adds cards that counter the
+  player's deck, staples, and random monsters near the player's ATK/DEF.
+- Preset decks (`0x17D7CEC..0x17D8054`: ojama, yugi, damon_draw,
+  torrey_occult) replace it in four duels (`F_08005640`); `"deck"` in
+  `duels.json` names them, and another duel can be given one the same way.
 - Still-unexplained pair data at `0x17DFF24..0x17DFFA4` (between the Thumb
   function-pointer array and the story lists).
 
@@ -128,14 +122,6 @@ table references those labels - no numeric pointers, and the former gap
 incbins for script storage are gone (decks.S is down to ONE remaining
 gap: the unexplained tail after the generic pool table,
 `0x17E4288..0x17E4B08`).
-
-## Story deck file naming
-Story decks are stored in roster order (entry k = roster id k+5), so
-tools/export_decks.py derives file names from `src/data/characters.json`
-EN names positionally (slugified; duplicates get `_2`, slots without EN
-names get `unnamed<index>`).  Roster slots without EN names:
-27/28/29 = Psycho Torrey & Lackey A/B (JP names only, see
-0x17F468C), 31 = 'dummy26' unused NPC slot, 39 = Pharaoh.
 
 ## AI card groups (`src/data/ai_groups/*.json`, one file per group)
 All groups parse as stride-8 records `{card; v; y; z}` where v/y/z are

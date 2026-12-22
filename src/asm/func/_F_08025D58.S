@@ -52,7 +52,7 @@ F_08025D58:
     add	r3, #2
     add	r0, r1, r3
     ldrh	r0, [r0, #0]
-    cmp	r0, #129
+    cmp	r0, #SCRIPTED_DUEL
     bne	.L_skip_3
 .L_skip_2:
     ldr	r0, =0xFFFFFE01

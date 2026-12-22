@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate duel_ids.S (file 0x142C760: the per-id pair index, then the
+"""Generate duels.c (file 0x142C760: the per-id pair index, then the
 shared pairs {u16 type << 12 | value, u16 n}, one for consecutive ids that
-agree) from src/data/duel_ids.json; format in tools/gxda/duels.py."""
+agree) from src/data/duels.json; format in tools/gxda/duels.py."""
 
 import os
 import sys
@@ -22,10 +22,10 @@ def main() -> int:
             pairs += e
     cd = cdata.CData().balign(16).label('duel_id_pair_index').hwords16(idx)
     cd.label('duel_id_pairs').hwords16(pairs).balign(16)
-    out = paths.generated('c_src/duel_ids.c')
+    out = paths.generated('c_src/duels.c')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w', encoding='utf-8') as f:
-        f.write(cd.render('format_duel_ids.py'))
+        f.write(cd.render('format_duels.py'))
     return 0
 
 

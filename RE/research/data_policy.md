@@ -100,7 +100,7 @@ refuse to overwrite existing committed files without `--force`.
 | Token records | committed | `src/data/tokens.json` | `export_tokens.py` (records kept; art extracted) |
 | Dialogue font code list | committed | `src/data/font_codes.json` | `export_font.py` (codes kept; PNGs extracted) |
 | Sound wave shapes / pan gains | committed | `src/data/wave_shapes.json`, `pan_gains.json` | `format_sound_tables.py --export` (reset only) |
-| Small rule/config JSON datasets (calendar, keyboard, field positions/grid/stamps, pda points/mails, island areas, lessons, student ranking, room menus, rank texts, sfx_direct, duel_ids, deck_edit_boxes, npc_schedules, tutorial) | committed | `src/data/<name>.json` | `export_<name>.py` (reset only) |
+| Small rule/config JSON datasets (calendar, keyboard, field positions/grid/stamps, pda points/mails, island areas, lessons, student ranking, room menus, rank texts, sfx_direct, duels, deck_edit_boxes, npc_schedules, tutorial) | committed | `src/data/<name>.json` | `export_<name>.py` (reset only) |
 | SJIS user-glyph table | committed | `src/data/sjis_ext.json` | — |
 | Roster names/bios/quotes | committed | `src/data/characters.json` | — |
 | Registries and metadata | committed | `src/data/*.jsonc` (locations, scenes, UI, screens, opcodes, flags, ...) | — |

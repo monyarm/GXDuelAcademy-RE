@@ -6,6 +6,7 @@
   "en": "Jaden Yuki",
   "en_short": "Jaden",
   "jp": "遊城十代",
+  "deck": "jaden_yuki",
   "duel_accept": [
    "Sure!",
    "There's nothing I love better than dueling.  And I love a challenge!",
@@ -93,6 +94,7 @@
   "en": "Syrus Truesdale",
   "en_short": "Syrus",
   "jp": "丸籐翔",
+  "deck": "syrus_truesdale",
   "duel_accept": [
    "Sure, why not.",
    "If I don't duel, I'll never be as good as $p01.",
@@ -170,6 +172,7 @@
   "en": "Chumley Huffington",
   "en_short": "Chumley",
   "jp": "前田隼人",
+  "deck": "chumley_huffington",
   "duel_accept": [
    "Sure.",
    "I oughta get out of bed sometime.  How about we duel at $m?"
@@ -239,6 +242,7 @@
   "en": "Bastion Misawa",
   "en_short": "Bastion",
   "jp": "三沢大地",
+  "deck": "bastion_misawa",
   "duel_accept": [
    "Interesting.  I accept your challenge.  We shall meet at $m.",
    "Now that that's decided, I'll research your Deck to exploit all its weaknesses."
@@ -309,6 +313,7 @@
   "en": "Alexis Rhodes",
   "en_short": "Alexis",
   "jp": "天上院明日香",
+  "deck": "alexis_rhodes",
   "duel_accept": [
    "Sounds like fun.  I knew our paths would cross sometime.  Better now than never.",
    "I'll be waiting at $m."
@@ -388,6 +393,7 @@
   "en": "Chazz Princeton",
   "en_short": "Chazz",
   "jp": "万丈目準",
+  "deck": "chazz_princeton",
   "duel_accept": [
    "Humph, you dare challenge me!",
    "Fine!  Come to $m, $p!  I'll show you how pathetic you are!"
@@ -477,6 +483,7 @@
   "en": "Zane Truesdale",
   "en_short": "Zane",
   "jp": "丸籐亮",
+  "deck": "zane_truesdale",
   "duel_accept": [
    "I accept.",
    "I will wait for you at $m.  I hope you present a challenge, $p."
@@ -596,6 +603,7 @@
     "expression": 1
    }
   },
+  "deck": "vellian_crowler",
   "portrait_variants": [
    0,
    1,
@@ -658,6 +666,7 @@
     "Show me what you can do!"
    ]
   },
+  "deck": "lyman_banner",
   "portrait_variants": [
    0,
    1,
@@ -717,6 +726,7 @@
     "expression": 1
    }
   },
+  "deck": "fonda_fontaine",
   "portrait_variants": [
    0,
    1,
@@ -782,6 +792,7 @@
     "I end my turn!"
    ]
   },
+  "deck": "sartyr",
   "portrait_variants": [
    0,
    1,
@@ -847,6 +858,7 @@
     "If you want to give up, now's your chance!"
    ]
   },
+  "deck": "jasmine",
   "portrait_variants": [
    0,
    1,
@@ -897,6 +909,7 @@
    },
    "end_turn": "I'm done!  It's your turn!  Be gentle!"
   },
+  "deck": "mindy",
   "portrait_variants": [
    0,
    1,
@@ -953,6 +966,7 @@
    },
    "end_turn": "My t-t-turn's done!"
   },
+  "deck": "brier",
   "portrait_variants": [
    0,
    1,
@@ -1009,6 +1023,7 @@
     "I end my turn"
    ]
   },
+  "deck": "beauregard",
   "portrait_variants": [
    0,
    1,
@@ -1070,6 +1085,7 @@
    },
    "end_turn": "I end my turn.  It's your move!"
   },
+  "deck": "dimitri",
   "portrait_variants": [
    0,
    1,
@@ -1135,6 +1151,7 @@
    },
    "end_turn": "Me end me turn!"
   },
+  "deck": "damon",
   "portrait_variants": [
    0,
    1,
@@ -1202,6 +1219,7 @@
    },
    "end_turn": "Hee hee!  I hope you're not getting spooked out!"
   },
+  "deck": "torrey",
   "portrait_variants": [
    0,
    1,
@@ -1265,6 +1283,7 @@
     "expression": 1
    }
   },
+  "deck": "blair",
   "portrait_variants": [
    0,
    1,
@@ -1316,6 +1335,7 @@
    "defeated": "No stinkin' way!",
    "end_turn": "I'm gonna end my turn.  How do you like that!"
   },
+  "deck": "blair_2",
   "portrait_variants": [
    0,
    1,
@@ -1384,6 +1404,7 @@
     "I'll write about you in the obituaries!"
    ]
   },
+  "deck": "gerard",
   "portrait_variants": [
    0,
    1,
@@ -1395,6 +1416,7 @@
  },
  {
   "portrait": "Entourage A",
+  "deck": "unnamed22",
   "duel_portrait": 18,
   "duel_quotes": {
    "draw": "",
@@ -1432,6 +1454,7 @@
  },
  {
   "portrait": "Entourage B",
+  "deck": "unnamed23",
   "duel_portrait": 22,
   "duel_quotes": {
    "draw": [
@@ -1508,6 +1531,7 @@
  },
  {
   "portrait": "Titan",
+  "deck": "unnamed24",
   "duel_portrait": 23,
   "duel_quotes": {
    "draw": [
@@ -1594,6 +1618,7 @@
  {
   "en": "Shadow Duelist",
   "jp": "タイタン",
+  "deck": "shadow_duelist",
   "duel_portrait": 24,
   "duel_quotes": {
    "draw": [
@@ -1664,6 +1689,7 @@
  },
  {
   "portrait": "Proctor",
+  "deck": "unnamed26",
   "duel_portrait": 0,
   "duel_quotes": {
    "draw": "",
@@ -1835,6 +1861,7 @@
   "en": "Sheppard",
   "en_short": "Sheppard",
   "jp": "鮫島校長",
+  "deck": "sheppard",
   "duel_portrait": 25,
   "duel_quotes": {
    "draw": "#P, show me that you're a true duelist!",
@@ -1962,6 +1989,7 @@
   "pda_icon": 11
  },
  {
+  "deck": "unnamed34",
   "duel_portrait": 27,
   "duel_quotes": {
    "draw": "Meow.",
@@ -2005,6 +2033,7 @@
  {
   "en": "Proctor",
   "jp": "試験官",
+  "deck": "proctor",
   "duel_portrait": 26,
   "duel_quotes": {
    "draw": "",

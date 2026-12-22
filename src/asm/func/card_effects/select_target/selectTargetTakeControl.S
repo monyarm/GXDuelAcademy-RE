@@ -284,7 +284,7 @@ SelectTargetTakeControl:
     ldr	r2, =SysState_unk_20A
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
-    cmp	r0, #80
+    cmp	r0, #CYBER_END_DUEL
     bne	.L_skip_27
     cmp	r4, #131
     beq	.L_skip_27
