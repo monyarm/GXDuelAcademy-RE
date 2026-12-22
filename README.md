@@ -26,12 +26,26 @@ Names    : functions 1294/3809 (33.972%) (rest F_<ADDR>), RAM 28/235 (11.915%) (
 
 ## Building
 
-Needs `arm-none-eabi-*` binutils/gcc, Python 3 and Nim (`trick`, `nimPNG`), plus your own
-`original.gba` in the repo root. Semantic source data (cards, types, shop, decks, AI lists and
-other game-logic tables) is committed. `make` (or `make verify`) extracts the remaining
-ROM-derived assets (graphics, audio, dialogue/events, text-heavy datasets) from your `original.gba`,
-rebuilds `rebuilt.gba` and fails unless it is byte-identical to `original.gba`. See `AGENTS.md` for
-the full toolchain notes and `RE/research/data_policy.md` for the committed-vs-ROM-derived policy.
+Needs `arm-none-eabi-*` binutils/gcc, Python 3 and Nim (`trick`, `nimPNG`), plus your own ROM(s)
+under `roms/`: `roms/us.gba` (US), `roms/eu.gba` (EU) and `roms/jp.gba` (JP). Each region has its
+own build target; `make` (or `make verify`) detects which ROMs are present, builds every available
+region, and fails unless each is byte-identical to its ROM. A single-region checkout needs only
+that region's ROM (for example `roms/jp.gba` alone works with `make` or `make verifyJP`; `make
+REGION=jp` selects the region explicitly). The `ROM_us`, `ROM_eu` and `ROM_jp` variables override
+the input paths.
+
+Semantic source data (cards, types, shop, decks, AI lists and other game-logic tables) is
+committed. `make` extracts the remaining ROM-derived assets (graphics, audio, dialogue/events,
+text-heavy datasets) from the base region ROM (US if present, otherwise EU, otherwise JP) and any
+differing region-specific assets from each other available region. Region differences live in
+`src/data/regions.jsonc` (metadata, `symbol_aliases`, linker layout tweaks and
+`ui_gfx_structure`), the committed layout manifests `src/data/regions/<region>/layout.json`
+(regenerated with `tools/gen_region_layout.py` when a region layout changes), `_jp`/`_eu` fields in
+the data files, and `REGION_<REGION>` conditionals in the asm/C sources; the build finds the objects
+that differ by itself.
+`make progressUS`, `make progressEU` and `make progressJP` print per-object masked progress against
+a region ROM. See `AGENTS.md` for the full toolchain and region-build notes and
+`RE/research/data_policy.md` for the committed-vs-ROM-derived policy.
 
 ## Editable formats
 
@@ -94,6 +108,6 @@ Reference ROMs used locally for comparison are not linked or redistributed here;
 
 ## Legal notice
 
-This is an unofficial reverse-engineering and decompilation project, not affiliated with or endorsed by Konami. This repository contains no game ROM, no compiled playable ROM, and no original audiovisual assets; you must supply your own legally obtained `original.gba` to build and verify. Rights in the original game, its characters, artwork, audio and text remain with their respective owners. The MIT license applies to this project's own code and tooling, not to original game content.
+This is an unofficial reverse-engineering and decompilation project, not affiliated with or endorsed by Konami. This repository contains no game ROM, no compiled playable ROM, and no original audiovisual assets; you must supply your own legally obtained ROM(s) (`roms/us.gba`, `roms/eu.gba`, `roms/jp.gba`) to build and verify. Rights in the original game, its characters, artwork, audio and text remain with their respective owners. The MIT license applies to this project's own code and tooling, not to original game content.
 
 Additional sources used during reverse engineering will be added here with URLs and relevant attribution.

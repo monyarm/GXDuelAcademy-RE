@@ -38,7 +38,7 @@ earlier version of this note said.
 Kana follow a linear layout (F1 81-CD hiragana, F1 D0-FF and F2 80-AC
 katakana; F0 84 = ・, F0 8B = ー), implemented as
 `gxda.textcodec.decode_jp`/`encode_jp` and extracted into `card.json`
-`name_jp`. The 883 remaining pairs (kanji, symbols) stay `\xNN` escapes
+`name_jp_sort`. The 883 remaining pairs (kanji, symbols) stay `\xNN` escapes
 until identified.
 
 **The JP names do not decode as Shift-JIS.** Card 1's

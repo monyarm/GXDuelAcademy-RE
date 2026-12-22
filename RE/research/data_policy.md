@@ -1,8 +1,8 @@
 # Data Classification Policy: committed vs ROM-derived
 
 Every build input in this repo is either **committed** (tracked source
-data in git) or **ROM-derived** (extracted from the user's `original.gba`
-by a tool at build time, gitignored).  Both live at their natural
+data in git) or **ROM-derived** (extracted from the user's ROMs,
+`roms/<region>.gba`, by a tool at build time, gitignored).  Both live at their natural
 `src/data/` / `src/png/` / `src/audio/` paths, so generators and editors
 see one layout regardless of provenance.
 
@@ -21,14 +21,14 @@ commercial game.
 > scripts, and the code itself are ordinary editable source files.
 > **Keep original expression and media ROM-derived.** Graphics, audio,
 > dialogue/event text, narrative text pools, and any data that embeds
-> that text are extracted from the user's own `original.gba` and are
+> that text are extracted from the user's own ROM and are
 > never committed.
 
 Every extractor writes to its target's natural `src/` path.  Normal
 builds extract only the ROM-derived files that are missing; they never
 run the exporters for committed data.  `make verify` still rebuilds
-`rebuilt.gba` and fails unless it is byte-for-byte identical to
-`original.gba`.
+`rebuilt_<region>.gba` for each ROM present and fails unless each is
+byte-for-byte identical to it.
 
 ## Why
 
@@ -104,7 +104,7 @@ refuse to overwrite existing committed files without `--force`.
 | SJIS user-glyph table | committed | `src/data/sjis_ext.json` | — |
 | Roster names/bios/quotes | committed | `src/data/characters.json` | — |
 | Registries and metadata | committed | `src/data/*.jsonc` (locations, scenes, UI, screens, opcodes, flags, ...) | — |
-| Text-bearing JSON datasets (credits, debug_menu, demo_duels, exam, help_texts) | ROM-derived | *(nothing)* | `src/data/<name>.json` ← `export_<name>.py` |
+| Text-bearing JSON datasets (credits, debug_menu, demo_duels, exam, help_texts) | ROM-derived | *(nothing)* | `src/data/<name>.json` ← `export_<name>.py`; JP beside another base region: `src/data/regions/jp/<name>.json` (credits, demo_duels, help_texts; `gxda/regiondata.py`) |
 | Event scripts (dialogue included) | ROM-derived | *(nothing)* | `src/data/events/*.evt` ← `export_events.py` |
 | Text pool | ROM-derived | `src/data/text_pool.jsonc` (committed config) | `src/data/text_pool.json` ← `export_text_pool.py` |
 | Shopkeeper art (body + face sheet, composed PNG + JSON) | ROM-derived | *(nothing)* | `src/png/shopkeepers/<key>.{png,json}` ← `export_shopkeepers.py` |
@@ -167,7 +167,7 @@ When a region of the ROM becomes understood:
 This repository is an unofficial decompilation and reverse-engineering
 project, not affiliated with or endorsed by Konami.  It ships no ROM,
 no compiled playable ROM, and no original audiovisual assets.  You need
-your own legally obtained copy of the game (`original.gba`) to build and
+your own legally obtained copy of the game (`roms/us.gba`, `roms/eu.gba` or `roms/jp.gba`) to build and
 verify.  Rights in the original game, its characters, artwork, audio and
 text remain with their respective owners; the MIT license on our code
 and tooling does not grant rights to that original content.
