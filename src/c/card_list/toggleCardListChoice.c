@@ -5,16 +5,18 @@
 #include "game/duel.h"
 #include "game/gfx.h"
 
-void F_08088D88(void);
+void DrawChoicesLeft(void);
 
 /* chooses the entry of the list, or takes the choice back */
 void ToggleCardListChoice(struct CardListEntry *entry) {
     u32 count = 1;
 
-    if (CardListParams.unk_8_0 == 5) {
-        count = LOCATION_CARD(entry->location).level;
-    } else if (CardListParams.required_count == 1) {
-        return;
+    switch (CardListParams.unk_8_0) {
+        case 5:
+            count = LOCATION_CARD(entry->location).level;
+            break;
+        default:
+            if (CardListParams.required_count == 1) return;
     }
     if (entry->unk_0_19) {
         entry->unk_0_19 = 0;
@@ -34,5 +36,5 @@ void ToggleCardListChoice(struct CardListEntry *entry) {
         PlaySfx(1);
     }
     if (CardListParams.chosen_count == 0) FastClearMemory((u8 *)&VRAM + 0x1800, 0x500);
-    F_08088D88();
+    DrawChoicesLeft();
 }

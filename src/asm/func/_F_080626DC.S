@@ -449,7 +449,7 @@ F_080626DC:
     lsr	r0, r0, #24
     lsl	r1, r2, #19
     lsr	r1, r1, #24
-    bl	F_080201A8
+    bl	CanAttackMonster
     cmp	r0, #0
     beq	.L_skip_23
     ldr	r0, .L_pool_29
@@ -565,7 +565,7 @@ F_080626DC:
     lsl	r0, r0, #11
     lsr	r0, r0, #24
     add	r1, r5, #0
-    bl	F_080201A8
+    bl	CanAttackMonster
     cmp	r0, #0
     beq	.L_skip_28
     movs	r0, #1

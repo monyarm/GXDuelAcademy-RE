@@ -439,7 +439,7 @@ F_0808596C:
     sub	r0, #1
     cmp	r0, #0
     bge	.L_loop_6
-    bl	F_08088D88
+    bl	DrawChoicesLeft
     ldr	r0, =SysState
     movs	r4, #242
     lsl	r4, r4, #1

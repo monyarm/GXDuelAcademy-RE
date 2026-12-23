@@ -11,7 +11,7 @@ struct CardListParams
     u16 required_count:10 __attribute__((packed));
     u32 unk_0_21:11;
     struct CardListEntry *unk_4; /* gets the entries of the list (F_08088850) */
-    u32 unk_8_0:12;
+    u16 unk_8_0:12;
     u16 unk_8_12:5 __attribute__((packed));
     u32 unk_8_17:15;
     u16 unk_C[16];

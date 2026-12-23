@@ -103,7 +103,7 @@ InitEffectDialogue:
     ldr	r4, =CardListScreen
     ldr	r0, =CardListScreen_draw_entry
     add	r1, r4, r0
-    ldr	r0, =F_08085444+1
+    ldr	r0, =DrawListEntryName+1
     str	r0, [r1, #0]
     ldr	r2, =CardListScreen_unk_1814
     add	r1, r4, r2

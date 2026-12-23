@@ -384,7 +384,7 @@ F_080AF904:
     bne	.L_skip_26
     add	r0, r6, #0
     ldr	r1, [sp, #4]
-    bl	F_080855A8
+    bl	DrawListEntryMarks
     lsl	r0, r0, #16
     lsr	r0, r0, #15
     add	r0, r6, r0

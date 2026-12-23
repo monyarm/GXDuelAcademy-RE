@@ -322,7 +322,7 @@ F_080205E0:
     str	r0, [r1, #0]
 .L_skip_16:
     add	r0, r7, #0
-    bl	F_080204D4
+    bl	ApplySanctuaryInTheSky
     ldr	r6, =Duelist
     movs	r0, #1
     ldr	r5, [sp, #12]
@@ -2391,7 +2391,7 @@ F_080205E0:
     str	r0, [r1, #0]
 .L_skip_143:
     add	r0, r7, #0
-    bl	F_080204D4
+    bl	ApplySanctuaryInTheSky
     ldrh	r5, [r7, #2]
     lsl	r0, r5, #19
     lsr	r0, r0, #24

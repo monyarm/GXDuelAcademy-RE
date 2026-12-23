@@ -191,7 +191,7 @@ F_080A7828:
     bne	.L_skip_16
 .L_skip_15:
     movs	r0, #0
-    bl	F_080A4980
+    bl	AnimateChoiceFrame
     b	.L_skip_17
 .L_skip_16:
     cmp	r0, #16

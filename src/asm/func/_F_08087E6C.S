@@ -595,12 +595,12 @@ F_08087E6C:
 .L_case_28:
     add	r0, r5, #0
     movs	r1, #1
-    bl	F_0808897C
+    bl	ChangeEntryCounters
     b	.L_case_5
 .L_case_29:
     add	r0, r5, #0
     movs	r1, #0
-    bl	F_0808897C
+    bl	ChangeEntryCounters
     b	.L_case_5
 .L_case_22:
     ldr	r1, =CardListParams

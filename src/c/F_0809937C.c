@@ -14,7 +14,7 @@ void F_0809937C(void) {
             F_0807E7C4();
             break;
         case 1:
-            F_0807C598();
+            DrawFieldMarks();
             break;
         case 2:
             F_080817A4();

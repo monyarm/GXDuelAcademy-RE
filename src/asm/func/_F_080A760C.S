@@ -96,7 +96,7 @@ F_080A760C:
     bl	PlaySfx
 .L_skip_7:
     movs	r0, #1
-    bl	F_080A4980
+    bl	AnimateChoiceFrame
     b	.L_skip_4
     .ltorg
 .L_skip_5:
@@ -204,7 +204,7 @@ F_080A760C:
     bl	PlaySfx
 .L_skip_13:
     movs	r0, #0
-    bl	F_080A4980
+    bl	AnimateChoiceFrame
     ldr	r0, =0x00000544
     add	r1, r5, r0
     movs	r0, #9

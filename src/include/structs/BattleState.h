@@ -1,6 +1,14 @@
 #ifndef BATTLE_STATE_H
 #define BATTLE_STATE_H
 
+/* one player's side of a battle */
+struct BattleSide
+{
+    s32 damage; /* to the player */
+    u8 unk_4[8];
+    u8 unk_C[0xC];
+};
+
 /* the attack being carried out (the battle steps _F_08062E78, _F_08067E60, ... run) */
 struct BattleState
 {
@@ -11,13 +19,17 @@ struct BattleState
     u8 unk_1_2:1;
     u8 unk_1_3:1;
     u8 ended:1;
-    u32 attacker:8 __attribute__((packed));
+    u16 attacker:8 __attribute__((packed));
     u16 target:8 __attribute__((packed)); /* the location of the attacked monster, 0xFF none */
     u16 unk_3_5:3;
     u8 unk_4[6];
     u8 step;
     u8 substep;
-    u8 unk_C[0x58];
+    u8 unk_C[0x14];
+    struct BattleSide sides[2];
+    u8 unk_50[0xC];
+    u8 monsters[5]; /* the attacked player's when the attack was declared, LOCATION_NONE for an empty zone */
+    u8 unk_61[3];
 }; /* size 0x64 (cleared by _F_08022B6C) */
 
 extern struct BattleState BattleState;

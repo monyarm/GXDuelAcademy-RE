@@ -55,14 +55,14 @@ struct Unk1DC
     struct ObjWindowPiece *choice_sprites[4][4];
     u16 unk_4C4;
     u16 unk_4C6;
-    u16 unk_4C8;
-    u16 unk_4CA;
-    u16 unk_4CC;
-    u16 unk_4CE;
+    s16 unk_4C8;
+    s16 unk_4CA;
+    s16 unk_4CC;
+    s16 unk_4CE;
     u16 unk_4D0;
     u16 unk_4D2;
-    struct ObjWindowPiece *arrows[2];
-    u8 unk_4DC[0x24];
+    struct ObjWindowPiece *arrows[4];
+    u8 unk_4E4[0x1C];
     void *unk_500[7];
     struct ObjWindowPiece *unk_51C[4]; /* unk_52C of them in use */
     u16 unk_52C;

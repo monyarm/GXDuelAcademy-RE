@@ -264,7 +264,7 @@ F_080910D8:
     bl	PlaySfx
 .L_skip_18:
     movs	r5, #0
-    ldr	r4, =BattleState + BattleState_unk_C + 0x38
+    ldr	r4, =BattleState + BattleState_sides + 0x24
     mov	sl, r4
     ldr	r0, =SysState + SysState_frame_count
     mov	r9, r0
