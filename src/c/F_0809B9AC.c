@@ -16,14 +16,14 @@ void F_0809B910(void);
 void F_0809B9AC(void) {
     switch (DuelState.unk_437_4) {
         case 2:
-            if ((u8)DuelSettings.unk_0 != 3) F_0809ACA8();
+            if (DuelSettings.step != 3) F_0809ACA8();
             break;
         case 3:
         case 4:
             F_0809AB78();
             break;
         case 8:
-            if ((u8)DuelSettings.unk_0 != 3) F_0809B488();
+            if (DuelSettings.step != 3) F_0809B488();
             break;
         case 9:
             F_0809B590();

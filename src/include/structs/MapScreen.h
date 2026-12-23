@@ -1,6 +1,8 @@
 #ifndef MAP_SCREEN_H
 #define MAP_SCREEN_H
 
+#include "game/screen.h"
+
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct MapScreen
 {
@@ -43,7 +45,7 @@ struct MapScreen
     u8 unk_46[0x1E];
     u32 unk_64;
     u8 unk_68[0x14D0];
-    u32 unk_1538;
+    ScreenFunc unk_1538; /* the one to go on with (F_080EEC40); NULL: the room */
     u8 unk_153C[4];
     u32 unk_1540;
     u32 unk_1544;

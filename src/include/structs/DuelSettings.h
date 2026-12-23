@@ -4,7 +4,8 @@
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct DuelSettings
 {
-    u16 unk_0;
+    u8 step;
+    u8 timer;
     u32 unk_0_16:1;
     u32 unk_0_17:1;
     u32 unk_0_18:1;

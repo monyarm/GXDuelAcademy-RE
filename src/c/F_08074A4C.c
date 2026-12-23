@@ -1,42 +1,26 @@
 #include "global.h"
+#include "structs/AiState.h"
 
-extern u32 AiState;
-extern s32 ai_group_handler_ptrs[];
-struct Off0
-{
-    u8 m0;
-    u8 m1;
-    u8 m2;
-    u8 m3;
-    u8 m4;
-    u8 m5;
-    u8 m6;
-    u8 m7;
-    u8 m8;
-    u8 m9;
-    u8 mA;
-};
-s32 CallFunctionBxR0(void);
-s32 HasMonsterThatCanAttack(s32);
+extern const StepFunc ai_group_handler_ptrs[];
+u16 HasMonsterThatCanAttack(s32 player);
+
+/* one frame of the plan; 1 once it has no step left, and then the plan after the next one if player 1 has no
+   monster to attack with */
 s32 F_08074A4C(void) {
-    s32 v0;
-    v0 = ai_group_handler_ptrs[((struct Off0 *)(&AiState))->m1];
-    if (v0 != 0) {
-        v0 = CallFunctionBxR0();
-        if ((v0 << 16) != 0) {
-            ((struct Off0 *)(&AiState))->m2 = 0;
-            ((struct Off0 *)(&AiState))->m3 = 0;
-            ((struct Off0 *)(&AiState))->m4 = 0;
-            ((struct Off0 *)(&AiState))->m5 = 0;
-            ((struct Off0 *)(&AiState))->mA = 0;
-            ((struct Off0 *)(&AiState))->m6 = 0;
-            ((struct Off0 *)(&AiState))->m1 = ((struct Off0 *)(&AiState))->m1 + 1;
+    StepFunc step = ai_group_handler_ptrs[AiState.step];
+
+    if (step) {
+        if (step()) {
+            AiState.unk_2 = 0;
+            AiState.unk_3 = 0;
+            AiState.unk_4 = 0;
+            AiState.unk_5 = 0;
+            AiState.unk_A = 0;
+            AiState.unk_6 = 0;
+            AiState.step++;
         }
         return 0;
-    } else {
-        if ((HasMonsterThatCanAttack(1) << 16) == 0) {
-            ((struct Off0 *)(&AiState))->m0 = ((struct Off0 *)(&AiState))->m0 + 2;
-        }
-        return 1;
     }
+    if (!HasMonsterThatCanAttack(1)) AiState.plan += 2;
+    return 1;
 }

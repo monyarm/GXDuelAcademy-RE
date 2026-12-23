@@ -1,25 +1,13 @@
 #include "global.h"
+#include "structs/MapMenu.h"
 
-extern u8 MapMenu[];
+void F_080A8164(struct ObjWindowPiece *sprite);
 
-void F_080A8164(s32);
-
+/* gives back the sprites of the map's menu */
 void F_080EC8E0(void) {
-    u32 *new_var2;
-    u32 *base = (u32 *)MapMenu;
-    u32 *new_var;
-    u32 i = 0;
-    do {
-        u32 j = 0;
-        u32 *next = base + 7;
-        u32 n = i + 1;
-        u32 *q = base;
-        do {
-            F_080A8164(*(new_var2 = q++));
-            j++;
-        } while (j <= 3);
-        new_var = *(&next);
-        base = new_var;
-        i = n;
-    } while (i <= 6);
+    struct MapMenuEntry *entry = MapMenu;
+    u32 i, j;
+
+    for (i = 0; i < 7; entry++, i++)
+        for (j = 0; j < 4; j++) F_080A8164(entry->sprites[j]);
 }

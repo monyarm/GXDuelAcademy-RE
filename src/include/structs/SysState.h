@@ -59,10 +59,7 @@ struct SysState
     u16 repeat_delay:5;
     u16 key_log_next:6; /* only counts to 15 */
     u16 key_log[16];    /* the last keys pressed (IsKonamiCodeEntered) */
-    u16 unk_174_0:1;
-    u16 unk_174_1:11;
-    u16 unk_174_12:1;
-    u16 unk_174_13:3;
+    u16 unk_174;
     u8 unk_176[0x46];
     struct ObjAffine *obj_affine; /* the OAM copy, seen as its affine parameters */
     struct LinkQueue *link_queue;

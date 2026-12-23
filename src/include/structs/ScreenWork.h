@@ -73,10 +73,25 @@ struct NameEntryScreen
 /* that of the title screen */
 struct TitleScreen
 {
-    u16 unk_0;
-    u16 skipped;
-    u8 unk_4[0x50];
-};
+    u16 has_save; /* the menu has a second entry */
+    u16 choice;   /* of the menu: 0 or 1; before the menu: the pictures were skipped */
+    ;
+    u16 frames; /* since the choice */
+    u16 scroll:9;
+    u16 unk_6_9:7;
+    u16 menu_shown;
+    u16 intro_part;
+    u16 intro_frame;     /* of the part */
+    u16 palette_running; /* the scenery changes to the next time of day */
+    u8 palette:2;
+    u8 palette_step:6;
+    u8 unk_11;
+    u16 palette_frames;
+    u16 unk_14_0:2;
+    u16 unk_14_2:14;
+    u8 unk_16[6];
+    struct ObjAnime objects[3];
+}; /* size 0x58 */
 #define TITLE_SCREEN ((struct TitleScreen *)&ScreenWork)
 
 /* that of the password machine */

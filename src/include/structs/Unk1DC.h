@@ -11,12 +11,15 @@ struct ObjWindowPiece
     u16 unk_8_0:12;
     u16 unk_8_12:4;
     u16 tile;
-    u16 flags; /* 0x200: not drawn */
-    u8 unk_E[6];
+    u16 flags;   /* 0x200: not drawn */
+    u16 scale_x; /* 0x100: full size */
+    u16 scale_y;
+    u16 unk_12;
     u16 unk_14;
     u8 unk_16[2];
+    u32 unk_18;
 };
-struct ObjWindowPiece *AllocateSprite(s32 x, s32 y, u32);
+struct ObjWindowPiece *AllocateSprite(s16 x, s16 y, u16 tile);
 
 /* what SysState.unk_1DC points at in the screens at 0x080A4000..0x080A8000 */
 struct Unk1DC

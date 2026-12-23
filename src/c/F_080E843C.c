@@ -1,7 +1,8 @@
 #include "global.h"
+#include "game/objanime.h"
 #include "structs/ScreenWork.h"
 
-void F_080E843C(u32 a0) {
-    ObjAnimeDraw((u32)&ScreenWork + 48, a0, 0, 0);
-    ObjAnimeUpdate((u32)&ScreenWork + 48);
+void F_080E843C(u32 position) {
+    ObjAnimeDraw(&TITLE_SCREEN->objects[1], position, 0, 0);
+    ObjAnimeUpdate(&TITLE_SCREEN->objects[1]);
 }

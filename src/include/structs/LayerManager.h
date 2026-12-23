@@ -6,7 +6,8 @@
 struct Layer
 {
     u16 unk_0; /* of a room's two: the character (EventNpcPart) */
-    u8 unk_2[4];
+    u16 unk_2;
+    u16 unk_4;
     u16 unk_6;
     u16 unk_8;
     u16 unk_A;

@@ -8,12 +8,12 @@ u16 FadeOut(u32);
 u32 F_080E93D8(void) {
     u16 done;
 
-    if (TITLE_SCREEN->skipped == 0) done = FadeOut(4);
+    if (TITLE_SCREEN->choice == 0) done = FadeOut(4);
     else done = FadeOut(1);
     if (done == 1) {
         REG_DISPCNT &= 0xF0FF;
-        if (TITLE_SCREEN->skipped == 0) {
-            TITLE_SCREEN->skipped = 1;
+        if (TITLE_SCREEN->choice == 0) {
+            TITLE_SCREEN->choice = 1;
             SysState.step_1 = 0;
         }
     }

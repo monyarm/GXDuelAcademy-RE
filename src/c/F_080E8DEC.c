@@ -1,22 +1,19 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/SaveData.h"
 #include "structs/ScreenWork.h"
 
-struct Off0
-{
-    u8 _pad0[8];
-    u16 m8;
-};
+s32 FadeIn(u32 speed);
+void F_080E84C0(void);
+void PlayMusic(u32);
+
+/* fades the title screen in, then starts its music */
 s32 F_080E8DEC(void) {
     F_080E84C0();
-    if (FadeIn(SAVE_ANIMATION_SPEED + 1) != 0) {
-        if (((struct Off0 *)&ScreenWork)->m8 != 0) {
-            PlayMusic(18);
-        } else {
-            PlayMusic(45);
-        }
+    if (FadeIn(SAVE_ANIMATION_SPEED + 1)) {
+        if (TITLE_SCREEN->menu_shown) PlayMusic(18);
+        else PlayMusic(45);
         return 1;
-    } else {
-        return 0;
     }
+    return 0;
 }

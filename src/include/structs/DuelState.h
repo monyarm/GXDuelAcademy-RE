@@ -78,7 +78,8 @@ struct DuelState
     u8 unk_22[2];
     struct CardListEntry chosen[256]; /* the cards chosen in a card list (InitEffectDialogue) */
     u32 unk_424;
-    u32 unk_428_0:13;
+    u32 unk_428_0:6;
+    u16 unk_428_6:7; /* the level of ChainBanner */
     u32 unk_428_13:8;
     u32 unk_428_21:11;
     u32 unk_42C_0:5;

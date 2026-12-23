@@ -8,14 +8,9 @@ void F_080E3ED8(void *map);
 void *SetTextCanvas(void *pixels);
 void BgResetOffsets(void);
 extern const u16 ui_system_debug_font_pal[];
-extern struct
-{
-    u8 unk_0[0x174];
-    u16 unk_174;
-} SysStateWord asm("SysState");
 
 void F_0800263C(void) {
-    SysStateWord.unk_174 = 33;
+    SysState.unk_174 = 33;
     REG_DISPCNT = DISPCNT_OBJ_1D;
     FastClearMemory((u8 *)&VRAM + 0x4000, 0x2000);
     FastClearMemory(&VRAM, 0x2800);
