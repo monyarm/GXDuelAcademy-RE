@@ -7,7 +7,7 @@ F_0808B7DC:
     sub	sp, #4
     lsl	r0, r0, #16
     lsr	r6, r0, #16
-    ldr	r5, =UnkRam_02028210
+    ldr	r5, =DuelEndScreen
     add	r0, r5, #0
     movs	r1, #28
     bl	FastClearMemory
@@ -18,7 +18,7 @@ F_0808B7DC:
     bl	FastClearMemory
     bl	BgResetOffsets
     bl	FadeScreenToBlack
-    ldr	r0, =UnkRam_0202B4D0
+    ldr	r0, =SpecialWinScreen
     bl	SetTextCanvas
     ldr	r0, =ScreenWork
     bl	F_080E3ED8

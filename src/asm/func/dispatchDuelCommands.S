@@ -25,7 +25,7 @@ DispatchDuelCommands:
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     movs	r3, #211
     lsl	r3, r3, #2
     add	r1, r1, r3
@@ -54,7 +54,7 @@ DispatchDuelCommands:
     bne	.L_skip_2
     bl	.L_F_080293C6
 .L_skip_2:
-    ldr	r6, =UnkRam_02020630
+    ldr	r6, =DuelEngine
 .ifdef REGION_JP
     movs	r1, #211
     lsl	r1, r1, #2
@@ -683,7 +683,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_97:
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r3, =0x0000034F
     add	r2, r0, r3
     movs	r1, #4
@@ -760,7 +760,7 @@ DispatchDuelCommands:
     movs	r0, #1
     bl	.L_F_080293C8
 .L_skip_106:
-    ldr	r2, =UnkRam_02020630
+    ldr	r2, =DuelEngine
     movs	r3, #211
     lsl	r3, r3, #2
     add	r2, r2, r3
@@ -794,7 +794,7 @@ DispatchDuelCommands:
     bl	.L_F_08028D5A
     .ltorg
 .L_skip_108:
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r6, =0x0000034F
     add	r2, r1, r6
     movs	r0, #64
@@ -831,7 +831,7 @@ DispatchDuelCommands:
 .L_skip_110:
     movs	r3, #255
 .L_skip_111:
-    ldr	r4, =UnkRam_02020630
+    ldr	r4, =DuelEngine
     ldrh	r6, [r4, #6]
     lsl	r1, r6, #16
     ldrh	r0, [r4, #4]
@@ -849,7 +849,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_112:
     ldr	r1, =Duelist
-    ldr	r3, =UnkRam_0202787E - Duelist
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r1, r3
     movs	r0, #32
     ldrb	r4, [r1, #0]
@@ -866,14 +866,14 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_113:
     ldr	r1, =Duelist
-    ldr	r3, =UnkRam_0202787E - Duelist
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r1, r3
     movs	r0, #33
     neg	r0, r0
     ldrb	r4, [r1, #0]
     and	r0, r4
     strb	r0, [r1, #0]
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r6, =0x0000034F
     add	r2, r1, r6
     movs	r0, #127
@@ -890,7 +890,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_114:
-    ldr	r2, =UnkRam_02020630
+    ldr	r2, =DuelEngine
     movs	r0, #212
     lsl	r0, r0, #2
     add	r1, r2, r0
@@ -908,7 +908,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_115:
-    ldr	r2, =UnkRam_02020630
+    ldr	r2, =DuelEngine
     movs	r0, #212
     lsl	r0, r0, #2
     add	r1, r2, r0
@@ -926,7 +926,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_116:
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r0, =0x0000034D
     add	r2, r1, r0
     movs	r0, #16
@@ -959,7 +959,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_118:
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r6, =0x0000034D
     add	r2, r1, r6
     movs	r0, #64
@@ -992,7 +992,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_120:
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r6, =0x0000034E
     add	r2, r1, r6
     movs	r0, #1
@@ -1009,7 +1009,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_121:
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r0, =0x0000034E
     add	r2, r1, r0
     movs	r0, #2
@@ -1037,7 +1037,7 @@ DispatchDuelCommands:
     bl	.L_F_08029388
     .ltorg
 .L_skip_123:
-    ldr	r2, =UnkRam_02020630
+    ldr	r2, =DuelEngine
     movs	r4, #212
     lsl	r4, r4, #2
     add	r1, r2, r4
@@ -1111,7 +1111,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_127:
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r3, =0x00000352
     add	r2, r1, r3
     movs	r0, #1
@@ -1135,7 +1135,7 @@ DispatchDuelCommands:
     ldrb	r4, [r1, #0]
     orr	r0, r4
     strb	r0, [r1, #0]
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     movs	r6, #211
     lsl	r6, r6, #2
     add	r1, r1, r6
@@ -1146,7 +1146,7 @@ DispatchDuelCommands:
     bl	.L_F_080293C4
     .ltorg
 .L_F_080286D0:
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     movs	r3, #211
     lsl	r3, r3, #2
     add	r1, r1, r3
@@ -1187,7 +1187,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_131:
     bl	NormalizeDuelActionParams
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     movs	r0, #212
     lsl	r0, r0, #2
     add	r2, r1, r0
@@ -1208,7 +1208,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_132:
-    ldr	r4, =UnkRam_0202048C
+    ldr	r4, =EffectContext + EffectContext_unk_789 + 0x3
     add	r1, r6, #2
     add	r0, r4, #0
     movs	r2, #24
@@ -1242,7 +1242,7 @@ DispatchDuelCommands:
     bl	.L_F_0802938C
     .ltorg
 .L_skip_133:
-    ldr	r4, =UnkRam_02020630
+    ldr	r4, =DuelEngine
     ldrh	r1, [r4, #4]
     lsl	r0, r1, #16
     ldrh	r2, [r4, #2]
@@ -1270,7 +1270,7 @@ DispatchDuelCommands:
     .ltorg
 .L_skip_134:
     mov	r2, sp
-    ldr	r4, =UnkRam_02020630
+    ldr	r4, =DuelEngine
     movs	r1, #1
     ldrb	r6, [r4, #2]
     and	r1, r6
@@ -1326,7 +1326,7 @@ DispatchDuelCommands:
     bl	.L_F_0802939A
     .ltorg
 .L_F_08028868:
-    ldr	r4, =UnkRam_020204A4
+    ldr	r4, =EffectContext + EffectContext_unk_789 + 0x1B
     add	r1, r6, #2
     add	r0, r4, #0
     movs	r2, #24
@@ -1364,7 +1364,7 @@ DispatchDuelCommands:
     .ltorg
 .L_F_080288C0:
     ldr	r1, =EffectContext
-    ldr	r2, =UnkRam_0202048C - EffectContext
+    ldr	r2, =EffectContext_unk_789 + 0x3
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -1422,7 +1422,7 @@ DispatchDuelCommands:
     add	r1, r5, r3
     movs	r2, #24
     bl	LoadDataInWordChuncks
-    ldr	r2, =UnkRam_02020630
+    ldr	r2, =DuelEngine
     movs	r4, #212
     lsl	r4, r4, #2
     add	r1, r2, r4
@@ -1474,7 +1474,7 @@ DispatchDuelCommands:
     b	.L_F_08028D5A
     .ltorg
 .L_F_080289C0:
-    ldr	r0, =UnkRam_020278A6
+    ldr	r0, =TargetSelect + TargetSelect_unk_46
     ldr	r4, =UnkRam_02020632
     add	r1, r4, #0
     movs	r2, #16
@@ -1537,7 +1537,7 @@ DispatchDuelCommands:
     bl	.L_F_080293A8
     .ltorg
 .L_F_08028A6C:
-    ldr	r4, =UnkRam_02020630
+    ldr	r4, =DuelEngine
     ldr	r0, =0x00000351
     add	r1, r4, r0
     movs	r0, #16
@@ -1550,7 +1550,7 @@ DispatchDuelCommands:
     ldrb	r6, [r1, #0]
     and	r0, r6
     strb	r0, [r1, #0]
-    ldr	r5, =UnkRam_0202048C
+    ldr	r5, =EffectContext + EffectContext_unk_789 + 0x3
     add	r1, r4, #2
     add	r0, r5, #0
     movs	r2, #24
@@ -1628,7 +1628,7 @@ DispatchDuelCommands:
     ldrb	r4, [r1, #0]
     and	r0, r4
     strb	r0, [r1, #0]
-    ldr	r4, =UnkRam_0202048C
+    ldr	r4, =EffectContext + EffectContext_unk_789 + 0x3
     add	r1, r6, #2
     add	r0, r4, #0
     movs	r2, #24
@@ -1683,7 +1683,7 @@ DispatchDuelCommands:
     b	.L_F_0802938C
     .ltorg
 .L_F_08028BD4:
-    ldr	r5, =UnkRam_02020630
+    ldr	r5, =DuelEngine
     ldrh	r6, [r5, #4]
     lsl	r3, r6, #16
     ldrh	r0, [r5, #8]
@@ -1781,7 +1781,7 @@ DispatchDuelCommands:
     b	.L_F_08028D5A
     .ltorg
 .L_F_08028CA8:
-    ldr	r5, =UnkRam_02020630
+    ldr	r5, =DuelEngine
     ldrh	r1, [r5, #2]
     lsl	r0, r1, #1
     add	r0, r0, r1
@@ -1846,7 +1846,7 @@ DispatchDuelCommands:
 .L_F_08028D30:
     movs	r0, #0
     bl	SendPlayerMonsterZones
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     movs	r4, #211
     lsl	r4, r4, #2
     add	r1, r1, r4
@@ -1875,7 +1875,7 @@ DispatchDuelCommands:
 .L_F_08028D68:
     movs	r0, #0
     bl	SendPlayerFusionDeck
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     movs	r4, #211
     lsl	r4, r4, #2
     add	r1, r1, r4
@@ -1897,7 +1897,7 @@ DispatchDuelCommands:
     and	r0, r2
     b	.L_F_0802938C
 .L_F_08028D9A:
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldrh	r1, [r0, #2]
     lsr	r4, r1, #8
     lsl	r1, r1, #24
@@ -1951,7 +1951,7 @@ DispatchDuelCommands:
     strb	r0, [r1, #27]
     ldr	r0, =0x0000F031
     bl	QueueDuelCommandNoArgs
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r3, =0x0000034E
     add	r2, r1, r3
     movs	r0, #4
@@ -1977,7 +1977,7 @@ DispatchDuelCommands:
     movs	r5, #0
     cmp	r5, r7
     bge	.L_skip_139
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r3, =DUELIST_SIZE
     mov	r8, r3
     movs	r6, #255
@@ -2063,7 +2063,7 @@ DispatchDuelCommands:
     strb	r0, [r3, #28]
     ldr	r0, =0x0000F032
     bl	QueueDuelCommandNoArgs
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r3, =0x0000034E
     add	r2, r1, r3
     movs	r0, #8
@@ -2080,7 +2080,7 @@ DispatchDuelCommands:
     b	.L_F_0802938C
     .ltorg
 .L_F_08028F3C:
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldrh	r1, [r0, #2]
     lsr	r4, r1, #8
     lsl	r1, r1, #24
@@ -2166,7 +2166,7 @@ DispatchDuelCommands:
     strh	r0, [r1, #28]
     ldr	r0, =0x0000F033
     bl	QueueDuelCommandNoArgs
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r6, =0x0000034E
     add	r2, r1, r6
     movs	r0, #16
@@ -2267,7 +2267,7 @@ DispatchDuelCommands:
     str	r0, [r2, #28]
     ldr	r0, =0x0000F034
     bl	QueueDuelCommandNoArgs
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r4, =0x0000034E
     add	r2, r1, r4
     movs	r0, #32
@@ -2284,7 +2284,7 @@ DispatchDuelCommands:
     b	.L_F_0802938C
     .ltorg
 .L_F_08029110:
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldrh	r1, [r0, #2]
     lsr	r4, r1, #8
     lsl	r1, r1, #24
@@ -2370,7 +2370,7 @@ DispatchDuelCommands:
     strh	r0, [r1, #30]
     ldr	r0, =0x0000F035
     bl	QueueDuelCommandNoArgs
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r6, =0x0000034E
     add	r2, r1, r6
     movs	r0, #64
@@ -2396,7 +2396,7 @@ DispatchDuelCommands:
     movs	r5, #0
     cmp	r5, r7
     bge	.L_skip_143
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r1, =DUELIST_SIZE
     mov	r8, r1
     movs	r2, #255
@@ -2481,7 +2481,7 @@ DispatchDuelCommands:
     strb	r0, [r2, #0]
     ldr	r0, =0x0000F036
     bl	QueueDuelCommandNoArgs
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r0, =0x0000034E
     add	r2, r1, r0
     movs	r0, #64
@@ -2514,7 +2514,7 @@ DispatchDuelCommands:
     b	.L_F_0802938C
     .ltorg
 .L_F_08029314:
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r6, =0x0000034F
     add	r2, r1, r6
     movs	r0, #1
@@ -2531,7 +2531,7 @@ DispatchDuelCommands:
     b	.L_F_0802938C
     .ltorg
 .L_F_0802933C:
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r0, =0x0000034F
     add	r2, r1, r0
     movs	r0, #1
@@ -2548,7 +2548,7 @@ DispatchDuelCommands:
     b	.L_F_0802938C
     .ltorg
 .L_F_08029364:
-    ldr	r4, =UnkRam_02020630
+    ldr	r4, =DuelEngine
     ldrh	r0, [r4, #2]
     bl	F_08027500
     movs	r0, #211
@@ -2573,7 +2573,7 @@ DispatchDuelCommands:
     movs	r0, #1
     b	.L_F_080293C8
 .L_F_08029392:
-    ldr	r4, =UnkRam_02020630
+    ldr	r4, =DuelEngine
     ldrh	r0, [r4, #2]
     bl	F_08027694
 .L_F_0802939A:
@@ -2594,7 +2594,7 @@ DispatchDuelCommands:
 .ifdef REGION_JP
     ldr	r1, [pc, #32]
 .else
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
 .endif
     movs	r2, #211
     lsl	r2, r2, #2

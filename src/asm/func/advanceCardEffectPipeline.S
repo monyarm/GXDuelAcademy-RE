@@ -2,7 +2,7 @@
 .thumb
 AdvanceCardEffectPipeline:
     push	{r4, r5, lr}
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     movs	r1, #179
     lsl	r1, r1, #3
     add	r5, r0, r1

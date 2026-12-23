@@ -13,7 +13,7 @@ F_08081580:
     bne	.L_skip
     ldr	r0, =OBJ_VRAM + 0x1180
     ldr	r1, =Duelist
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30
@@ -34,7 +34,7 @@ F_08081580:
     strh	r0, [r4, #4]
 .L_skip:
     movs	r5, #0
-    ldr	r6, =UnkRam_0202787E
+    ldr	r6, =TargetSelect + TargetSelect_unk_1E_0
     movs	r2, #1
     mov	r8, r2
     movs	r7, #128

@@ -65,7 +65,7 @@ F_080E76E8:
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r4, =UnkRam_0200A200
+    ldr	r4, =DebugMenu
     add	r0, r4, #0
     movs	r1, #20
     bl	FastClearMemory

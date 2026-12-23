@@ -24,7 +24,7 @@ F_080275C8:
     lsl	r0, r2, #26
     lsr	r5, r0, #27
 .L_skip:
-    ldr	r7, =UnkRam_02020630
+    ldr	r7, =DuelEngine
     movs	r4, #129
     lsl	r4, r4, #2
     add	r3, r7, r4
@@ -55,7 +55,7 @@ F_080275C8:
     movs	r0, #198
     add	r1, r5, #0
     mul	r1, r0
-    ldr	r0, =UnkRam_02003E88 - SaveData
+    ldr	r0, =SaveData_side_decks
     add	r0, ip
     add	r1, r1, r0
     mov	r0, r9

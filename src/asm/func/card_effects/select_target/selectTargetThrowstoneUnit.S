@@ -490,7 +490,7 @@ SelectTargetThrowstoneUnit:
     mul	r2, r0
     add	r0, r2, #0
     add	r1, r1, r0
-    ldr	r0, =UnkRam_02022278
+    ldr	r0, =Duelist + Duelist_cards + 0x4
     add	r1, r1, r0
     ldr	r2, [r3, #0]
     ldr	r0, [r1, #0]
@@ -721,7 +721,7 @@ SelectTargetThrowstoneUnit:
     ldrb	r2, [r2, #9]
     orr	r1, r2
 .L_skip_22:
-    ldr	r3, =UnkRam_0202227C
+    ldr	r3, =Duelist + Duelist_cards + 0x8
     add	r0, r5, r3
     ldr	r0, [r0, #0]
     cmp	r0, r1

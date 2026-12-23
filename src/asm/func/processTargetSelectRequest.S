@@ -20,7 +20,7 @@ ProcessTargetSelectRequest:
     and	r0, r3
     cmp	r0, #5
     bne	.L_skip_2
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r3, =0x00000351
     add	r0, r0, r3
     ldrb	r0, [r0, #0]

@@ -24,7 +24,7 @@ F_080253E4:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     ldr	r1, =Duelist
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30

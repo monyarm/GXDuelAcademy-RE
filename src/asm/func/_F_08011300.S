@@ -71,7 +71,7 @@ F_08011300:
     add	r5, #1
     cmp	r5, #1
     ble	.L_loop_2
-    ldr	r0, =UnkRam_0202787E - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r9
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

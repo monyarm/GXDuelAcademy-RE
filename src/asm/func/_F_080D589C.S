@@ -9,7 +9,7 @@ F_080D589C:
     ldr	r2, [r4, #12]
     add	r0, sp, #8
     bl	ReplaceNumberInTemplate
-    ldr	r0, =UnkRam_0202B510
+    ldr	r0, =PasswordTextBox
     ldr	r5, =UnkRam_0202B540
     movs	r2, #176
     lsl	r2, r2, #2

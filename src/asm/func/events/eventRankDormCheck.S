@@ -347,7 +347,7 @@ EventRankDormCheck:
     strh	r0, [r1, #8]
     b	.L_skip_31
 .L_skip_30:
-    ldr	r0, =UnkRam_03002EC0
+    ldr	r0, =EventWork
     movs	r3, #36
     ldrsh	r0, [r0, r3]
     cmp	r0, #1
@@ -468,7 +468,7 @@ EventRankDormCheck:
     strh	r0, [r5, #2]
     b	.L_skip_10
 .L_skip_45:
-    ldr	r0, =UnkRam_03002EC0
+    ldr	r0, =EventWork
     movs	r2, #36
     ldrsh	r0, [r0, r2]
     cmp	r0, #0

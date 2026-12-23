@@ -96,7 +96,7 @@ EffectPitchBlackPowerStone:
     b	.L_return
 .L_case_5:
     ldr	r4, =Duelist
-    ldr	r3, =UnkRam_0202787E - Duelist
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r4, r3
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30

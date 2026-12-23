@@ -101,7 +101,7 @@ F_080CAE2C:
     movs	r1, #19
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r5, =UnkRam_0200384D - SaveData
+    ldr	r5, =SaveData_room + 0x1
     add	r3, r2, r5
     movs	r0, #49
     neg	r0, r0
@@ -171,31 +171,31 @@ F_080CAE2C:
     ldrb	r0, [r1, #0]
     orr	r0, r6
     strb	r0, [r1, #0]
-    ldr	r4, =UnkRam_02004CF8
+    ldr	r4, =SaveData + SaveData_characters + 0xC
     ldrb	r0, [r4, #0]
     orr	r0, r6
-    ldr	r5, =UnkRam_02004D04
+    ldr	r5, =SaveData + SaveData_characters + 0x18
     ldrb	r1, [r5, #0]
     orr	r1, r6
-    ldr	r7, =UnkRam_02004D10
+    ldr	r7, =SaveData + SaveData_characters + 0x24
     ldrb	r3, [r7, #0]
     orr	r3, r6
-    ldr	r5, =UnkRam_02004D28
+    ldr	r5, =SaveData + SaveData_characters + 0x3C
     ldrb	r4, [r5, #0]
     orr	r4, r6
-    ldr	r7, =UnkRam_02004D4C
+    ldr	r7, =SaveData + SaveData_characters + 0x60
     ldrb	r5, [r7, #0]
     orr	r5, r6
     str	r5, [sp, #20]
-    ldr	r7, =UnkRam_02004D58
+    ldr	r7, =SaveData + SaveData_characters + 0x6C
     ldrb	r5, [r7, #0]
     orr	r5, r6
     mov	r8, r5
-    ldr	r7, =UnkRam_02004E6C
+    ldr	r7, =SaveData + SaveData_characters + 0x180
     ldrb	r5, [r7, #0]
     orr	r5, r6
     mov	r9, r5
-    ldr	r7, =UnkRam_02004E78
+    ldr	r7, =SaveData + SaveData_characters + 0x18C
     ldrb	r5, [r7, #0]
     orr	r5, r6
     mov	sl, r5
@@ -206,32 +206,32 @@ F_080CAE2C:
     mov	ip, r5
     movs	r7, #4
     orr	r0, r7
-    ldr	r5, =UnkRam_02004CF8
+    ldr	r5, =SaveData + SaveData_characters + 0xC
     strb	r0, [r5, #0]
     orr	r1, r7
-    ldr	r0, =UnkRam_02004D04
+    ldr	r0, =SaveData + SaveData_characters + 0x18
     strb	r1, [r0, #0]
     orr	r3, r7
-    ldr	r1, =UnkRam_02004D10
+    ldr	r1, =SaveData + SaveData_characters + 0x24
     strb	r3, [r1, #0]
     orr	r4, r7
-    ldr	r3, =UnkRam_02004D28
+    ldr	r3, =SaveData + SaveData_characters + 0x3C
     strb	r4, [r3, #0]
     ldr	r4, [sp, #20]
     orr	r4, r7
-    ldr	r5, =UnkRam_02004D4C
+    ldr	r5, =SaveData + SaveData_characters + 0x60
     strb	r4, [r5, #0]
     mov	r0, r8
     orr	r0, r7
-    ldr	r1, =UnkRam_02004D58
+    ldr	r1, =SaveData + SaveData_characters + 0x6C
     strb	r0, [r1, #0]
     mov	r3, r9
     orr	r3, r7
-    ldr	r4, =UnkRam_02004E6C
+    ldr	r4, =SaveData + SaveData_characters + 0x180
     strb	r3, [r4, #0]
     mov	r5, sl
     orr	r5, r7
-    ldr	r0, =UnkRam_02004E78
+    ldr	r0, =SaveData + SaveData_characters + 0x18C
     strb	r5, [r0, #0]
     mov	r1, ip
     orr	r1, r7

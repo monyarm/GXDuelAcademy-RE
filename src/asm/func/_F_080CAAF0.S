@@ -3,7 +3,7 @@
 F_080CAAF0:
     push	{r4, r5, r6, lr}
     bl	F_080CA2F8
-    ldr	r0, =UnkRam_02019DB0
+    ldr	r0, =StudentRankingScreen
     ldrb	r0, [r0, #0]
     cmp	r0, #4
     bls	.L_skip
@@ -23,7 +23,7 @@ F_080CAAF0:
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    ldr	r1, =UnkRam_02019DB0
+    ldr	r1, =StudentRankingScreen
     ldrb	r0, [r1, #1]
     add	r4, r1, #0
     cmp	r0, #2
@@ -216,7 +216,7 @@ F_080CAAF0:
     bne	.L_skip_14
     b	.L_skip_2
 .L_skip_14:
-    ldr	r4, =UnkRam_02019DB0
+    ldr	r4, =StudentRankingScreen
     add	r2, r4, #0
     add	r2, #128
     ldr	r0, [r2, #0]
@@ -242,7 +242,7 @@ F_080CAAF0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r4, =UnkRam_02019DB0
+    ldr	r4, =StudentRankingScreen
     add	r3, r4, #0
     add	r3, #128
     ldrh	r2, [r3, #0]
@@ -273,7 +273,7 @@ F_080CAAF0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r4, =UnkRam_02019DB0
+    ldr	r4, =StudentRankingScreen
     add	r3, r4, #0
     add	r3, #128
     ldrh	r2, [r3, #0]
@@ -285,7 +285,7 @@ F_080CAAF0:
     b	.L_loop
     .ltorg
 .L_case_4:
-    ldr	r5, =UnkRam_02019DB0
+    ldr	r5, =StudentRankingScreen
     add	r3, r5, #0
     add	r3, #128
     ldr	r2, [r3, #0]
@@ -322,7 +322,7 @@ F_080CAAF0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r4, =UnkRam_02019DB0
+    ldr	r4, =StudentRankingScreen
     add	r2, r4, #0
     add	r2, #128
     ldr	r1, [r2, #0]

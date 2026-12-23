@@ -68,7 +68,7 @@ F_0808E630:
     add	r4, r7, #0
     add	r4, #76
     ldr	r1, =ui_duel_coin_layout
-    ldr	r2, =UnkRam_02000007
+    ldr	r2, =SaveData + SaveData_cards + 0x7
     add	r0, r4, #0
     movs	r3, #1
     bl	ObjAnimeInit

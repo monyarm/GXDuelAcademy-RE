@@ -6,7 +6,7 @@ F_080EC48C:
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =UnkRam_03002F40
+    ldr	r0, =MapAreaName
     ldrh	r1, [r0, #32]
     mov	r9, r1
     ldrh	r1, [r0, #30]
@@ -34,7 +34,7 @@ F_080EC48C:
 .L_skip_4:
     movs	r2, #0
     mov	r8, r2
-    ldr	r3, =UnkRam_03002ED0
+    ldr	r3, =MapCursor
     ldr	r4, =TextState
     mov	r9, r4
     ldr	r2, =table_17D7A7C
@@ -155,7 +155,7 @@ F_080EC48C:
     add	r0, r5, #0
     movs	r1, #0
     bl	DrawTextOnObj
-    ldr	r1, =UnkRam_03002F40
+    ldr	r1, =MapAreaName
     mov	r7, r8
     strh	r7, [r1, #32]
     movs	r0, #1
@@ -181,7 +181,7 @@ F_080EC48C:
     movs	r0, #128
     lsl	r0, r0, #2
     add	r3, r0, #0
-    ldr	r2, =UnkRam_03002F40
+    ldr	r2, =MapAreaName
 .L_loop_3:
     ldmia	r2!, {r1}
     ldrh	r0, [r1, #12]
@@ -251,7 +251,7 @@ F_080EC48C:
     add	r2, r0, r1
     ldrh	r7, [r2, #0]
     lsl	r1, r7, #4
-    ldr	r3, =UnkRam_03002ED0
+    ldr	r3, =MapCursor
     ldr	r0, [r3, #4]
     cmp	r1, r0
     bne	.L_skip_17
@@ -274,7 +274,7 @@ F_080EC48C:
     add	r2, r0, r1
     ldrh	r3, [r2, #0]
     lsl	r1, r3, #4
-    ldr	r3, =UnkRam_03002ED0
+    ldr	r3, =MapCursor
     ldr	r0, [r3, #4]
     cmp	r1, r0
     bne	.L_skip_18

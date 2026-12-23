@@ -25,7 +25,7 @@ F_0808D060:
     cmp	r5, #0
     bne	.L_skip_6
     ldr	r0, =Duelist
-    ldr	r1, =UnkRam_0202787E - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

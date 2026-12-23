@@ -4,7 +4,7 @@ F_0809F118:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r5, =UnkRam_03002EC0
+    ldr	r5, =EventWork
     ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27

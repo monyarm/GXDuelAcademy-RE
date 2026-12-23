@@ -64,7 +64,7 @@ ConditionInspection:
     lsl	r0, r1, #27
     cmp	r0, #0
     bge	.L_skip_6
-    ldr	r1, =UnkRam_0202787E - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r7, r1
     ldrb	r2, [r0, #0]
     lsl	r0, r2, #30

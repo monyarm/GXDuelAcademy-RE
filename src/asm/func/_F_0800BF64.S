@@ -44,7 +44,7 @@ F_0800BF64:
     b	.L_case_4
     .ltorg
 .L_case_5:
-    ldr	r0, =UnkRam_03000270
+    ldr	r0, =SysState + SysState_unk_230
     ldr	r2, =0x0000042C
     add	r0, r0, r2
     movs	r1, #4

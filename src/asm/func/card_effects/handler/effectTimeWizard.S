@@ -126,7 +126,7 @@ EffectTimeWizard:
     b	.L_skip_3
 .L_case_9:
     ldr	r4, =Duelist
-    ldr	r2, =UnkRam_020278A6 - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_46
     add	r0, r4, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0

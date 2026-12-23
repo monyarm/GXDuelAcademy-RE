@@ -222,7 +222,7 @@ ScreenRouterDispatch:
     ldr	r0, [r0, #0]
     mov	pc, r0
 .L_pool_16:
-    .word UnkRam_02020630
+    .word DuelEngine
 .L_pool_17:
     .word DuelState
 .L_pool_18:
@@ -394,7 +394,7 @@ ScreenRouterDispatch:
     strh	r0, [r2, #0]
     b	.L_loop_2
 .L_pool_32:
-    .word UnkRam_02020630
+    .word DuelEngine
 .L_pool_33:
     .word SysState
 .L_pool_34:
@@ -465,7 +465,7 @@ ScreenRouterDispatch:
     b	.L_skip_23
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_42:
-    .word UnkRam_03000270
+    .word SysState + SysState_unk_230
 .L_pool_43:
     .word 0x0000042C
 .L_pool_44:

@@ -4,7 +4,7 @@ F_080E64BC:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r1, =UnkRam_02004F0C
+    ldr	r1, =SaveData + SaveData_days + 0x8
     movs	r3, #1
     ldr	r0, =0xFFFFB0F4
     add	r0, r0, r1

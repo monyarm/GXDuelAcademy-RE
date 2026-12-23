@@ -7,7 +7,7 @@ F_08075848:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #24
-    ldr	r0, =UnkRam_02019EF0
+    ldr	r0, =AiState
     ldrb	r1, [r0, #3]
     add	r3, r0, #0
     cmp	r1, #2
@@ -135,7 +135,7 @@ F_08075848:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_19
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -145,7 +145,7 @@ F_08075848:
     mov	r1, r8
     cmp	r1, #0
     beq	.L_skip_21
-    ldr	r0, =UnkRam_02019EF0
+    ldr	r0, =AiState
     movs	r2, #0
     movs	r1, #100
     strb	r1, [r0, #2]
@@ -154,7 +154,7 @@ F_08075848:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_21:
-    ldr	r0, =UnkRam_02019EF0
+    ldr	r0, =AiState
     ldrb	r1, [r0, #2]
     add	r1, #1
     strb	r1, [r0, #2]
@@ -166,7 +166,7 @@ F_08075848:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r1, =UnkRam_0201A550
+    ldr	r1, =AiWork
     add	r0, r1, #0
     add	r0, #228
     ldrb	r0, [r0, #0]
@@ -214,7 +214,7 @@ F_08075848:
     movs	r1, #2
     movs	r3, #0
     bl	ShowEffectActivationDialogue
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     movs	r0, #100
     strb	r0, [r1, #3]
     b	.L_skip_20
@@ -280,7 +280,7 @@ F_08075848:
 .L_case_7:
     bl	CleanupCardActions
     movs	r6, #0
-    ldr	r1, =UnkRam_0201A550
+    ldr	r1, =AiWork
     add	r2, r1, #0
     add	r2, #231
     ldrb	r3, [r2, #0]
@@ -323,7 +323,7 @@ F_08075848:
     blt	.L_loop_2
 .L_skip_25:
     bl	ProcessCardActions
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -333,7 +333,7 @@ F_08075848:
 .L_case_8:
     bl	CleanupCardActions
     movs	r6, #0
-    ldr	r1, =UnkRam_0201A550
+    ldr	r1, =AiWork
     add	r2, r1, #0
     add	r2, #231
     ldrb	r3, [r2, #0]
@@ -418,7 +418,7 @@ F_08075848:
     blt	.L_loop_3
 .L_skip_28:
     bl	ProcessCardActions
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -442,7 +442,7 @@ F_08075848:
     strb	r0, [r3, #3]
     b	.L_skip_20
 .L_skip_2:
-    ldr	r5, =UnkRam_0201A550
+    ldr	r5, =AiWork
     add	r5, #229
     ldrb	r1, [r5, #0]
     movs	r0, #1
@@ -465,7 +465,7 @@ F_08075848:
     movs	r1, #3
     movs	r3, #0
     bl	ShowEffectActivationDialogue
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     movs	r0, #100
     strb	r0, [r1, #3]
     b	.L_skip_20
@@ -473,7 +473,7 @@ F_08075848:
     .ltorg
 .L_skip_12:
     ldr	r3, =Duelist
-    ldr	r0, =UnkRam_0201A550
+    ldr	r0, =AiWork
     add	r5, r0, #0
     add	r5, #230
     movs	r1, #127
@@ -553,14 +553,14 @@ F_08075848:
     ldrb	r1, [r5, #0]
     bl	QueueActionParam
 .L_skip_35:
-    ldr	r1, =UnkRam_0201A550
+    ldr	r1, =AiWork
     add	r1, #230
     ldr	r0, =0x80400000
     ldrb	r1, [r1, #0]
     orr	r0, r1
     movs	r1, #0
     bl	TriggerCardEffectEventAtLocation
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     movs	r0, #100
     strb	r0, [r1, #3]
     b	.L_skip_20
@@ -568,7 +568,7 @@ F_08075848:
     .ltorg
 .L_skip_9:
     ldr	r3, =Duelist
-    ldr	r0, =UnkRam_0201A550
+    ldr	r0, =AiWork
     add	r6, r0, #0
     add	r6, #230
     ldrb	r5, [r6, #0]
@@ -670,7 +670,7 @@ F_08075848:
     movs	r1, #0
     bl	TriggerCardEffectEventAtLocation
 .L_skip_39:
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     movs	r0, #100
     strb	r0, [r1, #3]
     b	.L_skip_20

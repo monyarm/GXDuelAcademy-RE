@@ -53,7 +53,7 @@ F_080B8244:
     lsl	r1, r0, #3
     add	r1, r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =UnkRam_02004AE8
+    ldr	r0, =SaveData + SaveData_decks
     add	r6, r1, r0
 .L_skip_7:
     movs	r0, #2

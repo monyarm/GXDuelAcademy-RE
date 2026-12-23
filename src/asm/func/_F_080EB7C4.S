@@ -42,7 +42,7 @@ F_080EB7C4:
     ldr	r1, [r5, #8]
     movs	r2, #32
     bl	CopyData
-    ldr	r0, =UnkRam_03002ED0
+    ldr	r0, =MapCursor
     str	r7, [r0, #4]
     str	r7, [r0, #8]
     ldr	r0, =SysState
@@ -121,7 +121,7 @@ F_080EB7C4:
     neg	r0, r0
     cmp	r8, r0
     beq	.L_skip_8
-    ldr	r2, =UnkRam_03002ED0
+    ldr	r2, =MapCursor
     ldr	r1, =table_17D7A7C
     mov	r3, r8
     lsl	r0, r3, #4
@@ -186,7 +186,7 @@ F_080EB7C4:
     movs	r4, #160
     lsl	r4, r4, #11
     movs	r5, #0
-    ldr	r1, =UnkRam_03002ED0
+    ldr	r1, =MapCursor
     mov	ip, r1
     ldr	r0, =MapScreen
     ldr	r3, =table_17D7A7C
@@ -254,7 +254,7 @@ F_080EB7C4:
     strh	r1, [r0, #0]
 .L_skip_9:
     movs	r5, #0
-    ldr	r0, =UnkRam_03002ED0
+    ldr	r0, =MapCursor
     ldr	r3, =0x0000FFFF
     add	r2, r3, #0
     add	r1, r0, #0
@@ -267,7 +267,7 @@ F_080EB7C4:
     add	r5, #1
     cmp	r5, #3
     bls	.L_loop_3
-    ldr	r4, =UnkRam_03002ED0
+    ldr	r4, =MapCursor
     movs	r0, #0
     strh	r0, [r4, #46]
     strh	r0, [r4, #48]

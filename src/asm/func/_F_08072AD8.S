@@ -135,7 +135,7 @@ F_08072AD8:
     ldr	r0, [r2, #48]
     lsl	r0, r0, #12
     lsr	r3, r0, #24
-    ldr	r0, =UnkRam_02022278
+    ldr	r0, =Duelist + Duelist_cards + 0x4
     add	r1, r1, r0
     ldrh	r6, [r1, #0]
     add	r2, #51
@@ -224,7 +224,7 @@ F_08072AD8:
     add	r0, r1, r0
     ldrh	r7, [r0, #0]
     mov	r8, r7
-    ldr	r0, =UnkRam_0202227C
+    ldr	r0, =Duelist + Duelist_cards + 0x8
     add	r1, r1, r0
     ldrh	r6, [r1, #0]
     add	r3, r6, #0

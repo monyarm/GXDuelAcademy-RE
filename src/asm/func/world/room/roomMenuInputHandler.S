@@ -4,7 +4,7 @@ RoomMenuInputHandler:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #4
     ldr	r3, =room_menu_options
-    ldr	r0, =UnkRam_03002EC0
+    ldr	r0, =EventWork
     movs	r1, #36
     ldrsh	r2, [r0, r1]
     ldr	r1, =RoomState
@@ -73,7 +73,7 @@ RoomMenuInputHandler:
     cmp	r0, #1
     bne	.L_skip_4
     ldr	r1, =SaveData
-    ldr	r2, =UnkRam_0200384D - SaveData
+    ldr	r2, =SaveData_room + 0x1
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26

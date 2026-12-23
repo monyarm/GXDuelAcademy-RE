@@ -1,10 +1,10 @@
 #include "global.h"
 
-extern u8 UnkRam_03001860[];
+extern u8 MapMenu[];
 
 void F_080ECB8C(u32 arg0) {
     u32 idx = arg0;
-    u8 *p = UnkRam_03001860;
+    u8 *p = MapMenu;
     u16 x, a, z;
 
     idx = idx > 6 ? 6 : idx;

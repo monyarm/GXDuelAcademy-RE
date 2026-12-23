@@ -562,7 +562,7 @@ EventShowCard:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r0, =UnkRam_0203B610
+    ldr	r0, =MessageText
     ldr	r1, =str_acquired_2_5_s_7_7_card
     ldr	r3, =card_name_offsets_jp
     lsl	r2, r4, #2
@@ -574,7 +574,7 @@ EventShowCard:
     b	.L_skip_12
     .ltorg
 .L_skip_11:
-    ldr	r0, =UnkRam_0203B610
+    ldr	r0, =MessageText
     ldr	r1, =str_acquired_2_5_s_7_7_card
 .ifdef REGION_JP
     ldr	r3, =card_name_offsets
@@ -588,7 +588,7 @@ EventShowCard:
     add	r2, r2, r3
     bl	ReplaceStringInTemplate
 .L_skip_12:
-    ldr	r0, =UnkRam_0203B610
+    ldr	r0, =MessageText
     movs	r1, #10
     bl	F_0809DB58
     ldr	r0, =RoomState
@@ -997,7 +997,7 @@ EventShowCard:
     cmp	r0, #1
     bne	.L_skip_26
     ldrh	r0, [r4, #18]
-    ldr	r1, =UnkRam_0203B610
+    ldr	r1, =MessageText
     bl	F_08001A60
     lsl	r0, r0, #16
     lsr	r0, r0, #16

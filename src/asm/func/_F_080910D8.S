@@ -264,9 +264,9 @@ F_080910D8:
     bl	PlaySfx
 .L_skip_18:
     movs	r5, #0
-    ldr	r4, =UnkRam_02020C64
+    ldr	r4, =BattleState + BattleState_unk_C + 0x38
     mov	sl, r4
-    ldr	r0, =UnkRam_0300023A
+    ldr	r0, =SysState + SysState_frame_count
     mov	r9, r0
     ldr	r6, =REG_BG0HOFS
     mov	r8, r5
@@ -416,7 +416,7 @@ F_080910D8:
     add	r5, r4, #0
     add	r5, #76
     ldr	r6, =fx_shatter_layout
-    ldr	r0, =UnkRam_02000003
+    ldr	r0, =SaveData + SaveData_cards + 0x3
     mov	r8, r0
     add	r0, r5, #0
     add	r1, r6, #0

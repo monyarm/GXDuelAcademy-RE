@@ -38,7 +38,7 @@ F_080EE7D4:
     .word .L_case_8
 .L_case:
     bl	F_080ED064
-    ldr	r1, =UnkRam_03002F10
+    ldr	r1, =MapBand
     movs	r0, #60
     strh	r0, [r1, #32]
     movs	r0, #19
@@ -55,7 +55,7 @@ F_080EE7D4:
     b	.L_skip_3
     .ltorg
 .L_case_2:
-    ldr	r0, =UnkRam_03002F10
+    ldr	r0, =MapBand
     ldrh	r1, [r0, #32]
     sub	r1, #1
     strh	r1, [r0, #32]
@@ -71,7 +71,7 @@ F_080EE7D4:
     movs	r0, #1
     bl	F_080ED0EC
 .L_skip_5:
-    ldr	r0, =UnkRam_03002F10
+    ldr	r0, =MapBand
     movs	r1, #32
     ldrsh	r0, [r0, r1]
     cmp	r0, #0
@@ -98,14 +98,14 @@ F_080EE7D4:
     bl	F_080ED244
     cmp	r0, #1
     bne	.L_skip_2
-    ldr	r1, =UnkRam_03002F10
+    ldr	r1, =MapBand
     movs	r0, #60
     strh	r0, [r1, #32]
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r1, =UnkRam_03002F10
+    ldr	r1, =MapBand
     ldrh	r0, [r1, #32]
     sub	r0, #1
     strh	r0, [r1, #32]

@@ -809,7 +809,7 @@ F_08080D10:
     lsl	r0, r5, #1
     add	r0, r0, r3
     add	r0, r0, r2
-    ldr	r1, =UnkRam_02022290
+    ldr	r1, =Duelist + Duelist_cards + 0x1C
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     mov	r7, r9

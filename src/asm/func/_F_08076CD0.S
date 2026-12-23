@@ -50,7 +50,7 @@ F_08076CD0:
     bhi	.L_skip_6
     b	.L_skip_7
 .L_skip_6:
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r3, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -151,7 +151,7 @@ F_08076CD0:
     beq	.L_skip_3
     ldr	r1, =Duelist
     mov	r9, r1
-    ldr	r1, =UnkRam_0202787E - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r9
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -217,7 +217,7 @@ F_08076CD0:
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
     movs	r0, #63
-    ldr	r2, =UnkRam_02024D74
+    ldr	r2, =Duelist + DUELIST_SIZE + Duelist_deck_count
     ldrb	r2, [r2, #0]
     and	r0, r2
     lsl	r0, r0, #1
@@ -231,7 +231,7 @@ F_08076CD0:
     movs	r0, #127
     mov	r8, r0
 .L_loop_3:
-    ldr	r0, =UnkRam_0202786B - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_field + 0xB
     add	r0, r9
     add	r0, r4, r0
     ldrb	r5, [r0, #0]
@@ -364,7 +364,7 @@ F_08076CD0:
     bl	QueueActionParam
     movs	r0, #7
     bl	F_080086EC
-    ldr	r0, =UnkRam_03000248
+    ldr	r0, =SysState + SysState_duel_kind
     ldrh	r0, [r0, #0]
     lsl	r4, r0, #22
     lsr	r4, r4, #26
@@ -384,7 +384,7 @@ F_08076CD0:
     bl	QueueActionParam
     movs	r0, #6
     bl	F_080086EC
-    ldr	r1, =UnkRam_03000248
+    ldr	r1, =SysState + SysState_duel_kind
     ldrh	r1, [r1, #0]
     lsl	r4, r1, #22
     lsr	r4, r4, #26

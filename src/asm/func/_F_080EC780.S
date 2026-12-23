@@ -7,7 +7,7 @@ F_080EC780:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #12
-    ldr	r6, =UnkRam_03001860
+    ldr	r6, =MapMenu
     movs	r0, #0
     str	r0, [sp, #8]
     movs	r3, #0

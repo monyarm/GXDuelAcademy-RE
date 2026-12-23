@@ -716,7 +716,7 @@ F_080CF798:
     lsr	r7, r0, #16
 .L_skip_17:
     ldr	r4, =SaveData
-    ldr	r3, =UnkRam_02004CF8 - SaveData
+    ldr	r3, =SaveData_characters + 0xC
     add	r1, r4, r3
     movs	r2, #1
     add	r0, r2, #0
@@ -726,7 +726,7 @@ F_080CF798:
     bne	.L_skip_31
     b	.L_skip_32
 .L_skip_31:
-    ldr	r0, =UnkRam_02004D04 - SaveData
+    ldr	r0, =SaveData_characters + 0x18
     add	r1, r4, r0
     add	r0, r2, #0
     ldrb	r1, [r1, #0]
@@ -3344,7 +3344,7 @@ F_080CF798:
     b	.L_skip_132
 .L_case_2:
     ldr	r1, =SaveData
-    ldr	r2, =UnkRam_02004D04 - SaveData
+    ldr	r2, =SaveData_characters + 0x18
     add	r1, r1, r2
     movs	r0, #5
     ldrb	r1, [r1, #0]

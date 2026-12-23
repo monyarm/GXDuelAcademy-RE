@@ -9,7 +9,7 @@ F_080C6CF0:
     movs	r6, #0
     movs	r0, #1
     strh	r0, [r1, #0]
-    ldr	r0, =UnkRam_0202B550
+    ldr	r0, =PdaTextBox
     bl	SetTextCanvas
     ldr	r0, =UnkRam_0202B140
     bl	F_080E3ED8

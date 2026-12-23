@@ -51,7 +51,7 @@ F_080762D8:
     mov	ip, r1
     mov	r9, r3
 .L_loop:
-    ldr	r0, =UnkRam_0202757C
+    ldr	r0, =Duelist + DUELIST_SIZE + Duelist_hand
     add	r0, r8
     ldrb	r3, [r0, #0]
     movs	r0, #127
@@ -139,7 +139,7 @@ F_080762D8:
     lsl	r1, r1, #4
     add	r3, r1, #0
 .L_loop_3:
-    ldr	r0, =UnkRam_0202786B - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_field + 0xB
     add	r0, r9
     add	r0, r8
     ldrb	r4, [r0, #0]

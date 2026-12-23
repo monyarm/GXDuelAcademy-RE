@@ -10,11 +10,11 @@ struct MapIcon
     struct ObjWindowPiece *sprite;
     u32 unk_4;
 };
-extern struct MapIcon UnkRam_03002E90[];
+extern struct MapIcon MapCharacterIcons[];
 
 /* loads a character's icon for the map; without one the sprite is hidden, one not met yet shows the unknown icon */
 void F_080ECFA0(u32 i, u32 character, u32 unused, u32 icon) {
-    struct MapIcon *slot = &UnkRam_03002E90[i];
+    struct MapIcon *slot = &MapCharacterIcons[i];
     const u8 *tiles;
 
     if (character == 0) {

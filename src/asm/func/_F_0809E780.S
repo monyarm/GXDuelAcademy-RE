@@ -8,7 +8,7 @@ F_0809E780:
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20
     lsr	r0, r0, #20
-    ldr	r3, =UnkRam_0200384D - SaveData
+    ldr	r3, =SaveData_room + 0x1
     add	r1, r1, r3
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26
@@ -25,7 +25,7 @@ F_0809E780:
     strb	r0, [r1, #0]
     movs	r0, #0
     bl	F_0809C9A8
-    ldr	r1, =UnkRam_030030D0
+    ldr	r1, =RoomDialog
     movs	r3, #210
     lsl	r3, r3, #1
     add	r1, r1, r3

@@ -66,7 +66,7 @@ F_08072D44:
     ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r0, =UnkRam_02022278
+    ldr	r0, =Duelist + Duelist_cards + 0x4
     add	r1, r1, r0
     ldr	r1, [r1, #0]
     cmp	r3, r1
@@ -123,7 +123,7 @@ F_08072D44:
     ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r0, =UnkRam_02022278
+    ldr	r0, =Duelist + Duelist_cards + 0x4
     add	r1, r1, r0
     ldr	r1, [r1, #0]
     cmp	r3, r1

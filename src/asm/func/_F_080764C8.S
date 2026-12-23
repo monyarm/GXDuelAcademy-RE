@@ -19,7 +19,7 @@ F_080764C8:
     lsl	r1, r1, #4
     mov	r9, r1
 .L_loop:
-    ldr	r0, =UnkRam_0202786B - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_field + 0xB
     add	r0, sl
     add	r0, r3, r0
     ldrb	r4, [r0, #0]

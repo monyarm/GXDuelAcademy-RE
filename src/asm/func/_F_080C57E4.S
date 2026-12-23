@@ -45,7 +45,7 @@ F_080C57E4:
     .ltorg
 .L_case_2:
     ldr	r0, =ScreenWork + 0x30
-    ldr	r4, =UnkRam_0202B550
+    ldr	r4, =PdaTextBox
     movs	r1, #6
     str	r1, [sp, #0]
     add	r1, r4, #0
@@ -150,7 +150,7 @@ F_080C57E4:
     cmp	r5, #1
     bne	.L_case_8
     ldr	r0, =ScreenWork + 0x30
-    ldr	r1, =UnkRam_0202B550
+    ldr	r1, =PdaTextBox
     movs	r2, #6
     str	r2, [sp, #0]
     movs	r2, #128

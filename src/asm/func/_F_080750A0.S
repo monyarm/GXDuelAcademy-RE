@@ -246,7 +246,7 @@ F_080750A0:
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
     movs	r0, #63
-    ldr	r2, =UnkRam_02024D74
+    ldr	r2, =Duelist + DUELIST_SIZE + Duelist_deck_count
     ldrb	r2, [r2, #0]
     and	r0, r2
     lsl	r0, r0, #1
@@ -258,7 +258,7 @@ F_080750A0:
     ldr	r3, =Duelist
     mov	r8, r3
 .L_loop_2:
-    ldr	r0, =UnkRam_0202786B - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_field + 0xB
     add	r0, r8
     add	r0, r6, r0
     ldrb	r4, [r0, #0]
@@ -428,7 +428,7 @@ F_080750A0:
     orr	r1, r0
     strh	r1, [r4, #0]
     ldr	r0, =Duelist
-    ldr	r3, =UnkRam_0202787E - Duelist
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -621,7 +621,7 @@ F_080750A0:
     movs	r6, #0
     mov	r8, r4
 .L_loop_5:
-    ldr	r1, =UnkRam_0202786B - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_field + 0xB
     add	r0, r3, r1
     add	r0, r6, r0
     ldrb	r4, [r0, #0]

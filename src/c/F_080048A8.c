@@ -11,7 +11,7 @@ struct SavedOptions
     u8 show_cut_ins:1;
     u8 unk_1_1:7;
 };
-extern struct SavedOptions UnkRam_0200A230;
+extern struct SavedOptions DemoDuel;
 
 s32 F_080048A8(void) {
     if (DUEL_FIELD->select.unk_24_15 == 0) {
@@ -27,7 +27,7 @@ s32 F_080048A8(void) {
                 break;
         }
     }
-    UnkRam_0200A230.show_cut_ins = SAVE_SHOW_CUT_INS;
+    DemoDuel.show_cut_ins = SAVE_SHOW_CUT_INS;
     SAVE_SHOW_CUT_INS = 1;
     return 1;
 }

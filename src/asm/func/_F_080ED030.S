@@ -2,8 +2,8 @@
 .thumb
 F_080ED030:
     push	{r4, lr}
-    ldr	r3, =UnkRam_03002E90
-    ldr	r2, =UnkRam_03001860
+    ldr	r3, =MapCharacterIcons
+    ldr	r2, =MapMenu
     movs	r4, #0
 .L_loop:
     ldr	r1, [r3, #0]

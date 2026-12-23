@@ -242,7 +242,7 @@ F_0809D650:
     cmp	r4, r0
     bcc	.L_loop_4
 .L_skip_4:
-    ldr	r1, =UnkRam_03002EC0
+    ldr	r1, =EventWork
     movs	r2, #0
     movs	r0, #10
     strh	r0, [r1, #38]

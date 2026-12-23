@@ -56,7 +56,7 @@ F_080595CC:
     b	.L_skip_7
 .L_skip_4:
     ldr	r3, =Duelist
-    ldr	r7, =UnkRam_0202048C - EffectContext
+    ldr	r7, =EffectContext_unk_789 + 0x3
     add	r0, r5, r7
     ldrh	r0, [r0, #0]
     lsl	r2, r0, #23
@@ -218,7 +218,7 @@ F_080595CC:
     add	r1, sp, #12
     movs	r2, #52
     bl	QueueDuelCommand
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r2, =0x00000351
     add	r1, r1, r2
     movs	r0, #17
@@ -263,7 +263,7 @@ F_080595CC:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_loop
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r3, =0x00000351
     add	r1, r1, r3
     movs	r0, #16
@@ -318,7 +318,7 @@ F_080595CC:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r3, =0x00000351
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
@@ -395,7 +395,7 @@ F_080595CC:
     add	r1, r4, #0
     movs	r2, #52
     bl	QueueDuelCommand
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r2, =0x00000351
     add	r1, r1, r2
     movs	r0, #5
@@ -442,7 +442,7 @@ F_080595CC:
     bne	.L_skip_29
     b	.L_loop
 .L_skip_29:
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r3, =0x00000351
     add	r1, r1, r3
     movs	r0, #4
@@ -471,7 +471,7 @@ F_080595CC:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r1, =0x00000351
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

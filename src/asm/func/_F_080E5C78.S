@@ -33,7 +33,7 @@ F_080E5C78:
     movs	r1, #198
     mul	r1, r5
     add	r0, r0, r1
-    ldr	r2, =UnkRam_020044B8 - SaveData
+    ldr	r2, =SaveData_fusion_decks
     add	r1, r6, r2
     add	r0, r0, r1
     strh	r4, [r0, #0]

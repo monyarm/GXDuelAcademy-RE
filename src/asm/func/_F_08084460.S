@@ -4,7 +4,7 @@ F_08084460:
     push	{r4, r5, r6, r7, lr}
     lsl	r0, r0, #16
     lsr	r7, r0, #16
-    ldr	r1, =UnkRam_0202B4D0
+    ldr	r1, =SpecialWinScreen
     ldrh	r2, [r1, #0]
     lsl	r0, r2, #20
     lsr	r0, r0, #24

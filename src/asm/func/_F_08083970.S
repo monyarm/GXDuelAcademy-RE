@@ -45,7 +45,7 @@ F_08083970:
     movs	r0, #160
     lsl	r0, r0, #19
     strh	r4, [r0, #0]
-    ldr	r2, =UnkRam_0202B4D0
+    ldr	r2, =SpecialWinScreen
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFF00FFF
     and	r0, r1

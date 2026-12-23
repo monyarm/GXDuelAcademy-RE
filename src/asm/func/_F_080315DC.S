@@ -46,7 +46,7 @@ F_080315DC:
     cmp	r6, #9
     ble	.L_loop
     ldr	r4, =Duelist
-    ldr	r7, =UnkRam_0202787E - Duelist
+    ldr	r7, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r4, r7
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -111,7 +111,7 @@ F_080315DC:
     cmp	r0, #0
     bne	.L_skip_10
     mov	r8, r9
-    ldr	r0, =UnkRam_0202787E - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r8
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

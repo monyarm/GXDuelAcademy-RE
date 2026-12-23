@@ -19,7 +19,7 @@ F_080E67A4:
     beq	.L_skip_2
     b	.L_skip_3
 .L_skip_2:
-    ldr	r1, =UnkRam_0200384D - SaveData
+    ldr	r1, =SaveData_room + 0x1
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -36,7 +36,7 @@ F_080E67A4:
     bl	__umodsi3
     cmp	r0, #1
     bne	.L_skip_4
-    ldr	r3, =UnkRam_0200384D - SaveData
+    ldr	r3, =SaveData_room + 0x1
     add	r1, r4, r3
     movs	r0, #48
     ldrb	r1, [r1, #0]
@@ -88,7 +88,7 @@ F_080E67A4:
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30
-    ldr	r3, =UnkRam_0200384D - SaveData
+    ldr	r3, =SaveData_room + 0x1
     add	r2, r7, r3
     lsr	r1, r1, #26
     movs	r0, #49
@@ -111,7 +111,7 @@ F_080E67A4:
     bl	__umodsi3
     movs	r1, #5
     sub	r6, r1, r0
-    ldr	r3, =UnkRam_0200384D - SaveData
+    ldr	r3, =SaveData_room + 0x1
     add	r2, r4, r3
     movs	r0, #49
     neg	r0, r0
@@ -163,7 +163,7 @@ F_080E67A4:
     .ltorg
 .L_skip_9:
     ldr	r0, =SaveData
-    ldr	r7, =UnkRam_0200384D - SaveData
+    ldr	r7, =SaveData_room + 0x1
     add	r3, r0, r7
     ldrb	r2, [r3, #0]
     lsl	r0, r2, #26
@@ -188,7 +188,7 @@ F_080E67A4:
 .L_skip_7:
     cmp	r6, #0
     beq	.L_skip_10
-    ldr	r2, =UnkRam_02004F0C
+    ldr	r2, =SaveData + SaveData_days + 0x8
     ldr	r0, =0x00000BF8
     add	r1, r2, r0
     movs	r0, #0

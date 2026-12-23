@@ -102,7 +102,7 @@ RoomMenuTransitionUpdate:
     cmp	r0, #0
     bge	.L_skip_12
     add	r4, r2, #0
-    ldr	r1, =UnkRam_0203B610
+    ldr	r1, =MessageText
     add	r0, r4, #0
     bl	F_08001A60
     lsl	r0, r0, #16

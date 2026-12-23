@@ -256,7 +256,7 @@ ChangeBattlePosition:
     cmp	r1, #0
     bne	.L_skip_2
     ldr	r0, =Duelist
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

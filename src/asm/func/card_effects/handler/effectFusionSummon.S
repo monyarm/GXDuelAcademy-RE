@@ -85,7 +85,7 @@ EffectFusionSummon:
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r3, =DuelState
-    ldr	r0, =UnkRam_0201A550
+    ldr	r0, =AiWork
     add	r0, #229
     ldrb	r0, [r0, #0]
     lsl	r2, r0, #11
@@ -187,7 +187,7 @@ EffectFusionSummon:
     movs	r5, #0
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r0, =UnkRam_0201A550
+    ldr	r0, =AiWork
     mov	ip, r6
     mov	r3, r8
     add	r3, #36
@@ -558,7 +558,7 @@ EffectFusionSummon:
     ldrh	r0, [r0, #0]
     cmp	r0, #4
     bne	.L_skip_24
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r3, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

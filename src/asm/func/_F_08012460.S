@@ -4907,7 +4907,7 @@ F_08012460:
     bl	.L_F_080152B0
 .L_skip_491:
     ldr	r0, =Duelist
-    ldr	r6, =UnkRam_0202787E - Duelist
+    ldr	r6, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r0, r6
     ldrb	r1, [r0, #0]
     lsl	r0, r1, #30
@@ -4939,7 +4939,7 @@ F_08012460:
     bl	.L_F_080152B0
 .L_skip_494:
     ldr	r0, =Duelist
-    ldr	r5, =UnkRam_0202787E - Duelist
+    ldr	r5, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r0, r5
     ldrb	r1, [r0, #0]
     lsl	r0, r1, #30
@@ -6658,7 +6658,7 @@ F_08012460:
     cmp	r0, #0
     beq	.L_skip_590
     ldr	r0, =Duelist
-    ldr	r5, =UnkRam_0202787E - Duelist
+    ldr	r5, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r0, r5
     ldrb	r1, [r0, #0]
     lsl	r0, r1, #30

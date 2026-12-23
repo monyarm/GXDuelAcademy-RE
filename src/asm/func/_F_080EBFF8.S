@@ -14,7 +14,7 @@ F_080EBFF8:
     ldr	r3, =UnkRam_0203B0C0
     mov	r9, r3
     lsl	r3, r1, #1
-    ldr	r2, =UnkRam_0203B4C0
+    ldr	r2, =IslandMapCells
     add	r3, r3, r2
     mov	r8, r3
     lsl	r2, r4, #5

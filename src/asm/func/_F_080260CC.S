@@ -2,7 +2,7 @@
 .thumb
 F_080260CC:
     push	{r4, r5, lr}
-    ldr	r2, =UnkRam_02020630
+    ldr	r2, =DuelEngine
     movs	r1, #212
     lsl	r1, r1, #2
     add	r0, r2, r1
@@ -22,7 +22,7 @@ F_080260CC:
     cmp	r0, #0
     beq	.L_skip_3
     ldr	r1, =Duelist
-    ldr	r0, =UnkRam_0202787E - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -82,7 +82,7 @@ F_080260CC:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_8
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r1, =0x0000034F
     add	r4, r0, r1
     ldrb	r1, [r4, #0]

@@ -10,7 +10,7 @@ F_0808233C:
     movs	r0, #0
     mov	r9, r0
     ldr	r4, =0x00080078
-    ldr	r1, =UnkRam_0202B4D0
+    ldr	r1, =SpecialWinScreen
     ldrh	r2, [r1, #0]
     lsl	r0, r2, #20
     lsr	r0, r0, #24
@@ -133,7 +133,7 @@ F_0808233C:
     .hword 0x2500
     cmp	r5, r7
     bge	.L_skip_3
-    ldr	r6, =UnkRam_0202B4D0
+    ldr	r6, =SpecialWinScreen
     movs	r2, #8
     add	r2, r2, r6
     mov	r8, r2
@@ -325,7 +325,7 @@ F_0808233C:
     movs	r5, #0
     cmp	r5, r7
     bge	.L_skip_13
-    ldr	r6, =UnkRam_0202B4D0
+    ldr	r6, =SpecialWinScreen
 .L_loop_5:
     ldr	r1, [r6, #0]
     lsl	r1, r1, #12

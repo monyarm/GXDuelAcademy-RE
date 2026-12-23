@@ -15,7 +15,7 @@ F_080ACA14:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =UnkRam_0203B4F0
+    ldr	r0, =CardListTextBox
     ldr	r5, =ScreenWork
     movs	r2, #144
     lsl	r2, r2, #1

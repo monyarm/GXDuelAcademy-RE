@@ -43,7 +43,7 @@ ReplaceMonsterOrSpellInTemplate:
     add	r0, r2, #0
     bl	StrCopy
     add	r2, r0, #0
-    ldr	r1, =UnkRam_02004CC8
+    ldr	r1, =SaveData + SaveData_packs + 0xC0
     bl	StrCopy
     add	r2, r0, #0
     ldr	r1, =str_fmt_color_7

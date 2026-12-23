@@ -1035,7 +1035,7 @@ F_0806CE2C:
 .L_skip_129:
     movs	r0, #11
     mul	r0, r4
-    ldr	r1, =UnkRam_0202786A
+    ldr	r1, =TargetSelect + TargetSelect_field + 0xA
     add	r0, r0, r1
     ldrb	r5, [r0, #0]
     add	r0, r5, #0
@@ -1114,7 +1114,7 @@ F_0806CE2C:
     lsr	r0, r0, #23
     mul	r0, r5
     add	r0, r7, r0
-    ldr	r1, =UnkRam_02024B74
+    ldr	r1, =Duelist + Duelist_graveyard
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
     cmp	r2, r8

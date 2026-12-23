@@ -17,7 +17,7 @@ HandleWinCondition:
     ldr	r7, =Duelist
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r7, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -41,10 +41,10 @@ HandleWinCondition:
     strb	r1, [r5, #0]
     movs	r0, #29
     neg	r0, r0
-    ldr	r2, =UnkRam_03000249
+    ldr	r2, =SysState + SysState_duel_kind + 0x1
     ldrb	r2, [r2, #0]
     and	r0, r2
-    ldr	r3, =UnkRam_03000249
+    ldr	r3, =SysState + SysState_duel_kind + 0x1
     strb	r0, [r3, #0]
     ldr	r3, [r6, #0]
     cmp	r3, #0
@@ -94,7 +94,7 @@ HandleWinCondition:
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r2, =UnkRam_03000249 - SysState
+    ldr	r2, =SysState_duel_kind + 0x1
     add	r2, sl
     movs	r0, #29
     neg	r0, r0
@@ -150,12 +150,12 @@ HandleWinCondition:
     strb	r0, [r1, #0]
     movs	r0, #29
     neg	r0, r0
-    ldr	r1, =UnkRam_03000249
+    ldr	r1, =SysState + SysState_duel_kind + 0x1
     ldrb	r1, [r1, #0]
     and	r0, r1
     movs	r1, #8
     orr	r0, r1
-    ldr	r2, =UnkRam_03000249
+    ldr	r2, =SysState + SysState_duel_kind + 0x1
     b	.L_skip_12
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -224,12 +224,12 @@ HandleWinCondition:
     strb	r0, [r1, #0]
     movs	r0, #29
     neg	r0, r0
-    ldr	r1, =UnkRam_03000249
+    ldr	r1, =SysState + SysState_duel_kind + 0x1
     ldrb	r1, [r1, #0]
     and	r0, r1
     movs	r1, #12
     orr	r0, r1
-    ldr	r2, =UnkRam_03000249
+    ldr	r2, =SysState + SysState_duel_kind + 0x1
     b	.L_skip_12
     .ltorg
 .L_skip_14:
@@ -297,12 +297,12 @@ HandleWinCondition:
     strb	r0, [r1, #0]
     movs	r0, #29
     neg	r0, r0
-    ldr	r1, =UnkRam_03000249
+    ldr	r1, =SysState + SysState_duel_kind + 0x1
     ldrb	r1, [r1, #0]
     and	r0, r1
     movs	r1, #16
     orr	r0, r1
-    ldr	r2, =UnkRam_03000249
+    ldr	r2, =SysState + SysState_duel_kind + 0x1
     b	.L_skip_12
     .ltorg
 .L_skip_18:
@@ -376,7 +376,7 @@ HandleWinCondition:
     orr	r0, r2
     strb	r0, [r1, #0]
     ldr	r2, =SysState
-    ldr	r3, =UnkRam_03000249 - SysState
+    ldr	r3, =SysState_duel_kind + 0x1
     add	r2, r2, r3
     movs	r0, #29
     neg	r0, r0
@@ -407,12 +407,12 @@ HandleWinCondition:
     strb	r1, [r0, #0]
     movs	r0, #29
     neg	r0, r0
-    ldr	r3, =UnkRam_03000249
+    ldr	r3, =SysState + SysState_duel_kind + 0x1
     ldrb	r3, [r3, #0]
     and	r0, r3
     movs	r1, #24
     orr	r0, r1
-    ldr	r1, =UnkRam_03000249
+    ldr	r1, =SysState + SysState_duel_kind + 0x1
     strb	r0, [r1, #0]
     movs	r0, #1
     b	.L_return
@@ -438,7 +438,7 @@ HandleWinCondition:
     orr	r0, r3
     strb	r0, [r1, #0]
     ldr	r2, =SysState
-    ldr	r0, =UnkRam_03000249 - SysState
+    ldr	r0, =SysState_duel_kind + 0x1
     add	r2, r2, r0
     movs	r0, #29
     neg	r0, r0

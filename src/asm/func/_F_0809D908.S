@@ -10,7 +10,7 @@ F_0809D908:
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =UnkRam_03002EC0
+    ldr	r0, =EventWork
     movs	r7, #36
     ldrsh	r1, [r0, r7]
     add	r6, r0, #0
@@ -236,7 +236,7 @@ F_0809D908:
     cmp	r4, r0
     bcc	.L_loop_3
 .L_skip_11:
-    ldr	r0, =UnkRam_03002EC0
+    ldr	r0, =EventWork
     movs	r1, #0
     strh	r1, [r0, #38]
     ldrh	r1, [r0, #36]

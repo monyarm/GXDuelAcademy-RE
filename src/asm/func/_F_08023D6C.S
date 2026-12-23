@@ -125,7 +125,7 @@ F_08023D6C:
     ldrb	r1, [r1, #0]
     lsr	r1, r1, #1
     bl	QueueDuelCommandOneArg
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r3, =0x00000352
     add	r1, r1, r3
     movs	r0, #2
@@ -181,7 +181,7 @@ F_08023D6C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_19
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r3, =0x00000352
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
@@ -939,7 +939,7 @@ F_08023D6C:
     add	r1, sp, #256
     movs	r2, #52
     bl	QueueDuelCommand
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r2, =0x00000351
     add	r1, r1, r2
     movs	r0, #65
@@ -1008,7 +1008,7 @@ F_08023D6C:
     beq	.L_skip_44
     b	.L_F_08023F06
 .L_skip_44:
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r4, =0x00000351
     add	r1, r1, r4
     movs	r0, #64
@@ -1065,7 +1065,7 @@ F_08023D6C:
     b	.L_skip_50
     .ltorg
 .L_skip_46:
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r2, =0x00000351
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
@@ -1362,7 +1362,7 @@ F_08023D6C:
     add	r1, r2, #0
     bl	DestroyCard
     ldr	r0, =EffectContext
-    ldr	r3, =UnkRam_0202048C - EffectContext
+    ldr	r3, =EffectContext_unk_789 + 0x3
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31
@@ -2135,7 +2135,7 @@ F_08023D6C:
     movs	r2, #0
     mov	r8, r2
 .L_loop_4:
-    ldr	r0, =UnkRam_02020004
+    ldr	r0, =EffectContext + EffectContext_chain + 0x30
     mov	r3, r8
     add	r5, r3, r0
     add	r0, r5, #0

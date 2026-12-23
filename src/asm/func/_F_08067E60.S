@@ -1522,7 +1522,7 @@ F_08067E60:
     lsr	r1, r1, #16
     add	r0, r4, #0
     bl	QueueDuelCommandOneArg
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     movs	r4, #179
     lsl	r4, r4, #3
     add	r1, r1, r4
@@ -1538,7 +1538,7 @@ F_08067E60:
     b	.L_F_0806928C
     .ltorg
 .L_case_d38:
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     movs	r7, #179
     lsl	r7, r7, #3
     add	r0, r1, r7

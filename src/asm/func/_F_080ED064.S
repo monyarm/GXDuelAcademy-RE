@@ -10,7 +10,7 @@ F_080ED064:
     movs	r1, #28
     movs	r2, #0
     bl	F_080A80D4
-    ldr	r4, =UnkRam_03002F10
+    ldr	r4, =MapBand
     str	r0, [r4, #0]
     ldr	r1, =table_17D7178
     ldrh	r1, [r1, #12]

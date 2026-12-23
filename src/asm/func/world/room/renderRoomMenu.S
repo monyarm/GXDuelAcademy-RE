@@ -55,7 +55,7 @@ RenderRoomMenu:
     movs	r0, #2
     strh	r0, [r1, #0]
 .L_skip_5:
-    ldr	r4, =UnkRam_03002EC0
+    ldr	r4, =EventWork
     ldr	r1, =ScreenWork
     movs	r2, #240
     lsl	r2, r2, #2
@@ -130,7 +130,7 @@ RenderRoomMenu:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r6, =UnkRam_03002EC0
+    ldr	r6, =EventWork
     ldr	r0, =SaveData
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27

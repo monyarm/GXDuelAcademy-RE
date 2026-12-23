@@ -3,7 +3,7 @@
 F_0809B910:
     push	{r4, r5, lr}
     movs	r5, #0
-    ldr	r0, =UnkRam_03000270
+    ldr	r0, =SysState + SysState_unk_230
     ldr	r1, =0x0000042C
     add	r0, r0, r1
     movs	r1, #4

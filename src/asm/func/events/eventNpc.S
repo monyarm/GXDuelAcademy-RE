@@ -48,7 +48,7 @@ EventNpc:
     add	r2, r7, #0
     lsl	r3, r3, #16
     lsr	r3, r3, #16
-    ldr	r0, =UnkRam_0203B610
+    ldr	r0, =MessageText
     str	r0, [sp, #0]
     add	r0, r4, #0
     bl	F_08001518

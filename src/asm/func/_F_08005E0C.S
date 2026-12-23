@@ -14,7 +14,7 @@ F_08005E0C:
     mov	sl, r1
     ldr	r2, [r1, #0]
     mov	r8, r2
-    ldr	r3, =UnkRam_02027881
+    ldr	r3, =TargetSelect + TargetSelect_unk_20_0 + 0x1
     ldrb	r3, [r3, #0]
     lsl	r0, r3, #25
     lsr	r7, r0, #28
@@ -73,7 +73,7 @@ F_08005E0C:
     and	r2, r3
     strh	r2, [r0, #0]
     bl	F_08022B6C
-    ldr	r6, =UnkRam_0202787E - Duelist
+    ldr	r6, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r4, r6
     movs	r0, #1
     ldrb	r2, [r1, #0]
@@ -105,11 +105,11 @@ F_08005E0C:
     lsl	r1, r7, #3
     movs	r0, #121
     neg	r0, r0
-    ldr	r3, =UnkRam_02027881
+    ldr	r3, =TargetSelect + TargetSelect_unk_20_0 + 0x1
     ldrb	r3, [r3, #0]
     and	r0, r3
     orr	r0, r1
-    ldr	r6, =UnkRam_02027881
+    ldr	r6, =TargetSelect + TargetSelect_unk_20_0 + 0x1
     strb	r0, [r6, #0]
 .L_skip:
     bl	F_080061E8

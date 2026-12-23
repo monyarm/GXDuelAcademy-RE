@@ -50,7 +50,7 @@ F_080D4A48:
     movs	r4, #31
 .L_loop:
     mov	r0, ip
-    ldr	r6, =UnkRam_020061BC
+    ldr	r6, =TextState + TextState_pixels_4bpp
     ldrb	r6, [r6, #0]
     and	r0, r6
     cmp	r0, #0
@@ -79,7 +79,7 @@ F_080D4A48:
     lsr	r3, r0, #24
 .L_skip_7:
     mov	r0, ip
-    ldr	r7, =UnkRam_020061BC
+    ldr	r7, =TextState + TextState_pixels_4bpp
     ldrb	r7, [r7, #0]
     and	r0, r7
     cmp	r0, #0

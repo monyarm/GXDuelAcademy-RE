@@ -2599,7 +2599,7 @@ CountEffectCandidates:
     blt	.L_F_0805C448_skip
     bl	.L_F_08061382
 .L_F_0805C448_skip:
-    ldr	r5, =UnkRam_02020620
+    ldr	r5, =EffectContext + EffectContext_handler_value
     mov	r9, r5
 .L_F_0805C448_loop_2:
     mov	r0, r8
@@ -2616,7 +2616,7 @@ CountEffectCandidates:
     ldrh	r0, [r0, #0]
     cmp	r5, r0
     bge	.L_F_0805C448_skip_2
-    ldr	r4, =UnkRam_02020622
+    ldr	r4, =EffectContext + EffectContext_handler_cards
     sub	r0, r4, #2
     ldrh	r2, [r0, #0]
 .L_F_0805C448_loop:
@@ -7743,7 +7743,7 @@ CountEffectCandidates:
     add	r7, r4, #0
     add	r5, r2, #0
     add	r4, r3, #0
-    ldr	r0, =UnkRam_02020622
+    ldr	r0, =EffectContext + EffectContext_handler_cards
     mov	r9, r0
 .L_F_0805EFC0_loop:
     add	r0, r6, r7

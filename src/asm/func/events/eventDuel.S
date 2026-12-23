@@ -44,7 +44,7 @@ EventDuel:
     ldrh	r5, [r0, #0]
 .L_skip_2:
     ldr	r0, =SysState
-    ldr	r1, =UnkRam_03000249 - SysState
+    ldr	r1, =SysState_duel_kind + 0x1
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #5
@@ -198,7 +198,7 @@ EventDuel:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_15
-    ldr	r1, =UnkRam_03000249 - SysState
+    ldr	r1, =SysState_duel_kind + 0x1
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsr	r4, r0, #5

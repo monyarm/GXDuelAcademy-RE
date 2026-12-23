@@ -135,7 +135,7 @@ F_08077078:
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
     mov	r0, sl
-    ldr	r3, =UnkRam_02024D74
+    ldr	r3, =Duelist + DUELIST_SIZE + Duelist_deck_count
     ldrb	r3, [r3, #0]
     and	r0, r3
     lsl	r0, r0, #1
@@ -148,7 +148,7 @@ F_08077078:
     ldr	r0, =card_number_to_id
     mov	r9, r0
 .L_loop_2:
-    ldr	r1, =UnkRam_0202786B - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_field + 0xB
     add	r0, r7, r1
     add	r0, r4, r0
     ldrb	r5, [r0, #0]

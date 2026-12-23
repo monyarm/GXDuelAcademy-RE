@@ -16,7 +16,7 @@ SendPlayerMonsterZones:
     and	r0, r1
     cmp	r0, #0
     beq	.L_return
-    ldr	r7, =UnkRam_02020630
+    ldr	r7, =DuelEngine
     movs	r1, #129
     lsl	r1, r1, #2
     add	r3, r7, r1

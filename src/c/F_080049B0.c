@@ -8,7 +8,7 @@ extern struct
     u8 unk_0;
     u8 show_cut_ins:1;
     u8 unk_1_1:7;
-} UnkRam_0200A230[];
+} DemoDuel[];
 
 s32 F_08009EA0(void);
 
@@ -23,7 +23,7 @@ u32 F_080049B0(void) {
             if (F_08009EA0()) DUEL_FIELD->select.unk_24_15++;
             break;
         default:
-            SAVE_SHOW_CUT_INS = UnkRam_0200A230->show_cut_ins;
+            SAVE_SHOW_CUT_INS = DemoDuel->show_cut_ins;
             return 1;
     }
     return 0;

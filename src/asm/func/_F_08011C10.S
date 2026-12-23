@@ -657,7 +657,7 @@ F_08011C10:
     add	r1, r0, #0
     mul	r1, r4
     add	r1, r7, r1
-    ldr	r2, =UnkRam_02024C74
+    ldr	r2, =Duelist + Duelist_removed
     add	r1, r1, r2
     movs	r0, #127
     ldrb	r1, [r1, #0]
@@ -673,7 +673,7 @@ F_08011C10:
     add	r1, r0, #0
     mul	r1, r4
     add	r1, r7, r1
-    ldr	r3, =UnkRam_02024C74
+    ldr	r3, =Duelist + Duelist_removed
     add	r1, r1, r3
     add	r0, r5, #0
     ldrb	r1, [r1, #0]

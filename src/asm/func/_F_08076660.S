@@ -10,7 +10,7 @@ F_08076660:
     ldr	r0, =Duelist
     mov	sl, r0
     movs	r1, #255
-    ldr	r0, =UnkRam_0201A550
+    ldr	r0, =AiWork
     movs	r2, #1
     mov	r9, r2
 .L_loop:
@@ -129,7 +129,7 @@ F_08076660:
     .ltorg
 .L_skip_4:
     lsl	r0, r7, #2
-    ldr	r2, =UnkRam_0201A550
+    ldr	r2, =AiWork
     add	r1, r0, r2
     ldrh	r3, [r1, #2]
     cmp	r3, r6

@@ -12,7 +12,7 @@ F_080EC104:
     cmp	r0, #8
     ble	.L_skip
     add	r5, r2, #0
-    ldr	r6, =UnkRam_0200384D
+    ldr	r6, =SaveData + SaveData_room + 0x1
 .L_loop:
     movs	r1, #8
     ldrsh	r0, [r5, r1]
@@ -50,7 +50,7 @@ F_080EC104:
     cmp	r0, r1
     ble	.L_skip_2
     add	r5, r2, #0
-    ldr	r6, =UnkRam_0200384D
+    ldr	r6, =SaveData + SaveData_room + 0x1
 .L_loop_2:
     movs	r1, #8
     ldrsh	r0, [r5, r1]

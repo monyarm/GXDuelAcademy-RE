@@ -20,7 +20,7 @@ F_0807414C:
     ldr	r2, =ai_group_spell_priority_b
     mov	r8, r2
 .L_skip_2:
-    ldr	r0, =UnkRam_02019EF0
+    ldr	r0, =AiState
     ldrb	r1, [r0, #3]
     add	r2, r0, #0
     cmp	r1, #13
@@ -80,7 +80,7 @@ F_0807414C:
     cmp	r6, r7
     blt	.L_loop
 .L_skip_4:
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -180,7 +180,7 @@ F_0807414C:
     cmp	r6, r7
     blt	.L_loop_3
 .L_skip_7:
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -194,7 +194,7 @@ F_0807414C:
     ldrh	r0, [r0, #0]
     lsl	r4, r0, #22
     lsr	r4, r4, #26
-    ldr	r5, =UnkRam_0201A550
+    ldr	r5, =AiWork
     ldr	r2, =0x000057A8
     add	r6, r5, r2
     ldrh	r0, [r6, #0]
@@ -279,7 +279,7 @@ F_0807414C:
     b	.L_skip_16
     .ltorg
 .L_skip_14:
-    ldr	r1, =UnkRam_0201A550
+    ldr	r1, =AiWork
     ldr	r2, =0x000057A8
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
@@ -296,7 +296,7 @@ F_0807414C:
 .L_skip_16:
     movs	r0, #1
     bl	F_08061574
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -314,7 +314,7 @@ F_0807414C:
     bl	F_0801AAA4
     b	.L_skip_17
 .L_case_6:
-    ldr	r0, =UnkRam_0201A550
+    ldr	r0, =AiWork
     ldr	r1, =0x000057A8
     add	r4, r0, r1
     ldrh	r0, [r4, #0]
@@ -369,7 +369,7 @@ F_0807414C:
     movs	r0, #1
     bl	InflictDamage
 .L_skip_18:
-    ldr	r1, =UnkRam_0201A550
+    ldr	r1, =AiWork
     ldr	r2, =0x000057A8
     add	r1, r1, r2
     ldr	r0, =0x80200000
@@ -377,7 +377,7 @@ F_0807414C:
     orr	r0, r1
     movs	r1, #0
     bl	TriggerCardEffectEventAtLocation
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -385,11 +385,11 @@ F_0807414C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r0, =UnkRam_0201A550
+    ldr	r0, =AiWork
     ldr	r1, =0x000057A8
     add	r0, r0, r1
     strh	r4, [r0, #0]
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     movs	r0, #10
     strb	r0, [r1, #3]
     b	.L_skip_13

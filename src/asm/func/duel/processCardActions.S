@@ -3003,7 +3003,7 @@ ProcessCardActions:
     cmp	r0, #0
     beq	.L_skip_167
     ldr	r5, =Duelist
-    ldr	r1, =UnkRam_0202787E - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -3058,7 +3058,7 @@ ProcessCardActions:
     cmp	r0, #0
     beq	.L_skip_168
     ldr	r5, =Duelist
-    ldr	r1, =UnkRam_0202787E - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -3113,7 +3113,7 @@ ProcessCardActions:
     cmp	r0, #0
     beq	.L_F_0801846E
     ldr	r5, =Duelist
-    ldr	r1, =UnkRam_0202787E - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

@@ -8,7 +8,7 @@ DrawCards:
     cmp	r6, #0
     ble	.L_skip
     ldr	r0, =Duelist
-    ldr	r1, =UnkRam_0202787E - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     lsl	r0, r1, #30

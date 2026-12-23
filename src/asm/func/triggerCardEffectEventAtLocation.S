@@ -68,7 +68,7 @@ TriggerCardEffectEventAtLocation:
     cmp	r0, #0
     beq	.L_skip
     ldr	r1, =Duelist
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -183,7 +183,7 @@ TriggerCardEffectEventAtLocation:
     lsr	r0, r0, #24
     cmp	r0, #5
     bhi	.L_skip_5
-    ldr	r2, =UnkRam_0202048C - EffectContext
+    ldr	r2, =EffectContext_unk_789 + 0x3
     add	r0, r5, r2
     mov	r1, sp
     movs	r2, #24

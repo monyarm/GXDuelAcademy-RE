@@ -4,7 +4,7 @@
 #include "structs/RoomState.h"
 #include "structs/SaveData.h"
 
-extern char UnkRam_0203B610[];
+extern char MessageText[];
 
 void F_080E2048(char *dst, const char *template, u32 number, u32, u32);
 void StartMessage(const char *text, u32 size);
@@ -15,7 +15,7 @@ void DecrementDP(u32 points);
 s32 EventLoseDp(const u16 *args) {
     u32 points = args[1] + args[0] * 10000;
     u32 done = 0;
-    char *text = UnkRam_0203B610;
+    char *text = MessageText;
 
     if (points > SaveData.duel_points) {
         points = SaveData.duel_points;

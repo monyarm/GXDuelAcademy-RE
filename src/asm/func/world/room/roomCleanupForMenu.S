@@ -50,7 +50,7 @@ RoomCleanupForMenu:
     orr	r0, r1
     strb	r0, [r2, #0]
     bl	BgResetOffsets
-    ldr	r1, =UnkRam_030030D0
+    ldr	r1, =RoomDialog
     movs	r2, #210
     lsl	r2, r2, #1
     add	r1, r1, r2

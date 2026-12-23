@@ -40,7 +40,7 @@ F_0801A2BC:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r1, =UnkRam_0202787E - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

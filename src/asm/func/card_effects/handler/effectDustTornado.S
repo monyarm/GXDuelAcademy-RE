@@ -265,7 +265,7 @@ EffectDustTornado:
     lsr	r0, r1, #31
     movs	r3, #11
     mul	r0, r3
-    ldr	r7, =UnkRam_0202786A - Duelist
+    ldr	r7, =TargetSelect - Duelist + TargetSelect_field + 0xA
     add	r2, r5, r7
     add	r0, r0, r2
     ldrb	r0, [r0, #0]

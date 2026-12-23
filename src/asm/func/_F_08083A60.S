@@ -3,7 +3,7 @@
 F_08083A60:
     push	{r4, r5, r6, lr}
     sub	sp, #8
-    ldr	r5, =UnkRam_0202B4D0
+    ldr	r5, =SpecialWinScreen
     ldr	r0, [r5, #0]
     lsl	r0, r0, #12
     lsr	r0, r0, #24

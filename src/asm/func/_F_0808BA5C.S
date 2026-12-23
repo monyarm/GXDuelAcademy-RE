@@ -11,7 +11,7 @@ F_0808BA5C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =UnkRam_02028210
+    ldr	r1, =DuelEndScreen
     movs	r3, #4
     ldrsh	r2, [r1, r3]
     movs	r0, #1
@@ -52,7 +52,7 @@ F_0808BA5C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r1, =UnkRam_02028210
+    ldr	r1, =DuelEndScreen
     movs	r0, #4
     ldrsh	r2, [r1, r0]
     movs	r0, #1

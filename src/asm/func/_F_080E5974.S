@@ -46,9 +46,9 @@ F_080E5974:
     movs	r2, #198
     ldr	r3, =SaveData_main_decks
     add	r4, r7, r3
-    ldr	r5, =UnkRam_02003E88 - SaveData
+    ldr	r5, =SaveData_side_decks
     add	r3, r7, r5
-    ldr	r6, =UnkRam_020044B8 - SaveData
+    ldr	r6, =SaveData_fusion_decks
     add	r5, r7, r6
     mul	r1, r2
     add	r6, r1, r5

@@ -2,7 +2,7 @@
 .thumb
 F_08022A88:
     push	{r4, r5, r6, lr}
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r0, =0x000005DC
     add	r5, r1, r0
     ldrb	r0, [r5, #0]
@@ -81,7 +81,7 @@ F_08022A88:
     bl	F_0801F4C0
 .L_skip_4:
     ldr	r0, =0x0000F043
-    ldr	r4, =UnkRam_02020630
+    ldr	r4, =DuelEngine
     ldr	r2, =0x000005D4
     add	r1, r4, r2
     ldrh	r1, [r1, #0]

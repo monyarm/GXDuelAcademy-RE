@@ -8,7 +8,7 @@ s32 Mod(s32 numerator, s32 denominator);
 s32 EventRandom(const u16 *args) {
     s32 count = args[0];
 
-    if (count != 0) UnkRam_03002EC0.result = Mod(Random() & 0xFFFF, count);
-    else UnkRam_03002EC0.result = count;
+    if (count != 0) EventWork.result = Mod(Random() & 0xFFFF, count);
+    else EventWork.result = count;
     return 1;
 }

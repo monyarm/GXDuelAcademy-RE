@@ -54,7 +54,7 @@ F_0808E404:
     add	r5, r7, #0
     add	r5, #76
     ldr	r6, =ui_duel_dice_layout
-    ldr	r0, =UnkRam_02000007
+    ldr	r0, =SaveData + SaveData_cards + 0x7
     mov	r8, r0
     add	r0, r5, #0
     add	r1, r6, #0

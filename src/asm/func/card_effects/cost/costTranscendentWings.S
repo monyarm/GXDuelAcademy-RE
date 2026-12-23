@@ -64,7 +64,7 @@ CostTranscendentWings:
     lsr	r0, r0, #31
     mul	r0, r3
     add	r0, r5, r0
-    ldr	r1, =UnkRam_02024A74
+    ldr	r1, =Duelist + Duelist_hand
     add	r0, r0, r1
     ldrb	r2, [r0, #0]
     movs	r1, #127
@@ -194,7 +194,7 @@ CostTranscendentWings:
     beq	.L_skip_12
     movs	r4, #0
     ldr	r5, =Duelist
-    ldr	r1, =UnkRam_0202786B - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_field + 0xB
     add	r1, r1, r5
     mov	r8, r1
     ldr	r0, =card_number_to_id

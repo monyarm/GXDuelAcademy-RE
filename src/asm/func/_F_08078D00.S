@@ -100,7 +100,7 @@ F_08078D00:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_11:
-    ldr	r1, =UnkRam_0202048C - EffectContext
+    ldr	r1, =EffectContext_unk_789 + 0x3
     add	r0, r3, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

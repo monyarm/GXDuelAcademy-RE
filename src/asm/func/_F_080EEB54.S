@@ -39,7 +39,7 @@ F_080EEB54:
     bl	FadeOut
     cmp	r0, #1
     bne	.L_skip_4
-    ldr	r0, =UnkRam_03002ED0
+    ldr	r0, =MapCursor
     ldrh	r1, [r0, #40]
     movs	r3, #136
     lsl	r3, r3, #2

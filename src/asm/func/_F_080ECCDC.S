@@ -5,13 +5,13 @@ F_080ECCDC:
     mov	r7, r8
     push	{r7}
     add	r7, r0, #0
-    ldr	r6, =UnkRam_03002E70
+    ldr	r6, =MapLocationPicture
     ldr	r0, =0x00008080
     mov	r8, r0
     ldr	r5, =ScreenWork
     ldr	r4, =location_thumb_root
     ldr	r0, =SaveData
-    ldr	r1, =UnkRam_0200384D - SaveData
+    ldr	r1, =SaveData_room + 0x1
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r2, r0, #26

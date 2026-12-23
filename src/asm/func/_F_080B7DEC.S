@@ -6,7 +6,7 @@ F_080B7DEC:
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =UnkRam_0202824C
+    ldr	r0, =CurrentDeckScreen
     movs	r1, #4
     bl	FastClearMemory
     bl	FadeScreenToBlack

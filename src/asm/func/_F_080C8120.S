@@ -64,7 +64,7 @@ F_080C8120:
     .ltorg
 .L_case_3:
     bl	F_080293DC
-    ldr	r1, =UnkRam_03000270
+    ldr	r1, =SysState + SysState_unk_230
     ldr	r0, =0x0000042C
     add	r1, r1, r0
     movs	r0, #4
@@ -199,7 +199,7 @@ F_080C8120:
     b	.L_skip_16
     .ltorg
 .L_skip_25:
-    ldr	r1, =UnkRam_03000270
+    ldr	r1, =SysState + SysState_unk_230
 .ifdef REGION_JP
     ldr	r0, =0x0000042C
     add	r1, r1, r0

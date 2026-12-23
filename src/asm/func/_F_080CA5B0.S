@@ -52,7 +52,7 @@ F_080CA5B0:
     lsl	r0, r7, #16
     lsr	r0, r0, #16
     bl	F_080CA50C
-    ldr	r1, =UnkRam_02019DB0
+    ldr	r1, =StudentRankingScreen
     mov	r8, r1
     lsl	r1, r7, #3
     mov	r2, r8

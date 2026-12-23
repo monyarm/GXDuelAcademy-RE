@@ -11,7 +11,7 @@ F_08092034:
     movs	r0, #128
     lsl	r0, r0, #2
     mov	r8, r0
-    ldr	r0, =UnkRam_020281F8
+    ldr	r0, =MovingCard
     movs	r1, #8
     bl	FastClearMemory
     ldr	r1, =DuelFieldState
@@ -143,7 +143,7 @@ F_08092034:
     add	r4, r0, #0
 .L_skip_3:
     add	r4, #3
-    ldr	r6, =UnkRam_020281F8
+    ldr	r6, =MovingCard
     ldrh	r0, [r6, #4]
     cmp	r4, r0
     ble	.L_skip_5

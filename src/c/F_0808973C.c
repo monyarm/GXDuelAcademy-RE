@@ -1,6 +1,6 @@
 #include "global.h"
 
-extern u8 UnkRam_02028210;
+extern u8 DuelEndScreen;
 
 extern u8 UnkRam_02028218;
 
@@ -12,8 +12,8 @@ void F_0808973C(void) {
     int temp_r2;
     unsigned char new_var;
     new_var = 2;
-    temp_r2 = *((u16 *)(((s8 *)((void *)((u32)(&UnkRam_02028210)))) + new_var));
-    if (1 & (*((u8 *)(((s8 *)((void *)((u32)(&UnkRam_02028210)))))))) {
+    temp_r2 = *((u16 *)(((s8 *)((void *)((u32)(&DuelEndScreen)))) + new_var));
+    if (1 & (*((u8 *)(((s8 *)((void *)((u32)(&DuelEndScreen)))))))) {
         if (((s32)temp_r2) <= 0x60) {
             do {
             } while (0);

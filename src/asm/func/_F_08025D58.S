@@ -95,7 +95,7 @@ F_08025D58:
     and	r0, r2
     strb	r0, [r1, #0]
     ldr	r0, =SysState
-    ldr	r3, =UnkRam_03000249 - SysState
+    ldr	r3, =SysState_duel_kind + 0x1
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27

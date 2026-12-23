@@ -87,7 +87,7 @@ F_080AB400:
     mul	r4, r0
     add	r7, r1, r3
 .L_loop_2:
-    ldr	r0, =UnkRam_020044B8 - SaveData
+    ldr	r0, =SaveData_fusion_decks
     add	r0, r8
     add	r0, r4, r0
     ldrh	r0, [r0, #0]

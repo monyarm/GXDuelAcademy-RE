@@ -7,7 +7,7 @@ F_080652C0:
     mov	r5, r8
     push	{r5, r6, r7}
     ldr	r4, =Duelist
-    ldr	r0, =UnkRam_0202787E - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r6, r4, r0
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #30
@@ -282,7 +282,7 @@ F_080652C0:
     cmp	r0, #1
     bls	.L_skip_25
     ldr	r0, =Duelist
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r0, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -599,7 +599,7 @@ F_080652C0:
     ldr	r7, =Duelist
     movs	r3, #1
     mov	r8, r3
-    ldr	r0, =UnkRam_02020594
+    ldr	r0, =EffectContext + EffectContext_unk_894
     mov	r9, r0
     mov	r6, r9
     add	r6, #128

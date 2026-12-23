@@ -56,7 +56,7 @@ F_080E43D0:
     str	r0, [sp, #12]
     movs	r7, #6
     add	ip, r7
-    ldr	r0, =UnkRam_030001FC
+    ldr	r0, =SysState + SysState_obj_affine
     ldr	r1, [r0, #0]
     lsl	r2, r5, #3
     add	r1, r1, r2
@@ -65,7 +65,7 @@ F_080E43D0:
     ldrb	r3, [r1, #1]
     and	r0, r3
     strb	r0, [r1, #1]
-    ldr	r7, =UnkRam_030001FC
+    ldr	r7, =SysState + SysState_obj_affine
     ldr	r1, [r7, #0]
     add	r1, r1, r2
     ldr	r0, =0xFFFFFE00
@@ -74,7 +74,7 @@ F_080E43D0:
     mov	r7, sl
     orr	r0, r7
     strh	r0, [r1, #2]
-    ldr	r1, =UnkRam_030001FC
+    ldr	r1, =SysState + SysState_obj_affine
     ldr	r0, [r1, #0]
     add	r0, r0, r2
     mov	r3, sp

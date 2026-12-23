@@ -43,7 +43,7 @@ F_0809970C:
     lsr	r0, r0, #24
     cmp	r0, #1
     bls	.L_skip_4
-    ldr	r3, =UnkRam_0202787E - Duelist
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r4, r3
     ldrb	r2, [r0, #0]
     lsl	r1, r2, #27
@@ -107,7 +107,7 @@ F_0809970C:
     add	r1, r4, #0
     bl	AddOamEntry
     ldr	r7, =Duelist
-    ldr	r3, =UnkRam_0202787E - Duelist
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r6, r7, r3
     add	r0, r5, #0
     ldrb	r1, [r6, #0]
@@ -138,7 +138,7 @@ F_0809970C:
 .L_loop_3:
     ldr	r0, =DUELIST_SIZE
     mul	r0, r5
-    ldr	r3, =UnkRam_02022254
+    ldr	r3, =Duelist + Duelist_unk_4
     add	r0, r0, r3
     ldr	r1, [r0, #0]
     add	r0, r5, #0
@@ -155,7 +155,7 @@ F_0809970C:
     cmp	r0, #0
     bne	.L_skip_9
     movs	r0, #7
-    ldr	r1, =UnkRam_03000248
+    ldr	r1, =SysState + SysState_duel_kind
     ldrb	r1, [r1, #0]
     and	r0, r1
     cmp	r0, #3
@@ -174,7 +174,7 @@ F_0809970C:
 .L_skip_11:
     ldr	r0, =DUELIST_SIZE
     mul	r0, r5
-    ldr	r2, =UnkRam_02022254
+    ldr	r2, =Duelist + Duelist_unk_4
     add	r0, r0, r2
     ldr	r4, [r0, #0]
     add	r0, r4, #0
@@ -203,7 +203,7 @@ F_0809970C:
     movs	r2, #1
     cmp	r6, #0
     beq	.L_skip_12
-    ldr	r4, =UnkRam_0300023A
+    ldr	r4, =SysState + SysState_frame_count
     ldrh	r4, [r4, #0]
     lsr	r0, r4, #2
     movs	r1, #1

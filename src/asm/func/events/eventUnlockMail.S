@@ -7,7 +7,7 @@ EventUnlockMail:
     movs	r1, #0
     mov	r8, r1
     ldrh	r3, [r0, #0]
-    ldr	r7, =UnkRam_0203B610
+    ldr	r7, =MessageText
     ldr	r0, =RoomState
     movs	r1, #170
     lsl	r1, r1, #1

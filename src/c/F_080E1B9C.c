@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/SaveData.h"
 
-extern u16 UnkRam_0200A1C0;
+extern u16 CurrentMusic;
 
 extern u32 rom_game_code;
 
@@ -15,7 +15,7 @@ void F_080E1B9C(void) {
         SetLanguage(1);
     }
     F_080E1A24();
-    UnkRam_0200A1C0 = 65535;
+    CurrentMusic = 65535;
     ReadSram((u32)&SRAM, &SaveData, sizeof(SaveData));
     if (IsSaveChecksumValid() == 0) {
         v0 = SaveData.signature;

@@ -225,7 +225,7 @@ EffectRitualSummon:
     orr	r0, r2
     cmp	r5, r0
     bge	.L_skip_8
-    ldr	r1, =UnkRam_02020508
+    ldr	r1, =EffectContext + EffectContext_unk_808
     mov	r8, r1
 .L_loop_2:
     lsl	r0, r3, #31
@@ -418,7 +418,7 @@ EffectRitualSummon:
     ldrh	r0, [r0, #0]
     cmp	r0, #5
     bne	.L_skip_14
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r4, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -446,7 +446,7 @@ EffectRitualSummon:
     ldrh	r0, [r0, #0]
     lsl	r4, r0, #22
     lsr	r4, r4, #26
-    ldr	r0, =UnkRam_0201A550
+    ldr	r0, =AiWork
     add	r0, #229
     ldrb	r0, [r0, #0]
     bl	GetCardName
@@ -458,7 +458,7 @@ EffectRitualSummon:
     b	.L_case_3
     .ltorg
 .L_case_4:
-    ldr	r4, =UnkRam_0201A550
+    ldr	r4, =AiWork
     add	r1, r4, #0
     add	r1, #230
     ldrh	r2, [r6, #0]

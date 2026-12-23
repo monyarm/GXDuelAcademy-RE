@@ -406,7 +406,7 @@ F_08022C90:
     .word Duelist
     .ltorg
 .L_skip_18:
-    ldr	r0, =UnkRam_02019EF0
+    ldr	r0, =AiState
     strb	r2, [r0, #0]
     strb	r2, [r0, #1]
     ldr	r0, =0xFFFFFE01

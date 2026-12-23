@@ -2,7 +2,7 @@
 .thumb
 InvokeCardEffectSelectTarget:
     push	{r4, r5, lr}
-    ldr	r4, =UnkRam_02020630
+    ldr	r4, =DuelEngine
     ldr	r0, =0x000005DE
     add	r5, r4, r0
     ldrb	r1, [r5, #0]
@@ -17,7 +17,7 @@ InvokeCardEffectSelectTarget:
     .ltorg
 .L_skip:
     ldr	r3, =Duelist
-    ldr	r1, =UnkRam_02020BD4 - UnkRam_02020630
+    ldr	r1, =UnkRam_02020BD4 - DuelEngine
     add	r0, r4, r1
     ldrh	r0, [r0, #0]
     lsl	r2, r0, #23

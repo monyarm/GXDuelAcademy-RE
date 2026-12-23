@@ -140,7 +140,7 @@ F_08023A48:
     ldrb	r1, [r1, #0]
     lsr	r1, r1, #1
     bl	QueueDuelCommandOneArg
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r0, =0x00000352
     add	r1, r1, r0
     movs	r0, #2
@@ -151,7 +151,7 @@ F_08023A48:
     b	.L_skip_8
     .ltorg
 .L_case_3:
-    ldr	r4, =UnkRam_02020004
+    ldr	r4, =EffectContext + EffectContext_chain + 0x30
     add	r0, r4, #0
     movs	r1, #0
     bl	F_080083F8
@@ -187,7 +187,7 @@ F_08023A48:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r3, =0x00000352
     add	r0, r0, r3
     ldrb	r0, [r0, #0]

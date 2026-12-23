@@ -61,7 +61,7 @@ EffectValkyrionTheMagnaWarrior:
     mov	r9, r1
     ldr	r0, =card_number_to_id
     mov	sl, r0
-    ldr	r1, =UnkRam_020204C7
+    ldr	r1, =EffectContext + EffectContext_unk_7C7
     mov	r8, r1
 .L_loop:
     lsl	r0, r2, #31

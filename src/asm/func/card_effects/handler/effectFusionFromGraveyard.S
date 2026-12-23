@@ -92,7 +92,7 @@ EffectFusionFromGraveyard:
     cmp	r0, #0
     beq	.L_step128_human
     ldr	r3, =DuelState
-    ldr	r0, =UnkRam_0201A550  @ AI: chosen Fusion Monster at +0xE5
+    ldr	r0, =AiWork  @ AI: chosen Fusion Monster at +0xE5
     add	r0, #229
     ldrb	r0, [r0, #0]
     lsl	r2, r0, #11
@@ -192,7 +192,7 @@ EffectFusionFromGraveyard:
     movs	r4, #0
     cmp	r0, #0
     beq	.L_next_step124
-    ldr	r0, =UnkRam_0201A550  @ AI: chosen materials, u16 each at +0xE8
+    ldr	r0, =AiWork  @ AI: chosen materials, u16 each at +0xE8
     mov	ip, r7
     mov	r3, r8
     add	r3, #36
@@ -479,7 +479,7 @@ EffectFusionFromGraveyard:
     ldrh	r0, [r0, #0]
     cmp	r0, #4
     bne	.L_next_step97
-    ldr	r2, =UnkRam_0202787E - Duelist       @ tutorial message already shown (bit 1)
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0       @ tutorial message already shown (bit 1)
     add	r1, r3, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

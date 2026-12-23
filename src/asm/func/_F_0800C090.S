@@ -685,7 +685,7 @@ F_0800C090:
     .word .L_case_23
     .word .L_case_24
 .L_case_20:
-    ldr	r1, =UnkRam_03000270
+    ldr	r1, =SysState + SysState_unk_230
     ldr	r4, =0x0000042C
     add	r1, r1, r4
     movs	r0, #4
@@ -846,7 +846,7 @@ F_0800C090:
     add	r1, r4, #0
     movs	r2, #30
     bl	ReplaceIntegerInTemplate
-    ldr	r0, =UnkRam_03000270
+    ldr	r0, =SysState + SysState_unk_230
     ldr	r2, =0x0000042C
     add	r0, r0, r2
     movs	r1, #4
@@ -895,7 +895,7 @@ F_0800C090:
     strb	r0, [r6, #2]
     bl	.L_F_0800D766
 .L_case_24:
-    ldr	r1, =UnkRam_03000270
+    ldr	r1, =SysState + SysState_unk_230
     ldr	r6, =0x0000042C
     add	r1, r1, r6
     movs	r0, #4
@@ -973,7 +973,7 @@ F_0800C090:
     .word .L_case_29
     .word .L_case_30
 .L_case_26:
-    ldr	r1, =UnkRam_03000270
+    ldr	r1, =SysState + SysState_unk_230
     ldr	r0, =0x0000042C
     add	r1, r1, r0
     movs	r0, #4
@@ -1194,7 +1194,7 @@ F_0800C090:
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip_69
-    ldr	r0, =UnkRam_03000270
+    ldr	r0, =SysState + SysState_unk_230
     ldr	r3, =0x0000042C
     add	r0, r0, r3
     movs	r1, #4
@@ -1248,7 +1248,7 @@ F_0800C090:
     bl	ReplaceIntegerInTemplate
     mov	r2, sp
 .L_skip_72:
-    ldr	r1, =UnkRam_03000270
+    ldr	r1, =SysState + SysState_unk_230
     ldr	r6, =0x0000042C
     add	r1, r1, r6
     movs	r0, #4
@@ -1326,7 +1326,7 @@ F_0800C090:
     strb	r0, [r6, #0]
     bl	.L_F_0800D766
 .L_case_30:
-    ldr	r1, =UnkRam_03000270
+    ldr	r1, =SysState + SysState_unk_230
     ldr	r0, =0x0000042C
     add	r1, r1, r0
     movs	r0, #4
@@ -1457,7 +1457,7 @@ F_0800C090:
     .word .L_case_37
     .word .L_case_38
 .L_case_32:
-    ldr	r1, =UnkRam_03000270
+    ldr	r1, =SysState + SysState_unk_230
     ldr	r0, =0x0000042C
     add	r1, r1, r0
     movs	r2, #4
@@ -1839,7 +1839,7 @@ F_0800C090:
     add	r1, r4, #0
     movs	r2, #30
     bl	ReplaceIntegerInTemplate
-    ldr	r0, =UnkRam_03000270
+    ldr	r0, =SysState + SysState_unk_230
     ldr	r3, =0x0000042C
     add	r0, r0, r3
     movs	r1, #4
@@ -1867,7 +1867,7 @@ F_0800C090:
     b	.L_skip_108
     .ltorg
 .L_skip_106:
-    ldr	r1, =UnkRam_03000270
+    ldr	r1, =SysState + SysState_unk_230
     ldr	r0, =0x0000042C
     add	r1, r1, r0
     movs	r0, #4
@@ -1923,7 +1923,7 @@ F_0800C090:
     strb	r0, [r6, #0]
     b	.L_F_0800D766
 .L_case_38:
-    ldr	r1, =UnkRam_03000270
+    ldr	r1, =SysState + SysState_unk_230
     ldr	r0, =0x0000042C
     add	r1, r1, r0
     movs	r0, #4
@@ -2938,7 +2938,7 @@ F_0800C090:
     beq	.L_skip_175
     b	.L_F_0800DAFE
 .L_skip_167:
-    ldr	r1, =UnkRam_03000270
+    ldr	r1, =SysState + SysState_unk_230
     ldr	r3, =0x0000042C
     add	r1, r1, r3
     movs	r0, #4
@@ -2946,7 +2946,7 @@ F_0800C090:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_168
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r4, =0x0000034E
     add	r0, r0, r4
     ldrb	r0, [r0, #0]
@@ -2954,7 +2954,7 @@ F_0800C090:
     b	.L_skip_169
     .ltorg
 .L_skip_168:
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r1, =0x0000034D
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -2994,7 +2994,7 @@ F_0800C090:
     b	.L_F_0800D766
     .ltorg
 .L_skip_175:
-    ldr	r1, =UnkRam_03000270
+    ldr	r1, =SysState + SysState_unk_230
     ldr	r2, =0x0000042C
     add	r1, r1, r2
     movs	r0, #4
@@ -3026,7 +3026,7 @@ F_0800C090:
     b	.L_F_0800DAFE
     .ltorg
 .L_case_68:
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     movs	r3, #211
     lsl	r3, r3, #2
     add	r0, r0, r3

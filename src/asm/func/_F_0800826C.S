@@ -2,7 +2,7 @@
 .thumb
 F_0800826C:
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =UnkRam_0200A230
+    ldr	r0, =DemoDuel
     ldrb	r1, [r0, #0]
     add	r7, r0, #0
     cmp	r1, #1

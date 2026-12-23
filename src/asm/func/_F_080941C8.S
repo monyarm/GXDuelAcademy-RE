@@ -3,7 +3,7 @@
 F_080941C8:
     push	{r4, r5, r6, lr}
     ldr	r0, =Duelist
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r0, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #27

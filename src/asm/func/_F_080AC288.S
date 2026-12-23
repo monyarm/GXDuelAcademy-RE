@@ -97,7 +97,7 @@ F_080AC288:
     lsl	r1, r0, #3
     add	r1, r1, r0
     lsl	r1, r1, #2
-    ldr	r0, =UnkRam_02004AE8
+    ldr	r0, =SaveData + SaveData_decks
     add	r1, r1, r0
     mov	r0, sp
     bl	StrCopy

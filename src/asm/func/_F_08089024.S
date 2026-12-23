@@ -139,7 +139,7 @@ F_08089024:
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    ldr	r0, =UnkRam_0203B4F0
+    ldr	r0, =CardListTextBox
     ldr	r1, =ScreenWork
     movs	r2, #144
     lsl	r2, r2, #1

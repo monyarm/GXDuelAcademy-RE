@@ -67,7 +67,7 @@ EventGotoRoom:
     and	r0, r3
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =UnkRam_03002EB8
+    ldr	r0, =RoomBackdrop
     strh	r4, [r0, #4]
     bl	UpdateHeadChecksum
     b	.L_skip_10

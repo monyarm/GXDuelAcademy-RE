@@ -2,7 +2,7 @@
 .thumb
 F_08074504:
     push	{r4, r5, lr}
-    ldr	r5, =UnkRam_02019EF0
+    ldr	r5, =AiState
     ldrb	r4, [r5, #2]
     cmp	r4, #4
     bne	.L_skip
@@ -123,7 +123,7 @@ F_08074504:
     cmp	r0, #0
     bne	.L_skip_7
 .L_skip_13:
-    ldr	r0, =UnkRam_02019EF0
+    ldr	r0, =AiState
     movs	r1, #0
     strb	r1, [r0, #3]
     movs	r1, #100
@@ -139,7 +139,7 @@ F_08074504:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_17
-    ldr	r0, =UnkRam_02019EF0
+    ldr	r0, =AiState
     movs	r2, #0
     movs	r1, #100
     strb	r1, [r0, #2]

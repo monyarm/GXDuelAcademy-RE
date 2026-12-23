@@ -43,7 +43,7 @@ EventMenu:
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #24
-    ldr	r4, =UnkRam_03002EC0
+    ldr	r4, =EventWork
     cmp	r0, #0
     bne	.L_skip_5
     cmp	r5, #0
@@ -160,7 +160,7 @@ EventMenu:
     cmp	r5, r6
     bcc	.L_loop_2
 .L_skip_11:
-    ldr	r4, =UnkRam_03002EC0
+    ldr	r4, =EventWork
     ldr	r1, =ScreenWork
     movs	r2, #240
     lsl	r2, r2, #2
@@ -185,7 +185,7 @@ EventMenu:
     .ltorg
 .L_case_6:
     bl	F_08000C7C
-    ldr	r4, =UnkRam_03002EC0
+    ldr	r4, =EventWork
     strh	r0, [r4, #36]
     lsl	r0, r0, #16
     cmp	r0, #0
@@ -217,7 +217,7 @@ EventMenu:
     bne	.L_skip_9
     bl	F_080BD478
 .L_skip_10:
-    ldr	r1, =UnkRam_03002EC0
+    ldr	r1, =EventWork
     ldrh	r0, [r1, #40]
     add	r0, #1
     strh	r0, [r1, #40]

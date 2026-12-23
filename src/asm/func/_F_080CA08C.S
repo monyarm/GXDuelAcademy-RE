@@ -14,7 +14,7 @@ F_080CA08C:
     movs	r6, #0
 .L_loop_2:
     lsl	r1, r6, #3
-    ldr	r3, =UnkRam_02019DB0
+    ldr	r3, =StudentRankingScreen
     add	r0, r1, r3
     ldrh	r0, [r0, #12]
     str	r1, [sp, #12]
@@ -55,7 +55,7 @@ F_080CA08C:
     and	r2, r1
     orr	r2, r0
     strh	r2, [r3, #0]
-    ldr	r0, =UnkRam_02019DB0
+    ldr	r0, =StudentRankingScreen
     ldrh	r2, [r0, #12]
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -105,7 +105,7 @@ F_080CA08C:
     bne	.L_loop
 .L_skip_5:
     ldr	r2, [sp, #12]
-    ldr	r3, =UnkRam_02019DB0
+    ldr	r3, =StudentRankingScreen
     add	r5, r2, r3
     ldrh	r0, [r5, #12]
     ldrh	r1, [r5, #10]
@@ -149,7 +149,7 @@ F_080CA08C:
     strh	r2, [r6, #0]
     ldrh	r2, [r5, #12]
 .L_skip_4:
-    ldr	r0, =UnkRam_02019DB0
+    ldr	r0, =StudentRankingScreen
     ldr	r1, [sp, #12]
     add	r0, r1, r0
     ldrh	r0, [r0, #8]

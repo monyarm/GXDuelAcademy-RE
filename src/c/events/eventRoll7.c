@@ -16,15 +16,15 @@ s32 EventRoll7(const u16 *args) {
         case 0:
             number = SaveData.card_counts[1].count;
             if (number <= 6) {
-                UnkRam_03002EC0.result = number;
+                EventWork.result = number;
                 F_080E6CAC(1, 1);
             } else number = Mod(Random() & 0xFFFF, 7);
-            UnkRam_03002EC0.result = number;
+            EventWork.result = number;
             SaveData.unk_5B06 = number;
             UpdateHeadChecksum();
             break;
         case 1:
-            UnkRam_03002EC0.result = SaveData.unk_5B06;
+            EventWork.result = SaveData.unk_5B06;
             break;
     }
     return 1;

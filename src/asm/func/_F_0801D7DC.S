@@ -11,7 +11,7 @@ F_0801D7DC:
     ldrh	r0, [r0, #0]
     lsr	r4, r0, #15
     ldr	r2, =Duelist
-    ldr	r0, =UnkRam_0202787E - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r3, r2, r0
     movs	r0, #29
     neg	r0, r0

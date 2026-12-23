@@ -25,7 +25,7 @@ F_08063358:
     .ltorg
 .L_skip:
     movs	r6, #0
-    ldr	r3, =UnkRam_02020C7C
+    ldr	r3, =BattleState + BattleState_unk_C + 0x50
     movs	r0, #1
     mov	r2, r9
     sub	r0, r0, r2

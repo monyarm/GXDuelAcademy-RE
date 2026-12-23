@@ -9,11 +9,11 @@ struct MapArrival
     u16 unk_E[2];
     u16 step;
 };
-extern struct MapArrival UnkRam_03002E70;
+extern struct MapArrival MapLocationPicture;
 
 /* slides two objects in from the right, 64 pixels apart; 1 once they are there */
 s32 F_080ECE7C(void) {
-    struct MapArrival *slide = &UnkRam_03002E70;
+    struct MapArrival *slide = &MapLocationPicture;
 
     switch (slide->step) {
         case 0:

@@ -16,7 +16,7 @@ F_08090EC4:
     bl	FastClearMemory
     bl	BgResetOffsets
     bl	FadeScreenToBlack
-    ldr	r0, =UnkRam_0202B4D0
+    ldr	r0, =SpecialWinScreen
     bl	SetTextCanvas
     ldr	r0, =ScreenWork
     bl	F_080E3ED8

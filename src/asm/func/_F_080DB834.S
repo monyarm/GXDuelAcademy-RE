@@ -5,7 +5,7 @@ F_080DB834:
     mov	r6, r8
     push	{r6}
     sub	sp, #4
-    ldr	r0, =UnkRam_0202B4D0
+    ldr	r0, =SpecialWinScreen
     bl	SetTextCanvas
     ldr	r0, =ScreenWork
     bl	F_080E3ED8

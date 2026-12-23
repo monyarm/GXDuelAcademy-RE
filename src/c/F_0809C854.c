@@ -17,7 +17,7 @@ extern struct
     u32 unk_0;
     u16 room;
     u16 period;
-} UnkRam_03002EB8;
+} RoomBackdrop;
 void CallsFastClearMemory(void *dst, u32 size);
 void CopyData(void *dst, const void *src, u32 size);
 
@@ -31,6 +31,6 @@ void F_0809C854(u32 room, u32 period) {
     LoadDataInWordChuncks((u8 *)&VRAM + 0x20, tiles[period]->data, tiles[period]->size);
     LoadDataInWordChuncks((u8 *)&VRAM + 0xF800, maps[period]->data, maps[period]->size);
     CopyData(&PLTT, palettes[period], 256);
-    UnkRam_03002EB8.room = room;
-    UnkRam_03002EB8.period = period;
+    RoomBackdrop.room = room;
+    RoomBackdrop.period = period;
 }

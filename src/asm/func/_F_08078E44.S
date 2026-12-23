@@ -28,7 +28,7 @@ F_08078E44:
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =UnkRam_0202048C
+    ldr	r2, =EffectContext + EffectContext_unk_789 + 0x3
     movs	r0, #0
     add	r1, r6, #0
     bl	F_0803123C
@@ -42,7 +42,7 @@ F_08078E44:
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =UnkRam_020204A4
+    ldr	r0, =EffectContext + EffectContext_unk_789 + 0x1B
     add	r1, r6, #0
     bl	F_08031540
     cmp	r0, #0
@@ -55,7 +55,7 @@ F_08078E44:
     movs	r0, #0
     b	.L_skip_5
 .L_skip_4:
-    ldr	r1, =UnkRam_0202787E - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -362,7 +362,7 @@ F_08078E44:
     lsr	r5, r0, #16
 .L_skip_7:
     ldr	r1, =Duelist
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

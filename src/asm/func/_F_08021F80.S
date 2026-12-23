@@ -3,7 +3,7 @@
 F_08021F80:
     push	{r4, lr}
     ldr	r1, =ai_phase_steps
-    ldr	r4, =UnkRam_02019EF0
+    ldr	r4, =AiState
     ldrb	r2, [r4, #0]
     lsl	r0, r2, #2
     add	r0, r0, r1

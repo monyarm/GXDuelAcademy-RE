@@ -404,7 +404,7 @@ F_08063DC0:
 .L_pool_28:
     .word 0x00005628
 .L_pool_29:
-    .word UnkRam_02020630
+    .word DuelEngine
 .L_pool_30:
     .word 0x0000034F
 .L_pool_31:

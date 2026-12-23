@@ -9,5 +9,5 @@ void F_080A157C(void) {
     REG_DISPCNT |= DISPCNT_WIN0;
     REG_BLDCNT = 0x3FC8;
     REG_BLDY = 0;
-    UnkRam_03002EC0.frames_left = 20;
+    EventWork.frames_left = 20;
 }

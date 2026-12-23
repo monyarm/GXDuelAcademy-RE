@@ -15,7 +15,7 @@ F_08025538:
     cmp	r0, #59
     bls	.L_return
     ldr	r0, =Duelist
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -108,7 +108,7 @@ F_08025538:
     cmp	r0, #0
     beq	.L_return
     ldr	r2, =Duelist
-    ldr	r0, =UnkRam_0202787E - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r2, r0
     movs	r0, #2
     ldrb	r1, [r1, #0]

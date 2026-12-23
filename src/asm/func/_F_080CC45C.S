@@ -542,7 +542,7 @@ F_080CC45C:
     bl	__umodsi3
     cmp	r0, #6
     bne	.L_skip_24
-    ldr	r2, =UnkRam_0200384D - SaveData
+    ldr	r2, =SaveData_room + 0x1
     add	r0, r4, r2
     movs	r1, #48
     ldrb	r0, [r0, #0]
@@ -562,7 +562,7 @@ F_080CC45C:
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_24
-    ldr	r5, =UnkRam_02004E78 - SaveData
+    ldr	r5, =SaveData_characters + 0x18C
     add	r2, r4, r5
     ldr	r0, =0xFFFFFE07
     ldrh	r1, [r2, #0]
@@ -635,7 +635,7 @@ F_080CC45C:
     bl	Mod
     add	r6, r0, #0
     ldr	r2, =npc_schedule_selector
-    ldr	r3, =UnkRam_0200384D - SaveData
+    ldr	r3, =SaveData_room + 0x1
     add	r5, r5, r3
     ldrb	r5, [r5, #0]
     lsl	r1, r5, #26
@@ -654,7 +654,7 @@ F_080CC45C:
     ldrb	r1, [r1, #0]
     mov	sl, r1
     movs	r6, #1
-    ldr	r4, =UnkRam_03001828
+    ldr	r4, =RoomState + RoomState_unk_8
     mov	r9, r4
     movs	r7, #12
     ldr	r5, =npc_schedules
@@ -750,7 +750,7 @@ F_080CC45C:
     bl	UpdateHeadChecksum
 .L_skip_21:
     ldr	r4, =SaveData
-    ldr	r5, =UnkRam_0200384D - SaveData
+    ldr	r5, =SaveData_room + 0x1
     add	r0, r4, r5
     movs	r1, #48
     ldrb	r0, [r0, #0]

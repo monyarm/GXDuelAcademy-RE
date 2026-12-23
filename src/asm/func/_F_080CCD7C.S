@@ -13,7 +13,7 @@ F_080CCD7C:
     lsr	r1, r2, #6
     movs	r5, #63
     add	r0, r5, #0
-    ldr	r3, =UnkRam_03000234
+    ldr	r3, =SysState + SysState_step_3
     ldrb	r3, [r3, #0]
     and	r0, r3
     lsl	r0, r0, #2
@@ -44,11 +44,11 @@ F_080CCD7C:
     and	r2, r5
     movs	r0, #64
     neg	r0, r0
-    ldr	r1, =UnkRam_03000234
+    ldr	r1, =SysState + SysState_step_3
     ldrb	r1, [r1, #0]
     and	r0, r1
     orr	r0, r2
-    ldr	r2, =UnkRam_03000234
+    ldr	r2, =SysState + SysState_step_3
     strb	r0, [r2, #0]
     ldr	r0, [sp, #4]
     strh	r0, [r4, #6]

@@ -16,7 +16,7 @@ F_080767A8:
     movs	r6, #0
     ldr	r7, =Duelist
 .L_loop:
-    ldr	r1, =UnkRam_0202786B - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_field + 0xB
     add	r0, r7, r1
     add	r0, r6, r0
     ldrb	r4, [r0, #0]
@@ -46,7 +46,7 @@ F_080767A8:
     add	r0, r1, r7
     ldrh	r0, [r0, #36]
     lsl	r0, r0, #17
-    ldr	r2, =UnkRam_02022278
+    ldr	r2, =Duelist + Duelist_cards + 0x4
     add	r1, r1, r2
     ldrh	r2, [r1, #0]
     ldr	r1, =card_number_to_id

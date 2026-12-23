@@ -7,7 +7,7 @@ F_0809A1E0:
     sub	sp, #4
     ldr	r0, =ScreenWork
     bl	F_080E3ED8
-    ldr	r0, =UnkRam_0202B4D0
+    ldr	r0, =SpecialWinScreen
     bl	SetTextCanvas
     bl	FadeScreenToBlack
     movs	r5, #192

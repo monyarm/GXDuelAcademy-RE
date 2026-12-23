@@ -117,7 +117,7 @@ F_080CBDA0:
     b	.L_case
 .L_skip_6:
     ldr	r4, =SaveData
-    ldr	r0, =UnkRam_0200384D - SaveData
+    ldr	r0, =SaveData_room + 0x1
     add	r1, r4, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]
@@ -184,7 +184,7 @@ F_080CBDA0:
 .L_skip_15:
     ldr	r0, =SaveData
     mov	r8, r0
-    ldr	r0, =UnkRam_0200384D - SaveData
+    ldr	r0, =SaveData_room + 0x1
     add	r0, r8
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -269,7 +269,7 @@ F_080CBDA0:
     b	.L_case
 .L_skip_24:
     ldr	r6, =0x00000216
-    ldr	r7, =UnkRam_02004D10 - SaveData
+    ldr	r7, =SaveData_characters + 0x24
     add	r2, r3, r7
     movs	r0, #63
     add	r1, r5, #0
@@ -295,7 +295,7 @@ F_080CBDA0:
     cmp	r0, #1
     bne	.L_case
     ldr	r4, =SaveData
-    ldr	r0, =UnkRam_0200384D - SaveData
+    ldr	r0, =SaveData_room + 0x1
     add	r1, r4, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]
@@ -334,7 +334,7 @@ F_080CBDA0:
     cmp	r0, #1
     bne	.L_case
     ldr	r4, =SaveData
-    ldr	r0, =UnkRam_0200384D - SaveData
+    ldr	r0, =SaveData_room + 0x1
     add	r1, r4, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]

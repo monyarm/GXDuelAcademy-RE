@@ -112,7 +112,7 @@ EnqueueDuelCommand:
     orr	r0, r1
     strh	r0, [r2, #0]
     movs	r3, #0
-    ldr	r6, =UnkRam_03000200
+    ldr	r6, =SysState + SysState_link_queue
     mov	r8, r6
     mov	r4, ip
     movs	r5, #2
@@ -161,7 +161,7 @@ EnqueueDuelCommand:
     orr	r0, r1
     strh	r0, [r2, #0]
     movs	r3, #0
-    ldr	r5, =UnkRam_03000200
+    ldr	r5, =SysState + SysState_link_queue
     mov	r8, r5
     lsl	r0, r6, #1
     mov	r1, ip

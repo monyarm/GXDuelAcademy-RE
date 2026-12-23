@@ -41,7 +41,7 @@ StateMachineDuelScreen:
     b	.L_skip_3
     .ltorg
 .L_case_2:
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     movs	r0, #0
     strb	r0, [r1, #1]
     ldr	r4, =0x00005636
@@ -454,7 +454,7 @@ StateMachineDuelScreen:
     movs	r2, #0
     add	r6, r4, #0
     add	r6, #92
-    ldr	r3, =UnkRam_0202786B
+    ldr	r3, =TargetSelect + TargetSelect_field + 0xB
     ldr	r0, =0xFFFFA9E5
     add	r5, r3, r0
 .L_loop:

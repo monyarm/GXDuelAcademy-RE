@@ -5,7 +5,7 @@ EventPickGiftCard:
     push	{r4, r5, r6, lr}
     sub	sp, #20
     movs	r6, #0
-    ldr	r5, =UnkRam_0203B610
+    ldr	r5, =MessageText
     ldr	r2, =RoomState
     movs	r0, #170
     lsl	r0, r0, #1

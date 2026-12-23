@@ -3,7 +3,7 @@
 PromptEffectQuestion:
     push	{r4, lr}
     sub	sp, #256
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r2, =0x0000059A
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
@@ -97,7 +97,7 @@ PromptEffectQuestion:
     mov	r0, sp
     bl	AskYesOrNoQuestion
 .L_skip_7:
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r1, =0x0000059A
     add	r0, r0, r1
     ldrh	r1, [r0, #0]

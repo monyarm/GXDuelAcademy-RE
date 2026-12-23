@@ -8,7 +8,7 @@ F_08065BF8:
     push	{r5, r6, r7}
     sub	sp, #8
     ldr	r4, =Duelist
-    ldr	r0, =UnkRam_0202787E - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r6, r4, r0
     ldrb	r3, [r6, #0]
     ldr	r1, =0x00005634
@@ -368,5 +368,5 @@ F_08065BF8:
     bx	r1
     .hword 0x0000
 .L_pool_1:
-    .word UnkRam_02019EF0
+    .word AiState
     .ltorg

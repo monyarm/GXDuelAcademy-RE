@@ -63,7 +63,7 @@ EffectHammerShot:
     ldr	r0, =DUELIST_SIZE
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r2, =UnkRam_02022278
+    ldr	r2, =Duelist + Duelist_cards + 0x4
     add	r1, r1, r2
     ldr	r1, [r1, #0]
     cmp	r1, r7

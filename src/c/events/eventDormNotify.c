@@ -3,7 +3,7 @@
 #include "strings/system_string.h"
 #include "structs/RoomState.h"
 
-extern char UnkRam_0203B610[];
+extern char MessageText[];
 
 const char *GetDormText(u16 dorm);
 void ReplaceStringInTemplate2(char *dst, const char *template, const char *text);
@@ -15,7 +15,7 @@ void SetPlayerDormFlags(u32 dorm);
 s32 EventDormNotify(const u16 *args) {
     u16 dorm = args[0];
     s32 done = 0;
-    char *text = UnkRam_0203B610;
+    char *text = MessageText;
 
     if (!RoomState.command_started) {
         ReplaceStringInTemplate2(text, str_your_dorm_is_now_5_s_7, GetDormText(dorm));

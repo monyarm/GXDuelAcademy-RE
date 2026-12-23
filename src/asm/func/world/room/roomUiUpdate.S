@@ -31,7 +31,7 @@ RoomUiUpdate:
     strb	r0, [r4, #0]
     movs	r0, #0
     bl	F_0809C9A8
-    ldr	r1, =UnkRam_030030D0
+    ldr	r1, =RoomDialog
     movs	r2, #210
     lsl	r2, r2, #1
     add	r1, r1, r2

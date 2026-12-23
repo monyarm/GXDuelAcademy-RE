@@ -4,7 +4,7 @@ extern struct
 {
     u8 unk_0[0x20];
     u16 frames_left;
-} UnkRam_03002F10;
+} MapBand;
 
 void F_080ED120(void) {
     REG_WININ = 0x3F3F;
@@ -15,5 +15,5 @@ void F_080ED120(void) {
     REG_BLDCNT = 0x3FFF;
     REG_BLDY = 0;
     REG_BLDALPHA = 16;
-    UnkRam_03002F10.frames_left = 30;
+    MapBand.frames_left = 30;
 }

@@ -109,7 +109,7 @@ EffectDonTurtle:
     and	r0, r4
     cmp	r0, #0
     bne	.L_skip_13
-    ldr	r2, =UnkRam_020204C7
+    ldr	r2, =EffectContext + EffectContext_unk_7C7
     ldrb	r0, [r2, #0]
     cmp	r0, #0
     bne	.L_skip_14

@@ -7,7 +7,7 @@ F_0807465C:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #8
-    ldr	r4, =UnkRam_02019EF0
+    ldr	r4, =AiState
     ldrb	r0, [r4, #2]
     cmp	r0, #1
     beq	.L_skip
@@ -30,7 +30,7 @@ F_0807465C:
     add	r0, #1
     strb	r0, [r4, #2]
 .L_skip:
-    ldr	r5, =UnkRam_02019EF0
+    ldr	r5, =AiState
     ldr	r1, =Duelist
     ldr	r2, =DUELIST_SIZE + Duelist_slots_used
     add	r0, r1, r2
@@ -417,7 +417,7 @@ F_0807465C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_25:
-    ldr	r0, =UnkRam_02019EF0
+    ldr	r0, =AiState
     ldrb	r1, [r0, #3]
     add	r1, #1
     strb	r1, [r0, #3]
@@ -428,7 +428,7 @@ F_0807465C:
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
     movs	r0, #63
-    ldr	r2, =UnkRam_02024D74
+    ldr	r2, =Duelist + DUELIST_SIZE + Duelist_deck_count
     ldrb	r2, [r2, #0]
     and	r0, r2
     lsl	r0, r0, #1
@@ -438,7 +438,7 @@ F_0807465C:
     bcs	.L_skip_8
     b	.L_skip_7
 .L_skip_8:
-    ldr	r4, =UnkRam_02019EF0
+    ldr	r4, =AiState
     b	.L_skip_38
     .ltorg
 .L_skip_6:

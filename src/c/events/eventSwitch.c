@@ -7,8 +7,8 @@ s32 EventSwitch(const u16 *args) {
     u16 count = args[0];
     const u16 *scripts = args + 1;
 
-    if (UnkRam_03002EC0.result >= 0 && UnkRam_03002EC0.result < count) {
-        u16 script = scripts[UnkRam_03002EC0.result];
+    if (EventWork.result >= 0 && EventWork.result < count) {
+        u16 script = scripts[EventWork.result];
 
         if (script) {
             EVENT_JUMP(script);

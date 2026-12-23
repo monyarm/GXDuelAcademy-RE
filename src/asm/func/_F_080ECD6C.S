@@ -6,7 +6,7 @@ F_080ECD6C:
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r5, =UnkRam_03002E70
+    ldr	r5, =MapLocationPicture
     ldrh	r0, [r5, #18]
     cmp	r0, #1
     beq	.L_skip
@@ -66,7 +66,7 @@ F_080ECD6C:
     ldr	r0, =OBJ_PLTT + 0x100
     ldr	r2, =location_thumb_root + 0xC
     ldr	r1, =SaveData
-    ldr	r3, =UnkRam_0200384D - SaveData
+    ldr	r3, =SaveData_room + 0x1
     add	r1, r1, r3
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26

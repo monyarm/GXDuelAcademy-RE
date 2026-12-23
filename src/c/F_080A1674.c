@@ -6,7 +6,7 @@ typedef struct
     u16 f26;
 } UnkRam03002EC0T;
 
-extern UnkRam03002EC0T UnkRam_03002EC0;
+extern UnkRam03002EC0T EventWork;
 
 void F_080A1674(void) {
     REG_WININ = 0x3F3F;
@@ -16,5 +16,5 @@ void F_080A1674(void) {
     REG_DISPCNT |= 0x2000;
     REG_BLDCNT = 0x3FD8;
     REG_BLDY = 8;
-    UnkRam_03002EC0.f26 = 0x14;
+    EventWork.f26 = 0x14;
 }

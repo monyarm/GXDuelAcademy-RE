@@ -7,7 +7,7 @@ F_080EB698:
     push	{r6, r7}
     sub	sp, #16
     movs	r5, #0
-    ldr	r0, =UnkRam_03002ED0
+    ldr	r0, =MapCursor
     mov	ip, r0
     movs	r4, #160
     lsl	r4, r4, #11
@@ -27,7 +27,7 @@ F_080EB698:
     bls	.L_loop
     movs	r5, #0
     ldr	r0, =MapScreen
-    ldr	r7, =UnkRam_03002ED0
+    ldr	r7, =MapCursor
     movs	r2, #32
     add	r2, r2, r7
     mov	r9, r2

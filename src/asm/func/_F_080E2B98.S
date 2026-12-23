@@ -9,7 +9,7 @@ F_080E2B98:
     add	r3, r0, #0
     cmp	r3, r4
     bge	.L_return
-    ldr	r6, =UnkRam_030001FC
+    ldr	r6, =SysState + SysState_obj_affine
     movs	r5, #0
     movs	r0, #4
     neg	r0, r0

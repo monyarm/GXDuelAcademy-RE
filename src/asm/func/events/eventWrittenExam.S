@@ -19,7 +19,7 @@ EventWrittenExam:
     bne	.L_skip
     ldr	r6, =UnkRam_0203B0C0
     ldr	r1, =RoomNpcs
-    ldr	r2, =UnkRam_0203B610
+    ldr	r2, =MessageText
     movs	r4, #0
     movs	r3, #7
     add	r0, r5, #0

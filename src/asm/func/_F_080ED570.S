@@ -4,7 +4,7 @@ F_080ED570:
     push	{r4, r5, lr}
     bl	F_080EB7C4
     ldr	r4, =MapScreen
-    ldr	r5, =UnkRam_03002ED0
+    ldr	r5, =MapCursor
     ldr	r0, [r5, #4]
     ldr	r1, =0xFFFFF880
     add	r0, r0, r1
@@ -25,7 +25,7 @@ F_080ED570:
     asr	r0, r0, #4
     strh	r0, [r4, #10]
     ldr	r0, =SaveData
-    ldr	r1, =UnkRam_0200384D - SaveData
+    ldr	r1, =SaveData_room + 0x1
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26

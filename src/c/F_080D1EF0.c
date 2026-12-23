@@ -8,7 +8,7 @@ void F_080E347C(u32, u32, u16, u32);
 void F_080D1EF0(void) {
     u16 frame = (SysState.unk_1FC >> 4) % 3u;
 
-    switch (ShopState.unk_76_0) {
+    switch (ShopState.slide) {
         case 0:
             AddOamEntry(0x8B00E0, 0, frame + 18);
             break;

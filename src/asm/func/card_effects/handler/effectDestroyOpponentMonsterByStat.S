@@ -166,7 +166,7 @@ EffectDestroyOpponentMonsterByStat:
     asr	r0, r0, #7
     mul	r0, r2
     add	r1, r1, r0
-    ldr	r2, =UnkRam_0202227C
+    ldr	r2, =Duelist + Duelist_cards + 0x8
     add	r1, r1, r2
 .L_skip_15:
     ldr	r7, [r1, #0]

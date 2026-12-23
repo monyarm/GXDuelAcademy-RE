@@ -11,7 +11,7 @@ F_08010270:
     mov	r8, r0
     mov	r5, r8
     mul	r5, r7
-    ldr	r4, =UnkRam_02024AF4
+    ldr	r4, =Duelist + Duelist_deck
     add	r0, r5, r4
     movs	r1, #128
     bl	FastClearMemory
@@ -40,7 +40,7 @@ F_08010270:
     movs	r2, #128
     mov	r9, r2
     mov	r8, r5
-    ldr	r0, =UnkRam_02000008
+    ldr	r0, =SaveData + SaveData_cards + 0x8
     mov	sl, r0
 .L_loop:
     movs	r0, #1

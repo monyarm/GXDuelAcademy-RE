@@ -68,7 +68,7 @@ F_08022868:
     cmp	r6, r1
     blt	.L_loop
 .L_skip_8:
-    ldr	r7, =UnkRam_02020630
+    ldr	r7, =DuelEngine
     movs	r2, #212
     lsl	r2, r2, #2
     add	r4, r7, r2
@@ -153,7 +153,7 @@ F_08022868:
     add	r1, #1
     strb	r1, [r0, #0]
 .L_skip_6:
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     movs	r2, #212
     lsl	r2, r2, #2
     add	r1, r0, r2

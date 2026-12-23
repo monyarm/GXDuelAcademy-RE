@@ -2,7 +2,7 @@
 .thumb
 F_080DDA84:
     push	{r4, r5, r6, r7, lr}
-    ldr	r2, =UnkRam_03000674
+    ldr	r2, =SysState + SysState_unk_634
     ldr	r0, =REG_SIODATA32
     ldr	r1, [r0, #4]
     ldr	r0, [r0, #0]
@@ -25,7 +25,7 @@ F_080DDA84:
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r0, =UnkRam_03000270
+    ldr	r0, =SysState + SysState_unk_230
     movs	r1, #211
     lsl	r1, r1, #2
     add	r2, r0, r1

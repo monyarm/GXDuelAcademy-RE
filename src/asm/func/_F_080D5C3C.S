@@ -79,7 +79,7 @@ F_080D5C3C:
     ldr	r1, =str_you_need_6_d_7_dp_to_acquire_this_card
     add	r0, sp, #4
     bl	ReplaceNumberInTemplate
-    ldr	r0, =UnkRam_0202B510
+    ldr	r0, =PasswordTextBox
     ldr	r1, =UnkRam_0202B540
     movs	r2, #176
     lsl	r2, r2, #2

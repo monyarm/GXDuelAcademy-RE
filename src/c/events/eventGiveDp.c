@@ -3,7 +3,7 @@
 #include "strings/system_string.h"
 #include "structs/RoomState.h"
 
-extern char UnkRam_0203B610[];
+extern char MessageText[];
 
 void F_080E2048(char *dst, const char *template, u32 number, u32, u32);
 void StartMessage(const char *text, u32 size);
@@ -14,7 +14,7 @@ void IncrementDP(u32 points);
 s32 EventGiveDp(const u16 *args) {
     u32 points = args[0] * 10000 + args[1];
     s32 done = 0;
-    char *text = UnkRam_0203B610;
+    char *text = MessageText;
 
     if (!RoomState.command_started) {
         F_080E2048(text, str_gained_2_6_d_7_7, points, 0, done);

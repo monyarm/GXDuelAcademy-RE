@@ -2,7 +2,7 @@
 .thumb
 F_080ECC20:
     add	r1, r0, #0
-    ldr	r2, =UnkRam_03001860
+    ldr	r2, =MapMenu
     cmp	r1, #6
     bls	.L_skip
     movs	r1, #6

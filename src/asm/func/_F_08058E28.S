@@ -126,7 +126,7 @@ F_08058E28:
 .L_skip:
     cmp	r5, #0
     beq	.L_skip_36
-    ldr	r4, =UnkRam_020204A4
+    ldr	r4, =EffectContext + EffectContext_unk_789 + 0x1B
     add	r0, r4, #0
     sub	r0, #24
     ldrb	r0, [r0, #0]
@@ -154,7 +154,7 @@ F_08058E28:
     .ltorg
 .L_skip_36:
 .ifdef REGION_JP
-    ldr	r4, =UnkRam_0202048C
+    ldr	r4, =EffectContext + EffectContext_unk_789 + 0x3
 .else
     ldr	r4, [pc, #40]
 .endif
@@ -427,12 +427,12 @@ F_08058E28:
 .L_skip_13:
     cmp	r5, #0
     beq	.L_skip_55
-    ldr	r1, =UnkRam_020204A4
+    ldr	r1, =EffectContext + EffectContext_unk_789 + 0x1B
     movs	r0, #9
     b	.L_skip_56
     .ltorg
 .L_skip_55:
-    ldr	r1, =UnkRam_0202048C
+    ldr	r1, =EffectContext + EffectContext_unk_789 + 0x3
     movs	r0, #5
 .L_skip_56:
     bl	F_0800912C
@@ -575,18 +575,18 @@ F_08058E28:
     cmp	r5, #0
     beq	.L_skip_62
     ldr	r0, =0x0000F054
-    ldr	r1, =UnkRam_020204A4
+    ldr	r1, =EffectContext + EffectContext_unk_789 + 0x1B
     movs	r2, #24
     bl	QueueDuelCommand
     b	.L_skip_63
     .ltorg
 .L_skip_62:
     ldr	r0, =0x0000F051
-    ldr	r1, =UnkRam_0202048C
+    ldr	r1, =EffectContext + EffectContext_unk_789 + 0x3
     movs	r2, #24
     bl	QueueDuelCommand
 .L_skip_63:
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     movs	r2, #212
     lsl	r2, r2, #2
     add	r1, r1, r2
@@ -614,7 +614,7 @@ F_08058E28:
     .ltorg
 .L_skip_20:
 .ifdef REGION_JP
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
 .else
     ldr	r0, [pc, #52]
 .endif
@@ -659,7 +659,7 @@ F_08058E28:
 .L_skip_22:
     cmp	r5, #0
     beq	.L_skip_66
-    ldr	r4, =UnkRam_020204A4
+    ldr	r4, =EffectContext + EffectContext_unk_789 + 0x1B
     add	r0, r4, #0
     bl	F_08077414
     cmp	r0, #0
@@ -669,7 +669,7 @@ F_08058E28:
     b	.L_skip_42
     .ltorg
 .L_skip_66:
-    ldr	r4, =UnkRam_0202048C
+    ldr	r4, =EffectContext + EffectContext_unk_789 + 0x3
     add	r0, r4, #0
     movs	r1, #0
     bl	F_080772A4

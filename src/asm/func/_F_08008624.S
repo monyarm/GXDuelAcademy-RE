@@ -29,7 +29,7 @@ F_08008624:
     mov	sl, r1
     movs	r4, #0
     ldr	r5, =Duelist
-    ldr	r7, =UnkRam_0202786B - Duelist
+    ldr	r7, =TargetSelect - Duelist + TargetSelect_field + 0xB
     add	r7, r7, r5
     mov	r9, r7
     movs	r0, #40

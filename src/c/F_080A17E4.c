@@ -22,10 +22,10 @@ typedef struct
     } f;
 } UnkRam030030D0T;
 
-extern UnkRam030030D0T UnkRam_030030D0;
+extern UnkRam030030D0T RoomDialog;
 
 void F_080A17E4(void) {
-    if ((UnkRam_030030D0.f.raw & 2) && DialogUpdateAndCheckBusy()) {
-        UnkRam_030030D0.f.bits.b1 = 0;
+    if ((RoomDialog.f.raw & 2) && DialogUpdateAndCheckBusy()) {
+        RoomDialog.f.bits.b1 = 0;
     }
 }

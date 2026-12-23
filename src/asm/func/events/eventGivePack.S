@@ -18,7 +18,7 @@ EventGivePack:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_21
-    ldr	r7, =UnkRam_0203B610
+    ldr	r7, =MessageText
     movs	r0, #0
     movs	r2, #0
     add	r1, r3, #0

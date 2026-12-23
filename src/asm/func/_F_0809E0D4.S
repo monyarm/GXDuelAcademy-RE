@@ -30,12 +30,12 @@ F_0809E0D4:
     movs	r0, #64
     orr	r0, r2
     strb	r0, [r3, #0]
-    ldr	r0, =UnkRam_030030D0
+    ldr	r0, =RoomDialog
     strh	r5, [r0, #6]
     b	.L_skip_4
     .ltorg
 .L_skip_3:
-    ldr	r4, =UnkRam_030030D0
+    ldr	r4, =RoomDialog
     ldrh	r0, [r4, #6]
     sub	r0, #1
     strh	r0, [r4, #6]
@@ -71,7 +71,7 @@ F_0809E0D4:
 .L_skip_8:
     ldr	r1, =RoomState
     strh	r6, [r1, #6]
-    ldr	r0, =UnkRam_030030D0
+    ldr	r0, =RoomDialog
     movs	r2, #6
     ldrsh	r0, [r0, r2]
     cmp	r0, #0

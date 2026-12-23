@@ -7,7 +7,7 @@ ConditionBlastJuggler:
     push	{r6, r7}
     mov	r8, r0
     ldr	r4, =Duelist
-    ldr	r1, =UnkRam_0202787E - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r4, r1
     ldrb	r2, [r0, #0]
     lsl	r1, r2, #30

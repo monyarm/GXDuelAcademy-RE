@@ -39,7 +39,7 @@ F_080848FC:
     mov	pc, r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_2:
-    .word UnkRam_0202B4D0
+    .word SpecialWinScreen
 .L_pool_3:
     .word .L_jumptable
 .L_jumptable:
@@ -141,7 +141,7 @@ F_080848FC:
 .L_pool_7:
     .word 0x04000012
 .L_pool_8:
-    .word UnkRam_0202B4D0
+    .word SpecialWinScreen
 .L_pool_9:
     .word 0xFFF00FFF
 .L_pool_10:
@@ -193,7 +193,7 @@ F_080848FC:
 .L_pool_13:
     .word 0x05000020
 .L_pool_14:
-    .word UnkRam_0202B4D0
+    .word SpecialWinScreen
 .L_pool_15:
     .word 0xFFF00FFF
 .L_pool_16:
@@ -241,7 +241,7 @@ F_080848FC:
 .L_pool_19:
     .word 0x05000020
 .L_pool_20:
-    .word UnkRam_0202B4D0
+    .word SpecialWinScreen
 .L_pool_21:
     .word 0xFFF00FFF
 .L_pool_22:
@@ -270,7 +270,7 @@ F_080848FC:
     ldr	r4, .L_pool_24
     b	.L_skip_13
 .L_pool_24:
-    .word UnkRam_0202B4D0
+    .word SpecialWinScreen
 .L_case_6:
     ldr	r4, .L_pool_26
 .ifdef REGION_JP

@@ -90,7 +90,7 @@ ActionShuffleDeck:
     cmp	r0, #0
     beq	.L_skip_6
     ldr	r1, =Duelist
-    ldr	r0, =UnkRam_0202787E - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -118,7 +118,7 @@ ActionShuffleDeck:
     and	r0, r3
     b	.L_skip_7
 .L_skip_5:
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r1, =0x0000034D
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

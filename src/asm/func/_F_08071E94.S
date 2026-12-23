@@ -4,7 +4,7 @@ F_08071E94:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r4, =UnkRam_02019EF0
+    ldr	r4, =AiState
     ldrb	r0, [r4, #1]
     cmp	r0, #1
     bne	.L_skip
@@ -27,7 +27,7 @@ F_08071E94:
     ldr	r0, =Duelist
     mov	r8, r0
 .L_loop:
-    ldr	r0, =UnkRam_0202786B - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_field + 0xB
     add	r0, r8
     add	r0, r7, r0
     ldrb	r5, [r0, #0]
@@ -59,7 +59,7 @@ F_08071E94:
     lsl	r0, r1, #26
     cmp	r0, #0
     bge	.L_skip_9
-    ldr	r0, =UnkRam_0201A550
+    ldr	r0, =AiWork
     ldrh	r0, [r0, #2]
     cmp	r0, r6
     bge	.L_skip_8
@@ -175,7 +175,7 @@ F_08071E94:
     b	.L_skip_18
     .ltorg
 .L_skip_9:
-    ldr	r0, =UnkRam_0201A550
+    ldr	r0, =AiWork
     ldrh	r0, [r0, #2]
     cmp	r0, r6
     bgt	.L_skip_11
@@ -196,7 +196,7 @@ F_08071E94:
     ldr	r4, =Duelist
     ldr	r6, =card_number_to_id
 .L_loop_2:
-    ldr	r1, =UnkRam_0202786B - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_field + 0xB
     add	r0, r4, r1
     add	r0, r7, r0
     ldrb	r5, [r0, #0]
@@ -239,7 +239,7 @@ F_08071E94:
     cmp	r7, #4
     ble	.L_loop_2
 .L_skip_20:
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     ldrb	r0, [r1, #1]
     add	r0, #1
     strb	r0, [r1, #1]

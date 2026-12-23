@@ -53,7 +53,7 @@ ConditionTranscendentWings:
     mul	r2, r0
     add	r0, r2, #0
     add	r0, r5, r0
-    ldr	r3, =UnkRam_02024A74
+    ldr	r3, =Duelist + Duelist_hand
     add	r0, r0, r3
     ldrb	r2, [r0, #0]
     movs	r1, #127
@@ -131,7 +131,7 @@ ConditionTranscendentWings:
     ldr	r1, =DUELIST_SIZE
     mul	r0, r1
     add	r0, r5, r0
-    ldr	r2, =UnkRam_02024AF4
+    ldr	r2, =Duelist + Duelist_deck
     add	r0, r0, r2
     ldrb	r2, [r0, #0]
     add	r0, r2, #0

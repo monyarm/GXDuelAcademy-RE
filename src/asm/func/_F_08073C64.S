@@ -7,7 +7,7 @@ F_08073C64:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #12
-    ldr	r0, =UnkRam_02019EF0
+    ldr	r0, =AiState
     ldrb	r1, [r0, #3]
     add	r4, r0, #0
     cmp	r1, #10
@@ -134,7 +134,7 @@ F_08073C64:
     str	r7, [sp, #0]
     cmp	r7, #2
     bls	.L_loop_3
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -152,7 +152,7 @@ F_08073C64:
     mov	r8, r2
     add	r4, r6, #0
 .L_loop_4:
-    ldr	r3, =UnkRam_0202786B - Duelist
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_field + 0xB
     add	r0, r7, r3
     add	r0, r8
     ldrb	r5, [r0, #0]
@@ -203,7 +203,7 @@ F_08073C64:
     mov	r4, r9
     cmp	r4, #5
     bls	.L_loop_5
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -304,7 +304,7 @@ F_08073C64:
     add	r1, r6, #0
     movs	r3, #1
     bl	RecordMonsterReposition
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     strb	r6, [r1, #4]
     movs	r0, #5
     strb	r0, [r1, #3]
@@ -346,7 +346,7 @@ F_08073C64:
     add	r1, r6, #0
     movs	r3, #1
     bl	RecordMonsterReposition
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     strb	r6, [r1, #4]
     movs	r0, #5
     strb	r0, [r1, #3]
@@ -403,7 +403,7 @@ F_08073C64:
     bhi	.L_skip_15
     b	.L_loop_6
 .L_skip_15:
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -464,7 +464,7 @@ F_08073C64:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     ldrb	r0, [r1, #3]
     add	r0, #1
     strb	r0, [r1, #3]
@@ -482,7 +482,7 @@ F_08073C64:
     movs	r0, #59
     movs	r2, #8
     bl	QueueActionParams
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     movs	r0, #10
     strb	r0, [r1, #3]
     b	.L_skip_5
@@ -510,7 +510,7 @@ F_08073C64:
     orr	r0, r5
     movs	r1, #0
     bl	TriggerCardEffectEventAtLocation
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     movs	r0, #10
     strb	r0, [r1, #3]
     b	.L_skip_5
@@ -528,7 +528,7 @@ F_08073C64:
     add	r1, r6, #0
     movs	r3, #1
     bl	RecordMonsterReposition
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     strb	r6, [r1, #4]
     movs	r0, #5
     strb	r0, [r1, #3]

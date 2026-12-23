@@ -49,7 +49,7 @@ EffectNeedleWall:
     add	r0, r4, #0
     and	r0, r1
     lsl	r0, r0, #16
-    ldr	r1, =UnkRam_0202787E - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r9
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30

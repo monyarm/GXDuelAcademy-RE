@@ -13,7 +13,7 @@ F_0807DF24:
     cmp	r5, r2
     bge	.L_return
     add	r6, r0, #0
-    ldr	r7, =UnkRam_0300023A
+    ldr	r7, =SysState + SysState_frame_count
     mov	r8, r7
     mov	r9, r1
 .L_loop:

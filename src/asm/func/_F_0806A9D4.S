@@ -79,13 +79,13 @@ F_0806A9D4:
     bl	QueueActionParams
     cmp	r4, r6
     bne	.L_skip_10
-    ldr	r0, =UnkRam_020278A6 - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_46
     add	r0, r8
     strh	r5, [r0, #0]
     b	.L_skip_11
     .ltorg
 .L_skip_10:
-    ldr	r1, =UnkRam_020278A6 - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_46
     add	r1, r8
     movs	r0, #0
     strh	r0, [r1, #0]
@@ -102,7 +102,7 @@ F_0806A9D4:
     ble	.L_skip_4
     cmp	r7, #0
     beq	.L_skip_13
-    ldr	r0, =UnkRam_020278A6 - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_46
     add	r0, r8
     ldrh	r0, [r0, #0]
     b	.L_skip_8

@@ -165,7 +165,7 @@ F_08009444:
     movs	r0, #4
     b	.L_loop
 .L_skip_12:
-    ldr	r0, =UnkRam_020204A4
+    ldr	r0, =EffectContext + EffectContext_unk_789 + 0x1B
     ldr	r1, =0x00005668
     add	r1, r8
     ldrb	r1, [r1, #0]
@@ -223,7 +223,7 @@ F_08009444:
     cmp	r0, #255
     beq	.L_skip_16
     add	r6, r0, #0
-    ldr	r0, =UnkRam_020204A4
+    ldr	r0, =EffectContext + EffectContext_unk_789 + 0x1B
     add	r1, r6, #0
     bl	F_08023978
     ldr	r7, =DuelState

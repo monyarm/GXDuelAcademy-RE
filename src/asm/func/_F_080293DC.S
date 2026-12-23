@@ -5,13 +5,13 @@
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    .word UnkRam_02020630
+    .word DuelEngine
 .endif
 .file "_F_080293DC.S"
 .thumb
 F_080293DC:
     push	{lr}
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r1, =0x000005E4
     bl	FastClearMemory
     ldr	r0, =UnkRam_02020C90

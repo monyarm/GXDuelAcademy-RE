@@ -52,7 +52,7 @@ EffectGatlingDragon:
     b	.L_skip_15
 .L_skip_13:
     ldr	r0, =Duelist
-    ldr	r4, =UnkRam_020278A6 - Duelist
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_unk_46
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
     cmp	r1, #0
@@ -158,7 +158,7 @@ EffectGatlingDragon:
     movs	r2, #0
     ldr	r0, =TargetSelect
     mov	r9, r0
-    ldr	r1, =UnkRam_020204C7
+    ldr	r1, =EffectContext + EffectContext_unk_7C7
     mov	r8, r1
 .L_loop_2:
     movs	r6, #0

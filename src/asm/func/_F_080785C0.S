@@ -18,7 +18,7 @@ F_080785C0:
 .L_loop:
     movs	r0, #11
     mul	r0, r6
-    ldr	r2, =UnkRam_0202786A - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_field + 0xA
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r4, [r0, #0]

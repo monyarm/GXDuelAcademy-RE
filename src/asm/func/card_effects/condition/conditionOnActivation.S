@@ -677,7 +677,7 @@ ConditionOnActivation:
     beq	.L_skip_87
     b	.L_skip_2
 .L_skip_87:
-    ldr	r1, =UnkRam_0202787E - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, ip
     movs	r0, #28
     ldrb	r1, [r1, #0]

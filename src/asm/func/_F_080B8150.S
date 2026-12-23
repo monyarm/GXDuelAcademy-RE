@@ -19,7 +19,7 @@ F_080B8150:
     ldr	r1, =~DuelFieldState_step_MASK
     and	r0, r1
     str	r0, [r2, #0]
-    ldr	r4, =UnkRam_0202824C
+    ldr	r4, =CurrentDeckScreen
     ldrh	r0, [r4, #0]
     cmp	r0, #0
     bne	.L_skip_2

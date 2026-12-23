@@ -4,7 +4,7 @@ F_08071AF8:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r0, =UnkRam_0201A664
+    ldr	r0, =AiSavedDuelists
     ldr	r4, =Duelist
     ldr	r2, =0x0000562C
     add	r1, r4, #0

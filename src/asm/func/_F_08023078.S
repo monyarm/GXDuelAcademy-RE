@@ -74,7 +74,7 @@ F_08023078:
 .L_skip_5:
     add	r5, r9
     lsl	r5, r5, #3
-    ldr	r0, =UnkRam_02020248
+    ldr	r0, =EffectContext + EffectContext_unk_546 + 0x2
     add	r5, r5, r0
     mov	r0, sp
     add	r1, r5, #0
@@ -83,7 +83,7 @@ F_08023078:
     lsl	r4, r7, #1
     add	r4, r4, r7
     lsl	r4, r4, #3
-    ldr	r1, =UnkRam_02020248
+    ldr	r1, =EffectContext + EffectContext_unk_546 + 0x2
     add	r4, r4, r1
     add	r0, r5, #0
     add	r1, r4, #0

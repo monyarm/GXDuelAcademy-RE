@@ -71,7 +71,7 @@ F_080E7A70:
     add	r0, r5, #0
     movs	r1, #0
     bl	CopyTextToBg
-    ldr	r0, =UnkRam_0200A200
+    ldr	r0, =DebugMenu
     ldrh	r0, [r0, #4]
     bl	F_080E79C0
     ldr	r2, =SysState
@@ -132,7 +132,7 @@ F_080E7A70:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r1, =UnkRam_0200A200
+    ldr	r1, =DebugMenu
     ldrh	r0, [r1, #4]
     cmp	r0, #69
     bhi	.L_skip_5
@@ -150,7 +150,7 @@ F_080E7A70:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r1, =UnkRam_0200A200
+    ldr	r1, =DebugMenu
     ldrh	r0, [r1, #4]
     cmp	r0, #0
     beq	.L_skip_6
@@ -168,7 +168,7 @@ F_080E7A70:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r0, =UnkRam_0200A200
+    ldr	r0, =DebugMenu
     ldrh	r1, [r0, #4]
     add	r6, r0, #0
     cmp	r1, #60
@@ -193,7 +193,7 @@ F_080E7A70:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_10
-    ldr	r0, =UnkRam_0200A200
+    ldr	r0, =DebugMenu
     ldrh	r1, [r0, #4]
     add	r6, r0, #0
     cmp	r1, #10
@@ -257,7 +257,7 @@ F_080E7A70:
     .ltorg
 .L_case_4:
     .hword 0x490E
-    ldr	r4, =UnkRam_0200A200
+    ldr	r4, =DebugMenu
     ldrh	r2, [r4, #4]
     lsl	r0, r2, #7
     add	r0, r0, r2
@@ -357,7 +357,7 @@ F_080E7A70:
     beq	.L_skip_19
     b	.L_skip_20
 .L_pool_1:
-    .word UnkRam_0200A200
+    .word DebugMenu
     .ltorg
 .L_skip_18:
     cmp	r6, #5
@@ -434,7 +434,7 @@ F_080E7A70:
     ldrh	r1, [r1, #0]
     and	r0, r1
     add	r4, r2, #0
-    ldr	r6, =UnkRam_0200A200
+    ldr	r6, =DebugMenu
     cmp	r0, #0
     beq	.L_skip_23
     ldrb	r2, [r6, #0]
@@ -747,7 +747,7 @@ F_080E7A70:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_26
-    ldr	r1, =UnkRam_0200A200
+    ldr	r1, =DebugMenu
     ldrh	r0, [r1, #2]
     cmp	r0, #34
     bhi	.L_skip_26
@@ -796,7 +796,7 @@ F_080E7A70:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_26
-    ldr	r4, =UnkRam_0200A200
+    ldr	r4, =DebugMenu
     ldrb	r1, [r4, #0]
     lsl	r2, r1, #29
     lsr	r0, r2, #28
@@ -828,7 +828,7 @@ F_080E7A70:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_48
-    ldr	r1, =UnkRam_0200A200
+    ldr	r1, =DebugMenu
     movs	r0, #7
     ldrb	r1, [r1, #0]
     and	r0, r1

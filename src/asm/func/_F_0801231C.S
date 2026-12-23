@@ -53,7 +53,7 @@ F_0801231C:
     add	r0, r5, #0
     mul	r0, r3
     add	r1, r1, r0
-    ldr	r3, =UnkRam_02022290
+    ldr	r3, =Duelist + Duelist_cards + 0x1C
     add	r1, r1, r3
     ldrb	r4, [r1, #0]
     ldr	r0, [sp, #4]

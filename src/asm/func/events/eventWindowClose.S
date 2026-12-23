@@ -9,7 +9,7 @@ EventWindowClose:
     movs	r0, #2
     ldrb	r1, [r2, #0]
     and	r0, r1
-    ldr	r5, =UnkRam_030030D0
+    ldr	r5, =RoomDialog
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #210

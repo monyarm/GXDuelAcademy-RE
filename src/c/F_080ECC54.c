@@ -11,12 +11,12 @@ struct MapLocationPicture
     u16 location;
     u16 step;
 };
-extern struct MapLocationPicture UnkRam_03002E70;
+extern struct MapLocationPicture MapLocationPicture;
 extern const u16 table_17D7178[];
 
 /* makes the two sprites of the location's picture that slides in on the map */
 void F_080ECC54(void) {
-    struct MapLocationPicture *picture = &UnkRam_03002E70;
+    struct MapLocationPicture *picture = &MapLocationPicture;
     u32 i;
 
     picture->sprites[0] = F_080A80D4(256, 48, 264);

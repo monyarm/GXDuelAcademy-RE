@@ -30,7 +30,7 @@ F_080D2E50:
     add	r0, r5, r1
     ldrb	r1, [r0, #0]
     movs	r4, #0
-    ldr	r6, =UnkRam_0203B546
+    ldr	r6, =ShopState + ShopState_unk_6
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -114,7 +114,7 @@ F_080D2E50:
     add	r0, r5, r1
     ldrb	r1, [r0, #0]
     movs	r4, #0
-    ldr	r6, =UnkRam_0203B546
+    ldr	r6, =ShopState + ShopState_unk_6
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

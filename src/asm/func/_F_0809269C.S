@@ -124,7 +124,7 @@ F_0809269C:
     ldrb	r0, [r0, #0]
     lsr	r1, r0, #7
     movs	r0, #63
-    ldr	r4, =UnkRam_02024D74
+    ldr	r4, =Duelist + DUELIST_SIZE + Duelist_deck_count
     ldrb	r4, [r4, #0]
     and	r0, r4
     lsl	r0, r0, #1

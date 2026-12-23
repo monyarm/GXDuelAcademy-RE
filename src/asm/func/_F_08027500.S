@@ -24,7 +24,7 @@ F_08027500:
     lsl	r0, r2, #26
     lsr	r5, r0, #27
 .L_skip:
-    ldr	r7, =UnkRam_02020630
+    ldr	r7, =DuelEngine
     movs	r4, #129
     lsl	r4, r4, #2
     add	r3, r7, r4

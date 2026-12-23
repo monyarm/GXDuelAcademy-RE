@@ -13,17 +13,17 @@ typedef struct
     DObject *slots[4];
 } DTable;
 
-extern DTable UnkRam_03002ED0;
+extern DTable MapCursor;
 
 void F_080EBD78(u16 a) {
     u32 i;
     DObject **p;
     if (a != 0) {
-        UnkRam_03002ED0.head->unkC &= 0xFCFF;
+        MapCursor.head->unkC &= 0xFCFF;
     } else {
-        UnkRam_03002ED0.head->unkC |= 0x200;
+        MapCursor.head->unkC |= 0x200;
         i = 0;
-        p = &UnkRam_03002ED0.slots[0];
+        p = &MapCursor.slots[0];
         do {
             (*p)->unkC |= 0x200;
             p++;

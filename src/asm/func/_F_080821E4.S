@@ -1,7 +1,7 @@
 .file "_F_080821E4.S"
 .thumb
 F_080821E4:
-    ldr	r0, =UnkRam_0202822C
+    ldr	r0, =ChainBanner
     ldrb	r1, [r0, #1]
     add	r2, r1, #1
     strb	r2, [r0, #1]

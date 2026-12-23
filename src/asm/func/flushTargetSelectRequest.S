@@ -54,7 +54,7 @@ FlushTargetSelectRequest:
     mov	r1, sp
     movs	r2, #18
     bl	QueueDuelCommand
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r0, =0x00000351
     add	r1, r1, r0
     add	r0, r5, #0

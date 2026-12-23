@@ -52,7 +52,7 @@ F_080C23E4:
     cmp	r7, #3
     bne	.L_skip_8
     ldr	r5, =SaveData
-    ldr	r1, =UnkRam_0200384D - SaveData
+    ldr	r1, =SaveData_room + 0x1
     add	r5, r5, r1
     ldrb	r1, [r5, #0]
     lsr	r0, r1, #6

@@ -80,7 +80,7 @@ SelectTargetDestroyAndDamage:
     movs	r5, #0
     ldr	r0, =Duelist
     mov	r8, r0
-    ldr	r1, =UnkRam_0202786B - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_field + 0xB
     add	r1, r8
     mov	ip, r1
     ldr	r0, =DUELIST_SIZE

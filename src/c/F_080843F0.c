@@ -1,6 +1,6 @@
 #include "global.h"
 
-extern u8 UnkRam_0202B4D0;
+extern u8 SpecialWinScreen;
 s32 F_08084104(void);
 s32 F_080848FC(void);
 s32 F_08082A04(void);
@@ -10,7 +10,7 @@ u16 F_080843F0(void) {
     s32 var_r0;
     s32 temp_r0;
     var_r1 = 0;
-    temp_r0 = (u32)(UnkRam_0202B4D0 << 28) >> 28;
+    temp_r0 = (u32)(SpecialWinScreen << 28) >> 28;
     switch (temp_r0) {
         case 0:
             var_r0 = F_08084104();

@@ -161,7 +161,7 @@ F_0807DFB0:
     bge	.L_skip_11
     movs	r0, #128
     mov	ip, r0
-    ldr	r0, =UnkRam_02022290
+    ldr	r0, =Duelist + Duelist_cards + 0x1C
     ldr	r2, [sp, #12]
     lsl	r2, r2, #7
     str	r2, [sp, #24]
@@ -637,7 +637,7 @@ F_0807DFB0:
     lsl	r0, r7, #1
     add	r0, r0, r3
     add	r0, r0, r2
-    ldr	r1, =UnkRam_02022290
+    ldr	r1, =Duelist + Duelist_cards + 0x1C
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     mov	r7, r9

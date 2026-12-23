@@ -153,7 +153,7 @@ F_08006F44:
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r2, =UnkRam_0201A550
+    ldr	r2, =AiWork
     add	r1, r2, #0
     add	r1, #232
     movs	r0, #128
@@ -170,7 +170,7 @@ F_08006F44:
     b	.L_skip_9
     .ltorg
 .L_case_8:
-    ldr	r1, =UnkRam_02019EF0
+    ldr	r1, =AiState
     movs	r0, #0
     strb	r0, [r1, #1]
     ldr	r0, =0x00005636

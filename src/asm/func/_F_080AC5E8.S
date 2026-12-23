@@ -56,7 +56,7 @@ F_080AC5E8:
     lsl	r1, r2, #3
     add	r1, r1, r2
     lsl	r1, r1, #2
-    ldr	r0, =UnkRam_02004AE8
+    ldr	r0, =SaveData + SaveData_decks
     add	r1, r1, r0
     lsl	r2, r5, #16
     lsr	r2, r2, #16
@@ -73,7 +73,7 @@ F_080AC5E8:
     add	r2, r5, #0
     cmp	r2, #7
     ble	.L_loop
-    ldr	r0, =UnkRam_0203B4F0
+    ldr	r0, =CardListTextBox
     ldr	r5, =ScreenWork
     movs	r2, #144
     lsl	r2, r2, #1
@@ -226,7 +226,7 @@ F_080AC5E8:
     lsr	r0, r0, #25
     cmn	r0, r2
     beq	.L_skip_17
-    ldr	r0, =UnkRam_0203B4F0
+    ldr	r0, =CardListTextBox
     ldr	r5, =ScreenWork
     movs	r2, #144
     lsl	r2, r2, #1

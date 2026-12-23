@@ -10,7 +10,7 @@ EventTimedDuelMatch:
     mov	r8, r0
     ldrh	r6, [r1, #0]
     ldr	r0, =SysState
-    ldr	r2, =UnkRam_03000249 - SysState
+    ldr	r2, =SysState_duel_kind + 0x1
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #5
@@ -133,7 +133,7 @@ EventTimedDuelMatch:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_7
-    ldr	r1, =UnkRam_03000249 - SysState
+    ldr	r1, =SysState_duel_kind + 0x1
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #5

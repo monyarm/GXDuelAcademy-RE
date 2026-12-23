@@ -10,7 +10,7 @@ F_0809B1E4:
     movs	r0, #0
     str	r0, [sp, #0]
     mov	sl, r0
-    ldr	r1, =UnkRam_03000270
+    ldr	r1, =SysState + SysState_unk_230
     ldr	r2, =0x0000042C
     add	r1, r1, r2
     movs	r0, #4

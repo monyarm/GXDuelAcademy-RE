@@ -86,7 +86,7 @@ EffectShallowGrave:
     .word .L_case_4
     .word .L_case_5
 .L_case_5:
-    ldr	r1, =UnkRam_0202787E - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30

@@ -302,7 +302,7 @@ F_08095FF8:
     b	.L_case_6
 .L_case_4:
     movs	r7, #1
-    ldr	r1, =UnkRam_020280E4
+    ldr	r1, =PromptState + PromptState_unk_814
     mov	r9, r1
 .L_loop:
     movs	r2, #0
@@ -376,7 +376,7 @@ F_08095FF8:
     .ltorg
 .L_case_5:
     movs	r7, #1
-    ldr	r3, =UnkRam_020280E4
+    ldr	r3, =PromptState + PromptState_unk_814
     mov	sl, r3
     movs	r4, #32
     mov	r9, r4

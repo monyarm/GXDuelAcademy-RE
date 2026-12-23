@@ -4,7 +4,7 @@ F_080ECEE8:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r4, =UnkRam_03002E90
+    ldr	r4, =MapCharacterIcons
     movs	r5, #0
     movs	r6, #0
     movs	r7, #31

@@ -50,7 +50,7 @@ F_08072ECC:
     bge	.L_skip_4
     ldr	r2, =DUELIST_SIZE
     mov	sl, r2
-    ldr	r7, =UnkRam_02022278
+    ldr	r7, =Duelist + Duelist_cards + 0x4
     mov	r8, r7
 .L_loop_2:
     lsl	r0, r5, #2

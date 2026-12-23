@@ -1,8 +1,8 @@
 #include "global.h"
 
-extern u16 UnkRam_0200A1C0;
+extern u16 CurrentMusic;
 
 void StopMusic(void) {
-    UnkRam_0200A1C0 = 65535;
+    CurrentMusic = 65535;
     StopSong();
 }

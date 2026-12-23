@@ -39,7 +39,7 @@ F_0809BA5C:
     bl	LoadDataInWordChuncks
     ldr	r5, =DuelFieldState + 0x4C
     ldr	r6, =ui_duel_coin_layout
-    ldr	r0, =UnkRam_02000007
+    ldr	r0, =SaveData + SaveData_cards + 0x7
     mov	r8, r0
     add	r0, r5, #0
     add	r1, r6, #0

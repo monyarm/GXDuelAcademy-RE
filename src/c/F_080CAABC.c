@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/SaveData.h"
 
-extern u32 UnkRam_02019DB0;
+extern u32 StudentRankingScreen;
 
 struct Off0
 {
@@ -14,7 +14,7 @@ s32 F_080CAABC(void) {
     if (FadeIn(SAVE_ANIMATION_SPEED + 1) == 0) {
         v0 = 0;
     } else {
-        ((struct Off0 *)&UnkRam_02019DB0)->m1 = ((struct Off0 *)&UnkRam_02019DB0)->m1 + 1;
+        ((struct Off0 *)&StudentRankingScreen)->m1 = ((struct Off0 *)&StudentRankingScreen)->m1 + 1;
         v0 = 1;
     }
     return v0;

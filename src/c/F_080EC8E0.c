@@ -1,12 +1,12 @@
 #include "global.h"
 
-extern u8 UnkRam_03001860[];
+extern u8 MapMenu[];
 
 void F_080A8164(s32);
 
 void F_080EC8E0(void) {
     u32 *new_var2;
-    u32 *base = (u32 *)UnkRam_03001860;
+    u32 *base = (u32 *)MapMenu;
     u32 *new_var;
     u32 i = 0;
     do {

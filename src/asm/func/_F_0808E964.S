@@ -61,7 +61,7 @@ F_0808E964:
     add	r5, r7, #0
     add	r5, #76
     ldr	r6, =ui_duel_coin_layout
-    ldr	r3, =UnkRam_02000007
+    ldr	r3, =SaveData + SaveData_cards + 0x7
     mov	r8, r3
     add	r0, r5, #0
     add	r1, r6, #0

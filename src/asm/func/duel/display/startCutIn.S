@@ -122,7 +122,7 @@ StartCutIn:
     ldr	r0, [r6, #0]
     add	r5, r5, r0
     ldr	r1, [r5, #0]
-    ldr	r0, =UnkRam_02000007
+    ldr	r0, =SaveData + SaveData_cards + 0x7
     mov	sl, r0
     add	r0, r4, #0
     mov	r2, sl

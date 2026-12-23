@@ -13,7 +13,7 @@ F_08008178:
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r4, =UnkRam_02024D58
+    ldr	r4, =Duelist + DUELIST_SIZE + Duelist_life_points
     ldr	r5, =DUELIST_SIZE
     add	r0, r4, #0
     add	r1, r5, #0
@@ -28,7 +28,7 @@ F_08008178:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r4, =UnkRam_02024D58
+    ldr	r4, =Duelist + DUELIST_SIZE + Duelist_life_points
     ldr	r5, =DUELIST_SIZE
     add	r0, r4, #0
     add	r1, r5, #0
@@ -85,7 +85,7 @@ F_08008178:
     bl	LoadDataInWordChuncks
     movs	r1, #0
     strh	r1, [r4, #0]
-    ldr	r0, =UnkRam_0200A230
+    ldr	r0, =DemoDuel
     strb	r1, [r0, #0]
     pop	{r4, r5}
     pop	{r0}

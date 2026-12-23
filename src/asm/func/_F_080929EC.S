@@ -815,7 +815,7 @@ F_080929EC:
     add	r6, r4, #0
     sub	r6, #41
 .L_loop_18:
-    ldr	r7, =UnkRam_02024D73
+    ldr	r7, =Duelist + DUELIST_SIZE + Duelist_slots_used
     ldrb	r7, [r7, #0]
     lsr	r5, r7, #7
     movs	r0, #63
@@ -892,7 +892,7 @@ F_080929EC:
 .L_skip_62:
     movs	r0, #1
     add	r8, r0
-    ldr	r2, =UnkRam_02024D73
+    ldr	r2, =Duelist + DUELIST_SIZE + Duelist_slots_used
     ldrb	r2, [r2, #0]
     lsr	r1, r2, #7
     movs	r0, #63
@@ -1249,7 +1249,7 @@ F_080929EC:
     add	r6, r4, #0
     sub	r6, #41
 .L_loop_22:
-    ldr	r1, =UnkRam_02024D73
+    ldr	r1, =Duelist + DUELIST_SIZE + Duelist_slots_used
     ldrb	r1, [r1, #0]
     lsr	r5, r1, #7
     mov	r0, sl
@@ -1321,7 +1321,7 @@ F_080929EC:
 .L_skip_95:
     movs	r3, #1
     add	r8, r3
-    ldr	r4, =UnkRam_02024D73
+    ldr	r4, =Duelist + DUELIST_SIZE + Duelist_slots_used
     ldrb	r4, [r4, #0]
     lsr	r1, r4, #7
     mov	r0, sl

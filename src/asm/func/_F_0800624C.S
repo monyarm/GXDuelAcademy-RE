@@ -87,7 +87,7 @@ F_0800624C:
     lsl	r0, r1, #17
     lsr	r0, r0, #17
     ldr	r2, =ScreenWork
-    ldr	r3, =UnkRam_0202B4D0
+    ldr	r3, =SpecialWinScreen
     movs	r1, #0
     bl	F_08003B5C
     ldrh	r1, [r5, #30]

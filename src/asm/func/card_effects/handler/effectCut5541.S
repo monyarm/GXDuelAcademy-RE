@@ -93,7 +93,7 @@ EffectCut5541:
     beq	.L_skip_5
     cmp	r0, #22
     bne	.L_skip_6
-    ldr	r2, =UnkRam_020278A6 - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_46
     add	r0, r6, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -101,7 +101,7 @@ EffectCut5541:
     b	.L_skip_8
     .ltorg
 .L_skip_5:
-    ldr	r2, =UnkRam_020278A6 - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_46
     add	r0, r6, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #2
@@ -109,7 +109,7 @@ EffectCut5541:
     b	.L_skip_8
     .ltorg
 .L_skip_6:
-    ldr	r2, =UnkRam_020278A6 - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_46
     add	r0, r6, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #0

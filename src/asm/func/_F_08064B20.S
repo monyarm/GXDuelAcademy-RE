@@ -5,7 +5,7 @@ F_08064B20:
     mov	r7, r8
     push	{r7}
     ldr	r1, =Duelist
-    ldr	r0, =UnkRam_0202787E - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r7, r1, r0
     ldrb	r4, [r7, #0]
     lsl	r0, r4, #30

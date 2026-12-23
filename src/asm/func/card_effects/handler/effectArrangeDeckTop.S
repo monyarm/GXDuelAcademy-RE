@@ -202,7 +202,7 @@ EffectArrangeDeckTop:
     b	.L_skip_14
     .ltorg
 .L_skip_10:
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r4, =0x0000034D
     add	r0, r0, r4
     ldrb	r0, [r0, #0]

@@ -3,7 +3,7 @@
 F_0806652C:
     push	{r4, lr}
     ldr	r3, =Duelist
-    ldr	r0, =UnkRam_0202787E - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r3, r0
     movs	r0, #2
     ldrb	r2, [r1, #0]
@@ -18,7 +18,7 @@ F_0806652C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r1, =0x0000034F
     add	r4, r0, r1
     ldrb	r1, [r4, #0]

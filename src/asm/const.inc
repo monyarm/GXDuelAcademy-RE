@@ -55,33 +55,43 @@
 @ <Struct>_<field> offsets (tools/gxda/structs.py, src/include/structs/*.h) are not included here: the
 @ Makefile object wrapper includes tmp/generated/struct_offsets/<Struct>.inc for each struct a source names
 
+.equ CurrentMusic, 0x0200A1C0   @ the MUSIC_ number playing, 0xFFFF for none (PlayMusic, StopMusic)
+.equ DebugMenu, 0x0200A200   @ the debug menu's choices (duelist, category)
+.equ DemoDuel, 0x0200A230   @ the scripted demo duel: the cut-in option it changes, put back at its end
+.equ StudentRankingScreen, 0x02019DB0   @ the ranking after the exams (F_080CA71C)
+.equ AiState, 0x02019EF0   @ the AI's running plan: number, step, substep (F_08074A4C)
+.equ AiWork, 0x0201A550   @ the AI's lists: candidates, chosen materials
+.equ AiSavedDuelists, 0x0201A664   @ copy of both Duelists while the AI tries something out (F_08071B84 puts it back)
+.equ DuelEngine, 0x02020630   @ the duel command queue's state and results
+.equ MovingCard, 0x020281F8   @ a card sliding between two places of the field (F_08092210)
+.equ DuelEndScreen, 0x02028210   @ steps of the end of a duel (duel_end_steps)
+.equ ChainBanner, 0x0202822C   @ the "Chain activating" / "resolving" display (F_08081E50)
+.equ CurrentDeckScreen, 0x0202824C   @ the deck_screen_records entry in use (F_080B7F48)
+.equ SpecialWinScreen, 0x0202B4D0   @ Exodia, Destiny Board and Final Countdown displays; other screens have their text canvas here
+.equ PasswordTextBox, 0x0202B510   @ a TextBox
+.equ NameEntryTextBox, 0x0202B530   @ a TextBox
+.equ PdaTextBox, 0x0202B550   @ a TextBox
+.equ NameEntryCanvas, 0x0202B560   @ the text canvas of the name entry screen
+.equ IslandMapCells, 0x0203B4C0   @ the island map's screen cells, unpacked (F_080EC098)
+.equ CardListTextBox, 0x0203B4F0   @ a TextBox
+.equ MessageText, 0x0203B610   @ buffer for the texts events fill in
+.equ MapMenu, 0x03001860   @ the 7 entries of the island map's menu, 28 bytes each
+.equ RoomTextBox, 0x03001980   @ a TextBox (F_0809DB58)
+.equ MapLocationPicture, 0x03002E70   @ the picture of the location, sliding in on the map
+.equ MapCharacterIcons, 0x03002E90   @ icons of the characters at a location
+.equ RoomBackdrop, 0x03002EB8   @ scroll position, room and period of the background
+.equ EventWork, 0x03002EC0   @ what the running event command keeps: result, frames left
+.equ MapCursor, 0x03002ED0   @ position and sprites of the island map's cursor
+.equ MapBand, 0x03002F10   @ the band sliding over the island map, and its sprites
+.equ MapAreaName, 0x03002F40   @ the area's name on the island map: 6 sprites
+.equ RoomDialog, 0x030030D0   @ the dialogue window of the room
+.equ RoomMessage, 0x03003280   @ StartMessage / RunMessage: step, timer, text, font size
+
 @ ---- unidentified RAM (tools/name_literals.py --placeholders; replace with real names after review) ----
-.equ UnkRam_02000003, 0x02000003
-.equ UnkRam_02000007, 0x02000007
-.equ UnkRam_02000008, 0x02000008
-.equ UnkRam_0200384D, 0x0200384D
 .equ UnkRam_0200384E, 0x0200384E
-.equ UnkRam_02003858, 0x02003858
-.equ UnkRam_02003E88, 0x02003E88
-.equ UnkRam_020044B8, 0x020044B8
 .equ UnkRam_02004AE8, 0x02004AE8
 .equ UnkRam_02004CC8, 0x02004CC8
-.equ UnkRam_02004CF8, 0x02004CF8
-.equ UnkRam_02004D04, 0x02004D04
-.equ UnkRam_02004D10, 0x02004D10
-.equ UnkRam_02004D28, 0x02004D28
-.equ UnkRam_02004D4C, 0x02004D4C
-.equ UnkRam_02004D58, 0x02004D58
-.equ UnkRam_02004E6C, 0x02004E6C
-.equ UnkRam_02004E78, 0x02004E78
-.equ UnkRam_02004F0C, 0x02004F0C
-.equ UnkRam_020061BC, 0x020061BC
-.equ UnkRam_020061C0, 0x020061C0
-.equ UnkRam_0200A1C0, 0x0200A1C0
-.equ UnkRam_0200A1E2, 0x0200A1E2
-.equ UnkRam_0200A200, 0x0200A200
 .equ UnkRam_0200A220, 0x0200A220
-.equ UnkRam_0200A230, 0x0200A230
 .equ CardDetailScreen, 0x0200A240
 .equ UnkRam_02019D50, 0x02019D50
 .equ UnkRam_02019D54, 0x02019D54
@@ -89,7 +99,6 @@
 .equ UnkRam_02019D80, 0x02019D80
 .equ UnkRam_02019D94, 0x02019D94
 .equ UnkRam_02019DA8, 0x02019DA8
-.equ UnkRam_02019DB0, 0x02019DB0
 .equ UnkRam_02019DB8, 0x02019DB8
 .equ UnkRam_02019E32, 0x02019E32
 .equ UnkRam_02019E34, 0x02019E34
@@ -99,69 +108,30 @@
 .equ UnkRam_02019EB8, 0x02019EB8
 .equ UnkRam_02019ECC, 0x02019ECC
 .equ UnkRam_02019EE0, 0x02019EE0
-.equ UnkRam_02019EF0, 0x02019EF0
-.equ UnkRam_0201A550, 0x0201A550
 .equ UnkRam_0201A558, 0x0201A558
 .equ UnkRam_0201A610, 0x0201A610
 .equ UnkRam_0201A634, 0x0201A634
 .equ UnkRam_0201A635, 0x0201A635
-.equ UnkRam_0201A664, 0x0201A664
 .equ UnkRam_0201FC90, 0x0201FC90
-.equ UnkRam_02020004, 0x02020004
-.equ UnkRam_02020245, 0x02020245
-.equ UnkRam_02020248, 0x02020248
 .equ UnkRam_0202048C, 0x0202048C
 .equ UnkRam_020204A4, 0x020204A4
-.equ UnkRam_020204C7, 0x020204C7
-.equ UnkRam_020204C8, 0x020204C8
-.equ UnkRam_02020508, 0x02020508
-.equ UnkRam_02020594, 0x02020594
-.equ UnkRam_02020614, 0x02020614
-.equ UnkRam_02020620, 0x02020620
-.equ UnkRam_02020622, 0x02020622
-.equ UnkRam_02020630, 0x02020630
 .equ UnkRam_02020632, 0x02020632
 .equ UnkRam_02020834, 0x02020834
 .equ UnkRam_02020984, 0x02020984
 .equ UnkRam_02020BD4, 0x02020BD4
 .equ BattleState, 0x02020C20
-.equ UnkRam_02020C64, 0x02020C64
-.equ UnkRam_02020C7C, 0x02020C7C
 .equ UnkRam_02020C88, 0x02020C88
 .equ UnkRam_02020C90, 0x02020C90
 .equ ActionQueue, 0x020214E0
-.equ UnkRam_02022254, 0x02022254
-.equ UnkRam_02022278, 0x02022278
-.equ UnkRam_0202227C, 0x0202227C
-.equ UnkRam_02022290, 0x02022290
-.equ UnkRam_02024A74, 0x02024A74
-.equ UnkRam_02024AF4, 0x02024AF4
-.equ UnkRam_02024B74, 0x02024B74
-.equ UnkRam_02024C74, 0x02024C74
-.equ UnkRam_02024CFA, 0x02024CFA
-.equ UnkRam_02024D58, 0x02024D58
-.equ UnkRam_02024D73, 0x02024D73
-.equ UnkRam_02024D74, 0x02024D74
-.equ UnkRam_02024D76, 0x02024D76
-.equ UnkRam_0202757C, 0x0202757C
-.equ UnkRam_0202786A, 0x0202786A
-.equ UnkRam_0202786B, 0x0202786B
-.equ UnkRam_0202787E, 0x0202787E
-.equ UnkRam_02027881, 0x02027881
 .equ UnkRam_020278A6, 0x020278A6
 .equ UnkRam_020278D1, 0x020278D1
 .equ UnkRam_02027AD1, 0x02027AD1
 .equ UnkRam_02027CD1, 0x02027CD1
 .equ UnkRam_02027ED1, 0x02027ED1
-.equ UnkRam_020280E4, 0x020280E4
-.equ UnkRam_020281F8, 0x020281F8
-.equ UnkRam_02028210, 0x02028210
 .equ UnkRam_02028218, 0x02028218
-.equ UnkRam_0202822C, 0x0202822C
 .equ UnkRam_02028230, 0x02028230
 .equ UnkRam_02028234, 0x02028234
 .equ UnkRam_02028240, 0x02028240
-.equ UnkRam_0202824C, 0x0202824C
 .equ Tutorial, 0x02028250
 .equ UnkRam_0202B010, 0x0202B010
 .equ UnkRam_0202B024, 0x0202B024
@@ -170,31 +140,22 @@
 .equ UnkRam_0202B140, 0x0202B140
 .equ UnkRam_0202B2A0, 0x0202B2A0
 .equ UnkRam_0202B440, 0x0202B440
-.equ UnkRam_0202B4D0, 0x0202B4D0
 .equ UnkRam_0202B4D8, 0x0202B4D8
 .equ UnkRam_0202B4EC, 0x0202B4EC
 .equ UnkRam_0202B4F0, 0x0202B4F0
 .equ UnkRam_0202B500, 0x0202B500
-.equ UnkRam_0202B510, 0x0202B510
-.equ UnkRam_0202B530, 0x0202B530
 .equ UnkRam_0202B540, 0x0202B540
-.equ UnkRam_0202B550, 0x0202B550
-.equ UnkRam_0202B560, 0x0202B560
 .equ UnkRam_0202C5D0, 0x0202C5D0
 .equ UnkRam_0203B0C0, 0x0203B0C0
 .equ UnkRam_0203B0E0, 0x0203B0E0
 .equ UnkRam_0203B120, 0x0203B120
 .equ UnkRam_0203B2A0, 0x0203B2A0
 .equ UnkRam_0203B440, 0x0203B440
-.equ UnkRam_0203B4C0, 0x0203B4C0
 .equ UnkRam_0203B4D0, 0x0203B4D0
-.equ UnkRam_0203B4F0, 0x0203B4F0
 .equ CardListQueue, 0x0203B520
-.equ UnkRam_0203B546, 0x0203B546
 .equ UnkRam_0203B550, 0x0203B550
 .equ UnkRam_0203B5B3, 0x0203B5B3
 .equ UnkRam_0203B5B8, 0x0203B5B8
-.equ UnkRam_0203B610, 0x0203B610
 .equ PackOpening, 0x0203B630
 .equ PdaRecordScreen, 0x0203B710
 .equ UnkRam_0203CD64, 0x0203CD64
@@ -204,27 +165,7 @@
 .equ UnkRam_0203CE50, 0x0203CE50
 .equ UnkRam_0203F210, 0x0203F210
 .equ UnkRam_03000024, 0x03000024
-.equ UnkRam_03000044, 0x03000044
-.equ UnkRam_03000184, 0x03000184
-.equ UnkRam_030001FC, 0x030001FC
-.equ UnkRam_03000200, 0x03000200
-.equ UnkRam_03000234, 0x03000234
-.equ UnkRam_0300023A, 0x0300023A
-.equ UnkRam_03000244, 0x03000244
-.equ UnkRam_03000248, 0x03000248
-.equ UnkRam_03000249, 0x03000249
-.equ UnkRam_03000268, 0x03000268
 .equ UnkRam_03000270, 0x03000270
-.equ UnkRam_03000278, 0x03000278
-.equ UnkRam_0300027A, 0x0300027A
-.equ UnkRam_0300031C, 0x0300031C
-.equ UnkRam_030005C8, 0x030005C8
-.equ UnkRam_03000674, 0x03000674
-.equ UnkRam_03000680, 0x03000680
-.equ UnkRam_03000684, 0x03000684
-.equ UnkRam_0300068C, 0x0300068C
-.equ UnkRam_030006A2, 0x030006A2
-.equ UnkRam_030006A6, 0x030006A6
 .equ MixerCode, 0x030006C8    @ MixSound runs here
 .equ SongTracks, 0x03000D6C
 .equ UnkRam_03000E0C, 0x03000E0C
@@ -237,26 +178,14 @@
 .equ EchoVoices, 0x03001090    @ 2 bits per mixer voice: 0 dry, n: EchoUnits[n - 1]
 .equ NextScreen, 0x03001800
 .equ UnkRam_03001808, 0x03001808
-.equ UnkRam_03001828, 0x03001828
 .equ UnkRam_03001844, 0x03001844
-.equ UnkRam_03001860, 0x03001860
 .equ UnkRam_03001918, 0x03001918
 .equ UnkRam_03001940, 0x03001940
 .equ UnkRam_03001960, 0x03001960
 .equ UnkRam_03001966, 0x03001966
-.equ UnkRam_03001980, 0x03001980
 .equ UnkRam_030019B0, 0x030019B0
-.equ UnkRam_03002E70, 0x03002E70
-.equ UnkRam_03002E90, 0x03002E90
-.equ UnkRam_03002EB8, 0x03002EB8
-.equ UnkRam_03002EC0, 0x03002EC0
-.equ UnkRam_03002ED0, 0x03002ED0
 .equ RoomNpcs, 0x03002EF0
-.equ UnkRam_03002F10, 0x03002F10
-.equ UnkRam_03002F40, 0x03002F40
 .equ UnkRam_03002F70, 0x03002F70
-.equ UnkRam_030030D0, 0x030030D0
-.equ UnkRam_03003280, 0x03003280
 .equ UnkRam_03007FFA, 0x03007FFA
 @ ---- end of unidentified RAM ----
 

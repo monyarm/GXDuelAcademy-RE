@@ -104,7 +104,7 @@ F_080303D8:
     bge	.L_skip_2
 .L_skip_8:
     ldr	r6, =Duelist
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r7, r6, r2
     ldrb	r3, [r7, #0]
     lsl	r0, r3, #27

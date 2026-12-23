@@ -244,7 +244,7 @@ ProcessMonsterRecord:
     add	r1, r2, #0
     movs	r2, #104
     bl	QueueDuelCommand
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     movs	r0, #212
     lsl	r0, r0, #2
     add	r1, r1, r0

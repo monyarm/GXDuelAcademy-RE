@@ -61,7 +61,7 @@ EffectFieldSpell:
     mov	r2, r9
     mul	r2, r0
     add	r0, r2, #0
-    ldr	r1, =UnkRam_0202786A - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_field + 0xA
     add	r1, sl
     add	r0, r0, r1
     ldrb	r5, [r0, #0]

@@ -11,7 +11,7 @@ F_080ED61C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r4, =UnkRam_03002ED0
+    ldr	r4, =MapCursor
     movs	r2, #48
     ldrsh	r0, [r4, r2]
     cmp	r0, #0
@@ -116,7 +116,7 @@ F_080ED61C:
     cmp	r0, #7
     bgt	.L_loop
 .L_skip_6:
-    ldr	r1, =UnkRam_03002ED0
+    ldr	r1, =MapCursor
     ldrh	r0, [r1, #48]
     strh	r0, [r1, #46]
     movs	r0, #0
@@ -246,7 +246,7 @@ F_080ED61C:
     movs	r1, #192
     b	.L_skip_9
 .L_pool_2:
-    .word UnkRam_03002ED0
+    .word MapCursor
     .ltorg
 .L_skip_10:
     ldr	r4, .L_pool_3

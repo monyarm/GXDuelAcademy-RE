@@ -29,7 +29,7 @@ F_08022B6C:
     ldr	r0, =BattleState
     movs	r1, #100
     bl	FastClearMemory
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     ldr	r1, =0x000005E4
     bl	FastClearMemory
     ldr	r0, =0x0000562F

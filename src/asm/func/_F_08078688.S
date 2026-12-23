@@ -90,7 +90,7 @@ F_08078688:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r2, =UnkRam_0202048C
+    ldr	r2, =EffectContext + EffectContext_unk_789 + 0x3
     movs	r0, #0
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -297,7 +297,7 @@ F_08078688:
     b	.L_skip_21
     .ltorg
 .L_skip_19:
-    ldr	r2, =UnkRam_0202048C
+    ldr	r2, =EffectContext + EffectContext_unk_789 + 0x3
     movs	r0, #1
 .L_skip_8:
     movs	r1, #0
@@ -357,7 +357,7 @@ F_08078688:
     cmp	r0, #0
     bge	.L_skip_23
     ldr	r3, =EffectContext
-    ldr	r1, =UnkRam_0202048C - EffectContext
+    ldr	r1, =EffectContext_unk_789 + 0x3
     add	r0, r3, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -383,7 +383,7 @@ F_08078688:
     .ltorg
 .L_skip_23:
     ldr	r3, =EffectContext
-    ldr	r2, =UnkRam_0202048C - EffectContext
+    ldr	r2, =EffectContext_unk_789 + 0x3
     add	r0, r3, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -406,7 +406,7 @@ F_08078688:
     bl	TriggerCardEffectEventAtLocation
 .L_skip_24:
     ldr	r1, =Duelist
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
@@ -553,7 +553,7 @@ F_08078688:
     mov	r9, r2
     add	r7, r1, #0
 .L_loop:
-    ldr	r0, =UnkRam_02024AF4
+    ldr	r0, =Duelist + Duelist_deck
     add	r4, r3, r0
     ldrb	r2, [r4, #0]
     mov	r0, ip
@@ -599,7 +599,7 @@ F_08078688:
     .ltorg
 .L_skip_28:
     ldr	r0, =EffectContext
-    ldr	r1, =UnkRam_0202048C - EffectContext
+    ldr	r1, =EffectContext_unk_789 + 0x3
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13

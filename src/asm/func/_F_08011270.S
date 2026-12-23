@@ -5,7 +5,7 @@ F_08011270:
     sub	sp, #8
     movs	r3, #0
     ldr	r4, =Duelist
-    ldr	r0, =UnkRam_0202786A - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_field + 0xA
     add	r5, r4, r0
 .L_loop:
     movs	r0, #11

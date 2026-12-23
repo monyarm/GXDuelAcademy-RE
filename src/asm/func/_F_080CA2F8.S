@@ -19,7 +19,7 @@ F_080CA2F8:
     sub	r4, #1
     cmp	r4, #0
     bge	.L_loop
-    ldr	r0, =UnkRam_02019DB0
+    ldr	r0, =StudentRankingScreen
     ldrb	r1, [r0, #0]
     add	r2, r0, #0
     cmp	r1, #4
@@ -66,7 +66,7 @@ F_080CA2F8:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_8:
-    ldr	r2, =UnkRam_02019DB0
+    ldr	r2, =StudentRankingScreen
     add	r0, r2, #0
     add	r0, #130
     ldrh	r0, [r0, #0]
@@ -124,7 +124,7 @@ F_080CA2F8:
     movs	r2, #0
     bl	ObjAnimeSetAnim
 .L_skip_2:
-    ldr	r2, =UnkRam_02019DB0
+    ldr	r2, =StudentRankingScreen
     add	r0, r2, #0
     add	r0, #128
     ldr	r0, [r0, #0]

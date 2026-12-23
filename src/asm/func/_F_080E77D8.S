@@ -130,7 +130,7 @@ F_080E77D8:
     ldr	r0, =VRAM + 0x4400
     movs	r1, #0
     bl	CopyTextToBg
-    ldr	r4, =UnkRam_0200A200
+    ldr	r4, =DebugMenu
     ldrh	r0, [r4, #2]
     bl	F_080E75E0
     ldrh	r0, [r4, #16]

@@ -101,7 +101,7 @@ F_080AD104:
     lsl	r0, r1, #3
     add	r0, r0, r1
     lsl	r0, r0, #2
-    ldr	r1, =UnkRam_02004AE8
+    ldr	r1, =SaveData + SaveData_decks
     add	r0, r0, r1
     bl	F_080A94A0
     bl	F_080BA09C

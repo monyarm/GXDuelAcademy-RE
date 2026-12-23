@@ -85,7 +85,7 @@ EventNameEntry:
     b	.L_skip_3
 .L_skip_6:
     bl	F_080A8810
-    ldr	r0, =UnkRam_02004CC8
+    ldr	r0, =SaveData + SaveData_packs + 0xC0
     bl	F_080A8820
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -117,7 +117,7 @@ EventNameEntry:
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_3
-    ldr	r0, =UnkRam_02004CC8
+    ldr	r0, =SaveData + SaveData_packs + 0xC0
     bl	F_080A94A0
     cmp	r0, #1
     bne	.L_skip_7

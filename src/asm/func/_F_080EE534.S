@@ -42,7 +42,7 @@ F_080EE534:
     ldrh	r0, [r3, #32]
     cmp	r4, r0
     bcs	.L_skip_3
-    ldr	r0, =UnkRam_03001860
+    ldr	r0, =MapMenu
     movs	r5, #26
     ldrsh	r1, [r0, r5]
     add	r5, r0, #0
@@ -144,7 +144,7 @@ F_080EE534:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r2, =UnkRam_03001860
+    ldr	r2, =MapMenu
     ldr	r5, =MapScreen
     ldrh	r3, [r5, #32]
     sub	r1, r3, #1
@@ -182,7 +182,7 @@ F_080EE534:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r2, =UnkRam_03001860
+    ldr	r2, =MapMenu
     ldr	r0, =MapScreen
     ldrh	r1, [r0, #32]
     sub	r1, #1

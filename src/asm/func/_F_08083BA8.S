@@ -3,7 +3,7 @@
 F_08083BA8:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #8
-    ldr	r1, =UnkRam_0202B4D0
+    ldr	r1, =SpecialWinScreen
     ldr	r0, [r1, #0]
     lsl	r0, r0, #12
     lsr	r0, r0, #24
@@ -68,7 +68,7 @@ F_08083BA8:
     movs	r1, #32
     mov	r3, ip
     bl	F_080841EC
-    ldr	r3, =UnkRam_0202B4D0
+    ldr	r3, =SpecialWinScreen
     b	.L_skip_3
     .ltorg
 .L_case_2:
@@ -82,7 +82,7 @@ F_08083BA8:
     movs	r2, #128
     lsl	r2, r2, #8
     bl	LoadDataInWordChuncks
-    ldr	r3, =UnkRam_0202B4D0
+    ldr	r3, =SpecialWinScreen
     b	.L_skip_3
     .ltorg
 .L_case_3:
@@ -91,7 +91,7 @@ F_08083BA8:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r3, =UnkRam_0202B4D0
+    ldr	r3, =SpecialWinScreen
     ldr	r2, [r3, #0]
     lsl	r1, r2, #12
     lsr	r1, r1, #24
@@ -167,7 +167,7 @@ F_08083BA8:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r3, =UnkRam_0202B4D0
+    ldr	r3, =SpecialWinScreen
     ldr	r2, [r3, #0]
     lsl	r1, r2, #12
     lsr	r1, r1, #24
@@ -212,7 +212,7 @@ F_08083BA8:
     ldr	r0, =0x0000F7FF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r2, =UnkRam_0202B4D0
+    ldr	r2, =SpecialWinScreen
     ldr	r0, =0xFFFFF00F
 .L_skip_6:
     ldrh	r1, [r2, #2]

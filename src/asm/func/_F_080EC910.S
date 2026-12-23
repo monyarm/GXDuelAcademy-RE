@@ -8,7 +8,7 @@ F_080EC910:
     push	{r5, r6, r7}
     sub	sp, #4
     add	r4, r0, #0
-    ldr	r0, =UnkRam_03001860
+    ldr	r0, =MapMenu
     mov	sl, r0
     ldr	r3, =table_17D7A7C
     lsl	r1, r1, #4

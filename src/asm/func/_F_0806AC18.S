@@ -57,7 +57,7 @@ F_0806AC18:
     add	r0, r2, #0
     movs	r2, #1
     bl	QueueActionParams
-    ldr	r3, =UnkRam_020278A6 - Duelist
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unk_46
     add	r0, r6, r3
     strh	r4, [r0, #0]
     movs	r0, #5

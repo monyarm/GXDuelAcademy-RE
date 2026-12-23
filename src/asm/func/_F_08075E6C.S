@@ -119,7 +119,7 @@ F_08075E6C:
     blt	.L_loop
 .L_skip_6:
     movs	r5, #0
-    ldr	r1, =UnkRam_0202786B
+    ldr	r1, =TargetSelect + TargetSelect_field + 0xB
 .L_loop_2:
     add	r0, r5, r1
     ldrb	r4, [r0, #0]

@@ -158,7 +158,7 @@ F_080D5940:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_9
-    ldr	r0, =UnkRam_0202B510
+    ldr	r0, =PasswordTextBox
     ldr	r4, =UnkRam_0202B540
     movs	r2, #176
     lsl	r2, r2, #2

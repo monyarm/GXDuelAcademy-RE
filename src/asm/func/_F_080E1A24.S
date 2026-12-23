@@ -72,7 +72,7 @@ F_080E1A24:
     cmp	r0, #0
     bne	.L_loop
     ldr	r0, =INTR_VECTOR
-    ldr	r4, =UnkRam_03000044
+    ldr	r4, =SysState + SysState_unk_4
     str	r4, [r0, #0]
     ldr	r2, =REG_IME
     movs	r0, #0
@@ -127,7 +127,7 @@ F_080E1A24:
     strb	r0, [r2, #0]
     ldr	r0, =UnkRam_03000024
     add	r1, r0, #4
-    ldr	r2, =UnkRam_020061C0
+    ldr	r2, =TextState + TextState_unk_30
     bl	F_080EF234
     movs	r0, #184
     lsl	r0, r0, #1

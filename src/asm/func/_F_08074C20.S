@@ -348,7 +348,7 @@ F_08074C20:
     mov	sl, r1
     movs	r7, #0
     ldr	r2, =Duelist
-    ldr	r3, =UnkRam_02024D76 - Duelist
+    ldr	r3, =DUELIST_SIZE + Duelist_deck_count + 0x2
     add	r1, r2, r3
     ldrh	r5, [r1, #0]
     lsl	r0, r5, #21
@@ -407,7 +407,7 @@ F_08074C20:
     mov	r9, r0
 .L_skip_22:
     add	r7, #1
-    ldr	r2, =UnkRam_02024D76
+    ldr	r2, =Duelist + DUELIST_SIZE + Duelist_deck_count + 0x2
     ldrh	r2, [r2, #0]
     lsl	r0, r2, #21
     lsr	r0, r0, #25

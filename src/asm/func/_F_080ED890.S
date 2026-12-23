@@ -9,7 +9,7 @@ F_080ED890:
     sub	sp, #12
     movs	r0, #0
     str	r0, [sp, #0]
-    ldr	r0, =UnkRam_03002ED0
+    ldr	r0, =MapCursor
     movs	r1, #40
     ldrsh	r7, [r0, r1]
     ldr	r3, =SysState
@@ -74,7 +74,7 @@ F_080ED890:
     bl	.L_F_080EE22E
     .ltorg
 .L_case_2:
-    ldr	r6, =UnkRam_03001860
+    ldr	r6, =MapMenu
     ldr	r0, =table_17D7A7C
     lsl	r2, r7, #4
     add	r1, r0, #0
@@ -192,7 +192,7 @@ F_080ED890:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r6, =UnkRam_03001860
+    ldr	r6, =MapMenu
     lsl	r0, r7, #4
     ldr	r1, =table_17D7A7C
     add	r0, r0, r1
@@ -312,7 +312,7 @@ F_080ED890:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r2, =UnkRam_03001860
+    ldr	r2, =MapMenu
     ldr	r3, =MapScreen
     ldrh	r5, [r3, #32]
     sub	r0, r5, #1
@@ -413,7 +413,7 @@ F_080ED890:
     cmp	r1, r0
     bcs	.L_skip_20
     ldrh	r4, [r2, #36]
-    ldr	r2, =UnkRam_03001860
+    ldr	r2, =MapMenu
     add	r3, r0, #0
 .L_loop_5:
     cmp	r1, r4
@@ -465,7 +465,7 @@ F_080ED890:
     lsl	r0, r5, #3
     sub	r0, r0, r5
     lsl	r0, r0, #2
-    ldr	r1, =UnkRam_03001860
+    ldr	r1, =MapMenu
     add	r0, r0, r1
     lsl	r1, r7, #4
     ldr	r2, =table_17D7A7C
@@ -676,7 +676,7 @@ F_080ED890:
     lsl	r0, r2, #3
     sub	r0, r0, r2
     lsl	r0, r0, #2
-    ldr	r1, =UnkRam_03001860
+    ldr	r1, =MapMenu
     add	r0, r0, r1
     lsl	r1, r7, #4
     ldr	r2, =table_17D7A7C
@@ -747,7 +747,7 @@ F_080ED890:
     ldrh	r3, [r4, #32]
     cmp	r2, r3
     bcs	.L_skip_36
-    ldr	r1, =UnkRam_03001860
+    ldr	r1, =MapMenu
     ldrh	r6, [r4, #36]
     lsl	r0, r6, #3
     add	r7, r6, #0
@@ -824,7 +824,7 @@ F_080ED890:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_40:
-    ldr	r0, =UnkRam_03001860
+    ldr	r0, =MapMenu
     ldrh	r3, [r2, #36]
     lsl	r1, r3, #3
     sub	r1, r1, r3
@@ -885,7 +885,7 @@ F_080ED890:
     b	.L_skip_46
     .ltorg
 .L_case_11:
-    ldr	r2, =UnkRam_03001860
+    ldr	r2, =MapMenu
     ldr	r1, =MapScreen
     ldrh	r3, [r1, #36]
     lsl	r0, r3, #3

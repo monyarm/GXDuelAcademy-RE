@@ -167,7 +167,7 @@ F_0807A93C:
     ldr	r1, =Duelist
     movs	r0, #1
     and	r5, r0
-    ldr	r3, =UnkRam_0202787E - Duelist
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r1, r3
     lsl	r2, r5, #1
     movs	r0, #3

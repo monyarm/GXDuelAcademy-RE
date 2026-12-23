@@ -119,7 +119,7 @@ F_0809F68C:
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20
     lsr	r0, r0, #20
-    ldr	r2, =UnkRam_0200384D - SaveData
+    ldr	r2, =SaveData_room + 0x1
     add	r1, r1, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26

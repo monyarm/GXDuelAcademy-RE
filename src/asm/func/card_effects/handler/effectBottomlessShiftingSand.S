@@ -54,7 +54,7 @@ EffectBottomlessShiftingSand:
     mov	r1, r8
     and	r1, r0
     lsl	r1, r1, #16
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r7, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -416,7 +416,7 @@ EffectBottomlessShiftingSand:
     add	r0, r4, #0
     and	r0, r1
     lsl	r0, r0, #16
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r7, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #30

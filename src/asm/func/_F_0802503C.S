@@ -169,7 +169,7 @@ F_0802503C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r4, =UnkRam_02020594
+    ldr	r4, =EffectContext + EffectContext_unk_894
     add	r0, r4, #0
     add	r0, #130
     ldrh	r1, [r0, #0]
@@ -250,7 +250,7 @@ F_0802503C:
     orr	r0, r1
     strh	r0, [r3, #0]
 .L_case_6:
-    ldr	r4, =UnkRam_02020594
+    ldr	r4, =EffectContext + EffectContext_unk_894
     add	r0, r4, #0
     add	r0, #128
     ldrb	r1, [r0, #0]
@@ -271,7 +271,7 @@ F_0802503C:
     b	.L_skip_8
     .ltorg
 .L_case_7:
-    ldr	r4, =UnkRam_0202048C
+    ldr	r4, =EffectContext + EffectContext_unk_789 + 0x3
     sub	r5, r4, #4
     ldrb	r1, [r5, #0]
     lsr	r0, r1, #1

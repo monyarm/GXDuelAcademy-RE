@@ -250,7 +250,7 @@ F_08051298:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     movs	r5, #179
     lsl	r5, r5, #3
     add	r0, r1, r5

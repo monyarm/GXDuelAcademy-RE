@@ -148,7 +148,7 @@ F_0801AE7C:
     cmp	r0, #0
     bne	.L_skip_12
     ldr	r1, =Duelist
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r1, r2
     movs	r0, #2
     ldrb	r1, [r1, #0]

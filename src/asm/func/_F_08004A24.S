@@ -238,7 +238,7 @@ F_08004A24:
     movs	r2, #40
     b	.L_skip_9
 .L_pool_23:
-    .word UnkRam_03000270
+    .word SysState + SysState_unk_230
 .L_pool_24:
     .word 0x0000042C
 .L_pool_25:
@@ -296,7 +296,7 @@ F_08004A24:
     bl	SendPlayerMonsterZones
     b	.L_skip_11
 .L_pool_30:
-    .word UnkRam_02020630
+    .word DuelEngine
 .L_pool_31:
     .word 0x0000F001
 .L_case_8:
@@ -318,7 +318,7 @@ F_08004A24:
     b	.L_skip_13
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_32:
-    .word UnkRam_02020630
+    .word DuelEngine
 .L_pool_33:
     .word 0x0000034D
 .L_pool_34:
@@ -356,7 +356,7 @@ F_08004A24:
     b	.L_case_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_37:
-    .word UnkRam_02020630
+    .word DuelEngine
 .L_pool_38:
     .word 0x0000034E
 .L_pool_39:
@@ -526,7 +526,7 @@ F_08004A24:
     bl	QueueDuelCommandNoArgs
     b	.L_case_6
 .L_pool_57:
-    .word UnkRam_02020630
+    .word DuelEngine
 .L_pool_58:
     .word 0x0000034D
 .L_pool_59:

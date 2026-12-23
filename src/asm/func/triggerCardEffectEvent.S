@@ -52,7 +52,7 @@ TriggerCardEffectEvent:
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r1, =Duelist
-    ldr	r0, =UnkRam_0202787E - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r1, [r1, #0]
@@ -65,7 +65,7 @@ TriggerCardEffectEvent:
     strh	r5, [r1, #4]
     lsr	r0, r5, #16
     strh	r0, [r1, #6]
-    ldr	r3, =UnkRam_02020630
+    ldr	r3, =DuelEngine
     ldr	r2, =0x00000351
     add	r0, r3, r2
     ldrb	r2, [r0, #0]

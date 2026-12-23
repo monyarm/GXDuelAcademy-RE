@@ -103,7 +103,7 @@ F_080B6250:
     strb	r5, [r3, #0]
     b	.L_skip_3
 .L_pool_7:
-    .word UnkRam_0203B4F0
+    .word CardListTextBox
 .L_pool_8:
     .word ScreenWork
 .L_pool_9:

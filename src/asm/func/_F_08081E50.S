@@ -7,7 +7,7 @@ F_08081E50:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #4
-    ldr	r0, =UnkRam_0202822C
+    ldr	r0, =ChainBanner
     movs	r1, #4
     bl	FastClearMemory
     ldr	r0, =OBJ_PLTT + 0xE0
@@ -308,7 +308,7 @@ F_08081E50:
     bge	.L_skip_5
     b	.L_loop_2
 .L_skip_5:
-    ldr	r0, =UnkRam_0202822C
+    ldr	r0, =ChainBanner
     movs	r2, #0
     strb	r2, [r0, #0]
     ldr	r1, =DuelState

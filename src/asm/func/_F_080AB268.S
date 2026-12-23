@@ -91,7 +91,7 @@ F_080AB268:
     add	r0, r0, r2
     mov	r8, r0
 .L_loop_2:
-    ldr	r0, =UnkRam_02003E88 - SaveData
+    ldr	r0, =SaveData_side_decks
     add	r0, sl
     add	r0, r5, r0
     ldrh	r0, [r0, #0]
@@ -130,7 +130,7 @@ F_080AB268:
     ldr	r0, =0x00004B08
     add	r6, r1, r0
 .L_loop_3:
-    ldr	r0, =UnkRam_020044B8 - SaveData
+    ldr	r0, =SaveData_fusion_decks
     add	r0, r8
     add	r0, r5, r0
     ldrh	r0, [r0, #0]

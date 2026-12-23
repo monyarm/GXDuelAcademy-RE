@@ -9,12 +9,12 @@ F_080CA71C:
     sub	sp, #304
     movs	r0, #1
     mov	sl, r0
-    ldr	r1, =UnkRam_02019DB0
+    ldr	r1, =StudentRankingScreen
     mov	r9, r1
     mov	r0, r9
     movs	r1, #172
     bl	FastClearMemory
-    ldr	r0, =UnkRam_0202B4D0
+    ldr	r0, =SpecialWinScreen
     bl	SetTextCanvas
     ldr	r0, =ScreenWork
     bl	F_080E3ED8
@@ -161,7 +161,7 @@ F_080CA71C:
     add	r4, #1
     cmp	r4, #14
     ble	.L_loop
-    ldr	r7, =UnkRam_02019DB0
+    ldr	r7, =StudentRankingScreen
     movs	r3, #0
     strh	r3, [r7, #8]
     ldr	r5, =SysState

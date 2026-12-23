@@ -1,6 +1,6 @@
 #include "global.h"
 
-extern u32 UnkRam_02019EF0;
+extern u32 AiState;
 
 struct Off0
 {
@@ -10,11 +10,11 @@ struct Off0
 };
 s32 F_08074630(void) {
     s32 v0;
-    v0 = ((struct Off0 *)&UnkRam_02019EF0)->m2;
+    v0 = ((struct Off0 *)&AiState)->m2;
     if (v0 == 0) {
         if (F_0807414C(1) << 16 != 0) {
-            ((struct Off0 *)&UnkRam_02019EF0)->m2 = v0;
-            ((struct Off0 *)&UnkRam_02019EF0)->m3 = v0;
+            ((struct Off0 *)&AiState)->m2 = v0;
+            ((struct Off0 *)&AiState)->m3 = v0;
         }
         return 0;
     } else {

@@ -76,7 +76,7 @@ EffectCyberJar:
     bl	ProcessCardActions
     ldr	r2, =EffectContext
     ldr	r3, =Duelist
-    ldr	r1, =UnkRam_0202787E - Duelist
+    ldr	r1, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #30
@@ -195,7 +195,7 @@ EffectCyberJar:
     strh	r2, [r0, #0]
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r2, =UnkRam_02020622
+    ldr	r2, =EffectContext + EffectContext_handler_cards
     add	r1, r1, r2
     strb	r5, [r1, #0]
     movs	r7, #0
@@ -212,7 +212,7 @@ EffectCyberJar:
     lsr	r2, r2, #24
     add	r1, r5, #0
     bl	MoveCardToHand
-    ldr	r1, =UnkRam_020204C8
+    ldr	r1, =EffectContext + EffectContext_unk_7C7 + 0x1
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
@@ -287,7 +287,7 @@ EffectCyberJar:
     add	r1, r5, r4
     strb	r0, [r1, #0]
     strh	r7, [r6, #0]
-    ldr	r6, =UnkRam_0202787E - Duelist
+    ldr	r6, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r2, r2, r6
     ldrb	r2, [r2, #0]
     lsl	r0, r2, #30

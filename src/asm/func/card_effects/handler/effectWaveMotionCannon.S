@@ -45,7 +45,7 @@ EffectWaveMotionCannon:
     lsr	r0, r0, #24
     and	r3, r0
     lsl	r3, r3, #16
-    ldr	r2, =UnkRam_0202787E - Duelist
+    ldr	r2, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r4, r4, r2
     ldrb	r4, [r4, #0]
     lsl	r0, r4, #30
@@ -119,7 +119,7 @@ EffectWaveMotionCannon:
     add	r1, r6, #0
     and	r1, r0
     lsl	r1, r1, #16
-    ldr	r0, =UnkRam_0202787E - Duelist
+    ldr	r0, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r0, r9
     ldrb	r4, [r0, #0]
     lsl	r0, r4, #30

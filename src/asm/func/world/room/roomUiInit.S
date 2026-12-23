@@ -78,7 +78,7 @@ RoomUiInit:
     movs	r1, #127
     and	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =UnkRam_03002EC0
+    ldr	r0, =EventWork
     movs	r1, #44
     bl	CallsFastClearMemory
     movs	r2, #162

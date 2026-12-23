@@ -87,12 +87,12 @@ F_0808919C:
     cmp	r3, r0
     beq	.L_skip_3
 .L_skip_5:
-    ldr	r0, =UnkRam_0202048C - EffectContext
+    ldr	r0, =EffectContext_unk_789 + 0x3
     add	r0, r9
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23
     lsr	r5, r0, #24
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldr	r2, =0x00000351
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
@@ -352,7 +352,7 @@ F_0808919C:
     add	r2, r4, #0
     bl	ReplaceStringInTemplate2
 .L_skip_22:
-    ldr	r0, =UnkRam_0203B4F0
+    ldr	r0, =CardListTextBox
     ldr	r1, =ScreenWork
     movs	r2, #144
     lsl	r2, r2, #1

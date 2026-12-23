@@ -9,7 +9,7 @@ F_08071A68:
     mov	r8, r0
     movs	r7, #0
     movs	r5, #0
-    ldr	r0, =UnkRam_0202786B
+    ldr	r0, =TargetSelect + TargetSelect_field + 0xB
     mov	r9, r0
     mov	r6, sp
 .L_loop:

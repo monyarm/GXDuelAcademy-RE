@@ -36,7 +36,7 @@ F_0806B79C:
     mov	r9, r1
     add	r5, #1
     mov	r8, r5
-    ldr	r2, =UnkRam_020278A6
+    ldr	r2, =TargetSelect + TargetSelect_unk_46
     add	r2, r0, r2
     str	r2, [sp, #4]
 .L_loop_2:
@@ -50,7 +50,7 @@ F_0806B79C:
     orr	r1, r2
     bl	__modsi3
     add	r0, sl
-    ldr	r7, =UnkRam_02024A74
+    ldr	r7, =Duelist + Duelist_hand
     add	r0, r0, r7
     ldrb	r0, [r0, #0]
     ldr	r1, [sp, #4]
@@ -59,12 +59,12 @@ F_0806B79C:
     movs	r2, #0
     cmp	r1, r6
     bge	.L_skip_2
-    ldr	r0, =UnkRam_020278A6
+    ldr	r0, =TargetSelect + TargetSelect_unk_46
     ldr	r3, [sp, #8]
     add	r0, r3, r0
     ldrh	r3, [r0, #0]
     ldr	r5, =Duelist
-    ldr	r7, =UnkRam_020278A6 - Duelist
+    ldr	r7, =TargetSelect - Duelist + TargetSelect_unk_46
     add	r0, r5, r7
 .L_loop:
     ldrh	r5, [r0, #0]
@@ -100,7 +100,7 @@ F_0806B79C:
     cmp	r6, #0
     ble	.L_skip_4
     ldr	r0, =Duelist
-    ldr	r3, =UnkRam_020278A6 - Duelist
+    ldr	r3, =TargetSelect - Duelist + TargetSelect_unk_46
     add	r4, r0, r3
     add	r5, r6, #0
 .L_loop_4:

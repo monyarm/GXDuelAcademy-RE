@@ -1,7 +1,7 @@
 #include "global.h"
 
-extern u32 UnkRam_03002EB8;
+extern u32 RoomBackdrop;
 
 void F_0809C840(void) {
-    CallsFastClearMemory(&UnkRam_03002EB8, 8);
+    CallsFastClearMemory(&RoomBackdrop, 8);
 }

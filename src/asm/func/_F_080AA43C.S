@@ -15,7 +15,7 @@ F_080AA43C:
     bl	FastClearMemory
     bl	BgResetOffsets
     bl	FadeScreenToBlack
-    ldr	r0, =UnkRam_0202B560
+    ldr	r0, =NameEntryCanvas
     bl	SetTextCanvas
     ldr	r0, =UnkRam_0202B120
     bl	F_080E3ED8

@@ -132,7 +132,7 @@ EventGraduation:
     ldr	r0, =str_save_game_data_ok
     movs	r1, #12
     bl	F_0809DB58
-    ldr	r2, =UnkRam_03001980
+    ldr	r2, =RoomTextBox
     ldr	r0, [r2, #20]
     movs	r1, #4
     orr	r0, r1
@@ -218,7 +218,7 @@ EventGraduation:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_204:
-    ldr	r4, =UnkRam_03002EC0
+    ldr	r4, =EventWork
     ldr	r1, =ScreenWork
     movs	r2, #240
     lsl	r2, r2, #2
@@ -239,7 +239,7 @@ EventGraduation:
     .ltorg
 .L_case_234:
     bl	F_08000C7C
-    ldr	r1, =UnkRam_03002EC0
+    ldr	r1, =EventWork
     strh	r0, [r1, #36]
     movs	r2, #36
     ldrsh	r0, [r1, r2]
@@ -282,7 +282,7 @@ EventGraduation:
     ldr	r1, =REG_BLDY
     movs	r0, #0
     strh	r0, [r1, #0]
-    ldr	r0, =UnkRam_03002EC0
+    ldr	r0, =EventWork
     movs	r2, #36
     ldrsh	r0, [r0, r2]
     cmp	r0, #1

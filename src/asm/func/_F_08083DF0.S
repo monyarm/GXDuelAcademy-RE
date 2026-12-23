@@ -3,7 +3,7 @@
 F_08083DF0:
     push	{r4, r5, r6, lr}
     sub	sp, #8
-    ldr	r1, =UnkRam_0202B4D0
+    ldr	r1, =SpecialWinScreen
     ldr	r0, [r1, #0]
     lsl	r0, r0, #12
     lsr	r0, r0, #24
@@ -150,7 +150,7 @@ F_08083DF0:
     bl	F_08083480
     ldr	r0, =REG_BG0HOFS
     strh	r4, [r0, #0]
-    ldr	r3, =UnkRam_0202B4D0
+    ldr	r3, =SpecialWinScreen
     ldr	r2, [r3, #0]
     lsl	r1, r2, #12
     lsr	r1, r1, #24
@@ -216,7 +216,7 @@ F_08083DF0:
     b	.L_skip_4
     .ltorg
 .L_case_6:
-    ldr	r4, =UnkRam_0202B4D0
+    ldr	r4, =SpecialWinScreen
     ldrh	r0, [r4, #2]
     lsl	r2, r0, #20
     lsr	r0, r2, #24
@@ -263,7 +263,7 @@ F_08083DF0:
     movs	r0, #0
     strh	r0, [r1, #0]
 .L_skip_6:
-    ldr	r0, =UnkRam_0202B4D0
+    ldr	r0, =SpecialWinScreen
     ldrh	r1, [r0, #2]
     lsl	r4, r1, #20
     lsr	r3, r4, #24

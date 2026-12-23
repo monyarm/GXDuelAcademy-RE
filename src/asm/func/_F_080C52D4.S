@@ -99,7 +99,7 @@ F_080C52D4:
     add	r4, r7, #0
     mul	r4, r0
 .L_loop_2:
-    ldr	r3, =UnkRam_02003E88 - SaveData
+    ldr	r3, =SaveData_side_decks
     add	r0, r2, r3
     add	r0, r4, r0
     ldrh	r6, [r0, #0]
@@ -155,7 +155,7 @@ F_080C52D4:
     mov	r8, r0
     cmp	r8, sl
     bge	.L_skip_12
-    ldr	r1, =UnkRam_020044B8 - SaveData
+    ldr	r1, =SaveData_fusion_decks
     add	r0, r2, r1
     movs	r1, #198
     mul	r1, r7

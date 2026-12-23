@@ -84,7 +84,7 @@ struct PasswordScreen
 {
     u8 digits[8];
     u8 cursor:4; /* the digit to enter */
-    u8 unk_8_4:4;
+    u8 last:4;   /* the last one entered or chosen so far */
     u8 unk_9[7];
     u8 unk_10_0:4;
     u8 unk_10_4:1;

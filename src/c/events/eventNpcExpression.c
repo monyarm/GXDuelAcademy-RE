@@ -3,7 +3,7 @@
 #include "structs/LayerManager.h"
 #include "structs/RoomState.h"
 
-extern u8 UnkRam_0203B610[];
+extern u8 MessageText[];
 
 void F_0800169C(u16 npc, u16 expression, void *);
 
@@ -17,7 +17,7 @@ s32 EventNpcExpression(const u16 *args) {
         RoomState.command_started = 1;
         for (i = 0; i < 2; i++) {
             if (RoomNpcs.layers[i].unk_0 == character) {
-                F_0800169C(i, expression, UnkRam_0203B610);
+                F_0800169C(i, expression, MessageText);
                 break;
             }
         }

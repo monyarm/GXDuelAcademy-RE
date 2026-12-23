@@ -13,7 +13,7 @@ F_08082A04:
     beq	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r1, =UnkRam_0202B4D0
+    ldr	r1, =SpecialWinScreen
     ldrh	r2, [r1, #0]
     lsl	r0, r2, #20
     lsr	r0, r0, #24
@@ -268,7 +268,7 @@ F_08082A04:
 .L_skip_12:
     strh	r0, [r1, #0]
     ldr	r4, =REG_BLDALPHA
-    ldr	r6, =UnkRam_0202B4D0
+    ldr	r6, =SpecialWinScreen
     ldr	r5, [r6, #0]
     lsl	r1, r5, #12
     lsr	r2, r1, #26
@@ -485,7 +485,7 @@ F_08082A04:
     lsl	r0, r0, #1
     movs	r1, #136
     bl	F_0808277C
-    ldr	r4, =UnkRam_0202B4D0
+    ldr	r4, =SpecialWinScreen
     ldr	r3, [r4, #0]
     lsl	r2, r3, #12
     lsr	r0, r2, #24
@@ -713,7 +713,7 @@ F_08082A04:
     bl	F_080E271C
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r2, =UnkRam_0202B4D0
+    ldr	r2, =SpecialWinScreen
     ldr	r0, [r2, #0]
     ldr	r1, =0xFFF00FFF
     and	r0, r1

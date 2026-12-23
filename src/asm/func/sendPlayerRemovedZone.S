@@ -16,7 +16,7 @@ SendPlayerRemovedZone:
     and	r0, r1
     cmp	r0, #0
     beq	.L_return
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     mov	r9, r1
     movs	r4, #129
     lsl	r4, r4, #2

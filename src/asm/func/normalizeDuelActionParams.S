@@ -2,7 +2,7 @@
 .thumb
 NormalizeDuelActionParams:
     push	{r4, r5, r6, r7, lr}
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     ldrh	r6, [r1, #2]
     ldrh	r2, [r1, #4]
     ldrh	r4, [r1, #6]

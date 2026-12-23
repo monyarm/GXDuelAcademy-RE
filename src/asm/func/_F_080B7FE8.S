@@ -12,7 +12,7 @@ F_080B7FE8:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =UnkRam_0202824C
+    ldr	r1, =CurrentDeckScreen
     ldrh	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_skip_2
@@ -32,7 +32,7 @@ F_080B7FE8:
     ldrh	r1, [r1, #0]
     and	r0, r1
     add	r3, r2, #0
-    ldr	r2, =UnkRam_0202824C
+    ldr	r2, =CurrentDeckScreen
     cmp	r0, #0
     beq	.L_skip_4
     ldrh	r0, [r2, #0]

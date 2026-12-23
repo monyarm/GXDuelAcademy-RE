@@ -430,7 +430,7 @@ RunPdaPage:
     .ltorg
 .L_skip_26:
     ldr	r0, .L_pool_1
-    ldr	r1, =UnkRam_0202B550
+    ldr	r1, =PdaTextBox
     str	r4, [sp, #0]
     movs	r2, #128
     movs	r3, #1

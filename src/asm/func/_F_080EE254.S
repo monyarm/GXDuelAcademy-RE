@@ -93,7 +93,7 @@ F_080EE254:
     ldrh	r0, [r2, #36]
     cmp	r8, r0
     beq	.L_skip_12
-    ldr	r0, =UnkRam_03001860
+    ldr	r0, =MapMenu
     movs	r1, #26
     ldrsh	r0, [r0, r1]
     cmp	r0, #0
@@ -107,7 +107,7 @@ F_080EE254:
     ldrh	r0, [r2, #36]
     cmp	r5, r0
     beq	.L_skip_12
-    ldr	r0, =UnkRam_03001860
+    ldr	r0, =MapMenu
     lsl	r1, r5, #3
     sub	r1, r1, r5
     lsl	r1, r1, #2
@@ -261,7 +261,7 @@ F_080EE254:
     ldr	r1, =WeekDay - SaveData
     add	r0, r4, r1
     ldr	r0, [r0, #0]
-    ldr	r2, =UnkRam_0200384D - SaveData
+    ldr	r2, =SaveData_room + 0x1
     add	r1, r4, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26

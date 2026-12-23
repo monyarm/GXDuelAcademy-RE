@@ -61,7 +61,7 @@ F_0807375C:
     .ltorg
 .L_skip_3:
     movs	r4, #0
-    ldr	r5, =UnkRam_0202786B
+    ldr	r5, =TargetSelect + TargetSelect_field + 0xB
 .L_loop:
     add	r0, r4, r5
     ldrb	r1, [r0, #0]

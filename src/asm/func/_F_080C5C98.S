@@ -38,7 +38,7 @@ F_080C5C98:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r4, =UnkRam_0200A1E2
+    ldr	r4, =PdaScreen + PdaScreen_unk_12
     add	r0, r4, #0
     bl	F_080C42B8
     cmp	r0, #0
@@ -92,7 +92,7 @@ F_080C5C98:
     b	.L_case_5
     .ltorg
 .L_case_6:
-    ldr	r4, =UnkRam_0200A1E2
+    ldr	r4, =PdaScreen + PdaScreen_unk_12
     add	r0, r4, #0
     bl	F_080C44D0
     cmp	r0, #0

@@ -79,7 +79,7 @@ F_08008ACC:
     ldrh	r2, [r1, #24]
     and	r0, r2
     strh	r0, [r1, #24]
-    ldr	r1, =UnkRam_020281F8
+    ldr	r1, =MovingCard
     movs	r0, #1
     strb	r0, [r1, #0]
     sub	r0, #2

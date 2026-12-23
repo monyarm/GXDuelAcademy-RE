@@ -8,7 +8,7 @@ extern struct
 {
     u16 unk_0;
     u16 unk_2;
-} UnkRam_0201A550;
+} AiWork;
 
 /* the first location found for one of three kinds, LOCATION_NONE for none */
 u32 F_08076C54(void) {
@@ -34,7 +34,7 @@ u32 F_08076C54(void) {
         }
         found = F_0807685C(1, 1, kind);
         if ((u16)found == LOCATION_NONE) ok = 0;
-        if (UnkRam_0201A550.unk_2 > found >> 16) found = F_08076A7C(1, 1, kind);
+        if (AiWork.unk_2 > found >> 16) found = F_08076A7C(1, 1, kind);
         kind = (u16)found;
         if (kind == LOCATION_NONE) {
             ok = 0;

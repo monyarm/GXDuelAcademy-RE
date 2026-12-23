@@ -8,10 +8,10 @@ extern struct
     u8 unk_0_0:4;
     u8 unk_0_4:4;
     u8 unk_1[4];
-} UnkRam_0202B4D0;
+} SpecialWinScreen;
 
 s32 F_080843B8(void) {
-    switch (UnkRam_0202B4D0.unk_0_0) {
+    switch (SpecialWinScreen.unk_0_0) {
         case 0:
             break;
         case 1:

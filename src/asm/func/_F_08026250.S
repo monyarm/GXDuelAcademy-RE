@@ -29,7 +29,7 @@ F_08026250:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_3
-    ldr	r1, =UnkRam_02020630
+    ldr	r1, =DuelEngine
     movs	r6, #212
     lsl	r6, r6, #2
     add	r0, r1, r6
@@ -100,7 +100,7 @@ F_08026250:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =UnkRam_02020630
+    ldr	r0, =DuelEngine
     movs	r1, #212
     lsl	r1, r1, #2
     add	r0, r0, r1
@@ -302,7 +302,7 @@ F_08026250:
     cmp	r0, #0
     beq	.L_skip_14
     ldr	r1, =Duelist
-    ldr	r4, =UnkRam_0202787E - Duelist
+    ldr	r4, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r1, r4
     movs	r0, #32
     ldrb	r1, [r1, #0]
