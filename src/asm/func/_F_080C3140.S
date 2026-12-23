@@ -426,7 +426,7 @@ F_080C3140:
     beq	.L_skip_26
     movs	r0, #0
     movs	r1, #0
-    bl	F_080C2E00
+    bl	DrawDuelAppointment
     movs	r0, #0
     bl	F_080C2F38
     ldr	r0, [r6, #0]
@@ -518,7 +518,7 @@ F_080C3140:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     add	r0, r5, #0
-    bl	F_080C2E00
+    bl	DrawDuelAppointment
     movs	r0, #0
     bl	PlaySfx
 .L_skip_28:
@@ -583,7 +583,7 @@ F_080C3140:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     add	r0, r5, #0
-    bl	F_080C2E00
+    bl	DrawDuelAppointment
     movs	r0, #0
     bl	PlaySfx
 .L_skip_31:

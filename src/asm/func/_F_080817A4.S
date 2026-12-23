@@ -127,7 +127,7 @@ F_080817A4:
     cmp	r0, #0
     beq	.L_skip_13
 .L_skip_12:
-    bl	F_08081580
+    bl	DrawAttackerMarksLayout2
     b	.L_skip_14
     .ltorg
 .L_skip_13:
@@ -149,7 +149,7 @@ F_080817A4:
     cmp	r0, #0
     beq	.L_return
 .L_skip_15:
-    bl	F_080814C8
+    bl	DrawPlacesToChooseLayout2
     bl	F_080816A8
     bl	F_08080D10
 .L_return:

@@ -96,7 +96,7 @@ F_08078688:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    bl	F_080784A0
+    bl	TurnAttackerToDefense
     b	.L_return
 .L_case_4:
     movs	r0, #1

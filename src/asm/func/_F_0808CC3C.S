@@ -54,7 +54,7 @@ F_0808CC3C:
     lsl	r0, r0, #16
     cmp	r0, #0
     bge	.L_skip_6
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     sub	r0, #1
     strh	r0, [r6, #2]
 .L_skip_6:
@@ -84,7 +84,7 @@ F_0808CC3C:
     strh	r4, [r6, #2]
     lsl	r4, r4, #16
     lsr	r4, r4, #16
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     cmp	r4, r0
     blt	.L_skip_10
     movs	r0, #0
@@ -98,7 +98,7 @@ F_0808CC3C:
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r1, =D_097D94A0
+    ldr	r1, =activation_setting_events
     ldr	r2, =ScreenWork
     ldrh	r4, [r2, #2]
     lsl	r0, r4, #1
@@ -283,7 +283,7 @@ F_0808CC3C:
     strh	r0, [r6, #2]
 .L_skip_19:
     sub	r0, r4, #2
-    bl	F_0808C178
+    bl	DrawActivationSettingRow
     strh	r4, [r6, #2]
     movs	r0, #0
     strh	r0, [r6, #24]
@@ -322,7 +322,7 @@ F_0808CC3C:
     strh	r0, [r1, #2]
 .L_skip_22:
     add	r0, r4, #1
-    bl	F_0808C178
+    bl	DrawActivationSettingRow
     strh	r4, [r6, #2]
     movs	r0, #0
     strh	r0, [r6, #24]

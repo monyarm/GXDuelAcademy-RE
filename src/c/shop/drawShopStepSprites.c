@@ -7,7 +7,7 @@ void F_080D7284(u16 row);
 void DrawMoneyBox(u16 shown);
 void F_080D73A4(void);
 void F_080D76A4(void);
-void F_080D7448(u16 pack);
+void DrawPackFigures(u16 pack);
 void F_080D7620(u16 pack);
 void F_080D7978(u32 x, u32 y, u16 index, u32);
 void F_080D7584(u16 pack);
@@ -41,7 +41,7 @@ void DrawShopStepSprites(void) {
             DrawMoneyBox(ShopState.slide_position);
             F_080D73A4();
             F_080D76A4();
-            F_080D7448(ShopState.pack);
+            DrawPackFigures(ShopState.pack);
             break;
         case 1:
             if (ShopState.unk_E2 == 9) DrawRisingPack();

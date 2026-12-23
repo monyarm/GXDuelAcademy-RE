@@ -46,7 +46,7 @@ u16 F_080A7828(void);
 u16 F_080A7A0C(void);
 u16 F_080A7AE8(void);
 u16 F_080A7B28(void);
-u16 F_080A7B5C(void);
+u16 GradeExam(void);
 u16 F_080A88AC(void);
 u16 F_080A88FC(void);
 u16 F_080A9458(void);
@@ -116,7 +116,7 @@ const StepFunc room_menu_steps[] = {
     F_080A71EC,       F_080A72CC,       RoomHandlerSlot8,
     F_080A7558,       F_080A7588,       F_080A760C,
     F_080A7828,       F_080A7A0C,       F_080A7AE8,
-    F_080A7B28,       F_080A7B5C,       NULL,
+    F_080A7B28,       GradeExam,        NULL,
 };
 
 /* offsets of texts from pack_bitmap_table - 2, which F_080A843C searches for the entered name */

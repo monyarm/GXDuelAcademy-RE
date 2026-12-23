@@ -96,18 +96,18 @@ F_0808BE1C:
     add	r4, r0, r6
     cmp	r4, #0
     bge	.L_skip_3
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     add	r4, r4, r0
     b	.L_skip_4
     .ltorg
 .L_skip_3:
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     cmp	r4, r0
     blt	.L_skip_4
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     sub	r4, r4, r0
 .L_skip_4:
-    ldr	r0, =D_097D94A0
+    ldr	r0, =activation_setting_events
     lsl	r1, r4, #1
     add	r1, r1, r0
     movs	r0, #1
@@ -146,19 +146,19 @@ F_0808BE1C:
     add	r4, #1
     cmp	r4, #0
     bge	.L_skip_6
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     add	r4, r4, r0
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     cmp	r4, r0
     blt	.L_skip_7
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     sub	r4, r4, r0
 .L_skip_7:
-    ldr	r0, =D_097D94A0
+    ldr	r0, =activation_setting_events
     lsl	r1, r4, #1
     add	r1, r1, r0
     movs	r0, #1
@@ -213,19 +213,19 @@ F_0808BE1C:
     sub	r4, #1
     cmp	r4, #0
     bge	.L_skip_10
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     add	r4, r4, r0
     b	.L_skip_11
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_10:
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     cmp	r4, r0
     blt	.L_skip_11
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     sub	r4, r4, r0
 .L_skip_11:
-    ldr	r0, =D_097D94A0
+    ldr	r0, =activation_setting_events
     lsl	r1, r4, #1
     add	r1, r1, r0
     movs	r0, #1
@@ -283,19 +283,19 @@ F_0808BE1C:
     add	r4, r1, r6
     cmp	r4, #0
     bge	.L_skip_13
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     add	r4, r4, r0
     b	.L_skip_14
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     cmp	r4, r0
     blt	.L_skip_14
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     sub	r4, r4, r0
 .L_skip_14:
-    ldr	r1, =D_097D94A0
+    ldr	r1, =activation_setting_events
     lsl	r0, r4, #1
     add	r0, r0, r1
     movs	r1, #1
@@ -338,19 +338,19 @@ F_0808BE1C:
     add	r4, r1, r6
     cmp	r4, #0
     bge	.L_skip_16
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     add	r4, r4, r0
     b	.L_skip_17
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     cmp	r4, r0
     blt	.L_skip_17
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     sub	r4, r4, r0
 .L_skip_17:
-    ldr	r1, =D_097D94A0
+    ldr	r1, =activation_setting_events
     lsl	r0, r4, #1
     add	r0, r0, r1
     movs	r1, #1

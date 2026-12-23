@@ -5,8 +5,7 @@ struct ShopState
 {
     u32 unk_0;
     u16 unk_4;
-    u16 unk_6;
-    u8 unk_8[0x60];
+    u16 basket[49]; /* copies of each pack in the basket */
     u32 unk_68;
     u32 unk_6C;
     u8 unk_70_0:1; /* only one pack is on sale */

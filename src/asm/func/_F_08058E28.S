@@ -661,7 +661,7 @@ F_08058E28:
     beq	.L_skip_66
     ldr	r4, =EffectContext + EffectContext_unk_789 + 0x1B
     add	r0, r4, #0
-    bl	F_08077414
+    bl	AiNegatesEffect
     cmp	r0, #0
     beq	.L_skip_67
     add	r0, r4, #0

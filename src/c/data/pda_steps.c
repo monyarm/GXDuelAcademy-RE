@@ -12,7 +12,7 @@ u16 F_080C56EC(void);
 u16 F_080C57E4(void);
 u16 RunPdaMailPage(void);
 u16 RunPdaRecordPage(void);
-u16 F_080C5DB0(void);
+u16 RunPdaLinkPage(void);
 u16 F_080C7FD4(void);
 u16 RunTradeCardPage(void);
 u16 F_080C8120(void);
@@ -48,8 +48,8 @@ const StepFunc pda_steps[] = {
 
 /* RunPdaPage */
 const StepFunc pda_pages[] = {
-    F_080C5478,     RunPdaTrunkPage,  F_080C564C, F_080C56EC, F_080C57E4,
-    RunPdaMailPage, RunPdaRecordPage, F_080C5DB0, NULL,
+    F_080C5478,     RunPdaTrunkPage,  F_080C564C,     F_080C56EC, F_080C57E4,
+    RunPdaMailPage, RunPdaRecordPage, RunPdaLinkPage, NULL,
 };
 
 /* frames F_080C6BD8 waits, by text speed */

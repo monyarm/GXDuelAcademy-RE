@@ -1,4 +1,5 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 #include "game/steps.h"
 
 u16 F_0800BC30(void);
@@ -28,8 +29,25 @@ const StepFunc duel_end_steps[] = {
     F_0800BC30, F_0800BC40, F_0800BC50, F_0800BC60, NULL,
 };
 
-/* 16 bit numbers of a flag word: F_0800F8C4 clears all the flags, F_0808C178 picks one */
-const u16 D_097D94A0[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 16, 17, 21};
+/* the event of each row of the activation settings, whose bit of the settings word it sets */
+const u16 activation_setting_events[] = {
+    DRAW_PHASE,
+    STANDBY_PHASE,
+    MAIN_PHASE_END,
+    BATTLE_PHASE_END,
+    END_PHASE,
+    CARD_EFFECT_EVENT_SUMMONED,
+    CARD_EFFECT_EVENT_FLIP_SUMMONED,
+    CARD_EFFECT_EVENT_SPECIAL_SUMMONED,
+    CARD_EFFECT_EVENT_MONSTER_SET,
+    CARD_EFFECT_EVENT_SPELL_TRAP_SET,
+    CARD_EFFECT_EVENT_POSITION_CHANGED,
+    CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD,
+    CARD_EFFECT_EVENT_EQUIPPED,
+    CARD_EFFECT_EVENT_ATTACK_DECLARED,
+    CARD_EFFECT_EVENT_BEFORE_DAMAGE_CALCULATION,
+    CARD_EFFECT_EVENT_DAMAGE,
+};
 
 /* F_08021F80 */
 const StepFunc ai_phase_steps[] = {

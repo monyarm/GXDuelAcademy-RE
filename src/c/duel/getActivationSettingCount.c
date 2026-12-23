@@ -1,5 +1,5 @@
 #include "global.h"
 
-s32 F_0800DB40(void) {
+s32 GetActivationSettingCount(void) {
     return 16;
 }

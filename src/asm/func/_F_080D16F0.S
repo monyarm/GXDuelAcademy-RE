@@ -50,7 +50,7 @@ F_080D16F0:
     cmp	r1, #0
     beq	.L_skip_3
     add	r0, r4, #0
-    bl	F_080D2574
+    bl	OpenPacks
 .L_skip_3:
     add	r5, #2
     add	r4, #1

@@ -1,0 +1,21 @@
+#include "global.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/Duelist.h"
+
+u16 TestCardFlagAt(u32 location, u32 flag);
+
+/* a monster of the player was destroyed in battle and went to the Graveyard */
+u32 ConditionHeroSignal(struct CardEffectArgs *args) {
+    if (args->event == CARD_EFFECT_EVENT_SENT_TO_GRAVEYARD) {
+        u8 location = args->unk_4;
+        u32 locations =
+            args->unk_4; /* the card's and in the high byte that of the monster that destroyed it */
+        u32 player = LOCATION_PLAYER(locations >> 8);
+
+        if (player == args->player && TestCardFlagAt(location, 5) &&
+            LOCATION_SLOT(LOCATION_CARD((u32)args->unk_4).zone) == ZONE_GRAVEYARD)
+            return 1;
+    }
+    return 0;
+}

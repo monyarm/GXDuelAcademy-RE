@@ -15,7 +15,8 @@ struct PromptState
     u16 unk_80A;
     u16 unk_80C;
     u8 unk_80E[2];
-    u16 unk_810;
+    u16 card:15; /* whose position is asked for (CreateCardPositionDialogue) */
+    u8 unk_811_7:1;
     u8 unk_812;
     u8 unk_813[1];
     u16 unk_814;

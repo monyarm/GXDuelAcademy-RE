@@ -12,7 +12,7 @@ u16 PlaceToCursor(u32 place);
 u32 F_08080BE8(u16 cursor);
 
 /* draws the arrows over the places to choose from */
-void F_080814C8(void) {
+void DrawPlacesToChooseLayout2(void) {
     s32 i;
 
     for (i = 0; i < DuelFieldState.unk_62; i++) {

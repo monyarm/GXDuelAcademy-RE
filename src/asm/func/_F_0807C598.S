@@ -136,7 +136,7 @@ F_0807C598:
     cmp	r0, #0
     beq	.L_return
 .L_skip_12:
-    bl	F_0807C37C
+    bl	DrawPlacesToChoose
     bl	F_0807C4D0
     bl	F_0807BDE0
 .L_return:

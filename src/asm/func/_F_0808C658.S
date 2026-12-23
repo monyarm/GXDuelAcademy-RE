@@ -510,14 +510,14 @@ F_0808C658:
     orr	r0, r1
     strb	r0, [r2, #4]
     strh	r4, [r2, #6]
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     sub	r0, #2
-    bl	F_0808C178
+    bl	DrawActivationSettingRow
     mov	r0, r8
     strh	r4, [r0, #2]
-    bl	F_0800DB40
+    bl	GetActivationSettingCount
     sub	r0, #1
-    bl	F_0808C178
+    bl	DrawActivationSettingRow
     mov	r1, r8
     ldrh	r0, [r1, #2]
     add	r0, #1
@@ -526,7 +526,7 @@ F_0808C658:
     mov	r4, r8
 .L_loop_14:
     add	r0, r5, #0
-    bl	F_0808C178
+    bl	DrawActivationSettingRow
     ldrh	r0, [r4, #2]
     add	r0, #1
     strh	r0, [r4, #2]

@@ -53,7 +53,7 @@ F_080A72CC:
     ldrh	r0, [r4, #0]
     cmp	r0, #0
     bne	.L_skip_27
-    bl	F_080A6850
+    bl	WriteExamQuestion
     bl	F_080A4D14
     bl	F_080A4E40
     strh	r7, [r5, #10]

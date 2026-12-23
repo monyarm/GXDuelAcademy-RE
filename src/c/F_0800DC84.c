@@ -1,16 +1,13 @@
 #include "global.h"
 
-extern u32 D_097D94A0;
+extern const u16 activation_setting_events[];
+s32 GetActivationSettingCount(void);
 
-s32 F_0800DC84(s32 a0, s32 a1) {
-    s32 v0;
-    s32 v2;
-    v2 = -1;
-    v0 = 0;
-    while (1) {
-        if (v0 >= (s32)F_0800DB40()) break;
-        v2 = v2 & ~(1 << *((u16 *)&D_097D94A0 + v0));
-        v0 = v0 + 1;
-    }
-    return v2;
+/* every bit set but those of the events of the activation settings */
+s32 F_0800DC84(void) {
+    s32 settings = -1;
+    s32 i;
+
+    for (i = 0; i < GetActivationSettingCount(); i++) settings &= ~(1 << activation_setting_events[i]);
+    return settings;
 }

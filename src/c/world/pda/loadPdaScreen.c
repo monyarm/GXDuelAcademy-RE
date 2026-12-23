@@ -10,7 +10,7 @@ void SetTextCanvas(void *canvas);
 void ClearSprites(void *sprites);
 void BgResetOffsets(void);
 void F_080E27CC(void);
-void F_080C4838(void);
+void LoadPdaBackgrounds(void);
 void F_080C46A4(void);
 void ShowPdaScreen(void);
 void F_080C4BDC(void);
@@ -28,7 +28,7 @@ void LoadPdaScreen(void) {
     REG_BG2CNT = 0x106;
     REG_BG1CNT = 0x209;
     REG_BG0CNT = 0x304;
-    F_080C4838();
+    LoadPdaBackgrounds();
     LoadDataInWordChuncks((u8 *)&PLTT + 0x1C0, ui_pda_dp_digits_pal_slifer + PdaScreen.unk_20_0 * 32, 32);
     F_080C46A4();
     ShowPdaScreen();

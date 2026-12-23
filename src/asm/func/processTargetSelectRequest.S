@@ -193,7 +193,7 @@ ProcessTargetSelectRequest:
     bl	F_0806AC18
     b	.L_skip_4
 .L_case_21:
-    bl	F_0806ACFC
+    bl	AskAboutGilasaurus
     b	.L_skip_4
 .L_case_7:
     ldr	r1, =0x00005641
