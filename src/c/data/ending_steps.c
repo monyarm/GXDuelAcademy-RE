@@ -1,0 +1,51 @@
+#include "global.h"
+#include "game/steps.h"
+
+u16 F_080DA8FC(void);
+u16 F_080DAAF0(void);
+u16 F_080DAD7C(void);
+u16 F_080DAF24(void);
+u16 F_080DB0F0(void);
+u16 F_080DB18C(void);
+u16 F_080DB344(void);
+u16 F_080DB4EC(void);
+u16 F_080DB540(void);
+u16 F_080DB6C0(void);
+u16 F_080DB834(void);
+u16 F_080DB9A4(void);
+u16 F_080DB9BC(void);
+u16 F_080DBB5C(void);
+u16 F_080DBB6C(void);
+
+/* RunEndingCredits */
+const StepFunc ending_credits_steps[] = {
+    F_080DA8FC, F_080DAAF0, F_080DAD7C, F_080DAF24, NULL,
+};
+
+/* RunEndingCongratulations */
+const StepFunc ending_congratulations_steps[] = {
+    F_080DB0F0,
+    F_080DB18C,
+    F_080DB344,
+    NULL,
+};
+
+/* RunEndingCard */
+const StepFunc ending_card_steps[] = {
+    F_080DB4EC,
+    F_080DB540,
+    F_080DB6C0,
+    NULL,
+};
+
+/* RunEnding */
+const StepFunc ending_steps[] = {
+    F_080DB834, F_080DB9A4, F_080DB9BC, F_080DBB5C, F_080DBB6C, NULL,
+};
+
+/* packets of the link code (F_080DBBC0): F_080DBC70 sends the first, F_080DC120 the others */
+const u16 table_17F3B08[] = {61442, 0, 0, 0, 0, 0, 0};
+
+const u16 table_17F3B16[] = {53250, 0, 0, 0, 0, 0, 0};
+
+const u16 table_17F3B24[] = {57346, 0, 0, 0, 0, 0, 0, 0};

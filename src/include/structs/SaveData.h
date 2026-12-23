@@ -34,7 +34,8 @@ struct SaveCard
     u8 unk_1_6:2;
     u8 unk_2[2];
     u16 unk_4_0:3;
-    u16 count:13; /* copies owned (GetCardCollectionCount) */
+    u16 count:8; /* copies owned (GetCardCollectionCount) */
+    u16 unk_4_11:5;
     u8 unk_6[6];
 };
 

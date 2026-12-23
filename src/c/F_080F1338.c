@@ -1,10 +1,10 @@
 // compiler: agbcc
 #include "global.h"
 
-extern u8 UnkRam_03000D6C[];
+extern u8 SongTracks[];
 
 s32 F_080F1338(void) {
-    u8 *p = UnkRam_03000D6C;
+    u8 *p = SongTracks;
     s32 i = 8;
     do {
         if (p[0x1F] & 0x80) {

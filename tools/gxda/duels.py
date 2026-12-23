@@ -25,7 +25,7 @@ import os
 from . import paths, story_decks
 
 JSON = os.path.join(paths.DATA_DIR, 'duels.json')
-CHARACTER, POOL, EXAM = 2, 3, 5   # duel types, D_097D8098
+CHARACTER, POOL, EXAM = 2, 3, 5   # duel types, duel_runners
 
 
 def load() -> list:

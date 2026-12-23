@@ -3,7 +3,7 @@
 F_080D4374:
     push	{r4, r5, lr}
     ldr	r5, =CardListData
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     ldr	r1, =0x000017AC
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
@@ -74,7 +74,7 @@ F_080D4374:
     bl	F_0808C658
     movs	r0, #0
     bl	F_080B8B58
-    ldr	r1, =UnkRam_0203B630
+    ldr	r1, =PackOpening
     ldr	r0, =0x000017A5
     add	r2, r1, r0
     movs	r0, #1
@@ -91,7 +91,7 @@ F_080D4374:
     bl	F_0808CBF4
     cmp	r0, #0
     .hword 0xD073   @ beq.n	0x80d4550
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     ldr	r1, =0x000017AC
     add	r0, r0, r1
     movs	r1, #2
@@ -102,7 +102,7 @@ F_080D4374:
     bl	F_0808CC3C
     cmp	r0, #0
     .hword 0xD065   @ beq.n	0x80d4550
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     ldr	r2, =0x000017AC
     add	r0, r0, r2
     movs	r1, #3
@@ -131,7 +131,7 @@ F_080D4374:
     bl	F_080D55B8
     movs	r0, #0
     bl	F_080B8B58
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     ldr	r2, =0x000017AC
     add	r0, r0, r2
     movs	r1, #4
@@ -152,7 +152,7 @@ F_080D4374:
     strb	r0, [r1, #0]
     movs	r0, #5
     bl	F_080B8B58
-    ldr	r2, =UnkRam_0203B630
+    ldr	r2, =PackOpening
     ldr	r3, =0x000017AC
     add	r1, r2, r3
     movs	r0, #0

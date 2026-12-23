@@ -3,5 +3,5 @@
 @ stays asm: SDK BIOS call wrapper (swi; bx lr)
 CpuFastSet:
     swi	12
-F_080F21FA:
+.L_F_080F21FA:
     bx	lr

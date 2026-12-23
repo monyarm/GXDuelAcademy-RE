@@ -77,7 +77,7 @@ F_080D55B8:
 .L_skip:
     bl	F_080B3150
 .L_skip_2:
-    ldr	r4, =UnkRam_0203B630
+    ldr	r4, =PackOpening
     movs	r1, #189
     lsl	r1, r1, #5
     add	r5, r4, r1

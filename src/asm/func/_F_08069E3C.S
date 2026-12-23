@@ -12,6 +12,7 @@ F_08069E3E:
     pop	{r1}
     bx	r1
     .hword 0x0000
+F_08069E50:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

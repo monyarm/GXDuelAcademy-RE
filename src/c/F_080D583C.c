@@ -18,10 +18,10 @@ struct Work
 
 extern struct TextBox UnkRam_0202B510;
 extern u8 UnkRam_0202B540[];
-extern const char *const table_17F37EC[];
+extern const char *const password_messages[];
 
 void F_080D583C(void) {
-    const char *text = table_17F37EC[WORK->message];
+    const char *text = password_messages[WORK->message];
 
     InitTextBox(&UnkRam_0202B510, UnkRam_0202B540, 0x2C0, 15, TEXT_BOX_LARGE_FONT);
     ShowTextBoxFitted(TEXT_BOX_SIZE(20, 10), 0, text);

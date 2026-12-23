@@ -94,7 +94,7 @@ F_080D3750:
     ldrh	r0, [r0, #0]
     bl	F_080B50B4
     bl	F_080D4984
-    ldr	r1, =UnkRam_0203B630
+    ldr	r1, =PackOpening
     ldr	r2, =0x000017A4
     add	r1, r1, r2
     ldr	r0, [r1, #0]

@@ -4,7 +4,7 @@ F_080D2BE8:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r2, =UnkRam_0203B630
+    ldr	r2, =PackOpening
     ldr	r0, =0x000017A7
     add	r0, r0, r2
     mov	ip, r0

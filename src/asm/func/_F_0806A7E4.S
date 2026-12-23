@@ -3,7 +3,7 @@
 F_0806A7E4:
     push	{r4, r5, r6, lr}
     add	r2, r0, #0
-    ldr	r6, =D_097DFF00
+    ldr	r6, =battle_steps
     ldr	r4, =BattleState
     ldrb	r1, [r4, #10]
     lsl	r0, r1, #2

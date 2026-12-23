@@ -112,7 +112,7 @@ F_080B148C:
     bl	F_080AA5C0
     add	r5, r0, #0
     movs	r1, #0
-F_080B1574:
+.L_F_080B1574:
     ldr	r0, =CardListScreen
     mov	sl, r0
     movs	r0, #240

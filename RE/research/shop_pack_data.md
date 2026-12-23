@@ -85,7 +85,7 @@ just a mid-game snapshot.
 Room for more packs: the code's pack counts are generated from the data, but the
 per-pack RAM is not. The save bytes (`SaveData + 0x4C08`, 4 bytes apart) end at
 the name-entry data at `0x4CC8`, so pack 48 would overwrite it; the shop cart
-(`ShopState + 6`) and the card list counts (`UnkRam_0203B630 + 0x1740`) have 49
+(`ShopState + 6`) and the card list counts (`PackOpening + 0x1740`) have 49
 u16 entries, packs and "all packs"; the packs on sale are a 64-bit mask at
 `ShopState + 0x68`. The unlock group (`F_080BDD4C`) goes by index range and
 never unlocks a pack above 47.

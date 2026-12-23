@@ -3,7 +3,7 @@
 F_080DB9BC:
     push	{r4, r5, lr}
     sub	sp, #4
-    ldr	r0, =UnkRam_02019E60
+    ldr	r0, =EndingScreen
     ldrb	r1, [r0, #2]
     add	r4, r0, #0
     cmp	r1, #7
@@ -41,7 +41,7 @@ F_080DB9BC:
 .L_skip_6:
     bl	BgResetOffsets
 .L_skip_5:
-    ldr	r1, =UnkRam_02019E60
+    ldr	r1, =EndingScreen
     ldrb	r0, [r1, #2]
     add	r0, #1
     strb	r0, [r1, #2]
@@ -158,7 +158,7 @@ F_080DB9BC:
     bl	F_080E2634
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =UnkRam_02019E60
+    ldr	r0, =EndingScreen
 .L_skip_10:
     movs	r1, #0
     strb	r1, [r0, #3]

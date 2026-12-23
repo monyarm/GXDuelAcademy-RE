@@ -62,7 +62,7 @@ F_080848FC:
     .word .L_jp_5
     .word .L_jp_6
 .else
-    .word F_080848FC + 0x318
+    .word .L_case_318
     ldr	r4, .L_pool_27
     lsr	r0, r1, #32
     ldr	r4, .L_pool_51
@@ -458,6 +458,7 @@ F_080848FC:
 .L_pool_40:
     .word 0x00100058
 .L_jp:
+.L_case_318:
     ldr	r4, .L_pool_43
     ldr	r1, .L_pool_44
     add	r0, r4, #0

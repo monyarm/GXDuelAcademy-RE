@@ -1,13 +1,13 @@
 #include "global.h"
 #include "structs/ShopState.h"
 
-extern u8 UnkRam_0203B630[];
+extern u8 PackOpening[];
 extern void F_080E58B8(u32, u32);
 extern void UpdateHeadChecksum(void);
 
 void F_080D2678(void) {
     s32 i = 0;
-    u8 *base = UnkRam_0203B630;
+    u8 *base = PackOpening;
     if (i < (s32) * (u16 *)(base + 0x1734)) {
         u16 *count = (u16 *)(base + 0x1734);
         u8 *p = base;

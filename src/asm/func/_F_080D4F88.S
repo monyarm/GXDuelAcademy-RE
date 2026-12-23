@@ -8,7 +8,7 @@ F_080D4F88:
     push	{r5, r6, r7}
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    ldr	r2, =UnkRam_0203B630
+    ldr	r2, =PackOpening
     ldr	r3, =0x000017A4
     add	r1, r2, r3
     ldrb	r1, [r1, #0]

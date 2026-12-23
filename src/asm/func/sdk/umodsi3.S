@@ -29,31 +29,31 @@ __umodsi3:
     bcs	.L_skip_4
     lsl	r1, r1, #1
     lsl	r3, r3, #1
-F_080F261A:
+.L_F_080F261A:
     b	.L_loop_2
 .L_skip_4:
     movs	r2, #0
     cmp	r0, r1
-F_080F2620:
+.L_F_080F2620:
     bcc	.L_skip_5
     sub	r0, r0, r1
 .L_skip_5:
     lsr	r4, r1, #1
     cmp	r0, r4
-    bcc	F_080F2636
+    bcc	.L_F_080F2636
     sub	r0, r0, r4
     mov	ip, r3
     movs	r4, #1
     ror	r3, r4
-F_080F2632:
+.L_F_080F2632:
     orr	r2, r3
     mov	r3, ip
-F_080F2636:
+.L_F_080F2636:
     lsr	r4, r1, #2
     cmp	r0, r4
     bcc	.L_skip_6
     sub	r0, r0, r4
-F_080F263E:
+.L_F_080F263E:
     mov	ip, r3
     movs	r4, #2
     ror	r3, r4
@@ -66,10 +66,10 @@ F_080F263E:
     sub	r0, r0, r4
     mov	ip, r3
     movs	r4, #3
-F_080F2654:
+.L_F_080F2654:
     ror	r3, r4
     orr	r2, r3
-F_080F2658:
+.L_F_080F2658:
     mov	r3, ip
 .L_skip_7:
     mov	ip, r3
@@ -117,5 +117,5 @@ F_080F2658:
     push	{lr}
     bl	__div0
     movs	r0, #0
-F_080F26AA:
+.L_F_080F26AA:
     pop	{pc}

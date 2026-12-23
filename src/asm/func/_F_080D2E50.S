@@ -16,7 +16,7 @@ F_080D2E50:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =UnkRam_0203B630
+    ldr	r2, =PackOpening
     ldr	r3, =0x000017A4
     add	r1, r2, r3
     movs	r0, #1
@@ -100,7 +100,7 @@ F_080D2E50:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r2, =UnkRam_0203B630
+    ldr	r2, =PackOpening
     ldr	r3, =0x000017A4
     add	r1, r2, r3
     movs	r0, #1
@@ -198,7 +198,7 @@ F_080D2E50:
 .L_skip_9:
     bl	F_080B3150
 .L_skip_10:
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     movs	r1, #189
     lsl	r1, r1, #5
     add	r0, r0, r1
@@ -296,7 +296,7 @@ F_080D2E50:
     bl	F_080D50C4
     mov	r0, r8
     bl	F_080B8B58
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     ldr	r1, =0x000017A4
     add	r0, r0, r1
     ldr	r1, [r0, #0]

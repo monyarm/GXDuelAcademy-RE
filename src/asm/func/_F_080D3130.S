@@ -131,7 +131,7 @@ F_080D3130:
     and	r0, r6
     str	r0, [r4, #0]
     bl	F_080B4ED4
-    ldr	r2, =UnkRam_0203B630
+    ldr	r2, =PackOpening
     ldr	r7, =0x000017A4
     add	r2, r2, r7
     ldr	r0, [r2, #0]
@@ -192,7 +192,7 @@ F_080D3130:
     ldr	r1, =~CardListScreen_unk_180C_11_MASK
     and	r0, r1
     str	r0, [r2, #0]
-    ldr	r2, =UnkRam_0203B630
+    ldr	r2, =PackOpening
     ldr	r3, =0x000017A4
     add	r2, r2, r3
     ldr	r0, [r2, #0]
@@ -217,7 +217,7 @@ F_080D3130:
     bls	.L_skip_6
     b	.L_return
 .L_skip_6:
-    ldr	r6, =UnkRam_0203B630
+    ldr	r6, =PackOpening
     ldr	r1, =0x000017A7
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
@@ -502,7 +502,7 @@ F_080D3130:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_19
-    ldr	r2, =UnkRam_0203B630
+    ldr	r2, =PackOpening
     ldr	r7, =0x000017A4
     add	r3, r2, r7
     ldr	r0, [r3, #0]
@@ -525,7 +525,7 @@ F_080D3130:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_21
-    ldr	r2, =UnkRam_0203B630
+    ldr	r2, =PackOpening
     ldr	r1, =0x000017A4
     add	r2, r2, r1
     ldr	r0, [r2, #0]
@@ -578,7 +578,7 @@ F_080D3130:
     and	r0, r1
     str	r0, [r2, #0]
     bl	F_080B88E8
-    ldr	r2, =UnkRam_0203B630
+    ldr	r2, =PackOpening
     ldr	r0, =0x000017A4
     add	r2, r2, r0
     ldr	r0, [r2, #0]

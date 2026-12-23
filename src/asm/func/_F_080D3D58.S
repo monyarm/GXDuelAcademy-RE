@@ -120,7 +120,7 @@ F_080D3D58:
     and	r3, r1
     cmp	r3, #0
     beq	.L_skip_6
-    ldr	r2, =UnkRam_0203B630
+    ldr	r2, =PackOpening
     ldr	r3, =CardListScreen
     movs	r4, #193
     lsl	r4, r4, #5
@@ -151,7 +151,7 @@ F_080D3D58:
     and	r0, r1
     cmp	r0, #0
     beq	.L_loop
-    ldr	r2, =UnkRam_0203B630
+    ldr	r2, =PackOpening
     ldr	r4, =0x000017A4
     add	r2, r2, r4
     movs	r0, #125
@@ -200,7 +200,7 @@ F_080D3D58:
     add	r0, r2, r3
     movs	r3, #0
     strb	r3, [r0, #0]
-    ldr	r1, =UnkRam_0203B630
+    ldr	r1, =PackOpening
     ldr	r0, =0x000017A4
     add	r4, r1, r0
     ldrb	r2, [r4, #0]

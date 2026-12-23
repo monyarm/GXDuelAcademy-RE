@@ -170,7 +170,7 @@ F_080D40A8:
 .L_pool_12:
     .word 0x00000101
 .L_pool_13:
-    .word UnkRam_0203B630
+    .word PackOpening
 .L_pool_14:
     .word 0x000017A4
 .L_pool_15:
@@ -212,7 +212,7 @@ F_080D40A8:
     strb	r0, [r3, #0]
     b	.L_loop
 .L_pool_17:
-    .word UnkRam_0203B630
+    .word PackOpening
 .L_pool_18:
     .word CardListScreen
 .L_pool_19:
@@ -250,7 +250,7 @@ F_080D40A8:
     strb	r1, [r0, #0]
     b	.L_loop
 .L_pool_23:
-    .word UnkRam_0203B630
+    .word PackOpening
 .L_pool_24:
     .word 0x000017A4
 .L_pool_25:
@@ -305,7 +305,7 @@ F_080D40A8:
     bl	PlaySfx
     b	.L_skip_11
 .L_pool_30:
-    .word UnkRam_0203B630
+    .word PackOpening
 .L_pool_31:
     .word 0x000017A4
 .L_pool_32:

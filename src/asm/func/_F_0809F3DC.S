@@ -74,7 +74,7 @@ F_0809F3DC:
     add	r0, r0, r1
     movs	r1, #0
     str	r1, [r0, #0]
-    ldr	r0, =F_080C51C4 + 0x75
+    ldr	r0, =RunPda+1
     bl	F_080E17E0
 .L_skip_3:
     movs	r0, #0

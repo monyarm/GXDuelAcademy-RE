@@ -1,11 +1,11 @@
 #include "global.h"
 
-extern u32 UnkRam_03000D6C;
+extern u32 SongTracks;
 
 void F_080F12C0(u32 a0) {
     u8 *v0;
     s32 v1;
-    v0 = (u8 *)&UnkRam_03000D6C;
+    v0 = (u8 *)&SongTracks;
     v1 = 8;
     do {
         if (BIT(v0[31], 7) != 0 && *(s16 *)(v0 + 14) == a0) v0[31] = v0[31] | 8;

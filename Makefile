@@ -154,12 +154,12 @@ C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/table_17D7A44.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/str_licensed_by_nintendo.s
 C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/table_17EDD44.s
 C_S_FILES += $(CARD_STATS_S) $(CARD_ORDINALS_S) $(CARD_PASSWORD_KEYS_S) $(CARD_SORT_RANK_S) $(GENERATED_ASM_DIR)/c/math_tables.s $(GENERATED_ASM_DIR)/c/toupper_table.s $(GENERATED_ASM_DIR)/c/mask_bit_lists.s $(GENERATED_ASM_DIR)/c/npc_schedules.s
-C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/D_097EF8AC.s $(GENERATED_ASM_DIR)/c/data/rom/D_097FD74C.s $(GENERATED_ASM_DIR)/c/data/rom/rom_152AAA8.s $(GENERATED_ASM_DIR)/c/data/rom/rom_17D6184.s $(GENERATED_ASM_DIR)/c/data/rom/rom_17D633C.s
-C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/D_097D7CD4.s $(GENERATED_ASM_DIR)/c/data/rom/D_097D8054.s $(GENERATED_ASM_DIR)/c/data/rom/D_097D9664.s $(GENERATED_ASM_DIR)/c/data/rom/D_097DFED8.s $(GENERATED_ASM_DIR)/c/data/rom/D_097ED9D4.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F0BB4.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F0D94.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F2D84.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F2F8C.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F4678.s $(GENERATED_ASM_DIR)/c/data/rom/D_097FD654.s $(GENERATED_ASM_DIR)/c/data/rom/L_08008B4A8.s $(GENERATED_ASM_DIR)/c/data/rom/blue_box_set.s $(GENERATED_ASM_DIR)/c/data/rom/clock_day_icons.s $(GENERATED_ASM_DIR)/c/data/rom/color_ramp_153DD54.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_just_a_moment_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_just_a_moment_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_phases_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_phases_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_surrender_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_surrender_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_time_is_up_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_time_is_up_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_a.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_b.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_c.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_d.s $(GENERATED_ASM_DIR)/c/data/rom/location_banner_set.s $(GENERATED_ASM_DIR)/c/data/rom/message_window_set.s $(GENERATED_ASM_DIR)/c/data/rom/palettes_unused_126FD70.s $(GENERATED_ASM_DIR)/c/data/rom/palettes_unused_14F4664.s $(GENERATED_ASM_DIR)/c/data/rom/puzzle_plate_palettes.s $(GENERATED_ASM_DIR)/c/data/rom/puzzle_plate_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/result_banner_images.s $(GENERATED_ASM_DIR)/c/data/rom/result_banner_palettes.s $(GENERATED_ASM_DIR)/c/data/rom/rom_1467B80.s $(GENERATED_ASM_DIR)/c/data/rom/rom_17F0CE8.s $(GENERATED_ASM_DIR)/c/data/rom/room_frame_palette_table.s $(GENERATED_ASM_DIR)/c/data/rom/room_frame_tiles_table.s $(GENERATED_ASM_DIR)/c/data/rom/skip_arrows_ptrs.s $(GENERATED_ASM_DIR)/c/data/rom/table_17F37EC.s $(GENERATED_ASM_DIR)/c/data/rom/tile_grid_unused.s
+C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/deck_screen_records.s $(GENERATED_ASM_DIR)/c/data/rom/lesson_titles.s $(GENERATED_ASM_DIR)/c/data/rom/rom_152AAA8.s $(GENERATED_ASM_DIR)/c/data/rom/rom_17D6184.s $(GENERATED_ASM_DIR)/c/data/rom/rom_17D633C.s
+C_S_FILES +=        $(GENERATED_ASM_DIR)/c/data/rom/D_097F2D84.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F2F8C.s   $(GENERATED_ASM_DIR)/c/data/rom/L_08008B4A8.s $(GENERATED_ASM_DIR)/c/data/rom/blue_box_set.s $(GENERATED_ASM_DIR)/c/data/rom/clock_day_icons.s $(GENERATED_ASM_DIR)/c/data/rom/color_ramp_153DD54.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_just_a_moment_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_just_a_moment_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_phases_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_phases_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_surrender_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_surrender_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_time_is_up_layouts.s $(GENERATED_ASM_DIR)/c/data/rom/duel_text_time_is_up_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_a.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_b.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_c.s $(GENERATED_ASM_DIR)/c/data/rom/island_map_sprites_d.s $(GENERATED_ASM_DIR)/c/data/rom/location_banner_set.s $(GENERATED_ASM_DIR)/c/data/rom/message_window_set.s $(GENERATED_ASM_DIR)/c/data/rom/palettes_unused_126FD70.s $(GENERATED_ASM_DIR)/c/data/rom/palettes_unused_14F4664.s $(GENERATED_ASM_DIR)/c/data/rom/puzzle_plate_palettes.s $(GENERATED_ASM_DIR)/c/data/rom/puzzle_plate_tiles.s $(GENERATED_ASM_DIR)/c/data/rom/result_banner_images.s $(GENERATED_ASM_DIR)/c/data/rom/result_banner_palettes.s $(GENERATED_ASM_DIR)/c/data/rom/rom_1467B80.s $(GENERATED_ASM_DIR)/c/data/rom/rom_17F0CE8.s $(GENERATED_ASM_DIR)/c/data/rom/room_frame_palette_table.s $(GENERATED_ASM_DIR)/c/data/rom/room_frame_tiles_table.s $(GENERATED_ASM_DIR)/c/data/rom/skip_arrows_ptrs.s  $(GENERATED_ASM_DIR)/c/data/rom/tile_grid_unused.s
 C_S_FILES += $(addprefix $(GENERATED_ASM_DIR)/c/,$(addsuffix .s,island_areas pda_mails sfx_direct field_stamps help_texts_table calendar_tables credits_tables demo_duels_tables debug_menu_tables starter_decks starter_deck_table))
 C_S_FILES += $(PACK_DATA_S) $(PACK_ART_S) $(SHOP_OFFSETS_S) $(DUELIST_ART_S)
 C_S_FILES += $(DECKS_S) $(DECKS_STORY_S) $(DECKS_STORY2_S)
-C_S_FILES += $(GENERATED_ASM_DIR)/c/data/rom/D_097D7B18.s $(GENERATED_ASM_DIR)/c/data/rom/D_097D948C.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F337C.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F34D8.s $(GENERATED_ASM_DIR)/c/data/rom/D_097F3ABC.s $(GENERATED_ASM_DIR)/c/data/rom/room_interaction_texts.s $(GENERATED_ASM_DIR)/c/data/rom/rank_titles.s $(GENERATED_ASM_DIR)/c/data/rom/table_17F322C.s $(GENERATED_ASM_DIR)/c/data/rom/tribute_prompts.s
+C_S_FILES +=        $(GENERATED_ASM_DIR)/c/data/rom/table_17F322C.s 
 # The game code matches old_agbcc.  A file whose first line is `// compiler: agbcc` (the sound
 # library) is built with pret's newer agbcc, `// compiler: agbcc_arm` with its ARM-mode build
 # (its output gets `.arm`: the object wrapper is Thumb).  A `// flags: ...` line among the first
@@ -950,10 +950,10 @@ $(STAMP_DIR)/format_effect_event_names.stamp: tools/format_effect_event_names.py
 	python3 tools/format_effect_event_names.py
 	@touch $@
 
-# Deck-screen records embedded in D_097EF8AC (tools/format_deck_screens.py)
+# Deck-screen records (tools/format_deck_screens.py)
 # from src/data/deck_screens.json.
-$(GENERATED_ASM_DIR)/c_src/data/rom/D_097EF8AC.c: $(DATA_DIR)/deck_screens.json tools/format_deck_screens.py
-$(GENERATED_ASM_DIR)/c_src/data/rom/D_097FD74C.c: $(DATA_DIR)/lesson_titles.json tools/format_lessons.py
+$(GENERATED_ASM_DIR)/c_src/data/rom/deck_screen_records.c: $(DATA_DIR)/deck_screens.json tools/format_deck_screens.py
+$(GENERATED_ASM_DIR)/c_src/data/rom/lesson_titles.c: $(DATA_DIR)/lesson_titles.json tools/format_lessons.py
 
 # Event scripts: src/data/events/*.evt (tools/export_events.py), compiled by
 # tools/format_events.py; opcode names in src/data/event_opcodes.jsonc.
@@ -1070,7 +1070,8 @@ ROM_PREREQS = $(ASM_FILES) $(PREPROCESSED_ASM_FILES) $(PREPROCESSED_ASM_SYM) $(B
 
 # The ROM is the objects src/linker.ld lists, in that order: tmp/obj/<path>.o is
 # assembled from src/asm/<path>.S (preprocessed), tmp/generated/<path>.S or, for C,
-# tmp/generated/c/<path>.s, through a wrapper that adds const.inc, the .rom section and
+# tmp/generated/c/<path>.s, through a wrapper that marks the functions of src/asm/func as such
+# (so that their address in a C table gets its Thumb bit), adds const.inc, the .rom section and
 # Thumb state (a source changes state itself where it needs to).  Every label an object
 # defines is made global so the others can refer to it.
 # The generated run fragments (gxda.ldruns) are written by their generators' stamps.
@@ -1086,7 +1087,9 @@ define ASSEMBLE_OBJECT
 	if [ "$*" = const_symbols ] || [ "$*" = c/const_symbols ]; then inc='.include "struct_offsets.inc"\n'; \
 	elif [ -n "$$src" ]; then for s in $$(grep -ohE '\b[A-Z][A-Za-z0-9]*_' "$$src" | sort -u); do \
 		[ -f $(GENERATED_ASM_DIR)/struct_offsets/$${s%_}.inc ] && inc="$$inc.include \"struct_offsets/$${s%_}.inc\"\n"; done; fi; \
-	printf ".include \"const.inc\"\n$$inc.section .rom, \"a\"\n.thumb\n.include \"%s\"\n" "$(1)" > $(@:.o=.wrap.S)
+	types=$$(case "$*" in func/*) grep -ohE '^[A-Z][A-Za-z0-9_]*:' "$$src" | grep -vE '^[LD]_' | \
+		sed 's/^\(.*\):$$/.type \1, %%function\\n/' | tr -d '\n';; esac); \
+	printf ".include \"const.inc\"\n$$inc.section .rom, \"a\"\n.thumb\n.include \"%s\"\n$$types" "$(1)" > $(@:.o=.wrap.S)
 	$(AS) $(2) $(ROM_AS_FLAGS) --MD $(@:.o=.d) $(@:.o=.wrap.S) -o $@
 	@# GAS also lists the bare .file name: a missing file with an empty rule counts as remade on
 	@# every run (it rebuilt every object every time), so it is dropped

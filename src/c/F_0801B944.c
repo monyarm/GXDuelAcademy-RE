@@ -7,7 +7,7 @@
 void F_0801B944(void) {
     BattleState.step = 6;
     BattleState.substep = 0;
-    DUEL_FIELD->select.unk_20_15 = 6;
-    DUEL_FIELD->select.unk_20_23 = 0;
+    DUEL_FIELD->select.phase_step = 6;
+    DUEL_FIELD->select.phase_substep = 0;
     ActionQueue.running = 0;
 }

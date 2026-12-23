@@ -19,7 +19,7 @@ F_080D1B98:
     lsl	r2, r2, #17
     add	r2, r2, r0
     mov	r9, r2
-    ldr	r4, =UnkRam_0203B630
+    ldr	r4, =PackOpening
     lsl	r0, r5, #2
     add	r0, r0, r5
     lsl	r2, r0, #2
@@ -30,7 +30,7 @@ F_080D1B98:
     lsl	r0, r0, #26
     cmp	r0, #0
     blt	.L_skip
-    ldr	r0, =UnkRam_0203CDE0 - UnkRam_0203B630
+    ldr	r0, =UnkRam_0203CDE0 - PackOpening
     add	r4, r4, r0
     add	r4, r2, r4
     lsl	r1, r1, #16

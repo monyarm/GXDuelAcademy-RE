@@ -7,7 +7,7 @@ F_080D1F54:
     mov	r5, r8
     push	{r5, r6, r7}
     movs	r7, #1
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     movs	r1, #189
     lsl	r1, r1, #5
     add	r0, r0, r1
@@ -76,7 +76,7 @@ F_080D1F54:
     sub	r0, #72
     ldrh	r1, [r1, #0]
     and	r0, r1
-    ldr	r4, =UnkRam_0203B630
+    ldr	r4, =PackOpening
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r1, =0x000017A7
@@ -99,7 +99,7 @@ F_080D1F54:
     add	r2, r4, r1
     movs	r1, #0
     strb	r0, [r2, #0]
-    ldr	r3, =UnkRam_0203CDD2 - UnkRam_0203B630
+    ldr	r3, =UnkRam_0203CDD2 - PackOpening
     add	r0, r4, r3
     strh	r1, [r0, #0]
     ldrb	r2, [r2, #0]
@@ -121,7 +121,7 @@ F_080D1F54:
     movs	r0, #80
     strh	r0, [r1, #0]
 .L_skip_7:
-    ldr	r2, =UnkRam_0203B630
+    ldr	r2, =PackOpening
     ldr	r0, =0x000017A7
     add	r3, r2, r0
     movs	r0, #1
@@ -221,7 +221,7 @@ F_080D1F54:
     add	r1, #2
     movs	r0, #220
     strh	r0, [r1, #0]
-    ldr	r4, =UnkRam_0203B630
+    ldr	r4, =PackOpening
     movs	r3, #189
     lsl	r3, r3, #5
     add	r0, r4, r3
@@ -354,7 +354,7 @@ F_080D1F54:
     ldrh	r5, [r0, #0]
     cmp	r5, #5
     bne	.L_skip_18
-    ldr	r1, =UnkRam_0203CD66 - UnkRam_0203B630
+    ldr	r1, =UnkRam_0203CD66 - PackOpening
     add	r0, r4, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #5
@@ -368,7 +368,7 @@ F_080D1F54:
     movs	r5, #0
 .L_skip_18:
     movs	r6, #4
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     ldr	r2, =0x0000173C
     add	r1, r0, r2
 .L_loop_2:
@@ -382,10 +382,10 @@ F_080D1F54:
     add	r0, r4, r3
     movs	r1, #0
     strh	r1, [r0, #0]
-    ldr	r0, =UnkRam_0203CDD2 - UnkRam_0203B630
+    ldr	r0, =UnkRam_0203CDD2 - PackOpening
     add	r1, r4, r0
     ldrh	r6, [r1, #0]
-    ldr	r2, =UnkRam_0203CD64 - UnkRam_0203B630
+    ldr	r2, =UnkRam_0203CD64 - PackOpening
     add	r0, r4, r2
     ldrh	r0, [r0, #0]
     cmp	r6, r0
@@ -439,7 +439,7 @@ F_080D1F54:
     movs	r2, #1
     bl	ObjAnimeSetAnim
 .L_skip_23:
-    ldr	r0, =UnkRam_0203CD66 - UnkRam_0203B630
+    ldr	r0, =UnkRam_0203CD66 - PackOpening
     add	r0, r9
     strh	r5, [r0, #0]
     movs	r0, #1
@@ -476,14 +476,14 @@ F_080D1F54:
     cmp	r6, r0
     blt	.L_loop_3
 .L_skip_20:
-    ldr	r4, =UnkRam_0203B630
+    ldr	r4, =PackOpening
     ldr	r2, =0x00001734
     add	r0, r4, r2
     ldrh	r1, [r0, #0]
-    ldr	r3, =UnkRam_0203CDD2 - UnkRam_0203B630
+    ldr	r3, =UnkRam_0203CDD2 - PackOpening
     add	r0, r4, r3
     strh	r1, [r0, #0]
-    ldr	r0, =UnkRam_0203CD66 - UnkRam_0203B630
+    ldr	r0, =UnkRam_0203CD66 - PackOpening
     add	r5, r4, r0
     movs	r0, #5
     strh	r0, [r5, #0]
@@ -525,7 +525,7 @@ F_080D1F54:
     bls	.L_skip_25
     movs	r0, #0
     strh	r0, [r5, #0]
-    ldr	r2, =UnkRam_0203CDD2 - UnkRam_0203B630
+    ldr	r2, =UnkRam_0203CDD2 - PackOpening
     add	r1, r4, r2
     ldrh	r0, [r1, #0]
     add	r0, #1
@@ -585,7 +585,7 @@ F_080D1F54:
     sub	r1, r1, r0
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r2, =UnkRam_0203CD66 - UnkRam_0203B630
+    ldr	r2, =UnkRam_0203CD66 - PackOpening
     add	r0, r4, r2
     ldrh	r2, [r0, #0]
     movs	r0, #14

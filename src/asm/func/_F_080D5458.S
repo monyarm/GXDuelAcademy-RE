@@ -14,7 +14,7 @@ F_080D5458:
     movs	r1, #10
     bl	F_080AE0C0
     bl	F_080D4788
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     ldr	r2, =0x000017A4
     add	r0, r0, r2
     ldr	r0, [r0, #0]
@@ -43,7 +43,7 @@ F_080D5458:
     bl	F_080B8AA4
     b	.L_case_4
 .L_case:
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     ldr	r3, =0x000017A4
     add	r0, r0, r3
     movs	r4, #1
@@ -87,7 +87,7 @@ F_080D5458:
     bl	F_080B6710
 .L_case_4:
     movs	r2, #0
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     ldr	r1, =0x000017A4
     add	r0, r0, r1
     ldr	r0, [r0, #0]

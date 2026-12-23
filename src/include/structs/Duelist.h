@@ -45,7 +45,7 @@ struct Duelist
     u8 unk_2AA4_3:1; /* set by action 50 */
     /* summons the player may not make this turn and in their next turn, which replaces the first at
        the turn's start (_F_0801D4F4): 7 for Scapegoat and Stray Lambs, 5 for Non Aggression Area */
-    u32 summon_limits:3;
+    u16 summon_limits:3;
     u16 next_summon_limits:3 __attribute__((packed));
     u8 unk_2AA5_2:1;
     u8 has_normal_summoned:1;  /* this turn */

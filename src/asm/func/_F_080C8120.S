@@ -3,7 +3,7 @@
 F_080C8120:
     push	{r4, r5, r6, r7, lr}
     bl	F_080C6EF8
-    ldr	r0, =UnkRam_02019D70
+    ldr	r0, =CardTrade
     ldrb	r0, [r0, #1]
     cmp	r0, #6
     bls	.L_skip_15
@@ -33,7 +33,7 @@ F_080C8120:
     b	.L_skip_17
     .ltorg
 .L_case_2:
-    ldr	r3, =UnkRam_02019D70
+    ldr	r3, =CardTrade
     ldrh	r2, [r3, #8]
     lsr	r1, r2, #4
     lsl	r1, r1, #24
@@ -78,7 +78,7 @@ F_080C8120:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_20
-    ldr	r2, =UnkRam_02019D70
+    ldr	r2, =CardTrade
     ldrh	r0, [r2, #6]
     add	r0, #1
     strh	r0, [r2, #6]
@@ -120,7 +120,7 @@ F_080C8120:
     ldr	r1, =0x0000082E
     add	r0, r0, r1
     strh	r2, [r0, #0]
-    ldr	r0, =UnkRam_02019D70
+    ldr	r0, =CardTrade
     strh	r2, [r0, #6]
     ldrb	r1, [r0, #1]
     add	r1, #1
@@ -164,7 +164,7 @@ F_080C8120:
 .endif
     beq	.L_skip_24
 .L_skip_23:
-    ldr	r1, =UnkRam_02019D70
+    ldr	r1, =CardTrade
     movs	r0, #2
 .ifdef REGION_JP
     ldrb	r2, [r1, #8]
@@ -177,7 +177,7 @@ F_080C8120:
     b	.L_skip_16
     .ltorg
 .L_skip_24:
-    ldr	r0, =UnkRam_02019D70
+    ldr	r0, =CardTrade
     ldrh	r1, [r0, #6]
     add	r1, #1
     strh	r1, [r0, #6]
@@ -315,7 +315,7 @@ F_080C8120:
     cmp	r0, #0
     beq	.L_skip_30
 .L_skip_29:
-    ldr	r1, =UnkRam_02019D70
+    ldr	r1, =CardTrade
     movs	r0, #2
     ldrb	r2, [r1, #8]
     orr	r0, r2
@@ -324,7 +324,7 @@ F_080C8120:
     .ltorg
 .endif
 .L_skip_30:
-    ldr	r4, =UnkRam_02019D70
+    ldr	r4, =CardTrade
     ldrh	r0, [r4, #2]
     ldr	r3, =0x0000082C
     add	r1, r2, r3
@@ -336,7 +336,7 @@ F_080C8120:
     b	.L_skip_17
     .ltorg
 .L_case_6:
-    ldr	r5, =UnkRam_02019D70
+    ldr	r5, =CardTrade
     ldrh	r0, [r5, #2]
     ldr	r1, =SysState
     movs	r2, #224
@@ -391,7 +391,7 @@ F_080C8120:
     b	.L_skip_22
     .ltorg
 .L_case_7:
-    ldr	r4, =UnkRam_02019D70
+    ldr	r4, =CardTrade
     ldrh	r0, [r4, #2]
     ldr	r1, =SysState
     movs	r3, #224

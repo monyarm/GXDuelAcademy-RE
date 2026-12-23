@@ -11,12 +11,12 @@ F_080C7AA4:
     mov	r9, r0
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =UnkRam_02019D70
+    ldr	r0, =CardTrade
     ldrh	r0, [r0, #4]
     b	.L_skip_2
     .ltorg
 .L_skip:
-    ldr	r0, =UnkRam_02019D70
+    ldr	r0, =CardTrade
     ldrh	r0, [r0, #2]
 .L_skip_2:
     mov	sl, r0
@@ -234,7 +234,7 @@ F_080C7AA4:
     ldr	r0, =VRAM + 0x5A00
     movs	r1, #0
     bl	CopyTextToBg
-    ldr	r2, =UnkRam_02019D70
+    ldr	r2, =CardTrade
     movs	r1, #5
     neg	r1, r1
     ldrb	r5, [r2, #8]

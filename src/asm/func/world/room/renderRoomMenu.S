@@ -76,7 +76,7 @@ RenderRoomMenu:
     add	r1, r2, r1
     ldrb	r0, [r1, #0]
     lsl	r2, r2, #4
-    ldr	r1, =D_097EDACC
+    ldr	r1, =room_menu_texts
     add	r2, r2, r1
     movs	r1, #120
     str	r1, [sp, #0]

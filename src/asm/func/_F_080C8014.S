@@ -2,7 +2,7 @@
 .thumb
 F_080C8014:
     push	{r4, lr}
-    ldr	r4, =UnkRam_02019D70
+    ldr	r4, =CardTrade
     ldrb	r0, [r4, #1]
     cmp	r0, #1
     beq	.L_skip

@@ -38,21 +38,21 @@ void F_08025664(s32);
 
 s32 F_08005640(void) {
     s32 i;
-    switch (SysState.unk_228_18) {
+    switch (SysState.duel_substep) {
         case 0:
             SysState.unk_20C = 0;
             if (SysState.duel == DUEL_TITAN_SHADOW_DUEL) {
-                SysState.unk_228_18 = 100;
+                SysState.duel_substep = 100;
                 return 0;
             }
             break;
         case 100:
-            if (F_080B0314(1)) SysState.unk_228_18++;
+            if (F_080B0314(1)) SysState.duel_substep++;
             return 0;
         case 101:
             if (F_080B07A4()) {
                 SysState.unk_20C = F_080ABAB0();
-                SysState.unk_228_18 = 1;
+                SysState.duel_substep = 1;
             }
             return 0;
     }

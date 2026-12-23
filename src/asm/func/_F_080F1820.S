@@ -20,7 +20,7 @@ F_080F1820:
     strh	r0, [r2, #0]
     movs	r1, #129
     and	r0, r1
-F_080F1846:
+.L_F_080F1846:
     cmp	r0, #0
     beq	.L_skip
     add	r5, r2, #0
@@ -60,13 +60,13 @@ F_080F1846:
     cmp	r4, #0
     bge	.L_loop_2
     ldr	r3, =0x00000381
-F_080F189E:
+.L_F_080F189E:
     add	r0, r6, r3
     strb	r7, [r0, #0]
-F_080F18A2:
+.L_F_080F18A2:
     movs	r0, #217
     lsl	r0, r0, #2
-F_080F18A6:
+.L_F_080F18A6:
     add	r2, r6, r0
     ldrh	r1, [r2, #0]
     ldr	r0, =0x0000DFFF

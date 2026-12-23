@@ -10,6 +10,7 @@ extern struct
 {
     u8 unk_0[36];
     s16 result; /* of the last question or random number, for the switch command */
+    s16 frames_left;
 } UnkRam_03002EC0;
 
 /* goes on with another script (its number) after this command */

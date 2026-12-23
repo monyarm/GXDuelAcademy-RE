@@ -2,7 +2,7 @@
 .thumb
 F_080D16F0:
     push	{r4, r5, lr}
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     ldr	r1, =0x00001814
     bl	FastClearMemory
     ldr	r0, =ShopState

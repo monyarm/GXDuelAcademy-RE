@@ -15,7 +15,7 @@ F_080F13E8:
     lsl	r0, r1, #2
     add	r0, r0, r1
     lsl	r0, r0, #3
-    ldr	r1, =UnkRam_03000E0C
+    ldr	r1, =SongTracks + 0xA0
     add	r2, r0, r1
     cmp	r3, #0
     bge	.L_skip_2

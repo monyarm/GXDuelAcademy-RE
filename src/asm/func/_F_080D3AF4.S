@@ -2,7 +2,7 @@
 .thumb
 F_080D3AF4:
     push	{r4, lr}
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     ldr	r1, =0x000017AC
     add	r4, r0, r1
     ldrb	r0, [r4, #0]
@@ -71,7 +71,7 @@ F_080D3AF4:
     and	r0, r1
     cmp	r0, #0
     bne	.L_return
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     ldr	r1, =0x000017AC
     add	r0, r0, r1
     movs	r1, #4

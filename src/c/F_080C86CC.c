@@ -1,7 +1,7 @@
 #include "global.h"
 
-extern u32 UnkRam_02019D70;
+extern u32 CardTrade;
 
 void F_080C86CC(void) {
-    FastClearMemory(&UnkRam_02019D70, 56);
+    FastClearMemory(&CardTrade, 56);
 }

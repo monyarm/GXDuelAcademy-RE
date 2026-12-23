@@ -2,7 +2,7 @@
 .thumb
 F_080DB540:
     push	{r4, r5, r6, r7, lr}
-    ldr	r5, =UnkRam_02019E60
+    ldr	r5, =EndingScreen
     ldrb	r0, [r5, #3]
     cmp	r0, #1
     beq	.L_skip

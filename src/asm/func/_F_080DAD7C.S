@@ -5,7 +5,7 @@ F_080DAD7C:
     mov	r7, r8
     push	{r7}
     ldr	r2, =credits_roll1
-    ldr	r1, =UnkRam_02019E60
+    ldr	r1, =EndingScreen
     ldrb	r3, [r1, #4]
     lsl	r0, r3, #2
     add	r0, r0, r2
@@ -72,7 +72,7 @@ F_080DAD7C:
     movs	r0, #30
     movs	r1, #2
     bl	InitTextCanvas
-    ldr	r6, =UnkRam_02019E60
+    ldr	r6, =EndingScreen
     ldrb	r3, [r6, #10]
     lsl	r0, r3, #2
     add	r0, r0, r7

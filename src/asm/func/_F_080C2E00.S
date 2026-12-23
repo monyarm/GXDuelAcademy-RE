@@ -90,7 +90,7 @@ F_080C2E00:
     movs	r2, #7
     add	r3, sp, #8
     bl	DrawText
-    ldr	r6, =D_097F337C
+    ldr	r6, =period_icons
     add	r0, r7, #0
     movs	r1, #3
     bl	__umodsi3

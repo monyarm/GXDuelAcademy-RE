@@ -1,0 +1,24 @@
+#include "global.h"
+#include "structs/TextState.h"
+#include "game/duel.h"
+#include "structs/BattleState.h"
+#include "structs/DuelField.h"
+
+void QueueAction(u32 action);
+
+typedef u16 (*BattlePhaseStep)(u32 player);
+
+extern const BattlePhaseStep battle_phase_steps[];
+
+s32 F_08063D04(u32 player) {
+    if (battle_phase_steps[DUEL_FIELD->select.phase_step] != NULL) {
+        if (battle_phase_steps[DUEL_FIELD->select.phase_step](player)) {
+            DUEL_FIELD->select.phase_substep = 0;
+            DUEL_FIELD->select.phase_step++;
+            if (BattleState.ended && DUEL_FIELD->select.phase_step <= 6u) DUEL_FIELD->select.phase_step = 7;
+        }
+        return 0;
+    }
+    QueueAction(DUEL_FIELD->select.turn_player ? PLAYER_ACTION(1, 25) : 25);
+    return 1;
+}

@@ -6,7 +6,7 @@ F_080DA8FC:
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r0, =UnkRam_02019E60
+    ldr	r0, =EndingScreen
     ldrb	r1, [r0, #3]
     add	r5, r0, #0
     cmp	r1, #4
@@ -65,7 +65,7 @@ F_080DA8FC:
     movs	r1, #2
     movs	r2, #6
     bl	DrawText
-    ldr	r4, =UnkRam_02019E60
+    ldr	r4, =EndingScreen
     ldrb	r1, [r4, #10]
     lsl	r0, r1, #4
     sub	r0, r0, r1

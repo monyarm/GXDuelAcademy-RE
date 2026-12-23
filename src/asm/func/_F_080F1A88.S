@@ -4,11 +4,11 @@ F_080F1A88:
     push	{r4, r5, lr}
     add	r4, r0, #0
     movs	r3, #7
-    ldr	r0, =UnkRam_03000D6C
-F_080F1A90:
+    ldr	r0, =SongTracks
+.L_F_080F1A90:
     movs	r1, #140
     lsl	r1, r1, #1
-F_080F1A94:
+.L_F_080F1A94:
     add	r2, r0, r1
     movs	r5, #128
     ldrb	r1, [r2, #31]

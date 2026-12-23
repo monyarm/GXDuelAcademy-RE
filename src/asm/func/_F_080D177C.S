@@ -10,7 +10,7 @@ F_080D177C:
     bl	F_080E2634
     cmp	r0, #0
     beq	.L_skip
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     ldr	r1, =0x000017AD
     add	r0, r0, r1
     ldrb	r0, [r0, #0]

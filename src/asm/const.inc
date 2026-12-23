@@ -85,7 +85,7 @@
 .equ UnkRam_0200A240, 0x0200A240
 .equ UnkRam_02019D50, 0x02019D50
 .equ UnkRam_02019D54, 0x02019D54
-.equ UnkRam_02019D70, 0x02019D70
+.equ CardTrade, 0x02019D70
 .equ UnkRam_02019D80, 0x02019D80
 .equ UnkRam_02019D94, 0x02019D94
 .equ UnkRam_02019DA8, 0x02019DA8
@@ -94,7 +94,7 @@
 .equ UnkRam_02019E32, 0x02019E32
 .equ UnkRam_02019E34, 0x02019E34
 .equ UnkRam_02019E48, 0x02019E48
-.equ UnkRam_02019E60, 0x02019E60
+.equ EndingScreen, 0x02019E60
 .equ UnkRam_02019E71, 0x02019E71
 .equ UnkRam_02019EB8, 0x02019EB8
 .equ UnkRam_02019ECC, 0x02019ECC
@@ -195,7 +195,7 @@
 .equ UnkRam_0203B5B3, 0x0203B5B3
 .equ UnkRam_0203B5B8, 0x0203B5B8
 .equ UnkRam_0203B610, 0x0203B610
-.equ UnkRam_0203B630, 0x0203B630
+.equ PackOpening, 0x0203B630
 .equ PdaRecordScreen, 0x0203B710
 .equ UnkRam_0203CD64, 0x0203CD64
 .equ UnkRam_0203CD66, 0x0203CD66
@@ -226,7 +226,7 @@
 .equ UnkRam_030006A2, 0x030006A2
 .equ UnkRam_030006A6, 0x030006A6
 .equ MixerCode, 0x030006C8    @ MixSound runs here
-.equ UnkRam_03000D6C, 0x03000D6C
+.equ SongTracks, 0x03000D6C
 .equ UnkRam_03000E0C, 0x03000E0C
 .equ UnkRam_03000E84, 0x03000E84
 .equ MixerVoices, 0x03000EE8    @ 12 struct MixerVoice

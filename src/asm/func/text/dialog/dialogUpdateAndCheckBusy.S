@@ -18,7 +18,7 @@ DialogUpdateAndCheckBusy:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r2, =D_097F0D98
+    ldr	r2, =dialogue_steps
     movs	r1, #20
     ldrsh	r0, [r4, r1]
     lsl	r0, r0, #2

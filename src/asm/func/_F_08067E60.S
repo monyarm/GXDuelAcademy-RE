@@ -13,7 +13,7 @@ F_08067E60:
     add	r6, r1, #0
     cmp	r0, #12
     bls	.L_skip
-    bl	F_08068C8C
+    bl	.L_F_08068C8C
 .L_skip:
     lsl	r0, r0, #2
     ldr	r1, =.L_jumptable
@@ -27,14 +27,14 @@ F_08067E60:
     .word .L_case_2
     .word .L_case_3
     .word .L_case_4
-    .word F_08068C8C, F_08068C8C, F_08068C8C, F_08068C8C, F_08068C8C, F_08068C8C, F_08067E60 + 0xC94, F_08067E60 + 0xD38, F_08067E60 + 0xD70
+    .word .L_case_e2c, .L_case_e2c, .L_case_e2c, .L_case_e2c, .L_case_e2c, .L_case_e2c, .L_case_c94, .L_case_d38, .L_case_d70
 .L_case:
     movs	r0, #2
     ldrb	r1, [r6, #0]
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    bl	F_0806931E
+    bl	.L_F_0806931E
 .L_skip_2:
     lsl	r2, r7, #1
     add	r0, r2, r7
@@ -133,7 +133,7 @@ F_08067E60:
     bhi	.L_skip_11
     movs	r0, #5
     strb	r0, [r6, #10]
-    bl	F_0806931E
+    bl	.L_F_0806931E
 .L_skip_11:
     mov	r0, r8
     mul	r0, r4
@@ -143,7 +143,7 @@ F_08067E60:
     bhi	.L_skip_12
     movs	r0, #5
     strb	r0, [r6, #10]
-    bl	F_0806931E
+    bl	.L_F_0806931E
 .L_skip_10:
     ldr	r1, [r5, #0]
     ldrh	r3, [r6, #2]
@@ -163,7 +163,7 @@ F_08067E60:
     bhi	.L_skip_12
     movs	r0, #5
     strb	r0, [r6, #10]
-    bl	F_0806931E
+    bl	.L_F_0806931E
 .L_skip_5:
     lsr	r1, r4, #24
     add	r0, r7, #0
@@ -188,7 +188,7 @@ F_08067E60:
     bhi	.L_skip_12
     movs	r0, #5
     strb	r0, [r6, #10]
-    bl	F_0806931E
+    bl	.L_F_0806931E
 .L_skip_9:
     ldr	r0, =BattleState
     ldr	r1, [r0, #0]
@@ -224,7 +224,7 @@ F_08067E60:
     bhi	.L_skip_12
     movs	r0, #5
     strb	r0, [r6, #10]
-    bl	F_0806931E
+    bl	.L_F_0806931E
     .ltorg
 .L_skip_12:
     ldr	r1, =BattleState
@@ -500,7 +500,7 @@ F_08067E60:
     ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
-    bl	F_0806928C
+    bl	.L_F_0806928C
     .ltorg
 .L_case_2:
     movs	r0, #1
@@ -607,7 +607,7 @@ F_08067E60:
     ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
-    bl	F_0806928C
+    bl	.L_F_0806928C
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
@@ -706,7 +706,7 @@ F_08067E60:
 .L_skip_39:
     movs	r0, #5
     strb	r0, [r6, #10]
-    bl	F_0806931E
+    bl	.L_F_0806931E
 .L_skip_38:
     ldr	r0, =BattleState
     ldrh	r0, [r0, #2]
@@ -751,7 +751,7 @@ F_08067E60:
     bhi	.L_skip_42
     movs	r0, #5
     strb	r0, [r6, #10]
-    bl	F_0806931E
+    bl	.L_F_0806931E
 .L_skip_42:
     mov	r0, r9
     mul	r0, r7
@@ -763,7 +763,7 @@ F_08067E60:
 .L_skip_43:
     movs	r0, #5
     strb	r0, [r6, #10]
-    bl	F_0806931E
+    bl	.L_F_0806931E
 .L_skip_41:
     mov	r0, r8
     ldr	r1, [r0, #0]
@@ -787,7 +787,7 @@ F_08067E60:
 .L_skip_44:
     movs	r0, #5
     strb	r0, [r6, #10]
-    bl	F_0806931E
+    bl	.L_F_0806931E
 .L_skip_37:
     movs	r5, #1
     sub	r5, r5, r7
@@ -818,7 +818,7 @@ F_08067E60:
 .L_skip_45:
     movs	r0, #5
     strb	r0, [r6, #10]
-    bl	F_0806931E
+    bl	.L_F_0806931E
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_33:
@@ -841,7 +841,7 @@ F_08067E60:
     bhi	.L_skip_46
     movs	r0, #5
     strb	r0, [r6, #10]
-    bl	F_0806931E
+    bl	.L_F_0806931E
     .ltorg
 .L_loop_2:
     add	r0, r7, #0
@@ -1298,7 +1298,7 @@ F_08067E60:
     ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
-    bl	F_0806928C
+    bl	.L_F_0806928C
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
@@ -1467,8 +1467,9 @@ F_08067E60:
     ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
-    b	F_0806928C
+    b	.L_F_0806928C
     .ltorg
+.L_case_c94:
     cmp	r7, #0
     beq	.L_skip_80
     add	r4, sp, #16
@@ -1534,8 +1535,9 @@ F_08067E60:
     ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
-    b	F_0806928C
+    b	.L_F_0806928C
     .ltorg
+.L_case_d38:
     ldr	r1, =UnkRam_02020630
     movs	r7, #179
     lsl	r7, r7, #3
@@ -1558,6 +1560,7 @@ F_08067E60:
     strb	r0, [r6, #11]
     .hword 0xE366   @ b.n	0x806928e
     .ltorg
+.L_case_d70:
     ldr	r0, =PromptState
     ldr	r4, =PromptState_answer
     add	r0, r0, r4
@@ -1639,5 +1642,833 @@ F_08067E60:
 .L_skip_85:
     ldr	r1, =BattleState
     movs	r0, #2
-    b	F_0806928C
+    b	.L_F_0806928C
+    .ltorg
+.L_F_08068C8C:
+.L_case_e2c:
+    bl	CleanupCardActions
+    ldr	r3, =card_number_to_id
+    ldr	r4, =Duelist
+    mov	sl, r4
+    ldr	r5, =BattleState
+    ldr	r0, [r5, #0]
+    lsl	r4, r0, #11
+    lsr	r1, r4, #24
+    movs	r0, #127
+    mov	r9, r0
+    and	r0, r1
+    lsl	r1, r0, #2
+    add	r1, r1, r0
+    lsl	r1, r1, #4
+    lsr	r2, r4, #24
+    movs	r0, #128
+    mov	r8, r0
+    and	r0, r2
+    lsl	r0, r0, #16
+    lsr	r0, r0, #23
+    ldr	r6, =DUELIST_SIZE
+    mul	r0, r6
+    add	r1, r1, r0
+    add	r1, sl
+    ldrh	r1, [r1, #36]
+    lsl	r0, r1, #17
+    lsr	r0, r0, #16
+    add	r0, r0, r3
+    ldrh	r1, [r0, #0]
+    ldr	r0, =CARD_MYSTICAL_BEAST_SERKET
+    cmp	r1, r0
+    bne	.L_8c8c_skip
+    b	.L_8c8c_skip_2
+.L_8c8c_skip:
+    cmp	r1, r0
+    bgt	.L_8c8c_skip_3
+    sub	r0, #211
+    cmp	r1, r0
+    beq	.L_8c8c_skip_4
+    cmp	r1, r0
+    bgt	.L_8c8c_skip_5
+    ldr	r0, =CARD_DIMENSIONAL_WARRIOR
+    cmp	r1, r0
+    beq	.L_8c8c_skip_6
+    b	.L_8c8c_skip_7
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_8c8c_skip_5:
+    ldr	r0, =CARD_SLATE_WARRIOR
+    cmp	r1, r0
+    beq	.L_8c8c_skip_8
+    add	r0, #7
+    cmp	r1, r0
+    beq	.L_8c8c_skip_8
+    b	.L_8c8c_skip_7
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_8c8c_skip_3:
+    ldr	r0, =CARD_D_D_WARRIOR_LADY
+    cmp	r1, r0
+    beq	.L_8c8c_skip_6
+    cmp	r1, r0
+    bgt	.L_8c8c_skip_9
+    ldr	r0, =CARD_ZOMBYRA_THE_DARK
+    cmp	r1, r0
+    bne	.L_8c8c_skip_10
+    b	.L_8c8c_skip_11
+.L_8c8c_skip_10:
+    add	r0, #176
+    cmp	r1, r0
+    beq	.L_8c8c_skip_4
+    b	.L_8c8c_skip_7
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_8c8c_skip_9:
+    ldr	r0, =CARD_HARPIE_LADY_3
+    cmp	r1, r0
+    beq	.L_8c8c_skip_6
+    add	r0, #58
+    cmp	r1, r0
+    bne	.L_8c8c_skip_12
+    b	.L_8c8c_skip_13
+.L_8c8c_skip_12:
+    b	.L_8c8c_skip_7
+    .ltorg
+.L_8c8c_skip_6:
+    ldr	r4, =BattleState
+    movs	r1, #1
+    add	r0, r1, #0
+    ldrb	r2, [r4, #0]
+    and	r0, r2
+    cmp	r0, #0
+    beq	.L_8c8c_skip_14
+    b	.L_8c8c_skip_15
+.L_8c8c_skip_14:
+    add	r0, r7, #0
+    and	r0, r1
+    lsl	r0, r0, #31
+    ldr	r1, [r4, #0]
+    lsl	r1, r1, #11
+    lsr	r2, r1, #24
+    ldr	r3, =0x26600000
+    orr	r2, r3
+    orr	r0, r2
+    lsr	r1, r1, #24
+    ldrh	r4, [r4, #2]
+    lsl	r2, r4, #19
+    lsr	r2, r2, #24
+    lsl	r2, r2, #16
+    orr	r1, r2
+    bl	TriggerCardEffectEventAtLocation
+    b	.L_8c8c_skip_7
+    .ltorg
+.L_8c8c_skip_4:
+    lsr	r0, r4, #24
+    movs	r1, #14
+    bl	TestCardFlagAt
+    lsl	r0, r0, #16
+    cmp	r0, #0
+    bne	.L_8c8c_skip_16
+    b	.L_8c8c_skip_7
+.L_8c8c_skip_16:
+    movs	r0, #60
+    cmp	r7, #0
+    beq	.L_8c8c_skip_17
+    ldr	r0, =0x0000803C
+.L_8c8c_skip_17:
+    ldr	r1, [r5, #0]
+    lsl	r1, r1, #11
+    lsr	r1, r1, #24
+    movs	r2, #14
+    bl	QueueActionParams
+    b	.L_8c8c_skip_7
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_8c8c_skip_8:
+    ldr	r3, =BattleState
+    lsl	r0, r7, #1
+    add	r0, r0, r7
+    lsl	r0, r0, #3
+    add	r0, r0, r3
+    add	r0, #36
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #31
+    cmp	r0, #0
+    bne	.L_8c8c_skip_18
+    b	.L_8c8c_skip_7
+.L_8c8c_skip_18:
+    lsl	r0, r7, #31
+    ldr	r6, [r3, #0]
+    lsl	r6, r6, #11
+    lsr	r1, r6, #24
+    movs	r2, #228
+    lsl	r2, r2, #21
+    orr	r1, r2
+    orr	r0, r1
+    ldrh	r3, [r3, #2]
+    lsl	r4, r3, #19
+    lsr	r3, r4, #24
+    mov	r9, r3
+    ldr	r5, =Duelist
+    mov	sl, r5
+    add	r2, r3, #0
+    movs	r5, #127
+    add	r1, r5, #0
+    and	r1, r2
+    lsl	r2, r1, #2
+    add	r2, r2, r1
+    lsl	r2, r2, #4
+    add	r4, r3, #0
+    movs	r3, #128
+    add	r1, r3, #0
+    and	r1, r4
+    lsl	r1, r1, #16
+    lsr	r1, r1, #23
+    ldr	r4, =DUELIST_SIZE
+    mov	r8, r4
+    mov	r4, r8
+    mul	r4, r1
+    add	r1, r4, #0
+    add	r2, r2, r1
+    add	r2, sl
+    ldr	r1, [r2, #48]
+    lsr	r1, r1, #12
+    lsl	r1, r1, #24
+    lsr	r1, r1, #16
+    mov	r2, r9
+    orr	r1, r2
+    lsr	r4, r6, #24
+    add	r2, r4, #0
+    and	r5, r2
+    lsl	r2, r5, #2
+    add	r2, r2, r5
+    lsl	r2, r2, #4
+    add	r6, r4, #0
+    and	r3, r6
+    lsl	r3, r3, #16
+    lsr	r3, r3, #23
+    mov	r5, r8
+    mul	r5, r3
+    add	r3, r5, #0
+    add	r2, r2, r3
+    add	r2, sl
+    ldr	r2, [r2, #48]
+    lsr	r2, r2, #12
+    lsl	r2, r2, #24
+    lsl	r4, r4, #16
+    orr	r4, r2
+    orr	r1, r4
+    bl	TriggerCardEffectEventAtLocation
+    b	.L_8c8c_skip_7
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_8c8c_skip_2:
+    lsl	r0, r7, #1
+    add	r0, r0, r7
+    lsl	r0, r0, #3
+    add	r0, r0, r5
+    add	r0, #36
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #31
+    cmp	r0, #0
+    bne	.L_8c8c_skip_7
+    movs	r0, #1
+    sub	r0, r0, r7
+    lsl	r1, r0, #1
+    add	r1, r1, r0
+    lsl	r1, r1, #3
+    add	r1, r1, r5
+    add	r1, #36
+    ldrb	r1, [r1, #0]
+    lsl	r0, r1, #31
+    cmp	r0, #0
+    beq	.L_8c8c_skip_7
+    lsr	r1, r4, #24
+    add	r0, r7, #0
+    bl	F_0801AAA4
+    ldr	r2, [r5, #0]
+    lsl	r2, r2, #11
+    lsr	r1, r2, #24
+    add	r2, r1, #0
+    add	r0, r7, #0
+    movs	r3, #11
+    b	.L_8c8c_skip_19
+.L_8c8c_skip_11:
+    lsl	r0, r7, #1
+    add	r0, r0, r7
+    lsl	r0, r0, #3
+    add	r0, r0, r5
+    add	r0, #36
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #31
+    cmp	r0, #0
+    bne	.L_8c8c_skip_7
+    movs	r0, #1
+    sub	r0, r0, r7
+    lsl	r1, r0, #1
+    add	r1, r1, r0
+    lsl	r1, r1, #3
+    add	r1, r1, r5
+    add	r1, #36
+    ldrb	r1, [r1, #0]
+    lsl	r0, r1, #31
+    cmp	r0, #0
+    beq	.L_8c8c_skip_7
+    lsr	r1, r4, #24
+    add	r0, r7, #0
+    bl	F_0801AAA4
+    ldr	r2, [r5, #0]
+    lsl	r2, r2, #11
+    lsr	r1, r2, #24
+    add	r2, r1, #0
+    add	r0, r7, #0
+    movs	r3, #12
+.L_8c8c_skip_19:
+    bl	QueueLinkCardOrZone
+    movs	r0, #1
+    cmp	r7, #0
+    beq	.L_8c8c_skip_20
+    ldr	r0, =0x00008001
+.L_8c8c_skip_20:
+    ldr	r1, [r5, #0]
+    lsl	r1, r1, #11
+    lsr	r1, r1, #24
+    bl	QueueActionParam
+    b	.L_8c8c_skip_7
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_8c8c_skip_13:
+    movs	r0, #1
+    ldrb	r1, [r5, #0]
+    and	r0, r1
+    cmp	r0, #0
+    beq	.L_8c8c_skip_21
+    b	.L_8c8c_skip_15
+.L_8c8c_skip_21:
+    ldrh	r3, [r5, #2]
+    lsl	r2, r3, #19
+    lsr	r1, r2, #24
+    mov	r0, r9
+    and	r0, r1
+    lsl	r1, r0, #2
+    add	r1, r1, r0
+    lsl	r1, r1, #4
+    lsr	r2, r2, #24
+    mov	r0, r8
+    and	r0, r2
+    lsl	r0, r0, #16
+    lsr	r0, r0, #23
+    mul	r0, r6
+    add	r1, r1, r0
+    add	r1, sl
+    add	r1, #51
+    ldrb	r1, [r1, #0]
+    lsl	r0, r1, #26
+    cmp	r0, #0
+    blt	.L_8c8c_skip_7
+    lsr	r1, r4, #24
+    add	r0, r7, #0
+    bl	F_0801AA84
+    ldrh	r5, [r5, #2]
+    lsl	r1, r5, #19
+    lsr	r1, r1, #24
+    add	r0, r7, #0
+    movs	r2, #0
+    movs	r3, #0
+    bl	ChangeBattlePosition
+.L_8c8c_skip_7:
+    ldr	r4, =BattleState
+    mov	r8, r4
+    movs	r0, #1
+    ldrb	r5, [r4, #0]
+    and	r0, r5
+    mov	r6, r8
+    cmp	r0, #0
+    beq	.L_8c8c_skip_22
+    b	.L_8c8c_skip_15
+.L_8c8c_skip_22:
+    ldr	r3, =card_number_to_id
+    ldrh	r0, [r6, #2]
+    lsl	r5, r0, #19
+    lsr	r1, r5, #24
+    movs	r4, #127
+    add	r0, r4, #0
+    and	r0, r1
+    lsl	r1, r0, #2
+    add	r1, r1, r0
+    lsl	r1, r1, #4
+    lsr	r2, r5, #24
+    movs	r0, #128
+    mov	r9, r0
+    and	r0, r2
+    lsl	r0, r0, #16
+    lsr	r0, r0, #23
+    ldr	r2, =DUELIST_SIZE
+    mov	sl, r2
+    mov	r2, sl
+    mul	r2, r0
+    add	r0, r2, #0
+    add	r1, r1, r0
+    ldr	r0, =Duelist
+    add	r1, r1, r0
+    ldrh	r1, [r1, #36]
+    lsl	r0, r1, #17
+    lsr	r0, r0, #16
+    add	r0, r0, r3
+    ldrh	r1, [r0, #0]
+    ldr	r0, =CARD_ORD_5044
+    ldr	r2, =Duelist
+    mov	ip, r2
+    cmp	r1, r0
+    bne	.L_8c8c_skip_23
+    b	.L_8c8c_skip_24
+.L_8c8c_skip_23:
+    cmp	r1, r0
+    bgt	.L_8c8c_skip_25
+    sub	r0, #164
+    cmp	r1, r0
+    bne	.L_8c8c_skip_26
+    b	.L_8c8c_skip_27
+.L_8c8c_skip_26:
+    cmp	r1, r0
+    bgt	.L_8c8c_skip_28
+    ldr	r0, =CARD_DIMENSIONAL_WARRIOR
+    cmp	r1, r0
+    beq	.L_8c8c_skip_29
+    ldr	r0, =CARD_REFLECT_BOUNDER
+    cmp	r1, r0
+    beq	.L_8c8c_skip_30
+    b	.L_8c8c_skip_15
+    .ltorg
+.L_8c8c_skip_28:
+    ldr	r0, =CARD_INJECTION_FAIRY_LILY
+    cmp	r1, r0
+    beq	.L_8c8c_skip_31
+    add	r0, #6
+    cmp	r1, r0
+    bne	.L_8c8c_skip_32
+    b	.L_8c8c_skip_24
+.L_8c8c_skip_32:
+    b	.L_8c8c_skip_15
+    .ltorg
+.L_8c8c_skip_25:
+    ldr	r0, =CARD_KELBEK
+    cmp	r1, r0
+    bne	.L_8c8c_skip_33
+    b	.L_8c8c_skip_27
+.L_8c8c_skip_33:
+    cmp	r1, r0
+    bgt	.L_8c8c_skip_34
+    sub	r0, #119
+    cmp	r1, r0
+    bne	.L_8c8c_skip_35
+    b	.L_8c8c_skip_36
+.L_8c8c_skip_35:
+    add	r0, #3
+    cmp	r1, r0
+    bne	.L_8c8c_skip_37
+    b	.L_8c8c_skip_38
+.L_8c8c_skip_37:
+    b	.L_8c8c_skip_15
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_8c8c_skip_34:
+    ldr	r0, =CARD_HARPIE_LADY_3
+    cmp	r1, r0
+    beq	.L_8c8c_skip_29
+    cmp	r1, r0
+    bgt	.L_8c8c_skip_39
+    ldr	r0, =CARD_D_D_WARRIOR_LADY
+    cmp	r1, r0
+    beq	.L_8c8c_skip_29
+    b	.L_8c8c_skip_15
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_8c8c_skip_39:
+    ldr	r0, =CARD_KANGAROO_CHAMP
+    cmp	r1, r0
+    bne	.L_8c8c_skip_40
+    b	.L_8c8c_skip_41
+.L_8c8c_skip_40:
+    b	.L_8c8c_skip_15
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_8c8c_skip_31:
+    lsr	r0, r5, #24
+    movs	r1, #14
+    bl	TestCardFlagAt
+    lsl	r0, r0, #16
+    cmp	r0, #0
+    bne	.L_8c8c_skip_42
+    b	.L_8c8c_skip_15
+.L_8c8c_skip_42:
+    movs	r0, #60
+    cmp	r7, #1
+    beq	.L_8c8c_skip_43
+    ldr	r0, =0x0000803C
+.L_8c8c_skip_43:
+    mov	r3, r8
+    ldrh	r3, [r3, #2]
+    lsl	r1, r3, #19
+    lsr	r1, r1, #24
+    movs	r2, #14
+    bl	QueueActionParams
+    b	.L_8c8c_skip_15
+    .ltorg
+.L_8c8c_skip_29:
+    movs	r1, #1
+    sub	r0, r1, r7
+    and	r0, r1
+    lsl	r0, r0, #31
+    ldrh	r4, [r6, #2]
+    lsl	r3, r4, #19
+    lsr	r1, r3, #24
+    ldr	r2, =0x26600000
+    orr	r1, r2
+    orr	r0, r1
+    ldr	r1, [r6, #0]
+    lsl	r1, r1, #11
+    lsr	r1, r1, #24
+    lsr	r3, r3, #24
+    lsl	r3, r3, #16
+    b	.L_8c8c_skip_44
+    .ltorg
+.L_8c8c_skip_30:
+    lsr	r1, r5, #24
+    add	r0, r4, #0
+    and	r0, r1
+    lsl	r1, r0, #2
+    add	r1, r1, r0
+    lsl	r1, r1, #4
+    lsr	r2, r5, #24
+    mov	r0, r9
+    and	r0, r2
+    lsl	r0, r0, #16
+    lsr	r0, r0, #23
+    mov	r2, sl
+    mul	r2, r0
+    add	r0, r2, #0
+    add	r1, r1, r0
+    ldr	r3, =Duelist
+    add	r1, r1, r3
+    add	r1, #51
+    ldrb	r1, [r1, #0]
+    lsl	r0, r1, #26
+    cmp	r0, #0
+    bge	.L_8c8c_skip_45
+    b	.L_8c8c_skip_15
+.L_8c8c_skip_45:
+    movs	r1, #1
+    sub	r0, r1, r7
+    lsr	r1, r5, #24
+    bl	F_0801AAA4
+    mov	r2, r8
+    ldrh	r2, [r2, #2]
+    lsl	r3, r2, #19
+    lsr	r1, r3, #24
+    add	r0, r4, #0
+    and	r0, r1
+    lsl	r1, r0, #2
+    add	r1, r1, r0
+    lsl	r1, r1, #4
+    lsr	r2, r3, #24
+    mov	r0, r9
+    and	r0, r2
+    lsl	r0, r0, #16
+    lsr	r0, r0, #23
+    mov	r5, sl
+    mul	r5, r0
+    add	r0, r5, #0
+    add	r1, r1, r0
+    ldr	r0, =Duelist
+    add	r1, r1, r0
+    ldr	r0, [r1, #48]
+    lsl	r0, r0, #12
+    lsr	r0, r0, #24
+    add	r1, r4, #0
+    and	r1, r0
+    cmp	r1, #0
+    beq	.L_8c8c_skip_46
+    cmp	r1, #17
+    beq	.L_8c8c_skip_46
+    b	.L_8c8c_skip_15
+.L_8c8c_skip_46:
+    lsr	r0, r3, #24
+    movs	r2, #1
+    sub	r1, r2, r7
+    and	r1, r2
+    lsl	r1, r1, #15
+    movs	r2, #65
+    orr	r1, r2
+    add	r2, r0, #0
+    bl	SendCardToGraveyard
+    b	.L_8c8c_skip_15
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_8c8c_skip_27:
+    movs	r1, #1
+    sub	r0, r1, r7
+    and	r0, r1
+    lsl	r0, r0, #31
+    ldrh	r1, [r6, #2]
+    lsl	r3, r1, #19
+    lsr	r1, r3, #24
+    ldr	r2, =0x26600000
+    orr	r1, r2
+    orr	r0, r1
+    ldr	r1, [r6, #0]
+    lsl	r1, r1, #11
+    lsr	r1, r1, #24
+    lsr	r3, r3, #24
+    lsl	r3, r3, #16
+    b	.L_8c8c_skip_44
+    .ltorg
+.L_8c8c_skip_24:
+    movs	r2, #1
+    sub	r1, r2, r7
+    lsl	r0, r1, #1
+    add	r0, r0, r1
+    lsl	r0, r0, #3
+    add	r0, r0, r6
+    add	r0, #36
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #31
+    cmp	r0, #0
+    bne	.L_8c8c_skip_47
+    b	.L_8c8c_skip_15
+.L_8c8c_skip_47:
+    and	r1, r2
+    lsl	r0, r1, #31
+    ldrh	r2, [r6, #2]
+    lsl	r2, r2, #19
+    mov	r8, r2
+    lsr	r1, r2, #24
+    movs	r2, #228
+    lsl	r2, r2, #21
+    orr	r1, r2
+    orr	r0, r1
+    ldr	r5, [r6, #0]
+    lsl	r5, r5, #11
+    lsr	r3, r5, #24
+    mov	r9, r3
+    mov	r4, r8
+    lsr	r2, r4, #24
+    movs	r4, #127
+    add	r1, r4, #0
+    and	r1, r2
+    lsl	r2, r1, #2
+    add	r2, r2, r1
+    lsl	r2, r2, #4
+    mov	r7, r8
+    lsr	r6, r7, #24
+    movs	r3, #128
+    add	r1, r3, #0
+    and	r1, r6
+    lsl	r1, r1, #16
+    lsr	r1, r1, #23
+    ldr	r6, =DUELIST_SIZE
+    mul	r1, r6
+    add	r2, r2, r1
+    add	r2, ip
+    ldr	r1, [r2, #48]
+    lsr	r1, r1, #12
+    lsl	r1, r1, #24
+    lsr	r1, r1, #16
+    mov	r2, r9
+    orr	r1, r2
+    lsr	r7, r7, #24
+    and	r4, r2
+    lsl	r2, r4, #2
+    add	r2, r2, r4
+    lsl	r2, r2, #4
+    lsr	r5, r5, #24
+    and	r3, r5
+    lsl	r3, r3, #16
+    lsr	r3, r3, #23
+    mul	r3, r6
+    add	r2, r2, r3
+    add	r2, ip
+    ldr	r2, [r2, #48]
+    lsr	r2, r2, #12
+    lsl	r2, r2, #24
+    add	r3, r7, #0
+    lsl	r3, r3, #16
+    orr	r3, r2
+.L_8c8c_skip_44:
+    orr	r1, r3
+    bl	TriggerCardEffectEventAtLocation
+    b	.L_8c8c_skip_15
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_8c8c_skip_36:
+    movs	r0, #1
+    sub	r4, r0, r7
+    lsl	r0, r4, #1
+    add	r0, r0, r4
+    lsl	r0, r0, #3
+    add	r0, r8
+    add	r0, #36
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #31
+    cmp	r0, #0
+    beq	.L_8c8c_skip_48
+    b	.L_8c8c_skip_15
+.L_8c8c_skip_48:
+    lsl	r0, r7, #1
+    add	r0, r0, r7
+    lsl	r0, r0, #3
+    add	r0, r8
+    add	r0, #36
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #31
+    cmp	r0, #0
+    bne	.L_8c8c_skip_49
+    b	.L_8c8c_skip_15
+.L_8c8c_skip_49:
+    lsr	r1, r5, #24
+    add	r0, r4, #0
+    bl	F_0801AAA4
+    mov	r1, r8
+    ldrh	r1, [r1, #2]
+    lsl	r2, r1, #19
+    lsr	r1, r2, #24
+    add	r2, r1, #0
+    add	r0, r4, #0
+    movs	r3, #11
+    bl	QueueLinkCardOrZone
+    movs	r0, #1
+    cmp	r7, #1
+    beq	.L_8c8c_skip_50
+    ldr	r0, =0x00008001
+.L_8c8c_skip_50:
+    mov	r2, r8
+    ldrh	r2, [r2, #2]
+    lsl	r1, r2, #19
+    b	.L_8c8c_skip_51
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+.L_8c8c_skip_38:
+    movs	r3, #1
+    sub	r4, r3, r7
+    lsl	r0, r4, #1
+    add	r0, r0, r4
+    lsl	r0, r0, #3
+    add	r0, r8
+    add	r0, #36
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #31
+    cmp	r0, #0
+    bne	.L_8c8c_skip_15
+    lsl	r0, r7, #1
+    add	r0, r0, r7
+    lsl	r0, r0, #3
+    add	r0, r8
+    add	r0, #36
+    ldrb	r0, [r0, #0]
+    lsl	r0, r0, #31
+    cmp	r0, #0
+    beq	.L_8c8c_skip_15
+    lsr	r1, r5, #24
+    add	r0, r4, #0
+    bl	F_0801AAA4
+    mov	r5, r8
+    ldrh	r5, [r5, #2]
+    lsl	r2, r5, #19
+    lsr	r1, r2, #24
+    add	r2, r1, #0
+    add	r0, r4, #0
+    movs	r3, #12
+    bl	QueueLinkCardOrZone
+    movs	r0, #1
+    cmp	r7, #1
+    beq	.L_8c8c_skip_52
+    ldr	r0, =0x00008001
+.L_8c8c_skip_52:
+    mov	r7, r8
+    ldrh	r7, [r7, #2]
+    lsl	r1, r7, #19
+.L_8c8c_skip_51:
+    lsr	r1, r1, #24
+    bl	QueueActionParam
+    b	.L_8c8c_skip_15
+    .ltorg
+    ldr	r1, =BattleState
+    movs	r0, #10
+.L_F_0806928C:
+    strb	r0, [r1, #11]
+.L_8c8c_loop:
+    movs	r0, #0
+    b	.L_8c8c_skip_53
+    .hword 0x0000   @ pad to 4-byte boundary before the pool
+    .ltorg
+    add	r0, r5, #0
+    add	r1, r4, #0
+    bl	F_0801AA84
+    add	r0, r7, #0
+    add	r1, r4, #0
+    movs	r2, #0
+    bl	MoveCardToGraveyard
+    ldr	r2, =BattleState
+    lsl	r0, r5, #1
+    add	r0, r0, r5
+    lsl	r0, r0, #3
+    add	r1, r2, #0
+    add	r1, #32
+    add	r0, r0, r1
+    movs	r1, #0
+    str	r1, [r0, #0]
+    movs	r0, #2
+    strb	r0, [r2, #11]
+    add	r0, r5, #0
+    bl	F_08061574
+    b	.L_8c8c_loop
+    .ltorg
+.L_8c8c_skip_41:
+    mov	r0, r8
+    ldr	r2, [r0, #0]
+    lsl	r2, r2, #11
+    lsr	r1, r2, #24
+    add	r0, r4, #0
+    and	r0, r1
+    lsl	r1, r0, #2
+    add	r1, r1, r0
+    lsl	r1, r1, #4
+    lsr	r2, r2, #24
+    mov	r0, r9
+    and	r0, r2
+    lsl	r0, r0, #16
+    lsr	r0, r0, #23
+    mov	r2, sl
+    mul	r2, r0
+    add	r0, r2, #0
+    add	r1, r1, r0
+    ldr	r3, =Duelist
+    add	r1, r1, r3
+    add	r1, #51
+    ldrb	r1, [r1, #0]
+    lsl	r0, r1, #26
+    cmp	r0, #0
+    blt	.L_8c8c_skip_15
+    lsr	r1, r5, #24
+    add	r0, r7, #0
+    bl	F_0801AA84
+    movs	r4, #1
+    sub	r0, r4, r7
+    mov	r5, r8
+    ldr	r1, [r5, #0]
+    lsl	r1, r1, #11
+    lsr	r1, r1, #24
+    movs	r2, #0
+    movs	r3, #0
+    bl	ChangeBattlePosition
+.L_8c8c_skip_15:
+    bl	ProcessCardActions
+.L_F_0806931E:
+    movs	r0, #1
+.L_8c8c_skip_53:
+    add	sp, #280
+    pop	{r3, r4, r5}
+    mov	r8, r3
+    mov	r9, r4
+    mov	sl, r5
+    pop	{r4, r5, r6, r7}
+    pop	{r1}
+    bx	r1
     .ltorg

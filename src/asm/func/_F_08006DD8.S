@@ -13,7 +13,7 @@ F_08006DD8:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #0
-    ldr	r2, =D_097D8098
+    ldr	r2, =duel_runners
     mov	r8, r2
     ldr	r3, =SysState
     ldr	r4, =SysState_duel

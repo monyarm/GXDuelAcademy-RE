@@ -3,7 +3,7 @@
 F_080D3850:
     push	{r4, r5, r6, r7, lr}
     ldr	r7, =CardListData
-    ldr	r5, =UnkRam_0203B630
+    ldr	r5, =PackOpening
     ldr	r0, =0x000017AC
     add	r6, r5, r0
     ldrb	r4, [r6, #0]

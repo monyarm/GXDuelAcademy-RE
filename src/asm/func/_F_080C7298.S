@@ -588,7 +588,7 @@ F_080C7298:
     movs	r1, #128
     lsl	r1, r1, #5
     bl	FastClearMemory
-    ldr	r2, =UnkRam_02019D70
+    ldr	r2, =CardTrade
     ldr	r0, [r2, #8]
     ldr	r1, =0xFFF00FFF
     and	r0, r1
@@ -731,7 +731,7 @@ F_080C7298:
 .L_skip_36:
     cmp	r1, #189
     ble	.L_skip_38
-    ldr	r1, =UnkRam_02019D70
+    ldr	r1, =CardTrade
     movs	r0, #31
     ldrb	r4, [r1, #11]
     and	r0, r4
@@ -818,7 +818,7 @@ F_080C7298:
     lsr	r0, r2, #18
     b	.L_skip_43
 .L_pool_1:
-    .word UnkRam_02019D70
+    .word CardTrade
     .ltorg
 .L_skip_42:
     movs	r0, #8

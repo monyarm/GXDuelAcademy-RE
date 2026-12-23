@@ -17,7 +17,7 @@ F_080861E8:
     bl	CheckDuelPhaseValid
     cmp	r0, #0
     bne	.L_skip
-    ldr	r5, =D_097ED9D4
+    ldr	r5, =turn_timer_x
     movs	r6, #234
     lsl	r6, r6, #15
     movs	r4, #4
@@ -63,7 +63,7 @@ F_080861E8:
     sub	r1, r7, r1
     lsl	r1, r1, #16
     lsr	r7, r1, #16
-    ldr	r1, =D_097ED9D4
+    ldr	r1, =turn_timer_x
     mov	sl, r1
     movs	r2, #234
     lsl	r2, r2, #15

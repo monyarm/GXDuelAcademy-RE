@@ -171,14 +171,16 @@ CalculateDP:
 .L_pool_9:
     .word 0x00000209
 .L_pool_10:
-    .word CalculateDP + 0x10C
+    .word .L_case_10c
 .L_CaseDefault:
-    .word CalculateDP + 0x120
-    .word CalculateDP + 0x134
-    .word CalculateDP + 0x14C
-    .word CalculateDP + 0x164
-    .word CalculateDP + 0x17C
+.L_case_10c:
+    .word .L_case_120
+    .word .L_case_134
+    .word .L_case_14c
+    .word .L_case_164
+    .word .L_case_17c
 .L_Case30:
+.L_case_120:
     ldr	r3, .L_pool_11
 .endif
     movs	r0, #30
@@ -196,6 +198,7 @@ CalculateDP:
 .L_pool_11:
     .word str_your_opponent_has_0_lp
 .L_Case30Alt:
+.L_case_134:
     ldr	r3, .L_pool_12
 .endif
     movs	r0, #30
@@ -215,6 +218,7 @@ CalculateDP:
 .L_pool_12:
     .word str_your_opponents_deck_is_empty
 .L_CaseRandom:
+.L_case_14c:
     ldr	r0, .L_pool_13
 .endif
     bl	CardIdToNumber
@@ -234,6 +238,7 @@ CalculateDP:
 .L_pool_13:
     .word 0x00000FBB
 .L_CaseBonus:
+.L_case_164:
     ldr	r0, .L_pool_14
 .endif
     bl	CardIdToNumber
@@ -257,6 +262,7 @@ CalculateDP:
 .L_pool_15:
     .word 0x00000BB8
 .L_CaseScaled:
+.L_case_17c:
     ldr	r0, .L_pool_16
 .endif
     bl	CardIdToNumber
@@ -679,21 +685,23 @@ CalculateDP:
 .L_pool_34:
     .word 0x000003E7
 .L_pool_35:
-    .word CalculateDP + 0x430
+    .word .L_case_430
+.L_case_430:
     @ literal pool/table at 0x08B36C
 .L_StatCases:
-    .word CalculateDP + 0x458
-    .word CalculateDP + 0x458
-    .word CalculateDP + 0x474
-    .word CalculateDP + 0x474
-    .word CalculateDP + 0x48C
-    .word CalculateDP + 0x48C
-    .word CalculateDP + 0x48C
-    .word CalculateDP + 0x48C
-    .word CalculateDP + 0x48C
-    .word CalculateDP + 0x48C
+    .word .L_case_458
+    .word .L_case_458
+    .word .L_case_474
+    .word .L_case_474
+    .word .L_case_48c
+    .word .L_case_48c
+    .word .L_case_48c
+    .word .L_case_48c
+    .word .L_case_48c
+    .word .L_case_48c
 .endif
 .L_Case0:
+.L_case_458:
     lsl	r0, r7, #2
     add	r0, r0, r7
     lsl	r7, r0, #1
@@ -719,6 +727,7 @@ CalculateDP:
     .word 0x097D6F40
 .endif
 .L_Case1:
+.L_case_474:
     lsl	r0, r7, #2
     add	r7, r0, r7
 .ifdef REGION_JP
@@ -742,6 +751,7 @@ CalculateDP:
     .word 0x097D6F48
 .endif
 .L_Case2:
+.L_case_48c:
     lsl	r7, r7, #1
 .ifdef REGION_JP
     ldr	r1, =str_victory_conditions_2 + 0xa

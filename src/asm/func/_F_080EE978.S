@@ -73,7 +73,7 @@ F_080EE978:
     str	r1, [r0, #12]
     ldr	r2, =MapScreen_unk_1538
     add	r0, r0, r2
-    ldr	r1, =F_080C51C4 + 0x75
+    ldr	r1, =RunPda+1
     str	r1, [r0, #0]
     movs	r3, #249
     lsl	r3, r3, #1

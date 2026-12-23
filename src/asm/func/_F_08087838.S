@@ -64,7 +64,7 @@ F_08087838:
     b	.L_loop
     .hword 0x0000
 .L_pool_1:
-    .word D_097ED9D4 + 0xC
+    .word turn_timer_x + 0xC
     .ltorg
 .L_skip_2:
     movs	r0, #1

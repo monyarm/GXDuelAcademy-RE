@@ -26,7 +26,7 @@ F_080D1818:
     bl	F_080D2550
     cmp	r0, #1
     bgt	.L_skip_4
-    ldr	r1, =UnkRam_0203B630
+    ldr	r1, =PackOpening
     ldr	r2, =0x000017A4
     add	r1, r1, r2
     movs	r0, #1
@@ -36,7 +36,7 @@ F_080D1818:
 .L_skip_4:
     movs	r0, #PACK_COUNT - 1
     bl	F_080D2514
-    ldr	r4, =UnkRam_0203B630
+    ldr	r4, =PackOpening
     movs	r2, #189
     lsl	r2, r2, #5
     add	r1, r4, r2

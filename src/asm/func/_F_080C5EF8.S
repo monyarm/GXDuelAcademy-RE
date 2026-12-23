@@ -382,7 +382,7 @@ F_080C5EF8:
     ldrb	r1, [r2, #16]
     and	r0, r1
     strb	r0, [r2, #16]
-    ldr	r1, =D_097F34FC
+    ldr	r1, =pda_pages
     movs	r0, #255
     lsl	r0, r0, #2
     ldrh	r3, [r2, #0]

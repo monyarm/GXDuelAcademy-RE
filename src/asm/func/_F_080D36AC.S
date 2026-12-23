@@ -2,7 +2,7 @@
 .thumb
 F_080D36AC:
     push	{r4, r5, lr}
-    ldr	r4, =UnkRam_0203B630
+    ldr	r4, =PackOpening
     ldr	r1, =0x000017A7
     add	r0, r4, r1
     ldrb	r0, [r0, #0]

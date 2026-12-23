@@ -4,7 +4,7 @@ F_08005928:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r2, =D_097D8054
+    ldr	r2, =character_duel_steps
     ldr	r5, =SysState
     movs	r0, #138
     lsl	r0, r0, #2

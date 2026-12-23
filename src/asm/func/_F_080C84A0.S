@@ -2,7 +2,7 @@
 .thumb
 F_080C84A0:
     push	{r4, r5, r6, lr}
-    ldr	r4, =UnkRam_02019D70
+    ldr	r4, =CardTrade
     ldrb	r0, [r4, #1]
     cmp	r0, #3
     beq	.L_skip
@@ -26,7 +26,7 @@ F_080C84A0:
     .word .L_case_4
     .word .L_case_5
 .L_case:
-    ldr	r6, =UnkRam_02019D70
+    ldr	r6, =CardTrade
     movs	r1, #2
     neg	r1, r1
     ldrb	r2, [r6, #8]
@@ -124,7 +124,7 @@ F_080C84A0:
     b	.L_skip_5
     .ltorg
 .L_case_2:
-    ldr	r4, =UnkRam_02019D70
+    ldr	r4, =CardTrade
     ldrb	r2, [r4, #8]
     movs	r0, #2
     and	r0, r2
@@ -189,7 +189,7 @@ F_080C84A0:
     cmp	r0, #0
     beq	.L_skip_5
     bl	BgResetOffsets
-    ldr	r1, =UnkRam_02019D70
+    ldr	r1, =CardTrade
     ldrb	r0, [r1, #1]
     add	r0, #1
     strb	r0, [r1, #1]
@@ -202,7 +202,7 @@ F_080C84A0:
     beq	.L_skip_5
     movs	r0, #1
     bl	F_080C7AA4
-    ldr	r1, =UnkRam_02019D70
+    ldr	r1, =CardTrade
     ldrb	r0, [r1, #1]
     add	r0, #1
     strb	r0, [r1, #1]
@@ -217,7 +217,7 @@ F_080C84A0:
     bl	F_080E2634
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r1, =UnkRam_02019D70
+    ldr	r1, =CardTrade
     movs	r0, #1
     strb	r0, [r1, #1]
     b	.L_skip_5

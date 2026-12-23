@@ -9,8 +9,9 @@ struct CardListScreen
     u16 bg_maps[3][32][32]; /* three 32x32 BG screen maps (u16 cells); the code writes single cells */
     u32 unk_1800;
     u8 unk_1804_0:1;
-    u8 unk_1804_1:1;
-    u32 unk_1804_2:16;
+    u8 unk_1804_1:4;
+    u8 unk_1804_5:1;
+    u32 unk_1804_6:12;
     u32 unk_1804_18:14;
     u8 unk_1808_0:1;
     u32 unk_1808_1:4;
@@ -23,14 +24,15 @@ struct CardListScreen
     u32 unk_180C_11:7;
     u32 unk_180C_18:14;
     void (*draw_entry)(s32 x, s32 y, struct CardListEntry *entry); /* one row of the list */
-    u32 unk_1814;
+    void (*unk_1814)(u32);
     u8 unk_1818_0:1;
     u8 unk_1818_1:5;
     u8 unk_1818_6:2;
     u8 unk_1819[3];
     u32 menu_entries; /* a bit per entry the menu shows, by its number */
     u16 menu_entry:5; /* the chosen one */
-    u16 unk_1820_5:9;
+    u16 unk_1820_5:5;
+    u8 unk_1820_10:4;
     u16 unk_1820_14:1;
     u8 unk_1820_15:1;
     u16 unk_1822_0:7;

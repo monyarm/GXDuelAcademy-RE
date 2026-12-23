@@ -6,7 +6,7 @@ ROM: file 0x17D70BC, one u8 option count per menu (renderRoomMenu, indexed by th
 menu id at RoomState+0x148), then one 5-byte row per menu (RoomMenuInputHandler):
 the menu's options, then 5 (cancel), zero-padded.  Option ids: 1 "Use PDA",
 2 "Go to sleep", 3 "Look at tutorial", 4 "Timed Duel" (their labels are the menu's
-row of D_097EDACC, text ids 55, 57, 56, 61).  The menu count is where the rows
+row of room_menu_texts, text ids 55, 57, 56, 61).  The menu count is where the rows
 reach the next table (rank_texts at 0x17D70D0).  Never overwrites unless --force."""
 
 import json

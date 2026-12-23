@@ -99,7 +99,7 @@ F_080D39B4:
 .L_skip_6:
     movs	r0, #5
     bl	F_080B8B58
-    ldr	r1, =UnkRam_0203B630
+    ldr	r1, =PackOpening
     ldr	r0, =0x000017A4
     add	r1, r1, r0
     ldr	r0, [r1, #0]

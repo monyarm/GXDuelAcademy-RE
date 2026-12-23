@@ -3,7 +3,7 @@
 F_080DB344:
     push	{r4, r5, r6, lr}
     sub	sp, #4
-    ldr	r5, =UnkRam_02019E60
+    ldr	r5, =EndingScreen
     ldrb	r4, [r5, #3]
     cmp	r4, #0
     beq	.L_skip

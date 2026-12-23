@@ -6,7 +6,7 @@ F_080DA820:
     movs	r1, #128
     lsl	r1, r1, #4
     bl	CallsFastClearMemory
-    ldr	r1, =UnkRam_02019E60
+    ldr	r1, =EndingScreen
     ldrb	r2, [r1, #10]
     lsl	r0, r2, #1
     add	r0, r0, r2
@@ -28,7 +28,7 @@ F_080DA820:
     bl	F_080DA7AC
     add	r4, #3
     add	r5, #1
-    ldr	r0, =UnkRam_02019E60
+    ldr	r0, =EndingScreen
     ldrb	r0, [r0, #10]
     cmp	r5, r0
     blt	.L_loop

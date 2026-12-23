@@ -19,7 +19,10 @@ struct ShopState
     u16 unk_74_5:10;
     u16 unk_74_15:1;
     u16 unk_76_0:2;
-    u16 unk_76_2:14;
+    u16 unk_76_2:6;
+    u8 unk_77_0:5;
+    u8 unk_77_5:1;
+    u8 unk_77_6:2;
     u8 unk_78;
     u8 unk_79;
     u8 unk_7A[0x32];
@@ -34,8 +37,8 @@ struct ShopState
     u16 unk_DA;
     u8 unk_DC;
     u8 unk_DD;
-    u8 unk_DE;
-    u8 unk_DF;
+    u8 substep;
+    u8 step; /* RunShop */
     u8 unk_E0;
     u8 unk_E1;
     u8 unk_E2;

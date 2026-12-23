@@ -2,7 +2,7 @@
 .thumb
 F_080DA870:
     push	{r4, r5, r6, lr}
-    ldr	r5, =UnkRam_02019E60
+    ldr	r5, =EndingScreen
     ldrh	r0, [r5, #14]
     movs	r1, #96
     bl	__umodsi3

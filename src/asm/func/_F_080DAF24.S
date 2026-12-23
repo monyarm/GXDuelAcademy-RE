@@ -6,7 +6,7 @@ F_080DAF24:
     push	{r7}
     sub	sp, #4
     ldr	r2, =credits_roll2
-    ldr	r1, =UnkRam_02019E60
+    ldr	r1, =EndingScreen
     ldrb	r3, [r1, #4]
     lsl	r0, r3, #2
     add	r0, r0, r2

@@ -18,4 +18,16 @@ void PlaySfx(u32 sound);
 extern const u8 rom_game_code[];
 #define IS_JAPANESE_ROM() ((*(const u16 *)(rom_game_code + 2) >> 8) == 'J')
 
+/* loads a picture {u16 colors, u16 pad[3], colors, u16 tiles, u16 pad[3], tiles}; returns its number of tiles */
+#define DEFINE_LOAD_PICTURE(name, palettes, vram)                             \
+    u32 name(u16 color, u16 tile, const u16 *picture) {                       \
+        u32 size = picture[0] * 2;                                            \
+        const u16 *tile_count = (const u16 *)((u8 *)picture + (size + 8));    \
+        const u8 *tiles = (u8 *)picture + (size + 16);                        \
+                                                                              \
+        LoadDataInWordChuncks((vram) + tile * 32, tiles, *tile_count * 32);   \
+        LoadDataInWordChuncks((palettes) + color, picture + 4, *picture * 2); \
+        return *tile_count;                                                   \
+    }
+
 #endif

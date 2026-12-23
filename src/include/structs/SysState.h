@@ -43,26 +43,26 @@ struct SysState
     u16 unk_174_13:3;
     u8 unk_176[0x46];
     struct ObjAffine *obj_affine; /* the OAM copy, seen as its affine parameters */
-    u32 unk_1C0_0:24;
-    u8 unk_1C3;
+    struct LinkQueue *link_queue;
     u32 unk_1C4;
     struct Unk1C8 *unk_1C8; /* F_080BB860 and F_080BB890 find its background's tiles and map */
     struct LayerManager *layers;
     struct TextBox *text_box; /* the one shown, or NULL */
     u32 unk_1D4;
     u32 unk_1D8;
-    u32 unk_1DC;
+    struct Unk1DC *unk_1DC;
     u32 unk_1E0;
     u32 unk_1E4;
     u32 unk_1E8;
     u32 unk_1EC;
     u32 unk_1F0_0:14;
-    u32 unk_1F0_14:8;
-    u16 unk_1F0_22:8;
-    u16 unk_1F0_30:2;
-    u32 unk_1F4_0:14;
-    u32 unk_1F4_14:8;
-    u32 unk_1F4_22:10;
+    /* the steps of the screens running inside each other (game/steps.h), outermost first */
+    u16 step_0:8 __attribute__((packed));
+    u16 step_1:8 __attribute__((packed));
+    u16 step_2:8 __attribute__((packed));
+    u16 step_3:8 __attribute__((packed));
+    u16 step_4:8 __attribute__((packed));
+    u16 unk_1F6_6:10;
     u8 unk_1F8[2];
     u16 frame_count;
     u16 unk_1FC;
@@ -72,7 +72,7 @@ struct SysState
     u8 unk_202_0:1;
     u8 unk_202_1:7;
     u8 unk_203[1];
-    u32 unk_204;
+    u32 unk_204;     /* the DuelRunner.run StartDuel picked */
     u16 duel_kind:3; /* the duel's type in duel_id_pairs (tools/gxda/duels.py) */
     u16 unk_208_3:1;
     u16 unk_208_4:6;
@@ -99,8 +99,8 @@ struct SysState
     u8 unk_224_23:1;
     u8 unk_224_24:8;
     u32 unk_228_0:10;
-    u32 unk_228_10:8;
-    u32 unk_228_18:8;
+    u16 duel_step:8 __attribute__((packed)); /* of the duel's DuelRunner (duel_runners) */
+    u16 duel_substep:8 __attribute__((packed));
     u32 unk_228_26:6;
     u8 unk_22C[4];
     u32 unk_230;

@@ -2,10 +2,10 @@
 #include "global.h"
 #include "structs/SoundDriver.h"
 
-extern u8 UnkRam_03000D6C[];
+extern u8 SongTracks[];
 
 u32 F_080F115C(s32 a0, s32 a1, s32 a2) {
-    u8 *p = UnkRam_03000D6C;
+    u8 *p = SongTracks;
     s32 i;
     if (*(s16 *)(p + 0x144) == a0) {
         F_080F091C();

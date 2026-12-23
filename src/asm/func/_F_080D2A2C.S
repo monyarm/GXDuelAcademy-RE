@@ -8,7 +8,7 @@ F_080D2A2C:
     push	{r5, r6, r7}
     ldr	r0, =CardListData
     mov	r8, r0
-    ldr	r4, =UnkRam_0203B630
+    ldr	r4, =PackOpening
     movs	r1, #189
     lsl	r1, r1, #5
     add	r0, r4, r1
@@ -38,7 +38,7 @@ F_080D2A2C:
     movs	r1, #20
     bl	FastClearMemory
     movs	r5, #0
-    ldr	r1, =UnkRam_0203CD64 - UnkRam_0203B630
+    ldr	r1, =UnkRam_0203CD64 - PackOpening
     add	r0, r4, r1
     ldrh	r1, [r0, #0]
     cmp	r5, r1

@@ -36,7 +36,7 @@ with that name.
 | Name | Address | Evidence |
 |---|---|---|
 | SoundDriver | 0x03000B48 | all 47 users are the sound driver (0x080EEEB4..0x080F1C70: `_F_080F091C` sfx start, `UpdateTracks` mixer, the sequencer); song volume at +0x39E (sound_engine.md), request halfword at +0x368 |
-| MapScreen | 0x03001930 | users: the island-map state table D_097FD89C (run by `_F_080EED00`), the island-map sprite loaders, `_F_080EBB70` (map point records 0x17D7A7C) |
+| MapScreen | 0x03001930 | users: the island-map state table map_screen_steps (run by `_F_080EED00`), the island-map sprite loaders, `_F_080EBB70` (map point records 0x17D7A7C) |
 | PdaScreen | 0x0200A1D0 | users all PDA code (0x080BF110..0x080C6CF0): PDA background/menus, deck menu, dp digits (dorm from +0x20) |
 | PromptState | 0x020278D0 | createQuestion writes +0/+1 and the four 0x200-byte answer slots (+0x201/+0x401/+0x601); the prompt variants use +0x801..+0x814; asked from duel effect code |
 
@@ -44,7 +44,7 @@ with that name.
 
 | Name | Address | Evidence |
 |---|---|---|
-| ScreenWork, SCREEN_WORK_SIZE 0x54 | 0x0202B0C0 | cleared as 0x54 by `_F_080A88AC`; users traced through the screen state tables: title (D_097FD66C), boot (D_097D7B28), intro (D_097F3AF0), name entry (D_097EDB4C), PDA (D_097F34FC), card trade (D_097F3528), password machine / pack select (D_097F3858), duel puzzle (D_097EDA58), lessons (D_097FD74C), debug menu (D_097F4678), island map (D_097FD89C), duel (D_097D7CD4 ...), in-duel card lists (D_097ED9D4); D_097F0BB4, D_097F3554 and 29 functions not tied to a screen. One shared name (user's choice) |
+| ScreenWork, SCREEN_WORK_SIZE 0x54 | 0x0202B0C0 | cleared as 0x54 by `_F_080A88AC`; users traced through the screen state tables: title (title_steps), boot (boot_steps), intro (ending_steps), name entry (name_entry_steps), PDA (pda_pages), card trade (card_trade_steps), password machine / pack select (shop_steps), duel puzzle (night_room_steps), lessons (puzzle_steps), debug menu (language_select_steps), island map (map_screen_steps), duel (link_duel_steps ...), in-duel card lists (turn_timer_x); deck_edit_steps, day_steps and 29 functions not tied to a screen. One shared name (user's choice) |
 
 ## Batch 5 (2026-10-15)
 

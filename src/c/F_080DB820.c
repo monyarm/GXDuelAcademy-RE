@@ -1,7 +1,7 @@
 #include "global.h"
 
-extern u32 UnkRam_02019E60;
+extern u32 EndingScreen;
 
 void F_080DB820(void) {
-    FastClearMemory(&UnkRam_02019E60, 128);
+    FastClearMemory(&EndingScreen, 128);
 }

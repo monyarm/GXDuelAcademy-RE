@@ -41,8 +41,7 @@ struct DuelFieldState
     u8 unk_28;
     u8 unk_29;
     u8 unk_2A;
-    u8 unk_2B;
-    u8 unk_2C;
+    u8 unk_2B[2]; /* by player: the first card shown of a hand of more than 10 cards */
     u8 unk_2D[1];
     u16 unk_2E;
     u8 unk_30;

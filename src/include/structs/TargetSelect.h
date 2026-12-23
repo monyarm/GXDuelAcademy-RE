@@ -28,8 +28,8 @@ struct TargetSelect
     u8 unk_20_0:1;
     u8 unk_20_1:1;
     u32 unk_20_2:13;
-    u32 unk_20_15:8;
-    u16 unk_20_23:8 __attribute__((packed));
+    u16 phase_step:8 __attribute__((packed)); /* RunBattlePhaseSteps */
+    u16 phase_substep:8 __attribute__((packed));
     u16 unk_20_31:1;
     u32 unk_24_0:15;
     u32 unk_24_15:8;
@@ -39,11 +39,13 @@ struct TargetSelect
     u32 unk_28_23:9;
     u8 unk_2C;
     u8 unk_2D[3];
-    u32 unk_30_0:12;
-    u32 unk_30_12:6;
+    u32 unk_30_0:10;
+    /* asked of the player (SetTargetSelectRequest, FlushTargetSelectRequest) */
+    u8 request_player:1;
+    u8 unk_30_11:1;
+    u32 request:6;
     u32 unk_30_18:14;
-    u8 unk_34;
-    u8 unk_35;
+    u16 request_arg;
     u16 unk_36;
     u8 unk_38[0xC];
     u8 unk_44;
@@ -55,7 +57,9 @@ struct TargetSelect
     u8 picked_location; /* card-location byte PickFieldLocation put here, LOCATION_NONE for none */
     u8 unk_59_0:1;
     u8 unk_59_1:7;
-    u8 unk_5A;
+    u8 unk_5A_0:1;
+    u8 unk_5A_1:4;
+    u8 unk_5A_5:3;
     u8 unk_5B;
     u16 unk_5C;
     u8 unk_5E[2];

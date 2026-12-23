@@ -1,0 +1,8 @@
+{
+ "domain": "deck_screen_records",
+ "entries": [
+  {
+   "include": "deck_screen_records.S"
+  }
+ ]
+}

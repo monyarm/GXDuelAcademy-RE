@@ -2,7 +2,7 @@
 .thumb
 F_08026250:
     push	{r4, r5, r6, r7, lr}
-    ldr	r1, =D_097D94E8
+    ldr	r1, =duel_phase_steps
     ldr	r0, =UnkRam_02019EE0
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23
@@ -337,7 +337,7 @@ F_08026250:
     .word UnkRam_02019EE0
     .ltorg
 .L_skip_15:
-    ldr	r1, =D_097D94E8
+    ldr	r1, =duel_phase_steps
     ldr	r4, =UnkRam_02019EE0
     ldrh	r2, [r4, #0]
     lsl	r0, r2, #23

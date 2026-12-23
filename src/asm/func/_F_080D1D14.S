@@ -101,7 +101,7 @@ F_080D1D14:
     asr	r0, r0, #8
     sub	r0, #56
     mov	r9, r0
-    ldr	r0, =UnkRam_0203B630
+    ldr	r0, =PackOpening
     ldr	r2, =0x0000173E
     add	r6, r0, r2
     ldrh	r3, [r6, #0]

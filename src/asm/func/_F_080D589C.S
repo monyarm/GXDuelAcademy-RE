@@ -32,7 +32,7 @@ F_080D589C:
     add	r1, r5, #0
     movs	r3, #14
     bl	F_08000B14
-    ldr	r2, =D_097F37F0 + 0xC
+    ldr	r2, =password_messages + 4 + 0xC
     movs	r0, #120
     str	r0, [sp, #0]
     movs	r0, #128

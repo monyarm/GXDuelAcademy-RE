@@ -23,7 +23,7 @@ F_080D18EC:
     and	r0, r1
     strh	r0, [r2, #0]
 .L_skip_5:
-    ldr	r1, =UnkRam_0203B630
+    ldr	r1, =PackOpening
     ldr	r0, =0x000017A5
     add	r1, r1, r0
     movs	r0, #1

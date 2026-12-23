@@ -2,7 +2,7 @@
 .thumb
 F_080C6DE0:
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =UnkRam_02019D70
+    ldr	r0, =CardTrade
     ldr	r1, [r0, #8]
     lsr	r1, r1, #12
     add	r1, #48

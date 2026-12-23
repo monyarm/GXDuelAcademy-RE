@@ -42,7 +42,7 @@ F_080D26B8:
     .ltorg
 .L_skip_3:
     movs	r1, #0
-    ldr	r5, =UnkRam_0203B630
+    ldr	r5, =PackOpening
     add	r4, #1
     ldrh	r0, [r7, #0]
     cmp	r1, r0

@@ -5,7 +5,7 @@ F_080C6EF8:
     mov	r7, r8
     push	{r7}
     sub	sp, #4
-    ldr	r1, =UnkRam_02019D70
+    ldr	r1, =CardTrade
     movs	r0, #16
     ldrb	r2, [r1, #10]
     and	r0, r2
@@ -16,7 +16,7 @@ F_080C6EF8:
     beq	.L_skip
     bl	F_080C6DE0
 .L_skip:
-    ldr	r1, =UnkRam_02019D70
+    ldr	r1, =CardTrade
     movs	r0, #4
     ldrb	r3, [r1, #8]
     and	r0, r3
@@ -45,7 +45,7 @@ F_080C6EF8:
     movs	r3, #0
     bl	ObjAnimeDraw
 .L_skip_2:
-    ldr	r5, =UnkRam_02019D70
+    ldr	r5, =CardTrade
     ldrb	r0, [r5, #0]
     cmp	r0, #0
     blt	.L_skip_5
@@ -99,7 +99,7 @@ F_080C6EF8:
     movs	r3, #0
     bl	ObjAnimeDraw
 .L_skip_5:
-    ldr	r1, =UnkRam_02019D70
+    ldr	r1, =CardTrade
     ldrb	r3, [r1, #0]
     cmp	r3, #2
     bls	.L_skip_9
@@ -111,7 +111,7 @@ F_080C6EF8:
 .L_skip_10:
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r4, =UnkRam_02019D70
+    ldr	r4, =CardTrade
     ldrh	r1, [r4, #8]
     lsl	r0, r1, #20
     asr	r0, r0, #24
@@ -135,7 +135,7 @@ F_080C6EF8:
     movs	r2, #116
     bl	F_080E30D8
 .L_skip_11:
-    ldr	r0, =UnkRam_02019D70
+    ldr	r0, =CardTrade
     ldrb	r1, [r0, #0]
     add	r2, r0, #0
     cmp	r1, #4
@@ -160,7 +160,7 @@ F_080C6EF8:
     movs	r0, #129
     lsl	r0, r0, #7
     mov	r8, r0
-    ldr	r7, =UnkRam_02019D70
+    ldr	r7, =CardTrade
     movs	r6, #32
 .L_loop:
     movs	r0, #240

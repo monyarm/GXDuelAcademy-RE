@@ -23,13 +23,26 @@ struct TimedDuelScreen
     u32 unk_18_14:9;
     u32 unk_18_23:9;
     u8 unk_1C_0:3;
-    u8 unk_1C_3:5;
+    u8 puzzle_step:3; /* RunPuzzleScreen */
+    u8 unk_1C_6:2;
     u8 unk_1D[1];
     u16 unk_1E;
     u32 unk_20;
     struct ObjAnime objects[2]; /* _F_080EB160, _F_080C98CC */
-}; /* size 0x4C */
+    u8 unk_4C[0x28];
+}; /* size 0x74 */
 
 extern struct TimedDuelScreen TimedDuelScreen;
+
+/* the choice of the timed duel (0x080C9000) uses the start of the same memory */
+struct TimedDuelSelect
+{
+    u8 unk_0[0xD];
+    u8 unk_D_0:2;
+    u8 step:3; /* RunTimedDuelSelect */
+    u8 unk_D_5:3;
+    u8 unk_E[2];
+};
+#define TIMED_DUEL_SELECT ((struct TimedDuelSelect *)&TimedDuelScreen)
 
 #endif

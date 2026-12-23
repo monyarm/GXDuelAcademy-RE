@@ -1,0 +1,32 @@
+#include "global.h"
+#include "structs/EndingScreen.h"
+#include "structs/SysState.h"
+#include "structs/TextState.h"
+#include "game/steps.h"
+#include "structs/RoomState.h"
+
+#define HAS_FRAME_WORK(step) ((step) != 0 && (step) != 6)
+
+extern const StepFunc room_steps[];
+
+void F_0809E094(void);
+void F_0809E0A4(void);
+
+s32 F_0809FCA0(void) {
+    s32 step;
+
+    if (room_steps[step = SysState.step_1] != NULL) {
+        s32 current;
+
+        if (HAS_FRAME_WORK(step)) F_0809E094();
+        if (room_steps[SysState.step_1]()) {
+            SysState.step_1++;
+            RESET_STEPS_FROM_2();
+            RoomState.unk_154_0 = 0;
+        }
+        current = SysState.step_1;
+        if (HAS_FRAME_WORK(current)) F_0809E0A4();
+        return 0;
+    }
+    return 1;
+}

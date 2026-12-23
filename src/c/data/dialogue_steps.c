@@ -1,0 +1,25 @@
+#include "global.h"
+#include "game/steps.h"
+
+u16 F_080BBDD8(void);
+u16 FormatTextProcessor(void);
+u16 F_080BCB84(void);
+u16 F_080BCCB4(void);
+u16 F_080BCE78(void);
+u16 F_080BCF3C(void);
+u16 F_080BD0E4(void);
+u16 F_080BD19C(void);
+u16 F_080BD20C(void);
+u16 F_080BD358(void);
+
+extern const u8 table_17D738C[];
+
+const u8 *const D_097F0D94 = table_17D738C + 0xC;
+
+/* DialogUpdateAndCheckBusy */
+const StepFunc dialogue_steps[] = {
+    F_080BBDD8, FormatTextProcessor, F_080BCB84, F_080BCCB4, F_080BCE78, F_080BCF3C,
+    F_080BD0E4, F_080BD19C,          F_080BD20C, F_080BD358, NULL,
+};
+
+const u16 thresholds_17F0DC4[] = {112, 450, 1800, 16200};

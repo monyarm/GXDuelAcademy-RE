@@ -114,7 +114,7 @@ EffectFuhRinKaZan:
     b	.L_return
 .L_skip_16:
     ldr	r0, =str_select_effect_to_activate
-    ldr	r3, =D_097D9664
+    ldr	r3, =fuh_rin_ka_zan_texts
     add	r1, r6, #4
     add	r1, r5, r1
 .L_skip_10:
@@ -134,7 +134,7 @@ EffectFuhRinKaZan:
     .ltorg
 .L_skip_17:
     ldr	r0, =str_select_effect_to_activate
-    ldr	r4, =D_097D9664
+    ldr	r4, =fuh_rin_ka_zan_texts
     add	r1, r6, #4
     add	r1, r5, r1
     ldr	r1, [r1, #0]

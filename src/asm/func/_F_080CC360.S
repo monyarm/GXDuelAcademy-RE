@@ -37,7 +37,7 @@ F_080CC360:
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_2
-    ldr	r0, =F_080C51C4 + 0x75
+    ldr	r0, =RunPda+1
     str	r0, [r6, #0]
     movs	r1, #249
     lsl	r1, r1, #1

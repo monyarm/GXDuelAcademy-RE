@@ -29,7 +29,7 @@ F_080D51D8:
     lsr	r7, r0, #20
     movs	r2, #5
     mov	r9, r2
-    ldr	r1, =UnkRam_0203B630
+    ldr	r1, =PackOpening
     movs	r3, #189
     lsl	r3, r3, #5
     add	r0, r1, r3

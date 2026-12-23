@@ -22,8 +22,9 @@ F_080C520C:
     pop	{r1}
     bx	r1
     .hword 0x0000
+RunPda:
     push	{r4, r5, lr}
-    ldr	r2, =D_097F34E8
+    ldr	r2, =pda_steps
     ldr	r4, =SysState
     movs	r0, #248
     lsl	r0, r0, #1

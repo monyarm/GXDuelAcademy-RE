@@ -1,0 +1,75 @@
+#include "global.h"
+#include "game/steps.h"
+
+u16 F_080C5108(void);
+u16 F_080C51C4(void);
+u16 F_080C51E8(void);
+u16 F_080C520C(void);
+u16 F_080C5478(void);
+u16 F_080C5518(void);
+u16 F_080C564C(void);
+u16 F_080C56EC(void);
+u16 F_080C57E4(void);
+u16 F_080C59F8(void);
+u16 F_080C5C98(void);
+u16 F_080C5DB0(void);
+u16 F_080C7FD4(void);
+u16 F_080C8014(void);
+u16 F_080C8120(void);
+u16 F_080C84A0(void);
+u16 F_080C86AC(void);
+u16 F_080C8B08(void);
+u16 TimedDuelSelectionSm(void);
+u16 F_080C93C8(void);
+u16 F_080C93F0(void);
+u16 F_080CC360(void);
+u16 F_080CC45C(void);
+u16 F_080CCC80(void);
+u16 F_080CCCEC(void);
+u16 F_080CCD7C(void);
+u16 F_080CCE44(void);
+u16 F_080D177C(void);
+u16 F_080D17EC(void);
+u16 F_080D1958(void);
+u16 F_080D1818(void);
+u16 F_080D18EC(void);
+u16 F_080D197C(void);
+
+/* F_080C50C8 goes up and down through them */
+const u16 pda_cursor_colors[] = {
+    RGB(0, 12, 4), RGB(0, 16, 5),  RGB(0, 20, 6),  RGB(0, 25, 8),
+    RGB(2, 26, 9), RGB(4, 28, 11), RGB(6, 30, 13), RGB(8, 31, 15),
+};
+
+/* RunPda */
+const StepFunc pda_steps[] = {
+    F_080C5108, F_080C51C4, F_080C51E8, F_080C520C, NULL,
+};
+
+/* RunPdaPage */
+const StepFunc pda_pages[] = {
+    F_080C5478, F_080C5518, F_080C564C, F_080C56EC, F_080C57E4, F_080C59F8, F_080C5C98, F_080C5DB0, NULL,
+};
+
+/* frames F_080C6BD8 waits, by text speed */
+const u16 D_097F3520[] = {2, 1, 0, 0};
+
+/* RunCardTrade */
+const StepFunc card_trade_steps[] = {
+    F_080C7FD4, F_080C8014, F_080C8120, F_080C84A0, F_080C86AC, NULL,
+};
+
+/* RunTimedDuelSelect */
+const StepFunc timed_duel_select_steps[] = {
+    F_080C8B08, TimedDuelSelectionSm, F_080C93C8, F_080C93F0, NULL,
+};
+
+/* RunDay */
+const StepFunc day_steps[] = {
+    F_080CC360, F_080CC45C, F_080CCC80, F_080CCCEC, F_080CCD7C, F_080CCE44, NULL,
+};
+
+/* RunPackOpening */
+const StepFunc pack_opening_steps[] = {
+    F_080D177C, F_080D17EC, F_080D1958, F_080D1818, F_080D177C, F_080D18EC, F_080D1958, F_080D197C, NULL,
+};

@@ -6,7 +6,7 @@ F_080DAAF0:
     mov	r6, r8
     push	{r6, r7}
     ldr	r1, =credits_roll0
-    ldr	r2, =UnkRam_02019E60
+    ldr	r2, =EndingScreen
     ldrb	r3, [r2, #4]
     lsl	r0, r3, #2
     add	r0, r0, r1
@@ -39,7 +39,7 @@ F_080DAAF0:
     movs	r1, #128
     lsl	r1, r1, #4
     bl	FastClearMemory
-    ldr	r1, =UnkRam_02019E60
+    ldr	r1, =EndingScreen
     ldrb	r2, [r1, #10]
     lsl	r0, r2, #2
     add	r0, r0, r7
@@ -145,7 +145,7 @@ F_080DAAF0:
     cmp	r0, #0
     bne	.L_loop
 .L_skip_5:
-    ldr	r0, =UnkRam_02019E60
+    ldr	r0, =EndingScreen
     ldrb	r2, [r0, #10]
     lsl	r1, r2, #1
     add	r1, r1, r2
@@ -185,7 +185,7 @@ F_080DAAF0:
 .L_skip_12:
     add	r5, #4
     add	r6, #1
-    ldr	r0, =UnkRam_02019E60
+    ldr	r0, =EndingScreen
     ldrb	r0, [r0, #10]
     cmp	r6, r0
     blt	.L_loop_2

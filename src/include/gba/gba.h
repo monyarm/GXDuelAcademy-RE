@@ -122,6 +122,9 @@ typedef volatile unsigned int vu32;
 #define REG_WAITCNT   (*(vu16 *)0x04000204)
 #define REG_IME       (*(vu16 *)0x04000208)
 
+/* a color of the palette, 0..31 each */
+#define RGB(r, g, b) ((r) | (g) << 5 | (b) << 10)
+
 #include "dma.h"
 
 #endif

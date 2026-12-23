@@ -51,12 +51,36 @@ struct CalendarScreen
 /* the name entry's use of it */
 struct NameEntryScreen
 {
-    u16 unk_0_0:7;
+    u8 unk_0_0:1;
+    u8 unk_0_1:1;
+    u8 unk_0_2:5;
     u16 unk_0_7:4; /* wraps after 15 */
     u16 unk_0_11:5;
-    u8 unk_2[0x52];
+    u8 unk_2[2];
+    u8 name[8]; /* as entered */
+    u8 unk_C[0x48];
 };
 #define NAME_ENTRY_SCREEN ((struct NameEntryScreen *)&ScreenWork)
+
+/* that of the title screen */
+struct TitleScreen
+{
+    u16 unk_0;
+    u16 skipped;
+    u8 unk_4[0x50];
+};
+#define TITLE_SCREEN ((struct TitleScreen *)&ScreenWork)
+
+/* that of the password machine */
+struct PasswordScreen
+{
+    u8 digits[8];
+    u8 unk_8[8];
+    u8 unk_10_0:7;
+    u8 unk_10_7:1;
+    u8 unk_11[0x43];
+};
+#define PASSWORD_SCREEN ((struct PasswordScreen *)&ScreenWork)
 
 /* and that of the list at 0x080BE000, whose map holds 18 of its rows */
 struct RowListScreen
