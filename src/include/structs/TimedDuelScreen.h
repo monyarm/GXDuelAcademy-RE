@@ -17,7 +17,7 @@ struct TimedDuelScreen
     u32 background_x:9;
     u32 open_step:4;
     u32 puzzle_step:4;
-    u8 puzzle_substep:4 __attribute__((packed));
+    u16 puzzle_substep:4 __attribute__((packed));
     u8 puzzle_screen_step:3;
     u8 unk_1C_6:2;
     u8 unk_1D[1];
@@ -28,6 +28,10 @@ struct TimedDuelScreen
 }; /* size 0x74 */
 
 extern struct TimedDuelScreen TimedDuelScreen;
+
+/* the level under the cursor */
+#define PUZZLE_LEVEL \
+    ((TimedDuelScreen.first_entry + TimedDuelScreen.chosen_entry) % TimedDuelScreen.entry_count)
 
 /* the choice of the timed duel (0x080C9000) uses the start of the same memory */
 struct TimedDuelSelect

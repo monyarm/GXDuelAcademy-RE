@@ -91,7 +91,7 @@
   "fixed_date_8_planned",
   "home_for_the_night",   // _F_080EE254, until the next day
   // 80
-  "more_tutorials",   // 9 of the 11 tutorial chapters are open (F_080E9654)
+  "more_tutorials",   // 9 of the 11 tutorial chapters are open (CountPuzzleLevels)
   "all_tutorials",
   "exam_topic_announced",   // 387
   "dorothy_gift_pending",   // 1009, 1012

@@ -92,7 +92,7 @@ struct SysState
     u8 unk_202_0:1;
     u8 unk_202_1:7;
     u8 unk_203[1];
-    u32 unk_204;
+    u16 (*run_duel)(void); /* the duel StartDuel set up: a step until it returns 1 */
     u16 duel_kind:3;
     u16 unk_208_3:1;
     u16 unk_208_4:6;

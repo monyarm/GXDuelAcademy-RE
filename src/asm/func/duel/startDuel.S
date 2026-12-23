@@ -58,7 +58,7 @@ StartDuel:
     add	r0, #4
     add	r0, r4, r0
     ldr	r0, [r0, #0]
-    ldr	r1, =SysState + SysState_unk_204
+    ldr	r1, =SysState + SysState_run_duel
     str	r0, [r1, #0]
     ldr	r2, =SysState + SysState_unk_228_0
     ldr	r0, [r2, #0]

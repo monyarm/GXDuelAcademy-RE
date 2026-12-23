@@ -94,7 +94,7 @@
     "42": {"name": "edit_deck", "note": "the deck editor (F_080B0234), after \"Is your Deck ready?\" - no"},
     "43": {"name": "music", "params": ["music"], "note": "bits 8-15 (options) are never used"},
     "44": {"name": "stop_music"},
-    "45": {"name": "tutorial", "note": "the list of duel tutorials (F_080E967C)"},
+    "45": {"name": "tutorial", "note": "the list of duel tutorials (InitPuzzleScreen)"},
     "46": {"name": "set_rank", "params": ["rank"], "note": "\"Your title is now ...\""},
     "47": {"name": "npc_fade_out", "params": ["character"], "note": "36 = everyone on stage"},
     "48": {"name": "npc_fade_in", "params": [{"pack": [["character", 0, 8], ["int", 8, 8]]}]},

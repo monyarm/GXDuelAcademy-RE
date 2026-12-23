@@ -102,11 +102,11 @@ TimedDuelPackChoiceSm:
     ldrb	r1, [r4, #10]
     lsl	r0, r1, #28
     lsr	r0, r0, #28
-    bl	F_080C9820
+    bl	LoadTimedDuelPlates
     ldrb	r2, [r4, #10]
     lsl	r0, r2, #28
     lsr	r0, r0, #28
-    bl	F_080C8A08
+    bl	LoadChosenTitle
     ldrb	r5, [r4, #11]
     lsr	r0, r5, #6
     movs	r3, #3

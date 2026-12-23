@@ -169,7 +169,7 @@ F_080EB160:
     ldr	r0, =OBJ_PLTT + 0x1E2
     mov	r2, r9
     strh	r2, [r0, #0]
-    bl	F_080EA740
+    bl	DrawPuzzleLevelTitles
     movs	r1, #184
     lsl	r1, r1, #5
     add	r0, r1, #0

@@ -53,7 +53,7 @@ F_0809F48C:
     b	.L_skip_7
     .ltorg
 .L_skip:
-    bl	F_080E967C
+    bl	InitPuzzleScreen
     b	.L_skip_8
 .L_skip_5:
     bl	RunPuzzleScreen

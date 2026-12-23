@@ -8,7 +8,7 @@ void ClearScreenFade(void);
 s32 FadeOut(s32 speed);
 s32 FadeIn(s32 speed);
 void RoomCleanupForMenu(u32);
-u16 F_080E967C(void);
+u16 InitPuzzleScreen(void);
 u16 RunPuzzleScreen(void);
 void F_0809BF5C(void);
 void F_0809BF84(void);
@@ -34,7 +34,7 @@ s32 EventPuzzleScreen(void) {
             RoomState.step++;
             break;
         case 1:
-            if (F_080E967C() != 1) break;
+            if (InitPuzzleScreen() != 1) break;
             RoomState.step++;
             break;
         case 2:

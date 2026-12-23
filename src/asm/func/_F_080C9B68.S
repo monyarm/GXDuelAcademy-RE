@@ -140,7 +140,7 @@ F_080C9B68:
     ldr	r0, =OBJ_PLTT + 0x1E2
     mov	r1, r8
     strh	r1, [r0, #0]
-    bl	F_080C94DC
+    bl	DrawTimedDuelTierTitles
     movs	r2, #152
     lsl	r2, r2, #5
     add	r0, r2, #0

@@ -18,7 +18,7 @@ F_080EA4D4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    bl	F_080E967C
+    bl	InitPuzzleScreen
     ldrh	r2, [r4, #0]
     lsl	r1, r2, #18
     lsr	r1, r1, #24

@@ -42,7 +42,7 @@ TimedDuelRulesPopupSm:
     movs	r1, #15
     and	r0, r1
     lsl	r0, r0, #6
-    ldr	r1, =~Date_month_MASK
+    ldr	r1, =~TimedDuelSelect_list_substep_MASK
     and	r1, r5
     orr	r1, r0
     strh	r1, [r4, #12]
@@ -90,7 +90,7 @@ TimedDuelRulesPopupSm:
     movs	r0, #15
     and	r1, r0
     lsl	r1, r1, #6
-    ldr	r0, =~Date_month_MASK
+    ldr	r0, =~TimedDuelSelect_list_substep_MASK
     and	r0, r2
     orr	r0, r1
     strh	r0, [r4, #12]
@@ -115,7 +115,7 @@ TimedDuelRulesPopupSm:
     bne	.L_skip_4
     strh	r1, [r6, #0]
     strh	r1, [r3, #0]
-    ldr	r0, =~Date_month_MASK
+    ldr	r0, =~TimedDuelSelect_list_substep_MASK
     and	r0, r5
     strh	r0, [r4, #12]
     movs	r0, #33

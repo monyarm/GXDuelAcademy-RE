@@ -416,7 +416,7 @@ F_08087E6C:
     orr	r0, r2
     strb	r0, [r1, #0]
     add	r0, r5, #0
-    bl	F_080B8978
+    bl	SortShownCardList
     b	.L_case_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

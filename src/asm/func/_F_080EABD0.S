@@ -51,7 +51,7 @@ F_080EABD0:
     lsr	r4, r4, #16
     ldr	r0, [sp, #0]
     add	r1, r4, #0
-    bl	F_080E971C
+    bl	GetPuzzleId
     lsl	r0, r0, #16
     lsr	r1, r0, #16
     movs	r5, #0
