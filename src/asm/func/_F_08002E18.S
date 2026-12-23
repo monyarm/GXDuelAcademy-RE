@@ -37,7 +37,7 @@ F_08002E18:
     movs	r1, #130
     add	r2, r5, #0
     movs	r3, #2
-    bl	F_08002254
+    bl	ShowCardPicture
     cmp	r4, #21
     beq	.L_skip
     cmp	r4, #21

@@ -1,6 +1,5 @@
 #include "global.h"
 #include "structs/CardListData.h"
-#include "structs/MapMenu.h"
 #include "structs/TextState.h"
 #include "game/text.h"
 #include "structs/CardListScreen.h"

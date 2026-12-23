@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 
 void FastClearMemory(void *dst, u32 size);
 void F_080C9DA4(u16 row, u16 size, u16 *map, const u16 *cells, u8 palette);

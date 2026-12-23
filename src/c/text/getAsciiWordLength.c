@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 
 /* the length of the ASCII word a text starts with, with the . ! ? ; : after it */
 s32 GetAsciiWordLength(const char *text) {

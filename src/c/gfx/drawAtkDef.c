@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 
 void F_080DFCE0(const u8 *glyph, s32 x, s32 y, u8 color);
 extern const u8 stat_font[][8];

@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "strings/system_string.h"
 #include "structs/DuelField.h"
 #include "structs/DuelFieldState.h"

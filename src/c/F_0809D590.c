@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 
 extern const u8 card_bitmaps[][80 * 80];
 extern const u16 card_palettes[][64];

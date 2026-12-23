@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "game/gfx.h"
 
 extern const u16 *const pack_bitmap_table[];

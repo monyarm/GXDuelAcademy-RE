@@ -9,7 +9,8 @@ struct MonsterRecord
     u8 unk_3_1:7;
     u16 unk_4_0:1;
     u16 unk_4_1:8;
-    u16 unk_4_9:2;
+    u16 unk_4_9:1;
+    u16 unk_4_10:1;
     u32 unk_4_11:21;
     u8 unk_8_0:4;
     u8 unk_8_4:4;

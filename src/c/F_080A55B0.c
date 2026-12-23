@@ -8,7 +8,7 @@ void F_080A55B0(void) {
     u16 *map = (u16 *)((u8 *)&VRAM + 0xF280);
     u32 i, filled;
     u32 tile;
-    s32 value = (s16)screen->unk_12 < 0 ? 0 : screen->unk_12;
+    s32 value = screen->unk_12 < 0 ? 0 : (u16)screen->unk_12;
 
     if (screen->unk_14 != 0) {
         filled = Div(value * 30, screen->unk_14);

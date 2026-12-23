@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "strings/str_licensed_by_nintendo.h"
 #include "structs/DuelState.h"
 #include "structs/SaveData.h"

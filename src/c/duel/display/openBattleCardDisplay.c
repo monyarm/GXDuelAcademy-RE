@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "game/gfx.h"
 #include "structs/ActionQueue.h"
 #include "structs/BattleState.h"

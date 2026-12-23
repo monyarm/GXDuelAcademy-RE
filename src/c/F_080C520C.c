@@ -1,6 +1,5 @@
 #include "global.h"
 #include "structs/EndingScreen.h"
-#include "structs/MapMenu.h"
 #include "game/save.h"
 #include "game/steps.h"
 #include "structs/SaveData.h"

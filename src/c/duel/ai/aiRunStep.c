@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "structs/AiState.h"
 
 extern const StepFunc ai_plan_steps[] asm("ai_group_handler_ptrs+12");

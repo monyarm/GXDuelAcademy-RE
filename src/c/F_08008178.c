@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "duels.h"
 #include "game/gfx.h"
 #include "structs/Duelist.h"

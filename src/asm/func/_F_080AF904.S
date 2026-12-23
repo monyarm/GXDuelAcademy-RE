@@ -368,7 +368,7 @@ F_080AF904:
     ldr	r6, =0x00000255
     add	r0, r6, #0
     ldr	r1, [sp, #0]
-    bl	F_080AF788
+    bl	DrawMonsterKindMark
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_25

@@ -1,6 +1,5 @@
 #include "global.h"
 #include "structs/CardListData.h"
-#include "structs/MapMenu.h"
 #include "structs/CardListScreen.h"
 
 void F_080B0998(const u8 *src, u8 *dst, u16 stride, u16 index);

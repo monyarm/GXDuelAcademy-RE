@@ -145,7 +145,7 @@ F_08021A90:
     .ltorg
 .L_skip_10:
     movs	r0, #1
-    bl	F_08011300
+    bl	IsHandRevealed
     cmp	r0, #0
     beq	.L_skip_13
     b	.L_skip_14

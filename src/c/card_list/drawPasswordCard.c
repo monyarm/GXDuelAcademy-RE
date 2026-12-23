@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "structs/CardListScreen.h"
 
 void AddOamEntry(u32 position, u32 attr, u16 tile);

@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "game/gfx.h"
 #include "structs/IslandArea.h"
 #include "structs/MapScreen.h"

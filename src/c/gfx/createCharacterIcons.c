@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "structs/MapIcon.h"
 
 void CopyData(void *dst, const void *src, u32 size);

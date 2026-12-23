@@ -14,7 +14,7 @@ import re
 from gxda import paths
 
 STRUCTS_DIR = os.path.join(paths.INCLUDE_DIR, 'structs')
-NAME = re.compile(r'^\s*(?:struct\s+(\w+)\s*$|extern\s+(?:const\s+)?(?:struct\s+)?\w+[\s*]+(\w+)|#define\s+(\w+))', re.M)
+NAME = re.compile(r'^\s*(?:struct\s+(\w+)\s*$|extern\s+(?:const\s+)?(?:struct\s+)?\w+[\s*]+(?:const\s+)?(\w+)|#define\s+(\w+))', re.M)
 COMMENT = re.compile(r'/\*.*?\*/|//[^\n]*', re.S)
 
 

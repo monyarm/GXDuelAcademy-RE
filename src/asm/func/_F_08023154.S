@@ -66,7 +66,7 @@ F_08023154:
     lsr	r0, r1, #1
     cmp	r5, r0
     bge	.L_skip_4
-    ldr	r7, =EffectContext + EffectContext_chain + CardChain_unk_242 + 0x2
+    ldr	r7, =EffectContext + EffectContext_unk_548
     movs	r0, #144
     lsl	r0, r0, #2
     add	r3, r7, r0

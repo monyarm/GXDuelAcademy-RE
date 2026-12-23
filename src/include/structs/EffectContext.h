@@ -33,7 +33,8 @@ struct EffectContext
     u8 unk_1[0x2D3];
     struct CardEffectArgs unk_2D4[2];
     struct CardChain chain;
-    u8 unk_548[0x5C];
+    struct CardEffectArgs unk_548[3];
+    u8 unk_590[0x14];
     struct CardEffectArgs hook_args[2];
     u8 unk_5D4[0x1B4];
     u8 unk_788;

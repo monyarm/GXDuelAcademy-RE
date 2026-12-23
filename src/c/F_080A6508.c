@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 
 extern const u16 *const exam_ui_tiles_table[];
 extern const u16 *const exam_ui_palettes_table[];

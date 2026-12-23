@@ -1,6 +1,5 @@
 #include "global.h"
 #include "structs/LayerManager.h"
-#include "structs/MapMenu.h"
 #include "structs/SysState.h"
 
 void F_080E1D84(void *dst, const void *src, u32 size);

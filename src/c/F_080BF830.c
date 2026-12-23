@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "structs/PdaScreen.h"
 
 extern const u8 scene_pda_ui_1[];

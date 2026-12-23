@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "structs/EndingScreen.h"
 
 typedef const void *const CardRotation[12];

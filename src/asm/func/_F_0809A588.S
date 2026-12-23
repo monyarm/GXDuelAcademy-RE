@@ -315,7 +315,7 @@ F_0809A588:
     cmp	r0, #0
     beq	.L_skip_31
     movs	r0, #1
-    bl	F_08011300
+    bl	IsHandRevealed
     cmp	r0, #0
     beq	.L_skip_32
     movs	r6, #1

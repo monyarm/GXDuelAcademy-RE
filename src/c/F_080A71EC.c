@@ -1,0 +1,54 @@
+#include "global.h"
+#include "structs/SysState.h"
+#include "structs/Unk1DC.h"
+
+s32 Div(s32 a, s32 b);
+void F_080A55B0(void);
+void F_080A56B4(u32);
+s32 F_080A57F0(void);
+s32 F_080A5838(void);
+s32 F_080A5880(void);
+
+/* a room screen's gauge filling up over 30 frames; 1 at the end */
+s32 F_080A71EC(void) {
+    s32 done = 0;
+    struct Unk1DC *screen = SysState.unk_1DC;
+
+    if (!screen->unk_544_6) {
+        F_080A56B4((u8)screen->unk_C + 1);
+        screen->unk_8 = 30;
+        screen->unk_544_6 = 1;
+    }
+    switch (screen->unk_53E) {
+        case 0:
+            if (F_080A57F0() == 1) {
+                screen->unk_8 = 30;
+                screen->unk_53E++;
+            }
+            break;
+        case 1:
+            if (--screen->unk_8 > 0) {
+                s32 value = screen->unk_12;
+
+                screen->unk_12 = value > Div((30 - screen->unk_8) * screen->unk_14, 30)
+                                     ? screen->unk_12
+                                     : Div((30 - screen->unk_8) * screen->unk_14, 30);
+                F_080A55B0();
+                screen->unk_12 = value;
+            } else {
+                screen->unk_12 = screen->unk_14;
+                screen->unk_544_7 = 1;
+                screen->unk_53E++;
+            }
+            break;
+        case 2:
+            if (F_080A5838() == 1) screen->unk_53E++;
+            break;
+        case 3:
+            if (F_080A5880() != 1) break;
+        default:
+            done = 1;
+            break;
+    }
+    return done;
+}

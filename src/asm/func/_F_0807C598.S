@@ -114,7 +114,7 @@ F_0807C598:
     cmp	r0, #0
     beq	.L_skip_10
 .L_skip_9:
-    bl	F_0807C3E0
+    bl	DrawAttackerMarks
     b	.L_skip_11
     .ltorg
 .L_skip_10:

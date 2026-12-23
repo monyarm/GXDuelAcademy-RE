@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "game/gfx.h"
 
 extern const u8 sprites_field_hands_a[];

@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "structs/DeckPool.h"
 #include "structs/Duelist.h"
 #include "structs/Unk19EE0.h"

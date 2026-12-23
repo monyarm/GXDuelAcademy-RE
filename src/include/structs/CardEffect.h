@@ -2,7 +2,7 @@
 #define CARD_EFFECT_H
 
 /* One card_effect_table record (ROM, sorted by card; tools/gxda/card_tables.py "effect",
-   card.json `effect`); hooks are NULL or -1 where the card has none (_F_0800F6E0 tests -1) */
+   card.json `effect`); hooks are NULL or -1 where the card has none */
 struct CardEffect
 {
     u32 card;

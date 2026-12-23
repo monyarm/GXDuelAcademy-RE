@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "audio_ids.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"

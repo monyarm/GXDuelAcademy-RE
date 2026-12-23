@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "audio_ids.h"
 #include "structs/SysState.h"
 

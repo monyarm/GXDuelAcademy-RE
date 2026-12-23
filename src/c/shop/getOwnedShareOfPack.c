@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "packs.h"
 #include "structs/SaveData.h"
 

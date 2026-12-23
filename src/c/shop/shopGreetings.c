@@ -1,6 +1,5 @@
 #include "global.h"
 #include "strings/text_pool.h"
-#include "structs/MapMenu.h"
 #include "structs/SaveData.h"
 #include "structs/ShopState.h"
 

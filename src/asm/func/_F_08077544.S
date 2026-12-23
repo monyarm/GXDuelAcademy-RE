@@ -372,7 +372,7 @@ F_08077544:
     bl	RecordMonsterSet
     b	.L_skip_30
 .L_skip_42:
-    bl	F_08070BCC
+    bl	OfferWarriorOfZera
     cmp	r0, #0
     bne	.L_skip_43
     b	.L_F_08077F52
@@ -437,7 +437,7 @@ F_08077544:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_49:
-    bl	F_08070D14
+    bl	OfferRedEyesBDragon
     cmp	r0, #0
     bne	.L_skip_50
     b	.L_F_08077F52
@@ -466,7 +466,7 @@ F_08077544:
     bl	RecordMonsterSet
     b	.L_skip_30
 .L_skip_53:
-    bl	F_08070F90
+    bl	OfferMonkFighter
     cmp	r0, #0
     bne	.L_skip_54
     b	.L_F_08077F52
@@ -480,7 +480,7 @@ F_08077544:
     bl	RecordMonsterSet
     b	.L_skip_30
 .L_skip_55:
-    bl	F_08071088
+    bl	OfferLeviaDragonDaedalus
     cmp	r0, #0
     bne	.L_skip_56
     b	.L_F_08077F52

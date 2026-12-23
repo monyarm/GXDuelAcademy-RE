@@ -35,7 +35,7 @@ F_0807EEC4:
     lsl	r7, r0, #1
     orr	r7, r2
     movs	r0, #1
-    bl	F_08011300
+    bl	IsHandRevealed
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     str	r0, [sp, #16]

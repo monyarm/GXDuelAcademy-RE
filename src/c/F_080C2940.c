@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 
 extern const u8 ui_pda_duelist_icons[], ui_pda_duelist_icons_gray[];
 

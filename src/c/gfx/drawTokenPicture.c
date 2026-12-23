@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 
 void CopyData(void *dst, const void *src, u32 size);
 extern const u8 *token_pointer_table[];

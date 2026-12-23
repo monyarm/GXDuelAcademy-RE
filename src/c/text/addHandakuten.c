@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 
 extern const u16 table_17EDD44[]; /* the first letter of the ha row, Katakana and Hiragana */
 

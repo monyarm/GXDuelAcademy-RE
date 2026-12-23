@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 
 extern const u8 bg_title_logo_jp[], bg_title_logo_jp_pal_0[];
 extern const u16 bg_title_logo_jp_map_0[], bg_title_logo_jp_map_1[];

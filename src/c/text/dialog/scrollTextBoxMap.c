@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "structs/SysState.h"
 #include "structs/Unk1C8.h"
 

@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "structs/LayerManager.h"
 #include "structs/RoomState.h"
 

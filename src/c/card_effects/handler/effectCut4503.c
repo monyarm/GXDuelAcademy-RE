@@ -1,6 +1,5 @@
 #include "global.h"
 #include "structs/Duelist.h"
-#include "structs/MapMenu.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"

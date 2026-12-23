@@ -1,5 +1,4 @@
 #include "global.h"
-#include "structs/MapMenu.h"
 #include "game/event.h"
 #include "game/save.h"
 #include "structs/RoomState.h"
