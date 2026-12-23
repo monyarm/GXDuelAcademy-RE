@@ -82,7 +82,7 @@ F_08026250:
     ldrb	r7, [r1, #0]
     orr	r0, r7
     strb	r0, [r1, #0]
-    bl	F_08025538
+    bl	RunDuelTimer
 .L_skip_4:
     movs	r0, #0
     b	.L_return
@@ -123,7 +123,7 @@ F_08026250:
     ldrb	r3, [r0, #0]
     orr	r1, r3
     strb	r1, [r0, #0]
-    bl	F_08025538
+    bl	RunDuelTimer
     bl	RunMessageOverDuel
     lsl	r0, r0, #16
     lsr	r6, r0, #16

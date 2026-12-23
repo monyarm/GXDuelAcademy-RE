@@ -25,7 +25,7 @@ u16 F_08087780(void) {
     }
     F_080B3884();
     F_080B002C();
-    F_080863F4();
+    DrawDuelCardListSprites();
     if (CardListParams.unk_0_0) {
         CardListParams.unk_0_0 = 0;
         F_080861A8();

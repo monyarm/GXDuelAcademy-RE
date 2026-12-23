@@ -30,7 +30,7 @@ F_0807BABC:
     lsl	r1, r1, #8
     orr	r0, r1
     bl	PlaceToCursor
-    bl	F_0807BCD4
+    bl	GetFieldCursorPosition
     lsl	r1, r0, #16
     lsr	r1, r1, #16
     add	r1, #4

@@ -33,7 +33,7 @@ F_0809B910:
     movs	r3, #128
     lsl	r3, r3, #1
     movs	r2, #4
-    bl	F_080E282C
+    bl	PulsePalette
     b	.L_skip_3
     .ltorg
 .L_skip_2:
@@ -44,7 +44,7 @@ F_0809B910:
     add	r1, r1, r2
     ldr	r3, =0x00600140
     movs	r2, #4
-    bl	F_080E282C
+    bl	PulsePalette
 .L_skip_3:
     ldr	r0, =DuelFieldState + 0x38
     movs	r1, #16

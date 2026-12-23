@@ -21,7 +21,7 @@ F_0807C37C:
     bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_0807BCD4
+    bl	GetFieldCursorPosition
     lsl	r3, r0, #16
     lsr	r3, r3, #16
     lsr	r0, r0, #16

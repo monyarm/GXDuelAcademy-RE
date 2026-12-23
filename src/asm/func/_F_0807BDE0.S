@@ -32,7 +32,7 @@ F_0807BDE0:
     bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_0807BCD4
+    bl	GetFieldCursorPosition
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r4, r0, #16
@@ -198,7 +198,7 @@ F_0807BDE0:
     lsl	r0, r0, #8
     ldrb	r1, [r1, #0]
     orr	r0, r1
-    bl	F_0807BCD4
+    bl	GetFieldCursorPosition
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r4, r0, #16
@@ -356,7 +356,7 @@ F_0807BDE0:
     bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_0807BCD4
+    bl	GetFieldCursorPosition
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r4, r0, #16
@@ -395,7 +395,7 @@ F_0807BDE0:
     lsl	r0, r0, #8
     ldrb	r1, [r1, #0]
     orr	r0, r1
-    bl	F_0807BCD4
+    bl	GetFieldCursorPosition
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r4, r0, #16
@@ -604,7 +604,7 @@ F_0807BDE0:
     bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_0807BCD4
+    bl	GetFieldCursorPosition
     add	r1, r0, #0
     ldr	r4, =0x0000FFFF
     and	r4, r1
@@ -643,7 +643,7 @@ F_0807BDE0:
     lsl	r0, r0, #8
     ldrb	r1, [r1, #0]
     orr	r0, r1
-    bl	F_0807BCD4
+    bl	GetFieldCursorPosition
     add	r1, r0, #0
     ldr	r4, =0x0000FFFF
     and	r4, r1

@@ -79,7 +79,7 @@ F_08092210:
     lsl	r0, r6, #8
     ldrb	r1, [r1, #0]
     orr	r0, r1
-    bl	F_0807BCD4
+    bl	GetFieldCursorPosition
     add	r3, r0, #0
     ldrb	r0, [r4, #0]
     cmp	r0, #0

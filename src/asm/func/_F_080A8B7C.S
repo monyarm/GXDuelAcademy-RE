@@ -144,7 +144,7 @@ F_080A8B7C:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     add	r0, r2, #0
-    bl	F_080A8A88
+    bl	MoveNameEntryPanel
     movs	r0, #0
     bl	PlaySfx
 .L_skip_6:
@@ -229,7 +229,7 @@ F_080A8B7C:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     add	r0, r2, #0
-    bl	F_080A8A88
+    bl	MoveNameEntryPanel
     movs	r0, #0
     bl	PlaySfx
 .L_skip_12:

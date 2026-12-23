@@ -135,7 +135,7 @@ EffectMultiply:
 .L_skip_9:
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080320EC
+    bl	ConditionCut4810
     cmp	r0, #0
     bne	.L_skip_10
     b	.L_skip_7

@@ -21,7 +21,7 @@ s32 RunBattleSteps(void *work) {
                 EffectContext.unk_788 &= 1;
                 EffectContext.chain.unk_241 = 0;
                 EffectContext.chain.length = 0;
-                EffectContext.unk_7C7[5] &= 1;
+                EffectContext.unk_7CC_1 = 0;
                 EffectContext.unk_7BC_10 = 0;
                 UnkRam_02019EE0.phase_step = 9;
                 DUEL_FIELD->select.unk_24_15 = 0;

@@ -83,7 +83,7 @@ F_08001518:
     ldr	r0, [sp, #4]
     mov	r1, ip
     mov	r2, sl
-    bl	F_08001C78
+    bl	LoadLayerFace
     b	.L_skip_9
 .L_skip_8:
     add	r6, r7, #0

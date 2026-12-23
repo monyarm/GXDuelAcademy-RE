@@ -378,7 +378,7 @@ CardMenuStateMachine:
     bl	F_080B1DE8
     b	.L_skip_7
 .L_case_23:
-    bl	F_080B23E0
+    bl	CloseCardListBox
     b	.L_skip_10
 .L_case_13:
     ldr	r3, =0x00001818

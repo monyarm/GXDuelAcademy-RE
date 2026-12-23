@@ -405,7 +405,7 @@ F_0809A588:
     .ltorg
 .L_case_4:
     ldrh	r0, [r7, #10]
-    bl	F_08099AB8
+    bl	ChangeFieldLayout
     cmp	r0, #0
     beq	.L_return
 .L_skip_19:

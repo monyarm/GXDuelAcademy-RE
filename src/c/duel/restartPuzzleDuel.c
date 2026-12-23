@@ -1,0 +1,36 @@
+#include "global.h"
+#include "structs/Duelist.h"
+#include "structs/TargetSelect.h"
+#include "structs/DuelField.h"
+#include "structs/SysState.h"
+
+void ClearDuel(void);
+void F_0807A0AC(u16 duel);
+void F_080061E8(void);
+
+/* a puzzle duel starts over: the timers go on, and it is counted */
+void RestartPuzzleDuel(void) {
+    s32 seconds_0 = Duelist[0].unk_4;
+    s32 seconds_1 = Duelist[1].unk_4;
+    s32 retries = TargetSelect.unk_20_11;
+
+    SysState.duel_step = 0;
+    SysState.duel_substep = 1;
+    DUEL_FIELD->select.unk_24_15 = 0;
+    DUEL_FIELD->select.unk_24_23 = 0;
+    DUEL_FIELD->select.unk_24_31 = 0;
+    DUEL_FIELD->select.unk_28_7 = 0;
+    DUEL_FIELD->select.unk_28_15 = 0;
+    DUEL_FIELD->select.unk_28_23 = 0;
+    ClearDuel();
+    DUEL_FIELD->select.unk_1E_0 = 1;
+    F_0807A0AC(SysState.duel);
+    Duelist[0].unk_4 = seconds_0;
+    Duelist[1].unk_4 = seconds_1;
+    if (!SysState.unk_224_23) {
+        retries++;
+        if (retries > 10) retries = 10;
+        TargetSelect.unk_20_11 = retries;
+    }
+    F_080061E8();
+}

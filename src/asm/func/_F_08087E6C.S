@@ -445,7 +445,7 @@ F_08087E6C:
     bl	F_08087BDC
     b	.L_case_5
 .L_case_18:
-    bl	F_080B23E0
+    bl	CloseCardListBox
     b	.L_skip_10
 .L_case_8:
     ldr	r2, =CardListScreen_unk_1818_0

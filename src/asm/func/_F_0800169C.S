@@ -59,7 +59,7 @@ F_0800169C:
     ldrh	r3, [r7, #4]
     str	r5, [sp, #0]
     add	r0, r4, #0
-    bl	F_08001C78
+    bl	LoadLayerFace
     add	r6, r7, #0
     add	r6, #16
     add	r5, r7, #0

@@ -120,7 +120,7 @@ F_080D5C3C:
     ldr	r0, =ScreenWork
     ldrh	r0, [r0, #22]
     movs	r1, #24
-    bl	F_080D6CC0
+    bl	DrawPasswordBox
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -196,7 +196,7 @@ F_080D5C3C:
 .L_skip_5:
     movs	r0, #0
     movs	r1, #0
-    bl	F_080D6CC0
+    bl	DrawPasswordBox
 .L_skip_10:
     ldr	r3, =0x00000804
     add	sp, r3

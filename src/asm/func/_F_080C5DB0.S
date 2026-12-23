@@ -77,7 +77,7 @@ F_080C5DB0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    bl	F_080C6748
+    bl	RunPdaLinkPage
     cmp	r0, #0
     beq	.L_return
     ldr	r2, =PdaScreen

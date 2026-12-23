@@ -7,7 +7,7 @@ void F_080D6ACC(void);
 void DrawPasswordArrows(void);
 void F_080D6C5C(u32);
 void F_080D6B68(u32);
-void F_080D6CC0(u32, u32);
+void DrawPasswordBox(u32, u32);
 void F_080D6C84(void);
 void F_080D6BA8(void);
 
@@ -28,7 +28,7 @@ void DrawPasswordScreen(void) {
             F_080D6B68(7);
             break;
         case 4:
-            F_080D6CC0(0, 0);
+            DrawPasswordBox(0, 0);
         case 3:
             F_080D6B68(6);
             F_080D6C84();

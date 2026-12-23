@@ -6005,7 +6005,7 @@ CountEffectCandidates:
     lsl	r1, r1, #17
     lsr	r1, r1, #17
     mov	r0, r8
-    bl	F_0806E22C
+    bl	HasDragonCannonMaterials
     cmp	r0, #0
     beq	.L_F_0805E0FC_skip_2
     add	r0, r4, #0

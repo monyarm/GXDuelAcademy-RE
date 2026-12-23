@@ -169,7 +169,7 @@ F_08021D78:
     lsl	r1, r2, #17
     lsr	r1, r1, #17
     movs	r0, #0
-    bl	F_0806E22C
+    bl	HasDragonCannonMaterials
     cmp	r0, #0
     beq	.L_skip_16
     movs	r0, #0

@@ -4,7 +4,7 @@
 extern const u8 sprites_field_hands_a[];
 void F_080E3DA8(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 u32 PlaceToCursor(u32 place);
-u32 F_0807BCD4(u16 cursor);
+u32 GetFieldCursorPosition(u16 cursor);
 
 /* draws the hand that points at a place of the duel field, one of two pictures of it */
 void F_0807C6D4(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
@@ -19,7 +19,7 @@ void F_0807C6D4(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
             F_080E3DA8((u8 *)&OBJ_VRAM + 0x11C0, sprites_field_hands_a + 0x1800 + frame * 128, 4, 4, 16);
             break;
     }
-    position = F_0807BCD4(PlaceToCursor((player & 1) << 7 | (zone & 127) | index << 8));
+    position = GetFieldCursorPosition(PlaceToCursor((player & 1) << 7 | (zone & 127) | index << 8));
     x = position;
     y = position >> 16;
     if (kind != 0) {

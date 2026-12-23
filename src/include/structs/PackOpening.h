@@ -21,7 +21,8 @@ struct PackOpening
     u8 pack; /* whose cards are listed, PACK_COUNT for all */
     u8 unk_17A1[3];
     u8 unk_17A4_0:1;
-    u8 unk_17A4_1:7;
+    u8 unk_17A4_1:1;
+    u8 unk_17A4_2:6;
     u8 unk_17A4_8:1;
     u16 unk_17A4_9:8 __attribute__((packed));
     u32 unk_17A4_17:8;

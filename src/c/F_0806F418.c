@@ -9,29 +9,29 @@ void QueueActionParams(u16 action, u16 a, u16 b);
 
 /* one step of the summon MonsterRecord describes; 1 when it is over */
 s32 F_0806F418(void) {
-    switch (MonsterRecord.unk_5E_6) {
+    switch (MonsterRecord.step) {
         case 0:
-            F_080188AC(MonsterRecord.location, MonsterRecord.unk_3_0 << 15 |
-                                                   (MonsterRecord.unk_3_1 & 63) << 4 |
-                                                   MonsterRecord.unk_4_9 << 3 | MonsterRecord.unk_4_10 << 2);
-            QueueActionParams(PLAYER_ACTION(MonsterRecord.unk_3_0, 59), MonsterRecord.location, 8);
-            MonsterRecord.unk_5E_6++;
+            F_080188AC(MonsterRecord.location, MonsterRecord.player << 15 | (MonsterRecord.zone & 63) << 4 |
+                                                   MonsterRecord.face_up << 3 |
+                                                   MonsterRecord.defense_position << 2);
+            QueueActionParams(PLAYER_ACTION(MonsterRecord.player, 59), MonsterRecord.location, 8);
+            MonsterRecord.step++;
             return 0;
         case 1:
             F_080185D4();
-            MonsterRecord.unk_5E_6++;
+            MonsterRecord.step++;
             return 0;
         case 2:
             QueueActionParams(85, MonsterRecord.location, 1);
-            MonsterRecord.unk_5E_6++;
+            MonsterRecord.step++;
             MonsterRecord.unk_5E_13 = 0;
             return 0;
         case 3:
-            if (!F_0806CE2C(MonsterRecord.unk_3_0, MonsterRecord.location, MonsterRecord.unk_5E_2,
+            if (!F_0806CE2C(MonsterRecord.player, MonsterRecord.location, MonsterRecord.unk_5E_2,
                             MonsterRecord.unk_5C))
                 return 0;
             MonsterRecord.unk_5E_13 = 0;
-            MonsterRecord.unk_5E_6++;
+            MonsterRecord.step++;
             return 0;
     }
     return 1;

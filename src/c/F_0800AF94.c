@@ -20,10 +20,10 @@ typedef struct
 
 extern DuelState_t DuelState_ asm("DuelState");
 
-s32 F_08099AB8(u16);
+s32 ChangeFieldLayout(u16);
 
 void F_0800AF94(void) {
-    if (F_08099AB8((u16)DuelState_.val) != 0) {
+    if (ChangeFieldLayout((u16)DuelState_.val) != 0) {
         DuelState_.flag = 0;
     }
 }

@@ -74,7 +74,7 @@ F_080017E8:
     str	r3, [sp, #0]
     mov	r0, sl
     mov	r3, r8
-    bl	F_08001C78
+    bl	LoadLayerFace
     b	.L_skip_9
 .L_skip_8:
     add	r6, r7, #0

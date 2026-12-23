@@ -60,7 +60,7 @@ F_080A9048:
     beq	.L_skip_6
     add	r0, r5, #0
     add	r1, r6, #0
-    bl	F_080A8A88
+    bl	MoveNameEntryPanel
     b	.L_skip_7
     .ltorg
 .L_skip_6:

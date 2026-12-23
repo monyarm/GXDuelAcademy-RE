@@ -44,7 +44,7 @@ F_0806BF38:
     bl	F_0806EF38
     b	.L_skip_4
 .L_case_2:
-    bl	F_0806F308
+    bl	FlipMonsterFaceUp
     b	.L_skip_4
 .L_case_4:
     bl	F_08071180

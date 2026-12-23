@@ -11,7 +11,7 @@ struct DFS
 extern struct DFS DuelFieldState_ asm("DuelFieldState");
 
 s32 F_0807DCE4(void);
-s32 F_0807BBB4(void);
+s32 ShowCardPutDown(void);
 s32 F_08080A44(void);
 
 u16 F_08091ED4(void) {
@@ -25,7 +25,7 @@ u16 F_08091ED4(void) {
             var_r0 = F_0807DCE4();
             break;
         case 1:
-            var_r0 = F_0807BBB4();
+            var_r0 = ShowCardPutDown();
             break;
         case 2:
             var_r0 = F_08080A44();

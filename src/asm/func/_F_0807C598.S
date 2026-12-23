@@ -37,7 +37,7 @@ F_0807C598:
     lsl	r0, r1, #8
     ldrb	r2, [r5, #0]
     orr	r0, r2
-    bl	F_0807BCD4
+    bl	GetFieldCursorPosition
     add	r6, r0, #0
     ldr	r0, =0x0000FFFF
     and	r6, r0
@@ -45,7 +45,7 @@ F_0807C598:
     lsl	r0, r1, #8
     ldrb	r5, [r5, #0]
     orr	r0, r5
-    bl	F_0807BCD4
+    bl	GetFieldCursorPosition
     lsr	r1, r0, #16
     movs	r2, #0
     ldrb	r0, [r4, #0]

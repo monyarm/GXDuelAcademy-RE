@@ -10,7 +10,7 @@ u32 GetCardAtPlace(u16 place);
 #define PLACE(player, zone, index) ((u8)PLAYER_ZONE(player, zone) | (u8)(index) << 8)
 u16 TestCardFlagAt(u32 location, u32 flag);
 u16 PlaceToCursor(u32 place);
-u32 F_0807BCD4(u16 cursor);
+u32 GetFieldCursorPosition(u16 cursor);
 void F_080E3DA8(void *dst, const void *tiles, u16 width, u16 height, u16 stride);
 
 /* draws a bouncing mark over each monster of the turn player that can attack */
@@ -26,8 +26,8 @@ void DrawAttackerMarks(void) {
         u32 location = GetCardAtPlace(PLACE(DUEL_FIELD->select.turn_player & 1, ZONE_MONSTER, i));
 
         if (location != LOCATION_NONE && TestCardFlagAt(location, CARD_FLAG_CAN_ATTACK)) {
-            u32 position =
-                F_0807BCD4(PlaceToCursor(PLACE(DUEL_FIELD->select.turn_player & 1, ZONE_MONSTER, i)));
+            u32 position = GetFieldCursorPosition(
+                PlaceToCursor(PLACE(DUEL_FIELD->select.turn_player & 1, ZONE_MONSTER, i)));
             u16 x = position;
             u16 y = position >> 16;
             u32 bounce = SysState.frame_count >> 2 & 3;
