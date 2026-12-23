@@ -154,7 +154,7 @@ F_08023A48:
     ldr	r4, =EffectContext + EffectContext_chain
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080083F8
+    bl	ShowChain
     ldr	r0, =0x000004C6
     add	r4, r4, r0
     ldrb	r0, [r4, #0]

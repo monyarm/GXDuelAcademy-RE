@@ -150,7 +150,7 @@ F_08023D6C:
     lsl	r1, r1, #2
     add	r0, r6, r1
     movs	r1, #1
-    bl	F_080083F8
+    bl	ShowChain
     ldrb	r2, [r4, #0]
     lsr	r1, r2, #1
     add	r1, #1

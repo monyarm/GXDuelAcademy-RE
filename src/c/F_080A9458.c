@@ -7,7 +7,7 @@ s32 F_080A9458(void) {
     if ((u32)((u16 *)&rom_game_code)[1] >> 8 != 74) {
         v0 = F_080A9B74();
     } else {
-        v0 = F_080A9358();
+        v0 = UpdateNameEntry();
     }
     return v0;
 }

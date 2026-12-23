@@ -103,7 +103,7 @@ DequeueDuelCommand:
     b	.L_return
 .L_skip_6:
     add	r0, r3, #0
-    bl	F_080DBD58
+    bl	IsLinkPacketComplete
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_7

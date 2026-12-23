@@ -62,9 +62,11 @@ struct NameEntryScreen
     u8 unk_0_0:1;
     u8 unk_0_1:1;
     u8 unk_0_2:2;
-    u8 unk_0_4:3;
+    u8 unk_0_4:1;
+    u8 unk_0_5:2;
     u16 unk_0_7:4; /* wraps after 15 */
-    u16 unk_0_11:5;
+    u16 unk_0_11:4;
+    u8 text_box_shown:1;
     u8 unk_2_0:4;
     u8 length:4;
     u8 unk_3;

@@ -51,6 +51,6 @@ void F_080E1B9C(void) {
         SetLanguage(1);
     }
 #endif
-    F_080E19A0();
+    RunMainLoop();
     return;
 }

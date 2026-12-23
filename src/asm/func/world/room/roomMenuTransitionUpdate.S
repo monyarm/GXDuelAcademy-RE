@@ -6,7 +6,7 @@ RoomMenuTransitionUpdate:
     lsr	r1, r1, #16
     movs	r7, #0
     ldr	r4, =RoomState
-    ldr	r2, =RoomState_unk_155
+    ldr	r2, =RoomState_unk_155_0
     add	r6, r4, r2
     ldrb	r3, [r6, #0]
     lsl	r5, r3, #29
@@ -80,7 +80,7 @@ RoomMenuTransitionUpdate:
     str	r5, [r4, #12]
     bl	F_0809C8E4
     bl	RoomUiUpdate
-    ldr	r2, =RoomState_unk_155
+    ldr	r2, =RoomState_unk_155_0
     add	r3, r4, r2
     ldrb	r2, [r3, #0]
     b	.L_skip_11
@@ -139,7 +139,7 @@ RoomMenuTransitionUpdate:
     strb	r1, [r6, #0]
 .L_skip_13:
     ldr	r0, =RoomState
-    ldr	r1, =RoomState_unk_155
+    ldr	r1, =RoomState_unk_155_0
     add	r3, r0, r1
     ldrb	r1, [r3, #0]
     movs	r0, #56
@@ -190,7 +190,7 @@ RoomMenuTransitionUpdate:
     bl	PlayMusic
 .L_skip_14:
     ldr	r0, =RoomState
-    ldr	r2, =RoomState_unk_155
+    ldr	r2, =RoomState_unk_155_0
     add	r1, r0, r2
     movs	r0, #8
     neg	r0, r0

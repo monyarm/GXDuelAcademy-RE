@@ -532,7 +532,7 @@ F_0806EA1C:
     .ltorg
 .L_skip_43:
     add	r0, r4, #0
-    bl	F_0806E440
+    bl	CanTributeRedEyesBDragon
     b	.L_skip_77
 .L_skip_62:
     add	r0, r4, #0
@@ -540,7 +540,7 @@ F_0806EA1C:
     b	.L_skip_77
 .L_skip_66:
     add	r0, r4, #0
-    bl	F_0806E534
+    bl	CanTributeMonkFighter
     b	.L_skip_77
 .L_skip_72:
     add	r0, r4, #0

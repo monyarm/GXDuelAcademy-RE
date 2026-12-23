@@ -51,7 +51,9 @@ struct RoomState
     u8 unk_154_5:1;
     u8 unk_154_6:1;
     u8 unk_154_7:1;
-    u8 unk_155;
+    u8 unk_155_0:3;
+    u8 unk_155_3:3;
+    u8 unk_155_6:2;
     u8 unk_156[2];
 }; /* size 0x158 (room code reads up to +0x155) */
 

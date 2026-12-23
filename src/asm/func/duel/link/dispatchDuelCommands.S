@@ -1812,7 +1812,7 @@ DispatchDuelCommands:
     ldr	r4, =UnkRam_02020984
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080083F8
+    bl	ShowChain
     sub	r1, r4, #3
     movs	r0, #128
     ldrb	r2, [r1, #0]
@@ -1830,7 +1830,7 @@ DispatchDuelCommands:
     lsl	r4, r4, #2
     add	r0, r6, r4
     movs	r1, #1
-    bl	F_080083F8
+    bl	ShowChain
     ldr	r0, =0x00000351
     add	r1, r6, r0
     movs	r0, #128

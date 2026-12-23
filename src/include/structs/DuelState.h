@@ -79,7 +79,9 @@ struct DuelState
     u8 unk_22[2];
     struct CardListEntry chosen[256];
     struct CardChain *chain; /* the one being shown */
-    u32 unk_428_0:6;
+    u8 unk_428_0:4;
+    u8 unk_428_4:1;
+    u8 unk_428_5:1;
     u16 unk_428_6:7;
     u32 unk_428_13:8;
     u32 unk_428_21:8;

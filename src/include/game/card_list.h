@@ -24,8 +24,7 @@ struct CardListQueue
     {
         u8 command;
         u8 unk_1;
-        u16 args[2];
-        u8 unk_6[2];
+        u16 args[3];
     } commands[32]; /* used in a ring */
     u8 step;        /* of the running command */
     u8 unk_105[3];

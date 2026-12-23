@@ -122,7 +122,7 @@ EventNameEntry:
     cmp	r0, #1
     bne	.L_skip_7
     ldr	r0, =RoomState
-    ldr	r2, =RoomState_unk_155
+    ldr	r2, =RoomState_unk_155_0
     add	r1, r0, r2
     movs	r0, #64
     ldrb	r2, [r1, #0]
@@ -132,7 +132,7 @@ EventNameEntry:
     .ltorg
 .L_skip_7:
     ldr	r0, =RoomState
-    ldr	r2, =RoomState_unk_155
+    ldr	r2, =RoomState_unk_155_0
     add	r1, r0, r2
     movs	r0, #65
     neg	r0, r0

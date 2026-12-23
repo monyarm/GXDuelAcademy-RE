@@ -2,11 +2,11 @@
 #include "game/steps.h"
 
 u16 F_080E7104(void);
-u16 F_080E7124(void);
+u16 StartLanguageSelect(void);
 u16 F_080E71D4(void);
 u16 F_080E74E8(void);
 
 /* RunLanguageSelect */
 const StepFunc language_select_steps[] = {
-    F_080E7104, F_080E7124, F_080E71D4, F_080E74E8, NULL,
+    F_080E7104, StartLanguageSelect, F_080E71D4, F_080E74E8, NULL,
 };
