@@ -11,7 +11,7 @@ F_080BF8FC:
     mov	r8, r0
     movs	r7, #0
     ldr	r1, =SaveData
-    ldr	r2, =SaveData_room + 0x1
+    ldr	r2, =SaveData_period
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #6

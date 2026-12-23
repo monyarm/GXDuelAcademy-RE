@@ -162,7 +162,7 @@ F_080AFE70:
     add	r1, r5, #0
     movs	r2, #2
     movs	r3, #0
-    bl	F_080AD3F4
+    bl	WriteNumberToMap
 .L_skip_8:
     ldr	r2, =CardListScreen + 0xCCC
     ldr	r0, [sp, #4]
@@ -185,7 +185,7 @@ F_080AFE70:
     mov	r1, sl
     movs	r2, #2
     movs	r3, #0
-    bl	F_080AD3F4
+    bl	WriteNumberToMap
 .L_skip_10:
     ldr	r0, =SysState
     movs	r2, #242

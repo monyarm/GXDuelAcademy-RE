@@ -255,7 +255,7 @@ F_080A8B7C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_18:
-    bl	F_080A8938
+    bl	DeleteLetter
     b	.L_skip_3
 .L_skip_19:
     ldrb	r0, [r2, #4]

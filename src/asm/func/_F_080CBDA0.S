@@ -117,7 +117,7 @@ F_080CBDA0:
     b	.L_case
 .L_skip_6:
     ldr	r4, =SaveData
-    ldr	r0, =SaveData_room + 0x1
+    ldr	r0, =SaveData_period
     add	r1, r4, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]
@@ -184,7 +184,7 @@ F_080CBDA0:
 .L_skip_15:
     ldr	r0, =SaveData
     mov	r8, r0
-    ldr	r0, =SaveData_room + 0x1
+    ldr	r0, =SaveData_period
     add	r0, r8
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -295,7 +295,7 @@ F_080CBDA0:
     cmp	r0, #1
     bne	.L_case
     ldr	r4, =SaveData
-    ldr	r0, =SaveData_room + 0x1
+    ldr	r0, =SaveData_period
     add	r1, r4, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]
@@ -334,7 +334,7 @@ F_080CBDA0:
     cmp	r0, #1
     bne	.L_case
     ldr	r4, =SaveData
-    ldr	r0, =SaveData_room + 0x1
+    ldr	r0, =SaveData_period
     add	r1, r4, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]

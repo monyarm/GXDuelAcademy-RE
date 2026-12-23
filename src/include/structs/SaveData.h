@@ -116,7 +116,7 @@ struct SaveData
     u32 duel_points;
     enum Room room:12;
     enum Period period:2;
-    u16 unk_384C_14:2;
+    u8 banlist:2;    /* the one in use (BanlistEntry.copies) */
     u8 signature[8]; /* "YUGIOHGX" (WriteSaveSignature) */
     u16 head_checksum;
     /* the cards of the saved decks (card numbers); main and fusion deck hold 99 together (AddCardToMainDeck) */
@@ -124,7 +124,8 @@ struct SaveData
     u16 side_decks[8][99];
     u16 fusion_decks[8][99];
     struct SaveDeck decks[8]; /* the rows of the deck list */
-    struct SavePack packs[56];
+    struct SavePack packs[48];
+    char player_name[32];
     enum Dorm dorm:2;
     u8 rank:4;
     u8 unk_4CE8_6:2;

@@ -25,7 +25,7 @@ F_080ED570:
     asr	r0, r0, #4
     strh	r0, [r4, #10]
     ldr	r0, =SaveData
-    ldr	r1, =SaveData_room + 0x1
+    ldr	r1, =SaveData_period
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26

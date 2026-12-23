@@ -73,7 +73,7 @@ RoomMenuInputHandler:
     cmp	r0, #1
     bne	.L_skip_4
     ldr	r1, =SaveData
-    ldr	r2, =SaveData_room + 0x1
+    ldr	r2, =SaveData_period
     add	r0, r1, r2
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26

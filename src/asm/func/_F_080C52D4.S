@@ -34,7 +34,7 @@ F_080C52D4:
     add	r0, r9
     ldrh	r6, [r0, #0]
     add	r0, r6, #0
-    bl	F_080C07CC
+    bl	GetCardLimit
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     cmp	r5, #0
@@ -104,7 +104,7 @@ F_080C52D4:
     add	r0, r4, r0
     ldrh	r6, [r0, #0]
     add	r0, r6, #0
-    bl	F_080C07CC
+    bl	GetCardLimit
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     cmp	r5, #0
@@ -163,7 +163,7 @@ F_080C52D4:
 .L_loop_3:
     ldrh	r6, [r4, #0]
     add	r0, r6, #0
-    bl	F_080C07CC
+    bl	GetCardLimit
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     cmp	r5, #0

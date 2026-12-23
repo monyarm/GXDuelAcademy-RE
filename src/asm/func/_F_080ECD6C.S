@@ -66,7 +66,7 @@ F_080ECD6C:
     ldr	r0, =OBJ_PLTT + 0x100
     ldr	r2, =location_thumb_root + 0xC
     ldr	r1, =SaveData
-    ldr	r3, =SaveData_room + 0x1
+    ldr	r3, =SaveData_period
     add	r1, r1, r3
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26

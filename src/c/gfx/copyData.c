@@ -1,0 +1,22 @@
+#include "global.h"
+#include "game/gfx.h"
+#include "structs/SysState.h"
+
+/* copies by the CPU, the BIOS or DMA, whatever SysState.unk_174 asks for */
+void CopyData(void *dst, const void *src, s32 size) {
+    if (SysState.unk_174 & 0x1000) {
+        LoadDataInWordChuncks(dst, src, size);
+    } else if (SysState.unk_174 & 0x2000) {
+        CpuSet(src, dst, size / 2 & 0x1FFFFF);
+    } else {
+        while (size > 0x3FF) {
+            DmaCopy16(3, src, dst, 0x400);
+            DmaWait(3);
+            size -= 0x400;
+            dst += 0x400;
+            src += 0x400;
+        }
+        if (size > 0) DmaCopy16(3, src, dst, size);
+        DmaWait(3);
+    }
+}

@@ -156,7 +156,7 @@ F_080CD2A4:
     bl	__umodsi3
     cmp	r0, #6
     bne	.L_skip_7
-    ldr	r0, =SaveData_room + 0x1
+    ldr	r0, =SaveData_period
     add	r1, r4, r0
     movs	r0, #48
     ldrb	r1, [r1, #0]
@@ -173,7 +173,7 @@ F_080CD2A4:
     bl	__umodsi3
     cmp	r0, #1
     bne	.L_skip_8
-    ldr	r3, =SaveData_room + 0x1
+    ldr	r3, =SaveData_period
     add	r1, r4, r3
     movs	r0, #48
     ldrb	r1, [r1, #0]

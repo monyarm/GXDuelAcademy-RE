@@ -98,7 +98,7 @@ F_080A9358:
     bl	PlaySfx
     b	.L_skip_4
 .L_skip_5:
-    bl	F_080A8938
+    bl	DeleteLetter
 .L_skip_4:
     ldr	r0, =ScreenWork
     ldrb	r1, [r0, #0]

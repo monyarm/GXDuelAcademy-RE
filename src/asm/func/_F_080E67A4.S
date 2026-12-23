@@ -19,7 +19,7 @@ F_080E67A4:
     beq	.L_skip_2
     b	.L_skip_3
 .L_skip_2:
-    ldr	r1, =SaveData_room + 0x1
+    ldr	r1, =SaveData_period
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26
@@ -36,7 +36,7 @@ F_080E67A4:
     bl	__umodsi3
     cmp	r0, #1
     bne	.L_skip_4
-    ldr	r3, =SaveData_room + 0x1
+    ldr	r3, =SaveData_period
     add	r1, r4, r3
     movs	r0, #48
     ldrb	r1, [r1, #0]
@@ -88,7 +88,7 @@ F_080E67A4:
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #30
-    ldr	r3, =SaveData_room + 0x1
+    ldr	r3, =SaveData_period
     add	r2, r7, r3
     lsr	r1, r1, #26
     movs	r0, #49
@@ -111,7 +111,7 @@ F_080E67A4:
     bl	__umodsi3
     movs	r1, #5
     sub	r6, r1, r0
-    ldr	r3, =SaveData_room + 0x1
+    ldr	r3, =SaveData_period
     add	r2, r4, r3
     movs	r0, #49
     neg	r0, r0
@@ -163,7 +163,7 @@ F_080E67A4:
     .ltorg
 .L_skip_9:
     ldr	r0, =SaveData
-    ldr	r7, =SaveData_room + 0x1
+    ldr	r7, =SaveData_period
     add	r3, r0, r7
     ldrb	r2, [r3, #0]
     lsl	r0, r2, #26

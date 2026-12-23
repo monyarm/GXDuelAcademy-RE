@@ -5,7 +5,7 @@
 #include "structs/SysState.h"
 u32 CardOfRow(u32 list, u32 row) asm("GetCardListCard");
 void F_080AD820(void);
-void F_080AD3F4(u16 *map, u32 number, u32 digits, u32);
+void WriteNumberToMap(u16 *map, u32 number, u32 digits, u32);
 
 /* the copies of the row's card in the trunk, at most 99, above those in the list */
 void F_080C1654(u16 row) {
@@ -20,9 +20,9 @@ void F_080C1654(u16 row) {
     count = entry->location;
     map = &CardListScreen.bg_maps[1][18][6];
     *map++ = 0x90A8;
-    F_080AD3F4(map, owned, 2, 0);
+    WriteNumberToMap(map, owned, 2, 0);
     map += 31;
     *map++ = 0x90A9;
-    F_080AD3F4(map, count, 2, 0);
+    WriteNumberToMap(map, count, 2, 0);
     if (SysState.vblank_callback == NULL) SysState.vblank_callback = F_080AD820;
 }

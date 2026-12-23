@@ -54,7 +54,7 @@ F_080CDB68:
     ldr	r1, =WeekDay - SaveData
     add	r0, r4, r1
     ldr	r0, [r0, #0]
-    ldr	r2, =SaveData_room + 0x1
+    ldr	r2, =SaveData_period
     add	r4, r4, r2
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #26

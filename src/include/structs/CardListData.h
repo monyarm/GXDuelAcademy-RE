@@ -31,7 +31,8 @@ struct CardListData
 {
     struct CardListHalf unk_0[2];
     u8 unk_E188_0:1;
-    u16 unk_E188_1:2;
+    u16 unk_E188_1:1;
+    u16 unk_E188_2:1;
     u16 step:8;
     u8 unk_E188_11:4;
     u16 unk_E188_15:4 __attribute__((packed));

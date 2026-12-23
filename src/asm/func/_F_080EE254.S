@@ -261,7 +261,7 @@ F_080EE254:
     ldr	r1, =WeekDay - SaveData
     add	r0, r4, r1
     ldr	r0, [r0, #0]
-    ldr	r2, =SaveData_room + 0x1
+    ldr	r2, =SaveData_period
     add	r1, r4, r2
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26

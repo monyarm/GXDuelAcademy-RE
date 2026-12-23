@@ -72,7 +72,7 @@ ShowPdaScreen:
     mov	r3, sl
     bl	DrawText
     ldr	r2, =0x00002007
-    ldr	r1, =SaveData + SaveData_packs + 0xC0
+    ldr	r1, =SaveData + SaveData_player_name
     mov	r9, r1
     movs	r0, #60
     add	r1, r7, #0

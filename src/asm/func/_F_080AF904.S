@@ -304,13 +304,13 @@ F_080AF904:
     add	r1, r5, #0
     movs	r2, #4
     movs	r3, #0
-    bl	F_080AD3F4
+    bl	WriteNumberToMap
     add	r0, r4, #0
     add	r0, #64
     add	r1, r6, #0
     movs	r2, #4
     movs	r3, #0
-    bl	F_080AD3F4
+    bl	WriteNumberToMap
     mov	r0, r9
     sub	r0, #1
     lsl	r0, r0, #16
@@ -425,7 +425,7 @@ F_080AF904:
     ldr	r1, [sp, #0]
     movs	r2, #4
     movs	r3, #1
-    bl	F_080AD3F4
+    bl	WriteNumberToMap
 .L_skip_28:
     movs	r2, #0
     ldr	r0, =CardListScreen

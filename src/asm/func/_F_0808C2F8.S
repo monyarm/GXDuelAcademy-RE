@@ -116,7 +116,7 @@ F_0808C2F8:
     ldrh	r1, [r4, #8]
     lsl	r0, r1, #20
     lsr	r0, r0, #20
-    bl	F_080C07CC
+    bl	GetCardLimit
     movs	r1, #3
     and	r0, r1
     lsl	r0, r0, #1

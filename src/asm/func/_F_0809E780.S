@@ -8,7 +8,7 @@ F_0809E780:
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #20
     lsr	r0, r0, #20
-    ldr	r3, =SaveData_room + 0x1
+    ldr	r3, =SaveData_period
     add	r1, r1, r3
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26

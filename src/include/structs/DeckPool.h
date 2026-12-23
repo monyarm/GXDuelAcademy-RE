@@ -5,7 +5,9 @@
 struct DeckCard
 {
     u16 ordinal;
-    u16 meta; /* low byte: AI tag */
+    u8 player:1; /* whose card it is, in a deck_char_table deck */
+    u8 unk_2_1:7;
+    u8 unk_3;
     u16 copies;
     u16 unk_6;
 }; /* size 0x8 */
@@ -13,11 +15,10 @@ struct DeckCard
 /* A deck (tools/format_decks.py) */
 struct Deck
 {
-    u16 unk_0;
-    u16 unk_2;
-    u32 unk_4;
+    u16 life_points[2]; /* by player */
+    u32 time_limit;     /* in seconds */
     const struct DeckCard *cards;
-    u32 card_count;
+    s32 card_count;
     const struct DeckCard *unk_10;
     u32 unk_14; /* entries of unk_10 */
 }; /* size 0x18 */
@@ -32,6 +33,14 @@ struct DeckPoolEntry
     u32 unk_10;
 }; /* size 0x14 */
 
+/* One deck_char_table entry: the decks of the story, tutorial and timed duels */
+struct CharacterDeck
+{
+    const struct Deck *deck;
+    u32 script;
+};
+
 extern const struct DeckPoolEntry deck_pool_table[];
+extern const struct CharacterDeck deck_char_table[];
 
 #endif

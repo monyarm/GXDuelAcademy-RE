@@ -58,7 +58,7 @@ F_080888C0:
     add	r1, r2, #0
     movs	r2, #2
     movs	r3, #0
-    bl	F_080AD3F4
+    bl	WriteNumberToMap
     movs	r0, #0
     strh	r0, [r4, #4]
     b	.L_skip_4
@@ -69,7 +69,7 @@ F_080888C0:
     add	r1, r2, #0
     movs	r2, #3
     movs	r3, #0
-    bl	F_080AD3F4
+    bl	WriteNumberToMap
 .L_skip_4:
     ldr	r0, =SysState
     movs	r2, #242

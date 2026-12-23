@@ -32,12 +32,14 @@ def int_bitfields(text: str) -> str:
         plain = [re.match(r'\s*(?:const )?(u8|u16|u32|s8|s16|s32)\s+\w+\s*:', x) for x in lines]
         for n, line in enumerate(lines):
             last = plain[n][1] if plain[n] else last
-            f = re.match(r'(\s*)enum \w+(\s+\w+\s*:.*)', line)
+            f = re.match(r'(\s*)enum \w+(\s+\w+\s*:\s*(\d+).*)', line)
             if f:
                 after = next((x[1] for x in plain[n:] if x), None)
                 if not (last or after):
                     raise SystemExit(f'enum bitfield with no integer bitfield beside it: {line.strip()}')
-                lines[n] = f'{f[1]}{last or after}{f[2]}'
+                beside = last or after
+                fits = int(beside[1:]) >= int(f[3])
+                lines[n] = f'{f[1]}{beside if fits else "u16"}{f[2]}'
         return '\n'.join(lines)
     return re.sub(r'^struct \w+\s*\{.*?^\}', struct, text, flags=re.M | re.S)
 

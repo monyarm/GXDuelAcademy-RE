@@ -101,7 +101,7 @@ F_080CAE2C:
     movs	r1, #19
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r5, =SaveData_room + 0x1
+    ldr	r5, =SaveData_period
     add	r3, r2, r5
     movs	r0, #49
     neg	r0, r0

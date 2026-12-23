@@ -10,7 +10,7 @@ F_080AD5E4:
     lsl	r0, r0, #21
     lsr	r4, r0, #21
     add	r0, r4, #0
-    bl	F_080C07CC
+    bl	GetCardLimit
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     movs	r3, #11

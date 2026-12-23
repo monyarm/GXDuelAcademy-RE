@@ -24,7 +24,7 @@ F_080D5068:
     add	r1, r2, #0
     movs	r2, #2
     movs	r3, #0
-    bl	F_080AD3F4
+    bl	WriteNumberToMap
     ldr	r0, =SysState
     movs	r2, #242
     lsl	r2, r2, #1

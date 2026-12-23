@@ -1,6 +1,6 @@
 #include "global.h"
 #include "structs/CardListData.h"
-u32 F_080C07CC(u32 card); /* 1 forbidden, 2 limited, 3 semi-limited, 0 no limit */
+u32 GetCardLimit(u32 card); /* 1 forbidden, 2 limited, 3 semi-limited, 0 no limit */
 
 /* 1 if the second list has more copies of a card than the banlist allows */
 s32 F_080AB888(void) {
@@ -9,7 +9,7 @@ s32 F_080AB888(void) {
 
     for (i = 0; i < list->count; i++) {
         u32 entry = *(u32 *)&list->entries[i];
-        u16 limit = F_080C07CC(entry << 21 >> 21);
+        u16 limit = GetCardLimit(entry << 21 >> 21);
 
         if (limit != 0) {
             switch (limit) {
