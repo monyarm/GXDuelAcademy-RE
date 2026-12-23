@@ -42,7 +42,7 @@ F_080706E4:
 .L_skip:
     movs	r0, #240
     lsl	r0, r0, #16
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r1, =0x00005668
@@ -87,7 +87,7 @@ F_080706E4:
 .L_skip_6:
     movs	r0, #240
     lsl	r0, r0, #16
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r1, =0x00005668

@@ -318,11 +318,11 @@ F_08058A88:
     mov	r0, sp
     add	r1, r5, #0
     add	r2, r4, #0
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     add	r0, r5, #0
     mov	r1, sp
     add	r2, r7, #0
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     b	.L_case_19
     .ltorg
 .L_case_18:

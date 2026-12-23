@@ -1,28 +1,6 @@
 #ifndef CARD_EFFECT_ARGS_H
 #define CARD_EFFECT_ARGS_H
 
-/* The record the card-effect dispatchers (EffectDispatchCondition/Execute) and the per-card
-   handlers receive in r0; DuelState+0x24 points at one.  Layout from the handlers' accesses
-   (_F_0803B2F4 matches with it); fields unk_<offset>[_<bit>] until named. */
-struct CardEffectArgs
-{
-    u16 player:1;
-    u16 location:8;  /* the effect card's player << 7 | index into Duelist.cards */
-    u16 sub_event:4; /* trigger variant within the event (6 for Harpies' Hunting Ground and Fusion Gate;
-                       SelectTargetEquip switches on 1..6; Granadora's 3/4) */
-    u16 event:6 __attribute__((packed)); /* enum CardEffectEvent; crosses the halfword, like DuelCard.zone */
-    u8 negated:1; /* queued action 80 (NegateChainLink) sets it on the chain link that EffectNegateActivation
-                     negates; its handler then does nothing */
-    u8 unk_2_4:4;
-    u8 unk_3;
-    u16 unk_4;   /* event-dependent payload: location for DestroySummoned, LP amount for GainLpOnBattleDamage,
-                  packed [player, slot] for Cut4657, or the first operand for the event's trigger */
-    u16 unk_6;   /* second event-dependent payload: location for SasukeSamurai4 and MechaDogMarron */
-    u8 unk_8;    /* bits 0..3: the number of targets chosen (CARD_EFFECT_ARGS_TARGET_COUNT) */
-    u8 target;   /* the chosen target's location */
-    u8 unk_A[2]; /* to 12 bytes: agbcc rounds struct sizes to 4 anyway (a ChainLink starts with one) */
-};
-
 /* What triggered an effect (the event field), labelled by the game itself (GetEffectEventName). The
    phases go without a prefix. */
 enum CardEffectEvent
@@ -47,6 +25,28 @@ enum CardEffectEvent
     CARD_EFFECT_EVENT_DAMAGE_STEP = 19,
     CARD_EFFECT_EVENT_BATTLE_DAMAGE = 20,
     CARD_EFFECT_EVENT_DAMAGE = 21,
+} __attribute__((packed));
+
+/* The record the card-effect dispatchers (EffectDispatchCondition/Execute) and the per-card
+   handlers receive in r0; DuelState+0x24 points at one.  Layout from the handlers' accesses
+   (_F_0803B2F4 matches with it); fields unk_<offset>[_<bit>] until named. */
+struct CardEffectArgs
+{
+    u16 player:1;
+    u16 location:8;  /* the effect card's player << 7 | index into Duelist.cards */
+    u16 sub_event:4; /* trigger variant within the event (6 for Harpies' Hunting Ground and Fusion Gate;
+                       SelectTargetEquip switches on 1..6; Granadora's 3/4) */
+    enum CardEffectEvent event:6 __attribute__((packed)); /* crosses the halfword, like DuelCard.zone */
+    u8 negated:1; /* queued action 80 (NegateChainLink) sets it on the chain link that EffectNegateActivation
+                     negates; its handler then does nothing */
+    u8 unk_2_4:4;
+    u8 unk_3;
+    u16 unk_4;   /* event-dependent payload: location for DestroySummoned, LP amount for GainLpOnBattleDamage,
+                  packed [player, slot] for Cut4657, or the first operand for the event's trigger */
+    u16 unk_6;   /* second event-dependent payload: location for SasukeSamurai4 and MechaDogMarron */
+    u8 unk_8;    /* bits 0..3: the number of targets chosen (CARD_EFFECT_ARGS_TARGET_COUNT) */
+    u8 target;   /* the chosen target's location */
+    u8 unk_A[2]; /* to 12 bytes: agbcc rounds struct sizes to 4 anyway (a ChainLink starts with one) */
 };
 
 /* the number of targets chosen, as the code reads it (a mask of the byte) */

@@ -244,7 +244,7 @@ SelectTargetOjamaKing:
     add	r1, r6, #0
     orr	r1, r5
     add	r0, r7, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     ldrb	r7, [r7, #0]
     and	r4, r7
     movs	r2, #7

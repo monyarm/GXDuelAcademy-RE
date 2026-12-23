@@ -38,7 +38,7 @@ EffectThestalosTheFirestormMonarch:
     sub	r0, r4, r0
     movs	r1, #1
     movs	r2, #1
-    bl	F_08026ADC
+    bl	RequestRandomDiscard
     movs	r0, #120
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

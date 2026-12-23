@@ -3,7 +3,7 @@
 #include "structs/CardEffectArgs.h"
 
 s32 ConditionForgivingMaiden(struct CardEffectArgs *args) {
-    if (!(u16)F_08010814(args->location, 3, args->location) ||
+    if (!(u16)CanTributeCard(args->location, 3, args->location) ||
         CountEffectCandidates(args->player, CARD_ORD_5109, 0) <= 0)
         return 0;
     return 1;

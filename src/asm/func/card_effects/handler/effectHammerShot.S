@@ -89,7 +89,7 @@ EffectHammerShot:
     ldr	r1, =str_there_are_several_face_up_attack_positio
     mov	r0, sp
     add	r2, r7, #0
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     ldr	r0, =EffectContext
@@ -116,7 +116,7 @@ EffectHammerShot:
     b	.L_skip_4
 .L_skip_5:
     ldr	r0, =0x00F000F0
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop_4
     ldr	r5, =Duelist

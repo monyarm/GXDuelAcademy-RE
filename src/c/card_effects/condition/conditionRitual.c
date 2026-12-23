@@ -6,7 +6,7 @@ s32 ConditionRitual(struct CardEffectArgs *args, u32 a1) {
     if (!ConditionCanActivate(args, a1)) {
         return 0;
     } else {
-        if (F_0802D130() == 0) {
+        if (IsTributingAllowed() == 0) {
             return 0;
         } else {
             if ((s32)F_0805A5EC(args->player, args->location, sp0) > 0) {

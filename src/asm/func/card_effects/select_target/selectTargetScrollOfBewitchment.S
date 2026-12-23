@@ -51,7 +51,7 @@ SelectTargetScrollOfBewitchment:
     .ltorg
 .L_skip_30:
     ldr	r0, [pc, #64]
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop_4
     ldr	r0, =Duelist
@@ -65,7 +65,7 @@ SelectTargetScrollOfBewitchment:
     beq	.L_skip_31
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_loop_4
     ldr	r2, [r6, #0]
@@ -132,7 +132,7 @@ SelectTargetScrollOfBewitchment:
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     add	r0, r4, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     movs	r0, #1
 .L_return_3:
     pop	{r4, r5, r6}

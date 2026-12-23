@@ -478,7 +478,7 @@ F_08087E6C:
     bl	F_080B6A58
     b	.L_skip_10
 .L_case_10:
-    ldr	r0, =CardListScreen_unk_18E8_0
+    ldr	r0, =CardListScreen_unk_18E8
     add	r0, r8
     ldrh	r4, [r0, #0]
     cmp	r5, r4

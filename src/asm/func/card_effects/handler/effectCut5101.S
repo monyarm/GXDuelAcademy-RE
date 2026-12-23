@@ -53,7 +53,7 @@ EffectCut5101:
     .ltorg
 .L_case_8:
     movs	r0, #1
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop
     movs	r0, #3
@@ -68,7 +68,7 @@ EffectCut5101:
     .ltorg
 .L_case_6:
     movs	r0, #1
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop_2
     movs	r0, #3
@@ -83,7 +83,7 @@ EffectCut5101:
     .ltorg
 .L_case_4:
     movs	r0, #1
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop_3
     movs	r0, #3

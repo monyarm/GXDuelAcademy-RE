@@ -62,7 +62,7 @@ SelectTargetSpell:
     beq	.L_skip_4
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_skip_2
 .L_skip_4:
@@ -114,7 +114,7 @@ SelectTargetSpell:
     .ltorg
 .L_skip_7:
     ldr	r0, [pc, #64]
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_6
     ldr	r0, =Duelist
@@ -129,7 +129,7 @@ SelectTargetSpell:
     beq	.L_skip_8
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_skip_2
 .L_skip_8:

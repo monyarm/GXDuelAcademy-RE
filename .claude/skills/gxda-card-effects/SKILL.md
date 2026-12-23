@@ -32,6 +32,7 @@ Use this skill when a task improves a card-effect function or the structs, field
   - `game/card.h` for card stats/category helpers.
   - `card_ids.h`, `characters.h`, `rooms.h`, and the other generated enum headers instead of numbers.
   - `game/*.h` for existing game helpers and repeatable small idiom templates. Use `static inline` only when old_agbcc produces identical code; check with `lift.py --diff`.
+- Use the macros of `global.h` for bits: `MASK_BIT(n)` for a bit as a mask (also in enums of flags), `BIT(x, n)` to test one, `FIELD(x, start, width)` to read a field. Do not write `1 << n`.
 - When the card text states a concrete amount, express the arithmetic using that amount and the value the original code actually computes. Replace raw shifts/masks with named fields, enums, masks, and getters where the operation is clear.
 - Name parameters, locals, fields, and functions when the behavior is certain. Do not leave `a0`, `unk_*`, or `F_*` names on things already understood in the same pass.
 - Avoid comments that just restate a name (e.g. `u16 checksum; /* checksum */`). Keep comments that record evidence, caveats, or non-obvious math.
@@ -57,6 +58,7 @@ New names for functions, struct fields, RAM, and parameters are reviewed by the 
   - `python3 tools/name_literals.py --masks`
 - Follow the field bitfield names generated in `tmp/generated/struct_offsets/<Struct>.inc`; do not hand-write offsets the DWARF generator owns.
 - A bitfield that crosses a halfword or word (`DuelCard.zone`, `Duelist.hand_count`) is one field with the original's type plus `__attribute__((packed))`, never `_lo`/`_hi` halves; see `agbcc-matching` section 6c.
+- A field that holds enum values gets the enum as its type, not an integer with a comment naming the enum. If that changes the code of a `u8` field, put `__attribute__((packed))` on the enum; see `agbcc-matching` section 6c-2.
 - A record repeated inside a block gets its own struct header (e.g. `DuelCard` inside `Duelist`).
 
 ## 4. Lift -> Apply -> Cleanup Loop

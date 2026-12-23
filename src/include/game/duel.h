@@ -36,6 +36,7 @@ enum CardDestination
 /* extra low bits of SendCardToGraveyard's flags (combined with CardDestination) */
 enum CardMoveFlag
 {
+    CARD_MOVE_TRIBUTED = 0x80,  /* TributeCard */
     CARD_MOVE_DESTROYED = 0x40, /* a destruction: DestroyCard and effects that destroy then move */
 };
 
@@ -65,12 +66,34 @@ enum ZoneMask
    battle position are set) */
 enum CardStateMask
 {
-    STATE_FACE_DOWN = 1 << 0,
-    STATE_FACE_UP = 1 << 1,
-    STATE_ATTACK = 1 << 2,
-    STATE_DEFENSE = 1 << 3,
-    STATE_UNK_8 = 1 << 8, /* also tests card flags 31 (must be clear) and 32 (must be set) */
+    STATE_FACE_DOWN = MASK_BIT(0),
+    STATE_FACE_UP = MASK_BIT(1),
+    STATE_ATTACK = MASK_BIT(2),
+    STATE_DEFENSE = MASK_BIT(3),
+    STATE_UNK_8 = MASK_BIT(8), /* also tests card flags 31 (must be clear) and 32 (must be set) */
 };
+
+/* the cards PickFieldLocation lets the player point at (tested by LocationMatchesPickMask): a monster
+   needs its face and its battle position set, so PICK_MONSTER is any of them */
+enum PickMask
+{
+    PICK_HAND = MASK_BIT(0),
+    PICK_FACE_DOWN_SPELL_TRAP = MASK_BIT(1),
+    PICK_FACE_UP_SPELL = MASK_BIT(2),
+    PICK_FACE_UP_TRAP = MASK_BIT(3),
+    PICK_FACE_DOWN = MASK_BIT(4),
+    PICK_FACE_UP = MASK_BIT(5),
+    PICK_ATTACK = MASK_BIT(6),
+    PICK_DEFENSE = MASK_BIT(7),
+    PICK_SPELL_TRAP = PICK_FACE_DOWN_SPELL_TRAP | PICK_FACE_UP_SPELL | PICK_FACE_UP_TRAP,
+    PICK_FACE_DOWN_MONSTER = PICK_FACE_DOWN | PICK_ATTACK | PICK_DEFENSE,
+    PICK_FACE_UP_MONSTER = PICK_FACE_UP | PICK_ATTACK | PICK_DEFENSE,
+    PICK_MONSTER = PICK_FACE_DOWN | PICK_FACE_UP_MONSTER,
+    PICK_FIELD = PICK_MONSTER | PICK_SPELL_TRAP,
+};
+/* the same cards of the opponent, or of both players */
+#define PICK_OPPONENT(mask) ((mask) << 16)
+#define PICK_BOTH(mask)     ((mask) | PICK_OPPONENT(mask))
 
 /* an action queue id (QueueAction / QueueActionParam / QueueActionParams, run by RunAction);
    ACTION_PLAYER_1 tags it with player 1. Ids not listed here are not traced yet. */

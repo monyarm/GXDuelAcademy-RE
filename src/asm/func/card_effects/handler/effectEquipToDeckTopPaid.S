@@ -117,7 +117,7 @@ EffectEquipToDeckTopPaid:
     lsl	r2, r2, #1
     add	r0, r4, #0
     mov	r1, sp
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     add	r0, r4, #0
     bl	AskYesOrNoQuestion
     movs	r0, #127
@@ -136,7 +136,7 @@ EffectEquipToDeckTopPaid:
     lsr	r0, r0, #31
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABD0
+    bl	PayLifePoints
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31

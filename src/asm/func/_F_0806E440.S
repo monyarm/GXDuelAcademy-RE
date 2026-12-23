@@ -41,7 +41,7 @@ F_0806E440:
     add	r0, r3, #0
     movs	r1, #1
     movs	r2, #255
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip

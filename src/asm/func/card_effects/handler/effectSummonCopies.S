@@ -293,7 +293,7 @@ EffectSummonCopies:
     .ltorg
 .L_skip_27:
     movs	r0, #0
-    bl	F_0800B86C
+    bl	GetCardListLocation
     add	r1, r0, #0
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
@@ -305,7 +305,7 @@ EffectSummonCopies:
     b	.L_skip_13
 .L_skip_25:
     movs	r0, #0
-    bl	F_0800B86C
+    bl	GetCardListLocation
     add	r1, r0, #0
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
@@ -317,7 +317,7 @@ EffectSummonCopies:
     b	.L_skip_13
 .L_skip_28:
     movs	r0, #0
-    bl	F_0800B86C
+    bl	GetCardListLocation
     add	r1, r0, #0
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #31
@@ -333,7 +333,7 @@ EffectSummonCopies:
     lsl	r4, r6, #31
     lsr	r4, r4, #31
     movs	r0, #0
-    bl	F_0800B86C
+    bl	GetCardListLocation
     add	r1, r0, #0
     add	r0, r4, #0
     movs	r2, #1

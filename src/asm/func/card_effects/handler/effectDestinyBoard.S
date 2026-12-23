@@ -122,7 +122,7 @@ EffectDestinyBoard:
     beq	.L_skip_13
 .L_skip_12:
     movs	r0, #0
-    bl	F_0800B86C
+    bl	GetCardListLocation
     ldr	r3, =DuelState
     movs	r1, #255
     and	r1, r0

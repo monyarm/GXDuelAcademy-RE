@@ -86,7 +86,7 @@ CanTargetElementalHeroThunderGiant:
     .ltorg
 .L_skip_2:
     ldr	r0, [sp, #0]
-    bl	F_080122EC
+    bl	GetOriginalAtk
     cmp	r0, r6
     blt	.L_loop
 .L_skip:

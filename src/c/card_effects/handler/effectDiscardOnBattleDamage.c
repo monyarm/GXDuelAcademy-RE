@@ -8,7 +8,7 @@ s32 EffectDiscardOnBattleDamage(struct CardEffectArgs *args) {
     if (EffectContext.handler_step != EFFECT_HANDLER_STEP_START) {
         v0 = 0;
     } else {
-        F_08026ADC(OPPONENT(args->player), 1, 1);
+        RequestRandomDiscard(OPPONENT(args->player), 1, 1);
         v0 = EFFECT_HANDLER_STEP_10;
     }
     return v0;

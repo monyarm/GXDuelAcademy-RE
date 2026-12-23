@@ -102,7 +102,7 @@ F_0806B408:
     ldr	r1, =str_discard_6_d_7_cards_from_your_hand
     mov	r0, sp
     add	r2, r6, #0
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     b	.L_skip_15

@@ -53,7 +53,7 @@ SelectTargetCut5246:
     .hword 0xD106
     .hword 0x20E0
     .hword 0x0300
-    bl	F_08009094
+    bl	PickFieldLocation
     .hword 0xE004
     .hword 0x0040
     .hword 0x0300

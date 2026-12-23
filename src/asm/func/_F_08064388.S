@@ -795,7 +795,7 @@ F_08064388:
     add	r1, r6, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
-    bl	F_080122EC
+    bl	GetOriginalAtk
     add	r8, r0
     movs	r3, #1
     add	sl, r3

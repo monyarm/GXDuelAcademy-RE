@@ -420,7 +420,7 @@ EffectBurn:
     lsl	r4, r5, #31
     lsr	r4, r4, #31
     lsr	r0, r6, #24
-    bl	F_080122EC
+    bl	GetOriginalAtk
     add	r1, r0, #0
     add	r0, r4, #0
     bl	InflictDamage

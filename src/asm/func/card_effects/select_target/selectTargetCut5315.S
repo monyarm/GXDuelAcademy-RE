@@ -54,7 +54,7 @@ SelectTargetCut5315:
     .ltorg
 .L_skip_3:
     ldr	r0, [pc, #20]
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_2
     movs	r0, #3

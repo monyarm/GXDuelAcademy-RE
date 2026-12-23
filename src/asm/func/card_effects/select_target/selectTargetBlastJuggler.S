@@ -75,7 +75,7 @@ SelectTargetBlastJuggler:
     .ltorg
 .L_skip_2:
     ldr	r0, =0x00E000E0
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r0, =Duelist
@@ -114,7 +114,7 @@ SelectTargetBlastJuggler:
     beq	.L_skip_9
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     mov	r1, r8
     ldrb	r1, [r1, #8]
     lsl	r0, r1, #28

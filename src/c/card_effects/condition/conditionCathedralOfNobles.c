@@ -19,7 +19,7 @@ s32 ConditionCathedralOfNobles(struct CardEffectArgs *args, u32 a1) {
         if (location != LOCATION_NONE && !IS_TOKEN_SLOT(LOCATION_SLOT(location))) {
             switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
                 case CARD_MYSTICAL_BEAST_SERKET:
-                    if ((u16)F_08010814(location, 3, args->location)) found = 1;
+                    if ((u16)CanTributeCard(location, 3, args->location)) found = 1;
             }
         }
     }

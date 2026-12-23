@@ -46,7 +46,7 @@ F_08070F90:
     .ltorg
 .L_skip_2:
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r1, =0x00005668
@@ -81,7 +81,7 @@ F_08070F90:
     add	r0, r5, #0
     movs	r1, #1
     movs	r2, #255
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4
@@ -95,7 +95,7 @@ F_08070F90:
     lsl	r2, r2, #15
     lsr	r2, r2, #24
     add	r1, r5, #0
-    bl	F_080184EC
+    bl	TributeCard
     movs	r0, #1
     b	.L_skip_3
     .ltorg

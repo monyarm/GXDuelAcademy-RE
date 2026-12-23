@@ -92,7 +92,7 @@ EffectPaladinOfWhiteDragon:
     ldrh	r3, [r3, #36]
     lsl	r2, r3, #17
     lsr	r2, r2, #17
-    bl	F_080184EC
+    bl	TributeCard
     movs	r0, #127
     b	.L_skip_4
     .ltorg

@@ -37,7 +37,7 @@ EffectDestroyAndDamage:
 .L_skip_13:
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     ldr	r3, =Duelist
     movs	r0, #127
     and	r0, r4
@@ -53,7 +53,7 @@ EffectDestroyAndDamage:
     add	r1, r1, r3
     ldr	r1, [r1, #0]
     add	r0, r5, #0
-    bl	F_080516C8
+    bl	AddEffectTargetU16
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31

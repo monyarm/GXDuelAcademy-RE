@@ -34,7 +34,7 @@ ConditionSpiritualEarthArtKurogane:
     beq	.L_skip_3
     add	r0, r5, #0
     movs	r1, #5
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3
@@ -43,7 +43,7 @@ ConditionSpiritualEarthArtKurogane:
     lsr	r2, r2, #24
     add	r0, r5, #0
     movs	r1, #3
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3

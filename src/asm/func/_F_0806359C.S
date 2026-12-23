@@ -287,7 +287,7 @@ F_0806359C:
     bge	.L_skip_19
     add	r0, r3, #0
     movs	r1, #6
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_19

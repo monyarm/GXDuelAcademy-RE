@@ -227,7 +227,7 @@ EffectFusionSummon:
     lsl	r2, r0, #29
     lsr	r2, r2, #29
     add	r0, sp, #4
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     add	r0, sp, #4
     bl	AskQuestion
     movs	r0, #125

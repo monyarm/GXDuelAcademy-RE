@@ -525,6 +525,12 @@ class TestRamInventory(unittest.TestCase):
 
 
 class TestLiftConvert(unittest.TestCase):
+    def test_lift_base_region(self):
+        import lift
+        lines = ['a', '.ifdef REGION_JP', 'b', '.if X', 'c', '.endif', '.else', 'd', '.endif',
+                 '.ifndef REGION_JP', 'e', '.endif', '.if Y', 'f', '.else', 'g', '.endif']
+        self.assertEqual(lift.base_region(lines), ['a', 'd', 'e', '.if Y', 'f', '.else', 'g', '.endif'])
+
     def test_pools(self):
         import lift
         out = lift.convert(".file \"x.S\"\n.thumb\n    ldr\tr0, =Foo\n    ldr\tr1, =Foo + 4\n"

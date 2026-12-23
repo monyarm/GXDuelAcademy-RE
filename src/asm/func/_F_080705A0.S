@@ -74,7 +74,7 @@ F_080705A0:
     lsl	r1, r5, #4
     movs	r0, #224
     lsl	r0, r1
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_3
     ldr	r1, =0x00005668

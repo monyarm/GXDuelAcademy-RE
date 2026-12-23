@@ -27,7 +27,7 @@ CostDiscardSpell:
     ldrh	r4, [r4, #0]
     lsl	r2, r4, #23
     lsr	r2, r2, #24
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     movs	r0, #1
     b	.L_return
     .ltorg

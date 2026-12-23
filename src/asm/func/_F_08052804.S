@@ -54,7 +54,7 @@ F_08052804:
 .L_skip_3:
     movs	r0, #210
     lsl	r0, r0, #16
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r0, =Duelist
@@ -62,7 +62,7 @@ F_08052804:
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_4
     movs	r0, #1

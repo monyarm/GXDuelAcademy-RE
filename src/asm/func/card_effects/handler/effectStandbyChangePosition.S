@@ -105,7 +105,7 @@ EffectStandbyChangePosition:
 .L_skip_5:
     movs	r0, #224
     lsl	r0, r0, #16
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop
     ldr	r4, =Duelist

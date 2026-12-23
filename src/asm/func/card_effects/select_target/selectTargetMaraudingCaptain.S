@@ -132,7 +132,7 @@ SelectTargetMaraudingCaptain:
     .ltorg
 .L_skip_5:
     movs	r0, #1
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r0, =Duelist
@@ -146,7 +146,7 @@ SelectTargetMaraudingCaptain:
     beq	.L_skip_10
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_10
     b	.L_skip_6
@@ -154,7 +154,7 @@ SelectTargetMaraudingCaptain:
 .L_skip_9:
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     b	.L_skip_6
 .L_skip_10:
     movs	r0, #3

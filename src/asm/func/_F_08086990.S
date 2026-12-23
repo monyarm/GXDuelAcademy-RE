@@ -179,7 +179,7 @@ F_08086990:
     bl	F_080B2508
     b	.L_return
 .L_skip_5:
-    ldr	r0, =CardListScreen_unk_18E8_0
+    ldr	r0, =CardListScreen_unk_18E8
     add	r0, ip
     ldrh	r6, [r0, #0]
     add	r1, r6, #0

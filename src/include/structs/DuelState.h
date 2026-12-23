@@ -1,6 +1,8 @@
 #ifndef DUEL_STATE_H
 #define DUEL_STATE_H
 
+#include "structs/CardListData.h"
+
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct DuelState
 {
@@ -8,15 +10,15 @@ struct DuelState
     u32 unk_0_4:9;
     u32 unk_0_13:7;
     u32 unk_0_20:12;
-    u16 unk_4_0:8;
-    u16 unk_4_8:8;
+    u8 unk_4;
+    u8 unk_5;
     u8 unk_6[2];
-    u32 unk_8_0:16;
-    u32 unk_8_16:16;
+    u16 unk_8;
+    u16 unk_A;
     u16 unk_C;
     u8 unk_E_0:3;
     u8 unk_E_3:5;
-    u8 unk_F_0:8;
+    u8 unk_F;
     u8 unk_10_0:1;
     u8 unk_10_1:7;
     u8 unk_11_0:6;
@@ -34,17 +36,14 @@ struct DuelState
     u32 unk_18_25:7;
     u32 unk_1C_0:9;
     u32 unk_1C_9:8;
-    u32 unk_1C_17:15;
-    u16 unk_20_0:6;
+    u32 unk_1C_17:13;
+    u32 unk_1C_30:2;
+    u16 unk_20_0:2;
+    u16 unk_20_2:4;
     u16 unk_20_6:8;
     u16 unk_20_14:2;
     u8 unk_22[2];
-    u32 unk_24_0:11;
-    u32 unk_24_11:21;
-    u32 unk_28_0:11;
-    u32 unk_28_11:8;
-    u32 unk_28_19:13;
-    u8 unk_2C[0x3F8];
+    struct CardListEntry chosen[256]; /* the cards chosen in a card list (InitEffectDialogue) */
     u32 unk_424;
     u32 unk_428_0:13;
     u32 unk_428_13:8;
@@ -56,14 +55,14 @@ struct DuelState
     u32 unk_434_0:12;
     u32 unk_434_12:8;
     u32 unk_434_20:4;
-    u32 unk_434_24:8;
+    u8 unk_437;
     u16 unk_438_0:6;
     u16 unk_438_6:4;
     u16 unk_438_10:6;
     u8 unk_43A[0x202];
     u16 unk_63C_0:6;
     u16 unk_63C_6:2;
-    u16 unk_63C_8:8;
+    u8 unk_63D;
     u8 unk_63E;
     u8 unk_63F[0x11];
 }; /* size 0x650 */

@@ -121,7 +121,7 @@ SelectTargetEquip:
     bne	.L_skip_3
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_case_3
 .L_skip_3:
@@ -142,7 +142,7 @@ SelectTargetEquip:
     beq	.L_skip_4
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_case_3
 .L_skip_4:
@@ -163,7 +163,7 @@ SelectTargetEquip:
     beq	.L_skip_5
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_case_3
 .L_skip_5:
@@ -223,7 +223,7 @@ SelectTargetEquip:
     .ltorg
 .L_skip_8:
     ldr	r0, [pc, #60]
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_7
     ldr	r0, =Duelist
@@ -238,7 +238,7 @@ SelectTargetEquip:
     beq	.L_skip_9
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_9
     b	.L_case_3

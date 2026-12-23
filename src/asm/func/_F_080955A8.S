@@ -7,14 +7,14 @@ F_080955A8:
     beq	.L_skip
     ldr	r0, =type_ptr_table_main + 0x64
     ldr	r1, =PromptState
-    ldr	r2, =PromptState_unk_814_0
+    ldr	r2, =PromptState_unk_814
     add	r1, r1, r2
     b	.L_skip_2
     .ltorg
 .L_skip:
     ldr	r0, =type_ptr_table_main
     ldr	r1, =PromptState
-    ldr	r3, =PromptState_unk_814_0
+    ldr	r3, =PromptState_unk_814
     add	r1, r1, r3
 .L_skip_2:
     ldrh	r1, [r1, #0]
@@ -30,7 +30,7 @@ F_080955A8:
     ldr	r2, =PromptState_unk_812
     add	r1, r0, r2
     ldrb	r1, [r1, #0]
-    ldr	r3, =PromptState_unk_814_0
+    ldr	r3, =PromptState_unk_814
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
     add	r0, #1

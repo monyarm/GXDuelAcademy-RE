@@ -653,7 +653,7 @@ F_080750A0:
     movs	r1, #1
     movs	r2, #255
     str	r3, [sp, #72]
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     ldr	r3, [sp, #72]
     cmp	r0, #0

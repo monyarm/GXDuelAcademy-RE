@@ -10,7 +10,7 @@ s32 ConditionMassDriver(struct CardEffectArgs *args) {
     if ((u16)TestCardFlagAt(args->location, CARD_FLAG_UNK_32)) {
         for (i = 0; i < 5; i++) {
             u32 location = TargetSelect.field[args->player][i];
-            if (location != LOCATION_NONE && (u16)F_08010814(location, 3, args->location)) return 1;
+            if (location != LOCATION_NONE && (u16)CanTributeCard(location, 3, args->location)) return 1;
         }
         return 0;
     }

@@ -12,5 +12,5 @@ s32 CanTargetUltimateBaseballKid(struct CardEffectArgs *args, u16 target) {
     if (LOCATION_SLOT(LOCATION_CARD(target).zone) != ZONE_MONSTER) return 0;
     if (!LOCATION_CARD(target).face_up) return 0;
     if (card_number_to_id[LOCATION_CARD(target).card] == CARD_DARK_MAGICIAN_OF_CHAOS) return 0;
-    return (u16)F_0800DDC0(target, ATTR_FIRE);
+    return (u16)CardHasAttribute(target, ATTR_FIRE);
 }

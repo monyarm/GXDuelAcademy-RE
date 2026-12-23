@@ -17,7 +17,7 @@ EffectShinatoKingOfAHigherPlane:
     cmp	r0, #255
     beq	.L_skip
     ldrh	r0, [r4, #6]
-    bl	F_080122EC
+    bl	GetOriginalAtk
     add	r1, r0, #0
     ldrb	r4, [r4, #0]
     lsl	r2, r4, #31

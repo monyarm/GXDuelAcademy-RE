@@ -1,0 +1,25 @@
+#include "global.h"
+#include "strings/system_string.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+#include "structs/EffectContext.h"
+
+s32 CostWoodlandSprite(struct CardEffectArgs *args) {
+    switch (EffectContext.cost_step) {
+        case 0:
+            AskQuestion(str_select_equip_card_to_send_to_the_graveya);
+            EffectContext.cost_step++;
+            break;
+        case 1:
+            if (PickFieldLocation(0x000E000E)) {
+                u32 location = DUEL_FIELD->select.picked_location;
+                if (CanTargetWoodlandSprite(args, location)) {
+                    MoveCardToGraveyard(args->player, location, args->location);
+                    return 1;
+                }
+                PlaySfx(3);
+            }
+            break;
+    }
+    return 0;
+}

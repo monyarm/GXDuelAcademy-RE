@@ -1,0 +1,36 @@
+#include "global.h"
+#include "card_ids.h"
+#include "game/card.h"
+#include "game/duel.h"
+#include "strings/system_string.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+#include "structs/EffectContext.h"
+
+s32 CostCathedralOfNobles(struct CardEffectArgs *args) {
+    char text[256];
+    if (args->sub_event != 6) return 1;
+    if (EffectContext.cost_step == 0) {
+        ReplaceStringInTemplate2(text, str_select_5_s_7_to_send_to_the_graveyard,
+                                 GetCardNameFromOrdId((u16)CardIdToNumber(CARD_MYSTICAL_BEAST_SERKET)));
+        AskQuestion(text);
+        EffectContext.cost_step++;
+    } else if (PickFieldLocation(PICK_MONSTER)) {
+        u32 location = DUEL_FIELD->select.picked_location;
+        if (location != LOCATION_NONE &&
+            card_number_to_id[LOCATION_U8_CARD(location).card] == CARD_MYSTICAL_BEAST_SERKET &&
+            (u16)CanTributeCard(location, 3, args->location)) {
+            CleanupCardActions();
+            SendCardToGraveyard(location,
+                                args->player << 15 | CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD,
+                                args->location);
+            SendCardToGraveyard(args->location,
+                                args->player << 15 | CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD,
+                                args->location);
+            ProcessCardActions();
+            return 1;
+        }
+        PlaySfx(3);
+    }
+    return 0;
+}

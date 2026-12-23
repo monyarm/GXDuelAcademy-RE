@@ -67,7 +67,7 @@ EffectInspection:
     lsr	r0, r3, #31
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABD0
+    bl	PayLifePoints
     movs	r0, #127
     b	.L_return
 .L_skip_5:

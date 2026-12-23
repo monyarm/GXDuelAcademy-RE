@@ -32,7 +32,7 @@ F_080C0504:
     .ltorg
 .L_skip:
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_18E8_0
+    ldr	r1, =CardListScreen_unk_18E8
     add	r0, r0, r1
     ldrh	r4, [r0, #0]
     ldr	r1, =SysState

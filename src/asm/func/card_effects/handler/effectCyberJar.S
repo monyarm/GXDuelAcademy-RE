@@ -211,7 +211,7 @@ EffectCyberJar:
     lsl	r2, r4, #23
     lsr	r2, r2, #24
     add	r1, r5, #0
-    bl	F_08018570
+    bl	MoveCardToHand
     ldr	r1, =UnkRam_020204C8
     ldrb	r0, [r1, #0]
     add	r0, #1

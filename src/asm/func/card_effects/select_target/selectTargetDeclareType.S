@@ -38,7 +38,7 @@ SelectTargetDeclareType:
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     add	r0, r3, #0
-    bl	F_08051650
+    bl	AddEffectTarget
 .L_skip_3:
     ldr	r2, [r4, #0]
     lsl	r1, r2, #14

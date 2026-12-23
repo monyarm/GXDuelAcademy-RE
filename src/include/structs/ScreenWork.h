@@ -8,7 +8,7 @@ struct ScreenWork
 {
     u32 unk_0_0:4;
     s32 unk_0_4:12;
-    u32 unk_0_16:16;
+    u16 unk_2;
     u16 unk_4_0:6;
     u16 unk_4_6:4;
     u16 unk_4_10:6;
@@ -16,7 +16,7 @@ struct ScreenWork
     u16 unk_6_9:7;
     u32 unk_8_0:12;
     u32 unk_8_12:4;
-    u32 unk_8_16:16;
+    u16 unk_A;
     u32 unk_C_0:17;
     u32 unk_C_17:1;
     u32 unk_C_18:14;
@@ -26,7 +26,7 @@ struct ScreenWork
     u16 unk_14_0:6;
     u16 unk_14_6:4;
     u16 unk_14_10:6;
-    u16 unk_16_0:16;
+    u16 unk_16;
     struct SpriteObject unk_18[3];
 }; /* size 0x54 */
 

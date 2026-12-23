@@ -233,7 +233,7 @@ EffectFusionFromGraveyard:
     lsl	r2, r0, #29
     lsr	r2, r2, #29
     mov	r0, sp
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     movs	r0, #125

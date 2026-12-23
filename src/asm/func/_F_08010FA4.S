@@ -11,7 +11,7 @@ F_08010FA4:
     lsl	r3, r3, #16
     lsr	r7, r3, #16
     movs	r6, #0
-    bl	F_0802D130
+    bl	IsTributingAllowed
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #0
@@ -32,7 +32,7 @@ F_08010FA4:
     beq	.L_skip_2
     mov	r1, r8
     add	r2, r7, #0
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_2

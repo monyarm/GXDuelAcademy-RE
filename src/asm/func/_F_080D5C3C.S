@@ -78,7 +78,7 @@ F_080D5C3C:
 .L_skip_9:
     ldr	r1, =str_you_need_6_d_7_dp_to_acquire_this_card
     add	r0, sp, #4
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     ldr	r0, =UnkRam_0202B510
     ldr	r1, =UnkRam_0202B540
     movs	r2, #176

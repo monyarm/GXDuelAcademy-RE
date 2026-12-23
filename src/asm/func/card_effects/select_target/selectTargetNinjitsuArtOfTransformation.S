@@ -16,7 +16,7 @@ SelectTargetNinjitsuArtOfTransformation:
     cmp	r0, #0
     beq	.L_skip
     movs	r0, #224
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r1, =Duelist
@@ -45,7 +45,7 @@ SelectTargetNinjitsuArtOfTransformation:
     lsl	r1, r0, #28
     lsr	r1, r1, #28
     add	r0, r6, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
@@ -64,7 +64,7 @@ SelectTargetNinjitsuArtOfTransformation:
     lsl	r2, r1, #17
     lsr	r2, r2, #17
     add	r1, r7, #0
-    bl	F_080184EC
+    bl	TributeCard
     movs	r0, #1
     b	.L_skip_3
     .ltorg

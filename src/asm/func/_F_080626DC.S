@@ -552,7 +552,7 @@ F_080626DC:
     .hword 0x20F0
 .endif
     lsl	r0, r0, #16
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_27
     ldr	r4, .L_pool_43

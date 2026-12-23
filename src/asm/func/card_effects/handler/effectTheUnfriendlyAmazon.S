@@ -46,7 +46,7 @@ EffectTheUnfriendlyAmazon:
     add	r2, r0, #0
     add	r0, r1, #0
     movs	r1, #3
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_5

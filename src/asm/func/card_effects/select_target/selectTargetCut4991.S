@@ -86,7 +86,7 @@ SelectTargetCut4991:
     ldrh	r1, [r0, #0]
     add	r1, #1
     add	r0, r3, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     movs	r0, #1
 .L_return_2:
     pop	{r4}

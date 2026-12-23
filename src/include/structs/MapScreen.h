@@ -72,7 +72,7 @@ struct MapScreen
     u32 unk_15B0;
     u32 unk_15B4;
     u32 unk_15B8;
-    s16 unk_15BC_0:16;
+    s16 unk_15BC;
     u16 unk_15BE;
     u16 unk_15C0;
     u16 unk_15C2;
@@ -99,7 +99,7 @@ struct MapScreen
     u32 unk_1644;
     u32 unk_1648;
     u32 unk_164C;
-    s16 unk_1650_0:16;
+    s16 unk_1650;
     u8 unk_1652[0x126];
     u16 unk_1778;
     u16 unk_177A;

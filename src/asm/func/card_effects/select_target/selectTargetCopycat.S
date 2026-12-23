@@ -22,7 +22,7 @@ SelectTargetCopycat:
     cmp	r1, #255
     beq	.L_skip_2
     add	r0, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
@@ -63,7 +63,7 @@ SelectTargetCopycat:
 .L_skip_3:
     movs	r0, #224
     lsl	r0, r0, #16
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r0, =Duelist
@@ -71,7 +71,7 @@ SelectTargetCopycat:
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_5
 .L_skip_2:
@@ -142,7 +142,7 @@ SelectTargetCopycat:
 .else
     ldr	r0, [pc, #64]
 .endif
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop
     ldr	r0, =Duelist
@@ -157,7 +157,7 @@ SelectTargetCopycat:
     beq	.L_skip_13
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_loop
     ldr	r2, [r6, #0]
@@ -221,7 +221,7 @@ SelectTargetCopycat:
     ldrh	r1, [r0, #0]
     add	r1, #1
     add	r0, r5, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     movs	r0, #1
 .L_return_2:
     pop	{r4, r5, r6}

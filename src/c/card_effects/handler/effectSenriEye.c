@@ -12,7 +12,7 @@ s32 EffectSenriEye(struct CardEffectArgs *args) {
     if (Duelist[OPPONENT(args->player)].deck_count != 0) {
         if (EffectContext.handler_step != EFFECT_HANDLER_STEP_127) {
             if (EffectContext.handler_step == EFFECT_HANDLER_STEP_START) {
-                F_0801ABD0(args->player, 100);
+                PayLifePoints(args->player, 100);
                 return EFFECT_HANDLER_STEP_127;
             }
         } else {

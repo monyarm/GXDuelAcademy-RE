@@ -208,7 +208,7 @@ F_0808919C:
 .L_skip_7:
     add	r0, sp, #4
     add	r1, r6, #0
-    bl	F_080376F4
+    bl	CoversFourElements
 .L_skip_13:
     lsl	r0, r0, #16
     lsr	r7, r0, #16

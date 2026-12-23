@@ -8,7 +8,7 @@ s32 EffectGraveyardToHand(struct CardEffectArgs *args) {
         u32 owner = LOCATION_PLAYER(LOCATION_CARD(args->target).zone);
         u32 slot = LOCATION_SLOT(LOCATION_CARD(args->target).zone);
         if (owner == args->player && slot == ZONE_GRAVEYARD)
-            F_08018570(args->player, args->target, args->location);
+            MoveCardToHand(args->player, args->target, args->location);
     }
     return 0;
 }

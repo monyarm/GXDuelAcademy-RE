@@ -104,7 +104,7 @@ SelectTargetProtectiveSoulAilin:
     ldrh	r1, [r0, #0]
 .L_skip_10:
     add	r0, r5, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     movs	r0, #1
     b	.L_return_2
     .hword 0x0000

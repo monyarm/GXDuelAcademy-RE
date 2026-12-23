@@ -84,7 +84,7 @@ EffectArmorExe:
     ldr	r1, =str_select_card_in_the_list_and_remove_6_d_7
     mov	r0, sp
     movs	r2, #1
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     movs	r0, #127

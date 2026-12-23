@@ -207,7 +207,7 @@ DrawQuestion:
     beq	.L_skip_6
     ldrb	r0, [r1, #0]
     sub	r0, #1
-    ldr	r3, =PromptState_unk_814_0
+    ldr	r3, =PromptState_unk_814
     add	r1, r4, r3
     strh	r0, [r1, #0]
     ldr	r0, =OBJ_PLTT + 0x180
@@ -278,7 +278,7 @@ DrawQuestion:
     beq	.L_skip_10
     ldrb	r0, [r1, #0]
     sub	r0, #1
-    ldr	r3, =PromptState_unk_814_0
+    ldr	r3, =PromptState_unk_814
     add	r1, r4, r3
     strh	r0, [r1, #0]
     ldr	r0, =OBJ_PLTT + 0x180
@@ -379,7 +379,7 @@ DrawQuestion:
     ldr	r2, =PromptState_unk_812
     add	r0, r1, r2
     ldrb	r5, [r0, #0]
-    ldr	r3, =PromptState_unk_814_0
+    ldr	r3, =PromptState_unk_814
     add	r0, r1, r3
     ldrh	r0, [r0, #0]
     add	r0, #1

@@ -227,7 +227,7 @@ F_080B3FC8:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r0, =CardListScreen_unk_18E8_0
+    ldr	r0, =CardListScreen_unk_18E8
     add	r0, ip
     ldrh	r6, [r0, #0]
     add	r1, r6, #0

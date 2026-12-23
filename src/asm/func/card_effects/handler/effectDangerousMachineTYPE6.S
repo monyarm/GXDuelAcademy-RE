@@ -190,7 +190,7 @@ EffectDangerousMachineTYPE6:
 .L_skip_26:
     movs	r0, #240
     lsl	r0, r0, #16
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop_4
     ldr	r2, =0x00005668

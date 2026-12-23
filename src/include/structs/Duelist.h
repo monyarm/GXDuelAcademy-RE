@@ -8,7 +8,7 @@
    Fields unk_<offset>[_<bit>] until named. */
 struct Duelist
 {
-    s32 life_points; /* const.inc LifePoints / OppLifePoints */
+    s32 life_points;
     s32 unk_4;
     s32 unk_8; /* _F_08005BFC: opponent unk_8 - unk_C and unk_C compared with 7999 */
     s32 unk_C;
@@ -46,7 +46,7 @@ struct Duelist
     u8 unk_2AA4_7:1;
     u8 unk_2AA5_0:2;
     u8 unk_2AA5_2:1;
-    u8 has_normal_summoned:1;  /* this turn (ProcessMonsterRecord; Scapegoat may then not activate) */
+    u8 has_normal_summoned:1;  /* this turn */
     u8 has_special_summoned:1; /* this turn */
     u8 unk_2AA5_5:1; /* set from action 49's parameter; the phase machine then asks to end the Battle Phase */
     u8 unk_2AA5_6:2;

@@ -103,7 +103,7 @@ EffectGatlingDragon:
     beq	.L_skip_21
     add	r0, r7, #0
     add	r1, r5, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_21
     ldrb	r1, [r7, #0]
@@ -131,7 +131,7 @@ EffectGatlingDragon:
     beq	.L_skip_23
     add	r0, r7, #0
     add	r1, r5, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_23
     ldrb	r1, [r7, #0]
@@ -173,7 +173,7 @@ EffectGatlingDragon:
     add	r0, r7, #0
     add	r1, r5, #0
     str	r2, [sp, #8]
-    bl	F_08051680
+    bl	SelectEffectTarget
     ldr	r2, [sp, #8]
     cmp	r0, #0
     beq	.L_skip_25
@@ -218,7 +218,7 @@ EffectGatlingDragon:
     .ltorg
 .L_skip_12:
     ldr	r0, =0x00F000F0
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop_3
     ldr	r0, =Duelist
@@ -227,7 +227,7 @@ EffectGatlingDragon:
     ldrb	r4, [r0, #0]
     add	r0, r7, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_26
     ldrb	r1, [r7, #0]

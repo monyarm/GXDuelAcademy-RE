@@ -37,6 +37,11 @@ HEADERS = {
 }
 
 
+# enums of a u16 field: old_agbcc compiles an enum-typed bitfield like the u16 only when the enum is
+# two bytes, which takes `packed` and a member above 255
+TWO_BYTES = {'Room'}
+
+
 def header(name: str, enums: list, registry: dict) -> str:
     guard = name.upper().replace('.', '_')
     out = [BANNER, f'#ifndef {guard}', f'#define {guard}', '']
@@ -46,7 +51,9 @@ def header(name: str, enums: list, registry: dict) -> str:
         out += [f'    {prefix}{fwd[v].upper()} = {v},' for v in sorted(fwd)]
         if key == 'pack':
             out.append(f'    {prefix}COUNT = {len(fwd)},')
-        out += ['};', '']
+        if tag in TWO_BYTES:
+            out.append(f'    {prefix}TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */')
+        out += ['} __attribute__((packed));' if tag in TWO_BYTES else '};', '']
     out.append('#endif')
     return '\n'.join(out) + '\n'
 

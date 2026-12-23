@@ -28,7 +28,7 @@ F_0806AC18:
     .ltorg
 .L_skip:
     movs	r0, #224
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r1, =0x00005668

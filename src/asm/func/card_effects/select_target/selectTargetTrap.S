@@ -106,7 +106,7 @@ SelectTargetTrap:
     .ltorg
 .L_skip_7:
     ldr	r0, [pc, #44]
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_8
     ldr	r0, =Duelist
@@ -120,7 +120,7 @@ SelectTargetTrap:
     beq	.L_skip_9
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_9
     movs	r0, #1
@@ -132,7 +132,7 @@ SelectTargetTrap:
 .L_skip_4:
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     movs	r0, #1
     b	.L_return
 .L_skip_6:

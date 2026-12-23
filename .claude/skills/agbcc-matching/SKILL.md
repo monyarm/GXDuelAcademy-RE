@@ -182,6 +182,29 @@ old_agbcc computes a bitfield in the machine mode of its **declared type**, and 
 - **Test cheaply first** with a local overlay struct in the candidate C, before editing the shared header.
 - **When stuck on one register**, dump RTL (`old_agbcc x.i -O2 -mthumb-interwork -da`) and compare modes (QI/HI/SI) before trying more rewrites.
 
+## 6c-2. Enum-Typed Fields: Give the Field Its Real Type
+
+A field that holds enum values is declared with the enum (`enum Phase phase:3;`), not as `u8`/`u32` with an `/* enum Phase */` comment. An enum is int-sized by default, so the declared type rule of 6c applies to it as well:
+
+- **Field that matched as `u32 x:N`:** the plain enum type usually compiles the same (`DuelCard.attribute`, `CardStats.race`, `RelatedCards.kind`).
+- **Field that matched as `u8`:** put `__attribute__((packed))` on the enum itself, after its closing brace. old_agbcc and the modern gcc that writes the struct offsets then both make it one byte:
+  ```c
+  enum Phase
+  {
+      PHASE_DRAW = 0,
+      ...
+  } __attribute__((packed));
+
+  enum Phase phase:3;
+  ```
+  Without it, `phase == PHASE_STANDBY` became `lsl #27; lsr #29; cmp #1` instead of the original's `mov #28; and; cmp #4`. `packed` on the field instead of the enum does not help.
+- **Field wider than 8 bits that matched as `u16`:** the packed enum has to be two bytes, which takes a member above 255 (`ROOM_TWO_BYTES = 0xFFF`, for `enum Room room:12`; `TWO_BYTES` in `tools/format_enums.py`). `__attribute__((mode(HI)))` on the enum is ignored. A `u16` field of 8 bits or fewer does with the one-byte enum, even across a halfword (`CardEffectArgs.event`).
+- **A full `u8` member:** pack the enum and declare the member without a width (`enum Attribute attribute;` in `TokenRecord`, `EffectContext.handler_step`). `enum X : u8` is C++11/C23, which old_agbcc does not know. A `:8` on a plain, 4-byte enum compiles the same, but only hides that the enum has the wrong size.
+- **A `switch` over an enum compares unsigned** (`bls`/`bcc`). Where the original has `ble`/`blt`, cast in the `switch`: `switch ((s32)card.race)`.
+- **The enum must be defined above the struct**, or old_agbcc says "field has incomplete type". Include the generated header (`card_types.h`, `card_ids.h`, `rooms.h`) where the enum lives there.
+- **Packing changes every field of that enum**, so check them all; the C of the `u32` fields stayed the same for `Type` and `Attribute`. The modern gcc gives a bitfield of a packed enum a one-byte storage unit; `gxda.structs` counts it within the unit of the fields before it, so the `_SHIFT`/`_MASK` equates keep their values. It also passes `-fno-short-enums`, since that gcc would otherwise make every enum small.
+- **Check:** compile every C file that reads the field with the old and the new header and compare the assembly, compare `tmp/generated/struct_offsets/<Struct>.inc`, then run `make verify`. Keep the integer type, with the reason in a comment, only when these variants have been tried and fail.
+
 ## 6d. Statement Shapes That Decide the Match
 
 - **Early returns.** A shift repeated although its result is still in a register (`lsr r1, r2, #24` twice) means separate `if (...) return 0;` statements, not one `&&` chain.

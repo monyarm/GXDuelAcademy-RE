@@ -38,7 +38,7 @@ F_0805376C:
     .ltorg
 .L_skip:
     ldr	r0, =0x000C000C
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_8
     ldr	r0, =Duelist
@@ -55,7 +55,7 @@ F_0805376C:
     bl	PlaySfx
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     b	.L_skip_7
     .ltorg
 .L_skip_9:
@@ -92,7 +92,7 @@ F_0805376C:
     .ltorg
 .L_skip_6:
     ldr	r0, [pc, #4]
-    bl	F_08009094
+    bl	PickFieldLocation
     b	.L_skip_8
     lsl	r0, r4, #3
     lsl	r0, r4, #3

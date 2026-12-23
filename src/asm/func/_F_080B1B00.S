@@ -36,7 +36,7 @@ F_080B1B00:
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    ldr	r0, =CardListScreen_unk_1902_0
+    ldr	r0, =CardListScreen_unk_1902
     add	r5, r4, r0
     ldrb	r1, [r5, #0]
     cmp	r1, #8

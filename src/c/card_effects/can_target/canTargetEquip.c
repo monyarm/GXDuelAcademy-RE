@@ -58,26 +58,26 @@ s32 CanTargetEquip(struct CardEffectArgs *args, u16 target) {
         case CARD_DARK_ENERGY:
             return LOCATION_CARD(target).race == TYPE_FIEND;
         case 5838 /* cut: Wild Nature's Release */:
-            switch (LOCATION_CARD(target).race) {
+            switch ((s32)LOCATION_CARD(target).race) {
                 case TYPE_BEAST:
                 case TYPE_BEAST_WARRIOR:
                     return 1;
             }
             return 0;
         case CARD_STEEL_SHELL:
-            return (u16)F_0800DDC0(target, ATTR_WATER);
+            return (u16)CardHasAttribute(target, ATTR_WATER);
         case CARD_INVIGORATION:
-            return (u16)F_0800DDC0(target, ATTR_EARTH);
+            return (u16)CardHasAttribute(target, ATTR_EARTH);
         case CARD_SALAMANDRA:
         case CARD_BURNING_SPEAR:
-            return (u16)F_0800DDC0(target, ATTR_FIRE);
+            return (u16)CardHasAttribute(target, ATTR_FIRE);
         case CARD_ELFS_LIGHT:
         case CARD_BRIGHT_CASTLE:
-            return (u16)F_0800DDC0(target, ATTR_LIGHT);
+            return (u16)CardHasAttribute(target, ATTR_LIGHT);
         case CARD_GUST_FAN:
-            return (u16)F_0800DDC0(target, ATTR_WIND);
+            return (u16)CardHasAttribute(target, ATTR_WIND);
         case CARD_SWORD_OF_DARK_DESTRUCTION:
-            return (u16)F_0800DDC0(target, ATTR_DARK);
+            return (u16)CardHasAttribute(target, ATTR_DARK);
         case 4078 /* cut: Cocoon Of Evolution */:
             if (IS_TOKEN_SLOT(LOCATION_SLOT(target))) return 0;
             if (card_number_to_id[card] != 4284 /* cut: Petit Moth */ || args->player != player) return 0;

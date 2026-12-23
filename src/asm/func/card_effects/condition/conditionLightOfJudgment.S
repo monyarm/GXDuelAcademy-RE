@@ -70,7 +70,7 @@ ConditionLightOfJudgment:
     bhi	.L_skip_8
     add	r0, r2, #0
     movs	r1, #1
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_loop_5

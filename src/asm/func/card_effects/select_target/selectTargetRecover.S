@@ -150,7 +150,7 @@ SelectTargetRecover:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     add	r0, r6, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     ldr	r2, =EffectContext
     movs	r1, #248
     lsl	r1, r1, #3
@@ -236,7 +236,7 @@ SelectTargetRecover:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     add	r0, r6, #0
-    bl	F_08051650
+    bl	AddEffectTarget
 .L_skip_4:
     movs	r0, #1
 .L_skip_11:

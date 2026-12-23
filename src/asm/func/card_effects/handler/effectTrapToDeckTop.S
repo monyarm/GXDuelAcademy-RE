@@ -94,7 +94,7 @@ EffectTrapToDeckTop:
     ldr	r1, =str_select_6_d_7_cards_in_the_list_to_return
     mov	r0, sp
     movs	r2, #1
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     movs	r0, #126

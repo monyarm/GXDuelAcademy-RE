@@ -77,7 +77,7 @@ SelectTargetSpellTrap:
 .L_skip_3:
     add	r0, r5, #0
     add	r1, r3, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_skip_8
 .L_skip_2:
@@ -92,7 +92,7 @@ SelectTargetSpellTrap:
     cmp	r1, #255
     beq	.L_skip_9
     add	r0, r5, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_skip_8
 .L_skip_9:
@@ -107,7 +107,7 @@ SelectTargetSpellTrap:
     cmp	r1, #255
     beq	.L_skip_10
     add	r0, r5, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_skip_8
 .L_skip_10:
@@ -170,7 +170,7 @@ SelectTargetSpellTrap:
     .ltorg
 .L_skip_13:
     ldr	r0, [pc, #52]
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_12
     ldr	r0, =Duelist
@@ -184,7 +184,7 @@ SelectTargetSpellTrap:
     beq	.L_skip_14
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_skip_8
 .L_skip_14:

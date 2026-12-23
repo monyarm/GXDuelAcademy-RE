@@ -9,5 +9,5 @@ s32 CanTargetMultiply(struct CardEffectArgs *args, u16 target) {
     if (LOCATION_PLAYER(LOCATION_CARD(target).zone) != args->player || !LOCATION_CARD(target).face_up ||
         card_number_to_id[LOCATION_CARD(target).card] != CARD_KURIBOH)
         return 0;
-    return (u16)F_08010814(target, 3, args->location);
+    return (u16)CanTributeCard(target, 3, args->location);
 }

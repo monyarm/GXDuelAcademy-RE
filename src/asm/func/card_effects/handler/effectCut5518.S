@@ -28,7 +28,7 @@ EffectCut5518:
     bne	.L_skip_2
     movs	r0, #210
     lsl	r0, r0, #16
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_7
     movs	r0, #3

@@ -131,7 +131,7 @@ SelectTargetCorpseOfYataGarasu:
     ldrh	r1, [r0, #0]
     add	r0, r4, #0
 .L_skip_5:
-    bl	F_08051650
+    bl	AddEffectTarget
     movs	r0, #1
 .L_return:
     pop	{r4, r5, r6, r7}

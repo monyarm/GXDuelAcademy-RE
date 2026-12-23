@@ -24,7 +24,7 @@ InitEffectDialogue:
     and	r0, r6
     lsl	r0, r0, #11
     ldr	r1, [r4, #0]
-    ldr	r2, =~CardListParams_unk_0_11_MASK
+    ldr	r2, =~CardListParams_required_count_MASK
     and	r1, r2
     orr	r1, r0
     str	r1, [r4, #0]

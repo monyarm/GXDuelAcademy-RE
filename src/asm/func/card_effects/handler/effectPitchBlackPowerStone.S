@@ -187,7 +187,7 @@ EffectPitchBlackPowerStone:
     .ltorg
 .L_case:
     ldr	r0, =0x00FE00FE
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_10
     ldr	r0, =Duelist

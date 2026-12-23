@@ -48,15 +48,15 @@ FormatSpecialSummonDescription:
     ldrh	r2, [r4, #10]
     add	r0, r6, #0
     mov	r1, sp
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     ldrh	r2, [r4, #12]
     mov	r0, sp
     add	r1, r6, #0
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     ldrh	r2, [r4, #14]
     add	r0, r6, #0
     mov	r1, sp
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     movs	r0, #1
 .L_skip_2:
     add	sp, #256

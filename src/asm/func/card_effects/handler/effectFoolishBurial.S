@@ -148,7 +148,7 @@ EffectFoolishBurial:
     ldrh	r3, [r6, #0]
     lsl	r2, r3, #23
     lsr	r2, r2, #24
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     movs	r0, #1
     ldrb	r6, [r6, #0]
     and	r0, r6

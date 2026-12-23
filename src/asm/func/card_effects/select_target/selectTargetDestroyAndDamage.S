@@ -71,7 +71,7 @@ SelectTargetDestroyAndDamage:
     beq	.L_skip_4
     add	r0, r7, #0
     add	r1, r6, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_skip_5
 .L_skip_4:
@@ -127,7 +127,7 @@ SelectTargetDestroyAndDamage:
     beq	.L_skip_7
     add	r0, r7, #0
     add	r1, r6, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_skip_5
 .L_skip_7:
@@ -163,7 +163,7 @@ SelectTargetDestroyAndDamage:
     bge	.L_skip_8
     add	r0, r7, #0
     add	r1, r3, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_skip_5
 .L_skip_8:
@@ -263,7 +263,7 @@ SelectTargetDestroyAndDamage:
     cmp	r0, #0
     bne	.L_skip_14
     ldr	r0, =0x00E000E0
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_13
     ldr	r0, =Duelist
@@ -271,7 +271,7 @@ SelectTargetDestroyAndDamage:
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r7, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_13
     b	.L_skip_5

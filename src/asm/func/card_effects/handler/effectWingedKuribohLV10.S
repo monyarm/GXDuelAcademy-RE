@@ -60,7 +60,7 @@ EffectWingedKuribohLV10:
     add	r0, r4, #0
     bl	SendCardToGraveyard
     add	r0, r4, #0
-    bl	F_080122EC
+    bl	GetOriginalAtk
     add	r9, r0
 .L_skip_6:
     add	r5, #1

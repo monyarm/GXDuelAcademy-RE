@@ -177,7 +177,7 @@ EffectMultiply:
     .ltorg
 .L_skip_12:
     movs	r0, #1
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_13
     movs	r0, #3

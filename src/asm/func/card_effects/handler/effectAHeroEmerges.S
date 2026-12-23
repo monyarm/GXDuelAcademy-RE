@@ -276,7 +276,7 @@ EffectAHeroEmerges:
     ldrh	r5, [r5, #0]
     lsl	r2, r5, #23
     lsr	r2, r2, #24
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     b	.L_skip_2
     .ltorg
 .L_skip_7:

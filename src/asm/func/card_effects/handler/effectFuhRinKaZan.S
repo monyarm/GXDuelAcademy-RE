@@ -418,7 +418,7 @@ EffectFuhRinKaZan:
     sub	r0, r0, r1
     movs	r1, #1
     movs	r2, #2
-    bl	F_08026ADC
+    bl	RequestRandomDiscard
     movs	r0, #10
     b	.L_return
 .L_skip_29:

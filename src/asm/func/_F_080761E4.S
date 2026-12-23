@@ -44,7 +44,7 @@ F_080761E4:
     movs	r1, #2
     lsr	r2, r2, #24
     str	r3, [sp, #0]
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     ldr	r3, [sp, #0]
     cmp	r0, #0

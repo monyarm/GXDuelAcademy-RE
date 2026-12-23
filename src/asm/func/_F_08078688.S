@@ -288,7 +288,7 @@ F_08078688:
     add	r1, r2, #0
     movs	r0, #0
     movs	r2, #255
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     ldr	r0, [r5, #28]
     lsl	r0, r0, #15
     lsr	r0, r0, #24
@@ -704,7 +704,7 @@ F_08078688:
     lsl	r2, r2, #17
     lsr	r2, r2, #17
     movs	r0, #0
-    bl	F_080184EC
+    bl	TributeCard
     ldrb	r1, [r4, #0]
     movs	r0, #0
     movs	r2, #1

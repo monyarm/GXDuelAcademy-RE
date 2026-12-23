@@ -3633,7 +3633,7 @@ F_08012460:
     cmp	r0, #0
     beq	.L_F_08013FE4
     ldr	r0, [sp, #44]
-    bl	F_080122EC
+    bl	GetOriginalAtk
     ldr	r1, [r7, #4]
     add	r1, r1, r0
     str	r1, [r7, #4]
@@ -5480,7 +5480,7 @@ F_08012460:
     bge	.L_skip_525
     add	r0, r3, #0
     movs	r1, #4
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_525
@@ -5546,7 +5546,7 @@ F_08012460:
     bge	.L_skip_527
     add	r0, r3, #0
     movs	r1, #4
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_527

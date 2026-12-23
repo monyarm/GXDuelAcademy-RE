@@ -16,10 +16,10 @@ struct PromptState
     u16 unk_80A;
     u16 unk_80C;
     u8 unk_80E[2];
-    u16 unk_810_0:16;
+    u16 unk_810;
     u8 unk_812;
     u8 unk_813[1];
-    u16 unk_814_0:16;
+    u16 unk_814;
     u16 answer; /* 1 yes, 0 no (effects set it themselves for the opponent) */
     u8 unk_818;
     u8 unk_819[3];

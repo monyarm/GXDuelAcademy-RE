@@ -6,7 +6,7 @@ F_080516E8:
     add	r0, r1, #0
     add	r5, r2, #0
     add	r7, r3, #0
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip
     ldr	r0, =Duelist
@@ -38,7 +38,7 @@ F_080516E8:
 .L_skip_4:
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip

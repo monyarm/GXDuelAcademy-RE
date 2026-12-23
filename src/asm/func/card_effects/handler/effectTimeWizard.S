@@ -225,7 +225,7 @@ EffectTimeWizard:
     lsr	r2, r4, #31
     add	r0, r3, #0
     movs	r1, #2
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_9
@@ -379,7 +379,7 @@ EffectTimeWizard:
     .ltorg
 .L_case_6:
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop_4
     ldr	r4, =Duelist
@@ -421,7 +421,7 @@ EffectTimeWizard:
     lsr	r2, r2, #16
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080184EC
+    bl	TributeCard
     movs	r0, #97
     b	.L_skip_3
     .ltorg

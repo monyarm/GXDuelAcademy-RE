@@ -45,7 +45,7 @@ SelectTargetCut5118:
     cmp	r0, #0
     bne	.L_skip_4
     ldr	r0, =0x00F000F0
-    bl	F_08009094
+    bl	PickFieldLocation
     b	.L_skip_3
     .hword 0x0000
     lsl	r0, r0, #1

@@ -172,7 +172,7 @@ EffectTADPOLE:
     lsl	r2, r6, #23
     lsr	r2, r2, #24
     add	r1, r3, #0
-    bl	F_08018570
+    bl	MoveCardToHand
     b	.L_loop_2
 .L_skip_14:
     movs	r0, #1

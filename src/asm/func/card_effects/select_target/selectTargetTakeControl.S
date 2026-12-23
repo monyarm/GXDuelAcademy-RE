@@ -35,7 +35,7 @@ SelectTargetTakeControl:
     b	.L_skip_2
 .L_skip_4:
     add	r0, r5, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     b	.L_skip_2
     .ltorg
 .L_skip_3:
@@ -267,7 +267,7 @@ SelectTargetTakeControl:
     mov	ip, r0
 .L_skip_26:
     mov	r0, ip
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_19
     ldr	r0, =Duelist
@@ -300,7 +300,7 @@ SelectTargetTakeControl:
     beq	.L_skip_28
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_28
 .L_skip_2:

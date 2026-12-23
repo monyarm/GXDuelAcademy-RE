@@ -44,7 +44,7 @@ F_08054E38:
     cmp	r0, #0
     bne	.L_skip_3
     ldr	r0, =0x00020002
-    bl	F_08009094
+    bl	PickFieldLocation
     b	.L_skip_2
     .hword 0x0000
     lsl	r0, r0, #1

@@ -62,7 +62,7 @@ ConditionLadyNinjaYae:
     bhi	.L_skip_3
     add	r0, r2, #0
     movs	r1, #6
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_loop

@@ -91,7 +91,7 @@ EffectSinisterSerpent:
     lsl	r2, r6, #23
     lsr	r1, r2, #24
     add	r2, r1, #0
-    bl	F_08018570
+    bl	MoveCardToHand
 .L_skip_4:
     movs	r0, #0
 .L_skip_6:

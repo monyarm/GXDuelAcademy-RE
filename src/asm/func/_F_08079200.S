@@ -487,7 +487,7 @@ F_08079200:
     beq	.L_skip_19
     cmp	r4, #0
     beq	.L_skip_19
-    bl	F_0802D130
+    bl	IsTributingAllowed
     cmp	r0, #0
     beq	.L_skip_19
     mov	r0, r8

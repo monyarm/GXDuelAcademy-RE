@@ -71,7 +71,7 @@ EffectBubbleShuffle:
     .ltorg
 .L_case_8:
     movs	r0, #224
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop
     ldr	r3, =Duelist
@@ -120,7 +120,7 @@ EffectBubbleShuffle:
     bl	QueueActionParam
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     movs	r0, #126
     b	.L_skip_17
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -198,7 +198,7 @@ EffectBubbleShuffle:
     lsl	r2, r1, #23
     lsr	r2, r2, #24
     movs	r1, #3
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_14
@@ -209,7 +209,7 @@ EffectBubbleShuffle:
     ldrh	r6, [r6, #0]
     lsl	r2, r6, #23
     lsr	r2, r2, #24
-    bl	F_080184EC
+    bl	TributeCard
     movs	r0, #122
     b	.L_skip_17
 .L_case_3:

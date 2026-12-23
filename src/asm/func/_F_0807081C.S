@@ -199,7 +199,7 @@ F_0807081C:
 .else
     .hword 0x20FE
 .endif
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     bne	.L_skip_9
     b	.L_skip_10

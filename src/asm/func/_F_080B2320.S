@@ -34,7 +34,7 @@ F_080B2320:
     cmp	r4, #0
     bne	.L_skip_3
     bl	F_080B0AB8
-    ldr	r2, =CardListScreen_unk_1902_0
+    ldr	r2, =CardListScreen_unk_1902
     add	r0, r5, r2
     strb	r4, [r0, #0]
     ldrb	r0, [r6, #0]
@@ -45,7 +45,7 @@ F_080B2320:
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    ldr	r0, =CardListScreen_unk_1902_0
+    ldr	r0, =CardListScreen_unk_1902
     add	r3, r5, r0
     ldrb	r0, [r3, #0]
     add	r1, r0, #0

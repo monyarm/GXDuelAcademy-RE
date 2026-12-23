@@ -1,0 +1,44 @@
+#include "global.h"
+#include "structs/TargetSelect.h"
+#include "card_ids.h"
+#include "game/duel.h"
+#include "game/effect_list.h"
+#include "strings/system_string.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+#include "structs/DuelState.h"
+#include "structs/EffectContext.h"
+
+s32 CostElementalBurst(struct CardEffectArgs *args) {
+    char text[256];
+    s32 i;
+    switch (EffectContext.cost_step) {
+        case 0:
+            ReplaceNumberInTemplate(text, str_select_6_d_7_monsters_in_the_list_to_off, 4);
+            AskQuestion(text);
+            EffectContext.cost_step++;
+            break;
+        case 1:
+            ClearZoneEffects(6, 0);
+            for (i = 0; i < 5; i++) {
+                u32 location = TargetSelect.field[args->player][i];
+                if (location != LOCATION_NONE && (u16)CanTributeCard(location, 3, args->location))
+                    RemoveCardFromEffectRegister(location);
+            }
+            EffectContext.unk_7D8 = args->location;
+            OpenEffectCardList(4, 6);
+            EffectContext.cost_step++;
+            break;
+        case 2:
+            CleanupCardActions();
+            i = 0;
+        next:
+            SendCardToGraveyard(DuelState.chosen[i].location,
+                                args->player << 15 | CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD,
+                                args->location);
+            if (++i < 4) goto next;
+            ProcessCardActions();
+            return 1;
+    }
+    return 0;
+}

@@ -232,7 +232,7 @@ F_08062E78:
 .L_skip_17:
     add	r0, r5, #0
     add	r1, r2, #0
-    bl	F_0801ABD0
+    bl	PayLifePoints
 .L_skip_15:
     ldr	r3, =card_number_to_id
     ldr	r0, =Duelist
@@ -411,7 +411,7 @@ F_08062E78:
     lsl	r1, r1, #2
 .L_skip_33:
     add	r0, r5, #0
-    bl	F_0801ABD0
+    bl	PayLifePoints
     b	.L_skip_5
 .L_skip_26:
     add	r4, r6, #0
@@ -526,7 +526,7 @@ F_08062E78:
     bl	F_080E2304
     add	r1, r0, #0
     add	r0, r5, #0
-    bl	F_0801ABD0
+    bl	PayLifePoints
 .L_skip_24:
     ldr	r0, =UnkRam_02020C20
     ldr	r1, [r0, #0]

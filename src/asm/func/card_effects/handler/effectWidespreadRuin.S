@@ -104,7 +104,7 @@ EffectWidespreadRuin:
     ldr	r1, =str_there_are_several_face_up_attack_positio
     mov	r0, sp
     add	r2, r6, #0
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     ldr	r0, =EffectContext
@@ -132,7 +132,7 @@ EffectWidespreadRuin:
     lsl	r1, r1, #4
     movs	r0, #240
     lsl	r0, r1
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop_2
     ldr	r5, =Duelist

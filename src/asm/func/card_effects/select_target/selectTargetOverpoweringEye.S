@@ -36,7 +36,7 @@ SelectTargetOverpoweringEye:
     cmp	r1, #255
     beq	.L_skip_7
     add	r0, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

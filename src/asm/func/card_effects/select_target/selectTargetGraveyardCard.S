@@ -55,7 +55,7 @@ SelectTargetGraveyardCard:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     add	r0, r6, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     b	.L_skip_3
     .ltorg
 .L_skip:
@@ -393,7 +393,7 @@ SelectTargetGraveyardCard:
     ldr	r1, =str_select_6_d_7_cards_in_the_list_to_add_to
     mov	r0, sp
     movs	r2, #1
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     b	.L_skip_53
     .ltorg
 .L_skip_46:
@@ -513,7 +513,7 @@ SelectTargetGraveyardCard:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     add	r0, r6, #0
-    bl	F_08051650
+    bl	AddEffectTarget
 .L_skip_3:
     movs	r0, #1
 .L_skip_55:

@@ -262,7 +262,7 @@ CostTranscendentWings:
     .ltorg
 .L_skip_7:
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r3, =Duelist
@@ -309,7 +309,7 @@ CostTranscendentWings:
     lsr	r2, r2, #24
     add	r1, r3, #0
 .L_skip_17:
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     movs	r0, #1
     b	.L_skip_15
 .L_skip_5:

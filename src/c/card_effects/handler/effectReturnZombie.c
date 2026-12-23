@@ -12,7 +12,7 @@ s32 EffectReturnZombie(struct CardEffectArgs *args) {
         args->event == 2) {
 
         if (LOCATION_SLOT(LOCATION_CARD(args->location).zone) == ZONE_GRAVEYARD)
-            F_08018570(args->player, args->location, args->location);
+            MoveCardToHand(args->player, args->location, args->location);
     }
     return 0;
 }

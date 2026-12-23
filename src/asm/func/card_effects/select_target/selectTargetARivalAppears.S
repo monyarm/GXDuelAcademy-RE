@@ -36,7 +36,7 @@ SelectTargetARivalAppears:
 .L_skip:
     movs	r0, #224
     lsl	r0, r0, #16
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r0, =Duelist
@@ -50,7 +50,7 @@ SelectTargetARivalAppears:
     beq	.L_skip_3
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     movs	r0, #1
     b	.L_return
     .ltorg

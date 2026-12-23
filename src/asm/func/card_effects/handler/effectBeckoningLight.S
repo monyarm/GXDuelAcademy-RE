@@ -113,7 +113,7 @@ EffectBeckoningLight:
     lsl	r1, r1, #1
     orr	r1, r2
     add	r0, r6, #0
-    bl	F_080516C8
+    bl	AddEffectTargetU16
     movs	r0, #127
     b	.L_return
     .ltorg

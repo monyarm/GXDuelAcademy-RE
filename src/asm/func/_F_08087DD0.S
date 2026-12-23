@@ -19,7 +19,7 @@ F_08087DD0:
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r1, =CardListScreen_unk_1902_0
+    ldr	r1, =CardListScreen_unk_1902
     add	r0, r5, r1
     strb	r4, [r0, #0]
     ldrb	r0, [r6, #0]
@@ -31,7 +31,7 @@ F_08087DD0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r2, =CardListScreen_unk_1902_0
+    ldr	r2, =CardListScreen_unk_1902
     add	r3, r5, r2
     ldrb	r0, [r3, #0]
     add	r1, r0, #0

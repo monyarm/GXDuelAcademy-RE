@@ -39,7 +39,7 @@ SelectTargetChaosSorcerer:
     .ltorg
 .L_skip_2:
     ldr	r0, [pc, #52]
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r0, =Duelist
@@ -47,7 +47,7 @@ SelectTargetChaosSorcerer:
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r5, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_5
     ldrb	r0, [r5, #0]

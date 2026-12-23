@@ -24,7 +24,7 @@ F_0806BEA4:
     lsr	r1, r1, #24
     add	r0, r5, #0
     movs	r2, #255
-    bl	F_08018518
+    bl	MoveCardToGraveyard
 .L_loop:
     movs	r0, #36
     cmp	r5, #0

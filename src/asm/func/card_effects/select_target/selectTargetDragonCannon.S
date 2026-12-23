@@ -93,7 +93,7 @@ SelectTargetDragonCannon:
     beq	.L_skip_14
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_skip_13
 .L_skip_14:
@@ -124,7 +124,7 @@ SelectTargetDragonCannon:
     beq	.L_skip_15
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_skip_13
 .L_skip_15:
@@ -155,7 +155,7 @@ SelectTargetDragonCannon:
     beq	.L_skip_16
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_skip_13
 .L_skip_16:
@@ -325,7 +325,7 @@ SelectTargetDragonCannon:
     movs	r5, #208
 .L_skip_31:
     lsl	r0, r5, #16
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_23
     ldr	r0, =Duelist
@@ -339,7 +339,7 @@ SelectTargetDragonCannon:
     beq	.L_skip_32
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_32
     b	.L_skip_13

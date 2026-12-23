@@ -65,7 +65,7 @@ EffectLightOfJudgment:
     ldr	r1, =str_select_6_d_7_of_your_opponents_cards_in
     mov	r0, sp
     movs	r2, #1
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     movs	r0, #127
@@ -115,7 +115,7 @@ EffectLightOfJudgment:
     ldrh	r7, [r7, #0]
     lsl	r2, r7, #23
     lsr	r2, r2, #24
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     movs	r0, #10
     b	.L_skip_7
     .ltorg

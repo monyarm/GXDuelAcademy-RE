@@ -62,7 +62,7 @@ EffectSummonerOfIllusions:
     .ltorg
 .L_case_5:
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop
     ldr	r5, =Duelist
@@ -96,7 +96,7 @@ EffectSummonerOfIllusions:
     lsl	r2, r2, #17
     lsr	r2, r2, #17
     add	r1, r4, #0
-    bl	F_080184EC
+    bl	TributeCard
     movs	r0, #126
     b	.L_return
     .ltorg

@@ -394,7 +394,7 @@ F_08077544:
     movs	r1, #250
     lsl	r1, r1, #1
     movs	r0, #0
-    bl	F_0801ABD0
+    bl	PayLifePoints
     ldr	r1, [r6, #28]
     lsl	r1, r1, #15
     lsr	r1, r1, #24
@@ -795,7 +795,7 @@ F_08077544:
     b	.L_skip_80
 .L_skip_65:
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     bne	.L_skip_66
     b	.L_F_08077F52
@@ -815,7 +815,7 @@ F_08077544:
     lsl	r2, r2, #15
     lsr	r2, r2, #24
     add	r0, r4, #0
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_68
@@ -867,7 +867,7 @@ F_08077544:
     b	.L_skip_80
 .L_skip_69:
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     bne	.L_skip_70
     b	.L_F_08077F52
@@ -894,7 +894,7 @@ F_08077544:
     lsl	r2, r2, #15
     lsr	r2, r2, #24
     add	r0, r4, #0
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_73
@@ -1034,7 +1034,7 @@ F_08077544:
     .ltorg
 .L_skip_81:
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     bne	.L_skip_82
     b	.L_F_08077F52
@@ -1054,7 +1054,7 @@ F_08077544:
     lsl	r2, r2, #15
     lsr	r2, r2, #24
     add	r0, r4, #0
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_85

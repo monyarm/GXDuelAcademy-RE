@@ -194,7 +194,7 @@ SelectTargetDonZaloog:
 .L_skip_10:
     add	r0, r6, #0
     movs	r1, #2
-    bl	F_08051650
+    bl	AddEffectTarget
     b	.L_skip_11
 .L_case_3:
     ldr	r0, =PromptState
@@ -210,12 +210,12 @@ SelectTargetDonZaloog:
 .L_skip_13:
     add	r0, r6, #0
     movs	r1, #1
-    bl	F_08051650
+    bl	AddEffectTarget
     b	.L_skip_15
 .L_skip_14:
     add	r0, r6, #0
     movs	r1, #2
-    bl	F_08051650
+    bl	AddEffectTarget
 .L_skip_15:
     ldr	r2, =EffectContext
     movs	r0, #248
@@ -230,7 +230,7 @@ SelectTargetDonZaloog:
     ldrh	r1, [r0, #0]
     add	r0, r6, #0
 .L_skip_12:
-    bl	F_08051650
+    bl	AddEffectTarget
 .L_skip_11:
     ldr	r2, =EffectContext
     movs	r3, #248
@@ -255,7 +255,7 @@ SelectTargetDonZaloog:
 .else
     .hword 0x4808
 .endif
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop_2
     ldr	r0, =Duelist
@@ -263,7 +263,7 @@ SelectTargetDonZaloog:
     add	r0, r0, r4
     ldrb	r1, [r0, #0]
     add	r0, r6, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_17
 .L_loop_3:
@@ -281,7 +281,7 @@ SelectTargetDonZaloog:
     b	.L_loop_2
 .L_case_7:
     ldr	r0, =0x00FE00FE
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop_2
     ldr	r0, =Duelist
@@ -289,7 +289,7 @@ SelectTargetDonZaloog:
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r6, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_loop_3
     movs	r0, #3
@@ -299,7 +299,7 @@ SelectTargetDonZaloog:
 .L_case_8:
     movs	r0, #240
     lsl	r0, r0, #16
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop_2
     ldr	r0, =Duelist
@@ -307,7 +307,7 @@ SelectTargetDonZaloog:
     add	r0, r0, r2
     ldrb	r1, [r0, #0]
     add	r0, r6, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_loop_3
     movs	r0, #3

@@ -123,7 +123,7 @@ F_08051298:
     ldrh	r2, [r7, #2]
     mov	r0, sp
     add	r1, r5, #0
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskYesOrNoQuestion
     b	.L_skip_15
@@ -349,7 +349,7 @@ F_08051298:
     lsr	r0, r0, #23
     mov	r2, ip
     ldrh	r1, [r2, #2]
-    bl	F_0801ABD0
+    bl	PayLifePoints
     b	.L_skip_24
     .ltorg
 .L_skip_20:

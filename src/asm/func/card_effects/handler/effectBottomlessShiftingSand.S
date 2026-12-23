@@ -270,7 +270,7 @@ EffectBottomlessShiftingSand:
     add	r2, r2, r0
     ldr	r2, [r2, #0]
     mov	r0, sp
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     movs	r0, #127
@@ -300,7 +300,7 @@ EffectBottomlessShiftingSand:
     b	.L_skip_21
 .L_skip_11:
     ldr	r0, =0x00E000E0
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_21
     ldr	r3, =0x00005668

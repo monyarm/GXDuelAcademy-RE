@@ -24,7 +24,7 @@ SelectTargetSeveralMonsters:
     beq	.L_skip_2
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_2
     add	r0, r5, #0
@@ -35,7 +35,7 @@ SelectTargetSeveralMonsters:
     cmp	r1, #255
     beq	.L_skip_2
     add	r0, r5, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     b	.L_skip_2
 .L_skip:
     ldr	r0, =EffectContext
@@ -140,7 +140,7 @@ SelectTargetSeveralMonsters:
     .ltorg
 .L_skip_12:
     ldr	r0, [pc, #144]
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     bne	.L_skip_13
     b	.L_skip_6
@@ -167,7 +167,7 @@ SelectTargetSeveralMonsters:
     blt	.L_loop_2
 .L_skip_14:
     add	r0, r5, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_16
     movs	r0, #15

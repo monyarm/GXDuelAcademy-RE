@@ -180,7 +180,7 @@ EffectBanishFromGraveyard:
     ldr	r1, =str_select_up_to_6_d_7_cards_in_the_list_to
     mov	r0, sp
     add	r2, r6, #0
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     b	.L_skip_20
@@ -311,7 +311,7 @@ EffectBanishFromGraveyard:
     ldrh	r3, [r3, #36]
     lsl	r2, r3, #17
     lsr	r2, r2, #17
-    bl	F_08018544
+    bl	BanishCard
     b	.L_skip_4
     .ltorg
 .L_skip_12:

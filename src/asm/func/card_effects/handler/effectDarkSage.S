@@ -126,7 +126,7 @@ EffectDarkSage:
     ldrh	r3, [r6, #0]
     lsl	r2, r3, #23
     lsr	r2, r2, #24
-    bl	F_08018570
+    bl	MoveCardToHand
     b	.L_skip_26
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

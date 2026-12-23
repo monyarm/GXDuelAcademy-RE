@@ -533,7 +533,7 @@ F_080205E0:
     ldrh	r1, [r7, #2]
     lsl	r0, r1, #19
     lsr	r0, r0, #24
-    bl	F_080122EC
+    bl	GetOriginalAtk
     ldr	r1, [r5, #0]
     add	r1, r1, r0
     str	r1, [r5, #0]
@@ -704,7 +704,7 @@ F_080205E0:
     lsl	r0, r0, #11
     lsr	r0, r0, #24
     movs	r1, #1
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_36
@@ -1641,7 +1641,7 @@ F_080205E0:
     lsl	r0, r1, #19
     lsr	r0, r0, #24
     movs	r1, #2
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_101
@@ -1743,7 +1743,7 @@ F_080205E0:
     lsl	r0, r3, #19
     lsr	r0, r0, #24
     movs	r1, #5
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_106
@@ -1751,7 +1751,7 @@ F_080205E0:
     lsl	r0, r4, #19
     lsr	r0, r0, #24
     movs	r1, #3
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_106
@@ -1759,7 +1759,7 @@ F_080205E0:
     lsl	r0, r5, #19
     lsr	r0, r0, #24
     movs	r1, #4
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_106
@@ -1767,7 +1767,7 @@ F_080205E0:
     lsl	r0, r1, #19
     lsr	r0, r0, #24
     movs	r1, #6
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_106
@@ -1775,7 +1775,7 @@ F_080205E0:
     lsl	r0, r2, #19
     lsr	r0, r0, #24
     movs	r1, #2
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_85
@@ -2184,7 +2184,7 @@ F_080205E0:
     lsl	r0, r0, #11
     lsr	r0, r0, #24
     movs	r1, #5
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_139
@@ -2192,7 +2192,7 @@ F_080205E0:
     lsl	r0, r0, #11
     lsr	r0, r0, #24
     movs	r1, #3
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_139
@@ -2200,7 +2200,7 @@ F_080205E0:
     lsl	r0, r0, #11
     lsr	r0, r0, #24
     movs	r1, #4
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_139
@@ -2208,7 +2208,7 @@ F_080205E0:
     lsl	r0, r0, #11
     lsr	r0, r0, #24
     movs	r1, #6
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_139
@@ -2216,7 +2216,7 @@ F_080205E0:
     lsl	r0, r0, #11
     lsr	r0, r0, #24
     movs	r1, #2
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_118

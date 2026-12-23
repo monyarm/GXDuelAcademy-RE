@@ -65,7 +65,7 @@ SelectTargetFieldMonster:
     cmp	r1, #255
     beq	.L_skip_7
     add	r0, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_skip_8
 .L_skip_7:
@@ -79,13 +79,13 @@ SelectTargetFieldMonster:
     cmp	r1, #255
     beq	.L_skip_9
     add	r0, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     bne	.L_skip_8
 .L_skip_9:
     add	r0, r4, #0
     add	r1, r6, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
 .L_skip_8:
     movs	r0, #1
     b	.L_return
@@ -229,7 +229,7 @@ SelectTargetFieldMonster:
     .ltorg
 .L_skip_22:
     ldr	r0, [pc, #64]
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_19
     ldr	r0, =Duelist
@@ -243,7 +243,7 @@ SelectTargetFieldMonster:
     beq	.L_skip_23
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_23
     b	.L_skip_8

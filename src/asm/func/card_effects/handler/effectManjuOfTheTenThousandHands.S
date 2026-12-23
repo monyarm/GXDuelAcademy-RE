@@ -174,7 +174,7 @@ EffectManjuOfTheTenThousandHands:
     ldrh	r7, [r7, #0]
     lsl	r2, r7, #23
     lsr	r2, r2, #24
-    bl	F_08018570
+    bl	MoveCardToHand
     movs	r0, #100
     b	.L_return
     .ltorg

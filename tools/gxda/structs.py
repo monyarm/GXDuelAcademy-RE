@@ -23,6 +23,34 @@ INC_PATH = paths.generated('struct_offsets.inc')
 INC_DIR = paths.generated('struct_offsets')
 
 
+def int_bitfields(text: str) -> str:
+    """Preprocessed C with each enum-typed bitfield declared with the integer type of the bitfields
+    beside it. old_agbcc packs an enum bitfield right behind the field before it; the modern gcc
+    moves one of a packed enum to the next byte where it would cross one."""
+    def struct(m):
+        lines, last = m[0].split('\n'), None
+        plain = [re.match(r'\s*(?:const )?(u8|u16|u32|s8|s16|s32)\s+\w+\s*:', x) for x in lines]
+        for n, line in enumerate(lines):
+            last = plain[n][1] if plain[n] else last
+            f = re.match(r'(\s*)enum \w+(\s+\w+\s*:.*)', line)
+            if f:
+                after = next((x[1] for x in plain[n:] if x), None)
+                if not (last or after):
+                    raise SystemExit(f'enum bitfield with no integer bitfield beside it: {line.strip()}')
+                lines[n] = f'{f[1]}{last or after}{f[2]}'
+        return '\n'.join(lines)
+    return re.sub(r'^struct \w+\s*\{.*?^\}', struct, text, flags=re.M | re.S)
+
+
+def compile_dwarf(src: str, obj: str) -> None:
+    """Compile a C file that includes ram.h with debug info, its structs laid out as old_agbcc does."""
+    text = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', *paths.c_include_args(), src],
+                          capture_output=True, text=True, check=True).stdout
+    # a plain enum is an int in old_agbcc, this gcc would make it small
+    subprocess.run(['arm-none-eabi-gcc', '-g', '-gdwarf-4', '-c', '-mthumb', '-fno-short-enums', '-w', '-x', 'c',
+                    '-o', obj, '-'], input=int_bitfields(text), text=True, check=True)
+
+
 @functools.lru_cache(maxsize=None)
 def layout() -> dict:
     """{struct: {'size': n, 'fields': [(offset, member), ...] in declaration order}}."""
@@ -34,8 +62,7 @@ def layout() -> dict:
             for h in re.findall(r'#include "([^"]+)"', open(RAM_H).read())), re.M)
         open(src, 'w').write('#include "global.h"\n#include "ram.h"\n'
                              + ''.join(f'struct {s} *use_{s};\n' for s in decl))
-        subprocess.run(['arm-none-eabi-gcc', '-g', '-gdwarf-4', '-c', '-mthumb', *paths.c_include_args(),
-                        '-o', obj, src], check=True)
+        compile_dwarf(src, obj)
         dump = subprocess.run(['arm-none-eabi-readelf', '--debug-dump=info', obj],
                               capture_output=True, text=True, check=True).stdout
     out, cur, mem, kind = {}, None, None, None

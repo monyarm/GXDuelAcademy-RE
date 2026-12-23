@@ -218,7 +218,7 @@ F_0801AE7C:
     add	r0, r6, #0
     movs	r1, #1
     add	r2, r4, #0
-    bl	F_08026ADC
+    bl	RequestRandomDiscard
 .L_skip_14:
     ldr	r0, =0x0000171E
     movs	r1, #135

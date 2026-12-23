@@ -250,7 +250,7 @@ F_08007A08:
     movs	r0, #0
     movs	r1, #4
     movs	r2, #255
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     movs	r0, #32
     bl	QueueAction
     movs	r0, #1

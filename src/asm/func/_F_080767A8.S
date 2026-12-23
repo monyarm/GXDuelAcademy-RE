@@ -29,7 +29,7 @@ F_080767A8:
     add	r0, r4, #0
     ldr	r1, [sp, #0]
     lsr	r2, r2, #16
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip

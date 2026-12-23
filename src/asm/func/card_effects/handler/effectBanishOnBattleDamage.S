@@ -116,7 +116,7 @@ EffectBanishOnBattleDamage:
     .ltorg
 .L_loop:
     add	r0, r4, #0
-    bl	F_0800B86C
+    bl	GetCardListLocation
     movs	r1, #2
     movs	r2, #255
     bl	SendCardToGraveyard
@@ -144,7 +144,7 @@ EffectBanishOnBattleDamage:
     ldr	r1, =str_select_up_to_6_d_7_cards_in_the_list_to
     mov	r0, sp
     add	r2, r7, #0
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     movs	r0, #126

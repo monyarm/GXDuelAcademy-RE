@@ -961,7 +961,7 @@ F_08067E60:
     add	r0, r5, #0
     movs	r1, #1
     movs	r2, #1
-    bl	F_08026ADC
+    bl	RequestRandomDiscard
     b	.L_skip_40
 .L_skip_51:
     lsr	r1, r4, #24

@@ -98,7 +98,7 @@ EffectApprenticeMagician:
     .ltorg
 .L_skip_22:
     ldr	r0, =0x00EC00EC
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_29
     ldr	r0, =Duelist

@@ -77,7 +77,7 @@ SelectTargetCut5264:
     .ltorg
 .L_skip_2:
     ldr	r0, =0x00E000E0
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop
     movs	r0, #3
@@ -93,7 +93,7 @@ SelectTargetCut5264:
     lsl	r2, r0, #22
     lsr	r2, r2, #24
     mov	r0, sp
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     b	.L_skip_3
@@ -167,7 +167,7 @@ SelectTargetCut5264:
     lsl	r2, r2, #22
     lsr	r2, r2, #24
     add	r0, r4, #0
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     add	r0, r4, #0
     bl	AskQuestion
     movs	r0, #248

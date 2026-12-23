@@ -4,6 +4,6 @@
 // used only by cut card 5109 (Return of the Doomed); names from the Konami card id (YGOPRODeck)
 
 s32 SelectTargetCut5109(struct CardEffectArgs *args) {
-    F_08026AA4(args->player, 1, 1, 0);
+    PromptDiscard(args->player, 1, 1, 0);
     return 1;
 }

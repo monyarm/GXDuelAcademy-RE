@@ -8,7 +8,7 @@ EffectTributeForLp:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_8
-    bl	F_0802D130
+    bl	IsTributingAllowed
     cmp	r0, #0
     beq	.L_skip_8
     movs	r0, #15

@@ -59,7 +59,7 @@ SelectTargetThrowstoneUnit:
     .ltorg
 .L_jp:
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     bne	.L_jp_8
     b	.L_jp_7
@@ -97,7 +97,7 @@ SelectTargetThrowstoneUnit:
     lsr	r2, r2, #24
     mov	r0, r9
     movs	r1, #3
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_jp_12
@@ -195,7 +195,7 @@ SelectTargetThrowstoneUnit:
     .ltorg
 .L_jp_4:
     ldr	r0, =0x00E000E0
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     bne	.L_jp_18
     b	.L_jp_7
@@ -256,7 +256,7 @@ SelectTargetThrowstoneUnit:
     bhi	.L_jp_10
     add	r0, r7, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_jp_10
     movs	r0, #1
@@ -279,10 +279,10 @@ SelectTargetThrowstoneUnit:
     add	r1, r1, r4
     ldr	r1, [r1, #0]
     add	r0, r7, #0
-    bl	F_080516C8
+    bl	AddEffectTargetU16
     add	r0, r7, #0
     mov	r1, r9
-    bl	F_08051680
+    bl	SelectEffectTarget
     ldrb	r3, [r7, #0]
     lsl	r0, r3, #31
     lsr	r0, r0, #31
@@ -307,7 +307,7 @@ SelectTargetThrowstoneUnit:
     lsl	r2, r2, #17
     lsr	r2, r2, #17
     mov	r1, r9
-    bl	F_080184EC
+    bl	TributeCard
     ldr	r2, =EffectContext
     movs	r3, #248
     lsl	r3, r3, #3
@@ -421,7 +421,7 @@ SelectTargetThrowstoneUnit:
     lsr	r2, r2, #24
     mov	r0, sl
     movs	r1, #3
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_8
@@ -522,7 +522,7 @@ SelectTargetThrowstoneUnit:
     .ltorg
 .L_skip_2:
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     bne	.L_skip_13
     b	.L_skip_14
@@ -561,7 +561,7 @@ SelectTargetThrowstoneUnit:
     lsr	r2, r2, #24
     mov	r0, sl
     movs	r1, #3
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_18
@@ -746,7 +746,7 @@ SelectTargetThrowstoneUnit:
     .ltorg
 .L_skip_5:
     ldr	r0, =0x00E000E0
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     bne	.L_skip_24
     b	.L_skip_14
@@ -809,7 +809,7 @@ SelectTargetThrowstoneUnit:
     bhi	.L_skip_16
     mov	r0, r9
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_16
     movs	r0, #1
@@ -857,10 +857,10 @@ SelectTargetThrowstoneUnit:
     add	r1, r1, r4
     ldr	r1, [r1, #0]
     mov	r0, r9
-    bl	F_080516C8
+    bl	AddEffectTargetU16
     mov	r0, r9
     mov	r1, sl
-    bl	F_08051680
+    bl	SelectEffectTarget
     mov	r3, r9
     ldrb	r3, [r3, #0]
     lsl	r0, r3, #31
@@ -886,7 +886,7 @@ SelectTargetThrowstoneUnit:
     lsl	r2, r2, #17
     lsr	r2, r2, #17
     mov	r1, sl
-    bl	F_080184EC
+    bl	TributeCard
     ldr	r2, =EffectContext
     movs	r3, #248
     lsl	r3, r3, #3

@@ -18,7 +18,7 @@ enum EffectHandlerStep
     EFFECT_HANDLER_STEP_126 = 126,
     EFFECT_HANDLER_STEP_127 = 127,
     EFFECT_HANDLER_STEP_START = 128,
-};
+} __attribute__((packed));
 
 /* fields unk_<offset>[_<bit>] until named.  The code reaches up to +0x918 through this
    base; the RAM after it (0x02020620..) is used through other names. */
@@ -38,14 +38,18 @@ struct EffectContext
     u32 unk_7BC_0:10;
     u32 unk_7BC_10:8;
     u32 unk_7BC_18:14;
-    u8 unk_7C0[6];
-    u8 handler_step; /* the running handler's step: it switches on it (128, 127, ...) and returns the next */
+    u32 unk_7C0_0:2;
+    u32 cost_step:8;
+    u32 select_target_step:8;
+    u32 unk_7C0_18:8;
+    u32 unk_7C0_26:6;
+    u8 unk_7C4[2];
+    enum EffectHandlerStep handler_step;
     u8 unk_7C7[9];
     s16 effect_index; /* card_effect_table index of the card (FindCardEffect) */
     u8 unk_7D2[2];
     u32 handler; /* the card-effect handler running its steps (card_effect_table entry +4) */
-    u8 unk_7D8_0:7;
-    u8 unk_7D8_7:1;
+    u8 unk_7D8;  /* location of the card whose cost or target list is open */
     u8 unk_7D9[3];
     void *cost_hook;          /* card_effect_table cost hook (entry + 20), called with &hook_args[0] */
     void *select_target_hook; /* card_effect_table select-target hook (entry + 24) */

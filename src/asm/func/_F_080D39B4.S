@@ -21,7 +21,7 @@ F_080D39B4:
     beq	.L_skip_6
     b	.L_skip_4
 .L_skip_3:
-    ldr	r1, =CardListScreen_unk_1902_0
+    ldr	r1, =CardListScreen_unk_1902
     add	r5, r5, r1
     ldrb	r0, [r5, #0]
     add	r0, #1

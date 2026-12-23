@@ -26,7 +26,7 @@ F_080C0698:
 .L_case:
     bl	F_080C14DC
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_1902_0
+    ldr	r1, =CardListScreen_unk_1902
     add	r0, r0, r1
     movs	r1, #0
     strb	r1, [r0, #0]
@@ -42,7 +42,7 @@ F_080C0698:
     .ltorg
 .L_case_2:
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_1902_0
+    ldr	r1, =CardListScreen_unk_1902
     add	r3, r0, r1
     ldrb	r0, [r3, #0]
     add	r0, #1
@@ -76,7 +76,7 @@ F_080C0698:
     strh	r0, [r2, #4]
 .L_skip_5:
     ldr	r0, =CardListScreen
-    ldr	r2, =CardListScreen_unk_1902_0
+    ldr	r2, =CardListScreen_unk_1902
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     bl	F_080C16EC
@@ -84,7 +84,7 @@ F_080C0698:
     .ltorg
 .L_case_4:
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_1902_0
+    ldr	r1, =CardListScreen_unk_1902
     add	r3, r0, r1
     ldrb	r0, [r3, #0]
     sub	r0, #1

@@ -9,7 +9,7 @@ s32 ConditionThrowstoneUnit(struct CardEffectArgs *args) {
     for (i = 0; i < 5; i++) {
         u32 location = DUEL_FIELD->select.field[args->player][i];
         if (location != LOCATION_NONE && LOCATION_U8_CARD(location).race == TYPE_WARRIOR &&
-            (u16)F_08010814(location, 3, args->location))
+            (u16)CanTributeCard(location, 3, args->location))
             return 1;
     }
     return 0;

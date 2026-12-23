@@ -27,7 +27,7 @@ SelectTargetSalvage:
     ldr	r1, =str_select_6_d_7_cards_in_the_list_to_add_to
     mov	r0, sp
     movs	r2, #2
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     b	.L_skip_4
@@ -111,7 +111,7 @@ SelectTargetSalvage:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     add	r0, r6, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     add	r4, #1
     cmp	r4, #1
     ble	.L_skip_3

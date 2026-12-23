@@ -759,7 +759,7 @@ F_0806928C:
     add	r0, r7, #0
     add	r1, r4, #0
     movs	r2, #0
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     ldr	r2, =UnkRam_02020C20
     lsl	r0, r5, #1
     add	r0, r0, r5

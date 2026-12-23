@@ -8,7 +8,7 @@ F_080D589C:
     ldr	r4, =ScreenWork
     ldr	r2, [r4, #12]
     add	r0, sp, #8
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     ldr	r0, =UnkRam_0202B510
     ldr	r5, =UnkRam_0202B540
     movs	r2, #176

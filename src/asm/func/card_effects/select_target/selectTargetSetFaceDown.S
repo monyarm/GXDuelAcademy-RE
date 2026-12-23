@@ -76,7 +76,7 @@ SelectTargetSetFaceDown:
     b	.L_return
 .L_skip:
     ldr	r0, =0x00E000E0
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r0, =Duelist
@@ -90,7 +90,7 @@ SelectTargetSetFaceDown:
     beq	.L_skip_4
     mov	r0, r8
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_4
     movs	r0, #1
@@ -99,7 +99,7 @@ SelectTargetSetFaceDown:
 .L_skip_3:
     mov	r0, r8
     add	r1, r5, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     movs	r0, #1
     b	.L_return
 .L_skip_4:

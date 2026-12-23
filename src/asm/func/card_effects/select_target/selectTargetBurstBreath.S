@@ -37,7 +37,7 @@ SelectTargetBurstBreath:
     .ltorg
 .L_skip_14:
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_15
     ldr	r0, =Duelist
@@ -76,7 +76,7 @@ SelectTargetBurstBreath:
     lsl	r2, r2, #17
     lsr	r2, r2, #17
     add	r1, r7, #0
-    bl	F_080184EC
+    bl	TributeCard
     add	r0, r7, #0
     mov	r1, r9
     and	r0, r1
@@ -100,7 +100,7 @@ SelectTargetBurstBreath:
     add	r0, r1, r0
     ldr	r1, [r0, #0]
     add	r0, r6, #0
-    bl	F_080516C8
+    bl	AddEffectTargetU16
     b	.L_skip_18
     .ltorg
 .L_skip_17:
@@ -116,7 +116,7 @@ SelectTargetBurstBreath:
     add	r1, r1, r0
     lsl	r1, r1, #1
     add	r0, r6, #0
-    bl	F_080516C8
+    bl	AddEffectTargetU16
 .L_skip_18:
     movs	r0, #1
     b	.L_return_3

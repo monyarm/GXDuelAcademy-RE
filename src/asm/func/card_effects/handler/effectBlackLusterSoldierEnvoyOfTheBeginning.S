@@ -58,7 +58,7 @@ EffectBlackLusterSoldierEnvoyOfTheBeginning:
     ldrh	r3, [r3, #36]
     lsl	r2, r3, #17
     lsr	r2, r2, #17
-    bl	F_08018544
+    bl	BanishCard
 .L_skip:
     movs	r4, #1
     add	r0, r4, #0

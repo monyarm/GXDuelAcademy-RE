@@ -246,7 +246,7 @@ EffectDiscardFromOpponentHand:
     lsr	r1, r1, #24
     lsl	r2, r3, #23
     lsr	r2, r2, #24
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

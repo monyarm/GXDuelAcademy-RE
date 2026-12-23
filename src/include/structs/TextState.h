@@ -21,9 +21,9 @@ struct TextState
     u32 unk_1C;
     u16 unk_20;
     u16 unk_22;
-    u16 unk_24_0:16;
-    u16 unk_26_0:16;
-    u16 unk_28_0:16;
+    u16 unk_24;
+    u16 unk_26;
+    u16 unk_28;
     u16 unk_2A;
     u8 unk_2C_0:1;
     u8 unk_2C_1:7;

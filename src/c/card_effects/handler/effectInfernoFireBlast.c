@@ -13,7 +13,7 @@ s32 EffectInfernoFireBlast(struct CardEffectArgs *args) {
         count = CARD_EFFECT_ARGS_TARGET_COUNT(args);
         if (count == 1 && CallCanTarget(args, args->target) != 0) {
             damage = count - CARD_EFFECT_ARGS_PLAYER_SHIFT(args);
-            InflictDamage(damage, F_080122EC(args->target));
+            InflictDamage(damage, GetOriginalAtk(args->target));
             duelist = (u8 *)Duelist;
             p = duelist + 0x2B08 * CARD_EFFECT_ARGS_PLAYER_SHIFT(args);
             p[0x2AF0] |= 0x20;

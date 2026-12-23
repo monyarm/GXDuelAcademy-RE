@@ -10,7 +10,7 @@ F_080ACDBC:
     b	.L_return
 .L_skip:
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_1902_0
+    ldr	r1, =CardListScreen_unk_1902
     add	r6, r0, r1
     ldrb	r4, [r6, #0]
     cmp	r4, #0
@@ -93,7 +93,7 @@ F_080ACDBC:
     and	r0, r4
     strb	r0, [r1, #0]
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_1902_0
+    ldr	r1, =CardListScreen_unk_1902
     add	r0, r0, r1
     movs	r1, #0
     strb	r1, [r0, #0]

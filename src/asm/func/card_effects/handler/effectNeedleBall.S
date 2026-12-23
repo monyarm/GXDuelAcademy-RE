@@ -24,7 +24,7 @@ EffectNeedleBall:
     bls	.L_skip_2
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    bl	F_0801ABD0
+    bl	PayLifePoints
     ldrb	r4, [r4, #0]
     lsl	r0, r4, #31
     lsr	r0, r0, #31
@@ -47,7 +47,7 @@ EffectNeedleBall:
     movs	r2, #250
     lsl	r2, r2, #3
     mov	r0, sp
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskYesOrNoQuestion
     movs	r0, #127
@@ -64,7 +64,7 @@ EffectNeedleBall:
     lsl	r0, r2, #31
     lsr	r0, r0, #31
     sub	r1, #70
-    bl	F_0801ABD0
+    bl	PayLifePoints
     ldrb	r4, [r4, #0]
     lsl	r0, r4, #31
     lsr	r0, r0, #31

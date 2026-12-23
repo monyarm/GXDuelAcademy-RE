@@ -53,7 +53,7 @@ SelectTargetNoblemanOfCrossout:
     .ltorg
 .L_skip_2:
     ldr	r0, [pc, #12]
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     bne	.L_skip_3
     movs	r0, #0
@@ -67,7 +67,7 @@ SelectTargetNoblemanOfCrossout:
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     movs	r0, #1
 .L_return:
     pop	{r4, r5}

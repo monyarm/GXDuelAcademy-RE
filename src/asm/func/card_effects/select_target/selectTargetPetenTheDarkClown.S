@@ -138,7 +138,7 @@ SelectTargetPetenTheDarkClown:
     lsl	r2, r7, #23
     lsr	r1, r2, #24
     add	r2, r1, #0
-    bl	F_08018544
+    bl	BanishCard
     ldr	r2, =EffectContext
     movs	r0, #248
     lsl	r0, r0, #3
@@ -250,7 +250,7 @@ SelectTargetPetenTheDarkClown:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     add	r0, r7, #0
-    bl	F_08051650
+    bl	AddEffectTarget
 .L_skip_4:
     movs	r0, #1
 .L_skip_11:

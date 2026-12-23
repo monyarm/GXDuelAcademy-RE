@@ -62,7 +62,7 @@ EffectDarkMagicianOfChaos:
     ldrh	r3, [r3, #36]
     lsl	r2, r3, #17
     lsr	r2, r2, #17
-    bl	F_08018570
+    bl	MoveCardToHand
 .L_skip_6:
     movs	r0, #0
     pop	{r3}

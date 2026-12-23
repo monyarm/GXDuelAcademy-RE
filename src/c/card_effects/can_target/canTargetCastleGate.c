@@ -8,5 +8,5 @@ s32 CanTargetCastleGate(struct CardEffectArgs *args, u16 target) {
     if (LOCATION_PLAYER(LOCATION_CARD(target).zone) != args->player) return 0;
     if (LOCATION_SLOT(LOCATION_CARD(target).zone) != ZONE_MONSTER) return 0;
     if (LOCATION_CARD(target).level > 5u) return 0;
-    return (u16)F_08010814(target, 3, args->location);
+    return (u16)CanTributeCard(target, 3, args->location);
 }

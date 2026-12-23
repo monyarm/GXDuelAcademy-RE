@@ -191,11 +191,12 @@ def emit_c_header(t) -> str:
     """The same names for C: one enum per registry (types.inc has them for the assembler)."""
     out = ['/* ' + BANNER + ' */', '#ifndef CARD_TYPES_H', '#define CARD_TYPES_H', '']
 
+    # packed: one byte, so a u8 member can have the enum as its type
     def enum(tag: str, items: list) -> None:
         out.append(f'enum {tag}')
         out.append('{')
         out.extend(f'    {name} = {value},' for name, value in items)
-        out.extend(['};', ''])
+        out.extend(['} __attribute__((packed));', ''])
         # mixed-case spellings (CATEGORY_Fusion) for template macros that paste one argument into
         # both a function name and the constant: the C preprocessor cannot change case
         for name, _ in items:

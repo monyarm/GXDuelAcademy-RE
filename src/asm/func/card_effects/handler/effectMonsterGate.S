@@ -260,7 +260,7 @@ EffectMonsterGate:
 .L_skip_7:
     add	r0, r5, #0
     add	r1, r6, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     movs	r0, #127
     b	.L_return
 .L_skip_2:

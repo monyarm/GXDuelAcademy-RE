@@ -78,7 +78,7 @@ EffectCut4617:
     lsl	r2, r5, #23
     lsr	r2, r2, #24
     add	r1, r4, #0
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -93,7 +93,7 @@ EffectCut4617:
     lsl	r2, r5, #23
     lsr	r2, r2, #24
     add	r1, r4, #0
-    bl	F_08018570
+    bl	MoveCardToHand
 .L_skip:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

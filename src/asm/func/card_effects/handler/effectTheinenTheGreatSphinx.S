@@ -67,7 +67,7 @@ EffectTheinenTheGreatSphinx:
     movs	r2, #250
     lsl	r2, r2, #1
     add	r0, r4, #0
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     ldr	r3, =Duelist
     ldrh	r0, [r6, #0]
     lsl	r2, r0, #23
@@ -118,7 +118,7 @@ EffectTheinenTheGreatSphinx:
     lsr	r0, r0, #31
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABD0
+    bl	PayLifePoints
     movs	r0, #126
     b	.L_skip_15
     .ltorg
@@ -196,7 +196,7 @@ EffectTheinenTheGreatSphinx:
     movs	r2, #250
     lsl	r2, r2, #1
     add	r0, r4, #0
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     add	r7, sp, #512
     ldr	r3, =Duelist
     ldrh	r0, [r6, #0]
@@ -245,7 +245,7 @@ EffectTheinenTheGreatSphinx:
     lsr	r0, r0, #31
     movs	r1, #250
     lsl	r1, r1, #1
-    bl	F_0801ABD0
+    bl	PayLifePoints
     movs	r0, #1
     ldrb	r1, [r6, #0]
     and	r0, r1

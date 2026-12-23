@@ -5,7 +5,9 @@
 struct CardListEntry
 {
     u32 unk_0_0:11;
-    u32 unk_0_11:21;
+    u32 location:8; /* card-location byte (GetCardListLocation) */
+    u32 unk_0_19:2;
+    u32 count:11; /* CostRemoveSpellCounters: the counters to take from this card */
 }; /* size 0x4 */
 
 /* One of the two lists (CARD_LIST_HALF_SIZE; the index is CardListData.unk_E188 bits 15..18) */

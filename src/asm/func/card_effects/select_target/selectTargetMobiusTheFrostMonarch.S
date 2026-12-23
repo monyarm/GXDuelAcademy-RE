@@ -65,7 +65,7 @@ SelectTargetMobiusTheFrostMonarch:
     beq	.L_skip_4
     add	r0, r7, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     movs	r0, #15
     ldrb	r1, [r7, #8]
     and	r0, r1
@@ -129,7 +129,7 @@ SelectTargetMobiusTheFrostMonarch:
     .ltorg
 .L_skip_8:
     ldr	r0, [pc, #92]
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r4, =Duelist
@@ -144,7 +144,7 @@ SelectTargetMobiusTheFrostMonarch:
     beq	.L_skip_9
     add	r0, r7, #0
     mov	r1, r8
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_9
     movs	r6, #0
@@ -193,7 +193,7 @@ SelectTargetMobiusTheFrostMonarch:
     cmp	r0, #0
     bne	.L_loop_7
     ldr	r0, =0x00FE00FE
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r0, =Duelist
@@ -210,7 +210,7 @@ SelectTargetMobiusTheFrostMonarch:
     beq	.L_skip_9
     add	r0, r7, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_9
     b	.L_skip_5

@@ -112,7 +112,7 @@ SelectTargetAttribute:
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     add	r0, r4, #0
-    bl	F_08051650
+    bl	AddEffectTarget
 .L_return_2:
     pop	{r3}
     mov	r8, r3

@@ -20,7 +20,7 @@ SelectTargetSoulReversal:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     add	r0, r2, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     ldr	r1, [r4, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -39,7 +39,7 @@ SelectTargetSoulReversal:
     ldr	r1, =str_select_6_d_7_cards_in_the_list_to_return
     mov	r0, sp
     movs	r2, #1
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     b	.L_skip_4

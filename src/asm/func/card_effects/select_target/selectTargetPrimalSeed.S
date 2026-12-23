@@ -116,7 +116,7 @@ SelectTargetPrimalSeed:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     add	r0, r6, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     add	r5, #1
     cmp	r5, #1
     ble	.L_skip_3

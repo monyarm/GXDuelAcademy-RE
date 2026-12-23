@@ -96,7 +96,7 @@ EffectMiracleDig:
     ldrh	r6, [r6, #0]
     lsl	r2, r6, #23
     lsr	r2, r2, #24
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     ldr	r2, =0x000007C7
     add	r1, r5, r2
     ldrb	r0, [r1, #0]

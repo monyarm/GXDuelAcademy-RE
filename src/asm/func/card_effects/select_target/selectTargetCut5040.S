@@ -115,7 +115,7 @@ SelectTargetCut5040:
 .L_skip_17:
     movs	r0, #224
     lsl	r0, r0, #16
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_18
     movs	r0, #3

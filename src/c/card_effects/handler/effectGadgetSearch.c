@@ -46,7 +46,7 @@ s32 EffectGadgetSearch(struct CardEffectArgs *args) {
             for (i = 0; i < Duelist[args->player].deck_count; i++) {
                 u8 location = Duelist[args->player].deck[i];
                 if (card_number_to_id[LOCATION_U8_CARD(location).card] == wanted) {
-                    F_08018570(args->player, location, args->location);
+                    MoveCardToHand(args->player, location, args->location);
                     return EFFECT_HANDLER_STEP_10;
                 }
             }

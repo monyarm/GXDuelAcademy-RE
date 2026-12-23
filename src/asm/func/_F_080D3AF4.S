@@ -26,7 +26,7 @@ F_080D3AF4:
     b	.L_skip_5
 .L_skip:
     ldr	r0, =CardListScreen
-    ldr	r2, =CardListScreen_unk_18E8_0
+    ldr	r2, =CardListScreen_unk_18E8
     add	r0, r0, r2
     ldrh	r4, [r0, #0]
     ldr	r1, =SysState

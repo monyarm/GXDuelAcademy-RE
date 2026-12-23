@@ -16,11 +16,8 @@ struct SysState
     u16 unk_146_8:1;
     u16 unk_146_9:1;
     u16 unk_146_10:6;
-    u16 unk_148_0:2;
-    u16 unk_148_2:1;
-    u16 unk_148_3:1;
-    u16 unk_148_4:12;
-    u16 unk_14A_0:8;
+    u16 keys_pressed; /* the keys that went down this frame (KEYINPUT bits) */
+    u8 unk_14A;
     u16 unk_14A_8:1;
     u16 unk_14A_9:1;
     u16 unk_14A_10:6;
@@ -39,12 +36,12 @@ struct SysState
     u8 unk_176[0x46];
     u32 unk_1BC_0:7;
     u32 unk_1BC_7:9;
-    s32 unk_1BC_16:16;
+    s16 unk_1BE;
     u32 unk_1C0_0:24;
-    u32 unk_1C0_24:8;
+    u8 unk_1C3;
     u32 unk_1C4;
     u32 unk_1C8_0:24;
-    u32 unk_1C8_24:8;
+    u8 unk_1CB;
     u8 *unk_1CC; /* layer manager: 0xC header (+4 count 1..2), records of 0xAC at +0xC (F_08001D90 sets it and clears 0x1B8) */
     u32 unk_1D0;
     u32 unk_1D4;

@@ -88,7 +88,7 @@ F_0806BB08:
     ldrb	r1, [r4, #0]
     add	r0, r5, #0
     movs	r2, #0
-    bl	F_08018544
+    bl	BanishCard
     ldrb	r0, [r7, #0]
     sub	r0, #1
     movs	r1, #0

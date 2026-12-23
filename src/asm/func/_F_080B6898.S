@@ -24,7 +24,7 @@ F_080B6898:
 .L_skip_5:
     b	.L_return
 .L_skip_4:
-    ldr	r4, =CardListScreen_unk_1902_0
+    ldr	r4, =CardListScreen_unk_1902
     add	r1, r2, r4
     ldrb	r0, [r1, #0]
     add	r4, r0, #0
@@ -116,7 +116,7 @@ F_080B6898:
     movs	r2, #128
     bl	LoadDataInWordChuncks
     ldr	r2, =CardListScreen
-    ldr	r4, =CardListScreen_unk_18E8_0
+    ldr	r4, =CardListScreen_unk_18E8
     add	r1, r2, r4
     movs	r3, #0
     movs	r0, #0
@@ -132,7 +132,7 @@ F_080B6898:
     ldrb	r0, [r1, #0]
     add	r0, #1
     strb	r0, [r1, #0]
-    ldr	r1, =CardListScreen_unk_1902_0
+    ldr	r1, =CardListScreen_unk_1902
     add	r2, r2, r1
     strb	r3, [r2, #0]
     b	.L_return

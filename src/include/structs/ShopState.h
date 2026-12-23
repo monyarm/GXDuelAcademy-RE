@@ -6,7 +6,7 @@ struct ShopState
 {
     u32 unk_0;
     u16 unk_4;
-    u16 unk_6_0:16;
+    u16 unk_6;
     u8 unk_8[0x60];
     u32 unk_68;
     u32 unk_6C;
@@ -30,8 +30,8 @@ struct ShopState
     u8 unk_D8_1:7;
     u8 unk_D9[1];
     u16 unk_DA;
-    u8 unk_DC_0:8;
-    u8 unk_DD_0:8;
+    u8 unk_DC;
+    u8 unk_DD;
     u8 unk_DE;
     u8 unk_DF;
     u8 unk_E0;
@@ -59,7 +59,7 @@ struct ShopState
     u16 unk_1BC_5:1;
     u16 unk_1BC_6:1;
     u16 unk_1BC_7:1;
-    u16 unk_1BC_8:8;
+    u8 unk_1BD;
     u8 unk_1BE[4];
     u8 unk_1C2;
     u8 unk_1C3[0xD];
@@ -75,7 +75,7 @@ struct ShopState
     u16 unk_1D8_1:15;
     u8 unk_1DA[0x164A];
     u16 unk_1824;
-    u16 unk_1826_0:16;
+    u16 unk_1826;
     u8 unk_1828[4];
     u16 unk_182C;
     u16 unk_182E;

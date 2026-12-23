@@ -70,7 +70,7 @@ SelectTargetEmergencyProvisions:
     .ltorg
 .L_case_3:
     movs	r0, #14
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r0, =Duelist
@@ -89,7 +89,7 @@ SelectTargetEmergencyProvisions:
     lsl	r2, r1, #23
     lsr	r2, r2, #24
     add	r1, r4, #0
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     ldrb	r2, [r5, #8]
     lsl	r1, r2, #28
     lsr	r1, r1, #28

@@ -48,7 +48,7 @@ F_0806BDE8:
     beq	.L_loop
     add	r0, r6, #0
     add	r2, r7, #0
-    bl	F_080184EC
+    bl	TributeCard
     b	.L_loop
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -59,7 +59,7 @@ F_0806BDE8:
     .ltorg
 .L_skip_2:
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r1, =0x00005668
@@ -69,7 +69,7 @@ F_0806BDE8:
     beq	.L_skip_6
     add	r2, r5, #0
     add	r0, r6, #0
-    bl	F_080184EC
+    bl	TributeCard
 .L_skip_4:
     mov	r1, r8
     ldrb	r0, [r1, #0]

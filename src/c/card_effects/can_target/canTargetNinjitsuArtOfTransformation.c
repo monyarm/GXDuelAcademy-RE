@@ -11,7 +11,7 @@ s32 CanTargetNinjitsuArtOfTransformation(struct CardEffectArgs *args, u16 target
         LOCATION_SLOT(LOCATION_CARD(target).zone) == ZONE_MONSTER && LOCATION_CARD(target).face_up) {
         switch (card_number_to_id[LOCATION_CARD(target).card]) {
             NINJA_CASES
-            return (u16)F_08010814(target, 3, args->location);
+            return (u16)CanTributeCard(target, 3, args->location);
         }
     }
     return 0;

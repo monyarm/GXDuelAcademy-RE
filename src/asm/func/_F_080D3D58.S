@@ -26,7 +26,7 @@ F_080D3D58:
 .L_case:
     bl	F_080D3C80
     ldr	r1, =CardListScreen
-    ldr	r3, =CardListScreen_unk_1902_0
+    ldr	r3, =CardListScreen_unk_1902
     add	r2, r1, r3
     movs	r0, #0
     strb	r0, [r2, #0]
@@ -136,7 +136,7 @@ F_080D3D58:
     and	r0, r4
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =CardListScreen_unk_1902_0
+    ldr	r0, =CardListScreen_unk_1902
     add	r1, r3, r0
     movs	r0, #0
     strb	r0, [r1, #0]
@@ -162,7 +162,7 @@ F_080D3D58:
     orr	r0, r1
     strb	r0, [r2, #0]
     ldr	r0, =CardListScreen
-    ldr	r2, =CardListScreen_unk_1902_0
+    ldr	r2, =CardListScreen_unk_1902
     add	r1, r0, r2
     strb	r3, [r1, #0]
     ldr	r3, =CardListScreen_unk_1901

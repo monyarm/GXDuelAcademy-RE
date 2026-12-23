@@ -258,7 +258,7 @@ EffectSearchOnSummon:
     ldrh	r6, [r6, #0]
     lsl	r2, r6, #23
     lsr	r2, r2, #24
-    bl	F_08018570
+    bl	MoveCardToHand
 .L_skip_6:
     movs	r0, #123
     b	.L_skip_7

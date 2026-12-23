@@ -1,6 +1,8 @@
 #ifndef SAVE_DATA_H
 #define SAVE_DATA_H
 
+#include "rooms.h"
+
 /* A character's record (characters.json index). */
 struct SaveCharacter
 {
@@ -46,8 +48,8 @@ struct SaveData
     u8 unk_3840[4];
     u32 week_day;
     u32 duel_points;
-    u16 room:12;  /* enum Room */
-    u16 period:2; /* enum Period */
+    enum Room room:12;
+    enum Period period:2;
     u16 unk_384C_14:2;
     u8 signature[8]; /* "YUGIOHGX" (WriteSaveSignature) */
     u16 head_checksum;

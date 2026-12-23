@@ -135,7 +135,7 @@ F_0806FF54:
     add	r0, sp, #256
     mov	r1, sp
     movs	r2, #1
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     b	.L_skip_14
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -154,7 +154,7 @@ F_0806FF54:
     add	r0, sp, #256
     mov	r1, sp
     movs	r2, #2
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     b	.L_skip_14
     .ltorg
 .L_skip_15:
@@ -243,14 +243,14 @@ F_0806FF54:
     add	r5, r9
     ldrb	r1, [r5, #0]
     add	r0, r4, #0
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_19
     ldrh	r5, [r5, #0]
     lsr	r1, r5, #8
     add	r0, r4, #0
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_18
@@ -330,7 +330,7 @@ F_0806FF54:
     lsl	r0, r0, #13
     lsr	r0, r0, #24
     ldrb	r1, [r4, #2]
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_23
@@ -358,7 +358,7 @@ F_0806FF54:
     lsl	r0, r0, #13
     lsr	r0, r0, #24
     ldrb	r1, [r4, #2]
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_26
@@ -368,7 +368,7 @@ F_0806FF54:
     lsl	r0, r0, #13
     lsr	r0, r0, #24
     ldrb	r1, [r4, #3]
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_27
@@ -409,7 +409,7 @@ F_0806FF54:
     lsl	r0, r0, #13
     lsr	r0, r0, #24
     ldrb	r1, [r4, #2]
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_29
@@ -417,7 +417,7 @@ F_0806FF54:
     lsl	r0, r0, #13
     lsr	r0, r0, #24
     ldrb	r1, [r4, #3]
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_29
@@ -459,7 +459,7 @@ F_0806FF54:
     lsl	r1, r6, #3
     add	r4, r1, r2
     ldrb	r1, [r4, #3]
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_22
@@ -467,7 +467,7 @@ F_0806FF54:
     lsl	r0, r0, #13
     lsr	r0, r0, #24
     ldrb	r1, [r4, #2]
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_22

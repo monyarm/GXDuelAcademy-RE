@@ -69,10 +69,10 @@ SelectTargetBackupSoldier:
     movs	r4, #0
 .L_loop:
     add	r0, r4, #0
-    bl	F_0800B86C
+    bl	GetCardListLocation
     add	r1, r0, #0
     add	r0, r6, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     add	r4, #1
     cmp	r4, #2
     ble	.L_loop
@@ -83,7 +83,7 @@ SelectTargetBackupSoldier:
     ldr	r1, =str_select_up_to_6_d_7_cards_in_the_list_to_2
     mov	r0, sp
     movs	r2, #3
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     b	.L_skip_7
@@ -168,7 +168,7 @@ SelectTargetBackupSoldier:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     add	r0, r6, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     add	r4, #1
     ldr	r0, =CardListParams
     ldrh	r0, [r0, #0]

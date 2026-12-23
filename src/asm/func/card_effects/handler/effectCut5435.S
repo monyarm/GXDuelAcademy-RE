@@ -41,7 +41,7 @@ EffectCut5435:
     .ltorg
 .L_skip_2:
     movs	r0, #1
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop
     movs	r0, #3

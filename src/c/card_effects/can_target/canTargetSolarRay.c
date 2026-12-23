@@ -8,5 +8,5 @@ s32 CanTargetSolarRay(struct CardEffectArgs *args, u16 target) {
     if (LOCATION_PLAYER(LOCATION_CARD(target).zone) != args->player) return 0;
     if (LOCATION_SLOT(LOCATION_CARD(target).zone) != ZONE_MONSTER) return 0;
     if (!LOCATION_CARD(target).face_up) return 0;
-    return (u16)F_0800DDC0(target, ATTR_LIGHT);
+    return (u16)CardHasAttribute(target, ATTR_LIGHT);
 }

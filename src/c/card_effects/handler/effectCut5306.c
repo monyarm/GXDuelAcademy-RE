@@ -12,7 +12,7 @@ s32 EffectCut5306(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
         if ((s32)CountEffectCandidates(args->player, CARD_ORD_5306, 0, a3) > 0) {
             if (ConditionCanActivate(args, a1)) {
                 if (HasEmptyFieldSlots(args->player)) {
-                    RecordMonsterSet(args->player, F_0800B86C(0), 1, 4);
+                    RecordMonsterSet(args->player, GetCardListLocation(0), 1, 4);
                 }
             }
             return EFFECT_HANDLER_STEP_10;

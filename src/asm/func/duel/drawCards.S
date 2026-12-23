@@ -120,7 +120,7 @@ DrawCards:
     add	r0, r5, #0
     add	r1, r2, #0
     movs	r2, #0
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     movs	r0, #1
     b	.L_return
     .ltorg

@@ -134,7 +134,7 @@ EffectNobleman:
     ldrh	r3, [r3, #36]
     lsl	r2, r3, #17
     lsr	r2, r2, #17
-    bl	F_08018544
+    bl	BanishCard
     ldr	r3, =card_number_to_id
     ldrh	r0, [r7, #0]
     lsl	r2, r0, #23

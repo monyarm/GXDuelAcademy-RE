@@ -38,7 +38,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import cclean, cheaders, hwnames, ldlayout, paths  # noqa: E402
+from gxda import cclean, cheaders, hwnames, ldlayout, paths, structs  # noqa: E402
 
 ROOT = paths.ROOT
 PRE = os.path.join(ROOT, 'tmp', 'preprocessed', 'asm', 'func')
@@ -79,10 +79,34 @@ def names_from_main() -> dict:
     return out
 
 
+def base_region(lines: list) -> list:
+    """The lines the US build assembles: no REGION_ symbol is defined there. The pools made
+    explicit below would otherwise hold the words of every region."""
+    out, stack = [], []
+    for l in lines:
+        m = re.match(r'\s*\.(ifdef|ifndef|if|else|endif)\b\s*(\w*)', l)
+        region = m and m[2].startswith('REGION_')
+        if m and m[1] in ('ifdef', 'ifndef', 'if'):
+            stack.append(m[1] == 'ifndef' if region else None)
+            if region:
+                continue
+        elif m and stack and stack[-1] is not None:
+            if m[1] == 'else':
+                stack[-1] = not stack[-1]
+            else:
+                stack.pop()
+            continue
+        elif m and m[1] == 'endif' and stack:
+            stack.pop()
+        if False not in stack:
+            out.append(l)
+    return out
+
+
 def convert(text: str, name: str) -> str:
     """Our function source -> agbcc-style text with explicit pools."""
     out, pending, k = [], {}, 0
-    lines = [l.split('@')[0].rstrip() for l in text.splitlines()]
+    lines = base_region([l.split('@')[0].rstrip() for l in text.splitlines()])
     lines = [l for l in lines if l.strip() and not l.strip().startswith(('.file', '.thumb'))]
     has_label = any(l.strip() == f'{name}:' for l in lines)
     out += ['\t.text', f'\t.globl {name}', '\t.thumb_func']
@@ -90,7 +114,8 @@ def convert(text: str, name: str) -> str:
         out.append(f'{name}:')
 
     def flush():
-        if pending:   # the sources already pad to the pool's alignment
+        if pending:
+            out.append('\t.align\t2, 0')   # as .ltorg does
             for expr, lab in pending.items():
                 out.append(f'{lab}:\n\t.word {numeric(expr)}')
             pending.clear()
@@ -1342,8 +1367,7 @@ def build_symbol_elf() -> None:
             defs.append(f'{t} {n}{f"[{k or 1}]" if arr else ""};\n')
     open(side, 'w').write('#include "global.h"\n#include "ram.h"\n' + ''.join(defs))
     obj = os.path.join(OUT, 'types.o')
-    subprocess.run(['arm-none-eabi-gcc', '-g', '-gdwarf-4', '-c', '-mthumb', *paths.c_include_args(),
-                    '-o', obj, side], check=True)
+    structs.compile_dwarf(side, obj)
     add = []
     for sec in ('.debug_abbrev', '.debug_info', '.debug_str'):
         b = os.path.join(OUT, sec[1:] + '.bin')
@@ -1515,7 +1539,6 @@ def prettify(stem: str, src: str, cc: str = 'old_agbcc', opt: list = None) -> st
     """A matching SRC with each constant-index access through a split_base alias
     (`extern T X__T[] asm("X");` ... `X__T[K]`) written as the field of X's struct at that
     offset, where that still matches; aliases left unused are dropped."""
-    from gxda import structs
     opt = opt or ['-O2']
     offs = structs.offsets()
     bits = {n for s in structs.bitfields().values() for fs in s.values() for _, _, _, n in fs}

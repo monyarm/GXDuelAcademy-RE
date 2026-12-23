@@ -40,7 +40,7 @@ SelectTargetFaceUpMonster:
     b	.L_skip_5
 .L_skip_4:
     add	r0, r5, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

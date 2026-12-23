@@ -56,7 +56,7 @@ EffectCut5429:
 .L_skip_25:
     movs	r0, #224
     lsl	r0, r0, #12
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_28
 .L_loop_4:

@@ -27,7 +27,7 @@ struct RoomState
     u8 unk_44[6];
     u16 unk_4A;
     u8 unk_4C[4];
-    u16 unk_50_0:16;
+    u16 unk_50;
     u16 unk_52;
     u16 unk_54;
     u16 unk_56;

@@ -6,8 +6,8 @@
    ScreenWork and TimedDuelScreen. Fields unk_<offset>[_<bit>] until named. */
 struct SpriteObject
 {
-    u32 unk_0_0:16;
-    u32 unk_0_16:16;
+    u16 unk_0;
+    u16 unk_2;
     u32 unk_4;
     u16 unk_8_0:6;
     u16 unk_8_6:4;
@@ -16,7 +16,7 @@ struct SpriteObject
     u32 unk_C_0:6;
     u32 unk_C_6:4;
     u32 unk_C_10:6;
-    u32 unk_C_16:16;
+    u16 unk_E;
     u8 unk_10_0:1;
     u8 unk_10_1:7;
     u8 unk_11;

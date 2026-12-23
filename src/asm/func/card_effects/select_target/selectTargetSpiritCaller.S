@@ -117,7 +117,7 @@ SelectTargetSpiritCaller:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     add	r0, r6, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     b	.L_skip_10
     .ltorg
 .L_skip_11:
@@ -197,7 +197,7 @@ SelectTargetSpiritCaller:
     lsl	r1, r1, #13
     lsr	r1, r1, #24
     add	r0, r6, #0
-    bl	F_08051650
+    bl	AddEffectTarget
 .L_skip_10:
     movs	r0, #1
 .L_return:

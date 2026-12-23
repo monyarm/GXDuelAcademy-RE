@@ -14,7 +14,7 @@ s32 ConditionMetamorphosis(struct CardEffectArgs *args) {
     struct Off3 stats;
     s32 i;
     if (!ConditionCanActivate(args)) return 0;
-    if (!F_0802D130()) return 0;
+    if (!IsTributingAllowed()) return 0;
     for (i = 0; i < 5; i++) {
         if (GetMonsterCardNumber(args->player, i) > card_total_number ||
             GetMonsterCardNumber(args->player, i) == 0)

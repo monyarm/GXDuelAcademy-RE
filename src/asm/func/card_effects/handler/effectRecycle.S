@@ -79,7 +79,7 @@ EffectRecycle:
     lsr	r0, r0, #31
     movs	r1, #150
     lsl	r1, r1, #1
-    bl	F_0801ABD0
+    bl	PayLifePoints
     movs	r0, #126
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -88,7 +88,7 @@ EffectRecycle:
     ldr	r1, =str_select_6_d_7_cards_in_the_list_to_return
     mov	r0, sp
     movs	r2, #1
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     movs	r0, #125

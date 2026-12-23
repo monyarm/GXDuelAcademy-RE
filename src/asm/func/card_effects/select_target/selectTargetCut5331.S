@@ -36,7 +36,7 @@ SelectTargetCut5331:
     .ltorg
 .L_skip_11:
     ldr	r0, [pc, #44]
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_12
     ldr	r0, =Duelist
@@ -50,7 +50,7 @@ SelectTargetCut5331:
     beq	.L_skip_13
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_13
     movs	r0, #1

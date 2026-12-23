@@ -44,7 +44,7 @@ F_0806FDD0:
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r0, r5, #0
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_3

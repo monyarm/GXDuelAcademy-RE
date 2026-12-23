@@ -77,7 +77,7 @@ struct SoundDriver
     u16 unk_50A;
     u32 unk_50C;
     u32 unk_510_0:24;
-    u32 unk_510_24:8;
+    u8 unk_513;
     u8 unk_514;
     u8 unk_515;
     u8 unk_516;
@@ -97,7 +97,7 @@ struct SoundDriver
     u32 unk_548;
     u8 unk_54C[0x76C];
     u32 unk_CB8;
-    u16 unk_CBC_0:16;
+    u16 unk_CBC;
     u16 unk_CBE;
     u16 unk_CC0;
     u8 unk_CC2[2];

@@ -19,7 +19,7 @@ F_0806F758:
     cmp	r2, #1
     beq	.L_skip_2
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     bne	.L_skip_3
     b	.L_skip_4

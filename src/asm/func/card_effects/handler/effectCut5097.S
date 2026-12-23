@@ -77,7 +77,7 @@ EffectCut5097:
     .ltorg
 .L_skip:
     ldr	r0, =0x00E000E0
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_loop_3
     ldrb	r4, [r4, #0]

@@ -4528,7 +4528,7 @@ CountEffectCandidates:
     bhi	.L_F_0805D478_skip_2
     add	r0, r4, #0
     mov	r1, sl
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_0805D478_skip_2
@@ -5670,7 +5670,7 @@ CountEffectCandidates:
     bhi	.L_F_0805DE10_skip_2
     add	r0, r5, #0
     movs	r1, #2
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_0805DE10_skip_2
@@ -7573,7 +7573,7 @@ CountEffectCandidates:
     bhi	.L_F_0805EE1C_skip_2
     add	r0, r4, #0
     movs	r1, #1
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_0805EE1C_skip_2
@@ -8651,7 +8651,7 @@ CountEffectCandidates:
     beq	.L_F_0805F6F8_skip_2
     add	r0, r4, #0
     movs	r1, #1
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_0805F6F8_skip_2
@@ -11769,7 +11769,7 @@ CountEffectCandidates:
     bhi	.L_F_08061124_skip_2
     add	r0, r4, #0
     movs	r1, #5
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_F_08061124_skip_2
@@ -12026,7 +12026,7 @@ CountEffectCandidates:
     .ltorg
 .L_F_08061288_loop_2:
     add	r0, r6, #0
-    bl	F_0800B86C
+    bl	GetCardListLocation
     add	r4, r0, #0
     movs	r0, #127
     and	r0, r4
@@ -12070,7 +12070,7 @@ CountEffectCandidates:
     .ltorg
 .L_F_08061288_loop_3:
     add	r0, r6, #0
-    bl	F_0800B86C
+    bl	GetCardListLocation
     add	r3, r0, #0
     movs	r0, #127
     and	r0, r3

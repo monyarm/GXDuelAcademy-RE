@@ -31,7 +31,7 @@ F_08010D70:
     beq	.L_skip
     add	r0, r4, #0
     mov	r1, r9
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip

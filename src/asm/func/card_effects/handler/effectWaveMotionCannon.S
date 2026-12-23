@@ -176,7 +176,7 @@ EffectWaveMotionCannon:
     lsl	r2, r3, #23
     lsr	r1, r2, #24
     add	r2, r1, #0
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
     lsr	r0, r0, #31

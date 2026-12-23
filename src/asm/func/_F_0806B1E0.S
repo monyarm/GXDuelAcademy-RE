@@ -26,7 +26,7 @@ F_0806B1E0:
     add	r0, r4, r2
     ldrh	r2, [r0, #0]
     mov	r0, sp
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     b	.L_skip_6

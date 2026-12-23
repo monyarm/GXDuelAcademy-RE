@@ -347,7 +347,7 @@ EffectTheFirstSarcophagus:
     lsl	r2, r6, #23
     lsr	r1, r2, #24
     add	r2, r1, #0
-    bl	F_08018518
+    bl	MoveCardToGraveyard
 .L_skip_14:
     movs	r0, #10
     b	.L_skip_10
@@ -437,7 +437,7 @@ EffectTheFirstSarcophagus:
     lsl	r2, r2, #23
     lsr	r1, r2, #24
     add	r2, r1, #0
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     ldrb	r2, [r6, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31

@@ -43,7 +43,7 @@ F_080B6A58:
     ldrb	r0, [r5, #0]
     add	r0, #1
     strb	r0, [r5, #0]
-    ldr	r1, =CardListScreen_unk_1902_0
+    ldr	r1, =CardListScreen_unk_1902
     add	r0, r7, r1
     strb	r4, [r0, #0]
     ldr	r2, =CardListScreen_unk_18EA_0
@@ -144,7 +144,7 @@ F_080B6A58:
     strb	r0, [r1, #0]
     movs	r1, #0
     strb	r1, [r5, #0]
-    ldr	r3, =CardListScreen_unk_1902_0
+    ldr	r3, =CardListScreen_unk_1902
     add	r0, r7, r3
     strb	r1, [r0, #0]
     movs	r0, #1

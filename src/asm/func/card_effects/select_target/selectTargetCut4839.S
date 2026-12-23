@@ -51,7 +51,7 @@ SelectTargetCut4839:
     cmp	r0, #0
     bne	.L_skip_4
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r0, =Duelist
@@ -59,7 +59,7 @@ SelectTargetCut4839:
     add	r0, r0, r2
     ldrb	r1, [r0, #0]
     add	r0, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_5
     b	.L_skip_3
@@ -84,7 +84,7 @@ SelectTargetCut4839:
     cmp	r0, #0
     bne	.L_skip_4
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r0, =Duelist
@@ -95,7 +95,7 @@ SelectTargetCut4839:
     cmp	r0, r1
     beq	.L_skip_7
     add	r0, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r2, =EffectContext

@@ -1,6 +1,8 @@
 #ifndef RELATED_CARDS_H
 #define RELATED_CARDS_H
 
+#include "card_ids.h"
+
 /* What a card's related cards are to it (tools/gxda/card_tables.py RELATED_KINDS). The code tells
    three groups apart (F_080B5F50): any_of, partner, and the rest; the names within the rest come
    from the data. */
@@ -18,8 +20,8 @@ enum RelatedCardsKind
    sorted by card, binary searched by F_080B5B64. */
 struct RelatedCards
 {
-    u32 kind:4;  /* enum RelatedCardsKind */
-    u32 card:16; /* enum CardId */
+    enum RelatedCardsKind kind:4;
+    enum CardId card:16;
     u32 count:12;
     u32 cards[6];
 }; /* size 0x1C */

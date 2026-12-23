@@ -5,6 +5,6 @@
 
 s32 EffectWitchDoctorOfChaos(struct CardEffectArgs *args) {
     if (CARD_EFFECT_ARGS_TARGET_COUNT(args) == 1 && CanTargetWitchDoctorOfChaos(args, args->target))
-        F_08018544(args->player, args->target, LOCATION_CARD(args->location).card);
+        BanishCard(args->player, args->target, LOCATION_CARD(args->location).card);
     return 0;
 }

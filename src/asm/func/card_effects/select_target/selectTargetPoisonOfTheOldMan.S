@@ -17,7 +17,7 @@ SelectTargetPoisonOfTheOldMan:
     add	r0, r0, r2
     ldrh	r1, [r0, #0]
     add	r0, r3, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     movs	r0, #1
     b	.L_return
     .ltorg

@@ -8,7 +8,7 @@ F_080ACBE0:
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     ldr	r5, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1902_0
+    ldr	r0, =CardListScreen_unk_1902
     add	r4, r5, r0
     ldrb	r0, [r4, #0]
     cmp	r0, #1
@@ -136,7 +136,7 @@ F_080ACBE0:
     movs	r0, #1
     bl	F_080AC14C
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_1902_0
+    ldr	r1, =CardListScreen_unk_1902
     add	r0, r0, r1
     ldrb	r1, [r0, #0]
     add	r1, #1
@@ -176,7 +176,7 @@ F_080ACBE0:
     bl	F_080B31B4
 .L_skip_11:
     ldr	r0, =CardListScreen
-    ldr	r3, =CardListScreen_unk_1902_0
+    ldr	r3, =CardListScreen_unk_1902
     add	r0, r0, r3
     movs	r1, #0
     strb	r1, [r0, #0]

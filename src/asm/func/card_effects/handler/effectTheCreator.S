@@ -52,7 +52,7 @@ EffectTheCreator:
     movs	r1, #1
     movs	r2, #0
     movs	r3, #0
-    bl	F_08026AA4
+    bl	PromptDiscard
     movs	r0, #127
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

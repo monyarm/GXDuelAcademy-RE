@@ -145,7 +145,7 @@ EffectThunderDragon:
     ldrh	r3, [r5, #0]
     lsl	r2, r3, #23
     lsr	r2, r2, #24
-    bl	F_08018570
+    bl	MoveCardToHand
     ldr	r0, =0x000007C7
     add	r1, r4, r0
     ldrb	r0, [r1, #0]

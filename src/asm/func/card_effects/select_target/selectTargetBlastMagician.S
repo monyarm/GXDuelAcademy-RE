@@ -67,7 +67,7 @@ SelectTargetBlastMagician:
     .ltorg
 .L_skip_6:
     ldr	r0, [pc, #84]
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     bne	.L_skip_7
     b	.L_skip_4
@@ -101,7 +101,7 @@ SelectTargetBlastMagician:
     add	r2, r0, #0
     ldr	r1, =str_you_must_remove_6_d_7_spell_counters_to
     mov	r0, sp
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskYesOrNoQuestion
     b	.L_loop
@@ -154,10 +154,10 @@ SelectTargetBlastMagician:
     bl	RemoveSpellCounters
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_08051650
+    bl	AddEffectTarget
     add	r0, r5, #0
     add	r1, r6, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     movs	r0, #1
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool

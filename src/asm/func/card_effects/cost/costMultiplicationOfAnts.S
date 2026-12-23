@@ -45,7 +45,7 @@ CostMultiplicationOfAnts:
     .ltorg
 .L_jp:
     movs	r0, #224
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_jp_4
     ldr	r0, =Duelist
@@ -64,7 +64,7 @@ CostMultiplicationOfAnts:
     lsl	r2, r4, #23
     lsr	r2, r2, #24
     add	r1, r5, #0
-    bl	F_080184EC
+    bl	TributeCard
     movs	r0, #1
     b	.L_jp_3
     .ltorg
@@ -156,7 +156,7 @@ CostMultiplicationOfAnts:
     b	.L_skip_5
 .L_skip:
     movs	r0, #240
-    bl	F_08009094
+    bl	PickFieldLocation
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r0, =Duelist
@@ -170,7 +170,7 @@ CostMultiplicationOfAnts:
     beq	.L_skip_6
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     ldrb	r3, [r5, #0]
     lsl	r0, r3, #31
     b	.L_skip_7
@@ -178,7 +178,7 @@ CostMultiplicationOfAnts:
 .L_skip_3:
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_08051680
+    bl	SelectEffectTarget
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #31
 .L_skip_7:
@@ -187,7 +187,7 @@ CostMultiplicationOfAnts:
     lsl	r2, r5, #23
     lsr	r2, r2, #24
     add	r1, r4, #0
-    bl	F_080184EC
+    bl	TributeCard
     movs	r0, #1
     b	.L_skip_5
 .L_skip_6:

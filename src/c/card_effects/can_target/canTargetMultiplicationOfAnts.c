@@ -9,6 +9,6 @@ s32 CanTargetMultiplicationOfAnts(struct CardEffectArgs *args, u16 target) {
 #ifdef REGION_JP
     if (!LOCATION_CARD(target).face_up) return 0;
 #endif
-    if (LOCATION_CARD(target).race == TYPE_INSECT) return (u16)F_08010814(target, 3, args->location);
+    if (LOCATION_CARD(target).race == TYPE_INSECT) return (u16)CanTributeCard(target, 3, args->location);
     return 0;
 }

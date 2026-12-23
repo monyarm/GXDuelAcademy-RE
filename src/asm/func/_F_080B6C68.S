@@ -28,7 +28,7 @@ F_080B6C68:
     ldrb	r2, [r0, #0]
     orr	r1, r2
     strb	r1, [r0, #0]
-    ldr	r3, =CardListScreen_unk_1902_0
+    ldr	r3, =CardListScreen_unk_1902
     add	r5, r5, r3
     ldrb	r0, [r5, #0]
     add	r0, #1

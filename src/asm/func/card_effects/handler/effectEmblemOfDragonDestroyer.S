@@ -161,7 +161,7 @@ EffectEmblemOfDragonDestroyer:
     ldrh	r3, [r7, #0]
     lsl	r2, r3, #23
     lsr	r2, r2, #24
-    bl	F_08018570
+    bl	MoveCardToHand
     ldr	r5, =Duelist
     ldr	r2, [r4, #36]
     lsl	r2, r2, #13

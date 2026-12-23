@@ -33,7 +33,7 @@ EffectPotOfGenerosity:
     ldr	r1, =str_select_6_d_7_cards_in_your_hand_to_retur
     mov	r0, sp
     movs	r2, #2
-    bl	F_080E1FF0
+    bl	ReplaceNumberInTemplate
     mov	r0, sp
     bl	AskQuestion
     movs	r0, #127

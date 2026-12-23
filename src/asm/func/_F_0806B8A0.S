@@ -54,7 +54,7 @@ F_0806B8A0:
     ldrb	r1, [r0, #0]
     add	r0, r7, #0
     movs	r2, #255
-    bl	F_08018518
+    bl	MoveCardToGraveyard
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -180,7 +180,7 @@ F_080674DC:
     lsl	r0, r3, #19
     lsr	r0, r0, #24
     movs	r1, #6
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_18
@@ -210,7 +210,7 @@ F_080674DC:
     lsl	r0, r1, #19
     lsr	r0, r0, #24
     movs	r1, #2
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_36
@@ -258,7 +258,7 @@ F_080674DC:
     lsl	r0, r1, #19
     lsr	r0, r0, #24
     movs	r1, #1
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_36
@@ -421,7 +421,7 @@ F_080674DC:
     lsl	r0, r0, #11
     lsr	r0, r0, #24
     movs	r1, #2
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_43
@@ -466,7 +466,7 @@ F_080674DC:
     lsl	r0, r0, #11
     lsr	r0, r0, #24
     movs	r1, #1
-    bl	F_0800DDC0
+    bl	CardHasAttribute
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_56

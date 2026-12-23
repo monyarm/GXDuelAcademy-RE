@@ -15,7 +15,7 @@ s32 CanTributeMagnetWarriors(s32 player, s32 source) {
         u8 location = DUEL_FIELD->select.field[player][i];
         if (location != LOCATION_NONE) {
             u32 slot = LOCATION_SLOT(location);
-            if (!IS_TOKEN_SLOT(slot) && (u16)F_08010814(location, 2, (u16)source)) {
+            if (!IS_TOKEN_SLOT(slot) && (u16)CanTributeCard(location, 2, (u16)source)) {
                 switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
                     MAGNET_WARRIOR_MARK_CASES(found)
                 }

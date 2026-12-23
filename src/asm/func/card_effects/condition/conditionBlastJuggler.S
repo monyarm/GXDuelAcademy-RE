@@ -28,7 +28,7 @@ ConditionBlastJuggler:
     lsr	r0, r2, #24
     add	r2, r0, #0
     movs	r1, #3
-    bl	F_08010814
+    bl	CanTributeCard
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
