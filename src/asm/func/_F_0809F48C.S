@@ -42,7 +42,7 @@ F_0809F48C:
     movs	r0, #128
     lsl	r0, r0, #19
     strh	r4, [r0, #0]
-    bl	F_080F163C
+    bl	GetPlayingSong
     ldr	r1, =RoomState
     movs	r2, #162
     lsl	r2, r2, #1

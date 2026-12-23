@@ -10,7 +10,7 @@ F_0808B51C:
     movs	r0, #12
     str	r0, [sp, #8]
     ldr	r0, =SysState
-    ldr	r1, =SysState_unk_20A
+    ldr	r1, =SysState_duel
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     bl	F_0807A098

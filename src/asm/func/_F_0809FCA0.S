@@ -1,5 +1,7 @@
 .file "_F_0809FCA0.S"
 .thumb
+.thumb_func
+.type F_0809FCA0, %function
 F_0809FCA0:
     push	{r4, r5, lr}
     ldr	r1, =D_097EDA38

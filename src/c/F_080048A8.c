@@ -15,7 +15,7 @@ extern struct SavedOptions UnkRam_0200A230;
 
 s32 F_080048A8(void) {
     if (DUEL_FIELD->select.unk_24_15 == 0) {
-        switch (SysState.unk_20A) {
+        switch (SysState.duel) {
             case POWER_BOND_DUEL:
             case CYBER_END_DUEL:
                 DuelState.unk_1C_30 = 0;

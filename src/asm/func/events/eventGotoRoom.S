@@ -6,7 +6,7 @@ EventGotoRoom:
     ldrh	r4, [r0, #0]
     cmp	r4, #0
     bne	.L_skip
-    bl	F_0809E29C
+    bl	GetPlayerRoom
     add	r4, r0, #0
 .L_skip:
     ldr	r5, =RoomState

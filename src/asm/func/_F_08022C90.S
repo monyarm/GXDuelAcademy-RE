@@ -263,7 +263,7 @@ F_08022C90:
     lsl	r4, r2, #17
     lsr	r4, r4, #24
     ldr	r0, =SysState
-    ldr	r1, =SysState_unk_20A
+    ldr	r1, =SysState_duel
     add	r6, r0, r1
     ldrh	r0, [r6, #0]
     bl	F_0807A084

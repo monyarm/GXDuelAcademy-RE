@@ -1,19 +1,14 @@
 #include "global.h"
+#include "game/event.h"
 
-extern u32 UnkRam_03002EC0;
+s32 Random(void);
+s32 Mod(s32 numerator, s32 denominator);
 
-struct Off0
-{
-    u8 _pad0[36];
-    u16 m36;
-};
-s32 EventRandom(u16 *a0) {
-    s32 v0;
-    v0 = *a0;
-    if (v0 != 0) {
-        ((struct Off0 *)&UnkRam_03002EC0)->m36 = Mod(65535 & Random(), v0);
-    } else {
-        ((struct Off0 *)&UnkRam_03002EC0)->m36 = v0;
-    }
+/* 0..count - 1, for a switch command */
+s32 EventRandom(const u16 *args) {
+    s32 count = args[0];
+
+    if (count != 0) UnkRam_03002EC0.result = Mod(Random() & 0xFFFF, count);
+    else UnkRam_03002EC0.result = count;
     return 1;
 }

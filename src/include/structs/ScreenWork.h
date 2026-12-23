@@ -11,7 +11,9 @@ struct ScreenWork
     u8 unk_0_4:4;
     u8 unk_1_0:7;
     u8 unk_0_15:1; /* a text box is open (name entry) */
-    u16 unk_2;
+    u8 unk_2_0:4;
+    u8 unk_2_4:4;
+    u8 unk_3;
     u16 date_year:6; /* a struct Date without its padding */
     u16 date_month:4;
     u16 date_day:6;
@@ -45,5 +47,24 @@ struct CalendarScreen
     struct Date first; /* the first day in the grid */
 };
 #define CALENDAR_SCREEN ((struct CalendarScreen *)&ScreenWork)
+
+/* the name entry's use of it */
+struct NameEntryScreen
+{
+    u16 unk_0_0:7;
+    u16 unk_0_7:4; /* wraps after 15 */
+    u16 unk_0_11:5;
+    u8 unk_2[0x52];
+};
+#define NAME_ENTRY_SCREEN ((struct NameEntryScreen *)&ScreenWork)
+
+/* and that of the list at 0x080BE000, whose map holds 18 of its rows */
+struct RowListScreen
+{
+    u8 unk_0[0x2C];
+    u16 top_row;
+    u8 unk_2E[0x26];
+};
+#define ROW_LIST_SCREEN ((struct RowListScreen *)&ScreenWork)
 
 #endif

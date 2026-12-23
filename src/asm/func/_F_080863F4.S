@@ -122,7 +122,7 @@ F_080863F4:
     lsl	r1, r1, #22
     lsr	r1, r1, #24
     ldr	r2, =CardListData
-    ldr	r5, =CardListHalf_unk_70BE_0
+    ldr	r5, =CardListHalf_count
     add	r2, r2, r5
     ldrh	r2, [r2, #0]
     bl	F_08086374

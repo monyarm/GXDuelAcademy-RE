@@ -3,7 +3,7 @@
 
 s32 F_0800496C(void) {
     u16 v0;
-    switch (SysState.unk_20A) {
+    switch (SysState.duel) {
         case 65:
             v0 = F_08006F44();
             return v0;

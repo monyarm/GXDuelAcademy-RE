@@ -30,7 +30,7 @@ F_080ABE58:
     cmp	r0, #24
     bne	.L_skip_3
     movs	r4, #0
-    ldr	r1, =CARD_LIST_HALF_SIZE + CardListHalf_unk_70BE_0
+    ldr	r1, =CARD_LIST_HALF_SIZE + CardListHalf_count
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     cmp	r4, r0
@@ -133,7 +133,7 @@ F_080ABE58:
 .L_skip_9:
     add	r5, #4
     add	r4, #1
-    ldr	r0, =CardListHalf_unk_70BE_0
+    ldr	r0, =CardListHalf_count
     add	r0, r8
     ldrh	r0, [r0, #0]
     cmp	r4, r0

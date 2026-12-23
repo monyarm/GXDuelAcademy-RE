@@ -122,7 +122,7 @@ F_080BF8FC:
     add	r4, r0, #0
     cmp	r4, #0
     bne	.L_loop
-    ldr	r0, =CardListHalf_unk_70BE_0
+    ldr	r0, =CardListHalf_count
     add	r0, r8
     strh	r7, [r0, #0]
     add	sp, #4

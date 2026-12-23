@@ -28,7 +28,7 @@ F_080D2A2C:
     movs	r1, #5
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r1, =CardListHalf_unk_70BE_0
+    ldr	r1, =CardListHalf_count
     add	r1, r8
     movs	r0, #0
     strh	r0, [r1, #0]

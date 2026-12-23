@@ -6,7 +6,8 @@
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct DuelFieldState
 {
-    u32 unk_0_0:9;
+    u8 unk_0_0:1;
+    u32 unk_0_1:8;
     u32 step:8; /* of the running effect: a cut-in, a new field mat, ... */
     u32 unk_0_17:8;
     u32 layout:2; /* of the duel field, 0..2 (duel_field_maps) */

@@ -51,7 +51,7 @@ enum DuelScreenState
 
 struct DuelState
 {
-    u32 unk_0_0:4;
+    u8 unk_0_0:4;
     u32 unk_0_4:8;
     u8 screen_running:1; /* until the screen state has ended */
     u32 screen_state:7;  /* enum DuelScreenState */

@@ -24,7 +24,7 @@ void F_0801F4C0(void) {
             }
             break;
         case 2:
-            switch (SysState.unk_20A) {
+            switch (SysState.duel) {
                 DUEL_MUSIC_CASES
                 default:
                     switch (F_0801F484()) {
@@ -45,7 +45,7 @@ void F_0801F4C0(void) {
             PlayMusic(MUSIC_TIMED_DUEL);
             break;
         case 4:
-            if (SysState.unk_20A <= 48) PlayMusic(MUSIC_DUEL_PUZZLE);
+            if (SysState.duel <= 48) PlayMusic(MUSIC_DUEL_PUZZLE);
             else PlayMusic(MUSIC_GIFT_VISIT);
             break;
         case 5:

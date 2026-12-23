@@ -7,7 +7,7 @@ F_08089024:
     ldr	r1, =CardListData
     movs	r2, #0
     movs	r5, #0
-    ldr	r3, =CardListHalf_unk_70BE_0
+    ldr	r3, =CardListHalf_count
     add	r0, r1, r3
     ldr	r7, =EffectContext
     ldrh	r3, [r0, #0]

@@ -3,6 +3,13 @@
 
 #include "rooms.h"
 
+enum Dorm
+{
+    DORM_SLIFER = 0,
+    DORM_RA = 1,
+    DORM_OBELISK = 2,
+} __attribute__((packed));
+
 /* A character's record (characters.json index). */
 struct SaveCharacter
 {
@@ -40,6 +47,40 @@ struct SaveCardCount
     u16 unk_2;
 };
 
+/* A saved deck. */
+struct SaveDeck
+{
+    char name[32];
+    u32 unk_20_0:7;
+    u32 unk_20_7:4;
+    u32 unk_20_11:7;
+    u32 unk_20_18:14;
+};
+
+/* A booster pack's record. */
+struct SavePack
+{
+    u8 unk_0_0:1;
+    u8 unk_0_1:7;
+    u8 unk_1[3];
+};
+
+struct SaveUnk4E9C
+{
+    u8 unk_0_0:1;
+    u8 unk_0_1:1;
+    u8 unk_0_2:6;
+    u8 unk_1[3];
+};
+
+/* A day's record. */
+struct SaveDay
+{
+    u32 unk_0;
+    u32 unk_4_0:4;
+    u32 unk_4_4:28;
+};
+
 /* The save data, at the EWRAM base: F_080E1B9C reads it from SRAM at boot, the game plays in
    it, WriteSaveData writes it back whole. head_checksum covers +0..+0x3856 (with the
    signature, IsSaveHeadValid), checksum the whole block before it (IsSaveChecksumValid).
@@ -55,15 +96,16 @@ struct SaveData
     u16 unk_384C_14:2;
     u8 signature[8]; /* "YUGIOHGX" (WriteSaveSignature) */
     u16 head_checksum;
-    u8 unk_3858[0x13B0];
-    u8 unk_4C08;
-    u8 unk_4C09[0xDF];
-    u8 dorm:2;
+    u8 unk_3858[0x1290];
+    struct SaveDeck decks[8];  /* the rows of the deck list */
+    struct SavePack packs[56]; /* by enum Pack */
+    enum Dorm dorm:2;
     u8 rank:4;
     u8 unk_4CE8_6:2;
     u8 unk_4CE9[3];
     struct SaveCharacter characters[36];
-    u8 unk_4E9C[0xC68];
+    struct SaveUnk4E9C unk_4E9C[26]; /* the first is not used */
+    struct SaveDay days[384];        /* by day of the year, 1 to 383 (F_080E6328) */
     u16 unk_5B04;
     u16 unk_5B06;
     u16 flags[12]; /* the event flags, one bit each (flags.jsonc) */

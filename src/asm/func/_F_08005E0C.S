@@ -79,7 +79,7 @@ F_08005E0C:
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
-    ldr	r3, =SysState_unk_20A
+    ldr	r3, =SysState_duel
     add	r0, r5, r3
     ldrh	r0, [r0, #0]
     bl	F_0807A0AC

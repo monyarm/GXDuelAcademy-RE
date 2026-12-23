@@ -162,7 +162,7 @@ F_08025D58:
     orr	r0, r1
     strb	r0, [r2, #0]
     ldr	r2, =SaveData
-    ldr	r1, =SysState_unk_20A
+    ldr	r1, =SysState_duel
     add	r0, r3, r1
     ldrh	r0, [r0, #0]
     lsl	r1, r0, #2

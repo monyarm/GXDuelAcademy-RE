@@ -71,7 +71,7 @@ RoomCleanupForMenu:
     strb	r0, [r2, #0]
     cmp	r7, #1
     bne	.L_return
-    bl	F_080F163C
+    bl	GetPlayingSong
     movs	r2, #162
     lsl	r2, r2, #1
     add	r1, r4, r2

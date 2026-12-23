@@ -18,7 +18,7 @@ F_080F0DAC:
     cmp	r0, #0
     beq	.L_skip
     movs	r1, #0
-    ldr	r4, =SoundDriver_unk_36A
+    ldr	r4, =SoundDriver_song
     add	r0, r3, r4
     movs	r3, #0
     ldrsh	r0, [r0, r3]

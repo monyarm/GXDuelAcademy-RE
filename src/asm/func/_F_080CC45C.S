@@ -72,7 +72,7 @@ F_080CC45C:
     lsr	r0, r1, #27
     cmp	r0, #0
     bne	.L_skip_4
-    bl	F_0809E29C
+    bl	GetPlayerRoom
     ldr	r1, =0x0000384C
     add	r2, r5, r1
     ldr	r3, =0x00000FFF
@@ -144,7 +144,7 @@ F_080CC45C:
     add	r1, r3, #0
     cmp	r1, #0
     bne	.L_skip_8
-    bl	F_0809E29C
+    bl	GetPlayerRoom
     add	r3, r0, #0
 .L_skip_8:
     lsl	r1, r3, #2
@@ -501,7 +501,7 @@ F_080CC45C:
     lsr	r0, r0, #16
     cmp	r0, #1
     bne	.L_skip_22
-    bl	F_0809E29C
+    bl	GetPlayerRoom
     and	r0, r5
     ldr	r1, =~SaveData_room_MASK
     ldrh	r3, [r4, #0]

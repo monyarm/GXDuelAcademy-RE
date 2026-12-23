@@ -56,7 +56,7 @@ F_080860B8:
     add	r1, r4, #0
     cmp	r5, #0
     beq	.L_skip_7
-    ldr	r2, =CardListHalf_unk_70BE_0
+    ldr	r2, =CardListHalf_count
     add	r0, r3, r2
     ldrh	r0, [r0, #0]
     sub	r0, #1

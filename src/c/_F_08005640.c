@@ -41,7 +41,7 @@ s32 F_08005640(void) {
     switch (SysState.unk_228_18) {
         case 0:
             SysState.unk_20C = 0;
-            if (SysState.unk_20A == DUEL_TITAN_SHADOW_DUEL) {
+            if (SysState.duel == DUEL_TITAN_SHADOW_DUEL) {
                 SysState.unk_228_18 = 100;
                 return 0;
             }
@@ -59,7 +59,7 @@ s32 F_08005640(void) {
     F_08022B6C();
     F_080061E8();
     FastClearMemory(UnkRam_02020C88, 8);
-    switch (SysState.unk_20A) {
+    switch (SysState.duel) {
         case POWER_BOND_DUEL:
         case CYBER_END_DUEL:
             UnkRam_02019EE0.unk_0_0 = 1;
@@ -73,7 +73,7 @@ s32 F_08005640(void) {
     F_08072944(SysState.unk_208_4);
     F_08010270(1);
     F_08010060(1, 8);
-    switch (SysState.unk_20A) { PRESET_DECK_CASES }
+    switch (SysState.duel) { PRESET_DECK_CASES }
     F_08025664(0);
     {
         struct DuelState *p = &DuelState;

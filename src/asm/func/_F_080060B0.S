@@ -20,7 +20,7 @@ F_080060B0:
 .L_skip:
     bl	F_08022B6C
     bl	F_080061E8
-    ldr	r2, =SysState_unk_20A
+    ldr	r2, =SysState_duel
     add	r4, r4, r2
     ldrh	r0, [r4, #0]
     bl	F_0807A490

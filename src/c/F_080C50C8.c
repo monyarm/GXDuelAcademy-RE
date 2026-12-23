@@ -1,0 +1,13 @@
+#include "global.h"
+#include "structs/TextState.h"
+#include "structs/SysState.h"
+
+extern const u16 D_097F34D8[];
+
+/* a color going through eight shades and back */
+void F_080C50C8(void) {
+    u16 step = (SysState.unk_1FC >> 2) % 14u;
+
+    if (step > 7) step = 14 - step;
+    *(u16 *)((u8 *)&OBJ_PLTT + 0x1DE) = D_097F34D8[step];
+}

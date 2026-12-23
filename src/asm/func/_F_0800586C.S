@@ -16,7 +16,7 @@ F_0800586C:
     b	.L_skip_3
     .ltorg
 .L_skip:
-    ldr	r2, =SysState_unk_20A
+    ldr	r2, =SysState_duel
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #DUEL_TITAN_SHADOW_DUEL

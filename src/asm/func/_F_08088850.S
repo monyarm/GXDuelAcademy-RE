@@ -4,7 +4,7 @@ F_08088850:
     push	{r4, r5, r6, lr}
     ldr	r5, =CardListData
     movs	r4, #0
-    ldr	r1, =CardListHalf_unk_70BE_0
+    ldr	r1, =CardListHalf_count
     add	r0, r5, r1
     ldrh	r0, [r0, #0]
     cmp	r4, r0
@@ -24,14 +24,14 @@ F_08088850:
     movs	r2, #4
     bl	LoadDataInWordChuncks
     add	r4, #1
-    ldr	r3, =CardListHalf_unk_70BE_0
+    ldr	r3, =CardListHalf_count
     add	r0, r5, r3
     ldrh	r0, [r0, #0]
     cmp	r4, r0
     blt	.L_loop
 .L_skip:
     ldr	r2, =CardListParams
-    ldr	r1, =CardListHalf_unk_70BE_0
+    ldr	r1, =CardListHalf_count
     add	r0, r5, r1
     ldr	r1, =0x000003FF
     ldrh	r0, [r0, #0]

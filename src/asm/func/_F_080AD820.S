@@ -1,5 +1,7 @@
 .file "_F_080AD820.S"
 .thumb
+.thumb_func
+.type F_080AD820, %function
 F_080AD820:
     push	{r4, r5, lr}
     movs	r0, #192

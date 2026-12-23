@@ -25,7 +25,9 @@ struct TargetSelect
     u8 unk_1E_5:3;
     u8 unk_1F_0:5;
     u8 unk_1F_5:3;
-    u32 unk_20_0:15;
+    u8 unk_20_0:1;
+    u8 unk_20_1:1;
+    u32 unk_20_2:13;
     u32 unk_20_15:8;
     u16 unk_20_23:8 __attribute__((packed));
     u16 unk_20_31:1;

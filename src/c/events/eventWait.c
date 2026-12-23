@@ -1,20 +1,12 @@
 #include "global.h"
 #include "structs/RoomState.h"
 
-s32 EventWait(u16 *a0) {
-    s32 v0;
-    s32 v1;
-    u8 *p0;
-    p0 = (u8 *)(&RoomState);
-    if (BIT(p0[170 << 1], 1) == 0) {
-        RoomState.unk_12 = *a0;
-        p0[170 << 1] = 2 | p0[170 << 1];
+/* waits a number of frames */
+s32 EventWait(const u16 *args) {
+    if (!RoomState.command_started) {
+        RoomState.unk_12 = args[0];
+        RoomState.command_started = 1;
     }
-    v1 = RoomState.unk_12;
-    RoomState.unk_12 = v1 - 1;
-    if (((v1 - 1) << 16) != 0) {
-        return 0;
-    } else {
-        return 1;
-    }
+    if (--RoomState.unk_12) return 0;
+    return 1;
 }

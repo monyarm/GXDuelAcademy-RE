@@ -3,6 +3,22 @@
 
 #include "structs/TextBox.h"
 
+#include "structs/LayerManager.h"
+#include "structs/Unk1C8.h"
+
+/* the parameters of one affine transformation lie between the attributes of four OAM entries */
+struct ObjAffine
+{
+    u16 attributes_0[3];
+    s16 pa;
+    u16 attributes_1[3];
+    s16 pb;
+    u16 attributes_2[3];
+    s16 pc;
+    u16 attributes_3[3];
+    s16 pd;
+};
+
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct SysState
 {
@@ -26,15 +42,12 @@ struct SysState
     u16 unk_174_12:1;
     u16 unk_174_13:3;
     u8 unk_176[0x46];
-    u32 unk_1BC_0:7;
-    u32 unk_1BC_7:9;
-    s16 unk_1BE;
+    struct ObjAffine *obj_affine; /* the OAM copy, seen as its affine parameters */
     u32 unk_1C0_0:24;
     u8 unk_1C3;
     u32 unk_1C4;
-    u32 unk_1C8_0:24;
-    u8 unk_1CB;
-    u8 *unk_1CC; /* layer manager: 0xC header (+4 count 1..2), records of 0xAC at +0xC (F_08001D90 sets it and clears 0x1B8) */
+    struct Unk1C8 *unk_1C8; /* F_080BB860 and F_080BB890 find its background's tiles and map */
+    struct LayerManager *layers;
     struct TextBox *text_box; /* the one shown, or NULL */
     u32 unk_1D4;
     u32 unk_1D8;
@@ -52,8 +65,7 @@ struct SysState
     u32 unk_1F4_22:10;
     u8 unk_1F8[2];
     u16 frame_count;
-    u16 unk_1FC_0:6;
-    u16 unk_1FC_6:10;
+    u16 unk_1FC;
     u16 unk_1FE_0:15;
     u16 unk_1FE_15:1;
     u16 unk_200;
@@ -65,7 +77,7 @@ struct SysState
     u16 unk_208_3:1;
     u16 unk_208_4:6;
     u16 unk_208_10:6;
-    u16 unk_20A;
+    u16 duel; /* enum Duel */
     u16 unk_20C;
     u16 written_exam_correct:4; /* 10 points each */
     u16 timed_duel_score:7;

@@ -9,7 +9,7 @@ F_080C0BF0:
     movs	r0, #5
     str	r0, [r3, #0]
     movs	r2, #0
-    ldr	r4, =CardListHalf_unk_70BE_0
+    ldr	r4, =CardListHalf_count
     add	r0, r6, r4
     add	r7, r1, #0
     ldrh	r1, [r0, #0]

@@ -9,14 +9,10 @@ struct RoomState
     u16 unk_6;
     u16 unk_8;
     u16 unk_A;
-    u32 unk_C_0:20;
-    u32 unk_C_20:12;
+    const u16 *script; /* the next command of the running event */
     u16 unk_10;
     u16 unk_12;
-    u16 unk_14;
-    u16 unk_16;
-    u8 unk_18[0xA];
-    u16 unk_22;
+    u16 counters[8]; /* of the running command, cleared before the next */
     u32 unk_24;
     u8 unk_28[6];
     u16 unk_2E;
@@ -46,7 +42,14 @@ struct RoomState
     u8 unk_14E;
     u8 unk_14F;
     u32 unk_150;
-    u8 unk_154;
+    u8 unk_154_0:1;
+    u8 command_started:1; /* the running command has done its first frame */
+    u8 script_jumped:1;   /* the command set script itself */
+    u8 unk_154_3:1;       /* cleared by the background command */
+    u8 unk_154_4:1;
+    u8 unk_154_5:1;
+    u8 unk_154_6:1;
+    u8 unk_154_7:1;
     u8 unk_155;
     u8 unk_156[2];
 }; /* size 0x158 (room code reads up to +0x155) */

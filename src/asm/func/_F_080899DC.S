@@ -11,7 +11,7 @@ F_080899DC:
     movs	r0, #0
     str	r0, [sp, #0]
     ldr	r0, =SysState
-    ldr	r1, =SysState_unk_20A
+    ldr	r1, =SysState_duel
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #6

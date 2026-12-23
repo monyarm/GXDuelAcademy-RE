@@ -23,20 +23,13 @@ struct SoundDriver
     u8 unk_3E;
     u8 unk_3F[0x1E5];
     struct SfxSlot unk_224[8];
-    u16 unk_364_0:4;
-    u16 unk_364_4:1;
-    u16 unk_364_5:2;
-    u16 unk_364_7:1;
-    u16 unk_364_8:1;
-    u16 unk_364_9:4;
-    u16 unk_364_13:1;
-    u16 unk_364_14:2;
-    u16 unk_366;
+    u16 flags; /* SOUND_* below */
+    u16 requested_song;
     u16 unk_368_0:12;
     u16 unk_368_12:1;
     u16 unk_368_13:1;
     u16 unk_368_14:2;
-    u16 unk_36A;
+    s16 song;
     u8 unk_36C[2];
     u16 unk_36E;
     u16 unk_370;
@@ -102,6 +95,8 @@ struct SoundDriver
     u16 unk_CC0;
     u8 unk_CC2[2];
 }; /* size 0xCC4 */
+
+#define SOUND_SONG_PLAYING 0x80
 
 extern struct SoundDriver SoundDriver;
 

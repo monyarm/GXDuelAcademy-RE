@@ -9,7 +9,7 @@ F_080EEEB4:
     movs	r3, #0
     movs	r2, #0
     strh	r2, [r0, #0]
-    ldr	r0, =SoundDriver_unk_366
+    ldr	r0, =SoundDriver_requested_song
     add	r1, r4, r0
     ldr	r0, =0x0000FFFF
     strh	r0, [r1, #0]

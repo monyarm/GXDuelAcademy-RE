@@ -10,7 +10,7 @@ F_0800B6E8:
     lsr	r6, r0, #24
     movs	r3, #0
     ldr	r1, =CardListData
-    ldr	r2, =CardListHalf_unk_70BE_0
+    ldr	r2, =CardListHalf_count
     add	r0, r1, r2
     ldrh	r5, [r0, #0]
     cmp	r3, r5
@@ -72,7 +72,7 @@ F_0800B6E8:
     blt	.L_loop
 .L_skip:
     ldr	r0, =CardListData
-    ldr	r1, =CardListHalf_unk_70BE_0
+    ldr	r1, =CardListHalf_count
     add	r4, r0, r1
     ldrh	r2, [r4, #0]
     lsl	r3, r2, #2

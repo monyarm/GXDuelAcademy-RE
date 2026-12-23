@@ -26,7 +26,7 @@ F_080D8570:
     cmp	r0, #0
     beq	.L_skip_3
 .L_skip_2:
-    ldr	r1, =SaveData_unk_4C08
+    ldr	r1, =SaveData_packs
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #1

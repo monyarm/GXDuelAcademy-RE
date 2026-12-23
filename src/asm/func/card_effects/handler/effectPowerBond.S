@@ -34,7 +34,7 @@ EffectPowerBond:
     and	r0, r1
     cmp	r0, #5
     bne	.L_skip_4
-    ldr	r1, =SysState_unk_20A
+    ldr	r1, =SysState_duel
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #4

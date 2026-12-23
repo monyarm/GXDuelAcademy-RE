@@ -25,12 +25,14 @@ struct CardListScreen
     void (*draw_entry)(s32 x, s32 y, struct CardListEntry *entry); /* one row of the list */
     u32 unk_1814;
     u8 unk_1818_0:1;
-    u8 unk_1818_1:7;
+    u8 unk_1818_1:5;
+    u8 unk_1818_6:2;
     u8 unk_1819[3];
     u32 menu_entries; /* a bit per entry the menu shows, by its number */
     u16 menu_entry:5; /* the chosen one */
-    u16 unk_1820_5:5;
-    u16 unk_1820_10:6;
+    u16 unk_1820_5:9;
+    u16 unk_1820_14:1;
+    u8 unk_1820_15:1;
     u16 unk_1822_0:7;
     u16 unk_1822_7:4;
     u16 unk_1822_11:5;

@@ -167,7 +167,7 @@ F_0806CE2C:
     and	r0, r1
     cmp	r0, #5
     bne	.L_skip_11
-    ldr	r4, =SysState_unk_20A
+    ldr	r4, =SysState_duel
     add	r0, r2, r4
     ldrh	r0, [r0, #0]
     cmp	r0, #6

@@ -63,7 +63,7 @@ s32 SelectTargetTakeControl(struct CardEffectArgs *args) {
             }
             if (PickFieldLocation(zones)) {
                 u32 location = DUEL_FIELD->select.picked_location;
-                if ((UnkRam_02019EE0 & 1) && SysState.unk_20A == CYBER_END_DUEL && location != 131) {
+                if ((UnkRam_02019EE0 & 1) && SysState.duel == CYBER_END_DUEL && location != 131) {
                     PlaySfx(SOUND_ERROR);
                     return 0;
                 }

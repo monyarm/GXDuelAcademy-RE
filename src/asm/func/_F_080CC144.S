@@ -87,7 +87,7 @@ F_080CC144:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_11:
-    bl	F_0809E29C
+    bl	GetPlayerRoom
     movs	r1, #255
     lsl	r1, r1, #1
     cmp	r0, #11
@@ -116,7 +116,7 @@ F_080CC144:
     b	.L_skip_2
     .ltorg
 .L_case_17:
-    bl	F_0809E29C
+    bl	GetPlayerRoom
     movs	r1, #129
     lsl	r1, r1, #2
     cmp	r0, #17
@@ -132,7 +132,7 @@ F_080CC144:
     b	.L_skip_2
     .ltorg
 .L_case_20:
-    bl	F_0809E29C
+    bl	GetPlayerRoom
     ldr	r1, =0x00000207
     cmp	r0, #20
     bne	.L_skip_2

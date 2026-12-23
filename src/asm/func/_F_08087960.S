@@ -33,7 +33,7 @@ F_08087960:
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     add	r3, r1, r0
-    ldr	r0, =CardListHalf_unk_70BE_0
+    ldr	r0, =CardListHalf_count
     add	r4, r4, r0
     ldrh	r4, [r4, #0]
     ldr	r1, =CardListScreen_menu_entries

@@ -216,7 +216,7 @@ F_080EE254:
     cmp	r5, #0
     bne	.L_skip_17
     lsr	r4, r4, #20
-    bl	F_0809E29C
+    bl	GetPlayerRoom
     cmp	r4, r0
     bne	.L_skip_17
     movs	r0, #2

@@ -121,7 +121,7 @@ F_08089524:
     beq	.L_loop
 .L_case_3:
     movs	r5, #0
-    ldr	r0, =CardListHalf_unk_70BE_0
+    ldr	r0, =CardListHalf_count
     add	r0, r9
     ldrh	r0, [r0, #0]
     cmp	r5, r0
@@ -146,7 +146,7 @@ F_08089524:
 .L_skip_9:
     add	r4, #4
     add	r5, #1
-    ldr	r0, =CardListHalf_unk_70BE_0
+    ldr	r0, =CardListHalf_count
     add	r0, r9
     ldrh	r0, [r0, #0]
     cmp	r5, r0

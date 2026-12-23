@@ -167,7 +167,7 @@ F_080D51D8:
     add	r1, r8
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
-    ldr	r0, =CardListHalf_unk_70BE_0
+    ldr	r0, =CardListHalf_count
     add	r0, r8
     ldrh	r0, [r0, #0]
     cmp	r1, r0

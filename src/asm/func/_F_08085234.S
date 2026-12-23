@@ -14,7 +14,7 @@ F_08085234:
     cmp	r0, #7
     blt	.L_skip
     ldr	r0, =CardListData
-    ldr	r1, =CardListHalf_unk_70BE_0
+    ldr	r1, =CardListHalf_count
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
 .L_skip:

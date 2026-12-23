@@ -4,7 +4,7 @@ F_080C0FCC:
     push	{r4, r5, r6, r7, lr}
     ldr	r7, =CardListData
     movs	r3, #0
-    ldr	r1, =CardListHalf_unk_70BE_0
+    ldr	r1, =CardListHalf_count
     add	r0, r7, r1
     b	.L_skip
     .ltorg
@@ -66,7 +66,7 @@ F_080C0FCC:
     str	r0, [r5, #0]
 .L_skip_2:
     add	r3, r6, #0
-    ldr	r2, =CardListHalf_unk_70BE_0
+    ldr	r2, =CardListHalf_count
     add	r0, r7, r2
 .L_skip:
     ldrh	r0, [r0, #0]

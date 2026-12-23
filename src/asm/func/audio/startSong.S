@@ -4,7 +4,7 @@ StartSong:
     push	{r4, r5, r6, lr}
     bl	F_080F091C
     ldr	r5, =SoundDriver
-    ldr	r0, =SoundDriver_unk_366
+    ldr	r0, =SoundDriver_requested_song
     add	r2, r5, r0
     movs	r1, #0
     ldrsh	r4, [r2, r1]
@@ -20,7 +20,7 @@ StartSong:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r1, =SoundDriver_unk_36A
+    ldr	r1, =SoundDriver_song
     add	r0, r5, r1
     movs	r3, #0
     ldrsh	r1, [r0, r3]
@@ -74,7 +74,7 @@ StartSong:
     add	r1, r5, r2
     movs	r0, #0
     strb	r0, [r1, #0]
-    ldr	r3, =SoundDriver_unk_366
+    ldr	r3, =SoundDriver_requested_song
     add	r2, r5, r3
     ldrh	r1, [r2, #0]
     add	r3, #4
@@ -144,7 +144,7 @@ StartSong:
     ldr	r3, =SoundDriver_unk_376
     add	r0, r5, r3
     strh	r1, [r0, #0]
-    ldr	r0, =SoundDriver_unk_366
+    ldr	r0, =SoundDriver_requested_song
     add	r1, r5, r0
     ldr	r0, =0x0000FFFF
     strh	r0, [r1, #0]
