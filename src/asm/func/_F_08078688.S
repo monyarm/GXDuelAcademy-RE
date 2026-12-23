@@ -157,7 +157,7 @@ F_08078688:
     bl	F_08077F68
     b	.L_return
 .L_case_6:
-    ldr	r3, =UnkRam_02020C20
+    ldr	r3, =BattleState
     ldr	r0, [r5, #28]
     lsl	r0, r0, #15
     lsr	r0, r0, #24

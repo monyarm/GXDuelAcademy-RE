@@ -11,19 +11,19 @@ void ActionEndDuel(void) {
             StopMusic();
             switch (ActionQueue.current.params[0]) {
                 case 1:
-                    SetDuelScreenState(11, 0);
+                    SetDuelScreenState(DUEL_SCREEN_WIN, 0);
                     break;
                 case 2:
-                    SetDuelScreenState(12, 0);
+                    SetDuelScreenState(DUEL_SCREEN_LOSE, 0);
                     break;
                 case 3:
-                    SetDuelScreenState(13, 0);
+                    SetDuelScreenState(DUEL_SCREEN_DRAW, 0);
                     break;
                 case 4:
-                    SetDuelScreenState(14, 0);
+                    SetDuelScreenState(DUEL_SCREEN_RESULT_PLAYER_1, 0);
                     break;
                 case 5:
-                    SetDuelScreenState(15, 0);
+                    SetDuelScreenState(DUEL_SCREEN_RESULT_PLAYER_0, 0);
                     break;
             }
             ActionQueue.step++;

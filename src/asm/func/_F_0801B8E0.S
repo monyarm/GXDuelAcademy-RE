@@ -1,7 +1,7 @@
 .file "actionEndBattle.S"
 .thumb
 ActionEndBattle:
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     movs	r0, #16
     ldrb	r2, [r1, #1]
     orr	r0, r2

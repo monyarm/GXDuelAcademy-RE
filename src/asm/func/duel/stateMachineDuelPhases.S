@@ -56,7 +56,7 @@ StateMachineDuelPhases:
     .word .L_case_3
     .word .L_case_7
 .L_case:
-    ldr	r2, =UnkRam_02020C20
+    ldr	r2, =BattleState
     movs	r0, #5
     neg	r0, r0
     ldrb	r3, [r2, #0]
@@ -219,7 +219,7 @@ StateMachineDuelPhases:
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     bl	F_08071B84
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     ldr	r0, [r0, #0]
     movs	r1, #255
     lsl	r1, r1, #13
@@ -242,7 +242,7 @@ StateMachineDuelPhases:
 .L_skip_12:
     cmp	r4, #0
     beq	.L_skip_13
-    ldr	r2, =UnkRam_02020C20
+    ldr	r2, =BattleState
     add	r0, sp, #8
     ldrb	r0, [r0, #0]
     lsl	r3, r0, #13
@@ -374,7 +374,7 @@ StateMachineDuelPhases:
     and	r0, r1
     cmp	r0, #3
     bne	.L_skip_20
-    bl	F_08005F40
+    bl	SurrenderDuel
     ldr	r2, =Duelist
     ldr	r1, =0x00005630
     add	r3, r2, r1
@@ -450,7 +450,7 @@ StateMachineDuelPhases:
     .ltorg
 .L_case_5:
 .ifdef REGION_JP
-    ldr	r7, =UnkRam_02020C20
+    ldr	r7, =BattleState
 .else
     .hword 0x4F0F
 .endif
@@ -603,7 +603,7 @@ StateMachineDuelPhases:
     ldrh	r0, [r0, #0]
     cmp	r0, #0
     bne	.L_skip_28
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     ldr	r0, [r0, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
@@ -623,7 +623,7 @@ StateMachineDuelPhases:
     .ltorg
 .L_skip_28:
 .ifdef REGION_JP
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
 .else
     ldr	r0, .L_pool_3
 .endif
@@ -640,11 +640,11 @@ StateMachineDuelPhases:
     .ltorg
 .else
 .L_pool_3:
-    .word UnkRam_02020C20
+    .word BattleState
 .endif
 .L_case_7:
     add	r6, r5, #0
-    ldr	r7, =UnkRam_02020C20
+    ldr	r7, =BattleState
     ldr	r0, [r7, #0]
     lsl	r4, r0, #11
     lsr	r1, r4, #24
@@ -738,7 +738,7 @@ StateMachineDuelPhases:
     beq	.L_skip_35
     ldr	r0, =0x00008001
 .L_skip_35:
-    ldr	r4, =UnkRam_02020C20
+    ldr	r4, =BattleState
     ldr	r1, [r4, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24

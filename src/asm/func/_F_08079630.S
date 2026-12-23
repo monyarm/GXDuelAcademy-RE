@@ -390,7 +390,7 @@ F_08079630:
     lsl	r4, r4, #1
     add	r0, r4, #0
     orr	r5, r0
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     ldr	r0, [r0, #0]
     movs	r1, #255
     lsl	r1, r1, #13

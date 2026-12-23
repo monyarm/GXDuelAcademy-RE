@@ -9,7 +9,7 @@ void ActionPayLifePoints(void) {
     if (amount > Duelist[player].life_points) amount = Duelist[player].life_points;
     switch (ActionQueue.step) {
         case 0:
-            SetDuelScreenState(31, amount);
+            SetDuelScreenState(DUEL_SCREEN_LIFE_POINTS, amount);
             ActionQueue.step++;
             break;
         case 1:

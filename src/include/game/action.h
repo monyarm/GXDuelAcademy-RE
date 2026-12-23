@@ -6,9 +6,15 @@
 
 #include "game/duel.h"
 #include "structs/ActionQueue.h"
+#include "structs/DuelState.h"
 
 /* start a state of the duel screen; the action that asked for it goes on when the state has ended */
-void SetDuelScreenState(u32 state, u32 param);
+void SetDuelScreenState(u16 state, u32 param); /* enum DuelScreenState */
+
+/* the states whose parameters are not one word */
+void ShowCardMove(u32 card, struct CardPosition *from, struct CardPosition *to);
+void F_0800A3E0(struct CardPosition *position, u32 param); /* DUEL_SCREEN_UNK_5 */
+void F_0800A408(u32 card, struct CardPosition *position);  /* DUEL_SCREEN_UNK_7 */
 
 void SetCardFlag(u32 player, u32 zone, u32 flag);
 void ClearCardFlag(u32 player, u32 zone, u32 flag);

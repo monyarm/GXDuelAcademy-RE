@@ -106,7 +106,7 @@ F_08062E78:
     beq	.L_skip_12
     ldr	r2, =0x00008062
 .L_skip_12:
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     ldr	r1, [r0, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
@@ -209,7 +209,7 @@ F_08062E78:
     beq	.L_skip_18
     ldr	r2, =0x00008062
 .L_skip_18:
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     ldr	r1, [r0, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
@@ -237,7 +237,7 @@ F_08062E78:
     ldr	r3, =card_number_to_id
     ldr	r0, =Duelist
     mov	r8, r0
-    ldr	r7, =UnkRam_02020C20
+    ldr	r7, =BattleState
     ldr	r0, [r7, #0]
     lsl	r4, r0, #11
     lsr	r1, r4, #24
@@ -512,7 +512,7 @@ F_08062E78:
     b	.L_loop_5
     .hword 0x0000
 .L_pool_1:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_skip_7:
     ldr	r1, =0x00005656
     add	r0, r7, r1
@@ -528,7 +528,7 @@ F_08062E78:
     add	r0, r5, #0
     bl	PayLifePoints
 .L_skip_24:
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     ldr	r1, [r0, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24

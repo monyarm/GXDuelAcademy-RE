@@ -8,7 +8,7 @@ F_08069334:
     push	{r5, r6, r7}
     sub	sp, #8
     add	r7, r0, #0
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     movs	r0, #8
     ldrb	r2, [r1, #0]
     and	r0, r2
@@ -45,7 +45,7 @@ F_08069334:
 .L_skip_3:
     ldr	r2, =Duelist
     mov	ip, r2
-    ldr	r3, =UnkRam_02020C20
+    ldr	r3, =BattleState
     ldrh	r0, [r3, #2]
     lsl	r5, r0, #19
     lsr	r1, r5, #24

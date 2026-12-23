@@ -26,7 +26,7 @@ F_08022B6C:
     ldr	r0, =EffectContext
     ldr	r1, =0x0000092C
     bl	FastClearMemory
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     movs	r1, #100
     bl	FastClearMemory
     ldr	r0, =UnkRam_02020630

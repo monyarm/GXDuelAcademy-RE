@@ -247,7 +247,7 @@ ActionDrawCards:
     lsr	r0, r0, #17
     add	r2, sp, #4
     mov	r1, sp
-    bl	F_0800A3B4
+    bl	ShowCardMove
     mov	r3, r9
     ldrh	r1, [r3, #2]
     mov	r0, r8

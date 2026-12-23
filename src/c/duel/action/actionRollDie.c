@@ -9,7 +9,7 @@ void ActionRollDie(void) {
         case 0:
             player_bit = ActionQueue.current.id & ACTION_PLAYER_1;
             player = player_bit != 0;
-            SetDuelScreenState(35, player << 16 | ActionQueue.current.params[0]);
+            SetDuelScreenState(DUEL_SCREEN_DIE, player << 16 | ActionQueue.current.params[0]);
             ActionQueue.step++;
             break;
         default:

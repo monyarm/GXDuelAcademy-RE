@@ -467,7 +467,7 @@ ProcessCardActions:
     ldrh	r0, [r0, #0]
     cmp	r0, r1
     bne	.L_skip_8
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     and	r2, r5
     asr	r0, r2, #7
     lsl	r2, r0, #1

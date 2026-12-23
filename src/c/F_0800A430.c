@@ -1,11 +1,11 @@
 #include "global.h"
 #include "structs/DuelState.h"
 
-void F_0800A430(u32 a0, u32 a1) {
-    s32 v0;
-    v0 = *(s32 *)&DuelState;
-    *(s32 *)&DuelState = v0 & 4293926911 | 224 << 10;
-    ((u16 *)&DuelState)[2] = a0;
-    ((s32 *)&DuelState)[2] = a1;
-    F_0800A31C((v0 & 4293926911 | 224 << 10) << 12 >> 25, 0, 0, 0);
+void StartDuelScreenState(u32 state, u32, u32, u32);
+
+void F_0800A430(u32 a0, u32 param) {
+    DuelState.screen_state = DUEL_SCREEN_UNK_28;
+    DuelState.unk_4 = a0;
+    DuelState.screen_param = param;
+    StartDuelScreenState(DuelState.screen_state, 0, 0, 0);
 }

@@ -351,7 +351,7 @@ RunAction:
     bl	F_0801EB48
     b	.L_skip_2
 .L_case_30:
-    bl	F_0801EF6C
+    bl	ActionStartDuel
     b	.L_skip_2
 .L_case_31:
     bl	F_0801EFD4
@@ -369,13 +369,13 @@ RunAction:
     bl	ActionBlockMonsterZone
     b	.L_skip_2
 .L_case_38:
-    bl	F_0801CFCC
+    bl	ActionShowChain
     b	.L_skip_2
 .L_case_39:
-    bl	F_0801D01C
+    bl	ActionShowJustAMoment
     b	.L_skip_2
 .L_case_40:
-    bl	F_0801D06C
+    bl	ActionShowSurrender
     b	.L_skip_2
 .L_case_41:
     movs	r0, #1
@@ -451,7 +451,7 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_36:
-    bl	F_0801C9B0
+    bl	ActionShuffleDeck
     b	.L_skip_2
 .L_case_55:
     bl	F_0801E838

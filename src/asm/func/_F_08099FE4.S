@@ -107,7 +107,7 @@ F_08099FE4:
     cmp	r1, #1
     bne	.L_skip_4
 .L_skip_9:
-    bl	F_08005F40
+    bl	SurrenderDuel
     b	.L_skip_12
 .L_skip_4:
     movs	r0, #0

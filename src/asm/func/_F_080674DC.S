@@ -8,7 +8,7 @@ F_080674DC:
     push	{r5, r6, r7}
     sub	sp, #256
     add	r7, r0, #0
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r5, r1, #0
     cmp	r0, #13
@@ -307,7 +307,7 @@ F_080674DC:
     beq	.L_skip_33
     ldr	r2, =0x0000803B
 .L_skip_33:
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     ldr	r1, [r0, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
@@ -337,7 +337,7 @@ F_080674DC:
     beq	.L_skip_37
     ldr	r0, =0x00008003
 .L_skip_37:
-    ldr	r5, =UnkRam_02020C20
+    ldr	r5, =BattleState
     ldr	r1, [r5, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
@@ -558,7 +558,7 @@ F_080674DC:
     beq	.L_skip_57
     ldr	r0, =0x00008003
 .L_skip_57:
-    ldr	r4, =UnkRam_02020C20
+    ldr	r4, =BattleState
     ldrh	r3, [r4, #2]
     lsl	r1, r3, #19
     lsr	r1, r1, #24
@@ -583,7 +583,7 @@ F_080674DC:
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     movs	r0, #0
     strb	r0, [r1, #10]
     strb	r0, [r1, #11]
@@ -594,7 +594,7 @@ F_080674DC:
     add	r0, r7, #0
     movs	r1, #0
     bl	F_08021A78
-    ldr	r4, =UnkRam_02020C20
+    ldr	r4, =BattleState
     mov	r8, r4
     movs	r0, #1
     ldrb	r1, [r4, #0]
@@ -666,7 +666,7 @@ F_080674DC:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_60:
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
     b	.L_skip_87
@@ -700,7 +700,7 @@ F_080674DC:
     lsr	r2, r0, #24
     add	r0, r3, #0
     bl	QueueActionParams
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
     b	.L_skip_87
@@ -778,13 +778,13 @@ F_080674DC:
     mov	r0, r9
     mov	r1, r8
     bl	QueueActionParams3
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
     b	.L_skip_87
     .ltorg
 .L_case_5:
-    ldr	r5, =UnkRam_02020C20
+    ldr	r5, =BattleState
     ldr	r0, [r5, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
@@ -842,7 +842,7 @@ F_080674DC:
     .ltorg
 .L_skip_75:
     lsl	r0, r7, #31
-    ldr	r4, =UnkRam_02020C20
+    ldr	r4, =BattleState
     ldr	r1, [r4, #0]
     lsl	r1, r1, #11
     lsr	r2, r1, #24
@@ -868,7 +868,7 @@ F_080674DC:
     lsr	r1, r5, #24
     bl	QueueActionParam
 .L_skip_78:
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
     b	.L_skip_87
@@ -878,7 +878,7 @@ F_080674DC:
     cmp	r7, #0
     beq	.L_skip_79
     ldr	r5, =str_5_s_7_has_been_selected_as_attack_target_3
-    ldr	r4, =UnkRam_02020C20
+    ldr	r4, =BattleState
     ldrh	r1, [r4, #2]
     lsl	r0, r1, #19
     lsr	r0, r0, #24
@@ -910,7 +910,7 @@ F_080674DC:
     add	r0, r0, r3
     movs	r1, #1
     strh	r1, [r0, #0]
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
     strb	r0, [r1, #11]
@@ -920,7 +920,7 @@ F_080674DC:
 .L_skip_80:
     ldr	r0, =0x0000F057
     ldr	r4, =Duelist
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     ldrh	r1, [r1, #2]
     lsl	r3, r1, #19
     lsr	r2, r3, #24
@@ -952,7 +952,7 @@ F_080674DC:
     and	r0, r2
     strb	r0, [r1, #0]
 .L_skip_81:
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
     b	.L_skip_87
@@ -1022,7 +1022,7 @@ F_080674DC:
     add	r0, r7, #0
     movs	r1, #1
     bl	F_08021A78
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     movs	r0, #2
 .L_skip_87:
     strb	r0, [r1, #11]

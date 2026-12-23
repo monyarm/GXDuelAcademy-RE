@@ -13,7 +13,7 @@ void ActionTossCoin(void) {
             } else {
                 shown = coin;
             }
-            SetDuelScreenState(33, shown);
+            SetDuelScreenState(DUEL_SCREEN_COIN_CALL, shown);
             ActionQueue.step++;
             break;
         default:

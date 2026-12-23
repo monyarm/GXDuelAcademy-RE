@@ -123,9 +123,13 @@ enum Action
     ACTION_ENTER_BATTLE_PHASE = 24,
     ACTION_ENTER_MAIN_PHASE_2 = 25,
     ACTION_ENTER_END_PHASE = 26,
+    ACTION_START_DUEL = 30,
     ACTION_BLOCK_MONSTER_ZONE = 35, /* parameters: the zone (player in bit 7), 1 to block or 0 to free it */
     ACTION_SHUFFLE_DECK = 36,
     ACTION_DRAW = 37,
+    ACTION_SHOW_CHAIN = 38,
+    ACTION_SHOW_JUST_A_MOMENT = 39,
+    ACTION_SHOW_SURRENDER = 40,
     ACTION_GAIN_LP = 41,
     ACTION_DAMAGE = 42,
     ACTION_PAY_LP = 43, /* at most the Life Points the player has */

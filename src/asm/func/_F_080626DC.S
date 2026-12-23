@@ -173,7 +173,7 @@ F_080626DC:
     b	.L_case_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_pool_2:
     .word card_number_to_id
 .L_pool_3:
@@ -343,7 +343,7 @@ F_080626DC:
 .L_pool_18:
     .word 0x00002B08
 .L_pool_19:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_pool_20:
     .word 0xFFFFE01F
 .L_pool_21:
@@ -378,7 +378,7 @@ F_080626DC:
     b	.L_skip_19
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_22:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_pool_23:
     .word 0xFFFFE01F
 .L_pool_24:
@@ -468,7 +468,7 @@ F_080626DC:
 .L_pool_31:
     .word 0xFFFF807F
 .L_pool_32:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_skip_23:
     movs	r2, #98
     cmp	r7, #0
@@ -501,7 +501,7 @@ F_080626DC:
 .L_pool_33:
     .word 0x00008062
 .L_pool_34:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_pool_35:
     .word Duelist
 .L_pool_36:
@@ -597,7 +597,7 @@ F_080626DC:
 .L_pool_44:
     .word 0x00005668
 .L_pool_45:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_pool_46:
     .word 0xFFFFE01F
 .L_pool_47:
@@ -648,7 +648,7 @@ F_080626DC:
 .L_pool_49:
     .word SysState
 .L_pool_50:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_pool_51:
     .word Duelist
 .L_pool_52:

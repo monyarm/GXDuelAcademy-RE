@@ -434,7 +434,7 @@ StateMachineDuelScreen:
     bne	.L_skip_16
     b	.L_skip_5
 .L_skip_16:
-    ldr	r4, =UnkRam_02020C20
+    ldr	r4, =BattleState
     movs	r0, #1
     ldrb	r1, [r4, #0]
     orr	r0, r1

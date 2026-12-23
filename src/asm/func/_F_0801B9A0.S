@@ -19,7 +19,7 @@ F_0801B9A0:
     cmp	r0, #0
     bne	.L_skip_2
 .L_skip:
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     movs	r0, #8
     ldrb	r2, [r1, #1]
     orr	r0, r2

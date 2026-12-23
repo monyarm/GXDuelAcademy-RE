@@ -8,7 +8,7 @@ F_0806948C:
     push	{r5, r6, r7}
     sub	sp, #24
     add	r7, r0, #0
-    ldr	r6, =UnkRam_02020C20
+    ldr	r6, =BattleState
     ldrb	r0, [r6, #11]
     cmp	r0, #1
     bne	.L_skip
@@ -339,7 +339,7 @@ F_0806948C:
 .L_skip_17:
     ldr	r4, =card_number_to_id
     ldr	r3, =Duelist
-    ldr	r6, =UnkRam_02020C20
+    ldr	r6, =BattleState
     ldrh	r0, [r6, #2]
     lsl	r5, r0, #19
     lsr	r1, r5, #24
@@ -379,7 +379,7 @@ F_0806948C:
     b	.L_skip_28
     .ltorg
 .L_skip_26:
-    ldr	r6, =UnkRam_02020C20
+    ldr	r6, =BattleState
     ldrh	r1, [r6, #2]
     lsl	r0, r1, #19
     lsr	r0, r0, #24
@@ -483,7 +483,7 @@ F_0806948C:
     orr	r1, r2
     bl	TriggerCardEffectEventAtLocation
 .L_skip_28:
-    ldr	r5, =UnkRam_02020C20
+    ldr	r5, =BattleState
     ldrh	r1, [r5, #2]
     lsl	r0, r1, #19
     lsr	r0, r0, #24
@@ -569,7 +569,7 @@ F_0806948C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_31
-    ldr	r3, =UnkRam_02020C20
+    ldr	r3, =BattleState
     ldrh	r2, [r3, #2]
     lsl	r0, r2, #19
     lsr	r0, r0, #24
@@ -630,7 +630,7 @@ F_0806948C:
     movs	r2, #19
     bl	QueueActionParams
 .L_skip_31:
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     mov	sl, r1
     ldr	r0, [r1, #0]
     lsl	r0, r0, #11
@@ -841,7 +841,7 @@ F_0806948C:
 .L_skip_41:
     ldr	r5, =card_number_to_id
     ldr	r4, =Duelist
-    ldr	r3, =UnkRam_02020C20
+    ldr	r3, =BattleState
     ldr	r0, [r3, #0]
     lsl	r6, r0, #11
     lsr	r1, r6, #24
@@ -919,7 +919,7 @@ F_0806948C:
     b	.L_skip_51
     .ltorg
 .L_skip_50:
-    ldr	r3, =UnkRam_02020C20
+    ldr	r3, =BattleState
     ldr	r0, [r3, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
@@ -941,7 +941,7 @@ F_0806948C:
 .L_skip_57:
     movs	r0, #0
     str	r0, [sp, #20]
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     ldr	r6, [r1, #0]
     lsl	r6, r6, #11
     lsr	r0, r6, #24
@@ -951,7 +951,7 @@ F_0806948C:
     b	.L_skip_58
     .ltorg
 .L_skip_47:
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     ldr	r0, [r1, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
@@ -967,7 +967,7 @@ F_0806948C:
     beq	.L_skip_51
     movs	r2, #0
     str	r2, [sp, #20]
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     ldr	r6, [r0, #0]
     lsl	r6, r6, #11
     lsr	r0, r6, #24
@@ -1043,7 +1043,7 @@ F_0806948C:
     beq	.L_skip_59
     ldr	r0, =0x00008062
 .L_skip_59:
-    ldr	r2, =UnkRam_02020C20
+    ldr	r2, =BattleState
     ldr	r1, [r2, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
@@ -1053,7 +1053,7 @@ F_0806948C:
     beq	.L_skip_60
     ldr	r0, =0x0000803B
 .L_skip_60:
-    ldr	r3, =UnkRam_02020C20
+    ldr	r3, =BattleState
     ldr	r1, [r3, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24
@@ -1079,7 +1079,7 @@ F_0806948C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_35
-    ldr	r3, =UnkRam_02020C20
+    ldr	r3, =BattleState
     ldr	r0, [r3, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
@@ -1097,7 +1097,7 @@ F_0806948C:
     bl	SendCardToGraveyard
 .L_skip_35:
     bl	ProcessCardActions
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     ldrb	r0, [r1, #11]
     add	r0, #1
     strb	r0, [r1, #11]

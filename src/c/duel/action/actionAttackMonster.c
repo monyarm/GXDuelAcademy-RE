@@ -9,7 +9,7 @@
 void ActionAttackMonster(void) {
     switch (ActionQueue.step) {
         case 0:
-            SetDuelScreenState(17, 0);
+            SetDuelScreenState(DUEL_SCREEN_ATTACK, 0);
             ActionQueue.step++;
             break;
         default:

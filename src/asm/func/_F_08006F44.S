@@ -493,7 +493,7 @@ F_08006F44:
     movs	r1, #5
     movs	r2, #13
     bl	QueueActionParams
-    ldr	r2, =UnkRam_02020C20
+    ldr	r2, =BattleState
     movs	r0, #1
     ldrb	r1, [r2, #0]
     orr	r0, r1

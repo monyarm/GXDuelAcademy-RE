@@ -1,11 +1,10 @@
 #include "global.h"
-#include "structs/DuelState.h"
+#include "game/action.h"
 
-void F_0800A3E0(u32 a0, u32 a1) {
-    u32 state;
+void F_0800A334(struct CardPosition *from, struct CardPosition *to);
 
-    state = (*(u32 *)&DuelState & ~(0x7F << 13)) | (5 << 13);
-    *(u32 *)&DuelState = state;
-    ((u32 *)&DuelState)[2] = a1;
-    F_0800A334(a0, 0, state, 5 << 13);
+void F_0800A3E0(struct CardPosition *position, u32 param) {
+    DuelState.screen_state = DUEL_SCREEN_UNK_5;
+    DuelState.screen_param = param;
+    F_0800A334(position, NULL);
 }

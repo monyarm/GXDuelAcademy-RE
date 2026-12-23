@@ -8,7 +8,7 @@ void F_0801EEA8(void) {
             count = ActionQueue.current.params[0] & 7;
             high = count << 11;
             count = count << 8 | 0xC000;
-            SetDuelScreenState(34, high | count);
+            SetDuelScreenState(DUEL_SCREEN_COINS, high | count);
             ActionQueue.step++;
             break;
         default:

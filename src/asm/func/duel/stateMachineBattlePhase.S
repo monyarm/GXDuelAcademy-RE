@@ -274,7 +274,7 @@ StateMachineBattlePhase:
     and	r0, r1
     cmp	r0, #3
     bne	.L_skip_7
-    bl	F_08005F40
+    bl	SurrenderDuel
     ldr	r2, .L_pool_32
     ldr	r1, .L_pool_33
     add	r2, r2, r1
@@ -427,7 +427,7 @@ StateMachineBattlePhase:
     and	r0, r1
     cmp	r0, #3
     bne	.L_skip_12
-    bl	F_08005F40
+    bl	SurrenderDuel
 .L_skip_12:
     movs	r0, #1
     movs	r1, #3

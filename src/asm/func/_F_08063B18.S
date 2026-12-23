@@ -13,7 +13,7 @@ F_08063B18:
     movs	r4, #0
     movs	r5, #1
 .L_loop:
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     add	r2, r4, r0
     add	r0, r2, #0
     add	r0, #36

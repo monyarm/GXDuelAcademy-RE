@@ -175,7 +175,7 @@ F_080303D8:
     b	.L_skip_6
 .L_skip_12:
     ldr	r3, =card_number_to_id
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     ldr	r2, [r0, #0]
     lsl	r2, r2, #11
     lsr	r1, r2, #24

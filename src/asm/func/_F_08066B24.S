@@ -22,7 +22,7 @@ F_08066B24:
     mov	pc, r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_pool_2:
     .word .L_jumptable
 .L_jumptable:
@@ -470,7 +470,7 @@ F_08066B24:
     bl	F_0801AB34
     b	.L_skip_22
 .L_pool_12:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_pool_13:
     .word Duelist
 .L_pool_14:
@@ -539,7 +539,7 @@ F_08066B24:
     add	r0, #1
     b	.L_skip_25
 .L_pool_17:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_case_3:
     bl	F_08066668
     lsl	r0, r0, #16
@@ -689,7 +689,7 @@ F_08066B24:
 .L_pool_18:
     .word Duelist
 .L_pool_19:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_pool_20:
     .word 0x00002B08
 .L_pool_21:
@@ -748,7 +748,7 @@ F_08066B24:
 .L_pool_27:
     .word Duelist
 .L_pool_28:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_pool_29:
     .word 0x00002B08
 .L_pool_30:
@@ -927,7 +927,7 @@ F_08066B24:
     b	F_080674CC
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_37:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_case_4:
     bl	F_08066668
     lsl	r0, r0, #16
@@ -940,7 +940,7 @@ F_08066B24:
     strb	r0, [r1, #11]
     b	F_080674CC
 .L_pool_38:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_skip_39:
     ldr	r3, .L_pool_39
     ldr	r7, .L_pool_40
@@ -1051,7 +1051,7 @@ F_08066B24:
 .L_pool_40:
     .word Duelist
 .L_pool_41:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_pool_42:
     .word 0x00002B08
 .L_pool_43:
@@ -1077,7 +1077,7 @@ F_08066B24:
     b	F_080674CC
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_44:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_case_5:
     ldr	r3, .L_pool_45
     ldr	r0, .L_pool_46

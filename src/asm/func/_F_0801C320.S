@@ -169,7 +169,7 @@ F_0801C320:
     lsr	r0, r0, #17
     add	r2, sp, #4
     mov	r1, sp
-    bl	F_0800A3B4
+    bl	ShowCardMove
     ldr	r2, =ActionQueue
     ldr	r0, =ActionQueue_step
     add	r2, r2, r0

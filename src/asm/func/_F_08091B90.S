@@ -48,7 +48,7 @@ F_08091B90:
     lsr	r0, r0, #16
     cmp	r0, #24
     bls	.L_skip_3
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     str	r7, [r0, #68]
     str	r6, [r0, #72]
     add	r0, #76

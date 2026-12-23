@@ -5,7 +5,7 @@ F_08061D10:
     mov	r7, r8
     push	{r7}
     ldr	r5, =Duelist
-    ldr	r6, =UnkRam_02020C20
+    ldr	r6, =BattleState
     ldr	r0, [r6, #0]
     lsl	r4, r0, #11
     lsr	r1, r4, #24
@@ -113,7 +113,7 @@ F_08061D10:
     cmp	r0, #0
     beq	.L_skip
 .L_skip_3:
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     ldr	r0, [r0, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24

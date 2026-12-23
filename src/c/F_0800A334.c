@@ -1,9 +1,11 @@
 #include "global.h"
 #include "structs/DuelState.h"
 
-void F_0800A334(u32 a0, u32 a1) {
-    if (a0 != 0) LoadDataInWordChuncks((u32)&DuelState + 16, a0, 4);
-    if (a1 != 0) LoadDataInWordChuncks((u32)&DuelState + 20, a1, 4);
-    F_0800A31C((u32)(*(s32 *)&DuelState << 12) >> 25, 0, 0, 0);
-    return;
+void StartDuelScreenState(u32 state, u32, u32, u32);
+void LoadDataInWordChuncks(void *dst, void *src, u32 size);
+
+void F_0800A334(struct CardPosition *from, struct CardPosition *to) {
+    if (from) LoadDataInWordChuncks(&DuelState.screen_from, from, sizeof(struct CardPosition));
+    if (to) LoadDataInWordChuncks(&DuelState.screen_to, to, sizeof(struct CardPosition));
+    StartDuelScreenState(DuelState.screen_state, 0, 0, 0);
 }

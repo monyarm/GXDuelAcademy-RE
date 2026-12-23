@@ -1,7 +1,7 @@
 .file "_F_0801B944.S"
 .thumb
 F_0801B944:
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     movs	r2, #0
     movs	r0, #6
     strb	r0, [r1, #10]

@@ -9,7 +9,7 @@ struct DB
     u8 b;
 };
 
-void F_0800ABEC(void) {
+void RunPhaseScreen(void) {
     if (F_0808D060(DUEL_FIELD->select.phase) != 0) {
         struct DB *p = (struct DB *)&DuelState;
         u32 mask = ~16;

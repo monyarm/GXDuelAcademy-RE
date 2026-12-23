@@ -406,7 +406,7 @@ F_0801BDB4:
     lsr	r0, r0, #17
     add	r2, sp, #8
     add	r1, sp, #4
-    bl	F_0800A3B4
+    bl	ShowCardMove
     ldr	r7, =ActionQueue_step
     add	r4, r4, r7
     ldrb	r2, [r4, #0]

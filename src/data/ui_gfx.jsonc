@@ -71,18 +71,18 @@
   "big_digits": {"run": "big_digits", "dir": "ui/card_list", "tiles": "0x1270450", "size": "0x280", "width": 10, "palettes": "0x12706D0"},
   "check_icon": {"run": "count_gems", "dir": "ui/card_list", "tiles": "0x126FCD0", "width": 2, "palettes": "0x126FD50"},
   "ui_elements": {"run": {"palettes": "card_type_frames", "tiles": "yellow_grid"}, "tiles": "0x1528FA8", "size": "0xC00", "width": 16, "palettes": "0x145C318"},
-  // Duel banner texts (OBJ; loaded by _F_0808D648/D728/D938/D9F4).  Palette
+  // Duel banner texts (OBJ; loaded by RunDrawScreen/D728/D938/D9F4).  Palette
   // counts come from the loaders' copy sizes; DRAW picks palette
   // 10 + random % 6, so the palettes are random color variants.
-  "win": {"run": "phases_jp_2", "dir": "ui/duel_text", "tiles": "0x1120044", "size": "0x2000", "width": 16, "palettes": "0x111FF84", "names": ["0", "1", "2", "3", "4", "5"]},   // _F_0808D15C (16x16 OBJ)
+  "win": {"run": "phases_jp_2", "dir": "ui/duel_text", "tiles": "0x1120044", "size": "0x2000", "width": 16, "palettes": "0x111FF84", "names": ["0", "1", "2", "3", "4", "5"]},   // RunWinScreen (16x16 OBJ)
   "draw": {"run": "phases_jp_2", "dir": "ui/duel_text", "layout": "0x1125508", "tiles": "0x1124508", "size": "0x1000", "width": 16, "palettes": "0x1124448", "names": ["0", "1", "2", "3", "4", "5"]},
   "duel": {"run": "phases_jp_2", "dir": "ui/duel_text", "layout": "0x1126A6C", "tiles": "0x112566C", "size": "0x1400", "width": 16, "palettes": "0x112560C", "names": ["0", "1", "2"]},
-  // _F_0808D938 picks one of two tile sets: "ATTACK" alone or "DIRECT ATTACK"
+  // RunAttackScreen picks one of two tile sets: "ATTACK" alone or "DIRECT ATTACK"
   "direct_attack": {"run": "time_is_up_jp_2", "dir": "ui/duel_text", "layout": "0x1134DC8", "tiles": "0x1132DC8", "size": "0x2000", "width": 16, "palettes": "0x1132D08", "names": ["0", "1", "2", "3", "4", "5"]},
   "direct_attack_2": {"run": "time_is_up_jp_2", "dir": "ui/duel_text", "layout": "0x11375D8", "tiles": "0x11355D8", "size": "0x2000", "width": 16, "palettes_from": "direct_attack"},
   "chain": {"run": "time_is_up_jp_2", "dir": "ui/duel_text", "layout": "0x1139860", "tiles": "0x1137FA0", "size": "0x1800", "width": 16, "palettes": "0x11397A0", "names": ["0", "1", "2", "3", "4", "5"]},
-  // More duel banners: _F_0808CFD4 (phases), _F_0808DE54 (SURRENDER),
-  // _F_0808E044 (TIME IS UP), _F_0808E218 (JUST A MOMENT) pick the JP or EN
+  // More duel banners: _F_0808CFD4 (phases), RunSurrenderScreen (SURRENDER),
+  // RunTimeUpScreen (TIME IS UP), RunJustAMomentScreen (JUST A MOMENT) pick the JP or EN
   // sheet + layout from 2-entry tables by the game code; _F_0808E2DC (ROUND).
   "phases": {"run": {"palettes": "number_glyphs_2", "tiles": "phases_jp", "layout": "phases_jp_2"}, "dir": "ui/duel_text", "layout": "0x111F1BC", "tiles": "0x111C894", "size": "0x1A00", "width": 16, "palettes": "0x111AA0C", "names": ["0", "1", "2", "3"]},
   "phases_jp": {"run": {"tiles": "phases_jp", "layout": "phases_jp_2"}, "dir": "ui/duel_text", "layout": "0x111E29C", "tiles": "0x111AA94", "size": "0x1E00", "width": 16, "palettes_from": "phases"},
@@ -260,7 +260,7 @@
   // Debug font as OBJ tiles (_F_080E76E8), with the system palette that many
   // screens also load as BG palette 0
   "debug_font": {"run": "debug_font", "dir": "ui/system", "tiles": "0x144D1EC", "size": "0x1000", "width": 16, "palettes": "0x144D1CC"},
-  // FAILED / SUCCEEDED banners (_F_0808DAA0): per result a 96-color OBJ
+  // FAILED / SUCCEEDED banners (RunDuelResultScreen): per result a 96-color OBJ
   // palette (loaded to banks 10-15) and two 128x64 images, JP above EN
   "failed": {"run": {"palettes": "failed", "tiles": "failed_2"}, "dir": "fx/result", "tiles": "0x11272B0", "size": "0x2000", "width": 16, "palettes": "0x1127118", "names": ["0", "1", "2", "3", "4", "5"]},
   "succeeded": {"run": {"palettes": "failed", "tiles": "failed_2"}, "dir": "fx/result", "tiles": "0x11292B0", "size": "0x2000", "width": 16, "palettes": "0x11271D8", "names": ["0", "1", "2", "3", "4", "5"]},

@@ -48,7 +48,7 @@ F_080910D8:
     bne	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     str	r5, [r1, #68]
     str	r4, [r1, #72]
     add	r0, r1, #0
@@ -523,7 +523,7 @@ F_080910D8:
     .ltorg
 .L_case_5:
     movs	r5, #0
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     add	r0, #68
     mov	r8, r0
     ldr	r0, =REG_BLDALPHA

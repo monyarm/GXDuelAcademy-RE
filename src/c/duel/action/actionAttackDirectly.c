@@ -9,7 +9,7 @@
 void ActionAttackDirectly(void) {
     switch (ActionQueue.step) {
         case 0:
-            SetDuelScreenState(18, 0);
+            SetDuelScreenState(DUEL_SCREEN_DIRECT_ATTACK, 0);
             ActionQueue.step++;
             break;
         default:

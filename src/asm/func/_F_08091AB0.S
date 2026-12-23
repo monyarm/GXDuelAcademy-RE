@@ -23,7 +23,7 @@ F_08091AB0:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
@@ -41,7 +41,7 @@ F_08091AB0:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1

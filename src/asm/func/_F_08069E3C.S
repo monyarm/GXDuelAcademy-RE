@@ -22,7 +22,7 @@ F_08069E3E:
     ldr	r3, =card_number_to_id
     ldr	r0, =Duelist
     mov	sl, r0
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     mov	r9, r1
     ldr	r0, [r1, #0]
     lsl	r4, r0, #11
@@ -120,7 +120,7 @@ F_08069E3E:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r4, =UnkRam_02020C20
+    ldr	r4, =BattleState
     ldr	r0, [r4, #0]
     lsl	r0, r0, #11
     lsr	r0, r0, #24
@@ -385,7 +385,7 @@ F_08069E3E:
     bl	F_0801AA84
     b	.L_skip_35
 .L_skip_12:
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     movs	r0, #1
     ldrb	r4, [r1, #0]
     and	r0, r4
@@ -468,7 +468,7 @@ F_08069E3E:
     cmp	r4, #4
     ble	.L_loop_2
 .L_skip_35:
-    ldr	r3, =UnkRam_02020C20
+    ldr	r3, =BattleState
     ldrh	r4, [r3, #2]
     lsl	r0, r4, #19
     lsr	r0, r0, #24
@@ -489,7 +489,7 @@ F_08069E3E:
 .L_skip_14:
     ldr	r0, =Duelist
     mov	r8, r0
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     mov	r9, r1
     ldr	r0, [r1, #0]
     lsl	r3, r0, #11
@@ -586,7 +586,7 @@ F_08069E3E:
     lsr	r1, r1, #24
     bl	QueueActionParam
 .L_skip_5:
-    ldr	r1, =UnkRam_02020C20
+    ldr	r1, =BattleState
     movs	r0, #1
     ldrb	r4, [r1, #0]
     and	r0, r4
@@ -1083,7 +1083,7 @@ F_08069E3E:
     cmp	r4, #4
     ble	.L_loop_4
 .L_skip_84:
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     ldrh	r0, [r0, #2]
     lsl	r2, r0, #19
     lsr	r0, r2, #24

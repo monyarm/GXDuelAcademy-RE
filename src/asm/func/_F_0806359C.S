@@ -77,7 +77,7 @@ F_0806359C:
 .L_pool_3:
     .word card_number_to_id
 .L_pool_4:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_pool_5:
     .word 0x00002B08
 .L_pool_6:
@@ -597,7 +597,7 @@ F_0806359C:
 .L_pool_29:
     .word 0x00000816
 .L_pool_30:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_pool_31:
     .word 0x0000803B
 .L_pool_32:
@@ -652,7 +652,7 @@ F_0806359C:
 .L_pool_40:
     .word 0x0000803C
 .L_pool_41:
-    .word UnkRam_02020C20
+    .word BattleState
 .L_pool_42:
     .word 0x0000803B
 .L_pool_43:

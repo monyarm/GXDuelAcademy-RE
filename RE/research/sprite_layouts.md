@@ -56,12 +56,12 @@ A scan of the whole ROM for layout headers finds 279 layouts. Not extracted yet:
   the 8bpp flag, byte 18 bit 7, so tile columns count 8bpp tiles).
 
 Referenced by code but not extracted yet (tile sheet/palette not identified):
-`0x111A7CC` (`_F_08090860`), `0x1124104` (`_F_0808D568`),
+`0x111A7CC` (`_F_08090860`), `0x1124104` (`RunLoseScreen`),
 `0x1144654` (`_F_0808B7DC`), `0x11480A8` (`_F_08090EC4`), `0x114C0A4` (`_F_080910D8`),
 `0x11E1004` (`_F_0808233C`), `0x11EEB58`/`0x11F2374` (`_F_08082824`), `0x14535DC`
 (`_F_080AA280`), `0x1511CF4` (`_F_080C7AA4`), `0x151F6E8`/`0x1521824` (`_F_080C9B68`,
 `_F_080EB160`), `0x15233A8` (`_F_080CA71C`), `0x1531504` (`_F_080D4558`), `0x173B8BC`/
 `0x173BA4C` (title screen, `_F_080E88F8`). All 27 parse and rebuild byte-exactly.
 
-DRAW (`_F_0808D648`) picks OBJ palette `10 + random % 6`, so its six palettes are random
+DRAW (`RunDrawScreen`) picks OBJ palette `10 + random % 6`, so its six palettes are random
 color variants.

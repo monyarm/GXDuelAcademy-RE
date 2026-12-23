@@ -373,7 +373,7 @@ F_08007A08:
 .L_case_17:
     .hword 0x480E
     bl	AnnounceMove
-    ldr	r2, =UnkRam_02020C20
+    ldr	r2, =BattleState
     movs	r0, #1
     ldrb	r1, [r2, #0]
     orr	r0, r1
@@ -424,7 +424,7 @@ F_08007A08:
     b	.L_skip_5
     .ltorg
 .L_case_19:
-    ldr	r0, =UnkRam_02020C20
+    ldr	r0, =BattleState
     ldr	r1, [r0, #0]
     lsl	r1, r1, #11
     lsr	r1, r1, #24

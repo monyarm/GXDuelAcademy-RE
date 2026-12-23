@@ -79,7 +79,7 @@ F_08061F14:
     movs	r1, #1
     movs	r2, #0
     bl	QueueActionParams
-    ldr	r2, =UnkRam_02020C20
+    ldr	r2, =BattleState
     ldr	r0, [r2, #0]
     movs	r1, #255
     lsl	r1, r1, #13
@@ -136,5 +136,5 @@ F_08061F14:
     pop	{r1}
     bx	r1
 .L_pool_2:
-    .word UnkRam_02020C20
+    .word BattleState
     .ltorg

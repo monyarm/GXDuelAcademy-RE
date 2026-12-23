@@ -8,7 +8,7 @@ void ActionChangeLifePoints(u16 gain) {
     u32 amount = ACTION_PARAM_WORD(0);
     switch (ActionQueue.step) {
         case 0:
-            SetDuelScreenState(31, amount);
+            SetDuelScreenState(DUEL_SCREEN_LIFE_POINTS, amount);
             ActionQueue.step++;
             break;
         case 1:
