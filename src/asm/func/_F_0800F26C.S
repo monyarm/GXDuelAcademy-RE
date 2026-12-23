@@ -333,7 +333,7 @@ F_0800F26C:
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001571
+    ldr	r0, =CARD_ORD_5489
     cmp	r1, r0
     beq	.L_skip_20
     cmp	r1, r0

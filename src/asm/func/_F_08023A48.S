@@ -151,7 +151,7 @@ F_08023A48:
     b	.L_skip_8
     .ltorg
 .L_case_3:
-    ldr	r4, =EffectContext + EffectContext_chain + 0x30
+    ldr	r4, =EffectContext + EffectContext_chain
     add	r0, r4, #0
     movs	r1, #0
     bl	F_080083F8

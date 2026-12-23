@@ -213,7 +213,7 @@ F_080236C4:
     b	.L_skip_11
     .ltorg
 .L_skip_9:
-    ldr	r0, =0x0000149B
+    ldr	r0, =CARD_ORD_5275
     cmp	r1, r0
     beq	.L_skip_8
     cmp	r1, r0

@@ -291,7 +291,7 @@ F_08067E60:
     beq	.L_skip_14
     cmp	r1, r0
     bgt	.L_skip_19
-    ldr	r0, =0x000013B2
+    ldr	r0, =CARD_ORD_5042
     cmp	r1, r0
     beq	.L_skip_14
     add	r0, #206
@@ -1058,7 +1058,7 @@ F_08067E60:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_58:
-    ldr	r0, =0x000013B2
+    ldr	r0, =CARD_ORD_5042
     cmp	r1, r0
     bne	.L_skip_65
     b	.L_skip_56

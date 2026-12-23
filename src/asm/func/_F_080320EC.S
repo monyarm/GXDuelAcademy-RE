@@ -17,7 +17,7 @@ F_080320EC:
     movs	r0, #1
     b	.L_skip_3
 .L_skip:
-    ldr	r0, =0x0000128B
+    ldr	r0, =CARD_ORD_4747
     movs	r1, #14
     str	r1, [sp, #0]
     movs	r1, #0

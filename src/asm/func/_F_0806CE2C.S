@@ -628,7 +628,7 @@ F_0806CE2C:
     bl	.L_F_0806DB6C
     .ltorg
 .L_skip_49:
-    ldr	r0, =0x0000133D
+    ldr	r0, =CARD_ORD_4925
     cmp	r4, r0
     bne	.L_skip_50
     b	.L_skip_123
@@ -652,7 +652,7 @@ F_0806CE2C:
     bl	.L_F_0806DB6C
     .ltorg
 .L_skip_54:
-    ldr	r0, =0x00001503
+    ldr	r0, =CARD_ORD_5379
     cmp	r4, r0
     bne	.L_skip_55
     b	.L_skip_145
@@ -807,7 +807,7 @@ F_0806CE2C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_85:
-    ldr	r0, =0x0000164A
+    ldr	r0, =CARD_ORD_5706
     cmp	r4, r0
     bne	.L_skip_86
     b	.L_skip_170

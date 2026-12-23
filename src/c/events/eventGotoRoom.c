@@ -27,14 +27,14 @@ s32 EventGotoRoom(const u16 *args) {
 
     if (room == 0) room = GetPlayerRoom();
     if (!RoomState.command_started) {
-        RoomState.unk_10 = 0;
+        RoomState.step = 0;
         RoomState.command_started = 1;
     }
-    switch (RoomState.unk_10) {
+    switch (RoomState.step) {
         case 0:
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) == 1) {
                 RoomCleanupForMenu(0);
-                RoomState.unk_10++;
+                RoomState.step++;
             }
             break;
         case 1:
@@ -43,16 +43,16 @@ s32 EventGotoRoom(const u16 *args) {
             SaveData.room = room;
             RoomBackdrop.room = room;
             UpdateHeadChecksum();
-            RoomState.unk_10++;
+            RoomState.step++;
             break;
         case 2:
             if (RoomMenuTransitionUpdate(0, 0) == 1) {
                 FadeScreenToBlack();
-                RoomState.unk_10++;
+                RoomState.step++;
             }
             break;
         case 3:
-            if (FadeIn(SAVE_ANIMATION_SPEED + 1) == 1) RoomState.unk_10++;
+            if (FadeIn(SAVE_ANIMATION_SPEED + 1) == 1) RoomState.step++;
             break;
         default:
             done = 1;

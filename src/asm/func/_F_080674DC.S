@@ -646,7 +646,7 @@ F_080674DC:
     lsr	r0, r0, #16
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000111B
+    ldr	r0, =CARD_ORD_4379
     cmp	r1, r0
     bgt	.L_skip_60
     sub	r0, #2
@@ -1042,11 +1042,11 @@ F_080674DC:
     ldrb	r4, [r3, #0]
     and	r0, r4
     strb	r0, [r3, #0]
-    ldr	r0, =EffectContext_unk_545
+    ldr	r0, =EffectContext_chain + CardChain_unk_241
     add	r3, r2, r0
     movs	r0, #0
     strb	r0, [r3, #0]
-    ldr	r4, =EffectContext_unk_544_0
+    ldr	r4, =EffectContext_chain + CardChain_unk_240_0
     add	r3, r2, r4
     add	r0, r1, #0
     ldrb	r4, [r3, #0]

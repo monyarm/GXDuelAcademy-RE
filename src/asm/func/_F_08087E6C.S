@@ -386,7 +386,7 @@ F_08087E6C:
     mov	sl, r7
 .L_skip_27:
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_1804_0
+    ldr	r1, =CardListScreen_scroll
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14
@@ -555,7 +555,7 @@ F_08087E6C:
     ldrb	r7, [r1, #0]
     orr	r0, r7
     strb	r0, [r1, #0]
-    ldr	r0, =CardListScreen_unk_1804_0
+    ldr	r0, =CardListScreen_scroll
     add	r0, r8
     ldr	r1, [r0, #0]
     lsl	r1, r1, #14

@@ -63,7 +63,7 @@ F_080863F4:
     add	r3, r3, r2
     add	r1, r1, r3
     ldrh	r1, [r1, #0]
-    bl	F_080ADFD8
+    bl	DrawListScrollPointer
     b	.L_case_3
     .ltorg
 .L_case_5:

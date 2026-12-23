@@ -134,7 +134,7 @@ F_0801A8A4:
     lsr	r1, r1, #16
     add	r1, r1, r0
     ldrh	r2, [r1, #0]
-    ldr	r0, =0x0000118A
+    ldr	r0, =CARD_ORD_4490
     cmp	r2, r0
     beq	.L_skip_5
     add	r0, #63

@@ -178,7 +178,7 @@ F_080AE8F4:
     bgt	.L_skip_15
 .L_skip_17:
     ldr	r1, =CardListScreen
-    ldr	r2, =CardListScreen_unk_1808_0
+    ldr	r2, =CardListScreen_scroll + 0x4
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14

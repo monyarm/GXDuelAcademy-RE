@@ -1,20 +1,13 @@
 #include "global.h"
-
-typedef struct
-{
-    u8 pad[0x26];
-    u16 f26;
-} UnkRam03002EC0T;
-
-extern UnkRam03002EC0T EventWork;
+#include "structs/EventWork.h"
 
 void F_080A1674(void) {
     REG_WININ = 0x3F3F;
     REG_WINOUT = 0x3F1F;
-    REG_WIN0H = 0xF0;
-    REG_WIN0V = 0x88A0;
-    REG_DISPCNT |= 0x2000;
+    REG_WIN0H = 240;
+    REG_WIN0V = 136 << 8 | 160;
+    REG_DISPCNT |= DISPCNT_WIN0;
     REG_BLDCNT = 0x3FD8;
     REG_BLDY = 8;
-    EventWork.f26 = 0x14;
+    EventWork.frames_left = 20;
 }

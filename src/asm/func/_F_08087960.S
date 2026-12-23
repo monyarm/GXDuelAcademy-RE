@@ -21,7 +21,7 @@ F_08087960:
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     ldr	r2, =CardListScreen
-    ldr	r3, =CardListScreen_unk_1804_0
+    ldr	r3, =CardListScreen_scroll
     add	r0, r2, r3
     ldr	r1, [r0, #0]
     lsl	r1, r1, #14

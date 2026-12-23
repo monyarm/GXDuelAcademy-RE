@@ -74,7 +74,7 @@ F_080201A8:
     lsl	r1, r6, #1
     add	r1, r1, r0
     ldrh	r1, [r1, #0]
-    ldr	r0, =0x000013CD
+    ldr	r0, =CARD_ORD_5069
     cmp	r1, r0
     beq	.L_skip_4
     ldr	r0, =0x0000164E

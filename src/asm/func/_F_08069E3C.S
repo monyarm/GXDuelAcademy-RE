@@ -642,7 +642,7 @@ F_08069E50:
 .L_skip_49:
     cmp	r1, r0
     bgt	.L_skip_51
-    ldr	r0, =0x0000129C
+    ldr	r0, =CARD_ORD_4764
     cmp	r1, r0
     beq	.L_skip_52
     add	r0, #251

@@ -1562,7 +1562,7 @@ F_080205E0:
 .L_skip_77:
     cmp	r1, r0
     bgt	.L_skip_79
-    ldr	r0, =0x000013CB
+    ldr	r0, =CARD_ORD_5067
     cmp	r1, r0
     bne	.L_skip_80
     b	.L_skip_81

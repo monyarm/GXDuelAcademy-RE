@@ -12,8 +12,8 @@ void F_080D2AF0(void) {
     struct CardListData *list = &CardListData;
 
     PackOpening.unk_17A4_9 = 9;
-    CARD_LIST_VIEWS[list->unk_E188_15].top = 0;
-    CARD_LIST_VIEWS[list->unk_E188_15].cursor = 2;
+    CardListScreen.scroll[list->unk_E188_15].top = 0;
+    CardListScreen.scroll[list->unk_E188_15].cursor = 2;
     list->unk_0[0].unk_70C0_0 = 0xFFF;
     F_080AF904(0);
     F_080B8B58(4);

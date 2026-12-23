@@ -449,7 +449,7 @@ F_08078688:
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001114
+    ldr	r0, =CARD_ORD_4372
     add	r6, r3, #0
     cmp	r1, r0
     beq	.L_skip_26
@@ -490,7 +490,7 @@ F_08078688:
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r4, [r0, #0]
-    ldr	r0, =0x00001114
+    ldr	r0, =CARD_ORD_4372
     cmp	r4, r0
     beq	.L_skip_29
     cmp	r4, r0

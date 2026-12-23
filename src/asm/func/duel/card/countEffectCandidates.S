@@ -4198,7 +4198,7 @@ CountEffectCandidates:
     lsl	r0, r4, #1
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
-    ldr	r4, =0x00001571
+    ldr	r4, =CARD_ORD_5489
     cmp	r0, r4
     beq	.L_F_0805D190_skip_2
     add	r0, r5, #0
@@ -5570,7 +5570,7 @@ CountEffectCandidates:
     beq	.L_F_0805DD3C_skip_2
     cmp	r1, r0
     bgt	.L_F_0805DD3C_skip_3
-    ldr	r0, =0x00001123
+    ldr	r0, =CARD_ORD_4387
     cmp	r1, r0
     beq	.L_F_0805DD3C_skip_2
     cmp	r1, r0
@@ -5747,7 +5747,7 @@ CountEffectCandidates:
     lsr	r0, r2, #16
     add	r0, r9
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000158D
+    ldr	r0, =CARD_ORD_5517
     cmp	r1, r0
     bgt	.L_F_0805DEC8_skip_2
     sub	r0, #8
@@ -9835,7 +9835,7 @@ CountEffectCandidates:
     lsr	r0, r0, #16
     add	r0, r9
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001816
+    ldr	r0, =CARD_ORD_6166
     cmp	r1, r0
     beq	.L_F_08060110_skip_2
     cmp	r1, r0
@@ -9853,13 +9853,13 @@ CountEffectCandidates:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_F_08060110_skip_4:
-    ldr	r0, =0x00001814
+    ldr	r0, =CARD_ORD_6164
     cmp	r1, r0
     beq	.L_F_08060110_skip_2
     b	.L_F_08060110_skip_5
     .ltorg
 .L_F_08060110_skip_3:
-    ldr	r0, =0x0000185E
+    ldr	r0, =CARD_ORD_6238
     cmp	r1, r0
     beq	.L_F_08060110_skip_2
     cmp	r1, r0
@@ -9874,7 +9874,7 @@ CountEffectCandidates:
     b	.L_F_08060110_skip_2
     .ltorg
 .L_F_08060110_skip_7:
-    ldr	r0, =0x000018AF
+    ldr	r0, =CARD_ORD_6319
     cmp	r1, r0
     beq	.L_F_08060110_skip_2
     add	r0, #87

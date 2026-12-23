@@ -40,7 +40,7 @@ F_080D40A8:
     movs	r0, #1
     strb	r0, [r1, #0]
     movs	r0, #0
-    bl	F_080B76BC
+    bl	DrawSortOrderBox
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_4:
@@ -74,7 +74,7 @@ F_080D40A8:
     add	r0, #1
     strb	r0, [r3, #0]
     add	r0, r1, #0
-    bl	F_080B76BC
+    bl	DrawSortOrderBox
     b	.L_return
 .L_case_3:
     ldr	r0, .L_pool_9
@@ -280,7 +280,7 @@ F_080D40A8:
     movs	r0, #8
     ldrb	r5, [r4, #0]
     sub	r0, r0, r5
-    bl	F_080B76BC
+    bl	DrawSortOrderBox
     ldrb	r0, [r4, #0]
     add	r0, #1
     strb	r0, [r4, #0]

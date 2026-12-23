@@ -567,7 +567,7 @@ F_080750A0:
     beq	.L_skip_27
     cmp	r1, r0
     bgt	.L_skip_28
-    ldr	r0, =0x0000111C
+    ldr	r0, =CARD_ORD_4380
     cmp	r1, r0
     beq	.L_skip_29
     b	.L_skip_2

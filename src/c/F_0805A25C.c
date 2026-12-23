@@ -11,7 +11,7 @@ u16 F_0805A25C(u8 a0, u32 a1, u32 a2) {
 
     switch (card_number_to_id[LOCATION_CARD(EffectContext.unk_7D8).card]) {
         case CARD_CONTRACT_WITH_THE_ABYSS:
-        case CARD_CONTRACT_WITH_THE_ABYSS + 126: /* a cut card */
+        case CARD_EARTH_CHANT:
             break;
         default:
             is_contract = 0;

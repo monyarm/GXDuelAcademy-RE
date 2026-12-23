@@ -14,7 +14,7 @@ F_080AB9AC:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B7568
+    bl	SortCardListByKey
     movs	r2, #0
     movs	r3, #150
     lsl	r3, r3, #5
@@ -67,7 +67,7 @@ F_080AB9AC:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B7568
+    bl	SortCardListByKey
     movs	r2, #0
     movs	r3, #150
     lsl	r3, r3, #5

@@ -170,7 +170,7 @@ F_080AB268:
     ldrh	r2, [r2, #0]
     add	r0, r7, #0
     movs	r3, #0
-    bl	F_080B7568
+    bl	SortCardListByKey
     add	sp, #8
     pop	{r3, r4, r5}
     mov	r8, r3

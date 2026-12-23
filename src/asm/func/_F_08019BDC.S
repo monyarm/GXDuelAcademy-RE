@@ -461,7 +461,7 @@ F_08019BDC:
     beq	.L_skip_26
     cmp	r4, r0
     bgt	.L_skip_27
-    ldr	r0, =0x00001503
+    ldr	r0, =CARD_ORD_5379
     cmp	r4, r0
     beq	.L_skip_28
     cmp	r4, r0

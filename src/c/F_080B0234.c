@@ -4,7 +4,7 @@
 #include "structs/SaveData.h"
 
 void F_080B01AC(void);
-void F_080AAEEC(u16 list);
+void LoadTrunkIntoList(u16 list);
 void F_080AB268(u16 list, u16 deck);
 void F_080ABE58(void);
 void F_080BA09C(void);
@@ -13,7 +13,7 @@ s32 F_080B0234(u16 a) {
     F_080B01AC();
     CardListData.deck = SAVE_DECK;
     CardListData.unk_E188_11 = 1;
-    F_080AAEEC(0);
+    LoadTrunkIntoList(0);
     F_080AB268(1, CardListData.deck);
     CardListData.unk_E188_1 = a;
     CardListScreen.unk_1903_0 = SaveData.dorm;

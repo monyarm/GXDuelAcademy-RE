@@ -164,10 +164,10 @@ F_08026250:
     ldrb	r7, [r3, #0]
     and	r0, r7
     strb	r0, [r3, #0]
-    ldr	r3, =EffectContext_unk_545
+    ldr	r3, =EffectContext_chain + CardChain_unk_241
     add	r0, r2, r3
     strb	r6, [r0, #0]
-    ldr	r6, =EffectContext_unk_544_0
+    ldr	r6, =EffectContext_chain + CardChain_unk_240_0
     add	r3, r2, r6
     add	r0, r1, #0
     ldrb	r7, [r3, #0]
@@ -243,10 +243,10 @@ F_08026250:
     ldrb	r7, [r3, #0]
     and	r0, r7
     strb	r0, [r3, #0]
-    ldr	r3, =EffectContext_unk_545
+    ldr	r3, =EffectContext_chain + CardChain_unk_241
     add	r0, r2, r3
     strb	r4, [r0, #0]
-    ldr	r4, =EffectContext_unk_544_0
+    ldr	r4, =EffectContext_chain + CardChain_unk_240_0
     add	r3, r2, r4
     add	r0, r1, #0
     ldrb	r6, [r3, #0]

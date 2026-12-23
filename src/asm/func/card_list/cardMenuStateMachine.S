@@ -595,7 +595,7 @@ CardMenuStateMachine:
     b	.L_skip_10
 .L_case_34:
     add	r0, r4, #0
-    bl	F_080ACDBC
+    bl	ChangeEditedDeck
     b	.L_skip_10
 .L_case_35:
     add	r0, r4, #0

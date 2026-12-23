@@ -47,7 +47,7 @@ F_08008BB4:
     ldr	r0, [r4, #24]
     lsl	r0, r0, #7
     lsr	r0, r0, #16
-    bl	F_08008ACC
+    bl	ChooseZoneKeys
     add	r1, r0, #0
     movs	r0, #1
     neg	r0, r0

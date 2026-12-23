@@ -95,7 +95,7 @@ F_0806DCC0:
 .L_skip_7:
     cmp	r4, r0
     bgt	.L_skip_8
-    ldr	r0, =0x00001117
+    ldr	r0, =CARD_ORD_4375
     cmp	r4, r0
     bne	.L_skip_9
     b	.L_skip_2
@@ -221,7 +221,7 @@ F_0806DCC0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
-    ldr	r0, =0x00001725
+    ldr	r0, =CARD_ORD_5925
     cmp	r4, r0
     beq	.L_skip_2
     add	r0, #4
@@ -229,7 +229,7 @@ F_0806DCC0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_30:
-    ldr	r0, =0x000017D4
+    ldr	r0, =CARD_ORD_6100
     cmp	r4, r0
     beq	.L_skip_2
     cmp	r4, r0
@@ -239,7 +239,7 @@ F_0806DCC0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_32:
-    ldr	r0, =0x000017DB
+    ldr	r0, =CARD_ORD_6107
     cmp	r4, r0
     beq	.L_skip_2
     add	r0, #59
@@ -275,7 +275,7 @@ F_0806DCC0:
     b	.L_skip_16
     .ltorg
 .L_skip_34:
-    ldr	r0, =0x00001938
+    ldr	r0, =CARD_ORD_6456
     cmp	r4, r0
     beq	.L_skip_2
     add	r0, #11

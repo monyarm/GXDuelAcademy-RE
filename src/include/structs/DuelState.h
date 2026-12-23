@@ -1,6 +1,7 @@
 #ifndef DUEL_STATE_H
 #define DUEL_STATE_H
 
+#include "structs/CardEffectArgs.h"
 #include "structs/CardListData.h"
 #include "structs/CardPosition.h"
 
@@ -77,7 +78,7 @@ struct DuelState
     u16 unk_20_14:2;
     u8 unk_22[2];
     struct CardListEntry chosen[256];
-    u32 unk_424;
+    struct CardChain *chain; /* the one being shown */
     u32 unk_428_0:6;
     u16 unk_428_6:7;
     u32 unk_428_13:8;

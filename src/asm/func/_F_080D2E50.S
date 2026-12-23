@@ -185,7 +185,7 @@ F_080D2E50:
     bl	ListOpenedCards
     bl	F_080B84CC
     ldr	r1, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1804_0
+    ldr	r0, =CardListScreen_scroll
     add	r1, r1, r0
     movs	r0, #32
     ldrb	r1, [r1, #0]

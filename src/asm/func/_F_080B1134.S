@@ -353,7 +353,7 @@ F_080B1134:
     cmp	r0, r1
     bne	.L_skip_18
     ldr	r1, =CardListScreen
-    ldr	r3, =CardListScreen_unk_1808_0
+    ldr	r3, =CardListScreen_scroll + 0x4
     add	r1, r1, r3
     movs	r0, #32
     ldrb	r1, [r1, #0]
@@ -368,7 +368,7 @@ F_080B1134:
     b	.L_skip_20
 .L_skip_18:
     ldr	r1, =CardListScreen
-    ldr	r4, =CardListScreen_unk_1804_0
+    ldr	r4, =CardListScreen_scroll
     add	r1, r1, r4
     movs	r0, #32
     ldrb	r1, [r1, #0]

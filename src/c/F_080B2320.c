@@ -9,7 +9,7 @@ s32 F_080B2320(void) {
     switch (CardListScreen.unk_1901) {
         case 0:
             CardListQueue.unk_0_0 = 1;
-            if (!CardListScreen.unk_1804_0 && !CardListScreen.unk_1808_0) {
+            if (!CardListScreen.scroll[0].unk_0_0 && !CardListScreen.scroll[1].unk_0_0) {
                 F_080B0AB8();
                 CardListScreen.unk_1902 = 0;
                 CardListScreen.unk_1901++;

@@ -9,15 +9,15 @@ void PlaySfx(u32 id);
 
 /* moves the cursor of the list shown up; 0 at the top */
 s32 MoveCardListCursorUp(void) {
-    if (CARD_LIST_VIEWS[CardListData.unk_E188_15].cursor != 0) {
-        CARD_LIST_VIEWS[CardListData.unk_E188_15].cursor--;
+    if (CardListScreen.scroll[CardListData.unk_E188_15].cursor != 0) {
+        CardListScreen.scroll[CardListData.unk_E188_15].cursor--;
     } else {
-        if (CARD_LIST_VIEWS[CardListData.unk_E188_15].top == 0) {
+        if (CardListScreen.scroll[CardListData.unk_E188_15].top == 0) {
             PlaySfx(3);
             return 0;
         }
-        CARD_LIST_VIEWS[CardListData.unk_E188_15].top =
-            (u16)(CARD_LIST_VIEWS[CardListData.unk_E188_15].top - 1);
+        CardListScreen.scroll[CardListData.unk_E188_15].top =
+            (u16)(CardListScreen.scroll[CardListData.unk_E188_15].top - 1);
         F_080B3230();
     }
     F_080B8B58(2);

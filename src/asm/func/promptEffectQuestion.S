@@ -24,7 +24,7 @@ PromptEffectQuestion:
     lsl	r0, r2, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000111B
+    ldr	r0, =CARD_ORD_4379
     cmp	r1, r0
     bgt	.L_skip_4
     sub	r0, #2
@@ -37,7 +37,7 @@ PromptEffectQuestion:
     b	.L_skip_7
     .ltorg
 .L_skip_4:
-    ldr	r0, =0x0000148A
+    ldr	r0, =CARD_ORD_5258
     cmp	r1, r0
     beq	.L_skip_8
     cmp	r1, r0
@@ -114,7 +114,7 @@ PromptEffectQuestion:
     lsl	r0, r0, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000111B
+    ldr	r0, =CARD_ORD_4379
     cmp	r1, r0
     bgt	.L_skip_15
     sub	r0, #2
@@ -125,7 +125,7 @@ PromptEffectQuestion:
     b	.L_skip_17
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x0000148A
+    ldr	r0, =CARD_ORD_5258
     cmp	r1, r0
     beq	.L_skip_16
     cmp	r1, r0

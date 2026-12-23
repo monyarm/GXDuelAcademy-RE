@@ -2,35 +2,14 @@
 #include "structs/SaveData.h"
 #include "structs/CardListScreen.h"
 
-extern u8 CardListScreen_[] asm("CardListScreen");
-
-s32 FadeIn(s32 a0);
-
+s32 FadeIn(s32 speed);
 void F_080C195C(void);
 
-u8 *GetBanlistEntry(s32 a0);
-
 s32 F_080C0974(void) {
-    unsigned char new_var2;
-    s32 ret;
-    new_var2 = 1;
-    if (FadeIn(SAVE_ANIMATION_SPEED + new_var2) == 0) {
-        ret = 0;
-    } else {
+    if (FadeIn(SAVE_ANIMATION_SPEED + 1)) {
         F_080C195C();
-        CardListScreen_[0x1818] |= new_var2;
-        ret = new_var2;
+        CardListScreen.unk_1818_0 = 1;
+        return 1;
     }
-    return ret;
+    return 0;
 }
-
-typedef union
-{
-    u8 b;
-    struct
-    {
-        u8 f0:1;
-        u8 f1:1;
-        u8 f2:6;
-    } f;
-} U1822;

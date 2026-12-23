@@ -438,7 +438,7 @@ ConditionOnActivation:
     b	.L_loop
     .ltorg
 .L_skip_56:
-    ldr	r0, =0x000012C6
+    ldr	r0, =CARD_ORD_4806
     cmp	r1, r0
     bne	.L_skip_57
     b	.L_skip_33
@@ -622,7 +622,7 @@ ConditionOnActivation:
     b	.L_loop
     .ltorg
 .L_skip_82:
-    ldr	r0, =0x0000134C
+    ldr	r0, =CARD_ORD_4940
     cmp	r1, r0
     bge	.L_skip_84
     b	.L_skip_2

@@ -166,7 +166,7 @@ F_08064388:
 .L_skip_21:
     cmp	r1, r0
     bgt	.L_skip_23
-    ldr	r0, =0x00000FBD
+    ldr	r0, =CARD_ORD_4029
     cmp	r1, r0
     bne	.L_skip_24
     b	.L_skip_25

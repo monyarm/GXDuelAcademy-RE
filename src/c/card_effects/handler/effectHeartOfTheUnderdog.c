@@ -16,7 +16,7 @@ s32 EffectHeartOfTheUnderdog(struct CardEffectArgs *args) {
                 case EFFECT_HANDLER_STEP_127:
                     if (PromptState.answer) {
                         F_0801AAA4(args->player, args->unk_4);
-                        if (EffectContext.chain_length > 1u) DrawCards(args->player, 1);
+                        if (EffectContext.chain.length > 1u) DrawCards(args->player, 1);
                         else DUEL_FIELD->select.unk_24_15 = 1;
                     }
                     break;

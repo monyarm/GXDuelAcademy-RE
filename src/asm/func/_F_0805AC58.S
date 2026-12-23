@@ -113,7 +113,7 @@ F_0805AC58:
     b	.L_skip_11
     .ltorg
 .L_skip_18:
-    ldr	r0, =0x000016EC
+    ldr	r0, =CARD_ORD_5868
     cmp	r1, r0
     bne	.L_skip_24
     b	.L_skip_2
@@ -129,7 +129,7 @@ F_0805AC58:
     b	.L_skip_11
     .ltorg
 .L_skip_25:
-    ldr	r0, =0x00001725
+    ldr	r0, =CARD_ORD_5925
     cmp	r1, r0
     bne	.L_skip_27
     b	.L_skip_2
@@ -138,7 +138,7 @@ F_0805AC58:
     b	.L_skip_11
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x00001895
+    ldr	r0, =CARD_ORD_6293
     cmp	r1, r0
     bgt	.L_skip_28
     sub	r0, #1
@@ -160,7 +160,7 @@ F_0805AC58:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_30:
-    ldr	r0, =0x000017C2
+    ldr	r0, =CARD_ORD_6082
     cmp	r1, r0
     beq	.L_skip_2
     add	r0, #4
@@ -168,7 +168,7 @@ F_0805AC58:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_29:
-    ldr	r0, =0x00001816
+    ldr	r0, =CARD_ORD_6166
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0

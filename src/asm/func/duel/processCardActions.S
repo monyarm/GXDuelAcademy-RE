@@ -1414,7 +1414,7 @@ ProcessCardActions:
     ldr	r4, =card_number_to_id
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000156D
+    ldr	r0, =CARD_ORD_5485
     add	r5, r4, #0
     mov	r9, r5
     cmp	r1, r0
@@ -1463,7 +1463,7 @@ ProcessCardActions:
     b	.L_skip_73
     .ltorg
 .L_skip_68:
-    ldr	r0, =0x000013C7
+    ldr	r0, =CARD_ORD_5063
     cmp	r1, r0
     beq	.L_skip_67
     cmp	r1, r0
@@ -1681,7 +1681,7 @@ ProcessCardActions:
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001544
+    ldr	r0, =CARD_ORD_5444
     cmp	r1, r0
     bgt	.L_skip_93
     sub	r0, #1

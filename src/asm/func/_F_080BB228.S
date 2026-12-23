@@ -117,7 +117,7 @@ F_080BB228:
     bls	.L_skip_6
     b	.L_skip_4
 .L_skip_6:
-    ldr	r0, =CardListScreen_unk_1804_0
+    ldr	r0, =CardListScreen_scroll
     add	r1, r2, r0
     movs	r3, #1
     add	r0, r3, #0
@@ -127,7 +127,7 @@ F_080BB228:
     beq	.L_skip_7
     b	.L_skip_4
 .L_skip_7:
-    ldr	r0, =CardListScreen_unk_1808_0
+    ldr	r0, =CardListScreen_scroll + 0x4
     add	r1, r2, r0
     add	r0, r3, #0
     ldrb	r1, [r1, #0]

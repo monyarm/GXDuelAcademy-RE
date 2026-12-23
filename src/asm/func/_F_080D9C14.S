@@ -64,7 +64,7 @@ F_080D9C14:
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
     lsr	r0, r0, #24
-    bl	F_080D7BE8
+    bl	DrawMoneyBox
     bl	F_080D73A4
     bl	F_080D76A4
     add	r4, #112

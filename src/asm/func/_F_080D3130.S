@@ -240,7 +240,7 @@ F_080D3130:
     beq	.L_skip_8
     b	.L_return
 .L_skip_8:
-    ldr	r2, =CardListScreen_unk_1804_0
+    ldr	r2, =CardListScreen_scroll
     add	r1, r5, r2
     add	r0, r4, #0
     ldrb	r1, [r1, #0]

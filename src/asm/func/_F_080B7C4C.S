@@ -35,7 +35,7 @@ F_080B7C4C:
     lsl	r1, r1, #12
     lsr	r1, r1, #24
     add	r2, r5, #0
-    bl	F_080B7568
+    bl	SortCardListByKey
     ldr	r3, =CardListScreen
     ldr	r0, [r6, #0]
     lsl	r0, r0, #13

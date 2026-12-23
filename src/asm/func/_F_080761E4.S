@@ -63,7 +63,7 @@ F_080761E4:
     ldr	r1, =card_number_to_id
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x0000111A
+    ldr	r0, =CARD_ORD_4378
     cmp	r1, r0
     beq	.L_skip_2
     cmp	r1, r0
@@ -75,7 +75,7 @@ F_080761E4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_3:
-    ldr	r0, =0x0000111B
+    ldr	r0, =CARD_ORD_4379
     cmp	r1, r0
     beq	.L_skip_6
     b	.L_skip_5

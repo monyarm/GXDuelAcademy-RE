@@ -3,20 +3,22 @@
 
 #include "structs/CardListData.h"
 
+/* the part of a list that is on the screen */
+struct CardListScroll
+{
+    u8 unk_0_0:1;
+    u8 unk_0_1:4;
+    u8 unk_0_5:1;
+    u32 top:12;
+    u32 cursor:8; /* below it */
+    u32 unk_0_26:6;
+};
+
 struct CardListScreen
 {
     u16 bg_maps[3][32][32];        /* three 32x32 BG screen maps (u16 cells); the code writes single cells */
     void (*vblank_callback)(void); /* SysState's, which the screen replaced */
-    u8 unk_1804_0:1;
-    u8 unk_1804_1:4;
-    u8 unk_1804_5:1;
-    u32 unk_1804_6:12;
-    u32 unk_1804_18:14;
-    u8 unk_1808_0:1;
-    u8 unk_1808_1:4;
-    u32 unk_1808_5:1;
-    u32 unk_1808_6:12;
-    u32 unk_1808_18:14;
+    struct CardListScroll scroll[2];
     u8 unk_180C_0:1;
     u8 unk_180C_1:4;
     u16 unk_180C_5:4;
@@ -37,7 +39,9 @@ struct CardListScreen
     u8 unk_1820_10:4;
     u16 unk_1820_14:1;
     u8 unk_1820_15:1;
-    u16 unk_1822_0:7;
+    u8 unk_1822_0:2;
+    u8 deck:4; /* the deck being edited */
+    u8 unk_1822_6:1;
     u16 unk_1822_7:4;
     u16 unk_1822_11:5;
     u8 unk_1824[0x94];
@@ -47,10 +51,10 @@ struct CardListScreen
     u16 unk_18D8_1:6;
     u16 unk_18D8_7:9;
     u8 unk_18DA;
-    u8 unk_18DB;
-    u16 unk_18DC_0:4;
+    u16 card:12 __attribute__((packed)); /* the one whose picture is shown */
     u16 unk_18DC_4:8;
-    u16 unk_18DC_12:4;
+    s8 unk_18DC_12:1;
+    u8 unk_18DC_13:3;
     u16 unk_18DE_0:4;
     u16 unk_18DE_4:12;
     u16 unk_18E0_0:15;
@@ -86,20 +90,5 @@ struct CardListScreen
 }; /* size 0x1908 */
 
 extern struct CardListScreen CardListScreen;
-
-/* the part of each of the two lists that is on the screen: CardListScreen from unk_1804_0 on, by index */
-struct CardListView
-{
-    u32 unk_0_0:6;
-    u32 top:12;
-    u32 cursor:8; /* below it */
-    u32 unk_0_26:6;
-};
-struct CardListViews
-{
-    u8 unk_0[0x1804];
-    struct CardListView views[2];
-};
-#define CARD_LIST_VIEWS (((struct CardListViews *)&CardListScreen)->views)
 
 #endif

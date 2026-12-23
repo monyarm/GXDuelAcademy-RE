@@ -68,7 +68,7 @@ F_0801D32C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x00001571
+    ldr	r0, =CARD_ORD_5489
     cmp	r1, r0
     bne	.L_skip_5
 .L_skip_6:

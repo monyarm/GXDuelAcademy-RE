@@ -12,7 +12,7 @@ F_080B3884:
     bls	.L_skip
     b	.L_return
 .L_skip:
-    ldr	r1, =CardListScreen_unk_1804_0
+    ldr	r1, =CardListScreen_scroll
     add	r5, r2, r1
     ldrb	r2, [r5, #0]
     movs	r0, #33

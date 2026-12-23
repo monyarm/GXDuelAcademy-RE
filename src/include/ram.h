@@ -4,6 +4,7 @@
 #include "structs/SaveData.h"
 #include "structs/TextState.h"
 #include "structs/SysState.h"
+#include "structs/EventWork.h"
 #include "structs/RoomState.h"
 #include "structs/RoomDialog.h"
 #include "structs/DuelState.h"

@@ -9,8 +9,8 @@ void F_080AE8F4(void);
 
 /* draws both lists */
 void F_080B9698(void) {
-    u32 first_whole = CardListScreen.unk_1804_5;
-    u32 second_whole = CardListScreen.unk_1808_5;
+    u32 first_whole = CardListScreen.scroll[0].unk_0_5;
+    u32 second_whole = CardListScreen.scroll[1].unk_0_5;
 
     FastClearMemory(&CardListScreen.bg_maps[1][4], 10 * 64);
     if (!first_whole) F_080B2BC0();

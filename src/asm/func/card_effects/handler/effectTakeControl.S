@@ -15,7 +15,7 @@ EffectTakeControl:
     bne	.L_skip
     ldrb	r0, [r4, #9]
     ldr	r6, =Duelist
-    bl	F_0806149C
+    bl	RevealCut4764
     cmp	r0, #0
     bne	.L_skip
     ldrb	r0, [r4, #9]

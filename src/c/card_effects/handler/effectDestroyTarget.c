@@ -17,7 +17,7 @@ s32 EffectDestroyTarget(struct CardEffectArgs *args) {
                     switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
                         case CARD_TRIBUTE_TO_THE_DOOMED:
                         case CARD_THOUSAND_KNIVES:
-                            if (F_0806149C(location)) return 0;
+                            if (RevealCut4764(location)) return 0;
                     }
                     DestroyCard(args->player, location, args->location);
             }

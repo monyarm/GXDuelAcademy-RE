@@ -83,7 +83,7 @@ F_080BA09C:
     bl	LoadDataInWordChuncks
     bl	F_080B97B4
     bl	F_080B8244
-    ldr	r3, =CardListScreen_unk_1804_0
+    ldr	r3, =CardListScreen_scroll
     add	r4, r4, r3
     movs	r0, #32
     ldrb	r4, [r4, #0]
@@ -109,7 +109,7 @@ F_080BA09C:
     bne	.L_skip_4
 .L_skip_3:
     ldr	r1, =CardListScreen
-    ldr	r2, =CardListScreen_unk_1808_0
+    ldr	r2, =CardListScreen_scroll + 0x4
     add	r1, r1, r2
     movs	r0, #32
     ldrb	r1, [r1, #0]

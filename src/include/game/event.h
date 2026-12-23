@@ -1,17 +1,11 @@
 #ifndef GAME_EVENT_H
 #define GAME_EVENT_H
 
+#include "structs/EventWork.h"
 #include "structs/RoomState.h"
 
 const u16 *GetEventScript(u32 script);
 u16 GetFlag(u16 flag);
-
-extern struct
-{
-    u8 unk_0[36];
-    s16 result; /* of the last question or random number, for the switch command */
-    s16 frames_left;
-} EventWork;
 
 /* goes on with another script (its number) after this command */
 #define EVENT_JUMP(number)                     \

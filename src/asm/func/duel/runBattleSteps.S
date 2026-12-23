@@ -35,10 +35,10 @@ RunBattleSteps:
     ldrb	r4, [r3, #0]
     and	r0, r4
     strb	r0, [r3, #0]
-    ldr	r3, =EffectContext_unk_545
+    ldr	r3, =EffectContext_chain + CardChain_unk_241
     add	r0, r2, r3
     strb	r5, [r0, #0]
-    ldr	r4, =EffectContext_unk_544_0
+    ldr	r4, =EffectContext_chain + CardChain_unk_240_0
     add	r3, r2, r4
     add	r0, r1, #0
     ldrb	r4, [r3, #0]

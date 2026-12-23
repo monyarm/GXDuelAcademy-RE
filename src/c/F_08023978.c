@@ -1,0 +1,40 @@
+#include "global.h"
+#include "structs/MapMenu.h"
+#include "structs/CardStats.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/Duelist.h"
+#include "game/duel.h"
+
+s32 F_08031540(struct CardEffectArgs *args, s32 location);
+extern const u32 card_stats[];
+
+s32 F_08023978(struct CardEffectArgs *args, s32 location) {
+    if (LOCATION_CARD(location).zone & 0x80) {
+        switch ((s32)(LOCATION_CARD(location).zone & 127)) {
+            case ZONE_MONSTER:
+            case ZONE_SPELL_TRAP:
+            case ZONE_FIELD:
+                if (LOCATION_CARD(location).face_up) return 2;
+                break;
+        }
+        return 0;
+    }
+    switch ((s32)(LOCATION_CARD(location).zone & 127)) {
+        case ZONE_MONSTER:
+        case ZONE_HAND:
+            break;
+        case ZONE_SPELL_TRAP:
+            switch ((s32)CARD_STATS_RACE(card_stats[LOCATION_CARD(location).card])) {
+                case TYPE_TRAP:
+                case TYPE_SPELL:
+                    break;
+                default:
+                    return 2;
+            }
+            break;
+        default:
+            return 2;
+    }
+    if (!F_08031540(args, location)) return 2;
+    return 0x82;
+}

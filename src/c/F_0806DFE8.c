@@ -17,13 +17,13 @@ s32 F_0806DFE8(s32 set) {
         if ((u32)(LOCATION_SLOT(location) - 100) <= 26) continue;
         if (!LOCATION_U8_CARD(location).face_up) continue;
         switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
-            case 4377:
+            case CARD_ORD_4377:
                 found |= 1;
                 break;
-            case 4378:
+            case CARD_ORD_4378:
                 found |= 2;
                 break;
-            case 4379:
+            case CARD_ORD_4379:
                 found |= 4;
                 break;
         }

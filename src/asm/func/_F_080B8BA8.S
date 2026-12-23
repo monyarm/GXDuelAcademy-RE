@@ -57,11 +57,11 @@ F_080B8BA8:
     add	r1, #92
     add	r0, r2, #0
     movs	r2, #1
-    bl	F_080AD9E0
+    bl	DrawPasswordCard
     movs	r0, #0
     movs	r1, #112
     movs	r2, #0
-    bl	F_080AD9E0
+    bl	DrawPasswordCard
     ldrh	r3, [r4, #0]
     lsl	r0, r3, #20
     lsr	r0, r0, #24
@@ -104,11 +104,11 @@ F_080B8BA8:
     sub	r1, r1, r0
     add	r0, r2, #0
     movs	r2, #0
-    bl	F_080AD9E0
+    bl	DrawPasswordCard
     movs	r0, #0
     movs	r1, #112
     movs	r2, #1
-    bl	F_080AD9E0
+    bl	DrawPasswordCard
     ldrh	r3, [r4, #0]
     lsl	r0, r3, #20
     lsr	r0, r0, #24
@@ -141,7 +141,7 @@ F_080B8BA8:
     add	r1, #112
     movs	r0, #0
     movs	r2, #1
-    bl	F_080AD9E0
+    bl	DrawPasswordCard
     ldrh	r2, [r4, #0]
     lsl	r0, r2, #20
     lsr	r0, r0, #24
@@ -181,7 +181,7 @@ F_080B8BA8:
     sub	r1, r0, r1
     movs	r0, #0
     movs	r2, #1
-    bl	F_080AD9E0
+    bl	DrawPasswordCard
     ldrh	r3, [r4, #0]
     lsl	r0, r3, #20
     lsr	r0, r0, #24
@@ -208,7 +208,7 @@ F_080B8BA8:
     movs	r0, #0
     movs	r1, #112
     movs	r2, #1
-    bl	F_080AD9E0
+    bl	DrawPasswordCard
 .L_skip_2:
     movs	r0, #0
 .L_return:

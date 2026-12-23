@@ -6,7 +6,7 @@ F_080860B8:
     lsr	r5, r0, #16
     ldr	r3, =CardListData
     ldr	r2, =CardListScreen
-    ldr	r1, =CardListScreen_unk_1804_0
+    ldr	r1, =CardListScreen_scroll
     add	r0, r2, r1
     ldr	r1, [r0, #0]
     lsl	r1, r1, #14

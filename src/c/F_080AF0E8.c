@@ -9,7 +9,7 @@ void PlaySfx(u32);
 
 /* the left key in the card list: 0 if the cursor is in the first column */
 s32 F_080AF0E8(void) {
-    s32 cursor = CARD_LIST_VIEWS[CardListData.unk_E188_15].cursor;
+    s32 cursor = CardListScreen.scroll[CardListData.unk_E188_15].cursor;
     u16 column;
     s32 moved;
 
@@ -21,7 +21,7 @@ s32 F_080AF0E8(void) {
         PlaySfx(SOUND_ERROR);
         moved = 0;
     } else {
-        CARD_LIST_VIEWS[CardListData.unk_E188_15].cursor = cursor - 1;
+        CardListScreen.scroll[CardListData.unk_E188_15].cursor = cursor - 1;
         F_080B8B58(2);
         F_080B9B90();
         PlaySfx(SOUND_CURSOR);

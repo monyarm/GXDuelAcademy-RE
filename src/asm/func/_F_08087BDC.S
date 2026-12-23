@@ -12,7 +12,7 @@ F_08087BDC:
     lsr	r0, r0, #18
     add	r4, r0, r1
     ldr	r2, =CardListScreen
-    ldr	r1, =CardListScreen_unk_1804_0
+    ldr	r1, =CardListScreen_scroll
     add	r0, r2, r1
     ldr	r1, [r0, #0]
     lsl	r1, r1, #14
@@ -141,7 +141,7 @@ F_08087BDC:
     lsl	r1, r1, #8
     cmp	r0, r1
     bne	.L_skip_4
-    ldr	r0, =CardListScreen_unk_1808_0
+    ldr	r0, =CardListScreen_scroll + 0x4
     add	r1, r4, r0
     movs	r0, #32
     ldrb	r1, [r1, #0]
@@ -155,7 +155,7 @@ F_08087BDC:
     bl	F_080B31B4
     b	.L_skip_6
 .L_skip_4:
-    ldr	r2, =CardListScreen_unk_1804_0
+    ldr	r2, =CardListScreen_scroll
     add	r1, r4, r2
     movs	r0, #32
     ldrb	r1, [r1, #0]

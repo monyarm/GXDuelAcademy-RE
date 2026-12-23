@@ -8,7 +8,7 @@ void PlaySfx(u32 id);
 
 /* moves the cursor of the list shown one column on; 0 at the end of the row */
 s32 MoveCardListCursorRight(void) {
-    s32 cursor = CARD_LIST_VIEWS[CardListData.unk_E188_15].cursor;
+    s32 cursor = CardListScreen.scroll[CardListData.unk_E188_15].cursor;
     s32 column;
 
     if (CardListScreen.unk_180C_1 != 1) {
@@ -29,7 +29,7 @@ s32 MoveCardListCursorRight(void) {
         if (column > 5) goto end;
     }
 move:
-    CARD_LIST_VIEWS[CardListData.unk_E188_15].cursor = cursor + 1;
+    CardListScreen.scroll[CardListData.unk_E188_15].cursor = cursor + 1;
     F_080B8B58(3);
     F_080B9B90();
     PlaySfx(0);

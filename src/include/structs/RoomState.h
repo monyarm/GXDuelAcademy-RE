@@ -11,7 +11,7 @@ struct RoomState
     u16 unk_8;
     u16 unk_A;
     const u16 *script; /* the next command of the running event */
-    u16 unk_10;
+    u16 step;          /* of the script command that is running */
     s16 wait_frames;
     u16 counters[8]; /* of the running command, cleared before the next */
     u32 unk_24;

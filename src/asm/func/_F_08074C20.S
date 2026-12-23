@@ -67,7 +67,7 @@ F_08074C20:
     ldr	r2, =card_number_to_id
     add	r0, r0, r2
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000017C2
+    ldr	r0, =CARD_ORD_6082
     cmp	r1, r0
     bne	.L_skip_3
     b	.L_skip_4
@@ -88,7 +88,7 @@ F_08074C20:
 .L_skip_8:
     cmp	r1, r0
     bgt	.L_skip_9
-    ldr	r0, =0x00001117
+    ldr	r0, =CARD_ORD_4375
     cmp	r1, r0
     bne	.L_skip_10
     b	.L_skip_4
@@ -106,7 +106,7 @@ F_08074C20:
     b	.L_skip_4
     .ltorg
 .L_skip_7:
-    ldr	r0, =0x00001729
+    ldr	r0, =CARD_ORD_5929
     cmp	r1, r0
     beq	.L_skip_4
     cmp	r1, r0
@@ -118,14 +118,14 @@ F_08074C20:
     b	.L_skip_11
     .ltorg
 .L_skip_13:
-    ldr	r0, =0x0000176C
+    ldr	r0, =CARD_ORD_5996
     cmp	r1, r0
     beq	.L_skip_4
     add	r0, #28
     b	.L_skip_11
     .ltorg
 .L_skip_5:
-    ldr	r0, =0x00001895
+    ldr	r0, =CARD_ORD_6293
     cmp	r1, r0
     bgt	.L_skip_14
     sub	r0, #1
@@ -143,7 +143,7 @@ F_08074C20:
     b	.L_skip_11
     .ltorg
 .L_skip_15:
-    ldr	r0, =0x00001816
+    ldr	r0, =CARD_ORD_6166
     cmp	r1, r0
     beq	.L_skip_4
     add	r0, #85
@@ -151,7 +151,7 @@ F_08074C20:
     .ltorg
 .L_skip_14:
 .ifdef REGION_JP
-    ldr	r0, =0x000018B9
+    ldr	r0, =CARD_MASTER_MONK
     cmp	r1, r0
     beq	.L_skip_4
     cmp	r1, r0

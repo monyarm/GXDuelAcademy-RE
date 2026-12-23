@@ -1286,7 +1286,7 @@ F_08012460:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_105:
-    ldr	r0, =0x000012C6
+    ldr	r0, =CARD_ORD_4806
     cmp	r2, r0
     bne	.L_skip_106
     b	.L_skip_238
@@ -2803,7 +2803,7 @@ F_08012460:
     lsl	r0, r2, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000016B9
+    ldr	r0, =CARD_ORD_5817
     cmp	r1, r0
     bgt	.L_skip_295
     sub	r0, #1
@@ -3016,7 +3016,7 @@ F_08012460:
     lsl	r0, r4, #1
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000013CB
+    ldr	r0, =CARD_ORD_5067
     cmp	r1, r0
     bne	.L_skip_305
     b	.L_skip_341
@@ -5190,7 +5190,7 @@ F_08012460:
     lsr	r0, r0, #16
     add	r0, r0, r4
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x000014AB
+    ldr	r0, =CARD_ORD_5291
     cmp	r1, r0
     beq	.L_skip_510
     cmp	r1, r0
@@ -5209,7 +5209,7 @@ F_08012460:
     beq	.L_skip_510
     cmp	r1, r0
     blt	.L_skip_511
-    ldr	r0, =0x0000160F
+    ldr	r0, =CARD_ORD_5647
     cmp	r1, r0
     bgt	.L_skip_511
     sub	r0, #2

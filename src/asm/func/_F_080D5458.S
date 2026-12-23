@@ -71,7 +71,7 @@ F_080D5458:
     add	r2, r2, r3
     add	r1, r1, r2
     ldrh	r1, [r1, #0]
-    bl	F_080ADFD8
+    bl	DrawListScrollPointer
     b	.L_case_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

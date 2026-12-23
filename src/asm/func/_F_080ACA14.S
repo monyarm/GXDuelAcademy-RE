@@ -101,7 +101,7 @@ F_080ACA14:
     movs	r0, #1
     bl	F_080AB268
     bl	F_080ABE58
-    ldr	r0, =CardListScreen_unk_1808_0
+    ldr	r0, =CardListScreen_scroll + 0x4
     add	r5, r5, r0
     movs	r0, #32
     ldrb	r5, [r5, #0]

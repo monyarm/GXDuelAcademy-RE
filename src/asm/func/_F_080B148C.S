@@ -530,7 +530,7 @@ F_080B148C:
     strh	r0, [r3, #0]
 .L_skip_6:
     ldr	r7, =CardListScreen
-    ldr	r3, =CardListScreen_unk_1804_0
+    ldr	r3, =CardListScreen_scroll
     add	r1, r7, r3
     movs	r6, #32
     add	r0, r6, #0
@@ -540,7 +540,7 @@ F_080B148C:
     beq	.L_skip_44
     bl	F_080AE6A0
 .L_skip_44:
-    ldr	r4, =CardListScreen_unk_1808_0
+    ldr	r4, =CardListScreen_scroll + 0x4
     add	r1, r7, r4
     add	r0, r6, #0
     ldrb	r1, [r1, #0]

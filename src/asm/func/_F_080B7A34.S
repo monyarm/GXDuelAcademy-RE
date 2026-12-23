@@ -32,7 +32,7 @@ F_080B7A34:
     add	r0, #1
     strb	r0, [r6, #0]
     movs	r0, #8
-    bl	F_080B76BC
+    bl	DrawSortOrderBox
     b	.L_skip_3
     .ltorg
 .L_skip_2:
@@ -94,7 +94,7 @@ F_080B7A34:
     sub	r0, r0, r1
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_080B76BC
+    bl	DrawSortOrderBox
     ldrb	r0, [r5, #0]
     add	r0, #1
     strb	r0, [r5, #0]

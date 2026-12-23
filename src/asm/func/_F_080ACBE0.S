@@ -48,7 +48,7 @@ F_080ACBE0:
     ldrb	r3, [r2, #0]
     and	r0, r3
     strb	r0, [r2, #0]
-    ldr	r2, =CardListScreen_unk_1808_0
+    ldr	r2, =CardListScreen_scroll + 0x4
     add	r0, r5, r2
     ldrb	r3, [r0, #0]
     and	r1, r3
@@ -162,7 +162,7 @@ F_080ACBE0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r2, =CardListScreen_unk_1808_0
+    ldr	r2, =CardListScreen_scroll + 0x4
     add	r1, r5, r2
     movs	r0, #32
     ldrb	r1, [r1, #0]

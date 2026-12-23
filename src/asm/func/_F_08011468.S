@@ -31,7 +31,7 @@ F_08011468:
     lsr	r0, r0, #16
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001571
+    ldr	r0, =CARD_ORD_5489
     cmp	r1, r0
     beq	.L_skip
     ldr	r0, =CARD_ORD_6101

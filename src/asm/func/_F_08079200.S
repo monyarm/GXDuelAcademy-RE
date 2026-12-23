@@ -452,7 +452,7 @@ F_08079200:
     lsl	r0, r6, #1
     add	r0, r0, r3
     ldrh	r1, [r0, #0]
-    ldr	r0, =0x00001114
+    ldr	r0, =CARD_ORD_4372
     cmp	r1, r0
     beq	.L_skip_81
     cmp	r1, r0

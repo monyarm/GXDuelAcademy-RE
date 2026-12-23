@@ -84,7 +84,7 @@ extern struct CardListQueue CardListQueue;
         return CARD_STATS_##STAT(card_stats[card]) * 10;                \
     }
 
-/* unk_18DE_0 is 0 or 1 while the box F_080AD9E0 draws stands still and 2..5 while it slides (F_080B8BA8);
+/* unk_18DE_0 is 0 or 1 while the box DrawPasswordCard draws stands still and 2..5 while it slides (F_080B8BA8);
    the code tests the whole halfword */
 struct CardListBoxState
 {

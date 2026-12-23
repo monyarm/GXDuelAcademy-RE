@@ -230,7 +230,7 @@ F_080C10B0:
     movs	r0, #1
     b	.L_return
 .L_skip_8:
-    bl	F_080C0FCC
+    bl	RemoveMissingCopiesFromDeck
     movs	r0, #15
     ldrb	r3, [r4, #3]
     and	r0, r3

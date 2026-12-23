@@ -3,7 +3,7 @@
 F_080083A4:
     push	{r4, r5, r6, lr}
     ldr	r1, =DuelState
-    ldr	r2, =DuelState_unk_424
+    ldr	r2, =DuelState_chain
     add	r0, r1, r2
     ldr	r0, [r0, #0]
     movs	r2, #144
@@ -32,7 +32,7 @@ F_080083A4:
     lsl	r1, r2, #19
     lsr	r1, r1, #25
     add	r0, r4, #0
-    bl	F_08081D88
+    bl	DrawChainLine
     add	r4, #1
     cmp	r4, r5
     blt	.L_loop

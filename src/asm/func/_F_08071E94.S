@@ -120,7 +120,7 @@ F_08071E94:
     b	.L_jp_2
     .ltorg
 .L_jp:
-    ldr	r0, =0x00001369
+    ldr	r0, =CARD_MORPHING_JAR_2
     cmp	r4, r0
     beq	.L_skip_12
     cmp	r4, r0

@@ -1,5 +1,8 @@
 [
  {
+  "ordinal": 4029
+ },
+ {
   "ordinal": 4046,
   "subtypes": [
    "flip"
@@ -51,6 +54,9 @@
   ]
  },
  {
+  "ordinal": 4115
+ },
+ {
   "ordinal": 4205,
   "effect": "EffectCut4205"
  },
@@ -59,12 +65,18 @@
   "effect": "EffectDraw"
  },
  {
+  "ordinal": 4264
+ },
+ {
   "ordinal": 4268,
   "effect": {
    "handler": "EffectCut4268",
    "condition": "ConditionHasTribute",
    "cost": "CostTributeMonster"
   }
+ },
+ {
+  "ordinal": 4275
  },
  {
   "ordinal": 4284
@@ -80,10 +92,22 @@
   }
  },
  {
+  "ordinal": 4377
+ },
+ {
+  "ordinal": 4378
+ },
+ {
+  "ordinal": 4379
+ },
+ {
   "ordinal": 4380,
   "traits": {
    "cannot_be_special_summoned": 1
   }
+ },
+ {
+  "ordinal": 4387
  },
  {
   "ordinal": 4435,
@@ -104,12 +128,21 @@
   "effect": "EffectDraw"
  },
  {
+  "ordinal": 4490
+ },
+ {
   "ordinal": 4503,
   "effect": "EffectCut4503"
  },
  {
   "ordinal": 4540,
   "effect": "EffectBurn"
+ },
+ {
+  "ordinal": 4553
+ },
+ {
+  "ordinal": 4586
  },
  {
   "ordinal": 4589,
@@ -137,6 +170,9 @@
   ]
  },
  {
+  "ordinal": 4622
+ },
+ {
   "ordinal": 4647,
   "effect": {
    "handler": "EffectCut4647",
@@ -146,6 +182,9 @@
   "subtypes": [
    "flip"
   ]
+ },
+ {
+  "ordinal": 4648
  },
  {
   "ordinal": 4657,
@@ -209,6 +248,15 @@
   }
  },
  {
+  "ordinal": 4747
+ },
+ {
+  "ordinal": 4760
+ },
+ {
+  "ordinal": 4764
+ },
+ {
   "ordinal": 4769,
   "effect": "EffectCut4769",
   "subtypes": [
@@ -232,6 +280,9 @@
  },
  {
   "ordinal": 4806
+ },
+ {
+  "ordinal": 4810
  },
  {
   "ordinal": 4814,
@@ -343,10 +394,19 @@
   ]
  },
  {
+  "ordinal": 4925
+ },
+ {
   "ordinal": 4940
  },
  {
   "ordinal": 4941
+ },
+ {
+  "ordinal": 4947
+ },
+ {
+  "ordinal": 4948
  },
  {
   "ordinal": 4952,
@@ -436,12 +496,18 @@
   }
  },
  {
+  "ordinal": 5016
+ },
+ {
   "ordinal": 5017,
   "effect": "EffectPassive"
  },
  {
   "ordinal": 5020,
   "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5030
  },
  {
   "ordinal": 5035,
@@ -466,6 +532,9 @@
   ]
  },
  {
+  "ordinal": 5042
+ },
+ {
   "ordinal": 5044,
   "effect": "EffectCut5044",
   "subtypes": [
@@ -477,6 +546,27 @@
   "subtypes": [
    "flip"
   ]
+ },
+ {
+  "ordinal": 5063
+ },
+ {
+  "ordinal": 5067
+ },
+ {
+  "ordinal": 5069
+ },
+ {
+  "ordinal": 5072
+ },
+ {
+  "ordinal": 5073
+ },
+ {
+  "ordinal": 5091
+ },
+ {
+  "ordinal": 5096
  },
  {
   "ordinal": 5097,
@@ -532,6 +622,9 @@
  {
   "ordinal": 5119,
   "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5131
  },
  {
   "ordinal": 5132
@@ -640,6 +733,9 @@
   ]
  },
  {
+  "ordinal": 5258
+ },
+ {
   "ordinal": 5261,
   "effect": {
    "handler": "EffectCut5261",
@@ -699,6 +795,12 @@
  {
   "ordinal": 5285,
   "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5291
+ },
+ {
+  "ordinal": 5301
  },
  {
   "ordinal": 5302,
@@ -1035,6 +1137,9 @@
   }
  },
  {
+  "ordinal": 5444
+ },
+ {
   "ordinal": 5446,
   "effect": "EffectPassive"
  },
@@ -1051,8 +1156,23 @@
   "effect": "EffectPassive"
  },
  {
+  "ordinal": 5485
+ },
+ {
   "ordinal": 5488,
   "effect": "EffectPassive"
+ },
+ {
+  "ordinal": 5489
+ },
+ {
+  "ordinal": 5514
+ },
+ {
+  "ordinal": 5515
+ },
+ {
+  "ordinal": 5517
  },
  {
   "ordinal": 5518,
@@ -1072,6 +1192,12 @@
   "subtypes": [
    "flip"
   ]
+ },
+ {
+  "ordinal": 5526
+ },
+ {
+  "ordinal": 5527
  },
  {
   "ordinal": 5528,
@@ -1115,6 +1241,9 @@
    "handler": "EffectCut5541",
    "cost": "CostCut5541"
   }
+ },
+ {
+  "ordinal": 5543
  },
  {
   "ordinal": 5545,
@@ -1201,6 +1330,15 @@
   ]
  },
  {
+  "ordinal": 5646
+ },
+ {
+  "ordinal": 5647
+ },
+ {
+  "ordinal": 5654
+ },
+ {
   "ordinal": 5663,
   "subtypes": [
    "flip"
@@ -1224,6 +1362,15 @@
   "subtypes": [
    "flip"
   ]
+ },
+ {
+  "ordinal": 5706
+ },
+ {
+  "ordinal": 5710
+ },
+ {
+  "ordinal": 5711
  },
  {
   "ordinal": 5716,
@@ -1299,6 +1446,12 @@
   ]
  },
  {
+  "ordinal": 5817
+ },
+ {
+  "ordinal": 5820
+ },
+ {
   "ordinal": 5838,
   "effect": {
    "handler": "EffectLimiterRemoval",
@@ -1367,6 +1520,9 @@
   ]
  },
  {
+  "ordinal": 6072
+ },
+ {
   "ordinal": 6082,
   "traits": {
    "cannot_be_special_summoned": 1
@@ -1377,6 +1533,15 @@
   "traits": {
    "cannot_be_special_summoned": 1
   }
+ },
+ {
+  "ordinal": 6097
+ },
+ {
+  "ordinal": 6098
+ },
+ {
+  "ordinal": 6099
  },
  {
   "ordinal": 6100,
@@ -1399,6 +1564,18 @@
  {
   "ordinal": 6102,
   "effect": "EffectCut6102"
+ },
+ {
+  "ordinal": 6103
+ },
+ {
+  "ordinal": 6104
+ },
+ {
+  "ordinal": 6105
+ },
+ {
+  "ordinal": 6106
  },
  {
   "ordinal": 6107,
@@ -1427,16 +1604,34 @@
   }
  },
  {
+  "ordinal": 6162
+ },
+ {
+  "ordinal": 6164
+ },
+ {
   "ordinal": 6166,
   "traits": {
    "cannot_be_special_summoned": 1
   }
  },
  {
+  "ordinal": 6178
+ },
+ {
+  "ordinal": 6179
+ },
+ {
   "ordinal": 6181,
   "subtypes": [
    "union"
   ]
+ },
+ {
+  "ordinal": 6238
+ },
+ {
+  "ordinal": 6245
  },
  {
   "ordinal": 6263,
@@ -1467,6 +1662,9 @@
   "traits": {
    "cannot_be_special_summoned": 1
   }
+ },
+ {
+  "ordinal": 6319
  },
  {
   "ordinal": 6325,
@@ -1509,5 +1707,11 @@
   "traits": {
    "cannot_be_special_summoned": 1
   }
+ },
+ {
+  "ordinal": 6405
+ },
+ {
+  "ordinal": 6456
  }
 ]

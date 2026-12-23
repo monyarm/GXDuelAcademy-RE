@@ -57,7 +57,7 @@ F_08088494:
     movs	r0, #5
 .L_skip_3:
     add	r6, r0, #0
-    ldr	r0, =CardListScreen_unk_1804_0
+    ldr	r0, =CardListScreen_scroll
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #14
@@ -188,7 +188,7 @@ F_08088494:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r4, r0, #0
-    ldr	r3, =CardListScreen_unk_1804_0
+    ldr	r3, =CardListScreen_scroll
     add	r3, sl
     ldr	r1, =0x00000FFF
     and	r1, r4
@@ -218,7 +218,7 @@ F_08088494:
     add	r0, r4, r5
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r0, =CardListScreen_unk_1804_0
+    ldr	r0, =CardListScreen_scroll
     add	r3, r6, r0
     ldr	r1, =0x00000FFF
     and	r1, r4

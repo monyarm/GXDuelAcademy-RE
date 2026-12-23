@@ -69,7 +69,7 @@ F_080C1A1C:
     lsr	r0, r0, #24
     bl	F_080C13CC
     ldr	r1, =CardListScreen
-    ldr	r2, =CardListScreen_unk_1804_0
+    ldr	r2, =CardListScreen_scroll
     add	r1, r1, r2
     movs	r0, #32
     ldrb	r1, [r1, #0]

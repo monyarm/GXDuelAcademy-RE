@@ -71,7 +71,7 @@ F_0806E7A8:
 .L_skip_8:
     cmp	r1, r0
     bgt	.L_skip_9
-    ldr	r0, =0x0000111C
+    ldr	r0, =CARD_ORD_4380
     cmp	r1, r0
     bne	.L_skip_10
     b	.L_skip_11
