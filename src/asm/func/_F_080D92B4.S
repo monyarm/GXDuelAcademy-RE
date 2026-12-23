@@ -37,7 +37,7 @@ F_080D92B4:
     movs	r1, #1
     ldrb	r0, [r0, #0]
     and	r1, r0
-    ldr	r0, =text_508
+    ldr	r0, =str_dorothy_do_not_want_it
     cmp	r1, #0
     beq	.L_skip
 .ifdef REGION_JP
@@ -72,7 +72,7 @@ F_080D92B4:
     movs	r1, #1
     ldrb	r0, [r0, #0]
     and	r1, r0
-    ldr	r0, =text_504
+    ldr	r0, =str_dorothy_is_this_okay
     cmp	r1, #0
     beq	.L_skip_3
 .ifdef REGION_JP
@@ -88,7 +88,7 @@ F_080D92B4:
     movs	r1, #1
     ldrb	r0, [r0, #0]
     and	r1, r0
-    ldr	r0, =text_510
+    ldr	r0, =str_dorothy_anything_else
     cmp	r1, #0
     beq	.L_skip_3
 .ifdef REGION_JP

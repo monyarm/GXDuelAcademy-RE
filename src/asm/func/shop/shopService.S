@@ -11,7 +11,7 @@ ShopService:
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r1, =text_512
+    ldr	r1, =str_dorothy_sold_out
     cmp	r0, #0
     beq	.L_skip_2
 .ifdef REGION_JP
@@ -36,7 +36,7 @@ ShopService:
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r1, =text_502
+    ldr	r1, =str_dorothy_anything_catch_your_eye
     cmp	r0, #0
     beq	.L_skip_4
 .ifdef REGION_JP

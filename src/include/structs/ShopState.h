@@ -32,7 +32,7 @@ struct ShopState
     u8 unk_C4_0:1;
     u8 unk_C4_1:7;
     u8 unk_C5[0x13];
-    u8 unk_D8_0:1;
+    u8 sadie:1; /* on Saturdays Sadie is behind the counter, not Dorothy */
     u8 unk_D8_1:4;
     u8 unk_D8_5:1;
     u8 unk_D8_6:1;

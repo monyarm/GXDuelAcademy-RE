@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import asmout, cdata, paths  # noqa: E402
+from gxda import asmout, cdata, paths, textpool  # noqa: E402
 from gxda.events import enums  # noqa: E402
 
 from export_pda_mails import OUT as JSON  # noqa: E402
@@ -23,7 +23,7 @@ def main() -> int:
         ch = chars[m['character']] if isinstance(m['character'], str) else m['character']
         w.hwords16([ch, m['kind']]).words32([m['value']])
         if m['text'] is not None:
-            label = f"text_{m['text']}"
+            label = textpool.label(m['text'])
             w.expr_words([f'(u32){label}'], [label])
         else:
             w.words32([0])

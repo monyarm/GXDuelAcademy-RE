@@ -18,7 +18,7 @@ Bytes in C     : 241468/990528 (24.378%) of the Thumb code
 C literals     : 5 raw address constants in 5 src/c files (want a gba.h name or a symbol)
 Function names : 1553/3811 (40.750%) named, rest F_<ADDR>
 RAM names      : 78/157 (49.682%) named, rest UnkRam_<ADDR>
-Struct fields  : 462/1843 (25.068%) named, rest unk_<off>
+Struct fields  : 463/1843 (25.122%) named, rest unk_<off>
 C arguments    : 1768/2424 (72.937%) named, rest a<N>/arg<N>
 C locals       : 2305/2663 (86.557%) named, rest v<N>/p<N>/temp_/var_
 ```

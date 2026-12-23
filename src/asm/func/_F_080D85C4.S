@@ -74,7 +74,7 @@ F_080D85C4:
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r1, =text_506
+    ldr	r1, =str_dorothy_leaving_without_buying
     cmp	r0, #0
     beq	.L_skip_6
     .ifdef REGION_JP

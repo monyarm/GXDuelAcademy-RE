@@ -21,7 +21,7 @@ s32 F_080D82A4(void) {
             ShopState.step = 8;
             break;
         default:
-            if (ShopState.unk_D8_0) F_080E6E10();
+            if (ShopState.sadie) F_080E6E10();
             return 1;
     }
     return 0;

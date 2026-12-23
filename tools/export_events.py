@@ -18,7 +18,7 @@ from gxda import eventfile, eventids, events, eventtext, jsonc, paths, rom, text
 from gxda.eventfile import Script, Text  # noqa: E402
 
 FIRST_EVENT_TEXT = 1200     # the ids below are UI texts, with owners of their own
-CODE_TEXTS = {4522}         # an event's text that code reads too (text_4522, eventPickGiftCard.S)
+CODE_TEXTS = {4522}         # an event's text that code reads too (str_gave_card_as_present, eventPickGiftCard.S)
 
 
 def _text(i: int, region: str) -> str:

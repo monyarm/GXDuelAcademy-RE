@@ -162,7 +162,7 @@ EventPickGiftCard:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_11
-    ldr	r1, =text_4522
+    ldr	r1, =str_gave_card_as_present
     ldr	r2, =card_name_offsets_jp
     movs	r3, #4
     ldrsh	r0, [r4, r3]
@@ -176,7 +176,7 @@ EventPickGiftCard:
     b	.L_skip_12
     .ltorg
 .L_skip_11:
-    ldr	r1, =text_4522
+    ldr	r1, =str_gave_card_as_present
 .ifdef REGION_JP
     ldr	r2, =card_name_offsets
 .else

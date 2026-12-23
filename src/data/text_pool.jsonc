@@ -1,8 +1,65 @@
-// Text pool (tools/format_text_pool.py): runs of text ids whose strings another
-// generator owns (gxda/textpool.py, runs()): first id -> strings, which take
-// consecutive ids in order.
+// Text pool (tools/format_text_pool.py), by text id.
 {
-  "10": "location_areas",
-  "20": "location_titles",
-  "1501": "duel_replies"
+  // runs of ids whose strings another generator owns (gxda/textpool.py, runs()):
+  // first id -> strings, which take consecutive ids in order
+  "runs": {
+    "10": "location_areas",
+    "20": "location_titles",
+    "1501": "duel_replies"
+  },
+  // the texts code names (the others are only used by their id, label text_<id>); C gets
+  // them from strings/text_pool.h
+  "labels": {
+    "2": "str_points",
+    "55": "str_use_pda",
+    "56": "str_look_at_tutorial",
+    "57": "str_go_to_sleep",
+    "58": "str_can_now_send_mail_to",
+    "60": "str_you_have_mail",
+    "61": "str_do_timed_duel",
+    "65": "str_timed_duel_rules",
+    "66": "str_time_limit_left",
+    "101": "str_month_january",
+    "102": "str_month_february",
+    "103": "str_month_march",
+    "104": "str_month_april",
+    "105": "str_month_may",
+    "106": "str_month_june",
+    "107": "str_month_july",
+    "108": "str_month_august",
+    "109": "str_month_september",
+    "110": "str_month_october",
+    "111": "str_month_november",
+    "112": "str_month_december",
+    "113": "str_schedule_none",
+    "114": "str_schedule_exclamation_mark",
+    "115": "str_schedule_question_mark",
+    "116": "str_schedule_duel",
+    "118": "str_schedule_shop",
+    "119": "str_schedule_lesson",
+    "120": "str_schedule_exam",
+    "121": "str_schedule_allowance",
+    "122": "str_schedule_new_pack",
+    "123": "str_schedule_card_limits_changed",
+    "500": "str_dorothy_welcome",
+    "501": "str_sadie_welcome",
+    "502": "str_dorothy_anything_catch_your_eye",
+    "503": "str_sadie_anything_catch_your_eye",
+    "504": "str_dorothy_is_this_okay",
+    "505": "str_sadie_is_this_okay",
+    "506": "str_dorothy_leaving_without_buying",
+    "507": "str_sadie_leaving_without_buying",
+    "508": "str_dorothy_do_not_want_it",
+    "509": "str_sadie_do_not_want_it",
+    "510": "str_dorothy_anything_else",
+    "511": "str_sadie_anything_else",
+    "512": "str_dorothy_sold_out",
+    "513": "str_sadie_sold_out",
+    "514": "str_dorothy_new_pack",
+    "515": "str_dorothy_thank_you",
+    "516": "str_sadie_thank_you",
+    "517": "str_dorothy_come_again",
+    "518": "str_sadie_come_again",
+    "4522": "str_gave_card_as_present"
+  }
 }

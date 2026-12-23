@@ -93,7 +93,7 @@ F_080A53C0:
     movs	r0, #2
     movs	r1, #2
     bl	InitTextCanvas
-    ldr	r4, =text_2
+    ldr	r4, =str_points
     movs	r0, #1
     movs	r1, #1
     mov	r2, r8

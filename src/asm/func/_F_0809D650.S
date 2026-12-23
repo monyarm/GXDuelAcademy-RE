@@ -158,7 +158,7 @@ F_0809D650:
     add	r0, r0, r3
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r4, =text_66
+    ldr	r4, =str_time_limit_left
     mov	r0, r9
     movs	r1, #60
     bl	Div

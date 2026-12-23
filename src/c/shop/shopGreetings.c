@@ -1,9 +1,9 @@
 #include "global.h"
+#include "strings/text_pool.h"
 #include "structs/MapMenu.h"
 #include "structs/SaveData.h"
 #include "structs/ShopState.h"
 
-extern const char text_500[], text_501[], text_514[];
 s32 GetFourthFriday(u32 year, u32 month);
 void ShopDialogueShow(const char *text, u32, u32);
 
@@ -13,11 +13,11 @@ void ShopDialogueShow(const char *text, u32, u32);
 void ShopGreetings(void) {
     const char *text;
 
-    if (ShopState.unk_D8_0) text = text_501;
+    if (ShopState.sadie) text = str_sadie_welcome;
     else if (IS_NEW_PACK_DAY(0, 10) || IS_NEW_PACK_DAY(0, 11) || IS_NEW_PACK_DAY(1, 1) ||
              IS_NEW_PACK_DAY(1, 2) || IS_NEW_PACK_DAY(1, 3) || IS_NEW_PACK_DAY(1, 4) ||
              IS_NEW_PACK_DAY(1, 5) || IS_NEW_PACK_DAY(1, 6))
-        text = text_514;
-    else text = text_500;
+        text = str_dorothy_new_pack;
+    else text = str_dorothy_welcome;
     ShopDialogueShow(text, 1, 1);
 }

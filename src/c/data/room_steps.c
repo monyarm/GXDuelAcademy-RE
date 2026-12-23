@@ -1,22 +1,6 @@
 #include "global.h"
+#include "strings/text_pool.h"
 #include "game/steps.h"
-
-extern const char text_101[];
-extern const char text_102[];
-extern const char text_103[];
-extern const char text_104[];
-extern const char text_105[];
-extern const char text_106[];
-extern const char text_107[];
-extern const char text_108[];
-extern const char text_109[];
-extern const char text_110[];
-extern const char text_111[];
-extern const char text_112[];
-extern const char text_57[];
-extern const char text_56[];
-extern const char text_55[];
-extern const char text_61[];
 
 u16 RoomUiInit(void);
 u16 RoomScriptExecutor(void);
@@ -71,8 +55,9 @@ u16 F_080A94DC(void);
 
 /* no direct reference */
 const char *const room_interaction_texts[] = {
-    text_101, text_102, text_103, text_104, text_105, text_106,
-    text_107, text_108, text_109, text_110, text_111, text_112,
+    str_month_january,   str_month_february, str_month_march,    str_month_april,
+    str_month_may,       str_month_june,     str_month_july,     str_month_august,
+    str_month_september, str_month_october,  str_month_november, str_month_december,
 };
 
 /* RunRoom */
@@ -99,9 +84,9 @@ const StepFunc shop_visit_steps[] = {
 
 /* the options of the room's menus, room_menu_lengths of each */
 const char *const room_menu_texts[3][4] = {
-    {text_57, text_56, NULL, NULL},
-    {text_55, text_57, text_56, NULL},
-    {text_55, text_57, text_56, text_61},
+    {str_go_to_sleep, str_look_at_tutorial, NULL, NULL},
+    {str_use_pda, str_go_to_sleep, str_look_at_tutorial, NULL},
+    {str_use_pda, str_go_to_sleep, str_look_at_tutorial, str_do_timed_duel},
 };
 
 /* DispatchRoomMenuHandler */

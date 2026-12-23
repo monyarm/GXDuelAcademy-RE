@@ -1,58 +1,44 @@
 #include "global.h"
+#include "strings/text_pool.h"
+#include "structs/SaveData.h"
 
-/* Event records start at SaveData+0x4F04 (8 bytes each); byte +4 of a record holds
-   the event kind in its low nibble.  Return the short label shown for that kind. */
-extern u8 SaveData__u8[] asm("SaveData");
+/* the text of an entry of the schedule, by its kind; NULL for another kind */
+const char *F_080BB7B8(u32 record) {
+    const char *text;
 
-extern u32 text_113;
-extern u32 text_114;
-extern u32 text_115;
-extern u32 text_116;
-extern u32 text_118;
-extern u32 text_119;
-extern u32 text_120;
-extern u32 text_121;
-extern u32 text_122;
-extern u32 text_123;
-
-s32 F_080BB7B8(u32 event_id) {
-    u8(*records)[];
-    s32 text;
-
-    records = &SaveData__u8;
-    switch (((u32)((*records)[(event_id << 3) + 0x4F08] << 28)) >> 28) {
+    switch (SaveData.days[record].kind) {
         case 0:
-            text = &text_113;
+            text = str_schedule_none;
             break;
         case 1:
-            text = &text_114;
+            text = str_schedule_exclamation_mark;
             break;
         case 2:
-            text = &text_115;
+            text = str_schedule_question_mark;
             break;
         case 3:
-            text = &text_116;
+            text = str_schedule_duel;
             break;
         case 4:
-            text = &text_118;
+            text = str_schedule_shop;
             break;
         case 5:
-            text = &text_119;
+            text = str_schedule_lesson;
             break;
         case 6:
-            text = &text_120;
+            text = str_schedule_exam;
             break;
         case 7:
-            text = &text_121;
+            text = str_schedule_allowance;
             break;
         case 8:
-            text = &text_122;
+            text = str_schedule_new_pack;
             break;
         case 9:
-            text = &text_123;
+            text = str_schedule_card_limits_changed;
             break;
         default:
-            text = 0;
+            text = NULL;
     }
     return text;
 }

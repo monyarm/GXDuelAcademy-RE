@@ -80,7 +80,7 @@ F_080899DC:
     bl	DrawText
     add	r7, #12
     movs	r6, #206
-    ldr	r2, =text_2
+    ldr	r2, =str_points
     mov	sl, r2
     movs	r0, #206
     add	r1, r7, #0
@@ -344,7 +344,7 @@ F_080899DC:
     bl	DrawText
     add	r7, #12
     movs	r6, #206
-    ldr	r4, =text_2
+    ldr	r4, =str_points
     movs	r0, #206
     add	r1, r7, #0
     movs	r2, #7
@@ -463,7 +463,7 @@ F_080899DC:
     bl	DrawText
     add	r7, #12
     movs	r6, #206
-    ldr	r4, =text_2
+    ldr	r4, =str_points
     movs	r0, #206
     add	r1, r7, #0
     movs	r2, #7
@@ -598,7 +598,7 @@ F_080899DC:
     bl	DrawText
     add	r7, #12
     movs	r6, #206
-    ldr	r4, =text_2
+    ldr	r4, =str_points
     movs	r0, #206
     add	r1, r7, #0
     movs	r2, #7
@@ -706,7 +706,7 @@ F_080899DC:
     bl	DrawText
     add	r7, #12
     movs	r6, #206
-    ldr	r4, =text_2
+    ldr	r4, =str_points
     movs	r0, #206
     add	r1, r7, #0
     movs	r2, #7
@@ -872,7 +872,7 @@ F_080899DC:
     bl	DrawText
     add	r7, #12
     movs	r6, #206
-    ldr	r4, =text_2
+    ldr	r4, =str_points
     movs	r0, #206
     add	r1, r7, #0
     movs	r2, #7
@@ -990,7 +990,7 @@ F_080899DC:
     bl	DrawText
     add	r7, #12
     movs	r6, #206
-    ldr	r4, =text_2
+    ldr	r4, =str_points
     movs	r0, #206
     add	r1, r7, #0
     movs	r2, #7

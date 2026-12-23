@@ -227,7 +227,7 @@ F_080D7E50:
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r1, =text_517
+    ldr	r1, =str_dorothy_come_again
     cmp	r0, #0
     beq	.L_skip_13
     add	r1, #20
@@ -387,7 +387,7 @@ F_080D7E50:
     add	r0, #216
     ldrb	r0, [r0, #0]
     and	r1, r0
-    ldr	r0, =text_515
+    ldr	r0, =str_dorothy_thank_you
     cmp	r1, #0
     beq	.L_skip_24
     .ifdef REGION_JP
@@ -430,7 +430,7 @@ F_080D7E50:
     movs	r0, #1
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r1, =text_517
+    ldr	r1, =str_dorothy_come_again
     cmp	r0, #0
     beq	.L_skip_26
     add	r1, #20

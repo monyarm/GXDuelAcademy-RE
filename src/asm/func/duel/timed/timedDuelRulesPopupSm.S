@@ -60,7 +60,7 @@ TimedDuelRulesPopupSm:
     lsl	r1, r1, #1
     add	r0, r0, r1
     ldr	r1, [r0, #0]
-    ldr	r0, =text_65
+    ldr	r0, =str_timed_duel_rules
     str	r0, [r1, #64]
     movs	r2, #128
     lsl	r2, r2, #19

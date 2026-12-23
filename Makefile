@@ -783,6 +783,8 @@ STRING_HEADERS := $(patsubst %.S,$(GENERATED_ASM_DIR)/include/strings/%.h,$(notd
                   $(GENERATED_ASM_DIR)/include/strings/debug_strings.h \
                   $(GENERATED_ASM_DIR)/include/strings/duelist_names.h \
                   $(GENERATED_ASM_DIR)/include/strings/str_licensed_by_nintendo.h
+# and the named texts of the text pool, written by its own generator (tools/format_text_pool.py)
+TEXT_POOL_H := $(GENERATED_ASM_DIR)/include/strings/text_pool.h
 # the system strings' offsets are read from system_string.c, so its included fragments come first
 $(STAMP_DIR)/string_headers.stamp: tools/format_string_header.py $(STRING_SOURCES) $(STRING_JSON_SOURCES) $(STAMP_DIR)/format_system_strings.stamp \
                                    $(TYPES_C) $(ROSTER_FILES) $(addprefix $(STAMP_DIR)/,$(addsuffix .stamp,format_calendar format_credits format_demo_duels format_help_texts))
@@ -820,7 +822,7 @@ $(DUELIST_NAMES_C): $(STAMP_DIR)/format_duelist_names.stamp
 CARD_IDS_H := $(GENERATED_ASM_DIR)/include/card_ids.h
 # Pattern-rule prerequisites expand at parse time, before these header lists
 # are defined, so attach them explicitly here (fresh-clone C builds).
-$(C_S_FILES): | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS)
+$(C_S_FILES): | $(TYPES_H) $(ENUM_HEADERS) $(CARD_IDS_H) $(STRING_HEADERS) $(TEXT_POOL_H)
 # the struct headers include them for their enum-typed fields
 $(STAMP_DIR)/struct_offsets.stamp: | $(ENUM_HEADERS) $(CARD_IDS_H)
 $(STAMP_DIR)/format_enums.stamp: tools/format_enums.py tools/gxda/events.py tools/gxda/duels.py tools/gxda/story_decks.py $(DATA_DIR)/duels.json $(STORY_DECKS_YDK) $(CHARACTERS_JSON) $(SHOP_PACKS) $(CARD_JSON) \
@@ -982,11 +984,13 @@ $(STAMP_DIR)/format_events.stamp: tools/format_events.py $(EVENT_DEPS)
 
 # Text pool (gxda/textpool.py): event texts from the .evt files, the id runs of
 # src/data/text_pool.jsonc (location titles, duel replies), the rest from src/data/text_pool.json.
-TEXT_POOL_DEPS := tools/format_text_pool.py tools/export_text_pool.py tools/format_location_titles.py tools/format_characters.py tools/gxda/locations.py tools/gxda/cdata.py $(EVENT_DEPS)
+TEXT_POOL_DEPS := tools/format_text_pool.py tools/format_string_header.py tools/export_text_pool.py tools/format_location_titles.py tools/format_characters.py tools/gxda/locations.py tools/gxda/cdata.py $(EVENT_DEPS)
 $(STAMP_DIR)/format_text_pool.stamp: $(TEXT_POOL_DEPS) $(wildcard $(DATA_DIR)/text_pool.json)
 	@mkdir -p $(STAMP_DIR) $(GENERATED_ASM_DIR)
 	python3 tools/format_text_pool.py
 	@touch $@
+$(TEXT_POOL_H): $(STAMP_DIR)/format_text_pool.stamp
+	@test -f $@ || { rm -f $<; $(MAKE) $(MAKEFLAGS) $<; }
 
 # Songs: lossless MIDI files src/audio/music/<name>.mid (export_sound.py midi),
 # compiled back by tools/format_music.py (gxda/songs.py).

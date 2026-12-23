@@ -67,7 +67,17 @@ def runs(region: str = 'us') -> dict:
         'location_titles': lambda: format_location_titles.title_cdata(region),
         'duel_replies': lambda: format_characters.duel_replies_cdata(characters, region)[0],
     }
-    return {int(first): data[name]() for first, name in jsonc.load_jsonc(REGISTRY).items()}
+    return {int(first): data[name]() for first, name in jsonc.load_jsonc(REGISTRY)['runs'].items()}
+
+
+@functools.cache
+def labels() -> dict:
+    """{id: label} of the texts code names."""
+    return {int(i): name for i, name in jsonc.load_jsonc(REGISTRY)['labels'].items()}
+
+
+def label(tid: int) -> str:
+    return labels().get(tid, f'text_{tid}')
 
 
 def run_ids(region: str = 'us') -> set:
@@ -75,7 +85,7 @@ def run_ids(region: str = 'us') -> set:
 
 
 def pool_cdata(texts: dict, run_data: dict, region: str) -> tuple[cdata.CData, list]:
-    """The strings in id order (labels text_<id>, a run's strings keep theirs) and every id's
+    """The strings in id order (labels as label() gives them, a run's strings keep theirs) and every id's
     offset."""
     pool, offs = cdata.CData().label('EVENT_DATA'), {}
     in_runs = {first + k for first, cd in run_data.items() for k in range(len(cd.label_names()))}
@@ -88,7 +98,7 @@ def pool_cdata(texts: dict, run_data: dict, region: str) -> tuple[cdata.CData, l
                         for k, label in enumerate(run_data[i].label_names()))
         else:
             offs[i] = pool.byte_count()
-            pool.label(f'text_{i}').text(texts[i], region)
+            pool.label(label(i)).text(texts[i], region)
     out = []
     for i in range(max(offs), -1, -1):
         out.append(offs.get(i, out[-1] if out else None))

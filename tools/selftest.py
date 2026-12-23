@@ -147,6 +147,11 @@ class TestTextPool(unittest.TestCase):
         self.assertEqual(pool.label_names(), ['EVENT_DATA', 'text_0', 'text_3', 'text_4', 'area_0', 'area_1', 'text_8'])
         self.assertRaises(AssertionError, textpool.pool_cdata, {6: 'x'}, {5: run}, 'us')
 
+    def test_labels_are_unique(self):
+        labels = list(textpool.labels().values())
+        self.assertEqual(len(labels), len(set(labels)))
+        self.assertEqual(textpool.label(500), 'str_dorothy_welcome')
+
 
 class TestCardText(unittest.TestCase):
     CARDS = [{'name': 'Umi', 'name_jp': '\u6d77', 'description': '<~> and <big_eye>: 1 ATK, {raw DEF}, {quoted Toon} {name Token}',

@@ -36,7 +36,7 @@ EventUnlockMail:
     add	r0, r2, #0
     orr	r0, r6
     strb	r0, [r1, #0]
-    ldr	r4, =text_58
+    ldr	r4, =str_can_now_send_mail_to
     add	r0, r3, #0
     bl	LoadDuelistFullName
     add	r2, r0, #0
