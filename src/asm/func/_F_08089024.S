@@ -35,7 +35,7 @@ F_08089024:
     blt	.L_loop
 .L_skip:
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_18EE_0
+    ldr	r1, =CardListScreen_text_box_shown
     add	r6, r0, r1
     movs	r0, #2
     neg	r0, r0
@@ -128,7 +128,7 @@ F_08089024:
     strb	r0, [r6, #0]
 .L_skip_6:
     ldr	r1, =CardListScreen
-    ldr	r3, =CardListScreen_unk_18EE_0
+    ldr	r3, =CardListScreen_text_box_shown
     add	r1, r1, r3
     movs	r0, #1
     ldrb	r1, [r1, #0]

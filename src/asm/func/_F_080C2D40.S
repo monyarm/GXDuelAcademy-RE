@@ -26,7 +26,7 @@ F_080C2D40:
     movs	r2, #1
     movs	r3, #2
     bl	InitTextCanvasWrap
-    ldr	r0, =UnkRam_0203B710
+    ldr	r0, =PdaRecordScreen
     ldrh	r0, [r0, #2]
     lsl	r0, r0, #21
     lsr	r0, r0, #24

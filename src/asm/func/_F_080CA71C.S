@@ -165,7 +165,7 @@ F_080CA71C:
     movs	r3, #0
     strh	r3, [r7, #8]
     ldr	r5, =SysState
-    ldr	r2, =SysState_unk_20E_0
+    ldr	r2, =SysState_written_exam_correct
     add	r6, r5, r2
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #28
@@ -318,7 +318,7 @@ F_080CA71C:
     strh	r0, [r1, #0]
 .L_skip_2:
     ldr	r2, =SysState
-    ldr	r6, =SysState_unk_20E_0
+    ldr	r6, =SysState_written_exam_correct
     add	r3, r2, r6
     ldrb	r1, [r3, #0]
     lsl	r0, r1, #28

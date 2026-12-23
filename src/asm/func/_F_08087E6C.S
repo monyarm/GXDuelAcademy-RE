@@ -30,7 +30,7 @@ F_08087E6C:
     bls	.L_skip_3
     b	.L_skip_2
 .L_skip_3:
-    ldr	r1, =CardListScreen_unk_18EE_0
+    ldr	r1, =CardListScreen_text_box_shown
     add	r1, r8
     movs	r0, #1
     ldrb	r1, [r1, #0]

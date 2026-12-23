@@ -372,7 +372,7 @@ F_080AC5E8:
 .L_skip_19:
     bl	F_080C47B8
     ldr	r1, =CardListScreen
-    ldr	r0, =CardListScreen_unk_18EE_0
+    ldr	r0, =CardListScreen_text_box_shown
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r2, [r1, #0]
@@ -383,7 +383,7 @@ F_080AC5E8:
 .L_skip_21:
     bl	F_080C4800
     ldr	r1, =CardListScreen
-    ldr	r0, =CardListScreen_unk_18EE_0
+    ldr	r0, =CardListScreen_text_box_shown
     add	r1, r1, r0
     movs	r0, #3
     neg	r0, r0

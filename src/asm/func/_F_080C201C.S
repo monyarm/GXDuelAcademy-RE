@@ -64,7 +64,7 @@ F_080C201C:
     ldrb	r1, [r4, #0]
     and	r0, r1
     strb	r0, [r4, #0]
-    ldr	r2, =UnkRam_0203B710
+    ldr	r2, =PdaRecordScreen
     ldrh	r5, [r5, #14]
     lsl	r0, r5, #22
     lsr	r0, r0, #22

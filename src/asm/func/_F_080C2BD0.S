@@ -40,7 +40,7 @@ F_080C2BD0:
     cmp	r0, #0
     bne	.L_skip_5
     ldr	r2, =table_17F3248
-    ldr	r0, =UnkRam_0203B710
+    ldr	r0, =PdaRecordScreen
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #28
     lsr	r0, r1, #27
@@ -87,7 +87,7 @@ F_080C2BD0:
     add	r1, #35
     cmp	r6, #0
     beq	.L_skip_6
-    ldr	r0, =UnkRam_0203B710
+    ldr	r0, =PdaRecordScreen
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
     lsr	r0, r0, #28

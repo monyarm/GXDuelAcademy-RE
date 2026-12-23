@@ -1,0 +1,20 @@
+#include "global.h"
+#include "structs/StoryDuelRecord.h"
+#include "structs/TextState.h"
+#include "strings/system_string.h"
+#include "game/text.h"
+
+extern const char *const debug_duelists_table[];
+extern const char str_v_s_who[], str_eventid[];
+void F_080E79C0(s32 index) {
+    InitTextCanvas(32, 8);
+    TextState.ascii = 0;
+    TextState.large = 0;
+    SELECT_FONT_GLYPHS();
+    DrawText(0, 1, 5, str_eventid);
+    F_080E08DC(64, 1, 7, debug_story_duels[index].id);
+    DrawText(0, 16, 4, str_v_s_who);
+    DrawText(64, 16, 7, debug_duelists_table[F_080E75A8(index)]);
+    DrawText(0, 32, 7, debug_story_duels[index].title);
+    CopyTextToBg((u8 *)&VRAM + 0x5C00, 9);
+}

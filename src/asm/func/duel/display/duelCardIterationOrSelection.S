@@ -8,7 +8,7 @@ DuelCardIterationOrSelection:
     push	{r5, r6, r7}
     sub	sp, #4
     ldr	r2, =CardListScreen
-    ldr	r1, =CardListScreen_unk_18EE_0
+    ldr	r1, =CardListScreen_text_box_shown
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     lsr	r3, r0, #4

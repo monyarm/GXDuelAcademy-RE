@@ -42,7 +42,7 @@ F_080ACA14:
     movs	r1, #120
     movs	r2, #128
     bl	F_08000C4C
-    ldr	r2, =CardListScreen_unk_18EE_0
+    ldr	r2, =CardListScreen_text_box_shown
     add	r1, r6, r2
     movs	r0, #3
     neg	r0, r0
@@ -53,7 +53,7 @@ F_080ACA14:
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    ldr	r1, =CardListScreen_unk_18EE_0
+    ldr	r1, =CardListScreen_text_box_shown
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     and	r2, r0
@@ -160,7 +160,7 @@ F_080ACA14:
 .L_skip_9:
     bl	F_080C47B8
     ldr	r1, =CardListScreen
-    ldr	r0, =CardListScreen_unk_18EE_0
+    ldr	r0, =CardListScreen_text_box_shown
     add	r1, r1, r0
     movs	r0, #2
     ldrb	r2, [r1, #0]
@@ -171,7 +171,7 @@ F_080ACA14:
 .L_skip_10:
     bl	F_080C4800
     ldr	r1, =CardListScreen
-    ldr	r0, =CardListScreen_unk_18EE_0
+    ldr	r0, =CardListScreen_text_box_shown
     add	r1, r1, r0
     movs	r0, #3
     neg	r0, r0

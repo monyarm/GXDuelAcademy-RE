@@ -66,10 +66,9 @@ struct SysState
     u16 unk_208_10:6;
     u16 unk_20A;
     u16 unk_20C;
-    u16 unk_20E_0:4;
-    u16 unk_20E_4:7;
-    u16 unk_20E_11:5;
-    u8 unk_210_0:4;
+    u16 written_exam_correct:4; /* 10 points each */
+    u16 timed_duel_score:7;
+    u16 practical_exam_grade:9 __attribute__((packed));
     u8 unk_210_4:4;
     u8 unk_211[1];
     u16 unk_212;

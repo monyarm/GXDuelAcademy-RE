@@ -68,7 +68,7 @@ EventRankDormCheck:
     movs	r0, #35
     strh	r0, [r1, #2]
     ldr	r2, =SysState
-    ldr	r0, =SysState_unk_20E_0
+    ldr	r0, =SysState_written_exam_correct
     add	r3, r2, r0
     ldrb	r1, [r3, #0]
     lsl	r0, r1, #28
@@ -126,7 +126,7 @@ EventRankDormCheck:
     lsl	r0, r0, #26
     lsr	r5, r0, #28
     ldr	r2, =SysState
-    ldr	r0, =SysState_unk_20E_0
+    ldr	r0, =SysState_written_exam_correct
     add	r3, r2, r0
     ldrb	r1, [r3, #0]
     lsl	r0, r1, #28

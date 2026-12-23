@@ -2,7 +2,7 @@
 .thumb
 F_080C21EC:
     push	{r4, lr}
-    ldr	r4, =UnkRam_0203B710
+    ldr	r4, =PdaRecordScreen
     ldrh	r1, [r4, #8]
     add	r2, r1, #0
     add	r2, #14

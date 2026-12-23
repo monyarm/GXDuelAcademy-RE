@@ -365,7 +365,7 @@ F_0808919C:
     add	r2, sp, #4
     bl	ShowTextBoxFitted
     ldr	r1, =CardListScreen
-    ldr	r2, =CardListScreen_unk_18EE_0
+    ldr	r2, =CardListScreen_text_box_shown
     add	r1, r1, r2
     movs	r0, #1
     ldrb	r2, [r1, #0]

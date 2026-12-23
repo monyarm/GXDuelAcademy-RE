@@ -116,7 +116,7 @@ F_080B1DE8:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_4
-    ldr	r4, =CardListScreen_unk_18EE_0
+    ldr	r4, =CardListScreen_text_box_shown
     add	r1, r6, r4
     movs	r0, #9
     neg	r0, r0

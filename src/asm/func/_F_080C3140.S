@@ -7,7 +7,7 @@ F_080C3140:
     push	{r6, r7}
     movs	r0, #0
     mov	r8, r0
-    ldr	r6, =UnkRam_0203B710
+    ldr	r6, =PdaRecordScreen
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #28
     lsr	r0, r0, #28
@@ -114,7 +114,7 @@ F_080C3140:
     movs	r0, #128
     ldrh	r1, [r1, #0]
     and	r0, r1
-    ldr	r6, =UnkRam_0203B710
+    ldr	r6, =PdaRecordScreen
     cmp	r0, #0
     beq	.L_skip_11
     ldrb	r2, [r6, #0]
@@ -501,7 +501,7 @@ F_080C3140:
     and	r0, r1
     strh	r0, [r2, #0]
 .L_skip_30:
-    ldr	r0, =UnkRam_0203B710
+    ldr	r0, =PdaRecordScreen
     ldr	r4, [r0, #0]
     lsl	r4, r4, #13
     lsr	r0, r4, #24
@@ -531,7 +531,7 @@ F_080C3140:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_31
-    ldr	r3, =UnkRam_0203B710
+    ldr	r3, =PdaRecordScreen
     ldr	r2, [r3, #0]
     lsl	r1, r2, #13
     lsr	r0, r1, #24
@@ -566,7 +566,7 @@ F_080C3140:
     and	r0, r1
     strh	r0, [r2, #0]
 .L_skip_33:
-    ldr	r0, =UnkRam_0203B710
+    ldr	r0, =PdaRecordScreen
     ldr	r4, [r0, #0]
     lsl	r4, r4, #13
     lsr	r0, r4, #24
@@ -626,7 +626,7 @@ F_080C3140:
     ldr	r0, =0x0000DFFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =UnkRam_0203B710
+    ldr	r0, =PdaRecordScreen
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
     lsr	r0, r0, #28

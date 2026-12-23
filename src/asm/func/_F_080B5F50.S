@@ -38,7 +38,7 @@ F_080B5F50:
     orr	r2, r0
     add	r1, r2, #0
     and	r1, r4
-    ldr	r7, =CardListScreen_unk_18EE_0
+    ldr	r7, =CardListScreen_text_box_shown
     add	r4, r3, r7
     lsl	r1, r1, #4
     movs	r0, #15
@@ -94,7 +94,7 @@ F_080B5F50:
     b	.L_skip_5
 .L_skip_2:
     ldr	r1, =CardListScreen
-    ldr	r4, =CardListScreen_unk_18EE_0
+    ldr	r4, =CardListScreen_text_box_shown
     add	r1, r1, r4
     movs	r0, #8
     ldrb	r7, [r1, #0]

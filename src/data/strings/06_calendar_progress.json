@@ -735,6 +735,9 @@
    "glyphs_jp": "全効果モンスターカード"
   },
   {
+   "label": "str_written_exam_record"
+  },
+  {
    "asciz": "Written Exam",
    "glyphs_jp": "筆記試験達成率"
   },

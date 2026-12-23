@@ -125,7 +125,7 @@ EventWrittenExam:
     lsl	r1, r1, #1
     add	r0, r2, r1
     ldr	r0, [r0, #0]
-    ldr	r3, =SysState_unk_20E_0
+    ldr	r3, =SysState_written_exam_correct
     add	r2, r2, r3
     movs	r1, #15
     ldrb	r0, [r0, #22]

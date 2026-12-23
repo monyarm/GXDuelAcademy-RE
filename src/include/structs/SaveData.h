@@ -14,15 +14,17 @@ struct SaveCharacter
 };
 
 /* A card's record (card number - 1). Card 1's first two bytes double as the game options
-   (SAVE_OPTIONS below): unk_0 there holds the option bits. */
+   (SAVE_OPTIONS below): the first two bytes there hold the option bits. */
 struct SaveCard
 {
-    u8 unk_0_0:3;
+    u8 language:3;
     u8 unk_0_3:2;
     u8 unk_0_5:1;
     u8 unk_0_6:1;
     u8 unk_0_7:1;
-    u8 unk_1;
+    u8 unk_1_0:1;
+    u8 unk_1_1:5;
+    u8 unk_1_6:2;
     u8 unk_2[2];
     u16 unk_4_0:3;
     u16 count:13; /* copies owned (GetCardCollectionCount) */
@@ -78,9 +80,12 @@ extern struct SaveData SaveData;
 #define DUEL_POINTS_MAX 99999999
 
 #define SAVE_OPTIONS            (SaveData.cards[0])
+#define SAVE_LANGUAGE           (SAVE_OPTIONS.language) /* 0 Japanese, 1 English (SetLanguage) */
 #define SAVE_OPTION_0_3         (SAVE_OPTIONS.unk_0_3) /* 0..3, passed + 1 to the fade functions (animation speed?) */
 #define SAVE_CONFIRM_ACTIVATION (SAVE_OPTIONS.unk_0_5) /* ask before activating Quick-Play Spells and Traps */
 #define SAVE_OPTION_0_6         (SAVE_OPTIONS.unk_0_6)
 #define SAVE_SHOW_CUT_INS       (SAVE_OPTIONS.unk_0_7) /* the duelists' cut-ins in a duel (RunCutInScreen) */
+#define SAVE_JAPANESE_NAMES     (SAVE_OPTIONS.unk_1_0) /* on a Japanese ROM, the card names in Japanese */
+#define SAVE_DECK               (SAVE_OPTIONS.unk_1_1) /* the deck in use (the highlighted row of the deck list) */
 
 #endif

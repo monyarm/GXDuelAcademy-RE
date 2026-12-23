@@ -8,10 +8,11 @@ struct CardListScreen
 {
     u16 bg_maps[3][32][32]; /* three 32x32 BG screen maps (u16 cells); the code writes single cells */
     u32 unk_1800;
-    u32 unk_1804_0:2;
+    u8 unk_1804_0:1;
+    u8 unk_1804_1:1;
     u32 unk_1804_2:16;
     u32 unk_1804_18:14;
-    u32 unk_1808_0:1;
+    u8 unk_1808_0:1;
     u32 unk_1808_1:4;
     u32 unk_1808_5:1;
     u32 unk_1808_6:12;
@@ -42,7 +43,8 @@ struct CardListScreen
     u8 unk_1824[0x94];
     u32 unk_18B8;
     u8 unk_18BC[0x1C];
-    u16 unk_18D8_0:7;
+    u16 unk_18D8_0:1;
+    u16 unk_18D8_1:6;
     u16 unk_18D8_7:9;
     u8 unk_18DA;
     u8 unk_18DB;
@@ -65,7 +67,8 @@ struct CardListScreen
     u8 unk_18EA_4:4;
     u8 unk_18EB[1];
     u16 unk_18EC;
-    u16 unk_18EE_0:4;
+    u16 text_box_shown:1;
+    u16 unk_18EE_1:3;
     u16 unk_18EE_4:12;
     u8 unk_18F0_0:2;
     u8 unk_18F0_2:6;

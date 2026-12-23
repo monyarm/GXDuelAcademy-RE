@@ -1,0 +1,29 @@
+#include "global.h"
+#include "structs/TextState.h"
+#include "game/gfx.h"
+#include "game/text.h"
+#include "rooms.h"
+#include "characters.h"
+#include "structs/SaveData.h"
+#include "structs/SysState.h"
+extern const u32 *const location_banner_set;
+extern const u32 *const b1 asm("location_banner_set + 4");
+extern const u32 *const b2 asm("location_banner_set + 8");
+extern const char location_title_zane[];
+const char *LoadPlaceName(u32 room);
+void F_0809CD50(void) {
+    const char *name = LoadPlaceName(SaveData.room);
+    s32 x;
+    if (SysState.unk_212 == 0x293 && SaveData.room == 11) name = location_title_zane;
+    LoadDataInWordChuncks((u8 *)&VRAM + 0xA480, location_banner_set + 1, *location_banner_set);
+    LoadDataInWordChuncks((u8 *)&VRAM + 0xE000, b2 + 1, *b2);
+    CopyData((u8 *)&PLTT + 0x1A0, b1, 32);
+    if (name) {
+        InitTextCanvas(24, 2);
+        SET_TEXT_FONT(1, 1, 0);
+        x = 96 - (MeasureText(0, 0, 0x101, name) & 0xFFFF) / 2;
+        DrawText(x, 2, 0x210F, name);
+        DrawText(x, 2, 0x102, name);
+        DrawTextOnObj((u8 *)&VRAM + 0xA4E0, 0);
+    }
+}

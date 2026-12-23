@@ -23,7 +23,7 @@ F_080C26B0:
     bl	__udivsi3
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    ldr	r6, =UnkRam_0203B710
+    ldr	r6, =PdaRecordScreen
     ldrh	r1, [r6, #6]
     lsr	r0, r1, #1
     cmp	r4, r0

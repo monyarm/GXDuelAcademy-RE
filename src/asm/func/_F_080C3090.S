@@ -17,7 +17,7 @@ F_080C3090:
     beq	.L_skip_5
     b	.L_skip_4
 .L_skip_3:
-    ldr	r4, =UnkRam_0203B710
+    ldr	r4, =PdaRecordScreen
     add	r0, r4, #0
     movs	r1, #12
     bl	FastClearMemory
@@ -43,7 +43,7 @@ F_080C3090:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =UnkRam_0203B710
+    ldr	r0, =PdaRecordScreen
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
     lsr	r0, r0, #28

@@ -4,7 +4,7 @@
 /* what the card list screen is opened for (InitEffectDialogue); fields unk_<offset>[_<bit>] until named */
 struct CardListParams
 {
-    u32 unk_0_0:1;
+    u8 unk_0_0:1;
     u32 chosen_count:10;   /* cards chosen so far, in DuelState.chosen */
     u32 required_count:10; /* how many InitEffectDialogue asks for */
     u32 unk_0_21:11;

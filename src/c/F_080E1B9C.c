@@ -28,7 +28,7 @@ void F_080E1B9C(void) {
         } while (v1 >= 0);
 #ifdef REGION_JP
     }
-    if (SaveData.cards[0].unk_0_0 > 1) {
+    if (SaveData.cards[0].language > 1) {
         if ((((u32)((u16 *)(&rom_game_code))[1]) >> 8) == 74) {
             F_080E14A4(0);
         } else {

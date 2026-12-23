@@ -420,6 +420,9 @@
    "glyphs_jp": "メインメニュー"
   },
   {
+   "label": "str_complete"
+  },
+  {
    "asciz": "Complete:",
    "glyphs_jp": "カード収集率"
   },

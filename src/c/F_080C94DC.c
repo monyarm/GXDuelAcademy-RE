@@ -1,0 +1,19 @@
+#include "global.h"
+#include "structs/TextState.h"
+#include "strings/system_string.h"
+#include "game/text.h"
+
+void F_080C94DC(void) {
+    char text[512];
+    s32 i;
+    TextState.pixels_4bpp = 1;
+    for (i = 0; i <= 4; i++) {
+        TextState.large = 1;
+        InitTextCanvas(32, 2);
+        F_080E2048(text, str_timed_duel_level_6_d_7, i + 1, 0, 1);
+        DrawText(24, 3, 15, text);
+        DrawText(24, 2, 1, text);
+        CopyTextToBg((u8 *)&VRAM + 0x4B40 + i * 0x800, 0);
+    }
+    TextState.pixels_4bpp = 0;
+}

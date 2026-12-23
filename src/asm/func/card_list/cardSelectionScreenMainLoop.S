@@ -15,7 +15,7 @@ CardSelectionScreenMainLoop:
     .ltorg
 .L_skip:
     ldr	r5, =CardListScreen
-    ldr	r0, =CardListScreen_unk_18EE_0
+    ldr	r0, =CardListScreen_text_box_shown
     add	r1, r5, r0
     movs	r0, #1
     ldrb	r1, [r1, #0]

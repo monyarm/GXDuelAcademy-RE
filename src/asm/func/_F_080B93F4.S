@@ -105,7 +105,7 @@ F_080B93F4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r3, =CardListScreen_unk_18EE_0
+    ldr	r3, =CardListScreen_text_box_shown
     add	r1, r4, r3
     movs	r0, #1
     ldrb	r1, [r1, #0]

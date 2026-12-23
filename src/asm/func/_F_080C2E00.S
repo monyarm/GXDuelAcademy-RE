@@ -9,7 +9,7 @@ F_080C2E00:
     lsl	r1, r1, #16
     lsr	r7, r1, #16
     ldr	r1, =table_17F322C
-    ldr	r0, =UnkRam_0203B710
+    ldr	r0, =PdaRecordScreen
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
     lsr	r0, r0, #26

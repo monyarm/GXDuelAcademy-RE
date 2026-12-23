@@ -71,14 +71,14 @@ F_080CE474:
     movs	r1, #1
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r0, =SysState_unk_20E_0
+    ldr	r0, =SysState_written_exam_correct
     add	r2, r2, r0
     movs	r0, #16
     neg	r0, r0
     ldrb	r1, [r2, #0]
     and	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =~SysState_unk_20E_4_MASK
+    ldr	r0, =~SysState_timed_duel_score_MASK
     ldrh	r1, [r2, #0]
     and	r0, r1
     strh	r0, [r2, #0]

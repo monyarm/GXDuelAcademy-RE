@@ -139,7 +139,7 @@ DuelUiWithCardDisplay:
     ldr	r0, =0x0000FDFF
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r2, =CardListScreen_unk_18EE_0
+    ldr	r2, =CardListScreen_text_box_shown
     add	r4, r5, r2
     movs	r0, #8
     ldrb	r3, [r4, #0]

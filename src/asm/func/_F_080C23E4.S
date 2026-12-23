@@ -46,7 +46,7 @@ F_080C23E4:
 .L_skip_6:
     b	.L_skip_4
 .L_skip_3:
-    ldr	r0, =UnkRam_0203B710
+    ldr	r0, =PdaRecordScreen
     movs	r1, #12
     bl	FastClearMemory
     cmp	r7, #3

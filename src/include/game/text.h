@@ -17,7 +17,7 @@ void InitTextCanvasClip(s32 width, s32 height, u16 clip, s32 line_gap);
 void InitTextCanvas8bpp(s32 width, s32 height);
 /* half-width letters, for every language but Japanese (JP: from the save, as it holds the English texts too) */
 #ifdef REGION_JP
-#define USES_ASCII_FONT() (SAVE_OPTIONS.unk_0_0 != 0)
+#define USES_ASCII_FONT() (SAVE_LANGUAGE != 0)
 #else
 #define USES_ASCII_FONT() (!IS_JAPANESE_ROM())
 #endif
@@ -42,5 +42,22 @@ void DrawTextOnBg(void *tiles, u16 background);
 void CopyTextToObj(void *tiles, u16 background);
 void DrawTextOnObj(void *tiles, u16 background);
 s32 GetTextWidth(const void *text);
+/* draws the text centred on x; with a shadow, `color` is the shadow's and `color2` the text's */
+void F_080C4898(u16 shadowed, u16 x, u16 y, const char *text, u16 color, u16 color2);
+
+extern const u32 card_name_offsets_lookup[];
+extern const u32 card_name_offsets_jp[];
+extern const char card_names[];
+extern const char card_names_jp[];
+
+static inline const char *EnglishCardName(u32 card) {
+    return card_names + card_name_offsets_lookup[card];
+}
+
+/* a card's name in the language of the options */
+static inline const char *CardName(u32 card) {
+    if (IS_JAPANESE_ROM() && SAVE_JAPANESE_NAMES) return card_names_jp + card_name_offsets_jp[card];
+    return card_names + card_name_offsets_lookup[card];
+}
 
 #endif
