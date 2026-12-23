@@ -1,8 +1,6 @@
 #include "global.h"
 #include "game/bg.h"
-#include "game/gfx.h"
-#include "structs/SaveData.h"
-#include "structs/TextState.h"
+#include "game/text.h"
 
 void InitTextCanvas(s32 width, s32 height) {
     TextState.width = width;
@@ -22,10 +20,6 @@ void InitTextCanvas(s32 width, s32 height) {
             row += width * 64;
         }
     }
-#ifdef REGION_JP
-    TextState.ascii = SaveData.cards[0].unk_0_0 != 0;
-#else
-    TextState.ascii = !IS_JAPANESE_ROM();
-#endif
+    TextState.ascii = USES_ASCII_FONT();
     SELECT_FONT_GLYPHS();
 }

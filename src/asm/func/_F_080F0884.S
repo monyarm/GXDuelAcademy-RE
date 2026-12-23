@@ -18,7 +18,7 @@ F_080F0884:
     bne	.L_return
     add	r0, r2, #0
     bl	UpdateTracks
-    ldr	r4, =UnkRam_0300100C
+    ldr	r4, =MixedSamples
     movs	r0, #66
     add	r0, r0, r4
     mov	r8, r0

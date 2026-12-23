@@ -131,7 +131,7 @@ F_080C0D10:
     add	r0, r6, #0
     bl	FastClearMemory
     bl	F_080BF8FC
-    ldr	r3, =CardListScreen_unk_1810
+    ldr	r3, =CardListScreen_draw_entry
     add	r1, r6, r3
     ldr	r0, =F_080C10B0 + 0x255
     str	r0, [r1, #0]

@@ -17,7 +17,7 @@ void CpuSet(const void *src, void *dst, u32 ctrl);
 s32 Div(s32 num, s32 den);
 
 /* swi 0x06, returning the remainder (r1).  Its inner labels F_080F2206/F_080F2208 are
-   branched to by _F_080F1D38. */
+   branched to by ScaleSampleRate. */
 s32 Mod(s32 num, s32 den);
 
 /* swi 0x0D (GetBiosChecksum), then (checksum - 0xBAAE187F) & 1: 0 on a GBA BIOS

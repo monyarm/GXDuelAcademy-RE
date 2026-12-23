@@ -32,7 +32,7 @@ F_080B01AC:
     movs	r1, #2
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r0, =CardListScreen_unk_1810
+    ldr	r0, =CardListScreen_draw_entry
     add	r1, r4, r0
     ldr	r0, =F_080AD53C + 0xA9
 .L_loop:

@@ -1,6 +1,7 @@
 #include "global.h"
+#include "structs/Mixer.h"
 
-void F_080EF234(s32 a0, s32 a1, u32 a2) {
+void F_080EF234(s32 a0, s32 a1, s8 *echo_buffer) {
     F_080EF164();
-    F_080F1B80(a2);
+    InitTwoEchoUnits(echo_buffer);
 }

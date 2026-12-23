@@ -4,7 +4,7 @@
 /* One card-list entry (CardListHalf.unk_0); fields unk_<offset>[_<bit>] until named */
 struct CardListEntry
 {
-    u32 unk_0_0:11;
+    u32 card:11;    /* enum CardId */
     u32 location:8; /* card-location byte (GetCardListLocation) */
     u32 unk_0_19:2;
     u32 count:11; /* CostRemoveSpellCounters: the counters to take from this card */
@@ -33,7 +33,8 @@ struct CardListData
 {
     struct CardListHalf unk_0[2];
     u32 unk_E188_0:11;
-    u32 unk_E188_11:8;
+    u8 unk_E188_11:4;
+    u32 unk_E188_15:4; /* which of the two lists is shown */
     u32 unk_E188_19:13;
     u16 unk_E18C;
     u8 unk_E18E[2];

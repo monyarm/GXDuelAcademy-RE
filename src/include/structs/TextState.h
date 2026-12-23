@@ -30,7 +30,7 @@ struct TextState
     u16 unk_26;
     u16 unk_28;
     u16 unk_2A;
-    u8 unk_2C_0:1;
+    u8 pixels_4bpp:1; /* the canvas holds 4-bit tiles, in the first half of each 64 bytes */
     u8 unk_2C_1:7;
     u8 unk_2D[2];
     u8 unk_2F;

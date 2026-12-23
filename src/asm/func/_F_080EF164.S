@@ -18,9 +18,9 @@ F_080EF164:
     mov	r1, ip
     strh	r1, [r0, #0]
     add	r0, #56
-    ldr	r2, =UnkRam_0300100C
+    ldr	r2, =MixedSamples
     str	r2, [r0, #0]
-    ldr	r5, =UnkRam_03001008
+    ldr	r5, =MixerDmaDummy
     str	r5, [r0, #4]
     ldr	r4, =0x84400004
     str	r4, [r0, #8]
@@ -45,7 +45,7 @@ F_080EF164:
     str	r1, [r0, #0]
     cmp	r6, #0
     beq	.L_skip
-    ldr	r0, =UnkRam_030006C8
+    ldr	r0, =MixerCode
     str	r0, [r6, #0]
 .L_skip:
     ldr	r0, =SoundDriver
@@ -53,9 +53,9 @@ F_080EF164:
     add	r0, r0, r2
     mov	r3, ip
     strb	r3, [r0, #0]
-    ldr	r0, =UnkRam_03001090
+    ldr	r0, =EchoVoices
     str	r1, [r0, #0]
-    ldr	r0, =UnkRam_03001054
+    ldr	r0, =EchoUnits
     movs	r1, #0
     movs	r3, #127
     movs	r2, #2

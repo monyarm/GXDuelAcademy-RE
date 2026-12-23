@@ -3,6 +3,8 @@
 
 #include "structs/TextBox.h"
 
+#define TEXT_BOX_SIZE(width, height) ((width) | (height) << 16)
+
 /* sizes: the width in the low half, the height in the high one, in tiles */
 void InitTextBox(struct TextBox *box, void *canvas, u32 tile, u32 palette, u32 flags);
 void ShowTextBox(u32 size, u32 style, const void *text);

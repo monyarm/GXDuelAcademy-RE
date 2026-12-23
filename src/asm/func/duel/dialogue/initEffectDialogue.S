@@ -101,7 +101,7 @@ InitEffectDialogue:
     orr	r1, r0
     strb	r1, [r3, #0]
     ldr	r4, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1810
+    ldr	r0, =CardListScreen_draw_entry
     add	r1, r4, r0
     ldr	r0, =F_08085444+1
     str	r0, [r1, #0]

@@ -1,0 +1,72 @@
+#ifndef MIXER_H
+#define MIXER_H
+
+/* a PCM voice of the software mixer (audio/mixSound.S) */
+enum MixerVoiceFlag
+{
+    MIXER_VOICE_REVERSE = 1 << 1,
+    MIXER_VOICE_PACKED = 1 << 2, /* the data are indexes into a table of deltas, runs and escapes */
+    MIXER_VOICE_LOOP = 1 << 6,
+    MIXER_VOICE_PLAYING = 1 << 7
+};
+
+struct MixerVoice
+{
+    const s8 *data;
+    s32 left; /* bytes until the end or the loop */
+    u16 step; /* of the phase per output sample; 4096: one byte */
+    u16 phase;
+    u16 sample; /* bit 15: of the direct bank, else of the archive */
+    u8 flags;   /* enum MixerVoiceFlag */
+    u8 unk_F;
+    u8 volume_right; /* 128: full */
+    u8 volume_left;
+    s8 packed_value;
+    s8 packed_repeat;
+    const s8 *start;
+}; /* size 0x18 */
+
+#define MIXER_VOICE_COUNT 12
+
+/* plays what was mixed again later; the voices of EchoUnits[n] are the bit pairs of EchoVoices holding n + 1 */
+struct EchoUnit
+{
+    s8 *buffer; /* 256 blocks of 16 (left, right) samples; NULL: unit not in use */
+    u32 unk_4;
+    u8 delay;      /* blocks, for the rate of the mixer */
+    u8 base_delay; /* for the highest rate */
+    u8 position;   /* the block played now */
+    u8 volume;     /* of the repeats; the voice itself is not changed */
+    union
+    {
+        u32 all;
+        struct
+        {
+            s32 voices:30; /* 2 bits per voice, the first voice highest */
+            u32 on:2;
+        } bits;
+    } voices;
+    u8 next_volume;
+    u8 next_delay;
+    u8 unk_12[2];
+}; /* size 0x14 */
+
+#define ECHO_BLOCK_SIZE  32
+#define ECHO_BUFFER_SIZE (256 * ECHO_BLOCK_SIZE)
+
+extern struct MixerVoice MixerVoices[MIXER_VOICE_COUNT];
+extern struct EchoUnit EchoUnits[3];
+extern u8 MixedSamples[2][32]; /* right (FIFO A), left (FIFO B) */
+extern u8 MixerCode[];         /* MixSound runs here, in IWRAM */
+
+void MixSound(void);
+void InitMixer(void);
+void SetMixerRate(u32 rate);
+void ClearEchoBuffer(s32 index);
+void InitTwoEchoUnits(s8 *buffer);
+void InitEchoUnit(s8 *buffer);
+void SetEchoVolume(s32 index, s32 volume, s32 now);
+void SetEchoDelay(s32 index, s32 delay, s32 now);
+void SetVoiceEcho(s32 index, s32 voice, s32 on);
+
+#endif

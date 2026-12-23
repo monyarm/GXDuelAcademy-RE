@@ -131,7 +131,7 @@ UpdateTracks:
     bl	.L_SoundMixerWriteRegisters
     .ltorg
 .L_skip_7:
-    ldr	r3, =UnkRam_03001054
+    ldr	r3, =EchoUnits
     ldr	r0, =0x00000382
     add	r0, r9
     ldrh	r0, [r0, #0]
@@ -220,7 +220,7 @@ UpdateTracks:
     bge	.L_skip_15
     mov	r0, sl
     str	r3, [sp, #216]
-    bl	F_080F1B00
+    bl	ClearEchoBuffer
     ldr	r3, [sp, #216]
 .L_skip_15:
     ldrb	r4, [r6, #9]
@@ -236,7 +236,7 @@ UpdateTracks:
     add	r1, r4, #0
     movs	r2, #0
     str	r3, [sp, #216]
-    bl	F_080F1C70
+    bl	SetEchoDelay
     ldr	r3, [sp, #216]
 .L_skip_16:
     add	r7, #20
@@ -246,7 +246,7 @@ UpdateTracks:
     mov	r1, sl
     cmp	r1, #1
     ble	.L_loop_2
-    ldr	r3, =UnkRam_03001054
+    ldr	r3, =EchoUnits
     ldr	r2, [r3, #4]
     ldr	r1, [r3, #24]
     bic	r2, r1
@@ -258,7 +258,7 @@ UpdateTracks:
     lsl	r0, r0, #23
     orr	r2, r0
 .L_skip_18:
-    ldr	r0, =UnkRam_03001090
+    ldr	r0, =EchoVoices
     lsl	r1, r1, #1
     orr	r1, r2
     str	r1, [r0, #0]
@@ -309,11 +309,11 @@ UpdateTracks:
     movs	r0, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080F1BD4
+    bl	SetEchoVolume
     movs	r0, #1
     movs	r1, #0
     movs	r2, #0
-    bl	F_080F1BD4
+    bl	SetEchoVolume
     ldr	r1, =0xFFFFBF7E
     add	r0, r1, #0
     and	r4, r0
@@ -360,19 +360,19 @@ UpdateTracks:
     movs	r0, #0
     add	r1, r4, #0
     movs	r2, #0
-    bl	F_080F1C14
+    bl	SetVoiceEcho
     movs	r0, #1
     add	r1, r4, #0
     movs	r2, #0
-    bl	F_080F1C14
+    bl	SetVoiceEcho
     movs	r0, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080F1BD4
+    bl	SetEchoVolume
     movs	r0, #1
     movs	r1, #0
     movs	r2, #0
-    bl	F_080F1BD4
+    bl	SetEchoVolume
 .L_loop_6:
     ldr	r0, =0x0000039F
     add	r0, r9
@@ -603,18 +603,18 @@ UpdateTracks:
     add	r1, r4, #0
     movs	r2, #0
     str	r3, [sp, #216]
-    bl	F_080F1C14
+    bl	SetVoiceEcho
     movs	r0, #1
     add	r1, r4, #0
     movs	r2, #0
-    bl	F_080F1C14
+    bl	SetVoiceEcho
     b	.L_skip_43
 .L_skip_42:
     add	r0, r5, #0
     add	r1, r4, #0
     movs	r2, #1
     str	r3, [sp, #216]
-    bl	F_080F1C14
+    bl	SetVoiceEcho
 .L_skip_43:
     ldr	r3, [sp, #216]
 .L_skip_41:
@@ -634,7 +634,7 @@ UpdateTracks:
 .L_skip_46:
     movs	r2, #1
     str	r3, [sp, #216]
-    bl	F_080F1C70
+    bl	SetEchoDelay
     ldr	r3, [sp, #216]
     b	.L_skip_39
 .L_skip_44:
@@ -654,7 +654,7 @@ UpdateTracks:
 .L_skip_49:
     movs	r2, #0
     str	r3, [sp, #216]
-    bl	F_080F1BD4
+    bl	SetEchoVolume
     ldr	r3, [sp, #216]
     b	.L_skip_39
 .L_skip_47:
@@ -1690,7 +1690,7 @@ UpdateTracks:
     ldrh	r0, [r5, #36]
     strh	r0, [r1, #0]
 .L_skip_127:
-    ldr	r4, =UnkRam_03000FF0
+    ldr	r4, =MixerVoices + 11 * MIXER_VOICE_SIZE
     movs	r7, #11
     mov	sl, r7
     movs	r0, #180
@@ -1765,7 +1765,7 @@ UpdateTracks:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     ldr	r0, [r0, #0]
-    bl	F_080F1D38
+    bl	ScaleSampleRate
     mov	r2, r8
     movs	r3, #0
     ldrsh	r1, [r2, r3]

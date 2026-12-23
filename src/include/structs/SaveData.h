@@ -75,6 +75,8 @@ extern struct SaveData SaveData;
 
 /* The options live in card 1's record (bytes +0 and +1 of the save data); old_agbcc has no
    anonymous unions, so they are reached through these. */
+#define DUEL_POINTS_MAX 99999999
+
 #define SAVE_OPTIONS            (SaveData.cards[0])
 #define SAVE_OPTION_0_3         (SAVE_OPTIONS.unk_0_3) /* 0..3, passed + 1 to the fade functions (animation speed?) */
 #define SAVE_CONFIRM_ACTIVATION (SAVE_OPTIONS.unk_0_5) /* ask before activating Quick-Play Spells and Traps */

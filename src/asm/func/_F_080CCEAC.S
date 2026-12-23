@@ -1,5 +1,7 @@
 .file "_F_080CCEAC.S"
 .thumb
+.thumb_func
+.type F_080CCEAC, %function
 F_080CCEAC:
     push	{r4, r5, lr}
     ldr	r1, =D_097F3554

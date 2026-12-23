@@ -225,16 +225,16 @@
 .equ UnkRam_0300068C, 0x0300068C
 .equ UnkRam_030006A2, 0x030006A2
 .equ UnkRam_030006A6, 0x030006A6
-.equ UnkRam_030006C8, 0x030006C8
+.equ MixerCode, 0x030006C8    @ MixSound runs here
 .equ UnkRam_03000D6C, 0x03000D6C
 .equ UnkRam_03000E0C, 0x03000E0C
 .equ UnkRam_03000E84, 0x03000E84
-.equ UnkRam_03000EE8, 0x03000EE8
-.equ UnkRam_03000FF0, 0x03000FF0
-.equ UnkRam_03001008, 0x03001008
-.equ UnkRam_0300100C, 0x0300100C
-.equ UnkRam_03001054, 0x03001054
-.equ UnkRam_03001090, 0x03001090
+.equ MixerVoices, 0x03000EE8    @ 12 struct MixerVoice
+.equ MIXER_VOICE_SIZE, 0x18
+.equ MixerDmaDummy, 0x03001008    @ a short DMA to it stops a FIFO channel
+.equ MixedSamples, 0x0300100C    @ 2 x 32 bytes, right (FIFO A) and left (FIFO B); half filled per interrupt
+.equ EchoUnits, 0x03001054    @ 3 struct EchoUnit
+.equ EchoVoices, 0x03001090    @ 2 bits per mixer voice: 0 dry, n: EchoUnits[n - 1]
 .equ UnkRam_03001800, 0x03001800
 .equ UnkRam_03001808, 0x03001808
 .equ UnkRam_03001828, 0x03001828

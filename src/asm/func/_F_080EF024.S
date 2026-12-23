@@ -8,9 +8,9 @@ F_080EF024:
     and	r0, r1
     strh	r0, [r2, #0]
     ldr	r0, =REG_DMA1SAD
-    ldr	r2, =UnkRam_0300100C
+    ldr	r2, =MixedSamples
     str	r2, [r0, #0]
-    ldr	r5, =UnkRam_03001008
+    ldr	r5, =MixerDmaDummy
     str	r5, [r0, #4]
     ldr	r4, =0x84400004
     str	r4, [r0, #8]
@@ -78,7 +78,7 @@ F_080EF024:
     cmp	r1, #0
     bne	.L_loop
     ldr	r1, =REG_DMA1SAD
-    ldr	r2, =UnkRam_0300100C
+    ldr	r2, =MixedSamples
     str	r2, [r1, #0]
     ldr	r0, =REG_FIFO_A
     str	r0, [r1, #4]
@@ -104,7 +104,7 @@ F_080EF024:
     ldr	r6, =SoundDriver_unk_38A
     add	r0, r0, r6
     ldrb	r0, [r0, #0]
-    bl	F_080EEFC0
+    bl	SetMixerRate
     ldr	r1, =REG_SOUNDCNT_L
     ldr	r2, =0x0000BB77
     add	r0, r2, #0

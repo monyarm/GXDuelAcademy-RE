@@ -8,7 +8,9 @@
 struct ScreenWork
 {
     u32 unk_0_0:4;
-    s32 unk_0_4:12;
+    u8 unk_0_4:4;
+    u8 unk_1_0:7;
+    u8 unk_0_15:1; /* a text box is open (name entry) */
     u16 unk_2;
     u16 date_year:6; /* a struct Date without its padding */
     u16 date_month:4;

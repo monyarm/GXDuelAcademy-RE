@@ -45,7 +45,7 @@ F_080F1A94:
     lsl	r0, r1, #1
     add	r0, r0, r1
     lsl	r0, r0, #3
-    ldr	r1, =UnkRam_03000EE8
+    ldr	r1, =MixerVoices
     add	r2, r0, r1
     ldrb	r1, [r2, #14]
     add	r0, r5, #0

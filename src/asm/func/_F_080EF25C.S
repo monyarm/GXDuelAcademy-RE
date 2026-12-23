@@ -4,9 +4,9 @@ F_080EF25C:
     push	{r4, r5, r6, lr}
     bl	F_080EEEB4
     ldr	r0, =REG_DMA1SAD
-    ldr	r2, =UnkRam_0300100C
+    ldr	r2, =MixedSamples
     str	r2, [r0, #0]
-    ldr	r5, =UnkRam_03001008
+    ldr	r5, =MixerDmaDummy
     str	r5, [r0, #4]
     ldr	r4, =0x84400004
     str	r4, [r0, #8]
@@ -48,11 +48,11 @@ F_080EF25C:
     movs	r0, #0
     movs	r1, #0
     movs	r2, #0
-    bl	F_080F1BD4
+    bl	SetEchoVolume
     movs	r0, #1
     movs	r1, #0
     movs	r2, #0
-    bl	F_080F1BD4
+    bl	SetEchoVolume
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

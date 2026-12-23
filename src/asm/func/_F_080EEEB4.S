@@ -70,7 +70,7 @@ F_080EEEB4:
     lsl	r2, r2, #8
     add	r0, r2, #0
     strh	r0, [r1, #0]
-    bl	F_080EEDC4
+    bl	InitMixer
     pop	{r4}
     pop	{r0}
     bx	r0

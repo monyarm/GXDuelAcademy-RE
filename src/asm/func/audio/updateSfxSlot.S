@@ -46,7 +46,7 @@ UpdateSfxSlot:
     sub	r1, r1, r3
     movs	r0, #2
     movs	r2, #0
-    bl	F_080F1C14
+    bl	SetVoiceEcho
     movs	r1, #0
     movs	r0, #1
     strh	r0, [r5, #12]
@@ -76,7 +76,7 @@ UpdateSfxSlot:
     sub	r1, r1, r2
     movs	r0, #2
     movs	r2, #0
-    bl	F_080F1C14
+    bl	SetVoiceEcho
     b	.L_skip_7
     .ltorg
 .L_skip_6:
@@ -88,7 +88,7 @@ UpdateSfxSlot:
     ldrsh	r1, [r2, r3]
     movs	r0, #2
     movs	r2, #1
-    bl	F_080F1BD4
+    bl	SetEchoVolume
     movs	r0, #222
     lsl	r0, r0, #2
     add	r0, r9
@@ -96,13 +96,13 @@ UpdateSfxSlot:
     ldrsh	r1, [r0, r2]
     movs	r0, #2
     movs	r2, #1
-    bl	F_080F1C70
+    bl	SetEchoDelay
     movs	r1, #15
     mov	r3, r8
     sub	r1, r1, r3
     movs	r0, #2
     movs	r2, #1
-    bl	F_080F1C14
+    bl	SetVoiceEcho
 .L_skip_7:
     movs	r1, #0
     movs	r0, #0
@@ -238,7 +238,7 @@ UpdateSfxSlot:
     ldrb	r2, [r0, #0]
     cmp	r2, #0
     beq	.L_skip_23
-    ldr	r1, =UnkRam_03000EE8
+    ldr	r1, =MixerVoices
     lsl	r0, r2, #1
     add	r0, r0, r2
     lsl	r0, r0, #3
@@ -585,17 +585,17 @@ UpdateSfxSlot:
     ldrb	r1, [r6, #0]
     movs	r0, #2
     movs	r2, #1
-    bl	F_080F1BD4
+    bl	SetEchoVolume
     ldrb	r1, [r6, #1]
     movs	r0, #2
     movs	r2, #1
-    bl	F_080F1C70
+    bl	SetEchoDelay
     movs	r1, #15
     mov	r2, r8
     sub	r1, r1, r2
     movs	r0, #2
     movs	r2, #1
-    bl	F_080F1C14
+    bl	SetVoiceEcho
 .L_skip_51:
     add	r6, #2
     b	.L_skip_29
@@ -953,7 +953,7 @@ UpdateSfxSlot:
     cmp	r0, #0
     beq	.L_skip_88
     strb	r1, [r2, #0]
-    ldr	r0, =UnkRam_03001054
+    ldr	r0, =EchoUnits
     add	r0, #56
     ldrb	r1, [r0, #0]
     movs	r0, #70

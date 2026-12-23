@@ -64,7 +64,7 @@ F_080AF698:
 .L_skip_4:
     add	r4, r1, r0
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_1810
+    ldr	r1, =CardListScreen_draw_entry
     add	r0, r0, r1
     ldr	r3, [r0, #0]
     movs	r0, #1

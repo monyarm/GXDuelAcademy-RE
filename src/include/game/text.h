@@ -1,6 +1,8 @@
 #ifndef GAME_TEXT_H
 #define GAME_TEXT_H
 
+#include "game/gfx.h"
+#include "structs/SaveData.h"
 #include "structs/TextState.h"
 
 /* text is drawn in color `color` & 0xF; a character pair @0..@9 in it changes the color */
@@ -13,6 +15,12 @@ void InitTextCanvasArea(s32 width, s32 height, s32 wrap_width, s32 wrap_height);
 void InitTextCanvasClip(s32 width, s32 height, u16 clip, s32 line_gap);
 /* the same for 256-color tiles */
 void InitTextCanvas8bpp(s32 width, s32 height);
+/* half-width letters, for every language but Japanese (JP: from the save, as it holds the English texts too) */
+#ifdef REGION_JP
+#define USES_ASCII_FONT() (SAVE_OPTIONS.unk_0_0 != 0)
+#else
+#define USES_ASCII_FONT() (!IS_JAPANESE_ROM())
+#endif
 /* the options most texts set after that */
 #define SET_TEXT_FONT(wrapped, is_large, gap) \
     do {                                      \

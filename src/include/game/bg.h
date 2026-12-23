@@ -34,4 +34,14 @@ static inline void FillLinearTileMap(void) {
     } while (n >= 0);
 }
 
+/* numbers a rectangle of a 32-tile wide BG map with the tiles in order */
+static inline void FillTileRect(u16 *map, u16 tile, s32 last_column, s32 last_row) {
+    s32 row, column;
+
+    for (row = 0; row <= last_row; row++) {
+        for (column = 0; column <= last_column; column++) map[column] = tile++;
+        map += 32;
+    }
+}
+
 #endif

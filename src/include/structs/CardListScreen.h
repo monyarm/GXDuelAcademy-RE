@@ -1,6 +1,8 @@
 #ifndef CARD_LIST_SCREEN_H
 #define CARD_LIST_SCREEN_H
 
+#include "structs/CardListData.h"
+
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct CardListScreen
 {
@@ -19,7 +21,7 @@ struct CardListScreen
     u32 unk_180C_5:6;
     u32 unk_180C_11:7;
     u32 unk_180C_18:14;
-    u32 unk_1810;
+    void (*draw_entry)(s32 x, s32 y, struct CardListEntry *entry); /* one row of the list */
     u32 unk_1814;
     u8 unk_1818_0:1;
     u8 unk_1818_1:7;

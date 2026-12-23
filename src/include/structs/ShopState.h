@@ -12,7 +12,9 @@ struct ShopState
     u32 unk_6C;
     u32 unk_70_0:13;
     u32 unk_70_13:4;
-    u32 unk_70_17:15;
+    u32 unk_70_17:2;
+    u32 pack_names_width:6; /* tiles the widest pack name needs, and 2 */
+    u32 unk_70_25:7;
     u16 unk_74_0:5;
     u16 unk_74_5:10;
     u16 unk_74_15:1;

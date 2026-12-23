@@ -66,7 +66,7 @@ command in the same frame.
 | F3 | (2 bytes on PCM tracks) | loop point: the track restarts here when the song loops |
 | F4 / F5 | p | volume envelope speeds |
 | F6 | p | instrument-table slot (unused by the songs) |
-| F7 / F8 / F9 | p | channel effects (F_080F1BD4 / F_080F1C70 / F_080F1C14) |
+| F7 / F8 / F9 | p | channel effects (SetEchoVolume / SetEchoDelay / SetVoiceEcho) |
 | FA | s8 | flag |
 | FB | p | song volume (`0x03000B48 + 0x39E`, 128 = full) |
 | FC | - | no-op |
