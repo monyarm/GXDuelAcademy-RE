@@ -681,6 +681,7 @@
    "jp": "通算対戦成績"
   },
   {
+   "label": "str_duel_type",
    "en": "Duel Type",
    "jp": "試合形式"
   },
@@ -690,6 +691,7 @@
    "jp": "シングル"
   },
   {
+   "label": "str_match",
    "en": "Match",
    "jp": "マッチ"
   },

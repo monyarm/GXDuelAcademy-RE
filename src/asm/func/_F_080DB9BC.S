@@ -90,7 +90,7 @@ F_080DB9BC:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r4, =UnkRam_02019EB8
+    ldr	r4, =EndingScreen + EndingScreen_objects
     ldr	r1, =0x00080054
     add	r0, r4, #0
     movs	r2, #0
@@ -122,7 +122,7 @@ F_080DB9BC:
     b	.L_skip_8
     .ltorg
 .L_case_6:
-    ldr	r5, =UnkRam_02019EB8
+    ldr	r5, =EndingScreen + EndingScreen_objects
     ldr	r1, =0x00080054
     add	r0, r5, #0
     movs	r2, #0

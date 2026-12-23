@@ -2,12 +2,12 @@
 #include "structs/PdaScreen.h"
 
 s32 F_080C4E78(void);
-s32 F_080C08A4(void);
+s32 InitTrunkList(void);
 s32 F_080C0974(void);
 s32 F_080C09B0(void);
 s32 F_080C0A30(void);
 s32 F_080C0A54(void);
-void F_080C6CF0(void);
+void LoadPdaScreen(void);
 s32 F_080C51C4(void);
 
 /* the PDA's trunk page */
@@ -17,7 +17,7 @@ void RunPdaTrunkPage(void) {
             if (F_080C4E78()) PdaScreen.unk_10_0 = 1;
             break;
         case 1:
-            if (F_080C08A4()) PdaScreen.unk_10_0 = 2;
+            if (InitTrunkList()) PdaScreen.unk_10_0 = 2;
             break;
         case 2:
             if (F_080C0974()) PdaScreen.unk_10_0 = 3;
@@ -30,7 +30,7 @@ void RunPdaTrunkPage(void) {
             break;
         case 5:
             if (F_080C0A54()) {
-                F_080C6CF0();
+                LoadPdaScreen();
                 PdaScreen.unk_10_0 = 7;
             }
             break;

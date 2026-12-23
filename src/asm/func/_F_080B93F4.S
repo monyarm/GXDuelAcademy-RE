@@ -67,7 +67,7 @@ F_080B93F4:
     .word .L_case_3
 .L_case:
     ldr	r4, =CardListScreen
-    ldr	r2, =CardListScreen_unk_1822_0
+    ldr	r2, =CardListScreen_related_shown
     add	r0, r4, r2
     ldrb	r1, [r0, #0]
     movs	r0, #64

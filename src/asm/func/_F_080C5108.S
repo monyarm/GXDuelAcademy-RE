@@ -38,7 +38,7 @@ F_080C5108:
     movs	r1, #12
     orr	r0, r1
     strh	r0, [r5, #0]
-    bl	F_080C6CF0
+    bl	LoadPdaScreen
     movs	r0, #2
     ldrb	r4, [r4, #0]
     and	r0, r4

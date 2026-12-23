@@ -6,6 +6,7 @@ struct ChainBanner
 {
     u8 level; /* 0 not shown .. 16 */
     u8 frames;
+    u8 unk_2[2];
 };
 extern struct ChainBanner ChainBanner;
 

@@ -47,7 +47,7 @@ F_080AD104:
     bl	F_080A88AC
     bl	F_080A8810
     ldr	r4, =CardListScreen
-    ldr	r3, =CardListScreen_unk_1822_0
+    ldr	r3, =CardListScreen_related_shown
     add	r0, r4, r3
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #26
@@ -93,7 +93,7 @@ F_080AD104:
     beq	.L_skip_5
     bl	F_080A94DC
     ldr	r4, =CardListScreen
-    ldr	r3, =CardListScreen_unk_1822_0
+    ldr	r3, =CardListScreen_related_shown
     add	r4, r4, r3
     ldrb	r0, [r4, #0]
     lsl	r1, r0, #26
@@ -118,7 +118,7 @@ F_080AD104:
     add	r0, r0, r2
     movs	r1, #4
     strb	r1, [r0, #0]
-    bl	F_080B9598
+    bl	DrawCardListSprites
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

@@ -153,7 +153,7 @@ F_080AC5E8:
     ldr	r2, =CardListScreen
     mov	r8, r2
     sub	r0, r4, #1
-    ldr	r4, =CardListScreen_unk_1822_0
+    ldr	r4, =CardListScreen_related_shown
     add	r4, r8
     movs	r7, #15
     and	r0, r7

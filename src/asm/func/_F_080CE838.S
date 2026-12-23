@@ -841,7 +841,7 @@ F_080CE838:
 .L_skip_19:
     add	r0, r4, r5
     movs	r1, #0
-    bl	F_080E6670
+    bl	FindSaveDay
     cmp	r0, #0
     beq	.L_skip_20
     add	r5, #1
@@ -911,7 +911,7 @@ F_080CE838:
 .L_skip_21:
     add	r0, r4, r5
     movs	r1, #2
-    bl	F_080E6670
+    bl	FindSaveDay
     cmp	r0, #0
     beq	.L_skip_22
     add	r5, #1
@@ -1001,7 +1001,7 @@ F_080CE838:
     ldr	r0, [r7, #0]
     add	r0, r0, r5
     add	r1, r6, #0
-    bl	F_080E6670
+    bl	FindSaveDay
     cmp	r0, #0
     beq	.L_skip_24
     add	r6, #1
@@ -1100,7 +1100,7 @@ F_080CE838:
 .L_loop_8:
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080E6670
+    bl	FindSaveDay
     cmp	r0, #0
     beq	.L_skip_27
     sub	r4, #1

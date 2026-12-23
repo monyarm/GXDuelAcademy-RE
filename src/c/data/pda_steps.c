@@ -31,7 +31,7 @@ u16 GoToNextScreen(void);
 u16 F_080D177C(void);
 u16 F_080D17EC(void);
 u16 F_080D1958(void);
-u16 F_080D1818(void);
+u16 InitOpenedCardList(void);
 u16 F_080D18EC(void);
 u16 F_080D197C(void);
 
@@ -72,5 +72,6 @@ const StepFunc day_steps[] = {
 
 /* RunPackOpening */
 const StepFunc pack_opening_steps[] = {
-    F_080D177C, F_080D17EC, F_080D1958, F_080D1818, F_080D177C, F_080D18EC, F_080D1958, F_080D197C, NULL,
+    F_080D177C, F_080D17EC, F_080D1958, InitOpenedCardList, F_080D177C, F_080D18EC,
+    F_080D1958, F_080D197C, NULL,
 };

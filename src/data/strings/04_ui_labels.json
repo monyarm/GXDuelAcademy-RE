@@ -107,6 +107,7 @@
    "jp": "編集不可"
   },
   {
+   "label": "str_erase_data_warning",
    "en": "Starting a new game will erase previously saved data. Press START to erase data and begin a new game, or press the B Button to cancel.",
    "jp": "このカートリッジに保存されている全てのデータを初期化しますか？初期化しても良い場合はSTARTボタンを、中止する場合はＢボタンを押して前の画面へ戻ってください。"
   },

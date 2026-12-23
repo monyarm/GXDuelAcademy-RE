@@ -64,7 +64,7 @@ F_080C5DB0:
     b	.L_skip_4
     .ltorg
 .L_case_3:
-    bl	F_080C6604
+    bl	DrawPdaLinkEntries
     cmp	r0, #0
     beq	.L_return
     ldr	r0, =PdaScreen
@@ -105,7 +105,7 @@ F_080C5DB0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    bl	F_080C6604
+    bl	DrawPdaLinkEntries
     cmp	r0, #0
     beq	.L_return
     ldr	r0, =PdaScreen

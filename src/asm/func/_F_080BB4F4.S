@@ -48,7 +48,7 @@ F_080BB4F4:
     bl	F_080B3884
     bl	F_080B002C
     bl	DuelUiWithCardDisplay
-    bl	F_080B9598
+    bl	DrawCardListSprites
     add	r0, r5, #0
 .L_return:
     pop	{r4, r5}

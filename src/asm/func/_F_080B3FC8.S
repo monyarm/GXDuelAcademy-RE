@@ -210,7 +210,7 @@ F_080B3FC8:
     movs	r0, #17
     b	.L_skip_7
 .L_case_7:
-    ldr	r0, =CardListScreen_unk_1822_0
+    ldr	r0, =CardListScreen_related_shown
     add	r0, ip
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #26

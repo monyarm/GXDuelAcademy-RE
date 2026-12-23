@@ -1,0 +1,31 @@
+#include "global.h"
+#include "game/gfx.h"
+#include "structs/ScreenWork.h"
+#include "structs/SysState.h"
+
+u16 CanMoveInCalendar(u32 day, u32 direction);
+void F_080E347C(u32 position, u16 shape, u16 tile, u16 flip);
+
+/* the calendar's arrows: L and R to the other months, up and down for the text; lit while their key is held */
+void DrawCalendarArrows(void) {
+    if (CanMoveInCalendar(CALENDAR_SCREEN->day, 5)) {
+        u32 tile = SysState.keys_held & KEY_L ? 0xA6E4 : 0xA6E0;
+        AddOamEntry(SCREEN_POSITION(16, 21), 64, tile);
+    }
+    if (CanMoveInCalendar(CALENDAR_SCREEN->day, 4)) {
+        u32 tile = SysState.keys_held & KEY_R ? 0xA6E6 : 0xA6E2;
+        AddOamEntry(SCREEN_POSITION(88, 21), 64, tile);
+    }
+    if (CALENDAR_SCREEN->text_top) {
+        u32 tile = 5;
+
+        if (CALENDAR_SCREEN->text_shown && SysState.keys_held & KEY_UP) tile = 6;
+        AddOamEntry(SCREEN_POSITION(232, 24), 0x8000, tile | 0xA680);
+    }
+    if (CALENDAR_SCREEN->text_top + 16 < CALENDAR_SCREEN->text_height) {
+        u32 tile = 5;
+
+        if (CALENDAR_SCREEN->text_shown && SysState.keys_held & KEY_DOWN) tile = 6;
+        F_080E347C(SCREEN_POSITION(232, 136), 0x8000, tile | 0xA680, 0x2000);
+    }
+}

@@ -21,7 +21,7 @@ F_080DB4B0:
     add	r4, #1
     cmp	r4, #7
     ble	.L_loop
-    ldr	r0, =UnkRam_02019ECC
+    ldr	r0, =EndingScreen + EndingScreen_objects + 20
     bl	ObjAnimeUpdate
     pop	{r4, r5, r6}
     pop	{r0}

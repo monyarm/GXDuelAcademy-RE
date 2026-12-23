@@ -9,7 +9,7 @@ F_080CE650:
     ldr	r0, [r0, #0]
     add	r0, #1
     movs	r1, #3
-    bl	F_080E6670
+    bl	FindSaveDay
     cmp	r0, #0
     beq	.L_skip
     lsl	r0, r0, #3

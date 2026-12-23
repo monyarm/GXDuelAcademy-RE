@@ -4,7 +4,7 @@
 #include "structs/SysState.h"
 
 void F_08001438(u32, u32, u32);
-void F_080C222C(u16, u16);
+void DrawBioProgress(u16, u16);
 void F_080C20DC(u32);
 void F_08001E28(void);
 void F_080C21EC(void);
@@ -22,7 +22,7 @@ u32 ScrollDuelistBio(void) {
         PdaScreen.unk_12 = 0;
         REG_DISPCNT &= ~DISPCNT_WIN0 & 0xFFFF;
         F_08001438(0, 4, 1);
-        F_080C222C(1, 1);
+        DrawBioProgress(1, 1);
         F_080C20DC(6);
         F_08001E28();
         return 1;
@@ -31,7 +31,7 @@ u32 ScrollDuelistBio(void) {
         F_080C21EC();
         F_080C21EC();
     }
-    F_080C222C(PdaScreen.unk_12 / 6u, (PdaRecordScreen.text_height >> 1) * 8);
+    DrawBioProgress(PdaScreen.unk_12 / 6u, (PdaRecordScreen.text_height >> 1) * 8);
     if (row > 6) row = 6;
     F_080C2160(PdaScreen.unk_12 / 6u & 7, row);
     F_080C20DC(row);

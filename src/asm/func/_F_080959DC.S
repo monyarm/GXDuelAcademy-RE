@@ -93,7 +93,7 @@ F_080959DC:
     lsr	r1, r1, #24
     movs	r0, #6
     movs	r2, #6
-    bl	F_08094E64
+    bl	LoadLifePointsFrame
     ldr	r2, [r4, #0]
     lsl	r1, r2, #15
     lsr	r1, r1, #24

@@ -34,7 +34,7 @@ F_080CF798:
     add	r4, r4, r0
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080E6670
+    bl	FindSaveDay
     cmp	r0, #0
     bne	.L_skip
     ldr	r0, [r5, #0]

@@ -9,13 +9,14 @@ struct ShopState
     u8 unk_8[0x60];
     u32 unk_68;
     u32 unk_6C;
-    u32 unk_70_0:13;
+    u8 unk_70_0:1; /* only one pack is on sale */
+    u8 pack:6;     /* the one shown */
+    u32 unk_70_7:6;
     u16 yes_no_choice:4 __attribute__((packed)); /* 0 yes, 1 no */
-    u8 unk_70_17:2;
-    u32 pack_names_width:6; /* tiles the widest pack name needs, and 2 */
+    u8 pack_place:2;                             /* its place on the wheel of four */
+    u32 pack_names_width:6;                      /* tiles the widest pack name needs, and 2 */
     u32 unk_70_25:2;
-    u8 unk_70_27:5;
-    u16 unk_74_0:5;
+    u16 unk_70_27:10 __attribute__((packed));
     u16 unk_74_5:10;
     u16 unk_74_15:1;
     u8 slide:2; /* 0 out, 1 moving in, 2 in, 3 moving out (F_080D8898) */

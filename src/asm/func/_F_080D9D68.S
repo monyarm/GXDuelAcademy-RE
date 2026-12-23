@@ -179,7 +179,7 @@ F_080D9D68:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    bl	F_080D7B5C
+    bl	LoadShownPacks
 .L_skip_3:
     movs	r0, #128
     lsl	r0, r0, #19

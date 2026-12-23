@@ -39,7 +39,7 @@ F_080B58B4:
     ldrh	r0, [r0, #0]
     cmp	r0, #1
     bls	.L_skip_2
-    bl	F_080B9598
+    bl	DrawCardListSprites
     b	.L_return
     .ltorg
 .L_skip_2:

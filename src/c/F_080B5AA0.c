@@ -5,7 +5,7 @@ void F_080B56F4(void);
 void F_080AD104(void);
 void F_080B58B4(void);
 void F_080AC5E8(void);
-void F_080B9598(void);
+void DrawCardListSprites(void);
 void F_080ACA14(void);
 void F_080B6250(void);
 void F_080B002C(void);
@@ -23,15 +23,15 @@ void F_080B5AA0(void) {
             break;
         case 14:
             F_080AC5E8();
-            F_080B9598();
+            DrawCardListSprites();
             break;
         case 13:
             F_080ACA14();
-            F_080B9598();
+            DrawCardListSprites();
             break;
         case 16:
             F_080B6250();
-            F_080B9598();
+            DrawCardListSprites();
             F_080B002C();
             break;
         default:

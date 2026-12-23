@@ -1,10 +1,10 @@
 #include "global.h"
 #include "structs/PdaScreen.h"
 
-s32 F_080C6604(void);
+s32 DrawPdaLinkEntries(void);
 void F_080C86CC(void);
 s32 RunCardTrade(void);
-void F_080C6CF0(void);
+void LoadPdaScreen(void);
 s32 F_080C672C(void);
 s32 F_080C51C4(void);
 
@@ -12,7 +12,7 @@ s32 F_080C51C4(void);
 s32 F_080C62C8(void) {
     switch (PdaScreen.unk_10_4) {
         case 0:
-            if (F_080C6604()) PdaScreen.unk_10_4 = 1;
+            if (DrawPdaLinkEntries()) PdaScreen.unk_10_4 = 1;
             break;
         case 1:
             F_080C86CC();
@@ -22,7 +22,7 @@ s32 F_080C62C8(void) {
             if (RunCardTrade()) PdaScreen.unk_10_4 = 4;
             break;
         case 4:
-            F_080C6CF0();
+            LoadPdaScreen();
             PdaScreen.unk_10_4 = 5;
             break;
         case 5:

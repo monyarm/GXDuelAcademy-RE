@@ -77,7 +77,7 @@ F_080BF3F8:
     beq	.L_skip_6
     ldr	r0, [r4, #24]
     movs	r1, #5
-    bl	F_080BE3A8
+    bl	CanMoveInCalendar
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_6
@@ -175,7 +175,7 @@ F_080BF3F8:
     ldr	r4, =ScreenWork
     ldr	r0, [r4, #24]
     movs	r1, #4
-    bl	F_080BE3A8
+    bl	CanMoveInCalendar
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_9
@@ -271,7 +271,7 @@ F_080BF3F8:
     ldr	r5, =ScreenWork
     ldr	r0, [r5, #24]
     movs	r1, #0
-    bl	F_080BE3A8
+    bl	CanMoveInCalendar
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_13
@@ -320,7 +320,7 @@ F_080BF3F8:
     ldr	r5, =ScreenWork
     ldr	r0, [r5, #24]
     movs	r1, #1
-    bl	F_080BE3A8
+    bl	CanMoveInCalendar
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_16
@@ -368,7 +368,7 @@ F_080BF3F8:
     ldr	r5, =ScreenWork
     ldr	r0, [r5, #24]
     movs	r1, #2
-    bl	F_080BE3A8
+    bl	CanMoveInCalendar
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_19
@@ -416,7 +416,7 @@ F_080BF3F8:
     ldr	r5, =ScreenWork
     ldr	r0, [r5, #24]
     movs	r1, #3
-    bl	F_080BE3A8
+    bl	CanMoveInCalendar
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_22

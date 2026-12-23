@@ -266,7 +266,7 @@ F_080EE254:
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26
     lsr	r1, r1, #30
-    bl	F_080E6670
+    bl	FindSaveDay
     lsl	r0, r0, #3
     add	r1, r0, r4
     ldr	r3, =0x00004F0A

@@ -61,7 +61,7 @@ F_080ACBE0:
     movs	r1, #160
     lsl	r1, r1, #2
     bl	FastClearMemory
-    ldr	r2, =CardListScreen_unk_1822_0
+    ldr	r2, =CardListScreen_related_shown
     add	r6, r5, r2
     ldrb	r2, [r6, #0]
     movs	r0, #64

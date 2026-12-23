@@ -5,8 +5,8 @@
 
 struct OpenedCard
 {
-    u32 pack:6;
-    u32 rarity:3;
+    u8 pack:6;
+    u16 rarity:3;
     u32 card:13;
     u32 unk_0_22:10;
 };

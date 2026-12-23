@@ -177,7 +177,7 @@ F_080D5C3C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    bl	F_080D589C
+    bl	AskToBuyPasswordCard
     add	r0, r5, #0
     ldrb	r2, [r4, #19]
     and	r0, r2

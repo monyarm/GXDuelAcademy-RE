@@ -85,7 +85,7 @@ F_080ACA14:
     cmp	r4, #1
     bne	.L_skip_7
     ldr	r5, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1822_0
+    ldr	r0, =CardListScreen_related_shown
     add	r4, r5, r0
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #26

@@ -11,7 +11,7 @@ u16 F_080DB344(void);
 u16 F_080DB4EC(void);
 u16 F_080DB540(void);
 u16 F_080DB6C0(void);
-u16 F_080DB834(void);
+u16 LoadEndingCard(void);
 u16 F_080DB9A4(void);
 u16 F_080DB9BC(void);
 u16 F_080DBB5C(void);
@@ -40,7 +40,7 @@ const StepFunc ending_card_steps[] = {
 
 /* RunEnding */
 const StepFunc ending_steps[] = {
-    F_080DB834, F_080DB9A4, F_080DB9BC, F_080DBB5C, F_080DBB6C, NULL,
+    LoadEndingCard, F_080DB9A4, F_080DB9BC, F_080DBB5C, F_080DBB6C, NULL,
 };
 
 /* packets of the link code (F_080DBBC0): F_080DBC70 sends the first, F_080DC120 the others */

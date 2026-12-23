@@ -59,7 +59,7 @@ F_080CDB68:
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #26
     lsr	r1, r1, #30
-    bl	F_080E6670
+    bl	FindSaveDay
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #142

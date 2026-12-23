@@ -132,7 +132,7 @@ F_080CD2A4:
     ldr	r1, [sp, #4]
     lsl	r1, r1, #14
     lsr	r1, r1, #30
-    bl	F_080E6670
+    bl	FindSaveDay
     cmp	r0, #0
     bne	.L_loop
 .L_skip_6:

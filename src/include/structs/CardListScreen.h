@@ -41,7 +41,8 @@ struct CardListScreen
     u8 unk_1820_10:4;
     u16 unk_1820_14:1;
     u8 unk_1820_15:1;
-    u8 unk_1822_0:2;
+    u8 related_shown:1; /* the menu has "Related Cards" */
+    u8 unk_1822_1:1;
     u8 deck:4; /* the deck being edited */
     u8 unk_1822_6:1;
     u16 unk_1822_7:4;

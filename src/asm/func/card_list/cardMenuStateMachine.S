@@ -472,11 +472,11 @@ CardMenuStateMachine:
     .ltorg
 .L_case_26:
     movs	r0, #1
-    bl	F_080B6190
+    bl	ShowRelatedCardsEntry
     b	.L_skip_7
 .L_case_27:
     movs	r0, #0
-    bl	F_080B6190
+    bl	ShowRelatedCardsEntry
     b	.L_skip_7
 .L_case_24:
     movs	r2, #0

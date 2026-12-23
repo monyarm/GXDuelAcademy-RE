@@ -69,7 +69,7 @@ F_080AE458:
     lsl	r1, r1, #8
     cmp	r0, r1
     bne	.L_skip_11
-    ldr	r0, =CardListScreen_unk_1822_0
+    ldr	r0, =CardListScreen_related_shown
     add	r1, r6, r0
     add	r0, r2, #0
     ldrb	r1, [r1, #0]
@@ -81,7 +81,7 @@ F_080AE458:
     b	.L_skip_8
     .ltorg
 .L_skip_11:
-    ldr	r1, =CardListScreen_unk_1822_0
+    ldr	r1, =CardListScreen_related_shown
     add	r0, r6, r1
     ldrb	r0, [r0, #0]
     and	r4, r0
@@ -121,7 +121,7 @@ F_080AE458:
     add	r0, r0, r3
     lsl	r0, r0, #8
     add	r4, r4, r0
-    ldr	r1, =CardListScreen_unk_1822_0
+    ldr	r1, =CardListScreen_related_shown
     add	r3, r6, r1
     ldrb	r2, [r3, #0]
     lsl	r1, r2, #30

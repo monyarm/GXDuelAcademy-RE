@@ -3,7 +3,7 @@
 F_080DB4EC:
     push	{r4, lr}
     sub	sp, #4
-    ldr	r4, =UnkRam_02019EB8
+    ldr	r4, =EndingScreen + EndingScreen_objects
     ldr	r1, =0x00100038
     add	r0, r4, #0
     movs	r2, #0

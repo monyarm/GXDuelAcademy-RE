@@ -7,7 +7,7 @@ F_080CE7DC:
     add	r6, r1, #0
     add	r5, r0, #0
     movs	r4, #0
-    bl	F_080E6670
+    bl	FindSaveDay
     add	r1, r0, #0
     cmp	r1, #0
     bne	.L_skip
@@ -27,7 +27,7 @@ F_080CE7DC:
     add	r4, #1
     sub	r0, r5, r4
     add	r1, r6, #0
-    bl	F_080E6670
+    bl	FindSaveDay
     cmp	r0, #0
     bne	.L_loop
     sub	r0, r7, r4

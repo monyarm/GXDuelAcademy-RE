@@ -40,11 +40,19 @@ extern struct ScreenWork ScreenWork;
 /* the calendar's use of the same memory */
 struct CalendarScreen
 {
-    u8 unk_0[0x18];
+    u8 unk_0[4];
+    struct Date today;
+    u8 unk_8[0x10];
     u32 day;
     u32 first_day;
     struct Date month;
     struct Date first;
+    u8 text_shown:1; /* what happens on the day; it has the keys */
+    u8 unk_28_1:7;
+    u8 unk_29;
+    u16 text_height;
+    u16 text_top;
+    u8 unk_2E[2];
 };
 #define CALENDAR_SCREEN ((struct CalendarScreen *)&ScreenWork)
 

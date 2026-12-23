@@ -9,7 +9,7 @@ u16 CardMenuStateMachine(void);
 void F_080B3884(void);
 void F_080B002C(void);
 void DuelUiWithCardDisplay(void);
-void F_080B9598(void);
+void DrawCardListSprites(void);
 void SaveEditedDeck(void);
 void SaveSideDecking(void);
 
@@ -27,7 +27,7 @@ s32 CardSelectionScreenMainLoop(void) {
     F_080B3884();
     F_080B002C();
     DuelUiWithCardDisplay();
-    F_080B9598();
+    DrawCardListSprites();
     if (done) {
         CardListScreen.unk_1818_0 = 0;
         REG_DISPCNT &= ~DISPCNT_BG0;

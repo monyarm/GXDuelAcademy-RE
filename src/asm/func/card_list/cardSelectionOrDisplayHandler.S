@@ -69,7 +69,7 @@ CardSelectionOrDisplayHandler:
     bl	F_080B31B4
 .L_skip_4:
     ldr	r4, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1822_0
+    ldr	r0, =CardListScreen_related_shown
     add	r1, r4, r0
     movs	r0, #65
     neg	r0, r0

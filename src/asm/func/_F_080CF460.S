@@ -23,7 +23,7 @@ F_080CF460:
     add	r0, r0, r6
     add	r1, r4, #0
     str	r2, [sp, #0]
-    bl	F_080E6670
+    bl	FindSaveDay
     ldr	r2, [sp, #0]
     cmp	r0, #0
     bne	.L_skip

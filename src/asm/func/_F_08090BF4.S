@@ -251,7 +251,7 @@ F_08090BF4:
     ldr	r5, =icon_attribute_small_light_pal
     add	r4, r4, r5
     str	r4, [sp, #0]
-    bl	F_080021CC
+    bl	DrawIconOn8bpp
     mov	r9, r7
     movs	r4, #0
     mov	r7, r8

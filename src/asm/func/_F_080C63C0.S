@@ -25,7 +25,7 @@ F_080C63C0:
     .word .L_case_3
     .word .L_case_7
 .L_case:
-    bl	F_080C6604
+    bl	DrawPdaLinkEntries
     cmp	r0, #0
     bne	.L_skip_2
     b	.L_case_3
@@ -77,7 +77,7 @@ F_080C63C0:
     b	.L_skip_3
     .ltorg
 .L_case_5:
-    bl	F_080C6CF0
+    bl	LoadPdaScreen
     ldr	r0, =SaveData
     ldr	r1, =WeekDay - SaveData
     add	r0, r0, r1

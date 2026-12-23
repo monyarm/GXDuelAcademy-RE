@@ -1,0 +1,19 @@
+#include "global.h"
+#include "game/gfx.h"
+
+void F_08001E28(void);
+void F_08001438(u32, u32, u32);
+
+/* the bar under the bio's portrait: `done` of `all` on 72 pixels */
+void DrawBioProgress(u16 done, u16 all) {
+    u16 width = done * 72 / all;
+    s32 i;
+
+    for (i = 0; i < width / 8; i++) AddOamEntry((i * 8 + 24) | 112 << 16, 0, 0x931F);
+    if (width & 7) AddOamEntry((i * 8 + 24) | 112 << 16, 0, (width & 7) + 0x931F);
+}
+
+void F_080C22A4(void) {
+    F_08001E28();
+    F_08001438(0, 6, 1);
+}

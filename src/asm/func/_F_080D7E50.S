@@ -250,7 +250,7 @@ F_080D7E50:
     b	.L_skip_2
 .L_skip_15:
     bl	F_080D98C8
-    bl	F_080D7B5C
+    bl	LoadShownPacks
     movs	r0, #0
     movs	r1, #0
     bl	F_080D9B1C

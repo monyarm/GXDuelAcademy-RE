@@ -7,7 +7,7 @@ extern const u8 icon_attribute_small_trap_pal[], icon_attribute_small_trap[];
 extern const u8 icon_attribute_small_light_pal[],
     icon_attribute_small_light[]; /* the first of the attributes */
 
-void F_080021CC(u32 position, u32, u32, const void *tiles, const void *palette);
+void DrawIconOn8bpp(u32 position, u32, u32, const void *tiles, const void *palette);
 
 /* the attribute icon of a card, or that of Spells or Traps */
 void F_080D6708(u16 card) {
@@ -34,5 +34,5 @@ void F_080D6708(u16 card) {
             break;
         }
     }
-    F_080021CC(0x60056, 0x40E0002, 80, tiles, palette);
+    DrawIconOn8bpp(0x60056, 0x40E0002, 80, tiles, palette);
 }

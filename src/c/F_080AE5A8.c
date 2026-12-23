@@ -39,6 +39,6 @@ void F_080AE5A8(u16 kind, u16 name, u32 position) {
     else F_080E347C(x | (y + 13) << 16, 0, 0x4431, flip);
     for (i = 0; i < 3; i++) {
         AddOamEntry((left + i * 32) | y << 16, 0x4080,
-                    (u16)((i * 4 + (CardListScreen.unk_1822_0 >> 1) * 64 + 20) | 0x4400));
+                    (u16)((i * 4 + (CardListScreen.unk_1822_1) * 64 + 20) | 0x4400));
     }
 }

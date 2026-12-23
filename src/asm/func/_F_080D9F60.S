@@ -555,7 +555,7 @@ F_080D9F60:
     strb	r0, [r2, #0]
     lsl	r0, r0, #25
     lsr	r0, r0, #26
-    bl	F_080D77D0
+    bl	ShowPackName
 .L_skip_4:
     movs	r0, #0
 .L_return:

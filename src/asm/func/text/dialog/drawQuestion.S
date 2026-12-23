@@ -368,7 +368,7 @@ DrawQuestion:
     movs	r2, #128
     lsl	r2, r2, #2
     movs	r0, #28
-    bl	F_08094E64
+    bl	LoadLifePointsFrame
     lsl	r0, r5, #5
     ldr	r1, =OBJ_VRAM
     add	r0, r0, r1

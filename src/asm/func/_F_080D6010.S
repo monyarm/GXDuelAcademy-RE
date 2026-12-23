@@ -103,7 +103,7 @@ F_080D6010:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_return
-    bl	F_080D589C
+    bl	AskToBuyPasswordCard
     movs	r0, #17
     neg	r0, r0
     ldrb	r1, [r4, #16]

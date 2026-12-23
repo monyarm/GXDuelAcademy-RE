@@ -40,7 +40,7 @@ F_080C6748:
     b	.L_skip_4
 .L_skip:
     bl	F_080C50C8
-    bl	F_080C6604
+    bl	DrawPdaLinkEntries
     ldr	r1, =SysState
     movs	r0, #164
     lsl	r0, r0, #1

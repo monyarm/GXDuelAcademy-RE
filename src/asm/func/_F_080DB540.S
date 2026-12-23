@@ -167,7 +167,7 @@ F_080DB540:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r0, =UnkRam_02019EB8
+    ldr	r0, =EndingScreen + EndingScreen_objects
     ldr	r1, =0x00080054
     movs	r2, #0
     movs	r3, #0

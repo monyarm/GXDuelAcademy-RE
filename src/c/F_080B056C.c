@@ -3,11 +3,11 @@
 #include "structs/CardListScreen.h"
 
 s32 FadeIn(s32 speed);
-void F_080B9598(void);
+void DrawCardListSprites(void);
 void F_080B986C(void);
 
 s32 F_080B056C(void) {
-    F_080B9598();
+    DrawCardListSprites();
     if (FadeIn(SAVE_ANIMATION_SPEED + 1) != 0) {
         F_080B986C();
         CardListScreen.unk_1818_0 = 1;

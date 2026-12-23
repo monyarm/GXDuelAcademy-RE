@@ -2,7 +2,7 @@
 #include "structs/TextState.h"
 #include "strings/system_string.h"
 #include "structs/SaveData.h"
-u32 F_080E6670(u32, u32);
+u32 FindSaveDay(u32, u32);
 const char *LoadDuelistShortName(u32 character);
 void ReplaceStringInTemplate(char *out, const char *template, const char *text);
 const char *GetScheduleText(u32 record);
@@ -11,7 +11,7 @@ void StrCopy(char *out, const char *text);
 /* writes the text of what is recorded for a day; 0 if there is nothing */
 s32 F_080BE89C(u32 day, u16 n, char *out) {
     char text[256];
-    u32 record = F_080E6670(day, n);
+    u32 record = FindSaveDay(day, n);
 
     if (record != 0 && SaveData.days[record].unk_6_0 == 0) {
         if (out != NULL) {

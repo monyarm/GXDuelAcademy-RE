@@ -133,7 +133,7 @@ F_080C0D10:
     bl	F_080BF8FC
     ldr	r3, =CardListScreen_draw_entry
     add	r1, r6, r3
-    ldr	r0, =F_080C10B0 + 0x255
+    ldr	r0, =F_080C1304+1
     str	r0, [r1, #0]
     ldr	r0, =CardListData
     ldr	r1, =0x0000E189

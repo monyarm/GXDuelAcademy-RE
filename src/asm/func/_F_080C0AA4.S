@@ -10,7 +10,7 @@ F_080C0AA4:
     lsl	r2, r2, #8
     add	r1, r2, r1
     ldr	r3, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1822_0
+    ldr	r0, =CardListScreen_related_shown
     add	r3, r3, r0
     ldrb	r4, [r3, #0]
     lsl	r2, r4, #30

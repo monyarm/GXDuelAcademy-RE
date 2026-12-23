@@ -38,7 +38,7 @@ F_080B0AB8:
     and	r0, r1
     mov	r2, r9
     strb	r0, [r2, #0]
-    ldr	r1, =CardListScreen_unk_1822_0
+    ldr	r1, =CardListScreen_related_shown
     add	r0, r6, r1
     movs	r3, #2
     neg	r3, r3

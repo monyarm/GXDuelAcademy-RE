@@ -9,7 +9,7 @@ s32 F_080D834C(void) {
         case 0:
             if (1) {
                 if (F_080D61D4() != 0) {
-                    F_080D7CBC();
+                    InitShop();
                     F_080D9D68(0);
                     ShopState.step = 8;
                     ShopState.substep = ShopState.substep + 1;

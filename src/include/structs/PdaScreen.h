@@ -3,9 +3,11 @@
 
 struct PdaScreen
 {
-    u32 unk_0_0:13;
+    u32 unk_0_0:10;
+    u8 unk_0_10:1;
+    u32 unk_0_11:2;
     u8 unk_0_13:2;
-    u32 unk_0_15:6;
+    u16 unk_0_15:6 __attribute__((packed));
     u32 unk_0_21:11;
     u16 unk_4;
     u16 unk_6;

@@ -368,7 +368,7 @@ F_080CC45C:
     ldr	r0, [r5, #0]
     add	r0, r0, r4
     movs	r1, #0
-    bl	F_080E6670
+    bl	FindSaveDay
     cmp	r0, #0
     beq	.L_skip_15
 .L_skip_11:

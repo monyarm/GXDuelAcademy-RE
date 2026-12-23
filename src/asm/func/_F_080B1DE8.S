@@ -32,7 +32,7 @@ F_080B1DE8:
     .word .L_case_14
 .L_case:
     ldr	r2, =CardListScreen
-    ldr	r0, =CardListScreen_unk_1822_0
+    ldr	r0, =CardListScreen_related_shown
     add	r1, r2, r0
     movs	r6, #1
     add	r0, r6, #0
@@ -202,7 +202,7 @@ F_080B1DE8:
     orr	r0, r1
     strb	r0, [r3, #0]
     ldr	r0, =CardListScreen
-    ldr	r2, =CardListScreen_unk_1822_0
+    ldr	r2, =CardListScreen_related_shown
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
     lsl	r1, r0, #26

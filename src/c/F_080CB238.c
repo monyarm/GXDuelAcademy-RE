@@ -4,14 +4,14 @@
 #include "structs/SaveData.h"
 s32 GetDuelStatByType(u32 character, u32 stat);
 u16 GetFlag(u32 flag);
-s32 F_080E6670(u32 day, u32);
+s32 FindSaveDay(u32 day, u32);
 
 /* the text a character says by the player's rank; a third of the time on some free mornings another one */
 u32 F_080CB238(void) {
     u32 text = 0;
 
     if (SaveData.rank <= 10 && SaveData.period == 0 && GetDuelStatByType(2, 6) > 0 && !GetFlag(7) &&
-        !F_080E6670(SaveData.week_day, 2) && !F_080E6670(SaveData.week_day, 1) &&
+        !FindSaveDay(SaveData.week_day, 2) && !FindSaveDay(SaveData.week_day, 1) &&
         Mod(Random() & 0xFFFF, 3) == 0)
         text = 561;
     if (text == 0) {

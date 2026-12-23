@@ -1,0 +1,30 @@
+#include "global.h"
+#include "card_ids.h"
+#include "game/action.h"
+#include "game/card.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/Duelist.h"
+
+s32 RevealCut4764(u16 location); /* sic: it takes the effect first, then the location */
+s32 F_0801A8A4(u16 location, u32);
+void QueueActionParams(u32 action, u32 a, u32 b);
+void QueueLinkCardOrZone(u32 player, u32 card, u32 target, u32 kind);
+void F_08018850(u32 location);
+
+/* the player takes control of the target */
+s32 EffectTakeControl(struct CardEffectArgs *args) {
+    if (args->negated) return 0;
+    if (args->target_count == 1) {
+        u16 location = args->targets[0];
+        u16 card = LOCATION_CARD(location).card; /* not read, but it sets the order of the loads */
+
+        if (!RevealCut4764(args->targets[0]) && F_0801A8A4(args->targets[0], 0)) {
+            QueueActionParams(PLAYER_ACTION(args->player, 59), args->targets[0], 21);
+            QueueLinkCardOrZone(args->player, args->location, args->targets[0], 4);
+            if (card_number_to_id[LOCATION_CARD(args->location).card] == CARD_RESHEF_THE_DARK_BEING)
+                F_08018850(args->location);
+        }
+    }
+    return 0;
+}

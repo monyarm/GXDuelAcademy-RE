@@ -1,6 +1,8 @@
 #ifndef ENDING_SCREEN_H
 #define ENDING_SCREEN_H
 
+#include "structs/ObjAnime.h"
+
 struct EndingScreen
 {
     u8 step;
@@ -17,7 +19,7 @@ struct EndingScreen
     u16 unk_E;
     u8 unk_10;
     u8 order[70];
-    u8 unk_57[0x29];
+    struct ObjAnime objects[2]; /* the Winged Kuribohs of the card */
 };
 
 extern struct EndingScreen EndingScreen;

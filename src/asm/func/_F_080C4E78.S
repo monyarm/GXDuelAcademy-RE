@@ -107,7 +107,7 @@ F_080C4E78:
     ldrh	r3, [r0, #0]
     add	r0, r5, #0
     add	r1, r6, #0
-    bl	F_080C4DE0
+    bl	Draw24x24Picture
     lsl	r0, r6, #16
     orr	r5, r0
     add	r0, r5, #0
@@ -195,7 +195,7 @@ F_080C4E78:
     ldrh	r3, [r0, #0]
     add	r0, r5, #0
     add	r1, r6, #0
-    bl	F_080C4DE0
+    bl	Draw24x24Picture
 .L_skip_9:
     add	r7, #1
     cmp	r7, #7

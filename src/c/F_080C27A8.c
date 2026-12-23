@@ -10,7 +10,7 @@ s32 F_080C27A8(void) {
     if (BIT(p0[v1], 6) != 0) F_080C21A4();
     if (BIT(p0[v1], 7) != 0) F_080C21EC();
     if (FIELD(p0[v1], 0, 2) == 0) {
-        F_080C222C(1, 1);
+        DrawBioProgress(1, 1);
         F_080C20DC(6);
         F_08001E28();
         v1 = 0;

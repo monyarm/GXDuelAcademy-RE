@@ -27,7 +27,7 @@ struct Unk1DC
     u8 unk_0[4];
     void (*unk_4)(void); /* the SysState.vblank_callback the screen replaced */
     s16 unk_8;
-    u8 unk_A[2];
+    s16 frames;
     u16 unk_C;
     u8 unk_E[2];
     u8 unk_10_0:4;

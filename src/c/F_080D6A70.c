@@ -4,7 +4,7 @@ void F_080D65DC(u16);
 void F_080D6688(u16);
 void F_080D6708(u16);
 void F_080D677C(u16);
-void F_080D67C8(u16);
+void DrawCardLevelOrSubtype(u16);
 void F_080D688C(u16);
 
 /* draws a card with its picture, icons and texts */
@@ -18,7 +18,7 @@ void F_080D6A70(u16 card) {
     F_080D6688(card);
     F_080D6708(card);
     F_080D677C(card);
-    F_080D67C8(card);
+    DrawCardLevelOrSubtype(card);
     F_080D688C(card);
     map = (u16 *)((u8 *)&VRAM + 0x1040);
     tile = 1;

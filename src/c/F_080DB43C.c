@@ -1,9 +1,9 @@
 #include "global.h"
+#include "structs/EndingScreen.h"
 #include "structs/ObjAnime.h"
 #include "structs/TextState.h"
 #include "game/objanime.h"
 extern const s16 sine_table[];
-extern struct ObjAnime UnkRam_02019ECC;
 
 /* draws the object on a circle around the middle of the screen */
 void F_080DB43C(s32 radius, s32 n, u8 angle) {
@@ -13,5 +13,5 @@ void F_080DB43C(s32 radius, s32 n, u8 angle) {
     angle = angle + step;
     x = (radius * sine_table[angle & 127]) / 256 + 120;
     y = (radius * sine_table[(angle + 32) & 127]) / 256 + 80;
-    ObjAnimeDraw(&UnkRam_02019ECC, x | y << 16, 0, 1);
+    ObjAnimeDraw(&EndingScreen.objects[1], x | y << 16, 0, 1);
 }

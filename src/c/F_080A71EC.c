@@ -4,7 +4,7 @@
 
 s32 Div(s32 a, s32 b);
 void F_080A55B0(void);
-void F_080A56B4(u32);
+void ShowExamNumber(u32);
 s32 F_080A57F0(void);
 s32 F_080A5838(void);
 s32 F_080A5880(void);
@@ -15,7 +15,7 @@ s32 F_080A71EC(void) {
     struct Unk1DC *screen = SysState.unk_1DC;
 
     if (!screen->unk_544_6) {
-        F_080A56B4((u8)screen->unk_C + 1);
+        ShowExamNumber((u8)screen->unk_C + 1);
         screen->unk_8 = 30;
         screen->unk_544_6 = 1;
     }

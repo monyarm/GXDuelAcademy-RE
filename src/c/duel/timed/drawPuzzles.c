@@ -7,7 +7,7 @@ void DrawPuzzleLevelTitle(u16 y, u16 entry);
 void DrawPuzzleLevelBar(u16 x, u16 y, u16 entry);
 void PulsePaletteColor(u32 palette, u32 color, u32 time);
 void DrawPuzzleCursor(u16 puzzle);
-void F_080EABD0(u16 entry, u16 picture, u16 x);
+void DrawPuzzlePlates(u16 entry, u16 picture, u16 x);
 
 /* draws the chosen entry of the list, with its cursor once `shown` */
 void DrawPuzzles(u16 shown) {
@@ -20,5 +20,5 @@ void DrawPuzzles(u16 shown) {
         PulsePaletteColor(5, 15, SysState.vblank_count >> 2);
         DrawPuzzleCursor(TimedDuelScreen.chosen_puzzle);
     }
-    F_080EABD0(PUZZLE_LEVEL, TimedDuelScreen.puzzle_count, x);
+    DrawPuzzlePlates(PUZZLE_LEVEL, TimedDuelScreen.puzzle_count, x);
 }

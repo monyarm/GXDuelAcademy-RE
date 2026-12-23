@@ -105,9 +105,6 @@
 .equ UnkRam_02019E34, 0x02019E34
 .equ UnkRam_02019E48, 0x02019E48
 .equ EndingScreen, 0x02019E60
-.equ UnkRam_02019E71, 0x02019E71
-.equ UnkRam_02019EB8, 0x02019EB8
-.equ UnkRam_02019ECC, 0x02019ECC
 .equ UnkRam_02019EE0, 0x02019EE0
 .equ UnkRam_0201A558, 0x0201A558
 .equ AiSummonList, 0x0201A610   @ the summons the AI can make, 16 halfwords (AddAiSummon), then their number

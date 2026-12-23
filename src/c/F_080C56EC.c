@@ -5,7 +5,7 @@ s32 F_080C4E78(void);
 s32 F_080B0234(s32);
 s32 F_080B0744(void);
 u32 F_080B06F4(void);
-void F_080C6CF0(void);
+void LoadPdaScreen(void);
 s32 F_080C51C4(void);
 
 /* one step of the PDA's deck list */
@@ -22,7 +22,7 @@ void F_080C56EC(void) {
             break;
         case 5:
             if (F_080B06F4()) {
-                F_080C6CF0();
+                LoadPdaScreen();
                 PdaScreen.unk_10_0 = 7;
             }
             break;

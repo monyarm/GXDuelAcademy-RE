@@ -5,8 +5,8 @@ struct MonsterRecord
 {
     u16 unk_0;
     u8 location;
-    u8 unk_3_0:1;
-    u8 unk_3_1:7;
+    u32 unk_3_0:1;
+    u32 unk_3_1:7;
     u16 unk_4_0:1;
     u16 unk_4_1:8;
     u16 unk_4_9:1;
