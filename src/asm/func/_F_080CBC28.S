@@ -60,7 +60,7 @@ F_080CBC28:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E2634
+    bl	FadeIn
     cmp	r0, #1
     bne	.L_skip_2
     b	.L_skip_3
@@ -118,7 +118,7 @@ F_080CBC28:
     lsl	r0, r1, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     ldrb	r4, [r4, #0]
     lsl	r1, r4, #27
     lsr	r0, r1, #30

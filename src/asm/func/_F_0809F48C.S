@@ -36,7 +36,7 @@ F_0809F48C:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #1
     bne	.L_skip_4
     movs	r0, #128
@@ -56,7 +56,7 @@ F_0809F48C:
     bl	F_080E967C
     b	.L_skip_8
 .L_skip_5:
-    bl	F_080EA480
+    bl	RunPuzzleScreen
 .L_skip_8:
     lsl	r0, r0, #16
     lsr	r0, r0, #16

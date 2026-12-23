@@ -36,7 +36,7 @@ F_0801A8A4:
     and	r5, r0
     movs	r0, #1
     sub	r0, r0, r3
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     mov	sl, r0
     cmp	r6, #255
     beq	.L_skip

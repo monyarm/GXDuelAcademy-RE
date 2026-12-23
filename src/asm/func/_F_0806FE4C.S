@@ -18,7 +18,7 @@ F_0806FE4C:
     beq	.L_skip
     mov	r0, r8
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     cmp	r0, r4
     beq	.L_skip
     mov	r0, r8

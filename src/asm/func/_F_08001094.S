@@ -86,7 +86,7 @@ F_08001094:
     str	r0, [r2, #4]
     ldr	r5, =str_licensed_by_nintendo
     add	r0, r5, #0
-    bl	F_080DE6D8
+    bl	GetAsciiTextWidth
     movs	r4, #240
     sub	r4, r4, r0
     lsr	r0, r4, #31
@@ -250,7 +250,7 @@ F_08001094:
     .ltorg
 .L_skip_2:
     movs	r0, #2
-    bl	F_080E25BC
+    bl	FadeOut
     lsl	r0, r0, #16
     lsr	r0, r0, #16
 .L_return:

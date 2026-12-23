@@ -67,7 +67,7 @@ EventNameEntry:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #1
     beq	.L_skip_4
     b	.L_skip_3
@@ -174,7 +174,7 @@ EventNameEntry:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E2634
+    bl	FadeIn
     cmp	r0, #1
     bne	.L_skip_3
     movs	r7, #0

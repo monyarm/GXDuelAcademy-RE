@@ -40,7 +40,7 @@ F_0809E780:
 .L_skip:
     bl	F_0809CD50
     bl	F_0809CBF4
-    bl	F_0809CC60
+    bl	DrawPeriodIcon
     movs	r0, #30
     strh	r0, [r4, #18]
     ldr	r1, =SysState

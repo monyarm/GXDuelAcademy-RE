@@ -72,7 +72,7 @@ F_080E97B4:
 .L_skip_7:
     movs	r0, #4
     add	r1, r4, #0
-    bl	F_08006DD8
+    bl	StartDuel
     ldr	r0, =SysState
     movs	r1, #129
     lsl	r1, r1, #2

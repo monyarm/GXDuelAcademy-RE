@@ -1,0 +1,19 @@
+#include "global.h"
+#include "structs/TimedDuelScreen.h"
+
+void F_080EA814(u32 x, u32 y, u32 index);
+
+/* slides five rows out to the right one after the other, all but one */
+void F_080EA854(u16 frame, s32 except) {
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        u16 x = 0;
+        u16 index = (TimedDuelScreen.unk_16_4 + i) % TimedDuelScreen.unk_16_0;
+
+        if (except != i) {
+            if (frame > (5 - i) * 8) x = (frame - (5 - i) * 8) * 12;
+        }
+        if (x < 240) F_080EA814(x, (u16)(24 + i * 24), index);
+    }
+}

@@ -48,7 +48,7 @@ F_080E19A0:
     ldr	r0, [r1, #0]
     cmp	r0, #0
     bne	.L_skip_3
-    ldr	r0, =F_080CCEAC+1
+    ldr	r0, =RunDay+1
     str	r0, [r1, #0]
 .L_skip_3:
     ldr	r0, [r1, #0]
@@ -56,8 +56,8 @@ F_080E19A0:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_loop_2
-    ldr	r0, =F_080CCEAC+1
-    bl	F_080E17E0
+    ldr	r0, =RunDay+1
+    bl	StartScreen
     b	.L_loop_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

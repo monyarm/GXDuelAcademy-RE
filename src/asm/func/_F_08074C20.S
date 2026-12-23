@@ -12,12 +12,12 @@ F_08074C20:
     movs	r0, #0
     mov	r9, r0
     mov	r0, r8
-    bl	CheckPlayerCanActivateEffects
+    bl	CanPlayerSpecialSummon
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     str	r0, [sp, #188]
     mov	r0, r8
-    bl	F_0806DF2C
+    bl	CanPlayerNormalSummon
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     str	r0, [sp, #192]

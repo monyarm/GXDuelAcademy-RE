@@ -3,10 +3,20 @@
 
 struct Layer
 {
-    u8 unk_0[0xAA];
+    u16 unk_0; /* of a room's two: the character (EventNpcPart) */
+    u8 unk_2[4];
+    u16 unk_6;
+    u16 unk_8;
+    u16 unk_A;
+    u16 unk_C;
+    u8 unk_E[0x96];
+    u16 unk_A4;
+    u16 unk_A6;
+    u8 unk_A8[2];
     u8 in_use:1;
     u8 unk_AA_1:1; /* set by F_08001958, cleared by F_08001990 */
-    u8 unk_AA_2:6;
+    u8 unk_AA_2:1; /* set and cleared by F_080014B0 */
+    u8 unk_AA_3:5;
     u8 unk_AB[1];
 };
 

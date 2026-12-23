@@ -33,7 +33,7 @@ F_0800586C:
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
     movs	r1, #1
-    bl	F_080E592C
+    bl	RemoveCardFromTrunk
 .L_skip_4:
     bl	F_08005604
     lsl	r0, r0, #16

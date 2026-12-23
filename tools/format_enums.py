@@ -40,6 +40,8 @@ HEADERS = {
 # enums of a u16 field: old_agbcc compiles an enum-typed bitfield like the u16 only when the enum is
 # two bytes, which takes `packed` and a member above 255
 TWO_BYTES = {'Room'}
+# one byte: the save data reads its period as a byte
+ONE_BYTE = {'Period'}
 
 
 def header(name: str, enums: list, registry: dict) -> str:
@@ -53,7 +55,7 @@ def header(name: str, enums: list, registry: dict) -> str:
             out.append(f'    {prefix}COUNT = {len(fwd)},')
         if tag in TWO_BYTES:
             out.append(f'    {prefix}TWO_BYTES = 0xFFF, /* no value: gives the packed enum its size */')
-        out += ['} __attribute__((packed));' if tag in TWO_BYTES else '};', '']
+        out += ['} __attribute__((packed));' if tag in TWO_BYTES or tag in ONE_BYTE else '};', '']
     out.append('#endif')
     return '\n'.join(out) + '\n'
 

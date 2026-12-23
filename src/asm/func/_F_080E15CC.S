@@ -37,7 +37,7 @@ F_080E15CC:
     ldr	r1, [r4, #0]
     ldr	r2, [r4, #4]
     add	r0, r6, #0
-    bl	F_080E1574
+    bl	AddCopiesToSavedDeck
     add	r4, #8
     sub	r5, #1
     cmp	r5, #0

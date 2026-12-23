@@ -634,7 +634,7 @@ CanMonsterAttack:
     mov	r0, r9
     mov	r1, sl
     movs	r2, #3
-    bl	F_08010FA4
+    bl	CountOtherTributableMonsters
     cmp	r0, #0
     bne	.L_skip_46
     b	.L_skip

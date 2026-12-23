@@ -94,7 +94,7 @@ F_080C8014:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #0
     beq	.L_skip_9
     ldrb	r0, [r4, #1]

@@ -27,14 +27,14 @@ F_080DB9BC:
     .word .L_case_7
     .word .L_case_8
 .L_case:
-    bl	F_080DB3F8
+    bl	RunEndingCongratulations
     cmp	r0, #0
     bne	.L_skip_3
     b	.L_skip_4
 .L_skip_3:
     b	.L_skip_5
 .L_case_2:
-    bl	F_080DB0A4
+    bl	RunEndingCredits
     cmp	r0, #0
     bne	.L_skip_6
     b	.L_skip_4
@@ -83,7 +83,7 @@ F_080DB9BC:
     movs	r3, #0
     bl	ObjAnimeDraw
 .L_skip_9:
-    bl	F_080DB748
+    bl	RunEndingCard
     cmp	r0, #0
     beq	.L_skip_4
     b	.L_skip_8
@@ -129,7 +129,7 @@ F_080DB9BC:
     movs	r3, #0
     bl	ObjAnimeDraw
     movs	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r0, =VRAM + 0xF000
@@ -155,7 +155,7 @@ F_080DB9BC:
     .ltorg
 .L_case_7:
     movs	r0, #1
-    bl	F_080E2634
+    bl	FadeIn
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r0, =EndingScreen

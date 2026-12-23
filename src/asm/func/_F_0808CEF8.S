@@ -10,7 +10,7 @@ F_0808CEF8:
     lsl	r0, r1, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #0
     beq	.L_skip
     bl	ClearScreenFade

@@ -491,7 +491,7 @@ F_08079200:
     cmp	r0, #0
     beq	.L_skip_19
     mov	r0, r8
-    bl	CheckPlayerCanActivateEffects
+    bl	CanPlayerSpecialSummon
     cmp	r0, #0
     beq	.L_skip_19
     add	r1, r4, #0

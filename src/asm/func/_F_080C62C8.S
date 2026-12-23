@@ -44,7 +44,7 @@ F_080C62C8:
     b	.L_skip
     .ltorg
 .L_case_4:
-    bl	F_080C86E0
+    bl	RunCardTrade
     cmp	r0, #0
     beq	.L_case_3
     ldr	r0, =PdaScreen

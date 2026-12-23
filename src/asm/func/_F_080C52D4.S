@@ -41,11 +41,11 @@ F_080C52D4:
     beq	.L_skip_2
     add	r0, r7, #0
     add	r1, r6, #0
-    bl	F_080E5AD4
+    bl	CountCardInMainDeck
     add	r4, r0, #0
     add	r0, r7, #0
     add	r1, r6, #0
-    bl	F_080E5B3C
+    bl	CountCardInSideDeck
     add	r4, r4, r0
     lsl	r4, r4, #16
     lsr	r0, r4, #16
@@ -111,7 +111,7 @@ F_080C52D4:
     beq	.L_skip_8
     add	r0, r7, #0
     add	r1, r6, #0
-    bl	F_080E5B3C
+    bl	CountCardInSideDeck
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r5, #2
@@ -170,7 +170,7 @@ F_080C52D4:
     beq	.L_skip_13
     add	r0, r7, #0
     add	r1, r6, #0
-    bl	F_080E5A74
+    bl	CountCardInFusionDeck
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r5, #2

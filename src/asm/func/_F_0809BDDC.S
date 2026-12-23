@@ -19,7 +19,7 @@ F_0809BDDC:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E2634
+    bl	FadeIn
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #0

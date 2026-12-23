@@ -29,7 +29,7 @@ ReplaceNumberInTemplate:
     bne	.L_skip_3
     add	r0, r5, #0
     add	r1, r2, #0
-    bl	F_080E1E44
+    bl	AppendFullWidthNumber
     b	.L_skip_4
     .ltorg
 .L_skip_3:

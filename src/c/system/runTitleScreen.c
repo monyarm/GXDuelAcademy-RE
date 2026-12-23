@@ -11,7 +11,7 @@ extern const StepFunc title_steps[];
 void F_080E8C30(void);
 void F_080E8C40(void);
 
-s32 F_080E94E8(void) {
+s32 RunTitleScreen(void) {
     s32 step;
 
     if (title_steps[step = SysState.step_1] != NULL) {

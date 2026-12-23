@@ -9,7 +9,7 @@ struct Off0
 };
 s32 F_080E8DEC(void) {
     F_080E84C0();
-    if (F_080E2634(SAVE_OPTION_0_3 + 1) != 0) {
+    if (FadeIn(SAVE_ANIMATION_SPEED + 1) != 0) {
         if (((struct Off0 *)&ScreenWork)->m8 != 0) {
             PlayMusic(18);
         } else {

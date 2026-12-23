@@ -230,7 +230,7 @@ EffectMonsterGate:
     ldrb	r2, [r5, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    bl	CheckPlayerCanActivateEffects
+    bl	CanPlayerSpecialSummon
     cmp	r0, #0
     bne	.L_skip_13
     ldrb	r4, [r5, #0]

@@ -45,12 +45,12 @@ EventUnlockMail:
     bl	ReplaceStringInTemplate2
     add	r0, r7, #0
     movs	r1, #12
-    bl	F_0809DBA0
+    bl	StartMessage
     ldrb	r0, [r5, #0]
     orr	r0, r6
     strb	r0, [r5, #0]
 .L_skip:
-    bl	F_0809DBB4
+    bl	RunMessage
     cmp	r0, #5
     bne	.L_skip_3
     bl	UpdateHeadChecksum

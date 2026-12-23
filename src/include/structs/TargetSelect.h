@@ -43,7 +43,7 @@ struct TargetSelect
     /* asked of the player (SetTargetSelectRequest, FlushTargetSelectRequest) */
     u8 request_player:1;
     u8 unk_30_11:1;
-    u32 request:6;
+    u16 request:6 __attribute__((packed));
     u32 unk_30_18:14;
     u16 request_arg;
     u16 unk_36;

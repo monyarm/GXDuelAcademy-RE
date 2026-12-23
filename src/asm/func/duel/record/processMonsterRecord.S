@@ -33,7 +33,7 @@ ProcessMonsterRecord:
     ldrb	r1, [r4, #3]
     lsl	r0, r1, #31
     lsr	r0, r0, #31
-    bl	CheckPlayerCanActivateEffects
+    bl	CanPlayerSpecialSummon
     cmp	r0, #0
     bne	.L_skip
     b	.L_skip_2
@@ -61,7 +61,7 @@ ProcessMonsterRecord:
     ldrb	r2, [r4, #3]
     lsl	r0, r2, #31
     lsr	r0, r0, #31
-    bl	F_0806DF2C
+    bl	CanPlayerNormalSummon
     cmp	r0, #0
     bne	.L_skip_4
     b	.L_skip_2

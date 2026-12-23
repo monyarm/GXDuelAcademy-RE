@@ -87,7 +87,7 @@ F_080BF8FC:
     lsl	r0, r1, #26
     lsr	r0, r0, #27
     add	r1, r6, #0
-    bl	F_080E5AD4
+    bl	CountCardInMainDeck
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #16
@@ -96,7 +96,7 @@ F_080BF8FC:
     lsl	r0, r2, #26
     lsr	r0, r0, #27
     add	r1, r6, #0
-    bl	F_080E5B3C
+    bl	CountCardInSideDeck
     add	r4, r4, r0
     lsl	r4, r4, #16
     lsr	r4, r4, #16

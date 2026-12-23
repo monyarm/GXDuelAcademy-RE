@@ -29,7 +29,7 @@ RoomMenuTransitionUpdate:
 .L_skip_6:
     b	.L_skip_4
 .L_skip_3:
-    bl	F_0809E1D4
+    bl	SetUpRoomBackgrounds
     movs	r0, #170
     lsl	r0, r0, #1
     add	r2, r4, r0

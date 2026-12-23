@@ -133,7 +133,7 @@ F_0802F73C:
     add	r4, r0, r1
     ldrh	r1, [r4, #0]
     add	r0, r3, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     movs	r1, #1
     neg	r1, r1
     cmp	r0, r1

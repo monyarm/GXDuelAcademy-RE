@@ -97,7 +97,7 @@ EventDuel:
     strh	r0, [r7, #18]
     mov	r0, r9
     add	r1, r5, #0
-    bl	F_08006DD8
+    bl	StartDuel
     cmp	r0, #0
     bne	.L_skip_10
     movs	r0, #1
@@ -174,7 +174,7 @@ EventDuel:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #1
     beq	.L_skip_16
     b	.L_skip_15
@@ -279,7 +279,7 @@ EventDuel:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E2634
+    bl	FadeIn
     cmp	r0, #1
     bne	.L_skip_15
     movs	r4, #0

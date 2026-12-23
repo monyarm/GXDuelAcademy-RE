@@ -89,7 +89,7 @@ RecordMonsterSummon:
     strh	r0, [r4, #4]
     mov	r0, r9
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     add	r2, r0, #0
     mov	r3, r8
     and	r2, r3

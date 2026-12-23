@@ -10,7 +10,7 @@ F_0807380C:
     beq	.L_skip
     movs	r0, #1
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     movs	r1, #1
     neg	r1, r1
     cmp	r0, r1
@@ -37,7 +37,7 @@ F_0807380C:
     str	r0, [r4, #48]
     movs	r0, #1
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #4

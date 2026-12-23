@@ -27,14 +27,14 @@ F_080E71D4:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #0
     bne	.L_skip_6
     b	.L_skip_7
 .L_skip_6:
     ldr	r0, =ScreenWork
     ldrh	r0, [r0, #0]
-    ldr	r2, =UnkRam_03001800
+    ldr	r2, =NextScreen
     ldr	r3, =ScreenWork + 0x10
     movs	r1, #0
     bl	F_08003B5C

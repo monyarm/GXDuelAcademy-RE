@@ -12,7 +12,7 @@ extern const StepFunc room_steps[];
 void F_0809E094(void);
 void F_0809E0A4(void);
 
-s32 F_0809FCA0(void) {
+s32 RunRoom(void) {
     s32 step;
 
     if (room_steps[step = SysState.step_1] != NULL) {

@@ -1,0 +1,21 @@
+#include "global.h"
+#include "structs/TextState.h"
+#include "structs/SysState.h"
+#include "structs/Unk1DC.h"
+
+extern const struct
+{
+    u16 unk_0[4];
+    u16 unk_8[4];
+} table_17D7124;
+
+s32 F_080A8194(u32, u32, u32, u32, u32);
+void F_080A8360(void *, u32, u32);
+
+void F_080A4744(u32 n) {
+    struct Unk1DC *screen = SysState.unk_1DC;
+    s32 value = F_080A8194(0, 0, 0x50005, 0, 0x2000);
+
+    n = screen->unk_260 - 1 > n ? n : screen->unk_260 - 1;
+    F_080A8360(screen->unk_484[n], value, table_17D7124.unk_8[n] >> 1);
+}

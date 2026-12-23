@@ -7,7 +7,7 @@ F_0809A934:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #0
     bne	.L_skip
     movs	r0, #0

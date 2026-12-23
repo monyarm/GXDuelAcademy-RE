@@ -7,7 +7,7 @@ s32 F_080C51E8(void) {
         CallFunctionBxR0();
         v0 = 0;
     } else {
-        v0 = (u16)F_080C5EF8();
+        v0 = (u16)RunPdaPage();
     }
     return v0;
 }

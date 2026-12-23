@@ -65,7 +65,7 @@ RecordMonsterReposition:
     bne	.L_skip
     add	r0, r6, #0
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     add	r2, r0, #0
     and	r2, r7
     lsl	r2, r2, #1

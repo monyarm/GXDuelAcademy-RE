@@ -46,7 +46,7 @@ RoomUiUpdate:
 .L_skip_2:
     bl	F_0809CD50
     bl	F_0809CBF4
-    bl	F_0809CC60
+    bl	DrawPeriodIcon
     movs	r0, #1
     pop	{r4}
     pop	{r1}

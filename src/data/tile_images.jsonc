@@ -20,7 +20,7 @@
   // Clock icons drawn into the BG at the top of the room screen (bank 13,
   // the location banner's palette): the weekday (_F_0809CBF4, 7 pointers at
   // 0x13E9F30, picked by the day counter mod 7) and the period
-  // (_F_0809CC60, 3 pointers + 0 at 0x13E9F4C; 3 frames of 3x3 tiles each)
+  // (DrawPeriodIcon, 3 pointers + 0 at 0x13E9F4C; 3 frames of 3x3 tiles each)
   "ui/clock/sun": {"run": "ui_clock_sun", "tiles": "0x13E9F64", "count": 9, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},
   "ui/clock/mon": {"run": "ui_clock_sun", "tiles": "0x13EA094", "count": 9, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},
   "ui/clock/tue": {"run": "ui_clock_sun", "tiles": "0x13EA1C4", "count": 9, "width": 3, "bpp": 4, "view_palette": "0x13E9F10", "colors": 16, "sized": true},

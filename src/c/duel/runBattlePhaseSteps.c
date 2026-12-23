@@ -10,7 +10,7 @@ typedef u16 (*BattlePhaseStep)(u32 player);
 
 extern const BattlePhaseStep battle_phase_steps[];
 
-s32 F_08063D04(u32 player) {
+s32 RunBattlePhaseSteps(u32 player) {
     if (battle_phase_steps[DUEL_FIELD->select.phase_step] != NULL) {
         if (battle_phase_steps[DUEL_FIELD->select.phase_step](player)) {
             DUEL_FIELD->select.phase_substep = 0;

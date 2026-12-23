@@ -10,15 +10,35 @@ struct ObjWindowPiece
 /* what SysState.unk_1DC points at in the screens at 0x080A4000..0x080A8000 */
 struct Unk1DC
 {
-    u8 unk_0[0x12];
+    u8 unk_0[4];
+    void (*unk_4)(void); /* the SysState.unk_1E4 the screen replaced */
+    u8 unk_8[4];
+    u16 unk_C;
+    u8 unk_E[4];
     u16 unk_12;
-    u16 unk_14;
-    u8 unk_16[6];
+    s16 unk_14;
+    u8 unk_16[2];
+    u32 unk_18;
     u16 unk_1C;
-    u8 unk_1E[0x4A6];
+    u8 unk_1E[0x2E];
+    u16 unk_4C;
+    u16 unk_4E;
+    u16 unk_50;
+    s16 unk_52;
+    u16 unk_54;
+    u16 unk_56;
+    u8 unk_58[0x208];
+    u16 unk_260;
+    u8 unk_262[0x222];
+    u8 unk_484[4][16];
     u16 unk_4C4;
     u16 unk_4C6;
-    u8 unk_4C8[0xC];
+    u16 unk_4C8;
+    u16 unk_4CA;
+    u16 unk_4CC;
+    u16 unk_4CE;
+    u16 unk_4D0;
+    u16 unk_4D2;
     void *unk_4D4[2];
     u8 unk_4DC[0x24];
     void *unk_500[7];
@@ -29,12 +49,15 @@ struct Unk1DC
     u16 unk_53C;
     u16 unk_53E;
     u32 unk_540;
-    u8 unk_544_0:2;
+    u8 unk_544_0:1;
+    u8 unk_544_1:1;
     u8 unk_544_2:1;
     u8 unk_544_3:1;
     u8 unk_544_4:1;
     u8 unk_544_5:3;
-    u8 unk_545[3];
+    u8 unk_545_0:4;
+    u8 unk_545_4:4;
+    u8 unk_546[2];
 }; /* size 0x548 */
 
 #endif

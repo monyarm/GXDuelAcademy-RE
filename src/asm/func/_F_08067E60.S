@@ -1371,7 +1371,7 @@ F_08067E60:
     cmp	r0, #0
     beq	.L_skip_78
     add	r0, r7, #0
-    bl	CheckPlayerCanActivateEffects
+    bl	CanPlayerSpecialSummon
     cmp	r0, #0
     beq	.L_skip_78
     add	r0, r7, #0
@@ -1451,7 +1451,7 @@ F_08067E60:
     cmp	r0, #0
     beq	.L_skip_79
     add	r0, r7, #0
-    bl	CheckPlayerCanActivateEffects
+    bl	CanPlayerSpecialSummon
     cmp	r0, #0
     beq	.L_skip_79
     add	r0, r7, #0

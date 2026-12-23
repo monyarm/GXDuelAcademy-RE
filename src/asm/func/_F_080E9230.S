@@ -7,7 +7,7 @@ F_080E9230:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     bl	F_080E84C0

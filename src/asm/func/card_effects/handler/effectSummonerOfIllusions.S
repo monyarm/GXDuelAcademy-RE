@@ -48,7 +48,7 @@ EffectSummonerOfIllusions:
     lsr	r1, r3, #24
     add	r3, r1, #0
     movs	r2, #3
-    bl	F_08010FA4
+    bl	CountOtherTributableMonsters
     cmp	r0, #0
     bne	.L_skip_5
     b	.L_skip_2

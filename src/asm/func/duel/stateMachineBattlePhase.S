@@ -473,7 +473,7 @@ StateMachineBattlePhase:
 .else
     .hword 0x2000
 .endif
-    bl	F_08063D04
+    bl	RunBattlePhaseSteps
     cmp	r0, #0
     beq	.L_skip_11
     ldr	r2, .L_pool_46

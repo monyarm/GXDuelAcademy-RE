@@ -41,7 +41,7 @@ F_080C63C0:
 .L_case_2:
     movs	r0, #1
     movs	r1, #0
-    bl	F_08006DD8
+    bl	StartDuel
     cmp	r0, #0
     beq	.L_skip_4
     ldr	r0, =PdaScreen

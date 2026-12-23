@@ -185,7 +185,7 @@ F_080C84A0:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #0
     beq	.L_skip_5
     bl	BgResetOffsets
@@ -214,7 +214,7 @@ F_080C84A0:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E2634
+    bl	FadeIn
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r1, =CardTrade

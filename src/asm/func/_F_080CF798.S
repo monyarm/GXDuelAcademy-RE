@@ -509,7 +509,7 @@ F_080CF798:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     add	r0, r4, #0
-    bl	F_080E5AD4
+    bl	CountCardInMainDeck
     cmp	r0, #0
     bne	.L_skip_21
     b	.L_skip_17
@@ -2029,7 +2029,7 @@ F_080CF798:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     add	r0, r4, #0
-    bl	F_080E5AD4
+    bl	CountCardInMainDeck
     cmp	r0, #0
     bne	.L_skip_80
     add	r4, sp, #36

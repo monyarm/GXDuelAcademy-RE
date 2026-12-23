@@ -11,7 +11,7 @@ struct RoomState
     u16 unk_A;
     const u16 *script; /* the next command of the running event */
     u16 unk_10;
-    u16 unk_12;
+    s16 wait_frames; /* EventWait, ShowBedtimeThought */
     u16 counters[8]; /* of the running command, cleared before the next */
     u32 unk_24;
     u8 unk_28[6];
@@ -41,7 +41,7 @@ struct RoomState
     u8 unk_14C[2];
     u8 unk_14E;
     u8 unk_14F;
-    u32 unk_150;
+    void (*unk_150)(void); /* called each frame unless NULL (ScrollRoomBackgrounds) */
     u8 unk_154_0:1;
     u8 command_started:1; /* the running command has done its first frame */
     u8 script_jumped:1;   /* the command set script itself */

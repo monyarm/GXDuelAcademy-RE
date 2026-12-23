@@ -59,7 +59,7 @@ F_080201A8:
     cmp	r0, #1
     blt	.L_skip
     mov	r0, r9
-    bl	F_0801100C
+    bl	HasFaceUpToonMonster
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_2

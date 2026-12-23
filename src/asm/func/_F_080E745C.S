@@ -8,7 +8,7 @@ F_080E745C:
     beq	.L_skip
     ldr	r0, =ScreenWork
     ldrh	r0, [r0, #0]
-    ldr	r2, =UnkRam_03001800
+    ldr	r2, =NextScreen
     ldr	r3, =ScreenWork + 0x10
     movs	r1, #0
     bl	F_08003B5C

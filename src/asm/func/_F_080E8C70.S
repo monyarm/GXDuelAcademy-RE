@@ -14,7 +14,7 @@ F_080E8C70:
     movs	r4, #0
     ldr	r1, =0x00001001
     strh	r1, [r0, #0]
-    bl	F_080DC4A4
+    bl	ResetBgAffine
 .ifdef REGION_JP
     bl	F_080E3ED8
 .endif

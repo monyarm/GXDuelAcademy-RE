@@ -74,7 +74,7 @@ F_080CBDA0:
     beq	.L_skip_3
     b	.L_case
 .L_skip_3:
-    ldr	r4, =UnkRam_03001800
+    ldr	r4, =NextScreen
     ldrh	r0, [r4, #48]
     cmp	r0, #0
     beq	.L_skip_4
@@ -149,7 +149,7 @@ F_080CBDA0:
     beq	.L_skip_10
     b	.L_case
 .L_skip_10:
-    ldr	r0, =UnkRam_03001800
+    ldr	r0, =NextScreen
     add	r3, r0, #0
     add	r3, #90
     ldrh	r0, [r3, #0]
@@ -200,7 +200,7 @@ F_080CBDA0:
     beq	.L_skip_17
     b	.L_case
 .L_skip_17:
-    ldr	r4, =UnkRam_03001800
+    ldr	r4, =NextScreen
     movs	r1, #78
     add	r1, r1, r4
     mov	ip, r1
@@ -262,7 +262,7 @@ F_080CBDA0:
     bhi	.L_skip_23
     b	.L_case
 .L_skip_23:
-    ldr	r4, =UnkRam_03001800
+    ldr	r4, =NextScreen
     ldrh	r0, [r4, #46]
     cmp	r0, #0
     beq	.L_skip_24
@@ -313,7 +313,7 @@ F_080CBDA0:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_case
-    ldr	r0, =UnkRam_03001800
+    ldr	r0, =NextScreen
     add	r3, r0, #0
     add	r3, #90
     ldrh	r0, [r3, #0]
@@ -346,7 +346,7 @@ F_080CBDA0:
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_case
-    ldr	r0, =UnkRam_03001800
+    ldr	r0, =NextScreen
     add	r3, r0, #0
     add	r3, #90
     ldrh	r0, [r3, #0]

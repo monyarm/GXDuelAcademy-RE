@@ -1218,7 +1218,7 @@ F_0800624C:
 .L_case_50:
     .hword 0xF7FF
     .hword 0xFAA4, 0x2001   @ @	<UNDEFINED> instruction: 0xfaa42001
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #0
     bne	.L_skip_67
     b	.L_F_08006DD2

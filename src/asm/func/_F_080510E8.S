@@ -51,7 +51,7 @@ F_080510E8:
     add	r0, r6, #0
     add	r1, r4, #0
     movs	r2, #3
-    bl	F_08010FA4
+    bl	CountOtherTributableMonsters
     ldrh	r5, [r5, #2]
     cmp	r0, r5
     ble	.L_skip_5

@@ -236,7 +236,7 @@ F_08078E44:
     and	r5, r0
 .L_skip_21:
     movs	r0, #0
-    bl	F_0806DF2C
+    bl	CanPlayerNormalSummon
     cmp	r0, #0
     bne	.L_skip_22
     ldr	r0, =0x0000FFBF
@@ -255,7 +255,7 @@ F_08078E44:
     lsr	r5, r0, #16
 .L_skip_23:
     movs	r0, #0
-    bl	CheckPlayerCanActivateEffects
+    bl	CanPlayerSpecialSummon
     cmp	r0, #0
     bne	.L_skip_24
     ldr	r0, =0x0000EFFF

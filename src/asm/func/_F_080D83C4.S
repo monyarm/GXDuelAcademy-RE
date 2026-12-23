@@ -13,7 +13,7 @@ F_080D83C4:
     b	.L_skip_3
     .ltorg
 .L_skip:
-    bl	F_080D19D4
+    bl	RunPackOpening
     cmp	r0, #0
     beq	.L_skip_3
     bl	F_080D7CBC

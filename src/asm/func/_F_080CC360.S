@@ -8,7 +8,7 @@ F_080CC360:
     add	r1, r5, r0
     movs	r0, #0
     str	r0, [r1, #0]
-    ldr	r6, =UnkRam_03001800
+    ldr	r6, =NextScreen
     add	r0, r6, #0
     movs	r1, #112
     bl	CallsFastClearMemory
@@ -56,7 +56,7 @@ F_080CC360:
     str	r4, [r6, #0]
     b	.L_skip_4
 .L_skip:
-    ldr	r1, =UnkRam_03001800
+    ldr	r1, =NextScreen
     movs	r0, #0
     str	r0, [r1, #0]
 .L_skip_4:
@@ -74,8 +74,8 @@ F_080CC360:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_5
-    ldr	r0, =F_0809FD74+1
-    bl	F_080E17E0
+    ldr	r0, =RunRoomAtNight+1
+    bl	StartScreen
     movs	r0, #0
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

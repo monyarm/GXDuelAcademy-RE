@@ -18,13 +18,13 @@ F_080EEC40:
     ldr	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip
-    bl	F_080E17E0
+    bl	StartScreen
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r0, =F_0809FCA0+1
-    bl	F_080E17E0
+    ldr	r0, =RunRoom+1
+    bl	StartScreen
     movs	r0, #136
     lsl	r0, r0, #2
     add	r1, r4, r0

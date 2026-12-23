@@ -53,7 +53,7 @@ ConditionHasTribute:
     lsr	r3, r5, #24
     movs	r1, #255
     movs	r2, #3
-    bl	F_08010FA4
+    bl	CountOtherTributableMonsters
     cmp	r0, #0
     beq	.L_skip_5
 .L_skip_3:
@@ -66,7 +66,7 @@ ConditionHasTribute:
     movs	r1, #255
 .L_skip_4:
     movs	r2, #3
-    bl	F_08010FA4
+    bl	CountOtherTributableMonsters
     cmp	r0, #0
     beq	.L_skip_5
     movs	r0, #1

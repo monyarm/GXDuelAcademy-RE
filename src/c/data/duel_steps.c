@@ -14,11 +14,11 @@ u16 F_080060B0(void);
 u16 F_08006138(void);
 u16 F_08006150(void);
 u16 F_08006160(void);
-u16 F_080054C4(void);
-u16 F_08005928(void);
-u16 F_08006040(void);
-u16 F_08006178(void);
-u16 F_08005D9C(void);
+u16 RunLinkDuel(void);
+u16 RunCharacterDuel(void);
+u16 RunPoolDuel(void);
+u16 RunDemoDuel(void);
+u16 RunExamDuel(void);
 
 /* RunCharacterDuel */
 const StepFunc character_duel_steps[] = {
@@ -50,5 +50,6 @@ const StepFunc demo_duel_steps[] = {
 };
 
 const struct DuelRunner duel_runners[5] = {
-    {1, 1, F_080054C4}, {2, 0, F_08005928}, {3, 0, F_08006040}, {4, 0, F_08006178}, {5, 0, F_08005D9C},
+    {1, 1, RunLinkDuel}, {2, 0, RunCharacterDuel}, {3, 0, RunPoolDuel},
+    {4, 0, RunDemoDuel}, {5, 0, RunExamDuel},
 };

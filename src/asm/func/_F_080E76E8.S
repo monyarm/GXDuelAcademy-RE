@@ -11,7 +11,7 @@ F_080E76E8:
     lsr	r6, r0, #24
     cmp	r6, #0
     beq	.L_skip
-    ldr	r4, =UnkRam_03001800
+    ldr	r4, =NextScreen
     add	r0, r4, #0
     bl	F_080E3ED8
     movs	r0, #186

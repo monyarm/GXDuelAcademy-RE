@@ -232,7 +232,7 @@ F_080E7A70:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #0
     beq	.L_loop
     movs	r1, #128
@@ -265,7 +265,7 @@ F_080E7A70:
     add	r0, r0, r1
     ldrh	r1, [r0, #0]
     movs	r0, #2
-    bl	F_08006DD8
+    bl	StartDuel
     ldrh	r0, [r4, #4]
     bl	F_080E75A8
     ldr	r3, =SysState

@@ -429,7 +429,7 @@ F_08062E78:
     add	r3, r1, #0
     add	r0, r5, #0
     movs	r2, #3
-    bl	F_08010FA4
+    bl	CountOtherTributableMonsters
     cmp	r0, #0
     bne	.L_skip_38
     movs	r0, #98

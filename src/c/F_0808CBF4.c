@@ -5,7 +5,7 @@ s32 F_0808CBF4(void) {
     volatile u16 *v0;
     s32 v1;
     F_0808BE1C();
-    if (F_080E2634(SAVE_OPTION_0_3 + 1) == 0) {
+    if (FadeIn(SAVE_ANIMATION_SPEED + 1) == 0) {
         v1 = 0;
     } else {
         REG_BLDCNT = 217;

@@ -42,7 +42,7 @@ TimedDuelPackChoiceSm:
     lsr	r0, r0, #24
     add	r1, r1, r0
     movs	r0, #3
-    bl	F_08006DD8
+    bl	StartDuel
     ldrb	r3, [r4, #11]
     lsr	r0, r3, #6
     add	r1, r5, #0

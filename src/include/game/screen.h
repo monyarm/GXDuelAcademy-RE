@@ -28,4 +28,14 @@ extern u32 IrqHandlerTable[]; /* a handler per interrupt source, in the order Ir
         return 1;                                   \
     }
 
+/* the screens the game switches between; each runs until another one is started */
+s32 RunTitleScreen(void);
+s32 RunMapScreen(void);
+s32 RunRoom(void);
+s32 RunRoomAtNight(void);
+
+extern ScreenFunc NextScreen; /* the one the day goes on with, if not the room or map the player is in */
+
+void StartScreen(ScreenFunc screen);
+
 #endif

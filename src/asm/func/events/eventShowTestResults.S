@@ -62,7 +62,7 @@ EventShowTestResults:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #1
     bne	.L_skip_13
     movs	r0, #1
@@ -111,7 +111,7 @@ EventShowTestResults:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E2634
+    bl	FadeIn
     cmp	r0, #1
     bne	.L_skip_13
     movs	r6, #0

@@ -11,7 +11,7 @@ extern const StepFunc map_screen_steps[];
 void F_080ED3BC(void);
 void F_080ED3C0(void);
 
-s32 F_080EED00(void) {
+s32 RunMapScreen(void) {
     s32 step;
 
     if (map_screen_steps[step = SysState.step_1] != NULL) {

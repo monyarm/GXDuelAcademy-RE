@@ -500,7 +500,7 @@ StateMachineDuelScreen:
     and	r1, r2
     strb	r1, [r0, #0]
     movs	r0, #0
-    bl	F_0806A7E4
+    bl	RunBattleSteps
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return

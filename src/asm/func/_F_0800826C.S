@@ -87,7 +87,7 @@ F_0800826C:
     orr	r0, r1
     strh	r0, [r2, #0]
     movs	r0, #1
-    bl	F_080E2634
+    bl	FadeIn
     cmp	r0, #0
     beq	.L_skip_7
     movs	r0, #0
@@ -130,7 +130,7 @@ F_0800826C:
     .ltorg
 .L_skip_4:
     movs	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #0
     bne	.L_skip_8
 .L_skip_7:

@@ -16,7 +16,7 @@ RoomHandlerSlot0:
     movs	r0, #128
     lsl	r0, r0, #19
     strh	r1, [r0, #0]
-    bl	F_080DC4A4
+    bl	ResetBgAffine
     bl	BgResetOffsets
     bl	FadeScreenToBlack
     bl	F_080A4C30

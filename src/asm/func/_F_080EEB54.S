@@ -36,7 +36,7 @@ F_080EEB54:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #1
     bne	.L_skip_4
     ldr	r0, =UnkRam_03002ED0
@@ -53,7 +53,7 @@ F_080EEB54:
     bl	F_080DB820
     b	.L_skip_7
 .L_skip_5:
-    bl	F_080DBB84
+    bl	RunEnding
     cmp	r0, #1
     bne	.L_skip_4
 .L_skip_7:

@@ -59,7 +59,7 @@ EventIntro:
     .word .L_case_40
 .L_case_35:
     movs	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #1
     bne	.L_skip_25
     movs	r0, #1
@@ -69,7 +69,7 @@ EventIntro:
     bl	F_080DB820
     b	.L_skip_26
 .L_case_37:
-    bl	F_080DBB84
+    bl	RunEnding
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -93,7 +93,7 @@ EventIntro:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E2634
+    bl	FadeIn
     cmp	r0, #1
     bne	.L_skip_25
     movs	r6, #0

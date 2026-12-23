@@ -228,7 +228,7 @@ F_08000E88:
     .ltorg
 .L_skip_2:
     movs	r0, #2
-    bl	F_080E25BC
+    bl	FadeOut
     lsl	r0, r0, #16
     lsr	r0, r0, #16
 .L_return:

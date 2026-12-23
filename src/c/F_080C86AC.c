@@ -3,5 +3,5 @@
 
 s32 F_080C86AC(void) {
     F_080C6EF8();
-    return (u16)F_080E25BC(SAVE_OPTION_0_3 + 1);
+    return (u16)FadeOut(SAVE_ANIMATION_SPEED + 1);
 }

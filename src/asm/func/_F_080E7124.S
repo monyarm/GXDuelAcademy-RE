@@ -26,7 +26,7 @@ F_080E7124:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E2634
+    bl	FadeIn
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return
@@ -46,7 +46,7 @@ F_080E7124:
     .ltorg
 .L_skip_2:
 .ifdef REGION_JP
-    bl	F_080DC4A4
+    bl	ResetBgAffine
     bl	F_080E27CC
     bl	BgResetOffsets
     bl	ClearScreenFade

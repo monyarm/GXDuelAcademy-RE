@@ -28,7 +28,7 @@ F_0809F3DC:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #1
     bne	.L_skip_3
     movs	r0, #128
@@ -75,7 +75,7 @@ F_0809F3DC:
     movs	r1, #0
     str	r1, [r0, #0]
     ldr	r0, =RunPda+1
-    bl	F_080E17E0
+    bl	StartScreen
 .L_skip_3:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

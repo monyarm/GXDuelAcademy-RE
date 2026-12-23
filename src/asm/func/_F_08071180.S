@@ -178,7 +178,7 @@ F_08071180:
     lsl	r0, r3, #31
     lsr	r0, r0, #31
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     movs	r1, #127
     mov	r8, r1
     add	r1, r0, #0
@@ -251,7 +251,7 @@ F_08071180:
     ldrb	r4, [r6, #2]
     sub	r0, r7, r1
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     ldrb	r2, [r6, #3]
     lsl	r1, r2, #31
     lsr	r1, r1, #31

@@ -2,7 +2,7 @@
 #include "structs/SaveData.h"
 
 s32 F_080B7F24(void) {
-    if (F_080E2634(SAVE_OPTION_0_3 + 1) != 0) {
+    if (FadeIn(SAVE_ANIMATION_SPEED + 1) != 0) {
         return 1;
     } else {
         return 0;

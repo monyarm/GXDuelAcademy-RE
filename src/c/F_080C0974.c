@@ -4,7 +4,7 @@
 
 extern u8 CardListScreen_[] asm("CardListScreen");
 
-s32 F_080E2634(s32 a0);
+s32 FadeIn(s32 a0);
 
 void F_080C195C(void);
 
@@ -14,7 +14,7 @@ s32 F_080C0974(void) {
     unsigned char new_var2;
     s32 ret;
     new_var2 = 1;
-    if (F_080E2634(SAVE_OPTION_0_3 + new_var2) == 0) {
+    if (FadeIn(SAVE_ANIMATION_SPEED + new_var2) == 0) {
         ret = 0;
     } else {
         F_080C195C();

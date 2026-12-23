@@ -3,5 +3,5 @@
 
 s32 F_080ED5F4(void) {
     REG_DISPCNT = 136 << 5;
-    return (u16)F_080E2634(SAVE_OPTION_0_3 + 1, (u32)&REG_DISPCNT, 136 << 5);
+    return (u16)FadeIn(SAVE_ANIMATION_SPEED + 1, (u32)&REG_DISPCNT, 136 << 5);
 }

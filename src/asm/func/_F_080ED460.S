@@ -16,7 +16,7 @@ F_080ED460:
     movs	r0, #128
     lsl	r0, r0, #19
     strh	r2, [r0, #0]
-    bl	F_080DC4A4
+    bl	ResetBgAffine
     bl	BgResetOffsets
     bl	FadeScreenToBlack
     ldr	r1, =REG_BG0CNT

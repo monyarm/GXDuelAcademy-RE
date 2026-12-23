@@ -1,0 +1,13 @@
+#include "global.h"
+#include "game/gfx.h"
+#include "structs/ScreenWork.h"
+
+void F_080E347C(u32 position, u16 shape, u16 tile, u32 flip);
+
+/* the arrows above and below the digit to enter, and those left and right of the digits */
+void DrawPasswordArrows(void) {
+    AddOamEntry((PASSWORD_SCREEN->cursor * 12 + 131) | (63 << 16), 0, 0x44C6);
+    F_080E347C((PASSWORD_SCREEN->cursor * 12 + 131) | (87 << 16), 0, 0x44C6, 0x2000);
+    F_080E347C(SCREEN_POSITION(119, 76), 0, 0x44C7, 0x1000);
+    AddOamEntry(SCREEN_POSITION(225, 76), 0, 0x44C7);
+}

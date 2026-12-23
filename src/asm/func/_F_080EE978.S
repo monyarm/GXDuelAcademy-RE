@@ -32,7 +32,7 @@ F_080EE978:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #1
     bne	.L_skip_3
     ldr	r0, =UnkRam_03002ED0

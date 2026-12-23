@@ -18,7 +18,7 @@ F_0806CA2C:
     cmp	r0, #255
     beq	.L_skip
     add	r0, r7, #0
-    bl	CheckPlayerCanActivateEffects
+    bl	CanPlayerSpecialSummon
     cmp	r0, #0
     beq	.L_skip
     add	r0, r6, #0
@@ -48,7 +48,7 @@ F_0806CA2C:
     strh	r0, [r4, #4]
     add	r0, r6, #0
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     movs	r2, #127
     and	r2, r0
     lsl	r2, r2, #1

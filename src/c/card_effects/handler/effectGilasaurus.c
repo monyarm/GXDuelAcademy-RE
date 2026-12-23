@@ -10,7 +10,7 @@ s32 EffectGilasaurus(struct CardEffectArgs *args) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
                 if (CountEffectCandidates(OPPONENT(args->player), CARD_CALL_OF_THE_HAUNTED, 0) &&
-                    CheckPlayerCanActivateEffects(OPPONENT(args->player)) &&
+                    CanPlayerSpecialSummon(OPPONENT(args->player)) &&
                     CountEmptyFieldSlots(OPPONENT(args->player))) {
                     SetTargetSelectRequest(OPPONENT(args->player), 29, 0, 0);
                     return EFFECT_HANDLER_STEP_127;

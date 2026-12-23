@@ -4,7 +4,7 @@
 #include "structs/CardTrade.h"
 #include "structs/ScreenWork.h"
 
-DEFINE_RUN_STEPS(F_080C86E0, card_trade_steps, CardTrade.step, CardTrade.substep = 0)
+DEFINE_RUN_STEPS(RunCardTrade, card_trade_steps, CardTrade.step, CardTrade.substep = 0)
 
 /* the HBlank interrupt: scrolls BG1 by the value of the line */
 void F_080C871C(void) {

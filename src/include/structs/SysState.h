@@ -4,6 +4,7 @@
 #include "structs/TextBox.h"
 
 #include "structs/LayerManager.h"
+#include "structs/EventQueue.h"
 #include "structs/Unk1C8.h"
 
 /* the parameters of one affine transformation lie between the attributes of four OAM entries */
@@ -18,6 +19,8 @@ struct ObjAffine
     u16 attributes_3[3];
     s16 pd;
 };
+
+typedef s32 (*ScreenFunc)(void);
 
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct SysState
@@ -44,18 +47,19 @@ struct SysState
     u8 unk_176[0x46];
     struct ObjAffine *obj_affine; /* the OAM copy, seen as its affine parameters */
     struct LinkQueue *link_queue;
-    u32 unk_1C4;
+    struct EventQueue *unk_1C4;
     struct Unk1C8 *unk_1C8; /* F_080BB860 and F_080BB890 find its background's tiles and map */
     struct LayerManager *layers;
     struct TextBox *text_box; /* the one shown, or NULL */
     u32 unk_1D4;
     u32 unk_1D8;
     struct Unk1DC *unk_1DC;
-    u32 unk_1E0;
+    ScreenFunc screen; /* the one running (StartScreen) */
     u32 unk_1E4;
     u32 unk_1E8;
     u32 unk_1EC;
-    u32 unk_1F0_0:14;
+    u8 fade:6; /* 0 shown .. 31 black (FadeOut, FadeIn) */
+    u16 unk_1F0_6:8 __attribute__((packed));
     /* the steps of the screens running inside each other (game/steps.h), outermost first */
     u16 step_0:8 __attribute__((packed));
     u16 step_1:8 __attribute__((packed));
@@ -86,12 +90,14 @@ struct SysState
     u8 unk_211[1];
     u16 unk_212;
     u16 unk_214;
-    u16 unk_216;
-    u8 unk_218[6];
+    u16 unk_216[4];
     u16 unk_21E;
     u16 unk_220;
     u8 unk_222_0:1;
-    u8 unk_222_1:6;
+    u8 unk_222_1:2;
+    u8 unk_222_3:1;
+    u8 unk_222_4:1;
+    u8 unk_222_5:2;
     u16 unk_222_7:8;
     u16 unk_222_15:1;
     u32 unk_224_0:15;

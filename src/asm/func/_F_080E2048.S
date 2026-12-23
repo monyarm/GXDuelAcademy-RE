@@ -58,7 +58,7 @@ F_080E2048:
     bne	.L_skip_7
     add	r0, r6, #0
     mov	r1, r8
-    bl	F_080E1E44
+    bl	AppendFullWidthNumber
     b	.L_skip_6
     .ltorg
 .L_skip_7:

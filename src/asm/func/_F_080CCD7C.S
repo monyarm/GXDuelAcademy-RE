@@ -19,7 +19,7 @@ F_080CCD7C:
     lsl	r0, r0, #2
     orr	r0, r1
     str	r0, [sp, #0]
-    ldr	r4, =UnkRam_03001800
+    ldr	r4, =NextScreen
     movs	r1, #6
     ldrsh	r0, [r4, r1]
     str	r0, [sp, #4]

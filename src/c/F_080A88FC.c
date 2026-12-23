@@ -3,7 +3,7 @@
 
 s32 F_080A88FC(void) {
     s32 v0;
-    if (F_080E2634(SAVE_OPTION_0_3 + 1) == 0) {
+    if (FadeIn(SAVE_ANIMATION_SPEED + 1) == 0) {
         v0 = 0;
     } else {
         REG_BLDCNT = 253 << 6;

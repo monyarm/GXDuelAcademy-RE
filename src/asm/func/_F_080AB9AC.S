@@ -9,7 +9,7 @@ F_080AB9AC:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
     lsr	r0, r0, #28
-    bl	F_080E5A30
+    bl	ClearSavedDeck
     movs	r0, #0
     movs	r1, #0
     movs	r2, #0

@@ -173,7 +173,7 @@ F_08021D78:
     cmp	r0, #0
     beq	.L_skip_16
     movs	r0, #0
-    bl	CheckPlayerCanActivateEffects
+    bl	CanPlayerSpecialSummon
     cmp	r0, #0
     beq	.L_skip_16
     movs	r2, #128

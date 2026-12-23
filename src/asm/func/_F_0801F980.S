@@ -227,7 +227,7 @@ F_0801F980:
     beq	.L_skip_25
     sub	r0, r4, r7
 .L_skip_28:
-    bl	F_0801100C
+    bl	HasFaceUpToonMonster
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_25

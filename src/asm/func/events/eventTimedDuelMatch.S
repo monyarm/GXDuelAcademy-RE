@@ -51,7 +51,7 @@ EventTimedDuelMatch:
     strh	r7, [r5, #18]
     movs	r0, #3
     add	r1, r6, #0
-    bl	F_08006DD8
+    bl	StartDuel
     cmp	r0, #0
     bne	.L_skip_5
     movs	r0, #1
@@ -110,7 +110,7 @@ EventTimedDuelMatch:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #1
     bne	.L_skip_7
     movs	r0, #0
@@ -179,7 +179,7 @@ EventTimedDuelMatch:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E2634
+    bl	FadeIn
     cmp	r0, #1
     bne	.L_skip_7
     movs	r2, #0

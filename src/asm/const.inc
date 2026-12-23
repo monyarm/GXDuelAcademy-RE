@@ -235,7 +235,7 @@
 .equ MixedSamples, 0x0300100C    @ 2 x 32 bytes, right (FIFO A) and left (FIFO B); half filled per interrupt
 .equ EchoUnits, 0x03001054    @ 3 struct EchoUnit
 .equ EchoVoices, 0x03001090    @ 2 bits per mixer voice: 0 dry, n: EchoUnits[n - 1]
-.equ UnkRam_03001800, 0x03001800
+.equ NextScreen, 0x03001800
 .equ UnkRam_03001808, 0x03001808
 .equ UnkRam_03001828, 0x03001828
 .equ UnkRam_03001844, 0x03001844

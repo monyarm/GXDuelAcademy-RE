@@ -43,7 +43,9 @@ struct SaveCard
    (ids clamped to 40). */
 struct SaveCardCount
 {
-    u16 unk_0_0:3;
+    u16 unk_0_0:1; /* cleared when the last one is taken away, unless unk_0_2 is set (F_080E6C4C) */
+    u16 unk_0_1:1;
+    u16 unk_0_2:1;
     u16 count:13;
     u16 unk_2;
 };
@@ -52,9 +54,9 @@ struct SaveCardCount
 struct SaveDeck
 {
     char name[32];
-    u32 unk_20_0:7;
-    u32 unk_20_7:4;
-    u32 unk_20_11:7;
+    u8 main_count:7; /* of the cards in SaveData.main_decks, .. */
+    u16 side_count:4 __attribute__((packed));
+    u16 fusion_count:7 __attribute__((packed));
     u32 unk_20_18:14;
 };
 
@@ -97,7 +99,10 @@ struct SaveData
     u16 unk_384C_14:2;
     u8 signature[8]; /* "YUGIOHGX" (WriteSaveSignature) */
     u16 head_checksum;
-    u8 unk_3858[0x1290];
+    /* the cards of the saved decks (card numbers); main and fusion deck hold 99 together (F_080E5BA4) */
+    u16 main_decks[8][99];
+    u16 side_decks[8][99];
+    u16 fusion_decks[8][99];
     struct SaveDeck decks[8];  /* the rows of the deck list */
     struct SavePack packs[56]; /* by enum Pack */
     enum Dorm dorm:2;
@@ -124,7 +129,7 @@ extern struct SaveData SaveData;
 
 #define SAVE_OPTIONS            (SaveData.cards[0])
 #define SAVE_LANGUAGE           (SAVE_OPTIONS.language) /* 0 Japanese, 1 English (SetLanguage) */
-#define SAVE_OPTION_0_3         (SAVE_OPTIONS.unk_0_3) /* 0..3, passed + 1 to the fade functions (animation speed?) */
+#define SAVE_ANIMATION_SPEED    (SAVE_OPTIONS.unk_0_3)  /* 0..3; the fades take it + 1 */
 #define SAVE_CONFIRM_ACTIVATION (SAVE_OPTIONS.unk_0_5) /* ask before activating Quick-Play Spells and Traps */
 #define SAVE_OPTION_0_6         (SAVE_OPTIONS.unk_0_6)
 #define SAVE_SHOW_CUT_INS       (SAVE_OPTIONS.unk_0_7) /* the duelists' cut-ins in a duel (RunCutInScreen) */

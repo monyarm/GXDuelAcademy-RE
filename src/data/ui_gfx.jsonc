@@ -235,7 +235,7 @@
     "palettes": ["0x1529BA8", "0x1539754", "0x1539774", "0x1539794", "0x15397B4", "0x15397D4", "0x15397F4", "0x1539814", "0x1539834", "0x1539854", "0x1539874", "0x1539894", "0x15398B4", "0x15398D4", "0x15398F4"],
     "names": ["main", "glow_0", "glow_1", "glow_2", "glow_3", "glow_4", "glow_5", "glow_6", "glow_7", "entered", "unread_9", "unread_10", "empty_slot", "unread_12", "unread_13"],
     // tiles drawn with each palette (OBJ VRAM 2D, the sheet at tile 128):
-    // glow: the 8x8 arrows (tiles 70-71, _F_080D6BE4), the "-ERROR-" label
+    // glow: the 8x8 arrows (tiles 70-71, DrawPasswordArrows), the "-ERROR-" label
     // letters E R - 0 (_F_080D6BA8, D_097F3838) and the 32x32 orb
     // (_F_080D6C5C, also with glow_0 in bank 3); entered: the digits 0-9;
     // empty_slot: the 0 glyph (_F_080D6ACC)

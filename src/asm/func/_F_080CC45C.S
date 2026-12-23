@@ -13,8 +13,8 @@ F_080CC45C:
     bl	F_080CAE2C
     cmp	r0, #0
     beq	.L_skip
-    ldr	r1, =UnkRam_03001800
-    ldr	r0, =F_0809FCA0+1
+    ldr	r1, =NextScreen
+    ldr	r0, =RunRoom+1
     str	r0, [r1, #0]
     bl	.L_F_080CCC62
     .ltorg
@@ -96,8 +96,8 @@ F_080CC45C:
     orr	r0, r1
     strh	r0, [r2, #0]
 .L_skip_5:
-    ldr	r1, =UnkRam_03001800
-    ldr	r0, =F_0809FCA0+1
+    ldr	r1, =NextScreen
+    ldr	r0, =RunRoom+1
     str	r0, [r1, #0]
     movs	r7, #1
     add	r0, r4, #0
@@ -269,8 +269,8 @@ F_080CC45C:
     and	r0, r5
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r1, =UnkRam_03001800
-    ldr	r0, =F_0809FCA0+1
+    ldr	r1, =NextScreen
+    ldr	r0, =RunRoom+1
     str	r0, [r1, #0]
     ldr	r0, =0x00004F07
     add	r2, r2, r0
@@ -295,8 +295,8 @@ F_080CC45C:
     movs	r1, #6
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =UnkRam_03001800
-    ldr	r0, =F_0809FE48+1
+    ldr	r1, =NextScreen
+    ldr	r0, =RunShopVisit+1
     str	r0, [r1, #0]
     add	r1, r6, r5
     ldr	r2, =0x00004F07
@@ -513,7 +513,7 @@ F_080CC45C:
 .L_skip_22:
     movs	r7, #0
     movs	r6, #0
-    ldr	r0, =UnkRam_03001800
+    ldr	r0, =NextScreen
     movs	r1, #0
     add	r0, #40
 .L_loop_2:
@@ -552,7 +552,7 @@ F_080CC45C:
     cmp	r1, #16
     bne	.L_skip_24
 .L_skip_25:
-    ldr	r0, =UnkRam_03001800
+    ldr	r0, =NextScreen
     add	r0, #106
     ldrh	r0, [r0, #0]
     cmp	r0, #0

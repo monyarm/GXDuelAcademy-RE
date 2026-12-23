@@ -153,7 +153,7 @@ F_080EE254:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #1
     beq	.L_skip_14
     b	.L_skip_4
@@ -226,7 +226,7 @@ F_080EE254:
     ldr	r0, =MapScreen
     ldr	r4, =MapScreen_unk_1538
     add	r0, r0, r4
-    ldr	r1, =F_0809FD74+1
+    ldr	r1, =RunRoomAtNight+1
     str	r1, [r0, #0]
     b	.L_skip_18
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -251,7 +251,7 @@ F_080EE254:
     bne	.L_skip_19
     ldr	r4, =MapScreen_unk_1538
     add	r1, r6, r4
-    ldr	r0, =F_0809FD74+1
+    ldr	r0, =RunRoomAtNight+1
     str	r0, [r1, #0]
     b	.L_skip_18
     .hword 0x0000   @ pad to 4-byte boundary before the pool

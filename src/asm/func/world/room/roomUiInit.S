@@ -17,7 +17,7 @@ RoomUiInit:
     movs	r5, #128
     lsl	r5, r5, #19
     strh	r4, [r5, #0]
-    bl	F_080DC4A4
+    bl	ResetBgAffine
     bl	BgResetOffsets
     ldr	r0, =REG_BLDCNT
     ldr	r2, =0x00003F3F
@@ -40,7 +40,7 @@ RoomUiInit:
     and	r0, r1
     strh	r0, [r5, #0]
     bl	FadeScreenToBlack
-    bl	F_0809E1D4
+    bl	SetUpRoomBackgrounds
     bl	F_0809C840
     bl	F_0809BF5C
     bl	F_0809BF84

@@ -30,7 +30,7 @@ F_08005354:
     lsl	r0, r0, #8
     bl	QueueDuelCommandNoArgs
     movs	r0, #4
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #0
     bne	.L_skip_3
     b	.L_skip_4

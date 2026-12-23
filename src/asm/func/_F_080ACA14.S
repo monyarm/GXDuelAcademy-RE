@@ -90,7 +90,7 @@ F_080ACA14:
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #26
     lsr	r0, r0, #28
-    bl	F_080E5A30
+    bl	ClearSavedDeck
     ldrb	r2, [r4, #0]
     lsl	r0, r2, #26
     lsr	r0, r0, #28

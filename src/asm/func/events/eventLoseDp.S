@@ -43,13 +43,13 @@ EventLoseDp:
     bl	F_080E2048
     add	r0, r6, #0
     movs	r1, #12
-    bl	F_0809DBA0
+    bl	StartMessage
     movs	r0, #2
     ldrb	r2, [r5, #0]
     orr	r0, r2
     strb	r0, [r5, #0]
 .L_skip_3:
-    bl	F_0809DBB4
+    bl	RunMessage
     cmp	r0, #5
     bne	.L_skip_4
     add	r0, r4, #0

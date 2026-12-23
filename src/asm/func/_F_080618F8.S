@@ -62,7 +62,7 @@ F_080618F8:
     cmp	r0, #0
     bge	.L_skip
     mov	r0, r8
-    bl	CheckPlayerCanActivateEffects
+    bl	CanPlayerSpecialSummon
     cmp	r0, #0
     beq	.L_skip
     mov	r0, r8

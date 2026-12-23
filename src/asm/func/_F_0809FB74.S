@@ -71,8 +71,8 @@ F_0809FB74:
     ldrh	r2, [r1, #0]
     and	r0, r2
     strh	r0, [r1, #0]
-    ldr	r0, =F_080CCEAC+1
-    bl	F_080E17E0
+    ldr	r0, =RunDay+1
+    bl	StartScreen
     movs	r0, #0
     pop	{r4, r5}
     pop	{r1}

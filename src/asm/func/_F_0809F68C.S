@@ -41,7 +41,7 @@ F_0809F68C:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #1
     beq	.L_skip_11
     b	.L_skip_12
@@ -134,7 +134,7 @@ F_0809F68C:
     ldrb	r2, [r1, #0]
     and	r0, r2
     strb	r0, [r1, #0]
-    bl	F_0809CC60
+    bl	DrawPeriodIcon
     movs	r5, #248
     lsl	r5, r5, #1
     cmp	r4, r5
@@ -284,7 +284,7 @@ F_0809F68C:
     .ltorg
 .L_case_5:
     movs	r0, #8
-    bl	F_080E2634
+    bl	FadeIn
     cmp	r0, #0
     beq	.L_skip_12
     ldr	r0, =SysState

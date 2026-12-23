@@ -11,7 +11,7 @@ struct Off0
 s32 F_080CAABC(void) {
     s32 v0;
     F_080CA2F8();
-    if (F_080E2634(SAVE_OPTION_0_3 + 1) == 0) {
+    if (FadeIn(SAVE_ANIMATION_SPEED + 1) == 0) {
         v0 = 0;
     } else {
         ((struct Off0 *)&UnkRam_02019DB0)->m1 = ((struct Off0 *)&UnkRam_02019DB0)->m1 + 1;

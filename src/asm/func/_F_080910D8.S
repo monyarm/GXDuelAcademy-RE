@@ -43,7 +43,7 @@ F_080910D8:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E2634
+    bl	FadeIn
     cmp	r0, #0
     bne	.L_skip_3
     b	.L_skip_4
@@ -648,7 +648,7 @@ F_080910D8:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #0
     beq	.L_skip_4
     bl	BgResetOffsets

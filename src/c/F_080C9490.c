@@ -14,7 +14,7 @@ typedef struct
 extern SysStateIdx_t SysState_ asm("SysState");
 
 s32 F_080C8AB4();
-s32 F_080C943C(void);
+s32 RunTimedDuelSelect(void);
 
 s32 F_080C9490(void) {
     u32 idx = SysState_.idx;
@@ -24,7 +24,7 @@ s32 F_080C9490(void) {
         SysState_.idx++;
         return 0;
     }
-    return (u16)F_080C943C();
+    return (u16)RunTimedDuelSelect();
 }
 
-s32 F_080C943C(void);
+s32 RunTimedDuelSelect(void);

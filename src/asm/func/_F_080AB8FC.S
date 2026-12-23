@@ -19,7 +19,7 @@ F_080AB8FC:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
     lsr	r0, r0, #28
-    bl	F_080E5A30
+    bl	ClearSavedDeck
     movs	r2, #0
     b	.L_skip
     .ltorg

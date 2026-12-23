@@ -42,7 +42,7 @@ EventGivePack:
     bl	ReplaceStringInTemplate2
     add	r0, r7, #0
     movs	r1, #12
-    bl	F_0809DBA0
+    bl	StartMessage
     strh	r6, [r4, #16]
     movs	r1, #170
     lsl	r1, r1, #1
@@ -71,7 +71,7 @@ EventGivePack:
     .word .L_case_33
     .word .L_case_34
 .L_case_28:
-    bl	F_0809DBB4
+    bl	RunMessage
     cmp	r0, #5
     bne	.L_skip_22
     b	.L_skip_23
@@ -81,7 +81,7 @@ EventGivePack:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #1
     bne	.L_skip_22
     movs	r0, #0
@@ -105,7 +105,7 @@ EventGivePack:
     bne	.L_skip_22
     b	.L_skip_23
 .L_case_31:
-    bl	F_080D19D4
+    bl	RunPackOpening
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -127,7 +127,7 @@ EventGivePack:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E2634
+    bl	FadeIn
     cmp	r0, #1
     bne	.L_skip_22
     movs	r0, #0

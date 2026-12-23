@@ -3,14 +3,14 @@
 #include "game/save.h"
 #include "structs/ScreenWork.h"
 
-s32 F_080E2634(u32);
+s32 FadeIn(u32);
 void F_080D638C(void);
-void F_080D6E3C(void);
+void DrawPasswordScreen(void);
 
 s32 F_080D57D8(void) {
     F_080D638C();
-    F_080D6E3C();
-    if (F_080E2634(SAVE_OPTION_0_3 + 1)) {
+    DrawPasswordScreen();
+    if (FadeIn(SAVE_ANIMATION_SPEED + 1)) {
         REG_BLDCNT = 0x3F48;
         REG_BLDALPHA = 0x808;
         PASSWORD_SCREEN->unk_10_7 = 1;

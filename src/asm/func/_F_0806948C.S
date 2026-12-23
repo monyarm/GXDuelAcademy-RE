@@ -392,7 +392,7 @@ F_0806948C:
     sub	r4, r2, r7
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     add	r3, r0, #0
     movs	r0, #1
     neg	r0, r0
@@ -495,7 +495,7 @@ F_0806948C:
     sub	r4, r2, r7
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     add	r3, r0, #0
     cmp	r3, #255
     beq	.L_skip_30
@@ -931,7 +931,7 @@ F_0806948C:
 .L_skip_56:
     add	r0, r7, #0
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     add	r3, r0, #0
     movs	r0, #1
     neg	r0, r0
@@ -961,7 +961,7 @@ F_0806948C:
     beq	.L_skip_51
     add	r0, r7, #0
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     add	r3, r0, #0
     cmp	r3, #255
     beq	.L_skip_51

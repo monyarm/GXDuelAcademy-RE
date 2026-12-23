@@ -53,12 +53,19 @@ struct NameEntryScreen
 {
     u8 unk_0_0:1;
     u8 unk_0_1:1;
-    u8 unk_0_2:5;
+    u8 unk_0_2:2;
+    u8 unk_0_4:3;
     u16 unk_0_7:4; /* wraps after 15 */
     u16 unk_0_11:5;
-    u8 unk_2[2];
+    u8 unk_2_0:4;
+    u8 length:4; /* of the name */
+    u8 unk_3;
     u8 name[8]; /* as entered */
-    u8 unk_C[0x48];
+    u8 unk_C[8];
+    u16 column:6; /* of the keyboard's cursor */
+    u16 row:4;
+    u16 unk_14_10:6;
+    u8 unk_16[0x3E];
 };
 #define NAME_ENTRY_SCREEN ((struct NameEntryScreen *)&ScreenWork)
 
@@ -75,12 +82,34 @@ struct TitleScreen
 struct PasswordScreen
 {
     u8 digits[8];
-    u8 unk_8[8];
-    u8 unk_10_0:7;
+    u8 cursor:4; /* the digit to enter */
+    u8 unk_8_4:4;
+    u8 unk_9[7];
+    u8 unk_10_0:4;
+    u8 unk_10_4:1;
+    u8 unk_10_5:1;
+    u8 unk_10_6:1;
     u8 unk_10_7:1;
-    u8 unk_11[0x43];
+    u8 unk_11;
+    u16 unk_12_0:4;
+    u16 unk_12_4:8;
+    u16 unk_12_12:4;
+    u8 unk_14[0x40];
 };
 #define PASSWORD_SCREEN ((struct PasswordScreen *)&ScreenWork)
+
+/* the dialog that sets when a card asks to be activated (str_activation_setting) */
+struct ActivationSettingScreen
+{
+    u8 unk_0[8];
+    u16 card:12; /* card number */
+    u16 unk_8_12:4;
+    u8 unk_A[2];
+    u32 unk_C;
+    u32 unk_10;
+    u8 unk_14[0x40];
+};
+#define ACTIVATION_SETTING_SCREEN ((struct ActivationSettingScreen *)&ScreenWork)
 
 /* and that of the list at 0x080BE000, whose map holds 18 of its rows */
 struct RowListScreen

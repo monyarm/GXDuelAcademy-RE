@@ -13,7 +13,7 @@ EventGraduation:
     and	r0, r1
     lsl	r0, r0, #24
     lsr	r0, r0, #24
-    ldr	r5, =UnkRam_03001800
+    ldr	r5, =NextScreen
     cmp	r0, #0
     bne	.L_skip
     strh	r0, [r5, #0]
@@ -323,7 +323,7 @@ EventGraduation:
     bne	.L_F_080A294A
     b	.L_F_080A2A4A
 .L_F_080A294A:
-    ldr	r1, =UnkRam_03001800
+    ldr	r1, =NextScreen
     ldrh	r0, [r1, #0]
     add	r0, #1
     strh	r0, [r1, #0]

@@ -22,7 +22,7 @@ F_080E77D8:
     orr	r0, r1
     strh	r0, [r2, #0]
     movs	r0, #4
-    bl	F_080E2634
+    bl	FadeIn
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return

@@ -812,7 +812,7 @@ CalculateDP:
 .endif
     mov	r0, sp
     bl	StrCopy
-    ldr	r1, [pc, #132]
+    ldr	r1, .L_pool_43
     mov	r0, sp
     bl	StrCat
     mov	r0, sp
@@ -836,8 +836,8 @@ CalculateDP:
 .L_MainContinue:
     bl	F_080897FC
     bl	F_08089850
-    ldr	r2, [pc, #80]
-    ldr	r4, [pc, #80]
+    ldr	r2, .L_pool_44
+    ldr	r4, .L_pool_45
     movs	r0, #2
     movs	r1, #8
     add	r3, r4, #0
@@ -847,7 +847,7 @@ CalculateDP:
     movs	r2, #7
     add	r3, r4, #0
     bl	DrawText
-    ldr	r2, [pc, #60]
+    ldr	r2, .L_pool_46
     movs	r0, #192
     movs	r1, #20
     add	r3, r7, #0
@@ -870,3 +870,11 @@ CalculateDP:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
+.L_pool_43:
+    .word table_17D6F60 - 0x8
+.L_pool_44:
+    .word 0x00002001
+.L_pool_45:
+    .word str_mid_duel_progress - 0xA
+.L_pool_46:
+    .word 0x00002007

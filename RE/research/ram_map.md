@@ -36,7 +36,7 @@ with that name.
 | Name | Address | Evidence |
 |---|---|---|
 | SoundDriver | 0x03000B48 | all 47 users are the sound driver (0x080EEEB4..0x080F1C70: `_F_080F091C` sfx start, `UpdateTracks` mixer, the sequencer); song volume at +0x39E (sound_engine.md), request halfword at +0x368 |
-| MapScreen | 0x03001930 | users: the island-map state table map_screen_steps (run by `_F_080EED00`), the island-map sprite loaders, `_F_080EBB70` (map point records 0x17D7A7C) |
+| MapScreen | 0x03001930 | users: the island-map state table map_screen_steps (run by `RunMapScreen`), the island-map sprite loaders, `_F_080EBB70` (map point records 0x17D7A7C) |
 | PdaScreen | 0x0200A1D0 | users all PDA code (0x080BF110..0x080C6CF0): PDA background/menus, deck menu, dp digits (dorm from +0x20) |
 | PromptState | 0x020278D0 | createQuestion writes +0/+1 and the four 0x200-byte answer slots (+0x201/+0x401/+0x601); the prompt variants use +0x801..+0x814; asked from duel effect code |
 

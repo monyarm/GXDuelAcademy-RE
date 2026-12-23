@@ -5,7 +5,7 @@ F_080C89AC:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     ldr	r6, =IrqHandlerTable
-    ldr	r4, =F_080C86E0 + 0x3D
+    ldr	r4, =RunCardTrade + 0x3D
     ldr	r2, =ScreenWork
     movs	r3, #239
     lsl	r3, r3, #1

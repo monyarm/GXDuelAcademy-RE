@@ -11,7 +11,7 @@ F_080EA4D4:
     lsr	r0, r0, #24
     cmp	r0, #0
     beq	.L_skip
-    bl	F_080EA480
+    bl	RunPuzzleScreen
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return

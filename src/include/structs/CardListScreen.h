@@ -14,15 +14,18 @@ struct CardListScreen
     u32 unk_1804_6:12;
     u32 unk_1804_18:14;
     u8 unk_1808_0:1;
-    u32 unk_1808_1:4;
+    u8 unk_1808_1:4;
     u32 unk_1808_5:1;
     u32 unk_1808_6:12;
     u32 unk_1808_18:14;
-    u32 unk_180C_0:1;
+    u8 unk_180C_0:1;
     u32 unk_180C_1:4;
-    u32 unk_180C_5:6;
+    u16 unk_180C_5:4;
+    u8 unk_180C_9:1;
+    u8 unk_180C_10:1;
     u32 unk_180C_11:7;
-    u32 unk_180C_18:14;
+    u16 unk_180C_18:7 __attribute__((packed));
+    u32 unk_180C_25:7;
     void (*draw_entry)(s32 x, s32 y, struct CardListEntry *entry); /* one row of the list */
     void (*unk_1814)(u32);
     u8 unk_1818_0:1;

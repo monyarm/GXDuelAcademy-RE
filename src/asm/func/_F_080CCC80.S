@@ -19,9 +19,9 @@ F_080CCC80:
 .L_skip_38:
     movs	r5, #1
 .L_skip_39:
-    ldr	r0, =UnkRam_03001800
+    ldr	r0, =NextScreen
     ldr	r1, [r0, #0]
-    ldr	r0, =F_0809FE48+1
+    ldr	r0, =RunShopVisit+1
     cmp	r1, r0
     beq	.L_skip_40
     ldr	r0, =SaveData_room

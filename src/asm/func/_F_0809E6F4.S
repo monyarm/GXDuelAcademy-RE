@@ -45,9 +45,9 @@ F_0809E6F4:
     ldrh	r2, [r0, #0]
     and	r1, r2
     strh	r1, [r0, #0]
-    ldr	r0, =F_080CCEAC+1
+    ldr	r0, =RunDay+1
 .L_skip_14:
-    bl	F_080E17E0
+    bl	StartScreen
     movs	r0, #0
     pop	{r4}
     pop	{r1}

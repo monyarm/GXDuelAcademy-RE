@@ -59,7 +59,7 @@ F_08070450:
     movs	r1, #255
     movs	r2, #1
     movs	r3, #255
-    bl	F_08010FA4
+    bl	CountOtherTributableMonsters
     cmp	r0, #1
     ble	.L_skip_3
     movs	r0, #2

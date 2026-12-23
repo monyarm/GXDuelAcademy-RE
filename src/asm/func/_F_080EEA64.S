@@ -32,7 +32,7 @@ F_080EEA64:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #1
     bne	.L_skip_3
     ldr	r0, =UnkRam_03002ED0
@@ -73,7 +73,7 @@ F_080EEA64:
     str	r1, [r0, #12]
     ldr	r2, =MapScreen_unk_1538
     add	r0, r0, r2
-    ldr	r1, =F_0809FE48+1
+    ldr	r1, =RunShopVisit+1
     str	r1, [r0, #0]
     movs	r3, #249
     lsl	r3, r3, #1

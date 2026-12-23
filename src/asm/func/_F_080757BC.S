@@ -48,7 +48,7 @@ F_080757BC:
     bl	F_0800F26C
     movs	r0, #1
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     movs	r1, #63
     and	r1, r0
     lsl	r1, r1, #4

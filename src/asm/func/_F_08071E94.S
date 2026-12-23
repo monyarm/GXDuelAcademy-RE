@@ -320,7 +320,7 @@ F_08071E94:
     .ltorg
 .L_skip_5:
     movs	r0, #1
-    bl	F_08063D04
+    bl	RunBattlePhaseSteps
     lsl	r0, r0, #16
     lsr	r0, r0, #16
 .L_return:

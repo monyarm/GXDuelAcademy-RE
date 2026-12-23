@@ -1,6 +1,6 @@
 #include "global.h"
 
 void F_080A97E8(void) {
-    F_080A9780();
+    DrawKeyboardCursor();
     F_080A9750();
 }

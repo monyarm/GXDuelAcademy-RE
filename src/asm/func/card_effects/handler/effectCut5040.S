@@ -20,7 +20,7 @@ EffectCut5040:
     lsl	r0, r1, #31
     lsr	r0, r0, #31
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     add	r7, r0, #0
     ldrb	r1, [r6, #0]
     lsl	r0, r1, #31

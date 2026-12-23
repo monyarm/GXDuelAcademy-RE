@@ -56,13 +56,13 @@ F_080A50E8:
     add	r0, r6, #0
     movs	r2, #0
     add	r3, r4, #0
-    bl	F_080A4BE0
+    bl	Unpack4bppTo8bpp
     add	r6, r6, r4
     ldr	r1, [r5, #100]
     add	r0, r6, #0
     movs	r2, #0
     add	r3, r4, #0
-    bl	F_080A4BE0
+    bl	Unpack4bppTo8bpp
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0

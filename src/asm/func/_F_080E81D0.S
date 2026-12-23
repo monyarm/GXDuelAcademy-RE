@@ -28,7 +28,7 @@ F_080E81D0:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #0
     bne	.L_skip_6
     b	.L_skip_7
@@ -72,7 +72,7 @@ F_080E81D0:
     add	r2, r6, #6
     add	r1, r1, r2
     ldrh	r1, [r1, #0]
-    bl	F_08006DD8
+    bl	StartDuel
     movs	r3, #130
     lsl	r3, r3, #2
     add	r2, r5, r3
@@ -97,7 +97,7 @@ F_080E81D0:
     add	r1, r0, #0
     add	r0, r4, #0
 .L_skip_10:
-    bl	F_08006DD8
+    bl	StartDuel
 .L_skip_11:
     ldr	r2, =SysState
     movs	r0, #250

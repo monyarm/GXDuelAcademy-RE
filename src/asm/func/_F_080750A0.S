@@ -52,7 +52,7 @@ F_080750A0:
 .L_case:
     movs	r0, #1
     movs	r1, #0
-    bl	F_08011074
+    bl	FindFreeMonsterZone
     add	r1, r0, #0
     movs	r0, #1
     neg	r0, r0

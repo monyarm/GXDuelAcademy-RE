@@ -33,7 +33,7 @@ F_0806BDE8:
     add	r1, r4, #0
     mov	r2, r9
     add	r3, r7, #0
-    bl	F_08010FA4
+    bl	CountOtherTributableMonsters
     cmp	r0, #0
     beq	.L_loop
     cmp	r6, #0

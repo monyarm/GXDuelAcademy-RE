@@ -3,7 +3,7 @@
 #include "game/save.h"
 #include "structs/RoomState.h"
 
-u16 F_080E25BC(u32);
+u16 FadeOut(u32);
 
 u32 F_0809E6B4(void) {
     u16 done = 0;
@@ -12,6 +12,6 @@ u32 F_0809E6B4(void) {
         RoomState.unk_10 = done;
         RoomState.unk_154_0 = 1;
     }
-    done = F_080E25BC(SAVE_OPTION_0_3 + 1);
+    done = FadeOut(SAVE_ANIMATION_SPEED + 1);
     return done;
 }

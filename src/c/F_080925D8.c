@@ -12,8 +12,8 @@ void F_08092210(void);
 
 s32 F_080925D8(void) {
     F_08092210();
-    if (++UnkRam_020281F8.frame >= 16 >> (SAVE_OPTION_0_3 + 1)) {
-        UnkRam_020281F8.frame = 16 >> (SAVE_OPTION_0_3 + 1);
+    if (++UnkRam_020281F8.frame >= 16 >> (SAVE_ANIMATION_SPEED + 1)) {
+        UnkRam_020281F8.frame = 16 >> (SAVE_ANIMATION_SPEED + 1);
         return 1;
     }
     return 0;

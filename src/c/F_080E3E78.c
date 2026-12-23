@@ -1,0 +1,11 @@
+#include "global.h"
+
+void CopyObjTile(u16 dst, u16 src);
+
+/* copies a rectangle of OBJ tiles (size: height << 8 | width) in the 2D mapping */
+void F_080E3E78(u16 a0, u16 a1, u16 size) {
+    s32 row, col;
+
+    for (row = 0; row < size >> 8; row++)
+        for (col = 0; col < (u8)size; col++) CopyObjTile(a0 + (col + row * 32), a1 + (col + row * 32));
+}

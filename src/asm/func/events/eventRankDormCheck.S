@@ -11,7 +11,7 @@ EventRankDormCheck:
     movs	r0, #128
     ldrb	r3, [r1, #0]
     and	r0, r3
-    ldr	r5, =UnkRam_03001800
+    ldr	r5, =NextScreen
     cmp	r0, #0
     bne	.L_skip
     strh	r7, [r5, #0]
@@ -199,7 +199,7 @@ EventRankDormCheck:
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     strh	r0, [r2, #0]
-    ldr	r0, =UnkRam_03001800
+    ldr	r0, =NextScreen
     ldrh	r0, [r0, #2]
     cmp	r0, #0
     bne	.L_skip_18
@@ -270,7 +270,7 @@ EventRankDormCheck:
     movs	r0, #120
     bl	ClearFlag
 .L_skip_18:
-    ldr	r5, =UnkRam_03001800
+    ldr	r5, =NextScreen
     movs	r0, #1
     strh	r0, [r5, #2]
     movs	r0, #5
@@ -307,7 +307,7 @@ EventRankDormCheck:
     add	r0, r4, #0
     movs	r1, #0
     bl	SetPlayerRankBits
-    ldr	r1, =UnkRam_03001800
+    ldr	r1, =NextScreen
     movs	r0, #0
     strh	r0, [r1, #2]
     b	.L_skip_10
@@ -611,7 +611,7 @@ EventRankDormCheck:
 .L_skip_55:
     bl	UpdateHeadChecksum
 .L_skip_11:
-    ldr	r1, =UnkRam_03001800
+    ldr	r1, =NextScreen
     ldrh	r0, [r1, #0]
     add	r0, #1
     strh	r0, [r1, #0]

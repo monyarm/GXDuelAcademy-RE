@@ -4,7 +4,7 @@ F_080EC2D4:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r5, =UnkRam_03001800
+    ldr	r5, =NextScreen
     movs	r6, #0
     ldr	r0, =MapScreen
     mov	r8, r0

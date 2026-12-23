@@ -13,7 +13,7 @@ EventPickGiftCard:
     movs	r0, #128
     ldrb	r1, [r1, #0]
     and	r0, r1
-    ldr	r4, =UnkRam_03001800
+    ldr	r4, =NextScreen
     cmp	r0, #0
     bne	.L_skip
     strh	r6, [r4, #0]
@@ -74,7 +74,7 @@ EventPickGiftCard:
     bl	ClearScreenFade
     b	.L_skip_5
 .L_skip_4:
-    ldr	r1, =UnkRam_03001800
+    ldr	r1, =NextScreen
     movs	r0, #10
     strh	r0, [r1, #0]
     b	.L_skip_6
@@ -85,7 +85,7 @@ EventPickGiftCard:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E25BC
+    bl	FadeOut
     cmp	r0, #1
     beq	.L_skip_7
     b	.L_skip_6
@@ -114,7 +114,7 @@ EventPickGiftCard:
     b	.L_skip_6
 .L_skip_9:
     bl	F_080ABAB0
-    ldr	r1, =UnkRam_03001800
+    ldr	r1, =NextScreen
     strh	r0, [r1, #4]
     b	.L_skip_10
     .ltorg
@@ -132,7 +132,7 @@ EventPickGiftCard:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E2634
+    bl	FadeIn
     cmp	r0, #1
     bne	.L_skip_6
     movs	r6, #0
@@ -142,7 +142,7 @@ EventPickGiftCard:
     movs	r3, #4
     ldrsh	r0, [r4, r3]
     movs	r1, #1
-    bl	F_080E592C
+    bl	RemoveCardFromTrunk
 .L_case:
     ldrh	r0, [r4, #0]
     add	r0, #1
@@ -194,11 +194,11 @@ EventPickGiftCard:
 .L_skip_12:
     add	r0, r5, #0
     movs	r1, #12
-    bl	F_0809DBA0
+    bl	StartMessage
     b	.L_skip_5
     .ltorg
 .L_case_10:
-    bl	F_0809DBB4
+    bl	RunMessage
     cmp	r0, #5
     bne	.L_skip_13
     movs	r2, #128
@@ -222,7 +222,7 @@ EventPickGiftCard:
 .L_case_11:
     bl	UpdateHeadChecksum
 .L_skip_5:
-    ldr	r1, =UnkRam_03001800
+    ldr	r1, =NextScreen
 .L_skip_10:
     ldrh	r0, [r1, #0]
     add	r0, #1

@@ -93,7 +93,7 @@ F_080E1A24:
     movs	r3, #238
     lsl	r3, r3, #1
     add	r1, r4, r3
-    ldr	r0, =F_08001328+1
+    ldr	r0, =RunBoot+1
     str	r0, [r1, #0]
     bl	CleanWRAMC1b2To1a3
     movs	r0, #166

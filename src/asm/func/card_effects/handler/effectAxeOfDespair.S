@@ -54,7 +54,7 @@ EffectAxeOfDespair:
     lsr	r3, r3, #24
     movs	r1, #255
     movs	r2, #3
-    bl	F_08010FA4
+    bl	CountOtherTributableMonsters
     cmp	r0, #0
     bne	.L_skip_12
     b	.L_skip_13
