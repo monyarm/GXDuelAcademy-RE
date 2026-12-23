@@ -181,7 +181,7 @@ F_0805A2E0:
     ldr	r1, [sp, #140]
     add	r2, sp, #8
     mov	r3, r8
-    bl	F_0805A13C
+    bl	CheckFusionMaterials
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #4

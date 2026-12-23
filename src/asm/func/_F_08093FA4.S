@@ -239,7 +239,7 @@ F_08093FA4:
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_16
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     strb	r1, [r0, #6]
 .L_skip_16:
     ldr	r2, =DuelFieldState

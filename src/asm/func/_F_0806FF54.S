@@ -57,7 +57,7 @@ F_0806FF54:
 .L_skip_3:
     add	r0, r4, #0
     add	r1, r7, #0
-    bl	F_0806FE4C
+    bl	CanAiSummonByBanishing
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_9

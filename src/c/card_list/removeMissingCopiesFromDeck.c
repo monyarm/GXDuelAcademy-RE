@@ -1,15 +1,11 @@
 #include "global.h"
 #include "structs/CardListData.h"
 #include "structs/SaveData.h"
+#include "structs/TrunkScreen.h"
 
 s32 F_080E5EDC(u32 deck, u32 card);
 u16 F_080E5D4C(u32 deck, u32 card);
 void F_080C1654(u16 row);
-extern struct
-{
-    u8 unk_0_0:1;
-    u8 unk_0_1:1;
-} UnkRam_02019DA8;
 
 /* takes the copies the trunk no longer has out of the deck: from the side deck first, then the main deck */
 void RemoveMissingCopiesFromDeck(void) {
@@ -29,5 +25,5 @@ void RemoveMissingCopiesFromDeck(void) {
         }
     }
     F_080C1654(CardListData.unk_0[0].unk_70C0_0);
-    if (SaveData.decks[SAVE_DECK].main_count < 40u) UnkRam_02019DA8.unk_0_1 = 1;
+    if (SaveData.decks[SAVE_DECK].main_count < 40u) TrunkScreen.small_deck_box = 1;
 }

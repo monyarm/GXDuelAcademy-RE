@@ -2,15 +2,7 @@
 #include "structs/CardListData.h"
 #include "structs/CardListScreen.h"
 #include "structs/SysState.h"
-
-extern struct
-{
-    u8 unk_0_0:1;
-    u8 unk_0_1:1;
-    u8 unk_1[2];
-    u8 unk_3_0:4;
-    u16 unk_3_4:8 __attribute__((packed));
-} UnkRam_02019DA8;
+#include "structs/TrunkScreen.h"
 
 void PulsePaletteColor(u32, u32, u32);
 void DrawListScrollPointer(u32 entry, u32 count);
@@ -26,10 +18,10 @@ void DrawTrunkSprites(void) {
     s32 cursor_shown = 0;
 
     PulsePaletteColor(1, 10, SysState.vblank_count >> 2);
-    switch (UnkRam_02019DA8.unk_3_4) {
+    switch (TrunkScreen.step) {
         case 0:
         case 2:
-            if (!UnkRam_02019DA8.unk_0_1) cursor_shown = 1;
+            if (!TrunkScreen.small_deck_box) cursor_shown = 1;
             break;
         case 8:
             DrawListScrollPointer(CardListScreen.unk_18EC,

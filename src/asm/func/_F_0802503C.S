@@ -271,7 +271,7 @@ F_0802503C:
     b	.L_skip_8
     .ltorg
 .L_case_7:
-    ldr	r4, =EffectContext + EffectContext_unk_789 + 0x3
+    ldr	r4, =EffectContext + EffectContext_unk_78C
     sub	r5, r4, #4
     ldrb	r1, [r5, #0]
     lsr	r0, r1, #1

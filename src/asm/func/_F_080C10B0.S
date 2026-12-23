@@ -120,7 +120,7 @@ F_080C10B0:
     and	r3, r1
     cmp	r3, #0
     beq	.L_skip_6
-    ldr	r3, =UnkRam_02019DA8
+    ldr	r3, =TrunkScreen
     ldr	r2, =CardListScreen
     movs	r4, #193
     lsl	r4, r4, #5
@@ -149,7 +149,7 @@ F_080C10B0:
     and	r0, r1
     cmp	r0, #0
     beq	.L_loop
-    ldr	r2, =UnkRam_02019DA8
+    ldr	r2, =TrunkScreen
     ldr	r0, =0xFFFFFC03
     ldrh	r4, [r2, #0]
     and	r0, r4
@@ -194,7 +194,7 @@ F_080C10B0:
     add	r1, r2, r3
     movs	r0, #0
     strb	r0, [r1, #0]
-    ldr	r1, =UnkRam_02019DA8
+    ldr	r1, =TrunkScreen
     ldrh	r4, [r1, #0]
     lsl	r0, r4, #22
     lsr	r0, r0, #24

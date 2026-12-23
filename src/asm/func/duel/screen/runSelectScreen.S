@@ -117,7 +117,7 @@ RunSelectScreen:
     and	r0, r2
     strb	r0, [r1, #0]
 .L_skip_7:
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     movs	r0, #1
     ldrb	r1, [r1, #10]
     and	r0, r1

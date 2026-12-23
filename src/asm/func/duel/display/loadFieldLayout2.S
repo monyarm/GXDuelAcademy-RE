@@ -3,7 +3,7 @@
 LoadFieldLayout2:
     push	{r4, r5, r6, r7, lr}
     sub	sp, #4
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     movs	r1, #12
     bl	FastClearMemory
     ldr	r0, =VRAM + 0x800
@@ -119,14 +119,14 @@ LoadFieldLayout2:
     beq	.L_skip_6
     b	.L_skip_5
 .L_skip_4:
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     movs	r1, #80
     strh	r1, [r0, #2]
     movs	r1, #1
     b	.L_skip_7
     .ltorg
 .L_skip_2:
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     movs	r1, #48
     strh	r1, [r0, #2]
     movs	r1, #2
@@ -134,7 +134,7 @@ LoadFieldLayout2:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     movs	r1, #0
     strh	r1, [r0, #2]
     movs	r1, #3

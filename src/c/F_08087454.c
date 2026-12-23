@@ -4,7 +4,7 @@
 
 /* clang-format off */
 DEFINE_CARD_LIST_KEYS(F_08087454,
-    F_080866B0, /* every frame */
+    DuelCardListHoldKeys, /* every frame */
     F_08087258, /* L */
     F_080873AC, /* R released */
     F_080872C0, /* R */

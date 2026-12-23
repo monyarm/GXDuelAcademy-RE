@@ -6,7 +6,7 @@ F_080C0D10:
     mov	r6, r9
     mov	r5, r8
     push	{r5, r6, r7}
-    ldr	r7, =UnkRam_02019DA8
+    ldr	r7, =TrunkScreen
     ldrh	r1, [r7, #4]
     lsl	r0, r1, #20
     lsr	r5, r0, #24

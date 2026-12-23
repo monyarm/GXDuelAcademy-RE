@@ -2,7 +2,7 @@
 .thumb
 F_0807F4D4:
     movs	r3, #0
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldrh	r1, [r0, #2]
     add	r2, r0, #0
     cmp	r1, #48

@@ -1362,7 +1362,7 @@ F_08023D6C:
     add	r1, r2, #0
     bl	DestroyCard
     ldr	r0, =EffectContext
-    ldr	r3, =EffectContext_unk_789 + 0x3
+    ldr	r3, =EffectContext_unk_78C
     add	r0, r0, r3
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #31

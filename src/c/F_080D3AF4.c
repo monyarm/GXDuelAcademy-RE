@@ -6,7 +6,7 @@
 s32 F_080B6A58(void);
 void F_080B6BC8(void);
 void F_080B6C14(void);
-u16 F_080D39B4(void);
+u16 ClosePackListBox(void);
 
 /* the text of a card of the opened pack: opens, scrolls until R is let go, closes */
 void F_080D3AF4(void) {
@@ -22,7 +22,7 @@ void F_080D3AF4(void) {
             break;
         }
         case 4:
-            if (F_080D39B4()) PackOpening.unk_17AC = 0;
+            if (ClosePackListBox()) PackOpening.unk_17AC = 0;
             break;
     }
 }

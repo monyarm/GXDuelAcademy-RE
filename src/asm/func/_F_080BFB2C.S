@@ -130,7 +130,7 @@ F_080BFB2C:
     and	r0, r7
     str	r0, [r4, #0]
     bl	F_080B4ED4
-    ldr	r2, =UnkRam_02019DA8
+    ldr	r2, =TrunkScreen
     movs	r0, #15
     ldrb	r4, [r2, #3]
     and	r0, r4
@@ -200,7 +200,7 @@ F_080BFB2C:
     ldr	r1, =~CardListScreen_unk_180C_11_MASK
     and	r0, r1
     str	r0, [r2, #0]
-    ldr	r2, =UnkRam_02019DA8
+    ldr	r2, =TrunkScreen
     movs	r0, #15
     ldrb	r4, [r2, #3]
     and	r0, r4
@@ -602,7 +602,7 @@ F_080BFB2C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_21
-    ldr	r2, =UnkRam_02019DA8
+    ldr	r2, =TrunkScreen
     movs	r0, #15
     ldrb	r7, [r2, #3]
     and	r0, r7
@@ -630,7 +630,7 @@ F_080BFB2C:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_22
-    ldr	r2, =UnkRam_02019DA8
+    ldr	r2, =TrunkScreen
     movs	r0, #15
     ldrb	r4, [r2, #3]
     and	r0, r4

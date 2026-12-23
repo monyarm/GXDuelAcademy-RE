@@ -3,12 +3,8 @@
 #include "game/gfx.h"
 #include "structs/DuelFieldState.h"
 #include "structs/Duelist.h"
+#include "structs/FieldView.h"
 
-extern struct
-{
-    u8 unk_0[6];
-    u8 unk_6;
-} UnkRam_02028240;
 extern const u8 sprites_field_hands_c[];
 u16 F_08008CF4(void);
 s32 GetCardAtPlace(u16 place);
@@ -21,7 +17,7 @@ void F_080816A8(void) {
     s32 place = F_08008CF4();
     s32 location = GetCardAtPlace(place);
 
-    switch (UnkRam_02028240.unk_6) {
+    switch (FieldView.view) {
         case 2:
             break;
         case 1:

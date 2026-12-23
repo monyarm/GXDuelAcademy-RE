@@ -141,7 +141,7 @@ F_080819E0:
     bne	.L_skip_12
     movs	r1, #115
 .L_skip_12:
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldrh	r4, [r0, #2]
     cmp	r4, #48
     bls	.L_skip_13
@@ -180,7 +180,7 @@ F_080819E0:
     b	.L_skip_16
     .ltorg
 .L_skip_11:
-    ldr	r4, =UnkRam_02028240
+    ldr	r4, =FieldView
     ldrh	r0, [r4, #2]
     sub	r0, #1
     lsl	r0, r0, #16
@@ -327,7 +327,7 @@ F_080819E0:
     ldr	r2, [sp, #4]
     cmp	r2, r9
     bne	.L_skip_31
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     movs	r3, #1
     add	r0, r3, #0
     ldrb	r1, [r1, #10]

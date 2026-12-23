@@ -43,12 +43,12 @@ struct DuelFieldState
     u8 unk_29;
     u8 unk_2A;
     u8 unk_2B[2]; /* by player: the first card shown of a hand of more than 10 cards */
-    u8 unk_2D[1];
+    u8 text_row;  /* the row of tiles its first line is in, of 14 */
     u16 unk_2E;
-    u8 unk_30;
-    u8 unk_31;
+    u8 text_top; /* first line shown of a card's text (ShowCardText) */
+    s8 text_scroll;
     u8 unk_32[2];
-    u32 unk_34;
+    s32 text_lines;
     struct ObjAnime unk_38;
     struct ObjAnime screen_object; /* of the current duel screen state */
     u8 unk_60;

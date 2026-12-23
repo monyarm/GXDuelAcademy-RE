@@ -1,6 +1,6 @@
-.file "_F_08097EE8.S"
+.file "showCardText.S"
 .thumb
-F_08097EE8:
+ShowCardText:
     push	{r4, r5, lr}
     lsl	r0, r0, #24
     lsr	r3, r0, #24
@@ -273,7 +273,7 @@ F_08097EE8:
 .L_skip_8:
     movs	r0, #1
 .L_skip_11:
-    bl	F_08097CBC
+    bl	DrawCardText
 .L_skip_12:
     movs	r0, #0
     b	.L_return

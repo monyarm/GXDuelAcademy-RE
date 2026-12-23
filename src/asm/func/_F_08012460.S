@@ -6705,7 +6705,7 @@ F_08012460:
     cmp	r0, #0
     beq	.L_skip_591
     ldr	r0, [sp, #44]
-    bl	F_08010DE4
+    bl	IsNameOnField
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_591

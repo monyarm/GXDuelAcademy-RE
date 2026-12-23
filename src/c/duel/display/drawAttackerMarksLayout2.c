@@ -5,12 +5,8 @@ u32 GetCardAtPlace(u16 place); /* a u8 in game/field.h */
 #include "structs/DuelFieldState.h"
 #include "structs/DuelField.h"
 #include "structs/SysState.h"
+#include "structs/FieldView.h"
 
-extern struct
-{
-    u8 unk_0[6];
-    u8 unk_6;
-} UnkRam_02028240;
 extern const u8 sprites_field_hands_c[];
 u16 PlaceToCursor(u32 place);
 u32 F_08080BE8(u16 cursor);
@@ -38,9 +34,9 @@ void DrawAttackerMarksLayout2(void) {
         x = position;
         y = position >> 16;
         if (DUEL_FIELD->select.turn_player == 0) {
-            if (UnkRam_02028240.unk_6 == 3) y = 135;
+            if (FieldView.view == 3) y = 135;
         } else {
-            if (UnkRam_02028240.unk_6 == 1) y = 496;
+            if (FieldView.view == 1) y = 496;
         }
         bounce = SysState.frame_count >> 2 & 3;
         if (bounce == 3) bounce = 1;

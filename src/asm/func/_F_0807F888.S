@@ -80,10 +80,10 @@ F_0807F888:
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_9
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     strb	r1, [r0, #6]
 .L_skip_9:
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     movs	r2, #1
     add	r0, r2, #0
     ldrb	r1, [r1, #10]
@@ -99,7 +99,7 @@ F_0807F888:
     mov	r1, r8
     b	.L_skip_12
 .L_skip_2:
-    bl	F_0807F350
+    bl	ScrollFieldView
     cmp	r0, #0
     bne	.L_skip_13
     b	.L_skip_11
@@ -135,7 +135,7 @@ F_0807F888:
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     mov	r8, r0
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldr	r3, [sp, #12]
     ldrb	r0, [r0, #6]
     cmp	r0, #2

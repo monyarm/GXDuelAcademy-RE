@@ -68,8 +68,9 @@ struct DuelState
     u32 unk_18_1:4;
     u16 unk_18_5:4;
     u32 unk_18_9:16;
-    u32 unk_18_25:7;
-    u32 unk_1C_0:9;
+    u32 unk_18_25:1;
+    u16 unk_18_26:7 __attribute__((packed));
+    u32 unk_1C_1:8;
     u16 unk_1C_9:8 __attribute__((packed));
     u32 unk_1C_17:13;
     u32 unk_1C_30:4 __attribute__((packed)); /* 0 when a card list opens */

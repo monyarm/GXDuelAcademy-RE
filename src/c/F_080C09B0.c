@@ -1,11 +1,6 @@
 #include "global.h"
 #include "structs/CardListScreen.h"
-
-extern struct
-{
-    u8 unk_0_0:1;
-    u8 unk_0_1:1;
-} UnkRam_02019DA8;
+#include "structs/TrunkScreen.h"
 
 s32 RunSmallDeckBox(void);
 u16 F_080C05E0(void);
@@ -16,8 +11,8 @@ void DrawTrunkSprites(void);
 u32 F_080C09B0(void) {
     u32 done = 0;
 
-    if (UnkRam_02019DA8.unk_0_1) {
-        if (RunSmallDeckBox()) UnkRam_02019DA8.unk_0_1 = 0;
+    if (TrunkScreen.small_deck_box) {
+        if (RunSmallDeckBox()) TrunkScreen.small_deck_box = 0;
     } else {
         done = F_080C05E0();
         if (done != 0) {
@@ -25,7 +20,7 @@ u32 F_080C09B0(void) {
             REG_DISPCNT &= ~DISPCNT_BG0 & 0xFFFF;
         }
     }
-    if (!UnkRam_02019DA8.unk_0_0) {
+    if (!TrunkScreen.detail_shown) {
         F_080B3884();
         F_080B002C();
         DrawTrunkSprites();

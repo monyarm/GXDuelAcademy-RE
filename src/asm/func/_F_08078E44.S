@@ -28,7 +28,7 @@ F_08078E44:
     and	r0, r2
     cmp	r0, #0
     beq	.L_skip
-    ldr	r2, =EffectContext + EffectContext_unk_789 + 0x3
+    ldr	r2, =EffectContext + EffectContext_unk_78C
     movs	r0, #0
     add	r1, r6, #0
     bl	F_0803123C
@@ -42,7 +42,7 @@ F_08078E44:
     and	r0, r3
     cmp	r0, #0
     beq	.L_skip_4
-    ldr	r0, =EffectContext + EffectContext_unk_789 + 0x1B
+    ldr	r0, =EffectContext + EffectContext_unk_78C + 0x18
     add	r1, r6, #0
     bl	F_08031540
     cmp	r0, #0

@@ -33,7 +33,7 @@ F_08080A44:
     lsl	r0, r0, #16
     lsr	r5, r0, #16
 .L_skip:
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     add	r3, r0, #0
     ldrb	r2, [r3, #6]
     cmp	r2, #2
@@ -84,7 +84,7 @@ F_08080A44:
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_11
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     strb	r1, [r0, #6]
 .L_skip_11:
     add	r0, r4, #0
@@ -142,7 +142,7 @@ F_08080A44:
     bl	ObjAnimeSetAnim
     sub	r4, #76
     strh	r5, [r4, #6]
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     movs	r2, #1
     add	r0, r2, #0
     ldrb	r1, [r1, #10]

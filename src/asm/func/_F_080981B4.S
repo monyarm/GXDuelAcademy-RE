@@ -315,7 +315,7 @@ F_080981B4:
     and	r0, r1
     cmp	r0, #4
     bne	.L_skip_30
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_31

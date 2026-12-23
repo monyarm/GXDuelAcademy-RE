@@ -38,10 +38,12 @@ struct EffectContext
     struct CardEffectArgs hook_args[2];
     u8 unk_5D4[0x1B4];
     u8 unk_788;
-    u8 unk_789[0x33];
+    u8 unk_789[3];
+    struct CardEffectArgs unk_78C[2]; /* what the player is asked to respond to */
     u32 unk_7BC_0:10;
     u32 unk_7BC_10:8;
-    u32 unk_7BC_18:8;
+    u32 unk_7BC_18:7;
+    u8 unk_7BC_25:1;
     u32 unk_7BC_26:8 __attribute__((packed));
     u32 cost_step:8;
     u16 select_target_step:8 __attribute__((packed));

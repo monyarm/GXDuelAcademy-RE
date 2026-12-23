@@ -2,12 +2,8 @@
 #include "game/gfx.h"
 #include "structs/DuelFieldState.h"
 #include "structs/SysState.h"
+#include "structs/FieldView.h"
 
-extern struct
-{
-    u8 unk_0[6];
-    u8 unk_6;
-} UnkRam_02028240;
 u16 PlaceToCursor(u32 place);
 u32 F_08080BE8(u16 cursor);
 
@@ -22,7 +18,7 @@ void DrawPlacesToChooseLayout2(void) {
         s32 y = position >> 16;
         u16 bounce = SysState.frame_count >> 2 & 3;
 
-        switch (UnkRam_02028240.unk_6) {
+        switch (FieldView.view) {
             case 1:
                 if (place & 128) break;
                 AddOamEntry((x - 7) | (y - 12 + bounce) << 16, 64, 0x4C8);

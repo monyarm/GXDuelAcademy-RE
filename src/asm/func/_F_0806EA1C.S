@@ -452,7 +452,7 @@ F_0806EA1C:
 .L_skip_79:
     add	r0, r4, #0
     add	r1, r6, #0
-    bl	F_0806FE4C
+    bl	CanAiSummonByBanishing
     b	.L_skip_77
 .L_skip_38:
     ldr	r1, =Duelist

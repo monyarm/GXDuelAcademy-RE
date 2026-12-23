@@ -2,7 +2,7 @@
 .thumb
 F_080C05E0:
     push	{lr}
-    ldr	r0, =UnkRam_02019DA8
+    ldr	r0, =TrunkScreen
     ldrb	r1, [r0, #3]
     lsr	r2, r1, #4
     movs	r1, #15
@@ -36,7 +36,7 @@ F_080C05E0:
     bl	F_080BFB2C
     b	.L_skip
 .L_case_4:
-    bl	F_080C0284
+    bl	ShowTrunkCardDetail
     b	.L_skip_2
 .L_case_5:
     bl	F_080C0504

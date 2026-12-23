@@ -4,7 +4,7 @@ F_080817A4:
     push	{r4, r5, r6, r7, lr}
     movs	r7, #0
     movs	r3, #0
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     movs	r0, #1
     ldrb	r1, [r1, #10]
     and	r0, r1

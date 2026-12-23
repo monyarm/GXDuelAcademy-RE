@@ -1611,7 +1611,7 @@ F_080929EC:
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_F_0809364E
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     strb	r1, [r0, #6]
 .L_F_0809364E:
     add	sp, #52

@@ -1,7 +1,6 @@
 #include "global.h"
 #include "structs/DuelFieldState.h"
-
-extern u32 UnkRam_02028240;
+#include "structs/FieldView.h"
 
 struct Off0
 {
@@ -26,8 +25,8 @@ void F_08091F14(void) {
             F_0807C78C(1);
             break;
         case 2:
-            if (((struct Off1 *)&UnkRam_02028240)->m2 > 48) F_080819E0(0);
-            if (((struct Off1 *)&UnkRam_02028240)->m2 <= 47) F_080819E0(1);
+            if (FieldView.scroll > 48) F_080819E0(0);
+            if (FieldView.scroll <= 47) F_080819E0(1);
             break;
     }
     return;

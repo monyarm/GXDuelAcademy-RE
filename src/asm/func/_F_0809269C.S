@@ -275,7 +275,7 @@ F_0809269C:
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_21
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     strb	r1, [r0, #6]
 .L_skip_21:
     ldr	r4, [sp, #24]

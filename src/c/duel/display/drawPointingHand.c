@@ -1,15 +1,8 @@
 #include "global.h"
 #include "game/duel.h"
 #include "game/gfx.h"
+#include "structs/FieldView.h"
 
-extern struct
-{
-    u8 unk_0[6];
-    u8 unk_6;
-    u8 unk_7[3];
-    u8 unk_A_0:1;
-    u8 unk_A_1:7;
-} UnkRam_02028240;
 extern const u8 sprites_field_hands_c[];
 u16 PlaceToCursor(u32 place);
 u8 F_0807F454(u8 row);
@@ -33,7 +26,7 @@ void DrawPointingHand(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
     }
     cursor = PlaceToCursor((player & 1) << 7 | (zone & 127) | index << 8);
     view = F_0807F454(cursor >> 8);
-    if (view != 0) UnkRam_02028240.unk_6 = view;
+    if (view != 0) FieldView.view = view;
     position = F_08080BE8(cursor);
     x = position;
     y = position >> 16;
@@ -41,5 +34,5 @@ void DrawPointingHand(u8 kind, u8 player, u8 zone, u8 index, u16 frame) {
         x -= 24;
         y -= 24;
     }
-    if (!(UnkRam_02028240.unk_A_0)) AddOamEntry(x | y << 16, 128, 142);
+    if (!(FieldView.moving)) AddOamEntry(x | y << 16, 128, 142);
 }

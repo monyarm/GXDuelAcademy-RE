@@ -45,7 +45,7 @@ F_0807FC98:
     lsl	r0, r0, #16
     lsr	r2, r0, #16
 .L_skip_2:
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     add	r3, r0, #0
     ldrb	r0, [r3, #6]
     cmp	r0, #2
@@ -103,7 +103,7 @@ F_0807FC98:
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_14
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     strb	r1, [r0, #6]
 .L_skip_14:
     ldr	r0, =OBJ_VRAM + 0x4000
@@ -162,7 +162,7 @@ F_0807FC98:
     movs	r1, #0
     movs	r2, #0
     bl	ObjAnimeSetAnim
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     movs	r0, #1
     ldrb	r1, [r1, #10]
     and	r0, r1

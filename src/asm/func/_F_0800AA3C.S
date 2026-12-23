@@ -164,7 +164,7 @@ F_0800AA3C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_2:
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldrb	r0, [r0, #10]
     and	r3, r0
     cmp	r3, #0

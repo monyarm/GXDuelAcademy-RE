@@ -151,7 +151,7 @@ F_08075E6C:
     lsr	r1, r2, #24
     add	r2, r7, #0
     add	r3, r6, #0
-    bl	F_0805A13C
+    bl	CheckFusionMaterials
     cmp	r0, #0
     beq	.L_skip_9
     cmp	r0, #3

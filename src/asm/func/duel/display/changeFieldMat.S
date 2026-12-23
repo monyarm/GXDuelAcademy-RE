@@ -72,7 +72,7 @@ ChangeFieldMat:
     ldr	r2, =0x000039C7
     add	r1, r2, #0
     strh	r1, [r0, #0]
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_16

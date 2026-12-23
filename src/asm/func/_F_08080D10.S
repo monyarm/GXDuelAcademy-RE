@@ -180,7 +180,7 @@ F_08080D10:
     lsl	r3, r3, #1
     lsl	r0, r5, #24
     lsr	r1, r0, #24
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_13
@@ -281,7 +281,7 @@ F_08080D10:
     movs	r3, #128
     lsl	r3, r3, #1
     movs	r2, #1
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_20
@@ -484,7 +484,7 @@ F_08080D10:
     lsl	r0, r1, #16
     lsr	r6, r0, #16
     lsr	r4, r1, #16
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_34
@@ -578,7 +578,7 @@ F_08080D10:
     lsr	r6, r0, #16
     lsr	r4, r1, #16
     movs	r2, #1
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_41
@@ -840,7 +840,7 @@ F_08080D10:
     beq	.L_skip_57
     add	r3, #64
 .L_skip_57:
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_56
@@ -912,7 +912,7 @@ F_08080D10:
     lsr	r6, r0, #16
     lsr	r4, r1, #16
     movs	r2, #1
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldrb	r0, [r0, #6]
     cmp	r0, #2
     beq	.L_skip_61

@@ -41,10 +41,10 @@ F_080808F0:
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_6
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     strb	r1, [r0, #6]
 .L_skip_6:
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     movs	r2, #1
     add	r0, r2, #0
     ldrb	r1, [r1, #10]
@@ -59,7 +59,7 @@ F_080808F0:
     movs	r0, #2
     b	.L_skip_9
 .L_skip:
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldrb	r0, [r0, #10]
     and	r1, r0
     cmp	r1, #0

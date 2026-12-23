@@ -87,7 +87,7 @@ F_0808919C:
     cmp	r3, r0
     beq	.L_skip_3
 .L_skip_5:
-    ldr	r0, =EffectContext_unk_789 + 0x3
+    ldr	r0, =EffectContext_unk_78C
     add	r0, r9
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23

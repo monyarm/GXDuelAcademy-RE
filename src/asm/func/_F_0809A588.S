@@ -73,7 +73,7 @@ F_0809A588:
     cmp	r0, #4
     bne	.L_skip_5
     bl	F_0807F4D4
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     movs	r0, #1
     ldrb	r2, [r1, #10]
     and	r0, r2
@@ -394,7 +394,7 @@ F_0809A588:
     .ltorg
 .L_case_3:
     ldrh	r0, [r7, #46]
-    bl	F_08097EE8
+    bl	ShowCardText
     cmp	r0, #0
     beq	.L_return
     ldr	r0, =0xFFFFFE01
@@ -416,7 +416,7 @@ F_0809A588:
     b	.L_return
     .ltorg
 .L_case_5:
-    bl	F_0807F350
+    bl	ScrollFieldView
     b	.L_skip_38
 .L_case_6:
     bl	RunDuelMenu

@@ -1,0 +1,21 @@
+#ifndef FIELD_VIEW_H
+#define FIELD_VIEW_H
+
+/* the part of the third field layout on the screen, which scrolls from one to another (ScrollFieldView) */
+struct FieldView
+{
+    u16 step;
+    u16 scroll; /* 0, 48 or 80 */
+    u16 frames; /* left */
+    u8 view;    /* 1 the lower part, 2 the middle, 3 the upper part */
+    u8 unk_7;
+    u16 left; /* to scroll, negative up */
+    u8 moving:1;
+    u8 far:1; /* from one end to the other */
+    u8 unk_A_2:6;
+    u8 unk_B;
+};
+
+extern struct FieldView FieldView;
+
+#endif

@@ -71,10 +71,10 @@ F_0807FEB4:
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_3
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     strb	r1, [r0, #6]
 .L_skip_3:
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     movs	r2, #1
     add	r0, r2, #0
     ldrb	r1, [r1, #10]
@@ -92,7 +92,7 @@ F_0807FEB4:
     b	.L_skip_2
     .ltorg
 .L_case_2:
-    bl	F_0807F350
+    bl	ScrollFieldView
     cmp	r0, #0
     bne	.L_skip_5
     b	.L_skip_2
@@ -191,7 +191,7 @@ F_0807FEB4:
     movs	r1, #8
 .L_skip_11:
     str	r1, [sp, #28]
-    ldr	r5, =UnkRam_02028240
+    ldr	r5, =FieldView
     ldrb	r3, [r5, #6]
     mov	r0, sl
     mov	r1, r9
@@ -366,7 +366,7 @@ F_0807FEB4:
     str	r0, [r4, #0]
     movs	r3, #0
     strh	r3, [r4, #6]
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     ldrb	r2, [r1, #10]
     movs	r0, #1
     and	r0, r2
@@ -514,7 +514,7 @@ F_0807FEB4:
     movs	r1, #8
 .L_skip_42:
     add	r5, r1, #0
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     ldrb	r2, [r1, #10]
     movs	r0, #1
     and	r0, r2
@@ -602,7 +602,7 @@ F_0807FEB4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_52:
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldrb	r3, [r0, #6]
     ldr	r0, [sp, #0]
     add	r1, r7, #0
@@ -748,7 +748,7 @@ F_0807FEB4:
     ldrh	r3, [r1, #4]
     orr	r0, r3
     strh	r0, [r1, #4]
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     movs	r0, #2
     ldrb	r1, [r1, #10]
     and	r0, r1
@@ -760,7 +760,7 @@ F_0807FEB4:
     movs	r0, #8
     mov	r9, r0
 .L_skip_64:
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     ldrh	r2, [r1, #8]
     lsl	r0, r2, #16
     cmp	r0, #0
@@ -829,7 +829,7 @@ F_0807FEB4:
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_69
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     strb	r1, [r0, #6]
 .L_skip_69:
     mov	r3, sl
@@ -843,7 +843,7 @@ F_0807FEB4:
     beq	.L_skip_70
     add	r5, #32
 .L_skip_70:
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     ldrb	r3, [r0, #6]
     mov	r0, sl
     mov	r1, r9
@@ -903,7 +903,7 @@ F_0807FEB4:
     ldrh	r1, [r4, #4]
     orr	r0, r1
     strh	r0, [r4, #4]
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #10]

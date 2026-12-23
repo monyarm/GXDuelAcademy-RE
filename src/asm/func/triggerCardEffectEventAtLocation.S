@@ -183,7 +183,7 @@ TriggerCardEffectEventAtLocation:
     lsr	r0, r0, #24
     cmp	r0, #5
     bhi	.L_skip_5
-    ldr	r2, =EffectContext_unk_789 + 0x3
+    ldr	r2, =EffectContext_unk_78C
     add	r0, r5, r2
     mov	r1, sp
     movs	r2, #24

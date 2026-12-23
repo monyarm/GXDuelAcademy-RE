@@ -34,13 +34,13 @@ F_080806B0:
     lsr	r1, r0, #24
     cmp	r1, #0
     beq	.L_skip_3
-    ldr	r0, =UnkRam_02028240
+    ldr	r0, =FieldView
     strb	r1, [r0, #6]
 .L_skip_3:
     ldr	r3, =DuelState
     movs	r0, #2
     strb	r0, [r3, #14]
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     movs	r2, #1
     add	r0, r2, #0
     ldrb	r1, [r1, #10]
@@ -53,7 +53,7 @@ F_080806B0:
     b	.L_skip_5
     .ltorg
 .L_case_2:
-    ldr	r1, =UnkRam_02028240
+    ldr	r1, =FieldView
     movs	r0, #1
     ldrb	r1, [r1, #10]
     and	r0, r1
