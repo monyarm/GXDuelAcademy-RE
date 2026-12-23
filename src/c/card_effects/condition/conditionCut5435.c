@@ -23,12 +23,12 @@ s32 ConditionCut5435(struct CardEffectArgs *args, u32 a1) {
 s32 F_0803500C(struct CardEffectArgs *args, struct CardEffectArgs *chained) {
     if (!chained) return 0;
     switch (card_number_to_id[LOCATION_CARD(chained->location).card]) {
-        case CARD_MYSTICAL_SPACE_TYPHOON - 71:
-        case CARD_MYSTICAL_SPACE_TYPHOON - 66:
+        case CARD_REMOVE_TRAP:
+        case CARD_DE_SPELL:
         case CARD_MYSTICAL_SPACE_TYPHOON:
-        case 0x134C:
-        case 0x134D:
-        case 0x134D + 47:
+        case CARD_ORD_4940:
+        case CARD_ORD_4941:
+        case CARD_DUST_TORNADO:
             return 1;
     }
     return 0;

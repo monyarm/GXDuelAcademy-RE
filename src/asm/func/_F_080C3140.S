@@ -763,7 +763,7 @@ F_080C3140:
     b	.L_skip_40
     .ltorg
 .L_skip_39:
-    ldr	r0, [pc, #80]
+    ldr	r0, .L_pool_1
     add	r3, r5, r0
     movs	r0, #64
     ldrb	r1, [r3, #0]
@@ -807,6 +807,6 @@ F_080C3140:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    lsl	r2, r4, #8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.L_pool_1:
+    .word 0x00000222
     .ltorg

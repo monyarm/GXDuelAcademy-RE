@@ -651,7 +651,7 @@ F_08078688:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_40:
-    ldr	r0, [pc, #48]
+    ldr	r0, .L_pool_1
     ldr	r3, =0x00000816
     add	r0, r0, r3
     ldrh	r0, [r0, #0]
@@ -677,8 +677,8 @@ F_08078688:
     str	r0, [r5, #0]
     b	.L_return
     .hword 0x0000
-    ldrb	r0, [r2, #3]
-    lsl	r2, r0, #8
+.L_pool_1:
+    .word PromptState
     .ltorg
 .L_skip_38:
     ldr	r3, [r5, #28]

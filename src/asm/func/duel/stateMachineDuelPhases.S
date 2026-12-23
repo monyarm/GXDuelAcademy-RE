@@ -289,7 +289,7 @@ StateMachineDuelPhases:
 .ifdef REGION_JP
     ldr	r2, =Duelist
 .else
-    ldr	r2, [pc, #28]
+    ldr	r2, .L_pool_1
 .endif
     ldr	r1, =0x00005630
     add	r3, r2, r1
@@ -307,8 +307,8 @@ StateMachineDuelPhases:
     and	r0, r4
     b	.L_skip_14
 .ifndef REGION_JP
-    movs	r2, #80
-    lsl	r2, r0, #8
+.L_pool_1:
+    .word Duelist
 .endif
     .ltorg
 .L_case_4:
@@ -364,7 +364,7 @@ StateMachineDuelPhases:
 .ifdef REGION_JP
     ldr	r1, =SysState
 .else
-    ldr	r1, [pc, #64]
+    ldr	r1, .L_pool_2
 .endif
     movs	r0, #130
     lsl	r0, r0, #2
@@ -399,8 +399,8 @@ StateMachineDuelPhases:
     strb	r0, [r2, #0]
     b	.L_loop
 .ifndef REGION_JP
-    lsl	r0, r0, #1
-    lsl	r0, r0, #12
+.L_pool_2:
+    .word SysState
 .endif
     .ltorg
 .L_skip_20:
@@ -625,7 +625,7 @@ StateMachineDuelPhases:
 .ifdef REGION_JP
     ldr	r0, =UnkRam_02020C20
 .else
-    ldr	r0, [pc, #16]
+    ldr	r0, .L_pool_3
 .endif
     movs	r1, #2
     neg	r1, r1
@@ -639,8 +639,8 @@ StateMachineDuelPhases:
 .ifdef REGION_JP
     .ltorg
 .else
-    lsr	r0, r4, #16
-    lsl	r2, r0, #8
+.L_pool_3:
+    .word UnkRam_02020C20
 .endif
 .L_case_7:
     add	r6, r5, #0

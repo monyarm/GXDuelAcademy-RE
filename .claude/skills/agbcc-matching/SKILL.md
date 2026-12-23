@@ -170,6 +170,7 @@ Or rewrite the struct to group fields. See AGENTS.md "Assembly Functions" on str
 old_agbcc computes a bitfield in the machine mode of its **declared type**, and packs a field across a halfword or word boundary. Both show in the asm, so a wrong header blocks every function that reads the field, whatever the C looks like.
 
 - **Wrong declared type.** Only the destination register of an `and` differs, and no cast, lever or permuter run fixes it. `DuelCard.zone` was `u32 zone:8`; the original is `u16 zone:8`. Sign: `and rMASK, rVALUE; lsl #16; lsr #23` right after `ldr; lsl #12; lsr #24`.
+- **A value read again although it is known.** After `switch (step)`, `step -= 2` in `case 2:` recomputes `lsr r0, r2, #24; sub #2; lsl #16; lsr #16` instead of folding to a constant: the field is `u16`, not `u32` (`EffectContext.select_target_step`, a `u16 x:8` that crosses a halfword). With the right type `if (step == 0)` turns into a masked compare (`mov #255; lsl #10; and`), where the original shifts the field out: it was a `switch` with a `default:` case (or a local `s16 step`). The reverse, `movs #255; lsl #2; and; cmp` on a halfword field, is a plain `if (field)` on a `u16` field.
 - **One field written as two halves.** `ldrb [27]; lsr #7` and `ldrb [28]; and #63; lsl #1; orr` is a single 7-bit field that starts at bit 7 of byte 27, not a `_lo:1` and a `_hi:6` field: `Duelist.hand_count`.
 - **Hand masks over a whole word.** `ldr; and #(0x3F << 13); cmp` is a plain compare of a crossing field: `u16 event:6` in `CardEffectArgs`. Replace the mask macro with the field.
 - **Declare such a field once, with `__attribute__((packed))`:**
@@ -227,6 +228,12 @@ A field that holds enum values is declared with the enum (`enum Phase phase:3;`)
 - **Case order does not matter** for the comparison tree a `switch` compiles to; the bodies follow source order.
 - **Registers off by one throughout** (r1/r2 swapped with r2/r3) often mean a missing parameter that is passed on: `EffectX(args, target)` calling `EffectY(args, target)`.
 - **Code after the last `bx`** (`movs r0,#0; bx lr`) is a second function in the same source file, not part of the first.
+
+- **Step functions** (`switch (EffectContext.select_target_step)`): when the shared `step++` tail sits in the first case and later cases jump back to it, the cases end in `return 0;`, not `break;`. Usually all of them do; if not, try the combinations.
+- **Argument 1 set before argument 0** (`adds r1, r4; adds r0, r5`) and `lsl #16; lsr #16` on the result: the callee has a prototype that returns `u16` (`u16 CanTargetX(struct CardEffectArgs *args, u16 target);`). Declare it so instead of casting the call.
+- **Loops over `TargetSelect.field[player][i]`:** `mul` by 11 inside the inner loop against a walking pointer is the choice between `TargetSelect.field` and `DUEL_FIELD->select.field`; try both, also when only the registers of the loop differ.
+- **Locals taken out of one packed halfword:** the type of each local counts (`u32 at`, `u8 player`, `u8 zone`, `s32 slot`, `u16 side`). Try the combinations before anything else when a mask lands in another register.
+- **`sub r1, r4, #1` for two cases** (`cmp #0; blt; cmp #2; bgt`): `case 1: case 2:` with `choice - 1`, and the bodies in source order.
 
 ## 7. Function Pointer Calls
 

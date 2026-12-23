@@ -476,7 +476,7 @@ F_0807FEB4:
     b	.L_skip_40
     .ltorg
 .L_skip_39:
-    ldr	r1, [pc, #60]
+    ldr	r1, .L_pool_1
     ldrb	r0, [r1, #15]
     add	r0, #1
     strb	r0, [r1, #15]
@@ -507,8 +507,8 @@ F_0807FEB4:
     lsl	r1, r0, #2
     b	.L_skip_42
     .hword 0x0000
-    ldr	r7, [sp, #0]
-    lsl	r1, r0, #8
+.L_pool_1:
+    .word DuelState
     .ltorg
 .L_skip_41:
     movs	r1, #8

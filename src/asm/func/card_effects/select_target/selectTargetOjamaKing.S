@@ -118,7 +118,7 @@ SelectTargetOjamaKing:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, [pc, #44]
+    ldr	r0, .L_pool_1
     ldr	r2, =0x00000816
     add	r0, r0, r2
     ldrh	r0, [r0, #0]
@@ -143,8 +143,8 @@ SelectTargetOjamaKing:
     movs	r0, #0
     b	.L_return
     .hword 0x0000
-    ldrb	r0, [r2, #3]
-    lsl	r2, r0, #8
+.L_pool_1:
+    .word PromptState
     .ltorg
 .L_skip_7:
     bl	F_08008FF8

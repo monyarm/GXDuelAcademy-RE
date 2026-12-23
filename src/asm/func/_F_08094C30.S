@@ -175,7 +175,7 @@ F_08094C30:
     b	.L_skip_17
     .ltorg
 .L_skip_10:
-    ldr	r0, [pc, #80]
+    ldr	r0, .L_pool_1
     movs	r1, #128
     lsl	r1, r1, #2
     bl	FastClearMemory
@@ -217,8 +217,8 @@ F_08094C30:
     movs	r0, #0
     b	.L_return
     .hword 0x0000
-    lsl	r0, r0, #4
-    lsl	r0, r0, #24
+.L_pool_1:
+    .word 0x06000100
     .ltorg
 .L_skip_12:
     bl	BgResetHorizontalOffsets

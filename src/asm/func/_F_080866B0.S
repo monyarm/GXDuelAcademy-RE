@@ -93,7 +93,7 @@ F_080866B0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r0, [pc, #32]
+    ldr	r0, .L_pool_1
     movs	r2, #163
     lsl	r2, r2, #1
     add	r1, r0, r2
@@ -110,8 +110,8 @@ F_080866B0:
     movs	r3, #0
     bl	F_080B2508
     b	.L_return
-    lsl	r0, r0, #1
-    lsl	r0, r0, #12
+.L_pool_1:
+    .word SysState
     .ltorg
 .L_skip:
     ldr	r0, =SysState

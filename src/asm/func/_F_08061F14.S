@@ -43,7 +43,7 @@ F_08061F14:
     b	.L_skip_8
     .ltorg
 .L_skip_3:
-    ldr	r0, [pc, #44]
+    ldr	r0, .L_pool_1
     mul	r0, r3
     add	r0, r0, r1
     ldr	r1, =0x00002AA6
@@ -67,8 +67,8 @@ F_08061F14:
     add	r1, r2, #0
     b	.L_skip_11
     .hword 0x0000
-    cmp	r3, #8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.L_pool_1:
+    .word 0x00002B08
     .ltorg
 .L_skip_9:
     movs	r0, #94
@@ -119,7 +119,7 @@ F_08061F14:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    ldr	r0, [pc, #24]
+    ldr	r0, .L_pool_2
     ldr	r1, =0xFFFFFC1F
     ldrh	r2, [r0, #0]
     and	r1, r2
@@ -135,6 +135,6 @@ F_08061F14:
     pop	{r4}
     pop	{r1}
     bx	r1
-    lsr	r0, r4, #16
-    lsl	r2, r0, #8
+.L_pool_2:
+    .word UnkRam_02020C20
     .ltorg

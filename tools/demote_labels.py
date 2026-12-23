@@ -19,7 +19,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gxda import paths  # noqa: E402
 
-LABEL = re.compile(r'^([A-Za-z_]\w*):', re.M)
+# _call_via_*: only agbcc's output calls these
+LABEL = re.compile(r'^(?!_call_via_)([A-Za-z_]\w*):', re.M)
 CORPUS = ['src/**/*.S', 'src/**/*.s', 'src/**/*.inc', 'src/**/*.c', 'src/**/*.h', 'src/**/*.ld', 'src/**/*.json',
           'src/**/*.jsonc', 'src/linker.ld', 'tmp/generated/**/*.S', 'tmp/generated/**/*.inc',
           'tools/*.py', 'tools/gxda/*.py']

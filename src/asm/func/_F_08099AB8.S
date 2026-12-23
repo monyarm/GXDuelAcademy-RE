@@ -56,7 +56,7 @@ F_08099AB8:
     b	.L_skip_4
     .ltorg
 .L_skip_5:
-    ldr	r0, [pc, #88]
+    ldr	r0, .L_pool_1
     movs	r2, #242
     lsl	r2, r2, #1
     add	r0, r0, r2
@@ -102,8 +102,8 @@ F_08099AB8:
     orr	r0, r1
     str	r0, [r6, #0]
     b	.L_skip_4
-    lsl	r0, r0, #1
-    lsl	r0, r0, #12
+.L_pool_1:
+    .word SysState
     .ltorg
 .L_skip_6:
     movs	r2, #128

@@ -7,7 +7,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from gxda import cdata, paths  # noqa: E402
+from gxda import cdata, paths, slug  # noqa: E402
 
 
 def _escape_snippet_line(s: str) -> str:
@@ -35,12 +35,14 @@ def _escape_snippet_line(s: str) -> str:
 
 
 def emit_snippet(cd: cdata.CData, rel: str) -> None:
+    """The strings of one original source file: str_<file> is its name, str_<file>_<n> its line n."""
+    label = 'str_' + slug.slugify(os.path.basename(rel))
     path = os.path.join(paths.SRC_DIR, 'asm', 'original_code', rel)
     with open(path, encoding='utf-8', errors='ignore') as f:
         lines = f.read().splitlines()
-    cd.asciz_raw(_escape_snippet_line(rel)).balign(4)
-    for line in lines:
-        cd.asciz_raw(_escape_snippet_line(line)).balign(2)
+    cd.label(label).asciz_raw(_escape_snippet_line(rel)).balign(4)
+    for n, line in enumerate(lines, 1):
+        cd.label(f'{label}_{n}').asciz_raw(_escape_snippet_line(line)).balign(2)
 
 
 def build_includes(owner: str) -> cdata.CData:

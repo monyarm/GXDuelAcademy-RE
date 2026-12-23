@@ -148,7 +148,7 @@ SelectTargetBlastJuggler:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r0, [pc, #48]
+    ldr	r0, .L_pool_1
     bl	AskQuestion
     ldr	r2, =EffectContext
     movs	r1, #248
@@ -176,5 +176,6 @@ SelectTargetBlastJuggler:
     pop	{r1}
     bx	r1
     .hword 0x0000
+.L_pool_1:
     .word str_select_monster_to_destroy
     .ltorg

@@ -846,7 +846,7 @@ F_08011C10:
     cmp	r1, r0
     bls	.L_skip_62
     ldr	r0, [r6, #0]
-    bl	F_080E22EC
+    bl	HalfRoundedUp
     str	r0, [r6, #0]
 .L_skip_62:
     movs	r3, #2

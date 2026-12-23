@@ -54,7 +54,7 @@ F_080929EC:
     add	r0, r1, #0
 .L_skip:
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     bne	.L_skip_2
     ldr	r0, [sp, #0]
@@ -198,7 +198,7 @@ F_080929EC:
     bl	F_08008CF4
     bl	F_08008C6C
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_skip_14
     b	.L_loop
@@ -262,7 +262,7 @@ F_080929EC:
     bl	F_08008CF4
     bl	F_08008C6C
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_skip_16
     b	.L_loop_3
@@ -318,7 +318,7 @@ F_080929EC:
 .L_skip_18:
     add	r0, r1, #0
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_skip_19
     b	.L_loop_5
@@ -345,7 +345,7 @@ F_080929EC:
 .L_skip_21:
     add	r0, r1, #0
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_skip_22
     b	.L_loop_6
@@ -447,7 +447,7 @@ F_080929EC:
     bl	F_08008CF4
     bl	F_08008C6C
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_skip_32
     b	.L_loop_8
@@ -511,7 +511,7 @@ F_080929EC:
     bl	F_08008CF4
     bl	F_08008C6C
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_skip_34
     b	.L_loop_10
@@ -567,7 +567,7 @@ F_080929EC:
 .L_skip_36:
     add	r0, r1, #0
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_skip_37
     b	.L_loop_12
@@ -594,7 +594,7 @@ F_080929EC:
 .L_skip_39:
     add	r0, r1, #0
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_skip_40
     b	.L_loop_13
@@ -751,7 +751,7 @@ F_080929EC:
     bl	F_08008CF4
     bl	F_08008C6C
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_skip_55
     b	.L_loop_15
@@ -885,7 +885,7 @@ F_080929EC:
     bl	F_08008CF4
     bl	F_08008C6C
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_skip_62
     b	.L_loop_17
@@ -1028,7 +1028,7 @@ F_080929EC:
 .L_skip_73:
     add	r0, r1, #0
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_loop_19
     movs	r1, #1
@@ -1186,7 +1186,7 @@ F_080929EC:
     bl	F_08008CF4
     bl	F_08008C6C
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_skip_88
     bl	.L_F_08092AD4
@@ -1314,7 +1314,7 @@ F_080929EC:
     bl	F_08008CF4
     bl	F_08008C6C
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_skip_95
     bl	.L_F_08092AE4
@@ -1453,7 +1453,7 @@ F_080929EC:
 .L_skip_105:
     add	r0, r1, #0
     ldr	r1, [sp, #0]
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     add	r2, r0, #0
     cmp	r2, #0
     beq	.L_loop_23

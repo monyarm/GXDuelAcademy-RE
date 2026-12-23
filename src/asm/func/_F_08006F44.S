@@ -108,10 +108,10 @@ F_08006F44:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r7, [pc, #0]
+    ldr	r7, .L_pool_1
     b	.L_skip_7
-    ldrsb	r4, [r6, r0]
-    .hword 0x0000
+.L_pool_1:
+    .word 0x00005634
 .L_case_4:
     ldr	r0, =0x00008016
     bl	QueueAction

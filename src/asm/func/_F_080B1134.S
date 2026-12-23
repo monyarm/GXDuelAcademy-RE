@@ -114,7 +114,7 @@ F_080B1134:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r0, [pc, #40]
+    ldr	r0, .L_pool_1
     add	r0, sl
     ldr	r0, [r0, #0]
     lsl	r0, r0, #13
@@ -136,8 +136,8 @@ F_080B1134:
     movs	r4, #36
     b	.L_skip_11
     .hword 0x0000
-    b	F_080B1574
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.L_pool_1:
+    .word 0x0000E188
     .ltorg
 .L_skip_10:
     movs	r4, #28

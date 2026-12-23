@@ -11,26 +11,26 @@ s32 CostDiscardOne(struct CardEffectArgs *args) {
         case CARD_XYZ_DRAGON_CANNON:
         case CARD_LIGHTNING_VORTEX:
         case CARD_MAGIC_JAMMER:
-        case CARD_MAGIC_JAMMER - 6:
+        case CARD_TRIBUTE_TO_THE_DOOMED:
         case CARD_RAIGEKI_BREAK:
-        case CARD_RAIGEKI_BREAK - 204:
-        case CARD_RAIGEKI_BREAK - 2:
-        case 0x15AD:
-        case 0x15B1:
+        case CARD_GRAY_WING:
+        case CARD_CURSE_OF_AGING:
+        case CARD_NON_AGGRESSION_AREA:
+        case CARD_XY_DRAGON_CANNON:
         case CARD_ORD_5729:
-        case CARD_ORD_5729 - 101:
-        case CARD_ORD_5729 - 103:
-        case CARD_ORD_5729 - 104:
+        case CARD_DARK_PALADIN:
+        case CARD_YZ_TANK_DRAGON:
+        case CARD_XZ_TANK_CANNON:
         case CARD_TRIBE_INFECTING_VIRUS:
-        case CARD_TRIBE_INFECTING_VIRUS + 67:
+        case CARD_ORD_5727:
         case CARD_A_FEATHER_OF_THE_PHOENIX:
-        case CARD_A_FEATHER_OF_THE_PHOENIX - 53:
-        case CARD_A_FEATHER_OF_THE_PHOENIX - 49:
+        case CARD_MONSTER_REINCARNATION:
+        case CARD_DIVINE_WRATH:
         case CARD_ELEMENTAL_HERO_THUNDER_GIANT:
-        case CARD_ELEMENTAL_HERO_THUNDER_GIANT + 100:
+        case CARD_RISING_ENERGY:
             count = 1;
             break;
-        case CARD_FINAL_DESTINY + 5:
+        case CARD_ORD_4902:
             count = 2;
             break;
         case CARD_FINAL_DESTINY:

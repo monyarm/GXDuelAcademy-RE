@@ -4,9 +4,9 @@
 
 s32 EffectJustDesserts(struct CardEffectArgs *args) {
     s32 count;
-    count = CountMonsters(OPPONENT(CARD_EFFECT_ARGS_PLAYER_SHIFT(args)));
+    count = CountMonsters(OPPONENT(args->player));
     if (!args->negated && count > 0) {
-        InflictDamage(OPPONENT(CARD_EFFECT_ARGS_PLAYER_SHIFT(args)), count * 500);
+        InflictDamage(OPPONENT(args->player), count * 500);
     }
     return 0;
 }

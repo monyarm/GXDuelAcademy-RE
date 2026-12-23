@@ -11,7 +11,7 @@ s32 CanTargetCut5315(struct CardEffectArgs *args, u16 target) {
     if (card > card_total_number || !card || !IsMonsterFaceUp(player, slot)) return 0;
     switch (card_number_to_id[card]) {
         case CARD_ROYAL_DECREE:
-        case CARD_ROYAL_DECREE - 108:
+        case CARD_JINZO:
         case CARD_ORD_5338:
         case CARD_ORD_5342:
             return 1;

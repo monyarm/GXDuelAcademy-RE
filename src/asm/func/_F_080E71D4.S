@@ -64,7 +64,7 @@ F_080E71D4:
 .ifdef REGION_JP
     ldr	r0, =0xFFFFC03F
 .else
-    ldr	r0, [pc, #60]
+    ldr	r0, .L_pool_1
 .endif
     and	r0, r1
     strh	r0, [r5, #0]
@@ -98,8 +98,8 @@ F_080E71D4:
     b	.L_skip_7
 .ifndef REGION_JP
     .hword 0x0000
-    stmia	r0!, {r0, r1, r2, r3, r4, r5}
-    .hword 0xFFFF
+.L_pool_1:
+    .word 0xFFFFC03F
 .endif
     .ltorg
 .L_skip_4:

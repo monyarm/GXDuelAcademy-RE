@@ -1,0 +1,75 @@
+#include "global.h"
+#include "card_ids.h"
+#include "duels.h"
+#include "game/card.h"
+#include "game/duel.h"
+#include "strings/system_string.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+#include "structs/EffectContext.h"
+#include "structs/SysState.h"
+
+extern u8 UnkRam_02019EE0;
+
+s32 SelectTargetTakeControl(struct CardEffectArgs *args) {
+    u32 zones;
+    if (args->sub_event == 6 && args->event == 2) return 1;
+    if (args->player) {
+        s32 location = F_08072D44(args, 1, -1);
+        args->target_count = 0;
+        if (location != LOCATION_NONE) SelectEffectTarget(args, location);
+        return 1;
+    }
+    switch (EffectContext.select_target_step) {
+        case 0:
+            args->target_count = 0;
+            switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
+                case CARD_ORD_4647:
+                    if (!F_08010C10(OPPONENT(args->player), 0, 0)) return 1;
+                    AskQuestion(str_select_1_opponents_monster_to_switch_co);
+                    break;
+                case CARD_CHANGE_OF_HEART:
+                case CARD_ORD_5035:
+                case CARD_RESHEF_THE_DARK_BEING:
+                    if (!F_08010C10(OPPONENT(args->player), 0, 0)) return 1;
+                    AskQuestion(str_select_and_gain_control_of_1_opponents_2);
+                    break;
+                case CARD_SNATCH_STEAL:
+                case CARD_ORD_5222:
+                    if (!F_08010C10(OPPONENT(args->player), 1, 0)) return 1;
+                    AskQuestion(str_select_and_gain_control_of_1_opponents);
+                    break;
+                default:
+                    if (!F_08010C10(OPPONENT(args->player), 0, 0)) return 1;
+                    AskQuestion(str_select_opponents_monster_as_a_target);
+                    break;
+            }
+            EffectContext.select_target_step++;
+            return 0;
+        default:
+            switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
+                case CARD_ORD_4647:
+                case CARD_CHANGE_OF_HEART:
+                case CARD_ORD_5035:
+                case CARD_RESHEF_THE_DARK_BEING:
+                    zones = PICK_OPPONENT(PICK_MONSTER);
+                    break;
+                case CARD_SHADOW_SPELL:
+                case CARD_SNATCH_STEAL:
+                case CARD_ORD_5222:
+                    zones = PICK_OPPONENT(PICK_FACE_UP_MONSTER);
+                    break;
+            }
+            if (PickFieldLocation(zones)) {
+                u32 location = DUEL_FIELD->select.picked_location;
+                if ((UnkRam_02019EE0 & 1) && SysState.unk_20A == CYBER_END_DUEL && location != 131) {
+                    PlaySfx(3);
+                    return 0;
+                }
+                if (CallCanTarget(args, location) && SelectEffectTarget(args, location)) return 1;
+                PlaySfx(3);
+            }
+            break;
+    }
+    return 0;
+}

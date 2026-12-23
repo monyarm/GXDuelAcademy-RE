@@ -17,7 +17,7 @@ s32 ConditionOpponentSummon(struct CardEffectArgs *args) {
     switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
         case CARD_TRAP_HOLE:
             return atk > 999;
-        case CARD_EATGABOON - 1:
+        case CARD_HOUSE_OF_ADHESIVE_TAPE:
             return def <= 500;
         case CARD_EATGABOON:
             return atk <= 500;

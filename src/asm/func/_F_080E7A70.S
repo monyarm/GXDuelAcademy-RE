@@ -330,7 +330,7 @@ F_080E7A70:
     b	.L_loop
     .ltorg
 .L_skip_2:
-    ldr	r4, [pc, #48]
+    ldr	r4, .L_pool_1
     ldrb	r1, [r4, #0]
     lsl	r0, r1, #29
     lsr	r0, r0, #9
@@ -356,8 +356,8 @@ F_080E7A70:
     cmp	r6, #2
     beq	.L_skip_19
     b	.L_skip_20
-    add	r2, pc, #0
-    lsl	r0, r0, #8
+.L_pool_1:
+    .word UnkRam_0200A200
     .ltorg
 .L_skip_18:
     cmp	r6, #5

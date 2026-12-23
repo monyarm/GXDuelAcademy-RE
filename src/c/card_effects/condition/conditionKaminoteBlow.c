@@ -12,8 +12,8 @@ s32 ConditionKaminoteBlow(struct CardEffectArgs *args) {
         if (location != LOCATION_NONE && !IS_TOKEN_SLOT(LOCATION_SLOT(location))) {
             switch (card_number_to_id[LOCATION_U8_CARD(location).card]) {
                 case CARD_CHU_SKE_THE_MOUSE_FIGHTER:
-                case CARD_CHU_SKE_THE_MOUSE_FIGHTER + 94:
-                case CARD_CHU_SKE_THE_MOUSE_FIGHTER + 95:
+                case CARD_MONK_FIGHTER:
+                case CARD_MASTER_MONK:
                     if (LOCATION_U8_CARD(location).face_up) return 1;
             }
         }

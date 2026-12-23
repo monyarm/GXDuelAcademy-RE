@@ -1,16 +1,13 @@
 #include "global.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
 
-s32 QueueActionParams(s32, u16, s32);
-s32 PlaySfx(s32);
-void AddEffectTarget(u8 *p, u8 v);
+void QueueActionParams(u32 action, u16 a1, u32 a2);
+void AddEffectTarget(struct CardEffectArgs *args, u8 location);
 
-void AddEffectTarget(u8 *p, u8 v);
-
-s32 SelectEffectTarget(u8 *p, u32 v) {
-    if ((p[0] & 1) == 0) {
-        PlaySfx(1);
-    }
-    QueueActionParams((p[0] & 1) ? 0x8001 : 1, v, 1);
-    AddEffectTarget(p, v);
+s32 SelectEffectTarget(struct CardEffectArgs *args, u32 location) {
+    if (!args->player) PlaySfx(1);
+    QueueActionParams(args->player ? ACTION_PLAYER_1 | 1 : 1, location, 1);
+    AddEffectTarget(args, location);
     return 1;
 }

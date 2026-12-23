@@ -316,7 +316,7 @@ F_0807D41C:
     b	.L_skip_5
     .ltorg
 .L_skip_2:
-    ldr	r6, [pc, #52]
+    ldr	r6, .L_pool_1
     movs	r5, #3
     add	r0, r5, #0
     ldrb	r3, [r6, #4]
@@ -344,8 +344,8 @@ F_0807D41C:
     cmp	r0, #2
     beq	.L_skip_35
     b	.L_skip_36
-    asr	r0, r4, #19
-    lsl	r2, r0, #8
+.L_pool_1:
+    .word UnkRam_020214E0
     .ltorg
 .L_skip_34:
     mov	r3, sp

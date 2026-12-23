@@ -4,11 +4,11 @@
 #include "structs/Duelist.h"
 
 s32 EffectGraveyardToHand(struct CardEffectArgs *args) {
-    if (!args->negated && CARD_EFFECT_ARGS_TARGET_COUNT(args) == 1) {
-        u32 owner = LOCATION_PLAYER(LOCATION_CARD(args->target).zone);
-        u32 slot = LOCATION_SLOT(LOCATION_CARD(args->target).zone);
+    if (!args->negated && args->target_count == 1) {
+        u32 owner = LOCATION_PLAYER(LOCATION_CARD(args->targets[0]).zone);
+        u32 slot = LOCATION_SLOT(LOCATION_CARD(args->targets[0]).zone);
         if (owner == args->player && slot == ZONE_GRAVEYARD)
-            MoveCardToHand(args->player, args->target, args->location);
+            MoveCardToHand(args->player, args->targets[0], args->location);
     }
     return 0;
 }

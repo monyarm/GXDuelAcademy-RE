@@ -15,7 +15,7 @@ s32 CostRemoveSpellCounters(struct CardEffectArgs *args) {
     s32 count;
     s32 i;
     switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
-        case CARD_MIRACLE_RESTORING - 4:
+        case CARD_MEGA_TON_MAGICAL_CANNON:
             count = 10;
             break;
         case CARD_MIRACLE_RESTORING:

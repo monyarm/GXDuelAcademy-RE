@@ -241,7 +241,7 @@ F_08090644:
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r0, [pc, #12]
+    ldr	r0, .L_pool_1
     and	r1, r0
     str	r1, [r2, #0]
     movs	r0, #1
@@ -250,5 +250,5 @@ F_08090644:
     pop	{r1}
     bx	r1
     .hword 0x0000
-    lsl	r7, r7, #7
-    .hword 0xFFFE   @ vsli.32	d27, d16, #30
+.L_pool_1:
+    .word 0xFFFE01FF

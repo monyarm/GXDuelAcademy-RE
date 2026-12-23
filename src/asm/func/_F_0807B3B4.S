@@ -275,7 +275,7 @@ F_0807B3B4:
     b	.L_skip_5
     .ltorg
 .L_skip_2:
-    ldr	r6, [pc, #68]
+    ldr	r6, .L_pool_1
     movs	r5, #3
     add	r0, r5, #0
     ldrb	r1, [r6, #4]
@@ -313,8 +313,8 @@ F_0807B3B4:
     strh	r0, [r2, #6]
     movs	r0, #1
     b	.L_skip_29
-    asr	r0, r4, #19
-    lsl	r2, r0, #8
+.L_pool_1:
+    .word UnkRam_020214E0
     .ltorg
 .L_skip_28:
     ldrb	r0, [r4, #15]

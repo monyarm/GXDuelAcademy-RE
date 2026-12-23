@@ -284,7 +284,7 @@ F_08026250:
     b	.L_skip_13
     .ltorg
 .L_skip_12:
-    ldr	r0, [pc, #96]
+    ldr	r0, .L_pool_1
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23
     lsr	r0, r0, #24
@@ -333,8 +333,8 @@ F_08026250:
     ldr	r0, =str_okay_nits_so_enough_for_the_examination
     bl	ExamDialogueShow
     b	.L_skip_4
-    ldr	r6, [sp, #896]
-    lsl	r1, r0, #8
+.L_pool_1:
+    .word UnkRam_02019EE0
     .ltorg
 .L_skip_15:
     ldr	r1, =D_097D94E8

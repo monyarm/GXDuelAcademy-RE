@@ -90,7 +90,7 @@ F_0809269C:
     bl	F_08008CF4
     bl	F_08008C6C
     mov	r1, r9
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_skip_8
     b	.L_skip_9
@@ -152,7 +152,7 @@ F_0809269C:
     bl	F_08008CF4
     bl	F_08008C6C
     mov	r1, r9
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     beq	.L_skip_11
     b	.L_skip_12
@@ -207,7 +207,7 @@ F_0809269C:
 .L_skip_14:
     add	r0, r1, #0
     mov	r1, r9
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     bne	.L_skip_15
     sub	r1, r4, r6
@@ -231,7 +231,7 @@ F_0809269C:
 .L_skip_17:
     add	r0, r1, #0
     mov	r1, r9
-    bl	F_08079B6C
+    bl	LocationMatchesPickMask
     cmp	r0, #0
     bne	.L_skip_18
     mov	r4, r8

@@ -287,7 +287,7 @@ F_080BA834:
     b	.L_skip_15
     .ltorg
 .L_skip_6:
-    ldr	r0, [pc, #12]
+    ldr	r0, .L_pool_1
 .L_skip_26:
     movs	r1, #128
     ldrb	r2, [r0, #3]
@@ -296,8 +296,8 @@ F_080BA834:
     orr	r1, r2
     strb	r1, [r0, #3]
     b	.L_skip_15
-    strh	r0, [r2, #18]
-    lsl	r2, r0, #8
+.L_pool_1:
+    .word UnkRam_02028250
 .L_skip_8:
     movs	r5, #2
     movs	r3, #14

@@ -5,7 +5,7 @@
 s32 EffectNonAggressionArea(struct CardEffectArgs *args) {
     s32 action;
     if (!args->negated) {
-        if (args->player == 0) {
+        if (!args->player) {
             action = ACTION_PLAYER_1 | ACTION_UNK_52;
         } else {
             action = ACTION_UNK_52;

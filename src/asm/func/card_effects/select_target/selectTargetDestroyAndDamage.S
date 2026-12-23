@@ -253,7 +253,7 @@ SelectTargetDestroyAndDamage:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_9:
-    ldr	r1, [pc, #44]
+    ldr	r1, .L_pool_1
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -275,8 +275,8 @@ SelectTargetDestroyAndDamage:
     cmp	r0, #0
     beq	.L_skip_13
     b	.L_skip_5
-    lsl	r0, r0, #1
-    lsl	r0, r0, #12
+.L_pool_1:
+    .word SysState
     .ltorg
 .L_skip_14:
     ldr	r0, =0xFFFC03FF

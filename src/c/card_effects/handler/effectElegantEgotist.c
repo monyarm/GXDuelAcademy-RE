@@ -9,8 +9,8 @@
 s32 EffectElegantEgotist(struct CardEffectArgs *args) {
     if (!args->negated && EffectContext.handler_step == EFFECT_HANDLER_STEP_START &&
         ConditionElegantEgotist(args, 0)) {
-        if (CARD_EFFECT_ARGS_TARGET_COUNT(args) == 1 && CountEmptyFieldSlots(args->player) > 0) {
-            u16 target = args->target;
+        if (args->target_count == 1 && CountEmptyFieldSlots(args->player) > 0) {
+            u16 target = args->targets[0];
             s32 flags = 4;
             if (LOCATION_PLAYER(LOCATION_CARD(target).zone) != args->player) return 0;
             switch (LOCATION_SLOT(LOCATION_CARD(target).zone)) {

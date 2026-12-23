@@ -146,7 +146,7 @@ F_08010060:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r4, [pc, #84]
+    ldr	r4, .L_pool_1
     add	r0, r4, #0
     bl	F_08072A34
     ldr	r0, =CARD_ELEMENTAL_HERO_AVIAN
@@ -181,8 +181,8 @@ F_08010060:
     add	r0, r4, #0
     bl	F_08072A34
     b	.L_skip_2
-    asr	r5, r4, #11
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.L_pool_1:
+    .word 0x000012E5
     .ltorg
 .L_skip_7:
     ldr	r4, =0x000018F6

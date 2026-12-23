@@ -41,18 +41,14 @@ struct CardEffectArgs
                      negates; its handler then does nothing */
     u8 unk_2_4:4;
     u8 unk_3;
-    u16 unk_4;   /* event-dependent payload: location for DestroySummoned, LP amount for GainLpOnBattleDamage,
+    u16 unk_4; /* event-dependent payload: location for DestroySummoned, LP amount for GainLpOnBattleDamage,
                   packed [player, slot] for Cut4657, or the first operand for the event's trigger */
-    u16 unk_6;   /* second event-dependent payload: location for SasukeSamurai4 and MechaDogMarron */
-    u8 unk_8;    /* bits 0..3: the number of targets chosen (CARD_EFFECT_ARGS_TARGET_COUNT) */
-    u8 target;   /* the chosen target's location */
-    u8 unk_A[2]; /* to 12 bytes: agbcc rounds struct sizes to 4 anyway (a ChainLink starts with one) */
+    u16 unk_6; /* second event-dependent payload: location for SasukeSamurai4 and MechaDogMarron */
+    u8 target_count:4; /* the targets chosen so far (AddEffectTarget) */
+    u8 unk_8_4:4;
+    u8 targets[3]; /* their locations; those of a ChainLink run on into its unk_C */
 };
 
-/* the number of targets chosen, as the code reads it (a mask of the byte) */
-#define CARD_EFFECT_ARGS_TARGET_COUNT(args) ((args)->unk_8 & 15)
-/* clear the low target-count nibble, as the flip-select handlers write it */
-#define CARD_EFFECT_ARGS_CLEAR_TARGET_COUNT(args) ((args)->unk_8 = (s8)(args)->unk_8 & -0x10)
 /* the player bit as the code tests it, through byte 0 */
 #define CARD_EFFECT_ARGS_PLAYER(args) (((u8 *)(args))[0] & 1)
 /* the same bit shifted out of byte 0; needed where old_agbcc must keep the ldrb/lsls/lsrs shape */

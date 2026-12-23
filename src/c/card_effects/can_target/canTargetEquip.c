@@ -18,19 +18,19 @@ s32 CanTargetEquip(struct CardEffectArgs *args, u16 target) {
     if (!LOCATION_CARD(target).face_up) return 0;
     switch (card_number_to_id[equip]) {
         case CARD_LEGENDARY_SWORD:
-        case 5010 /* cut: Sword Of Dragon's Soul */:
+        case CARD_ORD_5010 /* cut: Sword Of Dragon's Soul */:
         case CARD_LIGHTNING_BLADE:
-        case 5279 /* cut: Dragonic Attack */:
-        case 5388 /* cut: Fusion Sword Murasame Blade */:
+        case CARD_ORD_5279 /* cut: Dragonic Attack */:
+        case CARD_ORD_5388 /* cut: Fusion Sword Murasame Blade */:
             return LOCATION_CARD(target).race == TYPE_WARRIOR;
         case CARD_LASER_CANNON_ARMOR:
         case CARD_INSECT_ARMOR_WITH_LASER_CANNON:
             return LOCATION_CARD(target).race == TYPE_INSECT;
         case CARD_MACHINE_CONVERSION_FACTORY:
-        case 4806 /* cut: 7 Completed */:
+        case CARD_ORD_4806 /* cut: 7 Completed */:
             return LOCATION_CARD(target).race == TYPE_MACHINE;
-        case 4877 /* cut: Germ Infection */:
-        case 4878 /* cut: Paralyzing Potion */:
+        case CARD_ORD_4877 /* cut: Germ Infection */:
+        case CARD_ORD_4878 /* cut: Paralyzing Potion */:
             return LOCATION_CARD(target).race != TYPE_MACHINE;
         case CARD_SILVER_BOW_AND_ARROW:
         case CARD_CESTUS_OF_DAGLA:
@@ -57,7 +57,7 @@ s32 CanTargetEquip(struct CardEffectArgs *args, u16 target) {
             return LOCATION_CARD(target).race == TYPE_BEAST;
         case CARD_DARK_ENERGY:
             return LOCATION_CARD(target).race == TYPE_FIEND;
-        case 5838 /* cut: Wild Nature's Release */:
+        case CARD_ORD_5838 /* cut: Wild Nature's Release */:
             switch ((s32)LOCATION_CARD(target).race) {
                 case TYPE_BEAST:
                 case TYPE_BEAST_WARRIOR:
@@ -78,9 +78,10 @@ s32 CanTargetEquip(struct CardEffectArgs *args, u16 target) {
             return (u16)CardHasAttribute(target, ATTR_WIND);
         case CARD_SWORD_OF_DARK_DESTRUCTION:
             return (u16)CardHasAttribute(target, ATTR_DARK);
-        case 4078 /* cut: Cocoon Of Evolution */:
+        case CARD_ORD_4078 /* cut: Cocoon Of Evolution */:
             if (IS_TOKEN_SLOT(LOCATION_SLOT(target))) return 0;
-            if (card_number_to_id[card] != 4284 /* cut: Petit Moth */ || args->player != player) return 0;
+            if (card_number_to_id[card] != CARD_ORD_4284 /* cut: Petit Moth */ || args->player != player)
+                return 0;
             return 1;
         case CARD_CYBER_SHIELD:
             if (IS_TOKEN_SLOT(LOCATION_SLOT(target))) return 0;
@@ -89,10 +90,10 @@ s32 CanTargetEquip(struct CardEffectArgs *args, u16 target) {
                 return 1;
             }
             return 0;
-        case 4658 /* cut: Magical Labyrinth */:
+        case CARD_ORD_4658 /* cut: Magical Labyrinth */:
             if (IS_TOKEN_SLOT(LOCATION_SLOT(target))) return 0;
             switch (card_number_to_id[card]) {
-                case 4372 /* cut: Labyrinth Wall */:
+                case CARD_ORD_4372 /* cut: Labyrinth Wall */:
                     return 1;
             }
             return 0;
@@ -136,8 +137,8 @@ s32 CanTargetEquip(struct CardEffectArgs *args, u16 target) {
                     return 1;
             }
             return 0;
-        case 4657 /* cut: Kunai With Chain */:
-        case 4888 /* cut: Ring Of Magnetism */:
+        case CARD_ORD_4657 /* cut: Kunai With Chain */:
+        case CARD_ORD_4888 /* cut: Ring Of Magnetism */:
             return args->player == player;
         case CARD_LIMITER_REMOVAL:
             if (LOCATION_CARD(target).race != TYPE_MACHINE || args->player != player) return 0;
@@ -145,7 +146,7 @@ s32 CanTargetEquip(struct CardEffectArgs *args, u16 target) {
         case CARD_DEMOTION:
             if (LOCATION_CARD(target).level <= 1u) return 0;
             return 1;
-        case 5534 /* cut: Buster Rancher */:
+        case CARD_ORD_5534 /* cut: Buster Rancher */:
             return (u32)LOCATION_CARD(target).atk <= 1000;
         case CARD_SNATCH_STEAL:
             if (args->player != player && card_number_to_id[card] != CARD_MATAZA_THE_ZAPPER) return 1;
@@ -158,24 +159,24 @@ s32 CanTargetEquip(struct CardEffectArgs *args, u16 target) {
         case CARD_MEGAMORPH:
         case CARD_METALMORPH:
         case CARD_SWORD_OF_DEEP_SEATED:
-        case 4890 /* cut: Stim Dash Pack */:
-        case 5098 /* cut: The Mask Of Remnants */:
+        case CARD_ORD_4890 /* cut: Stim Dash Pack */:
+        case CARD_ORD_5098 /* cut: The Mask Of Remnants */:
         case CARD_MASK_OF_THE_ACCURSED:
         case CARD_MASK_OF_BRUTALITY:
         case CARD_FAIRY_METEOR_CRUSH:
         case CARD_SCROLL_OF_BEWITCHMENT:
         case CARD_UNITED_WE_STAND:
         case CARD_MAGE_POWER:
-        case 5277 /* cut: Ekibyo Drakmord */:
-        case 5386 /* cut: Heart Of Clear Water */:
-        case 5389 /* cut: Smoke Grenade Of The Thief */:
+        case CARD_ORD_5277 /* cut: Ekibyo Drakmord */:
+        case CARD_ORD_5386 /* cut: Heart Of Clear Water */:
+        case CARD_ORD_5389 /* cut: Smoke Grenade Of The Thief */:
         case CARD_BIG_BANG_SHOT:
-        case 5724 /* cut: Butterfly Dagger Dash Elma */:
-        case 5725 /* cut: Shooting Star Bow Dash Ceal */:
-        case 5726 /* cut: Gravity Axe Dash Grarl */:
-        case 5727 /* cut: Wicked Dash Breaking Flamberge Dash Baou */:
-        case 5728 /* cut: Rod Of Silence Dash Kay Apostrophe Est */:
-        case 5729 /* cut: Twin Swords Of Flashing Light Dash Tryce */:
+        case CARD_ORD_5724 /* cut: Butterfly Dagger Dash Elma */:
+        case CARD_ORD_5725 /* cut: Shooting Star Bow Dash Ceal */:
+        case CARD_ORD_5726 /* cut: Gravity Axe Dash Grarl */:
+        case CARD_ORD_5727 /* cut: Wicked Dash Breaking Flamberge Dash Baou */:
+        case CARD_ORD_5728 /* cut: Rod Of Silence Dash Kay Apostrophe Est */:
+        case CARD_ORD_5729 /* cut: Twin Swords Of Flashing Light Dash Tryce */:
         case CARD_ROD_OF_THE_MINDS_EYE:
             return 1;
         case CARD_PREMATURE_BURIAL:

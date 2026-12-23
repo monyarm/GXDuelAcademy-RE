@@ -11,14 +11,14 @@ s32 EffectSolarRay(struct CardEffectArgs *args) {
         count = 0;
         slot = 0;
         do {
-            location = TargetSelect.field[CARD_EFFECT_ARGS_PLAYER_SHIFT(args)][slot];
+            location = TargetSelect.field[args->player][slot];
             if (location != LOCATION_NONE && CallCanTarget(args, location)) {
                 count += 1;
             }
             slot += 1;
         } while (slot <= 4);
         if (count > 0) {
-            InflictDamage(OPPONENT(CARD_EFFECT_ARGS_PLAYER_SHIFT(args)), count * 600);
+            InflictDamage(OPPONENT(args->player), count * 600);
         }
     }
     return 0;

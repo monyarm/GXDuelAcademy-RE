@@ -47,7 +47,7 @@ EffectCut5009:
     add	r0, r7, #0
     add	r1, r6, #0
     bl	F_080159E0
-    bl	F_080E22EC
+    bl	HalfRoundedUp
     add	r1, r0, #0
     ldrb	r2, [r5, #10]
     add	r0, r4, #0

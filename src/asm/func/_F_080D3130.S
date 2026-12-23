@@ -142,7 +142,7 @@ F_080D3130:
     b	.L_skip_4
     .ltorg
 .L_skip_3:
-    ldr	r0, [pc, #120]
+    ldr	r0, .L_pool_1
     add	r0, r8
     mov	ip, r0
     ldrb	r7, [r0, #0]
@@ -205,8 +205,8 @@ F_080D3130:
     str	r0, [r2, #0]
     b	.L_return
     .hword 0x0000
-    add	r5, r1, r0
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.L_pool_1:
+    .word 0x0000180D
     .ltorg
 .L_skip_5:
     mov	r5, r8

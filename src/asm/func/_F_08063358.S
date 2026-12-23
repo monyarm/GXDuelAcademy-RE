@@ -193,7 +193,7 @@ F_08063358:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r1, [pc, #60]
+    ldr	r1, .L_pool_1
     movs	r0, #16
     ldrb	r2, [r1, #1]
     and	r0, r2
@@ -228,6 +228,6 @@ F_08063358:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    lsr	r0, r4, #16
-    lsl	r2, r0, #8
+.L_pool_1:
+    .word UnkRam_02020C20
     .ltorg

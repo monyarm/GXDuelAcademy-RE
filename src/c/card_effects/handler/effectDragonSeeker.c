@@ -4,8 +4,7 @@
 #include "structs/CardEffectArgs.h"
 
 s32 EffectDragonSeeker(struct CardEffectArgs *args) {
-    if (!args->negated && CARD_EFFECT_ARGS_TARGET_COUNT(args) == 1 &&
-        CanTargetDragonSeeker(args, args->target))
-        DestroyCard(args->player, args->target, args->location);
+    if (!args->negated && args->target_count == 1 && CanTargetDragonSeeker(args, args->targets[0]))
+        DestroyCard(args->player, args->targets[0], args->location);
     return 0;
 }

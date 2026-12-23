@@ -98,7 +98,7 @@ F_080B50B4:
 .L_pool_10:
     .word 0xFFFC003F
 .L_skip_4:
-    ldr	r0, [pc, #92]
+    ldr	r0, .L_pool_1
     add	r0, sl
     ldr	r4, [r0, #0]
     lsl	r4, r4, #13
@@ -147,6 +147,7 @@ F_080B50B4:
     strh	r0, [r2, #0]
     b	.L_skip_6
 .L_pool_11:
+.L_pool_1:
     .word 0x0000E188
 .L_pool_12:
     .word 0x00001804

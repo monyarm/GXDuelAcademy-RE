@@ -6,8 +6,8 @@
 #include "structs/EffectContext.h"
 
 s32 EffectCut4902(struct CardEffectArgs *args) {
-    if (!args->negated && CARD_EFFECT_ARGS_TARGET_COUNT(args) == 1) {
-        if (LOCATION_CARD(args->target).face_up) F_0801A2BC(args->player, args->target, 0);
+    if (!args->negated && args->target_count == 1) {
+        if (LOCATION_CARD(args->targets[0]).face_up) F_0801A2BC(args->player, args->targets[0], 0);
     }
     return 0;
 }

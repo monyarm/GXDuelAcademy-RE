@@ -6,13 +6,13 @@
 
 s32 EffectGainAtk(struct CardEffectArgs *args) {
     s32 action;
-    if (CARD_EFFECT_ARGS_PLAYER(args) != 0) {
+    if (args->player) {
         action = ACTION_PLAYER_1 | ACTION_INCREMENT_TURN_COUNTER;
     } else {
         action = ACTION_INCREMENT_TURN_COUNTER;
     }
     QueueActionParam(action, args->location);
-    if (CARD_EFFECT_ARGS_PLAYER(args) != 0) {
+    if (args->player) {
         action = ACTION_PLAYER_1 | ACTION_REFRESH_SELECTED_CARD;
     } else {
         action = ACTION_REFRESH_SELECTED_CARD;

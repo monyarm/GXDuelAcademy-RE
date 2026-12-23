@@ -242,7 +242,7 @@ SelectTargetDragonCannon:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r1, [pc, #24]
+    ldr	r1, .L_pool_1
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -256,8 +256,8 @@ SelectTargetDragonCannon:
     str	r2, [r3, #0]
     b	.L_skip_23
     .hword 0x0000
-    lsl	r0, r0, #1
-    lsl	r0, r0, #12
+.L_pool_1:
+    .word SysState
     .ltorg
 .L_skip_24:
     ldr	r4, [pc, #64]

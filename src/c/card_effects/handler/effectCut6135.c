@@ -8,16 +8,16 @@ s32 EffectCut6135(struct CardEffectArgs *args) {
     u8 *target;
     s32 i;
     s32 action;
-    if (!args->negated && CARD_EFFECT_ARGS_TARGET_COUNT(args) == 2) {
+    if (!args->negated && args->target_count == 2) {
         CleanupCardActions();
         i = 0;
-        target = &args->target;
+        target = args->targets;
         do {
             SendCardToGraveyard(target[i], CARD_DESTINATION_DECK, args->location);
             i = i + 1;
         } while (i <= 1);
         ProcessCardActions();
-        if (args->player != 0) {
+        if (args->player) {
             action = ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK;
         } else {
             action = ACTION_SHUFFLE_DECK;

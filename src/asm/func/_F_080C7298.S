@@ -756,7 +756,7 @@ F_080C7298:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_38:
-    ldr	r1, [pc, #112]
+    ldr	r1, .L_pool_1
     movs	r0, #17
     neg	r0, r0
     ldrb	r3, [r1, #10]
@@ -817,8 +817,8 @@ F_080C7298:
     and	r2, r0
     lsr	r0, r2, #18
     b	.L_skip_43
-    ldr	r5, [sp, #448]
-    lsl	r1, r0, #8
+.L_pool_1:
+    .word UnkRam_02019D70
     .ltorg
 .L_skip_42:
     movs	r0, #8

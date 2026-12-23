@@ -199,7 +199,7 @@ F_08073534:
     b	.L_skip_13
     .ltorg
 .L_skip_5:
-    ldr	r4, [pc, #76]
+    ldr	r4, .L_pool_1
     ldrh	r3, [r6, #36]
     lsl	r2, r3, #17
     lsr	r2, r2, #17
@@ -238,8 +238,8 @@ F_08073534:
     movs	r0, #1
     b	.L_return
     .hword 0x0000
-    movs	r7, #15
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.L_pool_1:
+    .word 0x0000270F
     .ltorg
 .L_case:
     movs	r0, #0

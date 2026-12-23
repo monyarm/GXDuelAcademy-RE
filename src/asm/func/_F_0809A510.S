@@ -36,7 +36,7 @@ F_0809A510:
     b	.L_skip_3
     .ltorg
 .L_skip_2:
-    ldr	r0, [pc, #28]
+    ldr	r0, .L_pool_1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #27
     lsr	r0, r0, #30
@@ -51,8 +51,8 @@ F_0809A510:
     movs	r0, #1
     b	.L_return
     .hword 0x0000
-    .hword 0x0000
-    lsl	r0, r0, #8
+.L_pool_1:
+    .word SaveData
     .ltorg
 .L_skip_3:
     movs	r0, #0

@@ -17,7 +17,7 @@ s32 CanTargetSpell(struct CardEffectArgs *args, u16 target) {
             }
             switch (card_number_to_id[LOCATION_CARD(target).card]) {
                 case CARD_METAL_REFLECT_SLIME:
-                case 0x1472:
+                case CARD_EMBODIMENT_OF_APOPHIS:
                 case CARD_ORD_5935:
                 case CARD_RED_GADGET_STRONGHOLD:
                     goto accept;

@@ -892,7 +892,7 @@ F_080205E0:
     add	r4, r0, #0
     mov	r3, r9
     ldr	r0, [r3, #0]
-    bl	F_080E22EC
+    bl	HalfRoundedUp
     add	r1, r0, #0
     mul	r1, r4
     ldr	r0, [r6, #0]

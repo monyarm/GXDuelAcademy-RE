@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from gxda import cdata, paths  # noqa: E402
 
+from format_data_file import emit_snippet  # noqa: E402
 import format_event_tables  # noqa: E402
 import format_npc_schedules  # noqa: E402
 import format_rank_texts  # noqa: E402
@@ -27,39 +28,6 @@ INCLUDES = {
     'student_ranking.S': format_student_ranking.build_cdata,
     'npc_schedule_selector.S': format_npc_schedules.selector_cdata,
 }
-
-
-def _escape_snippet_line(s: str) -> str:
-    # Keep in sync with tools/c_snippet.py.
-    out = []
-    i = 0
-    while i < len(s):
-        if i + 3 < len(s) and s[i:i + 2] == '\\x':
-            try:
-                int(s[i + 2:i + 4], 16)
-                out.append(s[i:i + 4])
-                i += 4
-                continue
-            except ValueError:
-                pass
-        ch = s[i]
-        if ch == '"':
-            out.append('\\"')
-        elif ord(ch) < 32 or ord(ch) > 126:
-            out.append(f'\\x{ord(ch):02x}')
-        else:
-            out.append(ch)
-        i += 1
-    return ''.join(out)
-
-
-def emit_snippet(cd: cdata.CData, rel: str) -> None:
-    path = os.path.join(paths.SRC_DIR, 'asm', 'original_code', rel)
-    with open(path, encoding='utf-8', errors='ignore') as f:
-        lines = f.read().splitlines()
-    cd.asciz_raw(_escape_snippet_line(rel)).balign(4)
-    for line in lines:
-        cd.asciz_raw(_escape_snippet_line(line)).balign(2)
 
 
 def main() -> int:

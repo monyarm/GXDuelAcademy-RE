@@ -12,30 +12,30 @@ s32 CostPayLp(struct CardEffectArgs *args) {
         case CARD_RETURN_ZOMBIE:
             cost = 500;
             break;
-        case CARD_GALE_DOGRA + 245:
+        case CARD_GEAR_GOLEM_THE_MOVING_FORTRESS:
         case CARD_PREMATURE_BURIAL:
         case CARD_RE_FUSION:
-        case CARD_RE_FUSION - 1:
+        case CARD_FULFILLMENT_OF_THE_CONTRACT:
             cost = 800;
             break;
-        case CARD_CYBER_STEIN - 18:
-        case CARD_INJECTION_FAIRY_LILY - 233:
-        case CARD_DELINQUENT_DUO - 38:
-        case CARD_DELINQUENT_DUO - 1:
+        case CARD_MONSTER_EYE:
+        case CARD_TOON_WORLD:
+        case CARD_SEVEN_TOOLS_OF_THE_BANDIT:
+        case CARD_CONFISCATION:
         case CARD_DELINQUENT_DUO:
-        case CARD_PREMATURE_BURIAL + 45:
+        case CARD_ORD_5011:
         case CARD_CHAOS_EMPEROR_DRAGON_ENVOY_OF_THE_END:
-        case CARD_CHAOS_EMPEROR_DRAGON_ENVOY_OF_THE_END - 500:
-        case CARD_CHAOS_EMPEROR_DRAGON_ENVOY_OF_THE_END - 325:
+        case CARD_REVERSAL_OF_GRAVES:
+        case CARD_ORD_5535:
         case CARD_MAGICAL_SCIENTIST:
-        case CARD_BATTERY_CHARGER + 86:
+        case CARD_SYSTEM_DOWN:
             cost = 1000;
             break;
-        case CARD_CHAOS_EMPEROR_DRAGON_ENVOY_OF_THE_END - 254:
+        case CARD_AUTONOMOUS_ACTION_UNIT:
             cost = 1500;
             break;
         case CARD_INJECTION_FAIRY_LILY:
-        case CARD_MAGICAL_SCIENTIST + 131:
+        case CARD_FINAL_COUNTDOWN:
             cost = 2000;
             break;
         case CARD_GALE_DOGRA:

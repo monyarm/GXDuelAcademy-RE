@@ -24,7 +24,7 @@ s32 EffectCut4894(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
             } while (v1 <= 4);
             v0 = v0 + 1;
         } while (v0 <= 1);
-        if (args->player != 0) {
+        if (args->player) {
             action = ACTION_PLAYER_1 | ACTION_UNK_50;
         } else {
             action = ACTION_UNK_50;

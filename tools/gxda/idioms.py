@@ -1119,7 +1119,7 @@ def tidy(src: str) -> list:
         queued,
         lambda t: re.sub(r'!\(!((?:\w|->|\.)+(?:\([^()]*(?:\([^()]*\))?[^()]*\))?)\)', r'\1', t),
         lambda t: re.sub(r'!\(\((.*)\)\)\) return', r'!(\1)) return', t),
-        lambda t: re.sub(r'\(15 & args->unk_8\)', 'CARD_EFFECT_ARGS_TARGET_COUNT(args)', t),
+        lambda t: re.sub(r'\(15 & args->unk_8\)', 'args->target_count', t),
         named(rf'(->event [!=<>]=? ){n}', events),
         named(rf'(LOCATION_SLOT\(LOCATION_CARD\([^()]*(?:\([^()]*\))?[^()]*\)\.zone\) [!=]= ){n}', zones),
         named(rf'(\b(?:target|location|unk_4|unk_6) [!=]= ){n}', {255: 'LOCATION_NONE'}),

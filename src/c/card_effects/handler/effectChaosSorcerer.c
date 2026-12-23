@@ -4,8 +4,8 @@
 #include "structs/Duelist.h"
 
 s32 EffectChaosSorcerer(struct CardEffectArgs *args) {
-    if (CARD_EFFECT_ARGS_TARGET_COUNT(args) == 1 && CanTargetFaceUpMonster(args, args->target))
-        BanishCard(args->player, args->target, LOCATION_CARD(args->location).card);
+    if (args->target_count == 1 && CanTargetFaceUpMonster(args, args->targets[0]))
+        BanishCard(args->player, args->targets[0], LOCATION_CARD(args->location).card);
     F_08018850(args->location);
     return 0;
 }

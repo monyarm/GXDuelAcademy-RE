@@ -75,7 +75,7 @@ F_08064B20:
     b	.L_skip_5
     .ltorg
 .L_skip_4:
-    ldr	r0, [pc, #20]
+    ldr	r0, .L_pool_1
     mul	r0, r3
     add	r0, r8
     ldr	r1, =0x00002AA6
@@ -87,8 +87,8 @@ F_08064B20:
     movs	r0, #1
     b	.L_return
     .hword 0x0000
-    cmp	r3, #8
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.L_pool_1:
+    .word 0x00002B08
     .ltorg
 .L_skip_7:
     movs	r0, #2

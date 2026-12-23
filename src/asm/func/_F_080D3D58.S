@@ -298,7 +298,7 @@ F_080D3D58:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
-    ldr	r1, [pc, #24]
+    ldr	r1, .L_pool_1
     add	r0, r2, r1
     ldr	r1, [r0, #0]
     ldr	r2, =0xFFFE01FF
@@ -314,6 +314,6 @@ F_080D3D58:
     pop	{r1}
     bx	r1
     .hword 0x0000
-    asr	r4, r4, #30
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.L_pool_1:
+    .word 0x000017A4
     .ltorg

@@ -9,12 +9,12 @@
 s32 EffectDesertapir(struct CardEffectArgs *args) {
     if (!args->negated) {
         if (CountCardInZones(CARD_LIGHT_OF_INTERVENTION, 255, 3, 32, 270, 1) == 0 &&
-            CARD_EFFECT_ARGS_TARGET_COUNT(args) == 1) {
-            if (CallCanTarget(args, args->target) != 0) {
-                if (LOCATION_CARD(args->target).defense_position) {
-                    F_0801A2BC(args->player, args->target, 0);
+            args->target_count == 1) {
+            if (CallCanTarget(args, args->targets[0]) != 0) {
+                if (LOCATION_CARD(args->targets[0]).defense_position) {
+                    F_0801A2BC(args->player, args->targets[0], 0);
                 } else {
-                    ChangeBattlePosition(args->player, args->target, 1, 0);
+                    ChangeBattlePosition(args->player, args->targets[0], 1, 0);
                 }
             }
         }

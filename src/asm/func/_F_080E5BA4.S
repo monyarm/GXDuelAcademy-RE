@@ -52,7 +52,7 @@ F_080E5BA4:
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r4, [pc, #72]
+    ldr	r4, .L_pool_1
     lsl	r0, r5, #3
     add	r0, r0, r5
     lsl	r0, r0, #2
@@ -90,8 +90,8 @@ F_080E5BA4:
     movs	r0, #1
     b	.L_return
     .hword 0x0000
-    .hword 0x0000
-    lsl	r0, r0, #8
+.L_pool_1:
+    .word SaveData
     .ltorg
 .L_skip:
     movs	r0, #0

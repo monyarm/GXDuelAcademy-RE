@@ -40,8 +40,8 @@ struct EffectContext
     u32 unk_7BC_18:14;
     u32 unk_7C0_0:2;
     u32 cost_step:8;
-    u32 select_target_step:8;
-    u32 unk_7C0_18:8;
+    u16 select_target_step:8 __attribute__((packed));
+    u16 unk_7C0_18:8 __attribute__((packed));
     u32 unk_7C0_26:6;
     u8 unk_7C4[2];
     enum EffectHandlerStep handler_step;

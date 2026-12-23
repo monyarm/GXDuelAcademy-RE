@@ -66,7 +66,7 @@ F_08041690:
     add	r0, #40
     add	r0, r5, r0
     ldr	r0, [r0, #0]
-    bl	F_080E22EC
+    bl	HalfRoundedUp
     add	r1, r0, #0
     add	r0, r4, #0
     bl	GainLifePoints

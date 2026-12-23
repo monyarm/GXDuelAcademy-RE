@@ -67,6 +67,12 @@
   }
  },
  {
+  "ordinal": 4284
+ },
+ {
+  "ordinal": 4372
+ },
+ {
   "ordinal": 4375,
   "traits": {
    "cannot_be_special_summoned": 1,
@@ -225,6 +231,9 @@
   ]
  },
  {
+  "ordinal": 4806
+ },
+ {
   "ordinal": 4814,
   "effect": "EffectCut4814"
  },
@@ -332,6 +341,12 @@
   "subtypes": [
    "flip"
   ]
+ },
+ {
+  "ordinal": 4940
+ },
+ {
+  "ordinal": 4941
  },
  {
   "ordinal": 4952,
@@ -519,6 +534,9 @@
   "effect": "EffectPassive"
  },
  {
+  "ordinal": 5132
+ },
+ {
   "ordinal": 5133,
   "effect": {
    "handler": "EffectCut5133",
@@ -654,6 +672,9 @@
  {
   "ordinal": 5269,
   "effect": "EffectLockCardType"
+ },
+ {
+  "ordinal": 5275
  },
  {
   "ordinal": 5277,

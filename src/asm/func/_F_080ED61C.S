@@ -185,7 +185,7 @@ F_080ED61C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_8:
-    ldr	r4, [pc, #64]
+    ldr	r4, .L_pool_1
     movs	r7, #164
     lsl	r7, r7, #1
     add	r1, r4, r7
@@ -216,11 +216,11 @@ F_080ED61C:
     lsl	r3, r3, #2
     add	r1, r3, #0
     b	.L_skip_9
-    lsl	r0, r0, #1
-    lsl	r0, r0, #12
+.L_pool_1:
+    .word SysState
     .ltorg
 .L_skip_11:
-    ldr	r0, [pc, #52]
+    ldr	r0, .L_pool_2
     movs	r4, #40
     ldrsh	r1, [r0, r4]
     movs	r0, #1
@@ -245,11 +245,11 @@ F_080ED61C:
     and	r0, r1
     movs	r1, #192
     b	.L_skip_9
-    cmp	r6, #208
-    lsl	r0, r0, #12
+.L_pool_2:
+    .word UnkRam_03002ED0
     .ltorg
 .L_skip_10:
-    ldr	r4, [pc, #20]
+    ldr	r4, .L_pool_3
     movs	r2, #164
     lsl	r2, r2, #1
     add	r1, r4, r2
@@ -261,8 +261,8 @@ F_080ED61C:
     movs	r0, #0
     b	.L_return
     .hword 0x0000
-    lsl	r0, r0, #1
-    lsl	r0, r0, #12
+.L_pool_3:
+    .word SysState
 .L_skip_12:
     movs	r0, #1
     bl	PlaySfx

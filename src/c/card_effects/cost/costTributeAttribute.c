@@ -62,11 +62,11 @@ s32 CostTributeAttribute(struct CardEffectArgs *args) {
             u16 tribute;
             switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
                 case CARD_SPIRITUAL_EARTH_ART_KUROGANE:
-                    CARD_EFFECT_ARGS_CLEAR_TARGET_COUNT(args);
+                    args->target_count = 0;
                     AddEffectTarget(args, location);
                     break;
                 case CARD_SPIRITUAL_FIRE_ART_KURENAI:
-                    CARD_EFFECT_ARGS_CLEAR_TARGET_COUNT(args);
+                    args->target_count = 0;
                     AddEffectTargetU16(args, GetOriginalAtk(location));
                     break;
             }

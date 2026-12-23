@@ -6,7 +6,7 @@
 
 s32 ConditionOnSummon(struct CardEffectArgs *args, u32 a1) {
     s32 result;
-    if (HasEmptyFieldSlots(CARD_EFFECT_ARGS_PLAYER_SHIFT(args))) {
+    if (HasEmptyFieldSlots(args->player)) {
         result = (u16)ConditionCanActivate(args, a1);
     } else {
         result = 0;

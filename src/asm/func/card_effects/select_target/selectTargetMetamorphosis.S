@@ -163,9 +163,10 @@ SelectTargetMetamorphosis:
     b	.L_loop
     .ltorg
 .L_skip_6:
-    ldr	r0, [pc, #4]
+    ldr	r0, .L_pool_1
     bl	AskQuestion
     b	.L_skip_10
+.L_pool_1:
     .word str_select_monster_in_the_list_to_special_su_2
 .L_skip_8:
     ldrb	r2, [r6, #0]

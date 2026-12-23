@@ -136,7 +136,7 @@ EffectDestinyBoard:
     b	.L_skip_14
     .ltorg
 .L_skip_13:
-    ldr	r4, [pc, #32]
+    ldr	r4, .L_pool_1
     mov	r0, r8
     bl	CardIdToNumber
     lsl	r0, r0, #16
@@ -150,6 +150,7 @@ EffectDestinyBoard:
     bl	AskQuestion
     movs	r0, #127
     b	.L_skip_14
+.L_pool_1:
     .word str_select_5_s_7_in_the_list_to_place_on_the
 .L_skip_5:
     ldrb	r6, [r6, #0]

@@ -37,18 +37,18 @@ s32 CostTributeMonster(struct CardEffectArgs *args) {
                         TributeCard(args->player, location, args->location);
                         return 1;
                     case CARD_CATAPULT_TURTLE:
-                        CARD_EFFECT_ARGS_CLEAR_TARGET_COUNT(args);
+                        args->target_count = 0;
                         if (LOCATION_CARD(location).face_up) {
-                            AddEffectTargetU16(args, F_080E22EC(LOCATION_CARD(location).atk));
+                            AddEffectTargetU16(args, HalfRoundedUp(LOCATION_CARD(location).atk));
                         } else {
                             AddEffectTargetU16(
                                 args,
-                                F_080E22EC(CARD_STATS_ATK(card_stats[LOCATION_CARD(location).card]) * 10));
+                                HalfRoundedUp(CARD_STATS_ATK(card_stats[LOCATION_CARD(location).card]) * 10));
                         }
                         TributeCard(args->player, location, args->location);
                         return 1;
                     case CARD_ALTAR_FOR_TRIBUTE:
-                        CARD_EFFECT_ARGS_CLEAR_TARGET_COUNT(args);
+                        args->target_count = 0;
                         if (IS_TOKEN_SLOT(LOCATION_SLOT(location))) {
                             AddEffectTargetU16(args, 0);
                         } else {
@@ -56,7 +56,7 @@ s32 CostTributeMonster(struct CardEffectArgs *args) {
                                 case CARD_EMBODIMENT_OF_APOPHIS:
                                 case CARD_METAL_REFLECT_SLIME:
                                 case CARD_ORD_5935:
-                                case CARD_ORD_5935 + 218:
+                                case CARD_RED_GADGET_STRONGHOLD:
                                     AddEffectTargetU16(args, 0);
                                     break;
                                 default:
@@ -92,7 +92,7 @@ s32 CostTributeMonster(struct CardEffectArgs *args) {
                         break;
                     case CARD_CASTLE_GATE:
                         if (CanTargetCastleGate(args, location)) {
-                            CARD_EFFECT_ARGS_CLEAR_TARGET_COUNT(args);
+                            args->target_count = 0;
                             AddEffectTargetU16(args, GetOriginalAtk(location));
                             TributeCard(args->player, location, args->location);
                             return 1;

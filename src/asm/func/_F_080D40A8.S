@@ -311,7 +311,7 @@ F_080D40A8:
 .L_pool_32:
     .word 0xFFFE01FF
 .L_skip_10:
-    ldr	r0, [pc, #68]
+    ldr	r0, .L_pool_1
     ldr	r2, .L_pool_34
     add	r0, r0, r2
     ldrb	r0, [r0, #0]
@@ -346,6 +346,7 @@ F_080D40A8:
     bx	r0
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_33:
+.L_pool_1:
     .word CardListScreen
 .L_pool_34:
     .word 0x00001821

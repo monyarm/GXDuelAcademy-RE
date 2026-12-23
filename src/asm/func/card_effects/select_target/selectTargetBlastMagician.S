@@ -48,7 +48,7 @@ SelectTargetBlastMagician:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r1, [pc, #24]
+    ldr	r1, .L_pool_1
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -62,11 +62,11 @@ SelectTargetBlastMagician:
     str	r2, [r6, #0]
     b	.L_skip_4
     .hword 0x0000
-    lsl	r0, r0, #1
-    lsl	r0, r0, #12
+.L_pool_1:
+    .word SysState
     .ltorg
 .L_skip_6:
-    ldr	r0, [pc, #84]
+    ldr	r0, .L_pool_2
     bl	PickFieldLocation
     cmp	r0, #0
     bne	.L_skip_7
@@ -106,8 +106,8 @@ SelectTargetBlastMagician:
     bl	AskYesOrNoQuestion
     b	.L_loop
     .hword 0x0000
-    lsl	r6, r7, #3
-    lsl	r6, r7, #3
+.L_pool_2:
+    .word 0x00FE00FE
     .ltorg
 .L_skip_8:
     movs	r0, #3

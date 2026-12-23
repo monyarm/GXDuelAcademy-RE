@@ -19,7 +19,7 @@
 /* slots 100..126 of Duelist.cards hold Tokens: their card field counts from 1 into token_records */
 #define IS_TOKEN_SLOT(slot) ((slot) >= 100 && (slot) <= 126)
 
-#define PLAYER_MASK(player) (1 << (player))
+#define PLAYER_MASK(player) MASK_BIT(player)
 #define PLAYER_MASK_BOTH    3
 
 /* the destination bits of SendCardToGraveyard's flags (the low bits of its u16; the
@@ -57,9 +57,9 @@ enum Zone
 /* zones as a bit mask (bit = the zone's first slot): FindCardInZones */
 enum ZoneMask
 {
-    ZONE_MASK_MONSTER = 1 << ZONE_MONSTER,
-    ZONE_MASK_SPELL_TRAP = 1 << ZONE_SPELL_TRAP,
-    ZONE_MASK_FIELD = 1 << ZONE_FIELD,
+    ZONE_MASK_MONSTER = MASK_BIT(ZONE_MONSTER),
+    ZONE_MASK_SPELL_TRAP = MASK_BIT(ZONE_SPELL_TRAP),
+    ZONE_MASK_FIELD = MASK_BIT(ZONE_FIELD),
 };
 
 /* a card's state as a bit mask (CardMatchesFilter's filter: a card passes when the bits of its face and

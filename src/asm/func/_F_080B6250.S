@@ -215,7 +215,7 @@ F_080B6250:
 .L_pool_20:
     .word 0xFFFFF807
 .L_skip_5:
-    ldr	r0, [pc, #128]
+    ldr	r0, .L_pool_1
     ldrb	r2, [r0, #7]
     add	r1, r2, #1
     ldr	r3, .L_pool_22
@@ -276,6 +276,7 @@ F_080B6250:
     bl	F_080B8B58
     b	.L_skip_7
 .L_pool_21:
+.L_pool_1:
     .word UnkRam_0203B4D0
 .L_pool_22:
     .word 0x000018F8

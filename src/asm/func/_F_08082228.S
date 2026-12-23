@@ -31,7 +31,7 @@ F_08082228:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r1, [pc, #12]
+    ldr	r1, .L_pool_1
     ldr	r0, =0x0000FFBF
     ldrh	r2, [r1, #4]
     and	r0, r2
@@ -40,6 +40,6 @@ F_08082228:
 .L_return:
     bx	lr
     .hword 0x0000
-    strh	r0, [r4, #10]
-    lsl	r2, r0, #8
+.L_pool_1:
+    .word DuelFieldState
     .ltorg

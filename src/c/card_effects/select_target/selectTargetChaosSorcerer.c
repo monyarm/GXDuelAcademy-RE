@@ -1,0 +1,29 @@
+#include "global.h"
+#include "card_ids.h"
+#include "game/duel.h"
+#include "strings/system_string.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+#include "structs/EffectContext.h"
+#include "structs/SysState.h"
+
+s32 SelectTargetChaosSorcerer(struct CardEffectArgs *args) {
+    switch (EffectContext.select_target_step) {
+        case 0:
+            args->target_count = 0;
+            AskQuestion(str_select_1_monster_on_the_field_to_remove);
+            EffectContext.select_target_step++;
+            break;
+        case 1:
+            if (PickFieldLocation(PICK_BOTH(PICK_FACE_UP_MONSTER))) {
+                if (SelectEffectTarget(args, DUEL_FIELD->select.picked_location)) {
+                    QueueActionParams(args->player ? 0x803B : 59, args->location, 25);
+                    return 1;
+                }
+                PlaySfx(3);
+            }
+            if (SysState.keys_pressed & KEY_B) EffectContext.select_target_step = 0;
+            break;
+    }
+    return 0;
+}

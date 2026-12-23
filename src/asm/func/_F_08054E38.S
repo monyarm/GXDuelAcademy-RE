@@ -34,7 +34,7 @@ F_08054E38:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r1, [pc, #24]
+    ldr	r1, .L_pool_1
     movs	r0, #164
     lsl	r0, r0, #1
     add	r1, r1, r0
@@ -47,8 +47,8 @@ F_08054E38:
     bl	PickFieldLocation
     b	.L_skip_2
     .hword 0x0000
-    lsl	r0, r0, #1
-    lsl	r0, r0, #12
+.L_pool_1:
+    .word SysState
     .ltorg
 .L_skip_3:
     ldr	r0, =0xFFFC03FF

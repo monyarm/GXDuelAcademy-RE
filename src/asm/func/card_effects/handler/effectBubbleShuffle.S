@@ -143,7 +143,7 @@ EffectBubbleShuffle:
     ldr	r3, =CanTargetBlockAttack+1
     add	r0, r6, #0
     movs	r2, #0
-    bl	F_080516E8
+    bl	PickEffectTarget
     cmp	r0, #0
     beq	.L_loop_2
     movs	r0, #255

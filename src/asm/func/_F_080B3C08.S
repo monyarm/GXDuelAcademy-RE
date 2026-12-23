@@ -96,7 +96,7 @@ F_080B3C08:
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r1, [pc, #40]
+    ldr	r1, .L_pool_1
     ldr	r2, =0x0000E189
     add	r1, r1, r2
     movs	r0, #120
@@ -118,8 +118,8 @@ F_080B3C08:
     movs	r0, #26
     b	.L_skip_9
     .hword 0x0000
-    .hword 0xBBB0   @ cbnz	r0, 0x80b3d70
-    lsl	r0, r0, #8
+.L_pool_1:
+    .word CardListData
     .ltorg
 .L_skip_8:
     movs	r0, #164

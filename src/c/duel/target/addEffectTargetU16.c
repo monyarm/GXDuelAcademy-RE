@@ -1,12 +1,10 @@
 #include "global.h"
+#include "structs/CardEffectArgs.h"
 
-s32 AddEffectTarget(s32, u32);
-void AddEffectTargetU16(s32 arg0, s32 arg1) {
-    u32 temp_r4;
-    temp_r4 = arg1;
-    temp_r4 = temp_r4 << 0x10;
-    do {
-        AddEffectTarget(arg0, ((u32)(temp_r4 << 8)) >> 0x18);
-    } while (0);
-    AddEffectTarget(arg0, temp_r4 >> 0x18);
+void AddEffectTarget(struct CardEffectArgs *args, u8 location);
+
+/* adds the low byte of a halfword and then its high byte */
+void AddEffectTargetU16(struct CardEffectArgs *args, u16 value) {
+    AddEffectTarget(args, value);
+    AddEffectTarget(args, value >> 8);
 }

@@ -18,7 +18,7 @@ s32 EffectCut5306(struct CardEffectArgs *args, s32 a1, s32 a2, s32 a3) {
             return EFFECT_HANDLER_STEP_10;
         }
     }
-    if (args->player != 0) {
+    if (args->player) {
         action = ACTION_PLAYER_1 | ACTION_SHUFFLE_DECK;
     } else {
         action = ACTION_SHUFFLE_DECK;

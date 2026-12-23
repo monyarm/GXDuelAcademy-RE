@@ -10,12 +10,12 @@ s32 ConditionPayLpFusionDeck(struct CardEffectArgs *args, u32 a1) {
     if (!CountEffectCandidates(args->player, card_number_to_id[LOCATION_CARD(args->location).card], 0))
         return 0;
     switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
-        case CARD_CYBER_STEIN - 18:
+        case CARD_MONSTER_EYE:
             return (u16)CanPayLifePoints(args->player, args->location, 1000);
         case CARD_CYBER_STEIN:
             if (!(u16)ConditionOnSummon(args, a1)) return 0;
             return (u16)CanPayLifePoints(args->player, args->location, 5000);
-        case 0x11A0:
+        case CARD_GALE_DOGRA:
             return (u16)CanPayLifePoints(args->player, args->location, 3000);
         case CARD_MAGICAL_SCIENTIST:
             if (!(u16)ConditionOnSummon(args, a1)) return 0;

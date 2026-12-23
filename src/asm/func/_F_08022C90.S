@@ -131,7 +131,7 @@ F_08022C90:
     b	.L_skip_3
     .ltorg
 .L_skip_8:
-    ldr	r0, [pc, #28]
+    ldr	r0, .L_pool_1
     add	r2, r5, r0
     ldr	r0, [r2, #0]
     ldr	r1, =0xFF807FFF
@@ -147,11 +147,11 @@ F_08022C90:
     and	r0, r2
     strh	r0, [r1, #0]
     b	.L_skip_3
-    ldrsb	r4, [r6, r0]
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.L_pool_1:
+    .word 0x00005634
     .ltorg
 .L_skip_7:
-    ldr	r0, [pc, #24]
+    ldr	r0, .L_pool_2
     add	r3, r5, r0
     ldr	r2, [r3, #0]
     lsl	r1, r2, #9
@@ -165,8 +165,8 @@ F_08022C90:
     orr	r0, r1
     str	r0, [r3, #0]
     b	.L_skip_3
-    ldrsb	r4, [r6, r0]
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.L_pool_2:
+    .word 0x00005634
     .ltorg
 .L_case_3:
     .hword 0x4912
@@ -289,7 +289,7 @@ F_08022C90:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_13:
-    ldr	r2, [pc, #112]
+    ldr	r2, .L_pool_3
     add	r1, r5, r2
     movs	r0, #1
     strh	r0, [r1, #0]
@@ -347,8 +347,8 @@ F_08022C90:
     bl	QueueAction
     movs	r0, #1
     b	.L_return
-    ldrsb	r4, [r5, r0]
-    .hword 0x0000   @ pad to 4-byte boundary before the pool
+.L_pool_3:
+    .word 0x0000562C
     .ltorg
 .L_case_5:
     ldr	r0, =SysState
@@ -392,7 +392,7 @@ F_08022C90:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_16:
-    ldr	r1, [pc, #16]
+    ldr	r1, .L_pool_4
     ldr	r0, =0x0000562E
     add	r1, r1, r0
     movs	r0, #2
@@ -402,8 +402,8 @@ F_08022C90:
     bne	.L_skip_18
     movs	r0, #1
     b	.L_return
-    movs	r2, #80
-    lsl	r2, r0, #8
+.L_pool_4:
+    .word Duelist
     .ltorg
 .L_skip_18:
     ldr	r0, =UnkRam_02019EF0

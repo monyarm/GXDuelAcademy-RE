@@ -508,7 +508,7 @@ SelectTargetGraveyardCard:
     b	.L_skip_55
     .ltorg
 .L_skip_8:
-    ldr	r0, [pc, #28]
+    ldr	r0, .L_pool_1
     ldr	r1, [r0, #36]
     lsl	r1, r1, #13
     lsr	r1, r1, #24
@@ -525,5 +525,5 @@ SelectTargetGraveyardCard:
     pop	{r4, r5, r6, r7}
     pop	{r1}
     bx	r1
-    ldr	r7, [sp, #0]
-    lsl	r1, r0, #8
+.L_pool_1:
+    .word DuelState

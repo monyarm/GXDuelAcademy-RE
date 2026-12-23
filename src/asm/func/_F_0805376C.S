@@ -91,11 +91,11 @@ F_0805376C:
     b	.L_skip_10
     .ltorg
 .L_skip_6:
-    ldr	r0, [pc, #4]
+    ldr	r0, .L_pool_1
     bl	PickFieldLocation
     b	.L_skip_8
-    lsl	r0, r4, #3
-    lsl	r0, r4, #3
+.L_pool_1:
+    .word 0x00E000E0
 .L_skip_4:
     movs	r0, #1
 .L_skip_10:

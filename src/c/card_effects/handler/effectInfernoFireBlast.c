@@ -4,20 +4,9 @@
 #include "structs/Duelist.h"
 
 s32 EffectInfernoFireBlast(struct CardEffectArgs *args) {
-    u8 *duelist;
-    s32 damage;
-    s32 count;
-    u8 *p;
-
-    if (!args->negated) {
-        count = CARD_EFFECT_ARGS_TARGET_COUNT(args);
-        if (count == 1 && CallCanTarget(args, args->target) != 0) {
-            damage = count - CARD_EFFECT_ARGS_PLAYER_SHIFT(args);
-            InflictDamage(damage, GetOriginalAtk(args->target));
-            duelist = (u8 *)Duelist;
-            p = duelist + 0x2B08 * CARD_EFFECT_ARGS_PLAYER_SHIFT(args);
-            p[0x2AF0] |= 0x20;
-        }
+    if (!args->negated && args->target_count == 1 && CallCanTarget(args, args->targets[0])) {
+        InflictDamage(OPPONENT(args->player), GetOriginalAtk(args->targets[0]));
+        Duelist[args->player].unk_2AF0_5 = 1;
     }
     return 0;
 }

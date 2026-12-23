@@ -99,11 +99,12 @@ EffectFusionSummon:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r0, [pc, #8]
+    ldr	r0, .L_pool_1
     bl	AskQuestion
     movs	r0, #127
     b	.L_skip_6
     .hword 0x0000
+.L_pool_1:
     .word str_select_fusion_monster_in_the_list_to_spe
 .L_case_7:
     ldrb	r3, [r7, #0]
@@ -218,7 +219,7 @@ EffectFusionSummon:
     b	.L_skip_10
     .ltorg
 .L_skip_9:
-    ldr	r1, [pc, #28]
+    ldr	r1, .L_pool_2
     ldr	r2, =card_type_category_lut
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #4
@@ -232,6 +233,7 @@ EffectFusionSummon:
     bl	AskQuestion
     movs	r0, #125
     b	.L_skip_6
+.L_pool_2:
     .word str_select_6_d_7_monsters_in_the_list_to_use
     .ltorg
 .L_case_5:

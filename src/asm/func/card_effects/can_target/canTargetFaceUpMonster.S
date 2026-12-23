@@ -1,5 +1,7 @@
 .file "canTargetFaceUpMonster.S"
 .thumb
+.thumb_func   @ C takes its address
+.type CanTargetFaceUpMonster, %function
 CanTargetFaceUpMonster:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl

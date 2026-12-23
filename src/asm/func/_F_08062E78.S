@@ -507,12 +507,12 @@ F_08062E78:
     b	.L_skip_37
     .ltorg
 .L_skip_2:
-    ldr	r0, [pc, #4]
+    ldr	r0, .L_pool_1
     ldr	r3, [r0, #0]
     b	.L_loop_5
     .hword 0x0000
-    lsr	r0, r4, #16
-    lsl	r2, r0, #8
+.L_pool_1:
+    .word UnkRam_02020C20
 .L_skip_7:
     ldr	r1, =0x00005656
     add	r0, r7, r1
