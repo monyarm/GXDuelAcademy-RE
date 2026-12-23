@@ -7,7 +7,7 @@ F_080EC1B4:
     push	{r6, r7}
     ldr	r5, =NextScreen
     ldr	r0, =OBJ_PLTT + 0x180
-    ldr	r1, =island_map_sprites_a + 4
+    ldr	r1, =island_map_marker_palettes
     ldr	r1, [r1, #0]
     movs	r2, #32
     bl	LoadDataInWordChuncks
@@ -40,7 +40,7 @@ F_080EC1B4:
     lsl	r0, r4, #5
     ldr	r1, =OBJ_VRAM
     add	r0, r0, r1
-    ldr	r1, =island_map_sprites_a
+    ldr	r1, =island_map_marker_tiles
     ldr	r1, [r1, #0]
     movs	r2, #2
     movs	r3, #2

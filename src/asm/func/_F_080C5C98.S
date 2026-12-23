@@ -40,7 +40,7 @@ F_080C5C98:
 .L_case_2:
     ldr	r4, =PdaScreen + PdaScreen_unk_12
     add	r0, r4, #0
-    bl	F_080C42B8
+    bl	OpenPdaRecordMenu
     cmp	r0, #0
     beq	.L_case_5
     add	r0, r4, #0

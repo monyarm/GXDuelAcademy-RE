@@ -78,7 +78,7 @@ struct SysState
     /* the steps of the screens running inside each other (game/steps.h), outermost first */
     u16 step_0:8 __attribute__((packed));
     u16 step_1:8 __attribute__((packed));
-    u16 step_2:8 __attribute__((packed));
+    u32 step_2:8 __attribute__((packed));
     u16 step_3:8 __attribute__((packed));
     u16 step_4:8 __attribute__((packed));
     u16 unk_1F6_6:10;

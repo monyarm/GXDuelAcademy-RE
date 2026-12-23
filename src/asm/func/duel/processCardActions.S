@@ -1230,7 +1230,7 @@ ProcessCardActions:
     cmp	r0, r6
     bne	.L_skip_52
     movs	r0, #192
-    ldr	r2, =DuelState_unk_63C_0
+    ldr	r2, =DuelState_unk_63C
     add	r1, r1, r2
     ldrh	r1, [r1, #0]
     and	r0, r1

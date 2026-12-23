@@ -109,7 +109,7 @@ F_08009444:
     ldr	r0, [r4, #28]
     lsl	r0, r0, #15
     lsr	r0, r0, #24
-    bl	F_0800BE20
+    bl	ShowCardAtLocation
     b	.L_case_2
 .L_skip_2:
     bl	F_08008FF8

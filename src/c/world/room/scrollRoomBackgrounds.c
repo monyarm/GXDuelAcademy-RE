@@ -9,11 +9,11 @@ struct Point
 extern struct Point RoomDialog;
 extern struct Point RoomBackdrop;
 
-void F_08001F60(void);
+void UploadLayers(void);
 
 /* scrolls the room's backgrounds */
 void ScrollRoomBackgrounds(void) {
-    F_08001F60();
+    UploadLayers();
     if (RoomState.unk_150) RoomState.unk_150();
     if (!RoomState.unk_154_4) {
         REG_BG0HOFS = RoomState.unk_4;

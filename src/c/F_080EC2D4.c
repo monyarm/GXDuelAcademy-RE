@@ -5,7 +5,7 @@
 #include "structs/MapScreen.h"
 
 s32 Mod(s32, s32);
-extern const u8 *const island_map_sprites_a[];
+extern const u8 *const island_map_marker_tiles[];
 
 struct MapPin
 {
@@ -33,8 +33,8 @@ void F_080EC2D4(void) {
         while (pin->frame >= 36) pin->frame -= 36;
         if (Div(pin->frame, 6) != pin->picture) {
             pin->picture = Div(pin->frame, 6);
-            LoadTiles2D((u8 *)&OBJ_VRAM + 0x3300 + tile * 32, island_map_sprites_a[0] + pin->picture * 128, 2,
-                        2);
+            LoadTiles2D((u8 *)&OBJ_VRAM + 0x3300 + tile * 32, island_map_marker_tiles[0] + pin->picture * 128,
+                        2, 2);
         }
     }
 }

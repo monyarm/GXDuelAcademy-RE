@@ -429,7 +429,7 @@ F_0809A588:
     b	.L_skip_39
     .ltorg
 .L_case_7:
-    bl	F_08099FE4
+    bl	RunPuzzleDuelMenu
 .L_skip_38:
     cmp	r0, #0
     beq	.L_return

@@ -38,6 +38,17 @@ struct NpcSlide
     u32 unk_10_3:29;
 };
 
+/* tiles and a palette that a layer waits to have copied into VRAM; NULL for none */
+struct LayerUpload
+{
+    u16 size; /* of the tiles */
+    u8 unk_2[2];
+    const void *tiles;
+    const void *palette;
+    void *tiles_dst;
+    void *palette_dst;
+};
+
 /* what SysState.layers points at (F_08001D90 sets it up) */
 struct LayerManager
 {
@@ -47,7 +58,8 @@ struct LayerManager
     u16 unk_8;
     u16 unk_A;
     struct Layer layers[2];
-    u8 unk_164[0x54];
+    struct LayerUpload uploads[4];
+    u8 unk_1B4[4];
 }; /* size 0x1B8 */
 
 struct RoomNpcs

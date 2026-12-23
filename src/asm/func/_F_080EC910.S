@@ -42,7 +42,7 @@ F_080EC910:
     add	r6, r4, r2
     mov	r3, sl
     strh	r0, [r3, #18]
-    ldr	r0, =island_map_sprites_c
+    ldr	r0, =island_map_panel_tiles
     ldr	r1, [r0, #0]
     add	r0, r6, #0
     movs	r2, #4

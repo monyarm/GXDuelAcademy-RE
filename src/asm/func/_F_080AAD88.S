@@ -64,7 +64,7 @@ F_080AAD88:
     mov	r0, r8
     mov	r1, r9
     add	r2, r5, #0
-    bl	F_080AACC4
+    bl	AddCopyToDeckList
     b	.L_skip_5
     .ltorg
 .L_skip_6:
@@ -133,7 +133,7 @@ F_080AAD88:
     mov	r0, r8
     mov	r1, r9
     add	r2, r5, #0
-    bl	F_080AACC4
+    bl	AddCopyToDeckList
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

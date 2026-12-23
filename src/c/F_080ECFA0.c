@@ -1,16 +1,10 @@
 #include "global.h"
 #include "structs/TextState.h"
 #include "structs/SaveData.h"
-#include "structs/Unk1DC.h"
+#include "structs/MapIcon.h"
 u32 F_080EB584(u32 character); /* its icon */
 void F_080E3DA8(void *dst, const void *tiles, u16 width, u16 height, u16 color);
 extern const u8 ui_pda_duelist_icons[];
-struct MapIcon
-{
-    struct ObjWindowPiece *sprite;
-    u32 unk_4;
-};
-extern struct MapIcon MapCharacterIcons[];
 
 /* loads a character's icon for the map; without one the sprite is hidden, one not met yet shows the unknown icon */
 void F_080ECFA0(u32 i, u32 character, u32 unused, u32 icon) {

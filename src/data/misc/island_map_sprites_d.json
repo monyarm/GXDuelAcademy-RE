@@ -2,12 +2,17 @@
  "domain": "island_map_sprites_d",
  "entries": [
   {
-   "label": "island_map_sprites_d",
+   "label": "island_map_cursor_tiles",
    "pointers": [
     "ui_island_map_ring",
     "ui_island_map_ring_plus",
     "ui_island_map_arrow_left",
-    "ui_island_map_arrow_up",
+    "ui_island_map_arrow_up"
+   ]
+  },
+  {
+   "label": "island_map_cursor_palettes",
+   "pointers": [
     "ui_island_map_ring_pal_0",
     "ui_island_map_ring_pal_1",
     "ui_island_map_ring_pal_2",

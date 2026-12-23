@@ -20,7 +20,7 @@
   "deck_menu_icons": {"run": "deck_menu_icons", "dir": "ui/pda", "tiles": "0x1514F40", "size": "0x600", "width": 12, "palettes_from": "lr_buttons"},
   "deck_menu_buttons": {"run": "deck_menu_icons", "dir": "ui/pda", "tiles": "0x1515860", "size": "0x900", "width": 12, "palettes": "0x1516160"},
   // Island map screen sprites (_F_080EB7C4, _F_080EBDC4, _F_080EC1B4,
-  // _F_080EC48C; pointer tables island_map_sprites_a..d in main.S)
+  // _F_080EC48C; pointer tables in src/data/misc/island_map_sprites_*.json)
   "location_marker": {"run": "location_marker", "dir": "ui/island_map", "tiles": "0x17D54A8", "size": "0x300", "width": 2, "palettes": "0x17D57A8"},
   "arrows": {"run": "arrows", "dir": "ui/island_map", "tiles": "0x17D57D0", "size": "0x100", "width": 4, "palettes": "0x17D58D0"},
   "panel_blue": {"run": "panel_blue", "dir": "ui/island_map", "tiles": "0x17D5904", "size": "0x100", "width": 4, "palettes": "0x17D5C04"},

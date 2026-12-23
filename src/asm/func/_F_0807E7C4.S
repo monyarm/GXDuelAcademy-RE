@@ -308,7 +308,7 @@ F_0807E7C4:
     beq	.L_skip_24
 .L_skip_23:
     bl	F_0807DF24
-    bl	F_0807E6DC
+    bl	DrawPickableCardHand
     bl	F_0807DFB0
 .L_skip_24:
     add	sp, #4

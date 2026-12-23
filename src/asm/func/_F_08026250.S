@@ -124,7 +124,7 @@ F_08026250:
     orr	r1, r3
     strb	r1, [r0, #0]
     bl	F_08025538
-    bl	F_08079ED0
+    bl	RunMessageOverDuel
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     cmp	r6, #0

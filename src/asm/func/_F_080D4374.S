@@ -111,7 +111,7 @@ F_080D4374:
     .ltorg
 .L_case_4:
     movs	r0, #0
-    bl	F_0808CEF8
+    bl	CloseActivationSettings
     cmp	r0, #0
     .hword 0xD056   @ beq.n	0x80d4550
     ldr	r2, =CardListScreen

@@ -13,7 +13,7 @@ F_080EB7C4:
     neg	r1, r1
     mov	r8, r1
     ldr	r0, =OBJ_VRAM + 0x6280
-    ldr	r4, =island_map_sprites_d
+    ldr	r4, =island_map_cursor_tiles
     ldr	r1, [r4, #0]
     movs	r2, #2
     movs	r3, #2
@@ -24,7 +24,7 @@ F_080EB7C4:
     movs	r3, #2
     bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x1C0
-    ldr	r5, =island_map_sprites_d + 16
+    ldr	r5, =island_map_cursor_palettes
     ldr	r1, [r5, #0]
     movs	r2, #32
     bl	CopyData

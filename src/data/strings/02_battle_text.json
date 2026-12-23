@@ -8,6 +8,7 @@
    ]
   },
   {
+   "label": "str_apply_effect_of",
    "en": "Will you apply the effect of @5%s@7?",
    "jp": "@5%s@7の効果を適用しますか？"
   },

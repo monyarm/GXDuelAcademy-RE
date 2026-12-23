@@ -7,7 +7,7 @@ void LoadTiles2D(void *dst, const void *tiles, u16 width, u16 height);
 /* position: y << 16 | x; shape: OAM attribute 0's shape | attribute 1's size >> 8 */
 void AddOamEntry(u32 position, u16 shape, u16 tile);
 /* scale: y << 16 | x, 0x100 = 1 */
-void AddScaledOamEntry(u32 position, u16 shape, u16 tile, u32 scale);
+void AddScaledOamEntry(u32 position, u16 shape, u32 tile, u32 scale);
 void ClearScreenFade(void);
 void PlaySfx(u32 sound);
 

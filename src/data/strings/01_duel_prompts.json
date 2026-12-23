@@ -1079,6 +1079,7 @@
    "jp": "自分のターンを終了しますか？"
   },
   {
+   "label": "str_continue",
    "en": "Continue",
    "jp": "続ける"
   },

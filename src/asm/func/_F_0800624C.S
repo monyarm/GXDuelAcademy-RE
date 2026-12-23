@@ -560,7 +560,7 @@ F_0800624C:
     b	.L_F_08006DD2
 .L_skip_35:
     ldr	r4, =DuelState
-    ldr	r2, =DuelState_unk_42C_0
+    ldr	r2, =DuelState_unk_42C_5
     add	r0, r4, r2
     ldr	r0, [r0, #0]
     lsl	r0, r0, #15

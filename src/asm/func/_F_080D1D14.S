@@ -127,7 +127,7 @@ F_080D1D14:
     ldrh	r2, [r6, #0]
     movs	r0, #186
     add	r3, r4, #0
-    bl	F_080D1C48
+    bl	DrawPackCard
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

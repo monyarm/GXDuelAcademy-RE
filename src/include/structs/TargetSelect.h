@@ -27,7 +27,8 @@ struct TargetSelect
     u8 unk_1F_5:3;
     u8 unk_20_0:1;
     u8 unk_20_1:1;
-    u32 unk_20_2:13;
+    u32 unk_20_2:9;
+    u32 unk_20_11:4; /* up to 9 a puzzle duel can start over */
     u16 phase_step:8 __attribute__((packed));
     u16 phase_substep:8 __attribute__((packed));
     u16 unk_20_31:1;

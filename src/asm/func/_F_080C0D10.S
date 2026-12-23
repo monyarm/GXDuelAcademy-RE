@@ -278,7 +278,7 @@ F_080C0D10:
     b	.L_return
     .ltorg
 .L_skip_8:
-    bl	F_080C1860
+    bl	DrawTrunkSprites
 .L_return:
     pop	{r3, r4, r5}
     mov	r8, r3

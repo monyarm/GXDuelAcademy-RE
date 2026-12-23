@@ -288,7 +288,7 @@ F_080910D8:
     sub	r1, r1, r0
     add	r0, r5, #0
     movs	r2, #1
-    bl	F_08090960
+    bl	DrawDamage
 .L_skip_20:
     movs	r0, #12
     lsl	r0, r4
@@ -545,7 +545,7 @@ F_080910D8:
     sub	r1, r1, r0
     add	r0, r5, #0
     movs	r2, #0
-    bl	F_08090960
+    bl	DrawDamage
 .L_skip_31:
     movs	r0, #4
     lsl	r0, r4

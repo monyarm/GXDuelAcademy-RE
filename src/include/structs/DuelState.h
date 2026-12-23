@@ -82,12 +82,14 @@ struct DuelState
     u32 unk_428_0:6;
     u16 unk_428_6:7;
     u32 unk_428_13:8;
-    u32 unk_428_21:11;
-    u32 unk_42C_0:5;
+    u32 unk_428_21:8;
+    u16 location:8 __attribute__((packed)); /* of the card shown, LOCATION_NONE for none */
     u32 unk_42C_5:12;
     u32 unk_42C_17:15;
     u32 unk_430;
-    u32 unk_434_0:12;
+    u32 unk_434_0:4;
+    u32 unk_434_4:1;
+    u32 unk_434_5:7;
     u32 unk_434_12:8;
     u32 unk_434_20:4;
     u8 unk_437_0:4;
@@ -97,11 +99,8 @@ struct DuelState
     u16 unk_438_6:4;
     u16 unk_438_10:6;
     u8 unk_43A[0x202];
-    u16 unk_63C_0:6;
-    u16 unk_63C_6:2;
-    u8 unk_63D;
-    u8 unk_63E;
-    u8 unk_63F[0x11];
+    u16 unk_63C;
+    u8 unk_63E[0x12];
 }; /* size 0x650 */
 
 extern struct DuelState DuelState;

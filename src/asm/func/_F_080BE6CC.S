@@ -53,7 +53,7 @@ F_080BE6CC:
     add	r0, r6, #0
     add	r1, r4, #0
     mov	r2, ip
-    bl	F_080BE55C
+    bl	DrawCalendarPicture
     ldr	r3, =ScreenWork
     ldr	r0, [r3, #28]
     add	r0, r9

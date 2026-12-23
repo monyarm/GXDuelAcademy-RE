@@ -56,7 +56,7 @@ F_080AF904:
     .ltorg
 .L_skip_4:
     add	r0, r2, #0
-    bl	F_080AF698
+    bl	DrawEntryName
     ldr	r0, =CardListData
     ldr	r4, =0x0000E189
     add	r0, r0, r4

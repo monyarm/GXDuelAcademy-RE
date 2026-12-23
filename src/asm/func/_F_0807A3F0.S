@@ -19,7 +19,7 @@ F_0807A3F0:
     bl	F_080260CC
     cmp	r0, #0
     beq	.L_skip
-    bl	F_08079ED0
+    bl	RunMessageOverDuel
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip

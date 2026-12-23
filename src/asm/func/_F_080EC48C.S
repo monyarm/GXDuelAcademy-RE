@@ -67,7 +67,7 @@ F_080EC48C:
     bne	.L_skip_12
     b	.L_skip_10
 .L_skip_12:
-    ldr	r0, =island_map_sprites_c
+    ldr	r0, =island_map_panel_tiles
     ldr	r4, [r0, #4]
     ldr	r5, =OBJ_VRAM + 0x7A80
     add	r0, r5, #0
@@ -97,7 +97,7 @@ F_080EC48C:
     cmp	r6, #1
     bls	.L_loop
     ldr	r5, =OBJ_VRAM + 0x7800
-    ldr	r0, =island_map_sprites_c + 16
+    ldr	r0, =island_map_panel_palettes
     ldr	r1, [r0, #0]
     ldr	r0, =OBJ_PLTT + 0x1A0
     movs	r2, #32

@@ -51,7 +51,7 @@ ShowEffectActivationDialogue:
     b	.L_skip_2
 .L_skip_5:
     ldr	r1, =DuelState
-    ldr	r0, =DuelState_unk_63C_0
+    ldr	r0, =DuelState_unk_63C
     add	r1, r1, r0
     add	r0, r3, #0
     ldrh	r1, [r1, #0]
@@ -61,7 +61,7 @@ ShowEffectActivationDialogue:
     b	.L_skip_2
 .L_skip_4:
     ldr	r0, =DuelState
-    ldr	r1, =DuelState_unk_63C_0
+    ldr	r1, =DuelState_unk_63C
     add	r0, r0, r1
     ldrh	r3, [r0, #0]
     orr	r2, r3

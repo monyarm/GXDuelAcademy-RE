@@ -34,7 +34,7 @@ F_080ED570:
     bl	F_080EC1B4
     bl	F_080EC3F4
     bl	F_080ECC54
-    bl	F_080ECEE8
+    bl	CreateCharacterIcons
     bl	F_080EBB70
     ldr	r1, [r5, #0]
     ldr	r0, =0x0000FCFF

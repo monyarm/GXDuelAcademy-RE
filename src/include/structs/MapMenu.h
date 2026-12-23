@@ -19,7 +19,7 @@ extern struct MapMenuEntry MapMenu[7];
 
 #define MAP_MENU_LAST 6
 
-extern const u8 *const island_map_sprites_c[];
+extern const u8 *const island_map_panel_tiles[];
 extern const u16 table_17D7178[];
 void CopyData(void *dst, const void *src, u32 size);
 
@@ -34,7 +34,7 @@ void CopyData(void *dst, const void *src, u32 size);
                                                                                \
         if (index > MAP_MENU_LAST) index = MAP_MENU_LAST;                      \
         entry += index;                                                        \
-        src = island_map_sprites_c[2];                                         \
+        src = island_map_panel_tiles[2];                                       \
         dst = (u8 *)&OBJ_VRAM + 0x4000 + index * 0x800;                        \
         entry->height = 16;                                                    \
         CopyData(dst, src, 32);                                                \

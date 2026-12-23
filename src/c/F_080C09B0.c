@@ -11,7 +11,7 @@ s32 F_080C0698(void);
 u16 F_080C05E0(void);
 void F_080B3884(void);
 void F_080B002C(void);
-void F_080C1860(void);
+void DrawTrunkSprites(void);
 
 u32 F_080C09B0(void) {
     u32 done = 0;
@@ -28,7 +28,7 @@ u32 F_080C09B0(void) {
     if (!UnkRam_02019DA8.unk_0_0) {
         F_080B3884();
         F_080B002C();
-        F_080C1860();
+        DrawTrunkSprites();
     }
     return done;
 }

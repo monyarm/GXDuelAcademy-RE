@@ -29,7 +29,7 @@ struct DeckPoolEntry
     const struct Deck *deck;
     u32 size;
     u32 tier;
-    u32 unk_C; /* _F_08079ED0 reads it as a byte */
+    u32 unk_C; /* RunMessageOverDuel reads it as a byte */
     u32 unk_10;
 }; /* size 0x14 */
 
