@@ -65,7 +65,7 @@ RefreshAllCardStats:
     cmp	r6, #1
     ble	.L_loop_3
     bl	RefreshMonsterAttackFlags
-    ldr	r1, =UnkRam_020214E0
+    ldr	r1, =ActionQueue
     movs	r0, #145
     lsl	r0, r0, #4
     add	r1, r1, r0

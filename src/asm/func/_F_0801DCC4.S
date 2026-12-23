@@ -3,7 +3,7 @@
 ActionSkipStandby:
     push	{r4, lr}
     ldr	r1, =Duelist
-    ldr	r3, =UnkRam_020214E0
+    ldr	r3, =ActionQueue
     movs	r0, #128
     lsl	r0, r0, #8
     ldrh	r2, [r3, #0]

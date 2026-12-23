@@ -23,7 +23,7 @@ F_08022868:
 .L_skip_5:
     b	.L_skip_4
 .L_skip_3:
-    ldr	r4, =UnkRam_020214E0
+    ldr	r4, =ActionQueue
     ldr	r2, =0x0000090C
     add	r5, r4, r2
     ldrb	r0, [r5, #0]
@@ -76,7 +76,7 @@ F_08022868:
     ldrb	r1, [r4, #0]
     orr	r0, r1
     strb	r0, [r4, #0]
-    ldr	r5, =UnkRam_020214E0
+    ldr	r5, =ActionQueue
     movs	r2, #145
     lsl	r2, r2, #4
     add	r6, r5, r2
@@ -112,7 +112,7 @@ F_08022868:
     add	r0, r7, r2
     strh	r1, [r0, #0]
 .L_skip_9:
-    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
+    ldr	r0, =ActionQueue_step
     add	r1, r5, r0
     movs	r0, #128
     neg	r0, r0
@@ -138,7 +138,7 @@ F_08022868:
     strb	r1, [r0, #0]
 .L_skip:
     bl	RunAction
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     movs	r1, #145
     lsl	r1, r1, #4
     add	r0, r0, r1
@@ -203,7 +203,7 @@ F_08022868:
     add	r0, r4, r1
     movs	r1, #0
     strh	r1, [r0, #0]
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     ldr	r1, =0x00000FFF
     ldrh	r0, [r0, #0]
     and	r1, r0
@@ -218,7 +218,7 @@ F_08022868:
 .L_skip_12:
     bl	F_0801F4C0
 .L_skip_13:
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     ldr	r2, =0x0000090C
     add	r0, r0, r2
     ldrb	r0, [r0, #0]

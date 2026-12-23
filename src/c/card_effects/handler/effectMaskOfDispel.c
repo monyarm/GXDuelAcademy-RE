@@ -1,0 +1,32 @@
+#include "global.h"
+#include "game/duel.h"
+#include "game/card.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+void MoveCardToHand(u32, u32, u32);
+s32 EffectMaskOfDispel(struct CardEffectArgs *args) {
+    if (!args->negated) {
+        if (args->sub_event == 6 && args->event == STANDBY_PHASE) {
+            u16 linked = LOCATION_CARD(args->location).link_target;
+            switch (LOCATION_SLOT(LOCATION_CARD(linked).zone)) {
+                case ZONE_SPELL_TRAP:
+                case ZONE_FIELD:
+                    InflictDamage(LOCATION_PLAYER(LOCATION_CARD(linked).zone), 500);
+                    break;
+            }
+        } else if (args->target_count == 1) {
+            if (CanTargetMaskOfDispel(args, args->targets[0])) {
+                QueueActionParams3(PLAYER_ACTION(args->player, ACTION_LINK_CARD), args->location,
+                                   args->targets[0], 3);
+            } else {
+                CleanupCardActions();
+                SendCardToGraveyard(args->location,
+                                    CARD_MOVE_BY(args->player & 1) | CARD_MOVE_DESTROYED |
+                                        CARD_DESTINATION_GRAVEYARD,
+                                    args->location);
+                ProcessCardActions();
+            }
+        }
+    }
+    return 0;
+}

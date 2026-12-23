@@ -1,0 +1,49 @@
+#ifndef GAME_ACTION_H
+#define GAME_ACTION_H
+
+/* The functions RunAction calls every frame for the action at the head of the queue, until they
+   clear ActionQueue.running. */
+
+#include "game/duel.h"
+#include "structs/ActionQueue.h"
+
+/* start a state of the duel screen; the action that asked for it goes on when the state has ended */
+void SetDuelScreenState(u32 state, u32 param);
+
+void SetCardFlag(u32 player, u32 zone, u32 flag);
+void ClearCardFlag(u32 player, u32 zone, u32 flag);
+u16 TestCardFlagAt(u32 location, u32 flag);
+void SetCardFlagAt(u32 location, u32 flag);
+void ClearCardFlagAt(u8 location, u32 flag);
+void LinkCard(u32 player, u32 kind, u32 location, u32 linked);
+void LinkCardOrZone(u32 player, u32 kind, u32 location, u32 linked);
+void UnlinkCard(u32 location);
+void RefreshAllCardStats(void);
+void F_0801F3B4(u32 player, u32 amount); /* the running LP balance at 0x02019EEC */
+void F_08009EC0(void);
+
+/* a parameter pair: a word queued as two halfwords, low one first */
+#define ACTION_PARAM_WORD(n) (ActionQueue.current.params[(n) + 1] << 16 | ActionQueue.current.params[n])
+
+/* the player of the action as an index, written as a choice (ACTION_PLAYER shifts it down) */
+#define ACTION_PLAYER_INDEX() (ActionQueue.current.id & ACTION_PLAYER_1 ? 1 : 0)
+
+/* an action that runs `start` in its first frame and ends in the next one */
+#define DEFINE_TWO_STEP_ACTION(name, start) \
+    void name(void) {                       \
+        switch (ActionQueue.step) {         \
+            case 0:                         \
+                start;                      \
+                ActionQueue.step++;         \
+                break;                      \
+            default:                        \
+                ActionQueue.running = 0;    \
+                break;                      \
+        }                                   \
+    }
+
+/* an action that only shows a state of the duel screen */
+#define DEFINE_SCREEN_ACTION(name, state, param) \
+    DEFINE_TWO_STEP_ACTION(name, SetDuelScreenState(state, param))
+
+#endif

@@ -7,7 +7,7 @@ F_0801D7DC:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #4
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     ldrh	r0, [r0, #0]
     lsr	r4, r0, #15
     ldr	r2, =Duelist
@@ -434,7 +434,7 @@ F_0801D7DC:
     bgt	.L_skip_12
     b	.L_loop_7
 .L_skip_12:
-    ldr	r1, =UnkRam_020214E0
+    ldr	r1, =ActionQueue
     movs	r2, #145
     lsl	r2, r2, #4
     add	r1, r1, r2

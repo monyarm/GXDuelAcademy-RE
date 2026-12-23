@@ -109,15 +109,26 @@ enum PickMask
 enum Action
 {
     ACTION_REFRESH_SELECTED_CARD =
-        1, /* ActionRefreshSelectedCard: refresh the selected card's stats and screen record */
+        1,                /* ActionRefreshSelectedCard: refresh the selected card's stats and screen record */
+    ACTION_SHOW_CARD = 2, /* parameter: its location */
     ACTION_REFRESH_CARD_STATS =
         3, /* ActionRefreshCardStats: the same with screen effect 1 (action 1 plays effect 2) */
+    ACTION_SHOW_MESSAGE = 4, /* parameters: the address of the text, low halfword first */
+    ACTION_TOSS_COIN = 9,    /* parameters: the side it falls on, the side that was called */
+    ACTION_ROLL_DIE = 11,    /* parameter: the number it shows */
+    ACTION_END_DUEL = 15,
+    ACTION_ENTER_DRAW_PHASE = 21, /* these six: enum Phase + 21 */
+    ACTION_ENTER_STANDBY_PHASE = 22,
+    ACTION_ENTER_MAIN_PHASE_1 = 23,
+    ACTION_ENTER_BATTLE_PHASE = 24,
+    ACTION_ENTER_MAIN_PHASE_2 = 25,
+    ACTION_ENTER_END_PHASE = 26,
     ACTION_BLOCK_MONSTER_ZONE = 35, /* parameters: the zone (player in bit 7), 1 to block or 0 to free it */
     ACTION_SHUFFLE_DECK = 36,
     ACTION_DRAW = 37,
     ACTION_GAIN_LP = 41,
     ACTION_DAMAGE = 42,
-    ACTION_UNK_43 = 43, /* F_0801D17C: duel screen sequence 31 with an LP amount */
+    ACTION_PAY_LP = 43, /* at most the Life Points the player has */
     ACTION_SKIP_DRAW = 45,
     ACTION_SKIP_STANDBY = 46,
     ACTION_SKIP_BATTLE = 47,
@@ -141,22 +152,26 @@ enum Action
     ACTION_ADD_SPELL_COUNTER = 68, /* up to the card's own limit */
     ACTION_REMOVE_SPELL_COUNTERS = 69,
     ACTION_CLEAR_SPELL_COUNTERS = 70,
+    ACTION_SET_SPECIAL_SUMMON_FLAGS = 71, /* parameters: the card, a bit per CARD_FLAG_SPECIAL_SUMMON_BIT_* */
     /* links between cards (DuelCard.link_target, linked_by); parameters: card, linked card, kind */
     ACTION_LINK_EQUIP = 72, /* kind 1 */
     ACTION_LINK_CARD = 74,
     ACTION_LINK_CARD_OR_ZONE = 75, /* the "linked card" of Ground Collapse and Ojama King is a blocked zone */
     ACTION_UNLINK_CARD = 76,
     ACTION_NEGATE = 80,
-    ACTION_SET_LIFETIME = 81, /* DuelCard.lifetime */
-    ACTION_UNK_82 = 82,       /* writes DuelCard.unk_10_2 */
-    ACTION_UNK_84 = 84,       /* F_0801EB6C: duel screen sequence 6 with the parameter */
-    ACTION_UNK_85 = 85,       /* F_0801EBBC: duel screen sequence 6 with 0x10000 | parameter */
-    ACTION_UNK_86 = 86,       /* F_0801EC14: duel screen sequence 6 with 0x70000 | parameter */
-    ACTION_UNK_87 = 87,       /* F_0801EC6C: duel screen sequence 6 with 0x80000 | parameter */
-    ACTION_UNK_88 = 88,       /* F_0801ECC4: duel screen sequence 6 with 0x50000 | parameter */
-    ACTION_UNK_89 = 89,       /* F_0801ED1C: duel screen sequence 6 with 0x90000 | parameter */
-    ACTION_UNK_90 = 90,       /* F_0801ED74: duel screen sequence 6 with 0x30000 | parameter */
+    ACTION_SET_LIFETIME = 81,   /* DuelCard.lifetime */
+    ACTION_UNK_82 = 82,         /* writes DuelCard.unk_10_2 */
+    ACTION_UNK_84 = 84,         /* F_0801EB6C: duel screen sequence 6 with the parameter */
+    ACTION_UNK_85 = 85,         /* F_0801EBBC: duel screen sequence 6 with 0x10000 | parameter */
+    ACTION_UNK_86 = 86,         /* F_0801EC14: duel screen sequence 6 with 0x70000 | parameter */
+    ACTION_UNK_87 = 87,         /* F_0801EC6C: duel screen sequence 6 with 0x80000 | parameter */
+    ACTION_UNK_88 = 88,         /* F_0801ECC4: duel screen sequence 6 with 0x50000 | parameter */
+    ACTION_UNK_89 = 89,         /* F_0801ED1C: duel screen sequence 6 with 0x90000 | parameter */
+    ACTION_UNK_90 = 90,         /* F_0801ED74: duel screen sequence 6 with 0x30000 | parameter */
+    ACTION_ATTACK_MONSTER = 96, /* parameters: the attacker, the attacked monster */
+    ACTION_ATTACK_DIRECTLY = 97,
     ACTION_END_BATTLE = 100,
+    ACTION_UNK_101 = 101, /* sets bit 3 of 0x02020C21 */
 };
 
 /* the action queue takes halfwords */

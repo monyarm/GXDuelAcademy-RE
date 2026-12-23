@@ -1,0 +1,48 @@
+#include "global.h"
+#include "structs/TargetSelect.h"
+#include "game/duel.h"
+#include "strings/system_string.h"
+#include "structs/DuelState.h"
+#include "structs/EffectContext.h"
+
+void MoveCardToHand(u32, u32, u32);
+s32 EffectPainfulChoice(struct CardEffectArgs *args, u32 target) {
+    s32 i;
+    if (!args->negated) {
+        switch (EffectContext.handler_step) {
+            case EFFECT_HANDLER_STEP_START:
+                if (!ConditionPainfulChoice(args, target)) return 0;
+                AskQuestion(str_select_5_cards_in_the_deck);
+                return EFFECT_HANDLER_STEP_127;
+            case EFFECT_HANDLER_STEP_127:
+                ClearZoneEffects(2, 0);
+                InitEffectDialogue(0, 5, DuelState.chosen, 1);
+                DuelState.unk_1C_30 = 0;
+                DuelState.unk_20_0 = 0;
+                DuelState.unk_0_0 = 2;
+                return EFFECT_HANDLER_STEP_126;
+            case EFFECT_HANDLER_STEP_126:
+                for (i = 0; i <= 4; i++) EffectContext.handler_cards[i] = DuelState.chosen[i].location;
+                return EFFECT_HANDLER_STEP_125;
+            case EFFECT_HANDLER_STEP_125:
+                ApplyTargetSelectRequest(OPPONENT(args->player), 15, EffectContext.handler_cards, 3);
+                return EFFECT_HANDLER_STEP_124;
+            case EFFECT_HANDLER_STEP_124:
+                CleanupCardActions();
+                for (i = 0; i <= 4; i++) {
+                    if (EffectContext.handler_cards[i] == TargetSelect.unk_46)
+                        SendCardToGraveyard(EffectContext.handler_cards[i], CARD_DESTINATION_HAND,
+                                            args->location);
+                    else
+                        SendCardToGraveyard(EffectContext.handler_cards[i], CARD_DESTINATION_GRAVEYARD,
+                                            args->location);
+                }
+                ProcessCardActions();
+                return 100;
+            default:
+                QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
+                break;
+        }
+    }
+    return 0;
+}

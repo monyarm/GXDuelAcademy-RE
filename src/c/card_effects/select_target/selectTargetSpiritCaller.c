@@ -2,7 +2,6 @@
 #include "game/card.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
-#include "structs/CardEffectArgs.h"
 #include "structs/DuelState.h"
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
@@ -18,7 +17,7 @@ s32 SelectTargetSpiritCaller(struct CardEffectArgs *args) {
             if (args->player) {
                 args->target_count = 0;
                 if (F_08072ECC(LOCATION_CARD(args->location).card, 0)) {
-                    QueueActionParam(2, DuelState.chosen[0].location);
+                    QueueActionParam(ACTION_SHOW_CARD, DuelState.chosen[0].location);
                     AddEffectTarget(args, DuelState.chosen[0].location);
                 }
                 return 1;
@@ -36,7 +35,7 @@ s32 SelectTargetSpiritCaller(struct CardEffectArgs *args) {
             EffectContext.select_target_step++;
             return 0;
         case 3:
-            QueueActionParam(2, DuelState.chosen[0].location);
+            QueueActionParam(ACTION_SHOW_CARD, DuelState.chosen[0].location);
             EffectContext.select_target_step++;
             return 0;
     }

@@ -207,7 +207,7 @@ F_0809A588:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip_18
-    ldr	r1, =UnkRam_020214E0
+    ldr	r1, =ActionQueue
     movs	r0, #128
     lsl	r0, r0, #8
     ldrh	r1, [r1, #0]

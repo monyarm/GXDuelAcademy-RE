@@ -2,7 +2,7 @@
 .thumb
 ActionSkipDraw:
     push	{r4, r5, r6, r7, lr}
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     ldrh	r1, [r0, #2]
     add	r6, r0, #0
     cmp	r1, #0

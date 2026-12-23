@@ -16,7 +16,7 @@ F_08022B6C:
     ldr	r0, =PromptState
     ldr	r1, =0x0000081C
     bl	FastClearMemory
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     movs	r1, #215
     lsl	r1, r1, #4
     bl	FastClearMemory

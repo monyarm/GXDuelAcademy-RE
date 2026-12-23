@@ -1,0 +1,10 @@
+#include "global.h"
+#include "game/action.h"
+#include "structs/Duelist.h"
+
+/* parameters: the bits to set and the bits to clear */
+void F_0801DF60(void) {
+    Duelist[ACTION_PLAYER_INDEX()].unk_2AA4_7 |= ActionQueue.current.params[0];
+    Duelist[ACTION_PLAYER_INDEX()].unk_2AA4_7 &= ~ActionQueue.current.params[1];
+    ActionQueue.running = 0;
+}

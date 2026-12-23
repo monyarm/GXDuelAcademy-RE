@@ -3,7 +3,7 @@
 RunAction:
     push	{r4, lr}
     movs	r4, #0
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     ldr	r1, =0x00000FFF
     ldrh	r2, [r0, #0]
     and	r1, r2
@@ -283,13 +283,13 @@ RunAction:
     bl	ActionRefreshSelectedCard
     b	.L_skip_2
 .L_case_2:
-    bl	F_0801E8E4
+    bl	ActionShowCard
     b	.L_skip_2
 .L_case_3:
     bl	ActionRefreshCardStats
     b	.L_skip_2
 .L_case_4:
-    bl	F_0801E964
+    bl	ActionShowMessage
     b	.L_skip_2
 .L_case_5:
     bl	F_0801E9BC
@@ -315,7 +315,7 @@ RunAction:
     bl	F_0801EDCC
     b	.L_skip_2
 .L_case_15:
-    bl	F_0801D20C
+    bl	ActionEndDuel
     b	.L_skip_2
 .L_case_16:
     bl	F_0801D2CC
@@ -333,13 +333,13 @@ RunAction:
     bl	F_0801F114
     b	.L_skip_2
 .L_case_9:
-    bl	F_0801EE2C
+    bl	ActionTossCoin
     b	.L_skip_2
 .L_case_10:
     bl	F_0801EEA8
     b	.L_skip_2
 .L_case_11:
-    bl	F_0801EF08
+    bl	ActionRollDie
     b	.L_skip_2
 .L_case_27:
     bl	F_0801EABC
@@ -387,7 +387,7 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_43:
-    bl	F_0801D17C
+    bl	ActionPayLifePoints
     movs	r4, #1
     b	.L_skip_2
 .L_case_44:
@@ -425,26 +425,26 @@ RunAction:
     b	.L_skip_2
 .L_case_21:
     movs	r0, #0
-    bl	F_0801E5E0
+    bl	ActionEnterPhase
     b	.L_skip_2
 .L_case_22:
     movs	r0, #1
-    bl	F_0801E5E0
+    bl	ActionEnterPhase
     b	.L_skip_2
 .L_case_23:
     movs	r0, #2
-    bl	F_0801E5E0
+    bl	ActionEnterPhase
     b	.L_skip_2
 .L_case_24:
-    bl	F_0801E4F0
+    bl	ActionEnterBattlePhase
     b	.L_skip_2
 .L_case_25:
     movs	r0, #4
-    bl	F_0801E5E0
+    bl	ActionEnterPhase
     b	.L_skip_2
 .L_case_26:
     movs	r0, #5
-    bl	F_0801E5E0
+    bl	ActionEnterPhase
     b	.L_skip_2
 .L_case_37:
     bl	ActionDrawCards
@@ -516,7 +516,7 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_71:
-    bl	F_0801CD44
+    bl	ActionSetSpecialSummonFlags
     b	.L_skip_2
 .L_case_72:
     bl	ActionLinkEquip
@@ -543,7 +543,7 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_78:
-    bl	F_0801C5D4
+    bl	ActionClearLinkedBy
     movs	r4, #1
     b	.L_skip_2
 .L_case_79:
@@ -599,10 +599,10 @@ RunAction:
     bl	ClearAllMonsterCanAttackFlags
     b	.L_skip_2
 .L_case_96:
-    bl	F_0801B3BC
+    bl	ActionAttackMonster
     b	.L_skip_2
 .L_case_97:
-    bl	F_0801B520
+    bl	ActionAttackDirectly
     b	.L_skip_2
 .L_case_98:
     bl	MarkMonsterCannotAttack

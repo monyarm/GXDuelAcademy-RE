@@ -147,15 +147,15 @@ ProcessCardActions:
     mov	r0, sl
     cmp	r0, #1
     ble	.L_loop_2
-    ldr	r5, =UnkRam_02022244
+    ldr	r5, =ActionQueue + ActionQueue_move_count
 .L_loop_3:
     ldrb	r4, [r5, #0]
     bl	F_08015E78
     ldrb	r1, [r5, #0]
     cmp	r1, r4
     bne	.L_loop_3
-    ldr	r2, =UnkRam_020214E0
-    ldr	r3, =UnkRam_02022244 - UnkRam_020214E0
+    ldr	r2, =ActionQueue
+    ldr	r3, =ActionQueue_move_count
     add	r1, r2, r3
     ldrb	r0, [r1, #0]
     cmp	r0, #0
@@ -892,7 +892,7 @@ ProcessCardActions:
     beq	.L_skip_49
     add	r5, r0, #0
     str	r3, [sp, #156]
-    bl	F_08015D88
+    bl	IsCardMoveQueued
     lsl	r0, r0, #16
     ldr	r3, [sp, #156]
     cmp	r0, #0
@@ -958,7 +958,7 @@ ProcessCardActions:
     add	r2, r6, #0
     add	r0, r5, #0
     bl	SendCardToGraveyard
-    ldr	r5, =UnkRam_02022244
+    ldr	r5, =ActionQueue + ActionQueue_move_count
 .L_loop_4:
     ldrb	r4, [r5, #0]
     bl	F_08015E78
@@ -2481,8 +2481,8 @@ ProcessCardActions:
 .L_skip_88:
     movs	r7, #1
     add	sl, r7
-    ldr	r2, =UnkRam_020214E0
-    ldr	r1, =UnkRam_02022244 - UnkRam_020214E0
+    ldr	r2, =ActionQueue
+    ldr	r1, =ActionQueue_move_count
     add	r0, r2, r1
     ldrb	r0, [r0, #0]
     cmp	sl, r0
@@ -2546,7 +2546,7 @@ ProcessCardActions:
     b	.L_skip_140
 .L_skip_143:
     add	r0, r6, #0
-    bl	F_08015D88
+    bl	IsCardMoveQueued
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_144
@@ -2980,8 +2980,8 @@ ProcessCardActions:
     ldr	r0, [sp, #52]
     bl	F_0802D23C
 .L_skip_165:
-    ldr	r0, =UnkRam_020214E0
-    ldr	r4, =UnkRam_02022244 - UnkRam_020214E0
+    ldr	r0, =ActionQueue
+    ldr	r4, =ActionQueue_move_count
     add	r2, r0, r4
     movs	r1, #0
     strb	r1, [r2, #0]

@@ -396,7 +396,7 @@ F_08063DC0:
 .L_pool_24:
     .word 0x00002AA4
 .L_pool_25:
-    .word UnkRam_020214E0
+    .word ActionQueue
 .L_pool_26:
     .word 0x0000090C
 .L_pool_27:

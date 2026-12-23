@@ -22,7 +22,7 @@ F_0801B944:
     ldrh	r1, [r2, #0]
     and	r0, r1
     strh	r0, [r2, #0]
-    ldr	r1, =UnkRam_020214E0
+    ldr	r1, =ActionQueue
     movs	r2, #145
     lsl	r2, r2, #4
     add	r1, r1, r2

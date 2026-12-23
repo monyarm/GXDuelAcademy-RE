@@ -2,7 +2,6 @@
 #include "game/card.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
-#include "structs/CardEffectArgs.h"
 #include "structs/DuelState.h"
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
@@ -25,7 +24,7 @@ s32 SelectTargetSpiritualEarthArtKurogane(struct CardEffectArgs *args) {
             EffectContext.select_target_step++;
             return 0;
         case 2:
-            QueueActionParam(2, DuelState.chosen[0].location);
+            QueueActionParam(ACTION_SHOW_CARD, DuelState.chosen[0].location);
             EffectContext.select_target_step++;
             return 0;
     }

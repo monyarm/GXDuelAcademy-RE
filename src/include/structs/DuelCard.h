@@ -8,7 +8,8 @@
    whose exact rule is not pinned yet keep CARD_FLAG_UNK_<id> plus their evidence. */
 enum CardFlag
 {
-    CARD_FLAG_SPECIAL_SUMMON_BIT_0 = 1, /* F_0801CD44: action-71 special-summon param bit 0 */
+    CARD_FLAG_SPECIAL_SUMMON_BIT_0 =
+        1, /* ActionSetSpecialSummonFlags: action-71 special-summon param bit 0 */
     CARD_FLAG_SPECIAL_SUMMON_BIT_1 = 2, /* action-71 param bit 1 */
     CARD_FLAG_SPECIAL_SUMMON_BIT_2 = 3, /* action-71 param bit 2 */
     CARD_FLAG_UNK_4 = 4,                /* tested by CountEffectCandidates; cleared by F_0800E38C */
@@ -64,10 +65,10 @@ struct DuelCard
     u32 defense_position:1;
     /* turns left until the card is destroyed (0: no limit); action 81 sets it, EffectDestroyAtEndPhase starts
        it at 5. It crosses into the next word: packed for the modern gcc that writes the offsets */
-    u32 lifetime:4 __attribute__((packed));
-    u8 unk_10_2:3; /* _F_0801C92C writes, _F_0801D7DC / CanMonsterAttack read */
-    u8 unk_10_5:3;
-    u8 unk_11[3];
+    u16 lifetime:4 __attribute__((packed));
+    u8 unk_10_2:3;       /* _F_0801C92C writes, _F_0801D7DC / CanMonsterAttack read */
+    u32 battled_with:12; /* the location of the card it battled last; action 96 sets it for both */
+    u32 unk_12_1:15;
     u16 effect_value; /* per-card effect memory: Homunculus's chosen attribute, 0xFFFF for Copycat (_F_0800FA38) */
     u8 turn_counter; /* turns on the field */
     u8 spell_counters;

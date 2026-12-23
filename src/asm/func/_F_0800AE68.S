@@ -2,7 +2,7 @@
 .thumb
 F_0800AE68:
     push	{r4, r5, lr}
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     ldrh	r1, [r0, #0]
     lsr	r2, r1, #15
     ldr	r4, =DuelState

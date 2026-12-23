@@ -3,8 +3,6 @@
 #include "game/duel.h"
 #include "game/effect_list.h"
 #include "strings/system_string.h"
-#include "structs/CardEffectArgs.h"
-#include "structs/DuelState.h"
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
@@ -28,7 +26,7 @@ s32 SelectTargetGraveyardSpells(struct CardEffectArgs *args) {
     }
     for (i = 0; i < 2; i++) {
         AddEffectTarget(args, DuelState.chosen[i].location);
-        QueueActionParam(2, DuelState.chosen[i].location);
+        QueueActionParam(ACTION_SHOW_CARD, DuelState.chosen[i].location);
     }
     return 1;
 }

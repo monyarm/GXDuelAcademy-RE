@@ -2,7 +2,6 @@
 #include "game/card.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
-#include "structs/CardEffectArgs.h"
 #include "structs/DuelState.h"
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
@@ -33,7 +32,7 @@ s32 SelectTargetPetenTheDarkClown(struct CardEffectArgs *args, u32 target) {
             return 0;
         case 2:
             if (args->player) {
-                QueueActionParam(2, DuelState.chosen[0].location);
+                QueueActionParam(ACTION_SHOW_CARD, DuelState.chosen[0].location);
                 EffectContext.select_target_step = 4;
                 return 0;
             }
@@ -46,7 +45,7 @@ s32 SelectTargetPetenTheDarkClown(struct CardEffectArgs *args, u32 target) {
             EffectContext.select_target_step++;
             return 0;
         case 4:
-            QueueActionParam(2, DuelState.chosen[0].location);
+            QueueActionParam(ACTION_SHOW_CARD, DuelState.chosen[0].location);
             EffectContext.select_target_step++;
             return 0;
     }

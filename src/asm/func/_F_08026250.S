@@ -42,7 +42,7 @@ F_08026250:
     ldrb	r0, [r0, #0]
     cmp	r0, #1
     bne	.L_skip_3
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     movs	r2, #145
     lsl	r2, r2, #4
     add	r0, r0, r2

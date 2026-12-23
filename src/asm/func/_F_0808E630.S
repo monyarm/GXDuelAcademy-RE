@@ -42,7 +42,7 @@ F_0808E630:
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     ldrh	r0, [r0, #0]
     lsr	r6, r0, #15
     bl	ClearScreenFade

@@ -134,7 +134,7 @@ F_08078E44:
     movs	r5, #32
     b	.L_skip_7
 .L_skip_9:
-    ldr	r0, =Duelist_unk_2AA5_0
+    ldr	r0, =Duelist_unk_2AA5_2
     add	r1, r4, r0
     add	r0, r2, #0
     ldrb	r1, [r1, #0]
@@ -213,7 +213,7 @@ F_08078E44:
     orr	r0, r1
     cmp	r0, #1
     bne	.L_skip_21
-    ldr	r0, =Duelist_unk_2AA5_0
+    ldr	r0, =Duelist_unk_2AA5_2
     add	r1, r4, r0
     movs	r0, #4
     ldrb	r1, [r1, #0]
@@ -299,7 +299,7 @@ F_08078E44:
     cmp	r0, #0
     ble	.L_skip_28
     ldr	r1, =Duelist
-    ldr	r2, =Duelist_unk_2AA5_0
+    ldr	r2, =Duelist_unk_2AA5_2
     add	r1, r1, r2
     movs	r0, #4
     ldrb	r1, [r1, #0]

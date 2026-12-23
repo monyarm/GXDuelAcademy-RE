@@ -197,7 +197,7 @@ F_08025D58:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     ldr	r3, =0x0000090C
     add	r0, r0, r3
     ldrb	r0, [r0, #0]

@@ -7,7 +7,7 @@ ActionChangePosition:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #20
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     mov	ip, r0
     ldrh	r7, [r0, #2]
     movs	r2, #128
@@ -52,7 +52,7 @@ ActionChangePosition:
     lsl	r3, r2, #26
     lsr	r0, r3, #31
     mov	r9, r0
-    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
+    ldr	r0, =ActionQueue_step
     add	r0, ip
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -197,8 +197,8 @@ ActionChangePosition:
     add	r2, sp, #4
     mov	r1, sp
     bl	F_0800A3B4
-    ldr	r2, =UnkRam_020214E0
-    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
+    ldr	r2, =ActionQueue
+    ldr	r0, =ActionQueue_step
     add	r2, r2, r0
     ldrb	r3, [r2, #0]
     lsl	r1, r3, #25

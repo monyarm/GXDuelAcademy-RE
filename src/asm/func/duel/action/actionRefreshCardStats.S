@@ -5,7 +5,7 @@ ActionRefreshCardStats:
     mov	r7, r8
     push	{r7}
     sub	sp, #4
-    ldr	r3, =UnkRam_020214E0
+    ldr	r3, =ActionQueue
     ldrb	r5, [r3, #2]
     ldr	r4, =Duelist
     movs	r0, #127
@@ -32,7 +32,7 @@ ActionRefreshCardStats:
     lsr	r0, r2, #4
     lsl	r0, r0, #24
     lsr	r6, r0, #24
-    ldr	r1, =UnkRam_02021DED - UnkRam_020214E0
+    ldr	r1, =ActionQueue_step
     add	r0, r3, r1
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -66,13 +66,13 @@ ActionRefreshCardStats:
     lsl	r1, r6, #8
     orr	r1, r7
     lsl	r1, r1, #16
-    ldr	r4, =UnkRam_020214E0
+    ldr	r4, =ActionQueue
     ldrh	r2, [r4, #0]
     lsr	r0, r2, #15
     orr	r1, r0
     movs	r0, #1
     bl	SetDuelScreenState
-    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
+    ldr	r0, =ActionQueue_step
     add	r4, r4, r0
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #25

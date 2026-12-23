@@ -1,18 +1,7 @@
 #include "global.h"
+#include "game/action.h"
 
-extern u32 UnkRam_020214E0;
-
-struct B
-{
-    u8 a:5;
-    u8 b:1;
-    u8 c:2;
-};
 void ActionLinkEquip(void) {
-    u16 *p0;
-    u8 *p1;
-    p0 = (u16 *)&UnkRam_020214E0;
-    p1 = (u8 *)&UnkRam_020214E0;
-    LinkCard((u32)*p0 >> 15, 1, p0[1], p0[2]);
-    ((struct B *)(p1 + 0x910))->b = 0;
+    LinkCard(ACTION_PLAYER(), 1, ActionQueue.current.params[0], ActionQueue.current.params[1]);
+    ActionQueue.running = 0;
 }

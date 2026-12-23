@@ -142,7 +142,7 @@ F_0807D41C:
     ble	.L_skip_13
     cmp	r7, #15
     beq	.L_skip_13
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     movs	r1, #3
     ldrh	r0, [r0, #4]
     and	r1, r0
@@ -345,7 +345,7 @@ F_0807D41C:
     beq	.L_skip_35
     b	.L_skip_36
 .L_pool_1:
-    .word UnkRam_020214E0
+    .word ActionQueue
     .ltorg
 .L_skip_34:
     mov	r3, sp

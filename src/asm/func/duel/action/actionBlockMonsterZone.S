@@ -2,7 +2,7 @@
 .thumb
 ActionBlockMonsterZone:
     push	{r4, r5, r6, r7, lr}
-    ldr	r2, =UnkRam_020214E0
+    ldr	r2, =ActionQueue
     ldrh	r1, [r2, #2]
     movs	r0, #128
     and	r0, r1

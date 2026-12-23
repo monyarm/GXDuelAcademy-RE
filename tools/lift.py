@@ -1023,6 +1023,8 @@ def permute(stem: str, cfile: str = None, seconds: int = 600, jobs: int = 4) -> 
     src = '#include "global.h"\n#include "ram.h"\n' + ''.join(x + '\n' for x in fitted_decls(stem, cfile)) + open(cfile).read()
     pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', *paths.c_include_args(), '-'],
                          input=src, capture_output=True, text=True, check=True).stdout
+    # the attribute on a bitfield is for the modern gcc's offsets only; the permuter's parser rejects it
+    pre = re.sub(r'(:\s*\d+)\s*__attribute__\(\(packed\)\)', r'\1', pre)
     open(os.path.join(pd, 'base.c'), 'w').write(pre)
     # the target without the trailing pad to the next function (agbcc's output ends at the
     # return; the permuter would count the pad as a missing instruction)
@@ -1186,6 +1188,8 @@ def apply(stems: list, results: dict) -> int:
                 + entries + (['. = ALIGN(4);'] if pad else [])):
             os.remove(cfile)
             continue
+        if 'REGION_' in asm:    # only the US code was compared
+            print(f'{cname}: the asm had region differences, add them to {cfile} (#ifdef REGION_*)')
         os.remove(src)
         done += 1
     print(f'{done} functions moved to src/c')

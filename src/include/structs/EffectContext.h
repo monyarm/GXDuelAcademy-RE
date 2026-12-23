@@ -19,6 +19,9 @@ enum EffectHandlerStep
     EFFECT_HANDLER_STEP_127 = 127,
     EFFECT_HANDLER_STEP_START = 128,
 } __attribute__((packed));
+/* the enum in 16 bits: old_agbcc computes in the width of a bitfield's declared type, and handlers
+   that step on from the value they switched on match only in 16 bits */
+typedef enum EffectHandlerStep EffectHandlerStep16 __attribute__((mode(HI)));
 
 /* fields unk_<offset>[_<bit>] until named.  The code reaches up to +0x918 through this
    base; the RAM after it (0x02020620..) is used through other names. */
@@ -44,7 +47,7 @@ struct EffectContext
     u16 unk_7C0_18:8 __attribute__((packed));
     u32 unk_7C0_26:6;
     u8 unk_7C4[2];
-    enum EffectHandlerStep handler_step;
+    EffectHandlerStep16 handler_step:8;
     u8 unk_7C7[9];
     s16 effect_index; /* card_effect_table index of the card (FindCardEffect) */
     u8 unk_7D2[2];
@@ -69,8 +72,12 @@ struct EffectContext
     u8 unk_915;
     u16 unk_916;
     u16 unk_918;
-    u8 unk_91A[2];
-}; /* size 0x91C */
+    u8 unk_91A[6];
+    u16 handler_value;   /* kept by a handler between its steps: the Fusion Monster De-Fusion sent back, the
+                          cards Chaos Emperor Dragon sent to the Graveyard */
+    u8 handler_cards[6]; /* the same for card locations: the five cards of Painful Choice */
+    u8 unk_928[4];
+}; /* size 0x92C (cleared by _F_08022B6C and _F_0801EABC) */
 
 extern struct EffectContext EffectContext;
 

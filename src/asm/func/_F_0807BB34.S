@@ -27,21 +27,21 @@ F_0807BB34:
     bl	F_0807B270
     b	.L_skip_2
 .L_case_3:
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #15
     bl	F_0807B8E0
     b	.L_skip_2
     .ltorg
 .L_case_4:
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #15
     bl	F_0807BA34
     b	.L_skip_2
     .ltorg
 .L_case_2:
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     ldrh	r0, [r0, #2]
     bl	F_0807BABC
 .L_skip_2:

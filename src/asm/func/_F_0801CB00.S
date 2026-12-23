@@ -7,11 +7,11 @@ ActionDrawCards:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #12
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     mov	r9, r0
     ldrh	r1, [r0, #0]
     lsr	r2, r1, #15
-    ldr	r3, =UnkRam_02021DED - UnkRam_020214E0
+    ldr	r3, =ActionQueue_step
     add	r3, r9
     mov	sl, r3
     ldrb	r3, [r3, #0]
@@ -109,7 +109,7 @@ ActionDrawCards:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_12
-    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
+    ldr	r0, =ActionQueue_step
     add	r1, r4, r0
     movs	r0, #128
     neg	r0, r0

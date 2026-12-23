@@ -1,0 +1,31 @@
+#include "global.h"
+#include "card_ids.h"
+#include "game/duel.h"
+#include "structs/DuelField.h"
+#include "structs/EffectContext.h"
+
+void MoveCardToHand(u32, u32, u32);
+s32 EffectGilasaurus(struct CardEffectArgs *args) {
+    if (!args->negated) {
+        switch (EffectContext.handler_step) {
+            case EFFECT_HANDLER_STEP_START:
+                if (CountEffectCandidates(OPPONENT(args->player), CARD_CALL_OF_THE_HAUNTED, 0) &&
+                    CheckPlayerCanActivateEffects(OPPONENT(args->player)) &&
+                    CountEmptyFieldSlots(OPPONENT(args->player))) {
+                    SetTargetSelectRequest(OPPONENT(args->player), 29, 0, 0);
+                    return EFFECT_HANDLER_STEP_127;
+                }
+                break;
+            case EFFECT_HANDLER_STEP_127:
+                if (DUEL_FIELD->select.unk_46) {
+                    SetTargetSelectRequest(OPPONENT(args->player), 17, LOCATION_CARD(args->location).card, 0);
+                    return EFFECT_HANDLER_STEP_126;
+                }
+                break;
+            case EFFECT_HANDLER_STEP_126:
+                RecordMonsterSet(OPPONENT(args->player), DUEL_FIELD->select.unk_46, 1, 4);
+                return EFFECT_HANDLER_STEP_125;
+        }
+    }
+    return 0;
+}

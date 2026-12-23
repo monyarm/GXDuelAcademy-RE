@@ -21,6 +21,7 @@
 #include "structs/TargetSelect.h"
 #include "structs/EffectContext.h"
 #include "structs/Duelist.h"
+#include "structs/ActionQueue.h"
 #include "structs/MonsterRecord.h"
 #include "structs/CardStats.h"
 #include "structs/AiSpecialCard.h"

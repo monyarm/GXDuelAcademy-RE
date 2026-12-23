@@ -230,7 +230,7 @@ def code_stats(objects, elf=ELF):
                 continue
             body = open(src).read()
             fdef = r'^\w[\w\s\*]*?\b(\w+)\s*\([^;]*\)\s*\{'
-            m = re.search(fdef, body, re.M)
+            m = next((x for x in re.finditer(fdef, body, re.M) if 'static' not in x.group(0)), None)
             if not m:
                 # a function from a template macro or generated include (src/include/game,
                 # tmp/generated/include): its name after preprocessing, without the headers'

@@ -1,0 +1,21 @@
+#include "global.h"
+#include "game/card.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/Duelist.h"
+
+void MoveCardToHand(u32, u32, u32);
+s32 EffectGraverobbersRetribution(struct CardEffectArgs *args) {
+    s32 i;
+    s32 count;
+    if (!args->negated)
+        if (args->sub_event == 6 && args->event == STANDBY_PHASE) {
+            count = 0;
+            for (i = 0; i < Duelist[OPPONENT(args->player)].removed_count; i++) {
+                if ((u32)LOCATION_CARD(Duelist[OPPONENT(args->player)].removed[i]).race <= TYPE_REPTILE)
+                    count++;
+            }
+            InflictDamage(OPPONENT(args->player), count * 100);
+        }
+    return 0;
+}

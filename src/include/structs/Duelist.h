@@ -15,7 +15,8 @@ struct Duelist
     u8 unk_10[4];
     u32 unk_14_0:14;
     u32 unk_14_14:7;
-    u32 unk_14_21:11;
+    u32 power_bond_uses:7; /* counted up to 127 by EffectPowerBond */
+    u32 unk_14_28:4;
     u16 unk_18_0:3;
     u16 unk_18_3:7; /* counter <= 127 (_F_0806CE2C) */
     u16 unk_18_10:6;
@@ -40,31 +41,36 @@ struct Duelist
     u8 graveyard[0x80];   /* zone 13 */
     u8 fusion_deck[0x80]; /* zone 11 */
     u8 removed[0x80];     /* removed from play, zone 14 */
-    u8 unk_2AA4_0:1;
-    u8 unk_2AA4_1:3;
-    u8 unk_2AA4_4:3;
-    u8 unk_2AA4_7:1;
-    u8 unk_2AA5_0:2;
+    u8 unk_2AA4_0:3;
+    u8 unk_2AA4_3:1; /* set by action 50 */
+    u32 unk_2AA4_4
+        :3; /* action 51 sets and clears its bits; replaced by unk_2AA4_7 at the turn start (_F_0801D4F4) */
+    u16 unk_2AA4_7:3 __attribute__((packed)); /* action 52 sets and clears its bits */
     u8 unk_2AA5_2:1;
     u8 has_normal_summoned:1;  /* this turn */
     u8 has_special_summoned:1; /* this turn */
     u8 unk_2AA5_5:1; /* set from action 49's parameter; the phase machine then asks to end the Battle Phase */
     u8 unk_2AA5_6:2;
-    u8 unk_2AA6_0:6;
+    u8 unk_2AA6_0:1;  /* set by action 44 */
+    u32 draw_skips:3; /* Draw Phases to skip, counted down by action 45 */
+    u32 skip_standby:1;
+    u32 skip_battle:1;
     u8 unk_2AA6_6:1;
     u8 unk_2AA6_7:1;
     u8 unk_2AA7[1];
     u16 unk_2AA8_0:7;
-    u16 unk_2AA8_7:7;
+    u16 unk_2AA8_7:7; /* entries of unk_2AAA */
     u16 unk_2AA8_14:2;
-    u8 unk_2AAA[0x40];          /* indexed, entries tested at bit 7: card-location bytes */
+    u8 unk_2AAA[0x40];          /* a list of card-location bytes; action 53 adds and removes one */
     u8 blocked_monster_zones:5; /* a bit per zone (Ground Collapse, Ojama King), set by action 35 */
     u8 unk_2AEA_5:3;
     u8 unk_2AEB_0:1;
     u8 unk_2AEB_1:1;
     u8 unk_2AEB_2:6;
     u8 unk_2AEC[2];
-    u8 unk_2AEE_0:6;
+    u8 unk_2AEE_0:1; /* these two are cleared by action 45 */
+    u8 unk_2AEE_1:1; /* set by action 48 */
+    u8 unk_2AEE_2:4;
     u8 unk_2AEE_6:1;
     u8 unk_2AEE_7:1;
     u8 unk_2AEF_0:3;
@@ -76,8 +82,10 @@ struct Duelist
     u16 unk_2AF0_4:1; /* set: Inferno Fire Blast may not activate */
     u16 unk_2AF0_5:1;
     u16 unk_2AF0_6:7;
-    u16 unk_2AF0_13:3;
-    u8 unk_2AF2[0x16];
+    /* the monsters Fusion Summoned with Power Bond, for its damage at the End Phase (EffectPowerBond);
+       the count crosses the halfword: packed for the modern gcc that writes the offsets */
+    u32 power_bond_count:4 __attribute__((packed));
+    u8 power_bond_monsters[0x15];
 }; /* size 0x2B08 */
 
 extern struct Duelist Duelist[2];

@@ -16,7 +16,7 @@ F_08091AB0:
     movs	r2, #26
     movs	r3, #2
     bl	F_080E3D74
-    ldr	r1, =UnkRam_020214E0
+    ldr	r1, =ActionQueue
     movs	r0, #128
     lsl	r0, r0, #8
     ldrh	r1, [r1, #0]
@@ -34,7 +34,7 @@ F_08091AB0:
     add	r1, r4, #0
     bl	LoadDuelParticipantCardDisplay
 .L_skip_2:
-    ldr	r1, =UnkRam_020214E0
+    ldr	r1, =ActionQueue
     movs	r0, #128
     lsl	r0, r0, #8
     ldrh	r1, [r1, #0]

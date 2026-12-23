@@ -7,7 +7,7 @@ F_0801C6B0:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #8
-    ldr	r7, =UnkRam_020214E0
+    ldr	r7, =ActionQueue
     ldrh	r1, [r7, #2]
     movs	r2, #128
     add	r0, r1, #0
@@ -46,7 +46,7 @@ F_0801C6B0:
     lsl	r0, r0, #26
     lsr	r0, r0, #31
     mov	r9, r0
-    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
+    ldr	r0, =ActionQueue_step
     add	r0, r0, r7
     mov	r8, r0
     ldrb	r1, [r0, #0]
@@ -120,7 +120,7 @@ F_0801C6B0:
     movs	r2, #31
     bl	ClearCardFlag
 .L_skip_4:
-    ldr	r1, =UnkRam_020214E0
+    ldr	r1, =ActionQueue
     movs	r5, #145
     lsl	r5, r5, #4
     add	r1, r1, r5

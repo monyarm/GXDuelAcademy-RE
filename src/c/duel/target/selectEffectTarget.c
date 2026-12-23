@@ -7,7 +7,7 @@ void AddEffectTarget(struct CardEffectArgs *args, u8 location);
 
 s32 SelectEffectTarget(struct CardEffectArgs *args, u32 location) {
     if (!args->player) PlaySfx(1);
-    QueueActionParams(PLAYER_ACTION(args->player, 1), location, 1);
+    QueueActionParams(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), location, 1);
     AddEffectTarget(args, location);
     return 1;
 }

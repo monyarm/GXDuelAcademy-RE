@@ -10,7 +10,7 @@ F_08022A88:
     beq	.L_skip
     cmp	r0, #1
     beq	.L_skip_2
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     ldr	r1, =0x00000FFF
     ldrh	r0, [r0, #0]
     and	r1, r0
@@ -21,7 +21,7 @@ F_08022A88:
     b	.L_skip_5
     .ltorg
 .L_skip:
-    ldr	r4, =UnkRam_020214E0
+    ldr	r4, =ActionQueue
     ldr	r2, =0x000005D4
     add	r1, r1, r2
     add	r0, r4, #0
@@ -55,7 +55,7 @@ F_08022A88:
     .ltorg
 .L_skip_2:
     bl	RunAction
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     movs	r6, #145
     lsl	r6, r6, #4
     add	r0, r0, r6

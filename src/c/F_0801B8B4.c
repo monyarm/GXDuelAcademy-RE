@@ -1,16 +1,10 @@
 #include "global.h"
+#include "game/action.h"
 
-extern u8 UnkRam_020214E0;
-
-s32 F_08091D8C(u16, u16, u16);
+u32 F_08091D8C(u32, u32, u32);
 
 void F_0801B8B4(void) {
-    int new_var2;
-    void *new_var;
-    new_var = (void *)((u32)(&UnkRam_020214E0));
-    if (F_08091D8C(*((u16 *)(((s8 *)((void *)((u32)(&UnkRam_020214E0)))) + 2)),
-                   *((u16 *)(((s8 *)new_var) + 4)), *((u16 *)(((s8 *)new_var) + 6))) != 0) {
-        new_var2 = (-0x21) & (*((u8 *)(((s8 *)((void *)((u32)(&UnkRam_020214E0)))) + 0x910)));
-        *((u8 *)(((s8 *)new_var) + 0x910)) = (u8)new_var2;
-    }
+    if (F_08091D8C(ActionQueue.current.params[0], ActionQueue.current.params[1],
+                   ActionQueue.current.params[2]))
+        ActionQueue.running = 0;
 }

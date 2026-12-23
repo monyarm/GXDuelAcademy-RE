@@ -1,17 +1,8 @@
 #include "global.h"
+#include "game/action.h"
 
-extern u8 UnkRam_020214E0;
-s32 F_08009EA0(void);
-struct Overlay
-{
-    u8 pad[0x910];
-    u8 f;
-};
+u32 F_08009EA0(void);
 
 void F_0801EB48(void) {
-    if (F_08009EA0() != 0) {
-        struct Overlay *p = (struct Overlay *)&UnkRam_020214E0;
-        u32 mask = 0x20;
-        p->f &= ~mask;
-    }
+    if (F_08009EA0()) ActionQueue.running = 0;
 }

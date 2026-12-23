@@ -6,7 +6,7 @@ F_08073534:
     mov	r6, r8
     push	{r6, r7}
     ldr	r4, =Duelist
-    ldr	r0, =DUELIST_SIZE + Duelist_unk_2AA5_0
+    ldr	r0, =DUELIST_SIZE + Duelist_unk_2AA5_2
     add	r1, r4, r0
     movs	r0, #4
     ldrb	r1, [r1, #0]

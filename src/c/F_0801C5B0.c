@@ -1,15 +1,9 @@
 #include "global.h"
+#include "game/action.h"
 
-extern u32 UnkRam_020214E0;
+void F_0800EC14(u32);
 
-struct B
-{
-    u8 a:5;
-    u8 b:1;
-    u8 c:2;
-};
 void F_0801C5B0(void) {
-    u8 *p = (u8 *)&UnkRam_020214E0;
-    F_0800EC14(*(u16 *)(p + 2));
-    ((struct B *)(p + 0x910))->b = 0;
+    F_0800EC14(ActionQueue.current.params[0]);
+    ActionQueue.running = 0;
 }

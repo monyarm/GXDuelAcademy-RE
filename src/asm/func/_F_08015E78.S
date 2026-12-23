@@ -9,8 +9,8 @@ F_08015E78:
     sub	sp, #28
     movs	r0, #0
     mov	sl, r0
-    ldr	r1, =UnkRam_020214E0
-    ldr	r2, =UnkRam_02022244 - UnkRam_020214E0
+    ldr	r1, =ActionQueue
+    ldr	r2, =ActionQueue_move_count
     add	r0, r1, r2
     b	.L_skip
     .ltorg
@@ -452,8 +452,8 @@ F_08015E78:
 .L_skip_6:
     ldr	r2, [sp, #20]
     mov	sl, r2
-    ldr	r1, =UnkRam_020214E0
-    ldr	r3, =UnkRam_02022244 - UnkRam_020214E0
+    ldr	r1, =ActionQueue
+    ldr	r3, =ActionQueue_move_count
     add	r0, r1, r3
 .L_skip:
     mov	r9, r1
@@ -465,7 +465,7 @@ F_08015E78:
     movs	r4, #0
     mov	sl, r4
     mov	r1, r9
-    ldr	r0, =UnkRam_02022244 - UnkRam_020214E0
+    ldr	r0, =ActionQueue_move_count
     add	r0, r9
     b	.L_skip_33
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -1371,8 +1371,8 @@ F_08015E78:
 .L_skip_39:
     movs	r2, #1
     add	sl, r2
-    ldr	r1, =UnkRam_020214E0
-    ldr	r3, =UnkRam_02022244 - UnkRam_020214E0
+    ldr	r1, =ActionQueue
+    ldr	r3, =ActionQueue_move_count
     add	r0, r1, r3
     mov	r9, r1
 .L_skip_33:
@@ -1435,7 +1435,7 @@ F_08015E78:
     cmp	r0, r8
     bne	.L_skip_74
     add	r0, r3, #0
-    bl	F_08015D88
+    bl	IsCardMoveQueued
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_74
@@ -1458,8 +1458,8 @@ F_08015E78:
     beq	.L_skip_76
     movs	r7, #0
     mov	sl, r7
-    ldr	r0, =UnkRam_020214E0
-    ldr	r2, =UnkRam_02022244 - UnkRam_020214E0
+    ldr	r0, =ActionQueue
+    ldr	r2, =ActionQueue_move_count
     add	r1, r0, r2
     mov	r9, r0
     ldrb	r3, [r1, #0]

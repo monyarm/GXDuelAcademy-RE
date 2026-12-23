@@ -7,7 +7,7 @@ F_0801BDB4:
     mov	r5, r8
     push	{r5, r6, r7}
     sub	sp, #36
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     mov	sl, r0
     ldrb	r5, [r0, #2]
     movs	r3, #128
@@ -81,7 +81,7 @@ F_0801BDB4:
     lsl	r0, r0, #16
     lsr	r0, r0, #18
     str	r0, [sp, #32]
-    ldr	r0, =UnkRam_02021DED - UnkRam_020214E0
+    ldr	r0, =ActionQueue_step
     add	r0, sl
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
@@ -314,7 +314,7 @@ F_0801BDB4:
 .L_skip_15:
     cmp	r0, #0
     bne	.L_skip_11
-    ldr	r4, =UnkRam_020214E0
+    ldr	r4, =ActionQueue
     ldrh	r1, [r4, #4]
     add	r0, r5, #0
     bl	F_0800E38C
@@ -327,7 +327,7 @@ F_0801BDB4:
     and	r0, r1
     strb	r0, [r4, #0]
 .L_skip_11:
-    ldr	r4, =UnkRam_020214E0
+    ldr	r4, =ActionQueue
     ldrh	r1, [r4, #4]
     add	r0, r5, #0
     bl	F_0800E38C
@@ -407,7 +407,7 @@ F_0801BDB4:
     add	r2, sp, #8
     add	r1, sp, #4
     bl	F_0800A3B4
-    ldr	r7, =UnkRam_02021DED - UnkRam_020214E0
+    ldr	r7, =ActionQueue_step
     add	r4, r4, r7
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #25

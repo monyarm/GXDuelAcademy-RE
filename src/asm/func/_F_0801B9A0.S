@@ -25,7 +25,7 @@ F_0801B9A0:
     orr	r0, r2
     strb	r0, [r1, #1]
 .L_skip_2:
-    ldr	r1, =UnkRam_020214E0
+    ldr	r1, =ActionQueue
     movs	r0, #145
     lsl	r0, r0, #4
     add	r1, r1, r0

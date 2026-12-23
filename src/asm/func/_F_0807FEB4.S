@@ -234,7 +234,7 @@ F_0807FEB4:
     ble	.L_skip_13
     cmp	r1, #15
     beq	.L_skip_13
-    ldr	r0, =UnkRam_020214E0
+    ldr	r0, =ActionQueue
     movs	r1, #3
     ldrh	r0, [r0, #4]
     and	r1, r0
@@ -439,7 +439,7 @@ F_0807FEB4:
     bl	PlaySfx
     b	.L_skip_2
 .L_case_4:
-    ldr	r6, =UnkRam_020214E0
+    ldr	r6, =ActionQueue
     movs	r5, #3
     add	r0, r5, #0
     ldrb	r1, [r6, #4]
