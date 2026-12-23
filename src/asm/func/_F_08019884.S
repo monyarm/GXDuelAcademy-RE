@@ -129,7 +129,7 @@ F_08019884:
     b	.L_case_2
 .L_skip_4:
     add	r0, r5, #0
-    bl	F_0800EAC4
+    bl	UnlinkCard
     add	r0, r5, #0
     add	r1, r6, #0
     bl	F_0801985C

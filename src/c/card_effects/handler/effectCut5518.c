@@ -1,0 +1,26 @@
+#include "global.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
+
+u16 F_08003BDC(void);
+s32 EffectCut5518(struct CardEffectArgs *args) {
+    if (!args->negated) {
+        switch (EffectContext.handler_step) {
+            case EFFECT_HANDLER_STEP_START:
+                if (PickFieldLocation(PICK_OPPONENT(PICK_FACE_DOWN_MONSTER | PICK_FACE_DOWN_SPELL_TRAP)))
+                    PlaySfx(3);
+                return EFFECT_HANDLER_STEP_START;
+            case 10:
+                if (F_08009EA0()) return 11;
+                return 10;
+            case 11:
+                if (F_08003BDC()) return 12;
+                return 11;
+            case 12:
+                if (F_08009E90()) return 127;
+                return 12;
+        }
+    }
+    return 0;
+}

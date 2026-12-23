@@ -9,8 +9,8 @@ s32 EffectTempStatBoost(struct CardEffectArgs *args) {
     if (args->target_count != 1) return 0;
     target = args->targets[0];
     if (CallCanTarget(args, target)) {
-        F_0801A5BC(args->player, args->location, target, 4);
-        QueueActionParam(args->player ? ACTION_PLAYER_1 | ACTION_UNK_3 : ACTION_UNK_3, target);
+        QueueLinkCardOrZone(args->player, args->location, target, 4);
+        QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_CARD_STATS), target);
     }
     return 0;
 }

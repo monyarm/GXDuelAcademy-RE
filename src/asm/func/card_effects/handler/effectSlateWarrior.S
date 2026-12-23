@@ -99,7 +99,7 @@ EffectSlateWarrior:
     lsr	r1, r1, #24
     add	r2, r6, #0
     movs	r3, #10
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
     movs	r0, #1
     ldrb	r1, [r5, #0]
     and	r0, r1

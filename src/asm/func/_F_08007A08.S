@@ -246,7 +246,7 @@ F_08007A08:
     movs	r1, #4
     movs	r2, #10
     movs	r3, #15
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
     movs	r0, #0
     movs	r1, #4
     movs	r2, #255
@@ -414,7 +414,7 @@ F_08007A08:
     lsr	r2, r2, #16
     lsr	r3, r3, #16
     movs	r1, #7
-    bl	DrawDialogueText
+    bl	QueueActionParams3
     movs	r0, #0
     movs	r1, #0
     bl	F_08021A78
@@ -444,7 +444,7 @@ F_08007A08:
     ldr	r3, =0x00000801
     movs	r0, #93
     movs	r2, #0
-    bl	DrawDialogueText
+    bl	QueueActionParams3
 .L_skip_8:
     ldr	r2, =Duelist
     ldr	r1, =0x00005634

@@ -1,0 +1,26 @@
+#include "global.h"
+#include "strings/system_string.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+#include "structs/EffectContext.h"
+#include "structs/PromptState.h"
+
+void QueueActionParam(u16 action, u16 param);
+s32 EffectHeartOfTheUnderdog(struct CardEffectArgs *args) {
+    if (!args->negated)
+        if (args->event == DRAW_PHASE && args->sub_event == 6) {
+            switch (EffectContext.handler_step) {
+                case EFFECT_HANDLER_STEP_START:
+                    AskYesOrNoQuestion(str_will_you_draw_again);
+                    return EFFECT_HANDLER_STEP_127;
+                case EFFECT_HANDLER_STEP_127:
+                    if (PromptState.answer) {
+                        F_0801AAA4(args->player, args->unk_4);
+                        if (EffectContext.chain_length > 1u) DrawCards(args->player, 1);
+                        else DUEL_FIELD->select.unk_24_15 = 1;
+                    }
+                    break;
+            }
+        }
+    return 0;
+}

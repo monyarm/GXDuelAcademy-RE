@@ -1,0 +1,18 @@
+#include "global.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+#include "structs/EffectContext.h"
+
+s32 EffectKryuel(struct CardEffectArgs *args) {
+    if (!args->negated) {
+        switch (EffectContext.handler_step) {
+            case EFFECT_HANDLER_STEP_START:
+                SetTargetSelectRequest(args->player, 21, 0, 0);
+                return EFFECT_HANDLER_STEP_127;
+            case EFFECT_HANDLER_STEP_127:
+                if (DUEL_FIELD->select.unk_46) DestroyCard(args->player, args->targets[0], args->location);
+                return EFFECT_HANDLER_STEP_126;
+        }
+    }
+    return 0;
+}

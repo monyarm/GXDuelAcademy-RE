@@ -5,9 +5,9 @@
 s32 EffectGrayWing(struct CardEffectArgs *args) {
     s32 action;
     if (args->player) {
-        action = ACTION_PLAYER_1 | ACTION_TAKE_CONTROL;
+        action = ACTION_PLAYER_1 | ACTION_SET_CARD_FLAG;
     } else {
-        action = ACTION_TAKE_CONTROL;
+        action = ACTION_SET_CARD_FLAG;
     }
     QueueActionParams(action, args->location, 14);
     return 0;

@@ -138,7 +138,7 @@ EffectBlindDestruction:
     ldr	r3, =0x0000FFFF
     movs	r0, #91
     add	r2, r3, #0
-    bl	DrawDialogueText
+    bl	QueueActionParams3
 .L_skip_2:
     movs	r0, #0
     add	sp, #4

@@ -777,7 +777,7 @@ F_080674DC:
     orr	r3, r1
     mov	r0, r9
     mov	r1, r8
-    bl	DrawDialogueText
+    bl	QueueActionParams3
     ldr	r1, =UnkRam_02020C20
     ldrb	r0, [r1, #11]
     add	r0, #1

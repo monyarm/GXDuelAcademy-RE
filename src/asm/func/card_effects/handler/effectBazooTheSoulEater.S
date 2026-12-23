@@ -156,7 +156,7 @@ EffectBazooTheSoulEater:
     lsr	r1, r2, #24
     add	r2, r1, #0
     movs	r3, #13
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
     add	r4, #1
 .L_skip_11:
     ldr	r0, =CardListParams

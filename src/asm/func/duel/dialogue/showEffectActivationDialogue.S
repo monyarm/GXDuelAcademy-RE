@@ -217,7 +217,7 @@ ShowEffectActivationDialogue:
     lsr	r2, r2, #16
     lsr	r3, r3, #16
     ldr	r0, [sp, #0]
-    bl	DrawDialogueText
+    bl	QueueActionParams3
 .L_skip_2:
     add	sp, #4
     pop	{r3, r4, r5}

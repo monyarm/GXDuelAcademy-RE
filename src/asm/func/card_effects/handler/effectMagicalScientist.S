@@ -172,7 +172,7 @@ EffectMagicalScientist:
     lsl	r2, r2, #13
     lsr	r2, r2, #24
     movs	r3, #4
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
     movs	r0, #125
     b	.L_skip_10
     .ltorg

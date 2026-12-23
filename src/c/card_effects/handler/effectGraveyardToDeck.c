@@ -1,0 +1,19 @@
+#include "global.h"
+#include "card_ids.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/Duelist.h"
+
+s32 EffectGraveyardToDeck(struct CardEffectArgs *args) {
+    s32 i;
+    if (!args->negated && args->target_count == 2) {
+        CleanupCardActions();
+        for (i = 0; i <= 1; i++) {
+            if ((LOCATION_CARD(args->targets[i]).zone & 0x7F) == ZONE_GRAVEYARD)
+                SendCardToGraveyard(args->targets[i], CARD_DESTINATION_DECK, args->location);
+        }
+        ProcessCardActions();
+        QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
+    }
+    return 0;
+}

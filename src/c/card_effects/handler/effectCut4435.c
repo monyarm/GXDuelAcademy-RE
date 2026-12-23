@@ -1,0 +1,22 @@
+#include "global.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+#include "structs/EffectContext.h"
+
+s32 EffectCut4435(struct CardEffectArgs *args) {
+    if (!args->negated) {
+        switch (EffectContext.handler_step) {
+            case EFFECT_HANDLER_STEP_START:
+                QueueActionParams(PLAYER_ACTION(args->player, ACTION_CLEAR_CARD_FLAG), args->location,
+                                  CARD_FLAG_ONCE_PER_TURN_EFFECT);
+                SetTargetSelectRequest(args->player, 21, 0, 0);
+                return EFFECT_HANDLER_STEP_127;
+            case EFFECT_HANDLER_STEP_127:
+                QueueLinkCardOrZone(args->player, LOCATION_CARD(args->location).card, args->location,
+                                    (u8)DUEL_FIELD->select.unk_46 << 8 | 4);
+                return EFFECT_HANDLER_STEP_10;
+        }
+    }
+    return 0;
+}

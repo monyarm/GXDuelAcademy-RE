@@ -1,0 +1,27 @@
+#include "global.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/Duelist.h"
+#include "structs/EffectContext.h"
+
+u16 EffectSlateWarrior(struct CardEffectArgs *args, u32 target);
+s32 EffectCut5044(struct CardEffectArgs *args, u32 target) {
+    switch (args->sub_event) {
+        case 3:
+            if (!args->negated) {
+                switch (EffectContext.handler_step) {
+                    case EFFECT_HANDLER_STEP_START:
+                        if (Duelist[args->player].hand_count) F_08026A3C(args->player, 1, 0, 0);
+                        return EFFECT_HANDLER_STEP_127;
+                    case EFFECT_HANDLER_STEP_127:
+                        if (Duelist[OPPONENT(args->player)].hand_count)
+                            F_08026A3C(OPPONENT(args->player), 1, 0, 1);
+                        return EFFECT_HANDLER_STEP_126;
+                }
+            }
+            return 0;
+        case 4:
+            return EffectSlateWarrior(args, target);
+    }
+    return 0;
+}

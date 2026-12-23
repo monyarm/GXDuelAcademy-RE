@@ -41,7 +41,7 @@ EffectTakeControl:
     lsr	r1, r1, #24
     ldrb	r2, [r4, #9]
     movs	r3, #4
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
     ldr	r3, =card_number_to_id
     ldrh	r4, [r4, #0]
     lsl	r4, r4, #23

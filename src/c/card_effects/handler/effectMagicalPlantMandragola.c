@@ -1,0 +1,17 @@
+#include "global.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+
+s32 EffectMagicalPlantMandragola(struct CardEffectArgs *args) {
+    s32 player, i;
+    if (!args->negated) {
+        for (player = 0; player <= 1; player++) {
+            for (i = 0; i <= 9; i++) {
+                u32 location = DUEL_FIELD->select.field[player][i];
+                if (location != LOCATION_NONE && CallCanTarget(args, location)) F_08019670(location);
+            }
+        }
+    }
+    return 0;
+}

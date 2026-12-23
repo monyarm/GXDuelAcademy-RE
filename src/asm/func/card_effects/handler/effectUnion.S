@@ -133,7 +133,7 @@ EffectUnion:
     ldrb	r2, [r5, #9]
     add	r0, r3, #0
     movs	r3, #1
-    bl	DrawDialogueText
+    bl	QueueActionParams3
     add	r0, r4, #0
     ldrb	r1, [r5, #0]
     and	r0, r1

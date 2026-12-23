@@ -280,13 +280,13 @@ RunAction:
     .word .L_case_104
     .word .L_case_105
 .L_case:
-    bl	F_0801E748
+    bl	ActionRefreshSelectedCard
     b	.L_skip_2
 .L_case_2:
     bl	F_0801E8E4
     b	.L_skip_2
 .L_case_3:
-    bl	F_0801E66C
+    bl	ActionRefreshCardStats
     b	.L_skip_2
 .L_case_4:
     bl	F_0801E964
@@ -366,7 +366,7 @@ RunAction:
     bl	F_0801F164
     b	.L_skip_2
 .L_case_35:
-    bl	F_0801F1F4
+    bl	ActionBlockMonsterZone
     b	.L_skip_2
 .L_case_38:
     bl	F_0801CFCC
@@ -468,58 +468,58 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_59:
-    bl	ActionTakeControl
+    bl	ActionSetCardFlag
     movs	r4, #1
     b	.L_skip_2
 .L_case_60:
-    bl	F_0801BA28
+    bl	ActionClearCardFlag
     movs	r4, #1
     b	.L_skip_2
 .L_case_61:
-    bl	F_0801BA5C
+    bl	ActionSetEffectValue
     movs	r4, #1
     b	.L_skip_2
 .L_case_62:
-    bl	F_0801BAA4
+    bl	ActionSetEffectValueBytes
     movs	r4, #1
     b	.L_skip_2
 .L_case_63:
-    bl	F_0801BAF4
+    bl	ActionSetTurnCounter
     movs	r4, #1
     b	.L_skip_2
 .L_case_64:
-    bl	F_0801BB3C
+    bl	ActionIncrementTurnCounter
     movs	r4, #1
     b	.L_skip_2
 .L_case_65:
-    bl	F_0801BB88
+    bl	ActionDecrementTurnCounter
     movs	r4, #1
     b	.L_skip_2
 .L_case_66:
-    bl	F_0801BBD4
+    bl	ActionResetTurnCounter
     movs	r4, #1
     b	.L_skip_2
 .L_case_67:
-    bl	F_0801BD6C
+    bl	ActionSetSpellCounters
     movs	r4, #1
     b	.L_skip_2
 .L_case_68:
-    bl	F_0801BC1C
+    bl	ActionAddSpellCounter
     movs	r4, #1
     b	.L_skip_2
 .L_case_69:
-    bl	F_0801BCCC
+    bl	ActionRemoveSpellCounters
     movs	r4, #1
     b	.L_skip_2
 .L_case_70:
-    bl	F_0801BD24
+    bl	ActionClearSpellCounters
     movs	r4, #1
     b	.L_skip_2
 .L_case_71:
     bl	F_0801CD44
     b	.L_skip_2
 .L_case_72:
-    bl	F_0801C4C8
+    bl	ActionLinkEquip
     movs	r4, #1
     b	.L_skip_2
 .L_case_73:
@@ -527,15 +527,15 @@ RunAction:
     movs	r4, #1
     b	.L_skip_2
 .L_case_74:
-    bl	F_0801C534
+    bl	ActionLinkCard
     movs	r4, #1
     b	.L_skip_2
 .L_case_75:
-    bl	F_0801C560
+    bl	ActionLinkCardOrZone
     movs	r4, #1
     b	.L_skip_2
 .L_case_76:
-    bl	F_0801C58C
+    bl	ActionUnlinkCard
     movs	r4, #1
     b	.L_skip_2
 .L_case_77:
@@ -554,7 +554,7 @@ RunAction:
     bl	NegateChainLink
     b	.L_skip_2
 .L_case_81:
-    bl	F_0801C8BC
+    bl	ActionSetLifetime
     b	.L_skip_2
 .L_case_82:
     bl	F_0801C92C

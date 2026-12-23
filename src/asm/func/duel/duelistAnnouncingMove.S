@@ -50,7 +50,7 @@ DuelistAnnouncingMove:
     lsl	r2, r3, #16
     lsr	r2, r2, #16
     lsr	r3, r3, #16
-    bl	DrawDialogueText
+    bl	QueueActionParams3
     pop	{r3, r4}
     mov	r8, r3
     mov	r9, r4

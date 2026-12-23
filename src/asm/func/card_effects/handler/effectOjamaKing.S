@@ -76,7 +76,7 @@ EffectOjamaKing:
     ldrb	r2, [r6, #0]
     add	r0, r3, #0
     movs	r3, #3
-    bl	DrawDialogueText
+    bl	QueueActionParams3
 .L_skip_2:
     add	r7, #1
     ldrb	r1, [r5, #8]

@@ -420,7 +420,7 @@ EffectFusionFromGraveyard:
     add	r0, r5, r3
     ldrb	r3, [r0, #0]
     add	r0, r4, #0
-    bl	DrawDialogueText
+    bl	QueueActionParams3
 .L_step99_not_uforoid:
     movs	r0, #1
     ldrb	r6, [r6, #0]

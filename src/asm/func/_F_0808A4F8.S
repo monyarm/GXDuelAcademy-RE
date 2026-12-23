@@ -9,7 +9,7 @@ F_0808A4F8:
     movs	r0, #1
     bl	F_08089794
     ldr	r2, =Duelist
-    ldr	r0, =Duelist_unk_2AEA_0
+    ldr	r0, =Duelist_blocked_monster_zones
     add	r1, r2, r0
     movs	r0, #224
     ldrb	r1, [r1, #0]
@@ -61,7 +61,7 @@ F_0808A4F8:
     bl	F_080E03B8
     add	r7, #14
     ldr	r5, =Duelist
-    ldr	r2, =Duelist_unk_2AEA_0
+    ldr	r2, =Duelist_blocked_monster_zones
     add	r1, r5, r2
     movs	r0, #224
     ldrb	r1, [r1, #0]
@@ -757,7 +757,7 @@ F_0808A4F8:
     add	r7, #16
 .L_skip_26:
     ldr	r1, =Duelist
-    ldr	r2, =Duelist_unk_2AEA_0
+    ldr	r2, =Duelist_blocked_monster_zones
     add	r1, r1, r2
     movs	r0, #224
     ldrb	r1, [r1, #0]
@@ -830,7 +830,7 @@ F_0808A4F8:
     movs	r0, #202
     mov	r8, r0
     ldr	r0, =Duelist
-    ldr	r1, =Duelist_unk_2AEA_0
+    ldr	r1, =Duelist_blocked_monster_zones
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #5
@@ -894,7 +894,7 @@ F_0808A4F8:
 .L_skip_36:
     ldr	r2, =0x00002007
     ldr	r4, =Duelist
-    ldr	r0, =Duelist_unk_2AEA_0
+    ldr	r0, =Duelist_blocked_monster_zones
     add	r4, r4, r0
     ldrb	r1, [r4, #0]
     lsr	r3, r1, #5
@@ -910,7 +910,7 @@ F_0808A4F8:
     add	r7, #16
 .L_skip_32:
     ldr	r1, =Duelist
-    ldr	r2, =DUELIST_SIZE + Duelist_unk_2AEA_0
+    ldr	r2, =DUELIST_SIZE + Duelist_blocked_monster_zones
     add	r1, r1, r2
     movs	r0, #224
     ldrb	r1, [r1, #0]
@@ -983,7 +983,7 @@ F_0808A4F8:
     movs	r0, #202
     mov	r8, r0
     ldr	r0, =Duelist
-    ldr	r1, =DUELIST_SIZE + Duelist_unk_2AEA_0
+    ldr	r1, =DUELIST_SIZE + Duelist_blocked_monster_zones
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
     lsr	r0, r0, #5
@@ -1047,7 +1047,7 @@ F_0808A4F8:
 .L_skip_42:
     ldr	r2, =0x00002007
     ldr	r4, =Duelist
-    ldr	r0, =DUELIST_SIZE + Duelist_unk_2AEA_0
+    ldr	r0, =DUELIST_SIZE + Duelist_blocked_monster_zones
     add	r4, r4, r0
     ldrb	r1, [r4, #0]
     lsr	r3, r1, #5

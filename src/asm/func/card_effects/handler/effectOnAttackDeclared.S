@@ -192,7 +192,7 @@ EffectOnAttackDeclared:
     lsr	r1, r5, #24
     mov	r2, r9
     movs	r3, #4
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
     add	r0, r4, #0
     ldrb	r1, [r6, #0]
     and	r0, r1

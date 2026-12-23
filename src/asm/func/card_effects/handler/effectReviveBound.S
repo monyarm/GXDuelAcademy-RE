@@ -331,7 +331,7 @@ EffectReviveBound:
     ldrb	r2, [r6, #9]
     add	r0, r4, #0
     movs	r3, #3
-    bl	DrawDialogueText
+    bl	QueueActionParams3
 .L_skip_2:
     movs	r0, #0
 .L_skip_20:

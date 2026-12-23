@@ -1,0 +1,20 @@
+#include "global.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/DuelField.h"
+#include "structs/EffectContext.h"
+
+u16 EffectDestroyTarget(struct CardEffectArgs *args, u32 target);
+s32 EffectCoinTossDestroy(struct CardEffectArgs *args, u32 target) {
+    if (!args->negated) {
+        switch (EffectContext.handler_step) {
+            case EFFECT_HANDLER_STEP_START:
+                F_08018850(args->location);
+                SetTargetSelectRequest(args->player, 22, 0, 0);
+                return EFFECT_HANDLER_STEP_127;
+            case EFFECT_HANDLER_STEP_127:
+                if (DUEL_FIELD->select.unk_46 > 1) return EffectDestroyTarget(args, target);
+                return EFFECT_HANDLER_STEP_126;
+        }
+    }
+    return 0;
+}

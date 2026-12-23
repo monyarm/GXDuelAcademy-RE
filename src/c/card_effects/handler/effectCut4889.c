@@ -1,0 +1,18 @@
+#include "global.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
+
+s32 EffectCut4889(struct CardEffectArgs *args) {
+    if (!args->negated) {
+        switch (EffectContext.handler_step) {
+            case EFFECT_HANDLER_STEP_START:
+                if (F_08010FA4(OPPONENT(args->player), LOCATION_NONE, 3, args->location)) return 0;
+                F_08026B74(OPPONENT(args->player), LOCATION_NONE, 3, args->location);
+                return EFFECT_HANDLER_STEP_127;
+            case EFFECT_HANDLER_STEP_127:
+                return EFFECT_HANDLER_STEP_120;
+        }
+    }
+    return 0;
+}

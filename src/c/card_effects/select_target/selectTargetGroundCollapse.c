@@ -25,12 +25,12 @@ s32 SelectTargetGroundCollapse(struct CardEffectArgs *args) {
                 u8 zone = LOCATION_SLOT(at);
                 s32 slot = (at >> 8) & 0x7F;
                 if (zone == 0 && DUEL_FIELD->select.field[player][slot] == LOCATION_NONE &&
-                    !((Duelist[player].unk_2AEA_0 >> slot) & 1)) {
+                    !((Duelist[player].blocked_monster_zones >> slot) & 1)) {
                     u16 side;
                     PlaySfx(1);
                     side = (player & 1) << 7;
                     AddEffectTarget(args, side | (slot & 0x7F));
-                    QueueActionParam(args->player ? ACTION_PLAYER_1 | 7 : 7, (u8)side | (slot << 8));
+                    QueueActionParam(PLAYER_ACTION(args->player, 7), (u8)side | (slot << 8));
                     EffectContext.select_target_step++;
                 } else {
                     PlaySfx(3);
@@ -48,13 +48,13 @@ s32 SelectTargetGroundCollapse(struct CardEffectArgs *args) {
                 u8 zone = LOCATION_SLOT(at);
                 s32 slot = (at >> 8) & 0x7F;
                 if (zone == 0 && DUEL_FIELD->select.field[player][slot] == LOCATION_NONE &&
-                    !((Duelist[player].unk_2AEA_0 >> slot) & 1)) {
+                    !((Duelist[player].blocked_monster_zones >> slot) & 1)) {
                     u16 side = (player & 1) << 7;
                     u32 location = side | (slot & 0x7F);
                     if (args->targets[0] != location) {
                         PlaySfx(1);
                         AddEffectTarget(args, location);
-                        QueueActionParam(args->player ? ACTION_PLAYER_1 | 7 : 7, (u8)side | (slot << 8));
+                        QueueActionParam(PLAYER_ACTION(args->player, 7), (u8)side | (slot << 8));
                         return 1;
                     }
                 }

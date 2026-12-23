@@ -276,7 +276,7 @@ F_08068C8C:
     add	r0, r7, #0
     movs	r3, #12
 .L_skip_19:
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
     movs	r0, #1
     cmp	r7, #0
     beq	.L_skip_20
@@ -687,7 +687,7 @@ F_08068C8C:
     add	r2, r1, #0
     add	r0, r4, #0
     movs	r3, #11
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
     movs	r0, #1
     cmp	r7, #1
     beq	.L_skip_50
@@ -730,7 +730,7 @@ F_08068C8C:
     add	r2, r1, #0
     add	r0, r4, #0
     movs	r3, #12
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
     movs	r0, #1
     cmp	r7, #1
     beq	.L_skip_52

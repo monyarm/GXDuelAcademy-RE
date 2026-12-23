@@ -1,0 +1,17 @@
+#include "global.h"
+#include "card_ids.h"
+#include "game/card.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/Duelist.h"
+
+s32 EffectBindMonster(struct CardEffectArgs *args) {
+    if (args->event == STANDBY_PHASE && args->sub_event == 6) {
+        if (card_number_to_id[LOCATION_CARD(args->location).card] == CARD_NIGHTMARE_WHEEL)
+            InflictDamage(OPPONENT(args->player), 500);
+    } else if (args->target_count == 1 && CallCanTarget(args, args->targets[0])) {
+        QueueActionParams3(PLAYER_ACTION(args->player, ACTION_LINK_CARD), args->location, args->targets[0],
+                           3);
+    }
+    return 0;
+}

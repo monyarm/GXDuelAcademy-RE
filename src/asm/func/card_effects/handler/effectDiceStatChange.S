@@ -121,7 +121,7 @@ EffectDiceStatChange:
     add	r2, r4, #0
     mov	r7, r9
     orr	r3, r7
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
     movs	r0, #1
     ldrb	r1, [r5, #0]
     and	r0, r1

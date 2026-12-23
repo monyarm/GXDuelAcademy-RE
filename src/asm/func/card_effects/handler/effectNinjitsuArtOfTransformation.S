@@ -149,7 +149,7 @@ EffectNinjitsuArtOfTransformation:
     lsr	r2, r2, #24
     add	r0, r3, #0
     movs	r3, #3
-    bl	DrawDialogueText
+    bl	QueueActionParams3
     movs	r0, #10
     b	.L_return
     .ltorg

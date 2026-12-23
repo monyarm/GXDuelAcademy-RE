@@ -184,7 +184,7 @@ F_0807A93C:
     add	r1, r5, #0
     add	r2, r6, #0
     mov	r3, ip
-    bl	DrawDialogueText
+    bl	QueueActionParams3
 .L_skip_15:
     ldr	r1, =UnkRam_0200A220
     ldr	r0, [r1, #0]

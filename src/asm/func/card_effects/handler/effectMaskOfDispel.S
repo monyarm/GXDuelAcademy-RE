@@ -91,7 +91,7 @@ EffectMaskOfDispel:
     lsr	r1, r1, #24
     ldrb	r2, [r4, #9]
     movs	r3, #3
-    bl	DrawDialogueText
+    bl	QueueActionParams3
     b	.L_skip
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

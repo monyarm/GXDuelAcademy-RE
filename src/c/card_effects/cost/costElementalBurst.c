@@ -34,7 +34,7 @@ s32 CostElementalBurst(struct CardEffectArgs *args) {
             i = 0;
         next:
             SendCardToGraveyard(DuelState.chosen[i].location,
-                                args->player << 15 | CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD,
+                                CARD_MOVE_BY(args->player) | CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD,
                                 args->location);
             if (++i < 4) goto next;
             ProcessCardActions();

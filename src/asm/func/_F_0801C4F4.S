@@ -12,12 +12,12 @@ F_0801C4F4:
     beq	.L_skip
     add	r0, r1, #0
     movs	r1, #2
-    bl	F_0800E918
+    bl	LinkCard
     b	.L_skip_2
     .ltorg
 .L_skip:
     add	r0, r2, #0
-    bl	F_0800EAC4
+    bl	UnlinkCard
 .L_skip_2:
     ldr	r1, =UnkRam_020214E0
     movs	r0, #145

@@ -21,6 +21,6 @@ void F_0807A33C(s32 a0, s32 a1) {
     v0 = (struct Elem1 *)((s32 *)p0[a0].field_0)[4];
     if (v0 != 0) {
         if (a1 < (s32)F_0807A084(a0))
-            DrawDialogueText(v0[a1].field_0, v0[a1].field_2, v0[a1].field_4, v0[a1].field_6);
+            QueueActionParams3(v0[a1].field_0, v0[a1].field_2, v0[a1].field_4, v0[a1].field_6);
     }
 }

@@ -124,7 +124,7 @@ F_080705A0:
     add	r0, r2, #0
     add	r2, r4, #0
     movs	r3, #3
-    bl	DrawDialogueText
+    bl	QueueActionParams3
     movs	r0, #1
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool

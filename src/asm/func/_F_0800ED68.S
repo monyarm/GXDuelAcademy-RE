@@ -8,7 +8,7 @@ F_0800ED68:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r8, r0
-    bl	F_0800EAC4
+    bl	UnlinkCard
     ldr	r4, =Duelist
     movs	r1, #127
     mov	r0, r8

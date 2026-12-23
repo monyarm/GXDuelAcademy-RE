@@ -77,7 +77,7 @@ EffectCut5040:
     lsr	r2, r2, #16
     orr	r2, r4
     movs	r3, #4
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
 .L_skip:
     movs	r0, #0
     pop	{r4, r5, r6, r7}

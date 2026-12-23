@@ -464,7 +464,7 @@ EffectFusionSummon:
     ldrb	r2, [r0, #0]
     ldrb	r3, [r0, #1]
     add	r0, r4, #0
-    bl	DrawDialogueText
+    bl	QueueActionParams3
 .L_skip_18:
     movs	r0, #99
     b	.L_skip_6

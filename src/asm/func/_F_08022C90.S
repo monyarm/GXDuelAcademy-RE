@@ -32,7 +32,7 @@ F_08022C90:
     ldrh	r2, [r0, #6]
     ldrh	r3, [r0, #8]
     movs	r0, #27
-    bl	DrawDialogueText
+    bl	QueueActionParams3
     movs	r0, #28
     movs	r1, #0
     bl	QueueActionParam

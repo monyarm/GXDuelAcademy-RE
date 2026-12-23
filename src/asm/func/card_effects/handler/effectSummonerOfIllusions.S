@@ -180,7 +180,7 @@ EffectSummonerOfIllusions:
     lsl	r2, r2, #13
     lsr	r2, r2, #24
     movs	r3, #4
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
     movs	r0, #120
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

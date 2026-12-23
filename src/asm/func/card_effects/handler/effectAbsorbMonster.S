@@ -163,7 +163,7 @@ EffectAbsorbMonster:
     lsl	r2, r3, #23
     lsr	r2, r2, #24
     movs	r3, #6
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
     add	r0, r5, #0
     ldrb	r1, [r4, #0]
     and	r0, r1

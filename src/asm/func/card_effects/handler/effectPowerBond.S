@@ -67,7 +67,7 @@ EffectPowerBond:
     mov	r3, r8
     ldrb	r2, [r3, #0]
     movs	r3, #15
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
     ldr	r5, =Duelist
     ldrb	r0, [r7, #0]
     lsl	r1, r0, #31

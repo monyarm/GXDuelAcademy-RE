@@ -363,7 +363,7 @@ F_0807A564:
     ldrh	r1, [r4, #2]
     ldrh	r2, [r4, #4]
     ldrh	r3, [r4, #6]
-    bl	DrawDialogueText
+    bl	QueueActionParams3
     add	r4, #8
     ldr	r6, [sp, #24]
     sub	r6, #1

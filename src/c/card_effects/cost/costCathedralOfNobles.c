@@ -22,10 +22,10 @@ s32 CostCathedralOfNobles(struct CardEffectArgs *args) {
             (u16)CanTributeCard(location, 3, args->location)) {
             CleanupCardActions();
             SendCardToGraveyard(location,
-                                args->player << 15 | CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD,
+                                CARD_MOVE_BY(args->player) | CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD,
                                 args->location);
             SendCardToGraveyard(args->location,
-                                args->player << 15 | CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD,
+                                CARD_MOVE_BY(args->player) | CARD_MOVE_TRIBUTED | CARD_DESTINATION_GRAVEYARD,
                                 args->location);
             ProcessCardActions();
             return 1;

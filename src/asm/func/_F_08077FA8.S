@@ -442,7 +442,7 @@ F_08077FA8:
     lsr	r3, r3, #16
     movs	r0, #91
     add	r1, r6, #0
-    bl	DrawDialogueText
+    bl	QueueActionParams3
     ldr	r7, =card_stats
     ldr	r3, =Duelist
     movs	r1, #127

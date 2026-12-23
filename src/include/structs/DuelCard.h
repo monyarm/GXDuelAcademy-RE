@@ -62,15 +62,16 @@ struct DuelCard
     u32 zone_index:8;
     u32 face_up:1;
     u32 defense_position:1;
-    u32 unk_C_30:2;
-    u8 unk_10_0:2; /* written with unk_C_30 as one 4-bit counter (_F_0801C8BC; EffectDestroyAtEndPhase) */
+    /* turns left until the card is destroyed (0: no limit); action 81 sets it, EffectDestroyAtEndPhase starts
+       it at 5. It crosses into the next word: packed for the modern gcc that writes the offsets */
+    u32 lifetime:4 __attribute__((packed));
     u8 unk_10_2:3; /* _F_0801C92C writes, _F_0801D7DC / CanMonsterAttack read */
     u8 unk_10_5:3;
     u8 unk_11[3];
     u16 effect_value; /* per-card effect memory: Homunculus's chosen attribute, 0xFFFF for Copycat (_F_0800FA38) */
     u8 turn_counter; /* turns on the field */
     u8 spell_counters;
-    u8 link_target; /* card-location byte this card is linked to, 0xFF none (_F_0800EAC4) */
+    u8 link_target; /* card-location byte this card is linked to, 0xFF none (UnlinkCard) */
     u8 link_kind;   /* 1..15, the kind of that link (some readers mask it with 15) */
     u8 linked_by_count:4;
     u8 unk_1A_4:4;

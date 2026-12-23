@@ -57,8 +57,8 @@ struct Duelist
     u16 unk_2AA8_0:7;
     u16 unk_2AA8_7:7;
     u16 unk_2AA8_14:2;
-    u8 unk_2AAA[0x40]; /* indexed, entries tested at bit 7: card-location bytes */
-    u8 unk_2AEA_0:5;
+    u8 unk_2AAA[0x40];          /* indexed, entries tested at bit 7: card-location bytes */
+    u8 blocked_monster_zones:5; /* a bit per zone (Ground Collapse, Ojama King), set by action 35 */
     u8 unk_2AEA_5:3;
     u8 unk_2AEB_0:1;
     u8 unk_2AEB_1:1;

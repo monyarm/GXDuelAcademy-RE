@@ -52,7 +52,7 @@ EffectCut5009:
     ldrb	r2, [r5, #10]
     add	r0, r4, #0
     movs	r3, #9
-    bl	F_0801A5BC
+    bl	QueueLinkCardOrZone
 .L_skip:
     movs	r0, #0
     pop	{r3}

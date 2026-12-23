@@ -3,6 +3,10 @@
 
 /* the other duelist (players are 0 and 1) */
 #define OPPONENT(player) (1 - (player))
+/* the same as an exclusive or, in u16: the few functions that compute it that way */
+static inline u16 OtherPlayer(u16 player) {
+    return player ^ 1;
+}
 
 /* no card location (a location is player << 7 | index into Duelist.cards) */
 #define LOCATION_NONE             255
@@ -39,6 +43,9 @@ enum CardMoveFlag
     CARD_MOVE_TRIBUTED = 0x80,  /* TributeCard */
     CARD_MOVE_DESTROYED = 0x40, /* a destruction: DestroyCard and effects that destroy then move */
 };
+
+/* the top bit of the same flags: the player who moves the card */
+#define CARD_MOVE_BY(player) ((player) << 15)
 
 /* the zones of a duelist's field and piles (DuelCard.zone); the field zones are slot ranges
    of TargetSelect: monsters 0..4, Spell/Trap 5..9, field 10 */
@@ -97,11 +104,15 @@ enum PickMask
 
 /* an action queue id (QueueAction / QueueActionParam / QueueActionParams, run by RunAction);
    ACTION_PLAYER_1 tags it with player 1. Ids not listed here are not traced yet. */
-#define ACTION_PLAYER_1 0x8000
+#define ACTION_PLAYER_1               0x8000
+#define PLAYER_ACTION(player, action) ((player) ? ACTION_PLAYER_1 | (action) : (action))
 enum Action
 {
-    ACTION_REFRESH_SELECTED_CARD = 1, /* F_0801E748: refresh the selected card's stats and screen record */
-    ACTION_UNK_3 = 3,                 /* F_0801E66C: selected-card display refresh with screen state 1 */
+    ACTION_REFRESH_SELECTED_CARD =
+        1, /* ActionRefreshSelectedCard: refresh the selected card's stats and screen record */
+    ACTION_REFRESH_CARD_STATS =
+        3, /* ActionRefreshCardStats: the same with screen effect 1 (action 1 plays effect 2) */
+    ACTION_BLOCK_MONSTER_ZONE = 35, /* parameters: the zone (player in bit 7), 1 to block or 0 to free it */
     ACTION_SHUFFLE_DECK = 36,
     ACTION_DRAW = 37,
     ACTION_GAIN_LP = 41,
@@ -115,20 +126,41 @@ enum Action
     ACTION_UNK_52 = 52,      /* F_0801DF60: writes bits 7..9 of Duelist+0x2AA4 */
     ACTION_CARD_EFFECT = 54, /* apply a card's lasting effect: the card is the parameter (ActionCardEffect) */
     ACTION_CHANGE_POSITION = 57,
-    ACTION_UNK_58 = 58, /* F_0801C320: updates the selected card's display state */
-    ACTION_TAKE_CONTROL = 59,
-    ACTION_INCREMENT_TURN_COUNTER = 64, /* F_0801BB3C: DuelCard.turn_counter++ for the selected card */
-    ACTION_DECREMENT_TURN_COUNTER = 65, /* F_0801BB88: DuelCard.turn_counter-- for the selected card */
+    ACTION_UNK_58 = 58,        /* F_0801C320: updates the selected card's display state */
+    ACTION_SET_CARD_FLAG = 59, /* parameters: the card, enum CardFlag */
+    ACTION_CLEAR_CARD_FLAG = 60,
+    ACTION_SET_EFFECT_VALUE = 61,       /* DuelCard.effect_value */
+    ACTION_SET_EFFECT_VALUE_BYTES = 62, /* the same from its low and its high byte */
+    ACTION_SET_TURN_COUNTER = 63,       /* DuelCard.turn_counter */
+    ACTION_INCREMENT_TURN_COUNTER =
+        64, /* ActionIncrementTurnCounter: DuelCard.turn_counter++ for the selected card */
+    ACTION_DECREMENT_TURN_COUNTER =
+        65, /* ActionDecrementTurnCounter: DuelCard.turn_counter-- for the selected card */
+    ACTION_RESET_TURN_COUNTER = 66,
+    ACTION_SET_SPELL_COUNTERS = 67,
+    ACTION_ADD_SPELL_COUNTER = 68, /* up to the card's own limit */
+    ACTION_REMOVE_SPELL_COUNTERS = 69,
+    ACTION_CLEAR_SPELL_COUNTERS = 70,
+    /* links between cards (DuelCard.link_target, linked_by); parameters: card, linked card, kind */
+    ACTION_LINK_EQUIP = 72, /* kind 1 */
+    ACTION_LINK_CARD = 74,
+    ACTION_LINK_CARD_OR_ZONE = 75, /* the "linked card" of Ground Collapse and Ojama King is a blocked zone */
+    ACTION_UNLINK_CARD = 76,
     ACTION_NEGATE = 80,
-    ACTION_UNK_84 = 84, /* F_0801EB6C: duel screen sequence 6 with the parameter */
-    ACTION_UNK_85 = 85, /* F_0801EBBC: duel screen sequence 6 with 0x10000 | parameter */
-    ACTION_UNK_86 = 86, /* F_0801EC14: duel screen sequence 6 with 0x70000 | parameter */
-    ACTION_UNK_87 = 87, /* F_0801EC6C: duel screen sequence 6 with 0x80000 | parameter */
-    ACTION_UNK_88 = 88, /* F_0801ECC4: duel screen sequence 6 with 0x50000 | parameter */
-    ACTION_UNK_89 = 89, /* F_0801ED1C: duel screen sequence 6 with 0x90000 | parameter */
-    ACTION_UNK_90 = 90, /* F_0801ED74: duel screen sequence 6 with 0x30000 | parameter */
+    ACTION_SET_LIFETIME = 81, /* DuelCard.lifetime */
+    ACTION_UNK_82 = 82,       /* writes DuelCard.unk_10_2 */
+    ACTION_UNK_84 = 84,       /* F_0801EB6C: duel screen sequence 6 with the parameter */
+    ACTION_UNK_85 = 85,       /* F_0801EBBC: duel screen sequence 6 with 0x10000 | parameter */
+    ACTION_UNK_86 = 86,       /* F_0801EC14: duel screen sequence 6 with 0x70000 | parameter */
+    ACTION_UNK_87 = 87,       /* F_0801EC6C: duel screen sequence 6 with 0x80000 | parameter */
+    ACTION_UNK_88 = 88,       /* F_0801ECC4: duel screen sequence 6 with 0x50000 | parameter */
+    ACTION_UNK_89 = 89,       /* F_0801ED1C: duel screen sequence 6 with 0x90000 | parameter */
+    ACTION_UNK_90 = 90,       /* F_0801ED74: duel screen sequence 6 with 0x30000 | parameter */
     ACTION_END_BATTLE = 100,
 };
+
+/* the action queue takes halfwords */
+void QueueActionParam(u16 action, u16 param);
 
 /* count predicates: macros, not static inline, because old_agbcc does not fold an inline
    function's 0/1 return into the caller's branch (it materializes the predicate, adding
