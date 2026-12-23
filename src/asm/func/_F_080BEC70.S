@@ -52,7 +52,7 @@ F_080BEC70:
     ldr	r0, [r0, #24]
     mov	r1, sp
     movs	r2, #0
-    bl	F_080DCA50
+    bl	FormatDate
     b	.L_skip_4
     .ltorg
 .L_skip_3:

@@ -38,7 +38,9 @@ struct Unk1DC
     u8 unk_16[2];
     u32 unk_18;
     u16 unk_1C;
-    u8 unk_1E[0x2E];
+    u8 unk_1E[4];
+    u16 choice; /* 0 .. choice_count - 1 */
+    u8 unk_24[0x28];
     u16 unk_4C;
     u16 unk_4E;
     u16 unk_50;
@@ -46,9 +48,11 @@ struct Unk1DC
     u16 unk_54;
     u16 unk_56;
     u8 unk_58[0x208];
-    u16 unk_260;
-    u8 unk_262[0x222];
-    void *unk_484[4][4]; /* unk_260 rows in use */
+    u16 choice_count;
+    u8 unk_262[0x1A];
+    s16 choice_cards[4]; /* when the choices are cards */
+    u8 unk_284[0x200];
+    struct ObjWindowPiece *choice_sprites[4][4];
     u16 unk_4C4;
     u16 unk_4C6;
     u16 unk_4C8;
@@ -57,7 +61,7 @@ struct Unk1DC
     u16 unk_4CE;
     u16 unk_4D0;
     u16 unk_4D2;
-    void *unk_4D4[2];
+    struct ObjWindowPiece *arrows[2];
     u8 unk_4DC[0x24];
     void *unk_500[7];
     struct ObjWindowPiece *unk_51C[4]; /* unk_52C of them in use */

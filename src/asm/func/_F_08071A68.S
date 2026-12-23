@@ -41,7 +41,7 @@ F_08071A68:
 .L_loop_2:
     ldr	r1, [r6, #0]
     add	r0, r4, #0
-    bl	F_080719C4
+    bl	FindBestAttack
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3

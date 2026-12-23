@@ -28,7 +28,7 @@ F_08084758:
     movs	r0, #0
     movs	r1, #16
     movs	r2, #1
-    bl	F_080DC594
+    bl	DrawPicture
     add	r2, r0, #0
     add	r2, #1
     lsl	r2, r2, #16
@@ -37,7 +37,7 @@ F_08084758:
     lsl	r0, r0, #3
     ldr	r3, =scene_explosion
     movs	r1, #32
-    bl	F_080DC594
+    bl	DrawPicture
     ldr	r0, =PLTT + 0x40
     ldrh	r0, [r0, #0]
     ldr	r1, =destiny_board_palette_steps

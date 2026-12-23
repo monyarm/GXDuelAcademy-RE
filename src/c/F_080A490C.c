@@ -10,6 +10,6 @@ void F_080A490C(void) {
     u32 pieces = F_080A8194(0, 0, 5 | (5 << 16), 0, 0x2000);
     u32 i, j;
 
-    for (i = 0; i < screen->unk_260; i++)
-        for (j = 0; j < pieces; j++) F_080A8164(screen->unk_484[i][j]);
+    for (i = 0; i < screen->choice_count; i++)
+        for (j = 0; j < pieces; j++) F_080A8164(screen->choice_sprites[i][j]);
 }

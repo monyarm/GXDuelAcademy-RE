@@ -43,7 +43,7 @@ F_080C05E0:
     b	.L_skip_2
 .L_case_3:
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_18DE_0
+    ldr	r1, =CardListScreen_unk_18DE
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -56,7 +56,7 @@ F_080C05E0:
     .ltorg
 .L_case_6:
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_18DE_0
+    ldr	r1, =CardListScreen_unk_18DE
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1

@@ -65,7 +65,7 @@ F_080C2E00:
     add	r0, #1
     add	r1, sp, #8
     movs	r2, #1
-    bl	F_080DCA50
+    bl	FormatDate
     b	.L_skip_2
     .ltorg
 .L_skip:

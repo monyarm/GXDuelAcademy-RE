@@ -14,7 +14,7 @@ enum Dorm
 struct SaveCharacter
 {
     u8 unk_0_0:1; /* set and cleared together with met by the met / unmet events */
-    u8 unk_0_1:1;
+    u8 mail_unlocked:1;
     u8 met:1;
     u8 unk_0_3:5;
     u8 unk_1[3];

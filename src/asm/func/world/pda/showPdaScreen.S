@@ -36,7 +36,7 @@ ShowPdaScreen:
     ldr	r0, [r0, #0]
     add	r1, sp, #8
     movs	r2, #1
-    bl	F_080DCA50
+    bl	FormatDate
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

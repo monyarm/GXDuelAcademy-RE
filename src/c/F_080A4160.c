@@ -12,5 +12,5 @@ void F_080A4160(void) {
 
     REG_DISPCNT &= ~DISPCNT_BG2;
     CallsFastClearMemory(map, 0x800);
-    for (i = 0; i < 2; i++) F_080A8164(screen->unk_4D4[i]);
+    for (i = 0; i < 2; i++) F_080A8164(screen->arrows[i]);
 }

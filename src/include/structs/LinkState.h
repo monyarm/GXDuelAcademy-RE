@@ -58,8 +58,8 @@ struct LinkState
     u32 unk_41C;
     u8 unk_420[8];
     u32 unk_428;
-    u32 unk_42C_0:2;
-    u32 unk_42C_2:1;
+    u8 unk_42C_0:2;
+    u8 unk_42C_2:1;
     u32 unk_42C_3:29;
     u8 unk_430[2];
     u16 unk_432_0:1;

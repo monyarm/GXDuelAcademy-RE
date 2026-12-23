@@ -51,7 +51,7 @@ F_08002E18:
     ldr	r3, =scene_card_info_monster_card_frame
     movs	r1, #80
     movs	r2, #202
-    bl	F_080DC594
+    bl	DrawPicture
     ldr	r4, =PLTT + 0xA0
     add	r0, r5, #0
     bl	F_080DD7C4
@@ -107,7 +107,7 @@ F_08002E18:
     ldr	r3, =scene_card_info_spell_trap_card_frame
     movs	r1, #80
     movs	r2, #202
-    bl	F_080DC594
+    bl	DrawPicture
     ldr	r4, =PLTT + 0xA0
     add	r0, r5, #0
 .L_skip_9:
@@ -132,7 +132,7 @@ F_08002E18:
     ldr	r3, =scene_card_info_spell_trap_card_frame
     movs	r1, #80
     movs	r2, #202
-    bl	F_080DC594
+    bl	DrawPicture
     ldr	r4, =PLTT + 0xA0
     add	r0, r5, #0
     bl	F_080DD7C4

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/NewDay.h"
 
-u16 F_080E63BC(struct NewDay *day);
+u16 AddSaveDay(struct NewDay *day);
 u32 F_080CF4D8(u8 (*list)[2], u16 index);
 s32 Mod(s32, s32);
 s32 Random(void);
@@ -21,7 +21,7 @@ u32 F_080CF57C(u8 (*days)[2], u32 count, struct NewDay *event, u32 period) {
         pick = &found[Mod(Random() & 0xFFFF, found_count)];
         ((u16 *)event)[0] = days[*pick][0] + 64;
         event->period = period;
-        if (F_080E63BC(event) == 1) goto take;
+        if (AddSaveDay(event) == 1) goto take;
     }
     return count;
 take:

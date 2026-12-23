@@ -3,5 +3,5 @@
 extern u32 related_cards_other;
 
 s32 F_080B5C64(u16 a0) {
-    return F_080B5B64(&related_cards_other, 121, a0);
+    return FindRelatedCards(&related_cards_other, 121, a0);
 }

@@ -9,7 +9,7 @@ DuelUiWithCardDisplay:
     movs	r5, #0
     movs	r6, #0
     ldr	r2, =CardListScreen
-    ldr	r0, =CardListScreen_unk_18DE_0
+    ldr	r0, =CardListScreen_unk_18DE
     add	r1, r2, r0
     movs	r0, #240
     ldrh	r1, [r1, #0]
@@ -119,7 +119,7 @@ DuelUiWithCardDisplay:
     bhi	.L_skip_7
     b	.L_return
 .L_skip_7:
-    ldr	r3, =CardListScreen_unk_18DE_0
+    ldr	r3, =CardListScreen_unk_18DE
     add	r1, r5, r3
     ldr	r0, =0x0000FF0F
     ldrh	r4, [r1, #0]

@@ -413,7 +413,7 @@ F_080CC45C:
     and	r0, r1
     str	r0, [r6, #4]
     add	r0, r6, #0
-    bl	F_080E63BC
+    bl	AddSaveDay
 .L_skip_7:
     movs	r7, #1
 .L_case_5:

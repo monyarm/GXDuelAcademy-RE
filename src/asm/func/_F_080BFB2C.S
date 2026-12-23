@@ -209,7 +209,7 @@ F_080BFB2C:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_5:
-    ldr	r1, =CardListScreen_unk_18DE_0
+    ldr	r1, =CardListScreen_unk_18DE
     add	r0, r6, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -272,7 +272,7 @@ F_080BFB2C:
     bl	F_080B3150
     movs	r0, #0
     bl	F_080C1508
-    bl	F_080BFA24
+    bl	ClampTrunkScroll
     movs	r2, #1
     mov	sl, r2
 .L_skip_8:
@@ -325,7 +325,7 @@ F_080BFB2C:
 .L_skip_13:
     movs	r0, #0
     bl	F_080C1508
-    bl	F_080BFA24
+    bl	ClampTrunkScroll
     movs	r1, #1
     mov	sl, r1
 .L_skip_11:

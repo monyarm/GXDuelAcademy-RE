@@ -73,7 +73,7 @@ F_080CE838:
     orr	r0, r1
     str	r0, [r4, #4]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     add	r5, #1
     cmp	r5, #12
     bls	.L_skip
@@ -171,7 +171,7 @@ F_080CE838:
     mov	r1, sp
     strh	r0, [r1, #0]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r0, #71
     bl	SetFlag
 .L_skip_2:
@@ -195,7 +195,7 @@ F_080CE838:
     mov	r1, sp
     strh	r0, [r1, #0]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r0, #72
     bl	SetFlag
 .L_skip_3:
@@ -219,7 +219,7 @@ F_080CE838:
     mov	r1, sp
     strh	r0, [r1, #0]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r0, #73
     bl	SetFlag
 .L_skip_4:
@@ -243,7 +243,7 @@ F_080CE838:
     mov	r1, sp
     strh	r0, [r1, #0]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r0, #74
     bl	SetFlag
 .L_skip_5:
@@ -267,7 +267,7 @@ F_080CE838:
     mov	r1, sp
     strh	r0, [r1, #0]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r0, #75
     bl	SetFlag
 .L_skip_6:
@@ -292,7 +292,7 @@ F_080CE838:
     mov	r1, sp
     strh	r0, [r1, #0]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r0, #76
     bl	SetFlag
 .L_skip_7:
@@ -317,7 +317,7 @@ F_080CE838:
     mov	r1, sp
     strh	r0, [r1, #0]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r0, #77
     bl	SetFlag
 .L_skip_8:
@@ -342,7 +342,7 @@ F_080CE838:
     mov	r1, sp
     strh	r0, [r1, #0]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r0, #78
     bl	SetFlag
 .L_skip_9:
@@ -408,7 +408,7 @@ F_080CE838:
     add	r0, #64
     strh	r0, [r4, #0]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     add	r7, #1
 .L_skip_10:
     add	r0, r7, #0
@@ -507,7 +507,7 @@ F_080CE838:
     and	r0, r3
     strb	r0, [r1, #6]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r0, #50
     bl	SetFlag
     movs	r4, #1
@@ -578,7 +578,7 @@ F_080CE838:
     and	r0, r6
     strb	r0, [r1, #6]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r0, #51
     bl	SetFlag
     movs	r7, #1
@@ -649,7 +649,7 @@ F_080CE838:
     and	r0, r2
     strb	r0, [r1, #6]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r0, #52
     bl	SetFlag
     movs	r3, #1
@@ -730,7 +730,7 @@ F_080CE838:
     and	r0, r7
     strb	r0, [r2, #6]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r0, #54
     bl	SetFlag
     movs	r0, #1
@@ -806,7 +806,7 @@ F_080CE838:
     and	r0, r7
     strb	r0, [r1, #6]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r0, #55
     bl	SetFlag
     movs	r0, #1
@@ -897,7 +897,7 @@ F_080CE838:
     and	r0, r2
     strh	r0, [r1, #4]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r5, #15
     ldr	r6, =WeekDay
 .L_loop_4:
@@ -978,7 +978,7 @@ F_080CE838:
     and	r0, r1
     strh	r0, [r2, #4]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r5, #3
     mov	r4, sp
     movs	r2, #1
@@ -1071,7 +1071,7 @@ F_080CE838:
     and	r0, r2
     strh	r0, [r4, #4]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     b	.L_loop_7
     .ltorg
 .L_skip_25:
@@ -1164,7 +1164,7 @@ F_080CE838:
     orr	r0, r1
     strh	r0, [r4, #6]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     ldr	r3, =WeekDay
     ldr	r0, [r3, #0]
     sub	r0, r6, r0
@@ -1218,7 +1218,7 @@ F_080CE838:
     orr	r0, r1
     strh	r0, [r4, #6]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     ldrb	r1, [r4, #2]
     movs	r0, #4
     neg	r0, r0
@@ -1248,7 +1248,7 @@ F_080CE838:
     orr	r0, r1
     strh	r0, [r4, #6]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     ldrb	r1, [r4, #2]
     movs	r0, #4
     neg	r0, r0
@@ -1278,7 +1278,7 @@ F_080CE838:
     orr	r0, r1
     strh	r0, [r4, #6]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     cmp	r7, #0
     bne	.L_skip_28
     cmp	r5, #10
@@ -1336,7 +1336,7 @@ F_080CE838:
     orr	r0, r1
     strh	r0, [r4, #6]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
 .L_skip_28:
     ldr	r5, [sp, #16]
     cmp	r5, #8

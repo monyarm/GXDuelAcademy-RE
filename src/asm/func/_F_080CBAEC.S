@@ -39,7 +39,7 @@ F_080CBAEC:
     str	r1, [r3, #4]
     add	r1, sp, #4
     movs	r2, #1
-    bl	F_080DCA50
+    bl	FormatDate
     add	r0, sp, #4
     bl	GetTextWidth
     add	r4, r0, #0

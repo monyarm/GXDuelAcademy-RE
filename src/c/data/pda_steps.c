@@ -14,7 +14,7 @@ u16 F_080C59F8(void);
 u16 RunPdaRecordPage(void);
 u16 F_080C5DB0(void);
 u16 F_080C7FD4(void);
-u16 F_080C8014(void);
+u16 RunTradeCardPage(void);
 u16 F_080C8120(void);
 u16 F_080C84A0(void);
 u16 F_080C86AC(void);
@@ -57,7 +57,7 @@ const u16 D_097F3520[] = {2, 1, 0, 0};
 
 /* RunCardTrade */
 const StepFunc card_trade_steps[] = {
-    F_080C7FD4, F_080C8014, F_080C8120, F_080C84A0, F_080C86AC, NULL,
+    F_080C7FD4, RunTradeCardPage, F_080C8120, F_080C84A0, F_080C86AC, NULL,
 };
 
 /* RunTimedDuelSelect */

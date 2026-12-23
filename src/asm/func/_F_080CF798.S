@@ -75,7 +75,7 @@ F_080CF798:
     ldr	r2, =0x0001FFFF
     and	r1, r2
     str	r1, [r0, #4]
-    bl	F_080E63BC
+    bl	AddSaveDay
 .L_skip:
     add	r0, sp, #4
     bl	F_080CF460
@@ -630,7 +630,7 @@ F_080CF798:
     orr	r0, r1
     strh	r0, [r4, #6]
     add	r0, r4, #0
-    bl	F_080E63BC
+    bl	AddSaveDay
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -704,7 +704,7 @@ F_080CF798:
     cmp	r5, #1
     bne	.L_skip_17
     add	r0, r3, #0
-    bl	F_080E63BC
+    bl	AddSaveDay
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -1149,7 +1149,7 @@ F_080CF798:
     orr	r0, r1
     strh	r0, [r4, #6]
     add	r0, r4, #0
-    bl	F_080E63BC
+    bl	AddSaveDay
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -1226,7 +1226,7 @@ F_080CF798:
     cmp	r5, #1
     bne	.L_skip_62
     add	r0, r3, #0
-    bl	F_080E63BC
+    bl	AddSaveDay
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1
@@ -2854,7 +2854,7 @@ F_080CF798:
     and	r1, r3
     orr	r1, r2
     strb	r1, [r0, #2]
-    bl	F_080E63BC
+    bl	AddSaveDay
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

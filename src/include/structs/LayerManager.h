@@ -32,7 +32,12 @@ struct NpcSlide
 {
     s16 x;
     s16 y;
-    u8 unk_4[12];
+    s16 from_x;
+    s16 from_y;
+    s16 to_x;
+    s16 to_y;
+    s16 frames_left;
+    s16 frames;
     u32 unk_10_0:1;
     u32 moving:1;
     u32 unk_10_2:1;

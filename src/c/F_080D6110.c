@@ -3,7 +3,7 @@
 
 u16 F_080D5EE0(void);
 u16 F_080D5DF8(void);
-void F_080D6010(void);
+void ShowPasswordCard(void);
 void F_080D638C(void);
 void DrawPasswordScreen(void);
 
@@ -11,7 +11,7 @@ s32 F_080D6110(void) {
     u16 done;
 
     if (PASSWORD_SCREEN->unk_10_4) {
-        F_080D6010();
+        ShowPasswordCard();
         return 0;
     }
     if (PASSWORD_SCREEN->unk_10_5) done = F_080D5EE0();

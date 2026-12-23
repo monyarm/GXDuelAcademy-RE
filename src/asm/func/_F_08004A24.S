@@ -178,7 +178,7 @@ F_08004A24:
     .word 0x0000022A
 .endif
 .L_case_4:
-    bl	F_0800BF64
+    bl	ShowDuelSettingPrompt
     cmp	r0, #0
     bne	.L_skip_6
 .ifdef REGION_JP

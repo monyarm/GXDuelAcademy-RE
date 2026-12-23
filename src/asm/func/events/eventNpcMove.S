@@ -131,7 +131,7 @@ EventNpcMove:
     cmp	r0, r7
     bne	.L_skip_6
     add	r0, r4, #0
-    bl	F_0809BE78
+    bl	SlideRoomNpc
     lsl	r0, r0, #16
     lsr	r6, r0, #16
 .L_skip_6:

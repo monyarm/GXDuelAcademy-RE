@@ -6,7 +6,7 @@
 extern const char *const calendar_month_short_table[];
 extern const char *const calendar_weekday_short_table[];
 u32 DaysToYearMonthDay(u16 days, u32 *year, u32 *month, u32 *day);
-void F_080DCA50(u16 days, char *out, u16 weekday);
+void FormatDate(u16 days, char *out, u16 weekday);
 void ReplaceIntegerInTemplate(char *out, const char *template, s32 value);
 void StrCat(char *out, const char *text);
 
@@ -17,7 +17,7 @@ void PdaFormatTime(u16 days, char *out, u16 weekday) {
 
     DaysToYearMonthDay(days, &year, &month, &day);
     if (IS_JAPANESE_ROM()) {
-        F_080DCA50(days, out, weekday);
+        FormatDate(days, out, weekday);
         return;
     }
     ReplaceIntegerInTemplate(out, str_6_d_7, day);

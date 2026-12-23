@@ -16,7 +16,7 @@ void ClearSprites(void *sprites);
 void BgResetOffsets(void);
 void FadeScreenToBlack(void);
 void ShuffleEndingCards(u8 *out);
-void F_080DA438(u32 bg_tile, u32 a1, u32 a2, const void *scene, u32 a4);
+void DrawPictureOnScreen(u32 bg_tile, u32 a1, u32 a2, const void *scene, u32 a4);
 void PlayMusic(u32 song);
 
 /* loads the ending's turning card */
@@ -37,7 +37,7 @@ s32 LoadEndingCard(void) {
     LoadDataInWordChuncks(&PLTT, ui_system_debug_font_pal, 32);
     REG_DISPCNT = DISPCNT_BG0 | DISPCNT_BG3;
     ShuffleEndingCards(EndingScreen.order);
-    F_080DA438(71, 16, 1, scene_card_rotation_hero_signal[0], 0x1E00);
+    DrawPictureOnScreen(71, 16, 1, scene_card_rotation_hero_signal[0], 0x1E00);
     LoadDataInWordChuncks(&OBJ_PLTT, sprites_winged_kuriboh_pal, 64);
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x400, sprites_winged_kuriboh, 16, 16);
     LoadTiles2D((u8 *)&OBJ_VRAM + 0x600, sprites_winged_kuriboh + 0x2000, 16, 16);

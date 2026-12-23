@@ -48,7 +48,7 @@ F_080CF620:
     orr	r0, r2
     strb	r0, [r3, #2]
     add	r0, r3, #0
-    bl	F_080E63BC
+    bl	AddSaveDay
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

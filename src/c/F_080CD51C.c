@@ -2,7 +2,7 @@
 #include "structs/NewDay.h"
 #include "structs/SaveData.h"
 
-u16 F_080E63BC(struct NewDay *day);
+u16 AddSaveDay(struct NewDay *day);
 
 /* writes a duel with a character on a day into the calendar */
 u16 F_080CD51C(u32 day, u32 period, u32 character, u32 a3) {
@@ -16,5 +16,5 @@ u16 F_080CD51C(u32 day, u32 period, u32 character, u32 a3) {
     new_day.kind = 3;
     new_day.unk_6_1 = 0x1F1;
     new_day.unk_4_4 = 0;
-    return F_080E63BC(&new_day);
+    return AddSaveDay(&new_day);
 }

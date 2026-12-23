@@ -161,7 +161,7 @@ F_080B1DE8:
     movs	r1, #1
     bl	F_080B148C
     ldr	r0, =CardListScreen
-    ldr	r1, =CardListScreen_unk_18DE_0
+    ldr	r1, =CardListScreen_unk_18DE
     add	r0, r0, r1
     movs	r1, #0
     strh	r1, [r0, #0]

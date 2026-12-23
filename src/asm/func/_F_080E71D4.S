@@ -37,11 +37,11 @@ F_080E71D4:
     ldr	r2, =NextScreen
     ldr	r3, =ScreenWork + 0x10
     movs	r1, #0
-    bl	F_08003B5C
+    bl	OpenCardDetailScreen
     b	.L_skip_8
     .ltorg
 .L_skip:
-    bl	F_08003BDC
+    bl	RunCardDetailScreen
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_8

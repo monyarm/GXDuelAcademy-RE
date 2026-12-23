@@ -1,7 +1,7 @@
 #ifndef CARD_DETAIL_SCREEN_H
 #define CARD_DETAIL_SCREEN_H
 
-/* the screen that shows one card with its text (F_08003B5C sets it up) */
+/* the screen that shows one card with its text (OpenCardDetailScreen sets it up) */
 struct CardDetailScreen
 {
     u8 unk_0_0:1;
@@ -9,14 +9,15 @@ struct CardDetailScreen
     u8 unk_0_2:1; /* the duel timer is shown too */
     u32 card:14;
     u32 unk_0_17:15;
-    u8 unk_4[2];
-    u16 unk_6;
-    u32 unk_8;
+    u16 step;
+    u16 frames_left; /* until it closes by itself; 0 for only by a key */
+    u16 saved_dispcnt;
+    u8 unk_A[2];
     s32 atk;
     s32 def;
     s32 unk_14;
     s32 unk_18;
-    s32 unk_1C;
+    s32 text_scroll;
     s32 text_height;
     void *unk_24;
     void *text_canvas;

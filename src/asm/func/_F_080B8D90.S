@@ -55,7 +55,7 @@ F_080B8D90:
     add	r0, #2
     strh	r3, [r0, #0]
     ldr	r3, =CardListScreen
-    ldr	r0, =CardListScreen_unk_18DE_0
+    ldr	r0, =CardListScreen_unk_18DE
     add	r2, r3, r0
     ldr	r0, =0x0000FF0F
     ldrh	r1, [r2, #0]

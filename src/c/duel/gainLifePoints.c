@@ -1,0 +1,39 @@
+#include "global.h"
+#include "structs/Duelist.h"
+#include "card_ids.h"
+#include "game/action.h"
+#include "game/duel.h"
+#include "structs/DuelField.h"
+#include "structs/Unk19EE0.h"
+
+s32 CountCardInZones(u16 card, s32 exclude, u16 players, s32 zones, s32 states, s32 a5);
+s32 FindCardInZones(s32, s32, u32, s32, s32, s32, u8 *);
+void F_0801AAA4(u32 player, u32 location);
+void InflictDamage(s32 player, s32 amount);
+
+#define FIRE_PRINCESS_DAMAGE 500
+
+/* gives the player Life Points; each of their Fire Princesses then takes 500 from the opponent */
+void GainLifePoints(s32 player, u32 amount) {
+    u8 from;
+    u32 card;
+    u32 players;
+    s32 count, i;
+
+    from = 255;
+    card = CARD_FIRE_PRINCESS;
+    players = (u16)(1 << player);
+    CountCardInZones(card, 255, (u16)players, 1, 14, 0);
+    if (amount == 0) return;
+    QueueActionParams(player ? 0x8029 : 41, (u16)amount, amount >> 16);
+    count = FindCardInZones(card, 255, (u16)players, 1, 14, 0, &from);
+    if (count > 0 && from != 255) {
+        F_0801AAA4(player, from);
+        for (i = 0; i < count; i++) InflictDamage(OPPONENT(player), FIRE_PRINCESS_DAMAGE);
+        if (Duelist[OPPONENT(player)].life_points <= (u32)count * FIRE_PRINCESS_DAMAGE) {
+            UnkRam_02019EE0.phase_step = 9;
+            DUEL_FIELD->select.unk_24_15 = 0;
+            DUEL_FIELD->select.unk_24_23 = 0;
+        }
+    }
+}

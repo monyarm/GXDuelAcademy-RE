@@ -1,0 +1,62 @@
+#include "global.h"
+#include "audio_ids.h"
+#include "structs/CardTrade.h"
+#include "structs/SaveData.h"
+#include "structs/SysState.h"
+#include "game/save.h"
+#include "game/gfx.h"
+
+void F_080C6EF8(void);
+s32 FadeOut(u32 speed);
+s32 F_080B0314(s32 a);
+s32 F_080B07A4(void);
+u16 F_080ABAB0(void);
+
+/* the page where the card to trade is chosen; returns 1 to leave it */
+s32 RunTradeCardPage(void) {
+    switch (CardTrade.substep) {
+        case 0:
+            F_080C6EF8();
+            if (SysState.keys_pressed & (KEY_UP | KEY_DOWN)) {
+                if (CardTrade.card) {
+                    CardTrade.choice = ~CardTrade.choice;
+                    PlaySfx(0);
+                } else {
+                    PlaySfx(3);
+                }
+            } else if (SysState.keys_pressed & KEY_B) {
+                CardTrade.step = 3;
+                PlaySfx(2);
+                return 1;
+            } else if (SysState.keys_pressed & KEY_A) {
+                switch (CardTrade.choice) {
+                    case 0:
+                        PlaySfx(1);
+                        CardTrade.substep++;
+                        break;
+                    case 1:
+                        if (CardTrade.card) {
+                            PlaySfx(1);
+                            return 1;
+                        }
+                        break;
+                }
+            }
+            return 0;
+        case 1:
+            F_080C6EF8();
+            if (FadeOut(SAVE_ANIMATION_SPEED + 1)) CardTrade.substep++;
+            return 0;
+        case 2:
+            if (F_080B0314(0)) CardTrade.substep++;
+            return 0;
+        case 3:
+            if (F_080B07A4()) {
+                if (F_080ABAB0()) CardTrade.card = F_080ABAB0();
+                CardTrade.step = 0;
+                CardTrade.substep = 0;
+            }
+            return 0;
+    }
+    return 1;
+}

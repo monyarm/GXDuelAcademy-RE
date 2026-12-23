@@ -155,7 +155,7 @@ F_080A760C:
 .L_skip_9:
     bl	F_080A44FC
 .L_skip_11:
-    bl	F_080A4398
+    bl	MoveExamPageArrows
     b	.L_skip_4
 .L_skip_8:
     cmp	r1, #48

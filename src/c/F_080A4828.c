@@ -13,16 +13,16 @@ u32 F_080A4828(void) {
     u32 pieces = F_080A8194(0, 0, 0x50005, 0, 0x2000);
     u32 i, j;
 
-    for (i = 0; i < screen->unk_260; i++) {
-        s32 x = Div(240 - screen->unk_260 * 40, screen->unk_260 + 1);
+    for (i = 0; i < screen->choice_count; i++) {
+        s32 x = Div(240 - screen->choice_count * 40, screen->choice_count + 1);
 
         x += i * (x + 40);
         x -= Div((x - 100) * screen->unk_8, 10);
-        F_080A8310(screen->unk_484[i], pieces, (u16)x | 90 << 16);
+        F_080A8310(screen->choice_sprites[i], pieces, (u16)x | 90 << 16);
     }
     screen->unk_8++;
     if (screen->unk_8 > 10) {
-        for (j = 0; j < pieces; j++) ((struct ObjWindowPiece *)screen->unk_484[i][j])->flags |= 0x200;
+        for (j = 0; j < pieces; j++) ((struct ObjWindowPiece *)screen->choice_sprites[i][j])->flags |= 0x200;
         done = 1;
     }
     return done;

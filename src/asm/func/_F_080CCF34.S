@@ -335,7 +335,7 @@ F_080CCF34:
     and	r0, r1
     str	r0, [sp, #4]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     bl	UpdateHeadChecksum
     add	sp, #8
     pop	{r3, r4, r5}

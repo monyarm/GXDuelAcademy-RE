@@ -11,6 +11,6 @@ void F_08003588(const void *text) {
     InitTextCanvasWrap(16, 62, 1, 2);
     DrawText(2, 2, TEXT_WHITE, text);
     CardDetailScreen.text_height = TextState.bottom + 2;
-    CardDetailScreen.unk_1C = 0;
+    CardDetailScreen.text_scroll = 0;
     CopyTextToBg((u8 *)&OBJ_VRAM + 0x40, 8);
 }

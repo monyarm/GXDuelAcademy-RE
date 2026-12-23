@@ -94,7 +94,7 @@ F_080CF698:
     orr	r0, r1
     strb	r0, [r3, #2]
     mov	r0, r9
-    bl	F_080E63BC
+    bl	AddSaveDay
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

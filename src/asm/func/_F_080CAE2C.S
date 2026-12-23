@@ -278,7 +278,7 @@ F_080CAE2C:
     orr	r1, r0
     str	r1, [sp, #4]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     ldrb	r1, [r4, #2]
     movs	r3, #4
     neg	r3, r3
@@ -312,7 +312,7 @@ F_080CAE2C:
     mov	r0, sp
     str	r2, [sp, #12]
     str	r3, [sp, #16]
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r1, #66
     mov	r0, sp
     strh	r1, [r0, #0]
@@ -355,7 +355,7 @@ F_080CAE2C:
     orr	r5, r0
     strh	r5, [r4, #6]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
 .L_skip_3:
     ldr	r0, [sp, #8]
     cmp	r0, #0

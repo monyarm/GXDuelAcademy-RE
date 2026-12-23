@@ -143,7 +143,7 @@ F_080CD2A4:
     cmp	r0, #3
     beq	.L_skip_4
     add	r0, r4, #0
-    bl	F_080E63BC
+    bl	AddSaveDay
 .L_skip_4:
     movs	r0, #147
     bl	ClearFlag

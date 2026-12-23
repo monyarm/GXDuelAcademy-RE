@@ -1,0 +1,50 @@
+#include "global.h"
+#include "game/action.h"
+#include "game/duel.h"
+#include "structs/DuelField.h"
+#include "structs/PromptState.h"
+#include "strings/system_string.h"
+
+u32 Random(void);
+void AskMultiple(const char *question, const char *a, const char *b, const char *c);
+void AskYesOrNoQuestion(const char *text);
+s32 F_0806A9D0(s32 player);
+void QueueActionParams(u32 action, u32 a, u32 b);
+
+/* a called coin toss: TargetSelect.unk_46 gets whether the player was right */
+s32 CallCoinToss(s32 player) {
+    char text[128];
+
+    switch (DUEL_FIELD->select.unk_44) {
+        case 0:
+            if (player) PromptState.answer = Random() & 1;
+            else AskMultiple(str_select_heads_or_tails, str_heads, str_tails, NULL);
+            DUEL_FIELD->select.unk_44++;
+            return 0;
+        case 1: {
+            u16 toss = Random() & 1;
+            u16 call = 1 - PromptState.answer;
+
+            QueueActionParams(player ? 0x8009 : 9, toss, call);
+            if (toss == call) DUEL_FIELD->select.unk_46 = 1;
+            else DUEL_FIELD->select.unk_46 = 0;
+            DUEL_FIELD->select.unk_44++;
+            return 0;
+        }
+        case 2:
+            if (F_0806A9D0(player) > 4) {
+                if (player) *(vu16 *)&DUEL_FIELD->select.unk_46; /* read and dropped */
+                else AskYesOrNoQuestion(str_redo_coin_toss);
+                DUEL_FIELD->select.unk_44++;
+                return 0;
+            }
+            break;
+        case 3:
+            if (PromptState.answer) {
+                DUEL_FIELD->select.unk_44 = 0;
+                return 0;
+            }
+            break;
+    }
+    return 1;
+}

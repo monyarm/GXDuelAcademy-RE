@@ -340,7 +340,7 @@ ScreenRouterDispatch:
 .L_pool_28:
     .word 0xFFFFFC03
 .L_case_5:
-    bl	F_0800BF64
+    bl	ShowDuelSettingPrompt
     cmp	r0, #0
     bne	.L_skip_16
     b	.L_loop_2

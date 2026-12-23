@@ -31,7 +31,7 @@ F_080B56F4:
 .L_skip_4:
     b	.L_return
 .L_skip_3:
-    ldr	r1, =CardListScreen_unk_18DE_0
+    ldr	r1, =CardListScreen_unk_18DE
     add	r0, r5, r1
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -86,7 +86,7 @@ F_080B56F4:
     ldr	r2, =UnkRam_0203B0C0
     ldr	r3, =ScreenWork
     movs	r1, #0
-    bl	F_08003B5C
+    bl	OpenCardDetailScreen
     ldr	r0, =0x0000E189
     add	r1, r6, r0
     movs	r0, #120
@@ -106,7 +106,7 @@ F_080B56F4:
     b	.L_return
     .ltorg
 .L_skip:
-    bl	F_08003BDC
+    bl	RunCardDetailScreen
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_return

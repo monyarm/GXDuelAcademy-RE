@@ -25,7 +25,7 @@ F_080D4374:
     .word .L_case_5
 .L_case:
     ldr	r1, =CardListScreen
-    ldr	r2, =CardListScreen_unk_18DE_0
+    ldr	r2, =CardListScreen_unk_18DE
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #1

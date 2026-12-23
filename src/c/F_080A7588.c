@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/SysState.h"
 #include "structs/Unk1DC.h"
-u32 F_080A406C(void);
+u32 SpreadExamChoices(void);
 u32 F_080A3F08(void);
 u32 F_080A4374(void);
 
@@ -14,7 +14,7 @@ u32 F_080A7588(void) {
         case 3:
             switch (screen->unk_53E) {
                 case 0:
-                    if (F_080A406C() == 1) screen->unk_53E++;
+                    if (SpreadExamChoices() == 1) screen->unk_53E++;
                     break;
                 case 1:
                     F_080A3F08();

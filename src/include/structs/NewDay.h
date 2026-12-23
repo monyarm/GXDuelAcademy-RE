@@ -1,7 +1,7 @@
 #ifndef NEW_DAY_H
 #define NEW_DAY_H
 
-/* an event to write into the calendar (F_080E63BC) */
+/* an event to write into the calendar (AddSaveDay) */
 struct NewDay
 {
     u32 day:16;

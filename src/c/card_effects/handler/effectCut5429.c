@@ -4,7 +4,7 @@
 #include "structs/EffectContext.h"
 #include "structs/SysState.h"
 
-u16 F_08003BDC(void);
+u16 RunCardDetailScreen(void);
 s32 EffectCut5429(struct CardEffectArgs *args) {
     s32 i;
     s32 opponent = OPPONENT(args->player);
@@ -25,7 +25,7 @@ s32 EffectCut5429(struct CardEffectArgs *args) {
                 if (F_08009EA0()) return 11;
                 return EFFECT_HANDLER_STEP_10;
             case 11:
-                if (F_08003BDC()) return 12;
+                if (RunCardDetailScreen()) return 12;
                 return 11;
             case 12:
                 if (F_08009E90()) return EFFECT_HANDLER_STEP_127;

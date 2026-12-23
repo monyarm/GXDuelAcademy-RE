@@ -58,8 +58,7 @@ struct CardListScreen
     u16 unk_18DC_4:8;
     s8 unk_18DC_12:1;
     u8 unk_18DC_13:3;
-    u16 unk_18DE_0:4;
-    u16 unk_18DE_4:12;
+    u16 unk_18DE;
     u16 unk_18E0_0:15;
     u16 unk_18E0_15:1;
     u16 unk_18E2_0:15;

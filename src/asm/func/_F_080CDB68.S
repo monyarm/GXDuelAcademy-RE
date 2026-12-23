@@ -115,7 +115,7 @@ F_080CDB68:
     orr	r0, r1
     str	r0, [sp, #4]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
 .L_skip:
     ldr	r0, [sp, #20]
     cmp	r0, #0

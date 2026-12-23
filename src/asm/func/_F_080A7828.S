@@ -154,7 +154,7 @@ F_080A7828:
     orr	r1, r0
     strh	r1, [r4, #22]
     bl	F_080A7BF4
-    bl	F_080A53C0
+    bl	DrawExamPoints
 .L_skip_7:
     ldr	r6, =0x0000053E
     add	r1, r4, r6
@@ -196,7 +196,7 @@ F_080A7828:
 .L_skip_16:
     cmp	r0, #16
     bne	.L_skip_17
-    bl	F_080A4398
+    bl	MoveExamPageArrows
     ldr	r2, =0x00000544
     add	r1, r4, r2
     movs	r0, #4

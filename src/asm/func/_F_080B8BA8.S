@@ -3,7 +3,7 @@
 F_080B8BA8:
     push	{r4, r5, r6, lr}
     ldr	r2, =CardListScreen
-    ldr	r0, =CardListScreen_unk_18DE_0
+    ldr	r0, =CardListScreen_unk_18DE
     add	r1, r2, r0
     movs	r0, #15
     ldrh	r1, [r1, #0]
@@ -149,7 +149,7 @@ F_080B8BA8:
     bls	.L_skip_2
     ldr	r1, =0x000018DE
     add	r0, r5, r1
-    ldr	r1, =0xFFFF & ~CardListScreen_unk_18DE_0_MASK
+    ldr	r1, =0xFFFF & ~0x000F
     ldrh	r3, [r0, #0]
     and	r1, r3
     strh	r1, [r0, #0]
@@ -190,7 +190,7 @@ F_080B8BA8:
     ldr	r1, =0x000018DE
     add	r2, r5, r1
 .L_skip_4:
-    ldr	r0, =0xFFFF & ~CardListScreen_unk_18DE_0_MASK
+    ldr	r0, =0xFFFF & ~0x000F
     ldrh	r1, [r2, #0]
     and	r0, r1
     movs	r1, #1

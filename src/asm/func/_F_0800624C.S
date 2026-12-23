@@ -89,7 +89,7 @@ F_0800624C:
     ldr	r2, =ScreenWork
     ldr	r3, =SpecialWinScreen
     movs	r1, #0
-    bl	F_08003B5C
+    bl	OpenCardDetailScreen
     ldrh	r1, [r5, #30]
     lsl	r0, r1, #19
     lsr	r0, r0, #24
@@ -113,7 +113,7 @@ F_0800624C:
     b	.L_skip_10
     .ltorg
 .L_skip_3:
-    bl	F_08003BDC
+    bl	RunCardDetailScreen
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_11
@@ -809,7 +809,7 @@ F_0800624C:
     b	.L_skip_28
     .ltorg
 .L_case_34:
-    bl	F_0800BF64
+    bl	ShowDuelSettingPrompt
     cmp	r0, #0
     bne	.L_skip_48
     b	.L_F_08006DD2

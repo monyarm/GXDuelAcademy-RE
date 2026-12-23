@@ -8,7 +8,7 @@ struct CardListParams
 {
     u8 unk_0_0:1;
     u16 chosen_count:10; /* cards chosen so far, in DuelState.chosen */
-    u32 required_count:10;
+    u16 required_count:10 __attribute__((packed));
     u32 unk_0_21:11;
     struct CardListEntry *unk_4; /* gets the entries of the list (F_08088850) */
     u32 unk_8_0:12;

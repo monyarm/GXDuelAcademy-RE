@@ -11,7 +11,7 @@ s32 RoomHandlerSlot1(void) {
     F_080A562C();
     F_08001958(0);
     F_080A533C();
-    F_080A53C0(0);
+    DrawExamPoints(0);
     v0[10] = 0;
     v0[9] = 0;
     F_080A556C();

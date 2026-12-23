@@ -17,7 +17,7 @@ CardMenuStateMachine:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =CardListScreen
-    ldr	r2, =CardListScreen_unk_18DE_0
+    ldr	r2, =CardListScreen_unk_18DE
     add	r1, r0, r2
     add	r7, r0, #0
     ldrh	r1, [r1, #0]

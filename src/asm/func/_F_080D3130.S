@@ -210,7 +210,7 @@ F_080D3130:
     .ltorg
 .L_skip_5:
     mov	r5, r8
-    ldr	r7, =CardListScreen_unk_18DE_0
+    ldr	r7, =CardListScreen_unk_18DE
     add	r0, r5, r7
     ldrh	r0, [r0, #0]
     cmp	r0, #1

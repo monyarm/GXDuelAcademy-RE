@@ -171,7 +171,7 @@ F_080C84A0:
     ldr	r2, =UnkRam_0203B0C0
     ldr	r3, =ScreenWork
     movs	r1, #0
-    bl	F_08003B5C
+    bl	OpenCardDetailScreen
     movs	r0, #1
     bl	PlaySfx
     ldrb	r0, [r4, #1]
@@ -196,7 +196,7 @@ F_080C84A0:
     b	.L_skip_5
     .ltorg
 .L_case_4:
-    bl	F_08003BDC
+    bl	RunCardDetailScreen
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_5

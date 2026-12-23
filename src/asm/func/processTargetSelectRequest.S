@@ -162,7 +162,7 @@ ProcessTargetSelectRequest:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #29
     lsr	r0, r0, #31
-    bl	F_0806A9D4
+    bl	CallCoinToss
     b	.L_skip_4
     .ltorg
 .L_case_18:

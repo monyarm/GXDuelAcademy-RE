@@ -23,7 +23,7 @@ F_0809BFB8:
     cmp	r0, #0
     bge	.L_skip_2
     add	r0, r5, #0
-    bl	F_0809BE78
+    bl	SlideRoomNpc
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     cmp	r0, #1

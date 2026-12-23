@@ -22,7 +22,7 @@ F_08087E6C:
     b	.L_skip_2
 .L_skip:
     ldr	r0, =CardListScreen
-    ldr	r2, =CardListScreen_unk_18DE_0
+    ldr	r2, =CardListScreen_unk_18DE
     add	r1, r0, r2
     mov	r8, r0
     ldrh	r1, [r1, #0]
@@ -545,7 +545,7 @@ F_08087E6C:
     lsl	r0, r5, #2
     ldr	r1, =CardListData
     add	r0, r0, r1
-    bl	F_08088F00
+    bl	ToggleCardListChoice
     b	.L_case_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

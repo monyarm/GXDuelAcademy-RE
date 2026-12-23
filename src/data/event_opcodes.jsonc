@@ -80,7 +80,7 @@
     "25": {"name": "if_flag", "params": ["flag", "script"], "note": "goto if the flag is set"},
     "26": {"name": "if_not_flag", "params": ["flag", "script"], "note": "goto if the flag is clear"},
     "27": {"name": "mark_met", "params": ["character"], "note": "after a character introduces themselves: sets bits 0 and 2 of their record at 0x2004CEC + 12 * id"},
-    "30": {"name": "appointment", "params": ["num", "num", "num", "num", "num"], "note": "after \"Come to ... tonight\": sets bit fields (F_080E63BC)"},
+    "30": {"name": "appointment", "params": ["num", "num", "num", "num", "num"], "note": "after \"Come to ... tonight\": sets bit fields (AddSaveDay)"},
     "29": {"name": "unlock_mail", "params": ["character"], "note": "\"You can now send mail to ...\""},
     "31": {"name": "written_exam", "params": ["int", "script", "script"], "note": "EventWrittenExam; follows \"(First, it's the written exam.)\""},
     "32": {"name": "enter_name", "note": "after \"write your name on this document\""},

@@ -14,7 +14,7 @@ extern struct
 } UnkRam_02019DA8;
 
 void F_080BF8FC(void);
-void F_080C1304(s32 x, s32 y, struct CardListEntry *entry);
+void DrawTrunkCardName(s32 x, s32 y, struct CardListEntry *entry);
 void F_080C1A1C(void);
 
 /* prepares the trunk's list */
@@ -22,7 +22,7 @@ s32 InitTrunkList(void) {
     FastClearMemory(&CardListData, sizeof CardListData);
     FastClearMemory(&CardListScreen, sizeof CardListScreen);
     F_080BF8FC();
-    CardListScreen.draw_entry = F_080C1304;
+    CardListScreen.draw_entry = DrawTrunkCardName;
     CardListScreen.vblank_callback = SysState.vblank_callback;
     SysState.vblank_callback = NULL;
     FastClearMemory(&UnkRam_02019DA8, sizeof UnkRam_02019DA8);

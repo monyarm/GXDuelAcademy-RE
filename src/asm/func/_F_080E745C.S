@@ -11,7 +11,7 @@ F_080E745C:
     ldr	r2, =NextScreen
     ldr	r3, =ScreenWork + 0x10
     movs	r1, #0
-    bl	F_08003B5C
+    bl	OpenCardDetailScreen
     movs	r1, #128
     lsl	r1, r1, #19
     movs	r0, #0

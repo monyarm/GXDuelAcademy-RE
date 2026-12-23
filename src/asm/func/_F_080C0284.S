@@ -22,7 +22,7 @@ F_080C0284:
     b	.L_return
 .L_skip_3:
     ldr	r1, =CardListScreen
-    ldr	r2, =CardListScreen_unk_18DE_0
+    ldr	r2, =CardListScreen_unk_18DE
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -62,7 +62,7 @@ F_080C0284:
     ldr	r2, =UnkRam_0203B0C0
     ldr	r3, =ScreenWork
     movs	r1, #0
-    bl	F_08003B5C
+    bl	OpenCardDetailScreen
     movs	r0, #0
     bl	F_080B8B58
     movs	r0, #1
@@ -76,7 +76,7 @@ F_080C0284:
     b	.L_skip_7
     .ltorg
 .L_skip:
-    bl	F_08003BDC
+    bl	RunCardDetailScreen
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_return

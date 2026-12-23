@@ -22,7 +22,7 @@ F_080D3850:
     .hword 0xE096   @ b.n	0x80d39ac
 .L_skip_3:
     ldr	r1, =CardListScreen
-    ldr	r2, =CardListScreen_unk_18DE_0
+    ldr	r2, =CardListScreen_unk_18DE
     add	r0, r1, r2
     ldrh	r0, [r0, #0]
     cmp	r0, #1
@@ -62,7 +62,7 @@ F_080D3850:
     ldr	r2, =ScreenWork + 0x20
     ldr	r3, =UnkRam_0202B540
     movs	r1, #0
-    bl	F_08003B5C
+    bl	OpenCardDetailScreen
     movs	r0, #0
     bl	F_080B8B58
     ldr	r2, =0x000017A5
@@ -76,7 +76,7 @@ F_080D3850:
     .hword 0xE05F   @ b.n	0x80d39ac
     .ltorg
 .L_skip:
-    bl	F_08003BDC
+    bl	RunCardDetailScreen
     lsl	r0, r0, #16
     cmp	r0, #0
     .hword 0xD048   @ beq.n	0x80d39ac

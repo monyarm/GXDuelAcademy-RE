@@ -5,7 +5,7 @@
 #include "structs/SysState.h"
 
 void FastClearMemory(void *dst, s32 size);
-void F_080AD5E4(s32 x, s32 y, struct CardListEntry *entry);
+void DrawListCardName(s32 x, s32 y, struct CardListEntry *entry);
 void F_080B2F24(u32);
 
 void F_080B01AC(void) {
@@ -15,6 +15,6 @@ void F_080B01AC(void) {
     CardListScreen.vblank_callback = SysState.vblank_callback;
     SysState.vblank_callback = NULL;
     CardListScreen.unk_1818_1 = 1;
-    CardListScreen.draw_entry = F_080AD5E4;
+    CardListScreen.draw_entry = DrawListCardName;
     CardListScreen.unk_1814 = F_080B2F24;
 }

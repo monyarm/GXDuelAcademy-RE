@@ -13,7 +13,7 @@ F_080D7E50:
     lsr	r0, r0, #28
     movs	r1, #0
     bl	F_080D9B1C
-    bl	F_080D9C14
+    bl	DrawShopStepSprites
     add	r4, #222
     ldrb	r0, [r4, #0]
     cmp	r0, #14

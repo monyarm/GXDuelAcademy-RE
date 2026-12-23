@@ -7,7 +7,7 @@ extern u32 ui_system_debug_font_pal;
 
 s32 F_080E92D4(void) {
     volatile u16 *v0;
-    F_080E8A30();
+    DrawEraseDataWarning();
     BgResetOffsets();
     REG_BG0CNT = 208 << 5;
     REG_BG3CNT = 40451;

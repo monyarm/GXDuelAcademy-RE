@@ -73,7 +73,7 @@ F_08087BDC:
     orr	r0, r2
     strb	r0, [r1, #0]
     add	r0, r4, #0
-    bl	F_08088F00
+    bl	ToggleCardListChoice
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

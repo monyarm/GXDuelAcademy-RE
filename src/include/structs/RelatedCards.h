@@ -17,7 +17,7 @@ enum RelatedCardsKind
 };
 
 /* A record of the related_cards_* tables, the list behind the card list's "Related Cards" option:
-   sorted by card, binary searched by F_080B5B64. */
+   sorted by card, binary searched by FindRelatedCards. */
 struct RelatedCards
 {
     enum RelatedCardsKind kind:4;

@@ -1,6 +1,6 @@
 .file "eventAppointment.S"
 .thumb
-@ Event opcode 30: stores the appointment record via F_080E63BC.
+@ Event opcode 30: stores the appointment record via AddSaveDay.
 EventAppointment:
     push	{r4, r5, r6, lr}
     mov	r6, sl
@@ -80,7 +80,7 @@ EventAppointment:
     orr	r0, r3
     str	r0, [sp, #4]
     mov	r0, sp
-    bl	F_080E63BC
+    bl	AddSaveDay
     movs	r0, #1
     add	sp, #8
     pop	{r3, r4, r5}

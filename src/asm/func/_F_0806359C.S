@@ -571,7 +571,7 @@ F_0806359C:
     bl	SaveDuelistsForAi
     mov	r0, sp
     ldrb	r1, [r0, #0]
-    bl	F_080719C4
+    bl	FindBestAttack
     bl	RestoreDuelistsForAi
     mov	r0, sp
     ldrb	r1, [r0, #1]

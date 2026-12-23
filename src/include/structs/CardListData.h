@@ -23,7 +23,7 @@ struct CardListHalf
     u8 unk_70BD[1];
     u16 count;
     u32 unk_70C0_0:12;
-    u32 unk_70C0_12:8;
+    u16 unk_70C0_12:8 __attribute__((packed));
     u32 unk_70C0_20:12;
 }; /* size 0x70C4 */
 

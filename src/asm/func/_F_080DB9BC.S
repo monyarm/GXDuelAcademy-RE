@@ -145,7 +145,7 @@ F_080DB9BC:
     str	r0, [sp, #0]
     movs	r0, #0
     movs	r1, #32
-    bl	F_080DA438
+    bl	DrawPictureOnScreen
     movs	r0, #128
     lsl	r0, r0, #19
     strh	r4, [r0, #0]
