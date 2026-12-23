@@ -1,10 +1,12 @@
 #ifndef ROOM_STATE_H
 #define ROOM_STATE_H
 
+#include "structs/SysState.h"
+
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct RoomState
 {
-    u32 unk_0;
+    ScreenFunc next_screen; /* started instead of the next day if set (StartNameEntry) */
     u16 unk_4;
     u16 unk_6;
     u16 unk_8;

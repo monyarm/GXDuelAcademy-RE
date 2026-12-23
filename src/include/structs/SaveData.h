@@ -33,10 +33,13 @@ struct SaveCard
     u8 unk_1_1:5;
     u8 unk_1_6:2;
     u8 unk_2[2];
-    u16 unk_4_0:3;
+    u16 unk_4_0:1;
+    u8 unk_4_1:1; /* set with the first copy (F_080E58B8) */
+    u16 unk_4_2:1;
     u16 count:8; /* copies owned (GetCardCollectionCount) */
     u16 unk_4_11:5;
-    u8 unk_6[6];
+    u8 unk_6[2];
+    u32 unk_8; /* set with the first copy */
 };
 
 /* A counter of the table the give_card / card_mark? events and F_080E6C4C / F_080E6CAC use
@@ -76,12 +79,25 @@ struct SaveUnk4E9C
     u8 unk_1[3];
 };
 
+/* A timed duel. */
+struct SaveTimedDuel
+{
+    u8 open:1; /* its tier is within reach (F_080C8A2C) */
+    u8 won:1;  /* a tier opens when 70% of the one before are (F_080E6B7C) */
+    u8 unk_0_2:6;
+    u8 unk_1[3];
+};
+
 /* A day's record. */
 struct SaveDay
 {
-    u32 unk_0;
-    u32 unk_4_0:4;
-    u32 unk_4_4:28;
+    u16 unk_0;
+    u8 unk_2;
+    u8 unk_3_0:7;
+    u8 unk_3_7:1;
+    u16 unk_4;
+    u16 unk_6_0:1;
+    u16 unk_6_1:15;
 };
 
 /* The save data, at the EWRAM base: F_080E1B9C reads it from SRAM at boot, the game plays in
@@ -115,7 +131,10 @@ struct SaveData
     u16 unk_5B04;
     u16 unk_5B06;
     u16 flags[12]; /* the event flags, one bit each (flags.jsonc) */
-    u8 unk_5B20[0x5C4];
+    u8 unk_5B20[0x324];
+    struct SaveTimedDuel timed_duels[100]; /* by deck pool entry (RunTimedDuelSelect) */
+    struct SaveTimedDuel unk_5FD4[50];
+    u8 unk_609C[0x48];
     struct SaveCardCount card_counts[40];
     u16 checksum;
     u8 unk_6186[2];

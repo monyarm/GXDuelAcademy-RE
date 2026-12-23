@@ -41,7 +41,7 @@ EventNpcImmediate:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_loop
-    ldr	r1, =UnkRam_03002EF0
+    ldr	r1, =RoomNpcs
     lsl	r0, r7, #2
     add	r0, r0, r7
     lsl	r0, r0, #2

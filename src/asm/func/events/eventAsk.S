@@ -68,7 +68,7 @@ EventAsk:
     add	r0, r5, #0
     bl	DialogFormatSetup
     movs	r2, #0
-    ldr	r0, =UnkRam_03002EF0
+    ldr	r0, =RoomNpcs
     movs	r3, #2
     neg	r3, r3
     movs	r4, #228

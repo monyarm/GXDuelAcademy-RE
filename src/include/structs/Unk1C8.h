@@ -9,12 +9,15 @@ struct Unk1C8
     u8 unk_9[7];
     u16 unk_10;
     u16 unk_12;
-    u8 unk_14[0x2C];
+    u16 unk_14; /* 2 while the text starts with a # */
+    u8 unk_16[0x2A];
     const void *text; /* ShopDialogueShow */
     u8 unk_44[0x110];
-    u32 unk_154[10];
+    s32 (*unk_154[10])(u16);
     u16 unk_17C[10];
-    u8 unk_190[8];
+    u16 unk_190; /* the entry of unk_154 to run, from 1; 0 for none */
+    u16 unk_192; /* its argument */
+    u8 unk_194[4];
     u8 unk_198_0:4;
     u8 unk_198_4:1;
     u8 unk_198_5:3;

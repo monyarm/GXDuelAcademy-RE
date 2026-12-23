@@ -14,7 +14,7 @@ F_080BB4F4:
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r4, =UnkRam_02028250
+    ldr	r4, =Tutorial
     movs	r0, #1
     ldrb	r1, [r4, #0]
     and	r0, r1

@@ -1,13 +1,5 @@
 #include "global.h"
-#include "structs/TextState.h"
-
-struct StageNpc
-{
-    u8 unk_0[12];
-    u16 character;
-    u8 unk_E[158];
-};
-extern struct StageNpc UnkRam_03002EF0[2];
+#include "structs/LayerManager.h"
 
 /* a record of 20 bytes per character on stage, from 0x1C8 on */
 struct StageNpcState
@@ -25,8 +17,8 @@ s32 EventNpcActive(const u16 *args) {
     u32 i;
 
     for (i = 0; i < 2; i++)
-        if ((UnkRam_03002EF0[i].character == character || character == 36) &&
-            ((struct StageNpcState *)((u8 *)UnkRam_03002EF0 + i * 20))->active)
+        if ((RoomNpcs.layers[i].unk_0 == character || character == 36) &&
+            ((struct StageNpcState *)((u8 *)&RoomNpcs + i * 20))->active)
             done = 0;
     return done;
 }

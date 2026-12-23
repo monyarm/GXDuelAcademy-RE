@@ -2,7 +2,7 @@
 .thumb
 F_080BACC0:
     push	{r4, r5, r6, r7, lr}
-    ldr	r5, =UnkRam_02028250
+    ldr	r5, =Tutorial
     ldrb	r4, [r5, #16]
     cmp	r4, #1
     beq	.L_skip
@@ -47,7 +47,7 @@ F_080BACC0:
     add	r0, #1
     strb	r0, [r5, #16]
 .L_skip_5:
-    ldr	r4, =UnkRam_02028250
+    ldr	r4, =Tutorial
     ldrh	r0, [r4, #2]
     lsl	r2, r0, #19
     lsr	r1, r2, #20
@@ -181,7 +181,7 @@ F_080BACC0:
     orr	r1, r2
     strh	r1, [r0, #0]
 .L_skip_22:
-    ldr	r2, =UnkRam_02028250
+    ldr	r2, =Tutorial
     lsl	r1, r5, #24
     lsr	r1, r1, #24
     lsl	r0, r6, #24
@@ -261,7 +261,7 @@ F_080BACC0:
     bl	DrawTextOnBg
     strb	r5, [r4, #17]
 .L_skip_14:
-    ldr	r2, =UnkRam_02028250
+    ldr	r2, =Tutorial
     ldrh	r0, [r2, #6]
     sub	r0, #1
     lsl	r0, r0, #16

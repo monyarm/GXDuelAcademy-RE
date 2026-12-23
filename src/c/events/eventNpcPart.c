@@ -3,7 +3,6 @@
 #include "structs/LayerManager.h"
 #include "structs/RoomState.h"
 
-extern struct LayerManager UnkRam_03002EF0;
 extern char UnkRam_0203B610[];
 
 u16 F_080017E8(u16 index, u16 part, void *);
@@ -17,7 +16,7 @@ s32 EventNpcPart(const u16 *args) {
 
     if (!RoomState.command_started) RoomState.command_started = 1;
     for (i = 0; i < 2; i++) {
-        if (UnkRam_03002EF0.layers[i].unk_0 == character) {
+        if (RoomNpcs.layers[i].unk_0 == character) {
             done = F_080017E8(i, part, UnkRam_0203B610);
             break;
         }

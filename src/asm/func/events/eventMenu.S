@@ -92,7 +92,7 @@ EventMenu:
     add	r0, r5, #0
     bl	DialogFormatSetup
     movs	r5, #0
-    ldr	r0, =UnkRam_03002EF0
+    ldr	r0, =RoomNpcs
     movs	r2, #2
     neg	r2, r2
     movs	r3, #228

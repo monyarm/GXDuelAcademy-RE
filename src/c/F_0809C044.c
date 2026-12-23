@@ -1,0 +1,28 @@
+#include "global.h"
+#include "structs/LayerManager.h"
+#include "structs/RoomState.h"
+
+extern u8 UnkRam_0203B610[];
+
+void F_0800169C(u16 npc, u16 expression, void *);
+
+/* number: character * 10 + expression; 1 on the second call */
+s32 F_0809C044(s32 number) {
+    u32 character = Div(number, 10);
+    s32 expression = Mod(number, 10);
+
+    if (!RoomState.unk_154_6) {
+        u32 i;
+
+        RoomState.unk_154_6 = 1;
+        for (i = 0; i < 2; i++) {
+            if (RoomNpcs.layers[i].unk_0 == character) {
+                F_0800169C(i, expression, UnkRam_0203B610);
+                break;
+            }
+        }
+        return 0;
+    }
+    RoomState.unk_154_6 = 0;
+    return 1;
+}

@@ -58,7 +58,7 @@ F_080BA444:
     cmp	r0, #7
     ble	.L_loop_2
 .L_skip:
-    ldr	r3, =UnkRam_02028250
+    ldr	r3, =Tutorial
     movs	r0, #0
     strh	r0, [r3, #6]
     ldr	r1, =REG_WIN0H

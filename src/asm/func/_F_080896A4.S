@@ -12,7 +12,7 @@ F_080896A4:
     lsr	r5, r3, #16
     cmp	r4, #0
     bne	.L_skip
-    ldr	r0, =UnkRam_02028250
+    ldr	r0, =Tutorial
     movs	r1, #20
     bl	FastClearMemory
 .L_skip:
@@ -38,7 +38,7 @@ F_080896A4:
     b	.L_return
     .ltorg
 .L_skip_2:
-    ldr	r4, =UnkRam_02028250
+    ldr	r4, =Tutorial
     movs	r0, #1
     ldrb	r1, [r4, #0]
     and	r0, r1

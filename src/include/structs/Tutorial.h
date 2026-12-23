@@ -1,0 +1,42 @@
+#ifndef TUTORIAL_H
+#define TUTORIAL_H
+
+/* the deck edit tutorial (scripts and hand positions in tutorial.json) */
+struct Tutorial
+{
+    u8 running:1;
+    u8 unk_0_1:7;
+    u8 unk_1;
+    u16 unk_2_0:1;
+    u16 unk_2_1:12; /* bits 0..6 the portrait of who talks (duelist_bmp_root), bit 7 set */
+    u16 unk_2_13:1;
+    u16 unk_2_14:1;
+    u16 unk_2_15:1;
+    u8 unk_4_0:1;
+    u8 unk_4_1:7;
+    u8 unk_5;
+    u16 unk_6;
+    u16 unk_8;
+    u8 unk_A_0:4;
+    u8 unk_A_4:4;
+    u8 unk_B;
+    void *unk_C;
+    /* the hand pointing at something (F_080BAFF8) */
+    u8 hand_step;
+    u8 unk_11;
+    u8 hand_frames;
+    u8 unk_13;
+};
+
+extern struct Tutorial Tutorial;
+
+/* where the hand points: the mode, then x and y */
+struct TutorialHandPosition
+{
+    u32 mode:4;
+    u32 unk_0_4:28;
+    u32 position; /* x | y << 16 */
+};
+extern const struct TutorialHandPosition tutorial_hand_positions[];
+
+#endif

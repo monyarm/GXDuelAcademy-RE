@@ -14,7 +14,7 @@ F_080BB228:
     .ltorg
 .L_skip:
     ldr	r1, =tutorial_scripts
-    ldr	r3, =UnkRam_02028250
+    ldr	r3, =Tutorial
     ldrh	r2, [r3, #0]
     lsl	r0, r2, #23
     lsr	r0, r0, #24
@@ -209,7 +209,7 @@ F_080BB228:
     movs	r3, #0
     bl	F_080B2508
 .L_case_7:
-    ldr	r3, =UnkRam_02028250
+    ldr	r3, =Tutorial
     ldr	r2, [r3, #0]
     lsl	r1, r2, #15
     lsr	r1, r1, #24

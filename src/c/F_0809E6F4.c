@@ -1,0 +1,32 @@
+#include "global.h"
+#include "structs/SaveData.h"
+#include "structs/SysState.h"
+#include "game/screen.h"
+#include "structs/RoomState.h"
+
+void F_080BD6C8(s32 index);
+void F_0809C030(void);
+void F_080A1814(void);
+void F_080A80C0(void);
+u16 F_080E67A4(void);
+s32 RunDay(void);
+
+/* leaves the room, for the screen an event asked for or the next day */
+s32 F_0809E6F4(void) {
+    u32 i;
+
+    REG_DISPCNT = 0;
+    for (i = 0; i < 3; i++) F_080BD6C8(i);
+    F_0809C030();
+    F_080A1814();
+    F_080A80C0();
+    SysState.unk_1E4 = 0;
+    if (RoomState.next_screen != NULL) {
+        StartScreen(RoomState.next_screen);
+        return 0;
+    }
+    if (SysState.unk_222_1 == 0) SysState.unk_21E = F_080E67A4();
+    SaveData.room = ROOM_DUEL_ACADEMY_DUEL_ACADEMY;
+    StartScreen(RunDay);
+    return 0;
+}

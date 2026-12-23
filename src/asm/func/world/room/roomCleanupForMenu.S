@@ -5,7 +5,7 @@ RoomCleanupForMenu:
     lsl	r0, r0, #16
     lsr	r7, r0, #16
     movs	r6, #0
-    ldr	r0, =UnkRam_03002EF0
+    ldr	r0, =RoomNpcs
     movs	r1, #228
     lsl	r1, r1, #1
     add	r5, r0, r1

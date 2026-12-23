@@ -89,7 +89,7 @@ RoomMenuTransitionUpdate:
 .L_skip_5:
     lsl	r4, r3, #26
     lsr	r2, r4, #29
-    ldr	r0, =UnkRam_03002EF0
+    ldr	r0, =RoomNpcs
     lsl	r1, r2, #2
     add	r1, r1, r2
     lsl	r1, r1, #2

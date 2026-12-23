@@ -2,7 +2,7 @@
 #include "structs/Unk1C8.h"
 #include "structs/SysState.h"
 
-void F_080BD690(s32 index, s32 n, u32 value) {
+void F_080BD690(s32 index, s32 n, s32 (*value)(u16)) {
     struct Unk1C8 *list = SysState.unk_1C8;
 
     if (list) {

@@ -29,7 +29,7 @@ EventNpc:
     movs	r0, #2
     orr	r0, r1
     strb	r0, [r4, #0]
-    ldr	r1, =UnkRam_03002EF0
+    ldr	r1, =RoomNpcs
     movs	r0, #172
     mul	r0, r5
     add	r0, r0, r1
@@ -55,7 +55,7 @@ EventNpc:
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_2
-    ldr	r1, =UnkRam_03002EF0
+    ldr	r1, =RoomNpcs
     lsl	r0, r5, #2
     add	r0, r0, r5
     lsl	r0, r0, #2

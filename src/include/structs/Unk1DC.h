@@ -30,7 +30,7 @@ struct Unk1DC
     u8 unk_58[0x208];
     u16 unk_260;
     u8 unk_262[0x222];
-    u8 unk_484[4][16];
+    void *unk_484[4][4]; /* unk_260 rows in use */
     u16 unk_4C4;
     u16 unk_4C6;
     u16 unk_4C8;

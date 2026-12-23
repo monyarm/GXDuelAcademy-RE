@@ -18,7 +18,7 @@ EventWrittenExam:
     cmp	r0, #0
     bne	.L_skip
     ldr	r6, =UnkRam_0203B0C0
-    ldr	r1, =UnkRam_03002EF0
+    ldr	r1, =RoomNpcs
     ldr	r2, =UnkRam_0203B610
     movs	r4, #0
     movs	r3, #7

@@ -33,7 +33,7 @@ EventSay:
     add	r0, r4, #0
     bl	DialogFormatSetup
     movs	r4, #0
-    ldr	r3, =UnkRam_03002EF0
+    ldr	r3, =RoomNpcs
     movs	r2, #2
     neg	r2, r2
     movs	r6, #228
@@ -82,7 +82,7 @@ EventSay:
     strb	r0, [r1, #0]
 .L_skip:
     movs	r4, #0
-    ldr	r0, =UnkRam_03002EF0
+    ldr	r0, =RoomNpcs
     movs	r5, #0
     movs	r1, #228
     lsl	r1, r1, #1

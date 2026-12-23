@@ -30,7 +30,7 @@ EventNpcMove:
     bne	.L_skip
     movs	r6, #1
     movs	r4, #0
-    ldr	r0, =UnkRam_03002EF0
+    ldr	r0, =RoomNpcs
     mov	ip, r0
     ldr	r1, =table_17D6F8C
     lsl	r0, r3, #1
@@ -122,7 +122,7 @@ EventNpcMove:
     strb	r0, [r1, #0]
 .L_skip:
     movs	r4, #0
-    ldr	r5, =UnkRam_03002EF0
+    ldr	r5, =RoomNpcs
 .L_loop_2:
     movs	r0, #172
     mul	r0, r4

@@ -6,7 +6,7 @@ F_080BB444:
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     bl	F_080B01AC
-    ldr	r5, =UnkRam_02028250
+    ldr	r5, =Tutorial
     add	r0, r5, #0
     movs	r1, #20
     bl	FastClearMemory

@@ -12,7 +12,7 @@ F_0809BFB8:
     cmp	r0, #0
     bne	.L_skip
     movs	r5, #0
-    ldr	r0, =UnkRam_03002EF0
+    ldr	r0, =RoomNpcs
     add	r6, r2, #0
     movs	r1, #220
     lsl	r1, r1, #1

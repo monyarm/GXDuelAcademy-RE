@@ -30,7 +30,7 @@ EventNpcFadeIn:
     orr	r0, r2
     strb	r0, [r4, #0]
     movs	r5, #0
-    ldr	r4, =UnkRam_03002EF0
+    ldr	r4, =RoomNpcs
 .L_loop:
     movs	r0, #172
     mul	r0, r5
@@ -99,7 +99,7 @@ EventNpcFadeIn:
     strh	r0, [r1, #0]
 .L_skip_5:
     movs	r5, #0
-    ldr	r7, =UnkRam_03002EF0
+    ldr	r7, =RoomNpcs
     ldr	r1, =table_17D6F8C
     movs	r0, #220
     lsl	r0, r0, #1
@@ -137,7 +137,7 @@ EventNpcFadeIn:
     cmp	r1, #0
     bne	.L_skip_7
     movs	r5, #0
-    ldr	r4, =UnkRam_03002EF0
+    ldr	r4, =RoomNpcs
 .L_loop_3:
     movs	r0, #172
     mul	r0, r5
