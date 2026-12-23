@@ -14,7 +14,7 @@ void F_080D6BA8(void);
 /* draws the password machine's step */
 void DrawPasswordScreen(void) {
     if (PASSWORD_SCREEN->unk_10_7) F_080D7354(SaveData.duel_points);
-    switch (PASSWORD_SCREEN->unk_12_4) {
+    switch (PASSWORD_SCREEN->step) {
         case 0:
             F_080D6ACC();
             DrawPasswordArrows();

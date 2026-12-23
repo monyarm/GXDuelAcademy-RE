@@ -108,9 +108,11 @@ struct PasswordScreen
     u8 unk_10_7:1;
     u8 unk_11;
     u16 unk_12_0:4;
-    u16 unk_12_4:8;
+    u16 step:8;
     u16 unk_12_12:4;
-    u8 unk_14[0x40];
+    u8 unk_14[2];
+    u16 frames; /* of the step */
+    u8 unk_18[0x3C];
 };
 #define PASSWORD_SCREEN ((struct PasswordScreen *)&ScreenWork)
 

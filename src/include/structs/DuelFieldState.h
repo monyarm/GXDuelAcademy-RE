@@ -8,7 +8,7 @@ struct DuelFieldState
 {
     u8 unk_0_0:1;
     u16 unk_0_1:8 __attribute__((packed));
-    u32 step:8; /* of the running effect: a cut-in, a new field mat, ... */
+    u16 step:8 __attribute__((packed)); /* of the running effect: a cut-in, a new field mat, ... */
     u32 unk_0_17:8;
     u32 layout:2; /* of the duel field, 0..2 (duel_field_maps) */
     u32 unk_0_27:5;

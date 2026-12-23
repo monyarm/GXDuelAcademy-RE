@@ -21,7 +21,7 @@ void F_080EC098(u32 map) {
     u32 i;
 
     LoadDataInWordChuncks(IslandMapCells, island_map_banks[map]->tiles, island_map_banks[map]->size);
-    top = MapScreen.unk_8_3;
+    top = MapScreen.drawn_x >> 3;
     for (i = 0; i < 32; i++) F_080EBFF8(map, (i + top) & 63, (i + top) & 31, 64, 32);
     CopyData((void *)&PLTT, island_map_palettes[map], 480);
 }

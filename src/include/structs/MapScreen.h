@@ -10,8 +10,7 @@ struct MapScreen
     s32 unk_0_4:28;
     u32 unk_4_0:4;
     s32 unk_4_4:28;
-    u16 unk_8_0:3;
-    s16 unk_8_3:13;
+    s16 drawn_x; /* the map is drawn for this place, unk_0 / 16 is where it is shown */
     u16 unk_A;
     u32 unk_C;
     u16 unk_10_0:1;

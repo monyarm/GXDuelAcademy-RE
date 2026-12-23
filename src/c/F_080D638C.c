@@ -8,7 +8,7 @@ void F_080D633C(u32);
 void F_080D638C(void) {
     s32 a = 0, b = 0, c = 0;
 
-    switch (PASSWORD_SCREEN->unk_12_4) {
+    switch (PASSWORD_SCREEN->step) {
         case 0:
         case 1:
             a = 2;

@@ -1,0 +1,25 @@
+#include "global.h"
+#include "game/gfx.h"
+#include "structs/PdaScreen.h"
+
+void F_080C6950(u16 number, u16 x, u16 y, u16);
+
+/* draws the numbers of the PDA's duel record */
+void F_080C6A18(void) {
+    s32 y;
+
+    AddOamEntry(32 | 36 << 16, 64, 0xE34E);
+    F_080C6950(PdaScreen.unk_6, 88, 36, 0);
+    AddOamEntry(32 | 50 << 16, 64, 0xE350);
+    F_080C6950(PdaScreen.unk_8, 88, 50, 0);
+    AddOamEntry(32 | 64 << 16, 64, 0xE352);
+    F_080C6950(PdaScreen.unk_A, 88, 64, 0);
+    y = 90;
+    if (PdaScreen.unk_C > 999) F_080C6950(100, 72, y, 0);
+    else F_080C6950(PdaScreen.unk_C, 72, y, 1);
+    AddOamEntry(72 | y << 16, 64, 0xE354);
+    y += 26;
+    if (PdaScreen.unk_E > 999) F_080C6950(100, 72, y, 0);
+    else F_080C6950(PdaScreen.unk_E, 72, y, 1);
+    AddOamEntry(72 | y << 16, 64, 0xE354);
+}
