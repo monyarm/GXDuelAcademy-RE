@@ -67,7 +67,7 @@ F_080DFF4C:
     add	r0, r5, #0
     str	r2, [sp, #0]
     str	r3, [sp, #4]
-    bl	F_080DE75C
+    bl	GetAsciiWordLength
     add	r0, r7, r0
     ldr	r2, [sp, #0]
     ldrh	r2, [r2, #10]

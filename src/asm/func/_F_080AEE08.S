@@ -333,7 +333,7 @@ F_080AEE08:
 .L_skip_29:
     movs	r0, #3
     bl	F_080B8B58
-    bl	F_080B9B90
+    bl	ShowCardAtCursor
     movs	r0, #0
     bl	PlaySfx
     movs	r0, #1

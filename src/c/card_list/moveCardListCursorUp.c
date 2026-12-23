@@ -4,7 +4,7 @@
 
 void F_080B3230(void);
 void F_080B8B58(u32);
-void F_080B9B90(void);
+void ShowCardAtCursor(void);
 void PlaySfx(u32 id);
 
 /* moves the cursor of the list shown up; 0 at the top */
@@ -21,7 +21,7 @@ s32 MoveCardListCursorUp(void) {
         F_080B3230();
     }
     F_080B8B58(2);
-    F_080B9B90();
+    ShowCardAtCursor();
     PlaySfx(0);
     return 1;
 }

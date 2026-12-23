@@ -330,7 +330,7 @@ F_08087E6C:
 .L_skip_30:
     cmp	r6, r4
     bls	.L_skip_32
-    bl	F_080AF0E8
+    bl	MoveCardListCursorLeft
     cmp	r0, #0
     beq	.L_skip_27
     sub	r0, r6, #1

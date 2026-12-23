@@ -396,7 +396,7 @@ F_080BA834:
     b	.L_skip_15
 .L_skip_31:
     add	r0, r7, #0
-    bl	F_080DE75C
+    bl	GetAsciiWordLength
     mul	r0, r6
     add	r0, r5, r0
     cmp	r0, #144

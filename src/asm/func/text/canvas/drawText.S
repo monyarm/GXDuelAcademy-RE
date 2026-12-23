@@ -174,7 +174,7 @@ DrawText:
     cmp	r0, #0
     blt	.L_100
     add	r0, r4, #0
-    bl	F_080DE75C
+    bl	GetAsciiWordLength
     add	r1, r0, #0
     ldrb	r5, [r5, #8]
     lsl	r0, r5, #30

@@ -492,7 +492,7 @@ F_08098AAC:
     b	.L_skip_15
 .L_skip_30:
     add	r0, r7, #0
-    bl	F_080DE75C
+    bl	GetAsciiWordLength
 .ifdef REGION_JP
     lsl	r1, r0, #1
     add	r1, r1, r0

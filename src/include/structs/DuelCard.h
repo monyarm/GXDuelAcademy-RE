@@ -16,7 +16,7 @@ enum CardFlag
     CARD_FLAG_UNK_5 = 5,                /* turn marker: cleared in F_0801D4F4/F_0801D7DC/F_0800F26C */
     CARD_FLAG_UNK_6 = 6,                /* turn marker: cleared in F_0801D4F4/F_0801D7DC/F_0800F26C */
     CARD_FLAG_SUMMONED_THIS_TURN = 8,   /* set by action 33/71 placement, cleared at turn start */
-    CARD_FLAG_UNK_9 = 9,                /* cleared with flag 8 and by F_0800F26C; tested by F_08015A90 */
+    CARD_FLAG_UNK_9 = 9, /* cleared with flag 8 and by F_0800F26C; tested by CanChangePosition */
     CARD_FLAG_CAN_ATTACK =
         10, /* set by allow-attack cleanup (MarkMonsterCanAttack), cleared by MarkMonsterCannotAttack/ClearAllMonsterCanAttackFlags */
     CARD_FLAG_UNK_11 =

@@ -3,7 +3,7 @@
 #include "structs/CardListScreen.h"
 
 void F_080B8B58(u32);
-void F_080B9B90(void);
+void ShowCardAtCursor(void);
 void PlaySfx(u32 id);
 
 /* moves the cursor of the list shown one column on; 0 at the end of the row */
@@ -31,7 +31,7 @@ s32 MoveCardListCursorRight(void) {
 move:
     CardListScreen.scroll[CardListData.unk_E188_15].cursor = cursor + 1;
     F_080B8B58(3);
-    F_080B9B90();
+    ShowCardAtCursor();
     PlaySfx(0);
     return 1;
 end:

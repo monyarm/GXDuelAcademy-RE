@@ -2,8 +2,8 @@
 #include "structs/DuelField.h"
 #include "structs/DuelState.h"
 
-s32 F_0808D060(u32 phase);
+s32 ShowPhaseName(u32 phase);
 
 void RunPhaseScreen(void) {
-    if (F_0808D060(DUEL_FIELD->select.phase)) DuelState.screen_running = 0;
+    if (ShowPhaseName(DUEL_FIELD->select.phase)) DuelState.screen_running = 0;
 }

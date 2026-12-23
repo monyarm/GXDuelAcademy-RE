@@ -210,7 +210,7 @@ F_080AEC28:
 .L_skip_8:
     movs	r0, #2
     bl	F_080B8B58
-    bl	F_080B9B90
+    bl	ShowCardAtCursor
     movs	r0, #0
     bl	PlaySfx
     movs	r0, #1

@@ -2,7 +2,7 @@
 #include "structs/SysState.h"
 #include "structs/Unk1C8.h"
 
-void F_080BBD10(s32 rows);
+void ScrollTextBoxMap(s32 rows);
 s32 Mod(s32 a, s32 b);
 
 /* scrolls the text box on by a line; 1 once it stands still */
@@ -36,7 +36,7 @@ s32 ScrollDialogue(void) {
         rows -= moved;
         if (rows < 0) rows = 0;
         dialogue->unk_18 = (u8)pixels | (u8)rows << 8;
-        F_080BBD10(moved);
+        ScrollTextBoxMap(moved);
         if (dialogue->unk_18 >> 8 != 0) return 0;
     }
     dialogue->step = 0;

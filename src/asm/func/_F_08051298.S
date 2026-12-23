@@ -61,7 +61,7 @@ F_08051298:
     lsl	r0, r0, #16
     lsr	r0, r0, #23
     add	r1, r5, #0
-    bl	F_080510E8
+    bl	CanPayUpkeep
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_8

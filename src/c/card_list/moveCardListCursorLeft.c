@@ -4,11 +4,11 @@
 #include "structs/CardListScreen.h"
 
 void F_080B8B58(u32);
-void F_080B9B90(void);
+void ShowCardAtCursor(void);
 void PlaySfx(u32);
 
 /* the left key in the card list: 0 if the cursor is in the first column */
-s32 F_080AF0E8(void) {
+s32 MoveCardListCursorLeft(void) {
     s32 cursor = CardListScreen.scroll[CardListData.unk_E188_15].cursor;
     u16 column;
     s32 moved;
@@ -23,7 +23,7 @@ s32 F_080AF0E8(void) {
     } else {
         CardListScreen.scroll[CardListData.unk_E188_15].cursor = cursor - 1;
         F_080B8B58(2);
-        F_080B9B90();
+        ShowCardAtCursor();
         PlaySfx(SOUND_CURSOR);
         moved = 1;
     }

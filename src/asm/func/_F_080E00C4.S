@@ -148,7 +148,7 @@ F_080E00C4:
     blt	.L_skip_20
     add	r0, r5, #0
     str	r3, [sp, #16]
-    bl	F_080DE75C
+    bl	GetAsciiWordLength
     add	r1, r0, #0
     ldrb	r7, [r7, #8]
     lsl	r0, r7, #30

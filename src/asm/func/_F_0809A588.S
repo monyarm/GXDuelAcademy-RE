@@ -419,7 +419,7 @@ F_0809A588:
     bl	F_0807F350
     b	.L_skip_38
 .L_case_6:
-    bl	F_08099EF8
+    bl	RunDuelMenu
     cmp	r0, #0
     beq	.L_return
     ldr	r1, =DuelFieldState

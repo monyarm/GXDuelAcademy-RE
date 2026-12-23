@@ -153,7 +153,7 @@ ProcessTargetSelectRequest:
     add	r3, #2
     add	r2, r2, r3
     ldrh	r2, [r2, #0]
-    bl	F_0806BB08
+    bl	BanishRandomHandCards
     b	.L_skip_4
     .ltorg
 .L_case_17:

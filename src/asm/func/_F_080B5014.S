@@ -61,7 +61,7 @@ F_080B5014:
     strb	r0, [r1, #0]
     movs	r0, #5
     bl	F_080B8B58
-    bl	F_080B9B90
+    bl	ShowCardAtCursor
 .L_return:
     pop	{r4, r5}
     pop	{r0}

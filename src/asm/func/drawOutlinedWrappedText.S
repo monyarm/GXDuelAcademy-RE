@@ -158,7 +158,7 @@ DrawOutlinedWrappedText:
     b	.L_skip_3
 .L_skip_7:
     add	r0, r4, #0
-    bl	F_080DE75C
+    bl	GetAsciiWordLength
     mov	r2, r9
     mul	r2, r0
     add	r0, r2, #0

@@ -318,7 +318,7 @@ CardMenuStateMachine:
 .L_skip_30:
     cmp	r5, r4
     bls	.L_skip_33
-    bl	F_080AF0E8
+    bl	MoveCardListCursorLeft
     b	.L_skip_34
 .L_skip_33:
     cmp	r5, r4

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/TimedDuelScreen.h"
 
-void F_080C98CC(u16, u16, u16);
+void DrawSolvedPuzzleCount(u16, u16, u16);
 
 void F_080C99AC(u16 arg0, s32 arg1) {
     s32 temp;
@@ -20,7 +20,7 @@ void F_080C99AC(u16 arg0, s32 arg1) {
             }
         }
         if ((u32)off <= 0xEF) {
-            F_080C98CC((u16)(off + 0xB8), y >> 0x10, i);
+            DrawSolvedPuzzleCount((u16)(off + 0xB8), y >> 0x10, i);
         }
         y += 0x180000;
         i += 1;

@@ -2,7 +2,7 @@
 #include "structs/SysState.h"
 #include "structs/Unk1C8.h"
 
-void F_080BBD10(s32 rows);
+void ScrollTextBoxMap(s32 rows);
 
 /* slides the text box shut: unk_18 is what is left of its height, in 1/256 tiles; 1 once it is shut */
 s32 CloseRoomTextBox(void) {
@@ -29,7 +29,7 @@ s32 CloseRoomTextBox(void) {
         rows -= moved;
         if (rows < 0) rows = 0;
         dialogue->unk_18 = (u8)pixels | (u8)rows << 8;
-        F_080BBD10(moved);
+        ScrollTextBoxMap(moved);
         if (dialogue->unk_18 >> 8 != 0) goto open;
     }
     if (dialogue->unk_198_2) dialogue->step = 7;

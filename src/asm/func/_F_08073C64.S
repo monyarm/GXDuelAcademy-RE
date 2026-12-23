@@ -94,7 +94,7 @@ F_08073C64:
     blt	.L_skip_3
     add	r0, r4, #0
     str	r3, [sp, #4]
-    bl	F_08015A90
+    bl	CanChangePosition
     lsl	r0, r0, #16
     ldr	r3, [sp, #4]
     cmp	r0, #0

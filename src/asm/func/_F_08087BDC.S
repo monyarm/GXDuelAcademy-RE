@@ -179,7 +179,7 @@ F_08087BDC:
     strb	r0, [r1, #0]
     movs	r0, #2
     bl	F_080B8B58
-    bl	F_080B9B90
+    bl	ShowCardAtCursor
     b	.L_case_8
     .ltorg
 .L_case_10:

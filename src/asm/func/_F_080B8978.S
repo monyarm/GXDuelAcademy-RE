@@ -111,7 +111,7 @@ F_080B8978:
     and	r0, r1
     cmp	r0, #0
     bne	.L_skip_6
-    bl	F_080B9B90
+    bl	ShowCardAtCursor
     movs	r0, #2
     bl	F_080B8B58
 .L_skip_6:

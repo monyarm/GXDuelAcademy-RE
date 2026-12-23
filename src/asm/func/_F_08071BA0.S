@@ -40,7 +40,7 @@ F_08071BA0:
     cmp	r0, #0
     bge	.L_skip_2
     add	r0, r4, #0
-    bl	F_08015A90
+    bl	CanChangePosition
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_2

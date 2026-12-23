@@ -333,7 +333,7 @@ F_080B50B4:
 .L_skip_13:
     bl	F_080B3150
 .L_skip_12:
-    bl	F_080B9B90
+    bl	ShowCardAtCursor
     movs	r0, #5
     bl	F_080B8B58
     pop	{r3, r4, r5}

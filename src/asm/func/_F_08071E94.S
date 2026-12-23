@@ -34,7 +34,7 @@ F_08071E94:
     cmp	r5, #255
     beq	.L_skip_8
     add	r0, r5, #0
-    bl	F_08015A90
+    bl	CanChangePosition
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_8

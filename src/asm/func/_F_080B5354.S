@@ -403,7 +403,7 @@ F_080B5354:
     strb	r0, [r1, #0]
     movs	r0, #2
     bl	F_080B8B58
-    bl	F_080B9B90
+    bl	ShowCardAtCursor
 .L_skip_10:
     ldr	r0, =CardListData
     ldr	r3, =2 * CARD_LIST_HALF_SIZE

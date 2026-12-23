@@ -66,7 +66,7 @@ F_080E06F8:
     movs	r5, #0
     add	r0, r4, #0
     str	r2, [sp, #8]
-    bl	F_080DE75C
+    bl	GetAsciiWordLength
     add	r0, r6, r0
     ldr	r2, [sp, #8]
     ldrh	r2, [r2, #10]
