@@ -92,7 +92,7 @@ F_080EB160:
     ldr	r1, =ui_puzzle_puzzle_bars
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT
     ldr	r1, =ui_puzzle_puzzle_bars_pal_0
     movs	r2, #160
@@ -101,7 +101,7 @@ F_080EB160:
     ldr	r1, =ui_puzzle_puzzle_digits
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0xA0
     ldr	r1, =ui_puzzle_puzzle_digits_pal
     movs	r2, #32

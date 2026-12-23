@@ -7,7 +7,7 @@ F_080EBDC4:
     ldr	r1, [r1, #0]
     movs	r2, #4
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x1E0
     ldr	r1, =island_map_sprites_b + 4
     ldr	r1, [r1, #0]

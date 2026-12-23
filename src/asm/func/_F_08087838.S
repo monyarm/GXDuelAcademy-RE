@@ -17,7 +17,7 @@ F_08087838:
     ldrh	r1, [r6, #0]
     bl	InitEffectDialogue
     ldr	r0, [r4, #0]
-    ldr	r1, =~DuelFieldState_unk_0_9_MASK
+    ldr	r1, =~DuelFieldState_step_MASK
     and	r0, r1
     movs	r1, #128
     lsl	r1, r1, #2
@@ -53,7 +53,7 @@ F_08087838:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #9
-    ldr	r0, =~DuelFieldState_unk_0_9_MASK
+    ldr	r0, =~DuelFieldState_step_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r4, #0]

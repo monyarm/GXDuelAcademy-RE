@@ -38,7 +38,7 @@ RunWinScreen:
     movs	r2, #16
 .L_skip_3:
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r1, =DuelFieldState
     movs	r0, #0
     strh	r0, [r1, #10]
@@ -91,7 +91,7 @@ RunWinScreen:
     orr	r3, r0
     add	r0, r6, #0
     mov	r1, r8
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     ldrh	r0, [r5, #10]
     add	r0, #1
     strh	r0, [r5, #10]
@@ -122,7 +122,7 @@ RunWinScreen:
     orr	r3, r0
     add	r0, r5, #0
     movs	r1, #192
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     mov	r4, sl
     ldrb	r0, [r4, #15]
     add	r0, #1
@@ -178,7 +178,7 @@ RunWinScreen:
     orr	r3, r0
     add	r0, r6, #0
     movs	r1, #192
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     ldrh	r0, [r5, #10]
     add	r0, #1
     strh	r0, [r5, #10]
@@ -210,7 +210,7 @@ RunWinScreen:
     orr	r3, r0
     add	r0, r5, #0
     add	r1, r6, #0
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     ldr	r0, =0x00220038
     movs	r2, #162
     lsl	r2, r2, #8
@@ -264,7 +264,7 @@ RunWinScreen:
     orr	r3, r0
     add	r0, r5, #0
     movs	r1, #192
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     ldr	r0, =0x00220038
     movs	r2, #162
     lsl	r2, r2, #8
@@ -360,7 +360,7 @@ RunWinScreen:
     movs	r0, #134
     lsl	r0, r0, #2
     sub	r0, r0, r5
-    ldr	r3, =UnkRam_02020000
+    ldr	r3, =0x02020000
     mov	r8, r3
     orr	r0, r3
     movs	r1, #152
@@ -382,8 +382,8 @@ RunWinScreen:
     mov	r1, r9
     add	r2, r4, #0
     add	r3, r6, #0
-    bl	F_080E3764
-    ldr	r0, =UnkRam_02020260
+    bl	AddScaledOamEntry
+    ldr	r0, =0x02020260
     ldr	r1, =0x000084C0
     mov	r3, sl
     ldrb	r3, [r3, #15]
@@ -394,7 +394,7 @@ RunWinScreen:
     lsl	r3, r3, #2
     orr	r2, r3
     add	r3, r6, #0
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     movs	r4, #152
     lsl	r4, r4, #2
     add	r5, r5, r4
@@ -411,7 +411,7 @@ RunWinScreen:
     add	r0, r5, #0
     mov	r1, r9
     add	r3, r6, #0
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     mov	r2, sl
     ldrb	r0, [r2, #15]
     add	r0, #2

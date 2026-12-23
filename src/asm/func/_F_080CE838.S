@@ -84,7 +84,7 @@ F_080CE838:
     add	r1, r5, #0
     movs	r2, #1
     movs	r3, #1
-    bl	F_080CE754
+    bl	GetNthWeekdayOfMonth
     add	r6, r0, #0
     mov	r1, r8
     ldr	r0, [r1, #0]
@@ -415,7 +415,7 @@ F_080CE838:
     movs	r1, #10
     movs	r2, #1
     movs	r3, #1
-    bl	F_080CE754
+    bl	GetNthWeekdayOfMonth
     add	r6, r0, #0
     mov	r1, r8
     ldr	r0, [r1, #0]
@@ -444,7 +444,7 @@ F_080CE838:
     add	r4, r4, r7
     ldr	r0, [r4, #0]
     add	r1, sp, #8
-    bl	F_080DC970
+    bl	DaysToYearMonthDay
     ldr	r0, [sp, #8]
     lsl	r0, r0, #26
     lsr	r0, r0, #26
@@ -452,7 +452,7 @@ F_080CE838:
     movs	r1, #11
     movs	r2, #3
     movs	r3, #5
-    bl	F_080CE754
+    bl	GetNthWeekdayOfMonth
     ldr	r1, [r4, #0]
     sub	r0, r0, r1
     cmp	r0, r5

@@ -27,7 +27,7 @@ F_0808C2A0:
     add	r0, r4, #0
     movs	r2, #1
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     add	r0, r6, #0
     movs	r1, #10
     bl	__udivsi3

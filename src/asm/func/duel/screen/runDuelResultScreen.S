@@ -70,7 +70,7 @@ RunDuelResultScreen:
     movs	r2, #16
     movs	r3, #8
 .L_skip_3:
-    bl	F_080E3D74
+    bl	LoadTiles2D
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -107,7 +107,7 @@ RunDuelResultScreen:
     lsl	r1, r1, #1
     orr	r3, r1
     movs	r1, #192
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     add	r4, #8
     add	r6, #64
     sub	r5, #1
@@ -142,7 +142,7 @@ RunDuelResultScreen:
     ldr	r3, =0x01200100
 .L_skip_11:
     movs	r1, #192
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     add	r4, #8
     add	r6, #64
     sub	r5, #1
@@ -227,7 +227,7 @@ RunDuelResultScreen:
 .L_skip_18:
     add	r0, r4, #0
     movs	r1, #192
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     add	r7, #64
     add	r6, #8
     add	r5, #1
@@ -263,7 +263,7 @@ RunDuelResultScreen:
     sub	r1, #16
     orr	r3, r1
     movs	r1, #192
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     add	r7, #64
     add	r6, #8
     add	r5, #1
@@ -369,7 +369,7 @@ RunDuelResultScreen:
     orr	r3, r0
     add	r0, r6, #0
     mov	r1, r8
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     add	r6, #64
     add	r4, #8
     add	r5, #1
@@ -400,7 +400,7 @@ RunDuelResultScreen:
     add	r0, r4, #0
     movs	r1, #152
     lsl	r1, r1, #3
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     add	r6, #8
     add	r4, #64
     sub	r5, #1

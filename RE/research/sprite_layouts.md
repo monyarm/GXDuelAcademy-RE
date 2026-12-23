@@ -52,7 +52,7 @@ A scan of the whole ROM for layout headers finds 279 layouts. Not extracted yet:
   tiles through table `0x60BA48`, palettes table `0x798018`).
 - Duel field card sprites: layout tables `0x12765B0`, `0x12845A0`, `0x12A02A0` with tile
   tables `0x1276C28`, `0x1287374`, `0x12A09B0` (palette probably the card frame's).
-- 16 duel cut-in layouts `0x118DA28..` (8 characters, pose + mouth; table `0x118DA04`, `_F_08094708`; the loader sets
+- 16 duel cut-in layouts `0x118DA28..` (8 characters, pose + mouth; table `0x118DA04`, `StartCutIn`; the loader sets
   the 8bpp flag, byte 18 bit 7, so tile columns count 8bpp tiles).
 
 Referenced by code but not extracted yet (tile sheet/palette not identified):

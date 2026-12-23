@@ -145,12 +145,12 @@
   "volcano": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x110F848", "size": "0x1000", "width": 16, "palettes": "0x11129B8"},
   "harbor": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x1110848", "size": "0x1000", "width": 16, "palettes": "0x11129D8"},
   "outdoors": {"run": {"tiles": "default", "palettes": "default_2"}, "dir": "ui/room_frames", "tiles": "0x1111848", "size": "0x1000", "width": 16, "palettes": "0x11129F8"},
-  // Speed-line backdrop of the duel cut-ins (_F_08094708 loads it into BG
+  // Speed-line backdrop of the duel cut-ins (StartCutIn loads it into BG
   // tile VRAM with one of the 5 palettes at random; _F_08094378 scrolls BG0
   // on scanlines 23-103, the cut-in band)
   "cutin_backdrop": {"run": "cutin_backdrop", "dir": "fx", "tiles": "0x118E2D8", "size": "0x800", "width": 8, "palettes": "0x118EAD8",
     "names": ["blue", "green", "yellow", "orange", "pink"]},
-  // OBJ sheets found by tools/find_loads.py (F_080E3D74 copies) with the palette,
+  // OBJ sheets found by tools/find_loads.py (LoadTiles2D copies) with the palette,
   // their screen loads next to them; unpaired sheets show with the duel screen's,
   // number_glyphs palette (display only).,
   "counters": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1112FC8", "size": "0x500", "width": 4, "palettes_from": "number_glyphs/normal"},

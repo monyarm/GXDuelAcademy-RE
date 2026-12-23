@@ -371,7 +371,7 @@ F_080E527C:
     mov	r0, r8
     strh	r0, [r7, #4]
     mov	r0, sp
-    bl	F_080E3B50
+    bl	AddOamEntryAttributes
     add	r0, r5, #0
     ldr	r1, [sp, #8]
     ldrb	r1, [r1, #19]
@@ -626,7 +626,7 @@ F_080E527C:
     orr	r4, r0
     strh	r4, [r7, #4]
     mov	r0, sp
-    bl	F_080E3B50
+    bl	AddOamEntryAttributes
     ldr	r1, [sp, #16]
     sub	r1, #1
     str	r1, [sp, #16]

@@ -79,5 +79,6 @@ extern struct SaveData SaveData;
 #define SAVE_OPTION_0_3         (SAVE_OPTIONS.unk_0_3) /* 0..3, passed + 1 to the fade functions (animation speed?) */
 #define SAVE_CONFIRM_ACTIVATION (SAVE_OPTIONS.unk_0_5) /* ask before activating Quick-Play Spells and Traps */
 #define SAVE_OPTION_0_6         (SAVE_OPTIONS.unk_0_6)
+#define SAVE_SHOW_CUT_INS       (SAVE_OPTIONS.unk_0_7) /* the duelists' cut-ins in a duel (RunCutInScreen) */
 
 #endif

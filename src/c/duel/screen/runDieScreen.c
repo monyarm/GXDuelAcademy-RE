@@ -1,34 +1,10 @@
 #include "global.h"
-
-typedef struct
-{
-    u8 unk0;
-    u8 b0:4;
-    u8 flag:1;
-    u8 b1:3;
-    u8 unk2;
-    u8 unk3;
-    u16 mode;
-    u16 unk6;
-    u32 val;
-    u8 unkC;
-    u8 unkD;
-    u8 phase;
-    u8 unkF;
-} DuelState_t;
-
-extern DuelState_t DuelState_ asm("DuelState");
+#include "structs/DuelState.h"
 
 s32 F_0808E404(u32, u16);
 
 void RunDieScreen(void) {
-    u32 w;
-    u32 hi;
-    u16 lo;
-    w = DuelState_.val;
-    hi = w >> 16;
-    lo = (u16)w;
-    if (F_0808E404(hi, lo) != 0) {
-        DuelState_.flag = 0;
-    }
+    u32 param = DuelState.screen_param;
+
+    if (F_0808E404(param >> 16, param)) DuelState.screen_running = 0;
 }

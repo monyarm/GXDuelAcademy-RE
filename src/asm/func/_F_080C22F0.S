@@ -53,7 +53,7 @@ F_080C22F0:
     ldr	r1, =ui_pda_progress_bar
     movs	r2, #8
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     movs	r0, #0
     bl	F_08001958
     movs	r2, #128

@@ -43,7 +43,7 @@ F_0807D9F4:
     lsl	r3, r3, #16
     lsr	r3, r3, #16
     movs	r2, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r5, =DuelFieldState + 0x4C
     ldr	r0, =sprites_field_cards_b_layouts_table
     add	r4, r4, r0

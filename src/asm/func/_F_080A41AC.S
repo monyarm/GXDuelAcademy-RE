@@ -74,7 +74,7 @@ F_080A41AC:
     ldr	r1, [r1, #104]
     movs	r2, #1
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =0x05000600
     ldr	r1, =exam_ui_palettes_table
     ldr	r1, [r1, #104]

@@ -47,7 +47,7 @@ F_080A985C:
     cmp	r0, #0
     beq	.L_skip_3
     ldr	r0, =ScreenWork
-    ldr	r1, =~ScreenWork_unk_14_6_MASK
+    ldr	r1, =~Date_month_MASK
     ldrh	r2, [r0, #20]
     and	r1, r2
     movs	r2, #192
@@ -81,7 +81,7 @@ F_080A985C:
     cmp	r0, #0
     beq	.L_skip_2
     ldr	r0, =ScreenWork
-    ldr	r1, =~ScreenWork_unk_14_6_MASK
+    ldr	r1, =~Date_month_MASK
     ldrh	r2, [r0, #20]
     and	r1, r2
     strh	r1, [r0, #20]

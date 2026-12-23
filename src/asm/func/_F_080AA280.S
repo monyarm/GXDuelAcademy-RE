@@ -70,7 +70,7 @@ F_080AA280:
     add	r1, r7, #0
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT
     ldr	r1, =ui_name_entry_menu_tabs_pal_0
     movs	r2, #128

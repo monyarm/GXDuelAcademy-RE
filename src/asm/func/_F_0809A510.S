@@ -29,7 +29,7 @@ F_0809A510:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #9
-    ldr	r0, =~DuelFieldState_unk_0_9_MASK
+    ldr	r0, =~DuelFieldState_step_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r4, #0]
@@ -45,7 +45,7 @@ F_0809A510:
     cmp	r0, #0
     beq	.L_skip_3
     ldr	r0, [r4, #0]
-    ldr	r1, =~DuelFieldState_unk_0_9_MASK
+    ldr	r1, =~DuelFieldState_step_MASK
     and	r0, r1
     str	r0, [r4, #0]
     movs	r0, #1

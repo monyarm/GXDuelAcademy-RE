@@ -80,7 +80,7 @@ F_080DB834:
     add	r1, r4, #0
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x600
     movs	r2, #128
     lsl	r2, r2, #6
@@ -88,7 +88,7 @@ F_080DB834:
     add	r1, r4, #0
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     add	r4, r6, #0
     add	r4, #71
     ldr	r0, =sprites_winged_kuriboh_layout

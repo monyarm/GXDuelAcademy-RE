@@ -348,7 +348,7 @@ ObjAnimeDraw:
     mov	r4, r8
     strh	r4, [r7, #4]
     mov	r0, sp
-    bl	F_080E3B50
+    bl	AddOamEntryAttributes
     movs	r0, #1
     ldr	r5, [sp, #8]
     ldrb	r5, [r5, #19]
@@ -468,7 +468,7 @@ ObjAnimeDraw:
     orr	r4, r7
     strh	r4, [r5, #4]
     mov	r0, sp
-    bl	F_080E3B50
+    bl	AddOamEntryAttributes
     ldr	r0, [sp, #16]
     sub	r0, #1
     str	r0, [sp, #16]

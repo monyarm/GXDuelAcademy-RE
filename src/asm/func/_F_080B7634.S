@@ -36,7 +36,7 @@ F_080B7634:
     add	r1, r6, #0
     movs	r2, #2
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     add	r4, #192
     lsl	r4, r4, #5
     add	r4, r9
@@ -44,7 +44,7 @@ F_080B7634:
     add	r1, r7, #0
     movs	r2, #2
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     mov	r0, r8
     add	r0, #1
     lsl	r0, r0, #16

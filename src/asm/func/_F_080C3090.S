@@ -63,7 +63,7 @@ F_080C3090:
     ldr	r1, =ui_pda_schedule_panels
     movs	r2, #22
     movs	r3, #12
-    bl	F_080E3D74
+    bl	LoadTiles2D
     movs	r0, #0
     strh	r0, [r5, #18]
     movs	r0, #1

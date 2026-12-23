@@ -150,7 +150,7 @@ DrawQuestion:
     add	r1, r5, #0
     movs	r2, #4
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r3, =0x00000811
     add	r4, r4, r3
     movs	r0, #128
@@ -251,7 +251,7 @@ DrawQuestion:
     add	r0, r4, #0
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     movs	r3, #128
     add	r8, r3
     add	r6, #1
@@ -323,7 +323,7 @@ DrawQuestion:
     add	r0, r4, #0
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     movs	r3, #128
     add	r8, r3
     add	r6, #1

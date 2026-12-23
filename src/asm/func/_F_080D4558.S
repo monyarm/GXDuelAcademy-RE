@@ -109,7 +109,7 @@ F_080D4558:
     ldr	r1, =ui_card_info_frame_small
     movs	r2, #8
     movs	r3, #8
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r4, =OBJ_PLTT
     ldr	r1, =ui_pack_card_backs_pal
     add	r0, r4, #0
@@ -119,7 +119,7 @@ F_080D4558:
     ldr	r1, =ui_pack_opening_bits
     movs	r2, #3
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r1, =fx_transition_patterns_pal
     add	r0, r4, #0
     movs	r2, #32
@@ -128,12 +128,12 @@ F_080D4558:
     ldr	r1, =ui_pack_card_backs
     movs	r2, #8
     movs	r3, #8
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x2200
     ldr	r1, =fx_transition_patterns
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r4, =UnkRam_0203CDE0
     ldr	r1, =fx_transition_patterns_layout
     movs	r2, #136

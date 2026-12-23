@@ -131,7 +131,7 @@ F_080C7AA4:
     ldr	r1, =ui_cursor_arrows
     movs	r2, #16
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r4, =UnkRam_02019D80
     ldr	r6, =ui_cursor_arrows_layout
     ldr	r5, =0x00200002

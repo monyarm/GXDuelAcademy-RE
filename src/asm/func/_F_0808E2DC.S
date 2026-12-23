@@ -32,10 +32,10 @@ F_0808E2DC:
     ldr	r1, =ui_duel_text_round
     movs	r2, #16
     movs	r3, #12
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r4, =DuelFieldState + 0x4C
     ldr	r1, =ui_duel_text_round_layout
-    ldr	r2, =UnkRam_0200000A
+    ldr	r2, =(0x200 << 16) | 10
     add	r0, r4, #0
     movs	r3, #1
     bl	ObjAnimeInit

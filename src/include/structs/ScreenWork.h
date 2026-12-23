@@ -1,7 +1,8 @@
 #ifndef SCREEN_WORK_H
 #define SCREEN_WORK_H
 
-#include "structs/SpriteObject.h"
+#include "structs/Date.h"
+#include "structs/ObjAnime.h"
 
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct ScreenWork
@@ -9,9 +10,9 @@ struct ScreenWork
     u32 unk_0_0:4;
     s32 unk_0_4:12;
     u16 unk_2;
-    u16 unk_4_0:6;
-    u16 unk_4_6:4;
-    u16 unk_4_10:6;
+    u16 date_year:6; /* a struct Date without its padding */
+    u16 date_month:4;
+    u16 date_day:6;
     u16 unk_6_0:9;
     u16 unk_6_9:7;
     u32 unk_8_0:12;
@@ -27,9 +28,20 @@ struct ScreenWork
     u16 unk_14_6:4;
     u16 unk_14_10:6;
     u16 unk_16;
-    struct SpriteObject unk_18[3];
+    struct ObjAnime objects[3];
 }; /* size 0x54 */
 
 extern struct ScreenWork ScreenWork;
+
+/* the calendar's use of the same memory */
+struct CalendarScreen
+{
+    u8 unk_0[0x18];
+    u32 day;           /* the number of a day in the month shown */
+    u32 first_day;     /* of the first day in the grid */
+    struct Date month; /* the month shown */
+    struct Date first; /* the first day in the grid */
+};
+#define CALENDAR_SCREEN ((struct CalendarScreen *)&ScreenWork)
 
 #endif

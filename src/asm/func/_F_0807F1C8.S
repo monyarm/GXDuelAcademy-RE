@@ -71,12 +71,12 @@ F_0807F1C8:
     mov	r1, ip
     movs	r2, #4
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x700
     ldr	r1, =sprites_field_card_icon
     movs	r2, #4
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x1C0
     ldr	r4, =sprites_field_hands_c + 0x1000
     movs	r5, #16

@@ -76,7 +76,7 @@ F_0808C658:
     ldr	r1, =ui_duel_small_digits
     movs	r2, #10
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x69C0
     ldr	r5, =ui_duel_timer
     movs	r4, #4
@@ -285,12 +285,12 @@ F_0808C658:
     ldr	r0, =OBJ_VRAM + 0x6900
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =ui_duel_checkbox
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r6, =card_stats
     ldr	r5, =ScreenWork
     ldrh	r2, [r5, #8]
@@ -320,7 +320,7 @@ F_0808C658:
     add	r1, r1, r2
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     b	.L_skip_9
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

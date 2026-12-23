@@ -23,7 +23,7 @@ F_08081E50:
 .L_loop:
     movs	r2, #4
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     movs	r0, #30
     movs	r1, #2
     bl	F_080DEE70
@@ -55,7 +55,7 @@ F_08081E50:
     ldr	r1, =fx_special_win_b
     movs	r2, #4
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r2, =0x00001086
     ldr	r3, =str_chain_resolving
     movs	r0, #2
@@ -69,7 +69,7 @@ F_08081E50:
     ldr	r1, =fx_special_win_a
     movs	r2, #4
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r2, =0x00001087
     ldr	r3, =str_chain_activating
     movs	r0, #2

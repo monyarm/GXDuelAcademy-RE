@@ -145,7 +145,7 @@ F_080AE458:
     add	r1, r4, #0
     movs	r2, #12
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
 .L_return:
     pop	{r4, r5, r6}
     pop	{r0}

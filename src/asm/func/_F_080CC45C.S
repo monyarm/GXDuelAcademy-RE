@@ -339,7 +339,7 @@ F_080CC45C:
     mov	r1, sp
     mov	r2, r8
     add	r3, r7, #0
-    bl	F_080DC970
+    bl	DaysToYearMonthDay
     ldr	r1, [sp, #4]
     cmp	r1, #12
     bne	.L_skip_10

@@ -3,5 +3,5 @@
 extern u32 ui_hand_cursor;
 
 void F_080BAF38(void) {
-    F_080E3D74((u32)&OBJ_VRAM + 11072, &ui_hand_cursor, 4, 8);
+    LoadTiles2D((u32)&OBJ_VRAM + 11072, &ui_hand_cursor, 4, 8);
 }

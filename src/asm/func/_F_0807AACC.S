@@ -71,12 +71,12 @@ F_0807AACC:
     mov	r1, ip
     movs	r2, #2
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x740
     ldr	r1, =sprites_field_card_slot
     movs	r2, #2
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x1C0
     ldr	r4, =sprites_field_hands_a + 0x1000
     movs	r5, #16

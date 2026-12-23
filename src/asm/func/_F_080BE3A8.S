@@ -45,7 +45,7 @@ F_080BE3A8:
     add	r3, sp, #8
     add	r0, r4, #0
     mov	r1, sp
-    bl	F_080DC970
+    bl	DaysToYearMonthDay
     add	r1, r4, #1
     ldr	r0, [sp, #8]
     sub	r4, r1, r0
@@ -62,7 +62,7 @@ F_080BE3A8:
     add	r2, sp, #16
     add	r3, sp, #20
     add	r0, r4, #0
-    bl	F_080DC970
+    bl	DaysToYearMonthDay
     add	r1, r4, #1
     ldr	r0, [sp, #20]
     sub	r4, r1, r0

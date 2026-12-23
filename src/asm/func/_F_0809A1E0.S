@@ -150,34 +150,34 @@ F_0809A1E0:
     mov	r1, r8
     movs	r2, #10
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x380
     ldr	r5, =ui_duel_counters
     add	r1, r5, #0
     movs	r2, #4
     movs	r3, #10
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x2180
     movs	r2, #160
     lsl	r2, r2, #3
     add	r1, r5, r2
     movs	r2, #4
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x2200
     movs	r2, #192
     lsl	r2, r2, #3
     add	r1, r5, r2
     movs	r2, #4
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x2280
     movs	r2, #224
     lsl	r2, r2, #3
     add	r1, r5, r2
     movs	r2, #4
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x640
     movs	r2, #128
     lsl	r2, r2, #4
@@ -192,7 +192,7 @@ F_0809A1E0:
     add	r1, r4, #0
     movs	r2, #4
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x2760
     movs	r1, #128
     lsl	r1, r1, #2
@@ -200,7 +200,7 @@ F_0809A1E0:
     add	r1, r4, #0
     movs	r2, #1
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x2700
     movs	r2, #130
     lsl	r2, r2, #4
@@ -250,7 +250,7 @@ F_0809A1E0:
     movs	r0, #1
     bl	F_08099BD0
     ldr	r0, [r5, #0]
-    ldr	r1, =~DuelFieldState_unk_0_9_MASK
+    ldr	r1, =~DuelFieldState_step_MASK
     and	r0, r1
     str	r0, [r5, #0]
     movs	r0, #1

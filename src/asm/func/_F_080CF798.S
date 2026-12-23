@@ -1558,7 +1558,7 @@ F_080CF798:
     movs	r0, #0
     movs	r1, #10
     movs	r2, #16
-    bl	F_080CF774
+    bl	GetEventDay
     add	r6, r0, #0
     ldr	r2, =SaveData
     ldr	r0, =WeekDay - SaveData
@@ -1648,7 +1648,7 @@ F_080CF798:
     movs	r0, #0
     movs	r1, #11
     movs	r2, #2
-    bl	F_080CF774
+    bl	GetEventDay
     add	r6, r0, #0
     ldr	r1, =SaveData
     ldr	r0, =WeekDay - SaveData
@@ -2692,7 +2692,7 @@ F_080CF798:
     add	r0, r4, r1
     ldr	r0, [r0, #0]
     ldr	r1, [sp, #76]
-    bl	F_080DCA00
+    bl	DaysToDate
     add	r1, sp, #44
     movs	r0, #240
     lsl	r0, r0, #2
@@ -2874,7 +2874,7 @@ F_080CF798:
     add	r0, r4, r3
     ldr	r0, [r0, #0]
     ldr	r1, [sp, #80]
-    bl	F_080DCA00
+    bl	DaysToDate
     add	r1, sp, #48
     movs	r0, #240
     lsl	r0, r0, #2
@@ -3035,7 +3035,7 @@ F_080CF798:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     ldr	r1, [sp, #84]
-    bl	F_080DCA00
+    bl	DaysToDate
     add	r1, sp, #52
     movs	r0, #240
     lsl	r0, r0, #2

@@ -77,7 +77,7 @@ F_080EC2D4:
     add	r1, r1, r2
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
 .L_skip_2:
     add	r5, r4, #0
     cmp	r6, #7

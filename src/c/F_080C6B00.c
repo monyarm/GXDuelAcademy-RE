@@ -16,7 +16,7 @@ s32 F_080C6B00(void) {
     p0[4] = GetDuelStatByType(0, 2);
     p0[5] = GetDuelStatByType(0, 3);
     FastClearMemory((u32)&OAM, 128 << 3);
-    F_080E3D74((u32)&OBJ_VRAM + 25024, &ui_pda_record_digits, 11, 2);
+    LoadTiles2D((u32)&OBJ_VRAM + 25024, &ui_pda_record_digits, 11, 2);
     LoadDataInWordChuncks((u32)&OBJ_PLTT + 256, &ui_pda_record_digits_pal, 32);
     F_080C68AC();
     F_080C6A18();

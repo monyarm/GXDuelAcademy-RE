@@ -1,16 +1,19 @@
 #ifndef DUEL_FIELD_STATE_H
 #define DUEL_FIELD_STATE_H
 
+#include "structs/ObjAnime.h"
+
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct DuelFieldState
 {
     u32 unk_0_0:9;
-    u32 unk_0_9:8;
-    u32 unk_0_17:15;
-    u16 unk_4_0:1;
-    u16 unk_4_1:15;
+    u32 step:8; /* of the running effect: a cut-in, a new field mat, ... */
+    u32 unk_0_17:8;
+    u32 layout:2; /* of the duel field, 0..2 (duel_field_maps) */
+    u32 unk_0_27:5;
+    u16 flags;
     u16 unk_6;
-    u16 unk_8;
+    u16 mat; /* the field mat shown, or to change to (FIELD_MAT_CASES) */
     u16 unk_A;
     u16 unk_C;
     u16 unk_E;
@@ -45,24 +48,8 @@ struct DuelFieldState
     u8 unk_31;
     u8 unk_32[2];
     u32 unk_34;
-    u8 unk_38[0xE];
-    u8 unk_46;
-    u8 unk_47[3];
-    u8 unk_4A_0:4;
-    u8 unk_4A_4:4;
-    u8 unk_4B;
-    u8 unk_4C[8];
-    u32 unk_54;
-    u8 unk_58[1];
-    u8 unk_59;
-    u8 unk_5A;
-    u8 unk_5B;
-    u8 unk_5C[2];
-    u8 unk_5E_0:4;
-    u8 unk_5E_4:4;
-    u8 unk_5F_0:1;
-    u8 unk_5F_1:2;
-    u8 unk_5F_3:5;
+    struct ObjAnime unk_38;
+    struct ObjAnime screen_object; /* of the current duel screen state */
     u8 unk_60;
     u8 unk_61;
     u8 unk_62;

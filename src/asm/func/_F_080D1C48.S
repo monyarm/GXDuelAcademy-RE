@@ -65,7 +65,7 @@ F_080D1C48:
     add	r0, r4, #0
     movs	r1, #128
     mov	r3, sl
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     movs	r1, #128
     lsl	r1, r1, #6
     add	r0, r1, #0
@@ -86,7 +86,7 @@ F_080D1C48:
     add	r0, r7, #0
     movs	r1, #192
     mov	r3, sl
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4

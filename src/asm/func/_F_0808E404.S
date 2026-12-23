@@ -44,7 +44,7 @@ F_0808E404:
     ldr	r1, =ui_duel_dice
     movs	r2, #16
     movs	r3, #11
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0xE0
     lsl	r1, r4, #5
     ldr	r2, =ui_duel_dice_pal_0

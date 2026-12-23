@@ -392,7 +392,7 @@ F_0809CE64:
     add	r1, r1, r2
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, [sp, #8]
     add	r0, #48
     lsl	r0, r0, #1
@@ -452,7 +452,7 @@ F_0809CE64:
     ldr	r1, =icon_attribute_small_spell
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, [sp, #8]
     add	r0, #48
     lsl	r0, r0, #1
@@ -515,7 +515,7 @@ F_0809CE64:
     ldr	r1, =icon_attribute_small_trap
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, [sp, #8]
     add	r0, #48
     lsl	r0, r0, #1

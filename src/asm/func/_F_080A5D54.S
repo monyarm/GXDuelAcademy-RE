@@ -17,7 +17,7 @@ F_080A5D54:
     ldr	r1, [r1, #0]
     movs	r2, #12
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT
     ldr	r1, =exam_ui_palettes_table
     add	r4, r4, r1

@@ -407,12 +407,12 @@ F_080910D8:
     ldr	r1, =fx_shatter
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x4200
     ldr	r1, =fx_shatter_part2
     movs	r2, #16
     movs	r3, #15
-    bl	F_080E3D74
+    bl	LoadTiles2D
     add	r5, r4, #0
     add	r5, #76
     ldr	r6, =fx_shatter_layout

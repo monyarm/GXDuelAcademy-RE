@@ -1,7 +1,7 @@
 #ifndef TIMED_DUEL_SCREEN_H
 #define TIMED_DUEL_SCREEN_H
 
-#include "structs/SpriteObject.h"
+#include "structs/ObjAnime.h"
 
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct TimedDuelScreen
@@ -10,9 +10,9 @@ struct TimedDuelScreen
     u16 unk_A_0:4;
     u16 unk_A_4:8;
     u16 unk_A_12:4;
-    u16 unk_C_0:6;
-    u16 unk_C_6:4;
-    u16 unk_C_10:6;
+    u16 date_year:6; /* a struct Date without its padding */
+    u16 date_month:4;
+    u16 date_day:6;
     u16 unk_E;
     u8 unk_10[6];
     u8 unk_16_0:4;
@@ -27,7 +27,7 @@ struct TimedDuelScreen
     u8 unk_1D[1];
     u16 unk_1E;
     u32 unk_20;
-    struct SpriteObject unk_24[2]; /* _F_080EB160, _F_080C98CC */
+    struct ObjAnime objects[2]; /* _F_080EB160, _F_080C98CC */
 }; /* size 0x4C */
 
 extern struct TimedDuelScreen TimedDuelScreen;

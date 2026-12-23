@@ -9,7 +9,7 @@ F_08090860:
     ldr	r1, =fx_sparkle
     movs	r2, #16
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r5, =DuelFieldState + 0x4C
     ldr	r1, =fx_sparkle_layout
     ldr	r2, =SaveData+1

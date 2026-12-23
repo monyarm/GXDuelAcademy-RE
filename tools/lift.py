@@ -1098,33 +1098,35 @@ def item_name(item: str) -> str:
     m = re.match(r'(?:typedef\s+)?(struct|union|enum)\s+(\w+)\s*\{', item)
     if m and not item.startswith('typedef'):
         return f'{m[1]} {m[2]}'
+    item = re.sub(r'\s*__attribute__\s*\(\(.*?\)\)+', '', item)
     head = item.split('{')[0] if '(' in item.split('{')[0] or not item.startswith('typedef') else item
     m = re.search(r'(\w+)\s*(?:\(|\[|;|=|$)', re.sub(r'\{.*\}', '', head, flags=re.S).strip())
     return m[1] if m else item
 
 
 @functools.lru_cache(maxsize=None)
-def header_items() -> frozenset:
+def header_items(includes: str = '') -> frozenset:
     pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', *paths.c_include_args(), '-'],
-                         input='#include "global.h"\n#include "ram.h"\n', capture_output=True, text=True,
-                         check=True).stdout
+                         input='#include "global.h"\n#include "ram.h"\n' + includes,
+                         capture_output=True, text=True, check=True).stdout
     return frozenset(item_name(x) for x in top_items(pre))
 
 
 def permuted_source(stem: str, src: str):
     """The best permuter output for STEM (tmp/permute/STEM/output-*/source.c, preprocessed
-    and reformatted) as a C file again: its items the headers do not declare, under SRC's
-    compiler/flags lines.  (score, text), or None without output."""
+    and reformatted) as a C file again: SRC's compiler/flags and #include lines, then the
+    items those headers do not declare.  (score, text), or None without output."""
     pd = os.path.join(ROOT, 'tmp', 'permute', stem)
     outs = sorted((int(m[1]), o) for o in (os.listdir(pd) if os.path.isdir(pd) else ())
                   if (m := re.match(r'output-(\d+)-', o)))
     if not outs:
         return None
     body = open(os.path.join(pd, outs[0][1], 'source.c')).read()
-    keep = [x for x in top_items(body) if item_name(x) not in header_items()]
+    includes = ''.join(l + '\n' for l in src.split('\n') if l.startswith('#include'))
+    keep = [x for x in top_items(body) if item_name(x) not in header_items(includes)]
     marks = ''.join(l + '\n' for l in src.split('\n')[:2]
                     if l.startswith((COMPILER_MARK, FLAGS_MARK)))
-    return outs[0][0], marks + '\n\n'.join(keep) + '\n'
+    return outs[0][0], marks + includes + '\n' + '\n\n'.join(keep) + '\n'
 
 
 def apply(stems: list, results: dict) -> int:

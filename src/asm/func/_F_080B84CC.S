@@ -32,7 +32,7 @@ F_080B84CC:
     add	r1, r4, #0
     movs	r2, #2
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     movs	r0, #192
     lsl	r0, r0, #2
     add	r4, r4, r0
@@ -40,7 +40,7 @@ F_080B84CC:
     add	r1, r4, #0
     movs	r2, #2
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     pop	{r4}
     pop	{r0}
     bx	r0

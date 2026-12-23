@@ -37,7 +37,7 @@ F_0809D650:
     add	r0, r5, #0
     movs	r2, #2
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     add	r5, #64
     movs	r4, #0
     add	r0, sp, #68
@@ -66,7 +66,7 @@ F_0809D650:
     add	r0, r5, #0
     movs	r2, #2
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     add	r5, #64
     movs	r4, #0
 .L_loop_2:
@@ -91,7 +91,7 @@ F_0809D650:
     add	r0, r5, #0
     movs	r2, #2
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r5, =UnkRam_03001844
     ldr	r1, =0x00280058
     ldr	r2, =0x00040008

@@ -32,7 +32,7 @@ F_0809BA5C:
     ldr	r1, =ui_duel_coin
     movs	r2, #16
     movs	r3, #10
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0xE0
     ldr	r1, =ui_duel_coin_pal
     movs	r2, #32

@@ -58,8 +58,7 @@ struct SysState
     u32 unk_1F4_14:8;
     u32 unk_1F4_22:10;
     u8 unk_1F8[2];
-    u16 unk_1FA_0:1;
-    u16 unk_1FA_1:15;
+    u16 frame_count;
     u16 unk_1FC_0:6;
     u16 unk_1FC_6:10;
     u16 unk_1FE_0:15;

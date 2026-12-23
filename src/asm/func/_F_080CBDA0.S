@@ -21,7 +21,7 @@ F_080CBDA0:
     add	r2, sp, #4
     add	r3, sp, #8
     mov	r1, sp
-    bl	F_080DC970
+    bl	DaysToYearMonthDay
     sub	r0, r5, #2
     cmp	r0, #22
     bls	.L_skip

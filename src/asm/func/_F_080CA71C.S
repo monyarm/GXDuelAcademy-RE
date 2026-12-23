@@ -76,7 +76,7 @@ F_080CA71C:
     ldr	r1, =ui_puzzle_selector_arrows
     movs	r2, #16
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT
     add	r1, r4, #0
     movs	r2, #32

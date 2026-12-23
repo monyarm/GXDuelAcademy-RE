@@ -47,7 +47,7 @@ F_080EC910:
     add	r0, r6, #0
     movs	r2, #4
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     movs	r7, #0
     str	r4, [sp, #0]
     movs	r4, #128

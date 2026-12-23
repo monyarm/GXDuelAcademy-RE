@@ -19,7 +19,7 @@ F_080BAFF8:
     ldr	r1, =ui_hand_cursor
     movs	r2, #4
     movs	r3, #8
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldrb	r0, [r5, #16]
     add	r0, #1
     strb	r0, [r5, #16]

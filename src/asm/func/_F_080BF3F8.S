@@ -128,7 +128,7 @@ F_080BF3F8:
     add	r5, #33
     ldrb	r3, [r5, #0]
     lsr	r2, r3, #2
-    bl	F_080DC880
+    bl	DateToDays
     str	r0, [r4, #24]
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #26
@@ -149,7 +149,7 @@ F_080BF3F8:
     orr	r0, r1
     strb	r0, [r5, #0]
 .L_skip_8:
-    bl	F_080BEB54
+    bl	UpdateCalendarGrid
     movs	r0, #31
     neg	r0, r0
     ldrb	r3, [r7, #0]
@@ -223,7 +223,7 @@ F_080BF3F8:
     add	r5, #33
     ldrb	r3, [r5, #0]
     lsr	r2, r3, #2
-    bl	F_080DC880
+    bl	DateToDays
     str	r0, [r4, #24]
     ldrb	r6, [r6, #0]
     lsl	r0, r6, #26
@@ -244,7 +244,7 @@ F_080BF3F8:
     orr	r0, r1
     strb	r0, [r5, #0]
 .L_skip_11:
-    bl	F_080BEB54
+    bl	UpdateCalendarGrid
     add	r0, r4, #0
     add	r0, #40
     movs	r1, #31
@@ -283,7 +283,7 @@ F_080BF3F8:
     str	r0, [r5, #24]
     add	r1, r5, #0
     add	r1, #32
-    bl	F_080DCA00
+    bl	DaysToDate
     ldrh	r2, [r5, #32]
     lsl	r1, r2, #22
     lsr	r0, r1, #28
@@ -291,7 +291,7 @@ F_080BF3F8:
     beq	.L_skip_14
     bl	F_080BEAC8
 .L_skip_14:
-    bl	F_080BEB54
+    bl	UpdateCalendarGrid
     add	r1, r5, #0
     add	r1, #40
     movs	r0, #31
@@ -332,7 +332,7 @@ F_080BF3F8:
     str	r0, [r5, #24]
     add	r1, r5, #0
     add	r1, #32
-    bl	F_080DCA00
+    bl	DaysToDate
     ldrh	r2, [r5, #32]
     lsl	r1, r2, #22
     lsr	r0, r1, #28
@@ -340,7 +340,7 @@ F_080BF3F8:
     beq	.L_skip_17
     bl	F_080BEAC8
 .L_skip_17:
-    bl	F_080BEB54
+    bl	UpdateCalendarGrid
     add	r1, r5, #0
     add	r1, #40
     movs	r0, #31
@@ -380,7 +380,7 @@ F_080BF3F8:
     str	r0, [r5, #24]
     add	r1, r5, #0
     add	r1, #32
-    bl	F_080DCA00
+    bl	DaysToDate
     ldrh	r2, [r5, #32]
     lsl	r1, r2, #22
     lsr	r0, r1, #28
@@ -388,7 +388,7 @@ F_080BF3F8:
     beq	.L_skip_20
     bl	F_080BEAC8
 .L_skip_20:
-    bl	F_080BEB54
+    bl	UpdateCalendarGrid
     add	r1, r5, #0
     add	r1, #40
     movs	r0, #31
@@ -428,7 +428,7 @@ F_080BF3F8:
     str	r0, [r5, #24]
     add	r1, r5, #0
     add	r1, #32
-    bl	F_080DCA00
+    bl	DaysToDate
     ldrh	r2, [r5, #32]
     lsl	r1, r2, #22
     lsr	r0, r1, #28
@@ -436,7 +436,7 @@ F_080BF3F8:
     beq	.L_skip_23
     bl	F_080BEAC8
 .L_skip_23:
-    bl	F_080BEB54
+    bl	UpdateCalendarGrid
     add	r1, r5, #0
     add	r1, #40
     movs	r0, #31

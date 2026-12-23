@@ -361,7 +361,7 @@ F_0807FEB4:
     add	r4, r1, #0
 .L_skip_15:
     ldr	r0, [r4, #0]
-    ldr	r1, =~DuelFieldState_unk_0_9_MASK
+    ldr	r1, =~DuelFieldState_step_MASK
     and	r0, r1
     str	r0, [r4, #0]
     movs	r3, #0
@@ -452,7 +452,7 @@ F_0807FEB4:
 .L_skip_36:
     ldr	r2, =DuelFieldState
     ldr	r0, [r2, #0]
-    ldr	r1, =~DuelFieldState_unk_0_9_MASK
+    ldr	r1, =~DuelFieldState_step_MASK
     and	r0, r1
     str	r0, [r2, #0]
     ldr	r0, =0xFFFFFE01

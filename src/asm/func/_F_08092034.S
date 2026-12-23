@@ -187,19 +187,19 @@ F_08092034:
     add	r1, r4, #0
     movs	r2, #4
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x40
     ldr	r3, =0xFFFFFF00
     add	r4, r4, r3
     add	r1, r4, #0
     movs	r2, #4
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x3800
     ldr	r1, =ui_duel_command_icons
     movs	r2, #26
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     pop	{r3, r4}
     mov	r8, r3
     mov	r9, r4

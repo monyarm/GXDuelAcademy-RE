@@ -16,7 +16,7 @@ F_080B8150:
     strh	r0, [r1, #0]
     ldr	r2, =DuelFieldState
     ldr	r0, [r2, #0]
-    ldr	r1, =~DuelFieldState_unk_0_9_MASK
+    ldr	r1, =~DuelFieldState_step_MASK
     and	r0, r1
     str	r0, [r2, #0]
     ldr	r4, =UnkRam_0202824C

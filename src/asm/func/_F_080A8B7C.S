@@ -69,7 +69,7 @@ F_080A8B7C:
     and	r0, r5
     cmp	r0, #0
     beq	.L_skip_6
-    ldr	r0, =~ScreenWork_unk_14_6_MASK
+    ldr	r0, =~Date_month_MASK
     ldrh	r2, [r4, #20]
     and	r0, r2
     movs	r3, #160
@@ -158,7 +158,7 @@ F_080A8B7C:
     cmp	r0, #0
     beq	.L_skip_12
     ldr	r2, =ScreenWork
-    ldr	r0, =~ScreenWork_unk_14_6_MASK
+    ldr	r0, =~Date_month_MASK
     ldrh	r1, [r2, #20]
     and	r0, r1
     strh	r0, [r2, #20]

@@ -33,7 +33,7 @@ F_080C0AA4:
     add	r0, r0, r2
     movs	r2, #12
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     pop	{r4}
     pop	{r0}
     bx	r0

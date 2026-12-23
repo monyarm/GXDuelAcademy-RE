@@ -10,12 +10,12 @@ F_08091AB0:
     ldr	r1, =ui_card_info_frame_small
     movs	r2, #8
     movs	r3, #8
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x3800
     ldr	r1, =ui_duel_lp_digits
     movs	r2, #26
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r1, =ActionQueue
     movs	r0, #128
     lsl	r0, r0, #8

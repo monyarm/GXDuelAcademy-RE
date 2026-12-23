@@ -35,15 +35,15 @@ F_08084460:
     ldr	r1, =sprites_destiny_board_letters
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x4200
     ldr	r1, =sprites_destiny_board_letters_part2
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r4, =UnkRam_0202B4D8
     ldr	r1, =sprites_destiny_board_letters_layout
-    ldr	r2, =UnkRam_0200000A
+    ldr	r2, =(0x200 << 16) | 10
     add	r0, r4, #0
     movs	r3, #1
     bl	ObjAnimeInit

@@ -70,7 +70,7 @@ F_080C8C7C:
     ldrb	r2, [r0, #11]
     orr	r1, r2
     strb	r1, [r0, #11]
-    ldr	r1, =~TimedDuelScreen_unk_C_6_MASK
+    ldr	r1, =~Date_month_MASK
     ldrh	r2, [r0, #12]
     and	r1, r2
     strh	r1, [r0, #12]

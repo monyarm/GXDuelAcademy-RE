@@ -1,15 +1,17 @@
 #include "global.h"
+#include "game/calendar.h"
 
-s32 F_080CE7A0(u32 a0, u32 a1) {
-    if (a1 == 8) {
-        a1 = 9;
-    } else {
-        if (a1 == 12) {
-            a1 = 1;
-            a0 = a0 + 1;
-        }
+s32 GetNthWeekdayOfMonth(u32 year, u32 month, u32 n, u32 weekday);
+
+/* the 4th Friday of a month; of September and January for August and December */
+s32 F_080CE7A0(u32 year, u32 month) {
+    if (month == 8) {
+        month = 9;
+    } else if (month == 12) {
+        month = 1;
+        year++;
     }
-    F_080DC914(a0, a1, 1);
-    F_080DC880(a0, a1, 1);
-    return F_080CE754(a0, a1, 4, 5);
+    GetWeekday(year, month, 1);
+    DateToDays(year, month, 1);
+    return GetNthWeekdayOfMonth(year, month, 4, 5);
 }

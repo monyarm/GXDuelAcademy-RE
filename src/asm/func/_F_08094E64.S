@@ -21,7 +21,7 @@ F_08094E64:
     add	r1, r4, #0
     movs	r2, #4
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x2740
     movs	r1, #224
     lsl	r1, r1, #3
@@ -29,7 +29,7 @@ F_08094E64:
     add	r1, r4, #0
     movs	r2, #1
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     movs	r5, #0
     ldr	r2, [sp, #0]
     cmp	r5, r2
@@ -125,7 +125,7 @@ F_08094E64:
 .L_skip_6:
     movs	r2, #1
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     b	.L_skip_13
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -134,7 +134,7 @@ F_08094E64:
     ldr	r1, =ui_duel_bar_tile
     movs	r2, #1
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
 .L_skip_13:
     add	r4, #32
     add	r6, #32

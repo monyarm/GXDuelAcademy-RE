@@ -56,7 +56,7 @@ F_08000230:
     ldr	r1, [r1, #0]
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldrb	r4, [r4, #2]
     lsl	r0, r4, #5
     ldr	r1, =OBJ_PLTT

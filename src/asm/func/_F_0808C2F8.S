@@ -300,7 +300,7 @@ F_0808C2F8:
     ldr	r1, =ui_card_info_frame_small
     movs	r2, #8
     movs	r3, #8
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x180
     ldr	r4, =ScreenWork
     ldrh	r2, [r4, #8]

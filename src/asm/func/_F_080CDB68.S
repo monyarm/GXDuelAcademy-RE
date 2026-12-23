@@ -159,7 +159,7 @@ F_080CDB68:
     movs	r0, #0
     movs	r1, #11
     movs	r2, #3
-    bl	F_080DC880
+    bl	DateToDays
     ldr	r1, [r4, #0]
     cmp	r1, r0
     bcc	.L_skip_7
@@ -206,7 +206,7 @@ F_080CDB68:
     movs	r0, #1
     movs	r1, #1
     movs	r2, #10
-    bl	F_080DC880
+    bl	DateToDays
     ldr	r1, [r4, #0]
     cmp	r1, r0
     bcc	.L_skip_10
@@ -246,7 +246,7 @@ F_080CDB68:
     movs	r0, #1
     movs	r1, #10
     movs	r2, #1
-    bl	F_080DC880
+    bl	DateToDays
     ldr	r1, [r4, #0]
     cmp	r1, r0
     bcc	.L_skip_13
@@ -293,7 +293,7 @@ F_080CDB68:
     movs	r0, #1
     movs	r1, #10
     movs	r2, #1
-    bl	F_080DC880
+    bl	DateToDays
     ldr	r1, [r4, #0]
     cmp	r1, r0
     bcc	.L_skip_16
@@ -775,7 +775,7 @@ F_080CDB68:
     ldr	r0, [r0, #0]
     add	r4, sp, #8
     add	r1, r4, #0
-    bl	F_080DCA00
+    bl	DaysToDate
     movs	r0, #63
     ldrb	r2, [r4, #0]
     and	r0, r2
@@ -960,7 +960,7 @@ F_080CDB68:
     ldr	r0, [r4, #0]
     add	r4, sp, #12
     add	r1, r4, #0
-    bl	F_080DCA00
+    bl	DaysToDate
     movs	r0, #240
     lsl	r0, r0, #2
     ldrh	r4, [r4, #0]
@@ -1007,7 +1007,7 @@ F_080CDB68:
     ldr	r0, [r4, #0]
     add	r4, sp, #16
     add	r1, r4, #0
-    bl	F_080DCA00
+    bl	DaysToDate
     movs	r0, #240
     lsl	r0, r0, #2
     ldrh	r4, [r4, #0]

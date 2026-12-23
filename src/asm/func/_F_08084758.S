@@ -52,22 +52,22 @@ F_08084758:
     ldr	r1, =sprites_destiny_board_letters
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x200
     ldr	r1, =sprites_destiny_board_letters_part2
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =sprites_destiny_board_effects
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x4200
     ldr	r1, =sprites_destiny_board_effects_part2
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     movs	r7, #0
     movs	r6, #192
     lsl	r6, r6, #11
@@ -102,7 +102,7 @@ F_08084758:
     mov	r4, r9
     sub	r4, #40
     ldr	r1, =sprites_destiny_board_effects_layout
-    ldr	r2, =UnkRam_0200000A
+    ldr	r2, =(0x200 << 16) | 10
     add	r0, r4, #0
     movs	r3, #1
     bl	ObjAnimeInit

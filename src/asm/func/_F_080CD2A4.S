@@ -11,7 +11,7 @@ F_080CD2A4:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     mov	r1, sp
-    bl	F_080DCA00
+    bl	DaysToDate
     ldr	r1, =SysState
     ldr	r3, =SysState_unk_222_0
     add	r2, r1, r3

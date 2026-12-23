@@ -74,7 +74,7 @@ F_080EC48C:
     add	r1, r4, #0
     movs	r2, #4
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     add	r4, r5, #0
     ldr	r5, =OBJ_VRAM + 0x7800
     movs	r6, #0

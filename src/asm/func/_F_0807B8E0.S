@@ -39,7 +39,7 @@ F_0807B8E0:
     ldr	r1, [r1, #0]
     movs	r2, #16
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r5, =DuelFieldState + 0x4C
     ldr	r0, =sprites_field_cards_a_layouts_table
     add	r4, r4, r0

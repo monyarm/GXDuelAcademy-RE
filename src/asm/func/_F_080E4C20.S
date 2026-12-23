@@ -509,7 +509,7 @@ F_080E4C20:
     mov	r0, r9
     strh	r0, [r4, #4]
     mov	r0, sp
-    bl	F_080E3B50
+    bl	AddOamEntryAttributes
     movs	r0, #1
     ldr	r1, [sp, #8]
     ldrb	r1, [r1, #19]
@@ -841,7 +841,7 @@ F_080E4C20:
     orr	r1, r2
     strh	r1, [r0, #4]
     mov	r0, sp
-    bl	F_080E3B50
+    bl	AddOamEntryAttributes
     ldr	r3, [sp, #16]
     sub	r3, #1
     str	r3, [sp, #16]

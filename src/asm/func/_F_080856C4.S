@@ -54,7 +54,7 @@ F_080856C4:
     ldr	r1, =ui_card_info_frame_small
     movs	r2, #8
     movs	r3, #8
-    bl	F_080E3D74
+    bl	LoadTiles2D
     add	r0, r6, #0
     ldrb	r4, [r4, #0]
     and	r0, r4

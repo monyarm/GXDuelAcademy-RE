@@ -22,7 +22,7 @@ F_080A56B4:
     ldr	r1, [r5, #52]
     movs	r2, #4
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     cmp	r6, #9
     bhi	.L_skip_3
     ldr	r5, =OBJ_VRAM + 0x2F00
@@ -57,7 +57,7 @@ F_080A56B4:
     ldr	r1, [r1, #0]
     movs	r2, #2
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     b	.L_skip_4
     .ltorg
 .L_skip_3:
@@ -72,7 +72,7 @@ F_080A56B4:
     add	r0, r4, #0
     movs	r2, #2
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     add	r4, #64
     add	r0, r6, #0
     movs	r1, #10
@@ -84,7 +84,7 @@ F_080A56B4:
     add	r0, r4, #0
     movs	r2, #2
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
 .L_skip_4:
     ldr	r0, =OBJ_PLTT
     ldr	r1, =exam_ui_palettes_table

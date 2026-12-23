@@ -16,22 +16,22 @@ F_080A3F08:
     ldr	r1, [r4, #12]
     movs	r2, #4
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x2B00
     ldr	r1, [r4, #16]
     movs	r2, #4
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x3C0
     ldr	r1, [r4, #20]
     movs	r2, #1
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x3E0
     ldr	r1, [r4, #24]
     movs	r2, #1
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x20
     ldr	r1, =exam_ui_palettes_table
     ldr	r1, [r1, #12]

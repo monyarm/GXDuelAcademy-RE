@@ -12,7 +12,7 @@ F_080CE708:
     add	r2, sp, #4
     add	r3, sp, #8
     mov	r1, sp
-    bl	F_080DC970
+    bl	DaysToYearMonthDay
     ldr	r0, [sp, #4]
     cmp	r0, r4
     bhi	.L_skip
@@ -29,7 +29,7 @@ F_080CE708:
     ldr	r0, [sp, #0]
     add	r1, r4, #0
     add	r2, r5, #0
-    bl	F_080DC880
+    bl	DateToDays
     add	sp, #12
     pop	{r4, r5}
     pop	{r1}

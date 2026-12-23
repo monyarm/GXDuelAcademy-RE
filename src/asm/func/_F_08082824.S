@@ -105,12 +105,12 @@ F_08082824:
     ldr	r1, =fx_spiral
     movs	r2, #16
     movs	r3, #6
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x600
     ldr	r1, =fx_wipe_mask
     movs	r2, #16
     movs	r3, #13
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT
     ldr	r1, =fx_spiral_pal_0
     movs	r2, #64

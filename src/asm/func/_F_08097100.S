@@ -79,7 +79,7 @@ F_08097100:
     add	r1, r1, r2
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x100
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #27
@@ -98,7 +98,7 @@ F_08097100:
     add	r1, r1, r2
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x120
     ldrb	r4, [r4, #0]
     lsr	r1, r4, #5
@@ -139,7 +139,7 @@ F_08097100:
     add	r1, r1, r2
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x100
     ldrb	r2, [r5, #0]
     lsl	r1, r2, #27
@@ -159,7 +159,7 @@ F_08097100:
     add	r1, r1, r2
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x120
     ldrb	r5, [r5, #0]
     lsr	r1, r5, #5
@@ -210,7 +210,7 @@ F_08097100:
     ldr	r0, =OBJ_VRAM + 0x980
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r4, =card_stats
     ldr	r3, =Duelist
     movs	r0, #127
@@ -303,7 +303,7 @@ F_08097100:
     add	r1, r1, r2
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x100
     ldr	r1, =icon_spell_trap_pal
 .L_skip_7:

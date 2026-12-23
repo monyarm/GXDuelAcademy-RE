@@ -6,7 +6,7 @@ LoadDuelUiGraphics080ad728:
     ldr	r1, =ui_deck_count_digits
     movs	r2, #10
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x20
     ldr	r1, =CardListScreen
     ldr	r2, =CardListScreen_unk_1903_0
@@ -22,12 +22,12 @@ LoadDuelUiGraphics080ad728:
     ldr	r1, =ui_deck_slots
     movs	r2, #12
     movs	r3, #5
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x5580
     ldr	r1, =ui_deck_meter_bar
     movs	r2, #10
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x80
     ldr	r1, =ui_deck_count_digits_pal
     movs	r2, #32
@@ -36,12 +36,12 @@ LoadDuelUiGraphics080ad728:
     ldr	r1, =ui_deck_info_frame
     movs	r2, #19
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x5B00
     ldr	r1, =ui_deck_blue_bar
     movs	r2, #5
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
 .L_loop:
     ldr	r0, =OBJ_PLTT + 0x60
     ldr	r1, =ui_ui_elements_pal
@@ -51,7 +51,7 @@ LoadDuelUiGraphics080ad728:
     ldr	r1, =ui_card_info_frame_small
     movs	r2, #8
     movs	r3, #8
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r4, =OBJ_PLTT
     ldr	r1, =ui_system_debug_font_pal
     add	r0, r4, #0

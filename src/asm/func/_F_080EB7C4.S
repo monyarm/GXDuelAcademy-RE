@@ -17,12 +17,12 @@ F_080EB7C4:
     ldr	r1, [r4, #0]
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x62C0
     ldr	r1, [r4, #4]
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x1C0
     ldr	r5, =island_map_sprites_d + 16
     ldr	r1, [r5, #0]
@@ -32,12 +32,12 @@ F_080EB7C4:
     ldr	r1, [r4, #8]
     movs	r2, #1
     movs	r3, #6
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x6220
     ldr	r1, [r4, #12]
     movs	r2, #1
     movs	r3, #6
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x1E0
     ldr	r1, [r5, #8]
     movs	r2, #32

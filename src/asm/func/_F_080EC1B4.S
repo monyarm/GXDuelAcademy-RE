@@ -44,7 +44,7 @@ F_080EC1B4:
     ldr	r1, [r1, #0]
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =table_17D7A7C
     lsl	r2, r6, #4
     add	r2, r2, r0

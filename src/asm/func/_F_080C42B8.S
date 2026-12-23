@@ -44,7 +44,7 @@ F_080C42B8:
     ldr	r1, =ui_pda_green_panel
     movs	r2, #12
     movs	r3, #8
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x40
     ldr	r1, =ui_pda_red_arrows_pal
     movs	r2, #32
@@ -53,7 +53,7 @@ F_080C42B8:
     ldr	r1, =ui_pda_red_arrows
     movs	r2, #5
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x60
     ldr	r1, =ui_duel_number_glyphs_pal_normal
     movs	r2, #32
@@ -63,7 +63,7 @@ F_080C42B8:
     ldr	r1, [r1, #88]
     movs	r2, #16
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     add	r5, #4
     ldr	r0, =sprites_field_cards_b_layouts_table
     ldr	r1, [r0, #88]

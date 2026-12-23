@@ -49,17 +49,17 @@ F_080E88F8:
     ldr	r1, =ui_title_backdrop
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x200
     ldr	r1, =ui_title_backdrop_part2
     movs	r2, #16
     movs	r3, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x4000
     ldr	r1, =ui_title_menu_buttons
     movs	r2, #16
     movs	r3, #8
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT
     ldr	r1, =ui_title_backdrop_pal_0
     movs	r2, #224

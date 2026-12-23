@@ -31,7 +31,7 @@ F_08090644:
     ldr	r1, =ui_duel_zone_parts
     movs	r2, #4
     movs	r3, #14
-    bl	F_080E3D74
+    bl	LoadTiles2D
     movs	r0, #12
     movs	r1, #4
     bl	F_080DEE70
@@ -184,7 +184,7 @@ F_08090644:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #9
-    ldr	r0, =~DuelFieldState_unk_0_9_MASK
+    ldr	r0, =~DuelFieldState_step_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #0]

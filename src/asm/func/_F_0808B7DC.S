@@ -82,7 +82,7 @@ F_0808B7DC:
     ldr	r1, =ui_scroll_arrows
     movs	r2, #2
     movs	r3, #1
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =VRAM + 0x8000
     movs	r1, #32
     bl	FastClearMemory

@@ -73,22 +73,22 @@ F_0807CA38:
     mov	r1, ip
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0xE80
     ldr	r1, =sprites_field_marker
     movs	r2, #2
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x6C0
     ldr	r1, =sprites_field_card_dark
     movs	r2, #3
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x720
     ldr	r1, =sprites_field_card_light
     movs	r2, #3
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x1800
     ldr	r4, =sprites_field_hands
     movs	r5, #16

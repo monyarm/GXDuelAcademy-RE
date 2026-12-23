@@ -42,7 +42,7 @@ F_0808233C:
     ldr	r1, =fx_fire
     movs	r2, #16
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     movs	r5, #0
     movs	r6, #0
 .L_loop:
@@ -50,7 +50,7 @@ F_0808233C:
     add	r4, r6, r7
     add	r0, r4, #0
     ldr	r1, =fx_fire_layout
-    ldr	r2, =UnkRam_0200000A
+    ldr	r2, =(0x200 << 16) | 10
     movs	r3, #1
     bl	ObjAnimeInit
     movs	r0, #1

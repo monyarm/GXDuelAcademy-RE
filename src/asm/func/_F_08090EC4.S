@@ -102,12 +102,12 @@ F_08090EC4:
     ldr	r1, =ui_duel_lp_digits
     movs	r2, #26
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_VRAM + 0x4400
     ldr	r1, =fx_burst_ring
     movs	r2, #16
     movs	r3, #15
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r4, =DuelFieldState + 0x4C
     ldr	r6, =fx_burst_ring_layout
     ldr	r0, =0x02200003

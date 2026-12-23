@@ -27,12 +27,12 @@ F_0808CFD4:
 .L_skip:
     ldr	r0, =OBJ_VRAM + 0x4000
     movs	r2, #16
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r4, =DuelFieldState + 0x4C
     ldr	r0, =duel_text_phases_layouts
     add	r0, r5, r0
     ldr	r1, [r0, #0]
-    ldr	r2, =UnkRam_0200000A
+    ldr	r2, =(0x200 << 16) | 10
     add	r0, r4, #0
     movs	r3, #1
     bl	ObjAnimeInit

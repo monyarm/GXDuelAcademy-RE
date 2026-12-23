@@ -168,7 +168,7 @@ F_080D1D14:
     orr	r4, r1
     movs	r1, #192
     add	r3, r4, #0
-    bl	F_080E3764
+    bl	AddScaledOamEntry
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -200,7 +200,7 @@ F_080D1D14:
     add	r0, r5, #0
     movs	r1, #192
     add	r3, r4, #0
-    bl	F_080E3764
+    bl	AddScaledOamEntry
 .L_skip_5:
     add	sp, #8
     pop	{r3, r4, r5}

@@ -40,7 +40,7 @@ F_080BF110:
     ldr	r0, [r4, #0]
     add	r1, r5, #0
     stmia	r1!, {r0}
-    bl	F_080DCA00
+    bl	DaysToDate
     ldrb	r2, [r5, #4]
     lsl	r1, r2, #26
     lsr	r1, r1, #26
@@ -58,7 +58,7 @@ F_080BF110:
     lsl	r1, r1, #2
     ldrh	r3, [r5, #4]
     and	r1, r3
-    ldr	r0, =~ScreenWork_unk_14_6_MASK
+    ldr	r0, =~Date_month_MASK
     mov	sl, r0
     ldrh	r2, [r5, #20]
     and	r0, r2
@@ -76,7 +76,7 @@ F_080BF110:
     strb	r0, [r5, #21]
     add	r0, r5, #0
     add	r0, #20
-    bl	F_080DC8FC
+    bl	StructDateToDays
     str	r0, [r5, #16]
     ldr	r1, [r4, #0]
     ldr	r0, =0x0000018B
@@ -86,7 +86,7 @@ F_080BF110:
     add	r1, r5, #0
     add	r1, #12
     movs	r0, #0
-    bl	F_080DC970
+    bl	DaysToYearMonthDay
     b	.L_skip_11
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -122,7 +122,7 @@ F_080BF110:
     strb	r0, [r5, #13]
     add	r0, r5, #0
     add	r0, #12
-    bl	F_080DC8FC
+    bl	StructDateToDays
     str	r0, [r5, #8]
 .L_skip_11:
     ldr	r5, =ScreenWork
@@ -130,12 +130,12 @@ F_080BF110:
     str	r0, [r5, #24]
     add	r1, r5, #0
     add	r1, #32
-    bl	F_080DCA00
+    bl	DaysToDate
     ldr	r0, [r5, #28]
     add	r1, r5, #0
     add	r1, #36
-    bl	F_080DCA00
-    bl	F_080BEB54
+    bl	DaysToDate
+    bl	UpdateCalendarGrid
     ldr	r4, =OBJ_VRAM + 0x200
     movs	r1, #128
     lsl	r1, r1, #7
@@ -150,7 +150,7 @@ F_080BF110:
     add	r0, r4, #0
     movs	r2, #13
     movs	r3, #15
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x80
     ldr	r1, =ui_calendar_days_pal_0
     movs	r2, #192
@@ -159,7 +159,7 @@ F_080BF110:
     ldr	r1, =ui_calendar_days
     movs	r2, #10
     movs	r3, #5
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r0, =OBJ_PLTT + 0x140
     ldr	r1, =ui_calendar_icons_pal
     movs	r2, #32
@@ -168,7 +168,7 @@ F_080BF110:
     ldr	r1, =ui_calendar_icons
     movs	r2, #8
     movs	r3, #5
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r1, =OBJ_PLTT + 0x10
     movs	r0, #0
     strh	r0, [r1, #0]

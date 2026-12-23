@@ -42,7 +42,7 @@ F_08096424:
     cmp	r0, #24
     bne	.L_skip_6
     ldr	r0, [r4, #0]
-    ldr	r1, =~DuelFieldState_unk_0_9_MASK
+    ldr	r1, =~DuelFieldState_step_MASK
     and	r0, r1
     movs	r1, #224
     lsl	r1, r1, #4
@@ -117,7 +117,7 @@ F_08096424:
     orr	r0, r1
     strh	r0, [r4, #28]
     ldr	r0, [r4, #0]
-    ldr	r1, =~DuelFieldState_unk_0_9_MASK
+    ldr	r1, =~DuelFieldState_step_MASK
     and	r0, r1
     str	r0, [r4, #0]
     ldr	r0, =0xFFFFFE01
@@ -707,7 +707,7 @@ F_08096424:
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #9
-    ldr	r1, =~DuelFieldState_unk_0_9_MASK
+    ldr	r1, =~DuelFieldState_step_MASK
     and	r1, r3
     orr	r1, r0
     str	r1, [r2, #0]

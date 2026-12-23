@@ -17,7 +17,7 @@ PdaFormatTime:
     add	r3, sp, #8
     add	r0, r5, #0
     mov	r1, sp
-    bl	F_080DC970
+    bl	DaysToYearMonthDay
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8

@@ -168,7 +168,7 @@ F_080C23E4:
     ldr	r1, =ui_pda_mail_icon
     movs	r2, #4
     movs	r3, #2
-    bl	F_080E3D74
+    bl	LoadTiles2D
     ldr	r1, =REG_BLDCNT
     ldr	r2, =0x00001C42
     add	r0, r2, #0

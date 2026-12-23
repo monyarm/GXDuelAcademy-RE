@@ -38,7 +38,7 @@ F_08099AB8:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #9
-    ldr	r0, =~DuelFieldState_unk_0_9_MASK
+    ldr	r0, =~DuelFieldState_step_MASK
     and	r0, r5
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -49,7 +49,7 @@ F_08099AB8:
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #9
-    ldr	r1, =~DuelFieldState_unk_0_9_MASK
+    ldr	r1, =~DuelFieldState_step_MASK
     and	r1, r5
     orr	r1, r0
     str	r1, [r6, #0]
@@ -96,7 +96,7 @@ F_08099AB8:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #9
-    ldr	r0, =~DuelFieldState_unk_0_9_MASK
+    ldr	r0, =~DuelFieldState_step_MASK
     and	r0, r2
 .L_skip_7:
     orr	r0, r1
@@ -114,13 +114,13 @@ F_08099AB8:
     add	r1, r3, #0
     orr	r0, r1
     strh	r0, [r2, #0]
-    ldr	r0, =0xFFFF & ~DuelFieldState_unk_4_0_MASK
+    ldr	r0, =0xFFFF & ~1
     ldrh	r1, [r6, #4]
     and	r0, r1
     ldr	r1, =0x0000FF7F
     and	r0, r1
     strh	r0, [r6, #4]
-    ldr	r0, =~DuelFieldState_unk_0_9_MASK
+    ldr	r0, =~DuelFieldState_step_MASK
     and	r5, r0
     str	r5, [r6, #0]
     movs	r0, #1

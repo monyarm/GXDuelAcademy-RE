@@ -113,7 +113,7 @@ F_0807FC98:
     ldr	r1, [r1, #0]
     movs	r2, #16
     movs	r3, #4
-    bl	F_080E3D74
+    bl	LoadTiles2D
     add	r3, r7, #0
     add	r3, #76
     ldr	r0, =sprites_field_cards_c_layouts_table
@@ -229,7 +229,7 @@ F_0807FC98:
     movs	r0, #255
     and	r1, r0
     lsl	r1, r1, #9
-    ldr	r0, =~DuelFieldState_unk_0_9_MASK
+    ldr	r0, =~DuelFieldState_step_MASK
     and	r0, r2
     orr	r0, r1
     str	r0, [r3, #0]
