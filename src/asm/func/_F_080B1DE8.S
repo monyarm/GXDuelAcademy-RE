@@ -66,7 +66,7 @@ F_080B1DE8:
     add	r2, r0, #0
     add	r0, r5, #0
     add	r1, r4, #0
-    bl	F_080B5F50
+    bl	OpenRelatedCards
     cmp	r0, #0
     bne	.L_skip_2
     movs	r4, #3

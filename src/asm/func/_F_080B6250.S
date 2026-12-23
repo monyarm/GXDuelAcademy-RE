@@ -81,7 +81,7 @@ F_080B6250:
     str	r6, [sp, #4]
     add	r1, r4, #0
     movs	r3, #6
-    bl	F_08000B14
+    bl	InitOptionPicker
     ldr	r4, .L_pool_12
     add	r4, r9
     ldrb	r1, [r4, #0]
@@ -93,7 +93,7 @@ F_080B6250:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_08000BFC
+    bl	SetPickerOptions
     movs	r0, #16
     neg	r0, r0
     ldrb	r2, [r4, #0]
@@ -115,7 +115,7 @@ F_080B6250:
 .L_pool_12:
     .word 0x000018F8
 .L_skip_2:
-    bl	F_08000C7C
+    bl	RunOptionPicker
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     neg	r0, r6

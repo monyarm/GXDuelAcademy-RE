@@ -14,11 +14,11 @@ F_080D5EE0:
     and	r0, r1
     cmp	r0, #0
     beq	.L_skip
-    bl	F_08000C7C
+    bl	RunOptionPicker
     b	.L_skip_2
     .ltorg
 .L_skip:
-    bl	F_08000E04
+    bl	GetPickedOption
 .L_skip_2:
     lsl	r0, r0, #16
     lsr	r4, r0, #16

@@ -170,7 +170,7 @@ EventMenu:
     str	r0, [sp, #4]
     add	r0, r4, #0
     movs	r3, #15
-    bl	F_08000B14
+    bl	InitOptionPicker
     ldr	r2, =UnkRam_0203F210
     movs	r0, #120
     str	r0, [sp, #0]
@@ -179,12 +179,12 @@ EventMenu:
     add	r0, r6, #0
     movs	r1, #0
     movs	r3, #0
-    bl	F_08000BFC
+    bl	SetPickerOptions
     b	.L_skip_12
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_6:
-    bl	F_08000C7C
+    bl	RunOptionPicker
     ldr	r4, =EventWork
     strh	r0, [r4, #36]
     lsl	r0, r0, #16

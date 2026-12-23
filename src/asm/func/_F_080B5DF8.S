@@ -82,7 +82,7 @@ F_080B5DF8:
     bne	.L_skip_5
     ldr	r2, =CardListScreen
     mov	r0, sp
-    ldr	r3, =CardListScreen_unk_18F8_0
+    ldr	r3, =CardListScreen_related_index
     add	r2, r2, r3
     movs	r1, #15
     ldrb	r0, [r0, #0]
@@ -115,7 +115,7 @@ F_080B5DF8:
     cmp	r4, r6
     blt	.L_loop_2
 .L_skip_7:
-    ldr	r2, =CardListScreen_unk_18F8_0
+    ldr	r2, =CardListScreen_related_index
     add	r1, r5, r2
     movs	r0, #15
     ldrb	r3, [r1, #0]

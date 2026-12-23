@@ -14,6 +14,8 @@ struct CardListScroll
     u32 unk_0_26:6;
 };
 
+struct RelatedCards;
+
 struct CardListScreen
 {
     u16 bg_maps[3][32][32];        /* three 32x32 BG screen maps (u16 cells); the code writes single cells */
@@ -72,13 +74,14 @@ struct CardListScreen
     u8 unk_18EB[1];
     u16 unk_18EC;
     u16 text_box_shown:1;
-    u16 unk_18EE_1:3;
-    u16 unk_18EE_4:12;
-    u8 unk_18F0_0:2;
+    u16 unk_18EE_1:2;
+    u16 unk_18EE_3:1;
+    /* whose related cards are listed: bits 0..11 the card, 12 which copy, 13 the player */
+    u32 related_card:14 __attribute__((packed));
     u8 unk_18F0_2:6;
     u8 unk_18F1[3];
-    u32 unk_18F4;
-    u8 unk_18F8_0:4;
+    struct RelatedCards *related;
+    u8 related_index:4;
     u8 unk_18F8_4:4;
     u8 unk_18F9;
     u8 unk_18FA[7];

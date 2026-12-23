@@ -4,7 +4,7 @@
 #include "card_ids.h"
 
 /* What a card's related cards are to it (tools/gxda/card_tables.py RELATED_KINDS). The code tells
-   three groups apart (F_080B5F50): any_of, partner, and the rest; the names within the rest come
+   three groups apart (OpenRelatedCards): any_of, partner, and the rest; the names within the rest come
    from the data. */
 enum RelatedCardsKind
 {
@@ -12,7 +12,7 @@ enum RelatedCardsKind
     RELATED_CARDS_RITUAL = 2,         /* a Ritual Spell and its monsters */
     RELATED_CARDS_REQUIREMENT = 3,    /* needed to summon or use the card (Toon World) */
     RELATED_CARDS_REFERENCE = 4,      /* named by its text, or the same set (Exodia) */
-    RELATED_CARDS_PARTNER = 5,        /* works with the card; F_080B5F50 checks nothing */
+    RELATED_CARDS_PARTNER = 5,        /* works with the card; OpenRelatedCards checks nothing */
     RELATED_CARDS_ANY_OF = 6,         /* one of these is enough: F_080B5DF8 lists the available ones */
 };
 

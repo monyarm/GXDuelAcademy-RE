@@ -208,7 +208,7 @@ F_08074C20:
     mov	r1, r9
     add	r2, r4, #0
     movs	r3, #1
-    bl	F_08074B2C
+    bl	AddAiSummon
     mov	r9, r0
 .L_skip_17:
     ldr	r2, [sp, #188]
@@ -223,7 +223,7 @@ F_08074C20:
     mov	r1, r9
     add	r2, r4, #0
     movs	r3, #8
-    bl	F_08074B2C
+    bl	AddAiSummon
     mov	r9, r0
 .L_skip_4:
     add	r7, #1
@@ -322,7 +322,7 @@ F_08074C20:
     ldr	r0, [sp, #184]
     mov	r1, r9
     movs	r3, #4
-    bl	F_08074B2C
+    bl	AddAiSummon
     mov	r9, r0
     add	r4, #1
     cmp	r4, r5
@@ -403,7 +403,7 @@ F_08074C20:
     add	r2, r5, #0
     movs	r3, #6
 .L_skip_24:
-    bl	F_08074B2C
+    bl	AddAiSummon
     mov	r9, r0
 .L_skip_22:
     add	r7, #1
@@ -525,7 +525,7 @@ F_08074C20:
     ldr	r0, [sp, #184]
     mov	r1, r9
     movs	r3, #9
-    bl	F_08074B2C
+    bl	AddAiSummon
     mov	r9, r0
     add	r5, #4
     sub	r4, #1

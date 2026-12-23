@@ -22,7 +22,7 @@ from gxda import paths  # noqa: E402
 
 # copy routines: name -> (src arg, size arg or None); F_080E3D74 = OBJ tiles (dst, src, w, h)
 CALLS = {'LoadDataInWordChuncks': 'size', 'F_080E1CBC': 'size', 'F_080E1C9C': 'size',
-         'F_080E3D74': 'wxh', 'F_080DC76C': 'map', 'F_080841EC': 'scene', 'F_08083480': None,
+         'F_080E3D74': 'wxh', 'F_080DC76C': 'map', 'F_080841EC': 'scene', 'ShowExodiaPicture': None,
          'F_08083558': None}
 
 

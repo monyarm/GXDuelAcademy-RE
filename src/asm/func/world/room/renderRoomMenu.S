@@ -66,7 +66,7 @@ RenderRoomMenu:
     str	r5, [sp, #4]
     add	r0, r4, #0
     movs	r3, #15
-    bl	F_08000B14
+    bl	InitOptionPicker
     ldr	r1, =room_menu_lengths
     ldr	r5, =RoomState
     movs	r2, #164
@@ -84,7 +84,7 @@ RenderRoomMenu:
     str	r1, [sp, #4]
     movs	r1, #0
     movs	r3, #0
-    bl	F_08000BFC
+    bl	SetPickerOptions
 .L_loop:
     movs	r3, #0
     movs	r0, #20

@@ -228,17 +228,17 @@ EventGraduation:
     str	r0, [sp, #4]
     add	r0, r4, #0
     movs	r3, #15
-    bl	F_08000B14
+    bl	InitOptionPicker
     movs	r0, #0
     movs	r1, #120
     movs	r2, #136
-    bl	F_08000C4C
+    bl	PickYesOrNo
     movs	r0, #0
     strh	r0, [r4, #36]
     b	.L_F_080A294A
     .ltorg
 .L_case_234:
-    bl	F_08000C7C
+    bl	RunOptionPicker
     ldr	r1, =EventWork
     strh	r0, [r1, #36]
     movs	r2, #36

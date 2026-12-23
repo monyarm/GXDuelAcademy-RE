@@ -179,11 +179,11 @@ F_080D5940:
     str	r5, [sp, #4]
     add	r1, r4, #0
     movs	r3, #14
-    bl	F_08000B14
+    bl	InitOptionPicker
     movs	r0, #1
     movs	r1, #120
     movs	r2, #128
-    bl	F_08000C4C
+    bl	PickYesOrNo
     ldr	r2, =ScreenWork
     movs	r0, #65
     neg	r0, r0

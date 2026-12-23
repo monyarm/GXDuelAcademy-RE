@@ -15,18 +15,9 @@ struct TextBox
     u16 width;
     u16 height;
     u8 unk_12[2];
-    u32 flags; /* enum TextBoxStep
-{
-    TEXT_BOX_START,
-    TEXT_BOX_SLIDE_IN,
-    TEXT_BOX_SHOWN,
-    TEXT_BOX_SLIDE_OUT,
-    TEXT_BOX_DONE,
-};
-
-enum TextBoxFlag */
+    u32 flags; /* enum TextBoxFlag */
     void *canvas;
-    u16 step;
+    u16 step; /* enum TextBoxStep */
     u16 timer;
     s16 x; /* of its center */
     s16 y;

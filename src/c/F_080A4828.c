@@ -1,0 +1,29 @@
+#include "global.h"
+#include "structs/SysState.h"
+#include "structs/Unk1DC.h"
+
+s32 Div(s32 a, s32 b);
+u32 F_080A8194(u32, u32, u32, u32, u32);
+void F_080A8310(void *sprites, u32 count, u32 position);
+
+/* moves the row of pictures apart from x = 100 to their places in 10 frames; 1 when they are there */
+u32 F_080A4828(void) {
+    struct Unk1DC *screen = SysState.unk_1DC;
+    u16 done = 0;
+    u32 pieces = F_080A8194(0, 0, 0x50005, 0, 0x2000);
+    u32 i, j;
+
+    for (i = 0; i < screen->unk_260; i++) {
+        s32 x = Div(240 - screen->unk_260 * 40, screen->unk_260 + 1);
+
+        x += i * (x + 40);
+        x -= Div((x - 100) * screen->unk_8, 10);
+        F_080A8310(screen->unk_484[i], pieces, (u16)x | 90 << 16);
+    }
+    screen->unk_8++;
+    if (screen->unk_8 > 10) {
+        for (j = 0; j < pieces; j++) ((struct ObjWindowPiece *)screen->unk_484[i][j])->flags |= 0x200;
+        done = 1;
+    }
+    return done;
+}

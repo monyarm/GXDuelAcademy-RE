@@ -83,7 +83,7 @@
   "chain": {"run": "time_is_up_jp_2", "dir": "ui/duel_text", "layout": "0x1139860", "tiles": "0x1137FA0", "size": "0x1800", "width": 16, "palettes": "0x11397A0", "names": ["0", "1", "2", "3", "4", "5"]},
   // More duel banners: _F_0808CFD4 (phases), RunSurrenderScreen (SURRENDER),
   // RunTimeUpScreen (TIME IS UP), RunJustAMomentScreen (JUST A MOMENT) pick the JP or EN
-  // sheet + layout from 2-entry tables by the game code; _F_0808E2DC (ROUND).
+  // sheet + layout from 2-entry tables by the game code; ShowRoundNumber (ROUND).
   "phases": {"run": {"palettes": "number_glyphs_2", "tiles": "phases_jp", "layout": "phases_jp_2"}, "dir": "ui/duel_text", "layout": "0x111F1BC", "tiles": "0x111C894", "size": "0x1A00", "width": 16, "palettes": "0x111AA0C", "names": ["0", "1", "2", "3"]},
   "phases_jp": {"run": {"tiles": "phases_jp", "layout": "phases_jp_2"}, "dir": "ui/duel_text", "layout": "0x111E29C", "tiles": "0x111AA94", "size": "0x1E00", "width": 16, "palettes_from": "phases"},
   "surrender": {"run": {"palettes": "failed_2", "tiles": "surrender_jp", "layout": "surrender_jp_2"}, "dir": "ui/duel_text", "layout": "0x112F5D8", "tiles": "0x112D378", "size": "0x2000", "width": 16, "palettes": "0x112B2B0", "names": ["0", "1", "2", "3", "4", "5"]},
@@ -243,7 +243,7 @@
                       "entered": [[0, 0, 20, 2]], "empty_slot": [[0, 0, 2, 2]]}},
   "swirl": {"run": "ui_password_digits", "dir": "ui/password", "tiles": "0x1539914", "size": "0x300", "width": 8, "palettes": "0x1539D14"},
   // BG tile sets whose screen maps are built by code (loaders named per entry),
-  // >>> arrows drawn by _F_08000230 as a 2x2 sprite or BG tiles (the pointer
+  // >>> arrows drawn by LoadOptionPickerArrows as a 2x2 sprite or BG tiles (the pointer
   // pair before them, file 0x5EF650, names tiles + palette)
   "skip_arrows": {"run": "skip_arrows", "dir": "ui/system", "tiles": "0x5EF658", "size": "0x80", "width": 2, "palettes": "0x5EF6D8"},
   // Deck edit menu buttons (96x16 each, one per row; _F_080AE458 copies

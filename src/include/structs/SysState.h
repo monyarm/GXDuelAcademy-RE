@@ -5,6 +5,7 @@
 
 #include "structs/LayerManager.h"
 #include "structs/EventQueue.h"
+#include "structs/OptionPicker.h"
 #include "structs/Unk1C8.h"
 
 /* the parameters of one affine transformation lie between the attributes of four OAM entries */
@@ -67,7 +68,7 @@ struct SysState
     struct LayerManager *layers;
     struct TextBox *text_box; /* the one shown, or NULL */
     u32 unk_1D4;
-    u32 unk_1D8;
+    struct OptionPicker *option_picker;
     struct Unk1DC *unk_1DC;
     ScreenFunc screen;
     void (*vblank_callback)(void);

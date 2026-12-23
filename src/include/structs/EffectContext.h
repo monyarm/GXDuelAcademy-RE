@@ -57,7 +57,10 @@ struct EffectContext
     u8 unk_7D9[3];
     EffectHook cost_hook; /* called with DuelEngine.effect and .effect_target */
     EffectHook select_target_hook;
-    u8 unk_7E4[0x20];
+    u8 unk_7E4[4];
+    /* another card's effect that a handler runs in place of its own (RunBorrowedEffect) */
+    struct CardEffectArgs borrowed_effect;
+    EffectHook borrowed_handler;
     u8 unk_804;
     u8 unk_805;
     u8 unk_806[2];

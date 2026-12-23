@@ -2,9 +2,14 @@
  "domain": "skip_arrows_ptrs",
  "entries": [
   {
-   "label": "skip_arrows_ptrs",
+   "label": "skip_arrows_tiles_ptr",
    "pointers": [
-    "ui_system_skip_arrows",
+    "ui_system_skip_arrows"
+   ]
+  },
+  {
+   "label": "skip_arrows_palette_ptr",
+   "pointers": [
     "ui_system_skip_arrows_pal"
    ]
   }

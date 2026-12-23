@@ -134,15 +134,15 @@ EventAsk:
     str	r0, [sp, #4]
     add	r0, r4, #0
     movs	r3, #15
-    bl	F_08000B14
+    bl	InitOptionPicker
     movs	r0, #0
     movs	r1, #120
     movs	r2, #140
-    bl	F_08000C4C
+    bl	PickYesOrNo
     b	.L_skip_8
     .ltorg
 .L_case_6:
-    bl	F_08000C7C
+    bl	RunOptionPicker
     ldr	r4, =EventWork
     strh	r0, [r4, #36]
     lsl	r0, r0, #16
@@ -157,7 +157,7 @@ EventAsk:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_7:
-    bl	F_08000C7C
+    bl	RunOptionPicker
     bl	F_080A16D4
     lsl	r0, r0, #16
     lsr	r0, r0, #16

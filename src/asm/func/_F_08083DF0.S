@@ -147,7 +147,7 @@ F_08083DF0:
     movs	r0, #0
     movs	r1, #0
     movs	r2, #2
-    bl	F_08083480
+    bl	ShowExodiaPicture
     ldr	r0, =REG_BG0HOFS
     strh	r4, [r0, #0]
     ldr	r3, =SpecialWinScreen
@@ -191,7 +191,7 @@ F_08083DF0:
     movs	r0, #0
     movs	r1, #0
     movs	r2, #2
-    bl	F_08083480
+    bl	ShowExodiaPicture
     add	r0, r5, #0
     ldrh	r1, [r6, #2]
     and	r0, r1

@@ -24,7 +24,7 @@ def _sources(d: str) -> list:
 
 def compress(run: list, universe: list, indent: str = '') -> list:
     """Linker lines listing RUN (consecutive names of the sorted UNIVERSE, both stems like
-    func/_F_08000230): prefix patterns where a prefix covers only run members, else plain
+    func/_F_08000E88): prefix patterns where a prefix covers only run members, else plain
     object lines."""
     out, members, i = [], set(run), 0
     srt = sorted(run)

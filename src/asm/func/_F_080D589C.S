@@ -31,7 +31,7 @@ F_080D589C:
     str	r1, [sp, #4]
     add	r1, r5, #0
     movs	r3, #14
-    bl	F_08000B14
+    bl	InitOptionPicker
     ldr	r2, =password_messages + 4 + 0xC
     movs	r0, #120
     str	r0, [sp, #0]
@@ -40,7 +40,7 @@ F_080D589C:
     movs	r0, #3
     movs	r1, #0
     movs	r3, #0
-    bl	F_08000BFC
+    bl	SetPickerOptions
     movs	r0, #65
     neg	r0, r0
     ldrb	r1, [r4, #16]

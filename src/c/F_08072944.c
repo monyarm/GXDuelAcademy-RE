@@ -12,7 +12,7 @@ extern T12 deck_story_table[];
 void F_0800557C(s32, s32, u16);
 void F_08072378(s32, void *);
 void F_08072598(void *);
-void F_080724B0(s32, void *, s32);
+void FillDeckWithRandomMonsters(s32, void *, s32);
 void DropCardsOverLimit(s32);
 
 void F_08072944(s32 arg0) {
@@ -20,7 +20,7 @@ void F_08072944(s32 arg0) {
     F_0800557C(1, deck_story_table[arg0].f0, deck_story_table[arg0].f4);
     F_08072378(0, buf);
     F_08072598(buf);
-    F_080724B0(1, buf, arg0);
+    FillDeckWithRandomMonsters(1, buf, arg0);
     DropCardsOverLimit(arg0);
-    F_080724B0(1, buf, arg0);
+    FillDeckWithRandomMonsters(1, buf, arg0);
 }

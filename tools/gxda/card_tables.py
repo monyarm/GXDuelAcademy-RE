@@ -53,7 +53,7 @@ Other cards are named by their card_ordinal slug ("ord_<n>" for cut cards).
                    handler, flags, hooks[4]}, sorted by card, binary
                    searched by _F_0806162C (901 records).  handler (+4)
                    resolves the effect (_F_08023D6C, _F_0803D4E4,
-                   _F_0803F7BC, _F_0806629C); flags (+8, omitted when
+                   RunBorrowedEffect, _F_0806629C); flags (+8, omitted when
                    0xFFFFFFFF; _F_0800F6E0, _F_0800F898, _F_080303D8,
                    _F_08077FA8); then optional callbacks, keys omitted when
                    null: can_target (+12, whether a valid target / field

@@ -64,11 +64,11 @@ F_080C57E4:
     add	r1, r4, #0
     movs	r2, #64
     movs	r3, #2
-    bl	F_08000B14
+    bl	InitOptionPicker
     movs	r0, #1
     movs	r1, #120
     movs	r2, #128
-    bl	F_08000C4C
+    bl	PickYesOrNo
     ldr	r2, =PdaScreen
     movs	r0, #16
     neg	r0, r0
@@ -107,7 +107,7 @@ F_080C57E4:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    bl	F_08000C7C
+    bl	RunOptionPicker
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_5
@@ -130,7 +130,7 @@ F_080C57E4:
     bl	RunTextBox
     b	.L_case_8
 .L_case_5:
-    bl	F_08000E04
+    bl	GetPickedOption
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     movs	r0, #1

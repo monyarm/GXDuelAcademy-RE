@@ -43,6 +43,10 @@ struct MapCell
     u16 palette:4;
 };
 
+/* where the tiles and the screen map of BG `bg` start in VRAM, from its control register */
+#define BG_TILE_BLOCK(bg) (((&REG_BG0CNT)[bg] & BGCNT_CHARBASE_MASK) << 12)
+#define BG_MAP_BLOCK(bg)  (((&REG_BG0CNT)[bg] & BGCNT_SCREENBASE_MASK) << 3)
+
 /* numbers a rectangle of a 32-tile wide BG map with the tiles in order */
 static inline void FillTileRect(u16 *map, u16 tile, s32 last_column, s32 last_row) {
     s32 row, column;

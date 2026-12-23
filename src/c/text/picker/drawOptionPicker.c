@@ -1,0 +1,130 @@
+#include "global.h"
+#include "structs/OptionPicker.h"
+#include "game/gfx.h"
+#include "game/bg.h"
+#include "structs/SysState.h"
+
+void F_080E347C(u32 position, u16 shape, u16 tile, u16 flip);
+
+/* draws the option picker: once into the BG's map, or each frame as sprites */
+void DrawOptionPicker(void) {
+    struct OptionPicker *picker = SysState.option_picker;
+    s32 i;
+
+    if (picker == NULL) return;
+    if (picker->flags & OPTION_PICKER_ON_BG) {
+        u32 block = BG_MAP_BLOCK(picker->bg);
+        u32 place = picker->screen_offset * 2 + (u32)&VRAM;
+        u16 *map = (u16 *)(block + place);
+        u16 *next = map + 32;
+        u16 palette = picker->palette << 12;
+        u16 blank;
+
+        if (picker->drawn) return;
+        {
+            u32 first = picker->tile;
+            u32 count = picker->width * 2 + 9;
+
+            blank = count + first;
+        }
+        if (picker->option != 0) {
+            u16 tile = picker->tile;
+
+            *map++ = tile++ | palette;
+            *map++ = tile++ | palette;
+            *next++ = tile++ | palette;
+            *next++ = tile | palette;
+        } else {
+            *map++ = blank | palette;
+            *map++ = blank | palette;
+            *next++ = blank | palette;
+            *next++ = blank | palette;
+        }
+        if (picker->icons != NULL) {
+            u16 tile = picker->tile + 4;
+
+            *map++ = blank | palette;
+            *next++ = blank | palette;
+            *map++ = tile++ | palette;
+            *map++ = tile++ | palette;
+            *next++ = tile++ | palette;
+            *next++ = tile++ | palette;
+            tile = picker->tile + 8;
+            for (i = 0; i < picker->width - 3; i++) *map++ = tile++ | palette;
+            for (i = 0; i < picker->width - 3; i++) *next++ = tile++ | palette;
+        } else {
+            u16 tile = picker->tile + 8;
+
+            for (i = 0; i < picker->width; i++) *map++ = tile++ | palette;
+            for (i = 0; i < picker->width; i++) *next++ = tile++ | palette;
+        }
+        if (picker->option < picker->count - 1) {
+            u16 tile = picker->tile;
+
+            *map++ = (tile + 1) | palette | 0x400;
+            *map = tile | palette | 0x400;
+            tile += 3;
+            *next++ = tile-- | palette | 0x400;
+            *next = tile | palette | 0x400;
+        } else {
+            *map++ = blank | palette;
+            *map = blank | palette;
+            *next++ = blank | palette;
+            *next = blank | palette;
+        }
+        picker->drawn = 1;
+    } else {
+        u32 mosaic, shape;
+        s32 x, left;
+        u16 tile;
+
+        if (SysState.obj_affine == NULL) return;
+        mosaic = 0;
+        if (picker->changing && (picker->flags & OPTION_PICKER_CHANGE) == OPTION_PICKER_MOSAIC)
+            mosaic = 0x1000;
+        if (picker->icons != NULL) x = picker->x - (picker->width - 3) * 4 - 28;
+        else x = picker->x - picker->width * 4 - 16;
+        if (picker->option != 0 && picker->option < picker->count) {
+            if (picker->moved_right) shape = picker->changing ? 0x200 : 0;
+            else shape = mosaic;
+            AddOamEntry((u16)x | picker->y << 16, shape | 0x40,
+                        picker->palette << 12 | picker->priority << 10 | picker->tile);
+        }
+        x += 16;
+        if (picker->icons != NULL) {
+            x += 8;
+            AddOamEntry((u16)x | picker->y << 16, mosaic | 0x40,
+                        picker->palette << 12 | picker->priority << 10 | (picker->tile + 2));
+            left = picker->width - 3;
+            x += 16;
+        } else left = picker->width;
+        tile = picker->tile + 4;
+        while (left >= 4) {
+            AddOamEntry((u16)x | picker->y << 16, mosaic | 0x4080,
+                        picker->palette << 12 | picker->priority << 10 | tile);
+            x += 32;
+            tile += 4;
+            left -= 4;
+        }
+        while (left >= 2) {
+            AddOamEntry((u16)x | picker->y << 16, mosaic | 0x40,
+                        picker->palette << 12 | picker->priority << 10 | tile);
+            x += 16;
+            tile += 2;
+            left -= 2;
+        }
+        while (left > 0) {
+            AddOamEntry((u16)x | picker->y << 16, mosaic | 0x8000,
+                        picker->palette << 12 | picker->priority << 10 | tile);
+            x += 8;
+            tile++;
+            left--;
+        }
+        if (picker->option < picker->count - 1) {
+            if (!picker->moved_right) shape = picker->changing ? 0x200 : 0;
+            else shape = mosaic;
+            F_080E347C((u16)x | picker->y << 16, shape | 0x40,
+                       picker->palette << 12 | picker->priority << 10 | picker->tile, 0x1000);
+        }
+    }
+}

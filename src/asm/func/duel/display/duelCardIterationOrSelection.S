@@ -12,7 +12,7 @@ DuelCardIterationOrSelection:
     add	r0, r2, r1
     ldrh	r0, [r0, #0]
     lsr	r3, r0, #4
-    ldr	r0, =CardListScreen_unk_18F0_0
+    ldr	r0, =CardListScreen_unk_18F0_2
     add	r1, r2, r0
     movs	r0, #3
     ldrb	r1, [r1, #0]
@@ -27,10 +27,10 @@ DuelCardIterationOrSelection:
     mov	r8, r0
     and	r0, r1
     mov	r8, r0
-    ldr	r1, =CardListScreen_unk_18F4
+    ldr	r1, =CardListScreen_related
     add	r0, r2, r1
     ldr	r6, [r0, #0]
-    ldr	r3, =CardListScreen_unk_18F8_0
+    ldr	r3, =CardListScreen_related_index
     add	r2, r2, r3
     ldrb	r1, [r2, #0]
     lsl	r0, r1, #28

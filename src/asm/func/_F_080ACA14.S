@@ -37,11 +37,11 @@ F_080ACA14:
     str	r4, [sp, #4]
     add	r1, r5, #0
     movs	r3, #6
-    bl	F_08000B14
+    bl	InitOptionPicker
     movs	r0, #1
     movs	r1, #120
     movs	r2, #128
-    bl	F_08000C4C
+    bl	PickYesOrNo
     ldr	r2, =CardListScreen_text_box_shown
     add	r1, r6, r2
     movs	r0, #3
@@ -59,12 +59,12 @@ F_080ACA14:
     and	r2, r0
     cmp	r2, #0
     beq	.L_skip_4
-    bl	F_08000C7C
+    bl	RunOptionPicker
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_4:
-    bl	F_08000E04
+    bl	GetPickedOption
 .L_skip_5:
     lsl	r0, r0, #16
     lsr	r4, r0, #16

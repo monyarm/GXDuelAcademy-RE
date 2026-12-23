@@ -7,7 +7,7 @@
 
 /* Text is drawn in color `color` & 0xF; a character pair @0..@9 in it changes the color. On 4-bit tiles a
    second color in bits 4 to 7 draws a shadow. The rest of `color` are these flags. */
-#define TEXT_UNREAD  0x100  /* set by some callers; nothing reads it */
+#define TEXT_UNREAD  0x100  /* some callers set it for the large font; nothing reads it */
 #define TEXT_SHADOW  0x1000 /* a shadow in color + 8, for the colors up to 6 (DrawText only) */
 #define TEXT_OUTLINE 0x2000 /* 3 pixels thick; the text itself is then drawn over it in its own color */
 #define TEXT_SLANTED 0x4000
