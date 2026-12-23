@@ -3,658 +3,524 @@
  "entries": [
   {
    "balign": 4,
-   "glyphs_jp": [
+   "jp": [
     "@5%s@7の効果を発動しますか？"
    ]
   },
   {
-   "asciz": "Will you apply the effect of @5%s@7?",
-   "glyphs_jp": "@5%s@7の効果を適用しますか？"
+   "en": "Will you apply the effect of @5%s@7?",
+   "jp": "@5%s@7の効果を適用しますか？"
   },
   {
-   "label": "str_this_card_destroyed_your_opponents_mons"
+   "label": "str_this_card_destroyed_your_opponents_mons",
+   "en": "This card destroyed your opponent's monster in battle.  Will you attack again?",
+   "jp": "このカードが戦闘によって相手モンスターを破壊しました。もう１度だけ続けて攻撃を行いますか？"
   },
   {
-   "asciz": "This card destroyed your opponent's monster in battle.  Will you attack again?",
-   "glyphs_jp": "このカードが戦闘によって相手モンスターを破壊しました。もう１度だけ続けて攻撃を行いますか？"
+   "label": "str_the_application_requirements_for_the_eff",
+   "en": "The application requirements for the effect has changed.  The effect will misfire.",
+   "jp": "効果の適用条件が変わりました。効果は不発となります。"
   },
   {
-   "label": "str_the_application_requirements_for_the_eff"
+   "label": "str_heads",
+   "en": "Heads",
+   "jp": "おもて"
   },
   {
-   "asciz": "The application requirements for the effect has changed.  The effect will misfire.",
-   "glyphs_jp": "効果の適用条件が変わりました。効果は不発となります。"
+   "en": "Tails",
+   "jp": "う　ら"
   },
   {
-   "label": "str_heads"
+   "label": "str_hand",
+   "en": "Hand",
+   "jp": "手札"
   },
   {
-   "asciz": "Heads",
-   "glyphs_jp": "おもて"
+   "label": "str_deck_2",
+   "en": "Deck",
+   "jp": "デッキ"
   },
   {
-   "asciz": "Tails",
-   "glyphs_jp": "う　ら"
+   "en": "Set/Summon high-level monster",
+   "jp": "高レベルモンスターを召還・セット"
   },
   {
-   "label": "str_hand"
+   "en": "Activate effect",
+   "jp": "効果モンスターの効果を発動"
   },
   {
-   "asciz": "Hand",
-   "glyphs_jp": "手札"
+   "en": "Restore own LP",
+   "jp": "自分のＬＰを回復する"
   },
   {
-   "label": "str_deck_2"
+   "en": "Restore opponent's LP",
+   "jp": "相手のＬＰを回復する"
   },
   {
-   "asciz": "Deck",
-   "glyphs_jp": "デッキ"
+   "label": "str_atk_700",
+   "en": "ATK +700",
+   "jp": "攻撃力＋７００"
   },
   {
-   "asciz": "Set/Summon high-level monster",
-   "glyphs_jp": "高レベルモンスターを召還・セット"
+   "label": "str_def_700",
+   "en": "DEF +700",
+   "jp": "守備力＋７００"
   },
   {
-   "asciz": "Activate effect",
-   "glyphs_jp": "効果モンスターの効果を発動"
+   "en": "Enter Battle Phase",
+   "jp": "バトルフェイズに入る"
   },
   {
-   "asciz": "Restore own LP",
-   "glyphs_jp": "自分のＬＰを回復する"
+   "en": "Temporarily end Battle Phase",
+   "jp": "一旦バトルフェイズを終了する"
   },
   {
-   "asciz": "Restore opponent's LP",
-   "glyphs_jp": "相手のＬＰを回復する"
+   "en": "Continue Battle Phase",
+   "jp": "バトルフェイズを続ける"
   },
   {
-   "label": "str_atk_700"
+   "en": "Continue Main Phase",
+   "jp": "メインフェイズを続ける"
   },
   {
-   "asciz": "ATK +700",
-   "glyphs_jp": "攻撃力＋７００"
+   "en": "Go to Main Phase 2",
+   "jp": "メインフェイズ２に移る"
   },
   {
-   "label": "str_def_700"
+   "label": "str_end_turn",
+   "en": "End Turn",
+   "jp": "自分のターンを終了する"
   },
   {
-   "asciz": "DEF +700",
-   "glyphs_jp": "守備力＋７００"
+   "label": "str_surrender_2",
+   "en": "Surrender",
+   "jp": "降参する"
   },
   {
-   "asciz": "Enter Battle Phase",
-   "glyphs_jp": "バトルフェイズに入る"
+   "en": "Correct!",
+   "jp": "あたり！"
   },
   {
-   "asciz": "Temporarily end Battle Phase",
-   "glyphs_jp": "一旦バトルフェイズを終了する"
+   "label": "str_miss",
+   "en": "Miss!",
+   "jp": "ハズレ！"
   },
   {
-   "asciz": "Continue Battle Phase",
-   "glyphs_jp": "バトルフェイズを続ける"
+   "label": "str_there_is_no_valid_effect_you_can_select",
+   "en": "There is no valid effect you can select.",
+   "jp": "選択できる有効な効果がありません。"
   },
   {
-   "asciz": "Continue Main Phase",
-   "glyphs_jp": "メインフェイズを続ける"
+   "label": "str_deal_800_points_of_damage_to_your_oppone",
+   "en": "Deal 800 points of damage to your opponent.",
+   "jp": "相手プレイヤーに８００ポイントダメージを与える。"
   },
   {
-   "asciz": "Go to Main Phase 2",
-   "glyphs_jp": "メインフェイズ２に移る"
+   "en": "Destroy 1 face-up monster with a DEF of 800 points or less.",
+   "jp": "守備力が８００ポイント以下の表側表示モンスター１体を破壊する。"
   },
   {
-   "label": "str_end_turn"
+   "en": "Randomly select and discard 1 card in your opponent's hand.",
+   "jp": "相手の手札をランダムに１枚選択して捨てる。"
   },
   {
-   "asciz": "End Turn",
-   "glyphs_jp": "自分のターンを終了する"
+   "en": "Discard top 2 cards on your opponent's Deck to the Graveyard.",
+   "jp": "相手のデッキの上から２枚を墓地へ送る。"
   },
   {
-   "label": "str_surrender_2"
+   "en": "ATK +200",
+   "jp": "攻撃力＋２００"
   },
   {
-   "asciz": "Surrender",
-   "glyphs_jp": "降参する"
+   "en": "DEF +500",
+   "jp": "守備力＋５００"
   },
   {
-   "asciz": "Correct!",
-   "glyphs_jp": "あたり！"
+   "en": "Discard one card at random from your hand.",
+   "jp": "自分の手札を１枚ランダムに捨てる。"
   },
   {
-   "label": "str_miss"
+   "en": "Select one monster from your side of the field and destroy it. ",
+   "jp": "自分フィールド上モンスターを１体選択して破壊する。"
   },
   {
-   "asciz": "Miss!",
-   "glyphs_jp": "ハズレ！"
+   "en": "Effect does not activate",
+   "jp": "効果を発動しない"
   },
   {
-   "label": "str_there_is_no_valid_effect_you_can_select"
+   "label": "str_you_regain_1200_lp",
+   "en": "You regain 1200 LP.",
+   "jp": "自分は１２００ライフポイント回復する。"
   },
   {
-   "asciz": "There is no valid effect you can select.",
-   "glyphs_jp": "選択できる有効な効果がありません。"
+   "label": "str_select_monster_equipped_with_5_s_7_to_re",
+   "en": "Select monster equipped with @5%s@7 to receive attack.",
+   "jp": "攻撃を受ける@5%s@7を装備したモンスターを選んでください"
   },
   {
-   "label": "str_deal_800_points_of_damage_to_your_oppone"
+   "label": "str_destroy_all_monsters_on_opponents_field",
+   "en": "Destroy all monsters on opponent's field.",
+   "jp": "相手フィールド上モンスターを全て破壊する。"
   },
   {
-   "asciz": "Deal 800 points of damage to your opponent.",
-   "glyphs_jp": "相手プレイヤーに８００ポイントダメージを与える。"
+   "label": "str_destroy_all_spell_trap_cards_on_opponent",
+   "en": "Destroy all Spell/Trap Cards on opponent's field.",
+   "jp": "相手フィールド上の魔法・罠カードを全て破壊する。"
   },
   {
-   "asciz": "Destroy 1 face-up monster with a DEF of 800 points or less.",
-   "glyphs_jp": "守備力が８００ポイント以下の表側表示モンスター１体を破壊する。"
+   "label": "str_discard_2_random_cards_in_opponents_han",
+   "en": "Discard 2 random cards in opponent's hand.",
+   "jp": "相手の手札を２枚ランダムに捨てる。"
   },
   {
-   "asciz": "Randomly select and discard 1 card in your opponent's hand.",
-   "glyphs_jp": "相手の手札をランダムに１枚選択して捨てる。"
+   "en": "Destroy 1 Spell Card or Trap Card on the field.",
+   "jp": "フィールド上の魔法または罠カード１枚を破壊する。"
   },
   {
-   "asciz": "Discard top 2 cards on your opponent's Deck to the Graveyard.",
-   "glyphs_jp": "相手のデッキの上から２枚を墓地へ送る。"
+   "en": "Return 1 card on the field to its owner's hand.",
+   "jp": "フィールド上のカード１枚を持ち主の手札に戻す。"
   },
   {
-   "asciz": "ATK +200",
-   "glyphs_jp": "攻撃力＋２００"
+   "en": "See 1 card from the top of your opponent's Deck. Then return it to the top or bottom of your opponent's Deck.",
+   "jp": "相手のデッキの一番上のカードを１枚めくり、デッキの一番上か一番下かに戻す。"
   },
   {
-   "asciz": "DEF +500",
-   "glyphs_jp": "守備力＋５００"
+   "en": "Return 1 Monster Card from your opponent's side of the field to return to the top of its owner's Deck.",
+   "jp": "相手フィールド上のモンスターカード１枚を持ち主のデッキの一番上に戻す。"
   },
   {
-   "asciz": "Discard one card at random from your hand.",
-   "glyphs_jp": "自分の手札を１枚ランダムに捨てる。"
+   "en": "Send 1 card from the top of your opponent's Deck to send to the Graveyard.",
+   "jp": "相手のデッキの一番上のカードを１枚墓地へ送る。"
   },
   {
-   "asciz": "Select one monster from your side of the field and destroy it. ",
-   "glyphs_jp": "自分フィールド上モンスターを１体選択して破壊する。"
+   "en": "Remove 1 Monster on the field from play.",
+   "jp": "フィールド上に存在するモンスター１体をゲームから除外する。"
   },
   {
-   "asciz": "Effect does not activate",
-   "glyphs_jp": "効果を発動しない"
+   "en": "If this card destroyed your opponent's Monster as a result of battle, it can attack again.",
+   "jp": "このカードが戦闘によって相手モンスターを破壊した場合、もう１度だけ続けて攻撃を行う事ができる。"
   },
   {
-   "label": "str_you_regain_1200_lp"
+   "en": "Return @5%s@7 to which Deck?",
+   "jp": "@5%s@7をデッキのどちらへ戻しますか？"
   },
   {
-   "asciz": "You regain 1200 LP.",
-   "glyphs_jp": "自分は１２００ライフポイント回復する。"
+   "en": "Top of the Deck",
+   "jp": "デッキの一番上"
   },
   {
-   "label": "str_select_monster_equipped_with_5_s_7_to_re"
+   "en": "Bottom of the Deck",
+   "jp": "デッキの一番下"
   },
   {
-   "asciz": "Select monster equipped with @5%s@7 to receive attack.",
-   "glyphs_jp": "攻撃を受ける@5%s@7を装備したモンスターを選んでください"
+   "label": "str_draw_1_card_from_your_deck",
+   "en": "Draw 1 card from your Deck.",
+   "jp": "自分のデッキからカードを１枚ドローする。"
   },
   {
-   "label": "str_destroy_all_monsters_on_opponents_field"
+   "label": "str_draw_2_cards_from_your_deck",
+   "en": "Draw 2 cards from your Deck.",
+   "jp": "自分のデッキからカードを２枚ドローする。"
   },
   {
-   "asciz": "Destroy all monsters on opponent's field.",
-   "glyphs_jp": "相手フィールド上モンスターを全て破壊する。"
+   "label": "str_change_position_of_equip_monster",
+   "en": "Change position of Equip Monster.",
+   "jp": "装備モンスターの表示形式を変更する。"
   },
   {
-   "label": "str_destroy_all_spell_trap_cards_on_opponent"
+   "label": "str_remove_equipped_card_to_special_summon_i",
+   "en": "Remove equipped card to Special Summon in face-up Attack Position.",
+   "jp": "装備を解除して表側攻撃表示で特殊召喚する。"
   },
   {
-   "asciz": "Destroy all Spell/Trap Cards on opponent's field.",
-   "glyphs_jp": "相手フィールド上の魔法・罠カードを全て破壊する。"
+   "en": "Select different effect.",
+   "jp": "他の効果を選ぶ。"
   },
   {
-   "label": "str_discard_2_random_cards_in_opponents_han"
+   "label": "str_draw_phase",
+   "en": "Draw Phase",
+   "jp": "ドローフェイズ"
   },
   {
-   "asciz": "Discard 2 random cards in opponent's hand.",
-   "glyphs_jp": "相手の手札を２枚ランダムに捨てる。"
+   "label": "str_standby_phase",
+   "en": "Standby Phase",
+   "jp": "スタンバイフェイズ"
   },
   {
-   "asciz": "Destroy 1 Spell Card or Trap Card on the field.",
-   "glyphs_jp": "フィールド上の魔法または罠カード１枚を破壊する。"
+   "label": "str_main_phase",
+   "en": "Main Phase",
+   "jp": "メインフェイズ"
   },
   {
-   "asciz": "Return 1 card on the field to its owner's hand.",
-   "glyphs_jp": "フィールド上のカード１枚を持ち主の手札に戻す。"
+   "label": "str_battle_phase",
+   "en": "Battle Phase",
+   "jp": "バトルフェイズ"
   },
   {
-   "asciz": "See 1 card from the top of your opponent's Deck. Then return it to the top or bottom of your opponent's Deck.",
-   "glyphs_jp": "相手のデッキの一番上のカードを１枚めくり、デッキの一番上か一番下かに戻す。"
+   "label": "str_main_phase_2",
+   "en": "Main Phase 2",
+   "jp": "メインフェイズ２"
   },
   {
-   "asciz": "Return 1 Monster Card from your opponent's side of the field to return to the top of its owner's Deck.",
-   "glyphs_jp": "相手フィールド上のモンスターカード１枚を持ち主のデッキの一番上に戻す。"
+   "label": "str_end_phase",
+   "en": "End Phase",
+   "jp": "エンドフェイズ"
   },
   {
-   "asciz": "Send 1 card from the top of your opponent's Deck to send to the Graveyard.",
-   "glyphs_jp": "相手のデッキの一番上のカードを１枚墓地へ送る。"
+   "label": "str_when_the_main_phase_ends",
+   "en": "When the Main Phase ends",
+   "jp": "メインフェイズ終了時"
   },
   {
-   "asciz": "Remove 1 Monster on the field from play.",
-   "glyphs_jp": "フィールド上に存在するモンスター１体をゲームから除外する。"
+   "label": "str_when_the_battle_phase_ends",
+   "en": "When the Battle Phase ends",
+   "jp": "バトルフェイズ終了時"
   },
   {
-   "asciz": "If this card destroyed your opponent's Monster as a result of battle, it can attack again.",
-   "glyphs_jp": "このカードが戦闘によって相手モンスターを破壊した場合、もう１度だけ続けて攻撃を行う事ができる。"
+   "en": "End of Main Phase 2",
+   "jp": "メインフェイズ２終了時"
   },
   {
-   "asciz": "Return @5%s@7 to which Deck?",
-   "glyphs_jp": "@5%s@7をデッキのどちらへ戻しますか？"
+   "label": "str_skip_the_draw_phase",
+   "en": "Skip the Draw Phase.",
+   "jp": "ドローフェイズをスキップします。"
   },
   {
-   "asciz": "Top of the Deck",
-   "glyphs_jp": "デッキの一番上"
+   "label": "str_skip_the_standby_phase",
+   "en": "Skip the Standby Phase.",
+   "jp": "スタンバイフェイズをスキップします。"
   },
   {
-   "asciz": "Bottom of the Deck",
-   "glyphs_jp": "デッキの一番下"
+   "en": "Skip Main Phase.",
+   "jp": "メインフェイズをスキップします。"
   },
   {
-   "label": "str_draw_1_card_from_your_deck"
+   "label": "str_skip_the_battle_phase",
+   "en": "Skip the Battle Phase.",
+   "jp": "バトルフェイズをスキップします。"
   },
   {
-   "asciz": "Draw 1 card from your Deck.",
-   "glyphs_jp": "自分のデッキからカードを１枚ドローする。"
+   "en": "Skip Main Phase 2.",
+   "jp": "メインフェイズ２をスキップします。"
   },
   {
-   "label": "str_draw_2_cards_from_your_deck"
+   "en": "Skip End Phase.",
+   "jp": "エンドフェイズをスキップします。"
   },
   {
-   "asciz": "Draw 2 cards from your Deck.",
-   "glyphs_jp": "自分のデッキからカードを２枚ドローする。"
+   "label": "str_skip_this_turn",
+   "en": "Skip this turn.",
+   "jp": "このターンはスキップされます。"
   },
   {
-   "label": "str_change_position_of_equip_monster"
+   "label": "str_when_monster_is_successfully_summoned",
+   "en": "When monster is successfully summoned",
+   "jp": "モンスターの召喚に成功した時"
   },
   {
-   "asciz": "Change position of Equip Monster.",
-   "glyphs_jp": "装備モンスターの表示形式を変更する。"
+   "label": "str_when_monster_is_successfully_flip_summon",
+   "en": "When monster is successfully Flip Summoned",
+   "jp": "モンスターの反転召喚に成功した時"
   },
   {
-   "label": "str_remove_equipped_card_to_special_summon_i"
+   "label": "str_when_monster_is_successfully_special_sum",
+   "en": "When monster is successfully Special Summoned",
+   "jp": "モンスターの特殊召喚に成功した時"
   },
   {
-   "asciz": "Remove equipped card to Special Summon in face-up Attack Position.",
-   "glyphs_jp": "装備を解除して表側攻撃表示で特殊召喚する。"
+   "label": "str_when_monster_is_set",
+   "en": "When monster is Set",
+   "jp": "モンスターがセットされた時"
   },
   {
-   "asciz": "Select different effect.",
-   "glyphs_jp": "他の効果を選ぶ。"
+   "label": "str_when_attack_is_declared",
+   "en": "When attack is declared",
+   "jp": "攻撃宣言を行った時"
   },
   {
-   "label": "str_draw_phase"
+   "label": "str_during_the_damage_step",
+   "en": "During the Damage Step",
+   "jp": "ダメージステップ中"
   },
   {
-   "asciz": "Draw Phase",
-   "glyphs_jp": "ドローフェイズ"
+   "label": "str_when_battle_damage_occurs",
+   "en": "When Battle Damage occurs",
+   "jp": "戦闘ダメージが発生した時"
   },
   {
-   "label": "str_standby_phase"
+   "en": "",
+   "jp": "戦闘反射ダメージを受けた時"
   },
   {
-   "asciz": "Standby Phase",
-   "glyphs_jp": "スタンバイフェイズ"
+   "label": "str_when_damage_occurs",
+   "en": "When damage occurs",
+   "jp": "ダメージが発生した時"
   },
   {
-   "label": "str_main_phase"
+   "label": "str_when_equip_card_is_equipped",
+   "en": "When Equip Card is equipped",
+   "jp": "装備カードが装備された時"
   },
   {
-   "asciz": "Main Phase",
-   "glyphs_jp": "メインフェイズ"
+   "label": "str_when_card_is_sent_to_the_graveyard",
+   "en": "When card is sent to the Graveyard",
+   "jp": "カードが墓地に送られた時"
   },
   {
-   "label": "str_battle_phase"
+   "en": "When a Spell Card is destroyed.",
+   "jp": "場の魔法カードが破壊された時"
   },
   {
-   "asciz": "Battle Phase",
-   "glyphs_jp": "バトルフェイズ"
+   "en": "When a Trap Card is destroyed.",
+   "jp": "場の罠カードが破壊された時"
   },
   {
-   "label": "str_main_phase_2"
+   "label": "str_when_position_of_monster_changes",
+   "en": "When position of monster changes",
+   "jp": "モンスターの表示形式が変わった時"
   },
   {
-   "asciz": "Main Phase 2",
-   "glyphs_jp": "メインフェイズ２"
+   "label": "str_when_monster_is_destroyed_in_battle",
+   "en": "When monster is destroyed in battle",
+   "jp": "戦闘によってモンスターが破壊された時"
   },
   {
-   "label": "str_end_phase"
+   "label": "str_when_spell_trap_card_is_set",
+   "en": "When Spell/Trap Card is Set",
+   "jp": "魔法・罠がセットされた時"
   },
   {
-   "asciz": "End Phase",
-   "glyphs_jp": "エンドフェイズ"
+   "en": "",
+   "jp": "場のモンスターが破壊された時"
   },
   {
-   "label": "str_when_the_main_phase_ends"
+   "label": "str_when_card_on_the_field_is_destroyed",
+   "en": "When card on the field is destroyed",
+   "jp": "場のカードが破壊された時"
   },
   {
-   "asciz": "When the Main Phase ends",
-   "glyphs_jp": "メインフェイズ終了時"
+   "label": "str_damage_step_before_damage_calculation",
+   "en": "Damage Step: Before damage calculation",
+   "jp": "ダメージステップ：ダメージ計算前"
   },
   {
-   "label": "str_when_the_battle_phase_ends"
+   "label": "str_you_have_multiple_cards_on_the_field_wit",
+   "en": "You have multiple cards on the field with maintenance costs.  Select the order of maintenance costs to pay.",
+   "jp": "フィールド上の複数のカードを維持するためのコストを支払う必要があります。維持コストの支払いを決定する順番を決めてください。"
   },
   {
-   "asciz": "When the Battle Phase ends",
-   "glyphs_jp": "バトルフェイズ終了時"
+   "label": "str_select_the_order_of_effects_to_add_to_th",
+   "en": "Select the order of effects to add to the chain.",
+   "jp": "適用する効果をチェーンへ積む順番を決めてください。"
   },
   {
-   "asciz": "End of Main Phase 2",
-   "glyphs_jp": "メインフェイズ２終了時"
+   "label": "str_you_can_summon_this_card_without_a_tribu",
+   "en": "You can summon this card without a Tribute.  If you want to Tribute Summon, you must offer 2 monsters as a Tribute.  Will you offer 2 monsters?",
+   "jp": "このカードは生け贄なしで召喚できます。生け贄召喚する場合は２体の生け贄が必要となります。２体のモンスターを生け贄に捧げますか？"
   },
   {
-   "label": "str_skip_the_draw_phase"
+   "label": "str_detail_screen",
+   "en": "Detail Screen",
+   "jp": "詳細表示"
   },
   {
-   "asciz": "Skip the Draw Phase.",
-   "glyphs_jp": "ドローフェイズをスキップします。"
+   "label": "str_defense_position",
+   "en": "Defense Position",
+   "jp": "守備表示"
   },
   {
-   "label": "str_skip_the_standby_phase"
+   "label": "str_attack_position",
+   "en": "Attack Position",
+   "jp": "攻撃表示"
   },
   {
-   "asciz": "Skip the Standby Phase.",
-   "glyphs_jp": "スタンバイフェイズをスキップします。"
+   "label": "str_flip_summon_2",
+   "en": "Flip Summon",
+   "jp": "反転召喚"
   },
   {
-   "asciz": "Skip Main Phase.",
-   "glyphs_jp": "メインフェイズをスキップします。"
+   "label": "str_set",
+   "en": "Set",
+   "jp": "セット"
   },
   {
-   "label": "str_skip_the_battle_phase"
+   "label": "ui_summon",
+   "en": "Summon",
+   "jp": "召喚"
   },
   {
-   "asciz": "Skip the Battle Phase.",
-   "glyphs_jp": "バトルフェイズをスキップします。"
+   "label": "str_activate_effect",
+   "en": "Activate Effect",
+   "jp": "効果発動"
   },
   {
-   "asciz": "Skip Main Phase 2.",
-   "glyphs_jp": "メインフェイズ２をスキップします。"
+   "label": "ui_attack",
+   "en": "Attack",
+   "jp": "攻撃"
   },
   {
-   "asciz": "Skip End Phase.",
-   "glyphs_jp": "エンドフェイズをスキップします。"
+   "label": "str_draw",
+   "en": "Draw",
+   "jp": "ドロー"
   },
   {
-   "label": "str_skip_this_turn"
+   "label": "str_surrender",
+   "en": "Surrender",
+   "jp": "降参"
   },
   {
-   "asciz": "Skip this turn.",
-   "glyphs_jp": "このターンはスキップされます。"
+   "label": "ui_fusion",
+   "en": "Fusion",
+   "jp": "融合"
   },
   {
-   "label": "str_when_monster_is_successfully_summoned"
+   "label": "str_special_summon_2",
+   "en": "Special Summon",
+   "jp": "特殊召喚"
   },
   {
-   "asciz": "When monster is successfully summoned",
-   "glyphs_jp": "モンスターの召喚に成功した時"
+   "label": "str_activation_setting",
+   "en": "Activation Setting",
+   "jp": "発動設定"
   },
   {
-   "label": "str_when_monster_is_successfully_flip_summon"
+   "en": "Drop",
+   "jp": "捨てる"
   },
   {
-   "asciz": "When monster is successfully Flip Summoned",
-   "glyphs_jp": "モンスターの反転召喚に成功した時"
+   "en": "Tribute",
+   "jp": "生け贄"
   },
   {
-   "label": "str_when_monster_is_successfully_special_sum"
+   "label": "str_normal",
+   "en": "Normal",
+   "jp": "通常"
   },
   {
-   "asciz": "When monster is successfully Special Summoned",
-   "glyphs_jp": "モンスターの特殊召喚に成功した時"
+   "en": "Effect",
+   "jp": "効果"
   },
   {
-   "label": "str_when_monster_is_set"
+   "en": "Fusion",
+   "jp": "融合"
   },
   {
-   "asciz": "When monster is Set",
-   "glyphs_jp": "モンスターがセットされた時"
+   "en": "Ritual",
+   "jp": "儀式"
   },
   {
-   "label": "str_when_attack_is_declared"
+   "label": "str_spell",
+   "en": "Spell",
+   "jp": "魔法"
   },
   {
-   "asciz": "When attack is declared",
-   "glyphs_jp": "攻撃宣言を行った時"
+   "label": "str_trap",
+   "en": "Trap",
+   "jp": "罠"
   },
   {
-   "label": "str_during_the_damage_step"
-  },
-  {
-   "asciz": "During the Damage Step",
-   "glyphs_jp": "ダメージステップ中"
-  },
-  {
-   "label": "str_when_battle_damage_occurs"
-  },
-  {
-   "asciz": "When Battle Damage occurs",
-   "glyphs_jp": "戦闘ダメージが発生した時"
-  },
-  {
-   "space": 2,
-   "glyphs_jp": "戦闘反射ダメージを受けた時"
-  },
-  {
-   "label": "str_when_damage_occurs"
-  },
-  {
-   "asciz": "When damage occurs",
-   "glyphs_jp": "ダメージが発生した時"
-  },
-  {
-   "label": "str_when_equip_card_is_equipped"
-  },
-  {
-   "asciz": "When Equip Card is equipped",
-   "glyphs_jp": "装備カードが装備された時"
-  },
-  {
-   "label": "str_when_card_is_sent_to_the_graveyard"
-  },
-  {
-   "asciz": "When card is sent to the Graveyard",
-   "glyphs_jp": "カードが墓地に送られた時"
-  },
-  {
-   "asciz": "When a Spell Card is destroyed.",
-   "glyphs_jp": "場の魔法カードが破壊された時"
-  },
-  {
-   "asciz": "When a Trap Card is destroyed.",
-   "glyphs_jp": "場の罠カードが破壊された時"
-  },
-  {
-   "label": "str_when_position_of_monster_changes"
-  },
-  {
-   "asciz": "When position of monster changes",
-   "glyphs_jp": "モンスターの表示形式が変わった時"
-  },
-  {
-   "label": "str_when_monster_is_destroyed_in_battle"
-  },
-  {
-   "asciz": "When monster is destroyed in battle",
-   "glyphs_jp": "戦闘によってモンスターが破壊された時"
-  },
-  {
-   "label": "str_when_spell_trap_card_is_set"
-  },
-  {
-   "asciz": "When Spell/Trap Card is Set",
-   "glyphs_jp": "魔法・罠がセットされた時"
-  },
-  {
-   "space": 2,
-   "glyphs_jp": "場のモンスターが破壊された時"
-  },
-  {
-   "label": "str_when_card_on_the_field_is_destroyed"
-  },
-  {
-   "asciz": "When card on the field is destroyed",
-   "glyphs_jp": "場のカードが破壊された時"
-  },
-  {
-   "label": "str_damage_step_before_damage_calculation"
-  },
-  {
-   "asciz": "Damage Step: Before damage calculation",
-   "glyphs_jp": "ダメージステップ：ダメージ計算前"
-  },
-  {
-   "label": "str_you_have_multiple_cards_on_the_field_wit"
-  },
-  {
-   "asciz": "You have multiple cards on the field with maintenance costs.  Select the order of maintenance costs to pay.",
-   "glyphs_jp": "フィールド上の複数のカードを維持するためのコストを支払う必要があります。維持コストの支払いを決定する順番を決めてください。"
-  },
-  {
-   "label": "str_select_the_order_of_effects_to_add_to_th"
-  },
-  {
-   "asciz": "Select the order of effects to add to the chain.",
-   "glyphs_jp": "適用する効果をチェーンへ積む順番を決めてください。"
-  },
-  {
-   "label": "str_you_can_summon_this_card_without_a_tribu"
-  },
-  {
-   "asciz": "You can summon this card without a Tribute.  If you want to Tribute Summon, you must offer 2 monsters as a Tribute.  Will you offer 2 monsters?",
-   "glyphs_jp": "このカードは生け贄なしで召喚できます。生け贄召喚する場合は２体の生け贄が必要となります。２体のモンスターを生け贄に捧げますか？"
-  },
-  {
-   "label": "str_detail_screen"
-  },
-  {
-   "asciz": "Detail Screen",
-   "glyphs_jp": "詳細表示"
-  },
-  {
-   "label": "str_defense_position"
-  },
-  {
-   "asciz": "Defense Position",
-   "glyphs_jp": "守備表示"
-  },
-  {
-   "label": "str_attack_position"
-  },
-  {
-   "asciz": "Attack Position",
-   "glyphs_jp": "攻撃表示"
-  },
-  {
-   "label": "str_flip_summon_2"
-  },
-  {
-   "asciz": "Flip Summon",
-   "glyphs_jp": "反転召喚"
-  },
-  {
-   "label": "str_set"
-  },
-  {
-   "asciz": "Set",
-   "glyphs_jp": "セット"
-  },
-  {
-   "label": "ui_summon"
-  },
-  {
-   "asciz": "Summon",
-   "glyphs_jp": "召喚"
-  },
-  {
-   "label": "str_activate_effect"
-  },
-  {
-   "asciz": "Activate Effect",
-   "glyphs_jp": "効果発動"
-  },
-  {
-   "label": "ui_attack"
-  },
-  {
-   "asciz": "Attack",
-   "glyphs_jp": "攻撃"
-  },
-  {
-   "label": "str_draw"
-  },
-  {
-   "asciz": "Draw",
-   "glyphs_jp": "ドロー"
-  },
-  {
-   "label": "str_surrender"
-  },
-  {
-   "asciz": "Surrender",
-   "glyphs_jp": "降参"
-  },
-  {
-   "label": "ui_fusion"
-  },
-  {
-   "asciz": "Fusion",
-   "glyphs_jp": "融合"
-  },
-  {
-   "label": "str_special_summon_2"
-  },
-  {
-   "asciz": "Special Summon",
-   "glyphs_jp": "特殊召喚"
-  },
-  {
-   "label": "str_activation_setting"
-  },
-  {
-   "asciz": "Activation Setting",
-   "glyphs_jp": "発動設定"
-  },
-  {
-   "asciz": "Drop",
-   "glyphs_jp": "捨てる"
-  },
-  {
-   "asciz": "Tribute",
-   "glyphs_jp": "生け贄"
-  },
-  {
-   "label": "str_normal"
-  },
-  {
-   "asciz": "Normal",
-   "glyphs_jp": "通常"
-  },
-  {
-   "asciz": "Effect",
-   "glyphs_jp": "効果"
-  },
-  {
-   "asciz": "Fusion",
-   "glyphs_jp": "融合"
-  },
-  {
-   "asciz": "Ritual",
-   "glyphs_jp": "儀式"
-  },
-  {
-   "label": "str_spell"
-  },
-  {
-   "asciz": "Spell",
-   "glyphs_jp": "魔法"
-  },
-  {
-   "label": "str_trap"
-  },
-  {
-   "asciz": "Trap",
-   "glyphs_jp": "罠"
-  },
-  {
-   "asciz": "Monster",
-   "glyphs_jp": "モンスター"
+   "en": "Monster",
+   "jp": "モンスター"
   }
  ]
 }

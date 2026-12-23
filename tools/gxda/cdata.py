@@ -61,26 +61,6 @@ def gas_bytes(text: str) -> bytes:
     return bytes(out)
 
 
-def preprocessor_sjis_bytes(text: str) -> bytes:
-    """Match tools/preprocessor.py's replacement for a `.sjis` string body."""
-    text = text.replace('\\"', '"')
-    out = bytearray()
-    i = 0
-    while i < len(text):
-        if text[i] == '\\' and i + 1 < len(text):
-            if text[i + 1] == 'x' and i + 3 < len(text):
-                try:
-                    out.append(int(text[i + 2:i + 4], 16))
-                    i += 4
-                    continue
-                except ValueError:
-                    pass
-        out.extend(text[i].encode('shift_jis', errors='replace'))
-        i += 1
-    out.append(0)
-    return bytes(out)
-
-
 class CData:
     """Ordered byte stream with labels; renders `const u8` C data arrays."""
 
@@ -351,37 +331,33 @@ def render_regions(build, tool: str, **render_args) -> str:
 
 
 def region_entry(entry: dict, region: str) -> dict:
-    """The entry as `region` sees it: its `<form>_<region>` keys replace the base forms
+    """The entry as `region` sees it: its `jp` text or `<form>_<region>` keys replace the base forms
     (an entry with only region forms is empty elsewhere)."""
-    own = {k[:-3]: v for k, v in entry.items() if k.endswith(f'_{region}')}
-    return own or {k: v for k, v in entry.items() if not k.endswith(('_jp', '_eu'))}
+    own = {k.removesuffix(f'_{region}'): v for k, v in entry.items() if k == region or k.endswith(f'_{region}')}
+    if not own:
+        return {k: v for k, v in entry.items() if k != 'jp' and not k.endswith(('_jp', '_eu'))}
+    return {**({'label': entry['label']} if 'label' in entry else {}), **own}
 
 
 def emit_entry(cd: CData, entry: dict, region: str = 'us') -> None:
-    """Emit one ordered data entry from a JSON source (shared schema)."""
+    """Emit one ordered data entry from a JSON source (shared schema): an optional `label` for the
+    data and one form of it, `en`/`jp` (a translated text) or `text` (one that is the same in every
+    language), `u8`/`u16`/`u32` (numbers), `pointers` (labels), ..."""
     entry = region_entry(entry, region)
-    keys = set(entry) - {'comment'}
-    skip = {'comment'}
+    keys = set(entry) - {'comment', 'label'}
     if 'include' in keys or 'c_snippet' in keys:
         raise ValueError(f'entry not handled by CData.emit_entry: {entry!r}')
-    keys -= skip
+    if 'label' in entry:
+        cd.label(entry['label'])
     if not keys:
         return
     if len(keys) != 1:
         raise ValueError(f'entry must have exactly one form: {entry!r}')
     key = next(iter(keys))
     value = entry[key]
-    if key == 'label':
-        cd.label(value)
-    elif key == 'asciz':
-        cd.asciz_raw(value)
-        cd.balign(2)
-    elif key == 'sjis':
+    if key in ('en', 'jp', 'text'):
         for text in [value] if isinstance(value, str) else value:
-            cd.bytes(preprocessor_sjis_bytes(text)).balign(2)
-    elif key == 'glyphs':
-        for text in [value] if isinstance(value, str) else value:
-            cd.glyphs(text)
+            cd.text(text, 'jp' if key == 'jp' else 'us')
     elif key == 'ascii':
         cd.ascii_raw(value)
     elif key == 'sjis_codes':
@@ -396,13 +372,13 @@ def emit_entry(cd: CData, entry: dict, region: str = 'us') -> None:
     elif key == 'obj_piece':
         tile, x, y, shape, size = value
         cd.bytes([tile, (y << 4) | x]).hwords16([(shape << 14) | (size << 6)])
-    elif key == 'bytes':
+    elif key == 'u8':
         cd.bytes(value)
-    elif key == 'hwords':
+    elif key == 'u16':
         cd.hwords16(value)
-    elif key == 'words':
+    elif key == 'u32':
         cd.words32(value)
-    elif key == 'expr_words':
+    elif key == 'pointers':
         exprs = []
         externs = set()
         for token in value:

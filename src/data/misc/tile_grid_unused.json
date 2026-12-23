@@ -2,10 +2,8 @@
  "domain": "tile_grid_unused",
  "entries": [
   {
-   "label": "tile_grid_unused"
-  },
-  {
-   "hwords": [
+   "label": "tile_grid_unused",
+   "u16": [
     64,
     66,
     68,

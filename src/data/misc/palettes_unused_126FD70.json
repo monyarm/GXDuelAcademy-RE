@@ -2,10 +2,8 @@
  "domain": "palettes_unused_126FD70",
  "entries": [
   {
-   "label": "palettes_unused_126FD70"
-  },
-  {
-   "hwords": [
+   "label": "palettes_unused_126FD70",
+   "u16": [
     2114,
     52851,
     51794,

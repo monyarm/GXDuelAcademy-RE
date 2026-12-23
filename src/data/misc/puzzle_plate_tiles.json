@@ -2,10 +2,8 @@
  "domain": "puzzle_plate_tiles",
  "entries": [
   {
-   "label": "puzzle_plate_tiles"
-  },
-  {
-   "expr_words": [
+   "label": "puzzle_plate_tiles",
+   "pointers": [
     "ui_puzzle_plate_0",
     "ui_puzzle_plate_1",
     "ui_puzzle_plate_2",

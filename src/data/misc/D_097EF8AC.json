@@ -2,10 +2,8 @@
  "domain": "D_097EF8AC",
  "entries": [
   {
-   "label": "D_097EF8AC"
-  },
-  {
-   "expr_words": [
+   "label": "D_097EF8AC",
+   "pointers": [
     "F_080B708C+1",
     "F_080B70B0+1",
     "F_080B70E4+1",
@@ -21,9 +19,7 @@
    ]
   },
   {
-   "label": "table_17EF8DC"
-  },
-  {
+   "label": "table_17EF8DC",
    "obj_frame": 4
   },
   {
@@ -144,10 +140,8 @@
    "include": "deck_screen_records.S"
   },
   {
-   "label": "D_097EFA38"
-  },
-  {
-   "expr_words": [
+   "label": "D_097EFA38",
+   "pointers": [
     "F_080B7DEC+1",
     "F_080B7F24+1",
     "F_080B7FE8+1",

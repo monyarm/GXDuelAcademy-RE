@@ -2,10 +2,8 @@
  "domain": "D_097F2D84",
  "entries": [
   {
-   "label": "D_097F2D84"
-  },
-  {
-   "hwords": [
+   "label": "D_097F2D84",
+   "u16": [
     1,
     0,
     0,

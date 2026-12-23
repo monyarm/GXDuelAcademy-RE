@@ -5,10 +5,8 @@
    "comment": "getRankTitle; entry 0 = the first system string"
   },
   {
-   "label": "rank_titles"
-  },
-  {
-   "expr_words": [
+   "label": "rank_titles",
+   "pointers": [
     "system_strings",
     "rank_title_king_of_games",
     "rank_title_prince_of_games",

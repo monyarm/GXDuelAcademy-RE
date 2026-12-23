@@ -2,18 +2,14 @@
  "domain": "table_17F37EC",
  "entries": [
   {
-   "label": "table_17F37EC"
-  },
-  {
-   "words": [
+   "label": "table_17F37EC",
+   "u32": [
     0
    ]
   },
   {
-   "label": "D_097F37F0"
-  },
-  {
-   "expr_words": [
+   "label": "D_097F37F0",
+   "pointers": [
     "str_the_card_password_is_incorrect_or_cannot",
     "str_you_cannot_acquire_this_card_from_the_pa",
     "str_you_have_already_used_this_password",
@@ -23,9 +19,7 @@
    ]
   },
   {
-   "label": "password_color_ramp"
-  },
-  {
+   "label": "password_color_ramp",
    "rgb": [
     [
      24,
@@ -70,9 +64,7 @@
    ]
   },
   {
-   "label": "D_097F3818"
-  },
-  {
+   "label": "D_097F3818",
    "rgb": [
     [
      15,
@@ -157,10 +149,8 @@
    ]
   },
   {
-   "label": "D_097F3838"
-  },
-  {
-   "words": [
+   "label": "D_097F3838",
+   "u32": [
     4194372,
     4325442,
     4325376,
@@ -168,9 +158,7 @@
    ]
   },
   {
-   "label": "D_097F3848"
-  },
-  {
+   "label": "D_097F3848",
    "rgb": [
     [
      0,
@@ -215,10 +203,8 @@
    ]
   },
   {
-   "label": "D_097F3858"
-  },
-  {
-   "expr_words": [
+   "label": "D_097F3858",
+   "pointers": [
     "F_080D7DD0+1",
     "F_080D7DF0+1",
     "F_080D7E50+1",

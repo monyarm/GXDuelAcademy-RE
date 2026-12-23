@@ -2,10 +2,8 @@
  "domain": "D_097D9664",
  "entries": [
   {
-   "label": "D_097D9664"
-  },
-  {
-   "expr_words": [
+   "label": "D_097D9664",
+   "pointers": [
     "str_there_is_no_valid_effect_you_can_select",
     "str_destroy_all_monsters_on_opponents_field",
     "str_destroy_all_spell_trap_cards_on_opponent",

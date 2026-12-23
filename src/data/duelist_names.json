@@ -5,91 +5,71 @@
    "space": 2
   },
   {
-   "label": "str_item_8"
-  },
-  {
-   "sjis": "デュエル☆テスト"
-  },
-  {
-   "space": 2
-  },
-  {
-   "label": "str_item_7"
-  },
-  {
-   "sjis": "通信対戦"
+   "label": "str_item_8",
+   "text": "デュエル☆テスト"
   },
   {
    "space": 2
   },
   {
-   "label": "str_item_6"
-  },
-  {
-   "sjis": "ＣＰＵ対戦　　："
-  },
-  {
-   "space": 2
-  },
-  {
-   "label": "str_item_5"
-  },
-  {
-   "sjis": "詰めデュエル　："
+   "label": "str_item_7",
+   "text": "通信対戦"
   },
   {
    "space": 2
   },
   {
-   "label": "str_item_4"
-  },
-  {
-   "sjis": "チュートリアル："
-  },
-  {
-   "space": 2
-  },
-  {
-   "label": "str_item_3"
-  },
-  {
-   "sjis": "実技試験　　　："
+   "label": "str_item_6",
+   "text": "ＣＰＵ対戦　　："
   },
   {
    "space": 2
   },
   {
-   "label": "str_duel"
-  },
-  {
-   "sjis": "イベントDUEL　："
-  },
-  {
-   "space": 2
-  },
-  {
-   "label": "str_eventid"
-  },
-  {
-   "asciz": "EventID:"
+   "label": "str_item_5",
+   "text": "詰めデュエル　："
   },
   {
    "space": 2
   },
   {
-   "label": "str_v_s_who"
-  },
-  {
-   "asciz": "V.S.Who:"
+   "label": "str_item_4",
+   "text": "チュートリアル："
   },
   {
    "space": 2
   },
   {
-   "label": "str_item_2"
+   "label": "str_item_3",
+   "text": "実技試験　　　："
   },
   {
-   "sjis": "イベントデュエル"
+   "space": 2
+  },
+  {
+   "label": "str_duel",
+   "text": "イベントDUEL　："
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_eventid",
+   "text": "EventID:"
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_v_s_who",
+   "text": "V.S.Who:"
+  },
+  {
+   "space": 2
+  },
+  {
+   "label": "str_item_2",
+   "text": "イベントデュエル"
   }
  ]
 }

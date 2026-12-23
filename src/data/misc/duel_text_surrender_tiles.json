@@ -2,10 +2,8 @@
  "domain": "duel_text_surrender_tiles",
  "entries": [
   {
-   "label": "duel_text_surrender_tiles"
-  },
-  {
-   "expr_words": [
+   "label": "duel_text_surrender_tiles",
+   "pointers": [
     "ui_duel_text_surrender_jp",
     "ui_duel_text_surrender"
    ]

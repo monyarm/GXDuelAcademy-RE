@@ -2,10 +2,8 @@
  "domain": "D_097F3ABC",
  "entries": [
   {
-   "label": "D_097F3ABC"
-  },
-  {
-   "expr_words": [
+   "label": "D_097F3ABC",
+   "pointers": [
     "F_080DA8FC+1",
     "F_080DAAF0+1",
     "F_080DAD7C+1",
@@ -14,10 +12,8 @@
    ]
   },
   {
-   "label": "D_097F3AD0"
-  },
-  {
-   "expr_words": [
+   "label": "D_097F3AD0",
+   "pointers": [
     "F_080DB0F0+1",
     "F_080DB18C+1",
     "F_080DB344+1",
@@ -25,10 +21,8 @@
    ]
   },
   {
-   "label": "D_097F3AE0"
-  },
-  {
-   "expr_words": [
+   "label": "D_097F3AE0",
+   "pointers": [
     "F_080DB4EC+1",
     "F_080DB540+1",
     "F_080DB6C0+1",
@@ -36,10 +30,8 @@
    ]
   },
   {
-   "label": "D_097F3AF0"
-  },
-  {
-   "expr_words": [
+   "label": "D_097F3AF0",
+   "pointers": [
     "F_080DB834+1",
     "F_080DB9A4+1",
     "F_080DB9BC+1",
@@ -52,10 +44,8 @@
    "comment": "7 u16 (_F_080DBC70); meaning not traced"
   },
   {
-   "label": "table_17F3B08"
-  },
-  {
-   "hwords": [
+   "label": "table_17F3B08",
+   "u16": [
     61442,
     0,
     0,
@@ -69,10 +59,8 @@
    "comment": "7 u16 (_F_080DC120)"
   },
   {
-   "label": "table_17F3B16"
-  },
-  {
-   "hwords": [
+   "label": "table_17F3B16",
+   "u16": [
     53250,
     0,
     0,
@@ -86,10 +74,8 @@
    "comment": "7 u16 (_F_080DC120), then a zero pad"
   },
   {
-   "label": "table_17F3B24"
-  },
-  {
-   "hwords": [
+   "label": "table_17F3B24",
+   "u16": [
     57346,
     0,
     0,

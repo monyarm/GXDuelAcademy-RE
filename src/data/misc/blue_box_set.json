@@ -2,10 +2,8 @@
  "domain": "blue_box_set",
  "entries": [
   {
-   "label": "blue_box_set"
-  },
-  {
-   "expr_words": [
+   "label": "blue_box_set",
+   "pointers": [
     "ui_duel_blue_box",
     "ui_duel_blue_box_pal"
    ]

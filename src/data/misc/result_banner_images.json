@@ -2,10 +2,8 @@
  "domain": "result_banner_images",
  "entries": [
   {
-   "label": "result_banner_images"
-  },
-  {
-   "expr_words": [
+   "label": "result_banner_images",
+   "pointers": [
     "result_banner_images + 8",
     "result_banner_images + 16",
     "fx_result_failed",

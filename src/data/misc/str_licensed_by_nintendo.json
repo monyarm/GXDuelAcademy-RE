@@ -2,29 +2,23 @@
  "domain": "str_licensed_by_nintendo",
  "entries": [
   {
-   "label": "str_licensed_by_nintendo"
+   "label": "str_licensed_by_nintendo",
+   "text": "LICENSED BY NINTENDO"
   },
   {
-   "asciz": "LICENSED BY NINTENDO"
-  },
-  {
-   "label": "L_0817D5F3A"
-  },
-  {
-   "hwords": [
+   "label": "L_0817D5F3A",
+   "u16": [
     0
    ]
   },
   {
-   "words": [
+   "u32": [
     0
    ]
   },
   {
-   "label": "table_17D5F40"
-  },
-  {
-   "words": [
+   "label": "table_17D5F40",
+   "u32": [
     1073741824,
     4294918208,
     4227072,
@@ -36,46 +30,36 @@
    ]
   },
   {
-   "label": "quote_none"
-  },
-  {
-   "asciz": ""
-  },
-  {
-   "balign": 4
-  },
-  {
-   "label": "str_fmt_color_6"
-  },
-  {
-   "asciz": "@6"
+   "label": "quote_none",
+   "text": ""
   },
   {
    "balign": 4
   },
   {
-   "label": "str_fmt_color_7"
-  },
-  {
-   "asciz": "@7"
-  },
-  {
-   "balign": 4
-  },
-  {
-   "label": "str_fmt_color_5"
-  },
-  {
-   "asciz": "@5"
+   "label": "str_fmt_color_6",
+   "text": "@6"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_fmt_color_2"
+   "label": "str_fmt_color_7",
+   "text": "@7"
   },
   {
-   "asciz": "@2"
+   "balign": 4
+  },
+  {
+   "label": "str_fmt_color_5",
+   "text": "@5"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_fmt_color_2",
+   "text": "@2"
   },
   {
    "balign": 4

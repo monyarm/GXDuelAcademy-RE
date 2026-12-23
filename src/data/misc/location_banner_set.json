@@ -2,10 +2,8 @@
  "domain": "location_banner_set",
  "entries": [
   {
-   "label": "location_banner_set"
-  },
-  {
-   "expr_words": [
+   "label": "location_banner_set",
+   "pointers": [
     "bg_location_banner",
     "bg_location_banner_pal_0",
     "bg_location_banner_map_0",

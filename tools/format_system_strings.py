@@ -6,15 +6,16 @@ Output: tmp/generated/c_src/data/text/system_string.c, compiled by old_agbcc
 and included in the ROM as one object.  Each domain JSON has an ordered
 "entries" list:
 
-  {"label": "name"}         define a data label at the current offset
-  {"asciz": "raw"}          string (GAS-escaped body), NUL, `.balign 2` padding
-  {"sjis": "raw"}           Shift-JIS string, NUL and `.balign 2` padding
+  {"en": "...", "jp": "..."}  a translated string (or a list of them), padded to 2 bytes
+  {"text": "..."}           a string that is the same in every language
   {"include": "file.S"}     include a generated C fragment
-  {"bytes": [0, ...]}       raw bytes
+  {"u8": [0, ...]}          raw bytes
   {"space": N}              N zero bytes
   {"balign": N}             zero-pad current offset to N bytes
-  {"<form>_jp": ...}        JP's replacement for the entry (glyphs_jp: one string or a list;
-                            include_jp: the entries that stand for the included fragment)
+  {"<form>_jp": ...}        JP's replacement for the entry (include_jp: the entries that stand
+                            for the included fragment)
+
+An entry's optional "label" names its data for the code.
 
 The sorted file names define the ROM order.  Shared fragments are emitted by
 their own generators as C declarations under tmp/generated/include/cdata/.
@@ -55,13 +56,13 @@ def source(files: list, region: str) -> str:
             include = entry.get('include')
             if isinstance(include, list):       # the region's own strings
                 for own in include:
-                    cdata.emit_entry(cd, own)
+                    cdata.emit_entry(cd, own, region)
             elif include:
                 flush()
                 stem = os.path.splitext(include)[0]
                 parts.append(f'#include "cdata/{stem}.inc"\n')
             else:
-                cdata.emit_entry(cd, entry)
+                cdata.emit_entry(cd, entry, region)
     flush()
     return '#include "global.h"\n\n' + ''.join(parts)
 

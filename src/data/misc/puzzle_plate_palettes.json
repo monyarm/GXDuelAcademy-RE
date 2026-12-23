@@ -2,10 +2,8 @@
  "domain": "puzzle_plate_palettes",
  "entries": [
   {
-   "label": "puzzle_plate_palettes"
-  },
-  {
-   "expr_words": [
+   "label": "puzzle_plate_palettes",
+   "pointers": [
     "ui_puzzle_plate_0_pal",
     "ui_puzzle_plate_1_pal",
     "ui_puzzle_plate_2_pal",

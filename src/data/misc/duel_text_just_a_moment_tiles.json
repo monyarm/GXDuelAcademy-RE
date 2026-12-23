@@ -2,10 +2,8 @@
  "domain": "duel_text_just_a_moment_tiles",
  "entries": [
   {
-   "label": "duel_text_just_a_moment_tiles"
-  },
-  {
-   "expr_words": [
+   "label": "duel_text_just_a_moment_tiles",
+   "pointers": [
     "ui_duel_text_just_a_moment_jp",
     "ui_duel_text_just_a_moment"
    ]

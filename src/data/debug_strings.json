@@ -2,37 +2,29 @@
  "domain": "debug_strings",
  "entries": [
   {
-   "label": "dummy_text"
-  },
-  {
-   "asciz": "Scc operate is max!\\n"
-  },
-  {
-   "balign": 4
-  },
-  {
-   "label": "str_scc_num_is_orign_n"
-  },
-  {
-   "asciz": "Scc num is orign!\\n"
-  },
-  {
-   "label": "str_scc_num_is_zero_n"
-  },
-  {
-   "asciz": "Scc num is zero!\\n"
+   "label": "dummy_text",
+   "text": "Scc operate is max!\\x0a"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_duel_visual_list_d_list_selcard_c"
+   "label": "str_scc_num_is_orign_n",
+   "text": "Scc num is orign!\\x0a"
   },
   {
-   "asciz": "duel/visual/list/d_list_selcard.c"
+   "label": "str_scc_num_is_zero_n",
+   "text": "Scc num is zero!\\x0a"
   },
   {
-   "bytes": [
+   "balign": 4
+  },
+  {
+   "label": "str_duel_visual_list_d_list_selcard_c",
+   "text": "duel/visual/list/d_list_selcard.c"
+  },
+  {
+   "u8": [
     0,
     0,
     48,
@@ -42,88 +34,74 @@
    ]
   },
   {
-   "label": "str_item_15"
-  },
-  {
-   "asciz": "/"
-  },
-  {
-   "balign": 4
-  },
-  {
-   "label": "str_item_14"
-  },
-  {
-   "sjis": "＝"
+   "label": "str_item_15",
+   "text": "/"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_item_13"
-  },
-  {
-   "sjis": "×"
-  },
-  {
-   "balign": 4
-  },
-  {
-   "label": "str_item_12"
-  },
-  {
-   "sjis": "（"
+   "label": "str_item_14",
+   "text": "＝"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_item_11"
-  },
-  {
-   "sjis": "）"
-  },
-  {
-   "balign": 4
-  },
-  {
-   "label": "str_item_16"
-  },
-  {
-   "asciz": "="
+   "label": "str_item_13",
+   "text": "×"
   },
   {
    "balign": 4
   },
   {
-   "sjis": "×１０"
+   "label": "str_item_12",
+   "text": "（"
   },
   {
    "balign": 4
   },
   {
-   "sjis": "×５"
+   "label": "str_item_11",
+   "text": "）"
   },
   {
    "balign": 4
   },
   {
-   "sjis": "×２"
+   "label": "str_item_16",
+   "text": "="
   },
   {
    "balign": 4
   },
   {
-   "sjis": "÷２"
+   "text": "×１０"
   },
   {
    "balign": 4
   },
   {
-   "label": "table_17D6F60"
+   "text": "×５"
   },
   {
-   "bytes": [
+   "balign": 4
+  },
+  {
+   "text": "×２"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "text": "÷２"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "table_17D6F60",
+   "u8": [
     253,
     2,
     0,
@@ -137,17 +115,15 @@
    ]
   },
   {
-   "label": "table_17D6F6A"
-  },
-  {
-   "bytes": [
+   "label": "table_17D6F6A",
+   "u8": [
     0,
     255,
     4
    ]
   },
   {
-   "bytes": [
+   "u8": [
     255,
     2,
     0,
@@ -158,10 +134,8 @@
    ]
   },
   {
-   "label": "table_17D6F74"
-  },
-  {
-   "bytes": [
+   "label": "table_17D6F74",
+   "u8": [
     253,
     2,
     0,
@@ -174,7 +148,7 @@
    ]
   },
   {
-   "bytes": [
+   "u8": [
     2,
     0,
     255,
@@ -189,10 +163,8 @@
    ]
   },
   {
-   "label": "table_17D6F88"
-  },
-  {
-   "bytes": [
+   "label": "table_17D6F88",
+   "u8": [
     0,
     0,
     0,
@@ -206,10 +178,8 @@
    "include": "event_handler_tables.S"
   },
   {
-   "label": "table_17D70A4"
-  },
-  {
-   "expr_words": [
+   "label": "table_17D70A4",
+   "pointers": [
     "F_0809C044+1",
     "3",
     "F_0809E0D4+1",
@@ -228,10 +198,8 @@
    "include": "rank_texts.S"
   },
   {
-   "label": "table_17D7124"
-  },
-  {
-   "hwords": [
+   "label": "table_17D7124",
+   "u16": [
     0,
     10,
     20,
@@ -243,91 +211,71 @@
    ]
   },
   {
-   "label": "str_text_color_2"
-  },
-  {
-   "asciz": "@2"
-  },
-  {
-   "balign": 4
-  },
-  {
-   "label": "str_text_color_7"
-  },
-  {
-   "asciz": "@7"
+   "label": "str_text_color_2",
+   "text": "@2"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_open_bracket"
-  },
-  {
-   "sjis": "「"
-  },
-  {
-   "balign": 4
-  },
-  {
-   "label": "str_close_bracket"
-  },
-  {
-   "sjis": "」"
+   "label": "str_text_color_7",
+   "text": "@7"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_equals_unknown"
-  },
-  {
-   "sjis": "＝？        "
-  },
-  {
-   "balign": 4
-  },
-  {
-   "label": "str_plus_open_bracket"
-  },
-  {
-   "sjis": "＋「"
+   "label": "str_open_bracket",
+   "text": "「"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_quote"
-  },
-  {
-   "asciz": "\\\""
-  },
-  {
-   "balign": 4
-  },
-  {
-   "label": "str_equals_unknown_ascii"
-  },
-  {
-   "asciz": " = ?         "
+   "label": "str_close_bracket",
+   "text": "」"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_plus_quote"
-  },
-  {
-   "asciz": " + \\\""
+   "label": "str_equals_unknown",
+   "text": "＝？        "
   },
   {
    "balign": 4
   },
   {
-   "label": "table_17D7178"
+   "label": "str_plus_open_bracket",
+   "text": "＋「"
   },
   {
-   "bytes": [
+   "balign": 4
+  },
+  {
+   "label": "str_quote",
+   "text": "\""
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_equals_unknown_ascii",
+   "text": " = ?         "
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_plus_quote",
+   "text": " + \""
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "table_17D7178",
+   "u8": [
     0,
     0,
     0,
@@ -347,7 +295,7 @@
    ]
   },
   {
-   "bytes": [
+   "u8": [
     64,
     128,
     128,
@@ -367,25 +315,19 @@
    ]
   },
   {
-   "label": "str_dbgprint_d_n"
-  },
-  {
-   "asciz": "-----dbgprint=%d\\n"
+   "label": "str_dbgprint_d_n",
+   "text": "-----dbgprint=%d\\x0a"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_dbgprint2_d_n"
+   "label": "str_dbgprint2_d_n",
+   "text": "-----dbgprint2=%d\\x0a"
   },
   {
-   "asciz": "-----dbgprint2=%d\\n"
-  },
-  {
-   "label": "roster_short_empty"
-  },
-  {
-   "bytes": [
+   "label": "roster_short_empty",
+   "u8": [
     0,
     0,
     0,
@@ -393,7 +335,7 @@
    ]
   },
   {
-   "sjis": "スゲー！#kオレ、$C2$p00$C1！#r強いな、お前。#n今年の受験生で$C2二番目$C1くらいに強いかもな。#rそれではセニョール、#k$C3フィールド魔法$C1の説明をお願いしますーノ。#r一つ忠告しておくわ。#kあなたたち、$C2万丈目$C1君たちの挑発にのらないことね。あいつら、ろくでもない連中なんだから。"
+   "text": "スゲー！#kオレ、$C2$p00$C1！#r強いな、お前。#n今年の受験生で$C2二番目$C1くらいに強いかもな。#rそれではセニョール、#k$C3フィールド魔法$C1の説明をお願いしますーノ。#r一つ忠告しておくわ。#kあなたたち、$C2万丈目$C1君たちの挑発にのらないことね。あいつら、ろくでもない連中なんだから。"
   },
   {
    "ascii": "Currently accepting applications for the $C2Weekend Tournament$C1"
@@ -402,19 +344,17 @@
    "ascii": "!#rYou've already registered"
   },
   {
-   "asciz": ".#nMake sure you - and your Deck - are ready!"
+   "text": ".#nMake sure you - and your Deck - are ready!"
   },
   {
-   "sjis": "遊技　十代"
+   "text": "遊技　十代"
   },
   {
-   "asciz": "Judai Yugi"
+   "text": "Judai Yugi"
   },
   {
-   "label": "table_17D7380"
-  },
-  {
-   "bytes": [
+   "label": "table_17D7380",
+   "u8": [
     13,
     0,
     29,
@@ -430,17 +370,15 @@
    ]
   },
   {
-   "label": "table_17D738C"
-  },
-  {
-   "bytes": [
+   "label": "table_17D738C",
+   "u8": [
     45,
     0,
     61
    ]
   },
   {
-   "bytes": [
+   "u8": [
     0,
     46,
     0,
@@ -460,10 +398,8 @@
    "c_snippet": "msg/msg_main.c"
   },
   {
-   "label": "empty_text_17D73F4"
-  },
-  {
-   "bytes": [
+   "label": "empty_text_17D73F4",
+   "u8": [
     0,
     0,
     0,
@@ -474,10 +410,8 @@
    "include": "student_ranking.S"
   },
   {
-   "label": "table_17D7466"
-  },
-  {
-   "hwords": [
+   "label": "table_17D7466",
+   "u16": [
     0,
     0,
     0,
@@ -497,7 +431,7 @@
    ]
   },
   {
-   "hwords": [
+   "u16": [
     1,
     1,
     0,
@@ -517,7 +451,7 @@
    ]
   },
   {
-   "hwords": [
+   "u16": [
     1,
     1,
     1,
@@ -537,7 +471,7 @@
    ]
   },
   {
-   "hwords": [
+   "u16": [
     1,
     1,
     1,
@@ -557,7 +491,7 @@
    ]
   },
   {
-   "hwords": [
+   "u16": [
     1,
     1,
     1,
@@ -574,10 +508,8 @@
    ]
   },
   {
-   "label": "L_08017D7500"
-  },
-  {
-   "bytes": [
+   "label": "L_08017D7500",
+   "u8": [
     0,
     0,
     0,
@@ -588,16 +520,14 @@
    "include": "npc_schedule_selector.S"
   },
   {
-   "label": "blank_string"
-  },
-  {
-   "bytes": [
+   "label": "blank_string",
+   "u8": [
     0,
     0
    ]
   },
   {
-   "bytes": [
+   "u8": [
     0,
     0,
     1,
@@ -607,49 +537,35 @@
    ]
   },
   {
-   "label": "str_trade_04x_04d_04d_n"
-  },
-  {
-   "asciz": "TRADE:%04X -> %04d/%04d\\n"
+   "label": "str_trade_04x_04d_04d_n",
+   "text": "TRADE:%04X -> %04d/%04d\\x0a"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_st"
+   "label": "str_st",
+   "text": "st "
   },
   {
-   "asciz": "st "
+   "label": "str_nd",
+   "text": "nd "
   },
   {
-   "label": "str_nd"
+   "label": "str_rd",
+   "text": "rd "
   },
   {
-   "asciz": "nd "
+   "label": "str_th",
+   "text": "th "
   },
   {
-   "label": "str_rd"
+   "label": "str_item_10",
+   "text": " - "
   },
   {
-   "asciz": "rd "
-  },
-  {
-   "label": "str_th"
-  },
-  {
-   "asciz": "th "
-  },
-  {
-   "label": "str_item_10"
-  },
-  {
-   "asciz": " - "
-  },
-  {
-   "label": "table_17D759C"
-  },
-  {
-   "bytes": [
+   "label": "table_17D759C",
+   "u8": [
     0,
     0,
     0,
@@ -665,7 +581,7 @@
    ]
   },
   {
-   "bytes": [
+   "u8": [
     0,
     0,
     0,
@@ -685,77 +601,71 @@
    ]
   },
   {
-   "sjis": "@！¨＃＄％＆´（）※＋，−．／＾１２３４５６７８９\\x82F；＜＝＞？＠〜ＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺＮ￥］＾＿　＝ｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚＰ｜｝〜\\x81"
+   "text": "@！¨＃＄％＆´（）※＋，−．／＾１２３４５６７８９\\x82F；＜＝＞？＠〜ＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺＮ￥］＾＿　＝ｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚＰ｜｝〜\\x81"
   },
   {
-   "label": "str_yugiohgx"
-  },
-  {
+   "label": "str_yugiohgx",
    "ascii": "YUGIOHGX"
   },
   {
-   "words": [
+   "u32": [
     67108880,
     16
    ]
   },
   {
-   "words": [
+   "u32": [
     67108884,
     32
    ]
   },
   {
-   "words": [
+   "u32": [
     67108888,
     64
    ]
   },
   {
-   "words": [
+   "u32": [
     67108892,
     128
    ]
   },
   {
-   "words": [
+   "u32": [
     67108882,
     256
    ]
   },
   {
-   "words": [
+   "u32": [
     67108886,
     512
    ]
   },
   {
-   "words": [
+   "u32": [
     67108890,
     1024
    ]
   },
   {
-   "words": [
+   "u32": [
     67108894,
     2048
    ]
   },
   {
-   "label": "str_start_initialize_n"
-  },
-  {
-   "asciz": "Start initialize\\n"
+   "label": "str_start_initialize_n",
+   "text": "Start initialize\\x0a"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_item_9"
-  },
-  {
-   "asciz": "\\\"",
-   "sjis_jp": [
+   "label": "str_item_9",
+   "text": "\"",
+   "text_jp": [
     "「",
     "」"
    ]
@@ -764,73 +674,57 @@
    "balign": 4
   },
   {
-   "label": "str_objanime_loadano_use_d_d_n"
-  },
-  {
-   "asciz": "OBJANIME_LoadANO:Use %d - %d\\n"
-  },
-  {
-   "balign": 4
-  },
-  {
-   "label": "str_system_s_opdobj_c"
-  },
-  {
-   "asciz": "system/s_opdobj.c"
+   "label": "str_objanime_loadano_use_d_d_n",
+   "text": "OBJANIME_LoadANO:Use %d - %d\\x0a"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_ptnno_aob_ptnsect_header_p_ptnsect_ptnnu"
-  },
-  {
-   "asciz": "PtnNo < ((AOB_PTNSECT_HEADER*)p_ptnsect)->PtnNum"
-  },
-  {
-   "balign": 4
-  },
-  {
-   "label": "str_anmno_aob_anmsect_header_p_anmsect_anmnu"
-  },
-  {
-   "asciz": "AnmNo < ((AOB_ANMSECT_HEADER*)p_anmsect)->AnmNum"
+   "label": "str_system_s_opdobj_c",
+   "text": "system/s_opdobj.c"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_pwork_canmwait_0"
-  },
-  {
-   "asciz": "pWork->cAnmWait > 0"
-  },
-  {
-   "balign": 4
-  },
-  {
-   "label": "str_pwork_canmcrntfrm_frmnum"
-  },
-  {
-   "asciz": "pWork->cAnmCrntFrm < frmnum"
+   "label": "str_ptnno_aob_ptnsect_header_p_ptnsect_ptnnu",
+   "text": "PtnNo < ((AOB_PTNSECT_HEADER*)p_ptnsect)->PtnNum"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_0"
-  },
-  {
-   "asciz": "0"
+   "label": "str_anmno_aob_anmsect_header_p_anmsect_anmnu",
+   "text": "AnmNo < ((AOB_ANMSECT_HEADER*)p_anmsect)->AnmNum"
   },
   {
    "balign": 4
   },
   {
-   "label": "str_push_select_button"
+   "label": "str_pwork_canmwait_0",
+   "text": "pWork->cAnmWait > 0"
   },
   {
-   "asciz": "[PUSH SELECT BUTTON]"
+   "balign": 4
+  },
+  {
+   "label": "str_pwork_canmcrntfrm_frmnum",
+   "text": "pWork->cAnmCrntFrm < frmnum"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_0",
+   "text": "0"
+  },
+  {
+   "balign": 4
+  },
+  {
+   "label": "str_push_select_button",
+   "text": "[PUSH SELECT BUTTON]"
   },
   {
    "balign": 4

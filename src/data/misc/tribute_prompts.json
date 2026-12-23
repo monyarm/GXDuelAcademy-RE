@@ -2,10 +2,8 @@
  "domain": "tribute_prompts",
  "entries": [
   {
-   "label": "tribute_prompts"
-  },
-  {
-   "expr_words": [
+   "label": "tribute_prompts",
+   "pointers": [
     "str_you_must_offer_1_monster_to_summon_this",
     "str_you_must_offer_2_monsters_to_summon_this",
     "str_select_1st_monster_to_offer_as_a_tribute",

@@ -2,10 +2,8 @@
  "domain": "palettes_unused_14F4664",
  "entries": [
   {
-   "label": "palettes_unused_14F4664"
-  },
-  {
-   "hwords": [
+   "label": "palettes_unused_14F4664",
+   "u16": [
     32767,
     32767,
     32767,

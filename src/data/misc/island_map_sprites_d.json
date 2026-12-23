@@ -2,10 +2,8 @@
  "domain": "island_map_sprites_d",
  "entries": [
   {
-   "label": "island_map_sprites_d"
-  },
-  {
-   "expr_words": [
+   "label": "island_map_sprites_d",
+   "pointers": [
     "ui_island_map_ring",
     "ui_island_map_ring_plus",
     "ui_island_map_arrow_left",

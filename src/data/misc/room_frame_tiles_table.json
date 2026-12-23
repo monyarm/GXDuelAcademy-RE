@@ -2,10 +2,8 @@
  "domain": "room_frame_tiles_table",
  "entries": [
   {
-   "label": "room_frame_tiles_table"
-  },
-  {
-   "expr_words": [
+   "label": "room_frame_tiles_table",
+   "pointers": [
     "ui_room_frames_default",
     "ui_room_frames_duel_arena",
     "ui_room_frames_test_room",

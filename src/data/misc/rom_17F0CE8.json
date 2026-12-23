@@ -2,10 +2,8 @@
  "domain": "rom_17F0CE8",
  "entries": [
   {
-   "label": "location_name_ptrs"
-  },
-  {
-   "words": [
+   "label": "location_name_ptrs",
+   "u32": [
     0
    ]
   }

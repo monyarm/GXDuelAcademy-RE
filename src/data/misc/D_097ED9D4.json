@@ -2,10 +2,8 @@
  "domain": "D_097ED9D4",
  "entries": [
   {
-   "label": "D_097ED9D4"
-  },
-  {
-   "expr_words": [
+   "label": "D_097ED9D4",
+   "pointers": [
     "0x00D900D2",
     "0x00E500DE",
     "0x000000EA",
@@ -18,10 +16,8 @@
    ]
   },
   {
-   "label": "table_17ED9F8"
-  },
-  {
-   "bytes": [
+   "label": "table_17ED9F8",
+   "u8": [
     0,
     5,
     4,

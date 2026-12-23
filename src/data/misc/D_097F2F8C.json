@@ -2,16 +2,14 @@
  "domain": "D_097F2F8C",
  "entries": [
   {
-   "label": "D_097F2F8C"
-  },
-  {
-   "hwords": [
+   "label": "D_097F2F8C",
+   "u16": [
     64,
     96,
     40,
     0
    ],
-   "hwords_jp": [
+   "u16_jp": [
     80,
     80,
     64,

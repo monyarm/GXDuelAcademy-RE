@@ -2,10 +2,8 @@
  "domain": "clock_day_icons",
  "entries": [
   {
-   "label": "clock_day_icons"
-  },
-  {
-   "expr_words": [
+   "label": "clock_day_icons",
+   "pointers": [
     "ui_clock_sun",
     "ui_clock_mon",
     "ui_clock_tue",
@@ -16,10 +14,8 @@
    ]
   },
   {
-   "label": "clock_period_icons"
-  },
-  {
-   "expr_words": [
+   "label": "clock_period_icons",
+   "pointers": [
     "ui_clock_morning",
     "ui_clock_afternoon",
     "ui_clock_night",

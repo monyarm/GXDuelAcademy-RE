@@ -2,10 +2,8 @@
  "domain": "D_097FD654",
  "entries": [
   {
-   "label": "D_097FD654"
-  },
-  {
-   "expr_words": [
+   "label": "D_097FD654",
+   "pointers": [
     "F_080E76E8+1",
     "F_080E77D8+1",
     "F_080E7A70+1",
@@ -15,10 +13,8 @@
    ]
   },
   {
-   "label": "D_097FD66C"
-  },
-  {
-   "expr_words": [
+   "label": "D_097FD66C",
+   "pointers": [
     "F_080E8C44+1",
     "F_080E8C70+1",
     "F_080E8D10+1",
@@ -37,7 +33,7 @@
    ]
   },
   {
-   "hwords": [
+   "u16": [
     0,
     0
    ]

@@ -5,7 +5,7 @@
    "comment": "UI/state handler table; the 16 bytes before D_097D7B18 belong to this object."
   },
   {
-   "expr_words": [
+   "pointers": [
     "F_080F223C+1",
     "ReadSram+1",
     "F_080F2304+1",
@@ -13,10 +13,8 @@
    ]
   },
   {
-   "label": "D_097D7B18"
-  },
-  {
-   "expr_words": [
+   "label": "D_097D7B18",
+   "pointers": [
     "str_yes",
     "str_no",
     "NULL",
@@ -24,10 +22,8 @@
    ]
   },
   {
-   "label": "D_097D7B28"
-  },
-  {
-   "expr_words": [
+   "label": "D_097D7B28",
+   "pointers": [
     "F_08000E58+1",
     "F_080012E8+1",
     "F_0800130C+1",

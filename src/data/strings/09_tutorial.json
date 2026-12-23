@@ -2,1095 +2,1093 @@
  "domain": "tutorial",
  "entries": [
   {
-   "label": "str_on_the_duel_screen_you_place_your_cards"
+   "label": "str_on_the_duel_screen_you_place_your_cards",
+   "en": "On the duel screen, you place your cards in 8 locations: #r Deck Zone",
+   "jp": "デュエルを行う画面で、カードをおく場所は次の８つの場所に分けられているんだ。#rデッキ置き場"
   },
   {
-   "asciz": "On the duel screen, you place your cards in 8 locations: #r Deck Zone",
-   "glyphs_jp": "デュエルを行う画面で、カードをおく場所は次の８つの場所に分けられているんだ。#rデッキ置き場"
+   "en": "Fusion Deck Zone",
+   "jp": "融合デッキ置き場"
   },
   {
-   "asciz": "Fusion Deck Zone",
-   "glyphs_jp": "融合デッキ置き場"
+   "en": "Monster Card Zone",
+   "jp": "モンスターカードゾーン"
   },
   {
-   "asciz": "Monster Card Zone",
-   "glyphs_jp": "モンスターカードゾーン"
+   "en": "Spell & Trap Card Zone",
+   "jp": "魔法・罠カードゾーン"
   },
   {
-   "asciz": "Spell & Trap Card Zone",
-   "glyphs_jp": "魔法・罠カードゾーン"
+   "en": "Field Card Zone",
+   "jp": "フィールドカードゾーン"
   },
   {
-   "asciz": "Field Card Zone",
-   "glyphs_jp": "フィールドカードゾーン"
+   "en": "Hand",
+   "jp": "手札"
   },
   {
-   "asciz": "Hand",
-   "glyphs_jp": "手札"
+   "en": "Graveyard",
+   "jp": "墓地"
   },
   {
-   "asciz": "Graveyard",
-   "glyphs_jp": "墓地"
+   "en": "Cards removed from play",
+   "jp": "除外カード置き場"
   },
   {
-   "asciz": "Cards removed from play",
-   "glyphs_jp": "除外カード置き場"
+   "en": "I'll explain each location in detail. #r I may use some words that you don't understand yet, but I promise to explain it to you later.",
+   "jp": "次からはそれぞれの場所についてくわしく教えるよ。#r知らない言葉がたくさん出てくるかもしれないけど、ちゃんと後で教えるからね。"
   },
   {
-   "asciz": "I'll explain each location in detail. #r I may use some words that you don't understand yet, but I promise to explain it to you later.",
-   "glyphs_jp": "次からはそれぞれの場所についてくわしく教えるよ。#r知らない言葉がたくさん出てくるかもしれないけど、ちゃんと後で教えるからね。"
+   "en": "You place your Deck here. #n This is the Deck Zone.",
+   "jp": "自分が用意したデッキはここ。#nデッキ置き場におくんだ。"
   },
   {
-   "asciz": "You place your Deck here. #n This is the Deck Zone.",
-   "glyphs_jp": "自分が用意したデッキはここ。#nデッキ置き場におくんだ。"
+   "en": "You place your Fusion Deck here. #n This is the Fusion Deck Zone.",
+   "jp": "融合デッキはここ。#n融合デッキ置き場におくんだよ。"
   },
   {
-   "asciz": "You place your Fusion Deck here. #n This is the Fusion Deck Zone.",
-   "glyphs_jp": "融合デッキはここ。#n融合デッキ置き場におくんだよ。"
+   "en": "This is your hand. You'll see the cards you draw from your Deck.",
+   "jp": "デッキからドローして手札となったカードは、ここに出るんだ。"
   },
   {
-   "asciz": "This is your hand. You'll see the cards you draw from your Deck.",
-   "glyphs_jp": "デッキからドローして手札となったカードは、ここに出るんだ。"
+   "en": "If you have too many cards in your hand to fit in the screen, press Left or Right on the +Control Pad. #r You can see the rest of your cards.",
+   "jp": "手札がたくさんふえて画面に入りきらなくなったときは、十字ボタンを左右に動かそう。#rちゃんと見ることが出来るよ。"
   },
   {
-   "asciz": "If you have too many cards in your hand to fit in the screen, press Left or Right on the +Control Pad. #r You can see the rest of your cards.",
-   "glyphs_jp": "手札がたくさんふえて画面に入りきらなくなったときは、十字ボタンを左右に動かそう。#rちゃんと見ることが出来るよ。"
+   "en": "You Summon or Set monsters in the Monster Card Zone.",
+   "jp": "モンスターカードゾーンは、召喚したモンスターを置いたりセットしたりする場所だよ。"
   },
   {
-   "asciz": "You Summon or Set monsters in the Monster Card Zone.",
-   "glyphs_jp": "モンスターカードゾーンは、召喚したモンスターを置いたりセットしたりする場所だよ。"
+   "en": "You can have up to 5 monsters in the Monster Card Zone.",
+   "jp": "ここには５体までモンスターを出すことが出来るんだ。"
   },
   {
-   "asciz": "You can have up to 5 monsters in the Monster Card Zone.",
-   "glyphs_jp": "ここには５体までモンスターを出すことが出来るんだ。"
+   "en": "You can Set Spells and Traps in the Spell & Trap Card Zone. You must place them here first before activating them.",
+   "jp": "魔法・罠カードゾーンは、魔法や罠をセットしたり、発動するために一度おく所なんだ。"
   },
   {
-   "asciz": "You can Set Spells and Traps in the Spell & Trap Card Zone. You must place them here first before activating them.",
-   "glyphs_jp": "魔法・罠カードゾーンは、魔法や罠をセットしたり、発動するために一度おく所なんだ。"
+   "en": "You can have up to 5 cards in the Spell & Trap Card Zone. #r However, you only place Field Spell Cards in the Field Spell Zone.",
+   "jp": "ここも５まいまでしかカードは置けないよ。#rでも「フィールド魔法」だけはフィールドカードゾーンにおかれるんだ。"
   },
   {
-   "asciz": "You can have up to 5 cards in the Spell & Trap Card Zone. #r However, you only place Field Spell Cards in the Field Spell Zone.",
-   "glyphs_jp": "ここも５まいまでしかカードは置けないよ。#rでも「フィールド魔法」だけはフィールドカードゾーンにおかれるんだ。"
+   "en": "Therefore, even if your Spell & Trap Card Zone is full, you can still play a Field Spell Card.",
+   "jp": "だから、魔法・罠カードゾーンがいっぱいでも「フィールド魔法」は使えるんだよ。"
   },
   {
-   "asciz": "Therefore, even if your Spell & Trap Card Zone is full, you can still play a Field Spell Card.",
-   "glyphs_jp": "だから、魔法・罠カードゾーンがいっぱいでも「フィールド魔法」は使えるんだよ。"
+   "en": "Destroyed or offered monsters, used Spells, etc. #r are placed in the Graveyard.",
+   "jp": "破壊されたモンスターや使い終わった魔法、生け贄にされたモンスターとかは、#r墓地におかれるんだ。"
   },
   {
-   "asciz": "Destroyed or offered monsters, used Spells, etc. #r are placed in the Graveyard.",
-   "glyphs_jp": "破壊されたモンスターや使い終わった魔法、生け贄にされたモンスターとかは、#r墓地におかれるんだ。"
+   "en": "Cards can sometimes be \"removed from play.\" #r If they are, they're placed here. This shows that the cards are removed from play.",
+   "jp": "場合によっては、カードが「ゲームから除外される」こともあるんだ。そういう時はココ。#r除外カード置き場におかれるんだよ。"
   },
   {
-   "asciz": "Cards can sometimes be \\\"removed from play.\\\" #r If they are, they're placed here. This shows that the cards are removed from play.",
-   "glyphs_jp": "場合によっては、カードが「ゲームから除外される」こともあるんだ。そういう時はココ。#r除外カード置き場におかれるんだよ。"
+   "en": "You can look at the cards in your opponent's Graveyard. You can also look at your opponent's cards that are removed from play.",
+   "jp": "墓地と除外カード置き場は、相手のものも見ることができるんだ。"
   },
   {
-   "asciz": "You can look at the cards in your opponent's Graveyard. You can also look at your opponent's cards that are removed from play.",
-   "glyphs_jp": "墓地と除外カード置き場は、相手のものも見ることができるんだ。"
+   "en": "Therefore, if your opponent's card goes to the Graveyard, you should see what it is.",
+   "jp": "相手のカードが墓地に送られたりしたら、ちゃんと見ておいたほうがいいよ。"
   },
   {
-   "asciz": "Therefore, if your opponent's card goes to the Graveyard, you should see what it is.",
-   "glyphs_jp": "相手のカードが墓地に送られたりしたら、ちゃんと見ておいたほうがいいよ。"
+   "en": "In a Duel, you and your opponent take alternating turns. #r Turns are broken down into 5 phases: #n Draw Phase, #n Standby Phase, #n Main Phase, #n Battle Phase #n and End Phase. #r I'll explain each phase individually.",
+   "jp": "デュエルは自分のターンと相手のターンをくり返して進めていくんだ。#rターンは#nドローフェイズ#nスタンバイフェイズ#nメインフェイズ#nバトルフェイズ#nエンドフェイズ#nの５つに分けられているよ。#r次からはそれぞれのフェイズについて教えるからね。"
   },
   {
-   "asciz": "In a Duel, you and your opponent take alternating turns. #r Turns are broken down into 5 phases: #n Draw Phase, #n Standby Phase, #n Main Phase, #n Battle Phase #n and End Phase. #r I'll explain each phase individually.",
-   "glyphs_jp": "デュエルは自分のターンと相手のターンをくり返して進めていくんだ。#rターンは#nドローフェイズ#nスタンバイフェイズ#nメインフェイズ#nバトルフェイズ#nエンドフェイズ#nの５つに分けられているよ。#r次からはそれぞれのフェイズについて教えるからね。"
+   "en": "First is the Draw Phase. In this phase, you draw one card from your Deck. #r When you \"draw,\" you take the top card from your Deck and place it in your hand.",
+   "jp": "まずはドローフェイズ。このフェイズはデッキからカードを１まいドローするんだ。#rドローっていうのは、デッキの１番上のカードを１まい取って、手札に入れることだよ。"
   },
   {
-   "asciz": "First is the Draw Phase. In this phase, you draw one card from your Deck. #r When you \\\"draw,\\\" you take the top card from your Deck and place it in your hand.",
-   "glyphs_jp": "まずはドローフェイズ。このフェイズはデッキからカードを１まいドローするんだ。#rドローっていうのは、デッキの１番上のカードを１まい取って、手札に入れることだよ。"
+   "en": "A \"draw\" is when you take the top card from your Deck and place it in your hand.",
+   "jp": "ドローっていうのは、デッキの１番上のカードを１まい取って、手札に入れることだよ。"
   },
   {
-   "asciz": "A \\\"draw\\\" is when you take the top card from your Deck and place it in your hand.",
-   "glyphs_jp": "ドローっていうのは、デッキの１番上のカードを１まい取って、手札に入れることだよ。"
+   "en": "After you draw, this phase ends. Proceed to the next phase.",
+   "jp": "ドローしたらこのフェイズは終わり。次のフェイズに進むよ。"
   },
   {
-   "asciz": "After you draw, this phase ends. Proceed to the next phase.",
-   "glyphs_jp": "ドローしたらこのフェイズは終わり。次のフェイズに進むよ。"
+   "en": "Standby Phase: #n In this phase, you make preparations before entering the Main Phase.",
+   "jp": "スタンバイフェイズ。#nこのフェイズは、メインフェイズを始める前の用意をするフェイズだよ。"
   },
   {
-   "asciz": "Standby Phase: #n In this phase, you make preparations before entering the Main Phase.",
-   "glyphs_jp": "スタンバイフェイズ。#nこのフェイズは、メインフェイズを始める前の用意をするフェイズだよ。"
+   "en": "Depending on the card, during this phase, card effects can activate, you might pay LP, etc. An example is @5\"Snatch Steal\"@7.",
+   "jp": "カードによってはこのフェイズに効果が発動したり、ライフポイントをはらわなければいけないものがあったりするんだ。たとえば、@5「強奪」@7なんかがそうだね。"
   },
   {
-   "asciz": "Depending on the card, during this phase, card effects can activate, you might pay LP, etc. An example is @5\\\"Snatch Steal\\\"@7.",
-   "glyphs_jp": "カードによってはこのフェイズに効果が発動したり、ライフポイントをはらわなければいけないものがあったりするんだ。たとえば、@5「強奪」@7なんかがそうだね。"
+   "en": "The Standby Phase is the phase for these kinds of effects.",
+   "jp": "スタンバイフェイズはそういう効果を行うためのフェイズなんだよ。"
   },
   {
-   "asciz": "The Standby Phase is the phase for these kinds of effects.",
-   "glyphs_jp": "スタンバイフェイズはそういう効果を行うためのフェイズなんだよ。"
+   "en": "Main Phase: #n You mainly use your cards during this phase.",
+   "jp": "メインフェイズ。#nこのフェイズが一番自由にカードが使えるんだ。"
   },
   {
-   "asciz": "Main Phase: #n You mainly use your cards during this phase.",
-   "glyphs_jp": "メインフェイズ。#nこのフェイズが一番自由にカードが使えるんだ。"
+   "en": "First, you can summon monsters. Take a monster in your hand and place it on the field.",
+   "jp": "まずはモンスターの召喚。モンスターを手札から場に出すんだ。"
   },
   {
-   "asciz": "First, you can summon monsters. Take a monster in your hand and place it on the field.",
-   "glyphs_jp": "まずはモンスターの召喚。モンスターを手札から場に出すんだ。"
+   "en": "You can Flip Summon and Special Summon as many times as you like per turn, but you can only Normal Summon or Set once per turn. #r Once you Normal Summon or Set one monster, you cannot Normal Summon or Set another monster. #r I'll explain more about summoning later. #r For now, just remember that you can only Normal Summon or Set once per turn. #r Other than summoning monsters, you can use Spells and Set Traps.",
+   "jp": "反転召喚や特殊召喚は何度でもできるけど、通常召喚は１度しかできないんだ。#r１体モンスターを通常召喚したら、他のモンスターは召喚したりセットしたりできないよ。#r召喚については後でまた教えるね。#r今は通常召喚は１度だけしかできないってことをおぼえておいてね。#rモンスターの召喚の他にも、魔法を使ったり、罠をセットしたりできるよ。"
   },
   {
-   "asciz": "You can Flip Summon and Special Summon as many times as you like per turn, but you can only Normal Summon or Set once per turn. #r Once you Normal Summon or Set one monster, you cannot Normal Summon or Set another monster. #r I'll explain more about summoning later. #r For now, just remember that you can only Normal Summon or Set once per turn. #r Other than summoning monsters, you can use Spells and Set Traps.",
-   "glyphs_jp": "反転召喚や特殊召喚は何度でもできるけど、通常召喚は１度しかできないんだ。#r１体モンスターを通常召喚したら、他のモンスターは召喚したりセットしたりできないよ。#r召喚については後でまた教えるね。#r今は通常召喚は１度だけしかできないってことをおぼえておいてね。#rモンスターの召喚の他にも、魔法を使ったり、罠をセットしたりできるよ。"
+   "en": "Next is the Battle Phase. #n You can battle with your monsters!",
+   "jp": "次はバトルフェイズ。#nいよいよモンスターでバトルをするんだ。"
   },
   {
-   "asciz": "Next is the Battle Phase. #n You can battle with your monsters!",
-   "glyphs_jp": "次はバトルフェイズ。#nいよいよモンスターでバトルをするんだ。"
+   "en": "You can attack your opponent's monsters with the monsters on your field.",
+   "jp": "ここでは自分の場にいるモンスターで相手のモンスターに攻撃できるんだ。"
   },
   {
-   "asciz": "You can attack your opponent's monsters with the monsters on your field.",
-   "glyphs_jp": "ここでは自分の場にいるモンスターで相手のモンスターに攻撃できるんだ。"
+   "en": "However, each monster can only attack once per turn. Make sure you know the target of your monster's attack.",
+   "jp": "ただし、１体のモンスターは１回しか攻撃できないから相手をえらぶときは気をつけてね。"
   },
   {
-   "asciz": "However, each monster can only attack once per turn. Make sure you know the target of your monster's attack.",
-   "glyphs_jp": "ただし、１体のモンスターは１回しか攻撃できないから相手をえらぶときは気をつけてね。"
+   "en": "You're not required to enter this phase. #n You can skip this phase if you want. #r After the Battle Phase, you enter the Main Phase again. #r The Main Phase after the Battle Phase is called Main Phase 2. #r Therefore, the Main Phase before the Battle Phase is known as Main Phase 1. #r If you choose not to enter the Battle Phase, it means Main Phase 1 simply continues.",
+   "jp": "実はこのフェイズはやらなくてもいいんだ。#nもしも、このフェイズをやりたくないって時にはとばすことも出来るよ。#rバトルフェイズの後は、またメインフェイズになるんだ。#rバトルフェイズの後のメインフェイズをメインフェイズ２と言うんだよ。#rだから、バトルフェイズ前のメインフェイズはメインフェイズ１と言われてるんだ。#rちなみに、バトルフェイズを行わなかった場合には、メインフェイズ１がそのままつづいているということになるからね。"
   },
   {
-   "asciz": "You're not required to enter this phase. #n You can skip this phase if you want. #r After the Battle Phase, you enter the Main Phase again. #r The Main Phase after the Battle Phase is called Main Phase 2. #r Therefore, the Main Phase before the Battle Phase is known as Main Phase 1. #r If you choose not to enter the Battle Phase, it means Main Phase 1 simply continues.",
-   "glyphs_jp": "実はこのフェイズはやらなくてもいいんだ。#nもしも、このフェイズをやりたくないって時にはとばすことも出来るよ。#rバトルフェイズの後は、またメインフェイズになるんだ。#rバトルフェイズの後のメインフェイズをメインフェイズ２と言うんだよ。#rだから、バトルフェイズ前のメインフェイズはメインフェイズ１と言われてるんだ。#rちなみに、バトルフェイズを行わなかった場合には、メインフェイズ１がそのままつづいているということになるからね。"
+   "en": "Main Phase 2: #n As I explained previously, this is the Main Phase after the Battle Phase.",
+   "jp": "メインフェイズ２。#nこれはさっき言った、バトルフェイズ後のメインフェイズのことだよ。"
   },
   {
-   "asciz": "Main Phase 2: #n As I explained previously, this is the Main Phase after the Battle Phase.",
-   "glyphs_jp": "メインフェイズ２。#nこれはさっき言った、バトルフェイズ後のメインフェイズのことだよ。"
+   "en": "Even though it's called Main Phase 2, you can do the same things as in Main Phase 1. #r You can summon monsters, use Spells and Set Traps.",
+   "jp": "メインフェイズ２といっても、出来ることはメインフェイズ１とかわらないんだ。#rだからモンスターの召喚や魔法を使ったり、罠をセットしたりといったことが出来るよ。"
   },
   {
-   "asciz": "Even though it's called Main Phase 2, you can do the same things as in Main Phase 1. #r You can summon monsters, use Spells and Set Traps.",
-   "glyphs_jp": "メインフェイズ２といっても、出来ることはメインフェイズ１とかわらないんだ。#rだからモンスターの召喚や魔法を使ったり、罠をセットしたりといったことが出来るよ。"
+   "en": "However, as I mentioned before, you can only Normal Summon or Set one monster per turn. #r Therefore, if you Normal Summoned or Set a monster in Main Phase 1, #r you can't Normal Summon or Set another monster in Main Phase 2. #r In this phase, you'll usually play a post-battle Spell or Trap.",
+   "jp": "ただし、さっきも言ったけど、モンスターの召喚は１ターンに１度しかできないよ。#rだから、メインフェイズ１でモンスターを召喚したり、セットしたりしていたら、#rメインフェイズ２ではモンスターの召喚はできないんだ。#rだから大体は、バトルの後に何か魔法を使ったり、罠をセットしたりするフェイズになるかな。"
   },
   {
-   "asciz": "However, as I mentioned before, you can only Normal Summon or Set one monster per turn. #r Therefore, if you Normal Summoned or Set a monster in Main Phase 1, #r you can't Normal Summon or Set another monster in Main Phase 2. #r In this phase, you'll usually play a post-battle Spell or Trap.",
-   "glyphs_jp": "ただし、さっきも言ったけど、モンスターの召喚は１ターンに１度しかできないよ。#rだから、メインフェイズ１でモンスターを召喚したり、セットしたりしていたら、#rメインフェイズ２ではモンスターの召喚はできないんだ。#rだから大体は、バトルの後に何か魔法を使ったり、罠をセットしたりするフェイズになるかな。"
+   "en": "End Phase: #n This ends your turn. #r There are Spells, etc that can only be used during the End Phase, so their effects activate here.",
+   "jp": "エンドフェイズ。#nこれで自分のターンは終わりだよ。#rエンドフェイズでしか使えない魔法とかもあるから、そういう効果を行うこともあるよ。"
   },
   {
-   "asciz": "End Phase: #n This ends your turn. #r There are Spells, etc that can only be used during the End Phase, so their effects activate here.",
-   "glyphs_jp": "エンドフェイズ。#nこれで自分のターンは終わりだよ。#rエンドフェイズでしか使えない魔法とかもあるから、そういう効果を行うこともあるよ。"
+   "en": "At this time, if you have more than 6 cards in your hand, you must discard until you have 6 cards remaining in your hand.",
+   "jp": "この時に、自分の手札が６まいより多い場合には、手札からカードをすてて手札が６まいになるようにしなければいけないんだよ。"
   },
   {
-   "asciz": "At this time, if you have more than 6 cards in your hand, you must discard until you have 6 cards remaining in your hand.",
-   "glyphs_jp": "この時に、自分の手札が６まいより多い場合には、手札からカードをすてて手札が６まいになるようにしなければいけないんだよ。"
+   "en": "If you have 7 or fewer cards in your hand, your turn ends. Now it's your opponent's turn. #r Your opponent proceeds from the Draw Phase to the End Phase. After your opponent is done, it's your turn again.",
+   "jp": "自分の手札が７まいより少なくなったら自分のターンは終わり。相手のターンになるんだ。#r相手がドローフェイズからエンドフェイズまで終わったら、また自分のターンになるよ。"
   },
   {
-   "asciz": "If you have 7 or fewer cards in your hand, your turn ends. Now it's your opponent's turn. #r Your opponent proceeds from the Draw Phase to the End Phase. After your opponent is done, it's your turn again.",
-   "glyphs_jp": "自分の手札が７まいより少なくなったら自分のターンは終わり。相手のターンになるんだ。#r相手がドローフェイズからエンドフェイズまで終わったら、また自分のターンになるよ。"
+   "en": "There are various ways to win a Duel. #r The first way is to lower your opponent's LP to 0. #r You start a Duel with 8000 LP. #r LP decreases due to card effects, losing battles, etc. #r The first person with 0 LP is the loser. #r If you and your opponent's LP become 0 at the same time, it's a draw. #r There are other ways to win than lowering your opponent's LP to 0.",
+   "jp": "デュエルの勝ち負けを決めるにはいくつかやり方があるんだ。#rまずは、ライフポイントを０にすることだよ。#rデュエルははじめにそれぞれ８０００ライフポイントを持ってスタートするんだ。#rこのライフポイントはバトルで負けたりカードの効果によってどんどんへっていくんだ。#rそしてライフポイントが先に０になったほうが負けになるんだ。#rもしも、同じタイミングで０になった場合は引き分けになるよ。#rライフポイントが０になるだけじゃなくて、他にも勝ち負けが決まる場合があるんだ。それは…"
   },
   {
-   "asciz": "There are various ways to win a Duel. #r The first way is to lower your opponent's LP to 0. #r You start a Duel with 8000 LP. #r LP decreases due to card effects, losing battles, etc. #r The first person with 0 LP is the loser. #r If you and your opponent's LP become 0 at the same time, it's a draw. #r There are other ways to win than lowering your opponent's LP to 0.",
-   "glyphs_jp": "デュエルの勝ち負けを決めるにはいくつかやり方があるんだ。#rまずは、ライフポイントを０にすることだよ。#rデュエルははじめにそれぞれ８０００ライフポイントを持ってスタートするんだ。#rこのライフポイントはバトルで負けたりカードの効果によってどんどんへっていくんだ。#rそしてライフポイントが先に０になったほうが負けになるんだ。#rもしも、同じタイミングで０になった場合は引き分けになるよ。#rライフポイントが０になるだけじゃなくて、他にも勝ち負けが決まる場合があるんだ。それは…"
+   "en": "If a player can't draw a card from the Deck at the required time, the player loses. #r You must always draw a card during the Draw Phase, but there are also card effects that require you to draw cards. #r You can win by lowering your opponent's LP to 0 or forcing your opponent to run out of cards in the Deck. #r$t01 I bet you already have some strategies in my mind.",
+   "jp": "「カードをドローす#nる」って時に、デッキにカードがなくてドロー出来なかったときなんだ。#rドローフェイズはもちろん、カードの効果で「ドロー」しなくちゃいけない時にカードがない場合もダメなんだ。#r相手のライフポイントを０にするか、相手にどんどんドローさせてデッキをなくさせるか。#r$t01いろいろやり方が考えられそうだね。"
   },
   {
-   "asciz": "If a player can't draw a card from the Deck at the required time, the player loses. #r You must always draw a card during the Draw Phase, but there are also card effects that require you to draw cards. #r You can win by lowering your opponent's LP to 0 or forcing your opponent to run out of cards in the Deck. #r$t01 I bet you already have some strategies in my mind.",
-   "glyphs_jp": "「カードをドローす#nる」って時に、デッキにカードがなくてドロー出来なかったときなんだ。#rドローフェイズはもちろん、カードの効果で「ドロー」しなくちゃいけない時にカードがない場合もダメなんだ。#r相手のライフポイントを０にするか、相手にどんどんドローさせてデッキをなくさせるか。#r$t01いろいろやり方が考えられそうだね。"
+   "en": "These are still more ways to win. #r I'll teach you one. #r In this method, you don't have to worry about your opponent's LP or the number of cards in your opponent's Deck. You win if you gather all the required cards in your hand. #k#n These cards are: #r@5\"Right Leg of the Forbidden One\"@7",
+   "jp": "さらに今まで教えたのとはちがうやり方で勝ち負けが決まる場合があるんだ。#rそのうちの１つを教えるね。#rこのやり方は相手のライフポイントやデッキのまいすうは気にせず、あるカードが手札にそろったときに勝ちが決まるんだ。#k#nそのカードはね…#r@5「封印されし者の右足」@7"
   },
   {
-   "asciz": "These are still more ways to win. #r I'll teach you one. #r In this method, you don't have to worry about your opponent's LP or the number of cards in your opponent's Deck. You win if you gather all the required cards in your hand. #k#n These cards are: #r@5\\\"Right Leg of the Forbidden One\\\"@7",
-   "glyphs_jp": "さらに今まで教えたのとはちがうやり方で勝ち負けが決まる場合があるんだ。#rそのうちの１つを教えるね。#rこのやり方は相手のライフポイントやデッキのまいすうは気にせず、あるカードが手札にそろったときに勝ちが決まるんだ。#k#nそのカードはね…#r@5「封印されし者の右足」@7"
+   "en": "@5\"Left Leg of the Forbidden One\"@7",
+   "jp": "@5「封印されし者の左足」@7"
   },
   {
-   "asciz": "@5\\\"Left Leg of the Forbidden One\\\"@7",
-   "glyphs_jp": "@5「封印されし者の左足」@7"
+   "en": "@5\"Right Arm of the Forbidden One\"@7",
+   "jp": "@5「封印されし者の右腕」@7"
   },
   {
-   "asciz": "@5\\\"Right Arm of the Forbidden One\\\"@7",
-   "glyphs_jp": "@5「封印されし者の右腕」@7"
+   "en": "@5\"Left Arm of the Forbidden One\"@7",
+   "jp": "@5「封印されし者の左腕」@7"
   },
   {
-   "asciz": "@5\\\"Left Arm of the Forbidden One\\\"@7",
-   "glyphs_jp": "@5「封印されし者の左腕」@7"
+   "en": "@5\"Exodia the Forbidden One\"@7",
+   "jp": "@5「封印されしエクゾディア」@7"
   },
   {
-   "asciz": "@5\\\"Exodia the Forbidden One\\\"@7",
-   "glyphs_jp": "@5「封印されしエクゾディア」@7"
+   "en": "$t01 If you have all 5 cards in your hand, you win. It's awesome! #r$t00 There are still other ways to win, but try discovering them for yourself!",
+   "jp": "$t01この５まいのカードが手札にそろったら勝ちが決まるんだ。すごいよね。#r$t00この他にもちがう勝ち方があるんだけど、それは自分で見つけてね。"
   },
   {
-   "asciz": "$t01 If you have all 5 cards in your hand, you win. It's awesome! #r$t00 There are still other ways to win, but try discovering them for yourself!",
-   "glyphs_jp": "$t01この５まいのカードが手札にそろったら勝ちが決まるんだ。すごいよね。#r$t00この他にもちがう勝ち方があるんだけど、それは自分で見つけてね。"
+   "en": "I'll start with Normal Summon. #r Normal Summon means to Summon or Set a monster from your hand. #r As I mentioned before, you can only Normal Summon once per turn. #r First, select a monster in your hand that you want to place on your field.",
+   "jp": "それじゃ、まずは通常召喚から教えるね。#r通常召喚っていうのは、手札からモンスターを召喚、またはセットすることだよ。#r前にも言ったけど、通常召喚は１ターンに１度しかできないよ。#rまずは、手札から場に出したいモンスターをえらぶんだ。"
   },
   {
-   "asciz": "I'll start with Normal Summon. #r Normal Summon means to Summon or Set a monster from your hand. #r As I mentioned before, you can only Normal Summon once per turn. #r First, select a monster in your hand that you want to place on your field.",
-   "glyphs_jp": "それじゃ、まずは通常召喚から教えるね。#r通常召喚っていうのは、手札からモンスターを召喚、またはセットすることだよ。#r前にも言ったけど、通常召喚は１ターンに１度しかできないよ。#rまずは、手札から場に出したいモンスターをえらぶんだ。"
+   "en": "Once you decide which monster to place on the field, place it vertically face-up in the Monster Card Zone.",
+   "jp": "場に出したいモンスターを決めたら、表向きにたてにしてモンスターカードゾーンにおくんだ。"
   },
   {
-   "asciz": "Once you decide which monster to place on the field, place it vertically face-up in the Monster Card Zone.",
-   "glyphs_jp": "場に出したいモンスターを決めたら、表向きにたてにしてモンスターカードゾーンにおくんだ。"
+   "en": "Placing a monster on the field vertically face-up is called \"Attack Position.\" #r When you Summon, you place a monster in your hand on the field in \"Attack Position.\"",
+   "jp": "今みたいに、手札のモンスターを場に表向きでたてにしておくことを「攻撃表示」って言うんだ。#r召喚っていうのは手札から場へ「攻撃表示」で出すことを言うんだよ。"
   },
   {
-   "asciz": "Placing a monster on the field vertically face-up is called \\\"Attack Position.\\\" #r When you Summon, you place a monster in your hand on the field in \\\"Attack Position.\\\"",
-   "glyphs_jp": "今みたいに、手札のモンスターを場に表向きでたてにしておくことを「攻撃表示」って言うんだ。#r召喚っていうのは手札から場へ「攻撃表示」で出すことを言うんだよ。"
+   "en": "There are instances when you must \"offer\" during a Normal Summon. #r This is called \"Tribute Summon.\" #r Look at your Monster Card. Do you see ★? #r The number of ★ shows you the monster's Level. #r If the number of ★ is 1-4, the monster is a \"Low-Level Monster.\"",
+   "jp": "通常召喚の中には「生け贄」をしないといけない場合もあるんだ。#r「生け贄」をして召喚することを「生け贄召#n喚」って言うんだよ。#rモンスターカードを見てみて。★がたくさんあるよね。#rこの★の数はモンスターのレベルを表しているんだ。#r★の数が１から４のモンスターのことを「低レベルモンスター」って言うんだよ。"
   },
   {
-   "sjis": "There are instances when you must \\\"offer\\\" during a Normal Summon. #r This is called \\\"Tribute Summon.\\\" #r Look at your Monster Card. Do you see ★? #r The number of ★ shows you the monster's Level. #r If the number of ★ is 1-4, the monster is a \\\"Low-Level Monster.\\\"",
-   "glyphs_jp": "通常召喚の中には「生け贄」をしないといけない場合もあるんだ。#r「生け贄」をして召喚することを「生け贄召#n喚」って言うんだよ。#rモンスターカードを見てみて。★がたくさんあるよね。#rこの★の数はモンスターのレベルを表しているんだ。#r★の数が１から４のモンスターのことを「低レベルモンスター」って言うんだよ。"
+   "en": "You can summon a \"Low-Level Monster\" as long as there is an open location in your Monster Card Zone.",
+   "jp": "「低レベルモンスター」は、モンスターゾーンが空いていれば召喚できるよ。"
   },
   {
-   "asciz": "You can summon a \\\"Low-Level Monster\\\" as long as there is an open location in your Monster Card Zone.",
-   "glyphs_jp": "「低レベルモンスター」は、モンスターゾーンが空いていれば召喚できるよ。"
+   "en": "Monsters with 5-6 ★ are \"Mid-Level Monsters.\"",
+   "jp": "★の数が５か６のモンスターは「中レベルモンスター」と言うんだ。"
   },
   {
-   "sjis": "Monsters with 5-6 ★ are \\\"Mid-Level Monsters.\\\"",
-   "glyphs_jp": "★の数が５か６のモンスターは「中レベルモンスター」と言うんだ。"
+   "en": "In order to place a \"Mid-Level Monster\" from your hand on to the field, you must \"offer\" 1 monster on your field as a Tribute.",
+   "jp": "「中レベルモンスター」を手札から場に出す時には、自分の場におかれているモンスターを１体、「生け贄」にしなくちゃいけないんだ。"
   },
   {
-   "asciz": "In order to place a \\\"Mid-Level Monster\\\" from your hand on to the field, you must \\\"offer\\\" 1 monster on your field as a Tribute.",
-   "glyphs_jp": "「中レベルモンスター」を手札から場に出す時には、自分の場におかれているモンスターを１体、「生け贄」にしなくちゃいけないんだ。"
+   "en": "$t03 If you do not have a monster on your field that you can \"offer,\" #r you can't summon a \"Mid-Level Monster.\"",
+   "jp": "$t03もしも、自分の場に「生け贄」に出来るモンスターがいない場合には、#r「中レベルモンスター」は召喚できないよ。"
   },
   {
-   "asciz": "$t03 If you do not have a monster on your field that you can \\\"offer,\\\" #r you can't summon a \\\"Mid-Level Monster.\\\"",
-   "glyphs_jp": "$t03もしも、自分の場に「生け贄」に出来るモンスターがいない場合には、#r「中レベルモンスター」は召喚できないよ。"
+   "en": "$t00 There are higher-Level monsters than \"Mid-Level Monsters.\" They have 7 or more ★. #r They are \"High-Level Monsters.\"",
+   "jp": "$t00「中レベルモンスター」よりもレベルが高い、★の数が７いじょうのモンスターのことを、#r「高レベルモンス#nター」って言うんだ。"
   },
   {
-   "sjis": "$t00 There are higher-Level monsters than \\\"Mid-Level Monsters.\\\" They have 7 or more ★. #r They are \\\"High-Level Monsters.\\\"",
-   "glyphs_jp": "$t00「中レベルモンスター」よりもレベルが高い、★の数が７いじょうのモンスターのことを、#r「高レベルモンス#nター」って言うんだ。"
+   "en": "Similar to a \"Mid-Level Monster,\" you must \"offer\" to Normal Summon a \"High-Level Monster.\" However, a \"High-Level Monster\" requires 2 monsters to be \"offered\" as a Tribute.",
+   "jp": "「高レベルモンスター」も「中レベルモンスター」と同じように、通常召喚に「生け贄」がいるんだけど、「高レベルモンスター」の場合、２体も「生け贄」にしなくちゃいけないんだ。"
   },
   {
-   "asciz": "Similar to a \\\"Mid-Level Monster,\\\" you must \\\"offer\\\" to Normal Summon a \\\"High-Level Monster.\\\" However, a \\\"High-Level Monster\\\" requires 2 monsters to be \\\"offered\\\" as a Tribute.",
-   "glyphs_jp": "「高レベルモンスター」も「中レベルモンスター」と同じように、通常召喚に「生け贄」がいるんだけど、「高レベルモンスター」の場合、２体も「生け贄」にしなくちゃいけないんだ。"
+   "en": "You lose 2 monsters on your field, but a \"High-Level Monster\" is a very powerful monster. #r Be careful: Even if you Set, you still must \"offer\" monsters. Therefore, your opponent will know that you Set a \"Mid-Level Monster\" or \"High-Level Monster.\" #r You can choose to attack with a lot of monsters, or you can deal lots of damage with a single powerful monster. #k#n$t01 How you duel is up to you.",
+   "jp": "自分の場のモンスターが２体もいなくなってしまうけど、「高レベルモンスター」にはすごく強いモンスターが多いんだ。#r注意してほしいのは、セットするときにもモンスターを「生け贄」にしないといけないから、セットしておいても相手には、「中レベルモンスター」や「高レベルモンスター」だと分かってしまうんだ。気をつけてね。#rたくさんモンスターを出して数でせめてもいいし、強力なモンスターで一気に相手にダメージをあたえてもいい。#k#n$t01やり方は君次第だよ。"
   },
   {
-   "asciz": "You lose 2 monsters on your field, but a \\\"High-Level Monster\\\" is a very powerful monster. #r Be careful: Even if you Set, you still must \\\"offer\\\" monsters. Therefore, your opponent will know that you Set a \\\"Mid-Level Monster\\\" or \\\"High-Level Monster.\\\" #r You can choose to attack with a lot of monsters, or you can deal lots of damage with a single powerful monster. #k#n$t01 How you duel is up to you.",
-   "glyphs_jp": "自分の場のモンスターが２体もいなくなってしまうけど、「高レベルモンスター」にはすごく強いモンスターが多いんだ。#r注意してほしいのは、セットするときにもモンスターを「生け贄」にしないといけないから、セットしておいても相手には、「中レベルモンスター」や「高レベルモンスター」だと分かってしまうんだ。気をつけてね。#rたくさんモンスターを出して数でせめてもいいし、強力なモンスターで一気に相手にダメージをあたえてもいい。#k#n$t01やり方は君次第だよ。"
+   "en": "Instead of Summoning, you can also Set a monster.",
+   "jp": "召喚のかわりに、モンスターをセットすることも出来るんだ。"
   },
   {
-   "asciz": "Instead of Summoning, you can also Set a monster.",
-   "glyphs_jp": "召喚のかわりに、モンスターをセットすることも出来るんだ。"
+   "en": "Place the monster horizontally face-down. #r When the monster is horizontal, it's in \"Defense Position.\" #r Summon and Set. #n These are the two ways to place a monster from your hand on to the field.",
+   "jp": "今みたいにモンスターを裏のまま横にしておくんだ。#rモンスターが横になっているときは「守備表#n示」って言うんだよ。#r召喚とセット。#nモンスターを手札から場に出すときはこのおき方しかできないからね。"
   },
   {
-   "asciz": "Place the monster horizontally face-down. #r When the monster is horizontal, it's in \\\"Defense Position.\\\" #r Summon and Set. #n These are the two ways to place a monster from your hand on to the field.",
-   "glyphs_jp": "今みたいにモンスターを裏のまま横にしておくんだ。#rモンスターが横になっているときは「守備表#n示」って言うんだよ。#r召喚とセット。#nモンスターを手札から場に出すときはこのおき方しかできないからね。"
+   "en": "Summon and Set. These are the two ways to place a monster from your hand on to the field.",
+   "jp": "召喚とセット。モンスターを手札から場に出すときはこのおき方しかできないから注意してね。"
   },
   {
-   "asciz": "Summon and Set. These are the two ways to place a monster from your hand on to the field.",
-   "glyphs_jp": "召喚とセット。モンスターを手札から場に出すときはこのおき方しかできないから注意してね。"
+   "en": "When you change a monster on your field from \"face-down Defense Position\" to \"face-up Attack Position,\" #r this is called a \"Flip Summon.\"",
+   "jp": "場に出ている「裏側守備表示」のモンスターを、「表側攻撃表示」にすることを、#r「反転召喚」っていうんだ。"
   },
   {
-   "asciz": "When you change a monster on your field from \\\"face-down Defense Position\\\" to \\\"face-up Attack Position,\\\" #r this is called a \\\"Flip Summon.\\\"",
-   "glyphs_jp": "場に出ている「裏側守備表示」のモンスターを、「表側攻撃表示」にすることを、#r「反転召喚」っていうんだ。"
+   "en": "Some monsters have effects that activate when they're \"Flip Summoned.\" Make sure you first Set these monsters.",
+   "jp": "モンスターの中には「反転召喚」したときに効果を発動するものもあるから、そういうモンスターはあらかじめセットしておいたほうがいいね。"
   },
   {
-   "asciz": "Some monsters have effects that activate when they're \\\"Flip Summoned.\\\" Make sure you first Set these monsters.",
-   "glyphs_jp": "モンスターの中には「反転召喚」したときに効果を発動するものもあるから、そういうモンスターはあらかじめセットしておいたほうがいいね。"
+   "en": "Important note: When Flip Summoning, you cannot change a monster from \"face-down Defense Position\" to \"face-up Defense Position.\" It must become \"face-up Attack Position.\" #r Also, a monster cannot be Set and \"Flip Summoned\" on the same turn. #r A common mistake is Setting a monster when you really want to place it in Attack Position.",
+   "jp": "でも注意してほしいのは、反転召喚の時は「裏側守備表示」のモンスターを「表側守備表示」にはできないってことなんだ。「表側攻撃表示」にしかできないからね。#rそれから、セットしたモンスターはそのターンには「反転召喚」できないからね。#r攻撃表示で出すはずがまちがえてセット…なんてことにならないよう気をつけてね。"
   },
   {
-   "asciz": "Important note: When Flip Summoning, you cannot change a monster from \\\"face-down Defense Position\\\" to \\\"face-up Defense Position.\\\" It must become \\\"face-up Attack Position.\\\" #r Also, a monster cannot be Set and \\\"Flip Summoned\\\" on the same turn. #r A common mistake is Setting a monster when you really want to place it in Attack Position.",
-   "glyphs_jp": "でも注意してほしいのは、反転召喚の時は「裏側守備表示」のモンスターを「表側守備表示」にはできないってことなんだ。「表側攻撃表示」にしかできないからね。#rそれから、セットしたモンスターはそのターンには「反転召喚」できないからね。#r攻撃表示で出すはずがまちがえてセット…なんてことにならないよう気をつけてね。"
+   "en": "It's time for your monsters to battle. #r The points you use in battle change depending on whether the card is in \"Attack Position\" or \"Defense Position.\"",
+   "jp": "いよいよモンスターとのバトルだよ。#rバトルでは、カードが「攻撃表示」か「守備表示」かで使われる数値がちがうんだ。"
   },
   {
-   "asciz": "It's time for your monsters to battle. #r The points you use in battle change depending on whether the card is in \\\"Attack Position\\\" or \\\"Defense Position.\\\"",
-   "glyphs_jp": "いよいよモンスターとのバトルだよ。#rバトルでは、カードが「攻撃表示」か「守備表示」かで使われる数値がちがうんだ。"
+   "en": "On a Monster Card, there are ATK and DEF numbers. #r These are the card's Attack Points and Defense Points. #r When the card is in \"Attack Position,\" use the ATK number. When the card is in \"Defense Position,\" use the DEF number. Make sure you know what both numbers are before you play the card.",
+   "jp": "モンスターカードには「ＡＴＫ」、「ＤＥＦ」とそれぞれに数字が書かれているよね。#rそれがそのカードの攻撃力と守備力なんだ。#r「攻撃表示」の時は攻撃力の、「守備表示」の時は守備力の数字が使われるからカードの攻撃力と守備力はチェックしておいてね。"
   },
   {
-   "asciz": "On a Monster Card, there are ATK and DEF numbers. #r These are the card's Attack Points and Defense Points. #r When the card is in \\\"Attack Position,\\\" use the ATK number. When the card is in \\\"Defense Position,\\\" use the DEF number. Make sure you know what both numbers are before you play the card.",
-   "glyphs_jp": "モンスターカードには「ＡＴＫ」、「ＤＥＦ」とそれぞれに数字が書かれているよね。#rそれがそのカードの攻撃力と守備力なんだ。#r「攻撃表示」の時は攻撃力の、「守備表示」の時は守備力の数字が使われるからカードの攻撃力と守備力はチェックしておいてね。"
+   "en": "Now I'll explain the flow of a battle.",
+   "jp": "じゃあ、バトルの流れを追っていくよ。"
   },
   {
-   "asciz": "Now I'll explain the flow of a battle.",
-   "glyphs_jp": "じゃあ、バトルの流れを追っていくよ。"
+   "en": "When you enter the Battle Phase, first select which monster you want to attack with. #r Only monsters in \"Attack Position\" can attack.",
+   "jp": "バトルフェイズに入ったらまず攻撃するモンスターをえらぶんだ。#r攻撃できるのは「攻撃表示」のモンスターだけだよ。"
   },
   {
-   "asciz": "When you enter the Battle Phase, first select which monster you want to attack with. #r Only monsters in \\\"Attack Position\\\" can attack.",
-   "glyphs_jp": "バトルフェイズに入ったらまず攻撃するモンスターをえらぶんだ。#r攻撃できるのは「攻撃表示」のモンスターだけだよ。"
+   "en": "Monsters that can attack have a mark. #r Therefore, select a monster with a mark.",
+   "jp": "攻撃することのできるモンスターの上にはマークが表示されるから、#rマークが表示されているモンスターをえらんでね。"
   },
   {
-   "asciz": "Monsters that can attack have a mark. #r Therefore, select a monster with a mark.",
-   "glyphs_jp": "攻撃することのできるモンスターの上にはマークが表示されるから、#rマークが表示されているモンスターをえらんでね。"
+   "en": "After you select a monster to attack with, select one of your opponent's monsters as the target of attack.",
+   "jp": "攻撃できるモンスターをえらんだ後は、攻撃する相手モンスターをえらぶんだ。"
   },
   {
-   "asciz": "After you select a monster to attack with, select one of your opponent's monsters as the target of attack.",
-   "glyphs_jp": "攻撃できるモンスターをえらんだ後は、攻撃する相手モンスターをえらぶんだ。"
+   "en": "The monster that you attack can be in \"Attack Position\" or \"Defense Position.\" #r However, be careful: You don't know the DEF of a monster in \"face-down Defense Position.\"",
+   "jp": "えらぶモンスターは「攻撃表示」でも「守備表示」でもいいんだ。#rだけど、「裏側守備表示」のモンスターは守備力が分からないから注意しないといけないね。"
   },
   {
-   "asciz": "The monster that you attack can be in \\\"Attack Position\\\" or \\\"Defense Position.\\\" #r However, be careful: You don't know the DEF of a monster in \\\"face-down Defense Position.\\\"",
-   "glyphs_jp": "えらぶモンスターは「攻撃表示」でも「守備表示」でもいいんだ。#rだけど、「裏側守備表示」のモンスターは守備力が分からないから注意しないといけないね。"
+   "en": "If your opponent has no monsters on the field, you can attack your opponent's LP directly. #r Your opponent has no monsters to block your attack, so this is a great opportunity to lower your opponent's LP.",
+   "jp": "もし相手の場にモンスターがいなければ、相手のライフポイントにちょくせつ攻撃できるんだ。#r攻撃をジャマするモンスターがいないから、相手のライフポイントをへらすチャンスだね。"
   },
   {
-   "asciz": "If your opponent has no monsters on the field, you can attack your opponent's LP directly. #r Your opponent has no monsters to block your attack, so this is a great opportunity to lower your opponent's LP.",
-   "glyphs_jp": "もし相手の場にモンスターがいなければ、相手のライフポイントにちょくせつ攻撃できるんだ。#r攻撃をジャマするモンスターがいないから、相手のライフポイントをへらすチャンスだね。"
+   "en": "After selecting your opponent's monster, the two monsters battle. #r First, I'll explain what happens when both monsters are in \"Attack Position.\"",
+   "jp": "相手モンスターをえらんだら、モンスターとモンスターのバトルになるよ。#rまずはそれぞれ「攻撃表示」のモンスターでのバトルをやってみるよ。"
   },
   {
-   "asciz": "After selecting your opponent's monster, the two monsters battle. #r First, I'll explain what happens when both monsters are in \\\"Attack Position.\\\"",
-   "glyphs_jp": "相手モンスターをえらんだら、モンスターとモンスターのバトルになるよ。#rまずはそれぞれ「攻撃表示」のモンスターでのバトルをやってみるよ。"
+   "en": "First, I'll explain what happens when both monsters are in \"Attack Position.\"",
+   "jp": "まずはそれぞれ「攻撃表示」のモンスターでのバトルをやってみるよ。"
   },
   {
-   "asciz": "First, I'll explain what happens when both monsters are in \\\"Attack Position.\\\"",
-   "glyphs_jp": "まずはそれぞれ「攻撃表示」のモンスターでのバトルをやってみるよ。"
+   "en": "If your monster's ATK > your opponent's monster's ATK, #r your opponent's monster is destroyed. #r When both monsters are in \"Attack Position,\" the monster with greater ATK #r wins. #r The defeated monster is destroyed and sent to the Graveyard. #r Next, the difference in ATK is subtracted from the LP of the losing player. #r If your monster has fewer ATK than your opponent's monster, your monster is destroyed #r and you receive damage. #k#n Be careful when choosing the target of your attack.",
+   "jp": "自分モンスターの攻撃力が相手モンスターの攻撃力より高かったから、#r相手のモンスターを破壊することができたよ。#r今みたいに、それぞれ「攻撃表示」のモンスターのバトルは、攻撃力の高い方のモンスターが#r勝つんだ。#r負けたモンスターは破壊されて墓地に送られてしまうよ。#rそして、上回った攻撃力分のダメージがライフポイントから引かれるんだ。#r自分のモンスターの攻撃力が相手のモンスターより低い場合、自分のモンスターが破壊されて、#rダメージまで受けてしまうんだ。#k#n攻撃相手は注意してえらんでね。"
   },
   {
-   "asciz": "If your monster's ATK > your opponent's monster's ATK, #r your opponent's monster is destroyed. #r When both monsters are in \\\"Attack Position,\\\" the monster with greater ATK #r wins. #r The defeated monster is destroyed and sent to the Graveyard. #r Next, the difference in ATK is subtracted from the LP of the losing player. #r If your monster has fewer ATK than your opponent's monster, your monster is destroyed #r and you receive damage. #k#n Be careful when choosing the target of your attack.",
-   "glyphs_jp": "自分モンスターの攻撃力が相手モンスターの攻撃力より高かったから、#r相手のモンスターを破壊することができたよ。#r今みたいに、それぞれ「攻撃表示」のモンスターのバトルは、攻撃力の高い方のモンスターが#r勝つんだ。#r負けたモンスターは破壊されて墓地に送られてしまうよ。#rそして、上回った攻撃力分のダメージがライフポイントから引かれるんだ。#r自分のモンスターの攻撃力が相手のモンスターより低い場合、自分のモンスターが破壊されて、#rダメージまで受けてしまうんだ。#k#n攻撃相手は注意してえらんでね。"
+   "en": "If the ATK of both monsters are the same, they are both destroyed. However, neither player takes any damage to their LP.",
+   "jp": "それぞれ攻撃力が同じ場合には、相打ちになって、両方のモンスターが破壊されてしまうんだ。だけど、それぞれライフポイントにダメージは受けないよ。"
   },
   {
-   "asciz": "If the ATK of both monsters are the same, they are both destroyed. However, neither player takes any damage to their LP.",
-   "glyphs_jp": "それぞれ攻撃力が同じ場合には、相打ちになって、両方のモンスターが破壊されてしまうんだ。だけど、それぞれライフポイントにダメージは受けないよ。"
+   "en": "Next, I'll explain a battle where a monster in \"Attack Position\" attacks a monster in \"Defense Position.\"",
+   "jp": "次は「攻撃表示」のモンスターと「守備表示」のモンスターのバトルについて教えるね。"
   },
   {
-   "asciz": "Next, I'll explain a battle where a monster in \\\"Attack Position\\\" attacks a monster in \\\"Defense Position.\\\"",
-   "glyphs_jp": "次は「攻撃表示」のモンスターと「守備表示」のモンスターのバトルについて教えるね。"
+   "en": "When attacking a monster in \"Defense Position,\" compare the attacking monster's ATK with the defending monster's DEF.",
+   "jp": "「守備表示」のモンスターを攻撃するときには、攻撃するモンスターの攻撃力と、攻撃されるモンスターの守備力をくらべるんだ。"
   },
   {
-   "asciz": "When attacking a monster in \\\"Defense Position,\\\" compare the attacking monster's ATK with the defending monster's DEF.",
-   "glyphs_jp": "「守備表示」のモンスターを攻撃するときには、攻撃するモンスターの攻撃力と、攻撃されるモンスターの守備力をくらべるんだ。"
+   "en": "Like now, if the attacking monster's ATK > the defending monster's DEF, #r the defending monster is destroyed. #r Unlike attacking a monster in \"Attack Position,\" if you destroy a monster in \"Defense Position,\" #r no damage is dealt to your opponent's LP. #r If the defending monster's DEF > the attacking monster's ATK, #r the attacking monster is not destroyed. However, the point difference is dealt to you as damage. #r You have to be careful when attacking a Set monster.",
+   "jp": "今みたいに、攻撃するモンスターの攻撃力が攻撃されるモンスターの守備力を上回っていれば、#r攻撃されるモンスターを破壊できるんだ。#r「攻撃表示」のモンスターを攻撃したときとちがうのは、「守備表示」のモンスターを#r破壊してもライフポイントにダメージをあたえることは出来ないんだ。#rでも、「守備表示」のモンスターの守備力が攻撃モンスターの攻撃力を上回っていたときは、#r攻撃モンスターは破壊されないけど、上回った分だけダメージを受けてしまうよ。#rセットされたカードを攻撃するときは注意しないといけないね。"
   },
   {
-   "asciz": "Like now, if the attacking monster's ATK > the defending monster's DEF, #r the defending monster is destroyed. #r Unlike attacking a monster in \\\"Attack Position,\\\" if you destroy a monster in \\\"Defense Position,\\\" #r no damage is dealt to your opponent's LP. #r If the defending monster's DEF > the attacking monster's ATK, #r the attacking monster is not destroyed. However, the point difference is dealt to you as damage. #r You have to be careful when attacking a Set monster.",
-   "glyphs_jp": "今みたいに、攻撃するモンスターの攻撃力が攻撃されるモンスターの守備力を上回っていれば、#r攻撃されるモンスターを破壊できるんだ。#r「攻撃表示」のモンスターを攻撃したときとちがうのは、「守備表示」のモンスターを#r破壊してもライフポイントにダメージをあたえることは出来ないんだ。#rでも、「守備表示」のモンスターの守備力が攻撃モンスターの攻撃力を上回っていたときは、#r攻撃モンスターは破壊されないけど、上回った分だけダメージを受けてしまうよ。#rセットされたカードを攻撃するときは注意しないといけないね。"
+   "en": "If you Set a monster with high DEF, you have a good chance of dealing damage to your opponent. #r Place cards with high DEF in \"Defense Position.\" #r If the attacking monster's ATK = defending monster's DEF, #r neither monster is destroyed and neither player takes damage.",
+   "jp": "守備力の高いモンスターをセットしておけば、相手にダメージをあたえるチャンスが広がるよ。#r守備力の高いカードは「守備表示」で使っていこう。#r攻撃モンスターの攻撃力と守備モンスターの守備力が同じだった場合には、#rそれぞれモンスターは破壊されないしダメージも受けないよ。"
   },
   {
-   "asciz": "If you Set a monster with high DEF, you have a good chance of dealing damage to your opponent. #r Place cards with high DEF in \\\"Defense Position.\\\" #r If the attacking monster's ATK = defending monster's DEF, #r neither monster is destroyed and neither player takes damage.",
-   "glyphs_jp": "守備力の高いモンスターをセットしておけば、相手にダメージをあたえるチャンスが広がるよ。#r守備力の高いカードは「守備表示」で使っていこう。#r攻撃モンスターの攻撃力と守備モンスターの守備力が同じだった場合には、#rそれぞれモンスターは破壊されないしダメージも受けないよ。"
+   "en": "When attacking your opponent directly, all the attacking monster's ATK is dealt as damage. #r If you can attack your opponent directly with powerful monsters, your chances of winning increase. #r The damage calculation step is called the \"Damage Step.\" #r$t01 Make sure to remember that.",
+   "jp": "ちょくせつ攻撃のときは攻撃モンスターの攻撃力がそのままダメージになるんだ。#r強力なモンスターでちょくせつ攻撃できれば勝てるチャンスがふえるね。#r今まで話したダメージ計算を行う部分を「ダメージステップ」っていうんだ。#r$t01おぼえておいてね。"
   },
   {
-   "asciz": "When attacking your opponent directly, all the attacking monster's ATK is dealt as damage. #r If you can attack your opponent directly with powerful monsters, your chances of winning increase. #r The damage calculation step is called the \\\"Damage Step.\\\" #r$t01 Make sure to remember that.",
-   "glyphs_jp": "ちょくせつ攻撃のときは攻撃モンスターの攻撃力がそのままダメージになるんだ。#r強力なモンスターでちょくせつ攻撃できれば勝てるチャンスがふえるね。#r今まで話したダメージ計算を行う部分を「ダメージステップ」っていうんだ。#r$t01おぼえておいてね。"
+   "en": "When attacking a monster in \"face-down Defense Position,\" the \"face-down Defense Position\" monster #r changes to \"face-up Defense Position.\"",
+   "jp": "「裏側守備表示」のモンスターを攻撃したときには、「裏側守備表示」のモンスターは、#r「表側守備表示」になるんだ。"
   },
   {
-   "asciz": "When attacking a monster in \\\"face-down Defense Position,\\\" the \\\"face-down Defense Position\\\" monster #r changes to \\\"face-up Defense Position.\\\"",
-   "glyphs_jp": "「裏側守備表示」のモンスターを攻撃したときには、「裏側守備表示」のモンスターは、#r「表側守備表示」になるんだ。"
+   "en": "If the monster has a \"Flip Effect,\" the \"Flip Effect\" activates at this time. #r However, the effect activates after the \"Damage Step.\" In other words, it activates after damage calculation.",
+   "jp": "この時、「リバース効果」を持ったモンスターの場合は、「リバース効果」が発動するよ。#rだけど、効果が発動するのは「ダメージステップ」の後、つまりダメージ計算のあとなんだ。"
   },
   {
-   "asciz": "If the monster has a \\\"Flip Effect,\\\" the \\\"Flip Effect\\\" activates at this time. #r However, the effect activates after the \\\"Damage Step.\\\" In other words, it activates after damage calculation.",
-   "glyphs_jp": "この時、「リバース効果」を持ったモンスターの場合は、「リバース効果」が発動するよ。#rだけど、効果が発動するのは「ダメージステップ」の後、つまりダメージ計算のあとなんだ。"
+   "en": "Even if the monster is destroyed in battle, the effect still activates. #r$t01 Be wary of \"Flip Effects\" when attacking a monster in \"face-down Defense Position.\"",
+   "jp": "モンスターがバトルで破壊されてしまっても、効果はちゃんと発動するよ。#r$t01「裏側守備表示」のモンスターを攻撃する場合には、「リバース効果」にも気をつけてね。"
   },
   {
-   "asciz": "Even if the monster is destroyed in battle, the effect still activates. #r$t01 Be wary of \\\"Flip Effects\\\" when attacking a monster in \\\"face-down Defense Position.\\\"",
-   "glyphs_jp": "モンスターがバトルで破壊されてしまっても、効果はちゃんと発動するよ。#r$t01「裏側守備表示」のモンスターを攻撃する場合には、「リバース効果」にも気をつけてね。"
+   "en": "If you have no more monsters to attack with, end the Battle Phase.",
+   "jp": "攻撃できるモンスターがいなくなったら、バトルフェイズを終わりにしよう。"
   },
   {
-   "asciz": "If you have no more monsters to attack with, end the Battle Phase.",
-   "glyphs_jp": "攻撃できるモンスターがいなくなったら、バトルフェイズを終わりにしよう。"
+   "en": "The menu appears when you press the B Button. Select whether to proceed to Main Phase 2 or End Phase.",
+   "jp": "Ｂボタンをおしたらメニューがでるから、メインフェイズ２に行くかエンドフェイズに行くか、えらんでね。"
   },
   {
-   "asciz": "The menu appears when you press the B Button. Select whether to proceed to Main Phase 2 or End Phase.",
-   "glyphs_jp": "Ｂボタンをおしたらメニューがでるから、メインフェイズ２に行くかエンドフェイズに行くか、えらんでね。"
+   "en": "You can end the Battle Phase even if you have other monsters to battle with. #r If you want to end the Battle Phase, proceed using the same method.",
+   "jp": "バトルフェイズは、まだバトルできるモンスターがいても終わりにすることができるんだ。#rもしバトルフェイズを終わりにしたくなったら同じようにえらんでね。"
   },
   {
-   "asciz": "You can end the Battle Phase even if you have other monsters to battle with. #r If you want to end the Battle Phase, proceed using the same method.",
-   "glyphs_jp": "バトルフェイズは、まだバトルできるモンスターがいても終わりにすることができるんだ。#rもしバトルフェイズを終わりにしたくなったら同じようにえらんでね。"
+   "en": "Let me talk about Spell Cards. If you use Spell Cards wisely, #r the Duel will proceed in your favor. #r You can use Spell Cards from your hand or you can first place it on your field. #r These are the 2 ways to use Spell Cards. #r However, regardless of which way you choose, you must have an open space in your \"Spell & Trap Card Zone\" to play a Spell.",
+   "jp": "魔法について教えるね。魔法カードをうまく使えるようになるとデュエルをうまく進めることが#rできるようになるからしっかり聞いてね。#r魔法カードの使い方は、手札からすぐ使う場合と、いったん場にふせてから使う場合、#rこの２通りの使い方があるんだ。#rただし、どちらの場合にも「魔法・罠カードゾーン」に空きがないと使えないから気をつけてね。"
   },
   {
-   "asciz": "Let me talk about Spell Cards. If you use Spell Cards wisely, #r the Duel will proceed in your favor. #r You can use Spell Cards from your hand or you can first place it on your field. #r These are the 2 ways to use Spell Cards. #r However, regardless of which way you choose, you must have an open space in your \\\"Spell & Trap Card Zone\\\" to play a Spell.",
-   "glyphs_jp": "魔法について教えるね。魔法カードをうまく使えるようになるとデュエルをうまく進めることが#rできるようになるからしっかり聞いてね。#r魔法カードの使い方は、手札からすぐ使う場合と、いったん場にふせてから使う場合、#rこの２通りの使い方があるんだ。#rただし、どちらの場合にも「魔法・罠カードゾーン」に空きがないと使えないから気をつけてね。"
+   "en": "To use a Spell, move the cursor to the card and select \"Activate Effect.\" #r If you want to place it on the field, place it face-down. #r Unlike a Monster Card, it will always be placed vertically.",
+   "jp": "魔法を使う場合には、カードにカーソルを合わせて、「効果発動」をえらぶだけで使えるよ。#r場にふせて使う場合は、裏側表示で出すんだ。#rこの場合、モンスターの時とちがって、かならずたてにおかれるよ。"
   },
   {
-   "asciz": "To use a Spell, move the cursor to the card and select \\\"Activate Effect.\\\" #r If you want to place it on the field, place it face-down. #r Unlike a Monster Card, it will always be placed vertically.",
-   "glyphs_jp": "魔法を使う場合には、カードにカーソルを合わせて、「効果発動」をえらぶだけで使えるよ。#r場にふせて使う場合は、裏側表示で出すんだ。#rこの場合、モンスターの時とちがって、かならずたてにおかれるよ。"
+   "en": "You can Set it to use on your next turn or to trick your opponent. #r$t01 There are various strategies you can use.",
+   "jp": "次のターンで使うために前もってセットしておくとか、相手をだますためとか、#r$t01いろいろ使い方が考えられるね。"
   },
   {
-   "asciz": "You can Set it to use on your next turn or to trick your opponent. #r$t01 There are various strategies you can use.",
-   "glyphs_jp": "次のターンで使うために前もってセットしておくとか、相手をだますためとか、#r$t01いろいろ使い方が考えられるね。"
+   "en": "$t00 Depending on the Spell, you may have to pay an \"activation cost\" when it activates. #r \"Discard 1 card from your hand,\" \"Pay 800 LP\" ... are types of \"activation costs\" written in the card text. #r If you cannot pay this cost, such as having no cards in your hand when the cost is \"Discard 1 card from your hand,\" #r then you cannot activate the Spell. #r If you have less than 1000 LP and try to play a card with the cost \"Pay 1000 LP,\" #r what happens? #r If you pay the cost, your LP will fall to 0, so you'll lose. #r Therefore, you also cannot activate the card in this situation.",
+   "jp": "$t00魔法によっては、発動した時に「発動コスト」を払わなくてはいけないものもあるんだ。#r「手札を１まいすてる」「８００ＬＰ払う」…とカードに書いてるのが「発動コスト」だよ。#rこのコストが払えないとき、たとえば「手札を１まいすてる」なら、すてられる手札がない時、#rその魔法を発動することはできないんだ。#r「１０００ＬＰ払う」…なんて書いてあったとき、もし自分のライフポイントが１０００より#r少ないときはどうかな？#r払ってしまうと自分のライフポイントが０になって負けてしまうよね。#rだから、もちろんそういう場合も発動できないんだ。"
   },
   {
-   "asciz": "$t00 Depending on the Spell, you may have to pay an \\\"activation cost\\\" when it activates. #r \\\"Discard 1 card from your hand,\\\" \\\"Pay 800 LP\\\" ... are types of \\\"activation costs\\\" written in the card text. #r If you cannot pay this cost, such as having no cards in your hand when the cost is \\\"Discard 1 card from your hand,\\\" #r then you cannot activate the Spell. #r If you have less than 1000 LP and try to play a card with the cost \\\"Pay 1000 LP,\\\" #r what happens? #r If you pay the cost, your LP will fall to 0, so you'll lose. #r Therefore, you also cannot activate the card in this situation.",
-   "glyphs_jp": "$t00魔法によっては、発動した時に「発動コスト」を払わなくてはいけないものもあるんだ。#r「手札を１まいすてる」「８００ＬＰ払う」…とカードに書いてるのが「発動コスト」だよ。#rこのコストが払えないとき、たとえば「手札を１まいすてる」なら、すてられる手札がない時、#rその魔法を発動することはできないんだ。#r「１０００ＬＰ払う」…なんて書いてあったとき、もし自分のライフポイントが１０００より#r少ないときはどうかな？#r払ってしまうと自分のライフポイントが０になって負けてしまうよね。#rだから、もちろんそういう場合も発動できないんだ。"
+   "en": "Now that you know about \"activation cost,\" let me teach you about \"target.\" #r When activating a Spell, you have to select a suitable \"target\" for the Spell's effect. #r For example, with an \"Equip Spell Card,\" you have to declare which monster the Spell will equip on.",
+   "jp": "「発動コスト」の次は、「対象」について教えるね。#r魔法を発動するとき、その魔法の効果を適用する「対象」を指定する魔法もあるんだ。#rたとえば「装備魔法」なら、この魔法をどのモンスターへ装備するかを宣言することを言うんだ。"
   },
   {
-   "asciz": "Now that you know about \\\"activation cost,\\\" let me teach you about \\\"target.\\\" #r When activating a Spell, you have to select a suitable \\\"target\\\" for the Spell's effect. #r For example, with an \\\"Equip Spell Card,\\\" you have to declare which monster the Spell will equip on.",
-   "glyphs_jp": "「発動コスト」の次は、「対象」について教えるね。#r魔法を発動するとき、その魔法の効果を適用する「対象」を指定する魔法もあるんだ。#rたとえば「装備魔法」なら、この魔法をどのモンスターへ装備するかを宣言することを言うんだ。"
+   "en": "The \"target\" can be a monster, a Spell on the field or something else. #r That's it for activating Spells.",
+   "jp": "「対象」はモンスターだったり、場の魔法だったりすることもあるよ。#rここまでで、魔法の発動は終わり。"
   },
   {
-   "asciz": "The \\\"target\\\" can be a monster, a Spell on the field or something else. #r That's it for activating Spells.",
-   "glyphs_jp": "「対象」はモンスターだったり、場の魔法だったりすることもあるよ。#rここまでで、魔法の発動は終わり。"
+   "en": "After the effect of a Spell activates, it becomes effective when it is \"applied.\" #r For an \"Equip Spell Card,\" it is \"applied\" when it is equipped on to the target monster.",
+   "jp": "魔法の効果は、発動した後、それを「適用」してやっと有効になるんだ。#r「装備魔法」なら、「適用」をする時にはじめに指定したモンスターへ装備するんだよ。"
   },
   {
-   "asciz": "After the effect of a Spell activates, it becomes effective when it is \\\"applied.\\\" #r For an \\\"Equip Spell Card,\\\" it is \\\"applied\\\" when it is equipped on to the target monster.",
-   "glyphs_jp": "魔法の効果は、発動した後、それを「適用」してやっと有効になるんだ。#r「装備魔法」なら、「適用」をする時にはじめに指定したモンスターへ装備するんだよ。"
+   "en": "\"Destroy\" and \"draw\" effects are also performed when they are \"applied.\"",
+   "jp": "「破壊する」とか「ドローする」といった効果も、この「適用」の時に実行されるんだ。"
   },
   {
-   "asciz": "\\\"Destroy\\\" and \\\"draw\\\" effects are also performed when they are \\\"applied.\\\"",
-   "glyphs_jp": "「破壊する」とか「ドローする」といった効果も、この「適用」の時に実行されるんだ。"
+   "en": "After the effect is \"applied,\" the Spell is complete. #r Used Spells are sent to the Graveyard.",
+   "jp": "効果の「適用」が終わったら、その魔法は使い終わったことになるんだ。#r使い終わった魔法は墓地へ送られるよ。"
   },
   {
-   "asciz": "After the effect is \\\"applied,\\\" the Spell is complete. #r Used Spells are sent to the Graveyard.",
-   "glyphs_jp": "効果の「適用」が終わったら、その魔法は使い終わったことになるんだ。#r使い終わった魔法は墓地へ送られるよ。"
+   "en": "However, \"Equip Spells\" and \"Continuous Spells\" are not sent to the Graveyard and remain on the field.",
+   "jp": "ただし、「装備魔法」と「永続魔法」は墓地に送られず、そのまま場にのこるんだ。"
   },
   {
-   "asciz": "However, \\\"Equip Spells\\\" and \\\"Continuous Spells\\\" are not sent to the Graveyard and remain on the field.",
-   "glyphs_jp": "ただし、「装備魔法」と「永続魔法」は墓地に送られず、そのまま場にのこるんだ。"
+   "en": "You \"activate\" a Spell. You pay the \"activation cost.\" You select a \"target.\" #r \"Activation\" occurs first. #r Then the \"effect is applied.\" Afterwards, the used Spell is sent to the Graveyard. #r This is the flow of using a Spell. Please remember it.",
+   "jp": "魔法を「発動」する。「発動コスト」を払う。「対象」を指定する。#rここまでが「発動」だね。#rそして「効果の適用」。その後、使い終わった魔法は墓地へ送られる。#rこれが魔法を使う流れだよ。おぼえておいてね。"
   },
   {
-   "asciz": "You \\\"activate\\\" a Spell. You pay the \\\"activation cost.\\\" You select a \\\"target.\\\" #r \\\"Activation\\\" occurs first. #r Then the \\\"effect is applied.\\\" Afterwards, the used Spell is sent to the Graveyard. #r This is the flow of using a Spell. Please remember it.",
-   "glyphs_jp": "魔法を「発動」する。「発動コスト」を払う。「対象」を指定する。#rここまでが「発動」だね。#rそして「効果の適用」。その後、使い終わった魔法は墓地へ送られる。#rこれが魔法を使う流れだよ。おぼえておいてね。"
+   "en": "Let's start with a \"Normal Spell.\" This Spell Card does not have an icon. #r You can only activate a Normal Spell during your Main Phase.",
+   "jp": "まずは「通常魔法」から。これは、何もアイコンがない魔法のことだよ。#r通常魔法は、自分のメインフェイズの時だけ発動できるんだ。"
   },
   {
-   "asciz": "Let's start with a \\\"Normal Spell.\\\" This Spell Card does not have an icon. #r You can only activate a Normal Spell during your Main Phase.",
-   "glyphs_jp": "まずは「通常魔法」から。これは、何もアイコンがない魔法のことだよ。#r通常魔法は、自分のメインフェイズの時だけ発動できるんだ。"
+   "en": "After it is used, it is sent to the Graveyard.",
+   "jp": "そして使い終わったら墓地へ送られる。"
   },
   {
-   "asciz": "After it is used, it is sent to the Graveyard.",
-   "glyphs_jp": "そして使い終わったら墓地へ送られる。"
+   "en": "These Spells are easy to use, and many of them have powerful effects.",
+   "jp": "かんたんに使える魔法だけど、強力な効果があるものが多いんだ。"
   },
   {
-   "asciz": "These Spells are easy to use, and many of them have powerful effects.",
-   "glyphs_jp": "かんたんに使える魔法だけど、強力な効果があるものが多いんだ。"
+   "en": "Next, I'll explain an \"Equip Spell.\" #r An \"Equip Spell\" is a Spell Card with the Equip Icon below the card's name.",
+   "jp": "「装備魔法」について教えるよ。#r「装備魔法」は、カード名の下に装備アイコンがついている魔法カードのことだよ。"
   },
   {
-   "asciz": "Next, I'll explain an \\\"Equip Spell.\\\" #r An \\\"Equip Spell\\\" is a Spell Card with the Equip Icon below the card's name.",
-   "glyphs_jp": "「装備魔法」について教えるよ。#r「装備魔法」は、カード名の下に装備アイコンがついている魔法カードのことだよ。"
+   "en": "When you activate it, you must designate which monster on the field you will equip it on. #r You are selecting a \"target.\"",
+   "jp": "発動するときにかならず、フィールド上のどのモンスターへ装備するかを指定するんだ。#r「対象」をえらぶ、ということだね。"
   },
   {
-   "asciz": "When you activate it, you must designate which monster on the field you will equip it on. #r You are selecting a \\\"target.\\\"",
-   "glyphs_jp": "発動するときにかならず、フィールド上のどのモンスターへ装備するかを指定するんだ。#r「対象」をえらぶ、ということだね。"
+   "en": "If the card text specifically states what kind of monster it can equip, #r you must select a target monster that meets the requirements. #r Some Equip Spells can only equip on specific Monster Types or Attributes #r or on your opponent's monsters. Therefore, make sure to read the card text carefully. #r If it meets the requirements, you can not only equip your own monsters, #r but you can also equip your opponent's monsters. #r However, an \"Equip Spell\" can only equip face-up monsters. #r Since you cannot equip face-down monsters, you cannot select them as targets. #r After selecting a target, it equips on the target monster when the effect is applied.",
+   "jp": "この時、カードテキストに装備できるモンスターが書かれている場合は、そのじょうけんに合った#rモンスターを対象にえらばなくちゃいけないんだ。#r決められた種族のモンスターにしか装備できなかったり、属性が決められていたり、#r相手のモンスターだけとか、いろいろ決まっているから、しっかりカードテキストを読んでね。#r決められたじょうけんにさえ合えば、自分の場のモンスターはもちろん、相手のモンスターにも#r装備することができるんだよ。#rただし、「装備魔法」を装備できるモンスターは、場で表側表示でなければいけないんだ。#r裏向きのモンスターには装備できないから、対象としてえらぶことはできないよ。#rさて、対象を指定し終わったら、効果の適用の時に指定したモンスターに装備するんだ。"
   },
   {
-   "asciz": "If the card text specifically states what kind of monster it can equip, #r you must select a target monster that meets the requirements. #r Some Equip Spells can only equip on specific Monster Types or Attributes #r or on your opponent's monsters. Therefore, make sure to read the card text carefully. #r If it meets the requirements, you can not only equip your own monsters, #r but you can also equip your opponent's monsters. #r However, an \\\"Equip Spell\\\" can only equip face-up monsters. #r Since you cannot equip face-down monsters, you cannot select them as targets. #r After selecting a target, it equips on the target monster when the effect is applied.",
-   "glyphs_jp": "この時、カードテキストに装備できるモンスターが書かれている場合は、そのじょうけんに合った#rモンスターを対象にえらばなくちゃいけないんだ。#r決められた種族のモンスターにしか装備できなかったり、属性が決められていたり、#r相手のモンスターだけとか、いろいろ決まっているから、しっかりカードテキストを読んでね。#r決められたじょうけんにさえ合えば、自分の場のモンスターはもちろん、相手のモンスターにも#r装備することができるんだよ。#rただし、「装備魔法」を装備できるモンスターは、場で表側表示でなければいけないんだ。#r裏向きのモンスターには装備できないから、対象としてえらぶことはできないよ。#rさて、対象を指定し終わったら、効果の適用の時に指定したモンスターに装備するんだ。"
+   "en": "After it is used, the equipped \"Equip Spell\" does not go to the Graveyard and remains on the field. #r However, if the equipped monster is destroyed or offered as a Tribute and leaves the field, #r the \"Equip Spell\" is destroyed.",
+   "jp": "装備された「装備魔法」は、使用し終わっても墓地へは行かず、そのまま場にのこるんだよ。#rでも、装備したモンスターが破壊されたり、生け贄にされたりして場からいなくなった時は、#r「装備魔法」は破壊されるんだ。"
   },
   {
-   "asciz": "After it is used, the equipped \\\"Equip Spell\\\" does not go to the Graveyard and remains on the field. #r However, if the equipped monster is destroyed or offered as a Tribute and leaves the field, #r the \\\"Equip Spell\\\" is destroyed.",
-   "glyphs_jp": "装備された「装備魔法」は、使用し終わっても墓地へは行かず、そのまま場にのこるんだよ。#rでも、装備したモンスターが破壊されたり、生け贄にされたりして場からいなくなった時は、#r「装備魔法」は破壊されるんだ。"
+   "en": "I'll now talk about a \"Continuous Spell.\" #r When activating, a \"Continuous Spell\" is the same as a \"Normal Spell.\" #r It can only be activated during the Main Phase.",
+   "jp": "「永続魔法」について教えるよ。#r「永続魔法」は、発動するときは「通常魔法」と同じ。#r自分のメインフェイズだけで発動できるんだ。"
   },
   {
-   "asciz": "I'll now talk about a \\\"Continuous Spell.\\\" #r When activating, a \\\"Continuous Spell\\\" is the same as a \\\"Normal Spell.\\\" #r It can only be activated during the Main Phase.",
-   "glyphs_jp": "「永続魔法」について教えるよ。#r「永続魔法」は、発動するときは「通常魔法」と同じ。#r自分のメインフェイズだけで発動できるんだ。"
+   "en": "Unlike a \"Normal Spell,\" once it is activated and becomes face-up, #r it remains on the field.",
+   "jp": "「通常魔法」とちがうところは、一度発動されて表向きになったら、#rそれからずっと場にのこりつづけるんだ。"
   },
   {
-   "asciz": "Unlike a \\\"Normal Spell,\\\" once it is activated and becomes face-up, #r it remains on the field.",
-   "glyphs_jp": "「通常魔法」とちがうところは、一度発動されて表向きになったら、#rそれからずっと場にのこりつづけるんだ。"
+   "en": "Even after the Spell is \"applied,\" it remains on the field. You can continue to use it as long as it remains on the field. #r Most \"Continuous Spells\" have this effect. #r Since \"Continuous Spells\" remain on the field, if you activate 5 Continuous Spells, #r you'll have no more open spaces in your Spell & Trap Card Zone. #r If that happens, you can't activate another Spell.",
+   "jp": "「適用」が終わっても場にのこりつづけて、その魔法が場にのこっている間は適用される…#rという効果が多いのが「永続魔法」だよ。#r「永続魔法」は場にのこり続けるから、５まいの永続魔法を発動してしまうと、#rもう場に空きがなくなってしまうよね？#rそうすると、もう他の魔法を発動できなくなってしまうから、気をつけてね。"
   },
   {
-   "asciz": "Even after the Spell is \\\"applied,\\\" it remains on the field. You can continue to use it as long as it remains on the field. #r Most \\\"Continuous Spells\\\" have this effect. #r Since \\\"Continuous Spells\\\" remain on the field, if you activate 5 Continuous Spells, #r you'll have no more open spaces in your Spell & Trap Card Zone. #r If that happens, you can't activate another Spell.",
-   "glyphs_jp": "「適用」が終わっても場にのこりつづけて、その魔法が場にのこっている間は適用される…#rという効果が多いのが「永続魔法」だよ。#r「永続魔法」は場にのこり続けるから、５まいの永続魔法を発動してしまうと、#rもう場に空きがなくなってしまうよね？#rそうすると、もう他の魔法を発動できなくなってしまうから、気をつけてね。"
+   "en": "Next, I'll explain a \"Quick-Play Spell.\" #r A \"Quick-Play Spell\" has one major difference than other Spells. #r As long as it's your turn, you can activate it even if it's not your Main Phase. #r Even if it's not the Main Phase, such as the Standby Phase or when you're attacking during the Battle Phase, #r you can still activate it. This is why it's called a \"Quick-Play Spell.\" #r However, you can only activate a \"Quick-Play Spell\" during your turn when it's in your hand.",
+   "jp": "それじゃ、「速攻魔法」について教えるね。#r「速攻魔法」は、他の魔法と大きくちがう点があるんだよ。#rそれは、自分のターンなら、メインフェイズじゃなくても発動できる、っていうことなんだ。#rメインフェイズの他にも、たとえばスタンバイフェイズとか、バトルフェイズで攻撃する時#rとか、いつでも発動できるから「速攻魔法」って言うんだ。#rそのかわり、「速攻魔法」を自分のターンで発動できるのは、手札からだけなんだ。"
   },
   {
-   "asciz": "Next, I'll explain a \\\"Quick-Play Spell.\\\" #r A \\\"Quick-Play Spell\\\" has one major difference than other Spells. #r As long as it's your turn, you can activate it even if it's not your Main Phase. #r Even if it's not the Main Phase, such as the Standby Phase or when you're attacking during the Battle Phase, #r you can still activate it. This is why it's called a \\\"Quick-Play Spell.\\\" #r However, you can only activate a \\\"Quick-Play Spell\\\" during your turn when it's in your hand.",
-   "glyphs_jp": "それじゃ、「速攻魔法」について教えるね。#r「速攻魔法」は、他の魔法と大きくちがう点があるんだよ。#rそれは、自分のターンなら、メインフェイズじゃなくても発動できる、っていうことなんだ。#rメインフェイズの他にも、たとえばスタンバイフェイズとか、バトルフェイズで攻撃する時#rとか、いつでも発動できるから「速攻魔法」って言うんだ。#rそのかわり、「速攻魔法」を自分のターンで発動できるのは、手札からだけなんだ。"
+   "en": "If you Set a \"Quick-Play Spell\" on the field, you can no longer activate it during that turn. #r At this point, it's the same as a Trap Card.",
+   "jp": "「速攻魔法」は場にセットすると、もうそのターンでは発動できないんだ。#rこの点は、罠と同じだね。"
   },
   {
-   "asciz": "If you Set a \\\"Quick-Play Spell\\\" on the field, you can no longer activate it during that turn. #r At this point, it's the same as a Trap Card.",
-   "glyphs_jp": "「速攻魔法」は場にセットすると、もうそのターンでは発動できないんだ。#rこの点は、罠と同じだね。"
+   "en": "However, if you Set it, you can also activate it during your opponent's turn. This is the same as a Trap Card.",
+   "jp": "そのかわり、セットしておけば相手のターンでも発動できるんだよ。この点も、罠と同じだね。"
   },
   {
-   "asciz": "However, if you Set it, you can also activate it during your opponent's turn. This is the same as a Trap Card.",
-   "glyphs_jp": "そのかわり、セットしておけば相手のターンでも発動できるんだよ。この点も、罠と同じだね。"
+   "en": "Even if it's the Main Phase, you can activate a \"Quick-Play Spell\" during your opponent's turn as long as it is Set. #r Therefore, you can judge your opponent's actions and choose when to use it.",
+   "jp": "「速攻魔法」はメインフェイズでも、セットしておけば相手のターンでも発動できるから、#r相手に対して意表をついた行動が出来るんだ。"
   },
   {
-   "asciz": "Even if it's the Main Phase, you can activate a \\\"Quick-Play Spell\\\" during your opponent's turn as long as it is Set. #r Therefore, you can judge your opponent's actions and choose when to use it.",
-   "glyphs_jp": "「速攻魔法」はメインフェイズでも、セットしておけば相手のターンでも発動できるから、#r相手に対して意表をついた行動が出来るんだ。"
+   "en": "A \"Ritual Spell\" is a Spell used to \"Special Summon\" a \"Ritual Monster.\" #r Similar to a \"Normal Monster,\" if it's your Main Phase, you can activate it #r from your hand or the field.",
+   "jp": "「儀式魔法」をかんたんに言うと、「儀式モンスター」を「特殊召喚」するための魔法なんだ。#r「通常魔法」と同じで、自分のターンのメインフェイズなら手札からでも場に置いてでも#r発動できるよ。"
   },
   {
-   "asciz": "A \\\"Ritual Spell\\\" is a Spell used to \\\"Special Summon\\\" a \\\"Ritual Monster.\\\" #r Similar to a \\\"Normal Monster,\\\" if it's your Main Phase, you can activate it #r from your hand or the field.",
-   "glyphs_jp": "「儀式魔法」をかんたんに言うと、「儀式モンスター」を「特殊召喚」するための魔法なんだ。#r「通常魔法」と同じで、自分のターンのメインフェイズなら手札からでも場に置いてでも#r発動できるよ。"
+   "en": "I'll explain \"Special Summoning\" a \"Ritual Monster\" later.",
+   "jp": "「儀式モンスター」の「特殊召喚」については、また今度教えるね。"
   },
   {
-   "asciz": "I'll explain \\\"Special Summoning\\\" a \\\"Ritual Monster\\\" later.",
-   "glyphs_jp": "「儀式モンスター」の「特殊召喚」については、また今度教えるね。"
+   "en": "Last, I'll explain a \"Field Spell.\" #r Unlike other Spells, you don't place a \"Field Spell\" in the \"Spell & Trap Card Zone.\" #r You place it in the \"Field Spell Zone.\"",
+   "jp": "さて、「フィールド魔法」で魔法については終わりだよ。#r「フィールド魔法」は他の魔法とちがって、「魔法・罠カードゾーン」ではなくて#r「フィールドカードゾーン」におかれるんだ。"
   },
   {
-   "asciz": "Last, I'll explain a \\\"Field Spell.\\\" #r Unlike other Spells, you don't place a \\\"Field Spell\\\" in the \\\"Spell & Trap Card Zone.\\\" #r You place it in the \\\"Field Spell Zone.\\\"",
-   "glyphs_jp": "さて、「フィールド魔法」で魔法については終わりだよ。#r「フィールド魔法」は他の魔法とちがって、「魔法・罠カードゾーン」ではなくて#r「フィールドカードゾーン」におかれるんだ。"
+   "en": "Even if you Set it face-down or activate it directly from your hand, you must place it in the \"Field Spell Zone.\" #r After a \"Field Spell\" activates, it is not sent to the Graveyard. #r It remains in the \"Field Spell Zone.\" #r You may have noticed that you and your opponent each have 1 space in the \"Field Card Zone.\" #r That means you can activate or Set #r only 1 Field Spell Card.",
+   "jp": "裏向きでセットするときも、手札からすぐ発動する時も、かならず「フィールドカードゾーン」におかれるんだよ。#r「フィールド魔法」は発動した後、墓地へは送られず、そのまま「フィールドカードゾーン」へ#rのこりつづけるんだ。#rところで、「フィールドカードゾーン」は自分と相手、それぞれ１まいずつおく場所があるよね。#rということは、フィールド魔法はそれぞれ１まいまでしか発動したりセットしたりすることが#rできないんだ。"
   },
   {
-   "asciz": "Even if you Set it face-down or activate it directly from your hand, you must place it in the \\\"Field Spell Zone.\\\" #r After a \\\"Field Spell\\\" activates, it is not sent to the Graveyard. #r It remains in the \\\"Field Spell Zone.\\\" #r You may have noticed that you and your opponent each have 1 space in the \\\"Field Card Zone.\\\" #r That means you can activate or Set #r only 1 Field Spell Card.",
-   "glyphs_jp": "裏向きでセットするときも、手札からすぐ発動する時も、かならず「フィールドカードゾーン」におかれるんだよ。#r「フィールド魔法」は発動した後、墓地へは送られず、そのまま「フィールドカードゾーン」へ#rのこりつづけるんだ。#rところで、「フィールドカードゾーン」は自分と相手、それぞれ１まいずつおく場所があるよね。#rということは、フィールド魔法はそれぞれ１まいまでしか発動したりセットしたりすることが#rできないんだ。"
+   "en": "However, only one Field Spell can be active at a time. #r In other words, if you have an active Field Spell on the field and your opponent activates another Field Spell, #r your Field Spell is sent to the Graveyard.",
+   "jp": "しかも、どちらか一方だけしか有効にならない。どういうことかと言うと、#r相手がフィールド魔法を発動した時に自分がフィールド魔法を発動していた場合、#r自分のフィールド魔法を場から墓地へ送らないといけないんだ。"
   },
   {
-   "asciz": "However, only one Field Spell can be active at a time. #r In other words, if you have an active Field Spell on the field and your opponent activates another Field Spell, #r your Field Spell is sent to the Graveyard.",
-   "glyphs_jp": "しかも、どちらか一方だけしか有効にならない。どういうことかと言うと、#r相手がフィールド魔法を発動した時に自分がフィールド魔法を発動していた場合、#r自分のフィールド魔法を場から墓地へ送らないといけないんだ。"
+   "en": "This also occurs when you activate a new Field Spell when you have an old Field Spell on the field. The active Field Spell on the field #r goes to the Graveyard when you activate the new Field Spell.",
+   "jp": "自分がフィールド魔法を発動する時も同じで、もうすでにフィールド魔法を発動していた時に#rさらにフィールド魔法を発動する時は、古いフィールド魔法を墓地へ送らないといけないんだ。"
   },
   {
-   "asciz": "This also occurs when you activate a new Field Spell when you have an old Field Spell on the field. The active Field Spell on the field #r goes to the Graveyard when you activate the new Field Spell.",
-   "glyphs_jp": "自分がフィールド魔法を発動する時も同じで、もうすでにフィールド魔法を発動していた時に#rさらにフィールド魔法を発動する時は、古いフィールド魔法を墓地へ送らないといけないんだ。"
+   "en": "This also happens if you Set it face-down. After sending the old Field Spell to the Graveyard, Set the new Field Spell.",
+   "jp": "裏向きでセットする時も同じだよ。古いフィールド魔法を墓地へ送り、それからセットするんだ。"
   },
   {
-   "asciz": "This also happens if you Set it face-down. After sending the old Field Spell to the Graveyard, Set the new Field Spell.",
-   "glyphs_jp": "裏向きでセットする時も同じだよ。古いフィールド魔法を墓地へ送り、それからセットするんだ。"
+   "en": "A Field Spell affects the entire Duel Field. Not only does it affect your monsters, but it affects your opponent's monsters as well. Similarly, your opponent's Field Spell also affect your monsters. #r Be careful when using Field Spells.",
+   "jp": "フィールド魔法は、デュエルの場全体に作用するんだ。自分だけでなく相手のモンスターへも効果が適用される。もちろん相手のフィールド魔法も自分のモンスターへ効果が適用されるよ。#rフィールド魔法を使うときは注意して使おうね。"
   },
   {
-   "asciz": "A Field Spell affects the entire Duel Field. Not only does it affect your monsters, but it affects your opponent's monsters as well. Similarly, your opponent's Field Spell also affect your monsters. #r Be careful when using Field Spells.",
-   "glyphs_jp": "フィールド魔法は、デュエルの場全体に作用するんだ。自分だけでなく相手のモンスターへも効果が適用される。もちろん相手のフィールド魔法も自分のモンスターへ効果が適用されるよ。#rフィールド魔法を使うときは注意して使おうね。"
+   "en": "Unlike Spell Cards, you cannot activate Trap Cards from your hand. #r You must first Set them on the field. They also cannot be activated until your current turn is over.",
+   "jp": "罠は、魔法とちがって手札からすぐ発動することはできないんだ。#r一度場にセットして、自分のターンが終わった後でないと発動できないんだよ。"
   },
   {
-   "asciz": "Unlike Spell Cards, you cannot activate Trap Cards from your hand. #r You must first Set them on the field. They also cannot be activated until your current turn is over.",
-   "glyphs_jp": "罠は、魔法とちがって手札からすぐ発動することはできないんだ。#r一度場にセットして、自分のターンが終わった後でないと発動できないんだよ。"
+   "en": "However, unlike a Spell, if a Trap is Set on the field and your turn is over, #r you can activate it even during your opponent's turn. #r When your opponent is performing an action, such as drawing a card or summoning a monster, #r you can activate it even then.",
+   "jp": "ただし魔法とちがって、場にセットして自分のターンが終わった後なら、#r相手のターンでも発動できるんだ。#r相手が何かしている時、たとえば手札をドローした時とかモンスターを召喚した時とか。#rそういった時に発動してもよいんだ。"
   },
   {
-   "asciz": "However, unlike a Spell, if a Trap is Set on the field and your turn is over, #r you can activate it even during your opponent's turn. #r When your opponent is performing an action, such as drawing a card or summoning a monster, #r you can activate it even then.",
-   "glyphs_jp": "ただし魔法とちがって、場にセットして自分のターンが終わった後なら、#r相手のターンでも発動できるんだ。#r相手が何かしている時、たとえば手札をドローした時とかモンスターを召喚した時とか。#rそういった時に発動してもよいんだ。"
+   "en": "However, there are \"activation timings.\" If \"can activate when ×××\" is written in the card text, #r you can only activate it at that time. #r Examples of \"activation timings\" are \"Can activate when your opponent summons a monster\" and \"Can activate when your opponent declares an attack.\" #r During a game, if you Set a Trap and the activation timing is appropriate, #r you will automatically be asked if you want to activate it. Therefore, there's no need to worry about missing your chance.",
+   "jp": "ただし「発動タイミング」といって、カードのテキストに「×××のときに発動できる」#rと書いてある場合は、そのときしか発動できないから気をつけてね。#r「相手がモンスターを召喚した時に発動できる」とか、「相手が攻撃を宣言した時に発動できる」と書いてあるのが「発動タイミング」だよ。#rゲーム中では、発動できる罠をセットしておけば、発動できるタイミングの時に、#r自動で聞いてくるから安心してね。"
   },
   {
-   "sjis": "However, there are \\\"activation timings.\\\" If \\\"can activate when ×××\\\" is written in the card text, #r you can only activate it at that time. #r Examples of \\\"activation timings\\\" are \\\"Can activate when your opponent summons a monster\\\" and \\\"Can activate when your opponent declares an attack.\\\" #r During a game, if you Set a Trap and the activation timing is appropriate, #r you will automatically be asked if you want to activate it. Therefore, there's no need to worry about missing your chance.",
-   "glyphs_jp": "ただし「発動タイミング」といって、カードのテキストに「×××のときに発動できる」#rと書いてある場合は、そのときしか発動できないから気をつけてね。#r「相手がモンスターを召喚した時に発動できる」とか、「相手が攻撃を宣言した時に発動できる」と書いてあるのが「発動タイミング」だよ。#rゲーム中では、発動できる罠をセットしておけば、発動できるタイミングの時に、#r自動で聞いてくるから安心してね。"
+   "en": "Similar to Spells, some Traps have \"activation costs.\"  You must pay them to activate the Traps. #r Also, there are Traps that require you to select a \"target.\" #r Similar to Spells, you must select a target when you activate them.",
+   "jp": "罠の発動も、魔法と同じように「発動コスト」を払うものがあるんだ。#rそれから「対象」を指定する罠もあるんだ。#rこれも魔法と同じように、発動する時に指定するんだよ。"
   },
   {
-   "asciz": "Similar to Spells, some Traps have \\\"activation costs.\\\"  You must pay them to activate the Traps. #r Also, there are Traps that require you to select a \\\"target.\\\" #r Similar to Spells, you must select a target when you activate them.",
-   "glyphs_jp": "罠の発動も、魔法と同じように「発動コスト」を払うものがあるんだ。#rそれから「対象」を指定する罠もあるんだ。#rこれも魔法と同じように、発動する時に指定するんだよ。"
+   "en": "Similar to a Spell Card, when a Trap's effect ends, you send it to the Graveyard.",
+   "jp": "効果の適用が終わった罠は、やっぱり魔法と同じように墓地へ送られるよ。"
   },
   {
-   "asciz": "Similar to a Spell Card, when a Trap's effect ends, you send it to the Graveyard.",
-   "glyphs_jp": "効果の適用が終わった罠は、やっぱり魔法と同じように墓地へ送られるよ。"
+   "en": "However, \"Continuous Traps\" remain on the field, similar to \"Continuous Spells.\" #r The differences between a Spell and a Trap are: A Spell can activate from your hand or your field as long as it's your Main Phase, but a Trap must first be Set on the field and cannot activate until your current turn is done. #r However, you can activate a Trap even during your opponent's turn. These are the main differences between a Spell and a Trap.",
+   "jp": "でも、「永続罠」は場にのこる。これは「永続魔法」と同じだね。#r魔法と罠のちがいは、魔法は自分のターンのメインフェイズなら、手札からでも場に置いてでも、いつでも発動できるけど、罠は一度自分の場にセットして、そのターンが終わった後じゃないと発動できない。#rそのかわり、罠は相手のターンにも発動できる。この２点が大きなちがいだね。"
   },
   {
-   "asciz": "However, \\\"Continuous Traps\\\" remain on the field, similar to \\\"Continuous Spells.\\\" #r The differences between a Spell and a Trap are: A Spell can activate from your hand or your field as long as it's your Main Phase, but a Trap must first be Set on the field and cannot activate until your current turn is done. #r However, you can activate a Trap even during your opponent's turn. These are the main differences between a Spell and a Trap.",
-   "glyphs_jp": "でも、「永続罠」は場にのこる。これは「永続魔法」と同じだね。#r魔法と罠のちがいは、魔法は自分のターンのメインフェイズなら、手札からでも場に置いてでも、いつでも発動できるけど、罠は一度自分の場にセットして、そのターンが終わった後じゃないと発動できない。#rそのかわり、罠は相手のターンにも発動できる。この２点が大きなちがいだね。"
+   "en": "Let's look at a \"Counter Trap.\" #r A \"Counter Trap\" is always activated due to an effect. #r It may activate due to the activation of a Spell or a Trap. #r It may also activate when your opponent summons a monster. #r Whatever the cause, it only activates due to some effect or action.",
+   "jp": "「カウンター罠」について見てみよう。#r「カウンター罠」は、かならず何かの効果に対して発動されるんだ。#r発動された魔法に対して発動されたり、罠だったり。#r時には、相手がモンスターを召喚した時とかだったりするけれど、#rとにかく何か効果が発動されたり、行動を起こされた時だけ発動できるんだ。"
   },
   {
-   "asciz": "Let's look at a \\\"Counter Trap.\\\" #r A \\\"Counter Trap\\\" is always activated due to an effect. #r It may activate due to the activation of a Spell or a Trap. #r It may also activate when your opponent summons a monster. #r Whatever the cause, it only activates due to some effect or action.",
-   "glyphs_jp": "「カウンター罠」について見てみよう。#r「カウンター罠」は、かならず何かの効果に対して発動されるんだ。#r発動された魔法に対して発動されたり、罠だったり。#r時には、相手がモンスターを召喚した時とかだったりするけれど、#rとにかく何か効果が発動されたり、行動を起こされた時だけ発動できるんだ。"
+   "en": "Be careful - Unlike other Traps, you cannot activate it whenever you like.",
+   "jp": "他の罠とちがって、いつでも発動できる、というわけではないから注意してね。"
   },
   {
-   "asciz": "Be careful - Unlike other Traps, you cannot activate it whenever you like.",
-   "glyphs_jp": "他の罠とちがって、いつでも発動できる、というわけではないから注意してね。"
+   "en": "A \"Continuous Trap\" remain on the field even after it activates. #r As mentioned previously, this is the same as a \"Continuous Spell.\"",
+   "jp": "「永続罠」は、発動した後も場にのこりつづけるんだ。#rさっきも言ったけど、その点では「永続魔法」と同じだね。"
   },
   {
-   "asciz": "A \\\"Continuous Trap\\\" remain on the field even after it activates. #r As mentioned previously, this is the same as a \\\"Continuous Spell.\\\"",
-   "glyphs_jp": "「永続罠」は、発動した後も場にのこりつづけるんだ。#rさっきも言ったけど、その点では「永続魔法」と同じだね。"
+   "en": "As long as a \"Continuous Trap\" remain on the field, its effect remains active. #r It's a powerful Trap because not only can you activate it during your opponent's turn, but it also remains on the field. #r However, since the card remains on the field, the card's effect continues to affect you too. #r Think carefully when using it.",
+   "jp": "もちろん、「永続罠」は場にのこりつづけている間、その効果はずっと有効だよ。#r相手のターンに発動させて、そのあとずっと場にのこりつづける強力な罠だね。#rでも場にのこりつづけるということは、自分に対しても効果が有効になってしまう場合もある…#rということだから、よく考えて使おうね。"
   },
   {
-   "asciz": "As long as a \\\"Continuous Trap\\\" remain on the field, its effect remains active. #r It's a powerful Trap because not only can you activate it during your opponent's turn, but it also remains on the field. #r However, since the card remains on the field, the card's effect continues to affect you too. #r Think carefully when using it.",
-   "glyphs_jp": "もちろん、「永続罠」は場にのこりつづけている間、その効果はずっと有効だよ。#r相手のターンに発動させて、そのあとずっと場にのこりつづける強力な罠だね。#rでも場にのこりつづけるということは、自分に対しても効果が有効になってしまう場合もある…#rということだから、よく考えて使おうね。"
+   "en": "I mentioned Spell/Trap activation timings earlier. #r The game automatically asks you at the appropriate activation timing, #r so you don't have to worry if you can activate a Spell/Trap or not. #r$t03 However, it can become annoying to be asked over and over, such as when you have a \"Quick-Play Spell.\" #r$t00 In that case, you can select the activation timing. #r In the Option Screen, set Activation Timing to Manual. You can now freely choose the activation timings of Spells and Traps. #r Once you get used to dueling, it may be good to set your activation timing. #r However, you cannot choose activation timings for cards that only activate during exact timings, such as cards that have \"can only activate during ×××\" written in its text. #r Be careful.",
+   "jp": "魔法や罠に発動タイミングがあることは話したよね。#rゲーム中では発動できるタイミングの時に自動で聞いてくるから、#r発動できるかどうか気にしなくてもいいよね。#r$t03でも、「速攻魔法」とかは毎回聞かれるから正直うんざりしてくるかもしれないんだ…。#r$t00そんな時は発動タイミングを自分で決めてしまえばいいんだ。#rオプション画面で発動せっていをマニュアルにしておけば、魔法や罠の発動タイミングを自由にせっていできるようになるよ。#rデュエルになれてきたら、発動タイミングをせっていしておくといいかもしれないね。#rただし、「×××のときに発動できる」と決められたタイミングでしか発動できないものは、#r発動タイミングをせっていできないから注意してね。"
   },
   {
-   "sjis": "I mentioned Spell/Trap activation timings earlier. #r The game automatically asks you at the appropriate activation timing, #r so you don't have to worry if you can activate a Spell/Trap or not. #r$t03 However, it can become annoying to be asked over and over, such as when you have a \\\"Quick-Play Spell.\\\" #r$t00 In that case, you can select the activation timing. #r In the Option Screen, set Activation Timing to Manual. You can now freely choose the activation timings of Spells and Traps. #r Once you get used to dueling, it may be good to set your activation timing. #r However, you cannot choose activation timings for cards that only activate during exact timings, such as cards that have \\\"can only activate during ×××\\\" written in its text. #r Be careful.",
-   "glyphs_jp": "魔法や罠に発動タイミングがあることは話したよね。#rゲーム中では発動できるタイミングの時に自動で聞いてくるから、#r発動できるかどうか気にしなくてもいいよね。#r$t03でも、「速攻魔法」とかは毎回聞かれるから正直うんざりしてくるかもしれないんだ…。#r$t00そんな時は発動タイミングを自分で決めてしまえばいいんだ。#rオプション画面で発動せっていをマニュアルにしておけば、魔法や罠の発動タイミングを自由にせっていできるようになるよ。#rデュエルになれてきたら、発動タイミングをせっていしておくといいかもしれないね。#rただし、「×××のときに発動できる」と決められたタイミングでしか発動できないものは、#r発動タイミングをせっていできないから注意してね。"
+   "en": "Now, I'll explain \"Chains.\" #r A \"chain\" is when a card activates in response to another card's activation. #r When you activate a card's effect, your opponent has the chance to \"chain.\"",
+   "jp": "それじゃ、「チェーン」について教えよう。#r「チェーン」とは１まいのカードの発動に対して、他のカードを発動させることだ。#rカードの効果が発動したとき、相手は「チェーン」するチャンスをあたえられるんだ。"
   },
   {
-   "asciz": "Now, I'll explain \\\"Chains.\\\" #r A \\\"chain\\\" is when a card activates in response to another card's activation. #r When you activate a card's effect, your opponent has the chance to \\\"chain.\\\"",
-   "glyphs_jp": "それじゃ、「チェーン」について教えよう。#r「チェーン」とは１まいのカードの発動に対して、他のカードを発動させることだ。#rカードの効果が発動したとき、相手は「チェーン」するチャンスをあたえられるんだ。"
+   "en": "In this example, you are allowed to \"chain\" in response to the activation of your opponent's Spell.",
+   "jp": "今の場合、相手が発動した魔法に対して、「チェーン」することができる。"
   },
   {
-   "asciz": "In this example, you are allowed to \\\"chain\\\" in response to the activation of your opponent's Spell.",
-   "glyphs_jp": "今の場合、相手が発動した魔法に対して、「チェーン」することができる。"
+   "en": "Your opponent can chain in response to this Trap's activation.",
+   "jp": "この発動した罠に対して、相手が「チェーン」してくることもある。"
   },
   {
-   "asciz": "Your opponent can chain in response to this Trap's activation.",
-   "glyphs_jp": "この発動した罠に対して、相手が「チェーン」してくることもある。"
+   "en": "If your opponent doesn't chain, you are allowed to \"chain\" your own card. #r You can add as much as you like to the \"chain.\" #r When neither player chooses to \"chain\" any further, the \"chain\" resolves, #r starting with the last card added to the \"chain.\"",
+   "jp": "相手がチェーンしてこなければ、自分のカードに自分で「チェーン」することもできるぞ。#rこうして「チェーン」はいくらでも重ねることができる。#rそれぞれ「チェーン」をしなくなった時、「チェーン」発動されたカードから、#r順番にかたづけていくんだ。"
   },
   {
-   "asciz": "If your opponent doesn't chain, you are allowed to \\\"chain\\\" your own card. #r You can add as much as you like to the \\\"chain.\\\" #r When neither player chooses to \\\"chain\\\" any further, the \\\"chain\\\" resolves, #r starting with the last card added to the \\\"chain.\\\"",
-   "glyphs_jp": "相手がチェーンしてこなければ、自分のカードに自分で「チェーン」することもできるぞ。#rこうして「チェーン」はいくらでも重ねることができる。#rそれぞれ「チェーン」をしなくなった時、「チェーン」発動されたカードから、#r順番にかたづけていくんだ。"
+   "en": "Spells, Traps and the effects of Effect Monsters have certain speeds. #r In order to chain, the speed of the new card must be equal or faster than the previously activated card. #r Normal Spells, Equip Spells, Field Spells and the effects of Effect Monsters are Speed 1.",
+   "jp": "魔法や罠、効果モンスターの効果にはスピードが決まっている。#rチェーン発動するためには、発動したカードいじょうのスピードがなければならない。#r通常魔法、装備魔法、フィールド魔法、効果モンスターの効果はスピード１。"
   },
   {
-   "asciz": "Spells, Traps and the effects of Effect Monsters have certain speeds. #r In order to chain, the speed of the new card must be equal or faster than the previously activated card. #r Normal Spells, Equip Spells, Field Spells and the effects of Effect Monsters are Speed 1.",
-   "glyphs_jp": "魔法や罠、効果モンスターの効果にはスピードが決まっている。#rチェーン発動するためには、発動したカードいじょうのスピードがなければならない。#r通常魔法、装備魔法、フィールド魔法、効果モンスターの効果はスピード１。"
+   "en": "These cards cannot activate a chain. #r Quick-Play Spells, Normal Traps and induced effects of Effect Monsters are Speed 2.",
+   "jp": "これらのカードはチェーン発動することはできないぞ。#r速攻魔法、通常罠、効果モンスターの誘発即時効果はスピード２。"
   },
   {
-   "asciz": "These cards cannot activate a chain. #r Quick-Play Spells, Normal Traps and induced effects of Effect Monsters are Speed 2.",
-   "glyphs_jp": "これらのカードはチェーン発動することはできないぞ。#r速攻魔法、通常罠、効果モンスターの誘発即時効果はスピード２。"
+   "en": "These cards can chain to cards with Speed 1-2. #r Cards that activate without selecting a timing is Speed 2. #r Counter Traps are Speed 3.",
+   "jp": "これらのカードはスピード１〜２のカードに対してチェーン発動することができる。#rタイミングをえらばずに発動できるカードがスピード２になるな。#rカウンター罠はスピード３。"
   },
   {
-   "asciz": "These cards can chain to cards with Speed 1-2. #r Cards that activate without selecting a timing is Speed 2. #r Counter Traps are Speed 3.",
-   "glyphs_jp": "これらのカードはスピード１〜２のカードに対してチェーン発動することができる。#rタイミングをえらばずに発動できるカードがスピード２になるな。#rカウンター罠はスピード３。"
+   "en": "They can chain regardless of the other card's speed. #r These cards have the fastest speed. #r Only Speed 3 cards can chain to other Speed 3 cards.",
+   "jp": "これはどのスピードのカードに対してもチェーン発動することが出来る、#r１番スピードの速いカードだ。#rスピード３のカードにチェーンできるのは同じスピード３のカードだけだぞ。"
   },
   {
-   "asciz": "They can chain regardless of the other card's speed. #r These cards have the fastest speed. #r Only Speed 3 cards can chain to other Speed 3 cards.",
-   "glyphs_jp": "これはどのスピードのカードに対してもチェーン発動することが出来る、#r１番スピードの速いカードだ。#rスピード３のカードにチェーンできるのは同じスピード３のカードだけだぞ。"
+   "en": "There is a difference between activation and application. They're easily confused, so please listen carefully. #r First is \"activation.\" When an effect activates, if there is an activation cost, you must pay it. #r Also, if you must select a target, select it. #r So far, this is activation. For example, for Equip Spell Cards, \"activation\" is the period of time from when you activate the effect to when you select which monster to equip.",
+   "jp": "発動と適用のちがいについて教えよう。まちがえやすいところだから、しっかり聞いてくれ。#rまずは「発動」。これは効果発動し、発動コストがいるならコストを払う。#rまた、対象をえらばなければいけないときはえらぶ。#rここまでが発動になる。装備魔法ならば、効果を発動したあと装備するモンスターをえらぶまでが「発動」だ。"
   },
   {
-   "asciz": "There is a difference between activation and application. They're easily confused, so please listen carefully. #r First is \\\"activation.\\\" When an effect activates, if there is an activation cost, you must pay it. #r Also, if you must select a target, select it. #r So far, this is activation. For example, for Equip Spell Cards, \\\"activation\\\" is the period of time from when you activate the effect to when you select which monster to equip.",
-   "glyphs_jp": "発動と適用のちがいについて教えよう。まちがえやすいところだから、しっかり聞いてくれ。#rまずは「発動」。これは効果発動し、発動コストがいるならコストを払う。#rまた、対象をえらばなければいけないときはえらぶ。#rここまでが発動になる。装備魔法ならば、効果を発動したあと装備するモンスターをえらぶまでが「発動」だ。"
+   "en": "Next is \"application.\" This is when the effect is fulfilled. #r In the previous example, this is when the monster's ATK and DEF increase.",
+   "jp": "そして「適用」。これは効果をあてはめることだ。#rさっきのたとえでいうなら、モンスターの攻撃力・守備力が上がったことになる。"
   },
   {
-   "asciz": "Next is \\\"application.\\\" This is when the effect is fulfilled. #r In the previous example, this is when the monster's ATK and DEF increase.",
-   "glyphs_jp": "そして「適用」。これは効果をあてはめることだ。#rさっきのたとえでいうなら、モンスターの攻撃力・守備力が上がったことになる。"
+   "en": "Do you now understand the difference between \"activation\" and \"application?\" #r During \"chain\" progression, effects are not \"applied.\" #r When the \"chain\" ends, the effect you want to \"activate\" may have been negated, #r so you have to be careful about the order of the \"chain.\"",
+   "jp": "さて、「発動」と「適用」のちがいは分かったか？#r「チェーン」がつづいている間は、効果は「適用」されない。#r「チェーン」の結果、自分が「適用」したい効果が無効化されてしまう場合もあるから、#r「チェーン」の順番には注意しなければいけないな。"
   },
   {
-   "asciz": "Do you now understand the difference between \\\"activation\\\" and \\\"application?\\\" #r During \\\"chain\\\" progression, effects are not \\\"applied.\\\" #r When the \\\"chain\\\" ends, the effect you want to \\\"activate\\\" may have been negated, #r so you have to be careful about the order of the \\\"chain.\\\"",
-   "glyphs_jp": "さて、「発動」と「適用」のちがいは分かったか？#r「チェーン」がつづいている間は、効果は「適用」されない。#r「チェーン」の結果、自分が「適用」したい効果が無効化されてしまう場合もあるから、#r「チェーン」の順番には注意しなければいけないな。"
+   "en": "Sometimes, multiple Spell effects activate at the same time.",
+   "jp": "魔法の効果などでいくつかの効果が同時に発動する場合もある。"
   },
   {
-   "asciz": "Sometimes, multiple Spell effects activate at the same time.",
-   "glyphs_jp": "魔法の効果などでいくつかの効果が同時に発動する場合もある。"
+   "en": "The player whose turn it is #r gets to choose which card activates first. #r In this case, you get to choose which effect activates: #r @5\"Man-Eater Bug\"@7's effect or @5\"Needle Worm\"@7's effect. #r What happens if you and your opponent activate an effect at the same time? #r The person whose turn it is gets to activate his/her effect first. #r That's important to remember.",
+   "jp": "こういう場合、そのターンに行動しているプレイヤーが、どのカードから発動していくか、#r決めることができる。#r今の場合は、@5「人喰い虫」@7の効果と@5「ニードルワーム」@7の効果をどちらから発動するか、#r決めることができる。#r自分と相手で同時に発動した場合はどうなるか分かるか？#rそういう時には、そのターンに行動しているほうが先に効果を発動することができる。#rおぼえておいてくれ。"
   },
   {
-   "asciz": "The player whose turn it is #r gets to choose which card activates first. #r In this case, you get to choose which effect activates: #r @5\\\"Man-Eater Bug\\\"@7's effect or @5\\\"Needle Worm\\\"@7's effect. #r What happens if you and your opponent activate an effect at the same time? #r The person whose turn it is gets to activate his/her effect first. #r That's important to remember.",
-   "glyphs_jp": "こういう場合、そのターンに行動しているプレイヤーが、どのカードから発動していくか、#r決めることができる。#r今の場合は、@5「人喰い虫」@7の効果と@5「ニードルワーム」@7の効果をどちらから発動するか、#r決めることができる。#r自分と相手で同時に発動した場合はどうなるか分かるか？#rそういう時には、そのターンに行動しているほうが先に効果を発動することができる。#rおぼえておいてくれ。"
+   "en": "Next, I'll explain \"Special Summon.\" \"Special Summon\" is a little difficult, so please listen carefully. #r \"Special Summon\" is when you summon a monster in a special way. #r Unlike a \"Normal Summon,\" you can \"Special Summon\" multiple times within a single turn. #r However, unless specifically allowed, #r you cannot \"Special Summon\" a monster to the field in \"face-down Defense Position.\" #r Be careful - you are not allowed to \"Set,\" like in a \"Normal Summon/Set.\"",
+   "jp": "「特殊召喚」について教えよう。「特殊召喚」は少しむずかしいのでよく聞いてくれ。#r「特殊召喚」とは特別なやり方でモンスターを召喚することだ。#rこれは「通常召喚」とちがって、自分ターン中に何度も行うことができるぞ。#rしかし「特殊召喚」ではとくに決められていない場合、#rモンスターを「裏側守備表示」で場に出すことはできない。#r「通常召喚」のように「セット」できないから気をつけてくれ。"
   },
   {
-   "asciz": "Next, I'll explain \\\"Special Summon.\\\" \\\"Special Summon\\\" is a little difficult, so please listen carefully. #r \\\"Special Summon\\\" is when you summon a monster in a special way. #r Unlike a \\\"Normal Summon,\\\" you can \\\"Special Summon\\\" multiple times within a single turn. #r However, unless specifically allowed, #r you cannot \\\"Special Summon\\\" a monster to the field in \\\"face-down Defense Position.\\\" #r Be careful - you are not allowed to \\\"Set,\\\" like in a \\\"Normal Summon/Set.\\\"",
-   "glyphs_jp": "「特殊召喚」について教えよう。「特殊召喚」は少しむずかしいのでよく聞いてくれ。#r「特殊召喚」とは特別なやり方でモンスターを召喚することだ。#rこれは「通常召喚」とちがって、自分ターン中に何度も行うことができるぞ。#rしかし「特殊召喚」ではとくに決められていない場合、#rモンスターを「裏側守備表示」で場に出すことはできない。#r「通常召喚」のように「セット」できないから気をつけてくれ。"
+   "en": "Now I'll explain \"Fusion Summon.\" \"Fusion Summon\" is a type of Special Summon. #r First, place your \"Fusion Monsters\" in the Fusion Deck. #r If you don't place them in your Fusion Deck, you can't use \"Fusion Monsters\" during the Duel.",
+   "jp": "「融合召喚」について教えよう。これは「融合モンスター」を特殊召喚するやり方だ。#r「融合モンスター」ははじめに融合デッキに入れておくことは分かっているよな。#r融合デッキに入れておかないと、デュエルで「融合モンスター」を使うことはできないぞ。"
   },
   {
-   "asciz": "Now I'll explain \\\"Fusion Summon.\\\" \\\"Fusion Summon\\\" is a type of Special Summon. #r First, place your \\\"Fusion Monsters\\\" in the Fusion Deck. #r If you don't place them in your Fusion Deck, you can't use \\\"Fusion Monsters\\\" during the Duel.",
-   "glyphs_jp": "「融合召喚」について教えよう。これは「融合モンスター」を特殊召喚するやり方だ。#r「融合モンスター」ははじめに融合デッキに入れておくことは分かっているよな。#r融合デッキに入れておかないと、デュエルで「融合モンスター」を使うことはできないぞ。"
+   "en": "In order to \"Fusion Summon\" a \"Fusion Monster,\" #r you must have the following cards: #r First, you need \"Fusion-Material Monsters.\" #r There are specific \"Fusion-Material Monsters\" for each \"Fusion Monster.\" #r Look at the card text of the \"Fusion Monster.\" #r The names of the monsters are: \"△△△△＋××××\" #r Those are \"Fusion-Material Monsters.\" #r \"Fusion-Material Monsters\" can be on the field and/or in your hand. #r Unlike a \"Tribute Summon,\" they do not need to be on the field.",
+   "jp": "「融合モンスター」を「融合召喚」するためには、#r次のカードがそろっていないといけない。#rまず「融合素材モンスター」だ。#r「融合素材モンスター」とは、「融合モンスター」ごとに決められたモンスターのことだ。#r「融合モンスター」のカードテキストを見てくれ。#r「△△△△＋××××」と融合に使うモンスターの名前が書かれているな。#rそれを「融合素材モンスター」というんだ。#r「融合素材モンスター」は、場におかれているか、手札にあればいい。#r「生け贄召喚」のように場に置いてなくてもだいじょうぶだ。"
   },
   {
-   "sjis": "In order to \\\"Fusion Summon\\\" a \\\"Fusion Monster,\\\" #r you must have the following cards: #r First, you need \\\"Fusion-Material Monsters.\\\" #r There are specific \\\"Fusion-Material Monsters\\\" for each \\\"Fusion Monster.\\\" #r Look at the card text of the \\\"Fusion Monster.\\\" #r The names of the monsters are: \\\"△△△△＋××××\\\" #r Those are \\\"Fusion-Material Monsters.\\\" #r \\\"Fusion-Material Monsters\\\" can be on the field and/or in your hand. #r Unlike a \\\"Tribute Summon,\\\" they do not need to be on the field.",
-   "glyphs_jp": "「融合モンスター」を「融合召喚」するためには、#r次のカードがそろっていないといけない。#rまず「融合素材モンスター」だ。#r「融合素材モンスター」とは、「融合モンスター」ごとに決められたモンスターのことだ。#r「融合モンスター」のカードテキストを見てくれ。#r「△△△△＋××××」と融合に使うモンスターの名前が書かれているな。#rそれを「融合素材モンスター」というんだ。#r「融合素材モンスター」は、場におかれているか、手札にあればいい。#r「生け贄召喚」のように場に置いてなくてもだいじょうぶだ。"
+   "en": "You also need the Spell Card @5\"Polymerization\"@7.",
+   "jp": "もう一つなくてはいけないものが魔法カード、@5「融合」@7だ。"
   },
   {
-   "asciz": "You also need the Spell Card @5\\\"Polymerization\\\"@7.",
-   "glyphs_jp": "もう一つなくてはいけないものが魔法カード、@5「融合」@7だ。"
+   "en": "If you do not have it, you cannot \"Fusion Summon.\" Therefore, don't forget to include it in your Deck. #r Once you have @5\"Polymerization\"@7 and the \"Fusion-Material Monsters,\" you can \"Fusion Summon.\" #r First, activate @5\"Polymerization\"@7.",
+   "jp": "これがなければ「融合召喚」はできない。だからデッキにいれるのをわすれないようにしてくれ。#r@5「融合」@7と「融合素材モンスター」がそろったら、「融合召喚」ができる。#rまずは@5「融合」@7を発動する。"
   },
   {
-   "asciz": "If you do not have it, you cannot \\\"Fusion Summon.\\\" Therefore, don't forget to include it in your Deck. #r Once you have @5\\\"Polymerization\\\"@7 and the \\\"Fusion-Material Monsters,\\\" you can \\\"Fusion Summon.\\\" #r First, activate @5\\\"Polymerization\\\"@7.",
-   "glyphs_jp": "これがなければ「融合召喚」はできない。だからデッキにいれるのをわすれないようにしてくれ。#r@5「融合」@7と「融合素材モンスター」がそろったら、「融合召喚」ができる。#rまずは@5「融合」@7を発動する。"
+   "en": "Next, select the \"Fusion Monster\" from your Fusion Deck that you wish to \"Fusion Summon.\"",
+   "jp": "次に「融合召喚」する「融合モンスター」を融合デッキからえらぶ。"
   },
   {
-   "asciz": "Next, select the \\\"Fusion Monster\\\" from your Fusion Deck that you wish to \\\"Fusion Summon.\\\"",
-   "glyphs_jp": "次に「融合召喚」する「融合モンスター」を融合デッキからえらぶ。"
+   "en": "Select the \"Fusion Monster,\" and then select the \"Fusion Monster's\" \"Fusion-Material Monsters.\" #r When selecting \"Fusion-Material Monsters,\" a list appears. Select them from the list. #r After you finish selecting, choose OK from the menu, and you're done! #r When you have multiple copies of the same monster in your hand and on the field, #r you should be careful selecting which monster will be Fusion-Material.",
+   "jp": "「融合モンスター」をえらび、その「融合モンスター」の「融合素材モンスター」をえらぶんだ。#r「融合素材モンスター」をえらぶときにはリストがでるから、その中からえらんでくれ。#rえらび終わったらメニューから決定をえらべば終わりだ。#r同じモンスターがたくさんあるときや、手札と場にある時などは、#rどれを融合素材にするか注意したほうがいいな。"
   },
   {
-   "asciz": "Select the \\\"Fusion Monster,\\\" and then select the \\\"Fusion Monster's\\\" \\\"Fusion-Material Monsters.\\\" #r When selecting \\\"Fusion-Material Monsters,\\\" a list appears. Select them from the list. #r After you finish selecting, choose OK from the menu, and you're done! #r When you have multiple copies of the same monster in your hand and on the field, #r you should be careful selecting which monster will be Fusion-Material.",
-   "glyphs_jp": "「融合モンスター」をえらび、その「融合モンスター」の「融合素材モンスター」をえらぶんだ。#r「融合素材モンスター」をえらぶときにはリストがでるから、その中からえらんでくれ。#rえらび終わったらメニューから決定をえらべば終わりだ。#r同じモンスターがたくさんあるときや、手札と場にある時などは、#rどれを融合素材にするか注意したほうがいいな。"
+   "en": "Send the Fusion-Material Monsters to the Graveyard in order to Special Summon the Fusion Monster to the field. #r \"Fusion Monsters\" must be in \"face-up Attack Position\" or \"face-up Defense Position.\" #r Select Attack Position or Defense Position and place it on the field.",
+   "jp": "えらんだ融合素材を墓地に送ったら、融合モンスターを場に特殊召喚するぞ。#r「融合モンスター」はかならず「表側攻撃表示」か「表側守備表示」でなければならない。#r攻撃表示か守備表示、どちらかをえらんで場に置いてくれ。"
   },
   {
-   "asciz": "Send the Fusion-Material Monsters to the Graveyard in order to Special Summon the Fusion Monster to the field. #r \\\"Fusion Monsters\\\" must be in \\\"face-up Attack Position\\\" or \\\"face-up Defense Position.\\\" #r Select Attack Position or Defense Position and place it on the field.",
-   "glyphs_jp": "えらんだ融合素材を墓地に送ったら、融合モンスターを場に特殊召喚するぞ。#r「融合モンスター」はかならず「表側攻撃表示」か「表側守備表示」でなければならない。#r攻撃表示か守備表示、どちらかをえらんで場に置いてくれ。"
+   "en": "This is how you use @5\"Polymerization\"@7 to \"Fusion Summon.\" #r Since \"Fusion Monsters\" require @5\"Polymerization\"@7 and \"Fusion-Material,\" it may seem like a high cost. However, these monsters are very powerful. #r Use them wisely to win your Duel.",
+   "jp": "これで、@5「融合」@7を使った「融合召喚」は終わりだ。#r「融合モンスター」は@5「融合」@7と「融合素材」がいるが、強力なモンスターが多い。#rうまく使ってデュエルの勝ちをめざしてくれ。"
   },
   {
-   "asciz": "This is how you use @5\\\"Polymerization\\\"@7 to \\\"Fusion Summon.\\\" #r Since \\\"Fusion Monsters\\\" require @5\\\"Polymerization\\\"@7 and \\\"Fusion-Material,\\\" it may seem like a high cost. However, these monsters are very powerful. #r Use them wisely to win your Duel.",
-   "glyphs_jp": "これで、@5「融合」@7を使った「融合召喚」は終わりだ。#r「融合モンスター」は@5「融合」@7と「融合素材」がいるが、強力なモンスターが多い。#rうまく使ってデュエルの勝ちをめざしてくれ。"
+   "en": "Next is \"Ritual Summon.\" This is how you Special Summon \"Ritual Monsters.\" #r You cannot summon \"Ritual Monsters\" directly from your hand. #r You must use \"Ritual Spell Cards\" to \"Ritual Summon.\" #r To Ritual Summon, you must have the following cards: #r First is a \"Ritual Monster.\"",
+   "jp": "「儀式召喚」についてだな。これは「儀式モンスター」を特殊召喚するやり方だ。#r「儀式モンスター」は手札からすぐには召喚できないモンスターで、#r「儀式魔法」を使って「儀式召喚」を行わなければならない。#r儀式召喚には次のカードがなければならない。#rまずは「儀式モンスター」。"
   },
   {
-   "asciz": "Next is \\\"Ritual Summon.\\\" This is how you Special Summon \\\"Ritual Monsters.\\\" #r You cannot summon \\\"Ritual Monsters\\\" directly from your hand. #r You must use \\\"Ritual Spell Cards\\\" to \\\"Ritual Summon.\\\" #r To Ritual Summon, you must have the following cards: #r First is a \\\"Ritual Monster.\\\"",
-   "glyphs_jp": "「儀式召喚」についてだな。これは「儀式モンスター」を特殊召喚するやり方だ。#r「儀式モンスター」は手札からすぐには召喚できないモンスターで、#r「儀式魔法」を使って「儀式召喚」を行わなければならない。#r儀式召喚には次のカードがなければならない。#rまずは「儀式モンスター」。"
+   "en": "If you don't have this in your hand, you can't even start. #r Next, you must have the appropriate \"Ritual Spell Card\" for your \"Ritual Monster.\" #r For example, you need @5\"Black Luster Ritual\"@7 for @5\"Black Luster Soldier\"@7.",
+   "jp": "これが手札にないと話にならないな。#r次に「儀式モンスター」ごとに決められた「儀式魔法」だ。#rたとえば@5「カオス・ソルジャー」@7なら@5「カオスの儀式」@7だな。"
   },
   {
-   "asciz": "If you don't have this in your hand, you can't even start. #r Next, you must have the appropriate \\\"Ritual Spell Card\\\" for your \\\"Ritual Monster.\\\" #r For example, you need @5\\\"Black Luster Ritual\\\"@7 for @5\\\"Black Luster Soldier\\\"@7.",
-   "glyphs_jp": "これが手札にないと話にならないな。#r次に「儀式モンスター」ごとに決められた「儀式魔法」だ。#rたとえば@5「カオス・ソルジャー」@7なら@5「カオスの儀式」@7だな。"
+   "en": "You can have this in your hand or on the field. #r Finally, you need monster(s) to \"offer.\" These can also be in your hand and/or on the field.",
+   "jp": "これは手札にあっても、場にふせてあるものでもだいじょうぶだ。#rあとは「生け贄」にするモンスター。これも手札と場、どちらでもだいじょうぶだ。"
   },
   {
-   "asciz": "You can have this in your hand or on the field. #r Finally, you need monster(s) to \\\"offer.\\\" These can also be in your hand and/or on the field.",
-   "glyphs_jp": "これは手札にあっても、場にふせてあるものでもだいじょうぶだ。#rあとは「生け贄」にするモンスター。これも手札と場、どちらでもだいじょうぶだ。"
+   "en": "You must \"offer\" monsters whose total number of ★ #r equals or exceeds the number of ★ of the \"Ritual Monster.\" #r For example, @5\"Black Luster Soldier\"@7 has 8 ★.",
+   "jp": "この「生け贄」にするモンスターの★の数の合計が、#r「儀式モンスター」の★の数が同じかそれより多くならなければならない。#rたとえば@5「カオス・ソルジャー」@7は★が８つだ。"
   },
   {
-   "sjis": "You must \\\"offer\\\" monsters whose total number of ★ #r equals or exceeds the number of ★ of the \\\"Ritual Monster.\\\" #r For example, @5\\\"Black Luster Soldier\\\"@7 has 8 ★.",
-   "glyphs_jp": "この「生け贄」にするモンスターの★の数の合計が、#r「儀式モンスター」の★の数が同じかそれより多くならなければならない。#rたとえば@5「カオス・ソルジャー」@7は★が８つだ。"
+   "en": "Therefore, you can \"offer\" 2 monsters with 4 ★.",
+   "jp": "だから、「生け贄」は★４つのモンスター２体。"
   },
   {
-   "sjis": "Therefore, you can \\\"offer\\\" 2 monsters with 4 ★.",
-   "glyphs_jp": "だから、「生け贄」は★４つのモンスター２体。"
+   "en": "Or you can offer 1 monster with 4 ★, 1 monster with 3 ★ and 1 monster with 1 ★.",
+   "jp": "または、★４つを１体、★３を１体、★１つを１体…などでもいい。"
   },
   {
-   "sjis": "Or you can offer 1 monster with 4 ★, 1 monster with 3 ★ and 1 monster with 1 ★.",
-   "glyphs_jp": "または、★４つを１体、★３を１体、★１つを１体…などでもいい。"
+   "en": "The total number of ★ of the \"offered\" monsters can exceed the number of ★ of the Ritual Monster. #r Offering 1 monster with 4 ★, 1 monster with 3 ★ and 1 monster with 2 ★ is OK. #r One warning: #r You cannot \"offer\" unnecessary monsters. #r You cannot \"offer\" 1 monster with 5 ★, 1 monster with 4 ★ and 1 monster with 3 ★ #r because 1 monster with 5 ★ and 1 monster with 3 ★ already accounts for 8 ★. #r However, you are allowed to offer 1 monster with 5 ★ and 1 monster with 4 ★ for a total of 9 ★. #r This may be a little difficult to understand, so you may want to study this again.",
+   "jp": "もちろん、「生け贄」の★の合計が、「儀式モンスター」の★の数より多くてもいい。#r★４つを１体、★３つを１体、★２つを１体…などでもだいじょうぶなんだが、#r注意しなくてはならないことがある。#rそれは、「生け贄」の中にいらないモンスターが入っていてはいけないということだ。#r★５つを１体、★４つを１体、★３つを１体…と「生け贄」にすることはできない。#r今の場合では★５つを１体、★３つを１体で★８つ分になってしまうからな。#rしかし、★５つを１体、★４つを１体で★９つ分というのはだいじょうぶだ。#rこのあたりは少しむずかしいな。"
   },
   {
-   "sjis": "The total number of ★ of the \\\"offered\\\" monsters can exceed the number of ★ of the Ritual Monster. #r Offering 1 monster with 4 ★, 1 monster with 3 ★ and 1 monster with 2 ★ is OK. #r One warning: #r You cannot \\\"offer\\\" unnecessary monsters. #r You cannot \\\"offer\\\" 1 monster with 5 ★, 1 monster with 4 ★ and 1 monster with 3 ★ #r because 1 monster with 5 ★ and 1 monster with 3 ★ already accounts for 8 ★. #r However, you are allowed to offer 1 monster with 5 ★ and 1 monster with 4 ★ for a total of 9 ★. #r This may be a little difficult to understand, so you may want to study this again.",
-   "glyphs_jp": "もちろん、「生け贄」の★の合計が、「儀式モンスター」の★の数より多くてもいい。#r★４つを１体、★３つを１体、★２つを１体…などでもだいじょうぶなんだが、#r注意しなくてはならないことがある。#rそれは、「生け贄」の中にいらないモンスターが入っていてはいけないということだ。#r★５つを１体、★４つを１体、★３つを１体…と「生け贄」にすることはできない。#r今の場合では★５つを１体、★３つを１体で★８つ分になってしまうからな。#rしかし、★５つを１体、★４つを１体で★９つ分というのはだいじょうぶだ。#rこのあたりは少しむずかしいな。"
+   "en": "It's very difficult to summon \"Ritual Monsters,\" but their ATK/DEF are very high. #r Use them wisely to win your Duel.",
+   "jp": "「儀式モンスター」を召喚するのはとてもたいへんだが、攻撃力・守備力は高いモンスターが多い。#rうまく使ってデュエルの勝ちをめざしてくれ。"
   },
   {
-   "asciz": "It's very difficult to summon \\\"Ritual Monsters,\\\" but their ATK/DEF are very high. #r Use them wisely to win your Duel.",
-   "glyphs_jp": "「儀式モンスター」を召喚するのはとてもたいへんだが、攻撃力・守備力は高いモンスターが多い。#rうまく使ってデュエルの勝ちをめざしてくれ。"
+   "en": "There are many ways to Special Summon monsters from the Graveyard. You will usually use the effects of Spells/Traps. #r A couple examples are @5\"Monster Reborn\"@7 and @5\"Call of the Haunted\"@7.",
+   "jp": "墓地からモンスターを特殊召喚するやり方は多いが、だいたいが魔法・罠の効果によるものだ。#r@5「死者蘇生」@7や@5「リビングデッドの呼び声」@7などがそうだな。"
   },
   {
-   "asciz": "There are many ways to Special Summon monsters from the Graveyard. You will usually use the effects of Spells/Traps. #r A couple examples are @5\\\"Monster Reborn\\\"@7 and @5\\\"Call of the Haunted\\\"@7.",
-   "glyphs_jp": "墓地からモンスターを特殊召喚するやり方は多いが、だいたいが魔法・罠の効果によるものだ。#r@5「死者蘇生」@7や@5「リビングデッドの呼び声」@7などがそうだな。"
+   "en": "Let's use @5\"Monster Reborn\"@7 as an example. #r First, check to see if you have an open space in your Monster Card Zone. #r If there is no open space in your Monster Card Zone, you can't summon a monster.",
+   "jp": "ここでは@5「死者蘇生」@7を使った場合について教えよう。#rまずは自分のモンスターゾーンに空きがあるかどうかチェックする。#rモンスターゾーンに空きがなければモンスターは召喚できないからな。"
   },
   {
-   "asciz": "Let's use @5\\\"Monster Reborn\\\"@7 as an example. #r First, check to see if you have an open space in your Monster Card Zone. #r If there is no open space in your Monster Card Zone, you can't summon a monster.",
-   "glyphs_jp": "ここでは@5「死者蘇生」@7を使った場合について教えよう。#rまずは自分のモンスターゾーンに空きがあるかどうかチェックする。#rモンスターゾーンに空きがなければモンスターは召喚できないからな。"
+   "en": "Next, check the Graveyard to see if there is a monster you can Special Summon.",
+   "jp": "次に、墓地から特殊召喚できるモンスターがいるかどうかチェックする。"
   },
   {
-   "asciz": "Next, check the Graveyard to see if there is a monster you can Special Summon.",
-   "glyphs_jp": "次に、墓地から特殊召喚できるモンスターがいるかどうかチェックする。"
+   "en": "You may not be able to Special Summon all the monsters that are in your Graveyard. #r A monster that can only be Special Summoned to the field, #r such as a Fusion Monster or a Ritual Monster, must be Special Summoned once in the normal manner #r before it is sent to the Graveyard. If not, it cannot be Special Summoned from the Graveyard. #r A Fusion Monster must be Fusion Summoned with the appropriate Fusion-Material Monsters before it is sent to the Graveyard. #r A Ritual Monster must be properly Ritual Summoned before it is sent to the Graveyard. #r If not, it cannot be Special Summoned from the Graveyard. #r For example, a Ritual Monster that is discarded to the Graveyard from your hand cannot be Special Summoned. #r Once you find the monster you wish to Special Summon from your Graveyard, activate @5\"Monster Reborn\"@7.",
+   "jp": "墓地からの特殊召喚では、全部のモンスターが特殊召喚できるというわけじゃない。#r場に出すときに、特殊召喚でなければ出せないモンスター…#r融合モンスター、儀式モンスターなどだが、それらは１度正しいやり方で特殊召喚されたあとに、#r墓地に送られていなければ、墓地から特殊召喚はできない。#r融合モンスターなら、正しい融合素材を使って融合召喚されたあとに墓地に送られていること。#r儀式モンスターなら、正しく儀式召喚されたあとに墓地に送られていること。#rそうでなければ、墓地からの特殊召喚はできない。#r手札から墓地にすてた儀式モンスターなどは墓地から特殊召喚できないから注意してくれ。#rさて、墓地に特殊召喚できるモンスターが見つかったら、@5「死者蘇生」@7を発動だ。"
   },
   {
-   "asciz": "You may not be able to Special Summon all the monsters that are in your Graveyard. #r A monster that can only be Special Summoned to the field, #r such as a Fusion Monster or a Ritual Monster, must be Special Summoned once in the normal manner #r before it is sent to the Graveyard. If not, it cannot be Special Summoned from the Graveyard. #r A Fusion Monster must be Fusion Summoned with the appropriate Fusion-Material Monsters before it is sent to the Graveyard. #r A Ritual Monster must be properly Ritual Summoned before it is sent to the Graveyard. #r If not, it cannot be Special Summoned from the Graveyard. #r For example, a Ritual Monster that is discarded to the Graveyard from your hand cannot be Special Summoned. #r Once you find the monster you wish to Special Summon from your Graveyard, activate @5\\\"Monster Reborn\\\"@7.",
-   "glyphs_jp": "墓地からの特殊召喚では、全部のモンスターが特殊召喚できるというわけじゃない。#r場に出すときに、特殊召喚でなければ出せないモンスター…#r融合モンスター、儀式モンスターなどだが、それらは１度正しいやり方で特殊召喚されたあとに、#r墓地に送られていなければ、墓地から特殊召喚はできない。#r融合モンスターなら、正しい融合素材を使って融合召喚されたあとに墓地に送られていること。#r儀式モンスターなら、正しく儀式召喚されたあとに墓地に送られていること。#rそうでなければ、墓地からの特殊召喚はできない。#r手札から墓地にすてた儀式モンスターなどは墓地から特殊召喚できないから注意してくれ。#rさて、墓地に特殊召喚できるモンスターが見つかったら、@5「死者蘇生」@7を発動だ。"
+   "en": "After you activate @5\"Monster Reborn\"@7, select the monster you want to Special Summon from the list.",
+   "jp": "@5「死者蘇生」@7を発動したら、リストから特殊召喚したいモンスターをえらぶんだ。"
   },
   {
-   "asciz": "After you activate @5\\\"Monster Reborn\\\"@7, select the monster you want to Special Summon from the list.",
-   "glyphs_jp": "@5「死者蘇生」@7を発動したら、リストから特殊召喚したいモンスターをえらぶんだ。"
+   "en": "Once you select your monster, choose Attack Position or Defense Position and place it on the field. #r Since it's a Special Summon, it will be placed face-up.",
+   "jp": "モンスターをえらんだら、攻撃表示か守備表示かをえらんで場に出す。#r特殊召喚だから、どちらも表側表示になるぞ。"
   },
   {
-   "asciz": "Once you select your monster, choose Attack Position or Defense Position and place it on the field. #r Since it's a Special Summon, it will be placed face-up.",
-   "glyphs_jp": "モンスターをえらんだら、攻撃表示か守備表示かをえらんで場に出す。#r特殊召喚だから、どちらも表側表示になるぞ。"
+   "en": "That's it for Special Summoning from the Graveyard. #r in this example, we used @5\"Monster Reborn\"@7, but there are other Spells/Traps that require activation costs #r or determine card position when the monster is Special Summoned to the field. #r For specifics, carefully read the card text.",
+   "jp": "これで、墓地からの特殊召喚は終わりだ。#r今回は@5「死者蘇生」@7を使ったが、他の魔法・罠では発動コストがいるものや、#r場に出すときの表示形式が決められているものある。#rそのあたりはカードテキストをよく読んでチェックしてくれ。"
   },
   {
-   "asciz": "That's it for Special Summoning from the Graveyard. #r in this example, we used @5\\\"Monster Reborn\\\"@7, but there are other Spells/Traps that require activation costs #r or determine card position when the monster is Special Summoned to the field. #r For specifics, carefully read the card text.",
-   "glyphs_jp": "これで、墓地からの特殊召喚は終わりだ。#r今回は@5「死者蘇生」@7を使ったが、他の魔法・罠では発動コストがいるものや、#r場に出すときの表示形式が決められているものある。#rそのあたりはカードテキストをよく読んでチェックしてくれ。"
+   "en": "Some card text have \"This monster cannot be Normal Summoned\" written on it. #r Monsters that have specific summoning procedures are \"Special Summon Monsters.\" #r \"Ritual Monsters\" and \"Fusion Monsters\" are \"Special Summon Monsters,\" #r but there are also other \"Special Summon Monsters.\" #r An example is: \"Remove from play ○ Attribute Monster from the Graveyard...\" #r Let's look at the case for @5\"Soul of Purity and Light\"@7.",
+   "jp": "カードテキストに「このモンスターは通常召喚できない」と書いてある場合や、#r召喚するやり方が決められているモンスターを「特殊召喚モンスター」という。#r「儀式モンスター」や「融合モンスター」も「特殊召喚モンスター」だが、#rそれとはちがう「特殊召喚モンスター」もある。#rたとえば「墓地から○属性のモンスターを除外して」というパターン。#rここでは@5「神聖なる魂」@7の場合について見てみよう。"
   },
   {
-   "sjis": "Some card text have \\\"This monster cannot be Normal Summoned\\\" written on it. #r Monsters that have specific summoning procedures are \\\"Special Summon Monsters.\\\" #r \\\"Ritual Monsters\\\" and \\\"Fusion Monsters\\\" are \\\"Special Summon Monsters,\\\" #r but there are also other \\\"Special Summon Monsters.\\\" #r An example is: \\\"Remove from play ○ Attribute Monster from the Graveyard...\\\" #r Let's look at the case for @5\\\"Soul of Purity and Light\\\"@7.",
-   "glyphs_jp": "カードテキストに「このモンスターは通常召喚できない」と書いてある場合や、#r召喚するやり方が決められているモンスターを「特殊召喚モンスター」という。#r「儀式モンスター」や「融合モンスター」も「特殊召喚モンスター」だが、#rそれとはちがう「特殊召喚モンスター」もある。#rたとえば「墓地から○属性のモンスターを除外して」というパターン。#rここでは@5「神聖なる魂」@7の場合について見てみよう。"
+   "en": "The card text for @5\"Soul of Purity and Light\"@7 reads: #r \"Remove 2 Light Attribute Monsters from your Graveyard to Special Summon.\" #r Check to see if you have 2 Light Attribute Monsters in your Graveyard.",
+   "jp": "@5「神聖なる魂」@7のカードテキストには、#r「自分の墓地の光属性モンスター２体をゲームから除外して特殊召喚する」と書かれている。#rそこで、自分の墓地に光属性モンスターが２体あるかチェックする。"
   },
   {
-   "asciz": "The card text for @5\\\"Soul of Purity and Light\\\"@7 reads: #r \\\"Remove 2 Light Attribute Monsters from your Graveyard to Special Summon.\\\" #r Check to see if you have 2 Light Attribute Monsters in your Graveyard.",
-   "glyphs_jp": "@5「神聖なる魂」@7のカードテキストには、#r「自分の墓地の光属性モンスター２体をゲームから除外して特殊召喚する」と書かれている。#rそこで、自分の墓地に光属性モンスターが２体あるかチェックする。"
+   "en": "If you do, you can Special Summon @5\"Soul of Purity and Light\"@7. #r When you point to @5\"Soul of Purity and Light\"@7 in your hand and press the A Button, the \"Special Summon\" command appears. #r Select it. #n After you select, the list of cards to remove from the Graveyard appears. #r Select 2 from the list. #r After you do, the selected cards are placed in the \"Cards Removed from Play\" area.",
+   "jp": "もしあるのならば@5「神聖なる魂」@7は特殊召喚することができることになる。#r手札の@5「神聖なる魂」@7をさしてＡボタンをおすと、「特殊召喚」というコマンドが出る。#rそれをえらぶんだ。#n決定すると、墓地から除外するカードのリストが出るから、#rその中から２体えらぶんだ。#r２体えらんで決定すると、えらんだカードが除外カード置き場に送られる。"
   },
   {
-   "asciz": "If you do, you can Special Summon @5\\\"Soul of Purity and Light\\\"@7. #r When you point to @5\\\"Soul of Purity and Light\\\"@7 in your hand and press the A Button, the \\\"Special Summon\\\" command appears. #r Select it. #n After you select, the list of cards to remove from the Graveyard appears. #r Select 2 from the list. #r After you do, the selected cards are placed in the \\\"Cards Removed from Play\\\" area.",
-   "glyphs_jp": "もしあるのならば@5「神聖なる魂」@7は特殊召喚することができることになる。#r手札の@5「神聖なる魂」@7をさしてＡボタンをおすと、「特殊召喚」というコマンドが出る。#rそれをえらぶんだ。#n決定すると、墓地から除外するカードのリストが出るから、#rその中から２体えらぶんだ。#r２体えらんで決定すると、えらんだカードが除外カード置き場に送られる。"
+   "en": "Similar to Fusion Summon and Ritual Summon, after selecting Attack Position or Defense Position, #r @5\"Soul of Purity and Light\"@7 is Special Summoned to the field.",
+   "jp": "融合召喚や儀式召喚と同じように、攻撃表示が守備表示をえらんだら、#r@5「神聖なる魂」@7は場に特殊召喚される。"
   },
   {
-   "asciz": "Similar to Fusion Summon and Ritual Summon, after selecting Attack Position or Defense Position, #r @5\\\"Soul of Purity and Light\\\"@7 is Special Summoned to the field.",
-   "glyphs_jp": "融合召喚や儀式召喚と同じように、攻撃表示が守備表示をえらんだら、#r@5「神聖なる魂」@7は場に特殊召喚される。"
+   "en": "There are other \"Special Summon Monsters,\" and the \"Special Summon\" methods are each different. #r Carefully read the card text.",
+   "jp": "このほかにも多くの「特殊召喚モンスター」があり、「特殊召喚」のやり方もそれぞれちがう。#rカードテキストをよく読んでチェックしてくれ。"
   },
   {
-   "asciz": "There are other \\\"Special Summon Monsters,\\\" and the \\\"Special Summon\\\" methods are each different. #r Carefully read the card text.",
-   "glyphs_jp": "このほかにも多くの「特殊召喚モンスター」があり、「特殊召喚」のやり方もそれぞれちがう。#rカードテキストをよく読んでチェックしてくれ。"
+   "en": "I previously mentioned \"Fusion Summons\" using the Spell Card @5\"Polymerization\"@7. #r However, there are other ways to \"Fusion Summon.\" #r One of the ways is to use the Field Spell Card @5\"Fusion Gate\"@7.",
+   "jp": "魔法カード@5「融合」@7を使った「融合召喚」については前に話したな。#rだが、「融合召喚」をするにはちがうやり方もある。#rその１つがフィールド魔法@5「フュージョン・ゲート」@7を使ったやり方だ。"
   },
   {
-   "asciz": "I previously mentioned \\\"Fusion Summons\\\" using the Spell Card @5\\\"Polymerization\\\"@7. #r However, there are other ways to \\\"Fusion Summon.\\\" #r One of the ways is to use the Field Spell Card @5\\\"Fusion Gate\\\"@7.",
-   "glyphs_jp": "魔法カード@5「融合」@7を使った「融合召喚」については前に話したな。#rだが、「融合召喚」をするにはちがうやり方もある。#rその１つがフィールド魔法@5「フュージョン・ゲート」@7を使ったやり方だ。"
+   "en": "When @5\"Fusion Gate\"@7 is active, #r if you have the appropriate \"Fusion-Material Monsters,\" #r you can \"Fusion Summon\" without the Spell Card @5\"Polymerization\"@7. #r If you have the \"Fusion-Material Monsters,\" press the A Button while on the Fusion Deck. #r When you do, the \"Fusion\" command appears.",
+   "jp": "@5「フュージョン・ゲート」@7が発動しているときは、#r「融合素材モンスター」がそろってさえいれば、@5「融合」@7魔法カードがない場合でも、#r「融合召喚」を行うことができる。#r「融合素材モンスター」がそろっているときに、融合デッキの上でＡボタンをおすんだ。#rすると、「融合」というコマンドが出る。"
   },
   {
-   "asciz": "When @5\\\"Fusion Gate\\\"@7 is active, #r if you have the appropriate \\\"Fusion-Material Monsters,\\\" #r you can \\\"Fusion Summon\\\" without the Spell Card @5\\\"Polymerization\\\"@7. #r If you have the \\\"Fusion-Material Monsters,\\\" press the A Button while on the Fusion Deck. #r When you do, the \\\"Fusion\\\" command appears.",
-   "glyphs_jp": "@5「フュージョン・ゲート」@7が発動しているときは、#r「融合素材モンスター」がそろってさえいれば、@5「融合」@7魔法カードがない場合でも、#r「融合召喚」を行うことができる。#r「融合素材モンスター」がそろっているときに、融合デッキの上でＡボタンをおすんだ。#rすると、「融合」というコマンドが出る。"
+   "en": "After that, the rest is the same as when activating @5\"Polymerization\"@7. #r Select your \"Fusion Monster\" and the designated \"Fusion-Material Monsters.\"",
+   "jp": "それをえらんだら、あとは@5「融合」@7を発動したときと同じだ。#r「融合モンスター」をえらび、それに決められた「融合素材モンスター」をえらぶ。"
   },
   {
-   "asciz": "After that, the rest is the same as when activating @5\\\"Polymerization\\\"@7. #r Select your \\\"Fusion Monster\\\" and the designated \\\"Fusion-Material Monsters.\\\"",
-   "glyphs_jp": "それをえらんだら、あとは@5「融合」@7を発動したときと同じだ。#r「融合モンスター」をえらび、それに決められた「融合素材モンスター」をえらぶ。"
+   "en": "The difference than using the Spell Card @5\"Polymerization\"@7 is that you do not place the selected \"Fusion-Material Monsters\" in the Graveyard. #r You remove them from play.",
+   "jp": "@5「融合」@7魔法カードとちがうのは、えらんだ「融合素材モンスター」は墓地に送らず、#r除外カード置き場に送るんだ。"
   },
   {
-   "asciz": "The difference than using the Spell Card @5\\\"Polymerization\\\"@7 is that you do not place the selected \\\"Fusion-Material Monsters\\\" in the Graveyard. #r You remove them from play.",
-   "glyphs_jp": "@5「融合」@7魔法カードとちがうのは、えらんだ「融合素材モンスター」は墓地に送らず、#r除外カード置き場に送るんだ。"
+   "en": "After removing the \"Fusion-Material Monsters\" from play, select Attack Position or Defense Position and place it on the field.",
+   "jp": "「融合素材モンスター」を除外したら、あとは攻撃表示・守備表示をえらんで場に出すだけだ。"
   },
   {
-   "asciz": "After removing the \\\"Fusion-Material Monsters\\\" from play, select Attack Position or Defense Position and place it on the field.",
-   "glyphs_jp": "「融合素材モンスター」を除外したら、あとは攻撃表示・守備表示をえらんで場に出すだけだ。"
+   "en": "@5\"Fusion Gate\"@7 is a Field Spell, #r so after you activate the card, you can use its effect as many times as you want. #r The \"Fusion-Material Monsters\" are removed from play, but since you don't have to use the Spell Card @5\"Polymerization\"@7, #r it may be easier to \"Fusion Summon.\"",
+   "jp": "@5「フュージョン・ゲート」@7はフィールド魔法だから、#r１度発動したらあとは何度でも効果を使うことができる。#r「融合素材モンスター」が除外されてしまうが、@5「融合」@7魔法カードを使わない分、#r「融合召喚」がやりやすいかもしれないな。"
   },
   {
-   "asciz": "@5\\\"Fusion Gate\\\"@7 is a Field Spell, #r so after you activate the card, you can use its effect as many times as you want. #r The \\\"Fusion-Material Monsters\\\" are removed from play, but since you don't have to use the Spell Card @5\\\"Polymerization\\\"@7, #r it may be easier to \\\"Fusion Summon.\\\"",
-   "glyphs_jp": "@5「フュージョン・ゲート」@7はフィールド魔法だから、#r１度発動したらあとは何度でも効果を使うことができる。#r「融合素材モンスター」が除外されてしまうが、@5「融合」@7魔法カードを使わない分、#r「融合召喚」がやりやすいかもしれないな。"
+   "en": "There is a special monster among \"Fusion Monsters\": #r @5\"XYZ-Dragon Cannon\"@7. This monster is a \"Fusion Monster,\" #r but you cannot \"Fusion Summon\" it. #r To Special Summon this monster, you need @5\"X-Head Cannon\"@7,",
+   "jp": "「融合モンスター」の中でも特殊なモンスターの１つに、#r@5「ＸＹＺ−ドラゴン・キャノン」@7がある。このモンスターは「融合モンスター」なんだが、#r「融合召喚」することができないんだ。#rこのモンスターは自分フィールド上にある@5「Ｘ−ヘッド・キャノン」@7、"
   },
   {
-   "asciz": "There is a special monster among \\\"Fusion Monsters\\\": #r @5\\\"XYZ-Dragon Cannon\\\"@7. This monster is a \\\"Fusion Monster,\\\" #r but you cannot \\\"Fusion Summon\\\" it. #r To Special Summon this monster, you need @5\\\"X-Head Cannon\\\"@7,",
-   "glyphs_jp": "「融合モンスター」の中でも特殊なモンスターの１つに、#r@5「ＸＹＺ−ドラゴン・キャノン」@7がある。このモンスターは「融合モンスター」なんだが、#r「融合召喚」することができないんだ。#rこのモンスターは自分フィールド上にある@5「Ｘ−ヘッド・キャノン」@7、"
+   "en": "@5\"Y-Dragon Head\"@7,",
+   "jp": "@5「Ｙ−ドラゴン・ヘッド」@7、"
   },
   {
-   "asciz": "@5\\\"Y-Dragon Head\\\"@7,",
-   "glyphs_jp": "@5「Ｙ−ドラゴン・ヘッド」@7、"
+   "en": "and @5\"Z-Metal Tank\"@7 on your field.",
+   "jp": "@5「Ｚ−メタル・キャタピラー」@7、"
   },
   {
-   "asciz": "and @5\\\"Z-Metal Tank\\\"@7 on your field.",
-   "glyphs_jp": "@5「Ｚ−メタル・キャタピラー」@7、"
+   "en": "Remove these 3 monsters from play to Special Summon. #r When the 3 monsters are on your field, press the A Button while on the Fusion Deck. #r The \"Special Summon\" command appears.",
+   "jp": "この３体のモンスターを除外することで特殊召喚することができる。#r３体が自分フィールド上にそろっているときに融合デッキの上でＡボタンをおすと、#r「特殊召喚」というコマンドがでる。"
   },
   {
-   "asciz": "Remove these 3 monsters from play to Special Summon. #r When the 3 monsters are on your field, press the A Button while on the Fusion Deck. #r The \\\"Special Summon\\\" command appears.",
-   "glyphs_jp": "この３体のモンスターを除外することで特殊召喚することができる。#r３体が自分フィールド上にそろっているときに融合デッキの上でＡボタンをおすと、#r「特殊召喚」というコマンドがでる。"
+   "en": "After selecting, proceed as if it's a regular Fusion Summon. #r Instead of \"Fusion-Material Monsters,\" #r select @5\"X-Head Cannon\"@7, @5\"Y-Dragon Head\"@7 #r and @5\"Z-Metal Tank\"@7.",
+   "jp": "それをえらんだら、融合召喚の時と同じようにすすめていくだけでいい。#rちがうのは「融合素材モンスター」のかわりに、#r@5「Ｘ−ヘッド・キャノン」@7、@5「Ｙ−ドラゴン・ヘッド」@7、#r@5「Ｚ−メタル・キャタピラー」@7をえらぶだけだ。"
   },
   {
-   "asciz": "After selecting, proceed as if it's a regular Fusion Summon. #r Instead of \\\"Fusion-Material Monsters,\\\" #r select @5\\\"X-Head Cannon\\\"@7, @5\\\"Y-Dragon Head\\\"@7 #r and @5\\\"Z-Metal Tank\\\"@7.",
-   "glyphs_jp": "それをえらんだら、融合召喚の時と同じようにすすめていくだけでいい。#rちがうのは「融合素材モンスター」のかわりに、#r@5「Ｘ−ヘッド・キャノン」@7、@5「Ｙ−ドラゴン・ヘッド」@7、#r@5「Ｚ−メタル・キャタピラー」@7をえらぶだけだ。"
+   "en": "After removing the 3 selected monsters from play, choose Attack Position or Defense Position and place it on the field.",
+   "jp": "えらんだ３体を除外したら、攻撃表示・守備表示をえらんで場に出す。"
   },
   {
-   "asciz": "After removing the 3 selected monsters from play, choose Attack Position or Defense Position and place it on the field.",
-   "glyphs_jp": "えらんだ３体を除外したら、攻撃表示・守備表示をえらんで場に出す。"
+   "en": "That's it for Special Summoning @5\"XYZ-Dragon Cannon\"@7. #r It's a \"Fusion Monster,\" but you cannot \"Fusion Summon\" it. Be careful when playing it.",
+   "jp": "これで@5「ＸＹＺ−ドラゴン・キャノン」@7の特殊召喚は終わりだ。#r「融合モンスター」だが「融合召喚」はできない。使い方には注意しないといけないな。"
   },
   {
-   "asciz": "That's it for Special Summoning @5\\\"XYZ-Dragon Cannon\\\"@7. #r It's a \\\"Fusion Monster,\\\" but you cannot \\\"Fusion Summon\\\" it. Be careful when playing it.",
-   "glyphs_jp": "これで@5「ＸＹＺ−ドラゴン・キャノン」@7の特殊召喚は終わりだ。#r「融合モンスター」だが「融合召喚」はできない。使い方には注意しないといけないな。"
+   "en": "There are some card effects that may be difficult to understand. #r First is the case when you chain @5\"Mystical Space Typhoon\"@7 to the activation of @5\"Raigeki\"@7.",
+   "jp": "カードの効果でちょっとわかりにくいものについて教えるわね。#rまずは@5「サンダー・ボルト」@7の発動に@5「サイクロン」@7をチェーン発動した場合よ。"
   },
   {
-   "asciz": "There are some card effects that may be difficult to understand. #r First is the case when you chain @5\\\"Mystical Space Typhoon\\\"@7 to the activation of @5\\\"Raigeki\\\"@7.",
-   "glyphs_jp": "カードの効果でちょっとわかりにくいものについて教えるわね。#rまずは@5「サンダー・ボルト」@7の発動に@5「サイクロン」@7をチェーン発動した場合よ。"
+   "en": "Apply the effects in chain activation order. #r First is @5\"Mystical Space Typhoon\"@7.",
+   "jp": "チェーン発動の順番に効果を適用していくわ。#rまず@5「サイクロン」@7ね。"
   },
   {
-   "asciz": "Apply the effects in chain activation order. #r First is @5\\\"Mystical Space Typhoon\\\"@7.",
-   "glyphs_jp": "チェーン発動の順番に効果を適用していくわ。#rまず@5「サイクロン」@7ね。"
+   "en": "@5\"Raigeki\"@7 is destroyed due to the effect of @5\"Mystical Space Typhoon\"@7. #r However, the chain remains.",
+   "jp": "@5「サイクロン」@7の効果で@5「サンダー・ボルト」@7が破壊されたわね。#rでもチェーンはまだ残っているわ。"
   },
   {
-   "asciz": "@5\\\"Raigeki\\\"@7 is destroyed due to the effect of @5\\\"Mystical Space Typhoon\\\"@7. #r However, the chain remains.",
-   "glyphs_jp": "@5「サイクロン」@7の効果で@5「サンダー・ボルト」@7が破壊されたわね。#rでもチェーンはまだ残っているわ。"
+   "en": "@5\"Raigeki\"@7 is destroyed, but the effect still activates. #n Is this strange? #r The effect of @5\"Mystical Space Typhoon\"@7 is only \"Destroy one Spell or Trap Card.\" #r It cannot destroy an effect that already activated. Be careful.",
+   "jp": "@5「サンダー・ボルト」@7は破壊されているけれど、効果は発動するわ。#nふしぎかしら？#rでも、@5「サイクロン」@7の効果はあくまで「魔法または罠を１枚破壊する」だけ。#rすでに発動してしまった効果までは破壊できないのよ。気をつけてね。"
   },
   {
-   "asciz": "@5\\\"Raigeki\\\"@7 is destroyed, but the effect still activates. #n Is this strange? #r The effect of @5\\\"Mystical Space Typhoon\\\"@7 is only \\\"Destroy one Spell or Trap Card.\\\" #r It cannot destroy an effect that already activated. Be careful.",
-   "glyphs_jp": "@5「サンダー・ボルト」@7は破壊されているけれど、効果は発動するわ。#nふしぎかしら？#rでも、@5「サイクロン」@7の効果はあくまで「魔法または罠を１枚破壊する」だけ。#rすでに発動してしまった効果までは破壊できないのよ。気をつけてね。"
+   "en": "The next example is when you chain @5\"Mystical Space Typhoon\"@7 to the activation of @5\"Premature Burial\"@7.",
+   "jp": "今度は@5「早すぎた埋葬」@7の発動に@5「サイクロン」@7をチェーンした場合よ。"
   },
   {
-   "asciz": "The next example is when you chain @5\\\"Mystical Space Typhoon\\\"@7 to the activation of @5\\\"Premature Burial\\\"@7.",
-   "glyphs_jp": "今度は@5「早すぎた埋葬」@7の発動に@5「サイクロン」@7をチェーンした場合よ。"
+   "en": "Apply the effects in chain activation order. First is @5\"Mystical Space Typhoon\"@7.",
+   "jp": "チェーン発動の順番に効果を適用していくわ。まず@5「サイクロン」@7ね。"
   },
   {
-   "asciz": "Apply the effects in chain activation order. First is @5\\\"Mystical Space Typhoon\\\"@7.",
-   "glyphs_jp": "チェーン発動の順番に効果を適用していくわ。まず@5「サイクロン」@7ね。"
+   "en": "Due to the effect of @5\"Mystical Space Typhoon\"@7, @5\"Premature Burial\"@7 is destroyed. #r The effect of @5\"Premature Burial\"@7 is applied next. However…",
+   "jp": "@5「サイクロン」@7の効果で@5「早すぎた埋葬」@7が破壊されたわ。#r次は@5「早すぎた埋葬」@7の効果が適用されるのだけど…"
   },
   {
-   "sjis": "Due to the effect of @5\\\"Mystical Space Typhoon\\\"@7, @5\\\"Premature Burial\\\"@7 is destroyed. #r The effect of @5\\\"Premature Burial\\\"@7 is applied next. However…",
-   "glyphs_jp": "@5「サイクロン」@7の効果で@5「早すぎた埋葬」@7が破壊されたわ。#r次は@5「早すぎた埋葬」@7の効果が適用されるのだけど…"
+   "en": "@5\"Premature Burial\"@7 was already destroyed by the effect of @5\"Mystical Space Typhoon\"@7. #r Therefore, the effect of @5\"Premature Burial\"@7 is not applied. #r For an Equip Spell, Field Spell, Continuous Spell or Continuous Trap, #r its effect only stays active when it's on the field. #r Therefore, if it is destroyed in a chain, its effect is not applied. #r This is different than a Normal Spell, Quick-Play Spell or Normal Trap.",
+   "jp": "@5「早すぎた埋葬」@7は@5「サイクロン」@7の効果ですでに破壊されているわ。#rだから@5「早すぎた埋葬」@7の効果は適用されないの。#r装備魔法、フィールド魔法、永続魔法、永続罠の場合、#r場になければ効果を発動しつづけることはできないわ。#rだから、今みたいにチェーンで破壊された場合には、効果は適用されないのよ。#r通常魔法、速攻魔法、通常罠とはちがうから注意してね。"
   },
   {
-   "asciz": "@5\\\"Premature Burial\\\"@7 was already destroyed by the effect of @5\\\"Mystical Space Typhoon\\\"@7. #r Therefore, the effect of @5\\\"Premature Burial\\\"@7 is not applied. #r For an Equip Spell, Field Spell, Continuous Spell or Continuous Trap, #r its effect only stays active when it's on the field. #r Therefore, if it is destroyed in a chain, its effect is not applied. #r This is different than a Normal Spell, Quick-Play Spell or Normal Trap.",
-   "glyphs_jp": "@5「早すぎた埋葬」@7は@5「サイクロン」@7の効果ですでに破壊されているわ。#rだから@5「早すぎた埋葬」@7の効果は適用されないの。#r装備魔法、フィールド魔法、永続魔法、永続罠の場合、#r場になければ効果を発動しつづけることはできないわ。#rだから、今みたいにチェーンで破壊された場合には、効果は適用されないのよ。#r通常魔法、速攻魔法、通常罠とはちがうから注意してね。"
+   "en": "The next example is when you chain 3 @5\"Numinous Healer\"@7 cards.",
+   "jp": "今回は@5「白衣の天使」@7を３枚チェーンで発動したときについて教えるわね。"
   },
   {
-   "asciz": "The next example is when you chain 3 @5\\\"Numinous Healer\\\"@7 cards.",
-   "glyphs_jp": "今回は@5「白衣の天使」@7を３枚チェーンで発動したときについて教えるわね。"
+   "en": "When you receive battle damage, the face-down Trap Card @5\"Numinous Healer\"@7 activates.",
+   "jp": "戦闘ダメージを受けたとき、ふせていた罠カード@5「白衣の天使」@7を発動するわ。"
   },
   {
-   "asciz": "When you receive battle damage, the face-down Trap Card @5\\\"Numinous Healer\\\"@7 activates.",
-   "glyphs_jp": "戦闘ダメージを受けたとき、ふせていた罠カード@5「白衣の天使」@7を発動するわ。"
+   "en": "Next, @5\"Numinous Healer\"@7 chains.",
+   "jp": "さらに@5「白衣の天使」@7をチェーン。"
   },
   {
-   "asciz": "Next, @5\\\"Numinous Healer\\\"@7 chains.",
-   "glyphs_jp": "さらに@5「白衣の天使」@7をチェーン。"
+   "en": "Do you know why it chains at this timing? #r For Traps with specific activation timings, they can chain if they have the same activation timings. #r If the activation timings are not the same, they cannot chain. #r Now we'll chain another @5\"Numinous Healer\"@7!",
+   "jp": "なぜ今のタイミングでチェーンできるかわかるかしら？#rそれは発動するタイミングが決められている罠は、発動タイミングが同じならチェーンできるからよ。#rもし発動タイミングが同じじゃない場合にはチェーンできないけれどね。#rさぁ、もう１枚の@5「白衣の天使」@7もチェーンするわよ！"
   },
   {
-   "asciz": "Do you know why it chains at this timing? #r For Traps with specific activation timings, they can chain if they have the same activation timings. #r If the activation timings are not the same, they cannot chain. #r Now we'll chain another @5\\\"Numinous Healer\\\"@7!",
-   "glyphs_jp": "なぜ今のタイミングでチェーンできるかわかるかしら？#rそれは発動するタイミングが決められている罠は、発動タイミングが同じならチェーンできるからよ。#rもし発動タイミングが同じじゃない場合にはチェーンできないけれどね。#rさぁ、もう１枚の@5「白衣の天使」@7もチェーンするわよ！"
+   "en": "Apply the effects of the 3 @5\"Numinous Healer\"@7 in order.",
+   "jp": "３枚の@5「白衣の天使」@7の効果を順番に適用していくわね。"
   },
   {
-   "asciz": "Apply the effects of the 3 @5\\\"Numinous Healer\\\"@7 in order.",
-   "glyphs_jp": "３枚の@5「白衣の天使」@7の効果を順番に適用していくわね。"
+   "en": "Be careful - Cards in the chain are not sent to the Graveyard until the chain ends. #r Until then, they remain on the field. #r Therefore, the effect \"Gain 500 LP for every @5\"Numinous Healer\"@7 in your Graveyard\" #r does not activate.",
+   "jp": "ここで注意。チェーンに乗っているカードはチェーンが終わるまで墓地には送られず、#r場にのこりつづけるのよ。#rだから「自分の墓地の@5「白衣の天使」@7の枚数分、５００ライフポイント回復する」という#r効果は発動しないわ。"
   },
   {
-   "asciz": "Be careful - Cards in the chain are not sent to the Graveyard until the chain ends. #r Until then, they remain on the field. #r Therefore, the effect \\\"Gain 500 LP for every @5\\\"Numinous Healer\\\"@7 in your Graveyard\\\" #r does not activate.",
-   "glyphs_jp": "ここで注意。チェーンに乗っているカードはチェーンが終わるまで墓地には送られず、#r場にのこりつづけるのよ。#rだから「自分の墓地の@5「白衣の天使」@7の枚数分、５００ライフポイント回復する」という#r効果は発動しないわ。"
+   "en": "The 3 cards were sent to the Graveyard simultaneously when the chain ended. #r Cards in a chain are sent to the Graveyard after the chain ends. #r Please remember that.",
+   "jp": "チェーンが終わって３枚同時に墓地に送られたわね。#rチェーンに乗っているカードはチェーンが終わってから墓地に送られる。#rおぼえておいてね。"
   },
   {
-   "asciz": "The 3 cards were sent to the Graveyard simultaneously when the chain ended. #r Cards in a chain are sent to the Graveyard after the chain ends. #r Please remember that.",
-   "glyphs_jp": "チェーンが終わって３枚同時に墓地に送られたわね。#rチェーンに乗っているカードはチェーンが終わってから墓地に送られる。#rおぼえておいてね。"
+   "en": "You can't win a Duel just by playing powerful cards. #r In order to win a Duel, you have to effectively use Spells, Traps and Effect Monsters. #r It takes time to learn how to use your cards effectively, so I'll teach you some techniques.",
+   "jp": "デュエルはただ強いカードを出すだけでは勝てないわ。#rデュエルに勝つには、魔法や罠、効果モンスターなどをうまく使っていかなければいけないの。#rただ、すぐにはできないと思うから、わたしがカードの上手な使い方を少し教えてあげるわ。"
   },
   {
-   "asciz": "You can't win a Duel just by playing powerful cards. #r In order to win a Duel, you have to effectively use Spells, Traps and Effect Monsters. #r It takes time to learn how to use your cards effectively, so I'll teach you some techniques.",
-   "glyphs_jp": "デュエルはただ強いカードを出すだけでは勝てないわ。#rデュエルに勝つには、魔法や罠、効果モンスターなどをうまく使っていかなければいけないの。#rただ、すぐにはできないと思うから、わたしがカードの上手な使い方を少し教えてあげるわ。"
+   "en": "If you use @5\"Tribute to the Doomed\"@7 and @5\"Call of the Haunted\"@7, #r you can quickly summon a powerful monster and destroy your opponent's monster. #r I'll show you. #r First, activate @5\"Tribute to the Doomed\"@7. Discard @5\"Blue-Eyes White Dragon\"@7 #r and destroy your opponent's monster on the field.",
+   "jp": "@5「死者への手向け」@7と@5「リビングデッドの呼び声」@7を組み合わせれば、#r強力なモンスターをすぐに召喚できて、さらに相手モンスター破壊することができるわ。#rやってみせるわね。#rまずは@5「死者への手向け」@7を発動。@5「青眼の白龍」@7をすてて、#rフィールド上の相手モンスターを破壊するわ。"
   },
   {
-   "asciz": "If you use @5\\\"Tribute to the Doomed\\\"@7 and @5\\\"Call of the Haunted\\\"@7, #r you can quickly summon a powerful monster and destroy your opponent's monster. #r I'll show you. #r First, activate @5\\\"Tribute to the Doomed\\\"@7. Discard @5\\\"Blue-Eyes White Dragon\\\"@7 #r and destroy your opponent's monster on the field.",
-   "glyphs_jp": "@5「死者への手向け」@7と@5「リビングデッドの呼び声」@7を組み合わせれば、#r強力なモンスターをすぐに召喚できて、さらに相手モンスター破壊することができるわ。#rやってみせるわね。#rまずは@5「死者への手向け」@7を発動。@5「青眼の白龍」@7をすてて、#rフィールド上の相手モンスターを破壊するわ。"
+   "en": "Next, you chain. Activate @5\"Call of the Haunted\"@7 that you Set earlier.",
+   "jp": "さらにチェーン。セットしておいた@5「リビングデッドの呼び声」@7を発動。"
   },
   {
-   "asciz": "Next, you chain. Activate @5\\\"Call of the Haunted\\\"@7 that you Set earlier.",
-   "glyphs_jp": "さらにチェーン。セットしておいた@5「リビングデッドの呼び声」@7を発動。"
+   "en": "Special Summon @5\"Blue-Eyes White Dragon\"@7 that you discarded to the Graveyard earlier when you paid the cost of @5\"Tribute to the Doomed\"@7.",
+   "jp": "@5「死者への手向け」@7のコストとして墓地にすてた@5「青眼の白龍」@7を特殊召喚するわ。"
   },
   {
-   "asciz": "Special Summon @5\\\"Blue-Eyes White Dragon\\\"@7 that you discarded to the Graveyard earlier when you paid the cost of @5\\\"Tribute to the Doomed\\\"@7.",
-   "glyphs_jp": "@5「死者への手向け」@7のコストとして墓地にすてた@5「青眼の白龍」@7を特殊召喚するわ。"
+   "en": "Use the effect of @5\"Tribute to the Doomed\"@7 to destroy the target monster.",
+   "jp": "そして、@5「死者への手向け」@7の効果でえらんだモンスターが破壊される。"
   },
   {
-   "asciz": "Use the effect of @5\\\"Tribute to the Doomed\\\"@7 to destroy the target monster.",
-   "glyphs_jp": "そして、@5「死者への手向け」@7の効果でえらんだモンスターが破壊される。"
+   "en": "If you effectively use Spells and Traps, you can do combos like this one. #r Instead of using cards separately, they can sometimes be more effective in combos.",
+   "jp": "魔法や罠をうまく使えば、今みたいなこともできるのよ。#rべつべつに使うよりも組み合わせて使ったほうがいい場合もあるということね。"
   },
   {
-   "asciz": "If you effectively use Spells and Traps, you can do combos like this one. #r Instead of using cards separately, they can sometimes be more effective in combos.",
-   "glyphs_jp": "魔法や罠をうまく使えば、今みたいなこともできるのよ。#rべつべつに使うよりも組み合わせて使ったほうがいい場合もあるということね。"
+   "en": "I'll show you a combo using an Effect Monster and a Spell Card.",
+   "jp": "今度は効果モンスターと魔法を組み合わせた使い方を教えるわね。"
   },
   {
-   "asciz": "I'll show you a combo using an Effect Monster and a Spell Card.",
-   "glyphs_jp": "今度は効果モンスターと魔法を組み合わせた使い方を教えるわね。"
+   "en": "This one uses the effects of @5\"Cyber-Stein\"@7 and @5\"Megamorph\"@7. #r If you use these 2 cards together, you can quickly summon a powerful monster.",
+   "jp": "@5「デビル・フランケン」@7の効果と@5「巨大化」@7の効果。#rこの２つが合わされば強力なモンスターをすぐに召喚することができるわ。"
   },
   {
-   "asciz": "This one uses the effects of @5\\\"Cyber-Stein\\\"@7 and @5\\\"Megamorph\\\"@7. #r If you use these 2 cards together, you can quickly summon a powerful monster.",
-   "glyphs_jp": "@5「デビル・フランケン」@7の効果と@5「巨大化」@7の効果。#rこの２つが合わされば強力なモンスターをすぐに召喚することができるわ。"
+   "en": "Activate the effect of @5\"Cyber-Stein\"@7. Pay 5000 LP #r to Special Summon 1 Fusion Monster from your Fusion Deck in Attack Position.",
+   "jp": "@5「デビル・フランケン」@7の効果を発動。５０００ライフポイントをはらい、#r融合デッキから融合モンスターを１体攻撃表示で特殊召喚するわ。"
   },
   {
-   "asciz": "Activate the effect of @5\\\"Cyber-Stein\\\"@7. Pay 5000 LP #r to Special Summon 1 Fusion Monster from your Fusion Deck in Attack Position.",
-   "glyphs_jp": "@5「デビル・フランケン」@7の効果を発動。５０００ライフポイントをはらい、#r融合デッキから融合モンスターを１体攻撃表示で特殊召喚するわ。"
+   "en": "@5\"Blue-Eyes Ultimate Dragon\"@7 has excellent ATK, but you can increase its ATK further with this card. #r Activate @5\"Megamorph\"@7.",
+   "jp": "攻撃力ならトップクラスの@5「青眼の究極竜」@7だけど、このカードでさらに攻撃力が上がるわよ。#r@5「巨大化」@7を発動。"
   },
   {
-   "asciz": "@5\\\"Blue-Eyes Ultimate Dragon\\\"@7 has excellent ATK, but you can increase its ATK further with this card. #r Activate @5\\\"Megamorph\\\"@7.",
-   "glyphs_jp": "攻撃力ならトップクラスの@5「青眼の究極竜」@7だけど、このカードでさらに攻撃力が上がるわよ。#r@5「巨大化」@7を発動。"
+   "en": "With this card, if you have less LP than your opponent, #r the equipped monster's original ATK is doubled. #r Since you already paid 5000 LP for the effect of @5\"Cyber-Stein\"@7, #r you have less LP than your opponent. #r Therefore, the ATK of @5\"Blue-Eyes Ultimate Dragon\"@7 is doubled to 9000.",
+   "jp": "このカードは自分ライフポイントが相手より少ない場合、#r装備モンスター１体のもともとの攻撃力を倍にする。#rわたしは@5「デビル・フランケン」@7の効果で５０００ライフポイントはらっているから、#r相手よりライフポイントが少ない。#rだから@5「青眼の究極竜」@7の攻撃力は倍の９０００になるわ。"
   },
   {
-   "asciz": "With this card, if you have less LP than your opponent, #r the equipped monster's original ATK is doubled. #r Since you already paid 5000 LP for the effect of @5\\\"Cyber-Stein\\\"@7, #r you have less LP than your opponent. #r Therefore, the ATK of @5\\\"Blue-Eyes Ultimate Dragon\\\"@7 is doubled to 9000.",
-   "glyphs_jp": "このカードは自分ライフポイントが相手より少ない場合、#r装備モンスター１体のもともとの攻撃力を倍にする。#rわたしは@5「デビル・フランケン」@7の効果で５０００ライフポイントはらっているから、#r相手よりライフポイントが少ない。#rだから@5「青眼の究極竜」@7の攻撃力は倍の９０００になるわ。"
+   "en": "You can instantly decrease your opponent's LP to 0 with this combo. #r But be careful - if you have more LP than your opponent, the effect of @5\"Megamorph\"@7 will halve the equipped monster's original ATK. #r If you don't decrease your opponent's LP to 0, #r your monster will be weakened.",
+   "jp": "このやり方なら相手のライフポイントを一気に０にすることもできるわ。#r注意してほしいのは、自分ライフポイントが相手より多い場合、@5「巨大化」@7の効果によって装備モンスター１体の攻撃力はもともとの半分になってしまうの。#r相手のライフポイントを一気に０にしてしまわないと、#r自分のモンスターが弱くなってしまうから気をつけないといけないわね。"
   },
   {
-   "asciz": "You can instantly decrease your opponent's LP to 0 with this combo. #r But be careful - if you have more LP than your opponent, the effect of @5\\\"Megamorph\\\"@7 will halve the equipped monster's original ATK. #r If you don't decrease your opponent's LP to 0, #r your monster will be weakened.",
-   "glyphs_jp": "このやり方なら相手のライフポイントを一気に０にすることもできるわ。#r注意してほしいのは、自分ライフポイントが相手より多い場合、@5「巨大化」@7の効果によって装備モンスター１体の攻撃力はもともとの半分になってしまうの。#r相手のライフポイントを一気に０にしてしまわないと、#r自分のモンスターが弱くなってしまうから気をつけないといけないわね。"
+   "en": "The opponent has 3 @5\"Blue-Eyes White Dragon\"@7 on his field.",
+   "jp": "相手フィールドには@5「青眼の白龍」@7が３体。"
   },
   {
-   "asciz": "The opponent has 3 @5\\\"Blue-Eyes White Dragon\\\"@7 on his field.",
-   "glyphs_jp": "相手フィールドには@5「青眼の白龍」@7が３体。"
+   "en": "You only have @5\"Catapult Turtle\"@7 in Defense Position and @5\"Magical Scientist\"@7 in your hand.",
+   "jp": "こっちは守備表示の@5「カタパルト・タートル」@7と手札に@5「魔導サイエンティスト」@7だけ。"
   },
   {
-   "asciz": "You only have @5\\\"Catapult Turtle\\\"@7 in Defense Position and @5\\\"Magical Scientist\\\"@7 in your hand.",
-   "glyphs_jp": "こっちは守備表示の@5「カタパルト・タートル」@7と手札に@5「魔導サイエンティスト」@7だけ。"
+   "en": "At first glance, it doesn't look like you can win, but this is not necessarily the case. Watch closely. #r Summon @5\"Magical Scientist\"@7 from your hand in Attack Position.",
+   "jp": "一見すると勝ち目がないけれど、決してそうではないわ。よく見てて。#r手札から@5「魔導サイエンティスト」@7を攻撃表示で召喚するわ。"
   },
   {
-   "asciz": "At first glance, it doesn't look like you can win, but this is not necessarily the case. Watch closely. #r Summon @5\\\"Magical Scientist\\\"@7 from your hand in Attack Position.",
-   "glyphs_jp": "一見すると勝ち目がないけれど、決してそうではないわ。よく見てて。#r手札から@5「魔導サイエンティスト」@7を攻撃表示で召喚するわ。"
+   "en": "Next, activate the effect of @5\"Magical Scientist\"@7. #r Pay 1000 LP to Special Summon #r a Level 6-or-below Fusion Monster from your Fusion Deck.",
+   "jp": "そして@5「魔導サイエンティスト」@7の効果を発動。#r１０００ライフポイントをはらって、レベル６いかの融合モンスターを、#r融合デッキから特殊召喚するわ。"
   },
   {
-   "asciz": "Next, activate the effect of @5\\\"Magical Scientist\\\"@7. #r Pay 1000 LP to Special Summon #r a Level 6-or-below Fusion Monster from your Fusion Deck.",
-   "glyphs_jp": "そして@5「魔導サイエンティスト」@7の効果を発動。#r１０００ライフポイントをはらって、レベル６いかの融合モンスターを、#r融合デッキから特殊召喚するわ。"
+   "en": "@5\"Crimson Sunbird\"@7 has 2300 ATK, which is not enough to defeat @5\"Blue-Eyes White Dragon\"@7. #r However, your turn isn't over.",
+   "jp": "攻撃力２３００の@5「紅陽鳥」@7では@5「青眼の白龍」@7には勝てない。#rけれど、まだわたしのターンは終わっていないわ。"
   },
   {
-   "asciz": "@5\\\"Crimson Sunbird\\\"@7 has 2300 ATK, which is not enough to defeat @5\\\"Blue-Eyes White Dragon\\\"@7. #r However, your turn isn't over.",
-   "glyphs_jp": "攻撃力２３００の@5「紅陽鳥」@7では@5「青眼の白龍」@7には勝てない。#rけれど、まだわたしのターンは終わっていないわ。"
+   "en": "Activate the effect of @5\"Catapult Turtle\"@7. #r By offering 1 monster on your field as a Tribute, #r half that monster's ATK is dealt to the opponent as damage.",
+   "jp": "@5「カタパルト・タートル」@7の効果を発動。#r自分フィールド上のモンスター１体を生け贄にささげ、#rそのモンスターの攻撃力の半分のダメージを相手にあたえるわ。"
   },
   {
-   "asciz": "Activate the effect of @5\\\"Catapult Turtle\\\"@7. #r By offering 1 monster on your field as a Tribute, #r half that monster's ATK is dealt to the opponent as damage.",
-   "glyphs_jp": "@5「カタパルト・タートル」@7の効果を発動。#r自分フィールド上のモンスター１体を生け贄にささげ、#rそのモンスターの攻撃力の半分のダメージを相手にあたえるわ。"
+   "en": "Attacking with summoned monsters is not the only way to deal damage to your opponent. #r If you don't use monster effects effectively, you can't win a Duel.",
+   "jp": "相手にダメージをあたえるやり方は、召喚したモンスターで攻撃するだけじゃないわ。#rモンスターの効果もうまく使っていかないとデュエルには勝てないわよ。"
   },
   {
-   "asciz": "Attacking with summoned monsters is not the only way to deal damage to your opponent. #r If you don't use monster effects effectively, you can't win a Duel.",
-   "glyphs_jp": "相手にダメージをあたえるやり方は、召喚したモンスターで攻撃するだけじゃないわ。#rモンスターの効果もうまく使っていかないとデュエルには勝てないわよ。"
+   "en": "I'll teach you how to instantly decrease your opponent's LP to 0 using @5\"Power Bond\"@7.",
+   "jp": "@5「パワー・ボンド」@7を使って相手のライフポイントを一気に０にするやり方を教えましょうか。"
   },
   {
-   "asciz": "I'll teach you how to instantly decrease your opponent's LP to 0 using @5\\\"Power Bond\\\"@7.",
-   "glyphs_jp": "@5「パワー・ボンド」@7を使って相手のライフポイントを一気に０にするやり方を教えましょうか。"
+   "en": "@5\"Power Bond\"@7 allows you to Special Summon one Machine-Type Fusion Monster from the Fusion Deck. #r Furthermore, the Special Summoned Fusion Monster's ATK increases by its original ATK value. #r Activate @5\"Power Bond\"@7 to Special Summon @5\"Cyber End Dragon\"@7.",
+   "jp": "@5「パワー・ボンド」@7は機械族の融合モンスターを１体融合デッキから特殊召喚し、#rさらに特殊召喚した融合モンスターのもともとの攻撃力分だけ攻撃力をアップさせることができる。#r@5「パワー・ボンド」@7を発動し、@5「サイバー・エンド・ドラゴン」@7を特殊召喚するわ。"
   },
   {
-   "asciz": "@5\\\"Power Bond\\\"@7 allows you to Special Summon one Machine-Type Fusion Monster from the Fusion Deck. #r Furthermore, the Special Summoned Fusion Monster's ATK increases by its original ATK value. #r Activate @5\\\"Power Bond\\\"@7 to Special Summon @5\\\"Cyber End Dragon\\\"@7.",
-   "glyphs_jp": "@5「パワー・ボンド」@7は機械族の融合モンスターを１体融合デッキから特殊召喚し、#rさらに特殊召喚した融合モンスターのもともとの攻撃力分だけ攻撃力をアップさせることができる。#r@5「パワー・ボンド」@7を発動し、@5「サイバー・エンド・ドラゴン」@7を特殊召喚するわ。"
+   "en": "Now @5\"Cyber End Dragon\"@7 has 8000 ATK. #r However, you cannot attack due to the effect of @5\"Gravity Bind\"@7.",
+   "jp": "これで@5「サイバー・エンド・ドラゴン」@7の攻撃力は８０００。#rだけど、@5「グラヴィティ・バインド−超重力の網−」@7の効果で攻撃することはできない。"
   },
   {
-   "asciz": "Now @5\\\"Cyber End Dragon\\\"@7 has 8000 ATK. #r However, you cannot attack due to the effect of @5\\\"Gravity Bind\\\"@7.",
-   "glyphs_jp": "これで@5「サイバー・エンド・ドラゴン」@7の攻撃力は８０００。#rだけど、@5「グラヴィティ・バインド−超重力の網−」@7の効果で攻撃することはできない。"
+   "en": "But you now know that attacking is not the only way to deal damage to your opponent. #r Are you ready? #n Summon @5\"Granadora\"@7 from your hand in Attack Position.",
+   "jp": "でもダメージをあたえるやり方は攻撃だけじゃないのはもう知ってるでしょ？#rいくわよ。#n手札から@5「グラナドラ」@7を攻撃表示で召喚。"
   },
   {
-   "asciz": "But you now know that attacking is not the only way to deal damage to your opponent. #r Are you ready? #n Summon @5\\\"Granadora\\\"@7 from your hand in Attack Position.",
-   "glyphs_jp": "でもダメージをあたえるやり方は攻撃だけじゃないのはもう知ってるでしょ？#rいくわよ。#n手札から@5「グラナドラ」@7を攻撃表示で召喚。"
+   "en": "Due to the effect of @5\"Granadora\"@7, you gain 1000 LP.",
+   "jp": "@5「グラナドラ」@7の効果により、わたしのライフポイントは１０００回復する。"
   },
   {
-   "asciz": "Due to the effect of @5\\\"Granadora\\\"@7, you gain 1000 LP.",
-   "glyphs_jp": "@5「グラナドラ」@7の効果により、わたしのライフポイントは１０００回復する。"
+   "en": "Now, @5\"Ring of Destruction\"@7 that you Set previously activates.",
+   "jp": "そして、セットしておいた@5「破壊輪」@7を発動するわ。"
   },
   {
-   "asciz": "Now, @5\\\"Ring of Destruction\\\"@7 that you Set previously activates.",
-   "glyphs_jp": "そして、セットしておいた@5「破壊輪」@7を発動するわ。"
+   "en": "@5\"Ring of Destruction\"@7 destroys 1 face-up monster on the field, #r and you both take damage equal to its ATK. #r Select @5\"Cyber End Dragon\"@7.",
+   "jp": "@5「破壊輪」@7はフィールド上の表側表示のモンスターを１体破壊し、#rおたがいにその攻撃力分のダメージをあたえるわ。#rわたしがえらぶのは@5「サイバー・エンド・ドラゴン」@7よ。"
   },
   {
-   "asciz": "@5\\\"Ring of Destruction\\\"@7 destroys 1 face-up monster on the field, #r and you both take damage equal to its ATK. #r Select @5\\\"Cyber End Dragon\\\"@7.",
-   "glyphs_jp": "@5「破壊輪」@7はフィールド上の表側表示のモンスターを１体破壊し、#rおたがいにその攻撃力分のダメージをあたえるわ。#rわたしがえらぶのは@5「サイバー・エンド・ドラゴン」@7よ。"
+   "en": "Depending on the situation, destroying your own monster can be an effective strategy. #r Remember that there are many different ways to win a Duel.",
+   "jp": "場合によっては自分のモンスターをわざと破壊するのもやり方の一つよ。#rデュエルに勝つにはこういうやり方もあるってこと、おぼえておいてね。"
   },
   {
-   "asciz": "Depending on the situation, destroying your own monster can be an effective strategy. #r Remember that there are many different ways to win a Duel.",
-   "glyphs_jp": "場合によっては自分のモンスターをわざと破壊するのもやり方の一つよ。#rデュエルに勝つにはこういうやり方もあるってこと、おぼえておいてね。"
+   "en": "Cards are divided into @5 Monster Cards@7, @5 Spell Cards@7 and @5 Trap Cards@7.",
+   "jp": "カードは、主に@5モンスターカード@7と@5魔法(まほう)@7・@5罠(トラップ)カード@7に分けられるんだ。"
   },
   {
-   "asciz": "Cards are divided into @5 Monster Cards@7, @5 Spell Cards@7 and @5 Trap Cards@7.",
-   "glyphs_jp": "カードは、主に@5モンスターカード@7と@5魔法(まほう)@7・@5罠(トラップ)カード@7に分けられるんだ。"
+   "en": "Let's start with Monster Cards.",
+   "jp": "モンスターカードから順番(じゅんばん)に見ていこう。"
   },
   {
-   "asciz": "Let's start with Monster Cards.",
-   "glyphs_jp": "モンスターカードから順番(じゅんばん)に見ていこう。"
+   "en": "First are @5 Normal Monster Cards@7. These have yellow borders.",
+   "jp": "まずはじめは@5ノーマルモンスターカード@7。黄色い枠のカードだよ。"
   },
   {
-   "asciz": "First are @5 Normal Monster Cards@7. These have yellow borders.",
-   "glyphs_jp": "まずはじめは@5ノーマルモンスターカード@7。黄色い枠のカードだよ。"
+   "en": "These are the basic cards in battle.",
+   "jp": "バトルで基本(きほん)となるカードだね。"
   },
   {
-   "asciz": "These are the basic cards in battle.",
-   "glyphs_jp": "バトルで基本(きほん)となるカードだね。"
+   "en": "There are ★ below the card's name. This is the monster's @2 Level@7.",
+   "jp": "カードのなまえが書いてある下に★が並んでいるよね。これがモンスターの@2レベル@7。"
   },
   {
-   "sjis": "There are ★ below the card's name. This is the monster's @2 Level@7.",
-   "glyphs_jp": "カードのなまえが書いてある下に★が並んでいるよね。これがモンスターの@2レベル@7。"
+   "en": "On the top-right is the @2 Attribute@7.",
+   "jp": "右上には、@2属性(ぞくせい)@7が書かれているんだ。"
   },
   {
-   "asciz": "On the top-right is the @2 Attribute@7.",
-   "glyphs_jp": "右上には、@2属性(ぞくせい)@7が書かれているんだ。"
+   "en": "At the bottom of the card is important battle information: @2 ATK @7 and @2 DEF@7.",
+   "jp": "バトルのときに大事(だいじ)になってくる@2攻撃力@7と@2守備力@7は、カードの下のほうに書いてあるよ。"
   },
   {
-   "asciz": "At the bottom of the card is important battle information: @2 ATK @7 and @2 DEF@7.",
-   "glyphs_jp": "バトルのときに大事(だいじ)になってくる@2攻撃力@7と@2守備力@7は、カードの下のほうに書いてあるよ。"
+   "en": "If you look at the card, @2 Type @7 is not on the card visual. Therefore, on the Detail Screen, check the @4 card text @7 that appears on the right.",
+   "jp": "@2種族(しゅぞく)@7だけはカードの絵には書かれていないから、詳細画面で右に出る@4カードテキスト@7で確認してみてね。"
   },
   {
-   "asciz": "If you look at the card, @2 Type @7 is not on the card visual. Therefore, on the Detail Screen, check the @4 card text @7 that appears on the right.",
-   "glyphs_jp": "@2種族(しゅぞく)@7だけはカードの絵には書かれていないから、詳細画面で右に出る@4カードテキスト@7で確認してみてね。"
+   "en": "Next are @5 Effect Monsters@7. These have orange borders.",
+   "jp": "次は@5効果モンスター@7だよ。オレンジ色をした枠のカードだね。"
   },
   {
-   "asciz": "Next are @5 Effect Monsters@7. These have orange borders.",
-   "glyphs_jp": "次は@5効果モンスター@7だよ。オレンジ色をした枠のカードだね。"
+   "en": "Unlike Normal Monsters, these monsters have various @2 effects@7.",
+   "jp": "ノーマルモンスターと違うところは、このモンスターはいろいろな@2効果@7をもっているんだ。"
   },
   {
-   "asciz": "Unlike Normal Monsters, these monsters have various @2 effects@7.",
-   "glyphs_jp": "ノーマルモンスターと違うところは、このモンスターはいろいろな@2効果@7をもっているんだ。"
+   "en": "The effects are written in the card text.",
+   "jp": "その効果は、カードテキストに書かれているよ。"
   },
   {
-   "asciz": "The effects are written in the card text.",
-   "glyphs_jp": "その効果は、カードテキストに書かれているよ。"
+   "en": "Therefore, the text is very important.",
+   "jp": "だから、テキストがとってもだいじになってくるんだ。"
   },
   {
-   "asciz": "Therefore, the text is very important.",
-   "glyphs_jp": "だから、テキストがとってもだいじになってくるんだ。"
+   "en": "Make sure to check the text in the Detail Screen.",
+   "jp": "詳細画面でテキストをしっかりチェックしておこうね。"
   },
   {
-   "asciz": "Make sure to check the text in the Detail Screen.",
-   "glyphs_jp": "詳細画面でテキストをしっかりチェックしておこうね。"
+   "en": "Next are @5 Ritual Monsters@7. These have blue borders.",
+   "jp": "次は@5儀式(ぎしき)モンスター@7だね。枠は水色だよ。"
   },
   {
-   "asciz": "Next are @5 Ritual Monsters@7. These have blue borders.",
-   "glyphs_jp": "次は@5儀式(ぎしき)モンスター@7だね。枠は水色だよ。"
+   "en": "These monsters are @5 summoned @7 using @2 rituals@7.",
+   "jp": "@2儀式@7によって@5召喚@7できるモンスターだよ。"
   },
   {
-   "asciz": "These monsters are @5 summoned @7 using @2 rituals@7.",
-   "glyphs_jp": "@2儀式@7によって@5召喚@7できるモンスターだよ。"
+   "en": "The ritual requirements are written in the card text.",
+   "jp": "儀式に必要なものはカードテキストにかいてあるんだ。"
   },
   {
-   "asciz": "The ritual requirements are written in the card text.",
-   "glyphs_jp": "儀式に必要なものはカードテキストにかいてあるんだ。"
+   "en": "There are Ritual Monsters that also have effects, so make sure to read the text to find out what the effects are.",
+   "jp": "なかには効果をもっている儀式モンスターもあるから、これもテキストをしっかり読んでおかないとね。"
   },
   {
-   "asciz": "There are Ritual Monsters that also have effects, so make sure to read the text to find out what the effects are.",
-   "glyphs_jp": "なかには効果をもっている儀式モンスターもあるから、これもテキストをしっかり読んでおかないとね。"
+   "en": "Finally, there are @5 Fusion Monsters@7. These cards have violet borders.",
+   "jp": "最後に@5融合(ゆうごう)モンスター@7。枠の色が紫になっているカードだ。"
   },
   {
-   "asciz": "Finally, there are @5 Fusion Monsters@7. These cards have violet borders.",
-   "glyphs_jp": "最後に@5融合(ゆうごう)モンスター@7。枠の色が紫になっているカードだ。"
+   "en": "Summon these monsters by @2 fusing@7 various monsters together.",
+   "jp": "いくつかのモンスターを@2融合(ゆうごう)@7させて召喚するモンスターたちだね。"
   },
   {
-   "asciz": "Summon these monsters by @2 fusing@7 various monsters together.",
-   "glyphs_jp": "いくつかのモンスターを@2融合(ゆうごう)@7させて召喚するモンスターたちだね。"
+   "en": "The card text specifies which monsters you need to fuse together in order to summon this monster.",
+   "jp": "このモンスターを召喚するために、どのモンスターを融合しなければいけないかは、カードテキストに書いてあるよ。"
   },
   {
-   "asciz": "The card text specifies which monsters you need to fuse together in order to summon this monster.",
-   "glyphs_jp": "このモンスターを召喚するために、どのモンスターを融合しなければいけないかは、カードテキストに書いてあるよ。"
+   "en": "There are Fusion Monsters that also have effects.",
+   "jp": "それから、効果を持っているものもあるんだ。"
   },
   {
-   "asciz": "There are Fusion Monsters that also have effects.",
-   "glyphs_jp": "それから、効果を持っているものもあるんだ。"
+   "en": "I can't stress how important it is to read the card text.",
+   "jp": "やっぱりテキストはしっかり読んでおかないといけないね。"
   },
   {
-   "asciz": "I can't stress how important it is to read the card text.",
-   "glyphs_jp": "やっぱりテキストはしっかり読んでおかないといけないね。"
+   "en": "Next are @5 Spell Cards@7. These cards have green borders.",
+   "jp": "さて、次は@5魔法カード@7。緑色の枠を持ったカードだよ。"
   },
   {
-   "asciz": "Next are @5 Spell Cards@7. These cards have green borders.",
-   "glyphs_jp": "さて、次は@5魔法カード@7。緑色の枠を持ったカードだよ。"
+   "en": "There are 6 different types of Spells:",
+   "jp": "魔法カードには全部で６つの種類(しゅるい)があって、"
   },
   {
-   "asciz": "There are 6 different types of Spells:",
-   "glyphs_jp": "魔法カードには全部で６つの種類(しゅるい)があって、"
+   "en": "Normal Spells,",
+   "jp": "通常魔法(つうじょうまほう)"
   },
   {
-   "asciz": "Normal Spells,",
-   "glyphs_jp": "通常魔法(つうじょうまほう)"
+   "en": "Equip Spells,",
+   "jp": "装備魔法(そうびまほう)"
   },
   {
-   "asciz": "Equip Spells,",
-   "glyphs_jp": "装備魔法(そうびまほう)"
+   "en": "Field Spells,",
+   "jp": "フィールド魔法(フィールドまほう)"
   },
   {
-   "asciz": "Field Spells,",
-   "glyphs_jp": "フィールド魔法(フィールドまほう)"
+   "en": "Quick-Play Spells,",
+   "jp": "速攻魔法(そっこうまほ#nう)"
   },
   {
-   "asciz": "Quick-Play Spells,",
-   "glyphs_jp": "速攻魔法(そっこうまほ#nう)"
+   "en": "Continuous Spells",
+   "jp": "永続魔法(えいぞくまほ#nう)"
   },
   {
-   "asciz": "Continuous Spells",
-   "glyphs_jp": "永続魔法(えいぞくまほ#nう)"
+   "en": "and Ritual Spells.",
+   "jp": "儀式魔法(ぎしきまほう)"
   },
   {
-   "asciz": "and Ritual Spells.",
-   "glyphs_jp": "儀式魔法(ぎしきまほう)"
+   "en": "Spell Cards that are not Normal Spell Cards have icons under the cards' names.",
+   "jp": "があるんだ。通常魔法以外は、カード名の下にアイコンが付いているよ。"
   },
   {
-   "asciz": "Spell Cards that are not Normal Spell Cards have icons under the cards' names.",
-   "glyphs_jp": "があるんだ。通常魔法以外は、カード名の下にアイコンが付いているよ。"
+   "en": "The effect of a Spell Card is also written in the card text.",
+   "jp": "魔法カードの効果も、やっぱりカードテキストに書いてあるんだ。"
   },
   {
-   "asciz": "The effect of a Spell Card is also written in the card text.",
-   "glyphs_jp": "魔法カードの効果も、やっぱりカードテキストに書いてあるんだ。"
+   "en": "In order to use Spells effectively, make sure to read and understand the card text.",
+   "jp": "魔法を使いこなすためにも、カードテキストをしっかりよんで効果を理解(りかい)しておこうね。"
   },
   {
-   "asciz": "In order to use Spells effectively, make sure to read and understand the card text.",
-   "glyphs_jp": "魔法を使いこなすためにも、カードテキストをしっかりよんで効果を理解(りかい)しておこうね。"
+   "en": "Finally, there are @5 Trap Cards@7. These have purple borders.",
+   "jp": "最後に@5罠(トラップ)カード@7。これは赤紫の枠だね。"
   },
   {
-   "asciz": "Finally, there are @5 Trap Cards@7. These have purple borders.",
-   "glyphs_jp": "最後に@5罠(トラップ)カード@7。これは赤紫の枠だね。"
+   "en": "There are 3 different kinds of traps:",
+   "jp": "罠には、全部で３種類あるんだ。"
   },
   {
-   "asciz": "There are 3 different kinds of traps:",
-   "glyphs_jp": "罠には、全部で３種類あるんだ。"
+   "en": "Normal Traps,",
+   "jp": "通常罠（つうじょうトラップ)"
   },
   {
-   "asciz": "Normal Traps,",
-   "glyphs_jp": "通常罠（つうじょうトラップ)"
+   "en": "Continuous Traps",
+   "jp": "永続罠(えいぞくトラッ#nプ)"
   },
   {
-   "asciz": "Continuous Traps",
-   "glyphs_jp": "永続罠(えいぞくトラッ#nプ)"
+   "en": "and Counter Traps.",
+   "jp": "カウンター罠(カウンタートラップ)"
   },
   {
-   "asciz": "and Counter Traps.",
-   "glyphs_jp": "カウンター罠(カウンタートラップ)"
+   "en": "Continuous Traps and Counter Traps also have icons, so you can tell them apart from Normal Traps.",
+   "jp": "罠も、永続罠とカウンター罠にはアイコンがついているから、通常罠と区別できるね。"
   },
   {
-   "asciz": "Continuous Traps and Counter Traps also have icons, so you can tell them apart from Normal Traps.",
-   "glyphs_jp": "罠も、永続罠とカウンター罠にはアイコンがついているから、通常罠と区別できるね。"
+   "en": "A Trap's effect is also written in the card text.",
+   "jp": "罠の効果についても、くわしいことはカードテキストに書いてあるよ。"
   },
   {
-   "asciz": "A Trap's effect is also written in the card text.",
-   "glyphs_jp": "罠の効果についても、くわしいことはカードテキストに書いてあるよ。"
-  },
-  {
-   "asciz": "Make sure to read the card text before using it.",
-   "glyphs_jp": "カードテキストは前もってしっかり読んでおこうね。"
+   "en": "Make sure to read the card text before using it.",
+   "jp": "カードテキストは前もってしっかり読んでおこうね。"
   },
   {
    "include": "help_texts_strings.S"

@@ -51,15 +51,10 @@ def strings() -> dict:
 
 
 def _json_strings(out: dict, stem: str, entries: list) -> None:
-    for i, entry in enumerate(entries):
-        label = entry.get('label')
-        if not label or not label.startswith('str_') or i + 1 >= len(entries):
-            continue
-        nxt = entries[i + 1]
-        text = nxt.get('asciz')
-        if text is None:
-            text = nxt.get('sjis')
-        out.setdefault(stem, []).append((label, text))
+    for entry in entries:
+        if entry.get('label', '').startswith('str_'):
+            text = entry.get('en', entry.get('text'))
+            out.setdefault(stem, []).append((entry['label'], text if isinstance(text, str) else None))
 
 
 def header(stem: str, items: list) -> str:

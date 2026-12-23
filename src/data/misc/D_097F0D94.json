@@ -2,18 +2,14 @@
  "domain": "D_097F0D94",
  "entries": [
   {
-   "label": "D_097F0D94"
-  },
-  {
-   "expr_words": [
+   "label": "D_097F0D94",
+   "pointers": [
     "table_17D738C + 0xC"
    ]
   },
   {
-   "label": "D_097F0D98"
-  },
-  {
-   "expr_words": [
+   "label": "D_097F0D98",
+   "pointers": [
     "F_080BBDD8+1",
     "FormatTextProcessor+1",
     "F_080BCB84+1",
@@ -28,10 +24,8 @@
    ]
   },
   {
-   "label": "thresholds_17F0DC4"
-  },
-  {
-   "hwords": [
+   "label": "thresholds_17F0DC4",
+   "u16": [
     112,
     450,
     1800,

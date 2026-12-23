@@ -2,10 +2,8 @@
  "domain": "duel_text_time_is_up_tiles",
  "entries": [
   {
-   "label": "duel_text_time_is_up_tiles"
-  },
-  {
-   "expr_words": [
+   "label": "duel_text_time_is_up_tiles",
+   "pointers": [
     "ui_duel_text_time_is_up_jp",
     "ui_duel_text_time_is_up"
    ]

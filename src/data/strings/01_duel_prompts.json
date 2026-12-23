@@ -2,1899 +2,1384 @@
  "domain": "duel_prompts",
  "entries": [
   {
-   "label": "system_strings"
+   "label": "system_strings",
+   "en": "reserved.",
+   "jp": "Reserve"
   },
   {
-   "asciz": "reserved.",
-   "glyphs_jp": "Reserve"
+   "label": "str_you_must_offer_1_monster_to_summon_this",
+   "en": "You must offer 1 monster to summon this monster.  Will you summon?",
+   "jp": "このモンスターを召喚するには生け贄が１体必要です。召喚しますか？"
   },
   {
-   "label": "str_you_must_offer_1_monster_to_summon_this"
+   "label": "str_you_must_offer_2_monsters_to_summon_this",
+   "en": "You must offer 2 monsters to summon this monster.  Will you summon?",
+   "jp": "このモンスターを召喚するには生け贄が２体必要です。召喚しますか？"
   },
   {
-   "asciz": "You must offer 1 monster to summon this monster.  Will you summon?",
-   "glyphs_jp": "このモンスターを召喚するには生け贄が１体必要です。召喚しますか？"
+   "label": "str_select_1st_monster_to_offer_as_a_tribute",
+   "en": "Select 1st monster to offer as a Tribute.",
+   "jp": "１体目の生け贄を選んでください。"
   },
   {
-   "label": "str_you_must_offer_2_monsters_to_summon_this"
+   "label": "str_select_2nd_monster_to_offer_as_a_tribute",
+   "en": "Select 2nd monster to offer as a Tribute.",
+   "jp": "２体目の生け贄を選んでください。"
   },
   {
-   "asciz": "You must offer 2 monsters to summon this monster.  Will you summon?",
-   "glyphs_jp": "このモンスターを召喚するには生け贄が２体必要です。召喚しますか？"
+   "label": "str_select_monster_to_offer_as_a_tribute",
+   "en": "Select monster to offer as a Tribute.",
+   "jp": "生け贄に捧げるモンスターを選んでください。"
   },
   {
-   "label": "str_select_1st_monster_to_offer_as_a_tribute"
+   "label": "str_will_you_surrender",
+   "en": "Will you surrender?",
+   "jp": "サレンダー（降参）しますか？"
   },
   {
-   "asciz": "Select 1st monster to offer as a Tribute.",
-   "glyphs_jp": "１体目の生け贄を選んでください。"
+   "label": "str_the_effect_of_5_s_7_has_activated_will_y",
+   "en": "The effect of @5%s@7 has activated.  Will you chain?",
+   "jp": "@5%s@7の効果が発動されました。チェーンしますか？"
   },
   {
-   "label": "str_select_2nd_monster_to_offer_as_a_tribute"
+   "label": "str_5_s_7_has_activated_will_you_chain",
+   "en": "@5%s@7 has activated.  Will you chain?",
+   "jp": "@5%s@7が発動されました。チェーンしますか？"
   },
   {
-   "asciz": "Select 2nd monster to offer as a Tribute.",
-   "glyphs_jp": "２体目の生け贄を選んでください。"
+   "label": "str_target_is_incorrect",
+   "en": "Target is incorrect.",
+   "jp": "対象が正しくありません。"
   },
   {
-   "label": "str_select_monster_to_offer_as_a_tribute"
+   "label": "str_select_up_to_6_d_7_cards_in_the_list_to_2",
+   "en": "Select up to @6%d@7 cards in the list to add to your hand from the Graveyard.",
+   "jp": "墓地から手札へ加えるカードを一覧から@6%d@7枚まで選んでください。"
   },
   {
-   "asciz": "Select monster to offer as a Tribute.",
-   "glyphs_jp": "生け贄に捧げるモンスターを選んでください。"
+   "label": "str_select_6_d_7_cards_in_the_list_to_add_to",
+   "en": "Select @6%d@7 cards in the list to add to your hand from the Graveyard.",
+   "jp": "墓地から手札へ加えるカードを一覧から@6%d@7枚選んでください。"
   },
   {
-   "label": "str_will_you_surrender"
+   "label": "str_select_spell_card_to_discard_from_your_h",
+   "en": "Select Spell Card to discard from your hand.",
+   "jp": "手札から捨てる魔法カードを選んでください。"
   },
   {
-   "asciz": "Will you surrender?",
-   "glyphs_jp": "サレンダー（降参）しますか？"
+   "label": "str_will_you_special_summon_5_s_7_to_the_fie",
+   "en": "Will you Special Summon @5%s@7 to the field?",
+   "jp": "@5%s@7を場に特殊召喚しますか？"
   },
   {
-   "label": "str_the_effect_of_5_s_7_has_activated_will_y"
+   "label": "str_your_opponent_has_special_summoned_5_s_7",
+   "en": "Your opponent has Special Summoned @5%s@7.  Will you Special Summon a monster from the Graveyard?",
+   "jp": "相手が@5%s@7を特殊召喚しました。墓地からモンスターを特殊召喚しますか？"
   },
   {
-   "asciz": "The effect of @5%s@7 has activated.  Will you chain?",
-   "glyphs_jp": "@5%s@7の効果が発動されました。チェーンしますか？"
+   "label": "str_select_2_spell_cards_in_your_hand_to_dis",
+   "en": "Select 2 Spell Cards in your hand to discard to the Graveyard.",
+   "jp": "手札から墓地へ送る魔法カードを２枚選んでください。"
   },
   {
-   "label": "str_5_s_7_has_activated_will_you_chain"
+   "label": "str_select_5_s_7_monster_in_your_hand_to_dis",
+   "en": "Select @5%s@7 monster in your hand to discard to the Graveyard.",
+   "jp": "手札から墓地へ送る@5%s@7モンスターを選んでください。"
   },
   {
-   "asciz": "@5%s@7 has activated.  Will you chain?",
-   "glyphs_jp": "@5%s@7が発動されました。チェーンしますか？"
+   "label": "str_select_5_s_7_monster_with_6_d_7_or_fewer",
+   "en": "Select @5%s@7 monster with @6%d@7-or-fewer ATK to offer.",
+   "jp": "生け贄に捧げる@5%s@7・攻@6%d@7以下のモンスターを選んでください。"
   },
   {
-   "label": "str_target_is_incorrect"
+   "label": "str_select_5_s_7_monster_with_6_d_7_or_great",
+   "en": "Select @5%s@7 monster with @6%d@7-or-greater ATK to offer.",
+   "jp": "生け贄に捧げる@5%s@7・攻@6%d@7以上のモンスターを選んでください。"
   },
   {
-   "asciz": "Target is incorrect.",
-   "glyphs_jp": "対象が正しくありません。"
+   "label": "str_select_5_s_7_to_offer",
+   "en": "Select @5%s@7 to offer.",
+   "jp": "生け贄に捧げる@5%s@7を選んでください。"
   },
   {
-   "label": "str_select_up_to_6_d_7_cards_in_the_list_to_2"
+   "label": "str_select_spell_card_in_your_deck_to_discar",
+   "en": "Select Spell Card in your Deck to discard to the Graveyard.",
+   "jp": "デッキから墓地へ捨てる魔法カードを選んでください。"
   },
   {
-   "asciz": "Select up to @6%d@7 cards in the list to add to your hand from the Graveyard.",
-   "glyphs_jp": "墓地から手札へ加えるカードを一覧から@6%d@7枚まで選んでください。"
+   "label": "str_there_are_no_cards_in_your_deck_that_you",
+   "en": "There are no cards in your Deck that you can add to your hand.",
+   "jp": "デッキから加えられるカードがありません。"
   },
   {
-   "label": "str_select_6_d_7_cards_in_the_list_to_add_to"
+   "label": "str_there_is_no_card_you_can_special_summon",
+   "en": "There is no card you can Special Summon.",
+   "jp": "特殊召喚できるカードがありません。"
   },
   {
-   "asciz": "Select @6%d@7 cards in the list to add to your hand from the Graveyard.",
-   "glyphs_jp": "墓地から手札へ加えるカードを一覧から@6%d@7枚選んでください。"
+   "label": "str_5_s_7_has_been_sent_to_the_graveyard_wil_2",
+   "en": "@5%s@7 has been sent to the Graveyard.  Will you offer to put the card in your Deck?",
+   "jp": "@5%s@7が墓地に送られました。生け贄を捧げてカードをデッキに戻しますか？"
   },
   {
-   "label": "str_select_spell_card_to_discard_from_your_h"
+   "label": "str_5_s_7_has_been_sent_to_the_graveyard_wil",
+   "en": "@5%s@7 has been sent to the Graveyard.  Will you pay @6%d@7 LP to put the card in your Deck?",
+   "jp": "@5%s@7が墓地に送られました。@6%d@7ＬＰを支払いカードをデッキに戻しますか？"
   },
   {
-   "asciz": "Select Spell Card to discard from your hand.",
-   "glyphs_jp": "手札から捨てる魔法カードを選んでください。"
+   "label": "str_select_monster_in_the_list_to_special_su_3",
+   "en": "Select monster in the list to Special Summon.",
+   "jp": "特殊召喚するモンスターを一覧より選択してください。"
   },
   {
-   "label": "str_will_you_special_summon_5_s_7_to_the_fie"
+   "label": "str_select_monster_in_the_list_to_special_su_2",
+   "en": "Select monster in the list to Special Summon from the Fusion Deck.",
+   "jp": "融合デッキから特殊召喚するモンスターを一覧より選択してください。"
   },
   {
-   "asciz": "Will you Special Summon @5%s@7 to the field?",
-   "glyphs_jp": "@5%s@7を場に特殊召喚しますか？"
+   "label": "str_select_monster_in_the_list_to_discard_to",
+   "en": "Select monster in the list to discard to the Graveyard from the Fusion Deck.",
+   "jp": "融合デッキから墓地へ捨てるモンスターを一覧より選択してください。"
   },
   {
-   "label": "str_your_opponent_has_special_summoned_5_s_7"
+   "label": "str_will_you_add_5_s_7_to_your_hand_from_the",
+   "en": "Will you add @5%s@7 to your hand from the Deck?",
+   "jp": "デッキから@5%s@7を手札に加えますか？"
   },
   {
-   "asciz": "Your opponent has Special Summoned @5%s@7.  Will you Special Summon a monster from the Graveyard?",
-   "glyphs_jp": "相手が@5%s@7を特殊召喚しました。墓地からモンスターを特殊召喚しますか？"
+   "label": "str_will_you_pay_6_d_7_lp",
+   "en": "Will you pay @6%d@7 LP?",
+   "jp": "@6%d@7ＬＰ支払いますか？"
   },
   {
-   "label": "str_select_2_spell_cards_in_your_hand_to_dis"
+   "label": "str_will_you_place_a_card_in_your_hand_at_th",
+   "en": "Will you place a card in your hand at the bottom of the Deck?",
+   "jp": "手札のカードをデッキの一番下へ戻しますか？"
   },
   {
-   "asciz": "Select 2 Spell Cards in your hand to discard to the Graveyard.",
-   "glyphs_jp": "手札から墓地へ送る魔法カードを２枚選んでください。"
+   "label": "str_select_6_d_7_cards_in_your_hand_to_retur",
+   "en": "Select @6%d@7 cards in your hand to return to the Deck.",
+   "jp": "デッキへ戻すカードを手札から@6%d@7枚選んでください。"
   },
   {
-   "label": "str_select_5_s_7_monster_in_your_hand_to_dis"
+   "label": "str_select_6_d_7_cards_in_the_list_to_return",
+   "en": "Select @6%d@7 cards in the list to return to the Deck.",
+   "jp": "デッキへ戻すカードを一覧から@6%d@7枚選んでください。"
   },
   {
-   "asciz": "Select @5%s@7 monster in your hand to discard to the Graveyard.",
-   "glyphs_jp": "手札から墓地へ送る@5%s@7モンスターを選んでください。"
+   "label": "str_select_card_in_the_list_and_remove_6_d_7",
+   "en": "Select card in the list and remove @6%d@7 Spell Counters.",
+   "jp": "一覧からカードを指定し、魔力カウンターを@6%d@7個取り除いてください。"
   },
   {
-   "label": "str_select_5_s_7_monster_with_6_d_7_or_fewer"
+   "label": "str_will_you_special_summon_5_s_7_monster_to",
+   "en": "Will you Special Summon @5%s@7 monster to the field?",
+   "jp": "場に@5%s@7モンスターを特殊召喚しますか？"
   },
   {
-   "asciz": "Select @5%s@7 monster with @6%d@7-or-fewer ATK to offer.",
-   "glyphs_jp": "生け贄に捧げる@5%s@7・攻@6%d@7以下のモンスターを選んでください。"
+   "label": "str_will_you_special_summon_another_monster",
+   "en": "Will you Special Summon another monster?",
+   "jp": "更にモンスターを特殊召喚しますか？"
   },
   {
-   "label": "str_select_5_s_7_monster_with_6_d_7_or_great"
+   "label": "str_select_5_s_7_monster_to_special_summon_f",
+   "en": "Select @5%s@7 monster to Special Summon from the hand.",
+   "jp": "特殊召喚する@5%s@7モンスターを手札から選んでください。"
   },
   {
-   "asciz": "Select @5%s@7 monster with @6%d@7-or-greater ATK to offer.",
-   "glyphs_jp": "生け贄に捧げる@5%s@7・攻@6%d@7以上のモンスターを選んでください。"
+   "label": "str_select_card_in_the_list_to_remove_from_t",
+   "en": "Select card in the list to remove from the Graveyard. ",
+   "jp": "墓地から取り除くカードを一覧より選んでください。"
   },
   {
-   "label": "str_select_5_s_7_to_offer"
+   "label": "str_select_up_to_6_d_7_cards_in_the_list_to",
+   "en": "Select up to @6%d@7 cards in the list to remove from the Graveyard. ",
+   "jp": "墓地から取り除くカードを一覧より@6%d@7枚まで選んでください。"
   },
   {
-   "asciz": "Select @5%s@7 to offer.",
-   "glyphs_jp": "生け贄に捧げる@5%s@7を選んでください。"
+   "label": "str_you_cannot_special_summon_5_s_7_because",
+   "en": "You cannot Special Summon @5%s@7 because there is no open space on your field.  You must select at least 1 space on your field.",
+   "jp": "フィールドに空いている場所がないため@5%s@7を特殊召喚できません。すくなくとも１か所はフィールドから選んでください。"
   },
   {
-   "label": "str_select_spell_card_in_your_deck_to_discar"
+   "label": "str_will_you_discard_a_monster_card_in_your",
+   "en": "Will you discard a Monster Card in your hand to the Graveyard?",
+   "jp": "手札からモンスターカードを墓地に捨てますか？"
   },
   {
-   "asciz": "Select Spell Card in your Deck to discard to the Graveyard.",
-   "glyphs_jp": "デッキから墓地へ捨てる魔法カードを選んでください。"
+   "label": "str_select_monster_card_in_your_hand_to_disc",
+   "en": "Select Monster Card in your hand to discard.",
+   "jp": "手札から捨てるモンスターカードを選んでください。"
   },
   {
-   "label": "str_there_are_no_cards_in_your_deck_that_you"
+   "label": "str_there_are_several_face_up_attack_positio",
+   "en": "There are several face-up Attack Position monsters with @6%d@7 ATK.  Select which monster to destroy.",
+   "jp": "攻撃力@6%d@7の表側攻撃表示モンスターが複数存在します。破壊するモンスターを選んでください。"
   },
   {
-   "asciz": "There are no cards in your Deck that you can add to your hand.",
-   "glyphs_jp": "デッキから加えられるカードがありません。"
+   "label": "str_there_are_several_face_up_monsters_with_2",
+   "en": "There are several face-up monsters with @6%d@7 DEF on your opponent's field.  Select which monster to destroy.",
+   "jp": "守備力@6%d@7の表側表示モンスターが相手の場に複数います。破壊するモンスターを選んでください。"
   },
   {
-   "label": "str_there_is_no_card_you_can_special_summon"
+   "label": "str_there_are_several_face_up_monsters_with",
+   "en": "There are several face-up monsters with @6%d@7 ATK.  Select which monster to destroy.",
+   "jp": "攻撃力@6%d@7の表側表示モンスターが複数存在します。破壊するモンスターを選んでください。"
   },
   {
-   "asciz": "There is no card you can Special Summon.",
-   "glyphs_jp": "特殊召喚できるカードがありません。"
+   "label": "str_select_5_s_7_as_a_target",
+   "en": "Select @5%s@7 as a target.",
+   "jp": "対象とする@5%s@7を選んでください。"
   },
   {
-   "label": "str_5_s_7_has_been_sent_to_the_graveyard_wil_2"
+   "label": "str_select_5_cards_in_the_deck",
+   "en": "Select 5 cards in the Deck.",
+   "jp": "デッキからカードを５枚選んでください。"
   },
   {
-   "asciz": "@5%s@7 has been sent to the Graveyard.  Will you offer to put the card in your Deck?",
-   "glyphs_jp": "@5%s@7が墓地に送られました。生け贄を捧げてカードをデッキに戻しますか？"
+   "label": "str_will_you_special_summon_a_monster_to_the",
+   "en": "Will you Special Summon a monster to the Field?",
+   "jp": "場にモンスターを特殊召喚しますか？"
   },
   {
-   "label": "str_5_s_7_has_been_sent_to_the_graveyard_wil"
+   "label": "str_select_1_5_s_7_in_the_list_to_add_to_you",
+   "en": "Select 1 @5%s@7 in the list to add to your hand.",
+   "jp": "手札へ加える@5%s@7を一覧から１枚選んでください。"
   },
   {
-   "asciz": "@5%s@7 has been sent to the Graveyard.  Will you pay @6%d@7 LP to put the card in your Deck?",
-   "glyphs_jp": "@5%s@7が墓地に送られました。@6%d@7ＬＰを支払いカードをデッキに戻しますか？"
+   "label": "str_will_you_add_a_ritual_monster_card_from",
+   "en": "Will you add a Ritual Monster Card from your Deck to your hand?",
+   "jp": "デッキから儀式モンスターカードを手札に加えますか？"
   },
   {
-   "label": "str_select_monster_in_the_list_to_special_su_3"
+   "label": "str_will_you_add_a_ritual_spell_card_from_yo",
+   "en": "Will you add a Ritual Spell Card from your Deck to your hand?",
+   "jp": "デッキから儀式魔法カードを手札に加えますか？"
   },
   {
-   "asciz": "Select monster in the list to Special Summon.",
-   "glyphs_jp": "特殊召喚するモンスターを一覧より選択してください。"
+   "label": "str_select_card_in_the_list_to_add_to_your_h",
+   "en": "Select card in the list to add to your hand from your Deck.",
+   "jp": "デッキから手札に加えるカードを一覧より選択してください。"
   },
   {
-   "label": "str_select_monster_in_the_list_to_special_su_2"
+   "label": "str_will_you_set_5_s_7_on_the_field",
+   "en": "Will you Set @5%s@7 on the Field?",
+   "jp": "@5%s@7を場にセットしますか？"
   },
   {
-   "asciz": "Select monster in the list to Special Summon from the Fusion Deck.",
-   "glyphs_jp": "融合デッキから特殊召喚するモンスターを一覧より選択してください。"
+   "label": "str_select_5_s_7_monster_to_offer",
+   "en": "Select @5%s@7 monster to offer.",
+   "jp": "生け贄に捧げる@5%s@7モンスターを選んでください。"
   },
   {
-   "label": "str_select_monster_in_the_list_to_discard_to"
+   "en": "You were unable to draw a Normal Monster.",
+   "jp": "通常モンスターをドローすることが出来ませんでした。"
   },
   {
-   "asciz": "Select monster in the list to discard to the Graveyard from the Fusion Deck.",
-   "glyphs_jp": "融合デッキから墓地へ捨てるモンスターを一覧より選択してください。"
+   "label": "str_select_monster_card_to_add_to_your_hand",
+   "en": "Select Monster Card to add to your hand.",
+   "jp": "手札に加えるモンスターカードを選んでください。"
   },
   {
-   "label": "str_will_you_add_5_s_7_to_your_hand_from_the"
+   "label": "str_select_heads_or_tails",
+   "en": "Select heads or tails.",
+   "jp": "コインの表裏を当ててください"
   },
   {
-   "asciz": "Will you add @5%s@7 to your hand from the Deck?",
-   "glyphs_jp": "デッキから@5%s@7を手札に加えますか？"
-  },
-  {
-   "label": "str_will_you_pay_6_d_7_lp"
-  },
-  {
-   "asciz": "Will you pay @6%d@7 LP?",
-   "glyphs_jp": "@6%d@7ＬＰ支払いますか？"
-  },
-  {
-   "label": "str_will_you_place_a_card_in_your_hand_at_th"
-  },
-  {
-   "asciz": "Will you place a card in your hand at the bottom of the Deck?",
-   "glyphs_jp": "手札のカードをデッキの一番下へ戻しますか？"
-  },
-  {
-   "label": "str_select_6_d_7_cards_in_your_hand_to_retur"
-  },
-  {
-   "asciz": "Select @6%d@7 cards in your hand to return to the Deck.",
-   "glyphs_jp": "デッキへ戻すカードを手札から@6%d@7枚選んでください。"
-  },
-  {
-   "label": "str_select_6_d_7_cards_in_the_list_to_return"
-  },
-  {
-   "asciz": "Select @6%d@7 cards in the list to return to the Deck.",
-   "glyphs_jp": "デッキへ戻すカードを一覧から@6%d@7枚選んでください。"
-  },
-  {
-   "label": "str_select_card_in_the_list_and_remove_6_d_7"
-  },
-  {
-   "asciz": "Select card in the list and remove @6%d@7 Spell Counters.",
-   "glyphs_jp": "一覧からカードを指定し、魔力カウンターを@6%d@7個取り除いてください。"
-  },
-  {
-   "label": "str_will_you_special_summon_5_s_7_monster_to"
-  },
-  {
-   "asciz": "Will you Special Summon @5%s@7 monster to the field?",
-   "glyphs_jp": "場に@5%s@7モンスターを特殊召喚しますか？"
-  },
-  {
-   "label": "str_will_you_special_summon_another_monster"
-  },
-  {
-   "asciz": "Will you Special Summon another monster?",
-   "glyphs_jp": "更にモンスターを特殊召喚しますか？"
-  },
-  {
-   "label": "str_select_5_s_7_monster_to_special_summon_f"
-  },
-  {
-   "asciz": "Select @5%s@7 monster to Special Summon from the hand.",
-   "glyphs_jp": "特殊召喚する@5%s@7モンスターを手札から選んでください。"
-  },
-  {
-   "label": "str_select_card_in_the_list_to_remove_from_t"
-  },
-  {
-   "asciz": "Select card in the list to remove from the Graveyard. ",
-   "glyphs_jp": "墓地から取り除くカードを一覧より選んでください。"
-  },
-  {
-   "label": "str_select_up_to_6_d_7_cards_in_the_list_to"
-  },
-  {
-   "asciz": "Select up to @6%d@7 cards in the list to remove from the Graveyard. ",
-   "glyphs_jp": "墓地から取り除くカードを一覧より@6%d@7枚まで選んでください。"
-  },
-  {
-   "label": "str_you_cannot_special_summon_5_s_7_because"
-  },
-  {
-   "asciz": "You cannot Special Summon @5%s@7 because there is no open space on your field.  You must select at least 1 space on your field.",
-   "glyphs_jp": "フィールドに空いている場所がないため@5%s@7を特殊召喚できません。すくなくとも１か所はフィールドから選んでください。"
-  },
-  {
-   "label": "str_will_you_discard_a_monster_card_in_your"
-  },
-  {
-   "asciz": "Will you discard a Monster Card in your hand to the Graveyard?",
-   "glyphs_jp": "手札からモンスターカードを墓地に捨てますか？"
-  },
-  {
-   "label": "str_select_monster_card_in_your_hand_to_disc"
-  },
-  {
-   "asciz": "Select Monster Card in your hand to discard.",
-   "glyphs_jp": "手札から捨てるモンスターカードを選んでください。"
-  },
-  {
-   "label": "str_there_are_several_face_up_attack_positio"
-  },
-  {
-   "asciz": "There are several face-up Attack Position monsters with @6%d@7 ATK.  Select which monster to destroy.",
-   "glyphs_jp": "攻撃力@6%d@7の表側攻撃表示モンスターが複数存在します。破壊するモンスターを選んでください。"
-  },
-  {
-   "label": "str_there_are_several_face_up_monsters_with_2"
-  },
-  {
-   "asciz": "There are several face-up monsters with @6%d@7 DEF on your opponent's field.  Select which monster to destroy.",
-   "glyphs_jp": "守備力@6%d@7の表側表示モンスターが相手の場に複数います。破壊するモンスターを選んでください。"
-  },
-  {
-   "label": "str_there_are_several_face_up_monsters_with"
-  },
-  {
-   "asciz": "There are several face-up monsters with @6%d@7 ATK.  Select which monster to destroy.",
-   "glyphs_jp": "攻撃力@6%d@7の表側表示モンスターが複数存在します。破壊するモンスターを選んでください。"
-  },
-  {
-   "label": "str_select_5_s_7_as_a_target"
-  },
-  {
-   "asciz": "Select @5%s@7 as a target.",
-   "glyphs_jp": "対象とする@5%s@7を選んでください。"
-  },
-  {
-   "label": "str_select_5_cards_in_the_deck"
-  },
-  {
-   "asciz": "Select 5 cards in the Deck.",
-   "glyphs_jp": "デッキからカードを５枚選んでください。"
-  },
-  {
-   "label": "str_will_you_special_summon_a_monster_to_the"
-  },
-  {
-   "asciz": "Will you Special Summon a monster to the Field?",
-   "glyphs_jp": "場にモンスターを特殊召喚しますか？"
-  },
-  {
-   "label": "str_select_1_5_s_7_in_the_list_to_add_to_you"
-  },
-  {
-   "asciz": "Select 1 @5%s@7 in the list to add to your hand.",
-   "glyphs_jp": "手札へ加える@5%s@7を一覧から１枚選んでください。"
-  },
-  {
-   "label": "str_will_you_add_a_ritual_monster_card_from"
-  },
-  {
-   "asciz": "Will you add a Ritual Monster Card from your Deck to your hand?",
-   "glyphs_jp": "デッキから儀式モンスターカードを手札に加えますか？"
-  },
-  {
-   "label": "str_will_you_add_a_ritual_spell_card_from_yo"
-  },
-  {
-   "asciz": "Will you add a Ritual Spell Card from your Deck to your hand?",
-   "glyphs_jp": "デッキから儀式魔法カードを手札に加えますか？"
-  },
-  {
-   "label": "str_select_card_in_the_list_to_add_to_your_h"
-  },
-  {
-   "asciz": "Select card in the list to add to your hand from your Deck.",
-   "glyphs_jp": "デッキから手札に加えるカードを一覧より選択してください。"
-  },
-  {
-   "label": "str_will_you_set_5_s_7_on_the_field"
-  },
-  {
-   "asciz": "Will you Set @5%s@7 on the Field?",
-   "glyphs_jp": "@5%s@7を場にセットしますか？"
-  },
-  {
-   "label": "str_select_5_s_7_monster_to_offer"
-  },
-  {
-   "asciz": "Select @5%s@7 monster to offer.",
-   "glyphs_jp": "生け贄に捧げる@5%s@7モンスターを選んでください。"
-  },
-  {
-   "asciz": "You were unable to draw a Normal Monster.",
-   "glyphs_jp": "通常モンスターをドローすることが出来ませんでした。"
-  },
-  {
-   "label": "str_select_monster_card_to_add_to_your_hand"
-  },
-  {
-   "asciz": "Select Monster Card to add to your hand.",
-   "glyphs_jp": "手札に加えるモンスターカードを選んでください。"
-  },
-  {
-   "label": "str_select_heads_or_tails"
-  },
-  {
-   "asciz": "Select heads or tails.",
-   "glyphs_jp": "コインの表裏を当ててください"
-  },
-  {
-   "bytes": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
+   "en": [
+    "",
+    "",
+    ""
    ],
-   "glyphs_jp": [
+   "jp": [
     "@6%d@7LP支払って相手の手札を見ますか？",
     "@6%d@7LP支払って相手のデッキのカードを見ますか？",
     "@6%d@7LP支払って墓地の魔法・罠カードをデッキへ戻しますか？"
    ]
   },
   {
-   "label": "str_will_you_pay_6_d_7_lp_to_special_summon"
+   "label": "str_will_you_pay_6_d_7_lp_to_special_summon",
+   "en": "Will you pay @6%d@7 LP to Special Summon @5%s@7?",
+   "jp": "@6%d@7LP支払って@5%s@7を特殊召喚しますか？"
   },
   {
-   "asciz": "Will you pay @6%d@7 LP to Special Summon @5%s@7?",
-   "glyphs_jp": "@6%d@7LP支払って@5%s@7を特殊召喚しますか？"
+   "label": "str_will_you_pay_6_d_7_lp_to_increase_the_at",
+   "en": "Will you pay @6%d@7 LP to increase the ATK of @5%s@7?",
+   "jp": "@6%d@7LP支払って@5%s@7の攻撃力を上げますか？"
   },
   {
-   "label": "str_will_you_pay_6_d_7_lp_to_increase_the_at"
+   "label": "str_will_you_set_a_monster_on_the_field",
+   "en": "Will you Set a monster on the Field?",
+   "jp": "場へモンスターをセットしますか？"
   },
   {
-   "asciz": "Will you pay @6%d@7 LP to increase the ATK of @5%s@7?",
-   "glyphs_jp": "@6%d@7LP支払って@5%s@7の攻撃力を上げますか？"
+   "label": "str_will_you_set_a_spell_or_trap_card_from_y",
+   "en": "Will you Set a Spell or Trap Card from your hand on the Field?",
+   "jp": "手札から魔法または罠カードを場へセットしますか？"
   },
   {
-   "label": "str_will_you_set_a_monster_on_the_field"
+   "label": "str_select_card_in_the_list_to_set_on_the_fi",
+   "en": "Select card in the list to Set on the Field.",
+   "jp": "場にセットするカードを一覧から選んでください。"
   },
   {
-   "asciz": "Will you Set a monster on the Field?",
-   "glyphs_jp": "場へモンスターをセットしますか？"
+   "label": "str_will_you_add_1_5_s_7_from_your_deck_to_y",
+   "en": "Will you add 1 @5%s@7 from your Deck to your hand?",
+   "jp": "@5%s@7をデッキから１枚手札に加えますか？"
   },
   {
-   "label": "str_will_you_set_a_spell_or_trap_card_from_y"
+   "label": "str_you_did_not_select_a_correct_offering_to",
+   "en": "You did not select a correct offering to Special Summon @5%s@7.  Select at least 1 from the Field.",
+   "jp": "@5%s@7を特殊召喚する為の正しい生贄が選択されていません：フィールドから１体以上選んでください。"
   },
   {
-   "asciz": "Will you Set a Spell or Trap Card from your hand on the Field?",
-   "glyphs_jp": "手札から魔法または罠カードを場へセットしますか？"
+   "label": "str_select_monster_to_equip_5_s_7",
+   "en": "Select monster to equip @5%s@7.",
+   "jp": "@5%s@7を装備するモンスターを選んでください。"
   },
   {
-   "label": "str_select_card_in_the_list_to_set_on_the_fi"
+   "label": "str_select_opponents_monster_to_switch_atk",
+   "en": "Select opponent's monster to switch ATK/DEF.",
+   "jp": "攻撃力・守備力を移す相手のモンスターを選んでください。"
   },
   {
-   "asciz": "Select card in the list to Set on the Field.",
-   "glyphs_jp": "場にセットするカードを一覧から選んでください。"
+   "label": "str_select_monster_to_change_position",
+   "en": "Select monster to change position.",
+   "jp": "表示形式を変更するモンスターを選んでください。"
   },
   {
-   "label": "str_will_you_add_1_5_s_7_from_your_deck_to_y"
+   "label": "str_will_you_add_5_s_7_card_from_your_gravey",
+   "en": "Will you add @5%s@7 card from your Graveyard to your hand?",
+   "jp": "墓地から手札へ@5%s@7カードを加えますか？"
   },
   {
-   "asciz": "Will you add 1 @5%s@7 from your Deck to your hand?",
-   "glyphs_jp": "@5%s@7をデッキから１枚手札に加えますか？"
+   "label": "str_will_you_place_5_s_7_on_top_of_your_deck",
+   "en": "Will you place @5%s@7 on top of your Deck?",
+   "jp": "@5%s@7をデッキの先頭に置きますか？"
   },
   {
-   "label": "str_you_did_not_select_a_correct_offering_to"
+   "label": "str_select_1_monster_in_the_list_to_remove_f",
+   "en": "Select 1 monster in the list to remove from the Graveyard.",
+   "jp": "墓地から除外するモンスターを一覧から１枚選んでください。"
   },
   {
-   "asciz": "You did not select a correct offering to Special Summon @5%s@7.  Select at least 1 from the Field.",
-   "glyphs_jp": "@5%s@7を特殊召喚する為の正しい生贄が選択されていません：フィールドから１体以上選んでください。"
+   "label": "str_select_monster_card_in_your_hand",
+   "en": "Select Monster Card in your hand.",
+   "jp": "手札からモンスターカードを選んでください。"
   },
   {
-   "label": "str_select_monster_to_equip_5_s_7"
+   "label": "str_select_1_spell_trap_card_in_your_hand",
+   "en": "Select 1 Spell/Trap Card in your hand.",
+   "jp": "手札から魔法・罠カードを１枚選んでください。"
   },
   {
-   "asciz": "Select monster to equip @5%s@7.",
-   "glyphs_jp": "@5%s@7を装備するモンスターを選んでください。"
+   "label": "str_select_another_spell_trap_card_in_your_h",
+   "en": "Select another Spell/Trap Card in your hand.",
+   "jp": "更に手札から魔法・罠カードを１枚選んでください。"
   },
   {
-   "label": "str_select_opponents_monster_to_switch_atk"
+   "label": "str_select_monster_to_return_to_the_deck",
+   "en": "Select monster to return to the Deck.",
+   "jp": "デッキに戻すモンスターを選んでください。"
   },
   {
-   "asciz": "Select opponent's monster to switch ATK/DEF.",
-   "glyphs_jp": "攻撃力・守備力を移す相手のモンスターを選んでください。"
+   "label": "str_select_spell_card_to_return_to_the_deck",
+   "en": "Select Spell Card to return to the Deck.",
+   "jp": "デッキに戻す魔法カードを選んでください。"
   },
   {
-   "label": "str_select_monster_to_change_position"
+   "label": "str_will_you_remove_a_monster_from_your_oppo",
+   "en": "Will you remove a monster from your opponent's Graveyard?",
+   "jp": "相手の墓地からモンスターを除外しますか？"
   },
   {
-   "asciz": "Select monster to change position.",
-   "glyphs_jp": "表示形式を変更するモンスターを選んでください。"
+   "label": "str_will_you_add_a_spell_card_from_your_deck",
+   "en": "Will you add a Spell Card from your Deck to your hand?",
+   "jp": "デッキから魔法カードを手札へ加えますか？"
   },
   {
-   "label": "str_will_you_add_5_s_7_card_from_your_gravey"
+   "label": "str_select_your_monster_to_offer",
+   "en": "Select your monster to offer.",
+   "jp": "生け贄に捧げる自分のモンスターを指定してください。"
   },
   {
-   "asciz": "Will you add @5%s@7 card from your Graveyard to your hand?",
-   "glyphs_jp": "墓地から手札へ@5%s@7カードを加えますか？"
+   "label": "str_select_card_in_the_list_to_discard_from",
+   "en": "Select card in the list to discard from your opponent's hand to the Graveyard.",
+   "jp": "墓地に捨てる相手の手札を一覧から選んでください。"
   },
   {
-   "label": "str_will_you_place_5_s_7_on_top_of_your_deck"
+   "label": "str_select_card_in_the_list_to_return_from_y",
+   "en": "Select card in the list to return from your opponent's hand to the Deck.",
+   "jp": "デッキへ戻す相手の手札を一覧から選んでください。"
   },
   {
-   "asciz": "Will you place @5%s@7 on top of your Deck?",
-   "glyphs_jp": "@5%s@7をデッキの先頭に置きますか？"
+   "label": "str_select_spell_card_in_the_list_to_add_to",
+   "en": "Select Spell Card in the list to add to your hand.",
+   "jp": "手札に加える魔法カードを一覧から選んでください。"
   },
   {
-   "label": "str_select_1_monster_in_the_list_to_remove_f"
+   "label": "str_select_opponents_face_up_monster_to_cha",
+   "en": "Select opponent's face-up monster to change position.",
+   "jp": "表示形式を変更する相手の表側表示モンスターを選んでください。"
   },
   {
-   "asciz": "Select 1 monster in the list to remove from the Graveyard.",
-   "glyphs_jp": "墓地から除外するモンスターを一覧から１枚選んでください。"
+   "label": "str_will_you_change_the_position_of_your_opp",
+   "en": "Will you change the position of your opponent's face-up monster?",
+   "jp": "相手の表側表示モンスターの表示形式を変更しますか？"
   },
   {
-   "label": "str_select_monster_card_in_your_hand"
+   "label": "str_will_you_special_summon_a_fusion_materia",
+   "en": "Will you Special Summon a Fusion-Material Monster to the field?",
+   "jp": "融合素材モンスターを場に特殊召喚しますか？"
   },
   {
-   "asciz": "Select Monster Card in your hand.",
-   "glyphs_jp": "手札からモンスターカードを選んでください。"
+   "label": "str_select_removed_card_in_the_list_to_retur",
+   "en": "Select removed card in the list to return to the Graveyard.",
+   "jp": "墓地へ戻す除外されたカードを一覧から選んでください。"
   },
   {
-   "label": "str_select_1_spell_trap_card_in_your_hand"
+   "label": "str_select_fusion_monster_in_the_list_to_spe",
+   "en": "Select Fusion Monster in the list to Special Summon.",
+   "jp": "特殊召喚する融合モンスターを一覧より選択してください。"
   },
   {
-   "asciz": "Select 1 Spell/Trap Card in your hand.",
-   "glyphs_jp": "手札から魔法・罠カードを１枚選んでください。"
+   "label": "str_select_6_d_7_monsters_in_the_list_to_use",
+   "en": "Select @6%d@7 monsters in the list to use as Fusion-Material.",
+   "jp": "融合の素材とするモンスターを一覧より@6%d@7体選んでください。"
   },
   {
-   "label": "str_select_another_spell_trap_card_in_your_h"
+   "label": "str_incorrect_fusion_material_for_5_s_7_sele",
+   "en": "Incorrect Fusion-Material for @5%s@7.  Select correct Fusion-Material Monsters.",
+   "jp": "@5%s@7の融合素材として正しくありません。正しい融合素材モンスターを選択して下さい。"
   },
   {
-   "asciz": "Select another Spell/Trap Card in your hand.",
-   "glyphs_jp": "更に手札から魔法・罠カードを１枚選んでください。"
+   "label": "str_select_target_card_from_list",
+   "en": "Select target card from list.",
+   "jp": "対象とするカードをリストから選択してください。"
   },
   {
-   "label": "str_select_monster_to_return_to_the_deck"
+   "label": "str_select_trap_card_to_destroy",
+   "en": "Select Trap Card to destroy.",
+   "jp": "破壊する罠カードを指定してください。"
   },
   {
-   "asciz": "Select monster to return to the Deck.",
-   "glyphs_jp": "デッキに戻すモンスターを選んでください。"
+   "label": "str_select_trap_card_in_the_list_to_add_to_y",
+   "en": "Select Trap Card in the list to add to your hand.",
+   "jp": "手札に加える罠カードを一覧から選んでください。"
   },
   {
-   "label": "str_select_spell_card_to_return_to_the_deck"
+   "label": "str_select_opponents_monster_to_return_to_t",
+   "en": "Select opponent's monster to return to the hand.",
+   "jp": "手札に戻す相手のモンスターを指定してください。"
   },
   {
-   "asciz": "Select Spell Card to return to the Deck.",
-   "glyphs_jp": "デッキに戻す魔法カードを選んでください。"
+   "label": "str_select_opponents_monster_to_destroy",
+   "en": "Select opponent's monster to destroy.",
+   "jp": "破壊する相手のモンスターを指定してください。"
   },
   {
-   "label": "str_will_you_remove_a_monster_from_your_oppo"
+   "label": "str_select_opponents_monster_to_absorb",
+   "en": "Select opponent's monster to absorb.",
+   "jp": "吸収する相手のモンスターを指定してください。"
   },
   {
-   "asciz": "Will you remove a monster from your opponent's Graveyard?",
-   "glyphs_jp": "相手の墓地からモンスターを除外しますか？"
+   "label": "str_select_opponents_monster_as_a_target",
+   "en": "Select opponent's monster as a target.",
+   "jp": "対象とする相手のモンスターを指定してください。"
   },
   {
-   "label": "str_will_you_add_a_spell_card_from_your_deck"
+   "label": "str_select_monster_to_equip",
+   "en": "Select monster to equip.",
+   "jp": "装備するモンスターを指定してください。"
   },
   {
-   "asciz": "Will you add a Spell Card from your Deck to your hand?",
-   "glyphs_jp": "デッキから魔法カードを手札へ加えますか？"
+   "label": "str_select_opponents_monster_to_switch_to_a",
+   "en": "Select opponent's monster to switch to Attack Position.",
+   "jp": "攻撃表示にする相手のモンスターを指定してください。"
   },
   {
-   "label": "str_select_your_monster_to_offer"
+   "label": "str_select_2_fusion_material_monsters_in_the",
+   "en": "Select 2 Fusion-Material Monsters in the list to add to your hand.",
+   "jp": "手札に加える融合素材モンスターを一覧から２枚選んでください。"
   },
   {
-   "asciz": "Select your monster to offer.",
-   "glyphs_jp": "生け贄に捧げる自分のモンスターを指定してください。"
+   "label": "str_that_monster_is_not_required_to_special",
+   "en": "That monster is not required to Special Summon @5%s@7.  Select correct monster.",
+   "jp": "@5%s@7を特殊召喚する為に必要なモンスターではありません。正しいモンスターを指定して下さい。"
   },
   {
-   "label": "str_select_card_in_the_list_to_discard_from"
+   "label": "str_select_1_card_on_opponents_field_to_ret",
+   "en": "Select 1 card on opponent's field to return to the Deck.",
+   "jp": "デッキに戻す相手フィールド上のカードを１枚指定して下さい。"
   },
   {
-   "asciz": "Select card in the list to discard from your opponent's hand to the Graveyard.",
-   "glyphs_jp": "墓地に捨てる相手の手札を一覧から選んでください。"
+   "label": "str_select_card_on_the_field_to_destroy",
+   "en": "Select card on the field to destroy.",
+   "jp": "破壊するフィールド上のカードを選んでください。"
   },
   {
-   "label": "str_select_card_in_the_list_to_return_from_y"
+   "label": "str_select_spell_card_to_destroy",
+   "en": "Select Spell Card to destroy.",
+   "jp": "破壊する魔法カードを指定してください。"
   },
   {
-   "asciz": "Select card in the list to return from your opponent's hand to the Deck.",
-   "glyphs_jp": "デッキへ戻す相手の手札を一覧から選んでください。"
+   "label": "str_select_5_s_7_monster_to_destroy",
+   "en": "Select @5%s@7 monster to destroy.",
+   "jp": "破壊する@5%s@7モンスターを指定してください。"
   },
   {
-   "label": "str_select_spell_card_in_the_list_to_add_to"
+   "label": "str_select_monster_to_destroy",
+   "en": "Select monster to destroy.",
+   "jp": "破壊するモンスターを指定してください。"
   },
   {
-   "asciz": "Select Spell Card in the list to add to your hand.",
-   "glyphs_jp": "手札に加える魔法カードを一覧から選んでください。"
+   "label": "str_select_monster_to_return_to_the_hand",
+   "en": "Select monster to return to the hand.",
+   "jp": "手札に戻すモンスターを指定してください。"
   },
   {
-   "label": "str_select_opponents_face_up_monster_to_cha"
+   "label": "str_select_1_monster_as_a_target",
+   "en": "Select 1 monster as a target.",
+   "jp": "対象とするモンスターを１体指定してください。"
   },
   {
-   "asciz": "Select opponent's face-up monster to change position.",
-   "glyphs_jp": "表示形式を変更する相手の表側表示モンスターを選んでください。"
+   "label": "str_select_1_opponents_face_down_card_as_a",
+   "en": "Select 1 opponent's face-down card as a target.",
+   "jp": "対象とする相手の裏側表示のカードを１枚指定してください。"
   },
   {
-   "label": "str_will_you_change_the_position_of_your_opp"
+   "label": "str_select_1st_card_to_destroy",
+   "en": "Select 1st card to destroy.",
+   "jp": "破壊する１枚目のカードを指定してください。"
   },
   {
-   "asciz": "Will you change the position of your opponent's face-up monster?",
-   "glyphs_jp": "相手の表側表示モンスターの表示形式を変更しますか？"
+   "label": "str_select_2nd_card_to_destroy",
+   "en": "Select 2nd card to destroy.",
+   "jp": "破壊する２枚目のカードを指定してください。"
   },
   {
-   "label": "str_will_you_special_summon_a_fusion_materia"
+   "label": "str_will_you_return_a_monster_to_the_hand",
+   "en": "Will you return a monster to the hand?",
+   "jp": "モンスターを手札に戻しますか？"
   },
   {
-   "asciz": "Will you Special Summon a Fusion-Material Monster to the field?",
-   "glyphs_jp": "融合素材モンスターを場に特殊召喚しますか？"
+   "label": "str_start_to_calculate_battle_damage",
+   "en": "Start to calculate battle damage.",
+   "jp": "ダメージ計算を開始します。"
   },
   {
-   "label": "str_select_removed_card_in_the_list_to_retur"
+   "label": "str_will_you_return_another_monster_to_the_h",
+   "en": "Will you return another monster to the hand?",
+   "jp": "さらにモンスターを手札に戻しますか？"
   },
   {
-   "asciz": "Select removed card in the list to return to the Graveyard.",
-   "glyphs_jp": "墓地へ戻す除外されたカードを一覧から選んでください。"
+   "label": "str_select_2nd_monster_to_destroy",
+   "en": "Select 2nd monster to destroy.",
+   "jp": "破壊する２体目のモンスターを指定して下さい。"
   },
   {
-   "label": "str_select_fusion_monster_in_the_list_to_spe"
+   "label": "str_select_and_gain_control_of_1_opponents_2",
+   "en": "Select and gain control of 1 opponent's monster.",
+   "jp": "コントロールを得る相手のモンスターを１体指定してください。"
   },
   {
-   "asciz": "Select Fusion Monster in the list to Special Summon.",
-   "glyphs_jp": "特殊召喚する融合モンスターを一覧より選択してください。"
+   "label": "str_select_and_gain_control_of_1_opponents",
+   "en": "Select and gain control of 1 opponent's face-up monster.",
+   "jp": "コントロールを得る相手の表側表示モンスターを１体指定してください。"
   },
   {
-   "label": "str_select_6_d_7_monsters_in_the_list_to_use"
+   "label": "str_select_your_monster_to_equip",
+   "en": "Select your monster to equip.",
+   "jp": "装備する自分のモンスターを指定してください。"
   },
   {
-   "asciz": "Select @6%d@7 monsters in the list to use as Fusion-Material.",
-   "glyphs_jp": "融合の素材とするモンスターを一覧より@6%d@7体選んでください。"
+   "label": "str_select_1_face_down_defense_position_mons",
+   "en": "Select 1 face-down Defense Position monster to destroy.",
+   "jp": "破壊する裏守備モンスターを１体指定してください。"
   },
   {
-   "label": "str_incorrect_fusion_material_for_5_s_7_sele"
+   "label": "str_you_must_remove_6_d_7_spell_counters_to",
+   "en": "You must remove @6%d@7 Spell Counters to destroy this monster.  OK?",
+   "jp": "このモンスターを破壊するために魔力カウンターを@6%d@7個取り除きます。よろしいですか？"
   },
   {
-   "asciz": "Incorrect Fusion-Material for @5%s@7.  Select correct Fusion-Material Monsters.",
-   "glyphs_jp": "@5%s@7の融合素材として正しくありません。正しい融合素材モンスターを選択して下さい。"
+   "label": "str_put_spell_counter_on_the_card",
+   "en": "Put Spell Counter on the card?",
+   "jp": "魔力カウンターをカードへ乗せますか？"
   },
   {
-   "label": "str_select_target_card_from_list"
+   "label": "str_select_1_of_your_monsters_to_recover",
+   "en": "Select 1 of your monsters to recover.",
+   "jp": "回収する自分のモンスターを１体指定してください。"
   },
   {
-   "asciz": "Select target card from list.",
-   "glyphs_jp": "対象とするカードをリストから選択してください。"
+   "label": "str_select_1_of_your_monsters_to_remove",
+   "en": "Select 1 of your monsters to remove.",
+   "jp": "除外する自分のモンスターを１体指定してください。"
   },
   {
-   "label": "str_select_trap_card_to_destroy"
+   "label": "str_which_points_will_you_increase_by_700",
+   "en": "Which points will you increase by 700?",
+   "jp": "どちらの値を７００アップしますか？"
   },
   {
-   "asciz": "Select Trap Card to destroy.",
-   "glyphs_jp": "破壊する罠カードを指定してください。"
+   "en": "",
+   "jp": "相手フィールド上の表側攻撃表示モンスター１体を表側守備表示にしますか？"
   },
   {
-   "label": "str_select_trap_card_in_the_list_to_add_to_y"
+   "label": "str_select_1_face_up_trap_card_to_destroy",
+   "en": "Select 1 face-up Trap Card to destroy.",
+   "jp": "破壊する表側表示の罠カードを１枚指定してください。"
   },
   {
-   "asciz": "Select Trap Card in the list to add to your hand.",
-   "glyphs_jp": "手札に加える罠カードを一覧から選んでください。"
+   "label": "str_select_your_1st_monster",
+   "en": "Select your 1st monster.",
+   "jp": "１体目の自分のモンスターを指定してください。"
   },
   {
-   "label": "str_select_opponents_monster_to_return_to_t"
+   "label": "str_select_your_2nd_monster",
+   "en": "Select your 2nd monster.",
+   "jp": "２体目の自分のモンスターを指定してください。"
   },
   {
-   "asciz": "Select opponent's monster to return to the hand.",
-   "glyphs_jp": "手札に戻す相手のモンスターを指定してください。"
+   "label": "str_will_you_remove_this_card_5_s_7_and_your",
+   "en": "Will you remove this card @5%s@7 and your opponent's monster @5%s@7?",
+   "jp": "このカード@5%s@7と相手モンスター@5%s@7を除外しますか？"
   },
   {
-   "label": "str_select_opponents_monster_to_destroy"
+   "label": "str_select_monster_to_increase_atk",
+   "en": "Select monster to increase ATK.",
+   "jp": "攻撃力をアップするモンスターを指定してください。"
   },
   {
-   "asciz": "Select opponent's monster to destroy.",
-   "glyphs_jp": "破壊する相手のモンスターを指定してください。"
+   "label": "str_select_monster_to_increase_def",
+   "en": "Select monster to increase DEF.",
+   "jp": "守備力をアップするモンスターを指定してください。"
   },
   {
-   "label": "str_select_opponents_monster_to_absorb"
+   "label": "str_select_monster_to_decrease_def",
+   "en": "Select monster to decrease DEF.",
+   "jp": "守備力をダウンするモンスターを指定してください。"
   },
   {
-   "asciz": "Select opponent's monster to absorb.",
-   "glyphs_jp": "吸収する相手のモンスターを指定してください。"
+   "label": "str_select_opponents_monster_to_switch_to_d",
+   "en": "Select opponent's monster to switch to Defense Position.",
+   "jp": "守備表示にする相手のモンスターを指定してください。"
   },
   {
-   "label": "str_select_opponents_monster_as_a_target"
+   "label": "str_select_monster_to_turn_face_down",
+   "en": "Select monster to turn face-down.",
+   "jp": "裏側表示にするモンスターを指定してください。"
   },
   {
-   "asciz": "Select opponent's monster as a target.",
-   "glyphs_jp": "対象とする相手のモンスターを指定してください。"
+   "label": "str_select_5_s_7_to_switch_to_defense_positi",
+   "en": "Select @5%s@7 to switch to Defense Position.",
+   "jp": "守備表示にする@5%s@7を指定して下さい。"
   },
   {
-   "label": "str_select_monster_to_equip"
+   "label": "str_select_equip_card_to_switch",
+   "en": "Select Equip Card to switch.",
+   "jp": "移し変える装備カードを指定してください。"
   },
   {
-   "asciz": "Select monster to equip.",
-   "glyphs_jp": "装備するモンスターを指定してください。"
+   "label": "str_select_monster_to_switch_5_s_7_to",
+   "en": "Select monster to switch @5%s@7 to.",
+   "jp": "@5%s@7を移し変えるモンスターを選んでください。"
   },
   {
-   "label": "str_select_opponents_monster_to_switch_to_a"
+   "label": "str_select_spell_trap_card_to_destroy",
+   "en": "Select Spell/Trap Card to destroy.",
+   "jp": "破壊する魔法・罠カードを指定してください。"
   },
   {
-   "asciz": "Select opponent's monster to switch to Attack Position.",
-   "glyphs_jp": "攻撃表示にする相手のモンスターを指定してください。"
+   "label": "str_select_opponents_spell_trap_card_to_des",
+   "en": "Select opponent's Spell/Trap Card to destroy.",
+   "jp": "破壊する相手の魔法・罠カードを指定してください。"
   },
   {
-   "label": "str_select_2_fusion_material_monsters_in_the"
+   "label": "str_select_face_down_monster_to_remove",
+   "en": "Select face-down monster to remove.",
+   "jp": "除外する裏側表示のモンスターを指定してください。"
   },
   {
-   "asciz": "Select 2 Fusion-Material Monsters in the list to add to your hand.",
-   "glyphs_jp": "手札に加える融合素材モンスターを一覧から２枚選んでください。"
+   "label": "str_select_face_down_spell_trap_card_to_remo",
+   "en": "Select face-down Spell/Trap Card to remove.",
+   "jp": "除外する裏側表示の魔法・罠を指定してください。"
   },
   {
-   "label": "str_that_monster_is_not_required_to_special"
+   "label": "str_select_1_opponents_monster_to_switch_co",
+   "en": "Select 1 opponent's monster to switch control with.",
+   "jp": "コントロールを交換する相手のモンスターを１体指定してください。"
   },
   {
-   "asciz": "That monster is not required to Special Summon @5%s@7.  Select correct monster.",
-   "glyphs_jp": "@5%s@7を特殊召喚する為に必要なモンスターではありません。正しいモンスターを指定して下さい。"
+   "label": "str_select_monster_to_halve_its_atk",
+   "en": "Select monster to halve its ATK.",
+   "jp": "攻撃力を半分にするモンスターを指定してください。"
   },
   {
-   "label": "str_select_1_card_on_opponents_field_to_ret"
+   "label": "str_select_2_cards_in_the_list_to_add_to_you",
+   "en": "Select 2 cards in the list to add to your hand.",
+   "jp": "手札へ加えるカードを一覧から２枚選んでください。"
   },
   {
-   "asciz": "Select 1 card on opponent's field to return to the Deck.",
-   "glyphs_jp": "デッキに戻す相手フィールド上のカードを１枚指定して下さい。"
+   "label": "str_select_card_to_put_spell_counter_on",
+   "en": "Select card to put Spell Counter on.",
+   "jp": "魔力カウンターを乗せるカードを指定して下さい。"
   },
   {
-   "label": "str_select_card_on_the_field_to_destroy"
+   "label": "str_select_opponents_monster_to_offer_2",
+   "en": "Select opponent's monster to offer.",
+   "jp": "生け贄に捧げる相手のモンスターを選んでください。"
   },
   {
-   "asciz": "Select card on the field to destroy.",
-   "glyphs_jp": "破壊するフィールド上のカードを選んでください。"
+   "label": "str_select_face_up_5_s_7_or_5_s_7_monster_on",
+   "en": "Select face-up @5%s@7 or @5%s@7 monster on your field.",
+   "jp": "自分の場にある表側表示の@5%s@7、または@5%s@7のモンスターを指定してください。"
   },
   {
-   "label": "str_select_spell_card_to_destroy"
+   "label": "str_select_opponents_s_monster_to_gain_contr",
+   "en": "Select opponent's @5%s@7 monster to gain control of.",
+   "jp": "コントロールを得る相手の@5%s@7モンスターを選んでください。"
   },
   {
-   "asciz": "Select Spell Card to destroy.",
-   "glyphs_jp": "破壊する魔法カードを指定してください。"
+   "label": "str_select_6_d_7_cards_in_the_list",
+   "en": "Select @6%d@7 cards in the list.",
+   "jp": "一覧からカードを@6%d@7枚選択して下さい。"
   },
   {
-   "label": "str_select_5_s_7_monster_to_destroy"
+   "label": "str_select_6_d_7_of_your_opponents_cards_in",
+   "en": "Select @6%d@7 of your opponent's cards in the list to send to the Graveyard.",
+   "jp": "墓地へ送る相手のカードを一覧から@6%d@7枚選んでください。"
   },
   {
-   "asciz": "Select @5%s@7 monster to destroy.",
-   "glyphs_jp": "破壊する@5%s@7モンスターを指定してください。"
+   "label": "str_select_monster_to_switch_to_face_down_de",
+   "en": "Select monster to switch to face-down Defense Position.",
+   "jp": "裏側守備表示にするモンスターを選んでください。"
   },
   {
-   "label": "str_select_monster_to_destroy"
+   "label": "str_select_another_monster_to_offer",
+   "en": "Select another monster to offer.",
+   "jp": "生け贄に捧げるモンスターを更に１体指定してください。"
   },
   {
-   "asciz": "Select monster to destroy.",
-   "glyphs_jp": "破壊するモンスターを指定してください。"
+   "label": "str_select_6_d_7_monsters_to_remove_from_the",
+   "en": "Select @6%d@7 monsters to remove from the Graveyard.",
+   "jp": "墓地より取り除くモンスターを@6%d@7体選んでください。"
   },
   {
-   "label": "str_select_monster_to_return_to_the_hand"
+   "label": "str_there_are_6_d_7_remaining",
+   "en": "There are @6%d@7 remaining.",
+   "jp": "残り@6%d@7体です。"
   },
   {
-   "asciz": "Select monster to return to the hand.",
-   "glyphs_jp": "手札に戻すモンスターを指定してください。"
+   "label": "str_select_opponents_spell_trap_card_to_retu",
+   "en": "Select opponent's Spell/Trap Card to return to the hand.",
+   "jp": "手札に戻す相手の魔法・罠カードを指定してください。"
   },
   {
-   "label": "str_select_1_monster_as_a_target"
+   "label": "str_select_trap_card_to_activate_by_force",
+   "en": "Select Trap Card to activate by force.",
+   "jp": "強制発動させる罠を選んでください。"
   },
   {
-   "asciz": "Select 1 monster as a target.",
-   "glyphs_jp": "対象とするモンスターを１体指定してください。"
+   "label": "str_select_fusion_monster_to_return_to_the_d",
+   "en": "Select Fusion Monster to return to the Deck.",
+   "jp": "デッキに戻す融合モンスターを指定してください。"
   },
   {
-   "label": "str_select_1_opponents_face_down_card_as_a"
+   "label": "str_you_summoned_a_monster",
+   "en": "You Summoned a monster.",
+   "jp": "あなたがモンスターを召喚しました。"
   },
   {
-   "asciz": "Select 1 opponent's face-down card as a target.",
-   "glyphs_jp": "対象とする相手の裏側表示のカードを１枚指定してください。"
+   "label": "str_your_opponent_summoned_a_monster",
+   "en": "Your opponent Summoned a monster.",
+   "jp": "相手がモンスターを召喚しました。"
   },
   {
-   "label": "str_select_1st_card_to_destroy"
+   "label": "str_you_flip_summoned_a_monster",
+   "en": "You Flip Summoned a monster.",
+   "jp": "あなたがモンスターを反転召喚しました。"
   },
   {
-   "asciz": "Select 1st card to destroy.",
-   "glyphs_jp": "破壊する１枚目のカードを指定してください。"
+   "label": "str_your_opponent_flip_summoned_a_monster",
+   "en": "Your opponent Flip Summoned a monster.",
+   "jp": "相手がモンスターを反転召喚しました。"
   },
   {
-   "label": "str_select_2nd_card_to_destroy"
+   "label": "str_you_special_summoned_a_monster",
+   "en": "You Special Summoned a monster.",
+   "jp": "あなたがモンスターを特殊召喚しました。"
   },
   {
-   "asciz": "Select 2nd card to destroy.",
-   "glyphs_jp": "破壊する２枚目のカードを指定してください。"
+   "label": "str_your_opponent_special_summoned_a_monster",
+   "en": "Your opponent Special Summoned a monster.",
+   "jp": "相手がモンスターを特殊召喚しました。"
   },
   {
-   "label": "str_will_you_return_a_monster_to_the_hand"
+   "label": "str_you_he_set_a_monster",
+   "en": "You he Set a monster.",
+   "jp": "あなたがモンスターをセットしました。"
   },
   {
-   "asciz": "Will you return a monster to the hand?",
-   "glyphs_jp": "モンスターを手札に戻しますか？"
+   "label": "str_your_opponent_set_a_monster",
+   "en": "Your opponent Set a monster.",
+   "jp": "相手がモンスターをセットしました。"
   },
   {
-   "label": "str_start_to_calculate_battle_damage"
+   "label": "str_the_target_of_attack_is_5_s_7_6_d_7_atk",
+   "en": "The target of attack is @5%s@7 (@6%d@7 ATK/@6%d@7 DEF).",
+   "jp": "攻撃対象は@5%s@7（攻@6%d@7／守@6%d@7）です。"
   },
   {
-   "asciz": "Start to calculate battle damage.",
-   "glyphs_jp": "ダメージ計算を開始します。"
+   "label": "str_monster_has_switched_position",
+   "en": "Monster has switched position.",
+   "jp": "モンスターの表示形式が変えられました。"
   },
   {
-   "label": "str_will_you_return_another_monster_to_the_h"
+   "en": "Monster Flipped face-up.",
+   "jp": "モンスターが表になりました。"
   },
   {
-   "asciz": "Will you return another monster to the hand?",
-   "glyphs_jp": "さらにモンスターを手札に戻しますか？"
+   "en": "Control of monster transferred.",
+   "jp": "モンスターのコントロールが移りました。"
   },
   {
-   "label": "str_select_2nd_monster_to_destroy"
+   "label": "L_0801469B00",
+   "en": "Reverse Effect activated as the result of battle.",
+   "jp": "戦闘によってリバース効果が発動しました。"
   },
   {
-   "asciz": "Select 2nd monster to destroy.",
-   "glyphs_jp": "破壊する２体目のモンスターを指定して下さい。"
+   "label": "str_you_declared_an_attack",
+   "en": "You declared an attack.",
+   "jp": "あなたが戦闘を宣言しました。"
   },
   {
-   "label": "str_select_and_gain_control_of_1_opponents_2"
+   "label": "str_your_opponent_declared_an_attack",
+   "en": "Your opponent declared an attack.",
+   "jp": "相手が戦闘を宣言しました。"
   },
   {
-   "asciz": "Select and gain control of 1 opponent's monster.",
-   "glyphs_jp": "コントロールを得る相手のモンスターを１体指定してください。"
+   "label": "str_a_monster_was_destroyed_in_battle",
+   "en": "A monster was destroyed in battle.",
+   "jp": "戦闘によってモンスターが破壊されました。"
   },
   {
-   "label": "str_select_and_gain_control_of_1_opponents"
+   "label": "str_you_received_battle_damage",
+   "en": "You received battle damage.",
+   "jp": "戦闘ダメージが発生しました。"
   },
   {
-   "asciz": "Select and gain control of 1 opponent's face-up monster.",
-   "glyphs_jp": "コントロールを得る相手の表側表示モンスターを１体指定してください。"
+   "en": "You dealt battle damage to your opponent.",
+   "jp": "相手に戦闘ダメージを与えました。"
   },
   {
-   "label": "str_select_your_monster_to_equip"
+   "en": "You have received Counter Damage as a result of battle.",
+   "jp": "あなたは戦闘によって反射ダメージを受けました。"
   },
   {
-   "asciz": "Select your monster to equip.",
-   "glyphs_jp": "装備する自分のモンスターを指定してください。"
+   "en": "Your opponent has received Counter Damage as a result of battle.",
+   "jp": "相手に反射ダメージを与えました。"
   },
   {
-   "label": "str_select_1_face_down_defense_position_mons"
+   "label": "str_you_received_damage",
+   "en": "You received damage.",
+   "jp": "ダメージが発生しました。"
   },
   {
-   "asciz": "Select 1 face-down Defense Position monster to destroy.",
-   "glyphs_jp": "破壊する裏守備モンスターを１体指定してください。"
+   "en": "You dealt damage to your opponent.",
+   "jp": "相手にダメージを与えました。"
   },
   {
-   "label": "str_you_must_remove_6_d_7_spell_counters_to"
+   "en": "Spell Card destroyed.",
+   "jp": "魔法カードが破壊されました。"
   },
   {
-   "asciz": "You must remove @6%d@7 Spell Counters to destroy this monster.  OK?",
-   "glyphs_jp": "このモンスターを破壊するために魔力カウンターを@6%d@7個取り除きます。よろしいですか？"
+   "en": "Trap Card destroyed.",
+   "jp": "罠カードが破壊されました。"
   },
   {
-   "label": "str_put_spell_counter_on_the_card"
+   "en": "A Continuous Trap Card has been played.",
+   "jp": "永続罠がプレイされました。"
   },
   {
-   "asciz": "Put Spell Counter on the card?",
-   "glyphs_jp": "魔力カウンターをカードへ乗せますか？"
+   "en": "A Continuous Spell Card has been played.",
+   "jp": "永続魔法がプレイされました。"
   },
   {
-   "label": "str_select_1_of_your_monsters_to_recover"
+   "en": "Field Spell has been used.",
+   "jp": "フィールド魔法がプレイされました。"
   },
   {
-   "asciz": "Select 1 of your monsters to recover.",
-   "glyphs_jp": "回収する自分のモンスターを１体指定してください。"
+   "label": "str_the_equip_card_has_equipped_on_the_monst",
+   "en": "The Equip Card has equipped on the monster.",
+   "jp": "装備カードがモンスターに装備されました。"
   },
   {
-   "label": "str_select_1_of_your_monsters_to_remove"
+   "label": "str_select_5_s_7_to_remove_from_the_field",
+   "en": "Select @5%s@7 to remove from the field.",
+   "jp": "場から除外する@5%s@7を選択して下さい。"
   },
   {
-   "asciz": "Select 1 of your monsters to remove.",
-   "glyphs_jp": "除外する自分のモンスターを１体指定してください。"
+   "label": "str_will_you_draw_a_card",
+   "en": "Will you draw a card?",
+   "jp": "カードをドローしますか？"
   },
   {
-   "label": "str_which_points_will_you_increase_by_700"
+   "en": "A monster has been returned from the field to the hand.",
+   "jp": "場のモンスターが手札に戻されました。"
   },
   {
-   "asciz": "Which points will you increase by 700?",
-   "glyphs_jp": "どちらの値を７００アップしますか？"
+   "en": "A card has been sent from the Deck to the Graveyard.",
+   "jp": "デッキから墓地へカードが送られました。"
   },
   {
-   "space": 2,
-   "glyphs_jp": "相手フィールド上の表側攻撃表示モンスター１体を表側守備表示にしますか？"
+   "en": "Discarded.",
+   "jp": "あなたが手札を捨てました。"
   },
   {
-   "label": "str_select_1_face_up_trap_card_to_destroy"
+   "en": "Opponent has discarded.",
+   "jp": "相手が手札を捨てました。"
   },
   {
-   "asciz": "Select 1 face-up Trap Card to destroy.",
-   "glyphs_jp": "破壊する表側表示の罠カードを１枚指定してください。"
+   "label": "str_card_was_sent_to_the_graveyard",
+   "en": "Card was sent to the Graveyard.",
+   "jp": "カードが墓地へ送られました。"
   },
   {
-   "label": "str_select_your_1st_monster"
+   "label": "str_activate_the_effect_of_spell_trap_effect",
+   "en": "Activate the effect of Spell/Trap/Effect Monster?",
+   "jp": "魔法・罠・効果モンスターの効果を発動しますか？"
   },
   {
-   "asciz": "Select your 1st monster.",
-   "glyphs_jp": "１体目の自分のモンスターを指定してください。"
+   "label": "str_select_spell_trap_card_to_chain_and_acti",
+   "en": "Select Spell/Trap Card to chain and activate.",
+   "jp": "チェーンして発動する魔法・罠を選択してください。"
   },
   {
-   "label": "str_select_your_2nd_monster"
+   "label": "str_select_spell_trap_card_to_activate",
+   "en": "Select Spell/Trap Card to activate.",
+   "jp": "発動する魔法・罠を選択してください。"
   },
   {
-   "asciz": "Select your 2nd monster.",
-   "glyphs_jp": "２体目の自分のモンスターを指定してください。"
+   "label": "str_offer_monsters_to_meet_level_stars_requi",
+   "en": "Offer monsters to meet Level Stars requirement.",
+   "jp": "必要な星の数だけモンスターを生け贄に捧げてください。"
   },
   {
-   "label": "str_will_you_remove_this_card_5_s_7_and_your"
+   "label": "str_return_5_s_7_in_the_graveyard_to_the_han",
+   "en": "Return @5%s@7 in the Graveyard to the hand?",
+   "jp": "墓地にある@5%s@7を手札に戻しますか？"
   },
   {
-   "asciz": "Will you remove this card @5%s@7 and your opponent's monster @5%s@7?",
-   "glyphs_jp": "このカード@5%s@7と相手モンスター@5%s@7を除外しますか？"
+   "label": "str_select_card_to_add_to_the_deck",
+   "en": "Select card to add to the Deck.",
+   "jp": "デッキへ加えるカードを選んでください。"
   },
   {
-   "label": "str_select_monster_to_increase_atk"
+   "label": "str_offer_5_s_7_on_the_field",
+   "en": "Offer @5%s@7 on the field.",
+   "jp": "場の@5%s@7を生け贄に捧げてください。"
   },
   {
-   "asciz": "Select monster to increase ATK.",
-   "glyphs_jp": "攻撃力をアップするモンスターを指定してください。"
+   "label": "str_select_monster_card_zone_location_to_ren",
+   "en": "Select Monster Card Zone location to render unusable.",
+   "jp": "使用不可能とするモンスターカードゾーンを選んでください。"
   },
   {
-   "label": "str_select_monster_to_increase_def"
+   "label": "str_select_another_monster_card_zone_locatio",
+   "en": "Select another Monster Card Zone location to render unusable.",
+   "jp": "使用不可能とするモンスターカードゾーンを更にもう１箇所選んでください。"
   },
   {
-   "asciz": "Select monster to increase DEF.",
-   "glyphs_jp": "守備力をアップするモンスターを指定してください。"
+   "label": "str_will_you_make_your_opponents_monster_ca",
+   "en": "Will you make your opponent's Monster Card Zone location unusable?",
+   "jp": "相手のモンスターカードゾーンを使用不可能にしますか？"
   },
   {
-   "label": "str_select_monster_to_decrease_def"
+   "label": "str_will_you_make_another_opponents_monster",
+   "en": "Will you make another opponent's Monster Card Zone location unusable?",
+   "jp": "更に相手のモンスターカードゾーンを使用不可能にしますか？"
   },
   {
-   "asciz": "Select monster to decrease DEF.",
-   "glyphs_jp": "守備力をダウンするモンスターを指定してください。"
+   "label": "str_will_you_target_atk_or_def",
+   "en": "Will you target ATK or DEF?",
+   "jp": "攻撃力と守備力のどちらを対象としますか？"
   },
   {
-   "label": "str_select_opponents_monster_to_switch_to_d"
+   "label": "str_select_5_s_7_monster_and_5_s_7_monster_t",
+   "en": "Select @5%s@7 monster and @5%s@7 monster to remove from the Graveyard.",
+   "jp": "墓地から取り除く@5%s@7モンスターと@5%s@7モンスターを選んでください。"
   },
   {
-   "asciz": "Select opponent's monster to switch to Defense Position.",
-   "glyphs_jp": "守備表示にする相手のモンスターを指定してください。"
+   "label": "str_select_6_d_7_5_s_7_monsters_to_remove_fr",
+   "en": "Select @6%d@7 @5%s@7 monsters to remove from the Graveyard.",
+   "jp": "墓地から取り除く@5%s@7モンスターを@6%d@7体選んでください。"
   },
   {
-   "label": "str_select_monster_to_turn_face_down"
+   "label": "str_select_opponents_monster_to_offer",
+   "en": "Select opponent's monster to offer.",
+   "jp": "生贄に捧げる相手のモンスターを選んでください。"
   },
   {
-   "asciz": "Select monster to turn face-down.",
-   "glyphs_jp": "裏側表示にするモンスターを指定してください。"
+   "label": "str_select_another_opponents_monster_to_off",
+   "en": "Select another opponent's monster to offer.",
+   "jp": "更に生贄に捧げる相手のモンスターを選んでください。"
   },
   {
-   "label": "str_select_5_s_7_to_switch_to_defense_positi"
+   "label": "str_will_you_end_the_battle_phase",
+   "en": "Will you end the Battle Phase?",
+   "jp": "バトルフェイズを終了しますか？"
   },
   {
-   "asciz": "Select @5%s@7 to switch to Defense Position.",
-   "glyphs_jp": "守備表示にする@5%s@7を指定して下さい。"
+   "label": "str_its_the_damage_step",
+   "en": "It's the Damage Step.",
+   "jp": "ダメージステップです。"
   },
   {
-   "label": "str_select_equip_card_to_switch"
+   "en": "Select your opponent's monster to attack.",
+   "jp": "攻撃する相手のモンスターを選んでください。"
   },
   {
-   "asciz": "Select Equip Card to switch.",
-   "glyphs_jp": "移し変える装備カードを指定してください。"
+   "en": "This monster can attack your opponent's LP directly.  Will you attack your opponent's LP directly?",
+   "jp": "このモンスターは相手のＬＰに直接攻撃をすることができます。相手のＬＰに直接攻撃しますか？"
   },
   {
-   "label": "str_select_monster_to_switch_5_s_7_to"
+   "label": "str_will_you_switch_your_opponents_face_up",
+   "en": "Will you switch your opponent's face-up monster on the field to face-down Defense Position?",
+   "jp": "相手フィールド上の表側表示モンスターを裏側守備表示にしますか？"
   },
   {
-   "asciz": "Select monster to switch @5%s@7 to.",
-   "glyphs_jp": "@5%s@7を移し変えるモンスターを選んでください。"
+   "label": "str_5_s_7_has_been_selected_as_attack_target_3",
+   "en": "@5%s@7 has been selected as attack target.  Will you activate effect to reduce your opponent's ATK to 0?",
+   "jp": "@5%s@7が攻撃対象に選ばれました。効果を発動して相手の攻撃力を０にしますか？"
   },
   {
-   "label": "str_select_spell_trap_card_to_destroy"
+   "label": "str_5_s_7_has_been_selected_as_attack_target_2",
+   "en": "@5%s@7 has been selected as attack target.  Will you activate effect and have your opponent's monster receive the attack instead?",
+   "jp": "@5%s@7が攻撃対象に選ばれました。効果を発動して相手のモンスターに代わりに攻撃を受けさせますか？"
   },
   {
-   "asciz": "Select Spell/Trap Card to destroy.",
-   "glyphs_jp": "破壊する魔法・罠カードを指定してください。"
+   "label": "str_you_have_received_battle_damage_will_you",
+   "en": "You have received battle damage.  Will you discard @5%s@7 from your hand and reduce the damage to 0?",
+   "jp": "戦闘ダメージを受けました。手札から@5%s@7を捨ててダメージを０にしますか？"
   },
   {
-   "label": "str_select_opponents_spell_trap_card_to_des"
+   "label": "str_start_over",
+   "en": "Start over",
+   "jp": "最初からやり直す"
   },
   {
-   "asciz": "Select opponent's Spell/Trap Card to destroy.",
-   "glyphs_jp": "破壊する相手の魔法・罠カードを指定してください。"
+   "en": "Will you end the Main Phase?",
+   "jp": "メインフェイズを終了しますか？"
   },
   {
-   "label": "str_select_face_down_monster_to_remove"
+   "label": "str_will_you_end_your_turn",
+   "en": "Will you end your turn?",
+   "jp": "自分のターンを終了しますか？"
   },
   {
-   "asciz": "Select face-down monster to remove.",
-   "glyphs_jp": "除外する裏側表示のモンスターを指定してください。"
+   "en": "Continue",
+   "jp": "続ける"
   },
   {
-   "label": "str_select_face_down_spell_trap_card_to_remo"
+   "label": "str_you_must_pay_6_d_7_lp_to_maintain_5_s_7",
+   "en": "You must pay @6%d@7 LP to maintain @5%s@7 on the field.  Will you pay the maintenance cost?",
+   "jp": "@5%s@7を場に維持するために@6%d@7ＬＰ必要です。維持コストを支払いますか？"
   },
   {
-   "asciz": "Select face-down Spell/Trap Card to remove.",
-   "glyphs_jp": "除外する裏側表示の魔法・罠を指定してください。"
+   "label": "str_will_you_offer_a_monster_on_your_field_t_2",
+   "en": "Will you offer a monster on your field to maintain @5%s@7 on the field?",
+   "jp": "@5%s@7を場に維持するために自分の場のモンスターを生贄に捧げますか？"
   },
   {
-   "label": "str_select_1_opponents_monster_to_switch_co"
+   "label": "str_you_will_see_the_details_of_the_card_5_s_2",
+   "en": "You will see the details of the card @5%s@7.  When you are finished, press the A Button or B Button.",
+   "jp": "カード@5%s@7の詳細を確認します。確認し終わったらＡボタンかＢボタンを押してください。"
   },
   {
-   "asciz": "Select 1 opponent's monster to switch control with.",
-   "glyphs_jp": "コントロールを交換する相手のモンスターを１体指定してください。"
+   "label": "str_discard_hand",
+   "en": "Discard hand.",
+   "jp": "手札を捨ててください。"
   },
   {
-   "label": "str_select_monster_to_halve_its_atk"
+   "label": "str_there_is_no_card_that_can_be_the_target",
+   "en": "There is no card that can be the target.",
+   "jp": "対象とできるカードがありません。"
   },
   {
-   "asciz": "Select monster to halve its ATK.",
-   "glyphs_jp": "攻撃力を半分にするモンスターを指定してください。"
+   "label": "str_select_level_4_or_below_monster_to_set",
+   "en": "Select Level 4-or-below monster to Set.",
+   "jp": "セットするレベル４以下のモンスターを選んでください。"
   },
   {
-   "label": "str_select_2_cards_in_the_list_to_add_to_you"
+   "label": "str_select_monster_in_the_list_to_play_from",
+   "en": "Select monster in the list to play from the Graveyard.",
+   "jp": "墓地からプレイするモンスターを一覧から選んでください。"
   },
   {
-   "asciz": "Select 2 cards in the list to add to your hand.",
-   "glyphs_jp": "手札へ加えるカードを一覧から２枚選んでください。"
+   "label": "str_select_monster_in_the_list_to_set_from_t",
+   "en": "Select monster in the list to Set from the Graveyard.",
+   "jp": "墓地からセットするモンスターを一覧から選んでください。"
   },
   {
-   "label": "str_select_card_to_put_spell_counter_on"
+   "label": "str_select_monster_in_the_list_to_special_su",
+   "en": "Select monster in the list to Special Summon from the Graveyard.",
+   "jp": "墓地から特殊召喚するモンスターを一覧から選んでください。"
   },
   {
-   "asciz": "Select card to put Spell Counter on.",
-   "glyphs_jp": "魔力カウンターを乗せるカードを指定して下さい。"
+   "label": "str_select_type",
+   "en": "Select Type.",
+   "jp": "種族を選んでください。"
   },
   {
-   "label": "str_select_opponents_monster_to_offer_2"
+   "label": "str_select_attribute",
+   "en": "Select Attribute.",
+   "jp": "属性を選んでください。"
   },
   {
-   "asciz": "Select opponent's monster to offer.",
-   "glyphs_jp": "生け贄に捧げる相手のモンスターを選んでください。"
+   "label": "str_you_can_change_the_order_of_the_cards",
+   "en": "You can change the order of the cards.",
+   "jp": "カードの順番を入れ替えられます。"
   },
   {
-   "label": "str_select_face_up_5_s_7_or_5_s_7_monster_on"
+   "label": "str_select_face_down_card_on_your_opponents",
+   "en": "Select face-down card on your opponent's field to see.",
+   "jp": "確認する相手の場の裏側表示のカードを選んでください。"
   },
   {
-   "asciz": "Select face-up @5%s@7 or @5%s@7 monster on your field.",
-   "glyphs_jp": "自分の場にある表側表示の@5%s@7、または@5%s@7のモンスターを指定してください。"
+   "label": "str_you_will_see_the_details_of_the_card_5_s",
+   "en": "You will see the details of the card @5%s@7.  When you are finished, press the A Button or B Button.",
+   "jp": "カード@5%s@7の詳細を確認します。確認し終わったらＡボタンかＢボタンを押してください。"
   },
   {
-   "label": "str_select_opponents_s_monster_to_gain_contr"
+   "label": "str_select_1_of_the_5_cards",
+   "en": "Select 1 of the 5 cards.",
+   "jp": "５枚の中から１枚選んでください。"
   },
   {
-   "asciz": "Select opponent's @5%s@7 monster to gain control of.",
-   "glyphs_jp": "コントロールを得る相手の@5%s@7モンスターを選んでください。"
+   "label": "str_select_card_position",
+   "en": "Select card position.",
+   "jp": "表示形式を選んでください。"
   },
   {
-   "label": "str_select_6_d_7_cards_in_the_list"
+   "label": "str_5_s_7_has_been_selected_as_attack_target",
+   "en": "@5%s@7 has been selected as attack target.  Will you activate effect to change attack target to another monster?",
+   "jp": "@5%s@7が攻撃対象に選ばれました。効果を発動して攻撃対象を他のモンスターに移しますか？"
   },
   {
-   "asciz": "Select @6%d@7 cards in the list.",
-   "glyphs_jp": "一覧からカードを@6%d@7枚選択して下さい。"
+   "label": "str_select_1_face_down_monster",
+   "en": "Select 1 face-down monster.",
+   "jp": "裏側表示のモンスターを１体指定してください。"
   },
   {
-   "label": "str_select_6_d_7_of_your_opponents_cards_in"
+   "label": "str_select_1_card_on_the_field_as_a_target",
+   "en": "Select 1 card on the field as a target.",
+   "jp": "フィールドから対象とするカードを１枚選択してください。"
   },
   {
-   "asciz": "Select @6%d@7 of your opponent's cards in the list to send to the Graveyard.",
-   "glyphs_jp": "墓地へ送る相手のカードを一覧から@6%d@7枚選んでください。"
+   "label": "str_select_effect_to_activate",
+   "en": "Select effect to activate:",
+   "jp": "発動する効果を選択してください："
   },
   {
-   "label": "str_select_monster_to_switch_to_face_down_de"
+   "label": "str_select_5_s_7_monster_to_send_to_the_grav",
+   "en": "Select @5%s@7 monster to send to the Graveyard.",
+   "jp": "墓地へ送る@5%s@7モンスターを選んでください。"
   },
   {
-   "asciz": "Select monster to switch to face-down Defense Position.",
-   "glyphs_jp": "裏側守備表示にするモンスターを選んでください。"
+   "label": "str_redo_coin_toss",
+   "en": "Redo coin toss?",
+   "jp": "コイントスをやり直しますか？"
   },
   {
-   "label": "str_select_another_monster_to_offer"
+   "label": "str_select_card_type",
+   "en": "Select card type.",
+   "jp": "カードの種類を選んでください。"
   },
   {
-   "asciz": "Select another monster to offer.",
-   "glyphs_jp": "生け贄に捧げるモンスターを更に１体指定してください。"
+   "en": "Declare monster Level.",
+   "jp": "モンスターのレベルを宣言してください。"
   },
   {
-   "label": "str_select_6_d_7_monsters_to_remove_from_the"
+   "label": "str_5_s_7_has_been_selected_as_the_target",
+   "en": "@5%s@7 has been selected as the target.",
+   "jp": "@5%s@7が対象として選択されました。"
   },
   {
-   "asciz": "Select @6%d@7 monsters to remove from the Graveyard.",
-   "glyphs_jp": "墓地より取り除くモンスターを@6%d@7体選んでください。"
+   "label": "str_will_you_add_1_ritual_monster_card_or_ri",
+   "en": "Will you add 1 Ritual Monster Card or Ritual Spell Card to your hand?",
+   "jp": "儀式モンスターカードまたは儀式魔法カード１枚を手札に加えますか？"
   },
   {
-   "label": "str_there_are_6_d_7_remaining"
+   "label": "str_select_equip_card_to_send_to_the_graveya",
+   "en": "Select Equip Card to send to the Graveyard.",
+   "jp": "墓地へ送る装備カードを選んでください。"
   },
   {
-   "asciz": "There are @6%d@7 remaining.",
-   "glyphs_jp": "残り@6%d@7体です。"
+   "label": "str_select_monster_on_the_field_to_send_to_t",
+   "en": "Select monster on the field to send to the Graveyard.",
+   "jp": "墓地へ送るモンスターをフィールドから選んでください。"
   },
   {
-   "label": "str_select_opponents_spell_trap_card_to_retu"
+   "label": "str_select_spell_trap_card_to_send_to_the_gr",
+   "en": "Select Spell/Trap Card to send to the Graveyard.",
+   "jp": "墓地へ送る魔法・罠カードを指定してください。"
   },
   {
-   "asciz": "Select opponent's Spell/Trap Card to return to the hand.",
-   "glyphs_jp": "手札に戻す相手の魔法・罠カードを指定してください。"
+   "label": "str_will_you_send_another_card_to_the_gravey",
+   "en": "Will you send another card to the Graveyard?",
+   "jp": "更にカードを墓地へ送りますか？"
   },
   {
-   "label": "str_select_trap_card_to_activate_by_force"
+   "label": "str_select_opponents_card_to_destroy",
+   "en": "Select opponent's card to destroy.",
+   "jp": "破壊する相手のカードを指定して下さい。"
   },
   {
-   "asciz": "Select Trap Card to activate by force.",
-   "glyphs_jp": "強制発動させる罠を選んでください。"
+   "label": "str_select_1_monster_on_the_field_to_remove",
+   "en": "Select 1 monster on the field to remove.",
+   "jp": "場から除外するモンスターを１体指定して下さい。"
   },
   {
-   "label": "str_select_fusion_monster_to_return_to_the_d"
+   "label": "str_select_5_s_7_in_the_list_to_place_on_the",
+   "en": "Select @5%s@7 in the list to place on the field.",
+   "jp": "場に出す@5%s@7を一覧より選んでください。"
   },
   {
-   "asciz": "Select Fusion Monster to return to the Deck.",
-   "glyphs_jp": "デッキに戻す融合モンスターを指定してください。"
+   "label": "str_discard_6_d_7_cards_from_your_hand",
+   "en": "Discard @6%d@7 cards from your hand.",
+   "jp": "手札を@6%d@7枚捨ててください。"
   },
   {
-   "label": "str_you_summoned_a_monster"
+   "label": "str_select_5_s_7_to_send_to_the_graveyard",
+   "en": "Select @5%s@7 to send to the Graveyard.",
+   "jp": "墓地へ送る@5%s@7を選んでください。"
   },
   {
-   "asciz": "You Summoned a monster.",
-   "glyphs_jp": "あなたがモンスターを召喚しました。"
+   "label": "str_you_have_not_selected_the_correct_offeri_2",
+   "en": "You have not selected the correct offerings to Special Summon @5%s@7: You have unnecessary cards.",
+   "jp": "@5%s@7を特殊召喚する為の正しい生贄が選択されていません：余計なカードが含まれています。"
   },
   {
-   "label": "str_your_opponent_summoned_a_monster"
+   "label": "str_you_have_not_selected_the_correct_offeri",
+   "en": "You have not selected the correct offerings to Special Summon @5%s@7: You do not have enough ★.",
+   "jp": "@5%s@7を特殊召喚する為の正しい生贄が選択されていません：★が足りません。"
   },
   {
-   "asciz": "Your opponent Summoned a monster.",
-   "glyphs_jp": "相手がモンスターを召喚しました。"
+   "label": "str_will_you_draw_again",
+   "en": "Will you draw again?",
+   "jp": "もう一度ドローしますか？"
   },
   {
-   "label": "str_you_flip_summoned_a_monster"
+   "label": "str_will_you_special_summon_5_s_7_from_the_d",
+   "en": "Will you Special Summon @5%s@7 from the Deck or hand by removing @5%s@7 that was sent to the Graveyard?",
+   "jp": "墓地へ送られた@5%s@7を除外して、デッキまたは手札から@5%s@7を特殊召喚しますか？"
   },
   {
-   "asciz": "You Flip Summoned a monster.",
-   "glyphs_jp": "あなたがモンスターを反転召喚しました。"
+   "label": "str_select_6_d_7_monsters_in_the_list_to_off",
+   "en": "Select @6%d@7 monsters in the list to offer on the field.",
+   "jp": "場から生贄に捧げるモンスターを一覧より@6%d@7体選んでください。"
   },
   {
-   "label": "str_your_opponent_flip_summoned_a_monster"
+   "label": "str_you_did_not_correctly_pay_the_activation",
+   "en": "You did not correctly pay the activation cost for @5%s@7.  Select 1 @5%s@7, @5%s@7, @5%s@7, and @5%s@7 monster.",
+   "jp": "@5%s@7の発動コストとして正しくありません。@5%s@7、@5%s@7、@5%s@7、@5%s@7のモンスターを１体づつ選んでください。"
   },
   {
-   "asciz": "Your opponent Flip Summoned a monster.",
-   "glyphs_jp": "相手がモンスターを反転召喚しました。"
+   "label": "str_will_you_place_a_trap_card_in_your_grave",
+   "en": "Will you place a Trap Card in your Graveyard on top of your Deck?",
+   "jp": "墓地の罠カードをデッキの一番上に戻しますか？"
   },
   {
-   "label": "str_you_special_summoned_a_monster"
+   "label": "str_will_you_place_a_continuous_spell_card_i",
+   "en": "Will you place a Continuous Spell Card in your Graveyard on top of your Deck?",
+   "jp": "墓地の永続魔法カードをデッキの一番上に戻しますか？"
   },
   {
-   "asciz": "You Special Summoned a monster.",
-   "glyphs_jp": "あなたがモンスターを特殊召喚しました。"
+   "label": "str_will_you_destroy_a_spell_trap_card_on_th",
+   "en": "Will you destroy a Spell/Trap Card on the field?",
+   "jp": "フィールド上の魔法・罠カードを破壊しますか？"
   },
   {
-   "label": "str_your_opponent_special_summoned_a_monster"
+   "label": "str_will_you_destroy_another_spell_trap_card",
+   "en": "Will you destroy another Spell/Trap Card on the field?",
+   "jp": "さらにフィールド上の魔法・罠カードを破壊しますか？"
   },
   {
-   "asciz": "Your opponent Special Summoned a monster.",
-   "glyphs_jp": "相手がモンスターを特殊召喚しました。"
+   "label": "str_spell_or_trap_card_has_been_set",
+   "en": "Spell or Trap Card has been Set.",
+   "jp": "魔法または罠がセットされました。"
   },
   {
-   "label": "str_you_he_set_a_monster"
+   "label": "str_the_battle_has_been_rewound_will_you_con",
+   "en": "The battle has been rewound.  Will you continue to battle with this monster @5%s@7?",
+   "jp": "戦闘の巻き戻しが発生しました。このモンスター@5%s@7で引き続き戦闘を行いますか？"
   },
   {
-   "asciz": "You he Set a monster.",
-   "glyphs_jp": "あなたがモンスターをセットしました。"
+   "label": "str_card_with_ninja_in_its_name",
+   "en": "Card with \"Ninja\" in its name",
+   "jp": "「忍者」という名のついたモンスター"
   },
   {
-   "label": "str_your_opponent_set_a_monster"
+   "label": "str_atk",
+   "en": "ATK",
+   "jp": "攻撃力"
   },
   {
-   "asciz": "Your opponent Set a monster.",
-   "glyphs_jp": "相手がモンスターをセットしました。"
+   "label": "str_def",
+   "en": "DEF",
+   "jp": "守備力"
   },
   {
-   "label": "str_the_target_of_attack_is_5_s_7_6_d_7_atk"
+   "label": "str_will_you_offer_a_monster_on_your_field_t",
+   "en": "Will you offer a monster on your field to deal damage to your opponent?",
+   "jp": "自分の場のモンスターを生贄に捧げて相手にダメージを与えますか？"
   },
   {
-   "asciz": "The target of attack is @5%s@7 (@6%d@7 ATK/@6%d@7 DEF).",
-   "glyphs_jp": "攻撃対象は@5%s@7（攻@6%d@7／守@6%d@7）です。"
+   "label": "str_card_on_the_field_has_been_destroyed",
+   "en": "Card on the field has been destroyed.",
+   "jp": "場のカードが破壊されました。"
   },
   {
-   "label": "str_monster_has_switched_position"
+   "label": "str_its_the_draw_phase",
+   "en": "It's the Draw Phase.",
+   "jp": "ドローフェイズです。"
   },
   {
-   "asciz": "Monster has switched position.",
-   "glyphs_jp": "モンスターの表示形式が変えられました。"
+   "label": "str_its_the_standby_phase",
+   "en": "It's the Standby Phase.",
+   "jp": "スタンバイフェイズです。"
   },
   {
-   "asciz": "Monster Flipped face-up.",
-   "glyphs_jp": "モンスターが表になりました。"
+   "label": "str_your_opponent_is_ending_the_main_phase",
+   "en": "Your opponent is ending the Main Phase.",
+   "jp": "相手がメインフェイズを終了しようとしています。"
   },
   {
-   "asciz": "Control of monster transferred.",
-   "glyphs_jp": "モンスターのコントロールが移りました。"
+   "label": "str_your_opponent_is_ending_the_battle_phase",
+   "en": "Your opponent is ending the Battle Phase.",
+   "jp": "相手がバトルフェイズを終了しようとしています。"
   },
   {
-   "label": "L_0801469B00"
+   "label": "str_its_the_end_phase",
+   "en": "It's the End Phase.",
+   "jp": "エンドフェイズです。"
   },
   {
-   "asciz": "Reverse Effect activated as the result of battle.",
-   "glyphs_jp": "戦闘によってリバース効果が発動しました。"
+   "label": "str_you_must_remove_1_spell_counter_to_maint",
+   "en": "You must remove 1 Spell Counter to maintain @5%s@7 on the field.  Will you remove a Spell Counter?",
+   "jp": "@5%s@7を場に維持するためには場の魔力カウンターを１つ取り除く必要があります。魔力カウンターを取り除きますか？"
   },
   {
-   "label": "str_you_declared_an_attack"
+   "label": "str_card_with_elemental_hero_in_its_name",
+   "en": "Card with \"Elemental Hero\" in its name",
+   "jp": "「Ｅ・ＨＥＲＯ」と名のついたカード"
   },
   {
-   "asciz": "You declared an attack.",
-   "glyphs_jp": "あなたが戦闘を宣言しました。"
-  },
-  {
-   "label": "str_your_opponent_declared_an_attack"
-  },
-  {
-   "asciz": "Your opponent declared an attack.",
-   "glyphs_jp": "相手が戦闘を宣言しました。"
-  },
-  {
-   "label": "str_a_monster_was_destroyed_in_battle"
-  },
-  {
-   "asciz": "A monster was destroyed in battle.",
-   "glyphs_jp": "戦闘によってモンスターが破壊されました。"
-  },
-  {
-   "label": "str_you_received_battle_damage"
-  },
-  {
-   "asciz": "You received battle damage.",
-   "glyphs_jp": "戦闘ダメージが発生しました。"
-  },
-  {
-   "asciz": "You dealt battle damage to your opponent.",
-   "glyphs_jp": "相手に戦闘ダメージを与えました。"
-  },
-  {
-   "asciz": "You have received Counter Damage as a result of battle.",
-   "glyphs_jp": "あなたは戦闘によって反射ダメージを受けました。"
-  },
-  {
-   "asciz": "Your opponent has received Counter Damage as a result of battle.",
-   "glyphs_jp": "相手に反射ダメージを与えました。"
-  },
-  {
-   "label": "str_you_received_damage"
-  },
-  {
-   "asciz": "You received damage.",
-   "glyphs_jp": "ダメージが発生しました。"
-  },
-  {
-   "asciz": "You dealt damage to your opponent.",
-   "glyphs_jp": "相手にダメージを与えました。"
-  },
-  {
-   "asciz": "Spell Card destroyed.",
-   "glyphs_jp": "魔法カードが破壊されました。"
-  },
-  {
-   "asciz": "Trap Card destroyed.",
-   "glyphs_jp": "罠カードが破壊されました。"
-  },
-  {
-   "asciz": "A Continuous Trap Card has been played.",
-   "glyphs_jp": "永続罠がプレイされました。"
-  },
-  {
-   "asciz": "A Continuous Spell Card has been played.",
-   "glyphs_jp": "永続魔法がプレイされました。"
-  },
-  {
-   "asciz": "Field Spell has been used.",
-   "glyphs_jp": "フィールド魔法がプレイされました。"
-  },
-  {
-   "label": "str_the_equip_card_has_equipped_on_the_monst"
-  },
-  {
-   "asciz": "The Equip Card has equipped on the monster.",
-   "glyphs_jp": "装備カードがモンスターに装備されました。"
-  },
-  {
-   "label": "str_select_5_s_7_to_remove_from_the_field"
-  },
-  {
-   "asciz": "Select @5%s@7 to remove from the field.",
-   "glyphs_jp": "場から除外する@5%s@7を選択して下さい。"
-  },
-  {
-   "label": "str_will_you_draw_a_card"
-  },
-  {
-   "asciz": "Will you draw a card?",
-   "glyphs_jp": "カードをドローしますか？"
-  },
-  {
-   "asciz": "A monster has been returned from the field to the hand.",
-   "glyphs_jp": "場のモンスターが手札に戻されました。"
-  },
-  {
-   "asciz": "A card has been sent from the Deck to the Graveyard.",
-   "glyphs_jp": "デッキから墓地へカードが送られました。"
-  },
-  {
-   "asciz": "Discarded.",
-   "glyphs_jp": "あなたが手札を捨てました。"
-  },
-  {
-   "asciz": "Opponent has discarded.",
-   "glyphs_jp": "相手が手札を捨てました。"
-  },
-  {
-   "label": "str_card_was_sent_to_the_graveyard"
-  },
-  {
-   "asciz": "Card was sent to the Graveyard.",
-   "glyphs_jp": "カードが墓地へ送られました。"
-  },
-  {
-   "label": "str_activate_the_effect_of_spell_trap_effect"
-  },
-  {
-   "asciz": "Activate the effect of Spell/Trap/Effect Monster?",
-   "glyphs_jp": "魔法・罠・効果モンスターの効果を発動しますか？"
-  },
-  {
-   "label": "str_select_spell_trap_card_to_chain_and_acti"
-  },
-  {
-   "asciz": "Select Spell/Trap Card to chain and activate.",
-   "glyphs_jp": "チェーンして発動する魔法・罠を選択してください。"
-  },
-  {
-   "label": "str_select_spell_trap_card_to_activate"
-  },
-  {
-   "asciz": "Select Spell/Trap Card to activate.",
-   "glyphs_jp": "発動する魔法・罠を選択してください。"
-  },
-  {
-   "label": "str_offer_monsters_to_meet_level_stars_requi"
-  },
-  {
-   "asciz": "Offer monsters to meet Level Stars requirement.",
-   "glyphs_jp": "必要な星の数だけモンスターを生け贄に捧げてください。"
-  },
-  {
-   "label": "str_return_5_s_7_in_the_graveyard_to_the_han"
-  },
-  {
-   "asciz": "Return @5%s@7 in the Graveyard to the hand?",
-   "glyphs_jp": "墓地にある@5%s@7を手札に戻しますか？"
-  },
-  {
-   "label": "str_select_card_to_add_to_the_deck"
-  },
-  {
-   "asciz": "Select card to add to the Deck.",
-   "glyphs_jp": "デッキへ加えるカードを選んでください。"
-  },
-  {
-   "label": "str_offer_5_s_7_on_the_field"
-  },
-  {
-   "asciz": "Offer @5%s@7 on the field.",
-   "glyphs_jp": "場の@5%s@7を生け贄に捧げてください。"
-  },
-  {
-   "label": "str_select_monster_card_zone_location_to_ren"
-  },
-  {
-   "asciz": "Select Monster Card Zone location to render unusable.",
-   "glyphs_jp": "使用不可能とするモンスターカードゾーンを選んでください。"
-  },
-  {
-   "label": "str_select_another_monster_card_zone_locatio"
-  },
-  {
-   "asciz": "Select another Monster Card Zone location to render unusable.",
-   "glyphs_jp": "使用不可能とするモンスターカードゾーンを更にもう１箇所選んでください。"
-  },
-  {
-   "label": "str_will_you_make_your_opponents_monster_ca"
-  },
-  {
-   "asciz": "Will you make your opponent's Monster Card Zone location unusable?",
-   "glyphs_jp": "相手のモンスターカードゾーンを使用不可能にしますか？"
-  },
-  {
-   "label": "str_will_you_make_another_opponents_monster"
-  },
-  {
-   "asciz": "Will you make another opponent's Monster Card Zone location unusable?",
-   "glyphs_jp": "更に相手のモンスターカードゾーンを使用不可能にしますか？"
-  },
-  {
-   "label": "str_will_you_target_atk_or_def"
-  },
-  {
-   "asciz": "Will you target ATK or DEF?",
-   "glyphs_jp": "攻撃力と守備力のどちらを対象としますか？"
-  },
-  {
-   "label": "str_select_5_s_7_monster_and_5_s_7_monster_t"
-  },
-  {
-   "asciz": "Select @5%s@7 monster and @5%s@7 monster to remove from the Graveyard.",
-   "glyphs_jp": "墓地から取り除く@5%s@7モンスターと@5%s@7モンスターを選んでください。"
-  },
-  {
-   "label": "str_select_6_d_7_5_s_7_monsters_to_remove_fr"
-  },
-  {
-   "asciz": "Select @6%d@7 @5%s@7 monsters to remove from the Graveyard.",
-   "glyphs_jp": "墓地から取り除く@5%s@7モンスターを@6%d@7体選んでください。"
-  },
-  {
-   "label": "str_select_opponents_monster_to_offer"
-  },
-  {
-   "asciz": "Select opponent's monster to offer.",
-   "glyphs_jp": "生贄に捧げる相手のモンスターを選んでください。"
-  },
-  {
-   "label": "str_select_another_opponents_monster_to_off"
-  },
-  {
-   "asciz": "Select another opponent's monster to offer.",
-   "glyphs_jp": "更に生贄に捧げる相手のモンスターを選んでください。"
-  },
-  {
-   "label": "str_will_you_end_the_battle_phase"
-  },
-  {
-   "asciz": "Will you end the Battle Phase?",
-   "glyphs_jp": "バトルフェイズを終了しますか？"
-  },
-  {
-   "label": "str_its_the_damage_step"
-  },
-  {
-   "asciz": "It's the Damage Step.",
-   "glyphs_jp": "ダメージステップです。"
-  },
-  {
-   "asciz": "Select your opponent's monster to attack.",
-   "glyphs_jp": "攻撃する相手のモンスターを選んでください。"
-  },
-  {
-   "asciz": "This monster can attack your opponent's LP directly.  Will you attack your opponent's LP directly?",
-   "glyphs_jp": "このモンスターは相手のＬＰに直接攻撃をすることができます。相手のＬＰに直接攻撃しますか？"
-  },
-  {
-   "label": "str_will_you_switch_your_opponents_face_up"
-  },
-  {
-   "asciz": "Will you switch your opponent's face-up monster on the field to face-down Defense Position?",
-   "glyphs_jp": "相手フィールド上の表側表示モンスターを裏側守備表示にしますか？"
-  },
-  {
-   "label": "str_5_s_7_has_been_selected_as_attack_target_3"
-  },
-  {
-   "asciz": "@5%s@7 has been selected as attack target.  Will you activate effect to reduce your opponent's ATK to 0?",
-   "glyphs_jp": "@5%s@7が攻撃対象に選ばれました。効果を発動して相手の攻撃力を０にしますか？"
-  },
-  {
-   "label": "str_5_s_7_has_been_selected_as_attack_target_2"
-  },
-  {
-   "asciz": "@5%s@7 has been selected as attack target.  Will you activate effect and have your opponent's monster receive the attack instead?",
-   "glyphs_jp": "@5%s@7が攻撃対象に選ばれました。効果を発動して相手のモンスターに代わりに攻撃を受けさせますか？"
-  },
-  {
-   "label": "str_you_have_received_battle_damage_will_you"
-  },
-  {
-   "asciz": "You have received battle damage.  Will you discard @5%s@7 from your hand and reduce the damage to 0?",
-   "glyphs_jp": "戦闘ダメージを受けました。手札から@5%s@7を捨ててダメージを０にしますか？"
-  },
-  {
-   "label": "str_start_over"
-  },
-  {
-   "asciz": "Start over",
-   "glyphs_jp": "最初からやり直す"
-  },
-  {
-   "asciz": "Will you end the Main Phase?",
-   "glyphs_jp": "メインフェイズを終了しますか？"
-  },
-  {
-   "label": "str_will_you_end_your_turn"
-  },
-  {
-   "asciz": "Will you end your turn?",
-   "glyphs_jp": "自分のターンを終了しますか？"
-  },
-  {
-   "asciz": "Continue",
-   "glyphs_jp": "続ける"
-  },
-  {
-   "label": "str_you_must_pay_6_d_7_lp_to_maintain_5_s_7"
-  },
-  {
-   "asciz": "You must pay @6%d@7 LP to maintain @5%s@7 on the field.  Will you pay the maintenance cost?",
-   "glyphs_jp": "@5%s@7を場に維持するために@6%d@7ＬＰ必要です。維持コストを支払いますか？"
-  },
-  {
-   "label": "str_will_you_offer_a_monster_on_your_field_t_2"
-  },
-  {
-   "asciz": "Will you offer a monster on your field to maintain @5%s@7 on the field?",
-   "glyphs_jp": "@5%s@7を場に維持するために自分の場のモンスターを生贄に捧げますか？"
-  },
-  {
-   "label": "str_you_will_see_the_details_of_the_card_5_s_2"
-  },
-  {
-   "asciz": "You will see the details of the card @5%s@7.  When you are finished, press the A Button or B Button.",
-   "glyphs_jp": "カード@5%s@7の詳細を確認します。確認し終わったらＡボタンかＢボタンを押してください。"
-  },
-  {
-   "label": "str_discard_hand"
-  },
-  {
-   "asciz": "Discard hand.",
-   "glyphs_jp": "手札を捨ててください。"
-  },
-  {
-   "label": "str_there_is_no_card_that_can_be_the_target"
-  },
-  {
-   "asciz": "There is no card that can be the target.",
-   "glyphs_jp": "対象とできるカードがありません。"
-  },
-  {
-   "label": "str_select_level_4_or_below_monster_to_set"
-  },
-  {
-   "asciz": "Select Level 4-or-below monster to Set.",
-   "glyphs_jp": "セットするレベル４以下のモンスターを選んでください。"
-  },
-  {
-   "label": "str_select_monster_in_the_list_to_play_from"
-  },
-  {
-   "asciz": "Select monster in the list to play from the Graveyard.",
-   "glyphs_jp": "墓地からプレイするモンスターを一覧から選んでください。"
-  },
-  {
-   "label": "str_select_monster_in_the_list_to_set_from_t"
-  },
-  {
-   "asciz": "Select monster in the list to Set from the Graveyard.",
-   "glyphs_jp": "墓地からセットするモンスターを一覧から選んでください。"
-  },
-  {
-   "label": "str_select_monster_in_the_list_to_special_su"
-  },
-  {
-   "asciz": "Select monster in the list to Special Summon from the Graveyard.",
-   "glyphs_jp": "墓地から特殊召喚するモンスターを一覧から選んでください。"
-  },
-  {
-   "label": "str_select_type"
-  },
-  {
-   "asciz": "Select Type.",
-   "glyphs_jp": "種族を選んでください。"
-  },
-  {
-   "label": "str_select_attribute"
-  },
-  {
-   "asciz": "Select Attribute.",
-   "glyphs_jp": "属性を選んでください。"
-  },
-  {
-   "label": "str_you_can_change_the_order_of_the_cards"
-  },
-  {
-   "asciz": "You can change the order of the cards.",
-   "glyphs_jp": "カードの順番を入れ替えられます。"
-  },
-  {
-   "label": "str_select_face_down_card_on_your_opponents"
-  },
-  {
-   "asciz": "Select face-down card on your opponent's field to see.",
-   "glyphs_jp": "確認する相手の場の裏側表示のカードを選んでください。"
-  },
-  {
-   "label": "str_you_will_see_the_details_of_the_card_5_s"
-  },
-  {
-   "asciz": "You will see the details of the card @5%s@7.  When you are finished, press the A Button or B Button.",
-   "glyphs_jp": "カード@5%s@7の詳細を確認します。確認し終わったらＡボタンかＢボタンを押してください。"
-  },
-  {
-   "label": "str_select_1_of_the_5_cards"
-  },
-  {
-   "asciz": "Select 1 of the 5 cards.",
-   "glyphs_jp": "５枚の中から１枚選んでください。"
-  },
-  {
-   "label": "str_select_card_position"
-  },
-  {
-   "asciz": "Select card position.",
-   "glyphs_jp": "表示形式を選んでください。"
-  },
-  {
-   "label": "str_5_s_7_has_been_selected_as_attack_target"
-  },
-  {
-   "asciz": "@5%s@7 has been selected as attack target.  Will you activate effect to change attack target to another monster?",
-   "glyphs_jp": "@5%s@7が攻撃対象に選ばれました。効果を発動して攻撃対象を他のモンスターに移しますか？"
-  },
-  {
-   "label": "str_select_1_face_down_monster"
-  },
-  {
-   "asciz": "Select 1 face-down monster.",
-   "glyphs_jp": "裏側表示のモンスターを１体指定してください。"
-  },
-  {
-   "label": "str_select_1_card_on_the_field_as_a_target"
-  },
-  {
-   "asciz": "Select 1 card on the field as a target.",
-   "glyphs_jp": "フィールドから対象とするカードを１枚選択してください。"
-  },
-  {
-   "label": "str_select_effect_to_activate"
-  },
-  {
-   "asciz": "Select effect to activate:",
-   "glyphs_jp": "発動する効果を選択してください："
-  },
-  {
-   "label": "str_select_5_s_7_monster_to_send_to_the_grav"
-  },
-  {
-   "asciz": "Select @5%s@7 monster to send to the Graveyard.",
-   "glyphs_jp": "墓地へ送る@5%s@7モンスターを選んでください。"
-  },
-  {
-   "label": "str_redo_coin_toss"
-  },
-  {
-   "asciz": "Redo coin toss?",
-   "glyphs_jp": "コイントスをやり直しますか？"
-  },
-  {
-   "label": "str_select_card_type"
-  },
-  {
-   "asciz": "Select card type.",
-   "glyphs_jp": "カードの種類を選んでください。"
-  },
-  {
-   "asciz": "Declare monster Level.",
-   "glyphs_jp": "モンスターのレベルを宣言してください。"
-  },
-  {
-   "label": "str_5_s_7_has_been_selected_as_the_target"
-  },
-  {
-   "asciz": "@5%s@7 has been selected as the target.",
-   "glyphs_jp": "@5%s@7が対象として選択されました。"
-  },
-  {
-   "label": "str_will_you_add_1_ritual_monster_card_or_ri"
-  },
-  {
-   "asciz": "Will you add 1 Ritual Monster Card or Ritual Spell Card to your hand?",
-   "glyphs_jp": "儀式モンスターカードまたは儀式魔法カード１枚を手札に加えますか？"
-  },
-  {
-   "label": "str_select_equip_card_to_send_to_the_graveya"
-  },
-  {
-   "asciz": "Select Equip Card to send to the Graveyard.",
-   "glyphs_jp": "墓地へ送る装備カードを選んでください。"
-  },
-  {
-   "label": "str_select_monster_on_the_field_to_send_to_t"
-  },
-  {
-   "asciz": "Select monster on the field to send to the Graveyard.",
-   "glyphs_jp": "墓地へ送るモンスターをフィールドから選んでください。"
-  },
-  {
-   "label": "str_select_spell_trap_card_to_send_to_the_gr"
-  },
-  {
-   "asciz": "Select Spell/Trap Card to send to the Graveyard.",
-   "glyphs_jp": "墓地へ送る魔法・罠カードを指定してください。"
-  },
-  {
-   "label": "str_will_you_send_another_card_to_the_gravey"
-  },
-  {
-   "asciz": "Will you send another card to the Graveyard?",
-   "glyphs_jp": "更にカードを墓地へ送りますか？"
-  },
-  {
-   "label": "str_select_opponents_card_to_destroy"
-  },
-  {
-   "asciz": "Select opponent's card to destroy.",
-   "glyphs_jp": "破壊する相手のカードを指定して下さい。"
-  },
-  {
-   "label": "str_select_1_monster_on_the_field_to_remove"
-  },
-  {
-   "asciz": "Select 1 monster on the field to remove.",
-   "glyphs_jp": "場から除外するモンスターを１体指定して下さい。"
-  },
-  {
-   "label": "str_select_5_s_7_in_the_list_to_place_on_the"
-  },
-  {
-   "asciz": "Select @5%s@7 in the list to place on the field.",
-   "glyphs_jp": "場に出す@5%s@7を一覧より選んでください。"
-  },
-  {
-   "label": "str_discard_6_d_7_cards_from_your_hand"
-  },
-  {
-   "asciz": "Discard @6%d@7 cards from your hand.",
-   "glyphs_jp": "手札を@6%d@7枚捨ててください。"
-  },
-  {
-   "label": "str_select_5_s_7_to_send_to_the_graveyard"
-  },
-  {
-   "asciz": "Select @5%s@7 to send to the Graveyard.",
-   "glyphs_jp": "墓地へ送る@5%s@7を選んでください。"
-  },
-  {
-   "label": "str_you_have_not_selected_the_correct_offeri_2"
-  },
-  {
-   "asciz": "You have not selected the correct offerings to Special Summon @5%s@7: You have unnecessary cards.",
-   "glyphs_jp": "@5%s@7を特殊召喚する為の正しい生贄が選択されていません：余計なカードが含まれています。"
-  },
-  {
-   "label": "str_you_have_not_selected_the_correct_offeri"
-  },
-  {
-   "sjis": "You have not selected the correct offerings to Special Summon @5%s@7: You do not have enough ★.",
-   "glyphs_jp": "@5%s@7を特殊召喚する為の正しい生贄が選択されていません：★が足りません。"
-  },
-  {
-   "label": "str_will_you_draw_again"
-  },
-  {
-   "asciz": "Will you draw again?",
-   "glyphs_jp": "もう一度ドローしますか？"
-  },
-  {
-   "label": "str_will_you_special_summon_5_s_7_from_the_d"
-  },
-  {
-   "asciz": "Will you Special Summon @5%s@7 from the Deck or hand by removing @5%s@7 that was sent to the Graveyard?",
-   "glyphs_jp": "墓地へ送られた@5%s@7を除外して、デッキまたは手札から@5%s@7を特殊召喚しますか？"
-  },
-  {
-   "label": "str_select_6_d_7_monsters_in_the_list_to_off"
-  },
-  {
-   "asciz": "Select @6%d@7 monsters in the list to offer on the field.",
-   "glyphs_jp": "場から生贄に捧げるモンスターを一覧より@6%d@7体選んでください。"
-  },
-  {
-   "label": "str_you_did_not_correctly_pay_the_activation"
-  },
-  {
-   "asciz": "You did not correctly pay the activation cost for @5%s@7.  Select 1 @5%s@7, @5%s@7, @5%s@7, and @5%s@7 monster.",
-   "glyphs_jp": "@5%s@7の発動コストとして正しくありません。@5%s@7、@5%s@7、@5%s@7、@5%s@7のモンスターを１体づつ選んでください。"
-  },
-  {
-   "label": "str_will_you_place_a_trap_card_in_your_grave"
-  },
-  {
-   "asciz": "Will you place a Trap Card in your Graveyard on top of your Deck?",
-   "glyphs_jp": "墓地の罠カードをデッキの一番上に戻しますか？"
-  },
-  {
-   "label": "str_will_you_place_a_continuous_spell_card_i"
-  },
-  {
-   "asciz": "Will you place a Continuous Spell Card in your Graveyard on top of your Deck?",
-   "glyphs_jp": "墓地の永続魔法カードをデッキの一番上に戻しますか？"
-  },
-  {
-   "label": "str_will_you_destroy_a_spell_trap_card_on_th"
-  },
-  {
-   "asciz": "Will you destroy a Spell/Trap Card on the field?",
-   "glyphs_jp": "フィールド上の魔法・罠カードを破壊しますか？"
-  },
-  {
-   "label": "str_will_you_destroy_another_spell_trap_card"
-  },
-  {
-   "asciz": "Will you destroy another Spell/Trap Card on the field?",
-   "glyphs_jp": "さらにフィールド上の魔法・罠カードを破壊しますか？"
-  },
-  {
-   "label": "str_spell_or_trap_card_has_been_set"
-  },
-  {
-   "asciz": "Spell or Trap Card has been Set.",
-   "glyphs_jp": "魔法または罠がセットされました。"
-  },
-  {
-   "label": "str_the_battle_has_been_rewound_will_you_con"
-  },
-  {
-   "asciz": "The battle has been rewound.  Will you continue to battle with this monster @5%s@7?",
-   "glyphs_jp": "戦闘の巻き戻しが発生しました。このモンスター@5%s@7で引き続き戦闘を行いますか？"
-  },
-  {
-   "label": "str_card_with_ninja_in_its_name"
-  },
-  {
-   "asciz": "Card with \\\"Ninja\\\" in its name",
-   "glyphs_jp": "「忍者」という名のついたモンスター"
-  },
-  {
-   "label": "str_atk"
-  },
-  {
-   "asciz": "ATK",
-   "glyphs_jp": "攻撃力"
-  },
-  {
-   "label": "str_def"
-  },
-  {
-   "asciz": "DEF",
-   "glyphs_jp": "守備力"
-  },
-  {
-   "label": "str_will_you_offer_a_monster_on_your_field_t"
-  },
-  {
-   "asciz": "Will you offer a monster on your field to deal damage to your opponent?",
-   "glyphs_jp": "自分の場のモンスターを生贄に捧げて相手にダメージを与えますか？"
-  },
-  {
-   "label": "str_card_on_the_field_has_been_destroyed"
-  },
-  {
-   "asciz": "Card on the field has been destroyed.",
-   "glyphs_jp": "場のカードが破壊されました。"
-  },
-  {
-   "label": "str_its_the_draw_phase"
-  },
-  {
-   "asciz": "It's the Draw Phase.",
-   "glyphs_jp": "ドローフェイズです。"
-  },
-  {
-   "label": "str_its_the_standby_phase"
-  },
-  {
-   "asciz": "It's the Standby Phase.",
-   "glyphs_jp": "スタンバイフェイズです。"
-  },
-  {
-   "label": "str_your_opponent_is_ending_the_main_phase"
-  },
-  {
-   "asciz": "Your opponent is ending the Main Phase.",
-   "glyphs_jp": "相手がメインフェイズを終了しようとしています。"
-  },
-  {
-   "label": "str_your_opponent_is_ending_the_battle_phase"
-  },
-  {
-   "asciz": "Your opponent is ending the Battle Phase.",
-   "glyphs_jp": "相手がバトルフェイズを終了しようとしています。"
-  },
-  {
-   "label": "str_its_the_end_phase"
-  },
-  {
-   "asciz": "It's the End Phase.",
-   "glyphs_jp": "エンドフェイズです。"
-  },
-  {
-   "label": "str_you_must_remove_1_spell_counter_to_maint"
-  },
-  {
-   "asciz": "You must remove 1 Spell Counter to maintain @5%s@7 on the field.  Will you remove a Spell Counter?",
-   "glyphs_jp": "@5%s@7を場に維持するためには場の魔力カウンターを１つ取り除く必要があります。魔力カウンターを取り除きますか？"
-  },
-  {
-   "label": "str_card_with_elemental_hero_in_its_name"
-  },
-  {
-   "asciz": "Card with \\\"Elemental Hero\\\" in its name",
-   "glyphs_jp": "「Ｅ・ＨＥＲＯ」と名のついたカード"
-  },
-  {
-   "label": "str_fusion_material_monsters_used_in_fusion"
-  },
-  {
-   "asciz": "Fusion-Material Monsters used in fusion",
-   "glyphs_jp": "融合に使用した融合素材モンスター"
+   "label": "str_fusion_material_monsters_used_in_fusion",
+   "en": "Fusion-Material Monsters used in fusion",
+   "jp": "融合に使用した融合素材モンスター"
   }
  ]
 }

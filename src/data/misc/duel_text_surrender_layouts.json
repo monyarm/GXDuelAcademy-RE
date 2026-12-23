@@ -2,10 +2,8 @@
  "domain": "duel_text_surrender_layouts",
  "entries": [
   {
-   "label": "duel_text_surrender_layouts"
-  },
-  {
-   "expr_words": [
+   "label": "duel_text_surrender_layouts",
+   "pointers": [
     "ui_duel_text_surrender_jp_layout",
     "ui_duel_text_surrender_layout"
    ]

@@ -8,10 +8,8 @@
    "balign": 4
   },
   {
-   "label": "room_interaction_texts"
-  },
-  {
-   "expr_words": [
+   "label": "room_interaction_texts",
+   "pointers": [
     "text_101",
     "text_102",
     "text_103",
@@ -27,10 +25,8 @@
    ]
   },
   {
-   "label": "D_097EDA38"
-  },
-  {
-   "expr_words": [
+   "label": "D_097EDA38",
+   "pointers": [
     "RoomUiInit+1",
     "RoomScriptExecutor+1",
     "RoomUiUpdate+1",
@@ -42,10 +38,8 @@
    ]
   },
   {
-   "label": "D_097EDA58"
-  },
-  {
-   "expr_words": [
+   "label": "D_097EDA58",
+   "pointers": [
     "RoomUiInit+1",
     "F_0809E780+1",
     "F_0809E598+1",
@@ -74,10 +68,8 @@
    ]
   },
   {
-   "label": "D_097EDABC"
-  },
-  {
-   "expr_words": [
+   "label": "D_097EDABC",
+   "pointers": [
     "F_0809FC40+1",
     "F_0809FC50+1",
     "F_0809FC60+1",
@@ -85,10 +77,8 @@
    ]
   },
   {
-   "label": "D_097EDACC"
-  },
-  {
-   "expr_words": [
+   "label": "D_097EDACC",
+   "pointers": [
     "text_57",
     "text_56",
     "NULL",
@@ -104,10 +94,8 @@
    ]
   },
   {
-   "label": "D_097EDAFC"
-  },
-  {
-   "expr_words": [
+   "label": "D_097EDAFC",
+   "pointers": [
     "RoomHandlerSlot0+1",
     "RoomHandlerSlot1+1",
     "RoomHandlerSlot2+1",
@@ -129,26 +117,22 @@
    ]
   },
   {
-   "label": "D_097EDB44"
-  },
-  {
-   "words": [
+   "label": "D_097EDB44",
+   "u32": [
     0,
     3631280
    ],
-   "words_jp": [
+   "u32_jp": [
     0
    ],
-   "words_eu": [
+   "u32_eu": [
     0,
     3632456
    ]
   },
   {
-   "label": "D_097EDB4C"
-  },
-  {
-   "expr_words": [
+   "label": "D_097EDB4C",
+   "pointers": [
     "F_080A88AC+1",
     "F_080A88FC+1",
     "F_080A9458+1",
