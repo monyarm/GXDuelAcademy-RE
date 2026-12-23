@@ -27,7 +27,7 @@ F_080A9D9C:
     strb	r0, [r1, #8]
     movs	r0, #21
     movs	r1, #13
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldrh	r4, [r4, #0]
     lsl	r0, r4, #21
     lsr	r0, r0, #28
@@ -306,7 +306,7 @@ F_080A9D9C:
 .L_skip_6:
     ldr	r0, =VRAM + 0x83A0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r2, =VRAM + 0x110E
     mov	r8, r2
     movs	r0, #29

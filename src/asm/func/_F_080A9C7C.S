@@ -15,12 +15,12 @@ F_080A9C7C:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r3, #15
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r0, r4, #0
     add	r1, r5, #0
     add	r2, r6, #0
     movs	r3, #7
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     b	.L_return
 .L_skip:
     lsl	r4, r4, #24
@@ -29,12 +29,12 @@ F_080A9C7C:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r3, #15
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     add	r0, r4, #0
     add	r1, r5, #0
     add	r2, r6, #0
     movs	r3, #7
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
 .L_return:
     pop	{r4, r5, r6}
     pop	{r0}

@@ -22,7 +22,7 @@ F_080EB160:
     bl	BgResetOffsets
     bl	F_080E27CC
     ldr	r0, =UnkRam_0202B2A0
-    bl	F_080E137C
+    bl	SetTextCanvas
     ldr	r0, =UnkRam_0203B2A0
     bl	F_080E3ED8
     movs	r0, #128

@@ -38,15 +38,15 @@ F_080A4F50:
     str	r0, [r3, #4]
     movs	r0, #224
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =0x00000117
     movs	r0, #0
     movs	r1, #4
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x20
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     b	.L_skip
     .ltorg
 .L_loop:

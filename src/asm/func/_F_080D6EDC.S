@@ -24,7 +24,7 @@ F_080D6EDC:
     movs	r5, #0
     strh	r5, [r4, #0]
     ldr	r0, =UnkRam_0202B540
-    bl	F_080E137C
+    bl	SetTextCanvas
     ldr	r0, =ScreenWork + 0x20
     bl	F_080E3ED8
     movs	r0, #128

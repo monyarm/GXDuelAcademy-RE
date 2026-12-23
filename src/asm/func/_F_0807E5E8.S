@@ -51,7 +51,7 @@ F_0807E5E8:
     lsl	r1, r5, #24
     lsr	r4, r1, #16
     orr	r0, r4
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     cmp	r0, #255
     beq	.L_skip_2
     movs	r1, #10
@@ -69,7 +69,7 @@ F_0807E5E8:
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     orr	r0, r4
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	F_0807DE38

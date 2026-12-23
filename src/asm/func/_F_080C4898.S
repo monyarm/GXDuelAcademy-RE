@@ -38,12 +38,12 @@ F_080C4898:
     add	r0, r4, #0
     add	r1, r5, #0
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     add	r1, r5, #0
     mov	r2, r9
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     b	.L_return
 .L_skip:
     lsr	r0, r0, #17
@@ -51,7 +51,7 @@ F_080C4898:
     add	r1, r5, #0
     mov	r2, r8
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
 .L_return:
     pop	{r3, r4}
     mov	r8, r3

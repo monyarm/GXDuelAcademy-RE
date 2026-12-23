@@ -107,7 +107,7 @@ F_08090BF4:
 .L_skip_2:
     movs	r0, #14
     movs	r1, #2
-    bl	F_080DF06C
+    bl	InitTextCanvas8bpp
     ldr	r2, =TextState
 .ifdef REGION_JP
     @ JP tests the save option bits instead of the cartridge game-code character.

@@ -122,8 +122,8 @@ F_080819E0:
     lsl	r0, r0, #24
     lsr	r0, r0, #16
     orr	r0, r1
-    bl	F_08008C6C
-    bl	F_08091FCC
+    bl	GetCardAtPlace
+    bl	GetCardFrame
     lsl	r0, r0, #24
     lsr	r5, r0, #24
     cmp	r4, #0

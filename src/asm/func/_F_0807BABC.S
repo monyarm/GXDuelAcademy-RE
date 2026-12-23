@@ -29,7 +29,7 @@ F_0807BABC:
     orr	r0, r3
     lsl	r1, r1, #8
     orr	r0, r1
-    bl	F_08008ED8
+    bl	PlaceToCursor
     bl	F_0807BCD4
     lsl	r1, r0, #16
     lsr	r1, r1, #16

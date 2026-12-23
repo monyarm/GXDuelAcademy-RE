@@ -42,7 +42,7 @@ F_080EBFF8:
     add	r0, r7, #0
     mov	r1, r9
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     movs	r0, #32
     add	r9, r0
     movs	r1, #128

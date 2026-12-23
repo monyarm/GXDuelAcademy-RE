@@ -13,7 +13,7 @@ F_080B2F24:
     movs	r1, #2
     movs	r2, #1
     movs	r3, #12
-    bl	F_080DF004
+    bl	InitTextCanvasClip
     ldr	r0, =CardListScreen
     ldr	r1, =CardListScreen_unk_180C_0
     add	r0, r0, r1
@@ -57,17 +57,17 @@ F_080B2F24:
     add	r0, r5, #0
     movs	r1, #3
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     movs	r1, #3
     movs	r2, #10
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     cmp	r6, #1
     bne	.L_skip_5
     ldr	r0, =VRAM + 0xE240
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     bl	F_080B2D54
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -75,7 +75,7 @@ F_080B2F24:
 .L_skip_5:
     ldr	r0, =VRAM + 0xB6C0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     bl	F_080B2BC0
 .L_return:
     pop	{r4, r5, r6}

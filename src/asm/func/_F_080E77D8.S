@@ -30,7 +30,7 @@ F_080E77D8:
 .L_skip:
     bl	FadeScreenToBlack
     ldr	r0, =ScreenWork + 0x10
-    bl	F_080E137C
+    bl	SetTextCanvas
     movs	r3, #192
     lsl	r3, r3, #19
     movs	r0, #32
@@ -70,7 +70,7 @@ F_080E77D8:
 .L_skip_2:
     movs	r0, #32
     movs	r1, #20
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
@@ -91,45 +91,45 @@ F_080E77D8:
     movs	r1, #9
     movs	r2, #1
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #32
     movs	r1, #8
     movs	r2, #5
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, =str_item_7
     movs	r0, #16
     movs	r1, #32
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, =str_item_6
     movs	r0, #16
     movs	r1, #48
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, =str_item_5
     movs	r0, #16
     movs	r1, #64
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, =str_item_4
     movs	r0, #16
     movs	r1, #80
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, =str_item_3
     movs	r0, #16
     movs	r1, #96
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, =str_duel
     movs	r0, #16
     movs	r1, #112
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x4400
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r4, =UnkRam_0200A200
     ldrh	r0, [r4, #2]
     bl	F_080E75E0

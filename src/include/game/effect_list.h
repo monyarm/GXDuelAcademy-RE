@@ -8,7 +8,6 @@
 static inline void OpenEffectCardList(u32 count, u32 kind) {
     InitEffectDialogue(0, count, DuelState.chosen, kind);
     DuelState.unk_1C_30 = 0;
-    DuelState.unk_20_0 = 0;
     DuelState.unk_0_0 = 2;
 }
 

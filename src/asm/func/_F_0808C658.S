@@ -30,7 +30,7 @@ F_0808C658:
     bl	FastClearMemory
     bl	BgResetOffsets
     ldr	r0, =ScreenWork + 0x20
-    bl	F_080E137C
+    bl	SetTextCanvas
     ldr	r0, =UnkRam_0203B0E0
     bl	F_080E3ED8
     movs	r1, #128
@@ -334,7 +334,7 @@ F_0808C658:
 .L_skip_9:
     movs	r0, #12
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
 .ifdef REGION_JP
     @ JP tests the save option bits instead of the cartridge game-code character.
@@ -375,15 +375,15 @@ F_0808C658:
     movs	r0, #2
     movs	r1, #4
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #4
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x5000
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     ldr	r0, [sp, #4]
     bl	F_0808C2F8
     ldr	r6, =VRAM + 0x1000

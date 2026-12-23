@@ -42,7 +42,7 @@ F_080DA8FC:
     str	r0, [r6, #4]
     movs	r0, #30
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r0, =credits_opening
     mov	r8, r0
     ldr	r0, [r0, #0]
@@ -58,13 +58,13 @@ F_080DA8FC:
     ldr	r3, [r1, #0]
     add	r0, r7, #0
     movs	r1, #2
-    bl	F_080E03B8
+    bl	DrawText
     mov	r0, r8
     ldr	r3, [r0, #0]
     add	r0, r7, #0
     movs	r1, #2
     movs	r2, #6
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r4, =UnkRam_02019E60
     ldrb	r1, [r4, #10]
     lsl	r0, r1, #4
@@ -76,7 +76,7 @@ F_080DA8FC:
     mov	r9, r1
     add	r0, r9
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldrb	r0, [r4, #10]
     add	r0, #1
     strb	r0, [r4, #10]
@@ -96,7 +96,7 @@ F_080DA8FC:
     str	r0, [r6, #4]
     movs	r0, #30
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     mov	r1, r8
     ldr	r0, [r1, #4]
     bl	GetTextWidth
@@ -110,13 +110,13 @@ F_080DA8FC:
     ldr	r3, [r0, #4]
     add	r0, r7, #0
     movs	r1, #2
-    bl	F_080E03B8
+    bl	DrawText
     mov	r1, r8
     ldr	r3, [r1, #4]
     add	r0, r7, #0
     movs	r1, #2
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     ldrb	r1, [r4, #10]
     lsl	r0, r1, #4
     sub	r0, r0, r1
@@ -125,7 +125,7 @@ F_080DA8FC:
     lsl	r0, r0, #5
     add	r0, r9
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldrb	r0, [r4, #10]
     add	r0, #1
     strb	r0, [r4, #10]

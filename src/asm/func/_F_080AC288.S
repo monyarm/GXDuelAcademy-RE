@@ -15,20 +15,20 @@ F_080AC288:
     strb	r0, [r1, #8]
     movs	r0, #8
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =0x0000200A
     movs	r0, #3
     movs	r1, #3
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #3
     movs	r1, #3
     movs	r2, #11
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x80C0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r2, =CardListScreen + 0x800
     movs	r3, #6
     movs	r1, #8
@@ -125,20 +125,20 @@ F_080AC288:
 .L_skip_6:
     add	r0, r4, #0
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =0x0000200A
     movs	r0, #1
     movs	r1, #2
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #1
     movs	r1, #2
     movs	r2, #11
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x82C0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r2, =CardListScreen + 0x800
     movs	r0, #30
     sub	r0, r0, r4

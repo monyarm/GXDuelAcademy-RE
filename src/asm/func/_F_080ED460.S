@@ -84,7 +84,7 @@ F_080ED460:
     cmp	r3, #7
     bls	.L_loop_2
     ldr	r0, =ScreenWork
-    bl	F_080E137C
+    bl	SetTextCanvas
     ldr	r4, =UnkRam_03001960
     add	r0, r4, #0
     bl	F_080A7D64

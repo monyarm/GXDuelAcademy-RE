@@ -39,7 +39,7 @@ F_08098AAC:
 .endif
     movs	r0, #18
     movs	r1, #8
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
 .ifdef REGION_JP
     ldr	r0, =SaveData
@@ -563,7 +563,7 @@ F_08098AAC:
     ldr	r3, =0x00002C0B
     mov	r1, r8
     mov	r2, sl
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     ldrb	r0, [r7, #0]
     movs	r2, #192
     lsl	r2, r2, #4
@@ -572,7 +572,7 @@ F_08098AAC:
     orr	r3, r1
     mov	r1, r8
     mov	r2, sl
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     movs	r3, #6
     add	r8, r3
     movs	r0, #1
@@ -672,7 +672,7 @@ F_08098AAC:
     add	r0, r4, #0
     mov	r1, r8
     mov	r2, sl
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     movs	r1, #192
     lsl	r1, r1, #4
     add	r0, r1, #0
@@ -681,7 +681,7 @@ F_08098AAC:
     add	r0, r4, #0
     mov	r1, r8
     mov	r2, sl
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     movs	r2, #12
     add	r8, r2
     movs	r3, #2

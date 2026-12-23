@@ -15,7 +15,7 @@ void F_080C1F7C(u32 a0, u32 a1) {
     LoadDataInWordChuncks((u32)&VRAM + 32800, v0[a1] + 4, *(s32 *)v0[a1]);
     REG_BG3CNT = 11;
     LoadDataInWordChuncks((u32)&VRAM, v1[a1] + 4, *(s32 *)v1[a1]);
-    F_080E1CBC((u32)&PLTT, v2[a1], 128 << 1);
+    CopyData((u32)&PLTT, v2[a1], 128 << 1);
     REG_BG3VOFS = 40;
     *(u16 *)((u32)&REG_BG3VOFS - 2) = 60;
     REG_DISPCNT = REG_DISPCNT | 128 << 4;

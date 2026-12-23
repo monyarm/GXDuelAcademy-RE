@@ -20,7 +20,7 @@ F_080CCCEC:
 .L_skip_2:
     strh	r1, [r4, #0]
     ldr	r0, =UnkRam_0202C5D0
-    bl	F_080E137C
+    bl	SetTextCanvas
     ldr	r0, =ScreenWork
     bl	F_080A7D64
     bl	FadeScreenToBlack

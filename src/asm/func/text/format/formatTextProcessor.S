@@ -35,7 +35,7 @@ FormatTextProcessor:
     add	r0, sp, #4
     add	r1, r4, #0
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     str	r7, [sp, #48]
     mov	r9, r5
     mov	sl, r4
@@ -424,7 +424,7 @@ FormatTextProcessor:
     movs	r1, #2
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DF004
+    bl	InitTextCanvasClip
     ldr	r5, =TextState
     movs	r0, #1
     ldrb	r2, [r5, #16]
@@ -533,7 +533,7 @@ FormatTextProcessor:
     movs	r1, #2
     movs	r2, #0
     movs	r3, #2
-    bl	F_080DF004
+    bl	InitTextCanvasClip
     ldr	r2, =TextState
     movs	r1, #1
     ldrb	r0, [r2, #16]
@@ -639,16 +639,16 @@ FormatTextProcessor:
     lsl	r4, r0, #8
     orr	r3, r4
     add	r0, r5, #0
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     ldrb	r6, [r6, #0]
     orr	r4, r6
     add	r0, r5, #0
     mov	r1, r9
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r0, r5, #0
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     add	r9, r0
     mov	r1, r8
     ldr	r0, [r1, #64]
@@ -694,7 +694,7 @@ FormatTextProcessor:
     movs	r6, #1
     lsl	r4, r6, #8
     orr	r3, r4
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     mov	r1, r8
     ldr	r0, [r1, #64]
     ldrb	r0, [r0, #0]
@@ -703,7 +703,7 @@ FormatTextProcessor:
     mov	r1, r9
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     mov	r2, r8
     ldr	r0, [r2, #64]
     ldrb	r0, [r0, #0]
@@ -856,14 +856,14 @@ FormatTextProcessor:
     lsl	r4, r2, #8
     orr	r3, r4
     mov	r2, ip
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     ldrb	r0, [r6, #0]
     ldrb	r5, [r5, #0]
     orr	r4, r5
     mov	r1, r9
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     ldrb	r0, [r6, #0]
     bl	F_080DE6B8
     add	r9, r0
@@ -1515,7 +1515,7 @@ FormatTextProcessor:
     add	r1, r1, r4
     add	r0, r5, #0
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     add	r0, r5, #0
     add	r0, #32
 .ifdef REGION_JP
@@ -1529,7 +1529,7 @@ FormatTextProcessor:
 .endif
     sub	r2, #160
     add	r1, r5, #0
-    bl	F_080E1CBC
+    bl	CopyData
     add	r0, r5, #0
     movs	r1, #0
-    bl	F_080E0BAC
+    bl	DrawTextOnBg

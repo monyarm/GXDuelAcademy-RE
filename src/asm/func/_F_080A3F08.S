@@ -36,7 +36,7 @@ F_080A3F08:
     ldr	r1, =exam_ui_palettes_table
     ldr	r1, [r1, #12]
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     ldrh	r0, [r5, #34]
     bl	F_080A4B48
     ldr	r2, =0x000004C4

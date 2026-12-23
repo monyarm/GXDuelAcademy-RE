@@ -19,7 +19,7 @@ F_080EA740:
     strb	r0, [r7, #8]
     movs	r0, #32
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r0, =lesson_titles + 4
     lsl	r4, r5, #2
     add	r4, r4, r0
@@ -27,15 +27,15 @@ F_080EA740:
     movs	r0, #24
     movs	r1, #3
     movs	r2, #15
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, [r4, #0]
     movs	r0, #24
     movs	r1, #2
     movs	r2, #1
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r6, #0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     movs	r2, #128
     lsl	r2, r2, #4
     add	r6, r6, r2

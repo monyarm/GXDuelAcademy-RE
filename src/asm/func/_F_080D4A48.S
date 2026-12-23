@@ -208,7 +208,7 @@ F_080D4A48:
     add	r0, r6, #0
     mov	r1, r8
     ldr	r2, =0x00002001
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
@@ -236,7 +236,7 @@ F_080D4A48:
     add	r0, r6, #0
     mov	r1, r8
     add	r2, r7, #0
-    bl	F_080E03B8
+    bl	DrawText
     cmp	r5, #4
     bgt	.L_return
     cmp	r5, #3

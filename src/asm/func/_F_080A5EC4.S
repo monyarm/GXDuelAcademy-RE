@@ -162,7 +162,7 @@ F_080A5EC4:
     ldr	r3, =card_palettes
     add	r1, r2, r3
     movs	r2, #128
-    bl	F_080E1CBC
+    bl	CopyData
     b	.L_skip_4
     .ltorg
 .L_skip_3:
@@ -174,7 +174,7 @@ F_080A5EC4:
     ldr	r2, =card_palettes
     add	r1, r7, r2
     movs	r2, #128
-    bl	F_080E1CBC
+    bl	CopyData
 .L_skip_4:
     add	sp, #32
     pop	{r3, r4, r5}

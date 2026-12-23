@@ -25,7 +25,7 @@ F_080DFDC8:
     ldrh	r1, [r3, #12]
     and	r0, r1
     strh	r0, [r3, #12]
-    ldr	r0, =~TextState_unk_E_0_MASK
+    ldr	r0, =~TextState_bottom_MASK
     ldrh	r2, [r3, #14]
     and	r0, r2
     strh	r0, [r3, #14]
@@ -76,12 +76,12 @@ F_080DFDC8:
     mov	r8, r0
     add	r0, r6, #0
     str	r3, [sp, #8]
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     add	r0, r5, #0
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     mov	r0, r9
@@ -142,7 +142,7 @@ F_080DFDC8:
     .ltorg
 .L_skip_9:
     add	r0, r6, #0
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     ldr	r3, =TextState
     ldrh	r2, [r3, #12]
     lsr	r1, r2, #6

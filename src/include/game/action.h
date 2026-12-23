@@ -52,4 +52,10 @@ void F_08009EC0(void);
 #define DEFINE_SCREEN_ACTION(name, state, param) \
     DEFINE_TWO_STEP_ACTION(name, SetDuelScreenState(state, param))
 
+/* the player may not summon any more this turn */
+#define FORBID_SUMMONS(player)                                                \
+    do {                                                                      \
+        QueueActionParams(PLAYER_ACTION(player, ACTION_LIMIT_SUMMONS), 7, 0); \
+    } while (0)
+
 #endif

@@ -48,7 +48,7 @@ F_0808C178:
     movs	r1, #4
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     ldr	r2, =TextState
 .ifdef REGION_JP
     @ JP tests the save option bits instead of the cartridge game-code character.
@@ -99,12 +99,12 @@ F_0808C178:
     movs	r0, #2
     movs	r1, #4
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #4
     add	r2, r6, #0
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -113,12 +113,12 @@ F_0808C178:
     movs	r0, #2
     movs	r1, #10
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #10
     add	r2, r6, #0
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
 .L_skip_7:
     ldr	r1, =ScreenWork
     movs	r0, #104
@@ -128,7 +128,7 @@ F_0808C178:
     ldr	r1, =VRAM + 0x4DE0
     add	r0, r0, r1
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r1, =TextState
     add	r1, #44
     movs	r0, #2

@@ -11,7 +11,7 @@ F_08001B04:
     add	r0, r5, #0
     add	r1, r4, #0
     add	r2, r6, #0
-    bl	F_080E1CBC
+    bl	CopyData
     cmp	r7, #0
     beq	.L_return
     movs	r2, #0

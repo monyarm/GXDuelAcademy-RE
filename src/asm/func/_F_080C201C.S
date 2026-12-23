@@ -44,17 +44,17 @@ F_080C201C:
     movs	r1, #64
     movs	r2, #1
     movs	r3, #4
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     ldr	r2, =0x00002008
     movs	r0, #1
     movs	r1, #1
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #1
     movs	r1, #1
     movs	r2, #7
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x4000
     movs	r1, #0
     movs	r2, #15

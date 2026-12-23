@@ -40,12 +40,12 @@ F_0809CD50:
     ldr	r1, =location_banner_set + 4
     ldr	r1, [r1, #0]
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     cmp	r5, #0
     beq	.L_skip_2
     movs	r0, #24
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
     movs	r0, #1
     ldrb	r3, [r2, #16]
@@ -75,7 +75,7 @@ F_0809CD50:
     movs	r0, #0
     movs	r1, #0
     add	r3, r5, #0
-    bl	F_080E03A0
+    bl	MeasureText
     lsl	r0, r0, #16
     lsr	r0, r0, #17
     movs	r4, #96
@@ -84,16 +84,16 @@ F_0809CD50:
     add	r0, r4, #0
     movs	r1, #2
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r2, #129
     lsl	r2, r2, #1
     add	r0, r4, #0
     movs	r1, #2
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0xA4E0
     movs	r1, #0
-    bl	F_080E0FC8
+    bl	DrawTextOnObj
 .L_skip_2:
     pop	{r4, r5}
     pop	{r0}

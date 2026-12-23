@@ -64,7 +64,7 @@ ExamDuelDisplayCardTextbox:
     movs	r1, #2
     movs	r2, #0
     movs	r3, #2
-    bl	F_080DF004
+    bl	InitTextCanvasClip
     ldr	r0, [r4, #0]
     ldrb	r0, [r0, #0]
     cmp	r0, #0
@@ -85,7 +85,7 @@ ExamDuelDisplayCardTextbox:
 .L_skip:
     ldr	r0, =OBJ_VRAM + 0x7800
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     cmp	r5, #162
     ble	.L_skip_2
     ldr	r2, =0x00000544
@@ -111,7 +111,7 @@ ExamDuelDisplayCardTextbox:
     cmp	r0, #0
     bge	.L_skip_4
     str	r2, [r1, #0]
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     sub	r0, r5, r0
     ldr	r3, =0x000004F6
     add	r1, r6, r3

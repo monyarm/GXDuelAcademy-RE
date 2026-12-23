@@ -1,0 +1,22 @@
+#ifndef GAME_TEXTBOX_H
+#define GAME_TEXTBOX_H
+
+#include "structs/TextBox.h"
+
+/* sizes: the width in the low half, the height in the high one, in tiles */
+void InitTextBox(struct TextBox *box, void *canvas, u32 tile, u32 palette, u32 flags);
+void ShowTextBox(u32 size, u32 style, const void *text);
+void ShowTextBoxFitted(u32 max_size, u32 style, const void *text); /* as large as the text needs */
+/* runs the box for one frame; returns 1 once it has slid out again */
+u16 RunTextBox(u16 close);
+
+/* its parts */
+void LoadTextBoxPalette(u16 *palette, u16 style);
+u32 MeasureTextBox(const void *text, s32 max_width, s32 max_height);
+void LoadTextBoxBgFrame(u32 size);
+void LoadTextBoxSpriteFrame(u32 size);
+void DrawTextBoxText(const void *text);
+void PlaceTextBoxOnBg(s32 x, s32 y);
+void DrawTextBoxSprites(s32 x, s32 y);
+
+#endif

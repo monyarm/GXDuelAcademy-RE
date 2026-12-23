@@ -400,7 +400,7 @@ F_0808596C:
     strb	r0, [r1, #8]
     movs	r0, #29
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     movs	r1, #128
     lsl	r1, r1, #6
     add	r0, r1, #0
@@ -410,16 +410,16 @@ F_0808596C:
     movs	r0, #1
     movs	r1, #2
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
 .L_skip_3:
     movs	r0, #1
     movs	r1, #2
     mov	r2, r8
     add	r3, sp, #4
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x80C0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r1, =CardListScreen + 0x800
     movs	r2, #6
     movs	r0, #28

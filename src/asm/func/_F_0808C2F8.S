@@ -25,7 +25,7 @@ F_0808C2F8:
     bl	FastClearMemory
     movs	r0, #64
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldrh	r2, [r4, #8]
     lsl	r3, r2, #20
     ldr	r1, =card_total_number
@@ -131,15 +131,15 @@ F_0808C2F8:
     movs	r0, #2
     movs	r1, #2
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #2
     movs	r2, #7
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0xC020
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r4, =VRAM + 0xC00
     movs	r0, #1
     movs	r7, #0

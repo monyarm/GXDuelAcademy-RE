@@ -31,7 +31,7 @@ F_080A2784:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
     movs	r0, #0
-    bl	F_08004768
+    bl	RunTextBox
     ldr	r0, =SysState
     movs	r3, #232
     lsl	r3, r3, #1

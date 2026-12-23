@@ -42,7 +42,7 @@ F_080BEC70:
     strb	r0, [r1, #0]
     movs	r0, #8
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
@@ -66,16 +66,16 @@ F_080BEC70:
     movs	r0, #0
     movs	r1, #4
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #0
     movs	r1, #4
     movs	r2, #8
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r4, =OBJ_VRAM + 0x4A00
     add	r0, r4, #0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     add	r0, r4, #0
     movs	r1, #0
     movs	r2, #1
@@ -112,7 +112,7 @@ F_080BEC70:
     movs	r1, #64
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     add	r4, sp, #256
     mov	r0, r8
     movs	r1, #3
@@ -125,12 +125,12 @@ F_080BEC70:
     movs	r0, #3
     movs	r1, #14
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #3
     movs	r1, #14
     movs	r2, #9
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldrh	r5, [r5, #14]
     lsl	r0, r5, #22
     lsr	r0, r0, #22
@@ -146,11 +146,11 @@ F_080BEC70:
     bl	F_080BEBF0
     add	r6, #6
     ldr	r2, =TextState
-    ldr	r3, =TextState_unk_E_0_MASK
+    ldr	r3, =TextState_bottom_MASK
     add	r0, r3, #0
     add	r1, r6, #0
     and	r1, r0
-    ldr	r0, =~TextState_unk_E_0_MASK
+    ldr	r0, =~TextState_bottom_MASK
     ldrh	r3, [r2, #14]
     and	r0, r3
     orr	r0, r1
@@ -183,12 +183,12 @@ F_080BEC70:
     add	r1, r6, #0
     mov	r2, r9
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #1
     add	r1, r6, #0
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldrh	r1, [r7, #14]
     lsl	r0, r1, #22
     lsr	r5, r0, #22
@@ -208,12 +208,12 @@ F_080BEC70:
     add	r1, r6, #0
     mov	r2, r9
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #3
     add	r1, r6, #0
     movs	r2, #9
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldrh	r7, [r7, #14]
     lsl	r0, r7, #22
     lsr	r0, r0, #22
@@ -230,11 +230,11 @@ F_080BEC70:
     bl	F_080BEBF0
     add	r6, #6
     ldr	r2, =TextState
-    ldr	r3, =TextState_unk_E_0_MASK
+    ldr	r3, =TextState_bottom_MASK
     add	r0, r3, #0
     add	r1, r6, #0
     and	r1, r0
-    ldr	r0, =~TextState_unk_E_0_MASK
+    ldr	r0, =~TextState_bottom_MASK
     ldrh	r3, [r2, #14]
     and	r0, r3
     orr	r0, r1
@@ -266,12 +266,12 @@ F_080BEC70:
     add	r1, r6, #0
     mov	r2, r9
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #1
     add	r1, r6, #0
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldrh	r1, [r7, #14]
     lsl	r0, r1, #22
     lsr	r5, r0, #22
@@ -291,12 +291,12 @@ F_080BEC70:
     add	r1, r6, #0
     mov	r2, r9
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #3
     add	r1, r6, #0
     movs	r2, #9
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldrh	r7, [r7, #14]
     lsl	r0, r7, #22
     lsr	r0, r0, #22
@@ -313,11 +313,11 @@ F_080BEC70:
     bl	F_080BEBF0
     add	r6, #6
     ldr	r2, =TextState
-    ldr	r3, =TextState_unk_E_0_MASK
+    ldr	r3, =TextState_bottom_MASK
     add	r0, r3, #0
     add	r1, r6, #0
     and	r1, r0
-    ldr	r0, =~TextState_unk_E_0_MASK
+    ldr	r0, =~TextState_bottom_MASK
     ldrh	r3, [r2, #14]
     and	r0, r3
     orr	r0, r1
@@ -352,12 +352,12 @@ F_080BEC70:
     add	r1, r6, #0
     mov	r2, r9
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #1
     add	r1, r6, #0
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldrh	r1, [r7, #14]
     lsl	r0, r1, #22
     lsr	r5, r0, #22
@@ -377,12 +377,12 @@ F_080BEC70:
     add	r1, r6, #0
     mov	r2, r9
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #3
     add	r1, r6, #0
     movs	r2, #9
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldrh	r7, [r7, #14]
     lsl	r0, r7, #22
     lsr	r0, r0, #22
@@ -405,7 +405,7 @@ F_080BEC70:
     add	r0, r1, #0
     add	r1, r6, #0
     and	r1, r0
-    ldr	r0, =~TextState_unk_E_0_MASK
+    ldr	r0, =~TextState_bottom_MASK
     ldrh	r3, [r2, #14]
     and	r0, r3
     orr	r0, r1

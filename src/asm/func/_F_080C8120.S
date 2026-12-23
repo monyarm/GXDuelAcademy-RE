@@ -354,7 +354,7 @@ F_080C8120:
     bne	.L_skip_31
     movs	r0, #15
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r1, =TextState
     movs	r0, #3
     neg	r0, r0
@@ -373,15 +373,15 @@ F_080C8120:
     movs	r0, #2
     movs	r1, #3
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #3
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x6040
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldrh	r0, [r5, #4]
     bl	F_080C7298
 .L_skip_28:

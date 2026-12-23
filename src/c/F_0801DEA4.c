@@ -4,7 +4,7 @@
 
 /* parameters: the bits to set and the bits to clear */
 void F_0801DEA4(void) {
-    Duelist[ACTION_PLAYER_INDEX()].unk_2AA4_4 |= ActionQueue.current.params[0];
-    Duelist[ACTION_PLAYER_INDEX()].unk_2AA4_4 &= ~ActionQueue.current.params[1];
+    Duelist[ACTION_PLAYER_INDEX()].summon_limits |= ActionQueue.current.params[0];
+    Duelist[ACTION_PLAYER_INDEX()].summon_limits &= ~ActionQueue.current.params[1];
     ActionQueue.running = 0;
 }

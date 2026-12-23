@@ -23,7 +23,7 @@ F_080A5D54:
     add	r4, r4, r1
     ldr	r1, [r4, #0]
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r7, =0x0000051C
     add	r4, r5, r7
     ldr	r1, =0x00400048

@@ -30,7 +30,7 @@ F_080DF0C4:
     add	r0, r0, r2
     add	r1, r3, #0
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     movs	r0, #0
 .L_loop_3:
     movs	r6, #0

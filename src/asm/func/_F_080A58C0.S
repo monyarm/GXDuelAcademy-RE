@@ -20,13 +20,13 @@ F_080A58C0:
     ldr	r3, =0x00002109
     add	r1, r4, #0
     movs	r2, #1
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     ldr	r0, [r6, #0]
     ldrb	r0, [r0, #0]
     ldr	r3, =0x00000107
     add	r1, r4, #0
     movs	r2, #1
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     add	r3, r0, #0
     ldr	r0, [r6, #0]
     add	r0, #1
@@ -43,12 +43,12 @@ F_080A58C0:
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #1
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     ldr	r3, =0x00000107
     add	r0, r4, #0
     add	r1, r5, #0
     movs	r2, #1
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r3, r0, #0
     ldr	r0, [r6, #0]
     add	r0, #2

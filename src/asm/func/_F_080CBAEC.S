@@ -49,22 +49,22 @@ F_080CBAEC:
     asr	r4, r4, #3
     add	r0, r4, #0
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =0x00002107
     movs	r0, #1
     movs	r1, #2
     add	r3, sp, #4
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r2, =0x00000101
     movs	r0, #1
     movs	r1, #2
     add	r3, sp, #4
-    bl	F_080E03B8
+    bl	DrawText
     lsl	r0, r5, #5
     ldr	r1, =OBJ_VRAM
     add	r0, r0, r1
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     movs	r1, #240
     lsl	r1, r1, #15
     lsl	r4, r4, #16

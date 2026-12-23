@@ -1,6 +1,8 @@
 #ifndef SYS_STATE_H
 #define SYS_STATE_H
 
+#include "structs/TextBox.h"
+
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct SysState
 {
@@ -8,27 +10,17 @@ struct SysState
     u8 unk_4[0x140];
     u16 unk_144_0:1;
     u16 unk_144_1:15;
-    u16 unk_146_0:1;
-    u16 unk_146_1:1;
-    u16 unk_146_2:4;
-    u16 unk_146_6:1;
-    u16 unk_146_7:1;
-    u16 unk_146_8:1;
-    u16 unk_146_9:1;
-    u16 unk_146_10:6;
-    u16 keys_pressed; /* the keys that went down this frame (KEYINPUT bits) */
-    u8 unk_14A;
-    u16 unk_14A_8:1;
-    u16 unk_14A_9:1;
-    u16 unk_14A_10:6;
-    u16 unk_14C;
-    u16 unk_14E;
-    u16 unk_150;
-    u16 unk_152_0:5;
-    u16 unk_152_5:5;
-    u16 unk_152_10:6;
-    u8 unk_154[0x1E];
-    u16 unk_172;
+    /* keys as KEYINPUT bits, set each frame by KeyHandling */
+    u16 keys_held;
+    u16 keys_pressed; /* that went down this frame, or are repeated */
+    u16 keys_released;
+    u16 repeat_keys_held; /* the keys held when the repeat timer started */
+    u16 keys_repeated;    /* what the timer repeats once it runs out */
+    u16 repeat_mask;      /* the keys that repeat */
+    u16 repeat_timer:5;
+    u16 repeat_delay:5;
+    u16 key_log_next:6; /* only counts to 15 */
+    u16 key_log[16];    /* the last keys pressed (IsKonamiCodeEntered) */
     u16 unk_174_0:1;
     u16 unk_174_1:11;
     u16 unk_174_12:1;
@@ -43,7 +35,7 @@ struct SysState
     u32 unk_1C8_0:24;
     u8 unk_1CB;
     u8 *unk_1CC; /* layer manager: 0xC header (+4 count 1..2), records of 0xAC at +0xC (F_08001D90 sets it and clears 0x1B8) */
-    u32 unk_1D0;
+    struct TextBox *text_box; /* the one shown, or NULL */
     u32 unk_1D4;
     u32 unk_1D8;
     u32 unk_1DC;

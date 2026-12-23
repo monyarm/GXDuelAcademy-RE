@@ -13,7 +13,7 @@ F_080986D8:
     movs	r1, #2
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     ldr	r2, =TextState
 .ifdef REGION_JP
     @ JP tests the save option bits instead of the cartridge game-code character.
@@ -62,7 +62,7 @@ F_080986D8:
     bl	F_08098504
     ldr	r0, =OBJ_VRAM + 0x7800
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     b	.L_skip_2
     .ltorg
 .L_skip:

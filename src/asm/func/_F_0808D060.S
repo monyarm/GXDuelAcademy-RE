@@ -33,7 +33,7 @@ F_0808D060:
     lsl	r0, r0, #7
     movs	r1, #12
     orr	r0, r1
-    bl	F_08008ED8
+    bl	PlaceToCursor
     ldr	r2, =DuelFieldState
     add	r1, r2, #0
     add	r1, #40

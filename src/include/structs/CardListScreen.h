@@ -14,7 +14,9 @@ struct CardListScreen
     u32 unk_1808_5:1;
     u32 unk_1808_6:12;
     u32 unk_1808_18:14;
-    u32 unk_180C_0:11;
+    u32 unk_180C_0:1;
+    u32 unk_180C_1:4;
+    u32 unk_180C_5:6;
     u32 unk_180C_11:7;
     u32 unk_180C_18:14;
     u32 unk_1810;

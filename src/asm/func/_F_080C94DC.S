@@ -20,7 +20,7 @@ F_080C94DC:
     strb	r0, [r6, #8]
     movs	r0, #32
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     add	r4, r5, #1
     movs	r0, #1
     str	r0, [sp, #0]
@@ -33,17 +33,17 @@ F_080C94DC:
     movs	r1, #3
     movs	r2, #15
     add	r3, sp, #4
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #24
     movs	r1, #2
     movs	r2, #1
     add	r3, sp, #4
-    bl	F_080E03B8
+    bl	DrawText
     lsl	r0, r5, #11
     ldr	r2, =VRAM + 0x4B40
     add	r0, r0, r2
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     add	r5, r4, #0
     cmp	r5, #4
     ble	.L_loop

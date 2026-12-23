@@ -29,7 +29,7 @@ F_08008FF8:
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     add	r0, r4, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     lsl	r0, r0, #24
     lsr	r3, r0, #24
     cmp	r3, #255

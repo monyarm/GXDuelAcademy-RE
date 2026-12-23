@@ -19,5 +19,5 @@ void F_080A556C(void) {
                           *(s32 *)((struct Off0 *)&exam_ui_tiles_table)->m4);
     LoadDataInWordChuncks((u32)&VRAM + 40992, ((struct Off0 *)&exam_ui_tiles_table)->m8 + 4,
                           *(s32 *)((struct Off0 *)&exam_ui_tiles_table)->m8);
-    F_080E1CBC((u32)&PLTT + 480, ((struct Off1 *)&exam_ui_palettes_table)->m4, 32);
+    CopyData((u32)&PLTT + 480, ((struct Off1 *)&exam_ui_palettes_table)->m4, 32);
 }

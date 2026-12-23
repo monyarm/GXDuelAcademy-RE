@@ -28,7 +28,7 @@ F_0800040C:
     lsr	r0, r0, #26
     sub	r0, #3
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldrb	r1, [r5, #4]
     lsl	r0, r1, #26
     lsr	r0, r0, #23
@@ -41,7 +41,7 @@ F_0800040C:
     lsl	r0, r2, #26
     lsr	r0, r0, #26
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldrb	r3, [r5, #4]
     lsl	r0, r3, #26
     lsr	r4, r0, #23
@@ -103,7 +103,7 @@ F_0800040C:
     movs	r0, #0
     movs	r1, #0
     add	r3, r7, #0
-    bl	F_080E03A0
+    bl	MeasureText
     lsl	r1, r0, #16
     ldr	r0, [r5, #20]
     cmp	r0, #0
@@ -127,14 +127,14 @@ F_0800040C:
     add	r2, r4, #0
     orr	r2, r3
     add	r3, r7, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #1
     orr	r4, r0
     add	r0, r6, #0
     mov	r1, r8
     add	r2, r4, #0
     add	r3, r7, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #1
     ldrh	r3, [r5, #12]
     and	r0, r3
@@ -158,7 +158,7 @@ F_0800040C:
     add	r1, r1, r2
     add	r0, r0, r1
     movs	r1, #0
-    bl	F_080E0BAC
+    bl	DrawTextOnBg
     b	.L_skip_9
     .ltorg
 .L_skip_8:
@@ -168,7 +168,7 @@ F_0800040C:
     ldr	r1, =OBJ_VRAM + 0x80
     add	r0, r0, r1
     movs	r1, #0
-    bl	F_080E0FC8
+    bl	DrawTextOnObj
 .L_skip_9:
     ldr	r0, [r5, #20]
     cmp	r0, #0
@@ -199,7 +199,7 @@ F_0800040C:
     add	r0, r0, r1
     add	r1, r3, #0
     movs	r2, #128
-    bl	F_080E1CBC
+    bl	CopyData
     b	.L_return
     .ltorg
 .L_skip_10:

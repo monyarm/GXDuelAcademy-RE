@@ -12,7 +12,7 @@ F_080981B4:
     add	r4, r6, #0
     and	r4, r0
     add	r0, r6, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     add	r5, r0, #0
     movs	r7, #0
     movs	r0, #0
@@ -299,7 +299,7 @@ F_080981B4:
     beq	.L_skip_2
 .L_skip_29:
     add	r0, r6, #0
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r5, r0, #16
     lsr	r0, r5, #16
     bl	F_08091E90

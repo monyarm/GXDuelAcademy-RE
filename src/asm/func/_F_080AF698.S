@@ -30,7 +30,7 @@ F_080AF698:
     movs	r1, #2
     movs	r2, #1
     movs	r3, #12
-    bl	F_080DF004
+    bl	InitTextCanvasClip
     ldr	r0, =card_total_number
     ldrh	r0, [r0, #0]
     cmp	r4, r0
@@ -90,7 +90,7 @@ F_080AF698:
 .L_skip_2:
     ldr	r0, =VRAM + 0x9840
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

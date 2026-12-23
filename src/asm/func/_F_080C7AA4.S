@@ -23,7 +23,7 @@ F_080C7AA4:
     ldr	r0, =UnkRam_0203B0C0
     bl	F_080E3ED8
     ldr	r0, =ScreenWork
-    bl	F_080E137C
+    bl	SetTextCanvas
     bl	FadeScreenToBlack
     bl	BgResetOffsets
     movs	r0, #192
@@ -184,7 +184,7 @@ F_080C7AA4:
     ble	.L_loop_4
     movs	r0, #25
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
 .ifdef REGION_JP
     ldr	r0, =SaveData
@@ -225,15 +225,15 @@ F_080C7AA4:
     movs	r0, #2
     movs	r1, #3
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #3
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x5A00
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r2, =UnkRam_02019D70
     movs	r1, #5
     neg	r1, r1
@@ -306,7 +306,7 @@ F_080C7AA4:
     ble	.L_loop_8
     movs	r0, #15
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r3, =str_selected_cards
     mov	r0, r9
     cmp	r0, #0
@@ -320,7 +320,7 @@ F_080C7AA4:
     movs	r0, #2
     movs	r1, #3
     ldr	r2, =0x00002008
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, =str_selected_cards
     mov	r1, r9
     cmp	r1, #0
@@ -334,10 +334,10 @@ F_080C7AA4:
     movs	r0, #2
     movs	r1, #3
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x6040
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     mov	r0, sl
     bl	F_080C7298
 .L_skip_4:
@@ -345,7 +345,7 @@ F_080C7AA4:
     movs	r1, #4
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     ldr	r7, =TextState
     movs	r0, #3
     neg	r0, r0
@@ -376,7 +376,7 @@ F_080C7AA4:
     movs	r0, #2
     movs	r1, #5
     mov	r2, r8
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, =str_select_card_2
     mov	r2, r9
     cmp	r2, #0
@@ -391,7 +391,7 @@ F_080C7AA4:
     movs	r0, #2
     movs	r1, #5
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, =str_start_trade
     mov	r0, r9
     cmp	r0, #0
@@ -406,7 +406,7 @@ F_080C7AA4:
     movs	r0, #2
     movs	r1, #21
     mov	r2, r8
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, =str_start_trade
     mov	r2, r9
     cmp	r2, #0
@@ -421,15 +421,15 @@ F_080C7AA4:
     movs	r0, #2
     movs	r1, #21
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0xC00
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     movs	r0, #26
     movs	r1, #4
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     movs	r4, #2
     ldrb	r0, [r7, #8]
     orr	r0, r4
@@ -449,12 +449,12 @@ F_080C7AA4:
     movs	r1, #3
     mov	r2, r8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #3
     movs	r2, #7
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r6, r5, #0
 .ifdef REGION_JP
     add	r6, #14
@@ -465,21 +465,21 @@ F_080C7AA4:
     movs	r1, #19
     mov	r2, r8
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #19
     movs	r2, #7
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x3C00
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     movs	r0, #26
 .L_loop_9:
     movs	r1, #8
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     ldrb	r0, [r7, #8]
     orr	r4, r0
     strb	r4, [r7, #8]
@@ -503,7 +503,7 @@ F_080C7AA4:
     movs	r1, #3
     mov	r2, r8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #3
     movs	r2, #7
@@ -511,7 +511,7 @@ F_080C7AA4:
     b	.L_skip_12
     .ltorg
 .L_skip_12:
-    bl	F_080E03B8
+    bl	DrawText
 .ifdef REGION_JP
     add	r5, #64
 .else
@@ -521,15 +521,15 @@ F_080C7AA4:
     movs	r1, #35
     mov	r2, r8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #35
     movs	r2, #7
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x4C00
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     movs	r1, #128
     lsl	r1, r1, #19
     movs	r2, #248

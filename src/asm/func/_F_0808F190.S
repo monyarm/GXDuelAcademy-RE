@@ -86,7 +86,7 @@ F_0808F190:
 .L_skip_4:
     movs	r0, #14
     movs	r1, #2
-    bl	F_080DF06C
+    bl	InitTextCanvas8bpp
     add	r0, r6, #0
     bl	HasVariableAtkDef
     lsl	r0, r0, #16
@@ -115,7 +115,7 @@ F_0808F190:
     ldr	r1, =0x00000F0F
 .L_skip_7:
     ldr	r0, =OBJ_VRAM + 0x7840
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0

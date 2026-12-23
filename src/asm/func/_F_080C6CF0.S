@@ -10,7 +10,7 @@ F_080C6CF0:
     movs	r0, #1
     strh	r0, [r1, #0]
     ldr	r0, =UnkRam_0202B550
-    bl	F_080E137C
+    bl	SetTextCanvas
     ldr	r0, =UnkRam_0202B140
     bl	F_080E3ED8
     movs	r7, #128

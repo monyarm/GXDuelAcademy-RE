@@ -22,7 +22,7 @@ F_080C9B68:
     bl	F_080E27CC
     ldr	r4, =UnkRam_0202B440
     add	r0, r4, #0
-    bl	F_080E137C
+    bl	SetTextCanvas
     ldr	r0, =UnkRam_0203B440
     bl	F_080E3ED8
     movs	r0, #128

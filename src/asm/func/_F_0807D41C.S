@@ -90,17 +90,17 @@ F_0807D41C:
     .word .L_case
 .L_case:
     add	r0, r2, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     b	.L_skip_10
 .L_case_3:
     mov	r0, r8
     add	r1, r7, #0
     add	r2, r6, #0
-    bl	F_0800DF04
+    bl	GetPileCard
     lsl	r0, r0, #24
     lsr	r0, r0, #24
 .L_skip_10:
-    bl	F_08091FCC
+    bl	GetCardFrame
     lsl	r0, r0, #24
     lsr	r5, r0, #24
     b	.L_skip_11
@@ -657,7 +657,7 @@ F_0807D41C:
     bne	.L_skip_5
 .L_skip_60:
     bl	F_08008CF4
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     cmp	r0, #255
     bne	.L_skip_5
     ldrb	r0, [r5, #0]

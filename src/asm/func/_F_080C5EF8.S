@@ -66,7 +66,7 @@ F_080C5EF8:
     cmp	r0, #0
     beq	.L_skip_6
     movs	r0, #0
-    bl	F_08004768
+    bl	RunTextBox
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_6
@@ -434,11 +434,11 @@ F_080C5EF8:
     str	r4, [sp, #0]
     movs	r2, #128
     movs	r3, #1
-    bl	F_0800457C
+    bl	InitTextBox
     ldr	r0, =0x000A0014
     ldr	r2, =str_you_have_too_many_forbidden_limited_card
     movs	r1, #0
-    bl	F_080046C4
+    bl	ShowTextBoxFitted
     ldr	r1, =PdaScreen
     movs	r0, #2
     ldrb	r2, [r1, #0]

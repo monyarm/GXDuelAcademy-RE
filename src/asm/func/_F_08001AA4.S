@@ -10,7 +10,7 @@ F_08001AA4:
     lsr	r2, r6, #16
     add	r0, r4, #0
     add	r1, r5, #0
-    bl	F_080E1CBC
+    bl	CopyData
     cmp	r7, #0
     beq	.L_return
     movs	r1, #0

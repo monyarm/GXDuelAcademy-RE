@@ -373,7 +373,7 @@ DrawQuestion:
     ldr	r1, =OBJ_VRAM
     add	r0, r0, r1
     movs	r1, #0
-    bl	F_080E0FC8
+    bl	DrawTextOnObj
     movs	r6, #15
     ldr	r1, =PromptState
     ldr	r2, =PromptState_unk_812
@@ -408,7 +408,7 @@ DrawQuestion:
 .L_skip_18:
     movs	r0, #26
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
 .ifdef REGION_JP
     ldr	r0, =SaveData
@@ -454,21 +454,21 @@ DrawQuestion:
     ldr	r3, [r4, #0]
     movs	r0, #2
     movs	r1, #2
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, [r4, #0]
     movs	r0, #2
     movs	r1, #2
     add	r2, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x6800
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     b	.L_skip_20
     .ltorg
 .L_skip_21:
     movs	r0, #26
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
 .ifdef REGION_JP
     ldr	r0, =SaveData
@@ -514,15 +514,15 @@ DrawQuestion:
     ldr	r3, [r4, #0]
     movs	r0, #2
     movs	r1, #2
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, [r4, #0]
     movs	r0, #2
     movs	r1, #2
     add	r2, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x6800
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
 .L_skip_20:
     ldr	r0, =PromptState
     lsl	r1, r7, #3

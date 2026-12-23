@@ -1,20 +1,13 @@
 #include "global.h"
-#include "structs/TextState.h"
+#include "game/text.h"
 
-extern s32 debug_categories_table[];
-extern s32 font_desc_glyphs[];
+extern const char *const debug_categories_table[];
 
-struct Off0
-{
-    u8 _pad0[8];
-    u8 m8;
-};
-void F_080E7640(u32 a0) {
-    s32 v0;
-    F_080DEE70(16, 4);
-    v0 = -2 & ((struct Off0 *)&TextState)->m8 | 2;
-    ((struct Off0 *)&TextState)->m8 = v0;
-    TextState.unk_4 = font_desc_glyphs[(u32)(v0 << 30) >> 31];
-    F_080E03B8(0, 0, 7, debug_categories_table[a0]);
-    F_080E0EA4((u32)&OBJ_VRAM + 12800, 0);
+void F_080E7640(u32 category) {
+    InitTextCanvas(16, 4);
+    TextState.ascii = 0;
+    TextState.large = 1;
+    SELECT_FONT_GLYPHS();
+    DrawText(0, 0, 7, debug_categories_table[category]);
+    CopyTextToObj((u8 *)&OBJ_VRAM + 0x3200, 0);
 }

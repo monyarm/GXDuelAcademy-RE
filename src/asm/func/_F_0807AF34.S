@@ -71,7 +71,7 @@ F_0807AF34:
     mov	r2, ip
     lsl	r1, r2, #8
     orr	r0, r1
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     lsl	r0, r0, #24
     lsr	r7, r0, #24
     cmp	r6, #5
@@ -98,11 +98,11 @@ F_0807AF34:
     ldr	r0, =sprites_field_cards_a_layouts_table
     ldr	r6, [r0, #4]
     add	r0, r7, #0
-    bl	F_08091FCC
+    bl	GetCardFrame
     cmp	r0, #7
     beq	.L_skip_8
     add	r0, r7, #0
-    bl	F_08091FCC
+    bl	GetCardFrame
     movs	r1, #15
     and	r0, r1
     add	r2, r0, #1

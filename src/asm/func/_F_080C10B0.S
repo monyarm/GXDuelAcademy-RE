@@ -308,7 +308,7 @@ F_080C10B0:
     add	r0, r5, #0
     add	r1, r6, #0
     ldr	r2, =0x0000200B
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
@@ -336,7 +336,7 @@ F_080C10B0:
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #10
-    bl	F_080E03B8
+    bl	DrawText
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

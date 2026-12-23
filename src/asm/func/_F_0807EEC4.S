@@ -103,8 +103,8 @@ F_0807EEC4:
     lsl	r0, r0, #24
     lsr	r0, r0, #16
     orr	r0, r1
-    bl	F_08008C6C
-    bl	F_08091FCC
+    bl	GetCardAtPlace
+    bl	GetCardFrame
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     add	r4, r0, #0

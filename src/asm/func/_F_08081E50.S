@@ -26,7 +26,7 @@ F_08081E50:
     bl	LoadTiles2D
     movs	r0, #30
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
@@ -60,7 +60,7 @@ F_08081E50:
     ldr	r3, =str_chain_resolving
     movs	r0, #2
     movs	r1, #2
-    bl	F_080E03B8
+    bl	DrawText
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -74,11 +74,11 @@ F_08081E50:
     ldr	r3, =str_chain_activating
     movs	r0, #2
     movs	r1, #2
-    bl	F_080E03B8
+    bl	DrawText
 .L_skip_2:
     ldr	r0, =OBJ_VRAM + 0x4000
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     movs	r2, #0
     ldr	r0, =DuelState
     ldr	r3, =DuelState_unk_424
@@ -123,7 +123,7 @@ F_08081E50:
     movs	r1, #4
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     movs	r1, #2
     neg	r1, r1
     add	r0, r1, #0
@@ -143,7 +143,7 @@ F_08081E50:
     movs	r1, #4
     movs	r2, #7
     ldr	r3, =str_block
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =str_block
     bl	GetTextWidth
     add	r5, r0, #2
@@ -172,7 +172,7 @@ F_08081E50:
     movs	r1, #4
     movs	r2, #6
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -182,7 +182,7 @@ F_08081E50:
     .hword 0x2104   @ movvs	r1, #4
     movs	r2, #6
     ldr	r3, =ui_you
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =ui_you
 .L_skip_8:
     bl	GetTextWidth
@@ -198,7 +198,7 @@ F_08081E50:
     mov	r1, r8
     movs	r2, #3
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     bl	GetTextWidth
     add	r1, r5, #5
@@ -214,7 +214,7 @@ F_08081E50:
     mov	r1, r8
     movs	r2, #3
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     bl	GetTextWidth
 .L_skip_10:
@@ -291,13 +291,13 @@ F_08081E50:
     add	r0, r5, #0
     mov	r1, r8
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     mov	r2, r9
     lsl	r0, r2, #12
     ldr	r3, =OBJ_VRAM + 0x4800
     add	r0, r0, r3
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     add	r7, #1
     movs	r0, #24
     add	sl, r0

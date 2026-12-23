@@ -41,7 +41,7 @@ F_08096E58:
     add	r4, r0, #0
     movs	r0, #28
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
     movs	r1, #2
     ldrb	r0, [r2, #8]
@@ -69,12 +69,12 @@ F_08096E58:
     movs	r0, #1
     movs	r1, #1
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #1
     movs	r1, #1
     movs	r2, #15
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     b	.L_skip_5
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -100,12 +100,12 @@ F_08096E58:
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #1
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #1
     ldr	r3, =0x00000C0F
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r6, #12
     add	r5, #1
     add	r7, #1
@@ -125,12 +125,12 @@ F_08096E58:
 .L_skip_10:
     add	r1, r6, #0
     movs	r2, #1
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     ldrb	r0, [r5, #0]
     add	r1, r6, #0
     movs	r2, #1
     ldr	r3, =0x00000C0F
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
 .L_skip_9:
     add	r6, #6
 .L_skip_8:
@@ -141,7 +141,7 @@ F_08096E58:
 .L_skip_5:
     ldr	r0, =OBJ_VRAM + 0x2800
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     pop	{r3}
     mov	r8, r3
     pop	{r4, r5, r6, r7}

@@ -26,7 +26,7 @@ F_080C9FCC:
     lsr	r4, r4, #16
     movs	r0, #24
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
     movs	r1, #2
     ldrb	r0, [r2, #8]
@@ -62,14 +62,14 @@ F_080C9FCC:
     movs	r0, #66
     movs	r1, #2
     movs	r2, #135
-    bl	F_080E03B8
+    bl	DrawText
     mov	r1, r8
     lsl	r0, r1, #5
     movs	r1, #192
     lsl	r1, r1, #19
     add	r0, r0, r1
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     movs	r1, #134
     lsl	r1, r1, #2
     ldr	r2, =VRAM + 0xB006

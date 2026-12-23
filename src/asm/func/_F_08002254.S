@@ -62,7 +62,7 @@ F_08002254:
     ldr	r1, =card_palettes
     add	r1, r9
     movs	r2, #128
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r4, =VRAM + 0x4000
     add	r4, sl
     ldr	r1, [sp, #4]
@@ -75,7 +75,7 @@ F_08002254:
     movs	r2, #200
     lsl	r2, r2, #5
     add	r0, r4, #0
-    bl	F_080E1CBC
+    bl	CopyData
     movs	r7, #0
     ldr	r3, =0x00003F3F
     ldr	r1, [sp, #0]

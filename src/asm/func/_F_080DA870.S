@@ -11,7 +11,7 @@ F_080DA870:
     bne	.L_return
     movs	r0, #30
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r4, =TextState
     add	r4, #44
     movs	r0, #1
@@ -30,7 +30,7 @@ F_080DA870:
     ldr	r1, =VRAM + 0x8000
     add	r0, r0, r1
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r4, #0]

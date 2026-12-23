@@ -71,7 +71,7 @@ F_080A4D14:
     movs	r1, #20
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DF004
+    bl	InitTextCanvasClip
     movs	r0, #1
     cmp	r0, #1
     bne	.L_skip_4
@@ -79,7 +79,7 @@ F_080A4D14:
     lsl	r2, r2, #1
     movs	r1, #1
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldrh	r2, [r6, #10]
     lsl	r1, r2, #20
     lsr	r1, r1, #22
@@ -98,7 +98,7 @@ F_080A4D14:
     add	r3, #88
     movs	r0, #0
     movs	r1, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldrh	r1, [r6, #10]
     lsl	r0, r1, #20
     lsr	r0, r0, #22
@@ -116,11 +116,11 @@ F_080A4D14:
     add	r3, #88
     movs	r0, #0
     movs	r1, #0
-    bl	F_080E03B8
+    bl	DrawText
 .L_skip_5:
     ldr	r0, =VRAM + 0x20
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r0, =TextState
     ldrh	r0, [r0, #14]
     lsl	r0, r0, #22

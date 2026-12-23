@@ -79,7 +79,7 @@ F_080ECEE8:
     ldr	r1, =ui_pda_duelist_icons_pal
     movs	r2, #128
     lsl	r2, r2, #1
-    bl	F_080E1CBC
+    bl	CopyData
     pop	{r3}
     mov	r8, r3
     pop	{r4, r5, r6, r7}

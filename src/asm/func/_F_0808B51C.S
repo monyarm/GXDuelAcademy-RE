@@ -60,12 +60,12 @@ F_0808B51C:
     movs	r1, #24
     ldr	r2, =0x00002007
     mov	r3, r8
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     movs	r1, #24
     movs	r2, #1
     mov	r3, r8
-    bl	F_080E03B8
+    bl	DrawText
     lsl	r0, r4, #4
     sub	r0, r0, r4
     lsl	r6, r0, #3
@@ -109,12 +109,12 @@ F_0808B51C:
     movs	r1, #48
     ldr	r2, =0x00002007
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     movs	r1, #48
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, [sp, #12]
     mov	r1, sp
     bl	FormatTimeMMSS
@@ -134,12 +134,12 @@ F_0808B51C:
     movs	r1, #48
     ldr	r2, =0x00002007
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     movs	r1, #48
     movs	r2, #8
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, =Duelist
     ldr	r5, =UnkRam_02027881 - Duelist
     add	r7, r3, r5
@@ -177,12 +177,12 @@ F_0808B51C:
     movs	r1, #64
     ldr	r2, =0x00002007
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     movs	r1, #64
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     bl	StringLength
     add	r0, #1
@@ -245,12 +245,12 @@ F_0808B51C:
     add	r0, r5, #0
     movs	r1, #36
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     movs	r1, #36
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
 .L_skip_7:
     movs	r6, #0
 .L_skip_4:
@@ -264,12 +264,12 @@ F_0808B51C:
     movs	r0, #2
     movs	r1, #9
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #9
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r2, =0x00002007
     movs	r0, #192
     movs	r1, #21

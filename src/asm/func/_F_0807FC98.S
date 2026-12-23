@@ -95,7 +95,7 @@ F_0807FC98:
     mov	r2, ip
     lsl	r1, r2, #8
     orr	r0, r1
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #24
     bl	F_0807F454

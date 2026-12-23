@@ -11,7 +11,7 @@ F_080E6F5C:
     lsr	r6, r6, #16
     movs	r0, #32
     movs	r1, #6
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r5, =TextState
     movs	r4, #2
     neg	r4, r4
@@ -92,7 +92,7 @@ F_080E6F5C:
     bl	F_080E089C
     ldr	r0, =VRAM + 0x4200
     movs	r1, #9
-    bl	F_080E0A84
+    bl	CopyTextToBg
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4

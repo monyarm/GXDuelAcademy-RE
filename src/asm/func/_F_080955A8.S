@@ -40,7 +40,7 @@ F_080955A8:
 .L_skip_3:
     movs	r0, #26
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
 .ifdef REGION_JP
     ldr	r0, =SaveData
@@ -83,15 +83,15 @@ F_080955A8:
     movs	r0, #2
     movs	r1, #2
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #2
     add	r2, r5, #0
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x6800
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     pop	{r4, r5}
     pop	{r0}
     bx	r0

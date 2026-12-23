@@ -72,7 +72,7 @@ F_080C84A0:
     movs	r1, #4
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     ldr	r1, =TextState
     movs	r0, #3
     neg	r0, r0
@@ -92,12 +92,12 @@ F_080C84A0:
     movs	r1, #5
     add	r2, r5, #0
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #5
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
 .ifdef REGION_JP
     ldr	r0, =0x00000D68
 .else
@@ -108,15 +108,15 @@ F_080C84A0:
     movs	r1, #21
     add	r2, r5, #0
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #21
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0xC00
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
 .L_skip_6:
     ldrb	r0, [r6, #1]
     add	r0, #1

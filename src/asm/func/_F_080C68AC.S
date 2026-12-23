@@ -20,7 +20,7 @@ F_080C68AC:
     movs	r1, #13
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     ldr	r5, =str_result_record
     movs	r0, #8
     mov	r8, r0
@@ -62,7 +62,7 @@ F_080C68AC:
     bl	F_080C4898
     ldr	r0, =VRAM + 0xA940
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r4, #0]

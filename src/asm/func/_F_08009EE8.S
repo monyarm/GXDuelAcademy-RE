@@ -20,7 +20,7 @@ F_08009EE8:
     orr	r4, r0
     lsr	r4, r4, #31
     add	r0, r1, #0
-    bl	F_08091FCC
+    bl	GetCardFrame
     lsl	r0, r0, #16
     ldr	r3, =field_zone_cells
     lsl	r1, r6, #4

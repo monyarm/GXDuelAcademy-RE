@@ -21,7 +21,7 @@ F_080D9D68:
     bl	FastClearMemory
     bl	F_080E27CC
     ldr	r0, =UnkRam_0202B540
-    bl	F_080E137C
+    bl	SetTextCanvas
     ldr	r0, =ScreenWork + 0x20
     bl	F_080E3ED8
     movs	r1, #128
@@ -85,7 +85,7 @@ F_080D9D68:
     ldr	r1, [r6, #0]
     movs	r2, #128
     lsl	r2, r2, #1
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r5, =VRAM + 0x800
     movs	r1, #174
     lsl	r1, r1, #1

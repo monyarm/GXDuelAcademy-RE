@@ -36,7 +36,7 @@ F_080E7A70:
     bl	FastClearMemory
     movs	r0, #32
     movs	r1, #20
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
@@ -57,20 +57,20 @@ F_080E7A70:
     movs	r1, #9
     movs	r2, #1
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #32
     movs	r1, #8
     movs	r2, #5
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, =str_item_2
     movs	r0, #16
     movs	r1, #32
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r0, =UnkRam_0200A200
     ldrh	r0, [r0, #4]
     bl	F_080E79C0

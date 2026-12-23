@@ -28,7 +28,7 @@ F_080BA538:
     movs	r1, #8
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     ldr	r2, =TextState
 .ifdef REGION_JP
     ldr	r0, =SaveData

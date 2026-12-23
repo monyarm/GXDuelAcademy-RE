@@ -103,7 +103,7 @@ F_0809C9FC:
     add	r0, r4, #0
     add	r1, r5, #0
     ldr	r2, [sp, #0]
-    bl	F_080E1CBC
+    bl	CopyData
     add	r5, #30
     mov	r2, r9
     lsl	r0, r2, #1
@@ -120,7 +120,7 @@ F_0809C9FC:
     add	r0, r4, #0
     add	r1, r5, #0
     ldr	r2, [sp, #0]
-    bl	F_080E1CBC
+    bl	CopyData
     sub	r0, r6, #2
     mov	r1, r9
     sub	r0, r1, r0
@@ -154,7 +154,7 @@ F_0809C9FC:
     add	r0, r4, #0
     add	r1, r5, #0
     mov	r2, r9
-    bl	F_080E1CBC
+    bl	CopyData
     add	r5, #30
     mov	r2, r8
     lsr	r7, r2, #1
@@ -179,7 +179,7 @@ F_0809C9FC:
     add	r0, r4, #0
     add	r1, r5, #0
     mov	r2, r9
-    bl	F_080E1CBC
+    bl	CopyData
     sub	r0, r6, #2
     sub	r0, r7, r0
     lsl	r0, r0, #1
@@ -217,7 +217,7 @@ F_0809C9FC:
     add	r1, r5, #0
     mov	r2, r9
     str	r3, [sp, #12]
-    bl	F_080E1CBC
+    bl	CopyData
     add	r5, #30
     lsl	r0, r6, #1
     add	r4, r4, r0
@@ -234,7 +234,7 @@ F_0809C9FC:
     add	r1, r5, #0
     mov	r2, r9
     str	r3, [sp, #12]
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r3, [sp, #12]
     sub	r0, r3, #2
     sub	r0, r6, r0

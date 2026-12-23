@@ -15,7 +15,7 @@ F_080A9CCC:
     strb	r0, [r1, #8]
     movs	r0, #9
     movs	r1, #3
-    bl	F_080DEE70
+    bl	InitTextCanvas
     movs	r6, #0
     b	.L_skip
     .ltorg
@@ -29,12 +29,12 @@ F_080A9CCC:
     mov	r2, r8
     add	r2, #1
     movs	r3, #15
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     ldrb	r0, [r5, #0]
     add	r1, r4, #0
     mov	r2, r8
     movs	r3, #7
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     add	r7, #8
     add	r5, #1
     b	.L_skip_3
@@ -47,7 +47,7 @@ F_080A9CCC:
     mov	r2, r8
     add	r2, #1
     movs	r3, #15
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     ldrb	r1, [r5, #0]
     lsl	r0, r1, #8
     ldrb	r2, [r5, #1]
@@ -55,7 +55,7 @@ F_080A9CCC:
     add	r1, r7, #0
     mov	r2, r8
     movs	r3, #7
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r6, #1
     add	r7, #16
     add	r5, #2
@@ -70,7 +70,7 @@ F_080A9CCC:
 .L_skip_4:
     ldr	r0, =VRAM + 0x8040
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r1, =VRAM + 0x1816
     movs	r0, #2
     movs	r6, #0

@@ -90,7 +90,7 @@ F_080A56B4:
     ldr	r1, =exam_ui_palettes_table
     ldr	r1, [r1, #52]
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r1, =0x0000051C
     add	r5, r7, r1
     ldr	r1, =0x00180040

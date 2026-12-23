@@ -44,7 +44,7 @@ F_08085150:
     movs	r1, #4
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     ldr	r4, =str_check_game_link_cable_connection
     add	r0, r4, #0
     bl	GetTextWidth
@@ -58,15 +58,15 @@ F_08085150:
     add	r0, r5, #0
     movs	r1, #11
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     movs	r1, #11
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x4940
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

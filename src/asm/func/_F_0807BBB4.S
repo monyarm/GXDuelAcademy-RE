@@ -44,8 +44,8 @@ F_0807BBB4:
     orr	r0, r6
     lsl	r1, r5, #8
     orr	r0, r1
-    bl	F_08008C6C
-    bl	F_08091FCC
+    bl	GetCardAtPlace
+    bl	GetCardFrame
     lsl	r0, r0, #24
     lsr	r4, r0, #24
     ldr	r0, =OBJ_VRAM + 0x4000

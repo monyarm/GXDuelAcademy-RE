@@ -57,27 +57,27 @@ F_080BD394:
     bl	F_080E1C9C
     movs	r0, #5
     movs	r1, #0
-    bl	F_080E1388
+    bl	GetTextColor
     strh	r0, [r4, #4]
     movs	r0, #6
     movs	r1, #0
-    bl	F_080E1388
+    bl	GetTextColor
     strh	r0, [r4, #6]
     movs	r0, #1
     movs	r1, #0
-    bl	F_080E1388
+    bl	GetTextColor
     strh	r0, [r4, #8]
     movs	r0, #5
     movs	r1, #1
-    bl	F_080E1388
+    bl	GetTextColor
     strh	r0, [r4, #20]
     movs	r0, #6
     movs	r1, #1
-    bl	F_080E1388
+    bl	GetTextColor
     strh	r0, [r4, #22]
     movs	r0, #1
     movs	r1, #1
-    bl	F_080E1388
+    bl	GetTextColor
     strh	r0, [r4, #24]
     movs	r1, #0
     movs	r2, #0
@@ -100,7 +100,7 @@ F_080BD394:
     mov	r3, r9
     str	r3, [r0, #0]
     mov	r0, r9
-    bl	F_080E137C
+    bl	SetTextCanvas
     pop	{r3, r4}
     mov	r8, r3
     mov	r9, r4

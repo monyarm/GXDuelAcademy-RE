@@ -41,9 +41,9 @@ F_0800AA3C:
     lsl	r0, r2, #8
     orr	r4, r0
     add	r0, r4, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     add	r0, r4, #0
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r2, r0, #16
     lsr	r4, r2, #16
     add	r5, r4, #0

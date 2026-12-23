@@ -81,7 +81,7 @@ F_080DAAF0:
     str	r0, [r2, #4]
     movs	r0, #30
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldrb	r3, [r5, #10]
     lsl	r0, r3, #2
     add	r0, r0, r7
@@ -105,7 +105,7 @@ F_080DAAF0:
     ldr	r3, [r0, #0]
     add	r0, r4, #0
     movs	r1, #2
-    bl	F_080E03B8
+    bl	DrawText
     ldrb	r1, [r5, #10]
     lsl	r0, r1, #2
     add	r0, r0, r7
@@ -113,7 +113,7 @@ F_080DAAF0:
     add	r0, r4, #0
     movs	r1, #2
     add	r2, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldrb	r2, [r5, #10]
     lsl	r0, r2, #4
     sub	r0, r0, r2
@@ -123,7 +123,7 @@ F_080DAAF0:
     ldr	r3, =VRAM + 0x8000
     add	r0, r0, r3
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldrb	r1, [r5, #10]
     lsl	r0, r1, #2
     add	r0, r0, r7

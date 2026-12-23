@@ -12,7 +12,7 @@ F_080943C8:
     str	r0, [sp, #4]
     movs	r0, #96
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r4, =TextState
     movs	r1, #2
     ldrb	r3, [r4, #8]
@@ -33,12 +33,12 @@ F_080943C8:
     movs	r0, #2
     movs	r1, #2
     ldr	r3, [sp, #0]
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #2
     movs	r2, #15
     ldr	r3, [sp, #0]
-    bl	F_080E03B8
+    bl	DrawText
     movs	r7, #0
     mov	r8, r7
     movs	r0, #96

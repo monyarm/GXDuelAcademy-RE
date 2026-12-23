@@ -146,11 +146,11 @@ F_08089024:
     movs	r3, #0
     str	r3, [sp, #0]
     movs	r3, #5
-    bl	F_0800457C
+    bl	InitTextBox
     ldr	r0, =0x000A0014
     movs	r1, #0
     add	r2, sp, #4
-    bl	F_080046C4
+    bl	ShowTextBoxFitted
     movs	r0, #0
 .L_skip_11:
     movs	r3, #129

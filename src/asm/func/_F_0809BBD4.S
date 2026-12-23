@@ -9,7 +9,7 @@ F_0809BBD4:
     add	r7, r2, #0
     movs	r0, #32
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
@@ -38,20 +38,20 @@ F_0809BBD4:
     movs	r1, #2
     mov	r2, r8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     movs	r1, #2
     movs	r2, #15
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x3800
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     cmp	r6, #0
     beq	.L_skip
     movs	r0, #16
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     add	r0, r6, #0
     bl	GetTextWidth
     lsr	r1, r0, #31
@@ -63,21 +63,21 @@ F_0809BBD4:
     movs	r1, #2
     mov	r2, r8
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     movs	r1, #2
     movs	r2, #15
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x5200
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
 .L_skip:
     cmp	r7, #0
     beq	.L_return
     movs	r0, #16
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     add	r0, r7, #0
     bl	GetTextWidth
     lsr	r1, r0, #31
@@ -89,15 +89,15 @@ F_0809BBD4:
     movs	r1, #2
     mov	r2, r8
     add	r3, r7, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     movs	r1, #2
     movs	r2, #15
     add	r3, r7, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x5A00
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
 .L_return:
     pop	{r3}
     mov	r8, r3

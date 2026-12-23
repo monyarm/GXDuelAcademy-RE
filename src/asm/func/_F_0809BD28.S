@@ -19,7 +19,7 @@ F_0809BD28:
     str	r0, [r2, #4]
     movs	r0, #16
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r4, =str_yes
     add	r0, r4, #0
     bl	GetTextWidth
@@ -33,18 +33,18 @@ F_0809BD28:
     movs	r1, #2
     add	r2, r6, #0
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r7, #0
     movs	r1, #2
     movs	r2, #15
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x6A00
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     movs	r0, #16
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     .ifdef REGION_JP
     add	r4, #6
     .else
@@ -60,15 +60,15 @@ F_0809BD28:
     movs	r1, #2
     add	r2, r6, #0
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r7, #0
     movs	r1, #2
     movs	r2, #15
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x7200
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     pop	{r4, r5, r6, r7}
     pop	{r0}
     bx	r0

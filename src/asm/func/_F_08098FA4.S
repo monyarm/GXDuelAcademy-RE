@@ -102,7 +102,7 @@ F_08098FA4:
     bl	F_08098AAC
     ldr	r0, =VRAM + 0xD800
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r1, =DuelFieldState
     ldrh	r0, [r1, #10]
     add	r0, #1
@@ -306,7 +306,7 @@ F_08098FA4:
     bl	F_08098AAC
     ldr	r0, =VRAM + 0xD800
     movs	r1, #0
-    bl	F_080E0BAC
+    bl	DrawTextOnBg
     strh	r5, [r4, #12]
 .L_skip_10:
     ldr	r2, =DuelFieldState

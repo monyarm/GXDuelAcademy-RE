@@ -44,7 +44,7 @@ F_080ADF30:
     strb	r0, [r1, #8]
     movs	r0, #4
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =0x00002008
     movs	r0, #1
     movs	r1, #3
@@ -57,7 +57,7 @@ F_080ADF30:
     bl	F_080ADE9C
     ldr	r0, =OBJ_VRAM + 0x1400
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r4, #0]

@@ -16,14 +16,14 @@ F_0809DB58:
     str	r3, [sp, #0]
     movs	r2, #90
     movs	r3, #8
-    bl	F_0800457C
+    bl	InitTextBox
     movs	r0, #1
     movs	r1, #0
-    bl	F_08004604
+    bl	SetTextBoxBg
     ldr	r0, =0x00080018
     movs	r1, #0
     add	r2, r4, #0
-    bl	F_080046C4
+    bl	ShowTextBoxFitted
     add	sp, #4
     pop	{r4}
     pop	{r0}

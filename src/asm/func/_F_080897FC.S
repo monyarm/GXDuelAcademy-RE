@@ -29,7 +29,7 @@ F_080897FC:
     ble	.L_outer_loop
     ldr	r0, =VRAM + 0x8020
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r1, =TextState
     add	r1, #0x2c
     movs	r0, #2

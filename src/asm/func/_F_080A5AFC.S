@@ -127,7 +127,7 @@ F_080A5AFC:
     movs	r1, #2
     movs	r2, #0
     movs	r3, #2
-    bl	F_080DF004
+    bl	InitTextCanvasClip
     ldr	r0, =0x000004E4
     add	r4, r6, r0
     ldr	r0, [r4, #0]
@@ -176,7 +176,7 @@ F_080A5AFC:
     cmp	r0, #0
     bge	.L_skip_11
     str	r2, [r1, #0]
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     sub	r0, r5, r0
     mov	r1, r9
     strh	r0, [r1, #0]
@@ -193,7 +193,7 @@ F_080A5AFC:
 .L_skip_10:
     add	r0, r7, #0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     mov	r0, r8
     add	r1, r7, #0
     movs	r2, #128

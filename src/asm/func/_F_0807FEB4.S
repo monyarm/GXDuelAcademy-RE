@@ -63,7 +63,7 @@ F_0807FEB4:
     mov	r2, r8
     lsl	r1, r2, #8
     orr	r0, r1
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #24
     bl	F_0807F454
@@ -135,17 +135,17 @@ F_0807FEB4:
     .word .L_case_7
 .L_case_7:
     add	r0, r2, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     b	.L_skip_7
 .L_case_9:
     mov	r0, sl
     mov	r1, r9
     add	r2, r4, #0
-    bl	F_0800DF04
+    bl	GetPileCard
     lsl	r0, r0, #24
     lsr	r0, r0, #24
 .L_skip_7:
-    bl	F_08091FCC
+    bl	GetCardFrame
     lsl	r0, r0, #24
     lsr	r6, r0, #24
     b	.L_skip_8
@@ -165,7 +165,7 @@ F_0807FEB4:
     orr	r1, r3
     lsr	r0, r5, #16
     orr	r0, r1
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #24
     bl	F_0807F454
@@ -487,7 +487,7 @@ F_0807FEB4:
     orr	r0, r2
     lsl	r1, r4, #8
     orr	r0, r1
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #24
     bl	F_0807F454
@@ -821,7 +821,7 @@ F_0807FEB4:
     orr	r0, r2
     lsl	r1, r4, #8
     orr	r0, r1
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #24
     bl	F_0807F454
@@ -924,7 +924,7 @@ F_0807FEB4:
     bne	.L_skip_2
 .L_skip_75:
     bl	F_08008CF4
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     cmp	r0, #255
     bne	.L_skip_2
     ldrb	r0, [r5, #0]

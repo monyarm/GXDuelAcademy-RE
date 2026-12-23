@@ -12,13 +12,13 @@ F_08002C4C:
     ldr	r7, =0x0000021E
     movs	r0, #14
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     add	r0, r4, #0
     add	r1, r5, #0
     bl	F_08002B88
     ldr	r0, =VRAM + 0x83C0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     movs	r0, #0
 .L_loop_2:
     add	r5, r6, #0

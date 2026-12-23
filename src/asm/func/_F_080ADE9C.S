@@ -35,7 +35,7 @@ F_080ADE9C:
     bl	F_080DE6B8
     b	.L_skip_5
 .L_skip_4:
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
 .L_skip_5:
     add	r1, r0, #0
     ldr	r0, =TextState
@@ -53,7 +53,7 @@ F_080ADE9C:
     add	r1, r6, #0
     mov	r2, r8
     mov	r3, r9
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     add	r4, #1
     b	.L_skip_7
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -63,7 +63,7 @@ F_080ADE9C:
     add	r1, r6, #0
     mov	r2, r8
     mov	r3, r9
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r4, #2
 .L_skip_7:
     add	r6, r5, #0

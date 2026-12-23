@@ -29,7 +29,7 @@ F_08081D88:
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #23
     lsr	r0, r0, #24
-    bl	F_08091FCC
+    bl	GetCardFrame
     lsl	r0, r0, #24
     lsr	r2, r0, #24
     lsl	r1, r5, #1

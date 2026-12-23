@@ -64,7 +64,7 @@ F_08001094:
     bne	.L_loop
     movs	r0, #32
     movs	r1, #20
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
     movs	r1, #1
     ldrb	r3, [r2, #8]
@@ -104,7 +104,7 @@ F_08001094:
     bl	F_080E087C
     ldr	r0, =VRAM + 0x4400
     movs	r1, #7
-    bl	F_080E0A84
+    bl	CopyTextToBg
     movs	r2, #128
     lsl	r2, r2, #19
     ldrh	r0, [r2, #0]

@@ -34,7 +34,7 @@ F_080A6460:
     add	r0, r4, #0
     add	r1, r5, #0
     add	r2, r7, #0
-    bl	F_080E1CBC
+    bl	CopyData
     add	r5, r5, r7
     mov	r0, r8
     cmp	r0, #1

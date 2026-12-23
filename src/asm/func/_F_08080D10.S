@@ -11,7 +11,7 @@ F_08080D10:
     lsl	r4, r0, #16
     lsr	r0, r4, #16
     str	r0, [sp, #0]
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     str	r0, [sp, #4]
     movs	r1, #0
     str	r1, [sp, #12]
@@ -85,7 +85,7 @@ F_08080D10:
     orr	r0, r1
     lsr	r5, r0, #16
     add	r0, r5, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     add	r6, r0, #0
     ldr	r3, =Duelist
     movs	r0, #127
@@ -168,7 +168,7 @@ F_08080D10:
     cmp	r1, r0
     bne	.L_skip_12
     add	r0, r5, #0
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	F_08080BE8
@@ -470,7 +470,7 @@ F_08080D10:
     bhi	.L_skip_29
     lsl	r0, r6, #8
     orr	r0, r5
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	F_08080BE8
@@ -826,7 +826,7 @@ F_08080D10:
     bhi	.L_skip_56
     lsl	r0, r7, #8
     orr	r0, r5
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	F_08080BE8

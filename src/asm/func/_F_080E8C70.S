@@ -21,7 +21,7 @@ F_080E8C70:
     ldr	r0, =UnkRam_0203B120
     bl	F_080E3ED8
     ldr	r0, =UnkRam_0202B120
-    bl	F_080E137C
+    bl	SetTextCanvas
     bl	BgResetOffsets
     bl	FadeScreenToBlack
     movs	r2, #128

@@ -23,7 +23,7 @@ F_080C1A1C:
     movs	r0, #1
     strh	r0, [r3, #0]
     ldr	r0, =ScreenWork
-    bl	F_080E137C
+    bl	SetTextCanvas
     ldr	r0, =UnkRam_0203B0C0
     bl	F_080E3ED8
     bl	F_080B8B14

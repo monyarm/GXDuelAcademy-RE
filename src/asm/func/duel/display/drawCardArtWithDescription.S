@@ -57,7 +57,7 @@ DrawCardArtWithDescription:
     movs	r1, #64
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     ldr	r1, =card_desc_offsets_lookup
     lsl	r0, r5, #2
     add	r0, r0, r1
@@ -94,7 +94,7 @@ DrawCardArtWithDescription:
     movs	r1, #64
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     add	r0, r5, #0
     mov	r1, sp
     bl	FormatSpecialSummonDescription
@@ -103,7 +103,7 @@ DrawCardArtWithDescription:
     movs	r2, #7
     mov	r3, sp
 .L_skip_3:
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     neg	r0, r0
     ldrb	r1, [r4, #0]

@@ -175,13 +175,13 @@ F_08095FF8:
     ldrh	r1, [r5, #0]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_08091FCC
+    bl	GetCardFrame
     cmp	r0, #7
     beq	.L_skip_5
     ldrh	r5, [r5, #0]
     lsl	r0, r5, #17
     lsr	r0, r0, #17
-    bl	F_08091FCC
+    bl	GetCardFrame
     movs	r1, #15
     and	r1, r0
     add	r1, #1
@@ -234,13 +234,13 @@ F_08095FF8:
     ldrh	r2, [r5, #0]
     lsl	r0, r2, #17
     lsr	r0, r0, #17
-    bl	F_08091FCC
+    bl	GetCardFrame
     cmp	r0, #7
     beq	.L_skip_7
     ldrh	r5, [r5, #0]
     lsl	r0, r5, #17
     lsr	r0, r0, #17
-    bl	F_08091FCC
+    bl	GetCardFrame
     movs	r1, #15
     and	r1, r0
     add	r1, #1

@@ -76,7 +76,7 @@ F_08080A44:
     lsl	r0, r6, #8
     orr	r4, r0
     add	r0, r4, #0
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #24
     bl	F_0807F454
@@ -88,8 +88,8 @@ F_08080A44:
     strb	r1, [r0, #6]
 .L_skip_11:
     add	r0, r4, #0
-    bl	F_08008C6C
-    bl	F_08091FCC
+    bl	GetCardAtPlace
+    bl	GetCardFrame
     lsl	r0, r0, #24
     lsr	r4, r0, #24
     ldr	r0, =OBJ_VRAM + 0x4000

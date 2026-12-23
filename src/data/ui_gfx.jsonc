@@ -118,7 +118,7 @@
   // Duel field card sprites (rotating/flipping/set cards): each group is a
   // table pair ("layouts_table", "tiles_table") followed by its layouts and
   // one shared tile block; edited as <dir>/<asset>.png + <asset>/<n>.sprites
-  // + .anim.  Drawn in OBJ bank card type + 1 (F_08091FCC), i.e. the
+  // + .anim.  Drawn in OBJ bank card type + 1 (GetCardFrame), i.e. the
   // number_glyphs palettes the duel screen loads (_F_0809A1E0); shown with
   // the Normal-monster one.  Group meanings not known yet.
   "a": {"run": "big_digits", "dir": "sprites/field_cards", "layouts_table": "0x12765B0", "tiles_table": "0x1276C28", "width": 16, "palettes_from": "number_glyphs/normal"},
@@ -169,7 +169,7 @@
   "subtype_marks": {"run": "subtype_marks", "dir": "ui/duel", "tiles": "0x10BDB78", "size": "0xC0", "width": 6,
     "palettes": ["0x10BDC38", "0x10BDAD8", "0x10BDAF8", "0x10BDB18", "0x10BDB38", "0x10BDB58"],
     "names": ["main", "copy_1", "copy_2", "copy_3", "copy_4", "copy_5"]},
-  "blue_box": {"run": "blue_box", "dir": "ui/duel", "tiles": "0x10BDCE0", "size": "0x120", "width": 3, "palettes": "0x10BDE00"},   // blue_box_set (_F_08003CFC, _F_08004548)
+  "blue_box": {"run": "blue_box", "dir": "ui/duel", "tiles": "0x10BDCE0", "size": "0x120", "width": 3, "palettes": "0x10BDE00"},   // blue_box_set (LoadTextBoxBgFrame, _F_08004548)
   "timer": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x11134C8", "size": "0x400", "width": 4, "palettes_from": "number_glyphs/token"},   // TIME m:ss (_F_08002468 as BG, _F_0808C658 as OBJ)
   "cursor": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1114E88", "size": "0x800", "width": 4, "palettes": "0x1112FA8"},
   "zone_parts": {"run": "number_glyphs_2", "dir": "ui/duel", "tiles": "0x1115688", "size": "0x700", "width": 4, "palettes_from": "number_glyphs/normal"},

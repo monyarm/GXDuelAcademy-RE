@@ -82,7 +82,7 @@ F_0808E630:
     bl	ObjAnimeSetAnim
     movs	r0, #8
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
 .ifdef REGION_JP
     ldr	r0, =SaveData
@@ -138,15 +138,15 @@ F_0808E630:
     add	r0, r4, #0
     movs	r1, #1
     mov	r3, r8
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     movs	r1, #1
     movs	r2, #15
     mov	r3, r8
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x4200
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     mov	r0, sl
     strh	r0, [r7, #6]
     strh	r0, [r7, #10]

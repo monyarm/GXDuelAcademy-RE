@@ -7,7 +7,7 @@ F_080E79C0:
     mov	r8, r0
     movs	r0, #32
     movs	r1, #8
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
@@ -24,7 +24,7 @@ F_080E79C0:
     movs	r0, #0
     movs	r1, #1
     movs	r2, #5
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r6, =debug_story_duels
     mov	r0, r8
     lsl	r4, r0, #7
@@ -40,7 +40,7 @@ F_080E79C0:
     movs	r0, #0
     movs	r1, #16
     movs	r2, #4
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r5, =debug_duelists_table
     mov	r0, r8
     bl	F_080E75A8
@@ -50,17 +50,17 @@ F_080E79C0:
     movs	r0, #64
     movs	r1, #16
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r6, #2
     add	r4, r4, r6
     movs	r0, #0
     movs	r1, #32
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x5C00
     movs	r1, #9
-    bl	F_080E0A84
+    bl	CopyTextToBg
     pop	{r3}
     mov	r8, r3
     pop	{r4, r5, r6}

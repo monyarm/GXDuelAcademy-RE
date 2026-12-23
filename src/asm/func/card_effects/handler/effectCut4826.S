@@ -27,7 +27,7 @@ EffectCut4826:
     add	r0, r4, #0
     add	r1, r7, #0
     movs	r2, #24
-    bl	F_080E1CBC
+    bl	CopyData
     ldrb	r2, [r4, #0]
     lsl	r0, r2, #31
     lsr	r0, r0, #31

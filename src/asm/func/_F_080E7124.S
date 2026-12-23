@@ -58,7 +58,7 @@ F_080E7124:
     .hword 0xFB16, 0xF7FB   @ @	<UNDEFINED> instruction: 0xfb16f7fb
     .hword 0xF8DE, 0x480C   @ ldr.w	r4, [lr, #2060]	@ 0x80c
 .endif
-    bl	F_080E137C
+    bl	SetTextCanvas
     bl	F_080E7048
     ldr	r0, =ScreenWork
     ldrh	r0, [r0, #0]

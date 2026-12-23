@@ -53,7 +53,7 @@ F_080A45E4:
     movs	r1, #5
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DF004
+    bl	InitTextCanvasClip
     lsl	r0, r7, #2
     ldr	r1, [sp, #4]
     movs	r2, #155
@@ -66,13 +66,13 @@ F_080A45E4:
     movs	r0, #1
     movs	r1, #1
     ldr	r2, =0x000020F7
-    bl	F_080E03A0
+    bl	MeasureText
     add	r6, r0, #0
     movs	r0, #5
     movs	r1, #5
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DF004
+    bl	InitTextCanvasClip
     lsl	r5, r6, #16
     lsr	r5, r5, #16
     lsr	r6, r6, #16
@@ -86,16 +86,16 @@ F_080A45E4:
     add	r0, r5, #0
     add	r1, r4, #0
     ldr	r2, =0x00002007
-    bl	F_080E03B8
+    bl	DrawText
     mov	r2, r8
     ldr	r3, [r2, #0]
     add	r0, r5, #0
     add	r1, r4, #0
     movs	r2, #1
-    bl	F_080E03B8
+    bl	DrawText
     mov	r0, r9
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     lsl	r4, r7, #4
     ldr	r3, =0x00000484
     add	r0, r4, r3

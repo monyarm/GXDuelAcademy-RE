@@ -17,11 +17,11 @@ F_080D583C:
     movs	r3, #2
     str	r3, [sp, #0]
     movs	r3, #15
-    bl	F_0800457C
+    bl	InitTextBox
     ldr	r0, =0x000A0014
     movs	r1, #0
     add	r2, r5, #0
-    bl	F_080046C4
+    bl	ShowTextBoxFitted
     movs	r0, #32
     ldrb	r1, [r4, #16]
     orr	r0, r1

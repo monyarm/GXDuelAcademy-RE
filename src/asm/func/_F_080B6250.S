@@ -68,11 +68,11 @@ F_080B6250:
     str	r5, [sp, #0]
     add	r1, r4, #0
     movs	r3, #5
-    bl	F_0800457C
+    bl	InitTextBox
     ldr	r0, .L_pool_9
     ldr	r2, .L_pool_10
     movs	r1, #0
-    bl	F_080046C4
+    bl	ShowTextBoxFitted
     ldr	r0, .L_pool_11
     movs	r2, #136
     lsl	r2, r2, #2
@@ -121,7 +121,7 @@ F_080B6250:
     neg	r0, r6
     orr	r0, r6
     lsr	r0, r0, #31
-    bl	F_08004768
+    bl	RunTextBox
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_5

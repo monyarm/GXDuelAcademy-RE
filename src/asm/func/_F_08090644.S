@@ -34,7 +34,7 @@ F_08090644:
     bl	LoadTiles2D
     movs	r0, #12
     movs	r1, #4
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
 .ifdef REGION_JP
     @ JP tests the save option bits instead of the cartridge game-code character.
@@ -106,19 +106,19 @@ F_08090644:
     add	r0, r4, #0
     add	r1, r6, #0
     add	r3, r7, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #15
     add	r3, r7, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r6, #16
     add	r5, #1
     cmp	r5, #1
     ble	.L_loop
     ldr	r0, =OBJ_VRAM + 0x4080
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     ldr	r1, =REG_BLDCNT
     movs	r0, #206
     strh	r0, [r1, #0]

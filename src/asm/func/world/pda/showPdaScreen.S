@@ -24,7 +24,7 @@ ShowPdaScreen:
     strb	r0, [r1, #0]
     movs	r0, #15
     movs	r1, #20
-    bl	F_080DEE70
+    bl	InitTextCanvas
     movs	r7, #4
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
@@ -65,24 +65,24 @@ ShowPdaScreen:
     movs	r0, #16
     add	r1, r7, #0
     mov	r3, sl
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #16
     add	r1, r7, #0
     movs	r2, #7
     mov	r3, sl
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r2, =0x00002007
     ldr	r1, =UnkRam_02004CC8
     mov	r9, r1
     movs	r0, #60
     add	r1, r7, #0
     mov	r3, r9
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #60
     add	r1, r7, #0
     movs	r2, #8
     mov	r3, r9
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #18
     ldr	r4, =TextState
     movs	r0, #3
@@ -187,7 +187,7 @@ ShowPdaScreen:
     bl	F_080C4898
     ldr	r0, =VRAM + 0x83C0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     add	r4, #44
     movs	r0, #2
     neg	r0, r0

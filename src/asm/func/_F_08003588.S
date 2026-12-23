@@ -45,12 +45,12 @@ F_08003588:
     movs	r1, #62
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     movs	r0, #2
     movs	r1, #2
     movs	r2, #7
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r1, =UnkRam_0200A240
     ldrh	r4, [r4, #14]
     lsl	r0, r4, #22
@@ -61,7 +61,7 @@ F_08003588:
     str	r0, [r1, #28]
     ldr	r0, =OBJ_VRAM + 0x40
     movs	r1, #8
-    bl	F_080E0A84
+    bl	CopyTextToBg
     pop	{r4, r5}
     pop	{r0}
     bx	r0

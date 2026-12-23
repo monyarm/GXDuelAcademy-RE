@@ -73,7 +73,7 @@ F_080028F0:
     ldrb	r2, [r6, #1]
     orr	r0, r2
     add	r4, r0, #0
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     mov	r1, r9
     add	r5, r1, r0
     cmp	r5, #92
@@ -92,7 +92,7 @@ F_080028F0:
     add	r0, r4, #0
     mov	r1, r9
     mov	r2, r8
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     mov	r9, r5
     b	.L_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -196,7 +196,7 @@ F_080028F0:
     add	r0, r5, #0
     mov	r1, r9
     mov	r2, r8
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     mov	r9, r4
     b	.L_skip_13
     .hword 0x0000   @ pad to 4-byte boundary before the pool

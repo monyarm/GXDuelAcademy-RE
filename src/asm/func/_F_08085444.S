@@ -142,12 +142,12 @@ F_08085444:
     add	r0, r5, #0
     mov	r1, r8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     mov	r1, r8
     movs	r2, #10
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     pop	{r3}
     mov	r8, r3
     pop	{r4, r5, r6, r7}

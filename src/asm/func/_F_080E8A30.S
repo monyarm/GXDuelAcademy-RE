@@ -47,7 +47,7 @@ F_080E8A30:
     strb	r0, [r5, #8]
     movs	r0, #26
     movs	r1, #32
-    bl	F_080DEE70
+    bl	InitTextCanvas
     movs	r0, #1
     ldrb	r1, [r5, #16]
     orr	r0, r1
@@ -82,7 +82,7 @@ F_080E8A30:
     ldr	r2, =0x0000220A
     movs	r1, #32
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     bl	GetTextWidth
     lsr	r1, r0, #31
@@ -93,7 +93,7 @@ F_080E8A30:
     movs	r1, #32
     movs	r2, #3
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r2, =0x00002208
 .ifdef REGION_JP
     sub	r4, #156
@@ -103,15 +103,15 @@ F_080E8A30:
     movs	r0, #0
     movs	r1, #48
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #0
     movs	r1, #48
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x20
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

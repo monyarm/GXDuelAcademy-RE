@@ -62,7 +62,7 @@ F_08001B44:
     add	r4, r4, r1
     ldr	r1, [r4, #0]
     movs	r2, #224
-    bl	F_080E1CBC
+    bl	CopyData
     b	.L_return
     .ltorg
 .L_loop:

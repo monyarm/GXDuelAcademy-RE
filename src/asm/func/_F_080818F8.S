@@ -60,7 +60,7 @@ F_080818F8:
     mov	r2, r8
     lsl	r1, r2, #8
     orr	r0, r1
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     lsr	r0, r0, #24

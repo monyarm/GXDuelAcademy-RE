@@ -61,7 +61,7 @@ F_080BBD10:
     add	r0, r5, #0
     lsl	r2, r7, #1
     str	r3, [sp, #8]
-    bl	F_080E1CBC
+    bl	CopyData
     add	r5, #64
     add	r4, #1
     ldr	r3, [sp, #8]

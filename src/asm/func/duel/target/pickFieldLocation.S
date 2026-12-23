@@ -31,7 +31,7 @@ PickFieldLocation:
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     add	r0, r4, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     lsl	r0, r0, #24
     lsr	r1, r0, #24
     cmp	r1, #255

@@ -53,12 +53,12 @@ F_0808A4F8:
     movs	r0, #10
     add	r1, r7, #0
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
     ldr	r5, =Duelist
     ldr	r2, =Duelist_blocked_monster_zones
@@ -77,7 +77,7 @@ F_0808A4F8:
     movs	r0, #24
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
 .L_skip_3:
     movs	r4, #0
@@ -112,7 +112,7 @@ F_0808A4F8:
     movs	r0, #34
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
     add	r4, #1
     ldrh	r2, [r6, #0]
@@ -138,7 +138,7 @@ F_0808A4F8:
     movs	r0, #24
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
 .L_skip_5:
     movs	r5, #64
@@ -156,7 +156,7 @@ F_0808A4F8:
     movs	r0, #24
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
 .L_skip_6:
     ldr	r2, =Duelist_unk_2AEE_0
@@ -175,7 +175,7 @@ F_0808A4F8:
     movs	r0, #24
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
 .L_skip_7:
     ldr	r0, =Duelist_unk_2AF0_0
@@ -194,7 +194,7 @@ F_0808A4F8:
     movs	r0, #24
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
 .L_skip_8:
     add	r0, r5, #0
@@ -211,7 +211,7 @@ F_0808A4F8:
     movs	r0, #24
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
 .L_skip_9:
     movs	r0, #128
@@ -228,7 +228,7 @@ F_0808A4F8:
     movs	r0, #24
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
 .L_skip_10:
     ldr	r0, =0x00002AF1
@@ -247,7 +247,7 @@ F_0808A4F8:
     movs	r0, #24
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
 .L_skip_11:
     movs	r0, #8
@@ -264,7 +264,7 @@ F_0808A4F8:
     movs	r0, #24
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
 .L_skip_12:
     movs	r0, #16
@@ -281,7 +281,7 @@ F_0808A4F8:
     movs	r0, #24
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
 .L_skip_13:
     add	r7, #4
@@ -299,12 +299,12 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r5, #0
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
     ldr	r3, [r6, #0]
     movs	r0, #204
@@ -329,12 +329,12 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r5, #0
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
     ldr	r3, [r6, #0]
     movs	r0, #204
@@ -359,12 +359,12 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r5, #0
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
     ldrh	r3, [r6, #0]
     movs	r0, #204
@@ -389,12 +389,12 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r5, #0
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
     ldrh	r3, [r6, #0]
     movs	r0, #204
@@ -474,12 +474,12 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r6, #0
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
     movs	r1, #202
     mov	r8, r1
@@ -509,7 +509,7 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r6, #0
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     sub	r4, r4, r0
@@ -517,7 +517,7 @@ F_0808A4F8:
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     mov	r1, r8
@@ -538,7 +538,7 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r6, #0
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     sub	r4, r4, r0
@@ -546,7 +546,7 @@ F_0808A4F8:
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     mov	r2, r8
@@ -647,12 +647,12 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r6, #0
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
     movs	r0, #202
     mov	r8, r0
@@ -682,7 +682,7 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r6, #0
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     sub	r4, r4, r0
@@ -690,7 +690,7 @@ F_0808A4F8:
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     mov	r1, r8
@@ -711,7 +711,7 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r6, #0
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     sub	r4, r4, r0
@@ -719,7 +719,7 @@ F_0808A4F8:
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     mov	r2, r8
@@ -820,12 +820,12 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r6, #0
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
     movs	r0, #202
     mov	r8, r0
@@ -848,7 +848,7 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r6, #0
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     sub	r4, r4, r0
@@ -856,7 +856,7 @@ F_0808A4F8:
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     mov	r2, r8
@@ -877,7 +877,7 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r6, #0
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     sub	r4, r4, r0
@@ -885,7 +885,7 @@ F_0808A4F8:
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     mov	r1, r8
@@ -973,12 +973,12 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r6, #0
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #14
     movs	r0, #202
     mov	r8, r0
@@ -1001,7 +1001,7 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r6, #0
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     sub	r4, r4, r0
@@ -1009,7 +1009,7 @@ F_0808A4F8:
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     mov	r2, r8
@@ -1030,7 +1030,7 @@ F_0808A4F8:
     add	r1, r7, #0
     add	r2, r6, #0
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     sub	r4, r4, r0
@@ -1038,7 +1038,7 @@ F_0808A4F8:
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     bl	GetTextWidth
     mov	r1, r8

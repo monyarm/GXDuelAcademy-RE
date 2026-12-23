@@ -38,12 +38,12 @@ F_080899DC:
     movs	r0, #10
     add	r1, r7, #0
     ldr	r3, =str_practical_exam_1_battle
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     ldr	r3, =str_practical_exam_1_battle
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #24
     ldr	r3, =Duelist
     ldr	r4, =DUELIST_SIZE + Duelist_unk_C
@@ -72,12 +72,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, r9
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #12
     movs	r6, #206
     ldr	r2, =text_2
@@ -86,7 +86,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     mov	r3, sl
-    bl	F_080E03B8
+    bl	DrawText
     mov	r0, sl
     bl	StringLength
     ldr	r3, =TextState
@@ -114,7 +114,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     ldr	r3, =str_item_15
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -138,7 +138,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     ldr	r3, =str_item_14
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -177,19 +177,19 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, r9
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #12
     movs	r6, #206
     movs	r0, #206
     add	r1, r7, #0
     movs	r2, #7
     mov	r3, sl
-    bl	F_080E03B8
+    bl	DrawText
     mov	r0, sl
     bl	StringLength
     ldr	r2, =TextState
@@ -217,7 +217,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     ldr	r3, =str_item_15
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -241,7 +241,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     ldr	r3, =str_item_14
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -264,12 +264,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, r9
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r4, =TextState
     ldrb	r4, [r4, #8]
     lsl	r0, r4, #30
@@ -304,12 +304,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #24
     ldr	r0, =Duelist
     ldrh	r0, [r0, #20]
@@ -336,12 +336,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #12
     movs	r6, #206
     ldr	r4, =text_2
@@ -349,7 +349,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     bl	StringLength
     ldr	r3, =TextState
@@ -377,7 +377,7 @@ F_080899DC:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -401,7 +401,7 @@ F_080899DC:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -423,12 +423,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #24
     ldr	r0, =Duelist
     ldr	r0, [r0, #20]
@@ -455,12 +455,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #12
     movs	r6, #206
     ldr	r4, =text_2
@@ -468,7 +468,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     bl	StringLength
     ldr	r3, =TextState
@@ -496,7 +496,7 @@ F_080899DC:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -520,7 +520,7 @@ F_080899DC:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -542,12 +542,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #24
     ldr	r0, =Duelist
     ldr	r2, =DUELIST_SIZE + Duelist_unk_8
@@ -590,12 +590,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #12
     movs	r6, #206
     ldr	r4, =text_2
@@ -603,7 +603,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     bl	StringLength
     ldr	r2, =font_desc_width
@@ -632,7 +632,7 @@ F_080899DC:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -656,7 +656,7 @@ F_080899DC:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     b	.L_skip_9
     .ltorg
@@ -668,12 +668,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #24
     ldr	r0, =Duelist
     ldrh	r0, [r0, #22]
@@ -698,12 +698,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #12
     movs	r6, #206
     ldr	r4, =text_2
@@ -711,7 +711,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     bl	StringLength
     ldr	r3, =TextState
@@ -739,7 +739,7 @@ F_080899DC:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -763,7 +763,7 @@ F_080899DC:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -787,12 +787,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r1, =TextState
     ldrb	r1, [r1, #8]
     lsl	r0, r1, #30
@@ -827,12 +827,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #24
     ldr	r1, =Duelist
     ldrb	r0, [r1, #23]
@@ -864,12 +864,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #12
     movs	r6, #206
     ldr	r4, =text_2
@@ -877,7 +877,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     bl	StringLength
     ldr	r4, =TextState
@@ -905,7 +905,7 @@ F_080899DC:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -929,7 +929,7 @@ F_080899DC:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -950,12 +950,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #24
     ldr	r0, =Duelist
     ldrh	r0, [r0, #24]
@@ -982,12 +982,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #12
     movs	r6, #206
     ldr	r4, =text_2
@@ -995,7 +995,7 @@ F_080899DC:
     add	r1, r7, #0
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     bl	StringLength
     ldr	r4, =TextState
@@ -1023,7 +1023,7 @@ F_080899DC:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -1047,7 +1047,7 @@ F_080899DC:
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r6, #24
     add	r0, r6, #0
     add	r1, r7, #0
@@ -1071,12 +1071,12 @@ F_080899DC:
     add	r1, r7, #0
     mov	r2, sl
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r6, #0
     add	r1, r7, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, =TextState
     ldrb	r3, [r3, #8]
     lsl	r0, r3, #30

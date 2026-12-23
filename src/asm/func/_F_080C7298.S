@@ -604,7 +604,7 @@ F_080C7298:
     movs	r1, #2
     movs	r2, #1
     movs	r3, #3
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     ldr	r2, =TextState
     movs	r1, #2
     ldrb	r3, [r2, #8]
@@ -649,7 +649,7 @@ F_080C7298:
     movs	r0, #2
     movs	r1, #2
     ldr	r2, =0x00002008
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8
@@ -677,10 +677,10 @@ F_080C7298:
     movs	r0, #2
     movs	r1, #2
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x6400
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8

@@ -13,7 +13,7 @@ F_08097884:
     and	r1, r2
     lsl	r1, r1, #24
     lsr	r6, r1, #31
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     lsl	r0, r0, #24
     lsr	r4, r0, #24
     ldr	r2, =DuelFieldState

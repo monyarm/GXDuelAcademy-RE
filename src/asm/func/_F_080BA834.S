@@ -29,7 +29,7 @@ F_080BA834:
     str	r0, [sp, #0]
     movs	r0, #18
     movs	r1, #8
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
 .ifdef REGION_JP
     @ JP tests the save option bits instead of the cartridge game-code character.
@@ -422,7 +422,7 @@ F_080BA834:
     ldr	r3, =0x00002C0B
     add	r1, r5, #0
     mov	r2, r9
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     ldrb	r0, [r7, #0]
     movs	r2, #192
     lsl	r2, r2, #4
@@ -431,7 +431,7 @@ F_080BA834:
     orr	r3, r1
     add	r1, r5, #0
     mov	r2, r9
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     add	r5, r5, r6
     movs	r3, #1
     add	sl, r3
@@ -523,7 +523,7 @@ F_080BA834:
     add	r0, r4, #0
     add	r1, r5, #0
     mov	r2, r9
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     movs	r1, #192
     lsl	r1, r1, #4
     add	r0, r1, #0
@@ -532,7 +532,7 @@ F_080BA834:
     add	r0, r4, #0
     add	r1, r5, #0
     mov	r2, r9
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r5, r5, r6
     movs	r2, #2
     add	sl, r2

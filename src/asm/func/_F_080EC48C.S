@@ -84,13 +84,13 @@ F_080EC48C:
     add	r0, r5, #0
     add	r1, r4, #0
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     add	r0, r5, #0
     add	r0, #32
     add	r1, r5, #0
     movs	r2, #152
     lsl	r2, r2, #2
-    bl	F_080E1CBC
+    bl	CopyData
     add	r4, r4, r7
     add	r5, r5, r7
     add	r6, #1
@@ -101,10 +101,10 @@ F_080EC48C:
     ldr	r1, [r0, #0]
     ldr	r0, =OBJ_PLTT + 0x1A0
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     movs	r0, #22
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     movs	r1, #2
     neg	r1, r1
     add	r0, r1, #0
@@ -144,17 +144,17 @@ F_080EC48C:
     movs	r1, #3
     movs	r2, #129
     lsl	r2, r2, #1
-    bl	F_080E03B8
+    bl	DrawText
     ldrh	r0, [r4, #4]
     bl	LoadAreaName
     add	r3, r0, #0
     movs	r0, #8
     movs	r1, #2
     ldr	r2, =0x00000101
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     movs	r1, #0
-    bl	F_080E0FC8
+    bl	DrawTextOnObj
     ldr	r1, =UnkRam_03002F40
     mov	r7, r8
     strh	r7, [r1, #32]

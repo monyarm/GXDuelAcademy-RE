@@ -52,7 +52,7 @@ F_08089794:
     movs	r1, #32
     movs	r2, #1
     movs	r3, #1
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     add	BASE_PTR, #44
     ldrb	r0, [BASE_PTR, #0]
     orr	FLAG_VAL, r0

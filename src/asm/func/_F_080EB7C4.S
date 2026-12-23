@@ -27,7 +27,7 @@ F_080EB7C4:
     ldr	r5, =island_map_sprites_d + 16
     ldr	r1, [r5, #0]
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r0, =OBJ_VRAM + 0x6200
     ldr	r1, [r4, #8]
     movs	r2, #1
@@ -41,7 +41,7 @@ F_080EB7C4:
     ldr	r0, =OBJ_PLTT + 0x1E0
     ldr	r1, [r5, #8]
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r0, =UnkRam_03002ED0
     str	r7, [r0, #4]
     str	r7, [r0, #8]

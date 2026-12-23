@@ -43,7 +43,7 @@ F_080EAD10:
     strb	r0, [r1, #0]
     movs	r0, #64
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     add	r0, r5, #0
     sub	r0, #55
     cmp	r0, #12
@@ -127,12 +127,12 @@ F_080EAD10:
     movs	r1, #3
     movs	r2, #15
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #8
     movs	r1, #2
     movs	r2, #1
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     b	.L_skip_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -151,17 +151,17 @@ F_080EAD10:
     movs	r0, #8
     movs	r1, #3
     movs	r2, #15
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, [r4, #0]
     movs	r0, #8
     movs	r1, #2
     movs	r2, #1
-    bl	F_080E03B8
+    bl	DrawText
 .L_skip_4:
     ldr	r0, =VRAM + 0xA360
     movs	r1, #0
 .L_loop_8:
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r1, =TextState
     add	r1, #44
     movs	r0, #2

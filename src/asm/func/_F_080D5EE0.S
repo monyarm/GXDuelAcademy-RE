@@ -25,7 +25,7 @@ F_080D5EE0:
     neg	r0, r4
     orr	r0, r4
     lsr	r0, r0, #31
-    bl	F_08004768
+    bl	RunTextBox
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_3

@@ -120,7 +120,7 @@ RunCardMoveScreen:
 .L_case_4:
     add	r0, r6, #0
     add	r1, r4, #0
-    bl	F_0800DE44
+    bl	CountPileCards
     lsl	r0, r0, #24
     cmp	r0, #0
     beq	.L_skip_8
@@ -226,7 +226,7 @@ RunCardMoveScreen:
     mov	r2, r9
     lsl	r1, r2, #8
     orr	r0, r1
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     mov	r4, r9
     add	r1, r5, r4
     str	r0, [sp, #0]
@@ -242,7 +242,7 @@ RunCardMoveScreen:
     beq	.L_case_8
     mov	r0, r8
     add	r1, r5, #0
-    bl	F_0800DE44
+    bl	CountPileCards
     lsl	r0, r0, #24
     cmp	r0, #0
     beq	.L_case_8

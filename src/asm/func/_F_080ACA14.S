@@ -23,11 +23,11 @@ F_080ACA14:
     str	r1, [sp, #0]
     add	r1, r5, #0
     movs	r3, #5
-    bl	F_0800457C
+    bl	InitTextBox
     ldr	r0, =0x000A0014
     ldr	r2, =str_this_deck_will_be_erased_ok
     movs	r1, #0
-    bl	F_080046C4
+    bl	ShowTextBoxFitted
     ldr	r0, =UnkRam_0203B4D0
     movs	r2, #136
     lsl	r2, r2, #2
@@ -77,7 +77,7 @@ F_080ACA14:
     neg	r0, r4
     orr	r0, r4
     lsr	r0, r0, #31
-    bl	F_08004768
+    bl	RunTextBox
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_6

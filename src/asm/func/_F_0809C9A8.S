@@ -23,7 +23,7 @@ F_0809C9A8:
     add	r4, r4, r1
     ldr	r1, [r4, #0]
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     pop	{r4}
     pop	{r0}
     bx	r0

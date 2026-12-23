@@ -11,7 +11,7 @@ F_0807E6DC:
     and	r4, r7
     add	r0, r6, #0
 .L_loop:
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     add	r5, r0, #0
     cmp	r4, #10
     bgt	.L_skip

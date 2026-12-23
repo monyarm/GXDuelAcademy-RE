@@ -8,7 +8,7 @@ F_0807C4D0:
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     add	r0, r4, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     add	r5, r0, #0
     movs	r1, #127
     and	r4, r1

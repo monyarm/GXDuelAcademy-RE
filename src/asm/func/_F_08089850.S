@@ -34,7 +34,7 @@ ROW .req r5
     ble	.L_outer_loop
     movs	r0, #27
     movs	r1, #5
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	PTR, =TextState
 .ifdef REGION_JP
     @ JP tests the save option bits instead of the cartridge game-code character.

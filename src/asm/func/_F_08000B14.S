@@ -78,7 +78,7 @@ F_08000B14:
     str	r0, [r7, #28]
     cmp	r0, #0
     beq	.L_return
-    bl	F_080E137C
+    bl	SetTextCanvas
 .L_return:
     pop	{r3}
     mov	r8, r3

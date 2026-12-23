@@ -24,7 +24,7 @@ F_0809D650:
     ldr	r1, =exam_ui_palettes_table
     ldr	r1, [r1, #52]
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r5, =OBJ_VRAM + 0x3C00
     ldr	r4, =exam_ui_tiles_table
     add	r0, r6, #0
@@ -132,7 +132,7 @@ F_0809D650:
 .L_skip_3:
     movs	r0, #32
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
     movs	r0, #1
     ldrb	r3, [r2, #16]
@@ -182,19 +182,19 @@ F_0809D650:
     add	r0, r4, #0
     movs	r1, #1
     add	r3, sp, #4
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r2, =0x00000109
     add	r0, r4, #0
     movs	r1, #1
     add	r3, sp, #4
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x4C00
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     ldr	r0, =OBJ_PLTT + 0x1C0
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r5, =RoomState
     movs	r1, #20
     ldrsh	r0, [r5, r1]

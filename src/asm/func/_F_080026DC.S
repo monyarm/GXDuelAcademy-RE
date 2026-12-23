@@ -89,7 +89,7 @@ F_080026DC:
     ldrb	r1, [r4, #1]
     orr	r0, r1
     add	r5, r0, #0
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
 .ifdef REGION_JP
     mov	r1, sl
 .else
@@ -120,7 +120,7 @@ F_080026DC:
     mov	r1, r8
 .endif
     mov	r2, r9
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
 .ifdef REGION_JP
     mov	sl, r6
 .else
@@ -185,7 +185,7 @@ F_080026DC:
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r4, r0, #0
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     mov	r1, r8
     add	r5, r1, r0
     cmp	r5, #92
@@ -204,7 +204,7 @@ F_080026DC:
     add	r0, r4, #0
     mov	r1, r8
     mov	r2, r9
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     mov	r8, r5
     b	.L_skip_14
     .ltorg
@@ -290,7 +290,7 @@ F_080026DC:
     mov	r1, r8
 .endif
     mov	r2, r9
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
 .ifdef REGION_JP
     mov	sl, r4
 .else

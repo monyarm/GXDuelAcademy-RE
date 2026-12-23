@@ -11,7 +11,7 @@ F_0807DFB0:
     lsl	r5, r0, #16
     lsr	r0, r5, #16
     add	r4, r0, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     mov	sl, r0
     movs	r0, #0
     str	r0, [sp, #4]
@@ -29,7 +29,7 @@ F_0807DFB0:
     b	.L_skip_4
 .L_loop:
     add	r0, r6, #0
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     ldr	r3, =field_positions_6
     lsl	r2, r0, #8
@@ -123,7 +123,7 @@ F_0807DFB0:
     orr	r0, r1
     lsr	r6, r0, #16
     add	r0, r6, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     movs	r2, #127
     and	r2, r0
     lsl	r1, r2, #2
@@ -387,7 +387,7 @@ F_0807DFB0:
     bhi	.L_skip_17
     lsl	r0, r6, #8
     orr	r0, r2
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     ldr	r3, =field_positions_6
     lsl	r2, r0, #8
@@ -656,7 +656,7 @@ F_0807DFB0:
     lsl	r0, r7, #8
     mov	r3, r8
     orr	r0, r3
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsl	r2, r0, #8
     lsr	r2, r2, #21

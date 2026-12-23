@@ -21,7 +21,7 @@ F_0800826C:
 .L_skip_3:
     movs	r0, #32
     movs	r1, #4
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r5, =TextState
     movs	r0, #2
     neg	r0, r0
@@ -70,10 +70,10 @@ F_0800826C:
     sub	r1, r1, r2
     movs	r2, #135
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x4200
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     b	.L_skip_6
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

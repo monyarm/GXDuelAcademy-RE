@@ -88,7 +88,7 @@ F_0809269C:
     strb	r0, [r4, #0]
 .L_skip_7:
     bl	F_08008CF4
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     mov	r1, r9
     bl	LocationMatchesPickMask
     cmp	r0, #0
@@ -150,7 +150,7 @@ F_0809269C:
     strb	r0, [r4, #0]
 .L_skip_10:
     bl	F_08008CF4
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     mov	r1, r9
     bl	LocationMatchesPickMask
     cmp	r0, #0
@@ -196,7 +196,7 @@ F_0809269C:
     strb	r0, [r5, #0]
 .L_skip_13:
     bl	F_08008CF4
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     movs	r1, #1
@@ -220,7 +220,7 @@ F_0809269C:
     strb	r0, [r5, #0]
 .L_skip_16:
     bl	F_08008CF4
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     movs	r1, #1

@@ -136,9 +136,10 @@ enum Action
     ACTION_SKIP_DRAW = 45,
     ACTION_SKIP_STANDBY = 46,
     ACTION_SKIP_BATTLE = 47,
-    ACTION_UNK_48 = 48,      /* F_0801DDB4: sets Duelist+0x2AEE bit 1 */
-    ACTION_UNK_50 = 50,      /* F_0801DE4C: sets Duelist+0x2AA4 bit 3 from the parameter's bit 0 */
-    ACTION_UNK_52 = 52,      /* F_0801DF60: writes bits 7..9 of Duelist+0x2AA4 */
+    ACTION_UNK_48 = 48,             /* F_0801DDB4: sets Duelist+0x2AEE bit 1 */
+    ACTION_UNK_50 = 50,             /* F_0801DE4C: sets Duelist+0x2AA4 bit 3 from the parameter's bit 0 */
+    ACTION_LIMIT_SUMMONS = 51,      /* parameters: the bits to set and to clear in Duelist.summon_limits */
+    ACTION_LIMIT_NEXT_SUMMONS = 52, /* the same for the player's next turn */
     ACTION_CARD_EFFECT = 54, /* apply a card's lasting effect: the card is the parameter (ActionCardEffect) */
     ACTION_CHANGE_POSITION = 57,
     ACTION_UNK_58 = 58,        /* F_0801C320: updates the selected card's display state */

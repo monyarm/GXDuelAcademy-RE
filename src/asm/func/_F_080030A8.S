@@ -96,7 +96,7 @@ F_080030A8:
     lsl	r0, r1, #8
     ldrb	r3, [r4, #1]
     orr	r0, r3
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     add	sl, r0
     add	r4, #2
     ldrb	r0, [r4, #0]
@@ -173,14 +173,14 @@ F_080030A8:
     sub	r7, r1, r0
     movs	r0, #32
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     b	.L_jp_12
     .ltorg
 .L_jp_11:
     movs	r7, #2
     movs	r0, #64
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     movs	r1, #1
     str	r1, [sp, #0]
 .L_jp_12:
@@ -194,18 +194,18 @@ F_080030A8:
     ldrb	r0, [r6, #1]
     orr	r4, r0
     add	r0, r4, #0
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     add	r5, r0, #0
     add	r0, r4, #0
     add	r1, r7, #0
     mov	r2, r9
     ldr	r3, =0x00002008
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r0, r4, #0
     add	r1, r7, #0
     mov	r2, r9
     movs	r3, #7
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r7, r7, r5
     add	r6, #2
     ldrb	r0, [r6, #0]
@@ -241,14 +241,14 @@ F_080030A8:
     sub	r7, r1, r0
     movs	r0, #32
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     b	.L_jp_16
     .ltorg
 .L_jp_15:
     movs	r7, #2
     movs	r0, #64
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     movs	r1, #1
     str	r1, [sp, #0]
 .L_jp_16:
@@ -309,12 +309,12 @@ F_080030A8:
     add	r1, r7, #0
     mov	r2, r9
     ldr	r3, =0x00002008
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     add	r0, r5, #0
     add	r1, r7, #0
     mov	r2, r9
     movs	r3, #7
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     add	r7, r7, r4
     movs	r0, #1
     add	r8, r0
@@ -325,7 +325,7 @@ F_080030A8:
 .L_jp_14:
     ldr	r0, =0x06007040
     movs	r1, #15
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r3, [sp, #0]
     cmp	r3, #0
     beq	.L_jp_20
@@ -494,7 +494,7 @@ F_080030A8:
     lsl	r0, r1, #8
     ldrb	r2, [r4, #1]
     orr	r0, r2
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     add	r8, r0
     add	r4, #2
     ldrb	r0, [r4, #0]
@@ -537,7 +537,7 @@ F_080030A8:
     add	r1, r1, r6
     ldr	r1, [r1, #0]
     str	r1, [r7, #4]
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     add	r8, r0
     add	r4, #2
     b	.L_skip_9
@@ -606,14 +606,14 @@ F_080030A8:
     sub	r7, r1, r0
     movs	r0, #32
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     b	.L_skip_12
     .ltorg
 .L_skip_11:
     movs	r7, #2
     movs	r0, #64
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     movs	r3, #1
     str	r3, [sp, #0]
 .L_skip_12:
@@ -627,18 +627,18 @@ F_080030A8:
     ldrb	r1, [r6, #1]
     orr	r4, r1
     add	r0, r4, #0
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     add	r5, r0, #0
     add	r0, r4, #0
     add	r1, r7, #0
     mov	r2, sl
     ldr	r3, =0x00002008
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r0, r4, #0
     add	r1, r7, #0
     mov	r2, sl
     movs	r3, #7
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r7, r7, r5
     add	r6, #2
     ldrb	r0, [r6, #0]
@@ -675,14 +675,14 @@ F_080030A8:
     sub	r7, r1, r0
     movs	r0, #32
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     b	.L_skip_16
     .ltorg
 .L_skip_15:
     movs	r7, #2
     movs	r0, #64
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     movs	r2, #1
     str	r2, [sp, #0]
 .L_skip_16:
@@ -707,7 +707,7 @@ F_080030A8:
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     add	r0, r4, #0
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     add	r5, r0, #0
     movs	r3, #2
     neg	r3, r3
@@ -729,12 +729,12 @@ F_080030A8:
     add	r1, r7, #0
     mov	r2, sl
     ldr	r3, =0x00002008
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r0, r4, #0
     add	r1, r7, #0
     mov	r2, sl
     movs	r3, #7
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r7, r7, r5
     add	r6, #2
     b	.L_skip_18
@@ -790,12 +790,12 @@ F_080030A8:
     add	r1, r7, #0
     mov	r2, sl
     ldr	r3, =0x00002008
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     add	r0, r5, #0
     add	r1, r7, #0
     mov	r2, sl
     movs	r3, #7
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     add	r7, r7, r4
     add	r6, #1
 .L_skip_18:
@@ -805,7 +805,7 @@ F_080030A8:
 .L_skip_14:
     ldr	r0, =VRAM + 0x7040
     movs	r1, #15
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r2, [sp, #0]
     cmp	r2, #0
     beq	.L_skip_21

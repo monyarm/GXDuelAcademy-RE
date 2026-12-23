@@ -23,7 +23,7 @@ F_080E06F8:
     ldrh	r3, [r1, #12]
     and	r0, r3
     strh	r0, [r1, #12]
-    ldr	r0, =~TextState_unk_E_0_MASK
+    ldr	r0, =~TextState_bottom_MASK
     ldrh	r2, [r1, #14]
     and	r0, r2
     strh	r0, [r1, #14]

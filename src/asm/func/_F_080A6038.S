@@ -35,7 +35,7 @@ F_080A6038:
     ldr	r2, =OBJ_PLTT
     add	r0, r0, r2
     movs	r2, #128
-    bl	F_080E1CBC
+    bl	CopyData
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -45,7 +45,7 @@ F_080A6038:
     lsl	r2, r2, #19
     add	r0, r0, r2
     movs	r2, #128
-    bl	F_080E1CBC
+    bl	CopyData
 .L_return:
     pop	{r4, r5}
     pop	{r0}

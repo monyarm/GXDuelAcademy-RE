@@ -32,7 +32,7 @@ F_0807DBD4:
     orr	r0, r5
     lsl	r1, r1, #8
     orr	r0, r1
-    bl	F_08008ED8
+    bl	PlaceToCursor
     bl	F_0807DE38
     lsl	r1, r0, #16
     lsr	r2, r1, #16

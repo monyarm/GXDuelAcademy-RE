@@ -18,7 +18,7 @@ F_0807C37C:
     add	r1, #100
     add	r0, r0, r1
     ldrh	r0, [r0, #0]
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	F_0807BCD4

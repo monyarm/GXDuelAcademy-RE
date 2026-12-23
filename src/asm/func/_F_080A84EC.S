@@ -10,11 +10,11 @@ F_080A84EC:
     movs	r3, #2
     str	r3, [sp, #0]
     movs	r3, #15
-    bl	F_0800457C
+    bl	InitTextBox
     ldr	r0, =0x000A0014
     ldr	r2, =str_there_are_words_unsuitable_in_a_name
     movs	r1, #0
-    bl	F_080046C4
+    bl	ShowTextBoxFitted
     ldr	r1, =ScreenWork
     movs	r0, #128
     ldrb	r2, [r1, #1]

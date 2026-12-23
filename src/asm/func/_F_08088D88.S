@@ -65,7 +65,7 @@ F_08088D88:
     strb	r0, [r1, #8]
     movs	r0, #29
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     add	r4, sp, #4
     ldr	r1, =CardListParams
     ldr	r0, [r1, #0]
@@ -93,7 +93,7 @@ F_08088D88:
     movs	r0, #4
     movs	r1, #2
     add	r3, sp, #4
-    bl	F_080E03B8
+    bl	DrawText
     add	r4, sp, #4
     ldr	r1, =CardListParams
     ldr	r0, [r1, #0]
@@ -121,10 +121,10 @@ F_08088D88:
     movs	r1, #2
     movs	r2, #10
     add	r3, sp, #4
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0xD3C0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r1, =CardListScreen + 0x800
     add	r1, #46
     ldr	r3, =0x0000029E

@@ -14,7 +14,7 @@ F_080AC4BC:
     movs	r1, #2
     movs	r2, #1
     movs	r3, #12
-    bl	F_080DF004
+    bl	InitTextCanvasClip
     ldr	r1, =CardListData
     ldr	r0, =2 * CARD_LIST_HALF_SIZE
     add	r1, r1, r0
@@ -55,7 +55,7 @@ F_080AC4BC:
     movs	r0, #4
     movs	r1, #3
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =SaveData
     ldrb	r0, [r0, #1]
     lsl	r0, r0, #26
@@ -68,7 +68,7 @@ F_080AC4BC:
     movs	r0, #4
     movs	r1, #3
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     lsl	r4, r5, #2
     add	r4, r4, r5
     lsl	r4, r4, #2
@@ -79,7 +79,7 @@ F_080AC4BC:
     ldr	r2, =VRAM + 0x8000
     add	r0, r0, r2
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r3, =CardListScreen + 0x800
     lsl	r0, r5, #7
     movs	r1, #128

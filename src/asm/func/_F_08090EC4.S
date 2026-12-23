@@ -17,7 +17,7 @@ F_08090EC4:
     bl	BgResetOffsets
     bl	FadeScreenToBlack
     ldr	r0, =UnkRam_0202B4D0
-    bl	F_080E137C
+    bl	SetTextCanvas
     ldr	r0, =ScreenWork
     bl	F_080E3ED8
     movs	r7, #128

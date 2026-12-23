@@ -51,11 +51,11 @@ F_080C57E4:
     add	r1, r4, #0
     movs	r2, #128
     movs	r3, #1
-    bl	F_0800457C
+    bl	InitTextBox
     ldr	r0, =0x000A0014
     ldr	r2, =str_save_game_data_ok
     movs	r1, #0
-    bl	F_080046C4
+    bl	ShowTextBoxFitted
     ldr	r0, =UnkRam_0202B120
     movs	r1, #22
     str	r1, [sp, #0]
@@ -82,7 +82,7 @@ F_080C57E4:
     .ltorg
 .L_case_3:
     movs	r0, #0
-    bl	F_08004768
+    bl	RunTextBox
     ldr	r0, =SysState
     movs	r2, #232
     lsl	r2, r2, #1
@@ -112,7 +112,7 @@ F_080C57E4:
     cmp	r0, #0
     beq	.L_skip_5
     movs	r0, #1
-    bl	F_08004768
+    bl	RunTextBox
     ldr	r0, =PdaScreen
     movs	r1, #16
     neg	r1, r1
@@ -127,14 +127,14 @@ F_080C57E4:
     .ltorg
 .L_skip_5:
     movs	r0, #0
-    bl	F_08004768
+    bl	RunTextBox
     b	.L_case_8
 .L_case_5:
     bl	F_08000E04
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     movs	r0, #1
-    bl	F_08004768
+    bl	RunTextBox
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_case_8
@@ -155,11 +155,11 @@ F_080C57E4:
     str	r2, [sp, #0]
     movs	r2, #128
     movs	r3, #1
-    bl	F_0800457C
+    bl	InitTextBox
     ldr	r0, =0x000A0014
     ldr	r2, =str_saving_data_now
     movs	r1, #0
-    bl	F_080046C4
+    bl	ShowTextBoxFitted
     add	r0, r6, #0
     ldrb	r2, [r4, #16]
     and	r0, r2
@@ -185,7 +185,7 @@ F_080C57E4:
     movs	r1, #0
 .L_skip_6:
     add	r0, r1, #0
-    bl	F_08004768
+    bl	RunTextBox
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_case_8

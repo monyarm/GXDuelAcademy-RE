@@ -44,7 +44,7 @@ F_0809C854:
     ldr	r1, [r4, #0]
     movs	r2, #128
     lsl	r2, r2, #1
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r0, =UnkRam_03002EB8
     mov	r2, r9
     strh	r2, [r0, #4]

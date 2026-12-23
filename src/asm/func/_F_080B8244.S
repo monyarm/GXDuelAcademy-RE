@@ -110,20 +110,20 @@ F_080B8244:
     strb	r0, [r1, #8]
     add	r0, r4, #0
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =0x0000200A
     movs	r0, #1
     movs	r1, #2
     add	r3, r7, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #1
     movs	r1, #2
     movs	r2, #11
     add	r3, r7, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x80C0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     add	r1, r5, #0
     movs	r2, #6
     cmp	r4, #0
@@ -183,23 +183,23 @@ F_080B8244:
 .L_skip_14:
     add	r0, r4, #0
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     cmp	r6, #0
     beq	.L_skip_15
     ldr	r2, =0x0000200A
     movs	r0, #1
     movs	r1, #2
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #1
     movs	r1, #2
     movs	r2, #11
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
 .L_skip_15:
     ldr	r0, =VRAM + 0x82C0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     add	r1, r5, #0
     sub	r1, #44
     movs	r0, #30

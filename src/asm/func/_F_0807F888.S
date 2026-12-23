@@ -72,7 +72,7 @@ F_0807F888:
     mov	r2, r9
     lsl	r1, r2, #8
     orr	r0, r1
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #24
     bl	F_0807F454
@@ -131,7 +131,7 @@ F_0807F888:
     lsl	r1, r2, #8
     orr	r0, r1
     str	r3, [sp, #12]
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     mov	r8, r0
@@ -180,11 +180,11 @@ F_0807F888:
     ldr	r0, =sprites_field_cards_c_layouts_table
     ldr	r5, [r0, #4]
     mov	r0, r8
-    bl	F_08091FCC
+    bl	GetCardFrame
     cmp	r0, #7
     beq	.L_skip_20
     mov	r0, r8
-    bl	F_08091FCC
+    bl	GetCardFrame
     movs	r1, #15
     and	r0, r1
     add	r2, r0, #1

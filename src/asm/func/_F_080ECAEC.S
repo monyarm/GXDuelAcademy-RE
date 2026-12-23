@@ -22,27 +22,27 @@ F_080ECAEC:
     add	r0, r6, #0
     add	r1, r4, #0
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r1, =OBJ_VRAM + 0x4020
     add	r0, r5, r1
     movs	r2, #224
     lsl	r2, r2, #1
     add	r1, r6, #0
-    bl	F_080E1CBC
+    bl	CopyData
     add	r4, #32
     ldr	r0, =OBJ_VRAM + 0x40E0
     add	r6, r5, r0
     add	r0, r6, #0
     add	r1, r4, #0
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     add	r4, #64
     ldr	r1, =OBJ_VRAM + 0x41E0
     add	r6, r5, r1
     add	r0, r6, #0
     add	r1, r4, #0
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     movs	r3, #0
     ldr	r0, =table_17D7178
     ldrh	r4, [r0, #4]

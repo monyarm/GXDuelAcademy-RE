@@ -102,17 +102,17 @@ F_080C23E4:
     bl	LoadDataInWordChuncks
     movs	r0, #1
     movs	r1, #0
-    bl	F_080E1388
+    bl	GetTextColor
     ldr	r1, =OBJ_PLTT + 0x2
     strh	r0, [r1, #0]
     movs	r0, #6
     movs	r1, #0
-    bl	F_080E1388
+    bl	GetTextColor
     ldr	r1, =OBJ_PLTT + 0x4
     strh	r0, [r1, #0]
     movs	r0, #8
     movs	r1, #0
-    bl	F_080E1388
+    bl	GetTextColor
     ldr	r1, =OBJ_PLTT + 0x6
     strh	r0, [r1, #0]
     ldr	r0, =OBJ_PLTT + 0x10

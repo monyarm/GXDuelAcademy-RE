@@ -1767,12 +1767,30 @@ def pass_param(head: str, body: str, tail: str) -> list[str]:
     return out if calls else []
 
 
+def loop_macro(head: str, body: str, tail: str) -> list[str]:
+    """A whole-line statement (a call, or an assignment) in `do { ... } while (0)`, what a function-like
+    macro expands to: old_agbcc counts references inside the loop as more frequent, so the names in it
+    get their registers earlier."""
+    out, lines = [], body.split("\n")
+    for i, ln in enumerate(lines):
+        s = ln.strip()
+        if not s.endswith(";") or "{" in s or "while (0)" in s or s.count(";") != 1 or _NOT_STMT.match(s) or \
+                not re.match(r"[\w.\->\[\]]+\s*(?:\(|(?:[|&+\-^]|<<|>>)?=(?!=)|\+\+|--)", s):
+            continue
+        prev = lines[i - 1].rstrip() if i else ""
+        if prev and not prev.endswith((";", "{", "}", ":", ")", "else")):
+            continue        # the rest of a longer statement
+        pad = re.match(r"[ \t]*", ln).group(0)
+        out.append(head + "\n".join([*lines[:i], f"{pad}do {{ {s} }} while (0);", *lines[i + 1:]]) + tail)
+    return out
+
+
 FAMILIES = [split_base, int_to_sym, _lines_family(decl_order), _lines_family(retype), _lines_family(register),
             _body_family(loops), _body_family(goto_loops), _body_family(conditions), _body_family(temps),
             _body_family(casts), _body_family(const_sets), _body_family(init_near_loop), unsink_join, void_ret,
             switch_chain, cross_jump_block, match_trick, narrow_args, commute, negate_else, stmt_order, cmp_swap,
             ternary, logic_order, early_returns, equality_switch, compare_sign, narrow_bool, local_init,
-            pass_param]
+            pass_param, loop_macro]
 
 
 def labelled_variants(src: str, family: str = "agbcc", cap: int = 240) -> list[tuple[str, str]]:

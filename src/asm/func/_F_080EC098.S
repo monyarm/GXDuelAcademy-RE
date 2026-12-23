@@ -39,7 +39,7 @@ F_080EC098:
     ldr	r1, [r1, #0]
     movs	r2, #240
     lsl	r2, r2, #1
-    bl	F_080E1CBC
+    bl	CopyData
     add	sp, #4
     pop	{r4, r5, r6}
     pop	{r0}

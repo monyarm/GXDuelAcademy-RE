@@ -40,21 +40,21 @@ F_080C9E24:
     str	r0, [r2, #4]
     movs	r0, #8
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     movs	r0, #0
     bl	LoadDuelistFullName
     add	r3, r0, #0
     movs	r0, #2
     movs	r1, #2
     movs	r2, #135
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x6020
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r6, =0x00000311
     movs	r0, #24
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r0, =SaveData
     ldr	r1, =SaveData_dorm
     add	r0, r0, r1
@@ -80,13 +80,13 @@ F_080C9E24:
     movs	r0, #2
     movs	r1, #2
     movs	r2, #135
-    bl	F_080E03B8
+    bl	DrawText
     lsl	r0, r6, #5
     movs	r1, #192
     lsl	r1, r1, #19
     add	r0, r0, r1
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     movs	r4, #0
     movs	r7, #0
 .L_loop_2:
@@ -124,7 +124,7 @@ F_080C9E24:
     lsr	r6, r0, #16
     movs	r0, #6
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     movs	r0, #30
     movs	r1, #3
     movs	r2, #135
@@ -135,7 +135,7 @@ F_080C9E24:
     lsl	r1, r1, #19
     add	r0, r0, r1
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     add	r7, #12
     add	r4, #1
     cmp	r4, #3
@@ -177,18 +177,18 @@ F_080C9E24:
     lsr	r6, r0, #16
     movs	r0, #16
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     movs	r0, #2
     movs	r1, #2
     movs	r2, #135
     mov	r3, r8
-    bl	F_080E03B8
+    bl	DrawText
     lsl	r0, r6, #5
     movs	r1, #192
     lsl	r1, r1, #19
     add	r0, r0, r1
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     add	r4, #1
     cmp	r4, #2
     ble	.L_loop_3

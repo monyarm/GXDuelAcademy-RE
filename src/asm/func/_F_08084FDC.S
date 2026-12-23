@@ -11,7 +11,7 @@ F_08084FDC:
     ldr	r0, =ScreenWork
     bl	F_080E3ED8
     ldr	r0, =UnkRam_0202B4D0
-    bl	F_080E137C
+    bl	SetTextCanvas
     bl	FadeScreenToBlack
     movs	r4, #128
     lsl	r4, r4, #19
@@ -83,7 +83,7 @@ F_08084FDC:
     movs	r1, #4
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     ldr	r2, =TextState
     movs	r1, #2
     ldrb	r0, [r2, #8]
@@ -114,15 +114,15 @@ F_08084FDC:
     add	r0, r5, #0
     movs	r1, #11
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r5, #0
     movs	r1, #11
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x4940
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r2, =DuelFieldState
     ldr	r0, [r2, #0]
     ldr	r1, =~DuelFieldState_step_MASK

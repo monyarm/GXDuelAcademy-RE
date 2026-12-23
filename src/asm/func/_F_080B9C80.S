@@ -14,7 +14,7 @@ F_080B9C80:
     sub	r1, #2
     movs	r2, #1
     add	r3, r4, #0
-    bl	F_080DF004
+    bl	InitTextCanvasClip
     ldr	r5, =TextState
     movs	r1, #1
     ldrb	r0, [r5, #16]
@@ -69,7 +69,7 @@ F_080B9C80:
     movs	r1, #0
     add	r2, r6, #0
     mov	r3, r9
-    bl	F_080E03A0
+    bl	MeasureText
     add	r1, r0, #0
     ldrh	r2, [r5, #10]
     lsl	r0, r2, #20

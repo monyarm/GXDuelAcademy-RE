@@ -74,7 +74,7 @@ F_080941C8:
     lsl	r0, r5, #24
     lsr	r4, r0, #16
     add	r0, r4, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     cmp	r0, #255
     bne	.L_skip_4
     add	r5, #1
@@ -88,7 +88,7 @@ F_080941C8:
     orr	r0, r1
     lsr	r4, r0, #16
     add	r0, r4, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     cmp	r0, #255
     bne	.L_skip_4
     add	r5, #1
@@ -99,7 +99,7 @@ F_080941C8:
     bl	F_08008CF4
     lsl	r4, r0, #16
     lsr	r0, r4, #16
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     movs	r1, #10
     bl	TestCardFlagAt
     lsl	r0, r0, #16
@@ -118,7 +118,7 @@ F_080941C8:
     lsl	r0, r4, #24
     lsr	r6, r0, #16
     add	r0, r6, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     movs	r1, #10
     bl	TestCardFlagAt
     lsl	r0, r0, #16
@@ -147,7 +147,7 @@ F_080941C8:
     lsl	r0, r5, #24
     lsr	r4, r0, #16
     add	r0, r4, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     movs	r1, #10
     bl	TestCardFlagAt
     lsl	r0, r0, #16

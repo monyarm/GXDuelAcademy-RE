@@ -39,7 +39,7 @@ F_080A41AC:
     movs	r1, #4
     movs	r2, #1
     movs	r3, #0
-    bl	F_080DF004
+    bl	InitTextCanvasClip
     lsl	r0, r5, #2
     movs	r2, #155
     lsl	r2, r2, #2
@@ -49,15 +49,15 @@ F_080A41AC:
     movs	r0, #1
     movs	r1, #1
     ldr	r2, =0x00002008
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r3, [r4, #0]
     movs	r0, #1
     movs	r1, #1
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r7, #0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     movs	r3, #208
     lsl	r3, r3, #4
     add	r7, r7, r3
@@ -79,7 +79,7 @@ F_080A41AC:
     ldr	r1, =exam_ui_palettes_table
     ldr	r1, [r1, #104]
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     movs	r5, #0
     movs	r7, #0
     movs	r4, #128

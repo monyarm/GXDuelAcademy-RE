@@ -22,16 +22,16 @@ void F_080D4CC8(u16 a0) {
     }
     p0 = (u8 *)&TextState;
     p0[8] = 2 | p0[8];
-    F_080DEE70(32, 2);
+    InitTextCanvas(32, 2);
     v2 = 8207;
-    F_080E03B8(10, 2, v2, v1);
-    F_080E03B8(10, 2, 1, v1);
+    DrawText(10, 2, v2, v1);
+    DrawText(10, 2, 1, v1);
     if (v0 != 0) {
         v3 = GetTextWidth(&str_comp);
-        F_080E03B8(204 - v3, 2, v2, &str_comp);
-        F_080E03B8(204 - v3, 2, 1, &str_comp);
+        DrawText(204 - v3, 2, v2, &str_comp);
+        DrawText(204 - v3, 2, 1, &str_comp);
     }
-    F_080E0A84((u32)&VRAM + 32960, 0);
+    CopyTextToBg((u32)&VRAM + 32960, 0);
     v4 = (u16 *)((u32)&CardListScreen + 2048);
     v5 = 6;
     v6 = 63;

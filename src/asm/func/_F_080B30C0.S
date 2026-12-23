@@ -29,7 +29,7 @@ F_080B30C0:
     movs	r1, #2
     movs	r2, #1
     movs	r3, #12
-    bl	F_080DF004
+    bl	InitTextCanvasClip
     ldr	r0, [r5, #0]
     lsl	r0, r0, #21
     lsr	r1, r0, #21
@@ -54,7 +54,7 @@ F_080B30C0:
     ldr	r2, =VRAM + 0xD3C0
     add	r0, r0, r2
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
 .L_return:
     pop	{r4, r5}
     pop	{r0}

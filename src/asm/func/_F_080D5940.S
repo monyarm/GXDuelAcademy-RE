@@ -166,11 +166,11 @@ F_080D5940:
     str	r1, [sp, #0]
     add	r1, r4, #0
     movs	r3, #15
-    bl	F_0800457C
+    bl	InitTextBox
     ldr	r0, =0x000A0014
     ldr	r2, =str_stop_entering_password
     movs	r1, #0
-    bl	F_080046C4
+    bl	ShowTextBoxFitted
     ldr	r0, =UnkRam_0202B4F0
     movs	r2, #160
     lsl	r2, r2, #2

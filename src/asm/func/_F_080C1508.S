@@ -17,22 +17,22 @@ F_080C1508:
     strb	r0, [r1, #8]
     movs	r0, #32
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =0x0000200A
     ldr	r4, =str_current_forbidden_limited_card_list
     movs	r0, #10
     movs	r1, #3
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     movs	r1, #3
     movs	r2, #11
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
 .L_loop_3:
     ldr	r0, =VRAM + 0x80C0
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     add	r4, r5, #0
     movs	r1, #6
     movs	r0, #32
@@ -97,21 +97,21 @@ F_080C1508:
     strb	r0, [r1, #8]
     movs	r0, #16
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =0x0000200A
     movs	r0, #10
     movs	r1, #3
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     movs	r1, #3
     movs	r2, #11
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0xD3C0
 .L_skip_5:
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r4, =CardListScreen + 0x880
     add	r0, r4, #0
     movs	r1, #128

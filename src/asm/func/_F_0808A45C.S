@@ -14,12 +14,12 @@ F_0808A45C:
     movs	r0, #2
     movs	r1, #9
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #9
     movs	r2, #7
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r2, =0x00002007
     movs	r0, #192
     movs	r1, #21

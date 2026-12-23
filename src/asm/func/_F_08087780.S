@@ -23,7 +23,7 @@ F_08087780:
     cmp	r0, #0
     beq	.L_skip_2
     movs	r0, #0
-    bl	F_08004768
+    bl	RunTextBox
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_2

@@ -355,15 +355,15 @@ F_0800360C:
     movs	r1, #2
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     movs	r0, #2
     add	r1, r4, #0
     movs	r2, #8
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x6BC0
     mov	r1, r8
-    bl	F_080E0A84
+    bl	CopyTextToBg
     movs	r1, #0
 .ifdef REGION_JP
     ldr	r2, =card_desc_offsets

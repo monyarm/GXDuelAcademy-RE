@@ -26,7 +26,7 @@ F_080C395C:
     strb	r0, [r4, #8]
     movs	r0, #16
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r1, =D_097F339C
     mov	r2, r8
     lsl	r0, r2, #2
@@ -61,7 +61,7 @@ F_080C395C:
     add	r0, r6, #0
     mov	r1, r9
     ldr	r2, =0x00002007
-    bl	F_080E03B8
+    bl	DrawText
     mov	r0, r8
     lsl	r4, r0, #1
     lsl	r5, r0, #17
@@ -87,12 +87,12 @@ F_080C395C:
     bl	F_080B64E8
     movs	r0, #16
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r3, [r7, #0]
     add	r0, r6, #0
     mov	r1, r9
     movs	r2, #8
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #128
     lsl	r0, r0, #1
     add	r5, r5, r0
@@ -143,7 +143,7 @@ F_080C395C:
     strb	r0, [r2, #8]
     movs	r0, #8
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r7, =str_manual
     add	r0, r7, #0
     bl	GetTextWidth
@@ -189,12 +189,12 @@ F_080C395C:
     mov	r1, r9
     mov	r2, r8
     add	r3, r7, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #1
     mov	r1, r9
     movs	r2, #8
     add	r3, r7, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x4800
     movs	r1, #0
     movs	r2, #1
@@ -205,7 +205,7 @@ F_080C395C:
     bl	F_080B64E8
     movs	r0, #8
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
 .ifdef REGION_JP
     sub	r7, #8
 .else
@@ -221,12 +221,12 @@ F_080C395C:
     mov	r1, r9
     mov	r2, r8
     add	r3, r7, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     mov	r1, r9
     movs	r2, #8
     add	r3, r7, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x4A00
     movs	r1, #0
     movs	r2, #1
@@ -249,7 +249,7 @@ F_080C395C:
     strb	r0, [r1, #8]
     movs	r0, #8
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
 .ifdef REGION_JP
     ldr	r2, =0x00000AD6
     add	r5, r7, r2
@@ -280,13 +280,13 @@ F_080C395C:
 .else
     add	r3, r6, #0
 .endif
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     movs	r1, #3
     movs	r2, #8
 .ifdef REGION_JP
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =0x06015000
     movs	r1, #0
     movs	r2, #1
@@ -297,7 +297,7 @@ F_080C395C:
     bl	F_080B64E8
     movs	r0, #8
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r0, =0x00000ADC
     add	r5, r7, r0
     add	r0, r5, #0
@@ -312,12 +312,12 @@ F_080C395C:
     movs	r1, #3
     mov	r2, r8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     movs	r1, #3
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =0x06015200
     movs	r1, #0
     movs	r2, #1
@@ -334,7 +334,7 @@ F_080C395C:
     strb	r0, [r2, #8]
     movs	r0, #8
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r0, =0x00000AE2
     add	r5, r7, r0
     add	r0, r5, #0
@@ -349,7 +349,7 @@ F_080C395C:
     movs	r1, #3
     mov	r2, r8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     movs	r1, #3
     movs	r2, #8
@@ -357,7 +357,7 @@ F_080C395C:
 .else
     add	r3, r6, #0
 .endif
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x5800
     movs	r1, #0
     movs	r2, #1
@@ -368,7 +368,7 @@ F_080C395C:
     bl	F_080B64E8
     movs	r0, #8
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
 .ifdef REGION_JP
     ldr	r1, =0x00000AE6
     add	r4, r7, r1
@@ -396,7 +396,7 @@ F_080C395C:
     movs	r1, #3
     mov	r2, r8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
 .ifdef REGION_JP
     add	r0, r6, #0
 .else
@@ -405,7 +405,7 @@ F_080C395C:
     movs	r1, #3
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x5A00
     movs	r1, #0
     movs	r2, #1

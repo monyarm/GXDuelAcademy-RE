@@ -58,13 +58,13 @@ F_080EC910:
     add	r0, r5, #0
     add	r1, r6, #0
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     add	r0, r5, #0
     add	r0, #32
     add	r1, r5, #0
     mov	r3, r8
     lsl	r2, r3, #5
-    bl	F_080E1CBC
+    bl	CopyData
     add	r6, r6, r4
     add	r5, r5, r4
     add	r7, #1
@@ -72,7 +72,7 @@ F_080EC910:
     bls	.L_loop
     movs	r0, #14
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
     movs	r0, #2
     neg	r0, r0
@@ -107,12 +107,12 @@ F_080EC910:
     movs	r0, #4
     movs	r1, #2
     add	r2, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r1, [sp, #0]
     ldr	r2, =OBJ_VRAM + 0x4000
     add	r0, r1, r2
     movs	r1, #0
-    bl	F_080E0FC8
+    bl	DrawTextOnObj
     movs	r7, #0
     ldr	r0, =table_17D7178
     ldrh	r3, [r0, #12]

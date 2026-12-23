@@ -86,11 +86,11 @@ F_080D5C3C:
     movs	r3, #2
     str	r3, [sp, #0]
     movs	r3, #15
-    bl	F_0800457C
+    bl	InitTextBox
     ldr	r0, =0x000A0014
     movs	r1, #0
     add	r2, sp, #4
-    bl	F_080046C4
+    bl	ShowTextBoxFitted
     add	r0, r5, #0
     ldrb	r1, [r4, #19]
     and	r0, r1

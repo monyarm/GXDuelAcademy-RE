@@ -2,7 +2,7 @@
 #include "game/action.h"
 #include "structs/DuelField.h"
 
-u32 F_08008C6C(u32);
+u32 GetCardAtPlace(u32);
 
 /* go to the Battle Phase; on the player's turn the cursor moves to the first monster that can attack */
 void ActionEnterBattlePhase(void) {
@@ -20,7 +20,7 @@ void ActionEnterBattlePhase(void) {
             if (!DUEL_FIELD->select.turn_player) {
                 for (zone = 0; zone <= 4; zone++) {
                     u16 cell = zone << 8;
-                    if (TestCardFlagAt(F_08008C6C(cell), CARD_FLAG_CAN_ATTACK)) {
+                    if (TestCardFlagAt(GetCardAtPlace(cell), CARD_FLAG_CAN_ATTACK)) {
                         SetDuelScreenState(DUEL_SCREEN_SELECT, cell << 16);
                         break;
                     }

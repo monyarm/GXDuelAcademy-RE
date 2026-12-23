@@ -151,23 +151,23 @@ F_08092034:
 .L_skip_5:
     movs	r0, #16
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =0x00002001
     movs	r0, #2
     movs	r1, #2
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #2
     movs	r2, #14
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     mov	r1, r8
     lsl	r0, r1, #5
     ldr	r2, =OBJ_VRAM
     add	r0, r0, r2
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     mov	r0, r8
     add	r0, #64
     lsl	r0, r0, #16

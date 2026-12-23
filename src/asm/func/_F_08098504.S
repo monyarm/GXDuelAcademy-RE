@@ -143,7 +143,7 @@ F_08098504:
     add	r0, r6, #0
     add	r1, r5, #0
     mov	r2, r8
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     mov	r0, r9
     lsl	r3, r0, #8
     mov	r1, sl
@@ -151,7 +151,7 @@ F_08098504:
     add	r0, r6, #0
     add	r1, r5, #0
     mov	r2, r8
-    bl	F_080DFB34
+    bl	DrawSjisGlyph
     add	r5, r9
 .L_skip_6:
     add	r4, #1
@@ -186,7 +186,7 @@ F_08098504:
     orr	r3, r1
     add	r1, r5, #0
     mov	r2, r8
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     ldrb	r0, [r4, #0]
     mov	r2, r9
     lsl	r3, r2, #8
@@ -194,7 +194,7 @@ F_08098504:
     orr	r3, r1
     add	r1, r5, #0
     mov	r2, r8
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     ldrb	r2, [r4, #0]
     cmp	r2, #32
     bne	.L_skip_13

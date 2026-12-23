@@ -167,7 +167,7 @@ F_08097558:
     cmp	r0, #74
 .endif
     bne	.L_skip_11
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     b	.L_skip_12
     .ltorg
 .L_skip_11:
@@ -192,18 +192,18 @@ F_08097558:
     lsr	r0, r0, #19
     add	r0, #1
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r5, =0x00002001
     movs	r0, #1
     movs	r1, #1
     add	r2, r5, #0
     mov	r3, r9
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #1
     movs	r1, #1
     movs	r2, #8
     mov	r3, r9
-    bl	F_080E03B8
+    bl	DrawText
     mov	r3, sl
     cmp	r3, #0
     bne	.L_skip_13
@@ -220,7 +220,7 @@ F_08097558:
     cmp	r0, #74
 .endif
     bne	.L_skip_14
-    bl	F_080DE6C8
+    bl	GetSjisGlyphWidth
     sub	r4, r4, r0
     add	r4, #1
     add	r4, r7, r4
@@ -254,7 +254,7 @@ F_08097558:
 .L_skip_13:
     ldr	r0, =OBJ_VRAM + 0x2800
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     ldr	r2, =DuelFieldState
     mov	r0, r8
     strh	r0, [r2, #22]

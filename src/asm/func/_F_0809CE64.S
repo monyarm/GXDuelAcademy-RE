@@ -162,7 +162,7 @@ F_0809CE64:
     add	r1, sl
     mov	r0, r8
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     add	r4, #1
     mov	ip, r4
 .L_skip_4:
@@ -182,10 +182,10 @@ F_0809CE64:
     add	r1, r0, #0
     add	r0, r4, #0
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     movs	r0, #9
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r3, =TextState
     movs	r0, #1
     ldrb	r1, [r3, #16]
@@ -242,7 +242,7 @@ F_0809CE64:
     movs	r1, #0
     add	r2, r3, #0
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     b	.L_skip_8
     .ltorg
 .L_skip_6:
@@ -329,7 +329,7 @@ F_0809CE64:
     add	r0, r5, #0
     mov	r1, sl
     add	r2, r7, #0
-    bl	F_080DFB58
+    bl	DrawAsciiGlyph
     mov	sl, r4
     b	.L_skip_13
     .hword 0x0000   @ pad to 4-byte boundary before the pool
@@ -370,7 +370,7 @@ F_0809CE64:
     ldr	r4, =OBJ_VRAM
     add	r0, r0, r4
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     ldr	r0, [sp, #8]
     add	r0, #32
     lsl	r0, r0, #1
@@ -379,7 +379,7 @@ F_0809CE64:
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
 .L_loop_4:
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r0, [sp, #4]
     add	r0, #80
     lsl	r0, r0, #5
@@ -435,7 +435,7 @@ F_0809CE64:
     ldr	r4, =OBJ_VRAM
     add	r0, r0, r4
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     ldr	r0, [sp, #8]
     add	r0, #32
     lsl	r0, r0, #1
@@ -444,7 +444,7 @@ F_0809CE64:
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
 .L_loop_5:
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r0, [sp, #4]
     add	r0, #80
     lsl	r0, r0, #5
@@ -498,7 +498,7 @@ F_0809CE64:
     ldr	r4, =OBJ_VRAM
     add	r0, r0, r4
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     ldr	r0, [sp, #8]
     add	r0, #32
     lsl	r0, r0, #1
@@ -506,7 +506,7 @@ F_0809CE64:
     add	r0, r0, r5
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r0, [sp, #4]
     add	r0, #80
     lsl	r0, r0, #5
@@ -551,7 +551,7 @@ F_0809CE64:
 .L_skip_22:
     ldr	r1, =ui_duel_subtype_marks_pal_main
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     b	.L_skip_18
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -600,10 +600,10 @@ F_0809CE64:
     add	r0, r0, r2
     ldr	r1, =ui_system_debug_font_pal
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     movs	r0, #14
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r4, =stat_font + 10 * 8
     add	r0, r4, #0
 .L_skip_25:
@@ -814,7 +814,7 @@ F_0809CE64:
     ldr	r5, =OBJ_VRAM + 0x4000
     add	r0, r0, r5
     movs	r1, #0
-    bl	F_080E0FC8
+    bl	DrawTextOnObj
 .L_skip_18:
     add	sp, #28
     pop	{r3, r4, r5}

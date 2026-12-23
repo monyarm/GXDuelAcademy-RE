@@ -33,7 +33,7 @@ F_08000230:
     ldr	r1, =skip_arrows_ptrs
     ldr	r1, [r1, #0]
     movs	r2, #128
-    bl	F_080E1CBC
+    bl	CopyData
     ldrb	r4, [r4, #2]
     lsl	r0, r4, #5
     movs	r1, #160
@@ -42,7 +42,7 @@ F_08000230:
     ldr	r1, =skip_arrows_ptrs + 4
     ldr	r1, [r1, #0]
     movs	r2, #16
-    bl	F_080E1CBC
+    bl	CopyData
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -64,7 +64,7 @@ F_08000230:
     ldr	r1, =skip_arrows_ptrs + 4
     ldr	r1, [r1, #0]
     movs	r2, #16
-    bl	F_080E1CBC
+    bl	CopyData
 .L_return:
     pop	{r4}
     pop	{r0}

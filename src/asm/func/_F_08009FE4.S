@@ -12,7 +12,7 @@ F_08009FE4:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     str	r2, [sp, #0]
-    bl	F_0800DE44
+    bl	CountPileCards
     lsl	r0, r0, #24
     lsr	r0, r0, #24
     mov	r8, r0
@@ -28,12 +28,12 @@ F_08009FE4:
     add	r0, r6, #0
     add	r1, r7, #0
     add	r2, r4, #0
-    bl	F_0800DF04
+    bl	GetPileCard
     add	r5, r0, #0
     add	r0, r6, #0
     add	r1, r7, #0
     add	r2, r4, #0
-    bl	F_0800DF04
+    bl	GetPileCard
     movs	r1, #127
     and	r1, r5
     lsl	r2, r1, #2
@@ -62,10 +62,10 @@ F_08009FE4:
     sub	r2, #1
     add	r0, r6, #0
     add	r1, r7, #0
-    bl	F_0800DF04
+    bl	GetPileCard
     lsl	r0, r0, #24
     lsr	r0, r0, #24
-    bl	F_08091FCC
+    bl	GetCardFrame
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_skip_4

@@ -21,20 +21,20 @@ F_080D77D0:
     strb	r0, [r1, #8]
     movs	r0, #20
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =0x00002008
     movs	r0, #8
     add	r1, r4, #0
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #8
     add	r1, r4, #0
     movs	r2, #7
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x9780
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r3, =VRAM + 0x1A10
     movs	r0, #188
     movs	r1, #0

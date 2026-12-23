@@ -28,7 +28,7 @@ F_080E00C4:
     ldrh	r1, [r3, #12]
     and	r0, r1
     strh	r0, [r3, #12]
-    ldr	r0, =~TextState_unk_E_0_MASK
+    ldr	r0, =~TextState_bottom_MASK
     ldrh	r2, [r3, #14]
     and	r0, r2
     strh	r0, [r3, #14]

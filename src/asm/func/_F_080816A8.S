@@ -7,7 +7,7 @@ F_080816A8:
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     add	r0, r4, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     add	r5, r0, #0
     ldr	r0, =UnkRam_02028240
     ldrb	r0, [r0, #6]

@@ -24,7 +24,7 @@ F_080B05BC:
     cmp	r0, #1
     bhi	.L_return
     movs	r0, #0
-    bl	F_08004768
+    bl	RunTextBox
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_return

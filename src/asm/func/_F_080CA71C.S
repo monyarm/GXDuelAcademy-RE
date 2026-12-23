@@ -15,7 +15,7 @@ F_080CA71C:
     movs	r1, #172
     bl	FastClearMemory
     ldr	r0, =UnkRam_0202B4D0
-    bl	F_080E137C
+    bl	SetTextCanvas
     ldr	r0, =ScreenWork
     bl	F_080E3ED8
     movs	r0, #192
@@ -223,7 +223,7 @@ F_080CA71C:
     bl	F_080CA210
     movs	r0, #24
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
     movs	r1, #2
     ldrb	r6, [r2, #8]
@@ -253,10 +253,10 @@ F_080CA71C:
     movs	r1, #4
     movs	r2, #135
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x820
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     movs	r2, #128
     lsl	r2, r2, #19
     ldrh	r0, [r2, #0]

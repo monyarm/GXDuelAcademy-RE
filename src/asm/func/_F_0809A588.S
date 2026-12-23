@@ -285,7 +285,7 @@ F_0809A588:
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     add	r0, r4, #0
-    bl	F_08008C6C
+    bl	GetCardAtPlace
     add	r5, r0, #0
     cmp	r5, #255
     bne	.L_skip_26

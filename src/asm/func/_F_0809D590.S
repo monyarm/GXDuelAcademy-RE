@@ -32,7 +32,7 @@ F_0809D590:
     mov	r1, r8
     movs	r2, #160
     lsl	r2, r2, #2
-    bl	F_080E1CBC
+    bl	CopyData
     movs	r2, #160
     lsl	r2, r2, #2
     add	r8, r2
@@ -77,7 +77,7 @@ F_0809D590:
     ldr	r2, [sp, #4]
     add	r1, r2, r1
     movs	r2, #128
-    bl	F_080E1CBC
+    bl	CopyData
     add	sp, #12
     pop	{r3, r4, r5}
     mov	r8, r3

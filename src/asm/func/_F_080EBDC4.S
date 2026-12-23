@@ -12,7 +12,7 @@ F_080EBDC4:
     ldr	r1, =island_map_sprites_b + 4
     ldr	r1, [r1, #0]
     movs	r2, #32
-    bl	F_080E1CBC
+    bl	CopyData
     movs	r5, #229
     lsl	r5, r5, #2
     movs	r0, #0

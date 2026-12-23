@@ -66,7 +66,7 @@ F_080910D8:
 .L_loop:
     movs	r0, #14
     movs	r1, #2
-    bl	F_080DF06C
+    bl	InitTextCanvas8bpp
     movs	r0, #2
     mov	r2, r8
     lsl	r0, r2

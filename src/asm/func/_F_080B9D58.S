@@ -81,11 +81,11 @@ F_080B9D58:
     lsl	r2, r2, #1
     str	r7, [sp, #0]
     movs	r3, #5
-    bl	F_0800457C
+    bl	InitTextBox
     ldr	r0, =0x000A0014
     movs	r1, #0
     add	r2, r6, #0
-    bl	F_080046C4
+    bl	ShowTextBoxFitted
     ldr	r1, =CardListScreen
     ldr	r0, =CardListScreen_unk_18EE_0
     add	r1, r1, r0

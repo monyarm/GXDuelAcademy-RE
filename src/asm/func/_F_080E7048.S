@@ -4,7 +4,7 @@ F_080E7048:
     push	{r4, lr}
     movs	r0, #32
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
     movs	r1, #2
     neg	r1, r1
@@ -41,7 +41,7 @@ F_080E7048:
     bl	F_080E087C
     ldr	r0, =VRAM + 0x5A00
     movs	r1, #12
-    bl	F_080E0A84
+    bl	CopyTextToBg
     pop	{r4}
     pop	{r0}
     bx	r0

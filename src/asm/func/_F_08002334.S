@@ -56,7 +56,7 @@ F_08002334:
     add	r4, r8
     ldr	r1, [r4, #0]
     movs	r2, #128
-    bl	F_080E1CBC
+    bl	CopyData
     ldr	r5, =VRAM + 0x4000
     add	r5, r9
     ldr	r1, [r4, #0]
@@ -64,7 +64,7 @@ F_08002334:
     movs	r2, #200
     lsl	r2, r2, #5
     add	r0, r5, #0
-    bl	F_080E1CBC
+    bl	CopyData
     movs	r7, #0
     ldr	r3, =0x00003F3F
     mov	r1, sl

@@ -119,7 +119,7 @@ F_0800A10C:
 .L_skip:
     mov	r0, r8
     add	r1, r6, #0
-    bl	F_0800DE44
+    bl	CountPileCards
     lsl	r0, r0, #24
     lsr	r7, r0, #24
     movs	r2, #0
@@ -138,12 +138,12 @@ F_0800A10C:
     mov	r0, r8
     add	r1, r6, #0
     add	r2, r4, #0
-    bl	F_0800DF04
+    bl	GetPileCard
     add	r5, r0, #0
     mov	r0, r8
     add	r1, r6, #0
     add	r2, r4, #0
-    bl	F_0800DF04
+    bl	GetPileCard
     movs	r1, #127
     and	r1, r5
     lsl	r2, r1, #2
@@ -171,10 +171,10 @@ F_0800A10C:
     sub	r2, r7, #1
     mov	r0, r8
     add	r1, r6, #0
-    bl	F_0800DF04
+    bl	GetPileCard
     lsl	r0, r0, #24
     lsr	r0, r0, #24
-    bl	F_08091FCC
+    bl	GetCardFrame
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_skip_10

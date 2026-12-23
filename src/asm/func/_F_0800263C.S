@@ -26,7 +26,7 @@ F_0800263C:
     bl	F_080E3ED8
 .L_loop:
     ldr	r0, [r4, #40]
-    bl	F_080E137C
+    bl	SetTextCanvas
     ldr	r1, =REG_BG0CNT
     movs	r0, #134
     strh	r0, [r1, #0]

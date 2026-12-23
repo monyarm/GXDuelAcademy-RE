@@ -27,7 +27,7 @@ F_080898E0:
     ble	.L_loop_2
     movs	r0, #28
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
 .ifdef REGION_JP
     @ JP tests the save option bits instead of the cartridge game-code character.
@@ -74,15 +74,15 @@ F_080898E0:
     add	r0, r4, #0
     movs	r1, #6
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r0, r4, #0
     movs	r1, #6
     movs	r2, #7
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =VRAM + 0x4A00
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

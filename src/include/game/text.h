@@ -1,0 +1,38 @@
+#ifndef GAME_TEXT_H
+#define GAME_TEXT_H
+
+#include "structs/TextState.h"
+
+/* text is drawn in color `color` & 0xF; a character pair @0..@9 in it changes the color */
+#define TEXT_LARGE 0x100
+
+/* clear a canvas of that many tiles and choose the ROM language's font */
+void InitTextCanvas(s32 width, s32 height);
+void InitTextCanvasWrap(s32 width, s32 height, u16 wrap, s32 line_gap);
+void InitTextCanvasArea(s32 width, s32 height, s32 wrap_width, s32 wrap_height);
+void InitTextCanvasClip(s32 width, s32 height, u16 clip, s32 line_gap);
+/* the same for 256-color tiles */
+void InitTextCanvas8bpp(s32 width, s32 height);
+/* the options most texts set after that */
+#define SET_TEXT_FONT(wrapped, is_large, gap) \
+    do {                                      \
+        TextState.wrap = (wrapped);           \
+        TextState.large = (is_large);         \
+        TextState.line_gap = (gap);           \
+        SELECT_FONT_GLYPHS();                 \
+    } while (0)
+/* the memory of the canvas */
+void *SetTextCanvas(void *pixels);
+/* draw on the canvas; returns the length of the text in bytes */
+s32 DrawText(s32 x, s32 y, u16 color, const void *text);
+/* the same without drawing; returns the size, height << 16 | width */
+u32 MeasureText(s32 x, s32 y, u16 color, const void *text);
+/* copy the canvas to tiles in VRAM: of a BG, or of sprites in 2D mapping. `background` is the color of the
+   pixels without text; the Draw forms leave what is there where that is 0. */
+void CopyTextToBg(void *tiles, u16 background);
+void DrawTextOnBg(void *tiles, u16 background);
+void CopyTextToObj(void *tiles, u16 background);
+void DrawTextOnObj(void *tiles, u16 background);
+s32 GetTextWidth(const void *text);
+
+#endif

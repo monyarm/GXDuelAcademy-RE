@@ -779,6 +779,13 @@ class TestLeverFamilies(unittest.TestCase):
         self.assertEqual(len({f for f, _ in lab}), 6)       # six families, one variant each
         self.assertEqual(levers.variants(src, cap=6), [x for _, x in lab])
 
+    def test_loop_macro(self):
+        src = 'void f(s32 a) {\n    s32 x;\n    x = a;\n    if (x)\n        g(x);\n    return;\n}\n'
+        v = self.run_family(levers.loop_macro, src)
+        self.assertEqual(2, len(v))
+        self.assertTrue(any('do { x = a; } while (0);' in s for s in v))
+        self.assertTrue(any('do { g(x); } while (0);' in s for s in v))
+
     def test_pass_param(self):
         src = 's32 F(struct CardEffectArgs *args) {\n    if (args->event == 2) return G(args);\n    return 0;\n}\n'
         v = self.run_family(levers.pass_param, src)

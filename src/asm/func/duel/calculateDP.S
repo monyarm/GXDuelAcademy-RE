@@ -45,12 +45,12 @@ CalculateDP:
     movs	r1, #2
     add	r2, r5, #0
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     movs	r1, #2
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #206
     movs	r1, #14
     add	r2, r5, #0
@@ -74,12 +74,12 @@ CalculateDP:
     movs	r0, #2
     movs	r1, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #8
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #192
     movs	r1, #20
     add	r2, r5, #0
@@ -123,12 +123,12 @@ CalculateDP:
     movs	r0, #10
     movs	r1, #2
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     movs	r1, #2
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r6, #14
 .ifdef REGION_JP
     ldr	r0, =0x00000209
@@ -184,7 +184,7 @@ CalculateDP:
     movs	r0, #30
     add	r1, r6, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     add	r7, #100
     b	.L_RewardContinue
     @ literal pool/table at 0x08B06C
@@ -201,7 +201,7 @@ CalculateDP:
     movs	r0, #30
     add	r1, r6, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     movs	r2, #250
     lsl	r2, r2, #1
     b	.L_RewardScale
@@ -335,7 +335,7 @@ CalculateDP:
     movs	r0, #30
     add	r1, r6, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
 .L_StatUpdate:
 .ifdef REGION_JP
     ldr	r0, =0x00002007
@@ -381,12 +381,12 @@ CalculateDP:
     add	r1, r6, #0
     mov	r2, r9
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r6, #0
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r6, #12
     movs	r0, #206
     add	r1, r6, #0
@@ -413,7 +413,7 @@ CalculateDP:
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r4, #24
     mov	r0, r8
     ldr	r3, [r0, #0]
@@ -452,12 +452,12 @@ CalculateDP:
     add	r1, r6, #0
     mov	r2, r9
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r6, #0
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r6, #12
     movs	r0, #206
     add	r1, r6, #0
@@ -484,7 +484,7 @@ CalculateDP:
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r4, #24
     mov	r0, r8
     ldr	r3, [r0, #0]
@@ -523,12 +523,12 @@ CalculateDP:
     add	r1, r6, #0
     mov	r2, r9
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r6, #0
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     add	r6, #12
     movs	r0, #206
     add	r1, r6, #0
@@ -555,7 +555,7 @@ CalculateDP:
     add	r0, r4, #0
     add	r1, r6, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
     sub	r4, #24
     mov	r2, r8
     ldrh	r3, [r2, #0]
@@ -595,12 +595,12 @@ CalculateDP:
     add	r1, r6, #0
     mov	r2, r9
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #10
     add	r1, r6, #0
     movs	r2, #8
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldrh	r3, [r4, #0]
     add	r3, #1
 .ifdef REGION_JP
@@ -769,7 +769,7 @@ CalculateDP:
 .endif
     add	r1, r6, #0
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     mov	r0, sp
     bl	GetTextWidth
     sub	r4, r4, r0
@@ -777,7 +777,7 @@ CalculateDP:
     add	r1, r6, #0
     movs	r2, #1
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     b	.L_StatAdvance
     @ literal pool/table at 0x08B404
 .ifdef REGION_JP
@@ -812,7 +812,7 @@ CalculateDP:
     add	r1, r6, #0
     mov	r2, r9
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     mov	r0, sp
     bl	GetTextWidth
     sub	r4, r4, r0
@@ -820,7 +820,7 @@ CalculateDP:
     add	r1, r6, #0
     movs	r2, #2
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
 .L_StatAdvance:
     add	r6, #14
 .L_MainContinue:
@@ -831,12 +831,12 @@ CalculateDP:
     movs	r0, #2
     movs	r1, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #2
     movs	r1, #8
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r2, [pc, #60]
     movs	r0, #192
     movs	r1, #20

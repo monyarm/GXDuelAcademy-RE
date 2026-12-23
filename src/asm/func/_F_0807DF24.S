@@ -27,7 +27,7 @@ F_0807DF24:
     and	r4, r1
     lsl	r4, r4, #24
     lsr	r4, r4, #31
-    bl	F_08008ED8
+    bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     bl	F_0807DE38

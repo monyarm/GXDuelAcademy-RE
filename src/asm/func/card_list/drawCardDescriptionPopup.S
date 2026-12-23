@@ -19,7 +19,7 @@ DrawCardDescriptionPopup:
     movs	r1, #64
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     ldr	r1, =CardListData
     ldr	r0, =0x0000E189
     add	r1, r1, r0
@@ -37,7 +37,7 @@ DrawCardDescriptionPopup:
     movs	r1, #0
     movs	r2, #7
     mov	r3, sp
-    bl	F_080E03B8
+    bl	DrawText
     movs	r5, #1
 .L_skip:
     cmp	r5, #0
@@ -53,7 +53,7 @@ DrawCardDescriptionPopup:
     movs	r0, #2
     movs	r1, #0
     movs	r2, #7
-    bl	F_080E03B8
+    bl	DrawText
 .L_skip_2:
     ldr	r5, =CardListScreen
     ldr	r4, =TextState

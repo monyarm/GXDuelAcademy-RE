@@ -42,7 +42,7 @@ F_080BACC0:
     bl	F_080BA834
     ldr	r0, =VRAM + 0x6000
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldrb	r0, [r5, #16]
     add	r0, #1
     strb	r0, [r5, #16]
@@ -258,7 +258,7 @@ F_080BACC0:
     bl	F_080BA834
     ldr	r0, =VRAM + 0x6000
     movs	r1, #0
-    bl	F_080E0BAC
+    bl	DrawTextOnBg
     strb	r5, [r4, #17]
 .L_skip_14:
     ldr	r2, =UnkRam_02028250

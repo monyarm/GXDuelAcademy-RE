@@ -92,7 +92,7 @@ F_0808E964:
     bl	ObjAnimeSetAnim
     movs	r0, #8
     movs	r1, #4
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r2, =TextState
 .ifdef REGION_JP
     ldr	r0, =SaveData
@@ -163,12 +163,12 @@ F_0808E964:
 .L_skip_3:
     movs	r1, #1
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldrh	r0, [r7, #10]
     movs	r1, #1
     movs	r2, #15
     add	r3, r5, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldrh	r0, [r7, #12]
     ldr	r2, =0x00002003
     mov	r3, r9
@@ -178,15 +178,15 @@ F_0808E964:
 .L_skip_4:
     movs	r1, #17
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldrh	r0, [r7, #12]
     movs	r1, #17
     movs	r2, #15
     add	r3, r6, #0
-    bl	F_080E03B8
+    bl	DrawText
     ldr	r0, =OBJ_VRAM + 0x4200
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     movs	r0, #0
     strh	r0, [r7, #6]
     strh	r0, [r7, #10]

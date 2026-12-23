@@ -17,7 +17,7 @@ F_080C4BDC:
     movs	r1, #13
     movs	r2, #1
     movs	r3, #2
-    bl	F_080DEF70
+    bl	InitTextCanvasWrap
     ldr	r0, =PdaScreen
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #22
@@ -242,7 +242,7 @@ F_080C4BDC:
     movs	r1, #20
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     b	.L_skip_3
     .ltorg
 .L_case_8:
@@ -277,11 +277,11 @@ F_080C4BDC:
     movs	r1, #20
     movs	r2, #8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
 .L_skip_3:
     ldr	r0, =VRAM + 0xA940
     movs	r1, #0
-    bl	F_080E0A84
+    bl	CopyTextToBg
     ldr	r1, =TextState
     add	r1, #44
     movs	r0, #2

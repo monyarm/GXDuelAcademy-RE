@@ -38,7 +38,7 @@ F_080A53C0:
 .L_skip:
     movs	r0, #2
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     cmp	r7, #0
     beq	.L_skip_2
     bl	F_080DE6B8
@@ -60,7 +60,7 @@ F_080A53C0:
     ldr	r5, =OBJ_VRAM
     add	r0, r0, r5
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     movs	r3, #222
     mov	r9, r3
     add	r0, r6, #0
@@ -69,7 +69,7 @@ F_080A53C0:
     add	r7, r0, #0
     movs	r0, #2
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r0, =0x00002107
     mov	r8, r0
     movs	r0, #1
@@ -87,28 +87,28 @@ F_080A53C0:
     lsl	r0, r1, #5
     add	r0, r0, r5
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     movs	r3, #64
     add	r9, r3
     movs	r0, #2
     movs	r1, #2
-    bl	F_080DEE70
+    bl	InitTextCanvas
     ldr	r4, =text_2
     movs	r0, #1
     movs	r1, #1
     mov	r2, r8
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     movs	r0, #1
     movs	r1, #1
     add	r2, r6, #0
     add	r3, r4, #0
-    bl	F_080E03B8
+    bl	DrawText
     mov	r1, r9
     lsl	r0, r1, #5
     add	r0, r0, r5
     movs	r1, #0
-    bl	F_080E0EA4
+    bl	CopyTextToObj
     pop	{r3, r4}
     mov	r8, r3
     mov	r9, r4

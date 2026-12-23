@@ -8,7 +8,7 @@ F_0809A1E0:
     ldr	r0, =ScreenWork
     bl	F_080E3ED8
     ldr	r0, =UnkRam_0202B4D0
-    bl	F_080E137C
+    bl	SetTextCanvas
     bl	FadeScreenToBlack
     movs	r5, #192
     lsl	r5, r5, #19

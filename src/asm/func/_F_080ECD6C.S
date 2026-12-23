@@ -48,13 +48,13 @@ F_080ECD6C:
     mov	r0, r8
     add	r1, r4, #0
     mov	r2, sl
-    bl	F_080E1CBC
+    bl	CopyData
     mov	r0, sl
     add	r1, r4, r0
     add	r0, r7, #0
     movs	r2, #128
     lsl	r2, r2, #1
-    bl	F_080E1CBC
+    bl	CopyData
     movs	r1, #192
     lsl	r1, r1, #2
     add	r4, r4, r1
@@ -79,7 +79,7 @@ F_080ECD6C:
     add	r1, r1, r2
     ldr	r1, [r1, #0]
     movs	r2, #128
-    bl	F_080E1CBC
+    bl	CopyData
     movs	r0, #10
     strh	r0, [r5, #12]
     b	.L_skip_7

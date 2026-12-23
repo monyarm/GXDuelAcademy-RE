@@ -33,7 +33,7 @@ F_080D688C:
     lsl	r7, r0, #1
     movs	r0, #14
     movs	r1, #2
-    bl	F_080DF06C
+    bl	InitTextCanvas8bpp
     ldr	r4, =stat_font + 10 * 8
     add	r0, r4, #0
     movs	r1, #26

@@ -43,9 +43,10 @@ struct Duelist
     u8 removed[0x80];     /* removed from play, zone 14 */
     u8 unk_2AA4_0:3;
     u8 unk_2AA4_3:1; /* set by action 50 */
-    u32 unk_2AA4_4
-        :3; /* action 51 sets and clears its bits; replaced by unk_2AA4_7 at the turn start (_F_0801D4F4) */
-    u16 unk_2AA4_7:3 __attribute__((packed)); /* action 52 sets and clears its bits */
+    /* summons the player may not make this turn and in their next turn, which replaces the first at
+       the turn's start (_F_0801D4F4): 7 for Scapegoat and Stray Lambs, 5 for Non Aggression Area */
+    u32 summon_limits:3;
+    u16 next_summon_limits:3 __attribute__((packed));
     u8 unk_2AA5_2:1;
     u8 has_normal_summoned:1;  /* this turn */
     u8 has_special_summoned:1; /* this turn */
