@@ -88,4 +88,19 @@ struct CardListScreen
 
 extern struct CardListScreen CardListScreen;
 
+/* the part of each of the two lists that is on the screen: CardListScreen from unk_1804_0 on, by index */
+struct CardListView
+{
+    u32 unk_0_0:6;
+    u32 top:12;   /* the first entry shown */
+    u32 cursor:8; /* below it */
+    u32 unk_0_26:6;
+};
+struct CardListViews
+{
+    u8 unk_0[0x1804];
+    struct CardListView views[2];
+};
+#define CARD_LIST_VIEWS (((struct CardListViews *)&CardListScreen)->views)
+
 #endif

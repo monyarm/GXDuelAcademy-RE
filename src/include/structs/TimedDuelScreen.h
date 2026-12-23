@@ -41,7 +41,16 @@ extern struct TimedDuelScreen TimedDuelScreen;
 /* the choice of the timed duel (0x080C9000) uses the start of the same memory */
 struct TimedDuelSelect
 {
-    u8 unk_0[0xD];
+    u8 unk_0[0xA];
+    u8 unk_A_0:4;
+    u8 unk_A_4:4;
+    u8 unk_B_0:4;
+    u8 pack_choice_open:1; /* TimedDuelPackChoiceSm runs instead of the list */
+    u8 rules_open:1;       /* TimedDuelRulesPopupSm */
+    u8 unk_B_6:2;
+    u8 unk_C_0:2;
+    u8 list_step:4; /* TimedDuelSelectionSm */
+    u8 unk_C_6:2;
     u8 unk_D_0:2;
     u8 step:3; /* RunTimedDuelSelect */
     u8 unk_D_5:3;

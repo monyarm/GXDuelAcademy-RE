@@ -5,14 +5,14 @@
 struct Unk1C8
 {
     u32 unk_0;
-    u8 unk_4[4];
-    u8 bg; /* the number of its background layer */
+    s32 result; /* DialogUpdateAndCheckBusy returns it at the end */
+    u8 bg;      /* the number of its background layer */
     u8 unk_9[5];
     u16 text_id; /* DialogFormatSetup */
     u16 unk_10;
     u16 unk_12;
-    u16 unk_14; /* 2 while the text starts with a # */
-    u16 unk_16;
+    s16 step; /* in dialogue_steps; 2 while the text starts with a # */
+    u16 substep;
     u16 unk_18;
     u8 unk_1A[2];
     u32 variables[8]; /* shown in the text */

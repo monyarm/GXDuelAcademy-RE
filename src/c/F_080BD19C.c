@@ -16,8 +16,8 @@ s32 F_080BD19C(void) {
         if (done == 1) {
             dialog->unk_190 = 0;
             dialog->unk_192 = 0;
-            if (*(const u8 *)dialog->text == '#') dialog->unk_14 = 2;
-            else dialog->unk_14 = 0;
+            if (*(const u8 *)dialog->text == '#') dialog->step = 2;
+            else dialog->step = 0;
         }
         return done;
     }

@@ -1,17 +1,6 @@
 #include "global.h"
-#include "structs/TextState.h"
-#include "structs/Unk1DC.h"
-struct MapLocationPicture
-{
-    struct ObjWindowPiece *sprites[2];
-    u16 x;
-    u16 y;
-    u16 frames_left;
-    u16 unk_E;
-    u16 location;
-    u16 step;
-};
-extern struct MapLocationPicture MapLocationPicture;
+#include "structs/MapLocationPicture.h"
+
 extern const u16 table_17D7178[];
 
 /* makes the two sprites of the location's picture that slides in on the map */

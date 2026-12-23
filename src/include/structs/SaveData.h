@@ -17,7 +17,11 @@ struct SaveCharacter
     u8 unk_0_1:1;
     u8 met:1;
     u8 unk_0_3:5;
-    u8 unk_1[0xB];
+    u8 unk_1[3];
+    u16 wins; /* of the player's duels against the character */
+    u16 losses;
+    u16 ties;
+    u16 unk_A;
 };
 
 /* A card's record (card number - 1). Card 1's first two bytes double as the game options

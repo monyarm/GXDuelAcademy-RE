@@ -15,8 +15,8 @@ void DialogFormatSetup(u16 id, u16 position, u16 size) {
         dialog->text_id = id;
         dialog->unk_10 = position;
         dialog->unk_12 = size;
-        dialog->unk_14 = 0;
-        dialog->unk_16 = 0;
+        dialog->step = 0;
+        dialog->substep = 0;
         dialog->unk_18 = 0;
         dialog->unk_0 = 0;
         dialog->variable_count = 0;
