@@ -1,0 +1,28 @@
+#include "global.h"
+#include "game/duel.h"
+#include "structs/CardEffectArgs.h"
+#include "structs/EffectContext.h"
+
+s32 ConditionCanActivate(struct CardEffectArgs *args, u32 target);
+s32 CountMonsters(s32);
+s32 CountEmptyFieldSlots(s32);
+s32 F_0806CA2C(s32, s32, s32, s32);
+
+/* Tricky's Magic 4: one Tricky Token (13) for each monster of the opponent */
+s32 EffectTrickysMagic4(struct CardEffectArgs *args, u32 target) {
+    if (args->negated) return 0;
+    if (!ConditionCanActivate(args, target)) return 0;
+    switch (EffectContext.handler_step) {
+        case EFFECT_HANDLER_STEP_START:
+            EffectContext.unk_7C7[0] = CountMonsters(OPPONENT(args->player));
+            if (CountEmptyFieldSlots(args->player) < EffectContext.unk_7C7[0]) return 0;
+            EffectContext.handler_step--;
+        case 127:
+            if (EffectContext.unk_7C7[0] == 0) return 0;
+            if (!F_0806CA2C(args->player, args->player, 13, 1)) return 0;
+            EffectContext.unk_7C7[0]--;
+            return 126;
+        case 126:
+            if (EffectContext.unk_7C7[0]) return 127;
+    }
+}
