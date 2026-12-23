@@ -25,7 +25,7 @@ F_080ECEE8:
     lsr	r2, r2, #16
     movs	r0, #192
     neg	r0, r0
-    bl	F_080A80D4
+    bl	AllocateSprite
     str	r0, [r4, #0]
     movs	r1, #15
     ldrb	r2, [r0, #9]

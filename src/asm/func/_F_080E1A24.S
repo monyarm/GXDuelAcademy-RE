@@ -35,7 +35,7 @@ F_080E1A24:
     ldr	r0, =IrqHandlerTable
     str	r4, [r0, #0]
     str	r4, [r0, #4]
-    ldr	r1, =F_080E1884+1
+    ldr	r1, =VBlankIntr+1
     str	r1, [r0, #8]
     str	r4, [r0, #12]
     str	r4, [r0, #16]
@@ -47,7 +47,7 @@ F_080E1A24:
     str	r4, [r0, #40]
     str	r4, [r0, #44]
     str	r4, [r0, #48]
-    ldr	r1, =F_080E1884 + 0xAD
+    ldr	r1, =VBlankIntr + 0xAD
     str	r1, [r0, #52]
     str	r4, [r0, #56]
     str	r4, [r0, #60]

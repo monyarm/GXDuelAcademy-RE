@@ -156,7 +156,7 @@ F_0807465C:
     movs	r0, #0
     ldr	r1, =0x000012EA
 .L_skip_26:
-    bl	F_08011A08
+    bl	CountCardInHand
     movs	r1, #0
     cmp	r0, #0
     ble	.L_skip_27

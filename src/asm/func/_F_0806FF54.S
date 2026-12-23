@@ -256,7 +256,7 @@ F_0806FF54:
     beq	.L_skip_18
 .L_skip_19:
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_skip_18:
     add	r7, #1
     mov	r1, r8

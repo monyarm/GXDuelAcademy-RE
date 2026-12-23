@@ -15,9 +15,9 @@ struct TimedDuelScreen
     u16 date_day:6;
     u16 unk_E;
     u8 unk_10[6];
-    u8 unk_16_0:4;
-    u8 unk_16_4:4;
-    u8 unk_17_0:4;
+    u8 entry_count:4;  /* rows of the list */
+    u8 first_entry:4;  /* shown */
+    u8 chosen_entry:4; /* 5 for none */
     u8 unk_17_4:4;
     u32 unk_18_0:12;
     u8 unk_18_12:1;
@@ -32,8 +32,8 @@ struct TimedDuelScreen
     u8 unk_1D[1];
     u16 unk_1E;
     u32 unk_20;
-    struct ObjAnime objects[2]; /* _F_080EB160, _F_080C98CC */
-    u8 unk_4C[0x28];
+    struct ObjAnime objects[2];       /* _F_080EB160, _F_080C98CC */
+    struct ObjAnime scroll_arrows[2]; /* up, down (F_080EAFB0) */
 }; /* size 0x74 */
 
 extern struct TimedDuelScreen TimedDuelScreen;

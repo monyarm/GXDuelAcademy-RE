@@ -276,7 +276,7 @@ F_08090BF4:
     ldr	r2, =ui_system_debug_font + 0x20
     add	r3, r6, #0
     orr	r3, r7
-    bl	F_08002138
+    bl	DrawTile4bppOn8bpp
     b	.L_skip_8
     .ltorg
 .L_skip_7:
@@ -292,7 +292,7 @@ F_08090BF4:
     add	r3, r6, #0
     orr	r3, r7
 .L_skip_9:
-    bl	F_08002138
+    bl	DrawTile4bppOn8bpp
 .L_skip_8:
     add	r4, #80
     add	r5, #1

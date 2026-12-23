@@ -11,7 +11,7 @@ F_080C1860:
     lsr	r2, r0, #2
     movs	r0, #1
     movs	r1, #10
-    bl	F_080AE0C0
+    bl	PulsePaletteColor
     ldr	r1, =UnkRam_02019DA8
     ldrb	r3, [r1, #3]
     lsr	r2, r3, #4

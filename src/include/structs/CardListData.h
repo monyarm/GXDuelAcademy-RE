@@ -36,7 +36,8 @@ struct CardListData
     u16 step:8;
     u8 unk_E188_11:4;
     u16 unk_E188_15:4 __attribute__((packed)); /* which of the two lists is shown */
-    u32 unk_E188_19:13;
+    u32 deck:4;                                /* the saved deck being edited */
+    u32 unk_E188_23:9;
     u16 unk_E18C;
     u8 unk_E18E[2];
     u32 unk_E190;

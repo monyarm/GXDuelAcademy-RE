@@ -45,7 +45,7 @@ F_080AB9AC:
     lsl	r1, r1, #21
     lsr	r1, r1, #21
     str	r2, [sp, #0]
-    bl	F_080E5BA4
+    bl	AddCardToMainDeck
     add	r4, #1
     ldr	r1, [r5, #0]
     lsl	r0, r1, #13
@@ -98,7 +98,7 @@ F_080AB9AC:
     lsl	r1, r1, #21
     lsr	r1, r1, #21
     str	r2, [sp, #0]
-    bl	F_080E5C78
+    bl	AddCardToSideDeck
     add	r4, #1
     ldr	r1, [r5, #0]
     lsl	r0, r1, #13

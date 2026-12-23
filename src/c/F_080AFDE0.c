@@ -21,5 +21,5 @@ void F_080AFDE0(u16 full, u16 more) {
         }
         map++;
     }
-    if (SysState.unk_1E4 == 0) SysState.unk_1E4 = (u32)F_080AD820;
+    if (SysState.vblank_callback == NULL) SysState.vblank_callback = F_080AD820;
 }

@@ -88,7 +88,7 @@ F_080A41AC:
     asr	r0, r4, #16
     movs	r1, #112
     movs	r2, #0
-    bl	F_080A80D4
+    bl	AllocateSprite
     lsl	r1, r5, #2
     ldr	r3, =0x000004D4
     add	r2, r6, r3

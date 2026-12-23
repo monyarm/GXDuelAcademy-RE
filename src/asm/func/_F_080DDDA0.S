@@ -11,7 +11,7 @@ F_080DDDA0:
     ldr	r4, =REG_IME
     movs	r3, #0
     strh	r3, [r4, #0]
-    ldr	r5, =SysState + SysState_unk_230
+    ldr	r5, =LinkState
     movs	r0, #133
     lsl	r0, r0, #3
     add	r0, r0, r5
@@ -42,12 +42,12 @@ F_080DDDA0:
     strh	r7, [r1, #0]
     cmp	r2, #0
     beq	.L_skip
-    ldr	r2, =SysState - UnkRam_03000270 + SysState_unk_64C
+    ldr	r2, =LinkState_unk_41C
     add	r0, r5, r2
     str	r7, [r0, #0]
     mov	r9, r8
     add	r4, r0, #0
-    ldr	r3, =SysState - UnkRam_03000270 + SysState_unk_662_0
+    ldr	r3, =LinkState_unk_432_0
     add	r7, r5, r3
     movs	r0, #0
     mov	r8, r0
@@ -59,7 +59,7 @@ F_080DDDA0:
     lsl	r1, r0, #1
     add	r1, r1, r0
     lsl	r1, r1, #3
-    ldr	r3, =SysState + SysState_unk_588
+    ldr	r3, =LinkState + LinkState_unk_358
     ldr	r0, [r3, #0]
     add	r0, r0, r1
     mov	r1, r9
@@ -124,7 +124,7 @@ F_080DDDA0:
     cmp	r0, #1
     ble	.L_loop_2
 .L_skip:
-    ldr	r0, =SysState + SysState_unk_230
+    ldr	r0, =LinkState
     movs	r3, #208
     lsl	r3, r3, #2
     add	r2, r0, r3

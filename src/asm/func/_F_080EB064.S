@@ -55,7 +55,7 @@ F_080EB064:
     lsr	r2, r0, #2
     movs	r0, #5
     movs	r1, #15
-    bl	F_080AE0C0
+    bl	PulsePaletteColor
     ldrb	r3, [r4, #23]
     lsr	r1, r3, #4
     movs	r0, #15

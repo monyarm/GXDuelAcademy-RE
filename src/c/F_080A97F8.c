@@ -4,7 +4,7 @@
 
 extern const u8 keyboard_en[][26];
 
-void F_080A9CCC(void);
+void DrawEnteredName(void);
 void PlaySfx(u32);
 
 /* adds the letter under the cursor to the name; 0 when it has 8 already */
@@ -18,7 +18,7 @@ s32 F_080A97F8(void) {
 
         NAME_ENTRY_SCREEN->name[NAME_ENTRY_SCREEN->length++] = *letter;
     }
-    F_080A9CCC();
+    DrawEnteredName();
     PlaySfx(1);
     return 1;
 }

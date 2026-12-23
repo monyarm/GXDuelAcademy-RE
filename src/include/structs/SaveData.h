@@ -34,7 +34,7 @@ struct SaveCard
     u8 unk_1_6:2;
     u8 unk_2[2];
     u16 unk_4_0:1;
-    u8 unk_4_1:1; /* set with the first copy (F_080E58B8) */
+    u8 unk_4_1:1; /* set with the first copy (AddCopiesToTrunk) */
     u16 unk_4_2:1;
     u16 count:8; /* copies owned (GetCardCollectionCount) */
     u16 unk_4_11:5;
@@ -118,7 +118,7 @@ struct SaveData
     u16 unk_384C_14:2;
     u8 signature[8]; /* "YUGIOHGX" (WriteSaveSignature) */
     u16 head_checksum;
-    /* the cards of the saved decks (card numbers); main and fusion deck hold 99 together (F_080E5BA4) */
+    /* the cards of the saved decks (card numbers); main and fusion deck hold 99 together (AddCardToMainDeck) */
     u16 main_decks[8][99];
     u16 side_decks[8][99];
     u16 fusion_decks[8][99];

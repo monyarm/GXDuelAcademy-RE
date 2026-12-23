@@ -12,7 +12,7 @@ F_080D5458:
     lsr	r2, r0, #2
     movs	r0, #1
     movs	r1, #10
-    bl	F_080AE0C0
+    bl	PulsePaletteColor
     bl	F_080D4788
     ldr	r0, =PackOpening
     ldr	r2, =0x000017A4

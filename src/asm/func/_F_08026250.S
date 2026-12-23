@@ -319,7 +319,7 @@ F_08026250:
     and	r0, r1
     cmp	r0, #5
     bne	.L_skip_15
-    bl	F_08005BFC
+    bl	IsPracticalExamPassed
     cmp	r0, #0
     beq	.L_skip_15
     ldr	r0, =Duelist

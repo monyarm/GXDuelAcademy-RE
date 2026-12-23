@@ -10,10 +10,10 @@ s32 F_0808707C(void) {
     v0 = (u32)(p0[6168] << 26) >> 27;
     switch (v0) {
         case 1:
-            F_080B2508(35, 0, 0, 0);
+            PushCardListCommand(35, 0, 0, 0);
             return 1;
         case 9:
-            F_080B2508(1, 0, 0, 0);
+            PushCardListCommand(1, 0, 0, 0);
             if ((1 & p0[6156]) != 0) {
                 PlaySfx(SOUND_ERROR);
             } else {
@@ -22,13 +22,13 @@ s32 F_0808707C(void) {
             return 1;
         case 2:
             v1 = 22;
-            F_080B2508(v1, 0, 0, 0);
+            PushCardListCommand(v1, 0, 0, 0);
             PlaySfx(SOUND_CANCEL);
             return 1;
         case 4:
-            F_080B2508(29, 0, 0, 0);
+            PushCardListCommand(29, 0, 0, 0);
             v1 = 19;
-            F_080B2508(v1, 0, 0, 0);
+            PushCardListCommand(v1, 0, 0, 0);
             PlaySfx(SOUND_CANCEL);
             return 1;
         default:

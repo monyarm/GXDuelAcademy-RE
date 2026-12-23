@@ -54,7 +54,7 @@ F_080BB140:
     cmp	r5, #0
     bne	.L_skip_4
     add	r0, r1, #0
-    bl	F_080BB070
+    bl	AddCopyToCardList
     b	.L_skip_3
     .ltorg
 .L_skip_4:

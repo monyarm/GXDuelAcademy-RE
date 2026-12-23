@@ -12,12 +12,13 @@ struct Duelist
     s32 unk_4;
     s32 unk_8; /* _F_08005BFC: opponent unk_8 - unk_C and unk_C compared with 7999 */
     s32 unk_C;
-    u8 unk_10[4];
-    u32 unk_14_0:14;
+    u8 unk_10[2];
+    u16 unk_12;
+    u32 unk_14_0:7;
+    u32 unk_14_7:7;
     u32 unk_14_14:7;
     u32 power_bond_uses:7; /* counted up to 127 by EffectPowerBond */
-    u32 unk_14_28:4;
-    u16 unk_18_0:3;
+    u32 unk_14_28:7 __attribute__((packed));
     u16 unk_18_3:7; /* counter <= 127 (_F_0806CE2C) */
     u16 unk_18_10:6;
     u8 unk_1A_0:1;

@@ -38,7 +38,7 @@ F_0809E780:
     movs	r1, #0
     bl	F_0809C9FC
 .L_skip:
-    bl	F_0809CD50
+    bl	DrawLocationBanner
     bl	F_0809CBF4
     bl	DrawPeriodIcon
     movs	r0, #30

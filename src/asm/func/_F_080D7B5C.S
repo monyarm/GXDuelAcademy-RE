@@ -21,7 +21,7 @@ F_080D7B5C:
     lsl	r0, r1, #25
     lsr	r0, r0, #26
     movs	r1, #1
-    bl	F_080D84D0
+    bl	NextOpenPack
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     ldrb	r2, [r5, #0]
@@ -45,7 +45,7 @@ F_080D7B5C:
     lsl	r0, r5, #25
     lsr	r0, r0, #26
     movs	r1, #0
-    bl	F_080D84D0
+    bl	NextOpenPack
     lsl	r0, r0, #16
     lsr	r3, r0, #16
     ldrb	r4, [r4, #0]

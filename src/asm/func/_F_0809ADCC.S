@@ -9,7 +9,7 @@ F_0809ADCC:
     movs	r0, #0
     mov	r8, r0
     mov	sl, r0
-    ldr	r1, =SysState + SysState_unk_230
+    ldr	r1, =LinkState
     ldr	r2, =0x0000042C
     add	r1, r1, r2
     movs	r0, #4
@@ -197,7 +197,7 @@ F_0809ADCC:
     ldrb	r0, [r3, #0]
     cmp	r0, #0
     bne	.L_return
-    ldr	r1, =SysState + SysState_unk_230
+    ldr	r1, =LinkState
     ldr	r0, =0x0000042C
     add	r1, r1, r0
     movs	r0, #4

@@ -3,7 +3,7 @@
 u32 F_0800F898(u16 card);
 
 /* the trunk holds up to 254 copies of a card */
-void F_080E58B8(u16 card, s32 count) {
+void AddCopiesToTrunk(u16 card, s32 count) {
     struct SaveData *save = &SaveData;
     s32 i = card - 1;
     u8 owned = save->cards[i].count;

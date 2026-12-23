@@ -2,14 +2,14 @@
 #include "structs/TextState.h"
 #include "game/text.h"
 
-const void *F_080BDC30(u32 pack);
+const void *GetPackName(u32 pack);
 
 /* the name of a pack */
 void F_080D77D0(u16 pack) {
     u16 *map;
     u16 tile;
     s32 row, column;
-    const void *name = F_080BDC30(pack);
+    const void *name = GetPackName(pack);
     s32 y = IS_JAPANESE_ROM() ? 2 : 3;
 
     TextState.large = 1;

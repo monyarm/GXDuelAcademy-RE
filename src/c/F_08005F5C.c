@@ -12,8 +12,8 @@ u16 F_08005F5C(void) {
             F_08022B6C();
             F_0807A0AC(SysState.duel);
             F_080061E8();
-            SysState.unk_1FE_15 = 0;
-            SysState.unk_1FE_0 = 0;
+            SysState.vblank_timer_on = 0;
+            SysState.vblank_timer = 0;
             SysState.duel_substep++;
             return 0;
         default:

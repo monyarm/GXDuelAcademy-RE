@@ -51,7 +51,7 @@ InitEffectDialogue:
     orr	r0, r2
     str	r0, [r4, #8]
     movs	r0, #0
-    bl	F_08086008
+    bl	SortCardList
     ldr	r0, =CardListData
     movs	r2, #10
     ldr	r1, =CardListHalf_unk_70A8

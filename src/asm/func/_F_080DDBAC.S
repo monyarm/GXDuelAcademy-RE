@@ -21,7 +21,7 @@ F_080DDBAC:
     strh	r0, [r3, #0]
     movs	r0, #0
     str	r0, [sp, #0]
-    ldr	r4, =SysState + SysState_unk_230
+    ldr	r4, =LinkState
     ldr	r2, =PLTT + 0x116
     mov	r0, sp
     add	r1, r4, #0

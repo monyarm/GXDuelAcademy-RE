@@ -18,7 +18,7 @@ void F_080D4CC8(u16 a0) {
     if (a0 >= PACK_COUNT) {
         v1 = str_all_packs;
     } else {
-        v1 = F_080BDC30(a0);
+        v1 = GetPackName(a0);
         if (a0 != PACK_DOROTHYS_GIFT) v0 = 1;
     }
     p0 = (u8 *)&TextState;

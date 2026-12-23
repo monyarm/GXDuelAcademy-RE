@@ -1,0 +1,18 @@
+#ifndef ROOM_DIALOG_H
+#define ROOM_DIALOG_H
+
+/* the dialogue window of the room; fields unk_<offset> until named */
+struct RoomDialog
+{
+    s16 unk_0;
+    s16 unk_2;
+    s16 frames_left; /* of the 10 the window opens or closes in */
+    u8 unk_6[0x19E];
+    u8 open:1;
+    u8 unk_1A4_1:7;
+    u8 unk_1A5[3];
+}; /* size 0x1A8 */
+
+extern struct RoomDialog RoomDialog;
+
+#endif

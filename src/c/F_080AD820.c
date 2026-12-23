@@ -8,5 +8,5 @@ void F_080AD820(void) {
     F_080E1C9C(&VRAM, CardListScreen.bg_maps[0], 0x800);
     F_080E1C9C((u8 *)&VRAM + 0x800, CardListScreen.bg_maps[1], 0x800);
     F_080E1C9C((u8 *)&VRAM + 0x1000, CardListScreen.bg_maps[2], 0x800);
-    SysState.unk_1E4 = 0;
+    SysState.vblank_callback = NULL;
 }

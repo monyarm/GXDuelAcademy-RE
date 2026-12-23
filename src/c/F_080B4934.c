@@ -2,7 +2,7 @@
 #include "audio_ids.h"
 #include "game/gfx.h"
 #include "structs/CardListScreen.h"
-void F_080B2508(u32, u32, u32, u32);
+void PushCardListCommand(u32, u32, u32, u32);
 
 s32 F_080B4934(void) {
     u32 state = CardListScreen.unk_1818_1;
@@ -12,7 +12,7 @@ s32 F_080B4934(void) {
         CardListScreen.unk_180C_9 = 0;
         CardListScreen.unk_180C_18 = 0;
         CardListScreen.unk_180C_11 = 0;
-        F_080B2508(1, 0, 0, 0);
+        PushCardListCommand(1, 0, 0, 0);
         if (CardListScreen.unk_180C_0) PlaySfx(3);
         else PlaySfx(2);
         return 1;

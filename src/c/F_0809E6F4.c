@@ -20,7 +20,7 @@ s32 F_0809E6F4(void) {
     F_0809C030();
     F_080A1814();
     F_080A80C0();
-    SysState.unk_1E4 = 0;
+    SysState.vblank_callback = NULL;
     if (RoomState.next_screen != NULL) {
         StartScreen(RoomState.next_screen);
         return 0;

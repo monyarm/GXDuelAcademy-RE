@@ -34,12 +34,12 @@ F_08087258:
     movs	r0, #3
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     movs	r0, #29
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     movs	r0, #1
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

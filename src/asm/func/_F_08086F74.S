@@ -65,7 +65,7 @@ F_08086F74:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     ldr	r0, =CardListScreen
     movs	r1, #193
     lsl	r1, r1, #5
@@ -76,7 +76,7 @@ F_08086F74:
     movs	r0, #21
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     movs	r0, #1
     b	.L_return
     .ltorg
@@ -85,7 +85,7 @@ F_08086F74:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     ldr	r0, =CardListScreen
     ldr	r2, =0x00001821
     add	r0, r0, r2
@@ -96,7 +96,7 @@ F_08086F74:
 .L_skip:
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     movs	r0, #1
     bl	PlaySfx
     movs	r0, #1

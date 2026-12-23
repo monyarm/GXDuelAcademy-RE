@@ -1,7 +1,7 @@
 #ifndef UNK_1DC_H
 #define UNK_1DC_H
 
-/* a sprite made by F_080A80D4 */
+/* a sprite made by AllocateSprite */
 struct ObjWindowPiece
 {
     s16 x;
@@ -16,13 +16,13 @@ struct ObjWindowPiece
     u16 unk_14;
     u8 unk_16[2];
 };
-struct ObjWindowPiece *F_080A80D4(s32 x, s32 y, u32);
+struct ObjWindowPiece *AllocateSprite(s32 x, s32 y, u32);
 
 /* what SysState.unk_1DC points at in the screens at 0x080A4000..0x080A8000 */
 struct Unk1DC
 {
     u8 unk_0[4];
-    void (*unk_4)(void); /* the SysState.unk_1E4 the screen replaced */
+    void (*unk_4)(void); /* the SysState.vblank_callback the screen replaced */
     u8 unk_8[4];
     u16 unk_C;
     u8 unk_E[4];

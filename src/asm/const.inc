@@ -6,6 +6,7 @@
 .equ TextState, 0x02006190       @ text drawing: font mode (bit 1 of +8), flags, current text
 .equ IrqHandlerTable, 0x03000000 @ IrqHandler calls the word for the raised interrupt (one per source, in its test order)
 .equ SysState, 0x03000040        @ global system state: input (KeyHandling), frame callbacks, shared flags
+.equ LinkState, 0x03000270       @ link cable: transfer buffers, packet, SIO flags (F_080DDxxx)
 .equ RoomState, 0x03001820       @ room (location) screen state
 .equ DuelState, 0x02019F00       @ running duel's engine state (effect flow, animation counters), 0x650 bytes
 .equ DuelFieldState, 0x02028160  @ duel field display: mat design (+8), layout (+3), sprite flags, 0x98 bytes
@@ -165,7 +166,6 @@
 .equ UnkRam_0203CE50, 0x0203CE50
 .equ UnkRam_0203F210, 0x0203F210
 .equ UnkRam_03000024, 0x03000024
-.equ UnkRam_03000270, 0x03000270
 .equ MixerCode, 0x030006C8    @ MixSound runs here
 .equ SongTracks, 0x03000D6C
 .equ UnkRam_03000E0C, 0x03000E0C

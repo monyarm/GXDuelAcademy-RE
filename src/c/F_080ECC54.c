@@ -19,8 +19,8 @@ void F_080ECC54(void) {
     struct MapLocationPicture *picture = &MapLocationPicture;
     u32 i;
 
-    picture->sprites[0] = F_080A80D4(256, 48, 264);
-    picture->sprites[1] = F_080A80D4(320, 48, 396);
+    picture->sprites[0] = AllocateSprite(256, 48, 264);
+    picture->sprites[1] = AllocateSprite(320, 48, 396);
     picture->sprites[0]->tile = table_17D7178[15];
     picture->sprites[1]->tile = table_17D7178[14];
     for (i = 0; i <= 1; i++) {

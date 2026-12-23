@@ -19,7 +19,7 @@ F_080EC3F4:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #0
-    bl	F_080A80D4
+    bl	AllocateSprite
     ldr	r3, =MapAreaName
     add	r4, r4, r3
     str	r0, [r4, #0]

@@ -55,7 +55,7 @@ F_080B48A0:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     movs	r0, #1
     b	.L_return
     .ltorg

@@ -1,0 +1,18 @@
+#include "global.h"
+#include "game/duel.h"
+#include "structs/DuelField.h"
+void QueueActionParams(u32 action, u32 a, u32 b);
+void TriggerCardEffectEvent(s32 player, s32 event, s32 location);
+void F_0801AB34(s32 player, s32 location);
+void F_08019BDC(s32 player, s32 location, s32 face_down, u16 d);
+
+void F_0801A2BC(s32 player, s32 location, u16 d) {
+    s32 face_down;
+
+    QueueActionParams(PLAYER_ACTION(player, 58), (u16)location, 0);
+    if (!LOCATION_CARD(location).face_up) F_0801AB34(player, location);
+    else TriggerCardEffectEvent(DUEL_FIELD->select.turn_player, 9, location);
+    face_down = 0;
+    if (!LOCATION_CARD(location).face_up) face_down = 1;
+    F_08019BDC(player, location, face_down, d);
+}

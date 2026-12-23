@@ -3,7 +3,7 @@
 
 #include "structs/DuelState.h"
 
-/* Opens the card list on the cards registered with RemoveCardFromEffectRegister; the player picks
+/* Opens the card list on the cards registered with AddLocationToCardList; the player picks
    `count` of them into DuelState.chosen. */
 static inline void OpenEffectCardList(u32 count, u32 kind) {
     InitEffectDialogue(0, count, DuelState.chosen, kind);

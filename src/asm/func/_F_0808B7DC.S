@@ -93,7 +93,7 @@ F_0808B7DC:
     str	r7, [sp, #0]
     add	r2, r4, #0
     movs	r3, #1
-    bl	F_080DC76C
+    bl	CopyScreenMap
     ldr	r1, =bg_menu_b_map_0
     cmp	r6, #0
     beq	.L_skip
@@ -103,7 +103,7 @@ F_0808B7DC:
     ldr	r0, =VRAM + 0x800
     add	r2, r4, #0
     movs	r3, #1
-    bl	F_080DC76C
+    bl	CopyScreenMap
     movs	r0, #130
     lsl	r0, r0, #2
     add	r0, r8

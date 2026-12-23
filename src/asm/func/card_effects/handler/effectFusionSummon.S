@@ -253,7 +253,7 @@ EffectFusionSummon:
 .L_loop_2:
     add	r0, r5, r4
     ldrb	r0, [r0, #0]
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r5, #1
     ldrb	r0, [r6, #0]
     cmp	r5, r0

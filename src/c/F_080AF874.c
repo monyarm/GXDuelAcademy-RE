@@ -20,5 +20,5 @@ void F_080AF874(void) {
         map[i + 16 * 32 + 6] = i + 194;
         map[i + 17 * 32 + 6] = i + 258;
     }
-    if (SysState.unk_1E4 == 0) SysState.unk_1E4 = (u32)F_080AD820;
+    if (SysState.vblank_callback == NULL) SysState.vblank_callback = F_080AD820;
 }

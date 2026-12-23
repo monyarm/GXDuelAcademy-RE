@@ -45,7 +45,7 @@ F_080871A8:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     movs	r0, #1
     ldrb	r4, [r4, #0]
     and	r0, r4
@@ -67,7 +67,7 @@ F_080871A8:
     movs	r0, #18
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
 .L_skip_5:
     movs	r0, #1
     b	.L_return

@@ -17,7 +17,7 @@ s32 F_080EA36C(void) {
         switch (TimedDuelScreen.puzzle_step) {
             case 0:
                 if (F_080EA540()) {
-                    TimedDuelScreen.unk_17_0 = 0;
+                    TimedDuelScreen.chosen_entry = 0;
                     TimedDuelScreen.puzzle_step = 1;
                     F_080EAFB0(1);
                 } else {

@@ -35,7 +35,7 @@ F_080B47AC:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
 .L_loop:
     movs	r0, #1
     b	.L_skip_4
@@ -44,7 +44,7 @@ F_080B47AC:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     ldr	r1, =CardListScreen
     ldr	r0, =CardListScreen_unk_180C_0
     add	r1, r1, r0
@@ -70,7 +70,7 @@ F_080B47AC:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     movs	r0, #19
     movs	r1, #0
     b	.L_skip_2
@@ -79,7 +79,7 @@ F_080B47AC:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     movs	r0, #19
     movs	r1, #0
     b	.L_skip_2
@@ -94,7 +94,7 @@ F_080B47AC:
 .L_skip_2:
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     movs	r0, #2
     bl	PlaySfx
     b	.L_loop

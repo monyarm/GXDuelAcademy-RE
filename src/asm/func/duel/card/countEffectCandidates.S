@@ -1211,7 +1211,7 @@ CountEffectCandidates:
     cmp	r1, r0
     beq	.L_F_0805B7D8_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805B7D8_skip_2:
     add	r6, #1
     mov	r3, r9
@@ -1275,7 +1275,7 @@ CountEffectCandidates:
     cmp	r0, #21
     bne	.L_F_0805B8CC_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805B8CC_skip_2:
     add	r6, #1
     ldr	r0, [r4, #28]
@@ -1354,7 +1354,7 @@ CountEffectCandidates:
     blt	.L_F_0805B954_skip_4
 .L_F_0805B954_skip_2:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805B954_skip_4:
     add	r6, #1
     ldrb	r3, [r4, #27]
@@ -1430,7 +1430,7 @@ CountEffectCandidates:
     blt	.L_F_0805B954_skip_9
 .L_F_0805B954_skip_7:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805B954_skip_9:
     add	r6, #1
     ldrh	r3, [r7, #28]
@@ -1492,7 +1492,7 @@ CountEffectCandidates:
     cmp	r1, r0
     bne	.L_F_0805BAA8_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805BAA8_skip_2:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -1551,7 +1551,7 @@ CountEffectCandidates:
     cmp	r1, r0
     bne	.L_F_0805BAA8_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805BAA8_skip_4:
     add	r6, #1
     ldrh	r1, [r5, #28]
@@ -1615,7 +1615,7 @@ CountEffectCandidates:
     bne	.L_F_0805BBA8_skip_3
 .L_F_0805BBA8_skip_2:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805BBA8_skip_3:
     add	r6, #1
     ldr	r0, [r7, #28]
@@ -1833,7 +1833,7 @@ CountEffectCandidates:
     cmp	r1, r0
     bne	.L_F_0805BD84_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805BD84_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -1895,7 +1895,7 @@ CountEffectCandidates:
     cmp	r0, #22
     bne	.L_F_0805BE08_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805BE08_skip_2:
     add	r6, #1
     ldr	r0, [r4, #28]
@@ -1967,7 +1967,7 @@ CountEffectCandidates:
     beq	.L_F_0805BE90_skip_2
 .L_F_0805BE90_skip_3:
     add	r0, r3, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805BE90_skip_2:
     add	r6, #1
     ldr	r0, [r7, #28]
@@ -2063,7 +2063,7 @@ CountEffectCandidates:
     cmp	r1, r0
     beq	.L_F_0805BF28_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805BF28_skip_2:
     add	r6, #1
     mov	r1, r9
@@ -2159,7 +2159,7 @@ CountEffectCandidates:
     beq	.L_F_0805C008_skip_2
 .L_F_0805C008_skip_4:
     add	r0, r5, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805C008_skip_2:
     add	r6, #1
     ldrb	r3, [r7, #27]
@@ -2229,7 +2229,7 @@ CountEffectCandidates:
     cmp	r0, #1
     bne	.L_F_0805C0E0_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805C0E0_skip_2:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -2371,7 +2371,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_0805C204_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805C204_skip_2:
     add	r5, #1
     ldr	r3, [sp, #136]
@@ -2442,7 +2442,7 @@ CountEffectCandidates:
     cmp	r0, #20
     bhi	.L_F_0805C2A4_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805C2A4_skip_2:
     add	r6, #1
     ldr	r0, [r4, #28]
@@ -2477,7 +2477,7 @@ CountEffectCandidates:
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r6, #1
     ldr	r0, [r4, #28]
     lsl	r0, r0, #12
@@ -2509,7 +2509,7 @@ CountEffectCandidates:
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r6, #1
     ldr	r0, [r4, #28]
     lsl	r0, r0, #12
@@ -2571,7 +2571,7 @@ CountEffectCandidates:
     bne	.L_F_0805C3BC_skip_3
 .L_F_0805C3BC_skip_2:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805C3BC_skip_3:
     add	r6, #1
     ldrh	r3, [r7, #28]
@@ -2635,7 +2635,7 @@ CountEffectCandidates:
     cmp	r3, #0
     beq	.L_F_0805C448_skip_4
     add	r0, r1, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805C448_skip_4:
     add	r6, r7, #0
     ldr	r1, =Duelist
@@ -2705,7 +2705,7 @@ CountEffectCandidates:
     cmp	r0, #22
     bne	.L_F_0805C4D8_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805C4D8_skip_2:
     add	r6, #1
     ldr	r0, [r4, #28]
@@ -2923,7 +2923,7 @@ CountEffectCandidates:
     cmp	r7, #0
     beq	.L_F_0805C564_skip_3
     mov	r0, sl
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805C564_skip_3:
     add	r6, #1
     ldr	r3, =Duelist
@@ -3032,7 +3032,7 @@ CountEffectCandidates:
     cmp	r1, r0
     beq	.L_F_0805C758_skip_2
     add	r0, r5, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805C758_skip_2:
     add	r6, #1
     mov	r4, sl
@@ -3100,7 +3100,7 @@ CountEffectCandidates:
     cmp	r0, #3
     bne	.L_F_0805C844_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805C844_skip_2:
     add	r6, #1
     ldrh	r3, [r7, #28]
@@ -3159,7 +3159,7 @@ CountEffectCandidates:
     cmp	r0, r4
     bne	.L_F_0805C8D4_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805C8D4_skip_2:
     add	r6, #1
     ldrh	r1, [r5, #28]
@@ -3226,7 +3226,7 @@ CountEffectCandidates:
     cmp	r0, #6
     bne	.L_F_0805C954_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805C954_skip_2:
     add	r6, #1
     ldrh	r3, [r7, #28]
@@ -3294,7 +3294,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_0805C9E4_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805C9E4_skip_2:
     add	r6, #1
     mov	r3, r9
@@ -3365,7 +3365,7 @@ CountEffectCandidates:
     cmp	r4, sl
     beq	.L_F_0805CA7C_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805CA7C_skip_2:
     add	r6, #1
     mov	r1, r9
@@ -3441,7 +3441,7 @@ CountEffectCandidates:
     cmp	r0, #0
     bne	.L_F_0805CB14_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805CB14_skip_2:
     add	r6, #1
     mov	r4, r9
@@ -3515,7 +3515,7 @@ CountEffectCandidates:
     blt	.L_F_0805CBBC_skip_4
 .L_F_0805CBBC_skip_2:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805CBBC_skip_4:
     add	r6, #1
     ldrh	r3, [r7, #28]
@@ -3578,7 +3578,7 @@ CountEffectCandidates:
     cmp	r0, #22
     bne	.L_F_0805CC60_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805CC60_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -3648,7 +3648,7 @@ CountEffectCandidates:
     cmp	r0, #4
     bhi	.L_F_0805CCE8_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805CCE8_skip_2:
     add	r6, #1
     ldrh	r3, [r7, #28]
@@ -3717,7 +3717,7 @@ CountEffectCandidates:
     cmp	r0, #2
     beq	.L_F_0805CD7C_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805CD7C_skip_2:
     add	r6, #1
     ldr	r0, [r7, #28]
@@ -3780,7 +3780,7 @@ CountEffectCandidates:
     bne	.L_F_0805CE10_skip_3
 .L_F_0805CE10_skip_2:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805CE10_skip_3:
     add	r6, #1
     ldrh	r3, [r7, #28]
@@ -3840,7 +3840,7 @@ CountEffectCandidates:
     cmp	r1, r0
     bne	.L_F_0805CEA0_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805CEA0_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -3903,7 +3903,7 @@ CountEffectCandidates:
     bne	.L_F_0805CF24_skip_3
 .L_F_0805CF24_skip_2:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805CF24_skip_3:
     add	r6, #1
     ldr	r0, [r7, #28]
@@ -3947,7 +3947,7 @@ CountEffectCandidates:
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r6, #1
     ldrb	r3, [r4, #27]
     lsr	r1, r3, #7
@@ -4046,7 +4046,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_0805D014_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D014_skip_2:
     add	r6, #1
     ldrb	r3, [r5, #27]
@@ -4123,7 +4123,7 @@ CountEffectCandidates:
     cmp	r0, #0
     bne	.L_F_0805D0F0_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D0F0_skip_2:
     add	r6, #1
     mov	r3, r9
@@ -4202,7 +4202,7 @@ CountEffectCandidates:
     cmp	r0, r4
     beq	.L_F_0805D190_skip_2
     add	r0, r5, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D190_skip_2:
     add	r6, #1
     mov	r5, sl
@@ -4272,7 +4272,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_0805D240_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D240_skip_2:
     add	r6, #1
     mov	r3, r9
@@ -4338,7 +4338,7 @@ CountEffectCandidates:
     cmp	r0, #20
     bhi	.L_F_0805D2D8_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D2D8_skip_2:
     add	r6, #1
     ldr	r0, [r4, #28]
@@ -4402,7 +4402,7 @@ CountEffectCandidates:
     cmp	r0, #20
     bhi	.L_F_0805D364_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D364_skip_2:
     add	r6, #1
     ldr	r0, [r4, #28]
@@ -4465,7 +4465,7 @@ CountEffectCandidates:
     cmp	r0, #3
     bne	.L_F_0805D3F0_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D3F0_skip_2:
     add	r6, #1
     ldr	r0, [r4, #28]
@@ -4533,7 +4533,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_0805D478_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D478_skip_2:
     add	r6, #1
     mov	r2, r9
@@ -4575,7 +4575,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_0805D50C_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D50C_skip_2:
     add	r6, #1
     ldr	r0, [r5, #28]
@@ -4638,7 +4638,7 @@ CountEffectCandidates:
     cmp	r0, #20
     bhi	.L_F_0805D568_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D568_skip_2:
     add	r6, #1
     ldr	r0, [r4, #28]
@@ -4694,7 +4694,7 @@ CountEffectCandidates:
     cmp	r0, sl
     bne	.L_F_0805D5F0_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D5F0_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -4753,7 +4753,7 @@ CountEffectCandidates:
     cmp	r0, sl
     bne	.L_F_0805D5F0_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D5F0_skip_4:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -4855,7 +4855,7 @@ CountEffectCandidates:
     beq	.L_F_0805D6E8_skip_2
 .L_F_0805D6E8_skip_4:
     add	r0, r5, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D6E8_skip_2:
     add	r6, #1
     ldrb	r3, [r7, #27]
@@ -4945,7 +4945,7 @@ CountEffectCandidates:
     beq	.L_F_0805D6E8_skip_6
 .L_F_0805D6E8_skip_8:
     add	r0, r5, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D6E8_skip_6:
     add	r6, #1
     mov	r5, sl
@@ -5102,7 +5102,7 @@ CountEffectCandidates:
     cmp	r0, #20
     bhi	.L_F_0805D950_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D950_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -5172,7 +5172,7 @@ CountEffectCandidates:
     cmp	r0, #20
     bhi	.L_F_0805D9D8_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805D9D8_skip_2:
     add	r6, #1
     ldrb	r0, [r7, #31]
@@ -5236,7 +5236,7 @@ CountEffectCandidates:
     cmp	r0, r4
     bne	.L_F_0805DA78_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805DA78_skip_2:
     add	r6, #1
     ldrh	r1, [r5, #28]
@@ -5274,7 +5274,7 @@ CountEffectCandidates:
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r6, #1
     ldr	r0, [r4, #28]
     lsl	r0, r0, #12
@@ -5310,7 +5310,7 @@ CountEffectCandidates:
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r6, #1
     ldr	r0, [r4, #28]
     lsl	r0, r0, #12
@@ -5391,7 +5391,7 @@ CountEffectCandidates:
     cmp	r0, #5
     bls	.L_F_0805DB9C_skip_2
     add	r0, r5, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     b	.L_F_0805DB9C_skip_2
 .L_F_0805DB9C_pool:
     .word Duelist
@@ -5410,7 +5410,7 @@ CountEffectCandidates:
     cmp	r0, sl
     bne	.L_F_0805DB9C_skip_2
     add	r0, r7, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805DB9C_skip_2:
     add	r6, #1
     ldr	r4, [sp, #140]
@@ -5448,7 +5448,7 @@ CountEffectCandidates:
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r6, #1
     ldr	r0, [r4, #28]
     lsl	r0, r0, #12
@@ -5509,7 +5509,7 @@ CountEffectCandidates:
     cmp	r0, #22
     bne	.L_F_0805DCB4_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805DCB4_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -5604,7 +5604,7 @@ CountEffectCandidates:
     blt	.L_F_0805DD3C_skip_4
 .L_F_0805DD3C_skip_2:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805DD3C_skip_4:
     add	r6, #1
     ldrh	r3, [r7, #28]
@@ -5688,7 +5688,7 @@ CountEffectCandidates:
     cmp	r0, #0
     bne	.L_F_0805DE10_skip_2
     add	r0, r5, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805DE10_skip_2:
     add	r6, #1
     ldrb	r4, [r7, #27]
@@ -5765,7 +5765,7 @@ CountEffectCandidates:
     cmp	r1, r0
     bgt	.L_F_0805DEC8_skip_2
     add	r0, r3, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805DEC8_skip_2:
     add	r6, #1
     ldrh	r3, [r7, #28]
@@ -5832,7 +5832,7 @@ CountEffectCandidates:
     cmp	r0, #2
     bne	.L_F_0805DF70_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805DF70_skip_2:
     add	r6, #1
     ldrh	r3, [r7, #28]
@@ -6066,7 +6066,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_0805E17C_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805E17C_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -6127,7 +6127,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_0805E1FC_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805E1FC_skip_2:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -6192,7 +6192,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_0805E28C_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805E28C_skip_2:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -6250,7 +6250,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_0805E31C_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805E31C_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -6308,7 +6308,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_0805E31C_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805E31C_skip_4:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -6385,7 +6385,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_0805E414_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805E414_skip_2:
     add	r6, #1
     ldr	r0, [r7, #28]
@@ -6467,7 +6467,7 @@ CountEffectCandidates:
     cmp	r4, r0
     bne	.L_F_0805E4B0_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     b	.L_F_0805E4B0_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -6476,7 +6476,7 @@ CountEffectCandidates:
     cmp	r4, r0
     bne	.L_F_0805E4B0_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805E4B0_skip_2:
     add	r6, #1
     ldrb	r2, [r5, #27]
@@ -6555,7 +6555,7 @@ CountEffectCandidates:
     cmp	r4, r0
     bne	.L_F_0805E4B0_skip_8
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     b	.L_F_0805E4B0_skip_8
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -6564,7 +6564,7 @@ CountEffectCandidates:
     cmp	r4, r0
     bne	.L_F_0805E4B0_skip_8
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805E4B0_skip_8:
     add	r6, #1
     mov	r1, r9
@@ -6641,7 +6641,7 @@ CountEffectCandidates:
     cmp	r4, r0
     bne	.L_F_0805E4B0_skip_14
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     b	.L_F_0805E4B0_skip_14
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -6650,7 +6650,7 @@ CountEffectCandidates:
     cmp	r4, r0
     bne	.L_F_0805E4B0_skip_14
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805E4B0_skip_14:
     add	r6, #1
     mov	r3, r9
@@ -6721,7 +6721,7 @@ CountEffectCandidates:
     cmp	r0, #0
     bne	.L_F_0805E700_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805E700_skip_2:
     add	r6, #1
     mov	r3, r9
@@ -6884,7 +6884,7 @@ CountEffectCandidates:
     cmp	r0, r9
     bne	.L_F_0805E878_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805E878_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -6940,7 +6940,7 @@ CountEffectCandidates:
     cmp	r0, r9
     bne	.L_F_0805E878_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805E878_skip_4:
     add	r6, #1
     ldr	r0, [r5, #28]
@@ -7012,7 +7012,7 @@ CountEffectCandidates:
     bne	.L_F_0805E968_skip_4
 .L_F_0805E968_skip_2:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805E968_skip_4:
     add	r6, #1
     ldr	r0, [r7, #28]
@@ -7069,7 +7069,7 @@ CountEffectCandidates:
     cmp	r0, r9
     bne	.L_F_0805EA08_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805EA08_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -7130,7 +7130,7 @@ CountEffectCandidates:
     cmp	r0, r9
     bne	.L_F_0805EA08_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805EA08_skip_4:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -7197,7 +7197,7 @@ CountEffectCandidates:
     cmp	r0, r9
     bne	.L_F_0805EB0C_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805EB0C_skip_2:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -7255,7 +7255,7 @@ CountEffectCandidates:
     cmp	r0, r9
     bne	.L_F_0805EB0C_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805EB0C_skip_4:
     add	r6, #1
     ldr	r0, [r5, #28]
@@ -7311,7 +7311,7 @@ CountEffectCandidates:
     cmp	r0, r9
     bne	.L_F_0805EB0C_skip_6
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805EB0C_skip_6:
     add	r6, #1
     ldrh	r1, [r5, #28]
@@ -7374,7 +7374,7 @@ CountEffectCandidates:
     bne	.L_F_0805EC7C_skip_3
 .L_F_0805EC7C_skip_2:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805EC7C_skip_3:
     add	r6, #1
     ldrh	r3, [r7, #28]
@@ -7439,7 +7439,7 @@ CountEffectCandidates:
     bne	.L_F_0805EC7C_skip_6
 .L_F_0805EC7C_skip_5:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805EC7C_skip_6:
     add	r6, #1
     ldrb	r3, [r4, #27]
@@ -7507,7 +7507,7 @@ CountEffectCandidates:
     cmp	r0, #3
     bne	.L_F_0805ED90_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805ED90_skip_2:
     add	r6, #1
     ldrh	r3, [r7, #28]
@@ -7578,7 +7578,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_0805EE1C_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805EE1C_skip_2:
     add	r6, #1
     mov	r3, r9
@@ -7644,7 +7644,7 @@ CountEffectCandidates:
     cmp	r0, #20
     bhi	.L_F_0805EEB8_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805EEB8_skip_2:
     add	r5, #1
     ldr	r0, [r4, #28]
@@ -7706,7 +7706,7 @@ CountEffectCandidates:
     cmp	r0, #21
     blt	.L_F_0805EF48_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805EF48_skip_2:
     add	r6, #1
     ldr	r0, [r7, #28]
@@ -7755,7 +7755,7 @@ CountEffectCandidates:
     ldrb	r1, [r1, #0]
     cmp	r0, r1
     beq	.L_F_0805EFC0_skip_2
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805EFC0_skip_2:
     add	r6, #1
     ldrb	r2, [r5, #31]
@@ -7834,7 +7834,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_0805F034_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F034_skip_2:
     add	r6, #1
     mov	r3, sl
@@ -7932,7 +7932,7 @@ CountEffectCandidates:
     beq	.L_F_0805F0E4_skip_2
 .L_F_0805F0E4_skip_4:
     add	r0, r5, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F0E4_skip_2:
     add	r6, #1
     ldrb	r4, [r7, #27]
@@ -8028,7 +8028,7 @@ CountEffectCandidates:
     cmp	r4, #0
     beq	.L_F_0805F1B0_skip_4
     add	r0, r3, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F1B0_skip_4:
     add	r6, #1
     mov	r3, sl
@@ -8091,7 +8091,7 @@ CountEffectCandidates:
     cmp	r0, r9
     bne	.L_F_0805F270_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F270_skip_2:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -8149,7 +8149,7 @@ CountEffectCandidates:
     cmp	r0, r9
     bne	.L_F_0805F270_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F270_skip_4:
     add	r6, #1
     ldr	r0, [r5, #28]
@@ -8205,7 +8205,7 @@ CountEffectCandidates:
     cmp	r0, r9
     bne	.L_F_0805F270_skip_6
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F270_skip_6:
     add	r6, #1
     ldrh	r1, [r5, #28]
@@ -8279,7 +8279,7 @@ CountEffectCandidates:
     cmp	r0, #20
     bhi	.L_F_0805F3E0_skip_2
     add	r0, r3, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F3E0_skip_2:
     add	r6, #1
     ldr	r0, [r7, #28]
@@ -8345,7 +8345,7 @@ CountEffectCandidates:
     cmp	r0, #9
     bne	.L_F_0805F480_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F480_skip_2:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -8374,7 +8374,7 @@ CountEffectCandidates:
     ldrb	r0, [r4, #0]
     cmp	r0, #255
     beq	.L_F_0805F518_skip
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F518_skip:
     add	r4, #1
     add	r6, #1
@@ -8409,7 +8409,7 @@ CountEffectCandidates:
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r6, #1
     ldrb	r3, [r4, #27]
     lsr	r1, r3, #7
@@ -8494,7 +8494,7 @@ CountEffectCandidates:
     bne	.L_F_0805F5A0_skip_2
 .L_F_0805F5A0_skip_3:
     add	r0, r7, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F5A0_skip_2:
     add	r6, #1
     mov	r7, r9
@@ -8579,7 +8579,7 @@ CountEffectCandidates:
     bne	.L_F_0805F5A0_skip_5
 .L_F_0805F5A0_skip_6:
     add	r0, r7, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F5A0_skip_5:
     add	r6, #1
     ldr	r2, [sp, #148]
@@ -8656,7 +8656,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_0805F6F8_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F6F8_skip_2:
     add	r6, #1
     mov	r3, sl
@@ -8730,7 +8730,7 @@ CountEffectCandidates:
     cmp	r1, #0
     bne	.L_F_0805F7A0_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F7A0_skip_2:
     add	r6, #1
     ldr	r0, [r7, #28]
@@ -8791,7 +8791,7 @@ CountEffectCandidates:
     cmp	r0, #21
     bne	.L_F_0805F83C_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F83C_skip_2:
     add	r6, #1
     ldr	r0, [r4, #28]
@@ -8859,7 +8859,7 @@ CountEffectCandidates:
     cmp	r0, #4
     bne	.L_F_0805F8C0_skip_2
     add	r0, r3, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F8C0_skip_2:
     add	r6, #1
     mov	r3, r9
@@ -8942,7 +8942,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_0805F954_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805F954_skip_2:
     add	r6, #1
     mov	r4, sl
@@ -8997,7 +8997,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_0805FA04_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805FA04_skip_2:
     add	r6, #1
     ldr	r0, [r7, #28]
@@ -9052,7 +9052,7 @@ CountEffectCandidates:
     cmp	r0, sl
     bne	.L_F_0805FA78_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805FA78_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -9111,7 +9111,7 @@ CountEffectCandidates:
     cmp	r0, sl
     bne	.L_F_0805FA78_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805FA78_skip_4:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -9182,7 +9182,7 @@ CountEffectCandidates:
     cmp	r1, #0
     bne	.L_F_0805FB70_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805FB70_skip_2:
     add	r6, #1
     ldr	r0, [r7, #28]
@@ -9235,7 +9235,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_0805FC00_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805FC00_skip_2:
     add	r6, #1
     ldr	r4, =Duelist
@@ -9295,7 +9295,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_0805FC00_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805FC00_skip_4:
     add	r6, #1
     ldr	r4, =Duelist
@@ -9366,7 +9366,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_0805FD00_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805FD00_skip_2:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -9426,7 +9426,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_0805FD00_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805FD00_skip_4:
     add	r6, #1
     ldrh	r1, [r5, #28]
@@ -9489,7 +9489,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_0805FE04_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805FE04_skip_2:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -9549,7 +9549,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_0805FE04_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805FE04_skip_4:
     add	r6, #1
     ldrh	r1, [r5, #28]
@@ -9663,7 +9663,7 @@ CountEffectCandidates:
     cmp	r1, r0
     beq	.L_F_0805FF08_skip_2
     add	r0, r5, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0805FF08_skip_2:
     add	r6, #1
     mov	r2, sl
@@ -9778,7 +9778,7 @@ CountEffectCandidates:
     cmp	r1, r0
     beq	.L_F_0806000C_skip_2
     add	r0, r5, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0806000C_skip_2:
     add	r6, #1
     mov	r2, sl
@@ -9882,7 +9882,7 @@ CountEffectCandidates:
     bne	.L_F_08060110_skip_5
 .L_F_08060110_skip_2:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060110_skip_5:
     add	r6, #1
     ldr	r0, [r7, #28]
@@ -9937,7 +9937,7 @@ CountEffectCandidates:
     cmp	r0, sl
     bne	.L_F_080601E8_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_080601E8_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -10012,7 +10012,7 @@ CountEffectCandidates:
     cmp	r0, #2
     beq	.L_F_08060260_skip_2
     add	r0, r3, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060260_skip_2:
     add	r6, #1
     mov	r3, r9
@@ -10073,7 +10073,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_08060300_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060300_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -10108,7 +10108,7 @@ CountEffectCandidates:
     add	r1, r7, r2
     add	r0, r0, r1
     ldrb	r0, [r0, #0]
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r6, #1
     ldr	r0, [r4, #28]
     lsl	r0, r0, #12
@@ -10162,7 +10162,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_080603D4_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_080603D4_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -10220,7 +10220,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_080603D4_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_080603D4_skip_4:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -10286,7 +10286,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_080604CC_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_080604CC_skip_2:
     add	r6, #1
     mov	r4, r9
@@ -10349,7 +10349,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_08060554_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060554_skip_2:
     add	r6, #1
     mov	r3, r9
@@ -10404,7 +10404,7 @@ CountEffectCandidates:
     cmp	r0, #6
     bne	.L_F_080605DC_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_080605DC_skip_2:
     add	r6, #1
     ldr	r0, [r5, #28]
@@ -10466,7 +10466,7 @@ CountEffectCandidates:
     bne	.L_F_0806064C_skip_2
 .L_F_0806064C_skip_3:
     add	r0, r3, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0806064C_skip_2:
     add	r6, #1
     ldr	r5, =Duelist
@@ -10536,7 +10536,7 @@ CountEffectCandidates:
     bne	.L_F_080606E4_skip_3
 .L_F_080606E4_skip_2:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_080606E4_skip_3:
     add	r6, #1
     ldr	r0, [r7, #28]
@@ -10635,7 +10635,7 @@ CountEffectCandidates:
     cmp	r0, #4
     bhi	.L_F_08060770_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060770_skip_4:
     add	r6, #1
     ldrb	r3, [r4, #27]
@@ -10732,7 +10732,7 @@ CountEffectCandidates:
     cmp	r0, #4
     bhi	.L_F_08060770_skip_8
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060770_skip_8:
     add	r6, #1
     ldrh	r3, [r7, #28]
@@ -10796,7 +10796,7 @@ CountEffectCandidates:
     cmp	r0, #6
     bne	.L_F_08060914_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060914_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -10909,7 +10909,7 @@ CountEffectCandidates:
     cmp	r1, r0
     beq	.L_F_0806099C_skip_2
     add	r0, r5, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_0806099C_skip_2:
     add	r6, #1
     mov	r2, sl
@@ -11006,7 +11006,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_08060AA0_skip_5
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     b	.L_F_08060AA0_skip_5
     .ltorg
 .L_F_08060AA0_skip_4:
@@ -11016,7 +11016,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_08060AA0_skip_5
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060AA0_skip_5:
     add	r6, #1
     ldr	r0, [r7, #28]
@@ -11140,7 +11140,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_08060C04_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060C04_skip_2:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -11200,7 +11200,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_08060C04_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060C04_skip_4:
     add	r6, #1
     ldrh	r1, [r5, #28]
@@ -11283,7 +11283,7 @@ CountEffectCandidates:
     bne	.L_F_08060D04_skip_4
 .L_F_08060D04_skip_3:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060D04_skip_4:
     add	r6, #1
     ldrb	r3, [r4, #27]
@@ -11349,7 +11349,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_08060DB8_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060DB8_skip_2:
     add	r6, #1
     ldrb	r0, [r4, #27]
@@ -11409,7 +11409,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_08060DB8_skip_4
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060DB8_skip_4:
     add	r6, #1
     ldrh	r1, [r5, #28]
@@ -11470,7 +11470,7 @@ CountEffectCandidates:
     cmp	r0, r1
     bne	.L_F_08060EB8_skip_2
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060EB8_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #28]
@@ -11518,7 +11518,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_08060F3C_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060F3C_skip_2:
     movs	r0, #127
     and	r0, r4
@@ -11551,7 +11551,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_08060F3C_skip_4
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08060F3C_skip_4:
     add	r6, #1
     ldr	r1, =Duelist
@@ -11782,7 +11782,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_08061124_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08061124_skip_2:
     add	r6, #1
     mov	r4, r9
@@ -11865,7 +11865,7 @@ CountEffectCandidates:
     cmp	ip, r0
     bne	.L_F_080611D0_skip_2
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_080611D0_skip_2:
     add	r6, #1
     ldr	r3, =Duelist
@@ -11987,7 +11987,7 @@ CountEffectCandidates:
     cmp	r1, r0
     beq	.L_F_08061288_skip
     add	r0, r5, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_F_08061288_skip:
     add	r6, #1
     mov	r2, sl
@@ -12049,7 +12049,7 @@ CountEffectCandidates:
     cmp	r0, #1
     blt	.L_F_08061288_skip_10
     add	r0, r4, #0
-    bl	F_0800B7FC
+    bl	RemoveLocationFromCardList
     b	.L_F_08061288_skip_9
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -12108,7 +12108,7 @@ CountEffectCandidates:
     blt	.L_F_08061288_skip_14
 .L_F_08061288_skip_12:
     add	r0, r3, #0
-    bl	F_0800B7FC
+    bl	RemoveLocationFromCardList
     b	.L_F_08061288_skip_11
     .ltorg
 .L_F_08061288_skip_14:

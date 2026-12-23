@@ -10,17 +10,17 @@ the hook once with `make hooks`).
 
 <!-- coverage:start -->
 ```text
-ROM size : 33554432 bytes (32.00 MiB)
-Decoded  : 33554432 bytes (100.000% of ROM)
-Incbin'd : 0 bytes (0.000% of ROM) across 0 contiguous region(s)
-Raw data : 0 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: )
-Literals : 21616/28942 named (74.687%) in function pools/tables
-  placeholders: 1518 of the named are UnkRam_/unk_ field names awaiting review
-  address-like: 17386/17393 named (99.960%)
-Code in C: 2124/3751 functions (56.625%), 220000/990528 bytes (22.210%) of the Thumb code
-  stays asm: 27 library functions (800 bytes), 2 ARM-mode (1520 bytes); largest asm: CountEffectCandidates 26092, F_08012460 13656, F_080CF798 8024, F_0800C090 6784, ProcessCardActions 6560
-C literals: 5 raw address constants in 5 src/c files (want a gba.h name or a symbol)
-Names    : functions 1500/3780 (39.683%) (rest F_<ADDR>), RAM 77/157 (49.045%) (rest UnkRam_<ADDR>), struct fields 387/1742 (22.216%) (rest unk_<off>), C arguments 1643/2298 (71.497%) (rest a<N>/arg<N>), C locals 2189/2556 (85.642%) (rest v<N>/p<N>/temp_/var_)
+Literals       : 21456/28745 (74.643%) named in function pools/tables
+  addresses    : 17278/17285 (99.960%) named
+  placeholders : 1467 of the named are UnkRam_/unk_ names awaiting review
+Functions in C : 2181/3782 (57.668%)
+Bytes in C     : 225948/990528 (22.811%) of the Thumb code
+C literals     : 5 raw address constants in 5 src/c files (want a gba.h name or a symbol)
+Function names : 1553/3811 (40.750%) named, rest F_<ADDR>
+RAM names      : 78/157 (49.682%) named, rest UnkRam_<ADDR>
+Struct fields  : 399/1745 (22.865%) named, rest unk_<off>
+C arguments    : 1678/2333 (71.925%) named, rest a<N>/arg<N>
+C locals       : 2226/2593 (85.847%) named, rest v<N>/p<N>/temp_/var_
 ```
 <!-- coverage:end -->
 

@@ -246,7 +246,7 @@ F_080D893C:
     lsl	r0, r1, #25
     lsr	r0, r0, #26
     movs	r1, #1
-    bl	F_080D84D0
+    bl	NextOpenPack
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     ldrb	r3, [r4, #0]
@@ -265,7 +265,7 @@ F_080D893C:
     lsl	r0, r0, #19
     lsr	r0, r0, #26
     movs	r1, #1
-    bl	F_080D84D0
+    bl	NextOpenPack
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r1, r5, #0
@@ -317,7 +317,7 @@ F_080D893C:
     lsl	r0, r6, #25
     lsr	r0, r0, #26
     movs	r1, #0
-    bl	F_080D84D0
+    bl	NextOpenPack
     lsl	r0, r0, #16
     lsr	r2, r0, #16
     ldrb	r7, [r4, #0]
@@ -336,7 +336,7 @@ F_080D893C:
     lsl	r0, r0, #19
     lsr	r0, r0, #26
     movs	r1, #0
-    bl	F_080D84D0
+    bl	NextOpenPack
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     add	r1, r5, #0

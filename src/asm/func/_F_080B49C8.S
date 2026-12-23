@@ -67,7 +67,7 @@ F_080B49C8:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     ldr	r1, =0x00001821
     add	r0, r4, r1
     ldrb	r0, [r0, #0]
@@ -81,7 +81,7 @@ F_080B49C8:
 .L_skip_6:
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     movs	r0, #1
     b	.L_return
     .ltorg

@@ -147,7 +147,7 @@ EventShowCard:
     lsr	r2, r2, #16
     asr	r1, r3, #16
     str	r3, [sp, #28]
-    bl	F_080A80D4
+    bl	AllocateSprite
     str	r0, [r4, #0]
     movs	r1, #31
     ldrh	r2, [r0, #20]
@@ -207,7 +207,7 @@ EventShowCard:
     lsl	r2, r2, #15
     lsr	r2, r2, #16
     asr	r1, r6, #16
-    bl	F_080A80D4
+    bl	AllocateSprite
     str	r0, [r4, #0]
     movs	r1, #31
     ldrh	r3, [r0, #20]
@@ -250,7 +250,7 @@ EventShowCard:
     movs	r6, #16
     add	r1, r6, #0
     movs	r2, #16
-    bl	F_080A80D4
+    bl	AllocateSprite
     ldr	r7, =RoomState
     mov	r1, sl
     lsl	r2, r1, #2
@@ -288,7 +288,7 @@ EventShowCard:
     movs	r0, #109
     add	r1, r6, #0
     movs	r2, #20
-    bl	F_080A80D4
+    bl	AllocateSprite
     mov	r3, sl
     lsl	r2, r3, #2
     add	r2, r8
@@ -318,7 +318,7 @@ EventShowCard:
     movs	r0, #141
     add	r1, r6, #0
     movs	r2, #24
-    bl	F_080A80D4
+    bl	AllocateSprite
     mov	r3, sl
     lsl	r2, r3, #2
     add	r2, r8
@@ -349,7 +349,7 @@ EventShowCard:
     movs	r0, #150
     movs	r1, #14
     movs	r2, #80
-    bl	F_080A80D4
+    bl	AllocateSprite
     mov	r1, sl
     lsl	r2, r1, #2
     add	r2, r8
@@ -384,7 +384,7 @@ EventShowCard:
     mov	r9, r5
     mov	r1, r9
     movs	r2, #144
-    bl	F_080A80D4
+    bl	AllocateSprite
     mov	r6, sl
     lsl	r2, r6, #2
     add	r2, r8
@@ -420,7 +420,7 @@ EventShowCard:
 .endif
     mov	r1, r9
     movs	r2, #148
-    bl	F_080A80D4
+    bl	AllocateSprite
     mov	r3, sl
     lsl	r2, r3, #2
     add	r2, r8
@@ -453,7 +453,7 @@ EventShowCard:
 .endif
     mov	r1, r9
     movs	r2, #152
-    bl	F_080A80D4
+    bl	AllocateSprite
     mov	r1, sl
     lsl	r2, r1, #2
     add	r2, r8
@@ -1079,7 +1079,7 @@ EventShowCard:
     strh	r0, [r1, #0]
     add	r0, r4, #0
     movs	r1, #1
-    bl	F_080E58B8
+    bl	AddCopiesToTrunk
     ldr	r1, =RoomState
     movs	r0, #0
     strh	r0, [r1, #16]

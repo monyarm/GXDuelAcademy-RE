@@ -128,7 +128,7 @@ F_0806B5D0:
     ldrb	r0, [r0, #0]
     cmp	r0, r7
     beq	.L_skip_17
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_skip_17:
     add	r4, #1
 .L_skip_16:

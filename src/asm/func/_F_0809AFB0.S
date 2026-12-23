@@ -11,7 +11,7 @@ F_0809AFB0:
     mov	sl, r0
     movs	r1, #0
     str	r1, [sp, #0]
-    ldr	r1, =SysState + SysState_unk_230
+    ldr	r1, =LinkState
     ldr	r2, =0x0000042C
     add	r1, r1, r2
     movs	r0, #4
@@ -237,7 +237,7 @@ F_0809AFB0:
     ldrb	r0, [r2, #0]
     cmp	r0, #0
     bne	.L_skip_18
-    ldr	r1, =SysState + SysState_unk_230
+    ldr	r1, =LinkState
     ldr	r5, =0x0000042C
     add	r1, r1, r5
     movs	r0, #4

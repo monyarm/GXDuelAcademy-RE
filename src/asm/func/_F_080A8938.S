@@ -88,7 +88,7 @@ F_080A8938:
     strb	r2, [r0, #0]
 .L_skip_3:
     bl	F_080AA048
-    bl	F_080A9CCC
+    bl	DrawEnteredName
     movs	r0, #2
     bl	PlaySfx
     movs	r0, #1

@@ -21,11 +21,11 @@ extern u32 IrqHandlerTable[]; /* a handler per interrupt source, in the order Ir
         return 1;                 \
     }
 
-#define DEFINE_CLOSE_CARD_LIST(name)                \
-    s32 name(void) {                                \
-        STOP_SCREEN();                              \
-        SysState.unk_1E4 = CardListScreen.unk_1800; \
-        return 1;                                   \
+#define DEFINE_CLOSE_CARD_LIST(name)                               \
+    s32 name(void) {                                               \
+        STOP_SCREEN();                                             \
+        SysState.vblank_callback = CardListScreen.vblank_callback; \
+        return 1;                                                  \
     }
 
 /* the screens the game switches between; each runs until another one is started */

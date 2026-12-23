@@ -4,4 +4,4 @@
 #include "game/slide.h"
 
 DEFINE_SLIDE_IN(F_080EA540, TimedDuelScreen.unk_1E,
-                F_080C873C(TimedDuelScreen.unk_17_0, TimedDuelScreen.unk_1E, &ScreenWork))
+                F_080C873C(TimedDuelScreen.chosen_entry, TimedDuelScreen.unk_1E, &ScreenWork))

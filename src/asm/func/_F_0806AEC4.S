@@ -141,7 +141,7 @@ F_0806AEC4:
     add	r2, r1, #0
 .L_skip_13:
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r6, #1
     ldrh	r1, [r4, #0]
     cmp	r6, r1

@@ -37,7 +37,7 @@ F_080D67C8:
     ldr	r3, =0x040E0002
     movs	r1, #96
     mov	r2, r8
-    bl	F_08002138
+    bl	DrawTile4bppOn8bpp
     b	.L_return
     .ltorg
 .L_skip:
@@ -72,7 +72,7 @@ F_080D67C8:
     movs	r1, #0
     mov	r2, r8
     ldr	r3, =0x040E0002
-    bl	F_08002138
+    bl	DrawTile4bppOn8bpp
     add	r6, #80
     add	r5, #1
     cmp	r5, r4

@@ -18,56 +18,56 @@ ShopGreetings:
     add	r4, r0, r1
     movs	r0, #0
     movs	r1, #10
-    bl	F_080CE7A0
+    bl	GetFourthFriday
     sub	r0, #3
     ldr	r1, [r4, #0]
     cmp	r1, r0
     beq	.L_skip_3
     movs	r0, #0
     movs	r1, #11
-    bl	F_080CE7A0
+    bl	GetFourthFriday
     sub	r0, #3
     ldr	r1, [r4, #0]
     cmp	r1, r0
     beq	.L_skip_3
     movs	r0, #1
     movs	r1, #1
-    bl	F_080CE7A0
+    bl	GetFourthFriday
     sub	r0, #3
     ldr	r1, [r4, #0]
     cmp	r1, r0
     beq	.L_skip_3
     movs	r0, #1
     movs	r1, #2
-    bl	F_080CE7A0
+    bl	GetFourthFriday
     sub	r0, #3
     ldr	r1, [r4, #0]
     cmp	r1, r0
     beq	.L_skip_3
     movs	r0, #1
     movs	r1, #3
-    bl	F_080CE7A0
+    bl	GetFourthFriday
     sub	r0, #3
     ldr	r1, [r4, #0]
     cmp	r1, r0
     beq	.L_skip_3
     movs	r0, #1
     movs	r1, #4
-    bl	F_080CE7A0
+    bl	GetFourthFriday
     sub	r0, #3
     ldr	r1, [r4, #0]
     cmp	r1, r0
     beq	.L_skip_3
     movs	r0, #1
     movs	r1, #5
-    bl	F_080CE7A0
+    bl	GetFourthFriday
     sub	r0, #3
     ldr	r1, [r4, #0]
     cmp	r1, r0
     beq	.L_skip_3
     movs	r0, #1
     movs	r1, #6
-    bl	F_080CE7A0
+    bl	GetFourthFriday
     sub	r0, #3
     ldr	r1, [r4, #0]
     cmp	r1, r0

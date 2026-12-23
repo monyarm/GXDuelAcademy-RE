@@ -63,7 +63,7 @@ F_080EC1B4:
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     add	r2, r4, #0
-    bl	F_080A80D4
+    bl	AllocateSprite
     str	r0, [r5, #0]
     movs	r1, #31
     ldrh	r2, [r0, #20]

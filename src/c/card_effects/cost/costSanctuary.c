@@ -24,7 +24,7 @@ s32 CostSanctuary(struct CardEffectArgs *args) {
                 u32 location = Duelist[args->player].hand[i];
                 if (LOCATION_U8_CARD(location).race <= (u32)TYPE_REPTILE &&
                     (u16)CardHasAttribute(location, 1))
-                    RemoveCardFromEffectRegister(location);
+                    AddLocationToCardList(location);
             }
             EffectContext.unk_7D8 = args->location;
             OpenEffectCardList(1, 1);

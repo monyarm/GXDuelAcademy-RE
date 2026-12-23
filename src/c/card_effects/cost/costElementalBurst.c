@@ -23,7 +23,7 @@ s32 CostElementalBurst(struct CardEffectArgs *args) {
             for (i = 0; i < 5; i++) {
                 u32 location = TargetSelect.field[args->player][i];
                 if (location != LOCATION_NONE && (u16)CanTributeCard(location, 3, args->location))
-                    RemoveCardFromEffectRegister(location);
+                    AddLocationToCardList(location);
             }
             EffectContext.unk_7D8 = args->location;
             OpenEffectCardList(4, 6);

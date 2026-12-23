@@ -6,8 +6,8 @@
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct CardListScreen
 {
-    u16 bg_maps[3][32][32]; /* three 32x32 BG screen maps (u16 cells); the code writes single cells */
-    u32 unk_1800;
+    u16 bg_maps[3][32][32];        /* three 32x32 BG screen maps (u16 cells); the code writes single cells */
+    void (*vblank_callback)(void); /* SysState's, which the screen replaced */
     u8 unk_1804_0:1;
     u8 unk_1804_1:4;
     u8 unk_1804_5:1;

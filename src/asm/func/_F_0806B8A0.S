@@ -167,7 +167,7 @@ F_0806B8A0:
     beq	.L_skip_16
     add	r0, r4, #0
     str	r2, [sp, #0]
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     ldr	r2, [sp, #0]
 .L_skip_16:
     add	r5, #1

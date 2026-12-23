@@ -71,14 +71,14 @@ F_080BB228:
     movs	r0, #37
     add	r1, r4, #0
     add	r3, r6, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     b	.L_case_7
 .L_case_2:
     movs	r0, #38
     add	r1, r6, #0
     add	r2, r5, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     b	.L_case_7
 .L_case_4:
     add	r2, r3, #0
@@ -207,7 +207,7 @@ F_080BB228:
     add	r1, r4, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
 .L_case_7:
     ldr	r3, =Tutorial
     ldr	r2, [r3, #0]

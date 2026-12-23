@@ -4,7 +4,7 @@
 #include "packs.h"
 #include "structs/ShopState.h"
 
-const void *F_080BDC30(u32 pack);
+const void *GetPackName(u32 pack);
 
 void F_080D981C(void) {
     u32 widest = 0;
@@ -12,7 +12,7 @@ void F_080D981C(void) {
 
     TextState.large = 1;
     for (i = 0; i < PACK_COUNT; i++) {
-        u16 width = GetTextWidth(F_080BDC30(i));
+        u16 width = GetTextWidth(GetPackName(i));
         if (widest < width) widest = width;
     }
     ShopState.pack_names_width = ((s32)(widest + 7) >> 3) + 2;

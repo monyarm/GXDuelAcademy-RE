@@ -257,7 +257,7 @@ EffectNobleman:
     ldrh	r2, [r2, #36]
     lsl	r1, r2, #17
     lsr	r1, r1, #17
-    bl	F_080195D8
+    bl	SendSameNameCardsAway
     movs	r0, #126
     b	.L_return
     .ltorg
@@ -303,7 +303,7 @@ EffectNobleman:
     ldrh	r2, [r2, #36]
     lsl	r1, r2, #17
     lsr	r1, r1, #17
-    bl	F_080195D8
+    bl	SendSameNameCardsAway
     movs	r0, #125
     b	.L_return
     .hword 0x0000   @ pad to 4-byte boundary before the pool

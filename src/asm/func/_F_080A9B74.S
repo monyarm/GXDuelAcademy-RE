@@ -102,7 +102,7 @@ F_080A9B74:
     add	r0, r4, #4
     add	r1, r1, r0
     strb	r6, [r1, #0]
-    bl	F_080A9CCC
+    bl	DrawEnteredName
     movs	r0, #2
     bl	PlaySfx
 .L_skip_2:

@@ -46,7 +46,7 @@ F_0809EA88:
     movs	r0, #4
     movs	r1, #28
     add	r2, r4, #0
-    bl	F_080A80D4
+    bl	AllocateSprite
     ldr	r3, =RoomState
     str	r0, [r3, #36]
     ldr	r1, =table_17D7178

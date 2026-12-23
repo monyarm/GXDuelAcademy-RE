@@ -218,7 +218,7 @@ F_080B4200:
 .L_skip_4:
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     b	.L_case_4
 .L_case_5:
     bl	F_080B7B20
@@ -227,7 +227,7 @@ F_080B4200:
     movs	r0, #28
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
 .L_case_4:
     pop	{r4, r5}
     pop	{r0}

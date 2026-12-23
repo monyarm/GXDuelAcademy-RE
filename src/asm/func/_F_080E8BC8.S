@@ -14,7 +14,7 @@ F_080E8BC8:
     str	r4, [sp, #0]
     add	r2, r5, #0
     movs	r3, #0
-    bl	F_080DC76C
+    bl	CopyScreenMap
     ldr	r0, =PLTT + 0xC0
     ldr	r1, =bg_title_logo_jp_pal_0
     movs	r2, #128
@@ -24,7 +24,7 @@ F_080E8BC8:
     str	r4, [sp, #0]
     add	r2, r5, #0
     movs	r3, #0
-    bl	F_080DC76C
+    bl	CopyScreenMap
     add	sp, #4
     pop	{r4, r5}
     pop	{r0}

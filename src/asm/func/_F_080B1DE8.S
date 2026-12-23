@@ -247,7 +247,7 @@ F_080B1DE8:
 .L_skip_5:
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     b	.L_case_3
     .ltorg
 .L_case_10:
@@ -357,7 +357,7 @@ F_080B1DE8:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     b	.L_return
     add	r2, pc, #640
     lsl	r0, r0, #8

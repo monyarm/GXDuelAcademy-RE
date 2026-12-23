@@ -9,7 +9,7 @@ F_080ED064:
     movs	r0, #4
     movs	r1, #28
     movs	r2, #0
-    bl	F_080A80D4
+    bl	AllocateSprite
     ldr	r4, =MapBand
     str	r0, [r4, #0]
     ldr	r1, =table_17D7178

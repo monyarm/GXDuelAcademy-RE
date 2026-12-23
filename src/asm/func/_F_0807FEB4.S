@@ -196,7 +196,7 @@ F_0807FEB4:
     mov	r0, sl
     mov	r1, r9
     add	r2, r4, #0
-    bl	F_0807FC28
+    bl	GetZonePosition
     add	r1, r0, #0
     ldr	r4, =DuelFieldState
     strh	r1, [r4, #12]
@@ -206,7 +206,7 @@ F_0807FEB4:
     ldr	r0, [sp, #0]
     add	r1, r7, #0
     mov	r2, r8
-    bl	F_0807FC28
+    bl	GetZonePosition
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r7, r0, #16
@@ -607,7 +607,7 @@ F_0807FEB4:
     ldr	r0, [sp, #0]
     add	r1, r7, #0
     mov	r2, r8
-    bl	F_0807FC28
+    bl	GetZonePosition
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r7, r0, #16
@@ -848,7 +848,7 @@ F_0807FEB4:
     mov	r0, sl
     mov	r1, r9
     add	r2, r4, #0
-    bl	F_0807FC28
+    bl	GetZonePosition
     add	r1, r0, #0
     lsl	r0, r1, #16
     lsr	r7, r0, #16

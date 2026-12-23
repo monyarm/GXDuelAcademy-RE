@@ -2,7 +2,7 @@
 #include "structs/ShopState.h"
 
 extern u8 PackOpening[];
-extern void F_080E58B8(u32, u32);
+extern void AddCopiesToTrunk(u32, u32);
 extern void UpdateHeadChecksum(void);
 
 void F_080D2678(void) {
@@ -12,7 +12,7 @@ void F_080D2678(void) {
         u16 *count = (u16 *)(base + 0x1734);
         u8 *p = base;
         do {
-            F_080E58B8((u32)(*(u32 *)p << 10) >> 19, *(u16 *)(p + 2) >> 6);
+            AddCopiesToTrunk((u32)(*(u32 *)p << 10) >> 19, *(u16 *)(p + 2) >> 6);
             p += 4;
             i++;
         } while (i < (s32)*count);

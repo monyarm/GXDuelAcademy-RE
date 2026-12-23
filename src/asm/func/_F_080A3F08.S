@@ -50,7 +50,7 @@ F_080A3F08:
     ldrsh	r0, [r4, r1]
     movs	r1, #90
     movs	r2, #30
-    bl	F_080A80D4
+    bl	AllocateSprite
     ldr	r2, =0x000004D4
     add	r2, r2, r5
     mov	r8, r2
@@ -63,7 +63,7 @@ F_080A3F08:
     ldrsh	r1, [r6, r3]
     movs	r2, #170
     lsl	r2, r2, #1
-    bl	F_080A80D4
+    bl	AllocateSprite
     movs	r1, #155
     lsl	r1, r1, #3
     add	r1, r1, r5
@@ -78,7 +78,7 @@ F_080A3F08:
     lsl	r1, r1, #16
     asr	r1, r1, #16
     movs	r2, #31
-    bl	F_080A80D4
+    bl	AllocateSprite
     ldr	r2, =0x000004DC
     add	r2, r2, r5
     mov	r9, r2
@@ -91,7 +91,7 @@ F_080A3F08:
     asr	r1, r1, #16
     movs	r2, #172
     lsl	r2, r2, #1
-    bl	F_080A80D4
+    bl	AllocateSprite
     movs	r1, #156
     lsl	r1, r1, #3
     add	r5, r5, r1

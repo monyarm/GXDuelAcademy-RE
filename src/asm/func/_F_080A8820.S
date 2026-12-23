@@ -63,7 +63,7 @@ F_080A8820:
     and	r0, r2
     orr	r0, r1
     strb	r0, [r4, #2]
-    bl	F_080A9CCC
+    bl	DrawEnteredName
     pop	{r4, r5, r6}
     pop	{r0}
     bx	r0

@@ -137,7 +137,7 @@ F_080D85C4:
     bl	F_080D981C
     movs	r0, #PACK_COUNT - 1
     movs	r1, #0
-    bl	F_080D84D0
+    bl	NextOpenPack
     add	r2, r4, #0
     add	r2, #112
     movs	r1, #63

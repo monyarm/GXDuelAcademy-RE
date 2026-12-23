@@ -40,7 +40,7 @@ F_080DE098:
 .L_skip_3:
     movs	r0, #0
     str	r0, [sp, #60]
-    ldr	r1, =SysState + SysState_unk_644
+    ldr	r1, =LinkState + LinkState_unk_414
     mov	r9, r1
     add	r2, sp, #32
     mov	sl, r2
@@ -101,7 +101,7 @@ F_080DE098:
 .L_skip_13:
     b	.L_skip_10
 .L_skip_11:
-    ldr	r1, =SysState + SysState_unk_230
+    ldr	r1, =LinkState
     movs	r2, #131
     lsl	r2, r2, #3
     add	r0, r1, r2
@@ -111,7 +111,7 @@ F_080DE098:
     and	r0, r4
     movs	r1, #0
     strh	r0, [r3, #0]
-    ldr	r2, =SysState + SysState_unk_640
+    ldr	r2, =LinkState + LinkState_unk_410
     add	r4, r5, r2
     ldrh	r2, [r3, #0]
     add	r0, r2, #0
@@ -133,7 +133,7 @@ F_080DE098:
     lsl	r1, r1, #4
     add	r1, r1, r6
     lsl	r1, r1, #2
-    ldr	r7, =SysState + SysState_unk_230
+    ldr	r7, =LinkState
     mov	r2, r9
     add	r4, r5, r2
     ldrh	r2, [r4, #0]
@@ -178,7 +178,7 @@ F_080DE098:
     .ltorg
 .L_skip_16:
     ldrh	r0, [r4, #0]
-    ldr	r2, =SysState + SysState_unk_640
+    ldr	r2, =LinkState + LinkState_unk_410
     add	r1, r5, r2
     ldrh	r1, [r1, #0]
     sub	r1, #1
@@ -201,7 +201,7 @@ F_080DE098:
     add	r0, r5, r2
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #4
-    ldr	r3, =SysState + SysState_unk_238
+    ldr	r3, =LinkState + LinkState_unk_8
     add	r0, r0, r3
     mov	r1, sp
     add	r1, #34
@@ -219,9 +219,9 @@ F_080DE098:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_7:
-    ldr	r7, =SysState + SysState_unk_230
+    ldr	r7, =LinkState
     lsl	r0, r6, #1
-    ldr	r2, =SysState + SysState_unk_640
+    ldr	r2, =LinkState + LinkState_unk_410
     add	r1, r0, r2
     ldrh	r1, [r1, #0]
     add	r5, r0, #0
@@ -276,7 +276,7 @@ F_080DE098:
     b	.L_skip_10
     .ltorg
 .L_skip_14:
-    ldr	r4, =SysState + SysState_unk_230
+    ldr	r4, =LinkState
     mov	r3, r9
     add	r2, r5, r3
     ldrh	r3, [r2, #0]
@@ -309,7 +309,7 @@ F_080DE098:
     .ltorg
 .L_skip_21:
     ldrh	r0, [r2, #0]
-    ldr	r2, =SysState + SysState_unk_640
+    ldr	r2, =LinkState + LinkState_unk_410
     add	r1, r5, r2
     ldrh	r1, [r1, #0]
     sub	r1, #1
@@ -329,7 +329,7 @@ F_080DE098:
     add	r0, r5, r2
     ldrh	r0, [r0, #0]
     lsl	r0, r0, #4
-    ldr	r3, =SysState + SysState_unk_238
+    ldr	r3, =LinkState + LinkState_unk_8
     add	r0, r0, r3
     mov	r1, sp
     add	r1, #34
@@ -338,7 +338,7 @@ F_080DE098:
     add	r0, r4, #0
     bl	F_080DDD58
 .L_skip_10:
-    ldr	r2, =SysState + SysState_unk_230
+    ldr	r2, =LinkState
     mov	r0, r9
     add	r4, r5, r0
     ldrh	r3, [r4, #0]
@@ -445,7 +445,7 @@ F_080DE098:
     movs	r1, #162
     add	r4, r5, #0
     mul	r4, r1
-    ldr	r1, =SysState + SysState_unk_23A + 0xA2
+    ldr	r1, =LinkState + LinkState_unk_A + 0xA2
     add	r4, r4, r1
     add	r1, r4, #0
     movs	r2, #7
@@ -460,7 +460,7 @@ F_080DE098:
     add	r1, r6, #0
     bl	CpuSet
 .L_skip_28:
-    ldr	r1, =SysState + SysState_unk_230
+    ldr	r1, =LinkState
     lsl	r2, r5, #1
     movs	r3, #131
     lsl	r3, r3, #3
@@ -468,7 +468,7 @@ F_080DE098:
     add	r0, r2, r0
     movs	r3, #0
     strh	r3, [r0, #0]
-    ldr	r0, =SysState - UnkRam_03000270 + SysState_unk_644
+    ldr	r0, =LinkState_unk_414
     add	r1, r1, r0
     add	r2, r2, r1
     strh	r3, [r2, #0]

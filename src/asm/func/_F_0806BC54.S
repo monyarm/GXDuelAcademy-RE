@@ -138,7 +138,7 @@ F_0806BC54:
 .L_skip_13:
     add	r2, r1, #0
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r4, #1
     cmp	r4, #4
     ble	.L_loop

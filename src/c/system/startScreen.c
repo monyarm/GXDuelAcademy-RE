@@ -3,8 +3,8 @@
 
 /* runs another screen from its first step */
 void StartScreen(ScreenFunc screen) {
-    SysState.unk_1E4 = 0;
-    SysState.unk_1E8 = 0;
+    SysState.vblank_callback = NULL;
+    SysState.vblank_callback_2 = NULL;
     SysState.step_0 = 0;
     SysState.duel_step = 0;
     SysState.duel_substep = 0;

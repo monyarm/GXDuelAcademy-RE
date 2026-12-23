@@ -832,7 +832,7 @@ F_080652C0:
 .L_loop_7:
     add	r0, r5, r4
     ldrb	r0, [r0, #0]
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r5, #1
     ldrb	r1, [r6, #0]
     cmp	r5, r1

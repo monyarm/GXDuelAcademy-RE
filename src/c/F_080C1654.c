@@ -24,5 +24,5 @@ void F_080C1654(u16 row) {
     map += 31;
     *map++ = 0x90A9;
     F_080AD3F4(map, count, 2, 0);
-    if (SysState.unk_1E4 == 0) SysState.unk_1E4 = (u32)F_080AD820;
+    if (SysState.vblank_callback == NULL) SysState.vblank_callback = F_080AD820;
 }

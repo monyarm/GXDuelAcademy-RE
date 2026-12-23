@@ -81,13 +81,13 @@ F_08090EC4:
     str	r5, [sp, #0]
     add	r2, r4, #0
     movs	r3, #0
-    bl	F_080DC76C
+    bl	CopyScreenMap
     ldr	r0, =VRAM + 0x2800
     ldr	r1, =bg_menu_c_map_1
     str	r5, [sp, #0]
     add	r2, r4, #0
     movs	r3, #0
-    bl	F_080DC76C
+    bl	CopyScreenMap
     ldr	r0, =OBJ_PLTT + 0x20
     ldr	r4, =ui_duel_number_glyphs_pal_spell
     add	r1, r4, #0

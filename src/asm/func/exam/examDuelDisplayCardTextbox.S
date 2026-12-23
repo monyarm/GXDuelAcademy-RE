@@ -143,7 +143,7 @@ ExamDuelDisplayCardTextbox:
     lsl	r2, r2, #16
     lsr	r2, r2, #16
     movs	r1, #138
-    bl	F_080A80D4
+    bl	AllocateSprite
     movs	r1, #160
     lsl	r1, r1, #3
     add	r2, r6, r1

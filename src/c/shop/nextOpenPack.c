@@ -1,0 +1,29 @@
+#include "global.h"
+#include "packs.h"
+#include "structs/ShopState.h"
+
+/* the next booster pack after `pack` that is on sale, or the one before it */
+u16 NextOpenPack(u16 pack, u16 back) {
+    u16 result = pack;
+    u16 next;
+    s32 i;
+
+    if (back) {
+        for (i = 1; i < PACK_COUNT; i++) {
+            next = (pack + PACK_COUNT - i) % PACK_COUNT;
+            if (next > 31 ? (ShopState.unk_6C >> (next - 32)) & 1 : (ShopState.unk_68 >> next) & 1) {
+                result = next;
+                break;
+            }
+        }
+    } else {
+        for (i = 1; i < PACK_COUNT; i++) {
+            next = (pack + i) % PACK_COUNT;
+            if (next > 31 ? (ShopState.unk_6C >> (next - 32)) & 1 : (ShopState.unk_68 >> next) & 1) {
+                result = next;
+                break;
+            }
+        }
+    }
+    return result;
+}

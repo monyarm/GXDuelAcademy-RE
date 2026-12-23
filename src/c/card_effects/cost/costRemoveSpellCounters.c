@@ -37,7 +37,7 @@ s32 CostRemoveSpellCounters(struct CardEffectArgs *args) {
                 u32 location = DUEL_FIELD->select.field[args->player][i];
                 if (location != LOCATION_NONE && !IS_TOKEN_SLOT(LOCATION_SLOT(location)) &&
                     LOCATION_U8_CARD(location).spell_counters)
-                    RemoveCardFromEffectRegister(location);
+                    AddLocationToCardList(location);
             }
             OpenEffectCardList(count, 9);
             EffectContext.cost_step++;

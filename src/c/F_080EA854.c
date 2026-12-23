@@ -9,7 +9,7 @@ void F_080EA854(u16 frame, s32 except) {
 
     for (i = 0; i < 5; i++) {
         u16 x = 0;
-        u16 index = (TimedDuelScreen.unk_16_4 + i) % TimedDuelScreen.unk_16_0;
+        u16 index = (TimedDuelScreen.first_entry + i) % TimedDuelScreen.entry_count;
 
         if (except != i) {
             if (frame > (5 - i) * 8) x = (frame - (5 - i) * 8) * 12;

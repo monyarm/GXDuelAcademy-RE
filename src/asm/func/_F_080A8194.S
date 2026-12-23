@@ -138,7 +138,7 @@ F_080A8194:
     asr	r1, r2, #16
     mov	r2, sl
     str	r3, [sp, #40]
-    bl	F_080A80D4
+    bl	AllocateSprite
     str	r0, [r6, #0]
     ldr	r3, [sp, #40]
     ldr	r0, [r6, #0]

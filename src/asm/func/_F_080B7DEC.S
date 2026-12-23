@@ -85,7 +85,7 @@ F_080B7DEC:
     movs	r0, #2
     movs	r2, #15
     add	r3, r4, #0
-    bl	F_080DEC9C
+    bl	DrawStringOnMap
     mov	r0, r8
     lsr	r1, r0, #24
     lsl	r1, r1, #8
@@ -94,7 +94,7 @@ F_080B7DEC:
     movs	r0, #2
     movs	r2, #7
     add	r3, r4, #0
-    bl	F_080DEC9C
+    bl	DrawStringOnMap
     movs	r0, #128
     lsl	r0, r0, #21
     add	r8, r0

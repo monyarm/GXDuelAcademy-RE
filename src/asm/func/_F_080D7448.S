@@ -45,7 +45,7 @@ F_080D7448:
     movs	r1, #102
     movs	r2, #84
     movs	r3, #2
-    bl	F_080D72D0
+    bl	DrawObjNumber
     ldr	r0, =0x0054006F
     ldr	r2, =0x0000101E
     movs	r1, #0
@@ -57,7 +57,7 @@ F_080D7448:
     movs	r1, #154
     movs	r2, #84
     movs	r3, #5
-    bl	F_080D72D0
+    bl	DrawObjNumber
     ldr	r0, =0x0054009A
     ldr	r2, =0x0000101A
     add	r1, r6, #0
@@ -73,7 +73,7 @@ F_080D7448:
     movs	r1, #199
     movs	r2, #84
     movs	r3, #2
-    bl	F_080D72D0
+    bl	DrawObjNumber
     movs	r7, #70
     movs	r4, #96
     lsl	r5, r4, #16

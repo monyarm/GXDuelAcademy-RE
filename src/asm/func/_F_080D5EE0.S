@@ -94,7 +94,7 @@ F_080D5EE0:
     strb	r1, [r0, #4]
     ldrh	r0, [r5, #10]
     movs	r1, #1
-    bl	F_080E58B8
+    bl	AddCopiesToTrunk
     ldr	r0, =DuelPoints - SaveData
     add	r4, r4, r0
     ldr	r0, [r4, #0]

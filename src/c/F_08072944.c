@@ -13,7 +13,7 @@ void F_0800557C(s32, s32, u16);
 void F_08072378(s32, void *);
 void F_08072598(void *);
 void F_080724B0(s32, void *, s32);
-void F_080728A4(s32);
+void DropCardsOverLimit(s32);
 
 void F_08072944(s32 arg0) {
     u8 buf[0x30];
@@ -21,6 +21,6 @@ void F_08072944(s32 arg0) {
     F_08072378(0, buf);
     F_08072598(buf);
     F_080724B0(1, buf, arg0);
-    F_080728A4(arg0);
+    DropCardsOverLimit(arg0);
     F_080724B0(1, buf, arg0);
 }

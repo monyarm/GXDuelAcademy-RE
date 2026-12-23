@@ -50,7 +50,7 @@ F_08082824:
     str	r5, [sp, #0]
     add	r0, r4, #0
     movs	r3, #0
-    bl	F_080DC76C
+    bl	CopyScreenMap
     movs	r4, #0
     ldr	r5, =VRAM + 0xC000
 .L_loop:
@@ -69,7 +69,7 @@ F_08082824:
     add	r0, r5, #0
     ldr	r2, =0x00002020
     movs	r3, #0
-    bl	F_080DC76C
+    bl	CopyScreenMap
     movs	r0, #128
     lsl	r0, r0, #4
     add	r5, r5, r0
@@ -94,7 +94,7 @@ F_08082824:
     add	r0, r5, #0
     ldr	r2, =0x00002020
     movs	r3, #0
-    bl	F_080DC76C
+    bl	CopyScreenMap
     movs	r1, #128
     lsl	r1, r1, #4
     add	r5, r5, r1

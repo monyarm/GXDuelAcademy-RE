@@ -37,7 +37,7 @@ F_080B3FC8:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     movs	r0, #1
     bl	PlaySfx
     b	.L_case_4
@@ -222,7 +222,7 @@ F_080B3FC8:
 .L_skip_7:
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     b	.L_case_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -241,7 +241,7 @@ F_080B3FC8:
     movs	r0, #14
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
 .L_case_4:
     pop	{r4, r5, r6, r7}
     pop	{r0}

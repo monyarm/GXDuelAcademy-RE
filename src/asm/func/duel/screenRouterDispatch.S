@@ -465,7 +465,7 @@ ScreenRouterDispatch:
     b	.L_skip_23
     .hword 0x0000   @ pad to 4-byte boundary before the pool
 .L_pool_42:
-    .word SysState + SysState_unk_230
+    .word LinkState
 .L_pool_43:
     .word 0x0000042C
 .L_pool_44:

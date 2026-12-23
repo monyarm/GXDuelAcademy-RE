@@ -103,7 +103,7 @@ F_080867D0:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     ldr	r1, =CardListScreen
     ldr	r0, =CardListScreen_unk_180C_0
     add	r1, r1, r0
@@ -124,7 +124,7 @@ F_080867D0:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     ldr	r4, =0x0000180C
     add	r1, r5, r4
     movs	r0, #1
@@ -191,7 +191,7 @@ F_080867D0:
 .L_skip_16:
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     b	.L_return
 .L_skip_2:
     ldr	r4, =0x000018E8
@@ -203,7 +203,7 @@ F_080867D0:
     movs	r0, #14
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
 .L_return:
     pop	{r4, r5, r6}
     pop	{r0}

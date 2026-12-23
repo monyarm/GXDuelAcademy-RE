@@ -119,7 +119,7 @@ F_080B3D88:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     ldr	r1, =CardListScreen
     ldr	r2, =CardListScreen_unk_180C_0
     add	r1, r1, r2
@@ -140,7 +140,7 @@ F_080B3D88:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     ldr	r1, =CardListScreen
     ldr	r4, =CardListScreen_unk_180C_0
     add	r1, r1, r4
@@ -235,7 +235,7 @@ F_080B3D88:
 .L_skip_11:
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     b	.L_case_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -249,7 +249,7 @@ F_080B3D88:
     movs	r0, #14
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
 .L_case_2:
     pop	{r4, r5}
     pop	{r0}

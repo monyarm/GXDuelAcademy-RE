@@ -12,8 +12,8 @@ void F_080B01AC(void) {
     FastClearMemory(&CardListData, sizeof(CardListData));
     FastClearMemory(&CardListScreen, sizeof(CardListScreen));
     FastClearMemory(&CardListQueue, 8);
-    CardListScreen.unk_1800 = SysState.unk_1E4;
-    SysState.unk_1E4 = 0;
+    CardListScreen.vblank_callback = SysState.vblank_callback;
+    SysState.vblank_callback = NULL;
     CardListScreen.unk_1818_1 = 1;
     CardListScreen.draw_entry = F_080AD5E4;
     CardListScreen.unk_1814 = F_080B2F24;

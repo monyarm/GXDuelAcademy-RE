@@ -295,7 +295,7 @@ F_080EB7C4:
     asr	r1, r1, #16
     movs	r2, #197
     lsl	r2, r2, #2
-    bl	F_080A80D4
+    bl	AllocateSprite
     str	r0, [r4, #0]
     movs	r1, #31
     ldrh	r3, [r0, #20]
@@ -335,23 +335,23 @@ F_080EB7C4:
     movs	r0, #0
     movs	r1, #0
     add	r2, r5, #0
-    bl	F_080A80D4
+    bl	AllocateSprite
     str	r0, [r4, #12]
     movs	r0, #0
     movs	r1, #0
     add	r2, r5, #0
-    bl	F_080A80D4
+    bl	AllocateSprite
     str	r0, [r4, #16]
     sub	r5, #1
     movs	r0, #0
     movs	r1, #0
     add	r2, r5, #0
-    bl	F_080A80D4
+    bl	AllocateSprite
     str	r0, [r4, #20]
     movs	r0, #0
     movs	r1, #0
     add	r2, r5, #0
-    bl	F_080A80D4
+    bl	AllocateSprite
     str	r0, [r4, #24]
     ldr	r1, [r4, #16]
     movs	r0, #32

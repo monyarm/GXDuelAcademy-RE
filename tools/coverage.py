@@ -4,19 +4,22 @@
 Walks the .include graph of every object src/linker.ld lists and classifies every ROM
 byte as either emitted verbatim by an ``.incbin`` slice of original.gba
 (undecoded) or produced by hand-written/generated assembly and derived asset
-bins (decoded).  Prints the overall decoded percentage plus a ranked list of
-the largest contiguous undecoded regions -- the work queue for future
-reconstruction.
+bins (decoded).  Also counts the code in C and the named literals, functions,
+RAM addresses, struct fields, arguments and locals.  Prints one row per
+metric; a finished metric has no row (it comes back when it regresses), and
+undecoded regions are listed largest first.
 
 Usage: python3 tools/coverage.py [--all] [--top N] [--json PATH]
 """
 
 import argparse
 import ast
+import functools
 import glob
 import json
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -27,6 +30,17 @@ SEARCH_PATHS = (paths.ASM_DIR, paths.GENERATED_DIR, paths.SRC_DIR)
 
 INCBIN_RE = re.compile(r'\.incbin\s+"([^"]+)"\s*(.*)$')
 INCLUDE_RE = re.compile(r'\.include\s+"([^"]+)"')
+
+
+@functools.lru_cache(maxsize=None)
+def read(path: str) -> str:
+    with open(path, encoding='utf-8', errors='replace') as fh:
+        return fh.read()
+
+
+@functools.lru_cache(maxsize=None)
+def c_sources() -> list:
+    return glob.glob(os.path.join(paths.SRC_DIR, 'c', '**', '*.c'), recursive=True)
 
 
 def strip_comments(line):
@@ -84,12 +98,10 @@ def find_include(name, from_dir):
 def scan_file(path, rom_size, intervals, seen):
     """Collect the original.gba .incbin intervals of a source and its includes."""
     path = os.path.normpath(path)
-    real = os.path.realpath(path)
-    if real in seen:
+    if path in seen:
         return
-    seen.add(real)
-    with open(path, encoding='utf-8', errors='replace') as fh:
-        text = fh.read()
+    seen.add(path)
+    text = read(path)
     if '.incbin' not in text and '.include' not in text:
         return
     for line in text.splitlines():
@@ -152,19 +164,18 @@ def literal_stats(func_dir=paths.FUNC_DIR):
     sources: how many are symbolic (label/constant) vs raw numbers."""
     total = named = placeholder = addr_total = addr_named = 0
     for name in glob.glob(os.path.join(func_dir, '**', '*.S'), recursive=True):
-        with open(name) as fh:
-            for m in LITERAL.finditer(fh.read()):
-                for item in m.group(1).split(','):
-                    item = item.strip()
-                    raw = bool(NUMBER.match(item))
-                    total += 1
-                    named += not raw
-                    placeholder += not raw and bool(PLACEHOLDER.search(item))
-                    if raw and ADDRESS.match(item):
-                        addr_total += 1
-                    elif not raw and not item.startswith('.L'):
-                        addr_total += 1
-                        addr_named += 1
+        for m in LITERAL.finditer(read(name)):
+            for item in m.group(1).split(','):
+                item = item.strip()
+                raw = bool(NUMBER.match(item))
+                total += 1
+                named += not raw
+                placeholder += not raw and bool(PLACEHOLDER.search(item))
+                if raw and ADDRESS.match(item):
+                    addr_total += 1
+                elif not raw and not item.startswith('.L'):
+                    addr_total += 1
+                    addr_named += 1
     return {'literals': total, 'named': named, 'placeholder': placeholder,
             'address_literals': addr_total, 'address_named': addr_named}
 
@@ -185,7 +196,7 @@ def raw_data_stats() -> dict:
     per, label = {}, None
     for path in files:
         label = os.path.relpath(path, paths.ASM_DIR)
-        for line in open(path):
+        for line in read(path).splitlines():
             m = re.match(r'^(\w+):', line)
             if m:
                 label = m.group(1)
@@ -200,6 +211,34 @@ def raw_data_stats() -> dict:
 
 
 ELF = os.path.join(paths.ROOT, 'tmp', 'rebuilt.elf')
+C_FUNC_NAME = re.compile(r'^\w[\w\s\*]*?\b(\w+)\s*\([^;]*\)\s*\{', re.M)
+C_DEFINE = re.compile(r'^[ \t]*#[ \t]*define[ \t]+(\w+)', re.M)
+C_MARK = '@@coverage@@'
+CONST_DATA = re.compile(r'^const\b[^;{]*=', re.M)
+
+
+def c_func_name(text: str):
+    """Name of the first function a C text defines, without the static (inline) helpers."""
+    return next((m.group(1) for m in C_FUNC_NAME.finditer(text) if 'static' not in m.group(0)), None)
+
+
+def preprocess(text: str) -> subprocess.CompletedProcess:
+    return subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', *paths.c_include_args(), '-'],
+                          input=text, capture_output=True, text=True)
+
+
+def template_func_names(srcs: list) -> dict:
+    """{source: function name} of the C sources whose function comes from a template macro or
+    generated include (src/include/game, tmp/generated/include): the name after preprocessing.
+    All go through one gcc run, each followed by #undefs of its own macros; if that fails, one
+    run per source."""
+    pre = preprocess(''.join(f'{C_MARK}\n{read(s)}\n' + ''.join(f'#undef {d}\n' for d in C_DEFINE.findall(read(s)))
+                             for s in srcs))
+    parts = (pre.stdout.split(C_MARK)[1:] if pre.returncode == 0
+             else [preprocess(read(s)).stdout for s in srcs])
+    # a macro that declares before it defines puts both on one line: take the name it was given
+    given = {s: re.search(r'^DEFINE_\w+\((\w+)', read(s), re.M) for s in srcs}
+    return {s: c_func_name(t) or (given[s] and given[s][1]) for s, t in zip(srcs, parts, strict=True)}
 
 
 def code_stats(objects, elf=ELF):
@@ -210,44 +249,37 @@ def code_stats(objects, elf=ELF):
     when it is missing)."""
     if not os.path.exists(elf):
         return None
-    import subprocess
     syms = {}
     for line in subprocess.run(['arm-none-eabi-nm', '-p', '--defined-only', elf],
                                capture_output=True, text=True).stdout.splitlines():
         v, _, name = line.split()
         syms[name] = int(v, 16)
-    entries = []   # (address, kind, name)
-    missing = []   # sources whose function the ELF does not have: it predates a rename or a new file
+    found = []     # (kind, function name, or the C source when a template defines it)
+    templates = []
     for inc, path in objects:
-        if not inc.startswith(('func/', 'c/')):
-            continue
         if inc.startswith('c/'):
             rel = inc[2:-2] + '.c'
             src = os.path.join(paths.SRC_DIR, 'c', rel)
             if not os.path.exists(src):
                 src = paths.generated(os.path.join('c_src', rel))
-            if not os.path.exists(src):
-                continue
-            body = open(src).read()
-            fdef = r'^\w[\w\s\*]*?\b(\w+)\s*\([^;]*\)\s*\{'
-            m = next((x for x in re.finditer(fdef, body, re.M) if 'static' not in x.group(0)), None)
-            if not m:
-                # a function from a template macro or generated include (src/include/game,
-                # tmp/generated/include): its name after preprocessing, without the headers'
-                # own functions (static inline helpers)
-                pre = subprocess.run(['arm-none-eabi-gcc', '-E', '-P', '-x', 'c', *paths.c_include_args(), '-'],
-                                     input=body, capture_output=True, text=True).stdout
-                m = next((x for x in re.finditer(fdef, pre, re.M) if 'static' not in x.group(0)), None)
-            if not m:
-                continue   # const data in C (src/c/data), no function
-            name = m.group(1)
-            kind = 'c'
-        else:
-            body = open(path).read()
+                # generated data (tens of MB) defines no function: do not search or preprocess it
+                if not os.path.exists(src) or CONST_DATA.search(read(src)):
+                    continue
+            name = c_func_name(read(src))
+            if not name:
+                templates.append(src)
+            found.append(('c', name or src))
+        elif inc.startswith('func/'):
+            body = read(path)
             lab = re.search(r'^([A-Za-z_]\w*):', body, re.M)
-            name = lab.group(1) if lab else None
-            kind = ('arm' if re.search(r'^\s*\.arm\b', body, re.M)
+            kind = ('arm' if '.arm' in body and re.search(r'^\s*\.arm\b', body, re.M)
                     else 'lib' if '@ stays asm:' in body else 'asm')
+            found.append((kind, lab.group(1) if lab else None))
+    names = template_func_names(templates)
+    entries = []   # (address, kind, name)
+    missing = []   # sources whose function the ELF does not have: it predates a rename or a new file
+    for kind, name in found:
+        name = names.get(name, name)   # None: const data in C (src/c/data), no function
         if name in syms:
             entries.append((syms[name], kind, name))
         elif name:
@@ -308,9 +340,9 @@ def c_address_literals() -> tuple:
     """(raw address constants in src/c, files with any): numbers that should be a gba.h
     hardware name or a RAM/ROM symbol."""
     n = files = 0
-    for c in glob.glob(os.path.join(paths.SRC_DIR, 'c', '**', '*.c'), recursive=True):
+    for c in c_sources():
         k = 0
-        for m in C_ADDRESS.finditer(open(c).read()):
+        for m in C_ADDRESS.finditer(read(c)):
             v = int(m[1], 16) if m[1] else int(m[4]) if m[4] else int(m[2]) << int(m[3])
             if any(lo <= v < hi for lo, hi in MEMORY_RANGES):
                 k += 1
@@ -335,58 +367,66 @@ def name_stats() -> dict:
     """Named vs placeholder: RAM addresses in const.inc (UnkRam_<ADDR> vs a real name), the
     fields of the src/include/structs headers (unk_<off> vs a real name) and the parameters of
     the src/c functions (a0/arg0/param_1 vs a real name), as [named, total]."""
-    ram = RAM_EQU.findall(open(os.path.join(paths.ASM_DIR, 'const.inc')).read())
+    ram = RAM_EQU.findall(read(os.path.join(paths.ASM_DIR, 'const.inc')))
     fields = [f for h in glob.glob(os.path.join(paths.SRC_DIR, 'include', 'structs', '*.h'))
-              for f in STRUCT_FIELD.findall(open(h).read())]
-    args = [a for c in glob.glob(os.path.join(paths.SRC_DIR, 'c', '**', '*.c'), recursive=True)
-            for a in c_params(open(c).read())]
-    locs = [v for c in glob.glob(os.path.join(paths.SRC_DIR, 'c', '**', '*.c'), recursive=True)
-            for v in c_locals(open(c).read())]
+              for f in STRUCT_FIELD.findall(read(h))]
+    args = [a for c in c_sources() for a in c_params(read(c))]
+    locs = [v for c in c_sources() for v in c_locals(read(c))]
     return {'ram': [sum(not n.startswith('UnkRam_') for n, _ in ram), len(ram)],
             'fields': [sum(not f.startswith('unk_') for f in fields), len(fields)],
             'args': [sum(not PLACEHOLDER_ARG.match(a) for a in args), len(args)],
             'locals': [sum(not PLACEHOLDER_LOCAL.match(v) for v in locs), len(locs)]}
 
 
-def report(rep: dict, lit: dict, limit: int) -> str:
+NAME_ROWS = (('functions', 'Function names', 'F_<ADDR>'), ('ram', 'RAM names', 'UnkRam_<ADDR>'),
+             ('fields', 'Struct fields', 'unk_<off>'), ('args', 'C arguments', 'a<N>/arg<N>'),
+             ('locals', 'C locals', 'v<N>/p<N>/temp_/var_'))
+
+
+def report(rep: dict, lit: dict, limit: int, largest: bool = True) -> str:
+    """One row per unfinished metric, then the `limit` largest undecoded regions.  `largest`
+    adds the rows listing the largest items left, which change with almost every commit."""
     rom = rep['rom_size']
-    out = [f'ROM size : {rom} bytes ({rom / 1048576:.2f} MiB)',
-           f'Decoded  : {rep["decoded"]} bytes ({rep["percent_decoded"]:.3f}% of ROM)',
-           f'Incbin\'d : {rep["undecoded"]} bytes ({100 - rep["percent_decoded"]:.3f}% of ROM) across '
-           f'{len(rep["regions"])} contiguous region(s)',
-           f'Raw data : {rep["raw_data"]["bytes"]} bytes of the decoded part are plain numbers in '
-           f'.byte/.hword/.word lines (format not decoded yet; largest: '
-           + ', '.join(f'{k} {v}' for k, v in rep['raw_data']['largest'][:5]) + ')',
-           f'Literals : {lit["named"]}/{lit["literals"]} named '
-           f'({lit["named"] / max(1, lit["literals"]) * 100:.3f}%) in function pools/tables',
-           f'  placeholders: {lit.get("placeholder", 0)} of the named are UnkRam_/unk_ field names awaiting review',
-           f'  address-like: {lit["address_named"]}/{lit["address_literals"]} named '
-           f'({lit["address_named"] / max(1, lit["address_literals"]) * 100:.3f}%)']
-    code = rep.get('code')
+    out = []
+
+    def row(label, text):
+        out.append(f'{label:<15}: {text}')
+
+    def share(label, done, total, note=''):
+        if done < total:
+            row(label, f'{done}/{total} ({done / total * 100:.3f}%){note}')
+
+    if rep['undecoded']:
+        row('ROM size', f'{rom} bytes ({rom / 1048576:.2f} MiB)')
+        share('Decoded bytes', rep['decoded'], rom)
+        row("Incbin'd", f'{rep["undecoded"]} bytes in {len(rep["regions"])} contiguous region(s)')
+    raw = rep['raw_data']
+    if raw['bytes']:
+        row('Raw data', f'{raw["bytes"]} decoded bytes are plain numbers in .byte/.hword/.word lines')
+        if largest:
+            row('  largest', ', '.join(f'{k} {v}' for k, v in raw['largest'][:5]))
+    share('Literals', lit['named'], lit['literals'], ' named in function pools/tables')
+    share('  addresses', lit['address_named'], lit['address_literals'], ' named')
+    if lit['placeholder']:
+        row('  placeholders', f'{lit["placeholder"]} of the named are UnkRam_/unk_ names awaiting review')
+    code = rep['code']
     if code:
         k = code['kinds']
-        fn = k['c'][0] + k['asm'][0]
-        by = k['c'][1] + k['asm'][1]
-        out += [f'Code in C: {k["c"][0]}/{fn} functions ({k["c"][0] / max(1, fn) * 100:.3f}%), '
-                f'{k["c"][1]}/{by} bytes ({k["c"][1] / max(1, by) * 100:.3f}%) of the Thumb code',
-                f'  stays asm: {k["lib"][0]} library functions ({k["lib"][1]} bytes), '
-                f'{k["arm"][0]} ARM-mode ({k["arm"][1]} bytes); largest asm: '
-                + ', '.join(f'{n} {b}' for b, n in code['largest_asm'])]
-        if code.get('missing'):
-            out.append(f'  WARNING: {len(code["missing"])} functions are not in tmp/rebuilt.elf (renamed or new '
-                       f'since the last build; run make): ' + ', '.join(code['missing'][:8]))
-    if 'c_addresses' in rep:
-        n, files = rep['c_addresses']
-        out.append(f'C literals: {n} raw address constants in {files} src/c files (want a gba.h name or a symbol)')
-    names = rep.get('names')
-    if names:
-        def share(k):
-            a, b = names[k]
-            return f'{a}/{b} ({a / max(1, b) * 100:.3f}%)'
-        out.append('Names    : ' + ', '.join(f'{label} {share(k)} (rest {rest})' for k, label, rest in (
-            ('functions', 'functions', 'F_<ADDR>'), ('ram', 'RAM', 'UnkRam_<ADDR>'), ('fields', 'struct fields', 'unk_<off>'),
-            ('args', 'C arguments', 'a<N>/arg<N>'), ('locals', 'C locals', 'v<N>/p<N>/temp_/var_'))
-            if k in names))
+        share('Functions in C', k['c'][0], k['c'][0] + k['asm'][0])
+        share('Bytes in C', k['c'][1], k['c'][1] + k['asm'][1], ' of the Thumb code')
+        if largest and code['largest_asm']:
+            row('  largest asm', ', '.join(f'{n} {b}' for b, n in code['largest_asm']))
+        if code['missing']:
+            row('WARNING', f'{len(code["missing"])} functions are not in tmp/rebuilt.elf (renamed or new '
+                f'since the last build; run make): ' + ', '.join(code['missing'][:8]))
+    else:
+        row('Functions in C', 'unknown, no tmp/rebuilt.elf (run make)')
+    n, files = rep['c_addresses']
+    if n:
+        row('C literals', f'{n} raw address constants in {files} src/c files (want a gba.h name or a symbol)')
+    for key, label, rest in NAME_ROWS:
+        if key in rep['names']:
+            share(label, *rep['names'][key], f' named, rest {rest}')
     if limit:
         out += ['', f'Undecoded regions ({"all" if limit == len(rep["regions"]) else f"top {limit}"}, '
                 'largest first):',
@@ -437,7 +477,7 @@ def main(argv=None):
             # the counts would be short by those functions: keep the README as it is
             print(f'coverage: tmp/rebuilt.elf is out of date; not updating {args.readme} (run make)', file=sys.stderr)
             return 1
-        update_readme(args.readme, report(rep, lit, min(10, len(rep['regions']))))
+        update_readme(args.readme, report(rep, lit, min(10, len(rep['regions'])), largest=False))
     if args.json:
         with open(args.json, 'w') as fh:
             json.dump({**rep, 'regions': [[size, s, e]

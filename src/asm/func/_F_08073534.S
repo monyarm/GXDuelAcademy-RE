@@ -124,7 +124,7 @@ F_08073534:
 .L_loop:
     ldrh	r1, [r4, #0]
     movs	r0, #1
-    bl	F_08011A08
+    bl	CountCardInHand
     cmp	r0, #0
     beq	.L_skip_11
     movs	r1, #1
@@ -147,7 +147,7 @@ F_08073534:
     bne	.L_skip_9
     sub	r1, #6
     movs	r0, #1
-    bl	F_08011A08
+    bl	CountCardInHand
     cmp	r0, #0
     beq	.L_skip_9
     movs	r3, #1

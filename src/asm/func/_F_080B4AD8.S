@@ -59,7 +59,7 @@ F_080B4AD8:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
 .L_skip_2:
     movs	r0, #1
     b	.L_return

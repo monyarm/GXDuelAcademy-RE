@@ -258,7 +258,7 @@ EffectFusionFromGraveyard:
 .L_step125_release_loop:
     add	r0, r4, r5
     ldrb	r0, [r0, #0]
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r4, #1
     ldrb	r0, [r6, #0]
     cmp	r4, r0

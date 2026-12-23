@@ -33,7 +33,7 @@ F_080E88F8:
     ldr	r2, =0x00004020
     movs	r3, #0
     str	r3, [sp, #0]
-    bl	F_080DC76C
+    bl	CopyScreenMap
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8

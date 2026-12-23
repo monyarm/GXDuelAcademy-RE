@@ -9,7 +9,7 @@ void F_080EAAF0(u16 time, s32 chosen) {
 
     for (row = 0; row < 5; row++) {
         u16 x = 0;
-        u16 number = (TimedDuelScreen.unk_16_4 + row) % TimedDuelScreen.unk_16_0;
+        u16 number = (TimedDuelScreen.first_entry + row) % TimedDuelScreen.entry_count;
 
         if (chosen != row && time > (5 - row) * 8) x = (time - (5 - row) * 8) * 12;
         if (x < 240) F_080EA9E0(x + 184, row * 24 + 34, number);

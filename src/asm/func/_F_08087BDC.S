@@ -97,7 +97,7 @@ F_08087BDC:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     b	.L_return
 .L_case_11:
     ldr	r1, =CardListParams
@@ -192,14 +192,14 @@ F_08087BDC:
 .L_skip_2:
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     b	.L_case_8
 .L_case_2:
     add	r1, r2, #1
     movs	r0, #40
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
 .L_case_8:
     add	r0, r5, #0
     bl	PlaySfx

@@ -6,7 +6,7 @@ extern const u32 D_097F3818[]; /* pairs of colors */
 
 /* two colors go up and down the ramp, a step every `frames` frames */
 void F_080D633C(u16 frames) {
-    u16 step = (u16)(SysState.unk_1FC / frames) % 14u;
+    u16 step = (u16)(SysState.vblank_count / frames) % 14u;
     vu16 *colors;
     u32 pair;
 

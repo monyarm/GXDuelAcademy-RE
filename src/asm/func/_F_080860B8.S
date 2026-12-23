@@ -93,7 +93,7 @@ F_080860B8:
 .L_skip_6:
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     b	.L_skip_10
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -106,7 +106,7 @@ F_080860B8:
     movs	r0, #39
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
 .L_skip_10:
     movs	r0, #1
 .L_return:

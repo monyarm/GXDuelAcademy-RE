@@ -148,38 +148,38 @@ F_08010060:
 .L_skip_6:
     ldr	r4, .L_pool_1
     add	r0, r4, #0
-    bl	F_08072A34
+    bl	MoveCardToDeckTop
     ldr	r0, =CARD_ELEMENTAL_HERO_AVIAN
-    bl	F_08072A34
+    bl	MoveCardToDeckTop
     ldr	r0, =CARD_ELEMENTAL_HERO_BURSTINATRIX
-    bl	F_08072A34
+    bl	MoveCardToDeckTop
     ldr	r0, =CARD_SKYSCRAPER
-    bl	F_08072A34
+    bl	MoveCardToDeckTop
     mov	r6, sl
     cmp	r6, #0
     bne	.L_skip_2
     ldr	r0, =CARD_RAIGEKI
-    bl	F_08072A34
+    bl	MoveCardToDeckTop
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
     ldr	r0, =CARD_DARK_HOLE
-    bl	F_08072A34
+    bl	MoveCardToDeckTop
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
     ldr	r0, =CARD_MIRROR_FORCE
-    bl	F_08072A34
+    bl	MoveCardToDeckTop
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
     ldr	r0, =CARD_NEGATE_ATTACK
-    bl	F_08072A34
+    bl	MoveCardToDeckTop
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_2
     add	r0, r4, #0
-    bl	F_08072A34
+    bl	MoveCardToDeckTop
     b	.L_skip_2
 .L_pool_1:
     .word 0x000012E5
@@ -187,15 +187,15 @@ F_08010060:
 .L_skip_7:
     ldr	r4, =0x000018F6
     add	r0, r4, #0
-    bl	F_08072A34
+    bl	MoveCardToDeckTop
     add	r0, r4, #0
-    bl	F_08072A34
+    bl	MoveCardToDeckTop
     ldr	r0, =CARD_POWER_BOND
-    bl	F_08072A34
+    bl	MoveCardToDeckTop
     cmp	r0, #0
     bne	.L_skip_2
     ldr	r0, =CARD_POLYMERIZATION
-    bl	F_08072A34
+    bl	MoveCardToDeckTop
 .L_skip_2:
     add	sp, #4
     pop	{r3, r4, r5}

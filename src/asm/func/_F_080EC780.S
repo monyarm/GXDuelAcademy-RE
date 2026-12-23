@@ -46,7 +46,7 @@ F_080EC780:
     asr	r1, r2, #16
     mov	r2, ip
     str	r3, [sp, #4]
-    bl	F_080A80D4
+    bl	AllocateSprite
     str	r0, [r4, #0]
     movs	r1, #15
     ldrb	r7, [r0, #9]

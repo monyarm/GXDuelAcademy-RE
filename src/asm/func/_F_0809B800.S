@@ -6,7 +6,7 @@ F_0809B800:
     mov	ip, r0
     movs	r7, #0
     movs	r6, #4
-    ldr	r2, =SysState + SysState_unk_230
+    ldr	r2, =LinkState
     ldr	r5, =0x0000042C
     add	r1, r2, r5
     add	r0, r6, #0

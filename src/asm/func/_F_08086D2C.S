@@ -238,7 +238,7 @@ F_08086D2C:
 .L_skip_4:
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     b	.L_case_4
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
@@ -250,7 +250,7 @@ F_08086D2C:
     add	r1, r3, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
 .L_case_4:
     pop	{r4, r5, r6, r7}
     pop	{r0}

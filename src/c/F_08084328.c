@@ -19,7 +19,7 @@ void F_08084328(u16 page) {
     FastClearMemory(&SpecialWinScreen, sizeof(SpecialWinScreen));
     FastClearMemory(&VRAM, 0x2000);
     F_080E3ED8(&ScreenWork);
-    SysState.unk_1E4 = 0;
+    SysState.vblank_callback = NULL;
     BgResetOffsets();
     SpecialWinScreen.page = page;
     switch (page) {

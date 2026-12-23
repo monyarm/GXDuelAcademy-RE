@@ -50,7 +50,7 @@ F_08084FDC:
     ldr	r2, =0x0000141E
     str	r5, [sp, #0]
     movs	r3, #0
-    bl	F_080DC76C
+    bl	CopyScreenMap
     ldrh	r0, [r4, #0]
     movs	r2, #192
     lsl	r2, r2, #2

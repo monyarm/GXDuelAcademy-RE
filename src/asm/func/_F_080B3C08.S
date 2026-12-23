@@ -135,7 +135,7 @@ F_080B3C08:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     b	.L_return
 .L_skip_6:
     ldr	r0, =SysState
@@ -170,7 +170,7 @@ F_080B3C08:
 .L_skip_10:
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     ldr	r1, =CardListQueue
     movs	r0, #1
     ldrb	r2, [r1, #0]

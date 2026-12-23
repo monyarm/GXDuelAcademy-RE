@@ -238,7 +238,7 @@ F_08004A24:
     movs	r2, #40
     b	.L_skip_9
 .L_pool_23:
-    .word SysState + SysState_unk_230
+    .word LinkState
 .L_pool_24:
     .word 0x0000042C
 .L_pool_25:

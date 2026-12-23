@@ -520,7 +520,7 @@ F_080CE838:
     bne	.L_skip_12
     movs	r0, #12
     movs	r1, #25
-    bl	F_080CE708
+    bl	GetNextDate
     ldr	r1, =SaveData
     ldr	r6, =WeekDay - SaveData
     add	r1, r1, r6
@@ -591,7 +591,7 @@ F_080CE838:
     bne	.L_skip_13
     movs	r0, #1
     movs	r1, #1
-    bl	F_080CE708
+    bl	GetNextDate
     ldr	r1, =SaveData
     ldr	r2, =WeekDay - SaveData
     add	r1, r1, r2
@@ -662,7 +662,7 @@ F_080CE838:
     bne	.L_skip_14
     movs	r0, #2
     movs	r1, #14
-    bl	F_080CE708
+    bl	GetNextDate
     add	r4, r0, #0
     ldr	r0, =SaveData
     ldr	r6, =WeekDay - SaveData
@@ -743,7 +743,7 @@ F_080CE838:
     bne	.L_skip_15
     movs	r0, #3
     movs	r1, #14
-    bl	F_080CE708
+    bl	GetNextDate
     add	r4, r0, #0
     ldr	r0, =SaveData
     ldr	r1, =WeekDay - SaveData
@@ -1353,7 +1353,7 @@ F_080CE838:
 .L_skip_26:
     add	r0, r7, #0
     add	r1, r5, #0
-    bl	F_080CE7A0
+    bl	GetFourthFriday
     add	r6, r0, #0
     ldr	r4, =SaveData
     ldr	r3, =WeekDay - SaveData

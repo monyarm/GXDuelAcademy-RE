@@ -35,7 +35,7 @@ EventGivePack:
     bl	ClearScreenFade
     ldr	r5, =str_acquired_5_s_7
     mov	r0, r8
-    bl	F_080BDC30
+    bl	GetPackName
     add	r2, r0, #0
     add	r0, r7, #0
     add	r1, r5, #0

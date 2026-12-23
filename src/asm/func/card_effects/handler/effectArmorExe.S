@@ -139,7 +139,7 @@ EffectArmorExe:
     cmp	r0, #0
     beq	.L_skip_21
     add	r0, r3, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_skip_21:
     add	r5, #1
     cmp	r5, #9

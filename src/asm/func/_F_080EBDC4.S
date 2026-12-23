@@ -18,24 +18,24 @@ F_080EBDC4:
     movs	r0, #0
     movs	r1, #0
     add	r2, r5, #0
-    bl	F_080A80D4
+    bl	AllocateSprite
     ldr	r4, =UnkRam_03002F70
     str	r0, [r4, #0]
     movs	r0, #0
     movs	r1, #0
     add	r2, r5, #0
-    bl	F_080A80D4
+    bl	AllocateSprite
     str	r0, [r4, #4]
     add	r5, #2
     movs	r0, #0
     movs	r1, #0
     add	r2, r5, #0
-    bl	F_080A80D4
+    bl	AllocateSprite
     str	r0, [r4, #8]
     movs	r0, #0
     movs	r1, #0
     add	r2, r5, #0
-    bl	F_080A80D4
+    bl	AllocateSprite
     str	r0, [r4, #12]
     ldr	r1, [r4, #4]
     movs	r0, #32

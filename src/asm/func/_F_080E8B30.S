@@ -24,13 +24,13 @@ F_080E8B30:
     str	r4, [sp, #0]
     add	r2, r5, #0
     movs	r3, #0
-    bl	F_080DC76C
+    bl	CopyScreenMap
     ldr	r0, =VRAM + 0xD000
     ldr	r1, =bg_title_logo_en_map_1
     str	r4, [sp, #0]
     add	r2, r5, #0
     movs	r3, #0
-    bl	F_080DC76C
+    bl	CopyScreenMap
 .ifdef REGION_JP
     ldr	r0, =0x060039A0
 .else
@@ -51,7 +51,7 @@ F_080E8B30:
     str	r2, [sp, #0]
     add	r2, r5, #0
     movs	r3, #0
-    bl	F_080DC76C
+    bl	CopyScreenMap
     add	sp, #4
     pop	{r4, r5}
     pop	{r0}

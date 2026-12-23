@@ -3,7 +3,7 @@
 F_080DDEE0:
     push	{r4, r5, r6, r7, lr}
     add	r7, r0, #0
-    ldr	r5, =SysState + SysState_unk_230
+    ldr	r5, =LinkState
     ldr	r1, =0x0000033F
     add	r0, r5, r1
     ldrb	r0, [r0, #0]
@@ -69,7 +69,7 @@ F_080DDEE0:
     add	r0, r5, r3
     strb	r2, [r0, #0]
 .L_skip_4:
-    ldr	r1, =SysState + SysState_unk_230
+    ldr	r1, =LinkState
     movs	r0, #216
     lsl	r0, r0, #2
     add	r2, r1, r0
@@ -87,7 +87,7 @@ F_080DDEE0:
 .L_skip_2:
     add	r0, r7, #0
     bl	F_080DDDA0
-    ldr	r2, =SysState + SysState_unk_230
+    ldr	r2, =LinkState
     ldr	r3, =0x00000434
     add	r1, r2, r3
     strh	r0, [r1, #0]
@@ -102,7 +102,7 @@ F_080DDEE0:
     bne	.L_skip_3
     bl	F_080DDA44
 .L_skip_3:
-    ldr	r0, =SysState + SysState_unk_230
+    ldr	r0, =LinkState
     ldr	r3, =0x00000434
     add	r2, r0, r3
     ldrh	r1, [r2, #0]

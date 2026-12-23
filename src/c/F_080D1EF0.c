@@ -6,7 +6,7 @@
 void F_080E347C(u32, u32, u16, u32);
 
 void F_080D1EF0(void) {
-    u16 frame = (SysState.unk_1FC >> 4) % 3u;
+    u16 frame = (SysState.vblank_count >> 4) % 3u;
 
     switch (ShopState.slide) {
         case 0:

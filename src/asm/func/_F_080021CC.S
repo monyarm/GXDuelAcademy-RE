@@ -25,7 +25,7 @@ F_080021CC:
     mov	r1, r9
     mov	r2, r8
     add	r3, r7, #0
-    bl	F_08002138
+    bl	DrawTile4bppOn8bpp
     movs	r0, #32
     add	r8, r0
     movs	r0, #8
@@ -36,7 +36,7 @@ F_080021CC:
     mov	r1, r9
     mov	r2, r8
     add	r3, r7, #0
-    bl	F_08002138
+    bl	DrawTile4bppOn8bpp
     movs	r0, #32
     add	r8, r0
     add	r6, #8
@@ -46,7 +46,7 @@ F_080021CC:
     mov	r1, r9
     mov	r2, r8
     add	r3, r7, #0
-    bl	F_08002138
+    bl	DrawTile4bppOn8bpp
     movs	r0, #32
     add	r8, r0
     mov	r0, sl
@@ -55,7 +55,7 @@ F_080021CC:
     mov	r1, r9
     mov	r2, r8
     add	r3, r7, #0
-    bl	F_08002138
+    bl	DrawTile4bppOn8bpp
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4

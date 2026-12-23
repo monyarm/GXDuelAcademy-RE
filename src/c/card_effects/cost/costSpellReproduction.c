@@ -22,7 +22,7 @@ s32 CostSpellReproduction(struct CardEffectArgs *args) {
                 u32 location = Duelist[args->player].hand[i];
                 u32 card = LOCATION_U8_CARD(location).card;
                 if (CARD_STATS_RACE(card_stats[card]) == TYPE_SPELL && location != args->location)
-                    RemoveCardFromEffectRegister(location);
+                    AddLocationToCardList(location);
             }
             OpenEffectCardList(2, 1);
             EffectContext.cost_step++;

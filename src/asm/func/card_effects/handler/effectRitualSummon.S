@@ -118,7 +118,7 @@ EffectRitualSummon:
     mov	r1, sp
     add	r0, r1, r5
     ldrb	r0, [r0, #0]
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r5, #1
     ldrb	r2, [r4, #0]
     cmp	r5, r2
@@ -245,7 +245,7 @@ EffectRitualSummon:
     cmp	r0, #0
     ble	.L_skip_9
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r7, #1
 .L_skip_9:
     add	r5, #1
@@ -285,7 +285,7 @@ EffectRitualSummon:
     cmp	r0, #0
     ble	.L_skip_10
     add	r0, r4, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r7, #1
 .L_skip_10:
     add	r5, #1

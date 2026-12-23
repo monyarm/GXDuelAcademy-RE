@@ -13,7 +13,7 @@ F_080B93F4:
     lsr	r2, r4, #2
     movs	r0, #1
     movs	r1, #10
-    bl	F_080AE0C0
+    bl	PulsePaletteColor
     ldr	r3, =CardListScreen
     ldr	r2, =CardListScreen_unk_180C_0
     add	r1, r3, r2

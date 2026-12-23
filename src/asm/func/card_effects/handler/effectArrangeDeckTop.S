@@ -126,7 +126,7 @@ EffectArrangeDeckTop:
     add	r0, r4, r0
     add	r0, r0, r7
     ldrb	r0, [r0, #0]
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
     add	r4, #1
     cmp	r4, r5
     blt	.L_loop

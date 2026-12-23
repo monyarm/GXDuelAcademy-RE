@@ -4,7 +4,7 @@
 #include "game/card.h"
 
 /* how many copies of a card (its Konami id) the player has in the hand */
-s32 F_08011A08(u32 player, u32 id) {
+s32 CountCardInHand(u32 player, u32 id) {
     s32 count = 0;
     s32 i;
 

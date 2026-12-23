@@ -39,7 +39,7 @@ F_080CA08C:
     movs	r2, #136
     lsl	r2, r2, #2
     movs	r3, #1
-    bl	F_080DC76C
+    bl	CopyScreenMap
     add	r7, #2
     ldr	r3, =UnkRam_02019E32
     ldrh	r2, [r3, #0]

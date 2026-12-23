@@ -2,7 +2,7 @@
 // its screen maps.  Offsets are file offsets; "first_tile" = map tile number
 // of block tile 0 (VRAM tile of the block minus the map copy's tile offset);
 // banks are BG palette banks.  Maps and tile offsets come from the loading
-// code (F_080DC76C calls); see tools/find_loads.py.
+// code (CopyScreenMap calls); see tools/find_loads.py.
 // "run": the stretch of ROM the entry's objects sit in (tmp/generated/ld/<tool>/<run>.ld,
 // INCLUDEd by src/ld; per part {"tiles": .., "palettes": ..} when they lie apart);
 // an entry without one is new data, linked after the original data (gxda.ldruns).
@@ -59,7 +59,7 @@
   "puzzle": {"run": "puzzle", "dir": "ui/bg", "tiles": "0x1521A48", "tiles_size": "0x600", "first_tile": 1,
     "maps": [{"at": "0x1522068", "width": 30, "rows": 20, "bank_offset": 1}, {"at": "0x1522518", "width": 30, "rows": 20, "bank_offset": 1},
              {"at": "0x15229C8", "width": 32, "rows": 20, "bank_offset": 1},
-             // strips placed by _F_080CA08C (F_080DC76C / F_080C9DA4, bank 1)
+             // strips placed by _F_080CA08C (CopyScreenMap / F_080C9DA4, bank 1)
              {"at": "0x1522EC8", "width": 32, "rows": 2, "bank_offset": 1}, {"at": "0x1522F48", "width": 32, "rows": 1, "bank_offset": 1}],
     "palettes": [{"at": "0x1522048", "colors": 16, "bank": 1}],
     "view_palettes": [{"at": "0x144D1CC", "colors": 16, "bank": 0}]},
@@ -132,7 +132,7 @@
     "palette_sets": {"at": "0x1510F14", "colors": 16, "count": 3, "bank": 1}},
   // Room screen overlays (pointer triples {tiles, palette, map, 0}; tiles and
   // maps sized): the message window panel at the bottom (_F_0809C9A8, triple
-  // at 0x13E9130) and the location name banner at the top (F_0809CD50,
+  // at 0x13E9130) and the location name banner at the top (DrawLocationBanner,
   // triple at 0x13E9660; its palette also colors the clock icons)
   "message_window": {"run": "message_window", "dir": "ui/bg", "tiles": "0x13E9144", "tiles_size": "0x2A0", "first_tile": 1, "sized": true,
     "maps": [{"at": "0x13E93F4", "width": 32, "rows": 9}],

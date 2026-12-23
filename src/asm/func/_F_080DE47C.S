@@ -13,7 +13,7 @@ F_080DE47C:
     ble	.L_skip
     b	.L_skip_2
 .L_skip:
-    ldr	r4, =SysState + SysState_unk_666
+    ldr	r4, =LinkState + LinkState_unk_436
     add	r0, r4, #0
     bl	F_080DDEE0
     sub	r3, r4, #6
@@ -97,7 +97,7 @@ F_080DE47C:
     add	r2, r2, r4
     add	r1, r1, r2
     lsl	r3, r3, #1
-    ldr	r7, =SysState + SysState_unk_644
+    ldr	r7, =LinkState + LinkState_unk_414
     add	r3, r3, r7
     ldrh	r7, [r3, #0]
     lsl	r2, r7, #1
@@ -109,7 +109,7 @@ F_080DE47C:
     bl	CpuSet
     ldrh	r1, [r5, #0]
     lsl	r0, r1, #1
-    ldr	r2, =SysState + SysState_unk_644
+    ldr	r2, =LinkState + LinkState_unk_414
     add	r0, r0, r2
     ldrh	r1, [r0, #0]
     add	r1, #1
@@ -121,7 +121,7 @@ F_080DE47C:
     lsl	r0, r0, #1
     add	r0, r8
     ldrh	r0, [r0, #0]
-    ldr	r7, =SysState + SysState_unk_662_0
+    ldr	r7, =LinkState + LinkState_unk_432_0
     strh	r0, [r7, #0]
     movs	r0, #206
     lsl	r0, r0, #2
@@ -178,13 +178,13 @@ F_080DE47C:
     strh	r2, [r1, #0]
     ldrh	r3, [r5, #0]
     lsl	r0, r3, #1
-    ldr	r4, =SysState + SysState_unk_644
+    ldr	r4, =LinkState + LinkState_unk_414
     add	r0, r0, r4
     strh	r2, [r0, #0]
     ldrh	r0, [r5, #0]
     add	r0, #1
     strh	r0, [r5, #0]
-    ldr	r7, =SysState + SysState_unk_64C
+    ldr	r7, =LinkState + LinkState_unk_41C
     ldr	r0, [r7, #0]
     add	r0, #1
     str	r0, [r7, #0]

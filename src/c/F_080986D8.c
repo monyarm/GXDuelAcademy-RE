@@ -12,7 +12,7 @@ void F_080986D8(const void *text) {
     TextState.large = 1;
     SELECT_FONT_GLYPHS();
     if (text) {
-        F_08098504(2, 2, 32, 16 << 8 | 12, text);
+        DrawOutlinedWrappedText(2, 2, 32, 16 << 8 | 12, text);
         CopyTextToBg((u8 *)&OBJ_VRAM + 0x7800, 0);
     } else {
         FastClearMemory((u8 *)&OBJ_VRAM + 0x7800, 0x800);

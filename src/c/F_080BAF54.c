@@ -4,7 +4,7 @@
 
 /* draws the tutorial's pointing hand, moving a little: from above, below, the left or the right */
 void F_080BAF54(u32 position, u16 direction) {
-    u16 shift = (SysState.unk_1FC >> 2) % 3u;
+    u16 shift = (SysState.vblank_count >> 2) % 3u;
     u16 shape;
     u16 tile;
 

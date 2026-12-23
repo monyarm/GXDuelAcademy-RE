@@ -20,7 +20,7 @@ F_080A533C:
     asr	r0, r0, #16
     lsr	r2, r5, #16
     movs	r1, #142
-    bl	F_080A80D4
+    bl	AllocateSprite
     lsl	r1, r4, #2
     movs	r3, #166
     lsl	r3, r3, #3

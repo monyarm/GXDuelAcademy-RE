@@ -25,7 +25,7 @@ void SetUpRoomBackgrounds(void) {
     REG_BG2CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(30);
     REG_BG3CNT = BGCNT_PRIO(2) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(31);
     CallsFastClearMemory((void *)&VRAM, 0x18000);
-    SysState.unk_1E4 = (u32)ScrollRoomBackgrounds;
+    SysState.vblank_callback = ScrollRoomBackgrounds;
     F_080A7D64(UnkRam_030019B0);
     F_080A17A8();
     for (i = 0; i < 3; i++) F_080BD690(i, table_17D70A4[i].unk_4, table_17D70A4[i].unk_0);

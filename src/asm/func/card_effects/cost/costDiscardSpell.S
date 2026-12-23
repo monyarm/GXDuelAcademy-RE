@@ -101,7 +101,7 @@ CostDiscardSpell:
     cmp	r2, r0
     beq	.L_skip_6
     add	r0, r2, #0
-    bl	RemoveCardFromEffectRegister
+    bl	AddLocationToCardList
 .L_skip_6:
     add	r5, #1
     ldrb	r3, [r4, #0]

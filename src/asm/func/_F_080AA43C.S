@@ -58,7 +58,7 @@ F_080AA43C:
     ldr	r1, =REG_BG3VOFS
     movs	r0, #248
     strh	r0, [r1, #0]
-    bl	F_080A96A0
+    bl	DrawEnglishKeyboard
 .L_skip_2:
     movs	r1, #128
     lsl	r1, r1, #19

@@ -108,7 +108,7 @@ F_080866B0:
     movs	r0, #18
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
     b	.L_return
 .L_pool_1:
     .word SysState
@@ -128,7 +128,7 @@ F_080866B0:
     movs	r1, #0
     movs	r2, #0
     movs	r3, #0
-    bl	F_080B2508
+    bl	PushCardListCommand
 .L_return:
     pop	{r4, r5}
     pop	{r0}

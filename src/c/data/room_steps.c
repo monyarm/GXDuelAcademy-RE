@@ -42,7 +42,7 @@ u16 F_0809FA8C(void);
 u16 F_0809E468(void);
 u16 F_0809E4A0(void);
 u16 ShowMorningThought(void);
-u16 F_0809FB74(void);
+u16 EndDay(void);
 u16 F_0809FC40(void);
 u16 F_0809FC50(void);
 u16 F_0809FC60(void);
@@ -82,11 +82,11 @@ const StepFunc room_steps[] = {
 
 /* RunRoomAtNight */
 const StepFunc night_room_steps[] = {
-    RoomUiInit, F_0809E780,         F_0809E598,         ShowBedtimeThought, F_0809E95C,
-    F_0809EA88, RenderRoomMenu,     F_0809F0F4,         F_0809F118,         RoomMenuInputHandler,
-    F_0809F3DC, F_0809F48C,         F_0809F594,         F_0809F68C,         F_0809F960,
-    F_0809FA8C, ShowBedtimeThought, F_0809E468,         F_0809E4A0,         F_0809E780,
-    F_0809E598, ShowBedtimeThought, ShowMorningThought, F_0809FB74,         NULL,
+    RoomUiInit,     F_0809E780, F_0809E598, ShowBedtimeThought,   F_0809E95C,         F_0809EA88,
+    RenderRoomMenu, F_0809F0F4, F_0809F118, RoomMenuInputHandler, F_0809F3DC,         F_0809F48C,
+    F_0809F594,     F_0809F68C, F_0809F960, F_0809FA8C,           ShowBedtimeThought, F_0809E468,
+    F_0809E4A0,     F_0809E780, F_0809E598, ShowBedtimeThought,   ShowMorningThought, EndDay,
+    NULL,
 };
 
 /* RunShopVisit */
