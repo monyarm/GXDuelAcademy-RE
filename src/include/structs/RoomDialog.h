@@ -1,7 +1,7 @@
 #ifndef ROOM_DIALOG_H
 #define ROOM_DIALOG_H
 
-/* the dialogue window of the room; fields unk_<offset> until named */
+/* the dialogue window of the room */
 struct RoomDialog
 {
     s16 unk_0;

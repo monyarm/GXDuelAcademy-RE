@@ -1,7 +1,6 @@
 #include "global.h"
-
-extern u32 CardTrade;
+#include "structs/CardTrade.h"
 
 void F_080C86CC(void) {
-    FastClearMemory(&CardTrade, 56);
+    FastClearMemory(&CardTrade, sizeof(CardTrade));
 }

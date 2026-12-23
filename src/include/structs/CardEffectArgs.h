@@ -27,16 +27,16 @@ enum CardEffectEvent
     CARD_EFFECT_EVENT_DAMAGE = 21,
 } __attribute__((packed));
 
-/* The record the card-effect dispatchers (EffectDispatchCondition/Execute) and the per-card
-   handlers receive in r0; DuelState+0x24 points at one.  Layout from the handlers' accesses
-   (_F_0803B2F4 matches with it); fields unk_<offset>[_<bit>] until named. */
+/* A link of the effect chain (EffectContext.chain), and what the card-effect dispatchers (EffectDispatchCondition/Execute) and the per-card
+   handlers receive in r0.  Layout from the handlers' accesses
+   (_F_0803B2F4 matches with it). */
 struct CardEffectArgs
 {
     u16 player:1;
     u16 location:8;  /* the effect card's player << 7 | index into Duelist.cards */
     u16 sub_event:4; /* trigger variant within the event (6 for Harpies' Hunting Ground and Fusion Gate;
                        SelectTargetEquip switches on 1..6; Granadora's 3/4) */
-    enum CardEffectEvent event:6 __attribute__((packed)); /* crosses the halfword, like DuelCard.zone */
+    enum CardEffectEvent event:6 __attribute__((packed));
     u8 negated:1; /* queued action 80 (NegateChainLink) sets it on the chain link that EffectNegateActivation
                      negates; its handler then does nothing */
     u8 unk_2_4:1; /* set beside `negated` when action 80 has a parameter */
@@ -45,9 +45,15 @@ struct CardEffectArgs
     u16 unk_4; /* event-dependent payload: location for DestroySummoned, LP amount for GainLpOnBattleDamage,
                   packed [player, slot] for Cut4657, or the first operand for the event's trigger */
     u16 unk_6; /* second event-dependent payload: location for SasukeSamurai4 and MechaDogMarron */
-    u8 target_count:4; /* the targets chosen so far (AddEffectTarget) */
+    u8 target_count:4;
     u8 unk_8_4:4;
-    u8 targets[3]; /* their locations; those of a ChainLink run on into its unk_C */
+    u8 targets[8]; /* their locations */
+    u8 unk_11_0:5;
+    u8 unk_11_5:1;
+    u8 unk_11_6:2;
+    u8 unk_12[2];
+    u16 unk_14;
+    u8 unk_16[2];
 };
 
 /* the player bit as the code tests it, through byte 0 */

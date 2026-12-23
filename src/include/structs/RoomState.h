@@ -3,7 +3,6 @@
 
 #include "structs/SysState.h"
 
-/* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct RoomState
 {
     ScreenFunc next_screen; /* started instead of the next day if set (StartNameEntry) */
@@ -13,7 +12,7 @@ struct RoomState
     u16 unk_A;
     const u16 *script; /* the next command of the running event */
     u16 unk_10;
-    s16 wait_frames; /* EventWait, ShowBedtimeThought */
+    s16 wait_frames;
     u16 counters[8]; /* of the running command, cleared before the next */
     u32 unk_24;
     u8 unk_28[6];
@@ -47,7 +46,7 @@ struct RoomState
     u8 unk_154_0:1;
     u8 command_started:1; /* the running command has done its first frame */
     u8 script_jumped:1;   /* the command set script itself */
-    u8 unk_154_3:1;       /* cleared by the background command */
+    u8 unk_154_3:1;
     u8 unk_154_4:1;
     u8 unk_154_5:1;
     u8 unk_154_6:1;

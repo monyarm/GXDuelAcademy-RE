@@ -17,7 +17,7 @@ void F_080AA280(void);
 void F_080AA43C(void) {
     FadeScreenToBlack();
     FastClearMemory(&VRAM, 0x10000);
-    FastClearMemory(&OAM, 0x400);
+    FastClearMemory(&OAM, sizeof(OAM));
     BgResetOffsets();
     FadeScreenToBlack();
     SetTextCanvas(NameEntryCanvas);

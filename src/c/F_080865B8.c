@@ -18,7 +18,7 @@ void F_08086550(void);
 void F_080865B8(void) {
     SysState.vblank_callback = NULL;
     BgResetOffsets();
-    FastClearMemory(CardListScreen.bg_maps[1], 0x800);
+    FastClearMemory(CardListScreen.bg_maps[1], sizeof(CardListScreen.bg_maps[1]));
     F_080BA09C();
     RenderDuelFieldBackground();
     LoadDataInWordChuncks((u8 *)&PLTT + 0x1E0, ui_card_list_check_icon_pal, 32);

@@ -1,21 +1,15 @@
 #include "global.h"
 #include "structs/TimedDuelScreen.h"
 
-struct Off0
-{
-    u8 _pad0[22];
-    u8 m22;
-};
+void F_080EA7B8(u8 *map, u16 level);
+
+/* the numbers of the five levels shown */
 void F_080EA7DC(void) {
-    s32 v0;
-    s32 v1;
-    s32 v2;
-    v2 = (u32)&VRAM + 2304;
-    v1 = 0;
-    do {
-        v0 = ((struct Off0 *)&TimedDuelScreen)->m22;
-        F_080EA7B8(v2, (u16)__modsi3(((u32)v0 >> 4) + v1, (u32)(v0 << 28) >> 28));
-        v2 = v2 + 192;
-        v1 = v1 + 1;
-    } while (v1 <= 4);
+    u8 *map = (u8 *)&VRAM + 0x900;
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        F_080EA7B8(map, (TimedDuelScreen.first_entry + i) % TimedDuelScreen.entry_count);
+        map += 0xC0;
+    }
 }

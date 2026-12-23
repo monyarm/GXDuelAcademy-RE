@@ -44,8 +44,7 @@ enum CardFlag
 
 /* One card of a duelist, Duelist[loc >> 7].cards[loc & 0x7F] for a card-location byte loc
    (0xFF = none). The stats start as the card's card_stats word (ResetCardStats) and hold the
-   current values after effects (RefreshCardStats rewrites them from F_08012460's computed record).
-   Fields unk_<offset>[_<bit>] until named. */
+   current values after effects (RefreshCardStats rewrites them from F_08012460's computed record). */
 struct DuelCard
 {
     u16 card:15;
@@ -66,11 +65,11 @@ struct DuelCard
     /* turns left until the card is destroyed (0: no limit); action 81 sets it, EffectDestroyAtEndPhase starts
        it at 5. It crosses into the next word: packed for the modern gcc that writes the offsets */
     u16 lifetime:4 __attribute__((packed));
-    u8 unk_10_2:3;       /* _F_0801C92C writes, _F_0801D7DC / CanMonsterAttack read */
+    u8 unk_10_2:3;
     u32 battled_with:12; /* the location of the card it battled last; action 96 sets it for both */
     u32 unk_12_1:15;
     u16 effect_value; /* per-card effect memory: Homunculus's chosen attribute, 0xFFFF for Copycat (_F_0800FA38) */
-    u8 turn_counter; /* turns on the field */
+    u8 turn_counter;
     u8 spell_counters;
     u8 link_target; /* card-location byte this card is linked to, 0xFF none (UnlinkCard) */
     u8 link_kind;   /* 1..15, the kind of that link (some readers mask it with 15) */
@@ -78,7 +77,7 @@ struct DuelCard
     u8 unk_1A_4:4;
     u8 unk_1B;
     u16 linked_by[16]; /* cards linked to this one: card-location byte | kind << 8 (_F_0800ED68) */
-    u32 flags[5];      /* a bit per enum CardFlag */
+    u32 flags[5];
 }; /* size 0x50 */
 
 #endif

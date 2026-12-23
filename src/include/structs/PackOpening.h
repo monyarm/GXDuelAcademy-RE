@@ -3,7 +3,7 @@
 
 #include "game/objanime.h"
 
-/* the screen that opens a booster pack; fields unk_<offset>[_<bit>] until named */
+/* the screen that opens a booster pack */
 struct PackOpening
 {
     u8 unk_0[0x17A0];
@@ -17,9 +17,9 @@ struct PackOpening
     u8 unk_17A9;
     u16 unk_17AA;
     u8 unk_17AC;
-    u8 step; /* RunPackOpening */
+    u8 step;
     u8 unk_17AE[2];
-    struct ObjAnime glows[5]; /* one per card (F_080D1B98) */
+    struct ObjAnime glows[5];
 };
 
 extern struct PackOpening PackOpening;

@@ -1,34 +1,28 @@
 #include "global.h"
 #include "structs/SysState.h"
 
-void F_080E3ED8(u32 a0) {
-    s32 v0;
-    v0 = *((u16 *)&REG_DISPCNT);
-    CallsFastClearMemory(&(*((u8(*)[])(u32)&OBJ_PLTT)), 128 << 2);
-    switch (FIELD(v0, 0, 3)) {
+void CallsFastClearMemory(void *dst, u32 size);
+void F_080E2BF4(void);
+
+/* clears the sprites' palettes and tiles, and takes the OAM copy to use unless it is NULL */
+void F_080E3ED8(void *oam) {
+    s32 mode = REG_DISPCNT;
+
+    CallsFastClearMemory(&OBJ_PLTT, sizeof(OBJ_PLTT));
+    switch (FIELD(mode, 0, 3)) {
         case 0:
-
         case 1:
-
         case 2:
-            CallsFastClearMemory(&(*((u8(*)[])(u32)&OBJ_VRAM)), 128 << 8);
+            CallsFastClearMemory(&OBJ_VRAM, sizeof(OBJ_VRAM));
             break;
-
-        case 3:
-
+        case 3: /* the bitmap modes use the first half */
         case 4:
-            CallsFastClearMemory(((u32)(&(*((u8(*)[])(u32)&OBJ_VRAM)))) + 16384, 128 << 7);
+            CallsFastClearMemory(&OBJ_VRAM[sizeof(OBJ_VRAM) / 2], sizeof(OBJ_VRAM) / 2);
             break;
-
         case 5:
-            CallsFastClearMemory(((u32)(&(*((u8(*)[])(u32)&OBJ_VRAM)))) + 16384, 128 << 7);
+            CallsFastClearMemory(&OBJ_VRAM[sizeof(OBJ_VRAM) / 2], sizeof(OBJ_VRAM) / 2);
             break;
     }
-
-    if (a0 != 0) {
-        v0 = 222;
-        *((s32 *)(((u32)(&SysState)) + (v0 << 1))) = a0;
-    }
+    if (oam != NULL) SysState.obj_affine = oam;
     F_080E2BF4();
-    return;
 }

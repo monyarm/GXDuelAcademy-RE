@@ -7,7 +7,8 @@
 void F_080DBC70(void);
 
 void F_080DBD08(const void *record) {
-    LoadDataInWordChuncks(SysState.link_queue->records[SysState.link_queue->next], record, 14);
+    LoadDataInWordChuncks(SysState.link_queue->records[SysState.link_queue->next], record,
+                          sizeof(SysState.link_queue->records[0]));
     SysState.link_queue->next++;
     SysState.link_queue->next &= 63;
     F_080DBC70();

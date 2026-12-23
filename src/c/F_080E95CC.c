@@ -14,7 +14,7 @@ s32 F_080E95CC(void) {
     if (GetFlag(80)) {
         if (GetDuelStatByType(5, 0) == -GetDuelStatByType(5, 6)) return 0;
         for (i = 0; i <= 60; i++) {
-            if (!SaveData.unk_5FD4[i].won) return 0;
+            if (!SaveData.puzzles[i].won) return 0;
         }
         SetFlag(81);
         return 1;

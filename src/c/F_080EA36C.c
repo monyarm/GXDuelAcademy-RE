@@ -11,7 +11,7 @@ s32 F_080EA5A4(void);
 
 /* the puzzle's steps: slide in, .., slide out */
 s32 F_080EA36C(void) {
-    if (TimedDuelScreen.unk_18_12) {
+    if (TimedDuelScreen.puzzle_open) {
         F_080E97B4();
     } else {
         switch (TimedDuelScreen.puzzle_step) {

@@ -8,13 +8,13 @@
 struct ObjAnime
 {
     const struct SpriteLayout *layout;
-    const struct SpritePattern *pattern; /* the current frame: its OBJ pieces */
-    const struct SpriteAnim *anim;       /* the current animation: its steps */
-    u8 wait;                             /* frames left of the current step */
-    u8 frame;                            /* index of the current step */
+    const struct SpritePattern *pattern;
+    const struct SpriteAnim *anim;
+    u8 wait;
+    u8 frame;
     u8 speed; /* a step's duration is divided by it (fixed_wait: it is the duration) */
     u8 unk_F;
-    u16 tile; /* first OBJ tile */
+    u16 tile;
     u8 palette:4;
     u8 loop:1;
     u8 ended:1;

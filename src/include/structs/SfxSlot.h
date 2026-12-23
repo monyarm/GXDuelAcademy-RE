@@ -2,8 +2,7 @@
 #define SFX_SLOT_H
 
 /* One of the 8 sound-effect slots in SoundDriver (+0x224, 0x28 bytes each; UpdateSfxSlot runs
-   one, StartSfx looks for a free one): a playing effect takes over a PSG/PCM track. Fields
-   unk_<offset>[_<bit>] until named. */
+   one, StartSfx looks for a free one): a playing effect takes over a PSG/PCM track. */
 struct SfxSlot
 {
     u32 unk_0;

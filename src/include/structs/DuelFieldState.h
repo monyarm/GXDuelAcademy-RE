@@ -3,12 +3,11 @@
 
 #include "structs/ObjAnime.h"
 
-/* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct DuelFieldState
 {
     u8 unk_0_0:1;
     u16 unk_0_1:8 __attribute__((packed));
-    u16 step:8 __attribute__((packed)); /* of the running effect: a cut-in, a new field mat, ... */
+    u16 step:8 __attribute__((packed));
     u32 unk_0_17:8;
     u32 layout:2; /* of the duel field, 0..2 (duel_field_maps) */
     u32 unk_0_27:5;
@@ -18,7 +17,7 @@ struct DuelFieldState
     u16 unk_A;
     u16 unk_C;
     u16 unk_E;
-    u16 unk_10[2]; /* indexed (_F_08099668) */
+    u16 unk_10[2];
     u8 unk_14;
     u8 unk_15[1];
     u16 unk_16;
@@ -56,8 +55,8 @@ struct DuelFieldState
     u8 unk_61;
     u8 unk_62;
     u8 unk_63[1];
-    u16 unk_64;
-    u8 unk_66[0x2A];
+    u16 places[16];
+    u8 unk_84[0xC];
     u32 unk_90_0:22;
     u32 unk_90_22:10;
     u8 unk_94_0:1;

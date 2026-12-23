@@ -5,7 +5,7 @@
 struct CardPosition
 {
     u32 player:1;
-    u32 zone:7; /* enum Zone */
+    u32 zone:7;
     u32 index:6;
     u32 defense_position:1;
     u32 face_up:1;

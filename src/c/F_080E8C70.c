@@ -10,7 +10,7 @@ void FadeScreenToBlack(void);
 extern u8 UnkRam_0203B120[], UnkRam_0202B120[];
 
 s32 F_080E8C70(void) {
-    FastClearMemory(&VRAM, 0x18000);
+    FastClearMemory(&VRAM, sizeof(VRAM));
     SysState.unk_174 = 0x1001;
     ResetBgAffine();
 #ifdef REGION_JP

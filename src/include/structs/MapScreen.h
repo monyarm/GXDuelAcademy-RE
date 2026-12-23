@@ -3,7 +3,6 @@
 
 #include "game/screen.h"
 
-/* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct MapScreen
 {
     u32 unk_0_0:4;

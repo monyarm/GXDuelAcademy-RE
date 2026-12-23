@@ -16,7 +16,7 @@ s32 F_0809C044(s32 number) {
 
         RoomState.unk_154_6 = 1;
         for (i = 0; i < 2; i++) {
-            if (RoomNpcs.layers[i].unk_0 == character) {
+            if (RoomNpcs.manager.layers[i].unk_0 == character) {
                 F_0800169C(i, expression, MessageText);
                 break;
             }

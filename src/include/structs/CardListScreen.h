@@ -3,7 +3,6 @@
 
 #include "structs/CardListData.h"
 
-/* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct CardListScreen
 {
     u16 bg_maps[3][32][32];        /* three 32x32 BG screen maps (u16 cells); the code writes single cells */
@@ -26,14 +25,14 @@ struct CardListScreen
     u32 unk_180C_11:7;
     u16 unk_180C_18:7 __attribute__((packed));
     u32 unk_180C_25:7;
-    void (*draw_entry)(s32 x, s32 y, struct CardListEntry *entry); /* one row of the list */
+    void (*draw_entry)(s32 x, s32 y, struct CardListEntry *entry);
     void (*unk_1814)(u32);
     u8 unk_1818_0:1;
     u8 unk_1818_1:5;
     u8 unk_1818_6:2;
     u8 unk_1819[3];
     u32 menu_entries; /* a bit per entry the menu shows, by its number */
-    u16 menu_entry:5; /* the chosen one */
+    u16 menu_entry:5;
     u16 unk_1820_5:5;
     u8 unk_1820_10:4;
     u16 unk_1820_14:1;
@@ -92,7 +91,7 @@ extern struct CardListScreen CardListScreen;
 struct CardListView
 {
     u32 unk_0_0:6;
-    u32 top:12;   /* the first entry shown */
+    u32 top:12;
     u32 cursor:8; /* below it */
     u32 unk_0_26:6;
 };

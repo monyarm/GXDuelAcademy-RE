@@ -1,7 +1,6 @@
 #ifndef PROMPT_STATE_H
 #define PROMPT_STATE_H
 
-/* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct PromptState
 {
     u8 unk_0_0:1;

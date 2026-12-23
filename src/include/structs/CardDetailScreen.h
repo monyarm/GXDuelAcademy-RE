@@ -15,7 +15,7 @@ struct CardDetailScreen
     s32 atk;
     s32 def;
     s32 unk_14;
-    s32 unk_18; /* REG_BG1HOFS */
+    s32 unk_18;
     s32 unk_1C;
     s32 text_height;
     void *unk_24;

@@ -1,7 +1,6 @@
 #ifndef DUEL_SETTINGS_H
 #define DUEL_SETTINGS_H
 
-/* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct DuelSettings
 {
     u8 step;

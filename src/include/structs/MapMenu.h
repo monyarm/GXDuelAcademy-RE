@@ -4,7 +4,7 @@
 #include "global.h"
 #include "structs/Unk1DC.h"
 
-/* an entry of the island map's menu, made of 4 sprites; fields unk_<offset> until named */
+/* an entry of the island map's menu, made of 4 sprites */
 struct MapMenuEntry
 {
     struct ObjWindowPiece *sprites[4];

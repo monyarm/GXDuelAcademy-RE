@@ -1,10 +1,10 @@
 #ifndef PDA_SCREEN_H
 #define PDA_SCREEN_H
 
-/* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct PdaScreen
 {
-    u32 unk_0_0:15;
+    u32 unk_0_0:13;
+    u8 unk_0_13:2;
     u32 unk_0_15:6;
     u32 unk_0_21:11;
     u16 unk_4;

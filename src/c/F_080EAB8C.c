@@ -1,20 +1,12 @@
 #include "global.h"
-#include "structs/ScreenWork.h"
+#include "game/objanime.h"
 #include "structs/TimedDuelScreen.h"
 
-void ObjAnimeSetAnim(s32, s32, s32);
-void ObjAnimeDraw(s32, s32, s32, s32);
+/* the cursor on a puzzle of the level, 4 to a row */
+void F_080EAB8C(u16 puzzle) {
+    u32 column = puzzle & 3;
+    u32 row = puzzle >> 2;
 
-extern u8 UnkRam_0202B038[];
-
-void F_080EAB8C(u32 arg0) {
-    u32 x;
-    u32 a;
-    u32 b;
-
-    x = arg0 << 16;
-    a = (x & 0x30000) >> 16;
-    b = x >> 18;
-    ObjAnimeSetAnim(((u32)&UnkRam_0202B038), 1, 0);
-    ObjAnimeDraw(((u32)&UnkRam_0202B038), ((a * 7 + 1) << 3) | ((b * 3 + 6) << 19), 0, 2);
+    ObjAnimeSetAnim(&TimedDuelScreen.objects[1], 1, 0);
+    ObjAnimeDraw(&TimedDuelScreen.objects[1], (column * 7 + 1) << 3 | (row * 3 + 6) << 19, 0, 2);
 }

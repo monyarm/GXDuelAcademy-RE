@@ -11,10 +11,10 @@ void F_080AF874(void) {
 
     if (CardListScreen.unk_18D8_0) {
         map = CardListScreen.bg_maps[2][0];
-        FastClearMemory(CardListScreen.bg_maps[1][16], 128);
+        FastClearMemory(CardListScreen.bg_maps[1][16], 2 * sizeof(CardListScreen.bg_maps[1][16]));
     } else {
         map = CardListScreen.bg_maps[1][0];
-        FastClearMemory(CardListScreen.bg_maps[2][16], 128);
+        FastClearMemory(CardListScreen.bg_maps[2][16], 2 * sizeof(CardListScreen.bg_maps[2][16]));
     }
     for (i = 0; i < 25; i++) {
         map[i + 16 * 32 + 6] = i + 194;

@@ -42,7 +42,7 @@ F_080C8D98:
     movs	r0, #15
     and	r1, r0
     lsl	r1, r1, #6
-    ldr	r0, =~Date_month_MASK
+    ldr	r0, =~TimedDuelSelect_list_substep_MASK
     and	r0, r2
     orr	r0, r1
     strh	r0, [r5, #12]

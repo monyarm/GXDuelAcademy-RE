@@ -3,7 +3,7 @@
 
 #include "game/steps.h"
 
-/* the AI's running plan (F_08074A4C, AiRunStep); fields unk_<offset> until named */
+/* the AI's running plan (F_08074A4C, AiRunStep) */
 struct AiState
 {
     u8 plan;

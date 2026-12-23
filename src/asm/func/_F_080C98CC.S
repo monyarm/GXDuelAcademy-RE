@@ -46,7 +46,7 @@ F_080C98CC:
     add	r1, #3
     lsl	r1, r1, #16
     lsr	r1, r1, #16
-    ldr	r0, =UnkRam_0202B024
+    ldr	r0, =TimedDuelScreen + 0x24
     movs	r2, #0
     bl	ObjAnimeSetAnim
     add	r1, r6, #0
@@ -54,40 +54,40 @@ F_080C98CC:
     mov	r0, sl
     lsl	r5, r0, #16
     orr	r1, r5
-    ldr	r0, =UnkRam_0202B024
+    ldr	r0, =TimedDuelScreen + 0x24
     movs	r2, #0
     movs	r3, #1
     bl	ObjAnimeDraw
-    ldr	r0, =UnkRam_0202B024
+    ldr	r0, =TimedDuelScreen + 0x24
     movs	r1, #2
     movs	r2, #0
     bl	ObjAnimeSetAnim
     add	r1, r6, #0
     add	r1, #16
     orr	r1, r5
-    ldr	r0, =UnkRam_0202B024
+    ldr	r0, =TimedDuelScreen + 0x24
     movs	r2, #0
     movs	r3, #1
     bl	ObjAnimeDraw
-    ldr	r0, =UnkRam_0202B024
+    ldr	r0, =TimedDuelScreen + 0x24
     movs	r1, #5
     movs	r2, #0
     bl	ObjAnimeSetAnim
     add	r1, r6, #0
     add	r1, #24
     orr	r1, r5
-    ldr	r0, =UnkRam_0202B024
+    ldr	r0, =TimedDuelScreen + 0x24
     movs	r2, #0
     movs	r3, #1
     bl	ObjAnimeDraw
-    ldr	r0, =UnkRam_0202B024
+    ldr	r0, =TimedDuelScreen + 0x24
     movs	r1, #3
     movs	r2, #0
     bl	ObjAnimeSetAnim
     add	r1, r6, #0
     add	r1, #32
     orr	r1, r5
-    ldr	r0, =UnkRam_0202B024
+    ldr	r0, =TimedDuelScreen + 0x24
     movs	r2, #0
     movs	r3, #1
     bl	ObjAnimeDraw

@@ -4,8 +4,8 @@
 /* the "Chain activating" / "resolving" display (F_08081E50) */
 struct ChainBanner
 {
-    u8 level;  /* 0 not shown .. 16 */
-    u8 frames; /* shown so far */
+    u8 level; /* 0 not shown .. 16 */
+    u8 frames;
 };
 extern struct ChainBanner ChainBanner;
 

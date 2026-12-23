@@ -3,7 +3,6 @@
 
 #include "structs/SfxSlot.h"
 
-/* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct SoundDriver
 {
     u32 unk_0;

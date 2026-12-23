@@ -1,7 +1,7 @@
 #include "global.h"
-
-extern u32 EndingScreen;
+#include "game/steps.h"
+#include "structs/EndingScreen.h"
 
 void F_080DB820(void) {
-    FastClearMemory(&EndingScreen, 128);
+    FastClearMemory(&EndingScreen, sizeof(EndingScreen));
 }

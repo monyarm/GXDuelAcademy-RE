@@ -3,5 +3,5 @@
 #include "structs/TimedDuelScreen.h"
 #include "game/slide.h"
 
-DEFINE_SLIDE_IN(F_080C87A0, TimedDuelScreen.unk_E,
-                F_080C873C(TimedDuelScreen.unk_A_0, TimedDuelScreen.unk_E, &ScreenWork))
+DEFINE_SLIDE_IN(F_080C87A0, TIMED_DUEL_SELECT->slide,
+                F_080C873C(TIMED_DUEL_SELECT->chosen_tier, TIMED_DUEL_SELECT->slide, &ScreenWork))

@@ -6,9 +6,9 @@ struct Unk1C8
 {
     u32 unk_0;
     s32 result; /* DialogUpdateAndCheckBusy returns it at the end */
-    u8 bg;      /* the number of its background layer */
+    u8 bg;
     u8 unk_9[5];
-    u16 text_id; /* DialogFormatSetup */
+    u16 text_id;
     u16 unk_10;
     u16 unk_12;
     s16 step; /* in dialogue_steps; 2 while the text starts with a # */
@@ -18,7 +18,7 @@ struct Unk1C8
     u32 variables[8]; /* shown in the text */
     u16 variable_count;
     u8 unk_3E[2];
-    const void *text; /* ShopDialogueShow */
+    const void *text;
     u8 unk_44[0x100];
     u16 unk_144[5];
     u8 unk_14E[2];
@@ -26,7 +26,7 @@ struct Unk1C8
     s32 (*unk_154[10])(u16);
     u16 unk_17C[10];
     u16 unk_190; /* the entry of unk_154 to run, from 1; 0 for none */
-    u16 unk_192; /* its argument */
+    u16 unk_192;
     u8 unk_194[4];
     u8 unk_198_0:1;
     u8 unk_198_1:1;

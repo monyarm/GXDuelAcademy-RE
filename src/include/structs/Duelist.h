@@ -4,8 +4,7 @@
 #include "structs/DuelCard.h"
 
 /* One duelist (DUELIST_SIZE): Duelist[0] the player, Duelist[1] the opponent; the card-location
-   byte is player << 7 | index into cards.
-   Fields unk_<offset>[_<bit>] until named. */
+   byte is player << 7 | index into cards. */
 struct Duelist
 {
     s32 life_points;
@@ -17,9 +16,9 @@ struct Duelist
     u32 unk_14_0:7;
     u32 unk_14_7:7;
     u32 unk_14_14:7;
-    u32 power_bond_uses:7; /* counted up to 127 by EffectPowerBond */
+    u32 power_bond_uses:7;
     u32 unk_14_28:7 __attribute__((packed));
-    u16 unk_18_3:7; /* counter <= 127 (_F_0806CE2C) */
+    u16 unk_18_3:7;
     u16 unk_18_10:6;
     u8 unk_1A_0:1;
     u8 unk_1A_1:1;
@@ -27,7 +26,7 @@ struct Duelist
     u8 unk_1A_3:3;
     u8 unk_1A_6:1;
     u8 unk_1A_7:1;
-    u8 slots_used:7; /* entries of cards in use (_F_08072994 inserts, _F_0800557C clears) */
+    u8 slots_used:7;
     /* crosses into the next word, as removed_count does; packed for the modern gcc that writes the offsets */
     u32 hand_count:7 __attribute__((packed));
     u32 deck_count:7;
@@ -43,14 +42,14 @@ struct Duelist
     u8 fusion_deck[0x80]; /* zone 11 */
     u8 removed[0x80];     /* removed from play, zone 14 */
     u8 unk_2AA4_0:3;
-    u8 unk_2AA4_3:1; /* set by action 50 */
+    u8 unk_2AA4_3:1;
     /* summons the player may not make this turn and in their next turn, which replaces the first at
        the turn's start (_F_0801D4F4): 7 for Scapegoat and Stray Lambs, 5 for Non Aggression Area */
     u16 summon_limits:3;
     u16 next_summon_limits:3 __attribute__((packed));
     u8 unk_2AA5_2:1;
-    u8 has_normal_summoned:1;  /* this turn */
-    u8 has_special_summoned:1; /* this turn */
+    u8 has_normal_summoned:1;
+    u8 has_special_summoned:1;
     u8 unk_2AA5_5:1; /* set from action 49's parameter; the phase machine then asks to end the Battle Phase */
     u8 unk_2AA5_6:2;
     u8 unk_2AA6_0:1;  /* set by action 44 */

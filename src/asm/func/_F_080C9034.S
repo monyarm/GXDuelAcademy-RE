@@ -21,7 +21,7 @@ F_080C9034:
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #4
-    ldr	r1, =~TimedDuelScreen_unk_A_4_MASK
+    ldr	r1, =~TimedDuelSelect_chosen_duel_MASK
     and	r1, r2
     orr	r1, r0
     strh	r1, [r3, #10]
@@ -47,7 +47,7 @@ F_080C9034:
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #4
-    ldr	r1, =~TimedDuelScreen_unk_A_4_MASK
+    ldr	r1, =~TimedDuelSelect_chosen_duel_MASK
     and	r1, r2
     orr	r1, r0
     strh	r1, [r3, #10]
@@ -76,7 +76,7 @@ F_080C9034:
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #4
-    ldr	r1, =~TimedDuelScreen_unk_A_4_MASK
+    ldr	r1, =~TimedDuelSelect_chosen_duel_MASK
     and	r1, r2
     orr	r1, r0
     strh	r1, [r3, #10]
@@ -102,7 +102,7 @@ F_080C9034:
     movs	r1, #255
     and	r0, r1
     lsl	r0, r0, #4
-    ldr	r1, =~TimedDuelScreen_unk_A_4_MASK
+    ldr	r1, =~TimedDuelSelect_chosen_duel_MASK
     and	r1, r2
     orr	r1, r0
     strh	r1, [r3, #10]
@@ -123,7 +123,7 @@ F_080C9034:
     ldrb	r2, [r0, #11]
     orr	r1, r2
     strb	r1, [r0, #11]
-    ldr	r1, =~Date_month_MASK
+    ldr	r1, =~TimedDuelSelect_list_substep_MASK
     ldrh	r4, [r0, #12]
     and	r1, r4
     strh	r1, [r0, #12]

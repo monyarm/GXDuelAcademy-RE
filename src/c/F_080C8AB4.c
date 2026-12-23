@@ -2,16 +2,22 @@
 #include "structs/SysState.h"
 #include "structs/TimedDuelScreen.h"
 
+void FastClearMemory(void *dst, u32 size);
+void F_080C8A2C(void);
+void F_080C8A68(void);
+void F_080C9B68(void);
+void F_080C9590(void);
+void F_080C89AC(u16);
+
+/* sets up the choice of the timed duel */
 s32 F_080C8AB4(void) {
-    u8 *p0;
-    FastClearMemory(&TimedDuelScreen, 56);
+    FastClearMemory(TIMED_DUEL_SELECT, sizeof(struct TimedDuelSelect));
     F_080C8A2C();
     F_080C8A68();
     F_080C9B68();
     F_080C9590();
-    F_080C89AC(136 << 1);
-    TimedDuelScreen.unk_A_0 = 5;
-    p0 = (u8 *)&SysState;
-    p0[550] = 128 | p0[550];
+    F_080C89AC(0x110);
+    TIMED_DUEL_SELECT->chosen_tier = 5;
+    SysState.unk_224_23 = 1;
     return 1;
 }

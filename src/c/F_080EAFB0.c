@@ -12,7 +12,7 @@ void PulsePaletteColor(u32 palette, u32 color, u16 time);
 void F_080EAFB0(u16 state) {
     u16 time = 0;
 
-    if (state == 0) time = 60 - TimedDuelScreen.unk_1E;
+    if (state == 0) time = 60 - TimedDuelScreen.slide;
     F_080EAAF0(time, TimedDuelScreen.chosen_entry);
     if (state != 0) {
         if (TimedDuelScreen.first_entry != 0) {

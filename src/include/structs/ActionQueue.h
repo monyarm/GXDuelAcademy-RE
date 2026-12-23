@@ -13,7 +13,7 @@ struct QueuedAction
    Behind it lie the card moves SendCardToGraveyard collects for ProcessCardActions. */
 struct ActionQueue
 {
-    struct QueuedAction current; /* the running action */
+    struct QueuedAction current;
     u8 current_length;
     u8 unk_9[3];
     struct QueuedAction queue[256];

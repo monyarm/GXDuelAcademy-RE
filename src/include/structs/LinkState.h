@@ -1,7 +1,7 @@
 #ifndef LINK_STATE_H
 #define LINK_STATE_H
 
-/* the state of the link cable code (0x080DDxxx..0x080DExxx); fields unk_<offset>[_<bit>] until named */
+/* the state of the link cable code (0x080DDxxx..0x080DExxx) */
 struct LinkState
 {
     u32 *unk_0; /* these two are cleared when the link ends (F_080DDD10) */

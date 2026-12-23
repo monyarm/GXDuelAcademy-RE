@@ -62,7 +62,7 @@ F_0806C578:
     orr	r5, r0
     strb	r5, [r4, #4]
     ldr	r0, [r4, #4]
-    ldr	r1, =~MonsterRecord_unk_4_0_MASK
+    ldr	r1, =MonsterRecord_unk_4_11_MASK
     orr	r0, r1
     str	r0, [r4, #4]
     movs	r0, #16

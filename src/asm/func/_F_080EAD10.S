@@ -263,7 +263,7 @@ F_080EAD10:
     orr	r0, r1
     strb	r0, [r2, #25]
     ldr	r0, [r2, #24]
-    ldr	r1, =~TimedDuelScreen_unk_18_14_MASK
+    ldr	r1, =~TimedDuelScreen_background_x_MASK
     and	r0, r1
     str	r0, [r2, #24]
 .L_skip_6:

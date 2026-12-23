@@ -3,7 +3,7 @@
 
 s32 F_080C4454(void) {
     REG_DISPCNT = 65023 & REG_DISPCNT;
-    FastClearMemory((u32)&OAM, 128 << 3, (u32)&REG_DISPCNT);
+    FastClearMemory((u32)&OAM, sizeof(OAM), (u32)&REG_DISPCNT);
     if (FadeOut(SAVE_ANIMATION_SPEED + 1) != 0) {
         return 1;
     } else {

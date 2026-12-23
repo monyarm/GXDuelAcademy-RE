@@ -7,7 +7,7 @@ void F_080A4C30(void) {
     REG_BG1CNT = 7689;
     REG_BG2CNT = 3972;
     REG_BG3CNT = 7951;
-    CallsFastClearMemory((u32)&VRAM, 192 << 9);
+    CallsFastClearMemory((u32)&VRAM, sizeof(VRAM));
     LoadDataInWordChuncks((u32)&OBJ_PLTT + 480, &ui_system_debug_font_pal, 32);
     LoadDataInWordChuncks((u32)&PLTT, &ui_system_debug_font_pal, 32);
 }

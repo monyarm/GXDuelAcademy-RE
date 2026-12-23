@@ -1,7 +1,6 @@
 #ifndef SHOP_STATE_H
 #define SHOP_STATE_H
 
-/* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct ShopState
 {
     u32 unk_0;
@@ -42,7 +41,7 @@ struct ShopState
     u8 unk_DC;
     u8 unk_DD;
     u8 substep;
-    u8 step; /* RunShop */
+    u8 step;
     u8 unk_E0;
     u8 unk_E1;
     u8 unk_E2;

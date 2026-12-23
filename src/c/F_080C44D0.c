@@ -7,7 +7,7 @@ void F_080C4BDC(void);
 s32 F_080C44D0(u16 *step) {
     switch (*step) {
         case 0:
-            FastClearMemory(&OAM, 1024);
+            FastClearMemory(&OAM, sizeof(OAM));
             REG_DISPCNT &= ~DISPCNT_BG1;
             FastClearMemory((u8 *)&VRAM + 0x1000, 2048);
             REG_BLDCNT = 0;

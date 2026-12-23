@@ -1,8 +1,9 @@
 #include "global.h"
+#include "game/objanime.h"
+#include "structs/TimedDuelScreen.h"
 
-extern u32 UnkRam_0202B024;
-
-void F_080C9638(u16 a0) {
-    ObjAnimeSetAnim(&UnkRam_0202B024, 0, 0);
-    ObjAnimeDraw(&UnkRam_0202B024, a0 * 3 + 3 << 19, 0, 2);
+/* the cursor on a tier */
+void F_080C9638(u16 tier) {
+    ObjAnimeSetAnim(&TIMED_DUEL_SELECT->objects[1], 0, 0);
+    ObjAnimeDraw(&TIMED_DUEL_SELECT->objects[1], (tier * 3 + 3) << 19, 0, 2);
 }

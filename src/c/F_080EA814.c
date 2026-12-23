@@ -1,21 +1,13 @@
 #include "global.h"
+#include "game/objanime.h"
+#include "structs/TimedDuelScreen.h"
 
-extern u8 UnkRam_0202B024;
+/* the bar of a puzzle level: 7 and 8 have their own, so do those above */
+void F_080EA814(u16 x, u16 y, u16 level) {
+    s32 anim = 0;
 
-s32 ObjAnimeSetAnim(s32, s32, s32);   /* extern */
-s32 ObjAnimeDraw(s32, s32, s32, s32); /* extern */
-
-void F_080EA814(u16 arg0, u16 arg1, u16 arg2) {
-    s32 var_r1;
-    u16 temp_r2;
-
-    temp_r2 = arg2;
-    var_r1 = 0;
-    if ((u32)temp_r2 > 8U) {
-        var_r1 = 4;
-    } else if ((u32)temp_r2 > 6U) {
-        var_r1 = 1;
-    }
-    ObjAnimeSetAnim(((u32)&UnkRam_0202B024), var_r1, 0);
-    ObjAnimeDraw(((u32)&UnkRam_0202B024), (arg1 << 0x10) | arg0, 0, 2);
+    if (level > 8) anim = 4;
+    else if (level > 6) anim = 1;
+    ObjAnimeSetAnim(&TimedDuelScreen.objects[0], anim, 0);
+    ObjAnimeDraw(&TimedDuelScreen.objects[0], y << 16 | x, 0, 2);
 }

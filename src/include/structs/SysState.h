@@ -40,7 +40,6 @@ struct OamBuffer
 
 typedef s32 (*ScreenFunc)(void);
 
-/* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct SysState
 {
     u32 unk_0;
@@ -54,7 +53,7 @@ struct SysState
     u16 keys_released;
     u16 repeat_keys_held; /* the keys held when the repeat timer started */
     u16 keys_repeated;    /* what the timer repeats once it runs out */
-    u16 repeat_mask;      /* the keys that repeat */
+    u16 repeat_mask;
     u16 repeat_timer:5;
     u16 repeat_delay:5;
     u16 key_log_next:6; /* only counts to 15 */
@@ -70,8 +69,8 @@ struct SysState
     u32 unk_1D4;
     u32 unk_1D8;
     struct Unk1DC *unk_1DC;
-    ScreenFunc screen;             /* the one running (StartScreen) */
-    void (*vblank_callback)(void); /* the screen's, run by VBlankIntr */
+    ScreenFunc screen;
+    void (*vblank_callback)(void);
     void (*vblank_callback_2)(void);
     u32 unk_1EC;
     u8 fade:6; /* 0 shown .. 31 black (FadeOut, FadeIn) */
@@ -92,12 +91,12 @@ struct SysState
     u8 unk_202_0:1;
     u8 unk_202_1:7;
     u8 unk_203[1];
-    u32 unk_204;     /* the DuelRunner.run StartDuel picked */
-    u16 duel_kind:3; /* the duel's type in duel_id_pairs (tools/gxda/duels.py) */
+    u32 unk_204;
+    u16 duel_kind:3;
     u16 unk_208_3:1;
     u16 unk_208_4:6;
     u16 unk_208_10:6;
-    u16 duel; /* enum Duel */
+    u16 duel;
     u16 unk_20C;
     u16 written_exam_correct:4; /* 10 points each */
     u16 timed_duel_score:7;
@@ -123,7 +122,7 @@ struct SysState
     u8 unk_224_23:1;
     u8 unk_224_24:8;
     u32 unk_228_0:10;
-    u16 duel_step:8 __attribute__((packed)); /* of the duel's DuelRunner (duel_runners) */
+    u16 duel_step:8 __attribute__((packed));
     u16 duel_substep:8 __attribute__((packed));
     u32 unk_228_26:6;
     u8 unk_22C[4];

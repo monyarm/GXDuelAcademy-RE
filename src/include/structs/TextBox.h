@@ -5,12 +5,12 @@
 struct TextBox
 {
     u16 priority;
-    u16 tile:14; /* its first tile */
-    u16 bg:2;    /* the BG it is on (TEXT_BOX_ON_BG) */
+    u16 tile:14;
+    u16 bg:2;
     u16 palette;
     u16 screen_offset; /* where it starts in the BG's screen map, in entries */
-    u16 style;         /* index into text_box_styles */
-    u16 max_width;     /* sizes in tiles */
+    u16 style;
+    u16 max_width; /* sizes in tiles */
     u16 max_height;
     u16 width;
     u16 height;
@@ -26,7 +26,7 @@ struct TextBox
 
 enum TextBoxFlag */
     void *canvas;
-    u16 step; /* enum TextBoxStep */
+    u16 step;
     u16 timer;
     s16 x; /* of its center */
     s16 y;

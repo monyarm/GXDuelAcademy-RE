@@ -4,7 +4,6 @@
 #include "structs/Date.h"
 #include "structs/ObjAnime.h"
 
-/* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 struct ScreenWork
 {
     u32 unk_0_0:4;
@@ -42,10 +41,10 @@ extern struct ScreenWork ScreenWork;
 struct CalendarScreen
 {
     u8 unk_0[0x18];
-    u32 day;           /* the number of a day in the month shown */
-    u32 first_day;     /* of the first day in the grid */
-    struct Date month; /* the month shown */
-    struct Date first; /* the first day in the grid */
+    u32 day;
+    u32 first_day;
+    struct Date month;
+    struct Date first;
 };
 #define CALENDAR_SCREEN ((struct CalendarScreen *)&ScreenWork)
 
@@ -59,11 +58,11 @@ struct NameEntryScreen
     u16 unk_0_7:4; /* wraps after 15 */
     u16 unk_0_11:5;
     u8 unk_2_0:4;
-    u8 length:4; /* of the name */
+    u8 length:4;
     u8 unk_3;
-    u8 name[8]; /* as entered */
+    u8 name[8];
     u8 unk_C[8];
-    u16 column:6; /* of the keyboard's cursor */
+    u16 column:6;
     u16 row:4;
     u16 unk_14_10:6;
     u8 unk_16[0x3E];
@@ -98,8 +97,8 @@ struct TitleScreen
 struct PasswordScreen
 {
     u8 digits[8];
-    u8 cursor:4; /* the digit to enter */
-    u8 last:4;   /* the last one entered or chosen so far */
+    u8 cursor:4;
+    u8 last:4; /* the last one entered or chosen so far */
     u8 unk_9[7];
     u8 unk_10_0:4;
     u8 unk_10_4:1;
@@ -111,8 +110,7 @@ struct PasswordScreen
     u16 step:8;
     u16 unk_12_12:4;
     u8 unk_14[2];
-    u16 frames; /* of the step */
-    u8 unk_18[0x3C];
+    u16 frames;
 };
 #define PASSWORD_SCREEN ((struct PasswordScreen *)&ScreenWork)
 
@@ -120,12 +118,12 @@ struct PasswordScreen
 struct ActivationSettingScreen
 {
     u8 unk_0[8];
-    u16 card:12; /* card number */
+    u16 card:12;
     u16 unk_8_12:4;
     u8 unk_A[2];
     u32 unk_C;
     u32 unk_10;
-    u8 unk_14[0x40];
+    u8 unk_14[8];
 };
 #define ACTIVATION_SETTING_SCREEN ((struct ActivationSettingScreen *)&ScreenWork)
 

@@ -4,21 +4,20 @@
 #include "structs/CardListData.h"
 #include "structs/CardPosition.h"
 
-/* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */
 /* what the duel screen is showing (DuelState.screen_state, run by RunDuelScreenState) */
 enum DuelScreenState
 {
     DUEL_SCREEN_SELECT = 1, /* parameter: the player, zone and card to put the cursor on */
     DUEL_SCREEN_UNK_2 = 2,
     DUEL_SCREEN_HIGHLIGHT = 3, /* parameter: a bit per field zone, 11 for each player */
-    DUEL_SCREEN_CARD_MOVE = 4, /* ShowCardMove */
+    DUEL_SCREEN_CARD_MOVE = 4,
     DUEL_SCREEN_UNK_5 = 5, /* parameter 3: at a card's position; player + 4 without one: a deck is shuffled */
     DUEL_SCREEN_UNK_6 = 6,
     DUEL_SCREEN_UNK_7 = 7,
     DUEL_SCREEN_BLOCK_ZONE = 8, /* parameter: the zone, 1 to block or 0 to free it in the high halfword */
     DUEL_SCREEN_PHASE = 9,      /* parameter: enum Phase, the player in the high halfword */
     DUEL_SCREEN_BATTLE_PHASE = 10,
-    /* RunDuelTextScreen */
+
     DUEL_SCREEN_WIN = 11,
     DUEL_SCREEN_LOSE = 12,
     DUEL_SCREEN_DRAW = 13,
@@ -30,7 +29,7 @@ enum DuelScreenState
     DUEL_SCREEN_CHAIN = 19,
     DUEL_SCREEN_JUST_A_MOMENT = 20,
     DUEL_SCREEN_SURRENDER = 21,
-    DUEL_SCREEN_DUEL = 22, /* the start of the duel */
+    DUEL_SCREEN_DUEL = 22,
     DUEL_SCREEN_UNK_23 = 23,
     DUEL_SCREEN_SHOW_CARD = 24,
     DUEL_SCREEN_MESSAGE = 25, /* parameter: the text */
@@ -54,13 +53,13 @@ struct DuelState
     u8 unk_0_0:4;
     u32 unk_0_4:8;
     u8 screen_running:1; /* until the screen state has ended */
-    u32 screen_state:7;  /* enum DuelScreenState */
+    u32 screen_state:7;
     u32 unk_0_20:12;
     u16 unk_4;
     u8 unk_6[2];
     u32 screen_param;
-    u16 screen_card; /* card number */
-    u8 screen_step;  /* these two start at 0 in each state */
+    u16 screen_card;
+    u8 screen_step; /* these two start at 0 in each state */
     u8 screen_substep;
     struct CardPosition screen_from;
     struct CardPosition screen_to;
@@ -77,10 +76,10 @@ struct DuelState
     u16 unk_20_6:8;
     u16 unk_20_14:2;
     u8 unk_22[2];
-    struct CardListEntry chosen[256]; /* the cards chosen in a card list (InitEffectDialogue) */
+    struct CardListEntry chosen[256];
     u32 unk_424;
     u32 unk_428_0:6;
-    u16 unk_428_6:7; /* the level of ChainBanner */
+    u16 unk_428_6:7;
     u32 unk_428_13:8;
     u32 unk_428_21:11;
     u32 unk_42C_0:5;
@@ -91,7 +90,7 @@ struct DuelState
     u32 unk_434_12:8;
     u32 unk_434_20:4;
     u8 unk_437_0:4;
-    u8 unk_437_4:4; /* 1..12 (F_0809B9AC) */
+    u8 unk_437_4:4;
     u8 unk_438_0:2;
     u8 unk_438_2:4;
     u16 unk_438_6:4;

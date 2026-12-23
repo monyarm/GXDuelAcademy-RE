@@ -1,10 +1,9 @@
 #ifndef ENDING_SCREEN_H
 #define ENDING_SCREEN_H
 
-/* fields unk_<offset>[_<bit>] until named */
 struct EndingScreen
 {
-    u8 step;      /* RunEnding */
+    u8 step;
     u8 part_step; /* of the credits, the congratulations and the card */
     u8 unk_2;
     u8 substep;
@@ -17,8 +16,8 @@ struct EndingScreen
     u8 unk_C[2];
     u16 unk_E;
     u8 unk_10;
-    u8 order[70]; /* of the cards of card_rotation_table */
-    u8 unk_57;
+    u8 order[70];
+    u8 unk_57[0x29];
 };
 
 extern struct EndingScreen EndingScreen;

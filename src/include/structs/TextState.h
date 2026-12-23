@@ -2,15 +2,15 @@
 #define TEXT_STATE_H
 
 /* the canvas text is drawn on, one byte per pixel, before it is copied to VRAM as tiles; widths and
-   heights are in pixels unless noted. Fields unk_<offset>[_<bit>] until named. */
+   heights are in pixels unless noted. */
 struct TextState
 {
     u8 *pixels;
     const u8 *glyphs; /* of the font in use: font_desc_glyphs[ascii][large] */
     u16 ascii:1;      /* the font with half-width letters; set for the English and European ROMs */
     u16 large:1;      /* characters 6 (full width: 12) pixels wide, not 5 (10) */
-    u16 width:8;      /* in tiles */
-    u16 height:8 __attribute__((packed)); /* in tiles */
+    u16 width:8;
+    u16 height:8 __attribute__((packed));
     u16 wrap_width:10 __attribute__((packed));
     u16 wrap_height:10 __attribute__((packed));
     u16 right:10 __attribute__((packed)); /* how far the last text reached */

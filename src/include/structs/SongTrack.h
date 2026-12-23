@@ -1,7 +1,7 @@
 #ifndef SONG_TRACK_H
 #define SONG_TRACK_H
 
-/* a track of the song played (RE/research/sound_engine.md); fields unk_<offset> until named */
+/* a track of the song played (RE/research/sound_engine.md) */
 struct SongTrack
 {
     u8 unk_0[12];

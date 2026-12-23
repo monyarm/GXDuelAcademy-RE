@@ -3,4 +3,5 @@
 #include "structs/TimedDuelScreen.h"
 #include "game/slide.h"
 
-DEFINE_SLIDE_OUT(F_080C8940, TimedDuelScreen.unk_E, F_080C8874(5, 5, TimedDuelScreen.unk_E, &ScreenWork))
+DEFINE_SLIDE_OUT(F_080C8940, TIMED_DUEL_SELECT->slide,
+                 F_080C8874(5, 5, TIMED_DUEL_SELECT->slide, &ScreenWork))

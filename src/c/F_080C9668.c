@@ -1,18 +1,12 @@
 #include "global.h"
+#include "game/objanime.h"
 #include "structs/TimedDuelScreen.h"
 
-extern u8 UnkRam_0202B024;
+/* the cursor on a duel of the tier, 4 to a row */
+void F_080C9668(u16 duel) {
+    u32 column = duel & 3;
+    u32 row = duel >> 2;
 
-void ObjAnimeSetAnim(s32, s32, s32);
-void ObjAnimeDraw(s32, s32, s32, s32);
-
-void F_080C9668(s32 arg0) {
-    u32 x;
-    u32 a;
-    u32 b;
-    x = arg0 << 16;
-    a = (x & 0x30000) >> 16;
-    b = x >> 18;
-    ObjAnimeSetAnim(((u32)&UnkRam_0202B024), 1, 0);
-    ObjAnimeDraw(((u32)&UnkRam_0202B024), ((a * 7 + 1) << 3) | ((b * 3 + 5) << 19), 0, 2);
+    ObjAnimeSetAnim(&TIMED_DUEL_SELECT->objects[1], 1, 0);
+    ObjAnimeDraw(&TIMED_DUEL_SELECT->objects[1], (column * 7 + 1) << 3 | (row * 3 + 5) << 19, 0, 2);
 }

@@ -100,7 +100,7 @@ F_080C9B68:
     ldr	r1, =ui_puzzle_puzzle_digits_pal
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    ldr	r4, =UnkRam_0202B010
+    ldr	r4, =TimedDuelScreen + 0x10
     ldr	r1, =ui_puzzle_puzzle_bars_layout
     movs	r2, #128
     lsl	r2, r2, #18

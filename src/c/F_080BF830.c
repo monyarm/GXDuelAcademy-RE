@@ -14,7 +14,7 @@ void ShowPdaScreen(void);
 s32 F_080BF830(void) {
     switch (PdaScreen.unk_12) {
         case 0:
-            FastClearMemory(&OAM, 0x400);
+            FastClearMemory(&OAM, sizeof(OAM));
             FastClearMemory((u8 *)&VRAM + 0x1000, 0x800);
             REG_DISPCNT &= ~DISPCNT_BG1;
             FastClearMemory((u8 *)&VRAM + 0x1800, 0x800);

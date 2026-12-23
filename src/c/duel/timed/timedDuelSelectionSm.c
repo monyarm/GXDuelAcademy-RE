@@ -17,7 +17,7 @@ s32 TimedDuelSelectionSm(void) {
     else switch (TIMED_DUEL_SELECT->list_step) {
             case 0:
                 if (F_080C87A0()) {
-                    TIMED_DUEL_SELECT->unk_A_0 = 0;
+                    TIMED_DUEL_SELECT->chosen_tier = 0;
                     TIMED_DUEL_SELECT->list_step = 1;
                     F_080C9A50(1);
                 } else F_080C9A50(0);

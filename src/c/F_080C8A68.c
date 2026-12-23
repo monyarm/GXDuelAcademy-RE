@@ -1,28 +1,15 @@
 #include "global.h"
+#include "structs/SaveData.h"
 #include "structs/TimedDuelScreen.h"
 
-void FastClearMemory(void *, s32);
-s32 F_0807A050(u32);
+void FastClearMemory(void *dst, u32 size);
+s32 F_0807A050(u32 duel);
 
-struct TimedDuelScreen_
-{
-    u16 counts[5];
-    u8 pad[0x4C - 10];
-};
-extern struct TimedDuelScreen_ TimedDuelScreen_ asm("TimedDuelScreen");
-extern u8 SaveData[];
-
+/* counts the timed duels won per tier */
 void F_080C8A68(void) {
     s32 i;
-    u8 *base;
 
-    FastClearMemory(&TimedDuelScreen_, 0xA);
-    i = 0;
-    base = SaveData;
-    do {
-        if ((s32)(base[0x5E44 + i * 4] << 0x1E) < 0) {
-            TimedDuelScreen_.counts[F_0807A050(i) - 1] += 1;
-        }
-        i += 1;
-    } while (i <= 0x63);
+    FastClearMemory(TIMED_DUEL_SELECT->won, sizeof(TIMED_DUEL_SELECT->won));
+    for (i = 0; i < 100; i++)
+        if (SaveData.timed_duels[i].won) TIMED_DUEL_SELECT->won[F_0807A050(i) - 1]++;
 }

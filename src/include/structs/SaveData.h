@@ -18,7 +18,7 @@ struct SaveCharacter
     u8 met:1;
     u8 unk_0_3:5;
     u8 unk_1[3];
-    u16 wins; /* of the player's duels against the character */
+    u16 wins;
     u16 losses;
     u16 ties;
     u16 unk_A;
@@ -40,7 +40,7 @@ struct SaveCard
     u16 unk_4_0:1;
     u8 unk_4_1:1; /* set with the first copy (AddCopiesToTrunk) */
     u16 unk_4_2:1;
-    u16 count:8; /* copies owned (GetCardCollectionCount) */
+    u16 count:8;
     u16 unk_4_11:5;
     u8 unk_6[2];
     u32 unk_8; /* set with the first copy */
@@ -57,7 +57,6 @@ struct SaveCardCount
     u16 unk_2;
 };
 
-/* A saved deck. */
 struct SaveDeck
 {
     char name[32];
@@ -67,7 +66,6 @@ struct SaveDeck
     u32 unk_20_18:14;
 };
 
-/* A booster pack's record. */
 struct SavePack
 {
     u8 unk_0_0:1;
@@ -80,10 +78,10 @@ struct SaveUnk4E9C
     u8 unk_0_0:1;
     u8 unk_0_1:1;
     u8 unk_0_2:6;
-    u8 unk_1[3];
+    u8 unk_1[1];
+    u16 unk_2;
 };
 
-/* A timed duel. */
 struct SaveTimedDuel
 {
     u8 open:1; /* its tier is within reach (F_080C8A2C) */
@@ -109,8 +107,7 @@ struct SaveDay
 
 /* The save data, at the EWRAM base: F_080E1B9C reads it from SRAM at boot, the game plays in
    it, WriteSaveData writes it back whole. head_checksum covers +0..+0x3856 (with the
-   signature, IsSaveHeadValid), checksum the whole block before it (IsSaveChecksumValid).
-   Fields unk_<offset>[_<bit>] until named. */
+   signature, IsSaveHeadValid), checksum the whole block before it (IsSaveChecksumValid). */
 struct SaveData
 {
     struct SaveCard cards[1200]; /* by card number - 1 */
@@ -126,8 +123,8 @@ struct SaveData
     u16 main_decks[8][99];
     u16 side_decks[8][99];
     u16 fusion_decks[8][99];
-    struct SaveDeck decks[8];  /* the rows of the deck list */
-    struct SavePack packs[56]; /* by enum Pack */
+    struct SaveDeck decks[8]; /* the rows of the deck list */
+    struct SavePack packs[56];
     enum Dorm dorm:2;
     u8 rank:4;
     u8 unk_4CE8_6:2;
@@ -140,8 +137,7 @@ struct SaveData
     u16 flags[12]; /* the event flags, one bit each (flags.jsonc) */
     u8 unk_5B20[0x324];
     struct SaveTimedDuel timed_duels[100]; /* by deck pool entry (RunTimedDuelSelect) */
-    struct SaveTimedDuel unk_5FD4[50];
-    u8 unk_609C[0x48];
+    struct SaveTimedDuel puzzles[68];
     struct SaveCardCount card_counts[40];
     u16 checksum;
     u8 unk_6186[2];

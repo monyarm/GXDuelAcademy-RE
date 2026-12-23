@@ -28,7 +28,7 @@ struct TargetSelect
     u8 unk_20_0:1;
     u8 unk_20_1:1;
     u32 unk_20_2:13;
-    u16 phase_step:8 __attribute__((packed)); /* RunBattlePhaseSteps */
+    u16 phase_step:8 __attribute__((packed));
     u16 phase_substep:8 __attribute__((packed));
     u16 unk_20_31:1;
     u32 unk_24_0:15;
@@ -50,7 +50,7 @@ struct TargetSelect
     u8 unk_38[0xC];
     u8 unk_44;
     u8 unk_45[1];
-    u16 unk_46; /* tested as a whole word by EffectSasukeSamurai4 */
+    u16 unk_46;
     u16 unk_48;
     u8 unk_4A[0xC];
     u16 unk_56;         /* cursor position where PickFieldLocation found no card */

@@ -53,8 +53,8 @@ u16 F_080A9458(void);
 u16 F_080A947C(void);
 u16 F_080A94DC(void);
 
-/* no direct reference */
-const char *const room_interaction_texts[] = {
+/* nothing reads this list */
+const char *const month_names_unused[] = {
     str_month_january,   str_month_february, str_month_march,    str_month_april,
     str_month_may,       str_month_june,     str_month_july,     str_month_august,
     str_month_september, str_month_october,  str_month_november, str_month_december,
