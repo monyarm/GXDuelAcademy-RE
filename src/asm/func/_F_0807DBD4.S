@@ -33,7 +33,7 @@ F_0807DBD4:
     lsl	r1, r1, #8
     orr	r0, r1
     bl	PlaceToCursor
-    bl	F_0807DE38
+    bl	GetPlacePoint
     lsl	r1, r0, #16
     lsr	r2, r1, #16
     add	r1, r2, #0

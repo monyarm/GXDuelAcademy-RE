@@ -40,7 +40,7 @@ F_0806AD8C:
 .L_skip:
     cmp	r3, #0
     beq	.L_skip_7
-    ldr	r0, =table_17D621C + 0x190
+    ldr	r0, =str_d_magic_lock3_c_3
     bl	DebugPrintf
     bl	JustReturnsToo
     add	r0, r4, #0

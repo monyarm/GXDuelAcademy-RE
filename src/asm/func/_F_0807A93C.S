@@ -68,10 +68,10 @@ F_0807A93C:
     add	r4, r0, #0
     cmp	r4, #0
     bne	.L_skip_14
-    ldr	r0, =table_17D621C + 0x1F0
+    ldr	r0, =str_d_tut_script_c
     movs	r1, #211
     lsl	r1, r1, #1
-    ldr	r2, =table_17D621C + 0x210
+    ldr	r2, =str_d_tut_script_c_1
     movs	r3, #1
     bl	AgbAssert
 .L_skip_14:

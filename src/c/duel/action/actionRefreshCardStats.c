@@ -1,0 +1,29 @@
+#include "global.h"
+#include "structs/ActionQueue.h"
+#include "game/action.h"
+#include "game/duel.h"
+#include "structs/Duelist.h"
+
+void RefreshCardStats(u32 location);
+void SetDuelScreenState(u16 state, u32 param);
+
+void ActionRefreshCardStats(void) {
+    u8 location = ActionQueue.current.params[0];
+    u8 zone = LOCATION_CARD(location).zone;
+    u8 place = (u16)LOCATION_CARD(location).zone_index;
+
+    switch (ActionQueue.step) {
+        case 0:
+            RefreshCardStats(location);
+            switch (LOCATION_CARD(location).zone & 127) {
+                case ZONE_MONSTER:
+                case ZONE_SPELL_TRAP:
+                case ZONE_FIELD:
+                case ZONE_HAND:
+                    SetDuelScreenState(1, (zone | place << 8) << 16 | ActionQueue.current.id >> 15);
+                    ActionQueue.step++;
+                    return;
+            }
+    }
+    ActionQueue.running = 0;
+}

@@ -203,7 +203,7 @@ F_0807E7C4:
     lsl	r0, r1, #8
     ldrb	r2, [r6, #0]
     orr	r0, r2
-    bl	F_0807DE38
+    bl	GetPlacePoint
     add	r4, r0, #0
     ldr	r0, =0x0000FFFF
     and	r4, r0
@@ -211,7 +211,7 @@ F_0807E7C4:
     lsl	r0, r5, #8
     ldrb	r6, [r6, #0]
     orr	r0, r6
-    bl	F_0807DE38
+    bl	GetPlacePoint
     lsr	r0, r0, #16
     lsl	r3, r0, #16
     orr	r3, r4

@@ -61,7 +61,7 @@ F_080C05E0:
     ldrh	r0, [r0, #0]
     cmp	r0, #1
     bhi	.L_skip_2
-    bl	F_080C018C
+    bl	TrunkScrollBarKeys
     b	.L_skip_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg

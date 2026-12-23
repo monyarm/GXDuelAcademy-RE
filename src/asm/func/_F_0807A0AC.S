@@ -52,7 +52,7 @@ F_0807A0AC:
     cmp	r0, #0
     bne	.L_skip_2
     ldrh	r1, [r5, #0]
-    ldr	r0, =table_17D621C + 0x1CC
+    ldr	r0, =str_d_magic_lock3_c_6
     bl	DebugPrintf
     b	.L_skip_3
     .ltorg

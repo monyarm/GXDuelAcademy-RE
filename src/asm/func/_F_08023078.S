@@ -66,9 +66,9 @@ F_08023078:
     neg	r0, r0
     cmp	r1, r0
     bne	.L_skip_5
-    ldr	r0, =table_17D621C + 0x120
+    ldr	r0, =str_d_duelmagic_c
     movs	r1, #42
-    ldr	r2, =table_17D621C + 0x13C
+    ldr	r2, =str_d_duelmagic_c_1
     movs	r3, #0
     bl	AgbAssert
 .L_skip_5:

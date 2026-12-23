@@ -17,7 +17,7 @@ F_080ED570:
     add	r0, r0, r2
     and	r0, r1
     str	r0, [r4, #4]
-    bl	F_080ED3CC
+    bl	ScrollMapToCursor
     ldr	r0, [r4, #0]
     asr	r0, r0, #4
     strh	r0, [r4, #8]

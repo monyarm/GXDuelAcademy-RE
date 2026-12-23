@@ -17,7 +17,7 @@ F_08072D44:
     movs	r2, #1
     str	r2, [sp, #0]
 .L_skip:
-    ldr	r0, =table_17D621C + 0x1B0
+    ldr	r0, =str_d_magic_lock3_c_5
     bl	DebugPrintf
     movs	r4, #255
     mov	sl, r4

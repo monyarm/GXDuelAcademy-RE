@@ -580,7 +580,7 @@ CardMenuStateMachine:
     bl	F_080B7BE4
     b	.L_skip_7
 .L_case_30:
-    bl	F_080B7A34
+    bl	CloseSortBox
     b	.L_skip_10
 .L_case_31:
     bl	F_080B1A64

@@ -57,7 +57,7 @@ F_080510E8:
     ble	.L_skip_5
     b	.L_skip
 .L_skip_6:
-    ldr	r0, =table_17D621C + 0x148
+    ldr	r0, =str_d_duelmagic_c_3
     mov	ip, r0
     ldr	r5, =Duelist
     movs	r0, #11

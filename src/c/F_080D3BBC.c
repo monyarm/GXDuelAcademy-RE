@@ -8,7 +8,7 @@ u16 F_080D3D58(void);
 void F_080D3850(void);
 void F_080D40A8(void);
 void F_080D3AF4(void);
-void F_080D3750(void);
+void OpenedCardsScrollBarKeys(void);
 void F_080D36AC(void);
 void F_080D4374(void);
 
@@ -35,7 +35,7 @@ s32 F_080D3BBC(void) {
             if (!CARD_LIST_BOX_MOVING) return F_080D3D58();
             break;
         case 8:
-            if (!CARD_LIST_BOX_MOVING) F_080D3750();
+            if (!CARD_LIST_BOX_MOVING) OpenedCardsScrollBarKeys();
             break;
         case 10:
             F_080D4374();

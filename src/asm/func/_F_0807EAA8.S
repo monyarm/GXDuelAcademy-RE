@@ -377,7 +377,7 @@ F_0807EAA8:
     bl	PlaceToCursor
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_0807DE38
+    bl	GetPlacePoint
     lsl	r1, r0, #16
     lsr	r1, r1, #16
     lsr	r2, r0, #16

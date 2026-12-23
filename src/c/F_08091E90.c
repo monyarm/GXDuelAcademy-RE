@@ -10,7 +10,7 @@ struct DFS
 };
 extern struct DFS DuelFieldState_ asm("DuelFieldState");
 
-s32 F_0807DE38(u16);
+s32 GetPlacePoint(u16);
 s32 F_0807BCD4(u16);
 s32 F_08080BE8(u16);
 
@@ -24,7 +24,7 @@ s32 F_08091E90(u16 arg0, s32 arg1, s32 arg2) {
     temp_r0 = (u32)(DuelFieldState_.m3 << 29) >> 30;
     switch (temp_r0) {
         case 0:
-            var_r0 = F_0807DE38(temp_r1);
+            var_r0 = GetPlacePoint(temp_r1);
             break;
         case 1:
             var_r0 = F_0807BCD4(temp_r1);

@@ -122,7 +122,7 @@ F_080ED61C:
     movs	r0, #0
     bl	PlaySfx
 .L_skip:
-    bl	F_080ED3CC
+    bl	ScrollMapToCursor
     bl	F_080EBB70
     bl	F_080EC104
     bl	F_080EC2D4
@@ -228,7 +228,7 @@ F_080ED61C:
     cmp	r1, r0
     beq	.L_skip_10
     movs	r0, #0
-    bl	F_080EBD78
+    bl	ShowMapCursor
     movs	r0, #0
     bl	F_080EC398
     movs	r0, #1

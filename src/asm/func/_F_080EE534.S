@@ -256,7 +256,7 @@ F_080EE534:
     .ltorg
 .L_case_6:
     movs	r0, #1
-    bl	F_080EBD78
+    bl	ShowMapCursor
     movs	r0, #1
     bl	F_080EC398
     bl	F_080EC8E0

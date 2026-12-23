@@ -76,7 +76,7 @@ Other cards are named by their card_ordinal slug ("ord_<n>" for cut cards).
                    u32 dp}, sorted by card, binary searched by _F_080D5B0C
                    for _F_080D5B88; flags bit 0 refuses the password
                    ("password_blocked": true, dp 0).
-  field_bonus      0x17D621C (table_17D621C): the field spells' ATK/DEF
+  field_bonus      0x17D621C (field_bonuses): the field spells' ATK/DEF
                    change by race, s16[24] per card (index = race code)
                    for the consecutive cards from 0x10F0 (Forest .. Yami),
                    read by _F_08012460; {race key: amount}, zeros omitted."""
@@ -385,7 +385,7 @@ def emit(cards: list, cut: list) -> dict:
     field = [c for c in every if 'field_bonus' in c]
     assert [c['ordinal'] for c in field] == list(range(FIELD_FIRST, FIELD_FIRST + len(field)))
     code = {r['key']: r['code'] for r in _races()}
-    fb = cdata.CData().label('table_17D621C').label('L_0817D621C')
+    fb = cdata.CData().label('field_bonuses')
     for c in field:
         row = [0] * RACE_SLOTS
         for k, v in c['field_bonus'].items():

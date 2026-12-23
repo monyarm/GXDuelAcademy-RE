@@ -358,7 +358,7 @@ F_08058A88:
     cmp	r0, #74
 .endif
     beq	.L_skip_15
-    ldr	r1, =table_17D621C + 0x18C
+    ldr	r1, =str_d_magic_lock3_c_2
     add	r0, r5, #0
     bl	StrCat
 .L_skip_15:

@@ -6404,7 +6404,7 @@ F_08012460:
     bge	.L_skip_567
     b	.L_skip_588
 .L_skip_567:
-    ldr	r4, =table_17D621C
+    ldr	r4, =field_bonuses
     ldrb	r3, [r7, #2]
     lsl	r1, r3, #27
     lsr	r0, r1, #26

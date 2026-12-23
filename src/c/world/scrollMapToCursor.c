@@ -1,18 +1,15 @@
 #include "global.h"
+#include "structs/MapCursor.h"
 #include "structs/MapScreen.h"
+
 /* the scroll position, in 1/16 pixels, which MapScreen has as bitfields */
 extern struct
 {
     s32 x, y;
 } MapScreen_scroll asm("MapScreen");
-extern struct
-{
-    u32 unk_0;
-    s32 x, y;
-} MapCursor;
 
 /* scrolls the island map so that the cursor stays in the middle part of the screen */
-void F_080ED3CC(void) {
+void ScrollMapToCursor(void) {
     s32 left, top, value;
 
     left = MapCursor.x - MapScreen_scroll.x;

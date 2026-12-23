@@ -534,7 +534,7 @@ F_08087E6C:
     bl	F_080B7BE4
     b	.L_case_5
 .L_case_21:
-    bl	F_080B7A34
+    bl	CloseSortBox
     b	.L_skip_10
 .L_case_26:
     ldr	r1, =CardListParams

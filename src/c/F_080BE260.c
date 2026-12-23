@@ -16,7 +16,7 @@ s32 F_080BE260(u16 a0) {
             v1 = F_080BE090(a0);
             return v1;
         case 3:
-            v1 = F_080BE144(a0);
+            v1 = IsPackUnlocked(a0);
             return v1;
         case 4:
             v0 = GetCardCollectionCount(0);

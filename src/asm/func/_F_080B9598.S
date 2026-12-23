@@ -43,7 +43,7 @@ F_080B9598:
     bl	F_080ADB9C
     b	.L_case_3
 .L_case_4:
-    bl	F_080B782C
+    bl	DrawOpenSortBox
     b	.L_case_3
 .L_case_7:
     ldr	r5, =0x000018EC
