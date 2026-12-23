@@ -64,7 +64,7 @@ InitEffectDialogue:
     cmp	r1, #0
     bge	.L_loop
 .L_skip:
-    ldr	r0, =UnkRam_0203B520
+    ldr	r0, =CardListQueue
     movs	r1, #8
     bl	FastClearMemory
     ldr	r1, =DuelState

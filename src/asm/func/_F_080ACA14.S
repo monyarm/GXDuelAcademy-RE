@@ -128,7 +128,7 @@ F_080ACA14:
     movs	r1, #22
     orr	r0, r1
     strb	r0, [r2, #0]
-    ldr	r2, =UnkRam_0203B520
+    ldr	r2, =CardListQueue
     movs	r0, #3
     neg	r0, r0
     ldrb	r1, [r2, #0]

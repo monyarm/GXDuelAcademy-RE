@@ -4,7 +4,7 @@ CardMenuStateMachine:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
-    ldr	r0, =UnkRam_0203B520
+    ldr	r0, =CardListQueue
     ldrh	r1, [r0, #0]
     lsl	r3, r1, #21
     ldr	r1, [r0, #0]
@@ -392,7 +392,7 @@ CardMenuStateMachine:
     strb	r0, [r2, #0]
     movs	r0, #4
     bl	F_080B8B58
-    ldr	r2, =UnkRam_0203B520
+    ldr	r2, =CardListQueue
     movs	r0, #2
     ldrb	r1, [r2, #0]
     orr	r0, r1
@@ -459,7 +459,7 @@ CardMenuStateMachine:
 .L_case_19:
     add	r0, r4, #0
     bl	F_080B50B4
-    ldr	r1, =UnkRam_0203B520
+    ldr	r1, =CardListQueue
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]
@@ -523,7 +523,7 @@ CardMenuStateMachine:
 .L_case_8:
     add	r0, r4, #0
     bl	F_080B5354
-    ldr	r3, =UnkRam_0203B520
+    ldr	r3, =CardListQueue
     ldrh	r1, [r3, #0]
     lsl	r0, r1, #21
     lsr	r1, r0, #24
@@ -688,7 +688,7 @@ CardMenuStateMachine:
     bne	.L_skip_7
     b	.L_skip_2
 .L_skip_7:
-    ldr	r3, =UnkRam_0203B520
+    ldr	r3, =CardListQueue
     ldrh	r4, [r3, #0]
     lsl	r0, r4, #21
     lsr	r0, r0, #24

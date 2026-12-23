@@ -100,7 +100,7 @@ F_080B5DF8:
     ldr	r5, =CardListScreen
     lsl	r0, r6, #4
     mov	ip, r0
-    ldr	r7, =UnkRam_0203B520
+    ldr	r7, =CardListQueue
     cmp	r4, r6
     bge	.L_skip_7
     ldr	r1, =CardListScreen_unk_18F9

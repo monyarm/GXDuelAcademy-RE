@@ -1,14 +1,7 @@
 #include "global.h"
+#include "structs/CardDetailScreen.h"
 
-extern u8 UnkRam_0200A240;
-
-s32 F_0808591C(u16 a0) {
-    s32 v0;
-    if ((u16)((a0 & 127) - 100) <= 26) {
-        v0 = 2 | UnkRam_0200A240;
-        UnkRam_0200A240 = v0;
-    } else {
-        v0 = (u16)((a0 & 127) - 100);
-    }
-    return v0;
+/* a location of a Token: the card's screen shows a Token */
+void F_0808591C(u16 location) {
+    if ((u16)((location & 127) - 100) <= 26) CardDetailScreen.is_token = 1;
 }

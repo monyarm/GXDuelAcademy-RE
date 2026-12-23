@@ -178,7 +178,7 @@ F_080B1DE8:
     movs	r1, #0
     b	.L_skip_5
 .L_case_2:
-    ldr	r3, =UnkRam_0203B520
+    ldr	r3, =CardListQueue
     ldrh	r2, [r3, #0]
     lsl	r0, r2, #21
     lsr	r1, r0, #24
@@ -214,7 +214,7 @@ F_080B1DE8:
 .L_case_9:
     movs	r0, #4
     bl	F_080B8B58
-    ldr	r3, =UnkRam_0203B520
+    ldr	r3, =CardListQueue
     ldrh	r1, [r3, #0]
     lsl	r0, r1, #21
     lsr	r1, r0, #24
@@ -306,7 +306,7 @@ F_080B1DE8:
     movs	r0, #4
     bl	F_080B8B58
 .L_skip_6:
-    ldr	r2, =UnkRam_0203B520
+    ldr	r2, =CardListQueue
     movs	r0, #2
     ldrb	r1, [r2, #0]
     orr	r0, r1

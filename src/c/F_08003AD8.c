@@ -1,0 +1,30 @@
+#include "global.h"
+#include "structs/TextState.h"
+#include "structs/CardDetailScreen.h"
+void F_0800263C(void);
+s32 CheckDuelPhaseValid(void);
+void F_08002468(void);
+void F_08002E18(u32 card, u32 atk, u32 def);
+void F_080030A8(void);
+void F_0800360C(u32 card);
+void F_08002334(void *dst, u32 tile, u32 token, u32 a3, u32 a4);
+void FormatSpecialSummonDescription(u32 token, char *out);
+void F_08003588(const void *text);
+
+/* draws the card detail screen */
+void F_08003AD8(void) {
+    char text[256];
+
+    F_0800263C();
+    if (CardDetailScreen.unk_0_2 && CheckDuelPhaseValid()) F_08002468();
+    if (!CardDetailScreen.is_token) {
+        F_08002E18(CardDetailScreen.card, (u16)CardDetailScreen.atk, (u16)CardDetailScreen.def);
+        F_080030A8();
+        F_0800360C(CardDetailScreen.card);
+    } else {
+        F_08002334((void *)&VRAM, 130, CardDetailScreen.card, 2, 16);
+        F_080030A8();
+        FormatSpecialSummonDescription(CardDetailScreen.card, text);
+        F_08003588(text);
+    }
+}

@@ -64,7 +64,7 @@ F_080B440C:
     movs	r0, #2
     b	.L_skip_4
 .L_case:
-    ldr	r0, =UnkRam_0203B520
+    ldr	r0, =CardListQueue
     ldrh	r2, [r0, #0]
     lsl	r1, r2, #21
     ldr	r0, [r0, #0]

@@ -1,0 +1,17 @@
+#include "global.h"
+#include "structs/DuelFieldState.h"
+#include "structs/PromptState.h"
+u32 F_08098504(u32 x, u32 y, u32 width, u32 font /* line height << 8 | character width */, u32 a4);
+
+u16 F_08095004(u32 x, u32 y, u32 a2) {
+    s32 width = 26;
+
+    if (DuelFieldState.unk_1C_0 & 0x80) width = 18;
+    y = F_08098504(x, y, width, 14 << 8 | 12, a2);
+    if (PromptState.unk_801 == 0 && DuelFieldState.unk_1B + 12 > width * 8) {
+        DuelFieldState.unk_1B = x;
+        y += 14;
+    }
+    if (DuelFieldState.unk_1C_0 & 0x80) DuelFieldState.unk_1B += 64;
+    return y + 14;
+}

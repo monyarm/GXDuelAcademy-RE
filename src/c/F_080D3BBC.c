@@ -1,12 +1,6 @@
 #include "global.h"
-#include "structs/CardListScreen.h"
+#include "game/card_list.h"
 #include "structs/PackOpening.h"
-
-extern struct
-{
-    u8 unk_0[0x18DE];
-    u16 unk_18DE;
-} CardListScreenWord asm("CardListScreen");
 
 u16 F_080D2D44(void);
 void F_080D3130(void);
@@ -38,10 +32,10 @@ s32 F_080D3BBC(void) {
             F_080D36AC();
             break;
         case 2:
-            if (CardListScreenWord.unk_18DE <= 1) return F_080D3D58();
+            if (!CARD_LIST_BOX_MOVING) return F_080D3D58();
             break;
         case 8:
-            if (CardListScreenWord.unk_18DE <= 1) F_080D3750();
+            if (!CARD_LIST_BOX_MOVING) F_080D3750();
             break;
         case 10:
             F_080D4374();

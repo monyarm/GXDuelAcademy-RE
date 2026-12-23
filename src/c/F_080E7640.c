@@ -8,6 +8,6 @@ void F_080E7640(u32 category) {
     TextState.ascii = 0;
     TextState.large = 1;
     SELECT_FONT_GLYPHS();
-    DrawText(0, 0, 7, debug_categories_table[category]);
+    DrawText(0, 0, TEXT_WHITE, debug_categories_table[category]);
     CopyTextToObj((u8 *)&OBJ_VRAM + 0x3200, 0);
 }

@@ -1,17 +1,14 @@
 #include "global.h"
+#include "game/card_list.h"
 #include "game/textbox.h"
 #include "structs/CardListParams.h"
 #include "structs/CardListScreen.h"
-extern struct
-{
-    u8 unk_0_0:1;
-    u8 unk_0_1:1;
-} UnkRam_0203B520;
+
 u16 F_08087E6C(void);
 u16 F_08087780(void) {
     u32 result;
 
-    if (UnkRam_0203B520.unk_0_1) {
+    if (CardListQueue.unk_0_1) {
         F_080B5AA0();
         return 0;
     }

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/text.h"
 #include "structs/TextState.h"
 
 extern s32 calendar_month_table[];
@@ -13,7 +14,7 @@ void F_080BEAC8(u32 a0) {
     p0[44] = 1 | p0[44];
     InitTextCanvas(8, 2);
     v1 = GetTextWidth(v0);
-    DrawText((64 - v1) / 2, 1, 8199, v0);
+    DrawText((64 - v1) / 2, 1, TEXT_OUTLINE | 7, v0);
     DrawText((64 - v1) / 2, 1, 8, v0);
     F_080B64E8((u32)&OBJ_VRAM + 18432, 0, 1);
     F_080B64E8((u32)&OBJ_VRAM + 19456, 1, 1);

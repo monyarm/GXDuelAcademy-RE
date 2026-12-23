@@ -42,7 +42,7 @@ F_080B3FC8:
     bl	PlaySfx
     b	.L_case_4
 .L_case:
-    ldr	r0, =UnkRam_0203B520
+    ldr	r0, =CardListQueue
     ldrh	r4, [r0, #0]
     lsl	r1, r4, #21
     ldr	r0, [r0, #0]

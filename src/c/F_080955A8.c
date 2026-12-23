@@ -25,7 +25,7 @@ void F_080955A8(s32 a0) {
     TextState.ascii = USES_ASCII_FONT();
     TextState.large = 1;
     SELECT_FONT_GLYPHS();
-    DrawText(2, 2, 0x200B, text);
+    DrawText(2, 2, TEXT_OUTLINE | 11, text);
     DrawText(2, 2, color, text);
     CopyTextToObj((u8 *)&OBJ_VRAM + 0x6800, 0);
 }

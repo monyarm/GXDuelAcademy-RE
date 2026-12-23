@@ -11,7 +11,7 @@ void F_080898E0(const void *text) {
     TextState.large = 0;
     SELECT_FONT_GLYPHS();
     x = (224 - GetTextWidth(text)) / 2;
-    DrawText(x, 6, 0x2008, text);
-    DrawText(x, 6, 7, text);
+    DrawText(x, 6, TEXT_OUTLINE | TEXT_DARK_GRAY, text);
+    DrawText(x, 6, TEXT_WHITE, text);
     CopyTextToBg((u8 *)&VRAM + 0x4A00, 0);
 }

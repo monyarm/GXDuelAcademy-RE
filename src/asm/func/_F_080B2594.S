@@ -2,7 +2,7 @@
 .thumb
 F_080B2594:
     push	{r4, lr}
-    ldr	r4, =UnkRam_0203B520
+    ldr	r4, =CardListQueue
     ldrh	r0, [r4, #0]
     lsl	r2, r0, #21
     ldr	r0, [r4, #0]

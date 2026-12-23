@@ -38,7 +38,7 @@ F_080026DC:
     lsr	r0, r0, #8
     cmp	r0, #74
     bne	.L_skip
-    ldr	r0, =UnkRam_0200A240
+    ldr	r0, =CardDetailScreen
     ldrb	r1, [r0, #0]
     movs	r0, #4
     and	r0, r1

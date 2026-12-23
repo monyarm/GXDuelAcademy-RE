@@ -15,7 +15,7 @@ F_080030A8:
     mov	r9, r1
     movs	r3, #0
     str	r3, [sp, #0]
-    ldr	r2, =UnkRam_0200A240
+    ldr	r2, =CardDetailScreen
     ldrb	r1, [r2, #0]
     and	r7, r1
     cmp	r7, #0
@@ -140,7 +140,7 @@ F_080030A8:
     cmp	r0, #0
     bne	.L_jp_9
 .L_jp_7:
-    ldr	r0, =UnkRam_0200A240
+    ldr	r0, =CardDetailScreen
     mov	r1, sl
     str	r1, [r0, #20]
     ldr	r0, =rom_game_code + 0x2
@@ -332,7 +332,7 @@ F_080030A8:
     movs	r4, #193
     lsl	r4, r4, #1
     movs	r1, #0
-    ldr	r6, =UnkRam_0200A240
+    ldr	r6, =CardDetailScreen
 .L_jp_23:
     add	r0, r1, #0
     add	r0, #18
@@ -374,7 +374,7 @@ F_080030A8:
 .L_jp_20:
     ldr	r1, =0x06000C80
     movs	r3, #0
-    ldr	r6, =UnkRam_0200A240
+    ldr	r6, =CardDetailScreen
     movs	r0, #193
     lsl	r0, r0, #1
     add	r2, r0, #0
@@ -413,7 +413,7 @@ F_080030A8:
     mov	sl, r1
     movs	r2, #0
     str	r2, [sp, #0]
-    ldr	r2, =UnkRam_0200A240
+    ldr	r2, =CardDetailScreen
     ldrb	r1, [r2, #0]
     and	r7, r1
     cmp	r7, #0
@@ -571,7 +571,7 @@ F_080030A8:
     cmp	r0, #0
     bne	.L_loop_2
 .L_skip_7:
-    ldr	r0, =UnkRam_0200A240
+    ldr	r0, =CardDetailScreen
     mov	r1, r8
     str	r1, [r0, #20]
     ldr	r0, =rom_game_code + 0x2
@@ -812,7 +812,7 @@ F_080030A8:
     movs	r4, #193
     lsl	r4, r4, #1
     movs	r1, #0
-    ldr	r6, =UnkRam_0200A240
+    ldr	r6, =CardDetailScreen
 .L_loop_6:
     add	r0, r1, #0
     add	r0, #18
@@ -854,7 +854,7 @@ F_080030A8:
 .L_skip_21:
     ldr	r1, =VRAM + 0xC80
     movs	r3, #0
-    ldr	r6, =UnkRam_0200A240
+    ldr	r6, =CardDetailScreen
     movs	r0, #193
     lsl	r0, r0, #1
     add	r2, r0, #0

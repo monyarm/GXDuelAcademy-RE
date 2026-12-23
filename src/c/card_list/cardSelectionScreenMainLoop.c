@@ -1,0 +1,44 @@
+#include "global.h"
+#include "structs/CardListData.h"
+#include "structs/CardListScreen.h"
+#include "game/card_list.h"
+void F_080B5AA0(void);
+void F_080B05BC(void);
+void F_080B4C8C(void);
+u16 CardMenuStateMachine(void);
+void F_080B3884(void);
+void F_080B002C(void);
+void DuelUiWithCardDisplay(void);
+void F_080B9598(void);
+void F_080AB8FC(void);
+void F_080AB9AC(void);
+
+/* a frame of the card list; 1 when it closes */
+s32 CardSelectionScreenMainLoop(void) {
+    u16 done;
+
+    if (CardListQueue.unk_0_1) {
+        F_080B5AA0();
+        return 0;
+    }
+    if (CardListScreen.text_box_shown) F_080B05BC();
+    F_080B4C8C();
+    done = CardMenuStateMachine();
+    F_080B3884();
+    F_080B002C();
+    DuelUiWithCardDisplay();
+    F_080B9598();
+    if (done) {
+        CardListScreen.unk_1818_0 = 0;
+        REG_DISPCNT &= ~DISPCNT_BG0;
+        switch (CardListData.unk_E188_11) {
+            case 1:
+                F_080AB8FC();
+                break;
+            case 3:
+                F_080AB9AC();
+                break;
+        }
+    }
+    return done;
+}

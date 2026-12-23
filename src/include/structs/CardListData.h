@@ -35,7 +35,7 @@ struct CardListData
     u16 unk_E188_1:2;
     u16 step:8;
     u8 unk_E188_11:4;
-    u32 unk_E188_15:4; /* which of the two lists is shown */
+    u16 unk_E188_15:4 __attribute__((packed)); /* which of the two lists is shown */
     u32 unk_E188_19:13;
     u16 unk_E18C;
     u8 unk_E18E[2];

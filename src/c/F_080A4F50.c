@@ -27,7 +27,7 @@ void F_080A4F50(void) {
     TextState.wrap = 1;
     SELECT_FONT_GLYPHS();
     InitTextCanvas(224, 2);
-    DrawText(0, 4, 0x117, text);
+    DrawText(0, 4, TEXT_UNREAD | 1 << 4 | 7, text);
     CopyTextToBg((u8 *)&VRAM + 0x20, 0);
     while (*text) {
         if (*text == '@') text += 2;

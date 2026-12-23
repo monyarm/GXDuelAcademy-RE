@@ -1,0 +1,22 @@
+#include "global.h"
+#include "structs/TextState.h"
+#include "structs/CardListScreen.h"
+void F_080B0998(const u8 *src, void *dst, u32 width, u32 index);
+extern const u8 ui_deck_command_arrows[];
+extern const u8 ui_deck_edit_commands[];
+
+/* loads the pictures of the menu's entries one after the other */
+void F_080878CC(void) {
+    u16 count = 0;
+    s32 i;
+
+    for (i = 0; i <= 15; i++) {
+        if (CardListScreen.menu_entries >> i & 1) {
+            if ((u32)i <= 1)
+                F_080B0998(ui_deck_command_arrows, (u8 *)&OBJ_VRAM + 0x1400 + (u16)(count * 3) * 32, 8, i);
+            else F_080B0998(ui_deck_edit_commands, (u8 *)&OBJ_VRAM + 0x1400 + (u16)(count * 3) * 32, 32, i);
+            count++;
+        }
+    }
+    CardListScreen.unk_1820_5 = count;
+}

@@ -9,7 +9,7 @@ F_08087E6C:
     sub	sp, #8
     movs	r0, #0
     mov	sl, r0
-    ldr	r0, =UnkRam_0203B520
+    ldr	r0, =CardListQueue
     ldrh	r1, [r0, #0]
     lsl	r3, r1, #21
     ldr	r1, [r0, #0]
@@ -459,7 +459,7 @@ F_08087E6C:
     strb	r0, [r2, #0]
     movs	r0, #4
     bl	F_080B8B58
-    ldr	r2, =UnkRam_0203B520
+    ldr	r2, =CardListQueue
     movs	r0, #2
     ldrb	r1, [r2, #0]
     orr	r0, r1
@@ -679,7 +679,7 @@ F_08087E6C:
     bne	.L_case_5
     b	.L_skip_2
 .L_case_5:
-    ldr	r3, =UnkRam_0203B520
+    ldr	r3, =CardListQueue
     ldrh	r4, [r3, #0]
     lsl	r0, r4, #21
     lsr	r0, r0, #24

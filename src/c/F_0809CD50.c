@@ -21,9 +21,9 @@ void F_0809CD50(void) {
     if (name) {
         InitTextCanvas(24, 2);
         SET_TEXT_FONT(1, 1, 0);
-        x = 96 - (MeasureText(0, 0, 0x101, name) & 0xFFFF) / 2;
-        DrawText(x, 2, 0x210F, name);
-        DrawText(x, 2, 0x102, name);
+        x = 96 - (MeasureText(0, 0, TEXT_UNREAD | 1, name) & 0xFFFF) / 2;
+        DrawText(x, 2, TEXT_OUTLINE | TEXT_UNREAD | 15, name);
+        DrawText(x, 2, TEXT_UNREAD | 2, name);
         DrawTextOnObj((u8 *)&VRAM + 0xA4E0, 0);
     }
 }

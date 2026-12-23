@@ -27,7 +27,7 @@ F_080896A4:
     .ltorg
     push	{r4, r5, lr}
     movs	r5, #0
-    ldr	r1, =UnkRam_0203B520
+    ldr	r1, =CardListQueue
     movs	r0, #2
     ldrb	r1, [r1, #0]
     and	r0, r1

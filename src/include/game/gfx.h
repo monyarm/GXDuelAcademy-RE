@@ -30,4 +30,19 @@ extern const u8 rom_game_code[];
         return *tile_count;                                                   \
     }
 
+/* the body of AddOamEntry's variants; `more_0` and `more_1` are further bits of the first two attributes */
+#define ADD_OAM_ENTRY(more_0, more_1, tile_attribute)                                          \
+    u16 x = position;                                                                          \
+    u16 y = position >> 16;                                                                    \
+    u16 shape_0 = shape & 0xFF00;                                                              \
+    u16 shape_1 = shape << 8 & 0xFE00;                                                         \
+                                                                                               \
+    if (OAM_BUFFER->count != 128) {                                                            \
+        struct OamEntry *entry = (struct OamEntry *)(OAM_BUFFER->count * 8 + (u32)OAM_BUFFER); \
+        entry->attribute_0 = shape_0 | (y & 0xFF) | (more_0);                                  \
+        entry->attribute_1 = shape_1 | (x & 0x1FF) | (more_1);                                 \
+        entry->attribute_2 = tile_attribute;                                                   \
+        OAM_BUFFER->count++;                                                                   \
+    }
+
 #endif

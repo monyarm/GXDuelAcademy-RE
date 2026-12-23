@@ -15,7 +15,7 @@ F_080B23E0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip:
-    ldr	r1, =UnkRam_0203B520
+    ldr	r1, =CardListQueue
     movs	r0, #1
     ldrb	r4, [r1, #0]
     orr	r0, r4
@@ -96,7 +96,7 @@ F_080B23E0:
     orr	r1, r2
     strb	r1, [r0, #0]
 .L_skip_7:
-    ldr	r1, =UnkRam_0203B520
+    ldr	r1, =CardListQueue
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]

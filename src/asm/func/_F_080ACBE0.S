@@ -180,7 +180,7 @@ F_080ACBE0:
     add	r0, r0, r3
     movs	r1, #0
     strb	r1, [r0, #0]
-    ldr	r1, =UnkRam_0203B520
+    ldr	r1, =CardListQueue
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]

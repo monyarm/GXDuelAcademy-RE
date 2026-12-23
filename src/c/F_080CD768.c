@@ -7,7 +7,7 @@ u32 F_080CD768(u32 from, u32 to, u32 value) {
     if (i == 0) return 0;
     do {
         u32 index = i;
-        u32 day = SaveData.days[i].unk_0;
+        u32 day = SaveData.days[i].day;
 
         i--;
         if (day >= from && day <= to && SaveData.days[index].unk_6_1 == value &&

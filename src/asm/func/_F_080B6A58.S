@@ -35,7 +35,7 @@ F_080B6A58:
     movs	r1, #14
     orr	r0, r1
     strb	r0, [r6, #0]
-    ldr	r1, =UnkRam_0203B520
+    ldr	r1, =CardListQueue
     movs	r0, #1
     ldrb	r3, [r1, #0]
     orr	r0, r3
@@ -136,7 +136,7 @@ F_080B6A58:
     b	.L_skip_5
     .ltorg
 .L_skip_7:
-    ldr	r1, =UnkRam_0203B520
+    ldr	r1, =CardListQueue
     movs	r0, #2
     neg	r0, r0
     ldrb	r2, [r1, #0]

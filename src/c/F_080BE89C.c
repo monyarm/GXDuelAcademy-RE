@@ -1,0 +1,29 @@
+#include "global.h"
+#include "structs/TextState.h"
+#include "strings/system_string.h"
+#include "structs/SaveData.h"
+u32 F_080E6670(u32, u32);
+const char *LoadDuelistShortName(u32 character);
+void ReplaceStringInTemplate(char *out, const char *template, const char *text);
+const char *F_080BB7B8(u32 record);
+void StrCopy(char *out, const char *text);
+
+/* writes the text of what is recorded for a day; 0 if there is nothing */
+s32 F_080BE89C(u32 day, u16 n, char *out) {
+    char text[256];
+    u32 record = F_080E6670(day, n);
+
+    if (record != 0 && SaveData.days[record].unk_6_0 == 0) {
+        if (out != NULL) {
+            if (SaveData.days[record].kind == 3) {
+                ReplaceStringInTemplate(text, str_5_s_7_and_5_s_7,
+                                        LoadDuelistShortName(SaveData.days[record].character));
+                ReplaceStringInTemplate(out, text, F_080BB7B8(record));
+            } else {
+                StrCopy(out, F_080BB7B8(record));
+            }
+        }
+        return 1;
+    }
+    return 0;
+}

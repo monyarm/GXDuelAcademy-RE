@@ -18,7 +18,7 @@ F_080039E8:
     b	.L_return
     .ltorg
 .L_skip:
-    ldr	r0, =UnkRam_0200A240
+    ldr	r0, =CardDetailScreen
     ldrh	r1, [r0, #6]
     add	r4, r0, #0
     cmp	r1, #0

@@ -19,11 +19,15 @@ struct TimedDuelScreen
     u8 unk_16_4:4;
     u8 unk_17_0:4;
     u8 unk_17_4:4;
-    u32 unk_18_0:14;
+    u32 unk_18_0:12;
+    u8 unk_18_12:1;
+    u8 unk_18_13:1;
     u32 unk_18_14:9;
-    u32 unk_18_23:9;
+    u32 unk_18_23:4;
+    u32 puzzle_step:4; /* _F_080EA36C */
+    u32 unk_18_31:1;
     u8 unk_1C_0:3;
-    u8 puzzle_step:3; /* RunPuzzleScreen */
+    u8 puzzle_screen_step:3; /* RunPuzzleScreen */
     u8 unk_1C_6:2;
     u8 unk_1D[1];
     u16 unk_1E;

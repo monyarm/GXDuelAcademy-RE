@@ -8,7 +8,7 @@ void F_080D4C44(u16 a0) {
     TextState.large = 1;
     InitTextCanvasClip(29, 2, 1, 12);
     width = GetTextWidth(str_there_are_no_cards);
-    DrawText((168 - width) / 2 + 65, 3, 0x2001, str_there_are_no_cards);
+    DrawText((168 - width) / 2 + 65, 3, TEXT_OUTLINE | 1, str_there_are_no_cards);
     DrawText((168 - width) / 2 + 65, 3, 15, str_there_are_no_cards);
     if (a0 == 1) {
         CopyTextToBg((u8 *)&VRAM + 0xE240, 0);

@@ -11,7 +11,7 @@ F_080B2508:
     lsl	r3, r3, #16
     lsr	r3, r3, #16
     mov	ip, r3
-    ldr	r3, =UnkRam_0203B520
+    ldr	r3, =CardListQueue
     movs	r0, #2
     ldrb	r1, [r3, #0]
     and	r0, r1

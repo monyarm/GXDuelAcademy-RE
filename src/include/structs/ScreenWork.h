@@ -28,7 +28,8 @@ struct ScreenWork
     u32 unk_10_0:12;
     u32 unk_10_12:8;
     u32 unk_10_20:12;
-    u16 unk_14_0:6;
+    u16 unk_14_0:2;
+    u16 unk_14_2:4;
     u16 unk_14_6:4;
     u16 unk_14_10:6;
     u16 unk_16;

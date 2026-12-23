@@ -223,7 +223,7 @@ CardSelectionOrDisplayHandler:
     strh	r1, [r0, #0]
 .L_skip_10:
     bl	F_080B986C
-    ldr	r1, =UnkRam_0203B520
+    ldr	r1, =CardListQueue
     movs	r0, #2
     neg	r0, r0
     ldrb	r3, [r1, #0]

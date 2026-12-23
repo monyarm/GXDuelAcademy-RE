@@ -2,6 +2,8 @@
 #define GAME_FIELD_H
 
 #include "game/duel.h"
+#include "game/gfx.h"
+#include "structs/Duelist.h"
 
 /* a place on the duel field: enum Zone in the low bits, the player in bit 7, the slot or the place in the pile above */
 #define FIELD_PLACE(player, zone, index) ((index) << 8 | (player) << 7 | (zone))
@@ -22,5 +24,34 @@ enum CardFrame
     CARD_FRAME_TRAP = 5,
     CARD_FRAME_TOKEN = 7,
 };
+
+/* where card n of a player's hand is drawn: the player's own from the left, the opponent's from the right;
+   `step` apart, or squeezed into `width` when there are more than 5 */
+#define DEFINE_HAND_POSITION(name, x0, y0, step0, width0, x1, y1, step1, width1) \
+    u32 name(s32 player, s32 n) {                                                \
+        u16 x, y;                                                                \
+        s32 count = Duelist[player].hand_count;                                  \
+        s32 column = n;                                                          \
+        u8 step;                                                                 \
+                                                                                 \
+        if (count > 10) count = 10;                                              \
+        if (column > 9) column = 9;                                              \
+        switch (player) {                                                        \
+            case 0:                                                              \
+                y = y0;                                                          \
+                step = step0;                                                    \
+                if (count > 5) step = width0 / (count - 1);                      \
+                x = column * step + x0;                                          \
+                break;                                                           \
+            case 1:                                                              \
+                x = x1;                                                          \
+                y = y1;                                                          \
+                step = step1;                                                    \
+                if (count > 5) step = width1 / (count - 1);                      \
+                x = x - column * step;                                           \
+                break;                                                           \
+        }                                                                        \
+        return x | y << 16;                                                      \
+    }
 
 #endif

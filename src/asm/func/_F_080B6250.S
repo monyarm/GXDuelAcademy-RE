@@ -209,7 +209,7 @@ F_080B6250:
 .L_pool_17:
     .word 0x00001818
 .L_pool_18:
-    .word UnkRam_0203B520
+    .word CardListQueue
 .L_pool_19:
     .word 0xFFF807FF
 .L_pool_20:

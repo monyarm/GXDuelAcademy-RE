@@ -1,11 +1,22 @@
 #ifndef UNK_1DC_H
 #define UNK_1DC_H
 
+/* a sprite made by F_080A80D4 */
 struct ObjWindowPiece
 {
-    u8 unk_0[12];
-    u16 flags;
+    s16 x;
+    s16 y;
+    u16 unk_4;
+    u16 unk_6;
+    u16 unk_8_0:12;
+    u16 unk_8_12:4;
+    u16 tile;
+    u16 flags; /* 0x200: not drawn */
+    u8 unk_E[6];
+    u16 unk_14;
+    u8 unk_16[2];
 };
+struct ObjWindowPiece *F_080A80D4(s32 x, s32 y, u32);
 
 /* what SysState.unk_1DC points at in the screens at 0x080A4000..0x080A8000 */
 struct Unk1DC

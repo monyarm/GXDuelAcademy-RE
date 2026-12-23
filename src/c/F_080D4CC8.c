@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/text.h"
 #include "packs.h"
 #include "strings/system_string.h"
 #include "structs/CardListScreen.h"
@@ -23,7 +24,7 @@ void F_080D4CC8(u16 a0) {
     p0 = (u8 *)&TextState;
     p0[8] = 2 | p0[8];
     InitTextCanvas(32, 2);
-    v2 = 8207;
+    v2 = TEXT_OUTLINE | 15;
     DrawText(10, 2, v2, v1);
     DrawText(10, 2, 1, v1);
     if (v0 != 0) {

@@ -88,14 +88,17 @@ struct SaveTimedDuel
     u8 unk_1[3];
 };
 
-/* A day's record. */
+/* Something that happened on a day. */
 struct SaveDay
 {
-    u16 unk_0;
-    u8 unk_2;
-    u8 unk_3_0:7;
+    u16 day;
+    u8 period:2; /* enum Period; 3 for none */
+    u8 character:5;
+    u16 unk_2_7:5 __attribute__((packed));
+    u8 unk_3_4:3;
     u8 unk_3_7:1;
-    u16 unk_4;
+    u8 kind:4; /* 3: with the character's name (F_080BE89C) */
+    u16 unk_4_4:12;
     u16 unk_6_0:1;
     u16 unk_6_1:15;
 };

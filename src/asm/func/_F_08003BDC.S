@@ -3,7 +3,7 @@
 F_08003BDC:
     push	{r4, r5, lr}
     movs	r5, #0
-    ldr	r0, =UnkRam_0200A240
+    ldr	r0, =CardDetailScreen
     ldrh	r1, [r0, #4]
     add	r4, r0, #0
     cmp	r1, #1
@@ -40,7 +40,7 @@ F_08003BDC:
     ldr	r0, [r0, #4]
     bl	F_0800250C
 .L_skip_8:
-    ldr	r4, =UnkRam_0200A240
+    ldr	r4, =CardDetailScreen
     ldr	r0, [r4, #0]
     lsl	r0, r0, #15
     lsr	r0, r0, #18
@@ -69,7 +69,7 @@ F_08003BDC:
     bne	.L_skip_10
     movs	r5, #1
 .L_skip_10:
-    ldr	r4, =UnkRam_0200A240
+    ldr	r4, =CardDetailScreen
     ldr	r0, [r4, #0]
     lsl	r0, r0, #15
     lsr	r0, r0, #18
@@ -98,7 +98,7 @@ F_08003BDC:
     ldr	r0, [r0, #4]
     bl	F_0800250C
 .L_skip_12:
-    ldr	r4, =UnkRam_0200A240
+    ldr	r4, =CardDetailScreen
     ldr	r0, [r4, #0]
     lsl	r0, r0, #15
     lsr	r0, r0, #18

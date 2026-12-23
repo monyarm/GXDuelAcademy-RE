@@ -14,13 +14,13 @@ ROM size : 33554432 bytes (32.00 MiB)
 Decoded  : 33554432 bytes (100.000% of ROM)
 Incbin'd : 0 bytes (0.000% of ROM) across 0 contiguous region(s)
 Raw data : 0 bytes of the decoded part are plain numbers in .byte/.hword/.word lines (format not decoded yet; largest: )
-Literals : 22113/29616 named (74.666%) in function pools/tables
-  placeholders: 2216 of the named are UnkRam_/unk_ field names awaiting review
-  address-like: 17784/17791 named (99.961%)
-Code in C: 1998/3758 functions (53.167%), 201332/990528 bytes (20.326%) of the Thumb code
+Literals : 21745/29113 named (74.692%) in function pools/tables
+  placeholders: 2098 of the named are UnkRam_/unk_ field names awaiting review
+  address-like: 17448/17455 named (99.960%)
+Code in C: 2100/3751 functions (55.985%), 216032/990528 bytes (21.810%) of the Thumb code
   stays asm: 27 library functions (800 bytes), 2 ARM-mode (1520 bytes); largest asm: CountEffectCandidates 26092, F_08012460 13656, F_080CF798 8024, F_0800C090 6784, ProcessCardActions 6560
 C literals: 5 raw address constants in 5 src/c files (want a gba.h name or a symbol)
-Names    : functions 1500/3787 (39.609%) (rest F_<ADDR>), RAM 44/229 (19.214%) (rest UnkRam_<ADDR>), struct fields 370/1717 (21.549%) (rest unk_<off>), C arguments 1448/2098 (69.018%) (rest a<N>/arg<N>), C locals 1941/2314 (83.881%) (rest v<N>/p<N>/temp_/var_)
+Names    : functions 1500/3780 (39.683%) (rest F_<ADDR>), RAM 46/229 (20.087%) (rest UnkRam_<ADDR>), struct fields 385/1743 (22.088%) (rest unk_<off>), C arguments 1597/2252 (70.915%) (rest a<N>/arg<N>), C locals 2133/2500 (85.320%) (rest v<N>/p<N>/temp_/var_)
 ```
 <!-- coverage:end -->
 

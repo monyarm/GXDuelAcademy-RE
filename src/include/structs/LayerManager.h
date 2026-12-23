@@ -1,6 +1,8 @@
 #ifndef LAYER_MANAGER_H
 #define LAYER_MANAGER_H
 
+#include "structs/ObjAnime.h"
+
 struct Layer
 {
     u16 unk_0; /* of a room's two: the character (EventNpcPart) */
@@ -9,7 +11,10 @@ struct Layer
     u16 unk_8;
     u16 unk_A;
     u16 unk_C;
-    u8 unk_E[0x96];
+    u16 anim;
+    u8 unk_10[0x28];
+    struct ObjAnime unk_38;
+    u8 unk_4C[0x58];
     u16 unk_A4;
     u16 unk_A6;
     u16 unk_A8;

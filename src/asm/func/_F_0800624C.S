@@ -99,13 +99,13 @@ F_0800624C:
     lsr	r4, r4, #16
     cmp	r4, #26
     bhi	.L_skip_9
-    ldr	r1, =UnkRam_0200A240
+    ldr	r1, =CardDetailScreen
     movs	r0, #2
     ldrb	r2, [r1, #0]
     orr	r0, r2
     strb	r0, [r1, #0]
 .L_skip_9:
-    ldr	r1, =UnkRam_0200A240
+    ldr	r1, =CardDetailScreen
     movs	r0, #4
     ldrb	r2, [r1, #0]
     orr	r0, r2

@@ -16,10 +16,10 @@ void F_080AC4BC(u16 index) {
     if (CardListData.unk_E188_0) F_080AC43C(name, F_080BB120(index), (u16)(index + 1), 0);
     else F_080AC43C(name, SaveData.decks[index].name, (u16)(index + 1), 0);
     name[10] = 0;
-    DrawText(4, 3, 0x200B, name);
+    DrawText(4, 3, TEXT_OUTLINE | CARD_LIST_TEXT_BLACK, name);
     selected = SAVE_DECK;
-    color = 10;
-    if (index == selected) color = 6;
+    color = CARD_LIST_TEXT_WHITE;
+    if (index == selected) color = TEXT_YELLOW;
     DrawText(4, 3, color, name);
     tile = index * 4; /* 20 tiles per name */
     tile += index;

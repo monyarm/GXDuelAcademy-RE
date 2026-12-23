@@ -171,7 +171,7 @@ F_080B3C08:
     movs	r2, #0
     movs	r3, #0
     bl	F_080B2508
-    ldr	r1, =UnkRam_0203B520
+    ldr	r1, =CardListQueue
     movs	r0, #1
     ldrb	r2, [r1, #0]
     orr	r0, r2

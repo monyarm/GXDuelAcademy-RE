@@ -20,6 +20,24 @@ struct ObjAffine
     s16 pd;
 };
 
+struct OamEntry
+{
+    u16 attribute_0;
+    u16 attribute_1;
+    u16 attribute_2;
+    s16 affine;
+};
+
+/* the same as entries, which AddOamEntry fills */
+struct OamBuffer
+{
+    struct OamEntry entries[128];
+    u8 count;
+    u8 unk_401[3];
+};
+
+#define OAM_BUFFER ((struct OamBuffer *)SysState.obj_affine)
+
 typedef s32 (*ScreenFunc)(void);
 
 /* skeleton from tools/struct_skeleton.py; fields unk_<offset>[_<bit>] until named */

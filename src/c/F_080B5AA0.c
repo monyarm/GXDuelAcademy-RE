@@ -1,15 +1,5 @@
 #include "global.h"
-#include "structs/CardListScreen.h"
-
-extern struct
-{
-    u32 unk_0_0:1;
-    u32 unk_0_1:1;
-    u32 unk_0_2:1;
-    u32 unk_0_3:8;
-    u32 unk_0_11:8;
-    u32 unk_0_19:13;
-} UnkRam_0203B520;
+#include "game/card_list.h"
 
 void F_080B56F4(void);
 void F_080AD104(void);
@@ -45,9 +35,9 @@ void F_080B5AA0(void) {
             F_080B002C();
             break;
         default:
-            UnkRam_0203B520.unk_0_1 = 0;
-            UnkRam_0203B520.unk_0_11 = 0;
-            UnkRam_0203B520.unk_0_3 = 0;
+            CardListQueue.unk_0_1 = 0;
+            CardListQueue.end = 0;
+            CardListQueue.first = 0;
             break;
     }
 }

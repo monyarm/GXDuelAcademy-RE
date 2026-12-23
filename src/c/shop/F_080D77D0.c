@@ -14,7 +14,7 @@ void F_080D77D0(u16 pack) {
 
     TextState.large = 1;
     InitTextCanvas(20, 2);
-    DrawText(8, y, 0x2008, name);
+    DrawText(8, y, TEXT_OUTLINE | 8, name);
     DrawText(8, y, 7, name);
     CopyTextToBg((u8 *)&VRAM + 0x9780, 0);
     map = (u16 *)&VRAM + 0xD08;
