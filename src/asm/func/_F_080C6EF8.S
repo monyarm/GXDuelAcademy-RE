@@ -14,7 +14,7 @@ F_080C6EF8:
     ldrb	r0, [r1, #0]
     cmp	r0, #0
     beq	.L_skip
-    bl	F_080C6DE0
+    bl	ScrollTradeText
 .L_skip:
     ldr	r1, =CardTrade
     movs	r0, #4

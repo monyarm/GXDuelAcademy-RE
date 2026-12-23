@@ -35,7 +35,7 @@ F_08007F58:
 .L_loop_2:
     stmia	r4!, {r5}
     add	r0, r6, #0
-    bl	F_08010270
+    bl	FillDecks
     add	r6, #1
     cmp	r6, #1
     ble	.L_loop_2
@@ -197,7 +197,7 @@ F_08007F58:
     add	r0, r7, #0
     bl	F_0800FFA8
     add	r0, r7, #0
-    bl	F_08011468
+    bl	AddCardToGraveyard
     b	.L_case_2
 .L_case_6:
     add	r0, r7, #0

@@ -116,8 +116,7 @@ struct SysState
     u8 unk_222_5:1;
     u8 unk_222_6:1;
     u16 unk_222_7:8;
-    u16 unk_222_15:1;
-    u32 unk_224_0:7;
+    u16 unk_222_15:8 __attribute__((packed));
     u16 unk_224_7:8;
     u32 unk_224_15:8;
     u8 unk_224_23:1;

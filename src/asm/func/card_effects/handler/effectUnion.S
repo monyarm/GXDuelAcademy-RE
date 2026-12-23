@@ -52,7 +52,7 @@ EffectUnion:
     lsl	r1, r2, #23
     lsr	r1, r1, #24
     ldrb	r2, [r5, #9]
-    bl	F_080617EC
+    bl	CanEquipUnionMonster
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_11

@@ -120,7 +120,7 @@ F_080DDBAC:
     movs	r1, #128
     orr	r0, r1
     strh	r0, [r3, #0]
-    ldr	r0, =F_080DDA84+1
+    ldr	r0, =LinkSerialInterrupt+1
     mov	r6, r9
     str	r0, [r6, #0]
     mov	r1, sl

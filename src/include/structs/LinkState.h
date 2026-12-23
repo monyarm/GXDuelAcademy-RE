@@ -35,9 +35,10 @@ struct LinkState
     u8 unk_345[1];
     u16 unk_346;
     u8 unk_348[4];
-    u32 unk_34C;
-    u32 unk_350;
-    u32 unk_354;
+    s32 unk_34C; /* halfwords of the packet received, 10 in all */
+    /* the packets of both players: the one being received and the last whole one, which take turns */
+    u16 (*unk_350)[12];
+    u16 (*unk_354)[12];
     u32 unk_358;
     struct
     {
@@ -48,11 +49,11 @@ struct LinkState
     u8 unk_378[0x8C];
     u32 unk_404;
     u32 unk_408;
-    u32 unk_40C;
+    u16 (*unk_40C)[12];
     u16 unk_410[2];
     u16 unk_414[2];
     u16 unk_418[2];
-    u32 unk_41C;
+    s32 unk_41C;
     u8 unk_420[8];
     u32 unk_428;
     u8 unk_42C_0:2;

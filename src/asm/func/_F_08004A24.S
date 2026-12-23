@@ -93,7 +93,7 @@ F_08004A24:
     bl	F_080293DC
     bl	LoadSavedDeck
     movs	r0, #0
-    bl	F_08010270
+    bl	FillDecks
     add	r0, r4, #0
     ldrh	r5, [r5, #6]
     and	r0, r5
@@ -374,7 +374,7 @@ F_08004A24:
     movs	r0, #1
 .L_pool_42:
 .ifdef REGION_JP
-    bl	F_08010270
+    bl	FillDecks
 .else
     .word 0xFAC4F00B
 .endif
@@ -542,7 +542,7 @@ F_08004A24:
     cmp	r0, #0
     beq	.L_case_6
     movs	r0, #1
-    bl	F_08010270
+    bl	FillDecks
     ldr	r1, .L_pool_63
     movs	r0, #240
     lsl	r0, r0, #2

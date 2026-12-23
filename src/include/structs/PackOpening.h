@@ -8,7 +8,7 @@ struct OpenedCard
     u8 pack:6;
     u16 rarity:3;
     u32 card:13;
-    u32 unk_0_22:10;
+    u32 count:10; /* copies of it opened (SortOpenedCards) */
 };
 
 /* the screen that opens a booster pack */

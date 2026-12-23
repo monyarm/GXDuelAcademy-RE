@@ -18,7 +18,7 @@ void ClearDuel(void);
 void F_080061E8(void);
 void FastClearMemory(void *, s32);
 void LoadSavedDeck(void);
-void F_08010270(s32);
+void FillDecks(s32);
 void F_08010060(s32, s32);
 void F_08072944(s32);
 void F_0800557C(s32, const void *, u16);
@@ -27,12 +27,12 @@ void F_08025664(s32);
 /* the duel's own deck (duels.json "deck") in place of the opponent's */
 #define PRESET_DECK(deck, count) \
     F_0800557C(1, deck, count);  \
-    F_08010270(1);               \
+    FillDecks(1);                \
     F_08010060(1, 8)
 #define PRESET_DECK_BOTH(deck, count) \
     for (i = 0; i < 2; i++) {         \
         F_0800557C(i, deck, count);   \
-        F_08010270(i);                \
+        FillDecks(i);                 \
         F_08010060(i, 8);             \
     }
 
@@ -69,9 +69,9 @@ s32 F_08005640(void) {
             return 1;
     }
     LoadSavedDeck();
-    F_08010270(0);
+    FillDecks(0);
     F_08072944(SysState.unk_208_4);
-    F_08010270(1);
+    FillDecks(1);
     F_08010060(1, 8);
     switch (SysState.duel) { PRESET_DECK_CASES }
     F_08025664(0);

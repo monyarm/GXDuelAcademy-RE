@@ -7,7 +7,7 @@ void F_08099BD0(u32 player);
 u32 F_08025664(u32 seconds);
 u16 CardIdToNumber(u16 id);
 void F_0800F9DC(u32 player, u16 card);
-void F_08010270(u32 player);
+void FillDecks(u32 player);
 void FastClearMemory(void *dst, u32 size);
 extern struct
 {
@@ -41,8 +41,8 @@ void SetUpCharacterDuel(s32 number) {
 
         F_0800F9DC(player, CardIdToNumber(cards[i].ordinal));
     }
-    F_08010270(0);
-    F_08010270(1);
+    FillDecks(0);
+    FillDecks(1);
     FastClearMemory(&UnkRam_0200A220, sizeof(UnkRam_0200A220));
     UnkRam_0200A220.deck = number;
     UnkRam_0200A220.script = deck_char_table[number].script;

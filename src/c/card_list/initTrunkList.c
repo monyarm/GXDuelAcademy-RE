@@ -5,15 +5,15 @@
 #include "structs/SysState.h"
 #include "structs/TrunkScreen.h"
 
-void F_080BF8FC(void);
+void ListBanlistCards(void);
 void DrawTrunkCardName(s32 x, s32 y, struct CardListEntry *entry);
-void F_080C1A1C(void);
+void LoadBanlistScreen(void);
 
 /* prepares the trunk's list */
 s32 InitTrunkList(void) {
     FastClearMemory(&CardListData, sizeof CardListData);
     FastClearMemory(&CardListScreen, sizeof CardListScreen);
-    F_080BF8FC();
+    ListBanlistCards();
     CardListScreen.draw_entry = DrawTrunkCardName;
     CardListScreen.vblank_callback = SysState.vblank_callback;
     SysState.vblank_callback = NULL;
@@ -22,6 +22,6 @@ s32 InitTrunkList(void) {
     TrunkScreen.step = 0;
     CardListData.unk_0[0].unk_70C0_0 =
         CardListData.unk_0[0].unk_12E8[CardListData.unk_0[0].unk_70C0_12][0] & 0xFFF;
-    F_080C1A1C();
+    LoadBanlistScreen();
     return 1;
 }

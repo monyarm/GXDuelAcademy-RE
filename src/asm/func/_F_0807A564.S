@@ -189,7 +189,7 @@ F_0807A564:
     .ltorg
 .L_case_5:
     add	r0, r7, #0
-    bl	F_08011468
+    bl	AddCardToGraveyard
     b	.L_case_2
 .L_case_6:
     add	r0, r7, #0

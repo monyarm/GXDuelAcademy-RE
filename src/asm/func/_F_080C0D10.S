@@ -130,7 +130,7 @@ F_080C0D10:
     ldr	r1, =0x00001908
     add	r0, r6, #0
     bl	FastClearMemory
-    bl	F_080BF8FC
+    bl	ListBanlistCards
     ldr	r3, =CardListScreen_draw_entry
     add	r1, r6, r3
     ldr	r0, =DrawTrunkCardName+1
@@ -240,7 +240,7 @@ F_080C0D10:
     orr	r0, r2
     mov	r2, r8
     strh	r0, [r2, #0]
-    bl	F_080C1A1C
+    bl	LoadBanlistScreen
     movs	r0, #0
     bl	F_080B8B58
     ldrh	r3, [r7, #4]

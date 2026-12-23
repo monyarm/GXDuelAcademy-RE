@@ -6,7 +6,7 @@
 s32 CanTargetUnionHost(struct CardEffectArgs *args, u16 target) {
     switch (LOCATION_SLOT(LOCATION_CARD(args->location).zone)) {
         case ZONE_MONSTER:
-            return (u16)F_080617EC(args->player, args->location, target);
+            return (u16)CanEquipUnionMonster(args->player, args->location, target);
         case ZONE_SPELL_TRAP:
             return 1;
     }

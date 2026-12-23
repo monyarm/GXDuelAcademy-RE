@@ -9,7 +9,7 @@ F_08005CEC:
     bl	FastClearMemory
     bl	LoadSavedDeck
     movs	r0, #0
-    bl	F_08010270
+    bl	FillDecks
     ldr	r0, =SysState
     movs	r1, #130
     lsl	r1, r1, #2
@@ -19,7 +19,7 @@ F_08005CEC:
     lsr	r0, r0, #26
     bl	F_08072944
     movs	r0, #1
-    bl	F_08010270
+    bl	FillDecks
     movs	r0, #1
     movs	r1, #8
     bl	F_08010060

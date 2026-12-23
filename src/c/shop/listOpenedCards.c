@@ -22,7 +22,7 @@ void ListOpenedCards(void) {
         if (all || from == pack) {
             u16 number = PackOpening.cards[i].card;
 
-            AddOpenedCardToList(from, PackOpening.cards[i].rarity, number, PackOpening.cards[i].unk_0_22);
+            AddOpenedCardToList(from, PackOpening.cards[i].rarity, number, PackOpening.cards[i].count);
         }
     }
     for (i = 0; i < 10; i++) list->unk_70A8[i] = 9;

@@ -4,7 +4,7 @@
 
 s32 F_08059E90(u16 card);
 s32 CountEmptyFieldSlots(u32 player);
-u16 F_0805A028(u32 location, u8 *list, s32 count, u16 a3);
+u16 CheckRitualTributes(u32 location, u8 *list, s32 count, u16 a3);
 
 /* what is missing for a Fusion Summon with the listed materials: 0 nothing, 4 a free zone, 5 the card has no
    materials */
@@ -21,7 +21,7 @@ s32 CheckFusionMaterials(u32 player, u8 location, u8 *list, s32 count, u16 a4, u
         }
         if (!frees) return 4;
     }
-    switch (F_0805A028(location, list, count, a4)) {
+    switch (CheckRitualTributes(location, list, count, a4)) {
         case 5:
             return 5;
         case 1:

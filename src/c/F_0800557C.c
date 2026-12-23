@@ -4,7 +4,7 @@
 #include "structs/DeckPool.h"
 u16 CardIdToNumber(u32 id);
 void F_0800F9DC(u32 player, u32 card);
-void F_08010270(u32 player);
+void FillDecks(u32 player);
 void F_08010060(u32 player, u32 zone);
 void JustReturnsToo(void);
 
@@ -26,7 +26,7 @@ void F_0800557C(u32 player, const struct DeckEntry *cards, s32 count) {
             if (card != 0) F_0800F9DC(player, card);
         }
     }
-    F_08010270(player);
+    FillDecks(player);
     F_08010060(player, 8);
     JustReturnsToo();
 }

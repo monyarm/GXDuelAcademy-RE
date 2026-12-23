@@ -325,7 +325,7 @@ F_0800E38C:
     and	r0, r2
     strb	r0, [r1, #0]
     add	r0, r4, #0
-    bl	F_08011468
+    bl	AddCardToGraveyard
     b	.L_case_2
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
