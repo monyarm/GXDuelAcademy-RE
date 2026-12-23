@@ -125,7 +125,7 @@ F_080ACBE0:
     strh	r0, [r1, #0]
     movs	r1, #0
     movs	r0, #1
-    bl	F_080AA968
+    bl	GroupCardListEntries
     movs	r0, #64
     ldrb	r3, [r6, #0]
     orr	r0, r3

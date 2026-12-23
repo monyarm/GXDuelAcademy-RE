@@ -3,8 +3,8 @@
 u16 F_08085F1C(void);
 u32 GetCardListCard(u16 list, s32 index);
 void F_08085F34(struct CardListHalf *list, u8 location, u16 index);
-void F_080AA648(struct CardListHalf *list, u16 card, s32 index);
-void F_080AA7C8(struct CardListHalf *list, u16 card, s32 index);
+void AddToCardGroups(struct CardListHalf *list, u16 card, s32 index);
+void AddFusionToCardGroups(struct CardListHalf *list, u16 card, s32 index);
 void FastClearMemory(void *dst, u32 size);
 
 /* puts every entry of the card list into its sort orders; Tokens have their own keys */
@@ -19,10 +19,10 @@ void SortCardList(u16 half) {
             u32 entry = *(u32 *)&CardListData.unk_0[0].entries[i];
 
             if ((((entry << 13) >> 24) & 127) - 100 <= 26) F_08085F34(list, (entry << 13) >> 24, i);
-            else F_080AA648(list, (entry << 21) >> 21, i);
+            else AddToCardGroups(list, (entry << 21) >> 21, i);
         }
     } else {
         FastClearMemory(list->unk_12C0, sizeof(list->unk_12C0));
-        for (i = 0; i < list->count; i++) F_080AA7C8(list, GetCardListCard(half, i), i);
+        for (i = 0; i < list->count; i++) AddFusionToCardGroups(list, GetCardListCard(half, i), i);
     }
 }

@@ -209,7 +209,7 @@ StateMachineDuelPhases:
     .ltorg
 .L_skip_4:
 .ifdef REGION_JP
-    bl	F_08071AF8
+    bl	SaveDuelistsForAi
     add	r0, sp, #8
 .else
     .hword 0xF00F
@@ -218,7 +218,7 @@ StateMachineDuelPhases:
     bl	F_08071A68
     lsl	r0, r0, #16
     lsr	r4, r0, #16
-    bl	F_08071B84
+    bl	RestoreDuelistsForAi
     ldr	r0, =BattleState
     ldr	r0, [r0, #0]
     movs	r1, #255
@@ -531,7 +531,7 @@ StateMachineDuelPhases:
     b	.L_skip_26
     .ltorg
 .L_skip_25:
-    bl	F_08071AF8
+    bl	SaveDuelistsForAi
     add	r4, sp, #272
     add	r0, r4, #0
     bl	F_08071A68
@@ -539,7 +539,7 @@ StateMachineDuelPhases:
     ldr	r2, =PromptState_answer
     add	r5, r1, r2
     strh	r0, [r5, #0]
-    bl	F_08071B84
+    bl	RestoreDuelistsForAi
     ldrh	r0, [r5, #0]
     cmp	r0, #0
     beq	.L_skip_26

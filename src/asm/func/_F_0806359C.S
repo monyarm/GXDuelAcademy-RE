@@ -568,11 +568,11 @@ F_0806359C:
     mov	r2, r9
     cmp	r2, #0
     beq	.L_skip_21
-    bl	F_08071AF8
+    bl	SaveDuelistsForAi
     mov	r0, sp
     ldrb	r1, [r0, #0]
     bl	F_080719C4
-    bl	F_08071B84
+    bl	RestoreDuelistsForAi
     mov	r0, sp
     ldrb	r1, [r0, #1]
     lsl	r1, r1, #5

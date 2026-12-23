@@ -134,7 +134,7 @@ F_08072ECC:
     cmp	r5, r9
     bge	.L_skip_6
     ldr	r0, =DuelState
-    ldr	r7, =UnkRam_0201A635
+    ldr	r7, =AiPlannedSummon + 1
     add	r4, r0, #0
     add	r4, #36
     add	r6, r4, #0

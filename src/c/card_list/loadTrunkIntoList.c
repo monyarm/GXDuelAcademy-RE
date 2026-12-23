@@ -2,7 +2,7 @@
 #include "structs/CardListData.h"
 #include "structs/SaveData.h"
 
-void F_080AA648(struct CardListHalf *half, u16 card, u32 row);
+void AddToCardGroups(struct CardListHalf *half, u16 card, u32 row);
 extern const u16 card_total_number;
 
 /* fills a list with the cards of the trunk */
@@ -20,7 +20,7 @@ void LoadTrunkIntoList(u16 list) {
             entry->location = count;
             entry->card = card;
             entry->unk_0_19 = 0;
-            F_080AA648(&CardListData.unk_0[list], card, row);
+            AddToCardGroups(&CardListData.unk_0[list], card, row);
             row++;
         }
     }

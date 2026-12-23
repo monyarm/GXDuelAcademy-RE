@@ -85,7 +85,7 @@ F_080AB14C:
     mov	r0, r9
     add	r0, r8
     add	r2, r6, #0
-    bl	F_080AA648
+    bl	AddToCardGroups
     add	r0, r6, #1
     lsl	r0, r0, #16
     lsr	r6, r0, #16

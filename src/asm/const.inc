@@ -62,7 +62,7 @@
 .equ StudentRankingScreen, 0x02019DB0   @ the ranking after the exams (F_080CA71C)
 .equ AiState, 0x02019EF0   @ the AI's running plan: number, step, substep (F_08074A4C)
 .equ AiWork, 0x0201A550   @ the AI's lists: candidates, chosen materials
-.equ AiSavedDuelists, 0x0201A664   @ copy of both Duelists while the AI tries something out (F_08071B84 puts it back)
+.equ AiSavedDuelists, 0x0201A664   @ copy of both Duelists while the AI tries something out (RestoreDuelistsForAi puts it back)
 .equ DuelEngine, 0x02020630   @ the duel command queue's state and results
 .equ MovingCard, 0x020281F8   @ a card sliding between two places of the field (F_08092210)
 .equ DuelEndScreen, 0x02028210   @ steps of the end of a duel (duel_end_steps)
@@ -110,9 +110,8 @@
 .equ UnkRam_02019ECC, 0x02019ECC
 .equ UnkRam_02019EE0, 0x02019EE0
 .equ UnkRam_0201A558, 0x0201A558
-.equ UnkRam_0201A610, 0x0201A610
-.equ UnkRam_0201A634, 0x0201A634
-.equ UnkRam_0201A635, 0x0201A635
+.equ AiSummonList, 0x0201A610   @ the summons the AI can make, 16 halfwords (AddAiSummon), then their number
+.equ AiPlannedSummon, 0x0201A634   @ struct AiSummon
 .equ UnkRam_0201FC90, 0x0201FC90
 .equ UnkRam_0202048C, 0x0202048C
 .equ UnkRam_020204A4, 0x020204A4
@@ -129,7 +128,6 @@
 .equ UnkRam_02027AD1, 0x02027AD1
 .equ UnkRam_02027CD1, 0x02027CD1
 .equ UnkRam_02027ED1, 0x02027ED1
-.equ UnkRam_02028218, 0x02028218
 .equ UnkRam_02028230, 0x02028230
 .equ UnkRam_02028234, 0x02028234
 .equ UnkRam_02028240, 0x02028240

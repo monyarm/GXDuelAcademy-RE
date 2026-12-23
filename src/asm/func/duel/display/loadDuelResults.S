@@ -1,6 +1,6 @@
-.file "_F_0808B7DC.S"
+.file "loadDuelResults.S"
 .thumb
-F_0808B7DC:
+LoadDuelResults:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r8
     push	{r7}
@@ -158,7 +158,7 @@ F_0808B7DC:
 .L_skip_8:
     strh	r0, [r5, #2]
 .L_skip_5:
-    ldr	r4, =UnkRam_02028218
+    ldr	r4, =DuelEndScreen + 8
     ldr	r1, =ui_scroll_arrows_layout
     ldr	r2, =0x00020001
     add	r0, r4, #0

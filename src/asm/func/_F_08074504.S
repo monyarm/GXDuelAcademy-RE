@@ -51,7 +51,7 @@ F_08074504:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_15:
-    bl	F_08075848
+    bl	RunAiSummon
     cmp	r0, #0
     beq	.L_skip_17
     movs	r0, #100

@@ -8,7 +8,7 @@ struct SecondHalf
     u8 unk_70C6_0:3;
     u8 deck:4; /* CardListData.deck */
 };
-void F_080AA968(u32 half, u32 a1);
+void GroupCardListEntries(u32 half, u32 a1);
 void SortCardListByKey(u32 half, u32 a1, u32 a2, u32 a3);
 void ClearSavedDeck(s32 deck);
 void AddCardToSideDeck(u32 deck, u16 card);
@@ -20,7 +20,7 @@ void SaveEditedDeck(void) {
     struct CardListHalf *list = &CardListData.unk_0[1];
     s32 i, copy;
 
-    F_080AA968(1, 0);
+    GroupCardListEntries(1, 0);
     SortCardListByKey(1, 0, 0, 0);
     ClearSavedDeck(((struct SecondHalf *)list)->deck);
     for (i = 0; i < list->unk_12C0[0]; i++) {

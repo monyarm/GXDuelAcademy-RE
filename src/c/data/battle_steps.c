@@ -1,7 +1,7 @@
 #include "global.h"
 #include "game/steps.h"
 
-u16 F_08061F14(void);
+u16 BeginBattlePhaseStep(void);
 u16 StateMachineDuelPhases(void);
 u16 F_080626DC(void);
 u16 F_08062E78(void);
@@ -19,11 +19,11 @@ u16 F_08069E50(void);
 
 /* RunBattlePhaseSteps */
 const StepFunc battle_phase_steps[] = {
-    F_08061F14, StateMachineDuelPhases,
-    F_080626DC, F_08062E78,
-    F_08063358, F_08063548,
-    F_0806359C, F_08063AE0,
-    F_08063B18, NULL,
+    BeginBattlePhaseStep, StateMachineDuelPhases,
+    F_080626DC,           F_08062E78,
+    F_08063358,           F_08063548,
+    F_0806359C,           F_08063AE0,
+    F_08063B18,           NULL,
 };
 
 /* RunBattleSteps */

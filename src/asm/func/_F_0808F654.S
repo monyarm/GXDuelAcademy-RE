@@ -241,7 +241,7 @@ F_0808F654:
     movs	r3, #15
     bl	F_0808F3B0
     add	r0, r7, #0
-    bl	F_0808F190
+    bl	DrawOriginalStats
     mov	r0, r9
     add	r1, r5, #0
     movs	r2, #32

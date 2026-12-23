@@ -5,7 +5,7 @@ F_0807380C:
     sub	sp, #12
     add	r5, r0, #0
     movs	r6, #0
-    bl	F_08071AF8
+    bl	SaveDuelistsForAi
     cmp	r5, #255
     beq	.L_skip
     movs	r0, #1
@@ -68,7 +68,7 @@ F_0807380C:
     ble	.L_skip_2
     movs	r6, #1
 .L_skip_2:
-    bl	F_08071B84
+    bl	RestoreDuelistsForAi
     add	r0, r6, #0
     add	sp, #12
     pop	{r4, r5, r6}

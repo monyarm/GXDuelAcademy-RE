@@ -34,7 +34,7 @@ F_080D18EC:
     bl	F_080B3884
     bl	F_080B002C
     bl	F_080D2BE8
-    bl	F_080D5458
+    bl	DrawPackOpeningList
     add	r0, r4, #0
     b	.L_return_3
     .ltorg

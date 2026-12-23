@@ -1,6 +1,6 @@
-.file "_F_080750A0.S"
+.file "prepareAiSummon.S"
 .thumb
-F_080750A0:
+PrepareAiSummon:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -597,17 +597,17 @@ F_080750A0:
 .L_skip_29:
     add	r0, r5, #0
     add	r1, r7, #0
-    bl	F_080761E4
+    bl	FindGateGuardianMaterials
     b	.L_skip_9
 .L_skip_27:
     add	r0, r5, #0
     add	r1, r7, #0
-    bl	F_080762D8
+    bl	FindValkyrionMaterials
     b	.L_skip_9
 .L_skip_25:
     add	r0, r5, #0
     add	r1, r7, #0
-    bl	F_080764C8
+    bl	FindUnionFusionMaterials
 .L_skip_9:
     lsl	r0, r0, #16
     lsr	r0, r0, #16

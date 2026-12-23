@@ -11,7 +11,7 @@ void F_080B002C(void);
 void DuelUiWithCardDisplay(void);
 void F_080B9598(void);
 void SaveEditedDeck(void);
-void F_080AB9AC(void);
+void SaveSideDecking(void);
 
 /* a frame of the card list; 1 when it closes */
 s32 CardSelectionScreenMainLoop(void) {
@@ -36,7 +36,7 @@ s32 CardSelectionScreenMainLoop(void) {
                 SaveEditedDeck();
                 break;
             case 3:
-                F_080AB9AC();
+                SaveSideDecking();
                 break;
         }
     }

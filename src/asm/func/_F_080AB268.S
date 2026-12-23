@@ -155,7 +155,7 @@ F_080AB268:
     lsl	r1, r0, #23
     lsr	r1, r1, #28
     add	r0, r7, #0
-    bl	F_080AA968
+    bl	GroupCardListEntries
     ldr	r2, [sp, #4]
     ldr	r3, =0x000070C0
     add	r0, r2, r3

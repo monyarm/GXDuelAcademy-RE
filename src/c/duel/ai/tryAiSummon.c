@@ -1,0 +1,33 @@
+#include "global.h"
+#include "game/duel.h"
+#include "structs/AiSummon.h"
+
+u16 PrepareAiSummon(u32 candidate, struct AiSummon *summon);
+void F_0800F26C(u8 location, u32 zone);
+void F_0800E38C(u8 location, u32 place);
+u32 FindFreeMonsterZone(u32 player, u32 column);
+
+/* makes a summon in the duelists' data only, for the AI to see what the field would be worth; whether it can
+   be made */
+s32 TryAiSummon(u16 candidate) {
+    struct AiSummon summon;
+    s32 i;
+
+    if (PrepareAiSummon(candidate, &summon)) {
+        u8 at = candidate;
+        u32 location;
+
+        for (i = 0; i < summon.material_count; i++) {
+            u8 place = summon.materials[i];
+            u32 zone = summon.materials[i] >> 8;
+
+            F_0800F26C(place, zone);
+            F_0800E38C(place, (zone & 31) << 10 | 0x8000);
+        }
+        location = (u8)at;
+        F_0800F26C(location, 0);
+        F_0800E38C(location, (FindFreeMonsterZone(1, 0) & 63) << 4 | 0x8008);
+        return 1;
+    }
+    return 0;
+}

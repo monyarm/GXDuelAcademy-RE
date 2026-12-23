@@ -58,13 +58,13 @@ F_080AA8DC:
     mov	r0, r8
     add	r1, r4, #0
     add	r2, r7, #0
-    bl	F_080AA7C8
+    bl	AddFusionToCardGroups
     b	.L_return
 .L_skip_4:
     mov	r0, r8
     add	r1, r4, #0
     add	r2, r7, #0
-    bl	F_080AA648
+    bl	AddToCardGroups
 .L_return:
     pop	{r3, r4}
     mov	r8, r3

@@ -13,7 +13,7 @@
   "practical_exam_duel",      //  8 exam duels (duel kind 5)
   "exam_result_good",         //  9 exam score above 299
   "exam_result_poor",         // 10 exam score up to 299
-  "song_11",                  // 11 a menu before some duels (F_0808BA24)
+  "song_11",                  // 11 a menu before some duels (FadeInDuelResults)
   "link_duel",                // 12 ? duel kind 1, by the LP
   "link_duel_winning",        // 13 ?
   "link_duel_losing",         // 14 ?

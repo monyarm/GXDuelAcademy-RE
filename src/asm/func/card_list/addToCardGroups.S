@@ -1,6 +1,6 @@
-.file "_F_080AA648.S"
+.file "addToCardGroups.S"
 .thumb
-F_080AA648:
+AddToCardGroups:
     push	{r4, r5, r6, lr}
     add	r3, r0, #0
     lsl	r1, r1, #16

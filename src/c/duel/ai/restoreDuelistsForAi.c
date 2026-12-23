@@ -3,6 +3,6 @@
 
 extern u32 AiSavedDuelists;
 
-void F_08071B84(void) {
+void RestoreDuelistsForAi(void) {
     LoadDataInWordChuncks(&Duelist, &AiSavedDuelists, 22060);
 }

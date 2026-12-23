@@ -154,7 +154,7 @@ F_080AAD88:
     lsr	r2, r2, #16
     add	r0, r5, #0
     add	r1, r7, #0
-    bl	F_080AA648
+    bl	AddToCardGroups
 .L_skip_8:
     ldrh	r0, [r4, #0]
     sub	r0, #1

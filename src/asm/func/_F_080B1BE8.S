@@ -72,7 +72,7 @@ F_080B1BE8:
     lsl	r1, r1, #23
     lsr	r1, r1, #28
     movs	r0, #1
-    bl	F_080AA968
+    bl	GroupCardListEntries
     bl	F_080ABE58
     ldr	r0, =0x00001808
     add	r6, r5, r0

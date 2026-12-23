@@ -1,6 +1,6 @@
-.file "_F_08075848.S"
+.file "runAiSummon.S"
 .thumb
-F_08075848:
+RunAiSummon:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9
@@ -43,15 +43,15 @@ F_08075848:
 .L_skip_13:
     b	.L_skip_7
 .L_skip_4:
-    bl	F_08071AF8
+    bl	SaveDuelistsForAi
     mov	r0, sp
     bl	F_08071BA0
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r8, r0
-    bl	F_08071B84
+    bl	RestoreDuelistsForAi
     movs	r7, #255
-    ldr	r4, =UnkRam_0201A610
+    ldr	r4, =AiSummonList
     movs	r0, #1
     add	r1, r4, #0
     bl	F_08074C20
@@ -64,9 +64,9 @@ F_08075848:
     mov	r9, r0
     add	r5, r4, #0
 .L_loop:
-    bl	F_08071AF8
+    bl	SaveDuelistsForAi
     ldrh	r0, [r5, #0]
-    bl	F_080757BC
+    bl	TryAiSummon
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_16
@@ -117,7 +117,7 @@ F_08075848:
     stmia	r1!, {r2, r3, r4}
     ldrh	r7, [r5, #0]
 .L_skip_16:
-    bl	F_08071B84
+    bl	RestoreDuelistsForAi
     add	r5, #2
     add	r6, #1
     mov	r0, r9
@@ -129,9 +129,9 @@ F_08075848:
     lsr	r0, r0, #24
     cmp	r0, #255
     beq	.L_skip_19
-    ldr	r1, =UnkRam_0201A634
+    ldr	r1, =AiPlannedSummon
     add	r0, r7, #0
-    bl	F_080750A0
+    bl	PrepareAiSummon
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_19

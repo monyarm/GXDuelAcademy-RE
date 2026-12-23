@@ -93,7 +93,7 @@ F_080ABD30:
     mov	r3, r8
     add	r0, r6, r3
     ldr	r2, [r7, #8]
-    bl	F_080AA648
+    bl	AddToCardGroups
     ldr	r0, [r7, #8]
     add	r0, #1
     lsl	r0, r0, #16

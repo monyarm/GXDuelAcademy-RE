@@ -337,7 +337,7 @@ F_08007A08:
     .ltorg
 .L_case_16:
     movs	r0, #0
-    bl	F_08061F14
+    bl	BeginBattlePhaseStep
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_4

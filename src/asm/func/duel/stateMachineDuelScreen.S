@@ -391,7 +391,7 @@ StateMachineDuelScreen:
     .ltorg
 .L_case_13:
     movs	r0, #0
-    bl	F_08061F14
+    bl	BeginBattlePhaseStep
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_15

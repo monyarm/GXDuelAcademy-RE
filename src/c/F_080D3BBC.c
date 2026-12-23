@@ -2,7 +2,7 @@
 #include "game/card_list.h"
 #include "structs/PackOpening.h"
 
-u16 F_080D2D44(void);
+u16 ChooseOpenedCardsOrder(void);
 void F_080D3130(void);
 u16 F_080D3D58(void);
 void F_080D3850(void);
@@ -15,7 +15,7 @@ void F_080D4374(void);
 s32 F_080D3BBC(void) {
     switch (PackOpening.unk_17A4_9) {
         case 1:
-            return F_080D2D44();
+            return ChooseOpenedCardsOrder();
         case 0:
             F_080D3130();
             break;
