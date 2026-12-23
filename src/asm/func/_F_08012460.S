@@ -5786,7 +5786,7 @@ F_08012460:
 .L_skip_540:
     ldr	r0, [sp, #56]
     add	r1, r2, #0
-    bl	F_08011B30
+    bl	CountCopiesInOnePosition
     add	r2, r0, #0
     cmp	r2, #0
     bge	.L_skip_541
@@ -5992,7 +5992,7 @@ F_08012460:
     beq	.L_skip_557
     ldr	r1, =0x0000191C
     ldr	r0, [sp, #56]
-    bl	F_08011B30
+    bl	CountCopiesInOnePosition
     add	r2, r0, #0
     cmp	r2, #0
     bge	.L_skip_553

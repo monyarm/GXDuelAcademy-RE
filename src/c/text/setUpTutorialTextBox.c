@@ -1,0 +1,38 @@
+#include "global.h"
+#include "structs/Tutorial.h"
+
+void FastClearMemory(void *dst, u32 size);
+
+/* sets up the tutorial's text box: its map cells (0 none, 2 the text canvas) and the windows around it */
+void SetUpTutorialTextBox(u16 mode) {
+    u16 *map = (u16 *)((u8 *)&VRAM + 0x1954);
+    u16 tile = 256;
+    u32 y = 42;
+    s32 row, i;
+
+    FastClearMemory((u8 *)&VRAM + 0x6000, 0x1200);
+    if (mode != 1) {
+        for (row = 0; row < 8; row++) {
+            for (i = 0; i < 18; i++) {
+                switch (mode) {
+                    case 0:
+                        map[i] = 0;
+                        break;
+                    case 2:
+                        map[i] = tile++ | 0xF000;
+                        break;
+                }
+            }
+            map += 32;
+        }
+    }
+    Tutorial.unk_6 = 0;
+    REG_WIN0H = 80 | 80 << 8;
+    REG_WIN0V = (y + 14) | (u8)(y - 1) << 8;
+    Tutorial.unk_8 = y << 8 | 80;
+    REG_WIN1H = 224 | 80 << 8;
+    REG_WIN1V = 104 | 40 << 8;
+    REG_WININ = 0x3D3F;
+    REG_WINOUT = 63;
+    REG_DISPCNT |= DISPCNT_WIN0 | DISPCNT_WIN1;
+}

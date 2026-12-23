@@ -1,8 +1,10 @@
 #ifndef GAME_FIELD_H
 #define GAME_FIELD_H
 
+#include "game/bg.h"
 #include "game/duel.h"
 #include "game/gfx.h"
+#include "structs/DuelFieldState.h"
 #include "structs/Duelist.h"
 
 /* a place on the duel field: enum Zone in the low bits, the player in bit 7, the slot or the place in the pile above */
@@ -52,6 +54,21 @@ enum CardFrame
                 break;                                                           \
         }                                                                        \
         return x | y << 16;                                                      \
+    }
+
+extern const u16 *const duel_field_maps[]; /* by layout, 30x20 cells */
+
+/* draws the duel field's map, whose tiles start at 1; an empty cell keeps what is there (a macro over the
+   function's own variables: as an inline function only one of its two users matches) */
+#define DRAW_FIELD_MAP(dst, src, row, column)                                \
+    dst = (u16 *)((u8 *)&VRAM + 0x1000);                                     \
+    src = duel_field_maps[DuelFieldState.layout];                            \
+    for (row = 0; row < 20; row++) {                                         \
+        for (column = 0; column < 30; column++) {                            \
+            if (((const struct MapCell *)src)->tile) dst[column] = *src + 1; \
+            src++;                                                           \
+        }                                                                    \
+        dst += 32;                                                           \
     }
 
 #endif

@@ -13,7 +13,7 @@ struct Unk1C8
     u16 unk_12;
     s16 step; /* in dialogue_steps; 2 while the text starts with a # */
     u16 substep;
-    u16 unk_18;
+    s16 unk_18;
     u8 unk_1A[2];
     u32 variables[8]; /* shown in the text */
     u16 variable_count;

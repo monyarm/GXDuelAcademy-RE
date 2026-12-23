@@ -31,7 +31,7 @@ F_080BACC0:
     b	.L_skip_4
 .L_skip_8:
     movs	r0, #2
-    bl	F_080BA444
+    bl	SetUpTutorialTextBox
     ldrb	r0, [r5, #16]
     add	r0, #1
     strb	r0, [r5, #16]
@@ -220,7 +220,7 @@ F_080BACC0:
     cmp	r0, #0
     beq	.L_skip_24
     movs	r0, #1
-    bl	F_080BA444
+    bl	SetUpTutorialTextBox
     movs	r0, #2
     neg	r0, r0
     ldrb	r3, [r4, #4]
@@ -248,7 +248,7 @@ F_080BACC0:
     cmp	r5, #0
     beq	.L_skip_25
     movs	r0, #0
-    bl	F_080BA444
+    bl	SetUpTutorialTextBox
     ldrb	r0, [r4, #16]
     add	r0, #1
     strb	r0, [r4, #16]

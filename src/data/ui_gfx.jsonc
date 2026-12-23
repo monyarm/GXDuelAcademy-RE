@@ -112,7 +112,7 @@
   "puzzle_digits": {"run": "puzzle_bars", "dir": "ui/puzzle", "layout": "0x1521824", "tiles": "0x151F804", "size": "0x2000", "width": 16, "palettes": "0x1521804"},
   "selector_arrows": {"run": "selector_arrows", "dir": "ui/puzzle", "layout": "0x15233A8", "tiles": "0x1522F88", "size": "0x400", "width": 16, "palettes": "0x1523388"},
   "transition_patterns": {"run": "opening_bits", "dir": "fx", "layout": "0x1531504", "tiles": "0x152F504", "size": "0x2000", "width": 16, "palettes": "0x152F4E4"},
-  // Title screen sprites (_F_080E88F8): backdrop = sky + volcano, sheets side by side
+  // Title screen sprites (LoadTitleScreen): backdrop = sky + volcano, sheets side by side
   "backdrop": {"run": "backdrop", "dir": "ui/title", "layout": "0x173B8BC", "tiles": ["0x17368BC", "0x17388BC"], "size": "0x2000", "width": 16, "palettes": "0x173BD30", "names": ["0", "1", "2", "3", "4", "5", "6"], "draw_by_layout": true},
   "menu_buttons": {"run": "backdrop", "dir": "ui/title", "layout": "0x173BA4C", "tiles": "0x173A8BC", "size": "0x1000", "width": 16, "palettes_from": "backdrop"},
   // Duel field card sprites (rotating/flipping/set cards): each group is a
@@ -181,12 +181,12 @@
   "lr_buttons": {"run": {"tiles": "big_digits", "palettes": "lr_buttons"}, "dir": "ui/card_info", "tiles": "0x1271810", "size": "0x180", "width": 6, "palettes": "0x1514D40"},
   "hands_a": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x12729B0", "size": "0x3C00", "width": 16, "palettes_from": "number_glyphs/normal"},   // F_0807BA34, DrawAttackerMarks (F_080E3DA8, 16-tile rows)
   "hands_c": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x129BEA0", "size": "0x4400", "width": 16, "palettes_from": "number_glyphs/normal"},   // F_08080868, F_08081580
-  "zones_a": {"run": "big_digits", "dir": "ui/duel_field", "tiles": "0x1271D90", "size": "0xA20", "width": 9, "palettes_from": "number_glyphs"},   // BG tiles 0xD0+ drawn by the field stamps (_F_0807AACC); BG banks 0-6 = number_glyphs
-  "zones_b": {"run": "big_digits", "dir": "ui/duel_field", "tiles": "0x1279440", "size": "0x3D60", "width": 16, "palettes_from": "number_glyphs"},   // _F_0807CA38
-  "zones_c": {"run": "big_digits", "dir": "ui/duel_field", "tiles": "0x129A9E0", "size": "0x10C0", "width": 16, "palettes_from": "number_glyphs"},   // _F_0807F1C8
-  "card_back_a": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x12727B0", "size": "0x100", "width": 2, "palettes_from": "number_glyphs"},   // _F_0807AACC, 2x4 OBJ
-  "card_back_b": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x127D1A0", "size": "0x80", "width": 2, "palettes_from": "number_glyphs"},   // _F_0807CA38, 2x2 OBJ
-  "card_back_c": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x129BAA0", "size": "0x200", "width": 4, "palettes_from": "number_glyphs"},   // _F_0807F1C8, 4x4 OBJ
+  "zones_a": {"run": "big_digits", "dir": "ui/duel_field", "tiles": "0x1271D90", "size": "0xA20", "width": 9, "palettes_from": "number_glyphs"},   // BG tiles 0xD0+ drawn by the field stamps (LoadFieldLayout1); BG banks 0-6 = number_glyphs
+  "zones_b": {"run": "big_digits", "dir": "ui/duel_field", "tiles": "0x1279440", "size": "0x3D60", "width": 16, "palettes_from": "number_glyphs"},   // LoadFieldLayout0
+  "zones_c": {"run": "big_digits", "dir": "ui/duel_field", "tiles": "0x129A9E0", "size": "0x10C0", "width": 16, "palettes_from": "number_glyphs"},   // LoadFieldLayout2
+  "card_back_a": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x12727B0", "size": "0x100", "width": 2, "palettes_from": "number_glyphs"},   // LoadFieldLayout1, 2x4 OBJ
+  "card_back_b": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x127D1A0", "size": "0x80", "width": 2, "palettes_from": "number_glyphs"},   // LoadFieldLayout0, 2x2 OBJ
+  "card_back_c": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x129BAA0", "size": "0x200", "width": 4, "palettes_from": "number_glyphs"},   // LoadFieldLayout2, 4x4 OBJ
   "command_arrows": {"run": "big_digits", "dir": "ui/deck", "tiles": "0x1271990", "size": "0x400", "width": 2, "palettes_from": "number_glyphs"},   // _F_080878CC (F_080B0998)
   "card_slot": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x12728B0", "size": "0x100", "width": 2, "palettes_from": "number_glyphs/normal"},
   "marker": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x127D220", "size": "0x80", "width": 2, "palettes_from": "number_glyphs/normal"},
@@ -255,7 +255,7 @@
   "sort_keys": {"run": "menu", "dir": "ui/deck/buttons", "tiles": "0x1464C38", "size": "0x2D00", "width": 12, "palettes_from": "ui_elements"},
   // Duel-field pointer sprites (hands, "no" signs, arrows): a 16-tile-wide
   // OBJ sheet the field code copies 4x4 / 8x4 tile frames from
-  // (F_080E3DA8, row stride 16 tiles; _F_0807CA38, _F_0807E7C4, ...)
+  // (F_080E3DA8, row stride 16 tiles; LoadFieldLayout0, _F_0807E7C4, ...)
   "hands": {"run": "big_digits", "dir": "sprites/field", "tiles": "0x127D5A0", "size": "0x6800", "width": 16, "palettes_from": "number_glyphs/normal"},
   // Debug font as OBJ tiles (_F_080E76E8), with the system palette that many
   // screens also load as BG palette 0

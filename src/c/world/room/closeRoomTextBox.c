@@ -17,7 +17,7 @@ s32 CloseRoomTextBox(void) {
         dialogue->unk_18 = ((dialogue->unk_12 >> 8) - 2) << 8;
         dialogue->unk_198_0 = 1;
     }
-    rows = dialogue->unk_18 >> 8;
+    rows = (u16)dialogue->unk_18 >> 8;
     if (rows != 0) {
         pixels = (u8)dialogue->unk_18;
         moved = 0;
@@ -30,7 +30,7 @@ s32 CloseRoomTextBox(void) {
         if (rows < 0) rows = 0;
         dialogue->unk_18 = (u8)pixels | (u8)rows << 8;
         ScrollTextBoxMap(moved);
-        if (dialogue->unk_18 >> 8 != 0) goto open;
+        if ((u16)dialogue->unk_18 >> 8 != 0) goto open;
     }
     if (dialogue->unk_198_2) dialogue->step = 7;
     else dialogue->step = 0;

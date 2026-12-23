@@ -24,7 +24,7 @@ s32 ScrollDialogue(void) {
         } else dialogue->unk_18 = 2 << 8;
         dialogue->unk_198_0 = 1;
     }
-    rows = dialogue->unk_18 >> 8;
+    rows = (u16)dialogue->unk_18 >> 8;
     if (rows != 0) {
         pixels = (u8)dialogue->unk_18;
         moved = 0;
@@ -37,7 +37,7 @@ s32 ScrollDialogue(void) {
         if (rows < 0) rows = 0;
         dialogue->unk_18 = (u8)pixels | (u8)rows << 8;
         ScrollTextBoxMap(moved);
-        if (dialogue->unk_18 >> 8 != 0) return 0;
+        if ((u16)dialogue->unk_18 >> 8 != 0) return 0;
     }
     dialogue->step = 0;
     return 1;

@@ -74,8 +74,7 @@ struct TitleScreen
 {
     u16 has_save; /* the menu has a second entry */
     u16 choice;   /* of the menu: 0 or 1; before the menu: the pictures were skipped */
-    ;
-    u16 frames; /* since the choice */
+    u16 frames;   /* since the choice */
     u16 scroll:9;
     u16 unk_6_9:7;
     u16 menu_shown;

@@ -7,7 +7,7 @@
 // INCLUDEd by src/ld; per part {"tiles": .., "palettes": ..} when they lie apart);
 // an entry without one is new data, linked after the original data (gxda.ldruns).
 {
-  // Title screen (_F_080E88F8 scenery, _F_080E8B30 EN, _F_080E8BC8 JP).  The
+  // Title screen (LoadTitleScreen scenery, _F_080E8B30 EN, _F_080E8BC8 JP).  The
   // scenery palette (banks 0-5) is picked from 3 times of day x 17 stages by
   // the bit fields of 0x0202B0C0+16: offset = period * 3264 + stage * 192.
   "title_scenery": {"run": "title_scenery", "dir": "ui/title", "tiles": "0x172950C", "tiles_size": "0x18E0", "first_tile": 1,

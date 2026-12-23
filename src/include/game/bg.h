@@ -34,6 +34,15 @@ static inline void FillLinearTileMap(void) {
     } while (n >= 0);
 }
 
+/* a cell of a text BG's screen map */
+struct MapCell
+{
+    u16 tile:10;
+    u16 h_flip:1;
+    u16 v_flip:1;
+    u16 palette:4;
+};
+
 /* numbers a rectangle of a 32-tile wide BG map with the tiles in order */
 static inline void FillTileRect(u16 *map, u16 tile, s32 last_column, s32 last_row) {
     s32 row, column;

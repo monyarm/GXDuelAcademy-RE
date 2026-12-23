@@ -214,7 +214,7 @@ F_0809A1E0:
     add	r1, r5, #0
     movs	r2, #32
     bl	LoadDataInWordChuncks
-    bl	F_08099340
+    bl	LoadFieldLayout
     ldr	r5, =DuelFieldState
     movs	r0, #1
     ldrb	r2, [r5, #0]

@@ -87,7 +87,7 @@ F_08099AB8:
     and	r0, r3
     orr	r0, r1
     strb	r0, [r2, #1]
-    bl	F_08099340
+    bl	LoadFieldLayout
     bl	F_08099A84
     ldr	r2, [r6, #0]
     lsl	r1, r2, #15

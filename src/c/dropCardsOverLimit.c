@@ -2,7 +2,7 @@
 #include "structs/Duelist.h"
 s32 F_08072110(u32 player, u32 card);
 s32 GetCardLimit(u32 card); /* 1 forbidden, 2 limited, 3 semi-limited */
-void F_0807216C(u32 card);
+void DropCardOverLimit(u32 card);
 
 /* takes cards the opponent has more of than the banlist allows out of the deck */
 void DropCardsOverLimit(void) {
@@ -26,7 +26,7 @@ void DropCardsOverLimit(void) {
                 break;
         }
         if (copies > allowed) {
-            for (; copies > allowed; copies--) F_0807216C(card);
+            for (; copies > allowed; copies--) DropCardOverLimit(card);
         } else {
             i++;
         }

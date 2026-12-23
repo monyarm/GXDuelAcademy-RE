@@ -285,7 +285,7 @@ F_0807E7C4:
     cmp	r0, #0
     beq	.L_skip_21
 .L_skip_20:
-    bl	F_0807E5E8
+    bl	DrawAttackerMarksLayout0
     b	.L_skip_22
     .ltorg
 .L_skip_21:

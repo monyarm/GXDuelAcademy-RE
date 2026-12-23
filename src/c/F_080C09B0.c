@@ -7,7 +7,7 @@ extern struct
     u8 unk_0_1:1;
 } UnkRam_02019DA8;
 
-s32 F_080C0698(void);
+s32 RunSmallDeckBox(void);
 u16 F_080C05E0(void);
 void F_080B3884(void);
 void F_080B002C(void);
@@ -17,7 +17,7 @@ u32 F_080C09B0(void) {
     u32 done = 0;
 
     if (UnkRam_02019DA8.unk_0_1) {
-        if (F_080C0698()) UnkRam_02019DA8.unk_0_1 = 0;
+        if (RunSmallDeckBox()) UnkRam_02019DA8.unk_0_1 = 0;
     } else {
         done = F_080C05E0();
         if (done != 0) {

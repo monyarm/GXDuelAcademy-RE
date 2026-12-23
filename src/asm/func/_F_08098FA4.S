@@ -69,7 +69,7 @@ F_08098FA4:
     add	r0, r5, #0
     add	r1, r7, #0
     movs	r3, #12
-    bl	F_08098884
+    bl	LoadDuelistPortraitAt
     ldr	r0, =table_17D6F88
     bl	AskQuestion
     ldr	r1, =PromptState
@@ -123,7 +123,7 @@ F_08098FA4:
     movs	r2, #224
     lsl	r2, r2, #2
     movs	r3, #12
-    bl	F_08098884
+    bl	LoadDuelistPortraitAt
     ldrh	r2, [r4, #28]
     lsl	r0, r2, #20
     lsr	r0, r0, #20

@@ -91,7 +91,7 @@ F_080C5B34:
     b	.L_skip_3
     .ltorg
 .L_case_4:
-    bl	F_080C26B0
+    bl	ScrollDuelistBio
     cmp	r0, #0
     beq	.L_return
     ldr	r2, =PdaScreen

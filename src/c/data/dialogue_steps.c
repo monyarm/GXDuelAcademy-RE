@@ -1,7 +1,7 @@
 #include "global.h"
 #include "game/steps.h"
 
-u16 F_080BBDD8(void);
+u16 OpenDialogueBox(void);
 u16 FormatTextProcessor(void);
 u16 F_080BCB84(void);
 u16 F_080BCCB4(void);
@@ -18,7 +18,7 @@ const u8 *const D_097F0D94 = table_17D738C + 0xC;
 
 /* DialogUpdateAndCheckBusy */
 const StepFunc dialogue_steps[] = {
-    F_080BBDD8,       FormatTextProcessor, F_080BCB84, F_080BCCB4, ScrollDialogue, F_080BCF3C,
+    OpenDialogueBox,  FormatTextProcessor, F_080BCB84, F_080BCCB4, ScrollDialogue, F_080BCF3C,
     CloseRoomTextBox, F_080BD19C,          F_080BD20C, F_080BD358, NULL,
 };
 
