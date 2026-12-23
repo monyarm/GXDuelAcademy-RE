@@ -67,7 +67,7 @@ F_080A7D64:
     movs	r2, #130
     lsl	r2, r2, #1
     add	r0, r6, r2
-    bl	F_080E3ED8
+    bl	ClearSprites
     pop	{r3}
     mov	r8, r3
     pop	{r4, r5, r6, r7}

@@ -116,7 +116,7 @@ F_080DB540:
     add	r4, #8
     movs	r0, #1
     movs	r1, #200
-    bl	F_080E23E4
+    bl	FadeOutWith
     add	r7, r5, #0
     add	r7, #88
     lsl	r0, r4, #16

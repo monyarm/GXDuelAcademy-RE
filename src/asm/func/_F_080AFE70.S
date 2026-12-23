@@ -89,7 +89,7 @@ F_080AFE70:
     ldr	r2, [sp, #0]
     and	r0, r2
     mov	r1, r8
-    bl	F_080AA530
+    bl	GetCardLocationInList
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	sl, r0
@@ -111,12 +111,12 @@ F_080AFE70:
 .L_case_4:
     movs	r0, #0
     mov	r1, r8
-    bl	F_080AA530
+    bl	GetCardLocationInList
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     movs	r0, #1
     mov	r1, r8
-    bl	F_080AA530
+    bl	GetCardLocationInList
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	sl, r0

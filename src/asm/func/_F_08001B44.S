@@ -119,7 +119,7 @@ F_08001B44:
     movs	r3, #144
     lsl	r3, r3, #6
     mov	r1, r8
-    bl	F_08001B04
+    bl	CopyPixelsWithColorOffset
     movs	r2, #0
     movs	r0, #180
     lsl	r0, r0, #1

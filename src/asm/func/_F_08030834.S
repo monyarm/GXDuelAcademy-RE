@@ -55,7 +55,7 @@ F_08030834:
     b	.L_skip_3
 .L_skip_2:
     add	r0, r6, #0
-    bl	F_08030330
+    bl	GetSpellSpeed
     add	r4, r0, #0
     ldr	r3, [sp, #8]
     ldrh	r3, [r3, #0]
@@ -79,13 +79,13 @@ F_08030834:
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_08030330
+    bl	GetSpellSpeed
     cmp	r4, r0
     bge	.L_skip_4
     b	.L_case_2
 .L_skip_4:
     add	r0, r6, #0
-    bl	F_08030330
+    bl	GetSpellSpeed
     cmp	r0, #1
     bne	.L_skip_5
     b	.L_case_2
@@ -344,7 +344,7 @@ F_08030834:
     cmp	r0, #0
     beq	.L_skip_16
     add	r0, r6, #0
-    bl	F_08030330
+    bl	GetSpellSpeed
     cmp	r0, #1
     ble	.L_case_2
 .L_skip_16:
@@ -772,7 +772,7 @@ F_08030834:
     ldrh	r1, [r1, #36]
     lsl	r0, r1, #17
     lsr	r0, r0, #17
-    bl	F_08030330
+    bl	GetSpellSpeed
     cmp	r0, #0
     beq	.L_skip_36
     cmp	r0, #1

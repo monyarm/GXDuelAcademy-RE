@@ -85,7 +85,7 @@ struct SaveUnk4E9C
 struct SaveTimedDuel
 {
     u8 open:1; /* its tier is within reach (F_080C8A2C) */
-    u8 won:1;  /* a tier opens when 70% of the one before are (F_080E6B7C) */
+    u8 won:1;  /* a tier opens when 70% of the one before are (GetHighestOpenTimedDuelTier) */
     u8 unk_0_2:6;
     u8 unk_1[3];
 };

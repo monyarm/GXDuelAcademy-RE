@@ -101,7 +101,7 @@ F_0805A5EC:
 .L_skip_5:
     mov	r0, r9
     add	r1, r7, #0
-    bl	F_08059EDC
+    bl	FindRitualMonsterInHand
     lsl	r0, r0, #24
     lsr	r1, r0, #24
     add	r4, r1, #0

@@ -156,7 +156,7 @@ F_0809022C:
     .ltorg
 .L_case_4:
     .hword 0x2004
-    bl	F_080E26A4
+    bl	FadeOutToWhite
     cmp	r0, #0
     beq	.L_skip_2
     bl	F_08099A84
@@ -176,7 +176,7 @@ F_0809022C:
     .ltorg
 .L_case_5:
     .hword 0x2004
-    bl	F_080E271C
+    bl	FadeInFromWhite
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     b	.L_return

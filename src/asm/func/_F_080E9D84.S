@@ -150,7 +150,7 @@ F_080E9D84:
     bl	__modsi3
     lsl	r0, r0, #16
     lsr	r0, r0, #16
-    bl	F_080E96FC
+    bl	CountPuzzlesInLevel
     movs	r1, #255
     and	r1, r0
     lsl	r1, r1, #4

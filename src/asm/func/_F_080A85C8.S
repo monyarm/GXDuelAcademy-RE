@@ -221,7 +221,7 @@ F_080A85C8:
     cmp	r1, r0
     bne	.L_skip_12
     mov	r0, sp
-    bl	F_080A95EC
+    bl	AddHandakuten
     cmp	r0, #0
     beq	.L_skip_12
     mov	r0, sp

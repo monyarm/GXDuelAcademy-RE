@@ -58,7 +58,7 @@ F_080E84C0:
     ldrh	r0, [r5, #8]
     cmp	r0, #0
     beq	.L_skip_9
-    bl	F_080E845C
+    bl	DrawTitleMenu
 .L_skip_9:
     ldrh	r0, [r5, #10]
     cmp	r0, #6
@@ -255,7 +255,7 @@ F_080E84C0:
     b	.L_case_5
     .ltorg
 .L_skip_7:
-    bl	F_080E845C
+    bl	DrawTitleMenu
     b	.L_case_5
 .L_skip_5:
     ldrh	r2, [r5, #14]

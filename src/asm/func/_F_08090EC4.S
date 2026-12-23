@@ -19,7 +19,7 @@ F_08090EC4:
     ldr	r0, =SpecialWinScreen
     bl	SetTextCanvas
     ldr	r0, =ScreenWork
-    bl	F_080E3ED8
+    bl	ClearSprites
     movs	r7, #128
     lsl	r7, r7, #19
     movs	r0, #0

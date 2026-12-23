@@ -5,7 +5,7 @@
 u32 F_080E6670(u32, u32);
 const char *LoadDuelistShortName(u32 character);
 void ReplaceStringInTemplate(char *out, const char *template, const char *text);
-const char *F_080BB7B8(u32 record);
+const char *GetScheduleText(u32 record);
 void StrCopy(char *out, const char *text);
 
 /* writes the text of what is recorded for a day; 0 if there is nothing */
@@ -18,9 +18,9 @@ s32 F_080BE89C(u32 day, u16 n, char *out) {
             if (SaveData.days[record].kind == 3) {
                 ReplaceStringInTemplate(text, str_5_s_7_and_5_s_7,
                                         LoadDuelistShortName(SaveData.days[record].character));
-                ReplaceStringInTemplate(out, text, F_080BB7B8(record));
+                ReplaceStringInTemplate(out, text, GetScheduleText(record));
             } else {
-                StrCopy(out, F_080BB7B8(record));
+                StrCopy(out, GetScheduleText(record));
             }
         }
         return 1;

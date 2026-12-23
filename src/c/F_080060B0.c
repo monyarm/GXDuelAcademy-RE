@@ -3,7 +3,7 @@
 #include "structs/DuelField.h"
 
 u16 F_08009E90(void);
-void F_08022B6C(void);
+void ClearDuel(void);
 void F_080061E8(void);
 void F_0807A490(u16 duel);
 void F_0807A564(u16 duel);
@@ -14,7 +14,7 @@ void F_0801F4C0(void);
 /* sets a duel up (a step of a DuelRunner) */
 u16 F_080060B0(void) {
     if (SysState.duel_substep == 0) {
-        F_08022B6C();
+        ClearDuel();
         F_080061E8();
         F_0807A490(SysState.duel);
         F_0807A564(SysState.duel);

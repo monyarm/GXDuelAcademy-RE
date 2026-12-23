@@ -12,7 +12,7 @@ F_080C6CF0:
     ldr	r0, =PdaTextBox
     bl	SetTextCanvas
     ldr	r0, =UnkRam_0202B140
-    bl	F_080E3ED8
+    bl	ClearSprites
     movs	r7, #128
     lsl	r7, r7, #19
     strh	r6, [r7, #0]

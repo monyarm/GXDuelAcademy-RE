@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/DeckPool.h"
 
-s32 F_0807A050(u32 a0) {
+s32 GetTimedDuelTier(u32 a0) {
     if (a0 <= 99) return deck_pool_table[a0].tier;
     return 0;
 }

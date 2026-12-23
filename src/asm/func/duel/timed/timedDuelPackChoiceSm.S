@@ -96,7 +96,7 @@ TimedDuelPackChoiceSm:
     bl	PlayMusic
 .L_skip_9:
     bl	F_080C8A2C
-    bl	F_080C8A68
+    bl	CountTimedDuelsWon
     bl	F_080C9B68
     ldr	r4, =TimedDuelScreen
     ldrb	r1, [r4, #10]

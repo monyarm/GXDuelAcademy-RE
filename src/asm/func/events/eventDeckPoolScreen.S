@@ -1,6 +1,6 @@
 .file "eventDeckPoolScreen.S"
 .thumb
-@ Event opcode 39: deck-pool selection screen (F_0807A050).
+@ Event opcode 39: deck-pool selection screen (GetTimedDuelTier).
 EventDeckPoolScreen:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
@@ -63,7 +63,7 @@ EventDeckPoolScreen:
     bl	ClearScreenFade
     b	.L_skip_4
 .L_case_2:
-    bl	F_080E6B7C
+    bl	GetHighestOpenTimedDuelTier
     mov	r9, r0
     mov	r7, r9
     add	r0, sp, #16
@@ -76,7 +76,7 @@ EventDeckPoolScreen:
     add	r6, r0, r1
 .L_loop_2:
     add	r0, r4, #0
-    bl	F_0807A050
+    bl	GetTimedDuelTier
     cmp	r0, r7
     bne	.L_skip_5
     ldrb	r2, [r6, #0]
@@ -100,7 +100,7 @@ EventDeckPoolScreen:
     add	r6, r0, r2
 .L_loop_3:
     add	r0, r4, #0
-    bl	F_0807A050
+    bl	GetTimedDuelTier
     cmp	r0, r7
     bne	.L_skip_7
     ldrb	r1, [r6, #0]
@@ -124,7 +124,7 @@ EventDeckPoolScreen:
     movs	r4, #0
 .L_loop_5:
     add	r0, r4, #0
-    bl	F_0807A050
+    bl	GetTimedDuelTier
     cmp	r0, r9
     bhi	.L_skip_8
     mov	r1, r8
@@ -163,7 +163,7 @@ EventDeckPoolScreen:
     add	r4, r0, #0
     movs	r2, #4
     ldrsh	r0, [r6, r2]
-    bl	F_0807A050
+    bl	GetTimedDuelTier
     add	r2, r0, #0
     add	r0, r5, #0
     add	r1, r4, #0

@@ -7,7 +7,7 @@ void F_08002C4C(u16 a0, u16 a1) {
     s32 row, column;
 
     InitTextCanvas(14, 2);
-    F_08002B88(a0, a1);
+    DrawAtkDef(a0, a1);
     CopyTextToBg((u8 *)&VRAM + 0x83C0, 0);
     for (row = 0; row <= 1; row++) {
         for (column = 0; column <= 13; column++) map[column] = tile++;

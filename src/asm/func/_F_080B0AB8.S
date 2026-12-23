@@ -297,7 +297,7 @@ F_080B0AB8:
     and	r0, r3
     strb	r0, [r1, #0]
 .L_skip_3:
-    bl	F_080B09DC
+    bl	LoadCardListMenuPictures
     ldr	r0, =CardListScreen
     movs	r1, #193
     lsl	r1, r1, #5

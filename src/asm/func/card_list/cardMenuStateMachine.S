@@ -325,7 +325,7 @@ CardMenuStateMachine:
     bcc	.L_skip_35
     b	.L_skip_7
 .L_skip_35:
-    bl	F_080AF19C
+    bl	MoveCardListCursorRight
     b	.L_skip_36
 .L_skip_12:
     lsr	r0, r3, #28
@@ -341,7 +341,7 @@ CardMenuStateMachine:
 .L_skip_37:
     cmp	r4, r5
     bcs	.L_skip_38
-    bl	F_080B3A0C
+    bl	MoveCardListCursorUp
     b	.L_skip_34
     .ltorg
 .L_skip_38:

@@ -1,0 +1,69 @@
+#ifndef DUEL_ENGINE_H
+#define DUEL_ENGINE_H
+
+#include "structs/ActionQueue.h"
+#include "structs/CardEffectArgs.h"
+
+/* what the two sides of a link duel send each other */
+struct DuelPacket
+{
+    u16 command;
+    u16 arg;
+    u16 data[126];
+};
+
+struct DuelEngine
+{
+    u16 received[256]; /* the packet the other side sent last: command and arguments */
+    u16 unk_200;
+    u16 wait_frames; /* spent waiting for the other side, which is given up after 959 */
+    struct DuelPacket packet;
+    u16 option_results[20]; /* by command - 0xEC00 (SetDuelOptionResult) */
+    u8 unk_32C[0x18];
+    u32 unk_344_0:8;
+    u32 idle_frames
+        :12; /* without a command: a sign of life goes out every 5, the link is given up after 900 */
+    u32 unk_344_20:12;
+    u32 options_set; /* a bit per option_results entry */
+    u8 unk_34C_0:2;
+    u8 unk_34C_2:1;
+    u8 unk_34C_3:5;
+    /* the piles still to send, cleared by SendPlayerDeck, .. */
+    u8 unk_34D_0:4;
+    u8 send_monsters:1;
+    u8 send_hand:1;
+    u8 send_deck:1;
+    u8 send_graveyard:1;
+    u8 send_fusion_deck:1;
+    u8 send_removed:1;
+    u8 unk_34E_2:6;
+    u8 unk_34F_0:4;
+    u8 unk_34F_4:1;
+    u8 unk_34F_5:1;
+    u8 unk_34F_6:1;
+    u8 unk_34F_7:1;
+    u8 unk_350_0:1;
+    u8 unk_350_1:1;
+    u8 unk_350_2:1;
+    u8 unk_350_3:1;
+    u8 unk_350_4:4;
+    u8 unk_351[0x249];
+    u16 question_step; /* PromptEffectQuestion */
+    u16 question_card;
+    u8 unk_59E[4];
+    u16 question_answer;
+    struct CardEffectArgs effect;
+    struct CardEffectArgs effect_target; /* the chain link it answers, if any */
+    struct QueuedAction action;
+    u8 action_step;
+    u8 cost_step;
+    u8 select_target_step;
+    u8 handler_step;
+    u8 has_effect_target:1;
+    u8 unk_5E0_1:7;
+    u8 unk_5E1[3];
+}; /* size 0x5E4 */
+
+extern struct DuelEngine DuelEngine;
+
+#endif

@@ -280,7 +280,7 @@ F_080EA084:
     and	r0, r3
     orr	r0, r1
     strb	r0, [r6, #22]
-    bl	F_080E9768
+    bl	CountPuzzlesSolved
     movs	r0, #3
     bl	PlaySfx
     b	.L_skip_8

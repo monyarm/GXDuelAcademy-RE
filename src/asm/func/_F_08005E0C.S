@@ -72,7 +72,7 @@ F_08005E0C:
     ldrh	r3, [r0, #0]
     and	r2, r3
     strh	r2, [r0, #0]
-    bl	F_08022B6C
+    bl	ClearDuel
     ldr	r6, =TargetSelect - Duelist + TargetSelect_unk_1E_0
     add	r1, r4, r6
     movs	r0, #1

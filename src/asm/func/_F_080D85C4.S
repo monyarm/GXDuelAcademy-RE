@@ -22,7 +22,7 @@ F_080D85C4:
     bl	PlaySfx
 .L_skip_2:
     ldr	r0, [r4, #112]
-    ldr	r1, =~ShopState_unk_70_13_MASK
+    ldr	r1, =~ShopState_yes_no_choice_MASK
     and	r0, r1
     str	r0, [r4, #112]
     movs	r0, #0
@@ -50,7 +50,7 @@ F_080D85C4:
     bl	PlaySfx
 .L_skip_4:
     ldr	r0, [r4, #112]
-    ldr	r1, =~ShopState_unk_70_13_MASK
+    ldr	r1, =~ShopState_yes_no_choice_MASK
     and	r0, r1
     orr	r0, r5
     str	r0, [r4, #112]
@@ -92,7 +92,7 @@ F_080D85C4:
     movs	r0, #0
     strb	r0, [r1, #0]
     ldr	r0, [r4, #112]
-    ldr	r1, =~ShopState_unk_70_13_MASK
+    ldr	r1, =~ShopState_yes_no_choice_MASK
     and	r0, r1
     str	r0, [r4, #112]
     add	r1, r4, #0

@@ -21,7 +21,7 @@ F_080C7AA4:
 .L_skip_2:
     mov	sl, r0
     ldr	r0, =UnkRam_0203B0C0
-    bl	F_080E3ED8
+    bl	ClearSprites
     ldr	r0, =ScreenWork
     bl	SetTextCanvas
     bl	FadeScreenToBlack

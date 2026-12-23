@@ -899,7 +899,7 @@ F_080848FC:
     add	r0, r4, #0
     bl	ObjAnimeUpdate
     movs	r0, #1
-    bl	F_080E26A4
+    bl	FadeOutToWhite
     cmp	r0, #0
     beq	.L_skip_6
     add	r2, r5, #0
@@ -956,7 +956,7 @@ F_080848FC:
     .hword 0xF061
     .hword 0xFF22, 0x2001   @ vhadd.u32	d2, d2, d1
 .endif
-    bl	F_080E271C
+    bl	FadeInFromWhite
     lsl	r0, r0, #16
     lsr	r0, r0, #16
 .L_return:

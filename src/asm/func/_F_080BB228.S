@@ -60,12 +60,12 @@ F_080BB228:
     .word .L_case_7
 .L_case:
     add	r0, r5, #0
-    bl	F_080BA2C4
+    bl	FindHelpText
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #16
     add	r0, r5, #0
-    bl	F_080BA2C4
+    bl	FindHelpText
     add	r2, r0, #0
     lsr	r2, r2, #16
     movs	r0, #37

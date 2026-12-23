@@ -19,7 +19,7 @@ F_080D4558:
     ldr	r0, =UnkRam_0202B540
     bl	SetTextCanvas
     ldr	r0, =ScreenWork + 0x20
-    bl	F_080E3ED8
+    bl	ClearSprites
     movs	r1, #128
     lsl	r1, r1, #19
     movs	r0, #0

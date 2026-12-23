@@ -68,7 +68,7 @@ F_080B148C:
     lsr	r1, r1, #24
     ldr	r0, [sp, #4]
     add	r2, r6, #0
-    bl	F_080AA5C0
+    bl	FindRowOfCard
     add	r5, r0, #0
     ldr	r0, [r7, #0]
     lsl	r1, r0, #14
@@ -98,7 +98,7 @@ F_080B148C:
     str	r0, [sp, #12]
     mov	r0, r9
     add	r1, r6, #0
-    bl	F_080AA57C
+    bl	FindCardInList
     add	r7, r0, #0
     ldr	r2, [sp, #12]
     ldr	r3, =0x000070C0
@@ -109,7 +109,7 @@ F_080B148C:
     lsr	r1, r1, #24
     mov	r0, r9
     add	r2, r6, #0
-    bl	F_080AA5C0
+    bl	FindRowOfCard
     add	r5, r0, #0
     movs	r1, #0
 .L_F_080B1574:

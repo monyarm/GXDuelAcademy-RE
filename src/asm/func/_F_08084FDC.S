@@ -9,7 +9,7 @@ F_08084FDC:
     lsl	r1, r1, #9
     bl	FastClearMemory
     ldr	r0, =ScreenWork
-    bl	F_080E3ED8
+    bl	ClearSprites
     ldr	r0, =SpecialWinScreen
     bl	SetTextCanvas
     bl	FadeScreenToBlack

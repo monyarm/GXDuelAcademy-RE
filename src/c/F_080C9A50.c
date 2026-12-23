@@ -4,7 +4,7 @@
 
 void F_080C99AC(u32, u32);
 void PulsePaletteColor(u32, u32, u32);
-void F_080C9638(u32);
+void DrawTimedDuelTierCursor(u32);
 void F_080C95EC(u32, u32);
 
 void F_080C9A50(u16 open) {
@@ -14,7 +14,7 @@ void F_080C9A50(u16 open) {
     F_080C99AC(left, TIMED_DUEL_SELECT->chosen_tier);
     if (open) {
         PulsePaletteColor(5, 15, SysState.vblank_count >> 2);
-        F_080C9638(TIMED_DUEL_SELECT->chosen_tier);
+        DrawTimedDuelTierCursor(TIMED_DUEL_SELECT->chosen_tier);
     }
     F_080C95EC(left, TIMED_DUEL_SELECT->chosen_tier);
 }

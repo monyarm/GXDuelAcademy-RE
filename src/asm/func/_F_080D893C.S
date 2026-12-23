@@ -576,7 +576,7 @@ F_080D893C:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #25
     lsr	r0, r0, #26
-    bl	F_080BDC9C
+    bl	GetOwnedShareOfPack
     add	r2, r5, #0
     add	r2, #116
     ldr	r3, =0x000003FF

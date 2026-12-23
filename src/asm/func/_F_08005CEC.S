@@ -2,12 +2,12 @@
 .thumb
 F_08005CEC:
     push	{lr}
-    bl	F_08022B6C
+    bl	ClearDuel
     bl	F_080061E8
     ldr	r0, =UnkRam_02020C88
     movs	r1, #8
     bl	FastClearMemory
-    bl	F_080103A8
+    bl	LoadSavedDeck
     movs	r0, #0
     bl	F_08010270
     ldr	r0, =SysState

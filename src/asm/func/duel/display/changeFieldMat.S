@@ -184,7 +184,7 @@ ChangeFieldMat:
     lsr	r0, r0, #30
     add	r0, #1
     movs	r1, #132
-    bl	F_080E23E4
+    bl	FadeOutWith
     cmp	r0, #0
     beq	.L_skip_5
     ldrb	r4, [r4, #3]
@@ -261,7 +261,7 @@ ChangeFieldMat:
     lsr	r0, r0, #30
     add	r0, #1
     movs	r1, #132
-    bl	F_080E2378
+    bl	FadeInWith
     cmp	r0, #0
     beq	.L_skip_5
     movs	r2, #128

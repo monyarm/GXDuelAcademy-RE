@@ -82,7 +82,7 @@ F_080D3C80:
     cmp	r2, #15
     ble	.L_loop
 .L_skip_3:
-    bl	F_080B09DC
+    bl	LoadCardListMenuPictures
     ldr	r0, =CardListScreen
     movs	r2, #193
     lsl	r2, r2, #5

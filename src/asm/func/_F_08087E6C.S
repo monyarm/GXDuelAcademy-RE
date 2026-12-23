@@ -342,7 +342,7 @@ F_08087E6C:
 .L_skip_32:
     cmp	r6, r4
     bcs	.L_skip_27
-    bl	F_080AF19C
+    bl	MoveCardListCursorRight
     cmp	r0, #0
     beq	.L_skip_27
     add	r0, r6, #1
@@ -362,7 +362,7 @@ F_08087E6C:
 .L_skip_33:
     cmp	r5, r4
     bcs	.L_skip_34
-    bl	F_080B3A0C
+    bl	MoveCardListCursorUp
     cmp	r0, #0
     beq	.L_skip_27
     sub	r0, r4, #1

@@ -107,7 +107,7 @@ F_08001C78:
     ldrh	r2, [r2, #0]
     movs	r3, #192
     lsl	r3, r3, #5
-    bl	F_08001B04
+    bl	CopyPixelsWithColorOffset
     movs	r0, #0
     movs	r1, #180
     lsl	r1, r1, #1

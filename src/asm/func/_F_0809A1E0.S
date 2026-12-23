@@ -6,7 +6,7 @@ F_0809A1E0:
     push	{r7}
     sub	sp, #4
     ldr	r0, =ScreenWork
-    bl	F_080E3ED8
+    bl	ClearSprites
     ldr	r0, =SpecialWinScreen
     bl	SetTextCanvas
     bl	FadeScreenToBlack

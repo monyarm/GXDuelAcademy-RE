@@ -194,7 +194,7 @@ F_080D7E50:
 .L_skip_11:
     ldr	r4, =ShopState
     ldr	r0, [r4, #112]
-    ldr	r1, =~ShopState_unk_70_13_MASK
+    ldr	r1, =~ShopState_yes_no_choice_MASK
     and	r0, r1
     str	r0, [r4, #112]
     add	r5, r4, #0
@@ -213,7 +213,7 @@ F_080D7E50:
     .hword 0xF000
     .hword 0xFACE, 0xE0F4   @ @	<UNDEFINED> instruction: 0xfacee0f4
 .L_case_6:
-    bl	F_080D871C
+    bl	ShopYesNoKeys
     add	r5, r0, #0
     cmp	r5, #0
     beq	.L_skip_12
@@ -307,7 +307,7 @@ F_080D7E50:
     bl	F_080D893C
     b	.L_skip_2
 .L_case_9:
-    bl	F_080D871C
+    bl	ShopYesNoKeys
     cmp	r0, #0
     beq	.L_skip_10
     cmp	r0, #1
@@ -325,7 +325,7 @@ F_080D7E50:
 .L_skip_18:
     ldr	r2, =ShopState
     ldr	r0, [r2, #112]
-    ldr	r1, =~ShopState_unk_70_13_MASK
+    ldr	r1, =~ShopState_yes_no_choice_MASK
     and	r0, r1
     str	r0, [r2, #112]
     add	r1, r2, #0
@@ -366,7 +366,7 @@ F_080D7E50:
     add	r1, #224
     movs	r0, #0
     strb	r0, [r1, #0]
-    bl	F_080D871C
+    bl	ShopYesNoKeys
     add	r1, r0, #0
     cmp	r1, #0
     beq	.L_skip_22

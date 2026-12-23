@@ -23,7 +23,8 @@ struct MonsterRecord
     u16 unk_60_4:8;
     u32 unk_60_12:8;
     u32 unk_60_20:12;
-}; /* size 0x64 */
+    u8 unk_64[4];
+}; /* size 0x68 */
 
 extern struct MonsterRecord MonsterRecord;
 

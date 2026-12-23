@@ -25,6 +25,8 @@ typedef enum EffectHandlerStep EffectHandlerStep16 __attribute__((mode(HI)));
 
 /* The code reaches up to +0x918 through this
    base; the RAM after it (0x02020620..) is used through other names. */
+typedef u16 (*EffectHook)(struct CardEffectArgs *args, struct CardEffectArgs *target);
+
 struct EffectContext
 {
     u8 unk_0;
@@ -51,11 +53,11 @@ struct EffectContext
     u8 unk_7C7[9];
     s16 effect_index;
     u8 unk_7D2[2];
-    u32 handler; /* the card-effect handler running its steps (card_effect_table entry +4) */
-    u8 unk_7D8;  /* location of the card whose cost or target list is open */
+    u32 (*handler)(struct CardEffectArgs *args, struct CardEffectArgs *target);
+    u8 unk_7D8; /* location of the card whose cost or target list is open */
     u8 unk_7D9[3];
-    void *cost_hook;          /* card_effect_table cost hook (entry + 20), called with &hook_args[0] */
-    void *select_target_hook; /* card_effect_table select-target hook (entry + 24) */
+    EffectHook cost_hook; /* called with DuelEngine.effect and .effect_target */
+    EffectHook select_target_hook;
     u8 unk_7E4[0x20];
     u8 unk_804;
     u8 unk_805;

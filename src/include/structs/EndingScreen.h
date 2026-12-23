@@ -10,7 +10,7 @@ struct EndingScreen
     u8 unk_4;
     u8 unk_5;
     u16 unk_6;
-    u16 frame; /* of the turning card (F_080DA6AC) */
+    u16 frame; /* of the turning card (DrawEndingTurningCard) */
     u8 unk_A;
     u8 unk_B;
     u8 unk_C[2];

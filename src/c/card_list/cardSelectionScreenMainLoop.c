@@ -10,7 +10,7 @@ void F_080B3884(void);
 void F_080B002C(void);
 void DuelUiWithCardDisplay(void);
 void F_080B9598(void);
-void F_080AB8FC(void);
+void SaveEditedDeck(void);
 void F_080AB9AC(void);
 
 /* a frame of the card list; 1 when it closes */
@@ -33,7 +33,7 @@ s32 CardSelectionScreenMainLoop(void) {
         REG_DISPCNT &= ~DISPCNT_BG0;
         switch (CardListData.unk_E188_11) {
             case 1:
-                F_080AB8FC();
+                SaveEditedDeck();
                 break;
             case 3:
                 F_080AB9AC();

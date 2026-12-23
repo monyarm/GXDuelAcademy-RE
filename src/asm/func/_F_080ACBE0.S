@@ -82,7 +82,7 @@ F_080ACBE0:
     and	r0, r3
     cmp	r0, #0
     bne	.L_skip_9
-    bl	F_080AB8FC
+    bl	SaveEditedDeck
 .L_skip_9:
     ldr	r0, [r4, #0]
     lsl	r0, r0, #13

@@ -14,10 +14,10 @@ extern u8 UnkRam_02020C88[];
 s32 F_080B0314(s32);
 s32 F_080B07A4(void);
 s32 F_080ABAB0(void);
-void F_08022B6C(void);
+void ClearDuel(void);
 void F_080061E8(void);
 void FastClearMemory(void *, s32);
-void F_080103A8(void);
+void LoadSavedDeck(void);
 void F_08010270(s32);
 void F_08010060(s32, s32);
 void F_08072944(s32);
@@ -56,7 +56,7 @@ s32 F_08005640(void) {
             }
             return 0;
     }
-    F_08022B6C();
+    ClearDuel();
     F_080061E8();
     FastClearMemory(UnkRam_02020C88, 8);
     switch (SysState.duel) {
@@ -68,7 +68,7 @@ s32 F_08005640(void) {
             UnkRam_02019EE0.unk_0_0 = 1;
             return 1;
     }
-    F_080103A8();
+    LoadSavedDeck();
     F_08010270(0);
     F_08072944(SysState.unk_208_4);
     F_08010270(1);

@@ -24,7 +24,7 @@ F_080C9B68:
     add	r0, r4, #0
     bl	SetTextCanvas
     ldr	r0, =UnkRam_0203B440
-    bl	F_080E3ED8
+    bl	ClearSprites
     movs	r0, #128
     lsl	r0, r0, #19
     mov	r9, r0

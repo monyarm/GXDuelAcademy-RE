@@ -13,7 +13,7 @@ F_080E76E8:
     beq	.L_skip
     ldr	r4, =NextScreen
     add	r0, r4, #0
-    bl	F_080E3ED8
+    bl	ClearSprites
     movs	r0, #186
     lsl	r0, r0, #1
     add	r1, r5, r0
@@ -37,7 +37,7 @@ F_080E76E8:
     bl	ClearScreenFade
     bl	F_080E27CC
     add	r0, r4, #0
-    bl	F_080E3ED8
+    bl	ClearSprites
     ldr	r1, =REG_BG0CNT
     movs	r0, #5
     strh	r0, [r1, #0]

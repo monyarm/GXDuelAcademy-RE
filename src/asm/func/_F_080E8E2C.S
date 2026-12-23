@@ -66,7 +66,7 @@ F_080E8E2C:
     .ltorg
 .L_case_3:
     movs	r0, #2
-    bl	F_080E26A4
+    bl	FadeOutToWhite
     cmp	r0, #0
     beq	.L_skip_6
     bl	F_080E2584
@@ -90,7 +90,7 @@ F_080E8E2C:
     .ltorg
 .L_case_4:
     movs	r0, #1
-    bl	F_080E271C
+    bl	FadeInFromWhite
     cmp	r0, #0
     beq	.L_skip_6
     b	.L_case_2

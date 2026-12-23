@@ -108,7 +108,7 @@ F_08000E88:
     .ltorg
 .L_case_4:
     movs	r0, #2
-    bl	F_080E26A4
+    bl	FadeOutToWhite
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r0, =boot_screen_jp
@@ -126,7 +126,7 @@ F_08000E88:
     .ltorg
 .L_case_2:
     movs	r0, #2
-    bl	F_080E271C
+    bl	FadeInFromWhite
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r1, =SysState

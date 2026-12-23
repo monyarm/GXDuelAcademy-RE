@@ -1,7 +1,7 @@
 #include "global.h"
 
 u16 FadeIn(u32);
-u16 F_080E271C(u32);
+u16 FadeInFromWhite(u32);
 
 extern struct
 {
@@ -17,7 +17,7 @@ s32 F_080843B8(void) {
         case 1:
             return FadeIn(1);
         case 2:
-            return F_080E271C(1);
+            return FadeInFromWhite(1);
     }
     return 1;
 }

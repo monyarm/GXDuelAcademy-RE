@@ -3,7 +3,7 @@
 F_080084BC:
     push	{lr}
     bl	F_080083A4
-    bl	F_08082228
+    bl	FadeOutChainBanner
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     pop	{r1}

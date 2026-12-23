@@ -146,7 +146,7 @@ F_080B6250:
     eor	r4, r5
     add	r0, r4, #0
     add	r1, r7, #0
-    bl	F_080AA57C
+    bl	FindCardInList
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     ldr	r0, .L_pool_14
@@ -242,7 +242,7 @@ F_080B6250:
     eor	r4, r0
     add	r0, r4, #0
     add	r1, r7, #0
-    bl	F_080AA57C
+    bl	FindCardInList
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     ldr	r0, .L_pool_24

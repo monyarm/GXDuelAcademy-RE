@@ -73,7 +73,7 @@ F_08083A60:
     cmp	r0, #0
     bne	.L_skip_9
     movs	r0, #1
-    bl	F_080E271C
+    bl	FadeInFromWhite
 .L_skip_9:
     ldr	r1, =REG_BG0HOFS
     ldrh	r3, [r5, #2]

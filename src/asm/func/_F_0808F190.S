@@ -106,7 +106,7 @@ F_0808F190:
 .L_skip_5:
     add	r0, r7, #0
     add	r1, r4, #0
-    bl	F_08002B88
+    bl	DrawAtkDef
 .L_skip_6:
     ldr	r1, =0x00000C0C
     movs	r0, #0

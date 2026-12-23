@@ -4,7 +4,7 @@
 
 void FastClearMemory(void *dst, u32 size);
 void F_080C8A2C(void);
-void F_080C8A68(void);
+void CountTimedDuelsWon(void);
 void F_080C9B68(void);
 void F_080C9590(void);
 void F_080C89AC(u16);
@@ -13,7 +13,7 @@ void F_080C89AC(u16);
 s32 F_080C8AB4(void) {
     FastClearMemory(TIMED_DUEL_SELECT, sizeof(struct TimedDuelSelect));
     F_080C8A2C();
-    F_080C8A68();
+    CountTimedDuelsWon();
     F_080C9B68();
     F_080C9590();
     F_080C89AC(0x110);

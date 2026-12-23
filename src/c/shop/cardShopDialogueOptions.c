@@ -18,5 +18,5 @@ void CardShopDialogueOptions(u32 a0, u32 a1) {
     InitTextCanvas(28, 2);
     DrawText(1, 1, v1, a1);
     CopyTextToBg((u32)&VRAM + 51584, 0);
-    F_080D7190(ShopState.unk_70_13);
+    F_080D7190(ShopState.yes_no_choice);
 }

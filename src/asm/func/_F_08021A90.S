@@ -100,7 +100,7 @@ F_08021A90:
     cmp	r0, #0
     blt	.L_skip_11
     add	r0, r4, #0
-    bl	F_08030330
+    bl	GetSpellSpeed
     cmp	r0, #1
     ble	.L_skip_11
     ldr	r0, [r5, #0]
@@ -252,7 +252,7 @@ F_08021A90:
     cmp	r0, #0
     blt	.L_skip_6
     add	r0, r4, #0
-    bl	F_08030330
+    bl	GetSpellSpeed
     cmp	r0, #1
     ble	.L_skip_6
     ldr	r0, =card_stats

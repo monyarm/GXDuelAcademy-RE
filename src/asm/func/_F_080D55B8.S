@@ -30,7 +30,7 @@ F_080D55B8:
     ldr	r0, =UnkRam_0202B540
     bl	SetTextCanvas
     ldr	r0, =ScreenWork + 0x20
-    bl	F_080E3ED8
+    bl	ClearSprites
     bl	F_080B8B14
     bl	F_080D474C
     bl	F_080D47C8

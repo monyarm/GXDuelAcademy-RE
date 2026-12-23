@@ -108,7 +108,7 @@ F_08026250:
     lsl	r0, r0, #30
     cmp	r0, #0
     bge	.L_skip_6
-    bl	F_08022A88
+    bl	RunReceivedAction
     cmp	r0, #0
     bne	.L_skip_4
 .L_skip_6:

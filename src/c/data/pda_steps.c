@@ -27,7 +27,7 @@ u16 F_080CC45C(void);
 u16 F_080CCC80(void);
 u16 F_080CCCEC(void);
 u16 F_080CCD7C(void);
-u16 F_080CCE44(void);
+u16 GoToNextScreen(void);
 u16 F_080D177C(void);
 u16 F_080D17EC(void);
 u16 F_080D1958(void);
@@ -66,7 +66,7 @@ const StepFunc timed_duel_select_steps[] = {
 
 /* RunDay */
 const StepFunc day_steps[] = {
-    F_080CC360, F_080CC45C, F_080CCC80, F_080CCCEC, F_080CCD7C, F_080CCE44, NULL,
+    F_080CC360, F_080CC45C, F_080CCC80, F_080CCCEC, F_080CCD7C, GoToNextScreen, NULL,
 };
 
 /* RunPackOpening */

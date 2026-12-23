@@ -70,7 +70,7 @@ F_08084104:
     add	r0, r1, #0
     strh	r0, [r4, #0]
     movs	r0, #1
-    bl	F_080E271C
+    bl	FadeInFromWhite
     cmp	r0, #0
     beq	.L_skip_2
     bl	BgResetOffsets

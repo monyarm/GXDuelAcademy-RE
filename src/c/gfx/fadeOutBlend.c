@@ -3,7 +3,7 @@
 #include "game/fade.h"
 
 /* blends the first target into the second one; 1 once it is gone */
-s32 F_080E24D4(s32 speed, u16 control) {
+s32 FadeOutBlend(s32 speed, u16 control) {
     REG_BLDCNT = control;
     if (SysState.fade < (u32)FADE_STEPS) {
         SysState.fade += speed;

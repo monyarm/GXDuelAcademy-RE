@@ -2,7 +2,7 @@
 
 s32 F_08083A38(void) {
     s32 v0;
-    if (F_080E26A4(1) == 0) {
+    if (FadeOutToWhite(1) == 0) {
         v0 = 0;
     } else {
         REG_DISPCNT = 132 << 6;

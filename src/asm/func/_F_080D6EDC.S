@@ -26,7 +26,7 @@ F_080D6EDC:
     ldr	r0, =UnkRam_0202B540
     bl	SetTextCanvas
     ldr	r0, =ScreenWork + 0x20
-    bl	F_080E3ED8
+    bl	ClearSprites
     movs	r0, #128
     lsl	r0, r0, #19
     strh	r5, [r0, #0]

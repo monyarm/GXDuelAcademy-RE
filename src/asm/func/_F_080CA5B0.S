@@ -138,7 +138,7 @@ F_080CA5B0:
     ldr	r3, [sp, #12]
     lsr	r2, r3, #16
     movs	r3, #2
-    bl	F_080E2A50
+    bl	BinarySearch
     ldr	r1, [sp, #8]
     cmp	r0, r1
     bge	.L_skip_7

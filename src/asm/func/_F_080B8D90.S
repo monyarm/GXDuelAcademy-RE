@@ -32,7 +32,7 @@ F_080B8D90:
     lsr	r1, r1, #24
     mov	r0, r8
     ldr	r2, [sp, #0]
-    bl	F_080AA5C0
+    bl	FindRowOfCard
     add	r6, r0, #0
     add	r4, r4, r5
     ldr	r1, [r4, #0]
@@ -40,7 +40,7 @@ F_080B8D90:
     lsr	r1, r1, #24
     add	r0, r7, #0
     ldr	r2, [sp, #0]
-    bl	F_080AA5C0
+    bl	FindRowOfCard
     add	r5, r0, #0
     movs	r0, #0
     mov	r9, r0

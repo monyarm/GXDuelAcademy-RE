@@ -79,7 +79,7 @@ F_08004A24:
     orr	r0, r1
     strh	r0, [r2, #0]
 .L_case_2:
-    bl	F_08022B6C
+    bl	ClearDuel
     ldr	r5, .L_pool_5
     movs	r4, #240
     lsl	r4, r4, #2
@@ -91,7 +91,7 @@ F_08004A24:
     bl	F_080061E8
 .L_skip_2:
     bl	F_080293DC
-    bl	F_080103A8
+    bl	LoadSavedDeck
     movs	r0, #0
     bl	F_08010270
     add	r0, r4, #0

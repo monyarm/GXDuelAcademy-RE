@@ -79,7 +79,7 @@ F_080AB6EC:
     lsr	r0, r3, #16
     add	r1, r6, #0
     str	r2, [sp, #16]
-    bl	F_080AA530
+    bl	GetCardLocationInList
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     ldr	r2, [sp, #16]
@@ -111,12 +111,12 @@ F_080AB6EC:
     lsr	r6, r0, #21
     movs	r0, #1
     add	r1, r6, #0
-    bl	F_080AA530
+    bl	GetCardLocationInList
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     movs	r0, #0
     add	r1, r6, #0
-    bl	F_080AA530
+    bl	GetCardLocationInList
     lsl	r0, r0, #16
     lsr	r4, r0, #16
     mov	r3, r9
@@ -145,7 +145,7 @@ F_080AB6EC:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
-    bl	F_080AA530
+    bl	GetCardLocationInList
     add	r0, r5, r0
     lsl	r0, r0, #16
     lsr	r5, r0, #16

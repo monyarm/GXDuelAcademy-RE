@@ -318,7 +318,7 @@ EventGraduation:
     b	.L_F_080A294A
 .L_case_2ea:
     movs	r0, #1
-    bl	F_080E26A4
+    bl	FadeOutToWhite
     cmp	r0, #0
     bne	.L_F_080A294A
     b	.L_F_080A2A4A

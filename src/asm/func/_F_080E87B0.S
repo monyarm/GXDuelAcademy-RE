@@ -24,7 +24,7 @@ F_080E87B0:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E26A4
+    bl	FadeOutToWhite
     cmp	r0, #0
     beq	.L_skip_7
     bl	F_080E6E10
@@ -141,7 +141,7 @@ F_080E87B0:
     lsl	r0, r0, #27
     lsr	r0, r0, #30
     add	r0, #1
-    bl	F_080E271C
+    bl	FadeInFromWhite
     cmp	r0, #0
     beq	.L_skip_7
     movs	r0, #18

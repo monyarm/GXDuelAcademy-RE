@@ -150,7 +150,7 @@ F_0803123C:
     bne	.L_skip_6
     movs	r4, #1
     lsr	r0, r2, #17
-    bl	F_08030330
+    bl	GetSpellSpeed
     cmp	r0, #1
     bgt	.L_skip_14
     movs	r4, #0

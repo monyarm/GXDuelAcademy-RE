@@ -402,7 +402,7 @@ F_080AC5E8:
     ldrb	r1, [r1, #0]
     lsl	r1, r1, #26
     lsr	r1, r1, #28
-    bl	F_080E5974
+    bl	CopySavedDeck
     strb	r5, [r7, #0]
     ldr	r0, =0x00001818
     add	r2, r4, r0

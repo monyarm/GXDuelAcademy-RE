@@ -8,7 +8,7 @@ F_080DB834:
     ldr	r0, =SpecialWinScreen
     bl	SetTextCanvas
     ldr	r0, =ScreenWork
-    bl	F_080E3ED8
+    bl	ClearSprites
     movs	r0, #192
     lsl	r0, r0, #19
     movs	r4, #128

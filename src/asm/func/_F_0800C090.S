@@ -137,7 +137,7 @@ F_0800C090:
     lsr	r0, r0, #30
     add	r0, #1
     movs	r1, #144
-    bl	F_080E23E4
+    bl	FadeOutWith
     cmp	r0, #0
     bne	.L_skip_9
     bl	.L_F_0800D766
@@ -171,7 +171,7 @@ F_0800C090:
     lsr	r0, r0, #30
     add	r0, #1
     movs	r1, #144
-    bl	F_080E2378
+    bl	FadeInWith
     cmp	r0, #0
     bne	.L_skip_11
     bl	.L_F_0800D766
@@ -574,7 +574,7 @@ F_0800C090:
     lsr	r0, r0, #30
     add	r0, #1
     movs	r1, #144
-    bl	F_080E23E4
+    bl	FadeOutWith
     cmp	r0, #0
     bne	.L_skip_37
     bl	.L_F_0800D766
@@ -608,7 +608,7 @@ F_0800C090:
     lsr	r0, r0, #30
     add	r0, #1
     movs	r1, #144
-    bl	F_080E2378
+    bl	FadeInWith
     cmp	r0, #0
     bne	.L_skip_39
     bl	.L_F_0800D766
@@ -1745,7 +1745,7 @@ F_0800C090:
     lsr	r0, r0, #30
     add	r0, #1
     movs	r1, #144
-    bl	F_080E23E4
+    bl	FadeOutWith
     cmp	r0, #0
     bne	.L_skip_101
     b	.L_F_0800D766
@@ -1763,7 +1763,7 @@ F_0800C090:
     lsr	r0, r0, #30
     add	r0, #1
     movs	r1, #144
-    bl	F_080E2378
+    bl	FadeInWith
     cmp	r0, #0
     bne	.L_skip_102
     b	.L_F_0800D766
@@ -2633,7 +2633,7 @@ F_0800C090:
     lsr	r0, r0, #30
     add	r0, #1
     movs	r1, #144
-    bl	F_080E23E4
+    bl	FadeOutWith
     cmp	r0, #0
     beq	.L_F_0800D766
     ldr	r4, =DuelSettings
@@ -2665,7 +2665,7 @@ F_0800C090:
     lsr	r0, r0, #30
     add	r0, #1
     movs	r1, #144
-    bl	F_080E2378
+    bl	FadeInWith
     cmp	r0, #0
     beq	.L_F_0800D766
     movs	r0, #0
@@ -2816,7 +2816,7 @@ F_0800C090:
     lsr	r0, r0, #30
     add	r0, #1
     movs	r1, #144
-    bl	F_080E23E4
+    bl	FadeOutWith
     cmp	r0, #0
     bne	.L_skip_160
     b	.L_F_0800D766
@@ -2850,7 +2850,7 @@ F_0800C090:
     lsr	r0, r0, #30
     add	r0, #1
     movs	r1, #144
-    bl	F_080E2378
+    bl	FadeInWith
     cmp	r0, #0
     bne	.L_skip_162
     b	.L_F_0800D766

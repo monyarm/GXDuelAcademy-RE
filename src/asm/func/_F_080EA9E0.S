@@ -74,7 +74,7 @@ F_080EA9E0:
     movs	r3, #1
     bl	ObjAnimeDraw
     mov	r0, r9
-    bl	F_080E96FC
+    bl	CountPuzzlesInLevel
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     cmp	r5, #9

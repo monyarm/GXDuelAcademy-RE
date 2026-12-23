@@ -253,7 +253,7 @@ F_080E8FD4:
     movs	r0, #1
     bl	PlaySfx
 .L_skip_17:
-    bl	F_080E845C
+    bl	DrawTitleMenu
     add	r0, r5, #0
 .L_return:
     pop	{r4, r5}

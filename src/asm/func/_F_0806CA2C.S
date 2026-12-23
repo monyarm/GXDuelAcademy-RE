@@ -13,7 +13,7 @@ F_0806CA2C:
     lsl	r3, r3, #16
     lsr	r3, r3, #16
     mov	r8, r3
-    bl	F_0800F998
+    bl	GetFreeTokenSlot
     mov	sl, r0
     cmp	r0, #255
     beq	.L_skip

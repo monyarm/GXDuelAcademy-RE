@@ -4,7 +4,7 @@
 #include "structs/SysState.h"
 #include "structs/TimedDuelScreen.h"
 void F_080EAAF0(u16 time, s32 chosen);
-void F_080EAB5C(u16 row);
+void DrawPuzzleLevelCursor(u16 row);
 void F_080EA854(u16 time, s32 except);
 void PulsePaletteColor(u32 palette, u32 color, u16 time);
 
@@ -24,7 +24,7 @@ void F_080EAFB0(u16 state) {
             ObjAnimeUpdate(&TimedDuelScreen.scroll_arrows[1]);
         }
         PulsePaletteColor(5, 15, SysState.vblank_count >> 2);
-        F_080EAB5C(TimedDuelScreen.chosen_entry);
+        DrawPuzzleLevelCursor(TimedDuelScreen.chosen_entry);
     }
     F_080EA854(time, TimedDuelScreen.chosen_entry);
 }

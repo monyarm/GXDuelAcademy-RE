@@ -3,7 +3,7 @@
 #include "game/fade.h"
 
 /* blends the first target back in; 1 once it is fully shown */
-s32 F_080E2458(s32 speed, u16 control) {
+s32 FadeInBlend(s32 speed, u16 control) {
     if (SysState.fade > speed) SysState.fade -= speed;
     else SysState.fade = 0;
     if (SysState.fade != 0) {

@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/SysState.h"
 u16 F_08009E90(void);
-void F_08022B6C(void);
+void ClearDuel(void);
 void F_080061E8(void);
 void F_0807A0AC(u16 duel);
 
@@ -9,7 +9,7 @@ void F_0807A0AC(u16 duel);
 u16 F_08005F5C(void) {
     switch (SysState.duel_substep) {
         case 0:
-            F_08022B6C();
+            ClearDuel();
             F_0807A0AC(SysState.duel);
             F_080061E8();
             SysState.vblank_timer_on = 0;

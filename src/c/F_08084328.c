@@ -8,7 +8,7 @@ extern struct
     u16 unk_0_12:4;
     u8 unk_2[146];
 } SpecialWinScreen;
-void F_080E3ED8(void *map);
+void ClearSprites(void *map);
 void BgResetOffsets(void);
 void F_08083970(void);
 void F_08084758(void);
@@ -18,7 +18,7 @@ void F_08082824(void);
 void F_08084328(u16 page) {
     FastClearMemory(&SpecialWinScreen, sizeof(SpecialWinScreen));
     FastClearMemory(&VRAM, 0x2000);
-    F_080E3ED8(&ScreenWork);
+    ClearSprites(&ScreenWork);
     SysState.vblank_callback = NULL;
     BgResetOffsets();
     SpecialWinScreen.page = page;

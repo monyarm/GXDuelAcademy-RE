@@ -39,7 +39,9 @@ struct TargetSelect
     u32 unk_28_23:9;
     u8 unk_2C;
     u8 unk_2D[3];
-    u32 unk_30_0:10;
+    u32 unk_30_0:8;
+    u8 unk_30_8:1;
+    u8 unk_30_9:1;
     /* asked of the player (SetTargetSelectRequest, FlushTargetSelectRequest) */
     u8 request_player:1;
     u8 unk_30_11:1;
@@ -62,8 +64,8 @@ struct TargetSelect
     u8 unk_5A_5:3;
     u8 unk_5B;
     u16 unk_5C;
-    u8 unk_5E[2];
-}; /* size 0x60 */
+    u8 unk_5E[6];
+}; /* size 0x64 */
 
 extern struct TargetSelect TargetSelect;
 

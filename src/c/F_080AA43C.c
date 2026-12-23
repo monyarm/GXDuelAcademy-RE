@@ -8,7 +8,7 @@ void *SetTextCanvas(void *pixels);
 void BgResetOffsets(void);
 void FadeScreenToBlack(void);
 void F_080E27CC(void);
-void F_080E3ED8(void *map);
+void ClearSprites(void *map);
 void DrawEnglishKeyboard(void);
 void F_080A9D9C(void);
 void F_080AA280(void);
@@ -21,7 +21,7 @@ void F_080AA43C(void) {
     BgResetOffsets();
     FadeScreenToBlack();
     SetTextCanvas(NameEntryCanvas);
-    F_080E3ED8(UnkRam_0202B120);
+    ClearSprites(UnkRam_0202B120);
     F_080E27CC();
     REG_DISPCNT = 0;
     SysState.unk_174 = 1;

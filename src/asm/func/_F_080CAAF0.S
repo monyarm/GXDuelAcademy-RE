@@ -192,7 +192,7 @@ F_080CAAF0:
     ldrh	r2, [r2, #0]
     lsl	r0, r2, #23
     lsr	r0, r0, #26
-    bl	F_080CA210
+    bl	DrawPuzzleWindow
 .L_skip_13:
     add	r0, r4, #0
     add	r0, #132
@@ -227,7 +227,7 @@ F_080CAAF0:
     ldrh	r2, [r2, #0]
     lsl	r0, r2, #23
     lsr	r0, r0, #26
-    bl	F_080CA210
+    bl	DrawPuzzleWindow
 .L_skip_15:
     add	r0, r4, #0
     add	r0, #132

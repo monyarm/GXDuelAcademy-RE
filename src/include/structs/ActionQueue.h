@@ -25,7 +25,7 @@ struct ActionQueue
     u16 unk_90E_6:7 __attribute__((packed));
     u8 unk_90F_5:7 __attribute__((packed));
     u8 unk_910_4:1;
-    u8 running:1;
+    s8 running:1; /* tested by its sign in RunAction's callers */
     u8 unk_910_6:2;
     u8 unk_911[0x53];
     u8 moved_cards[256]; /* locations of the cards to move */

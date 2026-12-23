@@ -2,7 +2,7 @@
 #include "structs/DuelFieldState.h"
 #include "structs/DuelState.h"
 
-s32 F_080E26A4(u32);
+s32 FadeOutToWhite(u32);
 void F_08084328(u32);
 s32 F_080843F0(void);
 s32 F_08084430(void);
@@ -21,7 +21,7 @@ void F_0800B398(void) {
         case DUEL_SCREEN_UNK_36:
             switch (DuelState.screen_step) {
                 case 0:
-                    if (F_080E26A4(1)) {
+                    if (FadeOutToWhite(1)) {
                         DuelFieldState.flags |= 0x8040;
                         F_08084328(0);
                         DuelState.screen_step++;

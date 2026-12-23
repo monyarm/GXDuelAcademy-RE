@@ -395,7 +395,7 @@ F_0808FA20:
     lsr	r0, r0, #30
     add	r0, #3
     movs	r1, #144
-    bl	F_080E23E4
+    bl	FadeOutWith
     cmp	r0, #0
     beq	.L_skip_12
     b	.L_skip_13
@@ -456,7 +456,7 @@ F_0808FA20:
     lsr	r0, r0, #30
     add	r0, #3
     movs	r1, #144
-    bl	F_080E2378
+    bl	FadeInWith
     cmp	r0, #0
     beq	.L_skip_12
     ldr	r3, =DuelFieldState

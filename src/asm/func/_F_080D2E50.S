@@ -182,7 +182,7 @@ F_080D2E50:
     ldr	r1, =0x000002BB
     add	r0, r1, #0
     bl	F_080E2B1C
-    bl	F_080D2A2C
+    bl	ListOpenedCards
     bl	F_080B84CC
     ldr	r1, =CardListScreen
     ldr	r0, =CardListScreen_unk_1804_0

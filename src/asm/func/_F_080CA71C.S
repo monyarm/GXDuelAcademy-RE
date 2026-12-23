@@ -17,7 +17,7 @@ F_080CA71C:
     ldr	r0, =SpecialWinScreen
     bl	SetTextCanvas
     ldr	r0, =ScreenWork
-    bl	F_080E3ED8
+    bl	ClearSprites
     movs	r0, #192
     lsl	r0, r0, #19
     movs	r1, #128
@@ -220,7 +220,7 @@ F_080CA71C:
     add	r2, r4, #0
     bl	F_080C9E24
     movs	r0, #0
-    bl	F_080CA210
+    bl	DrawPuzzleWindow
     movs	r0, #24
     movs	r1, #2
     bl	InitTextCanvas

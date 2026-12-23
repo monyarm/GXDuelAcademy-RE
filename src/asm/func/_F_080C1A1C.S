@@ -25,7 +25,7 @@ F_080C1A1C:
     ldr	r0, =ScreenWork
     bl	SetTextCanvas
     ldr	r0, =UnkRam_0203B0C0
-    bl	F_080E3ED8
+    bl	ClearSprites
     bl	F_080B8B14
     bl	F_080AD6D4
     bl	F_080C140C

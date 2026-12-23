@@ -64,7 +64,7 @@ F_0807A93C:
     .ltorg
 .L_skip_2:
     add	r0, r6, #0
-    bl	F_0807A894
+    bl	FindDeckEventText
     add	r4, r0, #0
     cmp	r4, #0
     bne	.L_skip_14

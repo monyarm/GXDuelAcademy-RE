@@ -32,7 +32,7 @@ F_0808C658:
     ldr	r0, =ScreenWork + 0x20
     bl	SetTextCanvas
     ldr	r0, =UnkRam_0203B0E0
-    bl	F_080E3ED8
+    bl	ClearSprites
     movs	r1, #128
     lsl	r1, r1, #19
     movs	r0, #0

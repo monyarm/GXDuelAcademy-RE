@@ -2,7 +2,7 @@
 #include "structs/SysState.h"
 #include "game/bg.h"
 #include "structs/ScreenWork.h"
-void F_080E3ED8(void *map);
+void ClearSprites(void *map);
 void *SetTextCanvas(void *pixels);
 void BgResetOffsets(void);
 void ResetBgAffine(void);
@@ -14,9 +14,9 @@ s32 F_080E8C70(void) {
     SysState.unk_174 = 0x1001;
     ResetBgAffine();
 #ifdef REGION_JP
-    ((void (*)(void))F_080E3ED8)();
+    ((void (*)(void))ClearSprites)();
 #endif
-    F_080E3ED8(UnkRam_0203B120);
+    ClearSprites(UnkRam_0203B120);
     SetTextCanvas(UnkRam_0202B120);
     BgResetOffsets();
     FadeScreenToBlack();

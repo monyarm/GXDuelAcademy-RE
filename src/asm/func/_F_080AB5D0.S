@@ -16,7 +16,7 @@ F_080AB5D0:
     movs	r1, #1
     and	r0, r1
     add	r1, r6, #0
-    bl	F_080AA530
+    bl	GetCardLocationInList
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip
@@ -38,12 +38,12 @@ F_080AB5D0:
     bne	.L_skip_4
     movs	r0, #1
     add	r1, r6, #0
-    bl	F_080AA530
+    bl	GetCardLocationInList
     lsl	r0, r0, #16
     lsr	r5, r0, #16
     movs	r0, #0
     add	r1, r6, #0
-    bl	F_080AA530
+    bl	GetCardLocationInList
     add	r4, r0, #0
     lsl	r4, r4, #16
     lsr	r4, r4, #16
@@ -64,7 +64,7 @@ F_080AB5D0:
     lsl	r1, r1, #16
     lsr	r1, r1, #16
     movs	r0, #1
-    bl	F_080AA530
+    bl	GetCardLocationInList
     add	r0, r5, r0
     lsl	r0, r0, #16
     lsr	r5, r0, #16

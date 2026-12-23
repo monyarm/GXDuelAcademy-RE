@@ -710,7 +710,7 @@ F_08082A04:
     .ltorg
 .L_case_13:
     .hword 0x2001
-    bl	F_080E271C
+    bl	FadeInFromWhite
     cmp	r0, #0
     beq	.L_skip_5
     ldr	r2, =SpecialWinScreen

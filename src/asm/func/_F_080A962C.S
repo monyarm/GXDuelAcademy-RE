@@ -5,7 +5,7 @@ F_080A962C:
     add	r6, r0, #0
     movs	r7, #0
     ldrh	r5, [r6, #0]
-    bl	F_080A95EC
+    bl	AddHandakuten
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip

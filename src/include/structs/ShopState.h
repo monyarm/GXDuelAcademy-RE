@@ -10,7 +10,7 @@ struct ShopState
     u32 unk_68;
     u32 unk_6C;
     u32 unk_70_0:13;
-    u16 unk_70_13:4 __attribute__((packed)); /* the choice of a yes or no question: 0 or 1 (F_080D871C) */
+    u16 yes_no_choice:4 __attribute__((packed)); /* 0 yes, 1 no */
     u8 unk_70_17:2;
     u32 pack_names_width:6; /* tiles the widest pack name needs, and 2 */
     u32 unk_70_25:2;
