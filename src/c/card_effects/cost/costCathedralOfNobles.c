@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -30,7 +31,7 @@ s32 CostCathedralOfNobles(struct CardEffectArgs *args) {
             ProcessCardActions();
             return 1;
         }
-        PlaySfx(3);
+        PlaySfx(SOUND_ERROR);
     }
     return 0;
 }

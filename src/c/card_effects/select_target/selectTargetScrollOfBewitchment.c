@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"
@@ -23,7 +24,7 @@ s32 SelectTargetScrollOfBewitchment(struct CardEffectArgs *args) {
                 if (CanTargetEquip(args, location)) {
                     if (SelectEffectTarget(args, location)) EffectContext.select_target_step++;
                 } else {
-                    PlaySfx(3);
+                    PlaySfx(SOUND_ERROR);
                 }
             }
             return 0;

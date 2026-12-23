@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
@@ -11,23 +12,11 @@ s32 EffectCut5101(struct CardEffectArgs *args, u32 target) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
                 if (!ConditionCut5101(args, target)) break;
-                AskQuestion(str_select_monster_card_in_your_hand);
-                return EFFECT_HANDLER_STEP_127;
-            case EFFECT_HANDLER_STEP_127:
-                if (PickFieldLocation(PICK_HAND)) PlaySfx(3);
-                return EFFECT_HANDLER_STEP_127;
+                ASK_FOR_HAND_CARD(str_select_monster_card_in_your_hand, EFFECT_HANDLER_STEP_127);
             case EFFECT_HANDLER_STEP_126:
-                AskQuestion(str_select_1_spell_trap_card_in_your_hand);
-                return EFFECT_HANDLER_STEP_125;
-            case EFFECT_HANDLER_STEP_125:
-                if (PickFieldLocation(PICK_HAND)) PlaySfx(3);
-                return EFFECT_HANDLER_STEP_125;
+                ASK_FOR_HAND_CARD(str_select_1_spell_trap_card_in_your_hand, EFFECT_HANDLER_STEP_125);
             case EFFECT_HANDLER_STEP_124:
-                AskQuestion(str_select_another_spell_trap_card_in_your_h);
-                return EFFECT_HANDLER_STEP_123;
-            case EFFECT_HANDLER_STEP_123:
-                if (PickFieldLocation(PICK_HAND)) PlaySfx(3);
-                return EFFECT_HANDLER_STEP_123;
+                ASK_FOR_HAND_CARD(str_select_another_spell_trap_card_in_your_h, EFFECT_HANDLER_STEP_123);
             case EFFECT_HANDLER_STEP_122:
                 do {
                     i = Random() % 3;

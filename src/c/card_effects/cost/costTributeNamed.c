@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -8,11 +9,6 @@
 #include "structs/EffectContext.h"
 
 // name: low confidence, shared by Dedication through Light and Darkness; Knight's Title; Ultra Evolution Pill
-#ifdef REGION_JP
-#define TYPE_TEXT 0x375A
-#else
-#define TYPE_TEXT 0x3592
-#endif
 s32 CostTributeNamed(struct CardEffectArgs *args) {
     char text[128];
     if (EffectContext.cost_step == 0) {
@@ -23,8 +19,7 @@ s32 CostTributeNamed(struct CardEffectArgs *args) {
                                          GetCardNameFromOrdId((u16)CardIdToNumber(CARD_DARK_MAGICIAN)));
                 break;
             case CARD_ULTRA_EVOLUTION_PILL:
-                ReplaceStringInTemplate2(text, str_select_5_s_7_monster_to_offer,
-                                         str_select_5_s_7_monster_to_offer + TYPE_TEXT);
+                ReplaceStringInTemplate2(text, str_select_5_s_7_monster_to_offer, type_name_reptile);
                 break;
         }
         AskQuestion(text);
@@ -36,7 +31,7 @@ s32 CostTributeNamed(struct CardEffectArgs *args) {
             TributeCard(args->player, location, args->location);
             return 1;
         }
-        PlaySfx(3);
+        PlaySfx(SOUND_ERROR);
     }
     return 0;
 }

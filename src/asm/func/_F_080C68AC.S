@@ -31,7 +31,7 @@ F_080C68AC:
     movs	r1, #44
     movs	r2, #2
     add	r3, r5, #0
-    bl	F_080C4898
+    bl	DrawCenteredText
 .ifdef REGION_JP
     ldr	r1, =0xFFFFF3D8
 .else
@@ -44,7 +44,7 @@ F_080C68AC:
     movs	r0, #0
     movs	r1, #44
     movs	r2, #56
-    bl	F_080C4898
+    bl	DrawCenteredText
 .ifdef REGION_JP
     ldr	r1, =0xFFFFFD10
 .else
@@ -59,7 +59,7 @@ F_080C68AC:
     movs	r2, #82
     add	r3, r5, #0
 .L_loop:
-    bl	F_080C4898
+    bl	DrawCenteredText
     ldr	r0, =VRAM + 0xA940
     movs	r1, #0
     bl	CopyTextToBg

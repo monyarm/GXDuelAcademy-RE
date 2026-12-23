@@ -51,7 +51,7 @@ F_080C2E00:
 .ifndef REGION_JP
     add	r3, r4, #0
 .endif
-    bl	F_080C4898
+    bl	DrawCenteredText
     ldr	r0, =rom_game_code + 0x2
     ldrh	r0, [r0, #0]
     lsr	r0, r0, #8

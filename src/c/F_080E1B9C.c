@@ -10,9 +10,9 @@ void F_080E1B9C(void) {
     s32 v1;
     int new_var;
     if ((((u32)((u16 *)(&rom_game_code))[1]) >> 8) == 74) {
-        F_080E14A4(0);
+        SetLanguage(0);
     } else {
-        F_080E14A4(1);
+        SetLanguage(1);
     }
     F_080E1A24();
     UnkRam_0200A1C0 = 65535;
@@ -30,25 +30,25 @@ void F_080E1B9C(void) {
     }
     if (SaveData.cards[0].language > 1) {
         if ((((u32)((u16 *)(&rom_game_code))[1]) >> 8) == 74) {
-            F_080E14A4(0);
+            SetLanguage(0);
         } else {
-            F_080E14A4(1);
+            SetLanguage(1);
         }
     }
 #else
     } else if (IsSaveHeadValid() != 0) {
         if ((((u32)((u16 *)(&rom_game_code))[1]) >> 8) == 74) {
-            F_080E14A4(0);
+            SetLanguage(0);
         } else {
-            F_080E14A4(1);
+            SetLanguage(1);
         }
         UpdateHeadChecksum();
         UpdateSaveChecksum();
     }
     if ((((u32)((u16 *)(&rom_game_code))[1]) >> 8) == 74) {
-        F_080E14A4(0);
+        SetLanguage(0);
     } else {
-        F_080E14A4(1);
+        SetLanguage(1);
     }
 #endif
     F_080E19A0();

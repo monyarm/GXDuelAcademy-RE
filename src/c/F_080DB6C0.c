@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 
 extern u32 UnkRam_02019E60;
 
@@ -15,7 +16,7 @@ s32 F_080DB6C0(void) {
                 REG_BLDCNT = 255;
                 REG_BLDY = v0;
                 p0[3] = p0[3] + 1;
-                PlaySfx(26);
+                PlaySfx(SOUND_WINGED_KURIBOH);
             }
             return 0;
         case 1:

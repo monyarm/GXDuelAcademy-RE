@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"
@@ -36,7 +37,7 @@ s32 SelectTargetSpell(struct CardEffectArgs *args) {
             } else if (PickFieldLocation(PICK_BOTH(PICK_FIELD))) {
                 u32 location = DUEL_FIELD->select.picked_location;
                 if (CanTargetSpell(args, location) && SelectEffectTarget(args, location)) return 1;
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

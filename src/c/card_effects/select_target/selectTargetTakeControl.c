@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "duels.h"
 #include "game/card.h"
@@ -63,11 +64,11 @@ s32 SelectTargetTakeControl(struct CardEffectArgs *args) {
             if (PickFieldLocation(zones)) {
                 u32 location = DUEL_FIELD->select.picked_location;
                 if ((UnkRam_02019EE0 & 1) && SysState.unk_20A == CYBER_END_DUEL && location != 131) {
-                    PlaySfx(3);
+                    PlaySfx(SOUND_ERROR);
                     return 0;
                 }
                 if (CallCanTarget(args, location) && SelectEffectTarget(args, location)) return 1;
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

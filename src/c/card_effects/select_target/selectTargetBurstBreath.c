@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -26,7 +27,7 @@ s32 SelectTargetBurstBreath(struct CardEffectArgs *args) {
                                            CARD_STATS_ATK(card_stats[LOCATION_CARD(location).card]) * 10);
                     return 1;
                 }
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

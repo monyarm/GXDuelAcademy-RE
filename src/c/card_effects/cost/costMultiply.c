@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/duel.h"
 #include "card_ids.h"
 #include "game/card.h"
@@ -21,7 +22,7 @@ s32 CostMultiply(struct CardEffectArgs *args) {
             TributeCard(args->player, location, args->location);
             return 1;
         }
-        PlaySfx(3);
+        PlaySfx(SOUND_ERROR);
     }
     return 0;
 }

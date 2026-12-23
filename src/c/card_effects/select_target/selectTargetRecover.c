@@ -7,13 +7,6 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-#ifdef REGION_JP
-#define WROUGHTWEILER_TEXT 0x2A90
-#define OTHER_TEXT         0x2AB4
-#else
-#define WROUGHTWEILER_TEXT 0x2902
-#define OTHER_TEXT         0x292A
-#endif
 s32 SelectTargetRecover(struct CardEffectArgs *args, u32 target) {
     char text[256];
     char text2[256];
@@ -24,12 +17,11 @@ s32 SelectTargetRecover(struct CardEffectArgs *args, u32 target) {
             switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
                 case CARD_WROUGHTWEILER:
                     ReplaceStringInTemplate2(text, str_select_1_5_s_7_in_the_list_to_add_to_you,
-                                             str_select_1_5_s_7_in_the_list_to_add_to_you +
-                                                 WROUGHTWEILER_TEXT);
+                                             str_card_with_elemental_hero_in_its_name);
                     break;
                 case CARD_FUSION_RECOVERY:
                     ReplaceStringInTemplate2(text, str_select_1_5_s_7_in_the_list_to_add_to_you,
-                                             str_select_1_5_s_7_in_the_list_to_add_to_you + OTHER_TEXT);
+                                             str_fusion_material_monsters_used_in_fusion);
                     break;
                 default:
                     return 1;

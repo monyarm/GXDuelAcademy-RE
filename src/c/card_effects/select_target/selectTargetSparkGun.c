@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
@@ -23,7 +24,7 @@ s32 SelectTargetSparkGun(struct CardEffectArgs *args, u32 target) {
                 if (PickFieldLocation(PICK_BOTH(PICK_FACE_UP_MONSTER))) {
                     u32 location = DUEL_FIELD->select.picked_location;
                     if (CallCanTarget(args, location) && SelectEffectTarget(args, location)) return 1;
-                    PlaySfx(3);
+                    PlaySfx(SOUND_ERROR);
                 }
                 return 0;
         }

@@ -6,7 +6,7 @@ F_080E14CC:
     ldr	r1, =0x00006188
     add	r0, r4, #0
     bl	FastClearMemory
-    bl	F_080E14A8
+    bl	SetRomLanguage
     movs	r0, #25
     neg	r0, r0
     ldrb	r1, [r4, #0]

@@ -7,6 +7,6 @@
 s32 EffectEquipToDeckTop(struct CardEffectArgs *args, s32 a1) {
     char text[0x200];
     if (args->sub_event != 4) return (u16)EffectEquip(args, a1);
-    F_0801859C(args->player, args->location, 1, LOCATION_CARD(args->location).card);
+    ReturnCardToDeck(args->player, args->location, 1, LOCATION_CARD(args->location).card);
     return 0;
 }

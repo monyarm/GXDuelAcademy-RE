@@ -7,18 +7,12 @@
 #include "structs/Duelist.h"
 #include "structs/EffectContext.h"
 
-#ifdef REGION_JP
-#define ROCK_TEXT 0x144C
-#else
-#define ROCK_TEXT 0x1478
-#endif
 s32 CostRockBombardment(struct CardEffectArgs *args) {
     char text[256];
     switch (EffectContext.cost_step) {
         case 0:
             if (args->player) return 1;
-            ReplaceStringInTemplate2(text, str_select_5_s_7_monster_to_send_to_the_grav,
-                                     str_select_5_s_7_monster_to_send_to_the_grav + ROCK_TEXT);
+            ReplaceStringInTemplate2(text, str_select_5_s_7_monster_to_send_to_the_grav, type_name_rock);
             AskQuestion(text);
             EffectContext.cost_step++;
             break;

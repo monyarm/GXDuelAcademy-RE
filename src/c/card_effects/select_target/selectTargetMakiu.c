@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -8,12 +9,6 @@
 #include "structs/EffectContext.h"
 #include "structs/SysState.h"
 
-#ifdef REGION_JP
-#define SECOND_TEXT 0x2518
-#else
-#define SECOND_TEXT 0x259A
-#endif
-
 s32 SelectTargetMakiu(struct CardEffectArgs *args) {
     char template[256];
     char text[256];
@@ -21,8 +16,7 @@ s32 SelectTargetMakiu(struct CardEffectArgs *args) {
         case 0:
             ReplaceStringInTemplate2(template, str_select_face_up_5_s_7_or_5_s_7_monster_on,
                                      GetCardNameFromOrdId((u16)CardIdToNumber(CARD_SUMMONED_SKULL)));
-            ReplaceStringInTemplate2(text, template,
-                                     str_select_face_up_5_s_7_or_5_s_7_monster_on + SECOND_TEXT);
+            ReplaceStringInTemplate2(text, template, type_name_thunder);
             AskQuestion(text);
             args->target_count = 0;
             EffectContext.select_target_step++;
@@ -36,7 +30,7 @@ s32 SelectTargetMakiu(struct CardEffectArgs *args) {
                     SelectEffectTarget(args, location);
                     return 1;
                 }
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

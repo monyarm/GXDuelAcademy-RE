@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
@@ -21,7 +22,7 @@ s32 SelectTargetCut5264(struct CardEffectArgs *args) {
                 EffectContext.select_target_step = 0;
                 return 0;
             }
-            if (PickFieldLocation(PICK_BOTH(PICK_FACE_UP_MONSTER))) PlaySfx(3);
+            if (PickFieldLocation(PICK_BOTH(PICK_FACE_UP_MONSTER))) PlaySfx(SOUND_ERROR);
             return 0;
         case 2:
             ReplaceNumberInTemplate(text, str_select_6_d_7_monsters_to_remove_from_the,

@@ -13,7 +13,7 @@ s32 EffectCut6135(struct CardEffectArgs *args) {
         i = 0;
         target = args->targets;
         do {
-            SendCardToGraveyard(target[i], CARD_DESTINATION_DECK, args->location);
+            SendCardToGraveyard(target[i], CARD_DESTINATION_DECK_TOP, args->location);
             i = i + 1;
         } while (i <= 1);
         ProcessCardActions();

@@ -288,7 +288,7 @@ F_080E71D4:
 .L_skip_20:
     add	r0, r1, #0
 .endif
-    bl	F_080E14A4
+    bl	SetLanguage
     bl	F_080E7048
 .L_skip_19:
 .ifdef REGION_JP

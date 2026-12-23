@@ -11,7 +11,7 @@ s32 EffectCut5546(struct CardEffectArgs *args) {
         s32 count = Duelist[opponent].hand_count;
         CleanupCardActions();
         for (i = 0; i < count; i++)
-            SendCardToGraveyard(Duelist[opponent].hand[i], CARD_DESTINATION_DECK, args->location);
+            SendCardToGraveyard(Duelist[opponent].hand[i], CARD_DESTINATION_DECK_TOP, args->location);
         ProcessCardActions();
         QueueAction(PLAYER_ACTION(opponent, ACTION_SHUFFLE_DECK));
         DrawCards(opponent, count);

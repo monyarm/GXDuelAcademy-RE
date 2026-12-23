@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"
@@ -24,7 +25,7 @@ s32 SelectTargetCopycat(struct CardEffectArgs *args) {
         default:
             if (PickFieldLocation(PICK_OPPONENT(PICK_FACE_UP_MONSTER))) {
                 if (SelectEffectTarget(args, DUEL_FIELD->select.picked_location)) return 1;
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

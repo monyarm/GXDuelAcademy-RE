@@ -67,8 +67,14 @@
    "glyphs_jp": "相手のＬＰを回復する"
   },
   {
+   "label": "str_atk_700"
+  },
+  {
    "asciz": "ATK +700",
    "glyphs_jp": "攻撃力＋７００"
+  },
+  {
+   "label": "str_def_700"
   },
   {
    "asciz": "DEF +700",
@@ -127,6 +133,9 @@
    "glyphs_jp": "選択できる有効な効果がありません。"
   },
   {
+   "label": "str_deal_800_points_of_damage_to_your_oppone"
+  },
+  {
    "asciz": "Deal 800 points of damage to your opponent.",
    "glyphs_jp": "相手プレイヤーに８００ポイントダメージを与える。"
   },
@@ -161,6 +170,9 @@
   {
    "asciz": "Effect does not activate",
    "glyphs_jp": "効果を発動しない"
+  },
+  {
+   "label": "str_you_regain_1200_lp"
   },
   {
    "asciz": "You regain 1200 LP.",
@@ -235,6 +247,9 @@
    "glyphs_jp": "デッキの一番下"
   },
   {
+   "label": "str_draw_1_card_from_your_deck"
+  },
+  {
    "asciz": "Draw 1 card from your Deck.",
    "glyphs_jp": "自分のデッキからカードを１枚ドローする。"
   },
@@ -246,8 +261,14 @@
    "glyphs_jp": "自分のデッキからカードを２枚ドローする。"
   },
   {
+   "label": "str_change_position_of_equip_monster"
+  },
+  {
    "asciz": "Change position of Equip Monster.",
    "glyphs_jp": "装備モンスターの表示形式を変更する。"
+  },
+  {
+   "label": "str_remove_equipped_card_to_special_summon_i"
   },
   {
    "asciz": "Remove equipped card to Special Summon in face-up Attack Position.",
@@ -597,6 +618,9 @@
   {
    "asciz": "Tribute",
    "glyphs_jp": "生け贄"
+  },
+  {
+   "label": "str_normal"
   },
   {
    "asciz": "Normal",

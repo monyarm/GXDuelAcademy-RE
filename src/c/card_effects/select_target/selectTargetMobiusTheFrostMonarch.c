@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"
@@ -53,7 +54,7 @@ s32 SelectTargetMobiusTheFrostMonarch(struct CardEffectArgs *args) {
                     }
                     return 1;
                 }
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
                 break;
             }
             break;
@@ -71,7 +72,7 @@ s32 SelectTargetMobiusTheFrostMonarch(struct CardEffectArgs *args) {
                 if (CallCanTarget(args, location) && args->targets[0] != location &&
                     SelectEffectTarget(args, location))
                     return 1;
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
                 break;
             }
             return 0;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -9,14 +10,6 @@
 #include "structs/EffectContext.h"
 #include "structs/PromptState.h"
 #include "structs/SysState.h"
-
-#ifdef REGION_JP
-#define ATK_TEXT 0x1D78
-#define DEF_TEXT 0x1D88
-#else
-#define ATK_TEXT 0x1CF6
-#define DEF_TEXT 0x1D00
-#endif
 
 u16 CanTargetEquip(struct CardEffectArgs *args, u16 target);
 
@@ -38,14 +31,12 @@ s32 SelectTargetEquipAtkOrDef(struct CardEffectArgs *args) {
                 if (CanTargetEquip(args, location)) {
                     if (SelectEffectTarget(args, location)) EffectContext.select_target_step++;
                 } else {
-                    PlaySfx(3);
+                    PlaySfx(SOUND_ERROR);
                 }
             }
             return 0;
         case 2:
-            AskMultiple(str_which_points_will_you_increase_by_700,
-                        str_which_points_will_you_increase_by_700 + ATK_TEXT,
-                        str_which_points_will_you_increase_by_700 + DEF_TEXT, 0);
+            AskMultiple(str_which_points_will_you_increase_by_700, str_atk_700, str_def_700, 0);
             EffectContext.select_target_step++;
             return 0;
     }

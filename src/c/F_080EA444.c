@@ -1,13 +1,10 @@
 #include "global.h"
+#include "game/screen.h"
 
-extern s32 IrqHandlerTable__s32[] asm("IrqHandlerTable");
+void F_080E6E10(void);
 
 s32 F_080EA444(void) {
-    REG_IME = 0;
-    REG_IE = 65533 & REG_IE;
-    IrqHandlerTable__s32[1] = 0;
-    REG_IME = 1;
-    REG_DISPCNT = 0;
+    STOP_SCREEN();
     F_080E6E10();
     return 1;
 }

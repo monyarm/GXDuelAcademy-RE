@@ -1026,6 +1026,9 @@
    "glyphs_jp": "自分の場にある表側表示の@5%s@7、または@5%s@7のモンスターを指定してください。"
   },
   {
+   "label": "str_select_opponents_s_monster_to_gain_contr"
+  },
+  {
    "asciz": "Select opponent's @5%s@7 monster to gain control of.",
    "glyphs_jp": "コントロールを得る相手の@5%s@7モンスターを選んでください。"
   },
@@ -1070,6 +1073,9 @@
   {
    "asciz": "There are @6%d@7 remaining.",
    "glyphs_jp": "残り@6%d@7体です。"
+  },
+  {
+   "label": "str_select_opponents_spell_trap_card_to_retu"
   },
   {
    "asciz": "Select opponent's Spell/Trap Card to return to the hand.",
@@ -1344,6 +1350,9 @@
   {
    "asciz": "Select Monster Card Zone location to render unusable.",
    "glyphs_jp": "使用不可能とするモンスターカードゾーンを選んでください。"
+  },
+  {
+   "label": "str_select_another_monster_card_zone_locatio"
   },
   {
    "asciz": "Select another Monster Card Zone location to render unusable.",
@@ -1664,6 +1673,9 @@
    "glyphs_jp": "墓地へ送るモンスターをフィールドから選んでください。"
   },
   {
+   "label": "str_select_spell_trap_card_to_send_to_the_gr"
+  },
+  {
    "asciz": "Select Spell/Trap Card to send to the Graveyard.",
    "glyphs_jp": "墓地へ送る魔法・罠カードを指定してください。"
   },
@@ -1794,12 +1806,21 @@
    "glyphs_jp": "戦闘の巻き戻しが発生しました。このモンスター@5%s@7で引き続き戦闘を行いますか？"
   },
   {
+   "label": "str_card_with_ninja_in_its_name"
+  },
+  {
    "asciz": "Card with \\\"Ninja\\\" in its name",
    "glyphs_jp": "「忍者」という名のついたモンスター"
   },
   {
+   "label": "str_atk"
+  },
+  {
    "asciz": "ATK",
    "glyphs_jp": "攻撃力"
+  },
+  {
+   "label": "str_def"
   },
   {
    "asciz": "DEF",
@@ -1862,8 +1883,14 @@
    "glyphs_jp": "@5%s@7を場に維持するためには場の魔力カウンターを１つ取り除く必要があります。魔力カウンターを取り除きますか？"
   },
   {
+   "label": "str_card_with_elemental_hero_in_its_name"
+  },
+  {
    "asciz": "Card with \\\"Elemental Hero\\\" in its name",
    "glyphs_jp": "「Ｅ・ＨＥＲＯ」と名のついたカード"
+  },
+  {
+   "label": "str_fusion_material_monsters_used_in_fusion"
   },
   {
    "asciz": "Fusion-Material Monsters used in fusion",

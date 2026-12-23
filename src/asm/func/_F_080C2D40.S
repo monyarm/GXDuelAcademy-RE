@@ -67,7 +67,7 @@ F_080C2D40:
     movs	r0, #0
     movs	r1, #44
     movs	r2, #2
-    bl	F_080C4898
+    bl	DrawCenteredText
     ldr	r0, =VRAM + 0xA940
     movs	r1, #0
     bl	CopyTextToBg

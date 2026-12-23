@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/SysState.h"
 
 s32 F_080C27A8(void) {
@@ -14,7 +15,7 @@ s32 F_080C27A8(void) {
         F_08001E28();
         v1 = 0;
     } else {
-        PlaySfx(2);
+        PlaySfx(SOUND_CANCEL);
         v1 = 1;
     }
     return v1;

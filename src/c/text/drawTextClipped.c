@@ -3,7 +3,7 @@
 #include "game/text.h"
 
 #define IS_ASCII(text) (*(const s8 *)(text) >= 0)
-void F_080ADE9C(u16 x, u16 y, u16 color, const u8 *text) {
+void DrawTextClipped(u16 x, u16 y, u16 color, const u8 *text) {
     s32 left = x, top = y;
     while (*text) {
         u32 raw, code;

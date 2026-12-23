@@ -51,7 +51,8 @@ struct TargetSelect
     u8 unk_4A[0xC];
     u16 unk_56;         /* cursor position where PickFieldLocation found no card */
     u8 picked_location; /* card-location byte PickFieldLocation put here, LOCATION_NONE for none */
-    u8 unk_59;
+    u8 unk_59_0:1;
+    u8 unk_59_1:7;
     u8 unk_5A;
     u8 unk_5B;
     u16 unk_5C;

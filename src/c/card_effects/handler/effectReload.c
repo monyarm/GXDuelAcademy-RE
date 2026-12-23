@@ -10,7 +10,7 @@ s32 EffectReload(struct CardEffectArgs *args) {
         s32 count = Duelist[args->player].hand_count;
         CleanupCardActions();
         for (i = 0; i < count; i++)
-            SendCardToGraveyard(Duelist[args->player].hand[i], CARD_DESTINATION_DECK, args->location);
+            SendCardToGraveyard(Duelist[args->player].hand[i], CARD_DESTINATION_DECK_TOP, args->location);
         ProcessCardActions();
         QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));
         DrawCards(args->player, count);

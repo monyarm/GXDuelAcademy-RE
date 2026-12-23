@@ -415,7 +415,7 @@ RunAction:
     bl	F_0801DEA4
     b	.L_skip_2
 .L_case_52:
-    bl	F_0801DF60
+    bl	ActionLimitNextSummons
     b	.L_skip_2
 .L_case_53:
     bl	F_0801E01C

@@ -260,7 +260,7 @@ EffectDiscardFromOpponentHand:
     lsr	r1, r1, #24
     lsr	r3, r6, #24
     movs	r2, #1
-    bl	F_0801859C
+    bl	ReturnCardToDeck
     movs	r0, #1
     ldrb	r7, [r7, #0]
     and	r0, r7

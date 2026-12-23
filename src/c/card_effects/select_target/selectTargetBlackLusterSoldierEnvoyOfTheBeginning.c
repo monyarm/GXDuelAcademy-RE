@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
@@ -20,7 +21,7 @@ s32 SelectTargetBlackLusterSoldierEnvoyOfTheBeginning(struct CardEffectArgs *arg
                     QueueActionParams(args->player ? 0x803B : 59, args->location, 25);
                     return 1;
                 }
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             if (SysState.keys_pressed & KEY_B) EffectContext.select_target_step = 0;
             break;

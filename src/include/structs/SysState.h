@@ -45,7 +45,8 @@ struct SysState
     u32 unk_1EC;
     u32 unk_1F0_0:14;
     u32 unk_1F0_14:8;
-    u32 unk_1F0_22:10;
+    u16 unk_1F0_22:8;
+    u16 unk_1F0_30:2;
     u32 unk_1F4_0:14;
     u32 unk_1F4_14:8;
     u32 unk_1F4_22:10;
@@ -77,12 +78,14 @@ struct SysState
     u8 unk_218[6];
     u16 unk_21E;
     u16 unk_220;
-    u16 unk_222_0:7;
+    u8 unk_222_0:1;
+    u8 unk_222_1:6;
     u16 unk_222_7:8;
     u16 unk_222_15:1;
     u32 unk_224_0:15;
     u32 unk_224_15:8;
-    u32 unk_224_23:9;
+    u8 unk_224_23:1;
+    u8 unk_224_24:8;
     u32 unk_228_0:10;
     u32 unk_228_10:8;
     u32 unk_228_18:8;

@@ -22,7 +22,7 @@ F_080D3C80:
     lsr	r0, r0, #16
     add	r5, r0, #0
     ldr	r6, =CardListScreen
-    ldr	r0, =CardListScreen_unk_181C_0
+    ldr	r0, =CardListScreen_menu_entries
     add	r4, r6, r0
     ldr	r0, =0x00002018
     str	r0, [r4, #0]

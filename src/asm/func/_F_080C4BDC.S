@@ -51,7 +51,7 @@ F_080C4BDC:
     movs	r1, #44
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080C4898
+    bl	DrawCenteredText
     ldr	r1, =TextState
 .ifdef REGION_JP
     movs	r0, #3
@@ -79,7 +79,7 @@ F_080C4BDC:
     movs	r1, #44
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080C4898
+    bl	DrawCenteredText
     ldr	r1, =TextState
 .ifdef REGION_JP
     movs	r0, #3
@@ -107,7 +107,7 @@ F_080C4BDC:
     movs	r1, #44
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080C4898
+    bl	DrawCenteredText
     ldr	r1, =TextState
 .ifdef REGION_JP
     movs	r0, #3
@@ -135,7 +135,7 @@ F_080C4BDC:
     movs	r1, #44
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080C4898
+    bl	DrawCenteredText
     ldr	r1, =TextState
 .ifdef REGION_JP
     movs	r0, #3
@@ -163,7 +163,7 @@ F_080C4BDC:
     movs	r1, #44
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080C4898
+    bl	DrawCenteredText
     ldr	r1, =TextState
 .ifdef REGION_JP
     movs	r0, #3
@@ -191,7 +191,7 @@ F_080C4BDC:
     movs	r1, #44
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080C4898
+    bl	DrawCenteredText
     ldr	r1, =TextState
 .ifdef REGION_JP
     movs	r0, #3
@@ -219,7 +219,7 @@ F_080C4BDC:
     movs	r1, #44
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080C4898
+    bl	DrawCenteredText
     ldr	r1, =TextState
 .ifdef REGION_JP
     movs	r0, #3
@@ -255,7 +255,7 @@ F_080C4BDC:
     movs	r1, #44
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080C4898
+    bl	DrawCenteredText
     ldr	r1, =TextState
 .ifdef REGION_JP
     movs	r0, #3

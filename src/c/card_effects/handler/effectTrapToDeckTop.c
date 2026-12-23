@@ -37,7 +37,7 @@ s32 EffectTrapToDeckTop(struct CardEffectArgs *args, u32 target) {
                                      0);
                 return EFFECT_HANDLER_STEP_125;
             default:
-                F_0801859C(args->player, DuelState.chosen[0].location, 1, args->location);
+                ReturnCardToDeck(args->player, DuelState.chosen[0].location, 1, args->location);
                 break;
         }
     }

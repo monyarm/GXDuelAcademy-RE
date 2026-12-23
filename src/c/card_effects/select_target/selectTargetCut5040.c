@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
@@ -6,13 +7,6 @@
 #include "structs/EffectContext.h"
 #include "structs/SysState.h"
 
-#ifdef REGION_JP
-#define PROMPT_TEXT  0x4E
-#define MACHINE_TEXT (PROMPT_TEXT + 0x246A)
-#else
-#define PROMPT_TEXT  0x38
-#define MACHINE_TEXT (PROMPT_TEXT + 0x24FA)
-#endif
 s32 SelectTargetCut5040(struct CardEffectArgs *args) {
     char text[256];
     s32 i;
@@ -24,8 +18,8 @@ s32 SelectTargetCut5040(struct CardEffectArgs *args) {
                 if (IsMonsterFaceUp(OPPONENT(args->player), i) &&
                     GetMonsterCardNumber(OPPONENT(args->player), i) &&
                     (u16)F_08015A08(OPPONENT(args->player), i) == TYPE_MACHINE) {
-                    ReplaceStringInTemplate2(text, str_select_face_up_5_s_7_or_5_s_7_monster_on + PROMPT_TEXT,
-                                             str_select_face_up_5_s_7_or_5_s_7_monster_on + MACHINE_TEXT);
+                    ReplaceStringInTemplate2(text, str_select_opponents_s_monster_to_gain_contr,
+                                             type_name_machine);
                     AskQuestion(text);
                     EffectContext.select_target_step++;
                     return 0;
@@ -36,7 +30,7 @@ s32 SelectTargetCut5040(struct CardEffectArgs *args) {
             if (SysState.keys_pressed & KEY_B) {
                 EffectContext.select_target_step = 0;
             } else if (PickFieldLocation(PICK_OPPONENT(PICK_FACE_UP_MONSTER))) {
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

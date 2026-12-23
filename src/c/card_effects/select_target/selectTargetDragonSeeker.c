@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"
@@ -6,11 +7,6 @@
 #include "structs/EffectContext.h"
 #include "structs/SysState.h"
 
-#ifdef REGION_JP
-#define DRAGON_TEXT 0x2C84
-#else
-#define DRAGON_TEXT 0x2B62
-#endif
 u16 CanTargetDragonSeeker(struct CardEffectArgs *args, u16 target);
 
 s32 SelectTargetDragonSeeker(struct CardEffectArgs *args) {
@@ -27,8 +23,7 @@ s32 SelectTargetDragonSeeker(struct CardEffectArgs *args) {
                             SelectEffectTarget(args, location);
                             return 1;
                         }
-                        ReplaceStringInTemplate2(text, str_select_5_s_7_monster_to_destroy,
-                                                 str_select_5_s_7_monster_to_destroy + DRAGON_TEXT);
+                        ReplaceStringInTemplate2(text, str_select_5_s_7_monster_to_destroy, type_name_dragon);
                         AskQuestion(text);
                         EffectContext.select_target_step++;
                         return 0;
@@ -42,7 +37,7 @@ s32 SelectTargetDragonSeeker(struct CardEffectArgs *args) {
             } else if (PickFieldLocation(PICK_BOTH(PICK_FACE_UP_MONSTER))) {
                 u32 location = DUEL_FIELD->select.picked_location;
                 if (CanTargetDragonSeeker(args, location) && SelectEffectTarget(args, location)) return 1;
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

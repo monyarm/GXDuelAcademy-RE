@@ -1,0 +1,25 @@
+#include "global.h"
+#include "game/gfx.h"
+#include "structs/PdaScreen.h"
+
+void F_080C22F0(void);
+void F_08001438(u32, u32, u32);
+
+s32 F_080C2624(void) {
+    if (PdaScreen.unk_12 > 448) {
+        REG_WIN0H = 0x8686;
+        REG_WIN0V = 0x1828;
+        PdaScreen.unk_12 = 0;
+        F_080C22F0();
+        F_08001438(0, 6, 1);
+        return 1;
+    } else {
+        u16 x;
+
+        PdaScreen.unk_12 += 6;
+        x = (640 - PdaScreen.unk_12) % 256;
+        if (x > 128) x += 256;
+        AddOamEntry(x | 72 << 16, 0x4080, 0xA74C);
+        return 0;
+    }
+}

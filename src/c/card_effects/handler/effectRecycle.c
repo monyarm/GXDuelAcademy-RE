@@ -31,7 +31,7 @@ s32 EffectRecycle(struct CardEffectArgs *args) {
                     QueueActionParam(ACTION_SHOW_CARD, DuelState.chosen[0].location);
                     return EFFECT_HANDLER_STEP_123;
                 case EFFECT_HANDLER_STEP_123:
-                    F_0801859C(args->player, DuelState.chosen[0].location, 0, args->location);
+                    ReturnCardToDeck(args->player, DuelState.chosen[0].location, 0, args->location);
                     return EFFECT_HANDLER_STEP_10;
             }
         }

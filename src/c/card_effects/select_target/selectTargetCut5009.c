@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
@@ -37,7 +38,7 @@ s32 SelectTargetCut5009(struct CardEffectArgs *args) {
             {
                 u32 location = DUEL_FIELD->select.picked_location;
                 if (args->targets[0] == location) {
-                    PlaySfx(3);
+                    PlaySfx(SOUND_ERROR);
                     return 0;
                 }
                 SelectEffectTarget(args, location);

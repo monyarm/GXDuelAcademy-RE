@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
@@ -18,7 +19,7 @@ s32 SelectTargetCut5315(struct CardEffectArgs *args) {
             if (SysState.keys_pressed & KEY_B) {
                 EffectContext.select_target_step = 0;
             } else if (PickFieldLocation(PICK_BOTH(PICK_FIELD))) {
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

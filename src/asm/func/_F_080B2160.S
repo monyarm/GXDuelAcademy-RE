@@ -7,7 +7,7 @@ F_080B2160:
     lsr	r3, r1, #24
     lsr	r5, r0, #24
     ldr	r2, =CardListScreen
-    ldr	r1, =CardListScreen_unk_181C_0
+    ldr	r1, =CardListScreen_menu_entries
     add	r0, r2, r1
     ldr	r0, [r0, #0]
     lsr	r0, r3

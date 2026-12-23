@@ -7,19 +7,12 @@
 #include "structs/EffectContext.h"
 #include "structs/PromptState.h"
 
-#ifdef REGION_JP
-#define SPELL_TEXT 0x3476
-#else
-#define SPELL_TEXT 0x3360
-#endif
-
 s32 SelectTargetDarkMagicianOfChaos(struct CardEffectArgs *args) {
     char text[512];
     switch (EffectContext.select_target_step) {
         case 0:
             args->target_count = 0;
-            ReplaceStringInTemplate2(text, str_will_you_add_5_s_7_card_from_your_gravey,
-                                     str_will_you_add_5_s_7_card_from_your_gravey + SPELL_TEXT);
+            ReplaceStringInTemplate2(text, str_will_you_add_5_s_7_card_from_your_gravey, ui_st_spell_uc);
             AskYesOrNoQuestion(text);
             EffectContext.select_target_step++;
             return 0;

@@ -57,7 +57,7 @@ ShowPdaScreen:
     movs	r0, #1
     movs	r1, #60
     add	r3, sp, #8
-    bl	F_080C4898
+    bl	DrawCenteredText
     add	r7, #18
     ldr	r2, =0x00002008
     ldr	r0, =str_name
@@ -102,7 +102,7 @@ ShowPdaScreen:
     str	r5, [sp, #4]
     movs	r0, #1
     movs	r1, #60
-    bl	F_080C4898
+    bl	DrawCenteredText
     add	r7, #12
     movs	r0, #2
     ldrb	r1, [r4, #8]
@@ -153,7 +153,7 @@ ShowPdaScreen:
     movs	r0, #1
     movs	r1, #60
     add	r3, r4, #0
-    bl	F_080C4898
+    bl	DrawCenteredText
     b	.L_skip_7
     .ltorg
 .L_skip_6:
@@ -166,7 +166,7 @@ ShowPdaScreen:
     movs	r0, #1
     movs	r1, #60
     add	r3, r4, #0
-    bl	F_080C4898
+    bl	DrawCenteredText
 .L_skip_7:
     add	r7, #18
     ldr	r4, =TextState
@@ -184,7 +184,7 @@ ShowPdaScreen:
     str	r0, [sp, #4]
     movs	r0, #1
     movs	r1, #60
-    bl	F_080C4898
+    bl	DrawCenteredText
     ldr	r0, =VRAM + 0x83C0
     movs	r1, #0
     bl	CopyTextToBg

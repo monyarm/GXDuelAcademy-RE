@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -45,7 +46,7 @@ s32 SelectTargetSeveralMonsters(struct CardEffectArgs *args) {
                 s32 i;
                 for (i = 0; i < count; i++) {
                     if (location == args->targets[i]) {
-                        PlaySfx(3);
+                        PlaySfx(SOUND_ERROR);
                         return 0;
                     }
                 }
@@ -65,7 +66,7 @@ s32 SelectTargetSeveralMonsters(struct CardEffectArgs *args) {
                     }
                     return 1;
                 }
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             return 0;
         case 3:

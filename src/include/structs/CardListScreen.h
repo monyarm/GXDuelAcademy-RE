@@ -27,14 +27,8 @@ struct CardListScreen
     u8 unk_1818_0:1;
     u8 unk_1818_1:7;
     u8 unk_1819[3];
-    u32 unk_181C_0:2;
-    u32 unk_181C_2:1;
-    u32 unk_181C_3:3;
-    u32 unk_181C_6:1;
-    u32 unk_181C_7:6;
-    u32 unk_181C_13:1;
-    u32 unk_181C_14:18;
-    u16 unk_1820_0:5;
+    u32 menu_entries; /* a bit per entry the menu shows, by its number */
+    u16 menu_entry:5; /* the chosen one */
     u16 unk_1820_5:5;
     u16 unk_1820_10:6;
     u16 unk_1822_0:7;

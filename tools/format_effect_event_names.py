@@ -33,7 +33,7 @@ def main() -> int:
             lines.append('            return 0;')
         else:
             assert isinstance(string, str) and string.startswith('str_'), entry
-            lines.append(f'            return &{string};')
+            lines.append(f'            return {string};')
     body = BANNER + '#define EFFECT_EVENT_NAME_CASES \\\n' + ' \\\n'.join(lines) + '\n'
     os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
     try:

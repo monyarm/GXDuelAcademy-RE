@@ -10,7 +10,8 @@ static inline u16 OtherPlayer(u16 player) {
 
 /* no card location (a location is player << 7 | index into Duelist.cards) */
 #define LOCATION_NONE             255
-#define LOCATION_PLAYER(location) (((location) & 0x80) >> 7)
+#define LOCATION_PLAYER_BIT       0x80
+#define LOCATION_PLAYER(location) (((location) & LOCATION_PLAYER_BIT) >> 7)
 #define LOCATION_SLOT(location)   ((location) & 0x7F)
 #define LOCATION_CARD(location)   (Duelist[LOCATION_PLAYER(location)].cards[LOCATION_SLOT(location)])
 /* a DuelCard.zone value: the player in bit 7, enum Zone below */
@@ -34,7 +35,8 @@ enum CardDestination
     CARD_DESTINATION_GRAVEYARD = 1,
     CARD_DESTINATION_REMOVED = 2,
     CARD_DESTINATION_HAND = 4,
-    CARD_DESTINATION_DECK = 16,
+    CARD_DESTINATION_DECK_TOP = 16,
+    CARD_DESTINATION_DECK_BOTTOM = 32,
 };
 
 /* extra low bits of SendCardToGraveyard's flags (combined with CardDestination) */
@@ -197,5 +199,13 @@ void QueueActionParam(u16 action, u16 param);
 #define CountFaceUpMonstersOnField(card)                                       \
     CountCardInZones(card, LOCATION_NONE, PLAYER_MASK_BOTH, ZONE_MASK_MONSTER, \
                      STATE_FACE_UP | STATE_ATTACK | STATE_DEFENSE, 0)
+
+/* ends a handler step by asking for a card in the hand, and is also the step that waits for it */
+#define ASK_FOR_HAND_CARD(text, wait_step)                      \
+    AskQuestion(text);                                          \
+    return wait_step;                                           \
+    case wait_step:                                             \
+        if (PickFieldLocation(PICK_HAND)) PlaySfx(SOUND_ERROR); \
+        return wait_step
 
 #endif

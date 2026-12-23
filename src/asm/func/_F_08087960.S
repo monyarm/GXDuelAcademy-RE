@@ -36,7 +36,7 @@ F_08087960:
     ldr	r0, =CardListHalf_unk_70BE_0
     add	r4, r4, r0
     ldrh	r4, [r4, #0]
-    ldr	r1, =CardListScreen_unk_181C_0
+    ldr	r1, =CardListScreen_menu_entries
     add	r2, r2, r1
     ldr	r0, =0x0000407C
     str	r0, [r2, #0]
@@ -67,7 +67,7 @@ F_08087960:
     .word .L_case_6
 .L_case:
     ldr	r2, =CardListScreen
-    ldr	r3, =CardListScreen_unk_181C_0
+    ldr	r3, =CardListScreen_menu_entries
     add	r2, r2, r3
     ldr	r0, [r2, #0]
     movs	r1, #5
@@ -114,7 +114,7 @@ F_08087960:
     .hword 0x0000
 .L_case_6:
     ldr	r0, =CardListScreen
-    ldr	r2, =CardListScreen_unk_181C_0
+    ldr	r2, =CardListScreen_menu_entries
     add	r3, r0, r2
     ldr	r2, [r3, #0]
     movs	r0, #5
@@ -170,7 +170,7 @@ F_08087960:
     bne	.L_case_3
 .L_skip_4:
     ldr	r0, =CardListScreen
-    ldr	r3, =CardListScreen_unk_181C_0
+    ldr	r3, =CardListScreen_menu_entries
     add	r0, r0, r3
     ldr	r1, [r0, #0]
     movs	r2, #65
@@ -192,7 +192,7 @@ F_08087960:
     lsl	r1, r1, #4
     cmp	r0, r1
     bne	.L_skip_6
-    ldr	r3, =CardListScreen_unk_181C_0
+    ldr	r3, =CardListScreen_menu_entries
     add	r2, r4, r3
     ldr	r1, [r2, #0]
     movs	r0, #5
@@ -208,7 +208,7 @@ F_08087960:
     cmp	r5, #0
     bne	.L_skip_8
 .L_skip_7:
-    ldr	r1, =CardListScreen_unk_181C_0
+    ldr	r1, =CardListScreen_menu_entries
     add	r0, r4, r1
     ldr	r1, [r0, #0]
     movs	r2, #53
@@ -216,7 +216,7 @@ F_08087960:
     and	r1, r2
     str	r1, [r0, #0]
 .L_skip_8:
-    ldr	r3, =CardListScreen_unk_181C_0
+    ldr	r3, =CardListScreen_menu_entries
     add	r2, r4, r3
     movs	r1, #193
     lsl	r1, r1, #5

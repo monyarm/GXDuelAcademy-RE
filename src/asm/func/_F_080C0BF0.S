@@ -4,7 +4,7 @@ F_080C0BF0:
     push	{r4, r5, r6, r7, lr}
     ldr	r6, =CardListData
     ldr	r1, =CardListScreen
-    ldr	r0, =CardListScreen_unk_181C_0
+    ldr	r0, =CardListScreen_menu_entries
     add	r3, r1, r0
     movs	r0, #5
     str	r0, [r3, #0]

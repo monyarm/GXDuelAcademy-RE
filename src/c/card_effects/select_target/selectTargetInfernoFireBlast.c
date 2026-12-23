@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -24,7 +25,7 @@ s32 SelectTargetInfernoFireBlast(struct CardEffectArgs *args) {
             } else if (PickFieldLocation(PICK_FACE_UP_MONSTER)) {
                 u32 location = DUEL_FIELD->select.picked_location;
                 if (CanTargetInfernoFireBlast(args, location) && SelectEffectTarget(args, location)) return 1;
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

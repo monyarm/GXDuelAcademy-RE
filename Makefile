@@ -783,7 +783,9 @@ STRING_HEADERS := $(patsubst %.S,$(GENERATED_ASM_DIR)/include/strings/%.h,$(notd
                   $(GENERATED_ASM_DIR)/include/strings/debug_strings.h \
                   $(GENERATED_ASM_DIR)/include/strings/duelist_names.h \
                   $(GENERATED_ASM_DIR)/include/strings/str_licensed_by_nintendo.h
-$(STAMP_DIR)/string_headers.stamp: tools/format_string_header.py $(STRING_SOURCES) $(STRING_JSON_SOURCES)
+# the system strings' offsets are read from system_string.c, so its included fragments come first
+$(STAMP_DIR)/string_headers.stamp: tools/format_string_header.py $(STRING_SOURCES) $(STRING_JSON_SOURCES) $(STAMP_DIR)/format_system_strings.stamp \
+                                   $(TYPES_C) $(ROSTER_FILES) $(addprefix $(STAMP_DIR)/,$(addsuffix .stamp,format_calendar format_credits format_demo_duels format_help_texts))
 	@mkdir -p $(STAMP_DIR)
 	python3 tools/format_string_header.py
 	@touch $@

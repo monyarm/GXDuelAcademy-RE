@@ -7,8 +7,8 @@ void F_080ADF30(u16 card) {
     TextState.pixels_4bpp = 1;
     TextState.large = 0;
     InitTextCanvas(4, 2);
-    F_080ADE9C(1, 3, 0x2008, name);
-    F_080ADE9C(1, 3, 7, name);
+    DrawTextClipped(1, 3, 0x2008, name);
+    DrawTextClipped(1, 3, 7, name);
     CopyTextToBg((u8 *)&OBJ_VRAM + 0x1400, 0);
     TextState.pixels_4bpp = 0;
 }

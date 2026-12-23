@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
@@ -7,22 +8,13 @@
 #include "structs/EffectContext.h"
 #include "structs/SysState.h"
 
-#ifdef REGION_JP
-#define NINJA_TEXT  0x295A
-#define PROMPT_TEXT 0xC14
-#else
-#define NINJA_TEXT  0x27DE
-#define PROMPT_TEXT 0xB6C
-#endif
-
 s32 SelectTargetNinjitsuArtOfDecoy(struct CardEffectArgs *args) {
     char text[256];
     switch (EffectContext.select_target_step) {
         case 0:
             args->target_count = 0;
-            ReplaceStringInTemplate2(text, str_select_5_s_7_as_a_target,
-                                     str_select_5_s_7_as_a_target + NINJA_TEXT);
-            AskQuestion(str_select_5_s_7_as_a_target + PROMPT_TEXT);
+            ReplaceStringInTemplate2(text, str_select_5_s_7_as_a_target, str_card_with_ninja_in_its_name);
+            AskQuestion(str_select_1_monster_as_a_target);
             EffectContext.select_target_step++;
             break;
         default:
@@ -32,7 +24,7 @@ s32 SelectTargetNinjitsuArtOfDecoy(struct CardEffectArgs *args) {
                 u32 location = DUEL_FIELD->select.picked_location;
                 if (CanTargetNinjitsuArtOfDecoy(args, location) && SelectEffectTarget(args, location))
                     return 1;
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

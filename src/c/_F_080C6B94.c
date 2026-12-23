@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/SysState.h"
 struct SysStateOverlay
 {
@@ -9,7 +10,7 @@ void F_080C6A18(void);
 s32 F_080C6B94(void) {
     F_080C6A18();
     if ((((struct SysStateOverlay *)&SysState)->value_148 & 3) != 0) {
-        PlaySfx(2);
+        PlaySfx(SOUND_CANCEL);
         return 1;
     }
     return 0;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
 
@@ -17,6 +18,6 @@ u32 PickEffectTarget(struct CardEffectArgs *args, u32 mask, s32 count,
     if (!(u16)SelectEffectTarget(args, location)) return 0;
     return 1;
 invalid:
-    PlaySfx(3);
+    PlaySfx(SOUND_ERROR);
     return 0;
 }

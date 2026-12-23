@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
@@ -11,7 +12,7 @@ s32 CostCut5153(struct CardEffectArgs *args) {
             EffectContext.cost_step++;
             break;
         case 1:
-            if (PickFieldLocation(1)) PlaySfx(3);
+            if (PickFieldLocation(1)) PlaySfx(SOUND_ERROR);
             break;
     }
     return 0;

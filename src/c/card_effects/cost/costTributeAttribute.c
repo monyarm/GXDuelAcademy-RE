@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -7,57 +8,33 @@
 #include "structs/DuelField.h"
 #include "structs/EffectContext.h"
 
-#ifdef REGION_JP
-#define WATER_TEXT 0x379A
-#define FIRE_TEXT  0x37A2
-#define EARTH_TEXT 0x37AA
-#define WIND_TEXT  0x37B2
-#else
-#define WATER_TEXT 0x35DC
-#define FIRE_TEXT  0x35E2
-#define EARTH_TEXT 0x35E8
-#define WIND_TEXT  0x35EE
-#endif
+/* the Spiritual Art cards: what each takes as the tribute */
+#define SPIRITUAL_ARTS(X)                                             \
+    X(CARD_SPIRITUAL_EARTH_ART_KUROGANE, ATTR_EARTH, attr_name_earth) \
+    X(CARD_SPIRITUAL_WATER_ART_AOI, ATTR_WATER, attr_name_water)      \
+    X(CARD_SPIRITUAL_FIRE_ART_KURENAI, ATTR_FIRE, attr_name_fire)     \
+    X(CARD_SPIRITUAL_WIND_ART_MIYABI, ATTR_WIND, attr_name_wind)
+
+#define ASK_FOR_ATTRIBUTE(card, attribute, name)                                 \
+    case card:                                                                   \
+        ReplaceStringInTemplate2(text, str_select_5_s_7_monster_to_offer, name); \
+        break;
+
+#define REQUIRE_ATTRIBUTE(card, attribute, name)                      \
+    case card:                                                        \
+        if (!(u16)CardHasAttribute(location, attribute)) allowed = 0; \
+        break;
+
 s32 CostTributeAttribute(struct CardEffectArgs *args) {
     char text[256];
     if (EffectContext.cost_step == 0) {
-        switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
-            case CARD_SPIRITUAL_EARTH_ART_KUROGANE:
-                ReplaceStringInTemplate2(text, str_select_5_s_7_monster_to_offer,
-                                         str_select_5_s_7_monster_to_offer + EARTH_TEXT);
-                break;
-            case CARD_SPIRITUAL_WATER_ART_AOI:
-                ReplaceStringInTemplate2(text, str_select_5_s_7_monster_to_offer,
-                                         str_select_5_s_7_monster_to_offer + WATER_TEXT);
-                break;
-            case CARD_SPIRITUAL_FIRE_ART_KURENAI:
-                ReplaceStringInTemplate2(text, str_select_5_s_7_monster_to_offer,
-                                         str_select_5_s_7_monster_to_offer + FIRE_TEXT);
-                break;
-            case CARD_SPIRITUAL_WIND_ART_MIYABI:
-                ReplaceStringInTemplate2(text, str_select_5_s_7_monster_to_offer,
-                                         str_select_5_s_7_monster_to_offer + WIND_TEXT);
-                break;
-        }
+        switch (card_number_to_id[LOCATION_CARD(args->location).card]) { SPIRITUAL_ARTS(ASK_FOR_ATTRIBUTE) }
         AskQuestion(text);
         EffectContext.cost_step++;
     } else if (PickFieldLocation(PICK_MONSTER)) {
         u32 location = DUEL_FIELD->select.picked_location;
         u16 allowed = CanTributeCard(location, 3, args->location);
-        switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
-            case CARD_SPIRITUAL_EARTH_ART_KUROGANE:
-                if (!(u16)CardHasAttribute(location, ATTR_EARTH)) allowed = 0;
-                break;
-            case CARD_SPIRITUAL_WATER_ART_AOI:
-                if (!(u16)CardHasAttribute(location, ATTR_WATER)) allowed = 0;
-                break;
-            case CARD_SPIRITUAL_FIRE_ART_KURENAI:
-                if (!(u16)CardHasAttribute(location, ATTR_FIRE)) allowed = 0;
-                break;
-            case CARD_SPIRITUAL_WIND_ART_MIYABI:
-                if (!(u16)CardHasAttribute(location, ATTR_WIND)) allowed = 0;
-                break;
-        }
+        switch (card_number_to_id[LOCATION_CARD(args->location).card]) { SPIRITUAL_ARTS(REQUIRE_ATTRIBUTE) }
         if (allowed) {
             u16 tribute;
             switch (card_number_to_id[LOCATION_CARD(args->location).card]) {
@@ -74,7 +51,7 @@ s32 CostTributeAttribute(struct CardEffectArgs *args) {
             TributeCard(args->player, tribute, args->location);
             return 1;
         }
-        PlaySfx(3);
+        PlaySfx(SOUND_ERROR);
     }
     return 0;
 }

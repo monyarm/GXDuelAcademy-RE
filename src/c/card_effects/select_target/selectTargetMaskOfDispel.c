@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
@@ -21,7 +22,7 @@ s32 SelectTargetMaskOfDispel(struct CardEffectArgs *args) {
             } else if (PickFieldLocation(PICK_BOTH(PICK_FACE_UP_SPELL))) {
                 u32 location = DUEL_FIELD->select.picked_location;
                 if (CanTargetMaskOfDispel(args, location) && SelectEffectTarget(args, location)) return 1;
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

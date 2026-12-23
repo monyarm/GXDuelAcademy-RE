@@ -80,7 +80,7 @@ EffectCut4503:
     lsl	r3, r4, #23
     lsr	r3, r3, #24
     movs	r2, #0
-    bl	F_0801859C
+    bl	ReturnCardToDeck
     movs	r0, #128
     b	.L_skip_5
     .ltorg

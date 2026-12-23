@@ -6,18 +6,12 @@
 #include "structs/DuelField.h"
 #include "structs/EffectContext.h"
 
-#ifdef REGION_JP
-#define NINJA_TEXT 0x2F4A
-#else
-#define NINJA_TEXT 0x2E70
-#endif
-
 s32 SelectTargetNinjitsuArtOfTransformation(struct CardEffectArgs *args) {
     char text[256];
     switch (EffectContext.select_target_step) {
         case 0:
             args->target_count = 0;
-            ReplaceStringInTemplate2(text, str_select_5_s_7_to_offer, str_select_5_s_7_to_offer + NINJA_TEXT);
+            ReplaceStringInTemplate2(text, str_select_5_s_7_to_offer, str_card_with_ninja_in_its_name);
             AskQuestion(text);
             EffectContext.select_target_step++;
             break;

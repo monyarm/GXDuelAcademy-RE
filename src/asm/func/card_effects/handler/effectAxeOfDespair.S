@@ -188,7 +188,7 @@ EffectAxeOfDespair:
     lsl	r3, r3, #17
     lsr	r3, r3, #17
     movs	r2, #1
-    bl	F_0801859C
+    bl	ReturnCardToDeck
 .L_skip_13:
     movs	r0, #100
     b	.L_skip_2

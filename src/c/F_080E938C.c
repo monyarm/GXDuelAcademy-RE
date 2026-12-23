@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/ScreenWork.h"
 #include "structs/SysState.h"
 
@@ -14,11 +15,11 @@ s32 F_080E938C(void) {
     if (sys[0xA4] & 2) {
         ScreenWork_[1] = 0;
         r = 1;
-        PlaySfx(2);
+        PlaySfx(SOUND_CANCEL);
     } else if (sys[0xA4] & 8) {
         ScreenWork_[1] = 1;
         r = 1;
-        PlaySfx(1);
+        PlaySfx(SOUND_CONFIRM);
     }
     return r;
 }

@@ -11,7 +11,7 @@ s32 EffectMindWipe(struct CardEffectArgs *args) {
     if (count && !args->negated) {
         CleanupCardActions();
         for (i = 0; i < count; i++)
-            SendCardToGraveyard(Duelist[opponent].hand[i], CARD_DESTINATION_DECK, args->location);
+            SendCardToGraveyard(Duelist[opponent].hand[i], CARD_DESTINATION_DECK_TOP, args->location);
         ProcessCardActions();
         QueueAction(PLAYER_ACTION(opponent, ACTION_SHUFFLE_DECK));
         DrawCards(opponent, count);

@@ -17,7 +17,7 @@ struct Off0
     u8 mA;
 };
 s32 CallFunctionBxR0(void);
-s32 F_080734AC(s32);
+s32 HasMonsterThatCanAttack(s32);
 s32 F_08074A4C(void) {
     s32 v0;
     v0 = ai_group_handler_ptrs[((struct Off0 *)(&UnkRam_02019EF0))->m1];
@@ -34,7 +34,7 @@ s32 F_08074A4C(void) {
         }
         return 0;
     } else {
-        if ((F_080734AC(1) << 16) == 0) {
+        if ((HasMonsterThatCanAttack(1) << 16) == 0) {
             ((struct Off0 *)(&UnkRam_02019EF0))->m0 = ((struct Off0 *)(&UnkRam_02019EF0))->m0 + 2;
         }
         return 1;

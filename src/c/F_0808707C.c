@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/CardListScreen.h"
 
 s32 F_0808707C(void) {
@@ -14,21 +15,21 @@ s32 F_0808707C(void) {
         case 9:
             F_080B2508(1, 0, 0, 0);
             if ((1 & p0[6156]) != 0) {
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             } else {
-                PlaySfx(2);
+                PlaySfx(SOUND_CANCEL);
             }
             return 1;
         case 2:
             v1 = 22;
             F_080B2508(v1, 0, 0, 0);
-            PlaySfx(2);
+            PlaySfx(SOUND_CANCEL);
             return 1;
         case 4:
             F_080B2508(29, 0, 0, 0);
             v1 = 19;
             F_080B2508(v1, 0, 0, 0);
-            PlaySfx(2);
+            PlaySfx(SOUND_CANCEL);
             return 1;
         default:
             return 0;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"
@@ -28,10 +29,10 @@ s32 SelectTargetGranmargTheRockMonarch(struct CardEffectArgs *args) {
             if (PickFieldLocation(PICK_BOTH(PICK_FACE_DOWN_MONSTER | PICK_FACE_DOWN_SPELL_TRAP))) {
                 u32 location = DUEL_FIELD->select.picked_location;
                 if (CanTargetGranmargTheRockMonarch(args, location) && SelectEffectTarget(args, location)) {
-                    PlaySfx(1);
+                    PlaySfx(SOUND_CONFIRM);
                     return 1;
                 }
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

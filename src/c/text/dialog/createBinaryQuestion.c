@@ -10,12 +10,12 @@ void CreateBinaryQuestion(u32 a0, u32 a1, u32 a2) {
     if (a1 != 0) {
         StrCopy(&UnkRam_02027AD1, a1);
     } else {
-        StrCopy(&UnkRam_02027AD1, &str_yes);
+        StrCopy(&UnkRam_02027AD1, str_yes);
     }
     if (a2 != 0) {
         StrCopy(&UnkRam_02027CD1, a2);
     } else {
-        StrCopy(&UnkRam_02027CD1, &str_no);
+        StrCopy(&UnkRam_02027CD1, str_no);
     }
     PromptState.unk_801 = 1;
     return;

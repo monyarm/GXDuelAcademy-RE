@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
@@ -19,7 +20,7 @@ s32 SelectTargetCut5331(struct CardEffectArgs *args) {
                 if (CanTargetCut5331(args, location) && SelectEffectTarget(args, location)) {
                     return 1;
                 }
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

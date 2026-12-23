@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -53,7 +54,7 @@ s32 SelectTargetOpponentMonster(struct CardEffectArgs *args) {
                 EffectContext.select_target_step = 0;
             } else if (PickFieldLocation(PICK_OPPONENT(PICK_MONSTER))) {
                 if (SelectEffectTarget(args, DUEL_FIELD->select.picked_location)) return 1;
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

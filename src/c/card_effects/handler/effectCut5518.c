@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "game/duel.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/EffectContext.h"
@@ -9,7 +10,7 @@ s32 EffectCut5518(struct CardEffectArgs *args) {
         switch (EffectContext.handler_step) {
             case EFFECT_HANDLER_STEP_START:
                 if (PickFieldLocation(PICK_OPPONENT(PICK_FACE_DOWN_MONSTER | PICK_FACE_DOWN_SPELL_TRAP)))
-                    PlaySfx(3);
+                    PlaySfx(SOUND_ERROR);
                 return EFFECT_HANDLER_STEP_START;
             case 10:
                 if (F_08009EA0()) return 11;

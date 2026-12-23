@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
@@ -20,7 +21,7 @@ s32 SelectTargetARivalAppears(struct CardEffectArgs *args) {
                     SelectEffectTarget(args, location);
                     return 1;
                 }
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

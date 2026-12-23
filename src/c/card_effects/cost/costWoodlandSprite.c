@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "strings/system_string.h"
 #include "structs/CardEffectArgs.h"
 #include "structs/DuelField.h"
@@ -17,7 +18,7 @@ s32 CostWoodlandSprite(struct CardEffectArgs *args) {
                     MoveCardToGraveyard(args->player, location, args->location);
                     return 1;
                 }
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

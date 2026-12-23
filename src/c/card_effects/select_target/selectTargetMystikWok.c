@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -8,13 +9,6 @@
 #include "structs/EffectContext.h"
 #include "structs/PromptState.h"
 
-#ifdef REGION_JP
-#define TEXT_ATK 0xCD6
-#define TEXT_DEF 0xCDE
-#else
-#define TEXT_ATK 0xD92
-#define TEXT_DEF 0xD96
-#endif
 s32 SelectTargetMystikWok(struct CardEffectArgs *args) {
     switch (EffectContext.select_target_step) {
         case 0:
@@ -26,12 +20,11 @@ s32 SelectTargetMystikWok(struct CardEffectArgs *args) {
             if (PickFieldLocation(PICK_MONSTER)) {
                 u32 location = DUEL_FIELD->select.picked_location;
                 if ((u16)CanTributeCard(location, 3, args->location) && SelectEffectTarget(args, location)) {
-                    AskMultiple(str_will_you_target_atk_or_def, str_will_you_target_atk_or_def + TEXT_ATK,
-                                str_will_you_target_atk_or_def + TEXT_DEF, 0);
+                    AskMultiple(str_will_you_target_atk_or_def, str_atk, str_def, 0);
                     EffectContext.select_target_step++;
                     return 0;
                 }
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             return 0;
     }

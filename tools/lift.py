@@ -617,8 +617,22 @@ def compile_c(cfile: str, decls: list, obj: str, cc: str = None, opt: list = Non
         return pre.stderr + asm.stderr
     if re.search(r'\.section\s+\.rodata', asm.stdout):
         return 'emits .rodata (the objects have no separate section for it; it would land inline)'
-    p = subprocess.run(AS + ['-o', obj, '-'], input=asm.stdout, capture_output=True, text=True)
+    p = subprocess.run(AS + ['-o', obj, '-'], input=name_strings(asm.stdout), capture_output=True, text=True)
     return p.stderr if p.returncode else ''
+
+
+@functools.lru_cache(maxsize=None)
+def string_offsets() -> dict:
+    """{offset in system_strings: label}, US (the strings/system_string.h macros)."""
+    header = open(paths.generated(os.path.join('include', 'strings', 'system_string.h'))).read()
+    return {int(at, 16): name for name, at in re.findall(
+        r'^#define (\w+) \(system_strings \+ 0x(\w+)\)', header.split('#else')[-1], re.M)}
+
+
+def name_strings(asm: str) -> str:
+    """The system strings by the labels the targets use, not as offsets from their block."""
+    return re.sub(r'\bsystem_strings ?\+ ?(\w+)',
+                  lambda m: string_offsets().get(int(m[1], 0), m[0]), asm)
 
 
 # the call-through-register stubs: our names in the targets, libgcc's in agbcc output

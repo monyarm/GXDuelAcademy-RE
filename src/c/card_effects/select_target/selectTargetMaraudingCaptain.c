@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/Duelist.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
@@ -36,7 +37,7 @@ s32 SelectTargetMaraudingCaptain(struct CardEffectArgs *args, u32 target) {
             if (PickFieldLocation(PICK_HAND)) {
                 u32 location = DUEL_FIELD->select.picked_location;
                 if (F_0802B02C(args, location) && SelectEffectTarget(args, location)) return 1;
-                PlaySfx(3);
+                PlaySfx(SOUND_ERROR);
             }
             break;
     }

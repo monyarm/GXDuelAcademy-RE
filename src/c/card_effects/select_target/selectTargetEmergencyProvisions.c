@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "structs/TargetSelect.h"
 #include "game/duel.h"
 #include "strings/system_string.h"
@@ -16,7 +17,7 @@ s32 SelectTargetEmergencyProvisions(struct CardEffectArgs *args) {
         case 1:
             for (i = 5; i < 11; i++) {
                 if (CanTargetEmergencyProvisions(args, TargetSelect.field[args->player][i])) {
-                    AskQuestion(str_select_monster_on_the_field_to_send_to_t + 0x36);
+                    AskQuestion(str_select_spell_trap_card_to_send_to_the_gr);
                     EffectContext.select_target_step++;
                     return 0;
                 }
@@ -30,7 +31,7 @@ s32 SelectTargetEmergencyProvisions(struct CardEffectArgs *args) {
                     args->target_count++;
                     EffectContext.select_target_step++;
                 } else {
-                    PlaySfx(3);
+                    PlaySfx(SOUND_ERROR);
                 }
             }
             return 0;

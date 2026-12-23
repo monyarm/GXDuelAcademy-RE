@@ -1,4 +1,5 @@
 #include "global.h"
+#include "audio_ids.h"
 #include "card_ids.h"
 #include "game/card.h"
 #include "game/duel.h"
@@ -106,7 +107,7 @@ s32 CostTributeMonster(struct CardEffectArgs *args) {
                         break;
                 }
             }
-            PlaySfx(3);
+            PlaySfx(SOUND_ERROR);
             break;
         case 10:
             return 1;

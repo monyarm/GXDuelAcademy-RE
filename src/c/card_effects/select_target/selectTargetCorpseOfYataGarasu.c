@@ -6,13 +6,6 @@
 #include "structs/EffectContext.h"
 #include "structs/PromptState.h"
 
-#ifdef REGION_JP
-#define FIRST_TEXT  0xDF2
-#define SECOND_TEXT 0xE1C
-#else
-#define FIRST_TEXT  0xE60
-#define SECOND_TEXT 0xE7C
-#endif
 s32 SelectTargetCorpseOfYataGarasu(struct CardEffectArgs *args) {
     s32 has_spirit, i;
     switch (EffectContext.select_target_step) {
@@ -33,8 +26,8 @@ s32 SelectTargetCorpseOfYataGarasu(struct CardEffectArgs *args) {
                 AddEffectTarget(args, 1);
                 return 1;
             }
-            AskMultiple(str_select_effect_to_activate, str_select_effect_to_activate + FIRST_TEXT,
-                        str_select_effect_to_activate + SECOND_TEXT, 0);
+            AskMultiple(str_select_effect_to_activate, str_draw_1_card_from_your_deck,
+                        str_draw_2_cards_from_your_deck, 0);
             EffectContext.select_target_step++;
             return 0;
         case 1:

@@ -9,18 +9,12 @@
 #include "structs/EffectContext.h"
 
 // name: low confidence, shared by Archlord Zerato; Light of Judgment
-#ifdef REGION_JP
-#define ATTR_TEXT 0x3F90
-#else
-#define ATTR_TEXT 0x3E8E
-#endif
 s32 CostSanctuary(struct CardEffectArgs *args) {
     char text[128];
     s32 i;
     switch (EffectContext.cost_step) {
         case 0:
-            ReplaceStringInTemplate2(text, str_select_5_s_7_monster_in_your_hand_to_dis,
-                                     str_select_5_s_7_monster_in_your_hand_to_dis + ATTR_TEXT);
+            ReplaceStringInTemplate2(text, str_select_5_s_7_monster_in_your_hand_to_dis, attr_name_light);
             AskQuestion(text);
             EffectContext.cost_step++;
             break;

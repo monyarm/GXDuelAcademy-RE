@@ -15,7 +15,7 @@ void F_080D4CC8(u16 a0) {
     u8 *p0;
     v0 = 0;
     if (a0 >= PACK_COUNT) {
-        v1 = &str_all_packs;
+        v1 = str_all_packs;
     } else {
         v1 = F_080BDC30(a0);
         if (a0 != PACK_DOROTHYS_GIFT) v0 = 1;
@@ -27,9 +27,9 @@ void F_080D4CC8(u16 a0) {
     DrawText(10, 2, v2, v1);
     DrawText(10, 2, 1, v1);
     if (v0 != 0) {
-        v3 = GetTextWidth(&str_comp);
-        DrawText(204 - v3, 2, v2, &str_comp);
-        DrawText(204 - v3, 2, 1, &str_comp);
+        v3 = GetTextWidth(str_comp);
+        DrawText(204 - v3, 2, v2, str_comp);
+        DrawText(204 - v3, 2, 1, str_comp);
     }
     CopyTextToBg((u32)&VRAM + 32960, 0);
     v4 = (u16 *)((u32)&CardListScreen + 2048);

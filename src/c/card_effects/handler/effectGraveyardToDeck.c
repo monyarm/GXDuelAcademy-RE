@@ -10,7 +10,7 @@ s32 EffectGraveyardToDeck(struct CardEffectArgs *args) {
         CleanupCardActions();
         for (i = 0; i <= 1; i++) {
             if ((LOCATION_CARD(args->targets[i]).zone & 0x7F) == ZONE_GRAVEYARD)
-                SendCardToGraveyard(args->targets[i], CARD_DESTINATION_DECK, args->location);
+                SendCardToGraveyard(args->targets[i], CARD_DESTINATION_DECK_TOP, args->location);
         }
         ProcessCardActions();
         QueueAction(PLAYER_ACTION(args->player, ACTION_SHUFFLE_DECK));

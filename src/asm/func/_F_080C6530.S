@@ -46,7 +46,7 @@ F_080C6530:
     movs	r1, #44
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080C4898
+    bl	DrawCenteredText
 .ifdef REGION_JP
     movs	r0, #3
     neg	r0, r0
@@ -79,7 +79,7 @@ F_080C6530:
     movs	r1, #44
     movs	r2, #2
     add	r3, r4, #0
-    bl	F_080C4898
+    bl	DrawCenteredText
 .ifdef REGION_JP
     movs	r0, #3
     neg	r0, r0
