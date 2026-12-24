@@ -71,7 +71,7 @@ TimedDuelPackChoiceSm:
     lsl	r1, r1, #2
     add	r0, r0, r1
     ldr	r0, [r0, #0]
-    bl	CallFunctionBxR0
+    bl	_call_via_r0
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_return

@@ -295,7 +295,7 @@ F_080E7A70:
     bne	.L_skip_14
     b	.L_skip_15
 .L_skip_14:
-    bl	CallFunctionBxR0
+    bl	_call_via_r0
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_16

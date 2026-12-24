@@ -70,7 +70,7 @@ extern u32 MixerDmaDummy;
         vu32 *dma = &REG_DMA##n##SAD;                              \
                                                                    \
         dma[0] = (u32)(samples);                                   \
-        dma[1] = (u32) & MixerDmaDummy;                            \
+        dma[1] = (u32)(&MixerDmaDummy);                            \
         dma[2] = DMACNT_ENABLE | DMACNT_32 | DMACNT_DST_FIXED | 4; \
         dma[2];                                                    \
         REG_DMA##n##CNT_H = (DMACNT_32 | DMACNT_DST_FIXED) >> 16;  \

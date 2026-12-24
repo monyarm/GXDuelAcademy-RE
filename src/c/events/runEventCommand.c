@@ -1,7 +1,7 @@
 #include "global.h"
 
-extern s32 table_17D6FAC[];
+extern u16 (*const table_17D6FAC[])(const u16 *args);
 
-s32 RunEventCommand(u32 a0, u32 a1) {
-    return (u16)CallFunctionBxR2(a1, a1, table_17D6FAC[a0]);
+s32 RunEventCommand(u32 opcode, const u16 *args) {
+    return table_17D6FAC[opcode](args);
 }

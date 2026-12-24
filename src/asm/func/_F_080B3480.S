@@ -46,7 +46,7 @@ F_080B3480:
     add	r0, r0, r3
     ldr	r1, [r0, #0]
     mov	r0, sl
-    bl	CallFunctionBxR1
+    bl	_call_via_r1
     b	.L_skip_2
     .ltorg
 .L_skip:

@@ -397,7 +397,7 @@ F_080303D8:
 .L_skip_21:
     mov	r0, r8
     ldr	r1, [sp, #8]
-    bl	CallFunctionBxR7
+    bl	_call_via_r7
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_22
@@ -424,7 +424,7 @@ F_080303D8:
     cmp	r1, #255
     beq	.L_skip_24
     mov	r0, r8
-    bl	CallFunctionBxR9
+    bl	_call_via_r9
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_loop
@@ -451,7 +451,7 @@ F_080303D8:
     cmp	r1, #255
     beq	.L_skip_26
     mov	r0, r8
-    bl	CallFunctionBxR9
+    bl	_call_via_r9
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_loop
@@ -485,7 +485,7 @@ F_080303D8:
     cmp	r1, #255
     beq	.L_skip_28
     mov	r0, r8
-    bl	CallFunctionBxR9
+    bl	_call_via_r9
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_loop

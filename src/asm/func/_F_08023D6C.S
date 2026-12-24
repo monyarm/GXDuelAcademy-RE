@@ -980,7 +980,7 @@ F_08023D6C:
     add	r2, r6, r4
     add	r1, r1, r2
     ldr	r2, [r3, #0]
-    bl	CallFunctionBxR2
+    bl	_call_via_r2
     sub	r5, #14
     add	r1, r6, r5
     b	.L_skip_43
@@ -995,7 +995,7 @@ F_08023D6C:
     add	r0, r8
     ldr	r2, [r2, #0]
     movs	r1, #0
-    bl	CallFunctionBxR2
+    bl	_call_via_r2
     ldr	r2, =0x000007C6
     add	r1, r6, r2
 .L_skip_43:

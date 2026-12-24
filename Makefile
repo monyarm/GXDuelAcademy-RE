@@ -5,6 +5,7 @@ AS := arm-none-eabi-as
 CC := arm-none-eabi-gcc  # For preprocessing
 LD := arm-none-eabi-ld
 OBJCOPY := arm-none-eabi-objcopy
+AR := arm-none-eabi-ar
 NM := arm-none-eabi-nm
 FORMAT_CARDS := tools/format_cards.py
 FORMAT_SHOP  := tools/format_shop.py
@@ -1163,6 +1164,13 @@ $(STAMP_DIR)/rom_prereqs.stamp: $(ROM_PREREQS) $(CONST_SYMBOLS_S) $(C_S_FILES)
 
 tmp/obj/%.o: | $(STAMP_DIR)/rom_prereqs.stamp
 	$(call ASSEMBLE_OBJECT,$(if $(filter c/%,$*),$*.s,$(firstword $(wildcard $(GENERATED_ASM_DIR)/$*.S $(PREPROCESSED_ASM_DIR)/$*.S))))
+
+# The game was linked with the libraries that come with agbcc: tmp/obj/lib/<archive>/<member>.o is
+# that member of tools/agbcc/lib/<archive>.a, its code in the section of the other objects.
+tmp/obj/lib/%.o: tools/agbcc/lib/$$(*D).a
+	@mkdir -p $(@D)
+	$(AR) p $< $(*F).o > $@
+	$(OBJCOPY) --rename-section .text=.rom $@
 
 $(ROM_OBJS:.o=.d): ;
 -include $(ROM_OBJS:.o=.d)

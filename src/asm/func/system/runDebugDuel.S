@@ -122,7 +122,7 @@ RunDebugDuel:
     ldr	r0, [r0, #0]
     cmp	r0, #0
     beq	.L_skip_13
-    bl	CallFunctionBxR0
+    bl	_call_via_r0
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_skip_7

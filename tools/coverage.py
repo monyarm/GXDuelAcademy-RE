@@ -244,8 +244,8 @@ def template_func_names(srcs: list) -> dict:
 def code_stats(objects, elf=ELF):
     """Functions (and bytes) built from C (src/c, objects c/*) vs still
     assembly (func/*.S), in linker-script order.  Assembly files marked `@ stays asm:`
-    (libgcc, BIOS wrappers) and ARM-mode files are counted apart: they are not
-    C-shaped.  Sizes come from the start addresses in tmp/rebuilt.elf (None
+    (BIOS wrappers), agbcc's libraries (lib/*) and ARM-mode files are counted apart:
+    they are not C-shaped.  Sizes come from the start addresses in tmp/rebuilt.elf (None
     when it is missing)."""
     if not os.path.exists(elf):
         return None
@@ -279,6 +279,11 @@ def code_stats(objects, elf=ELF):
             kind = ('arm' if '.arm' in body and re.search(r'^\s*\.arm\b', body, re.M)
                     else 'lib' if '@ stays asm:' in body else 'asm')
             found.append((kind, lab.group(1) if lab else None))
+        elif inc.startswith('lib/'):   # members of agbcc's libraries
+            obj = os.path.join(paths.ROOT, 'tmp', 'obj', inc[:-2] + '.o')
+            nm = subprocess.run(['arm-none-eabi-nm', '-g', '--defined-only', obj],
+                                capture_output=True, text=True, check=True)
+            found += [('lib', line.split()[2]) for line in nm.stdout.splitlines()]
     names = template_func_names(templates)
     entries = []   # (address, kind, name)
     missing = []   # sources whose function the ELF does not have: it predates a rename or a new file

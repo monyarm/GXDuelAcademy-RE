@@ -656,11 +656,6 @@ def name_strings(asm: str) -> str:
                   lambda m: string_offsets().get(int(m[1], 0), m[0]), asm)
 
 
-# the call-through-register stubs: our names in the targets, libgcc's in agbcc output
-CALL_VIA = re.compile(r'^CallFunctionBx(R\d+|Lr|Sp)$')
-HIGH = {'R10': 'sl', 'R11': 'fp', 'R12': 'ip'}
-
-
 def disasm(obj: str) -> list:
     """Instruction lines (mnemonic + operands, relocations folded in), function body only."""
     out = []
@@ -669,7 +664,7 @@ def disasm(obj: str) -> list:
         if m:
             out.append(re.sub(r'\s*<[^>]*>|\s*@.*$', '', m[1]).replace('\t', ' ').strip())
         elif re.match(r'^\s+[0-9a-f]+: R_ARM', l) and out:
-            out[-1] += '  ; ' + CALL_VIA.sub(lambda m: '_call_via_' + HIGH.get(m[1], m[1].lower()), l.split()[-1])
+            out[-1] += '  ; ' + l.split()[-1]
     while out and out[-1] in ('nop', 'movs r0, r0', '.short 0x0000', 'lsls r0, r0, #0'):
         out.pop()
     return out

@@ -259,7 +259,7 @@ F_080595CC:
     add	r0, r4, r2
     ldr	r2, [r1, #0]
     movs	r1, #0
-    bl	CallFunctionBxR2
+    bl	_call_via_r2
     lsl	r0, r0, #16
     cmp	r0, #0
     beq	.L_loop
@@ -436,7 +436,7 @@ F_080595CC:
     add	r0, r4, r2
     ldr	r2, [r1, #0]
     movs	r1, #0
-    bl	CallFunctionBxR2
+    bl	_call_via_r2
     lsl	r0, r0, #16
     cmp	r0, #0
     bne	.L_skip_29
