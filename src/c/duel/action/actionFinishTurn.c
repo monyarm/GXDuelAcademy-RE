@@ -46,10 +46,10 @@ void ActionFinishTurn(void) {
             if (location != LOCATION_NONE) {
                 ClearCardFlagAt(location, CARD_FLAG_UNK_5);
                 ClearCardFlagAt(location, CARD_FLAG_UNK_6);
-                ClearCardFlagAt(location, CARD_FLAG_UNK_25);
-                if (TestCardFlagAt(location, CARD_FLAG_UNK_24)) {
-                    ClearCardFlagAt(location, CARD_FLAG_UNK_24);
-                    SetCardFlagAt(location, CARD_FLAG_UNK_25);
+                ClearCardFlagAt(location, CARD_FLAG_NO_ATTACK_THIS_TURN);
+                if (TestCardFlagAt(location, CARD_FLAG_NO_ATTACK_UNTIL_NEXT_TURN_ENDS)) {
+                    ClearCardFlagAt(location, CARD_FLAG_NO_ATTACK_UNTIL_NEXT_TURN_ENDS);
+                    SetCardFlagAt(location, CARD_FLAG_NO_ATTACK_THIS_TURN);
                 }
                 if (LOCATION_U8_CARD(location).unk_10_2) LOCATION_U8_CARD(location).unk_10_2--;
                 EndLinksOfTurn(location);

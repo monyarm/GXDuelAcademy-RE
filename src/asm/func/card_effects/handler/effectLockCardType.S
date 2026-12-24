@@ -549,7 +549,7 @@ EffectLockCardType:
     add	r0, r6, #0
     movs	r1, #1
     mov	r2, sp
-    bl	F_0802F73C
+    bl	ChangeNegatedCardEffect
 .L_skip_10:
     movs	r3, #1
     add	r9, r3

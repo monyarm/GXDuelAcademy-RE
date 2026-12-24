@@ -76,7 +76,7 @@ struct CardChain
 
 /* what TriggerCardEffectEventAtLocation takes; `which` is the card's sub_event */
 #define EFFECT_TRIGGER(player, event, which, location) \
-    ((player) << 31 | (event) << 25 | (which) << 21 | (location))
+    (((player) & 1) << 31 | ((event) & 63) << 25 | ((which) & 15) << 21 | ((location) & 0xFF))
 
 /* the player bit as the code tests it, through byte 0 */
 #define CARD_EFFECT_ARGS_PLAYER(args) (((u8 *)(args))[0] & 1)

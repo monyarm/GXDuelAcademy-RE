@@ -848,7 +848,7 @@ F_0802F9C4:
     add	r0, r4, #0
     add	r1, r5, #0
     ldr	r2, [sp, #108]
-    bl	F_0802F73C
+    bl	ChangeNegatedCardEffect
     movs	r3, #1
     add	sl, r3
     ldr	r6, [sp, #88]
