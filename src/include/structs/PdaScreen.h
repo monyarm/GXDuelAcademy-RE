@@ -3,24 +3,26 @@
 
 struct PdaScreen
 {
-    u32 unk_0_0:10;
-    u8 unk_0_10:1;
+    u8 on_ds:1; /* no Link page then */
+    u8 text_box_shown:1;
+    u16 entry:8 __attribute__((packed)); /* chosen in the menu */
+    u8 link_entry:1;
     u8 unk_0_11:1;
-    u8 unk_0_12:1;
-    u8 unk_0_13:2;
-    u16 unk_0_15:6 __attribute__((packed));
+    u8 link_entry_running:1;
+    u8 slide:2; /* enum PdaSlide */
+    u16 slide_distance:6 __attribute__((packed));
     u32 unk_0_21:11;
-    u16 unk_4;
-    u16 unk_6;
-    u16 unk_8;
-    u16 unk_A;
-    u16 unk_C;
-    u16 unk_E;
-    u8 unk_10_0:4;
-    u8 unk_10_4:4;
+    u16 slide_frames; /* since the last step */
+    u16 wins;
+    u16 losses;
+    u16 draws;
+    u16 cards_collected;     /* in 0.1% */
+    u16 timed_duels_cleared; /* in 0.1% */
+    u8 page_step:4;
+    u8 link_duel_step:4;
     u8 unk_11[1];
-    u16 unk_12;
-    u32 unk_14;
+    u16 substep;
+    void (*page)(void); /* the open page, NULL in the menu */
     u8 unk_18[8];
     u8 unk_20_0:2;
     u8 unk_20_2:6;

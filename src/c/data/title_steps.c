@@ -2,7 +2,7 @@
 #include "game/steps.h"
 
 u16 SetUpDebugMenu(void);
-u16 F_080E77D8(void);
+u16 LoadDebugMenu(void);
 u16 F_080E7A70(void);
 u16 F_080E81D0(void);
 u16 F_080E8334(void);
@@ -24,7 +24,7 @@ u16 F_080E94AC(void);
 
 /* RunDebugDuelMenu */
 const StepFunc debug_duel_steps[] = {
-    SetUpDebugMenu, F_080E77D8, F_080E7A70, F_080E81D0, F_080E8334, NULL,
+    SetUpDebugMenu, LoadDebugMenu, F_080E7A70, F_080E81D0, F_080E8334, NULL,
 };
 
 /* RunTitleScreen */

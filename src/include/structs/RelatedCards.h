@@ -13,7 +13,7 @@ enum RelatedCardsKind
     RELATED_CARDS_REQUIREMENT = 3,    /* needed to summon or use the card (Toon World) */
     RELATED_CARDS_REFERENCE = 4,      /* named by its text, or the same set (Exodia) */
     RELATED_CARDS_PARTNER = 5,        /* works with the card; OpenRelatedCards checks nothing */
-    RELATED_CARDS_ANY_OF = 6,         /* one of these is enough: F_080B5DF8 lists the available ones */
+    RELATED_CARDS_ANY_OF = 6, /* one of these is enough: FindRelatedCardsInList lists the available ones */
 };
 
 /* A record of the related_cards_* tables, the list behind the card list's "Related Cards" option:

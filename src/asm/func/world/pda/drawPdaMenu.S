@@ -1,6 +1,6 @@
-.file "_F_080C4E78.S"
+.file "drawPdaMenu.S"
 .thumb
-F_080C4E78:
+DrawPdaMenu:
     push	{r4, r5, r6, r7, lr}
     mov	r7, r9
     mov	r6, r8
@@ -18,7 +18,7 @@ F_080C4E78:
     cmp	r0, #32
     beq	.L_skip_2
     movs	r0, #15
-    bl	F_080C6BD8
+    bl	SlidePda
     lsl	r0, r0, #16
     lsr	r0, r0, #16
     mov	r9, r0
@@ -32,7 +32,7 @@ F_080C4E78:
     movs	r0, #1
     mov	r9, r0
     ldr	r0, [r4, #0]
-    ldr	r1, =~PdaScreen_unk_0_15_MASK
+    ldr	r1, =~PdaScreen_slide_distance_MASK
     and	r0, r1
     str	r0, [r4, #0]
 .L_skip_3:

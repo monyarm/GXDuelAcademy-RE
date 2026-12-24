@@ -16,7 +16,7 @@ F_080C2BD0:
     cmp	r0, #32
     beq	.L_skip_2
     movs	r0, #20
-    bl	F_080C6BD8
+    bl	SlidePda
     lsl	r0, r0, #16
     lsr	r6, r0, #16
     ldr	r0, [r4, #0]
@@ -28,7 +28,7 @@ F_080C2BD0:
 .L_skip_2:
     movs	r6, #1
     ldr	r0, [r4, #0]
-    ldr	r1, =~PdaScreen_unk_0_15_MASK
+    ldr	r1, =~PdaScreen_slide_distance_MASK
     and	r0, r1
     str	r0, [r4, #0]
 .L_skip_3:

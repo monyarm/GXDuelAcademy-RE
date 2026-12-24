@@ -5,49 +5,49 @@
    "space": 2
   },
   {
-   "label": "str_item_8",
+   "label": "str_debug_menu_title",
    "text": "デュエル☆テスト"
   },
   {
    "space": 2
   },
   {
-   "label": "str_item_7",
+   "label": "str_debug_link_duel",
    "text": "通信対戦"
   },
   {
    "space": 2
   },
   {
-   "label": "str_item_6",
+   "label": "str_debug_cpu_duel",
    "text": "ＣＰＵ対戦　　："
   },
   {
    "space": 2
   },
   {
-   "label": "str_item_5",
+   "label": "str_debug_duel_puzzle",
    "text": "詰めデュエル　："
   },
   {
    "space": 2
   },
   {
-   "label": "str_item_4",
+   "label": "str_debug_tutorial",
    "text": "チュートリアル："
   },
   {
    "space": 2
   },
   {
-   "label": "str_item_3",
+   "label": "str_debug_practical_exam",
    "text": "実技試験　　　："
   },
   {
    "space": 2
   },
   {
-   "label": "str_duel",
+   "label": "str_debug_event_duel",
    "text": "イベントDUEL　："
   },
   {
@@ -68,7 +68,7 @@
    "space": 2
   },
   {
-   "label": "str_item_2",
+   "label": "str_debug_story_duel",
    "text": "イベントデュエル"
   }
  ]

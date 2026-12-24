@@ -82,9 +82,9 @@ struct CardListScreen
     u8 unk_18F1[3];
     struct RelatedCards *related;
     u8 related_index:4;
-    u8 unk_18F8_4:4;
-    u8 unk_18F9;
-    u8 unk_18FA[7];
+    u8 related_count:4;    /* those of them with cards in the list */
+    u8 related_indices[5]; /* and which they are */
+    u8 unk_18FE[3];
     u8 unk_1901;
     u8 unk_1902;
     u8 unk_1903_0:2;

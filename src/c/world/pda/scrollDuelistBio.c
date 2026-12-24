@@ -15,11 +15,11 @@ void F_080C22B8(u16);
 u32 ScrollDuelistBio(void) {
     u16 row, frame;
 
-    PdaScreen.unk_12++;
-    if (SysState.keys_held & KEY_A) PdaScreen.unk_12++;
-    row = PdaScreen.unk_12 / 48u;
+    PdaScreen.substep++;
+    if (SysState.keys_held & KEY_A) PdaScreen.substep++;
+    row = PdaScreen.substep / 48u;
     if (row >= PdaRecordScreen.text_height >> 1 || SysState.keys_pressed & KEY_R) {
-        PdaScreen.unk_12 = 0;
+        PdaScreen.substep = 0;
         REG_DISPCNT &= ~DISPCNT_WIN0 & 0xFFFF;
         F_08001438(0, 4, 1);
         DrawBioProgress(1, 1);
@@ -31,9 +31,9 @@ u32 ScrollDuelistBio(void) {
         F_080C21EC();
         F_080C21EC();
     }
-    DrawBioProgress(PdaScreen.unk_12 / 6u, (PdaRecordScreen.text_height >> 1) * 8);
+    DrawBioProgress(PdaScreen.substep / 6u, (PdaRecordScreen.text_height >> 1) * 8);
     if (row > 6) row = 6;
-    F_080C2160(PdaScreen.unk_12 / 6u & 7, row);
+    F_080C2160(PdaScreen.substep / 6u & 7, row);
     F_080C20DC(row);
     UpdateLayers();
     frame = SysState.vblank_count & 255;

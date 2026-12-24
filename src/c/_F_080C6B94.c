@@ -6,9 +6,9 @@ struct SysStateOverlay
     u8 pad[0x148];
     u16 value_148;
 };
-void F_080C6A18(void);
+void DrawPdaDuelRecord(void);
 s32 F_080C6B94(void) {
-    F_080C6A18();
+    DrawPdaDuelRecord();
     if ((((struct SysStateOverlay *)&SysState)->value_148 & 3) != 0) {
         PlaySfx(SOUND_CANCEL);
         return 1;

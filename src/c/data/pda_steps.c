@@ -1,11 +1,11 @@
 #include "global.h"
 #include "game/steps.h"
 
-u16 F_080C5108(void);
+u16 InitPda(void);
 u16 F_080C51C4(void);
-u16 F_080C51E8(void);
+u16 RunPdaFrame(void);
 u16 F_080C520C(void);
-u16 F_080C5478(void);
+u16 RunPdaDuelRecordPage(void);
 u16 RunPdaTrunkPage(void);
 u16 F_080C564C(void);
 u16 F_080C56EC(void);
@@ -43,17 +43,17 @@ const u16 pda_cursor_colors[] = {
 
 /* RunPda */
 const StepFunc pda_steps[] = {
-    F_080C5108, F_080C51C4, F_080C51E8, F_080C520C, NULL,
+    InitPda, F_080C51C4, RunPdaFrame, F_080C520C, NULL,
 };
 
 /* RunPdaPage */
 const StepFunc pda_pages[] = {
-    F_080C5478,     RunPdaTrunkPage,  F_080C564C,     F_080C56EC, F_080C57E4,
-    RunPdaMailPage, RunPdaRecordPage, RunPdaLinkPage, NULL,
+    RunPdaDuelRecordPage, RunPdaTrunkPage,  F_080C564C,     F_080C56EC, F_080C57E4,
+    RunPdaMailPage,       RunPdaRecordPage, RunPdaLinkPage, NULL,
 };
 
-/* frames F_080C6BD8 waits, by text speed */
-const u16 D_097F3520[] = {2, 1, 0, 0};
+/* frames SlidePda waits, by text speed */
+const u16 pda_slide_delays[] = {2, 1, 0, 0};
 
 /* RunCardTrade */
 const StepFunc card_trade_steps[] = {

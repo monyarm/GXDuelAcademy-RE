@@ -7,7 +7,7 @@
   "slot_blink": {"run": "slot_blink", "dir": "ui/deck", "tiles": "0x153500C", "size": "0x40", "width": 2, "palettes": "0x153504C", "names": ["0", "1", "2", "3"]},   // BG, palette cycled (_F_080D474C, _F_080D4788)
   "yellow_grid": {"run": "yellow_grid", "dir": "ui/bg_tiles", "tiles": "0x1528EE8", "size": "0xC0", "width": 6, "view_palettes": "0x15289D8"},   // _F_080D6EDC, drawn with scene_text_background's palette
   "grass": {"run": "grass", "dir": "ui/bg_tiles", "tiles": "0x14F59D8", "size": "0x80", "width": 2, "palettes": "0x14F5A58"},   // _F_080C23E4 (it copies 0x100, reading past the palette)
-  // PDA duel-point digits (_F_080C46A4: BG tiles, normal palette in bank 12;
+  // PDA duel-point digits (LoadPdaIcons: BG tiles, normal palette in bank 12;
   // _F_080C6CF0 puts the dorm's palette in bank 14)
   "dp_digits": {"run": "dp_digits", "dir": "ui/pda", "tiles": "0x14F3524", "size": "0x380", "width": 14,
     "palettes": ["0x14F38A4", "0x14F34C4", "0x14F34E4", "0x14F3504"], "names": ["normal", "slifer", "ra", "obelisk"]},
@@ -204,11 +204,11 @@
   "hand_cursor": {"run": "card_type_frames", "dir": "ui", "tiles": "0x145D3B8", "size": "0x400", "width": 4, "palettes_from": "number_glyphs/normal"},
   "hex_tiles": {"run": "dp_digits", "dir": "ui/pda", "tiles": "0x14F38C4", "size": "0x400", "width": 8, "palettes": "0x14F3CC4"},
   "menu_icons": {"run": "dp_digits", "dir": "ui/pda", "tiles": "0x14F3CE4", "size": "0x900", "width": 12, "palettes": "0x14F45E4", "names": ["0", "1", "2", "3"]},
-  "icon_2": {"run": "icon_2", "dir": "ui/pda", "tiles": "0x14F47E4", "size": "0x200", "width": 4, "palettes": "0x14F49E4"},
-  "vs_icons": {"run": "icon_2", "dir": "ui/pda", "tiles": "0x14F4A04", "size": "0x240", "width": 6, "palettes": "0x14F4C44"},
-  "hexagon": {"run": "icon_2", "dir": "ui/pda", "tiles": "0x14F4C64", "size": "0x200", "width": 4, "palettes": "0x14F4E64"},
-  "record_labels": {"run": "icon_2", "dir": "ui/pda", "tiles": "0x14F4E84", "size": "0x240", "width": 9, "palettes": "0x14F50C4"},
-  "record_digits": {"run": "icon_2", "dir": "ui/pda", "tiles": "0x14F50E4", "size": "0x2c0", "width": 11, "palettes": "0x14F53A4"},
+  "link_disabled_icon": {"run": "pda_icons", "dir": "ui/pda", "tiles": "0x14F47E4", "size": "0x200", "width": 4, "palettes": "0x14F49E4"},
+  "vs_icons": {"run": "pda_icons", "dir": "ui/pda", "tiles": "0x14F4A04", "size": "0x240", "width": 6, "palettes": "0x14F4C44"},
+  "hexagon": {"run": "pda_icons", "dir": "ui/pda", "tiles": "0x14F4C64", "size": "0x200", "width": 4, "palettes": "0x14F4E64"},
+  "record_labels": {"run": "pda_icons", "dir": "ui/pda", "tiles": "0x14F4E84", "size": "0x240", "width": 9, "palettes": "0x14F50C4"},
+  "record_digits": {"run": "pda_icons", "dir": "ui/pda", "tiles": "0x14F50E4", "size": "0x2c0", "width": 11, "palettes": "0x14F53A4"},
   "progress_bar": {"run": "progress_bar", "dir": "ui/pda", "tiles": "0x1504378", "size": "0x100", "width": 8, "palettes": "0x1504478"},
   "mail_icon": {"run": "progress_bar", "dir": "ui/pda", "tiles": "0x1504498", "size": "0x100", "width": 4, "palettes": "0x1504598"},
   "schedule_panels": {"run": "schedule_panels", "dir": "ui/pda", "tiles": "0x1507FB8", "size": "0x2100", "width": 22, "palettes": "0x150A0B8"},

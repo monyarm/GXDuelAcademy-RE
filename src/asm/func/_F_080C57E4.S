@@ -30,7 +30,7 @@ F_080C57E4:
     .word .L_case_8
     .word .L_case_6
 .L_case:
-    bl	F_080C4E78
+    bl	DrawPdaMenu
     cmp	r0, #0
     bne	.L_skip_2
     b	.L_case_8

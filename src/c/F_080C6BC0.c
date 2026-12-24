@@ -3,6 +3,6 @@
 
 s32 F_080C6BC0(void) {
     F_080C4BDC();
-    PdaScreen.unk_12 = 0;
+    PdaScreen.substep = 0;
     return 1;
 }

@@ -4,7 +4,7 @@
 #include "structs/CardListScreen.h"
 #include "game/gfx.h"
 
-u16 F_08089024(void);
+u16 CheckChosenMaterials(void);
 u16 F_0808919C(void);
 
 /* confirms the choice in a list opened during a duel: hands over the entries that are marked; 0 when it is not enough */
@@ -15,7 +15,7 @@ s32 ConfirmListChoice(void) {
 
     switch (CardListParams.unk_8_0) {
         case 5:
-            if (!F_08089024()) {
+            if (!CheckChosenMaterials()) {
                 CardListScreen.unk_1818_1 = 0;
                 return 0;
             }

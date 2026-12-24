@@ -10,12 +10,7 @@ struct MapScreen
     s16 drawn_x; /* the map is drawn for this place, in pixels */
     s16 drawn_y;
     u32 unk_C;
-    u16 unk_10_0:1;
-    u16 unk_10_1:15;
-    u16 unk_12;
-    u16 unk_14_0:1;
-    u16 unk_14_1:15;
-    u8 unk_16[0xA];
+    u16 pins[8]; /* bit 0: the area can be entered */
     u16 unk_20;
     u16 unk_22;
     u16 unk_24;

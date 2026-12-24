@@ -67,7 +67,7 @@ F_080EBB70:
     strh	r0, [r4, #40]
     strh	r1, [r4, #42]
     strh	r1, [r4, #44]
-    bl	F_080EB698
+    bl	FindNextMapAreas
 .L_skip:
     ldr	r6, =MapCursor
     ldr	r2, =MapScreen

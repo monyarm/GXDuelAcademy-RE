@@ -6,11 +6,11 @@
 #include "structs/SysState.h"
 
 s32 FadeOut(s32 speed);
-s32 F_080C4E78(void);
+s32 DrawPdaMenu(void);
 extern const StepFunc pda_steps[];
 
 s32 F_080C520C(void) {
-    if (F_080C4E78() && FadeOut(SAVE_ANIMATION_SPEED + 1)) return 1;
+    if (DrawPdaMenu() && FadeOut(SAVE_ANIMATION_SPEED + 1)) return 1;
     return 0;
 }
 

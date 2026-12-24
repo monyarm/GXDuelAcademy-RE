@@ -1,12 +1,7 @@
 #include "global.h"
 #include "game/text.h"
+#include "structs/DebugMenu.h"
 
-struct DebugMenu
-{
-    u16 unk_0;
-    u16 duelist;
-};
-extern struct DebugMenu DebugMenu;
 extern const char *const debug_duelists_table[];
 
 void F_080E75E0(void) {

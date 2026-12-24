@@ -43,7 +43,7 @@ RunPdaPage:
     orr	r0, r1
     strb	r0, [r6, #1]
     ldr	r0, [r6, #0]
-    ldr	r1, =~PdaScreen_unk_0_15_MASK
+    ldr	r1, =~PdaScreen_slide_distance_MASK
     and	r0, r1
     str	r0, [r6, #0]
     movs	r0, #0
@@ -77,7 +77,7 @@ RunPdaPage:
     strb	r0, [r4, #0]
 .L_skip_6:
     bl	F_080C50C8
-    bl	F_080C4E78
+    bl	DrawPdaMenu
     cmp	r0, #0
     bne	.L_skip_7
     b	.L_skip_5
@@ -373,7 +373,7 @@ RunPdaPage:
     orr	r0, r1
     strb	r0, [r2, #1]
     ldr	r0, [r2, #0]
-    ldr	r1, =~PdaScreen_unk_0_15_MASK
+    ldr	r1, =~PdaScreen_slide_distance_MASK
     and	r0, r1
     str	r0, [r2, #0]
     movs	r0, #0
@@ -418,7 +418,7 @@ RunPdaPage:
     orr	r0, r1
     strb	r0, [r2, #1]
     ldr	r0, [r2, #0]
-    ldr	r1, =~PdaScreen_unk_0_15_MASK
+    ldr	r1, =~PdaScreen_slide_distance_MASK
     and	r0, r1
     str	r0, [r2, #0]
     strh	r3, [r2, #4]

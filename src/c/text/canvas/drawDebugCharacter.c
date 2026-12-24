@@ -2,7 +2,7 @@
 
 extern const u16 debug_font[][4];
 
-void F_080DFD34(u8 c, s32 x, s32 y, u8 color) {
+void DrawDebugCharacter(u8 c, s32 x, s32 y, u8 color) {
     const u16 *glyph = debug_font[c];
     s32 i;
     for (i = 4; i != 0; i--) {

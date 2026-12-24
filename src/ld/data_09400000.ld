@@ -28,7 +28,7 @@ tmp/obj/c/ui/pda/ui_2.o(.rom)   /* @ 0x14F02B8 */
 tmp/obj/c/ui/pda/ui_3.o(.rom)   /* @ 0x14F1E5C */
 INCLUDE tmp/generated/ld/ui_gfx/dp_digits.ld
 tmp/obj/c/data/rom/palettes_unused_14F4664.o(.rom)
-INCLUDE tmp/generated/ld/ui_gfx/icon_2.ld
+INCLUDE tmp/generated/ld/ui_gfx/pda_icons.ld
 tmp/obj/c/ui/pda/call_dialog_element.o(.rom)   /* @ 0x14F53C4 */
 INCLUDE tmp/generated/ld/ui_gfx/grass.ld
 INCLUDE tmp/generated/ld/tile_images/ui_pda_duelist_icons.ld

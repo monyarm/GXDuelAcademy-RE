@@ -16,7 +16,7 @@ u16 LeaveMapForEnding(void) {
     switch (SysState.step_2) {
         case 0:
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) != 1) break;
-            SysState.unk_220 = MapCursor.unk_28;
+            SysState.unk_220 = MapCursor.area;
             BgResetOffsets();
             SysState.step_2++;
             break;

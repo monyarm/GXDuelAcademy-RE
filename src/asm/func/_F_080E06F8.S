@@ -141,7 +141,7 @@ F_080E06F8:
     add	r1, r6, #0
     mov	r2, r8
     ldr	r3, [sp, #0]
-    bl	F_080DFD34
+    bl	DrawDebugCharacter
     ldr	r3, =TextState
     ldrh	r2, [r3, #12]
     lsr	r0, r2, #6

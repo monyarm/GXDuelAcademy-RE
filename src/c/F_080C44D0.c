@@ -1,5 +1,5 @@
 #include "global.h"
-void F_080C46A4(void);
+void LoadPdaIcons(void);
 void ShowPdaScreen(void);
 void F_080C4BDC(void);
 
@@ -12,7 +12,7 @@ s32 F_080C44D0(u16 *step) {
             FastClearMemory((u8 *)&VRAM + 0x1000, 2048);
             REG_BLDCNT = 0;
             REG_BLDALPHA = 0;
-            F_080C46A4();
+            LoadPdaIcons();
             (*step)++;
             break;
         case 1:

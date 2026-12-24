@@ -9,6 +9,7 @@ void DrawGlyphRow(u16 bits, s32 x, s32 y, s32 color) {
     s32 tile_x = x >> 3;
     s32 tile_y = y >> 3;
     s32 i;
+    u8 *pixel;
     u16 bit = 0x8000;
 
     if (TextState.pixels_4bpp) {

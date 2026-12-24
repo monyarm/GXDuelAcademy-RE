@@ -281,7 +281,7 @@ F_080EB7C4:
     ldrh	r2, [r4, #44]
     orr	r0, r2
     strh	r0, [r4, #44]
-    bl	F_080EB698
+    bl	FindNextMapAreas
     ldr	r2, =MapScreen
     ldr	r0, [r4, #4]
     ldr	r1, [r2, #0]
@@ -408,7 +408,7 @@ F_080EB7C4:
     mov	r3, ip
     strh	r0, [r3, #28]
     strh	r0, [r3, #30]
-    bl	F_080EB698
+    bl	FindNextMapAreas
     pop	{r3, r4, r5}
     mov	r8, r3
     mov	r9, r4

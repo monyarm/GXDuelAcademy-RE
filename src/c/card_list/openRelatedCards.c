@@ -3,7 +3,7 @@
 #include "structs/RelatedCards.h"
 
 struct RelatedCards *F_080B5C7C(u16 card);
-u16 F_080B5DF8(struct RelatedCards *related, u16 player, u16 copy, u16 card);
+u16 FindRelatedCardsInList(struct RelatedCards *related, u16 player, u16 copy, u16 card);
 u16 F_080B5CEC(struct RelatedCards *related, u16 player, u16 copy, u16 card);
 
 /* prepares the "Related Cards" of a card; 0 if none of them can be shown */
@@ -18,7 +18,7 @@ u32 OpenRelatedCards(u16 player, u16 copy, u16 card) {
             case RELATED_CARDS_PARTNER:
                 break;
             case RELATED_CARDS_ANY_OF:
-                if (!F_080B5DF8(related, player, copy, card)) return 0;
+                if (!FindRelatedCardsInList(related, player, copy, card)) return 0;
                 break;
             default:
                 if (!F_080B5CEC(related, player, copy, card)) return 0;

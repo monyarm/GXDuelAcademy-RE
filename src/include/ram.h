@@ -32,6 +32,7 @@
 #include "structs/CardEffect.h"
 #include "structs/CardStatText.h"
 #include "structs/DeckPool.h"
+#include "structs/DebugMenu.h"
 #include "structs/DeckScreenRecord.h"
 #include "structs/FieldGridCell.h"
 #include "structs/FusionRecord.h"

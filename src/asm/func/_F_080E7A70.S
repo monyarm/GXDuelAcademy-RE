@@ -52,7 +52,7 @@ F_080E7A70:
     add	r0, r0, r1
     ldr	r0, [r0, #0]
     str	r0, [r2, #4]
-    ldr	r4, =str_item_8
+    ldr	r4, =str_debug_menu_title
     movs	r0, #33
     movs	r1, #9
     movs	r2, #1
@@ -63,7 +63,7 @@ F_080E7A70:
     movs	r2, #5
     add	r3, r4, #0
     bl	DrawText
-    ldr	r3, =str_item_2
+    ldr	r3, =str_debug_story_duel
     movs	r0, #16
     movs	r1, #32
     movs	r2, #7
