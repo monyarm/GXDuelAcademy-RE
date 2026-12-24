@@ -15,15 +15,15 @@ u32 GetFieldCursorPosition(u16 place) {
         case 0:
             count = Duelist[0].hand_count;
             if (count > 10) count = 10;
-            if (count <= 5) x = DuelFieldState.unk_2A * 24 + 77;
-            else x = 95 / (s32)(count - 1) * DuelFieldState.unk_2A + 77;
+            if (count <= 5) x = DuelFieldState.cursor_hand_card * 24 + 77;
+            else x = 95 / (s32)(count - 1) * DuelFieldState.cursor_hand_card + 77;
             y = 122;
             break;
         case 5:
             count = Duelist[1].hand_count;
             if (count > 10) count = 10;
-            if (count <= 5) x = 172 - DuelFieldState.unk_2A * 24;
-            else x = 172 - 95 / (s32)(count - 1) * DuelFieldState.unk_2A;
+            if (count <= 5) x = 172 - DuelFieldState.cursor_hand_card * 24;
+            else x = 172 - 95 / (s32)(count - 1) * DuelFieldState.cursor_hand_card;
             y = 0;
             break;
     }

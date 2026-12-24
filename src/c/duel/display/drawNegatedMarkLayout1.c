@@ -23,7 +23,7 @@ void DrawNegatedMarkLayout1(void) {
         u16 x, y;
 
         CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x43C0, sprites_field_hands_a + 0x800, 2, 4, 16);
-        position = GetFieldCursorPosition(DuelFieldState.unk_28 | DuelFieldState.unk_29 << 8);
+        position = GetFieldCursorPosition(DuelFieldState.cursor_column | DuelFieldState.cursor_row << 8);
         x = position;
         y = position >> 16;
         AddOamEntry((x - 12) | (y - 11) << 16, OBJ_16x32, OBJ_TILE(0x21E, 1, 0));

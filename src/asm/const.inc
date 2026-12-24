@@ -123,8 +123,8 @@
 .equ UnkRam_02027AD1, 0x02027AD1
 .equ UnkRam_02027CD1, 0x02027CD1
 .equ UnkRam_02027ED1, 0x02027ED1
-.equ UnkRam_02028230, 0x02028230
-.equ UnkRam_02028234, 0x02028234
+.equ PointingHandLayout1, 0x02028230
+.equ PointingHandLayout0, 0x02028234
 .equ FieldView, 0x02028240
 .equ Tutorial, 0x02028250
 .equ UnkRam_0202B0D0, 0x0202B0D0

@@ -47,7 +47,7 @@ s32 CostTributeAttribute(struct CardEffectArgs *args) {
                     AddEffectTargetU16(args, GetOriginalAtk(location));
                     break;
             }
-            QueueActionParam(args->player ? 0x8001 : 1, tribute = location);
+            QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), tribute = location);
             TributeCard(args->player, tribute, args->location);
             return 1;
         }

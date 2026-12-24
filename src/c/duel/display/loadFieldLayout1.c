@@ -2,8 +2,8 @@
 #include "game/field.h"
 #include "game/gfx.h"
 #include "structs/DuelFieldState.h"
+#include "structs/PointingHand.h"
 
-extern u8 UnkRam_02028230[4];
 extern const u8 ui_duel_field_zones_a[], sprites_field_card_back_a[], sprites_field_card_slot[],
     sprites_field_hands_a[];
 extern const void *const *const duel_field_designs[];
@@ -15,7 +15,7 @@ void LoadFieldLayout1(void) {
     u16 *dst;
     s32 row, column;
 
-    FastClearMemory(UnkRam_02028230, 4);
+    FastClearMemory(&PointingHandLayout1, sizeof(PointingHandLayout1));
     FastClearMemory((u8 *)&VRAM + 0x800, 0x1000);
     LoadDataInWordChuncks((u8 *)&VRAM + 0x5A00, ui_duel_field_zones_a, 0xA20);
     LoadDataInWordChuncks((u8 *)&VRAM + 0x4040, duel_field_designs[DuelFieldState.mat][DuelFieldState.layout],

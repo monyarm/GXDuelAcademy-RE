@@ -17,6 +17,7 @@
 #include "structs/SoundDriver.h"
 #include "structs/LinkState.h"
 #include "structs/MapScreen.h"
+#include "structs/PointingHand.h"
 #include "structs/PdaScreen.h"
 #include "structs/PromptState.h"
 #include "structs/ScreenWork.h"

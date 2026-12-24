@@ -27,7 +27,7 @@ s32 CostTributeNamed(struct CardEffectArgs *args) {
     } else if (PickFieldLocation(PICK_MONSTER)) {
         u32 location = DUEL_FIELD->select.picked_location;
         if (CallCanTarget(args, location)) {
-            QueueActionParam(args->player ? 0x8001 : 1, location);
+            QueueActionParam(PLAYER_ACTION(args->player, ACTION_REFRESH_SELECTED_CARD), location);
             TributeCard(args->player, location, args->location);
             return 1;
         }

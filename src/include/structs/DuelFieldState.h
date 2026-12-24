@@ -19,7 +19,7 @@ struct DuelFieldState
     u16 unk_0_1:8 __attribute__((packed));
     u16 step:8 __attribute__((packed));
     u32 unk_0_17:8;
-    u32 layout:2; /* of the duel field, 0..2 (duel_field_maps) */
+    u8 layout:2; /* of the duel field, 0..2 (duel_field_maps) */
     u32 unk_0_27:5;
     u16 flags;
     u16 unk_6;
@@ -49,9 +49,9 @@ struct DuelFieldState
     u8 unk_22_4:4;
     u8 unk_23[1];
     u32 unk_24;
-    u8 unk_28;
-    u8 unk_29;
-    u8 unk_2A;
+    u8 cursor_column;      /* 0..8, in the hands the card */
+    u8 cursor_row;         /* 0 (own hand) to 5 (opponent's) */
+    u8 cursor_hand_card;   /* of those shown */
     u8 first_hand_card[2]; /* shown, by player: of a hand of more than 10 cards */
     u8 text_row;           /* the row of tiles its first line is in, of 14 */
     u16 unk_2E;

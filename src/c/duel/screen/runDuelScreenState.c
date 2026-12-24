@@ -7,7 +7,7 @@ void RunHighlightScreen(void);
 void RunCardMoveScreen(void);
 void F_0800AA1C(void);
 void F_0800A9F4(void);
-void F_0800A86C(void);
+void RunPutTokenScreen(void);
 void RunBlockZoneScreen(void);
 void RunPhaseScreen(void);
 void RunBattlePhaseScreen(void);
@@ -43,8 +43,8 @@ s32 RunDuelScreenState(void) {
             case DUEL_SCREEN_CARD_MOVE:
                 RunCardMoveScreen();
                 break;
-            case DUEL_SCREEN_UNK_7:
-                F_0800A86C();
+            case DUEL_SCREEN_PUT_TOKEN:
+                RunPutTokenScreen();
                 break;
             case DUEL_SCREEN_BLOCK_ZONE:
                 RunBlockZoneScreen();

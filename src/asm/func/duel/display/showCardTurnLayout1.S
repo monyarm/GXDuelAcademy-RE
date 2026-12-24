@@ -1,6 +1,6 @@
-.file "_F_0807AF34.S"
+.file "showCardTurnLayout1.S"
 .thumb
-F_0807AF34:
+ShowCardTurnLayout1:
     push	{r4, r5, r6, r7, lr}
     mov	r7, sl
     mov	r6, r9

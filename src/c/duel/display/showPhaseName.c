@@ -17,8 +17,8 @@ s32 ShowPhaseName(u16 phase) {
             if (phase == PHASE_DRAW) {
                 u16 cursor = PlaceToCursor(DUEL_FIELD->select.turn_player << 7 | ZONE_DECK);
 
-                DuelFieldState.unk_28 = cursor;
-                DuelFieldState.unk_29 = cursor >> 8;
+                DuelFieldState.cursor_column = cursor;
+                DuelFieldState.cursor_row = cursor >> 8;
                 DuelFieldState.flags &= ~2;
             }
             StartPhaseNameAnimation(phase);

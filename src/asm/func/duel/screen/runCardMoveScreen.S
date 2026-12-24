@@ -182,10 +182,10 @@ RunCardMoveScreen:
     orr	r0, r2
     cmp	r1, r0
     bne	.L_skip_10
-    bl	F_08091E10
+    bl	ShowCardTurn
     b	.L_skip_11
 .L_skip_10:
-    bl	F_08091E50
+    bl	ShowCardTravel
 .L_skip_11:
     cmp	r0, #0
     beq	.L_skip_9

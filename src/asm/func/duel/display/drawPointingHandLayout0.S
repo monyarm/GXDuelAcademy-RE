@@ -59,7 +59,7 @@ DrawPointingHandLayout0:
     beq	.L_skip_6
     b	.L_case_2
 .L_skip_5:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #128
     strh	r0, [r1, #2]
     movs	r0, #1
@@ -81,7 +81,7 @@ DrawPointingHandLayout0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_6:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     ldr	r0, =0x00008080
     strh	r0, [r1, #2]
     add	r0, r5, #0
@@ -104,7 +104,7 @@ DrawPointingHandLayout0:
     beq	.L_skip_12
     b	.L_case_2
 .L_skip_11:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
@@ -122,7 +122,7 @@ DrawPointingHandLayout0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_12:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     ldr	r0, =0x00008080
     strh	r0, [r1, #2]
     add	r0, r5, #0
@@ -145,7 +145,7 @@ DrawPointingHandLayout0:
     beq	.L_skip_17
     b	.L_case_2
 .L_skip_16:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
@@ -163,7 +163,7 @@ DrawPointingHandLayout0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_17:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     ldr	r0, =0x00008080
     strh	r0, [r1, #2]
     add	r0, r5, #0
@@ -223,7 +223,7 @@ DrawPointingHandLayout0:
     beq	.L_skip_22
     b	.L_case_2
 .L_skip_21:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #64
     strh	r0, [r1, #2]
     movs	r0, #1
@@ -245,7 +245,7 @@ DrawPointingHandLayout0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_22:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #64
     strh	r0, [r1, #2]
     add	r0, r5, #0
@@ -272,7 +272,7 @@ DrawPointingHandLayout0:
     beq	.L_skip_27
     b	.L_case_2
 .L_skip_26:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
@@ -290,7 +290,7 @@ DrawPointingHandLayout0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_27:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #64
     strh	r0, [r1, #2]
     add	r0, r5, #0
@@ -317,7 +317,7 @@ DrawPointingHandLayout0:
     beq	.L_skip_31
     b	.L_case_2
 .L_skip_30:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
@@ -344,7 +344,7 @@ DrawPointingHandLayout0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_skip_31:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     ldr	r0, =0x00008080
     strh	r0, [r1, #2]
     add	r0, r5, #0
@@ -423,7 +423,7 @@ DrawPointingHandLayout0:
 .L_skip_34:
     lsl	r3, r2, #16
     orr	r3, r1
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     ldrh	r4, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]

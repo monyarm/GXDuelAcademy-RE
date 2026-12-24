@@ -351,7 +351,7 @@ F_0809269C:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_23
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #3
     neg	r0, r0
     ldrb	r5, [r1, #0]
@@ -384,7 +384,7 @@ F_0809269C:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_23
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #3
     neg	r0, r0
     ldrb	r5, [r1, #0]
@@ -401,7 +401,7 @@ F_0809269C:
     and	r0, r2
     cmp	r0, #0
     bne	.L_skip_23
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #3
     neg	r0, r0
     ldrb	r2, [r1, #0]

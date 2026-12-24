@@ -16,15 +16,15 @@ u32 GetPlacePoint(u16 place) {
         case 0:
             count = Duelist[0].hand_count;
             if (count > 10) count = 10;
-            if (count <= 4) x = DuelFieldState.unk_2A * 27 + 69;
-            else x = 104 / (s32)(count - 1) * DuelFieldState.unk_2A + 69;
+            if (count <= 4) x = DuelFieldState.cursor_hand_card * 27 + 69;
+            else x = 104 / (s32)(count - 1) * DuelFieldState.cursor_hand_card + 69;
             y = 97;
             break;
         case 5:
             count = Duelist[1].hand_count;
             if (count > 10) count = 10;
-            if (count <= 4) x = 152 - DuelFieldState.unk_2A * 16;
-            else x = 152 - 64 / (s32)(count - 1) * DuelFieldState.unk_2A;
+            if (count <= 4) x = 152 - DuelFieldState.cursor_hand_card * 16;
+            else x = 152 - 64 / (s32)(count - 1) * DuelFieldState.cursor_hand_card;
             y = 4;
             break;
     }

@@ -24,8 +24,8 @@ void DrawNegatedMarkLayout0(void) {
         u32 side = (place & 128) >> 7;
 
         CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x43C0, sprites_field_hands + (68 - side * 4) * 32, 2, 4, 16);
-        x = field_positions_6[DuelFieldState.unk_29 - 1][DuelFieldState.unk_28].x;
-        y = field_positions_6[DuelFieldState.unk_29 - 1][DuelFieldState.unk_28].y;
+        x = field_positions_6[DuelFieldState.cursor_row - 1][DuelFieldState.cursor_column].x;
+        y = field_positions_6[DuelFieldState.cursor_row - 1][DuelFieldState.cursor_column].y;
         AddOamEntry((x - 8) | (y - 8) << 16, OBJ_16x32, OBJ_TILE(0x21E, 1, 0));
         AddOamEntry((x + 8) | (y - 8) << 16, OBJ_16x32 | OBJ_FLIP_X | OBJ_FLIP_Y, OBJ_TILE(0x21E, 1, 0));
     }

@@ -85,7 +85,7 @@ MoveFieldCursor:
     ldr	r0, =0x0000FDFF
     and	r0, r2
     strh	r0, [r6, #4]
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #3
     neg	r0, r0
     ldrb	r7, [r1, #0]
@@ -1204,7 +1204,7 @@ MoveFieldCursor:
     and	r1, r0
     cmp	r1, #0
     bne	.L_skip_103
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #3
     neg	r0, r0
     ldrb	r7, [r1, #0]

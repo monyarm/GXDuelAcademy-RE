@@ -162,7 +162,7 @@ F_0801CE1C:
     str	r0, [sp, #0]
     ldr	r0, [sp, #12]
     mov	r1, sp
-    bl	F_0800A408
+    bl	ShowTokenPutDown
     ldr	r4, =ActionQueue + ActionQueue_step
     ldrb	r2, [r4, #0]
     lsl	r1, r2, #25

@@ -14,7 +14,7 @@ enum DuelScreenState
     DUEL_SCREEN_CARD_MOVE = 4,
     DUEL_SCREEN_UNK_5 = 5, /* parameter 3: at a card's position; player + 4 without one: a deck is shuffled */
     DUEL_SCREEN_UNK_6 = 6,
-    DUEL_SCREEN_UNK_7 = 7,
+    DUEL_SCREEN_PUT_TOKEN = 7,
     DUEL_SCREEN_BLOCK_ZONE = 8, /* parameter: the zone, 1 to block or 0 to free it in the high halfword */
     DUEL_SCREEN_PHASE = 9,      /* parameter: enum Phase, the player in the high halfword */
     DUEL_SCREEN_BATTLE_PHASE = 10,

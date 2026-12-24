@@ -13,9 +13,9 @@ void SetFieldViewScroll(void);
 
 /* only a part of it fits on the screen */
 void LoadFieldLayout2(void) {
+    s32 row, column;
     const u16 *src;
     u16 *dst;
-    s32 row, column;
 
     FastClearMemory(&FieldView, sizeof(FieldView));
     FastClearMemory((u8 *)&VRAM + 0x800, 0x1000);
@@ -28,7 +28,7 @@ void LoadFieldLayout2(void) {
     CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x1C0, sprites_field_hands_c + 0x1000, 4, 4, 16);
     CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x1800, sprites_field_hands_c, 2, 4, 16);
     CopyTilesToObjColumns((u8 *)&OBJ_VRAM + 0x1900, sprites_field_hands_c + 0x4000, 2, 2, 16);
-    switch (DuelFieldState.unk_29 >> 1) {
+    switch (DuelFieldState.cursor_row >> 1) {
         case 0:
             FieldView.scroll = 80;
             FieldView.view = FIELD_VIEW_LOWER;

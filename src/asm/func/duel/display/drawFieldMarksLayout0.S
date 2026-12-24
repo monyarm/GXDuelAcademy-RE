@@ -32,7 +32,7 @@ DrawFieldMarksLayout0:
     bne	.L_skip_2
     b	.L_skip_3
 .L_skip_2:
-    ldr	r2, =UnkRam_02028234
+    ldr	r2, =PointingHandLayout0
     ldrb	r3, [r2, #0]
     movs	r0, #2
     and	r0, r3
@@ -74,7 +74,7 @@ DrawFieldMarksLayout0:
     .word .L_case_5
     .word .L_case_6
 .L_case:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #128
     strh	r0, [r1, #2]
     movs	r0, #1
@@ -96,7 +96,7 @@ DrawFieldMarksLayout0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_2:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
@@ -113,7 +113,7 @@ DrawFieldMarksLayout0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_3:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
@@ -130,7 +130,7 @@ DrawFieldMarksLayout0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_4:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
@@ -147,7 +147,7 @@ DrawFieldMarksLayout0:
     .hword 0x0000   @ pad to 4-byte boundary before the pool
     .ltorg
 .L_case_5:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #129
     lsl	r0, r0, #7
     strh	r0, [r1, #2]
@@ -170,7 +170,7 @@ DrawFieldMarksLayout0:
     b	.L_skip_7
     .ltorg
 .L_case_6:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #64
     strh	r0, [r1, #2]
     movs	r0, #1
@@ -189,7 +189,7 @@ DrawFieldMarksLayout0:
     movs	r3, #2
     bl	CopyTilesToObjColumns
 .L_skip_7:
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #2
     ldrb	r2, [r1, #0]
     orr	r0, r2
@@ -215,7 +215,7 @@ DrawFieldMarksLayout0:
     lsr	r0, r0, #16
     lsl	r3, r0, #16
     orr	r3, r4
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     ldrh	r4, [r1, #2]
     movs	r0, #1
     ldrb	r1, [r1, #0]
@@ -236,7 +236,7 @@ DrawFieldMarksLayout0:
     ldrh	r1, [r5, #4]
     and	r0, r1
     strh	r0, [r5, #4]
-    ldr	r1, =UnkRam_02028234
+    ldr	r1, =PointingHandLayout0
     movs	r0, #3
     neg	r0, r0
     ldrb	r2, [r1, #0]

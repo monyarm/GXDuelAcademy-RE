@@ -21,10 +21,11 @@ void DrawFieldMarksLayout2(void) {
         !DuelState.screen_running)
         shown = 1;
     if (shown || DuelState.looking_at_field) {
-        u32 x = GetPlacePositionLayout2(DuelFieldState.unk_28 | DuelFieldState.unk_29 << 8) & 0xFFFF;
-        u32 y = GetPlacePositionLayout2(DuelFieldState.unk_28 | DuelFieldState.unk_29 << 8) >> 16;
+        u32 x =
+            GetPlacePositionLayout2(DuelFieldState.cursor_column | DuelFieldState.cursor_row << 8) & 0xFFFF;
+        u32 y = GetPlacePositionLayout2(DuelFieldState.cursor_column | DuelFieldState.cursor_row << 8) >> 16;
 
-        switch (DuelFieldState.unk_29) {
+        switch (DuelFieldState.cursor_row) {
             case 0:
                 flipped = 1;
                 break;

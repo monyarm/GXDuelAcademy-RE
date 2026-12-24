@@ -4,7 +4,7 @@
 s32 RunCardPutDown(void);
 void DrawTokenInZone(u32 player, u32 zone, u32 defense, u32 card);
 
-void F_0800A86C(void) {
+void RunPutTokenScreen(void) {
     u32 player = DuelState.screen_to.player;
     u32 zone = DuelState.screen_to.zone;
     u32 index = DuelState.screen_to.index;

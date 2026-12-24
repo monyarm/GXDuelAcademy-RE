@@ -18,11 +18,12 @@ void DrawFieldMarks(void) {
         !DuelState.screen_running)
         shown = 1;
     if (shown || DuelState.looking_at_field) {
-        u32 x = GetFieldCursorPosition(DuelFieldState.unk_28 | DuelFieldState.unk_29 << 8) & 0xFFFF;
-        u32 y = GetFieldCursorPosition(DuelFieldState.unk_28 | DuelFieldState.unk_29 << 8) >> 16;
+        u32 x =
+            GetFieldCursorPosition(DuelFieldState.cursor_column | DuelFieldState.cursor_row << 8) & 0xFFFF;
+        u32 y = GetFieldCursorPosition(DuelFieldState.cursor_column | DuelFieldState.cursor_row << 8) >> 16;
         u32 flipped = 0;
 
-        if (DuelFieldState.unk_29 == 0) {
+        if (DuelFieldState.cursor_row == 0) {
             flipped = 1;
             x += 2;
             y += 4;
