@@ -9,6 +9,7 @@ struct Unk19EE0
     u8 unk_2[2];
     u32 shown_life_points[2]; /* the numbers drawn, by player */
     s16 life_point_balance;
+    u8 unk_E[2];
 };
 
 extern struct Unk19EE0 UnkRam_02019EE0;

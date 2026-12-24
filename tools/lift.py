@@ -108,6 +108,9 @@ def convert(text: str, name: str) -> str:
     out, pending, k = [], {}, 0
     lines = base_region([l.split('@')[0].rstrip() for l in text.splitlines()])
     lines = [l for l in lines if l.strip() and not l.strip().startswith(('.file', '.thumb'))]
+    # `NAME .req rN` aliases: the register, which is all the decompilers know
+    alias = dict(m.groups() for l in lines if (m := re.match(r'\s*(\w+)\s+\.req\s+(\w+)\s*$', l)))
+    lines = [re.sub(r'\b\w+\b', lambda m: alias.get(m[0], m[0]), l) for l in lines if not re.match(r'\s*(?:\w+\s+\.req|\.unreq)\s', l)]
     has_label = any(l.strip() == f'{name}:' for l in lines)
     out += ['\t.text', f'\t.globl {name}', '\t.thumb_func']
     if not has_label:
@@ -280,6 +283,21 @@ def adopt_draft(stem: str, tool: str, m: int) -> dict:
 M2C = os.path.join(ROOT, 'tools', 'm2c', 'm2c.py')
 
 
+def m2c_types(pre: str) -> str:
+    """The headers as m2c can read them: it knows no `packed` on an enum or a bitfield.  Such an enum's fields get
+    the integer type of its size, and #pragma pack(1) lets bitfields cross their unit (the headers spell out all
+    other padding)."""
+    packed = r'\s*__attribute__\s*\(\(\s*packed\s*\)\)'
+    sizes = {}
+    for m in re.finditer(r'enum (\w+)\s*\{([^}]*)\}' + packed, pre):
+        values = [int(v, 0) for v in re.findall(r'=\s*(\w+)\s*(?:,|$)', m[2].strip()) if v[0].isdigit()]
+        sizes[m[1]] = 'u16' if max(values, default=0) > 255 else 'u8'
+    pre = re.sub(packed, '', pre)
+    for enum, type_ in sizes.items():
+        pre = re.sub(rf'\benum {enum}\b(?!\s*\{{)', type_, pre)
+    return '#pragma pack(1)\n' + pre
+
+
 @functools.lru_cache(maxsize=None)
 def m2c_context() -> str:
     """m2c's --context base: the headers (preprocessed) and a prototype per function in
@@ -289,7 +307,7 @@ def m2c_context() -> str:
                          check=True).stdout
     protos = json.load(open(os.path.join(OUT, 'proto.json')))
     have = header_items()
-    return pre + ''.join(f"s32 {n}({', '.join(['s32'] * v['params']) or 'void'});\n"
+    return m2c_types(pre) + ''.join(f"s32 {n}({', '.join(['s32'] * v['params']) or 'void'});\n"
                          for n, v in sorted(protos.items()) if n not in have)
 
 
@@ -351,6 +369,8 @@ def m2c_draft(stem: str):
                                    capture_output=True, text=True, timeout=120)
             except subprocess.TimeoutExpired:
                 continue
+        if 'error when parsing C context' in p.stdout:
+            sys.exit('m2c cannot read the headers (m2c_types):\n' + p.stdout[:600])
         if p.returncode or 'Decompilation failure' in p.stdout:
             continue
         body = []
@@ -406,6 +426,7 @@ def m2c_repair(c: str, rounds: int = 12):
             m = re.search(r"`(\w+)' undeclared", msg)
             if 'unary *' in msg:
                 s = re.sub(r'(?<![\w)\]])\*\((?!\s*(?:const\s+)?(?:unsigned\s+)?\w+\s*\*+\s*\))', '*(s32 *)(', s)
+                s = re.sub(r'(?<=[(!~=<>&|,+-] )\*(\w+)\b|(?<=[(!~])\*(\w+)\b', lambda m: f'*(u16 *){m[1] or m[2]}', s) if s == lines[i] else s
             elif m:
                 heads = [k for k in range(i) if re.match(r'^\w.*\)\s*\{\s*$', lines[k])]
                 if heads:

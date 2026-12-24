@@ -19,6 +19,7 @@ struct EndingScreen
     u16 unk_E;
     u8 unk_10;
     u8 order[70];
+    u8 unk_57;
     struct ObjAnime objects[2]; /* the Winged Kuribohs of the card */
 };
 

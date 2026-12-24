@@ -11,6 +11,7 @@ struct DuelEndScreen
     u16 unk_0_9:7;
     u16 height; /* of the results, in pixels */
     s16 scroll;
+    u8 unk_6[2];
     struct ObjAnime arrow; /* drawn left and right of results that do not fit the window */
 };
 ASSERT_SIZE(DuelEndScreen, 0x1C);
