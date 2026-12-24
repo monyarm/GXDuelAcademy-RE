@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/room.h"
 #include "flags.h"
 #include "structs/RoomDialog.h"
 #include "structs/RoomState.h"
@@ -6,8 +7,6 @@
 #include "structs/SysState.h"
 
 void LoadRoomBackground(u32 room, u32 period);
-void F_0809C9A8(s32 set);
-void F_0809C9FC(u32 size, u32 a1);
 void DrawLocationBanner(void);
 void DrawClockWeekday(void);
 void DrawPeriodIcon(void);
@@ -20,27 +19,27 @@ u32 LoadRoomScreen(void) {
     u32 step;
 
     LoadRoomBackground(SaveData.room, SaveData.period);
-    RoomState.unk_154_3 = 0;
-    F_0809C9A8(0);
-    if (RoomDialog.open) F_0809C9FC(0x9001E, 0);
+    RoomState.reload_background = 0;
+    LoadMessageWindow(0);
+    if (RoomDialog.open) DrawMessageWindow(FULL_WINDOW, 0);
     DrawLocationBanner();
     DrawClockWeekday();
     DrawPeriodIcon();
     RoomState.wait_frames = 30;
-    switch (SysState.unk_222_1) {
+    switch (SysState.room_visited) {
         case 2:
-            SysState.step_1 = 13;
+            NEXT_NIGHT_ROOM_STEP(NIGHT_ROOM_START_AGAIN); /* goes on to the other case */
         case 3:
-            SysState.step_1 = 14;
+            NEXT_NIGHT_ROOM_STEP(NIGHT_ROOM_ADVANCE_TIME);
     }
     if (GetFlag(FLAG_MAP_EVENT_PENDING) == 1) {
         ClearFlag(FLAG_MAP_EVENT_PENDING);
-        SysState.step_1 = 14;
+        NEXT_NIGHT_ROOM_STEP(NIGHT_ROOM_ADVANCE_TIME);
     }
-    RoomState.unk_144 = 0xFFFF;
-    if (SaveData.today > 7 && (step = SysState.step_1) == 1)
+    RoomState.previous_song = 0xFFFF;
+    if (SaveData.today > 7 && (step = SysState.step_1) == NIGHT_ROOM_LOAD_SCREEN)
         RoomState.mail_event = ChooseMail(&RoomState.new_mail);
     else RoomState.mail_event = 0;
-    SysState.unk_222_1 = 1;
+    SysState.room_visited = 1;
     return 1;
 }

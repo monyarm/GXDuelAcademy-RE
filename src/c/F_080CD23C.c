@@ -8,8 +8,8 @@ void F_080CD23C(void) {
     SysState.unk_214 = 0;
     for (i = 0; i < 4; i++) SysState.unk_216[i] = 0;
     SysState.date_shown = 0;
-    SysState.unk_222_1 = 0;
+    SysState.room_visited = 0;
     SysState.unk_222_3 = 0;
     SysState.unk_222_4 = 0;
-    SysState.unk_220 = 0xFFFF;
+    SysState.map_area = 0xFFFF;
 }

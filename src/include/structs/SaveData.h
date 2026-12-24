@@ -10,6 +10,26 @@ enum Dorm
     DORM_OBELISK = 2,
 } __attribute__((packed));
 
+/* the player's, best first; the titles are in rank_titles */
+enum Rank
+{
+    RANK_KING_OF_GAMES = 1,
+    RANK_PRINCE_OF_GAMES,
+    RANK_CELEBRITY_DUELIST,
+    RANK_ELITE_DUELIST,
+    RANK_HONORED_DUELIST,
+    RANK_SHREWD_DUELIST,
+    RANK_SUPERIOR_DUELIST,
+    RANK_CALM_DUELIST,
+    RANK_FIERY_DUELIST,
+    RANK_AVERAGE_DUELIST,
+    RANK_NOVICE_DUELIST,
+    RANK_APPRENTICE_DUELIST,
+    RANK_DROPOUT_BOY,
+} __attribute__((packed));
+#define RANK_AT_LEAST(rank, lowest) ((rank) <= (u32)(lowest))
+#define RANK_BELOW(rank, limit)     ((rank) > (u32)(limit))
+
 /* the numbers GetDuelStatByType gives of the duels against a character */
 enum DuelStat
 {
@@ -112,11 +132,11 @@ struct SaveDay
     u16 period:2; /* enum Period; 3 for none */
     u16 character:5;
     u16 room:5; /* enum Room (its first 32), 0: where the player is */
-    u16 unk_3_4:3;
+    u16 busy:3; /* BUSY_*; 0: only a note, the time is free for an appointment */
     u16 done:1;
     u16 kind:4; /* 3: with the character's name (FormatDayRecord) */
-    u16 unk_4_4:12;
-    u16 unk_6_0:1;
+    u16 unused_4_4:12;
+    u16 hidden:1; /* the calendar does not show it */
     u16 event:15;
 };
 
@@ -143,7 +163,7 @@ struct SavePlayer
 {
     char name[32];
     enum Dorm dorm:2;
-    u8 rank:4;
+    enum Rank rank:4;
     /* counted up to 5 over the duels against characters, then the feat is set */
     u16 monster_effects_used:3 __attribute__((packed));
     u16 normal_spells_used:3;

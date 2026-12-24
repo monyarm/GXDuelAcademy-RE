@@ -21,7 +21,7 @@ s32 StartPartOfDay(void) {
         }
         DayState.next_screen = NULL;
     } else DayState.next_screen = NULL;
-    if (GetFlag(FLAG_DAY_OVER) == 1 && SysState.unk_222_1 != 0) {
+    if (GetFlag(FLAG_DAY_OVER) == 1 && SysState.room_visited != 0) {
         StartScreen(RunRoomAtNight);
         return 0;
     }

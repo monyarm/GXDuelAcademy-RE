@@ -131,7 +131,7 @@
     "palettes": [{"at": "0x1510EF4", "colors": 16, "bank": 0}],
     "palette_sets": {"at": "0x1510F14", "colors": 16, "count": 3, "bank": 1}},
   // Room screen overlays (pointer triples {tiles, palette, map, 0}; tiles and
-  // maps sized): the message window panel at the bottom (_F_0809C9A8, triple
+  // maps sized): the message window panel at the bottom (LoadMessageWindow, triple
   // at 0x13E9130) and the location name banner at the top (DrawLocationBanner,
   // triple at 0x13E9660; its palette also colors the clock icons)
   "message_window": {"run": "message_window", "dir": "ui/bg", "tiles": "0x13E9144", "tiles_size": "0x2A0", "first_tile": 1, "sized": true,

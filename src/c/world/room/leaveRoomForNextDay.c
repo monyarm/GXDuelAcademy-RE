@@ -25,7 +25,7 @@ s32 LeaveRoomForNextDay(void) {
         StartScreen(RoomState.next_screen);
         return 0;
     }
-    if (SysState.unk_222_1 == 0) SysState.days_passed = AdvanceTime();
+    if (SysState.room_visited == 0) SysState.days_passed = AdvanceTime();
     SaveData.room = ROOM_DUEL_ACADEMY_DUEL_ACADEMY;
     StartScreen(RunDay);
     return 0;

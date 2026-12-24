@@ -13,6 +13,6 @@ s32 EventBackground(const u16 *args) {
     if (room == 26) room = SaveData.room;
     if (period == 3) period = SaveData.period;
     LoadRoomBackground(room, period);
-    RoomState.unk_154_3 = 0;
+    RoomState.reload_background = 0;
     return 1;
 }

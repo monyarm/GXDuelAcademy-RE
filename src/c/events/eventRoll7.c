@@ -5,7 +5,6 @@
 #include "game/random.h"
 #include "structs/SaveData.h"
 
-s32 Mod(s32, s32);
 u32 AddToCounter(u32 id, s32 count);
 void UpdateHeadChecksum(void);
 
@@ -19,7 +18,7 @@ s32 EventRoll7(const u16 *args) {
             if (number <= 6) {
                 EventWork.result = number;
                 AddToCounter(1, 1);
-            } else number = Mod(Random() & 0xFFFF, 7);
+            } else number = RANDOM(7);
             EventWork.result = number;
             SaveData.unk_5B06 = number;
             UpdateHeadChecksum();

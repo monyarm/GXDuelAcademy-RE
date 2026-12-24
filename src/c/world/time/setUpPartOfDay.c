@@ -7,6 +7,8 @@
 #include "game/random.h"
 #include "rooms.h"
 #include "schedule.h"
+#include "yearly_events.h"
+#include "game/steps.h"
 #include "structs/DayState.h"
 #include "structs/SysState.h"
 
@@ -35,12 +37,29 @@ void OpenRooms(void);
 u32 PlaceStoryEvent(u32 room);
 u32 GetEmptyRoomEvent(u32 room);
 
+/* somebody waits in a room, and all others are closed */
+#define WAIT_IN_ONLY_ROOM(room_, character_)        \
+    SaveData.rooms[room_].character = character_;   \
+    SaveData.room = ROOM_DUEL_ACADEMY_DUEL_ACADEMY; \
+    CloseOtherRooms(room_);                         \
+    SysState.rooms_set_up = 1
+
+/* the principal goes home in the afternoon already, once the player is the King of Games */
+#define CLOSE_AT_NIGHT(closed_, principal_gone)                          \
+    SaveData.rooms[ROOM_DUEL_ACADEMY_DR_CROWLERS_ROOM].closed = closed_; \
+    SaveData.rooms[ROOM_DUEL_ACADEMY_SHOP].closed = closed_;             \
+    if (GetFlag(FLAG_BECAME_KING_OF_GAMES) == 1)                         \
+    SaveData.rooms[ROOM_DUEL_ACADEMY_PRINCIPALS_OFFICE].closed = principal_gone
+
+/* the state of a player who fell back to the first dorm; the others are the enum Dorm */
+#define SLIFER_AGAIN 3
+
 /* its event, or who is in which room */
 s32 SetUpPartOfDay(void) {
     s32 year, month, day;
     struct SaveDay shop;
     u32 found = 0;
-    u32 starts = 0;
+    u32 cancelled = 0;
     u32 index, i;
 
     if (ChooseFirstDaysEvent()) {
@@ -57,36 +76,30 @@ s32 SetUpPartOfDay(void) {
                 else SaveData.room = SaveData.days[index].room;
                 DayState.next_screen = RunRoom;
                 found = 1;
-                starts = (u16)CheckDayEvent(index);
+                cancelled = (u16)CheckDayEvent(index);
                 SaveData.days[index].done = 1;
                 ClearEventPlanned(SaveData.days[index].event);
                 break;
             case SCHEDULE_MEET:
-                starts = CheckMeetDay(index);
-                if (starts == 0) {
+                cancelled = CheckMeetDay(index);
+                if (cancelled == 0) {
                     u32 room = SaveData.days[index].room;
                     u32 character = SaveData.days[index].character;
 
                     if (SaveData.days[index].room == 0) room = GetPlayerRoom();
                     SaveData.rooms[room].event = SaveData.days[index].event;
-                    SaveData.rooms[room].character = character;
-                    SaveData.room = ROOM_DUEL_ACADEMY_DUEL_ACADEMY;
-                    CloseOtherRooms(room);
-                    SysState.rooms_set_up = 1;
+                    WAIT_IN_ONLY_ROOM(room, character);
                 }
                 found = 1;
                 break;
             case SCHEDULE_DUEL:
-                starts = CheckDuelDay(index);
-                if (starts == 0) {
+                cancelled = CheckDuelDay(index);
+                if (cancelled == 0) {
                     u32 room = SaveData.days[index].room;
                     u32 character = SaveData.days[index].character;
                     u32 event = SetRoomAppointmentEvent(character, room);
 
-                    SaveData.rooms[room].character = character;
-                    SaveData.room = ROOM_DUEL_ACADEMY_DUEL_ACADEMY;
-                    CloseOtherRooms(room);
-                    SysState.rooms_set_up = 1;
+                    WAIT_IN_ONLY_ROOM(room, character);
                     SaveData.days[index].event = event;
                     UpdateHeadChecksum();
                 }
@@ -97,23 +110,22 @@ s32 SetUpPartOfDay(void) {
                 SaveData.room = SaveData.days[index].room;
                 DayState.next_screen = RunRoom;
                 SaveData.days[index].done = 1;
-                starts = CheckAllowanceDay(index);
+                cancelled = CheckAllowanceDay(index);
                 found = 1;
                 break;
             case SCHEDULE_SHOP:
                 SaveData.room = ROOM_DUEL_ACADEMY_SHOP;
                 DayState.next_screen = RunShopVisit;
                 SaveData.days[index].done = 1;
-                starts = CheckShopDay(index);
-                if (starts != 0) break;
+                cancelled = CheckShopDay(index);
+                if (cancelled != 0) break;
                 if (WEEKDAY(SaveData.today) == TUESDAY && SaveData.period == PERIOD_MORNING) {
                     u32 days = 7;
 
                     for (;;) {
                         DaysToYearMonthDay(SaveData.today + days, &year, &month, &day);
-                        if ((month == 12 && day == 25) || (month == 1 && day == 1) ||
-                            (month == 2 && day == 14) || (month == 3 && day == 14) ||
-                            FindSaveDay(SaveData.today + days, 0)) {
+                        if (IS_YEARLY_EVENT_DATE(month, day) ||
+                            FindSaveDay(SaveData.today + days, PERIOD_MORNING)) {
                             days += 7;
                             continue;
                         }
@@ -122,11 +134,7 @@ s32 SetUpPartOfDay(void) {
                     shop.day = days + TODAY;
                     shop.period = PERIOD_MORNING;
                     shop.character = 0;
-                    shop.room = ROOM_DUEL_ACADEMY_SHOP;
-                    shop.unk_3_4 = 7;
-                    shop.kind = SCHEDULE_SHOP;
-                    shop.unk_4_4 = 0;
-                    shop.unk_6_0 = 1;
+                    SET_HIDDEN_PLAN(shop, SCHEDULE_SHOP, ROOM_DUEL_ACADEMY_SHOP);
                     shop.event = 0;
                     AddSaveDay(&shop);
                 }
@@ -134,13 +142,11 @@ s32 SetUpPartOfDay(void) {
                 break;
         }
     }
-    if (starts == 1) {
+    if (cancelled == 1) {
         SysState.days_passed += AdvanceTime();
         SaveData.room = ROOM_DUEL_ACADEMY_DUEL_ACADEMY;
         SysState.step_1 = 0;
-        SysState.step_2 = 0;
-        SysState.step_3 = 0;
-        SysState.step_4 = 0;
+        RESET_STEPS_FROM_2();
         return 0;
     }
     if (found == 0 && SaveData.room == ROOM_DUEL_ACADEMY_DUEL_ACADEMY) {
@@ -165,18 +171,18 @@ s32 SetUpPartOfDay(void) {
                 }
                 switch (SaveData.player.dorm) {
                     case DORM_SLIFER:
-                        if (!GetFlag(FLAG_CHANGED_DORM)) state = 0;
-                        else state = 3;
+                        if (!GetFlag(FLAG_CHANGED_DORM)) state = DORM_SLIFER;
+                        else state = SLIFER_AGAIN;
                         break;
                     case DORM_RA:
-                        state = 1;
+                        state = DORM_RA;
                         break;
                     case DORM_OBELISK:
-                        state = 2;
+                        state = DORM_OBELISK;
                         break;
                 }
                 on_weekday = WEEKDAY(SaveData.today) != SATURDAY;
-                i = Mod(Random() & 0xFFFF, 4);
+                i = RANDOM(4);
                 schedule = npc_schedule_selector[state][on_weekday][SaveData.period][i];
                 for (i = 1; i < 36; i++) {
                     if (DayState.character_events[i] == 0) {
@@ -198,20 +204,11 @@ s32 SetUpPartOfDay(void) {
             UpdateHeadChecksum();
         }
         if (SaveData.period == PERIOD_NIGHT) {
-            SaveData.rooms[ROOM_DUEL_ACADEMY_DR_CROWLERS_ROOM].closed = 1;
-            SaveData.rooms[ROOM_DUEL_ACADEMY_SHOP].closed = 1;
-            if (GetFlag(FLAG_BECAME_KING_OF_GAMES) == 1)
-                SaveData.rooms[ROOM_DUEL_ACADEMY_PRINCIPALS_OFFICE].closed = 1;
+            CLOSE_AT_NIGHT(1, 1);
         } else if (SaveData.period == PERIOD_AFTERNOON) {
-            SaveData.rooms[ROOM_DUEL_ACADEMY_DR_CROWLERS_ROOM].closed = 0;
-            SaveData.rooms[ROOM_DUEL_ACADEMY_SHOP].closed = 0;
-            if (GetFlag(FLAG_BECAME_KING_OF_GAMES) == 1)
-                SaveData.rooms[ROOM_DUEL_ACADEMY_PRINCIPALS_OFFICE].closed = 1;
+            CLOSE_AT_NIGHT(0, 1);
         } else {
-            SaveData.rooms[ROOM_DUEL_ACADEMY_DR_CROWLERS_ROOM].closed = 0;
-            SaveData.rooms[ROOM_DUEL_ACADEMY_SHOP].closed = 0;
-            if (GetFlag(FLAG_BECAME_KING_OF_GAMES) == 1)
-                SaveData.rooms[ROOM_DUEL_ACADEMY_PRINCIPALS_OFFICE].closed = 0;
+            CLOSE_AT_NIGHT(0, 0);
         }
     }
     return 1;

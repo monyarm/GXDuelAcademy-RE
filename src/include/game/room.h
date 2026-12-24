@@ -1,0 +1,38 @@
+#ifndef GAME_ROOM_H
+#define GAME_ROOM_H
+
+#include "structs/SysState.h"
+
+/* The steps of night_room_steps (SysState.step_1), the visit of the player's own room that ends the day. */
+enum NightRoomStep
+{
+    NIGHT_ROOM_INIT,
+    NIGHT_ROOM_LOAD_SCREEN,
+    NIGHT_ROOM_FADE_IN,
+    NIGHT_ROOM_THOUGHT,
+    NIGHT_ROOM_END_VISIT,
+    NIGHT_ROOM_YOU_HAVE_MAIL,
+    NIGHT_ROOM_SHOW_MENU,
+    NIGHT_ROOM_CHOOSE,
+    NIGHT_ROOM_CLOSE_LETTERBOX,
+    NIGHT_ROOM_MENU_INPUT,
+    NIGHT_ROOM_PDA,
+    NIGHT_ROOM_PUZZLE_MENU,
+    NIGHT_ROOM_TIMED_DUELS,
+    NIGHT_ROOM_WEEKEND,
+    NIGHT_ROOM_START_AGAIN,
+    NIGHT_ROOM_ADVANCE_TIME,
+    NIGHT_ROOM_END_DAY = 23,
+};
+
+/* what the running step, which must then return 1, is followed by */
+#define NEXT_NIGHT_ROOM_STEP(step) SysState.step_1 = (step) - 1
+
+/* the size of the message window, in tiles, for DrawMessageWindow */
+#define WINDOW_SIZE(width, height) ((u16)(width) | (height) << 16)
+#define FULL_WINDOW                WINDOW_SIZE(30, 9)
+
+void LoadMessageWindow(s32 set);
+void DrawMessageWindow(u32 size, u32 clear);
+
+#endif

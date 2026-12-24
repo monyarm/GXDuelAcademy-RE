@@ -25,7 +25,7 @@ from export_calendar import OUT as JSON, short  # noqa: E402
 
 def yearly_events(data: dict) -> str:
     months, weekdays = list(data['months']), data['weekdays']
-    plans, clears = [], []
+    plans, clears, dates = [], [], []
     for event, e in data['yearly_events'].items():
         on, room, who = e['on'], e.get('room'), e.get('character')
         date = [str(months.index(on['month']) + 1)]
@@ -34,6 +34,7 @@ def yearly_events(data: dict) -> str:
         else:
             assert 1 <= on['day'] <= data['months'][on['month']]['days'], f'{event}: no such day'
             kind, date = 'DATE', [*date, str(on['day'])]
+            dates.append(f'((month) == {date[0]} && (day) == {date[1]})')
         what = [f"PERIOD_{e['period'].upper()}", f'ROOM_{room.upper()}' if room else '0',
                 f'CHARACTER_{who.upper()}' if who else '0', f'EVENT_{event.upper()}', f"FLAG_{e['flag'].upper()}"]
         suffix = '_MOVING_OTHERS' if e.get('moves_others') else '' if who else '_ALONE'
@@ -43,7 +44,9 @@ def yearly_events(data: dict) -> str:
                       '#define YEARLY_EVENTS_H', '', '#include "characters.h"', '#include "event_ids.h"', '#include "flags.h"',
                       '#include "rooms.h"', '#include "game/calendar.h"', '',
                       ' \\\n    '.join(['#define PLAN_YEARLY_EVENTS', *plans]), '',
-                      ' \\\n    '.join(['#define CLEAR_PLANNED_CASES', *clears]), '', '#endif', ''])
+                      ' \\\n    '.join(['#define CLEAR_PLANNED_CASES', *clears]), '',
+                      '/* the events that have the same date every year */',
+                      f"#define IS_YEARLY_EVENT_DATE(month, day) ({' || '.join(dates)})", '', '#endif', ''])
 
 
 def main() -> int:

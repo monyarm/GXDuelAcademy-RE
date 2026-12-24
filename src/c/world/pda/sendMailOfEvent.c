@@ -16,7 +16,7 @@ u32 SendMailOfEvent(s32 event) {
         SysState.mail_waiting = 1;
         SysState.mail = mail;
         SysState.mail_character = character;
-        SysState.mail_value = (u16)value;
+        SysState.mail_room = (u16)value;
         return 1;
     }
     return 0;

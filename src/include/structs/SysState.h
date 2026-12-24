@@ -109,18 +109,18 @@ struct SysState
     u16 event; /* the script the room screen starts with */
     u16 unk_214;
     u16 unk_216[4];
-    u16 days_passed; /* since the date was last shown (AdvanceTime) */
-    u16 unk_220;
-    u8 date_shown:1; /* today's, on a black screen (ShowDate) */
-    u8 unk_222_1:2;
+    u16 days_passed;   /* since the date was last shown (AdvanceTime) */
+    u16 map_area;      /* the map cursor starts there; 0xFFFF: where the player is */
+    u8 date_shown:1;   /* today's, on a black screen (ShowDate) */
+    u8 room_visited:2; /* in this part of the day; nothing sets 2 or 3, which LoadRoomScreen tests */
     u8 unk_222_3:1;
     u8 unk_222_4:1;
     u8 rooms_set_up:1; /* for this part of the day (SetUpPartOfDay) */
     u8 mail_waiting:1; /* the PDA opens with this mail (RunPdaNewMail) */
     u16 mail:8;
-    u16 mail_kind:8 __attribute__((packed));
+    u16 mail_expression:8 __attribute__((packed));
     u16 mail_character:8;
-    u32 mail_value:8;
+    u32 mail_room:8;
     u8 unk_224_23:1;
     u8 unk_224_24:8;
     u32 unk_228_0:10;

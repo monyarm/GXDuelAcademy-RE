@@ -24,7 +24,7 @@ void InitSchoolYear(void) {
 
     for (i = 0; i < 32; i++) player->name[i] = 0;
     player->dorm = DORM_SLIFER;
-    player->rank = 12; /* the lowest */
+    player->rank = RANK_APPRENTICE_DUELIST; /* the lowest */
     player->normal_spells_used = 0;
     player->normal_traps_used = 0;
     player->duel_feats = 0;
@@ -50,11 +50,11 @@ void InitSchoolYear(void) {
         day->period = 3; /* none */
         day->character = CHARACTER_BASTION;
         day->room = ROOM_CURRENT_ROOM;
-        day->unk_3_4 = 0;
+        day->busy = 0;
         day->done = 0;
         day->kind = 0;
-        day->unk_4_4 = 0;
-        day->unk_6_0 = 0;
+        day->unused_4_4 = 0;
+        day->hidden = 0;
         day->event = 0;
         day++;
     }
@@ -85,11 +85,7 @@ void InitSchoolYear(void) {
     shop.day = TODAY + 9;
     shop.period = PERIOD_MORNING;
     shop.character = 0;
-    shop.room = ROOM_DUEL_ACADEMY_SHOP;
-    shop.unk_3_4 = 7;
-    shop.kind = SCHEDULE_SHOP;
-    shop.unk_4_4 = 0;
-    shop.unk_6_0 = 1;
+    SET_HIDDEN_PLAN(shop, SCHEDULE_SHOP, ROOM_DUEL_ACADEMY_SHOP);
     shop.event = 0;
     AddSaveDay(&shop);
     UpdateHeadChecksum();

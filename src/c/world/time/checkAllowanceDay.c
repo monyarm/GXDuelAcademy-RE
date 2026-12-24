@@ -4,7 +4,7 @@
 #include "structs/SaveData.h"
 
 s32 CheckAllowanceDay(void) {
-    if (SaveData.player.dorm == DORM_OBELISK || SaveData.player.rank <= 2u) {
+    if (SaveData.player.dorm == DORM_OBELISK || RANK_AT_LEAST(SaveData.player.rank, RANK_PRINCE_OF_GAMES)) {
         SysState.event = EVENT_LETTER_FROM_HOME;
         NextScreen = RunRoom;
     }

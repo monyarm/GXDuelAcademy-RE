@@ -150,6 +150,12 @@ def sale_cases(packs: list, registry: dict) -> str:
     return '\n'.join(out)
 
 
+def each_room(registry: dict) -> str:
+    """EACH_ROOM(X): X(<LOCATION>) for the rooms one can enter (not the school itself, which is the map)."""
+    return ' \\\n    '.join(['#define EACH_ROOM(X)', *(f'X({name.upper()})' for number, name in sorted(registry['room'][0].items())
+                                                          if 0 < number < 26)]) + '\n'
+
+
 def new_pack_days(packs: list, registry: dict) -> str:
     """PLAN_NEW_PACK_DAYS: the days in the first school year (from October 1, a Sunday) on which a pack
     comes out: the Tuesday of the week that has the month's fourth Friday."""
@@ -196,6 +202,8 @@ def main() -> int:
     registry = events.enums()
     files = {os.path.join(paths.GENERATED_INCLUDE_DIR, name): header(name, enums, registry)
              for name, enums in HEADERS.items()}
+    rooms_h = os.path.join(paths.GENERATED_INCLUDE_DIR, 'rooms.h')
+    files[rooms_h] = files[rooms_h].replace('#endif\n', each_room(registry) + '\n#endif\n')
     packs_h = os.path.join(paths.GENERATED_INCLUDE_DIR, 'packs.h')
     files[packs_h] = files[packs_h].replace('#endif\n', '\n'.join(
         f(shop.packs(), registry) for f in (restock_week_offset_cases, pack_kinds, sale_cases, new_pack_days)) + '\n#endif\n')

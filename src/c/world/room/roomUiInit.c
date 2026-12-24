@@ -46,6 +46,6 @@ s32 RoomUiInit(void) {
     RoomState.unk_154_6 = 0;
     RoomState.unk_154_7 = 0;
     CallsFastClearMemory(&EventWork, sizeof(EventWork));
-    RoomState.unk_144 = 0xFFFF;
+    RoomState.previous_song = 0xFFFF;
     return 1;
 }

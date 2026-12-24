@@ -1,10 +1,10 @@
 #include "global.h"
+#include "game/room.h"
 #include "structs/RoomDialog.h"
 #include "structs/RoomState.h"
 s32 Div(s32 a, s32 b);
 void DialogFormatSetup(u32 a0, u32 position, u32 size);
 void DialogSetTextAlignment(u32 alignment);
-void F_0809C9FC(u32 size, u32 a1);
 
 /* over 10 frames */
 s32 EventWindowOpen(void) {
@@ -22,7 +22,7 @@ s32 EventWindowOpen(void) {
         RoomDialog.frames_left--;
         width = Div((10 - RoomDialog.frames_left) * 30, 10);
         height = Div((10 - RoomDialog.frames_left) * 9, 10);
-        F_0809C9FC((u16)width | height << 16, 0);
+        DrawMessageWindow(WINDOW_SIZE(width, height), 0);
         return 0;
     }
 done:

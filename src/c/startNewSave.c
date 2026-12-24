@@ -18,7 +18,7 @@ void StartNewSave(void) {
     SAVE_SHOW_CUT_INS = 1;
     SAVE_JAPANESE_NAMES = 1;
     SetDP(0);
-    SaveData.player.rank = 12;
+    SaveData.player.rank = RANK_APPRENTICE_DUELIST;
     WriteStarterDecks();
     SaveData.today = 0;
     SaveData.room = 26;

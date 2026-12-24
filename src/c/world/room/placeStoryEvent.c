@@ -44,9 +44,9 @@ u32 PlaceStoryEvent(u32 room) {
             }
             break;
         case ROOM_OBELISK_BLUE_BOYS_DORM_FRONT_OF_DORM:
-            if (GetFlag(FLAG_SAW_HEROES_SCOLDED) == 1 && GetFlag(FLAG_BEAT_YUGIS_DECK) == 1 && rank <= 6 &&
-                SaveData.period <= 1u && !GetFlag(FLAG_KNOWS_BLAIRS_SECRET) &&
-                DayState.character_events[CHARACTER_BLAIR] == 0 &&
+            if (GetFlag(FLAG_SAW_HEROES_SCOLDED) == 1 && GetFlag(FLAG_BEAT_YUGIS_DECK) == 1 &&
+                RANK_AT_LEAST(rank, RANK_SHREWD_DUELIST) && SaveData.period <= 1u &&
+                !GetFlag(FLAG_KNOWS_BLAIRS_SECRET) && DayState.character_events[CHARACTER_BLAIR] == 0 &&
                 DayState.character_events[CHARACTER_ZANE] == 0) {
                 event = EVENT_BLAIRS_SECRET;
                 SaveData.characters[CHARACTER_BLAIR].room = room;

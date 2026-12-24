@@ -15,7 +15,8 @@ void RunPdaNewMail(void) {
             if (DrawPdaMenu()) PdaScreen.page_step = 1;
             break;
         case 1:
-            if (F_080C23E4(SysState.mail, SysState.mail_character, SysState.mail_kind, SysState.mail_value)) {
+            if (F_080C23E4(SysState.mail, SysState.mail_character, SysState.mail_expression,
+                           SysState.mail_room)) {
                 PdaScreen.substep = 0;
                 PdaScreen.page_step = 2;
             }

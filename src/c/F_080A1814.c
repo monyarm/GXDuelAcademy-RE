@@ -1,6 +1,7 @@
 #include "global.h"
+#include "game/room.h"
 
 void F_080A1814(void) {
     F_080BD478();
-    F_0809C9FC(589854, 1);
+    DrawMessageWindow(FULL_WINDOW, 1);
 }

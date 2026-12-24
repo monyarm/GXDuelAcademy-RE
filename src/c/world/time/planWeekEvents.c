@@ -47,10 +47,10 @@ s32 PlanWeekEvents(void) {
         event.period = PERIOD_MORNING;
         event.character = 0;
         event.room = ROOM_DUEL_ACADEMY_SHOP;
-        event.unk_3_4 = 7;
+        event.busy = BUSY_EVENT;
         event.kind = SCHEDULE_SHOP;
-        event.unk_4_4 = 0;
-        event.unk_6_0 = 1;
+        event.unused_4_4 = 0;
+        event.hidden = 1;
         event.event = 0;
         AddSaveDay(&event);
     }
@@ -79,7 +79,7 @@ s32 PlanWeekEvents(void) {
         SaveData.characters[CHARACTER_GERARD].present = 1;
         SetCounter(COUNTER_GERARD_ARRIVED, 30, 1, 1);
     }
-    if (SaveData.player.rank <= 2u && GetFlag(FLAG_BEAT_OBELISK_QUEENS) == 1) {
+    if (RANK_AT_LEAST(SaveData.player.rank, RANK_PRINCE_OF_GAMES) && GetFlag(FLAG_BEAT_OBELISK_QUEENS) == 1) {
         if (!SaveData.characters[CHARACTER_JASMINE].present) {
             SaveData.characters[CHARACTER_JASMINE].present = 1;
             SaveData.characters[CHARACTER_JASMINE].met = 1;
@@ -107,7 +107,8 @@ s32 PlanWeekEvents(void) {
             planned = 1;
         }
     }
-    if (dorm == DORM_SLIFER && SaveData.player.rank <= 7u && GetFlag(FLAG_CHAZZ_IS_ANGRY) == 1 &&
+    if (dorm == DORM_SLIFER && RANK_AT_LEAST(SaveData.player.rank, RANK_SUPERIOR_DUELIST) &&
+        GetFlag(FLAG_CHAZZ_IS_ANGRY) == 1 &&
         (!SaveData.counters[COUNTER_CHAZZ_ANGER_COOLDOWN].running ||
          SaveData.counters[COUNTER_CHAZZ_ANGER_COOLDOWN].count == 0) &&
         !GetFlag(FLAG_CHAZZ_LEFT) && count != 0) {
@@ -176,9 +177,9 @@ s32 PlanWeekEvents(void) {
                 event.room = ROOM_OBELISK_BLUE_BOYS_DORM_YOUR_ROOM;
                 break;
         }
-        event.unk_3_4 = 7;
+        event.busy = BUSY_EVENT;
         event.kind = SCHEDULE_EVENT;
-        event.unk_6_0 = 1;
+        event.hidden = 1;
         event.event = EVENT_GERARD_INTERVIEW;
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_NIGHT))) {
             count = left;
@@ -187,8 +188,8 @@ s32 PlanWeekEvents(void) {
     }
     if ((SaveData.counters[COUNTER_AMBUSH_WINS_AGAINST_CHAZZ].count > 1u ||
          SaveData.counters[COUNTER_WINS_AGAINST_CHAZZ].count > 9u) &&
-        !GetFlag(FLAG_CHAZZ_LEFT) && dorm <= DORM_RA && rank <= 10 && count != 0 && chazz_planned == 0 &&
-        !FindLastAppointment(TODAY, TODAY + 7, CHARACTER_CHAZZ)) {
+        !GetFlag(FLAG_CHAZZ_LEFT) && dorm <= DORM_RA && RANK_AT_LEAST(rank, RANK_AVERAGE_DUELIST) &&
+        count != 0 && chazz_planned == 0 && !FindLastAppointment(TODAY, TODAY + 7, CHARACTER_CHAZZ)) {
         SET_EVENT(event, CHARACTER_CHAZZ, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_CHAZZ_LEAVES);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING))) {
             count = left;
@@ -198,8 +199,8 @@ s32 PlanWeekEvents(void) {
     }
     if (SaveData.counters[COUNTER_DAYS_SINCE_RA].running)
         if (SaveData.counters[COUNTER_DAYS_SINCE_RA].count == 0 && GetFlag(FLAG_BEAT_PSYCHO_TORREY) == 1 &&
-            rank <= 7 && GetFlag(FLAG_HEARD_GHOST_VOICES) == 1 && !GetFlag(FLAG_CARD_THIEF_CAUGHT) &&
-            count > 2) {
+            RANK_AT_LEAST(rank, RANK_SUPERIOR_DUELIST) && GetFlag(FLAG_HEARD_GHOST_VOICES) == 1 &&
+            !GetFlag(FLAG_CARD_THIEF_CAUGHT) && count > 2) {
             u16 *time;
             u32 first, second, i, k, done;
 
@@ -258,16 +259,17 @@ s32 PlanWeekEvents(void) {
         }
     }
     if (SaveData.counters[COUNTER_DAMON_MISSING].running == 1 &&
-        SaveData.counters[COUNTER_DAMON_MISSING].count == 0 && rank <= 6 && !GetFlag(FLAG_DAMON_RETURNED) &&
-        count != 0) {
+        SaveData.counters[COUNTER_DAMON_MISSING].count == 0 && RANK_AT_LEAST(rank, RANK_SHREWD_DUELIST) &&
+        !GetFlag(FLAG_DAMON_RETURNED) && count != 0) {
         SET_EVENT(event, CHARACTER_DAMON, ROOM_OBELISK_BLUE_BOYS_DORM_FRONT_OF_DORM, EVENT_DAMON_FOUND);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_NIGHT))) {
             count = left;
             planned = 1;
         }
     }
-    if (rank <= 9 && dorm <= DORM_RA && !GetFlag(FLAG_CROWLER_HIRED_SHADOW_DUELIST) &&
-        SaveData.characters[CHARACTER_CHAZZ].present && chazz_leaves == 0 && count != 0) {
+    if (RANK_AT_LEAST(rank, RANK_FIERY_DUELIST) && dorm <= DORM_RA &&
+        !GetFlag(FLAG_CROWLER_HIRED_SHADOW_DUELIST) && SaveData.characters[CHARACTER_CHAZZ].present &&
+        chazz_leaves == 0 && count != 0) {
         wins = GetDuelStatByType(CHARACTER_ALEXIS, DUEL_STAT_WINS) +
                GetDuelStatByType(CHARACTER_CHAZZ, DUEL_STAT_WINS) +
                GetDuelStatByType(CHARACTER_ZANE, DUEL_STAT_WINS) +
@@ -295,8 +297,9 @@ s32 PlanWeekEvents(void) {
     }
     event_day = GetEventDay(0, 11, 2);
     if (SaveData.today > event_day - 7 && SaveData.today <= event_day &&
-        SaveData.characters[CHARACTER_CHAZZ].met && dorm == DORM_SLIFER && rank > 10 &&
-        !GetFlag(FLAG_HEARD_RAISE_YOUR_RANK) && !GetFlag(FLAG_RAISE_YOUR_RANK_RUMOR_PLANNED)) {
+        SaveData.characters[CHARACTER_CHAZZ].met && dorm == DORM_SLIFER &&
+        RANK_BELOW(rank, RANK_AVERAGE_DUELIST) && !GetFlag(FLAG_HEARD_RAISE_YOUR_RANK) &&
+        !GetFlag(FLAG_RAISE_YOUR_RANK_RUMOR_PLANNED)) {
         SET_EVENT(event, CHARACTER_CHAZZ, ROOM_OBELISK_BLUE_BOYS_DORM_FRONT_OF_DORM,
                   EVENT_RAISE_YOUR_RANK_RUMOR);
         if (PLANNED(PlanAfter(free, count, event_day - SaveData.today, PERIOD_AFTERNOON, &event))) {
@@ -305,8 +308,8 @@ s32 PlanWeekEvents(void) {
             planned = 1;
         }
     }
-    if (rank >= 8 && rank <= 10 && dorm == DORM_SLIFER && !GetFlag(FLAG_HEARD_CHAZZ_LOSES_TEMPER) &&
-        !GetFlag(FLAG_CHAZZ_LOSES_TEMPER_RUMOR_PLANNED)) {
+    if (rank >= RANK_CALM_DUELIST && RANK_AT_LEAST(rank, RANK_AVERAGE_DUELIST) && dorm == DORM_SLIFER &&
+        !GetFlag(FLAG_HEARD_CHAZZ_LOSES_TEMPER) && !GetFlag(FLAG_CHAZZ_LOSES_TEMPER_RUMOR_PLANNED)) {
         SET_EVENT(event, CHARACTER_CRONY_A, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_CHAZZ_LOSES_TEMPER_RUMOR);
         if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING)) ||
             PLANNED(PlanAfter(free, count, 0, PERIOD_AFTERNOON, &event))) {
@@ -371,9 +374,9 @@ s32 PlanWeekEvents(void) {
         room = ROOM_DUEL_ACADEMY_CLASSROOM;
         if (dorm == DORM_SLIFER) room = ROOM_SLIFER_RED_DORM_CAFETERIA;
         event.room = room;
-        event.unk_3_4 = 7;
+        event.busy = BUSY_EVENT;
         event.kind = SCHEDULE_EVENT;
-        event.unk_6_0 = 1;
+        event.hidden = 1;
         event.event = EVENT_SCHOOL_REPRESENTATIVE_RUMOR;
         left = PlanInPeriod(free, count, &event, PERIOD_MORNING);
         if (left == count) {
@@ -403,7 +406,7 @@ s32 PlanWeekEvents(void) {
     if (SaveData.counters[COUNTER_DAYS_SINCE_RA].running &&
         SaveData.counters[COUNTER_DAYS_SINCE_RA].count <= 9u && !GetFlag(FLAG_CARD_THIEF_CAUGHT) &&
         !GetFlag(FLAG_HEARD_CARD_THIEF) && !GetFlag(FLAG_CARD_THIEF_RUMOR_PLANNED)) {
-        if (rank > 7) {
+        if (RANK_BELOW(rank, RANK_SUPERIOR_DUELIST)) {
             SET_EVENT(event, CHARACTER_JADEN, ROOM_DUEL_ACADEMY_CLASSROOM, EVENT_CARD_THIEF_RUMOR);
             if (PLANNED(PlanInPeriod(free, count, &event, PERIOD_MORNING)) ||
                 PLANNED(PlanInPeriod(free, count, &event, PERIOD_AFTERNOON)) ||
@@ -445,9 +448,9 @@ s32 PlanWeekEvents(void) {
     if (date.month == 12 && (date.day >= 5 && date.day <= 11) && !GetFlag(FLAG_HEARD_CHRISTMAS) &&
         !GetFlag(FLAG_CHRISTMAS_RUMOR_PLANNED)) {
         event.room = ROOM_DUEL_ACADEMY_CLASSROOM;
-        event.unk_3_4 = 7;
+        event.busy = BUSY_EVENT;
         event.kind = SCHEDULE_EVENT;
-        event.unk_6_0 = 1;
+        event.hidden = 1;
         switch (SaveData.player.dorm) {
             case DORM_SLIFER:
                 event.character = CHARACTER_JADEN;
@@ -480,9 +483,9 @@ s32 PlanWeekEvents(void) {
     if (date_2.month == 1 && (date_2.day >= 25 && date_2.day <= 31) && !GetFlag(FLAG_HEARD_VALENTINE) &&
         !GetFlag(FLAG_VALENTINE_RUMOR_PLANNED)) {
         event.room = ROOM_DUEL_ACADEMY_CLASSROOM;
-        event.unk_3_4 = 7;
+        event.busy = BUSY_EVENT;
         event.kind = SCHEDULE_EVENT;
-        event.unk_6_0 = 1;
+        event.hidden = 1;
         switch (SaveData.player.dorm) {
             case DORM_SLIFER:
                 event.character = CHARACTER_CHUMLEY;

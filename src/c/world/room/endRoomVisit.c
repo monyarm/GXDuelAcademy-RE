@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/room.h"
 #include "game/calendar.h"
 #include "structs/RoomState.h"
 #include "structs/SaveData.h"
@@ -21,13 +22,13 @@ s32 EndRoomVisit(void) {
             SysState.mail_waiting = 1;
             SysState.mail = RoomState.new_mail.mail;
             SysState.mail_character = RoomState.new_mail.character;
-            SysState.mail_value = RoomState.new_mail.room;
-            SysState.step_1 = 4;
+            SysState.mail_room = RoomState.new_mail.room;
+            NEXT_NIGHT_ROOM_STEP(NIGHT_ROOM_YOU_HAVE_MAIL);
         } else if (WEEKDAY(SaveData.today) == FRIDAY) {
             FadeOutMusic();
-            SysState.step_1 = 12;
+            NEXT_NIGHT_ROOM_STEP(NIGHT_ROOM_WEEKEND);
         } else {
-            SysState.step_1 = 5;
+            NEXT_NIGHT_ROOM_STEP(NIGHT_ROOM_SHOW_MENU);
         }
         return 1;
     }

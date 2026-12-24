@@ -33,32 +33,32 @@ void ClearFlag(u16 flag);
     }
 
 /* the event `plan` but for its day; the three differ in the order of the last fields */
-#define SET_PLAN(period_, room_, unk_3_4_, kind_, character_, script_) \
-    plan.period = period_;                                             \
-    plan.room = room_;                                                 \
-    plan.unk_3_4 = unk_3_4_;                                           \
-    plan.kind = kind_;                                                 \
-    plan.character = character_;                                       \
-    plan.event = script_;                                              \
-    plan.unk_4_4 = 0;                                                  \
-    plan.unk_6_0 = 0
+#define SET_PLAN(period_, room_, busy_, kind_, character_, script_) \
+    plan.period = period_;                                          \
+    plan.room = room_;                                              \
+    plan.busy = busy_;                                              \
+    plan.kind = kind_;                                              \
+    plan.character = character_;                                    \
+    plan.event = script_;                                           \
+    plan.unused_4_4 = 0;                                            \
+    plan.hidden = 0
 #define SET_CHAZZ_PLAN(period_, room_, character_, script_) \
     plan.period = period_;                                  \
     plan.room = room_;                                      \
-    plan.unk_3_4 = 7;                                       \
+    plan.busy = BUSY_EVENT;                                 \
     plan.kind = SCHEDULE_EVENT;                             \
     plan.character = character_;                            \
     plan.event = script_;                                   \
-    plan.unk_6_0 = 1;                                       \
-    plan.unk_4_4 = 0
-#define SET_SCHOOL_PLAN(period_, room_, kind_, unk_6_0_, character_, script_) \
-    plan.period = period_;                                                    \
-    plan.room = room_;                                                        \
-    plan.unk_3_4 = 7;                                                         \
-    plan.kind = kind_;                                                        \
-    plan.unk_4_4 = 0;                                                         \
-    plan.unk_6_0 = unk_6_0_;                                                  \
-    plan.character = character_;                                              \
+    plan.hidden = 1;                                        \
+    plan.unused_4_4 = 0
+#define SET_SCHOOL_PLAN(period_, room_, kind_, hidden_, character_, script_) \
+    plan.period = period_;                                                   \
+    plan.room = room_;                                                       \
+    plan.busy = BUSY_EVENT;                                                  \
+    plan.kind = kind_;                                                       \
+    plan.unused_4_4 = 0;                                                     \
+    plan.hidden = hidden_;                                                   \
+    plan.character = character_;                                             \
     plan.event = script_
 
 /* the events of every year (yearly_events.h, from calendar.json) */
@@ -75,18 +75,18 @@ void ClearFlag(u16 flag);
         left = GetNthWeekdayOfMonth(today.year + 1, month_, n_, weekday_) - SaveData.today;                 \
         if ((u32)left <= 366) {                                                                             \
             plan.day = left + TODAY;                                                                        \
-            SET_PLAN(period_, room_, 7, SCHEDULE_EVENT, character_, event_);                                \
+            SET_PLAN(period_, room_, BUSY_EVENT, SCHEDULE_EVENT, character_, event_);                       \
             ADD_YEARLY_EVENT(flag);                                                                         \
         }                                                                                                   \
     }
-#define PLAN_DATE(month_, day_, period_, room_, character_, event_, flag)    \
-    if (!GetFlag(flag)) {                                                    \
-        days = DAYS_UNTIL(GetNextDate(month_, day_));                        \
-        if (days <= 366) {                                                   \
-            plan.day = days + TODAY;                                         \
-            SET_PLAN(period_, room_, 7, SCHEDULE_EVENT, character_, event_); \
-            ADD_YEARLY_EVENT(flag);                                          \
-        }                                                                    \
+#define PLAN_DATE(month_, day_, period_, room_, character_, event_, flag)             \
+    if (!GetFlag(flag)) {                                                             \
+        days = DAYS_UNTIL(GetNextDate(month_, day_));                                 \
+        if (days <= 366) {                                                            \
+            plan.day = days + TODAY;                                                  \
+            SET_PLAN(period_, room_, BUSY_EVENT, SCHEDULE_EVENT, character_, event_); \
+            ADD_YEARLY_EVENT(flag);                                                   \
+        }                                                                             \
     }
 /* without a character: the same fields in another order */
 #define PLAN_DATE_ALONE(month_, day_, period_, room_, character_, event_, flag) \
@@ -95,13 +95,13 @@ void ClearFlag(u16 flag);
         if (days <= 366) {                                                      \
             plan.day = days + TODAY;                                            \
             plan.period = period_;                                              \
-            plan.unk_3_4 = 7;                                                   \
+            plan.busy = BUSY_EVENT;                                             \
             plan.kind = SCHEDULE_EVENT;                                         \
             plan.room = room_;                                                  \
             plan.character = character_;                                        \
             plan.event = event_;                                                \
-            plan.unk_4_4 = 0;                                                   \
-            plan.unk_6_0 = 0;                                                   \
+            plan.unused_4_4 = 0;                                                \
+            plan.hidden = 0;                                                    \
             ADD_YEARLY_EVENT(flag);                                             \
         }                                                                       \
     }
@@ -112,7 +112,7 @@ void ClearFlag(u16 flag);
         if (IN_CALENDAR(day)) {                                                         \
             MoveEventEarlier(day, period_);                                             \
             plan.day = DAYS_UNTIL(day) + TODAY;                                         \
-            SET_PLAN(period_, room_, 7, SCHEDULE_EVENT, character_, event_);            \
+            SET_PLAN(period_, room_, BUSY_EVENT, SCHEDULE_EVENT, character_, event_);   \
             ADD_YEARLY_EVENT(flag);                                                     \
         }                                                                               \
     }

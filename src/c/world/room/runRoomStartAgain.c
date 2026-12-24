@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/room.h"
 #include "structs/EndingScreen.h"
 #include "game/steps.h"
 #include "structs/RoomState.h"
@@ -26,7 +27,7 @@ s32 RunRoomStartAgain(void) {
     if (SysState.step_2 == 6) {
         F_0809C030();
         F_080A1814();
-        SysState.step_1 = 14;
+        NEXT_NIGHT_ROOM_STEP(NIGHT_ROOM_ADVANCE_TIME);
         return 1;
     }
     return 0;

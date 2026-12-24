@@ -1,4 +1,5 @@
 #include "global.h"
+#include "game/room.h"
 #include "structs/RoomState.h"
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
@@ -15,7 +16,7 @@ s32 RunRoomTimedDuelSelect(void) {
         case 0:
             if (FadeOut(SAVE_ANIMATION_SPEED + 1) == 1) {
                 REG_DISPCNT = 0;
-                RoomState.unk_144 = GetPlayingSong();
+                RoomState.previous_song = GetPlayingSong();
                 RoomCleanupForMenu(0);
                 SysState.step_2++;
             }
@@ -27,7 +28,7 @@ s32 RunRoomTimedDuelSelect(void) {
             if (RunTimedDuelSelect() == 1) SysState.step_2++;
             break;
         case 3:
-            SysState.step_1 = 0;
+            NEXT_NIGHT_ROOM_STEP(NIGHT_ROOM_LOAD_SCREEN);
             SysState.step_2 = 0;
             SysState.step_3 = 0;
             SysState.step_4 = 0;

@@ -17,7 +17,7 @@
         switch (SysState.step_2) {                            \
             case 0:                                           \
                 if (FadeOut(SAVE_ANIMATION_SPEED + 1) == 1) { \
-                    SysState.unk_220 = MapCursor.area;        \
+                    SysState.map_area = MapCursor.area;       \
                     SysState.step_2++;                        \
                 }                                             \
                 break;                                        \

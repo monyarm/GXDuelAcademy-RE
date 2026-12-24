@@ -13,7 +13,7 @@ struct EventCommand
 s32 RoomScriptExecutor(void) {
     const struct EventCommand *command = (const struct EventCommand *)RoomState.script;
 
-    RoomState.unk_154_3 = 1;
+    RoomState.reload_background = 1;
     while (command->opcode & 0x800) {
         table_17D6F98[command->opcode & 0x7FF]((const u16 *)command + 1);
         RoomState.script += command->halfwords;

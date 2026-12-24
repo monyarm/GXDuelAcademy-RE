@@ -1,11 +1,12 @@
 #include "global.h"
+#include "game/room.h"
 #include "structs/EndingScreen.h"
 #include "structs/SysState.h"
 #include "structs/TextState.h"
 #include "game/steps.h"
 #include "structs/RoomState.h"
 
-#define HAS_FRAME_WORK(step) ((step) != 0 && (step) != 23)
+#define HAS_FRAME_WORK(step) ((step) != NIGHT_ROOM_INIT && (step) != NIGHT_ROOM_END_DAY)
 
 extern const StepFunc night_room_steps[];
 

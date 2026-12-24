@@ -36,16 +36,16 @@ struct RoomState
     u8 unk_FA[0x46];
     /* 0x110.. overlaps MapScreen (0x03001930): the room and map screens share this work area */
     u32 unk_140;
-    u16 unk_144;
+    u16 previous_song; /* played before a menu; 0xFFFF: none */
     u16 unk_146;
     u16 unk_148;
     u16 mail_event; /* if not 0, new_mail arrives after the visit (ChooseMail) */
     struct NewMail new_mail;
     void (*unk_150)(void); /* called each frame unless NULL (ScrollRoomBackgrounds) */
     u8 unk_154_0:1;
-    u8 command_started:1; /* the running command has done its first frame */
-    u8 script_jumped:1;   /* the command set script itself */
-    u8 unk_154_3:1;
+    u8 command_started:1;   /* the running command has done its first frame */
+    u8 script_jumped:1;     /* the command set script itself */
+    u8 reload_background:1; /* a script ran since it was loaded */
     u8 unk_154_4:1;
     u8 unk_154_5:1;
     u8 unk_154_6:1;

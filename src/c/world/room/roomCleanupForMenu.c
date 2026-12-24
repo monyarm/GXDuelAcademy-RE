@@ -28,7 +28,7 @@ void RoomCleanupForMenu(u16 music) {
     RoomState.unk_155_0 = 0;
     RoomState.unk_155_3 = 0;
     if (music == 1) {
-        RoomState.unk_144 = GetPlayingSong();
+        RoomState.previous_song = GetPlayingSong();
         FadeOutMusic();
     }
 }

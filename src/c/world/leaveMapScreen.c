@@ -18,7 +18,7 @@ s32 LeaveMapScreen(void) {
     if (MapScreen.next_screen != NULL) StartScreen(MapScreen.next_screen);
     else {
         StartScreen(RunRoom);
-        SysState.unk_220 = 0xFFFF;
+        SysState.map_area = 0xFFFF;
         if (SaveData.player.dorm == DORM_SLIFER) {
             if (SaveData.room == 20) {
                 SaveData.counters[COUNTER_DAYS_IN_MY_ROOM].running = 1;

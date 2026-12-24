@@ -13,7 +13,7 @@ s32 FormatDayRecord(u32 day, u16 n, char *out) {
     char text[256];
     u32 record = FindSaveDay(day, n);
 
-    if (record != 0 && SaveData.days[record].unk_6_0 == 0) {
+    if (record != 0 && SaveData.days[record].hidden == 0) {
         if (out != NULL) {
             if (SaveData.days[record].kind == 3) {
                 ReplaceStringInTemplate(text, str_5_s_7_and_5_s_7,

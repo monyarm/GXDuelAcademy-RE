@@ -65,7 +65,7 @@
   "step": {
     "0":  {"name": "end", "note": "end of script (handler also rolls a daily random flag)"},
     "1":  {"name": "wait", "params": ["int"], "note": "wait n frames"},
-    "3":  {"name": "window_open", "note": "grow the dialog window to 30x9 tiles (F_0809C9FC)"},
+    "3":  {"name": "window_open", "note": "grow the dialog window to 30x9 tiles (DrawMessageWindow)"},
     "4":  {"name": "window_close", "note": "shrink the dialog window away"},
     "5":  {"name": "say", "params": ["text", "character"], "note": "show text with the speaker's portrait (36 = ?)"},
     "6":  {"name": "npc_move", "params": [{"pack": [["character", 0, 8], ["position", 8, 7], ["int", 15, 1]]}, "int"],

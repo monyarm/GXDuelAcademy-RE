@@ -85,7 +85,7 @@ u32 AdvanceTime(void) {
                 day->period = PERIOD_CURRENT_PERIOD;
                 day->character = CHARACTER_BASTION;
                 day->room = ROOM_CURRENT_ROOM;
-                day->unk_3_4 = 0;
+                day->busy = 0;
             }
         }
         SortSaveDays();
