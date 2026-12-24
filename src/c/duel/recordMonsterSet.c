@@ -16,7 +16,7 @@ void RecordMonsterSet(u32 player, u16 location, u16 a2, u16 kind) {
     MonsterRecord.unk_8_0 = 7;
     MonsterRecord.face_up = a2;
     MonsterRecord.defense_position = 0;
-    MonsterRecord.unk_5E_2 = 4;
-    MonsterRecord.unk_5C = kind | 4;
+    MonsterRecord.kind = 4;
+    MonsterRecord.flags = kind | 4;
     ProcessMonsterRecord();
 }

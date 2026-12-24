@@ -3,7 +3,7 @@
 #include "structs/SaveData.h"
 #include "structs/SysState.h"
 #include "structs/TimedDuelScreen.h"
-void F_080EA6E4(u16 x);
+void StartLineScroll(u16 x);
 void DrawPuzzleLevelBar(s32 x, s32 y, s32 level);
 void DrawPuzzleLevelTitle(s32 y, s32 level);
 void ShowPuzzleTitle(u16 number, u16 puzzle);

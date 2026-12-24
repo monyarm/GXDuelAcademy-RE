@@ -20,8 +20,8 @@ s32 FlipMonsterFaceUp(void) {
             MonsterRecord.step++;
             break;
         case 1:
-            if (F_0806CE2C(MonsterRecord.player, MonsterRecord.location, MonsterRecord.unk_5E_2,
-                           MonsterRecord.unk_5C)) {
+            if (F_0806CE2C(MonsterRecord.player, MonsterRecord.location, MonsterRecord.kind,
+                           MonsterRecord.flags)) {
                 MonsterRecord.unk_5E_13 = 0;
                 if (IsFlipEffectMonster(MonsterRecord.card) &&
                     CanActivateOutsideChain(MonsterRecord.player, MonsterRecord.location) &&

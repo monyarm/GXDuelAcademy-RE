@@ -16,19 +16,19 @@ s32 QueueDuelCommandNoArgs(u16 command);
 
 /* one frame of what MonsterRecord asks for; 0 when it is done */
 s32 RunMonsterRecord(void) {
-    if (MonsterRecord.unk_5E_0) {
+    if (MonsterRecord.active) {
         if (!MonsterRecord.unk_5E_1 || !MonsterRecord.player) {
-            switch (MonsterRecord.unk_5E_2) {
+            switch (MonsterRecord.kind) {
                 case 1:
                     if (!F_0806EF38()) return 1;
                     break;
-                case 2:
+                case MONSTER_RECORD_FLIP_SUMMON:
                     if (!FlipMonsterFaceUp()) return 1;
                     break;
                 case 4:
                     if (!F_08071180()) return 1;
                     break;
-                case 3:
+                case MONSTER_RECORD_SPECIAL_SUMMON:
                     if (!RunMonsterRecordSummon()) return 1;
                     break;
                 case 5:
@@ -44,10 +44,10 @@ s32 RunMonsterRecord(void) {
         } else {
             if (!DuelEngine.unk_350_0) return 1;
         }
-        MonsterRecord.unk_5E_0 = 0;
+        MonsterRecord.active = 0;
         QueueActionParams(8, 255, 0);
         PlayDuelMusic();
         if (MonsterRecord.unk_5E_1 && !MonsterRecord.player) QueueDuelCommandNoArgs(0xF05B);
     }
-    return MonsterRecord.unk_5E_0;
+    return MonsterRecord.active;
 }

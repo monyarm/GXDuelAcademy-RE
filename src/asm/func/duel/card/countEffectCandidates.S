@@ -1673,7 +1673,7 @@ CountEffectCandidates:
     cmp	sl, r0
     beq	.L_F_0805BC34_skip_2
     add	r0, r2, #0
-    bl	F_0800B6E8
+    bl	AddToListOnce
 .L_F_0805BC34_skip_2:
     add	r6, #1
     ldrh	r1, [r4, #30]
@@ -1774,7 +1774,7 @@ CountEffectCandidates:
     beq	.L_F_0805BCAC_skip_2
 .L_F_0805BCAC_skip_5:
     add	r0, r2, #0
-    bl	F_0800B6E8
+    bl	AddToListOnce
 .L_F_0805BCAC_skip_2:
     add	r6, #1
     ldrh	r1, [r7, #30]
@@ -2298,7 +2298,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_0805C178_skip_2
     add	r0, r4, #0
-    bl	F_0800B6E8
+    bl	AddToListOnce
 .L_F_0805C178_skip_2:
     add	r6, #1
     mov	r3, r9
@@ -5039,7 +5039,7 @@ CountEffectCandidates:
     beq	.L_F_0805D6E8_skip_11
 .L_F_0805D6E8_skip_13:
     add	r0, r2, #0
-    bl	F_0800B6E8
+    bl	AddToListOnce
 .L_F_0805D6E8_skip_11:
     add	r6, #1
     ldrh	r3, [r7, #30]
@@ -5947,7 +5947,7 @@ CountEffectCandidates:
     beq	.L_F_0805E000_skip_2
 .L_F_0805E000_skip_5:
     add	r0, r4, #0
-    bl	F_0800B6E8
+    bl	AddToListOnce
 .L_F_0805E000_skip_2:
     add	r6, #1
     ldr	r2, [sp, #144]
@@ -6009,7 +6009,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_0805E0FC_skip_2
     add	r0, r4, #0
-    bl	F_0800B6E8
+    bl	AddToListOnce
 .L_F_0805E0FC_skip_2:
     add	r6, #1
     ldrh	r4, [r7, #30]
@@ -6827,7 +6827,7 @@ CountEffectCandidates:
     beq	.L_F_0805E794_skip_2
 .L_F_0805E794_skip_5:
     add	r0, r3, #0
-    bl	F_0800B6E8
+    bl	AddToListOnce
 .L_F_0805E794_skip_2:
     add	r6, #1
     ldrh	r3, [r7, #30]
@@ -11076,7 +11076,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_08060B80_skip_2
     add	r0, r4, #0
-    bl	F_0800B6E8
+    bl	AddToListOnce
 .L_F_08060B80_skip_2:
     add	r6, #1
     mov	r3, r9
@@ -11640,7 +11640,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_08060FF0_skip_4
     add	r0, r4, #0
-    bl	F_0800B6E8
+    bl	AddToListOnce
 .L_F_08060FF0_skip_4:
     add	r6, #1
     mov	r3, r9
@@ -11702,7 +11702,7 @@ CountEffectCandidates:
     cmp	r0, #0
     beq	.L_F_080610A4_skip_2
     add	r0, r4, #0
-    bl	F_0800B6E8
+    bl	AddToListOnce
 .L_F_080610A4_skip_2:
     add	r6, #1
     mov	r3, r9

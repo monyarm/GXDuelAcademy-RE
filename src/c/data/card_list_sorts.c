@@ -6,7 +6,7 @@ s32 CompareCardNumbers(u16 list, s32 a, s32 b);
 s32 CompareCardNames(u16 list, s32 a, s32 b);
 s32 CompareCardAtk(u16 list, s32 a, s32 b);
 s32 CompareCardDef(u16 list, s32 a, s32 b);
-s32 F_080B7154(u16 list, s32 a, s32 b);
+s32 CompareCardKinds(u16 list, s32 a, s32 b);
 s32 CompareCardRaces(u16 list, s32 a, s32 b);
 s32 CompareCardAttributes(u16 list, s32 a, s32 b);
 s32 CompareCardSubtypes(u16 list, s32 a, s32 b);
@@ -18,7 +18,7 @@ s32 CompareCardListUnowned(u16 list, s32 a, s32 b);
 /* the orders of a card list */
 const CompareCardListEntries card_list_sorts[] = {
     CompareCardNumbers, CompareCardNames,   CompareCardAtk,        CompareCardDef,
-    F_080B7154,         CompareCardRaces,   CompareCardAttributes, CompareCardSubtypes,
+    CompareCardKinds,   CompareCardRaces,   CompareCardAttributes, CompareCardSubtypes,
     CompareCardLevels,  CompareListEntries, CompareListOrder,      CompareCardListUnowned,
 };
 

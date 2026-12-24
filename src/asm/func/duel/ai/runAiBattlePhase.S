@@ -171,7 +171,7 @@ RunAiBattlePhase:
     beq	.L_skip_8
     movs	r0, #1
     add	r1, r5, #0
-    bl	F_0806C578
+    bl	RecordFlipSummon
     b	.L_skip_18
     .ltorg
 .L_skip_9:

@@ -2,10 +2,10 @@
 #include "game/room.h"
 #include "structs/SysState.h"
 
-void F_0809C8FC(void);
+void CreateRoomDate(void);
 
 s32 F_0809E468(void) {
-    if (!SysState.date_shown) F_0809C8FC();
+    if (!SysState.date_shown) CreateRoomDate();
     else NEXT_NIGHT_ROOM_STEP(NIGHT_ROOM_LOAD_SCREEN);
     return 1;
 }

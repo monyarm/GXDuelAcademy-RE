@@ -1,6 +1,13 @@
 #ifndef MONSTER_RECORD_H
 #define MONSTER_RECORD_H
 
+enum MonsterRecordKind
+{
+    MONSTER_RECORD_FLIP_SUMMON = 2,
+    MONSTER_RECORD_SPECIAL_SUMMON = 3, /* in the first free zone (RecordMonsterSummon) */
+};
+
+/* what a monster of the duel is about to do; RunMonsterRecord shows and does it */
 struct MonsterRecord
 {
     u16 card;
@@ -15,10 +22,10 @@ struct MonsterRecord
     u8 unk_8_0:4;
     u8 unk_8_4:4;
     u8 unk_9[0x53];
-    u16 unk_5C;
-    u8 unk_5E_0:1;
+    u16 flags;
+    u8 active:1;
     u8 unk_5E_1:1;
-    u8 unk_5E_2:4;
+    u8 kind:4; /* enum MonsterRecordKind */
     u16 step:7;
     u16 unk_5E_13:7 __attribute__((packed));
     u16 unk_60_4:8;

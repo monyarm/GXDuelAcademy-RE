@@ -396,7 +396,7 @@ F_080C3140:
     lsr	r0, r1, #28
     cmp	r0, r9
     beq	.L_skip_24
-    bl	F_080C2D40
+    bl	DrawDuelistBio
     movs	r0, #0
     bl	PlaySfx
 .L_skip_24:
@@ -630,7 +630,7 @@ F_080C3140:
     ldrb	r0, [r0, #0]
     lsl	r0, r0, #28
     lsr	r0, r0, #28
-    bl	F_080C2D40
+    bl	DrawDuelistBio
     ldr	r1, =PdaScreen
     ldrh	r0, [r1, #18]
     sub	r0, #1

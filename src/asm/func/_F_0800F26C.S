@@ -318,7 +318,7 @@ F_0800F26C:
     .ltorg
 .L_case_5:
     add	r0, r7, #0
-    bl	F_08011598
+    bl	RemoveFromGraveyard
     ldr	r3, =card_number_to_id
     ldr	r2, =Duelist
     lsl	r0, r6, #2

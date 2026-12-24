@@ -32,7 +32,7 @@ u16 FadeInOpenedPack(void);
 u16 F_080D17EC(void);
 u16 F_080D1958(void);
 u16 InitOpenedCardList(void);
-u16 F_080D18EC(void);
+u16 RunOpenedCardList(void);
 u16 ClosePackOpening(void);
 
 /* PulsePdaCursor goes up and down through them */
@@ -72,6 +72,6 @@ const StepFunc day_steps[] = {
 
 /* RunPackOpening */
 const StepFunc pack_opening_steps[] = {
-    FadeInOpenedPack, F_080D17EC,       F_080D1958, InitOpenedCardList, FadeInOpenedPack, F_080D18EC,
+    FadeInOpenedPack, F_080D17EC,       F_080D1958, InitOpenedCardList, FadeInOpenedPack, RunOpenedCardList,
     F_080D1958,       ClosePackOpening, NULL,
 };

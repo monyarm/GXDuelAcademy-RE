@@ -154,7 +154,7 @@ F_08078688:
     beq	.L_skip_12
     b	.L_skip_2
 .L_skip_12:
-    bl	F_08077F68
+    bl	FlipSummonSelected
     b	.L_return
 .L_case_6:
     ldr	r3, =BattleState

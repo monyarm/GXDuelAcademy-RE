@@ -190,7 +190,7 @@ F_080C23E4:
     ldrh	r1, [r0, #0]
     ldrh	r2, [r6, #0]
     add	r0, r7, #0
-    bl	F_080C201C
+    bl	DrawDuelistReply
     ldr	r1, =REG_WIN0H
     ldr	r2, =0x000078F0
     add	r0, r2, #0

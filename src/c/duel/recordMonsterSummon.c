@@ -20,7 +20,7 @@ void RecordMonsterSummon(u32 player, u16 location, u16 defense, u16 face_up, u16
     MonsterRecord.unk_8_0 = 7;
     MonsterRecord.face_up = face_up;
     MonsterRecord.defense_position = defense;
-    MonsterRecord.unk_5E_2 = 3;
-    MonsterRecord.unk_5C = flags | 4;
+    MonsterRecord.kind = MONSTER_RECORD_SPECIAL_SUMMON;
+    MonsterRecord.flags = flags | 4;
     ProcessMonsterRecord();
 }

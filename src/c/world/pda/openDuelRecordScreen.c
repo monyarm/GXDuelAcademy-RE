@@ -5,7 +5,7 @@
 #include "structs/PdaRecordScreen.h"
 #include "structs/PdaScreen.h"
 void F_080C29F4(void);
-void F_080C2D40(u32 duelist);
+void DrawDuelistBio(u32 duelist);
 extern const u16 ui_pda_schedule_panels_pal[];
 extern const u8 ui_pda_schedule_panels[];
 
@@ -20,7 +20,7 @@ s32 OpenDuelRecordScreen(void) {
             PdaScreen.substep++;
             break;
         case 1:
-            F_080C2D40(PdaRecordScreen.duelist);
+            DrawDuelistBio(PdaRecordScreen.duelist);
             PdaScreen.substep++;
             break;
         case 2:

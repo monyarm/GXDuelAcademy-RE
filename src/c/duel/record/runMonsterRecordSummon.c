@@ -29,8 +29,8 @@ s32 RunMonsterRecordSummon(void) {
             MonsterRecord.unk_5E_13 = 0;
             return 0;
         case 3:
-            if (!F_0806CE2C(MonsterRecord.player, MonsterRecord.location, MonsterRecord.unk_5E_2,
-                            MonsterRecord.unk_5C))
+            if (!F_0806CE2C(MonsterRecord.player, MonsterRecord.location, MonsterRecord.kind,
+                            MonsterRecord.flags))
                 return 0;
             MonsterRecord.unk_5E_13 = 0;
             MonsterRecord.step++;

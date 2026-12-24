@@ -2,7 +2,7 @@
 #include "audio_ids.h"
 #include "structs/SysState.h"
 #include "structs/TimedDuelScreen.h"
-void F_080EA6E4(u16 x);
+void StartLineScroll(u16 x);
 void DrawPuzzleLevelBar(s32 x, s32 y, s32 level);
 void DrawPuzzleLevelTitle(s32 y, s32 level);
 void ShowPuzzleTitle(u16 number, u16 puzzle);
@@ -47,14 +47,14 @@ void ChoosePuzzleLevel(void) {
     if (SysState.keys_pressed & KEY_A) {
         TimedDuelScreen.puzzle_step = 3;
         TimedDuelScreen.slide = 60;
-        F_080EA6E4(0);
+        StartLineScroll(0);
         LoadChosenTitle(PUZZLE_LEVEL);
         PlaySfx(SOUND_CONFIRM);
     } else if (SysState.keys_pressed & KEY_B) {
         TimedDuelScreen.puzzle_step = 5;
         TimedDuelScreen.slide = 60;
         TimedDuelScreen.chosen_entry = 5;
-        F_080EA6E4(0);
+        StartLineScroll(0);
         PlaySfx(SOUND_CANCEL);
     }
     DrawPuzzleLevels(1);

@@ -252,6 +252,18 @@ A field that holds enum values is declared with the enum (`enum Phase phase:3;`)
 - **Constants loaded up front and never used otherwise** come from statements cse folded away.
 - **`>> 1` and `/ 2`** differ for signed values.
 
+## 6g. Before Permuting: Field Types, Then Spelling Swaps
+
+A near miss is more often a wrong header or a different spelling of the same access than an allocator puzzle. In order:
+
+1. **The declared type of each bitfield it reads.** The original mixes `u8`, `u16` and `u32` bitfields in one struct, and the type decides the code of every reader. Signs of a wrong one: the same `lsl; lsr` (or `ldrh`) repeated although its result is still in a register, `add rX, mask, #0; and rX, val` where yours has `and rX, rMASK`, a constant shared that the target loads twice, or a matched function that needs a forced `(u8)`/`(u16)`/`(s32)` cast on a bitfield. A type that changes only one matched function is still a candidate: that function may have been matched with a compensating local (`EffectMokeyMokeyKing` had a `u8 location` that is really a `u32`). A field that then crosses its unit needs `__attribute__((packed))`.
+2. **The spelling of the access.** Same meaning, other code: `DUEL_FIELD->select.field` and `TargetSelect.field` (two pool words or one, and another load order), `LOCATION_CARD(x)` and `LOCATION_U8_CARD(x)` (also with a `u8` local), `Duelist[p].pile[i]` read again and a `u8 location` kept, `i < 5` and `i <= 4`, `OPPONENT(p)` and `1 - p`.
+3. **The type of a local**: `u8`/`u16`/`u32`/`s32`, one at a time. A local may also be declared outside a loop instead of inside, or one counter used by two loops.
+4. **The exits of a `switch`**: `break` in some cases and `return 0` in others. A state read with `lsl; lsr` in front of a plain test is a `switch` as well, not an `if`.
+5. **`p = &Block.member[0]` in a local** where the target adds the index to the base in the other order.
+
+Steps 2 to 4 are mechanical, so try them all by script (every occurrence alone and all together, three best kept, a few rounds) before the permuter; that solved in minutes what the permuter had not.
+
 ## 7. Function Pointer Calls
 
 agbcc emits `bl _call_via_rN` stubs for pointer dereferences. The original object has these pre-named; name them before asmlift to avoid relocation mismatches.

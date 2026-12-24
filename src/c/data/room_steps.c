@@ -24,7 +24,7 @@ u16 F_0809F68C(void);
 u16 RunRoomStartAgain(void);
 u16 AdvanceTimeInRoom(void);
 u16 F_0809E468(void);
-u16 F_0809E4A0(void);
+u16 ShowRoomDateStep(void);
 u16 ShowMorningThought(void);
 u16 EndDay(void);
 u16 InitShopStep(void);
@@ -86,7 +86,7 @@ const StepFunc night_room_steps[] = {
     AdvanceTimeInRoom,
     ShowBedtimeThought,
     F_0809E468,
-    F_0809E4A0,
+    ShowRoomDateStep,
     LoadRoomScreen,
     FadeInRoom,
     ShowBedtimeThought,

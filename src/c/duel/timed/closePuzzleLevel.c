@@ -1,7 +1,7 @@
 #include "global.h"
 #include "structs/SysState.h"
 #include "structs/TimedDuelScreen.h"
-void F_080EA6E4(u16 x);
+void StartLineScroll(u16 x);
 void DrawPuzzleLevelBar(s32 x, s32 y, s32 level);
 void DrawPuzzleLevelTitle(s32 y, s32 level);
 void ShowPuzzleTitle(u16 number, u16 puzzle);
@@ -29,7 +29,7 @@ void ClosePuzzleLevel(void) {
                 REG_BG2VOFS = 256 - down;
             } else {
                 REG_BG2VOFS = 216;
-                F_080EA6E4(0);
+                StartLineScroll(0);
                 TimedDuelScreen.slide = 60;
                 TimedDuelScreen.puzzle_substep++;
             }
@@ -49,7 +49,7 @@ void ClosePuzzleLevel(void) {
             u16 distance = y - 20;
 
             if (++TimedDuelScreen.slide > distance >> 3) {
-                F_080EA6E4(272);
+                StartLineScroll(272);
                 DrawPuzzleLevelMaps();
                 TimedDuelScreen.slide = 0;
                 TimedDuelScreen.puzzle_substep++;

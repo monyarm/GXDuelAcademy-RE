@@ -8,7 +8,7 @@ void CountPuzzlesSolved(void);
 void PlayMusic(u32 song);
 void F_080EB160(void);
 void DrawPuzzleLevelMaps(void);
-void F_080EA6E4(u32);
+void StartLineScroll(u32);
 
 /* with no level chosen yet */
 s32 InitPuzzleScreen(void) {
@@ -19,7 +19,7 @@ s32 InitPuzzleScreen(void) {
     PlayMusic(4);
     F_080EB160();
     DrawPuzzleLevelMaps();
-    F_080EA6E4(272);
+    StartLineScroll(272);
     TimedDuelScreen.chosen_entry = 5;
     return 1;
 }

@@ -477,7 +477,7 @@ F_08073C64:
 .L_skip_4:
     movs	r0, #1
     add	r1, r4, #0
-    bl	F_0806C578
+    bl	RecordFlipSummon
     add	r1, r4, #0
     movs	r0, #59
     movs	r2, #8

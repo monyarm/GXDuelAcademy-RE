@@ -138,7 +138,7 @@ OpenPuzzleLevel:
     bls	.L_skip_10
     movs	r0, #136
     lsl	r0, r0, #1
-    bl	F_080EA6E4
+    bl	StartLineScroll
     ldrb	r1, [r6, #22]
     lsr	r0, r1, #4
     ldrb	r3, [r6, #23]
